@@ -980,8 +980,12 @@ Promise.all([fetch("data/discos.json", { cache: "no-cache", priority: "low" })
         SUB[s.id] = { ...(prev || s), familias: [...new Set([...(prev?.familias || []), fk])] };
       }
     for (const d of datos.discos) POR_ID[d.id] = d;
-    const sellos = [...new Set(datos.discos.map(d => d.sello).filter(Boolean))].sort((a, b) => a.localeCompare(b));
-    $("#sellos").innerHTML = sellos.map(s => `<option value="${esc(s)}">`).join("");
+    // las sugerencias de sello (~1.400) se crean al tocar el campo, no al abrir la web (eran el 40 % de la página; U10)
+    $("#fSello").addEventListener("focus", () => {
+      if ($("#sellos").childElementCount) return;
+      const sellos = [...new Set(datos.discos.map(d => d.sello).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+      $("#sellos").innerHTML = sellos.map(s => `<option value="${esc(s)}">`).join("");
+    });
     aplicarTextos();
     $("#anio").innerHTML = Object.keys(datos.mejores || {}).sort().reverse().map(a => `<option>${a}</option>`).join("");
     leerURL();
