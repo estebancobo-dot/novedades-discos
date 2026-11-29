@@ -511,6 +511,31 @@ def ranking_ponderado(c):
 
 
 @comprobacion
+def rendimiento_movil(c):
+    """R39 / U10 / K5: nota de rendimiento de Lighthouse en móvil de la web publicada (data/lighthouse.json, que
+    escribe la Action cada semana con `python -m scraper.validar --lighthouse informe.json`). Mínimo en config."""
+    lh = _leer("data/lighthouse.json")
+    if not lh:
+        return R("sin_datos", detalle="aún no hay medición de Lighthouse")
+    minimo = int(c.umb.get("lighthouse_min", 90))
+    return R("ok" if lh["puntuacion"] >= minimo else "fallo", lh["puntuacion"],
+             f"Lighthouse móvil {lh['puntuacion']} (mínimo {minimo}) · {lh['fecha']} · LCP {lh.get('lcp')} · bloqueo {lh.get('tbt')} · "
+             f"{lh.get('elementos')} elementos", [f"{k}: {v}" for k, v in lh.items() if k not in ("puntuacion",)])
+
+
+def resumir_lighthouse(origen: str) -> dict:
+    """Lo que interesa del informe completo de Lighthouse (que no se guarda: pesa mucho)."""
+    with open(origen, encoding="utf-8") as f:
+        r = json.load(f)
+    a = r["audits"]
+    return {"fecha": r.get("fetchTime", "")[:10], "url": r.get("finalDisplayedUrl") or r.get("finalUrl"),
+            "puntuacion": round(100 * (r["categories"]["performance"]["score"] or 0)),
+            "lcp": a["largest-contentful-paint"].get("displayValue"), "tbt": a["total-blocking-time"].get("displayValue"),
+            "cls": a["cumulative-layout-shift"].get("displayValue"), "fcp": a["first-contentful-paint"].get("displayValue"),
+            "elementos": a["dom-size"].get("numericValue"), "peso": a["total-byte-weight"].get("displayValue")}
+
+
+@comprobacion
 def web_publicada(c):
     n_web = len(c.web.get("discos", []))
     ok = os.path.exists(ruta("site/index.html")) and n_web == len(c.discos)
@@ -885,6 +910,10 @@ def escribir_md(salida: dict, avisos: list[str]) -> str:
 
 def main(args: list[str] | None = None) -> int:
     args = sys.argv[1:] if args is None else args
+    if "--lighthouse" in args:               # resumen de un informe de Lighthouse → data/lighthouse.json
+        resumen = resumir_lighthouse(args[args.index("--lighthouse") + 1])
+        guardar_json(ruta("data/lighthouse.json"), resumen, ensure_ascii=False, indent=1)
+        print(f"Lighthouse móvil: {resumen['puntuacion']} ({resumen['url']})")
     salida, c = ejecutar()
     avisos = historial(salida, c)
     salida["avisos_historial"] = avisos

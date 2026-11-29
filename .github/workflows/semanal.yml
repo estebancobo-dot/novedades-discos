@@ -120,12 +120,19 @@ jobs:
       - name: Validación automática (prueba en navegador + comprobaciones de cada capa)
         if: always()
         continue-on-error: true            # un fallo de validación se ve en rojo en el resumen; no borra los datos
+        env:
+          URL_WEB: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: |
-          npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.10.2
+          npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.10.2 lighthouse@12.6.1
           npx playwright install --with-deps chromium
           CAPTURAS=1 node tests/e2e/web.mjs site || echo "La prueba en navegador tiene fallos (ver docs/validacion.md)"
-          python -m scraper.validar
-          git add data/validacion.json data/validacion_web.json data/historial_validacion.json docs/validacion.md docs/capturas
+          # rendimiento en móvil de la web publicada (R39, U10): Lighthouse con el Chromium de Playwright
+          CHROME_PATH=$(node -e "console.log(require('playwright').chromium.executablePath())") \
+            npx lighthouse "$URL_WEB" --only-categories=performance --form-factor=mobile --quiet \
+              --chrome-flags="--headless --no-sandbox" --output=json --output-path=/tmp/lighthouse.json \
+            && LH="--lighthouse /tmp/lighthouse.json" || echo "Lighthouse no pudo medir la web"
+          python -m scraper.validar ${LH:-}
+          git add data/validacion.json data/validacion_web.json data/historial_validacion.json docs/validacion.md docs/capturas data/lighthouse.json
           git commit -q -m "Validación automática $(date -u +%F)" || exit 0
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
       - name: Guardar páginas y lecturas para la próxima ejecución

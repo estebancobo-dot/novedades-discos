@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-29T15:38:29+00:00",
+ "fecha": "2026-11-29T15:58:26+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -27,9 +27,8 @@
    "ok": 1
   },
   "procesos": {
-   "ok": 10,
+   "ok": 11,
    "sin_comprobar": 2,
-   "fallo": 1,
    "aviso": 2
   },
   "publicacion": {
@@ -40,11 +39,12 @@
   },
   "validacion": {
    "ok": 4,
-   "sin_comprobar": 1
+   "fallo": 1
   },
   "web": {
-   "ok": 68,
-   "sin_comprobar": 26
+   "ok": 70,
+   "fallo": 2,
+   "sin_comprobar": 22
   }
  },
  "requisitos": {
@@ -363,15 +363,15 @@
    ]
   },
   "R39": {
-   "estado": "sin_comprobar",
+   "estado": "fallo",
    "capa": "web",
    "texto": "Rendimiento",
    "comprobaciones": [
-    "web:rendimiento"
+    "rendimiento_movil"
    ]
   },
   "R40": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "procesos",
    "texto": "Secretos fuera del chat y del código",
    "comprobaciones": [
@@ -1104,11 +1104,11 @@
    ]
   },
   "K5": {
-   "estado": "sin_comprobar",
+   "estado": "fallo",
    "capa": "validacion",
    "texto": "Rendimiento móvil ≥ 90",
    "comprobaciones": [
-    "web:rendimiento"
+    "rendimiento_movil"
    ]
   },
   "P1": {
@@ -1221,7 +1221,7 @@
    ]
   },
   "U1": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "El botón «atrás» del móvil cierra la ficha (no sale de la web)",
    "comprobaciones": [
@@ -1261,7 +1261,7 @@
    ]
   },
   "U6": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Carga ligera: índice de datos por partes y la portada sin pintar cientos de tarjetas de golpe",
    "comprobaciones": [
@@ -1293,11 +1293,11 @@
    ]
   },
   "U10": {
-   "estado": "sin_comprobar",
+   "estado": "fallo",
    "capa": "web",
    "texto": "Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente",
    "comprobaciones": [
-    "web:U10"
+    "rendimiento_movil"
    ]
   }
  },
@@ -1418,7 +1418,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: ha desaparecido de la web",
-    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
+    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
     "Art d’Ecco – Scheele's Green: le falta glam",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -1609,6 +1609,21 @@
    "detalle": "media bayesiana activada",
    "ejemplos": []
   },
+  "rendimiento_movil": {
+   "estado": "fallo",
+   "valor": 60,
+   "detalle": "Lighthouse móvil 60 (mínimo 90) · 2026-11-29 · LCP 5.3 s · bloqueo 870 ms · 6807 elementos",
+   "ejemplos": [
+    "fecha: 2026-11-29",
+    "url: https://estebancobo-dot.github.io/novedades-discos/",
+    "lcp: 5.3 s",
+    "tbt: 870 ms",
+    "cls: 0",
+    "fcp: 0.8 s",
+    "elementos: 6807",
+    "peso: Total size was 2,264 KiB"
+   ]
+  },
   "web_publicada": {
    "estado": "ok",
    "valor": 3990,
@@ -1667,9 +1682,9 @@
    "ejemplos": []
   },
   "sin_secretos": {
-   "estado": "fallo",
-   "valor": null,
-   "detalle": "error al comprobar: FileNotFoundError: [Errno 2] No such file or directory: '/home/user/novedades-discos/site/d/alexandra-king-across-the-pond.html'",
+   "estado": "ok",
+   "valor": 0,
+   "detalle": "claves o tokens escritos en el repositorio",
    "ejemplos": []
   },
   "informe_secciones": {
@@ -1716,7 +1731,7 @@
   },
   "validacion_automatica": {
    "estado": "ok",
-   "valor": 52,
+   "valor": 53,
    "detalle": "comprobaciones automáticas en scraper/validar.py",
    "ejemplos": []
   },
@@ -1800,14 +1815,12 @@
   },
   "W8": {
    "total": 16,
-   "ok": 0,
+   "ok": 2,
    "faltan": [
-    "U1",
     "U2",
     "U3",
     "U4",
     "U5",
-    "U6",
     "U7",
     "U8",
     "U9",
@@ -1823,10 +1836,10 @@
   }
  },
  "totales": {
-  "ok": 115,
+  "ok": 118,
   "aviso": 3,
-  "sin_comprobar": 36,
-  "fallo": 3
+  "sin_comprobar": 31,
+  "fallo": 5
  },
  "avisos_historial": [
   "fuente «americanauk»: 48 → 385",
