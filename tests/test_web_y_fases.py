@@ -210,6 +210,8 @@ def test_srcset_portada_coincide_con_la_web():
     assert dz.endswith("/500x500-000000-80-0-0.jpg 500w") and "/350x350-000000-80-0-0.jpg 350w" in dz
     assert srcset_portada("https://f4.bcbits.com/img/a123_2.jpg") == \
         "https://f4.bcbits.com/img/a123_2.jpg 350w, https://f4.bcbits.com/img/a123_16.jpg 700w"
+    apple = srcset_portada("https://is1-ssl.mzstatic.com/image/thumb/a/b.jpg/250x250bb.jpg")
+    assert apple.endswith("/500x500bb.jpg 500w") and "/350x350bb.jpg 350w" in apple
     assert srcset_portada("https://otra.web/x.jpg") is None and srcset_portada(None) is None
 
 

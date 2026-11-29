@@ -15,13 +15,13 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | estudio | 2 | 0 | 0 | 0 | 0 |
 | fuentes | 12 | 1 | 0 | 0 | 4 |
 | informe | 1 | 0 | 0 | 0 | 0 |
-| procesos | 11 | 2 | 0 | 0 | 2 |
+| procesos | 11 | 1 | 1 | 0 | 2 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
 | web | 91 | 0 | 3 | 0 | 2 |
 
-**Total: 159 requisitos** · cumplen 140 · aviso 3 · no cumplen 5 · sin datos 3 · sin comprobación 8
+**Total: 159 requisitos** · cumplen 140 · aviso 2 · no cumplen 6 · sin datos 3 · sin comprobación 8
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -45,12 +45,10 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Comprobaciones que fallan o avisan
 
-- 🔴 **cobertura_campos**: 3865 discos ya publicados — portada 94.2, fecha_exacta 85.1, sello 74.6, pistas 92.8, subgenero 80.3, enlace_escucha 91.8
+- 🔴 **cobertura_campos**: 3863 discos ya publicados — portada 94.2, fecha_exacta 92.4, sello 92.9, pistas 92.8, subgenero 80.4, enlace_escucha 91.9
     - portada: 94.2 % (mínimo 95 %)
 - 🔴 **cobertura_portadas**: mínimo 95 % — 94.2
-- 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas (revisar la regla) — 2
-    - Laurelyn Dossett – How Many Moons?: EP según MusicBrainz
-    - The Darkness – Crock of Hits: clasificación: fuente mixta y ningún subgénero de la taxonom
+- 🔴 **sin_secretos**: error al comprobar: FileNotFoundError: [Errno 2] No such file or directory: '/home/user/novedades-discos/site/d/eternal-drak-violence-of-time.html' — None
 - 🟡 **fuentes_por_familia**: fuentes especializadas por familia (mínimo 5; además cuentan las generales y los radares) — country 21, hardrock 17, rockmetal 4, blues 5, punkgarage 1, indiepop 1, synthdark 4
     - rockmetal: 4
     - punkgarage: 1
@@ -118,7 +116,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R37 | Persistencia, tolerancia a fallos, reanudar | procesos | 🟢 cumple |
 | R38 | Escenarios nominales, de borde, esquina y error | procesos | 🟢 cumple |
 | R39 | Rendimiento | web | 🟢 cumple |
-| R40 | Secretos fuera del chat y del código | procesos | 🟢 cumple |
+| R40 | Secretos fuera del chat y del código | procesos | 🔴 no cumple |
 | M1 | El informe debe dar: discos por familia y subgénero, % con subgénero, % en Bandcamp, disco | informe | 🟢 cumple |
 | M2 | Subgéneros "frontera" (country-blues, southern-gospel, heartland-rock; melodic-metal, powe | clasificacion | 🟢 cumple |
 | M3 | Un disco puede tener varios subgéneros | clasificacion | 🟢 cumple |
@@ -215,7 +213,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | P1 | Cargar un año entero (p. ej. 2025) cambiando solo la configuración | procesos | 🟢 cumple |
 | P2 | Recogida semanal automática | procesos | 🟢 cumple |
 | P3 | Auditoría "¿perdemos discos?" cada semana | procesos | 🟢 cumple |
-| P4 | Validación automática del procesamiento | procesos | 🟡 aviso |
+| P4 | Validación automática del procesamiento | procesos | 🟢 cumple |
 | P5 | Estudio del estado del arte repetible | procesos | 🟢 cumple |
 | P7 | Cada disco con sus pruebas por fuente (quién lo anunció, cuándo, con qué fecha) y una conf | procesos | 🟡 aviso |
 | P6 | Webs que bloquean (AOTY, RYM, AllMusic) | procesos | 🟢 cumple |

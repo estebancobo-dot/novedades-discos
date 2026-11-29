@@ -108,8 +108,16 @@ def descartes_con_resenas(c):
     raros = [x for x in c.descartados
              if sum(1 for f in set(x.get("fuentes", [])) if rol(f) == "resena") >= 2
              and not re.match(r"(idioma|fuera de la ventana|mencionado solo antes|no es nuevo|clasificación: no es un disco nuevo|clasificación: fuera de la ventana)", x["motivo"])]
-    return R("aviso" if raros else "ok", len(raros), "descartados con 2 o más reseñas especializadas (revisar la regla)",
-             [f"{x['artista']} – {x['titulo']}: {x['motivo'][:60]}" for x in raros])
+    # los ya revisados (data/revision_descartes.csv, con sus pruebas) no vuelven a avisar; los nuevos, sí
+    p = ruta("data/revision_descartes.csv")
+    revisados = set()
+    if os.path.exists(p):
+        with open(p, encoding="utf-8", newline="") as f:
+            revisados = {(clave_nombre(r["artista"]), clave_nombre(r["titulo"])) for r in csv.DictReader(f)}
+    pendientes = [x for x in raros if (clave_nombre(x["artista"]), clave_nombre(x["titulo"])) not in revisados]
+    return R("aviso" if pendientes else "ok", len(pendientes),
+             f"descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); {len(raros) - len(pendientes)} ya revisados",
+             [f"{x['artista']} – {x['titulo']}: {x['motivo'][:60]}" for x in pendientes])
 
 
 @comprobacion

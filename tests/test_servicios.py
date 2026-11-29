@@ -176,7 +176,8 @@ def test_deezer_tipo_y_umbral(tmp_path):
 def test_itunes_genero_y_servicio_bloqueado(tmp_path):
     ex = Extras(Nav(lambda u: {"results": [{"collectionName": "Pieces", "artistName": "Ian Noe", "primaryGenreName": "Country",
                                             "trackCount": 11, "releaseDate": "2026-09-05T07:00:00Z"}]}), {}, str(tmp_path / "x.json"))
-    assert ex.itunes("Ian Noe", "Pieces") == {"url": None, "genero": "Country", "pistas": 11, "fecha": "2026-09-05"}
+    assert ex.itunes("Ian Noe", "Pieces") == {"url": None, "genero": "Country", "pistas": 11, "fecha": "2026-09-05",
+                                              "portada": None, "portada_grande": None}     # sin portada en la respuesta
     ex2 = Extras(Nav(lambda u: Bloqueado("itunes: 403")), {}, str(tmp_path / "y.json"))
     assert ex2.itunes("A", "B") == {} and "itunes" in ex2.bloqueos
     ex2.itunes("C", "D")
@@ -256,3 +257,45 @@ def test_deezer_no_encontrado_caduca_y_prueba_busqueda_libre(tmp_path):
     ex.cache[k] = {}                                                          # antiguo (sin fecha): se vuelve a preguntar
     r = ex.deezer("Peter Gallway", "Sepia")
     assert r["id"] == 7 and len(pedidas) == 2                                # exacta y luego libre
+
+
+def test_sello_y_fecha_de_deezer_solo_del_disco_completo():
+    """R26: el sello y la fecha exacta de Deezer, solo si es el disco (no el sencillo) y la fecha cae cerca."""
+    from scraper.enriquecer import completar_con_deezer
+
+    class Ex:
+        def __init__(self, det): self.det = det
+        def deezer_disco(self, i): return self.det
+
+    base = lambda **k: {"sello": None, "fecha": "2026-11-27", "fecha_exacta": False, "deezer": {"id": 1, "tipo": "album"}, **k}
+    d = base()
+    assert completar_con_deezer(d, Ex({"tipo": "album", "sello": "Thirty Tigers", "fecha": "2026-11-14"}), {})
+    assert d["sello"] == "Thirty Tigers" and d["fecha"] == "2026-11-14" and d["fecha_exacta"] and d["fecha_origen"] == "deezer"
+    d = base()                                       # fecha lejana (otra edición): no se toca
+    completar_con_deezer(d, Ex({"tipo": "album", "fecha": "2019-03-01"}), {})
+    assert d["fecha"] == "2026-11-27" and not d["fecha_exacta"]
+    d = base(deezer={"id": 1, "tipo": "single"})     # el sencillo de adelanto: nada
+    assert not completar_con_deezer(d, Ex({"tipo": "single", "sello": "X", "fecha": "2026-11-20"}), {})
+    assert d["sello"] is None
+    d = base(sello="Propio")                         # lo que ya hay no se cambia
+    completar_con_deezer(d, Ex({"tipo": "album", "sello": "Otro", "fecha": "2026-11-20"}), {})
+    assert d["sello"] == "Propio" and d["fecha"] == "2026-11-20"
+
+
+def test_itunes_da_la_portada_en_tamanos(tmp_path):
+    """J1: la portada de Apple (artworkUrl100) se guarda en 250 px para la tarjeta y 1000 px para la ficha."""
+    import json
+    from scraper.enriquecer import Extras
+
+    class Resp:
+        estado = 200
+        texto = json.dumps({"results": [{"collectionName": "Sun Creek", "artistName": "Jolene Marie",
+                                         "collectionViewUrl": "https://music.apple.com/us/album/1", "trackCount": 10,
+                                         "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/a/b.jpg/100x100bb.jpg"}]})
+
+    class Nav:
+        def get(self, url, acepta=None):
+            return Resp()
+
+    it = Extras(Nav(), {}, str(tmp_path / "c.json")).itunes("Jolene Marie", "Sun Creek")
+    assert it["portada"].endswith("/250x250bb.jpg") and it["portada_grande"].endswith("/1000x1000bb.jpg")

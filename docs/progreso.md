@@ -65,6 +65,17 @@ Si la sesión se corta, la siguiente empieza por aquí. Cada línea de "Hecho" e
 
 
 
+- **Sello y fecha desde Deezer (29-nov)**: `completar_con_deezer` (enriquecer) toma el sello y la fecha exacta de la
+  ficha del disco en Deezer, solo si es el disco completo (no el sencillo de adelanto) y, la fecha, solo si cae a ≤ 60
+  días de la aproximada (la de la reseña). 1.020 consultas a Deezer, sin bloqueos. En lo publicado: sello 74,6 % → 92,9 %,
+  fecha exacta 85,1 % → 92,4 %. Con la fecha buena se unió un duplicado (Eternal Drak). Prueba en `test_servicios`.
+- **Descartes revisados (29-nov)**: `data/revision_descartes.csv` guarda con sus pruebas los descartados con ≥ 2 reseñas ya
+  revisados (Laurelyn Dossett: EP; The Darkness «Crock of Hits»: recopilatorio); la comprobación solo avisa de los nuevos.
+- La prueba de la ficha abre ahora un disco con nota (el primero de la semana puede no tenerla y C4/C15 fallaban).
+
+## Publicado en `main`
+
+- 29-nov-2026: #21 (U10 velocidad), #22 (W8 completa), #23 (W5) y #24 (enlace de cada canción a Deezer, búsqueda en Tidal, familia de la fuente, F6, C9, índice por años), cada uno comprobado en la web real: `vivo.mjs` ES/EN; en #24 además la ficha de Fontaines D.C. con 11 canciones enlazadas, Tidal directo y «Comprar».
 - 28-nov-2026: petición #11 fusionada. Desde ahora **cada ejecución en GitHub valida todas las capas** (fases
   `referencias` y `validar`, prueba en navegador y semáforo en el resumen de la Action).
 

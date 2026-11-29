@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-29T19:04:38+00:00",
+ "fecha": "2026-11-29T19:43:43+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -29,7 +29,8 @@
   "procesos": {
    "ok": 11,
    "sin_comprobar": 2,
-   "aviso": 2
+   "fallo": 1,
+   "aviso": 1
   },
   "publicacion": {
    "ok": 1
@@ -370,7 +371,7 @@
    ]
   },
   "R40": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "procesos",
    "texto": "Secretos fuera del chat y del código",
    "comprobaciones": [
@@ -1141,7 +1142,7 @@
    ]
   },
   "P4": {
-   "estado": "aviso",
+   "estado": "ok",
    "capa": "procesos",
    "texto": "Validación automática del procesamiento",
    "comprobaciones": [
@@ -1329,7 +1330,7 @@
    "valor": {
     "punkgarage": 500,
     "indiepop": 661,
-    "rockmetal": 1887,
+    "rockmetal": 1886,
     "synthdark": 236,
     "hardrock": 636,
     "cantautores": 185,
@@ -1342,7 +1343,7 @@
   "solo_ingles": {
    "estado": "ok",
    "valor": 0,
-   "detalle": "1341 discos sin idioma verificado",
+   "detalle": "1340 discos sin idioma verificado",
    "ejemplos": []
   },
   "sin_ep": {
@@ -1352,13 +1353,10 @@
    "ejemplos": []
   },
   "descartes_con_resenas": {
-   "estado": "aviso",
-   "valor": 2,
-   "detalle": "descartados con 2 o más reseñas especializadas (revisar la regla)",
-   "ejemplos": [
-    "Laurelyn Dossett – How Many Moons?: EP según MusicBrainz",
-    "The Darkness – Crock of Hits: clasificación: fuente mixta y ningún subgénero de la taxonom"
-   ]
+   "estado": "ok",
+   "valor": 0,
+   "detalle": "descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 2 ya revisados",
+   "ejemplos": []
   },
   "titulos_de_noticia": {
    "estado": "ok",
@@ -1376,17 +1374,17 @@
    "estado": "ok",
    "valor": {
     "2026-01": 244,
-    "2026-02": 251,
-    "2026-03": 299,
-    "2026-04": 317,
-    "2026-05": 401,
-    "2026-06": 360,
-    "2026-07": 301,
-    "2026-08": 374,
-    "2026-09": 436,
-    "2026-10": 556,
-    "2026-11": 326,
-    "2026-12": 60,
+    "2026-02": 255,
+    "2026-03": 303,
+    "2026-04": 318,
+    "2026-05": 405,
+    "2026-06": 362,
+    "2026-07": 296,
+    "2026-08": 372,
+    "2026-09": 435,
+    "2026-10": 570,
+    "2026-11": 303,
+    "2026-12": 61,
     "2027-01": 30,
     "2027-02": 17,
     "2027-03": 8,
@@ -1403,7 +1401,7 @@
   },
   "varios_subgeneros": {
    "estado": "ok",
-   "valor": 2038,
+   "valor": 2037,
    "detalle": "discos con dos o más subgéneros",
    "ejemplos": []
   },
@@ -1440,7 +1438,7 @@
    "detalle": "47 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: ha desaparecido de la web",
-    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
+    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
     "Art d’Ecco – Scheele's Green: le falta glam",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -1560,13 +1558,13 @@
    "estado": "fallo",
    "valor": {
     "portada": 94.2,
-    "fecha_exacta": 85.1,
-    "sello": 74.6,
+    "fecha_exacta": 92.4,
+    "sello": 92.9,
     "pistas": 92.8,
-    "subgenero": 80.3,
-    "enlace_escucha": 91.8
+    "subgenero": 80.4,
+    "enlace_escucha": 91.9
    },
-   "detalle": "3865 discos ya publicados",
+   "detalle": "3863 discos ya publicados",
    "ejemplos": [
     "portada: 94.2 % (mínimo 95 %)"
    ]
@@ -1603,7 +1601,7 @@
     "con_3_o_mas": 64,
     "con_agregador_integrado": 15
    },
-   "detalle": "1943 de 3865 discos publicados con reseñas (mínimo 50.0 %)",
+   "detalle": "1942 de 3863 discos publicados con reseñas (mínimo 50.0 %)",
    "ejemplos": []
   },
   "reseñas_con_frase": {
@@ -1614,8 +1612,8 @@
   },
   "canciones": {
    "estado": "ok",
-   "valor": 85.3,
-   "detalle": "3398 de 3982 fichas con lista de canciones",
+   "valor": 85.4,
+   "detalle": "3398 de 3981 fichas con lista de canciones",
    "ejemplos": []
   },
   "mejores_del_anio": {
@@ -1647,8 +1645,8 @@
   },
   "web_publicada": {
    "estado": "ok",
-   "valor": 3982,
-   "detalle": "la web tiene 3982 discos y los datos 3982",
+   "valor": 3981,
+   "detalle": "la web tiene 3981 discos y los datos 3981",
    "ejemplos": []
   },
   "rss_y_calendarios": {
@@ -1698,14 +1696,14 @@
   },
   "pruebas_existentes": {
    "estado": "ok",
-   "valor": 131,
+   "valor": 132,
    "detalle": "pruebas unitarias y de extremo a extremo",
    "ejemplos": []
   },
   "sin_secretos": {
-   "estado": "ok",
-   "valor": 0,
-   "detalle": "claves o tokens escritos en el repositorio",
+   "estado": "fallo",
+   "valor": null,
+   "detalle": "error al comprobar: FileNotFoundError: [Errno 2] No such file or directory: '/home/user/novedades-discos/site/d/eternal-drak-violence-of-time.html'",
    "ejemplos": []
   },
   "informe_secciones": {
@@ -1728,14 +1726,14 @@
   },
   "paginas_de_disco": {
    "estado": "ok",
-   "valor": 3982,
-   "detalle": "páginas de disco de 3982 (faltan 0, sin vista previa 0, sobran 0)",
+   "valor": 3981,
+   "detalle": "páginas de disco de 3981 (faltan 0, sin vista previa 0, sobran 0)",
    "ejemplos": []
   },
   "resumen_corto": {
    "estado": "ok",
    "valor": 19.1,
-   "detalle": "% de fichas con resumen (759 de 3982); todas con 1–2 frases",
+   "detalle": "% de fichas con resumen (759 de 3981); todas con 1–2 frases",
    "ejemplos": []
   },
   "nombres_de_medios": {
@@ -1854,9 +1852,9 @@
  },
  "totales": {
   "ok": 140,
-  "aviso": 3,
+  "aviso": 2,
   "sin_comprobar": 8,
-  "fallo": 5,
+  "fallo": 6,
   "sin_datos": 3
  },
  "avisos_historial": [

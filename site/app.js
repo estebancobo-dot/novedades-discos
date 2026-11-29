@@ -166,6 +166,7 @@ function srcsetPortada(url) {
   if (!url) return null;
   if (url.includes("coverartarchive.org") && url.endsWith("front-250")) return `${url} 250w, ${url.slice(0, -3)}500 500w`;
   if (url.includes("dzcdn.net") && url.includes("/250x250-")) return [250, 350, 500].map(n => `${url.replace("/250x250-", `/${n}x${n}-`)} ${n}w`).join(", ");
+  if (url.includes("mzstatic.com") && url.includes("/250x250bb")) return [250, 350, 500].map(n => `${url.replace("/250x250bb", `/${n}x${n}bb`)} ${n}w`).join(", ");
   if (/bcbits\.com\/img\/.*_2\.(jpg|png)$/.test(url)) return `${url} 350w, ${url.replace(/_2\.(jpg|png)$/, "_16.$1")} 700w`;
   return null;
 }
@@ -451,7 +452,7 @@ function pintar() {
     // primero lo que ya ha salido con portada; los que no tienen, al final
     // con portada primero y, entre ellos, las de tamaño de tarjeta (Deezer, Cover Art Archive, Bandcamp) antes que las
     // grandes de las revistas: la primera imagen llega antes (U10). Debe coincidir con scraper/web.py (_orden_semana).
-    const ligera = d => /dzcdn\.net|coverartarchive\.org|bcbits\.com/.test(d.portada || "");
+    const ligera = d => /dzcdn\.net|coverartarchive\.org|bcbits\.com|mzstatic\.com/.test(d.portada || "");
     const ordenSemana = ds => ds.sort((a, b) => (!!b.portada - !!a.portada) || (ligera(b) - ligera(a)) || (b.destacado - a.destacado)
       || b.n_resenas - a.n_resenas || a.artista.localeCompare(b.artista));
     // 0. D4: novedades de los artistas que sigues, arriba (los dos últimos meses y lo próximo)
@@ -548,7 +549,7 @@ function pintarPorDias(lista, main) {
   for (const d of exactos) { if (!dias.has(d.fecha)) dias.set(d.fecha, []); dias.get(d.fecha).push(d); }
   const claves = [...dias.keys()].sort().reverse();
   const visibles = claves.slice(0, estado.tandas * DIAS_POR_TANDA);
-  const ligera = d => /dzcdn\.net|coverartarchive\.org|bcbits\.com/.test(d.portada || "");
+  const ligera = d => /dzcdn\.net|coverartarchive\.org|bcbits\.com|mzstatic\.com/.test(d.portada || "");
   const orden = ds => ds.sort((a, b) => (!!b.portada - !!a.portada) || (ligera(b) - ligera(a)) || (b.destacado - a.destacado)
     || b.n_resenas - a.n_resenas || a.artista.localeCompare(b.artista));
   let html = `<nav class="linea-tiempo" aria-label="${t("dias.saltar")}">${claves.map(k =>
