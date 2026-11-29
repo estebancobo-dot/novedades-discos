@@ -268,3 +268,14 @@ añaden fuentes de AOR y rock clásico que sí lo permiten (comprobado su robots
 | Frontiers Music (sello principal de AOR) | Su web es una tienda dinámica: no hay lista legible sin JavaScript | ⛔ pendiente de otra vía |
 | MelodicRock.com, Pride & Joy | Permiten leer; falta escribir sus reglas | ⬜ |
 | Fireworks Magazine | Muestra verificación anti-bots | ❌ descartada (regla del usuario) |
+
+## Fuentes que fallan solo desde las máquinas de GitHub (29-nov-2026)
+
+| Fuente | Desde aquí | Desde GitHub | Qué se hace |
+|---|---|---|---|
+| Heavy Harmonies | se lee | robots.txt lo prohíbe | se respeta; sustituida por Ultimate Classic Rock y Burning Minds |
+| Blues Rock Review | 7 discos | vacía dos semanas | se vigila (la validación avisa); no se intenta saltar |
+| Metal Planet Music | 3 discos (intermitente) | vacía dos semanas | ídem |
+
+Si una web responde distinto a las máquinas de GitHub, es decisión de esa web: no se usan otras redes ni
+servicios intermedios para saltarlo (regla del usuario). Si siguen vacías, se buscan sustitutas (E1).
