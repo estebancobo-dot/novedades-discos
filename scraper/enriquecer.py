@@ -204,12 +204,14 @@ class Extras:
     def itunes(self, artista: str, titulo: str) -> dict:
         """Disco en Apple (API de búsqueda de iTunes, sin clave): enlace, género, pistas."""
         k = f"it:{normalizar(artista)}|{normalizar(titulo)}"
-        if k in self.cache:
+        # las guardadas antes del 29-nov no tienen la portada: se completan (con la respuesta guardada si está)
+        if k in self.cache and (not self.cache[k] or "portada" in self.cache[k]):
             return self.cache[k]
         q = urllib.parse.quote(f"{artista} {titulo}")
-        d = self._json("itunes", f"https://itunes.apple.com/search?entity=album&limit=10&term={q}")
+        url = f"https://itunes.apple.com/search?entity=album&limit=10&term={q}"
+        d = self._guardada(url) or self._json("itunes", url)
         if d is None:
-            return {}
+            return self.cache.get(k, {})
         mejor, puntos = None, 0.0
         for a in d.get("results", []):
             st, sa = similitud(a.get("collectionName"), titulo), similitud(a.get("artistName"), artista)
@@ -217,8 +219,12 @@ class Extras:
                 mejor, puntos = a, st + sa
         res = {}
         if mejor:
+            arte = mejor.get("artworkUrl100") or ""
             res = {"url": mejor.get("collectionViewUrl"), "genero": mejor.get("primaryGenreName"),
-                   "pistas": mejor.get("trackCount"), "fecha": (mejor.get("releaseDate") or "")[:10]}
+                   "pistas": mejor.get("trackCount"), "fecha": (mejor.get("releaseDate") or "")[:10],
+                   # J1: la portada de Apple (la de 100 px se puede pedir de otros tamaños cambiando "100x100bb")
+                   "portada": arte.replace("100x100bb", "250x250bb") if "100x100bb" in arte else None,
+                   "portada_grande": arte.replace("100x100bb", "1000x1000bb") if "100x100bb" in arte else None}
         self.cache[k] = res
         return res
 
@@ -319,6 +325,11 @@ def main():
                       for e in ex.discogs(d.get("enlaces", {}).get("discogs"), enl_art.get("discogs"), d["titulo"])]
         if cfg.get("lastfm", {}).get("activo"):
             extra += [{"etiqueta": e, "origen": "lastfm"} for e in ex.lastfm(d["artista"], d["titulo"])]
+        if usar_itunes and not d.get("portada"):     # J1: sin portada, la de Apple
+            it = ex.itunes(d["artista"], d["titulo"])
+            if it.get("portada"):
+                d["portada"], d["portada_origen"] = it["portada"], "apple"
+                d.setdefault("enlaces", {}).setdefault("apple", it.get("url"))
         if usar_itunes:                          # solo a los que siguen sin subgénero (va a 20/min)
             it = ex.itunes(d["artista"], d["titulo"])
             if it:

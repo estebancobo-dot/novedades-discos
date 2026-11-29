@@ -176,7 +176,8 @@ def test_deezer_tipo_y_umbral(tmp_path):
 def test_itunes_genero_y_servicio_bloqueado(tmp_path):
     ex = Extras(Nav(lambda u: {"results": [{"collectionName": "Pieces", "artistName": "Ian Noe", "primaryGenreName": "Country",
                                             "trackCount": 11, "releaseDate": "2026-09-05T07:00:00Z"}]}), {}, str(tmp_path / "x.json"))
-    assert ex.itunes("Ian Noe", "Pieces") == {"url": None, "genero": "Country", "pistas": 11, "fecha": "2026-09-05"}
+    assert ex.itunes("Ian Noe", "Pieces") == {"url": None, "genero": "Country", "pistas": 11, "fecha": "2026-09-05",
+                                              "portada": None, "portada_grande": None}     # sin portada en la respuesta
     ex2 = Extras(Nav(lambda u: Bloqueado("itunes: 403")), {}, str(tmp_path / "y.json"))
     assert ex2.itunes("A", "B") == {} and "itunes" in ex2.bloqueos
     ex2.itunes("C", "D")
@@ -279,3 +280,22 @@ def test_sello_y_fecha_de_deezer_solo_del_disco_completo():
     d = base(sello="Propio")                         # lo que ya hay no se cambia
     completar_con_deezer(d, Ex({"tipo": "album", "sello": "Otro", "fecha": "2026-11-20"}), {})
     assert d["sello"] == "Propio" and d["fecha"] == "2026-11-20"
+
+
+def test_itunes_da_la_portada_en_tamanos(tmp_path):
+    """J1: la portada de Apple (artworkUrl100) se guarda en 250 px para la tarjeta y 1000 px para la ficha."""
+    import json
+    from scraper.enriquecer import Extras
+
+    class Resp:
+        estado = 200
+        texto = json.dumps({"results": [{"collectionName": "Sun Creek", "artistName": "Jolene Marie",
+                                         "collectionViewUrl": "https://music.apple.com/us/album/1", "trackCount": 10,
+                                         "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/a/b.jpg/100x100bb.jpg"}]})
+
+    class Nav:
+        def get(self, url, acepta=None):
+            return Resp()
+
+    it = Extras(Nav(), {}, str(tmp_path / "c.json")).itunes("Jolene Marie", "Sun Creek")
+    assert it["portada"].endswith("/250x250bb.jpg") and it["portada_grande"].endswith("/1000x1000bb.jpg")

@@ -407,6 +407,8 @@ def srcset_portada(url: str | None) -> str | None:
         return f"{url} 250w, {url[:-3]}500 500w"
     if "dzcdn.net" in url and "/250x250-" in url:
         return ", ".join(f"{url.replace('/250x250-', f'/{n}x{n}-')} {n}w" for n in (250, 350, 500))
+    if "mzstatic.com" in url and "/250x250bb" in url:
+        return ", ".join(f"{url.replace('/250x250bb', f'/{n}x{n}bb')} {n}w" for n in (250, 350, 500))
     m = re.search(r"(bcbits\.com/img/.*)_2\.(jpg|png)$", url)
     return f"{url} 350w, {url[: m.start()] + m.group(1)}_16.{m.group(2)} 700w" if m else None
 
@@ -444,7 +446,7 @@ def _idiomas_en_html(base: str, idiomas: list[str], defecto: str) -> None:
             f.write(nuevo)
 
 
-_RX_LIGERA = re.compile(r"dzcdn\.net|coverartarchive\.org|bcbits\.com")
+_RX_LIGERA = re.compile(r"dzcdn\.net|coverartarchive\.org|bcbits\.com|mzstatic\.com")
 
 
 def _orden_semana(d: dict) -> tuple:
