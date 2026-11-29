@@ -141,3 +141,21 @@ def test_titulares_de_noticia_no_son_discos():
     for t in ("Filth – Death Exhibition", "Mega Colossus – Watch Out!", "Varg – Live at Wolfszeit Festival 2024",
               "Iommi – From the Dark", "U2 – Carnaval de Luz"):
         assert not rx.search(t), t
+
+
+def test_direcciones_por_anio_desde_la_ventana():
+    import datetime as dt
+    from scraper.lectores import _urls
+    cfg = {"_anio_ventana": 2025, "paginacion": {"anios": {
+        "plantillas": ["https://x/List_of_{anio}_albums_(Jan)", "https://x/List_of_{anio}_albums_(Jul)"],
+        "desde": "ventana", "hasta": "siguiente"}}}
+    u = _urls(cfg, dt.date(2026, 11, 29))
+    assert u[0] == "https://x/List_of_2025_albums_(Jan)" and u[-1] == "https://x/List_of_2027_albums_(Jul)" and len(u) == 6
+
+
+def test_cargar_2025_es_cambiar_un_numero():
+    from scraper.config import cargar_config, cargar_fuentes
+    config = cargar_config()
+    config["ventana"] = {**config["ventana"], "anios_completos": [2025, 2026]}
+    wiki = next(f for f in cargar_fuentes(config) if f["id"] == "wikipedia")
+    assert wiki["_anio_ventana"] == 2025

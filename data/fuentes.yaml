@@ -66,6 +66,7 @@ fuentes:
   lector: texto
   fecha_es: lanzamiento
   anio_desde_publicacion: true      # las fechas no traen año: se toma el de la página
+  anio_escrito: "el nombre de cada artículo cambia cada año y cada semestre: para otro año se añade su dirección aquí"
   urls:
     - https://savingcountrymusic.com/release-radar-most-anticipated-new-country-albums-for-2026/
     - https://savingcountrymusic.com/release-radar-most-anticipated-new-albums-for-2nd-half-of-2026/
@@ -324,7 +325,7 @@ fuentes:
   nota: '(?P<nota>\b\d{1,2}(?:\.\d)?\s?/\s?10\b|\b[1-5](?:\.5)?\s?/\s?5\b)'
 
 - id: loudwire
-  nombre: Loudwire – 2026 Hard Rock + Metal Release Calendar
+  nombre: Loudwire – Hard Rock + Metal Release Calendar
   web: https://loudwire.com
   familia: hardrock
   rol: listado
@@ -332,9 +333,8 @@ fuentes:
   familia_sin_subgenero: rockmetal
   lector: texto
   fecha_es: lanzamiento
-  urls:
-    - https://loudwire.com/2026-hard-rock-metal-album-release-calendar/
-    - https://loudwire.com/2027-hard-rock-metal-album-release-calendar/
+  # un calendario por año: del primero de la ventana (data/config.yaml) al año que viene
+  paginacion: {anios: {plantilla: "https://loudwire.com/{anio}-hard-rock-metal-album-release-calendar/", desde: ventana, hasta: siguiente}}
   texto:
     marcas: {"em, i": "«»", "strong, b": ["**", "**"]}
   cabecera_fecha: '^\*\*\s*(?P<fecha>{{MES}}\s+\d{1,2},\s+\d{4})\s*\*\*'
@@ -418,17 +418,20 @@ fuentes:
 
 - id: wikipedia
   nombre: Wikipedia – List of albums
-  web: https://en.wikipedia.org/wiki/List_of_2026_albums
+  web: https://en.wikipedia.org/wiki/Lists_of_albums
   familia: todas
   rol: listado
   mixta: true
   lector: texto
   fecha_es: lanzamiento
   anio_desde_url: 'List_of_(\d{4})_albums'
-  urls:
-    - "https://en.wikipedia.org/wiki/List_of_2026_albums_(July%E2%80%93December)"
-    - "https://en.wikipedia.org/wiki/List_of_2026_albums_(January%E2%80%93June)"
-    - "https://en.wikipedia.org/wiki/List_of_2027_albums_(January%E2%80%93June)"
+  # dos páginas por año (enero–junio y julio–diciembre), del primero de la ventana al año que viene
+  paginacion:
+    anios:
+      plantillas: ["https://en.wikipedia.org/wiki/List_of_{anio}_albums_(January%E2%80%93June)",
+                   "https://en.wikipedia.org/wiki/List_of_{anio}_albums_(July%E2%80%93December)"]
+      desde: ventana
+      hasta: siguiente
   texto:
     selector: .mw-parser-output
     marcas: {"i": "«»"}
@@ -896,6 +899,7 @@ fuentes:
   rol: lista_anual
   lector: texto
   anio_desde_url: 'albums-of-(\d{4})'
+  anio_escrito: "la dirección lleva el día de publicación: para otro año se añade aquí"
   urls: ["https://www.countryuniverse.net/2026/01/31/the-forty-best-country-albums-of-2025/"]
   texto:
     selector: article
@@ -910,6 +914,7 @@ fuentes:
   rol: lista_anual
   lector: texto
   anio_desde_url: 'albums-of-(\d{4})'
+  anio_escrito: "la dirección lleva el día de publicación: para otro año se añade aquí"
   urls: ["https://rushonrock.com/2025/12/21/the-best-melodic-rock-albums-of-2025/"]
   texto:
     marcas: {"em, i": "«»", "h2, h3, h4": ["##", ""]}
@@ -938,6 +943,7 @@ fuentes:
   rol: lista_anual
   lector: texto
   anio_desde_url: 'anio=(\d{4})'
+  anio_escrito: "es una entrada del blog sin el año en la dirección (?p=número): para otro año se añade aquí"
   urls: ["https://getreadytorock.me.uk/blog/?p=105829#anio=2025"]
   texto:
     marcas: {"strong, b": ["**", "**"]}
@@ -1085,6 +1091,7 @@ fuentes:
   rol: lista_anual
   lector: texto
   anio_desde_url: 'albums-of-(\d{4})'
+  anio_escrito: "la dirección lleva el día de publicación: para otro año se añade aquí"
   urls: ["https://rushonrock.com/2026/01/10/the-best-blues-albums-of-2025/"]
   texto:
     marcas: {"em, i": "«»", "h2, h3, h4": ["##", ""]}

@@ -375,9 +375,15 @@ def listas_anuales(c):
 @comprobacion
 def anios_por_plantilla(c):
     """Cargar otro año debe ser cambiar un número: ninguna fuente con un año escrito a mano en sus direcciones."""
-    malas = [f"{f['id']}: {u}" for f in c.fuentes.values() for u in f.get("urls", [])
-             if re.search(r"(?<!\d)20\d\d(?!\d)", u) and "{anio}" not in u]
-    return R("fallo" if malas else "ok", len(malas), "direcciones con el año escrito a mano", malas)
+    con_anio = [(f, u) for f in c.fuentes.values() if f.get("activa", True) for u in f.get("urls", [])
+                if re.search(r"(?<!\d)20\d\d(?!\d)", u) and "{anio}" not in u]
+    malas = [f"{f['id']}: {u}" for f, u in con_anio if not f.get("anio_escrito")]
+    # excepciones con motivo (anio_escrito): artículos cuyo nombre no sigue un patrón; para otro año se añaden a mano
+    conocidas = sorted({f"{f['id']}: {f['anio_escrito']}" for f, u in con_anio if f.get("anio_escrito")})
+    if malas:
+        return R("fallo", len(malas), "direcciones con el año escrito a mano", malas)
+    return R("aviso" if conocidas else "ok", len(conocidas),
+             "fuentes por año con plantilla; excepciones con motivo (se añade su dirección cada año)", conocidas)
 
 
 # ---------------------------------------------------------------- datos por disco

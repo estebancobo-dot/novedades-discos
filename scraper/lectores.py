@@ -198,13 +198,18 @@ def _urls(cfg: dict, hoy: dt.date | None = None, desde: dt.date | None = None) -
     if pag.get("plantilla"):
         for n in range(int(pag.get("desde", 2)), int(pag.get("hasta", 3)) + 1):
             urls.append(pag["plantilla"].format(n=n))
-    an = pag.get("anios")        # {plantilla: "...{anio}...", desde: 2016, hasta: "actual"}
+    an = pag.get("anios")        # {plantilla(s): "...{anio}...", desde: 2016 | ventana, hasta: "actual"}
     if an:
         hoy_ = hoy or dt.date.today()
-        h = str(an.get("hasta", "actual"))      # "actual", "anterior" (año cerrado) o un año
-        hasta_a = hoy_.year if h == "actual" else hoy_.year - 1 if h == "anterior" else int(h)
-        for a in range(int(an.get("desde", hasta_a)), hasta_a + 1):
-            urls.append(an["plantilla"].format(anio=a))
+        h = str(an.get("hasta", "actual"))      # "actual", "anterior" (año cerrado), "siguiente" o un año
+        hasta_a = {"actual": hoy_.year, "anterior": hoy_.year - 1, "siguiente": hoy_.year + 1}.get(h) or int(h)
+        # "ventana": el primer año de la ventana de data/config.yaml (cargar 2025 = poner 2025 en anios_completos)
+        d = an.get("desde", hasta_a)
+        desde_a = int(cfg.get("_anio_ventana", hoy_.year)) if str(d) == "ventana" else int(d)
+        plantillas = an.get("plantillas") or [an["plantilla"]]
+        for a in range(desde_a, hasta_a + 1):
+            for pl in plantillas:
+                urls.append(pl.format(anio=a))
             for n in range(2, int(an.get("paginas", 1)) + 1):     # páginas dentro de cada año
                 urls.append(an["plantilla_pagina"].format(anio=a, n=n))
     fx = pag.get("fechas")

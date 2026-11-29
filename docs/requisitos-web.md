@@ -28,7 +28,7 @@ nota se ve sin abrir nada y no hay ruido**.
 
 | ID | Requisito | Referencia | Estado | Prio |
 |---|---|---|---|---|
-| A1 | Abrir en **"Esta semana"** (de viernes a jueves) con discos ya publicados | NMT | ❌ abre con "Próximamente" | P1 |
+| A1 | Abrir en **"Esta semana"** (de viernes a jueves) con discos ya publicados | NMT | ❌ abre con "Próximamente" | P1 | **Cargar un año entero** (p. ej. 2025) cambiando solo la configuración | `ventana.anios_completos: [2025, 2026]` en `data/config.yaml` y ejecutar la Action en modo "completa". Wikipedia y Loudwire ya van **por plantilla desde el primer año de la ventana** (`desde: ventana`), igual que el radar de MusicBrainz y Deezer, las listas de fin de año y los archivos paginados. Quedan 5 artículos sueltos (radares de Saving Country Music y 4 listas con la fecha en la dirección): su dirección de cada año se añade en `data/fuentes.yaml`, con el motivo anotado (`anio_escrito`). Las fuentes que solo publican RSS no llegan tan atrás: la cobertura de 2025 será menor y se medirá por mes | 🟡 casi |
 | A2 | Secciones: Esta semana · Destacados (mejor nota / más reseñas) · Recientes · Próximos | NMT | ❌ | P1 |
 | A3 | Cada sección con "ver todo ›" | NMT | ✅ | P2 |
 | A4 | Próximos lanzamientos aparte, en lista compacta por fecha (sin cuadros grandes) | NMT | ❌ | P1 |

@@ -28,8 +28,14 @@ def cargar_fuentes(config: dict) -> list[dict]:
     from . import lectores
     lectores.MACROS.clear()
     lectores.MACROS.update({k: str(v) for k, v in (datos.get("macros") or {}).items()})
+    # primer año de la ventana (para las direcciones por año con "desde: ventana")
+    import datetime as _dt
+    hoy = _dt.date.today()
+    v = config.get("ventana") or {}
+    mes = hoy.month - int(v.get("meses_atras", 0))
+    primero = min([int(a) for a in (v.get("anios_completos") or [])] + [hoy.year + (mes - 1) // 12])
     fuentes = []
     for f in datos.get("fuentes", []):
         if f.get("activa", True):
-            fuentes.append(f)
+            fuentes.append({**f, "_anio_ventana": primero})
     return fuentes
