@@ -288,7 +288,7 @@ Búsqueda de fuentes especializadas para las familias sin ninguna (aviso `fuente
 | Fuente | Familia | Estado | Notas |
 |---|---|---|---|
 | **Punktastic** | Punk y garage (mixta) | ✅ `punktastic` | Reseñas `Artista – ‘TÍTULO’`; también metal y rock alternativo: cada disco entra solo con su subgénero. Sin nota numérica |
-| The Line of Best Fit | Indie | ⬜ pendiente | Permite leer, pero titula las reseñas con frases ("X mine suburbia for gold on Y") y su RSS mezcla noticias: hace falta filtrar por la dirección (`/albums/`) y emparejar por mención |
+| **The Line of Best Fit** | Indie | ✅ `tlobf` | Listado `/albums?page=N` (20 páginas). Sus titulares son frases ("X mine suburbia for gold on Y"): cada uno es una **mención** que se empareja con un disco ya conocido por otra fuente (artista y título dentro del titular). Suma reseñas, no descubre discos. Sin nota en el listado |
 | DIY | Indie | ❌ | Su `robots.txt` prohíbe leer a cualquier robot (el grupo `User-agent: *` comparte `Disallow: /`) |
 | Under the Radar | Indie | ❌ | `robots.txt` como DIY y **captcha** (403): no se intenta |
 | Louder Than War | Punk, post-punk, indie | ⚠️ captcha desde el 29-nov | Ya era fuente; ahora responde con captcha de SiteGround: se deja y se avisa |

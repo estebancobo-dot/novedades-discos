@@ -578,6 +578,21 @@ fuentes:
     # "Trivium – ‘CROWN IN THE GRAVE’" (las crónicas de conciertos llevan "@" o "LIVE:")
     - '^(?P<artista>[^@\n]{1,80}?)\s*[–-]\s*[‘''"“](?P<titulo>.{1,120}?)[’''"”]\s*$'
 
+- id: tlobf
+  nombre: The Line of Best Fit – reseñas (indie)
+  web: https://www.thelineofbestfit.com
+  familia: indiepop
+  rol: resena
+  mixta: true          # indie de todo tipo (también electrónica, pop, rap): solo suma reseñas a discos ya conocidos
+  lector: texto
+  # robots.txt permite leer; sin verificación anti-bots (29-nov-2026). Sus titulares son frases ("X mine suburbia
+  # for gold on Y"): cada uno es una mención que se empareja con un disco que ya tenga artista y título.
+  urls: [https://www.thelineofbestfit.com/albums]
+  paginacion: {plantilla: "https://www.thelineofbestfit.com/albums?page={n}", desde: 2, hasta: 20}
+  texto: {enlaces: true, selector: "a[href*='/albums/']"}
+  patrones:
+    - '⟦(?P<url>https://www\.thelineofbestfit\.com/albums/[a-z0-9-]+)⟧\s*(?P<mencion>[^⟦\n]{12,200})'
+
 - id: quietus
   nombre: The Quietus
   web: https://thequietus.com
