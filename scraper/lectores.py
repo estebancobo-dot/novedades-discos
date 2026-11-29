@@ -43,6 +43,7 @@ class Item:
     resenas_extra: list = field(default_factory=list)   # reseñas citadas: [{"medio", "nota"}]
     fecha_publicacion: dt.date | None = None
     etiquetas: list[str] = field(default_factory=list)
+    frase: str | None = None       # reseñas: primeras frases de la entrada del medio (su extracto en el RSS)
 
 
 @dataclass
@@ -312,6 +313,9 @@ def leer_rss(nav, cfg, hoy, desde=None) -> ResultadoFuente:
             cats = [limpiar(c.get_text()) for c in e.find_all("category")]
             contenido = _txt(e, "encoded") or _txt(e, "description") or _txt(e, "content") or ""
             texto_cont = BeautifulSoup(contenido, "lxml").get_text(" ") if "<" in contenido else contenido
+            # el extracto (description) es lo que el medio elige mostrar; si no hay, el principio del texto
+            extracto = _txt(e, "description") or _txt(e, "summary") or contenido
+            extracto = BeautifulSoup(extracto, "lxml").get_text(" ") if "<" in extracto else extracto
             for pat in patrones:
                 m = pat.search(titulo)
                 if not m:
@@ -333,6 +337,8 @@ def leer_rss(nav, cfg, hoy, desde=None) -> ResultadoFuente:
                     if mn:
                         it.nota = limpiar(mn.groupdict().get("nota") or mn.group(0))
                 _aplicar_campos(it, cfg.get("campos_contenido"), texto_cont, hoy)
+                if cfg.get("rol") == "resena":
+                    it.frase = primera_frase(extracto)
                 res.items.append(it)
                 break
         if _todo_antiguo(fechas_pag, desde):
@@ -370,6 +376,36 @@ def _seguir_detalles(nav, cfg, res: ResultadoFuente, hoy, desde=None):
                 nuevos.append(it)
             parar = isinstance(e, Bloqueado)
     res.items = nuevos
+
+
+# Lo que no es parte de la reseña en los extractos de los RSS (WordPress y similares).
+_RX_COLA = re.compile(r"(?is)(\bthe post\b.{0,200}\bappeared first on\b.*|\[(?:…|\.\.\.|&hellip;)\]\s*$|"
+                      r"\b(?:continue|keep) reading\b.*|\bread (?:the full|more)\b.*)$")
+_RX_METADATO = re.compile(r"(?i)^(rating|score|label|release[ds]?(?: date)?|out now|format|genre|tracklist|"
+                          r"producer|produced by|written by|by)\b[^.]{0,80}\.?$|^\W*\d(?:\.\d)?\s*/\s*\d+")
+
+
+def primera_frase(texto: str | None, minimo: int = 60, maximo: int = 280) -> str | None:
+    """Primeras frases del extracto de una reseña (lo que el propio medio publica en su RSS), sin datos de
+    ficha ("Label: …", "Rating: 4/5") ni colas ("The post … appeared first on …"). Hasta `maximo` letras."""
+    if not texto:
+        return None
+    t = re.sub(r"\s+", " ", html.unescape(texto)).strip()
+    t = _RX_COLA.sub("", t).strip()
+    frases = [f.strip() for f in re.split(r"(?<=[.!?…])\s+(?=[\"“‘'(A-Z0-9])", t) if f.strip()]
+    salida = ""
+    for f in frases:
+        if not salida and (_RX_METADATO.search(f) or len(f) < 12):
+            continue
+        salida = f"{salida} {f}".strip()
+        if len(salida) >= minimo:
+            break
+    if len(salida) > maximo:
+        salida = salida[:maximo].rsplit(" ", 1)[0]
+    salida = salida.rstrip(",;:–- ")
+    if salida and salida[-1] not in ".!?…\"”’)":
+        salida += "…"                     # extracto cortado por el propio medio
+    return salida if len(salida) >= 30 else None
 
 
 def _txt(e, nombre):

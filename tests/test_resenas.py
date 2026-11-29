@@ -33,3 +33,21 @@ def test_lee_y_fusiona_sin_duplicar_medios():
 def test_pagina_que_no_responde_no_rompe_nada():
     cfg = cargar_config()["enriquecimiento"]["resenas_agregadores"][0]
     assert leer_agregador(Nav(estado=404), "u", cfg) is None
+
+
+def test_primera_frase_de_la_resena():
+    from scraper.lectores import primera_frase
+    # cola de WordPress fuera y extracto cortado por el medio → "…"
+    assert primera_frase("Twenty-three years ago, ROSETTA congregated for the first time in a 1920s church "
+                         "sanctuary on the outskirts of Philadelphia to The post ALBUM REVIEW: Temporal Lapse – Rosetta "
+                         "appeared first on Distorted Sound Magazine .") == (
+        "Twenty-three years ago, ROSETTA congregated for the first time in a 1920s church sanctuary on the "
+        "outskirts of Philadelphia to…")
+    # frases cortas: se juntan hasta tener una idea completa; datos de ficha fuera
+    assert primera_frase("Label: Nuclear Blast. Randy Travis has a new album out. Well, sort of. It works.").startswith(
+        "Randy Travis has a new album out. Well, sort of.")
+    assert primera_frase("A modern folk classic recorded on the shores of the Huon River in Tasmania. Every year [...]") == \
+        "A modern folk classic recorded on the shores of the Huon River in Tasmania."
+    assert primera_frase("Short.") is None and primera_frase(None) is None
+    largo = primera_frase("word " * 200)
+    assert len(largo) <= 281 and largo.endswith("…")

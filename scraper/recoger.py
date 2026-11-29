@@ -25,7 +25,7 @@ from .bandcamp import Bandcamp
 from .clasificar import Taxonomia, cargar_mapeo
 from .config import RAIZ, cargar_config, cargar_fuentes, cargar_yaml, ruta
 from .http import Navegador, guardar_json
-from .lectores import Item, ResultadoFuente, leer_fuente
+from .lectores import Item, ResultadoFuente, leer_fuente, primera_frase
 from .musicbrainz import MusicBrainz
 from .util import clave, limpiar, normalizar, parse_fecha, restar_meses
 
@@ -488,9 +488,16 @@ def _anadir_fuente(disco, it: Item, por_id):
     if not any(x["id"] == f["id"] for x in disco["fuentes"]):
         disco["fuentes"].append({"id": f["id"], "nombre": f["nombre"], "rol": f.get("rol"), "url": it.url or f.get("web"),
                                  "fecha": _iso(it.fecha_publicacion or (it.fecha if it.fecha_tipo != "lanzamiento" else None))})
-    if f.get("rol") == "resena" and not it.resenas_extra and not any(r["fuente"] == f["id"] for r in disco["resenas"]):
-        disco["resenas"].append({"fuente": f["id"], "nombre": f["nombre"], "url": it.url, "nota": it.nota,
-                                 "fecha": _iso(it.fecha_publicacion or it.fecha)})
+    if f.get("rol") == "resena" and not it.resenas_extra:
+        if not it.frase and it.extra:       # lectores de páginas: la descripción de la entrada
+            it.frase = primera_frase(it.extra)
+        previa = next((r for r in disco["resenas"] if r["fuente"] == f["id"]), None)
+        if not previa:
+            disco["resenas"].append({"fuente": f["id"], "nombre": f["nombre"], "url": it.url, "nota": it.nota,
+                                     "fecha": _iso(it.fecha_publicacion or it.fecha),
+                                     **({"frase": it.frase} if it.frase else {})})
+        elif it.frase and not previa.get("frase"):
+            previa["frase"] = it.frase          # una lectura nueva completa la reseña guardada antes
     for rx in it.resenas_extra:      # reseñas de otros medios citadas por un agregador
         clave_r = f"{f['id']}:{normalizar(rx['medio'])}"
         if not any(r["fuente"] == clave_r for r in disco["resenas"]):
