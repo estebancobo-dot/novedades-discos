@@ -181,17 +181,17 @@ nota se ve sin abrir nada y no hay ruido**.
 
 ## Plan, en orden
 
-Cada fase: se construye → **capturas al usuario** → OK → se publica (al subir a `main` se publica solo).
+Cada fase: se construye → comprobaciones automáticas de cada requisito → `python -m scraper.validar --fase WN` en verde → se publica (al subir a `main` se publica solo). Las capturas se envían al usuario como información (29-nov: lo valora Claude contra los requisitos, no el usuario).
 
 | Fase | Qué | Requisitos | Cómo se valida |
 |---|---|---|---|
 | **P-a** (a la vez que W1) | Auditoría "¿perdemos discos?" y validación automática con la muestra de referencia | P3, P4 | Sección nueva del informe con los que faltan y por qué; aviso en la Action |
-| **W1** | Portada y tarjeta nuevas; identidad propia; tipografía | A1–A11, B1–B5, I1–I4 | Capturas móvil/escritorio; pruebas K2 |
-| **W2** | Página del disco nueva, al estilo Metacritic: nota grande con palabra, barra positivas/mixtas/negativas, reseñas como tarjetas con frase; **web en español e inglés** | C1–C7, C13, C15–C19, J2, L1–L5 | Capturas de 3 discos (con nota, sin nota, sin portada) en los dos idiomas |
-| **W3** | Lo mejor del año en lista numerada; lo mejor del mes y la semana | F1, F3 | Captura del top 2026 |
-| **W4** | Portadas al 95 % (automático en la recogida semanal) | J1 | Cifra en el informe |
-| **W5** | Página de artista; seguir artistas; escuchados y favoritos | D1, D4, G2–G4 | Capturas |
-| **W6** | Canciones, más del artista, periodo semana/30/90 días | C10, C11, E1, J3 | Capturas |
-| W7 | Extras: país, popularidad, discografía, comprar | D2, D3, E4, C9, J4–J6 | — |
+| **W1** | Portada y tarjeta nuevas; identidad propia; tipografía | A1–A11, B1–B5, I1–I4 | `validar --fase W1` (prueba en navegador + capturas) |
+| **W2** | Página del disco nueva, al estilo Metacritic: nota grande con palabra, barra positivas/mixtas/negativas, reseñas como tarjetas con frase; **web en español e inglés** | C1–C7, C13, C15–C19, J2, L1–L6 | `validar --fase W2` (prueba en navegador en ES y EN + datos) |
+| **W3** | Lo mejor del año en lista numerada; lo mejor del mes y la semana; imprescindibles del mes | F1, F3, F7 | `validar --fase W3` |
+| **W4** | Portadas al 95 % (automático en la recogida semanal); cargar otro año cambiando un número | J1, P1 | `validar --fase W4` |
+| **W5** | Página de artista; seguir artistas; escuchados y favoritos | D1, D4, G2–G4 | `validar --fase W5` |
+| **W6** | Canciones, más del artista, periodo semana/30/90 días, tabla ordenable | C10, C11, E1, E9, J3 | `validar --fase W6` |
+| W7 | Extras: país, popularidad, discografía, comprar, estados de ánimo, un disco por artista, tal día como hoy | D2, D3, E4, C9, C20, F6, F8, J4–J6 | `validar --fase W7` |
 
 W1–W3 son las que convierten la web en algo útil y profesional; W4 en adelante la completan.
