@@ -197,11 +197,16 @@ def main():
     tax.ignorar.discard("")
     desconocidas, ejemplo = Counter(), {}
     quedan = []
+    rx_no_disco = re.compile(config["reglas"]["no_es_disco"]) if config["reglas"].get("no_es_disco") else None
     for d in discos:
         if not (ventana[0] <= d["fecha"] <= ventana[1]):
             descartados.append({"artista": d["artista"], "titulo": d["titulo"], "fuentes": [x["id"] for x in d["fuentes"]],
                                 "motivo": f"clasificación: fuera de la ventana {ventana[0]} – {ventana[1]} ({d['fecha']})",
                                 "fecha": d["fecha"]})
+            continue
+        if rx_no_disco and rx_no_disco.search(f"{d['artista']} – {d['titulo']}"):     # también se mira en la recogida
+            descartados.append({"artista": d["artista"], "titulo": d["titulo"], "fuentes": [x["id"] for x in d["fuentes"]],
+                                "motivo": "no es un disco: titular de noticia (estreno, fichaje, anuncio)", "fecha": d["fecha"]})
             continue
         r = clasificar_disco(d, tax, mapeo, desconocidas, ejemplo)
         subs = r["subgeneros"]

@@ -101,6 +101,20 @@ def sin_ep(c):
 
 
 @comprobacion
+def titulos_de_noticia(c):
+    """R41: en la web solo hay discos. Fallo si pasa algo que la regla reglas.no_es_disco descarta; aviso con
+    ejemplos si aparecen palabras de titular (validacion.titulos_sospechosos), para ampliar la regla."""
+    rx_regla = re.compile(c.config["reglas"]["no_es_disco"]) if c.config["reglas"].get("no_es_disco") else None
+    rx_sosp = re.compile(c.umb["titulos_sospechosos"]) if c.umb.get("titulos_sospechosos") else None
+    texto = lambda d: f"{d['artista']} – {d['titulo']}"
+    colados = [texto(d) for d in c.discos if rx_regla and rx_regla.search(texto(d))]
+    dudosos = [texto(d) for d in c.discos if rx_sosp and rx_sosp.search(texto(d)) and texto(d) not in colados]
+    if colados:
+        return R("fallo", len(colados), "titulares de noticia publicados como discos", colados)
+    return R("aviso" if dudosos else "ok", len(dudosos), "títulos con palabras de titular (revisar si son discos)", dudosos)
+
+
+@comprobacion
 def sin_reediciones(c):
     rx = [re.compile(x) for x in (c.config["reglas"].get("reedicion"), (c.config.get("consolidacion") or {}).get("titulo_no_nuevo")) if x]
     malos = [d for d in c.discos if any(r.search(d["titulo"]) for r in rx)]

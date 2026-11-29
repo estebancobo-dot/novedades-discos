@@ -40,6 +40,12 @@ requisitos:
   capa: reglas
   comprobaciones:
   - sin_ep
+- id: R41
+  texto: 'Solo discos: nada de titulares de noticia (estrenos de canciones, fichajes, anuncios)'
+  origen: docs/requisitos.md
+  capa: reglas
+  comprobaciones:
+  - titulos_de_noticia
 - id: R5
   texto: Descartar reediciones / remasters
   origen: docs/requisitos.md

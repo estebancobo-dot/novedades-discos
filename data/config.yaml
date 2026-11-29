@@ -92,6 +92,9 @@ reglas:
   similitud_minima: 0.86
   # Títulos que significan "se llama como el artista".
   titulo_homonimo: '(?i)^(self[- ]?titled|s/t)$'
+  # Titulares de noticia que no son discos (estreno de una canción, fichaje por un sello, anuncio…): se descartan
+  # con su motivo. Buscado en artista y título (Twangville "X – a Premiere from Y", KLOF "… signs to Domino").
+  no_es_disco: '(?i)(\b(song |video )?premiere\b|\bsigns? (to|with)\b|\bannounced?\b|\bvideo pr(emiere)?\b|\bbonus \w+ video\b|\bspecial \(#\d+\)|\bto be given a (global )?release\b)'
   # Número de canciones mencionado en una descripción ("13-song record", "five-song EP").
   pistas_en_texto: '(?i)\b(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)[- ](?:song|track)s?\b'
   # Discos que solo vienen de fuentes generalistas ("mixtas"): si la descripción
@@ -167,6 +170,9 @@ rutas:
 
 # Validación automática de todas las capas (scraper/validar.py). Umbrales de cada comprobación.
 validacion:
+  # Palabras que delatan un titular de noticia colado como disco (aviso semanal con ejemplos, para ampliar
+  # reglas.no_es_disco si aparece un patrón nuevo). Incluye casos dudosos a propósito: se revisan por el aviso.
+  titulos_sospechosos: '(?i)\b(premiere|announce[sd]?|signs? (to|with)|exhibition announced|interview|playlist|tour dates|giveaway|first listen|track by track|obituary|dies at|has died|documentary|video)\b'
   discos_min_por_familia: 20
   discos_min_por_mes: 30            # cada mes de los años completos
   fuentes_min_por_familia: 5
