@@ -81,10 +81,10 @@ nota se ve sin abrir nada y no hay ruido**.
 
 | ID | Requisito | Referencia | Estado | Prio |
 |---|---|---|---|---|
-| D1 | Página del artista con sus discos | NMT | ❌ (hoy solo filtra) | P2 |
+| D1 | Página del artista con sus discos | NMT | ✅ 29-nov (`?artista=`; desde la ficha y las sugerencias) | P2 |
 | D2 | Origen ("de Nashville, EE. UU.") | NMT | ❌ | P3 |
 | D3 | Discografía: álbumes, EP, directos | NMT | ❌ | P3 |
-| D4 | Seguir al artista → sus novedades arriba en la portada | NMT | 🟡 "De tus artistas" | P2 |
+| D4 | Seguir al artista → sus novedades arriba en la portada | NMT | ✅ 29-nov («De los artistas que sigues», arriba en la portada) | P2 |
 
 ## 5. Descubrir (listado completo)
 
@@ -121,7 +121,7 @@ nota se ve sin abrir nada y no hay ruido**.
 | G1 | Escuchar luego | NMT | ✅ ("Mi lista") | — |
 | G2 | Escuchados | NMT | ❌ | P2 |
 | G3 | Favoritos | NMT | ❌ | P2 |
-| G4 | Seguir artistas | NMT | 🟡 | P2 |
+| G4 | Seguir artistas | NMT | ✅ 29-nov (botón Seguir en la ficha y en la página del artista) | P2 |
 | G5 | RSS y calendario | NMT | ✅ | — |
 
 ## 8. Diseño

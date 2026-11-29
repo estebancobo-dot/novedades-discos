@@ -523,15 +523,16 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   const idx = await p.evaluate(a => [...document.querySelectorAll('#sugerencias [role=option]')].findIndex(li => li.dataset.artista === a), sug.artista);
   for (let i = 0; i <= idx; i++) await p.keyboard.press('ArrowDown');
   await p.keyboard.press('Enter'); await p.waitForTimeout(400);
-  const trasArtista = { q: await p.inputValue('#q'), cerrada: await p.locator('#sugerencias').isHidden(),
+  await p.locator('.artista-cab .a-nombre').waitFor({ timeout: 8000 }).catch(() => {});
+  const trasArtista = { nombre: await p.locator('.artista-cab .a-nombre').innerText().catch(() => ''), cerrada: await p.locator('#sugerencias').isHidden(),
     tarjetas: await p.locator('#contenido .tarjeta').count() };
   // un disco por su título abre su ficha
   await p.fill('#q', sug.disco.q);
   await p.locator(`#sugerencias:not([hidden]) [data-id="${sug.disco.id}"]`).first().waitFor({ timeout: 8000 }).catch(() => {});
   await p.locator(`#sugerencias [data-id="${sug.disco.id}"]`).first().click().catch(() => {});
   const abreDisco = await p.locator(`dialog#ficha[open][data-id="${sug.disco.id}"]`).waitFor({ timeout: 10000 }).then(() => true).catch(() => false);
-  comprobar(sugArt && aria === 'true' && trasArtista.q === sug.artista && trasArtista.cerrada && trasArtista.tarjetas >= sug.n && abreDisco,
-    `buscador con sugerencias: «${sug.artista.slice(0, 5)}» sugiere ${sug.artista} (teclado) y un título abre su disco`, 'U9');
+  comprobar(sugArt && aria === 'true' && trasArtista.nombre === sug.artista && trasArtista.cerrada && trasArtista.tarjetas >= sug.n && abreDisco,
+    `buscador con sugerencias: «${sug.artista.slice(0, 5)}» sugiere ${sug.artista} (con el teclado abre su página) y un título abre su disco`, 'U9');
   if (abreDisco) { await p.keyboard.press('Escape'); await p.waitForTimeout(200); }
   await p.fill('#q', ''); await p.waitForTimeout(400);
   // U4: buscar un subgénero dentro del panel
@@ -545,6 +546,41 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   const nada = await p.locator('#subNada').isVisible();
   await p.fill('#buscaSub', ''); await p.click('#cerrarFiltros'); await p.waitForTimeout(200);
   comprobar(u4.vis > 0 && u4.vis < u4.total && u4.bien && nada, `panel: buscar un subgénero («blues»: ${u4.vis} de ${u4.total}; sin resultados avisa)`, 'U4');
+  // W5: página del artista (D1), seguirlo (G4) y sus novedades arriba en la portada (D4)
+  const art = await p.evaluate(async () => {
+    const x = await (await fetch('data/discos.json')).json(), c = {};
+    const n = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    for (const d of x.discos) c[n(d.artista)] = (c[n(d.artista)] || 0) + 1;
+    const h = new Date(x.actualizado + 'T12:00:00Z'); h.setUTCMonth(h.getUTCMonth() - 2); const desde = h.toISOString().slice(0, 10);
+    const d = x.discos.filter(d => c[n(d.artista)] > 1 && d.fecha >= desde).sort((a, b) => c[n(b.artista)] - c[n(a.artista)])[0];
+    return d && { id: d.id, artista: d.artista, n: c[n(d.artista)] };
+  });
+  if (art) {
+    await p.goto(BASE + '#disco=' + encodeURIComponent(art.id), { waitUntil: 'networkidle' });
+    await p.locator(`dialog#ficha[open][data-id="${art.id}"] #fichaArtista`).waitFor({ timeout: 10000 }).catch(() => {});
+    const enFicha = await p.locator('dialog#ficha #fSeguir').count();
+    await p.click('dialog#ficha #fichaArtista'); await p.waitForTimeout(300);
+    await p.locator('.artista-cab .a-nombre').waitFor({ timeout: 8000 }).catch(() => {});
+    const pag = { nombre: await p.locator('.artista-cab .a-nombre').innerText().catch(() => ''),
+      tarjetas: await p.locator('#contenido .tarjeta').count(), url: p.url().includes('artista=') };
+    comprobar(pag.nombre === art.artista && pag.tarjetas === art.n && pag.url && enFicha === 1,
+      `página del artista: ${art.artista} con sus ${pag.tarjetas} discos (de ${art.n}), con enlace propio`, 'D1');
+    await p.click('#seguirArtista'); await p.waitForTimeout(200);
+    await p.reload({ waitUntil: 'networkidle' });
+    await p.locator('#seguirArtista').waitFor({ timeout: 8000 }).catch(() => {});
+    const seguido = await p.getAttribute('#seguirArtista', 'aria-pressed');
+    await p.goto(BASE, { waitUntil: 'networkidle' });
+    const portada = await p.evaluate(id => { const sec = document.querySelector('#contenido > section');
+      return { primera: sec?.dataset.seccion, tiene: !!document.querySelector(`[data-seccion="tus-artistas"] .tarjeta[data-id="${id}"]`) }; }, art.id);
+    comprobar(seguido === 'true', `seguir al artista (${art.artista}) y que se recuerde al volver`, 'G4');
+    comprobar(portada.primera === 'tus-artistas' && portada.tiene, 'las novedades de los artistas que sigues salen arriba en la portada', 'D4');
+    // dejar de seguirlo (desde su página), para no cambiar las comprobaciones que siguen
+    await p.goto(`${BASE}?artista=${encodeURIComponent(art.artista)}`, { waitUntil: 'networkidle' });
+    await p.locator('#seguirArtista').waitFor({ timeout: 8000 }).catch(() => {});
+    await p.click('#seguirArtista'); await p.waitForTimeout(200);
+    comprobar(await p.getAttribute('#seguirArtista', 'aria-pressed') === 'false', 'dejar de seguir a un artista', 'G4');
+    await p.goto(BASE, { waitUntil: 'networkidle' });
+  } else comprobar(false, 'página del artista (ningún artista con varios discos recientes)', 'D1');
   if (w8f.muchas) {     // las comprobaciones que siguen parten de la ficha del disco con más reseñas
     await p.goto(BASE + '#disco=' + encodeURIComponent(w8f.muchas), { waitUntil: 'networkidle' });
     await p.locator(`dialog#ficha[open][data-id="${w8f.muchas}"] h3`).first().waitFor({ timeout: 10000 }).catch(() => {});

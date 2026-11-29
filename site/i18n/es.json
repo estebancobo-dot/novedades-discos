@@ -206,9 +206,18 @@
   "panel.buscar_sub": "Buscar subgénero",
   "panel.sub_nada": "Ningún subgénero con ese nombre.",
   "panel.mis_artistas": "Solo de mis artistas",
-  "panel.mis_artistas_ayuda": "Los artistas de los discos que tienes en Mi lista.",
+  "panel.mis_artistas_ayuda": "Los artistas que sigues y los de los discos de Mi lista.",
   "tipo.directo": "Directo",
   "tipo.recopilatorio": "Recopilatorio",
   "dias.saltar": "Saltar a un día",
-  "dias.sin_dia": "Sin día exacto"
+  "dias.sin_dia": "Sin día exacto",
+  "artista.etiqueta": "Artista",
+  "artista.seguir": "Seguir",
+  "artista.siguiendo": "Siguiendo",
+  "artista.nota_media": "nota media {n}",
+  "artista.discos": "Discos",
+  "artista.que_sigues": "Artistas que sigues",
+  "artista.aviso_seguir": "Sigues a {nombre}: sus novedades saldrán arriba en la portada",
+  "artista.aviso_dejar": "Ya no sigues a {nombre}",
+  "inicio.de_tus_artistas": "De los artistas que sigues"
 }

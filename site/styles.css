@@ -59,6 +59,16 @@ button, input { font: inherit; color: inherit; }
 .linea-tiempo .chip { flex: none; }
 .linea-tiempo [aria-current="date"] { border-color: var(--acento); }
 .dia { scroll-margin-top: 130px; }
+/* D1 / G4: página del artista y botón Seguir */
+.artista-cab { padding: 6px 0 14px; border-bottom: 1px solid var(--linea); margin-bottom: 14px; }
+.artista-cab .aviso { margin: 0; text-transform: uppercase; letter-spacing: .05em; font-size: 12px; }
+.a-nombre { font-size: 28px; line-height: 1.15; margin: 2px 0 6px; }
+.a-datos { margin: 0 0 10px; color: var(--tinta-suave); }
+.a-acciones { margin-top: 10px; }
+.b-seguir { border: 1px solid var(--acento); color: var(--acento); background: transparent; border-radius: 999px; padding: 6px 14px;
+  font: inherit; font-weight: 600; cursor: pointer; min-height: 36px; }
+.b-seguir[aria-pressed="true"] { background: var(--acento); color: var(--acento-tinta); }
+.de-artista .b-seguir { margin-left: 6px; padding: 3px 12px; min-height: 30px; font-size: 14px; }
 /* U9: sugerencias del buscador */
 .sugerencias { position: absolute; left: 0; right: 0; top: 100%; z-index: 40; margin: 4px 0 0; padding: 4px; list-style: none;
   background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--radio); box-shadow: var(--sombra);
