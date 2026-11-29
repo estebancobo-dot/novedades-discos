@@ -68,6 +68,9 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
    MusicBrainz va a menos de 1 consulta/s: unas 3 h). Si la sesión se corta: relanzar `python -m scraper.pipeline`
    (sigue donde lo dejó). Al terminar: `node tests/e2e/web.mjs site` → `python -m scraper.validar --fase W2` → si
    sale bien, petición a `main`, fusionar y comprobar la web publicada.
+1 bis. **Hecho en paralelo (29-nov, 13:10):** cargar otro año = cambiar un número (P1): Wikipedia y Loudwire por
+   plantilla desde el primer año de la ventana; 5 artículos sueltos con motivo (`anio_escrito`).
+   La recogida se cortó por un reinicio de la sesión a las ~12:40 y se reanudó (`pipeline2.log`): va por Bandcamp.
 2. Después: W1 tenía 6 requisitos sin cumplir al publicarse (ya corregidos en esta rama); clasificación al 85 %;
    MelodicRock.com y Pride & Joy; archivo de AnyDecentMusic; fuentes de krautrock/experimental, indie e industrial.
    Vigilar Louder Than War (vacía en la recogida del 29-nov).
