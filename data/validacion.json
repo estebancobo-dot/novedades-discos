@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-29T17:42:29+00:00",
+ "fecha": "2026-11-29T17:49:14+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -41,8 +41,8 @@
    "ok": 5
   },
   "web": {
-   "ok": 76,
-   "sin_comprobar": 20
+   "ok": 79,
+   "sin_comprobar": 17
   }
  },
  "requisitos": {
@@ -1251,7 +1251,7 @@
    ]
   },
   "U5": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Reseñas largas plegadas: las 6 primeras y «ver todas»",
    "comprobaciones": [
@@ -1267,7 +1267,7 @@
    ]
   },
   "U7": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "El reproductor de Deezer se carga solo al pulsar «Escuchar»",
    "comprobaciones": [
@@ -1275,7 +1275,7 @@
    ]
   },
   "U8": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Pasar al disco anterior o siguiente desde la ficha",
    "comprobaciones": [
@@ -1433,7 +1433,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: ha desaparecido de la web",
-    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
+    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
     "Art d’Ecco – Scheele's Green: le falta glam",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -1716,7 +1716,7 @@
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 167,
+   "valor": 171,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
@@ -1830,12 +1830,9 @@
   },
   "W8": {
    "total": 18,
-   "ok": 8,
+   "ok": 11,
    "faltan": [
     "U4",
-    "U5",
-    "U7",
-    "U8",
     "U9",
     "B6",
     "E5",
@@ -1847,9 +1844,9 @@
   }
  },
  "totales": {
-  "ok": 125,
+  "ok": 128,
   "aviso": 3,
-  "sin_comprobar": 29,
+  "sin_comprobar": 26,
   "fallo": 2
  },
  "avisos_historial": [

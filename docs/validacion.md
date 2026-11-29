@@ -19,9 +19,9 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
-| web | 76 | 0 | 0 | 0 | 20 |
+| web | 79 | 0 | 0 | 0 | 17 |
 
-**Total: 159 requisitos** · cumplen 125 · aviso 3 · no cumplen 2 · sin datos 0 · sin comprobación 29
+**Total: 159 requisitos** · cumplen 128 · aviso 3 · no cumplen 2 · sin datos 0 · sin comprobación 26
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -72,7 +72,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W5 | 2 de 5 | D1, D4, G4 |
 | W6 | 🟢 5 de 5 | — |
 | W7 | 0 de 10 | D2, D3, E4, C9, C20, F6, F8, J4, J5, J6 |
-| W8 | 8 de 18 | U4, U5, U7, U8, U9, B6, E5, E10, I5, I6 |
+| W8 | 11 de 18 | U4, U9, B6, E5, E10, I5, I6 |
 
 ## Todos los requisitos
 
@@ -229,10 +229,10 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | U2 | Filtros activos a la vista, como etiquetas con × encima de los resultados | web | 🟢 cumple |
 | U3 | Filtro de nota mínima y «solo con reseñas» | web | 🟢 cumple |
 | U4 | Buscador de subgéneros dentro del panel de filtros | web | ⚫ sin comprobación automática |
-| U5 | Reseñas largas plegadas: las 6 primeras y «ver todas» | web | ⚫ sin comprobación automática |
+| U5 | Reseñas largas plegadas: las 6 primeras y «ver todas» | web | 🟢 cumple |
 | U6 | Carga ligera: índice de datos por partes y la portada sin pintar cientos de tarjetas de go | web | 🟢 cumple |
-| U7 | El reproductor de Deezer se carga solo al pulsar «Escuchar» | web | ⚫ sin comprobación automática |
-| U8 | Pasar al disco anterior o siguiente desde la ficha | web | ⚫ sin comprobación automática |
+| U7 | El reproductor de Deezer se carga solo al pulsar «Escuchar» | web | 🟢 cumple |
+| U8 | Pasar al disco anterior o siguiente desde la ficha | web | 🟢 cumple |
 | U9 | Buscador con sugerencias de artistas y discos | web | ⚫ sin comprobación automática |
 | U10 | Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente | web | 🟢 cumple |
 | E11 | Todos los años y meses con discos en los filtros, agrupados por año y con su número de dis | web | 🟢 cumple |

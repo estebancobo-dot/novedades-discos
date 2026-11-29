@@ -804,12 +804,14 @@ function htmlCritica(d) {
       ${["pos", "mix", "neg"].map(c => `<button data-clase="${c}" aria-pressed="false"${cuenta(c) ? "" : " disabled"}>${t("ficha.f_" + c, { n: cuenta(c) })}</button>`).join("")}
     </div>` : "";
   const buscar = r => `https://duckduckgo.com/?q=${enc(`${d.artista} ${d.titulo} ${r.nombre} review`)}`;
-  return `${filtro}<ol class="resenas">${lista.map(r => `<li class="resena-tarjeta" data-clase="${clase(r.n)}">
+  // U5: con muchas reseñas se ven las primeras (data/config.yaml → web.resenas_visibles) y «Ver las N reseñas»
+  const vis = DATOS.resenas_visibles || 6, plegar = lista.length > vis + 1;
+  return `${filtro}<ol class="resenas">${lista.map((r, i) => `<li class="resena-tarjeta" data-clase="${clase(r.n)}"${plegar && i >= vis ? " data-plegada hidden" : ""}>
       ${r.n != null ? `<span class="nota-caja ${claseNota(r.n)}">${nota1(r.n)}</span>` : '<span class="nota-caja sin">—</span>'}
       <div class="r-cuerpo"><p class="r-cab"><span class="medio">${esc(r.nombre)}</span>${r.fecha ? `<span class="r-fecha">${fechaLarga(r.fecha)}</span>` : ""}</p>
         ${r.frase ? `<p class="frase">${esc(r.frase)}</p>` : ""}
         <a href="${esc(r.url || buscar(r))}" target="_blank" rel="noopener">${r.url ? t("ficha.leer_resena") : t("ficha.buscar_resena")} ${ICO_ENLACE}</a></div>
-    </li>`).join("")}</ol>`;
+    </li>`).join("")}</ol>${plegar ? `<button class="mas" id="verResenas">${t("ficha.ver_todas_resenas", { n: lista.length })}</button>` : ""}`;
 }
 
 function htmlNotaGrande(d) {
@@ -828,7 +830,7 @@ function htmlNotaGrande(d) {
     <p class="leyenda-barra"><span>${t("nota.positivas", { pct: pct(pos), n: pos })}</span><span>${t("nota.mixtas", { pct: pct(mix), n: mix })}</span><span>${t("nota.negativas", { pct: pct(neg), n: neg })}</span></p>` : ""}`;
 }
 
-let FICHA_ABIERTA = null, FICHA_EN_HISTORIAL = false;
+let FICHA_ABIERTA = null, FICHA_EN_HISTORIAL = false, NAV_FICHA = [];
 // Canciones con su duración (C10, como New Music Tracker), y el total.
 const duracion = s => s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "";
 function htmlCanciones(cs) {
@@ -864,8 +866,12 @@ async function abrirFicha(id) {
   const meta = [tipo, fechaLarga(d.fecha, d.fecha_exacta) + (proximo ? ` · ${t("ficha.proximamente")}` : ""),
     d.sello ? `<button class="enlace-filtro" id="fichaSello" title="${t("ficha.ver_sello")}">${esc(d.sello)}</button>` : ""].filter(Boolean).join(" · ");
   const dlg = $("#ficha");
+  // U8: al abrir desde un listado, se puede pasar al disco anterior o siguiente de lo que se ve, sin cerrar la ficha
+  if (!dlg.open) NAV_FICHA = [...new Set([...document.querySelectorAll("#contenido [data-id]")].map(x => x.dataset.id))];
+  const pos = NAV_FICHA.indexOf(d.id);
   dlg.innerHTML = `<div class="f-cab">
-      <div class="f-portada${d.portada ? "" : " sin"}">${portadaHTML(d, true)}<button class="f-cerrar" aria-label="${t("comun.cerrar")}">×</button></div>
+      <div class="f-portada${d.portada ? "" : " sin"}">${portadaHTML(d, true)}<button class="f-cerrar" aria-label="${t("comun.cerrar")}">×</button>
+        ${pos >= 0 ? `<div class="f-nav"><button id="fAnterior" aria-label="${t("ficha.anterior")}" title="${t("ficha.anterior")}"${pos > 0 ? "" : " disabled"}>‹</button><button id="fSiguiente" aria-label="${t("ficha.siguiente")}" title="${t("ficha.siguiente")}"${pos < NAV_FICHA.length - 1 ? "" : " disabled"}>›</button></div>` : ""}</div>
       <div class="f-id">
         <nav class="migas" aria-label="${t("ficha.migas")}"><button class="enlace-filtro" data-migas-artista>${esc(d.artista)}</button><span aria-hidden="true">/</span><span>${esc(d.titulo)}</span></nav>
         <p class="f-meta">${meta}</p>
@@ -887,8 +893,7 @@ async function abrirFicha(id) {
       ${d.listas?.length ? `<h3>${t("ficha.listas")}</h3><ul class="f-lista listas-anio">${d.listas.map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}
       ${d.canciones?.length ? htmlCanciones(d.canciones) : ""}
       <h3>${t("ficha.escuchar")}</h3>
-      ${d.deezer_id ? `<div class="reproductor"><iframe title="${t("ficha.reproductor")}" loading="lazy"
-         src="https://widget.deezer.com/widget/auto/album/${d.deezer_id}?tracklist=true" allow="encrypted-media; clipboard-write"></iframe></div>` : ""}
+      ${d.deezer_id ? `<div class="reproductor"><button class="b-escuchar" id="fEscuchar">${t("ficha.escuchar_aqui")}</button></div>` : ""}
       <div class="enlaces" style="margin-top:8px">${enlacesEscucha(d)}</div>
       ${d.etiquetas?.length ? `<h3>${t("ficha.etiquetas")}</h3><p class="etiquetas">${d.etiquetas.map(t => `<span>${esc(t)}</span>`).join("")}</p>` : ""}
       ${parecidos.length ? `<h3>${t("ficha.parecidos")}</h3><ul class="f-lista">${parecidos.map(x => `<li><button class="enlace-filtro" data-abrir="${esc(x.id)}">${esc(x.artista)} – ${esc(x.titulo)}</button>
@@ -925,6 +930,7 @@ async function abrirFicha(id) {
   // filtrar las reseñas (C17): todas, positivas, mixtas, negativas
   dlg.querySelector(".filtro-resenas")?.addEventListener("click", e => {
     const b = e.target.closest("button[data-clase]"); if (!b) return;
+    dlg.querySelectorAll("[data-plegada]").forEach(li => li.removeAttribute("data-plegada")); $("#verResenas", dlg)?.remove();
     dlg.querySelectorAll(".filtro-resenas button").forEach(x => x.setAttribute("aria-pressed", x === b));
     dlg.querySelectorAll(".resena-tarjeta").forEach(li => { li.hidden = b.dataset.clase !== "todas" && li.dataset.clase !== b.dataset.clase; });
   });
@@ -932,6 +938,20 @@ async function abrirFicha(id) {
   $("[data-migas-artista]", dlg).onclick = () => filtrarPor("q", d.artista);
   if (d.sello) $("#fichaSello", dlg).onclick = () => filtrarPor("sello", d.sello);
   dlg.querySelectorAll("[data-abrir]").forEach(b => { b.onclick = () => abrirFicha(b.dataset.abrir); });
+  // U5: «Ver las N reseñas»
+  const verResenas = $("#verResenas", dlg);
+  if (verResenas) verResenas.onclick = () => { dlg.querySelectorAll("[data-plegada]").forEach(li => { li.hidden = false; li.removeAttribute("data-plegada"); }); verResenas.remove(); };
+  // U7: el reproductor de Deezer se carga solo al pulsar (antes, con cada ficha)
+  const escuchar = $("#fEscuchar", dlg);
+  if (escuchar) escuchar.onclick = () => {
+    escuchar.outerHTML = `<iframe title="${t("ficha.reproductor")}" src="https://widget.deezer.com/widget/auto/album/${enc(d.deezer_id)}?tracklist=true" allow="encrypted-media; clipboard-write"></iframe>`;
+    $(".reproductor iframe", dlg)?.focus();
+  };
+  // U8: anterior / siguiente (botones y flechas del teclado)
+  // (el foco se queda en el botón pulsado aunque la ficha se vuelva a pintar; las flechas, en eventos())
+  const ir = (paso, boton) => { const otro = NAV_FICHA[pos + paso];
+    if (otro) abrirFicha(otro).then(() => { const b = $(boton, dlg); (b && !b.disabled ? b : $(".f-nav button:not(:disabled)", dlg))?.focus(); }); };
+  if (pos >= 0) { $("#fAnterior", dlg).onclick = () => ir(-1, "#fAnterior"); $("#fSiguiente", dlg).onclick = () => ir(1, "#fSiguiente"); }
   // U1: la ficha deja un paso en el historial: "atrás" (el botón del móvil) la cierra sin salir de la web
   dlg.onclose = () => {
     if (FICHA_EN_HISTORIAL) { FICHA_EN_HISTORIAL = false; if (location.hash.includes("disco=")) history.back(); }
@@ -971,6 +991,13 @@ function eventos() {
   $("#aplicar").onclick = cerrar;
   panel.addEventListener("click", e => { if (e.target === panel) cerrar(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) cerrar(); });
+  // U8: con la ficha abierta, las flechas del teclado pasan al disco anterior o siguiente
+  document.addEventListener("keydown", e => {
+    const dlg = $("#ficha");
+    if (!dlg.open || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest?.("input, textarea, select")) return;
+    const b = e.key === "ArrowLeft" ? $("#fAnterior", dlg) : e.key === "ArrowRight" ? $("#fSiguiente", dlg) : null;
+    if (b && !b.disabled) { e.preventDefault(); b.click(); }
+  });
   $("#subgeneros").addEventListener("click", e => {
     const i = e.target.closest(".info");
     if (i) { const s = SUB[i.dataset.info]; const p = $("#subInfo"); p.hidden = false;

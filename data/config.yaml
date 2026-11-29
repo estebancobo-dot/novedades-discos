@@ -214,6 +214,8 @@ web:
   imprescindible: {nota: 8.0, resenas: 3}
   # Cuántos discos enseña cada ranking de "Lo mejor"
   ranking_max: {anio: 100, mes: 50, semana: 20}
+  # Ficha: reseñas que se ven antes de «Ver las N reseñas» (U5)
+  resenas_visibles: 6
   cita_max: 200
   # "Resumen" de la ficha: frases de las fuentes sin citas de reseñas (ya salen como tarjetas) y cortadas
   # donde empieza la información de tienda ("See here; Vinyl; Deluxe Box Set; Amazon; Merch…").

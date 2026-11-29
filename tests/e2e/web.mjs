@@ -467,6 +467,50 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     return ok && [...document.querySelectorAll('dialog#ficha .resena-tarjeta')].every(li => !li.hidden);
   });
   comprobar(filtroRes === true, 'ficha: filtrar las reseñas (todas, positivas, mixtas, negativas)', 'C17');
+  // U5: reseñas plegadas (las primeras y «Ver las N reseñas»); U7: el reproductor de Deezer solo al pulsar
+  const w8f = await p.evaluate(async () => {
+    const x = await (await fetch('data/discos.json')).json(), vis = x.resenas_visibles || 6;
+    const muchas = x.discos.filter(d => d.n_resenas > vis + 1).sort((a, b) => b.n_resenas - a.n_resenas)[0];
+    let conDeezer = null;
+    for (const m of [...new Set(x.discos.map(d => d.fecha.slice(0, 7)))].sort().reverse().slice(0, 3)) {
+      const f = await (await fetch(`data/fichas/${m}.json`)).json();
+      const id = Object.keys(f).find(k => f[k].deezer_id); if (id) { conDeezer = id; break; } }
+    return { vis, muchas: muchas?.id, conDeezer };
+  });
+  if (w8f.muchas) {
+    await p.goto(BASE + '#disco=' + encodeURIComponent(w8f.muchas), { waitUntil: 'networkidle' });
+    await p.locator(`dialog#ficha[open][data-id="${w8f.muchas}"] h3`).first().waitFor({ timeout: 10000 }).catch(() => {});
+    const antes = await p.evaluate(() => [...document.querySelectorAll('dialog#ficha .resena-tarjeta')].filter(li => !li.hidden).length);
+    const total = await p.locator('dialog#ficha .resena-tarjeta').count();
+    await p.locator('#verResenas').click().catch(() => {});
+    const despues = await p.evaluate(() => [...document.querySelectorAll('dialog#ficha .resena-tarjeta')].filter(li => !li.hidden).length);
+    comprobar(antes === w8f.vis && despues === total && total > w8f.vis, `ficha: se ven ${antes} reseñas y «ver todas» enseña las ${total}`, 'U5');
+  } else comprobar(false, 'ficha: reseñas plegadas (no hay ningún disco con muchas reseñas)', 'U5');
+  if (w8f.conDeezer) {
+    await p.goto(BASE + '#disco=' + encodeURIComponent(w8f.conDeezer), { waitUntil: 'networkidle' });
+    await p.locator(`dialog#ficha[open][data-id="${w8f.conDeezer}"] h3`).first().waitFor({ timeout: 10000 }).catch(() => {});
+    const sinPulsar = await p.locator('dialog#ficha iframe').count();
+    await p.locator('#fEscuchar').click().catch(() => {});
+    const src = await p.evaluate(() => document.querySelector('dialog#ficha .reproductor iframe')?.src || '');
+    comprobar(sinPulsar === 0 && src.includes('widget.deezer.com'), 'ficha: el reproductor de Deezer se carga solo al pulsar «Escuchar aquí»', 'U7');
+  } else comprobar(false, 'ficha: reproductor de Deezer al pulsar (ningún disco reciente tiene Deezer)', 'U7');
+  // U8: pasar al disco anterior y al siguiente de lo que se ve (botones y flechas del teclado)
+  await p.goto(BASE, { waitUntil: 'networkidle' });
+  const ids = await p.evaluate(() => [...document.querySelectorAll('[data-seccion="semana"] .tarjeta')].slice(0, 2).map(t => t.dataset.id));
+  await p.locator('[data-seccion="semana"] .tarjeta').first().click();
+  await p.locator(`dialog#ficha[open][data-id="${ids[0]}"]`).waitFor({ timeout: 10000 }).catch(() => {});
+  const anteriorDesactivado = await p.locator('#fAnterior').isDisabled().catch(() => false);
+  await p.locator('#fSiguiente').click().catch(() => {});
+  const alSiguiente = await p.locator(`dialog#ficha[open][data-id="${ids[1]}"]`).waitFor({ timeout: 10000 }).then(() => true).catch(() => false);
+  await p.keyboard.press('ArrowLeft');
+  const conFlecha = await p.locator(`dialog#ficha[open][data-id="${ids[0]}"]`).waitFor({ timeout: 10000 }).then(() => true).catch(() => false);
+  comprobar(ids.length === 2 && anteriorDesactivado && alSiguiente && conFlecha, 'ficha: disco anterior / siguiente con botones y con las flechas', 'U8');
+  await p.goBack().catch(() => {}); await p.waitForTimeout(200);
+  comprobar(await p.locator('dialog#ficha[open]').count() === 0, 'ficha: tras pasar de disco, «atrás» la cierra (un solo paso)', 'U1');
+  if (w8f.muchas) {     // las comprobaciones que siguen parten de la ficha del disco con más reseñas
+    await p.goto(BASE + '#disco=' + encodeURIComponent(w8f.muchas), { waitUntil: 'networkidle' });
+    await p.locator(`dialog#ficha[open][data-id="${w8f.muchas}"] h3`).first().waitFor({ timeout: 10000 }).catch(() => {});
+  }
   // C19: resumen en 1–2 frases
   const resumenN = await p.evaluate(() => document.querySelectorAll('dialog#ficha .dicen li').length);
   comprobar(resumenN <= 2, `ficha: resumen de 1–2 frases (${resumenN})`, 'C19');
