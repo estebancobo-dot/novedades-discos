@@ -190,6 +190,9 @@ def muestra_de_referencia(c):
     with open(p, encoding="utf-8", newline="") as f:
         filas = list(csv.DictReader(f))
     por_id = {d["id"]: d for d in c.discos}
+    # si el disco cambió de identificador ("& Fine Ground" → "& the Fine Ground"), se busca por artista y título
+    clave = lambda a, t: clave_nombre(a) + "|" + clave_nombre(t)
+    por_clave = {clave(d["artista"], d["titulo"]): d for d in c.discos}
     sp = lambda x: set(filter(None, (x or "").split("|")))
     medidos = bien = 0
     errores = []
@@ -197,7 +200,7 @@ def muestra_de_referencia(c):
         if not any(r.get(k) for k in ("esperado", "no_esperado", "familia_esperada", "familia_no_esperada", "fuera")):
             continue                                   # sin respuesta esperada (no se pudo verificar)
         medidos += 1
-        d = por_id.get(r["id"])
+        d = por_id.get(r["id"]) or por_clave.get(clave(r["artista"], r["titulo"]))
         subs, fams = set(d.get("subgeneros", [])) if d else set(), set(d.get("familias", [])) if d else set()
         fallos = []
         if r.get("fuera") == "si":

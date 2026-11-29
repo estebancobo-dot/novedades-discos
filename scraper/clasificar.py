@@ -20,6 +20,7 @@ from .config import cargar_config, cargar_yaml, ruta
 from .consolidar import ampliaciones, motivo_no_nuevo, unir_duplicados
 from .util import normalizar
 
+# Puntos por origen de la etiqueta: los de data/taxonomia.yaml (reglas.pesos_origen); estos, si faltan.
 PESOS = {"fuente": 3, "bandcamp": 2, "musicbrainz_top": 2, "musicbrainz": 1, "descripcion": 2, "categoria": 1,
          "discogs": 3, "wikidata": 2, "lastfm": 2, "itunes": 1}
 CAMPOS_CSV = ["etiqueta", "subgenero", "origen", "fecha", "veces", "ejemplo", "nota"]
@@ -28,6 +29,7 @@ CAMPOS_CSV = ["etiqueta", "subgenero", "origen", "fecha", "veces", "ejemplo", "n
 class Taxonomia:
     def __init__(self, datos: dict):
         self.reglas = datos.get("reglas", {})
+        self.pesos = {**PESOS, **(self.reglas.get("pesos_origen") or {})}
         self.sub: dict[str, dict] = {}
         self.alias: dict[str, set[str]] = defaultdict(set)
         self.genericas: dict[str, str] = {}
@@ -118,17 +120,17 @@ def clasificar_disco(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter
                 continue
             if n in tax.alias:
                 for s in tax.alias[n]:
-                    puntos[s] += PESOS.get(origen, 1)
+                    puntos[s] += tax.pesos.get(origen, 1)
                 reconocida = True
             elif n in tax.genericas:
                 familias_gen.add(tax.genericas[n])
-                if PESOS.get(origen, 1) >= 2:
+                if tax.pesos.get(origen, 1) >= 2:
                     familias_gen_fuertes.add(tax.genericas[n])
                 reconocida = True
             elif n in mapeo and mapeo[n]["subgenero"] not in ("pendiente", ""):
                 for s in mapeo[n]["subgenero"].split("|"):
                     if s in tax.sub:
-                        puntos[s] += PESOS.get(origen, 1)
+                        puntos[s] += tax.pesos.get(origen, 1)
                 reconocida = True
         if not reconocida:
             n = normalizar(etiqueta)
@@ -141,12 +143,15 @@ def clasificar_disco(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter
         for texto in d.get("descripciones", []):
             for m in set(tax.rx_texto.findall(normalizar(texto))):
                 for s in tax.alias[m]:
-                    puntos[s] += PESOS["descripcion"]
+                    puntos[s] += tax.pesos["descripcion"]
     maxs = int(tax.reglas.get("max_subgeneros", 4))
-    subs = [s for s, _ in sorted(puntos.items(), key=lambda kv: (-kv[1], kv[0]))][:maxs]
+    # Un subgénero secundario necesita al menos esta parte del apoyo del principal: una etiqueta suelta
+    # de MusicBrainz ("classic rock" en un disco de black metal) no basta (reglas.apoyo_minimo_relativo).
+    tope = max(puntos.values(), default=0) * float(tax.reglas.get("apoyo_minimo_relativo", 0))
+    subs = [s for s, p in sorted(puntos.items(), key=lambda kv: (-kv[1], kv[0])) if p >= tope][:maxs]
     suman = set(tax.reglas.get("genericas_suman_familia") or [])
     return {"subgeneros": subs, "familias_genericas": sorted(familias_gen),
-            "familias_suman": sorted(familias_gen_fuertes & suman)}
+            "familias_suman": sorted(familias_gen_fuertes & suman), "puntos": dict(puntos)}
 
 
 def main():

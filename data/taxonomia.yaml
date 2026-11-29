@@ -9,6 +9,13 @@
 
 reglas:
   max_subgeneros: 4
+  # Un subgénero secundario necesita al menos esta parte de los puntos del principal (0,5 = la mitad): una
+  # etiqueta suelta de MusicBrainz ("classic rock" en un disco de black metal) no basta. Medido con la muestra
+  # de referencia (data/revision_clasificacion.csv): de 37 a 41 de 45 bien, sin estropear ninguno.
+  apoyo_minimo_relativo: 0.5
+  # Puntos de cada etiqueta según de dónde viene (fuente = la web que anuncia o reseña el disco).
+  pesos_origen: {fuente: 3, discogs: 3, bandcamp: 2, musicbrainz_top: 2, musicbrainz: 1, descripcion: 2,
+                 categoria: 1, wikidata: 2, lastfm: 2, itunes: 1}
   # Un disco es "Destacado" con nota media >= este valor o con 3 reseñas o más.
   destacado_nota: 8.0
   # "Lo mejor del año": cuántas reseñas "imaginarias" con la nota media de todas se suman a cada

@@ -79,7 +79,7 @@ def test_subgenero_en_varias_familias():
 
 def test_disco_sin_nada():
     r, desconocidas = clasificar(disco())
-    assert r == {"subgeneros": [], "familias_genericas": [], "familias_suman": []} and not desconocidas
+    assert r == {"subgeneros": [], "familias_genericas": [], "familias_suman": [], "puntos": {}} and not desconocidas
 
 
 def test_categoria_amplia_de_discogs_no_se_trocea_y_genericas_que_suman():
@@ -106,3 +106,27 @@ def test_familia_por_defecto_de_fuente_mixta_solo_sin_genero_ajeno():
     assert _sin_genero_ajeno({"etiquetas_originales": ["Album Reviews", "Bobby Murray"]}, tax, r)      # solo músicos
     assert not _sin_genero_ajeno({"etiquetas_musicbrainz_bandcamp": ["soul", "funk"]}, tax, r)        # soul: no
     assert _sin_genero_ajeno({"etiquetas_musicbrainz_bandcamp": ["soul", "blues"]}, tax, {"familias_genericas": ["blues"]})
+
+
+def test_subgenero_secundario_necesita_apoyo():
+    """Una etiqueta suelta de MusicBrainz no añade un subgénero a un disco con otro muy apoyado."""
+    from collections import Counter
+    from scraper.clasificar import Taxonomia, clasificar_disco
+    from scraper.config import cargar_yaml
+    datos = cargar_yaml("data/taxonomia.yaml")
+    tax = Taxonomia(datos)
+    d = {"artista": "X", "titulo": "Y", "etiquetas_originales": ["Black Metal", "Heavy Metal"],
+         "etiquetas_musicbrainz_bandcamp": ["black metal", "heavy metal", "metal", "classic rock"]}
+    subs = clasificar_disco(d, tax, {}, Counter(), {})["subgeneros"]
+    assert "black-metal" in subs and "classic-rock" not in subs
+    datos["reglas"]["apoyo_minimo_relativo"] = 0          # sin la regla, sí entraría
+    assert "classic-rock" in clasificar_disco(d, Taxonomia(datos), {}, Counter(), {})["subgeneros"]
+
+
+def test_pesos_por_origen_configurables():
+    from scraper.clasificar import Taxonomia
+    from scraper.config import cargar_yaml
+    datos = cargar_yaml("data/taxonomia.yaml")
+    datos["reglas"]["pesos_origen"] = {"discogs": 7}
+    t = Taxonomia(datos)
+    assert t.pesos["discogs"] == 7 and t.pesos["fuente"] == 3
