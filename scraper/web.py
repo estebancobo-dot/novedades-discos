@@ -195,6 +195,16 @@ def main():
                    "ranking_max": cfg_web.get("ranking_max") or {"anio": 100, "mes": 50, "semana": 20},
                    "discos": indice}, f,
                   ensure_ascii=False, separators=(",", ":"))
+    # U10: índice de inicio con lo que enseña la portada (desde un poco antes de los últimos 5 meses, y los próximos);
+    # el completo (data/discos.json) se pide después, solo cuando hace falta. Debe cubrir el filtro por defecto de app.js.
+    h = dt.date.fromisoformat(actualizado)
+    m = h.month - int(cfg_web.get("inicio_meses", 5)) - 1
+    desde_inicio = (dt.date(h.year + m // 12, m % 12 + 1, 1) - dt.timedelta(days=7)).isoformat()
+    with open(os.path.join(base, "data/discos.json"), encoding="utf-8") as f:
+        completo = json.load(f)
+    inicio = {**completo, "desde_inicio": desde_inicio, "discos": [x for x in completo["discos"] if x["fecha"] >= desde_inicio]}
+    with open(os.path.join(base, "data/inicio.json"), "w", encoding="utf-8") as f:
+        json.dump(inicio, f, ensure_ascii=False, separators=(",", ":"))
     _precargar_portadas(base, salida, actualizado)
     _idiomas_en_html(base, idiomas, (config.get("web") or {}).get("idioma_por_defecto") or idiomas[0])
     _previa_portada(base, salida, actualizado, int(cfg_web.get("previa_tarjetas", 6)))
@@ -326,16 +336,22 @@ def puntuacion(notas: list[float], n_listas: int, n_resenas: int, n_fuentes: int
     return round(ponderada + 1.5 * n_listas + 0.3 * min(n_resenas, 5) + 0.2 * min(n_fuentes, 5) + (1 if destacado else 0), 2)
 
 
-def version_2x(url: str | None) -> str | None:
-    """La misma portada al doble de tamaño. Debe coincidir con version2x() de site/app.js."""
+# Anchos en pantalla de la portada de una tarjeta (la rejilla de styles.css: 2, 3 o 4 columnas y, desde 900 px, de
+# unos 190 px). Debe coincidir con TAMANOS de site/app.js.
+TAMANOS_TARJETA = "(min-width: 900px) 240px, (min-width: 820px) 23vw, (min-width: 560px) 31vw, 46vw"
+
+
+def srcset_portada(url: str | None) -> str | None:
+    """Las versiones de la portada con su ancho, para que el navegador elija la que necesita la pantalla (en móvil,
+    una más ligera que la doble). Debe coincidir con srcsetPortada() de site/app.js."""
     if not url:
         return None
     if "coverartarchive.org" in url and url.endswith("front-250"):
-        return url.replace("front-250", "front-500")
+        return f"{url} 250w, {url[:-3]}500 500w"
     if "dzcdn.net" in url and "/250x250-" in url:
-        return url.replace("/250x250-", "/500x500-")
+        return ", ".join(f"{url.replace('/250x250-', f'/{n}x{n}-')} {n}w" for n in (250, 350, 500))
     m = re.search(r"(bcbits\.com/img/.*)_2\.(jpg|png)$", url)
-    return url[: m.start()] + m.group(1) + f"_16.{m.group(2)}" if m else None
+    return f"{url} 350w, {url[: m.start()] + m.group(1)}_16.{m.group(2)} 700w" if m else None
 
 
 def _en_idiomas(d: dict, campo: str, idiomas: list[str]) -> dict:
@@ -383,7 +399,8 @@ def _orden_semana(d: dict) -> tuple:
 
 def _previa_portada(base: str, discos: list[dict], hoy: str, n: int = 6) -> None:
     """U10: las primeras tarjetas de "Esta semana" ya escritas en index.html, para que la primera portada se vea
-    sin esperar a descargar y leer los datos (la web las sustituye al cargar). Mismo orden que site/app.js."""
+    sin esperar a descargar y leer los datos. Misma estructura que tarjeta() y mismo orden que site/app.js: la web
+    las transforma al cargar sin volver a crear la imagen (así la portada que ya se ve no se vuelve a pintar)."""
     p = os.path.join(base, "index.html")
     if not os.path.exists(p):
         return
@@ -395,17 +412,17 @@ def _previa_portada(base: str, discos: list[dict], hoy: str, n: int = 6) -> None
     for i, d in enumerate(esta[:n]):
         img = ""
         if d.get("portada"):
-            doble = version_2x(d["portada"])
-            srcset = f' srcset="{escape(d["portada"])} 1x, {escape(doble)} 2x"' if doble else ""
+            juego = srcset_portada(d["portada"])
+            srcset = f' srcset="{escape(juego)}" sizes="{TAMANOS_TARJETA}"' if juego else ""
             carga = ' loading="eager" fetchpriority="high"' if i < 4 else ' loading="lazy"'
             img = f'<img src="{escape(d["portada"])}"{srcset} alt=""{carga} decoding="async" data-previa="1">'
         nota = ""
         if d.get("nota") is not None:
             clase = "verde" if d["nota"] >= 8 else "amarillo" if d["nota"] >= 6 else "rojo"
             nota = f'<span class="nota-caja {clase}">{str(d["nota"]).replace(".", ",")}</span>'
-        tarjetas.append(f'<div class="tarjeta" data-id="{escape(d["id"])}"><div class="t-img"><div class="portada"><div class="vacia" aria-hidden="true"></div>{img}</div>'
+        tarjetas.append(f'<button class="tarjeta" data-id="{escape(d["id"])}" tabindex="-1"><div class="t-img"><div class="portada"><div class="vacia" aria-hidden="true"></div>{img}</div>'
                         f'{nota}</div><div class="t-texto"><div class="t-titulo">{escape(d["titulo"])}</div>'
-                        f'<div class="t-artista">{escape(d["artista"])}</div><div class="t-meta">&nbsp;</div></div></div>')
+                        f'<div class="t-artista">{escape(d["artista"])}</div><div class="t-meta">&nbsp;</div></div></button>')
     previa = (f'<section class="semana previa" aria-hidden="true"><h2><span>&nbsp;</span></h2><p class="sub-semana">&nbsp;</p>'
               f'<div class="rejilla">{"".join(tarjetas)}</div></section>') if tarjetas else ""
     with open(p, encoding="utf-8") as f:
@@ -432,8 +449,8 @@ def _precargar_portadas(base: str, discos: list[dict], hoy: str, n: int = 2) -> 
     primeras = [d["portada"] for d in esta if d.get("portada")][:n]
 
     def enlace(u: str) -> str:
-        doble = version_2x(u)
-        srcset = f' imagesrcset="{escape(u)} 1x, {escape(doble)} 2x"' if doble else ""
+        juego = srcset_portada(u)
+        srcset = f' imagesrcset="{escape(juego)}" imagesizes="{TAMANOS_TARJETA}"' if juego else ""
         return f'<link rel="preload" as="image" href="{escape(u)}"{srcset} fetchpriority="high">'
     enlaces = "".join(enlace(u) for u in primeras)
     with open(p, encoding="utf-8") as f:

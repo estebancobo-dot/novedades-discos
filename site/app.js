@@ -109,12 +109,14 @@ function color(texto) {
   for (const c of texto) h = (h * 31 + c.charCodeAt(0)) % 360;
   return `linear-gradient(135deg, hsl(${h} 45% 38%), hsl(${(h + 40) % 360} 50% 26%))`;
 }
-function portadaHTML(d, grande = false) {
+// Anchos en pantalla de la portada de una tarjeta (rejilla de styles.css). Debe coincidir con scraper/web.py.
+const TAMANOS = "(min-width: 900px) 240px, (min-width: 820px) 23vw, (min-width: 560px) 31vw, 46vw";
+function portadaHTML(d, grande = false, tamanos = TAMANOS) {
   const vacia = `<div class="vacia" aria-hidden="true"></div>`;     // sin portada: marcador neutro, sin texto
   const url = grande ? (d.portada_grande || d.portada) : d.portada;
   const alt = d.portada_alt ? ` data-alt="${esc(d.portada_alt)}"` : "";
-  const doble = grande ? null : version2x(url);
-  const srcset = doble ? ` srcset="${esc(url)} 1x, ${esc(doble)} 2x"` : "";
+  const juego = grande ? null : srcsetPortada(url);
+  const srcset = juego ? ` srcset="${esc(juego)}" sizes="${tamanos}"` : "";
   const carga = !grande && PRIORITARIAS > 0 ? (PRIORITARIAS--, ' loading="eager" fetchpriority="high"') : ' loading="lazy"';
   return url ? `${vacia}<img src="${esc(url)}"${srcset}${alt} alt=""${carga} decoding="async" onerror="portadaFallida(this)">` : vacia;
 }
@@ -126,12 +128,31 @@ function expandirPortada(u) {
   return u;
 }
 // La misma portada al doble de tamaño (pantallas de alta densidad), según el servicio que la sirve.
-function version2x(url) {
+// Las versiones de la portada con su ancho (el navegador elige la que necesita). Debe coincidir con srcset_portada().
+function srcsetPortada(url) {
   if (!url) return null;
-  if (url.includes("coverartarchive.org") && url.endsWith("front-250")) return url.replace("front-250", "front-500");
-  if (url.includes("dzcdn.net") && url.includes("/250x250-")) return url.replace("/250x250-", "/500x500-");
-  if (/bcbits\.com\/img\/.*_2\.(jpg|png)$/.test(url)) return url.replace(/_2\.(jpg|png)$/, "_16.$1");
+  if (url.includes("coverartarchive.org") && url.endsWith("front-250")) return `${url} 250w, ${url.slice(0, -3)}500 500w`;
+  if (url.includes("dzcdn.net") && url.includes("/250x250-")) return [250, 350, 500].map(n => `${url.replace("/250x250-", `/${n}x${n}-`)} ${n}w`).join(", ");
+  if (/bcbits\.com\/img\/.*_2\.(jpg|png)$/.test(url)) return `${url} 350w, ${url.replace(/_2\.(jpg|png)$/, "_16.$1")} 700w`;
   return null;
+}
+// Transforma "viejo" en "nuevo" conservando los nodos que coinciden (U10): la portada que ya venía escrita en la
+// página sigue siendo la misma imagen y no se vuelve a pintar ni a descargar.
+function fusionar(viejo, nuevo) {
+  // (data-previa se queda: marca las que venían en la página)
+  for (const a of [...viejo.attributes]) if (!nuevo.hasAttribute(a.name) && a.name !== "data-previa") viejo.removeAttribute(a.name);
+  for (const a of nuevo.attributes) if (viejo.getAttribute(a.name) !== a.value) viejo.setAttribute(a.name, a.value);
+  const utiles = x => [...x.childNodes].filter(c => c.nodeType === 1 || c.textContent.trim());
+  const v = utiles(viejo), n = utiles(nuevo);
+  for (const c of [...viejo.childNodes]) if (!v.includes(c)) c.remove();
+  n.forEach((c, i) => {
+    const w = v[i];
+    if (!w) viejo.appendChild(c);
+    else if (c.nodeType === 1 && w.nodeType === 1 && c.tagName === w.tagName) fusionar(w, c);
+    else if (c.nodeType === 3 && w.nodeType === 3) { if (w.data !== c.data) w.data = c.data; }
+    else w.replaceWith(c);
+  });
+  for (const c of v.slice(n.length)) c.remove();
 }
 
 // portada que no carga: se prueba la alternativa (Deezer) y, si tampoco, queda el fondo con el nombre
@@ -262,7 +283,7 @@ function puntosInteres(d) {
 // "Discos a seguir" (A10, como AnyDecentMusic): portada y la frase de su mejor reseña, con nota y medio.
 function filaCita(d) {
   const c = d.cita;
-  return `<li><button class="abre-ficha seguir" data-id="${esc(d.id)}"><div class="portada">${portadaHTML(d)}</div>
+  return `<li><button class="abre-ficha seguir" data-id="${esc(d.id)}"><div class="portada">${portadaHTML(d, false, "88px")}</div>
     <span class="s-texto"><b class="s-titulo">${esc(d.titulo)}</b> <span class="s-artista">${esc(d.artista)}</span>
     <q class="frase">${esc(c.f)}</q>
     <span class="s-medio">${c.n != null ? `<span class="nota-caja ${claseNota(c.n)}">${nota1(c.n)}</span>` : ""}<span class="medio">${esc(c.m)}</span></span></span></button></li>`;
@@ -428,16 +449,18 @@ function pintar() {
     const visibles = [claves[0], ...anteriores];
     if (claves.length > visibles.length) html += `<button class="mas" id="mas">${t("inicio.semanas_anteriores")}</button>`;
     const resto = html.slice(corte), turno = TURNO_PINTADO;
-    // U10: las imágenes de las tarjetas que ya venían en la página se reutilizan (no se crean otras): así la primera
-    // portada que se ve no depende de descargar los datos
-    const previas = new Map([...main.querySelectorAll(".previa .tarjeta[data-id]")].map(t => [t.dataset.id, t.querySelector("img")]));
-    main.innerHTML = html.slice(0, corte); pintarMeses();
-    for (const t of main.querySelectorAll('[data-seccion="semana"] .tarjeta[data-id]')) {
-      const vieja = previas.get(t.dataset.id), nueva = t.querySelector(".portada img");
-      if (!vieja || !nueva || vieja.getAttribute("src") !== nueva.getAttribute("src")) continue;
-      for (const a of ["onerror", "data-alt"]) if (nueva.hasAttribute(a)) vieja.setAttribute(a, nueva.getAttribute(a));
-      nueva.replaceWith(vieja);
-    }
+    // U10: las tarjetas que ya venían escritas en la página se transforman en las de verdad sin quitarlas: la primera
+    // portada que se ve no depende de descargar los datos y no se vuelve a pintar
+    const previa = main.querySelector("section.previa");
+    const tpl = document.createElement("template"); tpl.innerHTML = html.slice(0, corte);
+    const nueva = tpl.content.querySelector('[data-seccion="semana"]');
+    if (previa && nueva?.parentNode === tpl.content) {
+      const nodos = [...tpl.content.childNodes], i = nodos.indexOf(nueva);
+      for (const c of [...main.childNodes]) if (c !== previa) c.remove();
+      previa.before(...nodos.slice(0, i)); previa.after(...nodos.slice(i + 1));
+      fusionar(previa, nueva);
+    } else main.innerHTML = html.slice(0, corte);
+    pintarMeses();
     if (resto) {       // así el navegador enseña antes lo primero y no se bloquea pintando toda la portada de golpe
       setTimeout(() => { if (turno !== TURNO_PINTADO) return; main.insertAdjacentHTML("beforeend", resto); conectarMas(); }, 0);
       return;
@@ -540,7 +563,7 @@ const ETIQUETA_IMPRESCINDIBLE = () => `<span class="imprescindible">${t("mejores
 function filaRanking(d, i) {
   const estilo = d.subgeneros.slice(0, 2).map(nombreSub).join(" · ");
   return `<li><button class="abre-ficha ranking-disco" data-id="${esc(d.id)}">
-    <span class="puesto">${i + 1}</span><div class="portada">${portadaHTML(d)}</div>
+    <span class="puesto">${i + 1}</span><div class="portada">${portadaHTML(d, false, "(min-width: 760px) 80px, 64px")}</div>
     <span class="r-texto"><b class="r-titulo">${esc(d.titulo)}</b><span class="r-artista">${esc(d.artista)}</span>
       <span class="r-meta">${fechaCorta(d.fecha)}${estilo ? " · " + esc(estilo) : ""}</span>
       ${imprescindible(d) ? ETIQUETA_IMPRESCINDIBLE() : ""}</span>
@@ -670,7 +693,37 @@ function pintarActivos() {
   const caja = $("#activos"); caja.innerHTML = et.join(""); caja.hidden = !et.length;
 }
 
+// ------------------------------------------------------------ índice completo (U10)
+let COMPLETO = false, PROMESA_COMPLETO = null, FALLO_COMPLETO = false;
+function normalizar(ds) {          // índice ligero (U6): portadas abreviadas y valores por defecto omitidos
+  for (const d of ds) {
+    d.portada = expandirPortada(d.portada); d.portada_alt = expandirPortada(d.portada_alt);
+    d.fecha_exacta ??= true; d.destacado ??= false; d.tipo ??= "álbum"; d.listas ??= []; d.nota ??= null; d.sello ??= null;
+  }
+}
+function cargarCompleto() {
+  if (COMPLETO) return Promise.resolve();
+  PROMESA_COMPLETO ??= fetch("data/discos.json", { cache: "no-cache", priority: "low" }).then(r => r.json()).then(x => {
+    normalizar(x.discos);
+    DATOS.discos = x.discos.map(d => POR_ID[d.id] || d);      // se conservan los ya cargados (con su ficha)
+    for (const d of DATOS.discos) POR_ID[d.id] = d;
+    COMPLETO = true;
+  }).catch(() => { PROMESA_COMPLETO = null; FALLO_COMPLETO = true; });    // sin él, se sigue con el de inicio
+  return PROMESA_COMPLETO;
+}
+// lo que se ve necesita discos de fuera del índice de inicio
+function necesitaCompleto() {
+  return !COMPLETO && !FALLO_COMPLETO && (!estado.desde || estado.desde < DATOS.desde_inicio || estado.orden === "mejor" || estado.orden === "calendario"
+    || !!estado.q || !!estado.sello || estado.milista || VISTA === "tabla");
+}
+
 function actualizar() {
+  if (necesitaCompleto()) {          // lo pedido está fuera del índice de inicio: se pinta cuando llega el completo (U10)
+    escribirURL(); pintarFamilias(); pintarRapidos(); pintarActivos(); contarFiltros();
+    const main = $("#contenido"); main.setAttribute("aria-busy", "true");
+    cargarCompleto().then(() => { main.removeAttribute("aria-busy"); actualizar(); });
+    return;
+  }
   escribirURL(); pintarFamilias(); pintarRapidos(); pintarActivos(); pintar(); contarFiltros();
   if (!$("#panel").hidden) pintarPanel();
 }
@@ -784,9 +837,12 @@ function htmlCanciones(cs) {
 }
 
 async function abrirFicha(id) {
+  // parecidos y "más del artista" necesitan el índice completo: se pide a la vez que el detalle del disco
+  const completo = cargarCompleto();
+  if (!POR_ID[id]) await completo;
   const d = POR_ID[id]; if (!d) return;
   FICHA_ABIERTA = id;
-  if (!d._detalle) await cargarDetalle(d);
+  await Promise.all([completo, d._detalle || cargarDetalle(d)]);
   const subs = d.subgeneros.map(s => `<button class="chip" data-filtro-sub="${esc(s)}" title="${esc(t("ficha.ver_sub", { nombre: nombreSub(s) }))}">${esc(nombreSub(s))}</button>`).join(" ");
   const descs = d.subgeneros.filter(s => tx(SUB[s], "descripcion")).map(s => `<p class="sub-desc"><b>${esc(nombreSub(s))}:</b> ${esc(tx(SUB[s], "descripcion"))}</p>`).join("");
   const fuentes = d.fuentes.map(f => `<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nombre)}</a>
@@ -837,7 +893,7 @@ async function abrirFicha(id) {
       ${parecidos.length ? `<h3>${t("ficha.parecidos")}</h3><ul class="f-lista">${parecidos.map(x => `<li><button class="enlace-filtro" data-abrir="${esc(x.id)}">${esc(x.artista)} – ${esc(x.titulo)}</button>
         <span class="aviso">${fechaLarga(x.fecha, x.fecha_exacta)}</span></li>`).join("")}</ul>` : ""}
       ${mismos.length ? `<h3>${t("ficha.mismo_artista")}</h3><ul class="mini-tarjetas">${mismos.map(x => `<li><button class="mini" data-abrir="${esc(x.id)}">
-        <div class="portada">${portadaHTML(x)}</div><span class="m-titulo">${esc(x.titulo)}</span><span class="m-fecha">${fechaLarga(x.fecha, x.fecha_exacta)}</span></button></li>`).join("")}</ul>` : ""}
+        <div class="portada">${portadaHTML(x, false, "112px")}</div><span class="m-titulo">${esc(x.titulo)}</span><span class="m-fecha">${fechaLarga(x.fecha, x.fecha_exacta)}</span></button></li>`).join("")}</ul>` : ""}
       <h3>${t("ficha.ver_nota_en")}</h3><div class="enlaces">${otras}</div>
       <h3>${t("ficha.aparece_en")}</h3><ul class="f-lista">${fuentes}</ul>
       ${d.enlaces?.musicbrainz ? `<p class="aviso"><a href="${esc(d.enlaces.musicbrainz)}" target="_blank" rel="noopener">${t("ficha.musicbrainz")}</a></p>` : ""}
@@ -905,7 +961,8 @@ function eventos() {
   // con el panel abierto la página de detrás no se desplaza (en el móvil, deslizar dentro del panel
   // movía la lista de fondo y el panel se descolocaba respecto al dedo)
   const abrir = () => { panel.hidden = false; document.documentElement.classList.add("con-panel");
-    $("#abrirFiltros").setAttribute("aria-expanded", "true"); pintarPanel(); };
+    $("#abrirFiltros").setAttribute("aria-expanded", "true"); pintarPanel();
+    if (!COMPLETO) cargarCompleto().then(() => { pintarMeses(); if (!panel.hidden) pintarPanel(); }); };
   const cerrar = () => { panel.hidden = true; document.documentElement.classList.remove("con-panel");
     $("#abrirFiltros").setAttribute("aria-expanded", "false"); };
   $("#abrirFiltros").onclick = abrir;
@@ -973,16 +1030,19 @@ function eventos() {
 }
 
 // ------------------------------------------------------------ inicio
-// prioridad baja: las portadas que ya están en la página se descargan antes que el índice (U10)
-Promise.all([fetch("data/discos.json", { cache: "no-cache", priority: "low" })
+// U10: primero el índice de inicio (lo que enseña la portada); el completo, después y solo cuando hace falta.
+// El de inicio se pide cuando ya han llegado las primeras portadas escritas en la página (o al cabo de 1,2 s): en una
+// red lenta lo primero que se ve no comparte la conexión con los datos.
+const primerasPortadas = Promise.race([new Promise(r => setTimeout(r, 1200)),
+  Promise.all([...document.querySelectorAll('.previa img[fetchpriority="high"]')].map(i => i.complete ? null
+    : new Promise(r => { i.addEventListener("load", r, { once: true }); i.addEventListener("error", r, { once: true }); })))]);
+Promise.all([primerasPortadas.then(() => fetch("data/inicio.json", { cache: "no-cache" }))
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), cargarIdioma(idiomaInicial())])
   .then(([datos]) => {
     DATOS = datos;
     HOY = datos.actualizado;
-    for (const d of datos.discos) {      // índice ligero (U6): portadas abreviadas y valores por defecto omitidos
-      d.portada = expandirPortada(d.portada); d.portada_alt = expandirPortada(d.portada_alt);
-      d.fecha_exacta ??= true; d.destacado ??= false; d.tipo ??= "álbum"; d.listas ??= []; d.nota ??= null; d.sello ??= null;
-    }
+    COMPLETO = !datos.desde_inicio;
+    normalizar(datos.discos);
     for (const [fk, f] of Object.entries(datos.familias))
       for (const g of f.grupos) for (const s of g.subs) {
         const prev = SUB[s.id];
@@ -990,9 +1050,10 @@ Promise.all([fetch("data/discos.json", { cache: "no-cache", priority: "low" })
       }
     for (const d of datos.discos) POR_ID[d.id] = d;
     // las sugerencias de sello (~1.400) se crean al tocar el campo, no al abrir la web (eran el 40 % de la página; U10)
-    $("#fSello").addEventListener("focus", () => {
+    $("#fSello").addEventListener("focus", async () => {
       if ($("#sellos").childElementCount) return;
-      const sellos = [...new Set(datos.discos.map(d => d.sello).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+      await cargarCompleto();
+      const sellos = [...new Set(DATOS.discos.map(d => d.sello).filter(Boolean))].sort((a, b) => a.localeCompare(b));
       $("#sellos").innerHTML = sellos.map(s => `<option value="${esc(s)}">`).join("");
     });
     aplicarTextos();
@@ -1001,6 +1062,10 @@ Promise.all([fetch("data/discos.json", { cache: "no-cache", priority: "low" })
     if (estado.orden === "mejor" && !DATOS.mejores?.[estado.anio]) estado.anio = anioPorDefecto();   // enlace sin año (o con uno sin datos)
     if (estado.anio) $("#anio").value = estado.anio;
     eventos(); actualizar();
+    // el completo se pide en cuanto se usa la página (bajar, tocar, teclado); quien solo mira la portada no lo descarga
+    const USO = ["scroll", "pointerdown", "keydown", "touchstart"];
+    const alUsar = () => { for (const ev of USO) removeEventListener(ev, alUsar, true); cargarCompleto(); };
+    for (const ev of USO) addEventListener(ev, alUsar, { capture: true, passive: true });
     const m = location.hash.match(/disco=([^&]+)/);
     if (m) {            // enlace a un disco: debajo queda la portada, para que "atrás" cierre la ficha y no la web
       history.replaceState(null, "", location.pathname + location.search);
