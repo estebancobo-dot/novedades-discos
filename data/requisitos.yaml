@@ -849,6 +849,7 @@ requisitos:
   capa: procesos
   comprobaciones:
   - validacion_automatica
+  - descartes_con_resenas
 - id: P5
   texto: Estudio del estado del arte repetible
   origen: docs/requisitos-web.md

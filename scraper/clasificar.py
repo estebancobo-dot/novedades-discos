@@ -154,6 +154,14 @@ def clasificar_disco(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter
             "familias_suman": sorted(familias_gen_fuertes & suman), "puntos": dict(puntos)}
 
 
+def descarta_tipo_deezer(d: dict, min_resenas_album: int = 2) -> bool:
+    """Deezer dice "single" o "EP" y nada lo contradice. Si varias fuentes reseñan el disco como álbum, Deezer
+    suele haber encontrado el sencillo de adelanto con el mismo título: no se descarta."""
+    tipo = (d.get("deezer") or {}).get("tipo")
+    n_resenas = len({r["fuente"].split(":")[0] for r in d.get("resenas", [])})
+    return tipo in ("ep", "single") and not d.get("tipo_verificado") and n_resenas < min_resenas_album
+
+
 def main():
     config = cargar_config()
     rutas = config["rutas"]
@@ -198,6 +206,7 @@ def main():
     desconocidas, ejemplo = Counter(), {}
     quedan = []
     rx_no_disco = re.compile(config["reglas"]["no_es_disco"]) if config["reglas"].get("no_es_disco") else None
+    min_resenas_album = int(config["reglas"].get("resenas_que_confirman_album", 2))
     for d in discos:
         if not (ventana[0] <= d["fecha"] <= ventana[1]):
             descartados.append({"artista": d["artista"], "titulo": d["titulo"], "fuentes": [x["id"] for x in d["fuentes"]],
@@ -221,7 +230,7 @@ def main():
             familias = set(r["familias_genericas"])
         motivo = None
         tipo_dz = (d.get("deezer") or {}).get("tipo")
-        if tipo_dz in ("ep", "single") and not d.get("tipo_verificado"):
+        if descarta_tipo_deezer(d, min_resenas_album):
             motivo = f"clasificación: {tipo_dz.upper()} según Deezer"
         elif d.get("requiere_subgenero"):
             por_defecto = {fuentes[x["id"]].get("familia_sin_subgenero") for x in d["fuentes"] if x["id"] in fuentes} - {None}

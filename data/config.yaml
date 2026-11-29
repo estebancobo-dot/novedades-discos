@@ -92,6 +92,9 @@ reglas:
   similitud_minima: 0.86
   # Títulos que significan "se llama como el artista".
   titulo_homonimo: '(?i)^(self[- ]?titled|s/t)$'
+  # Si tantas fuentes distintas reseñan el disco, es un álbum aunque Deezer diga "single" o "EP" (suele haber
+  # encontrado el sencillo de adelanto con el mismo título: Kris Barras Band, Dave Hill… 29-nov).
+  resenas_que_confirman_album: 2
   # Titulares de noticia que no son discos (estreno de una canción, fichaje por un sello, anuncio…): se descartan
   # con su motivo. Buscado en artista y título (Twangville "X – a Premiere from Y", KLOF "… signs to Domino").
   no_es_disco: '(?i)(\b(song |video )?premiere\b|\bsigns? (to|with)\b|\bannounced?\b|\bvideo pr(emiere)?\b|\bbonus \w+ video\b|\bspecial \(#\d+\)|\bto be given a (global )?release\b)'

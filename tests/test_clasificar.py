@@ -130,3 +130,12 @@ def test_pesos_por_origen_configurables():
     datos["reglas"]["pesos_origen"] = {"discogs": 7}
     t = Taxonomia(datos)
     assert t.pesos["discogs"] == 7 and t.pesos["fuente"] == 3
+
+
+def test_resenas_como_album_pesan_mas_que_el_tipo_de_deezer():
+    from scraper.clasificar import descarta_tipo_deezer
+    d = {"deezer": {"tipo": "single"}, "resenas": [{"fuente": "getreadytorock"}]}
+    assert descarta_tipo_deezer(d)
+    d["resenas"].append({"fuente": "louder"})
+    assert not descarta_tipo_deezer(d)                 # dos revistas lo reseñan como álbum
+    assert not descarta_tipo_deezer({"deezer": {"tipo": "album"}, "resenas": []})

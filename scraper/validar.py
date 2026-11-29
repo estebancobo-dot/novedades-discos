@@ -101,6 +101,18 @@ def sin_ep(c):
 
 
 @comprobacion
+def descartes_con_resenas(c):
+    """V3: un disco descartado que reseñan dos o más fuentes especializadas suele ser un error de una regla
+    (Deezer da el sencillo de adelanto, un género mal leído…). Aviso con la lista; el idioma no cuenta."""
+    rol = lambda f: (c.fuentes.get(f.split(":")[0]) or {}).get("rol")
+    raros = [x for x in c.descartados
+             if sum(1 for f in set(x.get("fuentes", [])) if rol(f) == "resena") >= 2
+             and not re.match(r"(idioma|fuera de la ventana|mencionado solo antes|no es nuevo|clasificación: no es un disco nuevo|clasificación: fuera de la ventana)", x["motivo"])]
+    return R("aviso" if raros else "ok", len(raros), "descartados con 2 o más reseñas especializadas (revisar la regla)",
+             [f"{x['artista']} – {x['titulo']}: {x['motivo'][:60]}" for x in raros])
+
+
+@comprobacion
 def titulos_de_noticia(c):
     """R41: en la web solo hay discos. Fallo si pasa algo que la regla reglas.no_es_disco descarta; aviso con
     ejemplos si aparecen palabras de titular (validacion.titulos_sospechosos), para ampliar la regla."""
