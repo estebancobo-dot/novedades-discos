@@ -339,6 +339,8 @@ def leer_rss(nav, cfg, hoy, desde=None) -> ResultadoFuente:
                 _aplicar_campos(it, cfg.get("campos_contenido"), texto_cont, hoy)
                 if cfg.get("rol") == "resena":
                     it.frase = primera_frase(extracto, quitar=cfg.get("frase_quitar"), artista=it.artista, titulo=it.titulo)
+                if cfg.get("portada_rss") and not it.portada:
+                    it.portada = portada_de_rss(contenido + " " + (_txt(e, "description") or ""), cfg["portada_rss"])
                 res.items.append(it)
                 break
         if _todo_antiguo(fechas_pag, desde):
@@ -387,7 +389,21 @@ _RX_METADATO = re.compile(r"(?i)^(rating|score|label|release[ds]?(?: date)?|out 
 
 # Cambia este número cuando cambie lo que los lectores sacan de cada entrada: las lecturas guardadas
 # (data/cache/lecturas/) dejan de valer y se vuelven a leer (2: frase de las reseñas).
-VERSION_LECTURA = 2
+VERSION_LECTURA = 3          # 3: portada del RSS (portada_rss)
+
+_RX_IMG = re.compile(r"""<img[^>]+src=["']([^"']+)["']""", re.I)
+_RX_CUADRADA = re.compile(r"-(\d{3,4})x\1\.(?:jpe?g|png|webp)(?:\?|$)", re.I)
+
+
+def portada_de_rss(html_entrada: str, regla) -> str | None:
+    """Primera imagen de la entrada del RSS como portada, solo en las fuentes donde se ha comprobado que es la
+    carátula (portada_rss en data/fuentes.yaml). Con "cuadrada", solo si el archivo es cuadrado (300x300…):
+    las fotos del grupo no suelen serlo."""
+    for url in _RX_IMG.findall(html_entrada or ""):
+        if regla == "cuadrada" and not _RX_CUADRADA.search(url):
+            continue
+        return re.sub(r"^http://", "https://", html.unescape(url))
+    return None
 
 
 def primera_frase(texto: str | None, minimo: int = 60, maximo: int = 280, quitar: str | None = None,

@@ -74,3 +74,12 @@ def test_cambiar_los_lectores_invalida_las_lecturas_guardadas(monkeypatch):
     h1 = _huella({"id": "x"}, dt.date(2026, 1, 1))
     monkeypatch.setattr(lectores, "VERSION_LECTURA", lectores.VERSION_LECTURA + 1)
     assert _huella({"id": "x"}, dt.date(2026, 1, 1)) != h1
+
+
+def test_portada_de_rss_solo_cuadrada():
+    from scraper.lectores import portada_de_rss
+    html = ('<p><img src="http://www.bluesblastmagazine.com/wp-content/uploads/2026/11/band-photo-640x427.jpg"></p>'
+            '<img src="http://www.bluesblastmagazine.com/wp-content/uploads/2026/11/kingleoalbum-300x300.jpg">')
+    assert portada_de_rss(html, "cuadrada") == "https://www.bluesblastmagazine.com/wp-content/uploads/2026/11/kingleoalbum-300x300.jpg"
+    assert portada_de_rss('<img src="https://x.org/foto-640x427.jpg">', "cuadrada") is None
+    assert portada_de_rss('<img src="https://x.org/a.jpg">', True) == "https://x.org/a.jpg"

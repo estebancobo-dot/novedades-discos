@@ -138,6 +138,7 @@ fuentes:
   web: https://americana-uk.com
   familia: country
   rol: resena
+  portada_rss: cuadrada     # la primera imagen cuadrada de la entrada es la carátula (comprobado 29-nov)
   lector: rss
   urls: [https://americana-uk.com/category/reviews/album-reviews/feed]
   paginacion: {plantilla: "https://americana-uk.com/category/reviews/album-reviews/feed?paged={n}", desde: 2, hasta: 40}
@@ -524,6 +525,7 @@ fuentes:
   rol: resena
   mixta: true
   familia_sin_subgenero: blues
+  portada_rss: cuadrada     # la primera imagen cuadrada de la entrada es la carátula (comprobado 29-nov)
   lector: rss
   urls: [https://www.bluesblastmagazine.com/feed/]
   paginacion: {plantilla: "https://www.bluesblastmagazine.com/feed/?paged={n}", desde: 2, hasta: 40}
@@ -611,6 +613,7 @@ fuentes:
   web: https://www.angrymetalguy.com
   familia: rockmetal
   rol: resena
+  portada_rss: cuadrada     # la primera imagen cuadrada de la entrada es la carátula (comprobado 29-nov)
   lector: rss
   urls: [https://www.angrymetalguy.com/feed/]
   paginacion: {plantilla: "https://www.angrymetalguy.com/feed/?paged={n}", desde: 2, hasta: 70}
