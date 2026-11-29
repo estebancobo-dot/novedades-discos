@@ -360,3 +360,45 @@ main#contenido { min-height: 100vh; }
 .marca { display: flex; align-items: center; gap: 10px; font-family: var(--serif); letter-spacing: -.01em; }
 .marca .logo { width: 30px; height: 30px; flex: none; }
 .marca .disco { display: none; }
+
+/* ===================== W2: página del disco (estilo Metacritic / AnyDecentMusic) ===================== */
+.f-id { padding: 14px var(--gutter) 4px; }
+.migas { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--tinta-suave); margin-bottom: 6px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.migas span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.f-meta { margin: 0 0 4px; font-size: 12.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--tinta-suave); }
+.f-meta .enlace-filtro { text-transform: uppercase; }
+.f-titulo { font-family: var(--serif); font-size: 30px; line-height: 1.1; margin: 2px 0 4px; font-weight: 700; }
+.de-artista { margin: 0 0 14px; font-size: 18px; }
+.de-artista .enlace-filtro { font-weight: 600; }
+.f-nota-bloque { display: flex; align-items: center; gap: 14px; margin: 4px 0 10px; }
+.nota-grande { min-width: 64px; height: 58px; font-size: 26px; border-radius: 10px; }
+.f-palabra { display: block; font-size: 17px; }
+.f-segun { display: block; font-size: 14px; color: var(--tinta-suave); }
+.f-sin-nota { color: var(--tinta-suave); margin: 0 0 10px; }
+.barra-resenas { display: flex; gap: 3px; height: 8px; border-radius: 4px; overflow: hidden; margin: 6px 0 6px; }
+.barra-resenas span { min-width: 0; }
+.barra-resenas .verde { background: #1d6b34; } .barra-resenas .amarillo { background: #f2c94c; } .barra-resenas .rojo { background: #b3261e; }
+.leyenda-barra { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--tinta-suave); margin: 0 0 12px; }
+.f-seccion { font-family: var(--serif); font-size: 22px; margin: 22px 0 10px; }
+.resenas { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.resena-tarjeta { display: flex; gap: 12px; align-items: flex-start; background: var(--fondo); border: 1px solid var(--linea);
+  border-radius: 10px; padding: 12px; }
+.resena-tarjeta .nota-caja { flex: none; }
+.nota-caja.sin { background: var(--linea); color: var(--tinta-suave); }
+.r-cuerpo { min-width: 0; flex: 1; }
+.r-cab { margin: 0; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.r-cab .medio { font-weight: 700; }
+.r-fecha { font-size: 12.5px; color: var(--tinta-suave); white-space: nowrap; }
+.resena-tarjeta .frase { margin: 6px 0; line-height: 1.45; }
+.resena-tarjeta a { font-size: 13px; font-weight: 600; color: var(--acento); }
+.ico-sm { width: 14px; height: 14px; }
+.f-acciones button .ico { margin-right: 4px; }
+@media (min-width: 760px) {
+  dialog#ficha { width: min(920px, 96vw); }
+  .f-cab { display: grid; grid-template-columns: 320px 1fr; align-items: start; }
+  .f-cab .f-portada { aspect-ratio: 1; max-height: none; }
+  .f-id { padding: 22px 26px 8px; }
+  .f-titulo { font-size: 36px; }
+}
+@media (max-width: 759px) { .f-cab .f-portada { max-height: 46vh; } }
