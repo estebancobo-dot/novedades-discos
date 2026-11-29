@@ -4,7 +4,9 @@
 
 const $ = (s, el = document) => el.querySelector(s);
 // Lo que se pinta de una vez (Lighthouse: menos elementos = el móvil responde antes). El resto, con "ver más".
-const SEMANAS_POR_TANDA = 3, DISCOS_POR_TANDA = 30, PROXIMOS_VISIBLES = 12;
+// U6: en la portada, una semana anterior de entrada; las siguientes se pintan solas al acercarse al final
+const SEMANAS_POR_TANDA = 1, DISCOS_POR_TANDA = 30, PROXIMOS_VISIBLES = 12;
+let observadorMas = null;
 let PRIORITARIAS = 0;     // las primeras portadas de la pantalla se piden ya, sin esperar (mejor LCP)
 const SERVICIOS = { deezer: "Deezer", spotify: "Spotify", apple: "Apple Music", bandcamp: "Bandcamp", tidal: "Tidal",
   qobuz: "Qobuz", youtube: "YouTube", musicbrainz: "MusicBrainz", discogs: "Discogs", allmusic: "AllMusic" };
@@ -115,6 +117,13 @@ function portadaHTML(d, grande = false) {
   const srcset = doble ? ` srcset="${esc(url)} 1x, ${esc(doble)} 2x"` : "";
   const carga = !grande && PRIORITARIAS > 0 ? (PRIORITARIAS--, ' loading="eager" fetchpriority="high"') : ' loading="lazy"';
   return url ? `${vacia}<img src="${esc(url)}"${srcset}${alt} alt=""${carga} decoding="async" onerror="portadaFallida(this)">` : vacia;
+}
+// Portada abreviada en el índice ("caa:<id>", "dz:<id>"): debe coincidir con compactar_portada() de scraper/web.py.
+function expandirPortada(u) {
+  if (!u) return u;
+  if (u.startsWith("caa:")) return `https://coverartarchive.org/release-group/${u.slice(4)}/front-250`;
+  if (u.startsWith("dz:")) return `https://cdn-images.dzcdn.net/images/cover/${u.slice(3)}/250x250-000000-80-0-0.jpg`;
+  return u;
 }
 // La misma portada al doble de tamaño (pantallas de alta densidad), según el servicio que la sirve.
 function version2x(url) {
@@ -388,6 +397,13 @@ function pintar() {
   }
   const mas = $("#mas");
   if (mas) mas.onclick = () => { estado.tandas++; pintar(); };
+  // carga continua: al acercarse el botón "Ver más", se pinta la tanda siguiente (el botón sigue para teclado)
+  observadorMas?.disconnect();
+  if (mas && "IntersectionObserver" in window) {
+    observadorMas = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { observadorMas.disconnect(); mas.click(); } },
+      { rootMargin: "600px 0px" });
+    observadorMas.observe(mas);
+  }
   const masProx = $("#masProx");
   if (masProx) masProx.onclick = () => { estado.verProximos = true; pintar(); };
 }
@@ -521,6 +537,12 @@ function pintarMejores(lista, main) {
   const info = DATOS.mejores?.[estado.anio] || {};
   pintarMeses([]);
   if (info.tipo === "discos") { pintarRanking(lista, main); return; }
+  if (info.tipo === "listas" && !info.lista) {
+    main.innerHTML = `<p class="estado">${t("estado.cargando")}</p>`;
+    fetch(`data/mejores/${estado.anio}.json`).then(r => r.ok ? r.json() : []).catch(() => [])
+      .then(l => { info.lista = l; if (estado.orden === "mejor") pintar(); });
+    return;
+  }
   const filas = (info.lista || []).filter(e => estado.familia === "todas" || (e.familias || []).includes(estado.familia))
     .filter(e => !estado.q || norm(`${e.artista} ${e.titulo}`).includes(norm(estado.q)));
   main.innerHTML = `<section class="semana"><h2><span>${t("mejores.titulo", { anio: String(estado.anio) })}</span><span>${filas.length}</span></h2>
@@ -752,6 +774,7 @@ async function abrirFicha(id) {
       ${d.enlaces?.musicbrainz ? `<p class="aviso"><a href="${esc(d.enlaces.musicbrainz)}" target="_blank" rel="noopener">${t("ficha.musicbrainz")}</a></p>` : ""}
       ${d.idioma ? "" : `<p class="aviso">${t("ficha.idioma_sin_verificar")}</p>`}
     </div>`;
+  dlg.dataset.id = d.id;              // qué disco muestra la ficha (lo usan las pruebas al saltar de una a otra)
   $(".f-cerrar", dlg).onclick = () => dlg.close();
   const alPulsarEstado = e => {
     const b = e.currentTarget, id = b.id;
@@ -870,6 +893,10 @@ Promise.all([fetch("data/discos.json", { cache: "no-cache" })
   .then(([datos]) => {
     DATOS = datos;
     HOY = datos.actualizado;
+    for (const d of datos.discos) {      // índice ligero (U6): portadas abreviadas y valores por defecto omitidos
+      d.portada = expandirPortada(d.portada); d.portada_alt = expandirPortada(d.portada_alt);
+      d.fecha_exacta ??= true; d.destacado ??= false; d.tipo ??= "álbum"; d.listas ??= []; d.nota ??= null; d.sello ??= null;
+    }
     for (const [fk, f] of Object.entries(datos.familias))
       for (const g of f.grupos) for (const s of g.subs) {
         const prev = SUB[s.id];

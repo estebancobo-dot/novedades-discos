@@ -190,7 +190,7 @@ Encontrado al revisar la web publicada en el móvil y frente al estudio (NMT, Me
 | U3 | Nota mínima y «solo con reseñas» | Lo primero que se filtra en Metacritic/AOTY | ❌ | P1 |
 | U4 | Buscador de subgéneros en el panel | 156 subgéneros en una lista larga | ❌ | P2 |
 | U5 | Reseñas plegadas (6 y «ver todas») | Fichas con 20–35 reseñas muy largas en el móvil | ❌ | P2 |
-| U6 | Carga ligera | El índice pesa 2,2 MB (423 KB comprimido) y la portada pinta ~340 tarjetas | ❌ | P1 |
+| U6 | Carga ligera | Antes: índice de 2,2 MB y la portada con ~6.800 elementos. Ahora 1,5 MB, ~3.400 elementos y el resto al bajar | ✅ 29-nov | P1 |
 | U7 | Reproductor de Deezer al pulsar | El reproductor se carga con cada ficha | ❌ | P2 |
 | U8 | Disco anterior / siguiente desde la ficha | Recorrer una semana sin cerrar la ficha | ❌ | P2 |
 | U9 | Sugerencias en el buscador | Encontrar un artista sin escribirlo entero | ❌ | P2 |
