@@ -9,6 +9,7 @@ Solo para los discos que, con lo ya recogido, no tienen ningún subgénero
 El resultado se guarda en cada candidato (etiquetas_extra) y en una caché."""
 from __future__ import annotations
 
+import datetime as dt
 import json
 from concurrent.futures import ThreadPoolExecutor
 import os
@@ -124,24 +125,33 @@ class Extras:
         """Disco en Deezer (API pública, sin clave): enlace, tipo (album/ep/single),
         fecha, pistas y portada. Sirve también para el reproductor de 30 s."""
         k = f"dz:{normalizar(artista)}|{normalizar(titulo)}"
-        if k in self.cache:
-            return self.cache[k]
-        q = urllib.parse.quote(f'artist:"{artista}" album:"{titulo}"')
-        d = self._json("deezer", f"https://api.deezer.com/search/album?limit=10&q={q}")
-        if d is None:
+        previo = self.cache.get(k)
+        if previo and not previo.get("_no"):
+            return previo
+        # "no está en Deezer" caduca: un disco anunciado aparece en Deezer el día que sale (antes se guardaba
+        # para siempre y 438 discos ya publicados se quedaban sin portada; 29-nov-2026)
+        dias = int((self.cfg.get("deezer") or {}).get("reintentar_dias", 7))
+        if previo is not None and previo.get("_no", "") > (dt.date.today() - dt.timedelta(days=dias)).isoformat():
             return {}
         mejor, puntos = None, 0.0
-        for a in d.get("data", []):
-            st, sa = similitud(a.get("title"), titulo), similitud((a.get("artist") or {}).get("name"), artista)
-            if st >= 0.86 and sa >= 0.86 and st + sa > puntos:
-                mejor, puntos = a, st + sa
-        res = {}
+        # primero la búsqueda exacta (artista y disco); si no da nada, la libre (Deezer es estricto con los signos)
+        for q in (f'artist:"{artista}" album:"{titulo}"', f"{artista} {titulo}"):
+            d = self._json("deezer", f"https://api.deezer.com/search/album?limit=10&q={urllib.parse.quote(q)}")
+            if d is None:
+                return {}
+            for a in d.get("data", []):
+                st, sa = similitud(a.get("title"), titulo), similitud((a.get("artist") or {}).get("name"), artista)
+                if st >= 0.86 and sa >= 0.86 and st + sa > puntos:
+                    mejor, puntos = a, st + sa
+            if mejor:
+                break
+        res = {"_no": dt.date.today().isoformat()}
         if mejor:
             res = {"id": mejor["id"], "url": mejor.get("link"), "tipo": mejor.get("record_type"),
                    "pistas": mejor.get("nb_tracks"), "portada": mejor.get("cover_medium"),
                    "portada_grande": mejor.get("cover_xl") or mejor.get("cover_big")}
         self.cache[k] = res
-        return res
+        return {} if res.get("_no") else res
 
     def canciones_deezer(self, album_id) -> list[dict]:
         """Lista de canciones del disco en Deezer (API pública, sin clave): [{"t": título, "s": segundos}]."""
