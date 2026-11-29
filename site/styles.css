@@ -51,6 +51,14 @@ button, input { font: inherit; color: inherit; }
 }
 .cab-fila { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; position: relative; }
 [hidden] { display: none !important; }     /* lo oculto no lo vuelve a enseñar ningún display de las reglas de abajo */
+/* B6: marca de directo / recopilatorio en la tarjeta */
+.t-tipo { position: absolute; left: 6px; top: 6px; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700;
+  letter-spacing: .03em; text-transform: uppercase; background: rgb(0 0 0 / .72); color: #fff; }
+/* E10: línea de tiempo por días */
+.linea-tiempo { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 10px; margin-bottom: 6px; scrollbar-width: thin; }
+.linea-tiempo .chip { flex: none; }
+.linea-tiempo [aria-current="date"] { border-color: var(--acento); }
+.dia { scroll-margin-top: 130px; }
 /* U9: sugerencias del buscador */
 .sugerencias { position: absolute; left: 0; right: 0; top: 100%; z-index: 40; margin: 4px 0 0; padding: 4px; list-style: none;
   background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--radio); box-shadow: var(--sombra);

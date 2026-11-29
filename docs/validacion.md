@@ -15,13 +15,13 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | estudio | 2 | 0 | 0 | 0 | 0 |
 | fuentes | 12 | 1 | 0 | 0 | 4 |
 | informe | 1 | 0 | 0 | 0 | 0 |
-| procesos | 10 | 2 | 1 | 0 | 2 |
+| procesos | 11 | 2 | 0 | 0 | 2 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
-| web | 81 | 0 | 0 | 0 | 15 |
+| web | 86 | 0 | 0 | 0 | 10 |
 
-**Total: 159 requisitos** · cumplen 129 · aviso 3 · no cumplen 3 · sin datos 0 · sin comprobación 24
+**Total: 159 requisitos** · cumplen 135 · aviso 3 · no cumplen 2 · sin datos 0 · sin comprobación 19
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -48,7 +48,6 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 - 🔴 **cobertura_campos**: 3865 discos ya publicados — portada 94.2, fecha_exacta 85.1, sello 74.6, pistas 92.8, subgenero 80.3, enlace_escucha 91.8
     - portada: 94.2 % (mínimo 95 %)
 - 🔴 **cobertura_portadas**: mínimo 95 % — 94.2
-- 🔴 **sin_secretos**: error al comprobar: FileNotFoundError: [Errno 2] No such file or directory: '/home/user/novedades-discos/site/d/compilations-crossfire-a-salute-to-stevie-ray.html' — None
 - 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas (revisar la regla) — 2
     - Laurelyn Dossett – How Many Moons?: EP según MusicBrainz
     - The Darkness – Crock of Hits: clasificación: fuente mixta y ningún subgénero de la taxonom
@@ -73,7 +72,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W5 | 2 de 5 | D1, D4, G4 |
 | W6 | 🟢 5 de 5 | — |
 | W7 | 0 de 10 | D2, D3, E4, C9, C20, F6, F8, J4, J5, J6 |
-| W8 | 13 de 18 | B6, E5, E10, I5, I6 |
+| W8 | 🟢 18 de 18 | — |
 
 ## Todos los requisitos
 
@@ -119,7 +118,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R37 | Persistencia, tolerancia a fallos, reanudar | procesos | 🟢 cumple |
 | R38 | Escenarios nominales, de borde, esquina y error | procesos | 🟢 cumple |
 | R39 | Rendimiento | web | 🟢 cumple |
-| R40 | Secretos fuera del chat y del código | procesos | 🔴 no cumple |
+| R40 | Secretos fuera del chat y del código | procesos | 🟢 cumple |
 | M1 | El informe debe dar: discos por familia y subgénero, % con subgénero, % en Bandcamp, disco | informe | 🟢 cumple |
 | M2 | Subgéneros "frontera" (country-blues, southern-gospel, heartland-rock; melodic-metal, powe | clasificacion | 🟢 cumple |
 | M3 | Un disco puede tener varios subgéneros | clasificacion | 🟢 cumple |
@@ -147,7 +146,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | B3 | Fecha · estilo en una línea | web | 🟢 cumple |
 | B4 | Nota visible tipo Metacritic: cuadro de color (verde ≥ 8, amarillo 6–7,9, rojo < 6) + nº d | web | 🟢 cumple |
 | B5 | Indicador de interés (nº de reseñas/fuentes) en puntos, como la popularidad de NMT | web | 🟢 cumple |
-| B6 | Marca de tipo cuando no es estudio (Directo, Recopilatorio) | web | ⚫ sin comprobación automática |
+| B6 | Marca de tipo cuando no es estudio (Directo, Recopilatorio) | web | 🟢 cumple |
 | B7 | Guardar con un toque | web | 🟢 cumple |
 | C1 | Página propia que se puede compartir (hoy es una ventana con #id) | web | 🟢 cumple |
 | C2 | Migas: Artista / Disco | web | 🟢 cumple |
@@ -177,12 +176,12 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | E2 | Familia (chips) y subgénero dentro | web | 🟢 cumple |
 | E3 | Orden: más nuevos · mejor nota · más reseñados | web | 🟢 cumple |
 | E4 | País del artista | web | ⚫ sin comprobación automática |
-| E5 | "Solo mis artistas" | web | ⚫ sin comprobación automática |
+| E5 | "Solo mis artistas" | web | 🟢 cumple |
 | E6 | Contador de resultados y "cargar más" | web | 🟢 cumple |
 | E7 | Búsqueda por artista, disco o sello | web | 🟢 cumple |
 | E8 | Vista de galería y de lista compacta | web | 🟢 cumple |
 | E9 | Tabla de todos los lanzamientos, ordenable por artista, disco, sello, género y nota | web | 🟢 cumple |
-| E10 | Agrupar por día con una línea de tiempo para saltar de fecha | web | ⚫ sin comprobación automática |
+| E10 | Agrupar por día con una línea de tiempo para saltar de fecha | web | 🟢 cumple |
 | F1 | Lo mejor del año: lista numerada con portada, nota, nº de reseñas | web | 🟢 cumple |
 | F2 | Por familia | web | 🟢 cumple |
 | F3 | Lo mejor del mes y de la semana | web | 🟢 cumple |
@@ -200,8 +199,8 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | I2 | Paleta sobria con un color de acento | web | 🟢 cumple |
 | I3 | Jerarquía y espacios: una cosa importante por bloque | web | 🟢 cumple |
 | I4 | Iconos propios, sin emojis | web | 🟢 cumple |
-| I5 | Escritorio: rejilla de 4–6 columnas; página del disco en dos columnas | web | ⚫ sin comprobación automática |
-| I6 | Modo oscuro | web | ⚫ sin comprobación automática |
+| I5 | Escritorio: rejilla de 4–6 columnas; página del disco en dos columnas | web | 🟢 cumple |
+| I6 | Modo oscuro | web | 🟢 cumple |
 | J1 | Portadas en el 95 % de los publicados (hoy 79 %) | datos | 🔴 no cumple |
 | J2 | Primera frase de cada reseña | datos | 🟢 cumple |
 | J3 | Lista de canciones | datos | 🟢 cumple |

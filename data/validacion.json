@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-29T17:58:28+00:00",
+ "fecha": "2026-11-29T18:05:22+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -27,9 +27,8 @@
    "ok": 1
   },
   "procesos": {
-   "ok": 10,
+   "ok": 11,
    "sin_comprobar": 2,
-   "fallo": 1,
    "aviso": 2
   },
   "publicacion": {
@@ -42,8 +41,8 @@
    "ok": 5
   },
   "web": {
-   "ok": 81,
-   "sin_comprobar": 15
+   "ok": 86,
+   "sin_comprobar": 10
   }
  },
  "requisitos": {
@@ -370,7 +369,7 @@
    ]
   },
   "R40": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "procesos",
    "texto": "Secretos fuera del chat y del código",
    "comprobaciones": [
@@ -586,7 +585,7 @@
    ]
   },
   "B6": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Marca de tipo cuando no es estudio (Directo, Recopilatorio)",
    "comprobaciones": [
@@ -828,7 +827,7 @@
    ]
   },
   "E5": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "\"Solo mis artistas\"",
    "comprobaciones": [
@@ -868,7 +867,7 @@
    ]
   },
   "E10": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Agrupar por día con una línea de tiempo para saltar de fecha",
    "comprobaciones": [
@@ -1012,7 +1011,7 @@
    ]
   },
   "I5": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Escritorio: rejilla de 4–6 columnas; página del disco en dos columnas",
    "comprobaciones": [
@@ -1020,7 +1019,7 @@
    ]
   },
   "I6": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Modo oscuro",
    "comprobaciones": [
@@ -1434,7 +1433,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: ha desaparecido de la web",
-    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
+    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
     "Art d’Ecco – Scheele's Green: le falta glam",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -1698,9 +1697,9 @@
    "ejemplos": []
   },
   "sin_secretos": {
-   "estado": "fallo",
-   "valor": null,
-   "detalle": "error al comprobar: FileNotFoundError: [Errno 2] No such file or directory: '/home/user/novedades-discos/site/d/compilations-crossfire-a-salute-to-stevie-ray.html'",
+   "estado": "ok",
+   "valor": 0,
+   "detalle": "claves o tokens escritos en el repositorio",
    "ejemplos": []
   },
   "informe_secciones": {
@@ -1717,7 +1716,7 @@
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 176,
+   "valor": 182,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
@@ -1831,22 +1830,16 @@
   },
   "W8": {
    "total": 18,
-   "ok": 13,
-   "faltan": [
-    "B6",
-    "E5",
-    "E10",
-    "I5",
-    "I6"
-   ],
-   "lista": false
+   "ok": 18,
+   "faltan": [],
+   "lista": true
   }
  },
  "totales": {
-  "ok": 129,
+  "ok": 135,
   "aviso": 3,
-  "sin_comprobar": 24,
-  "fallo": 3
+  "sin_comprobar": 19,
+  "fallo": 2
  },
  "avisos_historial": [
   "fuente «americanauk»: 48 → 385",

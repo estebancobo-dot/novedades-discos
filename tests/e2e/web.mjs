@@ -613,6 +613,72 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     const ancho = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     comprobar(ancho <= 1, 'sin desplazamiento horizontal en móvil');
   }
+  // ---- W8: B6, E10, I5 (y E5 e I6 en una ventana aparte, con su propia lista y en modo oscuro)
+  const w8 = await p.evaluate(async () => {
+    const x = await (await fetch('data/discos.json')).json();
+    const directo = x.discos.find(d => /directo/.test(d.tipo || ''));
+    // el mes anterior entero: muchos días, más de una tanda (salta también a un día aún sin pintar)
+    const h = new Date(x.actualizado + 'T12:00:00Z'), ini = new Date(Date.UTC(h.getUTCFullYear(), h.getUTCMonth() - 1, 1));
+    const fin = new Date(Date.UTC(h.getUTCFullYear(), h.getUTCMonth(), 0));
+    const l = ini.toISOString().slice(0, 10), hasta = fin.toISOString().slice(0, 10);
+    const dias = new Set(x.discos.filter(d => d.fecha >= l && d.fecha <= hasta && d.fecha_exacta !== false).map(d => d.fecha)).size;
+    return { directo: directo && { id: directo.id, artista: directo.artista }, desde: l, hasta, dias };
+  });
+  if (w8.directo) {
+    await p.goto(`${BASE}?q=${encodeURIComponent(w8.directo.artista)}&desde=`, { waitUntil: 'networkidle' });
+    await p.locator(`.tarjeta[data-id="${w8.directo.id}"]`).first().waitFor({ timeout: 8000 }).catch(() => {});
+    const marca = await p.locator(`.tarjeta[data-id="${w8.directo.id}"] .t-tipo`).first().innerText().catch(() => '');
+    const otras = await p.locator('.tarjeta .t-tipo').count(), conMarca = await p.evaluate(async () => {
+      const x = await (await fetch('data/discos.json')).json(), ids = new Set(x.discos.filter(d => /directo/.test(d.tipo || '')).map(d => d.id));
+      return [...document.querySelectorAll('.tarjeta')].every(t => !!t.querySelector('.t-tipo') === ids.has(t.dataset.id)); });
+    comprobar(/directo/i.test(marca) && otras >= 1 && conMarca, `tarjeta con la marca «${marca}» solo en los discos en directo`, 'B6');
+  } else comprobar(false, 'marca de directo (no hay ningún disco en directo)', 'B6');
+  await p.goto(`${BASE}?desde=${w8.desde}&hasta=${w8.hasta}`, { waitUntil: 'networkidle' });
+  await p.locator('.linea-tiempo').waitFor({ timeout: 8000 }).catch(() => {});
+  const e10 = await p.evaluate(() => ({ botones: document.querySelectorAll('.linea-tiempo button[data-dia]:not([data-dia="sin"])').length,
+    secciones: document.querySelectorAll('section.dia').length }));
+  await p.locator('.linea-tiempo button[data-dia]:not([data-dia="sin"])').last().click().catch(() => {});
+  await p.waitForTimeout(400);
+  const salto = await p.evaluate(() => { const b = [...document.querySelectorAll('.linea-tiempo button[data-dia]:not([data-dia="sin"])')].pop();
+    const s = b && document.getElementById('dia-' + b.dataset.dia), r = s?.getBoundingClientRect();
+    return !!r && r.top < innerHeight && r.bottom > 0; });
+  comprobar(e10.botones === w8.dias && e10.secciones >= 1 && e10.secciones <= 7 && salto,
+    `un mes se agrupa por día (${e10.botones} días, ${e10.secciones} pintados) y la línea de tiempo salta a la fecha`, 'E10');
+  if (nombre === 'escritorio') {
+    await p.goto(BASE, { waitUntil: 'networkidle' });
+    const cols = await p.evaluate(() => getComputedStyle(document.querySelector('.rejilla')).gridTemplateColumns.split(' ').length);
+    await p.locator('.tarjeta').first().click();
+    await p.locator('dialog#ficha[open] h3').first().waitFor({ timeout: 10000 }).catch(() => {});
+    const colsFicha = await p.evaluate(() => getComputedStyle(document.querySelector('dialog#ficha .f-cab')).gridTemplateColumns.split(' ').length);
+    await p.keyboard.press('Escape');
+    comprobar(cols >= 4 && cols <= 6 && colsFicha === 2, `escritorio: rejilla de ${cols} columnas y la ficha en ${colsFicha}`, 'I5');
+  } else {
+    // E5 "solo mis artistas" e I6 modo oscuro: ventana nueva (lista propia) con el sistema en oscuro
+    const ctx2 = await navegador.newContext({ ...opciones, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce', colorScheme: 'dark' });
+    await ctx2.route(/^https?:\/\/(?!localhost)/, r => r.request().resourceType() === 'image'
+      ? r.fulfill({ status: 200, contentType: 'image/png', body: PNG }) : r.abort());
+    const q = await ctx2.newPage();
+    await q.goto(BASE, { waitUntil: 'networkidle' });
+    const oscuro = await q.evaluate(() => { const lum = c => { const [r, g, b] = c.match(/\d+/g).map(Number).map(v => v / 255)
+      .map(v => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+      const cs = getComputedStyle(document.body); return { fondo: lum(cs.backgroundColor), letra: lum(cs.color) }; });
+    const fallosOscuro = await auditar(q, 'modo oscuro');
+    comprobar(oscuro.fondo < 0.05 && oscuro.letra > 0.6 && fallosOscuro === 0,
+      `modo oscuro según el sistema (fondo ${oscuro.fondo.toFixed(3)}, letra ${oscuro.letra.toFixed(2)}; accesibilidad sin fallos)`, 'modo_oscuro');
+    const primera = await q.locator('[data-seccion="semana"] .tarjeta').first();
+    const artista = await primera.locator('.t-artista').innerText();
+    await primera.click();
+    await q.locator('dialog#ficha[open] #fGuardar').waitFor({ timeout: 10000 }).catch(() => {});
+    await q.click('dialog#ficha #fGuardar'); await q.keyboard.press('Escape'); await q.waitForTimeout(200);
+    await q.click('#abrirFiltros'); await q.check('#misArtistas'); await q.click('#cerrarFiltros');
+    await q.waitForTimeout(400);
+    const e5 = await q.evaluate(a => { const n = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      const as = [...document.querySelectorAll('#contenido .tarjeta .t-artista')].map(e => n(e.textContent));
+      return { n: as.length, bien: as.every(x => x === n(a)), url: location.search.includes('mis=1'),
+        chip: !!document.querySelector('#activos [data-quitar="misArtistas"]') }; }, artista);
+    comprobar(e5.n >= 1 && e5.bien && e5.url && e5.chip, `«Solo de mis artistas»: ${e5.n} discos, todos de ${artista}`, 'E5');
+    await ctx2.close();
+  }
   comprobar(errores.length === 0, `sin errores de JavaScript${errores.length ? ': ' + errores.slice(0, 3).join(' | ') : ''}`);
   await ctx.close();
 }

@@ -14,7 +14,7 @@ const SIN_SUB = "_sin";
 
 let DATOS = null, SUB = {}, HOY = "", POR_ID = {};
 const estado = { familia: "todas", subs: new Set(), desde: "", hasta: "", sello: "", q: "",
-  orden: "fecha", destacados: false, milista: false, tandas: 1, anio: "", notaMin: 0, conResenas: false };
+  orden: "fecha", destacados: false, milista: false, tandas: 1, anio: "", notaMin: 0, conResenas: false, misArtistas: false };
 
 // ------------------------------------------------------------ almacenamiento local (sin cuentas)
 const local = {
@@ -22,6 +22,9 @@ const local = {
   set(k, v) { try { localStorage.setItem("nd:" + k, JSON.stringify(v)); } catch (e) { /* modo privado */ } },
 };
 let MI_LISTA = local.get("milista", {});      // id → copia mínima (por si el disco sale de la ventana)
+// E5: los artistas de los discos de Mi lista (se rehace al cambiar la lista)
+let MIS_ARTISTAS = null;
+const misArtistas = () => MIS_ARTISTAS ??= new Set(Object.values(MI_LISTA).map(x => norm(x.a)));
 // C6: cada disco guardado tiene sus estados: escuchar luego, escuchado, favorito (como New Music Tracker)
 const ESTADOS = ["luego", "fav", "escuchado"];
 for (const x of Object.values(MI_LISTA)) if (!x.e) x.e = { luego: 1 };      // los guardados antes: "escuchar luego"
@@ -57,6 +60,8 @@ async function cargarIdioma(l) {
     mesLargo: new Intl.DateTimeFormat(LANG, { ...z, month: "long" }),
     mesAnio: new Intl.DateTimeFormat(LANG, { ...z, month: "long", year: "numeric" }),
     diaSemana: new Intl.DateTimeFormat(LANG, { ...z, weekday: "narrow" }),
+    diaLargo: new Intl.DateTimeFormat(LANG, { ...z, weekday: "long", day: "numeric", month: "long" }),
+    diaCorto: new Intl.DateTimeFormat(LANG, { ...z, weekday: "short", day: "numeric" }),
     nota: new Intl.NumberFormat(LANG, { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
     num: new Intl.NumberFormat(LANG),
     plural: new Intl.PluralRules(LANG),
@@ -184,6 +189,7 @@ function leerURL() {
   estado.milista = p.get("milista") === "1";
   estado.notaMin = +p.get("nmin") || 0;
   estado.conResenas = p.get("resenas") === "1";
+  estado.misArtistas = p.get("mis") === "1";
   estado.anio = p.get("anio") || "";
   estado.periodo = ["mes", "semana"].includes(p.get("periodo")) ? p.get("periodo") : "anio";
   estado.mesRanking = p.get("mes") || "";
@@ -202,6 +208,7 @@ function urlEstado() {
   if (estado.milista) p.set("milista", "1");
   if (estado.notaMin) p.set("nmin", estado.notaMin);
   if (estado.conResenas) p.set("resenas", "1");
+  if (estado.misArtistas) p.set("mis", "1");
   if (estado.orden === "mejor" && estado.anio) p.set("anio", estado.anio);
   if (estado.orden === "mejor" && estado.periodo !== "anio") p.set("periodo", estado.periodo);
   if (estado.orden === "mejor" && estado.periodo === "mes" && estado.mesRanking) p.set("mes", estado.mesRanking);
@@ -223,6 +230,7 @@ function pasaSinFechas(d, ignorar = "", conFechas = false) {
   if (estado.milista && !MI_LISTA[d.id]) return false;
   if (estado.notaMin && (d.nota == null || d.nota < estado.notaMin)) return false;      // U3
   if (estado.conResenas && !d.n_resenas) return false;
+  if (estado.misArtistas && !misArtistas().has(norm(d.artista))) return false;        // E5
   if (estado.familia !== "todas" && !d.familias.includes(estado.familia)) return false;
   if (ignorar !== "subs" && estado.subs.size) {
     const ok = d.subgeneros.some(s => estado.subs.has(s)) || (estado.subs.has(SIN_SUB) && !d.subgeneros.length);
@@ -266,7 +274,7 @@ function tarjeta(d) {
   const estilo = d.subgeneros.slice(0, 2).map(nombreSub).join(" · ");
   const resenas = d.nota == null && d.n_resenas ? ` · ${t("resenas.n", { n: d.n_resenas })}` : "";
   return `<button class="tarjeta" data-id="${esc(d.id)}"${d.nota != null ? ` data-nota="${d.nota}"` : ""}${d.portada ? " data-portada" : ""}>
-    <div class="t-img"><div class="portada">${portadaHTML(d)}</div>${cajaNota(d)}
+    <div class="t-img"><div class="portada">${portadaHTML(d)}</div>${cajaNota(d)}${marcaTipo(d)}
       ${MI_LISTA[d.id] ? `<span class="lista-badge" role="img" title="${t("lista.en_mi_lista")}" aria-label="${t("lista.en_mi_lista")}"></span>` : ""}</div>
     <div class="t-texto"><div class="t-titulo">${esc(d.titulo)}</div>
     <div class="t-artista">${esc(d.artista)}</div>
@@ -274,6 +282,12 @@ function tarjeta(d) {
   </button>`;
 }
 
+// B6: marca cuando no es un disco de estudio (en directo, recopilatorio…), como New Music Tracker
+function marcaTipo(d) {
+  if (!d.tipo || d.tipo === "álbum") return "";
+  const k = /directo/.test(d.tipo) ? "tipo.directo" : /recopilatorio/.test(d.tipo) ? "tipo.recopilatorio" : null;
+  return `<span class="t-tipo">${k ? t(k) : esc(d.tipo)}</span>`;
+}
 // Interés de 1 a 5 en puntos (B5, como la popularidad de New Music Tracker): fuentes, reseñas y listas.
 function puntosInteres(d) {
   if (!d.interes) return "";
@@ -358,6 +372,7 @@ function pintar() {
   if (estado.orden === "mejor") { pintarMejores(lista, main); return; }
   if (estado.orden === "calendario") { pintarCalendario(lista, main); return; }
   if (VISTA === "tabla" && !estado.milista) { pintarTabla(lista, main); return; }
+  if (estado.orden === "fecha" && !estado.milista && porDias()) { pintarPorDias(lista, main); return; }
   if (estado.milista) {      // discos de los artistas que has guardado y que aún no están en tu lista
     const tuyos = new Set(Object.values(MI_LISTA).map(x => norm(x.a)));
     const nuevos = DATOS.discos.filter(d => !MI_LISTA[d.id] && tuyos.has(norm(d.artista)))
@@ -467,6 +482,44 @@ function pintar() {
     }
   }
   conectarMas();
+}
+
+// E10 (como ListenBrainz): un periodo corto (una semana, un mes, 30 días) se agrupa por día, con una línea de tiempo
+// arriba para saltar a una fecha. Los días se pintan por tandas, como las semanas de la portada (U6).
+const DIAS_POR_TANDA = 7;
+function porDias() {
+  if (!estado.desde || !estado.hasta) return false;
+  return (Date.parse(estado.hasta) - Date.parse(estado.desde)) / 864e5 <= 31;
+}
+function pintarPorDias(lista, main) {
+  const exactos = lista.filter(d => d.fecha_exacta), sinDia = lista.filter(d => !d.fecha_exacta);
+  const dias = new Map();
+  for (const d of exactos) { if (!dias.has(d.fecha)) dias.set(d.fecha, []); dias.get(d.fecha).push(d); }
+  const claves = [...dias.keys()].sort().reverse();
+  const visibles = claves.slice(0, estado.tandas * DIAS_POR_TANDA);
+  const ligera = d => /dzcdn\.net|coverartarchive\.org|bcbits\.com/.test(d.portada || "");
+  const orden = ds => ds.sort((a, b) => (!!b.portada - !!a.portada) || (ligera(b) - ligera(a)) || (b.destacado - a.destacado)
+    || b.n_resenas - a.n_resenas || a.artista.localeCompare(b.artista));
+  let html = `<nav class="linea-tiempo" aria-label="${t("dias.saltar")}">${claves.map(k =>
+    `<button class="chip chip-sm" data-dia="${k}"${k === HOY ? ' aria-current="date"' : ""}>${esc(FMT.diaCorto.format(comoFecha(k)))}<small>${FMT.num.format(dias.get(k).length)}</small></button>`).join("")}
+    ${sinDia.length ? `<button class="chip chip-sm" data-dia="sin">${t("dias.sin_dia")}<small>${FMT.num.format(sinDia.length)}</small></button>` : ""}</nav>`;
+  for (const k of visibles) {
+    const ds = orden(dias.get(k));
+    html += `<section class="semana dia" id="dia-${k}" data-seccion="dia"><h2><span>${esc(FMT.diaLargo.format(comoFecha(k)))}${k > HOY ? ` · ${t("ficha.proximamente")}` : ""}</span><span>${t("discos.n", { n: ds.length })}</span></h2>
+      <div class="rejilla">${ds.map(tarjeta).join("")}</div></section>`;
+  }
+  const todos = visibles.length === claves.length;
+  if (!todos) html += `<button class="mas" id="mas">${t("comun.ver_mas")}</button>`;
+  else if (sinDia.length) html += `<section class="semana dia" id="dia-sin" data-seccion="dia"><h2><span>${t("dias.sin_dia")}</span><span>${t("discos.n", { n: sinDia.length })}</span></h2>
+      <div class="rejilla">${orden(sinDia).map(tarjeta).join("")}</div></section>`;
+  main.innerHTML = html; pintarMeses(); conectarMas();
+  $(".linea-tiempo", main).onclick = e => {
+    const b = e.target.closest("button[data-dia]"); if (!b) return;
+    const i = b.dataset.dia === "sin" ? claves.length : claves.indexOf(b.dataset.dia);
+    if (i >= estado.tandas * DIAS_POR_TANDA) { estado.tandas = Math.ceil((i + 1) / DIAS_POR_TANDA) + (b.dataset.dia === "sin" ? 1 : 0); pintar(); }
+    const sec = document.getElementById("dia-" + b.dataset.dia);
+    if (sec) { sec.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); sec.querySelector(".tarjeta")?.focus({ preventScroll: true }); }
+  };
 }
 
 function conectarMas() {
@@ -685,6 +738,7 @@ function pintarPanel() {
   $("#fDesde").value = estado.desde; $("#fHasta").value = estado.hasta; $("#fSello").value = estado.sello;
   document.querySelectorAll("#notaMin button").forEach(b => b.setAttribute("aria-pressed", (+b.dataset.nmin || 0) === estado.notaMin));
   $("#conResenas").checked = estado.conResenas;
+  $("#misArtistas").checked = estado.misArtistas;
   const nRes = DATOS.discos.filter(d => pasa(d)).length;
   $("#aplicar").innerHTML = esc(t("panel.ver", { n: nRes })).replace(FMT.num.format(nRes), m => `<span id="numResultados">${m}</span>`);
   // suscripciones: la familia elegida (o todo) y, si hay un solo subgénero, el suyo
@@ -700,7 +754,7 @@ function pintarPanel() {
 
 function contarFiltros() {
   const n = estado.subs.size + (estado.sello ? 1 : 0) + (estado.hasta ? 1 : 0) + (estado.desde !== restarMeses(HOY, 5) ? 1 : 0)
-    + (estado.notaMin ? 1 : 0) + (estado.conResenas ? 1 : 0);
+    + (estado.notaMin ? 1 : 0) + (estado.conResenas ? 1 : 0) + (estado.misArtistas ? 1 : 0);
   const el = $("#numFiltros"); el.hidden = !n; el.textContent = n;
   $("#numLista").textContent = Object.keys(MI_LISTA).length;
   $("#btnLista").setAttribute("aria-pressed", estado.milista);
@@ -723,6 +777,7 @@ function pintarActivos() {
   if (estado.sello) etiqueta("sello", estado.sello);
   if (estado.notaMin) etiqueta("notaMin", t("filtros.nota", { n: estado.notaMin }));
   if (estado.conResenas) etiqueta("conResenas", t("panel.con_resenas"));
+  if (estado.misArtistas) etiqueta("misArtistas", t("panel.mis_artistas"));
   if (estado.destacados) etiqueta("destacados", t("cab.destacados"));
   const rapido = rangosRapidos().find(([, d, h]) => estado.desde === d && estado.hasta === h);
   if (!rapido) etiqueta("fechas", `${estado.desde ? fechaLarga(estado.desde) : "…"} – ${estado.hasta ? fechaLarga(estado.hasta) : "…"}`);
@@ -801,7 +856,7 @@ function alternarEstado(d, st) {
   const x = MI_LISTA[d.id] || { a: d.artista, t: d.titulo, f: d.fecha, guardado: HOY, e: {} };
   if (x.e[st]) delete x.e[st]; else x.e[st] = 1;
   if (Object.keys(x.e).length) MI_LISTA[d.id] = x; else delete MI_LISTA[d.id];
-  local.set("milista", MI_LISTA);
+  local.set("milista", MI_LISTA); MIS_ARTISTAS = null;
   toast(x.e[st] ? t("lista.guardado") : t("lista.quitado"));
 }
 
@@ -1068,11 +1123,12 @@ function eventos() {
   $("#fHasta").onchange = e => { estado.hasta = e.target.value; actualizar(); };
   $("#fSello").onchange = e => { estado.sello = e.target.value.trim(); actualizar(); };
   $("#limpiar").onclick = () => { estado.subs.clear(); estado.sello = ""; estado.hasta = ""; estado.desde = restarMeses(HOY, 5);
-    estado.notaMin = 0; estado.conResenas = false; actualizar(); };
+    estado.notaMin = 0; estado.conResenas = false; estado.misArtistas = false; actualizar(); };
   // U3: nota mínima y solo con reseñas
   $("#notaMin").onclick = e => { const b = e.target.closest("button[data-nmin]"); if (!b) return;
     estado.notaMin = +b.dataset.nmin || 0; estado.tandas = 1; actualizar(); };
   $("#conResenas").onchange = e => { estado.conResenas = e.target.checked; estado.tandas = 1; actualizar(); };
+  $("#misArtistas").onchange = e => { estado.misArtistas = e.target.checked; estado.tandas = 1; actualizar(); };
   // U2: quitar un filtro activo desde su etiqueta
   $("#activos").onclick = e => {
     const b = e.target.closest("button[data-quitar]"); if (!b) return;
@@ -1080,7 +1136,7 @@ function eventos() {
     if (tipo === "sub") estado.subs.delete(valor);
     else if (tipo === "fechas") { estado.desde = restarMeses(HOY, 5); estado.hasta = ""; }
     else if (tipo === "todo") Object.assign(estado, { familia: "todas", subs: new Set(), sello: "", q: "", destacados: false,
-      notaMin: 0, conResenas: false, desde: restarMeses(HOY, 5), hasta: "" });
+      notaMin: 0, conResenas: false, misArtistas: false, desde: restarMeses(HOY, 5), hasta: "" });
     else if (tipo === "q") { estado.q = ""; $("#q").value = ""; }
     else if (tipo === "familia") estado.familia = "todas";
     else estado[tipo] = tipo === "notaMin" ? 0 : tipo === "sello" ? "" : false;
