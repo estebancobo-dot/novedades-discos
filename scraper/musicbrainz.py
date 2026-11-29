@@ -98,13 +98,9 @@ class MusicBrainz:
                 res.update(extra)
         return res
 
-    def _buscar(self, artista: str, titulo: str) -> dict | None:
-        q = f'releasegroup:"{_esc(titulo)}" AND artist:"{_esc(artista)}"'
-        d = self._json("release-group/?fmt=json&limit=8&query=" + urllib.parse.quote(q))
-        if d is None:
-            return None
+    def _elegir(self, grupos: list[dict], artista: str, titulo: str) -> tuple[dict | None, float]:
         mejor, puntos = None, 0.0
-        for rg in d.get("release-groups", []):
+        for rg in grupos:
             nombre = "".join((a.get("name") or "") + (a.get("joinphrase") or "") for a in rg.get("artist-credit", []))
             st = similitud(rg.get("title"), titulo)
             sa = max(similitud(nombre, artista), *(similitud(a.get("name"), artista) for a in rg.get("artist-credit", [{}])))
@@ -118,6 +114,22 @@ class MusicBrainz:
             p += {"Album": 0.02, "EP": 0.01}.get(rg.get("primary-type") or "", 0.0)
             if st >= self.umbral and sa >= self.umbral and p > puntos:
                 mejor, puntos = rg, p
+        return mejor, puntos
+
+    def _buscar(self, artista: str, titulo: str) -> dict | None:
+        q = f'releasegroup:"{_esc(titulo)}" AND artist:"{_esc(artista)}"'
+        d = self._json("release-group/?fmt=json&limit=8&query=" + urllib.parse.quote(q))
+        if d is None:
+            return None
+        mejor, puntos = self._elegir(d.get("release-groups", []), artista, titulo)
+        partes = normalizar(artista).split()
+        if not mejor and len(partes) >= 2:
+            # La búsqueda filtra por el nombre exacto del artista: "Michael Hurley" no devuelve los de
+            # "Mike Hurley". Segunda búsqueda por título y apellido (solo para los que no se encuentran).
+            q2 = f'releasegroup:"{_esc(titulo)}" AND artist:"{_esc(partes[-1])}"'
+            d2 = self._json("release-group/?fmt=json&limit=8&query=" + urllib.parse.quote(q2))
+            if d2:
+                mejor, puntos = self._elegir(d2.get("release-groups", []), artista, titulo)
         if not mejor:
             return {}
         res = {
