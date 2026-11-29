@@ -263,7 +263,7 @@ requisitos:
   origen: docs/requisitos.md
   capa: web
   comprobaciones:
-  - web:rendimiento
+  - rendimiento_movil
 - id: R40
   texto: Secretos fuera del chat y del código
   origen: docs/requisitos.md
@@ -826,7 +826,7 @@ requisitos:
   origen: docs/requisitos-web.md
   capa: validacion
   comprobaciones:
-  - web:rendimiento
+  - rendimiento_movil
 - id: P1
   texto: Cargar un año entero (p. ej. 2025) cambiando solo la configuración
   origen: docs/requisitos-web.md
@@ -969,4 +969,4 @@ requisitos:
   origen: docs/requisitos-web.md
   capa: web
   comprobaciones:
-  - web:U10
+  - rendimiento_movil

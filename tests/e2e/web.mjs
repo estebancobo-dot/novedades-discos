@@ -165,6 +165,15 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     return { n: ids.length, bien: ids.filter(i => { const d = x.discos.find(y => y.id === i); return d.nota >= r.nota && d.n_notas >= r.resenas; }).length,
       deberia: hayMes(mes) || hayMes(ant.toISOString().slice(0, 7)) }; });
   comprobar(imps.deberia ? imps.n > 0 && imps.bien === imps.n : imps.n === 0, `"Imprescindibles del mes" en la portada (${imps.bien}/${imps.n})`, 'F7');
+  // U6: carga ligera: la portada no pinta cientos de tarjetas de golpe, el índice no pesa de más y al bajar se carga más
+  const ligera = await p.evaluate(() => ({ elementos: document.querySelectorAll('*').length,
+    semanas: document.querySelectorAll('[data-seccion="recientes"] .semana').length }));
+  const pesoIndice = fs.statSync(path.join(RAIZ, 'data/discos.json')).size;
+  await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(700);
+  const semanasTras = await p.evaluate(() => document.querySelectorAll('[data-seccion="recientes"] .semana').length);
+  await p.evaluate(() => window.scrollTo(0, 0));
+  comprobar(ligera.elementos < 4000 && pesoIndice < 1.6e6 && semanasTras > ligera.semanas,
+    `carga ligera: ${ligera.elementos} elementos al abrir, índice de ${(pesoIndice / 1e6).toFixed(2)} MB, al bajar ${ligera.semanas} → ${semanasTras} semanas`, 'U6');
   // "Mejores notas recientes" con la nota ponderada por el nº de reseñas: una sola reseña de 10 no pasa delante
   const ordenNotas = await p.evaluate(async () => {
     const datos = await (await fetch('data/discos.json')).json(), { media, peso } = datos.ponderacion;
@@ -244,6 +253,20 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   await p.locator('dialog#ficha[open]').waitFor({ state: 'detached', timeout: 5000 }).catch(() => {});
   await p.waitForFunction(() => !location.hash.includes('disco='), null, { timeout: 5000 }).catch(() => {});
   comprobar(await p.locator('dialog#ficha[open]').count() === 0 && !p.url().includes('#disco='), 'cierra la ficha y limpia su enlace');
+
+  // U1: "atrás" (el botón del móvil) cierra la ficha y la web sigue abierta
+  await p.locator('.tarjeta').first().click();
+  await p.locator('dialog#ficha[open]').waitFor({ timeout: 10000 }).catch(() => {});
+  const antes = await p.evaluate(() => !!document.querySelector('dialog#ficha[open]'));
+  await p.goBack({ waitUntil: 'commit' }).catch(() => {}); await p.waitForTimeout(400);
+  const despues = await p.evaluate(() => ({ abierta: !!document.querySelector('dialog#ficha[open]'), enWeb: !!document.querySelector('.tarjeta'), hash: location.hash }));
+  comprobar(antes && !despues.abierta && despues.enWeb && !despues.hash.includes('disco='), '"atrás" cierra la ficha sin salir de la web', 'U1');
+  // y desde un enlace directo a un disco, "atrás" vuelve a la portada
+  await p.goto(BASE + '?u1=1#disco=' + encodeURIComponent(await p.evaluate(() => document.querySelector('.tarjeta')?.dataset.id)), { waitUntil: 'networkidle' });
+  await p.locator('dialog#ficha[open]').waitFor({ timeout: 10000 }).catch(() => {});
+  await p.goBack({ waitUntil: 'commit' }).catch(() => {}); await p.waitForTimeout(400);
+  comprobar(await p.evaluate(() => !document.querySelector('dialog#ficha[open]') && !!document.querySelector('.tarjeta') && !location.hash.includes('disco=')),
+    'desde un enlace a un disco, "atrás" vuelve a la portada de la web', 'U1');
 
   // mi lista sobrevive a recargar
   await p.reload({ waitUntil: 'networkidle' });
@@ -387,7 +410,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   const conListas = await p.evaluate(async () => (await (await fetch('data/discos.json')).json()).discos.find(d => d.listas?.length));
   if (conListas) {
     await p.goto(BASE + '#disco=' + encodeURIComponent(conListas.id), { waitUntil: 'networkidle' });
-    await p.locator('dialog#ficha[open] h3').first().waitFor({ timeout: 10000 }).catch(() => {});
+    await p.locator(`dialog#ficha[open][data-id="${conListas.id}"] h3`).first().waitFor({ timeout: 10000 }).catch(() => {});
     const n = await p.locator('dialog#ficha .listas-anio li').count();
     comprobar(n === conListas.listas.length, `ficha: listas de fin de año en las que aparece (${n} de ${conListas.listas.length})`, 'C13');
   }
@@ -404,13 +427,13 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   });
   if (w6.conCanciones) {
     await p.goto(BASE + '#disco=' + encodeURIComponent(w6.conCanciones.id), { waitUntil: 'networkidle' });
-    await p.locator('dialog#ficha[open] h3').first().waitFor({ timeout: 10000 }).catch(() => {});
+    await p.locator(`dialog#ficha[open][data-id="${w6.conCanciones.id}"] h3`).first().waitFor({ timeout: 10000 }).catch(() => {});
     const can = await p.evaluate(() => [...document.querySelectorAll('dialog#ficha .canciones li .c-dur')].map(e => e.textContent));
     comprobar(can.length === w6.conCanciones.n && can.every(x => /^\d+:\d\d$/.test(x)), `ficha: lista de canciones con duración (${can.length})`, 'C10');
   } else comprobar(false, 'ficha: lista de canciones con duración (ningún disco tiene canciones)', 'C10');
   if (w6.conOtros) {
     await p.goto(BASE + '#disco=' + encodeURIComponent(w6.conOtros), { waitUntil: 'networkidle' });
-    await p.locator('dialog#ficha[open] h3').first().waitFor({ timeout: 10000 }).catch(() => {});
+    await p.locator(`dialog#ficha[open][data-id="${w6.conOtros}"] h3`).first().waitFor({ timeout: 10000 }).catch(() => {});
     const minis = await p.evaluate(() => [...document.querySelectorAll('dialog#ficha .mini-tarjetas .mini')].filter(m => m.querySelector('.portada') && m.dataset.abrir).length);
     comprobar(minis > 0, `ficha: "Más de este artista" con portadas (${minis})`, 'C11');
   }

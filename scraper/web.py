@@ -172,7 +172,7 @@ def main():
     for d in salida:
         det = {k: d[k] for k in CAMPOS_FICHA if d.get(k) not in (None, [], {})}
         fichas.setdefault(d["fecha"][:7], {})[d["id"]] = det
-        indice.append({**{k: v for k, v in d.items() if k not in CAMPOS_FICHA}, "n_resenas": len(d["resenas"])})
+        indice.append(compactar({**{k: v for k, v in d.items() if k not in CAMPOS_FICHA}, "n_resenas": len(d["resenas"])}))
     dir_fichas = os.path.join(base, "data/fichas")
     if os.path.isdir(dir_fichas):
         shutil.rmtree(dir_fichas)
@@ -180,8 +180,16 @@ def main():
     for mes, dets in fichas.items():
         with open(os.path.join(dir_fichas, f"{mes}.json"), "w", encoding="utf-8") as f:
             json.dump(dets, f, ensure_ascii=False, separators=(",", ":"))
+    # "Lo mejor" de años solo con listas de fin de año: en su propio archivo, que la web pide al abrirlo (U6)
+    dir_mejores = os.path.join(base, "data/mejores")
+    os.makedirs(dir_mejores, exist_ok=True)
+    for anio, info in mejores.items():
+        if info.get("lista") is not None:
+            with open(os.path.join(dir_mejores, f"{anio}.json"), "w", encoding="utf-8") as f:
+                json.dump(info["lista"], f, ensure_ascii=False, separators=(",", ":"))
+    mejores_ligero = {a: {k: v for k, v in i.items() if k != "lista"} for a, i in mejores.items()}
     with open(os.path.join(base, "data/discos.json"), "w", encoding="utf-8") as f:
-        json.dump({"actualizado": actualizado, "familias": familias, "mejores": mejores,
+        json.dump({"actualizado": actualizado, "familias": familias, "mejores": mejores_ligero,
                    "ponderacion": {"media": round(media_global, 2), "peso": peso_prior},
                    "imprescindible": cfg_web.get("imprescindible") or {"nota": 8.0, "resenas": 3},
                    "ranking_max": cfg_web.get("ranking_max") or {"anio": 100, "mes": 50, "semana": 20},
@@ -193,6 +201,33 @@ def main():
     _ics(base, salida, familias, actualizado)
     n_pag = _paginas_disco(base, salida, idiomas[0])
     print(f"site/data/discos.json: {len(salida)} discos · {n_pag} páginas de disco · RSS y calendarios generados")
+
+
+# ------------------------------------------------------------------ índice ligero (U6)
+_RX_CAA = re.compile(r"^https://coverartarchive\.org/release-group/([0-9a-f-]{36})/front-250$")
+_RX_DZ = re.compile(r"^https://cdn-images\.dzcdn\.net/images/cover/([0-9a-f]{32})/250x250-000000-80-0-0\.jpg$")
+DEFECTOS_INDICE = {"fecha_exacta": True, "destacado": False, "tipo": "álbum", "listas": [], "nota": None,
+                   "portada_alt": None, "cita": None, "sello": None}
+
+
+def compactar_portada(url: str | None) -> str | None:
+    """Portada abreviada en el índice: "caa:<id>" (Cover Art Archive) o "dz:<id>" (Deezer); la web la reconstruye.
+    Debe coincidir con expandirPortada() de site/app.js."""
+    if not url:
+        return url
+    m = _RX_CAA.match(url) or _RX_DZ.match(url)
+    if not m:
+        return url
+    return ("caa:" if url.startswith("https://coverartarchive") else "dz:") + m.group(1)
+
+
+def compactar(d: dict) -> dict:
+    """El disco en el índice de la web: portadas abreviadas y sin los valores por defecto (los pone la web)."""
+    x = {k: v for k, v in d.items() if not (k in DEFECTOS_INDICE and v == DEFECTOS_INDICE[k])}
+    for k in ("portada", "portada_alt"):
+        if x.get(k):
+            x[k] = compactar_portada(x[k])
+    return x
 
 
 def interes(discos: list[dict]) -> dict:
@@ -336,16 +371,18 @@ def _idiomas_en_html(base: str, idiomas: list[str], defecto: str) -> None:
 
 
 def _precargar_portadas(base: str, discos: list[dict], hoy: str, n: int = 2) -> None:
-    """Escribe en index.html la precarga de las primeras portadas que verá quien abra la web (las
-    primeras de "Próximamente" o, si no hay, de la semana más reciente), para que se descarguen a la
-    vez que el código y los datos y no después (Lighthouse: mejor LCP)."""
+    """Escribe en index.html la precarga de las primeras portadas que verá quien abra la web (las primeras
+    de "Esta semana"), para que se descarguen a la vez que el código y los datos y no después (mejor LCP).
+    Debe seguir el orden de "Esta semana" en site/app.js (pintar → ordenSemana)."""
     p = os.path.join(base, "index.html")
     if not os.path.exists(p):
         return
-    # mismo orden que la web (app.js): próximos por fecha ascendente, orden estable
-    prox = sorted((d for d in discos if d["fecha"] > hoy), key=lambda d: d["fecha"])
-    publ = sorted((d for d in discos if d["fecha"] <= hoy), key=lambda d: d["fecha"], reverse=True)
-    primeras = [d["portada"] for d in (prox or publ) if d.get("portada")][:n]
+    lunes = lambda f: (dt.date.fromisoformat(f) - dt.timedelta(days=dt.date.fromisoformat(f).weekday())).isoformat()
+    publ = [d for d in discos if d["fecha"] <= hoy]
+    semana = max((lunes(d["fecha"]) for d in publ), default=None)
+    esta = [d for d in publ if lunes(d["fecha"]) == semana]
+    esta.sort(key=lambda d: (not d.get("portada"), not d.get("destacado"), -len(d.get("resenas", [])), d["artista"]))
+    primeras = [d["portada"] for d in esta if d.get("portada")][:n]
 
     def enlace(u: str) -> str:
         doble = version_2x(u)

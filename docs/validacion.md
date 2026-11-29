@@ -15,13 +15,13 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | estudio | 2 | 0 | 0 | 0 | 0 |
 | fuentes | 12 | 1 | 0 | 0 | 4 |
 | informe | 1 | 0 | 0 | 0 | 0 |
-| procesos | 10 | 2 | 1 | 0 | 2 |
+| procesos | 11 | 2 | 0 | 0 | 2 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
-| validacion | 4 | 0 | 0 | 0 | 1 |
-| web | 68 | 0 | 0 | 0 | 26 |
+| validacion | 4 | 0 | 1 | 0 | 0 |
+| web | 70 | 0 | 2 | 0 | 22 |
 
-**Total: 157 requisitos** · cumplen 115 · aviso 3 · no cumplen 3 · sin datos 0 · sin comprobación 36
+**Total: 157 requisitos** · cumplen 118 · aviso 3 · no cumplen 5 · sin datos 0 · sin comprobación 31
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -48,7 +48,12 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 - 🔴 **cobertura_campos**: 3873 discos ya publicados — portada 94.0, fecha_exacta 85.0, sello 74.4, pistas 92.6, subgenero 80.2, enlace_escucha 91.7
     - portada: 94.0 % (mínimo 95 %)
 - 🔴 **cobertura_portadas**: mínimo 95 % — 94.0
-- 🔴 **sin_secretos**: error al comprobar: FileNotFoundError: [Errno 2] No such file or directory: '/home/user/novedades-discos/site/d/alexandra-king-across-the-pond.html' — None
+- 🔴 **rendimiento_movil**: Lighthouse móvil 60 (mínimo 90) · 2026-11-29 · LCP 5.3 s · bloqueo 870 ms · 6807 elementos — 60
+    - fecha: 2026-11-29
+    - url: https://estebancobo-dot.github.io/novedades-discos/
+    - lcp: 5.3 s
+    - tbt: 870 ms
+    - cls: 0
 - 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas (revisar la regla) — 2
     - Laurelyn Dossett – How Many Moons?: EP según MusicBrainz
     - The Darkness – Crock of Hits: clasificación: fuente mixta y ningún subgénero de la taxonom
@@ -73,7 +78,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W5 | 2 de 5 | D1, D4, G4 |
 | W6 | 🟢 5 de 5 | — |
 | W7 | 0 de 10 | D2, D3, E4, C9, C20, F6, F8, J4, J5, J6 |
-| W8 | 0 de 16 | U1, U2, U3, U4, U5, U6, U7, U8, U9, U10, R39, B6, E5, E10, I5, I6 |
+| W8 | 2 de 16 | U2, U3, U4, U5, U7, U8, U9, U10, R39, B6, E5, E10, I5, I6 |
 
 ## Todos los requisitos
 
@@ -118,8 +123,8 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R36 | Todo automático, sin sesión ni gasto | procesos | 🟢 cumple |
 | R37 | Persistencia, tolerancia a fallos, reanudar | procesos | 🟢 cumple |
 | R38 | Escenarios nominales, de borde, esquina y error | procesos | 🟢 cumple |
-| R39 | Rendimiento | web | ⚫ sin comprobación automática |
-| R40 | Secretos fuera del chat y del código | procesos | 🔴 no cumple |
+| R39 | Rendimiento | web | 🔴 no cumple |
+| R40 | Secretos fuera del chat y del código | procesos | 🟢 cumple |
 | M1 | El informe debe dar: discos por familia y subgénero, % con subgénero, % en Bandcamp, disco | informe | 🟢 cumple |
 | M2 | Subgéneros "frontera" (country-blues, southern-gospel, heartland-rock; melodic-metal, powe | clasificacion | 🟢 cumple |
 | M3 | Un disco puede tener varios subgéneros | clasificacion | 🟢 cumple |
@@ -212,7 +217,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | K2 | Pruebas automáticas de contenido: portada en la primera pantalla, título y artista visible | validacion | 🟢 cumple |
 | K3 | Comparación lado a lado con NMT en las mismas pantallas | validacion | 🟢 cumple |
 | K4 | Accesibilidad WCAG 2.1 AA | validacion | 🟢 cumple |
-| K5 | Rendimiento móvil ≥ 90 | validacion | ⚫ sin comprobación automática |
+| K5 | Rendimiento móvil ≥ 90 | validacion | 🔴 no cumple |
 | P1 | Cargar un año entero (p. ej. 2025) cambiando solo la configuración | procesos | 🟢 cumple |
 | P2 | Recogida semanal automática | procesos | 🟢 cumple |
 | P3 | Auditoría "¿perdemos discos?" cada semana | procesos | 🟢 cumple |
@@ -226,13 +231,13 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | L4 | Familias y grupos con nombre en los dos idiomas; fechas y números según el idioma | web | 🟢 cumple |
 | L5 | Todos los textos existen en los dos idiomas y no queda texto sin traducir | web | 🟢 cumple |
 | L6 | Nombre propio: Cara A (Side A) y logo de etiqueta de disco | web | 🟢 cumple |
-| U1 | El botón «atrás» del móvil cierra la ficha (no sale de la web) | web | ⚫ sin comprobación automática |
+| U1 | El botón «atrás» del móvil cierra la ficha (no sale de la web) | web | 🟢 cumple |
 | U2 | Filtros activos a la vista, como etiquetas con × encima de los resultados | web | ⚫ sin comprobación automática |
 | U3 | Filtro de nota mínima y «solo con reseñas» | web | ⚫ sin comprobación automática |
 | U4 | Buscador de subgéneros dentro del panel de filtros | web | ⚫ sin comprobación automática |
 | U5 | Reseñas largas plegadas: las 6 primeras y «ver todas» | web | ⚫ sin comprobación automática |
-| U6 | Carga ligera: índice de datos por partes y la portada sin pintar cientos de tarjetas de go | web | ⚫ sin comprobación automática |
+| U6 | Carga ligera: índice de datos por partes y la portada sin pintar cientos de tarjetas de go | web | 🟢 cumple |
 | U7 | El reproductor de Deezer se carga solo al pulsar «Escuchar» | web | ⚫ sin comprobación automática |
 | U8 | Pasar al disco anterior o siguiente desde la ficha | web | ⚫ sin comprobación automática |
 | U9 | Buscador con sugerencias de artistas y discos | web | ⚫ sin comprobación automática |
-| U10 | Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente | web | ⚫ sin comprobación automática |
+| U10 | Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente | web | 🔴 no cumple |
