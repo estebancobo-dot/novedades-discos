@@ -879,6 +879,7 @@ requisitos:
   capa: web
   comprobaciones:
   - idiomas_completos
+  - nombres_de_medios
   - web:L5
 - id: L6
   texto: 'Nombre propio: Cara A (Side A) y logo de etiqueta de disco'

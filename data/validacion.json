@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-29T06:41:30+00:00",
+ "fecha": "2026-11-29T06:45:08+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -1200,6 +1200,7 @@
    "texto": "Todos los textos existen en los dos idiomas y no queda texto sin traducir",
    "comprobaciones": [
     "idiomas_completos",
+    "nombres_de_medios",
     "web:L5"
    ]
   },
@@ -1596,6 +1597,12 @@
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
+  "nombres_de_medios": {
+   "estado": "ok",
+   "valor": 0,
+   "detalle": "nombres de medios con descripción interna en la web",
+   "ejemplos": []
+  },
   "taxonomia_traducida": {
    "estado": "ok",
    "valor": 0,
@@ -1604,7 +1611,7 @@
   },
   "validacion_automatica": {
    "estado": "ok",
-   "valor": 46,
+   "valor": 47,
    "detalle": "comprobaciones automáticas en scraper/validar.py",
    "ejemplos": []
   },

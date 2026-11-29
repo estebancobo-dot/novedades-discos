@@ -622,6 +622,23 @@ def idiomas_completos(c):
 
 
 @comprobacion
+def nombres_de_medios(c):
+    """Los medios y fuentes de la ficha publicada salen con su nombre, sin la descripción interna de
+    data/fuentes.yaml en español ("– reseñas", "(punk)"): se verían igual en la web en inglés."""
+    malos = {}
+    for p in glob.glob(ruta("site/data/fichas/*.json")):
+        with open(p, encoding="utf-8") as f:
+            for d in json.load(f).values():
+                for x in d.get("resenas", []) + d.get("fuentes", []):
+                    if re.search(r"\s[–—]\s|\(", x.get("nombre") or ""):
+                        malos[x["nombre"]] = malos.get(x["nombre"], 0) + 1
+    if not glob.glob(ruta("site/data/fichas/*.json")):
+        return R("sin_datos", detalle="la web aún no está generada")
+    return R("fallo" if malos else "ok", len(malos), "nombres de medios con descripción interna en la web",
+             [f"{n} ({k} fichas)" for n, k in sorted(malos.items(), key=lambda x: -x[1])])
+
+
+@comprobacion
 def taxonomia_traducida(c):
     """Familias, grupos y descripciones de subgéneros con su texto en cada idioma (nombre_en, grupos_en,
     descripcion_en…). Los nombres de subgénero son nombres propios del género: si no hay traducción se usa el principal."""
