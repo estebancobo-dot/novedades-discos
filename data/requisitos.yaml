@@ -970,6 +970,7 @@ requisitos:
   capa: web
   comprobaciones:
   - rendimiento_movil
+  - web:U10
 - id: E11
   texto: 'Todos los años y meses con discos en los filtros, agrupados por año y con su número de discos'
   origen: docs/requisitos-web.md

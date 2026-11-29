@@ -503,3 +503,6 @@ main#contenido { min-height: 100vh; }
 .anio-meses .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .meses .chip small { opacity: 1; margin-left: 4px; font-weight: 400; }
 .meses { overflow: visible; margin: 0; padding: 0; }
+
+/* U10: las primeras tarjetas ya vienen escritas en la página; mientras, no hace falta el "Cargando…" */
+#contenido:has(.previa) #estado { display: none; }

@@ -314,7 +314,9 @@ function pintarRapidos() {
     aria-pressed="${estado.desde === d && estado.hasta === h}">${t("rapido." + k)}</button>`).join("");
 }
 
+let TURNO_PINTADO = 0;
 function pintar() {
+  TURNO_PINTADO++;
   PRIORITARIAS = 4;
   const lista = DATOS.discos.filter(d => pasa(d));
   const main = $("#contenido");
@@ -377,6 +379,7 @@ function pintar() {
     const conNota = publ.filter(d => d.nota != null && d.fecha >= haceUnMes).sort((a, b) => ponderada(b) - ponderada(a) || b.n_notas - a.n_notas).slice(0, 8);
     if (conNota.length) html += `<section class="bloque" data-seccion="mejores-notas"><h2><span>${t("inicio.mejores_notas")}</span>${verTodo({ orden: "nota" })}</h2>
       <ol class="lista-notas">${conNota.map(d => filaCompacta(d, true)).join("")}</ol></section>`;
+    const corte = html.length;        // U10: "Esta semana" se pinta primero; el resto, en la tarea siguiente
     // 1 bis. Imprescindibles del mes (F7): nota alta con un mínimo de reseñas; si este mes aún no hay, los del anterior
     const mesActual = HOY.slice(0, 7), mesAnterior = restarMeses(HOY, 1).slice(0, 7);
     let mesImp = mesActual, imp = publ.filter(d => d.fecha.startsWith(mesActual) && imprescindible(d));
@@ -414,8 +417,17 @@ function pintar() {
     }
     const visibles = [claves[0], ...anteriores];
     if (claves.length > visibles.length) html += `<button class="mas" id="mas">${t("inicio.semanas_anteriores")}</button>`;
-    main.innerHTML = html; pintarMeses();
+    const resto = html.slice(corte), turno = TURNO_PINTADO;
+    main.innerHTML = html.slice(0, corte); pintarMeses();
+    if (resto) {       // así el navegador enseña antes lo primero y no se bloquea pintando toda la portada de golpe
+      setTimeout(() => { if (turno !== TURNO_PINTADO) return; main.insertAdjacentHTML("beforeend", resto); conectarMas(); }, 0);
+      return;
+    }
   }
+  conectarMas();
+}
+
+function conectarMas() {
   const mas = $("#mas");
   if (mas) mas.onclick = () => { estado.tandas++; pintar(); };
   // carga continua: al acercarse el botón "Ver más", se pinta la tanda siguiente (el botón sigue para teclado)
@@ -941,7 +953,7 @@ Promise.all([fetch("data/discos.json", { cache: "no-cache" })
       if (h && !($("#ficha").open && decodeURIComponent(h[1]) === FICHA_ABIERTA)) abrirFicha(decodeURIComponent(h[1]));
     });
   })
-  .catch(err => { $("#estado").textContent = TEXTOS["estado.error"] ? t("estado.error", { error: err.message }) : `Error (${err.message})`; });
+  .catch(err => { $("#estado").hidden = false; $("#estado").textContent = TEXTOS["estado.error"] ? t("estado.error", { error: err.message }) : `Error (${err.message})`; });
 
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 

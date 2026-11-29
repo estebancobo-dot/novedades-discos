@@ -48,11 +48,11 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 - 🔴 **cobertura_campos**: 3873 discos ya publicados — portada 94.0, fecha_exacta 85.0, sello 74.4, pistas 92.6, subgenero 80.2, enlace_escucha 91.7
     - portada: 94.0 % (mínimo 95 %)
 - 🔴 **cobertura_portadas**: mínimo 95 % — 94.0
-- 🔴 **rendimiento_movil**: Lighthouse móvil 60 (mínimo 90) · 2026-11-29 · LCP 5.3 s · bloqueo 870 ms · 6807 elementos — 60
+- 🔴 **rendimiento_movil**: Lighthouse móvil 74 (mínimo 90) · 2026-11-29 · LCP 4.8 s · bloqueo 360 ms · 3439 elementos — 74
     - fecha: 2026-11-29
     - url: https://estebancobo-dot.github.io/novedades-discos/
-    - lcp: 5.3 s
-    - tbt: 870 ms
+    - lcp: 4.8 s
+    - tbt: 360 ms
     - cls: 0
 - 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas (revisar la regla) — 2
     - Laurelyn Dossett – How Many Moons?: EP según MusicBrainz

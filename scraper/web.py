@@ -197,6 +197,7 @@ def main():
                   ensure_ascii=False, separators=(",", ":"))
     _precargar_portadas(base, salida, actualizado)
     _idiomas_en_html(base, idiomas, (config.get("web") or {}).get("idioma_por_defecto") or idiomas[0])
+    _previa_portada(base, salida, actualizado, int(cfg_web.get("previa_tarjetas", 6)))
     _rss(base, salida, familias, nombres_sub, actualizado)
     _ics(base, salida, familias, actualizado)
     n_pag = _paginas_disco(base, salida, idiomas[0])
@@ -365,6 +366,43 @@ def _idiomas_en_html(base: str, idiomas: list[str], defecto: str) -> None:
         html = f.read()
     nuevo = re.sub(r"<html[^>]*>", f'<html lang="{idiomas[0]}" data-idiomas="{" ".join(idiomas)}" data-defecto="{defecto}">',
                    html, count=1)
+    if nuevo != html:
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(nuevo)
+
+
+def _previa_portada(base: str, discos: list[dict], hoy: str, n: int = 6) -> None:
+    """U10: las primeras tarjetas de "Esta semana" ya escritas en index.html, para que la primera portada se vea
+    sin esperar a descargar y leer los datos (la web las sustituye al cargar). Mismo orden que site/app.js."""
+    p = os.path.join(base, "index.html")
+    if not os.path.exists(p):
+        return
+    lunes = lambda f: (dt.date.fromisoformat(f) - dt.timedelta(days=dt.date.fromisoformat(f).weekday())).isoformat()
+    publ = [d for d in discos if d["fecha"] <= hoy]
+    semana = max((lunes(d["fecha"]) for d in publ), default=None)
+    esta = sorted((d for d in publ if lunes(d["fecha"]) == semana),
+                  key=lambda d: (not d.get("portada"), not d.get("destacado"), -len(d.get("resenas", [])), d["artista"]))
+    tarjetas = []
+    for i, d in enumerate(esta[:n]):
+        img = ""
+        if d.get("portada"):
+            doble = version_2x(d["portada"])
+            srcset = f' srcset="{escape(d["portada"])} 1x, {escape(doble)} 2x"' if doble else ""
+            carga = ' loading="eager" fetchpriority="high"' if i < 4 else ' loading="lazy"'
+            img = f'<img src="{escape(d["portada"])}"{srcset} alt=""{carga} decoding="async">'
+        nota = ""
+        if d.get("nota") is not None:
+            clase = "verde" if d["nota"] >= 8 else "amarillo" if d["nota"] >= 6 else "rojo"
+            nota = f'<span class="nota-caja {clase}">{str(d["nota"]).replace(".", ",")}</span>'
+        tarjetas.append(f'<div class="tarjeta"><div class="t-img"><div class="portada"><div class="vacia" aria-hidden="true"></div>{img}</div>'
+                        f'{nota}</div><div class="t-texto"><div class="t-titulo">{escape(d["titulo"])}</div>'
+                        f'<div class="t-artista">{escape(d["artista"])}</div><div class="t-meta">&nbsp;</div></div></div>')
+    previa = (f'<section class="semana previa" aria-hidden="true"><h2><span>&nbsp;</span></h2><p class="sub-semana">&nbsp;</p>'
+              f'<div class="rejilla">{"".join(tarjetas)}</div></section>') if tarjetas else ""
+    with open(p, encoding="utf-8") as f:
+        html = f.read()
+    nuevo = re.sub(r"<!-- previa:inicio -->.*?<!-- previa:fin -->",
+                   lambda m: f"<!-- previa:inicio -->{previa}<!-- previa:fin -->", html, flags=re.S)
     if nuevo != html:
         with open(p, "w", encoding="utf-8") as f:
             f.write(nuevo)

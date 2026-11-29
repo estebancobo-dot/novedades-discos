@@ -59,9 +59,11 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
 
 **Regla (29-nov):** las fases las valora Claude contra los requisitos (`python -m scraper.validar --fase WN`).
 
-1. **W6 lista para publicar (29-nov, 16:00 UTC):** 5 de 5 (canciones en el 85 % de los discos). W1–W3 siguen en verde.
-   Prueba en navegador: 176 comprobaciones en verde. → petición a `main`, comprobar la web publicada (`tests/e2e/vivo.mjs`).
-2. **W4**: portadas 94,0 % (antes 80 %; fallo de Deezer corregido). Lo que falta llega con la recogida semanal (portadas del
-   RSS por título; los "no está en Deezer" de hoy se revisan en 7 días). Volver a validar tras la del sábado.
-3. **W8** (usabilidad y velocidad): U1 atrás cierra la ficha, U6 carga ligera, U10 rendimiento ≥ 90; luego U2–U5, U7–U9.
-4. Después: W5 (artista), W7 (extras). Pendientes de datos: Son Little en Country por la fuente; Louder Than War con captcha.
+1. ✅ Publicado y comprobado en la web real (29-nov): W1, W2, W3, W6 (#13–#15); U1 "atrás" cierra la ficha y U6 carga ligera
+   (#16); filtros de fecha rápidos y todos los años y meses (E11, E12, #17). Cada publicación se comprueba sola (`vivo.mjs`).
+2. **U10 velocidad**: Lighthouse móvil de la web publicada 74 (antes 60; mínimo 90). Falta: pintar las primeras tarjetas en
+   la propia página (sin esperar a los datos) y repartir el trabajo inicial. Se mide cada semana (`data/lighthouse.json`).
+3. W8 restante: U2 filtros activos a la vista, U3 nota mínima, U4 buscador de subgéneros, U5 reseñas plegadas, U7 Deezer al
+   pulsar, U8 anterior/siguiente, U9 sugerencias, B6, E5, E10, I5, I6.
+4. W4 portadas 94 % → revalidar tras la recogida del sábado. Después W5 (artista) y W7 (extras).
+5. Cargar 2025 (P1): antes, índice por años (cada año en su archivo) para que la web no pese el doble.

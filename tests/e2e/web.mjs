@@ -165,6 +165,12 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     return { n: ids.length, bien: ids.filter(i => { const d = x.discos.find(y => y.id === i); return d.nota >= r.nota && d.n_notas >= r.resenas; }).length,
       deberia: hayMes(mes) || hayMes(ant.toISOString().slice(0, 7)) }; });
   comprobar(imps.deberia ? imps.n > 0 && imps.bien === imps.n : imps.n === 0, `"Imprescindibles del mes" en la portada (${imps.bien}/${imps.n})`, 'F7');
+  // U10: las primeras tarjetas ya vienen en la página (sin esperar a los datos) y son las mismas que pinta la web
+  const htmlInicial = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
+  const previa = [...htmlInicial.matchAll(/<div class="tarjeta">.*?<div class="t-titulo">([^<]*)</g)].map(m => m[1]);
+  const pintadas = await p.evaluate(() => [...document.querySelectorAll('[data-seccion="semana"] .t-titulo')].slice(0, 6).map(e => e.innerHTML));
+  comprobar(previa.length >= 4 && previa.every((t, i) => t === pintadas[i]) && /<img [^>]*fetchpriority="high"/.test(htmlInicial),
+    `las primeras ${previa.length} tarjetas ya vienen en la página y coinciden con "Esta semana"`, 'U10');
   // U6: carga ligera: la portada no pinta cientos de tarjetas de golpe, el índice no pesa de más y al bajar se carga más
   const ligera = await p.evaluate(() => ({ elementos: document.querySelectorAll('*').length,
     semanas: document.querySelectorAll('[data-seccion="recientes"] .semana').length }));
