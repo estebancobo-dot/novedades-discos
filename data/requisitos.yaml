@@ -439,6 +439,7 @@ requisitos:
   origen: docs/requisitos-web.md
   capa: web
   comprobaciones:
+  - paginas_de_disco
   - web:C1
 - id: C2
   texto: 'Migas: Artista / Disco'
@@ -547,6 +548,7 @@ requisitos:
   origen: docs/requisitos-web.md
   capa: web
   comprobaciones:
+  - resumen_corto
   - web:C19
 - id: C20
   texto: Estados de ánimo y temas

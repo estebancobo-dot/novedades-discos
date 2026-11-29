@@ -157,6 +157,16 @@ def main():
     # La web carga primero un índice ligero (lo que necesitan la cuadrícula, los filtros y el orden)
     # y los detalles de la ficha (enlaces, fuentes, reseñas…) por meses, solo al abrir un disco.
     indice, fichas = [], {}
+    cfg_web = config.get("web") or {}
+    niveles = interes(salida)
+    hoy_d = dt.date.fromisoformat(actualizado)
+    desde_citas = (hoy_d - dt.timedelta(days=int(cfg_web.get("citas_dias", 60)))).isoformat()
+    for d in salida:
+        d["interes"] = niveles[d["id"]]
+        if d["fecha"] >= desde_citas:          # "Discos a seguir": la frase de su mejor reseña
+            c = cita(d, int(cfg_web.get("cita_max", 200)))
+            if c:
+                d["cita"] = c
     for d in salida:
         det = {k: d[k] for k in CAMPOS_FICHA if d.get(k) not in (None, [], {})}
         fichas.setdefault(d["fecha"][:7], {})[d["id"]] = det
@@ -169,13 +179,71 @@ def main():
         with open(os.path.join(dir_fichas, f"{mes}.json"), "w", encoding="utf-8") as f:
             json.dump(dets, f, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(base, "data/discos.json"), "w", encoding="utf-8") as f:
-        json.dump({"actualizado": actualizado, "familias": familias, "mejores": mejores, "discos": indice}, f,
+        json.dump({"actualizado": actualizado, "familias": familias, "mejores": mejores,
+                   "ponderacion": {"media": round(media_global, 2), "peso": peso_prior}, "discos": indice}, f,
                   ensure_ascii=False, separators=(",", ":"))
     _precargar_portadas(base, salida, actualizado)
     _idiomas_en_html(base, idiomas, (config.get("web") or {}).get("idioma_por_defecto") or idiomas[0])
     _rss(base, salida, familias, nombres_sub, actualizado)
     _ics(base, salida, familias, actualizado)
-    print(f"site/data/discos.json: {len(salida)} discos · RSS y calendarios generados")
+    n_pag = _paginas_disco(base, salida, idiomas[0])
+    print(f"site/data/discos.json: {len(salida)} discos · {n_pag} páginas de disco · RSS y calendarios generados")
+
+
+def interes(discos: list[dict]) -> dict:
+    """Interés de 1 a 5 (los puntos de la tarjeta, como la popularidad de New Music Tracker): cuántas fuentes
+    lo anuncian, cuántas reseñas tiene y en cuántas listas de fin de año sale, por quintiles de todos los discos."""
+    import bisect
+    valor = {d["id"]: len(d["fuentes"]) + 1.5 * len(d["resenas"]) + 2 * len(d.get("listas") or []) for d in discos}
+    orden = sorted(valor.values())
+    n = len(orden) or 1
+    return {k: min(5, 1 + int(5 * bisect.bisect_left(orden, v) / n)) for k, v in valor.items()}
+
+
+def cita(d: dict, maximo: int = 200) -> dict | None:
+    """La reseña con frase y mejor nota del disco: {f: frase, m: medio, n: nota de 10}."""
+    con = [r for r in d.get("resenas", []) if r.get("frase")]
+    if not con:
+        return None
+    r = max(con, key=lambda r: (nota_10(r.get("nota")) or -1, bool(r.get("url"))))
+    f = r["frase"] if len(r["frase"]) <= maximo else r["frase"][:maximo].rsplit(" ", 1)[0] + "…"
+    n = nota_10(r.get("nota"))
+    return {"f": f, "m": r["nombre"], **({"n": round(n, 1)} if n is not None else {})}
+
+
+def _paginas_disco(base: str, discos: list[dict], idioma: str) -> int:
+    """Una página por disco (site/d/<id>.html) para compartirla: lleva el título, la nota y la portada para
+    la vista previa de WhatsApp, Telegram o las redes, y abre la ficha del disco en la web."""
+    carpeta = os.path.join(base, "d")
+    if os.path.isdir(carpeta):
+        shutil.rmtree(carpeta)
+    os.makedirs(carpeta)
+    for d in discos:
+        nombre = f"{d['artista']} – {d['titulo']}"
+        partes = [f"{d['nota']}/10 ({d['n_notas']})" if d.get("nota") is not None else "",
+                  d["fecha"], d.get("sello") or ""]
+        desc = " · ".join(p for p in partes if p)
+        img = d.get("portada_grande") or d.get("portada")
+        destino = f"../#disco={d['id']}"
+        meta = [f'<meta property="og:type" content="music.album">',
+                f'<meta property="og:title" content="{escape(nombre, {chr(34): "&quot;"})}">',
+                f'<meta property="og:description" content="{escape(desc, {chr(34): "&quot;"})}">',
+                f'<meta name="description" content="{escape(nombre + " · " + desc, {chr(34): "&quot;"})}">',
+                f'<meta property="og:site_name" content="Cara A">']
+        if img:
+            meta += [f'<meta property="og:image" content="{escape(img, {chr(34): "&quot;"})}">',
+                     '<meta name="twitter:card" content="summary_large_image">']
+        if URL_WEB:
+            meta.append(f'<meta property="og:url" content="{escape(URL_WEB)}d/{d["id"]}.html">')
+        html_d = (f'<!doctype html><html lang="{idioma}"><head><meta charset="utf-8">'
+                  f'<meta name="viewport" content="width=device-width, initial-scale=1">'
+                  f'<title>{escape(nombre)} · Cara A</title>{"".join(meta)}'
+                  f'<meta http-equiv="refresh" content="0; url={destino}">'
+                  f'<script>location.replace("../" + location.search + "#disco={d["id"]}")</script>'
+                  f'</head><body><a href="{destino}">{escape(nombre)}</a></body></html>')
+        with open(os.path.join(carpeta, f"{d['id']}.html"), "w", encoding="utf-8") as f:
+            f.write(html_d)
+    return len(discos)
 
 
 # ------------------------------------------------------------------ RSS

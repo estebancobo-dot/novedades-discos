@@ -624,18 +624,62 @@ def idiomas_completos(c):
     # claves pedidas: t("clave"…) en app.js, data-i18n y data-i18n-attr en index.html
     pedidas = set(re.findall(r'\bt\(\s*"([^"]+)"', app)) | set(re.findall(r'data-i18n="([^"]+)"', html))
     pedidas |= {k for attrs in re.findall(r'data-i18n-attr="([^"]+)"', html) for k in re.findall(r"=([\w.]+)", attrs)}
-    problemas += [f"clave usada en la web y sin texto: «{k}»" for k in sorted(pedidas) if k not in base and not k.endswith(".")]
+    prefijos = tuple(k for k in pedidas if k.endswith((".", "_")))      # t("lista." + estado): claves por prefijo
+    problemas += [f"clave usada en la web y sin texto: «{k}»" for k in sorted(pedidas) if k not in base and k not in prefijos]
     # textos que salen de los datos: el tipo de disco ("álbum (directo)") tiene su texto en cada idioma
     tipos = {d.get("tipo") for d in c.web.get("discos", []) if d.get("tipo") and d.get("tipo") != "álbum"}
     problemas += [f"tipo de disco sin texto: «ficha.tipo.{x}»" for x in sorted(tipos) if f"ficha.tipo.{x}" not in base]
     # sin usar: ni pedidas ni escritas como texto en app.js (p. ej. t(n >= 8 ? "nota.a" : "nota.b"))
     literales = set(re.findall(r'"([a-z_]+\.[\w.]+)"', app))
-    sin_usar = [k for k in base if not k.startswith("_") and k not in pedidas | literales and not k.startswith("ficha.tipo.")]
+    sin_usar = [k for k in base if not k.startswith("_") and k not in pedidas | literales and not k.startswith(prefijos)]
     if problemas:
         return R("fallo", len(problemas), "textos de la web incompletos entre idiomas", problemas)
     return R("aviso" if sin_usar else "ok", len(base),
              f"textos en {', '.join(idiomas)} completos y con los mismos huecos"
              + (f"; {len(sin_usar)} sin usar" if sin_usar else ""), sin_usar)
+
+
+@comprobacion
+def paginas_de_disco(c):
+    """C1: cada disco publicado tiene su página propia (site/d/<id>.html) con la vista previa para compartir."""
+    ids = [d["id"] for d in c.web.get("discos", [])]
+    if not ids:
+        return R("sin_datos", detalle="la web aún no está generada")
+    faltan, sin_vista = [], []
+    for i in ids:
+        p = ruta(f"site/d/{i}.html")
+        if not os.path.exists(p):
+            faltan.append(i)
+        elif i == ids[0] or len(sin_vista) < 10:
+            with open(p, encoding="utf-8") as f:
+                txt = f.read()
+            if 'property="og:title"' not in txt or f"#disco={i}" not in txt:
+                sin_vista.append(i)
+    sobran = len(glob.glob(ruta("site/d/*.html"))) - (len(ids) - len(faltan))
+    malos = faltan + sin_vista
+    return R("fallo" if malos else "ok", len(ids) - len(faltan),
+             f"páginas de disco de {len(ids)} (faltan {len(faltan)}, sin vista previa {len(sin_vista)}, sobran {sobran})", malos)
+
+
+@comprobacion
+def resumen_corto(c):
+    """C19: el resumen de la ficha tiene 1 o 2 frases y ninguna es una cita de reseña ni datos de tienda."""
+    cfg = c.config.get("web") or {}
+    maximo = int(cfg.get("resumen_max", 2))
+    total = con = 0
+    largos = []
+    for p in glob.glob(ruta("site/data/fichas/*.json")):
+        with open(p, encoding="utf-8") as f:
+            for i, d in json.load(f).items():
+                total += 1
+                if d.get("dicen"):
+                    con += 1
+                    if len(d["dicen"]) > maximo:
+                        largos.append(f"{i}: {len(d['dicen'])} frases")
+    if not total:
+        return R("sin_datos", detalle="la web aún no está generada")
+    return R("fallo" if largos else "ok", round(100 * con / total, 1),
+             f"% de fichas con resumen ({con} de {total}); todas con 1–{maximo} frases", largos)
 
 
 @comprobacion

@@ -197,6 +197,9 @@ web:
   # descripcion_en… y sus textos de site/i18n/<idioma>.json. Idioma para móviles en otro idioma:
   idiomas: [es, en]
   idioma_por_defecto: en
+  # "Discos a seguir" de la portada: discos de los últimos N días con la frase de su mejor reseña (máx. letras)
+  citas_dias: 60
+  cita_max: 200
   # "Resumen" de la ficha: frases de las fuentes sin citas de reseñas (ya salen como tarjetas) y cortadas
   # donde empieza la información de tienda ("See here; Vinyl; Deluxe Box Set; Amazon; Merch…").
   resumen_cita_resena: '\(\s*\d+(?:[.,]\d)?\s*/\s*\d+\s*[-–]'

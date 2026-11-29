@@ -119,6 +119,54 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   aceptacion(portada.conNota > 0 && portada.cajasNota === portada.conNota, `nota en cuadro de color en las tarjetas con nota (${portada.cajasNota} de ${portada.conNota})`, 'B4');
   aceptacion(portada.serif, 'títulos con letra con remate', 'I1');
   aceptacion(portada.emojis === 0, `sin emojis en la interfaz (${portada.emojis})`, 'I4');
+  const w1 = await p.evaluate(() => {
+    const secciones = [...document.querySelectorAll('#contenido section')];
+    const tarjetas = [...document.querySelectorAll('.tarjeta')];
+    const seguir = [...document.querySelectorAll('[data-seccion="a-seguir"] li')];
+    // paleta: colores con saturación en la interfaz (sin portadas ni cuadros de nota) → tonos distintos
+    const hsl = c => { const m = c.match(/rgba?\(([\d.]+), ([\d.]+), ([\d.]+)(?:, ([\d.]+))?/); if (!m || m[4] === '0') return null;
+      const [r, g, b] = [m[1], m[2], m[3]].map(x => x / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2;
+      if (mx === mn) return null; const d = mx - mn, s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn);
+      const h = mx === r ? ((g - b) / d + (g < b ? 6 : 0)) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return { h: h * 60, s, l }; };
+    const tonos = new Set();
+    for (const e of document.querySelectorAll('header *, #contenido h2, #contenido h2 *, .ver-todo, .t-meta, .t-meta *, .t-titulo, .t-artista, .pie, .pie a')) {
+      if (e.closest('.nota-caja, .portada, svg')) continue;
+      const cs = getComputedStyle(e);
+      for (const c of [cs.color, cs.backgroundColor, cs.borderTopColor]) { const x = hsl(c); if (x && x.s > .35 && x.l > .15 && x.l < .85) tonos.add(Math.round(x.h / 30)); }
+    }
+    const fs = sel => parseFloat(getComputedStyle(document.querySelector(sel) || document.body).fontSize);
+    return {
+      verTodo: secciones.length > 0 && secciones.every(s => s.querySelector('h2 .ver-todo[href]')), nSecciones: secciones.length,
+      unH2: secciones.every(s => s.querySelectorAll(':scope > h2').length === 1),
+      separadas: secciones.every(s => parseFloat(getComputedStyle(s).marginTop) + parseFloat(getComputedStyle(s).marginBottom) >= 20),
+      jerarquia: fs('.t-titulo') > fs('.t-artista') && fs('.t-artista') >= fs('.t-meta') && fs('.marca') > fs('.t-titulo'),
+      tonos: [...tonos],
+      identidad: /^(Cara A|Side A)$/.test(document.querySelector('.marca [data-i18n="marca"]')?.textContent.trim() || '') && !!document.querySelector('.marca svg.logo')
+        && !!getComputedStyle(document.documentElement).getPropertyValue('--acento').trim(),
+      interes: tarjetas.length > 0 && tarjetas.every(t => t.querySelector('.interes[aria-label] i')),
+      seguir: seguir.length, seguirCompletos: seguir.filter(li => li.querySelector('.portada') && li.querySelector('.frase')?.textContent.trim() && li.querySelector('.medio')?.textContent.trim()).length,
+    };
+  });
+  comprobar(w1.verTodo && w1.nSecciones >= 3, `cada sección de la portada con "Ver todo ›" (${w1.nSecciones} secciones)`, 'A3');
+  comprobar(w1.identidad && portada.serif, 'identidad propia: nombre, logo, letra con remate y color de acento', 'A8');
+  comprobar(w1.seguir > 0 && w1.seguirCompletos === w1.seguir, `"Discos a seguir": portada, frase de reseña y medio (${w1.seguirCompletos}/${w1.seguir})`, 'A10');
+  comprobar(w1.interes, 'interés en puntos (1 a 5) en cada tarjeta', 'B5');
+  comprobar(w1.tonos.length <= 1, `paleta sobria: un solo color de acento en la interfaz (tonos: ${w1.tonos.join(', ') || 'ninguno'})`, 'I2');
+  comprobar(w1.unH2 && w1.separadas && w1.jerarquia, 'jerarquía: un título por sección, secciones separadas, tamaños de letra en orden', 'I3');
+  // "Mejores notas recientes" con la nota ponderada por el nº de reseñas: una sola reseña de 10 no pasa delante
+  const ordenNotas = await p.evaluate(async () => {
+    const datos = await (await fetch('data/discos.json')).json(), { media, peso } = datos.ponderacion;
+    const pond = id => { const d = datos.discos.find(x => x.id === id); return (d.nota * d.n_notas + media * peso) / (d.n_notas + peso); };
+    const v = [...document.querySelectorAll('[data-seccion="mejores-notas"] [data-id]')].map(b => pond(b.dataset.id));
+    return v.length > 0 && v.every((x, i) => i === 0 || v[i - 1] >= x - 1e-9);
+  });
+  comprobar(ordenNotas, '"Mejores notas recientes" ordenadas con la nota ponderada por el número de reseñas', 'A9');
+  // "Ver todo ›" de "Mejores notas" lleva al orden por nota
+  if (await p.locator('[data-seccion="mejores-notas"] .ver-todo').count()) {
+    await p.click('[data-seccion="mejores-notas"] .ver-todo'); await p.waitForTimeout(250);
+    comprobar((await p.inputValue('#orden')) === 'nota' && p.url().includes('orden=nota'), '"Ver todo ›" abre el listado completo de la sección', 'A3');
+    await p.selectOption('#orden', 'fecha'); await p.waitForTimeout(200);
+  }
 
   // familia
   const pestanas = p.locator('#familias [role=tab]');
@@ -171,6 +219,15 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(await p.locator('.tarjeta img[srcset]').count() > 0 || await p.locator('.tarjeta img').count() === 0, 'portadas con versión para pantallas de alta densidad');
   await p.click('#fGuardar');
   comprobar((await p.textContent('#numLista')).trim() === '1', 'guarda en Mi lista');
+  await p.click('#fEscuchado'); await p.click('#fFavorito');
+  const estados = await p.evaluate(() => ['#fGuardar', '#fEscuchado', '#fFavorito'].map(s => document.querySelector(s)?.getAttribute('aria-pressed')));
+  comprobar(estados.every(x => x === 'true') && (await p.textContent('#numLista')).trim() === '1', `ficha: Escuchar luego · Escuchado · Favorito (${estados.join(', ')})`, 'C6');
+  // compartir: la página propia del disco (C1)
+  await p.evaluate(() => { window.__compartido = null; navigator.share = async x => { window.__compartido = x.url; }; });
+  await p.click('#fCompartir'); await p.waitForTimeout(100);
+  const compartido = await p.evaluate(() => window.__compartido || '');
+  const idFicha = decodeURIComponent((p.url().match(/disco=([^&]+)/) || [])[1] || '');
+  comprobar(compartido.endsWith(`/d/${encodeURIComponent(idFicha)}.html`), `compartir da la página propia del disco (${compartido.replace(BASE, '')})`, 'C1');
   await p.click('dialog#ficha .f-cerrar');
   await p.locator('dialog#ficha[open]').waitFor({ state: 'detached', timeout: 5000 }).catch(() => {});
   await p.waitForFunction(() => !location.hash.includes('disco='), null, { timeout: 5000 }).catch(() => {});
@@ -179,6 +236,10 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   // mi lista sobrevive a recargar
   await p.reload({ waitUntil: 'networkidle' });
   comprobar((await p.textContent('#numLista')).trim() === '1', 'Mi lista persiste al recargar');
+  await p.click('#btnLista'); await p.waitForTimeout(200);
+  const secLista = await p.evaluate(() => [...document.querySelectorAll('[data-seccion^="lista-"]')].map(s => s.dataset.seccion));
+  comprobar(['lista-luego', 'lista-fav', 'lista-escuchado'].every(x => secLista.includes(x)), `Mi lista por estados: para escuchar, favoritos y escuchados (${secLista.join(', ')})`, 'C6');
+  await p.click('#btnLista'); await p.waitForTimeout(200);
 
   // vista lista y orden
   await p.click('#vLista');
@@ -245,6 +306,40 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   await p.locator('dialog#ficha[open] h3').first().waitFor({ timeout: 10000 }).catch(() => {});
   comprobar((await auditar(p, 'ficha completa')) === 0, 'accesibilidad de una ficha completa (subgéneros, reseñas, parecidos)');
   aceptacion(await p.evaluate(() => !!document.querySelector('dialog#ficha .barra-resenas')), 'ficha: barra de reseñas positivas / mixtas / negativas (disco con 3 o más notas)', 'C16');
+  // C17: filtrar las reseñas
+  const filtroRes = await p.evaluate(() => {
+    const f = document.querySelector('dialog#ficha .filtro-resenas'); if (!f) return null;
+    const b = f.querySelector('button[data-clase="pos"]'); b.click();
+    const vis = [...document.querySelectorAll('dialog#ficha .resena-tarjeta')].filter(li => !li.hidden);
+    const ok = vis.length > 0 && vis.every(li => li.dataset.clase === 'pos') && b.textContent.includes(`(${vis.length})`);
+    f.querySelector('button[data-clase="todas"]').click();
+    return ok && [...document.querySelectorAll('dialog#ficha .resena-tarjeta')].every(li => !li.hidden);
+  });
+  comprobar(filtroRes === true, 'ficha: filtrar las reseñas (todas, positivas, mixtas, negativas)', 'C17');
+  // C19: resumen en 1–2 frases
+  const resumenN = await p.evaluate(() => document.querySelectorAll('dialog#ficha .dicen li').length);
+  comprobar(resumenN <= 2, `ficha: resumen de 1–2 frases (${resumenN})`, 'C19');
+  // C7: los géneros de la ficha filtran
+  const sub = await p.evaluate(() => document.querySelector('dialog#ficha [data-filtro-sub]')?.dataset.filtroSub);
+  if (sub) {
+    await p.click('dialog#ficha [data-filtro-sub]'); await p.waitForTimeout(300);
+    comprobar(await p.locator('dialog#ficha[open]').count() === 0 && p.url().includes('sub=' + sub) && await p.locator('.tarjeta').count() > 0,
+      `ficha: tocar un género filtra sus discos (${sub})`, 'C7');
+  } else comprobar(false, 'ficha: tocar un género filtra sus discos (la ficha no tiene géneros)', 'C7');
+  // C13: en qué listas de fin de año aparece
+  const conListas = await p.evaluate(async () => (await (await fetch('data/discos.json')).json()).discos.find(d => d.listas?.length));
+  if (conListas) {
+    await p.goto(BASE + '#disco=' + encodeURIComponent(conListas.id), { waitUntil: 'networkidle' });
+    await p.locator('dialog#ficha[open] h3').first().waitFor({ timeout: 10000 }).catch(() => {});
+    const n = await p.locator('dialog#ficha .listas-anio li').count();
+    comprobar(n === conListas.listas.length, `ficha: listas de fin de año en las que aparece (${n} de ${conListas.listas.length})`, 'C13');
+  }
+  // C1: la página propia del disco abre su ficha y lleva la vista previa para compartir
+  const html1 = fs.readFileSync(path.join(RAIZ, 'd', id + '.html'), 'utf8');
+  await p.goto(BASE + 'd/' + encodeURIComponent(id) + '.html', { waitUntil: 'networkidle' });
+  await p.locator('dialog#ficha[open]').waitFor({ timeout: 10000 }).catch(() => {});
+  comprobar(await p.locator('dialog#ficha[open]').count() === 1 && p.url().includes('#disco=' + encodeURIComponent(id)) && /og:title/.test(html1),
+    'la página propia del disco (d/<id>.html) tiene vista previa y abre su ficha', 'C1');
 
   // accesibilidad: auditoría automática con axe (portada y ficha) además de las comprobaciones básicas
   await p.goto(BASE, { waitUntil: 'networkidle' });
@@ -330,15 +425,19 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   const ficha = await p.evaluate(() => document.querySelector('dialog#ficha')?.innerText || '');
   comprobar(/based on \d+ reviews?/.test(ficha) && /What the critics say/.test(ficha), 'ficha en inglés ("based on N reviews", "What the critics say")', 'L1');
   await capturar('ficha'); await leer('ficha');
-  await p.click('dialog#ficha .f-cerrar');
+  await p.click('#fGuardar'); await p.click('#fEscuchado'); await p.click('#fFavorito');
+  await p.click('dialog#ficha .f-cerrar'); await p.waitForTimeout(300);
+  await leer('portada con un disco guardado');
+  await p.click('#btnLista'); await p.waitForTimeout(200); await leer('mi lista'); await p.click('#btnLista'); await p.waitForTimeout(200);
   // el resto de pantallas: orden, lo mejor, calendario, Mi lista vacía y búsqueda sin resultados
   for (const o of ['nota', 'resenas', 'mejor', 'calendario']) { await p.selectOption('#orden', o); await p.waitForTimeout(250); await leer(o); }
   await p.locator('button.cal-dia').first().click().catch(() => {}); await p.waitForTimeout(200); await leer('calendario-dia');
   await p.selectOption('#orden', 'fecha'); await p.waitForTimeout(200);
-  await p.click('#btnLista'); await p.waitForTimeout(200); await leer('mi lista vacía'); await p.click('#btnLista');
   await p.fill('#q', 'zzzz-no-existe-zzzz'); await p.waitForTimeout(400); await leer('sin resultados'); await p.fill('#q', ''); await p.waitForTimeout(300);
   const restos = [];
   for (const [donde, tx] of textos) for (const x of trozos) if (palabra(x).test(tx)) restos.push(`${donde}: «${x}»`);
+  // restos de plantilla: ${…}, huecos {n} sin rellenar, "undefined", "NaN"
+  for (const [donde, tx] of textos) { const m = tx.match(/\$\{|\{(?:n|nombre|fecha|pct|dia|anio|mes|error|pos|mix|neg)\}|\bundefined\b|\bNaN\b/); if (m) restos.push(`${donde}: «${m[0]}»`); }
   comprobar(restos.length === 0, `en inglés no queda texto en español (${trozos.size} textos buscados en ${textos.length} pantallas${restos.length ? '; quedan: ' + restos.slice(0, 6).join(' | ') : ''})`, 'L5');
   // cambiar de idioma, que se recuerde al volver y que el enlace con ?lang= mande
   await p.selectOption('#idioma', 'es'); await p.waitForTimeout(400);
