@@ -153,5 +153,19 @@
   "ficha.f_neg": "Negative ({n})",
   "tarjeta.interes": "Interest: {n} of 5",
   "inicio.ver_todo": "See all ›",
-  "inicio.a_seguir": "Albums to watch"
+  "inicio.a_seguir": "Albums to watch",
+  "mejores.periodo": "Period",
+  "mejores.anio": "Year",
+  "mejores.mes": "Month",
+  "mejores.semana": "Week",
+  "mejores.titulo_mes": "Best of {mes}",
+  "mejores.titulo_semana": "Best of the week of {fecha}",
+  "mejores.imprescindible": "Must-hear",
+  "mejores.imprescindible_def": "Must-hear: average score of {nota} or more from at least {n} reviews.",
+  "mejores.sin_discos": "No reviewed albums in this period.",
+  "inicio.imprescindibles": "Must-hear albums of {mes}",
+  "mejores.en_listas": {
+    "one": "on {n} list",
+    "other": "on {n} lists"
+  }
 }

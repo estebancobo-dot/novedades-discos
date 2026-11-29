@@ -105,13 +105,13 @@ nota se ve sin abrir nada y no hay ruido**.
 
 | ID | Requisito | Referencia | Estado | Prio |
 |---|---|---|---|---|
-| F1 | Lo mejor del año: **lista numerada** con portada, nota, nº de reseñas | AOTY | 🟡 rejilla poco clara | P1 |
+| F1 | Lo mejor del año: **lista numerada** con portada, nota, nº de reseñas | AOTY | ✅ lista numerada con portada, nota, nº de reseñas y listas | P1 |
 | F2 | Por familia | AOTY | ✅ | — |
-| F3 | Lo mejor del mes y de la semana | NMT (picks de semana/mes) | ❌ | P2 |
+| F3 | Lo mejor del mes y de la semana | NMT (picks de semana/mes) | ✅ selector año / mes / semana | P2 |
 | F4 | Listas de fin de año de la prensa (2019–2025) | — | ✅ | — |
 | F5 | Orden ponderado por nº de reseñas (que un disco con 1 reseña no gane) | AOTY | ✅ media bayesiana | — |
 | F6 | Opción "un disco por artista" en los rankings | RYM | ❌ | P3 |
-| F7 | "Imprescindibles" del mes (los de mejor nota con un mínimo de reseñas) | AOTY (must-hear) | ❌ | P2 |
+| F7 | "Imprescindibles" del mes (los de mejor nota con un mínimo de reseñas) | AOTY (must-hear) | ✅ etiqueta y sección en la portada (nota ≥ 8 con ≥ 3 reseñas, configurable) | P2 |
 | F8 | "Tal día como hoy": discos que cumplen años | AOTY (on this day) | ❌ | P3 |
 
 ## 7. Lo personal (sin cuentas: se guarda en el móvil)

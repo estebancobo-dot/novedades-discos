@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-29T14:02:24+00:00",
+ "fecha": "2026-11-29T14:27:41+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -27,9 +27,8 @@
    "ok": 1
   },
   "procesos": {
-   "ok": 9,
+   "ok": 10,
    "sin_comprobar": 2,
-   "fallo": 1,
    "aviso": 3
   },
   "publicacion": {
@@ -43,9 +42,8 @@
    "sin_comprobar": 1
   },
   "web": {
-   "ok": 59,
-   "sin_comprobar": 24,
-   "fallo": 1
+   "ok": 62,
+   "sin_comprobar": 22
   }
  },
  "requisitos": {
@@ -372,7 +370,7 @@
    ]
   },
   "R40": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "procesos",
    "texto": "Secretos fuera del chat y del código",
    "comprobaciones": [
@@ -878,7 +876,7 @@
    ]
   },
   "F1": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "Lo mejor del año: lista numerada con portada, nota, nº de reseñas",
    "comprobaciones": [
@@ -894,7 +892,7 @@
    ]
   },
   "F3": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Lo mejor del mes y de la semana",
    "comprobaciones": [
@@ -926,7 +924,7 @@
    ]
   },
   "F7": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "\"Imprescindibles\" del mes (los de mejor nota con un mínimo de reseñas)",
    "comprobaciones": [
@@ -1590,9 +1588,9 @@
    "ejemplos": []
   },
   "sin_secretos": {
-   "estado": "fallo",
-   "valor": null,
-   "detalle": "error al comprobar: FileNotFoundError: [Errno 2] No such file or directory: '/home/user/novedades-discos/site/d/aether-realm-season-of-bloodshed.html'",
+   "estado": "ok",
+   "valor": 0,
+   "detalle": "claves o tokens escritos en el repositorio",
    "ejemplos": []
   },
   "informe_secciones": {
@@ -1609,7 +1607,7 @@
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 131,
+   "valor": 142,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
@@ -1676,13 +1674,9 @@
   },
   "W3": {
    "total": 3,
-   "ok": 0,
-   "faltan": [
-    "F1",
-    "F3",
-    "F7"
-   ],
-   "lista": false
+   "ok": 3,
+   "faltan": [],
+   "lista": true
   },
   "W4": {
    "total": 2,
@@ -1736,10 +1730,10 @@
   }
  },
  "totales": {
-  "ok": 104,
+  "ok": 108,
   "aviso": 4,
-  "sin_comprobar": 34,
-  "fallo": 5
+  "sin_comprobar": 32,
+  "fallo": 3
  },
  "avisos_historial": [
   "fuente «americanauk»: 48 → 385",

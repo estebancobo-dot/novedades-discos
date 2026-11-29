@@ -26,6 +26,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  actions: read                 # para comprobar que el paquete de la web ya está disponible antes de publicar
 
 concurrency:
   group: datos
@@ -184,5 +185,17 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+      # GitHub a veces tarda en listar el paquete recién subido y la publicación falla con "No artifacts
+      # named github-pages" (29-nov-2026, dos veces seguidas): se espera a que aparezca (máx. 2 minutos).
+      - name: Esperar a que el paquete de la web esté disponible
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 24); do
+            n=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?name=github-pages" --jq '.total_count' || echo 0)
+            if [ "${n:-0}" -ge 1 ]; then echo "paquete disponible"; exit 0; fi
+            sleep 5
+          done
+          echo "::warning::el paquete aún no aparece; se intenta publicar igualmente"
       - id: deploy
         uses: actions/deploy-pages@v4

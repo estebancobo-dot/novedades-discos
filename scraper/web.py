@@ -182,7 +182,10 @@ def main():
             json.dump(dets, f, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(base, "data/discos.json"), "w", encoding="utf-8") as f:
         json.dump({"actualizado": actualizado, "familias": familias, "mejores": mejores,
-                   "ponderacion": {"media": round(media_global, 2), "peso": peso_prior}, "discos": indice}, f,
+                   "ponderacion": {"media": round(media_global, 2), "peso": peso_prior},
+                   "imprescindible": cfg_web.get("imprescindible") or {"nota": 8.0, "resenas": 3},
+                   "ranking_max": cfg_web.get("ranking_max") or {"anio": 100, "mes": 50, "semana": 20},
+                   "discos": indice}, f,
                   ensure_ascii=False, separators=(",", ":"))
     _precargar_portadas(base, salida, actualizado)
     _idiomas_en_html(base, idiomas, (config.get("web") or {}).get("idioma_por_defecto") or idiomas[0])
