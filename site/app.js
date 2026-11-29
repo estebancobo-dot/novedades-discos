@@ -431,7 +431,7 @@ function pintarMejores(lista, main) {
     <p class="aviso">${t("mejores.listas")}</p>
     <ol class="ranking">${filas.map(e => `<li><b>${esc(e.artista)}</b> – ${esc(e.titulo)}
       <span class="aviso">${esc(e.listas.join(" · "))}</span>
-      <a class="busqueda" href="https://www.albumoftheyear.org/search/albums/?q=${enc(e.artista + " " + e.titulo)}" target="_blank" rel="noopener">AOTY 🔍</a></li>`).join("")}</ol></section>`;
+      <a class="busqueda" href="https://www.albumoftheyear.org/search/albums/?q=${enc(e.artista + " " + e.titulo)}" target="_blank" rel="noopener">AOTY ${ICO_BUSCAR}</a></li>`).join("")}</ol></section>`;
 }
 
 function pintarPanel() {
@@ -495,7 +495,7 @@ function enlacesEscucha(d) {
     ["qobuz", "Qobuz", `https://www.qobuz.com/search?q=${q}`],
   ].filter(([k]) => !tiene.has(k));
   return directos.map(([k, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${SERVICIOS[k]}</a>`).join("") +
-    busquedas.map(([, n, u]) => `<a class="busqueda" href="${u}" target="_blank" rel="noopener" title="${t("comun.busqueda")}">${n} 🔍</a>`).join("");
+    busquedas.map(([, n, u]) => `<a class="busqueda" href="${u}" target="_blank" rel="noopener" title="${t("comun.busqueda")}">${n} ${ICO_BUSCAR}</a>`).join("");
 }
 
 function icsDisco(d) {
@@ -535,6 +535,7 @@ function cargarDetalle(d) {
 // Nota con palabra y reseñas positivas / mixtas / negativas, como Metacritic (escala de 10).
 function palabraNota(n) { return t(n >= 8.1 ? "nota.muy_favorable" : n >= 6.1 ? "nota.favorable" : n >= 4 ? "nota.dividida" : "nota.desfavorable"); }
 function notaDe(r) { const m = String(r.nota || "").replace(",", ".").match(/([\d.]+)\s*\/\s*(\d+)/); return m ? +m[1] * 10 / +m[2] : null; }
+const ICO_BUSCAR = '<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const ICO_GUARDAR = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
 const ICO_GUARDADO = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" fill="currentColor"/></svg>';
 const ICO_ENLACE = '<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';

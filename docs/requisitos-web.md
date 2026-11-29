@@ -131,7 +131,7 @@ nota se ve sin abrir nada y no hay ruido**.
 | I1 | Títulos con letra con remate; datos con letra sin remate | NMT, Pitchfork | ❌ | P1 |
 | I2 | Paleta sobria con un color de acento | NMT | 🟡 | P1 |
 | I3 | Jerarquía y espacios: una cosa importante por bloque | NMT | ❌ | P1 |
-| I4 | Iconos propios, sin emojis | NMT | ❌ (📅, ✦) | P2 |
+| I4 | Iconos propios, sin emojis | NMT | ✅ (comprobado en todo el código de la web) | P2 |
 | I5 | Escritorio: rejilla de 4–6 columnas; página del disco en dos columnas | NMT | 🟡 | P2 |
 | I6 | Modo oscuro | — | ✅ | — |
 

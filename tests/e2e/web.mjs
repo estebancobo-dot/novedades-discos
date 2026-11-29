@@ -119,6 +119,10 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   aceptacion(portada.conNota > 0 && portada.cajasNota === portada.conNota, `nota en cuadro de color en las tarjetas con nota (${portada.cajasNota} de ${portada.conNota})`, 'B4');
   aceptacion(portada.serif, 'títulos con letra con remate', 'I1');
   aceptacion(portada.emojis === 0, `sin emojis en la interfaz (${portada.emojis})`, 'I4');
+  // y en el código de la web: ningún emoji en los textos que pinta (ficha, lo mejor, panel…)
+  const emojisCodigo = (fs.readFileSync(path.join(RAIZ, 'app.js'), 'utf8') + fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8')
+    + Object.values(JSON.parse(fs.readFileSync(path.join(RAIZ, 'i18n/es.json'), 'utf8'))).join(' ')).match(/\p{Extended_Pictographic}/gu) || [];
+  comprobar(emojisCodigo.length === 0, `sin emojis en ninguna pantalla de la web (${emojisCodigo.join(' ') || 'ninguno'})`, 'I4');
   const w1 = await p.evaluate(() => {
     const secciones = [...document.querySelectorAll('#contenido section')];
     const tarjetas = [...document.querySelectorAll('.tarjeta')];
