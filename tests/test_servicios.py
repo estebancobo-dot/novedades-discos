@@ -199,3 +199,12 @@ def test_radar_divide_el_tramo_si_pasa_del_tope():
     filas = _paginas(nav, dt.date(2026, 3, 1), dt.date(2026, 3, 31), "primarytype:album")
     assert len(nav.pedidas) == 1 + 2 * 2          # tramo entero (700 > 500) → dos mitades de 150 (2 páginas cada una)
     assert len(filas) == 4 and TOPE == 500
+
+
+def test_captcha_de_siteground_es_un_bloqueo():
+    from scraper.config import cargar_config
+    from scraper.http import Navegador
+    from scraper.config import RAIZ
+    nav = Navegador(cargar_config(), RAIZ)
+    pagina = '<html><head><meta http-equiv="refresh" content="0;/.well-known/sgcaptcha/?r=%2Ffeed%2F"></meta></head></html>'
+    assert nav.es_bloqueo(202, pagina, {})

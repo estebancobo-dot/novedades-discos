@@ -32,6 +32,9 @@ Si la sesión se corta, la siguiente empieza por aquí. Cada línea de "Hecho" e
 
 ## Avisos abiertos (los detectó la validación automática)
 
+- **Louder Than War** (29-nov): responde con un **captcha** (SiteGround). Regla del usuario: no se intenta saltar.
+  La recogida ya lo reconoce como bloqueo (`bloqueo.textos` en `data/config.yaml`) y deja la web; aviso al usuario.
+  Si sigue, buscar otra fuente de reseñas de punk/post-punk/indie.
 - **Heavy Harmonies** (principal fuente de AOR) sirve a las máquinas de GitHub unas reglas (robots.txt) que no
   permiten leerla; desde otras redes sí. Se respeta (regla del usuario). Tarea: **buscar fuentes de AOR que la
   sustituyan** (E1).

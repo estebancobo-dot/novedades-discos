@@ -67,6 +67,7 @@ bloqueo:
     - "<title>429 Too Many Requests"
     - "cf-mitigated"
     - "Please wait while your request is being verified"   # verificación de WordPress/Sucuri (Rush On Rock, 27-nov)
+    - "/.well-known/sgcaptcha/"     # captcha de SiteGround (Louder Than War, 29-nov): se deja la web y se avisa
   cabeceras:
     cf-mitigated: challenge
 
