@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-28T13:01:08+00:00",
+ "fecha": "2026-11-29T13:49:02+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -1313,7 +1313,7 @@
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: ha desaparecido de la web",
     "Astral Spectre – Cosmic Mirage: sobra classic-rock",
-    "Kreator – Krushers of the World: sobra hard-rock|death-metal",
+    "Kreator – Krushers of the World: sobra death-metal|hard-rock",
     "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
     "Ethan Setiawan & Fine Ground – Little Storms: ha desaparecido de la web",
     "The Green Apple Sea – Dark Kid: sobra punk",
@@ -1584,7 +1584,7 @@
   },
   "estudio_repetible": {
    "estado": "ok",
-   "valor": 0,
+   "valor": 1,
    "detalle": "días desde el último estudio (máximo 120)",
    "ejemplos": []
   },
