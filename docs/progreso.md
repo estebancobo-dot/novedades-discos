@@ -46,13 +46,17 @@ Si la sesión se corta, la siguiente empieza por aquí. Cada línea de "Hecho" e
   krautrock/experimental, indie e industrial). Editors, Los Bitchos, Echo & the Bunnymen y Neil Young sí estaban:
   eran fallos de comparación ("&", "and", "the"), ya corregidos con `util.clave_nombre`.
 
-- **Familia que solo pone la fuente (29-nov, propuesta para el usuario)**: 159 discos (4 %) están en una familia solo
-  porque los menciona una fuente de esa familia, aunque sus subgéneros sean de otra: blues 56, hard rock 51, country 45,
-  rock y metal 7. Unos tienen sentido (Iommi en hard rock, Jaren Johnston en country) y otros no (Bryan Adams o Twisted
-  Teens en country, Saint Vengeur en rock y metal). Regla posible: la familia de la fuente solo se añade si el disco no
-  tiene subgéneros claros (no frontera) de otra familia. Cambia la clasificación de muchos discos: decide el usuario.
-- **C20 estados de ánimo (29-nov, propuesta)**: solo 55 de 3.982 discos (1,4 %) traen etiquetas de ánimo en las fuentes
-  gratuitas (MusicBrainz, Bandcamp, Last.fm). No se puede sin inventar datos; propuesta: sacarlo de W7.
+- **Familia que solo pone la fuente (29-nov, decidido por el usuario: «sí, hazlo»)**: la familia de una fuente
+  especializada cuenta solo si el disco no tiene subgéneros claros de otra familia (`reglas.familia_de_la_fuente`,
+  función `familias_de` con su prueba). Cambian 96 discos: Country 1.391 → 1.358, Hard rock 692 → 636, Rock y metal
+  1.894 → 1.887; ninguno sale de la web (p. ej. Bryan Adams y Teenage Fanclub dejan Country; Iommi y Yngwie Malmsteen,
+  Hard rock).
+- **C20 estados de ánimo (29-nov, decidido por el usuario)**: fuera de W7 (solo 55 de 3.982 discos, 1,4 %, traen
+  etiquetas de ánimo en las fuentes gratuitas). W7 queda en 9 requisitos.
+- **Tidal (29-nov, pregunta del usuario)**: enlace fijo al disco en el 37 % (1.466 de 3.982, de MusicBrainz); en el resto,
+  búsqueda en Tidal. Tidal bloquea las comprobaciones automáticas (403), así que la búsqueda no se ha podido probar desde
+  aquí. Para tener enlaces fijos en todos: Odesli (song.link) a partir del disco de Deezer, gratis y con límite de
+  10 consultas/minuto (≈ 4 h la primera vez, luego solo los nuevos) — propuesta.
 
 ## Publicado en `main`
 

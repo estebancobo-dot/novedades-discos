@@ -100,6 +100,9 @@ reglas:
   no_es_disco: '(?i)(\b(song |video )?premiere\b|\bsigns? (to|with)\b|\bannounced?\b|\bvideo pr(emiere)?\b|\bbonus \w+ video\b|\bspecial \(#\d+\)|\bto be given a (global )?release\b)'
   # Artista que no es un artista, sino un apartado de la fuente (Heavy Harmonies pone los recopilatorios de varios
   # bajo "Compilations"): se descarta como recopilatorio de varios artistas.
+  # Familia que da una fuente especializada (p. ej. una revista de country): "si_no_hay_subgeneros_claros" (solo si el
+  # disco no tiene subgéneros claros de otra familia; decidido por el usuario el 29-nov) o "siempre" (como antes).
+  familia_de_la_fuente: si_no_hay_subgeneros_claros
   artista_generico: '(?i)^\s*(compilations?|various( artists)?|varios( artistas)?|v\.?/?a\.?|soundtracks?|ost|unknown artist)\s*$'
   # Número de canciones mencionado en una descripción ("13-song record", "five-song EP").
   pistas_en_texto: '(?i)\b(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)[- ](?:song|track)s?\b'

@@ -75,7 +75,7 @@ nota se ve sin abrir nada y no hay ruido**.
 | C17 | Filtrar las reseñas: todas, positivas, mixtas, negativas | Metacritic | ✅ | P2 |
 | C18 | Cada reseña como tarjeta: fecha, nota en cuadro de color, medio, frase, "reseña completa ↗" | Metacritic, ADM | ✅ | P1 |
 | C19 | Resumen del disco en 1–2 frases | Metacritic, AllMusic | ✅ 1–2 frases (comprobado) | P2 |
-| C20 | Estados de ánimo y temas | AllMusic | ❌ (sin datos gratuitos fiables) | P3 |
+| C20 | Estados de ánimo y temas | AllMusic | ⛔ descartado (usuario, 29-nov): solo 55 de 3.982 discos (1,4 %) traen etiquetas de ánimo en las fuentes gratuitas | P3 |
 
 ## 4. Página de artista
 

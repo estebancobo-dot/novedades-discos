@@ -992,6 +992,7 @@ function enlacesEscucha(d, para = "escuchar") {
     ["youtube", "YouTube Music", `https://music.youtube.com/search?q=${q}`],
     ["bandcamp", "Bandcamp", `https://bandcamp.com/search?q=${q}&item_type=a`],
     ["apple", "Apple Music", `https://music.apple.com/search?term=${q}`],
+    ["tidal", "Tidal", `https://tidal.com/search?q=${q}`],
     ["qobuz", "Qobuz", `https://www.qobuz.com/search?q=${q}`],
   ].filter(([k]) => !tiene.has(k) && es(k));
   return directos.map(([k, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${SERVICIOS[k]}</a>`).join("") +

@@ -19,9 +19,9 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
-| web | 91 | 0 | 0 | 0 | 5 |
+| web | 91 | 0 | 3 | 0 | 2 |
 
-**Total: 159 requisitos** · cumplen 140 · aviso 3 · no cumplen 2 · sin datos 3 · sin comprobación 11
+**Total: 159 requisitos** · cumplen 140 · aviso 3 · no cumplen 5 · sin datos 3 · sin comprobación 8
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -71,7 +71,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W4 | 1 de 2 | J1 |
 | W5 | 🟢 5 de 5 | — |
 | W6 | 🟢 5 de 5 | — |
-| W7 | 2 de 10 | D2, D3, E4, C20, F8, J4, J5, J6 |
+| W7 | 2 de 9 | D2, D3, E4, F8, J4, J5, J6 |
 | W8 | 🟢 18 de 18 | — |
 
 ## Todos los requisitos
@@ -169,13 +169,13 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | C19 | Resumen del disco en 1–2 frases | web | 🟢 cumple |
 | C20 | Estados de ánimo y temas | web | ⚫ sin comprobación automática |
 | D1 | Página del artista con sus discos | web | 🟢 cumple |
-| D2 | Origen ("de Nashville, EE. UU.") | web | ⚫ sin comprobación automática |
-| D3 | Discografía: álbumes, EP, directos | web | ⚫ sin comprobación automática |
+| D2 | Origen ("de Nashville, EE. UU.") | web | 🔴 no cumple |
+| D3 | Discografía: álbumes, EP, directos | web | 🔴 no cumple |
 | D4 | Seguir al artista → sus novedades arriba en la portada | web | 🟢 cumple |
 | E1 | Periodo: esta semana · 30 días · 90 días · año | web | 🟢 cumple |
 | E2 | Familia (chips) y subgénero dentro | web | 🟢 cumple |
 | E3 | Orden: más nuevos · mejor nota · más reseñados | web | 🟢 cumple |
-| E4 | País del artista | web | ⚫ sin comprobación automática |
+| E4 | País del artista | web | 🔴 no cumple |
 | E5 | "Solo mis artistas" | web | 🟢 cumple |
 | E6 | Contador de resultados y "cargar más" | web | 🟢 cumple |
 | E7 | Búsqueda por artista, disco o sello | web | 🟢 cumple |

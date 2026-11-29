@@ -361,15 +361,15 @@
 "fecha": "2026-11-29",
 "modo": "completa",
 "discos": 3982,
-"descartados": 3564,
+"descartados": 3580,
 "por_familia": {
 "punkgarage": 500,
 "indiepop": 661,
-"rockmetal": 1894,
+"rockmetal": 1887,
 "synthdark": 236,
-"hardrock": 692,
+"hardrock": 636,
 "cantautores": 185,
-"country": 1391,
+"country": 1358,
 "blues": 307
 },
 "por_fuente": {
@@ -476,7 +476,7 @@
 "idioma zho": 1,
 "mencionado solo antes de la ventana": 4,
 "no es nuevo": 474,
-"no es un disco de un artista": 8,
+"no es un disco de un artista": 24,
 "no es un disco": 17,
 "otro género": 510,
 "probable EP": 4,
