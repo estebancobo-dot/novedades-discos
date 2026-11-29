@@ -30,14 +30,14 @@ nota se ve sin abrir nada y no hay ruido**.
 |---|---|---|---|---|
 | A1 | Abrir en **"Esta semana"** (de viernes a jueves) con discos ya publicados | NMT | ❌ abre con "Próximamente" | P1 |
 | A2 | Secciones: Esta semana · Destacados (mejor nota / más reseñas) · Recientes · Próximos | NMT | ❌ | P1 |
-| A3 | Cada sección con "ver todo ›" | NMT | ❌ | P2 |
+| A3 | Cada sección con "ver todo ›" | NMT | ✅ | P2 |
 | A4 | Próximos lanzamientos aparte, en lista compacta por fecha (sin cuadros grandes) | NMT | ❌ | P1 |
 | A5 | Sin cuadros de colores con el nombre: si no hay portada, un marcador neutro discreto | NMT, Pitchfork | ❌ | P1 |
 | A6 | Cabecera limpia: nombre, buscar, menú; la fila de meses dentro de Filtros | NMT | 🟡 | P1 |
 | A7 | "Semana del 27 de noviembre · 137 discos" visible | NMT | 🟡 | P2 |
-| A8 | Identidad propia: nombre, logo y estilo que no recuerden a la web de conciertos | usuario | ❌ | P1 |
+| A8 | Identidad propia: nombre, logo y estilo que no recuerden a la web de conciertos | usuario | ✅ Cara A / Side A | P1 |
 | A9 | "Mejores notas recientes": lista corta con nota, artista y medio | ADM | ❌ | P1 |
-| A10 | "Discos a seguir": portada + una frase de una reseña con su nota y medio | ADM | ❌ | P2 |
+| A10 | "Discos a seguir": portada + una frase de una reseña con su nota y medio | ADM | ✅ | P2 |
 | A11 | Sin publicidad ni rastreo | NMT (Metacritic y ADM llenan la página de anuncios) | ✅ | — |
 
 ## 2. Tarjeta de disco
@@ -48,7 +48,7 @@ nota se ve sin abrir nada y no hay ruido**.
 | B2 | **Título del disco** (letra con remate) y **artista** debajo, sin repetir el nombre | NMT, Pitchfork | ❌ hoy el artista sale dos veces | P1 |
 | B3 | Fecha · estilo en una línea | NMT | 🟡 | P1 |
 | B4 | **Nota visible** tipo Metacritic: cuadro de color (verde ≥ 8, amarillo 6–7,9, rojo < 6) + nº de reseñas | Metacritic, AOTY | ❌ | P1 |
-| B5 | Indicador de interés (nº de reseñas/fuentes) en puntos, como la popularidad de NMT | NMT | ❌ | P2 |
+| B5 | Indicador de interés (nº de reseñas/fuentes) en puntos, como la popularidad de NMT | NMT | ✅ | P2 |
 | B6 | Marca de tipo cuando no es estudio (Directo, Recopilatorio) | NMT | 🟡 | P3 |
 | B7 | Guardar con un toque | NMT | ✅ | — |
 
@@ -56,25 +56,25 @@ nota se ve sin abrir nada y no hay ruido**.
 
 | ID | Requisito | Referencia | Estado | Prio |
 |---|---|---|---|---|
-| C1 | Página propia que se puede compartir (hoy es una ventana con `#id`) | NMT | 🟡 | P2 |
-| C2 | Migas: Artista / Disco | NMT | ❌ | P2 |
-| C3 | Cabecera: portada + **título grande** + "de **Artista**" enlazado + tipo · fecha · sello | NMT | ❌ hoy el título sale solo ("45") y el artista debajo pequeño | P1 |
-| C4 | **Nota media grande** + "según N reseñas" | Metacritic, AOTY | ❌ | P1 |
-| C5 | **"Qué dice la crítica"**: medio, nota, fecha, primera frase, "leer reseña" | Metacritic, AOTY | 🟡 hay medio, enlace y fecha (2.382 reseñas, 866 con nota); falta frase y diseño | P1 |
-| C6 | Acciones: Escuchar luego · Escuchado · Favorito | NMT | 🟡 solo "Guardar" | P2 |
-| C7 | Géneros y estilos como etiquetas que filtran | NMT | 🟡 | P2 |
+| C1 | Página propia que se puede compartir (hoy es una ventana con `#id`) | NMT | ✅ página propia `d/<id>.html` con vista previa | P2 |
+| C2 | Migas: Artista / Disco | NMT | ✅ | P2 |
+| C3 | Cabecera: portada + **título grande** + "de **Artista**" enlazado + tipo · fecha · sello | NMT | ✅ | P1 |
+| C4 | **Nota media grande** + "según N reseñas" | Metacritic, AOTY | ✅ | P1 |
+| C5 | **"Qué dice la crítica"**: medio, nota, fecha, primera frase, "leer reseña" | Metacritic, AOTY | ✅ | P1 |
+| C6 | Acciones: Escuchar luego · Escuchado · Favorito | NMT | ✅ y Mi lista por estados | P2 |
+| C7 | Géneros y estilos como etiquetas que filtran | NMT | ✅ los géneros de la ficha filtran | P2 |
 | C8 | Escuchar en Qobuz, TIDAL, Apple Music, Spotify, Deezer, Bandcamp, YouTube | NMT | ✅ | — |
 | C9 | Comprar en Bandcamp / Qobuz | NMT | 🟡 | P3 |
 | C10 | Lista de canciones con duración | NMT | ❌ solo el nº de pistas | P2 |
 | C11 | "Más de este artista" con portadas | NMT | ❌ | P2 |
 | C12 | Parecidos | — | ✅ | — |
-| C13 | En qué listas de fin de año aparece | AOTY | 🟡 | P2 |
+| C13 | En qué listas de fin de año aparece | AOTY | ✅ | P2 |
 | C14 | Dónde lo vimos (fuentes) y enlace a MusicBrainz | NMT | ✅ | — |
-| C15 | Nota con palabra: "Muy favorable / Favorable / Dividida / Desfavorable" + "según N reseñas" | Metacritic | ❌ | P1 |
-| C16 | Barra de reseñas positivas / mixtas / negativas con su número | Metacritic | ❌ | P1 |
-| C17 | Filtrar las reseñas: todas, positivas, mixtas, negativas | Metacritic | ❌ | P2 |
-| C18 | Cada reseña como tarjeta: fecha, nota en cuadro de color, medio, frase, "reseña completa ↗" | Metacritic, ADM | ❌ | P1 |
-| C19 | Resumen del disco en 1–2 frases | Metacritic, AllMusic | 🟡 hay descripciones de las fuentes | P2 |
+| C15 | Nota con palabra: "Muy favorable / Favorable / Dividida / Desfavorable" + "según N reseñas" | Metacritic | ✅ | P1 |
+| C16 | Barra de reseñas positivas / mixtas / negativas con su número | Metacritic | ✅ (desde 3 reseñas con nota) | P1 |
+| C17 | Filtrar las reseñas: todas, positivas, mixtas, negativas | Metacritic | ✅ | P2 |
+| C18 | Cada reseña como tarjeta: fecha, nota en cuadro de color, medio, frase, "reseña completa ↗" | Metacritic, ADM | ✅ | P1 |
+| C19 | Resumen del disco en 1–2 frases | Metacritic, AllMusic | ✅ 1–2 frases (comprobado) | P2 |
 | C20 | Estados de ánimo y temas | AllMusic | ❌ (sin datos gratuitos fiables) | P3 |
 
 ## 4. Página de artista
@@ -129,8 +129,8 @@ nota se ve sin abrir nada y no hay ruido**.
 | ID | Requisito | Referencia | Estado | Prio |
 |---|---|---|---|---|
 | I1 | Títulos con letra con remate; datos con letra sin remate | NMT, Pitchfork | ❌ | P1 |
-| I2 | Paleta sobria con un color de acento | NMT | 🟡 | P1 |
-| I3 | Jerarquía y espacios: una cosa importante por bloque | NMT | ❌ | P1 |
+| I2 | Paleta sobria con un color de acento | NMT | ✅ (comprobado: un solo color de acento) | P1 |
+| I3 | Jerarquía y espacios: una cosa importante por bloque | NMT | ✅ (comprobado) | P1 |
 | I4 | Iconos propios, sin emojis | NMT | ✅ (comprobado en todo el código de la web) | P2 |
 | I5 | Escritorio: rejilla de 4–6 columnas; página del disco en dos columnas | NMT | 🟡 | P2 |
 | I6 | Modo oscuro | — | ✅ | — |
@@ -151,7 +151,7 @@ nota se ve sin abrir nada y no hay ruido**.
 | ID | Requisito | Estado |
 |---|---|---|
 | K1 | Capturas de cada pantalla en móvil y escritorio en cada ejecución; **cada fase se publica solo si cumple todos sus requisitos** (lo valora la validación automática, no el usuario: `python -m scraper.validar --fase W2`) | ✅ |
-| K2 | Pruebas automáticas de contenido: portada en la primera pantalla, título y artista visibles, nota visible si existe, sin cuadros de color | ❌ |
+| K2 | Pruebas automáticas de contenido: portada en la primera pantalla, título y artista visibles, nota visible si existe, sin cuadros de color | ✅ |
 | K3 | Comparación lado a lado con NMT en las mismas pantallas | ❌ |
 | K4 | Accesibilidad WCAG 2.1 AA | ✅ |
 | K5 | Rendimiento móvil ≥ 90 | 🟡 83–87 |
