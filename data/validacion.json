@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-29T18:05:22+00:00",
+ "fecha": "2026-11-29T18:16:29+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -1433,7 +1433,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: ha desaparecido de la web",
-    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
+    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
     "Art d’Ecco – Scheele's Green: le falta glam",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -1626,17 +1626,17 @@
   },
   "rendimiento_movil": {
    "estado": "ok",
-   "valor": 90,
-   "detalle": "Lighthouse móvil 90 (mínimo 90) · 2026-11-29 · LCP 3.0 s · bloqueo 220 ms · 2102 elementos",
+   "valor": 91,
+   "detalle": "Lighthouse móvil 91 (mínimo 90) · 2026-11-29 · LCP 2.5 s · bloqueo 310 ms · 2116 elementos",
    "ejemplos": [
     "fecha: 2026-11-29",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 3.0 s",
-    "tbt: 220 ms",
+    "lcp: 2.5 s",
+    "tbt: 310 ms",
     "cls: 0",
-    "fcp: 0.9 s",
-    "elementos: 2102",
-    "peso: Total size was 1,196 KiB"
+    "fcp: 1.0 s",
+    "elementos: 2116",
+    "peso: Total size was 1,199 KiB"
    ]
   },
   "web_publicada": {
