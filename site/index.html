@@ -34,6 +34,7 @@
     </label>
   </div>
   <nav class="familias" id="familias" role="tablist" aria-label="Familia de géneros" data-i18n-attr="aria-label=cab.familias"></nav>
+  <div class="rapidos" id="rapidos" role="group" aria-label="Fechas" data-i18n-attr="aria-label=panel.fechas"></div>
   <div class="barra">
     <label class="orden"><span class="sr" data-i18n="orden.etiqueta">Ordenar</span>
       <select id="orden">
@@ -66,17 +67,11 @@
     </div>
     <div class="panel-cuerpo">
     <section>
-      <h3 data-i18n="panel.ir_mes">Ir a un mes</h3>
-      <nav class="meses" id="meses" aria-label="Ir a un mes" data-i18n-attr="aria-label=panel.ir_mes"></nav>
+      <h3 data-i18n="panel.anio_mes">Año y mes</h3>
+      <nav class="meses" id="meses" aria-label="Año y mes" data-i18n-attr="aria-label=panel.anio_mes"></nav>
     </section>
     <section>
       <h3 data-i18n="panel.fechas">Fechas</h3>
-      <div class="chips periodo-rapido" id="periodoRapido" role="group" aria-label="Periodo" data-i18n-attr="aria-label=mejores.periodo">
-        <button class="chip" data-rapido="semana" data-i18n="panel.rapido_semana">Esta semana</button>
-        <button class="chip" data-rapido="30" data-i18n="panel.rapido_30">30 días</button>
-        <button class="chip" data-rapido="90" data-i18n="panel.rapido_90">90 días</button>
-        <button class="chip" data-rapido="anio" data-i18n="panel.rapido_anio">Este año</button>
-      </div>
       <div class="fechas">
         <label><span data-i18n="panel.desde">Desde</span> <input type="date" id="fDesde"></label>
         <label><span data-i18n="panel.hasta">Hasta</span> <input type="date" id="fHasta"></label>

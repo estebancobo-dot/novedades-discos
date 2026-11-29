@@ -194,7 +194,9 @@ Encontrado al revisar la web publicada en el móvil y frente al estudio (NMT, Me
 | U7 | Reproductor de Deezer al pulsar | El reproductor se carga con cada ficha | ❌ | P2 |
 | U8 | Disco anterior / siguiente desde la ficha | Recorrer una semana sin cerrar la ficha | ❌ | P2 |
 | U9 | Sugerencias en el buscador | Encontrar un artista sin escribirlo entero | ❌ | P2 |
-| U10 | Rendimiento móvil ≥ 90 medido solo | Hoy 83–87 medido a mano (K5, R39) | ❌ | P1 |
+| U10 | Rendimiento móvil ≥ 90 medido solo | Se mide cada semana en la Action (`data/lighthouse.json`); 60 antes de U6 | 🟡 medido; falta llegar a 90 | P1 |
+| E11 | Todos los años y meses con discos en Filtros, agrupados por año y con su número | Antes solo salían los meses de los últimos 5 meses ya publicados (pedido por el usuario, 29-nov) | ✅ 29-nov | P1 |
+| E12 | Filtros rápidos de fecha a la vista: recientes, esta semana, 30 y 90 días, este mes, este año, próximos, todas | Pedido por el usuario (29-nov) | ✅ 29-nov | P1 |
 
 Además pasan a W8 requisitos que no tenían fase: R39 (rendimiento), B6 (marca de directo/recopilatorio), E5 («solo mis
 artistas»), E10 (línea de tiempo por día), I5 (escritorio en varias columnas, ya hecho; falta comprobarlo) e I6 (modo

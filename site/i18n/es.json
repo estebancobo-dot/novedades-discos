@@ -26,7 +26,6 @@
   "estado.lista_vacia": "Aún no has guardado discos. Abre uno y pulsa Escuchar luego, Escuchado o Favorito.",
   "estado.sin_resultados": "No hay discos con estos filtros.",
   "panel.cerrar": "Cerrar filtros",
-  "panel.ir_mes": "Ir a un mes",
   "panel.fechas": "Fechas",
   "panel.desde": "Desde",
   "panel.hasta": "Hasta",
@@ -175,13 +174,18 @@
   "tabla.sello": "Sello",
   "tabla.genero": "Género",
   "tabla.nota": "Nota",
-  "panel.rapido_semana": "Esta semana",
-  "panel.rapido_30": "30 días",
-  "panel.rapido_90": "90 días",
-  "panel.rapido_anio": "Este año",
   "ficha.canciones": "Canciones",
   "ficha.duracion": {
     "one": "{n} canción · {min} min",
     "other": "{n} canciones · {min} min"
-  }
+  },
+  "panel.anio_mes": "Año y mes",
+  "rapido.recientes": "Recientes",
+  "rapido.semana": "Esta semana",
+  "rapido.30": "30 días",
+  "rapido.90": "90 días",
+  "rapido.mes": "Este mes",
+  "rapido.anio": "Este año",
+  "rapido.proximos": "Próximos",
+  "rapido.todo": "Todas las fechas"
 }
