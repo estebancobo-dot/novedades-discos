@@ -259,6 +259,9 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(await p.locator('dialog#ficha[open]').count() === 1, 'abre la ficha');
   comprobar(p.url().includes('#disco='), 'la ficha tiene enlace propio');
   comprobar(await p.locator('dialog#ficha a', { hasText: 'Qobuz' }).count() === 1, 'enlace a Qobuz en la ficha');
+  const compra = await p.evaluate(() => { const h = [...document.querySelectorAll('dialog#ficha h3')].find(x => /^comprar$/i.test(x.textContent.trim()));
+    const caja = h?.nextElementSibling; return caja ? [...caja.querySelectorAll('a')].map(a => new URL(a.href).hostname) : []; });
+  comprobar(compra.some(h => h.endsWith('bandcamp.com')) && compra.some(h => h.endsWith('qobuz.com')), `ficha: «Comprar» con Bandcamp y Qobuz (${compra.join(', ')})`, 'C9');
   comprobar(await p.locator('dialog#ficha h3', { hasText: 'Aparece en' }).count() === 1, 'la ficha carga sus detalles (fuentes)');
   await capturar('ficha');
   // ---- aceptación de la página del disco nueva (W2, estilo Metacritic / AnyDecentMusic)
@@ -649,6 +652,17 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     const ancho = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     comprobar(ancho <= 1, 'sin desplazamiento horizontal en móvil');
   }
+  // F6: "un disco por artista" en los rankings (como RYM)
+  await p.goto(`${BASE}?orden=mejor`, { waitUntil: 'networkidle' });
+  await p.locator('.ranking-lista').waitFor({ timeout: 8000 }).catch(() => {});
+  await p.locator('#unoPorArtista').check().catch(() => {}); await p.waitForTimeout(300);
+  const uno = await p.evaluate(async () => { const x = await (await fetch('data/discos.json')).json(), por = {};
+    for (const d of x.discos) por[d.id] = d.artista;
+    const ids = [...document.querySelectorAll('.ranking-lista [data-id]')].map(e => e.dataset.id);
+    const as = [...new Set(ids)].map(i => por[i].toLowerCase());
+    return { n: as.length, unicos: new Set(as).size }; });
+  comprobar(uno.n > 0 && uno.n === uno.unicos && p.url().includes('uno=1'), `"Lo mejor" con un disco por artista (${uno.n} discos, ${uno.unicos} artistas)`, 'F6');
+  await p.locator('#unoPorArtista').uncheck().catch(() => {});
   // ---- W8: B6, E10, I5 (y E5 e I6 en una ventana aparte, con su propia lista y en modo oscuro)
   const w8 = await p.evaluate(async () => {
     const x = await (await fetch('data/discos.json')).json();

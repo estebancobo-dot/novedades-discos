@@ -219,5 +219,7 @@
   "artista.que_sigues": "Artistas que sigues",
   "artista.aviso_seguir": "Sigues a {nombre}: sus novedades saldrán arriba en la portada",
   "artista.aviso_dejar": "Ya no sigues a {nombre}",
-  "inicio.de_tus_artistas": "De los artistas que sigues"
+  "inicio.de_tus_artistas": "De los artistas que sigues",
+  "mejores.uno_por_artista": "Un disco por artista",
+  "ficha.comprar": "Comprar"
 }

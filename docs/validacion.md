@@ -19,9 +19,9 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
-| web | 89 | 0 | 0 | 0 | 7 |
+| web | 91 | 0 | 0 | 0 | 5 |
 
-**Total: 159 requisitos** · cumplen 138 · aviso 3 · no cumplen 2 · sin datos 0 · sin comprobación 16
+**Total: 159 requisitos** · cumplen 140 · aviso 3 · no cumplen 2 · sin datos 0 · sin comprobación 14
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -71,7 +71,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W4 | 1 de 2 | J1 |
 | W5 | 🟢 5 de 5 | — |
 | W6 | 🟢 5 de 5 | — |
-| W7 | 0 de 10 | D2, D3, E4, C9, C20, F6, F8, J4, J5, J6 |
+| W7 | 2 de 10 | D2, D3, E4, C20, F8, J4, J5, J6 |
 | W8 | 🟢 18 de 18 | — |
 
 ## Todos los requisitos
@@ -156,7 +156,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | C6 | Acciones: Escuchar luego · Escuchado · Favorito | web | 🟢 cumple |
 | C7 | Géneros y estilos como etiquetas que filtran | web | 🟢 cumple |
 | C8 | Escuchar en Qobuz, TIDAL, Apple Music, Spotify, Deezer, Bandcamp, YouTube | web | 🟢 cumple |
-| C9 | Comprar en Bandcamp / Qobuz | web | ⚫ sin comprobación automática |
+| C9 | Comprar en Bandcamp / Qobuz | web | 🟢 cumple |
 | C10 | Lista de canciones con duración | web | 🟢 cumple |
 | C11 | "Más de este artista" con portadas | web | 🟢 cumple |
 | C12 | Parecidos | web | 🟢 cumple |
@@ -187,7 +187,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | F3 | Lo mejor del mes y de la semana | web | 🟢 cumple |
 | F4 | Listas de fin de año de la prensa (2019–2025) | web | 🟢 cumple |
 | F5 | Orden ponderado por nº de reseñas (que un disco con 1 reseña no gane) | web | 🟢 cumple |
-| F6 | Opción "un disco por artista" en los rankings | web | ⚫ sin comprobación automática |
+| F6 | Opción "un disco por artista" en los rankings | web | 🟢 cumple |
 | F7 | "Imprescindibles" del mes (los de mejor nota con un mínimo de reseñas) | web | 🟢 cumple |
 | F8 | "Tal día como hoy": discos que cumplen años | web | ⚫ sin comprobación automática |
 | G1 | Escuchar luego | web | 🟢 cumple |

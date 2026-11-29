@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-29T18:25:03+00:00",
+ "fecha": "2026-11-29T18:31:45+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -41,8 +41,8 @@
    "ok": 5
   },
   "web": {
-   "ok": 89,
-   "sin_comprobar": 7
+   "ok": 91,
+   "sin_comprobar": 5
   }
  },
  "requisitos": {
@@ -666,7 +666,7 @@
    ]
   },
   "C9": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Comprar en Bandcamp / Qobuz",
    "comprobaciones": [
@@ -915,7 +915,7 @@
    ]
   },
   "F6": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Opción \"un disco por artista\" en los rankings",
    "comprobaciones": [
@@ -1716,7 +1716,7 @@
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 191,
+   "valor": 193,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
@@ -1809,14 +1809,12 @@
   },
   "W7": {
    "total": 10,
-   "ok": 0,
+   "ok": 2,
    "faltan": [
     "D2",
     "D3",
     "E4",
-    "C9",
     "C20",
-    "F6",
     "F8",
     "J4",
     "J5",
@@ -1832,9 +1830,9 @@
   }
  },
  "totales": {
-  "ok": 138,
+  "ok": 140,
   "aviso": 3,
-  "sin_comprobar": 16,
+  "sin_comprobar": 14,
   "fallo": 2
  },
  "avisos_historial": [

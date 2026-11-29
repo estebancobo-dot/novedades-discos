@@ -14,7 +14,7 @@ const SIN_SUB = "_sin";
 
 let DATOS = null, SUB = {}, HOY = "", POR_ID = {};
 const estado = { familia: "todas", subs: new Set(), desde: "", hasta: "", sello: "", q: "",
-  orden: "fecha", destacados: false, milista: false, tandas: 1, anio: "", notaMin: 0, conResenas: false, misArtistas: false, artista: "" };
+  orden: "fecha", destacados: false, milista: false, tandas: 1, anio: "", notaMin: 0, conResenas: false, misArtistas: false, artista: "", unoPorArtista: false };
 
 // ------------------------------------------------------------ almacenamiento local (sin cuentas)
 const local = {
@@ -210,6 +210,7 @@ function leerURL() {
   estado.anio = p.get("anio") || "";
   estado.periodo = ["mes", "semana"].includes(p.get("periodo")) ? p.get("periodo") : "anio";
   estado.mesRanking = p.get("mes") || "";
+  estado.unoPorArtista = p.get("uno") === "1";
   estado.lang = IDIOMAS.includes(p.get("lang")) ? p.get("lang") : "";
 }
 function urlEstado() {
@@ -230,6 +231,7 @@ function urlEstado() {
   if (estado.orden === "mejor" && estado.anio) p.set("anio", estado.anio);
   if (estado.orden === "mejor" && estado.periodo !== "anio") p.set("periodo", estado.periodo);
   if (estado.orden === "mejor" && estado.periodo === "mes" && estado.mesRanking) p.set("mes", estado.mesRanking);
+  if (estado.orden === "mejor" && estado.unoPorArtista) p.set("uno", "1");
   if (estado.lang) p.set("lang", LANG);           // el enlace con idioma lo conserva
   const qs = p.toString();
   return qs ? "?" + qs : location.pathname;
@@ -695,8 +697,12 @@ function pintarRanking(lista, main) {
     titulo = t("mejores.titulo_semana", { fecha: fechaLarga(semana) });
   }
   // en un periodo corto solo cuentan los discos con alguna reseña o lista (si no, el orden no dice nada)
-  const orden = ds.filter(d => estado.periodo === "anio" || d.n_resenas || d.listas?.length)
-    .sort((a, b) => b.puntos - a.puntos || b.fecha.localeCompare(a.fecha)).slice(0, max[estado.periodo] || 50);
+  let orden = ds.filter(d => estado.periodo === "anio" || d.n_resenas || d.listas?.length)
+    .sort((a, b) => b.puntos - a.puntos || b.fecha.localeCompare(a.fecha));
+  if (estado.unoPorArtista) {          // F6 (como RYM): solo el mejor disco de cada artista
+    const vistos = new Set(); orden = orden.filter(d => { const k = norm(d.artista); if (vistos.has(k)) return false; vistos.add(k); return true; });
+  }
+  orden = orden.slice(0, max[estado.periodo] || 50);
   const r = DATOS.imprescindible || { nota: 8, resenas: 3 };
   const boton = (p, txt) => `<button data-periodo="${p}" aria-pressed="${estado.periodo === p}">${txt}</button>`;
   main.innerHTML = `<section class="semana" data-seccion="ranking"><h2><span>${esc(titulo)}</span><span>${t("mejores.top", { n: orden.length })}</span></h2>
@@ -705,6 +711,7 @@ function pintarRanking(lista, main) {
       ${estado.periodo === "mes" ? `<label class="orden"><span class="sr">${t("mejores.mes")}</span><select id="mesRanking">${meses.slice().reverse().map(m =>
         `<option value="${m}"${m === estado.mesRanking ? " selected" : ""}>${esc(FMT.mesAnio.format(comoFecha(m + "-01")))}</option>`).join("")}</select></label>` : ""}
     </div>
+    <label class="con-resenas"><input type="checkbox" id="unoPorArtista"${estado.unoPorArtista ? " checked" : ""}> <span>${t("mejores.uno_por_artista")}</span></label>
     <p class="aviso">${t("mejores.orden")} ${t("mejores.imprescindible_def", { nota: nota1(r.nota), n: r.resenas })}</p>
     ${orden.length ? `<ol class="ranking-lista">${orden.map(filaRanking).join("")}</ol>` : `<p class="estado">${t("mejores.sin_discos")}</p>`}</section>`;
   main.querySelector(".periodos").onclick = e => {
@@ -713,6 +720,7 @@ function pintarRanking(lista, main) {
   };
   const sel = main.querySelector("#mesRanking");
   if (sel) sel.onchange = () => { estado.mesRanking = sel.value; actualizar(); };
+  main.querySelector("#unoPorArtista").onchange = e => { estado.unoPorArtista = e.target.checked; actualizar(); };
 }
 
 function pintarMejores(lista, main) {
@@ -878,9 +886,12 @@ function actualizar() {
 }
 
 // ------------------------------------------------------------ ficha
-function enlacesEscucha(d) {
+// C9: Bandcamp y Qobuz van en «Comprar»; el resto, en «Escuchar» (enlace directo si lo hay; si no, búsqueda)
+const COMPRA = new Set(["bandcamp", "qobuz"]);
+function enlacesEscucha(d, para = "escuchar") {
   const q = enc(`${d.artista} ${d.titulo}`);
-  const directos = Object.entries(d.enlaces || {}).filter(([k]) => SERVICIOS[k] && k !== "musicbrainz" && k !== "discogs" && k !== "allmusic");
+  const es = k => (para === "comprar") === COMPRA.has(k);
+  const directos = Object.entries(d.enlaces || {}).filter(([k]) => SERVICIOS[k] && k !== "musicbrainz" && k !== "discogs" && k !== "allmusic" && es(k));
   const tiene = new Set(directos.map(([k]) => k));
   const busquedas = [
     ["spotify", "Spotify", `https://open.spotify.com/search/${q}`],
@@ -888,7 +899,7 @@ function enlacesEscucha(d) {
     ["bandcamp", "Bandcamp", `https://bandcamp.com/search?q=${q}&item_type=a`],
     ["apple", "Apple Music", `https://music.apple.com/search?term=${q}`],
     ["qobuz", "Qobuz", `https://www.qobuz.com/search?q=${q}`],
-  ].filter(([k]) => !tiene.has(k));
+  ].filter(([k]) => !tiene.has(k) && es(k));
   return directos.map(([k, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${SERVICIOS[k]}</a>`).join("") +
     busquedas.map(([, n, u]) => `<a class="busqueda" href="${u}" target="_blank" rel="noopener" title="${t("comun.busqueda")}">${n} ${ICO_BUSCAR}</a>`).join("");
 }
@@ -1043,6 +1054,7 @@ async function abrirFicha(id) {
       <h3>${t("ficha.escuchar")}</h3>
       ${d.deezer_id ? `<div class="reproductor"><button class="b-escuchar" id="fEscuchar">${t("ficha.escuchar_aqui")}</button></div>` : ""}
       <div class="enlaces" style="margin-top:8px">${enlacesEscucha(d)}</div>
+      <h3>${t("ficha.comprar")}</h3><div class="enlaces">${enlacesEscucha(d, "comprar")}</div>
       ${d.etiquetas?.length ? `<h3>${t("ficha.etiquetas")}</h3><p class="etiquetas">${d.etiquetas.map(t => `<span>${esc(t)}</span>`).join("")}</p>` : ""}
       ${parecidos.length ? `<h3>${t("ficha.parecidos")}</h3><ul class="f-lista">${parecidos.map(x => `<li><button class="enlace-filtro" data-abrir="${esc(x.id)}">${esc(x.artista)} – ${esc(x.titulo)}</button>
         <span class="aviso">${fechaLarga(x.fecha, x.fecha_exacta)}</span></li>`).join("")}</ul>` : ""}

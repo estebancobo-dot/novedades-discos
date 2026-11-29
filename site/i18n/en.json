@@ -219,5 +219,7 @@
   "artista.que_sigues": "Artists you follow",
   "artista.aviso_seguir": "You follow {nombre}: their new releases will show at the top of the home page",
   "artista.aviso_dejar": "You no longer follow {nombre}",
-  "inicio.de_tus_artistas": "From artists you follow"
+  "inicio.de_tus_artistas": "From artists you follow",
+  "mejores.uno_por_artista": "One album per artist",
+  "ficha.comprar": "Buy"
 }

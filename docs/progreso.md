@@ -76,5 +76,11 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
    (G4, en este navegador; lista en Mi lista) y sus novedades arriba en la portada (D4). «Solo de mis artistas» (E5)
    incluye ahora a los que sigues. **Aviso de datos**: la página junta por nombre, así que artistas homónimos se mezclan
    (p. ej. «Stone»: 4 discos de grupos distintos). Mejora pendiente: separar por identificador de MusicBrainz cuando lo haya.
-5. W4 portadas 94 % → revalidar tras la recogida del sábado. Después W5 (artista) y W7 (extras).
-6. Cargar 2025 (P1): antes, índice por años (cada año en su archivo) para que la web no pese el doble.
+5. **W7 (en curso, 29-nov)**: hechos F6 «un disco por artista» en Lo mejor y C9 «Comprar» (Bandcamp, Qobuz). Siguiente:
+   datos de artista de MusicBrainz (origen D2/E4/J4 y discografía D3/J6, ≤ 1 petición/s, con caché y reanudable),
+   popularidad de ListenBrainz (J5); C20 (estados de ánimo) sin fuente gratuita fiable: proponer al usuario; F8 («tal
+   día como hoy») necesita otro año cargado (P1). **Publicación**: el 29-nov la publicación de #23 falló otra vez por
+   "No artifacts named github-pages" aunque el paquete ya se listaba; se volvió a lanzar y la Action hace ahora un
+   segundo intento a los 30 s.
+6. W4 portadas 94 % → revalidar tras la recogida del sábado. Después W5 (artista) y W7 (extras).
+7. Cargar 2025 (P1): antes, índice por años (cada año en su archivo) para que la web no pese el doble.

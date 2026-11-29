@@ -183,7 +183,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -204,7 +204,16 @@ jobs:
             sleep 5
           done
           echo "::warning::el paquete aún no aparece; se intenta publicar igualmente"
+      # Aun así, la publicación a veces no lo ve (29-nov, #23: la API lo listaba y deploy-pages no, medio segundo
+      # después): si falla, se espera y se intenta una segunda vez; si vuelve a fallar, la ejecución sale en rojo.
       - id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Esperar antes del segundo intento
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 30
+      - id: deploy2
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
       # ---- La web PUBLICADA funciona (navegador real, español e inglés): si no, la ejecución sale en rojo ----
       - uses: actions/setup-node@v4
@@ -214,4 +223,4 @@ jobs:
           npm install --no-save --no-package-lock playwright@1.63.0
           npx playwright install --with-deps chromium
           sleep 30                         # GitHub Pages tarda unos segundos en servir la versión nueva
-          node tests/e2e/vivo.mjs "${{ steps.deploy.outputs.page_url }}"
+          node tests/e2e/vivo.mjs "${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}"
