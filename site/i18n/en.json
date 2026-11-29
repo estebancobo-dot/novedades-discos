@@ -199,5 +199,10 @@
   "ficha.escuchar_aqui": "Play it here with the Deezer player",
   "ficha.anterior": "Previous album",
   "ficha.siguiente": "Next album",
-  "ficha.ver_todas_resenas": "See all {n} reviews"
+  "ficha.ver_todas_resenas": "See all {n} reviews",
+  "sug.titulo": "Suggestions",
+  "sug.artista": "Artist",
+  "sug.disco": "Album",
+  "panel.buscar_sub": "Search subgenres",
+  "panel.sub_nada": "No subgenre with that name."
 }

@@ -213,6 +213,7 @@ def main():
     desconocidas, ejemplo = Counter(), {}
     quedan = []
     rx_no_disco = re.compile(config["reglas"]["no_es_disco"]) if config["reglas"].get("no_es_disco") else None
+    rx_generico = re.compile(config["reglas"]["artista_generico"]) if config["reglas"].get("artista_generico") else None
     min_resenas_album = int(config["reglas"].get("resenas_que_confirman_album", 2))
     for d in discos:
         if not (ventana[0] <= d["fecha"] <= ventana[1]):
@@ -223,6 +224,10 @@ def main():
         if rx_no_disco and rx_no_disco.search(f"{d['artista']} – {d['titulo']}"):     # también se mira en la recogida
             descartados.append({"artista": d["artista"], "titulo": d["titulo"], "fuentes": [x["id"] for x in d["fuentes"]],
                                 "motivo": "no es un disco: titular de noticia (estreno, fichaje, anuncio)", "fecha": d["fecha"]})
+            continue
+        if rx_generico and rx_generico.match(d["artista"]):      # también se mira en la recogida
+            descartados.append({"artista": d["artista"], "titulo": d["titulo"], "fuentes": [x["id"] for x in d["fuentes"]],
+                                "motivo": f"no es un disco de un artista: recopilatorio de varios («{d['artista']}»)", "fecha": d["fecha"]})
             continue
         r = clasificar_disco(d, tax, mapeo, desconocidas, ejemplo)
         subs = r["subgeneros"]

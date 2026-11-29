@@ -67,7 +67,10 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
    portadas con `srcset` por anchos y el índice se pide cuando han llegado las primeras portadas. Las diferencias entre
    medidas vienen del tiempo de respuesta del servidor de GitHub (60–400 ms). Corregido después: el pie contaba solo los
    discos del índice de inicio (ahora `total`).
-3. W8 restante (U2 y U3 publicados; U5 reseñas plegadas, U7 Deezer al pulsar y U8 anterior/siguiente hechos en la rama
-   el 29-nov, 11 de 18): U4 buscador de subgéneros, U9 sugerencias, B6, E5, E10, I5, I6.
+3. W8 (13 de 18, 29-nov): hechos en la rama U4 buscador de subgéneros, U5 reseñas plegadas, U7 Deezer al pulsar, U8
+   anterior/siguiente y U9 sugerencias del buscador. Faltan B6 (marca de directo/recopilatorio), E5 «solo mis artistas»,
+   E10 línea de tiempo por día, I5 (escritorio en columnas: hecho, falta su comprobación) e I6 (modo oscuro: hecho, falta
+   su comprobación). **Datos** (visto al probar U9): Heavy Harmonies pone recopilatorios antiguos de varios artistas bajo el
+   "artista" *Compilations*; nueva regla `reglas.artista_generico` (recogida y clasificación) → 8 discos fuera.
 4. W4 portadas 94 % → revalidar tras la recogida del sábado. Después W5 (artista) y W7 (extras).
 5. Cargar 2025 (P1): antes, índice por años (cada año en su archivo) para que la web no pese el doble.

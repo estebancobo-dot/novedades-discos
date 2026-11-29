@@ -30,8 +30,10 @@
   <div class="cab-fila">
     <label class="buscar">
       <span class="sr" data-i18n="cab.buscar">Buscar</span>
-      <input id="q" type="search" placeholder="Artista, disco o sello" data-i18n-attr="placeholder=cab.buscar_ph" autocomplete="off" enterkeyhint="search">
+      <input id="q" type="search" placeholder="Artista, disco o sello" data-i18n-attr="placeholder=cab.buscar_ph" autocomplete="off" enterkeyhint="search"
+        role="combobox" aria-autocomplete="list" aria-controls="sugerencias" aria-expanded="false">
     </label>
+    <ul id="sugerencias" class="sugerencias" role="listbox" aria-label="Sugerencias" data-i18n-attr="aria-label=sug.titulo" hidden></ul>
   </div>
   <nav class="familias" id="familias" role="tablist" aria-label="Familia de géneros" data-i18n-attr="aria-label=cab.familias"></nav>
   <div class="rapidos" id="rapidos" role="group" aria-label="Fechas" data-i18n-attr="aria-label=panel.fechas"></div>
@@ -95,6 +97,9 @@
     <section>
       <h3 data-i18n="panel.subgeneros">Subgéneros</h3>
       <p class="aviso" data-i18n="panel.subgeneros_aviso">Toca ⓘ para saber qué es cada uno.</p>
+      <label class="busca-sub"><span class="sr" data-i18n="panel.buscar_sub">Buscar subgénero</span>
+        <input id="buscaSub" type="search" placeholder="Buscar subgénero" data-i18n-attr="placeholder=panel.buscar_sub" autocomplete="off"></label>
+      <p class="aviso" id="subNada" hidden data-i18n="panel.sub_nada">Ningún subgénero con ese nombre.</p>
       <div id="subgeneros" class="grupos"></div>
     </section>
     <section>

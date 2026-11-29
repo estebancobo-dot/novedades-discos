@@ -627,6 +627,43 @@ function pintarMejores(lista, main) {
       <a class="busqueda" href="https://www.albumoftheyear.org/search/albums/?q=${enc(e.artista + " " + e.titulo)}" target="_blank" rel="noopener">AOTY ${ICO_BUSCAR}</a></li>`).join("")}</ol></section>`;
 }
 
+// U4: buscar un subgénero por su nombre (o su clave) dentro del panel: se ocultan los demás y los grupos vacíos
+function filtrarSubs() {
+  const q = norm($("#buscaSub").value.trim()), caja = $("#subgeneros");
+  caja.querySelectorAll(".chip-grupo").forEach(c => { const b = c.querySelector("[data-s]");
+    c.hidden = !!q && !norm(b.textContent).includes(q) && !norm(b.dataset.s).includes(q); });
+  caja.querySelectorAll(".grupo").forEach(g => { g.hidden = !!q && !g.querySelector(".chip-grupo:not([hidden])"); });
+  caja.querySelectorAll(".fam-titulo").forEach(f => { let x = f.nextElementSibling, alguno = false;
+    while (x && !x.classList.contains("fam-titulo")) { if (x.classList.contains("grupo") && !x.hidden) alguno = true; x = x.nextElementSibling; }
+    f.hidden = !!q && !alguno; });
+  $("#subNada").hidden = !q || !!caja.querySelector(".chip-grupo:not([hidden])");
+}
+
+// U9: sugerencias de artistas y discos mientras se escribe en el buscador (teclado: flechas, Intro y Esc)
+function sugerir(texto) {
+  const ul = $("#sugerencias"), q = norm(texto.trim());
+  if (q.length < 2 || !COMPLETO) { cerrarSugerencias(); return; }
+  const primero = x => norm(x).startsWith(q) || norm(x).includes(" " + q) ? 0 : 1;
+  const artistas = new Map();
+  for (const d of DATOS.discos) if (norm(d.artista).includes(q)) artistas.set(d.artista, (artistas.get(d.artista) || 0) + 1);
+  const arts = [...artistas].sort((a, b) => primero(a[0]) - primero(b[0]) || b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 4);
+  const discos = DATOS.discos.filter(d => norm(d.titulo).includes(q))
+    .sort((a, b) => primero(a.titulo) - primero(b.titulo) || b.puntos - a.puntos).slice(0, 8 - arts.length);
+  if (!arts.length && !discos.length) { cerrarSugerencias(); return; }
+  ul.innerHTML = arts.map(([a, n], i) => `<li role="option" id="sug${i}" aria-selected="false" data-artista="${esc(a)}"><span class="s-tipo">${t("sug.artista")}</span><span class="s-nombre">${esc(a)}</span><small>${t("discos.n", { n })}</small></li>`).join("")
+    + discos.map((d, i) => `<li role="option" id="sug${arts.length + i}" aria-selected="false" data-id="${esc(d.id)}"><span class="s-tipo">${t("sug.disco")}</span><span class="s-nombre">${esc(d.titulo)}</span><small>${esc(d.artista)}</small></li>`).join("");
+  ul.hidden = false; $("#q").setAttribute("aria-expanded", "true"); $("#q").removeAttribute("aria-activedescendant");
+}
+function cerrarSugerencias() {
+  $("#sugerencias").hidden = true; $("#q").setAttribute("aria-expanded", "false"); $("#q").removeAttribute("aria-activedescendant");
+}
+function elegirSugerencia(li) {
+  cerrarSugerencias();
+  if (li.dataset.id) { abrirFicha(li.dataset.id); return; }
+  // un artista: todos sus discos, sin límite de fechas (como su enlace en la ficha)
+  $("#q").value = li.dataset.artista; Object.assign(estado, { q: li.dataset.artista, desde: "", hasta: "", tandas: 1 }); actualizar();
+}
+
 function pintarPanel() {
   const base = DATOS.discos.filter(d => pasa(d, "subs"));
   const cuenta = {};
@@ -644,6 +681,7 @@ function pintarPanel() {
   }
   html += `<div class="grupo"><h4>${t("panel.otros")}</h4><div class="chips">${chip(SIN_SUB, t("panel.sin_subgenero"), "")}</div></div>`;
   $("#subgeneros").innerHTML = html;
+  filtrarSubs();
   $("#fDesde").value = estado.desde; $("#fHasta").value = estado.hasta; $("#fSello").value = estado.sello;
   document.querySelectorAll("#notaMin button").forEach(b => b.setAttribute("aria-pressed", (+b.dataset.nmin || 0) === estado.notaMin));
   $("#conResenas").checked = estado.conResenas;
@@ -975,9 +1013,28 @@ function eventos() {
   let temp;
   $("#q").value = estado.q;
   $("#q").addEventListener("input", e => {
+    const v = e.target.value;
+    if (COMPLETO) sugerir(v); else cargarCompleto().then(() => { if ($("#q").value === v) sugerir(v); });
     clearTimeout(temp);
     temp = setTimeout(() => { estado.q = e.target.value.trim(); estado.tandas = 1; actualizar(); }, 200);
   });
+  $("#q").addEventListener("keydown", e => {
+    const ul = $("#sugerencias"), ops = [...ul.querySelectorAll("[role=option]")];
+    if (ul.hidden || !ops.length) return;
+    const i = ops.findIndex(o => o.getAttribute("aria-selected") === "true");
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      const j = e.key === "ArrowDown" ? (i + 1) % ops.length : (i <= 0 ? ops.length - 1 : i - 1);
+      ops.forEach((o, k) => o.setAttribute("aria-selected", k === j)); $("#q").setAttribute("aria-activedescendant", ops[j].id);
+      ops[j].scrollIntoView({ block: "nearest" });
+    } else if (e.key === "Enter" && i >= 0) { e.preventDefault(); elegirSugerencia(ops[i]); }
+    else if (e.key === "Escape") { e.preventDefault(); cerrarSugerencias(); }
+  });
+  // pulsar una sugerencia sin que el buscador pierda antes el foco (se cerraría la lista)
+  $("#sugerencias").addEventListener("mousedown", e => e.preventDefault());
+  $("#sugerencias").addEventListener("click", e => { const li = e.target.closest("[role=option]"); if (li) elegirSugerencia(li); });
+  $("#q").addEventListener("blur", () => setTimeout(cerrarSugerencias, 150));
+  $("#buscaSub").addEventListener("input", filtrarSubs);
   const panel = $("#panel");
   // con el panel abierto la página de detrás no se desplaza (en el móvil, deslizar dentro del panel
   // movía la lista de fondo y el panel se descolocaba respecto al dedo)

@@ -15,13 +15,13 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | estudio | 2 | 0 | 0 | 0 | 0 |
 | fuentes | 12 | 1 | 0 | 0 | 4 |
 | informe | 1 | 0 | 0 | 0 | 0 |
-| procesos | 11 | 2 | 0 | 0 | 2 |
+| procesos | 10 | 2 | 1 | 0 | 2 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
-| web | 79 | 0 | 0 | 0 | 17 |
+| web | 81 | 0 | 0 | 0 | 15 |
 
-**Total: 159 requisitos** · cumplen 128 · aviso 3 · no cumplen 2 · sin datos 0 · sin comprobación 26
+**Total: 159 requisitos** · cumplen 129 · aviso 3 · no cumplen 3 · sin datos 0 · sin comprobación 24
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -45,9 +45,10 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Comprobaciones que fallan o avisan
 
-- 🔴 **cobertura_campos**: 3873 discos ya publicados — portada 94.0, fecha_exacta 85.0, sello 74.4, pistas 92.6, subgenero 80.2, enlace_escucha 91.7
-    - portada: 94.0 % (mínimo 95 %)
-- 🔴 **cobertura_portadas**: mínimo 95 % — 94.0
+- 🔴 **cobertura_campos**: 3865 discos ya publicados — portada 94.2, fecha_exacta 85.1, sello 74.6, pistas 92.8, subgenero 80.3, enlace_escucha 91.8
+    - portada: 94.2 % (mínimo 95 %)
+- 🔴 **cobertura_portadas**: mínimo 95 % — 94.2
+- 🔴 **sin_secretos**: error al comprobar: FileNotFoundError: [Errno 2] No such file or directory: '/home/user/novedades-discos/site/d/compilations-crossfire-a-salute-to-stevie-ray.html' — None
 - 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas (revisar la regla) — 2
     - Laurelyn Dossett – How Many Moons?: EP según MusicBrainz
     - The Darkness – Crock of Hits: clasificación: fuente mixta y ningún subgénero de la taxonom
@@ -57,7 +58,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
     - indiepop: 1
     - synthdark: 4
     - cantautores: 0
-- 🟡 **pruebas_por_fuente**: cada disco con fuente y fecha; falta la confianza por fuente (P7) — 60.8
+- 🟡 **pruebas_por_fuente**: cada disco con fuente y fecha; falta la confianza por fuente (P7) — 60.7
 
 ## Fases de la web: ¿se pueden publicar?
 
@@ -72,7 +73,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W5 | 2 de 5 | D1, D4, G4 |
 | W6 | 🟢 5 de 5 | — |
 | W7 | 0 de 10 | D2, D3, E4, C9, C20, F6, F8, J4, J5, J6 |
-| W8 | 11 de 18 | U4, U9, B6, E5, E10, I5, I6 |
+| W8 | 13 de 18 | B6, E5, E10, I5, I6 |
 
 ## Todos los requisitos
 
@@ -118,7 +119,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R37 | Persistencia, tolerancia a fallos, reanudar | procesos | 🟢 cumple |
 | R38 | Escenarios nominales, de borde, esquina y error | procesos | 🟢 cumple |
 | R39 | Rendimiento | web | 🟢 cumple |
-| R40 | Secretos fuera del chat y del código | procesos | 🟢 cumple |
+| R40 | Secretos fuera del chat y del código | procesos | 🔴 no cumple |
 | M1 | El informe debe dar: discos por familia y subgénero, % con subgénero, % en Bandcamp, disco | informe | 🟢 cumple |
 | M2 | Subgéneros "frontera" (country-blues, southern-gospel, heartland-rock; melodic-metal, powe | clasificacion | 🟢 cumple |
 | M3 | Un disco puede tener varios subgéneros | clasificacion | 🟢 cumple |
@@ -228,12 +229,12 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | U1 | El botón «atrás» del móvil cierra la ficha (no sale de la web) | web | 🟢 cumple |
 | U2 | Filtros activos a la vista, como etiquetas con × encima de los resultados | web | 🟢 cumple |
 | U3 | Filtro de nota mínima y «solo con reseñas» | web | 🟢 cumple |
-| U4 | Buscador de subgéneros dentro del panel de filtros | web | ⚫ sin comprobación automática |
+| U4 | Buscador de subgéneros dentro del panel de filtros | web | 🟢 cumple |
 | U5 | Reseñas largas plegadas: las 6 primeras y «ver todas» | web | 🟢 cumple |
 | U6 | Carga ligera: índice de datos por partes y la portada sin pintar cientos de tarjetas de go | web | 🟢 cumple |
 | U7 | El reproductor de Deezer se carga solo al pulsar «Escuchar» | web | 🟢 cumple |
 | U8 | Pasar al disco anterior o siguiente desde la ficha | web | 🟢 cumple |
-| U9 | Buscador con sugerencias de artistas y discos | web | ⚫ sin comprobación automática |
+| U9 | Buscador con sugerencias de artistas y discos | web | 🟢 cumple |
 | U10 | Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente | web | 🟢 cumple |
 | E11 | Todos los años y meses con discos en los filtros, agrupados por año y con su número de dis | web | 🟢 cumple |
 | E12 | Filtros rápidos de fecha a la vista: recientes, esta semana, 30 y 90 días, este mes, este  | web | 🟢 cumple |

@@ -507,6 +507,44 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(ids.length === 2 && anteriorDesactivado && alSiguiente && conFlecha, 'ficha: disco anterior / siguiente con botones y con las flechas', 'U8');
   await p.goBack().catch(() => {}); await p.waitForTimeout(200);
   comprobar(await p.locator('dialog#ficha[open]').count() === 0, 'ficha: tras pasar de disco, «atrás» la cierra (un solo paso)', 'U1');
+  // U9: sugerencias del buscador (un artista con varios discos y un disco por su título)
+  const sug = await p.evaluate(async () => {
+    const x = await (await fetch('data/discos.json')).json(), c = {};
+    for (const d of x.discos) c[d.artista] = (c[d.artista] || 0) + 1;
+    const artista = Object.keys(c).filter(a => c[a] > 1 && a.length >= 6).sort((a, b) => c[b] - c[a])[0];
+    const disco = x.discos.find(d => d.titulo.length >= 8 && !/^(the|a|an)\b/i.test(d.titulo));
+    return { artista, n: c[artista], disco: disco && { id: disco.id, q: disco.titulo.slice(0, 7) } };
+  });
+  await p.fill('#q', sug.artista.slice(0, 5));
+  await p.locator('#sugerencias:not([hidden]) [data-artista]').first().waitFor({ timeout: 8000 }).catch(() => {});
+  const sugArt = await p.evaluate(a => [...document.querySelectorAll('#sugerencias [data-artista]')].some(li => li.dataset.artista === a), sug.artista);
+  const aria = await p.getAttribute('#q', 'aria-expanded');
+  // elegir el artista con el teclado
+  const idx = await p.evaluate(a => [...document.querySelectorAll('#sugerencias [role=option]')].findIndex(li => li.dataset.artista === a), sug.artista);
+  for (let i = 0; i <= idx; i++) await p.keyboard.press('ArrowDown');
+  await p.keyboard.press('Enter'); await p.waitForTimeout(400);
+  const trasArtista = { q: await p.inputValue('#q'), cerrada: await p.locator('#sugerencias').isHidden(),
+    tarjetas: await p.locator('#contenido .tarjeta').count() };
+  // un disco por su título abre su ficha
+  await p.fill('#q', sug.disco.q);
+  await p.locator(`#sugerencias:not([hidden]) [data-id="${sug.disco.id}"]`).first().waitFor({ timeout: 8000 }).catch(() => {});
+  await p.locator(`#sugerencias [data-id="${sug.disco.id}"]`).first().click().catch(() => {});
+  const abreDisco = await p.locator(`dialog#ficha[open][data-id="${sug.disco.id}"]`).waitFor({ timeout: 10000 }).then(() => true).catch(() => false);
+  comprobar(sugArt && aria === 'true' && trasArtista.q === sug.artista && trasArtista.cerrada && trasArtista.tarjetas >= sug.n && abreDisco,
+    `buscador con sugerencias: «${sug.artista.slice(0, 5)}» sugiere ${sug.artista} (teclado) y un título abre su disco`, 'U9');
+  if (abreDisco) { await p.keyboard.press('Escape'); await p.waitForTimeout(200); }
+  await p.fill('#q', ''); await p.waitForTimeout(400);
+  // U4: buscar un subgénero dentro del panel
+  await p.click('#abrirFiltros'); await p.waitForTimeout(300);
+  await p.fill('#buscaSub', 'blues'); await p.waitForTimeout(100);
+  const u4 = await p.evaluate(() => { const vis = [...document.querySelectorAll('#subgeneros .chip-grupo')].filter(c => c.offsetParent);
+    const n = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    return { vis: vis.length, total: document.querySelectorAll('#subgeneros .chip-grupo').length,
+      bien: vis.every(c => n(c.textContent).includes('blues') || n(c.querySelector('[data-s]').dataset.s).includes('blues')) }; });
+  await p.fill('#buscaSub', 'zzzzqq'); await p.waitForTimeout(100);
+  const nada = await p.locator('#subNada').isVisible();
+  await p.fill('#buscaSub', ''); await p.click('#cerrarFiltros'); await p.waitForTimeout(200);
+  comprobar(u4.vis > 0 && u4.vis < u4.total && u4.bien && nada, `panel: buscar un subgénero («blues»: ${u4.vis} de ${u4.total}; sin resultados avisa)`, 'U4');
   if (w8f.muchas) {     // las comprobaciones que siguen parten de la ficha del disco con más reseñas
     await p.goto(BASE + '#disco=' + encodeURIComponent(w8f.muchas), { waitUntil: 'networkidle' });
     await p.locator(`dialog#ficha[open][data-id="${w8f.muchas}"] h3`).first().waitFor({ timeout: 10000 }).catch(() => {});

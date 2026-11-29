@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-29T17:49:14+00:00",
+ "fecha": "2026-11-29T17:58:28+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -27,8 +27,9 @@
    "ok": 1
   },
   "procesos": {
-   "ok": 11,
+   "ok": 10,
    "sin_comprobar": 2,
+   "fallo": 1,
    "aviso": 2
   },
   "publicacion": {
@@ -41,8 +42,8 @@
    "ok": 5
   },
   "web": {
-   "ok": 79,
-   "sin_comprobar": 17
+   "ok": 81,
+   "sin_comprobar": 15
   }
  },
  "requisitos": {
@@ -369,7 +370,7 @@
    ]
   },
   "R40": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "procesos",
    "texto": "Secretos fuera del chat y del código",
    "comprobaciones": [
@@ -1243,7 +1244,7 @@
    ]
   },
   "U4": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Buscador de subgéneros dentro del panel de filtros",
    "comprobaciones": [
@@ -1283,7 +1284,7 @@
    ]
   },
   "U9": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Buscador con sugerencias de artistas y discos",
    "comprobaciones": [
@@ -1324,7 +1325,7 @@
     "indiepop": 661,
     "rockmetal": 1894,
     "synthdark": 236,
-    "hardrock": 700,
+    "hardrock": 692,
     "cantautores": 185,
     "country": 1391,
     "blues": 307
@@ -1335,7 +1336,7 @@
   "solo_ingles": {
    "estado": "ok",
    "valor": 0,
-   "detalle": "1349 discos sin idioma verificado",
+   "detalle": "1341 discos sin idioma verificado",
    "ejemplos": []
   },
   "sin_ep": {
@@ -1374,10 +1375,10 @@
     "2026-04": 317,
     "2026-05": 401,
     "2026-06": 360,
-    "2026-07": 302,
-    "2026-08": 380,
+    "2026-07": 301,
+    "2026-08": 374,
     "2026-09": 436,
-    "2026-10": 557,
+    "2026-10": 556,
     "2026-11": 326,
     "2026-12": 60,
     "2027-01": 30,
@@ -1433,7 +1434,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: ha desaparecido de la web",
-    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
+    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
     "Art d’Ecco – Scheele's Green: le falta glam",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -1553,21 +1554,21 @@
   "cobertura_campos": {
    "estado": "fallo",
    "valor": {
-    "portada": 94.0,
-    "fecha_exacta": 85.0,
-    "sello": 74.4,
-    "pistas": 92.6,
-    "subgenero": 80.2,
-    "enlace_escucha": 91.7
+    "portada": 94.2,
+    "fecha_exacta": 85.1,
+    "sello": 74.6,
+    "pistas": 92.8,
+    "subgenero": 80.3,
+    "enlace_escucha": 91.8
    },
-   "detalle": "3873 discos ya publicados",
+   "detalle": "3865 discos ya publicados",
    "ejemplos": [
-    "portada: 94.0 % (mínimo 95 %)"
+    "portada: 94.2 % (mínimo 95 %)"
    ]
   },
   "cobertura_portadas": {
    "estado": "fallo",
-   "valor": 94.0,
+   "valor": 94.2,
    "detalle": "mínimo 95 %",
    "ejemplos": []
   },
@@ -1579,7 +1580,7 @@
   },
   "pruebas_por_fuente": {
    "estado": "aviso",
-   "valor": 60.8,
+   "valor": 60.7,
    "detalle": "cada disco con fuente y fecha; falta la confianza por fuente (P7)",
    "ejemplos": []
   },
@@ -1592,12 +1593,12 @@
   "resenas_cobertura": {
    "estado": "ok",
    "valor": {
-    "con_resena_pct": 50.2,
+    "con_resena_pct": 50.3,
     "media_por_disco": 1.3,
     "con_3_o_mas": 64,
     "con_agregador_integrado": 15
    },
-   "detalle": "1943 de 3873 discos publicados con reseñas (mínimo 50.0 %)",
+   "detalle": "1943 de 3865 discos publicados con reseñas (mínimo 50.0 %)",
    "ejemplos": []
   },
   "reseñas_con_frase": {
@@ -1608,8 +1609,8 @@
   },
   "canciones": {
    "estado": "ok",
-   "valor": 85.2,
-   "detalle": "3398 de 3990 fichas con lista de canciones",
+   "valor": 85.3,
+   "detalle": "3398 de 3982 fichas con lista de canciones",
    "ejemplos": []
   },
   "mejores_del_anio": {
@@ -1641,8 +1642,8 @@
   },
   "web_publicada": {
    "estado": "ok",
-   "valor": 3990,
-   "detalle": "la web tiene 3990 discos y los datos 3990",
+   "valor": 3982,
+   "detalle": "la web tiene 3982 discos y los datos 3982",
    "ejemplos": []
   },
   "rss_y_calendarios": {
@@ -1692,14 +1693,14 @@
   },
   "pruebas_existentes": {
    "estado": "ok",
-   "valor": 129,
+   "valor": 130,
    "detalle": "pruebas unitarias y de extremo a extremo",
    "ejemplos": []
   },
   "sin_secretos": {
-   "estado": "ok",
-   "valor": 0,
-   "detalle": "claves o tokens escritos en el repositorio",
+   "estado": "fallo",
+   "valor": null,
+   "detalle": "error al comprobar: FileNotFoundError: [Errno 2] No such file or directory: '/home/user/novedades-discos/site/d/compilations-crossfire-a-salute-to-stevie-ray.html'",
    "ejemplos": []
   },
   "informe_secciones": {
@@ -1716,20 +1717,20 @@
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 171,
+   "valor": 176,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
   "paginas_de_disco": {
    "estado": "ok",
-   "valor": 3990,
-   "detalle": "páginas de disco de 3990 (faltan 0, sin vista previa 0, sobran 0)",
+   "valor": 3982,
+   "detalle": "páginas de disco de 3982 (faltan 0, sin vista previa 0, sobran 0)",
    "ejemplos": []
   },
   "resumen_corto": {
    "estado": "ok",
-   "valor": 19.0,
-   "detalle": "% de fichas con resumen (759 de 3990); todas con 1–2 frases",
+   "valor": 19.1,
+   "detalle": "% de fichas con resumen (759 de 3982); todas con 1–2 frases",
    "ejemplos": []
   },
   "nombres_de_medios": {
@@ -1830,10 +1831,8 @@
   },
   "W8": {
    "total": 18,
-   "ok": 11,
+   "ok": 13,
    "faltan": [
-    "U4",
-    "U9",
     "B6",
     "E5",
     "E10",
@@ -1844,10 +1843,10 @@
   }
  },
  "totales": {
-  "ok": 128,
+  "ok": 129,
   "aviso": 3,
-  "sin_comprobar": 26,
-  "fallo": 2
+  "sin_comprobar": 24,
+  "fallo": 3
  },
  "avisos_historial": [
   "fuente «americanauk»: 48 → 385",

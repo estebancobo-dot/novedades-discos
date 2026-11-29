@@ -152,6 +152,7 @@ def main():
     rx_reed_desc = re.compile(reglas.get("reedicion_en_descripcion") or reglas["reedicion"])
     rx_homo = re.compile(reglas["titulo_homonimo"])
     rx_no_disco = re.compile(reglas["no_es_disco"]) if reglas.get("no_es_disco") else None
+    rx_generico = re.compile(reglas["artista_generico"]) if reglas.get("artista_generico") else None
     rx_pistas = re.compile(reglas["pistas_en_texto"])
 
     # ------------------------------------------------------------ 1. leer
@@ -228,6 +229,9 @@ def main():
             continue
         if rx_no_disco and rx_no_disco.search(f"{it.artista} – {it.titulo}"):
             descartados.append(_descartado([it], "no es un disco: titular de noticia (estreno, fichaje, anuncio)", por_id))
+            continue
+        if rx_generico and rx_generico.match(it.artista or ""):
+            descartados.append(_descartado([it], f"no es un disco de un artista: recopilatorio de varios («{it.artista}»)", por_id))
             continue
         if rx_homo.match(it.titulo or ""):
             it.titulo = it.artista
