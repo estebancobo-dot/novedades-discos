@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-29T18:53:20+00:00",
+ "fecha": "2026-11-29T19:04:38+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -1722,7 +1722,7 @@
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 205,
+   "valor": 206,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },

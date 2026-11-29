@@ -217,9 +217,9 @@ def test_canciones_de_deezer_en_orden(tmp_path):
     class Resp:
         estado = 200
         texto = json.dumps({"data": [
-            {"title": "Dos", "title_short": "Dos", "duration": 200, "track_position": 2, "disk_number": 1},
-            {"title": "Uno (Remastered)", "title_short": "Uno", "duration": 185, "track_position": 1, "disk_number": 1},
-            {"title": "Tres", "duration": 90, "track_position": 1, "disk_number": 2}]})
+            {"id": 22, "title": "Dos", "title_short": "Dos", "duration": 200, "track_position": 2, "disk_number": 1},
+            {"id": 11, "title": "Uno (Remastered)", "title_short": "Uno", "duration": 185, "track_position": 1, "disk_number": 1},
+            {"id": 33, "title": "Tres", "duration": 90, "track_position": 1, "disk_number": 2}]})
 
     class Nav:
         def get(self, url, acepta=None):
@@ -227,7 +227,8 @@ def test_canciones_de_deezer_en_orden(tmp_path):
             return Resp()
 
     ex = Extras(Nav(), {}, str(tmp_path / "c.json"))
-    assert ex.canciones_deezer(42) == [{"t": "Uno", "s": 185}, {"t": "Dos", "s": 200}, {"t": "Tres", "s": 90}]
+    # con el identificador de cada canción (su enlace en Deezer: deezer.com/track/<i>)
+    assert ex.canciones_deezer(42) == [{"t": "Uno", "s": 185, "i": 11}, {"t": "Dos", "s": 200, "i": 22}, {"t": "Tres", "s": 90, "i": 33}]
     assert ex.canciones_deezer(None) == []
 
 

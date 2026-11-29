@@ -19,7 +19,7 @@ Ventana: del **2026-01-01** (5 meses atrás) al **2027-05-29** (anunciados). Gen
 | En Bandcamp | 2074 (52 %) |
 | Aparecen en una sola fuente | 1450 (36 %) |
 | Con al menos una reseña | 1946 (49 %) |
-| Descartados | 3580 (EP, reediciones, otro idioma, fuera de fecha, otros géneros…) |
+| Descartados | 3588 (EP, reediciones, otro idioma, fuera de fecha, otros géneros…) |
 
 > «En Bandcamp» = MusicBrainz enlaza el disco o el artista a Bandcamp, o se ha encontrado la página del disco. La búsqueda de Bandcamp está prohibida a robots y no se usa.
 
@@ -515,8 +515,8 @@ Webs que respondieron con bloqueo o verificación anti-bots en esta ejecución:
 | fuera de la ventana | 157 |
 | EP según MusicBrainz | 108 |
 | tipo excluido | 106 |
+| no es un disco de un artista | 32 |
 | idioma jpn | 29 |
-| no es un disco de un artista | 24 |
 | idioma deu | 22 |
 | SINGLE según MusicBrainz | 20 |
 | no es un disco | 17 |

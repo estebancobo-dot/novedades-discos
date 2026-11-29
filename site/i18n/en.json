@@ -236,5 +236,6 @@
     "one": "{n} listener on ListenBrainz",
     "other": "{n} listeners on ListenBrainz"
   },
-  "ficha.oyentes_fuente": "People who have listened to it according to ListenBrainz"
+  "ficha.oyentes_fuente": "People who have listened to it according to ListenBrainz",
+  "ficha.cancion_deezer": "Listen to “{titulo}” on Deezer"
 }

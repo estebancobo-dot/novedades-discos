@@ -598,7 +598,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     const filas = await p.locator('.discografia li').count();
     comprobar(origenTxt.includes(artUno.artistas[0].ciudad), `página del artista: origen «${origenTxt}»`, 'D2');
     comprobar(filas === Math.min(12, artUno.artistas[0].discografia.length), `página del artista: discografía de MusicBrainz (${filas} de ${artUno.artistas[0].discografia.length})`, 'D3');
-  } else { comprobar(false, 'página del artista: origen (sin datos de artistas)', 'D2'); comprobar(false, 'discografía (sin datos de artistas)', 'D3'); }
+  } else { aceptacion(false, 'página del artista: origen (aún sin datos de artistas: fase artistas)', 'D2'); aceptacion(false, 'discografía (aún sin datos de artistas)', 'D3'); }
   const varios = archivosArt.find(x => x.artistas.length > 1);
   if (varios) {
     await p.goto(`${BASE}?artista=${encodeURIComponent(varios.nombre)}`, { waitUntil: 'networkidle' });
@@ -619,7 +619,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
       return { n: ids.length, bien: ids.every(i => por[i] === pa), chip: !!document.querySelector('#activos [data-quitar="pais"]') }; }, paisElegido);
     comprobar(e4.n > 0 && e4.bien && e4.chip && p.url().includes('pais=' + paisElegido), `filtro por país del artista (${paisElegido}: ${e4.n} discos)`, 'E4');
     await p.click('#activos [data-quitar="pais"]').catch(() => {}); await p.waitForTimeout(200);
-  } else { await p.click('#cerrarFiltros'); comprobar(false, 'filtro por país del artista (sin países en los datos)', 'E4'); }
+  } else { await p.click('#cerrarFiltros'); (archivosArt.length ? comprobar : aceptacion)(false, 'filtro por país del artista (aún sin países en los datos)', 'E4'); }
   if (w8f.muchas) {     // las comprobaciones que siguen parten de la ficha del disco con más reseñas
     await p.goto(BASE + '#disco=' + encodeURIComponent(w8f.muchas), { waitUntil: 'networkidle' });
     await p.locator(`dialog#ficha[open][data-id="${w8f.muchas}"] h3`).first().waitFor({ timeout: 10000 }).catch(() => {});
@@ -658,6 +658,9 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     await p.locator(`dialog#ficha[open][data-id="${w6.conCanciones.id}"] h3`).first().waitFor({ timeout: 10000 }).catch(() => {});
     const can = await p.evaluate(() => [...document.querySelectorAll('dialog#ficha .canciones li .c-dur')].map(e => e.textContent));
     comprobar(can.length === w6.conCanciones.n && can.every(x => /^\d+:\d\d$/.test(x)), `ficha: lista de canciones con duración (${can.length})`, 'C10');
+    const enlaces = await p.evaluate(() => [...document.querySelectorAll('dialog#ficha .canciones li a.c-titulo')].map(a => a.href));
+    comprobar(enlaces.length === can.length && enlaces.every(h => /^https:\/\/www\.deezer\.com\/track\/\d+$/.test(h)),
+      `ficha: cada canción enlaza a su página en Deezer (${enlaces.length})`, 'C10');
   } else comprobar(false, 'ficha: lista de canciones con duración (ningún disco tiene canciones)', 'C10');
   if (w6.conOtros) {
     await p.goto(BASE + '#disco=' + encodeURIComponent(w6.conOtros), { waitUntil: 'networkidle' });

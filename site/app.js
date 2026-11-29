@@ -49,6 +49,7 @@ function pintarPaises() {
   const cuenta = {};
   for (const d of DATOS.discos) if (d.pais && pasa(d, "pais")) cuenta[d.pais] = (cuenta[d.pais] || 0) + 1;
   const paises = Object.keys(cuenta).map(c => [c, nombrePais(c)]).sort((a, b) => a[1].localeCompare(b[1], LANG));
+  $("#fPais").closest("section").hidden = !paises.length && !estado.pais;        // sin datos de país, sin filtro
   $("#fPais").innerHTML = `<option value="">${t("panel.pais_todos")}</option>` + paises.map(([c, n]) =>
     `<option value="${c}"${c === estado.pais ? " selected" : ""}>${esc(n)} (${FMT.num.format(cuenta[c])})</option>`).join("");
 }
@@ -1089,7 +1090,10 @@ let FICHA_ABIERTA = null, FICHA_EN_HISTORIAL = false, NAV_FICHA = [];
 const duracion = s => s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "";
 function htmlCanciones(cs) {
   const total = cs.reduce((a, c) => a + (c.s || 0), 0);
-  return `<h3>${t("ficha.canciones")}</h3><ol class="canciones">${cs.map(c => `<li><span class="c-titulo">${esc(c.t)}</span><span class="c-dur">${duracion(c.s)}</span></li>`).join("")}</ol>
+  // cada canción enlaza a su página en Deezer (enlace fijo, del mismo disco de Deezer)
+  const titulo = c => c.i ? `<a class="c-titulo" href="https://www.deezer.com/track/${encodeURIComponent(c.i)}" target="_blank" rel="noopener"
+    title="${esc(t("ficha.cancion_deezer", { titulo: c.t }))}">${esc(c.t)}</a>` : `<span class="c-titulo">${esc(c.t)}</span>`;
+  return `<h3>${t("ficha.canciones")}</h3><ol class="canciones">${cs.map(c => `<li>${titulo(c)}<span class="c-dur">${duracion(c.s)}</span></li>`).join("")}</ol>
     <p class="aviso">${t("ficha.duracion", { n: cs.length, min: Math.round(total / 60) })}</p>`;
 }
 

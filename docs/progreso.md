@@ -58,7 +58,12 @@ Si la sesión se corta, la siguiente empieza por aquí. Cada línea de "Hecho" e
   aquí. Para tener enlaces fijos en todos: Odesli (song.link) a partir del disco de Deezer, gratis y con límite de
   10 consultas/minuto (≈ 4 h la primera vez, luego solo los nuevos) — propuesta.
 
-## Publicado en `main`
+- **Enlace de cada canción (29-nov, pedido por el usuario)**: cada canción de la ficha enlaza a su página en Deezer
+  (enlace fijo). Los identificadores salen de las respuestas de Deezer ya guardadas (35.878 canciones publicadas, 0
+  peticiones nuevas); `canciones_deezer` los guarda desde ahora. **song.link** (enlaces fijos de todas las plataformas)
+  ha cerrado su acceso gratuito sin clave (responde "PUBLIC_API_ACCESS_DEPRECATED") y su robots.txt prohíbe todo: no se usa.
+
+
 
 - 28-nov-2026: petición #11 fusionada. Desde ahora **cada ejecución en GitHub valida todas las capas** (fases
   `referencias` y `validar`, prueba en navegador y semáforo en el resumen de la Action).
