@@ -168,14 +168,42 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(imps.deberia ? imps.n > 0 && imps.bien === imps.n : imps.n === 0, `"Imprescindibles del mes" en la portada (${imps.bien}/${imps.n})`, 'F7');
   // U10: las primeras tarjetas ya vienen en la página (sin esperar a los datos) y son las mismas que pinta la web
   const htmlInicial = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
-  const previa = [...htmlInicial.matchAll(/<div class="tarjeta"[^>]*>.*?<div class="t-titulo">([^<]*)</g)].map(m => m[1]);
+  const previa = [...htmlInicial.matchAll(/<button class="tarjeta"[^>]*>.*?<div class="t-titulo">([^<]*)</g)].map(m => m[1]);
   const pintadas = await p.evaluate(() => [...document.querySelectorAll('[data-seccion="semana"] .t-titulo')].slice(0, 6).map(e => e.innerHTML));
   comprobar(previa.length >= 4 && previa.every((t, i) => t === pintadas[i]) && /<img [^>]*fetchpriority="high"/.test(htmlInicial),
     `las primeras ${previa.length} tarjetas ya vienen en la página y coinciden con "Esta semana"`, 'U10');
   // y la web reutiliza sus imágenes (no crea otras): la primera portada no espera a los datos
   const reutilizadas = await p.evaluate(() => [...document.querySelectorAll('[data-seccion="semana"] .tarjeta img')].slice(0, 4)
     .filter(i => i.dataset.previa === '1').length);
-  comprobar(reutilizadas >= 1, `la web reutiliza las imágenes de las tarjetas que ya venían en la página (${reutilizadas})`, 'U10');
+  comprobar(reutilizadas >= 4, `la web reutiliza las imágenes de las tarjetas que ya venían en la página (${reutilizadas})`, 'U10');
+  // U10: índice de inicio pequeño, que cubre la vista por defecto; el completo, aparte
+  const leer = r => JSON.parse(fs.readFileSync(path.join(RAIZ, r), 'utf8'));
+  const inicioJ = leer('data/inicio.json'), completoJ = leer('data/discos.json');
+  const pesoInicio = fs.statSync(path.join(RAIZ, 'data/inicio.json')).size;
+  const desdeDefecto = await p.evaluate(() => restarMeses(HOY, 5));
+  const cubre = inicioJ.desde_inicio <= desdeDefecto && completoJ.discos.filter(d => d.fecha >= inicioJ.desde_inicio).length === inicioJ.discos.length;
+  comprobar(cubre && pesoInicio < 0.75 * fs.statSync(path.join(RAIZ, 'data/discos.json')).size,
+    `índice de inicio de ${(pesoInicio / 1e6).toFixed(2)} MB (${inicioJ.discos.length} de ${completoJ.discos.length} discos), desde ${inicioJ.desde_inicio}`, 'U10');
+  if (nombre === 'móvil') {
+    // la portada se ve solo con el índice de inicio (sin pedir el completo), y un mes antiguo sale cuando llega el completo
+    const q = await ctx.newPage(); const pedidas = [];
+    q.on('request', r => { if (r.url().includes('/data/discos.json')) pedidas.push(r.url()); });
+    await q.goto(BASE, { waitUntil: 'networkidle' });
+    const soloInicio = { tarjetas: await q.locator('[data-seccion="semana"] .tarjeta').count(), completo: pedidas.length,
+      previa: await q.locator('[data-seccion="semana"] img[data-previa="1"]').count() };
+    const viejo = inicioJ.discos.length < completoJ.discos.length
+      ? completoJ.discos.filter(d => d.fecha < inicioJ.desde_inicio).sort((x, y) => x.fecha.localeCompare(y.fecha))[0] : null;
+    let antiguo = true;
+    if (viejo) {
+      const mes = viejo.fecha.slice(0, 7);
+      await q.goto(`${BASE}?desde=${mes}-01&hasta=${viejo.fecha}`, { waitUntil: 'networkidle' });
+      await q.waitForSelector(`.tarjeta[data-id="${viejo.id}"]`, { timeout: 8000 }).catch(() => {});
+      antiguo = await q.locator(`.tarjeta[data-id="${viejo.id}"]`).count() > 0;
+    }
+    comprobar(soloInicio.tarjetas > 0 && soloInicio.completo === 0 && soloInicio.previa >= 4 && antiguo,
+      `la portada se pinta solo con el índice de inicio (${soloInicio.tarjetas} tarjetas, la previa se transforma sin quitarla) y un mes antiguo aparece al pedir el completo`, 'U10');
+    await q.close();
+  }
   // U6: carga ligera: la portada no pinta cientos de tarjetas de golpe, el índice no pesa de más y al bajar se carga más
   const ligera = await p.evaluate(() => ({ elementos: document.querySelectorAll('*').length,
     semanas: document.querySelectorAll('[data-seccion="recientes"] .semana').length }));

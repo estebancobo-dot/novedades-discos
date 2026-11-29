@@ -10,7 +10,7 @@ from scraper.clasificar import Taxonomia
 from scraper.lectores import Item, ResultadoFuente
 from scraper.mapear import resolver
 from scraper.recoger import _fecha_mb, _fin_periodo, _huella, cargar_lectura, guardar_lectura
-from scraper.web import _portadas, nota_10, version_2x
+from scraper.web import _portadas, nota_10, srcset_portada
 
 
 # ------------------------------------------------------------------ notas y portadas
@@ -203,11 +203,14 @@ def test_pipeline_desde_una_fase(tmp_path, monkeypatch):
     assert pipeline.main(["--desde=no-existe"]) == 2
 
 
-def test_version_2x_coincide_con_la_web():
-    assert version_2x("https://coverartarchive.org/release-group/x/front-250").endswith("front-500")
-    assert version_2x("https://cdn-images.dzcdn.net/images/cover/a/250x250-000000-80-0-0.jpg").endswith("/500x500-000000-80-0-0.jpg")
-    assert version_2x("https://f4.bcbits.com/img/a123_2.jpg") == "https://f4.bcbits.com/img/a123_16.jpg"
-    assert version_2x("https://otra.web/x.jpg") is None and version_2x(None) is None
+def test_srcset_portada_coincide_con_la_web():
+    assert srcset_portada("https://coverartarchive.org/release-group/x/front-250") == \
+        "https://coverartarchive.org/release-group/x/front-250 250w, https://coverartarchive.org/release-group/x/front-500 500w"
+    dz = srcset_portada("https://cdn-images.dzcdn.net/images/cover/a/250x250-000000-80-0-0.jpg")
+    assert dz.endswith("/500x500-000000-80-0-0.jpg 500w") and "/350x350-000000-80-0-0.jpg 350w" in dz
+    assert srcset_portada("https://f4.bcbits.com/img/a123_2.jpg") == \
+        "https://f4.bcbits.com/img/a123_2.jpg 350w, https://f4.bcbits.com/img/a123_16.jpg 700w"
+    assert srcset_portada("https://otra.web/x.jpg") is None and srcset_portada(None) is None
 
 
 def test_lo_mejor_una_sola_resena_de_10_no_gana_a_cinco_buenas():
