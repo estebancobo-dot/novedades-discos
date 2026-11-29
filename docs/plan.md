@@ -25,22 +25,22 @@ Action lo marca en rojo y no publica en silencio.
 
 | ID | Capa | Qué se mide, solo | Referencia | Umbral | Estado |
 |---|---|---|---|---|---|
-| V1 | Descubrimiento | % de discos de nuestros géneros que tenemos; **lista de los que faltan y por qué** (descartado con motivo, o nunca visto → fuente que falta) | Novedades de Metacritic, AnyDecentMusic, Wikipedia del mes (columna de género) | ≥ 90 % | ❌ |
-| V2 | Duplicados | Discos con el mismo artista y título (o el mismo MusicBrainz) que siguen separados | Comparación interna | 0 | 🟡 se listan en el informe; sin umbral |
-| V3 | Descartes | Descartes por motivo y su cambio semanal; discos con ≥ 2 reseñas especializadas descartados como "otro género" | Semana anterior | sin saltos > 30 % | ❌ |
-| V4 | Clasificación | (a) acuerdo con el género de Wikipedia y de MusicBrainz/Discogs del disco; (b) acuerdo con la fuente especializada (hoy 94 %); (c) acierto sobre la muestra revisada, recalculado en cada ejecución | Wikipedia, fuentes, `revision_clasificacion.csv` | (b) ≥ 90 %, (c) ≥ 85 % | 🟡 solo (b) |
-| V5 | Reseñas | % de reseñas emparejadas con su disco; notas fuera de rango; reseñas por disco frente a AnyDecentMusic | AnyDecentMusic | ≥ 80 % de las de ADM | ❌ |
-| V6 | Datos por disco | Cobertura de portada, fecha, sello, idioma, enlaces | Semana anterior | portada ≥ 95 % (W4) | 🟡 se mide, sin umbral |
-| V7 | Web | Pruebas de contenido (portada en la primera pantalla, título y artista, nota visible) + **capturas de cada pantalla en cada publicación**, guardadas para comparar | Capturas de la semana anterior | todas las pruebas | 🟡 solo funciona/no funciona |
-| V8 | Resumen | Semáforo por capa en la Action y en el informe; aviso si algo cae | — | — | ❌ |
+| V1 | Descubrimiento | % de discos de nuestros géneros que tenemos; **lista de los que faltan y por qué** (descartado con motivo, o nunca visto → fuente que falta) | Novedades de Metacritic, AnyDecentMusic, Wikipedia del mes (columna de género) | ≥ 90 % | ✅ `referencias` frente a Metacritic cada semana: 6,7 % perdidos (máx. 10 %), lista con el motivo |
+| V2 | Duplicados | Discos con el mismo artista y título (o el mismo MusicBrainz) que siguen separados | Comparación interna | 0 | ✅ `duplicados` (0) |
+| V3 | Descartes | Descartes por motivo y su cambio semanal; discos con ≥ 2 reseñas especializadas descartados como "otro género" | Semana anterior | sin saltos > 30 % | 🟡 historial y saltos ✅; falta el aviso de "descartado con ≥ 2 reseñas" |
+| V4 | Clasificación | (a) acuerdo con el género de Wikipedia y de MusicBrainz/Discogs del disco; (b) acuerdo con la fuente especializada (hoy 94 %); (c) acierto sobre la muestra revisada, recalculado en cada ejecución | Wikipedia, fuentes, `revision_clasificacion.csv` | (b) ≥ 90 %, (c) ≥ 85 % | 🟡 (a) Wikipedia 98 % ✅ · (b) ✅ · (c) 79 % → regla de apoyo mínimo (41 de 45 en la simulación); se mide tras la recogida del 29-nov |
+| V5 | Reseñas | % de reseñas emparejadas con su disco; notas fuera de rango; reseñas por disco frente a AnyDecentMusic | AnyDecentMusic | ≥ 80 % de las de ADM | ✅ AnyDecentMusic integrada; 52 % de discos con reseña |
+| V6 | Datos por disco | Cobertura de portada, fecha, sello, idioma, enlaces | Semana anterior | portada ≥ 95 % (W4) | ✅ se mide con umbrales (portadas 80 % → W4) |
+| V7 | Web | Pruebas de contenido (portada en la primera pantalla, título y artista, nota visible) + **capturas de cada pantalla en cada publicación**, guardadas para comparar | Capturas de la semana anterior | todas las pruebas | ✅ pruebas de contenido por requisito + capturas en cada ejecución, en ES y EN |
+| V8 | Resumen | Semáforo por capa en la Action y en el informe; aviso si algo cae | — | — | ✅ fase `validar` y semáforo en la Action; puerta por fases (`--fase`) |
 
 ## Bloque W · Web (detalle en `docs/requisitos-web.md`)
 
 | ID | Qué | Requisitos | Estado |
 |---|---|---|---|
-| W1 | Portada y tarjeta (estilo New Music Tracker); identidad propia | A1–A11, B1–B5, I1–I4 | ❌ |
-| W1 | (añadido) Nombre propio "Cara A" / "Side A" y logo | L6 | ⏳ |
-| W2 | Página del disco (estilo Metacritic / AnyDecentMusic) **y web en español e inglés** | C1–C7, C13, C15–C19, J2, L1–L5 | ❌ |
+| W1 | Portada y tarjeta (estilo New Music Tracker); identidad propia | A1–A11, B1–B5, I1–I4 | ✅ publicada (#12); los 6 que faltaban (A3, A8, A10, B5, I2, I3) hechos en la rama: 20 de 20 |
+| W1 | (añadido) Nombre propio "Cara A" / "Side A" y logo | L6 | ✅ |
+| W2 | Página del disco (estilo Metacritic / AnyDecentMusic) **y web en español e inglés** | C1–C7, C13, C15–C19, J2, L1–L5 | 🟡 19 de 20: falta J2 (frase de cada reseña), llega con la recogida del 29-nov; luego se publica |
 | W3 | Rankings numerados, imprescindibles del mes, mejor de la semana | F1, F3, F7 | ❌ |
 | W4 | Portadas al 95 %; años por plantilla (cargar 2025 = cambiar un número) | J1, P1 | ❌ |
 | W5 | Artista, seguir, escuchados, favoritos | D1, D4, G2–G4 | ❌ |
@@ -100,7 +100,7 @@ A1 recoger ─► A2 etiquetas extra ─► A3 consolidar+clasificar ─► A4 m
 |---|---|---|---|---|---|---|
 | C1 | Petición para pasar los cambios a `main` | A6, B1 | petición en GitHub | Pruebas de GitHub en verde | yo | ✅ #1 fusionada |
 | C2 | Aprobar la petición y activar GitHub Pages | C1 | web pública | Settings → Pages → Source: GitHub Actions | 👤 | ✅ web en https://estebancobo-dot.github.io/novedades-discos/ |
-| C3 | Primera ejecución de la Action en `main` | C2 | web publicada + datos | Ejecución en verde; la web abre en el móvil; resumen sin fuentes nuevas con problemas | máquina (👤 la lanza o espera al sábado) | ⏳ lanzada el 28-nov |
+| C3 | Primera ejecución de la Action en `main` | C2 | web publicada + datos | Ejecución en verde; la web abre en el móvil; resumen sin fuentes nuevas con problemas | máquina (👤 la lanza o espera al sábado) | ✅ semanal en marcha |
 
 ### Lo que encontraron B1 y B2 (28-nov) y cómo se corrigió
 

@@ -17,20 +17,32 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | informe | 1 | 0 | 0 | 0 | 0 |
 | procesos | 11 | 1 | 1 | 0 | 2 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
-| reglas | 3 | 0 | 0 | 0 | 0 |
+| reglas | 3 | 0 | 1 | 0 | 0 |
 | validacion | 3 | 1 | 0 | 0 | 1 |
-| web | 47 | 0 | 1 | 0 | 36 |
+| web | 59 | 0 | 1 | 0 | 24 |
 
-**Total: 146 requisitos** · cumplen 86 · aviso 3 · no cumplen 11 · sin datos 0 · sin comprobación 46
+**Total: 147 requisitos** · cumplen 98 · aviso 3 · no cumplen 12 · sin datos 0 · sin comprobación 34
+
+## Cambios bruscos frente a la ejecución anterior
+
+- motivo «no es nuevo»: 80 → 173
+- motivo «reedición o formato especial»: 206 → 269
+- motivo «tipo excluido»: 42 → 68
 
 ## Comprobaciones que fallan o avisan
 
-- 🔴 **muestra_de_referencia**: 41 de 53 discos de referencia exactamente bien; mínimo 85.0 % — 77.4
+- 🔴 **titulos_de_noticia**: titulares de noticia publicados como discos — 16
+    - Ed Askew – Tough Guys” / “Boy with a Hat” Exhibition Announced
+    - Prinz Grizzley Premiere – A Rose On Garbage Hill (The Daughter)
+    - RÓIS signs to Domino – MO LÉAN to be given a global release
+    - Mine to Love – A Premiere from Ever More Nest
+    - A Monday Morning Brew Special (#174) – Celebrating “Down Home Music
+- 🔴 **muestra_de_referencia**: 42 de 53 discos de referencia exactamente bien; mínimo 85.0 % — 79.2
     - Onasander & RNGMNN – Illumination Phases: ha desaparecido de la web
     - Astral Spectre – Cosmic Mirage: sobra classic-rock
     - Kreator – Krushers of the World: sobra death-metal|hard-rock
     - The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore
-    - Ethan Setiawan & Fine Ground – Little Storms: ha desaparecido de la web
+    - The Green Apple Sea – Dark Kid: sobra punk
 - 🔴 **fuentes_estado**: 62 de 69 fuentes leídas bien — 89.9
     - Heavy Harmonies – New Additions: prohibida robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/n
     - Metal Planet Music: vacia 
@@ -50,9 +62,9 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 - 🔴 **cobertura_portadas**: mínimo 95 % — 80.3
 - 🔴 **reseñas_con_frase**: 209 de 2561 reseñas con frase — 8.2
 - 🔴 **canciones**: 0 de 3970 fichas con lista de canciones — 0.0
-- 🟡 **fuentes_por_familia**: fuentes especializadas por familia (mínimo 5; además cuentan las generales y los radares) — country 21, hardrock 17, rockmetal 4, blues 5, synthdark 4
+- 🟡 **fuentes_por_familia**: fuentes especializadas por familia (mínimo 5; además cuentan las generales y los radares) — country 21, hardrock 17, rockmetal 4, blues 5, punkgarage 1, synthdark 4
     - rockmetal: 4
-    - punkgarage: 0
+    - punkgarage: 1
     - indiepop: 0
     - synthdark: 4
     - cantautores: 0
@@ -67,8 +79,8 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 
 | Fase | Cumplen | Faltan |
 |---|---|---|
-| W1 | 14 de 20 | A3, A8, A10, B5, I2, I3 |
-| W2 | 13 de 20 | C1, C6, C7, C13, C17, C19, J2 |
+| W1 | 🟢 20 de 20 | — |
+| W2 | 19 de 20 | J2 |
 | W3 | 0 de 2 | F1, F3 |
 | W4 | 0 de 1 | J1 |
 | W5 | 0 de 5 | D1, D4, G2, G3, G4 |
@@ -83,6 +95,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R2 | Solo discos en inglés | reglas | 🟢 cumple |
 | R3 | "Mejor que el mercado" frente a AOTY (más discos, antes, subgénero correcto) y decirlo si  | descubrimiento | 🟢 cumple |
 | R4 | Descartar EP | reglas | 🟢 cumple |
+| R41 | Solo discos: nada de titulares de noticia (estrenos de canciones, fichajes, anuncios) | reglas | 🔴 no cumple |
 | R5 | Descartar reediciones / remasters | reglas | 🟢 cumple |
 | R6 | Todo 2026 (enero–diciembre) además de los 5 últimos meses | descubrimiento | 🟢 cumple |
 | R7 | "Lo mejor de cada año" | web | 🟢 cumple |
@@ -132,41 +145,41 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | M11 | New Music Tracker | estudio | 🟢 cumple |
 | A1 | Abrir en "Esta semana" (de viernes a jueves) con discos ya publicados | web | 🟢 cumple |
 | A2 | Secciones: Esta semana · Destacados (mejor nota / más reseñas) · Recientes · Próximos | web | 🟢 cumple |
-| A3 | Cada sección con "ver todo ›" | web | ⚫ sin comprobación automática |
+| A3 | Cada sección con "ver todo ›" | web | 🟢 cumple |
 | A4 | Próximos lanzamientos aparte, en lista compacta por fecha (sin cuadros grandes) | web | 🟢 cumple |
 | A5 | Sin cuadros de colores con el nombre: si no hay portada, un marcador neutro discreto | web | 🟢 cumple |
 | A6 | Cabecera limpia: nombre, buscar, menú; la fila de meses dentro de Filtros | web | 🟢 cumple |
 | A7 | "Semana del 27 de noviembre · 137 discos" visible | web | 🟢 cumple |
-| A8 | Identidad propia: nombre, logo y estilo que no recuerden a la web de conciertos | web | ⚫ sin comprobación automática |
+| A8 | Identidad propia: nombre, logo y estilo que no recuerden a la web de conciertos | web | 🟢 cumple |
 | A9 | "Mejores notas recientes": lista corta con nota, artista y medio | web | 🟢 cumple |
-| A10 | "Discos a seguir": portada + una frase de una reseña con su nota y medio | web | ⚫ sin comprobación automática |
+| A10 | "Discos a seguir": portada + una frase de una reseña con su nota y medio | web | 🟢 cumple |
 | A11 | Sin publicidad ni rastreo | web | 🟢 cumple |
 | B1 | Portada real, cuadrada, protagonista | web | 🟢 cumple |
 | B2 | Título del disco (letra con remate) y artista debajo, sin repetir el nombre | web | 🟢 cumple |
 | B3 | Fecha · estilo en una línea | web | 🟢 cumple |
 | B4 | Nota visible tipo Metacritic: cuadro de color (verde ≥ 8, amarillo 6–7,9, rojo < 6) + nº d | web | 🟢 cumple |
-| B5 | Indicador de interés (nº de reseñas/fuentes) en puntos, como la popularidad de NMT | web | ⚫ sin comprobación automática |
+| B5 | Indicador de interés (nº de reseñas/fuentes) en puntos, como la popularidad de NMT | web | 🟢 cumple |
 | B6 | Marca de tipo cuando no es estudio (Directo, Recopilatorio) | web | ⚫ sin comprobación automática |
 | B7 | Guardar con un toque | web | 🟢 cumple |
-| C1 | Página propia que se puede compartir (hoy es una ventana con #id) | web | ⚫ sin comprobación automática |
+| C1 | Página propia que se puede compartir (hoy es una ventana con #id) | web | 🟢 cumple |
 | C2 | Migas: Artista / Disco | web | 🟢 cumple |
 | C3 | Cabecera: portada + título grande + "de Artista" enlazado + tipo · fecha · sello | web | 🟢 cumple |
 | C4 | Nota media grande + "según N reseñas" | web | 🟢 cumple |
 | C5 | "Qué dice la crítica": medio, nota, fecha, primera frase, "leer reseña" | web | 🟢 cumple |
-| C6 | Acciones: Escuchar luego · Escuchado · Favorito | web | ⚫ sin comprobación automática |
-| C7 | Géneros y estilos como etiquetas que filtran | web | ⚫ sin comprobación automática |
+| C6 | Acciones: Escuchar luego · Escuchado · Favorito | web | 🟢 cumple |
+| C7 | Géneros y estilos como etiquetas que filtran | web | 🟢 cumple |
 | C8 | Escuchar en Qobuz, TIDAL, Apple Music, Spotify, Deezer, Bandcamp, YouTube | web | 🟢 cumple |
 | C9 | Comprar en Bandcamp / Qobuz | web | ⚫ sin comprobación automática |
 | C10 | Lista de canciones con duración | web | ⚫ sin comprobación automática |
 | C11 | "Más de este artista" con portadas | web | ⚫ sin comprobación automática |
 | C12 | Parecidos | web | 🟢 cumple |
-| C13 | En qué listas de fin de año aparece | web | ⚫ sin comprobación automática |
+| C13 | En qué listas de fin de año aparece | web | 🟢 cumple |
 | C14 | Dónde lo vimos (fuentes) y enlace a MusicBrainz | web | 🟢 cumple |
 | C15 | Nota con palabra: "Muy favorable / Favorable / Dividida / Desfavorable" + "según N reseñas | web | 🟢 cumple |
 | C16 | Barra de reseñas positivas / mixtas / negativas con su número | web | 🟢 cumple |
-| C17 | Filtrar las reseñas: todas, positivas, mixtas, negativas | web | ⚫ sin comprobación automática |
+| C17 | Filtrar las reseñas: todas, positivas, mixtas, negativas | web | 🟢 cumple |
 | C18 | Cada reseña como tarjeta: fecha, nota en cuadro de color, medio, frase, "reseña completa ↗ | web | 🟢 cumple |
-| C19 | Resumen del disco en 1–2 frases | web | ⚫ sin comprobación automática |
+| C19 | Resumen del disco en 1–2 frases | web | 🟢 cumple |
 | C20 | Estados de ánimo y temas | web | ⚫ sin comprobación automática |
 | D1 | Página del artista con sus discos | web | ⚫ sin comprobación automática |
 | D2 | Origen ("de Nashville, EE. UU.") | web | ⚫ sin comprobación automática |
@@ -196,8 +209,8 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | G4 | Seguir artistas | web | ⚫ sin comprobación automática |
 | G5 | RSS y calendario | web | 🟢 cumple |
 | I1 | Títulos con letra con remate; datos con letra sin remate | web | 🟢 cumple |
-| I2 | Paleta sobria con un color de acento | web | ⚫ sin comprobación automática |
-| I3 | Jerarquía y espacios: una cosa importante por bloque | web | ⚫ sin comprobación automática |
+| I2 | Paleta sobria con un color de acento | web | 🟢 cumple |
+| I3 | Jerarquía y espacios: una cosa importante por bloque | web | 🟢 cumple |
 | I4 | Iconos propios, sin emojis | web | 🟢 cumple |
 | I5 | Escritorio: rejilla de 4–6 columnas; página del disco en dos columnas | web | ⚫ sin comprobación automática |
 | I6 | Modo oscuro | web | ⚫ sin comprobación automática |

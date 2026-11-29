@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-29T06:47:52+00:00",
+ "fecha": "2026-11-29T08:53:39+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -38,7 +38,8 @@
    "ok": 1
   },
   "reglas": {
-   "ok": 3
+   "ok": 3,
+   "fallo": 1
   },
   "validacion": {
    "aviso": 1,
@@ -46,8 +47,8 @@
    "sin_comprobar": 1
   },
   "web": {
-   "ok": 47,
-   "sin_comprobar": 36,
+   "ok": 59,
+   "sin_comprobar": 24,
    "fallo": 1
   }
  },
@@ -82,6 +83,14 @@
    "texto": "Descartar EP",
    "comprobaciones": [
     "sin_ep"
+   ]
+  },
+  "R41": {
+   "estado": "fallo",
+   "capa": "reglas",
+   "texto": "Solo discos: nada de titulares de noticia (estrenos de canciones, fichajes, anuncios)",
+   "comprobaciones": [
+    "titulos_de_noticia"
    ]
   },
   "R5": {
@@ -471,7 +480,7 @@
    ]
   },
   "A3": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Cada sección con \"ver todo ›\"",
    "comprobaciones": [
@@ -511,7 +520,7 @@
    ]
   },
   "A8": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Identidad propia: nombre, logo y estilo que no recuerden a la web de conciertos",
    "comprobaciones": [
@@ -527,7 +536,7 @@
    ]
   },
   "A10": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "\"Discos a seguir\": portada + una frase de una reseña con su nota y medio",
    "comprobaciones": [
@@ -575,7 +584,7 @@
    ]
   },
   "B5": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Indicador de interés (nº de reseñas/fuentes) en puntos, como la popularidad de NMT",
    "comprobaciones": [
@@ -599,10 +608,11 @@
    ]
   },
   "C1": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Página propia que se puede compartir (hoy es una ventana con #id)",
    "comprobaciones": [
+    "paginas_de_disco",
     "web:C1"
    ]
   },
@@ -639,7 +649,7 @@
    ]
   },
   "C6": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Acciones: Escuchar luego · Escuchado · Favorito",
    "comprobaciones": [
@@ -647,7 +657,7 @@
    ]
   },
   "C7": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Géneros y estilos como etiquetas que filtran",
    "comprobaciones": [
@@ -695,7 +705,7 @@
    ]
   },
   "C13": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "En qué listas de fin de año aparece",
    "comprobaciones": [
@@ -727,7 +737,7 @@
    ]
   },
   "C17": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Filtrar las reseñas: todas, positivas, mixtas, negativas",
    "comprobaciones": [
@@ -743,10 +753,11 @@
    ]
   },
   "C19": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Resumen del disco en 1–2 frases",
    "comprobaciones": [
+    "resumen_corto",
     "web:C19"
    ]
   },
@@ -983,7 +994,7 @@
    ]
   },
   "I2": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Paleta sobria con un color de acento",
    "comprobaciones": [
@@ -991,7 +1002,7 @@
    ]
   },
   "I3": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Jerarquía y espacios: una cosa importante por bloque",
    "comprobaciones": [
@@ -1242,6 +1253,23 @@
    "detalle": "EP, sencillos o ≤ 6 pistas entre los discos",
    "ejemplos": []
   },
+  "titulos_de_noticia": {
+   "estado": "fallo",
+   "valor": 16,
+   "detalle": "titulares de noticia publicados como discos",
+   "ejemplos": [
+    "Ed Askew – Tough Guys” / “Boy with a Hat” Exhibition Announced",
+    "Prinz Grizzley Premiere – A Rose On Garbage Hill (The Daughter)",
+    "RÓIS signs to Domino – MO LÉAN to be given a global release",
+    "Mine to Love – A Premiere from Ever More Nest",
+    "A Monday Morning Brew Special (#174) – Celebrating “Down Home Music",
+    "Sweet Song – a Premiere from Leah Tash",
+    "Don’t Fence Me In – a Premiere from Sanford",
+    "Afton Wolfe & the Snake Hunters Video Premiere – Cyclone",
+    "Darlin’ Brando Song Premiere – How It Is",
+    "Prodigal Father – a Premiere from Kevin Gordon"
+   ]
+  },
   "sin_reediciones": {
    "estado": "ok",
    "valor": 0,
@@ -1312,19 +1340,19 @@
   },
   "muestra_de_referencia": {
    "estado": "fallo",
-   "valor": 77.4,
-   "detalle": "41 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
+   "valor": 79.2,
+   "detalle": "42 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: ha desaparecido de la web",
     "Astral Spectre – Cosmic Mirage: sobra classic-rock",
     "Kreator – Krushers of the World: sobra death-metal|hard-rock",
     "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
-    "Ethan Setiawan & Fine Ground – Little Storms: ha desaparecido de la web",
     "The Green Apple Sea – Dark Kid: sobra punk",
     "Art d’Ecco – Scheele's Green: le falta glam",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
-    "Kahil El’Zabar – Sketches For Trane: debía quedar fuera"
+    "Kahil El’Zabar – Sketches For Trane: debía quedar fuera",
+    "Vreid – The Skies Turn Black: sobra death-metal"
    ]
   },
   "acuerdo_wikipedia": {
@@ -1358,12 +1386,13 @@
     "hardrock": 17,
     "rockmetal": 4,
     "blues": 5,
+    "punkgarage": 1,
     "synthdark": 4
    },
    "detalle": "fuentes especializadas por familia (mínimo 5; además cuentan las generales y los radares)",
    "ejemplos": [
     "rockmetal: 4",
-    "punkgarage: 0",
+    "punkgarage: 1",
     "indiepop: 0",
     "synthdark: 4",
     "cantautores: 0"
@@ -1396,7 +1425,7 @@
   },
   "configuracion_valida": {
    "estado": "ok",
-   "valor": 74,
+   "valor": 75,
    "detalle": "fuentes configuradas",
    "ejemplos": []
   },
@@ -1579,7 +1608,7 @@
   },
   "pruebas_existentes": {
    "estado": "ok",
-   "valor": 114,
+   "valor": 122,
    "detalle": "pruebas unitarias y de extremo a extremo",
    "ejemplos": []
   },
@@ -1597,14 +1626,26 @@
   },
   "estudio_repetible": {
    "estado": "ok",
-   "valor": 0,
+   "valor": 1,
    "detalle": "días desde el último estudio (máximo 120)",
    "ejemplos": []
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 115,
+   "valor": 131,
    "detalle": "textos en es, en completos y con los mismos huecos",
+   "ejemplos": []
+  },
+  "paginas_de_disco": {
+   "estado": "ok",
+   "valor": 3970,
+   "detalle": "páginas de disco de 3970 (faltan 0, sin vista previa 0, sobran 0)",
+   "ejemplos": []
+  },
+  "resumen_corto": {
+   "estado": "ok",
+   "valor": 12.1,
+   "detalle": "% de fichas con resumen (482 de 3970); todas con 1–2 frases",
    "ejemplos": []
   },
   "nombres_de_medios": {
@@ -1621,7 +1662,7 @@
   },
   "validacion_automatica": {
    "estado": "ok",
-   "valor": 48,
+   "valor": 51,
    "detalle": "comprobaciones automáticas en scraper/validar.py",
    "ejemplos": []
   },
@@ -1646,27 +1687,14 @@
  "fases": {
   "W1": {
    "total": 20,
-   "ok": 14,
-   "faltan": [
-    "A3",
-    "A8",
-    "A10",
-    "B5",
-    "I2",
-    "I3"
-   ],
-   "lista": false
+   "ok": 20,
+   "faltan": [],
+   "lista": true
   },
   "W2": {
    "total": 20,
-   "ok": 13,
+   "ok": 19,
    "faltan": [
-    "C1",
-    "C6",
-    "C7",
-    "C13",
-    "C17",
-    "C19",
     "J2"
    ],
    "lista": false
@@ -1727,10 +1755,14 @@
   }
  },
  "totales": {
-  "ok": 86,
-  "fallo": 11,
+  "ok": 98,
+  "fallo": 12,
   "aviso": 3,
-  "sin_comprobar": 46
+  "sin_comprobar": 34
  },
- "avisos_historial": []
+ "avisos_historial": [
+  "motivo «no es nuevo»: 80 → 173",
+  "motivo «reedición o formato especial»: 206 → 269",
+  "motivo «tipo excluido»: 42 → 68"
+ ]
 }
