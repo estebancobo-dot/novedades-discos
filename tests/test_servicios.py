@@ -229,3 +229,29 @@ def test_canciones_de_deezer_en_orden(tmp_path):
     ex = Extras(Nav(), {}, str(tmp_path / "c.json"))
     assert ex.canciones_deezer(42) == [{"t": "Uno", "s": 185}, {"t": "Dos", "s": 200}, {"t": "Tres", "s": 90}]
     assert ex.canciones_deezer(None) == []
+
+
+def test_deezer_no_encontrado_caduca_y_prueba_busqueda_libre(tmp_path):
+    import datetime as dt
+    import json
+    from scraper.enriquecer import Extras
+    pedidas = []
+
+    class Resp:
+        def __init__(self, datos): self.estado, self.texto = 200, json.dumps({"data": datos})
+
+    class Nav:
+        def get(self, url, acepta=None):
+            pedidas.append(url)
+            if "artist%3A" in url:            # la exacta no encuentra nada
+                return Resp([])
+            return Resp([{"id": 7, "title": "Sepia", "artist": {"name": "Peter Gallway"}, "record_type": "album",
+                          "cover_medium": "https://x/c.jpg", "nb_tracks": 10}])
+
+    ex = Extras(Nav(), {"deezer": {"reintentar_dias": 7}}, str(tmp_path / "c.json"))
+    k = "dz:peter gallway|sepia"
+    ex.cache[k] = {"_no": (dt.date.today() - dt.timedelta(days=3)).isoformat()}
+    assert ex.deezer("Peter Gallway", "Sepia") == {} and not pedidas          # reciente: no se pregunta
+    ex.cache[k] = {}                                                          # antiguo (sin fecha): se vuelve a preguntar
+    r = ex.deezer("Peter Gallway", "Sepia")
+    assert r["id"] == 7 and len(pedidas) == 2                                # exacta y luego libre

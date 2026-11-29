@@ -15,6 +15,8 @@ fases:
   W5: [D1, D4, G2, G3, G4]
   W6: [C10, C11, E1, E9, J3]
   W7: [D2, D3, E4, C9, C20, F6, F8, J4, J5, J6]
+  # usabilidad y velocidad (revisión del 29-nov) y requisitos que no tenían fase
+  W8: [U1, U2, U3, U4, U5, U6, U7, U8, U9, U10, R39, B6, E5, E10, I5, I6]
 requisitos:
 - id: R1
   texto: Web de novedades de country/americana/folk y hard rock/AOR
@@ -705,13 +707,13 @@ requisitos:
   origen: docs/requisitos-web.md
   capa: web
   comprobaciones:
-  - web:G2
+  - web:C6
 - id: G3
   texto: Favoritos
   origen: docs/requisitos-web.md
   capa: web
   comprobaciones:
-  - web:G3
+  - web:C6
 - id: G4
   texto: Seguir artistas
   origen: docs/requisitos-web.md
@@ -908,3 +910,63 @@ requisitos:
   capa: web
   comprobaciones:
   - web:L6
+- id: U1
+  texto: 'El botón «atrás» del móvil cierra la ficha (no sale de la web)'
+  origen: docs/requisitos-web.md
+  capa: web
+  comprobaciones:
+  - web:U1
+- id: U2
+  texto: 'Filtros activos a la vista, como etiquetas con × encima de los resultados'
+  origen: docs/requisitos-web.md
+  capa: web
+  comprobaciones:
+  - web:U2
+- id: U3
+  texto: 'Filtro de nota mínima y «solo con reseñas»'
+  origen: docs/requisitos-web.md
+  capa: web
+  comprobaciones:
+  - web:U3
+- id: U4
+  texto: 'Buscador de subgéneros dentro del panel de filtros'
+  origen: docs/requisitos-web.md
+  capa: web
+  comprobaciones:
+  - web:U4
+- id: U5
+  texto: 'Reseñas largas plegadas: las 6 primeras y «ver todas»'
+  origen: docs/requisitos-web.md
+  capa: web
+  comprobaciones:
+  - web:U5
+- id: U6
+  texto: 'Carga ligera: índice de datos por partes y la portada sin pintar cientos de tarjetas de golpe'
+  origen: docs/requisitos-web.md
+  capa: web
+  comprobaciones:
+  - web:U6
+- id: U7
+  texto: 'El reproductor de Deezer se carga solo al pulsar «Escuchar»'
+  origen: docs/requisitos-web.md
+  capa: web
+  comprobaciones:
+  - web:U7
+- id: U8
+  texto: 'Pasar al disco anterior o siguiente desde la ficha'
+  origen: docs/requisitos-web.md
+  capa: web
+  comprobaciones:
+  - web:U8
+- id: U9
+  texto: 'Buscador con sugerencias de artistas y discos'
+  origen: docs/requisitos-web.md
+  capa: web
+  comprobaciones:
+  - web:U9
+- id: U10
+  texto: 'Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente'
+  origen: docs/requisitos-web.md
+  capa: web
+  comprobaciones:
+  - web:U10

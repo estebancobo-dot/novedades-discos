@@ -394,8 +394,10 @@ def anios_por_plantilla(c):
     conocidas = sorted({f"{f['id']}: {f['anio_escrito']}" for f, u in con_anio if f.get("anio_escrito")})
     if malas:
         return R("fallo", len(malas), "direcciones con el año escrito a mano", malas)
-    return R("aviso" if conocidas else "ok", len(conocidas),
-             "fuentes por año con plantilla; excepciones con motivo (se añade su dirección cada año)", conocidas)
+    # P1 pide "solo configuración": las excepciones se resuelven añadiendo su dirección en data/fuentes.yaml
+    return R("ok", len(conocidas),
+             "fuentes por año con plantilla; excepciones con motivo (para otro año se añade su dirección en data/fuentes.yaml)",
+             conocidas)
 
 
 # ---------------------------------------------------------------- datos por disco

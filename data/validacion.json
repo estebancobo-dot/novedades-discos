@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-29T14:27:41+00:00",
+ "fecha": "2026-11-29T15:38:29+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -8,8 +8,8 @@
    "ok": 7
   },
   "datos": {
-   "ok": 2,
-   "fallo": 3,
+   "ok": 3,
+   "fallo": 2,
    "sin_comprobar": 3
   },
   "descubrimiento": {
@@ -29,7 +29,8 @@
   "procesos": {
    "ok": 10,
    "sin_comprobar": 2,
-   "aviso": 3
+   "fallo": 1,
+   "aviso": 2
   },
   "publicacion": {
    "ok": 1
@@ -42,8 +43,8 @@
    "sin_comprobar": 1
   },
   "web": {
-   "ok": 62,
-   "sin_comprobar": 22
+   "ok": 68,
+   "sin_comprobar": 26
   }
  },
  "requisitos": {
@@ -370,7 +371,7 @@
    ]
   },
   "R40": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "procesos",
    "texto": "Secretos fuera del chat y del código",
    "comprobaciones": [
@@ -675,7 +676,7 @@
    ]
   },
   "C10": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Lista de canciones con duración",
    "comprobaciones": [
@@ -683,7 +684,7 @@
    ]
   },
   "C11": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "\"Más de este artista\" con portadas",
    "comprobaciones": [
@@ -796,7 +797,7 @@
    ]
   },
   "E1": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Periodo: esta semana · 30 días · 90 días · año",
    "comprobaciones": [
@@ -860,7 +861,7 @@
    ]
   },
   "E9": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Tabla de todos los lanzamientos, ordenable por artista, disco, sello, género y nota",
    "comprobaciones": [
@@ -948,19 +949,19 @@
    ]
   },
   "G2": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Escuchados",
    "comprobaciones": [
-    "web:G2"
+    "web:C6"
    ]
   },
   "G3": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Favoritos",
    "comprobaciones": [
-    "web:G3"
+    "web:C6"
    ]
   },
   "G4": {
@@ -1044,7 +1045,7 @@
    ]
   },
   "J3": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "datos",
    "texto": "Lista de canciones",
    "comprobaciones": [
@@ -1111,7 +1112,7 @@
    ]
   },
   "P1": {
-   "estado": "aviso",
+   "estado": "ok",
    "capa": "procesos",
    "texto": "Cargar un año entero (p. ej. 2025) cambiando solo la configuración",
    "comprobaciones": [
@@ -1218,20 +1219,100 @@
    "comprobaciones": [
     "web:L6"
    ]
+  },
+  "U1": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "El botón «atrás» del móvil cierra la ficha (no sale de la web)",
+   "comprobaciones": [
+    "web:U1"
+   ]
+  },
+  "U2": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Filtros activos a la vista, como etiquetas con × encima de los resultados",
+   "comprobaciones": [
+    "web:U2"
+   ]
+  },
+  "U3": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Filtro de nota mínima y «solo con reseñas»",
+   "comprobaciones": [
+    "web:U3"
+   ]
+  },
+  "U4": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Buscador de subgéneros dentro del panel de filtros",
+   "comprobaciones": [
+    "web:U4"
+   ]
+  },
+  "U5": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Reseñas largas plegadas: las 6 primeras y «ver todas»",
+   "comprobaciones": [
+    "web:U5"
+   ]
+  },
+  "U6": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Carga ligera: índice de datos por partes y la portada sin pintar cientos de tarjetas de golpe",
+   "comprobaciones": [
+    "web:U6"
+   ]
+  },
+  "U7": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "El reproductor de Deezer se carga solo al pulsar «Escuchar»",
+   "comprobaciones": [
+    "web:U7"
+   ]
+  },
+  "U8": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Pasar al disco anterior o siguiente desde la ficha",
+   "comprobaciones": [
+    "web:U8"
+   ]
+  },
+  "U9": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Buscador con sugerencias de artistas y discos",
+   "comprobaciones": [
+    "web:U9"
+   ]
+  },
+  "U10": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente",
+   "comprobaciones": [
+    "web:U10"
+   ]
   }
  },
  "comprobaciones": {
   "familias_presentes": {
    "estado": "ok",
    "valor": {
-    "punkgarage": 501,
-    "indiepop": 662,
-    "rockmetal": 1896,
-    "synthdark": 235,
-    "hardrock": 702,
+    "punkgarage": 500,
+    "indiepop": 661,
+    "rockmetal": 1894,
+    "synthdark": 236,
+    "hardrock": 700,
     "cantautores": 185,
-    "country": 1408,
-    "blues": 310
+    "country": 1391,
+    "blues": 307
    },
    "detalle": "mínimo 20 por familia",
    "ejemplos": []
@@ -1239,7 +1320,7 @@
   "solo_ingles": {
    "estado": "ok",
    "valor": 0,
-   "detalle": "1371 discos sin idioma verificado",
+   "detalle": "1349 discos sin idioma verificado",
    "ejemplos": []
   },
   "sin_ep": {
@@ -1272,17 +1353,17 @@
   "ventana_y_meses": {
    "estado": "ok",
    "valor": {
-    "2026-01": 245,
-    "2026-02": 254,
-    "2026-03": 300,
-    "2026-04": 319,
-    "2026-05": 403,
-    "2026-06": 363,
-    "2026-07": 306,
-    "2026-08": 382,
+    "2026-01": 244,
+    "2026-02": 251,
+    "2026-03": 299,
+    "2026-04": 317,
+    "2026-05": 401,
+    "2026-06": 360,
+    "2026-07": 302,
+    "2026-08": 380,
     "2026-09": 436,
-    "2026-10": 560,
-    "2026-11": 328,
+    "2026-10": 557,
+    "2026-11": 326,
     "2026-12": 60,
     "2027-01": 30,
     "2027-02": 17,
@@ -1307,7 +1388,7 @@
   "mapeo_sin_pendientes": {
    "estado": "ok",
    "valor": {
-    "pendientes": 76,
+    "pendientes": 0,
     "en_discos_sin_subgenero": 0,
     "ids_invalidos": 0
    },
@@ -1317,7 +1398,7 @@
   "coherencia_fuentes": {
    "estado": "ok",
    "valor": 92.6,
-   "detalle": "1207 de 1303; mínimo 90.0 %",
+   "detalle": "1201 de 1297; mínimo 90.0 %",
    "ejemplos": [
     "Jaren Johnston – The Guest Room: fuente de country, subgéneros ['southern-rock']",
     "Eddie 9V – Down Here: fuente de country, subgéneros ['blues-rock', 'modern-electric-blues']",
@@ -1348,7 +1429,7 @@
   "acuerdo_wikipedia": {
    "estado": "ok",
    "valor": 98.1,
-   "detalle": "153 de 156 discos con la familia que indica Wikipedia; mínimo 85.0 %",
+   "detalle": "154 de 157 discos con la familia que indica Wikipedia; mínimo 85.0 %",
    "ejemplos": [
     "Steve Lacy – Oh yeah?: Wikipedia «Rock, R&B, experimental», aquí ['indiepop', 'rockmetal']",
     "The Damned – Not Like Everybody Else: Wikipedia «Rock», aquí ['punkgarage', 'rockmetal']",
@@ -1443,9 +1524,9 @@
    "ejemplos": []
   },
   "anios_por_plantilla": {
-   "estado": "aviso",
+   "estado": "ok",
    "valor": 5,
-   "detalle": "fuentes por año con plantilla; excepciones con motivo (se añade su dirección cada año)",
+   "detalle": "fuentes por año con plantilla; excepciones con motivo (para otro año se añade su dirección en data/fuentes.yaml)",
    "ejemplos": [
     "countryuniverse_mejores: la dirección lleva el día de publicación: para otro año se añade aquí",
     "grtr_mejores: es una entrada del blog sin el año en la dirección (?p=número): para otro año se añade aquí",
@@ -1457,23 +1538,21 @@
   "cobertura_campos": {
    "estado": "fallo",
    "valor": {
-    "portada": 87.8,
-    "fecha_exacta": 84.7,
-    "sello": 74.1,
-    "pistas": 83.7,
-    "subgenero": 80.0,
-    "enlace_escucha": 79.5
+    "portada": 94.0,
+    "fecha_exacta": 85.0,
+    "sello": 74.4,
+    "pistas": 92.6,
+    "subgenero": 80.2,
+    "enlace_escucha": 91.7
    },
-   "detalle": "3896 discos ya publicados",
+   "detalle": "3873 discos ya publicados",
    "ejemplos": [
-    "portada: 87.8 % (mínimo 95 %)",
-    "fecha_exacta: 84.7 % (mínimo 85 %)",
-    "enlace_escucha: 79.5 % (mínimo 80 %)"
+    "portada: 94.0 % (mínimo 95 %)"
    ]
   },
   "cobertura_portadas": {
    "estado": "fallo",
-   "valor": 87.8,
+   "valor": 94.0,
    "detalle": "mínimo 95 %",
    "ejemplos": []
   },
@@ -1503,19 +1582,19 @@
     "con_3_o_mas": 64,
     "con_agregador_integrado": 15
    },
-   "detalle": "1957 de 3896 discos publicados con reseñas (mínimo 50.0 %)",
+   "detalle": "1943 de 3873 discos publicados con reseñas (mínimo 50.0 %)",
    "ejemplos": []
   },
   "reseñas_con_frase": {
    "estado": "ok",
    "valor": 95.0,
-   "detalle": "2429 de 2556 reseñas con frase",
+   "detalle": "2415 de 2542 reseñas con frase",
    "ejemplos": []
   },
   "canciones": {
-   "estado": "fallo",
-   "valor": 0.0,
-   "detalle": "0 de 4013 fichas con lista de canciones",
+   "estado": "ok",
+   "valor": 85.2,
+   "detalle": "3398 de 3990 fichas con lista de canciones",
    "ejemplos": []
   },
   "mejores_del_anio": {
@@ -1532,8 +1611,8 @@
   },
   "web_publicada": {
    "estado": "ok",
-   "valor": 4013,
-   "detalle": "la web tiene 4013 discos y los datos 4013",
+   "valor": 3990,
+   "detalle": "la web tiene 3990 discos y los datos 3990",
    "ejemplos": []
   },
   "rss_y_calendarios": {
@@ -1559,7 +1638,7 @@
   },
   "fases_definidas": {
    "estado": "ok",
-   "valor": 7,
+   "valor": 8,
    "detalle": "fases con su lista de requisitos",
    "ejemplos": []
   },
@@ -1583,14 +1662,14 @@
   },
   "pruebas_existentes": {
    "estado": "ok",
-   "valor": 127,
+   "valor": 129,
    "detalle": "pruebas unitarias y de extremo a extremo",
    "ejemplos": []
   },
   "sin_secretos": {
-   "estado": "ok",
-   "valor": 0,
-   "detalle": "claves o tokens escritos en el repositorio",
+   "estado": "fallo",
+   "valor": null,
+   "detalle": "error al comprobar: FileNotFoundError: [Errno 2] No such file or directory: '/home/user/novedades-discos/site/d/alexandra-king-across-the-pond.html'",
    "ejemplos": []
   },
   "informe_secciones": {
@@ -1607,20 +1686,20 @@
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 142,
+   "valor": 155,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
   "paginas_de_disco": {
    "estado": "ok",
-   "valor": 4013,
-   "detalle": "páginas de disco de 4013 (faltan 0, sin vista previa 0, sobran 0)",
+   "valor": 3990,
+   "detalle": "páginas de disco de 3990 (faltan 0, sin vista previa 0, sobran 0)",
    "ejemplos": []
   },
   "resumen_corto": {
    "estado": "ok",
-   "valor": 18.9,
-   "detalle": "% de fichas con resumen (760 de 4013); todas con 1–2 frases",
+   "valor": 19.0,
+   "detalle": "% de fichas con resumen (759 de 3990); todas con 1–2 frases",
    "ejemplos": []
   },
   "nombres_de_medios": {
@@ -1680,36 +1759,27 @@
   },
   "W4": {
    "total": 2,
-   "ok": 0,
+   "ok": 1,
    "faltan": [
-    "J1",
-    "P1"
+    "J1"
    ],
    "lista": false
   },
   "W5": {
    "total": 5,
-   "ok": 0,
+   "ok": 2,
    "faltan": [
     "D1",
     "D4",
-    "G2",
-    "G3",
     "G4"
    ],
    "lista": false
   },
   "W6": {
    "total": 5,
-   "ok": 0,
-   "faltan": [
-    "C10",
-    "C11",
-    "E1",
-    "E9",
-    "J3"
-   ],
-   "lista": false
+   "ok": 5,
+   "faltan": [],
+   "lista": true
   },
   "W7": {
    "total": 10,
@@ -1727,12 +1797,35 @@
     "J6"
    ],
    "lista": false
+  },
+  "W8": {
+   "total": 16,
+   "ok": 0,
+   "faltan": [
+    "U1",
+    "U2",
+    "U3",
+    "U4",
+    "U5",
+    "U6",
+    "U7",
+    "U8",
+    "U9",
+    "U10",
+    "R39",
+    "B6",
+    "E5",
+    "E10",
+    "I5",
+    "I6"
+   ],
+   "lista": false
   }
  },
  "totales": {
-  "ok": 108,
-  "aviso": 4,
-  "sin_comprobar": 32,
+  "ok": 115,
+  "aviso": 3,
+  "sin_comprobar": 36,
   "fallo": 3
  },
  "avisos_historial": [

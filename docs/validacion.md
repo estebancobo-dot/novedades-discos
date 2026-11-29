@@ -10,18 +10,18 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 |---|---:|---:|---:|---:|---:|
 | alcance | 1 | 0 | 0 | 0 | 0 |
 | clasificacion | 7 | 0 | 0 | 0 | 0 |
-| datos | 2 | 0 | 3 | 0 | 3 |
+| datos | 3 | 0 | 2 | 0 | 3 |
 | descubrimiento | 2 | 0 | 0 | 0 | 0 |
 | estudio | 2 | 0 | 0 | 0 | 0 |
 | fuentes | 12 | 1 | 0 | 0 | 4 |
 | informe | 1 | 0 | 0 | 0 | 0 |
-| procesos | 10 | 3 | 0 | 0 | 2 |
+| procesos | 10 | 2 | 1 | 0 | 2 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 4 | 0 | 0 | 0 | 1 |
-| web | 62 | 0 | 0 | 0 | 22 |
+| web | 68 | 0 | 0 | 0 | 26 |
 
-**Total: 147 requisitos** · cumplen 108 · aviso 4 · no cumplen 3 · sin datos 0 · sin comprobación 32
+**Total: 157 requisitos** · cumplen 115 · aviso 3 · no cumplen 3 · sin datos 0 · sin comprobación 36
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -45,12 +45,10 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Comprobaciones que fallan o avisan
 
-- 🔴 **cobertura_campos**: 3896 discos ya publicados — portada 87.8, fecha_exacta 84.7, sello 74.1, pistas 83.7, subgenero 80.0, enlace_escucha 79.5
-    - portada: 87.8 % (mínimo 95 %)
-    - fecha_exacta: 84.7 % (mínimo 85 %)
-    - enlace_escucha: 79.5 % (mínimo 80 %)
-- 🔴 **cobertura_portadas**: mínimo 95 % — 87.8
-- 🔴 **canciones**: 0 de 4013 fichas con lista de canciones — 0.0
+- 🔴 **cobertura_campos**: 3873 discos ya publicados — portada 94.0, fecha_exacta 85.0, sello 74.4, pistas 92.6, subgenero 80.2, enlace_escucha 91.7
+    - portada: 94.0 % (mínimo 95 %)
+- 🔴 **cobertura_portadas**: mínimo 95 % — 94.0
+- 🔴 **sin_secretos**: error al comprobar: FileNotFoundError: [Errno 2] No such file or directory: '/home/user/novedades-discos/site/d/alexandra-king-across-the-pond.html' — None
 - 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas (revisar la regla) — 2
     - Laurelyn Dossett – How Many Moons?: EP según MusicBrainz
     - The Darkness – Crock of Hits: clasificación: fuente mixta y ningún subgénero de la taxonom
@@ -60,12 +58,6 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
     - indiepop: 1
     - synthdark: 4
     - cantautores: 0
-- 🟡 **anios_por_plantilla**: fuentes por año con plantilla; excepciones con motivo (se añade su dirección cada año) — 5
-    - countryuniverse_mejores: la dirección lleva el día de publicación: para otro año se añade aquí
-    - grtr_mejores: es una entrada del blog sin el año en la dirección (?p=número): para otro año se añade aquí
-    - rushonrock_blues: la dirección lleva el día de publicación: para otro año se añade aquí
-    - rushonrock_mejores: la dirección lleva el día de publicación: para otro año se añade aquí
-    - scm_radar: el nombre de cada artículo cambia cada año y cada semestre: para otro año se añade su dirección aquí
 - 🟡 **pruebas_por_fuente**: cada disco con fuente y fecha; falta la confianza por fuente (P7) — 60.8
 
 ## Fases de la web: ¿se pueden publicar?
@@ -77,10 +69,11 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W1 | 🟢 20 de 20 | — |
 | W2 | 🟢 20 de 20 | — |
 | W3 | 🟢 3 de 3 | — |
-| W4 | 0 de 2 | J1, P1 |
-| W5 | 0 de 5 | D1, D4, G2, G3, G4 |
-| W6 | 0 de 5 | C10, C11, E1, E9, J3 |
+| W4 | 1 de 2 | J1 |
+| W5 | 2 de 5 | D1, D4, G4 |
+| W6 | 🟢 5 de 5 | — |
 | W7 | 0 de 10 | D2, D3, E4, C9, C20, F6, F8, J4, J5, J6 |
+| W8 | 0 de 16 | U1, U2, U3, U4, U5, U6, U7, U8, U9, U10, R39, B6, E5, E10, I5, I6 |
 
 ## Todos los requisitos
 
@@ -126,7 +119,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R37 | Persistencia, tolerancia a fallos, reanudar | procesos | 🟢 cumple |
 | R38 | Escenarios nominales, de borde, esquina y error | procesos | 🟢 cumple |
 | R39 | Rendimiento | web | ⚫ sin comprobación automática |
-| R40 | Secretos fuera del chat y del código | procesos | 🟢 cumple |
+| R40 | Secretos fuera del chat y del código | procesos | 🔴 no cumple |
 | M1 | El informe debe dar: discos por familia y subgénero, % con subgénero, % en Bandcamp, disco | informe | 🟢 cumple |
 | M2 | Subgéneros "frontera" (country-blues, southern-gospel, heartland-rock; melodic-metal, powe | clasificacion | 🟢 cumple |
 | M3 | Un disco puede tener varios subgéneros | clasificacion | 🟢 cumple |
@@ -165,8 +158,8 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | C7 | Géneros y estilos como etiquetas que filtran | web | 🟢 cumple |
 | C8 | Escuchar en Qobuz, TIDAL, Apple Music, Spotify, Deezer, Bandcamp, YouTube | web | 🟢 cumple |
 | C9 | Comprar en Bandcamp / Qobuz | web | ⚫ sin comprobación automática |
-| C10 | Lista de canciones con duración | web | ⚫ sin comprobación automática |
-| C11 | "Más de este artista" con portadas | web | ⚫ sin comprobación automática |
+| C10 | Lista de canciones con duración | web | 🟢 cumple |
+| C11 | "Más de este artista" con portadas | web | 🟢 cumple |
 | C12 | Parecidos | web | 🟢 cumple |
 | C13 | En qué listas de fin de año aparece | web | 🟢 cumple |
 | C14 | Dónde lo vimos (fuentes) y enlace a MusicBrainz | web | 🟢 cumple |
@@ -180,7 +173,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | D2 | Origen ("de Nashville, EE. UU.") | web | ⚫ sin comprobación automática |
 | D3 | Discografía: álbumes, EP, directos | web | ⚫ sin comprobación automática |
 | D4 | Seguir al artista → sus novedades arriba en la portada | web | ⚫ sin comprobación automática |
-| E1 | Periodo: esta semana · 30 días · 90 días · año | web | ⚫ sin comprobación automática |
+| E1 | Periodo: esta semana · 30 días · 90 días · año | web | 🟢 cumple |
 | E2 | Familia (chips) y subgénero dentro | web | 🟢 cumple |
 | E3 | Orden: más nuevos · mejor nota · más reseñados | web | 🟢 cumple |
 | E4 | País del artista | web | ⚫ sin comprobación automática |
@@ -188,7 +181,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | E6 | Contador de resultados y "cargar más" | web | 🟢 cumple |
 | E7 | Búsqueda por artista, disco o sello | web | 🟢 cumple |
 | E8 | Vista de galería y de lista compacta | web | 🟢 cumple |
-| E9 | Tabla de todos los lanzamientos, ordenable por artista, disco, sello, género y nota | web | ⚫ sin comprobación automática |
+| E9 | Tabla de todos los lanzamientos, ordenable por artista, disco, sello, género y nota | web | 🟢 cumple |
 | E10 | Agrupar por día con una línea de tiempo para saltar de fecha | web | ⚫ sin comprobación automática |
 | F1 | Lo mejor del año: lista numerada con portada, nota, nº de reseñas | web | 🟢 cumple |
 | F2 | Por familia | web | 🟢 cumple |
@@ -199,8 +192,8 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | F7 | "Imprescindibles" del mes (los de mejor nota con un mínimo de reseñas) | web | 🟢 cumple |
 | F8 | "Tal día como hoy": discos que cumplen años | web | ⚫ sin comprobación automática |
 | G1 | Escuchar luego | web | 🟢 cumple |
-| G2 | Escuchados | web | ⚫ sin comprobación automática |
-| G3 | Favoritos | web | ⚫ sin comprobación automática |
+| G2 | Escuchados | web | 🟢 cumple |
+| G3 | Favoritos | web | 🟢 cumple |
 | G4 | Seguir artistas | web | ⚫ sin comprobación automática |
 | G5 | RSS y calendario | web | 🟢 cumple |
 | I1 | Títulos con letra con remate; datos con letra sin remate | web | 🟢 cumple |
@@ -211,7 +204,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | I6 | Modo oscuro | web | ⚫ sin comprobación automática |
 | J1 | Portadas en el 95 % de los publicados (hoy 79 %) | datos | 🔴 no cumple |
 | J2 | Primera frase de cada reseña | datos | 🟢 cumple |
-| J3 | Lista de canciones | datos | 🔴 no cumple |
+| J3 | Lista de canciones | datos | 🟢 cumple |
 | J4 | Origen del artista | datos | ⚫ sin comprobación automática |
 | J5 | Popularidad | datos | ⚫ sin comprobación automática |
 | J6 | Discografía del artista | datos | ⚫ sin comprobación automática |
@@ -220,7 +213,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | K3 | Comparación lado a lado con NMT en las mismas pantallas | validacion | 🟢 cumple |
 | K4 | Accesibilidad WCAG 2.1 AA | validacion | 🟢 cumple |
 | K5 | Rendimiento móvil ≥ 90 | validacion | ⚫ sin comprobación automática |
-| P1 | Cargar un año entero (p. ej. 2025) cambiando solo la configuración | procesos | 🟡 aviso |
+| P1 | Cargar un año entero (p. ej. 2025) cambiando solo la configuración | procesos | 🟢 cumple |
 | P2 | Recogida semanal automática | procesos | 🟢 cumple |
 | P3 | Auditoría "¿perdemos discos?" cada semana | procesos | 🟢 cumple |
 | P4 | Validación automática del procesamiento | procesos | 🟡 aviso |
@@ -233,3 +226,13 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | L4 | Familias y grupos con nombre en los dos idiomas; fechas y números según el idioma | web | 🟢 cumple |
 | L5 | Todos los textos existen en los dos idiomas y no queda texto sin traducir | web | 🟢 cumple |
 | L6 | Nombre propio: Cara A (Side A) y logo de etiqueta de disco | web | 🟢 cumple |
+| U1 | El botón «atrás» del móvil cierra la ficha (no sale de la web) | web | ⚫ sin comprobación automática |
+| U2 | Filtros activos a la vista, como etiquetas con × encima de los resultados | web | ⚫ sin comprobación automática |
+| U3 | Filtro de nota mínima y «solo con reseñas» | web | ⚫ sin comprobación automática |
+| U4 | Buscador de subgéneros dentro del panel de filtros | web | ⚫ sin comprobación automática |
+| U5 | Reseñas largas plegadas: las 6 primeras y «ver todas» | web | ⚫ sin comprobación automática |
+| U6 | Carga ligera: índice de datos por partes y la portada sin pintar cientos de tarjetas de go | web | ⚫ sin comprobación automática |
+| U7 | El reproductor de Deezer se carga solo al pulsar «Escuchar» | web | ⚫ sin comprobación automática |
+| U8 | Pasar al disco anterior o siguiente desde la ficha | web | ⚫ sin comprobación automática |
+| U9 | Buscador con sugerencias de artistas y discos | web | ⚫ sin comprobación automática |
+| U10 | Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente | web | ⚫ sin comprobación automática |

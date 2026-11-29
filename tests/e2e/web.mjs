@@ -330,8 +330,28 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     comprobar(n > 0, `filtro de sello (${sello}: ${n})`);
     await p.click('#limpiar');
   }
+  // E1: atajos de periodo (esta semana, 30 días, 90 días, este año)
+  await p.click('#periodoRapido button[data-rapido="30"]'); await p.waitForTimeout(250);
+  const e1 = await p.evaluate(() => { const hoy = new URLSearchParams(location.search).get('hasta');
+    const d = new Date(hoy + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 30);
+    return { desde: document.querySelector('#fDesde').value, esperado: d.toISOString().slice(0, 10), n: +document.querySelector('#numResultados').textContent.replace(/\D/g, ''),
+      pulsado: document.querySelector('#periodoRapido button[data-rapido="30"]').getAttribute('aria-pressed') }; });
+  comprobar(e1.desde === e1.esperado && e1.n > 0 && e1.pulsado === 'true', `periodo "30 días" en un toque (desde ${e1.desde}, ${e1.n} discos)`, 'E1');
+  await p.click('#limpiar');
   await p.click('#cerrarFiltros');
   comprobar(await p.evaluate(() => getComputedStyle(document.body).overflow) !== 'hidden', 'al cerrar el panel, la página vuelve a desplazarse');
+  // E9: tabla de todos los lanzamientos, ordenable
+  await p.click('#vTabla'); await p.waitForTimeout(300);
+  const filasTabla = await p.locator('table.tabla-discos tbody tr').count();
+  await p.click('table.tabla-discos th button[data-col="artista"]'); await p.waitForTimeout(300);
+  const ordenArt = await p.evaluate(() => { const n = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const v = [...document.querySelectorAll('table.tabla-discos tbody tr')].slice(0, 30).map(r => n(r.children[1].textContent));
+    return v.every((x, i) => i === 0 || v[i - 1] <= x); });
+  await p.click('table.tabla-discos th button[data-col="nota"]'); await p.waitForTimeout(300);
+  const ordenNota = await p.evaluate(() => { const v = [...document.querySelectorAll('table.tabla-discos tbody tr')].slice(0, 30)
+    .map(r => parseFloat((r.children[5].textContent || '-1').replace(',', '.')) || -1); return v.every((x, i) => i === 0 || v[i - 1] >= x); });
+  comprobar(filasTabla > 0 && ordenArt && ordenNota, `tabla de lanzamientos ordenable por artista y por nota (${filasTabla} filas)`, 'E9');
+  await p.click('#vRejilla'); await p.waitForTimeout(200);
 
   // enlace profundo a un disco
   // la ficha más completa (con subgéneros y reseñas): así la auditoría cubre todos sus bloques
@@ -370,6 +390,29 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     await p.locator('dialog#ficha[open] h3').first().waitFor({ timeout: 10000 }).catch(() => {});
     const n = await p.locator('dialog#ficha .listas-anio li').count();
     comprobar(n === conListas.listas.length, `ficha: listas de fin de año en las que aparece (${n} de ${conListas.listas.length})`, 'C13');
+  }
+  // C10: canciones con duración; C11: más de este artista con portadas
+  const w6 = await p.evaluate(async () => {
+    const x = await (await fetch('data/discos.json')).json();
+    const meses = [...new Set(x.discos.map(d => d.fecha.slice(0, 7)))].sort().reverse();
+    let conCanciones = null;
+    for (const m of meses) { const f = await (await fetch(`data/fichas/${m}.json`)).json();
+      const id = Object.keys(f).find(k => f[k].canciones?.length); if (id) { conCanciones = { id, n: f[id].canciones.length }; break; } }
+    const cuenta = {}; for (const d of x.discos) cuenta[d.artista] = (cuenta[d.artista] || 0) + 1;
+    const conOtros = x.discos.find(d => cuenta[d.artista] > 1 && d.portada);
+    return { conCanciones, conOtros: conOtros?.id };
+  });
+  if (w6.conCanciones) {
+    await p.goto(BASE + '#disco=' + encodeURIComponent(w6.conCanciones.id), { waitUntil: 'networkidle' });
+    await p.locator('dialog#ficha[open] h3').first().waitFor({ timeout: 10000 }).catch(() => {});
+    const can = await p.evaluate(() => [...document.querySelectorAll('dialog#ficha .canciones li .c-dur')].map(e => e.textContent));
+    comprobar(can.length === w6.conCanciones.n && can.every(x => /^\d+:\d\d$/.test(x)), `ficha: lista de canciones con duración (${can.length})`, 'C10');
+  } else comprobar(false, 'ficha: lista de canciones con duración (ningún disco tiene canciones)', 'C10');
+  if (w6.conOtros) {
+    await p.goto(BASE + '#disco=' + encodeURIComponent(w6.conOtros), { waitUntil: 'networkidle' });
+    await p.locator('dialog#ficha[open] h3').first().waitFor({ timeout: 10000 }).catch(() => {});
+    const minis = await p.evaluate(() => [...document.querySelectorAll('dialog#ficha .mini-tarjetas .mini')].filter(m => m.querySelector('.portada') && m.dataset.abrir).length);
+    comprobar(minis > 0, `ficha: "Más de este artista" con portadas (${minis})`, 'C11');
   }
   // C1: la página propia del disco abre su ficha y lleva la vista previa para compartir
   const html1 = fs.readFileSync(path.join(RAIZ, 'd', id + '.html'), 'utf8');

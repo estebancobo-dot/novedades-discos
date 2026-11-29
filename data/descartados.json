@@ -3851,6 +3851,60 @@
   "etiquetas": []
  },
  {
+  "artista": "BALTHVS",
+  "titulo": "Siente (Anthology)",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "radar_deezer"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "Pokey LaFarge",
+  "titulo": "Travelin’ with Pokey Lafarge: Voice and Guitar, Vol 1",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "scm_radar"
+  ],
+  "fecha": "2026-02-13",
+  "etiquetas": [
+   "Americana"
+  ]
+ },
+ {
+  "artista": "Sam Barber",
+  "titulo": "The Outlier",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "wikipedia"
+  ],
+  "fecha": "2026-11-06",
+  "etiquetas": []
+ },
+ {
+  "artista": "Kashus Culpepper",
+  "titulo": "Act 1: Summer Nights",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "scm_radar"
+  ],
+  "fecha": "2026-06-19",
+  "etiquetas": [
+   "Deluxe Edition"
+  ]
+ },
+ {
+  "artista": "Waylon Hanel",
+  "titulo": "Price of Smokes",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "scm_radar"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
   "artista": "Sasha Keable",
   "titulo": "Act II",
   "motivo": "clasificación: EP según Deezer",
@@ -3858,6 +3912,26 @@
    "yearendlists"
   ],
   "fecha": "2026-11-25",
+  "etiquetas": []
+ },
+ {
+  "artista": "Ledbyher",
+  "titulo": "Midwinter",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "wikipedia"
+  ],
+  "fecha": "2026-11-20",
+  "etiquetas": []
+ },
+ {
+  "artista": "RXPTRS",
+  "titulo": "TALES OF ILL REPUTE",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "punktastic"
+  ],
+  "fecha": "2026-11-16",
   "etiquetas": []
  },
  {
@@ -3871,6 +3945,50 @@
   "etiquetas": []
  },
  {
+  "artista": "Headsend",
+  "titulo": "A DELICATE BALANCE",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "punktastic"
+  ],
+  "fecha": "2026-11-05",
+  "etiquetas": []
+ },
+ {
+  "artista": "Joey Stuckey",
+  "titulo": "King of Strings",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "americanahighways"
+  ],
+  "fecha": "2026-10-28",
+  "etiquetas": [
+   "Reviews",
+   "Joey Stuckey"
+  ]
+ },
+ {
+  "artista": "The Blind Dog Mayer Group",
+  "titulo": "Live Studio Session: From the Shadow of the Castle",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "bluesblast"
+  ],
+  "fecha": "2026-10-27",
+  "etiquetas": [
+   "Album Reviews",
+   "Blind Dog Mayer",
+   "Blues Note Records",
+   "Dirk Lenz",
+   "Live Studio Session: From the Shadow of the Castle",
+   "Marco Schmieden",
+   "Marty Gunther",
+   "Michael Jung",
+   "rock-heavy blues-rock",
+   "The Blind Dog Mayer Group"
+  ]
+ },
+ {
   "artista": "Andy Curran",
   "titulo": "Rockaholic",
   "motivo": "clasificación: EP según Deezer",
@@ -3879,6 +3997,19 @@
   ],
   "fecha": "2026-10-21",
   "etiquetas": []
+ },
+ {
+  "artista": "Gare Terminus",
+  "titulo": "Kenosis",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "sideline"
+  ],
+  "fecha": "2026-10-20",
+  "etiquetas": [
+   "News",
+   "Gare Terminus"
+  ]
  },
  {
   "artista": "Voltage Arc",
@@ -3901,6 +4032,29 @@
   "etiquetas": []
  },
  {
+  "artista": "Baxter Hall",
+  "titulo": "The Work",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "americanahighways"
+  ],
+  "fecha": "2026-10-05",
+  "etiquetas": [
+   "Reviews",
+   "Baxter Hall"
+  ]
+ },
+ {
+  "artista": "Summer Wars",
+  "titulo": "CLOSER THAN IT SEEMS",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "punktastic"
+  ],
+  "fecha": "2026-09-17",
+  "etiquetas": []
+ },
+ {
   "artista": "Ali Holder",
   "titulo": "Garden of the Underworld",
   "motivo": "clasificación: EP según Deezer",
@@ -3913,6 +4067,30 @@
   ]
  },
  {
+  "artista": "Micky Dolenz",
+  "titulo": "Timeless",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-09-04",
+  "etiquetas": []
+ },
+ {
+  "artista": "Lance and Lea",
+  "titulo": "Blues For Breakfast",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "bluesblast"
+  ],
+  "fecha": "2026-08-28",
+  "etiquetas": [
+   "Album Reviews",
+   "Blues for Breakfast",
+   "Lance and Lea"
+  ]
+ },
+ {
   "artista": "Luna's Affair",
   "titulo": "Leap",
   "motivo": "clasificación: EP según Deezer",
@@ -3921,6 +4099,19 @@
   ],
   "fecha": "2026-08-22",
   "etiquetas": []
+ },
+ {
+  "artista": "Floyds Row",
+  "titulo": "The Carlisle Sessions",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "americanahighways"
+  ],
+  "fecha": "2026-08-19",
+  "etiquetas": [
+   "Reviews",
+   "Floyd's Row"
+  ]
  },
  {
   "artista": "Racetraitor",
@@ -3957,6 +4148,23 @@
   ]
  },
  {
+  "artista": "SusAF",
+  "titulo": "The Great Divider",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "americanahighways"
+  ],
+  "fecha": "2026-07-31",
+  "etiquetas": [
+   "Reviews",
+   "New Music",
+   "Protest Music",
+   "roots rock",
+   "SusAF",
+   "The Great Divider"
+  ]
+ },
+ {
   "artista": "Constancia",
   "titulo": "The Next Step",
   "motivo": "clasificación: EP según Deezer",
@@ -3980,6 +4188,58 @@
   ]
  },
  {
+  "artista": "Maura Dunst",
+  "titulo": "Violin Songs",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "americanahighways"
+  ],
+  "fecha": "2026-07-24",
+  "etiquetas": [
+   "Reviews",
+   "Maura Dunst"
+  ]
+ },
+ {
+  "artista": "Tuskhead",
+  "titulo": "One Step Forward and Two Steps Back",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "americanahighways"
+  ],
+  "fecha": "2026-07-20",
+  "etiquetas": [
+   "Reviews",
+   "Tuskhead"
+  ]
+ },
+ {
+  "artista": "Flesh Creep",
+  "titulo": "GLIMMER",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "punktastic"
+  ],
+  "fecha": "2026-07-17",
+  "etiquetas": []
+ },
+ {
+  "artista": "Dave Haynes",
+  "titulo": "Six Cuts",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "bluesblast"
+  ],
+  "fecha": "2026-07-02",
+  "etiquetas": [
+   "Album Reviews",
+   "#bluesblast",
+   "#davehaynes",
+   "blues",
+   "blues/rock"
+  ]
+ },
+ {
   "artista": "Natasha Hamilton",
   "titulo": "Extraction",
   "motivo": "clasificación: EP según Deezer",
@@ -3987,6 +4247,28 @@
    "wikipedia"
   ],
   "fecha": "2026-06-19",
+  "etiquetas": []
+ },
+ {
+  "artista": "Alexandra King",
+  "titulo": "Across The Pond",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "scm_radar"
+  ],
+  "fecha": "2026-06-05",
+  "etiquetas": [
+   "Irish Americana"
+  ]
+ },
+ {
+  "artista": "Wrex",
+  "titulo": "SADWORLD",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "punktastic"
+  ],
+  "fecha": "2026-05-20",
   "etiquetas": []
  },
  {
@@ -4000,6 +4282,19 @@
   "etiquetas": []
  },
  {
+  "artista": "Astari Nite",
+  "titulo": "Medications in Bloom",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2026-05-01",
+  "etiquetas": [
+   "ReViews",
+   "Goth / Glam / Rock"
+  ]
+ },
+ {
   "artista": "Tomorrow X Together",
   "titulo": "7th Year: A Moment of Stillness in the Thorns",
   "motivo": "clasificación: EP según Deezer",
@@ -4007,6 +4302,48 @@
    "wikipedia"
   ],
   "fecha": "2026-04-13",
+  "etiquetas": []
+ },
+ {
+  "artista": "Blush Puppy",
+  "titulo": "HERE YOU DREAM",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "punktastic"
+  ],
+  "fecha": "2026-03-24",
+  "etiquetas": []
+ },
+ {
+  "artista": "Aysanabee",
+  "titulo": "Timelines",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "wikipedia"
+  ],
+  "fecha": "2026-03-20",
+  "etiquetas": []
+ },
+ {
+  "artista": "Michael Cormier-O’Leary",
+  "titulo": "Proof Enough",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "scm_radar"
+  ],
+  "fecha": "2026-02-25",
+  "etiquetas": [
+   "folk"
+  ]
+ },
+ {
+  "artista": "Hánt",
+  "titulo": "Is This As Far As We Go?",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "pauseandplay"
+  ],
+  "fecha": "2026-02-06",
   "etiquetas": []
  },
  {
@@ -4027,6 +4364,26 @@
    "loudwire"
   ],
   "fecha": "2026-09-25",
+  "etiquetas": []
+ },
+ {
+  "artista": "The Massacoustics",
+  "titulo": "Water Keeps Rising",
+  "motivo": "clasificación: SINGLE según Deezer",
+  "fuentes": [
+   "scm_radar"
+  ],
+  "fecha": "2026-04-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "Indigo Sparke",
+  "titulo": "There Is a Light on the Horizon Line",
+  "motivo": "clasificación: SINGLE según Deezer",
+  "fuentes": [
+   "lineofbestfit"
+  ],
+  "fecha": "2027-02-12",
   "etiquetas": []
  },
  {
@@ -4099,6 +4456,19 @@
   ],
   "fecha": "2026-11-27",
   "etiquetas": []
+ },
+ {
+  "artista": "Lindsay Everly",
+  "titulo": "Fool’s Gold",
+  "motivo": "clasificación: SINGLE según Deezer",
+  "fuentes": [
+   "americanahighways"
+  ],
+  "fecha": "2026-11-25",
+  "etiquetas": [
+   "Reviews",
+   "Lindsay Everly"
+  ]
  },
  {
   "artista": "Heather Littlefield",
@@ -4178,6 +4548,19 @@
   "fecha": "2026-10-30",
   "etiquetas": [
    "Americana"
+  ]
+ },
+ {
+  "artista": "Nicolas Balmer",
+  "titulo": "Leben",
+  "motivo": "clasificación: SINGLE según Deezer",
+  "fuentes": [
+   "sideline"
+  ],
+  "fecha": "2026-10-29",
+  "etiquetas": [
+   "News",
+   "Nicolas Balmer"
   ]
  },
  {
@@ -4449,6 +4832,103 @@
    "Album Reviews",
    "Reviews",
    "Other Brother Darryl"
+  ]
+ },
+ {
+  "artista": "Sounding Arrow",
+  "titulo": "Skyman",
+  "motivo": "clasificación: SINGLE según Deezer",
+  "fuentes": [
+   "americanauk"
+  ],
+  "fecha": "2026-06-04",
+  "etiquetas": [
+   "Album Reviews",
+   "Reviews",
+   "Sounding Arrow"
+  ]
+ },
+ {
+  "artista": "Ben Musser",
+  "titulo": "Sentimental Fever",
+  "motivo": "clasificación: SINGLE según Deezer",
+  "fuentes": [
+   "scm_radar"
+  ],
+  "fecha": "2026-05-01",
+  "etiquetas": [
+   "Americana"
+  ]
+ },
+ {
+  "artista": "Knights",
+  "titulo": "Supernatural Lover",
+  "motivo": "clasificación: SINGLE según Deezer",
+  "fuentes": [
+   "sideline"
+  ],
+  "fecha": "2026-04-18",
+  "etiquetas": [
+   "Reviews",
+   "Knights"
+  ]
+ },
+ {
+  "artista": "Jordan Renzi",
+  "titulo": "On Your Side",
+  "motivo": "clasificación: SINGLE según Deezer",
+  "fuentes": [
+   "americanauk"
+  ],
+  "fecha": "2026-04-10",
+  "etiquetas": [
+   "Album Reviews",
+   "Reviews",
+   "Jordan Renzi"
+  ]
+ },
+ {
+  "artista": "Veil Of The Serpent",
+  "titulo": "Born To Burn",
+  "motivo": "clasificación: SINGLE según Deezer",
+  "fuentes": [
+   "loudwire"
+  ],
+  "fecha": "2026-03-20",
+  "etiquetas": []
+ },
+ {
+  "artista": "Ben Rice & The PDX Hustle",
+  "titulo": "Fallen Angel",
+  "motivo": "clasificación: SINGLE según Deezer",
+  "fuentes": [
+   "bluesblast"
+  ],
+  "fecha": "2026-02-25",
+  "etiquetas": [
+   "Album Reviews",
+   "21st Century Blues",
+   "Adam Carlson",
+   "Ben Rice",
+   "Ben Rice & The PDX Hustle",
+   "Chandler Bowerman",
+   "Chuk Barber",
+   "John Dover",
+   "John Wolcott",
+   "Lindsey Reynolds"
+  ]
+ },
+ {
+  "artista": "Kim Moberg",
+  "titulo": "All That Really Matters",
+  "motivo": "clasificación: SINGLE según Deezer",
+  "fuentes": [
+   "scm_radar",
+   "pauseandplay"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": [
+   "folk"
   ]
  },
  {
@@ -5835,16 +6315,6 @@
    "wikipedia"
   ],
   "fecha": "2026-10-09",
-  "etiquetas": []
- },
- {
-  "artista": "BALTHVS",
-  "titulo": "Siente (Anthology)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-11-27",
   "etiquetas": []
  },
  {
@@ -8088,16 +8558,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Sam Barber",
-  "titulo": "The Outlier",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "wikipedia"
-  ],
-  "fecha": "2026-11-06",
-  "etiquetas": []
- },
- {
   "artista": "Chyna Baejing & Boneweso",
   "titulo": "BAEJING BALLAD",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -8889,16 +9349,6 @@
    "pitchfork_proximos"
   ],
   "fecha": "2027-02-17",
-  "etiquetas": []
- },
- {
-  "artista": "Indigo Sparke",
-  "titulo": "There Is a Light on the Horizon Line",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "lineofbestfit"
-  ],
-  "fecha": "2027-02-12",
   "etiquetas": []
  },
  {
@@ -10198,16 +10648,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Ledbyher",
-  "titulo": "Midwinter",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "wikipedia"
-  ],
-  "fecha": "2026-11-20",
-  "etiquetas": []
- },
- {
   "artista": "Instinct and Pain",
   "titulo": "Mauvaises Pensées",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -10304,16 +10744,6 @@
    "News",
    "Twin Cynic"
   ]
- },
- {
-  "artista": "RXPTRS",
-  "titulo": "TALES OF ILL REPUTE",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "punktastic"
-  ],
-  "fecha": "2026-11-16",
-  "etiquetas": []
  },
  {
   "artista": "Nico Amara",
@@ -10779,16 +11209,6 @@
   ]
  },
  {
-  "artista": "Headsend",
-  "titulo": "A DELICATE BALANCE",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "punktastic"
-  ],
-  "fecha": "2026-11-05",
-  "etiquetas": []
- },
- {
   "artista": "Crá Croí",
   "titulo": "Tá brón orm",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -10999,19 +11419,6 @@
   ]
  },
  {
-  "artista": "Nicolas Balmer",
-  "titulo": "Leben",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2026-10-29",
-  "etiquetas": [
-   "News",
-   "Nicolas Balmer"
-  ]
- },
- {
   "artista": "Grove Anemone and DustCats",
   "titulo": "Terroir Unterbreslau",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -11188,19 +11595,6 @@
   "etiquetas": [
    "Reviews",
    "Midnight Zone"
-  ]
- },
- {
-  "artista": "Gare Terminus",
-  "titulo": "Kenosis",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2026-10-20",
-  "etiquetas": [
-   "News",
-   "Gare Terminus"
   ]
  },
  {
@@ -12160,16 +12554,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Summer Wars",
-  "titulo": "CLOSER THAN IT SEEMS",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "punktastic"
-  ],
-  "fecha": "2026-09-17",
-  "etiquetas": []
- },
- {
   "artista": "Smug Brothers",
   "titulo": "Pinhole to Vortex",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -12426,16 +12810,6 @@
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "bandcampdaily"
-  ],
-  "fecha": "2026-09-04",
-  "etiquetas": []
- },
- {
-  "artista": "Micky Dolenz",
-  "titulo": "Timeless",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "ucr_lanzamientos"
   ],
   "fecha": "2026-09-04",
   "etiquetas": []
@@ -13310,16 +13684,6 @@
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "bandcampdaily"
-  ],
-  "fecha": "2026-07-17",
-  "etiquetas": []
- },
- {
-  "artista": "Flesh Creep",
-  "titulo": "GLIMMER",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "punktastic"
   ],
   "fecha": "2026-07-17",
   "etiquetas": []
@@ -14212,16 +14576,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Wrex",
-  "titulo": "SADWORLD",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "punktastic"
-  ],
-  "fecha": "2026-05-20",
-  "etiquetas": []
- },
- {
   "artista": "Crobu",
   "titulo": "More Than This",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -14678,19 +15032,6 @@
   ],
   "fecha": "2026-04-20",
   "etiquetas": []
- },
- {
-  "artista": "Knights",
-  "titulo": "Supernatural Lover",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2026-04-18",
-  "etiquetas": [
-   "Reviews",
-   "Knights"
-  ]
  },
  {
   "artista": "DoPE (Chuck D and John Densmore)",
@@ -15307,16 +15648,6 @@
   ]
  },
  {
-  "artista": "Blush Puppy",
-  "titulo": "HERE YOU DREAM",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "punktastic"
-  ],
-  "fecha": "2026-03-24",
-  "etiquetas": []
- },
- {
   "artista": "Abel Autopsy opens planned trilogy with",
   "titulo": "uunder",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -15381,16 +15712,6 @@
    "Uncategorized",
    "BBCC"
   ]
- },
- {
-  "artista": "Aysanabee",
-  "titulo": "Timelines",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "wikipedia"
-  ],
-  "fecha": "2026-03-20",
-  "etiquetas": []
  },
  {
   "artista": "The Jesus and Mary Chain’s Mark Crozer",
@@ -15902,16 +16223,6 @@
  {
   "artista": "Joe Bonamassa + various artists",
   "titulo": "B.B. King’s Blues Summit 100",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "pauseandplay"
-  ],
-  "fecha": "2026-02-06",
-  "etiquetas": []
- },
- {
-  "artista": "Hánt",
-  "titulo": "Is This As Far As We Go?",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "pauseandplay"

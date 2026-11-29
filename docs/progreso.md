@@ -59,12 +59,9 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
 
 **Regla (29-nov):** las fases las valora Claude contra los requisitos (`python -m scraper.validar --fase WN`).
 
-1. **Publicado W1 + W2 (#13, 29-nov)**, pero la web no se actualizó: el paso de GitHub que publica no encontró el
-   paquete recién subido (fallo intermitente de GitHub, dos veces). Arreglo en `semanal.yml`: espera a que el paquete
-   aparezca (máx. 2 min) antes de publicar.
-2. **W3 hecha** (rankings numerados, año / mes / semana, imprescindibles): `--fase W3` 3 de 3; W1 y W2 siguen 20 de 20;
-   prueba en navegador 168 comprobaciones en verde. → petición a `main` junto con el arreglo; comprobar la web publicada.
-3. Después, en orden: **W4** portadas 95 % (hoy 87,8 %) → **W6** canciones en la ficha (los datos ya se piden a Deezer)
-   → **W5** artista → **W7** extras.
-4. Pendientes de datos: 76 etiquetas sin mapear (Wikidata 429; las resuelve la semanal); Son Little entra en Country solo
-   por la fuente; Louder Than War con captcha.
+1. **W6 lista para publicar (29-nov, 16:00 UTC):** 5 de 5 (canciones en el 85 % de los discos). W1–W3 siguen en verde.
+   Prueba en navegador: 176 comprobaciones en verde. → petición a `main`, comprobar la web publicada (`tests/e2e/vivo.mjs`).
+2. **W4**: portadas 94,0 % (antes 80 %; fallo de Deezer corregido). Lo que falta llega con la recogida semanal (portadas del
+   RSS por título; los "no está en Deezer" de hoy se revisan en 7 días). Volver a validar tras la del sábado.
+3. **W8** (usabilidad y velocidad): U1 atrás cierra la ficha, U6 carga ligera, U10 rendimiento ≥ 90; luego U2–U5, U7–U9.
+4. Después: W5 (artista), W7 (extras). Pendientes de datos: Son Little en Country por la fuente; Louder Than War con captcha.

@@ -83,3 +83,14 @@ def test_portada_de_rss_solo_cuadrada():
     assert portada_de_rss(html, "cuadrada") == "https://www.bluesblastmagazine.com/wp-content/uploads/2026/11/kingleoalbum-300x300.jpg"
     assert portada_de_rss('<img src="https://x.org/foto-640x427.jpg">', "cuadrada") is None
     assert portada_de_rss('<img src="https://x.org/a.jpg">', True) == "https://x.org/a.jpg"
+
+
+def test_portada_de_rss_por_titulo():
+    from scraper.lectores import portada_de_rss
+    html = '<img src="https://americanahighways.org/wp-content/uploads/2026/11/Chris-Murphy-7-305x207.jpg?crop=1">'
+    assert portada_de_rss(html, "titulo", "Songs From the Trees") is None              # foto del grupo
+    html = '<img src="https://americanahighways.org/wp-content/uploads/2026/11/Delmark898_cover_400px-305x207.jpg?crop=1">'
+    assert portada_de_rss(html, "titulo", "Chicago") == "https://americanahighways.org/wp-content/uploads/2026/11/Delmark898_cover_400px.jpg"
+    html = '<img src="https://www.getreadytorock.me.uk/blog/wp-content/uploads/THE-ROLLING-STONES-Foreign-Tongues-Loose-Lips-150x150.jpg">'
+    assert portada_de_rss(html, "titulo", "Foreign Tongues, Loose Lips").endswith("Foreign-Tongues-Loose-Lips.jpg")
+    assert portada_de_rss('<img src="https://x/SAXON-150x150.jpg">', "titulo", "A’s & B’s 1979-1988") is None

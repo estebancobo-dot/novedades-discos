@@ -130,7 +130,7 @@
   "ficha.reproductor": "Reproductor de Deezer",
   "ficha.etiquetas": "Etiquetas de estilo",
   "ficha.parecidos": "Parecidos",
-  "ficha.mismo_artista": "Del mismo artista",
+  "ficha.mismo_artista": "Más de este artista",
   "ficha.ver_nota_en": "Ver la nota en",
   "ficha.aparece_en": "Aparece en",
   "ficha.musicbrainz": "Ficha en MusicBrainz",
@@ -167,5 +167,21 @@
   "mejores.en_listas": {
     "one": "en {n} lista",
     "other": "en {n} listas"
+  },
+  "vista.tabla": "Tabla",
+  "tabla.fecha": "Fecha",
+  "tabla.artista": "Artista",
+  "tabla.disco": "Disco",
+  "tabla.sello": "Sello",
+  "tabla.genero": "Género",
+  "tabla.nota": "Nota",
+  "panel.rapido_semana": "Esta semana",
+  "panel.rapido_30": "30 días",
+  "panel.rapido_90": "90 días",
+  "panel.rapido_anio": "Este año",
+  "ficha.canciones": "Canciones",
+  "ficha.duracion": {
+    "one": "{n} canción · {min} min",
+    "other": "{n} canciones · {min} min"
   }
 }

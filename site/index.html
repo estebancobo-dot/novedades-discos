@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://coverartarchive.org">
 <link rel="preconnect" href="https://archive.org">
 <link rel="preconnect" href="https://cdn-images.dzcdn.net">
-<!-- precarga:inicio --><link rel="preload" as="image" href="https://coverartarchive.org/release-group/f6adbcdf-8030-4eaf-9056-d98f24089303/front-250" imagesrcset="https://coverartarchive.org/release-group/f6adbcdf-8030-4eaf-9056-d98f24089303/front-250 1x, https://coverartarchive.org/release-group/f6adbcdf-8030-4eaf-9056-d98f24089303/front-500 2x" fetchpriority="high"><link rel="preload" as="image" href="https://coverartarchive.org/release-group/b3bc031a-3996-44d3-82aa-76ee661e4576/front-250" imagesrcset="https://coverartarchive.org/release-group/b3bc031a-3996-44d3-82aa-76ee661e4576/front-250 1x, https://coverartarchive.org/release-group/b3bc031a-3996-44d3-82aa-76ee661e4576/front-500 2x" fetchpriority="high"><!-- precarga:fin -->
+<!-- precarga:inicio --><link rel="preload" as="image" href="https://coverartarchive.org/release-group/f6adbcdf-8030-4eaf-9056-d98f24089303/front-250" imagesrcset="https://coverartarchive.org/release-group/f6adbcdf-8030-4eaf-9056-d98f24089303/front-250 1x, https://coverartarchive.org/release-group/f6adbcdf-8030-4eaf-9056-d98f24089303/front-500 2x" fetchpriority="high"><link rel="preload" as="image" href="https://cdn-images.dzcdn.net/images/cover/571024d1de87df1730af3f84710e2dcf/250x250-000000-80-0-0.jpg" imagesrcset="https://cdn-images.dzcdn.net/images/cover/571024d1de87df1730af3f84710e2dcf/250x250-000000-80-0-0.jpg 1x, https://cdn-images.dzcdn.net/images/cover/571024d1de87df1730af3f84710e2dcf/500x500-000000-80-0-0.jpg 2x" fetchpriority="high"><!-- precarga:fin -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icono-192.png">
 <link rel="apple-touch-icon" href="icono-192.png">
@@ -49,6 +49,7 @@
     <div class="vistas" role="group" aria-label="Vista" data-i18n-attr="aria-label=vista.etiqueta">
       <button id="vRejilla" aria-pressed="true" title="Cuadrícula" aria-label="Cuadrícula" data-i18n-attr="title=vista.rejilla;aria-label=vista.rejilla"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="currentColor"/></svg></button>
       <button id="vLista" aria-pressed="false" title="Lista" aria-label="Lista" data-i18n-attr="title=vista.lista;aria-label=vista.lista"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <button id="vTabla" aria-pressed="false" title="Tabla" aria-label="Tabla" data-i18n-attr="title=vista.tabla;aria-label=vista.tabla"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 10h18M3 15h18M9 5v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
     </div>
   </div>
 </header>
@@ -70,6 +71,12 @@
     </section>
     <section>
       <h3 data-i18n="panel.fechas">Fechas</h3>
+      <div class="chips periodo-rapido" id="periodoRapido" role="group" aria-label="Periodo" data-i18n-attr="aria-label=mejores.periodo">
+        <button class="chip" data-rapido="semana" data-i18n="panel.rapido_semana">Esta semana</button>
+        <button class="chip" data-rapido="30" data-i18n="panel.rapido_30">30 días</button>
+        <button class="chip" data-rapido="90" data-i18n="panel.rapido_90">90 días</button>
+        <button class="chip" data-rapido="anio" data-i18n="panel.rapido_anio">Este año</button>
+      </div>
       <div class="fechas">
         <label><span data-i18n="panel.desde">Desde</span> <input type="date" id="fDesde"></label>
         <label><span data-i18n="panel.hasta">Hasta</span> <input type="date" id="fHasta"></label>

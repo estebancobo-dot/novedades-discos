@@ -723,12 +723,10 @@
   "sin_pareja": 103
  },
  "etiquetas_extra": {
-  "discos_sin_subgenero": 2387,
-  "con_subgenero_tras_extra": 270,
+  "discos_sin_subgenero": 2178,
+  "con_subgenero_tras_extra": 63,
   "consultas": {
-   "deezer": 156,
-   "wikidata": 45,
-   "discogs": 65
+   "deezer": 11280
   },
   "bloqueos": {},
   "lastfm_sin_clave": true

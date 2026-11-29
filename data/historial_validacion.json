@@ -360,17 +360,17 @@
 {
 "fecha": "2026-11-29",
 "modo": "completa",
-"discos": 4013,
-"descartados": 3533,
+"discos": 3990,
+"descartados": 3556,
 "por_familia": {
-"punkgarage": 501,
-"indiepop": 662,
-"rockmetal": 1896,
-"synthdark": 235,
-"hardrock": 702,
+"punkgarage": 500,
+"indiepop": 661,
+"rockmetal": 1894,
+"synthdark": 236,
+"hardrock": 700,
 "cantautores": 185,
-"country": 1408,
-"blues": 310
+"country": 1391,
+"blues": 307
 },
 "por_fuente": {
 "scm_radar": 713,
@@ -448,7 +448,7 @@
 "EP": 185,
 "EP según MusicBrainz": 108,
 "SINGLE según MusicBrainz": 20,
-"clasificación": 1525,
+"clasificación": 1548,
 "fuera de la ventana": 157,
 "idioma ces": 2,
 "idioma cym": 1,
