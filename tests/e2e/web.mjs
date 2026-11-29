@@ -189,7 +189,9 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     const q = await ctx.newPage(); const pedidas = [];
     q.on('request', r => { if (r.url().includes('/data/discos.json')) pedidas.push(r.url()); });
     await q.goto(BASE, { waitUntil: 'networkidle' });
+    const pie = await q.locator('#actualizado').innerText();
     const soloInicio = { tarjetas: await q.locator('[data-seccion="semana"] .tarjeta').count(), completo: pedidas.length,
+      total: pie.replace(/\D/g, '').includes(String(completoJ.discos.length)),
       previa: await q.locator('[data-seccion="semana"] img[data-previa="1"]').count() };
     const viejo = inicioJ.discos.length < completoJ.discos.length
       ? completoJ.discos.filter(d => d.fecha < inicioJ.desde_inicio).sort((x, y) => x.fecha.localeCompare(y.fecha))[0] : null;
@@ -200,8 +202,8 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
       await q.waitForSelector(`.tarjeta[data-id="${viejo.id}"]`, { timeout: 8000 }).catch(() => {});
       antiguo = await q.locator(`.tarjeta[data-id="${viejo.id}"]`).count() > 0;
     }
-    comprobar(soloInicio.tarjetas > 0 && soloInicio.completo === 0 && soloInicio.previa >= 4 && antiguo,
-      `la portada se pinta solo con el índice de inicio (${soloInicio.tarjetas} tarjetas, la previa se transforma sin quitarla) y un mes antiguo aparece al pedir el completo`, 'U10');
+    comprobar(soloInicio.tarjetas > 0 && soloInicio.completo === 0 && soloInicio.previa >= 4 && soloInicio.total && antiguo,
+      `la portada se pinta solo con el índice de inicio (${soloInicio.tarjetas} tarjetas, la previa se transforma sin quitarla, el pie cuenta todos los discos) y un mes antiguo aparece al pedir el completo`, 'U10');
     await q.close();
   }
   // U6: carga ligera: la portada no pinta cientos de tarjetas de golpe, el índice no pesa de más y al bajar se carga más

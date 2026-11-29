@@ -83,7 +83,7 @@ function aplicarTextos() {
   }));
   const sel = $("#idioma");
   if (sel) { sel.innerHTML = IDIOMAS.map(l => `<option value="${l}" lang="${l}">${l.toUpperCase()}</option>`).join(""); sel.value = LANG; }
-  if (DATOS) $("#actualizado").textContent = t("pie.actualizado", { n: DATOS.discos.length, fecha: fechaLarga(DATOS.actualizado) });
+  if (DATOS) $("#actualizado").textContent = t("pie.actualizado", { n: DATOS.total ?? DATOS.discos.length, fecha: fechaLarga(DATOS.actualizado) });
 }
 
 // ------------------------------------------------------------ utilidades
@@ -707,6 +707,7 @@ function cargarCompleto() {
     normalizar(x.discos);
     DATOS.discos = x.discos.map(d => POR_ID[d.id] || d);      // se conservan los ya cargados (con su ficha)
     for (const d of DATOS.discos) POR_ID[d.id] = d;
+    DATOS.total = DATOS.discos.length;
     COMPLETO = true;
   }).catch(() => { PROMESA_COMPLETO = null; FALLO_COMPLETO = true; });    // sin él, se sigue con el de inicio
   return PROMESA_COMPLETO;

@@ -18,10 +18,10 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | procesos | 11 | 2 | 0 | 0 | 2 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
-| validacion | 4 | 0 | 1 | 0 | 0 |
-| web | 74 | 0 | 2 | 0 | 20 |
+| validacion | 5 | 0 | 0 | 0 | 0 |
+| web | 76 | 0 | 0 | 0 | 20 |
 
-**Total: 159 requisitos** · cumplen 122 · aviso 3 · no cumplen 5 · sin datos 0 · sin comprobación 29
+**Total: 159 requisitos** · cumplen 125 · aviso 3 · no cumplen 2 · sin datos 0 · sin comprobación 29
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -48,12 +48,6 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 - 🔴 **cobertura_campos**: 3873 discos ya publicados — portada 94.0, fecha_exacta 85.0, sello 74.4, pistas 92.6, subgenero 80.2, enlace_escucha 91.7
     - portada: 94.0 % (mínimo 95 %)
 - 🔴 **cobertura_portadas**: mínimo 95 % — 94.0
-- 🔴 **rendimiento_movil**: Lighthouse móvil 74 (mínimo 90) · 2026-11-29 · LCP 4.8 s · bloqueo 360 ms · 3439 elementos — 74
-    - fecha: 2026-11-29
-    - url: https://estebancobo-dot.github.io/novedades-discos/
-    - lcp: 4.8 s
-    - tbt: 360 ms
-    - cls: 0
 - 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas (revisar la regla) — 2
     - Laurelyn Dossett – How Many Moons?: EP según MusicBrainz
     - The Darkness – Crock of Hits: clasificación: fuente mixta y ningún subgénero de la taxonom
@@ -78,7 +72,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W5 | 2 de 5 | D1, D4, G4 |
 | W6 | 🟢 5 de 5 | — |
 | W7 | 0 de 10 | D2, D3, E4, C9, C20, F6, F8, J4, J5, J6 |
-| W8 | 6 de 18 | U4, U5, U7, U8, U9, U10, R39, B6, E5, E10, I5, I6 |
+| W8 | 8 de 18 | U4, U5, U7, U8, U9, B6, E5, E10, I5, I6 |
 
 ## Todos los requisitos
 
@@ -123,7 +117,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R36 | Todo automático, sin sesión ni gasto | procesos | 🟢 cumple |
 | R37 | Persistencia, tolerancia a fallos, reanudar | procesos | 🟢 cumple |
 | R38 | Escenarios nominales, de borde, esquina y error | procesos | 🟢 cumple |
-| R39 | Rendimiento | web | 🔴 no cumple |
+| R39 | Rendimiento | web | 🟢 cumple |
 | R40 | Secretos fuera del chat y del código | procesos | 🟢 cumple |
 | M1 | El informe debe dar: discos por familia y subgénero, % con subgénero, % en Bandcamp, disco | informe | 🟢 cumple |
 | M2 | Subgéneros "frontera" (country-blues, southern-gospel, heartland-rock; melodic-metal, powe | clasificacion | 🟢 cumple |
@@ -217,7 +211,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | K2 | Pruebas automáticas de contenido: portada en la primera pantalla, título y artista visible | validacion | 🟢 cumple |
 | K3 | Comparación lado a lado con NMT en las mismas pantallas | validacion | 🟢 cumple |
 | K4 | Accesibilidad WCAG 2.1 AA | validacion | 🟢 cumple |
-| K5 | Rendimiento móvil ≥ 90 | validacion | 🔴 no cumple |
+| K5 | Rendimiento móvil ≥ 90 | validacion | 🟢 cumple |
 | P1 | Cargar un año entero (p. ej. 2025) cambiando solo la configuración | procesos | 🟢 cumple |
 | P2 | Recogida semanal automática | procesos | 🟢 cumple |
 | P3 | Auditoría "¿perdemos discos?" cada semana | procesos | 🟢 cumple |
@@ -240,6 +234,6 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | U7 | El reproductor de Deezer se carga solo al pulsar «Escuchar» | web | ⚫ sin comprobación automática |
 | U8 | Pasar al disco anterior o siguiente desde la ficha | web | ⚫ sin comprobación automática |
 | U9 | Buscador con sugerencias de artistas y discos | web | ⚫ sin comprobación automática |
-| U10 | Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente | web | 🔴 no cumple |
+| U10 | Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente | web | 🟢 cumple |
 | E11 | Todos los años y meses con discos en los filtros, agrupados por año y con su número de dis | web | 🟢 cumple |
 | E12 | Filtros rápidos de fecha a la vista: recientes, esta semana, 30 y 90 días, este mes, este  | web | 🟢 cumple |

@@ -202,7 +202,8 @@ def main():
     desde_inicio = (dt.date(h.year + m // 12, m % 12 + 1, 1) - dt.timedelta(days=7)).isoformat()
     with open(os.path.join(base, "data/discos.json"), encoding="utf-8") as f:
         completo = json.load(f)
-    inicio = {**completo, "desde_inicio": desde_inicio, "discos": [x for x in completo["discos"] if x["fecha"] >= desde_inicio]}
+    inicio = {**completo, "desde_inicio": desde_inicio, "total": len(completo["discos"]),
+              "discos": [x for x in completo["discos"] if x["fecha"] >= desde_inicio]}
     with open(os.path.join(base, "data/inicio.json"), "w", encoding="utf-8") as f:
         json.dump(inicio, f, ensure_ascii=False, separators=(",", ":"))
     _precargar_portadas(base, salida, actualizado)

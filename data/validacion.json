@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-29T17:36:21+00:00",
+ "fecha": "2026-11-29T17:42:29+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -38,12 +38,10 @@
    "ok": 4
   },
   "validacion": {
-   "ok": 4,
-   "fallo": 1
+   "ok": 5
   },
   "web": {
-   "ok": 74,
-   "fallo": 2,
+   "ok": 76,
    "sin_comprobar": 20
   }
  },
@@ -363,7 +361,7 @@
    ]
   },
   "R39": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "Rendimiento",
    "comprobaciones": [
@@ -1104,7 +1102,7 @@
    ]
   },
   "K5": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "validacion",
    "texto": "Rendimiento móvil ≥ 90",
    "comprobaciones": [
@@ -1293,7 +1291,7 @@
    ]
   },
   "U10": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente",
    "comprobaciones": [
@@ -1627,18 +1625,18 @@
    "ejemplos": []
   },
   "rendimiento_movil": {
-   "estado": "fallo",
-   "valor": 74,
-   "detalle": "Lighthouse móvil 74 (mínimo 90) · 2026-11-29 · LCP 4.8 s · bloqueo 360 ms · 3439 elementos",
+   "estado": "ok",
+   "valor": 90,
+   "detalle": "Lighthouse móvil 90 (mínimo 90) · 2026-11-29 · LCP 3.0 s · bloqueo 220 ms · 2102 elementos",
    "ejemplos": [
     "fecha: 2026-11-29",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 4.8 s",
-    "tbt: 360 ms",
+    "lcp: 3.0 s",
+    "tbt: 220 ms",
     "cls: 0",
     "fcp: 0.9 s",
-    "elementos: 3439",
-    "peso: Total size was 2,122 KiB"
+    "elementos: 2102",
+    "peso: Total size was 1,196 KiB"
    ]
   },
   "web_publicada": {
@@ -1832,15 +1830,13 @@
   },
   "W8": {
    "total": 18,
-   "ok": 6,
+   "ok": 8,
    "faltan": [
     "U4",
     "U5",
     "U7",
     "U8",
     "U9",
-    "U10",
-    "R39",
     "B6",
     "E5",
     "E10",
@@ -1851,10 +1847,10 @@
   }
  },
  "totales": {
-  "ok": 122,
+  "ok": 125,
   "aviso": 3,
   "sin_comprobar": 29,
-  "fallo": 5
+  "fallo": 2
  },
  "avisos_historial": [
   "fuente «americanauk»: 48 → 385",
