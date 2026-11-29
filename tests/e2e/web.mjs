@@ -157,6 +157,14 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(w1.interes, 'interés en puntos (1 a 5) en cada tarjeta', 'B5');
   comprobar(w1.tonos.length <= 1, `paleta sobria: un solo color de acento en la interfaz (tonos: ${w1.tonos.join(', ') || 'ninguno'})`, 'I2');
   comprobar(w1.unH2 && w1.separadas && w1.jerarquia, 'jerarquía: un título por sección, secciones separadas, tamaños de letra en orden', 'I3');
+  // "Imprescindibles del mes" (F7): todas cumplen la regla (nota y nº de reseñas de data/config.yaml)
+  const imps = await p.evaluate(async () => { const x = await (await fetch('data/discos.json')).json(); const r = x.imprescindible;
+    const ids = [...document.querySelectorAll('[data-seccion="imprescindibles"] .tarjeta')].map(t => t.dataset.id);
+    const hayMes = m => x.discos.some(d => d.fecha.startsWith(m) && d.fecha <= x.actualizado && d.nota >= r.nota && d.n_notas >= r.resenas);
+    const mes = x.actualizado.slice(0, 7), ant = new Date(x.actualizado + 'T12:00:00Z'); ant.setUTCMonth(ant.getUTCMonth() - 1);
+    return { n: ids.length, bien: ids.filter(i => { const d = x.discos.find(y => y.id === i); return d.nota >= r.nota && d.n_notas >= r.resenas; }).length,
+      deberia: hayMes(mes) || hayMes(ant.toISOString().slice(0, 7)) }; });
+  comprobar(imps.deberia ? imps.n > 0 && imps.bien === imps.n : imps.n === 0, `"Imprescindibles del mes" en la portada (${imps.bien}/${imps.n})`, 'F7');
   // "Mejores notas recientes" con la nota ponderada por el nº de reseñas: una sola reseña de 10 no pasa delante
   const ordenNotas = await p.evaluate(async () => {
     const datos = await (await fetch('data/discos.json')).json(), { media, peso } = datos.ponderacion;
@@ -255,10 +263,35 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   await p.waitForTimeout(300);
   comprobar(await p.locator('#selAnio:not([hidden])').count() === 1, 'lo mejor del año muestra selector de año');
   await capturar('lo-mejor');
-  // ---- aceptación del ranking (W3, estilo AOTY): lista numerada con portada, nota y nº de reseñas
-  const ranking = await p.evaluate(() => { const f = [...document.querySelectorAll('.ranking-disco')].slice(0, 10);
-    return { n: f.length, completas: f.filter(x => x.querySelector('.puesto') && x.querySelector('.nota-caja') && /reseña/i.test(x.innerText)).length }; });
-  aceptacion(ranking.n > 0 && ranking.completas === ranking.n, `lo mejor: lista numerada con nota y nº de reseñas (${ranking.completas}/${ranking.n})`, 'F1');
+  // ---- W3 (estilo AOTY): lista numerada con portada, nota y nº de reseñas; periodos; imprescindibles
+  const datosW3 = await p.evaluate(async () => { const x = await (await fetch('data/discos.json')).json();
+    return { por: Object.fromEntries(x.discos.map(d => [d.id, d])), regla: x.imprescindible, hoy: x.actualizado }; });
+  const esImp = d => d.nota != null && d.nota >= datosW3.regla.nota && d.n_notas >= datosW3.regla.resenas;
+  const filasRanking = () => p.evaluate(() => [...document.querySelectorAll('.ranking-disco')].map(x => ({ id: x.dataset.id,
+    puesto: x.querySelector('.puesto')?.textContent.trim(), portada: !!x.querySelector('.portada'), nota: !!x.querySelector('.nota-caja'),
+    resenas: /\d/.test(x.querySelector('.r-nota small')?.textContent || ''), imp: !!x.querySelector('.imprescindible') })));
+  let filas = await filasRanking();
+  comprobar(await p.evaluate(() => document.querySelector('#anio').value) === datosW3.hoy.slice(0, 4), 'lo mejor abre en el año en curso', 'F1');
+  comprobar(filas.length >= 10 && filas.every((f, i) => f.puesto === String(i + 1) && f.portada && f.resenas) && filas.filter(f => f.nota).length >= filas.length * 0.8,
+    `lo mejor del año: lista numerada con portada, nota y nº de reseñas (${filas.length} discos, ${filas.filter(f => f.nota).length} con nota)`, 'F1');
+  comprobar(filas.every(f => f.imp === esImp(datosW3.por[f.id])), `"Imprescindible" exactamente en los discos que cumplen la regla (${filas.filter(f => f.imp).length})`, 'F7');
+  await p.click('.periodos button[data-periodo="mes"]'); await p.waitForTimeout(250);
+  const mesSel = await p.inputValue('#mesRanking').catch(() => '');
+  filas = await filasRanking();
+  comprobar(mesSel && filas.length > 0 && filas.every(f => datosW3.por[f.id].fecha.startsWith(mesSel)) && p.url().includes('periodo=mes'),
+    `lo mejor del mes: solo discos de ${mesSel} (${filas.length})`, 'F3');
+  await p.click('.periodos button[data-periodo="semana"]'); await p.waitForTimeout(250);
+  filas = await filasRanking();
+  const fechasSem = filas.map(f => datosW3.por[f.id].fecha).sort();
+  comprobar(filas.length > 0 && (Date.parse(fechasSem[fechasSem.length - 1]) - Date.parse(fechasSem[0])) <= 6 * 864e5,
+    `lo mejor de la semana: discos de una sola semana (${filas.length})`, 'F3');
+  await p.click('.periodos button[data-periodo="anio"]'); await p.waitForTimeout(250);
+  // un enlace directo a "Lo mejor" (sin año) abre el año en curso con su lista
+  const urlAntes = p.url();
+  await p.goto(BASE + '?orden=mejor', { waitUntil: 'networkidle' });
+  comprobar(await p.locator('.ranking-disco').count() >= 10 && (await p.inputValue('#anio')) === datosW3.hoy.slice(0, 4),
+    'un enlace a "Lo mejor" sin año abre el año en curso con su lista', 'F1');
+  await p.goto(urlAntes, { waitUntil: 'networkidle' });
 
   // calendario
   await p.selectOption('#orden', 'calendario');

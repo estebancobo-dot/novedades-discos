@@ -153,6 +153,8 @@ function leerURL() {
   estado.destacados = p.get("dest") === "1";
   estado.milista = p.get("milista") === "1";
   estado.anio = p.get("anio") || "";
+  estado.periodo = ["mes", "semana"].includes(p.get("periodo")) ? p.get("periodo") : "anio";
+  estado.mesRanking = p.get("mes") || "";
   estado.lang = IDIOMAS.includes(p.get("lang")) ? p.get("lang") : "";
 }
 function urlEstado() {
@@ -167,6 +169,8 @@ function urlEstado() {
   if (estado.destacados) p.set("dest", "1");
   if (estado.milista) p.set("milista", "1");
   if (estado.orden === "mejor" && estado.anio) p.set("anio", estado.anio);
+  if (estado.orden === "mejor" && estado.periodo !== "anio") p.set("periodo", estado.periodo);
+  if (estado.orden === "mejor" && estado.periodo === "mes" && estado.mesRanking) p.set("mes", estado.mesRanking);
   if (estado.lang) p.set("lang", LANG);           // el enlace con idioma lo conserva
   const qs = p.toString();
   return qs ? "?" + qs : location.pathname;
@@ -341,6 +345,13 @@ function pintar() {
     const conNota = publ.filter(d => d.nota != null && d.fecha >= haceUnMes).sort((a, b) => ponderada(b) - ponderada(a) || b.n_notas - a.n_notas).slice(0, 8);
     if (conNota.length) html += `<section class="bloque" data-seccion="mejores-notas"><h2><span>${t("inicio.mejores_notas")}</span>${verTodo({ orden: "nota" })}</h2>
       <ol class="lista-notas">${conNota.map(d => filaCompacta(d, true)).join("")}</ol></section>`;
+    // 1 bis. Imprescindibles del mes (F7): nota alta con un mínimo de reseñas; si este mes aún no hay, los del anterior
+    const mesActual = HOY.slice(0, 7), mesAnterior = restarMeses(HOY, 1).slice(0, 7);
+    let mesImp = mesActual, imp = publ.filter(d => d.fecha.startsWith(mesActual) && imprescindible(d));
+    if (!imp.length) { mesImp = mesAnterior; imp = publ.filter(d => d.fecha.startsWith(mesAnterior) && imprescindible(d)); }
+    imp = imp.sort((a, b) => b.puntos - a.puntos).slice(0, 8);
+    if (imp.length) html += `<section class="semana" data-seccion="imprescindibles"><h2><span>${esc(t("inicio.imprescindibles", { mes: FMT.mesLargo.format(comoFecha(mesImp + "-01")) }))}</span><span>${imp.length} ${verTodo({ orden: "mejor", anio: mesImp.slice(0, 4), periodo: "mes", mesRanking: mesImp })}</span></h2>
+      <div class="rejilla">${imp.map(tarjeta).join("")}</div></section>`;
     // 2 bis. Discos a seguir: la frase de su mejor reseña
     const aSeguir = publ.filter(d => d.cita && d.fecha >= haceUnMes)
       .sort((a, b) => (b.cita.n ?? 0) - (a.cita.n ?? 0) || b.puntos - a.puntos).slice(0, 4);
@@ -415,16 +426,71 @@ function pintarCalendario(lista, main) {
   pintarMeses([]);
 }
 
+// Año de "Lo mejor" por defecto: el año en curso (no el que viene, que aún no tiene reseñas).
+function anioPorDefecto() {
+  return DATOS.mejores?.[HOY.slice(0, 4)] ? HOY.slice(0, 4) : Object.keys(DATOS.mejores || {}).sort().reverse()[0] || HOY.slice(0, 4);
+}
+
+// "Imprescindible" (F7, como los must-hear de AOTY): nota media alta con un mínimo de reseñas (data/config.yaml).
+function imprescindible(d) {
+  const r = DATOS.imprescindible || { nota: 8, resenas: 3 };
+  return d.nota != null && d.nota >= r.nota && d.n_notas >= r.resenas;
+}
+const ETIQUETA_IMPRESCINDIBLE = () => `<span class="imprescindible">${t("mejores.imprescindible")}</span>`;
+
+// Fila del ranking (F1, estilo AOTY): puesto, portada, título y artista, fecha y estilo, nota y nº de reseñas.
+function filaRanking(d, i) {
+  const estilo = d.subgeneros.slice(0, 2).map(nombreSub).join(" · ");
+  return `<li><button class="abre-ficha ranking-disco" data-id="${esc(d.id)}">
+    <span class="puesto">${i + 1}</span><div class="portada">${portadaHTML(d)}</div>
+    <span class="r-texto"><b class="r-titulo">${esc(d.titulo)}</b><span class="r-artista">${esc(d.artista)}</span>
+      <span class="r-meta">${fechaCorta(d.fecha)}${estilo ? " · " + esc(estilo) : ""}</span>
+      ${imprescindible(d) ? ETIQUETA_IMPRESCINDIBLE() : ""}</span>
+    <span class="r-nota">${cajaNota(d)}<small>${d.n_notas ? t("resenas.n", { n: d.n_notas }) : t("resenas.n", { n: d.n_resenas })}</small>
+      ${d.listas?.length ? `<small>${t("mejores.en_listas", { n: d.listas.length })}</small>` : ""}</span>
+  </button></li>`;
+}
+
+// Lo mejor del año, de un mes o de la semana (F1, F3): por puntos (nota ponderada, listas, reseñas, fuentes).
+function pintarRanking(lista, main) {
+  const max = DATOS.ranking_max || { anio: 100, mes: 50, semana: 20 };
+  const meses = [...new Set(lista.filter(d => d.fecha <= HOY).map(d => d.fecha.slice(0, 7)))].sort();
+  if (estado.periodo === "mes" && !meses.includes(estado.mesRanking))
+    estado.mesRanking = meses.includes(HOY.slice(0, 7)) ? HOY.slice(0, 7) : meses[meses.length - 1] || "";
+  const semana = lunes([...lista].filter(d => d.fecha <= HOY).map(d => d.fecha).sort().pop() || HOY);
+  let ds = lista, titulo = t("mejores.titulo", { anio: String(estado.anio) });
+  if (estado.periodo === "mes") {
+    ds = lista.filter(d => d.fecha.startsWith(estado.mesRanking));
+    titulo = t("mejores.titulo_mes", { mes: FMT.mesAnio.format(comoFecha(estado.mesRanking + "-01")) });
+  } else if (estado.periodo === "semana") {
+    ds = lista.filter(d => d.fecha >= semana && d.fecha <= finSemana(semana));
+    titulo = t("mejores.titulo_semana", { fecha: fechaLarga(semana) });
+  }
+  // en un periodo corto solo cuentan los discos con alguna reseña o lista (si no, el orden no dice nada)
+  const orden = ds.filter(d => estado.periodo === "anio" || d.n_resenas || d.listas?.length)
+    .sort((a, b) => b.puntos - a.puntos || b.fecha.localeCompare(a.fecha)).slice(0, max[estado.periodo] || 50);
+  const r = DATOS.imprescindible || { nota: 8, resenas: 3 };
+  const boton = (p, txt) => `<button data-periodo="${p}" aria-pressed="${estado.periodo === p}">${txt}</button>`;
+  main.innerHTML = `<section class="semana" data-seccion="ranking"><h2><span>${esc(titulo)}</span><span>${t("mejores.top", { n: orden.length })}</span></h2>
+    <div class="periodos" role="group" aria-label="${t("mejores.periodo")}">
+      ${boton("anio", t("mejores.anio"))}${boton("mes", t("mejores.mes"))}${boton("semana", t("mejores.semana"))}
+      ${estado.periodo === "mes" ? `<label class="orden"><span class="sr">${t("mejores.mes")}</span><select id="mesRanking">${meses.slice().reverse().map(m =>
+        `<option value="${m}"${m === estado.mesRanking ? " selected" : ""}>${esc(FMT.mesAnio.format(comoFecha(m + "-01")))}</option>`).join("")}</select></label>` : ""}
+    </div>
+    <p class="aviso">${t("mejores.orden")} ${t("mejores.imprescindible_def", { nota: nota1(r.nota), n: r.resenas })}</p>
+    ${orden.length ? `<ol class="ranking-lista">${orden.map(filaRanking).join("")}</ol>` : `<p class="estado">${t("mejores.sin_discos")}</p>`}</section>`;
+  main.querySelector(".periodos").onclick = e => {
+    const b = e.target.closest("button[data-periodo]"); if (!b) return;
+    estado.periodo = b.dataset.periodo; actualizar();
+  };
+  const sel = main.querySelector("#mesRanking");
+  if (sel) sel.onchange = () => { estado.mesRanking = sel.value; actualizar(); };
+}
+
 function pintarMejores(lista, main) {
   const info = DATOS.mejores?.[estado.anio] || {};
   pintarMeses([]);
-  if (info.tipo === "discos") {
-    const orden = [...lista].sort((a, b) => b.puntos - a.puntos || b.fecha.localeCompare(a.fecha)).slice(0, 100);
-    main.innerHTML = `<section class="semana"><h2><span>${t("mejores.titulo", { anio: String(estado.anio) })}</span><span>${t("mejores.top", { n: orden.length })}</span></h2>
-      <p class="aviso">${t("mejores.orden")}</p>
-      <div class="rejilla">${orden.map((d, i) => tarjeta(d).replace('<div class="portada">', `<div class="portada"><span class="puesto">${i + 1}</span>`)).join("")}</div></section>`;
-    return;
-  }
+  if (info.tipo === "discos") { pintarRanking(lista, main); return; }
   const filas = (info.lista || []).filter(e => estado.familia === "todas" || (e.familias || []).includes(estado.familia))
     .filter(e => !estado.q || norm(`${e.artista} ${e.titulo}`).includes(norm(estado.q)));
   main.innerHTML = `<section class="semana"><h2><span>${t("mejores.titulo", { anio: String(estado.anio) })}</span><span>${filas.length}</span></h2>
@@ -473,6 +539,7 @@ function contarFiltros() {
   $("#btnDest").setAttribute("aria-pressed", estado.destacados);
   $("#orden").value = estado.orden;
   $("#selAnio").hidden = estado.orden !== "mejor";
+  if (estado.orden === "mejor" && estado.anio) $("#anio").value = estado.anio;
   $("#vRejilla").setAttribute("aria-pressed", VISTA === "rejilla");
   $("#vLista").setAttribute("aria-pressed", VISTA === "lista");
 }
@@ -717,7 +784,7 @@ function eventos() {
   $("#limpiar").onclick = () => { estado.subs.clear(); estado.sello = ""; estado.hasta = ""; estado.desde = restarMeses(HOY, 5); actualizar(); };
   $("#orden").onchange = e => {
     estado.orden = e.target.value; estado.tandas = 1;
-    if (estado.orden === "mejor" && !estado.anio) estado.anio = Object.keys(DATOS.mejores || {}).sort().reverse()[0] || HOY.slice(0, 4);
+    if (estado.orden === "mejor" && !estado.anio) estado.anio = anioPorDefecto();
     actualizar();
   };
   $("#anio").value = estado.anio || $("#anio").value;
@@ -752,6 +819,7 @@ Promise.all([fetch("data/discos.json", { cache: "no-cache" })
     aplicarTextos();
     $("#anio").innerHTML = Object.keys(datos.mejores || {}).sort().reverse().map(a => `<option>${a}</option>`).join("");
     leerURL();
+    if (estado.orden === "mejor" && !DATOS.mejores?.[estado.anio]) estado.anio = anioPorDefecto();   // enlace sin año (o con uno sin datos)
     if (estado.anio) $("#anio").value = estado.anio;
     eventos(); actualizar();
     const m = location.hash.match(/disco=([^&]+)/);

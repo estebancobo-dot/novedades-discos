@@ -15,13 +15,13 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | estudio | 2 | 0 | 0 | 0 | 0 |
 | fuentes | 12 | 1 | 0 | 0 | 4 |
 | informe | 1 | 0 | 0 | 0 | 0 |
-| procesos | 9 | 3 | 1 | 0 | 2 |
+| procesos | 10 | 3 | 0 | 0 | 2 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 4 | 0 | 0 | 0 | 1 |
-| web | 59 | 0 | 1 | 0 | 24 |
+| web | 62 | 0 | 0 | 0 | 22 |
 
-**Total: 147 requisitos** · cumplen 104 · aviso 4 · no cumplen 5 · sin datos 0 · sin comprobación 34
+**Total: 147 requisitos** · cumplen 108 · aviso 4 · no cumplen 3 · sin datos 0 · sin comprobación 32
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -51,7 +51,6 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
     - enlace_escucha: 79.5 % (mínimo 80 %)
 - 🔴 **cobertura_portadas**: mínimo 95 % — 87.8
 - 🔴 **canciones**: 0 de 4013 fichas con lista de canciones — 0.0
-- 🔴 **sin_secretos**: error al comprobar: FileNotFoundError: [Errno 2] No such file or directory: '/home/user/novedades-discos/site/d/aether-realm-season-of-bloodshed.html' — None
 - 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas (revisar la regla) — 2
     - Laurelyn Dossett – How Many Moons?: EP según MusicBrainz
     - The Darkness – Crock of Hits: clasificación: fuente mixta y ningún subgénero de la taxonom
@@ -77,7 +76,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 |---|---|---|
 | W1 | 🟢 20 de 20 | — |
 | W2 | 🟢 20 de 20 | — |
-| W3 | 0 de 3 | F1, F3, F7 |
+| W3 | 🟢 3 de 3 | — |
 | W4 | 0 de 2 | J1, P1 |
 | W5 | 0 de 5 | D1, D4, G2, G3, G4 |
 | W6 | 0 de 5 | C10, C11, E1, E9, J3 |
@@ -127,7 +126,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R37 | Persistencia, tolerancia a fallos, reanudar | procesos | 🟢 cumple |
 | R38 | Escenarios nominales, de borde, esquina y error | procesos | 🟢 cumple |
 | R39 | Rendimiento | web | ⚫ sin comprobación automática |
-| R40 | Secretos fuera del chat y del código | procesos | 🔴 no cumple |
+| R40 | Secretos fuera del chat y del código | procesos | 🟢 cumple |
 | M1 | El informe debe dar: discos por familia y subgénero, % con subgénero, % en Bandcamp, disco | informe | 🟢 cumple |
 | M2 | Subgéneros "frontera" (country-blues, southern-gospel, heartland-rock; melodic-metal, powe | clasificacion | 🟢 cumple |
 | M3 | Un disco puede tener varios subgéneros | clasificacion | 🟢 cumple |
@@ -191,13 +190,13 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | E8 | Vista de galería y de lista compacta | web | 🟢 cumple |
 | E9 | Tabla de todos los lanzamientos, ordenable por artista, disco, sello, género y nota | web | ⚫ sin comprobación automática |
 | E10 | Agrupar por día con una línea de tiempo para saltar de fecha | web | ⚫ sin comprobación automática |
-| F1 | Lo mejor del año: lista numerada con portada, nota, nº de reseñas | web | 🔴 no cumple |
+| F1 | Lo mejor del año: lista numerada con portada, nota, nº de reseñas | web | 🟢 cumple |
 | F2 | Por familia | web | 🟢 cumple |
-| F3 | Lo mejor del mes y de la semana | web | ⚫ sin comprobación automática |
+| F3 | Lo mejor del mes y de la semana | web | 🟢 cumple |
 | F4 | Listas de fin de año de la prensa (2019–2025) | web | 🟢 cumple |
 | F5 | Orden ponderado por nº de reseñas (que un disco con 1 reseña no gane) | web | 🟢 cumple |
 | F6 | Opción "un disco por artista" en los rankings | web | ⚫ sin comprobación automática |
-| F7 | "Imprescindibles" del mes (los de mejor nota con un mínimo de reseñas) | web | ⚫ sin comprobación automática |
+| F7 | "Imprescindibles" del mes (los de mejor nota con un mínimo de reseñas) | web | 🟢 cumple |
 | F8 | "Tal día como hoy": discos que cumplen años | web | ⚫ sin comprobación automática |
 | G1 | Escuchar luego | web | 🟢 cumple |
 | G2 | Escuchados | web | ⚫ sin comprobación automática |

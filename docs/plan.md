@@ -40,8 +40,8 @@ Action lo marca en rojo y no publica en silencio.
 |---|---|---|---|
 | W1 | Portada y tarjeta (estilo New Music Tracker); identidad propia | A1–A11, B1–B5, I1–I4 | ✅ publicada (#12); los 6 que faltaban (A3, A8, A10, B5, I2, I3) hechos en la rama: 20 de 20 |
 | W1 | (añadido) Nombre propio "Cara A" / "Side A" y logo | L6 | ✅ |
-| W2 | Página del disco (estilo Metacritic / AnyDecentMusic) **y web en español e inglés** | C1–C7, C13, C15–C19, J2, L1–L5 | 🟡 19 de 20: falta J2 (frase de cada reseña), llega con la recogida del 29-nov; luego se publica |
-| W3 | Rankings numerados, imprescindibles del mes, mejor de la semana | F1, F3, F7 | ❌ |
+| W2 | Página del disco (estilo Metacritic / AnyDecentMusic) **y web en español e inglés** | C1–C7, C13, C15–C19, J2, L1–L5 | ✅ 20 de 20, publicada (#13, 29-nov) |
+| W3 | Rankings numerados, imprescindibles del mes, mejor de la semana | F1, F3, F7 | ✅ 3 de 3 (29-nov) |
 | W4 | Portadas al 95 %; años por plantilla (cargar 2025 = cambiar un número) | J1, P1 | ❌ |
 | W5 | Artista, seguir, escuchados, favoritos | D1, D4, G2–G4 | ❌ |
 | W6 | Canciones, más del artista, semana / 30 / 90 días, tabla ordenable | C10, C11, E1, E9, J3 | ❌ |

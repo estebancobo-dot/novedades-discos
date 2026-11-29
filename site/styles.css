@@ -445,3 +445,25 @@ main#contenido { min-height: 100vh; }
 .resena-tarjeta[hidden] { display: none; }
 .f-cuerpo .chips button.chip { color: var(--tinta); }
 .f-cuerpo .chips button.chip:hover { border-color: var(--acento); }
+
+/* ---- W3: rankings numerados (estilo AOTY), periodos e imprescindibles */
+.periodos { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0 10px; }
+.periodos button { border: 1px solid var(--linea); background: var(--superficie); color: var(--tinta); border-radius: 999px;
+  padding: 6px 14px; font: inherit; font-size: 13px; cursor: pointer; min-height: 34px; }
+.periodos button[aria-pressed="true"] { background: var(--tinta); color: var(--superficie); border-color: var(--tinta); }
+.ranking-lista { list-style: none; margin: 0; padding: 0; }
+.ranking-lista li { border-bottom: 1px solid var(--linea); }
+.ranking-disco { display: grid; grid-template-columns: 30px 64px 1fr auto; gap: 12px; align-items: center; width: 100%;
+  padding: 10px 0; background: none; border: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.ranking-disco .puesto { position: static; background: none; color: var(--tinta-suave); font-family: var(--serif);
+  font-size: 20px; font-weight: 700; text-align: right; box-shadow: none; padding: 0; min-width: 0; height: auto; }
+.ranking-disco .portada { width: 64px; border-radius: 6px; }
+.r-texto { display: flex; flex-direction: column; min-width: 0; }
+.r-titulo { font-family: var(--serif); font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.r-artista { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.r-meta { font-size: 12px; color: var(--tinta-suave); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.r-nota { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.r-nota small { font-size: 11px; color: var(--tinta-suave); white-space: nowrap; }
+.imprescindible { align-self: flex-start; margin-top: 3px; font-size: 11px; font-weight: 700; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--acento); border: 1px solid var(--acento); border-radius: 4px; padding: 1px 6px; }
+@media (min-width: 760px) { .ranking-disco { grid-template-columns: 40px 80px 1fr auto; } .ranking-disco .portada { width: 80px; } }

@@ -153,5 +153,19 @@
   "ficha.f_neg": "Negativas ({n})",
   "tarjeta.interes": "Interés: {n} de 5",
   "inicio.ver_todo": "Ver todo ›",
-  "inicio.a_seguir": "Discos a seguir"
+  "inicio.a_seguir": "Discos a seguir",
+  "mejores.periodo": "Periodo",
+  "mejores.anio": "Año",
+  "mejores.mes": "Mes",
+  "mejores.semana": "Semana",
+  "mejores.titulo_mes": "Lo mejor de {mes}",
+  "mejores.titulo_semana": "Lo mejor de la semana del {fecha}",
+  "mejores.imprescindible": "Imprescindible",
+  "mejores.imprescindible_def": "Imprescindible: nota media de {nota} o más con al menos {n} reseñas.",
+  "mejores.sin_discos": "No hay discos con reseñas en este periodo.",
+  "inicio.imprescindibles": "Imprescindibles de {mes}",
+  "mejores.en_listas": {
+    "one": "en {n} lista",
+    "other": "en {n} listas"
+  }
 }
