@@ -81,7 +81,8 @@ _CAMPOS_FECHA = ("fecha", "fecha_publicacion")
 
 def _huella(cfg: dict, lectura_desde: dt.date) -> str:
     """Cambia si cambia la definición de la fuente o el tramo de fechas a leer."""
-    return hashlib.sha1(json.dumps([cfg, lectura_desde.isoformat()], sort_keys=True, default=str).encode()).hexdigest()
+    from .lectores import VERSION_LECTURA     # y si cambia lo que sacan los lectores (VERSION_LECTURA)
+    return hashlib.sha1(json.dumps([cfg, lectura_desde.isoformat(), VERSION_LECTURA], sort_keys=True, default=str).encode()).hexdigest()
 
 
 def guardar_lectura(carpeta: str, res: ResultadoFuente, huella: str) -> None:
@@ -490,7 +491,7 @@ def _anadir_fuente(disco, it: Item, por_id):
                                  "fecha": _iso(it.fecha_publicacion or (it.fecha if it.fecha_tipo != "lanzamiento" else None))})
     if f.get("rol") == "resena" and not it.resenas_extra:
         if not it.frase and it.extra:       # lectores de páginas: la descripción de la entrada
-            it.frase = primera_frase(it.extra)
+            it.frase = primera_frase(it.extra, quitar=f.get("frase_quitar"), artista=it.artista, titulo=it.titulo)
         previa = next((r for r in disco["resenas"] if r["fuente"] == f["id"]), None)
         if not previa:
             disco["resenas"].append({"fuente": f["id"], "nombre": f["nombre"], "url": it.url, "nota": it.nota,

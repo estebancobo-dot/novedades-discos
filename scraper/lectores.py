@@ -338,7 +338,7 @@ def leer_rss(nav, cfg, hoy, desde=None) -> ResultadoFuente:
                         it.nota = limpiar(mn.groupdict().get("nota") or mn.group(0))
                 _aplicar_campos(it, cfg.get("campos_contenido"), texto_cont, hoy)
                 if cfg.get("rol") == "resena":
-                    it.frase = primera_frase(extracto)
+                    it.frase = primera_frase(extracto, quitar=cfg.get("frase_quitar"), artista=it.artista, titulo=it.titulo)
                 res.items.append(it)
                 break
         if _todo_antiguo(fechas_pag, desde):
@@ -385,13 +385,29 @@ _RX_METADATO = re.compile(r"(?i)^(rating|score|label|release[ds]?(?: date)?|out 
                           r"producer|produced by|written by|by)\b[^.]{0,80}\.?$|^\W*\d(?:\.\d)?\s*/\s*\d+")
 
 
-def primera_frase(texto: str | None, minimo: int = 60, maximo: int = 280) -> str | None:
+# Cambia este número cuando cambie lo que los lectores sacan de cada entrada: las lecturas guardadas
+# (data/cache/lecturas/) dejan de valer y se vuelven a leer (2: frase de las reseñas).
+VERSION_LECTURA = 2
+
+
+def primera_frase(texto: str | None, minimo: int = 60, maximo: int = 280, quitar: str | None = None,
+                  artista: str | None = None, titulo: str | None = None) -> str | None:
     """Primeras frases del extracto de una reseña (lo que el propio medio publica en su RSS), sin datos de
-    ficha ("Label: …", "Rating: 4/5") ni colas ("The post … appeared first on …"). Hasta `maximo` letras."""
+    ficha ("Label: …", "Rating: 4/5"), sin el artista y el título repetidos al principio, sin colas
+    ("The post … appeared first on …") y sin lo que diga `quitar` (frase_quitar de la fuente). Hasta `maximo` letras."""
     if not texto:
         return None
     t = re.sub(r"\s+", " ", html.unescape(texto)).strip()
     t = _RX_COLA.sub("", t).strip()
+    if quitar:
+        t = re.sub(quitar, "", t, count=1).strip()
+    for _ in range(3):                       # "Pine Tree Junction Backyard Tales It's not every day…"
+        antes = t
+        for x in (artista, titulo):
+            if x and len(x) > 1 and t[:len(x)].lower() == x.lower():
+                t = t[len(x):].lstrip(" –—-:|,.")
+        if t == antes:
+            break
     frases = [f.strip() for f in re.split(r"(?<=[.!?…])\s+(?=[\"“‘'(A-Z0-9])", t) if f.strip()]
     salida = ""
     for f in frases:

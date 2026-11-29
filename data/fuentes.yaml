@@ -313,6 +313,7 @@ fuentes:
   web: https://www.getreadytorock.me.uk
   familia: hardrock
   rol: resena
+  frase_quitar: '^[^\[]{0,60}\[\s*Release date[^\]]*\]\s*'   # datos de ficha al principio del extracto
   lector: rss
   urls: [https://www.getreadytorock.me.uk/blog/feed/]
   paginacion: {plantilla: "https://www.getreadytorock.me.uk/blog/feed/?paged={n}", desde: 2, hasta: 60}
@@ -593,6 +594,7 @@ fuentes:
   familia: synthdark
   rol: resena
   mixta: true
+  frase_quitar: '^.*?\bAuthor:\s*(?:[^()]{0,40}\([^)]*\)|\S+(?:\s+\S+)?)\s*'   # datos de ficha al principio del extracto
   lector: rss
   urls: [https://www.regenmag.com/category/reviews/feed/]
   paginacion: {plantilla: "https://www.regenmag.com/category/reviews/feed/?paged={n}", desde: 2, hasta: 15}
