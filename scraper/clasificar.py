@@ -20,6 +20,7 @@ from .config import cargar_config, cargar_yaml, ruta
 from .consolidar import ampliaciones, motivo_no_nuevo, unir_duplicados
 from .util import normalizar
 
+# Puntos por origen de la etiqueta: los de data/taxonomia.yaml (reglas.pesos_origen); estos, si faltan.
 PESOS = {"fuente": 3, "bandcamp": 2, "musicbrainz_top": 2, "musicbrainz": 1, "descripcion": 2, "categoria": 1,
          "discogs": 3, "wikidata": 2, "lastfm": 2, "itunes": 1}
 CAMPOS_CSV = ["etiqueta", "subgenero", "origen", "fecha", "veces", "ejemplo", "nota"]
@@ -28,6 +29,7 @@ CAMPOS_CSV = ["etiqueta", "subgenero", "origen", "fecha", "veces", "ejemplo", "n
 class Taxonomia:
     def __init__(self, datos: dict):
         self.reglas = datos.get("reglas", {})
+        self.pesos = {**PESOS, **(self.reglas.get("pesos_origen") or {})}
         self.sub: dict[str, dict] = {}
         self.alias: dict[str, set[str]] = defaultdict(set)
         self.genericas: dict[str, str] = {}
@@ -118,17 +120,17 @@ def clasificar_disco(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter
                 continue
             if n in tax.alias:
                 for s in tax.alias[n]:
-                    puntos[s] += PESOS.get(origen, 1)
+                    puntos[s] += tax.pesos.get(origen, 1)
                 reconocida = True
             elif n in tax.genericas:
                 familias_gen.add(tax.genericas[n])
-                if PESOS.get(origen, 1) >= 2:
+                if tax.pesos.get(origen, 1) >= 2:
                     familias_gen_fuertes.add(tax.genericas[n])
                 reconocida = True
             elif n in mapeo and mapeo[n]["subgenero"] not in ("pendiente", ""):
                 for s in mapeo[n]["subgenero"].split("|"):
                     if s in tax.sub:
-                        puntos[s] += PESOS.get(origen, 1)
+                        puntos[s] += tax.pesos.get(origen, 1)
                 reconocida = True
         if not reconocida:
             n = normalizar(etiqueta)
@@ -141,12 +143,30 @@ def clasificar_disco(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter
         for texto in d.get("descripciones", []):
             for m in set(tax.rx_texto.findall(normalizar(texto))):
                 for s in tax.alias[m]:
-                    puntos[s] += PESOS["descripcion"]
+                    puntos[s] += tax.pesos["descripcion"]
     maxs = int(tax.reglas.get("max_subgeneros", 4))
-    subs = [s for s, _ in sorted(puntos.items(), key=lambda kv: (-kv[1], kv[0]))][:maxs]
+    # Un subgénero secundario necesita al menos esta parte del apoyo del principal: una etiqueta suelta
+    # de MusicBrainz ("classic rock" en un disco de black metal) no basta (reglas.apoyo_minimo_relativo).
+    tope = max(puntos.values(), default=0) * float(tax.reglas.get("apoyo_minimo_relativo", 0))
+    orden = [s for s, _ in sorted(puntos.items(), key=lambda kv: (-kv[1], kv[0]))]
+    subs = [s for s in orden if puntos[s] >= tope][:maxs]
+    # si solo quedan subgéneros frontera (que no bastan para entrar), se conserva el mejor de los demás: en un
+    # disco de power metal, "heavy metal" dice a qué familia pertenece aunque tenga menos apoyo (Temperance, 29-nov)
+    if subs and all(tax.sub[s]["frontera"] for s in subs):
+        otro = next((s for s in orden if not tax.sub[s]["frontera"]), None)
+        if otro:
+            subs = (subs + [otro])[:maxs] if len(subs) < maxs else subs[:maxs - 1] + [otro]
     suman = set(tax.reglas.get("genericas_suman_familia") or [])
     return {"subgeneros": subs, "familias_genericas": sorted(familias_gen),
-            "familias_suman": sorted(familias_gen_fuertes & suman)}
+            "familias_suman": sorted(familias_gen_fuertes & suman), "puntos": dict(puntos)}
+
+
+def descarta_tipo_deezer(d: dict, min_resenas_album: int = 2) -> bool:
+    """Deezer dice "single" o "EP" y nada lo contradice. Si varias fuentes reseñan el disco como álbum, Deezer
+    suele haber encontrado el sencillo de adelanto con el mismo título: no se descarta."""
+    tipo = (d.get("deezer") or {}).get("tipo")
+    n_resenas = len({r["fuente"].split(":")[0] for r in d.get("resenas", [])})
+    return tipo in ("ep", "single") and not d.get("tipo_verificado") and n_resenas < min_resenas_album
 
 
 def main():
@@ -192,11 +212,17 @@ def main():
     tax.ignorar.discard("")
     desconocidas, ejemplo = Counter(), {}
     quedan = []
+    rx_no_disco = re.compile(config["reglas"]["no_es_disco"]) if config["reglas"].get("no_es_disco") else None
+    min_resenas_album = int(config["reglas"].get("resenas_que_confirman_album", 2))
     for d in discos:
         if not (ventana[0] <= d["fecha"] <= ventana[1]):
             descartados.append({"artista": d["artista"], "titulo": d["titulo"], "fuentes": [x["id"] for x in d["fuentes"]],
                                 "motivo": f"clasificación: fuera de la ventana {ventana[0]} – {ventana[1]} ({d['fecha']})",
                                 "fecha": d["fecha"]})
+            continue
+        if rx_no_disco and rx_no_disco.search(f"{d['artista']} – {d['titulo']}"):     # también se mira en la recogida
+            descartados.append({"artista": d["artista"], "titulo": d["titulo"], "fuentes": [x["id"] for x in d["fuentes"]],
+                                "motivo": "no es un disco: titular de noticia (estreno, fichaje, anuncio)", "fecha": d["fecha"]})
             continue
         r = clasificar_disco(d, tax, mapeo, desconocidas, ejemplo)
         subs = r["subgeneros"]
@@ -211,7 +237,7 @@ def main():
             familias = set(r["familias_genericas"])
         motivo = None
         tipo_dz = (d.get("deezer") or {}).get("tipo")
-        if tipo_dz in ("ep", "single") and not d.get("tipo_verificado"):
+        if descarta_tipo_deezer(d, min_resenas_album):
             motivo = f"clasificación: {tipo_dz.upper()} según Deezer"
         elif d.get("requiere_subgenero"):
             por_defecto = {fuentes[x["id"]].get("familia_sin_subgenero") for x in d["fuentes"] if x["id"] in fuentes} - {None}

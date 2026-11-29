@@ -9,6 +9,13 @@
 
 reglas:
   max_subgeneros: 4
+  # Un subgénero secundario necesita al menos esta parte de los puntos del principal (0,5 = la mitad): una
+  # etiqueta suelta de MusicBrainz ("classic rock" en un disco de black metal) no basta. Medido con la muestra
+  # de referencia (data/revision_clasificacion.csv): de 37 a 41 de 45 bien, sin estropear ninguno.
+  apoyo_minimo_relativo: 0.5
+  # Puntos de cada etiqueta según de dónde viene (fuente = la web que anuncia o reseña el disco).
+  pesos_origen: {fuente: 3, discogs: 3, bandcamp: 2, musicbrainz_top: 2, musicbrainz: 1, descripcion: 2,
+                 categoria: 1, wikidata: 2, lastfm: 2, itunes: 1}
   # Un disco es "Destacado" con nota media >= este valor o con 3 reseñas o más.
   destacado_nota: 8.0
   # "Lo mejor del año": cuántas reseñas "imaginarias" con la nota media de todas se suman a cada
@@ -39,6 +46,9 @@ familias:
   country:
     nombre: Country / Americana / Folk
     nombre_corto: Country · Americana · Folk
+    nombre_en: "Country / Americana / Folk"
+    nombre_corto_en: "Country · Americana · Folk"
+    grupos_en: {"Country": "Country", "Americana": "Americana", "Bluegrass y old-time": "Bluegrass & old-time", "Folk": "Folk", "Fronteras": "Crossovers"}
     # Indican la familia pero no un subgénero concreto.
     genericas: [country, country music, country and western, country & western, c&w, nashville]
     grupos:
@@ -46,132 +56,164 @@ familias:
         traditional-country:
           nombre: Traditional country
           descripcion: "Country clásico de violín y steel guitar, y su revival neotradicional de los 80-90."
+          descripcion_en: "Classic fiddle-and-steel country and its neotraditional revival of the 80s and 90s."
           alias: [traditional country, classic country, neotraditional, neotraditional country, neo-traditional country, neo traditional country, old-school country, real country, traditional country music]
         honky-tonk:
           nombre: Honky-tonk
           descripcion: "Country de bar y baile: ritmo marcado, steel guitar y letras de desamor y alcohol."
+          descripcion_en: "Bar-room dance country: a strong beat, steel guitar and songs of heartbreak and drinking."
           alias: [honky tonk, honky-tonk, honkytonk, honky tonk country]
         outlaw-country:
           nombre: Outlaw country
           descripcion: "El country rebelde de los 70 (Waylon, Willie) y sus herederos: crudo y fuera de Nashville."
+          descripcion_en: "The rebel country of the 70s (Waylon, Willie) and its heirs: raw and outside Nashville."
           alias: [outlaw country, outlaw, outlaw music]
         bakersfield:
           nombre: Bakersfield
           descripcion: "Country eléctrico y seco de California (Buck Owens, Merle Haggard): Telecaster y twang."
+          descripcion_en: "Dry, electric California country (Buck Owens, Merle Haggard): Telecaster and twang."
           alias: [bakersfield, bakersfield sound]
         western-swing:
           nombre: Western swing
           descripcion: "Country bailable con swing y jazz de Texas y Oklahoma (Bob Wills)."
+          descripcion_en: "Danceable country with swing and jazz from Texas and Oklahoma (Bob Wills)."
           alias: [western swing]
         texas-red-dirt:
           nombre: Texas / Red Dirt
           descripcion: "Country de Texas y Oklahoma, entre el honky-tonk y el rock, con escena propia."
+          descripcion_en: "Texas and Oklahoma country, between honky-tonk and rock, with a scene of its own."
           alias: [texas country, red dirt, red dirt country, texas red dirt, red dirt music, texas music]
         country-pop:
           nombre: Country pop
           descripcion: "El country de las radios: producción pop y estribillos grandes."
+          descripcion_en: "Radio country: pop production and big choruses."
           alias: [country pop, country-pop, pop country, contemporary country, mainstream country, modern country, bro-country, bro country, nashville pop, new country]
         country-rock:
           nombre: Country rock
           descripcion: "Country con batería y guitarras eléctricas del rock (Eagles, Poco)."
+          descripcion_en: "Country with rock drums and electric guitars (Eagles, Poco)."
           alias: [country rock, country-rock, southern country rock]
         cosmic-country:
           nombre: Cosmic country
           descripcion: "Country con psicodelia y ambición progresiva (Gram Parsons, Sturgill Simpson)."
+          descripcion_en: "Country with psychedelia and progressive ambition (Gram Parsons, Sturgill Simpson)."
           alias: [cosmic country, progressive country, cosmic american music, psychedelic country, psych country]
         western:
           nombre: Western
           descripcion: "Canciones de vaqueros y del Oeste americano."
+          descripcion_en: "Cowboy songs and songs of the American West."
           alias: [western, cowboy, cowboy songs, cowboy music, western music, cowboy western]
       Americana:
         americana:
           nombre: Americana
           descripcion: "Raíces estadounidenses mezcladas: country, folk, rock, blues y soul con sensibilidad de autor."
+          descripcion_en: "Blended American roots: country, folk, rock, blues and soul with a songwriter's touch."
           alias: [americana, roots, roots music, american roots, american roots music, roots americana]
         alt-country:
           nombre: Alt-country
           descripcion: "Country alternativo nacido del punk y el indie (Uncle Tupelo, Whiskeytown)."
+          descripcion_en: "Alternative country born from punk and indie (Uncle Tupelo, Whiskeytown)."
           alias: [alt-country, alt country, alternative country, insurgent country, altcountry]
         roots-rock:
           nombre: Roots rock
           descripcion: "Rock de raíces: directo, terrenal, cercano al country y al blues."
+          descripcion_en: "Roots rock: direct and earthy, close to country and blues."
           alias: [roots rock, roots-rock, american roots rock]
         southern-gothic:
           nombre: Southern gothic
           descripcion: "Americana oscura de historias sureñas sombrías y atmósfera inquietante."
+          descripcion_en: "Dark Americana of grim Southern stories and an unsettling atmosphere."
           alias: [southern gothic, gothic americana, gothic country, dark americana, dark country]
         country-soul:
           nombre: Country soul
           descripcion: "El encuentro del country y el soul sureño (Muscle Shoals, Memphis)."
+          descripcion_en: "Where country meets Southern soul (Muscle Shoals, Memphis)."
           alias: [country soul, country-soul]
         cowpunk:
           nombre: Cowpunk
           descripcion: "Country tocado con la energía y la actitud del punk."
+          descripcion_en: "Country played with the energy and attitude of punk."
           alias: [cowpunk, cow punk, country punk, punk country]
       Bluegrass y old-time:
         bluegrass:
           nombre: Bluegrass
           descripcion: "Banjo, mandolina y violín acústicos, armonías y virtuosismo (Bill Monroe)."
+          descripcion_en: "Acoustic banjo, mandolin and fiddle, harmonies and virtuosity (Bill Monroe)."
           alias: [bluegrass, traditional bluegrass, bluegrass music]
         newgrass:
           nombre: Newgrass
           descripcion: "Bluegrass progresivo que se abre al rock, el jazz y la improvisación."
+          descripcion_en: "Progressive bluegrass open to rock, jazz and improvisation."
           alias: [newgrass, progressive bluegrass, jamgrass, new grass]
         old-time:
           nombre: Old-time
           descripcion: "Música de cuerda tradicional de los Apalaches, anterior al bluegrass."
+          descripcion_en: "Traditional Appalachian string music that predates bluegrass."
           alias: [old-time, old time, oldtime, old-time music, string band, appalachian, appalachian music, clawhammer, old time music]
       Folk:
         singer-songwriter:
           nombre: Singer-songwriter
           tambien_en: [cantautores]
           descripcion: "Canciones de autor centradas en la letra y la voz."
+          descripcion_en: "Songwriter-led songs built around the lyrics and the voice."
           alias: [singer-songwriter, singer songwriter, singer/songwriter, songwriter]
         contemporary-folk:
           nombre: Contemporary folk
           descripcion: "Folk actual de raíz acústica y canción de autor."
+          descripcion_en: "Present-day folk with acoustic roots and personal songwriting."
           alias: [contemporary folk, folk, modern folk, folk music, acoustic folk, american folk]
         indie-folk:
           nombre: Indie folk
           descripcion: "Folk con sensibilidad y producción indie."
+          descripcion_en: "Folk with an indie sensibility and production."
           alias: [indie folk, indie-folk, folk indie]
         folk-rock:
           nombre: Folk rock
           descripcion: "Folk electrificado con banda de rock (Byrds, Fairport Convention)."
+          descripcion_en: "Electrified folk with a rock band (Byrds, Fairport Convention)."
           alias: [folk rock, folk-rock, electric folk]
         traditional-folk:
           nombre: Traditional folk
           descripcion: "Canciones tradicionales británicas, irlandesas, celtas o apalaches."
+          descripcion_en: "Traditional British, Irish, Celtic or Appalachian songs."
           alias: [traditional folk, trad folk, british folk, english folk, celtic folk, irish folk, scottish folk, appalachian folk, celtic, folk traditional]
         psych-folk:
           nombre: Psych folk
           descripcion: "Folk con psicodelia, rarezas y atmósferas oníricas."
+          descripcion_en: "Folk with psychedelia, oddities and dreamlike atmospheres."
           alias: [psych folk, psych-folk, psychedelic folk, freak folk, acid folk, freak-folk]
         folk-pop:
           nombre: Folk pop
           descripcion: "Folk accesible con estribillos pop (stomp and holler)."
+          descripcion_en: "Accessible folk with pop choruses (stomp and holler)."
           alias: [folk pop, folk-pop, indie folk pop]
       Fronteras:
         country-blues:
           nombre: Country blues
           tambien_en: [blues]
           descripcion: "Blues acústico rural del Delta y del Piedmont."
+          descripcion_en: "Rural acoustic blues from the Delta and the Piedmont."
           frontera: true
           alias: [country blues, acoustic blues, delta blues, piedmont blues]
         southern-gospel:
           nombre: Southern gospel
           descripcion: "Gospel cristiano del sur blanco, con armonías vocales."
+          descripcion_en: "Christian gospel from the white South, with vocal harmonies."
           frontera: true
           alias: [southern gospel, country gospel, bluegrass gospel]
         heartland-rock:
           nombre: Heartland rock
           descripcion: "Rock del corazón de EE. UU., directo y narrativo (Springsteen, Mellencamp)."
+          descripcion_en: "Rock from America's heartland, direct and narrative (Springsteen, Mellencamp)."
           frontera: true
           alias: [heartland rock, heartland]
 
   hardrock:
     nombre: Hard rock / AOR
     nombre_corto: Hard rock · AOR
+    nombre_en: "Hard rock / AOR"
+    nombre_corto_en: "Hard rock · AOR"
+    grupos_en: {"AOR y melodic": "AOR & melodic", "Hard rock": "Hard rock", "Prog": "Prog", "Fronteras": "Crossovers"}
     genericas: [hard rock, hard-rock, hardrock, rock, classic rock, heavy rock]
     grupos:
       AOR y melodic:
@@ -179,85 +221,103 @@ familias:
           nombre: AOR
           tambien_en: [rockmetal]
           descripcion: "Rock adulto melódico de los 70-80: teclados, coros y estribillos (Journey, Foreigner)."
+          descripcion_en: "Melodic adult rock of the 70s and 80s: keyboards, backing vocals and choruses (Journey, Foreigner)."
           alias: [aor, adult oriented rock, album oriented rock, melodic rock / aor, melodic rock aor]
         melodic-rock:
           nombre: Melodic rock
           descripcion: "Rock con melodía y estribillo por delante, heredero del AOR."
+          descripcion_en: "Rock that puts melody and the chorus first, heir to AOR."
           alias: [melodic rock, melodic rock / aor, melodic rock aor]
         westcoast:
           nombre: Westcoast
           descripcion: "AOR suave y sofisticado de la costa oeste, con jazz y soul (Toto, Airplay)."
+          descripcion_en: "Smooth, sophisticated West Coast AOR with jazz and soul (Toto, Airplay)."
           alias: [westcoast, west coast, west coast aor, pop aor, pop aor / westcoast, yacht rock]
         arena-rock:
           nombre: Arena rock
           tambien_en: [rockmetal]
           descripcion: "Rock de grandes estadios: himnos para corear."
+          descripcion_en: "Stadium rock: anthems to sing along to."
           alias: [arena rock, stadium rock]
         melodic-hard-rock:
           nombre: Melodic hard rock
           descripcion: "Hard rock con melodías AOR; muy fuerte en la escena escandinava."
+          descripcion_en: "Hard rock with AOR melodies; very strong in the Scandinavian scene."
           alias: [melodic hard rock, scandinavian melodic rock, swedish melodic rock, scandinavian hard rock, swedish hard rock]
       Hard rock:
         classic-hard-rock:
           nombre: Classic hard rock (70s)
           descripcion: "Hard rock de los 70 o que suena a él (Deep Purple, Bad Company)."
+          descripcion_en: "70s hard rock or bands that sound like it (Deep Purple, Bad Company)."
           alias: [classic hard rock, 70s hard rock, 1970s hard rock, 70s rock, proto-metal, proto metal]
         80s-hard-rock:
           nombre: 80s hard rock
           descripcion: "Hard rock de los 80: guitarras afiladas y producción grande."
+          descripcion_en: "80s hard rock: sharp guitars and big production."
           alias: [80s hard rock, 1980s hard rock, 80s rock, 80s hard rock / heavy metal]
         glam-sleaze:
           nombre: Glam / sleaze
           descripcion: "Hair metal, glam y sleaze: actitud, laca y riffs (Mötley Crüe, Skid Row)."
+          descripcion_en: "Hair metal, glam and sleaze: attitude, hairspray and riffs (Mötley Crüe, Skid Row)."
           alias: [glam metal, hair metal, sleaze rock, sleaze, sleaze glam, sleaze metal, pop metal, glam sleaze, hair rock]
         blues-rock:
           nombre: Blues rock
           tambien_en: [blues]
           descripcion: "Rock duro basado en el blues."
+          descripcion_en: "Heavy rock built on the blues."
           alias: [blues rock, blues-rock, hard blues, heavy blues, southern or blues rock, blues rock / hard rock]
         southern-rock:
           nombre: Southern rock
           descripcion: "Rock del sur de EE. UU. con boogie, blues y country (Lynyrd Skynyrd)."
+          descripcion_en: "Rock from the American South with boogie, blues and country (Lynyrd Skynyrd)."
           alias: [southern rock, southern or blues rock, southern hard rock]
         modern-hard-rock:
           nombre: Modern hard rock
           descripcion: "Hard rock actual de radio: post-grunge y active rock."
+          descripcion_en: "Today's radio hard rock: post-grunge and active rock."
           alias: [modern hard rock, post-grunge, post grunge, active rock, modern rock, hard rock modern]
         retro-rock:
           nombre: Retro rock
           descripcion: "Bandas nuevas que suenan a rock de los 70 (Greta Van Fleet, Rival Sons)."
+          descripcion_en: "New bands that sound like 70s rock (Greta Van Fleet, Rival Sons)."
           alias: [retro rock, new wave of classic rock, nwocr, classic rock revival, 70s rock revival, rock revival]
         stoner-rock:
           nombre: Stoner rock
           tambien_en: [rockmetal]
           descripcion: "Riffs lentos y graves, fuzz y desierto (Kyuss, Fu Manchu)."
+          descripcion_en: "Slow, heavy riffs, fuzz and the desert (Kyuss, Fu Manchu)."
           alias: [stoner rock, stoner, desert rock, fuzz rock, stoner metal]
       Prog:
         prog-rock:
           nombre: Prog rock
           tambien_en: [rockmetal]
           descripcion: "Rock progresivo: estructuras largas, virtuosismo y ambición."
+          descripcion_en: "Progressive rock: long structures, virtuosity and ambition."
           alias: [progressive rock, prog rock, prog, prog-rock, symphonic prog, symphonic rock, art rock]
         prog-aor:
           nombre: Prog AOR / neo-prog
           descripcion: "Progresivo melódico y neo-prog, cerca del AOR (Marillion, IQ)."
+          descripcion_en: "Melodic progressive and neo-prog, close to AOR (Marillion, IQ)."
           alias: [melodic prog, neo-prog, neo prog, neo-progressive, neo-progressive rock, prog aor, progressive aor, crossover prog]
       Fronteras:
         melodic-metal:
           nombre: Melodic metal
           descripcion: "Heavy metal melódico, frontera con el hard rock."
+          descripcion_en: "Melodic heavy metal on the border with hard rock."
           frontera: true
           alias: [melodic metal, melodic heavy metal]
         power-metal:
           nombre: Power metal
           tambien_en: [rockmetal]
           descripcion: "Metal rápido y épico de estribillos grandes."
+          descripcion_en: "Fast, epic metal with big choruses."
           frontera: true
           alias: [power metal, melodic power metal, symphonic power metal]
         soft-rock:
           nombre: Soft rock
           tambien_en: [indiepop]
           descripcion: "Rock suave de radio adulta, frontera con el westcoast."
+          descripcion_en: "Soft adult-radio rock, on the border with westcoast."
           frontera: true
           alias: [soft rock, soft-rock, adult contemporary rock]
 
@@ -265,6 +325,9 @@ familias:
   rockmetal:
     nombre: Rock y metal
     nombre_corto: Rock y metal
+    nombre_en: "Rock & metal"
+    nombre_corto_en: "Rock & metal"
+    grupos_en: {"Rock y metal": "Rock & metal"}
     genericas: [metal, metal music, heavy, rock & metal, rock and metal]
     grupos:
       Rock y metal:
@@ -440,6 +503,9 @@ familias:
   punkgarage:
     nombre: Punk y garage
     nombre_corto: Punk y garage
+    nombre_en: "Punk & garage"
+    nombre_corto_en: "Punk & garage"
+    grupos_en: {"Punk y garage": "Punk & garage"}
     genericas: [punks]
     grupos:
       Punk y garage:
@@ -503,6 +569,9 @@ familias:
   indiepop:
     nombre: Indie y pop-rock
     nombre_corto: Indie y pop-rock
+    nombre_en: "Indie & pop-rock"
+    nombre_corto_en: "Indie & pop-rock"
+    grupos_en: {"Indie y pop-rock": "Indie & pop-rock"}
     genericas: [indie, alternative, alt, indie alternative, indie music]
     grupos:
       Indie y pop-rock:
@@ -539,6 +608,9 @@ familias:
   blues:
     nombre: Blues
     nombre_corto: Blues
+    nombre_en: "Blues"
+    nombre_corto_en: "Blues"
+    grupos_en: {"Blues": "Blues"}
     genericas: [blues, blues music]
     grupos:
       Blues:
@@ -584,6 +656,9 @@ familias:
   synthdark:
     nombre: Synthwave y dark wave
     nombre_corto: Synthwave y dark wave
+    nombre_en: "Synthwave & dark wave"
+    nombre_corto_en: "Synthwave & dark wave"
+    grupos_en: {"Synthwave y dark wave": "Synthwave & dark wave"}
     genericas: [synth, synths, 80s synth]
     grupos:
       Synthwave y dark wave:
@@ -623,10 +698,14 @@ familias:
   cantautores:
     nombre: Cantautores
     nombre_corto: Cantautores
+    nombre_en: "Singer-songwriters"
+    nombre_corto_en: "Singer-songwriters"
+    grupos_en: {"Cantautores": "Singer-songwriters"}
     grupos:
       Cantautores:
         cantautor:
           nombre: "Cantautor"
+          nombre_en: Singer-songwriter
           alias: ["cancion de autor", "canción de autor", "cantautor", "cantautora"]
 
 # Categorías de los feeds y otras etiquetas que no son géneros (se ignoran sin consultar al LLM).

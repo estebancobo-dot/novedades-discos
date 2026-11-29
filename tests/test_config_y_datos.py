@@ -128,3 +128,34 @@ def test_reedicion_en_descripciones_largas_no_confunde_formatos_ni_aniversarios(
                   "a newly curated archival release celebrating the 30th anniversary of Lost Dogs",
                   "releases a deluxe version of his well-received album", "Ulterium Records 2LP re-release"]:
         assert rx.search(viejo), viejo
+
+
+def test_titulares_de_noticia_no_son_discos():
+    import re
+    from scraper.config import cargar_config
+    rx = re.compile(cargar_config()["reglas"]["no_es_disco"])
+    for t in ("Mine to Love – A Premiere from Ever More Nest", "RÓIS signs to Domino – MO LÉAN to be given a global release",
+              "Ed Askew – Tough Guys” / “Boy with a Hat” Exhibition Announced", "Darlin’ Brando Song Premiere – How It Is",
+              "A Monday Morning Brew Special (#174) – Celebrating “Down Home Music", "Bonus Monday Video – David Garza"):
+        assert rx.search(t), t
+    for t in ("Filth – Death Exhibition", "Mega Colossus – Watch Out!", "Varg – Live at Wolfszeit Festival 2024",
+              "Iommi – From the Dark", "U2 – Carnaval de Luz"):
+        assert not rx.search(t), t
+
+
+def test_direcciones_por_anio_desde_la_ventana():
+    import datetime as dt
+    from scraper.lectores import _urls
+    cfg = {"_anio_ventana": 2025, "paginacion": {"anios": {
+        "plantillas": ["https://x/List_of_{anio}_albums_(Jan)", "https://x/List_of_{anio}_albums_(Jul)"],
+        "desde": "ventana", "hasta": "siguiente"}}}
+    u = _urls(cfg, dt.date(2026, 11, 29))
+    assert u[0] == "https://x/List_of_2025_albums_(Jan)" and u[-1] == "https://x/List_of_2027_albums_(Jul)" and len(u) == 6
+
+
+def test_cargar_2025_es_cambiar_un_numero():
+    from scraper.config import cargar_config, cargar_fuentes
+    config = cargar_config()
+    config["ventana"] = {**config["ventana"], "anios_completos": [2025, 2026]}
+    wiki = next(f for f in cargar_fuentes(config) if f["id"] == "wikipedia")
+    assert wiki["_anio_ventana"] == 2025

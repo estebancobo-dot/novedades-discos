@@ -22,7 +22,8 @@ from .config import cargar_config, cargar_yaml, ruta
 
 URL_WEB = os.environ.get("URL_WEB", "")
 # Campos que solo usa la ficha: van en site/data/fichas/AAAA-MM.json, no en el índice.
-CAMPOS_FICHA = ("portada_grande", "pistas", "idioma", "deezer_id", "dicen", "resenas", "fuentes", "enlaces", "etiquetas")
+CAMPOS_FICHA = ("portada_grande", "pistas", "idioma", "deezer_id", "dicen", "resenas", "fuentes", "enlaces", "etiquetas",
+                "canciones")
 
 
 def etiquetas_visibles(d: dict, tax_obj, mapeo: dict, maximo: int = 10) -> list[str]:
@@ -82,24 +83,26 @@ def main():
         with open(estado_p, encoding="utf-8") as f:
             actualizado = json.load(f).get("fecha", actualizado)
     tax_obj = Taxonomia(tax)
+    cfg_fuentes = {f["id"]: f for f in (cargar_yaml(config["rutas"]["fuentes"]).get("fuentes") or []) if f.get("id")}
     mapeo = cargar_mapeo(ruta(config["rutas"]["mapeo_etiquetas"]))
+    idiomas = (config.get("web") or {}).get("idiomas") or ["es"]
     familias, nombres_sub, prestados = {}, {}, {}
     for fk, fd in tax["familias"].items():
-        familias[fk] = {"nombre": fd["nombre"], "corto": fd.get("nombre_corto", fd["nombre"]), "grupos": [
-            {"nombre": g, "subs": [{"id": sid, "nombre": sd.get("nombre", sid), "frontera": bool(sd.get("frontera")),
-                                    "descripcion": sd.get("descripcion", ""), "familia": fk}
-                                   for sid, sd in subs.items()]}
+        familias[fk] = {"nombre": fd["nombre"], "corto": fd.get("nombre_corto", fd["nombre"]),
+                        **_traducciones(idiomas, nombre=_en_idiomas(fd, "nombre", idiomas),
+                                        corto=_en_idiomas(fd, "nombre_corto", idiomas)),
+                        "grupos": [
+            {"nombre": g, **_traducciones(idiomas, nombre={i: (fd.get(f"grupos_{i}") or {}).get(g) for i in idiomas[1:]}),
+             "subs": [_sub(sid, sd, fk, idiomas) for sid, sd in subs.items()]}
             for g, subs in fd["grupos"].items()]}
         for subs in fd["grupos"].values():
             for sid, sd in subs.items():
                 nombres_sub[sid] = sd.get("nombre", sid)
                 for otra in sd.get("tambien_en", []) or []:
-                    prestados.setdefault(str(otra), []).append(
-                        {"id": sid, "nombre": sd.get("nombre", sid), "frontera": False,
-                         "descripcion": sd.get("descripcion", ""), "familia": fk})
-    for fk, subs in prestados.items():     # subgéneros que también cuentan en otra familia
+                    prestados.setdefault(str(otra), []).append({**_sub(sid, sd, fk, idiomas), "frontera": False})
+    for fk, subs in prestados.items():     # subgéneros que también cuentan en otra familia (la web pone el nombre)
         if fk in familias:
-            familias[fk]["grupos"].append({"nombre": "De otras familias", "subs": subs})
+            familias[fk]["grupos"].append({"nombre": "De otras familias", "otras": True, "subs": subs})
     p_listas = ruta(config["rutas"].get("listas_anuales", "data/listas_anuales.json"))
     listas = json.load(open(p_listas, encoding="utf-8")) if os.path.exists(p_listas) else {}
     reglas = (tax.get("reglas") or {})
@@ -130,11 +133,12 @@ def main():
             "idioma": d.get("idioma"), "nota": media, "n_notas": len(notas), "destacado": destacado,
             "puntos": puntos, "listas": en_listas,
             "deezer_id": (d.get("deezer") or {}).get("id"),
-            "dicen": [t for t in d.get("descripciones", []) if len(t) > 30][:2],
-            "resenas": [{"nombre": r["nombre"], "url": r.get("url"), "nota": r.get("nota"), "fecha": r.get("fecha"),
+            "canciones": d.get("canciones") or None,
+            "dicen": resumen(d.get("descripciones", []), config.get("web") or {}),
+            "resenas": [{"nombre": nombre_publico(r["nombre"], cfg_fuentes.get(r.get("fuente"))), "url": r.get("url"), "nota": r.get("nota"), "fecha": r.get("fecha"),
                          **({"frase": r["frase"]} if r.get("frase") else {})}
                         for r in d.get("resenas", [])],
-            "fuentes": [{"nombre": x["nombre"], "url": x.get("url"), "fecha": x.get("fecha"), "rol": x.get("rol")}
+            "fuentes": [{"nombre": nombre_publico(x["nombre"], cfg_fuentes.get(x.get("id"))), "url": x.get("url"), "fecha": x.get("fecha"), "rol": x.get("rol")}
                         for x in d.get("fuentes", [])],
             "enlaces": {k: v for k, v in (d.get("enlaces") or {}).items() if v},
             "etiquetas": etiquetas_visibles(d, tax_obj, mapeo),
@@ -155,6 +159,16 @@ def main():
     # La web carga primero un índice ligero (lo que necesitan la cuadrícula, los filtros y el orden)
     # y los detalles de la ficha (enlaces, fuentes, reseñas…) por meses, solo al abrir un disco.
     indice, fichas = [], {}
+    cfg_web = config.get("web") or {}
+    niveles = interes(salida)
+    hoy_d = dt.date.fromisoformat(actualizado)
+    desde_citas = (hoy_d - dt.timedelta(days=int(cfg_web.get("citas_dias", 60)))).isoformat()
+    for d in salida:
+        d["interes"] = niveles[d["id"]]
+        if d["fecha"] >= desde_citas:          # "Discos a seguir": la frase de su mejor reseña
+            c = cita(d, int(cfg_web.get("cita_max", 200)))
+            if c:
+                d["cita"] = c
     for d in salida:
         det = {k: d[k] for k in CAMPOS_FICHA if d.get(k) not in (None, [], {})}
         fichas.setdefault(d["fecha"][:7], {})[d["id"]] = det
@@ -167,15 +181,104 @@ def main():
         with open(os.path.join(dir_fichas, f"{mes}.json"), "w", encoding="utf-8") as f:
             json.dump(dets, f, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(base, "data/discos.json"), "w", encoding="utf-8") as f:
-        json.dump({"actualizado": actualizado, "familias": familias, "mejores": mejores, "discos": indice}, f,
+        json.dump({"actualizado": actualizado, "familias": familias, "mejores": mejores,
+                   "ponderacion": {"media": round(media_global, 2), "peso": peso_prior}, "discos": indice}, f,
                   ensure_ascii=False, separators=(",", ":"))
     _precargar_portadas(base, salida, actualizado)
+    _idiomas_en_html(base, idiomas, (config.get("web") or {}).get("idioma_por_defecto") or idiomas[0])
     _rss(base, salida, familias, nombres_sub, actualizado)
     _ics(base, salida, familias, actualizado)
-    print(f"site/data/discos.json: {len(salida)} discos · RSS y calendarios generados")
+    n_pag = _paginas_disco(base, salida, idiomas[0])
+    print(f"site/data/discos.json: {len(salida)} discos · {n_pag} páginas de disco · RSS y calendarios generados")
+
+
+def interes(discos: list[dict]) -> dict:
+    """Interés de 1 a 5 (los puntos de la tarjeta, como la popularidad de New Music Tracker): cuántas fuentes
+    lo anuncian, cuántas reseñas tiene y en cuántas listas de fin de año sale, por quintiles de todos los discos."""
+    import bisect
+    valor = {d["id"]: len(d["fuentes"]) + 1.5 * len(d["resenas"]) + 2 * len(d.get("listas") or []) for d in discos}
+    orden = sorted(valor.values())
+    n = len(orden) or 1
+    return {k: min(5, 1 + int(5 * bisect.bisect_left(orden, v) / n)) for k, v in valor.items()}
+
+
+def cita(d: dict, maximo: int = 200) -> dict | None:
+    """La reseña con frase y mejor nota del disco: {f: frase, m: medio, n: nota de 10}."""
+    con = [r for r in d.get("resenas", []) if r.get("frase")]
+    if not con:
+        return None
+    r = max(con, key=lambda r: (nota_10(r.get("nota")) or -1, bool(r.get("url"))))
+    f = r["frase"] if len(r["frase"]) <= maximo else r["frase"][:maximo].rsplit(" ", 1)[0] + "…"
+    n = nota_10(r.get("nota"))
+    return {"f": f, "m": r["nombre"], **({"n": round(n, 1)} if n is not None else {})}
+
+
+def _paginas_disco(base: str, discos: list[dict], idioma: str) -> int:
+    """Una página por disco (site/d/<id>.html) para compartirla: lleva el título, la nota y la portada para
+    la vista previa de WhatsApp, Telegram o las redes, y abre la ficha del disco en la web."""
+    carpeta = os.path.join(base, "d")
+    if os.path.isdir(carpeta):
+        shutil.rmtree(carpeta)
+    os.makedirs(carpeta)
+    for d in discos:
+        nombre = f"{d['artista']} – {d['titulo']}"
+        partes = [f"{d['nota']}/10 ({d['n_notas']})" if d.get("nota") is not None else "",
+                  d["fecha"], d.get("sello") or ""]
+        desc = " · ".join(p for p in partes if p)
+        img = d.get("portada_grande") or d.get("portada")
+        destino = f"../#disco={d['id']}"
+        meta = [f'<meta property="og:type" content="music.album">',
+                f'<meta property="og:title" content="{escape(nombre, {chr(34): "&quot;"})}">',
+                f'<meta property="og:description" content="{escape(desc, {chr(34): "&quot;"})}">',
+                f'<meta name="description" content="{escape(nombre + " · " + desc, {chr(34): "&quot;"})}">',
+                f'<meta property="og:site_name" content="Cara A">']
+        if img:
+            meta += [f'<meta property="og:image" content="{escape(img, {chr(34): "&quot;"})}">',
+                     '<meta name="twitter:card" content="summary_large_image">']
+        if URL_WEB:
+            meta.append(f'<meta property="og:url" content="{escape(URL_WEB)}d/{d["id"]}.html">')
+        html_d = (f'<!doctype html><html lang="{idioma}"><head><meta charset="utf-8">'
+                  f'<meta name="viewport" content="width=device-width, initial-scale=1">'
+                  f'<title>{escape(nombre)} · Cara A</title>{"".join(meta)}'
+                  f'<meta http-equiv="refresh" content="0; url={destino}">'
+                  f'<script>location.replace("../" + location.search + "#disco={d["id"]}")</script>'
+                  f'</head><body><a href="{destino}">{escape(nombre)}</a></body></html>')
+        with open(os.path.join(carpeta, f"{d['id']}.html"), "w", encoding="utf-8") as f:
+            f.write(html_d)
+    return len(discos)
 
 
 # ------------------------------------------------------------------ RSS
+def resumen(textos: list[str], cfg: dict) -> list[str]:
+    """Frases limpias para el "Resumen" de la ficha: fuera las citas de reseñas y la parte de tienda."""
+    cita = re.compile(cfg["resumen_cita_resena"]) if cfg.get("resumen_cita_resena") else None
+    corte = re.compile(cfg["resumen_corte"]) if cfg.get("resumen_corte") else None
+    out = []
+    for t in textos:
+        if len(t) <= 30 or (cita and cita.search(t)):
+            continue
+        trozos = []
+        for p in (x.strip() for x in t.split(";")):
+            if corte and corte.search(p):
+                break
+            if p:
+                trozos.append(p)
+        txt = "; ".join(trozos[: int(cfg.get("resumen_max_trozos", 3))]).strip(" ;,")
+        if len(txt) > 20:
+            out.append(txt[0].upper() + txt[1:])
+    return out[: int(cfg.get("resumen_max", 2))]
+
+
+def nombre_publico(nombre: str | None, fuente: dict | None = None) -> str:
+    """Nombre del medio para la web, sin la descripción interna de data/fuentes.yaml
+    ("Angry Metal Guy – reseñas" → "Angry Metal Guy", "Dying Scene (punk)" → "Dying Scene").
+    Si la fuente tiene `nombre_web`, se usa ese."""
+    if fuente and fuente.get("nombre_web"):
+        return str(fuente["nombre_web"])
+    n = re.split(r"\s+[–—]\s+", nombre or "", maxsplit=1)[0]
+    return re.sub(r"\s*\([^)]*\)\s*$", "", n).strip() or (nombre or "")
+
+
 def puntuacion(notas: list[float], n_listas: int, n_resenas: int, n_fuentes: int, destacado: bool,
                media_global: float = 7.0, peso_prior: float = 2.0) -> float:
     """Puntos para "lo mejor del año": nota media ponderada (bayesiana) + listas de fin de año
@@ -194,6 +297,39 @@ def version_2x(url: str | None) -> str | None:
         return url.replace("/250x250-", "/500x500-")
     m = re.search(r"(bcbits\.com/img/.*)_2\.(jpg|png)$", url)
     return url[: m.start()] + m.group(1) + f"_16.{m.group(2)}" if m else None
+
+
+def _en_idiomas(d: dict, campo: str, idiomas: list[str]) -> dict:
+    """{idioma: texto} de los idiomas distintos del principal (campo_en, campo_fr…, de la taxonomía)."""
+    return {i: d.get(f"{campo}_{i}") for i in idiomas[1:]}
+
+
+def _traducciones(idiomas: list[str], **campos: dict) -> dict:
+    """{"i18n": {"en": {"nombre": …}}} con solo los textos que existen (si falta, la web usa el principal)."""
+    t = {i: {k: v[i] for k, v in campos.items() if v.get(i)} for i in idiomas[1:]}
+    t = {i: x for i, x in t.items() if x}
+    return {"i18n": t} if t else {}
+
+
+def _sub(sid: str, sd: dict, fk: str, idiomas: list[str]) -> dict:
+    return {"id": sid, "nombre": sd.get("nombre", sid), "frontera": bool(sd.get("frontera")),
+            "descripcion": sd.get("descripcion", ""), "familia": fk,
+            **_traducciones(idiomas, nombre=_en_idiomas(sd, "nombre", idiomas),
+                            descripcion=_en_idiomas(sd, "descripcion", idiomas))}
+
+
+def _idiomas_en_html(base: str, idiomas: list[str], defecto: str) -> None:
+    """Pone en index.html los idiomas de la web (data/config.yaml → web.idiomas): la web los lee al empezar."""
+    p = os.path.join(base, "index.html")
+    if not os.path.exists(p):
+        return
+    with open(p, encoding="utf-8") as f:
+        html = f.read()
+    nuevo = re.sub(r"<html[^>]*>", f'<html lang="{idiomas[0]}" data-idiomas="{" ".join(idiomas)}" data-defecto="{defecto}">',
+                   html, count=1)
+    if nuevo != html:
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(nuevo)
 
 
 def _precargar_portadas(base: str, discos: list[dict], hoy: str, n: int = 2) -> None:

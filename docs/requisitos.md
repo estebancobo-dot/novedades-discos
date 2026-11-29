@@ -74,6 +74,7 @@ Actualizado el 27-nov-2026.
 | 38 | Escenarios nominales, de borde, esquina y error | `tests/` (110 de Python + 47 comprobaciones de navegador), cobertura 72 % con mínimo exigido del 70 % | Se ejecutan en GitHub en cada envío | ✅ |
 | 39 | Rendimiento | índice ligero + fichas por mes; menos elementos al abrir; portadas con prioridad y precarga; sitio reservado (sin saltos) | Lighthouse móvil (4G lenta simulada, servidor con compresión como GitHub Pages): **rendimiento 83–87** (antes 56), accesibilidad 100, buenas prácticas 96, SEO 100; bloqueo 60–150 ms (antes 900), desplazamiento 0,006 (antes 0,87) | 🟡 objetivo 90 no alcanzado aquí: la primera portada tarda ~4,5 s, sobre todo por los servidores de portadas (Cover Art Archive encadena redirecciones) a través del proxy de esta sesión |
 | 40 | Secretos fuera del chat y del código | secretos del repositorio | Revisión | ✅ |
+| 41 | Solo discos: nada de titulares de noticia (estrenos de canciones, fichajes, anuncios) | `reglas.no_es_disco` en la recogida | `titulos_de_noticia` (semanal) | ✅ 29-nov |
 
 ## 6 bis. Revisión mensaje a mensaje (los 48 mensajes de la conversación, leídos del registro completo el 27-nov)
 

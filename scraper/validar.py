@@ -17,6 +17,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 from collections import Counter, defaultdict
 
 import yaml
@@ -97,6 +98,32 @@ def sin_ep(c):
              or (not d.get("tipo") and d.get("pistas") and d["pistas"] <= tope and not d.get("tipo_verificado"))]
     return R("fallo" if malos else "ok", len(malos), f"EP, sencillos o ≤ {tope} pistas entre los discos",
              [f"{d['artista']} – {d['titulo']} ({d.get('tipo') or ''} {d.get('pistas') or ''} pistas)" for d in malos])
+
+
+@comprobacion
+def descartes_con_resenas(c):
+    """V3: un disco descartado que reseñan dos o más fuentes especializadas suele ser un error de una regla
+    (Deezer da el sencillo de adelanto, un género mal leído…). Aviso con la lista; el idioma no cuenta."""
+    rol = lambda f: (c.fuentes.get(f.split(":")[0]) or {}).get("rol")
+    raros = [x for x in c.descartados
+             if sum(1 for f in set(x.get("fuentes", [])) if rol(f) == "resena") >= 2
+             and not re.match(r"(idioma|fuera de la ventana|mencionado solo antes|no es nuevo|clasificación: no es un disco nuevo|clasificación: fuera de la ventana)", x["motivo"])]
+    return R("aviso" if raros else "ok", len(raros), "descartados con 2 o más reseñas especializadas (revisar la regla)",
+             [f"{x['artista']} – {x['titulo']}: {x['motivo'][:60]}" for x in raros])
+
+
+@comprobacion
+def titulos_de_noticia(c):
+    """R41: en la web solo hay discos. Fallo si pasa algo que la regla reglas.no_es_disco descarta; aviso con
+    ejemplos si aparecen palabras de titular (validacion.titulos_sospechosos), para ampliar la regla."""
+    rx_regla = re.compile(c.config["reglas"]["no_es_disco"]) if c.config["reglas"].get("no_es_disco") else None
+    rx_sosp = re.compile(c.umb["titulos_sospechosos"]) if c.umb.get("titulos_sospechosos") else None
+    texto = lambda d: f"{d['artista']} – {d['titulo']}"
+    colados = [texto(d) for d in c.discos if rx_regla and rx_regla.search(texto(d))]
+    dudosos = [texto(d) for d in c.discos if rx_sosp and rx_sosp.search(texto(d)) and texto(d) not in colados]
+    if colados:
+        return R("fallo", len(colados), "titulares de noticia publicados como discos", colados)
+    return R("aviso" if dudosos else "ok", len(dudosos), "títulos con palabras de titular (revisar si son discos)", dudosos)
 
 
 @comprobacion
@@ -189,6 +216,9 @@ def muestra_de_referencia(c):
     with open(p, encoding="utf-8", newline="") as f:
         filas = list(csv.DictReader(f))
     por_id = {d["id"]: d for d in c.discos}
+    # si el disco cambió de identificador ("& Fine Ground" → "& the Fine Ground"), se busca por artista y título
+    clave = lambda a, t: clave_nombre(a) + "|" + clave_nombre(t)
+    por_clave = {clave(d["artista"], d["titulo"]): d for d in c.discos}
     sp = lambda x: set(filter(None, (x or "").split("|")))
     medidos = bien = 0
     errores = []
@@ -196,7 +226,7 @@ def muestra_de_referencia(c):
         if not any(r.get(k) for k in ("esperado", "no_esperado", "familia_esperada", "familia_no_esperada", "fuera")):
             continue                                   # sin respuesta esperada (no se pudo verificar)
         medidos += 1
-        d = por_id.get(r["id"])
+        d = por_id.get(r["id"]) or por_clave.get(clave(r["artista"], r["titulo"]))
         subs, fams = set(d.get("subgeneros", [])) if d else set(), set(d.get("familias", [])) if d else set()
         fallos = []
         if r.get("fuera") == "si":
@@ -357,9 +387,15 @@ def listas_anuales(c):
 @comprobacion
 def anios_por_plantilla(c):
     """Cargar otro año debe ser cambiar un número: ninguna fuente con un año escrito a mano en sus direcciones."""
-    malas = [f"{f['id']}: {u}" for f in c.fuentes.values() for u in f.get("urls", [])
-             if re.search(r"(?<!\d)20\d\d(?!\d)", u) and "{anio}" not in u]
-    return R("fallo" if malas else "ok", len(malas), "direcciones con el año escrito a mano", malas)
+    con_anio = [(f, u) for f in c.fuentes.values() if f.get("activa", True) for u in f.get("urls", [])
+                if re.search(r"(?<!\d)20\d\d(?!\d)", u) and "{anio}" not in u]
+    malas = [f"{f['id']}: {u}" for f, u in con_anio if not f.get("anio_escrito")]
+    # excepciones con motivo (anio_escrito): artículos cuyo nombre no sigue un patrón; para otro año se añaden a mano
+    conocidas = sorted({f"{f['id']}: {f['anio_escrito']}" for f, u in con_anio if f.get("anio_escrito")})
+    if malas:
+        return R("fallo", len(malas), "direcciones con el año escrito a mano", malas)
+    return R("aviso" if conocidas else "ok", len(conocidas),
+             "fuentes por año con plantilla; excepciones con motivo (se añade su dirección cada año)", conocidas)
 
 
 # ---------------------------------------------------------------- datos por disco
@@ -493,9 +529,25 @@ def sin_rastreo(c):
 
 
 @comprobacion
-def aprobacion_usuario(c):
-    ap = cargar_yaml("data/aprobaciones.yaml") if os.path.exists(ruta("data/aprobaciones.yaml")) else None
-    return R("ok" if ap else "sin_datos", None, "diseño aprobado por el usuario con capturas (data/aprobaciones.yaml)")
+def capturas_al_dia(c):
+    """Capturas de portada, ficha y lo mejor (móvil y escritorio, y móvil en inglés) de la última prueba en navegador."""
+    nombres = [f"{p}-{d}.jpg" for p in ("portada", "ficha", "lo-mejor") for d in ("movil", "escritorio")]
+    nombres += ["portada-movil-en.jpg", "ficha-movil-en.jpg"]
+    faltan = [n for n in nombres if not os.path.exists(ruta(f"docs/capturas/{n}"))]
+    if faltan:
+        return R("aviso", len(faltan), "capturas que faltan en docs/capturas (se hacen con CAPTURAS=1 en la Action)", faltan)
+    dias = (time.time() - min(os.path.getmtime(ruta(f"docs/capturas/{n}")) for n in nombres)) / 86400
+    return R("ok" if dias <= 8 else "aviso", round(dias, 1), "días desde las capturas más antiguas (máximo 8)")
+
+
+@comprobacion
+def fases_definidas(c):
+    """Cada fase de la web tiene su lista de requisitos y todos existen (es la puerta para publicar)."""
+    datos = yaml.safe_load(open(ruta("data/requisitos.yaml"), encoding="utf-8"))
+    ids = {r["id"] for r in datos["requisitos"]}
+    fases = datos.get("fases") or {}
+    malos = [f"{f}: {i}" for f, lista in fases.items() for i in lista if i not in ids]
+    return R("fallo" if malos or not fases else "ok", len(fases), "fases con su lista de requisitos", malos)
 
 
 # ---------------------------------------------------------------- procesos
@@ -564,6 +616,143 @@ def estudio_repetible(c):
     return R("ok" if dias <= maximo else "aviso", dias, f"días desde el último estudio (máximo {maximo})")
 
 
+# ---------------------------------------------------------------- idiomas de la web (L3–L5)
+def _textos_idioma(l):
+    t = _leer(f"site/i18n/{l}.json")
+    return t if isinstance(t, dict) else None
+
+
+def _marcas(texto):
+    return sorted(set(re.findall(r"\{(\w+)\}", texto)))
+
+
+@comprobacion
+def idiomas_completos(c):
+    """Cada idioma de web.idiomas tiene su archivo con las mismas claves, plurales y huecos ({n}…) que el
+    principal, sin textos vacíos; y toda clave que usan app.js e index.html existe."""
+    idiomas = (c.config.get("web") or {}).get("idiomas") or ["es"]
+    textos = {l: _textos_idioma(l) for l in idiomas}
+    faltan_archivos = [l for l, t in textos.items() if t is None]
+    if faltan_archivos:
+        return R("fallo", detalle="faltan archivos de idioma", ejemplos=[f"site/i18n/{l}.json" for l in faltan_archivos])
+    base, problemas = textos[idiomas[0]], []
+    for l in idiomas[1:]:
+        t = textos[l]
+        problemas += [f"{l}: falta «{k}»" for k in base if k not in t]
+        problemas += [f"{l}: sobra «{k}»" for k in t if k not in base]
+        for k, v in base.items():
+            if k not in t:
+                continue
+            w = t[k]
+            if isinstance(v, dict) != isinstance(w, dict):
+                problemas.append(f"{l}: «{k}» con y sin plural")
+                continue
+            formas = v.keys() if isinstance(v, dict) else [None]
+            for fo in formas:
+                a, b = (v[fo], w.get(fo)) if fo else (v, w)
+                if not b or not str(b).strip():
+                    problemas.append(f"{l}: «{k}»{'/' + fo if fo else ''} vacío")
+                elif _marcas(str(a)) != _marcas(str(b)):
+                    problemas.append(f"{l}: «{k}» con huecos distintos {_marcas(str(a))} / {_marcas(str(b))}")
+    app = _leer("site/app.js", "") or ""
+    html = _leer("site/index.html", "") or ""
+    # claves pedidas: t("clave"…) en app.js, data-i18n y data-i18n-attr en index.html
+    pedidas = set(re.findall(r'\bt\(\s*"([^"]+)"', app)) | set(re.findall(r'data-i18n="([^"]+)"', html))
+    pedidas |= {k for attrs in re.findall(r'data-i18n-attr="([^"]+)"', html) for k in re.findall(r"=([\w.]+)", attrs)}
+    prefijos = tuple(k for k in pedidas if k.endswith((".", "_")))      # t("lista." + estado): claves por prefijo
+    problemas += [f"clave usada en la web y sin texto: «{k}»" for k in sorted(pedidas) if k not in base and k not in prefijos]
+    # textos que salen de los datos: el tipo de disco ("álbum (directo)") tiene su texto en cada idioma
+    tipos = {d.get("tipo") for d in c.web.get("discos", []) if d.get("tipo") and d.get("tipo") != "álbum"}
+    problemas += [f"tipo de disco sin texto: «ficha.tipo.{x}»" for x in sorted(tipos) if f"ficha.tipo.{x}" not in base]
+    # sin usar: ni pedidas ni escritas como texto en app.js (p. ej. t(n >= 8 ? "nota.a" : "nota.b"))
+    literales = set(re.findall(r'"([a-z_]+\.[\w.]+)"', app))
+    sin_usar = [k for k in base if not k.startswith("_") and k not in pedidas | literales and not k.startswith(prefijos)]
+    if problemas:
+        return R("fallo", len(problemas), "textos de la web incompletos entre idiomas", problemas)
+    return R("aviso" if sin_usar else "ok", len(base),
+             f"textos en {', '.join(idiomas)} completos y con los mismos huecos"
+             + (f"; {len(sin_usar)} sin usar" if sin_usar else ""), sin_usar)
+
+
+@comprobacion
+def paginas_de_disco(c):
+    """C1: cada disco publicado tiene su página propia (site/d/<id>.html) con la vista previa para compartir."""
+    ids = [d["id"] for d in c.web.get("discos", [])]
+    if not ids:
+        return R("sin_datos", detalle="la web aún no está generada")
+    faltan, sin_vista = [], []
+    for i in ids:
+        p = ruta(f"site/d/{i}.html")
+        if not os.path.exists(p):
+            faltan.append(i)
+        elif i == ids[0] or len(sin_vista) < 10:
+            with open(p, encoding="utf-8") as f:
+                txt = f.read()
+            if 'property="og:title"' not in txt or f"#disco={i}" not in txt:
+                sin_vista.append(i)
+    sobran = len(glob.glob(ruta("site/d/*.html"))) - (len(ids) - len(faltan))
+    malos = faltan + sin_vista
+    return R("fallo" if malos else "ok", len(ids) - len(faltan),
+             f"páginas de disco de {len(ids)} (faltan {len(faltan)}, sin vista previa {len(sin_vista)}, sobran {sobran})", malos)
+
+
+@comprobacion
+def resumen_corto(c):
+    """C19: el resumen de la ficha tiene 1 o 2 frases y ninguna es una cita de reseña ni datos de tienda."""
+    cfg = c.config.get("web") or {}
+    maximo = int(cfg.get("resumen_max", 2))
+    total = con = 0
+    largos = []
+    for p in glob.glob(ruta("site/data/fichas/*.json")):
+        with open(p, encoding="utf-8") as f:
+            for i, d in json.load(f).items():
+                total += 1
+                if d.get("dicen"):
+                    con += 1
+                    if len(d["dicen"]) > maximo:
+                        largos.append(f"{i}: {len(d['dicen'])} frases")
+    if not total:
+        return R("sin_datos", detalle="la web aún no está generada")
+    return R("fallo" if largos else "ok", round(100 * con / total, 1),
+             f"% de fichas con resumen ({con} de {total}); todas con 1–{maximo} frases", largos)
+
+
+@comprobacion
+def nombres_de_medios(c):
+    """Los medios y fuentes de la ficha publicada salen con su nombre, sin la descripción interna de
+    data/fuentes.yaml en español ("– reseñas", "(punk)"): se verían igual en la web en inglés."""
+    malos = {}
+    for p in glob.glob(ruta("site/data/fichas/*.json")):
+        with open(p, encoding="utf-8") as f:
+            for d in json.load(f).values():
+                for x in d.get("resenas", []) + d.get("fuentes", []):
+                    if re.search(r"\s[–—]\s|\(", x.get("nombre") or ""):
+                        malos[x["nombre"]] = malos.get(x["nombre"], 0) + 1
+    if not glob.glob(ruta("site/data/fichas/*.json")):
+        return R("sin_datos", detalle="la web aún no está generada")
+    return R("fallo" if malos else "ok", len(malos), "nombres de medios con descripción interna en la web",
+             [f"{n} ({k} fichas)" for n, k in sorted(malos.items(), key=lambda x: -x[1])])
+
+
+@comprobacion
+def taxonomia_traducida(c):
+    """Familias, grupos y descripciones de subgéneros con su texto en cada idioma (nombre_en, grupos_en,
+    descripcion_en…). Los nombres de subgénero son nombres propios del género: si no hay traducción se usa el principal."""
+    idiomas = (c.config.get("web") or {}).get("idiomas") or ["es"]
+    faltan = []
+    for l in idiomas[1:]:
+        for fk, fd in c.tax_datos["familias"].items():
+            for campo in ("nombre", "nombre_corto"):
+                if fd.get(campo) and not fd.get(f"{campo}_{l}"):
+                    faltan.append(f"{l}: familia {fk} sin {campo}_{l}")
+            gl = fd.get(f"grupos_{l}") or {}
+            faltan += [f"{l}: grupo «{g}» de {fk} sin traducir" for g in fd["grupos"] if not gl.get(g)]
+            for subs in fd["grupos"].values():
+                faltan += [f"{l}: {sid} sin descripcion_{l}" for sid, sd in subs.items()
+                           if sd.get("descripcion") and not sd.get(f"descripcion_{l}")]
+    return R("fallo" if faltan else "ok", len(faltan), "textos de la taxonomía sin traducir", faltan)
+
+
 @comprobacion
 def validacion_automatica(c):
     return R("ok", len(COMPROBACIONES), "comprobaciones automáticas en scraper/validar.py")
@@ -620,8 +809,12 @@ def ejecutar() -> dict:
     for v in res_req.values():
         capas[v["capa"]][v["estado"]] += 1
     resumen = {k: dict(v) for k, v in sorted(capas.items())}
+    fases = {}
+    for f, lista in (yaml.safe_load(open(ruta("data/requisitos.yaml"), encoding="utf-8")).get("fases") or {}).items():
+        faltan = [i for i in lista if res_req.get(i, {}).get("estado") != "ok"]
+        fases[f] = {"total": len(lista), "ok": len(lista) - len(faltan), "faltan": faltan, "lista": not faltan}
     salida = {"fecha": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "capas": resumen,
-              "requisitos": res_req, "comprobaciones": res_comp,
+              "requisitos": res_req, "comprobaciones": res_comp, "fases": fases,
               "totales": dict(Counter(v["estado"] for v in res_req.values()))}
     return salida, c
 
@@ -676,6 +869,12 @@ def escribir_md(salida: dict, avisos: list[str]) -> str:
             val = r["valor"] if not isinstance(r["valor"], dict) else ", ".join(f"{k} {v}" for k, v in list(r["valor"].items())[:8])
             L.append(f"- {ICONO[r['estado']]} **{n}**: {r['detalle']} — {val}")
             L += [f"    - {e}" for e in r["ejemplos"][:5]]
+    if salida.get("fases"):
+        L += ["", "## Fases de la web: ¿se pueden publicar?", "",
+              "Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper.validar --fase W2`).", "",
+              "| Fase | Cumplen | Faltan |", "|---|---|---|"]
+        for f, v in salida["fases"].items():
+            L.append(f"| {f} | {'🟢 ' if v['lista'] else ''}{v['ok']} de {v['total']} | {', '.join(v['faltan']) or '—'} |")
     L += ["", "## Todos los requisitos", "", "| ID | Requisito | Capa | Estado |", "|---|---|---|---|"]
     for i, r in salida["requisitos"].items():
         L.append(f"| {i} | {r['texto'][:90]} | {r['capa']} | {ICONO[r['estado']]} {NOMBRE_ESTADO[r['estado']]} |")
@@ -698,6 +897,16 @@ def main(args: list[str] | None = None) -> int:
         print(f"  {ICONO[peor]} {capa}: " + " · ".join(f"{NOMBRE_ESTADO[e]} {n}" for e, n in sorted(cnt.items(), key=lambda kv: ORDEN[kv[0]])))
     if avisos:
         print("Cambios bruscos: " + "; ".join(avisos[:5]))
+    if "--fase" in args:              # puerta para publicar una fase de la web
+        f = args[args.index("--fase") + 1]
+        v = salida["fases"].get(f)
+        if not v:
+            print(f"Fase {f}: no existe en data/requisitos.yaml"); return 1
+        print(f"Fase {f}: cumplen {v['ok']} de {v['total']}" + (f" · faltan: {', '.join(v['faltan'])}" if v["faltan"] else " · se puede publicar"))
+        for i in v["faltan"]:
+            r = salida["requisitos"][i]
+            print(f"  {ICONO[r['estado']]} {i} {r['texto'][:80]}")
+        return 0 if v["lista"] else 1
     return 1 if "--estricto" in args and t.get("fallo") else 0
 
 

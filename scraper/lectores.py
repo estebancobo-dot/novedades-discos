@@ -43,6 +43,7 @@ class Item:
     resenas_extra: list = field(default_factory=list)   # reseñas citadas: [{"medio", "nota"}]
     fecha_publicacion: dt.date | None = None
     etiquetas: list[str] = field(default_factory=list)
+    frase: str | None = None       # reseñas: primeras frases de la entrada del medio (su extracto en el RSS)
 
 
 @dataclass
@@ -197,13 +198,18 @@ def _urls(cfg: dict, hoy: dt.date | None = None, desde: dt.date | None = None) -
     if pag.get("plantilla"):
         for n in range(int(pag.get("desde", 2)), int(pag.get("hasta", 3)) + 1):
             urls.append(pag["plantilla"].format(n=n))
-    an = pag.get("anios")        # {plantilla: "...{anio}...", desde: 2016, hasta: "actual"}
+    an = pag.get("anios")        # {plantilla(s): "...{anio}...", desde: 2016 | ventana, hasta: "actual"}
     if an:
         hoy_ = hoy or dt.date.today()
-        h = str(an.get("hasta", "actual"))      # "actual", "anterior" (año cerrado) o un año
-        hasta_a = hoy_.year if h == "actual" else hoy_.year - 1 if h == "anterior" else int(h)
-        for a in range(int(an.get("desde", hasta_a)), hasta_a + 1):
-            urls.append(an["plantilla"].format(anio=a))
+        h = str(an.get("hasta", "actual"))      # "actual", "anterior" (año cerrado), "siguiente" o un año
+        hasta_a = {"actual": hoy_.year, "anterior": hoy_.year - 1, "siguiente": hoy_.year + 1}.get(h) or int(h)
+        # "ventana": el primer año de la ventana de data/config.yaml (cargar 2025 = poner 2025 en anios_completos)
+        d = an.get("desde", hasta_a)
+        desde_a = int(cfg.get("_anio_ventana", hoy_.year)) if str(d) == "ventana" else int(d)
+        plantillas = an.get("plantillas") or [an["plantilla"]]
+        for a in range(desde_a, hasta_a + 1):
+            for pl in plantillas:
+                urls.append(pl.format(anio=a))
             for n in range(2, int(an.get("paginas", 1)) + 1):     # páginas dentro de cada año
                 urls.append(an["plantilla_pagina"].format(anio=a, n=n))
     fx = pag.get("fechas")
@@ -312,6 +318,9 @@ def leer_rss(nav, cfg, hoy, desde=None) -> ResultadoFuente:
             cats = [limpiar(c.get_text()) for c in e.find_all("category")]
             contenido = _txt(e, "encoded") or _txt(e, "description") or _txt(e, "content") or ""
             texto_cont = BeautifulSoup(contenido, "lxml").get_text(" ") if "<" in contenido else contenido
+            # el extracto (description) es lo que el medio elige mostrar; si no hay, el principio del texto
+            extracto = _txt(e, "description") or _txt(e, "summary") or contenido
+            extracto = BeautifulSoup(extracto, "lxml").get_text(" ") if "<" in extracto else extracto
             for pat in patrones:
                 m = pat.search(titulo)
                 if not m:
@@ -333,6 +342,10 @@ def leer_rss(nav, cfg, hoy, desde=None) -> ResultadoFuente:
                     if mn:
                         it.nota = limpiar(mn.groupdict().get("nota") or mn.group(0))
                 _aplicar_campos(it, cfg.get("campos_contenido"), texto_cont, hoy)
+                if cfg.get("rol") == "resena":
+                    it.frase = primera_frase(extracto, quitar=cfg.get("frase_quitar"), artista=it.artista, titulo=it.titulo)
+                if cfg.get("portada_rss") and not it.portada:
+                    it.portada = portada_de_rss(contenido + " " + (_txt(e, "description") or ""), cfg["portada_rss"])
                 res.items.append(it)
                 break
         if _todo_antiguo(fechas_pag, desde):
@@ -370,6 +383,66 @@ def _seguir_detalles(nav, cfg, res: ResultadoFuente, hoy, desde=None):
                 nuevos.append(it)
             parar = isinstance(e, Bloqueado)
     res.items = nuevos
+
+
+# Lo que no es parte de la reseña en los extractos de los RSS (WordPress y similares).
+_RX_COLA = re.compile(r"(?is)(\bthe post\b.{0,200}\bappeared first on\b.*|\[(?:…|\.\.\.|&hellip;)\]\s*$|"
+                      r"\b(?:continue|keep) reading\b.*|\bread (?:the full|more)\b.*)$")
+_RX_METADATO = re.compile(r"(?i)^(rating|score|label|release[ds]?(?: date)?|out now|format|genre|tracklist|"
+                          r"producer|produced by|written by|by)\b[^.]{0,80}\.?$|^\W*\d(?:\.\d)?\s*/\s*\d+")
+
+
+# Cambia este número cuando cambie lo que los lectores sacan de cada entrada: las lecturas guardadas
+# (data/cache/lecturas/) dejan de valer y se vuelven a leer (2: frase de las reseñas).
+VERSION_LECTURA = 3          # 3: portada del RSS (portada_rss)
+
+_RX_IMG = re.compile(r"""<img[^>]+src=["']([^"']+)["']""", re.I)
+_RX_CUADRADA = re.compile(r"-(\d{3,4})x\1\.(?:jpe?g|png|webp)(?:\?|$)", re.I)
+
+
+def portada_de_rss(html_entrada: str, regla) -> str | None:
+    """Primera imagen de la entrada del RSS como portada, solo en las fuentes donde se ha comprobado que es la
+    carátula (portada_rss en data/fuentes.yaml). Con "cuadrada", solo si el archivo es cuadrado (300x300…):
+    las fotos del grupo no suelen serlo."""
+    for url in _RX_IMG.findall(html_entrada or ""):
+        if regla == "cuadrada" and not _RX_CUADRADA.search(url):
+            continue
+        return re.sub(r"^http://", "https://", html.unescape(url))
+    return None
+
+
+def primera_frase(texto: str | None, minimo: int = 60, maximo: int = 280, quitar: str | None = None,
+                  artista: str | None = None, titulo: str | None = None) -> str | None:
+    """Primeras frases del extracto de una reseña (lo que el propio medio publica en su RSS), sin datos de
+    ficha ("Label: …", "Rating: 4/5"), sin el artista y el título repetidos al principio, sin colas
+    ("The post … appeared first on …") y sin lo que diga `quitar` (frase_quitar de la fuente). Hasta `maximo` letras."""
+    if not texto:
+        return None
+    t = re.sub(r"\s+", " ", html.unescape(texto)).strip()
+    t = _RX_COLA.sub("", t).strip()
+    if quitar:
+        t = re.sub(quitar, "", t, count=1).strip()
+    for _ in range(3):                       # "Pine Tree Junction Backyard Tales It's not every day…"
+        antes = t
+        for x in (artista, titulo):
+            if x and len(x) > 1 and t[:len(x)].lower() == x.lower():
+                t = t[len(x):].lstrip(" –—-:|,.")
+        if t == antes:
+            break
+    frases = [f.strip() for f in re.split(r"(?<=[.!?…])\s+(?=[\"“‘'(A-Z0-9])", t) if f.strip()]
+    salida = ""
+    for f in frases:
+        if not salida and (_RX_METADATO.search(f) or len(f) < 12):
+            continue
+        salida = f"{salida} {f}".strip()
+        if len(salida) >= minimo:
+            break
+    if len(salida) > maximo:
+        salida = salida[:maximo].rsplit(" ", 1)[0]
+    salida = salida.rstrip(",;:–- ")
+    if salida and salida[-1] not in ".!?…\"”’)":
+        salida += "…"                     # extracto cortado por el propio medio
+    return salida if len(salida) >= 30 else None
 
 
 def _txt(e, nombre):

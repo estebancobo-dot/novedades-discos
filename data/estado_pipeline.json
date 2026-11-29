@@ -1,62 +1,58 @@
 {
- "modo": "incremental",
- "inicio": "2026-11-28T12:30:47+00:00",
+ "modo": "completa",
+ "inicio": "2026-11-29T14:00:06+00:00",
  "terminada": true,
  "fases": {
   "recoger": {
    "estado": "hecha",
-   "inicio": "2026-11-28T12:30:47+00:00",
-   "fin": "2026-11-28T12:55:47+00:00",
-   "segundos": 1501
+   "nota": "dada por hecha (--desde)",
+   "fin": "2026-11-29T14:00:06+00:00"
   },
   "enriquecer": {
    "estado": "hecha",
-   "inicio": "2026-11-28T12:55:51+00:00",
-   "fin": "2026-11-28T12:57:45+00:00",
-   "segundos": 114
+   "nota": "dada por hecha (--desde)",
+   "fin": "2026-11-29T14:00:06+00:00"
   },
   "clasificar": {
    "estado": "hecha",
-   "inicio": "2026-11-28T12:57:50+00:00",
-   "fin": "2026-11-28T12:57:54+00:00",
-   "segundos": 4
+   "nota": "dada por hecha (--desde)",
+   "fin": "2026-11-29T14:00:06+00:00"
   },
   "mapear": {
    "estado": "hecha",
-   "inicio": "2026-11-28T12:57:56+00:00",
-   "fin": "2026-11-28T13:00:02+00:00",
-   "segundos": 125
+   "nota": "dada por hecha (--desde)",
+   "fin": "2026-11-29T14:00:06+00:00"
   },
   "clasificar_2": {
    "estado": "hecha",
-   "inicio": "2026-11-28T13:00:03+00:00",
-   "fin": "2026-11-28T13:00:07+00:00",
-   "segundos": 4
+   "inicio": "2026-11-29T14:00:06+00:00",
+   "fin": "2026-11-29T14:00:11+00:00",
+   "segundos": 6
   },
   "informe": {
    "estado": "hecha",
-   "inicio": "2026-11-28T13:00:10+00:00",
-   "fin": "2026-11-28T13:00:10+00:00",
+   "inicio": "2026-11-29T14:00:11+00:00",
+   "fin": "2026-11-29T14:00:12+00:00",
    "segundos": 1
   },
   "web": {
    "estado": "hecha",
-   "inicio": "2026-11-28T13:00:11+00:00",
-   "fin": "2026-11-28T13:00:12+00:00",
-   "segundos": 1
+   "inicio": "2026-11-29T14:00:12+00:00",
+   "fin": "2026-11-29T14:00:15+00:00",
+   "segundos": 3
   },
   "referencias": {
    "estado": "hecha",
-   "inicio": "2026-11-28T13:00:14+00:00",
-   "fin": "2026-11-28T13:00:21+00:00",
-   "segundos": 7
+   "inicio": "2026-11-29T14:00:15+00:00",
+   "fin": "2026-11-29T14:00:16+00:00",
+   "segundos": 1
   },
   "validar": {
    "estado": "hecha",
-   "inicio": "2026-11-28T13:00:23+00:00",
-   "fin": "2026-11-28T13:00:23+00:00",
+   "inicio": "2026-11-29T14:00:16+00:00",
+   "fin": "2026-11-29T14:00:18+00:00",
    "segundos": 1
   }
  },
- "fin": "2026-11-28T13:00:25+00:00"
+ "fin": "2026-11-29T14:00:18+00:00"
 }

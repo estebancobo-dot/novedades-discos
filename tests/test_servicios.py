@@ -58,7 +58,10 @@ def test_mb_disco_y_sencillo_con_el_mismo_nombre_elige_el_disco(tmp_path):
 
 
 def test_mb_mismo_titulo_y_nombre_de_pila_abreviado(tmp_path):
-    m = mb(tmp_path, lambda u: {"release-groups": [rg("a", "First Songs", "Mike Hurley", fecha="1964")]} if "release-group" in u else {"releases": []})
+    # como la búsqueda real: con artist:"Michael Hurley" no sale; solo con el apellido
+    resp = lambda u: ({"release-groups": [rg("a", "First Songs", "Mike Hurley", fecha="1964")]} if "%22hurley%22" in u.lower()
+                      else {"release-groups": []}) if "release-group" in u else {"releases": []}
+    m = mb(tmp_path, resp)
     r = m.buscar("Michael Hurley", "First Songs", completar=False)
     assert r and r["rg"] == "a" and r["primera_fecha"] == "1964"         # es un disco de 1964: no es novedad
     m2 = mb(tmp_path / "otro", lambda u: {"release-groups": [rg("b", "First Songs", "Mike Hurley")]} if "release-group" in u else {"releases": []})
@@ -196,3 +199,33 @@ def test_radar_divide_el_tramo_si_pasa_del_tope():
     filas = _paginas(nav, dt.date(2026, 3, 1), dt.date(2026, 3, 31), "primarytype:album")
     assert len(nav.pedidas) == 1 + 2 * 2          # tramo entero (700 > 500) → dos mitades de 150 (2 páginas cada una)
     assert len(filas) == 4 and TOPE == 500
+
+
+def test_captcha_de_siteground_es_un_bloqueo():
+    from scraper.config import cargar_config
+    from scraper.http import Navegador
+    from scraper.config import RAIZ
+    nav = Navegador(cargar_config(), RAIZ)
+    pagina = '<html><head><meta http-equiv="refresh" content="0;/.well-known/sgcaptcha/?r=%2Ffeed%2F"></meta></head></html>'
+    assert nav.es_bloqueo(202, pagina, {})
+
+
+def test_canciones_de_deezer_en_orden(tmp_path):
+    import json
+    from scraper.enriquecer import Extras
+
+    class Resp:
+        estado = 200
+        texto = json.dumps({"data": [
+            {"title": "Dos", "title_short": "Dos", "duration": 200, "track_position": 2, "disk_number": 1},
+            {"title": "Uno (Remastered)", "title_short": "Uno", "duration": 185, "track_position": 1, "disk_number": 1},
+            {"title": "Tres", "duration": 90, "track_position": 1, "disk_number": 2}]})
+
+    class Nav:
+        def get(self, url, acepta=None):
+            assert url.startswith("https://api.deezer.com/album/42/tracks")
+            return Resp()
+
+    ex = Extras(Nav(), {}, str(tmp_path / "c.json"))
+    assert ex.canciones_deezer(42) == [{"t": "Uno", "s": 185}, {"t": "Dos", "s": 200}, {"t": "Tres", "s": 90}]
+    assert ex.canciones_deezer(None) == []

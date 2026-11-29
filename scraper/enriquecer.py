@@ -143,6 +143,22 @@ class Extras:
         self.cache[k] = res
         return res
 
+    def canciones_deezer(self, album_id) -> list[dict]:
+        """Lista de canciones del disco en Deezer (API pública, sin clave): [{"t": título, "s": segundos}]."""
+        if not album_id:
+            return []
+        k = f"dzc:{album_id}"
+        if k in self.cache:
+            return self.cache[k]
+        d = self._json("deezer", f"https://api.deezer.com/album/{album_id}/tracks?limit=100")
+        if d is None:
+            return []
+        res = [{"t": x.get("title_short") or x.get("title"), "s": x.get("duration")}
+               for x in sorted(d.get("data", []), key=lambda x: (x.get("disk_number") or 1, x.get("track_position") or 0))
+               if x.get("title")]
+        self.cache[k] = res
+        return res
+
     # ---------------------------------------------------------------- iTunes
     def itunes(self, artista: str, titulo: str) -> dict:
         """Disco en Apple (API de búsqueda de iTunes, sin clave): enlace, género, pistas."""
@@ -199,6 +215,7 @@ def main():
     artistas_de = {v["rg"]: v.get("artistas_id", []) for k, v in mb.items() if k.startswith("rg:") and v.get("rg")}
     agregadores = [(a, re.compile(a["url"])) for a in config["enriquecimiento"].get("resenas_agregadores") or []]
     usar_deezer = cfg.get("deezer", {}).get("activo")
+    usar_canciones = usar_deezer and cfg.get("deezer", {}).get("canciones", True)
     usar_itunes = cfg.get("itunes", {}).get("activo")
 
     def procesar(d) -> tuple[int, int]:
@@ -219,6 +236,8 @@ def main():
                     d["portada"] = dz["portada"]
                 if not d.get("pistas") and dz.get("pistas"):
                     d["pistas"] = dz["pistas"]
+                if usar_canciones and not d.get("canciones"):      # W6/J3: lista de canciones con duración
+                    d["canciones"] = ex.canciones_deezer(dz.get("id"))
         r = clasificar_disco(d, tax, mapeo, Counter(), {})
         utiles = [s for s in r["subgeneros"] if not tax.sub[s]["frontera"]]
         if utiles and not cfg.get("todos"):

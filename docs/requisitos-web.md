@@ -28,16 +28,16 @@ nota se ve sin abrir nada y no hay ruido**.
 
 | ID | Requisito | Referencia | Estado | Prio |
 |---|---|---|---|---|
-| A1 | Abrir en **"Esta semana"** (de viernes a jueves) con discos ya publicados | NMT | ❌ abre con "Próximamente" | P1 |
+| A1 | Abrir en **"Esta semana"** (de viernes a jueves) con discos ya publicados | NMT | ❌ abre con "Próximamente" | P1 | **Cargar un año entero** (p. ej. 2025) cambiando solo la configuración | `ventana.anios_completos: [2025, 2026]` en `data/config.yaml` y ejecutar la Action en modo "completa". Wikipedia y Loudwire ya van **por plantilla desde el primer año de la ventana** (`desde: ventana`), igual que el radar de MusicBrainz y Deezer, las listas de fin de año y los archivos paginados. Quedan 5 artículos sueltos (radares de Saving Country Music y 4 listas con la fecha en la dirección): su dirección de cada año se añade en `data/fuentes.yaml`, con el motivo anotado (`anio_escrito`). Las fuentes que solo publican RSS no llegan tan atrás: la cobertura de 2025 será menor y se medirá por mes | 🟡 casi |
 | A2 | Secciones: Esta semana · Destacados (mejor nota / más reseñas) · Recientes · Próximos | NMT | ❌ | P1 |
-| A3 | Cada sección con "ver todo ›" | NMT | ❌ | P2 |
+| A3 | Cada sección con "ver todo ›" | NMT | ✅ | P2 |
 | A4 | Próximos lanzamientos aparte, en lista compacta por fecha (sin cuadros grandes) | NMT | ❌ | P1 |
 | A5 | Sin cuadros de colores con el nombre: si no hay portada, un marcador neutro discreto | NMT, Pitchfork | ❌ | P1 |
 | A6 | Cabecera limpia: nombre, buscar, menú; la fila de meses dentro de Filtros | NMT | 🟡 | P1 |
 | A7 | "Semana del 27 de noviembre · 137 discos" visible | NMT | 🟡 | P2 |
-| A8 | Identidad propia: nombre, logo y estilo que no recuerden a la web de conciertos | usuario | ❌ | P1 |
+| A8 | Identidad propia: nombre, logo y estilo que no recuerden a la web de conciertos | usuario | ✅ Cara A / Side A | P1 |
 | A9 | "Mejores notas recientes": lista corta con nota, artista y medio | ADM | ❌ | P1 |
-| A10 | "Discos a seguir": portada + una frase de una reseña con su nota y medio | ADM | ❌ | P2 |
+| A10 | "Discos a seguir": portada + una frase de una reseña con su nota y medio | ADM | ✅ | P2 |
 | A11 | Sin publicidad ni rastreo | NMT (Metacritic y ADM llenan la página de anuncios) | ✅ | — |
 
 ## 2. Tarjeta de disco
@@ -48,7 +48,7 @@ nota se ve sin abrir nada y no hay ruido**.
 | B2 | **Título del disco** (letra con remate) y **artista** debajo, sin repetir el nombre | NMT, Pitchfork | ❌ hoy el artista sale dos veces | P1 |
 | B3 | Fecha · estilo en una línea | NMT | 🟡 | P1 |
 | B4 | **Nota visible** tipo Metacritic: cuadro de color (verde ≥ 8, amarillo 6–7,9, rojo < 6) + nº de reseñas | Metacritic, AOTY | ❌ | P1 |
-| B5 | Indicador de interés (nº de reseñas/fuentes) en puntos, como la popularidad de NMT | NMT | ❌ | P2 |
+| B5 | Indicador de interés (nº de reseñas/fuentes) en puntos, como la popularidad de NMT | NMT | ✅ | P2 |
 | B6 | Marca de tipo cuando no es estudio (Directo, Recopilatorio) | NMT | 🟡 | P3 |
 | B7 | Guardar con un toque | NMT | ✅ | — |
 
@@ -56,25 +56,25 @@ nota se ve sin abrir nada y no hay ruido**.
 
 | ID | Requisito | Referencia | Estado | Prio |
 |---|---|---|---|---|
-| C1 | Página propia que se puede compartir (hoy es una ventana con `#id`) | NMT | 🟡 | P2 |
-| C2 | Migas: Artista / Disco | NMT | ❌ | P2 |
-| C3 | Cabecera: portada + **título grande** + "de **Artista**" enlazado + tipo · fecha · sello | NMT | ❌ hoy el título sale solo ("45") y el artista debajo pequeño | P1 |
-| C4 | **Nota media grande** + "según N reseñas" | Metacritic, AOTY | ❌ | P1 |
-| C5 | **"Qué dice la crítica"**: medio, nota, fecha, primera frase, "leer reseña" | Metacritic, AOTY | 🟡 hay medio, enlace y fecha (2.382 reseñas, 866 con nota); falta frase y diseño | P1 |
-| C6 | Acciones: Escuchar luego · Escuchado · Favorito | NMT | 🟡 solo "Guardar" | P2 |
-| C7 | Géneros y estilos como etiquetas que filtran | NMT | 🟡 | P2 |
+| C1 | Página propia que se puede compartir (hoy es una ventana con `#id`) | NMT | ✅ página propia `d/<id>.html` con vista previa | P2 |
+| C2 | Migas: Artista / Disco | NMT | ✅ | P2 |
+| C3 | Cabecera: portada + **título grande** + "de **Artista**" enlazado + tipo · fecha · sello | NMT | ✅ | P1 |
+| C4 | **Nota media grande** + "según N reseñas" | Metacritic, AOTY | ✅ | P1 |
+| C5 | **"Qué dice la crítica"**: medio, nota, fecha, primera frase, "leer reseña" | Metacritic, AOTY | ✅ | P1 |
+| C6 | Acciones: Escuchar luego · Escuchado · Favorito | NMT | ✅ y Mi lista por estados | P2 |
+| C7 | Géneros y estilos como etiquetas que filtran | NMT | ✅ los géneros de la ficha filtran | P2 |
 | C8 | Escuchar en Qobuz, TIDAL, Apple Music, Spotify, Deezer, Bandcamp, YouTube | NMT | ✅ | — |
 | C9 | Comprar en Bandcamp / Qobuz | NMT | 🟡 | P3 |
 | C10 | Lista de canciones con duración | NMT | ❌ solo el nº de pistas | P2 |
 | C11 | "Más de este artista" con portadas | NMT | ❌ | P2 |
 | C12 | Parecidos | — | ✅ | — |
-| C13 | En qué listas de fin de año aparece | AOTY | 🟡 | P2 |
+| C13 | En qué listas de fin de año aparece | AOTY | ✅ | P2 |
 | C14 | Dónde lo vimos (fuentes) y enlace a MusicBrainz | NMT | ✅ | — |
-| C15 | Nota con palabra: "Muy favorable / Favorable / Dividida / Desfavorable" + "según N reseñas" | Metacritic | ❌ | P1 |
-| C16 | Barra de reseñas positivas / mixtas / negativas con su número | Metacritic | ❌ | P1 |
-| C17 | Filtrar las reseñas: todas, positivas, mixtas, negativas | Metacritic | ❌ | P2 |
-| C18 | Cada reseña como tarjeta: fecha, nota en cuadro de color, medio, frase, "reseña completa ↗" | Metacritic, ADM | ❌ | P1 |
-| C19 | Resumen del disco en 1–2 frases | Metacritic, AllMusic | 🟡 hay descripciones de las fuentes | P2 |
+| C15 | Nota con palabra: "Muy favorable / Favorable / Dividida / Desfavorable" + "según N reseñas" | Metacritic | ✅ | P1 |
+| C16 | Barra de reseñas positivas / mixtas / negativas con su número | Metacritic | ✅ (desde 3 reseñas con nota) | P1 |
+| C17 | Filtrar las reseñas: todas, positivas, mixtas, negativas | Metacritic | ✅ | P2 |
+| C18 | Cada reseña como tarjeta: fecha, nota en cuadro de color, medio, frase, "reseña completa ↗" | Metacritic, ADM | ✅ | P1 |
+| C19 | Resumen del disco en 1–2 frases | Metacritic, AllMusic | ✅ 1–2 frases (comprobado) | P2 |
 | C20 | Estados de ánimo y temas | AllMusic | ❌ (sin datos gratuitos fiables) | P3 |
 
 ## 4. Página de artista
@@ -129,9 +129,9 @@ nota se ve sin abrir nada y no hay ruido**.
 | ID | Requisito | Referencia | Estado | Prio |
 |---|---|---|---|---|
 | I1 | Títulos con letra con remate; datos con letra sin remate | NMT, Pitchfork | ❌ | P1 |
-| I2 | Paleta sobria con un color de acento | NMT | 🟡 | P1 |
-| I3 | Jerarquía y espacios: una cosa importante por bloque | NMT | ❌ | P1 |
-| I4 | Iconos propios, sin emojis | NMT | ❌ (📅, ✦) | P2 |
+| I2 | Paleta sobria con un color de acento | NMT | ✅ (comprobado: un solo color de acento) | P1 |
+| I3 | Jerarquía y espacios: una cosa importante por bloque | NMT | ✅ (comprobado) | P1 |
+| I4 | Iconos propios, sin emojis | NMT | ✅ (comprobado en todo el código de la web) | P2 |
 | I5 | Escritorio: rejilla de 4–6 columnas; página del disco en dos columnas | NMT | 🟡 | P2 |
 | I6 | Modo oscuro | — | ✅ | — |
 
@@ -150,8 +150,8 @@ nota se ve sin abrir nada y no hay ruido**.
 
 | ID | Requisito | Estado |
 |---|---|---|
-| K1 | Capturas de cada pantalla en móvil y escritorio, **enviadas al usuario y aprobadas antes de publicar** | ❌ → obligatorio desde ahora |
-| K2 | Pruebas automáticas de contenido: portada en la primera pantalla, título y artista visibles, nota visible si existe, sin cuadros de color | ❌ |
+| K1 | Capturas de cada pantalla en móvil y escritorio en cada ejecución; **cada fase se publica solo si cumple todos sus requisitos** (lo valora la validación automática, no el usuario: `python -m scraper.validar --fase W2`) | ✅ |
+| K2 | Pruebas automáticas de contenido: portada en la primera pantalla, título y artista visibles, nota visible si existe, sin cuadros de color | ✅ |
 | K3 | Comparación lado a lado con NMT en las mismas pantallas | ❌ |
 | K4 | Accesibilidad WCAG 2.1 AA | ✅ |
 | K5 | Rendimiento móvil ≥ 90 | 🟡 83–87 |
@@ -160,12 +160,12 @@ nota se ve sin abrir nada y no hay ruido**.
 
 | ID | Requisito | Referencia | Estado | Prio |
 |---|---|---|---|---|
-| L1 | Web en español e inglés, con selector ES / EN en la cabecera | usuario | ❌ | P1 |
-| L2 | Idioma inicial el del móvil; se recuerda la elección; enlace con `?lang=en` | NMT, buenas prácticas | ❌ | P1 |
-| L3 | Textos en archivos por idioma (`site/i18n/es.json`, `en.json`); añadir otro idioma = un archivo más | buenas prácticas | ❌ | P1 |
-| L4 | Familias y grupos de la taxonomía con nombre en los dos idiomas; fechas y números según el idioma | — | ❌ | P1 |
-| L5 | Comprobación automática: todos los textos existen en los dos idiomas y no queda texto sin traducir | — | ❌ | P1 |
-| L6 | Nombre propio: **Cara A** (en inglés **Side A**) y logo de etiqueta de disco | usuario | ❌ | P1 |
+| L1 | Web en español e inglés, con selector ES / EN en la cabecera | usuario | ✅ | P1 |
+| L2 | Idioma inicial el del móvil; se recuerda la elección; enlace con `?lang=en` | NMT, buenas prácticas | ✅ | P1 |
+| L3 | Textos en archivos por idioma (`site/i18n/es.json`, `en.json`); añadir otro idioma = un archivo más | buenas prácticas | ✅ | P1 |
+| L4 | Familias y grupos de la taxonomía con nombre en los dos idiomas; fechas y números según el idioma | — | ✅ | P1 |
+| L5 | Comprobación automática: todos los textos existen en los dos idiomas y no queda texto sin traducir | — | ✅ | P1 |
+| L6 | Nombre propio: **Cara A** (en inglés **Side A**) y logo de etiqueta de disco | usuario | ✅ | P1 |
 
 ## 11. Procesos (lo que no se ve pero decide si la web es fiable)
 
@@ -181,17 +181,17 @@ nota se ve sin abrir nada y no hay ruido**.
 
 ## Plan, en orden
 
-Cada fase: se construye → **capturas al usuario** → OK → se publica (al subir a `main` se publica solo).
+Cada fase: se construye → comprobaciones automáticas de cada requisito → `python -m scraper.validar --fase WN` en verde → se publica (al subir a `main` se publica solo). Las capturas se envían al usuario como información (29-nov: lo valora Claude contra los requisitos, no el usuario).
 
 | Fase | Qué | Requisitos | Cómo se valida |
 |---|---|---|---|
 | **P-a** (a la vez que W1) | Auditoría "¿perdemos discos?" y validación automática con la muestra de referencia | P3, P4 | Sección nueva del informe con los que faltan y por qué; aviso en la Action |
-| **W1** | Portada y tarjeta nuevas; identidad propia; tipografía | A1–A11, B1–B5, I1–I4 | Capturas móvil/escritorio; pruebas K2 |
-| **W2** | Página del disco nueva, al estilo Metacritic: nota grande con palabra, barra positivas/mixtas/negativas, reseñas como tarjetas con frase; **web en español e inglés** | C1–C7, C13, C15–C19, J2, L1–L5 | Capturas de 3 discos (con nota, sin nota, sin portada) en los dos idiomas |
-| **W3** | Lo mejor del año en lista numerada; lo mejor del mes y la semana | F1, F3 | Captura del top 2026 |
-| **W4** | Portadas al 95 % (automático en la recogida semanal) | J1 | Cifra en el informe |
-| **W5** | Página de artista; seguir artistas; escuchados y favoritos | D1, D4, G2–G4 | Capturas |
-| **W6** | Canciones, más del artista, periodo semana/30/90 días | C10, C11, E1, J3 | Capturas |
-| W7 | Extras: país, popularidad, discografía, comprar | D2, D3, E4, C9, J4–J6 | — |
+| **W1** | Portada y tarjeta nuevas; identidad propia; tipografía | A1–A11, B1–B5, I1–I4 | `validar --fase W1` (prueba en navegador + capturas) |
+| **W2** | Página del disco nueva, al estilo Metacritic: nota grande con palabra, barra positivas/mixtas/negativas, reseñas como tarjetas con frase; **web en español e inglés** | C1–C7, C13, C15–C19, J2, L1–L6 | `validar --fase W2` (prueba en navegador en ES y EN + datos) |
+| **W3** | Lo mejor del año en lista numerada; lo mejor del mes y la semana; imprescindibles del mes | F1, F3, F7 | `validar --fase W3` |
+| **W4** | Portadas al 95 % (automático en la recogida semanal); cargar otro año cambiando un número | J1, P1 | `validar --fase W4` |
+| **W5** | Página de artista; seguir artistas; escuchados y favoritos | D1, D4, G2–G4 | `validar --fase W5` |
+| **W6** | Canciones, más del artista, periodo semana/30/90 días, tabla ordenable | C10, C11, E1, E9, J3 | `validar --fase W6` |
+| W7 | Extras: país, popularidad, discografía, comprar, estados de ánimo, un disco por artista, tal día como hoy | D2, D3, E4, C9, C20, F6, F8, J4–J6 | `validar --fase W7` |
 
 W1–W3 son las que convierten la web en algo útil y profesional; W4 en adelante la completan.

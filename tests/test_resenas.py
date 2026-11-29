@@ -33,3 +33,53 @@ def test_lee_y_fusiona_sin_duplicar_medios():
 def test_pagina_que_no_responde_no_rompe_nada():
     cfg = cargar_config()["enriquecimiento"]["resenas_agregadores"][0]
     assert leer_agregador(Nav(estado=404), "u", cfg) is None
+
+
+def test_primera_frase_de_la_resena():
+    from scraper.lectores import primera_frase
+    # cola de WordPress fuera y extracto cortado por el medio → "…"
+    assert primera_frase("Twenty-three years ago, ROSETTA congregated for the first time in a 1920s church "
+                         "sanctuary on the outskirts of Philadelphia to The post ALBUM REVIEW: Temporal Lapse – Rosetta "
+                         "appeared first on Distorted Sound Magazine .") == (
+        "Twenty-three years ago, ROSETTA congregated for the first time in a 1920s church sanctuary on the "
+        "outskirts of Philadelphia to…")
+    # frases cortas: se juntan hasta tener una idea completa; datos de ficha fuera
+    assert primera_frase("Label: Nuclear Blast. Randy Travis has a new album out. Well, sort of. It works.").startswith(
+        "Randy Travis has a new album out. Well, sort of.")
+    assert primera_frase("A modern folk classic recorded on the shores of the Huon River in Tasmania. Every year [...]") == \
+        "A modern folk classic recorded on the shores of the Huon River in Tasmania."
+    assert primera_frase("Short.") is None and primera_frase(None) is None
+    largo = primera_frase("word " * 200)
+    assert len(largo) <= 281 and largo.endswith("…")
+
+
+def test_frase_sin_cabecera_de_ficha():
+    import yaml
+    from scraper.lectores import primera_frase
+    F = {f["id"]: f for f in yaml.safe_load(open("data/fuentes.yaml", encoding="utf-8"))["fuentes"]}
+    assert primera_frase("PRIEST Album: Altered State Police Category: Synthpop Label: Blue Nine Records Release Date: "
+                         "2026-10-23 Author: Karo Kratochwil (Karo) At this point, the masks can stay on for good, it seems.",
+                         quitar=F["regen"]["frase_quitar"]).startswith("At this point, the masks")
+    assert primera_frase("Cherry Red [Release date : 27.11.26] They coulda been contenders, they coulda been somebody.",
+                         quitar=F["getreadytorock"]["frase_quitar"]).startswith("They coulda been contenders")
+    # el artista y el título repetidos al principio del extracto
+    assert primera_frase("Joe Rian & The A.M. Drinkers – Think Yer In Luv There are artists who still write fresh rock.",
+                         artista="Joe Rian & The A.M. Drinkers", titulo="Think Yer In Luv").startswith("There are artists")
+
+
+def test_cambiar_los_lectores_invalida_las_lecturas_guardadas(monkeypatch):
+    import datetime as dt
+    from scraper import lectores
+    from scraper.recoger import _huella
+    h1 = _huella({"id": "x"}, dt.date(2026, 1, 1))
+    monkeypatch.setattr(lectores, "VERSION_LECTURA", lectores.VERSION_LECTURA + 1)
+    assert _huella({"id": "x"}, dt.date(2026, 1, 1)) != h1
+
+
+def test_portada_de_rss_solo_cuadrada():
+    from scraper.lectores import portada_de_rss
+    html = ('<p><img src="http://www.bluesblastmagazine.com/wp-content/uploads/2026/11/band-photo-640x427.jpg"></p>'
+            '<img src="http://www.bluesblastmagazine.com/wp-content/uploads/2026/11/kingleoalbum-300x300.jpg">')
+    assert portada_de_rss(html, "cuadrada") == "https://www.bluesblastmagazine.com/wp-content/uploads/2026/11/kingleoalbum-300x300.jpg"
+    assert portada_de_rss('<img src="https://x.org/foto-640x427.jpg">', "cuadrada") is None
+    assert portada_de_rss('<img src="https://x.org/a.jpg">', True) == "https://x.org/a.jpg"

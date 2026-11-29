@@ -25,7 +25,7 @@ from .bandcamp import Bandcamp
 from .clasificar import Taxonomia, cargar_mapeo
 from .config import RAIZ, cargar_config, cargar_fuentes, cargar_yaml, ruta
 from .http import Navegador, guardar_json
-from .lectores import Item, ResultadoFuente, leer_fuente
+from .lectores import Item, ResultadoFuente, leer_fuente, primera_frase
 from .musicbrainz import MusicBrainz
 from .util import clave, limpiar, normalizar, parse_fecha, restar_meses
 
@@ -81,7 +81,8 @@ _CAMPOS_FECHA = ("fecha", "fecha_publicacion")
 
 def _huella(cfg: dict, lectura_desde: dt.date) -> str:
     """Cambia si cambia la definición de la fuente o el tramo de fechas a leer."""
-    return hashlib.sha1(json.dumps([cfg, lectura_desde.isoformat()], sort_keys=True, default=str).encode()).hexdigest()
+    from .lectores import VERSION_LECTURA     # y si cambia lo que sacan los lectores (VERSION_LECTURA)
+    return hashlib.sha1(json.dumps([cfg, lectura_desde.isoformat(), VERSION_LECTURA], sort_keys=True, default=str).encode()).hexdigest()
 
 
 def guardar_lectura(carpeta: str, res: ResultadoFuente, huella: str) -> None:
@@ -150,6 +151,7 @@ def main():
     rx_reed = re.compile(reglas["reedicion"])
     rx_reed_desc = re.compile(reglas.get("reedicion_en_descripcion") or reglas["reedicion"])
     rx_homo = re.compile(reglas["titulo_homonimo"])
+    rx_no_disco = re.compile(reglas["no_es_disco"]) if reglas.get("no_es_disco") else None
     rx_pistas = re.compile(reglas["pistas_en_texto"])
 
     # ------------------------------------------------------------ 1. leer
@@ -223,6 +225,9 @@ def main():
             it.fecha_tipo = "publicacion"            # la fecha es la de la lista, no la de salida
         if it.mencion:
             menciones.append(it)
+            continue
+        if rx_no_disco and rx_no_disco.search(f"{it.artista} – {it.titulo}"):
+            descartados.append(_descartado([it], "no es un disco: titular de noticia (estreno, fichaje, anuncio)", por_id))
             continue
         if rx_homo.match(it.titulo or ""):
             it.titulo = it.artista
@@ -488,9 +493,16 @@ def _anadir_fuente(disco, it: Item, por_id):
     if not any(x["id"] == f["id"] for x in disco["fuentes"]):
         disco["fuentes"].append({"id": f["id"], "nombre": f["nombre"], "rol": f.get("rol"), "url": it.url or f.get("web"),
                                  "fecha": _iso(it.fecha_publicacion or (it.fecha if it.fecha_tipo != "lanzamiento" else None))})
-    if f.get("rol") == "resena" and not it.resenas_extra and not any(r["fuente"] == f["id"] for r in disco["resenas"]):
-        disco["resenas"].append({"fuente": f["id"], "nombre": f["nombre"], "url": it.url, "nota": it.nota,
-                                 "fecha": _iso(it.fecha_publicacion or it.fecha)})
+    if f.get("rol") == "resena" and not it.resenas_extra:
+        if not it.frase and it.extra:       # lectores de páginas: la descripción de la entrada
+            it.frase = primera_frase(it.extra, quitar=f.get("frase_quitar"), artista=it.artista, titulo=it.titulo)
+        previa = next((r for r in disco["resenas"] if r["fuente"] == f["id"]), None)
+        if not previa:
+            disco["resenas"].append({"fuente": f["id"], "nombre": f["nombre"], "url": it.url, "nota": it.nota,
+                                     "fecha": _iso(it.fecha_publicacion or it.fecha),
+                                     **({"frase": it.frase} if it.frase else {})})
+        elif it.frase and not previa.get("frase"):
+            previa["frase"] = it.frase          # una lectura nueva completa la reseña guardada antes
     for rx in it.resenas_extra:      # reseñas de otros medios citadas por un agregador
         clave_r = f"{f['id']}:{normalizar(rx['medio'])}"
         if not any(r["fuente"] == clave_r for r in disco["resenas"]):

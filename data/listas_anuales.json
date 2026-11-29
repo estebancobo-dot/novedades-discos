@@ -8769,7 +8769,8 @@
    "artista": "First Light",
    "titulo": "Elemental",
    "listas": [
-    "Heavy Harmonies – Best CDs of the year"
+    "Heavy Harmonies – Best CDs of the year",
+    "Rush On Rock – The best melodic rock albums"
    ],
    "familias": [
     "hardrock"
@@ -9103,7 +9104,8 @@
    "artista": "Giant",
    "titulo": "Stand and Deliver",
    "listas": [
-    "Heavy Harmonies – Best CDs of the year"
+    "Heavy Harmonies – Best CDs of the year",
+    "Rush On Rock – The best melodic rock albums"
    ],
    "familias": [
     "hardrock"
@@ -10186,7 +10188,8 @@
    "artista": "FM",
    "titulo": "Brotherhood",
    "listas": [
-    "Classic Rock (Louder) – 50 best rock albums"
+    "Classic Rock (Louder) – 50 best rock albums",
+    "Rush On Rock – The best melodic rock albums"
    ],
    "familias": [
     "hardrock"
@@ -31822,6 +31825,76 @@
    ],
    "familias": [
     "synthdark"
+   ]
+  },
+  "cassidy paris|bittersweet": {
+   "artista": "Cassidy Paris",
+   "titulo": "Bittersweet",
+   "listas": [
+    "Rush On Rock – The best melodic rock albums"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "switch|no way out": {
+   "artista": "The Switch",
+   "titulo": "No Way Out",
+   "listas": [
+    "Rush On Rock – The best melodic rock albums"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "honeymoon suite|wake me up when the sun goes down": {
+   "artista": "Honeymoon Suite",
+   "titulo": "Wake Me Up When The Sun Goes Down",
+   "listas": [
+    "Rush On Rock – The best melodic rock albums"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "gotthard|stereo crush": {
+   "artista": "Gotthard",
+   "titulo": "Stereo Crush",
+   "listas": [
+    "Rush On Rock – The best melodic rock albums"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "w e t|apex": {
+   "artista": "W.E.T.",
+   "titulo": "Apex",
+   "listas": [
+    "Rush On Rock – The best melodic rock albums"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "shiraz lane|in vertigo": {
+   "artista": "Shiraz Lane",
+   "titulo": "In Vertigo",
+   "listas": [
+    "Rush On Rock – The best melodic rock albums"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "crazy lixx|thrill of the bite": {
+   "artista": "Crazy Lixx",
+   "titulo": "Thrill Of The Bite",
+   "listas": [
+    "Rush On Rock – The best melodic rock albums"
+   ],
+   "familias": [
+    "hardrock"
    ]
   }
  },

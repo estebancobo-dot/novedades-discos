@@ -66,6 +66,7 @@ fuentes:
   lector: texto
   fecha_es: lanzamiento
   anio_desde_publicacion: true      # las fechas no traen año: se toma el de la página
+  anio_escrito: "el nombre de cada artículo cambia cada año y cada semestre: para otro año se añade su dirección aquí"
   urls:
     - https://savingcountrymusic.com/release-radar-most-anticipated-new-country-albums-for-2026/
     - https://savingcountrymusic.com/release-radar-most-anticipated-new-albums-for-2nd-half-of-2026/
@@ -138,6 +139,7 @@ fuentes:
   web: https://americana-uk.com
   familia: country
   rol: resena
+  portada_rss: cuadrada     # la primera imagen cuadrada de la entrada es la carátula (comprobado 29-nov)
   lector: rss
   urls: [https://americana-uk.com/category/reviews/album-reviews/feed]
   paginacion: {plantilla: "https://americana-uk.com/category/reviews/album-reviews/feed?paged={n}", desde: 2, hasta: 40}
@@ -313,6 +315,7 @@ fuentes:
   web: https://www.getreadytorock.me.uk
   familia: hardrock
   rol: resena
+  frase_quitar: '^[^\[]{0,60}\[\s*Release date[^\]]*\]\s*'   # datos de ficha al principio del extracto
   lector: rss
   urls: [https://www.getreadytorock.me.uk/blog/feed/]
   paginacion: {plantilla: "https://www.getreadytorock.me.uk/blog/feed/?paged={n}", desde: 2, hasta: 60}
@@ -322,7 +325,7 @@ fuentes:
   nota: '(?P<nota>\b\d{1,2}(?:\.\d)?\s?/\s?10\b|\b[1-5](?:\.5)?\s?/\s?5\b)'
 
 - id: loudwire
-  nombre: Loudwire – 2026 Hard Rock + Metal Release Calendar
+  nombre: Loudwire – Hard Rock + Metal Release Calendar
   web: https://loudwire.com
   familia: hardrock
   rol: listado
@@ -330,9 +333,8 @@ fuentes:
   familia_sin_subgenero: rockmetal
   lector: texto
   fecha_es: lanzamiento
-  urls:
-    - https://loudwire.com/2026-hard-rock-metal-album-release-calendar/
-    - https://loudwire.com/2027-hard-rock-metal-album-release-calendar/
+  # un calendario por año: del primero de la ventana (data/config.yaml) al año que viene
+  paginacion: {anios: {plantilla: "https://loudwire.com/{anio}-hard-rock-metal-album-release-calendar/", desde: ventana, hasta: siguiente}}
   texto:
     marcas: {"em, i": "«»", "strong, b": ["**", "**"]}
   cabecera_fecha: '^\*\*\s*(?P<fecha>{{MES}}\s+\d{1,2},\s+\d{4})\s*\*\*'
@@ -416,17 +418,20 @@ fuentes:
 
 - id: wikipedia
   nombre: Wikipedia – List of albums
-  web: https://en.wikipedia.org/wiki/List_of_2026_albums
+  web: https://en.wikipedia.org/wiki/Lists_of_albums
   familia: todas
   rol: listado
   mixta: true
   lector: texto
   fecha_es: lanzamiento
   anio_desde_url: 'List_of_(\d{4})_albums'
-  urls:
-    - "https://en.wikipedia.org/wiki/List_of_2026_albums_(July%E2%80%93December)"
-    - "https://en.wikipedia.org/wiki/List_of_2026_albums_(January%E2%80%93June)"
-    - "https://en.wikipedia.org/wiki/List_of_2027_albums_(January%E2%80%93June)"
+  # dos páginas por año (enero–junio y julio–diciembre), del primero de la ventana al año que viene
+  paginacion:
+    anios:
+      plantillas: ["https://en.wikipedia.org/wiki/List_of_{anio}_albums_(January%E2%80%93June)",
+                   "https://en.wikipedia.org/wiki/List_of_{anio}_albums_(July%E2%80%93December)"]
+      desde: ventana
+      hasta: siguiente
   texto:
     selector: .mw-parser-output
     marcas: {"i": "«»"}
@@ -523,6 +528,7 @@ fuentes:
   rol: resena
   mixta: true
   familia_sin_subgenero: blues
+  portada_rss: cuadrada     # la primera imagen cuadrada de la entrada es la carátula (comprobado 29-nov)
   lector: rss
   urls: [https://www.bluesblastmagazine.com/feed/]
   paginacion: {plantilla: "https://www.bluesblastmagazine.com/feed/?paged={n}", desde: 2, hasta: 40}
@@ -556,6 +562,36 @@ fuentes:
   paginacion: {plantilla: "https://dyingscene.com/feed/?paged={n}", desde: 2, hasta: 30}
   patrones:
     - '^Dying Scene Album Review:\s*(?P<artista>.+?)\s+[–-]\s+{{T}}'
+
+- id: punktastic
+  nombre: Punktastic – reseñas (punk, emo, hardcore)
+  web: https://www.punktastic.com
+  familia: punkgarage
+  rol: resena
+  mixta: true          # también reseña metal y rock alternativo: cada disco entra solo con su subgénero
+  lector: rss
+  # robots.txt permite leer (solo cierra /wp-admin/); sin verificación anti-bots (comprobado 29-nov-2026)
+  urls: [https://www.punktastic.com/feed/]
+  paginacion: {plantilla: "https://www.punktastic.com/feed/?paged={n}", desde: 2, hasta: 60}
+  excluir: '(?i)^live:|@|\b(interview|announce|tour|festival|premiere|video)\b'
+  patrones:
+    # "Trivium – ‘CROWN IN THE GRAVE’" (las crónicas de conciertos llevan "@" o "LIVE:")
+    - '^(?P<artista>[^@\n]{1,80}?)\s*[–-]\s*[‘''"“](?P<titulo>.{1,120}?)[’''"”]\s*$'
+
+- id: tlobf
+  nombre: The Line of Best Fit – reseñas (indie)
+  web: https://www.thelineofbestfit.com
+  familia: indiepop
+  rol: resena
+  mixta: true          # indie de todo tipo (también electrónica, pop, rap): solo suma reseñas a discos ya conocidos
+  lector: texto
+  # robots.txt permite leer; sin verificación anti-bots (29-nov-2026). Sus titulares son frases ("X mine suburbia
+  # for gold on Y"): cada uno es una mención que se empareja con un disco que ya tenga artista y título.
+  urls: [https://www.thelineofbestfit.com/albums]
+  paginacion: {plantilla: "https://www.thelineofbestfit.com/albums?page={n}", desde: 2, hasta: 20}
+  texto: {enlaces: true, selector: "a[href*='/albums/']"}
+  patrones:
+    - '⟦(?P<url>https://www\.thelineofbestfit\.com/albums/[a-z0-9-]+)⟧\s*(?P<mencion>[^⟦\n]{12,200})'
 
 - id: quietus
   nombre: The Quietus
@@ -593,6 +629,7 @@ fuentes:
   familia: synthdark
   rol: resena
   mixta: true
+  frase_quitar: '^.*?\bAuthor:\s*(?:[^()]{0,40}\([^)]*\)|\S+(?:\s+\S+)?)\s*'   # datos de ficha al principio del extracto
   lector: rss
   urls: [https://www.regenmag.com/category/reviews/feed/]
   paginacion: {plantilla: "https://www.regenmag.com/category/reviews/feed/?paged={n}", desde: 2, hasta: 15}
@@ -609,6 +646,7 @@ fuentes:
   web: https://www.angrymetalguy.com
   familia: rockmetal
   rol: resena
+  portada_rss: cuadrada     # la primera imagen cuadrada de la entrada es la carátula (comprobado 29-nov)
   lector: rss
   urls: [https://www.angrymetalguy.com/feed/]
   paginacion: {plantilla: "https://www.angrymetalguy.com/feed/?paged={n}", desde: 2, hasta: 70}
@@ -702,6 +740,7 @@ fuentes:
 # MusicBrainz con fecha en la ventana, cruzados con los artistas de nuestras familias.
 - id: radar_musicbrainz
   nombre: Radar de artistas (MusicBrainz)
+  nombre_web: MusicBrainz
   web: https://musicbrainz.org
   familia: todas
   rol: listado
@@ -713,6 +752,7 @@ fuentes:
 
 - id: radar_deezer
   nombre: Radar de artistas (Deezer)
+  nombre_web: Deezer
   web: https://www.deezer.com
   familia: todas
   rol: listado
@@ -874,6 +914,7 @@ fuentes:
   rol: lista_anual
   lector: texto
   anio_desde_url: 'albums-of-(\d{4})'
+  anio_escrito: "la dirección lleva el día de publicación: para otro año se añade aquí"
   urls: ["https://www.countryuniverse.net/2026/01/31/the-forty-best-country-albums-of-2025/"]
   texto:
     selector: article
@@ -888,6 +929,7 @@ fuentes:
   rol: lista_anual
   lector: texto
   anio_desde_url: 'albums-of-(\d{4})'
+  anio_escrito: "la dirección lleva el día de publicación: para otro año se añade aquí"
   urls: ["https://rushonrock.com/2025/12/21/the-best-melodic-rock-albums-of-2025/"]
   texto:
     marcas: {"em, i": "«»", "h2, h3, h4": ["##", ""]}
@@ -916,6 +958,7 @@ fuentes:
   rol: lista_anual
   lector: texto
   anio_desde_url: 'anio=(\d{4})'
+  anio_escrito: "es una entrada del blog sin el año en la dirección (?p=número): para otro año se añade aquí"
   urls: ["https://getreadytorock.me.uk/blog/?p=105829#anio=2025"]
   texto:
     marcas: {"strong, b": ["**", "**"]}
@@ -1063,6 +1106,7 @@ fuentes:
   rol: lista_anual
   lector: texto
   anio_desde_url: 'albums-of-(\d{4})'
+  anio_escrito: "la dirección lleva el día de publicación: para otro año se añade aquí"
   urls: ["https://rushonrock.com/2026/01/10/the-best-blues-albums-of-2025/"]
   texto:
     marcas: {"em, i": "«»", "h2, h3, h4": ["##", ""]}

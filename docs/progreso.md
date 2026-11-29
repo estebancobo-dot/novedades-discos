@@ -24,7 +24,7 @@ Si la sesión se corta, la siguiente empieza por aquí. Cada línea de "Hecho" e
 | 10 | Web: pruebas de contenido + capturas automáticas de cada pantalla en cada publicación (V7) | ✅ resultados por requisito + capturas en `docs/capturas/` (portada, ficha y lo mejor; móvil y escritorio) en cada ejecución |
 | 11 | Fase `validar` en el orquestador y semáforo en el resumen de la Action (V8) | ✅ fase `validar` en `scraper/pipeline.py`; en la Action: prueba en navegador → validar → guarda y pone el semáforo en el resumen |
 | 12 | W1 portada y tarjeta (con capturas al usuario) | ✅ aprobada por el usuario; nombre **Cara A** (Side A) y logo; 🟡 hecha y con todas sus comprobaciones en verde; **encontrado y corregido el fallo de "sin carátulas"**: el marcador tapaba la portada aunque cargara (nueva comprobación automática: las portadas cargadas se ven). Falta: OK del usuario con capturas y publicar |
-| 13 | W2 página del disco | ⬜ |
+| 13 | W2 página del disco + idiomas | 🟡 hecha: estilo Metacritic (migas, título grande, nota con palabra, barra desde 3 reseñas, reseñas como tarjetas con frase, resumen limpio, sin portada = disco pequeño) y **web en español e inglés** (selector ES/EN, idioma del móvil, se recuerda, `?lang=en`; textos en `site/i18n/`; fechas y notas según el idioma; taxonomía traducida). Validación automática: `idiomas_completos`, `taxonomia_traducida` y prueba en navegador en inglés que falla si queda texto en español (probada metiendo un fallo a propósito). L1–L6 y las 7 de W2 en verde. Falta: OK del usuario con capturas y publicar |
 | 14 | W3–W7 | ⬜ |
 | 16 | Listas de fin de año del año en curso también descubren discos | ✅ código y configuración (`descubrir_en_listas_anuales`); comprobándose con una recogida real |
 | 17 | Fuentes que sustituyen a Heavy Harmonies | ✅ Ultimate Classic Rock y Burning Minds/Art of Melody (`docs/fuentes.md`) |
@@ -32,12 +32,15 @@ Si la sesión se corta, la siguiente empieza por aquí. Cada línea de "Hecho" e
 
 ## Avisos abiertos (los detectó la validación automática)
 
+- **Louder Than War** (29-nov): responde con un **captcha** (SiteGround). Regla del usuario: no se intenta saltar.
+  La recogida ya lo reconoce como bloqueo (`bloqueo.textos` en `data/config.yaml`) y deja la web; aviso al usuario.
+  Si sigue, buscar otra fuente de reseñas de punk/post-punk/indie.
 - **Heavy Harmonies** (principal fuente de AOR) sirve a las máquinas de GitHub unas reglas (robots.txt) que no
   permiten leerla; desde otras redes sí. Se respeta (regla del usuario). Tarea: **buscar fuentes de AOR que la
   sustituyan** (E1).
-- Metal Planet y Blues Rock Review salieron vacías en la primera ejecución en GitHub (vigilar la próxima).
+- Metal Planet y Blues Rock Review: vacías dos semanas **solo desde GitHub** (desde otras redes se leen). Se respeta; si siguen, buscar sustitutas (ver `docs/fuentes.md`).
+- "First Songs" (Mike Hurley, 1964): corregido en MusicBrainz (búsqueda por título y apellido); sale en la próxima ejecución.
 - Punk, indie y cantautores no tienen fuentes especializadas propias (E1).
-- "First Songs" de Michael Hurley (1964, Folkways) sale como novedad de esta semana: revisar por qué no se descartó como reedición.
 - 5 discos perdidos frente a Metacritic (28-nov): The Mary Wallopers (solo sale en listas de fin de año: usarlas
   también para descubrir), Formal Sppeedwear, Faust, Dis Fig, "Miley" (ninguna fuente los tiene: buscar fuentes de
   krautrock/experimental, indie e industrial). Editors, Los Bitchos, Echo & the Bunnymen y Neil Young sí estaban:
@@ -54,9 +57,13 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
 
 ## Siguiente paso
 
-1. **Publicar W1 + Cara A** (aprobado por el usuario el 28-nov): petición a `main`, pruebas de GitHub en verde,
-   fusionar y lanzar la Action en modo incremental para regenerar los datos con todo lo nuevo (listas de fin de
-   año, fuentes de AOR, reseñas de AnyDecentMusic, Mike/Michael en MusicBrainz).
-2. **W2 + idiomas** (aprobado): página del disco estilo Metacritic y web en español e inglés (L1–L6).
-3. Después: clasificación al 85 % en la muestra de referencia; MelodicRock.com y Pride & Joy; archivo de
-   AnyDecentMusic; fuentes de krautrock/experimental, indie e industrial.
+**Regla (29-nov):** las fases las valora Claude contra los requisitos (`python -m scraper.validar --fase WN`).
+
+1. **W1 + W2 listas para publicar (29-nov, 14:10 UTC):** `validar --fase W1` 20 de 20 y `--fase W2` 20 de 20, con la
+   recogida completa del 29-nov: reseñas con frase 95 % (antes 8 %), portadas 87,8 % (antes 80 %), 0 titulares de noticia,
+   clasificación en la muestra 86,8 % (antes 77 %). Prueba en navegador: 154 comprobaciones en verde (ES y EN).
+   → petición a `main`, pruebas de GitHub en verde, fusionar y comprobar la web publicada.
+2. Después, en orden: **W3** rankings (F1, F3, F7) → **W4** portadas 95 % (J1) → **W6** canciones en la ficha (los datos
+   ya se piden a Deezer desde el 29-nov) → **W5** artista → **W7** extras.
+3. Pendientes de datos: 76 etiquetas sin mapear (Wikidata respondió 429: se resuelven en la semanal); Son Little entra en
+   Country solo por la fuente (regla "familia de la fuente"); Louder Than War con captcha.

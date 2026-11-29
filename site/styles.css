@@ -360,3 +360,88 @@ main#contenido { min-height: 100vh; }
 .marca { display: flex; align-items: center; gap: 10px; font-family: var(--serif); letter-spacing: -.01em; }
 .marca .logo { width: 30px; height: 30px; flex: none; }
 .marca .disco { display: none; }
+
+/* ===================== W2: página del disco (estilo Metacritic / AnyDecentMusic) ===================== */
+.f-id { padding: 14px var(--gutter) 4px; }
+.migas { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--tinta-suave); margin-bottom: 6px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.migas span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.f-meta { margin: 0 0 4px; font-size: 12.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--tinta-suave); }
+.f-meta .enlace-filtro { text-transform: uppercase; }
+.f-titulo { font-family: var(--serif); font-size: 30px; line-height: 1.1; margin: 2px 0 4px; font-weight: 700; }
+.de-artista { margin: 0 0 14px; font-size: 18px; }
+.de-artista .enlace-filtro { font-weight: 600; }
+.f-nota-bloque { display: flex; align-items: center; gap: 14px; margin: 4px 0 10px; }
+.nota-grande { min-width: 64px; height: 58px; font-size: 26px; border-radius: 10px; }
+.f-palabra { display: block; font-size: 17px; }
+.f-segun { display: block; font-size: 14px; color: var(--tinta-suave); }
+.f-sin-nota { color: var(--tinta-suave); margin: 0 0 10px; }
+.barra-resenas { display: flex; gap: 3px; height: 8px; border-radius: 4px; overflow: hidden; margin: 6px 0 6px; }
+.barra-resenas span { min-width: 0; }
+.barra-resenas .verde { background: #1d6b34; } .barra-resenas .amarillo { background: #f2c94c; } .barra-resenas .rojo { background: #b3261e; }
+.leyenda-barra { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--tinta-suave); margin: 0 0 12px; }
+.f-seccion { font-family: var(--serif); font-size: 22px; margin: 22px 0 10px; }
+.resenas { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.resena-tarjeta { display: flex; gap: 12px; align-items: flex-start; background: var(--fondo); border: 1px solid var(--linea);
+  border-radius: 10px; padding: 12px; }
+.resena-tarjeta .nota-caja { flex: none; }
+.nota-caja.sin { background: var(--linea); color: var(--tinta-suave); }
+.r-cuerpo { min-width: 0; flex: 1; }
+.r-cab { margin: 0; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.r-cab .medio { font-weight: 700; }
+.r-fecha { font-size: 12.5px; color: var(--tinta-suave); white-space: nowrap; }
+.resena-tarjeta .frase { margin: 6px 0; line-height: 1.45; }
+.resena-tarjeta a { font-size: 13px; font-weight: 600; color: var(--acento); }
+.ico-sm { width: 14px; height: 14px; }
+.f-acciones button .ico { margin-right: 4px; }
+@media (min-width: 760px) {
+  dialog#ficha { width: min(920px, 96vw); }
+  .f-cab { display: grid; grid-template-columns: 320px 1fr; align-items: start; }
+  .f-cab .f-portada { aspect-ratio: 1; max-height: none; }
+  .f-id { padding: 22px 26px 8px; }
+  .f-titulo { font-size: 36px; }
+}
+@media (max-width: 759px) { .f-cab .f-portada { max-height: 46vh; } }
+/* ficha sin portada: un disco neutro pequeño, no un cuadro vacío enorme */
+.f-portada .vacia { background: radial-gradient(circle at 50% 50%, var(--superficie) 0 9%, var(--linea) 9.5% 11%,
+  color-mix(in srgb, var(--tinta) 14%, var(--superficie)) 11.5% 47%, var(--superficie) 47.5%); color: transparent; padding: 0; }
+.f-portada.sin { aspect-ratio: auto; height: 150px; }
+.f-portada.sin .vacia { background: radial-gradient(circle closest-side, var(--superficie) 0 18%, var(--linea) 19% 22%,
+  color-mix(in srgb, var(--tinta) 14%, var(--superficie)) 23% 94%, var(--superficie) 95%); }
+@media (min-width: 760px) { .f-cab .f-portada.sin { height: 220px; } }
+
+/* ---- idiomas (L1): selector ES / EN en la cabecera, con el mismo aspecto que los botones */
+.idioma select {
+  appearance: none; -webkit-appearance: none; font: inherit; font-size: 13px; font-weight: 600; letter-spacing: .04em;
+  background: var(--superficie); color: var(--tinta); border: 1px solid var(--linea); border-radius: 999px;
+  padding: 7px 12px; min-height: 36px; cursor: pointer;
+}
+.idioma select:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+/* ---- W2 completa y W1: "ver todo", puntos de interés, discos a seguir, filtro de reseñas, géneros que filtran */
+.ver-todo { font-size: 12px; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--acento);
+  text-decoration: none; margin-left: 10px; white-space: nowrap; }
+.ver-todo:hover, .ver-todo:focus-visible { text-decoration: underline; }
+.interes { display: inline-flex; gap: 2px; margin-right: 6px; vertical-align: 1px; }
+.interes i { width: 5px; height: 5px; border-radius: 50%; background: var(--linea); }
+.interes i.si { background: var(--acento); }
+.a-seguir { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+@media (min-width: 760px) { .a-seguir { grid-template-columns: 1fr 1fr; } }
+.seguir { display: grid; grid-template-columns: 88px 1fr; gap: 12px; width: 100%; text-align: left; background: var(--superficie);
+  border: 1px solid var(--linea); border-radius: 12px; padding: 10px; cursor: pointer; font: inherit; color: inherit; align-items: start; }
+.seguir .portada { width: 88px; border-radius: 8px; }
+.s-texto { display: block; min-width: 0; }
+.s-titulo { font-family: var(--serif); font-size: 16px; }
+.s-artista { color: var(--tinta-suave); font-size: 14px; }
+.seguir .frase { margin: 6px 0; font-size: 14px; font-style: italic; line-height: 1.4; display: -webkit-box;
+  -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.s-medio { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
+.s-medio .nota-caja { position: static; }
+.filtro-resenas { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+.filtro-resenas button { border: 1px solid var(--linea); background: var(--superficie); color: var(--tinta); border-radius: 999px;
+  padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; min-height: 34px; }
+.filtro-resenas button[aria-pressed="true"] { background: var(--tinta); color: var(--superficie); border-color: var(--tinta); }
+.filtro-resenas button:disabled { opacity: .5; cursor: default; }
+.resena-tarjeta[hidden] { display: none; }
+.f-cuerpo .chips button.chip { color: var(--tinta); }
+.f-cuerpo .chips button.chip:hover { border-color: var(--acento); }

@@ -25,7 +25,9 @@ corta (límite de tokens, de sesión o semanal).
 3. Lo que se valide debe quedar **automático** (una comprobación en `scraper/validar.py`, una prueba o una
    regla), nunca "lo revisé a mano en el chat". Si hace falta una revisión humana, se guarda su resultado
    como dato de referencia (p. ej. `data/revision_clasificacion.csv`) y se comprueba solo cada semana.
-4. Cambios de la web: capturas del móvil al usuario **antes** de publicar en `main`.
+4. Cambios de la web: **los valora Claude contra los requisitos, no el usuario** (29-nov-2026). Cada fase W tiene su lista
+   de requisitos en `data/requisitos.yaml` (`fases:`); se publica en `main` solo si `python -m scraper.validar --fase W2`
+   dice que cumplen todos. Las capturas (`docs/capturas/`) se envían al usuario como información, no para pedir permiso.
 5. Explica las cosas al usuario en español sencillo, sin jerga técnica.
 
 ## Reglas del usuario (obligatorias)

@@ -268,3 +268,28 @@ añaden fuentes de AOR y rock clásico que sí lo permiten (comprobado su robots
 | Frontiers Music (sello principal de AOR) | Su web es una tienda dinámica: no hay lista legible sin JavaScript | ⛔ pendiente de otra vía |
 | MelodicRock.com, Pride & Joy | Permiten leer; falta escribir sus reglas | ⬜ |
 | Fireworks Magazine | Muestra verificación anti-bots | ❌ descartada (regla del usuario) |
+
+## Fuentes que fallan solo desde las máquinas de GitHub (29-nov-2026)
+
+| Fuente | Desde aquí | Desde GitHub | Qué se hace |
+|---|---|---|---|
+| Heavy Harmonies | se lee | robots.txt lo prohíbe | se respeta; sustituida por Ultimate Classic Rock y Burning Minds |
+| Blues Rock Review | 7 discos | vacía dos semanas | se vigila (la validación avisa); no se intenta saltar |
+| Metal Planet Music | 3 discos (intermitente) | vacía dos semanas | ídem |
+
+Si una web responde distinto a las máquinas de GitHub, es decisión de esa web: no se usan otras redes ni
+servicios intermedios para saltarlo (regla del usuario). Si siguen vacías, se buscan sustitutas (E1).
+
+## Punk, indie y cantautores (29-nov-2026)
+
+Búsqueda de fuentes especializadas para las familias sin ninguna (aviso `fuentes_por_familia`). Comprobado su
+`robots.txt` y que no hay verificación anti-bots; probadas con el lector real (`python -m scraper.probar ID`).
+
+| Fuente | Familia | Estado | Notas |
+|---|---|---|---|
+| **Punktastic** | Punk y garage (mixta) | ✅ `punktastic` | Reseñas `Artista – ‘TÍTULO’`; también metal y rock alternativo: cada disco entra solo con su subgénero. Sin nota numérica |
+| **The Line of Best Fit** | Indie | ✅ `tlobf` | Listado `/albums?page=N` (20 páginas). Sus titulares son frases ("X mine suburbia for gold on Y"): cada uno es una **mención** que se empareja con un disco ya conocido por otra fuente (artista y título dentro del titular). Suma reseñas, no descubre discos. Sin nota en el listado |
+| DIY | Indie | ❌ | Su `robots.txt` prohíbe leer a cualquier robot (el grupo `User-agent: *` comparte `Disallow: /`) |
+| Under the Radar | Indie | ❌ | `robots.txt` como DIY y **captcha** (403): no se intenta |
+| Louder Than War | Punk, post-punk, indie | ⚠️ captcha desde el 29-nov | Ya era fuente; ahora responde con captcha de SiteGround: se deja y se avisa |
+
