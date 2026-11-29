@@ -245,6 +245,20 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   await p.waitForFunction(() => !location.hash.includes('disco='), null, { timeout: 5000 }).catch(() => {});
   comprobar(await p.locator('dialog#ficha[open]').count() === 0 && !p.url().includes('#disco='), 'cierra la ficha y limpia su enlace');
 
+  // U1: "atrás" (el botón del móvil) cierra la ficha y la web sigue abierta
+  await p.locator('.tarjeta').first().click();
+  await p.locator('dialog#ficha[open]').waitFor({ timeout: 10000 }).catch(() => {});
+  const antes = await p.evaluate(() => !!document.querySelector('dialog#ficha[open]'));
+  await p.goBack({ waitUntil: 'commit' }).catch(() => {}); await p.waitForTimeout(400);
+  const despues = await p.evaluate(() => ({ abierta: !!document.querySelector('dialog#ficha[open]'), enWeb: !!document.querySelector('.tarjeta'), hash: location.hash }));
+  comprobar(antes && !despues.abierta && despues.enWeb && !despues.hash.includes('disco='), '"atrás" cierra la ficha sin salir de la web', 'U1');
+  // y desde un enlace directo a un disco, "atrás" vuelve a la portada
+  await p.goto(BASE + '?u1=1#disco=' + encodeURIComponent(await p.evaluate(() => document.querySelector('.tarjeta')?.dataset.id)), { waitUntil: 'networkidle' });
+  await p.locator('dialog#ficha[open]').waitFor({ timeout: 10000 }).catch(() => {});
+  await p.goBack({ waitUntil: 'commit' }).catch(() => {}); await p.waitForTimeout(400);
+  comprobar(await p.evaluate(() => !document.querySelector('dialog#ficha[open]') && !!document.querySelector('.tarjeta') && !location.hash.includes('disco=')),
+    'desde un enlace a un disco, "atrás" vuelve a la portada de la web', 'U1');
+
   // mi lista sobrevive a recargar
   await p.reload({ waitUntil: 'networkidle' });
   comprobar((await p.textContent('#numLista')).trim() === '1', 'Mi lista persiste al recargar');

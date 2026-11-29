@@ -683,7 +683,7 @@ function htmlNotaGrande(d) {
     <p class="leyenda-barra"><span>${t("nota.positivas", { pct: pct(pos), n: pos })}</span><span>${t("nota.mixtas", { pct: pct(mix), n: mix })}</span><span>${t("nota.negativas", { pct: pct(neg), n: neg })}</span></p>` : ""}`;
 }
 
-let FICHA_ABIERTA = null;
+let FICHA_ABIERTA = null, FICHA_EN_HISTORIAL = false;
 // Canciones con su duración (C10, como New Music Tracker), y el total.
 const duracion = s => s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "";
 function htmlCanciones(cs) {
@@ -767,6 +767,7 @@ async function abrirFicha(id) {
     Object.assign(estado, { familia: "todas", subs: new Set(), desde: "", hasta: "", q: "", sello: "", milista: false, destacados: false, orden: "fecha", tandas: 1 });
     if (campo === "sub") estado.subs = new Set([valor]); else estado[campo] = valor;
     $("#q").value = estado.q;
+    FICHA_EN_HISTORIAL = false;          // el paso de la ficha pasa a ser el del listado filtrado (sin volver atrás)
     dlg.close(); actualizar(); window.scrollTo({ top: 0 });
     toast(t(campo === "q" ? "ficha.discos_de" : campo === "sub" ? "ficha.discos_sub" : "ficha.discos_sello",
       { nombre: campo === "sub" ? nombreSub(valor) : valor }));
@@ -782,10 +783,17 @@ async function abrirFicha(id) {
   $("[data-migas-artista]", dlg).onclick = () => filtrarPor("q", d.artista);
   if (d.sello) $("#fichaSello", dlg).onclick = () => filtrarPor("sello", d.sello);
   dlg.querySelectorAll("[data-abrir]").forEach(b => { b.onclick = () => abrirFicha(b.dataset.abrir); });
-  dlg.onclose = () => { if (location.hash) history.replaceState(null, "", location.pathname + location.search); pintar(); };
+  // U1: la ficha deja un paso en el historial: "atrás" (el botón del móvil) la cierra sin salir de la web
+  dlg.onclose = () => {
+    if (FICHA_EN_HISTORIAL) { FICHA_EN_HISTORIAL = false; if (location.hash.includes("disco=")) history.back(); }
+    else if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    pintar();
+  };
   dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
   if (!dlg.open) dlg.showModal();
-  history.replaceState(null, "", location.pathname + location.search + "#disco=" + enc(id));
+  const conFicha = location.pathname + location.search + "#disco=" + enc(id);
+  if (FICHA_EN_HISTORIAL) history.replaceState({ ficha: true }, "", conFicha);      // de una ficha a otra: el mismo paso
+  else { history.pushState({ ficha: true }, "", conFicha); FICHA_EN_HISTORIAL = true; }
 }
 
 // ------------------------------------------------------------ eventos
@@ -877,7 +885,13 @@ Promise.all([fetch("data/discos.json", { cache: "no-cache" })
     if (estado.anio) $("#anio").value = estado.anio;
     eventos(); actualizar();
     const m = location.hash.match(/disco=([^&]+)/);
-    if (m) abrirFicha(decodeURIComponent(m[1]));
+    if (m) {            // enlace a un disco: debajo queda la portada, para que "atrás" cierre la ficha y no la web
+      history.replaceState(null, "", location.pathname + location.search);
+      abrirFicha(decodeURIComponent(m[1]));
+    }
+    addEventListener("popstate", () => {
+      if ($("#ficha").open && !location.hash.includes("disco=")) { FICHA_EN_HISTORIAL = false; $("#ficha").close(); }
+    });
     // un enlace a otro disco abierto con la web ya cargada (misma pestaña) también abre su ficha
     addEventListener("hashchange", () => {
       const h = location.hash.match(/disco=([^&]+)/);

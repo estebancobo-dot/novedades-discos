@@ -185,7 +185,7 @@ Encontrado al revisar la web publicada en el móvil y frente al estudio (NMT, Me
 
 | ID | Requisito | Por qué | Estado | Prio |
 |---|---|---|---|---|
-| U1 | El botón «atrás» del móvil cierra la ficha | Hoy sale de la web (la ficha no deja paso en el historial) | ❌ | P1 |
+| U1 | El botón «atrás» del móvil cierra la ficha | Antes salía de la web (la ficha no dejaba paso en el historial) | ✅ 29-nov | P1 |
 | U2 | Filtros activos a la vista como etiquetas con × | Hoy solo hay un número en «Filtros» | ❌ | P1 |
 | U3 | Nota mínima y «solo con reseñas» | Lo primero que se filtra en Metacritic/AOTY | ❌ | P1 |
 | U4 | Buscador de subgéneros en el panel | 156 subgéneros en una lista larga | ❌ | P2 |
