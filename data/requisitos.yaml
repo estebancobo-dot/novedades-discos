@@ -4,6 +4,17 @@
 #   web:NOMBRE    → comprobación de la prueba en navegador (tests/e2e/web.mjs) con ese nombre
 #   []            → todavía sin comprobación automática: sale como "sin comprobar", nunca como hecho
 # Origen del texto: docs/requisitos.md (R1–R40, M1–M11) y docs/requisitos-web.md (A–K, P).
+# Fases de la web (docs/requisitos-web.md, "Plan, en orden"). Una fase se publica en main SOLO si todos sus
+# requisitos cumplen: python -m scraper.validar --fase W2 (sale con error si alguno no cumple). Lo valora la
+# validación automática, no el usuario (pedido por el usuario el 29-nov-2026).
+fases:
+  W1: [A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, B1, B2, B3, B4, B5, I1, I2, I3, I4]
+  W2: [C1, C2, C3, C4, C5, C6, C7, C13, C15, C16, C17, C18, C19, J2, L1, L2, L3, L4, L5, L6]
+  W3: [F1, F3]
+  W4: [J1]
+  W5: [D1, D4, G2, G3, G4]
+  W6: [C10, C11, E1, J3]
+  W7: [D2, D3, E4, C9, J4, J5, J6]
 requisitos:
 - id: R1
   texto: Web de novedades de country/americana/folk y hard rock/AOR
@@ -775,11 +786,12 @@ requisitos:
   capa: datos
   comprobaciones: []
 - id: K1
-  texto: Capturas de cada pantalla en móvil y escritorio, enviadas al usuario y aprobadas antes de publicar
+  texto: 'Capturas de cada pantalla en móvil y escritorio en cada ejecución; cada fase se publica solo si cumple todos sus requisitos (lo valora la validación, no el usuario)'
   origen: docs/requisitos-web.md
   capa: validacion
   comprobaciones:
-  - aprobacion_usuario
+  - capturas_al_dia
+  - fases_definidas
 - id: K2
   texto: 'Pruebas automáticas de contenido: portada en la primera pantalla, título y artista visibles, nota visible si existe, sin cuadros de
     color'

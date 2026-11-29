@@ -17,6 +17,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 from collections import Counter, defaultdict
 
 import yaml
@@ -493,9 +494,25 @@ def sin_rastreo(c):
 
 
 @comprobacion
-def aprobacion_usuario(c):
-    ap = cargar_yaml("data/aprobaciones.yaml") if os.path.exists(ruta("data/aprobaciones.yaml")) else None
-    return R("ok" if ap else "sin_datos", None, "diseño aprobado por el usuario con capturas (data/aprobaciones.yaml)")
+def capturas_al_dia(c):
+    """Capturas de portada, ficha y lo mejor (móvil y escritorio, y móvil en inglés) de la última prueba en navegador."""
+    nombres = [f"{p}-{d}.jpg" for p in ("portada", "ficha", "lo-mejor") for d in ("movil", "escritorio")]
+    nombres += ["portada-movil-en.jpg", "ficha-movil-en.jpg"]
+    faltan = [n for n in nombres if not os.path.exists(ruta(f"docs/capturas/{n}"))]
+    if faltan:
+        return R("aviso", len(faltan), "capturas que faltan en docs/capturas (se hacen con CAPTURAS=1 en la Action)", faltan)
+    dias = (time.time() - min(os.path.getmtime(ruta(f"docs/capturas/{n}")) for n in nombres)) / 86400
+    return R("ok" if dias <= 8 else "aviso", round(dias, 1), "días desde las capturas más antiguas (máximo 8)")
+
+
+@comprobacion
+def fases_definidas(c):
+    """Cada fase de la web tiene su lista de requisitos y todos existen (es la puerta para publicar)."""
+    datos = yaml.safe_load(open(ruta("data/requisitos.yaml"), encoding="utf-8"))
+    ids = {r["id"] for r in datos["requisitos"]}
+    fases = datos.get("fases") or {}
+    malos = [f"{f}: {i}" for f, lista in fases.items() for i in lista if i not in ids]
+    return R("fallo" if malos or not fases else "ok", len(fases), "fases con su lista de requisitos", malos)
 
 
 # ---------------------------------------------------------------- procesos
@@ -713,8 +730,12 @@ def ejecutar() -> dict:
     for v in res_req.values():
         capas[v["capa"]][v["estado"]] += 1
     resumen = {k: dict(v) for k, v in sorted(capas.items())}
+    fases = {}
+    for f, lista in (yaml.safe_load(open(ruta("data/requisitos.yaml"), encoding="utf-8")).get("fases") or {}).items():
+        faltan = [i for i in lista if res_req.get(i, {}).get("estado") != "ok"]
+        fases[f] = {"total": len(lista), "ok": len(lista) - len(faltan), "faltan": faltan, "lista": not faltan}
     salida = {"fecha": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "capas": resumen,
-              "requisitos": res_req, "comprobaciones": res_comp,
+              "requisitos": res_req, "comprobaciones": res_comp, "fases": fases,
               "totales": dict(Counter(v["estado"] for v in res_req.values()))}
     return salida, c
 
@@ -769,6 +790,12 @@ def escribir_md(salida: dict, avisos: list[str]) -> str:
             val = r["valor"] if not isinstance(r["valor"], dict) else ", ".join(f"{k} {v}" for k, v in list(r["valor"].items())[:8])
             L.append(f"- {ICONO[r['estado']]} **{n}**: {r['detalle']} — {val}")
             L += [f"    - {e}" for e in r["ejemplos"][:5]]
+    if salida.get("fases"):
+        L += ["", "## Fases de la web: ¿se pueden publicar?", "",
+              "Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper.validar --fase W2`).", "",
+              "| Fase | Cumplen | Faltan |", "|---|---|---|"]
+        for f, v in salida["fases"].items():
+            L.append(f"| {f} | {'🟢 ' if v['lista'] else ''}{v['ok']} de {v['total']} | {', '.join(v['faltan']) or '—'} |")
     L += ["", "## Todos los requisitos", "", "| ID | Requisito | Capa | Estado |", "|---|---|---|---|"]
     for i, r in salida["requisitos"].items():
         L.append(f"| {i} | {r['texto'][:90]} | {r['capa']} | {ICONO[r['estado']]} {NOMBRE_ESTADO[r['estado']]} |")
@@ -791,6 +818,16 @@ def main(args: list[str] | None = None) -> int:
         print(f"  {ICONO[peor]} {capa}: " + " · ".join(f"{NOMBRE_ESTADO[e]} {n}" for e, n in sorted(cnt.items(), key=lambda kv: ORDEN[kv[0]])))
     if avisos:
         print("Cambios bruscos: " + "; ".join(avisos[:5]))
+    if "--fase" in args:              # puerta para publicar una fase de la web
+        f = args[args.index("--fase") + 1]
+        v = salida["fases"].get(f)
+        if not v:
+            print(f"Fase {f}: no existe en data/requisitos.yaml"); return 1
+        print(f"Fase {f}: cumplen {v['ok']} de {v['total']}" + (f" · faltan: {', '.join(v['faltan'])}" if v["faltan"] else " · se puede publicar"))
+        for i in v["faltan"]:
+            r = salida["requisitos"][i]
+            print(f"  {ICONO[r['estado']]} {i} {r['texto'][:80]}")
+        return 0 if v["lista"] else 1
     return 1 if "--estricto" in args and t.get("fallo") else 0
 
 

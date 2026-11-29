@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-29T06:45:08+00:00",
+ "fecha": "2026-11-29T06:47:52+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -41,7 +41,7 @@
    "ok": 3
   },
   "validacion": {
-   "sin_datos": 1,
+   "aviso": 1,
    "ok": 3,
    "sin_comprobar": 1
   },
@@ -1065,11 +1065,12 @@
    "comprobaciones": []
   },
   "K1": {
-   "estado": "sin_datos",
+   "estado": "aviso",
    "capa": "validacion",
-   "texto": "Capturas de cada pantalla en móvil y escritorio, enviadas al usuario y aprobadas antes de publicar",
+   "texto": "Capturas de cada pantalla en móvil y escritorio en cada ejecución; cada fase se publica solo si cumple todos sus requisitos (lo valora la validación, no el usuario)",
    "comprobaciones": [
-    "aprobacion_usuario"
+    "capturas_al_dia",
+    "fases_definidas"
    ]
   },
   "K2": {
@@ -1543,10 +1544,19 @@
    "detalle": "scripts de rastreo o publicidad en la web",
    "ejemplos": []
   },
-  "aprobacion_usuario": {
-   "estado": "sin_datos",
-   "valor": null,
-   "detalle": "diseño aprobado por el usuario con capturas (data/aprobaciones.yaml)",
+  "capturas_al_dia": {
+   "estado": "aviso",
+   "valor": 2,
+   "detalle": "capturas que faltan en docs/capturas (se hacen con CAPTURAS=1 en la Action)",
+   "ejemplos": [
+    "portada-movil-en.jpg",
+    "ficha-movil-en.jpg"
+   ]
+  },
+  "fases_definidas": {
+   "estado": "ok",
+   "valor": 7,
+   "detalle": "fases con su lista de requisitos",
    "ejemplos": []
   },
   "llm_sin_pago": {
@@ -1611,7 +1621,7 @@
   },
   "validacion_automatica": {
    "estado": "ok",
-   "valor": 47,
+   "valor": 48,
    "detalle": "comprobaciones automáticas en scraper/validar.py",
    "ejemplos": []
   },
@@ -1633,12 +1643,94 @@
    ]
   }
  },
+ "fases": {
+  "W1": {
+   "total": 20,
+   "ok": 14,
+   "faltan": [
+    "A3",
+    "A8",
+    "A10",
+    "B5",
+    "I2",
+    "I3"
+   ],
+   "lista": false
+  },
+  "W2": {
+   "total": 20,
+   "ok": 13,
+   "faltan": [
+    "C1",
+    "C6",
+    "C7",
+    "C13",
+    "C17",
+    "C19",
+    "J2"
+   ],
+   "lista": false
+  },
+  "W3": {
+   "total": 2,
+   "ok": 0,
+   "faltan": [
+    "F1",
+    "F3"
+   ],
+   "lista": false
+  },
+  "W4": {
+   "total": 1,
+   "ok": 0,
+   "faltan": [
+    "J1"
+   ],
+   "lista": false
+  },
+  "W5": {
+   "total": 5,
+   "ok": 0,
+   "faltan": [
+    "D1",
+    "D4",
+    "G2",
+    "G3",
+    "G4"
+   ],
+   "lista": false
+  },
+  "W6": {
+   "total": 4,
+   "ok": 0,
+   "faltan": [
+    "C10",
+    "C11",
+    "E1",
+    "J3"
+   ],
+   "lista": false
+  },
+  "W7": {
+   "total": 7,
+   "ok": 0,
+   "faltan": [
+    "D2",
+    "D3",
+    "E4",
+    "C9",
+    "J4",
+    "J5",
+    "J6"
+   ],
+   "lista": false
+  }
+ },
  "totales": {
   "ok": 86,
   "fallo": 11,
-  "aviso": 2,
-  "sin_comprobar": 46,
-  "sin_datos": 1
+  "aviso": 3,
+  "sin_comprobar": 46
  },
  "avisos_historial": []
 }

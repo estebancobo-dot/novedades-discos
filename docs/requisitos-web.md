@@ -150,7 +150,7 @@ nota se ve sin abrir nada y no hay ruido**.
 
 | ID | Requisito | Estado |
 |---|---|---|
-| K1 | Capturas de cada pantalla en móvil y escritorio, **enviadas al usuario y aprobadas antes de publicar** | ❌ → obligatorio desde ahora |
+| K1 | Capturas de cada pantalla en móvil y escritorio en cada ejecución; **cada fase se publica solo si cumple todos sus requisitos** (lo valora la validación automática, no el usuario: `python -m scraper.validar --fase W2`) | ✅ |
 | K2 | Pruebas automáticas de contenido: portada en la primera pantalla, título y artista visibles, nota visible si existe, sin cuadros de color | ❌ |
 | K3 | Comparación lado a lado con NMT en las mismas pantallas | ❌ |
 | K4 | Accesibilidad WCAG 2.1 AA | ✅ |

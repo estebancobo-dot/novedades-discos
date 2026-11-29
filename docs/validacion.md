@@ -18,10 +18,10 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | procesos | 11 | 1 | 1 | 0 | 2 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 3 | 0 | 0 | 0 | 0 |
-| validacion | 3 | 0 | 0 | 1 | 1 |
+| validacion | 3 | 1 | 0 | 0 | 1 |
 | web | 47 | 0 | 1 | 0 | 36 |
 
-**Total: 146 requisitos** · cumplen 86 · aviso 2 · no cumplen 11 · sin datos 1 · sin comprobación 46
+**Total: 146 requisitos** · cumplen 86 · aviso 3 · no cumplen 11 · sin datos 0 · sin comprobación 46
 
 ## Comprobaciones que fallan o avisan
 
@@ -57,6 +57,23 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
     - synthdark: 4
     - cantautores: 0
 - 🟡 **pruebas_por_fuente**: cada disco con fuente y fecha; falta la confianza por fuente (P7) — 61.4
+- 🟡 **capturas_al_dia**: capturas que faltan en docs/capturas (se hacen con CAPTURAS=1 en la Action) — 2
+    - portada-movil-en.jpg
+    - ficha-movil-en.jpg
+
+## Fases de la web: ¿se pueden publicar?
+
+Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper.validar --fase W2`).
+
+| Fase | Cumplen | Faltan |
+|---|---|---|
+| W1 | 14 de 20 | A3, A8, A10, B5, I2, I3 |
+| W2 | 13 de 20 | C1, C6, C7, C13, C17, C19, J2 |
+| W3 | 0 de 2 | F1, F3 |
+| W4 | 0 de 1 | J1 |
+| W5 | 0 de 5 | D1, D4, G2, G3, G4 |
+| W6 | 0 de 4 | C10, C11, E1, J3 |
+| W7 | 0 de 7 | D2, D3, E4, C9, J4, J5, J6 |
 
 ## Todos los requisitos
 
@@ -190,7 +207,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | J4 | Origen del artista | datos | ⚫ sin comprobación automática |
 | J5 | Popularidad | datos | ⚫ sin comprobación automática |
 | J6 | Discografía del artista | datos | ⚫ sin comprobación automática |
-| K1 | Capturas de cada pantalla en móvil y escritorio, enviadas al usuario y aprobadas antes de  | validacion | ⚪ sin datos todavía |
+| K1 | Capturas de cada pantalla en móvil y escritorio en cada ejecución; cada fase se publica so | validacion | 🟡 aviso |
 | K2 | Pruebas automáticas de contenido: portada en la primera pantalla, título y artista visible | validacion | 🟢 cumple |
 | K3 | Comparación lado a lado con NMT en las mismas pantallas | validacion | 🟢 cumple |
 | K4 | Accesibilidad WCAG 2.1 AA | validacion | 🟢 cumple |
