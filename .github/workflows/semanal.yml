@@ -199,3 +199,12 @@ jobs:
           echo "::warning::el paquete aún no aparece; se intenta publicar igualmente"
       - id: deploy
         uses: actions/deploy-pages@v4
+      # ---- La web PUBLICADA funciona (navegador real, español e inglés): si no, la ejecución sale en rojo ----
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Comprobar la web publicada
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+          sleep 30                         # GitHub Pages tarda unos segundos en servir la versión nueva
+          node tests/e2e/vivo.mjs "${{ steps.deploy.outputs.page_url }}"
