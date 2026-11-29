@@ -136065,6 +136065,9 @@
 "tipos_secundarios": [],
 "titulo": "Ataraxia"
 },
+"rg:all|all": {
+"no_encontrado": "2026-11-29"
+},
 "rg:almost monday|thank god its almost monday": {
 "artista": "almost monday",
 "artistas_id": [
@@ -140529,6 +140532,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "The End Is Not the End"
+},
+"rg:at|autosmile": {
+"no_encontrado": "2026-11-29"
 },
 "rg:au ra|heartcore": {
 "artista": "Au/Ra",
@@ -173050,6 +173056,9 @@
 "tipos_secundarios": [],
 "titulo": "Gugaruz (curated by Zappi W. Diermaier)"
 },
+"rg:faust|moi": {
+"no_encontrado": "2026-11-29"
+},
 "rg:faust|moi curated by jean herve peron": {
 "artista": "FaUSt",
 "artistas_id": [
@@ -185004,6 +185013,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Eternity Shrugs"
+},
+"rg:helen|lindas head": {
+"no_encontrado": "2026-11-29"
 },
 "rg:helicon x al lover|arise": {
 "artista": "Helicon x Al Lover",
@@ -263197,6 +263209,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Phantomschmerz"
+},
+"rg:wishy|natures pill": {
+"no_encontrado": "2026-11-29"
 },
 "rg:wishy|wishy": {
 "no_encontrado": "2026-11-29"

@@ -9,69 +9,65 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Capa | 🟢 | 🟡 | 🔴 | ⚪ | ⚫ |
 |---|---:|---:|---:|---:|---:|
 | alcance | 1 | 0 | 0 | 0 | 0 |
-| clasificacion | 6 | 0 | 1 | 0 | 0 |
-| datos | 1 | 0 | 4 | 0 | 3 |
+| clasificacion | 7 | 0 | 0 | 0 | 0 |
+| datos | 2 | 0 | 3 | 0 | 3 |
 | descubrimiento | 2 | 0 | 0 | 0 | 0 |
 | estudio | 2 | 0 | 0 | 0 | 0 |
-| fuentes | 8 | 1 | 4 | 0 | 4 |
+| fuentes | 12 | 1 | 0 | 0 | 4 |
 | informe | 1 | 0 | 0 | 0 | 0 |
-| procesos | 11 | 1 | 1 | 0 | 2 |
+| procesos | 9 | 3 | 1 | 0 | 2 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
-| reglas | 3 | 0 | 1 | 0 | 0 |
-| validacion | 3 | 1 | 0 | 0 | 1 |
+| reglas | 4 | 0 | 0 | 0 | 0 |
+| validacion | 4 | 0 | 0 | 0 | 1 |
 | web | 59 | 0 | 1 | 0 | 24 |
 
-**Total: 147 requisitos** · cumplen 98 · aviso 3 · no cumplen 12 · sin datos 0 · sin comprobación 34
+**Total: 147 requisitos** · cumplen 104 · aviso 4 · no cumplen 5 · sin datos 0 · sin comprobación 34
 
 ## Cambios bruscos frente a la ejecución anterior
 
-- motivo «no es nuevo»: 80 → 173
-- motivo «reedición o formato especial»: 206 → 269
-- motivo «tipo excluido»: 42 → 68
+- fuente «americanauk»: 48 → 385
+- fuente «americanahighways»: 49 → 241
+- fuente «pauseandplay»: 144 → 1096
+- fuente «bluesblast»: 22 → 226
+- fuente «sideline»: 75 → 578
+- fuente «angrymetalguy»: 51 → 587
+- fuente «distortedsound»: 31 → 337
+- fuente «louderthanwar»: 24 → 0
+- fuente «radar_musicbrainz»: 142 → 2284
+- fuente «radar_deezer»: 53 → 967
+- motivo «EP»: 118 → 185
+- motivo «fuera de la ventana»: 90 → 157
+- motivo «no es nuevo»: 80 → 474
+- motivo «otro género»: 326 → 510
+- motivo «reedición o formato especial»: 206 → 296
+- motivo «tipo excluido»: 42 → 106
+- fuente «louderthanwar» ha dejado de dar discos (24 → 0)
 
 ## Comprobaciones que fallan o avisan
 
-- 🔴 **titulos_de_noticia**: titulares de noticia publicados como discos — 16
-    - Ed Askew – Tough Guys” / “Boy with a Hat” Exhibition Announced
-    - Prinz Grizzley Premiere – A Rose On Garbage Hill (The Daughter)
-    - RÓIS signs to Domino – MO LÉAN to be given a global release
-    - Mine to Love – A Premiere from Ever More Nest
-    - A Monday Morning Brew Special (#174) – Celebrating “Down Home Music
-- 🔴 **muestra_de_referencia**: 42 de 53 discos de referencia exactamente bien; mínimo 85.0 % — 79.2
-    - Onasander & RNGMNN – Illumination Phases: ha desaparecido de la web
-    - Astral Spectre – Cosmic Mirage: sobra classic-rock
-    - Kreator – Krushers of the World: sobra death-metal|hard-rock
-    - The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore
-    - The Green Apple Sea – Dark Kid: sobra punk
-- 🔴 **fuentes_estado**: 62 de 69 fuentes leídas bien — 89.9
-    - Heavy Harmonies – New Additions: prohibida robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/n
-    - Metal Planet Music: vacia 
-    - Blues Rock Review: vacia 
-    - Heavy Harmonies – Best CDs of the year: prohibida robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/2
-    - Rush On Rock – The best melodic rock albums: vacia 
-- 🔴 **anios_por_plantilla**: direcciones con el año escrito a mano — 12
-    - scm_radar: https://savingcountrymusic.com/release-radar-most-anticipated-new-country-albums-for-2026/
-    - scm_radar: https://savingcountrymusic.com/release-radar-most-anticipated-new-albums-for-2nd-half-of-2026/
-    - scm_radar: https://savingcountrymusic.com/release-radar-most-anticipated-new-albums-for-final-portion-of-2026/
-    - loudwire: https://loudwire.com/2026-hard-rock-metal-album-release-calendar/
-    - loudwire: https://loudwire.com/2027-hard-rock-metal-album-release-calendar/
-- 🔴 **cobertura_campos**: 3855 discos ya publicados — portada 80.3, fecha_exacta 83.6, sello 73.0, pistas 82.6, subgenero 80.2, enlace_escucha 78.0
-    - portada: 80.3 % (mínimo 95 %)
-    - fecha_exacta: 83.6 % (mínimo 85 %)
-    - enlace_escucha: 78.0 % (mínimo 80 %)
-- 🔴 **cobertura_portadas**: mínimo 95 % — 80.3
-- 🔴 **reseñas_con_frase**: 209 de 2561 reseñas con frase — 8.2
-- 🔴 **canciones**: 0 de 3970 fichas con lista de canciones — 0.0
-- 🟡 **fuentes_por_familia**: fuentes especializadas por familia (mínimo 5; además cuentan las generales y los radares) — country 21, hardrock 17, rockmetal 4, blues 5, punkgarage 1, synthdark 4
+- 🔴 **cobertura_campos**: 3896 discos ya publicados — portada 87.8, fecha_exacta 84.7, sello 74.1, pistas 83.7, subgenero 80.0, enlace_escucha 79.5
+    - portada: 87.8 % (mínimo 95 %)
+    - fecha_exacta: 84.7 % (mínimo 85 %)
+    - enlace_escucha: 79.5 % (mínimo 80 %)
+- 🔴 **cobertura_portadas**: mínimo 95 % — 87.8
+- 🔴 **canciones**: 0 de 4013 fichas con lista de canciones — 0.0
+- 🔴 **sin_secretos**: error al comprobar: FileNotFoundError: [Errno 2] No such file or directory: '/home/user/novedades-discos/site/d/aether-realm-season-of-bloodshed.html' — None
+- 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas (revisar la regla) — 2
+    - Laurelyn Dossett – How Many Moons?: EP según MusicBrainz
+    - The Darkness – Crock of Hits: clasificación: fuente mixta y ningún subgénero de la taxonom
+- 🟡 **fuentes_por_familia**: fuentes especializadas por familia (mínimo 5; además cuentan las generales y los radares) — country 21, hardrock 17, rockmetal 4, blues 5, punkgarage 1, indiepop 1, synthdark 4
     - rockmetal: 4
     - punkgarage: 1
-    - indiepop: 0
+    - indiepop: 1
     - synthdark: 4
     - cantautores: 0
-- 🟡 **pruebas_por_fuente**: cada disco con fuente y fecha; falta la confianza por fuente (P7) — 61.4
-- 🟡 **capturas_al_dia**: capturas que faltan en docs/capturas (se hacen con CAPTURAS=1 en la Action) — 2
-    - portada-movil-en.jpg
-    - ficha-movil-en.jpg
+- 🟡 **anios_por_plantilla**: fuentes por año con plantilla; excepciones con motivo (se añade su dirección cada año) — 5
+    - countryuniverse_mejores: la dirección lleva el día de publicación: para otro año se añade aquí
+    - grtr_mejores: es una entrada del blog sin el año en la dirección (?p=número): para otro año se añade aquí
+    - rushonrock_blues: la dirección lleva el día de publicación: para otro año se añade aquí
+    - rushonrock_mejores: la dirección lleva el día de publicación: para otro año se añade aquí
+    - scm_radar: el nombre de cada artículo cambia cada año y cada semestre: para otro año se añade su dirección aquí
+- 🟡 **pruebas_por_fuente**: cada disco con fuente y fecha; falta la confianza por fuente (P7) — 60.8
 
 ## Fases de la web: ¿se pueden publicar?
 
@@ -80,12 +76,12 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | Fase | Cumplen | Faltan |
 |---|---|---|
 | W1 | 🟢 20 de 20 | — |
-| W2 | 19 de 20 | J2 |
-| W3 | 0 de 2 | F1, F3 |
-| W4 | 0 de 1 | J1 |
+| W2 | 🟢 20 de 20 | — |
+| W3 | 0 de 3 | F1, F3, F7 |
+| W4 | 0 de 2 | J1, P1 |
 | W5 | 0 de 5 | D1, D4, G2, G3, G4 |
-| W6 | 0 de 4 | C10, C11, E1, J3 |
-| W7 | 0 de 7 | D2, D3, E4, C9, J4, J5, J6 |
+| W6 | 0 de 5 | C10, C11, E1, E9, J3 |
+| W7 | 0 de 10 | D2, D3, E4, C9, C20, F6, F8, J4, J5, J6 |
 
 ## Todos los requisitos
 
@@ -95,7 +91,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R2 | Solo discos en inglés | reglas | 🟢 cumple |
 | R3 | "Mejor que el mercado" frente a AOTY (más discos, antes, subgénero correcto) y decirlo si  | descubrimiento | 🟢 cumple |
 | R4 | Descartar EP | reglas | 🟢 cumple |
-| R41 | Solo discos: nada de titulares de noticia (estrenos de canciones, fichajes, anuncios) | reglas | 🔴 no cumple |
+| R41 | Solo discos: nada de titulares de noticia (estrenos de canciones, fichajes, anuncios) | reglas | 🟢 cumple |
 | R5 | Descartar reediciones / remasters | reglas | 🟢 cumple |
 | R6 | Todo 2026 (enero–diciembre) además de los 5 últimos meses | descubrimiento | 🟢 cumple |
 | R7 | "Lo mejor de cada año" | web | 🟢 cumple |
@@ -104,10 +100,10 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R10 | Etiqueta nueva → LLM una sola vez → mapeo_etiquetas.csv | clasificacion | 🟢 cumple |
 | R11 | Nunca crear subgéneros; proponerlos en el informe | clasificacion | 🟢 cumple |
 | R12 | LLM solo con el plan Pro, sin pagar API | procesos | 🟢 cumple |
-| R13 | Clasificación correcta | clasificacion | 🔴 no cumple |
-| R14 | Verificar cada fuente propuesta | fuentes | 🔴 no cumple |
+| R13 | Clasificación correcta | clasificacion | 🟢 cumple |
+| R14 | Verificar cada fuente propuesta | fuentes | 🟢 cumple |
 | R15 | 5 fuentes extra por familia | fuentes | 🟡 aviso |
-| R16 | Usar todas las fuentes posibles | fuentes | 🔴 no cumple |
+| R16 | Usar todas las fuentes posibles | fuentes | 🟢 cumple |
 | R17 | Bandcamp ≤ 1 petición / 4 s; MusicBrainz ≤ 1 / s | fuentes | 🟢 cumple |
 | R18 | Captcha o bloqueo: no saltarlo, avisar | fuentes | 🟢 cumple |
 | R19 | Respetar robots.txt | fuentes | 🟢 cumple |
@@ -131,13 +127,13 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R37 | Persistencia, tolerancia a fallos, reanudar | procesos | 🟢 cumple |
 | R38 | Escenarios nominales, de borde, esquina y error | procesos | 🟢 cumple |
 | R39 | Rendimiento | web | ⚫ sin comprobación automática |
-| R40 | Secretos fuera del chat y del código | procesos | 🟢 cumple |
+| R40 | Secretos fuera del chat y del código | procesos | 🔴 no cumple |
 | M1 | El informe debe dar: discos por familia y subgénero, % con subgénero, % en Bandcamp, disco | informe | 🟢 cumple |
 | M2 | Subgéneros "frontera" (country-blues, southern-gospel, heartland-rock; melodic-metal, powe | clasificacion | 🟢 cumple |
 | M3 | Un disco puede tener varios subgéneros | clasificacion | 🟢 cumple |
-| M4 | Fuentes concretas de prensa, listados y sellos | fuentes | 🔴 no cumple |
+| M4 | Fuentes concretas de prensa, listados y sellos | fuentes | 🟢 cumple |
 | M5 | Preguntas y explicaciones no técnicas | procesos | ⚫ sin comprobación automática |
-| M6 | Fuentes de r/Music: Pause & Play, Hello Weimar Republic, Bandcamp Daily, Metacritic, AllMu | fuentes | 🔴 no cumple |
+| M6 | Fuentes de r/Music: Pause & Play, Hello Weimar Republic, Bandcamp Daily, Metacritic, AllMu | fuentes | 🟢 cumple |
 | M7 | Repos: albumoftheyearapi, album-of-the-year-analysis, topic "allmusic", radares de Spotify | fuentes | ⚫ sin comprobación automática |
 | M8 | Fuentes de agenda-conciertos: Wikipedia, Wikidata, Discogs, MusicBrainz, Last.fm, ReccoBea | fuentes | ⚫ sin comprobación automática |
 | M9 | Pruebas de concepto saltándose Cloudflare | fuentes | 🟢 cumple |
@@ -215,20 +211,20 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | I5 | Escritorio: rejilla de 4–6 columnas; página del disco en dos columnas | web | ⚫ sin comprobación automática |
 | I6 | Modo oscuro | web | ⚫ sin comprobación automática |
 | J1 | Portadas en el 95 % de los publicados (hoy 79 %) | datos | 🔴 no cumple |
-| J2 | Primera frase de cada reseña | datos | 🔴 no cumple |
+| J2 | Primera frase de cada reseña | datos | 🟢 cumple |
 | J3 | Lista de canciones | datos | 🔴 no cumple |
 | J4 | Origen del artista | datos | ⚫ sin comprobación automática |
 | J5 | Popularidad | datos | ⚫ sin comprobación automática |
 | J6 | Discografía del artista | datos | ⚫ sin comprobación automática |
-| K1 | Capturas de cada pantalla en móvil y escritorio en cada ejecución; cada fase se publica so | validacion | 🟡 aviso |
+| K1 | Capturas de cada pantalla en móvil y escritorio en cada ejecución; cada fase se publica so | validacion | 🟢 cumple |
 | K2 | Pruebas automáticas de contenido: portada en la primera pantalla, título y artista visible | validacion | 🟢 cumple |
 | K3 | Comparación lado a lado con NMT en las mismas pantallas | validacion | 🟢 cumple |
 | K4 | Accesibilidad WCAG 2.1 AA | validacion | 🟢 cumple |
 | K5 | Rendimiento móvil ≥ 90 | validacion | ⚫ sin comprobación automática |
-| P1 | Cargar un año entero (p. ej. 2025) cambiando solo la configuración | procesos | 🔴 no cumple |
+| P1 | Cargar un año entero (p. ej. 2025) cambiando solo la configuración | procesos | 🟡 aviso |
 | P2 | Recogida semanal automática | procesos | 🟢 cumple |
 | P3 | Auditoría "¿perdemos discos?" cada semana | procesos | 🟢 cumple |
-| P4 | Validación automática del procesamiento | procesos | 🟢 cumple |
+| P4 | Validación automática del procesamiento | procesos | 🟡 aviso |
 | P5 | Estudio del estado del arte repetible | procesos | 🟢 cumple |
 | P7 | Cada disco con sus pruebas por fuente (quién lo anunció, cuándo, con qué fecha) y una conf | procesos | 🟡 aviso |
 | P6 | Webs que bloquean (AOTY, RYM, AllMusic) | procesos | 🟢 cumple |

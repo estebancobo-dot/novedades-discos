@@ -41,6 +41,10 @@
 "Country",
 "Folk, World, & Country"
 ],
+"dg:master:4143532": [
+"Power Metal",
+"Rock"
+],
 "dg:master:4154857": [
 "Ambient",
 "Drone",
@@ -132,6 +136,10 @@
 "Rock",
 "Pop",
 "Folk, World, & Country"
+],
+"dg:master:4188168": [
+"Power Metal",
+"Rock"
 ],
 "dg:master:4188651": [
 "Synth-pop",
@@ -258,6 +266,11 @@
 "Rock",
 "Pop"
 ],
+"dg:master:4210527": [
+"Experimental",
+"Electronic",
+"Rock"
+],
 "dg:master:4210533": [
 "Hip Hop"
 ],
@@ -293,6 +306,10 @@
 "Indie Rock",
 "Folk",
 "Rock"
+],
+"dg:master:4215834": [
+"Rock",
+"Blues"
 ],
 "dg:master:4219191": [
 "Free Improvisation",
@@ -502,6 +519,13 @@
 "Power Metal",
 "Rock"
 ],
+"dg:master:4269201": [
+"Art Rock",
+"Post Rock",
+"Avantgarde",
+"Electronic",
+"Rock"
+],
 "dg:master:4269996": [
 "Art Rock",
 "Avantgarde",
@@ -565,6 +589,13 @@
 "Electronic",
 "Jazz"
 ],
+"dg:master:4285998": [
+"Experimental",
+"Ambient",
+"Noise",
+"Electronic",
+"Rock"
+],
 "dg:master:4287363": [
 "Power Metal",
 "Heavy Metal",
@@ -619,6 +650,12 @@
 "Rock",
 "Pop"
 ],
+"dg:master:4309470": [
+"Deconstructed Club",
+"Experimental",
+"Glitch",
+"Electronic"
+],
 "dg:master:4309491": [
 "Folk",
 "Folk, World, & Country"
@@ -628,6 +665,14 @@
 "Techno",
 "Experimental",
 "Electronic"
+],
+"dg:master:4317207": [
+"Experimental",
+"Indie Rock",
+"Electronic",
+"Jazz",
+"Rock",
+"Pop"
 ],
 "dg:master:4317309": [
 "Country",
@@ -672,6 +717,9 @@
 "dg:master:4325154": [
 "Garage Rock",
 "Rock",
+"Blues"
+],
+"dg:master:4325292": [
 "Blues"
 ],
 "dg:master:4325361": [
@@ -788,6 +836,9 @@
 "Heavy Metal",
 "Rock"
 ],
+"dg:master:4352442": [
+"Hip Hop"
+],
 "dg:master:4352922": [
 "Alternative Rock",
 "Alt-Pop",
@@ -865,6 +916,9 @@
 "dg:master:4366581": [
 "Funk / Soul"
 ],
+"dg:master:4368849": [
+"Hip Hop"
+],
 "dg:master:4369902": [
 "Abstract",
 "Experimental",
@@ -872,6 +926,10 @@
 "Classical"
 ],
 "dg:master:4370484": [
+"Rock"
+],
+"dg:master:4374651": [
+"Hard Rock",
 "Rock"
 ],
 "dg:master:4376730": [
@@ -884,6 +942,14 @@
 "Footwork",
 "Vaporwave",
 "Electronic"
+],
+"dg:master:4377402": [
+"Power Metal",
+"Rock"
+],
+"dg:master:4377579": [
+"Symphonic Metal",
+"Rock"
 ],
 "dg:master:4377738": [
 "Contemporary",
@@ -938,6 +1004,10 @@
 "Electroacoustic",
 "Minimal",
 "Electronic"
+],
+"dg:master:4394331": [
+"Rock",
+"Pop"
 ],
 "dg:master:4395457": [
 "Art Rock",
@@ -1005,6 +1075,14 @@
 "Country",
 "Folk, World, & Country"
 ],
+"dg:master:4406042": [
+"Soul",
+"Funk / Soul"
+],
+"dg:master:4409153": [
+"Folk Rock",
+"Rock"
+],
 "dg:master:4411691": [
 "Soul",
 "Contemporary R&B",
@@ -1046,6 +1124,10 @@
 "Ambient",
 "Drone",
 "Electronic"
+],
+"dg:master:4418544": [
+"Hard Rock",
+"Rock"
 ],
 "dg:master:4419117": [
 "Conscious",
@@ -1195,6 +1277,11 @@
 "Country",
 "Folk, World, & Country"
 ],
+"dg:release:36596773": [
+"Metalcore",
+"Alternative Metal",
+"Rock"
+],
 "dg:release:36662863": [
 "Trap",
 "Cloud Rap",
@@ -1280,6 +1367,14 @@
 "Illbient",
 "Electro",
 "Hip Hop"
+],
+"dg:release:36889735": [
+"Modern Classical",
+"Drone",
+"Ambient",
+"Experimental",
+"Electronic",
+"Classical"
 ],
 "dg:release:36893326": [
 "Dance-pop",
@@ -1425,6 +1520,10 @@
 "Electronic",
 "Rock",
 "Pop"
+],
+"dg:release:37315734": [
+"Spirituals",
+"Folk, World, & Country"
 ],
 "dg:release:37317399": [
 "Conscious",
@@ -1666,6 +1765,11 @@
 "Indie Rock",
 "Rock"
 ],
+"dg:release:37801260": [
+"Power Metal",
+"Heavy Metal",
+"Rock"
+],
 "dg:release:37818729": [
 "Dark Electro",
 "Synth-pop",
@@ -1686,6 +1790,16 @@
 "Contemporary",
 "Neo-Classical",
 "Classical"
+],
+"dg:release:37840989": [
+"Contemporary R&B",
+"Neo Soul",
+"Indie Rock",
+"Psychedelic",
+"Alt-Pop",
+"Rock",
+"Funk / Soul",
+"Pop"
 ],
 "dg:release:37842228": [
 "Indie Rock",
@@ -1846,6 +1960,11 @@
 ],
 "dg:release:38240379": [
 "Folk, World, & Country"
+],
+"dg:release:38244849": [
+"Post Rock",
+"Electronic",
+"Rock"
 ],
 "dg:release:38245203": [
 "Country",
@@ -2165,6 +2284,10 @@
 "Hip Hop",
 "Pop"
 ],
+"dg:release:38810583": [
+"Country",
+"Folk, World, & Country"
+],
 "dg:release:38811867": [
 "Metalcore",
 "Post-Hardcore",
@@ -2252,6 +2375,11 @@
 "Hard Rock",
 "Rock"
 ],
+"dg:release:38941621": [
+"Folk Rock",
+"Punk",
+"Rock"
+],
 "dg:release:38955746": [
 "Jazz",
 "Pop"
@@ -2261,6 +2389,9 @@
 "Country Rock",
 "Rock",
 "Folk, World, & Country"
+],
+"dg:release:38969828": [
+"Hip Hop"
 ],
 "dg:release:38971205": [
 "Ambient",
@@ -2295,6 +2426,9 @@
 "Ambient",
 "Electronic",
 "Pop"
+],
+"dg:release:39017801": [
+"Hip Hop"
 ],
 "dg:release:39018347": [
 "Indie Pop",
@@ -2395,6 +2529,11 @@
 "Electronic",
 "Pop"
 ],
+"dg:release:39143823": [
+"Hard Rock",
+"AOR",
+"Rock"
+],
 "dg:release:39150501": [
 "Post-Punk",
 "Rock"
@@ -2469,6 +2608,10 @@
 "dga:1047018|otterson": [
 "Folk, World, & Country"
 ],
+"dga:10481491|beyond the reach of enchantment": [
+"Power Metal",
+"Rock"
+],
 "dga:1055311|king of the dogwoods": [
 "Folk, World, & Country"
 ],
@@ -2506,6 +2649,10 @@
 "Hip Hop",
 "Jazz",
 "Funk / Soul"
+],
+"dga:1102625|blind and surrounded": [
+"Folk Rock",
+"Rock"
 ],
 "dga:11127788|nothing is ever over": [
 "Alternative Metal",
@@ -2792,6 +2939,13 @@
 "Funk / Soul",
 "Blues"
 ],
+"dga:15044372|basic": [
+"Art Rock",
+"Post Rock",
+"Avantgarde",
+"Electronic",
+"Rock"
+],
 "dga:15139621|spirits of angst and despair": [
 "EBM",
 "Industrial",
@@ -2809,6 +2963,14 @@
 "Rock",
 "Pop"
 ],
+"dga:15363492|reborn to light": [
+"Power Metal",
+"Rock"
+],
+"dga:15381159|country never dies": [
+"Country",
+"Folk, World, & Country"
+],
 "dga:15381159|day i hang it up": [
 "Country",
 "Country Rock",
@@ -2816,6 +2978,7 @@
 "Folk, World, & Country"
 ],
 "dga:156432|so close so far": [],
+"dga:15728613|coyote king of the island": [],
 "dga:1573878|distracted": [
 "Hip Hop",
 "Neo Soul",
@@ -2863,6 +3026,7 @@
 "Electro",
 "Electronic"
 ],
+"dga:16590929|hanging stars": [],
 "dga:16812445|head noise": [],
 "dga:168437|concentrated hell": [],
 "dga:16879081|big jefe": [
@@ -2935,12 +3099,20 @@
 "Hard Rock",
 "Rock"
 ],
+"dga:1889723|philadelphia": [
+"Hard Rock",
+"Rock"
+],
 "dga:1896987|your next move": [
 "AOR",
 "Rock"
 ],
 "dga:1918443|high horse heaven": [
 "Indie Pop",
+"Rock",
+"Pop"
+],
+"dga:1933779|faith and credit": [
 "Rock",
 "Pop"
 ],
@@ -3021,6 +3193,13 @@
 "Rock"
 ],
 "dga:2543086|darling": [],
+"dga:254675|bridge to resolution": [
+"Experimental",
+"Ambient",
+"Noise",
+"Electronic",
+"Rock"
+],
 "dga:2548593|reason to believe": [
 "Country",
 "Folk, World, & Country"
@@ -3049,6 +3228,7 @@
 "Brutal Death Metal",
 "Rock"
 ],
+"dga:259408|last season of america": [],
 "dga:2621684|memoria": [
 "Dub Techno",
 "Ambient",
@@ -3079,6 +3259,13 @@
 "Art Rock",
 "Punk",
 "Rock"
+],
+"dga:2683611|isle of palms": [],
+"dga:2685491|light that you cant dim": [
+"Hip Hop"
+],
+"dga:2685491|nackie robinson": [
+"Hip Hop"
 ],
 "dga:2690504|tenth album side a": [],
 "dga:270273|as is": [
@@ -3127,6 +3314,12 @@
 "Rock",
 "Pop",
 "Folk, World, & Country"
+],
+"dga:2868236|xxxxx": [
+"Deconstructed Club",
+"Experimental",
+"Glitch",
+"Electronic"
 ],
 "dga:2877053|tulsa turnaround": [
 "Country",
@@ -3220,6 +3413,10 @@
 "Symphonic Metal",
 "Rock"
 ],
+"dga:3184969|space 1993 wrath of kor virliath": [
+"Power Metal",
+"Rock"
+],
 "dga:3211623|living proof": [],
 "dga:3220072|metamorphosis": [
 "Technical Death Metal",
@@ -3231,6 +3428,7 @@
 "Rhythm & Blues",
 "Funk / Soul"
 ],
+"dga:3310571|better on a boat i missed the boat": [],
 "dga:3313705|with you from the garden shed": [],
 "dga:3325878|moiremoiremoire": [
 "Glitch",
@@ -3243,6 +3441,7 @@
 "Low Bap",
 "Hip Hop"
 ],
+"dga:3379568|tribute to soul": [],
 "dga:340829|can i get a pack of camel lights": [
 "Avantgarde",
 "Alternative Rock",
@@ -3283,6 +3482,7 @@
 "Country",
 "Folk, World, & Country"
 ],
+"dga:3567634|book of carols": [],
 "dga:3571608|forgot reef number": [
 "Ambient",
 "Experimental",
@@ -3427,6 +3627,10 @@
 "Blues",
 "Folk, World, & Country"
 ],
+"dga:4216255|tall tales": [
+"Hard Rock",
+"Rock"
+],
 "dga:4232287|darkest side of humanity": [
 "Deathcore",
 "Technical Death Metal",
@@ -3460,10 +3664,19 @@
 ],
 "dga:4292388|autumn": [],
 "dga:4312185|live at the daisy jones": [],
+"dga:4319441|waking up delux": [],
 "dga:4339185|rosebud": [],
 "dga:4348273|softy": [
 "Indie Rock",
 "Rock"
+],
+"dga:4380179|arcani": [
+"Symphonic Metal",
+"Rock"
+],
+"dga:4446252|dont be so mean": [
+"Rock",
+"Blues"
 ],
 "dga:4461062|sound orchestra": [],
 "dga:4462459|roots": [
@@ -3482,6 +3695,7 @@
 "dga:4521058|landfill poetry": [
 "Folk, World, & Country"
 ],
+"dga:4544197|discount fireworks": [],
 "dga:4557853|crayola circles": [
 "Hip Hop"
 ],
@@ -3507,6 +3721,16 @@
 "dga:467965|forager": [
 "Hip Hop"
 ],
+"dga:4682139|glorious mess": [
+"Folk Rock",
+"Punk",
+"Rock"
+],
+"dga:4693444|can polypores still ambient": [],
+"dga:4693444|live at by our hands we make our way nottingham 23 05 26": [],
+"dga:4693444|live at cracked ankles weekender 03 05 26": [],
+"dga:4693444|live at kanteena lancaster 28 03 26": [],
+"dga:4693444|live at spanners london 14 02 26": [],
 "dga:4693444|qwest": [],
 "dga:4693444|wrigglers": [
 "Ambient",
@@ -3541,6 +3765,9 @@
 "Industrial",
 "Experimental",
 "Electronic"
+],
+"dga:4793540|premise": [
+"Hip Hop"
 ],
 "dga:4795126|jessica pratt": [
 "Folk, World, & Country"
@@ -3654,6 +3881,9 @@
 "Minimal Techno",
 "Experimental",
 "Electronic"
+],
+"dga:544265|breakdown": [
+"Blues"
 ],
 "dga:5447526|access all areas": [
 "Funk / Soul"
@@ -3789,6 +4019,14 @@
 "Electronic",
 "Jazz"
 ],
+"dga:6254640|fata morgana": [
+"Experimental",
+"Indie Rock",
+"Electronic",
+"Jazz",
+"Rock",
+"Pop"
+],
 "dga:6261356|frogs in a pond": [
 "Funk",
 "Psychedelic",
@@ -3875,6 +4113,11 @@
 "Neo-Classical",
 "Classical"
 ],
+"dga:65694|sightings": [
+"Experimental",
+"Electronic",
+"Rock"
+],
 "dga:6581278|this will make you feel again": [
 "Alternative Metal",
 "Metalcore",
@@ -3897,6 +4140,10 @@
 "dga:669091|lovely night of terror": [
 "Folk Rock",
 "Rock"
+],
+"dga:669988|illusions": [
+"Soul",
+"Funk / Soul"
 ],
 "dga:6702513|counting sunsets": [
 "Ambient",
@@ -3956,6 +4203,7 @@
 "Rock"
 ],
 "dga:696126|beam cottage": [],
+"dga:6968934|seven tears": [],
 "dga:6984431|aint dead yet": [
 "Country",
 "Folk, World, & Country"
@@ -4357,6 +4605,14 @@
 "dz:2 chainz and statik selektah|playaz only live once": {},
 "dz:2026 ultimate classic rock|townsquare media inc all rights reserved": {},
 "dz:2070|big blue": {},
+"dz:25 yard screamer|and from the deep there is a light": {
+"id": 1107763162,
+"pistas": 8,
+"portada": "https://cdn-images.dzcdn.net/images/cover/2e4972cec56a878c1672eb59ff29f126/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/2e4972cec56a878c1672eb59ff29f126/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/1107763162"
+},
 "dz:25 year screamer|and from the deep there is a light": {},
 "dz:2nd grade|2nd grade on audiotree live": {},
 "dz:2nd grade|girls and boys": {},
@@ -4554,6 +4810,7 @@
 "dz:aerial salad|ideal world": {},
 "dz:aerosmith|aerosmith": {},
 "dz:aesop rock and blockhead|trouble mountain": {},
+"dz:aesop rock blockhead|trouble mountain": {},
 "dz:aetherium nebula|ephemeral port": {},
 "dz:aethoria|fools gold": {
 "id": 1061899142,
@@ -4691,6 +4948,7 @@
 "url": "https://www.deezer.com/album/1045454992"
 },
 "dz:alana springsteen|i hope this helps": {},
+"dz:alarm|failure by design": {},
 "dz:albert bouchard blue oyster cult|imaginos iv rhyme of the starclock": {},
 "dz:albert bouchard|imaginos iv rhyme of the star clock": {},
 "dz:albert bouchard|imaginos iv rhyme of the starclock": {},
@@ -4703,6 +4961,8 @@
 "url": "https://www.deezer.com/album/954157011"
 },
 "dz:albion|it was in the month of may i": {},
+"dz:albion|live at the tam": {},
+"dz:albion|testament": {},
 "dz:album leaf|body of voices": {
 "id": 1020728221,
 "pistas": 11,
@@ -5015,6 +5275,7 @@
 "url": "https://www.deezer.com/album/997431931"
 },
 "dz:andrew nolan|black dogs": {},
+"dz:andrew nolan|sacrifice": {},
 "dz:andrew sa|american rough": {
 "id": 905627152,
 "pistas": 10,
@@ -5123,6 +5384,8 @@
 "dz:anna meredith|darling": {},
 "dz:anna moon and the stars|oh my god its a resurrection": {},
 "dz:annabelle chairlegs|waking up": {},
+"dz:annabelle chairlegs|waking up delux": {},
+"dz:annabelle chairlegs|waking up deluxe": {},
 "dz:anni piper|men are like potato chips": {},
 "dz:antania|unholy 33": {},
 "dz:anthony geraci|where were you": {
@@ -5346,6 +5609,8 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/974685911"
 },
+"dz:artio|did you know linos going crazy": {},
+"dz:artio|son of a failure": {},
 "dz:artio|soul rot": {
 "id": 831305461,
 "pistas": 14,
@@ -5417,6 +5682,7 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/1063018721"
 },
+"dz:ashfyre various artists|creature kitchen soundtrack": {},
 "dz:ashley cooke|ashley cooke": {
 "id": 1048220862,
 "pistas": 15,
@@ -5438,6 +5704,7 @@
 "dz:ashtoreth and forestaal|vein": {},
 "dz:asia featuring john payne|aviana": {},
 "dz:asia|asia live in england": {},
+"dz:asia|asia live in england live": {},
 "dz:asia|indigo": {
 "id": 1018103711,
 "pistas": 16,
@@ -5496,6 +5763,7 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/1140553271"
 },
+"dz:atlas|sunder": {},
 "dz:atomic aggressor|occult forces": {},
 "dz:atomic kings|atomic kings too": {
 "id": 1114123062,
@@ -5614,6 +5882,8 @@
 "url": "https://www.deezer.com/album/936670531"
 },
 "dz:ayanna witter johnson|new roots": {},
+"dz:ayanna witter johnson|possession original soundtrack": {},
+"dz:ayra starr|19 and dangerous": {},
 "dz:ayra starr|starrgirl": {
 "id": 1048286672,
 "pistas": 16,
@@ -5652,6 +5922,7 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/957563701"
 },
+"dz:a|lost songs from long ago": {},
 "dz:a|prang": {},
 "dz:a|ubiquity": {},
 "dz:b 52s|meso americans live 1982": {},
@@ -5729,6 +6000,7 @@
 },
 "dz:balthvs|manifest": {},
 "dz:balthvs|siente anthology": {},
+"dz:balthvs|transmutations": {},
 "dz:band camino|neveralways vol 2": {},
 "dz:band feel|what of now": {
 "id": 993502391,
@@ -5792,6 +6064,7 @@
 "url": "https://www.deezer.com/album/1019614841"
 },
 "dz:basic|basic": {},
+"dz:basic|termina": {},
 "dz:basset|human nature": {},
 "dz:bassvictim|": {},
 "dz:bassvictim|peace and war": {
@@ -6315,6 +6588,7 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/1127820791"
 },
+"dz:blacktoothed and vicious rain|gold digger": {},
 "dz:blacktop mojo|discount fireworks": {
 "id": 1077177672,
 "pistas": 10,
@@ -6508,6 +6782,7 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/973078321"
 },
+"dz:blush puppy|here you dream": {},
 "dz:blxst|labor of love": {
 "id": 967569591,
 "pistas": 13,
@@ -6627,6 +6902,7 @@
 },
 "dz:boiled in lead|king of the dogwoods": {},
 "dz:bokkerijders|crush kill destroy": {},
+"dz:bom miranda lali|bailar o morir": {},
 "dz:bomba x|cero coma": {},
 "dz:bon iver|volumes one selections from music concerts 2019 2023 bon iver 6 piece band": {
 "id": 912670461,
@@ -6636,6 +6912,7 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/912670461"
 },
+"dz:bonner kramer and thurston moore|they came like swallows": {},
 "dz:bonner kramer and thurston moore|they came like swallows seven requiems for the children of gaza": {},
 "dz:bonnie prince billy|we are together again": {},
 "dz:bonobo|distance in static": {
@@ -6648,6 +6925,7 @@
 },
 "dz:bonus monday video|david garza": {},
 "dz:boo radleys|in spite of everything": {},
+"dz:boogie beasts|dont be so mean": {},
 "dz:boogie beasts|dont be so mean a tribute to r l burnside": {},
 "dz:bootstrap boys|some boots": {},
 "dz:borrower|killerdemons": {},
@@ -6764,6 +7042,7 @@
 },
 "dz:brat|manslayer": {},
 "dz:braxton keith|real damn deal": {},
+"dz:breakfield|becoming breakfield": {},
 "dz:breakfield|breakfield": {
 "id": 603482612,
 "pistas": 3,
@@ -6943,6 +7222,7 @@
 },
 "dz:bruce springsteen and the e street band|live at tower theater philly 1975": {},
 "dz:bruce springsteen|live from asbury park 2024": {},
+"dz:bruise control|bruise control": {},
 "dz:bruiser wolf and sheefy mcfly|push and paint": {},
 "dz:bruno mars|romantic": {
 "id": 927507111,
@@ -6968,6 +7248,7 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/1074131012"
 },
+"dz:bryan ferry|mamouna": {},
 "dz:bryan sutton|from roots to branches vol 1": {
 "id": 1015621341,
 "pistas": 11,
@@ -7069,6 +7350,7 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/1040419232"
 },
+"dz:butler blake and grant|murmurs": {},
 "dz:butthole surfers|step into liquid soundtrack": {},
 "dz:buzzcocks|attitude adjustment": {},
 "dz:buzzkill|wasteland": {},
@@ -7522,6 +7804,7 @@
 },
 "dz:charlie barath|issaquena getaway": {},
 "dz:charlie marie|signs": {},
+"dz:charlie marie|take my hand im not your god": {},
 "dz:charlie parr|rooming house": {
 "id": 991720161,
 "pistas": 7,
@@ -7615,6 +7898,7 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/1053836562"
 },
+"dz:chelsea wolfe|dark instrumental": {},
 "dz:chemical waves|we lived our lives in black": {},
 "dz:chez kane|reckless": {
 "id": 820122031,
@@ -8122,6 +8406,7 @@
 },
 "dz:corella|beautiful world to lose": {},
 "dz:corey arceneaux and the zydeco fusion band|accordion man": {},
+"dz:corey harris alvin youngblood hart and guy davis|fight on true blues vol 2": {},
 "dz:corey harris alvin youngblood hart guy davis|fight on true blues vol 2": {},
 "dz:corey kent|heartland rock and roll": {
 "id": 1076177012,
@@ -8392,6 +8677,7 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/829200101"
 },
+"dz:crystal shawanda|homesick indian blues": {},
 "dz:crystal shawanda|sing pretty blues": {},
 "dz:ctrl click|systems for disassembly": {},
 "dz:cult of luna|in the shadow of your shadow": {
@@ -8414,6 +8700,7 @@
 "dz:cure|greatest hits acoustic hits": {},
 "dz:cure|untitled": {},
 "dz:currensy|everywhere you look": {},
+"dz:current joys|halloween": {},
 "dz:current joys|rosebud": {
 "id": 1048800762,
 "pistas": 10,
@@ -8422,6 +8709,8 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/1048800762"
 },
+"dz:current joys|skinamarink on the tv": {},
+"dz:current joys|stay": {},
 "dz:current|skys the limit": {},
 "dz:current|top of the world": {},
 "dz:cursebinder|psychohazard": {},
@@ -8652,6 +8941,7 @@
 "url": "https://www.deezer.com/album/1014160451"
 },
 "dz:dave harrington and tim mislock|isle of palms": {},
+"dz:dave harrington tim mislock|isle of palms": {},
 "dz:dave haynes|six cuts": {},
 "dz:dave hill slade|dirty foot lane": {},
 "dz:dave hill|dirty foot lane": {
@@ -8814,7 +9104,11 @@
 "dz:dead star boys|rats": {},
 "dz:dead stilettos|bodge job": {},
 "dz:dead tired|hornets of fall": {},
+"dz:dead voices on air|dvoa cze": {},
 "dz:dead voices on air|mothcomma": {},
+"dz:dead voices on air|pata particles": {},
+"dz:dead voices on air|reworks and covers": {},
+"dz:dead voices on air|y mor marw": {},
 "dz:dead void|cranial devastation": {},
 "dz:deadletter|existence is bliss": {},
 "dz:deadly sins|mad mind of this world": {},
@@ -8859,6 +9153,7 @@
 "dz:deathraiser|forged in hatred": {},
 "dz:deborah holland|unadorned": {},
 "dz:deceptor|reign of terror": {},
+"dz:decipher|": {},
 "dz:decipher|thelema": {},
 "dz:deep purple|splat": {},
 "dz:deer fellow|hues": {},
@@ -9108,6 +9403,7 @@
 "url": "https://www.deezer.com/album/1081603182"
 },
 "dz:diesekt|annihilation from chaos": {},
+"dz:diesekt|as your skin melts away": {},
 "dz:digital energy|echoes of tomorrow": {},
 "dz:digital geist|starcrashed": {},
 "dz:digitalism|optimism": {},
@@ -9127,6 +9423,7 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/934258971"
 },
+"dz:din of celestial birds|takeoffs and landings": {},
 "dz:dingo|nightwire": {
 "id": 829060781,
 "pistas": 1,
@@ -9201,6 +9498,7 @@
 "url": "https://www.deezer.com/album/1077036402"
 },
 "dz:distorted reflection|doom zone": {},
+"dz:distraction4ever|carousel": {},
 "dz:distraction4ever|life is a laugh": {},
 "dz:district five|glut": {},
 "dz:div3r|bad cry loud": {},
@@ -9548,6 +9846,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/1029558922"
 },
+"dz:duran duran|danse macabre de luxe": {
+"id": 906065832,
+"pistas": 17,
+"portada": "https://cdn-images.dzcdn.net/images/cover/e30edf9a3dc18f7cc0318190ade89149/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/e30edf9a3dc18f7cc0318190ade89149/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/906065832"
+},
 "dz:duran duran|duran duran the wedding album thank you": {},
 "dz:durutti column|renascent": {
 "id": 964328221,
@@ -9745,6 +10051,7 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/1002656761"
 },
+"dz:eduardo falaschi|miraj": {},
 "dz:eels|cookie happened": {
 "id": 992265681,
 "pistas": 12,
@@ -10265,7 +10572,10 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/1073064112"
 },
+"dz:estee nack x al divino|light that you cant dim": {},
+"dz:estee nack x dimaggio|nackie robinson": {},
 "dz:eternal drak|violence of time": {},
+"dz:eternal drak|violence of time heresies against the flow of time": {},
 "dz:eternal evil|forever feared": {},
 "dz:eternal|conspiracy of warheads": {
 "id": 1061742802,
@@ -10329,6 +10639,7 @@
 },
 "dz:evermore|mournbraid": {},
 "dz:everything but the girl|blue reservoir": {},
+"dz:evil blizzard|death mixes and lullabies": {},
 "dz:evil blizzard|death songs and lullabies": {},
 "dz:evil island|terraform the afterlife": {
 "id": 971459271,
@@ -10444,6 +10755,7 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/979113551"
 },
+"dz:fane|1day": {},
 "dz:fane|armageddon scars": {},
 "dz:fanny lumsden|traditions": {
 "id": 1015204551,
@@ -10454,6 +10766,7 @@
 "url": "https://www.deezer.com/album/1015204551"
 },
 "dz:fantastic negrito|alive": {},
+"dz:fantastic negrito|alive live": {},
 "dz:fargo railroad co|iv": {},
 "dz:fargo|early years 1979 1982": {},
 "dz:farner mark|some kind of wonderful": {},
@@ -10472,6 +10785,7 @@
 "dz:father hell mattie vant|trust some machines": {},
 "dz:fatima al qadiri|3twi": {},
 "dz:fatt max|jd and me": {},
+"dz:faust|moi curated by jean herve peron": {},
 "dz:faux real|poison time": {
 "id": 971458781,
 "pistas": 11,
@@ -10662,6 +10976,7 @@
 "dz:flatliners|cold world": {},
 "dz:flea red hot chili peppers|honora": {},
 "dz:fleetwood mac|greatest hits deluxe edition": {},
+"dz:flesh creep|glimmer": {},
 "dz:flesh field digitally|on enmity": {},
 "dz:flesh field|on enmity": {},
 "dz:flesh produce|hyper chasm": {},
@@ -10813,6 +11128,7 @@
 },
 "dz:forgotten shrine|nox aeterna": {},
 "dz:form affinity|needling": {},
+"dz:formal sppeedwear|punch card": {},
 "dz:format|boycott heaven": {
 "id": 822913001,
 "pistas": 11,
@@ -10861,6 +11177,7 @@
 },
 "dz:francis rossi status quo|accidental": {},
 "dz:francis rossi|accidental": {},
+"dz:francis rossi|way we were vol 2": {},
 "dz:francisca valenzuela|maldita": {
 "id": 986360571,
 "pistas": 12,
@@ -10870,6 +11187,7 @@
 "url": "https://www.deezer.com/album/986360571"
 },
 "dz:frank migliorelli and the dirt nappers|abnormal condition": {},
+"dz:frank zappa|mofo project object": {},
 "dz:frank zappa|zappa 66 vol 1 live at ttg studios": {},
 "dz:frankie archer|dance of death": {},
 "dz:frankie rose|hila": {},
@@ -11047,6 +11365,7 @@
 },
 "dz:g e long band|aint no rain": {},
 "dz:g weinberger|sharing": {},
+"dz:ga 20 and charlie musselwhite|blues now": {},
 "dz:ga 20 with charlie musselwhite|blues now": {},
 "dz:gabi garbutt|radical love": {},
 "dz:gaerea|loss": {},
@@ -11059,6 +11378,7 @@
 "url": "https://www.deezer.com/album/1118606882"
 },
 "dz:gallahers green|high times and misdemeanours": {},
+"dz:gallus|life is bliss": {},
 "dz:galvanist|silence between stars": {},
 "dz:galvezton|ocean cabaret": {},
 "dz:game over|when darkness falls": {},
@@ -11129,6 +11449,7 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/1042260352"
 },
+"dz:gavin adcock and country never dies|country never dies": {},
 "dz:gavin adcock|day i hang it up": {
 "id": 1025449182,
 "pistas": 1,
@@ -11337,6 +11658,7 @@
 "url": "https://www.deezer.com/album/1145072411"
 },
 "dz:gina coleman|unequivocally blue": {},
+"dz:gipsy kings and tonino baliardo|historia": {},
 "dz:gipsy kings feat tonino baliardo|historia": {},
 "dz:giraffe|towering inferno with bongo drums": {
 "id": 978820521,
@@ -12017,6 +12339,8 @@
 },
 "dz:hanging garden|dream death": {},
 "dz:hanging garden|isle of bliss": {},
+"dz:hanging stars|hanging stars": {},
+"dz:hanging stars|i never want to shy away from you my love for my heart swells and bursts just at the thought of your eyes meeting mine i will forever hold you close to my heart and in the end when all is gone remember that i will always love you": {},
 "dz:hanging stars|just a day": {
 "id": 939312081,
 "pistas": 12,
@@ -12026,6 +12350,7 @@
 "url": "https://www.deezer.com/album/939312081"
 },
 "dz:hank|hero weak thing": {},
+"dz:hank|pajama day": {},
 "dz:hannah lew|hannah lew": {
 "id": 915739891,
 "pistas": 9,
@@ -12133,6 +12458,7 @@
 "url": "https://www.deezer.com/album/1019240481"
 },
 "dz:haunt|ghost": {},
+"dz:haunt|setting course": {},
 "dz:haute and freddy|big disgrace": {
 "id": 940821661,
 "pistas": 13,
@@ -12182,6 +12508,7 @@
 "url": "https://www.deezer.com/album/1111850372"
 },
 "dz:haywire|i dont wanna say goodbye": {},
+"dz:headsend|delicate balance": {},
 "dz:heart of the serpent|unraveling": {},
 "dz:heart|untitled": {},
 "dz:heath james hardin olds sleeper|heath james hardin olds sleeper": {},
@@ -12220,6 +12547,15 @@
 },
 "dz:heavenly|highway to heavenly": {},
 "dz:heavens edge|philadelphia": {},
+"dz:heavensouls x stickerbush aka sidepeices|darklight": {},
+"dz:heavensouls|cantu of the sower": {
+"id": 1041550602,
+"pistas": 6,
+"portada": "https://cdn-images.dzcdn.net/images/cover/084f1dd188650c1200332bed543352e8/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/084f1dd188650c1200332bed543352e8/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/1041550602"
+},
 "dz:heavensouls|westside trapped": {
 "id": 935352521,
 "pistas": 7,
@@ -12592,6 +12928,8 @@
 "dz:hybryds|desert of white salt": {},
 "dz:hybryds|fire and ice flesh and bones part 1 and 2": {},
 "dz:hydra|dehydration": {},
+"dz:hydra|punching up": {},
+"dz:hydra|sign of the witch": {},
 "dz:hyperion it|cybergenesis": {},
 "dz:hyperion|annual report": {},
 "dz:hyperion|cybergenesis": {},
@@ -12723,6 +13061,7 @@
 "dz:ila|motherland": {},
 "dz:ilhan ersahins istanbul sessions|mahalle": {},
 "dz:ill conscious and finn|premise": {},
+"dz:ill conscious finn|premise": {},
 "dz:illenium|odyssey": {},
 "dz:illumishade featuring eluveitie members|unholy ghosts": {},
 "dz:illwind|unfolding at the end of light": {},
@@ -13015,6 +13354,7 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/1111624532"
 },
+"dz:jacob allen hackworth|what took you so long": {},
 "dz:jacob alon|live from the roundhouse": {
 "id": 1048185272,
 "pistas": 13,
@@ -13973,6 +14313,7 @@
 "dz:jungle giants|experiencing feelings of joy": {},
 "dz:jungle rot|cruel face of war": {},
 "dz:jungle|sunshine": {},
+"dz:jungle|time machine": {},
 "dz:junior pro|cool": {},
 "dz:junius|sotera": {
 "id": 928281721,
@@ -14022,6 +14363,14 @@
 },
 "dz:kaitlyn aurelia smith|ruin its not just music": {},
 "dz:kal el|astral voyager vol 2": {},
+"dz:kalandra|other side": {
+"id": 1045151662,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/c7a8712a3aeb186946437c7ae430c130/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/c7a8712a3aeb186946437c7ae430c130/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/1045151662"
+},
 "dz:kaleidobolt|karakuchi": {},
 "dz:kali malone|burning song": {
 "id": 1028999422,
@@ -14696,6 +15045,7 @@
 "dz:kye alfred hillig|all night costume company": {},
 "dz:kyivite|broadcast": {},
 "dz:kyle clark|better on a boat": {},
+"dz:kyle clark|better on a boat i missed the boat": {},
 "dz:kyle falconer|lovely night of terror": {},
 "dz:kyle frederick|force majeure": {
 "id": 1019149981,
@@ -14748,6 +15098,7 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/958375571"
 },
+"dz:la cantinombra lento vs new order|movimento": {},
 "dz:la jungle|order of things": {
 "id": 888459092,
 "pistas": 9,
@@ -15019,6 +15370,7 @@
 "dz:legal matters|lost at sea": {},
 "dz:legendary trainhoppers|conspiracy of ravens": {},
 "dz:leila abdul rauf|andros insidium": {},
+"dz:leila bordreuil and kali malone|music for intersecting planes": {},
 "dz:lemfreck|cyrogenics": {},
 "dz:lemon twigs|look for your mind": {
 "id": 1030560442,
@@ -15127,6 +15479,14 @@
 "dz:liam hayes|dancing backwards": {},
 "dz:liars|ban on plastic bag bans": {},
 "dz:libby koch and michael oconnor|gulf coast duets": {},
+"dz:library card|peeling an orange in just one go": {
+"id": 1125203692,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/b83f55401efd3ec848e4f609e66a0688/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/b83f55401efd3ec848e4f609e66a0688/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/1125203692"
+},
 "dz:lice|miami lice season four": {
 "id": 910456981,
 "pistas": 8,
@@ -15162,6 +15522,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/0b0ea184f3b54f9aeb88d85199d09f92/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/1121982612"
+},
+"dz:like roses|after it ends": {
+"id": 1020034061,
+"pistas": 11,
+"portada": "https://cdn-images.dzcdn.net/images/cover/f04320de0cc93ba2d898211a966ada90/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/f04320de0cc93ba2d898211a966ada90/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/1020034061"
 },
 "dz:lil andy|in the heart of the machine": {},
 "dz:lil ed and the blues imperials|slideways": {},
@@ -16255,6 +16623,14 @@
 },
 "dz:memory of snow|inside": {},
 "dz:memphis kee|dark skies": {},
+"dz:menahan street band|illusions": {
+"id": 1045451662,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/8f8dbba323fd21056f1fd969629c1c43/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/8f8dbba323fd21056f1fd969629c1c43/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/1045451662"
+},
 "dz:mental cruelty|echoes of a fallen land": {},
 "dz:mental cruelty|echoes of a forlorn land": {
 "id": 1042250652,
@@ -16436,6 +16812,8 @@
 "dz:middleman|following the ghost": {},
 "dz:midge ure ultravox|man of two worlds": {},
 "dz:midge ure|man of two worlds": {},
+"dz:midge ure|man of two worlds world one music": {},
+"dz:midge ure|man of two worlds world two songs": {},
 "dz:midland|stages": {
 "id": 997931961,
 "pistas": 10,
@@ -16542,6 +16920,8 @@
 "tipo": "single",
 "url": "https://www.deezer.com/album/1069416951"
 },
+"dz:miley|ecosystem": {},
+"dz:miley|miley may 2026": {},
 "dz:milk carton kids|lost cause lover fool": {
 "id": 1070223972,
 "pistas": 10,
@@ -16559,6 +16939,7 @@
 "url": "https://www.deezer.com/album/948086881"
 },
 "dz:million moons|you be good i love you": {},
+"dz:mimi barks|dreamstate of fear": {},
 "dz:mind in a box|retaliation": {},
 "dz:mindfeels|2wo": {},
 "dz:mine to love|premiere from ever more nest": {},
@@ -17166,6 +17547,7 @@
 "url": "https://www.deezer.com/album/1047250102"
 },
 "dz:nequient|avarice": {},
+"dz:ner ogris|fame fatale": {},
 "dz:ner ogris|fame fatale song we wish we had written": {},
 "dz:nershis|songs for the road": {
 "id": 1028357912,
@@ -17209,6 +17591,7 @@
 "url": "https://www.deezer.com/album/1019366651"
 },
 "dz:neuroklast|hellfire": {},
+"dz:neurosis|neurosis": {},
 "dz:neurosis|undying love for a burning world": {
 "id": 934205911,
 "pistas": 8,
@@ -17418,7 +17801,16 @@
 "url": "https://www.deezer.com/album/987450431"
 },
 "dz:nirriti|dhrupad anutpada and apophatic ragas of non origination": {},
+"dz:nirriti|dhrupad anutpada apophatic ragas of non origination": {},
 "dz:nitroverts|true nature of antimatter": {},
+"dz:nive nielsen and deer children|my mothers name": {
+"id": 1065306241,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/5a2c8235ef94bd73cc3c300af2c08b1a/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/5a2c8235ef94bd73cc3c300af2c08b1a/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/1065306241"
+},
 "dz:nive nielsen and the deer children|my mothers name": {
 "id": 1065306241,
 "pistas": 10,
@@ -17784,6 +18176,7 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/1012567001"
 },
+"dz:osmium gate|cannibal galaxy": {},
 "dz:osmium gate|cannibal universe": {},
 "dz:oso oso|exchange of information": {
 "id": 1060022662,
@@ -17896,6 +18289,14 @@
 },
 "dz:ozzy osbourne and black sabbath|back to the beginning": {},
 "dz:p g m bond|coyote king of the island": {},
+"dz:p j m bond|coyote king of the island": {
+"id": 927199401,
+"pistas": 11,
+"portada": "https://cdn-images.dzcdn.net/images/cover/dd1050b02f4c84d57dca46d6b4e0507d/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/dd1050b02f4c84d57dca46d6b4e0507d/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/927199401"
+},
 "dz:p paul fenech|dancing at the end of the world": {},
 "dz:p rish|rita": {},
 "dz:paahto and the bull|123": {
@@ -17975,6 +18376,7 @@
 "url": "https://www.deezer.com/album/1006515801"
 },
 "dz:paper wings|mountain on the moon": {},
+"dz:paper wings|mountains on the moon": {},
 "dz:paradox obscur|tundra voices": {},
 "dz:parallel worlds|transformation": {},
 "dz:paranoid style|known associates": {},
@@ -18003,6 +18405,7 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/1118042422"
 },
+"dz:parkway drive|home": {},
 "dz:parkway drive|home live at the sydney opera house": {
 "id": 1070429432,
 "pistas": 20,
@@ -18044,6 +18447,7 @@
 "dz:patriarchs in black|completely covered in black": {},
 "dz:patrick jansson band|different shades of blue": {},
 "dz:patrick mccormic|crisis of confidence": {},
+"dz:patrik jansson band|different shades of blue": {},
 "dz:pattern seeking animals|grimalkin": {
 "id": 1003299071,
 "pistas": 8,
@@ -18478,7 +18882,13 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/1100706172"
 },
+"dz:polypores|can polypores still ambient": {},
+"dz:polypores|live at by our hands we make our way nottingham 23 05 26": {},
+"dz:polypores|live at cracked ankles weekender 03 05 26": {},
+"dz:polypores|live at kanteena lancaster 28 03 26": {},
+"dz:polypores|live at spanners london 14 02 26": {},
 "dz:polypores|qwest": {},
+"dz:polypores|wildlife": {},
 "dz:polypores|wrigglers": {},
 "dz:pommer|clowned out": {},
 "dz:ponder the albatross|over hill and hollow": {},
@@ -19030,6 +19440,7 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/1070009682"
 },
+"dz:recluse|world cant take much more": {},
 "dz:red clay strays|grateful": {
 "id": 996049751,
 "pistas": 11,
@@ -19103,6 +19514,13 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/907742552"
 },
+"dz:retrospective alexisonfire|crisis": {},
+"dz:retrospective alien ant farm|anthology": {},
+"dz:retrospective iron maiden|matter of life and death": {},
+"dz:retrospective metallica|load": {},
+"dz:retrospective misfits|static age": {},
+"dz:retrospective the lawrence arms|oh calcutta": {},
+"dz:retrospective weezer|pinkerton": {},
 "dz:rev3rent|she let the world run rampant": {
 "id": 1068504061,
 "pistas": 13,
@@ -19308,6 +19726,7 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/898978382"
 },
+"dz:robert earl keen|4th of july live at luckenbach": {},
 "dz:robert gorl daf and sylvie marks|dark silver moon light": {},
 "dz:robert henry and the repeaters|down the road": {
 "id": 1032966082,
@@ -19442,6 +19861,14 @@
 "url": "https://www.deezer.com/album/906249002"
 },
 "dz:roseline|86 gumption": {},
+"dz:rosetta|temporal lapse": {
+"id": 1044760212,
+"pistas": 7,
+"portada": "https://cdn-images.dzcdn.net/images/cover/7161fc8d9bb5b8a5ea6805bda8797035/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/7161fc8d9bb5b8a5ea6805bda8797035/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/1044760212"
+},
 "dz:roswell road|rebel joy": {},
 "dz:rot box|death ride": {},
 "dz:rounder circle|california bound": {},
@@ -19528,6 +19955,7 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/1073984532"
 },
+"dz:rxptrs|tales of ill repute": {},
 "dz:ryan adams|animal": {},
 "dz:ryan bingham and the texas gentlemen|they call us the lucky ones": {},
 "dz:ryan bluwrath newman|wrath of blues": {},
@@ -19741,6 +20169,7 @@
 "url": "https://www.deezer.com/album/1063112211"
 },
 "dz:sara milonovich and daisycutter|last resort motor inn": {},
+"dz:sarah davachi|book of carols": {},
 "dz:sarah davachi|will of tongues": {},
 "dz:sarah kirkland snider and metropolis ensemble|forward into light": {},
 "dz:sarandons|long way home": {},
@@ -19787,6 +20216,7 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/786578631"
 },
+"dz:sassy 009|dreamer and deluxe": {},
 "dz:sat ri|your life is worth nothing": {},
 "dz:satanic planet|dead deities": {
 "id": 1019846951,
@@ -20303,6 +20733,7 @@
 "url": "https://www.deezer.com/album/1020147611"
 },
 "dz:shye ben tzur and jonny greenwood with the rajasthan express|ranjha": {},
+"dz:shye ben tzur jonny greenwood and the rajasthan express|ranjha": {},
 "dz:siamese|dissolution": {
 "id": 1146176751,
 "pistas": 12,
@@ -20465,6 +20896,7 @@
 "url": "https://www.deezer.com/album/1026018152"
 },
 "dz:skrillex|soma": {},
+"dz:skuli sverrisson bill frisell|for all your flowers": {},
 "dz:skulld|abyss calls to abyss": {},
 "dz:sky chiefs|sky chiefs": {},
 "dz:sky valley mistress|luna mausoleum": {},
@@ -20806,6 +21238,7 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/1047919852"
 },
+"dz:south arcade|welcome 2 the real world": {},
 "dz:southpaw flhc|standard": {
 "id": 931476531,
 "pistas": 10,
@@ -20923,6 +21356,7 @@
 "dz:spiritual bat|theatre of dust": {},
 "dz:splendidula|absentia": {},
 "dz:split chain|motionblur": {},
+"dz:split dogs|nice n rough": {},
 "dz:split vision|betacity": {},
 "dz:sponge|recuerda tu muerte": {
 "id": 1067523501,
@@ -21164,7 +21598,9 @@
 "dz:stevie nicks|untitled": {},
 "dz:stevie wonder|through the eyes of wonder": {},
 "dz:stick men|lets thrak again": {},
+"dz:stick men|lets thrak again reel one": {},
 "dz:stick men|lets thrak again reel one reel two": {},
+"dz:stick men|lets thrak again reel two": {},
 "dz:still life painter|month of longest days": {},
 "dz:still ruins|through the glass": {},
 "dz:sting|night watch live at the rijksmuseum": {},
@@ -21187,7 +21623,9 @@
 },
 "dz:stoned statues|nothing is ever over": {},
 "dz:stone|autonomy": {},
+"dz:stone|falling stone": {},
 "dz:stone|happy birthday": {},
+"dz:stone|psalms of dust and bone": {},
 "dz:storey littleton|at a diner": {},
 "dz:storm force|truth": {
 "id": 1125259832,
@@ -21334,6 +21772,7 @@
 },
 "dz:summer of hate|blood and honey": {},
 "dz:summer overstreet|women of cheatham country": {},
+"dz:summer wars|closer than it seems": {},
 "dz:sun amissa and lauren mason|water scores": {},
 "dz:sundots|on the quay": {
 "id": 1012763301,
@@ -21536,6 +21975,7 @@
 },
 "dz:synapscape|future": {},
 "dz:t gold|life is a wonder and its cruel": {},
+"dz:t hardy morris|vu ja de": {},
 "dz:t i|kill the king": {
 "id": 1007454711,
 "pistas": 18,
@@ -21658,6 +22098,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/938823281"
 },
+"dz:teen suicide|nude descending a staircase headless": {
+"id": 894474562,
+"pistas": 13,
+"portada": "https://cdn-images.dzcdn.net/images/cover/00d5829bec4ee23dcc8d4f21825a1f1d/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/00d5829bec4ee23dcc8d4f21825a1f1d/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/894474562"
+},
 "dz:teen suicide|nude descending staircase headless": {
 "id": 894474562,
 "pistas": 13,
@@ -21743,6 +22191,7 @@
 "dz:tenderness|true": {},
 "dz:tender|where the waves break": {},
 "dz:teni rane|never turning back": {},
+"dz:ten|ten": {},
 "dz:teramaze|silent architect": {},
 "dz:teresa james and the rhythm tramps|bad at being good": {},
 "dz:termites|square go": {},
@@ -21775,6 +22224,7 @@
 "url": "https://www.deezer.com/album/953373131"
 },
 "dz:teutonic slaughter|cheap food": {},
+"dz:texas headhunters jesse dayton ian moore and johnny moeller|rise and shine": {},
 "dz:texas headhunters|rise and shine": {
 "id": 1019935601,
 "pistas": 1,
@@ -21806,6 +22256,7 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/922845811"
 },
+"dz:theleme jean christophe groffe and sting|seven tears": {},
 "dz:thelma and james|whiplash": {},
 "dz:then comes silence|requiem ballroom": {
 "id": 1126821311,
@@ -21840,6 +22291,7 @@
 "dz:thin lear|many disappeared": {},
 "dz:thin lizzy|live in cleveland 1976": {},
 "dz:thin lizzy|night life": {},
+"dz:third mind|spellbinder": {},
 "dz:thirsty quireboys|god bless america the best of thirsty": {},
 "dz:this is lorelei|singer in my band": {
 "id": 1058739242,
@@ -21851,6 +22303,7 @@
 },
 "dz:this is the kit|ghost coat": {},
 "dz:this morn omina|insha": {},
+"dz:this morn omina|vestiges": {},
 "dz:this mornomina|insha": {},
 "dz:this mornomina|vestiges": {},
 "dz:thom yorke radiohead|untitled": {},
@@ -21975,6 +22428,7 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/1062135492"
 },
+"dz:tired of fighting|and then suddenly it hits you": {},
 "dz:to the grave|liberation front": {
 "id": 1020006221,
 "pistas": 10,
@@ -22762,6 +23216,7 @@
 "url": "https://www.deezer.com/album/993083221"
 },
 "dz:vanishment|and now we die": {},
+"dz:vanta|eclipse": {},
 "dz:vanta|perpetual selection": {},
 "dz:varg|live at wolfszeit festival 2024": {
 "id": 921073441,
@@ -22780,11 +23235,13 @@
 "url": "https://www.deezer.com/album/923211441"
 },
 "dz:various artists cronyvirus detector|studio 1 in 12 sampler vol 1": {},
+"dz:various artists rev hammer|old crow folk club presents the songs of rev hammer re imagined": {},
 "dz:various artists|10 sec max": {},
 "dz:various artists|13 years of suanda music": {},
 "dz:various artists|189": {},
 "dz:various artists|2001": {},
 "dz:various artists|3 minute": {},
+"dz:various artists|30 years of drumcode": {},
 "dz:various artists|5 years of dosis": {},
 "dz:various artists|59": {},
 "dz:various artists|abstract mechanisms one": {},
@@ -22809,6 +23266,7 @@
 "dz:various artists|beyond the wave techno matrix": {},
 "dz:various artists|black magic compound machinetm": {},
 "dz:various artists|boombland compilation hard house and dance vol 3": {},
+"dz:various artists|bossa n collins": {},
 "dz:various artists|brazilian ritual": {},
 "dz:various artists|bulayo": {},
 "dz:various artists|century of sounds": {},
@@ -22817,6 +23275,7 @@
 "dz:various artists|cities neonlights 3": {},
 "dz:various artists|clippings of youth ex": {},
 "dz:various artists|clowns and jugglers the songs of syd barrett": {},
+"dz:various artists|comparative study of guitar tone 10 pieces chosen by 10 guitarists on a bouchet guitar and its replica including serected recordings on the guitarists own instruments": {},
 "dz:various artists|complex axis": {},
 "dz:various artists|congressman davy a musical": {},
 "dz:various artists|counterfest heroes 01": {},
@@ -22836,13 +23295,17 @@
 "dz:various artists|drum and bass horizons vol 16": {},
 "dz:various artists|drum and bass horizons vol 17": {},
 "dz:various artists|drunk dial fakes vol 3": {},
+"dz:various artists|dub addict vol 3": {},
 "dz:various artists|dub techno tracks 5": {},
+"dz:various artists|dub trax vol 1": {},
 "dz:various artists|duploc 010 xxl": {},
 "dz:various artists|dusk v a 02 aftermath": {},
+"dz:various artists|earthbound beginnings remake hack sound selection": {},
 "dz:various artists|echoes of alternate realities vol 1": {},
 "dz:various artists|egoplanet volume 1": {},
 "dz:various artists|electro objects ii new forms": {},
 "dz:various artists|encore500 volume 2": {},
+"dz:various artists|energy planet": {},
 "dz:various artists|ephemeral and fleeting modular music of japan": {},
 "dz:various artists|evil acid barons": {},
 "dz:various artists|evita": {},
@@ -22867,12 +23330,15 @@
 "dz:various artists|gray house": {},
 "dz:various artists|gray house original soundtrack from the amazon series": {},
 "dz:various artists|group exhibition 006": {},
+"dz:various artists|hallow": {},
 "dz:various artists|halloween hard party 2026": {},
 "dz:various artists|hanzom 100": {},
 "dz:various artists|healing melodies 4 a cappella": {},
 "dz:various artists|healing melodies 5 acapella": {},
 "dz:various artists|heart of gold the songs of neil young vol 2 into the black": {},
 "dz:various artists|heart of gold the songs of neil young vol 2 out of the blue": {},
+"dz:various artists|heavy dub vol 11": {},
+"dz:various artists|hello johnny": {},
 "dz:various artists|hello johnny vol 2": {},
 "dz:various artists|help 2": {},
 "dz:various artists|help2": {},
@@ -22881,6 +23347,7 @@
 "dz:various artists|homies 10th year anniversary compilation vol 1": {},
 "dz:various artists|homies 10th year anniversary compilation vol 2": {},
 "dz:various artists|homies 10th year anniversary compilation vol 3": {},
+"dz:various artists|hydrometeor 03": {},
 "dz:various artists|hymns for a fading world": {},
 "dz:various artists|hype media japan hype selects vol 1": {},
 "dz:various artists|hypnotic community": {},
@@ -22889,6 +23356,7 @@
 "dz:various artists|imagination blends the mixtape": {},
 "dz:various artists|infloresce vol 3 aphrodisiac": {},
 "dz:various artists|instrumentals": {},
+"dz:various artists|international insanity": {},
 "dz:various artists|it shouldnt turn into work": {},
 "dz:various artists|jesuscluv": {},
 "dz:various artists|june 2026 orchestral manouevres in the dark": {},
@@ -22906,10 +23374,12 @@
 "dz:various artists|last tea of summer classical masterpieces": {},
 "dz:various artists|learning curve records 2025": {},
 "dz:various artists|legacy chapter 1 vol 2": {},
+"dz:various artists|les tubes de lautomne vol 5": {},
 "dz:various artists|lets go dancing stopped a freight train with a grain of sand": {},
 "dz:various artists|little bangers from richard hawleys jukebox volume 2": {},
 "dz:various artists|lofi girl spring collection 2026": {},
 "dz:various artists|lofi girl summer collection 2026": {},
+"dz:various artists|lofi girl the sims cozy music to feel ooh be gah": {},
 "dz:various artists|london jazz classics": {},
 "dz:various artists|long memory 20 years of free dirt records": {
 "id": 1058944812,
@@ -22948,6 +23418,7 @@
 "dz:various artists|now yearbook 72 extra": {},
 "dz:various artists|now yearbook 99 extra": {},
 "dz:various artists|null": {},
+"dz:various artists|one 15": {},
 "dz:various artists|one minute": {},
 "dz:various artists|one world vol 2": {},
 "dz:various artists|open call 2026 part i": {},
@@ -22957,8 +23428,10 @@
 "dz:various artists|paradox live battle of unity split album revengers": {},
 "dz:various artists|perfect sky": {},
 "dz:various artists|perfect sky the tiny luminous garden related to": {},
+"dz:various artists|pili pinas philippine selection night 2026": {},
 "dz:various artists|pintai one": {},
 "dz:various artists|point f": {},
+"dz:various artists|pop crypt chronicles": {},
 "dz:various artists|project since i left you": {},
 "dz:various artists|prophecy vol 13": {},
 "dz:various artists|prophecy vol 14": {},
@@ -23002,6 +23475,7 @@
 "dz:various artists|speedy house vol 2": {},
 "dz:various artists|spiraling to infinite": {},
 "dz:various artists|state of trance 25 years 2010 highlights": {},
+"dz:various artists|state of trance 25 years 2015 highlights": {},
 "dz:various artists|steel rumours the songs of fleetwood mac reforged in metal": {},
 "dz:various artists|still rooted lp": {},
 "dz:various artists|strange method vol 1": {},
@@ -23032,6 +23506,7 @@
 "dz:various artists|venom vol 10": {},
 "dz:various artists|venom vol 8": {},
 "dz:various artists|vicewave": {},
+"dz:various artists|vocagazer": {},
 "dz:various artists|voices of the gilded age the christmas album": {},
 "dz:various artists|we are deadbeats vol 7": {},
 "dz:various artists|we are friends vol 12 disk 1": {},
@@ -23049,6 +23524,7 @@
 "dz:various artists|where the willow and the dogwood grow words and music tom waits and kathleen brennan": {},
 "dz:various artists|whos the witch": {},
 "dz:various artists|wild army the best bits": {},
+"dz:various artists|wildwood sessions music inspired by laikas wildwood": {},
 "dz:various artists|winters solstice celebration": {},
 "dz:various artists|with love and noise the mima kass benefit collection": {},
 "dz:various artists|worst of 2025": {},
@@ -23807,6 +24283,7 @@
 },
 "dz:wreck defy|dissecting the leech": {},
 "dz:wren and wilde|serial dreamers": {},
+"dz:wrex|sadworld": {},
 "dz:wrong man|heres that feeling": {
 "id": 970095991,
 "pistas": 9,
@@ -23875,6 +24352,14 @@
 "dz:xcomm|time to burn": {},
 "dz:xenith|to no avail": {},
 "dz:xenobiotic|dante": {},
+"dz:xentrix|allied with the enemy": {
+"id": 1128084261,
+"pistas": 11,
+"portada": "https://cdn-images.dzcdn.net/images/cover/2255612e856d786423e726aa59c1cf11/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/2255612e856d786423e726aa59c1cf11/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/1128084261"
+},
 "dz:xikers|route zero the ora": {
 "id": 975269071,
 "pistas": 5,
@@ -23891,6 +24376,8 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/966798041"
 },
+"dz:xiu xiu|tired of your world indonesia": {},
+"dz:xiu xiu|tired of your world newfoundland": {},
 "dz:xiu xiu|xiu mutha f ckin xiu vol 1": {},
 "dz:xtasy|phoenix": {},
 "dz:xtc|besides": {},
@@ -24047,6 +24534,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/0c9aab2c3264b53600192157f4aa6424/1000x1000-000000-80-0-0.jpg",
 "tipo": "single",
 "url": "https://www.deezer.com/album/986199831"
+},
+"dz:zach bryan|summertime blues": {
+"id": 333819217,
+"pistas": 9,
+"portada": "https://cdn-images.dzcdn.net/images/cover/3d74ace8a2efe2585327652f9d51e0ed/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/3d74ace8a2efe2585327652f9d51e0ed/1000x1000-000000-80-0-0.jpg",
+"tipo": "ep",
+"url": "https://www.deezer.com/album/333819217"
 },
 "dz:zach bryan|with heaven on top": {
 "id": 893019512,
@@ -26896,6 +27391,14 @@
 "url": "https://music.apple.com/us/album/zebra-v/6827267861?uo=4"
 },
 "it:zelooperz and black noi e|pin breakers": {},
+"wd:Q103946": [
+"country music",
+"rock music",
+"pop rock",
+"pop music",
+"country pop",
+"alternative rock"
+],
 "wd:Q104857477": [],
 "wd:Q104865154": [],
 "wd:Q106427550": [
@@ -26911,6 +27414,7 @@
 "wd:Q106706": [
 "Western"
 ],
+"wd:Q106785080": [],
 "wd:Q1067983": [
 "drum and bass",
 "grime",
@@ -26919,10 +27423,16 @@
 "hip-hop"
 ],
 "wd:Q106859592": [],
+"wd:Q107122354": [],
+"wd:Q107298616": [],
+"wd:Q107598283": [],
 "wd:Q107620857": [],
 "wd:Q1080476": [
 "heavy metal music",
 "hard rock"
+],
+"wd:Q1093400": [
+"heavy metal music"
 ],
 "wd:Q110818562": [],
 "wd:Q110876429": [],
@@ -26950,6 +27460,7 @@
 "wd:Q114842628": [
 "symphonic metal"
 ],
+"wd:Q115121907": [],
 "wd:Q115244429": [],
 "wd:Q115733300": [],
 "wd:Q115743893": [],
@@ -26971,6 +27482,9 @@
 "wd:Q118113083": [
 "power metal"
 ],
+"wd:Q11838832": [
+"power metal"
+],
 "wd:Q118389288": [],
 "wd:Q120846605": [],
 "wd:Q122043788": [],
@@ -26981,6 +27495,9 @@
 "wd:Q123560330": [],
 "wd:Q123575827": [],
 "wd:Q124249556": [],
+"wd:Q124358793": [
+"Americana"
+],
 "wd:Q124485055": [],
 "wd:Q124619320": [],
 "wd:Q124750337": [
@@ -26992,6 +27509,9 @@
 "wd:Q127559972": [
 "country pop",
 "Southern rock"
+],
+"wd:Q127684981": [
+"alternative rock"
 ],
 "wd:Q128797556": [],
 "wd:Q1287983": [
@@ -27028,6 +27548,10 @@
 "wd:Q133969137": [],
 "wd:Q134108869": [],
 "wd:Q134572973": [],
+"wd:Q1347072": [
+"blues",
+"rock music"
+],
 "wd:Q134718184": [],
 "wd:Q135473062": [],
 "wd:Q136403295": [],
@@ -27048,6 +27572,7 @@
 "alternative rock",
 "ska punk"
 ],
+"wd:Q142091103": [],
 "wd:Q1448175": [
 "heavy metal music",
 "hard rock"
@@ -27098,6 +27623,11 @@
 "wd:Q160778": [
 "heavy metal music"
 ],
+"wd:Q16149863": [
+"experimental music",
+"neoperreo",
+"deconstructed club"
+],
 "wd:Q16235863": [
 "West Coast hip-hop",
 "alternative hip-hop",
@@ -27112,6 +27642,9 @@
 "country music"
 ],
 "wd:Q16733818": [],
+"wd:Q16735108": [
+"folk rock"
+],
 "wd:Q1675588": [
 "alternative rock",
 "indie rock"
@@ -27154,6 +27687,10 @@
 "wd:Q1787133": [
 "electronic music"
 ],
+"wd:Q179898": [
+"power metal"
+],
+"wd:Q18350481": [],
 "wd:Q19004": [
 "electronic dance music",
 "pop music",
@@ -27203,6 +27740,10 @@
 "hip-hop",
 "disco",
 "plunderphonics"
+],
+"wd:Q20012910": [
+"power metal",
+"symphonic metal"
 ],
 "wd:Q20657541": [
 "contemporary R&B",
@@ -27302,6 +27843,11 @@
 "folk music"
 ],
 "wd:Q26794276": [],
+"wd:Q27049070": [
+"pop rock",
+"alternative music",
+"jazz"
+],
 "wd:Q2706308": [
 "hip-hop",
 "rap rock",
@@ -27320,6 +27866,11 @@
 "soul",
 "hip-hop soul"
 ],
+"wd:Q28823537": [
+"pop rock",
+"electronic music",
+"experimental music"
+],
 "wd:Q29452199": [
 "contemporary R&B",
 "pop music"
@@ -27336,6 +27887,9 @@
 "folk music"
 ],
 "wd:Q30122234": [],
+"wd:Q3019236": [
+"neoclassical dark wave"
+],
 "wd:Q30314131": [],
 "wd:Q3050838": [
 "pop rock"
@@ -27369,7 +27923,11 @@
 "wd:Q3293065": [
 "electronic music"
 ],
+"wd:Q32984901": [],
 "wd:Q33026662": [],
+"wd:Q3305713": [
+"soul"
+],
 "wd:Q3481131": [],
 "wd:Q361927": [
 "jazz",
@@ -27389,6 +27947,12 @@
 "wd:Q377032": [
 "classical music"
 ],
+"wd:Q3784035": [
+"glam metal"
+],
+"wd:Q381883": [
+"abstract hip-hop"
+],
 "wd:Q3893931": [
 "folk music"
 ],
@@ -27406,6 +27970,9 @@
 "wd:Q4383494": [
 "pop music"
 ],
+"wd:Q448842": [
+"experimental rock"
+],
 "wd:Q4499486": [
 "electroacoustic music",
 "pop art",
@@ -27421,6 +27988,15 @@
 "country rap",
 "alternative rock",
 "hip-hop"
+],
+"wd:Q457197": [
+"symphonic metal",
+"speed metal",
+"power metal",
+"neo-classical metal"
+],
+"wd:Q460682": [
+"blues"
 ],
 "wd:Q4671711": [
 "electronic dance music",
@@ -27507,6 +28083,9 @@
 "trap music",
 "contemporary R&B"
 ],
+"wd:Q56733980": [
+"alternative R&B"
+],
 "wd:Q56825580": [
 "dark ambient",
 "drone music",
@@ -27516,6 +28095,7 @@
 "country music"
 ],
 "wd:Q57552249": [],
+"wd:Q57699512": [],
 "wd:Q59161718": [
 "hyperpop",
 "digicore",
@@ -27542,6 +28122,9 @@
 "house music"
 ],
 "wd:Q60687448": [],
+"wd:Q6094164": [
+"experimental pop"
+],
 "wd:Q6096": [
 "West Coast hip-hop",
 "G-funk",
@@ -27626,6 +28209,12 @@
 "indie pop"
 ],
 "wd:Q7422490": [],
+"wd:Q7506004": [
+"qawwali"
+],
+"wd:Q7519076": [
+"Americana"
+],
 "wd:Q7539671": [
 "alternative hip-hop"
 ],
@@ -27658,6 +28247,7 @@
 "operatic pop"
 ],
 "wd:Q84323645": [],
+"wd:Q85640325": [],
 "wd:Q85852040": [],
 "wd:Q87897322": [],
 "wd:Q95694810": [
@@ -27668,6 +28258,11 @@
 ],
 "wd:Q966979": [
 "jazz"
+],
+"wd:Q981856": [
+"death metal",
+"deathgrind",
+"industrial metal"
 ],
 "wd:Q99677483": [
 "soul"
@@ -27708,14 +28303,17 @@
 "wdl:Q1435509": "folktronica",
 "wdl:Q1507298": "lo-fi music",
 "wdl:Q1640319": "experimental music",
+"wdl:Q1641839": "experimental rock",
 "wdl:Q164444": "funk",
 "wdl:Q16829781": "cloud rap",
+"wdl:Q1695023": "alternative music",
 "wdl:Q170611": "techno",
 "wdl:Q1756101": "nu skool breaks",
 "wdl:Q183504": "indie rock",
 "wdl:Q185298": "a cappella",
 "wdl:Q186472": "folk rock",
 "wdl:Q188450": "electropop",
+"wdl:Q188539": "glam metal",
 "wdl:Q188994": "drum and bass",
 "wdl:Q193207": "ambient music",
 "wdl:Q193355": "blues rock",
@@ -27725,6 +28323,7 @@
 "wdl:Q20502": "house music",
 "wdl:Q205049": "world music",
 "wdl:Q205560": "trip hop",
+"wdl:Q208494": "industrial metal",
 "wdl:Q20903": "brostep",
 "wdl:Q21092": "moombahton",
 "wdl:Q211573": "garage rock",
@@ -27741,6 +28340,7 @@
 "wdl:Q2336819": "operatic pop",
 "wdl:Q2346991": "UK bass",
 "wdl:Q2407862": "Americana",
+"wdl:Q25094591": "experimental pop",
 "wdl:Q25094849": "art pop",
 "wdl:Q251192": "downtempo",
 "wdl:Q2517263": "Midwest hip-hop",
@@ -27767,11 +28367,13 @@
 "wdl:Q460674": "ska punk",
 "wdl:Q47781397": "EDM trap music",
 "wdl:Q4816198": "Atlanta hip-hop",
+"wdl:Q483251": "death metal",
 "wdl:Q484344": "progressive metal",
 "wdl:Q484641": "pop rock",
 "wdl:Q486415": "symphonic metal",
 "wdl:Q487965": "industrial music",
 "wdl:Q49451": "progressive rock",
+"wdl:Q512410": "qawwali",
 "wdl:Q5421158": "experimental hip-hop",
 "wdl:Q56351111": "classic rock",
 "wdl:Q57143": "power metal",
@@ -27809,15 +28411,19 @@
 "wdl:Q876171": "East Coast hip-hop",
 "wdl:Q877693": "rap rock",
 "wdl:Q885561": "blue-eyed soul",
+"wdl:Q888612": "deathgrind",
 "wdl:Q898709": "rave music",
 "wdl:Q899116": "neoclassical dark wave",
 "wdl:Q903735": "breakcore",
 "wdl:Q9149801": "ambient techno",
 "wdl:Q95469495": "alternative pop",
+"wdl:Q96376113": "deconstructed club",
+"wdl:Q96395212": "neoperreo",
 "wdl:Q966564": "hardcore hip-hop",
 "wdl:Q972634": "African popular music",
 "wdl:Q9730": "classical music",
 "wdl:Q9759": "blues",
 "wdl:Q9778": "electronic music",
-"wdl:Q9794": "reggae"
+"wdl:Q9794": "reggae",
+"wdl:Q98528482": "abstract hip-hop"
 }

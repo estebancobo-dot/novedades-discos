@@ -57,20 +57,13 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
 
 ## Siguiente paso
 
-**Regla nueva (29-nov):** las fases las valora Claude contra los requisitos, no el usuario. Puerta:
-`python -m scraper.validar --fase W2` (sale con error si algún requisito de la fase no cumple).
+**Regla (29-nov):** las fases las valora Claude contra los requisitos (`python -m scraper.validar --fase WN`).
 
-1. **W2 (+ lo que faltaba de W1)**: todo hecho en código y comprobado en el navegador (C1, C6, C7, C13, C17, C19,
-   A3, A8, A10, B5, I2, I3). Falta **J2** (primera frase de cada reseña, hoy 8 %): el código ya la toma del extracto
-   RSS de cada medio (sin datos de ficha ni artista/título delante). Además, **portadas desde el RSS** (Blues Blast,
-   Americana UK, Angry Metal Guy) y **clasificación** con apoyo mínimo relativo (muestra: de 37 a 41 de 45).
-   **Está corriendo una recogida completa** (`python -m scraper.pipeline --nueva`, desde las 07:41 UTC del 29-nov;
-   MusicBrainz va a menos de 1 consulta/s: unas 3 h). Si la sesión se corta: relanzar `python -m scraper.pipeline`
-   (sigue donde lo dejó). Al terminar: `node tests/e2e/web.mjs site` → `python -m scraper.validar --fase W2` → si
-   sale bien, petición a `main`, fusionar y comprobar la web publicada.
-1 bis. **Hecho en paralelo (29-nov, 13:10):** cargar otro año = cambiar un número (P1): Wikipedia y Loudwire por
-   plantilla desde el primer año de la ventana; 5 artículos sueltos con motivo (`anio_escrito`).
-   La recogida se cortó por un reinicio de la sesión a las ~12:40 y se reanudó (`pipeline2.log`): va por Bandcamp.
-2. Después: W1 tenía 6 requisitos sin cumplir al publicarse (ya corregidos en esta rama); clasificación al 85 %;
-   MelodicRock.com y Pride & Joy; archivo de AnyDecentMusic; fuentes de krautrock/experimental, indie e industrial.
-   Vigilar Louder Than War (vacía en la recogida del 29-nov).
+1. **W1 + W2 listas para publicar (29-nov, 14:10 UTC):** `validar --fase W1` 20 de 20 y `--fase W2` 20 de 20, con la
+   recogida completa del 29-nov: reseñas con frase 95 % (antes 8 %), portadas 87,8 % (antes 80 %), 0 titulares de noticia,
+   clasificación en la muestra 86,8 % (antes 77 %). Prueba en navegador: 154 comprobaciones en verde (ES y EN).
+   → petición a `main`, pruebas de GitHub en verde, fusionar y comprobar la web publicada.
+2. Después, en orden: **W3** rankings (F1, F3, F7) → **W4** portadas 95 % (J1) → **W6** canciones en la ficha (los datos
+   ya se piden a Deezer desde el 29-nov) → **W5** artista → **W7** extras.
+3. Pendientes de datos: 76 etiquetas sin mapear (Wikidata respondió 429: se resuelven en la semanal); Son Little entra en
+   Country solo por la fuente (regla "familia de la fuente"); Louder Than War con captcha.
