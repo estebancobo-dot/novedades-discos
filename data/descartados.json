@@ -1333,6 +1333,45 @@
   ]
  },
  {
+  "artista": "U2",
+  "titulo": "Days of Ash",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos",
+   "wikipedia"
+  ],
+  "fecha": "2026-02-18",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Black Stone Cherry",
+  "titulo": "Celebrate",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos",
+   "wikipedia"
+  ],
+  "fecha": "2026-03-06",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "U2",
+  "titulo": "Easter Lily",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos",
+   "wikipedia"
+  ],
+  "fecha": "2026-04-03",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
   "artista": "Spanish Horses",
   "titulo": "Small Notions",
   "motivo": "EP (según la fuente)",
@@ -1438,6 +1477,102 @@
   "fecha": "2026-09-25",
   "familia": [
    "synthdark"
+  ]
+ },
+ {
+  "artista": "Billy Joel",
+  "titulo": "Holidays",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Wham!",
+  "titulo": "10 Days in China: The Live EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-04",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Robert Plant",
+  "titulo": "Saving Grace: All That Glitters",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-09",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Colin Moulding [XTC]",
+  "titulo": "Want It Bad: The Pep Talks and Playing Fields of Old England",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-09-18",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "The Jesus and Mary Chain",
+  "titulo": "Some Candy Talking",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Motley Crue",
+  "titulo": "Live Wire: 45th Anniversary",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Pavement",
+  "titulo": "Perfect Sound Forever",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Kiss",
+  "titulo": "A Special Kiss Tour Album",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
   ]
  },
  {
@@ -1807,6 +1942,7 @@
   "titulo": "Are You Ready: The First Studio Recording (Inner Ear – March 1979)",
   "motivo": "EP según MusicBrainz",
   "fuentes": [
+   "ucr_lanzamientos",
    "wikipedia"
   ],
   "fecha": "2026-11-06",
@@ -1915,7 +2051,8 @@
   "titulo": "Patchwork",
   "motivo": "EP según MusicBrainz",
   "fuentes": [
-   "wikipedia"
+   "wikipedia",
+   "yearendlists"
   ],
   "fecha": "2026-02-06",
   "familia": [
@@ -1930,18 +2067,6 @@
    "wikipedia"
   ],
   "fecha": "2026-02-13",
-  "familia": [
-   "todas"
-  ]
- },
- {
-  "artista": "U2",
-  "titulo": "Days of Ash",
-  "motivo": "EP según MusicBrainz",
-  "fuentes": [
-   "wikipedia"
-  ],
-  "fecha": "2026-02-18",
   "familia": [
    "todas"
   ]
@@ -1990,18 +2115,6 @@
    "wikipedia"
   ],
   "fecha": "2026-02-27",
-  "familia": [
-   "todas"
-  ]
- },
- {
-  "artista": "Black Stone Cherry",
-  "titulo": "Celebrate",
-  "motivo": "EP según MusicBrainz",
-  "fuentes": [
-   "wikipedia"
-  ],
-  "fecha": "2026-03-06",
   "familia": [
    "todas"
   ]
@@ -2118,18 +2231,6 @@
  {
   "artista": "Population II",
   "titulo": "Gimmicks",
-  "motivo": "EP según MusicBrainz",
-  "fuentes": [
-   "wikipedia"
-  ],
-  "fecha": "2026-04-03",
-  "familia": [
-   "todas"
-  ]
- },
- {
-  "artista": "U2",
-  "titulo": "Easter Lily",
   "motivo": "EP según MusicBrainz",
   "fuentes": [
    "wikipedia"
@@ -2464,6 +2565,30 @@
   ]
  },
  {
+  "artista": "Thoom",
+  "titulo": "Everyday, Everything Is at Stake",
+  "motivo": "EP según MusicBrainz",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-27",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Foo Fighters",
+  "titulo": "Are Playing Where??? Vol. II",
+  "motivo": "EP según MusicBrainz",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-08-07",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
   "artista": "Eliot Bronson",
   "titulo": "End Times",
   "motivo": "SINGLE según MusicBrainz",
@@ -2644,6 +2769,18 @@
   ]
  },
  {
+  "artista": "Duran Duran",
+  "titulo": "Free to Love: Hot Star Remixes",
+  "motivo": "SINGLE según MusicBrainz",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-09-11",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
   "artista": "Neon Rider",
   "titulo": "Timeless Times",
   "motivo": "clasificación: EP según Deezer",
@@ -2684,6 +2821,16 @@
    "wikipedia"
   ],
   "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "Sasha Keable",
+  "titulo": "Act II",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-25",
   "etiquetas": []
  },
  {
@@ -2935,6 +3082,16 @@
    "loudwire"
   ],
   "fecha": "2026-12-04",
+  "etiquetas": []
+ },
+ {
+  "artista": "Eagles",
+  "titulo": "Please Come Home For Christmas\"/\"Funky New Year",
+  "motivo": "clasificación: SINGLE según Deezer",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
   "etiquetas": []
  },
  {
@@ -3539,12 +3696,13 @@
  },
  {
   "artista": "Bruce Dickinson",
-  "titulo": "Accident of Birth (2026 Remix)",
+  "titulo": "Accident of Birth: 2026 Remix",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
+   "ucr_lanzamientos",
    "radar_deezer"
   ],
-  "fecha": "2026-10-23",
+  "fecha": "2026-10-17",
   "etiquetas": []
  },
  {
@@ -3570,7 +3728,8 @@
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "pitchfork_proximos",
-   "quietus"
+   "quietus",
+   "ucr_lanzamientos"
   ],
   "fecha": "2027-02-19",
   "etiquetas": [
@@ -3789,7 +3948,8 @@
   "titulo": "Worst Girl in America",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
-   "wikipedia"
+   "wikipedia",
+   "yearendlists"
   ],
   "fecha": "2026-03-27",
   "etiquetas": []
@@ -3841,6 +4001,16 @@
   ]
  },
  {
+  "artista": "Prince",
+  "titulo": "HITnRUN phase one; HITnRUN phase two",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
   "artista": "Tom Henry",
   "titulo": "What's Left",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -3870,6 +4040,16 @@
    "soul jazz",
    "jazz and blues"
   ]
+ },
+ {
+  "artista": "Down",
+  "titulo": "Volume 5",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-20",
+  "etiquetas": []
  },
  {
   "artista": "Dominic Miller",
@@ -4045,11 +4225,22 @@
   "etiquetas": []
  },
  {
+  "artista": "U2",
+  "titulo": "Songs of Ascent",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
   "artista": "Ecco2K",
   "titulo": "Echo",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
-   "wikipedia"
+   "wikipedia",
+   "yearendlists"
   ],
   "fecha": "2026-11-12",
   "etiquetas": [
@@ -4212,6 +4403,16 @@
   "etiquetas": []
  },
  {
+  "artista": "Florence and the Machine",
+  "titulo": "Everybody Scream",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-10-22",
+  "etiquetas": []
+ },
+ {
   "artista": "Ed Blunt",
   "titulo": "Things No Machine Could Ever Understand",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -4256,6 +4457,16 @@
   "etiquetas": []
  },
  {
+  "artista": "Bassvictim",
+  "titulo": "?",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
   "artista": "Asia",
   "titulo": "Asia – Live in England",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -4292,6 +4503,16 @@
   ]
  },
  {
+  "artista": "Jerry Garcia Band",
+  "titulo": "Heads and Tails Vol. 2",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-01",
+  "etiquetas": []
+ },
+ {
   "artista": "Haiden Henderson",
   "titulo": "bleach",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -4299,6 +4520,16 @@
    "wikipedia"
   ],
   "fecha": "2026-10-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Foghat",
+  "titulo": "untitled new album",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
   "etiquetas": []
  },
  {
@@ -4400,6 +4631,26 @@
    "radar_deezer"
   ],
   "fecha": "2026-11-06",
+  "etiquetas": []
+ },
+ {
+  "artista": "Bob Dylan",
+  "titulo": "Another Side of Bob Dylan; John Wesley Harding; New Morning",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-05-22",
+  "etiquetas": []
+ },
+ {
+  "artista": "Bob Dylan",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
   "etiquetas": []
  },
  {
@@ -4641,6 +4892,16 @@
   ]
  },
  {
+  "artista": "Jimi Hendrix Experience",
+  "titulo": "BBC Sessions; Winterland",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-03",
+  "etiquetas": []
+ },
+ {
   "artista": "NAO",
   "titulo": "Autumn",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -4802,6 +5063,16 @@
   "etiquetas": []
  },
  {
+  "artista": "The Fall",
+  "titulo": "Peel Sessions: 1978",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-09-11",
+  "etiquetas": []
+ },
+ {
   "artista": "Soul Wun",
   "titulo": "Kaleidoscope",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -4853,6 +5124,7 @@
   "titulo": "Drink The Sea III",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
+   "ucr_lanzamientos",
    "pauseandplay"
   ],
   "fecha": "2026-10-02",
@@ -4901,6 +5173,26 @@
    "radar_musicbrainz"
   ],
   "fecha": "2026-10-01",
+  "etiquetas": []
+ },
+ {
+  "artista": "Todd Rundgren",
+  "titulo": "An Evening with Todd Rundgren: The Complete Live at the Ridgefield",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-03-20",
+  "etiquetas": []
+ },
+ {
+  "artista": "Todd Rundgren",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
   "etiquetas": []
  },
  {
@@ -5294,6 +5586,16 @@
   "etiquetas": []
  },
  {
+  "artista": "Harrison Gordon",
+  "titulo": "BLISS",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-09-03",
+  "etiquetas": []
+ },
+ {
   "artista": "Gustavo Denouard",
   "titulo": "Escape From the Real World",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -5359,6 +5661,7 @@
   "fuentes": [
    "wikipedia",
    "bandcampdaily",
+   "yearendlists",
    "pauseandplay"
   ],
   "fecha": "2026-08-28",
@@ -5416,6 +5719,16 @@
    "Hip-Hop/Rap",
    "Rap"
   ]
+ },
+ {
+  "artista": "William Shatner",
+  "titulo": "untitled LP with Black Sabbath, Iron Maiden and Judas Priest covers",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
  },
  {
   "artista": "Sawyer Hill",
@@ -6036,6 +6349,66 @@
   "etiquetas": []
  },
  {
+  "artista": "Kibo",
+  "titulo": "Kwengletaria: Ragamyff",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-07-03",
+  "etiquetas": []
+ },
+ {
+  "artista": "Grateful Dead",
+  "titulo": "Merriweather 6/30/85 (Live)",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "radar_deezer"
+  ],
+  "fecha": "2026-09-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "Grateful Dead",
+  "titulo": "Brown-Eyed Women (Live at Merriweather Post Pavilion, Columbia, MD, 6/30/1985)",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "radar_deezer"
+  ],
+  "fecha": "2026-09-10",
+  "etiquetas": []
+ },
+ {
+  "artista": "Grateful Dead",
+  "titulo": "Shakedown Street (Live at Merriweather Post Pavilion, Columbia, MD, 6/30/1985)",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "radar_deezer"
+  ],
+  "fecha": "2026-08-20",
+  "etiquetas": []
+ },
+ {
+  "artista": "Grateful Dead",
+  "titulo": "Fillmore Auditorium, San Francisco, CA (7/3/66) (Live)",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "radar_deezer"
+  ],
+  "fecha": "2026-07-03",
+  "etiquetas": []
+ },
+ {
+  "artista": "Grateful Dead",
+  "titulo": "Boston Music Hall, Boston, MA 6/11/76 (Live)",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "radar_deezer"
+  ],
+  "fecha": "2026-06-08",
+  "etiquetas": []
+ },
+ {
   "artista": "Adam Filip",
   "titulo": "The Returning Circle",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -6110,6 +6483,16 @@
    "alternative r&b",
    "r&b"
   ]
+ },
+ {
+  "artista": "Muse",
+  "titulo": "Muscle Museum; Muse",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "etiquetas": []
  },
  {
   "artista": "Mr. Fantasy",
@@ -6216,10 +6599,21 @@
  },
  {
   "artista": "Yes",
+  "titulo": "Keys to Ascension: The Studio Recordings",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "Yes",
   "titulo": "Live at Roosevelt Stadium, Jersey City, 17 June 1976",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
-   "wikipedia"
+   "wikipedia",
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-07-17",
   "etiquetas": []
@@ -6303,7 +6697,8 @@
   "titulo": "Cry Baby",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
-   "wikipedia"
+   "wikipedia",
+   "yearendlists"
   ],
   "fecha": "2026-06-05",
   "etiquetas": [
@@ -6370,6 +6765,16 @@
   ]
  },
  {
+  "artista": "overpass",
+  "titulo": "Elsewhere, Always",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-06-05",
+  "etiquetas": []
+ },
+ {
   "artista": "Makes my Blood Dance",
   "titulo": "Z3r0 2 LGHT $p33d!",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -6387,7 +6792,8 @@
   "titulo": "Doctrine of Love",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
-   "wikipedia"
+   "wikipedia",
+   "yearendlists"
   ],
   "fecha": "2026-06-05",
   "etiquetas": [
@@ -6472,6 +6878,16 @@
   "etiquetas": []
  },
  {
+  "artista": "Guided by Voices",
+  "titulo": "Speculation and Gossip",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "etiquetas": []
+ },
+ {
   "artista": "Christopher Tignor",
   "titulo": "Bleeding Past the Edges",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -6487,6 +6903,26 @@
    "Music Reviews",
    "USA"
   ]
+ },
+ {
+  "artista": "Foreigner",
+  "titulo": "The Eye of the Storm",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-07-17",
+  "etiquetas": []
+ },
+ {
+  "artista": "Foreigner",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
  },
  {
   "artista": "Björk",
@@ -6610,6 +7046,29 @@
    "Electronic",
    "electronica",
    "Berlin"
+  ]
+ },
+ {
+  "artista": "Jeff Parker ETA IVtet",
+  "titulo": "Happy Today",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists",
+   "klof",
+   "pauseandplay"
+  ],
+  "fecha": "2026-05-15",
+  "etiquetas": [
+   "Albums",
+   "Anna Butterss",
+   "International Anthem",
+   "Jay Bellerose",
+   "Jeff Parker",
+   "Josh Johnson",
+   "avant-garde jazz",
+   "jazz",
+   "instrumental jazz",
+   "jazz fusion"
   ]
  },
  {
@@ -6758,6 +7217,36 @@
    "pauseandplay"
   ],
   "fecha": "2026-05-01",
+  "etiquetas": []
+ },
+ {
+  "artista": "Knats",
+  "titulo": "A Great Day in Newcastle",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-05-01",
+  "etiquetas": [
+   "Gearbox Records",
+   "Geordie Greep",
+   "Geordie Jazz",
+   "Jazz",
+   "Jazz Fusion",
+   "Knats",
+   "fusion",
+   "modern jazz",
+   "Newcastle Upon Tyne"
+  ]
+ },
+ {
+  "artista": "Godsmack",
+  "titulo": "Battle of the Drums",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
   "etiquetas": []
  },
  {
@@ -6940,6 +7429,60 @@
   ]
  },
  {
+  "artista": "Thin Lizzy",
+  "titulo": "Night Life",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-17",
+  "etiquetas": []
+ },
+ {
+  "artista": "The Darkness",
+  "titulo": "Crock of Hits",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos",
+   "louder",
+   "metalplanet"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": [
+   "Albums"
+  ]
+ },
+ {
+  "artista": "The Cars",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Judas Priest",
+  "titulo": "Sad Wings of Destiny (Original 1976 Masters)",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "radar_deezer"
+  ],
+  "fecha": "2026-10-02",
+  "etiquetas": []
+ },
+ {
+  "artista": "Judas Priest",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
   "artista": "Shapes Like People",
   "titulo": "Under the Rainbow",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -7072,6 +7615,26 @@
   ]
  },
  {
+  "artista": "They Might Be Giants",
+  "titulo": "Live at KEXP Seattle",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "The Itch",
+  "titulo": "It's the Hope That Kills You",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-04-10",
+  "etiquetas": []
+ },
+ {
   "artista": "Snoop Dogg",
   "titulo": "10 Til’ Midnight",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -7186,6 +7749,16 @@
   ]
  },
  {
+  "artista": "MT Jones",
+  "titulo": "Joy",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-03-20",
+  "etiquetas": []
+ },
+ {
   "artista": "House Of All",
   "titulo": "Inklings",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -7221,6 +7794,16 @@
    "rap & hip-hop",
    "Dublin"
   ]
+ },
+ {
+  "artista": "Gong",
+  "titulo": "Flying Teapot",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "etiquetas": []
  },
  {
   "artista": "Bruiser Wolf & Sheefy McFly",
@@ -7265,7 +7848,8 @@
   "titulo": "Extra Stars",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
-   "wikipedia"
+   "wikipedia",
+   "shfl"
   ],
   "fecha": "2026-03-06",
   "etiquetas": []
@@ -7453,6 +8037,16 @@
   "etiquetas": []
  },
  {
+  "artista": "Mitch Ryder",
+  "titulo": "Everyone's Servant, No One's Slave",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "etiquetas": []
+ },
+ {
   "artista": "Tiana Major9",
   "titulo": "November Scorpio",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -7621,6 +8215,7 @@
   "titulo": "For the First Time, Again",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
+   "yearendlists",
    "pauseandplay"
   ],
   "fecha": "2026-01-30",
@@ -7628,6 +8223,16 @@
    "Alternative",
    "Rhode Island"
   ]
+ },
+ {
+  "artista": "Tangerine Dream",
+  "titulo": "Live at Paramount Theatre: Portland, OR 1977",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
  },
  {
   "artista": "Natalie Del Carmen",
@@ -7645,6 +8250,16 @@
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "pauseandplay"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Howard Jones",
+  "titulo": "Global Citizen",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-01-30",
   "etiquetas": []
@@ -7670,6 +8285,16 @@
   "etiquetas": []
  },
  {
+  "artista": "Victoryland",
+  "titulo": "My Heart Is a Room With No Cameras in It",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-01-23",
+  "etiquetas": []
+ },
+ {
   "artista": "Tom Hamilton",
   "titulo": "I'm Your Vampire",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -7692,6 +8317,16 @@
    "Pop",
    "Philadelphia"
   ]
+ },
+ {
+  "artista": "Megadeth",
+  "titulo": "Countdown to Extinction; Youthanasia",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-05-29",
+  "etiquetas": []
  },
  {
   "artista": "Lina Filipovich",
@@ -7871,6 +8506,35 @@
    "house",
    "warp",
    "Sheffield"
+  ]
+ },
+ {
+  "artista": "Baby Nova",
+  "titulo": "Shhugar",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-01-16",
+  "etiquetas": []
+ },
+ {
+  "artista": "A$AP Rocky",
+  "titulo": "Don’t Be Dumb",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-01-16",
+  "etiquetas": [
+   "hip hop",
+   "east coast hip hop",
+   "cloud rap",
+   "experimental hip hop",
+   "trap",
+   "hardcore hip hop",
+   "pop rap",
+   "underground hip hop"
   ]
  },
  {
@@ -8114,6 +8778,306 @@
   "etiquetas": []
  },
  {
+  "artista": "U.D.O. [Accept]",
+  "titulo": "Voodoo Ranger",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "The The",
+  "titulo": "The Ensouled Tour: Live at the Sydney Opera House",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "Steve Hackett",
+  "titulo": "Through a Sea of Flames",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "Ryan Adams",
+  "titulo": "Animal",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "Nelson",
+  "titulo": "Amazing",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "March 5",
+  "titulo": "2027",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "March 26",
+  "titulo": "2027",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "March 2",
+  "titulo": "2027",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "March 19",
+  "titulo": "2027",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "March 12",
+  "titulo": "2027",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "Kerry King [Slayer]",
+  "titulo": "The End of All Gods",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "Jan. 8",
+  "titulo": "2027",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "Jan. 29",
+  "titulo": "2027",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "Jan. 26",
+  "titulo": "2027",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "Jan. 22",
+  "titulo": "2027",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "Jan. 19",
+  "titulo": "2027",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "Jan. 15",
+  "titulo": "2027",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "Iron Maiden",
+  "titulo": "Somewhere in Time: The Graphic Album",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "Iron Maiden",
+  "titulo": "The Number of the Beast: Eddie Toy",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "Graham Bonnet Band [Rainbow]",
+  "titulo": "Circuit Breaker",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "Feb. 5",
+  "titulo": "2027",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "Feb. 26",
+  "titulo": "2027",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "Feb. 19",
+  "titulo": "2027",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "Feb. 15",
+  "titulo": "2027",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "Feb. 12",
+  "titulo": "2027",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "Dirty Honey",
+  "titulo": "Catch My Butterfly",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "David Sylvian [Japan]",
+  "titulo": "The Distance Between the Killer and the Killing",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "Cactus",
+  "titulo": "Auxiliary Studios 1971",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "April 23",
+  "titulo": "2027",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "Vince Neil [Motley Crue]",
+  "titulo": "Paranoid",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-11",
+  "etiquetas": []
+ },
+ {
   "artista": "Robbie Bennett [The War on Drugs]",
   "titulo": "Steloken",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -8144,6 +9108,26 @@
   "etiquetas": []
  },
  {
+  "artista": "Rick Wakeman [Yes]",
+  "titulo": "Silent Night",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-11",
+  "etiquetas": []
+ },
+ {
+  "artista": "Power of 3 [Orianthi]",
+  "titulo": "The Power of 3",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-11",
+  "etiquetas": []
+ },
+ {
   "artista": "Oklou and Rob",
   "titulo": "In Waves",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -8152,6 +9136,46 @@
    "pitchfork_proximos"
   ],
   "fecha": "2026-12-11",
+  "etiquetas": []
+ },
+ {
+  "artista": "Lita Ford",
+  "titulo": "Nobody's Child",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-11",
+  "etiquetas": []
+ },
+ {
+  "artista": "Joan Jett and the Blackhearts",
+  "titulo": "I Love Rock 'N Roll + The Shadow Album",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-11",
+  "etiquetas": []
+ },
+ {
+  "artista": "Joan Jett and the Blackhearts",
+  "titulo": "I Love Rock 'N Roll: The Shadow Album",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "Joan Jett and the Blackhearts",
+  "titulo": "Live at the Ritz NYC 1981",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
   "etiquetas": []
  },
  {
@@ -8190,6 +9214,16 @@
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "pitchfork_proximos"
+  ],
+  "fecha": "2026-12-04",
+  "etiquetas": []
+ },
+ {
+  "artista": "Jim Peterik [Survivor / Ides of March] and World Stage",
+  "titulo": "River of Music: The Power of Duets Vol. 2",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-12-04",
   "etiquetas": []
@@ -8265,11 +9299,111 @@
   "etiquetas": []
  },
  {
+  "artista": "Yusuf/Cat Stevens",
+  "titulo": "Majikat Earth Tour 1976",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "XTC",
+  "titulo": "Besides",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "XTC",
+  "titulo": "Live Boots: Live at Emerald City 1981",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "etiquetas": []
+ },
+ {
   "artista": "Whiplash",
   "titulo": "Roar",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "wikipedia"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "War",
+  "titulo": "Yes It's Christmas / Summer",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "Traveling Wilburys",
+  "titulo": "The Traveling Wilburys, Vol. 3",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "Rolling Stones",
+  "titulo": "Aftermath: US Edition",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "The Monkees",
+  "titulo": "The Monkees: Sessions",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "Monkees",
+  "titulo": "Made for TV: Official Soundtrack to Season 1 of 'The Monkees' [CD/Blu-Ray and LP editions]",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-08-14",
+  "etiquetas": []
+ },
+ {
+  "artista": "The Knack",
+  "titulo": "Zoom: Special Vinyl Edition",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "The Doors",
+  "titulo": "1966",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-11-27",
   "etiquetas": []
@@ -8286,11 +9420,141 @@
   "etiquetas": []
  },
  {
+  "artista": "The B-52s",
+  "titulo": "Meso-Americans Live 1982",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "Runaways",
+  "titulo": "And Now … The Runaways",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "Robert Hunter",
+  "titulo": "Alligator Moon",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "Richard and Linda Thompson",
+  "titulo": "Live 1982",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "Ramones",
+  "titulo": "Subterranean Jungle Demos",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "Ramones",
+  "titulo": "Live in San Francisco",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "etiquetas": []
+ },
+ {
+  "artista": "Rainbow",
+  "titulo": "Rarities 75-76",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "Pearl Jam",
+  "titulo": "Ten Live",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "Pearl Jam",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "NRBQ",
+  "titulo": "Christmas Wish: Fan Club Fun Version",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "Nick Heyward [Haircut One Hundred]",
+  "titulo": "The Essential Nick Heyward",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "New York Dolls",
+  "titulo": "Would You Let Your Son Room With a Doll",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
   "artista": "Mya Mehmi",
   "titulo": "M1",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "wikipedia"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "Marianne Faithfull",
+  "titulo": "Eye Communication: Live at the Wax Museum",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-11-27",
   "etiquetas": []
@@ -8306,12 +9570,72 @@
   "etiquetas": []
  },
  {
+  "artista": "King Crimson",
+  "titulo": "1974 Massey Hall, Toronto",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "King Crimson",
+  "titulo": "2014: The Complete U.S. Tour",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "King Crimson",
+  "titulo": "Live - Penn State University: 29 June 1974",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "etiquetas": []
+ },
+ {
+  "artista": "King Crimson",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Joni Mitchell",
+  "titulo": "Live at Carnegie Hall - 1972",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
   "artista": "Jon Bryant",
   "titulo": "Harbour",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "wikipedia",
    "radar_musicbrainz"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "Jeff Tweedy",
+  "titulo": "Twilight in Paris",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-11-27",
   "etiquetas": []
@@ -8340,11 +9664,72 @@
   ]
  },
  {
+  "artista": "Hootie and the Blowfish",
+  "titulo": "MTV Unplugged",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
   "artista": "Hawkwind",
   "titulo": "The Bristol Custom Bike Show Concert 1986",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
+   "ucr_lanzamientos",
    "radar_deezer"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "Hawkwind",
+  "titulo": "Friends and Relations",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-08-07",
+  "etiquetas": []
+ },
+ {
+  "artista": "Hawkwind",
+  "titulo": "Sonic Assassins: Live 1977",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-07-24",
+  "etiquetas": []
+ },
+ {
+  "artista": "Goo Goo Dolls",
+  "titulo": "Borrowed",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "Goo Goo Dolls",
+  "titulo": "Live From NPR's Tiny Desk",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-03-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "Funkadelic",
+  "titulo": "Live at Meadowbrook 1971 1LP)",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-11-27",
   "etiquetas": []
@@ -8360,11 +9745,82 @@
   "etiquetas": []
  },
  {
+  "artista": "Earth Wind and Fire",
+  "titulo": "Earth Wind and Fire",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": [
+   "funk",
+   "soul",
+   "disco",
+   "r&b",
+   "dance",
+   "big band",
+   "jazz",
+   "progressive soul",
+   "pop",
+   "psychedelic soul"
+  ]
+ },
+ {
   "artista": "Cliff Richard",
   "titulo": "Only Number Ones",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "pauseandplay"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "Bruce Springsteen and the E Street Band",
+  "titulo": "Live at Tower Theater Philly 1975",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "Billy Joel",
+  "titulo": "Billy Joel Tonight",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "Billy Idol",
+  "titulo": "Live From the Roxy 1982",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "Bill Withers",
+  "titulo": "In Concert: Live at the BBC, 1974",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "13th Floor Elevator",
+  "titulo": "The Mono Singles",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-11-27",
   "etiquetas": []
@@ -8379,19 +9835,6 @@
   "fecha": "2026-11-26",
   "etiquetas": [
    "Album Reviews"
-  ]
- },
- {
-  "artista": "The Darkness",
-  "titulo": "Crock of Hits",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "metalplanet",
-   "louder"
-  ],
-  "fecha": "2026-11-25",
-  "etiquetas": [
-   "Albums"
   ]
  },
  {
@@ -8564,6 +10007,16 @@
   ]
  },
  {
+  "artista": "Tom Petty",
+  "titulo": "No Sleep Til L.A.",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-20",
+  "etiquetas": []
+ },
+ {
   "artista": "Richard Skelton and Lawrence English",
   "titulo": "Noon",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -8631,6 +10084,16 @@
    "News",
    "Instinct and Pain"
   ]
+ },
+ {
+  "artista": "Greg Lake [Emerson Lake and Palmer",
+  "titulo": "King Crimson], Live at Hammersmith 5th November 1981: King Biscuit Flower Hour",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-20",
+  "etiquetas": []
  },
  {
   "artista": "Don Was and the Pan-Detroit Ensemble",
@@ -8741,6 +10204,17 @@
    "News",
    "Nico Amara"
   ]
+ },
+ {
+  "artista": "Haywire 617",
+  "titulo": "I Don't Wanna Say Goodbye",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists",
+   "pauseandplay"
+  ],
+  "fecha": "2026-11-16",
+  "etiquetas": []
  },
  {
   "artista": "Blacktop Mojo",
@@ -9199,6 +10673,16 @@
   ]
  },
  {
+  "artista": "The Exploited",
+  "titulo": "Punks Not Dead/Troops of Tomorrow",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-06",
+  "etiquetas": []
+ },
+ {
   "artista": "Split Vision",
   "titulo": "BetaCity",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -9226,7 +10710,8 @@
   "titulo": "The Sea of Emotion",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
-   "pauseandplay"
+   "pauseandplay",
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-11-06",
   "etiquetas": []
@@ -9498,11 +10983,41 @@
   ]
  },
  {
+  "artista": "Widespread Panic",
+  "titulo": "Albany 2000",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-08-28",
+  "etiquetas": []
+ },
+ {
+  "artista": "Tom Evans [Badfinger]",
+  "titulo": "I Believe in You",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-30",
+  "etiquetas": []
+ },
+ {
   "artista": "The Overlook",
   "titulo": "Say It",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "pauseandplay"
+  ],
+  "fecha": "2026-10-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Maryann Cotton [Alice Cooper]",
+  "titulo": "Chester Rose",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-10-30",
   "etiquetas": []
@@ -9520,6 +11035,16 @@
    "News",
    "Eric Angelo Bessel"
   ]
+ },
+ {
+  "artista": "Dave Hill [Slade]",
+  "titulo": "Dirty Foot Lane",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-30",
+  "etiquetas": []
  },
  {
   "artista": "Ben Vaughn and Deer Tick",
@@ -9623,6 +11148,16 @@
   ]
  },
  {
+  "artista": "Tom Morello [Rage Against the Machine / Bruce Springsteen]",
+  "titulo": "Everyone Gets Everything They Want",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-23",
+  "etiquetas": []
+ },
+ {
   "artista": "Sylvain Carel",
   "titulo": "Naharim, the Lost City",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -9641,6 +11176,16 @@
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "pauseandplay"
+  ],
+  "fecha": "2026-10-23",
+  "etiquetas": []
+ },
+ {
+  "artista": "Paul Di'Anno's Battlezone [Iron Maiden]",
+  "titulo": "Children of Madness",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-10-23",
   "etiquetas": []
@@ -9818,6 +11363,16 @@
   ]
  },
  {
+  "artista": "Paul Weller [The Jam]",
+  "titulo": "Saturns Pattern",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-17",
+  "etiquetas": []
+ },
+ {
   "artista": "Monica Richards",
   "titulo": "Hiraeth",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -9829,6 +11384,26 @@
    "News",
    "Monica Richards"
   ]
+ },
+ {
+  "artista": "Mike Oldfield",
+  "titulo": "Tubular Bells: Icons and Inspirations",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-17",
+  "etiquetas": []
+ },
+ {
+  "artista": "George Michael",
+  "titulo": "Listen Without Prejudice",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-17",
+  "etiquetas": []
  },
  {
   "artista": "DJ Moderno",
@@ -9881,6 +11456,16 @@
    "News",
    "A Shoreline Dream"
   ]
+ },
+ {
+  "artista": "Television",
+  "titulo": "Marquee Moon; Adventure",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-16",
+  "etiquetas": []
  },
  {
   "artista": "Smith, Brad",
@@ -10071,6 +11656,16 @@
   ]
  },
  {
+  "artista": "Mike Bloomfield [Bob Dylan / Electric Flag]",
+  "titulo": "Dark Road Blues: Santa Cruz 1981",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-09",
+  "etiquetas": []
+ },
+ {
   "artista": "Mad Painter",
   "titulo": "Island Poetry",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -10243,11 +11838,21 @@
   "etiquetas": []
  },
  {
-  "artista": "Judas Priest",
-  "titulo": "Sad Wings of Destiny (Original 1976 Masters)",
+  "artista": "Johnny Thunders",
+  "titulo": "Dawn of the Dead: Live at Max's",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
-   "radar_deezer"
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-02",
+  "etiquetas": []
+ },
+ {
+  "artista": "Johnny Marr [The Smiths]",
+  "titulo": "The Age of Everything",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-10-02",
   "etiquetas": []
@@ -10255,16 +11860,6 @@
  {
   "artista": "Held By Trees",
   "titulo": "The Call of Home",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "pauseandplay"
-  ],
-  "fecha": "2026-10-02",
-  "etiquetas": []
- },
- {
-  "artista": "Haywire 617",
-  "titulo": "I Don’t Wanna Say Goodbye",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "pauseandplay"
@@ -10404,6 +11999,26 @@
   "etiquetas": []
  },
  {
+  "artista": "Peter Hammill [Van der Graaf Generator]",
+  "titulo": "Tears In Time",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-09-25",
+  "etiquetas": []
+ },
+ {
+  "artista": "Paul Laine [Trooper]",
+  "titulo": "The Long Road Back",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-09-25",
+  "etiquetas": []
+ },
+ {
   "artista": "Mondträume",
   "titulo": "Mindgames",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -10439,6 +12054,26 @@
    "Music Reviews",
    "New Artist"
   ]
+ },
+ {
+  "artista": "DBA: Downes Braide Association [Geoff Downes]",
+  "titulo": "Trauma",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-09-25",
+  "etiquetas": []
+ },
+ {
+  "artista": "Albert Bouchard [Blue Oyster Cult]",
+  "titulo": "Imaginos IV: Rhyme of the Starclock",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-09-25",
+  "etiquetas": []
  },
  {
   "artista": "Izzy Crawler",
@@ -10534,6 +12169,16 @@
    "News",
    "Ystrith"
   ]
+ },
+ {
+  "artista": "Tobi",
+  "titulo": "For Good Measure (at Dreamhouse Studios)",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-09-22",
+  "etiquetas": []
  },
  {
   "artista": "SATØRI",
@@ -10668,6 +12313,16 @@
   ]
  },
  {
+  "artista": "Warren Haynes [Allman Brothers Band]",
+  "titulo": "Dreams & Songs",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-09-18",
+  "etiquetas": []
+ },
+ {
   "artista": "THE CHEAP THRILLS",
   "titulo": "Keep Cheap",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -10682,6 +12337,36 @@
   ]
  },
  {
+  "artista": "Susanna Hoffs [Bangles]",
+  "titulo": "The List",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-09-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "Smashing Pumpkins",
+  "titulo": "Pisces Iscariot; Adore",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-09-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "Roger Taylor [Queen]",
+  "titulo": "Violence Insane in a Beautiful World",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-09-18",
+  "etiquetas": []
+ },
+ {
   "artista": "Rakim, Kurupt, Masta Killa",
   "titulo": "The Godbody LP",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -10692,53 +12377,33 @@
   "etiquetas": []
  },
  {
-  "artista": "Grateful Dead",
-  "titulo": "Merriweather 6/30/85 (Live)",
+  "artista": "John Densmore [The Doors] and Chuck D",
+  "titulo": "Do+pe = No Country for Old Men",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
-   "radar_deezer"
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-09-18",
   "etiquetas": []
  },
  {
-  "artista": "Grateful Dead",
-  "titulo": "Brown-Eyed Women (Live at Merriweather Post Pavilion, Columbia, MD, 6/30/1985)",
+  "artista": "Hole",
+  "titulo": "Pretty on the Inside; Live Through This; Celebrity Skin",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
-   "radar_deezer"
+   "ucr_lanzamientos"
   ],
-  "fecha": "2026-09-10",
+  "fecha": "2026-09-18",
   "etiquetas": []
  },
  {
-  "artista": "Grateful Dead",
-  "titulo": "Shakedown Street (Live at Merriweather Post Pavilion, Columbia, MD, 6/30/1985)",
+  "artista": "Gary John Barden [Michael Schenker Group]",
+  "titulo": "Empowered Emotions",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
-   "radar_deezer"
+   "ucr_lanzamientos"
   ],
-  "fecha": "2026-08-20",
-  "etiquetas": []
- },
- {
-  "artista": "Grateful Dead",
-  "titulo": "Fillmore Auditorium, San Francisco, CA (7/3/66) (Live)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-07-03",
-  "etiquetas": []
- },
- {
-  "artista": "Grateful Dead",
-  "titulo": "Boston Music Hall, Boston, MA 6/11/76 (Live)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-06-08",
+  "fecha": "2026-09-18",
   "etiquetas": []
  },
  {
@@ -10747,6 +12412,16 @@
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "wikipedia"
+  ],
+  "fecha": "2026-09-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "Dave Stewart [Eurythmics]",
+  "titulo": "The Way It Was Back Then",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-09-18",
   "etiquetas": []
@@ -11032,16 +12707,6 @@
   ]
  },
  {
-  "artista": "The Cranberries",
-  "titulo": "The Cranberries: Live at the London Astoria II, 1994",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "wikipedia"
-  ],
-  "fecha": "2026-09-04",
-  "etiquetas": []
- },
- {
   "artista": "Striped Light",
   "titulo": "For All This Beauty",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -11078,6 +12743,16 @@
   "etiquetas": []
  },
  {
+  "artista": "Micky Dolenz",
+  "titulo": "Timeless",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-09-04",
+  "etiquetas": []
+ },
+ {
   "artista": "Lulu",
   "titulo": "Let the Girl Sing Out",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -11103,6 +12778,16 @@
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "radar_deezer"
+  ],
+  "fecha": "2026-09-04",
+  "etiquetas": []
+ },
+ {
+  "artista": "Emerson Lake and Powell",
+  "titulo": "The Complete Collection",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-09-04",
   "etiquetas": []
@@ -11253,6 +12938,37 @@
   ]
  },
  {
+  "artista": "Steve Hackett [Genesis] and Steve Rothery [Marillion]",
+  "titulo": "The Roaring Waves",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-08-28",
+  "etiquetas": []
+ },
+ {
+  "artista": "Stanley Simmons [Kiss]",
+  "titulo": "Dancing While the World is Ending",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-08-28",
+  "etiquetas": []
+ },
+ {
+  "artista": "Night Ranger",
+  "titulo": "Best of Night Ranger",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos",
+   "heavyharmonies"
+  ],
+  "fecha": "2026-08-28",
+  "etiquetas": []
+ },
+ {
   "artista": "MC16",
   "titulo": "We’re Gonna Need A Milkman",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -11265,6 +12981,16 @@
    "Music Reviews",
    "New Artist"
   ]
+ },
+ {
+  "artista": "Marc Almond [Soft Cell]",
+  "titulo": "That Dress",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-08-28",
+  "etiquetas": []
  },
  {
   "artista": "Maoli",
@@ -11287,6 +13013,16 @@
   "etiquetas": []
  },
  {
+  "artista": "Jim James [My Morning Jacket]",
+  "titulo": "Wowed Out",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-08-28",
+  "etiquetas": []
+ },
+ {
   "artista": "Jenny Tolman",
   "titulo": "Music City Mutt",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -11302,6 +13038,16 @@
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "radar_deezer"
+  ],
+  "fecha": "2026-08-28",
+  "etiquetas": []
+ },
+ {
+  "artista": "Gerry Beckley [America]",
+  "titulo": "Merciful",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-08-28",
   "etiquetas": []
@@ -11465,7 +13211,18 @@
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "wikipedia",
+   "yearendlists",
    "pauseandplay"
+  ],
+  "fecha": "2026-08-21",
+  "etiquetas": []
+ },
+ {
+  "artista": "Richie Kotzen",
+  "titulo": "others)",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-08-21",
   "etiquetas": []
@@ -11631,6 +13388,16 @@
   ]
  },
  {
+  "artista": "Bob Marley and the Wailers",
+  "titulo": "Roots, Rock, Reggae: Live at the Hammersmith Oden",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-08-14",
+  "etiquetas": []
+ },
+ {
   "artista": "Lustmord and Dave Lombardo form Lustmord Lombardo",
   "titulo": "The Pulse of Atoms",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -11792,6 +13559,26 @@
    "News",
    "EbE404"
   ]
+ },
+ {
+  "artista": "Cimarron 615 [Poco",
+  "titulo": "Burrito Deluxe], Same Sky",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-08-07",
+  "etiquetas": []
+ },
+ {
+  "artista": "Billy Morrison [Ozzy Osbourne]",
+  "titulo": "Hollow",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-08-07",
+  "etiquetas": []
  },
  {
   "artista": "Tart Vandelay",
@@ -12237,6 +14024,16 @@
   "etiquetas": []
  },
  {
+  "artista": "Lenny Kaye [Patti Smith Group]",
+  "titulo": "Goin' Local",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-07-17",
+  "etiquetas": []
+ },
+ {
   "artista": "Jehovah on Death",
   "titulo": "Lágrimas de Oro",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -12346,6 +14143,16 @@
   ]
  },
  {
+  "artista": "Pride of Lions [Survivor/Ides of March's Jim Peterik]",
+  "titulo": "Unbridled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-07-10",
+  "etiquetas": []
+ },
+ {
   "artista": "Anton Barbeau",
   "titulo": "Come Home To Me",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -12365,6 +14172,16 @@
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "bandcampdaily"
+  ],
+  "fecha": "2026-07-10",
+  "etiquetas": []
+ },
+ {
+  "artista": "Adam Lambert [Queen]",
+  "titulo": "ADAM",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-07-10",
   "etiquetas": []
@@ -12561,11 +14378,41 @@
   ]
  },
  {
+  "artista": "Paul Di'Anno",
+  "titulo": "Di'Anno: Iron Maiden's Lost Singer",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-06-26",
+  "etiquetas": []
+ },
+ {
+  "artista": "Pat Travers Band",
+  "titulo": "Bluesed Out in Houston",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-06-26",
+  "etiquetas": []
+ },
+ {
   "artista": "Josh Turner",
   "titulo": "United Sounds of America: Josh Turner",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "radar_deezer"
+  ],
+  "fecha": "2026-06-26",
+  "etiquetas": []
+ },
+ {
+  "artista": "Eddie Money",
+  "titulo": "Eddie Money / Life for the Taking / Playing For Keeps / No Control",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-06-26",
   "etiquetas": []
@@ -12782,6 +14629,16 @@
   ]
  },
  {
+  "artista": "Ritchie Blackmore's Rainbow",
+  "titulo": "Live From Koln 1976",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "etiquetas": []
+ },
+ {
   "artista": "Gabi Garbutt",
   "titulo": "Radical Love",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -12823,6 +14680,26 @@
   ]
  },
  {
+  "artista": "Spread Eagle [UFO]",
+  "titulo": "The Brutal Divine",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-06-12",
+  "etiquetas": []
+ },
+ {
+  "artista": "Mike Campbell and the Dirty Knobs [Tom Petty]",
+  "titulo": "Mission of Mercy",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-06-12",
+  "etiquetas": []
+ },
+ {
   "artista": "Joseph Shabason",
   "titulo": "Four Days in June",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -12838,6 +14715,26 @@
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "bandcampdaily"
+  ],
+  "fecha": "2026-06-12",
+  "etiquetas": []
+ },
+ {
+  "artista": "Duane Betts [Allman Brothers Band]",
+  "titulo": "Isle of Hope",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-06-12",
+  "etiquetas": []
+ },
+ {
+  "artista": "Daniel Lanois [U2/Bob Dylan]",
+  "titulo": "Belladonna Nocturne",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-06-12",
   "etiquetas": []
@@ -12973,6 +14870,16 @@
   ]
  },
  {
+  "artista": "John \"Rabbit\" Bundrick [The Who/Free]",
+  "titulo": "Mr. Big Boss Man",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-06-05",
+  "etiquetas": []
+ },
+ {
   "artista": "Cedric Brooks",
   "titulo": "United Africa",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -13020,6 +14927,16 @@
    "Bands & Artists",
    "Music Reviews"
   ]
+ },
+ {
+  "artista": "W.A.S.P.",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
  },
  {
   "artista": "Broken Down Golf Cart",
@@ -13113,6 +15030,16 @@
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "pauseandplay"
+  ],
+  "fecha": "2026-05-29",
+  "etiquetas": []
+ },
+ {
+  "artista": "Electric Light Orchestra",
+  "titulo": "Out of the Blue; Discovery",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-05-29",
   "etiquetas": []
@@ -13242,11 +15169,31 @@
   "etiquetas": []
  },
  {
+  "artista": "Neil Young",
+  "titulo": "Unplugged; Mirror Ball",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-05-22",
+  "etiquetas": []
+ },
+ {
   "artista": "Moses Sumney and Joseph Shirley",
   "titulo": "Is God Is",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "wikipedia"
+  ],
+  "fecha": "2026-05-22",
+  "etiquetas": []
+ },
+ {
+  "artista": "Lee \"Scratch\" Perry",
+  "titulo": "Jungle Lion – The Upsetter Singles 1973: Chapter 1",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-05-22",
   "etiquetas": []
@@ -13275,11 +15222,31 @@
   ]
  },
  {
+  "artista": "Erik Gronwall [Skid Row]",
+  "titulo": "Bad Bones",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-05-22",
+  "etiquetas": []
+ },
+ {
   "artista": "Eligh, FAZE.ONE",
   "titulo": "The Way The Light Looks",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "bandcampdaily"
+  ],
+  "fecha": "2026-05-22",
+  "etiquetas": []
+ },
+ {
+  "artista": "Ed O'Brien [Radiohead]",
+  "titulo": "Blue Morpho",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-05-22",
   "etiquetas": []
@@ -13416,6 +15383,16 @@
   ]
  },
  {
+  "artista": "Frank Zappa",
+  "titulo": "Zappa '66: Vol. 1 – Live at TTG Studios",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-05-15",
+  "etiquetas": []
+ },
+ {
   "artista": "Brooke Fraser",
   "titulo": "Eat",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -13538,6 +15515,26 @@
   "etiquetas": []
  },
  {
+  "artista": "Midge Ure [Ultravox]",
+  "titulo": "A Man of Two Worlds",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-05-08",
+  "etiquetas": []
+ },
+ {
+  "artista": "Linda Perry [4 Non Blondes]",
+  "titulo": "Let It Die Here",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-05-08",
+  "etiquetas": []
+ },
+ {
   "artista": "John Palumbo",
   "titulo": "R U SCIENCE?",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -13654,6 +15651,46 @@
   "etiquetas": []
  },
  {
+  "artista": "Martin Barre [Jethro Tull]",
+  "titulo": "The Acoustic Trio and the Electric Quartet Live in the USA and Europe",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-05-01",
+  "etiquetas": []
+ },
+ {
+  "artista": "Jerry Garcia and Merl Saunders",
+  "titulo": "GarciaLive Volume 22: September 25th, 1971 – Lion's Share, San Anselmo, CA",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-05-01",
+  "etiquetas": []
+ },
+ {
+  "artista": "Geoff Tate [Queensryche]",
+  "titulo": "Operation: Mindcrime III",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-05-01",
+  "etiquetas": []
+ },
+ {
+  "artista": "Dave Matthews and Tim Reynolds",
+  "titulo": "Live Trax Vol. 73: 2/10/1997 Branscomb Memorial Auditorium",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-05-01",
+  "etiquetas": []
+ },
+ {
   "artista": "Christine Plays Viola",
   "titulo": "F.I.V.E. Fear Increases Violent Emotions",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -13664,18 +15701,6 @@
   "etiquetas": [
    "Reviews",
    "Christine Plays Viola"
-  ]
- },
- {
-  "artista": "Bonner Kramer and Thurston Moore",
-  "titulo": "They Came Like Swallows – Seven Requiems for the Children of Gaza",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "wikipedia"
-  ],
-  "fecha": "2026-05-01",
-  "etiquetas": [
-   "Ambient, avant-rock"
   ]
  },
  {
@@ -13772,6 +15797,36 @@
   ]
  },
  {
+  "artista": "Peter Case [Plimsouls]",
+  "titulo": "My Life to Live: Peter Case at McCabe's",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-24",
+  "etiquetas": []
+ },
+ {
+  "artista": "Paul Weller [The Jam/Style Council]",
+  "titulo": "Weller at the BBC Vol. 2",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-24",
+  "etiquetas": []
+ },
+ {
+  "artista": "Paul Weller [The Jam/Style Council]",
+  "titulo": "When Your Garden's Overgrown / Boy About Town\" from Weller at the BBC Vol. 2",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "etiquetas": []
+ },
+ {
   "artista": "Maninkari",
   "titulo": "L’Océan Rêve Dans Sa Loisiveté 4th-Session",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -13799,6 +15854,16 @@
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "bandcampdaily"
+  ],
+  "fecha": "2026-04-24",
+  "etiquetas": []
+ },
+ {
+  "artista": "John Corabi [Motley Crue]",
+  "titulo": "New Day",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-04-24",
   "etiquetas": []
@@ -13938,6 +16003,70 @@
   "etiquetas": []
  },
  {
+  "artista": "Tom Petty and the Heartbreakers",
+  "titulo": "July 16, 1978: Paradise Theater, Boston, MA",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "etiquetas": []
+ },
+ {
+  "artista": "Todd Rundgren's Runt",
+  "titulo": "The Necessary Cosmic Frenzy",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "etiquetas": []
+ },
+ {
+  "artista": "The Power Station",
+  "titulo": "Raw Power: Live at the Spectrum, Philadelphia",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "etiquetas": []
+ },
+ {
+  "artista": "The dB's",
+  "titulo": "Cycles Per Second: US Tour 2024",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos",
+   "americanahighways"
+  ],
+  "fecha": "2026-04-17",
+  "etiquetas": [
+   "Reviews",
+   "The dB's"
+  ]
+ },
+ {
+  "artista": "The Cure",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "The Blasters",
+  "titulo": "The Blasters; Hard Line",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-02-06",
+  "etiquetas": []
+ },
+ {
   "artista": "Tanya Donelly and Chris Brokaw",
   "titulo": "The Undone Is Done Again",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -13948,11 +16077,141 @@
   "etiquetas": []
  },
  {
+  "artista": "Talking Heads",
+  "titulo": "The CBS/Columbia Demos",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "etiquetas": []
+ },
+ {
+  "artista": "Sugar",
+  "titulo": "File Under Easy Listening: The Singles Collection",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "etiquetas": []
+ },
+ {
+  "artista": "Stray Cats",
+  "titulo": "Rumble in Brixton: Live",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "etiquetas": []
+ },
+ {
+  "artista": "Stone Temple Pilots",
+  "titulo": "Live at Rolling Rock 2001",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "etiquetas": []
+ },
+ {
+  "artista": "Skid Row",
+  "titulo": "Live at the Moscow Music Peace Festival",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "etiquetas": []
+ },
+ {
+  "artista": "Robben Ford [George Harrison/Little Feat]",
+  "titulo": "Two Shades of Blue",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "etiquetas": []
+ },
+ {
   "artista": "Qontinue",
   "titulo": "FIGURING(!)",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "bandcampdaily"
+  ],
+  "fecha": "2026-04-17",
+  "etiquetas": []
+ },
+ {
+  "artista": "Pixies",
+  "titulo": "Live in Newport",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "etiquetas": []
+ },
+ {
+  "artista": "Pink Floyd",
+  "titulo": "Live From the Los Angeles Sports Arena, April 26th, 1975",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "etiquetas": []
+ },
+ {
+  "artista": "Little Feat",
+  "titulo": "Little Feat: Deluxe Edition",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "etiquetas": []
+ },
+ {
+  "artista": "Jon Anderson and the Band Geeks",
+  "titulo": "True: Deluxe Edition",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "etiquetas": []
+ },
+ {
+  "artista": "John Frusciante",
+  "titulo": "To Only Record Water for Ten Days",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "etiquetas": []
+ },
+ {
+  "artista": "Generation Radio [Chicago/Tom Petty]",
+  "titulo": "Take Two",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "etiquetas": []
+ },
+ {
+  "artista": "doPE [Doors' John Densmore and Chuck D]",
+  "titulo": "No Country for Old Men",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-04-17",
   "etiquetas": []
@@ -13971,6 +16230,56 @@
   ]
  },
  {
+  "artista": "David Bowie",
+  "titulo": "Hallo Spaceboy; Excerpts From Outside",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "etiquetas": []
+ },
+ {
+  "artista": "Cream",
+  "titulo": "Wheels of Fire: Live at the Fillmore Auditorium and Winterland Ballroom",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "etiquetas": []
+ },
+ {
+  "artista": "Captain Beefheart and the Magic Band",
+  "titulo": "Lick My Decals Off, Baby: Deluxe Edition",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "etiquetas": []
+ },
+ {
+  "artista": "Bruce Springsteen",
+  "titulo": "Live From Asbury Park 2024",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "etiquetas": []
+ },
+ {
+  "artista": "Brian Wilson",
+  "titulo": "Cows in the Pasture",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
   "artista": "Bomba X",
   "titulo": "Cero Coma",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -13981,6 +16290,26 @@
   "etiquetas": [
    "Album Reviews"
   ]
+ },
+ {
+  "artista": "Billy Squier",
+  "titulo": "Tell the Truth: Deluxe",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "etiquetas": []
+ },
+ {
+  "artista": "Alice Cooper",
+  "titulo": "The Revenge of Alice Cooper: Limited Picture Disc",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "etiquetas": []
  },
  {
   "artista": "Sister May",
@@ -14042,6 +16371,26 @@
    "Uncategorized",
    "Larsen"
   ]
+ },
+ {
+  "artista": "Duran Duran",
+  "titulo": "Duran Duran [The Wedding Album]; Thank You",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-10",
+  "etiquetas": []
+ },
+ {
+  "artista": "Anthony Phillips [Genesis]",
+  "titulo": "Gemini: Pieces For Piano",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-10",
+  "etiquetas": []
  },
  {
   "artista": "The Sideshows",
@@ -14191,6 +16540,36 @@
   ]
  },
  {
+  "artista": "Rick Vito [Fleetwood Mac]",
+  "titulo": "Slidemaster",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-03",
+  "etiquetas": []
+ },
+ {
+  "artista": "Michael Sweet [Stryper]",
+  "titulo": "The Master Plan",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-03",
+  "etiquetas": []
+ },
+ {
+  "artista": "Cactus [Carmine Appice]",
+  "titulo": "Temple of Blues II",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-03",
+  "etiquetas": []
+ },
+ {
   "artista": "Bruce Hornsby and the Noisemakers",
   "titulo": "Indigo Park",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -14261,11 +16640,71 @@
   ]
  },
  {
+  "artista": "Queen",
+  "titulo": "Queen II Collector's Edition",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-03-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "Queen",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
   "artista": "Memorials (Verity Susman and Matthew Simms)",
   "titulo": "All Clouds Bring Not Rain",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "wikipedia"
+  ],
+  "fecha": "2026-03-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "Lou Gramm [Foreigner]",
+  "titulo": "Released",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-03-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "Jon Anderson [Yes]",
+  "titulo": "Earth Mother Earth; Survival and Other Stories",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-03-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "John Mellencamp",
+  "titulo": "Orphan Train",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Flea [Red Hot Chili Peppers]",
+  "titulo": "Honora",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-03-27",
   "etiquetas": []
@@ -14286,6 +16725,16 @@
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "wikipedia"
+  ],
+  "fecha": "2026-03-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "Black Label Society [Zakk Wylde]",
+  "titulo": "Engines of Demolition",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-03-27",
   "etiquetas": []
@@ -14373,6 +16822,16 @@
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "bandcampdaily"
+  ],
+  "fecha": "2026-03-20",
+  "etiquetas": []
+ },
+ {
+  "artista": "Haircut 100",
+  "titulo": "Boxing the Compass",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-03-20",
   "etiquetas": []
@@ -14524,6 +16983,16 @@
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "wikipedia"
+  ],
+  "fecha": "2026-03-13",
+  "etiquetas": []
+ },
+ {
+  "artista": "Kim Gordon [Sonic Youth]",
+  "titulo": "PLAY ME",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-03-13",
   "etiquetas": []
@@ -14750,6 +17219,16 @@
   "etiquetas": []
  },
  {
+  "artista": "Joel Hoekstra's 13 [Whitesnake/Night Ranger]",
+  "titulo": "From the Fade",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-02-27",
+  "etiquetas": []
+ },
+ {
   "artista": "SΛRIN",
   "titulo": "Searching Hell",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -14803,6 +17282,16 @@
   ]
  },
  {
+  "artista": "Yungblud",
+  "titulo": "Idols: Complete",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-02-20",
+  "etiquetas": []
+ },
+ {
   "artista": "Tom Busby",
   "titulo": "Rockhampton Hangover",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -14818,6 +17307,16 @@
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "pauseandplay"
+  ],
+  "fecha": "2026-02-20",
+  "etiquetas": []
+ },
+ {
+  "artista": "Michael Monroe [Hanoi Rocks]",
+  "titulo": "Outerstellar",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-02-20",
   "etiquetas": []
@@ -14844,6 +17343,36 @@
    "News",
    "Flesh Field"
   ]
+ },
+ {
+  "artista": "Elvis Presley",
+  "titulo": "EPiC: Elvis Presley in Concert",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-02-20",
+  "etiquetas": []
+ },
+ {
+  "artista": "Dwight Twilley Band",
+  "titulo": "Live on Fire at the Agora 1976",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-02-20",
+  "etiquetas": []
+ },
+ {
+  "artista": "Colin Blunstone [Zombies]",
+  "titulo": "One Year and More: Live from Union Chapel",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-02-20",
+  "etiquetas": []
  },
  {
   "artista": "Savage Beat",
@@ -14943,6 +17472,16 @@
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "radar_deezer"
+  ],
+  "fecha": "2026-02-13",
+  "etiquetas": []
+ },
+ {
+  "artista": "Black Swan [Jeff Pilson",
+  "titulo": "Reb Beach, Robin McAuley], Paralyzed",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-02-13",
   "etiquetas": []
@@ -15086,6 +17625,146 @@
   ]
  },
  {
+  "artista": "ZZ Top",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Vinnie Vincent Invasion [Kiss]",
+  "titulo": "Judgment Day Guitarmageddon",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Truly [Smashing Pumpkins/Screaming Trees]",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Thom Yorke [Radiohead]",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Ten Years After",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Stevie Wonder",
+  "titulo": "Through the Eyes of Wonder",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Stevie Nicks",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Steve Perry",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Stephen Pearcy [Ratt]",
+  "titulo": "The Dogg Mob",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Soundgarden",
+  "titulo": "untitled new archival release",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Roger Waters",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Richie Sambora [Bon Jovi]",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Revolution Saints [Journey]",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Pretenders",
+  "titulo": "Outlaw",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
   "artista": "Onewe",
   "titulo": "Studio We: Recording #4",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -15096,11 +17775,391 @@
   "etiquetas": []
  },
  {
+  "artista": "Oasis",
+  "titulo": "untitled reunion album",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Motley Crue",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Mick Mars [Motley Crue]",
+  "titulo": "untitled John Corabi collaboration",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Michael Stipe [R.E.M.]",
+  "titulo": "untitled solo debut",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Michael Giles",
+  "titulo": "King Crimson’s Founding Drummer, Dead at 84",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Lynyrd Skynyrd",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Living Colour",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Lindsey Buckingham",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Last in Line",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Krokus",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Kinks",
+  "titulo": "untitled reunion LP",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "John Waite",
+  "titulo": "Troubadour",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Joe Walsh",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Joe Lynn Turner [Rainbow/Deep Purple]",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Jimmy Buffett",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Heart",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Guns N' Roses",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Graham Parker",
+  "titulo": "Quality Footwear: Live at the Brook",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Geezer Butler [Black Sabbath]",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Francis Rossi [Status Quo]",
+  "titulo": "The Accidental",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Flock of Seagulls",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Filed Under: Joe Jackson",
+  "titulo": "Megadeth, Squeeze, UCR, Yes",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Faces",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Elton John",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Def Leppard",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Dead Daisies",
+  "titulo": "untitled album with Foreigner's Kelly Hansen",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "David Crosby",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Chrissie Hynde [Pretenders]",
+  "titulo": "untitled solo album; Valve Bone Woe Vol. 2",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Categories: New Albums",
+  "titulo": "News",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Camel",
+  "titulo": "Earthrise: Live at the Marquee 1974",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Black Country Communion",
+  "titulo": "untitled live and studio albums",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
   "artista": "Bethesda",
   "titulo": "Bethesda",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "angelicwarlord"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Bachman-Turner Overdrive",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Asia Featuring John Payne",
+  "titulo": "Aviana",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Alice in Chains",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Adler",
+  "titulo": "untitled",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Ace Frehley",
+  "titulo": "Origins, Vol. 3",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "4 Non Blondes",
+  "titulo": "1994",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "2026 Ultimate Classic Rock",
+  "titulo": "Townsquare Media, Inc. All rights reserved.",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-01-30",
   "etiquetas": []
@@ -15292,6 +18351,16 @@
   "etiquetas": []
  },
  {
+  "artista": "Steve Hogarth [Marillion]",
+  "titulo": "S.P.Q.R.: Live from Sala Sinopoli, Roma",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-16",
+  "etiquetas": []
+ },
+ {
   "artista": "Mike Mattison & Trash Magic",
   "titulo": "Turn a Midnight Corner",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -15382,6 +18451,16 @@
   ]
  },
  {
+  "artista": "Alter Bridge [Myles Kennedy",
+  "titulo": "Mark Tremonti], Alter Bridge",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-09",
+  "etiquetas": []
+ },
+ {
   "artista": "Vince Gill",
   "titulo": "Brown's Diner Bar",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -15416,6 +18495,16 @@
    "Reviews",
    "First Aid 4 Souls feat. Divas Of The Dark"
   ]
+ },
+ {
+  "artista": "Devon Allman [Allman Betts Band]",
+  "titulo": "Nightvision",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-02",
+  "etiquetas": []
  },
  {
   "artista": "10CC",
@@ -15590,6 +18679,24 @@
   "fecha": "2026-06-13"
  },
  {
+  "artista": "Dale Hawkins",
+  "titulo": "Forbidden Love: 1961-1962",
+  "motivo": "clasificación: no es un disco nuevo («1961-1962» en el título)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-16"
+ },
+ {
+  "artista": "Blodwyn Pig [Jethro Tull's Mick Abrahams]",
+  "titulo": "The Recordings 1969-1974",
+  "motivo": "clasificación: no es un disco nuevo («1969-1974» en el título)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-03-20"
+ },
+ {
   "artista": "SOFT MACHINE",
   "titulo": "Slightly All The Time, The Recordings 1970-1974",
   "motivo": "clasificación: no es un disco nuevo («1970-1974» en el título)",
@@ -15599,6 +18706,15 @@
   "fecha": "2026-10-25"
  },
  {
+  "artista": "Atomic Rooster [Carl Palmer]",
+  "titulo": "Friday the 13th: The BBC Sessions 1970-1981",
+  "motivo": "clasificación: no es un disco nuevo («1970-1981» en el título)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-08-28"
+ },
+ {
   "artista": "STATUS QUO",
   "titulo": "The Early Years Vol 2 (1970-72) 5 CD Boxset",
   "motivo": "clasificación: no es un disco nuevo («1970-72» en el título)",
@@ -15606,6 +18722,15 @@
    "getreadytorock"
   ],
   "fecha": "2026-06-28"
+ },
+ {
+  "artista": "Mick Abrahams [Jethro Tull]",
+  "titulo": "Seasons - The Recordings: 1971-1972",
+  "motivo": "clasificación: no es un disco nuevo («1971-1972» en el título)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-03-27"
  },
  {
   "artista": "NAZARETH",
@@ -15635,6 +18760,15 @@
   "fecha": "2026-11-20"
  },
  {
+  "artista": "Joe Strummer [The Clash]",
+  "titulo": "Joe Strummer 003: The 101'ers Years: 1974-1976",
+  "motivo": "clasificación: no es un disco nuevo («1974-1976» en el título)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-20"
+ },
+ {
   "artista": "URIAH HEEP",
   "titulo": "Beautiful Dream, The Recordings 1975-77",
   "motivo": "clasificación: no es un disco nuevo («1975-77» en el título)",
@@ -15642,6 +18776,24 @@
    "getreadytorock"
   ],
   "fecha": "2026-04-15"
+ },
+ {
+  "artista": "Ian Hunter [Mott the Hoople]",
+  "titulo": "The Singles Collection 1975-83",
+  "motivo": "clasificación: no es un disco nuevo («1975-83» en el título)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-06-05"
+ },
+ {
+  "artista": "John Mellencamp",
+  "titulo": "Johnny Cougar - American Dream: The Mainman Recordings 1976-1977",
+  "motivo": "clasificación: no es un disco nuevo («1976-1977» en el título)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-03-27"
  },
  {
   "artista": "La Peste",
@@ -15662,6 +18814,15 @@
   "fecha": "2026-09-19"
  },
  {
+  "artista": "The Blasters",
+  "titulo": "Rare Blasts: Studio Outtakes and Movie Music 1979-1985",
+  "motivo": "clasificación: no es un disco nuevo («1979-1985» en el título)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17"
+ },
+ {
   "artista": "Molly Hatchet",
   "titulo": "Fall of the Peacemakers 1980 - 1985",
   "motivo": "clasificación: no es un disco nuevo («1980 - 1985» en el título)",
@@ -15669,6 +18830,15 @@
    "heavyharmonies"
   ],
   "fecha": "2026-09-21"
+ },
+ {
+  "artista": "Michael Schenker Group",
+  "titulo": "Best of Live MSG: 1980-1984",
+  "motivo": "clasificación: no es un disco nuevo («1980-1984» en el título)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17"
  },
  {
   "artista": "NIGHTWING",
@@ -15688,6 +18858,24 @@
    "loudwire"
   ],
   "fecha": "2026-11-13"
+ },
+ {
+  "artista": "Orchestral Manoeuvres in the Dark",
+  "titulo": "Archive Vol. 1: 1981-1990",
+  "motivo": "clasificación: no es un disco nuevo («1981-1990» en el título)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17"
+ },
+ {
+  "artista": "Foreigner",
+  "titulo": "Foreigner 4 Live Tour 1981-82",
+  "motivo": "clasificación: no es un disco nuevo («1981-82» en el título)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17"
  },
  {
   "artista": "SATAN",
@@ -15771,6 +18959,15 @@
   "fecha": "2026-12-04"
  },
  {
+  "artista": "Mike Peters [The Alarm]",
+  "titulo": "Icon: 1992-2025",
+  "motivo": "clasificación: no es un disco nuevo («1992-2025» en el título)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-17"
+ },
+ {
   "artista": "TIGERTAILZ",
   "titulo": "A Fistful Of Dollarz – The Archives Vol2: 1993-2011",
   "motivo": "clasificación: no es un disco nuevo («1993-2011» en el título)",
@@ -15778,6 +18975,15 @@
    "getreadytorock"
   ],
   "fecha": "2026-11-25"
+ },
+ {
+  "artista": "Tom Verlaine",
+  "titulo": "Live in NYC 1996-2006",
+  "motivo": "clasificación: no es un disco nuevo («1996-2006» en el título)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27"
  },
  {
   "artista": "Rocky & The Sweden",
@@ -15797,6 +19003,24 @@
    "americanahighways"
   ],
   "fecha": "2026-11-02"
+ },
+ {
+  "artista": "Neal Casal [Blackfoot / Chris Robinson Brotherhood]",
+  "titulo": "Book of Stories: Home Recordings 1998–2003",
+  "motivo": "clasificación: no es un disco nuevo («1998–2003» en el título)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-06"
+ },
+ {
+  "artista": "Brian Wilson",
+  "titulo": "On Tour 1999-2007; Imagination",
+  "motivo": "clasificación: no es un disco nuevo («1999-2007» en el título)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17"
  },
  {
   "artista": "JACK BRUCE",
@@ -15863,6 +19087,15 @@
   "fecha": "2027-02-05"
  },
  {
+  "artista": "Bob Dylan",
+  "titulo": "Greatest Hits Vol. II; MTV Unplugged",
+  "motivo": "clasificación: no es un disco nuevo («Greatest Hits» en el título)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-02-20"
+ },
+ {
   "artista": "Pet Shop Boys",
   "titulo": "Dreamworld: The Greatest Hits Live",
   "motivo": "clasificación: no es un disco nuevo («Greatest Hits» en el título)",
@@ -15881,6 +19114,15 @@
   "fecha": "2026-09-21"
  },
  {
+  "artista": "Fleetwood Mac",
+  "titulo": "Greatest Hits: Deluxe Edition",
+  "motivo": "clasificación: no es un disco nuevo («Greatest Hits» en el título)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-07-31"
+ },
+ {
   "artista": "Crematory",
   "titulo": "Greatest Hits",
   "motivo": "clasificación: no es un disco nuevo («Greatest Hits» en el título)",
@@ -15888,6 +19130,15 @@
    "loudwire"
   ],
   "fecha": "2026-05-15"
+ },
+ {
+  "artista": "The Cure",
+  "titulo": "Greatest Hits; Acoustic Hits",
+  "motivo": "clasificación: no es un disco nuevo («Greatest Hits» en el título)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17"
  },
  {
   "artista": "The Wild High",
@@ -17875,6 +21126,15 @@
   "fecha": "2026-01-02"
  },
  {
+  "artista": "Various artists",
+  "titulo": "Shine On You Crazy Diamond, Pts 1-5",
+  "motivo": "clasificación: recopilatorio de varios artistas u homenaje",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-11"
+ },
+ {
   "artista": "Various Artists",
   "titulo": "Doom Shall Rise: A Tribute To Saint Vitus",
   "motivo": "clasificación: recopilatorio de varios artistas u homenaje",
@@ -17893,11 +21153,29 @@
   "fecha": "2026-11-20"
  },
  {
+  "artista": "Various artists",
+  "titulo": "Steel Rumours: The Songs of Fleetwood Mac Reforged in Metal",
+  "motivo": "clasificación: recopilatorio de varios artistas u homenaje",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-20"
+ },
+ {
   "artista": "Various Artists",
   "titulo": "The Long Memory: 20 Years of Free Dirt Records",
   "motivo": "clasificación: recopilatorio de varios artistas u homenaje",
   "fuentes": [
    "scm_radar"
+  ],
+  "fecha": "2026-11-06"
+ },
+ {
+  "artista": "Various artists",
+  "titulo": "Heart of Gold: The Songs of Neil Young, Vol. 2: Out of the Blue",
+  "motivo": "clasificación: recopilatorio de varios artistas u homenaje",
+  "fuentes": [
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-11-06"
  },
@@ -17911,6 +21189,33 @@
   "fecha": "2026-10-30"
  },
  {
+  "artista": "Various artists",
+  "titulo": "Clowns and Jugglers: The Songs of Syd Barrett",
+  "motivo": "clasificación: recopilatorio de varios artistas u homenaje",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-09"
+ },
+ {
+  "artista": "Various artists",
+  "titulo": "Keep the Fire Burning: Soul Sister Sides 1968-1982",
+  "motivo": "clasificación: recopilatorio de varios artistas u homenaje",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-09-18"
+ },
+ {
+  "artista": "Various artists",
+  "titulo": "No Static at All: A Journey Into AOR 1976-1986",
+  "motivo": "clasificación: recopilatorio de varios artistas u homenaje",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-09-18"
+ },
+ {
   "artista": "VARIOUS ARTISTS",
   "titulo": "No Static At All : A Journey Into AOR",
   "motivo": "clasificación: recopilatorio de varios artistas u homenaje",
@@ -17918,6 +21223,24 @@
    "getreadytorock"
   ],
   "fecha": "2026-09-06"
+ },
+ {
+  "artista": "Various Artists",
+  "titulo": "Flashing Echo: Lee 'Scratch' Perry Presents Jungle Lion, the Upsetter Singles 1973 – Chapter 2",
+  "motivo": "clasificación: recopilatorio de varios artistas u homenaje",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-08-14"
+ },
+ {
+  "artista": "Various artists",
+  "titulo": "Now Yearbook '99: Extra",
+  "motivo": "clasificación: recopilatorio de varios artistas u homenaje",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-08-07"
  },
  {
   "artista": "Various Artists",
@@ -17930,22 +21253,69 @@
   "fecha": "2026-07-31"
  },
  {
-  "artista": "Various Artists",
-  "titulo": "Just Look Inside the Cover – Songs of Pete Ham",
+  "artista": "Various artists",
+  "titulo": "Now 12\" 80s: 1987 – Part One",
   "motivo": "clasificación: recopilatorio de varios artistas u homenaje",
   "fuentes": [
-   "americanauk"
+   "ucr_lanzamientos"
   ],
-  "fecha": "2026-07-28"
+  "fecha": "2026-07-17"
  },
  {
-  "artista": "Various Artists",
-  "titulo": "Armagideon Time – When Punk Met Dub (1978-1984)",
+  "artista": "Various artists",
+  "titulo": "Now Yearbook: '60s Vol. 3 – 1965-1966",
   "motivo": "clasificación: recopilatorio de varios artistas u homenaje",
   "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-07-10"
+ },
+ {
+  "artista": "Various artists",
+  "titulo": "Now Yearbook: '72 – Extra",
+  "motivo": "clasificación: recopilatorio de varios artistas u homenaje",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-07-03"
+ },
+ {
+  "artista": "Various artists",
+  "titulo": "Armagideon Time: When Punk Met Dub 1978-1984",
+  "motivo": "clasificación: recopilatorio de varios artistas u homenaje",
+  "fuentes": [
+   "ucr_lanzamientos",
    "louderthanwar"
   ],
-  "fecha": "2026-06-25"
+  "fecha": "2026-06-26"
+ },
+ {
+  "artista": "Various artists",
+  "titulo": "Remix | Remodel: The Vince Clarke Remixes",
+  "motivo": "clasificación: recopilatorio de varios artistas u homenaje",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-06-26"
+ },
+ {
+  "artista": "Various artists",
+  "titulo": "Ride the Rainbow: The Ultimate Tribute to Ritchie Blackmore’s Rainbow",
+  "motivo": "clasificación: recopilatorio de varios artistas u homenaje",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-06-26"
+ },
+ {
+  "artista": "Various artists",
+  "titulo": "Just Look Inside the Cover: Songs of Pete Ham",
+  "motivo": "clasificación: recopilatorio de varios artistas u homenaje",
+  "fuentes": [
+   "ucr_lanzamientos",
+   "americanauk"
+  ],
+  "fecha": "2026-06-19"
  },
  {
   "artista": "Various Artists",
@@ -17993,6 +21363,51 @@
   "fecha": "2026-05-01"
  },
  {
+  "artista": "Various artists",
+  "titulo": "Just Tell Me You Love Me: A Tribute to Fleetwood Mac",
+  "motivo": "clasificación: recopilatorio de varios artistas u homenaje",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17"
+ },
+ {
+  "artista": "Various artists",
+  "titulo": "Rock and Roll Doctor: Lowell George Tribute",
+  "motivo": "clasificación: recopilatorio de varios artistas u homenaje",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17"
+ },
+ {
+  "artista": "Various artists",
+  "titulo": "Changing My Scene: Art Music and the Beatles, from Stockhausen to the Goons",
+  "motivo": "clasificación: recopilatorio de varios artistas u homenaje",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-03-27"
+ },
+ {
+  "artista": "Various artists",
+  "titulo": "HELP2",
+  "motivo": "clasificación: recopilatorio de varios artistas u homenaje",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-03-06"
+ },
+ {
+  "artista": "Various artists",
+  "titulo": "Soul to Soul: Music From the Original Soundtrack",
+  "motivo": "clasificación: recopilatorio de varios artistas u homenaje",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-03-06"
+ },
+ {
   "artista": "Various Artists",
   "titulo": "The Gray House",
   "motivo": "clasificación: recopilatorio de varios artistas u homenaje",
@@ -18012,6 +21427,42 @@
  },
  {
   "artista": "Various artists",
+  "titulo": "This Can't Be Today: A Trip Through the US Psychedelic Underground 1977-1988",
+  "motivo": "clasificación: recopilatorio de varios artistas u homenaje",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-02-13"
+ },
+ {
+  "artista": "Various artists",
+  "titulo": "Surrender to the Rhythm: The London Pub Rock Scene of the Seventies",
+  "motivo": "clasificación: recopilatorio de varios artistas u homenaje",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-02-06"
+ },
+ {
+  "artista": "Various artists",
+  "titulo": "Highways of Diamonds: Black America Sings Bob Dylan",
+  "motivo": "clasificación: recopilatorio de varios artistas u homenaje",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30"
+ },
+ {
+  "artista": "Various artists",
+  "titulo": "Little Bangers From Richard Hawley’s Jukebox, Volume 2",
+  "motivo": "clasificación: recopilatorio de varios artistas u homenaje",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30"
+ },
+ {
+  "artista": "Various artists",
   "titulo": "Stranger Things 5 (Soundtrack from the Netflix Series)",
   "motivo": "clasificación: recopilatorio de varios artistas u homenaje",
   "fuentes": [
@@ -18024,6 +21475,7 @@
   "titulo": "Keep Me In Your Heart: The Songs of Warren Zevon",
   "motivo": "clasificación: recopilatorio de varios artistas u homenaje",
   "fuentes": [
+   "ucr_lanzamientos",
    "pauseandplay"
   ],
   "fecha": "2026-01-23"
@@ -18658,6 +22110,7 @@
   "motivo": "clasificación: solo subgéneros frontera y fuente mixta",
   "fuentes": [
    "wikipedia",
+   "yearendlists",
    "quietus"
   ],
   "fecha": "2026-08-28",
@@ -18872,6 +22325,7 @@
   "titulo": "Somewhere Good",
   "motivo": "clasificación: solo subgéneros frontera y fuente mixta",
   "fuentes": [
+   "yearendlists",
    "radar_musicbrainz"
   ],
   "fecha": "2026-06-05",
@@ -18882,7 +22336,10 @@
    "experimental",
    "jazz",
    "minimalism",
-   "trip hop"
+   "trip hop",
+   "Electronic",
+   "Experimental",
+   "Bristol"
   ]
  },
  {
@@ -18906,7 +22363,8 @@
   "titulo": "Detour",
   "motivo": "clasificación: solo subgéneros frontera y fuente mixta",
   "fuentes": [
-   "wikipedia"
+   "wikipedia",
+   "yearendlists"
   ],
   "fecha": "2026-05-29",
   "etiquetas": [
@@ -18948,7 +22406,8 @@
   "titulo": "Inferno",
   "motivo": "clasificación: solo subgéneros frontera y fuente mixta",
   "fuentes": [
-   "wikipedia"
+   "wikipedia",
+   "yearendlists"
   ],
   "fecha": "2026-05-28",
   "etiquetas": [
@@ -19014,6 +22473,7 @@
   "motivo": "clasificación: solo subgéneros frontera y fuente mixta",
   "fuentes": [
    "wikipedia",
+   "yearendlists",
    "radar_musicbrainz",
    "radar_deezer"
   ],
@@ -19044,11 +22504,28 @@
   ]
  },
  {
+  "artista": "The Sleeves",
+  "titulo": "The Sleeves",
+  "motivo": "clasificación: solo subgéneros frontera y fuente mixta",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-05-08",
+  "etiquetas": [
+   "Experimental",
+   "Jack Cooper",
+   "Modern Nature",
+   "Tara Cunningham",
+   "London"
+  ]
+ },
+ {
   "artista": "Setting",
   "titulo": "Setting",
   "motivo": "clasificación: solo subgéneros frontera y fuente mixta",
   "fuentes": [
    "wikipedia",
+   "yearendlists",
    "louder"
   ],
   "fecha": "2026-04-24",
@@ -19523,6 +23000,18 @@
   ]
  },
  {
+  "artista": "Bonner Kramer and Thurston Moore",
+  "titulo": "They Came Like Swallows – Seven Requiems for the Children of Gaza",
+  "motivo": "clasificación: solo subgéneros frontera y fuente mixta",
+  "fuentes": [
+   "wikipedia"
+  ],
+  "fecha": "2026-05-01",
+  "etiquetas": [
+   "Ambient, avant-rock"
+  ]
+ },
+ {
   "artista": "Fatt Max",
   "titulo": "JD & Me",
   "motivo": "clasificación: solo subgéneros frontera y fuente mixta",
@@ -19542,6 +23031,7 @@
   "motivo": "clasificación: solo subgéneros frontera y fuente mixta",
   "fuentes": [
    "wikipedia",
+   "yearendlists",
    "louderthanwar"
   ],
   "fecha": "2026-04-03",
@@ -20677,9 +24167,22 @@
   "titulo": "Friends That I Don't Like",
   "motivo": "idioma ces",
   "fuentes": [
-   "wikipedia"
+   "wikipedia",
+   "yearendlists"
   ],
   "fecha": "2026-10-02",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Sněť",
+  "titulo": "V bažinách vědomí",
+  "motivo": "idioma ces",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-12",
   "familia": [
    "todas"
   ]
@@ -20865,6 +24368,30 @@
   ]
  },
  {
+  "artista": "Dominique A",
+  "titulo": "Spirales",
+  "motivo": "idioma fra",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-25",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Les Louanges",
+  "titulo": "Alouette!",
+  "motivo": "idioma fra",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-09-22",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
   "artista": "Thy Catafalque",
   "titulo": "XIII: Sárga erdő",
   "motivo": "idioma hun",
@@ -20922,7 +24449,8 @@
   "motivo": "idioma jpn",
   "fuentes": [
    "loudwire",
-   "wikipedia"
+   "wikipedia",
+   "yearendlists"
   ],
   "fecha": "2026-09-04",
   "familia": [
@@ -21000,6 +24528,18 @@
    "pauseandplay"
   ],
   "fecha": "2026-11-13",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Bacht’n de Vulle Moane",
+  "titulo": "Verdwazing Der Dwazen",
+  "motivo": "idioma nld",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-12",
   "familia": [
    "todas"
   ]
@@ -21285,15 +24825,269 @@
   ]
  },
  {
+  "artista": "Dusty Springfield",
+  "titulo": "You Don't Have to Say You Love Me",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1966",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Jefferson Airplane",
+  "titulo": "Jefferson Airplane Takes Off",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1966-08-15",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "The Who",
+  "titulo": "A Quick One",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1966-12-03",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "The Velvet Underground",
+  "titulo": "Loaded",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1970-09",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Janis Joplin",
+  "titulo": "Pearl",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1971-01",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Pink Floyd",
+  "titulo": "Meddle",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1971-10-30",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "The Sensational Alex Harvey Band",
+  "titulo": "Framed",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1972",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Nektar",
+  "titulo": "A Tab in the Ocean",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1972",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-09-25",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Joni Mitchell",
+  "titulo": "For the Roses",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1972-10",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Yes",
+  "titulo": "Tales From Topographic Oceans",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1973-12",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Bee Gees",
+  "titulo": "You Should Be Dancing",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1976",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-02-27",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Bob Dylan",
+  "titulo": "Desire",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1976-01-05",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "T. Rex",
+  "titulo": "Futuristic Dragon",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1976-01-30",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Status Quo",
+  "titulo": "Blue for You",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1976-03-20",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Billy Joel",
+  "titulo": "Turnstiles",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1976-05-19",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
   "artista": "Judas Priest",
   "titulo": "The Best Of Judas Priest",
   "motivo": "no es nuevo: MusicBrainz lo fecha el 1977",
   "fuentes": [
-   "loudwire"
+   "loudwire",
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-06-19",
   "familia": [
-   "hardrock"
+   "hardrock",
+   "todas"
+  ]
+ },
+ {
+  "artista": "Pierre Moerlen's Gong",
+  "titulo": "Downwind",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1979",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-03-06",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Kirsty MacColl",
+  "titulo": "Desperate Character",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1981-06",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Stevie Nicks",
+  "titulo": "Bella Donna",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1981-07-27",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Style Council",
+  "titulo": "Cafe Bleu",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1984-03-23",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-05-15",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Stewart Copeland",
+  "titulo": "The Rhythmatist",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1985",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Bryan Ferry",
+  "titulo": "Boys and Girls",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1985-06-03",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-17",
+  "familia": [
+   "todas"
   ]
  },
  {
@@ -21304,6 +25098,78 @@
    "radar_musicbrainz"
   ],
   "fecha": "2026-11-20",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Violent Femmes",
+  "titulo": "The Blind Leading the Naked",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1986",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Black Sabbath Featuring Tony Iommi",
+  "titulo": "Seventh Star",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1986-01-28",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Judas Priest",
+  "titulo": "Turbo",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1986-04-14",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Peter Gabriel",
+  "titulo": "Sledgehammer",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1986-04-25",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "The Cure",
+  "titulo": "Boys Don't Cry [86 Mix]",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1986-04-25",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-24",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "New Order",
+  "titulo": "Brotherhood",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1986-09",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-17",
   "familia": [
    "todas"
   ]
@@ -21321,6 +25187,90 @@
   ]
  },
  {
+  "artista": "Simple Minds",
+  "titulo": "Street Fighting Years",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1989-05-02",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Van Morrison",
+  "titulo": "The Best of Van Morrison",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1990-01",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-11",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Motley Crue",
+  "titulo": "Decade of Decadence '81-'91",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1991-10-01",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Genesis",
+  "titulo": "Land of Confusion",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1992",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "INXS",
+  "titulo": "Welcome to Wherever You Are",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1992-08-04",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Frank Black",
+  "titulo": "Teenager of the Year",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1994-05-20",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "The Fall",
+  "titulo": "Cerebral Caustic",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1995-02-27",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-08-28",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
   "artista": "John Prine",
   "titulo": "Lost Dogs & Mixed Blessings",
   "motivo": "no es nuevo: MusicBrainz lo fecha el 1995-04-04",
@@ -21330,6 +25280,90 @@
   "fecha": null,
   "familia": [
    "country"
+  ]
+ },
+ {
+  "artista": "Megadeth",
+  "titulo": "Hidden Treasures",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1995-04-26",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Steely Dan",
+  "titulo": "Alive in America",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1995-10-17",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Pulp",
+  "titulo": "Different Class",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1995-10-26",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Tool",
+  "titulo": "untitled",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1996",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Def Leppard",
+  "titulo": "Slang",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1996-05-10",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Suede",
+  "titulo": "Coming Up",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1996-07-26",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "The Offspring",
+  "titulo": "Ixnay on the Hombre",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1997-02-05",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-17",
+  "familia": [
+   "todas"
   ]
  },
  {
@@ -21345,6 +25379,66 @@
   ]
  },
  {
+  "artista": "Ian Dury",
+  "titulo": "Mr. Love Pants",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1998-06-29",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Creed",
+  "titulo": "Human Clay",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1999-07-24",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Misfits",
+  "titulo": "Famous Monsters",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1999-09-05",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Joe Strummer and the Mescaleros",
+  "titulo": "Global a Go-Go",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2001-07-16",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Camper Van Beethoven",
+  "titulo": "Tusk",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2002-07-13",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
   "artista": "A Static Lullaby",
   "titulo": "...And Don't Forget To Breathe",
   "motivo": "no es nuevo: MusicBrainz lo fecha el 2003-01-28",
@@ -21354,6 +25448,18 @@
   "fecha": "2026-05-15",
   "familia": [
    "hardrock"
+  ]
+ },
+ {
+  "artista": "Bruce Kulick",
+  "titulo": "Transformer",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2003-04",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
   ]
  },
  {
@@ -21405,6 +25511,42 @@
   ]
  },
  {
+  "artista": "Mark Knopfler and Emmylou Harris",
+  "titulo": "All the Roadrunning",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2006-04-24",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "New York Dolls",
+  "titulo": "One Day It Will Please Us to Remember Even This",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2006-07-24",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Lindsey Buckingham",
+  "titulo": "Under the Skin",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2006-10-03",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
   "artista": "Asleep At The Wheel",
   "titulo": "Live From Austin, TX",
   "motivo": "no es nuevo: MusicBrainz lo fecha el 2006-11-10",
@@ -21414,6 +25556,42 @@
   "fecha": null,
   "familia": [
    "country"
+  ]
+ },
+ {
+  "artista": "Wire",
+  "titulo": "Read & Burn 03",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2007-11-05",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Porcupine Tree",
+  "titulo": "We Lost the Skyline",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2008-02-18",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Various artists",
+  "titulo": "Stax Does the Beatles",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2008-03-25",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-06-26",
+  "familia": [
+   "todas"
   ]
  },
  {
@@ -21465,6 +25643,18 @@
   ]
  },
  {
+  "artista": "Brian Setzer Orchestra",
+  "titulo": "Christmas Comes Alive!",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2010-10-12",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
   "artista": "Dirty Three",
   "titulo": "Ulterior Motives",
   "motivo": "no es nuevo: MusicBrainz lo fecha el 2012",
@@ -21478,6 +25668,30 @@
   ]
  },
  {
+  "artista": "Rush",
+  "titulo": "untitled",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2012-03-31",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "The Cult",
+  "titulo": "Weapon of Choice",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2012-10-16",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
   "artista": "Arlo McKinley",
   "titulo": "Arlo McKinley & The Lonesome Sound",
   "motivo": "no es nuevo: MusicBrainz lo fecha el 2014-04-19",
@@ -21487,6 +25701,54 @@
   "fecha": null,
   "familia": [
    "country"
+  ]
+ },
+ {
+  "artista": "Frank Zappa",
+  "titulo": "ZAPPAtite: Frank Zappa's Tastiest Tracks",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2016-05-27",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-07-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Jerry Garcia Band",
+  "titulo": "GarciaLive Volume Eight: November 23rd, 1991 Bradley Center",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2017-03-10",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Jeff Beck",
+  "titulo": "Live at the Hollywood Bowl",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2017-10-06",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-08-28",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "R.E.M.",
+  "titulo": "R.E.M. at the BBC",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2018-10-19",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-03-06",
+  "familia": [
+   "todas"
   ]
  },
  {
@@ -21511,6 +25773,18 @@
   "fecha": "2026-11-19",
   "familia": [
    "rockmetal"
+  ]
+ },
+ {
+  "artista": "Various artists",
+  "titulo": "Box of Pin-Ups: The British Sounds of 1965",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2021-11-12",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-03-06",
+  "familia": [
+   "todas"
   ]
  },
  {
@@ -21694,6 +25968,18 @@
   ]
  },
  {
+  "artista": "Various artists",
+  "titulo": "March of the Flower Children: The American Sounds of 1967",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2023-08-11",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-02-06",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
   "artista": "Sons of Town Hall",
   "titulo": "Of Ghosts and Gods",
   "motivo": "no es nuevo: MusicBrainz lo fecha el 2024",
@@ -21734,9 +26020,34 @@
   "titulo": "Your Day Will Come",
   "motivo": "no es nuevo: MusicBrainz lo fecha el 2024-04-19",
   "fuentes": [
-   "wikipedia"
+   "wikipedia",
+   "yearendlists"
   ],
   "fecha": "2026-06-26",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "UFO",
+  "titulo": "Covenant + Sharks",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2024-04-19",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-09-04",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Peter Gabriel",
+  "titulo": "In the Big Room",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2024-04-24",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-03-13",
   "familia": [
    "todas"
   ]
@@ -21763,6 +26074,18 @@
   "fecha": null,
   "familia": [
    "hardrock"
+  ]
+ },
+ {
+  "artista": "Lee 'Scratch' Perry and Friends",
+  "titulo": "People Funny Boy: The Upsetter Singles 1968-1969",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2024-08-16",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-02",
+  "familia": [
+   "todas"
   ]
  },
  {
@@ -21890,9 +26213,34 @@
   "titulo": "Kiss the Beast",
   "motivo": "no es nuevo: MusicBrainz lo fecha el 2025",
   "fuentes": [
-   "wikipedia"
+   "wikipedia",
+   "yearendlists"
   ],
   "fecha": "2026-01-30",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Dominique Fils-Aimé",
+  "titulo": "My World Is the Sun",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2025",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-09-22",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Talking Heads",
+  "titulo": "Tentative Decisions: Demos & Live",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2025",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-03-06",
   "familia": [
    "todas"
   ]
@@ -21907,6 +26255,18 @@
   "fecha": "2026-01-02",
   "familia": [
    "hardrock"
+  ]
+ },
+ {
+  "artista": "Dagmar Zuniga",
+  "titulo": "in filth your mystery is kingdom / far smile peasant in yellow music",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2025-01-08",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-10",
+  "familia": [
+   "todas"
   ]
  },
  {
@@ -21982,6 +26342,66 @@
   ]
  },
  {
+  "artista": "Catherine Leduc",
+  "titulo": "Les jours où il neige à tous les postes",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2025-04-18",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-09-22",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Propagandhi",
+  "titulo": "At Peace",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2025-05-02",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-09-22",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "PUP",
+  "titulo": "Who Will Look After the Dogs?",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2025-05-02",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-09-22",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Lou-Adriane Cassidy",
+  "titulo": "Triste Animal",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2025-05-06",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-09-22",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Men I Trust",
+  "titulo": "Equus Caballus",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2025-05-06",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-09-22",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
   "artista": "Deb Never",
   "titulo": "Arcade",
   "motivo": "no es nuevo: MusicBrainz lo fecha el 2025-05-08",
@@ -21989,6 +26409,30 @@
    "wikipedia"
   ],
   "fecha": "2026-05-08",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Foxwarren",
+  "titulo": "2",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2025-05-30",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-09-22",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Nadah El Shazly",
+  "titulo": "Laini Tani",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2025-06-06",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-09-22",
   "familia": [
    "todas"
   ]
@@ -22003,6 +26447,18 @@
   "fecha": null,
   "familia": [
    "country"
+  ]
+ },
+ {
+  "artista": "Tami Neilson",
+  "titulo": "Neon Cowgirl",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2025-07-11",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-09-22",
+  "familia": [
+   "todas"
   ]
  },
  {
@@ -22030,6 +26486,30 @@
   ]
  },
  {
+  "artista": "No Joy",
+  "titulo": "Bugland",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2025-08-08",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-09-22",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Peter Gabriel",
+  "titulo": "Live at WOMAD 1982",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2025-08-08",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-05-08",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
   "artista": "Ded",
   "titulo": "Resent",
   "motivo": "no es nuevo: MusicBrainz lo fecha el 2025-08-15",
@@ -22042,11 +26522,24 @@
   ]
  },
  {
+  "artista": "Kaytranada",
+  "titulo": "Ain't No Damn Way!",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2025-08-15",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-09-22",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
   "artista": "Way Dynamic",
   "titulo": "Massive Shoe",
   "motivo": "no es nuevo: MusicBrainz lo fecha el 2025-08-22",
   "fuentes": [
-   "wikipedia"
+   "wikipedia",
+   "yearendlists"
   ],
   "fecha": "2026-10-02",
   "familia": [
@@ -22063,6 +26556,67 @@
   "fecha": "2026-10-02",
   "familia": [
    "country"
+  ]
+ },
+ {
+  "artista": "The Beaches",
+  "titulo": "No Hard Feelings",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2025-08-29",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-09-22",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "The Alarm",
+  "titulo": "Transformation",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2025-08-29",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-05-29",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Suede",
+  "titulo": "Antidepressants",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2025-09-05",
+  "fuentes": [
+   "ucr_lanzamientos",
+   "yearendlists"
+  ],
+  "fecha": "2026-10-22",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "JayWood",
+  "titulo": "Leo Negro",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2025-09-05",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-09-22",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Rochelle Jordan",
+  "titulo": "Through the Wall",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2025-09-26",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-09-22",
+  "familia": [
+   "todas"
   ]
  },
  {
@@ -22099,6 +26653,78 @@
   "fecha": "2025-11-11",
   "familia": [
    "country"
+  ]
+ },
+ {
+  "artista": "Mariel Buckley",
+  "titulo": "Strange Trip Ahead",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2025-10-17",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-09-22",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Lily Allen",
+  "titulo": "West End Girl",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2025-10-24",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-10",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Begonia",
+  "titulo": "Fantasy Life",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2025-10-24",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-09-22",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Julianna Riolino",
+  "titulo": "Echo in the Dust",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2025-10-24",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-09-22",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Ouri",
+  "titulo": "Daisy Cutter",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2025-10-24",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-09-22",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Snocaps",
+  "titulo": "Snocaps",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2025-10-31",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-10",
+  "familia": [
+   "todas"
   ]
  },
  {
@@ -22198,6 +26824,30 @@
   ]
  },
  {
+  "artista": "Home Front",
+  "titulo": "Watch It Die",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2025-11-14",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-09-22",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "De La Soul",
+  "titulo": "Cabin in the Sky",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2025-11-21",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-10",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
   "artista": "Jim Lauderdale",
   "titulo": "Country Super Hits Volume 2",
   "motivo": "no es nuevo: MusicBrainz lo fecha el 2025-12-05",
@@ -22208,6 +26858,18 @@
   "fecha": "2026-03-27",
   "familia": [
    "country",
+   "todas"
+  ]
+ },
+ {
+  "artista": "Dove Ellis",
+  "titulo": "Blizzard",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2025-12-05",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-10",
+  "familia": [
    "todas"
   ]
  },
@@ -22276,7 +26938,8 @@
   "titulo": "Here Because of Hope",
   "motivo": "otro género (según MusicBrainz: afrobeat, jazz, calypso)",
   "fuentes": [
-   "wikipedia"
+   "wikipedia",
+   "yearendlists"
   ],
   "fecha": "2026-09-18",
   "familia": [
@@ -22488,6 +27151,18 @@
   ]
  },
  {
+  "artista": "Max Richter",
+  "titulo": "While the Flood Rages",
+  "motivo": "otro género (según MusicBrainz: classical, modern classical, ambient)",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-10",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
   "artista": "Fakemink",
   "titulo": "The Boy Who Cried Terrified",
   "motivo": "otro género (según MusicBrainz: cloud rap, hip hop, cloud rap)",
@@ -22603,6 +27278,18 @@
    "wikipedia"
   ],
   "fecha": "2026-09-11",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "The Womack Sisters",
+  "titulo": "The Womack Sisters",
+  "motivo": "otro género (según MusicBrainz: contemporary r&b, r&b, soul)",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-10",
   "familia": [
    "todas"
   ]
@@ -22933,6 +27620,18 @@
   ]
  },
  {
+  "artista": "Xylitol",
+  "titulo": "Blumenfantasie",
+  "motivo": "otro género (según MusicBrainz: electronic, electronic)",
+  "fuentes": [
+   "shfl"
+  ],
+  "fecha": null,
+  "familia": [
+   "todas"
+  ]
+ },
+ {
   "artista": "Gold Panda",
   "titulo": "Ton Up",
   "motivo": "otro género (según MusicBrainz: electronic, electronic, merge-recordings)",
@@ -22993,6 +27692,18 @@
   ]
  },
  {
+  "artista": "Kojey Radical",
+  "titulo": "Don't Look Down",
+  "motivo": "otro género (según MusicBrainz: electronic, grime, leftfield)",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-10-22",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
   "artista": "Ryan Hemsworth",
   "titulo": "Numbskull",
   "motivo": "otro género (según MusicBrainz: electronic, hip hop, electronic)",
@@ -23021,7 +27732,8 @@
   "titulo": "Butterfly",
   "motivo": "otro género (según MusicBrainz: electronic, house, electronic)",
   "fuentes": [
-   "wikipedia"
+   "wikipedia",
+   "yearendlists"
   ],
   "fecha": "2026-02-06",
   "familia": [
@@ -23153,9 +27865,22 @@
   "titulo": "Cerulean",
   "motivo": "otro género (según MusicBrainz: electropop, hyperpop, electropop)",
   "fuentes": [
-   "wikipedia"
+   "wikipedia",
+   "yearendlists"
   ],
   "fecha": "2026-02-13",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Slash Need",
+  "titulo": "Sit & Grin",
+  "motivo": "otro género (según MusicBrainz: electropunk, electropunk)",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-09-22",
   "familia": [
    "todas"
   ]
@@ -23206,6 +27931,19 @@
    "bandcampdaily"
   ],
   "fecha": "2026-06-05",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "SML",
+  "titulo": "Spontaneous Music Live",
+  "motivo": "otro género (según MusicBrainz: free improvisation, jazz, jazz fusion)",
+  "fuentes": [
+   "shfl",
+   "yearendlists"
+  ],
+  "fecha": "2026-11-10",
   "familia": [
    "todas"
   ]
@@ -23276,7 +28014,8 @@
   "motivo": "otro género (según MusicBrainz: hip hop, hip hop)",
   "fuentes": [
    "pauseandplay",
-   "wikipedia"
+   "wikipedia",
+   "yearendlists"
   ],
   "fecha": "2026-11-06",
   "familia": [
@@ -23375,6 +28114,30 @@
    "bandcampdaily"
   ],
   "fecha": "2026-05-08",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Liim",
+  "titulo": "A Sunflower Garden in Harlem Is Hard to Find",
+  "motivo": "otro género (según MusicBrainz: hip hop, hip hop)",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-27",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Shad",
+  "titulo": "Start Anew",
+  "motivo": "otro género (según MusicBrainz: hip hop, hip hop, canadian hip hop)",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-09-22",
   "familia": [
    "todas"
   ]
@@ -23512,6 +28275,18 @@
   ]
  },
  {
+  "artista": "Dave",
+  "titulo": "The Boy Who Played the Harp",
+  "motivo": "otro género (según MusicBrainz: hip hop, uk drill, hip hop)",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-10-22",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
   "artista": "Aaron Hibell",
   "titulo": "Synchronicity",
   "motivo": "otro género (según MusicBrainz: house, house)",
@@ -23596,6 +28371,18 @@
   ]
  },
  {
+  "artista": "Bruford",
+  "titulo": "Feels Good to Me",
+  "motivo": "otro género (según MusicBrainz: jazz fusion, jazz fusion)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
   "artista": "Cindy Blackman Santana",
   "titulo": "Coherence",
   "motivo": "otro género (según MusicBrainz: jazz, jazz fusion, jazz)",
@@ -23625,7 +28412,8 @@
   "titulo": "Of the Earth",
   "motivo": "otro género (según MusicBrainz: jazz, jazz)",
   "fuentes": [
-   "wikipedia"
+   "wikipedia",
+   "yearendlists"
   ],
   "fecha": "2026-03-06",
   "familia": [
@@ -23685,7 +28473,8 @@
   "titulo": "Emotional Junglist",
   "motivo": "otro género (según MusicBrainz: jungle, contemporary r&b, jungle)",
   "fuentes": [
-   "wikipedia"
+   "wikipedia",
+   "yearendlists"
   ],
   "fecha": "2026-07-17",
   "familia": [
@@ -24077,6 +28866,18 @@
   ]
  },
  {
+  "artista": "Olivia Dean",
+  "titulo": "The Art of Loving",
+  "motivo": "otro género (según MusicBrainz: neo soul, pop soul, pop)",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-10-22",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
   "artista": "Morten Harket",
   "titulo": "Human Grace",
   "motivo": "otro género (según MusicBrainz: norwegian)",
@@ -24087,6 +28888,18 @@
   "fecha": "2026-11-27",
   "familia": [
    "synthdark",
+   "todas"
+  ]
+ },
+ {
+  "artista": "Zager and Evans",
+  "titulo": "In the Year 2525: The RCA Masters 1969-1970",
+  "motivo": "otro género (según MusicBrainz: pop, american, pop)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "familia": [
    "todas"
   ]
  },
@@ -24231,6 +29044,18 @@
    "wikipedia"
   ],
   "fecha": "2026-06-05",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Jade",
+  "titulo": "That's Showbiz Baby!",
+  "motivo": "otro género (según MusicBrainz: pop, pop)",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-10-22",
   "familia": [
    "todas"
   ]
@@ -24424,6 +29249,30 @@
    "wikipedia"
   ],
   "fecha": "2026-05-22",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Bunny Wailer",
+  "titulo": "Rock 'N' Groove",
+  "motivo": "otro género (según MusicBrainz: reggae, reggae)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Ziggy Marley",
+  "titulo": "Brightside",
+  "motivo": "otro género (según MusicBrainz: reggae, reggae, nepo baby)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-05-15",
   "familia": [
    "todas"
   ]
@@ -24958,6 +29807,7 @@
   "titulo": "Comes in Waves",
   "motivo": "otro género (según la descripción de la fuente)",
   "fuentes": [
+   "ucr_lanzamientos",
    "wikipedia"
   ],
   "fecha": "2026-08-14",
@@ -25078,7 +29928,8 @@
   "titulo": "Popstar",
   "motivo": "otro género (según la descripción de la fuente)",
   "fuentes": [
-   "wikipedia"
+   "wikipedia",
+   "yearendlists"
   ],
   "fecha": "2026-09-25",
   "familia": [
@@ -25186,7 +30037,8 @@
   "titulo": "Tragic Magic",
   "motivo": "otro género (según la descripción de la fuente)",
   "fuentes": [
-   "wikipedia"
+   "wikipedia",
+   "yearendlists"
   ],
   "fecha": "2026-01-16",
   "familia": [
@@ -25210,6 +30062,7 @@
   "titulo": "After Hours",
   "motivo": "otro género (según la descripción de la fuente)",
   "fuentes": [
+   "ucr_lanzamientos",
    "wikipedia"
   ],
   "fecha": "2026-01-16",
@@ -25306,7 +30159,8 @@
   "titulo": "Xavier",
   "motivo": "otro género (según la descripción de la fuente)",
   "fuentes": [
-   "wikipedia"
+   "wikipedia",
+   "yearendlists"
   ],
   "fecha": "2026-01-30",
   "familia": [
@@ -25390,7 +30244,8 @@
   "titulo": "To Whom This May Concern",
   "motivo": "otro género (según la descripción de la fuente)",
   "fuentes": [
-   "wikipedia"
+   "wikipedia",
+   "yearendlists"
   ],
   "fecha": "2026-02-13",
   "familia": [
@@ -25522,7 +30377,8 @@
   "titulo": "Autechre Guitar",
   "motivo": "otro género (según la descripción de la fuente)",
   "fuentes": [
-   "wikipedia"
+   "wikipedia",
+   "yearendlists"
   ],
   "fecha": "2026-02-27",
   "familia": [
@@ -25546,7 +30402,8 @@
   "titulo": "I Know You're Hurting, Everyone Is Hurting, Everyone Is Trying, You Have Got to Try",
   "motivo": "otro género (según la descripción de la fuente)",
   "fuentes": [
-   "wikipedia"
+   "wikipedia",
+   "yearendlists"
   ],
   "fecha": "2026-03-06",
   "familia": [
@@ -25607,6 +30464,7 @@
   "titulo": "Thirteen",
   "motivo": "otro género (según la descripción de la fuente)",
   "fuentes": [
+   "ucr_lanzamientos",
    "wikipedia"
   ],
   "fecha": "2026-03-13",
@@ -25631,7 +30489,8 @@
   "titulo": "Girlfriend",
   "motivo": "otro género (según la descripción de la fuente)",
   "fuentes": [
-   "wikipedia"
+   "wikipedia",
+   "yearendlists"
   ],
   "fecha": "2026-03-20",
   "familia": [
@@ -25679,7 +30538,8 @@
   "titulo": "U",
   "motivo": "otro género (según la descripción de la fuente)",
   "fuentes": [
-   "wikipedia"
+   "wikipedia",
+   "yearendlists"
   ],
   "fecha": "2026-03-20",
   "familia": [
@@ -25715,7 +30575,8 @@
   "titulo": "Honora",
   "motivo": "otro género (según la descripción de la fuente)",
   "fuentes": [
-   "wikipedia"
+   "wikipedia",
+   "yearendlists"
   ],
   "fecha": "2026-03-27",
   "familia": [
@@ -25907,7 +30768,8 @@
   "titulo": "Electric Love",
   "motivo": "otro género (según la descripción de la fuente)",
   "fuentes": [
-   "wikipedia"
+   "wikipedia",
+   "yearendlists"
   ],
   "fecha": "2026-05-08",
   "familia": [
@@ -25944,7 +30806,8 @@
   "titulo": "Dancing on the Wall",
   "motivo": "otro género (según la descripción de la fuente)",
   "fuentes": [
-   "wikipedia"
+   "wikipedia",
+   "yearendlists"
   ],
   "fecha": "2026-05-08",
   "familia": [
@@ -26076,7 +30939,8 @@
   "titulo": "Rumspringa",
   "motivo": "otro género (según la descripción de la fuente)",
   "fuentes": [
-   "wikipedia"
+   "wikipedia",
+   "yearendlists"
   ],
   "fecha": "2026-05-29",
   "familia": [
@@ -26163,6 +31027,18 @@
    "wikipedia"
   ],
   "fecha": "2026-06-26",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Alda Nova",
+  "titulo": "This Is Your Reality",
+  "motivo": "otro género (según la descripción de la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
   "familia": [
    "todas"
   ]
@@ -26282,11 +31158,13 @@
   "titulo": "Best of Our Possible Lives",
   "motivo": "reedición o formato especial (según la fuente)",
   "fuentes": [
-   "cst"
+   "cst",
+   "yearendlists"
   ],
   "fecha": "2026-10-16",
   "familia": [
-   "country"
+   "country",
+   "todas"
   ]
  },
  {
@@ -26330,11 +31208,13 @@
   "titulo": "Queen: Budapest",
   "motivo": "reedición o formato especial (según la fuente)",
   "fuentes": [
-   "fireworks"
+   "fireworks",
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-11-06",
   "familia": [
-   "hardrock"
+   "hardrock",
+   "todas"
   ]
  },
  {
@@ -27973,6 +32853,20 @@
   ]
  },
  {
+  "artista": "Sweet",
+  "titulo": "Live At The Capitol (Hannover 1991)",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "loudwire",
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-06-12",
+  "familia": [
+   "hardrock",
+   "todas"
+  ]
+ },
+ {
   "artista": "Down",
   "titulo": "Over The Under",
   "motivo": "reedición o formato especial (según la fuente)",
@@ -28085,11 +32979,13 @@
   "titulo": "The Answer",
   "motivo": "reedición o formato especial (según la fuente)",
   "fuentes": [
-   "loudwire"
+   "loudwire",
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-07-10",
   "familia": [
-   "hardrock"
+   "hardrock",
+   "todas"
   ]
  },
  {
@@ -28541,11 +33437,13 @@
   "titulo": "Weathered",
   "motivo": "reedición o formato especial (según la fuente)",
   "fuentes": [
-   "loudwire"
+   "loudwire",
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-11-20",
   "familia": [
-   "hardrock"
+   "hardrock",
+   "todas"
   ]
  },
  {
@@ -28645,6 +33543,750 @@
   ]
  },
  {
+  "artista": "George Martin",
+  "titulo": "Off the Beatle Track; Help!; ... And I Love Her",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-06",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Bon Iver",
+  "titulo": "22, A Million: 10th Anniversary Edition",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-20",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Elton John",
+  "titulo": "Rock of the Westies: 50th Anniversary Edition",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-20",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Marshall Tucker Band",
+  "titulo": "The Marshall Tucker Band: Expanded Edition",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-20",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Sex Pistols",
+  "titulo": "Filthy Lucre Live",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-20",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Staind",
+  "titulo": "Break the Cycle: 25th Anniversary Live",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Dead Milkmen",
+  "titulo": "Eat Your Paisley!: 40th Anniversary",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Fountains of Wayne",
+  "titulo": "Sky Full of Holes: 15th Anniversary Edition",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "USA For Africa",
+  "titulo": "We Are the World: 40th Anniversary Edition",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Paul McCartney",
+  "titulo": "The Boys of Dungeon Lane: Special Edition",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-09",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "John Fogerty",
+  "titulo": "Centerfield: Hall of Fame Edition",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-11",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Vertigo [Toto's Joseph Williams]",
+  "titulo": "Vertigo: XXX Anniversary Edition",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Hawkwind",
+  "titulo": "In Search of Space",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-02",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Tears for Fears",
+  "titulo": "The Seeds of Love",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-16",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Dire Straits",
+  "titulo": "On Every Street: 35th Anniversary",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "The Fall",
+  "titulo": "Ersatz GB: 15th Anniversary",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Phil Collins",
+  "titulo": "Dance Into the Light: 30th Anniversary",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Pretenders",
+  "titulo": "Get Close: 40th Anniversary",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "The Who",
+  "titulo": "My Generation: 60th Anniversary",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Van Halen",
+  "titulo": "A Different Kind of Truth",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-10-23",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Ben Folds Five",
+  "titulo": "Ben Folds Five: 30th Anniversary",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-09-04",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Neil Young",
+  "titulo": "Tonight's the Night",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-09-04",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Funkadelic",
+  "titulo": "Maggot Brain",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-09-11",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Pixies",
+  "titulo": "Bossanova; Trompe Le Monde",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-09-11",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Bob Seger",
+  "titulo": "Face the Promise: Expanded Edition",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-09-18",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Whitesnake",
+  "titulo": "Slide It In; Whitesnake; Slip of the Tongue",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-09-18",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Yes",
+  "titulo": "Magnification",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-09-18",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Linda Ronstadt",
+  "titulo": "Don't Cry Now; Prisoner in Disguise; Simple Dreams",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-08-07",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Roger Hodgson [Supertramp]",
+  "titulo": "In the Eye of the Storm; Hai Hai",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-08-21",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Ross Valory [Journey]",
+  "titulo": "All of the Above",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-08-21",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Ten Years After",
+  "titulo": "Cricklewood Green",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-08-28",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Chris Squire",
+  "titulo": "Fish Out of Water: The 50th Anniversary Remix",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-07-10",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Joni Mitchell",
+  "titulo": "Blue",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-07-10",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "My Chemical Romance",
+  "titulo": "Danger Days: The True Lives of the Fabulous Killjoys",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-07-10",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Donald Fagen",
+  "titulo": "Kamakiriad",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-07-24",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Echo and the Bunnymen",
+  "titulo": "Songs to Learn and Sing",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-07-24",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "The Who",
+  "titulo": "My Generation; Live at Leeds",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-07-24",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "War",
+  "titulo": "Greatest Hits",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-07-31",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "The Beau Brummels",
+  "titulo": "The Beau Brummels",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-06-05",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Billy Thorpe",
+  "titulo": "Children of the Sun",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-06-05",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Don Henley",
+  "titulo": "The End of the Innocence",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-06-05",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Audioslave",
+  "titulo": "Out of Exile",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-06-12",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Creedence Clearwater Revival",
+  "titulo": "Chronicle: The 20 Greatest Hits",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-06-12",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Supertramp",
+  "titulo": "Brother Where You Bound; Free as a Bird",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-06-19",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Emerson Lake and Powell",
+  "titulo": "Emerson, Lake and Powell",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-06-26",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "The Kinks",
+  "titulo": "Low Budget; Give the People What They Want",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-06-26",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Humble Pie",
+  "titulo": "As Safe As Yesterday Is; Town and Country",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-05-15",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Accept",
+  "titulo": "Russian Roulette",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-03",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Hawkwind",
+  "titulo": "Doremi Fasol Latido",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-03",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "A-Ha",
+  "titulo": "Analogue 20th Anniversary Deluxe Edition",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Mama Cass",
+  "titulo": "Dream a Little Dream: Expanded Edition",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Jerry Garcia",
+  "titulo": "Reflections: 50th Anniversary",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Sex Pistols",
+  "titulo": "Jubilee: 25th Anniversary Edition",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Bob Mould",
+  "titulo": "Body of Song: 20th Anniversary Expanded Edition",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "George Harrison",
+  "titulo": "Live in Japan",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-03-20",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Supertramp",
+  "titulo": "Even in the Quietest Moments; Breakfast in America; Famous Last Words",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-03-20",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Family [John Wetton]",
+  "titulo": "Bandstand",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-02-06",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Bryan Ferry",
+  "titulo": "The Jazz Age; Bitter-Sweet",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-02-27",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Van Der Graaf Generator",
+  "titulo": "Still Life",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-09",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "David Bowie",
+  "titulo": "Station to Station: 50th Anniversary",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-23",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Power Station",
+  "titulo": "The Power Station DLX",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-23",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Kiss",
+  "titulo": "Conquers Japan 1977; Love Gun and Alive II: 50th anniversary editions",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
   "artista": "Wishy",
   "titulo": "Wishy",
   "motivo": "sin fecha conocida",
@@ -28683,18 +34325,6 @@
  {
   "artista": "Old 97's",
   "titulo": "Drag It Up (Deluxe)",
-  "motivo": "sin fecha conocida",
-  "fuentes": [
-   "newwest"
-  ],
-  "fecha": null,
-  "familia": [
-   "country"
-  ]
- },
- {
-  "artista": "Widespread Panic",
-  "titulo": "Live From Austin, TX (Redux)",
   "motivo": "sin fecha conocida",
   "fuentes": [
    "newwest"
@@ -28801,6 +34431,54 @@
   ]
  },
  {
+  "artista": "Kali Malone, Lucy Railton, Stephen O'Malley",
+  "titulo": "Burning Song",
+  "motivo": "sin fecha conocida",
+  "fuentes": [
+   "shfl"
+  ],
+  "fecha": null,
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Kenny Segal, Open Mike Eagle",
+  "titulo": "Doomed!",
+  "motivo": "sin fecha conocida",
+  "fuentes": [
+   "shfl"
+  ],
+  "fecha": null,
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Panda Bear, Sonic Boom",
+  "titulo": "A ? of WHEN",
+  "motivo": "sin fecha conocida",
+  "fuentes": [
+   "shfl"
+  ],
+  "fecha": null,
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "READ MORE: 2026's Best Rock Albums",
+  "titulo": "So Far",
+  "motivo": "sin fecha conocida",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": null,
+  "familia": [
+   "todas"
+  ]
+ },
+ {
   "artista": "Various Artists",
   "titulo": "Old No.1 Revisited",
   "motivo": "tipo excluido: Compilation",
@@ -28832,11 +34510,13 @@
   "titulo": "The Bootleg Sounds of Marshall Crenshaw: 1984-87",
   "motivo": "tipo excluido: Compilation",
   "fuentes": [
-   "americanauk"
+   "americanauk",
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-11-23",
   "familia": [
-   "country"
+   "country",
+   "todas"
   ]
  },
  {
@@ -28845,7 +34525,8 @@
   "motivo": "tipo excluido: Compilation",
   "fuentes": [
    "americanauk",
-   "pauseandplay"
+   "pauseandplay",
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-11-20",
   "familia": [
@@ -28885,11 +34566,13 @@
   "titulo": "Psychedelic Selection",
   "motivo": "tipo excluido: Compilation",
   "fuentes": [
-   "loudwire"
+   "loudwire",
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-06-12",
   "familia": [
-   "hardrock"
+   "hardrock",
+   "todas"
   ]
  },
  {
@@ -28897,11 +34580,13 @@
   "titulo": "The Best Of Triumph",
   "motivo": "tipo excluido: Compilation",
   "fuentes": [
-   "loudwire"
+   "loudwire",
+   "ucr_lanzamientos"
   ],
   "fecha": "2026-06-12",
   "familia": [
-   "hardrock"
+   "hardrock",
+   "todas"
   ]
  },
  {
@@ -28946,6 +34631,7 @@
   "motivo": "tipo excluido: Compilation",
   "fuentes": [
    "loudwire",
+   "ucr_lanzamientos",
    "wikipedia"
   ],
   "fecha": "2026-09-04",
@@ -29008,6 +34694,7 @@
   "titulo": "Timeless",
   "motivo": "tipo excluido: Compilation",
   "fuentes": [
+   "ucr_lanzamientos",
    "wikipedia"
   ],
   "fecha": "2026-08-28",
@@ -29101,6 +34788,246 @@
   ]
  },
  {
+  "artista": "Ween",
+  "titulo": "Shinola, Vol. 2",
+  "motivo": "tipo excluido: Compilation",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-11-27",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Mogwai",
+  "titulo": "Happy Tears",
+  "motivo": "tipo excluido: Compilation",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Various artists",
+  "titulo": "Take America Back: The Fight Oligarchy Album",
+  "motivo": "tipo excluido: Compilation",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-12-18",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "David Bowie",
+  "titulo": "The Shel Talmy Recordings",
+  "motivo": "tipo excluido: Compilation",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-09-18",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Various artists",
+  "titulo": "A Strange Light From the East: Eastern Influenced Western Music 1965-72",
+  "motivo": "tipo excluido: Compilation",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-08-21",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Various artists",
+  "titulo": "Now Yearbook: 1971",
+  "motivo": "tipo excluido: Compilation",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-08-28",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Cowboy Junkies",
+  "titulo": "Open to Beauty: Best of the 21st Century",
+  "motivo": "tipo excluido: Compilation",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-06-05",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Pink Floyd",
+  "titulo": "8-Tracks",
+  "motivo": "tipo excluido: Compilation",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-06-05",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "George Thorogood and the Destroyers",
+  "titulo": "The Baddest Show on Earth",
+  "motivo": "tipo excluido: Compilation",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-06-12",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "The Knack",
+  "titulo": "Knackology: The Zen Recordings",
+  "motivo": "tipo excluido: Compilation",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-05-08",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Beach Boys",
+  "titulo": "The Pet Sounds Sessions Highlights",
+  "motivo": "tipo excluido: Compilation",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-05-15",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Various artists",
+  "titulo": "Where the Willow and the Dogwood Grow",
+  "motivo": "tipo excluido: Compilation",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-05-29",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Bryan Adams",
+  "titulo": "Tough Town",
+  "motivo": "tipo excluido: Compilation",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Crosby Stills and Nash",
+  "titulo": "The Solo Albums",
+  "motivo": "tipo excluido: Compilation",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Third Eye Blind",
+  "titulo": "Rarities and First Drafts",
+  "motivo": "tipo excluido: Compilation",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Beach Boys",
+  "titulo": "We Gotta Groove: The Brother Studio Years",
+  "motivo": "tipo excluido: Compilation",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-02-13",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Beck",
+  "titulo": "Everybody's Gotta Learn Sometime",
+  "motivo": "tipo excluido: Compilation",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-02-13",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "The Monkees",
+  "titulo": "The A's, The B's and the Monkees",
+  "motivo": "tipo excluido: Compilation",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-01-30",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Ween",
+  "titulo": "Europe '90",
+  "motivo": "tipo excluido: Compilation, Demo",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Ultravox",
+  "titulo": "The Re-Mixes",
+  "motivo": "tipo excluido: Compilation, Remix",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
   "artista": "Liz Harris",
   "titulo": "Music For Two Films About Water",
   "motivo": "tipo excluido: Compilation, Soundtrack",
@@ -29108,6 +35035,30 @@
    "lineofbestfit"
   ],
   "fecha": "2026-11-27",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "The Doors",
+  "titulo": "Strange Days 1967: A Work in Progress, Part 2",
+  "motivo": "tipo excluido: Demo",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Weezer",
+  "titulo": "1192",
+  "motivo": "tipo excluido: Demo",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
   "familia": [
    "todas"
   ]
@@ -29206,6 +35157,42 @@
    "wikipedia"
   ],
   "fecha": "2026-05-01",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Elton John",
+  "titulo": "Positiva Presents: Elton John - The Remixes",
+  "motivo": "tipo excluido: Remix",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "John Lennon",
+  "titulo": "Love: Meditation Mixes",
+  "motivo": "tipo excluido: Remix",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Sonic Youth",
+  "titulo": "Diamond Seas",
+  "motivo": "tipo excluido: Remix",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
   "familia": [
    "todas"
   ]
@@ -29314,6 +35301,18 @@
    "radar_deezer"
   ],
   "fecha": "2026-11-13",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "Randy Newman",
+  "titulo": "Toy Story 5: Original Motion Picture Soundtrack",
+  "motivo": "tipo excluido: Soundtrack",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-09-18",
   "familia": [
    "todas"
   ]
