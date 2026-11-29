@@ -10,18 +10,18 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 |---|---:|---:|---:|---:|---:|
 | alcance | 1 | 0 | 0 | 0 | 0 |
 | clasificacion | 7 | 0 | 0 | 0 | 0 |
-| datos | 2 | 0 | 3 | 0 | 3 |
+| datos | 3 | 0 | 2 | 0 | 3 |
 | descubrimiento | 2 | 0 | 0 | 0 | 0 |
 | estudio | 2 | 0 | 0 | 0 | 0 |
 | fuentes | 12 | 1 | 0 | 0 | 4 |
 | informe | 1 | 0 | 0 | 0 | 0 |
-| procesos | 11 | 2 | 0 | 0 | 2 |
+| procesos | 10 | 2 | 1 | 0 | 2 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 4 | 0 | 0 | 0 | 1 |
-| web | 67 | 0 | 1 | 0 | 26 |
+| web | 68 | 0 | 0 | 0 | 26 |
 
-**Total: 157 requisitos** · cumplen 114 · aviso 3 · no cumplen 4 · sin datos 0 · sin comprobación 36
+**Total: 157 requisitos** · cumplen 115 · aviso 3 · no cumplen 3 · sin datos 0 · sin comprobación 36
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -45,12 +45,10 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Comprobaciones que fallan o avisan
 
-- 🔴 **cobertura_campos**: 3896 discos ya publicados — portada 87.8, fecha_exacta 84.7, sello 74.1, pistas 83.7, subgenero 80.0, enlace_escucha 79.5
-    - portada: 87.8 % (mínimo 95 %)
-    - fecha_exacta: 84.7 % (mínimo 85 %)
-    - enlace_escucha: 79.5 % (mínimo 80 %)
-- 🔴 **cobertura_portadas**: mínimo 95 % — 87.8
-- 🔴 **canciones**: 0 de 4013 fichas con lista de canciones — 0.0
+- 🔴 **cobertura_campos**: 3873 discos ya publicados — portada 94.0, fecha_exacta 85.0, sello 74.4, pistas 92.6, subgenero 80.2, enlace_escucha 91.7
+    - portada: 94.0 % (mínimo 95 %)
+- 🔴 **cobertura_portadas**: mínimo 95 % — 94.0
+- 🔴 **sin_secretos**: error al comprobar: FileNotFoundError: [Errno 2] No such file or directory: '/home/user/novedades-discos/site/d/alexandra-king-across-the-pond.html' — None
 - 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas (revisar la regla) — 2
     - Laurelyn Dossett – How Many Moons?: EP según MusicBrainz
     - The Darkness – Crock of Hits: clasificación: fuente mixta y ningún subgénero de la taxonom
@@ -73,7 +71,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W3 | 🟢 3 de 3 | — |
 | W4 | 1 de 2 | J1 |
 | W5 | 2 de 5 | D1, D4, G4 |
-| W6 | 3 de 5 | C10, J3 |
+| W6 | 🟢 5 de 5 | — |
 | W7 | 0 de 10 | D2, D3, E4, C9, C20, F6, F8, J4, J5, J6 |
 | W8 | 0 de 16 | U1, U2, U3, U4, U5, U6, U7, U8, U9, U10, R39, B6, E5, E10, I5, I6 |
 
@@ -121,7 +119,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R37 | Persistencia, tolerancia a fallos, reanudar | procesos | 🟢 cumple |
 | R38 | Escenarios nominales, de borde, esquina y error | procesos | 🟢 cumple |
 | R39 | Rendimiento | web | ⚫ sin comprobación automática |
-| R40 | Secretos fuera del chat y del código | procesos | 🟢 cumple |
+| R40 | Secretos fuera del chat y del código | procesos | 🔴 no cumple |
 | M1 | El informe debe dar: discos por familia y subgénero, % con subgénero, % en Bandcamp, disco | informe | 🟢 cumple |
 | M2 | Subgéneros "frontera" (country-blues, southern-gospel, heartland-rock; melodic-metal, powe | clasificacion | 🟢 cumple |
 | M3 | Un disco puede tener varios subgéneros | clasificacion | 🟢 cumple |
@@ -160,7 +158,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | C7 | Géneros y estilos como etiquetas que filtran | web | 🟢 cumple |
 | C8 | Escuchar en Qobuz, TIDAL, Apple Music, Spotify, Deezer, Bandcamp, YouTube | web | 🟢 cumple |
 | C9 | Comprar en Bandcamp / Qobuz | web | ⚫ sin comprobación automática |
-| C10 | Lista de canciones con duración | web | 🔴 no cumple |
+| C10 | Lista de canciones con duración | web | 🟢 cumple |
 | C11 | "Más de este artista" con portadas | web | 🟢 cumple |
 | C12 | Parecidos | web | 🟢 cumple |
 | C13 | En qué listas de fin de año aparece | web | 🟢 cumple |
@@ -206,7 +204,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | I6 | Modo oscuro | web | ⚫ sin comprobación automática |
 | J1 | Portadas en el 95 % de los publicados (hoy 79 %) | datos | 🔴 no cumple |
 | J2 | Primera frase de cada reseña | datos | 🟢 cumple |
-| J3 | Lista de canciones | datos | 🔴 no cumple |
+| J3 | Lista de canciones | datos | 🟢 cumple |
 | J4 | Origen del artista | datos | ⚫ sin comprobación automática |
 | J5 | Popularidad | datos | ⚫ sin comprobación automática |
 | J6 | Discografía del artista | datos | ⚫ sin comprobación automática |

@@ -65,8 +65,8 @@ nota se ve sin abrir nada y no hay ruido**.
 | C7 | Géneros y estilos como etiquetas que filtran | NMT | ✅ los géneros de la ficha filtran | P2 |
 | C8 | Escuchar en Qobuz, TIDAL, Apple Music, Spotify, Deezer, Bandcamp, YouTube | NMT | ✅ | — |
 | C9 | Comprar en Bandcamp / Qobuz | NMT | 🟡 | P3 |
-| C10 | Lista de canciones con duración | NMT | ❌ solo el nº de pistas | P2 |
-| C11 | "Más de este artista" con portadas | NMT | ❌ | P2 |
+| C10 | Lista de canciones con duración | NMT | ✅ desde Deezer (85 % de los discos) | P2 |
+| C11 | "Más de este artista" con portadas | NMT | ✅ con portadas | P2 |
 | C12 | Parecidos | — | ✅ | — |
 | C13 | En qué listas de fin de año aparece | AOTY | ✅ | P2 |
 | C14 | Dónde lo vimos (fuentes) y enlace a MusicBrainz | NMT | ✅ | — |
@@ -90,7 +90,7 @@ nota se ve sin abrir nada y no hay ruido**.
 
 | ID | Requisito | Referencia | Estado | Prio |
 |---|---|---|---|---|
-| E1 | Periodo: esta semana · 30 días · 90 días · año | NMT | 🟡 fechas libres | P1 |
+| E1 | Periodo: esta semana · 30 días · 90 días · año | NMT | ✅ atajos en Filtros | P1 |
 | E2 | Familia (chips) y subgénero dentro | NMT | ✅ | — |
 | E3 | Orden: más nuevos · mejor nota · más reseñados | NMT, Metacritic | ✅ | — |
 | E4 | País del artista | NMT | ❌ | P3 |
@@ -98,7 +98,7 @@ nota se ve sin abrir nada y no hay ruido**.
 | E6 | Contador de resultados y "cargar más" | NMT | ✅ | — |
 | E7 | Búsqueda por artista, disco o sello | NMT | ✅ | — |
 | E8 | Vista de galería y de lista compacta | RYM | ✅ | — |
-| E9 | Tabla de todos los lanzamientos, ordenable por artista, disco, sello, género y nota | AllMusic | ❌ | P2 |
+| E9 | Tabla de todos los lanzamientos, ordenable por artista, disco, sello, género y nota | AllMusic | ✅ vista Tabla | P2 |
 | E10 | Agrupar por día con una línea de tiempo para saltar de fecha | ListenBrainz | 🟡 por semanas y meses | P3 |
 
 ## 6. Lo mejor
@@ -141,7 +141,7 @@ nota se ve sin abrir nada y no hay ruido**.
 |---|---|---|---|---|
 | J1 | Portadas en el 95 % de los publicados (hoy 79 %) | Deezer, Cover Art Archive, Bandcamp | 🟡 | P1 |
 | J2 | Primera frase de cada reseña | el propio RSS de la reseña | ❌ | P1 |
-| J3 | Lista de canciones | MusicBrainz | ❌ | P2 |
+| J3 | Lista de canciones | MusicBrainz | ✅ 85 % | P2 |
 | J4 | Origen del artista | MusicBrainz | ❌ | P3 |
 | J5 | Popularidad | ListenBrainz (la que usa NMT) | ❌ | P3 |
 | J6 | Discografía del artista | MusicBrainz | ❌ | P3 |

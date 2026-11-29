@@ -49,7 +49,7 @@
  "C19": true,
  "C7": true,
  "C13": true,
- "C10": false,
+ "C10": true,
  "C11": true,
  "accesibilidad": true,
  "contenido": true,

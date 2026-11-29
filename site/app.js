@@ -403,7 +403,7 @@ function pintarTabla(lista, main) {
   const vis = orden.slice(0, estado.tandas * 100);
   const cab = COLUMNAS.map(([c]) => `<th scope="col" aria-sort="${c === campo ? (dir === "asc" ? "ascending" : "descending") : "none"}">
       <button data-col="${c}">${t("tabla." + c)}${c === campo ? (dir === "asc" ? " ▲" : " ▼") : ""}</button></th>`).join("");
-  const filas = vis.map(d => `<tr><td class="t-fecha">${fechaCorta(d.fecha)}</td><td>${esc(d.artista)}</td>
+  const filas = vis.map(d => `<tr><td class="t-fecha">${d.fecha.startsWith(HOY.slice(0, 4)) ? fechaCorta(d.fecha) : fechaLarga(d.fecha)}</td><td>${esc(d.artista)}</td>
       <td><button class="abre-ficha enlace-filtro" data-id="${esc(d.id)}">${esc(d.titulo)}</button></td>
       <td>${esc(d.sello || "")}</td><td>${esc(d.subgeneros.length ? nombreSub(d.subgeneros[0]) : "")}</td>
       <td>${cajaNota(d)}</td></tr>`).join("");
@@ -881,7 +881,8 @@ Promise.all([fetch("data/discos.json", { cache: "no-cache" })
     // un enlace a otro disco abierto con la web ya cargada (misma pestaña) también abre su ficha
     addEventListener("hashchange", () => {
       const h = location.hash.match(/disco=([^&]+)/);
-      if (h && !$("#ficha").open) abrirFicha(decodeURIComponent(h[1]));
+      // otro disco aunque haya una ficha abierta (antes se quedaba la anterior)
+      if (h && !($("#ficha").open && decodeURIComponent(h[1]) === FICHA_ABIERTA)) abrirFicha(decodeURIComponent(h[1]));
     });
   })
   .catch(err => { $("#estado").textContent = TEXTOS["estado.error"] ? t("estado.error", { error: err.message }) : `Error (${err.message})`; });

@@ -59,15 +59,9 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
 
 **Regla (29-nov):** las fases las valora Claude contra los requisitos (`python -m scraper.validar --fase WN`).
 
-1. ✅ **Publicado W1 + W2 + W3** (#13 y #14, 29-nov) y comprobado en la web publicada (ES y EN): portada, ficha desde su
-   página propia, "Lo mejor" numerado, sin errores. La publicación espera a que GitHub liste el paquete (fallaba a veces).
-   Nuevo: `tests/e2e/vivo.mjs` comprueba la web publicada tras cada publicación (paso en `semanal.yml`).
-2. **W4 + W6 en marcha (29-nov, 15:00 UTC):** encontrado y corregido el fallo de las portadas (Deezer guardaba "no está"
-   para siempre: 438 discos publicados sin portada); portadas del RSS por título. W6 hecha en código (canciones, más del
-   artista con portadas, atajos de periodo, tabla ordenable): todo verde salvo C10, que espera a los datos.
-   **Corriendo:** `python -m scraper.pipeline --desde=enriquecer` (`pipeline5.log`, ~2 h: Deezer y Wikidata). Si se corta:
-   `python -m scraper.pipeline` (sigue donde lo dejó). Al terminar: prueba en navegador → `validar --fase W4` y `--fase W6`
-   → petición a `main` → comprobar la web publicada (`node tests/e2e/vivo.mjs URL`).
-3. Después: **W6** canciones en la ficha (los datos ya se piden a Deezer) → **W5** artista → **W7** extras.
-4. Pendientes de datos: 76 etiquetas sin mapear (Wikidata 429; las resuelve la semanal); Son Little entra en Country solo
-   por la fuente; Louder Than War con captcha.
+1. **W6 lista para publicar (29-nov, 16:00 UTC):** 5 de 5 (canciones en el 85 % de los discos). W1–W3 siguen en verde.
+   Prueba en navegador: 176 comprobaciones en verde. → petición a `main`, comprobar la web publicada (`tests/e2e/vivo.mjs`).
+2. **W4**: portadas 94,0 % (antes 80 %; fallo de Deezer corregido). Lo que falta llega con la recogida semanal (portadas del
+   RSS por título; los "no está en Deezer" de hoy se revisan en 7 días). Volver a validar tras la del sábado.
+3. **W8** (usabilidad y velocidad): U1 atrás cierra la ficha, U6 carga ligera, U10 rendimiento ≥ 90; luego U2–U5, U7–U9.
+4. Después: W5 (artista), W7 (extras). Pendientes de datos: Son Little en Country por la fuente; Louder Than War con captcha.
