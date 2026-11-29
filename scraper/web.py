@@ -12,6 +12,7 @@ import datetime as dt
 import json
 import os
 import shutil
+import unicodedata
 import re
 from email.utils import format_datetime
 from xml.sax.saxutils import escape
@@ -23,7 +24,15 @@ from .config import cargar_config, cargar_yaml, ruta
 URL_WEB = os.environ.get("URL_WEB", "")
 # Campos que solo usa la ficha: van en site/data/fichas/AAAA-MM.json, no en el índice.
 CAMPOS_FICHA = ("portada_grande", "pistas", "idioma", "deezer_id", "dicen", "resenas", "fuentes", "enlaces", "etiquetas",
-                "canciones")
+                "canciones", "oyentes")
+
+
+def clave_archivo(nombre: str | None) -> str:
+    """Nombre del archivo de un artista (site/data/artistas/<clave>.json). Debe coincidir con claveArtista() de
+    site/app.js: sin acentos, en minúsculas y con guiones."""
+    s = unicodedata.normalize("NFD", nombre or "")
+    s = "".join(c for c in s if not unicodedata.combining(c)).lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
 
 
 def etiquetas_visibles(d: dict, tax_obj, mapeo: dict, maximo: int = 10) -> list[str]:
@@ -113,6 +122,11 @@ def main():
     todas = [n for d in discos for n in (nota_10(r.get("nota")) for r in d.get("resenas", [])) if n is not None]
     media_global = sum(todas) / len(todas) if todas else 7.0
     peso_prior = float(reglas.get("peso_media_global", 2))
+    # W7: origen y discografía de cada artista (scraper/artistas.py) y popularidad de cada disco (ListenBrainz)
+    p_art, p_pop = ruta(config["rutas"].get("artistas", "data/artistas.json")), ruta(config["rutas"].get("popularidad", "data/popularidad.json"))
+    artistas = json.load(open(p_art, encoding="utf-8")) if os.path.exists(p_art) else {}
+    popularidad = json.load(open(p_pop, encoding="utf-8")) if os.path.exists(p_pop) else {}
+    principal = lambda d: (d.get("mbid_artistas") or [None])[0]
     salida = []
     for d in discos:
         peq, gra = _portadas(d.get("portada"), d.get("deezer"))
@@ -130,6 +144,8 @@ def main():
             # si la portada principal no carga (p. ej. Cover Art Archive sin imagen), la de Deezer
             "portada_alt": next((u for u in (d.get("portada"), (d.get("deezer") or {}).get("portada")) if u and u != peq), None),
             "pistas": d.get("pistas"), "tipo": d.get("tipo"),
+            "pais": ((artistas.get(principal(d)) or {}).get("origen") or {}).get("pais"),        # E4
+            "oyentes": (popularidad.get(d.get("mbid")) or {}).get("oyentes"),                    # J5
             "idioma": d.get("idioma"), "nota": media, "n_notas": len(notas), "destacado": destacado,
             "puntos": puntos, "listas": en_listas,
             "deezer_id": (d.get("deezer") or {}).get("id"),
@@ -173,6 +189,7 @@ def main():
         det = {k: d[k] for k in CAMPOS_FICHA if d.get(k) not in (None, [], {})}
         fichas.setdefault(d["fecha"][:7], {})[d["id"]] = det
         indice.append(compactar({**{k: v for k, v in d.items() if k not in CAMPOS_FICHA}, "n_resenas": len(d["resenas"])}))
+    _paginas_artista(base, discos, salida, artistas)
     dir_fichas = os.path.join(base, "data/fichas")
     if os.path.isdir(dir_fichas):
         shutil.rmtree(dir_fichas)
@@ -220,7 +237,32 @@ def main():
 _RX_CAA = re.compile(r"^https://coverartarchive\.org/release-group/([0-9a-f-]{36})/front-250$")
 _RX_DZ = re.compile(r"^https://cdn-images\.dzcdn\.net/images/cover/([0-9a-f]{32})/250x250-000000-80-0-0\.jpg$")
 DEFECTOS_INDICE = {"fecha_exacta": True, "destacado": False, "tipo": "álbum", "listas": [], "nota": None,
-                   "portada_alt": None, "cita": None, "sello": None}
+                   "portada_alt": None, "cita": None, "sello": None, "pais": None}
+
+
+def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas: dict) -> None:
+    """D1–D3 (W7): site/data/artistas/<clave>.json con el origen y la discografía de cada artista. Varios artistas
+    con el mismo nombre (homónimos) van por separado, cada uno con sus discos (por su identificador de MusicBrainz)."""
+    carpeta = os.path.join(base, "data/artistas")
+    if os.path.isdir(carpeta):
+        shutil.rmtree(carpeta)
+    os.makedirs(carpeta)
+    nuestros = {d.get("mbid"): d["id"] for d in discos if d.get("mbid")}
+    publicados = {d["id"] for d in salida}
+    grupos: dict[str, dict] = {}
+    for d in discos:
+        m = (d.get("mbid_artistas") or [None])[0]
+        k = clave_archivo(d["artista"])
+        if not m or m not in artistas or not k or d["id"] not in publicados:
+            continue
+        g = grupos.setdefault(k, {"nombre": d["artista"], "artistas": {}})
+        a = g["artistas"].setdefault(m, {"mbid": m, **(artistas[m].get("origen") or {}), "discos": [],
+                                         "discografia": [{**x, **({"id": nuestros[x["rg"]]} if x.get("rg") in nuestros else {})}
+                                                         for x in artistas[m].get("discografia") or []]})
+        a["discos"].append(d["id"])
+    for k, g in grupos.items():
+        with open(os.path.join(carpeta, f"{k}.json"), "w", encoding="utf-8") as f:
+            json.dump({"nombre": g["nombre"], "artistas": list(g["artistas"].values())}, f, ensure_ascii=False, separators=(",", ":"))
 
 
 def compactar_portada(url: str | None) -> str | None:

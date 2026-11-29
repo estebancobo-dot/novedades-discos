@@ -784,17 +784,20 @@ requisitos:
   texto: Origen del artista
   origen: docs/requisitos-web.md
   capa: datos
-  comprobaciones: []
+  comprobaciones:
+  - origen_artistas
 - id: J5
   texto: Popularidad
   origen: docs/requisitos-web.md
   capa: datos
-  comprobaciones: []
+  comprobaciones:
+  - popularidad_discos
 - id: J6
   texto: Discografía del artista
   origen: docs/requisitos-web.md
   capa: datos
-  comprobaciones: []
+  comprobaciones:
+  - discografia_artistas
 - id: K1
   texto: 'Capturas de cada pantalla en móvil y escritorio en cada ejecución; cada fase se publica solo si cumple todos sus requisitos (lo valora la validación, no el usuario)'
   origen: docs/requisitos-web.md

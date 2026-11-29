@@ -584,6 +584,39 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     comprobar(await p.getAttribute('#seguirArtista', 'aria-pressed') === 'false', 'dejar de seguir a un artista', 'G4');
     await p.goto(BASE, { waitUntil: 'networkidle' });
   } else comprobar(false, 'página del artista (ningún artista con varios discos recientes)', 'D1');
+  // W7: origen (D2) y discografía (D3) en la página del artista; homónimos por separado; filtro por país (E4)
+  const dirArt = path.join(RAIZ, 'data/artistas');
+  const archivosArt = fs.existsSync(dirArt) ? fs.readdirSync(dirArt).map(f => JSON.parse(fs.readFileSync(path.join(dirArt, f), 'utf8'))) : [];
+  const artUno = archivosArt.find(x => x.artistas.length === 1 && x.artistas[0].ciudad && x.artistas[0].pais && x.artistas[0].discografia?.length >= 2);
+  if (artUno) {
+    await p.goto(`${BASE}?artista=${encodeURIComponent(artUno.nombre)}`, { waitUntil: 'networkidle' });
+    await p.locator('.a-origen').first().waitFor({ timeout: 8000 }).catch(() => {});
+    const origenTxt = await p.locator('.artista-cab .a-origen').first().innerText().catch(() => '');
+    const filas = await p.locator('.discografia li').count();
+    comprobar(origenTxt.includes(artUno.artistas[0].ciudad), `página del artista: origen «${origenTxt}»`, 'D2');
+    comprobar(filas === Math.min(12, artUno.artistas[0].discografia.length), `página del artista: discografía de MusicBrainz (${filas} de ${artUno.artistas[0].discografia.length})`, 'D3');
+  } else { comprobar(false, 'página del artista: origen (sin datos de artistas)', 'D2'); comprobar(false, 'discografía (sin datos de artistas)', 'D3'); }
+  const varios = archivosArt.find(x => x.artistas.length > 1);
+  if (varios) {
+    await p.goto(`${BASE}?artista=${encodeURIComponent(varios.nombre)}`, { waitUntil: 'networkidle' });
+    await p.locator('.homonimo').first().waitFor({ timeout: 8000 }).catch(() => {});
+    const n = await p.locator('.homonimo[data-seccion="homonimo"]').count();
+    comprobar(n === varios.artistas.length, `artistas con el mismo nombre por separado («${varios.nombre}»: ${n} de ${varios.artistas.length})`, 'D1');
+  }
+  await p.goto(BASE, { waitUntil: 'networkidle' });
+  await p.click('#abrirFiltros'); await p.waitForTimeout(800);
+  const paisElegido = await p.evaluate(() => { const o = [...document.querySelectorAll('#fPais option')].filter(x => x.value);
+    o.sort((a, b) => +b.textContent.match(/\((\d[\d.,]*)\)/)?.[1].replace(/\D/g, '') - +a.textContent.match(/\((\d[\d.,]*)\)/)?.[1].replace(/\D/g, ''));
+    return o[0]?.value || ''; });
+  if (paisElegido) {
+    await p.selectOption('#fPais', paisElegido); await p.click('#cerrarFiltros'); await p.waitForTimeout(400);
+    const e4 = await p.evaluate(async pa => { const x = await (await fetch('data/discos.json')).json(), por = {};
+      for (const d of x.discos) por[d.id] = d.pais;
+      const ids = [...document.querySelectorAll('#contenido .tarjeta')].map(t => t.dataset.id);
+      return { n: ids.length, bien: ids.every(i => por[i] === pa), chip: !!document.querySelector('#activos [data-quitar="pais"]') }; }, paisElegido);
+    comprobar(e4.n > 0 && e4.bien && e4.chip && p.url().includes('pais=' + paisElegido), `filtro por país del artista (${paisElegido}: ${e4.n} discos)`, 'E4');
+    await p.click('#activos [data-quitar="pais"]').catch(() => {}); await p.waitForTimeout(200);
+  } else { await p.click('#cerrarFiltros'); comprobar(false, 'filtro por país del artista (sin países en los datos)', 'E4'); }
   if (w8f.muchas) {     // las comprobaciones que siguen parten de la ficha del disco con más reseñas
     await p.goto(BASE + '#disco=' + encodeURIComponent(w8f.muchas), { waitUntil: 'networkidle' });
     await p.locator(`dialog#ficha[open][data-id="${w8f.muchas}"] h3`).first().waitFor({ timeout: 10000 }).catch(() => {});

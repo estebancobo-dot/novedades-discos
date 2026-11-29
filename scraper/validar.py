@@ -761,6 +761,53 @@ def nombres_de_medios(c):
              [f"{n} ({k} fichas)" for n, k in sorted(malos.items(), key=lambda x: -x[1])])
 
 
+def _artistas_publicados(c):
+    """(MBID del artista principal de cada disco publicado, datos de data/artistas.json)."""
+    discos = c.discos["discos"] if isinstance(c.discos, dict) else c.discos
+    mbids = [(d.get("mbid_artistas") or [None])[0] for d in discos]
+    return [m for m in mbids if m], _leer(c.config["rutas"].get("artistas", "data/artistas.json"), {}) or {}
+
+
+@comprobacion
+def origen_artistas(c):
+    """J4: de los discos cuyo artista está en MusicBrainz, cuántos tienen su país de origen (scraper/artistas.py)."""
+    mbids, arts = _artistas_publicados(c)
+    if not arts:
+        return R("sin_datos", detalle="aún no se ha ejecutado la fase artistas")
+    con = sum(1 for m in mbids if ((arts.get(m) or {}).get("origen") or {}).get("pais"))
+    pct = round(100 * con / len(mbids), 1) if mbids else 0
+    minimo = float((c.config.get("validacion") or {}).get("origen_min_pct", 80))
+    return R("ok" if pct >= minimo else "fallo", pct, f"% de discos (con artista en MusicBrainz) con el país del artista (mínimo {minimo:g} %)")
+
+
+@comprobacion
+def discografia_artistas(c):
+    """J6: artistas publicados (con identificador de MusicBrainz) que tienen su discografía."""
+    mbids, arts = _artistas_publicados(c)
+    if not arts:
+        return R("sin_datos", detalle="aún no se ha ejecutado la fase artistas")
+    unicos = set(mbids)
+    con = sum(1 for m in unicos if "fecha_discografia" in (arts.get(m) or {}))
+    pct = round(100 * con / len(unicos), 1) if unicos else 0
+    minimo = float((c.config.get("validacion") or {}).get("discografia_min_pct", 80))
+    return R("ok" if pct >= minimo else "fallo", pct, f"% de artistas con su discografía consultada en MusicBrainz (mínimo {minimo:g} %)")
+
+
+@comprobacion
+def popularidad_discos(c):
+    """J5: popularidad de ListenBrainz (oyentes). Solo la tienen los discos que alguien ha escuchado allí: se
+    comprueba que la consulta se hizo y trae datos, y el porcentaje queda como dato."""
+    discos = c.discos["discos"] if isinstance(c.discos, dict) else c.discos
+    pop = _leer(c.config["rutas"].get("popularidad", "data/popularidad.json"), None)
+    if pop is None:
+        return R("sin_datos", detalle="aún no se ha consultado ListenBrainz")
+    con_mbid = [d for d in discos if d.get("mbid")]
+    con = sum(1 for d in con_mbid if d["mbid"] in pop)
+    pct = round(100 * con / len(con_mbid), 1) if con_mbid else 0
+    minimo = float((c.config.get("validacion") or {}).get("popularidad_min_pct", 5))
+    return R("ok" if pct >= minimo else "fallo", pct, f"% de discos (con identificador) con oyentes en ListenBrainz (mínimo {minimo:g} %)")
+
+
 @comprobacion
 def taxonomia_traducida(c):
     """Familias, grupos y descripciones de subgéneros con su texto en cada idioma (nombre_en, grupos_en,

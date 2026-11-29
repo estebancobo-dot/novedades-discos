@@ -10,7 +10,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 |---|---:|---:|---:|---:|---:|
 | alcance | 1 | 0 | 0 | 0 | 0 |
 | clasificacion | 7 | 0 | 0 | 0 | 0 |
-| datos | 3 | 0 | 2 | 0 | 3 |
+| datos | 3 | 0 | 2 | 3 | 0 |
 | descubrimiento | 2 | 0 | 0 | 0 | 0 |
 | estudio | 2 | 0 | 0 | 0 | 0 |
 | fuentes | 12 | 1 | 0 | 0 | 4 |
@@ -21,7 +21,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | validacion | 5 | 0 | 0 | 0 | 0 |
 | web | 91 | 0 | 0 | 0 | 5 |
 
-**Total: 159 requisitos** · cumplen 140 · aviso 3 · no cumplen 2 · sin datos 0 · sin comprobación 14
+**Total: 159 requisitos** · cumplen 140 · aviso 3 · no cumplen 2 · sin datos 3 · sin comprobación 11
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -204,9 +204,9 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | J1 | Portadas en el 95 % de los publicados (hoy 79 %) | datos | 🔴 no cumple |
 | J2 | Primera frase de cada reseña | datos | 🟢 cumple |
 | J3 | Lista de canciones | datos | 🟢 cumple |
-| J4 | Origen del artista | datos | ⚫ sin comprobación automática |
-| J5 | Popularidad | datos | ⚫ sin comprobación automática |
-| J6 | Discografía del artista | datos | ⚫ sin comprobación automática |
+| J4 | Origen del artista | datos | ⚪ sin datos todavía |
+| J5 | Popularidad | datos | ⚪ sin datos todavía |
+| J6 | Discografía del artista | datos | ⚪ sin datos todavía |
 | K1 | Capturas de cada pantalla en móvil y escritorio en cada ejecución; cada fase se publica so | validacion | 🟢 cumple |
 | K2 | Pruebas automáticas de contenido: portada en la primera pantalla, título y artista visible | validacion | 🟢 cumple |
 | K3 | Comparación lado a lado con NMT en las mismas pantallas | validacion | 🟢 cumple |

@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-29T18:31:45+00:00",
+ "fecha": "2026-11-29T18:37:22+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -10,7 +10,7 @@
   "datos": {
    "ok": 3,
    "fallo": 2,
-   "sin_comprobar": 3
+   "sin_datos": 3
   },
   "descubrimiento": {
    "ok": 2
@@ -1051,22 +1051,28 @@
    ]
   },
   "J4": {
-   "estado": "sin_comprobar",
+   "estado": "sin_datos",
    "capa": "datos",
    "texto": "Origen del artista",
-   "comprobaciones": []
+   "comprobaciones": [
+    "origen_artistas"
+   ]
   },
   "J5": {
-   "estado": "sin_comprobar",
+   "estado": "sin_datos",
    "capa": "datos",
    "texto": "Popularidad",
-   "comprobaciones": []
+   "comprobaciones": [
+    "popularidad_discos"
+   ]
   },
   "J6": {
-   "estado": "sin_comprobar",
+   "estado": "sin_datos",
    "capa": "datos",
    "texto": "Discografía del artista",
-   "comprobaciones": []
+   "comprobaciones": [
+    "discografia_artistas"
+   ]
   },
   "K1": {
    "estado": "ok",
@@ -1433,7 +1439,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: ha desaparecido de la web",
-    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
+    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
     "Art d’Ecco – Scheele's Green: le falta glam",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -1716,7 +1722,7 @@
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 193,
+   "valor": 205,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
@@ -1738,6 +1744,24 @@
    "detalle": "nombres de medios con descripción interna en la web",
    "ejemplos": []
   },
+  "origen_artistas": {
+   "estado": "sin_datos",
+   "valor": null,
+   "detalle": "aún no se ha ejecutado la fase artistas",
+   "ejemplos": []
+  },
+  "discografia_artistas": {
+   "estado": "sin_datos",
+   "valor": null,
+   "detalle": "aún no se ha ejecutado la fase artistas",
+   "ejemplos": []
+  },
+  "popularidad_discos": {
+   "estado": "sin_datos",
+   "valor": null,
+   "detalle": "aún no se ha consultado ListenBrainz",
+   "ejemplos": []
+  },
   "taxonomia_traducida": {
    "estado": "ok",
    "valor": 0,
@@ -1746,7 +1770,7 @@
   },
   "validacion_automatica": {
    "estado": "ok",
-   "valor": 53,
+   "valor": 56,
    "detalle": "comprobaciones automáticas en scraper/validar.py",
    "ejemplos": []
   },
@@ -1832,8 +1856,9 @@
  "totales": {
   "ok": 140,
   "aviso": 3,
-  "sin_comprobar": 14,
-  "fallo": 2
+  "sin_comprobar": 11,
+  "fallo": 2,
+  "sin_datos": 3
  },
  "avisos_historial": [
   "fuente «americanauk»: 48 → 385",

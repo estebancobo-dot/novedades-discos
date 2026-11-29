@@ -221,5 +221,20 @@
   "artista.aviso_dejar": "You no longer follow {nombre}",
   "inicio.de_tus_artistas": "From artists you follow",
   "mejores.uno_por_artista": "One album per artist",
-  "ficha.comprar": "Buy"
+  "ficha.comprar": "Buy",
+  "panel.pais": "Artist's country",
+  "panel.pais_todos": "All countries",
+  "artista.de": "from {lugar}",
+  "artista.formado": "formed in {anio}",
+  "artista.discografia": "Discography",
+  "artista.discografia_entera": "See the whole discography ({n})",
+  "artista.fuente_mb": "Discography from MusicBrainz.",
+  "artista.homonimos": "{n} artists with this name",
+  "artista.sin_origen": "origin unknown",
+  "artista.otros_mismo_nombre": "Other albums with this name",
+  "ficha.oyentes": {
+    "one": "{n} listener on ListenBrainz",
+    "other": "{n} listeners on ListenBrainz"
+  },
+  "ficha.oyentes_fuente": "People who have listened to it according to ListenBrainz"
 }
