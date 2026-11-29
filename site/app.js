@@ -428,7 +428,16 @@ function pintar() {
     const visibles = [claves[0], ...anteriores];
     if (claves.length > visibles.length) html += `<button class="mas" id="mas">${t("inicio.semanas_anteriores")}</button>`;
     const resto = html.slice(corte), turno = TURNO_PINTADO;
+    // U10: las imágenes de las tarjetas que ya venían en la página se reutilizan (no se crean otras): así la primera
+    // portada que se ve no depende de descargar los datos
+    const previas = new Map([...main.querySelectorAll(".previa .tarjeta[data-id]")].map(t => [t.dataset.id, t.querySelector("img")]));
     main.innerHTML = html.slice(0, corte); pintarMeses();
+    for (const t of main.querySelectorAll('[data-seccion="semana"] .tarjeta[data-id]')) {
+      const vieja = previas.get(t.dataset.id), nueva = t.querySelector(".portada img");
+      if (!vieja || !nueva || vieja.getAttribute("src") !== nueva.getAttribute("src")) continue;
+      for (const a of ["onerror", "data-alt"]) if (nueva.hasAttribute(a)) vieja.setAttribute(a, nueva.getAttribute(a));
+      nueva.replaceWith(vieja);
+    }
     if (resto) {       // así el navegador enseña antes lo primero y no se bloquea pintando toda la portada de golpe
       setTimeout(() => { if (turno !== TURNO_PINTADO) return; main.insertAdjacentHTML("beforeend", resto); conectarMas(); }, 0);
       return;
@@ -980,8 +989,12 @@ Promise.all([fetch("data/discos.json", { cache: "no-cache", priority: "low" })
         SUB[s.id] = { ...(prev || s), familias: [...new Set([...(prev?.familias || []), fk])] };
       }
     for (const d of datos.discos) POR_ID[d.id] = d;
-    const sellos = [...new Set(datos.discos.map(d => d.sello).filter(Boolean))].sort((a, b) => a.localeCompare(b));
-    $("#sellos").innerHTML = sellos.map(s => `<option value="${esc(s)}">`).join("");
+    // las sugerencias de sello (~1.400) se crean al tocar el campo, no al abrir la web (eran el 40 % de la página; U10)
+    $("#fSello").addEventListener("focus", () => {
+      if ($("#sellos").childElementCount) return;
+      const sellos = [...new Set(datos.discos.map(d => d.sello).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+      $("#sellos").innerHTML = sellos.map(s => `<option value="${esc(s)}">`).join("");
+    });
     aplicarTextos();
     $("#anio").innerHTML = Object.keys(datos.mejores || {}).sort().reverse().map(a => `<option>${a}</option>`).join("");
     leerURL();

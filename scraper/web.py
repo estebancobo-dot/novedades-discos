@@ -398,12 +398,12 @@ def _previa_portada(base: str, discos: list[dict], hoy: str, n: int = 6) -> None
             doble = version_2x(d["portada"])
             srcset = f' srcset="{escape(d["portada"])} 1x, {escape(doble)} 2x"' if doble else ""
             carga = ' loading="eager" fetchpriority="high"' if i < 4 else ' loading="lazy"'
-            img = f'<img src="{escape(d["portada"])}"{srcset} alt=""{carga} decoding="async">'
+            img = f'<img src="{escape(d["portada"])}"{srcset} alt=""{carga} decoding="async" data-previa="1">'
         nota = ""
         if d.get("nota") is not None:
             clase = "verde" if d["nota"] >= 8 else "amarillo" if d["nota"] >= 6 else "rojo"
             nota = f'<span class="nota-caja {clase}">{str(d["nota"]).replace(".", ",")}</span>'
-        tarjetas.append(f'<div class="tarjeta"><div class="t-img"><div class="portada"><div class="vacia" aria-hidden="true"></div>{img}</div>'
+        tarjetas.append(f'<div class="tarjeta" data-id="{escape(d["id"])}"><div class="t-img"><div class="portada"><div class="vacia" aria-hidden="true"></div>{img}</div>'
                         f'{nota}</div><div class="t-texto"><div class="t-titulo">{escape(d["titulo"])}</div>'
                         f'<div class="t-artista">{escape(d["artista"])}</div><div class="t-meta">&nbsp;</div></div></div>')
     previa = (f'<section class="semana previa" aria-hidden="true"><h2><span>&nbsp;</span></h2><p class="sub-semana">&nbsp;</p>'
