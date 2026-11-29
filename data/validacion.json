@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-29T14:27:41+00:00",
+ "fecha": "2026-11-29T15:15:19+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -27,9 +27,9 @@
    "ok": 1
   },
   "procesos": {
-   "ok": 10,
+   "ok": 11,
    "sin_comprobar": 2,
-   "aviso": 3
+   "aviso": 2
   },
   "publicacion": {
    "ok": 1
@@ -42,8 +42,9 @@
    "sin_comprobar": 1
   },
   "web": {
-   "ok": 62,
-   "sin_comprobar": 22
+   "ok": 67,
+   "sin_comprobar": 26,
+   "fallo": 1
   }
  },
  "requisitos": {
@@ -675,7 +676,7 @@
    ]
   },
   "C10": {
-   "estado": "sin_comprobar",
+   "estado": "fallo",
    "capa": "web",
    "texto": "Lista de canciones con duración",
    "comprobaciones": [
@@ -683,7 +684,7 @@
    ]
   },
   "C11": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "\"Más de este artista\" con portadas",
    "comprobaciones": [
@@ -796,7 +797,7 @@
    ]
   },
   "E1": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Periodo: esta semana · 30 días · 90 días · año",
    "comprobaciones": [
@@ -860,7 +861,7 @@
    ]
   },
   "E9": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Tabla de todos los lanzamientos, ordenable por artista, disco, sello, género y nota",
    "comprobaciones": [
@@ -948,19 +949,19 @@
    ]
   },
   "G2": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Escuchados",
    "comprobaciones": [
-    "web:G2"
+    "web:C6"
    ]
   },
   "G3": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Favoritos",
    "comprobaciones": [
-    "web:G3"
+    "web:C6"
    ]
   },
   "G4": {
@@ -1111,7 +1112,7 @@
    ]
   },
   "P1": {
-   "estado": "aviso",
+   "estado": "ok",
    "capa": "procesos",
    "texto": "Cargar un año entero (p. ej. 2025) cambiando solo la configuración",
    "comprobaciones": [
@@ -1217,6 +1218,86 @@
    "texto": "Nombre propio: Cara A (Side A) y logo de etiqueta de disco",
    "comprobaciones": [
     "web:L6"
+   ]
+  },
+  "U1": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "El botón «atrás» del móvil cierra la ficha (no sale de la web)",
+   "comprobaciones": [
+    "web:U1"
+   ]
+  },
+  "U2": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Filtros activos a la vista, como etiquetas con × encima de los resultados",
+   "comprobaciones": [
+    "web:U2"
+   ]
+  },
+  "U3": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Filtro de nota mínima y «solo con reseñas»",
+   "comprobaciones": [
+    "web:U3"
+   ]
+  },
+  "U4": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Buscador de subgéneros dentro del panel de filtros",
+   "comprobaciones": [
+    "web:U4"
+   ]
+  },
+  "U5": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Reseñas largas plegadas: las 6 primeras y «ver todas»",
+   "comprobaciones": [
+    "web:U5"
+   ]
+  },
+  "U6": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Carga ligera: índice de datos por partes y la portada sin pintar cientos de tarjetas de golpe",
+   "comprobaciones": [
+    "web:U6"
+   ]
+  },
+  "U7": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "El reproductor de Deezer se carga solo al pulsar «Escuchar»",
+   "comprobaciones": [
+    "web:U7"
+   ]
+  },
+  "U8": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Pasar al disco anterior o siguiente desde la ficha",
+   "comprobaciones": [
+    "web:U8"
+   ]
+  },
+  "U9": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Buscador con sugerencias de artistas y discos",
+   "comprobaciones": [
+    "web:U9"
+   ]
+  },
+  "U10": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente",
+   "comprobaciones": [
+    "web:U10"
    ]
   }
  },
@@ -1443,9 +1524,9 @@
    "ejemplos": []
   },
   "anios_por_plantilla": {
-   "estado": "aviso",
+   "estado": "ok",
    "valor": 5,
-   "detalle": "fuentes por año con plantilla; excepciones con motivo (se añade su dirección cada año)",
+   "detalle": "fuentes por año con plantilla; excepciones con motivo (para otro año se añade su dirección en data/fuentes.yaml)",
    "ejemplos": [
     "countryuniverse_mejores: la dirección lleva el día de publicación: para otro año se añade aquí",
     "grtr_mejores: es una entrada del blog sin el año en la dirección (?p=número): para otro año se añade aquí",
@@ -1559,7 +1640,7 @@
   },
   "fases_definidas": {
    "estado": "ok",
-   "valor": 7,
+   "valor": 8,
    "detalle": "fases con su lista de requisitos",
    "ejemplos": []
   },
@@ -1583,7 +1664,7 @@
   },
   "pruebas_existentes": {
    "estado": "ok",
-   "valor": 127,
+   "valor": 129,
    "detalle": "pruebas unitarias y de extremo a extremo",
    "ejemplos": []
   },
@@ -1607,7 +1688,7 @@
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 142,
+   "valor": 155,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
@@ -1680,33 +1761,27 @@
   },
   "W4": {
    "total": 2,
-   "ok": 0,
+   "ok": 1,
    "faltan": [
-    "J1",
-    "P1"
+    "J1"
    ],
    "lista": false
   },
   "W5": {
    "total": 5,
-   "ok": 0,
+   "ok": 2,
    "faltan": [
     "D1",
     "D4",
-    "G2",
-    "G3",
     "G4"
    ],
    "lista": false
   },
   "W6": {
    "total": 5,
-   "ok": 0,
+   "ok": 3,
    "faltan": [
     "C10",
-    "C11",
-    "E1",
-    "E9",
     "J3"
    ],
    "lista": false
@@ -1727,13 +1802,36 @@
     "J6"
    ],
    "lista": false
+  },
+  "W8": {
+   "total": 16,
+   "ok": 0,
+   "faltan": [
+    "U1",
+    "U2",
+    "U3",
+    "U4",
+    "U5",
+    "U6",
+    "U7",
+    "U8",
+    "U9",
+    "U10",
+    "R39",
+    "B6",
+    "E5",
+    "E10",
+    "I5",
+    "I6"
+   ],
+   "lista": false
   }
  },
  "totales": {
-  "ok": 108,
-  "aviso": 4,
-  "sin_comprobar": 32,
-  "fallo": 3
+  "ok": 114,
+  "aviso": 3,
+  "sin_comprobar": 36,
+  "fallo": 4
  },
  "avisos_historial": [
   "fuente «americanauk»: 48 → 385",

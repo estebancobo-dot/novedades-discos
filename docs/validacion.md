@@ -15,13 +15,13 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | estudio | 2 | 0 | 0 | 0 | 0 |
 | fuentes | 12 | 1 | 0 | 0 | 4 |
 | informe | 1 | 0 | 0 | 0 | 0 |
-| procesos | 10 | 3 | 0 | 0 | 2 |
+| procesos | 11 | 2 | 0 | 0 | 2 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 4 | 0 | 0 | 0 | 1 |
-| web | 62 | 0 | 0 | 0 | 22 |
+| web | 67 | 0 | 1 | 0 | 26 |
 
-**Total: 147 requisitos** · cumplen 108 · aviso 4 · no cumplen 3 · sin datos 0 · sin comprobación 32
+**Total: 157 requisitos** · cumplen 114 · aviso 3 · no cumplen 4 · sin datos 0 · sin comprobación 36
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -60,12 +60,6 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
     - indiepop: 1
     - synthdark: 4
     - cantautores: 0
-- 🟡 **anios_por_plantilla**: fuentes por año con plantilla; excepciones con motivo (se añade su dirección cada año) — 5
-    - countryuniverse_mejores: la dirección lleva el día de publicación: para otro año se añade aquí
-    - grtr_mejores: es una entrada del blog sin el año en la dirección (?p=número): para otro año se añade aquí
-    - rushonrock_blues: la dirección lleva el día de publicación: para otro año se añade aquí
-    - rushonrock_mejores: la dirección lleva el día de publicación: para otro año se añade aquí
-    - scm_radar: el nombre de cada artículo cambia cada año y cada semestre: para otro año se añade su dirección aquí
 - 🟡 **pruebas_por_fuente**: cada disco con fuente y fecha; falta la confianza por fuente (P7) — 60.8
 
 ## Fases de la web: ¿se pueden publicar?
@@ -77,10 +71,11 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W1 | 🟢 20 de 20 | — |
 | W2 | 🟢 20 de 20 | — |
 | W3 | 🟢 3 de 3 | — |
-| W4 | 0 de 2 | J1, P1 |
-| W5 | 0 de 5 | D1, D4, G2, G3, G4 |
-| W6 | 0 de 5 | C10, C11, E1, E9, J3 |
+| W4 | 1 de 2 | J1 |
+| W5 | 2 de 5 | D1, D4, G4 |
+| W6 | 3 de 5 | C10, J3 |
 | W7 | 0 de 10 | D2, D3, E4, C9, C20, F6, F8, J4, J5, J6 |
+| W8 | 0 de 16 | U1, U2, U3, U4, U5, U6, U7, U8, U9, U10, R39, B6, E5, E10, I5, I6 |
 
 ## Todos los requisitos
 
@@ -165,8 +160,8 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | C7 | Géneros y estilos como etiquetas que filtran | web | 🟢 cumple |
 | C8 | Escuchar en Qobuz, TIDAL, Apple Music, Spotify, Deezer, Bandcamp, YouTube | web | 🟢 cumple |
 | C9 | Comprar en Bandcamp / Qobuz | web | ⚫ sin comprobación automática |
-| C10 | Lista de canciones con duración | web | ⚫ sin comprobación automática |
-| C11 | "Más de este artista" con portadas | web | ⚫ sin comprobación automática |
+| C10 | Lista de canciones con duración | web | 🔴 no cumple |
+| C11 | "Más de este artista" con portadas | web | 🟢 cumple |
 | C12 | Parecidos | web | 🟢 cumple |
 | C13 | En qué listas de fin de año aparece | web | 🟢 cumple |
 | C14 | Dónde lo vimos (fuentes) y enlace a MusicBrainz | web | 🟢 cumple |
@@ -180,7 +175,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | D2 | Origen ("de Nashville, EE. UU.") | web | ⚫ sin comprobación automática |
 | D3 | Discografía: álbumes, EP, directos | web | ⚫ sin comprobación automática |
 | D4 | Seguir al artista → sus novedades arriba en la portada | web | ⚫ sin comprobación automática |
-| E1 | Periodo: esta semana · 30 días · 90 días · año | web | ⚫ sin comprobación automática |
+| E1 | Periodo: esta semana · 30 días · 90 días · año | web | 🟢 cumple |
 | E2 | Familia (chips) y subgénero dentro | web | 🟢 cumple |
 | E3 | Orden: más nuevos · mejor nota · más reseñados | web | 🟢 cumple |
 | E4 | País del artista | web | ⚫ sin comprobación automática |
@@ -188,7 +183,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | E6 | Contador de resultados y "cargar más" | web | 🟢 cumple |
 | E7 | Búsqueda por artista, disco o sello | web | 🟢 cumple |
 | E8 | Vista de galería y de lista compacta | web | 🟢 cumple |
-| E9 | Tabla de todos los lanzamientos, ordenable por artista, disco, sello, género y nota | web | ⚫ sin comprobación automática |
+| E9 | Tabla de todos los lanzamientos, ordenable por artista, disco, sello, género y nota | web | 🟢 cumple |
 | E10 | Agrupar por día con una línea de tiempo para saltar de fecha | web | ⚫ sin comprobación automática |
 | F1 | Lo mejor del año: lista numerada con portada, nota, nº de reseñas | web | 🟢 cumple |
 | F2 | Por familia | web | 🟢 cumple |
@@ -199,8 +194,8 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | F7 | "Imprescindibles" del mes (los de mejor nota con un mínimo de reseñas) | web | 🟢 cumple |
 | F8 | "Tal día como hoy": discos que cumplen años | web | ⚫ sin comprobación automática |
 | G1 | Escuchar luego | web | 🟢 cumple |
-| G2 | Escuchados | web | ⚫ sin comprobación automática |
-| G3 | Favoritos | web | ⚫ sin comprobación automática |
+| G2 | Escuchados | web | 🟢 cumple |
+| G3 | Favoritos | web | 🟢 cumple |
 | G4 | Seguir artistas | web | ⚫ sin comprobación automática |
 | G5 | RSS y calendario | web | 🟢 cumple |
 | I1 | Títulos con letra con remate; datos con letra sin remate | web | 🟢 cumple |
@@ -220,7 +215,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | K3 | Comparación lado a lado con NMT en las mismas pantallas | validacion | 🟢 cumple |
 | K4 | Accesibilidad WCAG 2.1 AA | validacion | 🟢 cumple |
 | K5 | Rendimiento móvil ≥ 90 | validacion | ⚫ sin comprobación automática |
-| P1 | Cargar un año entero (p. ej. 2025) cambiando solo la configuración | procesos | 🟡 aviso |
+| P1 | Cargar un año entero (p. ej. 2025) cambiando solo la configuración | procesos | 🟢 cumple |
 | P2 | Recogida semanal automática | procesos | 🟢 cumple |
 | P3 | Auditoría "¿perdemos discos?" cada semana | procesos | 🟢 cumple |
 | P4 | Validación automática del procesamiento | procesos | 🟡 aviso |
@@ -233,3 +228,13 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | L4 | Familias y grupos con nombre en los dos idiomas; fechas y números según el idioma | web | 🟢 cumple |
 | L5 | Todos los textos existen en los dos idiomas y no queda texto sin traducir | web | 🟢 cumple |
 | L6 | Nombre propio: Cara A (Side A) y logo de etiqueta de disco | web | 🟢 cumple |
+| U1 | El botón «atrás» del móvil cierra la ficha (no sale de la web) | web | ⚫ sin comprobación automática |
+| U2 | Filtros activos a la vista, como etiquetas con × encima de los resultados | web | ⚫ sin comprobación automática |
+| U3 | Filtro de nota mínima y «solo con reseñas» | web | ⚫ sin comprobación automática |
+| U4 | Buscador de subgéneros dentro del panel de filtros | web | ⚫ sin comprobación automática |
+| U5 | Reseñas largas plegadas: las 6 primeras y «ver todas» | web | ⚫ sin comprobación automática |
+| U6 | Carga ligera: índice de datos por partes y la portada sin pintar cientos de tarjetas de go | web | ⚫ sin comprobación automática |
+| U7 | El reproductor de Deezer se carga solo al pulsar «Escuchar» | web | ⚫ sin comprobación automática |
+| U8 | Pasar al disco anterior o siguiente desde la ficha | web | ⚫ sin comprobación automática |
+| U9 | Buscador con sugerencias de artistas y discos | web | ⚫ sin comprobación automática |
+| U10 | Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente | web | ⚫ sin comprobación automática |

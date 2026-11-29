@@ -46,6 +46,7 @@ Action lo marca en rojo y no publica en silencio.
 | W5 | Artista, seguir, escuchados, favoritos | D1, D4, G2–G4 | ❌ |
 | W6 | Canciones, más del artista, semana / 30 / 90 días, tabla ordenable | C10, C11, E1, E9, J3 | ❌ |
 | W7 | Extras | D2, D3, E4, C9, C20, F6, F8, J4–J6 | ❌ |
+| W8 | Usabilidad y velocidad (revisión del 29-nov) | U1–U10, R39, B6, E5, E10, I5, I6 | ❌ |
 
 **Orden:** V1–V8 y W1 a la vez → W2 → W3 → W4 → W5 → W6 → W7. Cada fase de la web se enseña con capturas
 del móvil antes de publicarse.

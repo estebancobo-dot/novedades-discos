@@ -179,6 +179,27 @@ nota se ve sin abrir nada y no hay ruido**.
 | P7 | Cada disco con sus **pruebas por fuente** (quién lo anunció, cuándo, con qué fecha) y una confianza | ArtistTrackarr | 🟡 hay fuentes y fechas, falta la confianza | P2 |
 | P6 | Webs que bloquean (AOTY, RYM, AllMusic) | Bloquean a navegadores automáticos; la copia de archivo tampoco llega desde este entorno. No se salta el bloqueo (regla del usuario). Se estudian por su documentación, artículos y el código público que las lee | 🟡 | — |
 
+## 12. Usabilidad y velocidad (revisión del 29-nov-2026)
+
+Encontrado al revisar la web publicada en el móvil y frente al estudio (NMT, Metacritic, AOTY). Fase W8.
+
+| ID | Requisito | Por qué | Estado | Prio |
+|---|---|---|---|---|
+| U1 | El botón «atrás» del móvil cierra la ficha | Hoy sale de la web (la ficha no deja paso en el historial) | ❌ | P1 |
+| U2 | Filtros activos a la vista como etiquetas con × | Hoy solo hay un número en «Filtros» | ❌ | P1 |
+| U3 | Nota mínima y «solo con reseñas» | Lo primero que se filtra en Metacritic/AOTY | ❌ | P1 |
+| U4 | Buscador de subgéneros en el panel | 156 subgéneros en una lista larga | ❌ | P2 |
+| U5 | Reseñas plegadas (6 y «ver todas») | Fichas con 20–35 reseñas muy largas en el móvil | ❌ | P2 |
+| U6 | Carga ligera | El índice pesa 2,2 MB (423 KB comprimido) y la portada pinta ~340 tarjetas | ❌ | P1 |
+| U7 | Reproductor de Deezer al pulsar | El reproductor se carga con cada ficha | ❌ | P2 |
+| U8 | Disco anterior / siguiente desde la ficha | Recorrer una semana sin cerrar la ficha | ❌ | P2 |
+| U9 | Sugerencias en el buscador | Encontrar un artista sin escribirlo entero | ❌ | P2 |
+| U10 | Rendimiento móvil ≥ 90 medido solo | Hoy 83–87 medido a mano (K5, R39) | ❌ | P1 |
+
+Además pasan a W8 requisitos que no tenían fase: R39 (rendimiento), B6 (marca de directo/recopilatorio), E5 («solo mis
+artistas»), E10 (línea de tiempo por día), I5 (escritorio en varias columnas, ya hecho; falta comprobarlo) e I6 (modo
+oscuro, ya hecho; falta comprobarlo). G2 y G3 (escuchados, favoritos) ya los cubre la comprobación de C6.
+
 ## Plan, en orden
 
 Cada fase: se construye → comprobaciones automáticas de cada requisito → `python -m scraper.validar --fase WN` en verde → se publica (al subir a `main` se publica solo). Las capturas se envían al usuario como información (29-nov: lo valora Claude contra los requisitos, no el usuario).
@@ -193,5 +214,6 @@ Cada fase: se construye → comprobaciones automáticas de cada requisito → `p
 | **W5** | Página de artista; seguir artistas; escuchados y favoritos | D1, D4, G2–G4 | `validar --fase W5` |
 | **W6** | Canciones, más del artista, periodo semana/30/90 días, tabla ordenable | C10, C11, E1, E9, J3 | `validar --fase W6` |
 | W7 | Extras: país, popularidad, discografía, comprar, estados de ánimo, un disco por artista, tal día como hoy | D2, D3, E4, C9, C20, F6, F8, J4–J6 | `validar --fase W7` |
+| **W8** | Usabilidad y velocidad: atrás cierra la ficha, filtros a la vista, nota mínima, carga ligera, Lighthouse ≥ 90… | U1–U10, R39, B6, E5, E10, I5, I6 | `validar --fase W8` |
 
 W1–W3 son las que convierten la web en algo útil y profesional; W4 en adelante la completan.
