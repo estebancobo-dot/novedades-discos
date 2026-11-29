@@ -56,6 +56,6 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
 
 1. ✅ **Publicado W1 + Cara A** (petición #12, 28-nov): la web abre en "Esta semana" con las portadas visibles
    (comprobado en la web publicada: 0 tapadas). Lanzada la Action incremental para regenerar los datos.
-2. **W2 + idiomas**: hecho y validado; enviar capturas (ES y EN) al usuario → OK → publicar en `main`.
+2. **W2 + idiomas**: hecho, validado y **capturas enviadas al usuario (29-nov)**. Esperando su OK para publicar en `main` (petición → pruebas en verde → fusionar → comprobar la web publicada).
 3. Después: clasificación al 85 % en la muestra de referencia; MelodicRock.com y Pride & Joy; archivo de
    AnyDecentMusic; fuentes de krautrock/experimental, indie e industrial.
