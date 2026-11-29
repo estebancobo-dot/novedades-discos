@@ -150,3 +150,14 @@ def test_no_quedan_solo_subgeneros_frontera_si_hay_otro():
          "etiquetas_musicbrainz_bandcamp": ["power metal", "symphonic metal", "heavy metal"]}
     subs = clasificar_disco(d, tax, {}, Counter(), {})["subgeneros"]
     assert "power-metal" in subs and any(not tax.sub[s]["frontera"] for s in subs)
+
+
+def test_familia_de_la_fuente_solo_sin_subgeneros_claros_de_otra():
+    """29-nov (decidido por el usuario): una revista de country no mete en Country un disco de AOR."""
+    from scraper.clasificar import familias_de
+    tax = Taxonomia(TAX)
+    assert familias_de(["aor"], {"country"}, tax) == {"hardrock"}
+    assert familias_de(["aor"], {"country"}, tax, "siempre") == {"hardrock", "country"}
+    assert "country" in familias_de(["southern-rock"], {"country"}, tax)       # solo frontera: cuenta la fuente
+    assert familias_de([], {"country"}, tax) == {"country"}                      # sin subgéneros: la de la fuente
+    assert familias_de(["americana"], {"country"}, tax) == {"country"}

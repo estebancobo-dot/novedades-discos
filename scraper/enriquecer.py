@@ -154,20 +154,36 @@ class Extras:
         return {} if res.get("_no") else res
 
     def canciones_deezer(self, album_id) -> list[dict]:
-        """Lista de canciones del disco en Deezer (API pública, sin clave): [{"t": título, "s": segundos}]."""
+        """Lista de canciones del disco en Deezer (API pública, sin clave): [{"t": título, "s": segundos, "i": id de
+        la canción en Deezer (para su enlace, deezer.com/track/<i>)}]. Las guardadas sin "i" (antes del 29-nov) se
+        completan con la respuesta ya guardada de Deezer, sin volver a pedirla si está."""
         if not album_id:
             return []
         k = f"dzc:{album_id}"
-        if k in self.cache:
+        if k in self.cache and all("i" in c for c in self.cache[k]):
             return self.cache[k]
-        d = self._json("deezer", f"https://api.deezer.com/album/{album_id}/tracks?limit=100")
+        url = f"https://api.deezer.com/album/{album_id}/tracks?limit=100"
+        d = self._guardada(url) or self._json("deezer", url)
         if d is None:
-            return []
-        res = [{"t": x.get("title_short") or x.get("title"), "s": x.get("duration")}
+            return self.cache.get(k, [])
+        res = [{"t": x.get("title_short") or x.get("title"), "s": x.get("duration"), "i": x.get("id")}
                for x in sorted(d.get("data", []), key=lambda x: (x.get("disk_number") or 1, x.get("track_position") or 0))
                if x.get("title")]
         self.cache[k] = res
         return res
+
+    def _guardada(self, url: str) -> dict | None:
+        """La respuesta de una petición anterior guardada en data/cache/http (sin mirar su edad)."""
+        ruta_cache = getattr(self.nav, "_ruta_cache", None)
+        p = ruta_cache(url) if ruta_cache else None
+        if not p or not os.path.exists(p):
+            return None
+        try:
+            with open(p, encoding="utf-8") as f:
+                r = json.load(f)
+            return json.loads(r["texto"]) if r.get("estado") == 200 else None
+        except (ValueError, KeyError, TypeError):
+            return None
 
     # ---------------------------------------------------------------- iTunes
     def itunes(self, artista: str, titulo: str) -> dict:
@@ -246,7 +262,7 @@ def main():
                     d["portada"] = dz["portada"]
                 if not d.get("pistas") and dz.get("pistas"):
                     d["pistas"] = dz["pistas"]
-                if usar_canciones and not d.get("canciones"):      # W6/J3: lista de canciones con duración
+                if usar_canciones and (not d.get("canciones") or not all("i" in c for c in d["canciones"])):   # W6/J3 (+ enlace)
                     d["canciones"] = ex.canciones_deezer(dz.get("id"))
         r = clasificar_disco(d, tax, mapeo, Counter(), {})
         utiles = [s for s in r["subgeneros"] if not tax.sub[s]["frontera"]]

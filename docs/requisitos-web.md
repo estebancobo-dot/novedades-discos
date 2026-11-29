@@ -64,7 +64,7 @@ nota se ve sin abrir nada y no hay ruido**.
 | C6 | Acciones: Escuchar luego · Escuchado · Favorito | NMT | ✅ y Mi lista por estados | P2 |
 | C7 | Géneros y estilos como etiquetas que filtran | NMT | ✅ los géneros de la ficha filtran | P2 |
 | C8 | Escuchar en Qobuz, TIDAL, Apple Music, Spotify, Deezer, Bandcamp, YouTube | NMT | ✅ | — |
-| C9 | Comprar en Bandcamp / Qobuz | NMT | 🟡 | P3 |
+| C9 | Comprar en Bandcamp / Qobuz | NMT | ✅ 29-nov (apartado «Comprar» en la ficha: Bandcamp y Qobuz) | P3 |
 | C10 | Lista de canciones con duración | NMT | ✅ desde Deezer (85 % de los discos) | P2 |
 | C11 | "Más de este artista" con portadas | NMT | ✅ con portadas | P2 |
 | C12 | Parecidos | — | ✅ | — |
@@ -75,7 +75,7 @@ nota se ve sin abrir nada y no hay ruido**.
 | C17 | Filtrar las reseñas: todas, positivas, mixtas, negativas | Metacritic | ✅ | P2 |
 | C18 | Cada reseña como tarjeta: fecha, nota en cuadro de color, medio, frase, "reseña completa ↗" | Metacritic, ADM | ✅ | P1 |
 | C19 | Resumen del disco en 1–2 frases | Metacritic, AllMusic | ✅ 1–2 frases (comprobado) | P2 |
-| C20 | Estados de ánimo y temas | AllMusic | ❌ (sin datos gratuitos fiables) | P3 |
+| C20 | Estados de ánimo y temas | AllMusic | ⛔ descartado (usuario, 29-nov): solo 55 de 3.982 discos (1,4 %) traen etiquetas de ánimo en las fuentes gratuitas | P3 |
 
 ## 4. Página de artista
 
@@ -110,7 +110,7 @@ nota se ve sin abrir nada y no hay ruido**.
 | F3 | Lo mejor del mes y de la semana | NMT (picks de semana/mes) | ✅ selector año / mes / semana | P2 |
 | F4 | Listas de fin de año de la prensa (2019–2025) | — | ✅ | — |
 | F5 | Orden ponderado por nº de reseñas (que un disco con 1 reseña no gane) | AOTY | ✅ media bayesiana | — |
-| F6 | Opción "un disco por artista" en los rankings | RYM | ❌ | P3 |
+| F6 | Opción "un disco por artista" en los rankings | RYM | ✅ 29-nov (casilla «Un disco por artista» en Lo mejor, `?uno=1`) | P3 |
 | F7 | "Imprescindibles" del mes (los de mejor nota con un mínimo de reseñas) | AOTY (must-hear) | ✅ etiqueta y sección en la portada (nota ≥ 8 con ≥ 3 reseñas, configurable) | P2 |
 | F8 | "Tal día como hoy": discos que cumplen años | AOTY (on this day) | ❌ | P3 |
 

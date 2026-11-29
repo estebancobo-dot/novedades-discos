@@ -219,5 +219,23 @@
   "artista.que_sigues": "Artistas que sigues",
   "artista.aviso_seguir": "Sigues a {nombre}: sus novedades saldrán arriba en la portada",
   "artista.aviso_dejar": "Ya no sigues a {nombre}",
-  "inicio.de_tus_artistas": "De los artistas que sigues"
+  "inicio.de_tus_artistas": "De los artistas que sigues",
+  "mejores.uno_por_artista": "Un disco por artista",
+  "ficha.comprar": "Comprar",
+  "panel.pais": "País del artista",
+  "panel.pais_todos": "Todos los países",
+  "artista.de": "de {lugar}",
+  "artista.formado": "formado en {anio}",
+  "artista.discografia": "Discografía",
+  "artista.discografia_entera": "Ver la discografía entera ({n})",
+  "artista.fuente_mb": "Discografía de MusicBrainz.",
+  "artista.homonimos": "{n} artistas con este nombre",
+  "artista.sin_origen": "origen sin datos",
+  "artista.otros_mismo_nombre": "Otros discos con este nombre",
+  "ficha.oyentes": {
+    "one": "{n} oyente en ListenBrainz",
+    "other": "{n} oyentes en ListenBrainz"
+  },
+  "ficha.oyentes_fuente": "Personas que lo han escuchado según ListenBrainz",
+  "ficha.cancion_deezer": "Escuchar «{titulo}» en Deezer"
 }

@@ -7,9 +7,9 @@ Ventana: del **2026-01-01** (5 meses atrás) al **2027-05-29** (anunciados). Gen
 | | |
 |---|---|
 | Discos en la web | **3982** (3865 publicados · 117 próximamente) |
-| Country / Americana / Folk | 1391 |
-| Hard rock / AOR | 692 |
-| Rock y metal | 1894 |
+| Country / Americana / Folk | 1358 |
+| Hard rock / AOR | 636 |
+| Rock y metal | 1887 |
 | Punk y garage | 500 |
 | Indie y pop-rock | 661 |
 | Blues | 307 |
@@ -19,7 +19,7 @@ Ventana: del **2026-01-01** (5 meses atrás) al **2027-05-29** (anunciados). Gen
 | En Bandcamp | 2074 (52 %) |
 | Aparecen en una sola fuente | 1450 (36 %) |
 | Con al menos una reseña | 1946 (49 %) |
-| Descartados | 3564 (EP, reediciones, otro idioma, fuera de fecha, otros géneros…) |
+| Descartados | 3588 (EP, reediciones, otro idioma, fuera de fecha, otros géneros…) |
 
 > «En Bandcamp» = MusicBrainz enlaza el disco o el artista a Bandcamp, o se ha encontrado la página del disco. La búsqueda de Bandcamp está prohibida a robots y no se usa.
 
@@ -37,33 +37,33 @@ Cuántos discos de la web aparecen en cada fuente, por mes de salida. «Web» es
 
 | Mes | Web | Radar de artistas (MusicBrainz) | Saving Country Music | Americana UK | Wikipedia | Mejor fuente sola |
 |---|---:|---:|---:|---:|---:|---:|
-| junio 2026 | **131** | 49 | 52 | 44 | 35 | 52 (40 %) |
-| julio 2026 | **100** | 42 | 25 | 29 | 25 | 42 (42 %) |
-| agosto 2026 | **154** | 68 | 39 | 41 | 38 | 68 (44 %) |
-| septiembre 2026 | **170** | 42 | 58 | 52 | 38 | 58 (34 %) |
-| octubre 2026 | **227** | 62 | 66 | 57 | 43 | 66 (29 %) |
-| noviembre 2026 | **116** | 24 | 25 | 21 | 12 | 38 (33 %) |
+| junio 2026 | **129** | 48 | 52 | 43 | 34 | 52 (40 %) |
+| julio 2026 | **95** | 39 | 25 | 27 | 24 | 39 (41 %) |
+| agosto 2026 | **145** | 62 | 39 | 39 | 36 | 62 (43 %) |
+| septiembre 2026 | **164** | 40 | 58 | 49 | 36 | 58 (35 %) |
+| octubre 2026 | **226** | 61 | 66 | 56 | 43 | 66 (29 %) |
+| noviembre 2026 | **113** | 24 | 24 | 20 | 11 | 37 (33 %) |
 
 **Hard rock / AOR**
 
 | Mes | Web | Radar de artistas (MusicBrainz) | Loudwire | Heavy Harmonies | Wikipedia | Mejor fuente sola |
 |---|---:|---:|---:|---:|---:|---:|
-| junio 2026 | **51** | 20 | 16 | 0 | 16 | 20 (39 %) |
-| julio 2026 | **47** | 23 | 17 | 10 | 13 | 23 (49 %) |
-| agosto 2026 | **85** | 24 | 12 | 45 | 12 | 45 (53 %) |
-| septiembre 2026 | **107** | 40 | 27 | 53 | 21 | 53 (50 %) |
-| octubre 2026 | **95** | 33 | 16 | 39 | 18 | 39 (41 %) |
-| noviembre 2026 | **67** | 15 | 14 | 31 | 15 | 31 (46 %) |
+| junio 2026 | **45** | 17 | 15 | 0 | 15 | 17 (38 %) |
+| julio 2026 | **44** | 20 | 15 | 8 | 13 | 20 (45 %) |
+| agosto 2026 | **76** | 20 | 10 | 44 | 10 | 44 (58 %) |
+| septiembre 2026 | **94** | 34 | 24 | 49 | 17 | 49 (52 %) |
+| octubre 2026 | **85** | 33 | 16 | 36 | 17 | 36 (42 %) |
+| noviembre 2026 | **62** | 14 | 12 | 30 | 13 | 30 (48 %) |
 
 **Rock y metal**
 
 | Mes | Web | Radar de artistas (MusicBrainz) | Loudwire | Angry Metal Guy | Wikipedia | Mejor fuente sola |
 |---|---:|---:|---:|---:|---:|---:|
-| junio 2026 | **174** | 86 | 68 | 46 | 49 | 86 (49 %) |
+| junio 2026 | **173** | 86 | 68 | 45 | 49 | 86 (50 %) |
 | julio 2026 | **154** | 101 | 71 | 43 | 40 | 101 (66 %) |
 | agosto 2026 | **152** | 87 | 43 | 47 | 35 | 87 (57 %) |
-| septiembre 2026 | **183** | 96 | 64 | 48 | 68 | 96 (52 %) |
-| octubre 2026 | **250** | 131 | 89 | 61 | 76 | 131 (52 %) |
+| septiembre 2026 | **181** | 95 | 64 | 46 | 68 | 95 (52 %) |
+| octubre 2026 | **249** | 131 | 88 | 60 | 75 | 131 (53 %) |
 | noviembre 2026 | **145** | 74 | 61 | 33 | 47 | 74 (51 %) |
 
 **Punk y garage**
@@ -218,7 +218,7 @@ Errores y su causa:
 
 ## Discos por familia y subgénero
 
-### Country / Americana / Folk · 1391 discos
+### Country / Americana / Folk · 1358 discos
 
 | Grupo | Subgénero | Discos |
 |---|---|---:|
@@ -253,7 +253,7 @@ Errores y su causa:
 | Fronteras | Heartland rock *(frontera)* | 4 |
 | — | *sin subgénero* | 468 |
 
-### Hard rock / AOR · 692 discos
+### Hard rock / AOR · 636 discos
 
 | Grupo | Subgénero | Discos |
 |---|---|---:|
@@ -277,7 +277,7 @@ Errores y su causa:
 | Fronteras | Soft rock *(frontera)* | 14 |
 | — | *sin subgénero* | 121 |
 
-### Rock y metal · 1894 discos
+### Rock y metal · 1887 discos
 
 | Grupo | Subgénero | Discos |
 |---|---|---:|
@@ -515,6 +515,7 @@ Webs que respondieron con bloqueo o verificación anti-bots en esta ejecución:
 | fuera de la ventana | 157 |
 | EP según MusicBrainz | 108 |
 | tipo excluido | 106 |
+| no es un disco de un artista | 32 |
 | idioma jpn | 29 |
 | idioma deu | 22 |
 | SINGLE según MusicBrainz | 20 |
@@ -522,7 +523,6 @@ Webs que respondieron con bloqueo o verificación anti-bots en esta ejecución:
 | sin fecha conocida | 14 |
 | idioma fra | 12 |
 | idioma spa | 10 |
-| no es un disco de un artista | 8 |
 | idioma nor | 6 |
 | idioma por | 6 |
 | mencionado solo antes de la ventana | 4 |

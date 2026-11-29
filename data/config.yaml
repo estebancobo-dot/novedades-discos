@@ -100,6 +100,9 @@ reglas:
   no_es_disco: '(?i)(\b(song |video )?premiere\b|\bsigns? (to|with)\b|\bannounced?\b|\bvideo pr(emiere)?\b|\bbonus \w+ video\b|\bspecial \(#\d+\)|\bto be given a (global )?release\b)'
   # Artista que no es un artista, sino un apartado de la fuente (Heavy Harmonies pone los recopilatorios de varios
   # bajo "Compilations"): se descarta como recopilatorio de varios artistas.
+  # Familia que da una fuente especializada (p. ej. una revista de country): "si_no_hay_subgeneros_claros" (solo si el
+  # disco no tiene subgéneros claros de otra familia; decidido por el usuario el 29-nov) o "siempre" (como antes).
+  familia_de_la_fuente: si_no_hay_subgeneros_claros
   artista_generico: '(?i)^\s*(compilations?|various( artists)?|varios( artistas)?|v\.?/?a\.?|soundtracks?|ost|unknown artist)\s*$'
   # Número de canciones mencionado en una descripción ("13-song record", "five-song EP").
   pistas_en_texto: '(?i)\b(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)[- ](?:song|track)s?\b'
@@ -173,6 +176,18 @@ rutas:
   cache_etiquetas_extra: data/cache/etiquetas_extra.json
   listas_anuales: data/listas_anuales.json   # listas de fin de año (lo mejor de cada año)
   estado_pipeline: data/estado_pipeline.json # fases hechas de la última ejecución (para reanudar)
+  cache_artistas: data/cache/artistas.json   # origen y discografía de cada artista (MusicBrainz)
+  artistas: data/artistas.json               # lo que usa la web (por identificador de MusicBrainz)
+  popularidad: data/popularidad.json         # oyentes de cada disco (ListenBrainz)
+
+# Datos de artista (scraper/artistas.py, W7): origen y discografía de MusicBrainz (≤ 1 petición/s) y popularidad
+# de cada disco en ListenBrainz (en lotes, sin clave).
+artistas:
+  activo: true
+  tipos_discografia: [Album, EP]      # tipo principal en MusicBrainz; directos y recopilatorios van marcados aparte
+  refrescar_discografia_dias: 60
+  max_consultas: 4000                 # por ejecución; la siguiente sigue por donde se quedó
+  popularidad: {activo: true, lote: 100, pausa: 1.5, url: "https://api.listenbrainz.org/1/popularity/release-group"}
 
 # Validación automática de todas las capas (scraper/validar.py). Umbrales de cada comprobación.
 validacion:
@@ -204,6 +219,9 @@ validacion:
       paginas: 3
       enlace: '/music/(?P<titulo>[^/"?#]+)/(?P<artista>[^/"?#]+)/'
   perdidos_max_pct: 10            # de los discos de nuestros géneros que tiene la referencia
+  origen_min_pct: 80              # J4: discos (con artista en MusicBrainz) con el país del artista
+  discografia_min_pct: 80         # J6: artistas con su discografía consultada
+  popularidad_min_pct: 5          # J5: discos con oyentes en ListenBrainz (solo los que alguien ha escuchado allí)
 
 # Página web (scraper/web.py)
 web:

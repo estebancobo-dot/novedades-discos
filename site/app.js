@@ -14,7 +14,7 @@ const SIN_SUB = "_sin";
 
 let DATOS = null, SUB = {}, HOY = "", POR_ID = {};
 const estado = { familia: "todas", subs: new Set(), desde: "", hasta: "", sello: "", q: "",
-  orden: "fecha", destacados: false, milista: false, tandas: 1, anio: "", notaMin: 0, conResenas: false, misArtistas: false, artista: "" };
+  orden: "fecha", destacados: false, milista: false, tandas: 1, anio: "", notaMin: 0, conResenas: false, misArtistas: false, artista: "", unoPorArtista: false, pais: "" };
 
 // ------------------------------------------------------------ almacenamiento local (sin cuentas)
 const local = {
@@ -39,6 +39,19 @@ function irArtista(nombre) {
   Object.assign(estado, { familia: "todas", subs: new Set(), desde: "", hasta: "", q: "", sello: "", milista: false, destacados: false,
     orden: "fecha", tandas: 1, artista: nombre, notaMin: 0, conResenas: false, misArtistas: false });
   actualizar(); window.scrollTo({ top: 0 });
+}
+// E4 / D2: nombre del país en el idioma de la web (código ISO de MusicBrainz)
+function nombrePais(c) {
+  try { return new Intl.DisplayNames([LANG], { type: "region" }).of(c) || c; } catch (e) { return c; }
+}
+// E4: filtro por país del artista (con su número de discos, de lo que se ve sin ese filtro)
+function pintarPaises() {
+  const cuenta = {};
+  for (const d of DATOS.discos) if (d.pais && pasa(d, "pais")) cuenta[d.pais] = (cuenta[d.pais] || 0) + 1;
+  const paises = Object.keys(cuenta).map(c => [c, nombrePais(c)]).sort((a, b) => a[1].localeCompare(b[1], LANG));
+  $("#fPais").closest("section").hidden = !paises.length && !estado.pais;        // sin datos de país, sin filtro
+  $("#fPais").innerHTML = `<option value="">${t("panel.pais_todos")}</option>` + paises.map(([c, n]) =>
+    `<option value="${c}"${c === estado.pais ? " selected" : ""}>${esc(n)} (${FMT.num.format(cuenta[c])})</option>`).join("");
 }
 // C6: cada disco guardado tiene sus estados: escuchar luego, escuchado, favorito (como New Music Tracker)
 const ESTADOS = ["luego", "fav", "escuchado"];
@@ -206,10 +219,12 @@ function leerURL() {
   estado.conResenas = p.get("resenas") === "1";
   estado.misArtistas = p.get("mis") === "1";
   estado.artista = p.get("artista") || "";
+  estado.pais = p.get("pais") || "";
   if (estado.artista) estado.desde = p.get("desde") || "";       // la página del artista no tiene fechas
   estado.anio = p.get("anio") || "";
   estado.periodo = ["mes", "semana"].includes(p.get("periodo")) ? p.get("periodo") : "anio";
   estado.mesRanking = p.get("mes") || "";
+  estado.unoPorArtista = p.get("uno") === "1";
   estado.lang = IDIOMAS.includes(p.get("lang")) ? p.get("lang") : "";
 }
 function urlEstado() {
@@ -227,9 +242,11 @@ function urlEstado() {
   if (estado.conResenas) p.set("resenas", "1");
   if (estado.misArtistas) p.set("mis", "1");
   if (estado.artista) p.set("artista", estado.artista);
+  if (estado.pais) p.set("pais", estado.pais);
   if (estado.orden === "mejor" && estado.anio) p.set("anio", estado.anio);
   if (estado.orden === "mejor" && estado.periodo !== "anio") p.set("periodo", estado.periodo);
   if (estado.orden === "mejor" && estado.periodo === "mes" && estado.mesRanking) p.set("mes", estado.mesRanking);
+  if (estado.orden === "mejor" && estado.unoPorArtista) p.set("uno", "1");
   if (estado.lang) p.set("lang", LANG);           // el enlace con idioma lo conserva
   const qs = p.toString();
   return qs ? "?" + qs : location.pathname;
@@ -250,6 +267,7 @@ function pasaSinFechas(d, ignorar = "", conFechas = false) {
   if (estado.notaMin && (d.nota == null || d.nota < estado.notaMin)) return false;      // U3
   if (estado.conResenas && !d.n_resenas) return false;
   if (estado.misArtistas && !misArtistas().has(norm(d.artista))) return false;        // E5
+  if (estado.pais && ignorar !== "pais" && d.pais !== estado.pais) return false;        // E4
   if (estado.familia !== "todas" && !d.familias.includes(estado.familia)) return false;
   if (ignorar !== "subs" && estado.subs.size) {
     const ok = d.subgeneros.some(s => estado.subs.has(s)) || (estado.subs.has(SIN_SUB) && !d.subgeneros.length);
@@ -344,8 +362,9 @@ function filaCompacta(d, conNota = false) {
 const finMes = m => { const [a, b] = m.split("-").map(Number); return new Date(Date.UTC(a, b, 0)).toISOString().slice(0, 10); };
 function pintarMeses() {
   const nav = $("#meses");
-  const porMes = {};
-  for (const d of DATOS.discos) porMes[d.fecha.slice(0, 7)] = (porMes[d.fecha.slice(0, 7)] || 0) + 1;
+  // los recuentos de todos los meses vienen en el índice de inicio (sin tener que cargar todos los años)
+  const porMes = { ...(DATOS.meses || {}) };
+  if (!DATOS.meses) for (const d of DATOS.discos) porMes[d.fecha.slice(0, 7)] = (porMes[d.fecha.slice(0, 7)] || 0) + 1;
   const anios = [...new Set(Object.keys(porMes).map(m => m.slice(0, 4)))].sort().reverse();
   const boton = (desde, hasta, texto, n, clase) => `<button class="chip ${clase}" data-desde="${desde}" data-hasta="${hasta}"
     aria-pressed="${estado.desde === desde && estado.hasta === hasta}">${texto}<small>${FMT.num.format(n)}</small></button>`;
@@ -554,26 +573,86 @@ function pintarPorDias(lista, main) {
   };
 }
 
+// D1–D3 (W7): origen y discografía de cada artista (site/data/artistas/<clave>.json, de MusicBrainz). Si hay varios
+// artistas con el mismo nombre, cada uno va por separado con su origen y sus discos.
+const ARTISTAS = new Map();
+const claveArtista = n => norm(n).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");     // = clave_archivo() de web.py
+function datosArtista(nombre) {
+  const k = claveArtista(nombre);
+  if (!k) return Promise.resolve(null);
+  if (!ARTISTAS.has(k)) ARTISTAS.set(k, fetch(`data/artistas/${k}.json`).then(r => r.ok ? r.json() : null).catch(() => null)
+    .then(x => { ARTISTAS.set(k, x); return x; }));
+  const v = ARTISTAS.get(k);
+  return v instanceof Promise ? v : Promise.resolve(v);
+}
+const lugarArtista = a => [a.ciudad, a.pais && nombrePais(a.pais)].filter(Boolean).join(", ");
+function lineaOrigen(a) {
+  const partes = [];
+  if (lugarArtista(a)) partes.push(t("artista.de", { lugar: lugarArtista(a) }));
+  if (a.tipo === "Group" && a.inicio) partes.push(t("artista.formado", { anio: a.inicio }));
+  return partes.length ? `<p class="a-origen">${esc(partes.join(" · "))}</p>` : "";
+}
+function tipoDisco(x) {
+  const sec = x.sec || [];
+  return sec.includes("Live") ? t("tipo.directo") : sec.includes("Compilation") ? t("tipo.recopilatorio")
+    : x.tipo === "EP" ? "EP" : sec.length ? esc(sec[0]) : t("ficha.album");
+}
+function htmlDiscografia(a, id) {
+  const ds = a.discografia || [];
+  if (!ds.length) return "";
+  const n = estado.discografiaEntera === id ? ds.length : 12;
+  return `<section class="bloque" data-seccion="discografia"><h2><span>${t("artista.discografia")}</span><span>${ds.length}</span></h2>
+    <ol class="discografia">${ds.slice(0, n).map(x => `<li${x.id ? ' class="nuestro"' : ""}><span class="d-anio">${x.a || "—"}</span>
+      ${x.id ? `<button class="enlace-filtro abre-ficha" data-id="${esc(x.id)}">${esc(x.t)}</button>` : `<span class="d-titulo">${esc(x.t)}</span>`}
+      <span class="d-tipo">${tipoDisco(x)}</span></li>`).join("")}</ol>
+    ${ds.length > n ? `<button class="mas" data-discografia="${esc(id)}">${t("artista.discografia_entera", { n: ds.length })}</button>` : ""}
+    <p class="aviso">${t("artista.fuente_mb")}</p></section>`;
+}
 function pintarArtista(lista, main) {
   const ds = [...lista].sort((a, b) => b.fecha.localeCompare(a.fecha));
   const nombre = ds[0]?.artista || estado.artista;
+  const info = ARTISTAS.get(claveArtista(nombre));
+  if (info === undefined || info instanceof Promise) {          // se pinta ya y se completa al llegar sus datos
+    const turno = TURNO_PINTADO;
+    datosArtista(nombre).then(() => { if (turno === TURNO_PINTADO && estado.artista) pintar(); });
+  }
+  const homonimos = info && !(info instanceof Promise) ? info.artistas || [] : [];
   const cuenta = {};
   for (const d of ds) for (const s of d.subgeneros) cuenta[s] = (cuenta[s] || 0) + 1;
   const subs = Object.keys(cuenta).sort((a, b) => cuenta[b] - cuenta[a]).slice(0, 5);
   const notas = ds.filter(d => d.nota != null), media = notas.length ? notas.reduce((x, d) => x + d.nota, 0) / notas.length : null;
   const sellos = [...new Set(ds.map(d => d.sello).filter(Boolean))].slice(0, 3);
-  const prox = ds.filter(d => d.fecha > HOY), publ = ds.filter(d => d.fecha <= HOY);
   let html = `<section class="artista-cab" data-seccion="artista"><p class="aviso">${t("artista.etiqueta")}</p><h2 class="a-nombre">${esc(nombre)}</h2>
+    ${homonimos.length === 1 ? lineaOrigen(homonimos[0]) : homonimos.length > 1 ? `<p class="a-origen">${t("artista.homonimos", { n: homonimos.length })}</p>` : ""}
     <p class="a-datos">${t("discos.n", { n: ds.length })}${media != null ? ` · ${t("artista.nota_media", { n: nota1(media) })}` : ""}${sellos.length ? ` · ${esc(sellos.join(", "))}` : ""}</p>
     ${subs.length ? `<div class="chips">${subs.map(s => `<button class="chip chip-sm" data-filtro-sub="${esc(s)}">${esc(nombreSub(s))}</button>`).join("")}</div>` : ""}
     <div class="a-acciones">${botonSeguir(nombre, "seguirArtista")}</div></section>`;
-  if (prox.length) html += `<section class="semana" data-seccion="artista-proximos"><h2><span>${t("inicio.proximos")}</span><span>${prox.length}</span></h2>
-    <div class="rejilla">${prox.reverse().map(tarjeta).join("")}</div></section>`;
-  if (publ.length) html += `<section class="semana" data-seccion="artista-discos"><h2><span>${t("artista.discos")}</span><span>${publ.length}</span></h2>
-    <div class="rejilla">${publ.map(tarjeta).join("")}</div></section>`;
+  const bloque = (titulo, lista2, clave) => {
+    const prox = lista2.filter(d => d.fecha > HOY), publ = lista2.filter(d => d.fecha <= HOY);
+    let h = "";
+    if (prox.length) h += `<section class="semana" data-seccion="${clave}-proximos"><h2><span>${titulo ? esc(titulo) + " · " : ""}${t("inicio.proximos")}</span><span>${prox.length}</span></h2>
+      <div class="rejilla">${prox.reverse().map(tarjeta).join("")}</div></section>`;
+    if (publ.length) h += `<section class="semana" data-seccion="${clave}-discos"><h2><span>${titulo ? esc(titulo) + " · " : ""}${t("artista.discos")}</span><span>${publ.length}</span></h2>
+      <div class="rejilla">${publ.map(tarjeta).join("")}</div></section>`;
+    return h;
+  };
+  if (homonimos.length > 1) {        // cada homónimo con su origen, sus discos y su discografía
+    const usados = new Set();
+    homonimos.forEach((a, i) => {
+      const suyos = ds.filter(d => a.discos.includes(d.id)); suyos.forEach(d => usados.add(d.id));
+      html += `<div class="homonimo" data-seccion="homonimo"><h2 class="h-nombre">${esc(nombre)} <small>${esc(lugarArtista(a) || t("artista.sin_origen"))}</small></h2>
+        ${lineaOrigen(a)}${bloque("", suyos, "artista")}${htmlDiscografia(a, a.mbid)}</div>`;
+    });
+    const otros = ds.filter(d => !usados.has(d.id));
+    if (otros.length) html += `<div class="homonimo"><h2 class="h-nombre">${t("artista.otros_mismo_nombre")}</h2>${bloque("", otros, "artista")}</div>`;
+  } else {
+    html += bloque("", ds, "artista");
+    if (homonimos.length === 1) html += htmlDiscografia(homonimos[0], homonimos[0].mbid);
+  }
   main.innerHTML = html; pintarMeses();
   main.querySelectorAll(".artista-cab [data-filtro-sub]").forEach(b => { b.onclick = () => {
     Object.assign(estado, { artista: "", subs: new Set([b.dataset.filtroSub]), desde: "", tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); }; });
+  main.querySelectorAll("[data-discografia]").forEach(b => { b.onclick = () => { estado.discografiaEntera = b.dataset.discografia; pintar(); }; });
 }
 
 function conectarMas() {
@@ -695,8 +774,12 @@ function pintarRanking(lista, main) {
     titulo = t("mejores.titulo_semana", { fecha: fechaLarga(semana) });
   }
   // en un periodo corto solo cuentan los discos con alguna reseña o lista (si no, el orden no dice nada)
-  const orden = ds.filter(d => estado.periodo === "anio" || d.n_resenas || d.listas?.length)
-    .sort((a, b) => b.puntos - a.puntos || b.fecha.localeCompare(a.fecha)).slice(0, max[estado.periodo] || 50);
+  let orden = ds.filter(d => estado.periodo === "anio" || d.n_resenas || d.listas?.length)
+    .sort((a, b) => b.puntos - a.puntos || b.fecha.localeCompare(a.fecha));
+  if (estado.unoPorArtista) {          // F6 (como RYM): solo el mejor disco de cada artista
+    const vistos = new Set(); orden = orden.filter(d => { const k = norm(d.artista); if (vistos.has(k)) return false; vistos.add(k); return true; });
+  }
+  orden = orden.slice(0, max[estado.periodo] || 50);
   const r = DATOS.imprescindible || { nota: 8, resenas: 3 };
   const boton = (p, txt) => `<button data-periodo="${p}" aria-pressed="${estado.periodo === p}">${txt}</button>`;
   main.innerHTML = `<section class="semana" data-seccion="ranking"><h2><span>${esc(titulo)}</span><span>${t("mejores.top", { n: orden.length })}</span></h2>
@@ -705,6 +788,7 @@ function pintarRanking(lista, main) {
       ${estado.periodo === "mes" ? `<label class="orden"><span class="sr">${t("mejores.mes")}</span><select id="mesRanking">${meses.slice().reverse().map(m =>
         `<option value="${m}"${m === estado.mesRanking ? " selected" : ""}>${esc(FMT.mesAnio.format(comoFecha(m + "-01")))}</option>`).join("")}</select></label>` : ""}
     </div>
+    <label class="con-resenas"><input type="checkbox" id="unoPorArtista"${estado.unoPorArtista ? " checked" : ""}> <span>${t("mejores.uno_por_artista")}</span></label>
     <p class="aviso">${t("mejores.orden")} ${t("mejores.imprescindible_def", { nota: nota1(r.nota), n: r.resenas })}</p>
     ${orden.length ? `<ol class="ranking-lista">${orden.map(filaRanking).join("")}</ol>` : `<p class="estado">${t("mejores.sin_discos")}</p>`}</section>`;
   main.querySelector(".periodos").onclick = e => {
@@ -713,6 +797,7 @@ function pintarRanking(lista, main) {
   };
   const sel = main.querySelector("#mesRanking");
   if (sel) sel.onchange = () => { estado.mesRanking = sel.value; actualizar(); };
+  main.querySelector("#unoPorArtista").onchange = e => { estado.unoPorArtista = e.target.checked; actualizar(); };
 }
 
 function pintarMejores(lista, main) {
@@ -749,7 +834,7 @@ function filtrarSubs() {
 // U9: sugerencias de artistas y discos mientras se escribe en el buscador (teclado: flechas, Intro y Esc)
 function sugerir(texto) {
   const ul = $("#sugerencias"), q = norm(texto.trim());
-  if (q.length < 2 || !COMPLETO) { cerrarSugerencias(); return; }
+  if (q.length < 2) { cerrarSugerencias(); return; }
   const primero = x => norm(x).startsWith(q) || norm(x).includes(" " + q) ? 0 : 1;
   const artistas = new Map();
   for (const d of DATOS.discos) if (norm(d.artista).includes(q)) artistas.set(d.artista, (artistas.get(d.artista) || 0) + 1);
@@ -793,6 +878,7 @@ function pintarPanel() {
   document.querySelectorAll("#notaMin button").forEach(b => b.setAttribute("aria-pressed", (+b.dataset.nmin || 0) === estado.notaMin));
   $("#conResenas").checked = estado.conResenas;
   $("#misArtistas").checked = estado.misArtistas;
+  pintarPaises();
   const nRes = DATOS.discos.filter(d => pasa(d)).length;
   $("#aplicar").innerHTML = esc(t("panel.ver", { n: nRes })).replace(FMT.num.format(nRes), m => `<span id="numResultados">${m}</span>`);
   // suscripciones: la familia elegida (o todo) y, si hay un solo subgénero, el suyo
@@ -808,7 +894,7 @@ function pintarPanel() {
 
 function contarFiltros() {
   const n = estado.subs.size + (estado.sello ? 1 : 0) + (estado.hasta ? 1 : 0) + (estado.desde !== restarMeses(HOY, 5) ? 1 : 0)
-    + (estado.notaMin ? 1 : 0) + (estado.conResenas ? 1 : 0) + (estado.misArtistas ? 1 : 0);
+    + (estado.notaMin ? 1 : 0) + (estado.conResenas ? 1 : 0) + (estado.misArtistas ? 1 : 0) + (estado.pais ? 1 : 0);
   const el = $("#numFiltros"); el.hidden = !n; el.textContent = n;
   $("#numLista").textContent = Object.keys(MI_LISTA).length;
   $("#btnLista").setAttribute("aria-pressed", estado.milista);
@@ -833,6 +919,7 @@ function pintarActivos() {
   if (estado.notaMin) etiqueta("notaMin", t("filtros.nota", { n: estado.notaMin }));
   if (estado.conResenas) etiqueta("conResenas", t("panel.con_resenas"));
   if (estado.misArtistas) etiqueta("misArtistas", t("panel.mis_artistas"));
+  if (estado.pais) etiqueta("pais", nombrePais(estado.pais));
   if (estado.destacados) etiqueta("destacados", t("cab.destacados"));
   const rapido = rangosRapidos().find(([, d, h]) => estado.desde === d && estado.hasta === h);
   if (!rapido) etiqueta("fechas", `${estado.desde ? fechaLarga(estado.desde) : "…"} – ${estado.hasta ? fechaLarga(estado.hasta) : "…"}`);
@@ -841,36 +928,52 @@ function pintarActivos() {
   const caja = $("#activos"); caja.innerHTML = et.join(""); caja.hidden = !et.length;
 }
 
-// ------------------------------------------------------------ índice completo (U10)
-let COMPLETO = false, PROMESA_COMPLETO = null, FALLO_COMPLETO = false;
+// ------------------------------------------------------------ índice por años (U10, P1)
+// La portada usa el índice de inicio (data/inicio.json). Los demás discos están en un archivo por año
+// (data/anio/AAAA.json) y se piden solo los años que necesita lo que se ve: así cargar otro año no hace la web
+// más pesada para quien solo mira lo reciente.
+let COMPLETO = false, FALLO_COMPLETO = false;
+const ANIOS = new Map();                 // año → promesa de su archivo (o true si ya está)
 function normalizar(ds) {          // índice ligero (U6): portadas abreviadas y valores por defecto omitidos
   for (const d of ds) {
     d.portada = expandirPortada(d.portada); d.portada_alt = expandirPortada(d.portada_alt);
     d.fecha_exacta ??= true; d.destacado ??= false; d.tipo ??= "álbum"; d.listas ??= []; d.nota ??= null; d.sello ??= null;
   }
 }
-function cargarCompleto() {
-  if (COMPLETO) return Promise.resolve();
-  PROMESA_COMPLETO ??= fetch("data/discos.json", { cache: "no-cache", priority: "low" }).then(r => r.json()).then(x => {
-    normalizar(x.discos);
-    DATOS.discos = x.discos.map(d => POR_ID[d.id] || d);      // se conservan los ya cargados (con su ficha)
-    for (const d of DATOS.discos) POR_ID[d.id] = d;
-    DATOS.total = DATOS.discos.length;
-    COMPLETO = true;
-  }).catch(() => { PROMESA_COMPLETO = null; FALLO_COMPLETO = true; });    // sin él, se sigue con el de inicio
-  return PROMESA_COMPLETO;
+const todosLosAnios = () => Object.keys(DATOS.anios || {}).sort();
+const anioCargado = a => ANIOS.get(a) === true;
+function cargarAnios(anios) {
+  const faltan = anios.filter(a => !anioCargado(a));
+  for (const a of faltan) if (!ANIOS.has(a)) ANIOS.set(a, fetch(`data/anio/${a}.json`, { cache: "no-cache", priority: "low" })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(x => {
+      normalizar(x.discos);
+      for (const d of x.discos) if (!POR_ID[d.id]) { POR_ID[d.id] = d; DATOS.discos.push(d); }   // se conservan los ya cargados
+      ANIOS.set(a, true);
+      COMPLETO = todosLosAnios().every(anioCargado);
+    }).catch(() => { ANIOS.delete(a); FALLO_COMPLETO = true; }));         // sin él, se sigue con lo que hay
+  return Promise.all(faltan.map(a => ANIOS.get(a)));
 }
-// lo que se ve necesita discos de fuera del índice de inicio
+const cargarCompleto = () => COMPLETO ? Promise.resolve() : cargarAnios(todosLosAnios());
+// lo reciente: este año y los siguientes (próximos); lo que suele hacer falta al empezar a usar la página
+const cargarRecientes = () => cargarAnios(todosLosAnios().filter(a => a >= HOY.slice(0, 4)));
+// años que necesita lo que se ve (además del índice de inicio)
+function aniosNecesarios() {
+  const todos = todosLosAnios();
+  if (estado.artista || estado.q || estado.sello || estado.milista) return todos;          // buscar: en todos los años
+  if (estado.orden === "mejor") return todos.filter(a => a === String(estado.anio));
+  if (estado.desde && estado.desde >= DATOS.desde_inicio) return [];
+  const desde = (estado.desde || "0000").slice(0, 4), hasta = (estado.hasta || "9999").slice(0, 4);
+  return todos.filter(a => a >= desde && a <= hasta);
+}
 function necesitaCompleto() {
-  return !COMPLETO && !FALLO_COMPLETO && (!!estado.artista || !estado.desde || estado.desde < DATOS.desde_inicio || estado.orden === "mejor" || estado.orden === "calendario"
-    || !!estado.q || !!estado.sello || estado.milista || VISTA === "tabla");
+  return !COMPLETO && !FALLO_COMPLETO && aniosNecesarios().some(a => !anioCargado(a));
 }
 
 function actualizar() {
   if (necesitaCompleto()) {          // lo pedido está fuera del índice de inicio: se pinta cuando llega el completo (U10)
     escribirURL(); pintarFamilias(); pintarRapidos(); pintarActivos(); contarFiltros();
     const main = $("#contenido"); main.setAttribute("aria-busy", "true");
-    cargarCompleto().then(() => { main.removeAttribute("aria-busy"); actualizar(); });
+    cargarAnios(aniosNecesarios()).then(() => { main.removeAttribute("aria-busy"); actualizar(); });
     return;
   }
   escribirURL(); pintarFamilias(); pintarRapidos(); pintarActivos(); pintar(); contarFiltros();
@@ -878,17 +981,21 @@ function actualizar() {
 }
 
 // ------------------------------------------------------------ ficha
-function enlacesEscucha(d) {
+// C9: Bandcamp y Qobuz van en «Comprar»; el resto, en «Escuchar» (enlace directo si lo hay; si no, búsqueda)
+const COMPRA = new Set(["bandcamp", "qobuz"]);
+function enlacesEscucha(d, para = "escuchar") {
   const q = enc(`${d.artista} ${d.titulo}`);
-  const directos = Object.entries(d.enlaces || {}).filter(([k]) => SERVICIOS[k] && k !== "musicbrainz" && k !== "discogs" && k !== "allmusic");
+  const es = k => (para === "comprar") === COMPRA.has(k);
+  const directos = Object.entries(d.enlaces || {}).filter(([k]) => SERVICIOS[k] && k !== "musicbrainz" && k !== "discogs" && k !== "allmusic" && es(k));
   const tiene = new Set(directos.map(([k]) => k));
   const busquedas = [
     ["spotify", "Spotify", `https://open.spotify.com/search/${q}`],
     ["youtube", "YouTube Music", `https://music.youtube.com/search?q=${q}`],
     ["bandcamp", "Bandcamp", `https://bandcamp.com/search?q=${q}&item_type=a`],
     ["apple", "Apple Music", `https://music.apple.com/search?term=${q}`],
+    ["tidal", "Tidal", `https://tidal.com/search?q=${q}`],
     ["qobuz", "Qobuz", `https://www.qobuz.com/search?q=${q}`],
-  ].filter(([k]) => !tiene.has(k));
+  ].filter(([k]) => !tiene.has(k) && es(k));
   return directos.map(([k, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${SERVICIOS[k]}</a>`).join("") +
     busquedas.map(([, n, u]) => `<a class="busqueda" href="${u}" target="_blank" rel="noopener" title="${t("comun.busqueda")}">${n} ${ICO_BUSCAR}</a>`).join("");
 }
@@ -983,14 +1090,17 @@ let FICHA_ABIERTA = null, FICHA_EN_HISTORIAL = false, NAV_FICHA = [];
 const duracion = s => s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "";
 function htmlCanciones(cs) {
   const total = cs.reduce((a, c) => a + (c.s || 0), 0);
-  return `<h3>${t("ficha.canciones")}</h3><ol class="canciones">${cs.map(c => `<li><span class="c-titulo">${esc(c.t)}</span><span class="c-dur">${duracion(c.s)}</span></li>`).join("")}</ol>
+  // cada canción enlaza a su página en Deezer (enlace fijo, del mismo disco de Deezer)
+  const titulo = c => c.i ? `<a class="c-titulo" href="https://www.deezer.com/track/${encodeURIComponent(c.i)}" target="_blank" rel="noopener"
+    title="${esc(t("ficha.cancion_deezer", { titulo: c.t }))}">${esc(c.t)}</a>` : `<span class="c-titulo">${esc(c.t)}</span>`;
+  return `<h3>${t("ficha.canciones")}</h3><ol class="canciones">${cs.map(c => `<li>${titulo(c)}<span class="c-dur">${duracion(c.s)}</span></li>`).join("")}</ol>
     <p class="aviso">${t("ficha.duracion", { n: cs.length, min: Math.round(total / 60) })}</p>`;
 }
 
 async function abrirFicha(id) {
   // parecidos y "más del artista" necesitan el índice completo: se pide a la vez que el detalle del disco
-  const completo = cargarCompleto();
-  if (!POR_ID[id]) await completo;
+  const completo = cargarRecientes();
+  if (!POR_ID[id]) await cargarCompleto();
   const d = POR_ID[id]; if (!d) return;
   FICHA_ABIERTA = id;
   await Promise.all([completo, d._detalle || cargarDetalle(d)]);
@@ -1012,7 +1122,8 @@ async function abrirFicha(id) {
     .sort((a, b) => b[1] - a[1] || a[2] - b[2]).slice(0, 6).map(([x]) => x) : [];
   const tipo = !d.tipo || d.tipo === "álbum" ? t("ficha.album") : TEXTOS["ficha.tipo." + d.tipo] ? t("ficha.tipo." + d.tipo) : esc(d.tipo);
   const meta = [tipo, fechaLarga(d.fecha, d.fecha_exacta) + (proximo ? ` · ${t("ficha.proximamente")}` : ""),
-    d.sello ? `<button class="enlace-filtro" id="fichaSello" title="${t("ficha.ver_sello")}">${esc(d.sello)}</button>` : ""].filter(Boolean).join(" · ");
+    d.sello ? `<button class="enlace-filtro" id="fichaSello" title="${t("ficha.ver_sello")}">${esc(d.sello)}</button>` : "",
+    d.oyentes ? `<span class="oyentes" title="${t("ficha.oyentes_fuente")}">${t("ficha.oyentes", { n: d.oyentes })}</span>` : ""].filter(Boolean).join(" · ");
   const dlg = $("#ficha");
   // U8: al abrir desde un listado, se puede pasar al disco anterior o siguiente de lo que se ve, sin cerrar la ficha
   if (!dlg.open) NAV_FICHA = [...new Set([...document.querySelectorAll("#contenido [data-id]")].map(x => x.dataset.id))];
@@ -1043,6 +1154,7 @@ async function abrirFicha(id) {
       <h3>${t("ficha.escuchar")}</h3>
       ${d.deezer_id ? `<div class="reproductor"><button class="b-escuchar" id="fEscuchar">${t("ficha.escuchar_aqui")}</button></div>` : ""}
       <div class="enlaces" style="margin-top:8px">${enlacesEscucha(d)}</div>
+      <h3>${t("ficha.comprar")}</h3><div class="enlaces">${enlacesEscucha(d, "comprar")}</div>
       ${d.etiquetas?.length ? `<h3>${t("ficha.etiquetas")}</h3><p class="etiquetas">${d.etiquetas.map(t => `<span>${esc(t)}</span>`).join("")}</p>` : ""}
       ${parecidos.length ? `<h3>${t("ficha.parecidos")}</h3><ul class="f-lista">${parecidos.map(x => `<li><button class="enlace-filtro" data-abrir="${esc(x.id)}">${esc(x.artista)} – ${esc(x.titulo)}</button>
         <span class="aviso">${fechaLarga(x.fecha, x.fecha_exacta)}</span></li>`).join("")}</ul>` : ""}
@@ -1126,7 +1238,7 @@ function eventos() {
   $("#q").value = estado.q;
   $("#q").addEventListener("input", e => {
     const v = e.target.value;
-    if (COMPLETO) sugerir(v); else cargarCompleto().then(() => { if ($("#q").value === v) sugerir(v); });
+    cargarCompleto().then(() => { if ($("#q").value === v) sugerir(v); });
     clearTimeout(temp);
     temp = setTimeout(() => { estado.q = e.target.value.trim(); estado.tandas = 1; actualizar(); }, 200);
   });
@@ -1152,7 +1264,7 @@ function eventos() {
   // movía la lista de fondo y el panel se descolocaba respecto al dedo)
   const abrir = () => { panel.hidden = false; document.documentElement.classList.add("con-panel");
     $("#abrirFiltros").setAttribute("aria-expanded", "true"); pintarPanel();
-    if (!COMPLETO) cargarCompleto().then(() => { pintarMeses(); if (!panel.hidden) pintarPanel(); }); };
+  };
   const cerrar = () => { panel.hidden = true; document.documentElement.classList.remove("con-panel");
     $("#abrirFiltros").setAttribute("aria-expanded", "false"); };
   $("#abrirFiltros").onclick = abrir;
@@ -1189,12 +1301,13 @@ function eventos() {
   $("#fHasta").onchange = e => { estado.hasta = e.target.value; actualizar(); };
   $("#fSello").onchange = e => { estado.sello = e.target.value.trim(); actualizar(); };
   $("#limpiar").onclick = () => { estado.subs.clear(); estado.sello = ""; estado.hasta = ""; estado.desde = restarMeses(HOY, 5);
-    estado.notaMin = 0; estado.conResenas = false; estado.misArtistas = false; actualizar(); };
+    estado.notaMin = 0; estado.conResenas = false; estado.misArtistas = false; estado.pais = ""; actualizar(); };
   // U3: nota mínima y solo con reseñas
   $("#notaMin").onclick = e => { const b = e.target.closest("button[data-nmin]"); if (!b) return;
     estado.notaMin = +b.dataset.nmin || 0; estado.tandas = 1; actualizar(); };
   $("#conResenas").onchange = e => { estado.conResenas = e.target.checked; estado.tandas = 1; actualizar(); };
   $("#misArtistas").onchange = e => { estado.misArtistas = e.target.checked; estado.tandas = 1; actualizar(); };
+  $("#fPais").onchange = e => { estado.pais = e.target.value; estado.tandas = 1; actualizar(); };
   // U2: quitar un filtro activo desde su etiqueta
   $("#activos").onclick = e => {
     const b = e.target.closest("button[data-quitar]"); if (!b) return;
@@ -1202,11 +1315,11 @@ function eventos() {
     if (tipo === "sub") estado.subs.delete(valor);
     else if (tipo === "fechas") { estado.desde = restarMeses(HOY, 5); estado.hasta = ""; }
     else if (tipo === "todo") Object.assign(estado, { familia: "todas", subs: new Set(), sello: "", q: "", destacados: false,
-      notaMin: 0, conResenas: false, misArtistas: false, desde: restarMeses(HOY, 5), hasta: "" });
+      notaMin: 0, conResenas: false, misArtistas: false, pais: "", desde: restarMeses(HOY, 5), hasta: "" });
     else if (tipo === "q") { estado.q = ""; $("#q").value = ""; }
     else if (tipo === "artista") { estado.artista = ""; estado.desde = restarMeses(HOY, 5); }
     else if (tipo === "familia") estado.familia = "todas";
-    else estado[tipo] = tipo === "notaMin" ? 0 : tipo === "sello" ? "" : false;
+    else estado[tipo] = tipo === "notaMin" ? 0 : tipo === "sello" || tipo === "pais" ? "" : false;
     estado.tandas = 1; actualizar();
   };
   $("#orden").onchange = e => {
@@ -1249,7 +1362,7 @@ Promise.all([primerasPortadas.then(() => fetch("data/inicio.json", { cache: "no-
   .then(([datos]) => {
     DATOS = datos;
     HOY = datos.actualizado;
-    COMPLETO = !datos.desde_inicio;
+    COMPLETO = !datos.desde_inicio || !datos.anios;            // sin índice de inicio por años: ya está todo
     normalizar(datos.discos);
     for (const [fk, f] of Object.entries(datos.familias))
       for (const g of f.grupos) for (const s of g.subs) {
@@ -1272,7 +1385,7 @@ Promise.all([primerasPortadas.then(() => fetch("data/inicio.json", { cache: "no-
     eventos(); actualizar();
     // el completo se pide en cuanto se usa la página (bajar, tocar, teclado); quien solo mira la portada no lo descarga
     const USO = ["scroll", "pointerdown", "keydown", "touchstart"];
-    const alUsar = () => { for (const ev of USO) removeEventListener(ev, alUsar, true); cargarCompleto(); };
+    const alUsar = () => { for (const ev of USO) removeEventListener(ev, alUsar, true); cargarRecientes(); };
     for (const ev of USO) addEventListener(ev, alUsar, { capture: true, passive: true });
     const m = location.hash.match(/disco=([^&]+)/);
     if (m) {            // enlace a un disco: debajo queda la portada, para que "atrás" cierre la ficha y no la web

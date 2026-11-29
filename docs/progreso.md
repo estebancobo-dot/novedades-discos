@@ -46,7 +46,24 @@ Si la sesión se corta, la siguiente empieza por aquí. Cada línea de "Hecho" e
   krautrock/experimental, indie e industrial). Editors, Los Bitchos, Echo & the Bunnymen y Neil Young sí estaban:
   eran fallos de comparación ("&", "and", "the"), ya corregidos con `util.clave_nombre`.
 
-## Publicado en `main`
+- **Familia que solo pone la fuente (29-nov, decidido por el usuario: «sí, hazlo»)**: la familia de una fuente
+  especializada cuenta solo si el disco no tiene subgéneros claros de otra familia (`reglas.familia_de_la_fuente`,
+  función `familias_de` con su prueba). Cambian 96 discos: Country 1.391 → 1.358, Hard rock 692 → 636, Rock y metal
+  1.894 → 1.887; ninguno sale de la web (p. ej. Bryan Adams y Teenage Fanclub dejan Country; Iommi y Yngwie Malmsteen,
+  Hard rock).
+- **C20 estados de ánimo (29-nov, decidido por el usuario)**: fuera de W7 (solo 55 de 3.982 discos, 1,4 %, traen
+  etiquetas de ánimo en las fuentes gratuitas). W7 queda en 9 requisitos.
+- **Tidal (29-nov, pregunta del usuario)**: enlace fijo al disco en el 37 % (1.466 de 3.982, de MusicBrainz); en el resto,
+  búsqueda en Tidal. Tidal bloquea las comprobaciones automáticas (403), así que la búsqueda no se ha podido probar desde
+  aquí. Para tener enlaces fijos en todos: Odesli (song.link) a partir del disco de Deezer, gratis y con límite de
+  10 consultas/minuto (≈ 4 h la primera vez, luego solo los nuevos) — propuesta.
+
+- **Enlace de cada canción (29-nov, pedido por el usuario)**: cada canción de la ficha enlaza a su página en Deezer
+  (enlace fijo). Los identificadores salen de las respuestas de Deezer ya guardadas (35.878 canciones publicadas, 0
+  peticiones nuevas); `canciones_deezer` los guarda desde ahora. **song.link** (enlaces fijos de todas las plataformas)
+  ha cerrado su acceso gratuito sin clave (responde "PUBLIC_API_ACCESS_DEPRECATED") y su robots.txt prohíbe todo: no se usa.
+
+
 
 - 28-nov-2026: petición #11 fusionada. Desde ahora **cada ejecución en GitHub valida todas las capas** (fases
   `referencias` y `validar`, prueba en navegador y semáforo en el resumen de la Action).
@@ -76,5 +93,21 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
    (G4, en este navegador; lista en Mi lista) y sus novedades arriba en la portada (D4). «Solo de mis artistas» (E5)
    incluye ahora a los que sigues. **Aviso de datos**: la página junta por nombre, así que artistas homónimos se mezclan
    (p. ej. «Stone»: 4 discos de grupos distintos). Mejora pendiente: separar por identificador de MusicBrainz cuando lo haya.
-5. W4 portadas 94 % → revalidar tras la recogida del sábado. Después W5 (artista) y W7 (extras).
-6. Cargar 2025 (P1): antes, índice por años (cada año en su archivo) para que la web no pese el doble.
+5. **W7 (en curso, 29-nov)**: hechos F6 «un disco por artista» en Lo mejor y C9 «Comprar» (Bandcamp, Qobuz). En marcha
+   (`scraper/artistas.py`, fase `artistas` del proceso, tras `clasificar_2`): origen del artista (J4/D2/E4: ciudad y país
+   de MusicBrainz, sacado de las respuestas ya guardadas), discografía (J6/D3: release-groups, ≤ 1 petición/s, ~2 h la
+   primera vez, caché `data/cache/artistas.json`, se refresca a los 60 días) y popularidad (J5: oyentes de ListenBrainz, en
+   lotes). La web: origen y discografía en la página del artista (`site/data/artistas/<clave>.json`), homónimos por
+   separado (por identificador de MusicBrainz), filtro por país en Filtros y oyentes en la ficha. Comprobaciones nuevas:
+   `origen_artistas`, `discografia_artistas`, `popularidad_discos` y pruebas D2, D3, E4. **C20** (estados de ánimo): solo
+   55 de 3.982 discos (1,4 %) tienen etiquetas de ánimo en las fuentes gratuitas → no se puede sin inventar; propuesta al
+   usuario: sacarlo de W7. **F8** («tal día como hoy») necesita otro año cargado (P1). **Publicación**: el 29-nov la de #23
+   falló otra vez por "No artifacts named github-pages" aunque el paquete ya se listaba; se volvió a lanzar y la Action
+   hace ahora un segundo intento a los 30 s. W5 publicada (#23) y comprobada en la web real.
+6. **P1, paso 1 (29-nov, hecho en la rama)**: índice por años. `data/anio/AAAA.json` (uno por año) y en
+   `data/inicio.json` los recuentos por año y por mes; la web pide solo los años que necesita lo que se ve (al empezar a
+   usarla, este año y los próximos; buscar, sello, Mi lista o un artista, todos). Así cargar 2025 no hace más pesada la
+   portada ni lo reciente. Prueba: un periodo de un año solo descarga ese año. Paso 2: `ventana.anios_completos: [2025,
+   2026]` y recogida completa (después de terminar la fase artistas, para no pasar de 1 petición/s a MusicBrainz).
+7. W4 portadas 94 % → revalidar tras la recogida del sábado. Después W5 (artista) y W7 (extras).
+8. Cargar 2025 (P1): antes, índice por años (cada año en su archivo) para que la web no pese el doble.

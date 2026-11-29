@@ -32,6 +32,7 @@ FASES = [
     ("clasificar", "scraper.clasificar", []),
     ("mapear", "scraper.mapear", []),
     ("clasificar_2", "scraper.clasificar", []),
+    ("artistas", "scraper.artistas", []),       # origen y discografía (MusicBrainz) y popularidad (ListenBrainz)
     ("informe", "scraper.informe", []),
     ("web", "scraper.web", []),
     ("referencias", "scraper.referencias", []),  # ¿perdemos discos? frente a referencias independientes

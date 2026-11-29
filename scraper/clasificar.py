@@ -161,6 +161,18 @@ def clasificar_disco(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter
             "familias_suman": sorted(familias_gen_fuertes & suman), "puntos": dict(puntos)}
 
 
+def familias_de(subs: list[str], fam_fuentes: set[str], tax, regla: str = "si_no_hay_subgeneros_claros") -> set[str]:
+    """Familias de un disco: las de sus subgéneros (los claros; si solo hay frontera, esos) y la de sus fuentes
+    especializadas. La de la fuente cuenta si el disco no tiene subgéneros claros (no frontera) de otra familia
+    (decidido por el usuario el 29-nov: antes, Bryan Adams o Twisted Teens entraban en Country solo por la fuente).
+    Con regla "siempre" (reglas.familia_de_la_fuente), como antes: siempre se suma."""
+    claros = {f for s in subs if not tax.sub[s]["frontera"] for f in tax.sub[s]["familias"]}
+    fam_subs = claros or {f for s in subs for f in tax.sub[s]["familias"]}
+    if claros and regla != "siempre":
+        return set(fam_subs)
+    return fam_subs | set(fam_fuentes)
+
+
 def descarta_tipo_deezer(d: dict, min_resenas_album: int = 2) -> bool:
     """Deezer dice "single" o "EP" y nada lo contradice. Si varias fuentes reseñan el disco como álbum, Deezer
     suele haber encontrado el sencillo de adelanto con el mismo título: no se descarta."""
@@ -215,6 +227,7 @@ def main():
     rx_no_disco = re.compile(config["reglas"]["no_es_disco"]) if config["reglas"].get("no_es_disco") else None
     rx_generico = re.compile(config["reglas"]["artista_generico"]) if config["reglas"].get("artista_generico") else None
     min_resenas_album = int(config["reglas"].get("resenas_que_confirman_album", 2))
+    familia_fuente = config["reglas"].get("familia_de_la_fuente", "si_no_hay_subgeneros_claros")
     for d in discos:
         if not (ventana[0] <= d["fecha"] <= ventana[1]):
             descartados.append({"artista": d["artista"], "titulo": d["titulo"], "fuentes": [x["id"] for x in d["fuentes"]],
@@ -231,11 +244,9 @@ def main():
             continue
         r = clasificar_disco(d, tax, mapeo, desconocidas, ejemplo)
         subs = r["subgeneros"]
-        fam_subs = {f for s in subs if not tax.sub[s]["frontera"] for f in tax.sub[s]["familias"]} \
-            or {f for s in subs for f in tax.sub[s]["familias"]}
         fam_fuentes = {fuentes[x["id"]].get("familia") for x in d["fuentes"]
                        if x["id"] in fuentes and not fuentes[x["id"]].get("mixta")} - {None, "todas", "ninguna"}
-        familias = fam_subs | fam_fuentes
+        familias = familias_de(subs, fam_fuentes, tax, familia_fuente)
         if familias:
             familias |= set(r["familias_suman"])
         if not familias and not d.get("requiere_subgenero"):

@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-29T18:25:03+00:00",
+ "fecha": "2026-11-29T19:04:38+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -10,7 +10,7 @@
   "datos": {
    "ok": 3,
    "fallo": 2,
-   "sin_comprobar": 3
+   "sin_datos": 3
   },
   "descubrimiento": {
    "ok": 2
@@ -41,8 +41,9 @@
    "ok": 5
   },
   "web": {
-   "ok": 89,
-   "sin_comprobar": 7
+   "ok": 91,
+   "sin_comprobar": 2,
+   "fallo": 3
   }
  },
  "requisitos": {
@@ -666,7 +667,7 @@
    ]
   },
   "C9": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Comprar en Bandcamp / Qobuz",
    "comprobaciones": [
@@ -771,7 +772,7 @@
    ]
   },
   "D2": {
-   "estado": "sin_comprobar",
+   "estado": "fallo",
    "capa": "web",
    "texto": "Origen (\"de Nashville, EE. UU.\")",
    "comprobaciones": [
@@ -779,7 +780,7 @@
    ]
   },
   "D3": {
-   "estado": "sin_comprobar",
+   "estado": "fallo",
    "capa": "web",
    "texto": "Discografía: álbumes, EP, directos",
    "comprobaciones": [
@@ -819,7 +820,7 @@
    ]
   },
   "E4": {
-   "estado": "sin_comprobar",
+   "estado": "fallo",
    "capa": "web",
    "texto": "País del artista",
    "comprobaciones": [
@@ -915,7 +916,7 @@
    ]
   },
   "F6": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Opción \"un disco por artista\" en los rankings",
    "comprobaciones": [
@@ -1051,22 +1052,28 @@
    ]
   },
   "J4": {
-   "estado": "sin_comprobar",
+   "estado": "sin_datos",
    "capa": "datos",
    "texto": "Origen del artista",
-   "comprobaciones": []
+   "comprobaciones": [
+    "origen_artistas"
+   ]
   },
   "J5": {
-   "estado": "sin_comprobar",
+   "estado": "sin_datos",
    "capa": "datos",
    "texto": "Popularidad",
-   "comprobaciones": []
+   "comprobaciones": [
+    "popularidad_discos"
+   ]
   },
   "J6": {
-   "estado": "sin_comprobar",
+   "estado": "sin_datos",
    "capa": "datos",
    "texto": "Discografía del artista",
-   "comprobaciones": []
+   "comprobaciones": [
+    "discografia_artistas"
+   ]
   },
   "K1": {
    "estado": "ok",
@@ -1322,11 +1329,11 @@
    "valor": {
     "punkgarage": 500,
     "indiepop": 661,
-    "rockmetal": 1894,
+    "rockmetal": 1887,
     "synthdark": 236,
-    "hardrock": 692,
+    "hardrock": 636,
     "cantautores": 185,
-    "country": 1391,
+    "country": 1358,
     "blues": 307
    },
    "detalle": "mínimo 20 por familia",
@@ -1429,16 +1436,15 @@
   },
   "muestra_de_referencia": {
    "estado": "ok",
-   "valor": 86.8,
-   "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
+   "valor": 88.7,
+   "detalle": "47 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: ha desaparecido de la web",
-    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
+    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
     "Art d’Ecco – Scheele's Green: le falta glam",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
-    "Kahil El’Zabar – Sketches For Trane: debía quedar fuera",
-    "Son Little – Cityfolk: sobra la familia country"
+    "Kahil El’Zabar – Sketches For Trane: debía quedar fuera"
    ]
   },
   "acuerdo_wikipedia": {
@@ -1692,7 +1698,7 @@
   },
   "pruebas_existentes": {
    "estado": "ok",
-   "valor": 130,
+   "valor": 131,
    "detalle": "pruebas unitarias y de extremo a extremo",
    "ejemplos": []
   },
@@ -1716,7 +1722,7 @@
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 191,
+   "valor": 206,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
@@ -1738,6 +1744,24 @@
    "detalle": "nombres de medios con descripción interna en la web",
    "ejemplos": []
   },
+  "origen_artistas": {
+   "estado": "sin_datos",
+   "valor": null,
+   "detalle": "aún no se ha ejecutado la fase artistas",
+   "ejemplos": []
+  },
+  "discografia_artistas": {
+   "estado": "sin_datos",
+   "valor": null,
+   "detalle": "aún no se ha ejecutado la fase artistas",
+   "ejemplos": []
+  },
+  "popularidad_discos": {
+   "estado": "sin_datos",
+   "valor": null,
+   "detalle": "aún no se ha consultado ListenBrainz",
+   "ejemplos": []
+  },
   "taxonomia_traducida": {
    "estado": "ok",
    "valor": 0,
@@ -1746,7 +1770,7 @@
   },
   "validacion_automatica": {
    "estado": "ok",
-   "valor": 53,
+   "valor": 56,
    "detalle": "comprobaciones automáticas en scraper/validar.py",
    "ejemplos": []
   },
@@ -1808,15 +1832,12 @@
    "lista": true
   },
   "W7": {
-   "total": 10,
-   "ok": 0,
+   "total": 9,
+   "ok": 2,
    "faltan": [
     "D2",
     "D3",
     "E4",
-    "C9",
-    "C20",
-    "F6",
     "F8",
     "J4",
     "J5",
@@ -1832,10 +1853,11 @@
   }
  },
  "totales": {
-  "ok": 138,
+  "ok": 140,
   "aviso": 3,
-  "sin_comprobar": 16,
-  "fallo": 2
+  "sin_comprobar": 8,
+  "fallo": 5,
+  "sin_datos": 3
  },
  "avisos_historial": [
   "fuente «americanauk»: 48 → 385",

@@ -14,7 +14,7 @@ fases:
   W4: [J1, P1]
   W5: [D1, D4, G2, G3, G4]
   W6: [C10, C11, E1, E9, J3]
-  W7: [D2, D3, E4, C9, C20, F6, F8, J4, J5, J6]
+  W7: [D2, D3, E4, C9, F6, F8, J4, J5, J6]          # C20 fuera (usuario, 29-nov): sin datos gratuitos fiables
   # usabilidad y velocidad (revisión del 29-nov) y requisitos que no tenían fase
   W8: [U1, U2, U3, U4, U5, U6, U7, U8, U9, U10, R39, B6, E5, E10, I5, I6, E11, E12]
 requisitos:
@@ -564,6 +564,7 @@ requisitos:
   capa: web
   comprobaciones:
   - web:C20
+  descartado: 'El usuario lo saca de W7 (29-nov): solo el 1,4 % de los discos trae etiquetas de ánimo en las fuentes gratuitas'
 - id: D1
   texto: Página del artista con sus discos
   origen: docs/requisitos-web.md
@@ -784,17 +785,20 @@ requisitos:
   texto: Origen del artista
   origen: docs/requisitos-web.md
   capa: datos
-  comprobaciones: []
+  comprobaciones:
+  - origen_artistas
 - id: J5
   texto: Popularidad
   origen: docs/requisitos-web.md
   capa: datos
-  comprobaciones: []
+  comprobaciones:
+  - popularidad_discos
 - id: J6
   texto: Discografía del artista
   origen: docs/requisitos-web.md
   capa: datos
-  comprobaciones: []
+  comprobaciones:
+  - discografia_artistas
 - id: K1
   texto: 'Capturas de cada pantalla en móvil y escritorio en cada ejecución; cada fase se publica solo si cumple todos sus requisitos (lo valora la validación, no el usuario)'
   origen: docs/requisitos-web.md

@@ -10,7 +10,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 |---|---:|---:|---:|---:|---:|
 | alcance | 1 | 0 | 0 | 0 | 0 |
 | clasificacion | 7 | 0 | 0 | 0 | 0 |
-| datos | 3 | 0 | 2 | 0 | 3 |
+| datos | 3 | 0 | 2 | 3 | 0 |
 | descubrimiento | 2 | 0 | 0 | 0 | 0 |
 | estudio | 2 | 0 | 0 | 0 | 0 |
 | fuentes | 12 | 1 | 0 | 0 | 4 |
@@ -19,9 +19,9 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
-| web | 89 | 0 | 0 | 0 | 7 |
+| web | 91 | 0 | 3 | 0 | 2 |
 
-**Total: 159 requisitos** · cumplen 138 · aviso 3 · no cumplen 2 · sin datos 0 · sin comprobación 16
+**Total: 159 requisitos** · cumplen 140 · aviso 3 · no cumplen 5 · sin datos 3 · sin comprobación 8
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -71,7 +71,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W4 | 1 de 2 | J1 |
 | W5 | 🟢 5 de 5 | — |
 | W6 | 🟢 5 de 5 | — |
-| W7 | 0 de 10 | D2, D3, E4, C9, C20, F6, F8, J4, J5, J6 |
+| W7 | 2 de 9 | D2, D3, E4, F8, J4, J5, J6 |
 | W8 | 🟢 18 de 18 | — |
 
 ## Todos los requisitos
@@ -156,7 +156,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | C6 | Acciones: Escuchar luego · Escuchado · Favorito | web | 🟢 cumple |
 | C7 | Géneros y estilos como etiquetas que filtran | web | 🟢 cumple |
 | C8 | Escuchar en Qobuz, TIDAL, Apple Music, Spotify, Deezer, Bandcamp, YouTube | web | 🟢 cumple |
-| C9 | Comprar en Bandcamp / Qobuz | web | ⚫ sin comprobación automática |
+| C9 | Comprar en Bandcamp / Qobuz | web | 🟢 cumple |
 | C10 | Lista de canciones con duración | web | 🟢 cumple |
 | C11 | "Más de este artista" con portadas | web | 🟢 cumple |
 | C12 | Parecidos | web | 🟢 cumple |
@@ -169,13 +169,13 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | C19 | Resumen del disco en 1–2 frases | web | 🟢 cumple |
 | C20 | Estados de ánimo y temas | web | ⚫ sin comprobación automática |
 | D1 | Página del artista con sus discos | web | 🟢 cumple |
-| D2 | Origen ("de Nashville, EE. UU.") | web | ⚫ sin comprobación automática |
-| D3 | Discografía: álbumes, EP, directos | web | ⚫ sin comprobación automática |
+| D2 | Origen ("de Nashville, EE. UU.") | web | 🔴 no cumple |
+| D3 | Discografía: álbumes, EP, directos | web | 🔴 no cumple |
 | D4 | Seguir al artista → sus novedades arriba en la portada | web | 🟢 cumple |
 | E1 | Periodo: esta semana · 30 días · 90 días · año | web | 🟢 cumple |
 | E2 | Familia (chips) y subgénero dentro | web | 🟢 cumple |
 | E3 | Orden: más nuevos · mejor nota · más reseñados | web | 🟢 cumple |
-| E4 | País del artista | web | ⚫ sin comprobación automática |
+| E4 | País del artista | web | 🔴 no cumple |
 | E5 | "Solo mis artistas" | web | 🟢 cumple |
 | E6 | Contador de resultados y "cargar más" | web | 🟢 cumple |
 | E7 | Búsqueda por artista, disco o sello | web | 🟢 cumple |
@@ -187,7 +187,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | F3 | Lo mejor del mes y de la semana | web | 🟢 cumple |
 | F4 | Listas de fin de año de la prensa (2019–2025) | web | 🟢 cumple |
 | F5 | Orden ponderado por nº de reseñas (que un disco con 1 reseña no gane) | web | 🟢 cumple |
-| F6 | Opción "un disco por artista" en los rankings | web | ⚫ sin comprobación automática |
+| F6 | Opción "un disco por artista" en los rankings | web | 🟢 cumple |
 | F7 | "Imprescindibles" del mes (los de mejor nota con un mínimo de reseñas) | web | 🟢 cumple |
 | F8 | "Tal día como hoy": discos que cumplen años | web | ⚫ sin comprobación automática |
 | G1 | Escuchar luego | web | 🟢 cumple |
@@ -204,9 +204,9 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | J1 | Portadas en el 95 % de los publicados (hoy 79 %) | datos | 🔴 no cumple |
 | J2 | Primera frase de cada reseña | datos | 🟢 cumple |
 | J3 | Lista de canciones | datos | 🟢 cumple |
-| J4 | Origen del artista | datos | ⚫ sin comprobación automática |
-| J5 | Popularidad | datos | ⚫ sin comprobación automática |
-| J6 | Discografía del artista | datos | ⚫ sin comprobación automática |
+| J4 | Origen del artista | datos | ⚪ sin datos todavía |
+| J5 | Popularidad | datos | ⚪ sin datos todavía |
+| J6 | Discografía del artista | datos | ⚪ sin datos todavía |
 | K1 | Capturas de cada pantalla en móvil y escritorio en cada ejecución; cada fase se publica so | validacion | 🟢 cumple |
 | K2 | Pruebas automáticas de contenido: portada en la primera pantalla, título y artista visible | validacion | 🟢 cumple |
 | K3 | Comparación lado a lado con NMT en las mismas pantallas | validacion | 🟢 cumple |
