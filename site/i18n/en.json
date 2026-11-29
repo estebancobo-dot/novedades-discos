@@ -206,9 +206,18 @@
   "panel.buscar_sub": "Search subgenres",
   "panel.sub_nada": "No subgenre with that name.",
   "panel.mis_artistas": "Only my artists",
-  "panel.mis_artistas_ayuda": "The artists of the albums in My list.",
+  "panel.mis_artistas_ayuda": "The artists you follow and those of the albums in My list.",
   "tipo.directo": "Live",
   "tipo.recopilatorio": "Compilation",
   "dias.saltar": "Jump to a day",
-  "dias.sin_dia": "No exact day"
+  "dias.sin_dia": "No exact day",
+  "artista.etiqueta": "Artist",
+  "artista.seguir": "Follow",
+  "artista.siguiendo": "Following",
+  "artista.nota_media": "average score {n}",
+  "artista.discos": "Albums",
+  "artista.que_sigues": "Artists you follow",
+  "artista.aviso_seguir": "You follow {nombre}: their new releases will show at the top of the home page",
+  "artista.aviso_dejar": "You no longer follow {nombre}",
+  "inicio.de_tus_artistas": "From artists you follow"
 }

@@ -14,7 +14,7 @@ const SIN_SUB = "_sin";
 
 let DATOS = null, SUB = {}, HOY = "", POR_ID = {};
 const estado = { familia: "todas", subs: new Set(), desde: "", hasta: "", sello: "", q: "",
-  orden: "fecha", destacados: false, milista: false, tandas: 1, anio: "", notaMin: 0, conResenas: false, misArtistas: false };
+  orden: "fecha", destacados: false, milista: false, tandas: 1, anio: "", notaMin: 0, conResenas: false, misArtistas: false, artista: "" };
 
 // ------------------------------------------------------------ almacenamiento local (sin cuentas)
 const local = {
@@ -24,7 +24,22 @@ const local = {
 let MI_LISTA = local.get("milista", {});      // id → copia mínima (por si el disco sale de la ventana)
 // E5: los artistas de los discos de Mi lista (se rehace al cambiar la lista)
 let MIS_ARTISTAS = null;
-const misArtistas = () => MIS_ARTISTAS ??= new Set(Object.values(MI_LISTA).map(x => norm(x.a)));
+// (también los que sigues, G4)
+const misArtistas = () => MIS_ARTISTAS ??= new Set([...Object.values(MI_LISTA).map(x => norm(x.a)), ...Object.keys(local.get("siguiendo", {}))]);
+// G4: artistas que se siguen (en este navegador): nombre normalizado → nombre
+let SIGUIENDO = local.get("siguiendo", {});
+const sigue = a => !!SIGUIENDO[norm(a)];
+function alternarSeguir(a) {
+  if (sigue(a)) delete SIGUIENDO[norm(a)]; else SIGUIENDO[norm(a)] = a;
+  local.set("siguiendo", SIGUIENDO); MIS_ARTISTAS = null;
+}
+const botonSeguir = (a, id = "") => `<button class="b-seguir"${id ? ` id="${id}"` : ""} data-seguir="${esc(a)}" aria-pressed="${sigue(a)}">${t(sigue(a) ? "artista.siguiendo" : "artista.seguir")}</button>`;
+// D1: la página del artista (todos sus discos, sin límite de fechas)
+function irArtista(nombre) {
+  Object.assign(estado, { familia: "todas", subs: new Set(), desde: "", hasta: "", q: "", sello: "", milista: false, destacados: false,
+    orden: "fecha", tandas: 1, artista: nombre, notaMin: 0, conResenas: false, misArtistas: false });
+  actualizar(); window.scrollTo({ top: 0 });
+}
 // C6: cada disco guardado tiene sus estados: escuchar luego, escuchado, favorito (como New Music Tracker)
 const ESTADOS = ["luego", "fav", "escuchado"];
 for (const x of Object.values(MI_LISTA)) if (!x.e) x.e = { luego: 1 };      // los guardados antes: "escuchar luego"
@@ -190,6 +205,8 @@ function leerURL() {
   estado.notaMin = +p.get("nmin") || 0;
   estado.conResenas = p.get("resenas") === "1";
   estado.misArtistas = p.get("mis") === "1";
+  estado.artista = p.get("artista") || "";
+  if (estado.artista) estado.desde = p.get("desde") || "";       // la página del artista no tiene fechas
   estado.anio = p.get("anio") || "";
   estado.periodo = ["mes", "semana"].includes(p.get("periodo")) ? p.get("periodo") : "anio";
   estado.mesRanking = p.get("mes") || "";
@@ -209,6 +226,7 @@ function urlEstado() {
   if (estado.notaMin) p.set("nmin", estado.notaMin);
   if (estado.conResenas) p.set("resenas", "1");
   if (estado.misArtistas) p.set("mis", "1");
+  if (estado.artista) p.set("artista", estado.artista);
   if (estado.orden === "mejor" && estado.anio) p.set("anio", estado.anio);
   if (estado.orden === "mejor" && estado.periodo !== "anio") p.set("periodo", estado.periodo);
   if (estado.orden === "mejor" && estado.periodo === "mes" && estado.mesRanking) p.set("mes", estado.mesRanking);
@@ -220,6 +238,7 @@ function escribirURL() { history.replaceState(null, "", urlEstado() + location.h
 
 // ------------------------------------------------------------ filtrado
 function pasa(d, ignorar = "") {
+  if (estado.artista) return norm(d.artista) === norm(estado.artista);      // D1: página del artista (todos sus discos)
   if (estado.orden === "mejor") {             // en "lo mejor del año" manda el año, no el rango de fechas
     if (!d.fecha.startsWith(estado.anio)) return false;
     return pasaSinFechas(d, ignorar);
@@ -351,6 +370,7 @@ function rangosRapidos() {
     ["proximos", dias(1), ""], ["todo", "", ""]];
 }
 function pintarRapidos() {
+  $("#rapidos").hidden = !!estado.artista;        // en la página del artista no hay fechas (salen todos sus discos)
   $("#rapidos").innerHTML = rangosRapidos().map(([k, d, h]) => `<button class="chip chip-sm" data-rapido="${k}"
     aria-pressed="${estado.desde === d && estado.hasta === h}">${t("rapido." + k)}</button>`).join("");
 }
@@ -369,6 +389,7 @@ function pintar() {
     pintarMeses(); return;
   }
   let html = "";
+  if (estado.artista) { pintarArtista(lista, main); return; }
   if (estado.orden === "mejor") { pintarMejores(lista, main); return; }
   if (estado.orden === "calendario") { pintarCalendario(lista, main); return; }
   if (VISTA === "tabla" && !estado.milista) { pintarTabla(lista, main); return; }
@@ -380,6 +401,10 @@ function pintar() {
     if (nuevos.length) html += `<section class="semana prox"><h2><span>${t("lista.de_tus_artistas")}</span><span>${nuevos.length}</span></h2>
       <p class="aviso">${t("lista.de_tus_artistas_aviso")}</p>
       <div class="rejilla">${nuevos.map(tarjeta).join("")}</div></section>`;
+  }
+  if (estado.milista && Object.keys(SIGUIENDO).length) {     // G4: los artistas que sigues, para ir a su página
+    html += `<section class="bloque" data-seccion="siguiendo"><h2><span>${t("artista.que_sigues")}</span><span>${Object.keys(SIGUIENDO).length}</span></h2>
+      <div class="chips">${Object.values(SIGUIENDO).sort((a, b) => a.localeCompare(b)).map(a => `<button class="chip" data-ir-artista="${esc(a)}">${esc(a)}</button>`).join("")}</div></section>`;
   }
   if (estado.milista && estado.orden === "fecha") {     // Mi lista: para escuchar, favoritos y escuchados
     for (const st of ESTADOS) {
@@ -410,6 +435,13 @@ function pintar() {
     const ligera = d => /dzcdn\.net|coverartarchive\.org|bcbits\.com/.test(d.portada || "");
     const ordenSemana = ds => ds.sort((a, b) => (!!b.portada - !!a.portada) || (ligera(b) - ligera(a)) || (b.destacado - a.destacado)
       || b.n_resenas - a.n_resenas || a.artista.localeCompare(b.artista));
+    // 0. D4: novedades de los artistas que sigues, arriba (los dos últimos meses y lo próximo)
+    if (Object.keys(SIGUIENDO).length) {
+      const desdeSeg = restarMeses(HOY, 2);
+      const deSeguidos = lista.filter(d => sigue(d.artista) && d.fecha >= desdeSeg).sort((a, b) => b.fecha.localeCompare(a.fecha)).slice(0, 12);
+      if (deSeguidos.length) html += `<section class="semana" data-seccion="tus-artistas"><h2><span>${t("inicio.de_tus_artistas")}</span><span>${deSeguidos.length}</span></h2>
+        <div class="rejilla">${deSeguidos.map(tarjeta).join("")}</div></section>`;
+    }
     // 1. Esta semana (la última semana con discos publicados)
     if (claves.length) {
       const k0 = claves[0], ds = ordenSemana(semanas.get(k0));
@@ -520,6 +552,28 @@ function pintarPorDias(lista, main) {
     const sec = document.getElementById("dia-" + b.dataset.dia);
     if (sec) { sec.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); sec.querySelector(".tarjeta")?.focus({ preventScroll: true }); }
   };
+}
+
+function pintarArtista(lista, main) {
+  const ds = [...lista].sort((a, b) => b.fecha.localeCompare(a.fecha));
+  const nombre = ds[0]?.artista || estado.artista;
+  const cuenta = {};
+  for (const d of ds) for (const s of d.subgeneros) cuenta[s] = (cuenta[s] || 0) + 1;
+  const subs = Object.keys(cuenta).sort((a, b) => cuenta[b] - cuenta[a]).slice(0, 5);
+  const notas = ds.filter(d => d.nota != null), media = notas.length ? notas.reduce((x, d) => x + d.nota, 0) / notas.length : null;
+  const sellos = [...new Set(ds.map(d => d.sello).filter(Boolean))].slice(0, 3);
+  const prox = ds.filter(d => d.fecha > HOY), publ = ds.filter(d => d.fecha <= HOY);
+  let html = `<section class="artista-cab" data-seccion="artista"><p class="aviso">${t("artista.etiqueta")}</p><h2 class="a-nombre">${esc(nombre)}</h2>
+    <p class="a-datos">${t("discos.n", { n: ds.length })}${media != null ? ` · ${t("artista.nota_media", { n: nota1(media) })}` : ""}${sellos.length ? ` · ${esc(sellos.join(", "))}` : ""}</p>
+    ${subs.length ? `<div class="chips">${subs.map(s => `<button class="chip chip-sm" data-filtro-sub="${esc(s)}">${esc(nombreSub(s))}</button>`).join("")}</div>` : ""}
+    <div class="a-acciones">${botonSeguir(nombre, "seguirArtista")}</div></section>`;
+  if (prox.length) html += `<section class="semana" data-seccion="artista-proximos"><h2><span>${t("inicio.proximos")}</span><span>${prox.length}</span></h2>
+    <div class="rejilla">${prox.reverse().map(tarjeta).join("")}</div></section>`;
+  if (publ.length) html += `<section class="semana" data-seccion="artista-discos"><h2><span>${t("artista.discos")}</span><span>${publ.length}</span></h2>
+    <div class="rejilla">${publ.map(tarjeta).join("")}</div></section>`;
+  main.innerHTML = html; pintarMeses();
+  main.querySelectorAll(".artista-cab [data-filtro-sub]").forEach(b => { b.onclick = () => {
+    Object.assign(estado, { artista: "", subs: new Set([b.dataset.filtroSub]), desde: "", tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); }; });
 }
 
 function conectarMas() {
@@ -713,8 +767,8 @@ function cerrarSugerencias() {
 function elegirSugerencia(li) {
   cerrarSugerencias();
   if (li.dataset.id) { abrirFicha(li.dataset.id); return; }
-  // un artista: todos sus discos, sin límite de fechas (como su enlace en la ficha)
-  $("#q").value = li.dataset.artista; Object.assign(estado, { q: li.dataset.artista, desde: "", hasta: "", tandas: 1 }); actualizar();
+  // un artista: su página, con todos sus discos (D1)
+  $("#q").value = ""; irArtista(li.dataset.artista);
 }
 
 function pintarPanel() {
@@ -771,6 +825,7 @@ function contarFiltros() {
 function pintarActivos() {
   const et = [];
   const etiqueta = (quitar, texto) => et.push(`<button class="chip chip-sm activo" data-quitar="${esc(quitar)}" aria-label="${esc(t("filtros.quitar", { nombre: texto }))}">${esc(texto)} <span aria-hidden="true">×</span></button>`);
+  if (estado.artista) etiqueta("artista", estado.artista);
   if (estado.q) etiqueta("q", `«${estado.q}»`);
   if (estado.familia !== "todas") etiqueta("familia", tx(DATOS.familias[estado.familia], "corto") || estado.familia);
   for (const s of estado.subs) etiqueta("sub:" + s, s === SIN_SUB ? t("panel.sin_subgenero") : nombreSub(s));
@@ -807,7 +862,7 @@ function cargarCompleto() {
 }
 // lo que se ve necesita discos de fuera del índice de inicio
 function necesitaCompleto() {
-  return !COMPLETO && !FALLO_COMPLETO && (!estado.desde || estado.desde < DATOS.desde_inicio || estado.orden === "mejor" || estado.orden === "calendario"
+  return !COMPLETO && !FALLO_COMPLETO && (!!estado.artista || !estado.desde || estado.desde < DATOS.desde_inicio || estado.orden === "mejor" || estado.orden === "calendario"
     || !!estado.q || !!estado.sello || estado.milista || VISTA === "tabla");
 }
 
@@ -969,7 +1024,7 @@ async function abrirFicha(id) {
         <nav class="migas" aria-label="${t("ficha.migas")}"><button class="enlace-filtro" data-migas-artista>${esc(d.artista)}</button><span aria-hidden="true">/</span><span>${esc(d.titulo)}</span></nav>
         <p class="f-meta">${meta}</p>
         <h1 id="fichaTitulo" class="f-titulo">${esc(d.titulo)}</h1>
-        <p class="de-artista">${t("ficha.de")} <button class="enlace-filtro" id="fichaArtista" title="${t("ficha.ver_artista")}">${esc(d.artista)}</button></p>
+        <p class="de-artista">${t("ficha.de")} <button class="enlace-filtro" id="fichaArtista" title="${t("ficha.ver_artista")}">${esc(d.artista)}</button> ${botonSeguir(d.artista, "fSeguir")}</p>
         ${htmlNotaGrande(d)}
         <div class="f-acciones">
           ${botonEstado(d, "luego", "fGuardar")}${botonEstado(d, "escuchado", "fEscuchado")}${botonEstado(d, "fav", "fFavorito")}
@@ -1011,12 +1066,13 @@ async function abrirFicha(id) {
   if (proximo) $("#fCal", dlg).onclick = () => icsDisco(d);
   // artista y sello: cierran la ficha y filtran todos sus discos (sin límite de fechas)
   const filtrarPor = (campo, valor) => {
-    Object.assign(estado, { familia: "todas", subs: new Set(), desde: "", hasta: "", q: "", sello: "", milista: false, destacados: false, orden: "fecha", tandas: 1 });
+    Object.assign(estado, { familia: "todas", subs: new Set(), desde: "", hasta: "", q: "", sello: "", milista: false, destacados: false, orden: "fecha", tandas: 1,
+      artista: "", notaMin: 0, conResenas: false, misArtistas: false });
     if (campo === "sub") estado.subs = new Set([valor]); else estado[campo] = valor;
     $("#q").value = estado.q;
     FICHA_EN_HISTORIAL = false;          // el paso de la ficha pasa a ser el del listado filtrado (sin volver atrás)
     dlg.close(); actualizar(); window.scrollTo({ top: 0 });
-    toast(t(campo === "q" ? "ficha.discos_de" : campo === "sub" ? "ficha.discos_sub" : "ficha.discos_sello",
+    if (campo !== "artista") toast(t(campo === "q" ? "ficha.discos_de" : campo === "sub" ? "ficha.discos_sub" : "ficha.discos_sello",
       { nombre: campo === "sub" ? nombreSub(valor) : valor }));
   };
   dlg.querySelectorAll("[data-filtro-sub]").forEach(b => { b.onclick = () => filtrarPor("sub", b.dataset.filtroSub); });
@@ -1027,8 +1083,8 @@ async function abrirFicha(id) {
     dlg.querySelectorAll(".filtro-resenas button").forEach(x => x.setAttribute("aria-pressed", x === b));
     dlg.querySelectorAll(".resena-tarjeta").forEach(li => { li.hidden = b.dataset.clase !== "todas" && li.dataset.clase !== b.dataset.clase; });
   });
-  $("#fichaArtista", dlg).onclick = () => filtrarPor("q", d.artista);
-  $("[data-migas-artista]", dlg).onclick = () => filtrarPor("q", d.artista);
+  $("#fichaArtista", dlg).onclick = () => filtrarPor("artista", d.artista);           // D1: su página
+  $("[data-migas-artista]", dlg).onclick = () => filtrarPor("artista", d.artista);
   if (d.sello) $("#fichaSello", dlg).onclick = () => filtrarPor("sello", d.sello);
   dlg.querySelectorAll("[data-abrir]").forEach(b => { b.onclick = () => abrirFicha(b.dataset.abrir); });
   // U5: «Ver las N reseñas»
@@ -1063,6 +1119,7 @@ function eventos() {
   $("#contenido").addEventListener("click", e => {
     const v = e.target.closest(".ver-todo");
     if (v) { e.preventDefault(); Object.assign(estado, JSON.parse(v.dataset.ver), { tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); return; }
+    const ir = e.target.closest("[data-ir-artista]"); if (ir) { irArtista(ir.dataset.irArtista); return; }
     const x = e.target.closest(".tarjeta, .abre-ficha"); if (x) abrirFicha(x.dataset.id);
   });
   let temp;
@@ -1103,6 +1160,15 @@ function eventos() {
   $("#aplicar").onclick = cerrar;
   panel.addEventListener("click", e => { if (e.target === panel) cerrar(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) cerrar(); });
+  // G4: seguir / dejar de seguir a un artista (en la ficha y en su página); se actualizan todos sus botones
+  document.addEventListener("click", e => {
+    const b = e.target.closest("button[data-seguir]"); if (!b) return;
+    const a = b.dataset.seguir; alternarSeguir(a);
+    document.querySelectorAll("button[data-seguir]").forEach(x => { if (norm(x.dataset.seguir) !== norm(a)) return;
+      x.setAttribute("aria-pressed", sigue(a)); x.textContent = t(sigue(a) ? "artista.siguiendo" : "artista.seguir"); });
+    toast(t(sigue(a) ? "artista.aviso_seguir" : "artista.aviso_dejar", { nombre: a }));
+    if (!$("#ficha").open) pintar();
+  });
   // U8: con la ficha abierta, las flechas del teclado pasan al disco anterior o siguiente
   document.addEventListener("keydown", e => {
     const dlg = $("#ficha");
@@ -1138,6 +1204,7 @@ function eventos() {
     else if (tipo === "todo") Object.assign(estado, { familia: "todas", subs: new Set(), sello: "", q: "", destacados: false,
       notaMin: 0, conResenas: false, misArtistas: false, desde: restarMeses(HOY, 5), hasta: "" });
     else if (tipo === "q") { estado.q = ""; $("#q").value = ""; }
+    else if (tipo === "artista") { estado.artista = ""; estado.desde = restarMeses(HOY, 5); }
     else if (tipo === "familia") estado.familia = "todas";
     else estado[tipo] = tipo === "notaMin" ? 0 : tipo === "sello" ? "" : false;
     estado.tandas = 1; actualizar();

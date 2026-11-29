@@ -72,5 +72,9 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
    día con línea de tiempo, E11, E12, I5 escritorio (comprobado), I6 modo oscuro (comprobado con accesibilidad). **Datos**
    (visto al probar U9): Heavy Harmonies pone recopilatorios antiguos de varios artistas bajo el "artista" *Compilations*;
    nueva regla `reglas.artista_generico` (recogida y clasificación) → 8 discos fuera.
-4. W4 portadas 94 % → revalidar tras la recogida del sábado. Después W5 (artista) y W7 (extras).
-5. Cargar 2025 (P1): antes, índice por años (cada año en su archivo) para que la web no pese el doble.
+4. ✅ **W5 (5 de 5, 29-nov)**: página del artista (D1, `?artista=`; desde la ficha y las sugerencias), seguir artistas
+   (G4, en este navegador; lista en Mi lista) y sus novedades arriba en la portada (D4). «Solo de mis artistas» (E5)
+   incluye ahora a los que sigues. **Aviso de datos**: la página junta por nombre, así que artistas homónimos se mezclan
+   (p. ej. «Stone»: 4 discos de grupos distintos). Mejora pendiente: separar por identificador de MusicBrainz cuando lo haya.
+5. W4 portadas 94 % → revalidar tras la recogida del sábado. Después W5 (artista) y W7 (extras).
+6. Cargar 2025 (P1): antes, índice por años (cada año en su archivo) para que la web no pese el doble.

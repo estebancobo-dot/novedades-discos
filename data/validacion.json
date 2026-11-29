@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-29T18:16:29+00:00",
+ "fecha": "2026-11-29T18:25:03+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -41,8 +41,8 @@
    "ok": 5
   },
   "web": {
-   "ok": 86,
-   "sin_comprobar": 10
+   "ok": 89,
+   "sin_comprobar": 7
   }
  },
  "requisitos": {
@@ -763,7 +763,7 @@
    ]
   },
   "D1": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Página del artista con sus discos",
    "comprobaciones": [
@@ -787,7 +787,7 @@
    ]
   },
   "D4": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Seguir al artista → sus novedades arriba en la portada",
    "comprobaciones": [
@@ -963,7 +963,7 @@
    ]
   },
   "G4": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Seguir artistas",
    "comprobaciones": [
@@ -1433,7 +1433,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: ha desaparecido de la web",
-    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
+    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
     "Art d’Ecco – Scheele's Green: le falta glam",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -1662,7 +1662,7 @@
   },
   "capturas_al_dia": {
    "estado": "ok",
-   "valor": 0.0,
+   "valor": 0.1,
    "detalle": "días desde las capturas más antiguas (máximo 8)",
    "ejemplos": []
   },
@@ -1716,7 +1716,7 @@
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 182,
+   "valor": 191,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
@@ -1797,13 +1797,9 @@
   },
   "W5": {
    "total": 5,
-   "ok": 2,
-   "faltan": [
-    "D1",
-    "D4",
-    "G4"
-   ],
-   "lista": false
+   "ok": 5,
+   "faltan": [],
+   "lista": true
   },
   "W6": {
    "total": 5,
@@ -1836,9 +1832,9 @@
   }
  },
  "totales": {
-  "ok": 135,
+  "ok": 138,
   "aviso": 3,
-  "sin_comprobar": 19,
+  "sin_comprobar": 16,
   "fallo": 2
  },
  "avisos_historial": [

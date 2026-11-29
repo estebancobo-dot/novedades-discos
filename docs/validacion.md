@@ -19,9 +19,9 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
-| web | 86 | 0 | 0 | 0 | 10 |
+| web | 89 | 0 | 0 | 0 | 7 |
 
-**Total: 159 requisitos** · cumplen 135 · aviso 3 · no cumplen 2 · sin datos 0 · sin comprobación 19
+**Total: 159 requisitos** · cumplen 138 · aviso 3 · no cumplen 2 · sin datos 0 · sin comprobación 16
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -69,7 +69,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W2 | 🟢 20 de 20 | — |
 | W3 | 🟢 3 de 3 | — |
 | W4 | 1 de 2 | J1 |
-| W5 | 2 de 5 | D1, D4, G4 |
+| W5 | 🟢 5 de 5 | — |
 | W6 | 🟢 5 de 5 | — |
 | W7 | 0 de 10 | D2, D3, E4, C9, C20, F6, F8, J4, J5, J6 |
 | W8 | 🟢 18 de 18 | — |
@@ -168,10 +168,10 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | C18 | Cada reseña como tarjeta: fecha, nota en cuadro de color, medio, frase, "reseña completa ↗ | web | 🟢 cumple |
 | C19 | Resumen del disco en 1–2 frases | web | 🟢 cumple |
 | C20 | Estados de ánimo y temas | web | ⚫ sin comprobación automática |
-| D1 | Página del artista con sus discos | web | ⚫ sin comprobación automática |
+| D1 | Página del artista con sus discos | web | 🟢 cumple |
 | D2 | Origen ("de Nashville, EE. UU.") | web | ⚫ sin comprobación automática |
 | D3 | Discografía: álbumes, EP, directos | web | ⚫ sin comprobación automática |
-| D4 | Seguir al artista → sus novedades arriba en la portada | web | ⚫ sin comprobación automática |
+| D4 | Seguir al artista → sus novedades arriba en la portada | web | 🟢 cumple |
 | E1 | Periodo: esta semana · 30 días · 90 días · año | web | 🟢 cumple |
 | E2 | Familia (chips) y subgénero dentro | web | 🟢 cumple |
 | E3 | Orden: más nuevos · mejor nota · más reseñados | web | 🟢 cumple |
@@ -193,7 +193,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | G1 | Escuchar luego | web | 🟢 cumple |
 | G2 | Escuchados | web | 🟢 cumple |
 | G3 | Favoritos | web | 🟢 cumple |
-| G4 | Seguir artistas | web | ⚫ sin comprobación automática |
+| G4 | Seguir artistas | web | 🟢 cumple |
 | G5 | RSS y calendario | web | 🟢 cumple |
 | I1 | Títulos con letra con remate; datos con letra sin remate | web | 🟢 cumple |
 | I2 | Paleta sobria con un color de acento | web | 🟢 cumple |
