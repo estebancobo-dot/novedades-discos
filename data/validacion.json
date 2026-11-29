@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-29T16:05:57+00:00",
+ "fecha": "2026-11-29T16:57:47+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -1297,7 +1297,8 @@
    "capa": "web",
    "texto": "Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente",
    "comprobaciones": [
-    "rendimiento_movil"
+    "rendimiento_movil",
+    "web:U10"
    ]
   },
   "E11": {
