@@ -90,7 +90,8 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
       // con portada según los datos (en la prueba no hay red: las imágenes externas no cargan)
       conImg: tarjetas.filter(t => t.querySelector('.portada img') || t.hasAttribute('data-portada')).length, n: tarjetas.length,
       titulo: !!t0?.querySelector('.t-titulo'), artista: !!t0?.querySelector('.t-artista'),
-      artistaUnaVez: t0 ? (t0.innerText.split(t0.querySelector('.t-artista')?.textContent?.trim() || '§').length - 1) === 1 : false,
+      // un solo artista por tarjeta y ningún nombre pintado sobre la portada (un disco homónimo repite el nombre, y está bien)
+      artistaUnaVez: t0 ? t0.querySelectorAll('.t-artista').length === 1 && !(t0.querySelector('.portada')?.textContent || '').trim() : false,
       meta: !!t0?.querySelector('.t-meta'),
       conNota: tarjetas.filter(t => t.dataset.nota).length, cajasNota: tarjetas.filter(t => t.querySelector('.nota-caja.verde, .nota-caja.amarillo, .nota-caja.rojo')).length,
       serif: t0?.querySelector('.t-titulo') ? /serif/.test(getComputedStyle(t0.querySelector('.t-titulo')).fontFamily) && !/sans-serif\s*$/.test(getComputedStyle(t0.querySelector('.t-titulo')).fontFamily) : false,
@@ -371,6 +372,16 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   const enMes = await p.evaluate(() => [...document.querySelectorAll('#contenido [data-id]')].map(e => e.dataset.id));
   comprobar(await p.locator('#panel[hidden]').count() === 1 && enMes.length > 0 && enMes.every(i => datosE.fechas[i]?.startsWith(primerMes)) && p.url().includes(`desde=${primerMes}-01`),
     `tocar "${primerMes}" en Filtros muestra solo los discos de ese mes (${enMes.length})`, 'E11');
+  await p.click('#abrirFiltros');
+  // U3: nota mínima; U2: el filtro activo se ve fuera del panel y se quita con su ×
+  await p.click('#notaMin button[data-nmin="8"]'); await p.waitForTimeout(300);
+  const nota8 = await p.evaluate(() => { const t = [...document.querySelectorAll('#contenido .tarjeta')];
+    return { n: t.length, bien: t.filter(x => +x.dataset.nota >= 8).length, etiqueta: !!document.querySelector('#activos .activo[data-quitar="notaMin"]') }; });
+  comprobar(nota8.n > 0 && nota8.bien === nota8.n, `nota mínima 8: solo discos con 8 o más (${nota8.bien}/${nota8.n})`, 'U3');
+  await p.click('#cerrarFiltros');
+  comprobar(nota8.etiqueta && await p.locator('#activos:not([hidden]) .activo[data-quitar="notaMin"]').count() === 1, 'el filtro activo "Nota 8+" se ve fuera del panel', 'U2');
+  await p.click('#activos .activo[data-quitar="notaMin"]'); await p.waitForTimeout(300);
+  comprobar(!p.url().includes('nmin=') && await p.locator('#activos .activo[data-quitar="notaMin"]').count() === 0, 'su × quita el filtro', 'U2');
   await p.click('#abrirFiltros');
   await p.click('#limpiar');
   await p.click('#cerrarFiltros');

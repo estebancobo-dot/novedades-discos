@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-29T16:57:47+00:00",
+ "fecha": "2026-11-29T17:05:57+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -42,9 +42,9 @@
    "fallo": 1
   },
   "web": {
-   "ok": 72,
+   "ok": 74,
    "fallo": 2,
-   "sin_comprobar": 22
+   "sin_comprobar": 20
   }
  },
  "requisitos": {
@@ -1229,7 +1229,7 @@
    ]
   },
   "U2": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Filtros activos a la vista, como etiquetas con × encima de los resultados",
    "comprobaciones": [
@@ -1237,7 +1237,7 @@
    ]
   },
   "U3": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Filtro de nota mínima y «solo con reseñas»",
    "comprobaciones": [
@@ -1435,7 +1435,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: ha desaparecido de la web",
-    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
+    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
     "Art d’Ecco – Scheele's Green: le falta glam",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -1718,7 +1718,7 @@
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 159,
+   "valor": 167,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
@@ -1832,10 +1832,8 @@
   },
   "W8": {
    "total": 18,
-   "ok": 4,
+   "ok": 6,
    "faltan": [
-    "U2",
-    "U3",
     "U4",
     "U5",
     "U7",
@@ -1853,9 +1851,9 @@
   }
  },
  "totales": {
-  "ok": 120,
+  "ok": 122,
   "aviso": 3,
-  "sin_comprobar": 31,
+  "sin_comprobar": 29,
   "fallo": 5
  },
  "avisos_historial": [

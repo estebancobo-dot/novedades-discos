@@ -14,7 +14,7 @@ const SIN_SUB = "_sin";
 
 let DATOS = null, SUB = {}, HOY = "", POR_ID = {};
 const estado = { familia: "todas", subs: new Set(), desde: "", hasta: "", sello: "", q: "",
-  orden: "fecha", destacados: false, milista: false, tandas: 1, anio: "" };
+  orden: "fecha", destacados: false, milista: false, tandas: 1, anio: "", notaMin: 0, conResenas: false };
 
 // ------------------------------------------------------------ almacenamiento local (sin cuentas)
 const local = {
@@ -161,6 +161,8 @@ function leerURL() {
   estado.orden = p.get("orden") || "fecha";
   estado.destacados = p.get("dest") === "1";
   estado.milista = p.get("milista") === "1";
+  estado.notaMin = +p.get("nmin") || 0;
+  estado.conResenas = p.get("resenas") === "1";
   estado.anio = p.get("anio") || "";
   estado.periodo = ["mes", "semana"].includes(p.get("periodo")) ? p.get("periodo") : "anio";
   estado.mesRanking = p.get("mes") || "";
@@ -177,6 +179,8 @@ function urlEstado() {
   if (estado.orden !== "fecha") p.set("orden", estado.orden);
   if (estado.destacados) p.set("dest", "1");
   if (estado.milista) p.set("milista", "1");
+  if (estado.notaMin) p.set("nmin", estado.notaMin);
+  if (estado.conResenas) p.set("resenas", "1");
   if (estado.orden === "mejor" && estado.anio) p.set("anio", estado.anio);
   if (estado.orden === "mejor" && estado.periodo !== "anio") p.set("periodo", estado.periodo);
   if (estado.orden === "mejor" && estado.periodo === "mes" && estado.mesRanking) p.set("mes", estado.mesRanking);
@@ -196,6 +200,8 @@ function pasa(d, ignorar = "") {
 }
 function pasaSinFechas(d, ignorar = "", conFechas = false) {
   if (estado.milista && !MI_LISTA[d.id]) return false;
+  if (estado.notaMin && (d.nota == null || d.nota < estado.notaMin)) return false;      // U3
+  if (estado.conResenas && !d.n_resenas) return false;
   if (estado.familia !== "todas" && !d.familias.includes(estado.familia)) return false;
   if (ignorar !== "subs" && estado.subs.size) {
     const ok = d.subgeneros.some(s => estado.subs.has(s)) || (estado.subs.has(SIN_SUB) && !d.subgeneros.length);
@@ -363,7 +369,11 @@ function pintar() {
     for (const d of publ) { const k = lunes(d.fecha); if (!semanas.has(k)) semanas.set(k, []); semanas.get(k).push(d); }
     const claves = [...semanas.keys()].sort().reverse();
     // primero lo que ya ha salido con portada; los que no tienen, al final
-    const ordenSemana = ds => ds.sort((a, b) => (!!b.portada - !!a.portada) || (b.destacado - a.destacado) || b.n_resenas - a.n_resenas || a.artista.localeCompare(b.artista));
+    // con portada primero y, entre ellos, las de tamaño de tarjeta (Deezer, Cover Art Archive, Bandcamp) antes que las
+    // grandes de las revistas: la primera imagen llega antes (U10). Debe coincidir con scraper/web.py (_orden_semana).
+    const ligera = d => /dzcdn\.net|coverartarchive\.org|bcbits\.com/.test(d.portada || "");
+    const ordenSemana = ds => ds.sort((a, b) => (!!b.portada - !!a.portada) || (ligera(b) - ligera(a)) || (b.destacado - a.destacado)
+      || b.n_resenas - a.n_resenas || a.artista.localeCompare(b.artista));
     // 1. Esta semana (la última semana con discos publicados)
     if (claves.length) {
       const k0 = claves[0], ds = ordenSemana(semanas.get(k0));
@@ -603,6 +613,8 @@ function pintarPanel() {
   html += `<div class="grupo"><h4>${t("panel.otros")}</h4><div class="chips">${chip(SIN_SUB, t("panel.sin_subgenero"), "")}</div></div>`;
   $("#subgeneros").innerHTML = html;
   $("#fDesde").value = estado.desde; $("#fHasta").value = estado.hasta; $("#fSello").value = estado.sello;
+  document.querySelectorAll("#notaMin button").forEach(b => b.setAttribute("aria-pressed", (+b.dataset.nmin || 0) === estado.notaMin));
+  $("#conResenas").checked = estado.conResenas;
   const nRes = DATOS.discos.filter(d => pasa(d)).length;
   $("#aplicar").innerHTML = esc(t("panel.ver", { n: nRes })).replace(FMT.num.format(nRes), m => `<span id="numResultados">${m}</span>`);
   // suscripciones: la familia elegida (o todo) y, si hay un solo subgénero, el suyo
@@ -617,7 +629,8 @@ function pintarPanel() {
 }
 
 function contarFiltros() {
-  const n = estado.subs.size + (estado.sello ? 1 : 0) + (estado.hasta ? 1 : 0) + (estado.desde !== restarMeses(HOY, 5) ? 1 : 0);
+  const n = estado.subs.size + (estado.sello ? 1 : 0) + (estado.hasta ? 1 : 0) + (estado.desde !== restarMeses(HOY, 5) ? 1 : 0)
+    + (estado.notaMin ? 1 : 0) + (estado.conResenas ? 1 : 0);
   const el = $("#numFiltros"); el.hidden = !n; el.textContent = n;
   $("#numLista").textContent = Object.keys(MI_LISTA).length;
   $("#btnLista").setAttribute("aria-pressed", estado.milista);
@@ -630,8 +643,26 @@ function contarFiltros() {
   $("#vTabla").setAttribute("aria-pressed", VISTA === "tabla");
 }
 
+// U2: los filtros activos a la vista, como etiquetas con × (y "Quitar todo")
+function pintarActivos() {
+  const et = [];
+  const etiqueta = (quitar, texto) => et.push(`<button class="chip chip-sm activo" data-quitar="${esc(quitar)}" aria-label="${esc(t("filtros.quitar", { nombre: texto }))}">${esc(texto)} <span aria-hidden="true">×</span></button>`);
+  if (estado.q) etiqueta("q", `«${estado.q}»`);
+  if (estado.familia !== "todas") etiqueta("familia", tx(DATOS.familias[estado.familia], "corto") || estado.familia);
+  for (const s of estado.subs) etiqueta("sub:" + s, s === SIN_SUB ? t("panel.sin_subgenero") : nombreSub(s));
+  if (estado.sello) etiqueta("sello", estado.sello);
+  if (estado.notaMin) etiqueta("notaMin", t("filtros.nota", { n: estado.notaMin }));
+  if (estado.conResenas) etiqueta("conResenas", t("panel.con_resenas"));
+  if (estado.destacados) etiqueta("destacados", t("cab.destacados"));
+  const rapido = rangosRapidos().find(([, d, h]) => estado.desde === d && estado.hasta === h);
+  if (!rapido) etiqueta("fechas", `${estado.desde ? fechaLarga(estado.desde) : "…"} – ${estado.hasta ? fechaLarga(estado.hasta) : "…"}`);
+  else if (rapido[0] !== "recientes") etiqueta("fechas", t("rapido." + rapido[0]));
+  if (et.length > 1) et.push(`<button class="chip chip-sm quitar-todo" data-quitar="todo">${t("filtros.quitar_todo")}</button>`);
+  const caja = $("#activos"); caja.innerHTML = et.join(""); caja.hidden = !et.length;
+}
+
 function actualizar() {
-  escribirURL(); pintarFamilias(); pintarRapidos(); pintar(); contarFiltros();
+  escribirURL(); pintarFamilias(); pintarRapidos(); pintarActivos(); pintar(); contarFiltros();
   if (!$("#panel").hidden) pintarPanel();
 }
 
@@ -885,7 +916,25 @@ function eventos() {
   $("#fDesde").onchange = e => { estado.desde = e.target.value; actualizar(); };
   $("#fHasta").onchange = e => { estado.hasta = e.target.value; actualizar(); };
   $("#fSello").onchange = e => { estado.sello = e.target.value.trim(); actualizar(); };
-  $("#limpiar").onclick = () => { estado.subs.clear(); estado.sello = ""; estado.hasta = ""; estado.desde = restarMeses(HOY, 5); actualizar(); };
+  $("#limpiar").onclick = () => { estado.subs.clear(); estado.sello = ""; estado.hasta = ""; estado.desde = restarMeses(HOY, 5);
+    estado.notaMin = 0; estado.conResenas = false; actualizar(); };
+  // U3: nota mínima y solo con reseñas
+  $("#notaMin").onclick = e => { const b = e.target.closest("button[data-nmin]"); if (!b) return;
+    estado.notaMin = +b.dataset.nmin || 0; estado.tandas = 1; actualizar(); };
+  $("#conResenas").onchange = e => { estado.conResenas = e.target.checked; estado.tandas = 1; actualizar(); };
+  // U2: quitar un filtro activo desde su etiqueta
+  $("#activos").onclick = e => {
+    const b = e.target.closest("button[data-quitar]"); if (!b) return;
+    const [tipo, valor] = b.dataset.quitar.split(":");
+    if (tipo === "sub") estado.subs.delete(valor);
+    else if (tipo === "fechas") { estado.desde = restarMeses(HOY, 5); estado.hasta = ""; }
+    else if (tipo === "todo") Object.assign(estado, { familia: "todas", subs: new Set(), sello: "", q: "", destacados: false,
+      notaMin: 0, conResenas: false, desde: restarMeses(HOY, 5), hasta: "" });
+    else if (tipo === "q") { estado.q = ""; $("#q").value = ""; }
+    else if (tipo === "familia") estado.familia = "todas";
+    else estado[tipo] = tipo === "notaMin" ? 0 : tipo === "sello" ? "" : false;
+    estado.tandas = 1; actualizar();
+  };
   $("#orden").onchange = e => {
     estado.orden = e.target.value; estado.tandas = 1;
     if (estado.orden === "mejor" && !estado.anio) estado.anio = anioPorDefecto();
@@ -915,7 +964,8 @@ function eventos() {
 }
 
 // ------------------------------------------------------------ inicio
-Promise.all([fetch("data/discos.json", { cache: "no-cache" })
+// prioridad baja: las portadas que ya están en la página se descargan antes que el índice (U10)
+Promise.all([fetch("data/discos.json", { cache: "no-cache", priority: "low" })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), cargarIdioma(idiomaInicial())])
   .then(([datos]) => {
     DATOS = datos;
