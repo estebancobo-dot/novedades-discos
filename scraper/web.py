@@ -130,7 +130,7 @@ def main():
             "idioma": d.get("idioma"), "nota": media, "n_notas": len(notas), "destacado": destacado,
             "puntos": puntos, "listas": en_listas,
             "deezer_id": (d.get("deezer") or {}).get("id"),
-            "dicen": [t for t in d.get("descripciones", []) if len(t) > 30][:2],
+            "dicen": resumen(d.get("descripciones", []), config.get("web") or {}),
             "resenas": [{"nombre": r["nombre"], "url": r.get("url"), "nota": r.get("nota"), "fecha": r.get("fecha"),
                          **({"frase": r["frase"]} if r.get("frase") else {})}
                         for r in d.get("resenas", [])],
@@ -176,6 +176,26 @@ def main():
 
 
 # ------------------------------------------------------------------ RSS
+def resumen(textos: list[str], cfg: dict) -> list[str]:
+    """Frases limpias para el "Resumen" de la ficha: fuera las citas de reseñas y la parte de tienda."""
+    cita = re.compile(cfg["resumen_cita_resena"]) if cfg.get("resumen_cita_resena") else None
+    corte = re.compile(cfg["resumen_corte"]) if cfg.get("resumen_corte") else None
+    out = []
+    for t in textos:
+        if len(t) <= 30 or (cita and cita.search(t)):
+            continue
+        trozos = []
+        for p in (x.strip() for x in t.split(";")):
+            if corte and corte.search(p):
+                break
+            if p:
+                trozos.append(p)
+        txt = "; ".join(trozos[: int(cfg.get("resumen_max_trozos", 3))]).strip(" ;,")
+        if len(txt) > 20:
+            out.append(txt[0].upper() + txt[1:])
+    return out[: int(cfg.get("resumen_max", 2))]
+
+
 def puntuacion(notas: list[float], n_listas: int, n_resenas: int, n_fuentes: int, destacado: bool,
                media_global: float = 7.0, peso_prior: float = 2.0) -> float:
     """Puntos para "lo mejor del año": nota media ponderada (bayesiana) + listas de fin de año

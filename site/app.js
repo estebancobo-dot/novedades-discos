@@ -442,7 +442,7 @@ function htmlCritica(d) {
   const buscar = r => `https://duckduckgo.com/?q=${enc(`${d.artista} ${d.titulo} ${r.nombre} review`)}`;
   return `<ol class="resenas">${lista.map(r => `<li class="resena-tarjeta">
       ${r.n != null ? `<span class="nota-caja ${claseNota(r.n)}">${(Math.round(r.n * 10) / 10).toFixed(1)}</span>` : '<span class="nota-caja sin">—</span>'}
-      <div class="r-cuerpo"><p class="r-cab"><span class="medio">${esc(r.nombre)}</span>${r.fecha ? `<span class="r-fecha">${fechaLarga(r.fecha)}</span>` : ""}</p>
+      <div class="r-cuerpo"><p class="r-cab"><span class="medio">${esc(r.nombre.replace(/\s+[–-]\s+(reseñas|reviews?|album reviews?)$/i, ""))}</span>${r.fecha ? `<span class="r-fecha">${fechaLarga(r.fecha)}</span>` : ""}</p>
         ${r.frase ? `<p class="frase">${esc(r.frase)}</p>` : ""}
         <a href="${esc(r.url || buscar(r))}" target="_blank" rel="noopener">${r.url ? "Leer la reseña" : "Buscar la reseña"} ${ICO_ENLACE}</a></div>
     </li>`).join("")}</ol>`;
@@ -458,10 +458,10 @@ function htmlNotaGrande(d) {
       <span class="nota-grande nota-caja ${claseNota(d.nota)}">${d.nota.toFixed(1)}</span>
       <div><b class="f-palabra">${palabraNota(d.nota)}</b><span class="f-segun">según ${notas.length} ${notas.length === 1 ? "reseña" : "reseñas"}</span></div>
     </div>
-    <div class="barra-resenas" role="img" aria-label="${pos} positivas, ${mix} mixtas, ${neg} negativas">
+    ${notas.length >= 3 ? `<div class="barra-resenas" role="img" aria-label="${pos} positivas, ${mix} mixtas, ${neg} negativas">
       <span class="verde" style="flex:${pos}"></span><span class="amarillo" style="flex:${mix}"></span><span class="rojo" style="flex:${neg}"></span>
     </div>
-    <p class="leyenda-barra"><span>${pct(pos)} % positivas (${pos})</span><span>${pct(mix)} % mixtas (${mix})</span><span>${pct(neg)} % negativas (${neg})</span></p>`;
+    <p class="leyenda-barra"><span>${pct(pos)} % positivas (${pos})</span><span>${pct(mix)} % mixtas (${mix})</span><span>${pct(neg)} % negativas (${neg})</span></p>` : ""}`;
 }
 
 async function abrirFicha(id) {
@@ -487,7 +487,7 @@ async function abrirFicha(id) {
     d.sello ? `<button class="enlace-filtro" id="fichaSello" title="Ver todos los discos del sello">${esc(d.sello)}</button>` : ""].filter(Boolean).join(" · ");
   const dlg = $("#ficha");
   dlg.innerHTML = `<div class="f-cab">
-      <div class="f-portada">${portadaHTML(d, true)}<button class="f-cerrar" aria-label="Cerrar">×</button></div>
+      <div class="f-portada${d.portada ? "" : " sin"}">${portadaHTML(d, true)}<button class="f-cerrar" aria-label="Cerrar">×</button></div>
       <div class="f-id">
         <nav class="migas" aria-label="Migas"><button class="enlace-filtro" data-migas-artista>${esc(d.artista)}</button><span aria-hidden="true">/</span><span>${esc(d.titulo)}</span></nav>
         <p class="f-meta">${meta}</p>

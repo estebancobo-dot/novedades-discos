@@ -18,13 +18,13 @@
  "ficha": true,
  "escuchar": true,
  "fuentes": true,
- "C2": false,
- "C3": false,
- "C4": false,
- "C5": false,
- "C15": false,
+ "C2": true,
+ "C3": true,
+ "C4": true,
+ "C5": true,
+ "C15": true,
  "C16": false,
- "C18": false,
+ "C18": true,
  "movil": true,
  "mi_lista": true,
  "vistas": true,
@@ -34,5 +34,5 @@
  "calendario": true,
  "parecidos": true,
  "accesibilidad": true,
- "contenido": false
+ "contenido": true
 }

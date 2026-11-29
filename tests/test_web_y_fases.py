@@ -229,3 +229,13 @@ def test_regla_sin_palabra_de_genero():
         assert not tiene_palabra_de_genero(nombre, tax, extra), nombre          # → "ninguno" sin LLM
     for genero in ["A24 OSDM", "noisegaze", "#acousticblues", "zydeco", "Blackened Crust", "deathcore"]:
         assert tiene_palabra_de_genero(genero, tax, extra), genero              # → se revisa (LLM o sesión)
+
+
+def test_resumen_sin_citas_ni_tienda():
+    from scraper.config import cargar_config
+    from scraper.web import resumen
+    cfg = cargar_config()["web"]
+    r = resumen(['"The rock legends return" (9/10- Rolling Stone). "Humdrum" (4/10 - The Arts desk)',
+                 "their 16th studio album; producer: Jacknife Lee; See here; Vinyl; Deluxe Vinyl Box Set; Merch"], cfg)
+    assert r == ["Their 16th studio album; producer: Jacknife Lee"]
+    assert resumen(["corto"], cfg) == []

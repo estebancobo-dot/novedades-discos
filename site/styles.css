@@ -402,3 +402,10 @@ main#contenido { min-height: 100vh; }
   .f-titulo { font-size: 36px; }
 }
 @media (max-width: 759px) { .f-cab .f-portada { max-height: 46vh; } }
+/* ficha sin portada: un disco neutro pequeño, no un cuadro vacío enorme */
+.f-portada .vacia { background: radial-gradient(circle at 50% 50%, var(--superficie) 0 9%, var(--linea) 9.5% 11%,
+  color-mix(in srgb, var(--tinta) 14%, var(--superficie)) 11.5% 47%, var(--superficie) 47.5%); color: transparent; padding: 0; }
+.f-portada.sin { aspect-ratio: auto; height: 150px; }
+.f-portada.sin .vacia { background: radial-gradient(circle closest-side, var(--superficie) 0 18%, var(--linea) 19% 22%,
+  color-mix(in srgb, var(--tinta) 14%, var(--superficie)) 23% 94%, var(--superficie) 95%); }
+@media (min-width: 760px) { .f-cab .f-portada.sin { height: 220px; } }

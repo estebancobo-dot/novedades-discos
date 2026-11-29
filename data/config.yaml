@@ -190,3 +190,12 @@ validacion:
       paginas: 3
       enlace: '/music/(?P<titulo>[^/"?#]+)/(?P<artista>[^/"?#]+)/'
   perdidos_max_pct: 10            # de los discos de nuestros géneros que tiene la referencia
+
+# Página web (scraper/web.py)
+web:
+  # "Resumen" de la ficha: frases de las fuentes sin citas de reseñas (ya salen como tarjetas) y cortadas
+  # donde empieza la información de tienda ("See here; Vinyl; Deluxe Box Set; Amazon; Merch…").
+  resumen_cita_resena: '\(\s*\d+(?:[.,]\d)?\s*/\s*\d+\s*[-–]'
+  resumen_corte: '(?i)^(see|read|hear|listen|watch|stream)( it)? here\b|^(vinyl|cd|cassette|download|digital|apple music|spotify|amazon|bandcamp|tidal|qobuz|on tour|tour dates|merch|pre-?order|buy|shop|target|walmart|indie|limited|deluxe|exclusive)\b|exclusive|box set'
+  resumen_max_trozos: 3
+  resumen_max: 2
