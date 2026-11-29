@@ -279,18 +279,39 @@ function filaCompacta(d, conNota = false) {
     ${conNota ? `<span class="f-extra">${t("resenas.n", { n: d.n_notas })}</span>` : ""}</button></li>`;
 }
 
-function pintarMeses(publ) {
+// E11: todos los años y meses con discos (de todos los datos, no solo de lo que se ve), con su número de discos.
+// Tocar un año o un mes filtra a ese periodo.
+const finMes = m => { const [a, b] = m.split("-").map(Number); return new Date(Date.UTC(a, b, 0)).toISOString().slice(0, 10); };
+function pintarMeses() {
   const nav = $("#meses");
-  if (estado.orden !== "fecha") { nav.innerHTML = ""; return; }
-  const meses = [...new Set(publ.map(d => d.fecha.slice(0, 7)))].sort().reverse();
-  nav.innerHTML = meses.map(m => `<button data-mes="${m}">${FMT.mesLargo.format(comoFecha(m + "-01"))}${m.slice(0, 4) !== HOY.slice(0, 4) ? " " + m.slice(0, 4) : ""}</button>`).join("");
+  const porMes = {};
+  for (const d of DATOS.discos) porMes[d.fecha.slice(0, 7)] = (porMes[d.fecha.slice(0, 7)] || 0) + 1;
+  const anios = [...new Set(Object.keys(porMes).map(m => m.slice(0, 4)))].sort().reverse();
+  const boton = (desde, hasta, texto, n, clase) => `<button class="chip ${clase}" data-desde="${desde}" data-hasta="${hasta}"
+    aria-pressed="${estado.desde === desde && estado.hasta === hasta}">${texto}<small>${FMT.num.format(n)}</small></button>`;
+  nav.innerHTML = anios.map(a => { const meses = Object.keys(porMes).filter(m => m.startsWith(a)).sort();
+    return `<div class="anio-meses">${boton(a + "-01-01", a + "-12-31", a, meses.reduce((s, m) => s + porMes[m], 0), "anio")}
+      <div class="chips">${meses.map(m => boton(m + "-01", finMes(m), FMT.mesLargo.format(comoFecha(m + "-01")), porMes[m], "chip-sm")).join("")}</div></div>`; }).join("");
   nav.onclick = e => {
-    const b = e.target.closest("button"); if (!b) return;
-    if (!$("#panel").hidden) $("#cerrarFiltros").click();       // la fila de meses está dentro de Filtros
-    let sec = document.querySelector(`.semana[data-mes="${b.dataset.mes}"]`);
-    while (!sec && $("#mas")) { estado.tandas++; pintar(); sec = document.querySelector(`.semana[data-mes="${b.dataset.mes}"]`); }
-    if (sec) window.scrollTo({ top: sec.getBoundingClientRect().top + scrollY - $(".cab").offsetHeight - 8, behavior: "smooth" });
+    const b = e.target.closest("button[data-desde]"); if (!b) return;
+    Object.assign(estado, { desde: b.dataset.desde, hasta: b.dataset.hasta, tandas: 1 });
+    if (estado.orden === "mejor") estado.orden = "fecha";          // en "lo mejor" manda el año, no las fechas
+    if (!$("#panel").hidden) $("#cerrarFiltros").click();
+    actualizar(); window.scrollTo({ top: 0 });
   };
+}
+
+// E12: filtros rápidos de fecha a la vista, sin abrir "Filtros" (y E1: semana, 30 y 90 días, año)
+function rangosRapidos() {
+  const dias = n => { const x = comoFecha(HOY); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+  const mes = HOY.slice(0, 7), anio = HOY.slice(0, 4);
+  return [["recientes", restarMeses(HOY, 5), ""], ["semana", lunes(HOY), finSemana(lunes(HOY))], ["30", dias(-30), HOY],
+    ["90", dias(-90), HOY], ["mes", mes + "-01", finMes(mes)], ["anio", anio + "-01-01", anio + "-12-31"],
+    ["proximos", dias(1), ""], ["todo", "", ""]];
+}
+function pintarRapidos() {
+  $("#rapidos").innerHTML = rangosRapidos().map(([k, d, h]) => `<button class="chip chip-sm" data-rapido="${k}"
+    aria-pressed="${estado.desde === d && estado.hasta === h}">${t("rapido." + k)}</button>`).join("");
 }
 
 function pintar() {
@@ -302,7 +323,7 @@ function pintar() {
   const info = estado.orden === "mejor" ? DATOS.mejores?.[estado.anio] : null;
   if (!lista.length && !(info && info.tipo === "listas")) {
     main.innerHTML = `<p class="estado">${estado.milista ? t("estado.lista_vacia") : t("estado.sin_resultados")}</p>`;
-    pintarMeses([]); return;
+    pintarMeses(); return;
   }
   let html = "";
   if (estado.orden === "mejor") { pintarMejores(lista, main); return; }
@@ -322,7 +343,7 @@ function pintar() {
       if (ds.length) html += `<section class="semana" data-seccion="lista-${st}"><h2><span>${t("lista.sec_" + st)}</span><span>${ds.length}</span></h2>
         <div class="rejilla">${ds.map(tarjeta).join("")}</div></section>`;
     }
-    main.innerHTML = html; pintarMeses([]); return;
+    main.innerHTML = html; pintarMeses(); return;
   }
   if (estado.orden !== "fecha") {
     const clave = estado.orden === "nota" ? (d => (d.nota ?? -1) * 100 + d.n_notas) : (d => d.n_resenas * 100 + (d.nota ?? 0));
@@ -332,7 +353,7 @@ function pintar() {
     html += `<section class="semana"><h2><span>${titulo}</span><span>${orden.length}</span></h2>
       <div class="rejilla">${vis.map(tarjeta).join("")}</div></section>`;
     if (orden.length > vis.length) html += `<button class="mas" id="mas">${t("comun.ver_mas")}</button>`;
-    main.innerHTML = html; pintarMeses([]);
+    main.innerHTML = html; pintarMeses();
   } else {
     const prox = lista.filter(d => d.fecha > HOY).sort((a, b) => a.fecha.localeCompare(b.fecha));
     const publ = lista.filter(d => d.fecha <= HOY);
@@ -393,7 +414,7 @@ function pintar() {
     }
     const visibles = [claves[0], ...anteriores];
     if (claves.length > visibles.length) html += `<button class="mas" id="mas">${t("inicio.semanas_anteriores")}</button>`;
-    main.innerHTML = html; pintarMeses(publ);
+    main.innerHTML = html; pintarMeses();
   }
   const mas = $("#mas");
   if (mas) mas.onclick = () => { estado.tandas++; pintar(); };
@@ -433,7 +454,7 @@ function pintarTabla(lista, main) {
     estado.tandas = 1; pintar();
   };
   const mas = $("#mas"); if (mas) mas.onclick = () => { estado.tandas++; pintar(); };
-  pintarMeses([]);
+  pintarMeses();
 }
 
 // Calendario de salidas: un mes por bloque (lunes a domingo); cada día con su número de discos y
@@ -469,7 +490,7 @@ function pintarCalendario(lista, main) {
   $("#calAnt").onclick = () => { estado.mesCal = meses[i - 1]; pintar(); };
   $("#calSig").onclick = () => { estado.mesCal = meses[i + 1]; pintar(); };
   main.querySelectorAll("[data-dia]").forEach(b => { b.onclick = () => { estado.diaCal = b.dataset.dia; pintar(); }; });
-  pintarMeses([]);
+  pintarMeses();
 }
 
 // Año de "Lo mejor" por defecto: el año en curso (no el que viene, que aún no tiene reseñas).
@@ -535,7 +556,7 @@ function pintarRanking(lista, main) {
 
 function pintarMejores(lista, main) {
   const info = DATOS.mejores?.[estado.anio] || {};
-  pintarMeses([]);
+  pintarMeses();
   if (info.tipo === "discos") { pintarRanking(lista, main); return; }
   if (info.tipo === "listas" && !info.lista) {
     main.innerHTML = `<p class="estado">${t("estado.cargando")}</p>`;
@@ -570,10 +591,6 @@ function pintarPanel() {
   html += `<div class="grupo"><h4>${t("panel.otros")}</h4><div class="chips">${chip(SIN_SUB, t("panel.sin_subgenero"), "")}</div></div>`;
   $("#subgeneros").innerHTML = html;
   $("#fDesde").value = estado.desde; $("#fHasta").value = estado.hasta; $("#fSello").value = estado.sello;
-  const hace = n => { const x = comoFecha(HOY); x.setUTCDate(x.getUTCDate() - n); return x.toISOString().slice(0, 10); };
-  const rapidos = { semana: lunes(HOY), 30: hace(30), 90: hace(90), anio: HOY.slice(0, 4) + "-01-01" };
-  document.querySelectorAll("#periodoRapido button").forEach(b => b.setAttribute("aria-pressed",
-    estado.hasta === HOY && estado.desde === rapidos[b.dataset.rapido]));
   const nRes = DATOS.discos.filter(d => pasa(d)).length;
   $("#aplicar").innerHTML = esc(t("panel.ver", { n: nRes })).replace(FMT.num.format(nRes), m => `<span id="numResultados">${m}</span>`);
   // suscripciones: la familia elegida (o todo) y, si hay un solo subgénero, el suyo
@@ -602,7 +619,7 @@ function contarFiltros() {
 }
 
 function actualizar() {
-  escribirURL(); pintarFamilias(); pintar(); contarFiltros();
+  escribirURL(); pintarFamilias(); pintarRapidos(); pintar(); contarFiltros();
   if (!$("#panel").hidden) pintarPanel();
 }
 
@@ -869,14 +886,12 @@ function eventos() {
   $("#vRejilla").onclick = () => { VISTA = "rejilla"; local.set("vista", VISTA); actualizar(); };
   $("#vLista").onclick = () => { VISTA = "lista"; local.set("vista", VISTA); actualizar(); };
   $("#vTabla").onclick = () => { VISTA = "tabla"; local.set("vista", VISTA); estado.tandas = 1; actualizar(); };
-  // E1: atajos de periodo (esta semana, 30 días, 90 días, este año): ya publicados en ese tramo
-  $("#periodoRapido").onclick = e => {
+  $("#rapidos").onclick = e => {
     const b = e.target.closest("button[data-rapido]"); if (!b) return;
-    const r = b.dataset.rapido, x = comoFecha(HOY);
-    if (r === "semana") estado.desde = lunes(HOY);
-    else if (r === "anio") estado.desde = HOY.slice(0, 4) + "-01-01";
-    else { x.setUTCDate(x.getUTCDate() - +r); estado.desde = x.toISOString().slice(0, 10); }
-    estado.hasta = HOY; estado.tandas = 1; actualizar();
+    const [, desde, hasta] = rangosRapidos().find(r => r[0] === b.dataset.rapido);
+    Object.assign(estado, { desde, hasta, tandas: 1 });
+    if (estado.orden === "mejor") estado.orden = "fecha";
+    actualizar();
   };
   // idioma: se guarda la elección; con el panel o una ficha abiertos, se repintan en el idioma nuevo
   $("#idioma").onchange = async e => {

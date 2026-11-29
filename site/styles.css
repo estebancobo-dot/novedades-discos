@@ -492,3 +492,14 @@ main#contenido { min-height: 100vh; }
 .tabla-discos .t-fecha { white-space: nowrap; color: var(--tinta-suave); }
 .tabla-discos .nota-caja { min-width: 30px; height: 24px; font-size: 12px; }
 .vistas button#vTabla { border-left: 1px solid var(--linea); }
+
+/* ---- E11/E12: filtros rápidos de fecha a la vista y todos los años y meses en Filtros */
+.rapidos { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.rapidos::-webkit-scrollbar { display: none; }
+.rapidos .chip { flex: none; white-space: nowrap; }
+.meses { display: block; }
+.anio-meses { margin-bottom: 10px; }
+.anio-meses .anio { font-weight: 700; margin-bottom: 6px; }
+.anio-meses .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.meses .chip small { opacity: 1; margin-left: 4px; font-weight: 400; }
+.meses { overflow: visible; margin: 0; padding: 0; }

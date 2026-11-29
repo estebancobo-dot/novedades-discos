@@ -353,16 +353,36 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     comprobar(n > 0, `filtro de sello (${sello}: ${n})`);
     await p.click('#limpiar');
   }
-  // E1: atajos de periodo (esta semana, 30 días, 90 días, este año)
-  await p.click('#periodoRapido button[data-rapido="30"]'); await p.waitForTimeout(250);
-  const e1 = await p.evaluate(() => { const hoy = new URLSearchParams(location.search).get('hasta');
-    const d = new Date(hoy + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 30);
-    return { desde: document.querySelector('#fDesde').value, esperado: d.toISOString().slice(0, 10), n: +document.querySelector('#numResultados').textContent.replace(/\D/g, ''),
-      pulsado: document.querySelector('#periodoRapido button[data-rapido="30"]').getAttribute('aria-pressed') }; });
-  comprobar(e1.desde === e1.esperado && e1.n > 0 && e1.pulsado === 'true', `periodo "30 días" en un toque (desde ${e1.desde}, ${e1.n} discos)`, 'E1');
+  // E11: todos los años y meses con discos, agrupados por año, con su número; tocar un mes filtra a ese mes
+  const datosE = await p.evaluate(async () => { const x = await (await fetch('data/discos.json')).json();
+    const meses = [...new Set(x.discos.map(d => d.fecha.slice(0, 7)))].sort();
+    return { meses, anios: [...new Set(meses.map(m => m.slice(0, 4)))], hoy: x.actualizado, fechas: Object.fromEntries(x.discos.map(d => [d.id, d.fecha])) }; });
+  const enPanel = await p.evaluate(() => ({ anios: document.querySelectorAll('#meses .anio').length, meses: document.querySelectorAll('#meses .chip-sm').length }));
+  comprobar(enPanel.anios === datosE.anios.length && enPanel.meses === datosE.meses.length,
+    `Filtros: todos los años (${enPanel.anios}) y meses (${enPanel.meses} de ${datosE.meses.length}) con discos`, 'E11');
+  const primerMes = datosE.meses[0];
+  await p.click(`#meses .chip-sm[data-desde="${primerMes}-01"]`); await p.waitForTimeout(300);
+  const enMes = await p.evaluate(() => [...document.querySelectorAll('#contenido [data-id]')].map(e => e.dataset.id));
+  comprobar(await p.locator('#panel[hidden]').count() === 1 && enMes.length > 0 && enMes.every(i => datosE.fechas[i]?.startsWith(primerMes)) && p.url().includes(`desde=${primerMes}-01`),
+    `tocar "${primerMes}" en Filtros muestra solo los discos de ese mes (${enMes.length})`, 'E11');
+  await p.click('#abrirFiltros');
   await p.click('#limpiar');
   await p.click('#cerrarFiltros');
   comprobar(await p.evaluate(() => getComputedStyle(document.body).overflow) !== 'hidden', 'al cerrar el panel, la página vuelve a desplazarse');
+  // E12 y E1: filtros rápidos de fecha a la vista (sin abrir Filtros): 30 días, próximos, todas las fechas
+  const rapidos = await p.evaluate(() => [...document.querySelectorAll('header #rapidos button')].map(b => b.dataset.rapido));
+  await p.click('#rapidos button[data-rapido="30"]'); await p.waitForTimeout(300);
+  const ids30 = await p.evaluate(() => [...document.querySelectorAll('#contenido .tarjeta, #contenido .abre-ficha')].map(e => e.dataset.id));
+  const d30 = new Date(datosE.hoy + 'T12:00:00Z'); d30.setUTCDate(d30.getUTCDate() - 30); const desde30 = d30.toISOString().slice(0, 10);
+  const ok30 = ids30.length > 0 && ids30.every(i => datosE.fechas[i] >= desde30 && datosE.fechas[i] <= datosE.hoy)
+    && await p.evaluate(() => document.querySelector('#rapidos button[data-rapido="30"]').getAttribute('aria-pressed') === 'true');
+  await p.click('#rapidos button[data-rapido="proximos"]'); await p.waitForTimeout(300);
+  const idsProx = await p.evaluate(() => [...document.querySelectorAll('#contenido .tarjeta, #contenido .abre-ficha')].map(e => e.dataset.id));
+  const okProx = idsProx.length > 0 && idsProx.every(i => datosE.fechas[i] > datosE.hoy);
+  comprobar(['recientes', 'semana', '30', '90', 'mes', 'anio', 'proximos', 'todo'].every(k => rapidos.includes(k)) && ok30 && okProx,
+    `filtros rápidos de fecha a la vista (${rapidos.length}): "30 días" (${ids30.length}) y "Próximos" (${idsProx.length}) filtran bien`, 'E12');
+  comprobar(ok30, 'periodo "30 días" en un toque', 'E1');
+  await p.click('#rapidos button[data-rapido="recientes"]'); await p.waitForTimeout(300);
   // E9: tabla de todos los lanzamientos, ordenable
   await p.click('#vTabla'); await p.waitForTimeout(300);
   const filasTabla = await p.locator('table.tabla-discos tbody tr').count();

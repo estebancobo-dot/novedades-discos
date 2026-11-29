@@ -19,9 +19,9 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 4 | 0 | 1 | 0 | 0 |
-| web | 70 | 0 | 2 | 0 | 22 |
+| web | 72 | 0 | 2 | 0 | 22 |
 
-**Total: 157 requisitos** · cumplen 118 · aviso 3 · no cumplen 5 · sin datos 0 · sin comprobación 31
+**Total: 159 requisitos** · cumplen 120 · aviso 3 · no cumplen 5 · sin datos 0 · sin comprobación 31
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -78,7 +78,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W5 | 2 de 5 | D1, D4, G4 |
 | W6 | 🟢 5 de 5 | — |
 | W7 | 0 de 10 | D2, D3, E4, C9, C20, F6, F8, J4, J5, J6 |
-| W8 | 2 de 16 | U2, U3, U4, U5, U7, U8, U9, U10, R39, B6, E5, E10, I5, I6 |
+| W8 | 4 de 18 | U2, U3, U4, U5, U7, U8, U9, U10, R39, B6, E5, E10, I5, I6 |
 
 ## Todos los requisitos
 
@@ -241,3 +241,5 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | U8 | Pasar al disco anterior o siguiente desde la ficha | web | ⚫ sin comprobación automática |
 | U9 | Buscador con sugerencias de artistas y discos | web | ⚫ sin comprobación automática |
 | U10 | Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente | web | 🔴 no cumple |
+| E11 | Todos los años y meses con discos en los filtros, agrupados por año y con su número de dis | web | 🟢 cumple |
+| E12 | Filtros rápidos de fecha a la vista: recientes, esta semana, 30 y 90 días, este mes, este  | web | 🟢 cumple |
