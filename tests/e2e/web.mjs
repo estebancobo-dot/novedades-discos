@@ -682,6 +682,10 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   await p.locator('dialog#ficha[open] h3').first().waitFor({ timeout: 10000 }).catch(() => {});
   comprobar((await auditar(p, 'ficha')) === 0, 'accesibilidad de la ficha (WCAG 2.1 AA)');
   await p.click('dialog#ficha .f-cerrar');
+  // cerrar la ficha vuelve atrás en el historial: se espera a que termine antes de ir a otra página (si no, la
+  // navegación siguiente puede quedar cortada: net::ERR_ABORTED en GitHub, 29-nov)
+  await p.waitForFunction(() => !document.querySelector('dialog#ficha[open]') && !location.hash.includes('disco='), null, { timeout: 5000 }).catch(() => {});
+  await p.waitForTimeout(150);
   // accesibilidad básica
   const sinNombre = await p.$$eval('button', bs => bs.filter(b => !(b.getAttribute('aria-label') || b.textContent.trim())).length);
   comprobar(sinNombre === 0, 'todos los botones tienen nombre accesible');
