@@ -54,8 +54,15 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
 
 ## Siguiente paso
 
-1. ✅ **Publicado W1 + Cara A** (petición #12, 28-nov): la web abre en "Esta semana" con las portadas visibles
-   (comprobado en la web publicada: 0 tapadas). Lanzada la Action incremental para regenerar los datos.
-2. **W2 + idiomas**: hecho, validado y **capturas enviadas al usuario (29-nov)**. Esperando su OK para publicar en `main` (petición → pruebas en verde → fusionar → comprobar la web publicada).
-3. Después: clasificación al 85 % en la muestra de referencia; MelodicRock.com y Pride & Joy; archivo de
-   AnyDecentMusic; fuentes de krautrock/experimental, indie e industrial.
+**Regla nueva (29-nov):** las fases las valora Claude contra los requisitos, no el usuario. Puerta:
+`python -m scraper.validar --fase W2` (sale con error si algún requisito de la fase no cumple).
+
+1. **W2 (+ lo que faltaba de W1)**: todo hecho en código y comprobado en el navegador (C1, C6, C7, C13, C17, C19,
+   A3, A8, A10, B5, I2, I3). Falta **J2** (primera frase de cada reseña, hoy 8 %): el código ya la toma del extracto
+   RSS de cada medio; **está corriendo una recogida completa** (`python -m scraper.pipeline --nueva`, registro en el
+   scratchpad). Si la sesión se corta: relanzar `python -m scraper.pipeline` (sigue donde lo dejó).
+   Al terminar: `node tests/e2e/web.mjs site` → `python -m scraper.validar --fase W2` → si sale bien, petición a
+   `main`, fusionar y comprobar la web publicada; si J2 no llega al 50 %, buscar de dónde sacar las frases que faltan.
+2. Después: W1 tenía 6 requisitos sin cumplir al publicarse (ya corregidos en esta rama); clasificación al 85 %;
+   MelodicRock.com y Pride & Joy; archivo de AnyDecentMusic; fuentes de krautrock/experimental, indie e industrial.
+   Vigilar Louder Than War (vacía en la recogida del 29-nov).
