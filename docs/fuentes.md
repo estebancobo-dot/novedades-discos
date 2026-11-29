@@ -279,3 +279,17 @@ añaden fuentes de AOR y rock clásico que sí lo permiten (comprobado su robots
 
 Si una web responde distinto a las máquinas de GitHub, es decisión de esa web: no se usan otras redes ni
 servicios intermedios para saltarlo (regla del usuario). Si siguen vacías, se buscan sustitutas (E1).
+
+## Punk, indie y cantautores (29-nov-2026)
+
+Búsqueda de fuentes especializadas para las familias sin ninguna (aviso `fuentes_por_familia`). Comprobado su
+`robots.txt` y que no hay verificación anti-bots; probadas con el lector real (`python -m scraper.probar ID`).
+
+| Fuente | Familia | Estado | Notas |
+|---|---|---|---|
+| **Punktastic** | Punk y garage (mixta) | ✅ `punktastic` | Reseñas `Artista – ‘TÍTULO’`; también metal y rock alternativo: cada disco entra solo con su subgénero. Sin nota numérica |
+| The Line of Best Fit | Indie | ⬜ pendiente | Permite leer, pero titula las reseñas con frases ("X mine suburbia for gold on Y") y su RSS mezcla noticias: hace falta filtrar por la dirección (`/albums/`) y emparejar por mención |
+| DIY | Indie | ❌ | Su `robots.txt` prohíbe leer a cualquier robot (el grupo `User-agent: *` comparte `Disallow: /`) |
+| Under the Radar | Indie | ❌ | `robots.txt` como DIY y **captcha** (403): no se intenta |
+| Louder Than War | Punk, post-punk, indie | ⚠️ captcha desde el 29-nov | Ya era fuente; ahora responde con captcha de SiteGround: se deja y se avisa |
+

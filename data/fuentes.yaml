@@ -560,6 +560,21 @@ fuentes:
   patrones:
     - '^Dying Scene Album Review:\s*(?P<artista>.+?)\s+[–-]\s+{{T}}'
 
+- id: punktastic
+  nombre: Punktastic – reseñas (punk, emo, hardcore)
+  web: https://www.punktastic.com
+  familia: punkgarage
+  rol: resena
+  mixta: true          # también reseña metal y rock alternativo: cada disco entra solo con su subgénero
+  lector: rss
+  # robots.txt permite leer (solo cierra /wp-admin/); sin verificación anti-bots (comprobado 29-nov-2026)
+  urls: [https://www.punktastic.com/feed/]
+  paginacion: {plantilla: "https://www.punktastic.com/feed/?paged={n}", desde: 2, hasta: 60}
+  excluir: '(?i)^live:|@|\b(interview|announce|tour|festival|premiere|video)\b'
+  patrones:
+    # "Trivium – ‘CROWN IN THE GRAVE’" (las crónicas de conciertos llevan "@" o "LIVE:")
+    - '^(?P<artista>[^@\n]{1,80}?)\s*[–-]\s*[‘''"“](?P<titulo>.{1,120}?)[’''"”]\s*$'
+
 - id: quietus
   nombre: The Quietus
   web: https://thequietus.com
