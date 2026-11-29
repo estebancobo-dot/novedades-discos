@@ -187,5 +187,13 @@
   "rapido.mes": "This month",
   "rapido.anio": "This year",
   "rapido.proximos": "Upcoming",
-  "rapido.todo": "All dates"
+  "rapido.todo": "All dates",
+  "panel.nota": "Score",
+  "panel.nota_min": "Minimum score",
+  "panel.nota_cualquiera": "Any",
+  "panel.con_resenas": "Only with reviews",
+  "filtros.activos": "Active filters",
+  "filtros.quitar": "Remove the {nombre} filter",
+  "filtros.nota": "Score {n}+",
+  "filtros.quitar_todo": "Clear all"
 }

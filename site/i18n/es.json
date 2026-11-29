@@ -187,5 +187,13 @@
   "rapido.mes": "Este mes",
   "rapido.anio": "Este año",
   "rapido.proximos": "Próximos",
-  "rapido.todo": "Todas las fechas"
+  "rapido.todo": "Todas las fechas",
+  "panel.nota": "Nota",
+  "panel.nota_min": "Nota mínima",
+  "panel.nota_cualquiera": "Cualquiera",
+  "panel.con_resenas": "Solo con reseñas",
+  "filtros.activos": "Filtros activos",
+  "filtros.quitar": "Quitar el filtro {nombre}",
+  "filtros.nota": "Nota {n}+",
+  "filtros.quitar_todo": "Quitar todo"
 }

@@ -371,6 +371,16 @@ def _idiomas_en_html(base: str, idiomas: list[str], defecto: str) -> None:
             f.write(nuevo)
 
 
+_RX_LIGERA = re.compile(r"dzcdn\.net|coverartarchive\.org|bcbits\.com")
+
+
+def _orden_semana(d: dict) -> tuple:
+    """Orden de "Esta semana" (igual que ordenSemana en site/app.js): con portada primero; entre ellas, las de tamaño
+    de tarjeta antes que las grandes de las revistas (la primera imagen llega antes); destacados; más reseñas; artista."""
+    return (not d.get("portada"), not _RX_LIGERA.search(d.get("portada") or ""), not d.get("destacado"),
+            -len(d.get("resenas", [])), d["artista"])
+
+
 def _previa_portada(base: str, discos: list[dict], hoy: str, n: int = 6) -> None:
     """U10: las primeras tarjetas de "Esta semana" ya escritas en index.html, para que la primera portada se vea
     sin esperar a descargar y leer los datos (la web las sustituye al cargar). Mismo orden que site/app.js."""
@@ -380,8 +390,7 @@ def _previa_portada(base: str, discos: list[dict], hoy: str, n: int = 6) -> None
     lunes = lambda f: (dt.date.fromisoformat(f) - dt.timedelta(days=dt.date.fromisoformat(f).weekday())).isoformat()
     publ = [d for d in discos if d["fecha"] <= hoy]
     semana = max((lunes(d["fecha"]) for d in publ), default=None)
-    esta = sorted((d for d in publ if lunes(d["fecha"]) == semana),
-                  key=lambda d: (not d.get("portada"), not d.get("destacado"), -len(d.get("resenas", [])), d["artista"]))
+    esta = sorted((d for d in publ if lunes(d["fecha"]) == semana), key=_orden_semana)
     tarjetas = []
     for i, d in enumerate(esta[:n]):
         img = ""
@@ -419,7 +428,7 @@ def _precargar_portadas(base: str, discos: list[dict], hoy: str, n: int = 2) -> 
     publ = [d for d in discos if d["fecha"] <= hoy]
     semana = max((lunes(d["fecha"]) for d in publ), default=None)
     esta = [d for d in publ if lunes(d["fecha"]) == semana]
-    esta.sort(key=lambda d: (not d.get("portada"), not d.get("destacado"), -len(d.get("resenas", [])), d["artista"]))
+    esta.sort(key=_orden_semana)
     primeras = [d["portada"] for d in esta if d.get("portada")][:n]
 
     def enlace(u: str) -> str:

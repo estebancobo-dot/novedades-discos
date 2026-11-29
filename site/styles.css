@@ -506,3 +506,11 @@ main#contenido { min-height: 100vh; }
 
 /* U10: las primeras tarjetas ya vienen escritas en la página; mientras, no hace falta el "Cargando…" */
 #contenido:has(.previa) #estado { display: none; }
+
+/* ---- U2/U3: filtros activos a la vista y nota mínima */
+.activos { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 0 6px; }
+.activos[hidden] { display: none; }
+.activos .activo { background: var(--tinta); color: var(--superficie); border-color: var(--tinta); }
+.activos .activo span { margin-left: 4px; font-weight: 700; }
+.activos .quitar-todo { background: none; color: var(--acento); border-style: dashed; }
+.con-resenas { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 14px; }
