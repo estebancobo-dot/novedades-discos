@@ -172,6 +172,21 @@ class Extras:
         self.cache[k] = res
         return res
 
+    def deezer_disco(self, album_id) -> dict:
+        """Ficha del disco en Deezer (API pública, sin clave): sello, fecha de salida y tipo (album, single, ep)."""
+        if not album_id:
+            return {}
+        k = f"dza:{album_id}"
+        if k in self.cache:
+            return self.cache[k]
+        d = self._json("deezer", f"https://api.deezer.com/album/{album_id}")
+        if d is None or d.get("error"):
+            return {}
+        res = {x: v for x, v in {"sello": (d.get("label") or "").strip() or None, "fecha": d.get("release_date"),
+                                  "tipo": d.get("record_type")}.items() if v}
+        self.cache[k] = res
+        return res
+
     def _guardada(self, url: str) -> dict | None:
         """La respuesta de una petición anterior guardada en data/cache/http (sin mirar su edad)."""
         ruta_cache = getattr(self.nav, "_ruta_cache", None)
@@ -226,6 +241,30 @@ class Extras:
         return self.cache[k]
 
 
+def completar_con_deezer(d: dict, ex: "Extras", cfg: dict) -> bool:
+    """R26: sello y fecha exacta desde la ficha del disco en Deezer, solo si lo encontrado es el disco completo (no el
+    sencillo de adelanto) y, para la fecha, solo si cae cerca de la aproximada (la de la reseña). → True si cambió."""
+    dz = d.get("deezer") or {}
+    if dz.get("tipo") != "album" or (d.get("sello") and d.get("fecha_exacta", True)):
+        return False
+    det = ex.deezer_disco(dz.get("id"))
+    if det.get("tipo") != "album":
+        return False
+    cambio = False
+    if not d.get("sello") and det.get("sello"):
+        d["sello"], d["sello_origen"] = det["sello"], "deezer"
+        cambio = True
+    if not d.get("fecha_exacta", True) and det.get("fecha"):
+        try:
+            dias = abs((dt.date.fromisoformat(det["fecha"]) - dt.date.fromisoformat(d["fecha"])).days)
+        except ValueError:
+            dias = None
+        if dias is not None and dias <= int(cfg.get("dias_fecha_cercana", 60)):
+            d["fecha"], d["fecha_exacta"], d["fecha_origen"] = det["fecha"], True, "deezer"
+            cambio = True
+    return cambio
+
+
 def main():
     config = cargar_config()
     R = config["rutas"]
@@ -264,6 +303,7 @@ def main():
                     d["pistas"] = dz["pistas"]
                 if usar_canciones and (not d.get("canciones") or not all("i" in c for c in d["canciones"])):   # W6/J3 (+ enlace)
                     d["canciones"] = ex.canciones_deezer(dz.get("id"))
+                completar_con_deezer(d, ex, cfg.get("deezer", {}))
         r = clasificar_disco(d, tax, mapeo, Counter(), {})
         utiles = [s for s in r["subgeneros"] if not tax.sub[s]["frontera"]]
         if utiles and not cfg.get("todos"):

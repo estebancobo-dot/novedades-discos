@@ -6,20 +6,20 @@ Ventana: del **2026-01-01** (5 meses atrás) al **2027-05-29** (anunciados). Gen
 
 | | |
 |---|---|
-| Discos en la web | **3982** (3865 publicados · 117 próximamente) |
+| Discos en la web | **3981** (3863 publicados · 118 próximamente) |
 | Country / Americana / Folk | 1358 |
 | Hard rock / AOR | 636 |
-| Rock y metal | 1887 |
+| Rock y metal | 1886 |
 | Punk y garage | 500 |
 | Indie y pop-rock | 661 |
 | Blues | 307 |
 | Synthwave y dark wave | 236 |
 | Cantautores | 185 |
-| Con subgénero | 3186 (80 %) |
+| Con subgénero | 3185 (80 %) |
 | En Bandcamp | 2074 (52 %) |
-| Aparecen en una sola fuente | 1450 (36 %) |
+| Aparecen en una sola fuente | 1448 (36 %) |
 | Con al menos una reseña | 1946 (49 %) |
-| Descartados | 3588 (EP, reediciones, otro idioma, fuera de fecha, otros géneros…) |
+| Descartados | 3596 (EP, reediciones, otro idioma, fuera de fecha, otros géneros…) |
 
 > «En Bandcamp» = MusicBrainz enlaza el disco o el artista a Bandcamp, o se ha encontrado la página del disco. La búsqueda de Bandcamp está prohibida a robots y no se usa.
 
@@ -37,43 +37,43 @@ Cuántos discos de la web aparecen en cada fuente, por mes de salida. «Web» es
 
 | Mes | Web | Radar de artistas (MusicBrainz) | Saving Country Music | Americana UK | Wikipedia | Mejor fuente sola |
 |---|---:|---:|---:|---:|---:|---:|
-| junio 2026 | **129** | 48 | 52 | 43 | 34 | 52 (40 %) |
+| junio 2026 | **130** | 48 | 52 | 44 | 34 | 52 (40 %) |
 | julio 2026 | **95** | 39 | 25 | 27 | 24 | 39 (41 %) |
-| agosto 2026 | **145** | 62 | 39 | 39 | 36 | 62 (43 %) |
-| septiembre 2026 | **164** | 40 | 58 | 49 | 36 | 58 (35 %) |
-| octubre 2026 | **226** | 61 | 66 | 56 | 43 | 66 (29 %) |
-| noviembre 2026 | **113** | 24 | 24 | 20 | 11 | 37 (33 %) |
+| agosto 2026 | **145** | 62 | 39 | 37 | 36 | 62 (43 %) |
+| septiembre 2026 | **167** | 40 | 58 | 52 | 36 | 58 (35 %) |
+| octubre 2026 | **232** | 61 | 66 | 53 | 43 | 72 (31 %) |
+| noviembre 2026 | **97** | 24 | 24 | 16 | 11 | 26 (27 %) |
 
 **Hard rock / AOR**
 
 | Mes | Web | Radar de artistas (MusicBrainz) | Loudwire | Heavy Harmonies | Wikipedia | Mejor fuente sola |
 |---|---:|---:|---:|---:|---:|---:|
-| junio 2026 | **45** | 17 | 15 | 0 | 15 | 17 (38 %) |
-| julio 2026 | **44** | 20 | 15 | 8 | 13 | 20 (45 %) |
-| agosto 2026 | **76** | 20 | 10 | 44 | 10 | 44 (58 %) |
-| septiembre 2026 | **94** | 34 | 24 | 49 | 17 | 49 (52 %) |
-| octubre 2026 | **85** | 33 | 16 | 36 | 17 | 36 (42 %) |
-| noviembre 2026 | **62** | 14 | 12 | 30 | 13 | 30 (48 %) |
+| junio 2026 | **46** | 17 | 15 | 1 | 15 | 17 (37 %) |
+| julio 2026 | **44** | 20 | 15 | 11 | 13 | 20 (45 %) |
+| agosto 2026 | **74** | 20 | 10 | 42 | 10 | 42 (57 %) |
+| septiembre 2026 | **91** | 34 | 24 | 47 | 17 | 47 (52 %) |
+| octubre 2026 | **89** | 33 | 16 | 40 | 17 | 40 (45 %) |
+| noviembre 2026 | **59** | 14 | 12 | 26 | 13 | 26 (44 %) |
 
 **Rock y metal**
 
 | Mes | Web | Radar de artistas (MusicBrainz) | Loudwire | Angry Metal Guy | Wikipedia | Mejor fuente sola |
 |---|---:|---:|---:|---:|---:|---:|
-| junio 2026 | **173** | 86 | 68 | 45 | 49 | 86 (50 %) |
-| julio 2026 | **154** | 101 | 71 | 43 | 40 | 101 (66 %) |
-| agosto 2026 | **152** | 87 | 43 | 47 | 35 | 87 (57 %) |
-| septiembre 2026 | **181** | 95 | 64 | 46 | 68 | 95 (52 %) |
-| octubre 2026 | **249** | 131 | 88 | 60 | 75 | 131 (53 %) |
-| noviembre 2026 | **145** | 74 | 61 | 33 | 47 | 74 (51 %) |
+| junio 2026 | **174** | 86 | 68 | 46 | 49 | 86 (49 %) |
+| julio 2026 | **152** | 101 | 71 | 42 | 40 | 101 (66 %) |
+| agosto 2026 | **151** | 87 | 43 | 47 | 35 | 87 (58 %) |
+| septiembre 2026 | **180** | 95 | 64 | 45 | 68 | 95 (53 %) |
+| octubre 2026 | **249** | 131 | 88 | 61 | 75 | 131 (53 %) |
+| noviembre 2026 | **146** | 74 | 61 | 33 | 47 | 74 (51 %) |
 
 **Punk y garage**
 
 | Mes | Web | Radar de artistas (MusicBrainz) | Wikipedia | Loudwire | Pause & Play | Mejor fuente sola |
 |---|---:|---:|---:|---:|---:|---:|
 | junio 2026 | **49** | 26 | 28 | 12 | 0 | 28 (57 %) |
-| julio 2026 | **44** | 30 | 22 | 12 | 1 | 30 (68 %) |
-| agosto 2026 | **40** | 27 | 18 | 8 | 18 | 27 (68 %) |
-| septiembre 2026 | **49** | 27 | 20 | 7 | 1 | 27 (55 %) |
+| julio 2026 | **45** | 30 | 22 | 12 | 1 | 30 (67 %) |
+| agosto 2026 | **39** | 27 | 18 | 8 | 18 | 27 (69 %) |
+| septiembre 2026 | **48** | 27 | 20 | 7 | 1 | 27 (56 %) |
 | octubre 2026 | **55** | 31 | 20 | 12 | 24 | 31 (56 %) |
 | noviembre 2026 | **39** | 27 | 21 | 11 | 10 | 27 (69 %) |
 
@@ -81,7 +81,7 @@ Cuántos discos de la web aparecen en cada fuente, por mes de salida. «Web» es
 
 | Mes | Web | Radar de artistas (MusicBrainz) | Wikipedia | Pause & Play | Radar de artistas (Deezer) | Mejor fuente sola |
 |---|---:|---:|---:|---:|---:|---:|
-| junio 2026 | **48** | 30 | 30 | 0 | 10 | 30 (62 %) |
+| junio 2026 | **47** | 30 | 30 | 0 | 10 | 30 (64 %) |
 | julio 2026 | **36** | 28 | 22 | 3 | 9 | 28 (78 %) |
 | agosto 2026 | **61** | 43 | 34 | 36 | 7 | 43 (70 %) |
 | septiembre 2026 | **70** | 39 | 49 | 6 | 17 | 49 (70 %) |
@@ -90,23 +90,23 @@ Cuántos discos de la web aparecen en cada fuente, por mes de salida. «Web» es
 
 **Blues**
 
-| Mes | Web | Blues Blast Magazine | Radar de artistas (MusicBrainz) | Blues Rock Review | Wikipedia | Mejor fuente sola |
+| Mes | Web | Blues Blast Magazine | Radar de artistas (MusicBrainz) | Blues Rock Review | Pause & Play | Mejor fuente sola |
 |---|---:|---:|---:|---:|---:|---:|
-| junio 2026 | **26** | 12 | 6 | 7 | 5 | 12 (46 %) |
-| julio 2026 | **31** | 18 | 5 | 6 | 4 | 18 (58 %) |
-| agosto 2026 | **25** | 13 | 8 | 7 | 6 | 13 (52 %) |
-| septiembre 2026 | **32** | 18 | 8 | 7 | 3 | 18 (56 %) |
-| octubre 2026 | **35** | 9 | 8 | 8 | 4 | 9 (26 %) |
-| noviembre 2026 | **19** | 6 | 3 | 6 | 4 | 6 (32 %) |
+| junio 2026 | **26** | 13 | 6 | 6 | 0 | 13 (50 %) |
+| julio 2026 | **25** | 13 | 5 | 6 | 0 | 13 (52 %) |
+| agosto 2026 | **26** | 14 | 8 | 7 | 10 | 14 (54 %) |
+| septiembre 2026 | **32** | 17 | 8 | 8 | 0 | 17 (53 %) |
+| octubre 2026 | **38** | 10 | 8 | 10 | 7 | 10 (26 %) |
+| noviembre 2026 | **15** | 5 | 3 | 3 | 6 | 6 (40 %) |
 
 **Synthwave y dark wave**
 
 | Mes | Web | Radar de artistas (MusicBrainz) | Side-Line (dark electrónico, EBM, synth, goth) | Radar de artistas (Deezer) | Wikipedia | Mejor fuente sola |
 |---|---:|---:|---:|---:|---:|---:|
 | junio 2026 | **23** | 14 | 14 | 7 | 4 | 14 (61 %) |
-| julio 2026 | **14** | 10 | 7 | 3 | 2 | 10 (71 %) |
+| julio 2026 | **15** | 10 | 8 | 3 | 2 | 10 (67 %) |
 | agosto 2026 | **12** | 9 | 5 | 5 | 6 | 9 (75 %) |
-| septiembre 2026 | **23** | 8 | 10 | 8 | 9 | 10 (43 %) |
+| septiembre 2026 | **22** | 8 | 9 | 8 | 9 | 9 (41 %) |
 | octubre 2026 | **26** | 16 | 13 | 6 | 9 | 16 (62 %) |
 | noviembre 2026 | **20** | 15 | 10 | 8 | 2 | 15 (75 %) |
 
@@ -118,14 +118,14 @@ Cuántos discos de la web aparecen en cada fuente, por mes de salida. «Web» es
 | julio 2026 | **13** | 10 | 6 | 1 | 2 | 10 (77 %) |
 | agosto 2026 | **22** | 16 | 8 | 11 | 3 | 16 (73 %) |
 | septiembre 2026 | **15** | 3 | 8 | 0 | 4 | 8 (53 %) |
-| octubre 2026 | **31** | 18 | 13 | 18 | 11 | 18 (58 %) |
-| noviembre 2026 | **10** | 5 | 4 | 8 | 1 | 8 (80 %) |
+| octubre 2026 | **30** | 18 | 13 | 18 | 11 | 18 (60 %) |
+| noviembre 2026 | **11** | 5 | 4 | 8 | 1 | 8 (73 %) |
 
 ### ¿Los encuentra antes?
 
-- **117 discos anunciados** que todavía no han salido ya están en la web; 3 de ellos tienen ya alguna reseña.
-- De los 1946 discos reseñados por la prensa, **1214 (62 %)** también estaban en listados, anuncios o sellos, es decir, se encuentran sin esperar a la reseña.
-- 1922 discos publicados (50 %) no tienen ninguna reseña en las fuentes leídas: son los que un lector de prensa no vería.
+- **118 discos anunciados** que todavía no han salido ya están en la web; 4 de ellos tienen ya alguna reseña.
+- De los 1946 discos reseñados por la prensa, **1215 (62 %)** también estaban en listados, anuncios o sellos, es decir, se encuentran sin esperar a la reseña.
+- 1921 discos publicados (50 %) no tienen ninguna reseña en las fuentes leídas: son los que un lector de prensa no vería.
 - **Limitación honesta:** en esta primera carga no sé *cuándo* anunció cada web cada disco, solo que lo anunció. Cada disco guarda la fecha en que el robot lo vio por primera vez (`detectado`); a partir de las ejecuciones semanales el informe podrá medir los días de antelación reales.
 
 ### ¿Asigna bien el subgénero?
@@ -147,14 +147,14 @@ Ejemplos de desacuerdo para revisar:
 
 | Campo | Discos | % |
 |---|---:|---:|
-| Portada | 3710 | 93 % |
-| Sello | 2968 | 75 % |
-| Número de pistas | 3663 | 92 % |
-| Fecha exacta (día) | 3408 | 86 % |
+| Portada | 3709 | 93 % |
+| Sello | 3679 | 92 % |
+| Número de pistas | 3662 | 92 % |
+| Fecha exacta (día) | 3688 | 93 % |
 | Idioma verificado | 2641 | 66 % |
 | Identificado en MusicBrainz | 3064 | 77 % |
-| Enlace para escuchar (Deezer, Bandcamp, Apple…) | 3636 | 91 % |
-| Subgénero | 3186 | 80 % |
+| Enlace para escuchar (Deezer, Bandcamp, Apple…) | 3635 | 91 % |
+| Subgénero | 3185 | 80 % |
 | Al menos una reseña | 1946 | 49 % |
 
 ### Coherencia de la clasificación con fuentes especializadas
@@ -176,7 +176,7 @@ De los **1273** discos con subgénero que vienen de una fuente especializada en 
 
 ### Posibles duplicados para revisar
 
-Parejas del mismo artista con títulos muy parecidos que **no** se han unido: **24** (sobre 3982 discos). Pueden ser el mismo disco escrito de dos formas o discos distintos (p. ej. un directo y el de estudio):
+Parejas del mismo artista con títulos muy parecidos que **no** se han unido: **23** (sobre 3981 discos). Pueden ser el mismo disco escrito de dos formas o discos distintos (p. ej. un directo y el de estudio):
 
 - Paper Wings: *Mountains on the Moon* (2026-03-01) · *Mountain on the Moon* (2026-05-01) — similitud 0.98
 - The Plot In You: *The Volumes Series* (2026-07-10) · *The Volume Series* (2026-07-10) — similitud 0.96
@@ -277,7 +277,7 @@ Errores y su causa:
 | Fronteras | Soft rock *(frontera)* | 14 |
 | — | *sin subgénero* | 121 |
 
-### Rock y metal · 1887 discos
+### Rock y metal · 1886 discos
 
 | Grupo | Subgénero | Discos |
 |---|---|---:|
@@ -285,7 +285,7 @@ Errores y su causa:
 | Rock y metal | Alternative rock | 281 |
 | Rock y metal | Atmospheric black metal | 36 |
 | Rock y metal | Avantgarde *(frontera)* | 32 |
-| Rock y metal | Black metal | 219 |
+| Rock y metal | Black metal | 218 |
 | Rock y metal | Classic rock | 40 |
 | Rock y metal | Death metal | 225 |
 | Rock y metal | Deathcore | 24 |
@@ -306,7 +306,7 @@ Errores y su causa:
 | Rock y metal | Groove metal | 23 |
 | Rock y metal | Grunge | 35 |
 | Rock y metal | Hard rock | 200 |
-| Rock y metal | Heavy metal | 234 |
+| Rock y metal | Heavy metal | 233 |
 | Rock y metal | Industrial | 111 |
 | Rock y metal | Industrial metal | 36 |
 | Rock y metal | Instrumental | 8 |
@@ -332,7 +332,7 @@ Errores y su causa:
 | Rock y metal | Speed metal | 28 |
 | Rock y metal | Swamp pop | 0 |
 | Rock y metal | Technical death metal | 25 |
-| Rock y metal | Thrash | 99 |
+| Rock y metal | Thrash | 98 |
 | Rock y metal | Twist | 0 |
 | Rock y metal | Viking metal | 5 |
 | Rock y metal | Yé-Yé | 0 |
@@ -460,12 +460,12 @@ Errores y su causa:
 | The Quietus | ✅ funciona | 31 | 1 |
 | Side-Line (dark electrónico, EBM, synth, goth) | ✅ funciona | 166 | 42 |
 | ReGen Magazine – reseñas (industrial, synthpop, darkwave) | ✅ funciona | 79 | 34 |
-| Angry Metal Guy – reseñas | ✅ funciona | 543 | 92 |
+| Angry Metal Guy – reseñas | ✅ funciona | 543 | 91 |
 | Distorted Sound – reseñas | ✅ funciona | 309 | 30 |
 | Blabbermouth – noticias (metal y hard rock) | ✅ funciona | 0 | 0 |
 | Louder Than War (punk, post-punk, indie) | ❌ bloqueo / verificación anti-bots | 0 | 0 |
 | Psychedelic Baby Magazine (psicodelia, garage, prog) | ✅ funciona | 30 | 13 |
-| Radar de artistas (MusicBrainz) | ✅ funciona | 1855 | 100 |
+| Radar de artistas (MusicBrainz) | ✅ funciona | 1855 | 99 |
 | Radar de artistas (Deezer) | ✅ funciona | 728 | 10 |
 | New West Records – Recent Releases | ✅ funciona | 9 | 0 |
 | Oh Boy Records – New Releases | ✅ funciona | 4 | 1 |
@@ -515,7 +515,7 @@ Webs que respondieron con bloqueo o verificación anti-bots en esta ejecución:
 | fuera de la ventana | 157 |
 | EP según MusicBrainz | 108 |
 | tipo excluido | 106 |
-| no es un disco de un artista | 32 |
+| no es un disco de un artista | 40 |
 | idioma jpn | 29 |
 | idioma deu | 22 |
 | SINGLE según MusicBrainz | 20 |

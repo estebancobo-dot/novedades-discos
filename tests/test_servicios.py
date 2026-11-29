@@ -256,3 +256,26 @@ def test_deezer_no_encontrado_caduca_y_prueba_busqueda_libre(tmp_path):
     ex.cache[k] = {}                                                          # antiguo (sin fecha): se vuelve a preguntar
     r = ex.deezer("Peter Gallway", "Sepia")
     assert r["id"] == 7 and len(pedidas) == 2                                # exacta y luego libre
+
+
+def test_sello_y_fecha_de_deezer_solo_del_disco_completo():
+    """R26: el sello y la fecha exacta de Deezer, solo si es el disco (no el sencillo) y la fecha cae cerca."""
+    from scraper.enriquecer import completar_con_deezer
+
+    class Ex:
+        def __init__(self, det): self.det = det
+        def deezer_disco(self, i): return self.det
+
+    base = lambda **k: {"sello": None, "fecha": "2026-11-27", "fecha_exacta": False, "deezer": {"id": 1, "tipo": "album"}, **k}
+    d = base()
+    assert completar_con_deezer(d, Ex({"tipo": "album", "sello": "Thirty Tigers", "fecha": "2026-11-14"}), {})
+    assert d["sello"] == "Thirty Tigers" and d["fecha"] == "2026-11-14" and d["fecha_exacta"] and d["fecha_origen"] == "deezer"
+    d = base()                                       # fecha lejana (otra edición): no se toca
+    completar_con_deezer(d, Ex({"tipo": "album", "fecha": "2019-03-01"}), {})
+    assert d["fecha"] == "2026-11-27" and not d["fecha_exacta"]
+    d = base(deezer={"id": 1, "tipo": "single"})     # el sencillo de adelanto: nada
+    assert not completar_con_deezer(d, Ex({"tipo": "single", "sello": "X", "fecha": "2026-11-20"}), {})
+    assert d["sello"] is None
+    d = base(sello="Propio")                         # lo que ya hay no se cambia
+    completar_con_deezer(d, Ex({"tipo": "album", "sello": "Otro", "fecha": "2026-11-20"}), {})
+    assert d["sello"] == "Propio" and d["fecha"] == "2026-11-20"
