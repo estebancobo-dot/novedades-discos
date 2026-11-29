@@ -65,6 +65,9 @@ Si la sesión se corta, la siguiente empieza por aquí. Cada línea de "Hecho" e
 
 
 
+## Publicado en `main`
+
+- 29-nov-2026: #21 (U10 velocidad), #22 (W8 completa), #23 (W5) y #24 (enlace de cada canción a Deezer, búsqueda en Tidal, familia de la fuente, F6, C9, índice por años), cada uno comprobado en la web real: `vivo.mjs` ES/EN; en #24 además la ficha de Fontaines D.C. con 11 canciones enlazadas, Tidal directo y «Comprar».
 - 28-nov-2026: petición #11 fusionada. Desde ahora **cada ejecución en GitHub valida todas las capas** (fases
   `referencias` y `validar`, prueba en navegador y semáforo en el resumen de la Action).
 
