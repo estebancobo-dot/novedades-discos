@@ -428,7 +428,16 @@ function pintar() {
     const visibles = [claves[0], ...anteriores];
     if (claves.length > visibles.length) html += `<button class="mas" id="mas">${t("inicio.semanas_anteriores")}</button>`;
     const resto = html.slice(corte), turno = TURNO_PINTADO;
+    // U10: las imágenes de las tarjetas que ya venían en la página se reutilizan (no se crean otras): así la primera
+    // portada que se ve no depende de descargar los datos
+    const previas = new Map([...main.querySelectorAll(".previa .tarjeta[data-id]")].map(t => [t.dataset.id, t.querySelector("img")]));
     main.innerHTML = html.slice(0, corte); pintarMeses();
+    for (const t of main.querySelectorAll('[data-seccion="semana"] .tarjeta[data-id]')) {
+      const vieja = previas.get(t.dataset.id), nueva = t.querySelector(".portada img");
+      if (!vieja || !nueva || vieja.getAttribute("src") !== nueva.getAttribute("src")) continue;
+      for (const a of ["onerror", "data-alt"]) if (nueva.hasAttribute(a)) vieja.setAttribute(a, nueva.getAttribute(a));
+      nueva.replaceWith(vieja);
+    }
     if (resto) {       // así el navegador enseña antes lo primero y no se bloquea pintando toda la portada de golpe
       setTimeout(() => { if (turno !== TURNO_PINTADO) return; main.insertAdjacentHTML("beforeend", resto); conectarMas(); }, 0);
       return;

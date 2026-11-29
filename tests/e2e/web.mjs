@@ -168,10 +168,14 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(imps.deberia ? imps.n > 0 && imps.bien === imps.n : imps.n === 0, `"Imprescindibles del mes" en la portada (${imps.bien}/${imps.n})`, 'F7');
   // U10: las primeras tarjetas ya vienen en la página (sin esperar a los datos) y son las mismas que pinta la web
   const htmlInicial = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
-  const previa = [...htmlInicial.matchAll(/<div class="tarjeta">.*?<div class="t-titulo">([^<]*)</g)].map(m => m[1]);
+  const previa = [...htmlInicial.matchAll(/<div class="tarjeta"[^>]*>.*?<div class="t-titulo">([^<]*)</g)].map(m => m[1]);
   const pintadas = await p.evaluate(() => [...document.querySelectorAll('[data-seccion="semana"] .t-titulo')].slice(0, 6).map(e => e.innerHTML));
   comprobar(previa.length >= 4 && previa.every((t, i) => t === pintadas[i]) && /<img [^>]*fetchpriority="high"/.test(htmlInicial),
     `las primeras ${previa.length} tarjetas ya vienen en la página y coinciden con "Esta semana"`, 'U10');
+  // y la web reutiliza sus imágenes (no crea otras): la primera portada no espera a los datos
+  const reutilizadas = await p.evaluate(() => [...document.querySelectorAll('[data-seccion="semana"] .tarjeta img')].slice(0, 4)
+    .filter(i => i.dataset.previa === '1').length);
+  comprobar(reutilizadas >= 1, `la web reutiliza las imágenes de las tarjetas que ya venían en la página (${reutilizadas})`, 'U10');
   // U6: carga ligera: la portada no pinta cientos de tarjetas de golpe, el índice no pesa de más y al bajar se carga más
   const ligera = await p.evaluate(() => ({ elementos: document.querySelectorAll('*').length,
     semanas: document.querySelectorAll('[data-seccion="recientes"] .semana').length }));
