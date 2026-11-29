@@ -289,6 +289,7 @@ function pintar() {
   const lista = DATOS.discos.filter(d => pasa(d));
   const main = $("#contenido");
   main.classList.toggle("lista", VISTA === "lista");
+  main.classList.toggle("tabla", VISTA === "tabla");
   const info = estado.orden === "mejor" ? DATOS.mejores?.[estado.anio] : null;
   if (!lista.length && !(info && info.tipo === "listas")) {
     main.innerHTML = `<p class="estado">${estado.milista ? t("estado.lista_vacia") : t("estado.sin_resultados")}</p>`;
@@ -297,6 +298,7 @@ function pintar() {
   let html = "";
   if (estado.orden === "mejor") { pintarMejores(lista, main); return; }
   if (estado.orden === "calendario") { pintarCalendario(lista, main); return; }
+  if (VISTA === "tabla" && !estado.milista) { pintarTabla(lista, main); return; }
   if (estado.milista) {      // discos de los artistas que has guardado y que aún no están en tu lista
     const tuyos = new Set(Object.values(MI_LISTA).map(x => norm(x.a)));
     const nuevos = DATOS.discos.filter(d => !MI_LISTA[d.id] && tuyos.has(norm(d.artista)))
@@ -388,6 +390,34 @@ function pintar() {
   if (mas) mas.onclick = () => { estado.tandas++; pintar(); };
   const masProx = $("#masProx");
   if (masProx) masProx.onclick = () => { estado.verProximos = true; pintar(); };
+}
+
+// Tabla de todos los lanzamientos (E9, como AllMusic): ordenable por fecha, artista, disco, sello, género y nota.
+const COLUMNAS = [["fecha", d => d.fecha], ["artista", d => norm(d.artista)], ["disco", d => norm(d.titulo)],
+  ["sello", d => norm(d.sello || "")], ["genero", d => norm(d.subgeneros.length ? nombreSub(d.subgeneros[0]) : "")], ["nota", d => d.nota ?? -1]];
+function pintarTabla(lista, main) {
+  const { campo = "fecha", dir = "desc" } = estado.tabla || {};
+  const clave = Object.fromEntries(COLUMNAS)[campo];
+  const orden = [...lista].sort((a, b) => { const x = clave(a), y = clave(b);
+    return (x < y ? -1 : x > y ? 1 : 0) * (dir === "asc" ? 1 : -1) || b.fecha.localeCompare(a.fecha); });
+  const vis = orden.slice(0, estado.tandas * 100);
+  const cab = COLUMNAS.map(([c]) => `<th scope="col" aria-sort="${c === campo ? (dir === "asc" ? "ascending" : "descending") : "none"}">
+      <button data-col="${c}">${t("tabla." + c)}${c === campo ? (dir === "asc" ? " ▲" : " ▼") : ""}</button></th>`).join("");
+  const filas = vis.map(d => `<tr><td class="t-fecha">${fechaCorta(d.fecha)}</td><td>${esc(d.artista)}</td>
+      <td><button class="abre-ficha enlace-filtro" data-id="${esc(d.id)}">${esc(d.titulo)}</button></td>
+      <td>${esc(d.sello || "")}</td><td>${esc(d.subgeneros.length ? nombreSub(d.subgeneros[0]) : "")}</td>
+      <td>${cajaNota(d)}</td></tr>`).join("");
+  main.innerHTML = `<section class="semana" data-seccion="tabla"><h2><span>${t("vista.tabla")}</span><span>${t("discos.n", { n: orden.length })}</span></h2>
+    <div class="tabla-caja"><table class="tabla-discos"><thead><tr>${cab}</tr></thead><tbody>${filas}</tbody></table></div>
+    ${orden.length > vis.length ? `<button class="mas" id="mas">${t("comun.ver_mas")}</button>` : ""}</section>`;
+  main.querySelector("thead").onclick = e => {
+    const b = e.target.closest("button[data-col]"); if (!b) return;
+    const c = b.dataset.col;
+    estado.tabla = { campo: c, dir: c === campo ? (dir === "asc" ? "desc" : "asc") : (c === "fecha" || c === "nota" ? "desc" : "asc") };
+    estado.tandas = 1; pintar();
+  };
+  const mas = $("#mas"); if (mas) mas.onclick = () => { estado.tandas++; pintar(); };
+  pintarMeses([]);
 }
 
 // Calendario de salidas: un mes por bloque (lunes a domingo); cada día con su número de discos y
@@ -518,6 +548,10 @@ function pintarPanel() {
   html += `<div class="grupo"><h4>${t("panel.otros")}</h4><div class="chips">${chip(SIN_SUB, t("panel.sin_subgenero"), "")}</div></div>`;
   $("#subgeneros").innerHTML = html;
   $("#fDesde").value = estado.desde; $("#fHasta").value = estado.hasta; $("#fSello").value = estado.sello;
+  const hace = n => { const x = comoFecha(HOY); x.setUTCDate(x.getUTCDate() - n); return x.toISOString().slice(0, 10); };
+  const rapidos = { semana: lunes(HOY), 30: hace(30), 90: hace(90), anio: HOY.slice(0, 4) + "-01-01" };
+  document.querySelectorAll("#periodoRapido button").forEach(b => b.setAttribute("aria-pressed",
+    estado.hasta === HOY && estado.desde === rapidos[b.dataset.rapido]));
   const nRes = DATOS.discos.filter(d => pasa(d)).length;
   $("#aplicar").innerHTML = esc(t("panel.ver", { n: nRes })).replace(FMT.num.format(nRes), m => `<span id="numResultados">${m}</span>`);
   // suscripciones: la familia elegida (o todo) y, si hay un solo subgénero, el suyo
@@ -542,6 +576,7 @@ function contarFiltros() {
   if (estado.orden === "mejor" && estado.anio) $("#anio").value = estado.anio;
   $("#vRejilla").setAttribute("aria-pressed", VISTA === "rejilla");
   $("#vLista").setAttribute("aria-pressed", VISTA === "lista");
+  $("#vTabla").setAttribute("aria-pressed", VISTA === "tabla");
 }
 
 function actualizar() {
@@ -649,6 +684,14 @@ function htmlNotaGrande(d) {
 }
 
 let FICHA_ABIERTA = null;
+// Canciones con su duración (C10, como New Music Tracker), y el total.
+const duracion = s => s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "";
+function htmlCanciones(cs) {
+  const total = cs.reduce((a, c) => a + (c.s || 0), 0);
+  return `<h3>${t("ficha.canciones")}</h3><ol class="canciones">${cs.map(c => `<li><span class="c-titulo">${esc(c.t)}</span><span class="c-dur">${duracion(c.s)}</span></li>`).join("")}</ol>
+    <p class="aviso">${t("ficha.duracion", { n: cs.length, min: Math.round(total / 60) })}</p>`;
+}
+
 async function abrirFicha(id) {
   const d = POR_ID[id]; if (!d) return;
   FICHA_ABIERTA = id;
@@ -694,6 +737,7 @@ async function abrirFicha(id) {
       <h2 class="f-seccion">${t("ficha.critica")}</h2>
       ${htmlCritica(d)}
       ${d.listas?.length ? `<h3>${t("ficha.listas")}</h3><ul class="f-lista listas-anio">${d.listas.map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}
+      ${d.canciones?.length ? htmlCanciones(d.canciones) : ""}
       <h3>${t("ficha.escuchar")}</h3>
       ${d.deezer_id ? `<div class="reproductor"><iframe title="${t("ficha.reproductor")}" loading="lazy"
          src="https://widget.deezer.com/widget/auto/album/${d.deezer_id}?tracklist=true" allow="encrypted-media; clipboard-write"></iframe></div>` : ""}
@@ -701,8 +745,8 @@ async function abrirFicha(id) {
       ${d.etiquetas?.length ? `<h3>${t("ficha.etiquetas")}</h3><p class="etiquetas">${d.etiquetas.map(t => `<span>${esc(t)}</span>`).join("")}</p>` : ""}
       ${parecidos.length ? `<h3>${t("ficha.parecidos")}</h3><ul class="f-lista">${parecidos.map(x => `<li><button class="enlace-filtro" data-abrir="${esc(x.id)}">${esc(x.artista)} – ${esc(x.titulo)}</button>
         <span class="aviso">${fechaLarga(x.fecha, x.fecha_exacta)}</span></li>`).join("")}</ul>` : ""}
-      ${mismos.length ? `<h3>${t("ficha.mismo_artista")}</h3><ul class="f-lista">${mismos.map(x => `<li><button class="enlace-filtro" data-abrir="${esc(x.id)}">${esc(x.titulo)}</button>
-        <span class="aviso">${fechaLarga(x.fecha, x.fecha_exacta)}</span></li>`).join("")}</ul>` : ""}
+      ${mismos.length ? `<h3>${t("ficha.mismo_artista")}</h3><ul class="mini-tarjetas">${mismos.map(x => `<li><button class="mini" data-abrir="${esc(x.id)}">
+        <div class="portada">${portadaHTML(x)}</div><span class="m-titulo">${esc(x.titulo)}</span><span class="m-fecha">${fechaLarga(x.fecha, x.fecha_exacta)}</span></button></li>`).join("")}</ul>` : ""}
       <h3>${t("ficha.ver_nota_en")}</h3><div class="enlaces">${otras}</div>
       <h3>${t("ficha.aparece_en")}</h3><ul class="f-lista">${fuentes}</ul>
       ${d.enlaces?.musicbrainz ? `<p class="aviso"><a href="${esc(d.enlaces.musicbrainz)}" target="_blank" rel="noopener">${t("ficha.musicbrainz")}</a></p>` : ""}
@@ -793,6 +837,16 @@ function eventos() {
   $("#btnLista").onclick = () => { estado.milista = !estado.milista; estado.tandas = 1; actualizar(); };
   $("#vRejilla").onclick = () => { VISTA = "rejilla"; local.set("vista", VISTA); actualizar(); };
   $("#vLista").onclick = () => { VISTA = "lista"; local.set("vista", VISTA); actualizar(); };
+  $("#vTabla").onclick = () => { VISTA = "tabla"; local.set("vista", VISTA); estado.tandas = 1; actualizar(); };
+  // E1: atajos de periodo (esta semana, 30 días, 90 días, este año): ya publicados en ese tramo
+  $("#periodoRapido").onclick = e => {
+    const b = e.target.closest("button[data-rapido]"); if (!b) return;
+    const r = b.dataset.rapido, x = comoFecha(HOY);
+    if (r === "semana") estado.desde = lunes(HOY);
+    else if (r === "anio") estado.desde = HOY.slice(0, 4) + "-01-01";
+    else { x.setUTCDate(x.getUTCDate() - +r); estado.desde = x.toISOString().slice(0, 10); }
+    estado.hasta = HOY; estado.tandas = 1; actualizar();
+  };
   // idioma: se guarda la elección; con el panel o una ficha abiertos, se repintan en el idioma nuevo
   $("#idioma").onchange = async e => {
     const l = e.target.value; local.set("idioma", l);

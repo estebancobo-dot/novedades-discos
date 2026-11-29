@@ -167,5 +167,21 @@
   "mejores.en_listas": {
     "one": "on {n} list",
     "other": "on {n} lists"
+  },
+  "vista.tabla": "Table",
+  "tabla.fecha": "Date",
+  "tabla.artista": "Artist",
+  "tabla.disco": "Album",
+  "tabla.sello": "Label",
+  "tabla.genero": "Genre",
+  "tabla.nota": "Score",
+  "panel.rapido_semana": "This week",
+  "panel.rapido_30": "30 days",
+  "panel.rapido_90": "90 days",
+  "panel.rapido_anio": "This year",
+  "ficha.canciones": "Tracks",
+  "ficha.duracion": {
+    "one": "{n} track · {min} min",
+    "other": "{n} tracks · {min} min"
   }
 }

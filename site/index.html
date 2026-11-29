@@ -49,6 +49,7 @@
     <div class="vistas" role="group" aria-label="Vista" data-i18n-attr="aria-label=vista.etiqueta">
       <button id="vRejilla" aria-pressed="true" title="Cuadrícula" aria-label="Cuadrícula" data-i18n-attr="title=vista.rejilla;aria-label=vista.rejilla"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="currentColor"/></svg></button>
       <button id="vLista" aria-pressed="false" title="Lista" aria-label="Lista" data-i18n-attr="title=vista.lista;aria-label=vista.lista"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <button id="vTabla" aria-pressed="false" title="Tabla" aria-label="Tabla" data-i18n-attr="title=vista.tabla;aria-label=vista.tabla"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 10h18M3 15h18M9 5v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
     </div>
   </div>
 </header>
@@ -70,6 +71,12 @@
     </section>
     <section>
       <h3 data-i18n="panel.fechas">Fechas</h3>
+      <div class="chips periodo-rapido" id="periodoRapido" role="group" aria-label="Periodo" data-i18n-attr="aria-label=mejores.periodo">
+        <button class="chip" data-rapido="semana" data-i18n="panel.rapido_semana">Esta semana</button>
+        <button class="chip" data-rapido="30" data-i18n="panel.rapido_30">30 días</button>
+        <button class="chip" data-rapido="90" data-i18n="panel.rapido_90">90 días</button>
+        <button class="chip" data-rapido="anio" data-i18n="panel.rapido_anio">Este año</button>
+      </div>
       <div class="fechas">
         <label><span data-i18n="panel.desde">Desde</span> <input type="date" id="fDesde"></label>
         <label><span data-i18n="panel.hasta">Hasta</span> <input type="date" id="fHasta"></label>
