@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-29T17:36:21+00:00",
+ "fecha": "2026-11-29T18:05:22+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -38,13 +38,11 @@
    "ok": 4
   },
   "validacion": {
-   "ok": 4,
-   "fallo": 1
+   "ok": 5
   },
   "web": {
-   "ok": 74,
-   "fallo": 2,
-   "sin_comprobar": 20
+   "ok": 86,
+   "sin_comprobar": 10
   }
  },
  "requisitos": {
@@ -363,7 +361,7 @@
    ]
   },
   "R39": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "Rendimiento",
    "comprobaciones": [
@@ -587,7 +585,7 @@
    ]
   },
   "B6": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Marca de tipo cuando no es estudio (Directo, Recopilatorio)",
    "comprobaciones": [
@@ -829,7 +827,7 @@
    ]
   },
   "E5": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "\"Solo mis artistas\"",
    "comprobaciones": [
@@ -869,7 +867,7 @@
    ]
   },
   "E10": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Agrupar por día con una línea de tiempo para saltar de fecha",
    "comprobaciones": [
@@ -1013,7 +1011,7 @@
    ]
   },
   "I5": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Escritorio: rejilla de 4–6 columnas; página del disco en dos columnas",
    "comprobaciones": [
@@ -1021,7 +1019,7 @@
    ]
   },
   "I6": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Modo oscuro",
    "comprobaciones": [
@@ -1104,7 +1102,7 @@
    ]
   },
   "K5": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "validacion",
    "texto": "Rendimiento móvil ≥ 90",
    "comprobaciones": [
@@ -1245,7 +1243,7 @@
    ]
   },
   "U4": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Buscador de subgéneros dentro del panel de filtros",
    "comprobaciones": [
@@ -1253,7 +1251,7 @@
    ]
   },
   "U5": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Reseñas largas plegadas: las 6 primeras y «ver todas»",
    "comprobaciones": [
@@ -1269,7 +1267,7 @@
    ]
   },
   "U7": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "El reproductor de Deezer se carga solo al pulsar «Escuchar»",
    "comprobaciones": [
@@ -1277,7 +1275,7 @@
    ]
   },
   "U8": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Pasar al disco anterior o siguiente desde la ficha",
    "comprobaciones": [
@@ -1285,7 +1283,7 @@
    ]
   },
   "U9": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Buscador con sugerencias de artistas y discos",
    "comprobaciones": [
@@ -1293,7 +1291,7 @@
    ]
   },
   "U10": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente",
    "comprobaciones": [
@@ -1326,7 +1324,7 @@
     "indiepop": 661,
     "rockmetal": 1894,
     "synthdark": 236,
-    "hardrock": 700,
+    "hardrock": 692,
     "cantautores": 185,
     "country": 1391,
     "blues": 307
@@ -1337,7 +1335,7 @@
   "solo_ingles": {
    "estado": "ok",
    "valor": 0,
-   "detalle": "1349 discos sin idioma verificado",
+   "detalle": "1341 discos sin idioma verificado",
    "ejemplos": []
   },
   "sin_ep": {
@@ -1376,10 +1374,10 @@
     "2026-04": 317,
     "2026-05": 401,
     "2026-06": 360,
-    "2026-07": 302,
-    "2026-08": 380,
+    "2026-07": 301,
+    "2026-08": 374,
     "2026-09": 436,
-    "2026-10": 557,
+    "2026-10": 556,
     "2026-11": 326,
     "2026-12": 60,
     "2027-01": 30,
@@ -1435,7 +1433,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: ha desaparecido de la web",
-    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
+    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
     "Art d’Ecco – Scheele's Green: le falta glam",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -1555,21 +1553,21 @@
   "cobertura_campos": {
    "estado": "fallo",
    "valor": {
-    "portada": 94.0,
-    "fecha_exacta": 85.0,
-    "sello": 74.4,
-    "pistas": 92.6,
-    "subgenero": 80.2,
-    "enlace_escucha": 91.7
+    "portada": 94.2,
+    "fecha_exacta": 85.1,
+    "sello": 74.6,
+    "pistas": 92.8,
+    "subgenero": 80.3,
+    "enlace_escucha": 91.8
    },
-   "detalle": "3873 discos ya publicados",
+   "detalle": "3865 discos ya publicados",
    "ejemplos": [
-    "portada: 94.0 % (mínimo 95 %)"
+    "portada: 94.2 % (mínimo 95 %)"
    ]
   },
   "cobertura_portadas": {
    "estado": "fallo",
-   "valor": 94.0,
+   "valor": 94.2,
    "detalle": "mínimo 95 %",
    "ejemplos": []
   },
@@ -1581,7 +1579,7 @@
   },
   "pruebas_por_fuente": {
    "estado": "aviso",
-   "valor": 60.8,
+   "valor": 60.7,
    "detalle": "cada disco con fuente y fecha; falta la confianza por fuente (P7)",
    "ejemplos": []
   },
@@ -1594,12 +1592,12 @@
   "resenas_cobertura": {
    "estado": "ok",
    "valor": {
-    "con_resena_pct": 50.2,
+    "con_resena_pct": 50.3,
     "media_por_disco": 1.3,
     "con_3_o_mas": 64,
     "con_agregador_integrado": 15
    },
-   "detalle": "1943 de 3873 discos publicados con reseñas (mínimo 50.0 %)",
+   "detalle": "1943 de 3865 discos publicados con reseñas (mínimo 50.0 %)",
    "ejemplos": []
   },
   "reseñas_con_frase": {
@@ -1610,8 +1608,8 @@
   },
   "canciones": {
    "estado": "ok",
-   "valor": 85.2,
-   "detalle": "3398 de 3990 fichas con lista de canciones",
+   "valor": 85.3,
+   "detalle": "3398 de 3982 fichas con lista de canciones",
    "ejemplos": []
   },
   "mejores_del_anio": {
@@ -1627,24 +1625,24 @@
    "ejemplos": []
   },
   "rendimiento_movil": {
-   "estado": "fallo",
-   "valor": 74,
-   "detalle": "Lighthouse móvil 74 (mínimo 90) · 2026-11-29 · LCP 4.8 s · bloqueo 360 ms · 3439 elementos",
+   "estado": "ok",
+   "valor": 90,
+   "detalle": "Lighthouse móvil 90 (mínimo 90) · 2026-11-29 · LCP 3.0 s · bloqueo 220 ms · 2102 elementos",
    "ejemplos": [
     "fecha: 2026-11-29",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 4.8 s",
-    "tbt: 360 ms",
+    "lcp: 3.0 s",
+    "tbt: 220 ms",
     "cls: 0",
     "fcp: 0.9 s",
-    "elementos: 3439",
-    "peso: Total size was 2,122 KiB"
+    "elementos: 2102",
+    "peso: Total size was 1,196 KiB"
    ]
   },
   "web_publicada": {
    "estado": "ok",
-   "valor": 3990,
-   "detalle": "la web tiene 3990 discos y los datos 3990",
+   "valor": 3982,
+   "detalle": "la web tiene 3982 discos y los datos 3982",
    "ejemplos": []
   },
   "rss_y_calendarios": {
@@ -1694,7 +1692,7 @@
   },
   "pruebas_existentes": {
    "estado": "ok",
-   "valor": 129,
+   "valor": 130,
    "detalle": "pruebas unitarias y de extremo a extremo",
    "ejemplos": []
   },
@@ -1718,20 +1716,20 @@
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 167,
+   "valor": 182,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
   "paginas_de_disco": {
    "estado": "ok",
-   "valor": 3990,
-   "detalle": "páginas de disco de 3990 (faltan 0, sin vista previa 0, sobran 0)",
+   "valor": 3982,
+   "detalle": "páginas de disco de 3982 (faltan 0, sin vista previa 0, sobran 0)",
    "ejemplos": []
   },
   "resumen_corto": {
    "estado": "ok",
-   "valor": 19.0,
-   "detalle": "% de fichas con resumen (759 de 3990); todas con 1–2 frases",
+   "valor": 19.1,
+   "detalle": "% de fichas con resumen (759 de 3982); todas con 1–2 frases",
    "ejemplos": []
   },
   "nombres_de_medios": {
@@ -1832,29 +1830,16 @@
   },
   "W8": {
    "total": 18,
-   "ok": 6,
-   "faltan": [
-    "U4",
-    "U5",
-    "U7",
-    "U8",
-    "U9",
-    "U10",
-    "R39",
-    "B6",
-    "E5",
-    "E10",
-    "I5",
-    "I6"
-   ],
-   "lista": false
+   "ok": 18,
+   "faltan": [],
+   "lista": true
   }
  },
  "totales": {
-  "ok": 122,
+  "ok": 135,
   "aviso": 3,
-  "sin_comprobar": 29,
-  "fallo": 5
+  "sin_comprobar": 19,
+  "fallo": 2
  },
  "avisos_historial": [
   "fuente «americanauk»: 48 → 385",

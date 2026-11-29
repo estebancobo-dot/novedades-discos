@@ -49,7 +49,7 @@ nota se ve sin abrir nada y no hay ruido**.
 | B3 | Fecha · estilo en una línea | NMT | 🟡 | P1 |
 | B4 | **Nota visible** tipo Metacritic: cuadro de color (verde ≥ 8, amarillo 6–7,9, rojo < 6) + nº de reseñas | Metacritic, AOTY | ❌ | P1 |
 | B5 | Indicador de interés (nº de reseñas/fuentes) en puntos, como la popularidad de NMT | NMT | ✅ | P2 |
-| B6 | Marca de tipo cuando no es estudio (Directo, Recopilatorio) | NMT | 🟡 | P3 |
+| B6 | Marca de tipo cuando no es estudio (Directo, Recopilatorio) | NMT | ✅ 29-nov (marca «Directo» en la tarjeta) | P3 |
 | B7 | Guardar con un toque | NMT | ✅ | — |
 
 ## 3. Página del disco
@@ -94,12 +94,12 @@ nota se ve sin abrir nada y no hay ruido**.
 | E2 | Familia (chips) y subgénero dentro | NMT | ✅ | — |
 | E3 | Orden: más nuevos · mejor nota · más reseñados | NMT, Metacritic | ✅ | — |
 | E4 | País del artista | NMT | ❌ | P3 |
-| E5 | "Solo mis artistas" | NMT | 🟡 | P2 |
+| E5 | "Solo mis artistas" | NMT | ✅ 29-nov (Filtros → «Solo de mis artistas», `?mis=1`) | P2 |
 | E6 | Contador de resultados y "cargar más" | NMT | ✅ | — |
 | E7 | Búsqueda por artista, disco o sello | NMT | ✅ | — |
 | E8 | Vista de galería y de lista compacta | RYM | ✅ | — |
 | E9 | Tabla de todos los lanzamientos, ordenable por artista, disco, sello, género y nota | AllMusic | ✅ vista Tabla | P2 |
-| E10 | Agrupar por día con una línea de tiempo para saltar de fecha | ListenBrainz | 🟡 por semanas y meses | P3 |
+| E10 | Agrupar por día con una línea de tiempo para saltar de fecha | ListenBrainz | ✅ 29-nov (periodos de hasta 31 días por día, línea de tiempo para saltar) | P3 |
 
 ## 6. Lo mejor
 
@@ -132,8 +132,8 @@ nota se ve sin abrir nada y no hay ruido**.
 | I2 | Paleta sobria con un color de acento | NMT | ✅ (comprobado: un solo color de acento) | P1 |
 | I3 | Jerarquía y espacios: una cosa importante por bloque | NMT | ✅ (comprobado) | P1 |
 | I4 | Iconos propios, sin emojis | NMT | ✅ (comprobado en todo el código de la web) | P2 |
-| I5 | Escritorio: rejilla de 4–6 columnas; página del disco en dos columnas | NMT | 🟡 | P2 |
-| I6 | Modo oscuro | — | ✅ | — |
+| I5 | Escritorio: rejilla de 4–6 columnas; página del disco en dos columnas | NMT | ✅ comprobado (29-nov) | P2 |
+| I6 | Modo oscuro | — | ✅ comprobado (29-nov) | — |
 
 ## 9. Datos que necesita la web
 
@@ -188,13 +188,13 @@ Encontrado al revisar la web publicada en el móvil y frente al estudio (NMT, Me
 | U1 | El botón «atrás» del móvil cierra la ficha | Antes salía de la web (la ficha no dejaba paso en el historial) | ✅ 29-nov | P1 |
 | U2 | Filtros activos a la vista como etiquetas con × | Antes solo había un número en «Filtros» | ✅ 29-nov | P1 |
 | U3 | Nota mínima y «solo con reseñas» | Lo primero que se filtra en Metacritic/AOTY | ✅ 29-nov | P1 |
-| U4 | Buscador de subgéneros en el panel | 156 subgéneros en una lista larga | ❌ | P2 |
-| U5 | Reseñas plegadas (6 y «ver todas») | Fichas con 20–35 reseñas muy largas en el móvil | ❌ | P2 |
-| U6 | Carga ligera | Antes: índice de 2,2 MB y la portada con ~6.800 elementos. Ahora 1,5 MB, ~3.400 elementos y el resto al bajar | ✅ 29-nov | P1 |
-| U7 | Reproductor de Deezer al pulsar | El reproductor se carga con cada ficha | ❌ | P2 |
-| U8 | Disco anterior / siguiente desde la ficha | Recorrer una semana sin cerrar la ficha | ❌ | P2 |
-| U9 | Sugerencias en el buscador | Encontrar un artista sin escribirlo entero | ❌ | P2 |
-| U10 | Rendimiento móvil ≥ 90 medido solo | Se mide cada semana en la Action (`data/lighthouse.json`); 60 antes de U6 | 🟡 medido; falta llegar a 90 | P1 |
+| U4 | Buscador de subgéneros en el panel | 156 subgéneros en una lista larga | ✅ 29-nov | P2 |
+| U5 | Reseñas plegadas (6 y «ver todas») | Fichas con 20–35 reseñas muy largas en el móvil | ✅ 29-nov (número en `data/config.yaml` → `web.resenas_visibles`) | P2 |
+| U6 | Carga ligera | Antes: índice de 2,2 MB y la portada con ~6.800 elementos. Ahora la portada usa `data/inicio.json` (1,0 MB, 270 kB comprimido), ~2.100 elementos y el resto al bajar; el índice completo solo cuando hace falta | ✅ 29-nov | P1 |
+| U7 | Reproductor de Deezer al pulsar | El reproductor se carga con cada ficha | ✅ 29-nov | P2 |
+| U8 | Disco anterior / siguiente desde la ficha | Recorrer una semana sin cerrar la ficha | ✅ 29-nov (botones ‹ › y flechas del teclado) | P2 |
+| U9 | Sugerencias en el buscador | Encontrar un artista sin escribirlo entero | ✅ 29-nov (artistas y discos; teclado: flechas, Intro, Esc) | P2 |
+| U10 | Rendimiento móvil ≥ 90 medido solo | Se mide cada semana en la Action (`data/lighthouse.json`); 60 antes de U6, 70–77 antes del índice partido | ✅ 29-nov: 90–97 en la web publicada | P1 |
 | E11 | Todos los años y meses con discos en Filtros, agrupados por año y con su número | Antes solo salían los meses de los últimos 5 meses ya publicados (pedido por el usuario, 29-nov) | ✅ 29-nov | P1 |
 | E12 | Filtros rápidos de fecha a la vista: recientes, esta semana, 30 y 90 días, este mes, este año, próximos, todas | Pedido por el usuario (29-nov) | ✅ 29-nov | P1 |
 

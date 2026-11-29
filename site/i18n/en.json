@@ -195,5 +195,20 @@
   "filtros.activos": "Active filters",
   "filtros.quitar": "Remove the {nombre} filter",
   "filtros.nota": "Score {n}+",
-  "filtros.quitar_todo": "Clear all"
+  "filtros.quitar_todo": "Clear all",
+  "ficha.escuchar_aqui": "Play it here with the Deezer player",
+  "ficha.anterior": "Previous album",
+  "ficha.siguiente": "Next album",
+  "ficha.ver_todas_resenas": "See all {n} reviews",
+  "sug.titulo": "Suggestions",
+  "sug.artista": "Artist",
+  "sug.disco": "Album",
+  "panel.buscar_sub": "Search subgenres",
+  "panel.sub_nada": "No subgenre with that name.",
+  "panel.mis_artistas": "Only my artists",
+  "panel.mis_artistas_ayuda": "The artists of the albums in My list.",
+  "tipo.directo": "Live",
+  "tipo.recopilatorio": "Compilation",
+  "dias.saltar": "Jump to a day",
+  "dias.sin_dia": "No exact day"
 }

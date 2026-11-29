@@ -195,5 +195,20 @@
   "filtros.activos": "Filtros activos",
   "filtros.quitar": "Quitar el filtro {nombre}",
   "filtros.nota": "Nota {n}+",
-  "filtros.quitar_todo": "Quitar todo"
+  "filtros.quitar_todo": "Quitar todo",
+  "ficha.escuchar_aqui": "Escuchar aquí con el reproductor de Deezer",
+  "ficha.anterior": "Disco anterior",
+  "ficha.siguiente": "Disco siguiente",
+  "ficha.ver_todas_resenas": "Ver las {n} reseñas",
+  "sug.titulo": "Sugerencias",
+  "sug.artista": "Artista",
+  "sug.disco": "Disco",
+  "panel.buscar_sub": "Buscar subgénero",
+  "panel.sub_nada": "Ningún subgénero con ese nombre.",
+  "panel.mis_artistas": "Solo de mis artistas",
+  "panel.mis_artistas_ayuda": "Los artistas de los discos que tienes en Mi lista.",
+  "tipo.directo": "Directo",
+  "tipo.recopilatorio": "Recopilatorio",
+  "dias.saltar": "Saltar a un día",
+  "dias.sin_dia": "Sin día exacto"
 }

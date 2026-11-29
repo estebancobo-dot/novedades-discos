@@ -6,9 +6,9 @@ Ventana: del **2026-01-01** (5 meses atrás) al **2027-05-29** (anunciados). Gen
 
 | | |
 |---|---|
-| Discos en la web | **3990** (3873 publicados · 117 próximamente) |
+| Discos en la web | **3982** (3865 publicados · 117 próximamente) |
 | Country / Americana / Folk | 1391 |
-| Hard rock / AOR | 700 |
+| Hard rock / AOR | 692 |
 | Rock y metal | 1894 |
 | Punk y garage | 500 |
 | Indie y pop-rock | 661 |
@@ -17,9 +17,9 @@ Ventana: del **2026-01-01** (5 meses atrás) al **2027-05-29** (anunciados). Gen
 | Cantautores | 185 |
 | Con subgénero | 3186 (80 %) |
 | En Bandcamp | 2074 (52 %) |
-| Aparecen en una sola fuente | 1458 (37 %) |
+| Aparecen en una sola fuente | 1450 (36 %) |
 | Con al menos una reseña | 1946 (49 %) |
-| Descartados | 3556 (EP, reediciones, otro idioma, fuera de fecha, otros géneros…) |
+| Descartados | 3564 (EP, reediciones, otro idioma, fuera de fecha, otros géneros…) |
 
 > «En Bandcamp» = MusicBrainz enlaza el disco o el artista a Bandcamp, o se ha encontrado la página del disco. La búsqueda de Bandcamp está prohibida a robots y no se usa.
 
@@ -46,14 +46,14 @@ Cuántos discos de la web aparecen en cada fuente, por mes de salida. «Web» es
 
 **Hard rock / AOR**
 
-| Mes | Web | Radar de artistas (MusicBrainz) | Heavy Harmonies | Loudwire | Wikipedia | Mejor fuente sola |
+| Mes | Web | Radar de artistas (MusicBrainz) | Loudwire | Heavy Harmonies | Wikipedia | Mejor fuente sola |
 |---|---:|---:|---:|---:|---:|---:|
-| junio 2026 | **51** | 20 | 0 | 16 | 16 | 20 (39 %) |
-| julio 2026 | **48** | 23 | 11 | 17 | 13 | 23 (48 %) |
-| agosto 2026 | **91** | 24 | 51 | 12 | 12 | 51 (56 %) |
-| septiembre 2026 | **107** | 40 | 53 | 27 | 21 | 53 (50 %) |
-| octubre 2026 | **96** | 33 | 40 | 16 | 18 | 40 (42 %) |
-| noviembre 2026 | **67** | 15 | 31 | 14 | 15 | 31 (46 %) |
+| junio 2026 | **51** | 20 | 16 | 0 | 16 | 20 (39 %) |
+| julio 2026 | **47** | 23 | 17 | 10 | 13 | 23 (49 %) |
+| agosto 2026 | **85** | 24 | 12 | 45 | 12 | 45 (53 %) |
+| septiembre 2026 | **107** | 40 | 27 | 53 | 21 | 53 (50 %) |
+| octubre 2026 | **95** | 33 | 16 | 39 | 18 | 39 (41 %) |
+| noviembre 2026 | **67** | 15 | 14 | 31 | 15 | 31 (46 %) |
 
 **Rock y metal**
 
@@ -125,12 +125,12 @@ Cuántos discos de la web aparecen en cada fuente, por mes de salida. «Web» es
 
 - **117 discos anunciados** que todavía no han salido ya están en la web; 3 de ellos tienen ya alguna reseña.
 - De los 1946 discos reseñados por la prensa, **1214 (62 %)** también estaban en listados, anuncios o sellos, es decir, se encuentran sin esperar a la reseña.
-- 1930 discos publicados (50 %) no tienen ninguna reseña en las fuentes leídas: son los que un lector de prensa no vería.
+- 1922 discos publicados (50 %) no tienen ninguna reseña en las fuentes leídas: son los que un lector de prensa no vería.
 - **Limitación honesta:** en esta primera carga no sé *cuándo* anunció cada web cada disco, solo que lo anunció. Cada disco guarda la fecha en que el robot lo vio por primera vez (`detectado`); a partir de las ejecuciones semanales el informe podrá medir los días de antelación reales.
 
 ### ¿Asigna bien el subgénero?
 
-No hay una referencia independiente fiable (AOTY no es legible). Como control, en los 1157 discos en los que la prensa da un género reconocible, el subgénero asignado lo incluye en **99 %** de los casos. Discos sin subgénero: **804** (20 %).
+No hay una referencia independiente fiable (AOTY no es legible). Como control, en los 1157 discos en los que la prensa da un género reconocible, el subgénero asignado lo incluye en **99 %** de los casos. Discos sin subgénero: **796** (20 %).
 
 Ejemplos de desacuerdo para revisar:
 
@@ -148,9 +148,9 @@ Ejemplos de desacuerdo para revisar:
 | Campo | Discos | % |
 |---|---:|---:|
 | Portada | 3710 | 93 % |
-| Sello | 2968 | 74 % |
+| Sello | 2968 | 75 % |
 | Número de pistas | 3663 | 92 % |
-| Fecha exacta (día) | 3408 | 85 % |
+| Fecha exacta (día) | 3408 | 86 % |
 | Idioma verificado | 2641 | 66 % |
 | Identificado en MusicBrainz | 3064 | 77 % |
 | Enlace para escuchar (Deezer, Bandcamp, Apple…) | 3636 | 91 % |
@@ -176,7 +176,7 @@ De los **1273** discos con subgénero que vienen de una fuente especializada en 
 
 ### Posibles duplicados para revisar
 
-Parejas del mismo artista con títulos muy parecidos que **no** se han unido: **24** (sobre 3990 discos). Pueden ser el mismo disco escrito de dos formas o discos distintos (p. ej. un directo y el de estudio):
+Parejas del mismo artista con títulos muy parecidos que **no** se han unido: **24** (sobre 3982 discos). Pueden ser el mismo disco escrito de dos formas o discos distintos (p. ej. un directo y el de estudio):
 
 - Paper Wings: *Mountains on the Moon* (2026-03-01) · *Mountain on the Moon* (2026-05-01) — similitud 0.98
 - The Plot In You: *The Volumes Series* (2026-07-10) · *The Volume Series* (2026-07-10) — similitud 0.96
@@ -253,7 +253,7 @@ Errores y su causa:
 | Fronteras | Heartland rock *(frontera)* | 4 |
 | — | *sin subgénero* | 468 |
 
-### Hard rock / AOR · 700 discos
+### Hard rock / AOR · 692 discos
 
 | Grupo | Subgénero | Discos |
 |---|---|---:|
@@ -275,7 +275,7 @@ Errores y su causa:
 | Fronteras | Melodic metal *(frontera)* | 12 |
 | Fronteras | Power metal *(frontera)* | 64 |
 | Fronteras | Soft rock *(frontera)* | 14 |
-| — | *sin subgénero* | 129 |
+| — | *sin subgénero* | 121 |
 
 ### Rock y metal · 1894 discos
 
@@ -438,7 +438,7 @@ Errores y su causa:
 | KLOF Mag (antes Folk Radio UK) | ✅ funciona | 107 | 38 |
 | Glide Magazine | ✅ funciona | 0 | 0 |
 | Americana Highways | ✅ funciona | 218 | 102 |
-| Heavy Harmonies – New Additions | ✅ funciona | 190 | 109 |
+| Heavy Harmonies – New Additions | ✅ funciona | 182 | 101 |
 | MelodicRock.com | ✅ funciona | 7 | 1 |
 | Fireworks Magazine – reseñas del número actual | ✅ funciona | 8 | 1 |
 | Angelic Warlord – Release Dates | ✅ funciona | 10 | 0 |
@@ -522,6 +522,7 @@ Webs que respondieron con bloqueo o verificación anti-bots en esta ejecución:
 | sin fecha conocida | 14 |
 | idioma fra | 12 |
 | idioma spa | 10 |
+| no es un disco de un artista | 8 |
 | idioma nor | 6 |
 | idioma por | 6 |
 | mencionado solo antes de la ventana | 4 |

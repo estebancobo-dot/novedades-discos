@@ -18,10 +18,10 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | procesos | 11 | 2 | 0 | 0 | 2 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
-| validacion | 4 | 0 | 1 | 0 | 0 |
-| web | 74 | 0 | 2 | 0 | 20 |
+| validacion | 5 | 0 | 0 | 0 | 0 |
+| web | 86 | 0 | 0 | 0 | 10 |
 
-**Total: 159 requisitos** · cumplen 122 · aviso 3 · no cumplen 5 · sin datos 0 · sin comprobación 29
+**Total: 159 requisitos** · cumplen 135 · aviso 3 · no cumplen 2 · sin datos 0 · sin comprobación 19
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -45,15 +45,9 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Comprobaciones que fallan o avisan
 
-- 🔴 **cobertura_campos**: 3873 discos ya publicados — portada 94.0, fecha_exacta 85.0, sello 74.4, pistas 92.6, subgenero 80.2, enlace_escucha 91.7
-    - portada: 94.0 % (mínimo 95 %)
-- 🔴 **cobertura_portadas**: mínimo 95 % — 94.0
-- 🔴 **rendimiento_movil**: Lighthouse móvil 74 (mínimo 90) · 2026-11-29 · LCP 4.8 s · bloqueo 360 ms · 3439 elementos — 74
-    - fecha: 2026-11-29
-    - url: https://estebancobo-dot.github.io/novedades-discos/
-    - lcp: 4.8 s
-    - tbt: 360 ms
-    - cls: 0
+- 🔴 **cobertura_campos**: 3865 discos ya publicados — portada 94.2, fecha_exacta 85.1, sello 74.6, pistas 92.8, subgenero 80.3, enlace_escucha 91.8
+    - portada: 94.2 % (mínimo 95 %)
+- 🔴 **cobertura_portadas**: mínimo 95 % — 94.2
 - 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas (revisar la regla) — 2
     - Laurelyn Dossett – How Many Moons?: EP según MusicBrainz
     - The Darkness – Crock of Hits: clasificación: fuente mixta y ningún subgénero de la taxonom
@@ -63,7 +57,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
     - indiepop: 1
     - synthdark: 4
     - cantautores: 0
-- 🟡 **pruebas_por_fuente**: cada disco con fuente y fecha; falta la confianza por fuente (P7) — 60.8
+- 🟡 **pruebas_por_fuente**: cada disco con fuente y fecha; falta la confianza por fuente (P7) — 60.7
 
 ## Fases de la web: ¿se pueden publicar?
 
@@ -78,7 +72,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W5 | 2 de 5 | D1, D4, G4 |
 | W6 | 🟢 5 de 5 | — |
 | W7 | 0 de 10 | D2, D3, E4, C9, C20, F6, F8, J4, J5, J6 |
-| W8 | 6 de 18 | U4, U5, U7, U8, U9, U10, R39, B6, E5, E10, I5, I6 |
+| W8 | 🟢 18 de 18 | — |
 
 ## Todos los requisitos
 
@@ -123,7 +117,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R36 | Todo automático, sin sesión ni gasto | procesos | 🟢 cumple |
 | R37 | Persistencia, tolerancia a fallos, reanudar | procesos | 🟢 cumple |
 | R38 | Escenarios nominales, de borde, esquina y error | procesos | 🟢 cumple |
-| R39 | Rendimiento | web | 🔴 no cumple |
+| R39 | Rendimiento | web | 🟢 cumple |
 | R40 | Secretos fuera del chat y del código | procesos | 🟢 cumple |
 | M1 | El informe debe dar: discos por familia y subgénero, % con subgénero, % en Bandcamp, disco | informe | 🟢 cumple |
 | M2 | Subgéneros "frontera" (country-blues, southern-gospel, heartland-rock; melodic-metal, powe | clasificacion | 🟢 cumple |
@@ -152,7 +146,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | B3 | Fecha · estilo en una línea | web | 🟢 cumple |
 | B4 | Nota visible tipo Metacritic: cuadro de color (verde ≥ 8, amarillo 6–7,9, rojo < 6) + nº d | web | 🟢 cumple |
 | B5 | Indicador de interés (nº de reseñas/fuentes) en puntos, como la popularidad de NMT | web | 🟢 cumple |
-| B6 | Marca de tipo cuando no es estudio (Directo, Recopilatorio) | web | ⚫ sin comprobación automática |
+| B6 | Marca de tipo cuando no es estudio (Directo, Recopilatorio) | web | 🟢 cumple |
 | B7 | Guardar con un toque | web | 🟢 cumple |
 | C1 | Página propia que se puede compartir (hoy es una ventana con #id) | web | 🟢 cumple |
 | C2 | Migas: Artista / Disco | web | 🟢 cumple |
@@ -182,12 +176,12 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | E2 | Familia (chips) y subgénero dentro | web | 🟢 cumple |
 | E3 | Orden: más nuevos · mejor nota · más reseñados | web | 🟢 cumple |
 | E4 | País del artista | web | ⚫ sin comprobación automática |
-| E5 | "Solo mis artistas" | web | ⚫ sin comprobación automática |
+| E5 | "Solo mis artistas" | web | 🟢 cumple |
 | E6 | Contador de resultados y "cargar más" | web | 🟢 cumple |
 | E7 | Búsqueda por artista, disco o sello | web | 🟢 cumple |
 | E8 | Vista de galería y de lista compacta | web | 🟢 cumple |
 | E9 | Tabla de todos los lanzamientos, ordenable por artista, disco, sello, género y nota | web | 🟢 cumple |
-| E10 | Agrupar por día con una línea de tiempo para saltar de fecha | web | ⚫ sin comprobación automática |
+| E10 | Agrupar por día con una línea de tiempo para saltar de fecha | web | 🟢 cumple |
 | F1 | Lo mejor del año: lista numerada con portada, nota, nº de reseñas | web | 🟢 cumple |
 | F2 | Por familia | web | 🟢 cumple |
 | F3 | Lo mejor del mes y de la semana | web | 🟢 cumple |
@@ -205,8 +199,8 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | I2 | Paleta sobria con un color de acento | web | 🟢 cumple |
 | I3 | Jerarquía y espacios: una cosa importante por bloque | web | 🟢 cumple |
 | I4 | Iconos propios, sin emojis | web | 🟢 cumple |
-| I5 | Escritorio: rejilla de 4–6 columnas; página del disco en dos columnas | web | ⚫ sin comprobación automática |
-| I6 | Modo oscuro | web | ⚫ sin comprobación automática |
+| I5 | Escritorio: rejilla de 4–6 columnas; página del disco en dos columnas | web | 🟢 cumple |
+| I6 | Modo oscuro | web | 🟢 cumple |
 | J1 | Portadas en el 95 % de los publicados (hoy 79 %) | datos | 🔴 no cumple |
 | J2 | Primera frase de cada reseña | datos | 🟢 cumple |
 | J3 | Lista de canciones | datos | 🟢 cumple |
@@ -217,7 +211,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | K2 | Pruebas automáticas de contenido: portada en la primera pantalla, título y artista visible | validacion | 🟢 cumple |
 | K3 | Comparación lado a lado con NMT en las mismas pantallas | validacion | 🟢 cumple |
 | K4 | Accesibilidad WCAG 2.1 AA | validacion | 🟢 cumple |
-| K5 | Rendimiento móvil ≥ 90 | validacion | 🔴 no cumple |
+| K5 | Rendimiento móvil ≥ 90 | validacion | 🟢 cumple |
 | P1 | Cargar un año entero (p. ej. 2025) cambiando solo la configuración | procesos | 🟢 cumple |
 | P2 | Recogida semanal automática | procesos | 🟢 cumple |
 | P3 | Auditoría "¿perdemos discos?" cada semana | procesos | 🟢 cumple |
@@ -234,12 +228,12 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | U1 | El botón «atrás» del móvil cierra la ficha (no sale de la web) | web | 🟢 cumple |
 | U2 | Filtros activos a la vista, como etiquetas con × encima de los resultados | web | 🟢 cumple |
 | U3 | Filtro de nota mínima y «solo con reseñas» | web | 🟢 cumple |
-| U4 | Buscador de subgéneros dentro del panel de filtros | web | ⚫ sin comprobación automática |
-| U5 | Reseñas largas plegadas: las 6 primeras y «ver todas» | web | ⚫ sin comprobación automática |
+| U4 | Buscador de subgéneros dentro del panel de filtros | web | 🟢 cumple |
+| U5 | Reseñas largas plegadas: las 6 primeras y «ver todas» | web | 🟢 cumple |
 | U6 | Carga ligera: índice de datos por partes y la portada sin pintar cientos de tarjetas de go | web | 🟢 cumple |
-| U7 | El reproductor de Deezer se carga solo al pulsar «Escuchar» | web | ⚫ sin comprobación automática |
-| U8 | Pasar al disco anterior o siguiente desde la ficha | web | ⚫ sin comprobación automática |
-| U9 | Buscador con sugerencias de artistas y discos | web | ⚫ sin comprobación automática |
-| U10 | Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente | web | 🔴 no cumple |
+| U7 | El reproductor de Deezer se carga solo al pulsar «Escuchar» | web | 🟢 cumple |
+| U8 | Pasar al disco anterior o siguiente desde la ficha | web | 🟢 cumple |
+| U9 | Buscador con sugerencias de artistas y discos | web | 🟢 cumple |
+| U10 | Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente | web | 🟢 cumple |
 | E11 | Todos los años y meses con discos en los filtros, agrupados por año y con su número de dis | web | 🟢 cumple |
 | E12 | Filtros rápidos de fecha a la vista: recientes, esta semana, 30 y 90 días, este mes, este  | web | 🟢 cumple |

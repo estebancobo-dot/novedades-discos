@@ -143,6 +143,17 @@ def test_titulares_de_noticia_no_son_discos():
         assert not rx.search(t), t
 
 
+def test_artista_generico_no_es_un_artista():
+    """Heavy Harmonies pone los recopilatorios de varios bajo el "artista" Compilations (29-nov)."""
+    import re
+    from scraper.config import cargar_config
+    rx = re.compile(cargar_config()["reglas"]["artista_generico"])
+    for a in ("Compilations", "Various Artists", "VA", "V/A", "Soundtrack", " various "):
+        assert rx.match(a), a
+    for a in ("The Compilations Band", "Vaughan", "Ava", "Various Cruelties", "Ostrich"):
+        assert not rx.match(a), a
+
+
 def test_direcciones_por_anio_desde_la_ventana():
     import datetime as dt
     from scraper.lectores import _urls
