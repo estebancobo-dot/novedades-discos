@@ -22,7 +22,8 @@ from .config import cargar_config, cargar_yaml, ruta
 
 URL_WEB = os.environ.get("URL_WEB", "")
 # Campos que solo usa la ficha: van en site/data/fichas/AAAA-MM.json, no en el índice.
-CAMPOS_FICHA = ("portada_grande", "pistas", "idioma", "deezer_id", "dicen", "resenas", "fuentes", "enlaces", "etiquetas")
+CAMPOS_FICHA = ("portada_grande", "pistas", "idioma", "deezer_id", "dicen", "resenas", "fuentes", "enlaces", "etiquetas",
+                "canciones")
 
 
 def etiquetas_visibles(d: dict, tax_obj, mapeo: dict, maximo: int = 10) -> list[str]:
@@ -132,6 +133,7 @@ def main():
             "idioma": d.get("idioma"), "nota": media, "n_notas": len(notas), "destacado": destacado,
             "puntos": puntos, "listas": en_listas,
             "deezer_id": (d.get("deezer") or {}).get("id"),
+            "canciones": d.get("canciones") or None,
             "dicen": resumen(d.get("descripciones", []), config.get("web") or {}),
             "resenas": [{"nombre": nombre_publico(r["nombre"], cfg_fuentes.get(r.get("fuente"))), "url": r.get("url"), "nota": r.get("nota"), "fecha": r.get("fecha"),
                          **({"frase": r["frase"]} if r.get("frase") else {})}

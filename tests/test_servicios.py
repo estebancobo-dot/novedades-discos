@@ -208,3 +208,24 @@ def test_captcha_de_siteground_es_un_bloqueo():
     nav = Navegador(cargar_config(), RAIZ)
     pagina = '<html><head><meta http-equiv="refresh" content="0;/.well-known/sgcaptcha/?r=%2Ffeed%2F"></meta></head></html>'
     assert nav.es_bloqueo(202, pagina, {})
+
+
+def test_canciones_de_deezer_en_orden(tmp_path):
+    import json
+    from scraper.enriquecer import Extras
+
+    class Resp:
+        estado = 200
+        texto = json.dumps({"data": [
+            {"title": "Dos", "title_short": "Dos", "duration": 200, "track_position": 2, "disk_number": 1},
+            {"title": "Uno (Remastered)", "title_short": "Uno", "duration": 185, "track_position": 1, "disk_number": 1},
+            {"title": "Tres", "duration": 90, "track_position": 1, "disk_number": 2}]})
+
+    class Nav:
+        def get(self, url, acepta=None):
+            assert url.startswith("https://api.deezer.com/album/42/tracks")
+            return Resp()
+
+    ex = Extras(Nav(), {}, str(tmp_path / "c.json"))
+    assert ex.canciones_deezer(42) == [{"t": "Uno", "s": 185}, {"t": "Dos", "s": 200}, {"t": "Tres", "s": 90}]
+    assert ex.canciones_deezer(None) == []
