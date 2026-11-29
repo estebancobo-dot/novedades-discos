@@ -46,6 +46,14 @@ Si la sesión se corta, la siguiente empieza por aquí. Cada línea de "Hecho" e
   krautrock/experimental, indie e industrial). Editors, Los Bitchos, Echo & the Bunnymen y Neil Young sí estaban:
   eran fallos de comparación ("&", "and", "the"), ya corregidos con `util.clave_nombre`.
 
+- **Familia que solo pone la fuente (29-nov, propuesta para el usuario)**: 159 discos (4 %) están en una familia solo
+  porque los menciona una fuente de esa familia, aunque sus subgéneros sean de otra: blues 56, hard rock 51, country 45,
+  rock y metal 7. Unos tienen sentido (Iommi en hard rock, Jaren Johnston en country) y otros no (Bryan Adams o Twisted
+  Teens en country, Saint Vengeur en rock y metal). Regla posible: la familia de la fuente solo se añade si el disco no
+  tiene subgéneros claros (no frontera) de otra familia. Cambia la clasificación de muchos discos: decide el usuario.
+- **C20 estados de ánimo (29-nov, propuesta)**: solo 55 de 3.982 discos (1,4 %) traen etiquetas de ánimo en las fuentes
+  gratuitas (MusicBrainz, Bandcamp, Last.fm). No se puede sin inventar datos; propuesta: sacarlo de W7.
+
 ## Publicado en `main`
 
 - 28-nov-2026: petición #11 fusionada. Desde ahora **cada ejecución en GitHub valida todas las capas** (fases
