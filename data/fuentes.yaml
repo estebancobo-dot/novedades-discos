@@ -243,6 +243,7 @@ fuentes:
   activa: true                  # verificada el 21-nov; activada el 22-nov
   familia: country
   rol: resena
+  portada_rss: titulo      # la imagen de la entrada, solo si su archivo lleva el título del disco o "cover" (29-nov)
   lector: rss
   urls: [https://americanahighways.org/feed/]
   paginacion: {plantilla: "https://americanahighways.org/feed/?paged={n}", desde: 2, hasta: 40}
@@ -316,6 +317,7 @@ fuentes:
   familia: hardrock
   rol: resena
   frase_quitar: '^[^\[]{0,60}\[\s*Release date[^\]]*\]\s*'   # datos de ficha al principio del extracto
+  portada_rss: titulo      # la imagen de la entrada, solo si su archivo lleva el título del disco o "cover" (29-nov)
   lector: rss
   urls: [https://www.getreadytorock.me.uk/blog/feed/]
   paginacion: {plantilla: "https://www.getreadytorock.me.uk/blog/feed/?paged={n}", desde: 2, hasta: 60}
@@ -630,6 +632,7 @@ fuentes:
   rol: resena
   mixta: true
   frase_quitar: '^.*?\bAuthor:\s*(?:[^()]{0,40}\([^)]*\)|\S+(?:\s+\S+)?)\s*'   # datos de ficha al principio del extracto
+  portada_rss: titulo      # la imagen de la entrada, solo si su archivo lleva el título del disco o "cover" (29-nov)
   lector: rss
   urls: [https://www.regenmag.com/category/reviews/feed/]
   paginacion: {plantilla: "https://www.regenmag.com/category/reviews/feed/?paged={n}", desde: 2, hasta: 15}

@@ -18,7 +18,7 @@ from bs4 import BeautifulSoup
 
 from .html_texto import html_a_texto
 from .http import Bloqueado, Navegador, Prohibido
-from .util import limpiar, parse_fecha
+from .util import limpiar, normalizar, parse_fecha
 
 CAMPOS = ("artista", "titulo", "sello", "fecha", "genero", "tipo", "nota", "url", "portada", "extra", "anio", "pistas")
 
@@ -345,7 +345,7 @@ def leer_rss(nav, cfg, hoy, desde=None) -> ResultadoFuente:
                 if cfg.get("rol") == "resena":
                     it.frase = primera_frase(extracto, quitar=cfg.get("frase_quitar"), artista=it.artista, titulo=it.titulo)
                 if cfg.get("portada_rss") and not it.portada:
-                    it.portada = portada_de_rss(contenido + " " + (_txt(e, "description") or ""), cfg["portada_rss"])
+                    it.portada = portada_de_rss(contenido + " " + (_txt(e, "description") or ""), cfg["portada_rss"], it.titulo)
                 res.items.append(it)
                 break
         if _todo_antiguo(fechas_pag, desde):
@@ -394,19 +394,34 @@ _RX_METADATO = re.compile(r"(?i)^(rating|score|label|release[ds]?(?: date)?|out 
 
 # Cambia este número cuando cambie lo que los lectores sacan de cada entrada: las lecturas guardadas
 # (data/cache/lecturas/) dejan de valer y se vuelven a leer (2: frase de las reseñas).
-VERSION_LECTURA = 3          # 3: portada del RSS (portada_rss)
+VERSION_LECTURA = 4          # 3: portada del RSS (portada_rss); 4: regla "titulo"
 
 _RX_IMG = re.compile(r"""<img[^>]+src=["']([^"']+)["']""", re.I)
 _RX_CUADRADA = re.compile(r"-(\d{3,4})x\1\.(?:jpe?g|png|webp)(?:\?|$)", re.I)
 
 
-def portada_de_rss(html_entrada: str, regla) -> str | None:
+_RX_TAMANO_WP = re.compile(r"-\d{2,4}x\d{2,4}(?=\.(?:jpe?g|png|webp)(?:\?|$))", re.I)
+
+
+def _slug(texto: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", normalizar(texto or ""))
+
+
+def portada_de_rss(html_entrada: str, regla, titulo: str | None = None) -> str | None:
     """Primera imagen de la entrada del RSS como portada, solo en las fuentes donde se ha comprobado que es la
-    carátula (portada_rss en data/fuentes.yaml). Con "cuadrada", solo si el archivo es cuadrado (300x300…):
-    las fotos del grupo no suelen serlo."""
+    carátula (portada_rss en data/fuentes.yaml):
+      "cuadrada": solo si el archivo es cuadrado (300x300…): las fotos del grupo no suelen serlo;
+      "titulo":   solo si el nombre del archivo lleva el título del disco o "cover" (en estas webs la imagen
+                  destacada suele ser una foto del grupo); se usa la imagen original, no la miniatura."""
     for url in _RX_IMG.findall(html_entrada or ""):
         if regla == "cuadrada" and not _RX_CUADRADA.search(url):
             continue
+        if regla == "titulo":
+            archivo = _slug(url.rsplit("/", 1)[-1].split("?")[0])
+            t = _slug(titulo)
+            if not ((len(t) >= 4 and t in archivo) or "cover" in archivo):
+                continue
+            url = _RX_TAMANO_WP.sub("", url.split("?")[0])
         return re.sub(r"^http://", "https://", html.unescape(url))
     return None
 
