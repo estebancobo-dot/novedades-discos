@@ -139,3 +139,14 @@ def test_resenas_como_album_pesan_mas_que_el_tipo_de_deezer():
     d["resenas"].append({"fuente": "louder"})
     assert not descarta_tipo_deezer(d)                 # dos revistas lo reseñan como álbum
     assert not descarta_tipo_deezer({"deezer": {"tipo": "album"}, "resenas": []})
+
+
+def test_no_quedan_solo_subgeneros_frontera_si_hay_otro():
+    from collections import Counter
+    from scraper.clasificar import Taxonomia, clasificar_disco
+    from scraper.config import cargar_yaml
+    tax = Taxonomia(cargar_yaml("data/taxonomia.yaml"))
+    d = {"artista": "Temperance", "titulo": "Arcani", "etiquetas_originales": ["Power Metal", "Melodic Metal"],
+         "etiquetas_musicbrainz_bandcamp": ["power metal", "symphonic metal", "heavy metal"]}
+    subs = clasificar_disco(d, tax, {}, Counter(), {})["subgeneros"]
+    assert "power-metal" in subs and any(not tax.sub[s]["frontera"] for s in subs)

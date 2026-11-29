@@ -148,7 +148,14 @@ def clasificar_disco(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter
     # Un subgénero secundario necesita al menos esta parte del apoyo del principal: una etiqueta suelta
     # de MusicBrainz ("classic rock" en un disco de black metal) no basta (reglas.apoyo_minimo_relativo).
     tope = max(puntos.values(), default=0) * float(tax.reglas.get("apoyo_minimo_relativo", 0))
-    subs = [s for s, p in sorted(puntos.items(), key=lambda kv: (-kv[1], kv[0])) if p >= tope][:maxs]
+    orden = [s for s, _ in sorted(puntos.items(), key=lambda kv: (-kv[1], kv[0]))]
+    subs = [s for s in orden if puntos[s] >= tope][:maxs]
+    # si solo quedan subgéneros frontera (que no bastan para entrar), se conserva el mejor de los demás: en un
+    # disco de power metal, "heavy metal" dice a qué familia pertenece aunque tenga menos apoyo (Temperance, 29-nov)
+    if subs and all(tax.sub[s]["frontera"] for s in subs):
+        otro = next((s for s in orden if not tax.sub[s]["frontera"]), None)
+        if otro:
+            subs = (subs + [otro])[:maxs] if len(subs) < maxs else subs[:maxs - 1] + [otro]
     suman = set(tax.reglas.get("genericas_suman_familia") or [])
     return {"subgeneros": subs, "familias_genericas": sorted(familias_gen),
             "familias_suman": sorted(familias_gen_fuertes & suman), "puntos": dict(puntos)}
