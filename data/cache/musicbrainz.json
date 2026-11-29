@@ -11477,6 +11477,21 @@
 "nombre": "Metalite",
 "pais": "SE"
 },
+"art:1824309f-b00f-41af-a43d-fa11d4081b95": {
+"enlaces": {
+"apple": "https://music.apple.com/gb/artist/1288070224",
+"bandcamp": "https://karendioxx.bandcamp.com/",
+"deezer": "https://www.deezer.com/artist/10348138",
+"facebook": "https://www.facebook.com/karendioxx",
+"instagram": "https://www.instagram.com/karendioxx/",
+"qobuz": "https://open.qobuz.com/artist/8033499",
+"spotify": "https://open.spotify.com/artist/5VVMZArxuM1mO8Qny95inw"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "Karen Dió",
+"pais": "GB"
+},
 "art:18260998-920a-4aaa-b07d-903c3a06a975": {
 "enlaces": {
 "allmusic": "https://www.allmusic.com/artist/mn0004301015",
@@ -14906,6 +14921,43 @@
 "nombre": "Profane Elegy",
 "pais": "US"
 },
+"art:1ed91c01-85c1-4a68-b5c9-de8579761cbb": {
+"enlaces": {
+"apple": "https://music.apple.com/us/artist/1436297642",
+"bandcamp": "https://thisishyphen.bandcamp.com/",
+"deezer": "https://www.deezer.com/artist/367431552",
+"instagram": "https://www.instagram.com/thisishyphen/",
+"qobuz": "https://open.qobuz.com/artist/1087724",
+"spotify": "https://open.spotify.com/artist/2Ktr0i8RmKTMlBFuqhMkAi",
+"threads.com": "https://www.threads.com/@thisishyphen",
+"tidal": "https://tidal.com/artist/52473995",
+"twitter.com": "https://twitter.com/thisishyphen",
+"wikidata": "https://www.wikidata.org/wiki/Q135394765",
+"youtube": "https://www.youtube.com/channel/UCOYVPL7V2C-pcGpUsMTsQTw"
+},
+"etiquetas": [
+"hip hop",
+"alternative rap",
+"grime",
+"indie",
+"indie pop",
+"indie rap",
+"jungle",
+"punk",
+"punk rap",
+"rap"
+],
+"generos": [
+"hip hop",
+"grime",
+"indie pop",
+"jungle",
+"punk",
+"punk rap"
+],
+"nombre": "Hyphen",
+"pais": "GB"
+},
 "art:1eeab858-ce71-4caf-8231-288dfe5778f9": {
 "enlaces": {
 "apple": "https://music.apple.com/us/artist/1505504842",
@@ -16876,6 +16928,44 @@
 "generos": [],
 "nombre": "Lamar Williams Jr.",
 "pais": null
+},
+"art:2362c421-77e7-487a-9949-6b0642f60bd2": {
+"enlaces": {
+"amazon": "https://music.amazon.com/artists/B09T9CFJ2Z",
+"apple": "https://music.apple.com/de/artist/1611437131",
+"daisygrenade.com": "https://www.daisygrenade.com/",
+"deezer": "https://www.deezer.com/artist/161736542",
+"discogs": "https://www.discogs.com/artist/12931745",
+"genius.com": "https://genius.com/artists/Daisy-grenade",
+"instagram": "https://www.instagram.com/daisygrenade/",
+"last.fm": "https://www.last.fm/music/Daisy+Grenade",
+"patreon.com": "https://www.patreon.com/daisygrenademusic",
+"qobuz": "https://open.qobuz.com/artist/13039980",
+"rateyourmusic.com": "https://rateyourmusic.com/artist/daisy-grenade",
+"setlist.fm": "https://www.setlist.fm/setlists/daisy-grenade-1bfdc988.html",
+"soundcloud": "https://soundcloud.com/user-573936078",
+"spotify": "https://open.spotify.com/artist/3Pj6dfWTnH3sYHctX0EZMH",
+"submithub.com": "https://www.submithub.com/artist/daisy-grenade",
+"tidal": "https://tidal.com/artist/30848051",
+"tiktok.com": "https://www.tiktok.com/@daisygrenade.wav",
+"twitter.com": "https://twitter.com/daisygrenade",
+"youtube": "https://music.youtube.com/channel/UCo2B3I0_s4kYoRB7UbjjPOw"
+},
+"etiquetas": [
+"alternative pop",
+"bubblegrunge",
+"pop punk",
+"power pop",
+"rock"
+],
+"generos": [
+"alternative pop",
+"pop punk",
+"power pop",
+"rock"
+],
+"nombre": "Daisy Grenade",
+"pais": "US"
 },
 "art:237918fb-7e35-4078-be2d-133edf45bb5e": {
 "enlaces": {
@@ -20590,6 +20680,33 @@
 "nombre": "Albert Castiglia",
 "pais": "US"
 },
+"art:2a32acd3-3bef-4407-9309-c5e40583be13": {
+"enlaces": {
+"apple": "https://music.apple.com/gb/artist/1564758938",
+"deezer": "https://www.deezer.com/artist/3186741",
+"facebook": "https://www.facebook.com/profilerband",
+"instagram": "https://www.instagram.com/profilerband/",
+"qobuz": "https://open.qobuz.com/artist/858429",
+"spotify": "https://open.spotify.com/artist/3rIfGORYIxh2aBVnThX8Lo",
+"tidal": "https://tidal.com/artist/3560959",
+"twitter.com": "https://twitter.com/profilerband",
+"youtube": "https://www.youtube.com/channel/UCRkvOHvNcLNjI4khMuje7NQ"
+},
+"etiquetas": [
+"alternative metal",
+"nu metal",
+"djent",
+"metalcore"
+],
+"generos": [
+"alternative metal",
+"nu metal",
+"djent",
+"metalcore"
+],
+"nombre": "Profiler",
+"pais": "GB"
+},
 "art:2a38f039-c371-4b75-a4b1-91d18d2a8457": {
 "enlaces": {
 "allmusic": "https://www.allmusic.com/artist/mn0003751174",
@@ -22433,6 +22550,28 @@
 ],
 "nombre": "Wine Lips",
 "pais": "CA"
+},
+"art:2ddd5821-3605-4126-902d-034e6cb8f61b": {
+"enlaces": {
+"apple": "https://music.apple.com/gb/artist/1601998574",
+"deezer": "https://www.deezer.com/artist/154458052",
+"discogs": "https://www.discogs.com/artist/12394873",
+"facebook": "https://www.facebook.com/knifebride",
+"instagram": "https://www.instagram.com/weareknifebride/",
+"spotify": "https://open.spotify.com/artist/34THm21WWzzr69EetTmnVG",
+"tidal": "https://tidal.com/artist/29730810",
+"tiktok.com": "https://www.tiktok.com/@weareknifebride",
+"twitter.com": "https://twitter.com/knifebride",
+"youtube": "https://www.youtube.com/@knifebride5148"
+},
+"etiquetas": [
+"metalcore"
+],
+"generos": [
+"metalcore"
+],
+"nombre": "KNIFE BRIDE",
+"pais": "GB"
 },
 "art:2e26e262-740d-494d-adde-0c4953728aa1": {
 "enlaces": {
@@ -27953,6 +28092,82 @@
 ],
 "nombre": "Thy Catafalque",
 "pais": "HU"
+},
+"art:3798b104-01cb-484c-a3b0-56adc6399b80": {
+"enlaces": {
+"45cat.com": "https://www.45cat.com/artist/rage-against-the-machine",
+"allmusic": "https://www.allmusic.com/artist/mn0000863790",
+"amazon": "https://music.amazon.com/artists/B000XEE3CO",
+"apple": "https://itunes.apple.com/us/artist/id899409",
+"bandsintown.com": "https://www.bandsintown.com/a/26632",
+"bbc.co.uk": "https://www.bbc.co.uk/music/artists/3798b104-01cb-484c-a3b0-56adc6399b80",
+"catalogue.bnf.fr": "https://catalogue.bnf.fr/ark:/12148/cb139545324",
+"commons.wikimedia.org": "https://commons.wikimedia.org/wiki/File:Rage_Against_The_Machine.jpg",
+"d-nb.info": "https://d-nb.info/gnd/6071626-5",
+"deezer": "https://www.deezer.com/artist/113",
+"discogs": "https://www.discogs.com/artist/12212",
+"downrodeo.org": "http://downrodeo.org/",
+"facebook": "https://www.facebook.com/RATM",
+"genius.com": "https://genius.com/artists/Rage-against-the-machine",
+"hdtracks.com": "https://www.hdtracks.com/#/artist/Rage%20Against%20The%20Machine",
+"id.loc.gov": "http://id.loc.gov/authorities/names/no96052523",
+"imdb.com": "https://www.imdb.com/name/nm1500281/",
+"imvdb.com": "https://imvdb.com/n/rage-against-the-machine",
+"instagram": "https://www.instagram.com/rageagainstthemachine/",
+"jaxsta.com": "https://jaxsta.com/profile/b22bf933-e2f5-4a79-a978-48648505b938",
+"last.fm": "https://www.last.fm/music/Rage+Against+the+Machine",
+"livefans.jp": "https://www.livefans.jp/artists/2099",
+"metalmusicarchives.com": "https://www.metalmusicarchives.com/artist/rage-against-the-machine",
+"musicmoz.org": "http://musicmoz.org/Bands_and_Artists/R/Rage_Against_the_Machine/",
+"musik-sammler.de": "https://www.musik-sammler.de/artist/rage-against-the-machine/",
+"musixmatch.com": "https://www.musixmatch.com/artist/Rage-Against-the-Machine",
+"muzikum.eu": "http://muzikum.eu/en/122-5253/rage-against-the-machine/lyrics.html",
+"myspace.com": "https://myspace.com/ratm",
+"nme.com": "https://www.nme.com/wp-content/uploads/2016/10/rageagainst_machine_paphotos_L31-1-2.jpg",
+"play.google.com": "https://play.google.com/store/music/artist?id=Abuy4pzwb5hofjdk2greho6xcva",
+"purevolume.com": "http://www.purevolume.com/RageAgainstTheMachineOfficial",
+"qobuz": "https://www.qobuz.com/us-en/interpreter/rage-against-the-machine/155699",
+"rateyourmusic.com": "https://rateyourmusic.com/artist/rage-against-the-machine",
+"ratm.com": "http://www.ratm.com/",
+"ratm.tumblr.com": "http://ratm.tumblr.com/",
+"secondhandsongs.com": "https://secondhandsongs.com/artist/7170",
+"setlist.fm": "https://www.setlist.fm/setlists/rage-against-the-machine-bd68946.html",
+"songkick.com": "https://www.songkick.com/artists/470548",
+"soundcloud": "https://soundcloud.com/rageagainstthemachineofficial",
+"spirit-of-metal.com": "https://www.spirit-of-metal.com/en/band/Rage_Against_The_Machine",
+"spotify": "https://open.spotify.com/artist/2d0hyoQ5ynDBnkvAbJKORj",
+"tidal": "https://tidal.com/artist/741",
+"twitter.com": "https://twitter.com/ratm",
+"uk.7digital.com": "https://uk.7digital.com/artist/rage-against-the-machine",
+"us.napster.com": "https://us.napster.com/artist/rage-against-the-machine",
+"viaf.org": "http://viaf.org/viaf/135984986",
+"whosampled.com": "https://www.whosampled.com/Rage-Against-the-Machine/",
+"wikidata": "https://www.wikidata.org/wiki/Q72092",
+"worldcat.org": "https://www.worldcat.org/identities/lccn-no96052523",
+"youtube": "https://www.youtube.com/channel/UCFcytuxeGAHyM67L_nHDTIA"
+},
+"etiquetas": [
+"alternative metal",
+"rap metal",
+"funk metal",
+"rap rock",
+"alternative rock",
+"nu metal",
+"heavy metal",
+"metal"
+],
+"generos": [
+"alternative metal",
+"rap metal",
+"funk metal",
+"rap rock",
+"alternative rock",
+"nu metal",
+"heavy metal",
+"metal"
+],
+"nombre": "Rage Against the Machine",
+"pais": "US"
 },
 "art:37a17535-c62f-489b-ba75-bb2d0d0afb1e": {
 "enlaces": {
@@ -38338,6 +38553,23 @@
 "nombre": "Chamber",
 "pais": "US"
 },
+"art:4b82b47c-347d-4f3f-a33f-437dc077509b": {
+"enlaces": {
+"apple": "https://music.apple.com/us/artist/1504535615",
+"deezer": "https://www.deezer.com/artist/13187607",
+"facebook": "https://www.facebook.com/hailharpy",
+"instagram": "https://www.instagram.com/hailharpy/",
+"spotify": "https://open.spotify.com/artist/0fLFfyc0914STFxEyQHZhX",
+"tidal": "https://tidal.com/artist/9117598",
+"tiktok.com": "https://www.tiktok.com/@hailharpy",
+"twitter.com": "https://twitter.com/hailharpy",
+"youtube": "https://www.youtube.com/harpyhail"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "Harpy",
+"pais": "GB"
+},
 "art:4b98945e-a710-4f13-8bd1-6daa43fd1a5d": {
 "enlaces": {
 "apple": "https://music.apple.com/us/artist/993820394",
@@ -46670,6 +46902,20 @@
 "nombre": "Sideshow",
 "pais": "US"
 },
+"art:5b927650-a557-4615-be8d-cd41bced4eab": {
+"enlaces": {
+"apple": "https://music.apple.com/us/artist/1524030187",
+"bandcamp": "https://dinofcelestialbirds.bandcamp.com/",
+"discogs": "https://www.discogs.com/artist/11441687",
+"docb.co.uk": "https://docb.co.uk/",
+"spotify": "https://open.spotify.com/artist/6b91rmLZURcbwNnBRwerym",
+"youtube": "https://www.youtube.com/channel/UCGM-GLNakgXzhDWhYpLFmXg"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "Din of Celestial Birds",
+"pais": "GB"
+},
 "art:5b9ad184-22af-49ad-bbef-0ab534ecac9c": {
 "enlaces": {
 "altblkera.com": "http://www.altblkera.com/",
@@ -48294,6 +48540,70 @@
 "nombre": "Idle Threat",
 "pais": "US"
 },
+"art:5e5480be-eded-44ad-9c45-f6136ec2f5db": {
+"enlaces": {
+"45cat.com": "https://www.45cat.com/artist/reel-big-fish",
+"allmusic": "https://www.allmusic.com/artist/mn0000387095",
+"amazon": "https://www.amazon.com/-/e/B000AP8K5C",
+"apple": "https://itunes.apple.com/us/artist/id1614216",
+"bandsintown.com": "https://www.bandsintown.com/a/3758382",
+"bbc.co.uk": "https://www.bbc.co.uk/music/artists/5e5480be-eded-44ad-9c45-f6136ec2f5db",
+"catalogue.bnf.fr": "https://catalogue.bnf.fr/ark:/12148/cb14259462x",
+"commons.wikimedia.org": "https://commons.wikimedia.org/wiki/File:Reel_Big_Fish_live_in_Santa_Cruz.jpg",
+"deezer": "https://www.deezer.com/artist/2115",
+"discogs": "https://www.discogs.com/artist/165426",
+"facebook": "https://www.facebook.com/ReelBigFish",
+"genius.com": "https://genius.com/artists/Reel-big-fish",
+"id.loc.gov": "http://id.loc.gov/authorities/names/no97069023",
+"imdb.com": "https://www.imdb.com/name/nm1379342/",
+"imvdb.com": "https://imvdb.com/n/reel-big-fish",
+"instagram": "https://www.instagram.com/reelbigfish/",
+"junodownload.com": "https://www.junodownload.com/artists/Reel+Big+Fish/releases/",
+"last.fm": "https://www.last.fm/music/Reel+Big+Fish",
+"musicmoz.org": "https://musicmoz.org/Bands_and_Artists/R/Reel_Big_Fish/",
+"musik-sammler.de": "http://www.musik-sammler.de/artist/17632",
+"musixmatch.com": "https://www.musixmatch.com/artist/Reel-Big-Fish",
+"muzikum.eu": "https://muzikum.eu/en/122-20075/reel-big-fish/lyrics.html",
+"myspace.com": "https://myspace.com/thereelbigfish",
+"pandora.com": "https://www.pandora.com/reel-big-fish",
+"pirate-punk.net": "https://www.pirate-punk.net/groupe-musique-punk/?band=Reel%20Big%20Fish",
+"play.google.com": "https://play.google.com/store/music/artist?id=As6ipwfqbojl5yoapk3t5xklfvq",
+"punk-lyrics.net": "https://www.punk-lyrics.net/band/reel-big-fish",
+"qobuz": "https://open.qobuz.com/artist/211214",
+"rateyourmusic.com": "https://rateyourmusic.com/artist/reel_big_fish",
+"reel-big-fish.com": "http://www.reel-big-fish.com/",
+"secondhandsongs.com": "https://secondhandsongs.com/artist/1393",
+"setlist.fm": "https://www.setlist.fm/setlists/reel-big-fish-63d68a2b.html",
+"songkick.com": "https://www.songkick.com/artists/202474",
+"soundcloud": "https://soundcloud.com/reelbigfish",
+"spirit-of-rock.com": "https://www.spirit-of-rock.com/en/band/Reel_Big_Fish",
+"spotify": "https://open.spotify.com/artist/3bXhZFreBJF4QDUUiMmtZW",
+"tidal": "https://tidal.com/artist/5254",
+"twitter.com": "https://twitter.com/reelbigfish",
+"uk.7digital.com": "https://uk.7digital.com/artist/reel-big-fish",
+"us.napster.com": "https://us.napster.com/artist/reel-big-fish",
+"viaf.org": "http://viaf.org/viaf/133951272",
+"web.archive.org": "https://web.archive.org/web/19981202130234/http://members.tripod.com/~meghan_c/skatanic.html",
+"whosampled.com": "https://www.whosampled.com/Reel-Big-Fish/",
+"wikidata": "https://www.wikidata.org/wiki/Q665979",
+"worldcat.org": "https://www.worldcat.org/identities/lccn-no97069023",
+"youtube": "https://www.youtube.com/channel/UCjO8iiof-PPyNHRSRJeKclw"
+},
+"etiquetas": [
+"ska",
+"ska punk",
+"punk",
+"third wave ska"
+],
+"generos": [
+"ska",
+"ska punk",
+"punk",
+"third wave ska"
+],
+"nombre": "Reel Big Fish",
+"pais": "US"
+},
 "art:5e61d13b-4aac-4508-94c2-6fb2111e502c": {
 "enlaces": {
 "bandcamp": "https://maladieband.bandcamp.com/",
@@ -49339,6 +49649,86 @@
 ],
 "nombre": "The Snuts",
 "pais": "GB"
+},
+"art:606bf117-494f-4864-891f-09d63ff6aa4b": {
+"enlaces": {
+"allmusic": "https://www.allmusic.com/artist/mn0000175992",
+"amazon": "https://music.amazon.com/artists/B000QKC46W",
+"apple": "https://music.apple.com/us/artist/16252655",
+"bandcamp": "https://riseagainst.bandcamp.com/",
+"bandsintown.com": "https://www.bandsintown.com/a/118",
+"bbc.co.uk": "https://www.bbc.co.uk/music/artists/606bf117-494f-4864-891f-09d63ff6aa4b",
+"beatport.com": "https://www.beatport.com/artist/rise-against/1333267",
+"catalogue.bnf.fr": "https://catalogue.bnf.fr/ark:/12148/cb14630692h",
+"cdjapan.co.jp": "https://www.cdjapan.co.jp/person/700144792",
+"commons.wikimedia.org": "https://commons.wikimedia.org/wiki/File:2018_RiP_-_Rise_Against_-_by_2eight_-_8SC7354.jpg",
+"d-nb.info": "https://d-nb.info/gnd/10328222-1",
+"deezer": "https://www.deezer.com/artist/3566",
+"discogs": "https://www.discogs.com/artist/263017",
+"facebook": "https://www.facebook.com/riseagainst",
+"genius.com": "https://genius.com/artists/Rise-against",
+"id.loc.gov": "http://id.loc.gov/authorities/names/no2004117492",
+"idref.fr": "https://www.idref.fr/15816704X",
+"imdb.com": "https://www.imdb.com/name/nm2896478/",
+"imvdb.com": "https://imvdb.com/n/rise-against",
+"instagram": "https://www.instagram.com/riseagainst/",
+"last.fm": "https://www.last.fm/music/Rise+Against",
+"livefans.jp": "https://www.livefans.jp/artists/3548",
+"maniadb.com": "http://www.maniadb.com/artist/135230",
+"mora.jp": "https://mora.jp/artist/18785/",
+"musik-sammler.de": "https://www.musik-sammler.de/artist/16680/",
+"musixmatch.com": "https://www.musixmatch.com/artist/Rise-Against",
+"muziekweb.nl": "https://www.muziekweb.nl/Link/M00000143210/POPULAR/",
+"muzikum.eu": "http://muzikum.eu/en/122-6084/rise-against/lyrics.html",
+"myspace.com": "https://myspace.com/riseagainst",
+"ototoy.jp": "https://ototoy.jp/_/default/a/2101577",
+"play.google.com": "https://play.google.com/store/music/artist?id=Aaxlrhkily2mgbnszrptp3cywxi",
+"punk-lyrics.net": "https://www.punk-lyrics.net/band/rise-against",
+"purevolume.com": "http://www.purevolume.com/riseagainst",
+"qobuz": "https://www.qobuz.com/us-en/interpreter/_/63511",
+"rateyourmusic.com": "https://rateyourmusic.com/artist/rise_against",
+"riseagainst.com": "https://www.riseagainst.com/",
+"riseagainst.tumblr.com": "https://riseagainst.tumblr.com/",
+"secondhandsongs.com": "https://secondhandsongs.com/artist/23996",
+"setlist.fm": "https://www.setlist.fm/setlists/wd-6bd68a0e.html",
+"songkick.com": "https://www.songkick.com/artists/280768",
+"soundcloud": "https://soundcloud.com/rise-against-official",
+"spirit-of-rock.com": "https://www.spirit-of-rock.com/en/band/Rise_Against",
+"spotify": "https://open.spotify.com/artist/6Wr3hh341P84m3EI8qdn9O",
+"tidal": "https://tidal.com/artist/25016",
+"twitter.com": "https://twitter.com/riseagainst",
+"us.7digital.com": "https://us.7digital.com/artist/rise-against",
+"us.napster.com": "https://us.napster.com/artist/rise-against",
+"viaf.org": "http://viaf.org/viaf/131683325",
+"whosampled.com": "https://www.whosampled.com/Rise-Against/",
+"wikidata": "https://www.wikidata.org/wiki/Q246352",
+"worldcat.org": "https://www.worldcat.org/identities/lccn-no2004117492",
+"youtube": "https://www.youtube.com/channel/UChMKB2AHNpeuWhalpRYhUaw"
+},
+"etiquetas": [
+"melodic hardcore",
+"punk rock",
+"rock",
+"hardcore punk",
+"punk",
+"pop punk",
+"alternative/indie rock",
+"pop",
+"post-hardcore",
+"punk revival"
+],
+"generos": [
+"melodic hardcore",
+"punk rock",
+"rock",
+"hardcore punk",
+"punk",
+"pop punk",
+"pop",
+"post-hardcore"
+],
+"nombre": "Rise Against",
+"pais": "US"
 },
 "art:60707f43-e919-4704-a3eb-1654aadb56e4": {
 "enlaces": {
@@ -65828,6 +66218,25 @@
 "nombre": "Wire",
 "pais": "GB"
 },
+"art:7f2b6721-2d04-40e6-b442-47c0c092fcfb": {
+"enlaces": {
+"apple": "https://music.apple.com/au/artist/1654177746",
+"deezer": "https://www.deezer.com/artist/1346408",
+"facebook": "https://www.facebook.com/splitdogsofficial",
+"instagram": "https://www.instagram.com/splitdogs/",
+"spotify": "https://open.spotify.com/artist/2knguAkuatcKmqXZkBxaLs",
+"tidal": "https://tidal.com/artist/5650624",
+"youtube": "https://www.youtube.com/channel/UC5tMLd_n8zN0s55xR_gfqWA"
+},
+"etiquetas": [
+"punk"
+],
+"generos": [
+"punk"
+],
+"nombre": "Split Dogs",
+"pais": "GB"
+},
 "art:7f378f19-4686-41aa-b83e-3df359ae1578": {
 "enlaces": {
 "apple": "https://itunes.apple.com/us/artist/id3677919",
@@ -75146,6 +75555,35 @@
 "nombre": "CR & The White Lights",
 "pais": "US"
 },
+"art:903ff483-2a41-4246-ac6f-3949a0dd6a4a": {
+"enlaces": {
+"apple": "https://music.apple.com/us/artist/1194077299",
+"bandcamp": "https://likerosesca.bandcamp.com/",
+"boomplay.com": "https://www.boomplay.com/artists/29615365",
+"deezer": "https://www.deezer.com/artist/11686157",
+"discogs": "https://www.discogs.com/artist/6598261",
+"facebook": "https://www.facebook.com/likerosesca",
+"instagram": "https://www.instagram.com/likerosesca/",
+"last.fm": "https://www.last.fm/music/Like+Roses",
+"play.anghami.com": "https://play.anghami.com/artist/12272979",
+"qobuz": "https://open.qobuz.com/artist/6251088",
+"setlist.fm": "https://www.setlist.fm/setlists/like-roses-5bfd4300.html",
+"soundcloud": "https://soundcloud.com/likerosesca",
+"spotify": "https://open.spotify.com/artist/2LbjkSCAPUYlxcZWsNQvcI",
+"tidal": "https://tidal.com/artist/8431170",
+"tiktok.com": "https://www.tiktok.com/@likerosesca",
+"twitter.com": "https://twitter.com/likerosesca",
+"youtube": "https://www.youtube.com/channel/UCQ9dfzvhqvpotpnAmQdUtug"
+},
+"etiquetas": [
+"pop punk"
+],
+"generos": [
+"pop punk"
+],
+"nombre": "Like Roses",
+"pais": "US"
+},
 "art:904cc1c8-021e-45ac-bbe9-95c01a1f8099": {
 "enlaces": {
 "allmusic": "https://www.allmusic.com/artist/mn0000107259",
@@ -81666,6 +82104,19 @@
 ],
 "nombre": "Aaron Hibell",
 "pais": "GB"
+},
+"art:9d25a093-ae7e-460e-af32-138d13c87f30": {
+"enlaces": {
+"apple": "https://music.apple.com/gb/artist/1854062158",
+"bandcamp": "https://jaggedcity.bandcamp.com/",
+"deezer": "https://www.deezer.com/artist/357043452",
+"spotify": "https://open.spotify.com/artist/0wETtWQwCBtOiINpLiCpI5",
+"tidal": "https://tidal.com/artist/70039555"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "Jagged City",
+"pais": null
 },
 "art:9d337863-5331-40ab-b861-b61b0dc70346": {
 "enlaces": {
@@ -97806,6 +98257,25 @@
 "nombre": "Liam Hayes",
 "pais": "US"
 },
+"art:bb3be057-aaab-4fda-950f-20ffa73b3343": {
+"enlaces": {
+"apple": "https://music.apple.com/gb/artist/1519791411",
+"bandcamp": "https://bruisecontrol.bandcamp.com/",
+"bruisecontrol.uk": "http://www.bruisecontrol.uk/",
+"deezer": "https://www.deezer.com/artist/96909432",
+"discogs": "https://www.discogs.com/artist/11047457",
+"spotify": "https://open.spotify.com/artist/4jz9bmizJTVIjhWeZqF2u9",
+"tidal": "https://tidal.com/artist/19908215"
+},
+"etiquetas": [
+"punk"
+],
+"generos": [
+"punk"
+],
+"nombre": "Bruise Control",
+"pais": "GB"
+},
 "art:bb42687a-696d-4185-ae91-4331fcb78e2f": {
 "enlaces": {
 "apple": "https://itunes.apple.com/mx/artist/id1441603197",
@@ -103249,6 +103719,36 @@
 "nombre": "Ayra Starr",
 "pais": "NG"
 },
+"art:c4ac8ca3-2c06-48b7-b57f-116f3c8e0982": {
+"enlaces": {
+"allmusic": "https://www.allmusic.com/artist/mn0003823722",
+"amazon": "https://music.amazon.de/artists/B07P6DJ3LC",
+"apple": "https://itunes.apple.com/de/artist/id1462415733",
+"bandcamp": "https://mimibarks.bandcamp.com/",
+"bandsintown.com": "https://www.bandsintown.com/a/15491412",
+"deezer": "https://www.deezer.com/artist/60891852",
+"discogs": "https://www.discogs.com/artist/7056607",
+"facebook": "https://www.facebook.com/mimibarksofficial",
+"genius.com": "https://genius.com/artists/Mimi-barks",
+"instagram": "https://www.instagram.com/mimibarks/",
+"last.fm": "https://www.last.fm/music/Mimi+Barks",
+"mimibarks.com": "https://mimibarks.com/",
+"rateyourmusic.com": "https://rateyourmusic.com/artist/mimi-barks",
+"setlist.fm": "https://www.setlist.fm/setlists/mimi-barks-4bf15f0e.html",
+"songkick.com": "https://www.songkick.com/artists/10195095",
+"soundcloud": "https://soundcloud.com/mimibarks",
+"spotify": "https://open.spotify.com/artist/5A4P1UOSqbSvJKoi3VYlCC",
+"tidal": "https://tidal.com/artist/15127066",
+"tiktok.com": "https://www.tiktok.com/@mimibarksofficial",
+"twitter.com": "https://twitter.com/mimi_barks",
+"wikidata": "https://www.wikidata.org/wiki/Q116508790",
+"youtube": "https://www.youtube.com/mimibarksofficial"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "Mimi Barks",
+"pais": "DE"
+},
 "art:c4bca220-3ff3-4ea7-b8c2-ca368d328206": {
 "enlaces": {
 "discogs": "https://www.discogs.com/artist/544995",
@@ -104184,6 +104684,20 @@
 ],
 "nombre": "Lucid Express",
 "pais": "HK"
+},
+"art:c666e81c-60af-4ee7-84d8-65d288929972": {
+"enlaces": {
+"apple": "https://music.apple.com/us/artist/1570893967",
+"bandcamp": "https://prodigal.bandcamp.com/",
+"facebook": "https://www.facebook.com/prodigalofficialuk",
+"instagram": "https://www.instagram.com/prodigal.official/",
+"spotify": "https://open.spotify.com/artist/1WxF7GNIdVk1GCIYJlZndz",
+"tiktok.com": "https://www.tiktok.com/@prodigal.official"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "Prodigal",
+"pais": "GB"
 },
 "art:c67b9764-3d1f-4ccc-ad1d-0fa796227211": {
 "enlaces": {
@@ -109832,6 +110346,25 @@
 "nombre": "Heavenly",
 "pais": "GB"
 },
+"art:d1b37fb5-ad99-4b8d-9d7b-b01b307602b6": {
+"enlaces": {
+"allmusic": "https://www.allmusic.com/artist/mn0004520591",
+"apple": "https://music.apple.com/gb/artist/1449956635",
+"bandcamp": "https://venusgrrrls.bandcamp.com/",
+"deezer": "https://www.deezer.com/artist/57816552",
+"discogs": "https://www.discogs.com/artist/8602335",
+"facebook": "https://www.facebook.com/VENUSGRRRLS",
+"instagram": "https://www.instagram.com/VENUSGRRRLS/",
+"last.fm": "https://www.last.fm/music/VENUS+GRRRLS",
+"spotify": "https://open.spotify.com/artist/3ZmtxfuEtTsKgKEiM42jQ9",
+"tidal": "https://tidal.com/artist/10870882",
+"youtube": "https://www.youtube.com/channel/UCBNuSbk021NFWIgq2s_1TEA/videos"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "Venus Grrrls",
+"pais": "GB"
+},
 "art:d1be165c-1d8f-462f-8b7f-faa3ef1ac7ce": {
 "enlaces": {
 "deezer": "https://www.deezer.com/artist/6585281",
@@ -111485,6 +112018,24 @@
 "generos": [],
 "nombre": ":10:",
 "pais": "US"
+},
+"art:d5a64411-6702-4534-a057-9f78bb971298": {
+"enlaces": {
+"apple": "https://music.apple.com/gb/artist/1291472335",
+"bandcamp": "https://atlasnorthcore.bandcamp.com/",
+"deezer": "https://www.deezer.com/artist/13974455",
+"discogs": "https://www.discogs.com/artist/7346854",
+"facebook": "https://www.facebook.com/atlasfin",
+"instagram": "https://www.instagram.com/atlasfin/",
+"rateyourmusic.com": "https://rateyourmusic.com/artist/atlas-7",
+"spotify": "https://open.spotify.com/artist/33BnCqtsMZSw7LlPBwzmmH",
+"tidal": "https://tidal.com/artist/3512226",
+"twitter.com": "https://twitter.com/atlasnorthcore"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "Atlas",
+"pais": "FI"
 },
 "art:d5c1310e-5526-47c9-8530-9cc0af291631": {
 "enlaces": {
@@ -115327,6 +115878,26 @@
 ],
 "nombre": "YOASOBI",
 "pais": "JP"
+},
+"art:df6d66a6-de70-4716-9d4d-7eec4f1eeedd": {
+"enlaces": {
+"apple": "https://music.apple.com/gb/artist/1835007420",
+"bandcamp": "https://thehowlinguk.bandcamp.com/",
+"deezer": "https://www.deezer.com/artist/342599041",
+"facebook": "https://www.facebook.com/thehowlinguk",
+"instagram": "https://www.instagram.com/thehowlinguk/",
+"qobuz": "https://open.qobuz.com/artist/6493556",
+"spotify": "https://open.spotify.com/artist/0HL1swN2NXX8BmvIDsO3iJ",
+"thehowling.uk": "http://thehowling.uk/",
+"tidal": "https://tidal.com/artist/65802117",
+"tiktok.com": "https://www.tiktok.com/@thehowlinguk",
+"twitter.com": "https://twitter.com/thehowlinguk",
+"youtube": "https://www.youtube.com/@thehowlinguk"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "THE HOWLING",
+"pais": "GB"
 },
 "art:df765d93-621c-437f-99fe-fda9e135f89a": {
 "enlaces": {
@@ -130073,6 +130644,23 @@
 "nombre": "Tazer",
 "pais": "NO"
 },
+"art:fc077754-88b4-4ec9-a745-0b86de94a399": {
+"enlaces": {
+"apple": "https://music.apple.com/gb/artist/547414761",
+"bandsintown.com": "https://www.bandsintown.com/a/817630",
+"facebook": "https://www.facebook.com/gallusareaband",
+"instagram": "https://www.instagram.com/gallusareaband/",
+"last.fm": "https://www.last.fm/music/Gallus",
+"songkick.com": "https://www.songkick.com/artists/4610418",
+"soundcloud": "https://soundcloud.com/gallusareaband",
+"spotify": "https://open.spotify.com/artist/3DTAfcWpBw0deOabOAtNVC",
+"twitter.com": "https://twitter.com/gallusareaband"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "Gallus",
+"pais": "GB"
+},
 "art:fc4706e3-f4ca-4a24-86c9-db8c4aa93b89": {
 "enlaces": {
 "apple": "https://music.apple.com/us/artist/282427024",
@@ -139782,6 +140370,32 @@
 "tipos_secundarios": [],
 "titulo": "Thanatos"
 },
+"rg:atlas|sunder": {
+"artista": "Atlas",
+"artistas_id": [
+"d5a64411-6702-4534-a057-9f78bb971298"
+],
+"enlaces": {
+"apple": "https://music.apple.com/jp/album/1855890377",
+"discogs": "https://www.discogs.com/release/36596773",
+"tidal": "https://tidal.com/album/475516055"
+},
+"fecha_release": "2026-02-20",
+"idioma": "eng",
+"pais": "FI",
+"pistas": 8,
+"portada": "https://coverartarchive.org/release-group/dda99c8b-feb7-4230-a065-2c01df236d7e/front-250",
+"primera_fecha": "2026-02-20",
+"puntuacion": 1.02,
+"release": "dd5320ea-3e1b-4343-a45d-f29e82d7fdbf",
+"rg": "dda99c8b-feb7-4230-a065-2c01df236d7e",
+"sellos": [
+"Odyssey Music Network"
+],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Sunder"
+},
 "rg:atomic aggressor|occult forces": {
 "artista": "Atomic Aggressor",
 "artistas_id": [
@@ -146608,6 +147222,9 @@
 "tipos_secundarios": [],
 "titulo": "Sunk Cost Fantasy"
 },
+"rg:blush puppy|here you dream": {
+"no_encontrado": "2026-11-29"
+},
 "rg:blush response|ego death": {
 "artista": "Blush Response",
 "artistas_id": [
@@ -149132,6 +149749,31 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Feels Good to Me"
+},
+"rg:bruise control|bruise control": {
+"artista": "Bruise Control",
+"artistas_id": [
+"bb3be057-aaab-4fda-950f-20ffa73b3343"
+],
+"enlaces": {
+"bandcamp": "https://bruisecontrol.bandcamp.com/album/bruise-control-2",
+"discogs": "https://www.discogs.com/release/36669763"
+},
+"fecha_release": "2026-02-20",
+"idioma": "eng",
+"pais": "GB",
+"pistas": 11,
+"portada": "https://coverartarchive.org/release-group/c60614e3-c427-46c8-ab5d-34d85ce466ec/front-250",
+"primera_fecha": "2026-02-20",
+"puntuacion": 1.02,
+"release": "fa6c2dd1-9610-4c42-a787-fb0318f135ce",
+"rg": "c60614e3-c427-46c8-ab5d-34d85ce466ec",
+"sellos": [
+"[no label]"
+],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Bruise Control"
 },
 "rg:bruiser wolf|push and paint": {
 "artista": "Bruiser Wolf & Sheefy McFly",
@@ -156833,6 +157475,30 @@
 "tipos_secundarios": [],
 "titulo": "Sidings"
 },
+"rg:crawlers|live with this": {
+"artista": "Crawlers",
+"artistas_id": [
+"7cc097d9-4799-4cb0-8783-4e0908196023"
+],
+"enlaces": {
+"spotify": "https://open.spotify.com/album/4y8xyAseblFCHENTel6i2U"
+},
+"fecha_release": "2026-11-13",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 4,
+"portada": "https://coverartarchive.org/release-group/02bdb023-f432-4565-aef9-b8b41d317f39/front-250",
+"primera_fecha": "2026-11-13",
+"puntuacion": 1.01,
+"release": "f3687395-607b-4cea-bb24-9f8866284a20",
+"rg": "02bdb023-f432-4565-aef9-b8b41d317f39",
+"sellos": [
+"Nettwerk"
+],
+"tipo": "EP",
+"tipos_secundarios": [],
+"titulo": "LIVE WITH THIS"
+},
 "rg:crawlers|turn off the tv": {
 "artista": "Crawlers",
 "artistas_id": [
@@ -158632,6 +159298,34 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "In Endless Awe & Agony"
+},
+"rg:daisy grenade|so much to say": {
+"artista": "Daisy Grenade",
+"artistas_id": [
+"2362c421-77e7-487a-9949-6b0642f60bd2"
+],
+"enlaces": {
+"apple": "https://music.apple.com/us/album/1893405440",
+"discogs": "https://www.discogs.com/release/750836",
+"spotify": "https://open.spotify.com/prerelease/4mQT7CYL30bZ7ICVHJo8Mk",
+"tidal": "https://tidal.com/album/524023421"
+},
+"fecha_release": "2026-05-15",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 5,
+"portada": "https://coverartarchive.org/release-group/d467bef8-3f16-4fb1-bf3d-3ef74239dd09/front-250",
+"primera_fecha": "2026-05-15",
+"puntuacion": 1.01,
+"release": "34a0556f-eadb-4364-80c0-b4d85db0bc5f",
+"rg": "d467bef8-3f16-4fb1-bf3d-3ef74239dd09",
+"sellos": [
+"DCD2",
+"Fueled by Ramen"
+],
+"tipo": "EP",
+"tipos_secundarios": [],
+"titulo": "So Much To Say"
 },
 "rg:dale hawkins|forbidden love 1961 1962": {
 "no_encontrado": "2026-11-29"
@@ -163661,6 +164355,31 @@
 "tipos_secundarios": [],
 "titulo": "Grand Serpent Rising"
 },
+"rg:din of celestial birds|takeoffs and landings": {
+"artista": "Din of Celestial Birds",
+"artistas_id": [
+"5b927650-a557-4615-be8d-cd41bced4eab"
+],
+"enlaces": {
+"bsmrocks.com": "https://bsmrocks.com/products/din-of-celestial-birds-takeoffs-landings?variant=56764468658556",
+"discogs": "https://www.discogs.com/release/38244849"
+},
+"fecha_release": "2026-08-07",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 8,
+"portada": "https://coverartarchive.org/release-group/8cd5869b-4346-4b80-a30d-2ab7b392c92b/front-250",
+"primera_fecha": "2026-08-07",
+"puntuacion": 1.02,
+"release": "fc3bcd35-cd5f-4844-a5b1-ff3aeeb55d89",
+"rg": "8cd5869b-4346-4b80-a30d-2ab7b392c92b",
+"sellos": [
+"Big Scary Monsters"
+],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Takeoffs & Landings"
+},
 "rg:dingo|nightwire": {
 "artista": "Dingo",
 "artistas_id": [
@@ -167334,6 +168053,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Things No Machine Could Ever Understand"
+},
+"rg:ed obrien radiohead|blue morpho": {
+"no_encontrado": "2026-11-29"
 },
 "rg:ed obrien|blue morpho": {
 "artista": "Ed O’Brien",
@@ -173832,6 +174554,9 @@
 "rg:fleetwood mac|greatest hits deluxe edition": {
 "no_encontrado": "2026-11-29"
 },
+"rg:flesh creep|glimmer": {
+"no_encontrado": "2026-11-29"
+},
 "rg:flesh field digitally|on enmity": {
 "no_encontrado": "2026-11-29"
 },
@@ -176638,6 +177363,28 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "What Planet Are You From?"
+},
+"rg:gallus|life is bliss": {
+"artista": "Gallus",
+"artistas_id": [
+"fc077754-88b4-4ec9-a745-0b86de94a399"
+],
+"enlaces": {},
+"fecha_release": "2026-09-25",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 12,
+"portada": null,
+"primera_fecha": "2026-09-25",
+"puntuacion": 1.02,
+"release": "15a11e25-00f3-44d5-a137-a7ec3cf72bec",
+"rg": "b4474939-1b03-42e4-8de5-2b65c393f42e",
+"sellos": [
+"Marshall Records"
+],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Life Is Bliss"
 },
 "rg:galvanist|silence between stars": {
 "artista": "Galvanist",
@@ -183156,6 +183903,31 @@
 "rg:harmony in my head|music that inspired the genius of brian wilson": {
 "no_encontrado": "2026-11-29"
 },
+"rg:harpy|vii": {
+"artista": "Harpy",
+"artistas_id": [
+"4b82b47c-347d-4f3f-a33f-437dc077509b"
+],
+"enlaces": {
+"apple": "https://music.apple.com/gb/album/1846803706",
+"deezer": "https://www.deezer.com/album/839636052",
+"spotify": "https://open.spotify.com/album/1KNdnT8DfBpSGi7KudZgn7",
+"tidal": "https://tidal.com/album/467550237"
+},
+"fecha_release": "2025-11-28",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 7,
+"portada": "https://coverartarchive.org/release-group/7e44f4bb-4b35-4625-b9e8-2caa6dce4e8b/front-250",
+"primera_fecha": "2025-11-28",
+"puntuacion": 1.01,
+"release": "f6c7b7e3-2232-45d1-94b8-42d4e2087188",
+"rg": "7e44f4bb-4b35-4625-b9e8-2caa6dce4e8b",
+"sellos": [],
+"tipo": "EP",
+"tipos_secundarios": [],
+"titulo": "VII"
+},
 "rg:harrell davenport|young rell": {
 "artista": "Harrell \"Young Rell\" Davenport",
 "artistas_id": [
@@ -183758,6 +184530,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "MMM"
+},
+"rg:headsend|delicate balance": {
+"no_encontrado": "2026-11-29"
 },
 "rg:heart of the serpent|unraveling": {
 "artista": "Heart of the Serpent",
@@ -185848,6 +186623,26 @@
 "tipos_secundarios": [],
 "titulo": "Strange Life"
 },
+"rg:howling|salvo": {
+"artista": "THE HOWLING",
+"artistas_id": [
+"df6d66a6-de70-4716-9d4d-7eec4f1eeedd"
+],
+"enlaces": {},
+"fecha_release": "2026-06-26",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 5,
+"portada": "https://coverartarchive.org/release-group/02b9133e-282a-4e52-8b5c-c79f118bc563/front-250",
+"primera_fecha": "2026-06-26",
+"puntuacion": 1.01,
+"release": "ff63b805-e72d-46bc-a3fe-17a3de3cb062",
+"rg": "02b9133e-282a-4e52-8b5c-c79f118bc563",
+"sellos": [],
+"tipo": "EP",
+"tipos_secundarios": [],
+"titulo": "Salvo"
+},
 "rg:hoy|getting closer": {
 "no_encontrado": "2026-11-29"
 },
@@ -186357,6 +187152,34 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Elysia"
+},
+"rg:hyphen|here to stay": {
+"artista": "Hyphen",
+"artistas_id": [
+"1ed91c01-85c1-4a68-b5c9-de8579761cbb"
+],
+"enlaces": {
+"apple": "https://music.apple.com/gb/album/6823950103",
+"deezer": "https://www.deezer.com/album/1124034052",
+"qobuz": "https://www.qobuz.com/gb-en/album/here-to-stay-hyphen/c9a9b77eine1y",
+"spotify": "https://open.spotify.com/album/6HX7jDHeczKqfw8bIjUI87",
+"tidal": "https://tidal.com/album/570731846"
+},
+"fecha_release": "2026-11-20",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 6,
+"portada": "https://coverartarchive.org/release-group/5f6c7644-122d-46da-8b05-8a2a7f1f0e27/front-250",
+"primera_fecha": "2026-11-20",
+"puntuacion": 1.01,
+"release": "eb1d3050-686b-4c02-9705-1ee0687e70b3",
+"rg": "5f6c7644-122d-46da-8b05-8a2a7f1f0e27",
+"sellos": [
+"Hyphen Music"
+],
+"tipo": "EP",
+"tipos_secundarios": [],
+"titulo": "Here to Stay"
 },
 "rg:hypno5e|trame noire": {
 "artista": "Hypno5e",
@@ -189127,6 +189950,34 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "THAT’S SHOWBIZ BABY!"
+},
+"rg:jagged city|there are more of us always": {
+"artista": "Jagged City",
+"artistas_id": [
+"9d25a093-ae7e-460e-af32-138d13c87f30"
+],
+"enlaces": {
+"apple": "https://music.apple.com/us/album/1854062157",
+"bandcamp": "https://jaggedcity.bandcamp.com/album/there-are-more-of-us-always",
+"deezer": "https://www.deezer.com/album/859517912",
+"spotify": "https://open.spotify.com/album/24IjSCUVfovltH1DoLI7mR",
+"tidal": "https://tidal.com/album/475177181"
+},
+"fecha_release": "2026-01-30",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 7,
+"portada": "https://coverartarchive.org/release-group/f4081f6e-64d8-4b7a-bf93-fb50fa0dd00f/front-250",
+"primera_fecha": "2026-01-30",
+"puntuacion": 1.01,
+"release": "06f53ddb-48f5-4c9a-b285-b4ec0a0fe940",
+"rg": "f4081f6e-64d8-4b7a-bf93-fb50fa0dd00f",
+"sellos": [
+"Pelagic Records"
+],
+"tipo": "EP",
+"tipos_secundarios": [],
+"titulo": "There Are More of Us, Always"
 },
 "rg:jah wobble and jon klein|automated paradise": {
 "artista": "Jah Wobble & Jon Klein",
@@ -195277,6 +196128,30 @@
 "rg:karen dahlstrom|love these days": {
 "no_encontrado": "2026-11-29"
 },
+"rg:karen dio|fugaz": {
+"artista": "Karen Dió",
+"artistas_id": [
+"1824309f-b00f-41af-a43d-fa11d4081b95"
+],
+"enlaces": {
+"bandcamp": "https://karendioxx.bandcamp.com/album/fugaz"
+},
+"fecha_release": "2026-08-21",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 6,
+"portada": "https://coverartarchive.org/release-group/f1b924ef-6ac8-420a-a477-f83825b771fa/front-250",
+"primera_fecha": "2026-08-21",
+"puntuacion": 1.01,
+"release": "a0573d00-2c90-48c1-a707-fbeae2146229",
+"rg": "f1b924ef-6ac8-420a-a477-f83825b771fa",
+"sellos": [
+"Hopeless Records, Inc."
+],
+"tipo": "EP",
+"tipos_secundarios": [],
+"titulo": "Fugaz"
+},
 "rg:karloff|revered by death": {
 "artista": "Karloff",
 "artistas_id": [
@@ -197782,6 +198657,33 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "FENIAN"
+},
+"rg:knife bride|sorry about the plague": {
+"artista": "KNIFE BRIDE",
+"artistas_id": [
+"2ddd5821-3605-4126-902d-034e6cb8f61b"
+],
+"enlaces": {
+"apple": "https://music.apple.com/gb/album/1885903627",
+"deezer": "https://www.deezer.com/album/942241151",
+"spotify": "https://open.spotify.com/album/2Oo2vcRgni2zWLACFEZLNg",
+"tidal": "https://tidal.com/album/508027742"
+},
+"fecha_release": "2026-04-24",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 5,
+"portada": "https://coverartarchive.org/release-group/3dd30e1b-6333-4e79-a950-29a52d9f6daa/front-250",
+"primera_fecha": "2026-04-24",
+"puntuacion": 1.01,
+"release": "08693a3c-ddf2-4d24-97b2-4311d09efc09",
+"rg": "3dd30e1b-6333-4e79-a950-29a52d9f6daa",
+"sellos": [
+"Permanent Smile Ltd"
+],
+"tipo": "EP",
+"tipos_secundarios": [],
+"titulo": "sorry about the plague"
 },
 "rg:knifeplay|what is truth": {
 "artista": "Knifeplay",
@@ -201267,6 +202169,31 @@
 "tipo": "EP",
 "tipos_secundarios": [],
 "titulo": "Does Heaven Ever Mourn for Me"
+},
+"rg:like roses|after it ends": {
+"artista": "Like Roses",
+"artistas_id": [
+"903ff483-2a41-4246-ac6f-3949a0dd6a4a"
+],
+"enlaces": {
+"bandcamp": "https://likerosesca.bandcamp.com/album/after-it-ends",
+"qobuz": "https://open.qobuz.com/album/f7bu69dfues34"
+},
+"fecha_release": "2026-10-22",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 11,
+"portada": "https://coverartarchive.org/release-group/8a4e02a3-2483-4d1d-a0d6-78d66afee9be/front-250",
+"primera_fecha": "2026-10-22",
+"puntuacion": 1.02,
+"release": "defbe971-f0c7-4125-a6f2-ae6cfd97c385",
+"rg": "8a4e02a3-2483-4d1d-a0d6-78d66afee9be",
+"sellos": [
+"Hopeless Records, Inc."
+],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "After It Ends"
 },
 "rg:lil andy|in the heart of the machine": {
 "no_encontrado": "2026-11-29"
@@ -208620,6 +209547,9 @@
 "rg:michael stipe r e m|untitled solo debut": {
 "no_encontrado": "2026-11-29"
 },
+"rg:michael sweet stryper|master plan": {
+"no_encontrado": "2026-11-29"
+},
 "rg:michael sweet|master plan": {
 "artista": "Michael Sweet",
 "artistas_id": [
@@ -209624,6 +210554,32 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "You Be Good, I Love You"
+},
+"rg:mimi barks|dreamstate of fear": {
+"artista": "Mimi Barks",
+"artistas_id": [
+"c4ac8ca3-2c06-48b7-b57f-116f3c8e0982"
+],
+"enlaces": {
+"apple": "https://music.apple.com/gb/album/6790761750",
+"deezer": "https://www.deezer.com/album/1028862102",
+"qobuz": "https://www.qobuz.com/gb-en/album/dreamstate-of-fear-mimi-barks/gqudzbkaateno",
+"spotify": "https://open.spotify.com/album/3BHh5qbzqh7tH0Jgo3aFT4",
+"tidal": "https://tidal.com/album/542969806"
+},
+"fecha_release": "2026-07-24",
+"idioma": null,
+"pais": "XW",
+"pistas": 7,
+"portada": "https://coverartarchive.org/release-group/120a2240-8b9c-4a94-bf69-61e8daa0d20f/front-250",
+"primera_fecha": "2026-07-24",
+"puntuacion": 1.02,
+"release": "f82bd695-a538-482d-8907-eccbb95a0933",
+"rg": "120a2240-8b9c-4a94-bf69-61e8daa0d20f",
+"sellos": [],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Dreamstate of Fear"
 },
 "rg:mind in a box|retaliation": {
 "artista": "mind.in.a.box",
@@ -219486,6 +220442,9 @@
 "titulo": "Hold The Mash EP"
 },
 "rg:parker mccollum|live from sound city": {},
+"rg:parkway drive|home": {
+"no_encontrado": "2026-11-29"
+},
 "rg:parkway drive|home live at the sydney opera house": {
 "no_encontrado": "2026-11-29"
 },
@@ -223136,6 +224095,32 @@
 "rg:prodigal father|premiere from kevin gordon": {
 "no_encontrado": "2026-11-29"
 },
+"rg:prodigal|floating world": {
+"artista": "Prodigal",
+"artistas_id": [
+"c666e81c-60af-4ee7-84d8-65d288929972"
+],
+"enlaces": {
+"apple": "https://music.apple.com/gb/album/6811153191",
+"deezer": "https://www.deezer.com/album/1111830262",
+"qobuz": "https://www.qobuz.com/gb-en/album/the-floating-world-prodigal/zo7gunw1onvfd",
+"spotify": "https://open.spotify.com/album/7ca2UBkLjc8zShG9E4WChi",
+"tidal": "https://tidal.com/album/560412778"
+},
+"fecha_release": "2026-10-02",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 6,
+"portada": "https://coverartarchive.org/release-group/d1823e99-44ec-4dc3-ba26-f65e667b8f54/front-250",
+"primera_fecha": "2026-10-02",
+"puntuacion": 1.01,
+"release": "dd7feea0-01a4-41e9-a0a8-92b1ca51918f",
+"rg": "d1823e99-44ec-4dc3-ba26-f65e667b8f54",
+"sellos": [],
+"tipo": "EP",
+"tipos_secundarios": [],
+"titulo": "The Floating World"
+},
 "rg:profane elegy|herezjarcha": {
 "artista": "Profane Elegy",
 "artistas_id": [
@@ -223183,6 +224168,30 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Dreamworld"
+},
+"rg:profiler|masquerading self": {
+"artista": "Profiler",
+"artistas_id": [
+"2a32acd3-3bef-4407-9309-c5e40583be13"
+],
+"enlaces": {
+"bandcamp": "https://profilerband.bandcamp.com/album/masquerading-self",
+"deezer": "https://www.deezer.com/album/841872022",
+"spotify": "https://open.spotify.com/album/64HAzcTtiwyWXP3XTPpMOb"
+},
+"fecha_release": "2025-12-04",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 6,
+"portada": "https://coverartarchive.org/release-group/a377b2f3-4364-4b44-9c61-7683967df42a/front-250",
+"primera_fecha": "2025-12-04",
+"puntuacion": 1.01,
+"release": "2761992d-bc20-4ad6-ba40-5b659ffa09e2",
+"rg": "a377b2f3-4364-4b44-9c61-7683967df42a",
+"sellos": [],
+"tipo": "EP",
+"tipos_secundarios": [],
+"titulo": "Masquerading Self"
 },
 "rg:profit prison|why art thou wroth and why is thy countenance fallen": {
 "no_encontrado": "2026-11-29"
@@ -225764,6 +226773,9 @@
 "tipos_secundarios": [],
 "titulo": "The World Can't Take Much More"
 },
+"rg:recluse|world cant take much more": {
+"no_encontrado": "2026-11-29"
+},
 "rg:red clay strays|grateful": {
 "artista": "The Red Clay Strays",
 "artistas_id": [
@@ -226171,6 +227183,127 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Restless Spirit"
+},
+"rg:retrospective alexisonfire|crisis": {
+"no_encontrado": "2026-11-29"
+},
+"rg:retrospective alien ant farm|anthology": {
+"no_encontrado": "2026-11-29"
+},
+"rg:retrospective iron maiden|matter of life and death": {
+"no_encontrado": "2026-11-29"
+},
+"rg:retrospective metallica|load": {
+"no_encontrado": "2026-11-29"
+},
+"rg:retrospective misfits|static age": {
+"no_encontrado": "2026-11-29"
+},
+"rg:retrospective rage against the machine|evil empire": {
+"artista": "Rage Against the Machine",
+"artistas_id": [
+"3798b104-01cb-484c-a3b0-56adc6399b80"
+],
+"enlaces": {
+"7digital.com": "https://www.7digital.com/artist/rage-against-the-machine/release/evil-empire-4/",
+"amazon": "https://www.amazon.co.uk/gp/product/B000024VO8",
+"apple": "https://itunes.apple.com/us/album/id390538381",
+"audiophilecollectibles.com": "https://audiophilecollectibles.com/product/rage-against-machine-evil-empire",
+"deezer": "https://www.deezer.com/album/708679",
+"discogs": "https://www.discogs.com/release/9626470",
+"dr.loudness-war.info": "http://dr.loudness-war.info/album/view/123971",
+"elusivedisc.com": "https://elusivedisc.com/rage-against-the-machine-evil-empire-numbered-limited-edition-hybrid-stereo-sacd/",
+"getmusic.com.au": "http://www.getmusic.com.au/store/rage-against-the-machine-evil-empire-music-album-mp3-7037",
+"hraudio.net": "https://www.hraudio.net/showmusic.php?title=11938",
+"mora.jp": "https://mora.jp/package/43000087/G010002006572G/",
+"musicme.com": "http://www.musicme.com/#/Rage-Against-The-Machine/albums/Evil-Empire-0884977724905.html",
+"ototoy.jp": "https://ototoy.jp/_/default/p/980817",
+"qobuz": "http://www.qobuz.com/album/evil-empire-rage-against-the-machine/0884977724905",
+"rateyourmusic.com": "https://rateyourmusic.com/release/album/rage-against-the-machine/evil-empire-1/",
+"spotify": "https://open.spotify.com/album/24E6rDvGDuYFjlGewp4ntF",
+"starzik.com": "http://www.starzik.com/mp3/produits/Evil-Empire-581348.html"
+},
+"fecha_release": "1996",
+"idioma": "eng",
+"pais": "CA",
+"pistas": 11,
+"portada": "https://coverartarchive.org/release-group/1b469da1-e542-346b-84e6-4d7fe45be181/front-250",
+"primera_fecha": "1996-03-28",
+"puntuacion": 0.964,
+"release": "43e2b99b-cf83-406d-ac65-98d020a3b15a",
+"rg": "1b469da1-e542-346b-84e6-4d7fe45be181",
+"sellos": [
+"Sony Music"
+],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Evil Empire"
+},
+"rg:retrospective reel big fish|turn the radio off": {
+"artista": "Reel Big Fish",
+"artistas_id": [
+"5e5480be-eded-44ad-9c45-f6136ec2f5db"
+],
+"enlaces": {
+"amazon": "https://www.amazon.com/gp/product/B00005RKU0",
+"apple": "https://music.apple.com/gb/album/254840189",
+"deezer": "https://www.deezer.com/album/1207254",
+"discogs": "https://www.discogs.com/release/5809742",
+"musik-sammler.de": "http://www.musik-sammler.de/media/331839",
+"qobuz": "https://www.qobuz.com/gb-en/album/turn-the-radio-off-reel-big-fish/0888880753656"
+},
+"fecha_release": "1996",
+"idioma": "eng",
+"pais": "AU",
+"pistas": 16,
+"portada": "https://coverartarchive.org/release-group/eeb1deee-f871-3485-baa8-9cff373ee573/front-250",
+"primera_fecha": "1996-08-13",
+"puntuacion": 0.964,
+"release": "d60431b4-2adf-4bd4-a1f8-6a60cb7732f3",
+"rg": "eeb1deee-f871-3485-baa8-9cff373ee573",
+"sellos": [
+"Mojo Records"
+],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Turn the Radio Off"
+},
+"rg:retrospective rise against|sufferer and the witness": {
+"artista": "Rise Against",
+"artistas_id": [
+"606bf117-494f-4864-891f-09d63ff6aa4b"
+],
+"enlaces": {
+"amazon": "https://www.amazon.com/gp/product/B000UAE5Y2",
+"apple": "https://music.apple.com/gb/album/1442309212",
+"deezer": "https://www.deezer.com/album/4379421",
+"discogs": "https://www.discogs.com/release/5344844",
+"musik-sammler.de": "https://www.musik-sammler.de/media/46639/",
+"spotify": "https://open.spotify.com/album/6CEAcqfVTeSLGy0qtoJmzF",
+"tidal": "https://tidal.com/album/36969899",
+"youtube": "https://music.youtube.com/playlist?list=OLAK5uy_mqulVOS682Pavj72Im01dOcY2jPtw_33M"
+},
+"fecha_release": "2006",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 20,
+"portada": "https://coverartarchive.org/release-group/005b84a0-ecd6-39f1-b2f6-6eb48756b268/front-250",
+"primera_fecha": "2006-07-03",
+"puntuacion": 0.964,
+"release": "6f829871-83a3-46fd-a957-a91d351d1cfc",
+"rg": "005b84a0-ecd6-39f1-b2f6-6eb48756b268",
+"sellos": [
+"Geffen"
+],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "The Sufferer & The Witness"
+},
+"rg:retrospective the lawrence arms|oh calcutta": {
+"no_encontrado": "2026-11-29"
+},
+"rg:retrospective weezer|pinkerton": {
+"no_encontrado": "2026-11-29"
 },
 "rg:rev3rent|she let the world run rampant": {
 "artista": "Rev3rent",
@@ -228809,6 +229942,9 @@
 "no_encontrado": "2026-11-29"
 },
 "rg:rwake|built from stardust the return of magik live in little rock ar": {
+"no_encontrado": "2026-11-29"
+},
+"rg:rxptrs|tales of ill repute": {
 "no_encontrado": "2026-11-29"
 },
 "rg:ryan adams|animal": {
@@ -233331,6 +234467,9 @@
 "tipos_secundarios": [],
 "titulo": "EI8HT"
 },
+"rg:shinedown|eight": {
+"no_encontrado": "2026-11-29"
+},
 "rg:shinee|atmos": {
 "artista": "SHINee",
 "artistas_id": [
@@ -233721,6 +234860,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "dissolution"
+},
+"rg:sian and rob colquhoun|sourwood honey": {
+"no_encontrado": "2026-11-29"
 },
 "rg:siavash amini and eugene thacker|songs for sad poets vol iii": {
 "artista": "Siavash Amini & Eugene Thacker",
@@ -234585,6 +235727,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "The Fork and Knife"
+},
+"rg:skid row|live at the moscow music peace festival": {
+"no_encontrado": "2026-11-29"
 },
 "rg:skindred|you got this": {
 "artista": "Skindred",
@@ -237553,6 +238698,36 @@
 "rg:split chain|motionblur": {
 "no_encontrado": "2026-11-29"
 },
+"rg:split dogs|nice n rough": {
+"artista": "Split Dogs",
+"artistas_id": [
+"7f2b6721-2d04-40e6-b442-47c0c092fcfb"
+],
+"enlaces": {
+"apple": "https://music.apple.com/gb/album/1895648461",
+"bandcamp": "https://splitdogs.bandcamp.com/album/nice-n-rough",
+"deezer": "https://www.deezer.com/album/970651081",
+"discogs": "https://www.discogs.com/release/38163852",
+"qobuz": "https://www.qobuz.com/gb-en/album/nice-n-rough-split-dogs/nq099y823osvq",
+"spotify": "https://open.spotify.com/album/2EdbulOXdl3dLd8Insuyhv",
+"tidal": "https://tidal.com/album/519558720"
+},
+"fecha_release": "2026-09-25",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 13,
+"portada": "https://coverartarchive.org/release-group/9a0036b4-bf5b-43b0-8890-286a0215747b/front-250",
+"primera_fecha": "2026-09-25",
+"puntuacion": 1.02,
+"release": "ba1995ae-1e89-4fa2-92be-fe324f69e769",
+"rg": "9a0036b4-bf5b-43b0-8890-286a0215747b",
+"sellos": [
+"Venn Records"
+],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Nice N' Rough"
+},
 "rg:split vision|betacity": {
 "no_encontrado": "2026-11-29"
 },
@@ -240204,6 +241379,9 @@
 "rg:summer overstreet|women of cheatham country": {
 "no_encontrado": "2026-11-29"
 },
+"rg:summer wars|closer than it seems": {
+"no_encontrado": "2026-11-29"
+},
 "rg:sun amissa and lauren mason|water scores": {
 "artista": "A-Sun Amissa & Lauren Mason",
 "artistas_id": [
@@ -242163,6 +243341,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Future Soul"
+},
+"rg:teen suicide|nude descending a staircase headless": {
+"no_encontrado": "2026-11-29"
 },
 "rg:teen suicide|nude descending staircase headless": {
 "artista": "teen suicide",
@@ -244537,6 +245718,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Keepers"
+},
+"rg:tired of fighting|and then suddenly it hits you": {
+"no_encontrado": "2026-11-29"
 },
 "rg:to the grave|liberation front": {
 "artista": "To the Grave",
@@ -257903,6 +259087,28 @@
 "tipos_secundarios": [],
 "titulo": "March of the Venus 5"
 },
+"rg:venus grrrls|to die as lovers may": {
+"artista": "VENUS GRRRLS",
+"artistas_id": [
+"d1b37fb5-ad99-4b8d-9d7b-b01b307602b6"
+],
+"enlaces": {},
+"fecha_release": "2026-10-16",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 5,
+"portada": "https://coverartarchive.org/release-group/0cb194a7-7b20-4466-a2c9-6766d8296eb4/front-250",
+"primera_fecha": "2026-10-16",
+"puntuacion": 1.01,
+"release": "a86e657c-a4f8-4bca-9dba-d5f773db1129",
+"rg": "0cb194a7-7b20-4466-a2c9-6766d8296eb4",
+"sellos": [
+"Killabop"
+],
+"tipo": "EP",
+"tipos_secundarios": [],
+"titulo": "To Die as Lovers May"
+},
 "rg:vera blue|modern rituals": {
 "artista": "Vera Blue",
 "artistas_id": [
@@ -262674,6 +263880,9 @@
 "tipos_secundarios": [],
 "titulo": "Serial Dreamers"
 },
+"rg:wrex|sadworld": {
+"no_encontrado": "2026-11-29"
+},
 "rg:wrong man|heres that feeling": {
 "artista": "Wrong Man",
 "artistas_id": [
@@ -264129,6 +265338,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "youbet"
+},
+"rg:young gun silver fox|live from the troubadour and paradiso": {
+"no_encontrado": "2026-11-29"
 },
 "rg:young lovers|circles end": {
 "no_encontrado": "2026-11-29"
