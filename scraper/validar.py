@@ -564,6 +564,82 @@ def estudio_repetible(c):
     return R("ok" if dias <= maximo else "aviso", dias, f"días desde el último estudio (máximo {maximo})")
 
 
+# ---------------------------------------------------------------- idiomas de la web (L3–L5)
+def _textos_idioma(l):
+    t = _leer(f"site/i18n/{l}.json")
+    return t if isinstance(t, dict) else None
+
+
+def _marcas(texto):
+    return sorted(set(re.findall(r"\{(\w+)\}", texto)))
+
+
+@comprobacion
+def idiomas_completos(c):
+    """Cada idioma de web.idiomas tiene su archivo con las mismas claves, plurales y huecos ({n}…) que el
+    principal, sin textos vacíos; y toda clave que usan app.js e index.html existe."""
+    idiomas = (c.config.get("web") or {}).get("idiomas") or ["es"]
+    textos = {l: _textos_idioma(l) for l in idiomas}
+    faltan_archivos = [l for l, t in textos.items() if t is None]
+    if faltan_archivos:
+        return R("fallo", detalle="faltan archivos de idioma", ejemplos=[f"site/i18n/{l}.json" for l in faltan_archivos])
+    base, problemas = textos[idiomas[0]], []
+    for l in idiomas[1:]:
+        t = textos[l]
+        problemas += [f"{l}: falta «{k}»" for k in base if k not in t]
+        problemas += [f"{l}: sobra «{k}»" for k in t if k not in base]
+        for k, v in base.items():
+            if k not in t:
+                continue
+            w = t[k]
+            if isinstance(v, dict) != isinstance(w, dict):
+                problemas.append(f"{l}: «{k}» con y sin plural")
+                continue
+            formas = v.keys() if isinstance(v, dict) else [None]
+            for fo in formas:
+                a, b = (v[fo], w.get(fo)) if fo else (v, w)
+                if not b or not str(b).strip():
+                    problemas.append(f"{l}: «{k}»{'/' + fo if fo else ''} vacío")
+                elif _marcas(str(a)) != _marcas(str(b)):
+                    problemas.append(f"{l}: «{k}» con huecos distintos {_marcas(str(a))} / {_marcas(str(b))}")
+    app = _leer("site/app.js", "") or ""
+    html = _leer("site/index.html", "") or ""
+    # claves pedidas: t("clave"…) en app.js, data-i18n y data-i18n-attr en index.html
+    pedidas = set(re.findall(r'\bt\(\s*"([^"]+)"', app)) | set(re.findall(r'data-i18n="([^"]+)"', html))
+    pedidas |= {k for attrs in re.findall(r'data-i18n-attr="([^"]+)"', html) for k in re.findall(r"=([\w.]+)", attrs)}
+    problemas += [f"clave usada en la web y sin texto: «{k}»" for k in sorted(pedidas) if k not in base and not k.endswith(".")]
+    # textos que salen de los datos: el tipo de disco ("álbum (directo)") tiene su texto en cada idioma
+    tipos = {d.get("tipo") for d in c.web.get("discos", []) if d.get("tipo") and d.get("tipo") != "álbum"}
+    problemas += [f"tipo de disco sin texto: «ficha.tipo.{x}»" for x in sorted(tipos) if f"ficha.tipo.{x}" not in base]
+    # sin usar: ni pedidas ni escritas como texto en app.js (p. ej. t(n >= 8 ? "nota.a" : "nota.b"))
+    literales = set(re.findall(r'"([a-z_]+\.[\w.]+)"', app))
+    sin_usar = [k for k in base if not k.startswith("_") and k not in pedidas | literales and not k.startswith("ficha.tipo.")]
+    if problemas:
+        return R("fallo", len(problemas), "textos de la web incompletos entre idiomas", problemas)
+    return R("aviso" if sin_usar else "ok", len(base),
+             f"textos en {', '.join(idiomas)} completos y con los mismos huecos"
+             + (f"; {len(sin_usar)} sin usar" if sin_usar else ""), sin_usar)
+
+
+@comprobacion
+def taxonomia_traducida(c):
+    """Familias, grupos y descripciones de subgéneros con su texto en cada idioma (nombre_en, grupos_en,
+    descripcion_en…). Los nombres de subgénero son nombres propios del género: si no hay traducción se usa el principal."""
+    idiomas = (c.config.get("web") or {}).get("idiomas") or ["es"]
+    faltan = []
+    for l in idiomas[1:]:
+        for fk, fd in c.tax_datos["familias"].items():
+            for campo in ("nombre", "nombre_corto"):
+                if fd.get(campo) and not fd.get(f"{campo}_{l}"):
+                    faltan.append(f"{l}: familia {fk} sin {campo}_{l}")
+            gl = fd.get(f"grupos_{l}") or {}
+            faltan += [f"{l}: grupo «{g}» de {fk} sin traducir" for g in fd["grupos"] if not gl.get(g)]
+            for subs in fd["grupos"].values():
+                faltan += [f"{l}: {sid} sin descripcion_{l}" for sid, sd in subs.items()
+                           if sd.get("descripcion") and not sd.get(f"descripcion_{l}")]
+    return R("fallo" if faltan else "ok", len(faltan), "textos de la taxonomía sin traducir", faltan)
+
+
 @comprobacion
 def validacion_automatica(c):
     return R("ok", len(COMPROBACIONES), "comprobaciones automáticas en scraper/validar.py")

@@ -160,12 +160,12 @@ nota se ve sin abrir nada y no hay ruido**.
 
 | ID | Requisito | Referencia | Estado | Prio |
 |---|---|---|---|---|
-| L1 | Web en español e inglés, con selector ES / EN en la cabecera | usuario | ❌ | P1 |
-| L2 | Idioma inicial el del móvil; se recuerda la elección; enlace con `?lang=en` | NMT, buenas prácticas | ❌ | P1 |
-| L3 | Textos en archivos por idioma (`site/i18n/es.json`, `en.json`); añadir otro idioma = un archivo más | buenas prácticas | ❌ | P1 |
-| L4 | Familias y grupos de la taxonomía con nombre en los dos idiomas; fechas y números según el idioma | — | ❌ | P1 |
-| L5 | Comprobación automática: todos los textos existen en los dos idiomas y no queda texto sin traducir | — | ❌ | P1 |
-| L6 | Nombre propio: **Cara A** (en inglés **Side A**) y logo de etiqueta de disco | usuario | ❌ | P1 |
+| L1 | Web en español e inglés, con selector ES / EN en la cabecera | usuario | ✅ | P1 |
+| L2 | Idioma inicial el del móvil; se recuerda la elección; enlace con `?lang=en` | NMT, buenas prácticas | ✅ | P1 |
+| L3 | Textos en archivos por idioma (`site/i18n/es.json`, `en.json`); añadir otro idioma = un archivo más | buenas prácticas | ✅ | P1 |
+| L4 | Familias y grupos de la taxonomía con nombre en los dos idiomas; fechas y números según el idioma | — | ✅ | P1 |
+| L5 | Comprobación automática: todos los textos existen en los dos idiomas y no queda texto sin traducir | — | ✅ | P1 |
+| L6 | Nombre propio: **Cara A** (en inglés **Side A**) y logo de etiqueta de disco | usuario | ✅ | P1 |
 
 ## 11. Procesos (lo que no se ve pero decide si la web es fiable)
 

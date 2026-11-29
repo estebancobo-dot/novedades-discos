@@ -702,6 +702,7 @@ fuentes:
 # MusicBrainz con fecha en la ventana, cruzados con los artistas de nuestras familias.
 - id: radar_musicbrainz
   nombre: Radar de artistas (MusicBrainz)
+  nombre_web: MusicBrainz
   web: https://musicbrainz.org
   familia: todas
   rol: listado
@@ -713,6 +714,7 @@ fuentes:
 
 - id: radar_deezer
   nombre: Radar de artistas (Deezer)
+  nombre_web: Deezer
   web: https://www.deezer.com
   familia: todas
   rol: listado

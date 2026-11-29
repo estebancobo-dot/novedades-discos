@@ -239,3 +239,22 @@ def test_resumen_sin_citas_ni_tienda():
                  "their 16th studio album; producer: Jacknife Lee; See here; Vinyl; Deluxe Vinyl Box Set; Merch"], cfg)
     assert r == ["Their 16th studio album; producer: Jacknife Lee"]
     assert resumen(["corto"], cfg) == []
+
+
+def test_nombre_publico_sin_descripcion_interna():
+    from scraper.web import nombre_publico
+    assert nombre_publico("Angry Metal Guy – reseñas") == "Angry Metal Guy"
+    assert nombre_publico("Dying Scene (punk)") == "Dying Scene"
+    assert nombre_publico("Louder (Classic Rock / Prog) – reseñas") == "Louder"
+    assert nombre_publico("Radar de artistas (MusicBrainz)", {"nombre_web": "MusicBrainz"}) == "MusicBrainz"
+    assert nombre_publico("Pitchfork") == "Pitchfork"
+
+
+def test_traducciones_de_la_taxonomia():
+    from scraper.web import _sub, _traducciones, _en_idiomas
+    sd = {"nombre": "Cantautor", "nombre_en": "Singer-songwriter", "descripcion": "Canciones", "descripcion_en": "Songs"}
+    s = _sub("cantautor", sd, "cantautores", ["es", "en"])
+    assert s["nombre"] == "Cantautor" and s["i18n"] == {"en": {"nombre": "Singer-songwriter", "descripcion": "Songs"}}
+    # sin traducción: no se exporta nada (la web usa el nombre principal)
+    assert "i18n" not in _sub("aor", {"nombre": "AOR"}, "hardrock", ["es", "en"])
+    assert _traducciones(["es"], nombre=_en_idiomas({"nombre": "x"}, "nombre", ["es"])) == {}

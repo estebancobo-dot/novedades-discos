@@ -1,4 +1,4 @@
-# Validación automática · 2026-11-28
+# Validación automática · 2026-11-29
 
 Generado por `python -m scraper.validar` (cada semana en la Action). Cada requisito de `data/requisitos.yaml` se comprueba solo, con los datos; nada se revisa a mano.
 
@@ -18,18 +18,18 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | procesos | 11 | 1 | 1 | 0 | 2 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 3 | 0 | 0 | 0 | 0 |
-| validacion | 2 | 0 | 1 | 1 | 1 |
-| web | 34 | 0 | 8 | 0 | 42 |
+| validacion | 3 | 0 | 0 | 1 | 1 |
+| web | 47 | 0 | 1 | 0 | 36 |
 
-**Total: 146 requisitos** · cumplen 72 · aviso 2 · no cumplen 19 · sin datos 1 · sin comprobación 52
+**Total: 146 requisitos** · cumplen 86 · aviso 2 · no cumplen 11 · sin datos 1 · sin comprobación 46
 
 ## Comprobaciones que fallan o avisan
 
 - 🔴 **muestra_de_referencia**: 41 de 53 discos de referencia exactamente bien; mínimo 85.0 % — 77.4
     - Onasander & RNGMNN – Illumination Phases: ha desaparecido de la web
     - Astral Spectre – Cosmic Mirage: sobra classic-rock
-    - Kreator – Krushers of the World: sobra hard-rock|death-metal
-    - The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock
+    - Kreator – Krushers of the World: sobra death-metal|hard-rock
+    - The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore
     - Ethan Setiawan & Fine Ground – Little Storms: ha desaparecido de la web
 - 🔴 **fuentes_estado**: 62 de 69 fuentes leídas bien — 89.9
     - Heavy Harmonies – New Additions: prohibida robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/n
@@ -132,10 +132,10 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | B6 | Marca de tipo cuando no es estudio (Directo, Recopilatorio) | web | ⚫ sin comprobación automática |
 | B7 | Guardar con un toque | web | 🟢 cumple |
 | C1 | Página propia que se puede compartir (hoy es una ventana con #id) | web | ⚫ sin comprobación automática |
-| C2 | Migas: Artista / Disco | web | 🔴 no cumple |
-| C3 | Cabecera: portada + título grande + "de Artista" enlazado + tipo · fecha · sello | web | 🔴 no cumple |
-| C4 | Nota media grande + "según N reseñas" | web | 🔴 no cumple |
-| C5 | "Qué dice la crítica": medio, nota, fecha, primera frase, "leer reseña" | web | 🔴 no cumple |
+| C2 | Migas: Artista / Disco | web | 🟢 cumple |
+| C3 | Cabecera: portada + título grande + "de Artista" enlazado + tipo · fecha · sello | web | 🟢 cumple |
+| C4 | Nota media grande + "según N reseñas" | web | 🟢 cumple |
+| C5 | "Qué dice la crítica": medio, nota, fecha, primera frase, "leer reseña" | web | 🟢 cumple |
 | C6 | Acciones: Escuchar luego · Escuchado · Favorito | web | ⚫ sin comprobación automática |
 | C7 | Géneros y estilos como etiquetas que filtran | web | ⚫ sin comprobación automática |
 | C8 | Escuchar en Qobuz, TIDAL, Apple Music, Spotify, Deezer, Bandcamp, YouTube | web | 🟢 cumple |
@@ -145,10 +145,10 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | C12 | Parecidos | web | 🟢 cumple |
 | C13 | En qué listas de fin de año aparece | web | ⚫ sin comprobación automática |
 | C14 | Dónde lo vimos (fuentes) y enlace a MusicBrainz | web | 🟢 cumple |
-| C15 | Nota con palabra: "Muy favorable / Favorable / Dividida / Desfavorable" + "según N reseñas | web | 🔴 no cumple |
-| C16 | Barra de reseñas positivas / mixtas / negativas con su número | web | 🔴 no cumple |
+| C15 | Nota con palabra: "Muy favorable / Favorable / Dividida / Desfavorable" + "según N reseñas | web | 🟢 cumple |
+| C16 | Barra de reseñas positivas / mixtas / negativas con su número | web | 🟢 cumple |
 | C17 | Filtrar las reseñas: todas, positivas, mixtas, negativas | web | ⚫ sin comprobación automática |
-| C18 | Cada reseña como tarjeta: fecha, nota en cuadro de color, medio, frase, "reseña completa ↗ | web | 🔴 no cumple |
+| C18 | Cada reseña como tarjeta: fecha, nota en cuadro de color, medio, frase, "reseña completa ↗ | web | 🟢 cumple |
 | C19 | Resumen del disco en 1–2 frases | web | ⚫ sin comprobación automática |
 | C20 | Estados de ánimo y temas | web | ⚫ sin comprobación automática |
 | D1 | Página del artista con sus discos | web | ⚫ sin comprobación automática |
@@ -191,7 +191,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | J5 | Popularidad | datos | ⚫ sin comprobación automática |
 | J6 | Discografía del artista | datos | ⚫ sin comprobación automática |
 | K1 | Capturas de cada pantalla en móvil y escritorio, enviadas al usuario y aprobadas antes de  | validacion | ⚪ sin datos todavía |
-| K2 | Pruebas automáticas de contenido: portada en la primera pantalla, título y artista visible | validacion | 🔴 no cumple |
+| K2 | Pruebas automáticas de contenido: portada en la primera pantalla, título y artista visible | validacion | 🟢 cumple |
 | K3 | Comparación lado a lado con NMT en las mismas pantallas | validacion | 🟢 cumple |
 | K4 | Accesibilidad WCAG 2.1 AA | validacion | 🟢 cumple |
 | K5 | Rendimiento móvil ≥ 90 | validacion | ⚫ sin comprobación automática |
@@ -202,9 +202,9 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | P5 | Estudio del estado del arte repetible | procesos | 🟢 cumple |
 | P7 | Cada disco con sus pruebas por fuente (quién lo anunció, cuándo, con qué fecha) y una conf | procesos | 🟡 aviso |
 | P6 | Webs que bloquean (AOTY, RYM, AllMusic) | procesos | 🟢 cumple |
-| L1 | Web en español e inglés, con selector ES / EN en la cabecera | web | ⚫ sin comprobación automática |
-| L2 | Idioma inicial el del móvil; se recuerda la elección; enlace con ?lang=en | web | ⚫ sin comprobación automática |
-| L3 | Textos en archivos por idioma (site/i18n/es.json, en.json) | web | ⚫ sin comprobación automática |
-| L4 | Familias y grupos con nombre en los dos idiomas; fechas y números según el idioma | web | ⚫ sin comprobación automática |
-| L5 | Todos los textos existen en los dos idiomas y no queda texto sin traducir | web | ⚫ sin comprobación automática |
-| L6 | Nombre propio: Cara A (Side A) y logo de etiqueta de disco | web | ⚫ sin comprobación automática |
+| L1 | Web en español e inglés, con selector ES / EN en la cabecera | web | 🟢 cumple |
+| L2 | Idioma inicial el del móvil; se recuerda la elección; enlace con ?lang=en | web | 🟢 cumple |
+| L3 | Textos en archivos por idioma (site/i18n/es.json, en.json) | web | 🟢 cumple |
+| L4 | Familias y grupos con nombre en los dos idiomas; fechas y números según el idioma | web | 🟢 cumple |
+| L5 | Todos los textos existen en los dos idiomas y no queda texto sin traducir | web | 🟢 cumple |
+| L6 | Nombre propio: Cara A (Side A) y logo de etiqueta de disco | web | 🟢 cumple |

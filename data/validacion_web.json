@@ -23,7 +23,6 @@
  "C4": true,
  "C5": true,
  "C15": true,
- "C16": false,
  "C18": true,
  "movil": true,
  "mi_lista": true,
@@ -33,6 +32,13 @@
  "F1": false,
  "calendario": true,
  "parecidos": true,
+ "C16": true,
  "accesibilidad": true,
- "contenido": true
+ "contenido": true,
+ "L2": true,
+ "L1": true,
+ "L4": true,
+ "L5": true,
+ "L6": true,
+ "L3": true
 }

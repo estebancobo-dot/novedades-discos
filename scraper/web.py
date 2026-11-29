@@ -82,24 +82,26 @@ def main():
         with open(estado_p, encoding="utf-8") as f:
             actualizado = json.load(f).get("fecha", actualizado)
     tax_obj = Taxonomia(tax)
+    cfg_fuentes = {f["id"]: f for f in (cargar_yaml(config["rutas"]["fuentes"]).get("fuentes") or []) if f.get("id")}
     mapeo = cargar_mapeo(ruta(config["rutas"]["mapeo_etiquetas"]))
+    idiomas = (config.get("web") or {}).get("idiomas") or ["es"]
     familias, nombres_sub, prestados = {}, {}, {}
     for fk, fd in tax["familias"].items():
-        familias[fk] = {"nombre": fd["nombre"], "corto": fd.get("nombre_corto", fd["nombre"]), "grupos": [
-            {"nombre": g, "subs": [{"id": sid, "nombre": sd.get("nombre", sid), "frontera": bool(sd.get("frontera")),
-                                    "descripcion": sd.get("descripcion", ""), "familia": fk}
-                                   for sid, sd in subs.items()]}
+        familias[fk] = {"nombre": fd["nombre"], "corto": fd.get("nombre_corto", fd["nombre"]),
+                        **_traducciones(idiomas, nombre=_en_idiomas(fd, "nombre", idiomas),
+                                        corto=_en_idiomas(fd, "nombre_corto", idiomas)),
+                        "grupos": [
+            {"nombre": g, **_traducciones(idiomas, nombre={i: (fd.get(f"grupos_{i}") or {}).get(g) for i in idiomas[1:]}),
+             "subs": [_sub(sid, sd, fk, idiomas) for sid, sd in subs.items()]}
             for g, subs in fd["grupos"].items()]}
         for subs in fd["grupos"].values():
             for sid, sd in subs.items():
                 nombres_sub[sid] = sd.get("nombre", sid)
                 for otra in sd.get("tambien_en", []) or []:
-                    prestados.setdefault(str(otra), []).append(
-                        {"id": sid, "nombre": sd.get("nombre", sid), "frontera": False,
-                         "descripcion": sd.get("descripcion", ""), "familia": fk})
-    for fk, subs in prestados.items():     # subgéneros que también cuentan en otra familia
+                    prestados.setdefault(str(otra), []).append({**_sub(sid, sd, fk, idiomas), "frontera": False})
+    for fk, subs in prestados.items():     # subgéneros que también cuentan en otra familia (la web pone el nombre)
         if fk in familias:
-            familias[fk]["grupos"].append({"nombre": "De otras familias", "subs": subs})
+            familias[fk]["grupos"].append({"nombre": "De otras familias", "otras": True, "subs": subs})
     p_listas = ruta(config["rutas"].get("listas_anuales", "data/listas_anuales.json"))
     listas = json.load(open(p_listas, encoding="utf-8")) if os.path.exists(p_listas) else {}
     reglas = (tax.get("reglas") or {})
@@ -131,10 +133,10 @@ def main():
             "puntos": puntos, "listas": en_listas,
             "deezer_id": (d.get("deezer") or {}).get("id"),
             "dicen": resumen(d.get("descripciones", []), config.get("web") or {}),
-            "resenas": [{"nombre": r["nombre"], "url": r.get("url"), "nota": r.get("nota"), "fecha": r.get("fecha"),
+            "resenas": [{"nombre": nombre_publico(r["nombre"], cfg_fuentes.get(r.get("fuente"))), "url": r.get("url"), "nota": r.get("nota"), "fecha": r.get("fecha"),
                          **({"frase": r["frase"]} if r.get("frase") else {})}
                         for r in d.get("resenas", [])],
-            "fuentes": [{"nombre": x["nombre"], "url": x.get("url"), "fecha": x.get("fecha"), "rol": x.get("rol")}
+            "fuentes": [{"nombre": nombre_publico(x["nombre"], cfg_fuentes.get(x.get("id"))), "url": x.get("url"), "fecha": x.get("fecha"), "rol": x.get("rol")}
                         for x in d.get("fuentes", [])],
             "enlaces": {k: v for k, v in (d.get("enlaces") or {}).items() if v},
             "etiquetas": etiquetas_visibles(d, tax_obj, mapeo),
@@ -170,6 +172,7 @@ def main():
         json.dump({"actualizado": actualizado, "familias": familias, "mejores": mejores, "discos": indice}, f,
                   ensure_ascii=False, separators=(",", ":"))
     _precargar_portadas(base, salida, actualizado)
+    _idiomas_en_html(base, idiomas, (config.get("web") or {}).get("idioma_por_defecto") or idiomas[0])
     _rss(base, salida, familias, nombres_sub, actualizado)
     _ics(base, salida, familias, actualizado)
     print(f"site/data/discos.json: {len(salida)} discos · RSS y calendarios generados")
@@ -196,6 +199,16 @@ def resumen(textos: list[str], cfg: dict) -> list[str]:
     return out[: int(cfg.get("resumen_max", 2))]
 
 
+def nombre_publico(nombre: str | None, fuente: dict | None = None) -> str:
+    """Nombre del medio para la web, sin la descripción interna de data/fuentes.yaml
+    ("Angry Metal Guy – reseñas" → "Angry Metal Guy", "Dying Scene (punk)" → "Dying Scene").
+    Si la fuente tiene `nombre_web`, se usa ese."""
+    if fuente and fuente.get("nombre_web"):
+        return str(fuente["nombre_web"])
+    n = re.split(r"\s+[–—]\s+", nombre or "", maxsplit=1)[0]
+    return re.sub(r"\s*\([^)]*\)\s*$", "", n).strip() or (nombre or "")
+
+
 def puntuacion(notas: list[float], n_listas: int, n_resenas: int, n_fuentes: int, destacado: bool,
                media_global: float = 7.0, peso_prior: float = 2.0) -> float:
     """Puntos para "lo mejor del año": nota media ponderada (bayesiana) + listas de fin de año
@@ -214,6 +227,39 @@ def version_2x(url: str | None) -> str | None:
         return url.replace("/250x250-", "/500x500-")
     m = re.search(r"(bcbits\.com/img/.*)_2\.(jpg|png)$", url)
     return url[: m.start()] + m.group(1) + f"_16.{m.group(2)}" if m else None
+
+
+def _en_idiomas(d: dict, campo: str, idiomas: list[str]) -> dict:
+    """{idioma: texto} de los idiomas distintos del principal (campo_en, campo_fr…, de la taxonomía)."""
+    return {i: d.get(f"{campo}_{i}") for i in idiomas[1:]}
+
+
+def _traducciones(idiomas: list[str], **campos: dict) -> dict:
+    """{"i18n": {"en": {"nombre": …}}} con solo los textos que existen (si falta, la web usa el principal)."""
+    t = {i: {k: v[i] for k, v in campos.items() if v.get(i)} for i in idiomas[1:]}
+    t = {i: x for i, x in t.items() if x}
+    return {"i18n": t} if t else {}
+
+
+def _sub(sid: str, sd: dict, fk: str, idiomas: list[str]) -> dict:
+    return {"id": sid, "nombre": sd.get("nombre", sid), "frontera": bool(sd.get("frontera")),
+            "descripcion": sd.get("descripcion", ""), "familia": fk,
+            **_traducciones(idiomas, nombre=_en_idiomas(sd, "nombre", idiomas),
+                            descripcion=_en_idiomas(sd, "descripcion", idiomas))}
+
+
+def _idiomas_en_html(base: str, idiomas: list[str], defecto: str) -> None:
+    """Pone en index.html los idiomas de la web (data/config.yaml → web.idiomas): la web los lee al empezar."""
+    p = os.path.join(base, "index.html")
+    if not os.path.exists(p):
+        return
+    with open(p, encoding="utf-8") as f:
+        html = f.read()
+    nuevo = re.sub(r"<html[^>]*>", f'<html lang="{idiomas[0]}" data-idiomas="{" ".join(idiomas)}" data-defecto="{defecto}">',
+                   html, count=1)
+    if nuevo != html:
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(nuevo)
 
 
 def _precargar_portadas(base: str, discos: list[dict], hoy: str, n: int = 2) -> None:

@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-28T13:01:08+00:00",
+ "fecha": "2026-11-29T06:41:30+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -42,14 +42,13 @@
   },
   "validacion": {
    "sin_datos": 1,
-   "fallo": 1,
-   "ok": 2,
+   "ok": 3,
    "sin_comprobar": 1
   },
   "web": {
-   "ok": 34,
-   "sin_comprobar": 42,
-   "fallo": 8
+   "ok": 47,
+   "sin_comprobar": 36,
+   "fallo": 1
   }
  },
  "requisitos": {
@@ -608,7 +607,7 @@
    ]
   },
   "C2": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "Migas: Artista / Disco",
    "comprobaciones": [
@@ -616,7 +615,7 @@
    ]
   },
   "C3": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "Cabecera: portada + título grande + \"de Artista\" enlazado + tipo · fecha · sello",
    "comprobaciones": [
@@ -624,7 +623,7 @@
    ]
   },
   "C4": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "Nota media grande + \"según N reseñas\"",
    "comprobaciones": [
@@ -632,7 +631,7 @@
    ]
   },
   "C5": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "\"Qué dice la crítica\": medio, nota, fecha, primera frase, \"leer reseña\"",
    "comprobaciones": [
@@ -712,7 +711,7 @@
    ]
   },
   "C15": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "Nota con palabra: \"Muy favorable / Favorable / Dividida / Desfavorable\" + \"según N reseñas\"",
    "comprobaciones": [
@@ -720,7 +719,7 @@
    ]
   },
   "C16": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "Barra de reseñas positivas / mixtas / negativas con su número",
    "comprobaciones": [
@@ -736,7 +735,7 @@
    ]
   },
   "C18": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "Cada reseña como tarjeta: fecha, nota en cuadro de color, medio, frase, \"reseña completa ↗\"",
    "comprobaciones": [
@@ -1074,7 +1073,7 @@
    ]
   },
   "K2": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "validacion",
    "texto": "Pruebas automáticas de contenido: portada en la primera pantalla, título y artista visibles, nota visible si existe, sin cuadros de color",
    "comprobaciones": [
@@ -1162,7 +1161,7 @@
    ]
   },
   "L1": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Web en español e inglés, con selector ES / EN en la cabecera",
    "comprobaciones": [
@@ -1170,7 +1169,7 @@
    ]
   },
   "L2": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Idioma inicial el del móvil; se recuerda la elección; enlace con ?lang=en",
    "comprobaciones": [
@@ -1178,31 +1177,34 @@
    ]
   },
   "L3": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Textos en archivos por idioma (site/i18n/es.json, en.json)",
    "comprobaciones": [
+    "idiomas_completos",
     "web:L3"
    ]
   },
   "L4": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Familias y grupos con nombre en los dos idiomas; fechas y números según el idioma",
    "comprobaciones": [
+    "taxonomia_traducida",
     "web:L4"
    ]
   },
   "L5": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Todos los textos existen en los dos idiomas y no queda texto sin traducir",
    "comprobaciones": [
+    "idiomas_completos",
     "web:L5"
    ]
   },
   "L6": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Nombre propio: Cara A (Side A) y logo de etiqueta de disco",
    "comprobaciones": [
@@ -1313,8 +1315,8 @@
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: ha desaparecido de la web",
     "Astral Spectre – Cosmic Mirage: sobra classic-rock",
-    "Kreator – Krushers of the World: sobra hard-rock|death-metal",
-    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
+    "Kreator – Krushers of the World: sobra death-metal|hard-rock",
+    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
     "Ethan Setiawan & Fine Ground – Little Storms: ha desaparecido de la web",
     "The Green Apple Sea – Dark Kid: sobra punk",
     "Art d’Ecco – Scheele's Green: le falta glam",
@@ -1566,7 +1568,7 @@
   },
   "pruebas_existentes": {
    "estado": "ok",
-   "valor": 111,
+   "valor": 114,
    "detalle": "pruebas unitarias y de extremo a extremo",
    "ejemplos": []
   },
@@ -1588,9 +1590,21 @@
    "detalle": "días desde el último estudio (máximo 120)",
    "ejemplos": []
   },
+  "idiomas_completos": {
+   "estado": "ok",
+   "valor": 115,
+   "detalle": "textos en es, en completos y con los mismos huecos",
+   "ejemplos": []
+  },
+  "taxonomia_traducida": {
+   "estado": "ok",
+   "valor": 0,
+   "detalle": "textos de la taxonomía sin traducir",
+   "ejemplos": []
+  },
   "validacion_automatica": {
    "estado": "ok",
-   "valor": 44,
+   "valor": 46,
    "detalle": "comprobaciones automáticas en scraper/validar.py",
    "ejemplos": []
   },
@@ -1613,10 +1627,10 @@
   }
  },
  "totales": {
-  "ok": 72,
-  "fallo": 19,
+  "ok": 86,
+  "fallo": 11,
   "aviso": 2,
-  "sin_comprobar": 52,
+  "sin_comprobar": 46,
   "sin_datos": 1
  },
  "avisos_historial": []

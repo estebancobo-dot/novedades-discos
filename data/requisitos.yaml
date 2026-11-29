@@ -864,18 +864,21 @@ requisitos:
   origen: docs/requisitos-web.md
   capa: web
   comprobaciones:
+  - idiomas_completos
   - web:L3
 - id: L4
   texto: Familias y grupos con nombre en los dos idiomas; fechas y números según el idioma
   origen: docs/requisitos-web.md
   capa: web
   comprobaciones:
+  - taxonomia_traducida
   - web:L4
 - id: L5
   texto: Todos los textos existen en los dos idiomas y no queda texto sin traducir
   origen: docs/requisitos-web.md
   capa: web
   comprobaciones:
+  - idiomas_completos
   - web:L5
 - id: L6
   texto: 'Nombre propio: Cara A (Side A) y logo de etiqueta de disco'

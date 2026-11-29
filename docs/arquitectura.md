@@ -50,6 +50,10 @@ app; Playwright y pytest para las pruebas.
 | Familias, subgéneros, alias, descripciones, genéricas, ignoradas | `data/taxonomia.yaml` |
 | Ventana de fechas, reglas (EP, reediciones, idioma), ritmos, rutas | `data/config.yaml` |
 | Etiqueta → subgénero (respuestas de Wikidata, del LLM o a mano) | `data/mapeo_etiquetas.csv` |
+| Idiomas de la web (`web.idiomas`, `web.idioma_por_defecto`) | `data/config.yaml` |
+| Textos de la web, uno por idioma (con plurales y huecos `{n}`) | `site/i18n/es.json`, `site/i18n/en.json` |
+| Familias, grupos y descripciones en otro idioma (`nombre_en`, `grupos_en`, `descripcion_en`) | `data/taxonomia.yaml` |
+| Nombre del medio en la web si no vale el de la fuente (`nombre_web`) | `data/fuentes.yaml` |
 
 ## 3. Persistencia: dónde se guarda cada cosa
 

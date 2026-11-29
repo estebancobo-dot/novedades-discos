@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-idiomas="es en" data-defecto="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,83 +14,84 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icono-192.png">
 <link rel="apple-touch-icon" href="icono-192.png">
-<link rel="alternate" type="application/rss+xml" title="Todas las novedades" href="rss/todo.xml">
+<link rel="alternate" type="application/rss+xml" title="Todas las novedades" data-i18n-attr="title=panel.rss_todo" href="rss/todo.xml">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="cab">
   <div class="cab-fila">
-    <h1 class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1d1a17"/><circle cx="16" cy="16" r="11.5" fill="none" stroke="#3a3530" stroke-width=".8"/><circle cx="16" cy="16" r="9" fill="none" stroke="#3a3530" stroke-width=".8"/><circle cx="16" cy="16" r="6.5" fill="#a5561f"/><text x="16" y="19.6" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" font-weight="700" fill="#fff">A</text></svg>Cara A</h1>
-    <button class="btn-pill" id="btnLista" aria-pressed="false" title="Mi lista"><span class="sr">Mi lista</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span id="numLista">0</span></button>
+    <h1 class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1d1a17"/><circle cx="16" cy="16" r="11.5" fill="none" stroke="#3a3530" stroke-width=".8"/><circle cx="16" cy="16" r="9" fill="none" stroke="#3a3530" stroke-width=".8"/><circle cx="16" cy="16" r="6.5" fill="#a5561f"/><text x="16" y="19.6" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" font-weight="700" fill="#fff">A</text></svg><span data-i18n="marca">Cara A</span></h1>
+    <button class="btn-pill" id="btnLista" aria-pressed="false" title="Mi lista" data-i18n-attr="title=cab.mi_lista"><span class="sr" data-i18n="cab.mi_lista">Mi lista</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span id="numLista">0</span></button>
     <button class="btn-pill" id="abrirFiltros" aria-controls="panel" aria-expanded="false">
-      Filtros <span class="contador" id="numFiltros" hidden></span>
+      <span data-i18n="cab.filtros">Filtros</span> <span class="contador" id="numFiltros" hidden></span>
     </button>
+    <label class="idioma"><span class="sr" data-i18n="idioma.etiqueta">Idioma</span><select id="idioma"></select></label>
   </div>
   <div class="cab-fila">
     <label class="buscar">
-      <span class="sr">Buscar</span>
-      <input id="q" type="search" placeholder="Artista, disco o sello" autocomplete="off" enterkeyhint="search">
+      <span class="sr" data-i18n="cab.buscar">Buscar</span>
+      <input id="q" type="search" placeholder="Artista, disco o sello" data-i18n-attr="placeholder=cab.buscar_ph" autocomplete="off" enterkeyhint="search">
     </label>
   </div>
-  <nav class="familias" id="familias" role="tablist" aria-label="Familia de géneros"></nav>
+  <nav class="familias" id="familias" role="tablist" aria-label="Familia de géneros" data-i18n-attr="aria-label=cab.familias"></nav>
   <div class="barra">
-    <label class="orden"><span class="sr">Ordenar</span>
+    <label class="orden"><span class="sr" data-i18n="orden.etiqueta">Ordenar</span>
       <select id="orden">
-        <option value="fecha">Más recientes</option>
-        <option value="nota">Mejor valorados</option>
-        <option value="resenas">Más reseñados</option>
-        <option value="mejor">Lo mejor del año</option>
-        <option value="calendario">Calendario</option>
+        <option value="fecha" data-i18n="orden.fecha">Más recientes</option>
+        <option value="nota" data-i18n="orden.nota">Mejor valorados</option>
+        <option value="resenas" data-i18n="orden.resenas">Más reseñados</option>
+        <option value="mejor" data-i18n="orden.mejor">Lo mejor del año</option>
+        <option value="calendario" data-i18n="orden.calendario">Calendario</option>
       </select>
     </label>
-    <label class="orden" id="selAnio" hidden><span class="sr">Año</span><select id="anio"></select></label>
-    <button class="chip chip-sm" id="btnDest" aria-pressed="false">Destacados</button>
-    <div class="vistas" role="group" aria-label="Vista">
-      <button id="vRejilla" aria-pressed="true" title="Cuadrícula" aria-label="Cuadrícula"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="currentColor"/></svg></button>
-      <button id="vLista" aria-pressed="false" title="Lista" aria-label="Lista"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <label class="orden" id="selAnio" hidden><span class="sr" data-i18n="orden.anio">Año</span><select id="anio"></select></label>
+    <button class="chip chip-sm" id="btnDest" aria-pressed="false" data-i18n="cab.destacados">Destacados</button>
+    <div class="vistas" role="group" aria-label="Vista" data-i18n-attr="aria-label=vista.etiqueta">
+      <button id="vRejilla" aria-pressed="true" title="Cuadrícula" aria-label="Cuadrícula" data-i18n-attr="title=vista.rejilla;aria-label=vista.rejilla"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="currentColor"/></svg></button>
+      <button id="vLista" aria-pressed="false" title="Lista" aria-label="Lista" data-i18n-attr="title=vista.lista;aria-label=vista.lista"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </div>
   </div>
 </header>
 
 <main id="contenido" aria-live="polite">
-  <p class="estado" id="estado">Cargando discos…</p>
+  <p class="estado" id="estado" data-i18n="estado.cargando">Cargando discos…</p>
 </main>
 
-<aside class="panel" id="panel" aria-label="Filtros" hidden>
+<aside class="panel" id="panel" aria-label="Filtros" data-i18n-attr="aria-label=cab.filtros" hidden>
   <div class="panel-caja" role="dialog" aria-modal="true" aria-labelledby="tituloFiltros">
     <div class="panel-cab">
-      <h2 id="tituloFiltros">Filtros</h2>
-      <button class="cerrar" id="cerrarFiltros" aria-label="Cerrar filtros">×</button>
+      <h2 id="tituloFiltros" data-i18n="cab.filtros">Filtros</h2>
+      <button class="cerrar" id="cerrarFiltros" aria-label="Cerrar filtros" data-i18n-attr="aria-label=panel.cerrar">×</button>
     </div>
     <div class="panel-cuerpo">
     <section>
-      <h3>Ir a un mes</h3>
-      <nav class="meses" id="meses" aria-label="Ir a un mes"></nav>
+      <h3 data-i18n="panel.ir_mes">Ir a un mes</h3>
+      <nav class="meses" id="meses" aria-label="Ir a un mes" data-i18n-attr="aria-label=panel.ir_mes"></nav>
     </section>
     <section>
-      <h3>Fechas</h3>
+      <h3 data-i18n="panel.fechas">Fechas</h3>
       <div class="fechas">
-        <label>Desde <input type="date" id="fDesde"></label>
-        <label>Hasta <input type="date" id="fHasta"></label>
+        <label><span data-i18n="panel.desde">Desde</span> <input type="date" id="fDesde"></label>
+        <label><span data-i18n="panel.hasta">Hasta</span> <input type="date" id="fHasta"></label>
       </div>
     </section>
     <section>
-      <h3>Sello</h3>
-      <input id="fSello" list="sellos" placeholder="Cualquier sello" autocomplete="off">
+      <h3 data-i18n="panel.sello">Sello</h3>
+      <input id="fSello" list="sellos" placeholder="Cualquier sello" data-i18n-attr="placeholder=panel.sello_ph" autocomplete="off">
       <datalist id="sellos"></datalist>
     </section>
     <section>
-      <h3>Subgéneros</h3>
-      <p class="aviso">Toca ⓘ para saber qué es cada uno.</p>
+      <h3 data-i18n="panel.subgeneros">Subgéneros</h3>
+      <p class="aviso" data-i18n="panel.subgeneros_aviso">Toca ⓘ para saber qué es cada uno.</p>
       <div id="subgeneros" class="grupos"></div>
     </section>
     <section>
-      <h3>Suscribirse</h3>
+      <h3 data-i18n="panel.suscribirse">Suscribirse</h3>
       <div class="enlaces" id="suscribir"></div>
     </section>
     </div>
     <div class="panel-pie">
-      <button class="sec" id="limpiar">Limpiar</button>
+      <button class="sec" id="limpiar" data-i18n="panel.limpiar">Limpiar</button>
       <button class="pri" id="aplicar">Ver <span id="numResultados">0</span> discos</button>
     </div>
   </div>
@@ -101,9 +102,9 @@
 
 <footer class="pie">
   <p id="actualizado"></p>
-  <p>Datos de prensa especializada, sellos, <a href="https://musicbrainz.org">MusicBrainz</a>, Bandcamp, Deezer y Any Decent Music.
-     <a href="https://github.com/estebancobo-dot/novedades-discos/blob/main/docs/informe.md">Informe</a> ·
-     <a href="https://github.com/estebancobo-dot/novedades-discos/blob/main/docs/fuentes.md">Fuentes</a> ·
+  <p><span data-i18n="pie.datos">Datos de prensa especializada, sellos,</span> <a href="https://musicbrainz.org">MusicBrainz</a>, Bandcamp, Deezer <span data-i18n="pie.y">y</span> Any Decent Music.
+     <a href="https://github.com/estebancobo-dot/novedades-discos/blob/main/docs/informe.md" data-i18n="pie.informe">Informe</a> ·
+     <a href="https://github.com/estebancobo-dot/novedades-discos/blob/main/docs/fuentes.md" data-i18n="pie.fuentes">Fuentes</a> ·
      <a href="rss/todo.xml">RSS</a></p>
 </footer>
 <script src="app.js" defer></script>

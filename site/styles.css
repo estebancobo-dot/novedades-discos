@@ -409,3 +409,11 @@ main#contenido { min-height: 100vh; }
 .f-portada.sin .vacia { background: radial-gradient(circle closest-side, var(--superficie) 0 18%, var(--linea) 19% 22%,
   color-mix(in srgb, var(--tinta) 14%, var(--superficie)) 23% 94%, var(--superficie) 95%); }
 @media (min-width: 760px) { .f-cab .f-portada.sin { height: 220px; } }
+
+/* ---- idiomas (L1): selector ES / EN en la cabecera, con el mismo aspecto que los botones */
+.idioma select {
+  appearance: none; -webkit-appearance: none; font: inherit; font-size: 13px; font-weight: 600; letter-spacing: .04em;
+  background: var(--superficie); color: var(--tinta); border: 1px solid var(--linea); border-radius: 999px;
+  padding: 7px 12px; min-height: 36px; cursor: pointer;
+}
+.idioma select:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
