@@ -87,5 +87,10 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
    usuario: sacarlo de W7. **F8** («tal día como hoy») necesita otro año cargado (P1). **Publicación**: el 29-nov la de #23
    falló otra vez por "No artifacts named github-pages" aunque el paquete ya se listaba; se volvió a lanzar y la Action
    hace ahora un segundo intento a los 30 s. W5 publicada (#23) y comprobada en la web real.
-6. W4 portadas 94 % → revalidar tras la recogida del sábado. Después W5 (artista) y W7 (extras).
-7. Cargar 2025 (P1): antes, índice por años (cada año en su archivo) para que la web no pese el doble.
+6. **P1, paso 1 (29-nov, hecho en la rama)**: índice por años. `data/anio/AAAA.json` (uno por año) y en
+   `data/inicio.json` los recuentos por año y por mes; la web pide solo los años que necesita lo que se ve (al empezar a
+   usarla, este año y los próximos; buscar, sello, Mi lista o un artista, todos). Así cargar 2025 no hace más pesada la
+   portada ni lo reciente. Prueba: un periodo de un año solo descarga ese año. Paso 2: `ventana.anios_completos: [2025,
+   2026]` y recogida completa (después de terminar la fase artistas, para no pasar de 1 petición/s a MusicBrainz).
+7. W4 portadas 94 % → revalidar tras la recogida del sábado. Después W5 (artista) y W7 (extras).
+8. Cargar 2025 (P1): antes, índice por años (cada año en su archivo) para que la web no pese el doble.

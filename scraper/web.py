@@ -220,7 +220,20 @@ def main():
     desde_inicio = (dt.date(h.year + m // 12, m % 12 + 1, 1) - dt.timedelta(days=7)).isoformat()
     with open(os.path.join(base, "data/discos.json"), encoding="utf-8") as f:
         completo = json.load(f)
+    # P1: el resto, un archivo por año (data/anio/AAAA.json); la web pide solo los años que necesita lo que se ve
+    por_anio, meses = {}, {}
+    for x in completo["discos"]:
+        por_anio.setdefault(x["fecha"][:4], []).append(x)
+        meses[x["fecha"][:7]] = meses.get(x["fecha"][:7], 0) + 1
+    dir_anios = os.path.join(base, "data/anio")
+    if os.path.isdir(dir_anios):
+        shutil.rmtree(dir_anios)
+    os.makedirs(dir_anios)
+    for anio, xs in por_anio.items():
+        with open(os.path.join(dir_anios, f"{anio}.json"), "w", encoding="utf-8") as f:
+            json.dump({"discos": xs}, f, ensure_ascii=False, separators=(",", ":"))
     inicio = {**completo, "desde_inicio": desde_inicio, "total": len(completo["discos"]),
+              "anios": {a: len(xs) for a, xs in sorted(por_anio.items())}, "meses": dict(sorted(meses.items())),
               "discos": [x for x in completo["discos"] if x["fecha"] >= desde_inicio]}
     with open(os.path.join(base, "data/inicio.json"), "w", encoding="utf-8") as f:
         json.dump(inicio, f, ensure_ascii=False, separators=(",", ":"))

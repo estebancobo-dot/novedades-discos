@@ -361,8 +361,9 @@ function filaCompacta(d, conNota = false) {
 const finMes = m => { const [a, b] = m.split("-").map(Number); return new Date(Date.UTC(a, b, 0)).toISOString().slice(0, 10); };
 function pintarMeses() {
   const nav = $("#meses");
-  const porMes = {};
-  for (const d of DATOS.discos) porMes[d.fecha.slice(0, 7)] = (porMes[d.fecha.slice(0, 7)] || 0) + 1;
+  // los recuentos de todos los meses vienen en el índice de inicio (sin tener que cargar todos los años)
+  const porMes = { ...(DATOS.meses || {}) };
+  if (!DATOS.meses) for (const d of DATOS.discos) porMes[d.fecha.slice(0, 7)] = (porMes[d.fecha.slice(0, 7)] || 0) + 1;
   const anios = [...new Set(Object.keys(porMes).map(m => m.slice(0, 4)))].sort().reverse();
   const boton = (desde, hasta, texto, n, clase) => `<button class="chip ${clase}" data-desde="${desde}" data-hasta="${hasta}"
     aria-pressed="${estado.desde === desde && estado.hasta === hasta}">${texto}<small>${FMT.num.format(n)}</small></button>`;
@@ -832,7 +833,7 @@ function filtrarSubs() {
 // U9: sugerencias de artistas y discos mientras se escribe en el buscador (teclado: flechas, Intro y Esc)
 function sugerir(texto) {
   const ul = $("#sugerencias"), q = norm(texto.trim());
-  if (q.length < 2 || !COMPLETO) { cerrarSugerencias(); return; }
+  if (q.length < 2) { cerrarSugerencias(); return; }
   const primero = x => norm(x).startsWith(q) || norm(x).includes(" " + q) ? 0 : 1;
   const artistas = new Map();
   for (const d of DATOS.discos) if (norm(d.artista).includes(q)) artistas.set(d.artista, (artistas.get(d.artista) || 0) + 1);
@@ -926,36 +927,52 @@ function pintarActivos() {
   const caja = $("#activos"); caja.innerHTML = et.join(""); caja.hidden = !et.length;
 }
 
-// ------------------------------------------------------------ índice completo (U10)
-let COMPLETO = false, PROMESA_COMPLETO = null, FALLO_COMPLETO = false;
+// ------------------------------------------------------------ índice por años (U10, P1)
+// La portada usa el índice de inicio (data/inicio.json). Los demás discos están en un archivo por año
+// (data/anio/AAAA.json) y se piden solo los años que necesita lo que se ve: así cargar otro año no hace la web
+// más pesada para quien solo mira lo reciente.
+let COMPLETO = false, FALLO_COMPLETO = false;
+const ANIOS = new Map();                 // año → promesa de su archivo (o true si ya está)
 function normalizar(ds) {          // índice ligero (U6): portadas abreviadas y valores por defecto omitidos
   for (const d of ds) {
     d.portada = expandirPortada(d.portada); d.portada_alt = expandirPortada(d.portada_alt);
     d.fecha_exacta ??= true; d.destacado ??= false; d.tipo ??= "álbum"; d.listas ??= []; d.nota ??= null; d.sello ??= null;
   }
 }
-function cargarCompleto() {
-  if (COMPLETO) return Promise.resolve();
-  PROMESA_COMPLETO ??= fetch("data/discos.json", { cache: "no-cache", priority: "low" }).then(r => r.json()).then(x => {
-    normalizar(x.discos);
-    DATOS.discos = x.discos.map(d => POR_ID[d.id] || d);      // se conservan los ya cargados (con su ficha)
-    for (const d of DATOS.discos) POR_ID[d.id] = d;
-    DATOS.total = DATOS.discos.length;
-    COMPLETO = true;
-  }).catch(() => { PROMESA_COMPLETO = null; FALLO_COMPLETO = true; });    // sin él, se sigue con el de inicio
-  return PROMESA_COMPLETO;
+const todosLosAnios = () => Object.keys(DATOS.anios || {}).sort();
+const anioCargado = a => ANIOS.get(a) === true;
+function cargarAnios(anios) {
+  const faltan = anios.filter(a => !anioCargado(a));
+  for (const a of faltan) if (!ANIOS.has(a)) ANIOS.set(a, fetch(`data/anio/${a}.json`, { cache: "no-cache", priority: "low" })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(x => {
+      normalizar(x.discos);
+      for (const d of x.discos) if (!POR_ID[d.id]) { POR_ID[d.id] = d; DATOS.discos.push(d); }   // se conservan los ya cargados
+      ANIOS.set(a, true);
+      COMPLETO = todosLosAnios().every(anioCargado);
+    }).catch(() => { ANIOS.delete(a); FALLO_COMPLETO = true; }));         // sin él, se sigue con lo que hay
+  return Promise.all(faltan.map(a => ANIOS.get(a)));
 }
-// lo que se ve necesita discos de fuera del índice de inicio
+const cargarCompleto = () => COMPLETO ? Promise.resolve() : cargarAnios(todosLosAnios());
+// lo reciente: este año y los siguientes (próximos); lo que suele hacer falta al empezar a usar la página
+const cargarRecientes = () => cargarAnios(todosLosAnios().filter(a => a >= HOY.slice(0, 4)));
+// años que necesita lo que se ve (además del índice de inicio)
+function aniosNecesarios() {
+  const todos = todosLosAnios();
+  if (estado.artista || estado.q || estado.sello || estado.milista) return todos;          // buscar: en todos los años
+  if (estado.orden === "mejor") return todos.filter(a => a === String(estado.anio));
+  if (estado.desde && estado.desde >= DATOS.desde_inicio) return [];
+  const desde = (estado.desde || "0000").slice(0, 4), hasta = (estado.hasta || "9999").slice(0, 4);
+  return todos.filter(a => a >= desde && a <= hasta);
+}
 function necesitaCompleto() {
-  return !COMPLETO && !FALLO_COMPLETO && (!!estado.artista || !estado.desde || estado.desde < DATOS.desde_inicio || estado.orden === "mejor" || estado.orden === "calendario"
-    || !!estado.q || !!estado.sello || estado.milista || VISTA === "tabla");
+  return !COMPLETO && !FALLO_COMPLETO && aniosNecesarios().some(a => !anioCargado(a));
 }
 
 function actualizar() {
   if (necesitaCompleto()) {          // lo pedido está fuera del índice de inicio: se pinta cuando llega el completo (U10)
     escribirURL(); pintarFamilias(); pintarRapidos(); pintarActivos(); contarFiltros();
     const main = $("#contenido"); main.setAttribute("aria-busy", "true");
-    cargarCompleto().then(() => { main.removeAttribute("aria-busy"); actualizar(); });
+    cargarAnios(aniosNecesarios()).then(() => { main.removeAttribute("aria-busy"); actualizar(); });
     return;
   }
   escribirURL(); pintarFamilias(); pintarRapidos(); pintarActivos(); pintar(); contarFiltros();
@@ -1077,8 +1094,8 @@ function htmlCanciones(cs) {
 
 async function abrirFicha(id) {
   // parecidos y "más del artista" necesitan el índice completo: se pide a la vez que el detalle del disco
-  const completo = cargarCompleto();
-  if (!POR_ID[id]) await completo;
+  const completo = cargarRecientes();
+  if (!POR_ID[id]) await cargarCompleto();
   const d = POR_ID[id]; if (!d) return;
   FICHA_ABIERTA = id;
   await Promise.all([completo, d._detalle || cargarDetalle(d)]);
@@ -1216,7 +1233,7 @@ function eventos() {
   $("#q").value = estado.q;
   $("#q").addEventListener("input", e => {
     const v = e.target.value;
-    if (COMPLETO) sugerir(v); else cargarCompleto().then(() => { if ($("#q").value === v) sugerir(v); });
+    cargarCompleto().then(() => { if ($("#q").value === v) sugerir(v); });
     clearTimeout(temp);
     temp = setTimeout(() => { estado.q = e.target.value.trim(); estado.tandas = 1; actualizar(); }, 200);
   });
@@ -1242,7 +1259,7 @@ function eventos() {
   // movía la lista de fondo y el panel se descolocaba respecto al dedo)
   const abrir = () => { panel.hidden = false; document.documentElement.classList.add("con-panel");
     $("#abrirFiltros").setAttribute("aria-expanded", "true"); pintarPanel();
-    if (!COMPLETO) cargarCompleto().then(() => { pintarMeses(); if (!panel.hidden) pintarPanel(); }); };
+  };
   const cerrar = () => { panel.hidden = true; document.documentElement.classList.remove("con-panel");
     $("#abrirFiltros").setAttribute("aria-expanded", "false"); };
   $("#abrirFiltros").onclick = abrir;
@@ -1340,7 +1357,7 @@ Promise.all([primerasPortadas.then(() => fetch("data/inicio.json", { cache: "no-
   .then(([datos]) => {
     DATOS = datos;
     HOY = datos.actualizado;
-    COMPLETO = !datos.desde_inicio;
+    COMPLETO = !datos.desde_inicio || !datos.anios;            // sin índice de inicio por años: ya está todo
     normalizar(datos.discos);
     for (const [fk, f] of Object.entries(datos.familias))
       for (const g of f.grupos) for (const s of g.subs) {
@@ -1363,7 +1380,7 @@ Promise.all([primerasPortadas.then(() => fetch("data/inicio.json", { cache: "no-
     eventos(); actualizar();
     // el completo se pide en cuanto se usa la página (bajar, tocar, teclado); quien solo mira la portada no lo descarga
     const USO = ["scroll", "pointerdown", "keydown", "touchstart"];
-    const alUsar = () => { for (const ev of USO) removeEventListener(ev, alUsar, true); cargarCompleto(); };
+    const alUsar = () => { for (const ev of USO) removeEventListener(ev, alUsar, true); cargarRecientes(); };
     for (const ev of USO) addEventListener(ev, alUsar, { capture: true, passive: true });
     const m = location.hash.match(/disco=([^&]+)/);
     if (m) {            // enlace a un disco: debajo queda la portada, para que "atrás" cierre la ficha y no la web
