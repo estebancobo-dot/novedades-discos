@@ -1,4 +1,4 @@
-# Validación automática · 2026-11-29
+# Validación automática · 2026-11-30
 
 Generado por `python -m scraper.validar` (cada semana en la Action). Cada requisito de `data/requisitos.yaml` se comprueba solo, con los datos; nada se revisa a mano.
 
@@ -15,40 +15,19 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | estudio | 2 | 0 | 0 | 0 | 0 |
 | fuentes | 12 | 1 | 0 | 0 | 4 |
 | informe | 1 | 0 | 0 | 0 | 0 |
-| procesos | 11 | 1 | 1 | 0 | 2 |
+| procesos | 12 | 1 | 0 | 0 | 2 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
 | web | 91 | 0 | 3 | 0 | 2 |
 
-**Total: 159 requisitos** · cumplen 140 · aviso 2 · no cumplen 6 · sin datos 3 · sin comprobación 8
-
-## Cambios bruscos frente a la ejecución anterior
-
-- fuente «americanauk»: 48 → 385
-- fuente «americanahighways»: 49 → 241
-- fuente «pauseandplay»: 144 → 1096
-- fuente «bluesblast»: 22 → 226
-- fuente «sideline»: 75 → 578
-- fuente «angrymetalguy»: 51 → 587
-- fuente «distortedsound»: 31 → 337
-- fuente «louderthanwar»: 24 → 0
-- fuente «radar_musicbrainz»: 142 → 2284
-- fuente «radar_deezer»: 53 → 967
-- motivo «EP»: 118 → 185
-- motivo «fuera de la ventana»: 90 → 157
-- motivo «no es nuevo»: 80 → 474
-- motivo «otro género»: 326 → 510
-- motivo «reedición o formato especial»: 206 → 296
-- motivo «tipo excluido»: 42 → 106
-- fuente «louderthanwar» ha dejado de dar discos (24 → 0)
+**Total: 159 requisitos** · cumplen 141 · aviso 2 · no cumplen 5 · sin datos 3 · sin comprobación 8
 
 ## Comprobaciones que fallan o avisan
 
 - 🔴 **cobertura_campos**: 3863 discos ya publicados — portada 94.2, fecha_exacta 92.4, sello 92.9, pistas 92.8, subgenero 80.4, enlace_escucha 91.9
     - portada: 94.2 % (mínimo 95 %)
 - 🔴 **cobertura_portadas**: mínimo 95 % — 94.2
-- 🔴 **sin_secretos**: error al comprobar: FileNotFoundError: [Errno 2] No such file or directory: '/home/user/novedades-discos/site/d/eternal-drak-violence-of-time.html' — None
 - 🟡 **fuentes_por_familia**: fuentes especializadas por familia (mínimo 5; además cuentan las generales y los radares) — country 21, hardrock 17, rockmetal 4, blues 5, punkgarage 1, indiepop 1, synthdark 4
     - rockmetal: 4
     - punkgarage: 1
@@ -116,7 +95,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R37 | Persistencia, tolerancia a fallos, reanudar | procesos | 🟢 cumple |
 | R38 | Escenarios nominales, de borde, esquina y error | procesos | 🟢 cumple |
 | R39 | Rendimiento | web | 🟢 cumple |
-| R40 | Secretos fuera del chat y del código | procesos | 🔴 no cumple |
+| R40 | Secretos fuera del chat y del código | procesos | 🟢 cumple |
 | M1 | El informe debe dar: discos por familia y subgénero, % con subgénero, % en Bandcamp, disco | informe | 🟢 cumple |
 | M2 | Subgéneros "frontera" (country-blues, southern-gospel, heartland-rock; melodic-metal, powe | clasificacion | 🟢 cumple |
 | M3 | Un disco puede tener varios subgéneros | clasificacion | 🟢 cumple |
