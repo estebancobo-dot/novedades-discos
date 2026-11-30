@@ -179,6 +179,7 @@ rutas:
   cache_artistas: data/cache/artistas.json   # origen y discografía de cada artista (MusicBrainz)
   artistas: data/artistas.json               # lo que usa la web (por identificador de MusicBrainz)
   popularidad: data/popularidad.json         # oyentes de cada disco (ListenBrainz)
+  cache_radar_deezer: data/cache/radar_deezer.json  # número de Deezer de cada artista y sus relacionados (radar)
 
 # Datos de artista (scraper/artistas.py, W7): origen y discografía de MusicBrainz (≤ 1 petición/s) y popularidad
 # de cada disco en ListenBrainz (en lotes, sin clave).

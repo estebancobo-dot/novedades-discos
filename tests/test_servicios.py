@@ -299,3 +299,31 @@ def test_itunes_da_la_portada_en_tamanos(tmp_path):
 
     it = Extras(Nav(), {}, str(tmp_path / "c.json")).itunes("Jolene Marie", "Sun Creek")
     assert it["portada"].endswith("/250x250bb.jpg") and it["portada_grande"].endswith("/1000x1000bb.jpg")
+
+
+def test_radar_deezer_mira_los_artistas_relacionados(tmp_path, monkeypatch):
+    """30-nov: Caitlyn Smith no la nombraba ninguna fuente; Deezer la relaciona con dos de los nuestros → su disco entra."""
+    import scraper.radar as radar
+    mb = tmp_path / "mb.json"
+    mb.write_text(json.dumps({"art:1": {"nombre": "Kacey Musgraves"}, "art:2": {"nombre": "Maren Morris"}}))
+    monkeypatch.setattr(radar, "artistas_de_interes", lambda c: (set(), {"kacey musgraves", "maren morris"}))
+    monkeypatch.setattr(radar, "ruta", lambda p: str(p))
+    config = {"rutas": {"cache_musicbrainz": str(mb), "cache_radar_deezer": str(tmp_path / "rd.json")}}
+    ids = {"kacey": 10, "maren": 20}
+
+    def fn(u):
+        if "search/artist" in u:
+            n = "Kacey Musgraves" if "Kacey" in u else "Maren Morris"
+            return {"data": [{"id": ids[n.split()[0].lower()], "name": n}]}
+        if u.endswith("/related?limit=20"):
+            otro = {"name": "Solo Uno", "id": 77} if "/10/" in u else {"name": "Otro", "id": 88}
+            return {"data": [{"id": 99, "name": "Caitlyn Smith"}, otro]}
+        if "/artist/99/albums" in u:
+            return {"data": [{"title": "Peace in My Mind", "record_type": "album", "release_date": "2026-10-16", "link": "x"}]}
+        return {"data": []}
+
+    cfg = {"id": "radar_deezer", "vecinos": {"activo": True, "min_coincidencias": 2}}
+    res = radar.leer_radar_deezer(Nav(fn), cfg, dt.date(2026, 11, 30), desde=dt.date(2026, 1, 1), config=config)
+    assert [(i.artista, i.titulo) for i in res.items] == [("Caitlyn Smith", "Peace in My Mind")]   # 77 y 88: solo 1 vez
+    guardado = json.loads((tmp_path / "rd.json").read_text())
+    assert guardado["ids"] == {"kacey musgraves": 10, "maren morris": 20} and "10" in guardado["relacionados"]

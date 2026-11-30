@@ -763,7 +763,10 @@ fuentes:
   lector: radar_deezer
   fecha_es: lanzamiento
   dias_adelante: 180
-  max_artistas: 1000
+  max_artistas: 6000            # todos los conocidos (antes 1000 por orden alfabético: de la mitad en adelante no se miraban)
+  # 30-nov: también los "artistas relacionados" de Deezer que salen relacionados con al menos 2 de los nuestros
+  # (Caitlyn Smith – Peace in My Mind no lo nombraba ninguna fuente; Deezer la relaciona con Kacey Musgraves y otros)
+  vecinos: {activo: true, min_coincidencias: 2, max: 3000, refrescar_dias: 30}
 
 # ============================================================ SELLOS
 - id: newwest
