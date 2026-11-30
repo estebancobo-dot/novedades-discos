@@ -405,7 +405,12 @@ function pintar() {
   main.classList.toggle("tabla", VISTA === "tabla");
   const info = estado.orden === "mejor" ? DATOS.mejores?.[estado.anio] : null;
   if (!lista.length && !(info && info.tipo === "listas")) {
-    main.innerHTML = `<p class="estado">${estado.milista ? t("estado.lista_vacia") : t("estado.sin_resultados")}</p>`;
+    // una búsqueda sin resultados (p. ej. con una errata: «Intesifier»): los artistas y discos de nombre más parecido
+    const parecidos = estado.q && !estado.milista ? parecidosA(estado.q) : [];
+    main.innerHTML = `<p class="estado">${estado.milista ? t("estado.lista_vacia") : t("estado.sin_resultados")}</p>`
+      + (parecidos.length ? `<section class="bloque" data-seccion="quisiste"><h2><span>${t("busqueda.quisiste")}</span></h2><ul class="quisiste">${parecidos.map(x =>
+        x.d ? `<li><button class="abre-ficha fila" data-id="${esc(x.d.id)}"><span class="s-tipo">${t("sug.disco")}</span> <b>${esc(x.d.titulo)}</b> <span>${esc(x.d.artista)}</span></button></li>`
+            : `<li><button class="enlace-filtro" data-ir-artista="${esc(x.a)}"><span class="s-tipo">${t("sug.artista")}</span> <b>${esc(x.a)}</b></button></li>`).join("")}</ul></section>` : "");
     pintarMeses(); return;
   }
   let html = "";
@@ -842,15 +847,40 @@ function sugerir(texto) {
   const arts = [...artistas].sort((a, b) => primero(a[0]) - primero(b[0]) || b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 4);
   const discos = DATOS.discos.filter(d => norm(d.titulo).includes(q))
     .sort((a, b) => primero(a.titulo) - primero(b.titulo) || b.puntos - a.puntos).slice(0, 8 - arts.length);
-  if (!arts.length && !discos.length) { cerrarSugerencias(); return; }
+  if (!arts.length && !discos.length) {          // nada lo contiene: lo más parecido (erratas)
+    const p = q.length >= 4 ? parecidosA(texto, 6) : [];
+    for (const x of p) if (x.d) discos.push(x.d); else arts.push([x.a, DATOS.discos.filter(d => norm(d.artista) === norm(x.a)).length]);
+    if (!arts.length && !discos.length) { cerrarSugerencias(); return; }
+  }
   ul.innerHTML = arts.map(([a, n], i) => `<li role="option" id="sug${i}" aria-selected="false" data-artista="${esc(a)}"><span class="s-tipo">${t("sug.artista")}</span><span class="s-nombre">${esc(a)}</span><small>${t("discos.n", { n })}</small></li>`).join("")
     + discos.map((d, i) => `<li role="option" id="sug${arts.length + i}" aria-selected="false" data-id="${esc(d.id)}"><span class="s-tipo">${t("sug.disco")}</span><span class="s-nombre">${esc(d.titulo)}</span><small>${esc(d.artista)}</small></li>`).join("");
   ul.hidden = false; $("#q").setAttribute("aria-expanded", "true"); $("#q").removeAttribute("aria-activedescendant");
 }
+// Parecido entre dos textos (coeficiente de Dice con pares de letras): aguanta erratas y letras de más o de menos
+function pares(x) { const n = norm(x).replace(/[^a-z0-9]+/g, " ").trim(), r = new Map();
+  for (let i = 0; i < n.length - 1; i++) { const p = n.slice(i, i + 2); r.set(p, (r.get(p) || 0) + 1); } return r; }
+function parecido(a, b) {
+  const x = pares(a), y = pares(b); let comun = 0, tx = 0, ty = 0;
+  for (const v of x.values()) tx += v; for (const v of y.values()) ty += v;
+  for (const [p, v] of x) comun += Math.min(v, y.get(p) || 0);
+  return tx + ty ? 2 * comun / (tx + ty) : 0;
+}
+// los 6 artistas o discos de nombre más parecido a lo buscado (sin contar los que no se parecen nada)
+function parecidosA(q, maximo = 6, minimo = 0.6) {
+  const vistos = new Set(), res = [];
+  for (const d of DATOS.discos) {
+    const sa = parecido(q, d.artista), st = parecido(q, d.titulo);
+    if (sa >= minimo && !vistos.has("a:" + norm(d.artista))) { vistos.add("a:" + norm(d.artista)); res.push({ a: d.artista, p: sa }); }
+    if (st >= minimo) res.push({ d, p: st });
+  }
+  return res.sort((x, y) => y.p - x.p).slice(0, maximo);
+}
 function cerrarSugerencias() {
   $("#sugerencias").hidden = true; $("#q").setAttribute("aria-expanded", "false"); $("#q").removeAttribute("aria-activedescendant");
 }
+let TEMP_Q = null;           // la búsqueda se lanza 200 ms después de dejar de escribir
 function elegirSugerencia(li) {
+  clearTimeout(TEMP_Q);        // elegir una sugerencia anula la búsqueda que estaba por lanzarse
   cerrarSugerencias();
   if (li.dataset.id) { abrirFicha(li.dataset.id); return; }
   // un artista: su página, con todos sus discos (D1)
@@ -1235,13 +1265,14 @@ function eventos() {
     const ir = e.target.closest("[data-ir-artista]"); if (ir) { irArtista(ir.dataset.irArtista); return; }
     const x = e.target.closest(".tarjeta, .abre-ficha"); if (x) abrirFicha(x.dataset.id);
   });
-  let temp;
   $("#q").value = estado.q;
   $("#q").addEventListener("input", e => {
     const v = e.target.value;
     cargarCompleto().then(() => { if ($("#q").value === v) sugerir(v); });
-    clearTimeout(temp);
-    temp = setTimeout(() => { estado.q = e.target.value.trim(); estado.tandas = 1; actualizar(); }, 200);
+    clearTimeout(TEMP_Q);
+    TEMP_Q = setTimeout(() => {           // escribir una búsqueda sale de la página del artista (antes la ignoraba)
+      if (estado.artista) { estado.artista = ""; estado.desde = ""; }
+      estado.q = e.target.value.trim(); estado.tandas = 1; actualizar(); }, 200);
   });
   $("#q").addEventListener("keydown", e => {
     const ul = $("#sugerencias"), ops = [...ul.querySelectorAll("[role=option]")];

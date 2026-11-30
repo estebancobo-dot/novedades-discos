@@ -237,5 +237,6 @@
     "other": "{n} oyentes en ListenBrainz"
   },
   "ficha.oyentes_fuente": "Personas que lo han escuchado según ListenBrainz",
-  "ficha.cancion_deezer": "Escuchar «{titulo}» en Deezer"
+  "ficha.cancion_deezer": "Escuchar «{titulo}» en Deezer",
+  "busqueda.quisiste": "¿Buscabas…?"
 }

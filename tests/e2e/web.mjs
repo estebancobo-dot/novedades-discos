@@ -520,7 +520,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     for (const d of x.discos) c[d.artista] = (c[d.artista] || 0) + 1;
     const artista = Object.keys(c).filter(a => c[a] > 1 && a.length >= 6).sort((a, b) => c[b] - c[a])[0];
     const disco = x.discos.find(d => d.titulo.length >= 8 && !/^(the|a|an)\b/i.test(d.titulo));
-    return { artista, n: c[artista], disco: disco && { id: disco.id, q: disco.titulo.slice(0, 7) } };
+    return { artista, n: c[artista], disco: disco && { id: disco.id, q: disco.titulo.slice(0, 7), titulo: disco.titulo } };
   });
   await p.fill('#q', sug.artista.slice(0, 5));
   await p.locator('#sugerencias:not([hidden]) [data-artista]').first().waitFor({ timeout: 8000 }).catch(() => {});
@@ -541,6 +541,13 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(sugArt && aria === 'true' && trasArtista.nombre === sug.artista && trasArtista.cerrada && trasArtista.tarjetas >= sug.n && abreDisco,
     `buscador con sugerencias: «${sug.artista.slice(0, 5)}» sugiere ${sug.artista} (con el teclado abre su página) y un título abre su disco`, 'U9');
   if (abreDisco) { await p.keyboard.press('Escape'); await p.waitForTimeout(200); }
+  // una búsqueda con errata (le falta una letra: «Intesifier») propone los discos de nombre parecido
+  const conErrata = sug.disco.titulo.slice(0, 4) + sug.disco.titulo.slice(5);
+  await p.fill('#q', conErrata); await p.waitForTimeout(1500);
+  const quisiste = await p.locator(`[data-seccion="quisiste"] [data-id="${sug.disco.id}"]`).count();
+  comprobar(quisiste === 1, `búsqueda con errata («${conErrata}»): «¿Buscabas…?» propone «${sug.disco.titulo}»`, 'U9');
+  // (la prueba viene de la página de un artista: escribir una búsqueda la deja, antes se ignoraba)
+  comprobar(await p.locator('.artista-cab').count() === 0, 'escribir en el buscador desde la página de un artista busca (sale de la página)', 'U9');
   await p.fill('#q', ''); await p.waitForTimeout(400);
   // U4: buscar un subgénero dentro del panel
   await p.click('#abrirFiltros'); await p.waitForTimeout(300);

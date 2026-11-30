@@ -83,6 +83,11 @@ button, input { font: inherit; color: inherit; }
 /* canciones con enlace a Deezer */
 .canciones a.c-titulo { color: inherit; text-decoration: underline; text-decoration-color: var(--linea); text-underline-offset: 3px; }
 .canciones a.c-titulo:hover { text-decoration-color: var(--acento); }
+/* búsqueda con errata: «¿Buscabas…?» */
+.quisiste { list-style: none; margin: 0; padding: 0; }
+.quisiste li { border-bottom: 1px solid var(--linea); }
+.quisiste button { padding: 10px 0; min-height: 44px; text-align: left; width: 100%; }
+.quisiste .s-tipo { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--tinta-suave); margin-right: 6px; }
 /* U9: sugerencias del buscador */
 .sugerencias { position: absolute; left: 0; right: 0; top: 100%; z-index: 40; margin: 4px 0 0; padding: 4px; list-style: none;
   background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--radio); box-shadow: var(--sombra);
