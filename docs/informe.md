@@ -19,7 +19,7 @@ Ventana: del **2026-01-01** (5 meses atrás) al **2027-05-29** (anunciados). Gen
 | En Bandcamp | 2074 (52 %) |
 | Aparecen en una sola fuente | 1448 (36 %) |
 | Con al menos una reseña | 1946 (49 %) |
-| Descartados | 3596 (EP, reediciones, otro idioma, fuera de fecha, otros géneros…) |
+| Descartados | 3604 (EP, reediciones, otro idioma, fuera de fecha, otros géneros…) |
 
 > «En Bandcamp» = MusicBrainz enlaza el disco o el artista a Bandcamp, o se ha encontrado la página del disco. La búsqueda de Bandcamp está prohibida a robots y no se usa.
 
@@ -90,14 +90,14 @@ Cuántos discos de la web aparecen en cada fuente, por mes de salida. «Web» es
 
 **Blues**
 
-| Mes | Web | Blues Blast Magazine | Radar de artistas (MusicBrainz) | Blues Rock Review | Pause & Play | Mejor fuente sola |
+| Mes | Web | Blues Blast Magazine | Radar de artistas (MusicBrainz) | Blues Rock Review | Wikipedia | Mejor fuente sola |
 |---|---:|---:|---:|---:|---:|---:|
-| junio 2026 | **26** | 13 | 6 | 6 | 0 | 13 (50 %) |
-| julio 2026 | **25** | 13 | 5 | 6 | 0 | 13 (52 %) |
-| agosto 2026 | **26** | 14 | 8 | 7 | 10 | 14 (54 %) |
-| septiembre 2026 | **32** | 17 | 8 | 8 | 0 | 17 (53 %) |
-| octubre 2026 | **38** | 10 | 8 | 10 | 7 | 10 (26 %) |
-| noviembre 2026 | **15** | 5 | 3 | 3 | 6 | 6 (40 %) |
+| junio 2026 | **26** | 13 | 6 | 6 | 5 | 13 (50 %) |
+| julio 2026 | **25** | 13 | 5 | 6 | 4 | 13 (52 %) |
+| agosto 2026 | **26** | 14 | 8 | 7 | 6 | 14 (54 %) |
+| septiembre 2026 | **32** | 17 | 8 | 8 | 3 | 17 (53 %) |
+| octubre 2026 | **38** | 10 | 8 | 10 | 4 | 10 (26 %) |
+| noviembre 2026 | **15** | 5 | 3 | 3 | 4 | 6 (40 %) |
 
 **Synthwave y dark wave**
 
@@ -147,13 +147,13 @@ Ejemplos de desacuerdo para revisar:
 
 | Campo | Discos | % |
 |---|---:|---:|
-| Portada | 3709 | 93 % |
+| Portada | 3756 | 94 % |
 | Sello | 3679 | 92 % |
 | Número de pistas | 3662 | 92 % |
 | Fecha exacta (día) | 3688 | 93 % |
 | Idioma verificado | 2641 | 66 % |
 | Identificado en MusicBrainz | 3064 | 77 % |
-| Enlace para escuchar (Deezer, Bandcamp, Apple…) | 3635 | 91 % |
+| Enlace para escuchar (Deezer, Bandcamp, Apple…) | 3680 | 92 % |
 | Subgénero | 3185 | 80 % |
 | Al menos una reseña | 1946 | 49 % |
 
@@ -515,7 +515,7 @@ Webs que respondieron con bloqueo o verificación anti-bots en esta ejecución:
 | fuera de la ventana | 157 |
 | EP según MusicBrainz | 108 |
 | tipo excluido | 106 |
-| no es un disco de un artista | 40 |
+| no es un disco de un artista | 48 |
 | idioma jpn | 29 |
 | idioma deu | 22 |
 | SINGLE según MusicBrainz | 20 |

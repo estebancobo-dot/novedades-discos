@@ -276745,12 +276745,16 @@
 "fecha": "2026-12-04",
 "genero": "Metal",
 "pistas": 8,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3e/17/de/3e17de3f-81b0-4eb5-8149-386336d906c4/cover.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3e/17/de/3e17de3f-81b0-4eb5-8149-386336d906c4/cover.jpg/1000x1000bb.jpg",
 "url": "https://music.apple.com/us/album/live-at-hellfest-2022/6808147024?uo=4"
 },
 "it:alfonzetti|going for the kill": {
 "fecha": "2026-12-11",
 "genero": "Arena Rock",
 "pistas": 10,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/53/a7/9d/53a79d7f-4807-90fa-d1bb-8139c4448c17/885288727227.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/53/a7/9d/53a79d7f-4807-90fa-d1bb-8139c4448c17/885288727227.jpg/1000x1000bb.jpg",
 "url": "https://music.apple.com/us/album/going-for-the-kill/6817010520?uo=4"
 },
 "it:ali tod|ali tod": {
@@ -276775,6 +276779,7 @@
 "pistas": 9,
 "url": "https://music.apple.com/us/album/partners-in-crime/6810008920?uo=4"
 },
+"it:americanafest 2026|shawns favorites": {},
 "it:ams|play trouble live": {},
 "it:amyl and the sniffers|truth or consequence": {},
 "it:andy curran|rockaholic": {},
@@ -276790,6 +276795,7 @@
 "pistas": 11,
 "url": "https://music.apple.com/us/album/i-thought-we-were-the-same/6773276555?uo=4"
 },
+"it:anna cristina cash|sunshine state": {},
 "it:anna domino|east and west and singles and demos": {
 "fecha": "2026-12-04",
 "genero": "Alternative",
@@ -276846,7 +276852,9 @@
 "url": "https://music.apple.com/us/album/atomic-kings-too/6819299447?uo=4"
 },
 "it:atomic rooster|friday the 13th": {},
+"it:august 7th silverada|living proof": {},
 "it:august benjamin|august benjamin": {},
+"it:avalon emerson and the charm|written into changes": {},
 "it:avulsed|eminence in putrescence 2026 redux": {},
 "it:ayumi tanaka thomas morgan and thomas str nen|windflower": {
 "fecha": "2026-08-21",
@@ -276875,6 +276883,7 @@
 },
 "it:bad habit|as bad as it gets": {},
 "it:bad habit|demo years 1986 1991": {},
+"it:bad influence|celebrating 40 years": {},
 "it:baile entero|baile entero": {},
 "it:balourdet quartet|strange machines": {
 "fecha": "2026-10-02",
@@ -276932,6 +276941,7 @@
 },
 "it:ben vaughn and deer tick|magnetic east the deer tick sessions": {},
 "it:bernie marsden|stage": {},
+"it:bev|expectations": {},
 "it:big country redux|eastworld": {
 "fecha": "2026-09-18",
 "genero": "Rock",
@@ -276950,6 +276960,7 @@
 "pistas": 11,
 "url": "https://music.apple.com/us/album/sidereal-days-day-2/6816885088?uo=4"
 },
+"it:binary order|whites dream blacks nightmare": {},
 "it:bird|held here together": {
 "fecha": "2026-06-26",
 "genero": "Contemporary Folk",
@@ -276967,6 +276978,7 @@
 "pistas": 10,
 "url": "https://music.apple.com/us/album/black-duck-with-elena-seti%C3%A9n/6767689560?uo=4"
 },
+"it:black oak arkansas|when electricity came to arkansas vol 1": {},
 "it:blacktop mojo|discount fireworks": {
 "fecha": "2026-11-06",
 "genero": "Hard Rock",
@@ -277015,6 +277027,7 @@
 },
 "it:blue mountain swe|karma alarm redux edition northern lights and silverlining": {},
 "it:blue twisted steel|turnstile of romance": {},
+"it:bob bradshaw|times got a mind of its own": {},
 "it:bob catley|far away live in concert": {},
 "it:bob holz|next in line": {
 "fecha": "2026-11-06",
@@ -277048,6 +277061,7 @@
 "url": "https://music.apple.com/us/album/be-where-you-are/6788297563?uo=4"
 },
 "it:boxberger frank|higher vision": {},
+"it:brad wolfe and the moon|loss": {},
 "it:brandi carlile|returning to myself": {
 "fecha": "2026-09-25",
 "genero": "Singer/Songwriter",
@@ -277067,12 +277081,23 @@
 "pistas": 10,
 "url": "https://music.apple.com/us/album/coral-beats/6793676253?uo=4"
 },
+"it:brigitte purdy|mother of the crossroads": {
+"fecha": "2026-07-01",
+"genero": "Blues",
+"pistas": 9,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d4/ec/c2/d4ecc210-f171-66ef-49ab-8563111c30ee/artwork.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d4/ec/c2/d4ecc210-f171-66ef-49ab-8563111c30ee/artwork.jpg/1000x1000bb.jpg",
+"url": "https://music.apple.com/us/album/mother-of-the-crossroads/6786250346?uo=4"
+},
 "it:brother against brother|legion awakens": {
 "fecha": "2026-12-18",
 "genero": "Metal",
 "pistas": 11,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/02/d0/a9/02d0a97b-897d-8af2-8f92-df33d80100e1/885288754209.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/02/d0/a9/02d0a97b-897d-8af2-8f92-df33d80100e1/885288754209.jpg/1000x1000bb.jpg",
 "url": "https://music.apple.com/us/album/the-legion-awakens/6818271611?uo=4"
 },
+"it:brother dege|great unknown": {},
 "it:brothers gillespie|kingfisher": {
 "fecha": "2026-10-10",
 "genero": "Alternative Folk",
@@ -277103,15 +277128,35 @@
 "it:buhlmann roland|igneus": {},
 "it:buoys|concrete cowboy": {},
 "it:c t|decades report the best of a c t": {},
+"it:cactus|temple of blues ii": {},
 "it:cara delevingne|not normal": {},
+"it:carl carlton and melanie wiegmann|miles of time": {
+"fecha": "2026-01-23",
+"genero": "Folk-Rock",
+"pistas": 13,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8c/32/31/8c323141-da47-e71e-5402-4aa77260208b/cover.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8c/32/31/8c323141-da47-e71e-5402-4aa77260208b/cover.jpg/1000x1000bb.jpg",
+"url": "https://music.apple.com/us/album/miles-of-time/1845821158?uo=4"
+},
 "it:carleton stone|midnight rose": {},
+"it:carlos johnson and hideaki tanaka|blues its powerful stuff": {
+"fecha": "2026-02-18",
+"genero": "Blues",
+"pistas": 7,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c6/9e/fe/c69efe13-64c7-7dbd-4cfc-52e4a275f752/PCD-25518.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c6/9e/fe/c69efe13-64c7-7dbd-4cfc-52e4a275f752/PCD-25518.jpg/1000x1000bb.jpg",
+"url": "https://music.apple.com/us/album/blues-its-powerful-stuff/1877009218?uo=4"
+},
+"it:carly rae jepsen|loneliest and loveliest time": {},
 "it:carmen quill|harmless": {
 "fecha": "2026-11-06",
 "genero": "Jazz",
 "pistas": 9,
 "url": "https://music.apple.com/us/album/harmless/6803254660?uo=4"
 },
+"it:carmen ratti band featuring jill dineen|come to me": {},
 "it:carnival of the lost souls|in the shadows": {},
+"it:cars|heartbeat city live": {},
 "it:casey barnes|made for this": {
 "fecha": "2026-08-07",
 "genero": "Country",
@@ -277126,6 +277171,7 @@
 "pistas": 9,
 "url": "https://music.apple.com/us/album/river-of-fat/6809931976?uo=4"
 },
+"it:cellina silva|inheritance songs": {},
 "it:ceremonial worship|between sleep and death": {},
 "it:chandler ward x loman|cold pressed": {},
 "it:chanmina|legend": {},
@@ -277133,9 +277179,12 @@
 "fecha": "2027-01-15",
 "genero": "Country",
 "pistas": 10,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/72/ad/7c/72ad7c2b-9401-44da-ecbd-12fa9f1b18bb/885288364071.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/72/ad/7c/72ad7c2b-9401-44da-ecbd-12fa9f1b18bb/885288364071.jpg/1000x1000bb.jpg",
 "url": "https://music.apple.com/us/album/i-aint-no-outlaw/6802703942?uo=4"
 },
 "it:charged particles|celebrating michael brecker live at the bach dancing and dynamite society": {},
+"it:charley crockett surprise|clovis": {},
 "it:charlie worsham|once upon a second time around": {
 "fecha": "2026-08-07",
 "genero": "Country",
@@ -277147,6 +277196,7 @@
 "it:chasen wayne|diamond saloon": {},
 "it:chasing abbey|cyber celt": {},
 "it:cheap jeep|weather lady": {},
+"it:chiron|dark beauty": {},
 "it:chloe kimes|daredevil": {},
 "it:chloe marks and the mahem|bright lights late nights": {},
 "it:chris boudreaux|walk amongst the music": {
@@ -277179,6 +277229,8 @@
 "fecha": "2027-02-19",
 "genero": "Country",
 "pistas": 13,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/11/43/2f/11432f38-f9ee-8dd4-44f3-a1a75f8c70d8/885288283228.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/11/43/2f/11432f38-f9ee-8dd4-44f3-a1a75f8c70d8/885288283228.jpg/1000x1000bb.jpg",
 "url": "https://music.apple.com/us/album/child-of-the-south/6800437312?uo=4"
 },
 "it:chromette|chromette": {
@@ -277187,6 +277239,15 @@
 "pistas": 8,
 "url": "https://music.apple.com/us/album/chromette/6820815420?uo=4"
 },
+"it:cimarron 615|same sky": {
+"fecha": "2026-08-07",
+"genero": "Americana",
+"pistas": 12,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/75/b5/c5/75b5c518-d847-815a-558c-1c08142cbe18/820233696937.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/75/b5/c5/75b5c518-d847-815a-558c-1c08142cbe18/820233696937.jpg/1000x1000bb.jpg",
+"url": "https://music.apple.com/us/album/same-sky/6778927944?uo=4"
+},
+"it:cina and the fireflites|good ol music": {},
 "it:cinder well|small prophets original soundtrack": {
 "fecha": "2026-10-02",
 "genero": "Soundtrack",
@@ -277206,6 +277267,8 @@
 "url": "https://music.apple.com/us/album/halcyon-blues/1887676929?uo=4"
 },
 "it:city of lights|city of lights": {},
+"it:ck 37|inget hat inget hat remixer": {},
+"it:claire hamill band|house among the trees": {},
 "it:claire rousay and zander raymond|something good": {
 "fecha": "2027-01-29",
 "genero": "Ambient",
@@ -277258,6 +277321,7 @@
 "pistas": 1,
 "url": "https://music.apple.com/us/album/escaping-depravity-ep/6818255365?uo=4"
 },
+"it:conway staunton|back to my roots and these roots run deep": {},
 "it:coreleoni|generection": {
 "fecha": "2026-09-11",
 "genero": "Hard Rock",
@@ -277294,6 +277358,7 @@
 },
 "it:current|skys the limit": {},
 "it:current|top of the world": {},
+"it:d a m|inside the wreckage": {},
 "it:daine|in endless awe and agony": {
 "fecha": "2026-11-06",
 "genero": "Alternative",
@@ -277310,6 +277375,8 @@
 "fecha": "2026-12-11",
 "genero": "Hard Rock",
 "pistas": 11,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b9/d4/5a/b9d45a7d-2eec-606b-d1d3-b4a013d905c4/885288707380.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b9/d4/5a/b9d45a7d-2eec-606b-d1d3-b4a013d905c4/885288707380.jpg/1000x1000bb.jpg",
 "url": "https://music.apple.com/us/album/rock-will-never-die/6815848438?uo=4"
 },
 "it:damn freaks|still running": {},
@@ -277319,6 +277386,7 @@
 "pistas": 11,
 "url": "https://music.apple.com/us/album/keepin-on/6788799089?uo=4"
 },
+"it:dan haywood and harvey lord|ten signs": {},
 "it:dan pye|room 7 on the 7th": {
 "fecha": "2026-07-07",
 "genero": "Alternative Folk",
@@ -277328,6 +277396,7 @@
 "it:dan seals and friends|last duet": {},
 "it:dan seals|4 albums on 2 cds stones harbinger walking the wire all fired up": {},
 "it:daniel donatos cosmic country|ryman to roberts": {},
+"it:danny malone|flowers pt 1": {},
 "it:danny sinoff|very sinoff christmas": {
 "fecha": "2026-11-13",
 "genero": "Christmas: Jazz",
@@ -277367,7 +277436,9 @@
 "url": "https://music.apple.com/us/album/west-texas-stars/6778489457?uo=4"
 },
 "it:david sylvian|distance between the killer and the killing": {},
+"it:dawn and dusk entwined|remains of loss": {},
 "it:daytona|sign language": {},
+"it:dead end friends feat bess|dead end friends feat bess": {},
 "it:dead south|silence please": {},
 "it:deer park|matinee": {},
 "it:defcee and steel tipped dove|we will be brief": {},
@@ -277379,6 +277450,7 @@
 "url": "https://music.apple.com/us/album/fat-cat/1895910297?uo=4"
 },
 "it:delines|killing of a motel maid": {},
+"it:delta by the beach|cold night rainy day": {},
 "it:der weg einer freiheit|innern instrumental": {
 "fecha": "2026-09-11",
 "genero": "Death Metal/Black Metal",
@@ -277459,6 +277531,7 @@
 "pistas": 10,
 "url": "https://music.apple.com/us/album/trauma/6804638367?uo=4"
 },
+"it:draculater|scope creep": {},
 "it:dragonflies nigel godrich and dhani harrison|dragonflies": {},
 "it:dragonland|prophecies": {
 "fecha": "2026-10-23",
@@ -277476,6 +277549,8 @@
 "fecha": "2026-12-04",
 "genero": "Hard Rock",
 "pistas": 12,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1a/76/32/1a7632e6-1d58-3dba-2b46-350f8a5a5a79/885288677331.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1a/76/32/1a7632e6-1d58-3dba-2b46-350f8a5a5a79/885288677331.jpg/1000x1000bb.jpg",
 "url": "https://music.apple.com/us/album/pass-the-torch/6817007269?uo=4"
 },
 "it:dude cervantes and the panchos|dude cervantes and the panchos": {},
@@ -277514,6 +277589,8 @@
 "fecha": "2026-12-11",
 "genero": "Metal",
 "pistas": 8,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d4/5d/c0/d45dc041-55ad-60f6-710a-03cb7969c1b6/0.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d4/5d/c0/d45dc041-55ad-60f6-710a-03cb7969c1b6/0.jpg/1000x1000bb.jpg",
 "url": "https://music.apple.com/us/album/liturgia-della-notte/6817887636?uo=4"
 },
 "it:ed palermo big band|its an ed palermo christmas god bless us everyone": {},
@@ -277523,6 +277600,7 @@
 "pistas": 9,
 "url": "https://music.apple.com/us/album/places-remember-events/6813356768?uo=4"
 },
+"it:eiko ishibashi jim orourke|w and w": {},
 "it:electric callboy|tanzeid": {},
 "it:electric guitars|what are we waiting for": {},
 "it:elefante john|stories the john elefante collection": {},
@@ -277552,6 +277630,7 @@
 "pistas": 17,
 "url": "https://music.apple.com/us/album/cant-take-my-story-away-live-at-the-picturedrome/6832414469?uo=4"
 },
+"it:ellie rollins and the west|wind in the trees": {},
 "it:emily ashberry|ocean big and wide": {},
 "it:emma grace glover|live your dream": {
 "fecha": "2026-08-14",
@@ -277571,6 +277650,7 @@
 "pistas": 15,
 "url": "https://music.apple.com/us/album/faithfully/6788540827?uo=4"
 },
+"it:epta7|here come the freaks": {},
 "it:eric angelo bessel|illusion of an inland ocean": {
 "fecha": "2026-10-30",
 "genero": "Ambient",
@@ -277597,6 +277677,14 @@
 "pistas": 10,
 "url": "https://music.apple.com/us/album/titanblood/6807803155?uo=4"
 },
+"it:ethan setiawan and the fine ground|little storms": {
+"fecha": "2026-10-02",
+"genero": "Americana",
+"pistas": 10,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d4/8c/c5/d48cc50f-08e1-35b8-faaa-601eb578ff12/603369284489_cover.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d4/8c/c5/d48cc50f-08e1-35b8-faaa-601eb578ff12/603369284489_cover.jpg/1000x1000bb.jpg",
+"url": "https://music.apple.com/us/album/little-storms/6791331810?uo=4"
+},
 "it:everlast|embers to ashes": {},
 "it:everything but the girl|blue reservoir": {
 "fecha": "2027-02-19",
@@ -277612,6 +277700,8 @@
 "pistas": 15,
 "url": "https://music.apple.com/us/album/turning-time/6786087047?uo=4"
 },
+"it:exit electronics|im your beggar jk flesh monrella shouting the odds": {},
+"it:fabulous thunderbirds|monteith park gig": {},
 "it:fake names|punk ruins": {
 "fecha": "2026-10-23",
 "genero": "Rock",
@@ -277643,6 +277733,22 @@
 "pistas": 10,
 "url": "https://music.apple.com/us/album/glorious-mess/6792791304?uo=4"
 },
+"it:finn|control": {
+"fecha": "2026-08-07",
+"genero": "Folk",
+"pistas": 11,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ed/07/cd/ed07cd58-9189-f7bd-c5a7-c4427141625e/430701.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ed/07/cd/ed07cd58-9189-f7bd-c5a7-c4427141625e/430701.jpg/1000x1000bb.jpg",
+"url": "https://music.apple.com/us/album/control/1885843168?uo=4"
+},
+"it:firesky|firesky": {
+"fecha": "2026-03-13",
+"genero": "Hard Rock",
+"pistas": 10,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/64/4f/0f/644f0fc5-ff01-4675-b691-05748141e6d1/cover.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/64/4f/0f/644f0fc5-ff01-4675-b691-05748141e6d1/cover.jpg/1000x1000bb.jpg",
+"url": "https://music.apple.com/us/album/firesky/1884914647?uo=4"
+},
 "it:first light|gravity 2 0": {},
 "it:flatland cavalry|work of heart heartstrings": {
 "fecha": "2026-10-02",
@@ -277656,6 +277762,7 @@
 "pistas": 10,
 "url": "https://music.apple.com/us/album/the-most-beautiful-colours/6766330701?uo=4"
 },
+"it:forsyth|forsyth": {},
 "it:framing hanley|do you feel guilty being okay": {},
 "it:francisca valenzuela|maldita": {},
 "it:freddy trujillo|ave trujillo": {
@@ -277664,6 +277771,7 @@
 "pistas": 11,
 "url": "https://music.apple.com/us/album/ave-trujillo/6777563697?uo=4"
 },
+"it:french family band|from huron to hickory": {},
 "it:friedberg|goodwife": {},
 "it:friends of jesse malin|i would do it for you vol 1": {},
 "it:frog|kind of blah kinda bloated": {},
@@ -277693,16 +277801,20 @@
 "pistas": 11,
 "url": "https://music.apple.com/us/album/fundamental-balancing/6819940123?uo=4"
 },
+"it:generation radio|take 2": {},
 "it:generation steel|steelmachine": {
 "fecha": "2026-10-16",
 "genero": "Metal",
 "pistas": 9,
 "url": "https://music.apple.com/us/album/steelmachine/6774122813?uo=4"
 },
+"it:geography of hell|santiago 1973": {},
 "it:gerry beckley|merciful": {
 "fecha": "2026-08-28",
 "genero": "Singer/Songwriter",
 "pistas": 13,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e5/be/b6/e5beb6cc-f86c-1d20-47a7-92a78d5fcf65/820200853462.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e5/be/b6/e5beb6cc-f86c-1d20-47a7-92a78d5fcf65/820200853462.jpg/1000x1000bb.jpg",
 "url": "https://music.apple.com/us/album/merciful/1894343130?uo=4"
 },
 "it:gia ford|room within a room": {
@@ -277728,6 +277840,7 @@
 },
 "it:glu|pony boy": {},
 "it:gozer|twilight fortress": {},
+"it:grace gunn|across the pond": {},
 "it:grace potter|trespasser": {
 "fecha": "2026-08-21",
 "genero": "Roots Rock",
@@ -277742,12 +277855,29 @@
 "pistas": 10,
 "url": "https://music.apple.com/us/album/slam/6828678420?uo=4"
 },
+"it:grant maloy smith|wild west american stories": {},
 "it:gravite fresq|slightly wrong structural damage": {},
 "it:great lakes|fear of the fear": {
 "fecha": "2026-08-21",
 "genero": "Alternative",
 "pistas": 12,
 "url": "https://music.apple.com/us/album/fear-of-the-fear/6805090006?uo=4"
+},
+"it:greg piccolo and heavy juice|who knows what the future holds": {
+"fecha": "2026-06-19",
+"genero": "Contemporary Blues",
+"pistas": 11,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/99/f8/51/99f8519a-eea6-8141-e5e5-7edd9ac91dd6/820200722317.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/99/f8/51/99f8519a-eea6-8141-e5e5-7edd9ac91dd6/820200722317.jpg/1000x1000bb.jpg",
+"url": "https://music.apple.com/us/album/who-knows-what-the-future-holds/1895760055?uo=4"
+},
+"it:greig taylor band|take a left": {
+"fecha": "2026-04-12",
+"genero": "Blues-Rock",
+"pistas": 10,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cf/2d/82/cf2d826d-d779-cbbb-d32b-c925eaa265fd/823000034468.png/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cf/2d/82/cf2d826d-d779-cbbb-d32b-c925eaa265fd/823000034468.png/1000x1000bb.jpg",
+"url": "https://music.apple.com/us/album/take-a-left/1888010791?uo=4"
 },
 "it:greyhounds|live on 29th street": {},
 "it:greylan james|greylan james": {
@@ -277772,6 +277902,8 @@
 },
 "it:hallelujah trial|hallelujah trial": {},
 "it:hanabie|umami": {},
+"it:handsome and the humbles|live at the bijou feels like home": {},
+"it:hannah wicklund|war on women calling all good men": {},
 "it:hans williams|songs for the neighbors": {
 "fecha": "2026-11-13",
 "genero": "Folk",
@@ -277801,6 +277933,7 @@
 },
 "it:hayde|hayde": {},
 "it:hayes carll|live from the old quarter": {},
+"it:heath james hardin olds sleeper|heath james hardin olds sleeper": {},
 "it:heather littlefield|wildflowers": {
 "fecha": "2026-11-18",
 "genero": "Country",
@@ -277823,6 +277956,7 @@
 "it:held by trees|call of home": {},
 "it:hey nothing|hound": {},
 "it:hill country revival|place much better": {},
+"it:hillbenders|live at the grand ole opry vol 1": {},
 "it:hmltd|fangs": {},
 "it:holissstik|chapter 1 this endless solitude": {
 "fecha": "2026-08-14",
@@ -277844,6 +277978,7 @@
 "url": "https://music.apple.com/us/album/at-montreux-jazz-festival-live/6781827987?uo=4"
 },
 "it:hooksarthur|hundred hand hooks vol 2": {},
+"it:hopeful machines|35 witchspace": {},
 "it:hot machine|comin in hot": {
 "fecha": "2026-10-02",
 "genero": "Rock",
@@ -277879,6 +278014,7 @@
 "pistas": 11,
 "url": "https://music.apple.com/us/album/ii/1891384427?uo=4"
 },
+"it:ike reilly feat shane reilly|blind and surrounded": {},
 "it:illumishade featuring eluveitie members|unholy ghosts": {},
 "it:immersion|what is lost will return": {
 "fecha": "2026-09-04",
@@ -277886,18 +278022,23 @@
 "pistas": 8,
 "url": "https://music.apple.com/us/album/what-is-lost-will-return/6766926246?uo=4"
 },
+"it:indica blues|universal death heat": {},
 "it:indigo sparke|there is a light on the horizon line": {
 "fecha": "2027-02-12",
 "genero": "Alternative",
 "pistas": 12,
 "url": "https://music.apple.com/us/album/there-is-a-light-on-the-horizon-line/6818198353?uo=4"
 },
+"it:inferno|anthropic sophisms": {},
+"it:inlitnm 9 nt|spiritual warfare": {},
+"it:instigators|sanctus propaganda sessions vol 5": {},
 "it:isabel dumaa|reverie": {
 "fecha": "2026-10-23",
 "genero": "Pop",
 "pistas": 9,
 "url": "https://music.apple.com/us/album/reverie/6813607934?uo=4"
 },
+"it:its about the fucking songs|sittin with blaze": {},
 "it:izzie walsh|where do we go from here": {
 "fecha": "2026-09-25",
 "genero": "Folk",
@@ -277910,12 +278051,14 @@
 "pistas": 13,
 "url": "https://music.apple.com/us/album/depression-dollars/6812740743?uo=4"
 },
+"it:jack barksdale finds his place on|battleground": {},
 "it:jack blocker|big jefe": {
 "fecha": "2026-11-06",
 "genero": "Country",
 "pistas": 11,
 "url": "https://music.apple.com/us/album/big-jefe/6797610311?uo=4"
 },
+"it:jack shields|avalanche hour": {},
 "it:jackson dean|magnolia sage in full bloom": {
 "fecha": "2026-10-09",
 "genero": "Country",
@@ -277936,10 +278079,13 @@
 "url": "https://music.apple.com/us/album/jake-karlik-band/6797560747?uo=4"
 },
 "it:james bruner|cant keep wanting you": {},
+"it:jamiah rogers and dirty chxrch|chicago cowboy south side stories": {},
 "it:jamie holka|git in where you fit in": {
 "fecha": "2014-02-11",
 "genero": "Jazz",
 "pistas": 7,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/9f/5b/e8/9f5be806-a746-7dca-81c8-904e6b19e7db/888174516288.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/9f/5b/e8/9f5be806-a746-7dca-81c8-904e6b19e7db/888174516288.jpg/1000x1000bb.jpg",
 "url": "https://music.apple.com/us/album/git-in-where-you-fit-in/819720105?uo=4"
 },
 "it:jamie webster|running round the sun": {},
@@ -277993,6 +278139,7 @@
 "pistas": 6,
 "url": "https://music.apple.com/us/album/panther-tracks-vol-2/6786774174?uo=4"
 },
+"it:jesse draxler|tongue of angels": {},
 "it:jesse jo stark|muse": {},
 "it:jim jarmusch and jozef van wissem|bocca di lupo": {},
 "it:jim jarmusch and jozef van wissem|mouth of the wolf": {},
@@ -278006,6 +278153,8 @@
 "fecha": "2025-12-12",
 "genero": "Hard Rock",
 "pistas": 10,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/82/eb/c4/82ebc443-22ff-31b0-1c9b-30d60945d012/199538909500.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/82/eb/c4/82ebc443-22ff-31b0-1c9b-30d60945d012/199538909500.jpg/1000x1000bb.jpg",
 "url": "https://music.apple.com/us/album/river-of-music-the-power-of-duets-vol-1/1841696666?uo=4"
 },
 "it:jimmy martin|past to present": {
@@ -278014,6 +278163,7 @@
 "pistas": 20,
 "url": "https://music.apple.com/us/album/past-to-present/6781683597?uo=4"
 },
+"it:jimmy reed|at carnegie hall": {},
 "it:jimmy webb|yours for the taking the found songs of jimmy webb": {
 "fecha": "2026-10-23",
 "genero": "Singer/Songwriter",
@@ -278021,12 +278171,15 @@
 "url": "https://music.apple.com/us/album/yours-for-the-taking-the-found-songs-of-jimmy-webb/6790446007?uo=4"
 },
 "it:jk northrup|11 11": {},
+"it:joe finstrom|mountains": {},
+"it:joe krown trio and 1 featuring papa mali|qualified": {},
 "it:joe ray mcdonald|harvester": {
 "fecha": "2026-11-03",
 "genero": "Country",
 "pistas": 11,
 "url": "https://music.apple.com/us/album/harvester/6824868152?uo=4"
 },
+"it:joe rian and the a m drinkers|think yer in luv": {},
 "it:john cafferty and the beaver brown band|eddie and the cruisers ii eddie lives original motion picture soundtrack": {
 "fecha": "1989-01-01",
 "genero": "Soundtrack",
@@ -278101,6 +278254,7 @@
 },
 "it:jorn|return of the jorniverse": {},
 "it:jp harris dreadful wind and rain|shaving a dead man": {},
+"it:jp harris|dreadful wind and rain shaving a dead man": {},
 "it:judah and the lion|i am a prism": {
 "fecha": "2026-08-14",
 "genero": "Alternative",
@@ -278113,6 +278267,10 @@
 "pistas": 9,
 "url": "https://music.apple.com/us/album/dirty-little-rock-n-roller/6778602812?uo=4"
 },
+"it:june 19 the war and treaty|story of michael and tanya": {},
+"it:june 24th danny golden|big blue": {},
+"it:june 26th cody johnson|banks of the trinity": {},
+"it:june 26th tift merritt|sugar": {},
 "it:junkyard drive|squeeze": {},
 "it:kacey musgraves|tex mex tapes": {},
 "it:kahil elzabar|sketches for trane": {},
@@ -278143,7 +278301,16 @@
 "url": "https://music.apple.com/us/album/albatross/6790852509?uo=4"
 },
 "it:katrina cain|if theres a heaven": {},
+"it:kaz murphy|making noise songs of rebellion and redemption": {},
 "it:kaz murphy|songs of rebellion and redemption": {},
+"it:kelli baker|mother": {
+"fecha": "2026-11-13",
+"genero": "Americana",
+"pistas": 10,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/dc/de/e2/dcdee2de-713b-7e3d-b566-f40977ce4994/8721554546029_Cover.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/dc/de/e2/dcdee2de-713b-7e3d-b566-f40977ce4994/8721554546029_Cover.jpg/1000x1000bb.jpg",
+"url": "https://music.apple.com/us/album/mother/6813006777?uo=4"
+},
 "it:kendall street company|yodeling astroman": {},
 "it:kent blazy|tulsa sessions": {
 "fecha": "2026-08-28",
@@ -278157,6 +278324,7 @@
 "pistas": 12,
 "url": "https://music.apple.com/us/album/further-than-california/6825548891?uo=4"
 },
+"it:kevin ball and the busters|busters tunes": {},
 "it:kid bookie|cheaper than therapy ii": {},
 "it:king 810|la grande mort or silence of god": {},
 "it:king leo and son|presenting king leo and son": {},
@@ -278170,15 +278338,20 @@
 "fecha": "2025-08-17",
 "genero": "Rock",
 "pistas": 8,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d0/29/90/d0299046-bdd8-baf1-fccc-a87a1e059800/199800327414.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d0/29/90/d0299046-bdd8-baf1-fccc-a87a1e059800/199800327414.jpg/1000x1000bb.jpg",
 "url": "https://music.apple.com/us/album/the-promised-land/1834636632?uo=4"
 },
 "it:kirner and montcorbier aor project|ride the open sky": {
 "fecha": "2026-11-04",
 "genero": "Rock",
 "pistas": 11,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/10/3b/73/103b733a-a87e-b9a0-194c-c188865eeb52/1346264.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/10/3b/73/103b733a-a87e-b9a0-194c-c188865eeb52/1346264.jpg/1000x1000bb.jpg",
 "url": "https://music.apple.com/us/album/ride-the-open-sky/6808726627?uo=4"
 },
 "it:kiss|kiss destroys anaheim 1976": {},
+"it:kn ghts knight|supernatural lover": {},
 "it:kristin hersh|sugar on blackstone": {},
 "it:kyle jenkins|palace": {
 "fecha": "2026-08-26",
@@ -278186,6 +278359,7 @@
 "pistas": 15,
 "url": "https://music.apple.com/us/album/palace/6789225222?uo=4"
 },
+"it:l a guns|live from the guild theatre": {},
 "it:labi siffre|unfinished business": {},
 "it:lady nade|identity": {
 "fecha": "2026-10-02",
@@ -278199,6 +278373,7 @@
 "pistas": 10,
 "url": "https://music.apple.com/us/album/as-killers-do/6794957529?uo=4"
 },
+"it:laja aijala and albert witchfinder|circle of pain": {},
 "it:lars bygden|war": {},
 "it:last decade|rebirth of suffering": {
 "fecha": "2026-11-20",
@@ -278265,6 +278440,9 @@
 "pistas": 9,
 "url": "https://music.apple.com/us/album/wax/6823308117?uo=4"
 },
+"it:lil andy|in the heart of the machine": {},
+"it:lil jimmy reed|caress me baby": {},
+"it:lily seabird|lightspheres": {},
 "it:lily seabird|lightspheres on the way": {
 "fecha": "2026-10-02",
 "genero": "Rock",
@@ -278345,6 +278523,8 @@
 },
 "it:lunas affair|leap": {},
 "it:lyal strickland|shooter of truth": {},
+"it:lynch mob|final ride": {},
+"it:lynn blakey|dreams are lovers a retrospective": {},
 "it:mac cornish|wayfaring woman": {
 "fecha": "2026-09-25",
 "genero": "Country",
@@ -278356,6 +278536,14 @@
 "genero": "Folk",
 "pistas": 9,
 "url": "https://music.apple.com/us/album/mudlark-ballads/6802398054?uo=4"
+},
+"it:mace n chain|crowned in grey skies": {
+"fecha": "2026-07-24",
+"genero": "Rock",
+"pistas": 8,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/78/d6/4e/78d64e46-ab85-9119-39bc-d2661d52dfd0/8721628692713.png/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/78/d6/4e/78d64e46-ab85-9119-39bc-d2661d52dfd0/8721628692713.png/1000x1000bb.jpg",
+"url": "https://music.apple.com/us/album/crowned-in-grey-skies/6793902868?uo=4"
 },
 "it:mack geiger|dying in this house": {
 "fecha": "2026-11-06",
@@ -278408,6 +278596,14 @@
 },
 "it:marvin tate|controlled burn": {},
 "it:mary bragg|secrets to strangers": {},
+"it:mary flower and leon cotter|chants of rain": {
+"fecha": "2026-06-23",
+"genero": "Blues",
+"pistas": 11,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a9/fc/6c/a9fc6cb0-b4fd-5809-34be-1dcdbd912802/666449290398.png/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a9/fc/6c/a9fc6cb0-b4fd-5809-34be-1dcdbd912802/666449290398.png/1000x1000bb.jpg",
+"url": "https://music.apple.com/us/album/chants-of-rain/6783548527?uo=4"
+},
 "it:maryann cotton|chester rose": {
 "fecha": "2026-10-30",
 "genero": "Rock",
@@ -278432,6 +278628,8 @@
 "pistas": 12,
 "url": "https://music.apple.com/us/album/light-touch/6771090170?uo=4"
 },
+"it:matt white|dolly": {},
+"it:max devereaux|hidden valley sound": {},
 "it:max hightower|blues chooses you": {
 "fecha": "2026-10-09",
 "genero": "Blues-Rock",
@@ -278450,6 +278648,7 @@
 "pistas": 8,
 "url": "https://music.apple.com/us/album/nothing-space-music/6783879566?uo=4"
 },
+"it:medea project|live at dingwalls": {},
 "it:megan thee stallion|megan act iii": {
 "fecha": "2024-10-25",
 "genero": "Hip-Hop/Rap",
@@ -278463,6 +278662,7 @@
 "pistas": 10,
 "url": "https://music.apple.com/us/album/dark-light-damage/6829853174?uo=4"
 },
+"it:meta meat|alive": {},
 "it:metalite|discovery": {
 "fecha": "2026-09-25",
 "genero": "Metal",
@@ -278488,6 +278688,7 @@
 "pistas": 12,
 "url": "https://music.apple.com/us/album/first-songs/6792848397?uo=4"
 },
+"it:michael kratz|crowded silence": {},
 "it:michael mcdermott|flowers from the graveyard": {},
 "it:midnight phantom|good time rock n roll": {
 "fecha": "2026-08-28",
@@ -278495,6 +278696,7 @@
 "pistas": 13,
 "url": "https://music.apple.com/us/album/good-time-rock-n-roll/6797074786?uo=4"
 },
+"it:midnight swim|midnight swim": {},
 "it:mighty bosscats|normal": {},
 "it:mike d|thank you": {
 "fecha": "2026-08-27",
@@ -278502,6 +278704,8 @@
 "pistas": 13,
 "url": "https://music.apple.com/us/album/thank-you/6801308856?uo=4"
 },
+"it:mike mccready pearl jam temple of the dog|farewell to seasons": {},
+"it:mike rogers|mike rogers": {},
 "it:miley cyrus|bass persuades": {
 "fecha": "2026-09-18",
 "genero": "Pop",
@@ -278515,6 +278719,8 @@
 "pistas": 9,
 "url": "https://music.apple.com/us/album/whitefish/6794503374?uo=4"
 },
+"it:mitch woods|night in new orleans live and solo at snug harbor": {},
+"it:mmm|lunistice alignments": {},
 "it:mob rules|stories from the verdant vale": {
 "fecha": "2026-08-21",
 "genero": "Metal",
@@ -278544,6 +278750,8 @@
 "pistas": 11,
 "url": "https://music.apple.com/us/album/cure-for-the-miseries/6785549977?uo=4"
 },
+"it:murray hammond|another idle day": {},
+"it:my pet rocket|last of the analogue superheroes": {},
 "it:mya mehmi|m1": {},
 "it:mystery moon|way beyond": {
 "fecha": "2026-09-18",
@@ -278570,6 +278778,7 @@
 "pistas": 9,
 "url": "https://music.apple.com/us/album/kinda-sorta-country/6812179832?uo=4"
 },
+"it:nazareth|born under the wrong sign": {},
 "it:neal casal|book of stories": {},
 "it:neal casal|book of stories home recordings 1998 2003": {
 "fecha": "2026-11-06",
@@ -278577,6 +278786,9 @@
 "pistas": 12,
 "url": "https://music.apple.com/us/album/book-of-stories-home-recordings-1998-2003/6805646625?uo=4"
 },
+"it:ned hill band|saw jesus at the park": {},
+"it:ned hill|saw jesus in the park": {},
+"it:neil young|wild at heart": {},
 "it:neon rider|keepers of the flame": {
 "fecha": "2026-10-23",
 "genero": "Hard Rock",
@@ -278601,11 +278813,21 @@
 "pistas": 10,
 "url": "https://music.apple.com/us/album/songs-for-the-road/6792981217?uo=4"
 },
+"it:nest of singing birds|marshall sessions": {},
+"it:newberry and verch|blessing on the wing": {},
 "it:nick mitchell maiato|naquera": {
 "fecha": "2026-08-21",
 "genero": "Rock",
 "pistas": 8,
 "url": "https://music.apple.com/us/album/n%C3%A1quera/6773353206?uo=4"
+},
+"it:nick oliveri|n o hits at all vol 10": {
+"fecha": "2024-01-19",
+"genero": "Hard Rock",
+"pistas": 8,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/cc/22/8c/cc228c48-5987-598c-7ef8-db647abd5d7c/cover.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/cc/22/8c/cc228c48-5987-598c-7ef8-db647abd5d7c/cover.jpg/1000x1000bb.jpg",
+"url": "https://music.apple.com/us/album/n-o-hits-at-all-vol-9/1713194037?uo=4"
 },
 "it:nicole mish|hope is restless": {
 "fecha": "2026-10-02",
@@ -278640,6 +278862,7 @@
 "pistas": 9,
 "url": "https://music.apple.com/us/album/glass/1895090972?uo=4"
 },
+"it:nort h|tacit receptor observation nodule": {},
 "it:ny loose|monolith kids": {},
 "it:nytt land|ritual of stone sun live 2026": {
 "fecha": "2026-09-18",
@@ -278653,6 +278876,7 @@
 "pistas": 10,
 "url": "https://music.apple.com/us/album/buried-treasures/6797970758?uo=4"
 },
+"it:october 9th levi foster|appalachian funk": {},
 "it:odae|moiremoiremoire": {},
 "it:oisin mod|canary": {
 "fecha": "2026-11-06",
@@ -278667,6 +278891,7 @@
 "pistas": 23,
 "url": "https://music.apple.com/us/album/in-waves-original-soundtrack/6818546489?uo=4"
 },
+"it:ollee owens|from now on": {},
 "it:omegashift|burden of storms": {
 "fecha": "2026-11-20",
 "genero": "Metal",
@@ -278744,6 +278969,7 @@
 "url": "https://music.apple.com/us/album/live-from-sound-city/6821114267?uo=4"
 },
 "it:parkway drive|home live at the sydney opera house": {},
+"it:patriarchs in black|completely covered in black": {},
 "it:paul heaton|jenius": {},
 "it:paul minnich|pretty damn proud": {
 "fecha": "2026-10-23",
@@ -278759,6 +278985,7 @@
 "pistas": 10,
 "url": "https://music.apple.com/us/album/country-soul-rock-n-roll/6809985161?uo=4"
 },
+"it:phantasmagorical cannibal animal|cannibalism cannibalized": {},
 "it:phil hooley|everything well never need": {
 "fecha": "2026-06-12",
 "genero": "Country",
@@ -278771,6 +278998,7 @@
 "pistas": 10,
 "url": "https://music.apple.com/us/album/the-war-is-over-the-songs-of-phil-ochs-volume-2/6775549870?uo=4"
 },
+"it:pine tree junction|backyard tales": {},
 "it:pink rose|just what we needed": {},
 "it:pins|if im alive now then i was dead": {
 "fecha": "2027-02-12",
@@ -278778,7 +279006,17 @@
 "pistas": 11,
 "url": "https://music.apple.com/us/album/if-im-alive-now-then-i-was-dead/6811016776?uo=4"
 },
+"it:plot in you|volume series": {},
+"it:plot in you|volumes series": {},
 "it:plume|saferooms and healing frequencies": {},
+"it:ponder the albatross|over hill and hollow": {
+"fecha": "2026-10-02",
+"genero": "Bluegrass",
+"pistas": 12,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a9/07/f5/a907f5c3-e157-b43e-3963-a7ae5f7c3ca9/885000563294.png/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a9/07/f5/a907f5c3-e157-b43e-3963-a7ae5f7c3ca9/885000563294.png/1000x1000bb.jpg",
+"url": "https://music.apple.com/us/album/over-hill-and-hollow/6817860049?uo=4"
+},
 "it:powers ensemble|kindling": {
 "fecha": "2026-06-26",
 "genero": "Folk",
@@ -278791,7 +279029,16 @@
 "pistas": 8,
 "url": "https://music.apple.com/us/album/destroying-a-living/6780439015?uo=4"
 },
+"it:praying mantis|official bootleg boxset vol 1 live in japan": {},
 "it:preeper rhaye mackay|blackberry lane": {},
+"it:preston mccabe|heading west": {
+"fecha": "2026-04-10",
+"genero": "Country",
+"pistas": 14,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/65/55/ce/6555cec1-fb3a-d11e-a931-74e303474dab/artwork.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/65/55/ce/6555cec1-fb3a-d11e-a931-74e303474dab/artwork.jpg/1000x1000bb.jpg",
+"url": "https://music.apple.com/us/album/heading-west/1888009119?uo=4"
+},
 "it:prinz grizzley|tilda": {
 "fecha": "2026-10-09",
 "genero": "Country",
@@ -278827,6 +279074,22 @@
 "pistas": 6,
 "url": "https://music.apple.com/us/album/nobody-son-of-nobody-ep/6793420338?uo=4"
 },
+"it:rachael sage and the sequins|under my canopy": {
+"fecha": "2026-10-09",
+"genero": "Singer/Songwriter",
+"pistas": 15,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7d/c4/54/7dc45443-537b-e358-4ce4-748fa28024c4/601937222024_Cover.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7d/c4/54/7dc45443-537b-e358-4ce4-748fa28024c4/601937222024_Cover.jpg/1000x1000bb.jpg",
+"url": "https://music.apple.com/us/album/under-my-canopy/6789548629?uo=4"
+},
+"it:rachel sumner|noise and fantastics": {
+"fecha": "2027-02-12",
+"genero": "Alternative Folk",
+"pistas": 10,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/de/9c/51/de9c513e-06d4-5e5c-2cf9-cc63c81fddf2/700978406544_cover.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/de/9c/51/de9c513e-06d4-5e5c-2cf9-cc63c81fddf2/700978406544_cover.jpg/1000x1000bb.jpg",
+"url": "https://music.apple.com/us/album/noise-fantastics/6822393503?uo=4"
+},
 "it:radius etc|time is coming there it is": {},
 "it:rafael toral|long ways": {
 "fecha": "2027-02-26",
@@ -278857,10 +279120,13 @@
 "fecha": "2027-01-22",
 "genero": "Country",
 "pistas": 15,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c8/f5/d6/c8f5d61c-0845-24d3-6aed-0b7b2f81665e/26UM1IM24096.rgb.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c8/f5/d6/c8f5d61c-0845-24d3-6aed-0b7b2f81665e/26UM1IM24096.rgb.jpg/1000x1000bb.jpg",
 "url": "https://music.apple.com/us/album/songbook/6817451623?uo=4"
 },
 "it:rapoon|goodbye to dreams of space": {},
 "it:rare form|when it all falls down and more": {},
+"it:ray stevens|ray stevens favorites old and new": {},
 "it:rebels opera|call of the night": {
 "fecha": "2026-08-19",
 "genero": "Rock",
@@ -278875,6 +279141,7 @@
 "url": "https://music.apple.com/us/album/retaliate/1895878446?uo=4"
 },
 "it:revelationseven|revelationseven": {},
+"it:reverend raven and westside andy and the chain smokin altar boys|way back home": {},
 "it:reverend shawn amos|dance party": {},
 "it:revlin project|rising hope": {},
 "it:revnoir|sometimes i feel you sometimes i dont": {},
@@ -278899,18 +279166,23 @@
 "pistas": 19,
 "url": "https://music.apple.com/us/album/thats-just-me/6770725355?uo=4"
 },
+"it:rob hill|love and saltwater": {},
 "it:rob tognoni|black on black": {},
 "it:robbie bennett the war on drugs|circulation": {},
 "it:robbie bennett the war on drugs|steloken": {},
 "it:robbie bennett|steloken circulation": {},
+"it:robert earl keen|4th of july live at luckenbach": {},
 "it:robert henry and the repeaters|down the road": {
 "fecha": "2026-08-01",
 "genero": "Country",
 "pistas": 10,
 "url": "https://music.apple.com/us/album/down-the-road/6792505088?uo=4"
 },
+"it:robert thurman|are we there yet": {},
+"it:robin trower|live at cambridge junction": {},
 "it:rockie rode|babylon": {},
 "it:rockitneedspace and surf gang|next day air": {},
+"it:rocky and the sweden|punks pot heads": {},
 "it:roger taylor|violence insane in a beautiful world": {
 "fecha": "2026-09-18",
 "genero": "Rock",
@@ -278922,6 +279194,8 @@
 "fecha": "2026-11-13",
 "genero": "Jazz",
 "pistas": 9,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/55/89/77/55897713-7b11-0260-2f01-62eec1548132/68339.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/55/89/77/55897713-7b11-0260-2f01-62eec1548132/68339.jpg/1000x1000bb.jpg",
 "url": "https://music.apple.com/us/album/the-remembering/6802358009?uo=4"
 },
 "it:rome streetz|noise kandy 3 re press": {},
@@ -278944,6 +279218,7 @@
 "url": "https://music.apple.com/us/album/good-grief/6774718027?uo=4"
 },
 "it:sarlic bliss|melodies of a dying dawn": {},
+"it:sassaparilla|honey im using again": {},
 "it:satchvai band|sea of emotion": {},
 "it:satchvai joe satriani and steve vai|sea of emotion": {},
 "it:satchvai|sea of emotion": {},
@@ -278963,12 +279238,31 @@
 "fecha": "2026-09-18",
 "genero": "Honky Tonk",
 "pistas": 10,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d3/ca/b0/d3cab0e9-4da1-582c-f6d3-9966e5029e32/875531030730.png/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d3/ca/b0/d3cab0e9-4da1-582c-f6d3-9966e5029e32/875531030730.png/1000x1000bb.jpg",
 "url": "https://music.apple.com/us/album/better-off-in-time-other-songs-for-the-dance-floor/6804003170?uo=4"
 },
 "it:sean burns|better off in time and other songs for the dance floor": {},
+"it:section house|new horse and buggy": {
+"fecha": "2026-08-28",
+"genero": "Bluegrass",
+"pistas": 10,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/36/7f/e0/367fe00f-46ff-b4da-d6b0-81b8fe9a13d0/17118.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/36/7f/e0/367fe00f-46ff-b4da-d6b0-81b8fe9a13d0/17118.jpg/1000x1000bb.jpg",
+"url": "https://music.apple.com/us/album/new-horse-and-buggy/6784344443?uo=4"
+},
 "it:self esteem|complicated woman live from brixton academy": {},
 "it:selfish things|receptivity": {},
 "it:seraiah|carnival world 2026": {},
+"it:seraiah|demolish this": {},
+"it:seraina telli|green live": {
+"fecha": "2026-09-11",
+"genero": "Singer/Songwriter",
+"pistas": 17,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d9/5f/04/d95f04d5-6486-49a7-df81-f07dce3c5649/4069977426776_cover.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d9/5f/04/d95f04d5-6486-49a7-df81-f07dce3c5649/4069977426776_cover.jpg/1000x1000bb.jpg",
+"url": "https://music.apple.com/us/album/green-live/6783923179?uo=4"
+},
 "it:sergeant steel|golden absolution": {
 "fecha": "2026-10-16",
 "genero": "Hard Rock",
@@ -278979,6 +279273,8 @@
 "fecha": "2026-12-11",
 "genero": "Rock",
 "pistas": 11,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5d/3b/86/5d3b8640-aac0-7758-63a9-13040425408e/artwork.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5d/3b/86/5d3b8640-aac0-7758-63a9-13040425408e/artwork.jpg/1000x1000bb.jpg",
 "url": "https://music.apple.com/us/album/hot-hits-heavy-hooves-2026-version/6830485778?uo=4"
 },
 "it:serpent|pit and the pendulum": {
@@ -278994,6 +279290,9 @@
 "url": "https://music.apple.com/us/album/best-of-the-witch/6806030658?uo=4"
 },
 "it:sex pistols|filthy lucre": {},
+"it:shades of plato|golden ratio": {},
+"it:shakedown tim|way up": {},
+"it:shakespeares bones|shakespeares bones": {},
 "it:shelby lee lowe|stories to tell": {
 "fecha": "2026-09-25",
 "genero": "Country",
@@ -279036,11 +279335,21 @@
 "pistas": 11,
 "url": "https://music.apple.com/us/album/alien-poetry/6818604605?uo=4"
 },
+"it:silkess demon|life is art art is life": {},
 "it:silverada|living proof": {
 "fecha": "2026-08-07",
 "genero": "Country",
 "pistas": 10,
 "url": "https://music.apple.com/us/album/living-proof/1895650339?uo=4"
+},
+"it:simon kempston|poet or a painter": {},
+"it:simple minds|sacrosanct": {
+"fecha": "2027-01-29",
+"genero": "Rock",
+"pistas": 13,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1e/54/a4/1e54a47d-0386-f4e3-e573-004de9d64df8/4099964251142.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1e/54/a4/1e54a47d-0386-f4e3-e573-004de9d64df8/4099964251142.jpg/1000x1000bb.jpg",
+"url": "https://music.apple.com/us/album/sacrosanct/6803466727?uo=4"
 },
 "it:sin69|sin69": {
 "fecha": "2022-05-20",
@@ -279063,6 +279372,7 @@
 },
 "it:slayyyter|wor t man in america": {},
 "it:slayyyter|worst man in america": {},
+"it:slow accordion|slow accordion": {},
 "it:smith brad|steal from the devil": {},
 "it:smokin aces|smokin aces": {},
 "it:smush|ill always wish": {},
@@ -279087,10 +279397,12 @@
 "url": "https://music.apple.com/us/album/trouble-in-mind/6782083615?uo=4"
 },
 "it:soul wun|kaleidoscope": {},
+"it:sound of country music ten years from now todd snider|my second rodeo": {},
 "it:soundtracks|transformers the movie the soundtrack the reformatted edition": {},
 "it:southpaw flhc|standard": {},
 "it:spam javelin|i know its only guacnroll but i hate it": {},
 "it:sparks|sparks live on the moon": {},
+"it:staind|space between the darkness and the light": {},
 "it:standing on the corner|sotc ii": {},
 "it:stanley simmons|dancing while the world is ending": {
 "fecha": "2026-10-02",
@@ -279102,6 +279414,14 @@
 "it:start a band|premiere from bleu": {},
 "it:station|once upon a time 1989 1993": {},
 "it:steelover|devils highway": {},
+"it:stefan hillesheim band|live at the chicago blues festival": {
+"fecha": "2026-03-15",
+"genero": "Blues",
+"pistas": 10,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/10/9e/8c/109e8ce2-4a3f-4dcf-758d-8dff2838985a/666449277696.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/10/9e/8c/109e8ce2-4a3f-4dcf-758d-8dff2838985a/666449277696.jpg/1000x1000bb.jpg",
+"url": "https://music.apple.com/us/album/live-at-the-chicago-blues-festival/1869528038?uo=4"
+},
 "it:steph honde|born again": {
 "fecha": "2026-09-04",
 "genero": "Prog-Rock/Art Rock",
@@ -279130,14 +279450,28 @@
 "fecha": "2027-02-26",
 "genero": "Country",
 "pistas": 20,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/23/2d/4f/232d4f24-47da-586a-e66e-3b4f3226d79d/26UM1IM33082.rgb.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/23/2d/4f/232d4f24-47da-586a-e66e-3b4f3226d79d/26UM1IM33082.rgb.jpg/1000x1000bb.jpg",
 "url": "https://music.apple.com/us/album/impressi%C3%B8n-of-a-human-children-of-the-c%C3%B8rnerman/6825904976?uo=4"
 },
 "it:steve hackett and steve rothery|roaring waves": {
 "fecha": "2026-08-28",
 "genero": "Rock",
 "pistas": 7,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/22/da/d0/22dad068-253d-00f3-0776-6e122ce6c68a/196873976563.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/22/da/d0/22dad068-253d-00f3-0776-6e122ce6c68a/196873976563.jpg/1000x1000bb.jpg",
 "url": "https://music.apple.com/us/album/the-roaring-waves/6779396111?uo=4"
 },
+"it:steve robinson and ed woltil|temporary sun": {
+"fecha": "2026-07-17",
+"genero": "Indie Pop",
+"pistas": 12,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/aa/64/e5/aa64e5da-ea0c-1376-623d-5e4efecaf8b7/195269414634_cover.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/aa/64/e5/aa64e5da-ea0c-1376-623d-5e4efecaf8b7/195269414634_cover.jpg/1000x1000bb.jpg",
+"url": "https://music.apple.com/us/album/temporary-sun/6776401595?uo=4"
+},
+"it:steve summers band|rewired": {},
+"it:steven archer|its always midnight underground": {},
 "it:steven estes|bon secour": {
 "fecha": "2026-10-30",
 "genero": "Americana",
@@ -279151,6 +279485,7 @@
 "pistas": 10,
 "url": "https://music.apple.com/us/album/truth/6824598798?uo=4"
 },
+"it:stormkeep|t": {},
 "it:strawbs|50 years on grave new world": {},
 "it:streamer|into the void": {
 "fecha": "2026-10-16",
@@ -279166,6 +279501,7 @@
 "pistas": 12,
 "url": "https://music.apple.com/us/album/eclipse-of-the-rising-sun/6813250646?uo=4"
 },
+"it:surrealist gesture|castrated lion": {},
 "it:sweat|in dreams": {
 "fecha": "2026-09-25",
 "genero": "Rock",
@@ -279179,6 +279515,7 @@
 "pistas": 16,
 "url": "https://music.apple.com/us/album/live-25/6819600560?uo=4"
 },
+"it:t hardy morris|vu ja de": {},
 "it:taemin|phase 1 soft violence": {
 "fecha": "2026-08-31",
 "genero": "Dance",
@@ -279192,6 +279529,7 @@
 "pistas": 10,
 "url": "https://music.apple.com/us/album/memory-lane/6785094964?uo=4"
 },
+"it:tamarack|kalos": {},
 "it:tauren wells|here comes the church": {
 "fecha": "2026-10-02",
 "genero": "Christian",
@@ -279223,6 +279561,8 @@
 "url": "https://music.apple.com/us/album/rise-and-shine/6788044245?uo=4"
 },
 "it:texas hippie coalition|band of outlaws": {},
+"it:texas hippie coalition|stoned cowboys": {},
+"it:thaetas|irredeemable age": {},
 "it:thelma and james|whiplash": {},
 "it:tigertailz|fist full of dollarz 1992 2011": {},
 "it:tigertailz|fistful of dollarz the archives vol2 1993 2011": {},
@@ -279244,6 +279584,7 @@
 "url": "https://music.apple.com/us/album/love-it-or-leave-it/6780844545?uo=4"
 },
 "it:tony iommi|from the dark": {},
+"it:tony kamel|live at the bunker": {},
 "it:tony logue|sixty cycle hum": {},
 "it:tony mitchell|immortalis": {
 "fecha": "2026-08-14",
@@ -279252,9 +279593,25 @@
 "url": "https://music.apple.com/us/album/immortalis/6800490365?uo=4"
 },
 "it:tony moreno|celebration of elvin jones": {},
+"it:tophouse|bigger picture": {
+"fecha": "2027-02-12",
+"genero": "Folk",
+"pistas": 13,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/14/9b/da/149bda16-1563-12dc-a2f3-f29a63e5f023/885288140934.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/14/9b/da/149bda16-1563-12dc-a2f3-f29a63e5f023/885288140934.jpg/1000x1000bb.jpg",
+"url": "https://music.apple.com/us/album/the-bigger-picture/6815407850?uo=4"
+},
 "it:tracy g group|erector pili": {},
 "it:tracy g group|makkinagedoom": {},
 "it:tracy g group|tracy g group untitled": {},
+"it:travis feutz and the stardust cowboys|country gold": {
+"fecha": "2026-01-01",
+"genero": "Outlaw Country",
+"pistas": 9,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/68/b9/3e/68b93e08-839e-88ed-fd3a-15cb265ece35/199891031702_cover.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/68/b9/3e/68b93e08-839e-88ed-fd3a-15cb265ece35/199891031702_cover.jpg/1000x1000bb.jpg",
+"url": "https://music.apple.com/us/album/country-gold/1857100357?uo=4"
+},
 "it:tributes|buffalo rock city a live tribute to kiss": {},
 "it:tributes|buffalo rock city dienasty": {},
 "it:tributes|buffalo rock city ii western new yorks tribute to kiss": {},
@@ -279284,7 +279641,9 @@
 "it:turn|come alive": {},
 "it:twisted sister|totally twisted the studio albums 1982 1987": {},
 "it:twisted teens|watch the video for florida water blues": {},
+"it:ty curtis|west salem park gig": {},
 "it:tyga|starface": {},
+"it:tylor and the train robbers|tylor and the train robbers live": {},
 "it:uche yara|bodyscanner": {},
 "it:unify separate|god particle": {},
 "it:unravelers|unravelers": {
@@ -279331,6 +279690,14 @@
 "pistas": 9,
 "url": "https://music.apple.com/us/album/the-crooked-serpent/6825777312?uo=4"
 },
+"it:vika and linda|where do you come from": {
+"fecha": "2026-06-05",
+"genero": "Easy Listening",
+"pistas": 11,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b2/50/c1/b250c14d-f301-371e-5d39-55e80a1130a0/9341004148932_Cover.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b2/50/c1/b250c14d-f301-371e-5d39-55e80a1130a0/9341004148932_Cover.jpg/1000x1000bb.jpg",
+"url": "https://music.apple.com/us/album/where-do-you-come-from/1873269890?uo=4"
+},
 "it:vince gill and marty stuart|marty and me": {},
 "it:vinny peculiar|curse of you know who": {
 "fecha": "2026-09-04",
@@ -279342,6 +279709,8 @@
 "fecha": "2026-12-18",
 "genero": "Rock",
 "pistas": 6,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/51/1c/fd/511cfd7a-45a5-1a17-3781-688a53f25a28/798576466299.png/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/51/1c/fd/511cfd7a-45a5-1a17-3781-688a53f25a28/798576466299.png/1000x1000bb.jpg",
 "url": "https://music.apple.com/us/album/annihilate-ep/6829995883?uo=4"
 },
 "it:vlad in tears|undead": {},
@@ -279373,6 +279742,7 @@
 "it:weakened friends|live from hell": {},
 "it:wednesday 13|live at poland rock": {},
 "it:weezer|weezer gold album": {},
+"it:wendy newcomer|murmurations": {},
 "it:whait wendy eisenberg and more eaze|sympathy at home": {},
 "it:whait|sympathy at home": {
 "fecha": "2027-02-12",
@@ -279380,11 +279750,21 @@
 "pistas": 7,
 "url": "https://music.apple.com/us/album/sympathy-at-home/6822021873?uo=4"
 },
+"it:wheeloftime|asymmetry": {
+"fecha": "2025-11-13",
+"genero": "Metal",
+"pistas": 8,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/dd/82/eb/dd82eb68-f4cb-c0e8-cc57-e98c888efe3f/5063858037210_cover.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/dd/82/eb/dd82eb68-f4cb-c0e8-cc57-e98c888efe3f/5063858037210_cover.jpg/1000x1000bb.jpg",
+"url": "https://music.apple.com/us/album/asymmetry/1850320870?uo=4"
+},
 "it:whiplash|roar": {},
 "it:whitecross|legado de fuego clasicos en espanol": {},
 "it:whitmer thomas|green room blues": {},
+"it:who|live at eden project": {},
 "it:why|oh golly yes lord": {},
 "it:wicked|go rebel": {},
+"it:widespread panic|live from austin tx redux": {},
 "it:wiklund thobias|gates of heaven": {},
 "it:wild high|listen to the wild high": {
 "fecha": "2026-05-29",
@@ -279413,6 +279793,7 @@
 "pistas": 15,
 "url": "https://music.apple.com/us/album/go-to-the-woods/6804832210?uo=4"
 },
+"it:wood brothers|rollin on": {},
 "it:world classic rockers|wcr live": {},
 "it:worldpeace dmt|stick around for tea": {
 "fecha": "2026-10-16",
@@ -279466,6 +279847,8 @@
 "fecha": "2026-10-31",
 "genero": "Country",
 "pistas": 14,
+"portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6e/3a/5e/6e3a5ecb-b627-f43c-2626-6b85f329996e/artwork.jpg/250x250bb.jpg",
+"portada_grande": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6e/3a/5e/6e3a5ecb-b627-f43c-2626-6b85f329996e/artwork.jpg/1000x1000bb.jpg",
 "url": "https://music.apple.com/us/album/the-inquisition/6829122906?uo=4"
 },
 "it:zebra|v": {},
@@ -279476,6 +279859,7 @@
 "url": "https://music.apple.com/us/album/zebra-v/6827267861?uo=4"
 },
 "it:zelooperz and black noi e|pin breakers": {},
+"it:|autosmile": {},
 "wd:Q103946": [
 "country music",
 "rock music",

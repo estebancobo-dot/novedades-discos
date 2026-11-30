@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-29T19:43:43+00:00",
+ "fecha": "2026-11-29T19:57:11+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -8,8 +8,7 @@
    "ok": 7
   },
   "datos": {
-   "ok": 3,
-   "fallo": 2,
+   "ok": 5,
    "sin_datos": 3
   },
   "descubrimiento": {
@@ -27,9 +26,8 @@
    "ok": 1
   },
   "procesos": {
-   "ok": 11,
+   "ok": 12,
    "sin_comprobar": 2,
-   "fallo": 1,
    "aviso": 1
   },
   "publicacion": {
@@ -258,7 +256,7 @@
    "comprobaciones": []
   },
   "R26": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "datos",
    "texto": "Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces",
    "comprobaciones": [
@@ -371,7 +369,7 @@
    ]
   },
   "R40": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "procesos",
    "texto": "Secretos fuera del chat y del código",
    "comprobaciones": [
@@ -1029,7 +1027,7 @@
    ]
   },
   "J1": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "datos",
    "texto": "Portadas en el 95 % de los publicados (hoy 79 %)",
    "comprobaciones": [
@@ -1555,23 +1553,21 @@
    ]
   },
   "cobertura_campos": {
-   "estado": "fallo",
+   "estado": "ok",
    "valor": {
-    "portada": 94.2,
+    "portada": 95.0,
     "fecha_exacta": 92.4,
     "sello": 92.9,
     "pistas": 92.8,
     "subgenero": 80.4,
-    "enlace_escucha": 91.9
+    "enlace_escucha": 92.7
    },
    "detalle": "3863 discos ya publicados",
-   "ejemplos": [
-    "portada: 94.2 % (mínimo 95 %)"
-   ]
+   "ejemplos": []
   },
   "cobertura_portadas": {
-   "estado": "fallo",
-   "valor": 94.2,
+   "estado": "ok",
+   "valor": 95.0,
    "detalle": "mínimo 95 %",
    "ejemplos": []
   },
@@ -1696,14 +1692,14 @@
   },
   "pruebas_existentes": {
    "estado": "ok",
-   "valor": 132,
+   "valor": 133,
    "detalle": "pruebas unitarias y de extremo a extremo",
    "ejemplos": []
   },
   "sin_secretos": {
-   "estado": "fallo",
-   "valor": null,
-   "detalle": "error al comprobar: FileNotFoundError: [Errno 2] No such file or directory: '/home/user/novedades-discos/site/d/eternal-drak-violence-of-time.html'",
+   "estado": "ok",
+   "valor": 0,
+   "detalle": "claves o tokens escritos en el repositorio",
    "ejemplos": []
   },
   "informe_secciones": {
@@ -1811,11 +1807,9 @@
   },
   "W4": {
    "total": 2,
-   "ok": 1,
-   "faltan": [
-    "J1"
-   ],
-   "lista": false
+   "ok": 2,
+   "faltan": [],
+   "lista": true
   },
   "W5": {
    "total": 5,
@@ -1851,10 +1845,10 @@
   }
  },
  "totales": {
-  "ok": 140,
+  "ok": 143,
   "aviso": 2,
   "sin_comprobar": 8,
-  "fallo": 6,
+  "fallo": 3,
   "sin_datos": 3
  },
  "avisos_historial": [
