@@ -73,6 +73,12 @@ Si la sesión se corta, la siguiente empieza por aquí. Cada línea de "Hecho" e
   revisados (Laurelyn Dossett: EP; The Darkness «Crock of Hits»: recopilatorio); la comprobación solo avisa de los nuevos.
 - La prueba de la ficha abre ahora un disco con nota (el primero de la semana puede no tenerla y C4/C15 fallaban).
 
+- **W4 completa (30-nov)**: portadas al 95,0 % de los publicados (J1). Las 47 que faltaban salen de la búsqueda de Apple
+  (iTunes, sin clave, 4 s entre consultas: 160 consultas), guardadas en 250 px para la tarjeta y 1000 px para la ficha
+  (`itunes()` guarda ahora la portada; en el proceso semanal se usa con los discos sin portada). W4: 2 de 2.
+- **Reinicio del equipo (30-nov, 00:40)**: la descarga de artistas se paró en 2.400 de 2.993; se relanzó y siguió por donde
+  iba (la caché guarda cada 100).
+
 ## Publicado en `main`
 
 - 29-nov-2026: #21 (U10 velocidad), #22 (W8 completa), #23 (W5) y #24 (enlace de cada canción a Deezer, búsqueda en Tidal, familia de la fuente, F6, C9, índice por años), cada uno comprobado en la web real: `vivo.mjs` ES/EN; en #24 además la ficha de Fontaines D.C. con 11 canciones enlazadas, Tidal directo y «Comprar».

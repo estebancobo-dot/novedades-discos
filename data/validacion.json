@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-29T19:57:11+00:00",
+ "fecha": "2026-11-30T00:43:30+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -1436,7 +1436,7 @@
    "detalle": "47 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: ha desaparecido de la web",
-    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
+    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
     "Art d’Ecco – Scheele's Green: le falta glam",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -1662,7 +1662,7 @@
   },
   "capturas_al_dia": {
    "estado": "ok",
-   "valor": 0.1,
+   "valor": 0.3,
    "detalle": "días desde las capturas más antiguas (máximo 8)",
    "ejemplos": []
   },
@@ -1851,23 +1851,5 @@
   "fallo": 3,
   "sin_datos": 3
  },
- "avisos_historial": [
-  "fuente «americanauk»: 48 → 385",
-  "fuente «americanahighways»: 49 → 241",
-  "fuente «pauseandplay»: 144 → 1096",
-  "fuente «bluesblast»: 22 → 226",
-  "fuente «sideline»: 75 → 578",
-  "fuente «angrymetalguy»: 51 → 587",
-  "fuente «distortedsound»: 31 → 337",
-  "fuente «louderthanwar»: 24 → 0",
-  "fuente «radar_musicbrainz»: 142 → 2284",
-  "fuente «radar_deezer»: 53 → 967",
-  "motivo «EP»: 118 → 185",
-  "motivo «fuera de la ventana»: 90 → 157",
-  "motivo «no es nuevo»: 80 → 474",
-  "motivo «otro género»: 326 → 510",
-  "motivo «reedición o formato especial»: 206 → 296",
-  "motivo «tipo excluido»: 42 → 106",
-  "fuente «louderthanwar» ha dejado de dar discos (24 → 0)"
- ]
+ "avisos_historial": []
 }

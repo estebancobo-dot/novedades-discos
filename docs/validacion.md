@@ -1,4 +1,4 @@
-# Validación automática · 2026-11-29
+# Validación automática · 2026-11-30
 
 Generado por `python -m scraper.validar` (cada semana en la Action). Cada requisito de `data/requisitos.yaml` se comprueba solo, con los datos; nada se revisa a mano.
 
@@ -22,26 +22,6 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | web | 91 | 0 | 3 | 0 | 2 |
 
 **Total: 159 requisitos** · cumplen 143 · aviso 2 · no cumplen 3 · sin datos 3 · sin comprobación 8
-
-## Cambios bruscos frente a la ejecución anterior
-
-- fuente «americanauk»: 48 → 385
-- fuente «americanahighways»: 49 → 241
-- fuente «pauseandplay»: 144 → 1096
-- fuente «bluesblast»: 22 → 226
-- fuente «sideline»: 75 → 578
-- fuente «angrymetalguy»: 51 → 587
-- fuente «distortedsound»: 31 → 337
-- fuente «louderthanwar»: 24 → 0
-- fuente «radar_musicbrainz»: 142 → 2284
-- fuente «radar_deezer»: 53 → 967
-- motivo «EP»: 118 → 185
-- motivo «fuera de la ventana»: 90 → 157
-- motivo «no es nuevo»: 80 → 474
-- motivo «otro género»: 326 → 510
-- motivo «reedición o formato especial»: 206 → 296
-- motivo «tipo excluido»: 42 → 106
-- fuente «louderthanwar» ha dejado de dar discos (24 → 0)
 
 ## Comprobaciones que fallan o avisan
 
