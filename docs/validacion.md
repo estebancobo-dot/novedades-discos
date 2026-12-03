@@ -1,4 +1,4 @@
-# Validación automática · 2026-12-01
+# Validación automática · 2026-12-03
 
 Generado por `python -m scraper.validar` (cada semana en la Action). Cada requisito de `data/requisitos.yaml` se comprueba solo, con los datos; nada se revisa a mano.
 
