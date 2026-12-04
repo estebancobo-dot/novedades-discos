@@ -1,0 +1,6944 @@
+{
+"fecha": "2026-12-04",
+"discos": [
+{
+"artista": "Deep Purple",
+"titulo": "Splat!",
+"articulo": "Splat! (album)",
+"fecha": "2026-07-03",
+"genero": "Hard rock, heavy metal, progressive rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Ken Carson",
+"titulo": "Xperiment",
+"articulo": "Xperiment",
+"fecha": "2026-07-03",
+"genero": "Rage, trap",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Madonna",
+"titulo": "Confessions II",
+"articulo": "Confessions II",
+"fecha": "2026-07-03",
+"genero": "House, dance-pop, synth-pop",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Margo Price",
+"titulo": "Days of Unrest",
+"articulo": "Days of Unrest",
+"fecha": "2026-07-03",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Mary in the Junkyard",
+"titulo": "Role Model Hermit",
+"articulo": "Role Model Hermit",
+"fecha": "2026-07-03",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Moonspell",
+"titulo": "Far from God",
+"articulo": "Far from God",
+"fecha": "2026-07-03",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Sienna Spiro",
+"titulo": "Visitor",
+"articulo": "Visitor (album)",
+"fecha": "2026-07-03",
+"genero": "Soul, symphonic pop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "I-dle",
+"titulo": "We Made",
+"articulo": "We Made",
+"fecha": "2026-07-06",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Diamond*",
+"titulo": "Bling Slime Vøl 1: Høsted by DJ Holiday",
+"articulo": "Bling Slime Vøl 1: Høsted by DJ Holiday",
+"fecha": "2026-07-08",
+"genero": "Rage, trap",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Adam Lambert",
+"titulo": "Adam",
+"articulo": "Adam (album)",
+"fecha": "2026-07-10",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Allison Russell",
+"titulo": "In the Hour of Chaos",
+"articulo": "In the Hour of Chaos (album)",
+"fecha": "2026-07-10",
+"genero": "Americana",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Bring Me the Horizon",
+"titulo": "Count Your Blessings | Repented",
+"articulo": "Count Your Blessings: Repented",
+"fecha": "2026-07-10",
+"genero": "Deathcore, melodic death metal, metalcore",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "DevilDriver",
+"titulo": "Strike and Kill",
+"articulo": "Strike and Kill",
+"fecha": "2026-12-10",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Finn Wolfhard",
+"titulo": "Fire from the Hip",
+"articulo": "Fire from the Hip",
+"fecha": "2026-12-10",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Frost Children",
+"titulo": "Tweaker Poem",
+"articulo": "Tweaker Poem",
+"fecha": "2026-12-10",
+"genero": "Hardstyle",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The Garden",
+"titulo": "Bootleg",
+"articulo": "Bootleg (The Garden album)",
+"fecha": "2026-12-10",
+"genero": "Punk rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Jack White",
+"titulo": "Frozen Charlotte",
+"articulo": "Frozen Charlotte (album)",
+"fecha": "2026-12-10",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Kelela",
+"titulo": "New Avatar",
+"articulo": "New Avatar",
+"fecha": "2026-12-10",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Ne-Yo",
+"titulo": "Highway 79",
+"articulo": "Highway 79 (album)",
+"fecha": "2026-12-10",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The Plot in You",
+"titulo": "The Plot in You",
+"articulo": "The Plot in You (album)",
+"fecha": "2026-12-10",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The Rolling Stones",
+"titulo": "Foreign Tongues",
+"articulo": "Foreign Tongues",
+"fecha": "2026-12-10",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Slayr",
+"titulo": "Avant Nova",
+"articulo": "Avant Nova",
+"fecha": "2026-12-10",
+"genero": "Rage, digicore, pop rap",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Suki Waterhouse",
+"titulo": "Loveland",
+"articulo": "Loveland (Suki Waterhouse album)",
+"fecha": "2026-12-10",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The Temper Trap",
+"titulo": "Sungazer",
+"articulo": "Sungazer (album)",
+"fecha": "2026-12-10",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Trickfinger",
+"titulo": "Rotation",
+"articulo": "Rotation (John Frusciante album)",
+"fecha": "2026-12-10",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Xiu Xiu",
+"titulo": "Eraserhead Xiu Xiu",
+"articulo": "Eraserhead Xiu Xiu",
+"fecha": "2026-12-10",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Bella Kay",
+"titulo": "My Reckless Abandon",
+"articulo": "My Reckless Abandon",
+"fecha": "2026-07-12",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Eartheater",
+"titulo": "Heavenly Body: If I'm the Bottle You're the Message",
+"articulo": "Heavenly Body: If I'm the Bottle You're the Message",
+"fecha": "2026-07-14",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Aaron Lewis",
+"titulo": "Give My Country Back",
+"articulo": "Give My Country Back",
+"fecha": "2026-07-17",
+"genero": "Country",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Gracie Abrams",
+"titulo": "Daughter from Hell",
+"articulo": "Daughter from Hell",
+"fecha": "2026-07-17",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Haken",
+"titulo": "In a Fever Dream",
+"articulo": "In a Fever Dream",
+"fecha": "2026-07-17",
+"genero": "Progressive metal",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Motionless in White",
+"titulo": "Decades",
+"articulo": "Decades (Motionless in White album)",
+"fecha": "2026-07-17",
+"genero": "Metalcore, melodic metalcore, alternative metal",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Nia Archives",
+"titulo": "Emotional Junglist",
+"articulo": "Emotional Junglist",
+"fecha": "2026-07-17",
+"genero": "Jungle, R&B, Britpop",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Quicksand",
+"titulo": "Bring On the Psychics",
+"articulo": "Bring On the Psychics",
+"fecha": "2026-07-17",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Rick Ross",
+"titulo": "Set in Stone",
+"articulo": "Set in Stone (Rick Ross album)",
+"fecha": "2026-07-17",
+"genero": "Hip-hop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Steve Lacy",
+"titulo": "Oh Yeah?",
+"articulo": "Oh Yeah? (album)",
+"fecha": "2026-07-17",
+"genero": "Rock, R&B, experimental",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Tory Lanez",
+"titulo": "Made You Think I Was Gone ...But",
+"articulo": "Made You Think I Was Gone ...But",
+"fecha": "2026-07-17",
+"genero": "Hip-hop, R&B",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Tricky",
+"titulo": "Different When It's Silent",
+"articulo": "Different When It's Silent",
+"fecha": "2026-07-17",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Waylon Wyatt",
+"titulo": "Dustpiles",
+"articulo": "Dustpiles",
+"fecha": "2026-07-17",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Yard Act",
+"titulo": "You're Gonna Need a Little Music",
+"articulo": "You're Gonna Need a Little Music",
+"fecha": "2026-07-17",
+"genero": "Indie rock, post-punk revival, alternative rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Anitta",
+"titulo": "Equilibrium II",
+"articulo": "Equilibrium II",
+"fecha": "2026-07-23",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Body Type",
+"titulo": "Tally",
+"articulo": "Tally (album)",
+"fecha": "2026-07-24",
+"genero": "Power pop",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Budjerah",
+"titulo": "Gentleman",
+"articulo": "Gentleman (Budjerah album)",
+"fecha": "2026-07-24",
+"genero": "R&B, pop, soul",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Charli XCX",
+"titulo": "Music, Fashion, Film",
+"articulo": "Music, Fashion, Film",
+"fecha": "2026-07-24",
+"genero": "Pop, electronic rock",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Cypress Hill",
+"titulo": "Dios Bendiga",
+"articulo": "Dios Bendiga",
+"fecha": "2026-07-24",
+"genero": "Hip-hop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The Hu",
+"titulo": "Hun",
+"articulo": "Hun (album)",
+"fecha": "2026-07-24",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Kirsten Morrell",
+"titulo": "Morrellium",
+"articulo": "Morrellium",
+"fecha": "2026-07-24",
+"genero": "Pop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Madball",
+"titulo": "Not Your Kingdom",
+"articulo": "Not Your Kingdom",
+"fecha": "2026-07-24",
+"genero": "Hardcore punk",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "The Revivalists",
+"titulo": "Get It Honest",
+"articulo": "Get It Honest",
+"fecha": "2026-07-24",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Robyn Hitchcock",
+"titulo": "The Confuser",
+"articulo": "The Confuser",
+"fecha": "2026-07-24",
+"genero": "Psychedelic rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Shania Twain",
+"titulo": "Little Miss Twain",
+"articulo": "Little Miss Twain",
+"fecha": "2026-07-24",
+"genero": "Country",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "The Strokes",
+"titulo": "Reality Awaits",
+"articulo": "Reality Awaits",
+"fecha": "2026-07-24",
+"genero": "Art rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Tyla",
+"titulo": "A*Pop",
+"articulo": "A*Pop",
+"fecha": "2026-07-24",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Waterparks",
+"titulo": "Jinx",
+"articulo": "Jinx (Waterparks album)",
+"fecha": "2026-07-24",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Francisca Valenzuela",
+"titulo": "Maldita",
+"articulo": "Maldita",
+"fecha": "2026-07-30",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Arca",
+"titulo": "XXXXX",
+"articulo": "XXXXX (album)",
+"fecha": "2026-07-31",
+"genero": "Electronic, experimental, avant-garde",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Ariana Grande",
+"titulo": "Petal",
+"articulo": "Petal (album)",
+"fecha": "2026-07-31",
+"genero": "Pop, R&B",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Amy Shark",
+"titulo": "Soft Pop",
+"articulo": "Soft Pop",
+"fecha": "2026-07-31",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The Darling Buds",
+"titulo": "Same Sun / Same Sky",
+"articulo": "Same Sun / Same Sky",
+"fecha": "2026-07-31",
+"genero": "Indie pop",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Davido",
+"titulo": "Oriadé",
+"articulo": "Oriadé",
+"fecha": "2026-07-31",
+"genero": "Afrobeats, R&B, amapiano",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The Durutti Column",
+"titulo": "Renascent",
+"articulo": "Renascent (album)",
+"fecha": "2026-07-31",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Five Finger Death Punch",
+"titulo": "Legacy",
+"articulo": "Legacy (Five Finger Death Punch album)",
+"fecha": "2026-07-31",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Fred Again and Latin Mafia",
+"titulo": "9 Months & 50 Hours",
+"articulo": "9 Months & 50 Hours",
+"fecha": "2026-07-31",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Lil Uzi Vert",
+"titulo": "Maverick Almost Forever",
+"articulo": "Maverick Almost Forever",
+"fecha": "2026-07-31",
+"genero": "Hip-hop, trap, rage",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Pnau",
+"titulo": "Ahhcade",
+"articulo": "Ahhcade",
+"fecha": "2026-07-31",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Shaboozey",
+"titulo": "The Outlaw Cherie Lee & Other Western Tales",
+"articulo": "The Outlaw Cherie Lee & Other Western Tales",
+"fecha": "2026-07-31",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Shearling",
+"titulo": "Don't Look at Me the Way a Dog Might Look at Your Leg",
+"articulo": "Don't Look at Me the Way a Dog Might Look at Your Leg",
+"fecha": "2026-07-31",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Tucker Wetmore",
+"titulo": "Sunburn Mixtape",
+"articulo": "Sunburn Mixtape",
+"fecha": "2026-07-31",
+"genero": "Country pop",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Tyga",
+"titulo": "Starface",
+"articulo": "Starface",
+"fecha": "2026-07-31",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Stray Kids",
+"titulo": "SKZ-Replay 2026 Pt.1",
+"articulo": "SKZ-Replay 2026 Pt.1",
+"fecha": "2026-08-01",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Red Velvet",
+"titulo": "Velvet Summer",
+"articulo": "Velvet Summer",
+"fecha": "2026-08-03",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Cancer Bats",
+"titulo": "Give Me Dirt",
+"articulo": "Give Me Dirt",
+"fecha": "2026-08-07",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Casey Barnes",
+"titulo": "Made for This",
+"articulo": "Made for This",
+"fecha": "2026-08-07",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Flo",
+"titulo": "Therapy at the Club",
+"articulo": "Therapy at the Club",
+"fecha": "2026-08-07",
+"genero": "R&B, pop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Karol G",
+"titulo": "No Me Arrepiento de Sentir Tanto",
+"articulo": "No Me Arrepiento de Sentir Tanto",
+"fecha": "2026-08-07",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The Mountain Goats",
+"titulo": "Days",
+"articulo": "Days (The Mountain Goats album)",
+"fecha": "2026-08-07",
+"genero": "Alternative rock, indie folk",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Overmono",
+"titulo": "Pure Devotion",
+"articulo": "Pure Devotion (Overmono album)",
+"fecha": "2026-08-07",
+"genero": "UK garage, electronic, techno",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Ravyn Lenae",
+"titulo": "Blue Island",
+"articulo": "Blue Island (album)",
+"fecha": "2026-08-07",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Stray Kids",
+"titulo": "This & That",
+"articulo": "This & That (EP)",
+"fecha": "2026-08-07",
+"genero": "Hip-hop, electronic, pop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Wave to Earth",
+"titulo": "Bad Pieces",
+"articulo": "Bad Pieces",
+"fecha": "2026-08-07",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "KiiiKiii",
+"titulo": "WhyKiiiKiii",
+"articulo": "WhyKiiiKiii",
+"fecha": "2026-08-10",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Ayra Starr",
+"titulo": "Starrgirl",
+"articulo": "Starrgirl",
+"fecha": "2026-08-14",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Becky G",
+"titulo": "Baraja Bendita",
+"articulo": "Baraja Bendita",
+"fecha": "2026-08-14",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Benny Blanco",
+"titulo": "Hermoso",
+"articulo": "Hermoso (album)",
+"fecha": "2026-08-14",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Carly Simon",
+"titulo": "Comes in Waves",
+"articulo": "Comes in Waves",
+"fecha": "2026-08-14",
+"genero": "Pop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Internet Money",
+"titulo": "We All We Needed",
+"articulo": "We All We Needed",
+"fecha": "2026-08-14",
+"genero": "Hip-hop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Jungle",
+"titulo": "Sunshine",
+"articulo": "Sunshine (Jungle album)",
+"fecha": "2026-08-14",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Kate Miller-Heidke",
+"titulo": "The Kiss and the Abyss",
+"articulo": "The Kiss and the Abyss",
+"fecha": "2026-08-14",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Katseye",
+"titulo": "Wild",
+"articulo": "Wild (Katseye EP)",
+"fecha": "2026-08-14",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "King Gizzard & the Lizard Wizard",
+"titulo": "Alien Metal",
+"articulo": "Alien Metal",
+"fecha": "2026-08-14",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Lindsay Lou",
+"titulo": "Bluegrass Women",
+"articulo": "Bluegrass Women",
+"fecha": "2026-08-14",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "L'Rain",
+"titulo": "Fata Morgana",
+"articulo": "Fata Morgana (L'Rain album)",
+"fecha": "2026-08-14",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Lukas Graham",
+"titulo": "Good Times",
+"articulo": "Good Times (Lukas Graham album)",
+"fecha": "2026-08-14",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Marilyn Manson",
+"titulo": "One Assassination Under God – Chapter 2",
+"articulo": "One Assassination Under God – Chapter 2",
+"fecha": "2026-08-14",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Open Mike Eagle and Kenny Segal",
+"titulo": "Doomed!",
+"articulo": "Doomed! (album)",
+"fecha": "2026-08-14",
+"genero": "Hip-hop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Peking Duk",
+"titulo": "Paradise",
+"articulo": "Paradise (Peking Duk album)",
+"fecha": "2026-08-14",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Phoebe Bridgers",
+"titulo": "Lost Weekend",
+"articulo": "Lost Weekend (Phoebe Bridgers album)",
+"fecha": "2026-08-14",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Sparks",
+"titulo": "Sparks Live on the Moon",
+"articulo": "Sparks Live on the Moon",
+"fecha": "2026-08-14",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Sweeping Promises",
+"titulo": "You Say I Romanticize",
+"articulo": "You Say I Romanticize",
+"fecha": "2026-08-14",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Trippie Redd",
+"titulo": "NDA",
+"articulo": "NDA (album)",
+"fecha": "2026-08-14",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Son Volt",
+"titulo": "Sound Signal Serenades",
+"articulo": "Sound Signal Serenades",
+"fecha": "2026-08-18",
+"genero": "Alternative country, folk rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "The Afghan Whigs",
+"titulo": "Soft Control",
+"articulo": "Soft Control",
+"fecha": "2026-08-21",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Brandon Flowers",
+"titulo": "Thrasher",
+"articulo": "Thrasher (album)",
+"fecha": "2026-08-21",
+"genero": "Country, country western, Americana",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Chelsea Wolfe",
+"titulo": "The Dark",
+"articulo": "The Dark (Chelsea Wolfe album)",
+"fecha": "2026-08-21",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Dan + Shay",
+"titulo": "Young",
+"articulo": "Young (Dan + Shay album)",
+"fecha": "2026-08-21",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Denzel Curry and Kenneth Blume",
+"titulo": "II",
+"articulo": "II (Denzel Curry and Kenneth Blume album)",
+"fecha": "2026-08-21",
+"genero": "Hip-hop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "DMA's",
+"titulo": "DMA's",
+"articulo": "DMA's (album)",
+"fecha": "2026-08-21",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Enhypen",
+"titulo": "The Sin: Bliss",
+"articulo": "The Sin: Bliss",
+"fecha": "2026-08-21",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The Game",
+"titulo": "The Documentary III",
+"articulo": "The Documentary III",
+"fecha": "2026-08-21",
+"genero": "Hip-hop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Grace Potter",
+"titulo": "Trespasser",
+"articulo": "Trespasser (album)",
+"fecha": "2026-08-21",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Jorja Smith",
+"titulo": "What Are the Odds",
+"articulo": "What Are the Odds (album)",
+"fecha": "2026-08-21",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Julia Holter",
+"titulo": "Materia",
+"articulo": "Materia (Julia Holter album)",
+"fecha": "2026-08-21",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Keb' Mo",
+"titulo": "The Breakdown",
+"articulo": "The Breakdown (album)",
+"fecha": "2026-08-21",
+"genero": "Blues",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Lambchop",
+"titulo": "Punching the Clown",
+"articulo": "Punching the Clown (album)",
+"fecha": "2026-08-21",
+"genero": "Folk, country, gospel",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Miss Kaninna",
+"titulo": "Blackprint",
+"articulo": "Blackprint",
+"fecha": "2026-08-21",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Nate Sib",
+"titulo": "Reborn",
+"articulo": "Reborn (Nate Sib album)",
+"fecha": "2026-08-21",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Paul Heaton",
+"titulo": "Jenius",
+"articulo": "Jenius (album)",
+"fecha": "2026-08-21",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Sam Smith",
+"titulo": "Hazel Eyes",
+"articulo": "Hazel Eyes (album)",
+"fecha": "2026-08-21",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Stella Lefty",
+"titulo": "Long Way Home",
+"articulo": "Long Way Home (Stella Lefty album)",
+"fecha": "2026-08-21",
+"genero": "Country pop, indie folk",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Vera Blue",
+"titulo": "Modern Rituals",
+"articulo": "Modern Rituals",
+"fecha": "2026-08-21",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Westside Cowboy",
+"titulo": "It Goes On",
+"articulo": "It Goes On",
+"fecha": "2026-08-21",
+"genero": "Indie rock, alternative country",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Weezer",
+"titulo": "Weezer (Gold Album)",
+"articulo": "Weezer (Gold Album)",
+"fecha": "2026-08-21",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The Awakening",
+"titulo": "The Lost Theatre",
+"articulo": "The Lost Theatre",
+"fecha": "2026-08-23",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "NCT 127",
+"titulo": "Blingy",
+"articulo": "Blingy",
+"fecha": "2026-08-24",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Busta Rhymes",
+"titulo": "Dillagence II",
+"articulo": "Dillagence II",
+"fecha": "2026-08-25",
+"genero": "Hip-hop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Airbourne",
+"titulo": "Airbourne",
+"articulo": "Airbourne (album)",
+"fecha": "2026-08-28",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Alabama Shakes",
+"titulo": "I Must Be Dreaming",
+"articulo": "I Must Be Dreaming",
+"fecha": "2026-08-28",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Alex Warren",
+"titulo": "Wildchild",
+"articulo": "Wildchild (album)",
+"fecha": "2026-08-28",
+"genero": "Pop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Beartooth",
+"titulo": "Pure Ecstasy",
+"articulo": "Pure Ecstasy",
+"fecha": "2026-08-28",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Billy Strings",
+"titulo": "So Much for Goodbyes",
+"articulo": "So Much for Goodbyes",
+"fecha": "2026-08-28",
+"genero": "Bluegrass",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Carly Pearce",
+"titulo": "Honest Woman",
+"articulo": "Honest Woman",
+"fecha": "2026-08-28",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Dinosaur Jr.",
+"titulo": "There Near",
+"articulo": "There Near",
+"fecha": "2026-08-28",
+"genero": "Alternative rock, indie rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Erykah Badu and the Alchemist",
+"titulo": "Before the World Blows",
+"articulo": "Before the World Blows",
+"fecha": "2026-08-28",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Everlast",
+"titulo": "Embers to Ashes",
+"articulo": "Embers to Ashes",
+"fecha": "2026-08-28",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Interpol",
+"titulo": "This Mirror Weighs a Ton",
+"articulo": "This Mirror Weighs a Ton",
+"fecha": "2026-08-28",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "In This Moment",
+"titulo": "Witch",
+"articulo": "Witch (In This Moment album)",
+"fecha": "2026-08-28",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Jem Cassar-Daley",
+"titulo": "Tattoos Used to Come Off in the Pool",
+"articulo": "Tattoos Used to Come Off in the Pool",
+"fecha": "2026-08-28",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Jennie",
+"titulo": "Fallen Angel",
+"articulo": "Fallen Angel (Jennie EP)",
+"fecha": "2026-08-28",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Kamelot",
+"titulo": "Dark Asylum",
+"articulo": "Dark Asylum",
+"fecha": "2026-08-28",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Little Big Town",
+"titulo": "It's a Dying Art",
+"articulo": "It's a Dying Art",
+"fecha": "2026-08-28",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Mastodon",
+"titulo": "Marrow Deep",
+"articulo": "Marrow Deep",
+"fecha": "2026-08-28",
+"genero": "Progressive metal, sludge metal, stoner metal",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Mike D",
+"titulo": "Thank You",
+"articulo": "Thank You (Mike D album)",
+"fecha": "2026-08-28",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Prince",
+"titulo": "Timeless",
+"articulo": "Timeless (Prince album)",
+"fecha": "2026-08-28",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Rod Wave",
+"titulo": "Don't Look Down",
+"articulo": "Don't Look Down (Rod Wave album)",
+"fecha": "2026-08-28",
+"genero": "Hip-hop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Sara Bareilles",
+"titulo": "Good Grief",
+"articulo": "Good Grief (Sara Bareilles album)",
+"fecha": "2026-08-28",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The Warning",
+"titulo": "Everything's Falling",
+"articulo": "Everything's Falling",
+"fecha": "2026-08-28",
+"genero": "Alternative rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Taemin",
+"titulo": "Phase 1: Soft Violence",
+"articulo": "Phase 1: Soft Violence",
+"fecha": "2026-08-31",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Sleep",
+"titulo": "Hempispheres",
+"articulo": "Hempispheres",
+"fecha": "2026-09-03",
+"genero": "Doom metal, stoner metal, space rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Adéla",
+"titulo": "Prima",
+"articulo": "Prima (album)",
+"fecha": "2026-09-04",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Angus & Julia Stone",
+"titulo": "Karaoke Bar",
+"articulo": "Karaoke Bar",
+"fecha": "2026-09-04",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Chat Pile",
+"titulo": "Who Loves the Sun",
+"articulo": "Who Loves the Sun (album)",
+"fecha": "2026-09-04",
+"genero": "Noise rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Dexys Midnight Runners",
+"titulo": "Love",
+"articulo": "Love (Dexys Midnight Runners album)",
+"fecha": "2026-09-04",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Ellie Goulding",
+"titulo": "I Know Too Much",
+"articulo": "I Know Too Much",
+"fecha": "2026-09-04",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Kasabian",
+"titulo": "Act III",
+"articulo": "Act III (Kasabian album)",
+"fecha": "2026-09-04",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Natalie Imbruglia",
+"titulo": "Algorithm",
+"articulo": "Algorithm (Natalie Imbruglia album)",
+"fecha": "2026-09-04",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Paris Paloma",
+"titulo": "The Fatal Flaw",
+"articulo": "The Fatal Flaw",
+"fecha": "2026-09-04",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "President",
+"titulo": "Blood of Your Empire",
+"articulo": "Blood of Your Empire",
+"fecha": "2026-09-04",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Røry",
+"titulo": "Bloodletting",
+"articulo": "Bloodletting (Røry album)",
+"fecha": "2026-09-04",
+"genero": "Alternative rock, metalcore",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Bloc Party",
+"titulo": "Anatomy of a Brief Romance",
+"articulo": "Anatomy of a Brief Romance",
+"fecha": "2026-09-11",
+"genero": "Indietronica, indie rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Jhené Aiko",
+"titulo": "Westside Whimsy",
+"articulo": "Westside Whimsy",
+"fecha": "2026-09-11",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Sylvan Esso",
+"titulo": "Ow ∞",
+"articulo": "Ow ∞",
+"fecha": "2026-09-11",
+"genero": "Electropop, indietronica",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Texas Hippie Coalition",
+"titulo": "Stoned Cowboys",
+"articulo": "Stoned Cowboys",
+"fecha": "2026-09-11",
+"genero": "Heavy metal",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "This Is Lorelei",
+"titulo": "The Singer in My Band",
+"articulo": "The Singer in My Band",
+"fecha": "2026-09-11",
+"genero": "Alternative country, folk rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Anthrax",
+"titulo": "Cursum Perficio",
+"articulo": "Cursum Perficio",
+"fecha": "2026-09-18",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "AZ Chike",
+"titulo": "No Rest for the Wicked",
+"articulo": "No Rest for the Wicked (AZ Chike album)",
+"fecha": "2026-09-18",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Beabadoobee",
+"titulo": "Pylon",
+"articulo": "Pylon (Beabadoobee album)",
+"fecha": "2026-09-18",
+"genero": "Indie rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Beck",
+"titulo": "Ride Lonesome",
+"articulo": "Ride Lonesome (album)",
+"fecha": "2026-09-18",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Carly Rae Jepsen",
+"titulo": "Day and Night",
+"articulo": "Day and Night (Carly Rae Jepsen album)",
+"fecha": "2026-09-18",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Chaka Khan",
+"titulo": "Chakzilla",
+"articulo": "Chakzilla",
+"fecha": "2026-09-18",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Empress Of",
+"titulo": "Dream House",
+"articulo": "Dream House (Empress Of album)",
+"fecha": "2026-09-18",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Ezra Collective",
+"titulo": "Here Because of Hope",
+"articulo": "Here Because of Hope",
+"fecha": "2026-09-18",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "For King & Country",
+"titulo": "The Most Beautiful Colours",
+"articulo": "The Most Beautiful Colours",
+"fecha": "2026-09-18",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Grateful Dead",
+"titulo": "Summer Magic 1985",
+"articulo": "Summer Magic 1985",
+"fecha": "2026-09-18",
+"genero": "Rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Katie Pruitt",
+"titulo": "Fools for the Fleeting",
+"articulo": "Fools for the Fleeting",
+"fecha": "2026-09-18",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Lizzy McAlpine",
+"titulo": "Angel",
+"articulo": "Angel (Lizzy McAlpine album)",
+"fecha": "2026-09-18",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Luke Bryan",
+"titulo": "Signs",
+"articulo": "Signs (Luke Bryan album)",
+"fecha": "2026-09-18",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Miley Cyrus",
+"titulo": "Bass Persuades",
+"articulo": "Bass Persuades",
+"fecha": "2026-09-18",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Neil Young and the Chrome Hearts",
+"titulo": "Second Song",
+"articulo": "Second Song",
+"fecha": "2026-09-18",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Orville Peck",
+"titulo": "Mule",
+"articulo": "Mule (Orville Peck album)",
+"fecha": "2026-09-18",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Rakim, Kurupt, Masta Killa",
+"titulo": "The Godbody LP",
+"articulo": "The Godbody LP",
+"fecha": "2026-09-18",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Riley Green",
+"titulo": "That's Just Me",
+"articulo": "That's Just Me",
+"fecha": "2026-09-18",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Roger Taylor",
+"titulo": "Violence Insane in a Beautiful World",
+"articulo": "Violence Insane in a Beautiful World",
+"fecha": "2026-09-18",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Seth MacFarlane",
+"titulo": "Seth MacFarlane Sings the Muppets",
+"articulo": "Seth MacFarlane Sings the Muppets",
+"fecha": "2026-09-18",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Team Dresch",
+"titulo": "Furthermore",
+"articulo": "Furthermore (Team Dresch album)",
+"fecha": "2026-09-18",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Tove Lo",
+"titulo": "Estrus",
+"articulo": "Estrus (album)",
+"fecha": "2026-09-18",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Yeat",
+"titulo": "Cocoon",
+"articulo": "Cocoon (EP)",
+"fecha": "2026-09-18",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Blondshell",
+"titulo": "Violins",
+"articulo": "Violins (album)",
+"fecha": "2026-09-25",
+"genero": "Alternative rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "The Calling",
+"titulo": "Before the World Turns to Dust",
+"articulo": "Before the World Turns to Dust",
+"fecha": "2026-09-25",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Coldrain",
+"titulo": "Optimize = Optdemise",
+"articulo": "Optimize = Optdemise",
+"fecha": "2026-09-25",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Europe",
+"titulo": "Come This Madness",
+"articulo": "Come This Madness",
+"fecha": "2026-09-25",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Gilla Band",
+"titulo": "Pugnello",
+"articulo": "Pugnello",
+"fecha": "2026-09-25",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Godflesh",
+"titulo": "Decay",
+"articulo": "Decay (Godflesh album)",
+"fecha": "2026-09-25",
+"genero": "Industrial metal",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Jae Stephens",
+"titulo": "Audacity",
+"articulo": "Audacity (Jae Stephens album)",
+"fecha": "2026-09-25",
+"genero": "R&B, pop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Julia Jacklin",
+"titulo": "The Gem",
+"articulo": "The Gem (album)",
+"fecha": "2026-09-25",
+"genero": "Indie folk, indie pop",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Kenny Chesney",
+"titulo": "Silver Sands Marina",
+"articulo": "Silver Sands Marina",
+"fecha": "2026-09-25",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "M83",
+"titulo": "I Wrote You a Letter",
+"articulo": "I Wrote You a Letter",
+"fecha": "2026-09-25",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Metalite",
+"titulo": "Discovery",
+"articulo": "Discovery (Metalite album)",
+"fecha": "2026-09-25",
+"genero": "Power metal",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Nessa Barrett",
+"titulo": "Tough Love",
+"articulo": "Tough Love (Nessa Barrett album)",
+"fecha": "2026-09-25",
+"genero": "Pop rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "The Ocean",
+"titulo": "Solaris",
+"articulo": "Solaris (The Ocean album)",
+"fecha": "2026-09-25",
+"genero": "Post-metal, progressive metal, sludge metal",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Protomartyr",
+"titulo": "Hotel Usona",
+"articulo": "Hotel Usona",
+"fecha": "2026-09-25",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Soft Cell",
+"titulo": "Danceteria",
+"articulo": "Danceteria (album)",
+"fecha": "2026-09-25",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Son Lux",
+"titulo": "Your Mother Your Mother Your Mother",
+"articulo": "Your Mother Your Mother Your Mother (soundtrack)",
+"fecha": "2026-09-25",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Stornoway",
+"titulo": "Beyonder",
+"articulo": "Beyonder (album)",
+"fecha": "2026-09-25",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Tinashe",
+"titulo": "Popstar",
+"articulo": "Popstar (Tinashe album)",
+"fecha": "2026-09-25",
+"genero": "Pop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Wade Bowen",
+"titulo": "The Version of Me You Get",
+"articulo": "The Version of Me You Get",
+"fecha": "2026-09-25",
+"genero": "Texas country",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Quadeca",
+"titulo": "Life 1",
+"articulo": "Life 1",
+"fecha": "2026-10-01",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Blossoms",
+"titulo": "Songs from the Wedding Cake",
+"articulo": "Songs from the Wedding Cake",
+"fecha": "2026-10-02",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Brymir",
+"titulo": "What We Leave Behind",
+"articulo": "What We Leave Behind (album)",
+"fecha": "2026-10-02",
+"genero": "Melodic death metal, symphonic death metal",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Escape the Fate",
+"titulo": "The Last Goodbye",
+"articulo": "The Last Goodbye (Escape the Fate album)",
+"fecha": "2026-10-02",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The Fall",
+"titulo": "Post Script",
+"articulo": "Post Script",
+"fecha": "2026-10-02",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Imminence",
+"titulo": "Axis Mundi",
+"articulo": "Axis Mundi (Imminence album)",
+"fecha": "2026-10-02",
+"genero": "Metalcore",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Johnny Marr",
+"titulo": "The Age of Everything",
+"articulo": "The Age of Everything",
+"fecha": "2026-10-02",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Meshell Ndegeocello",
+"titulo": "Synonym",
+"articulo": "Synonym (album)",
+"fecha": "2026-10-02",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Miranda Lambert",
+"titulo": "Crisco",
+"articulo": "Crisco (album)",
+"fecha": "2026-10-02",
+"genero": "Country pop",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Miss May I",
+"titulo": "No Place for Me",
+"articulo": "No Place for Me (album)",
+"fecha": "2026-10-02",
+"genero": "Metalcore",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Quavo",
+"titulo": "Qrömelife",
+"articulo": "Qrömelife",
+"fecha": "2026-10-02",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Victoria Monét",
+"titulo": "Frequency of Love",
+"articulo": "Frequency of Love",
+"fecha": "2026-10-02",
+"genero": "R&B",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Cameron Winter",
+"titulo": "Live at Carnegie Hall",
+"articulo": "Live at Carnegie Hall (Cameron Winter album)",
+"fecha": "2026-10-09",
+"genero": "Folk",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Chase & Status",
+"titulo": "Generic Everything",
+"articulo": "Generic Everything",
+"fecha": "2026-10-09",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Jamie T",
+"titulo": "Ghosts (100 Days of Morning)",
+"articulo": "Ghosts (100 Days of Morning)",
+"fecha": "2026-10-09",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Pet Shop Boys",
+"titulo": "A Man from the Future",
+"articulo": "A Man from the Future",
+"fecha": "2026-10-09",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Remi Wolf",
+"titulo": "Mud",
+"articulo": "Mud (Remi Wolf album)",
+"fecha": "2026-10-09",
+"genero": "Pop rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Sheryl Crow",
+"titulo": "Pick You Up",
+"articulo": "Pick You Up (album)",
+"fecha": "2026-10-09",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Troye Sivan",
+"titulo": "She's the Best",
+"articulo": "She's the Best",
+"fecha": "2026-10-09",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Tungsten",
+"titulo": "Ashes",
+"articulo": "Ashes (Tungsten album)",
+"fecha": "2026-10-09",
+"genero": "Industrial metal, power metal",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Wage War",
+"titulo": "Landfall",
+"articulo": "Landfall (Wage War album)",
+"fecha": "2026-10-09",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "@",
+"titulo": "Autosmile",
+"articulo": "Autosmile",
+"fecha": "2026-10-16",
+"genero": "Psychedelic folk",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Angèle",
+"titulo": "Instinct",
+"articulo": "Instinct (Angèle album)",
+"fecha": "2026-10-16",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The Avalanches",
+"titulo": "No Bad Memories",
+"articulo": "No Bad Memories",
+"fecha": "2026-10-16",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Florrie",
+"titulo": "Magic for a While",
+"articulo": "Magic for a While",
+"fecha": "2026-10-16",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Fontaines D.C.",
+"titulo": "Dopamine Chamber",
+"articulo": "Dopamine Chamber",
+"fecha": "2026-10-16",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Gothminister",
+"titulo": "We Are All Demons",
+"articulo": "We Are All Demons (album)",
+"fecha": "2026-10-16",
+"genero": "Gothic metal, industrial metal",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Insomnium",
+"titulo": "Netherworlds",
+"articulo": "Netherworlds",
+"fecha": "2026-10-16",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Nieve Ella",
+"titulo": "How Long Will It Take?",
+"articulo": "How Long Will It Take?",
+"fecha": "2026-10-16",
+"genero": "Alternative pop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Rachel Chinouriri",
+"titulo": "I Think I Spoke Too Soon",
+"articulo": "I Think I Spoke Too Soon",
+"fecha": "2026-10-16",
+"genero": "Synth-pop, pop rock, dance-pop",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Richard Thompson",
+"titulo": "Hippies, Thugs and Heroes",
+"articulo": "Hippies, Thugs and Heroes",
+"fecha": "2026-10-16",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Sophia Stel",
+"titulo": "The Greatest Album of All Time",
+"articulo": "The Greatest Album of All Time",
+"fecha": "2026-10-16",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Temperance",
+"titulo": "Arcani",
+"articulo": "Arcani (album)",
+"fecha": "2026-10-16",
+"genero": "Symphonic metal, power metal",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Tina Arena",
+"titulo": "Way of the World",
+"articulo": "Way of the World (EP)",
+"fecha": "2026-10-16",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Tinie Tempah",
+"titulo": "The Night's Not Dead",
+"articulo": "The Night's Not Dead",
+"fecha": "2026-10-16",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Tokio Hotel",
+"titulo": "Encore",
+"articulo": "Encore (Tokio Hotel album)",
+"fecha": "2026-10-16",
+"genero": "Pop rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "XO",
+"titulo": "Need to Know",
+"articulo": "Need to Know (EP)",
+"fecha": "2026-10-16",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Kid Rock",
+"titulo": "Halfway 2 Jesus",
+"articulo": "Halfway 2 Jesus",
+"fecha": "2026-10-17",
+"genero": "Christian rock",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Anderson .Paak and Cordae",
+"titulo": "Heavy Is the Crown",
+"articulo": "Heavy Is the Crown (album)",
+"fecha": "2026-10-23",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Bernie Taupin",
+"titulo": "The Sea Has No Mercy",
+"articulo": "The Sea Has No Mercy",
+"fecha": "2026-10-23",
+"genero": "Folk",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Dan Sultan",
+"titulo": "Little Miracles",
+"articulo": "Little Miracles",
+"fecha": "2026-10-23",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Dragonland",
+"titulo": "Prophecies",
+"articulo": "Prophecies (Dragonland album)",
+"fecha": "2026-10-23",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Fine",
+"titulo": "Jazz Dreams",
+"articulo": "Jazz Dreams",
+"fecha": "2026-10-23",
+"genero": "Jangle pop, jazz",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Forbidden",
+"titulo": "Forbidden",
+"articulo": "Forbidden (Forbidden album)",
+"fecha": "2026-10-23",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Jazzy",
+"titulo": "Peace & Patience",
+"articulo": "Peace & Patience",
+"fecha": "2026-10-23",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "John Legend",
+"titulo": "Muse",
+"articulo": "Muse (John Legend album)",
+"fecha": "2026-10-23",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Lisa",
+"titulo": "Press Play",
+"articulo": "Press Play (Lisa EP)",
+"fecha": "2026-10-23",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Loidis",
+"titulo": "From the Toolkit of Lovers",
+"articulo": "From the Toolkit of Lovers",
+"fecha": "2026-10-23",
+"genero": "Minimal house",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Mental Cruelty",
+"titulo": "Echoes of a Forlorn Land",
+"articulo": "Echoes of a Forlorn Land",
+"fecha": "2026-10-23",
+"genero": "Deathcore, melodic death metal, symphonic black metal",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Michael Kiwanuka",
+"titulo": "Fudge",
+"articulo": "Fudge (album)",
+"fecha": "2026-10-23",
+"genero": "Psychedelic soul",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The Olivia Tremor Control",
+"titulo": "The Same Place",
+"articulo": "The Same Place (Olivia Tremor Control album)",
+"fecha": "2026-10-23",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Polyphia",
+"titulo": "Be Not Afraid",
+"articulo": "Be Not Afraid",
+"fecha": "2026-10-23",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Stand Atlantic",
+"titulo": "Godbreath",
+"articulo": "Godbreath",
+"fecha": "2026-10-23",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Yung Miami",
+"titulo": "Watch Dis!",
+"articulo": "Watch Dis!",
+"fecha": "2026-10-23",
+"genero": "Hip-hop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Dave Hill",
+"titulo": "Dirty Foot Lane",
+"articulo": "Dirty Foot Lane",
+"fecha": "2026-10-30",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Dominic Fike",
+"titulo": "How to Quit Smoking",
+"articulo": "How to Quit Smoking",
+"fecha": "2026-10-30",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Editors",
+"titulo": "Surface, Echo & Sound",
+"articulo": "Surface, Echo & Sound",
+"fecha": "2026-10-30",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Enslaved",
+"titulo": "Mið",
+"articulo": "Mið",
+"fecha": "2026-10-30",
+"genero": "Black metal, progressive metal",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Gretta Ray",
+"titulo": "Heartsong",
+"articulo": "Heartsong",
+"fecha": "2026-10-30",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Ministry",
+"titulo": "Hate to Go – Take Out or Delivery",
+"articulo": "Hate to Go – Take Out or Delivery",
+"fecha": "2026-10-30",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Mylène Farmer",
+"titulo": "Égrégore",
+"articulo": "Égrégore",
+"fecha": "2026-10-30",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Nettspend",
+"titulo": "Virginia Creeper",
+"articulo": "Virginia Creeper (EP)",
+"fecha": "2026-10-30",
+"genero": "Rage, trap",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Nickelback",
+"titulo": "Everything Under the Sun",
+"articulo": "Everything Under the Sun (Nickelback album)",
+"fecha": "2026-10-30",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Queens of the Stone Age",
+"titulo": "Perfecth",
+"articulo": "Perfecth",
+"fecha": "2026-10-30",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Xentrix",
+"titulo": "Allied with the Enemy",
+"articulo": "Allied with the Enemy",
+"fecha": "2026-10-30",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "BOM (Miranda! and Lali)",
+"titulo": "Bailar o Morir",
+"articulo": "Bailar o Morir",
+"fecha": "2026-11-03",
+"genero": "Italo disco, dance-pop, house",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Yoasobi",
+"titulo": "Yoasobi 5th Anniversary Dome Live 2024 \"Chō-genjitsu\" at Tokyo Dome",
+"articulo": "Chō-genjitsu Dome Live#Live album",
+"fecha": "2026-11-04",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Asia",
+"titulo": "Indigo",
+"articulo": "Indigo (Asia album)",
+"fecha": "2026-11-06",
+"genero": "Progressive rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Bassvictim",
+"titulo": "Peace + War",
+"articulo": "Peace + War",
+"fecha": "2026-11-06",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Bob Dylan",
+"titulo": "The Rolling Thunder Revue: The 1976 Live Recordings",
+"articulo": "The Rolling Thunder Revue: The 1976 Live Recordings",
+"fecha": "2026-11-06",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Boys Noize",
+"titulo": "7llvsion",
+"articulo": "7llvsion",
+"fecha": "2026-11-06",
+"genero": "Electronic",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Carnifex",
+"titulo": "More Than Misery",
+"articulo": "More than Misery",
+"fecha": "2026-11-06",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The Church",
+"titulo": "Lacuna",
+"articulo": "Lacuna (The Church album)",
+"fecha": "2026-11-06",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Cult of Luna",
+"titulo": "In the Shadow of Your Shadow",
+"articulo": "In the Shadow of Your Shadow",
+"fecha": "2026-11-06",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Daine",
+"titulo": "In Endless Awe & Agony",
+"articulo": "In Endless Awe & Agony",
+"fecha": "2026-11-06",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Django Django",
+"titulo": "Doveland",
+"articulo": "Doveland (album)",
+"fecha": "2026-11-06",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Dove Cameron",
+"titulo": "Final Girl",
+"articulo": "Final Girl (album)",
+"fecha": "2026-11-06",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Extol",
+"titulo": "Aura of Decay",
+"articulo": "Aura of Decay",
+"fecha": "2026-11-06",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Hatebreed",
+"titulo": "Fatal Paradox",
+"articulo": "Fatal Paradox",
+"fecha": "2026-11-06",
+"genero": "Metalcore, hardcore punk",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "James Blunt",
+"titulo": "Airplane Mode",
+"articulo": "Airplane Mode (album)",
+"fecha": "2026-11-06",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Kings of Leon",
+"titulo": "O My Beloved",
+"articulo": "O My Beloved",
+"fecha": "2026-11-06",
+"genero": "Southern rock, Americana, country rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Prong",
+"titulo": "Prong",
+"articulo": "Prong (album)",
+"fecha": "2026-11-06",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "La Roux",
+"titulo": "Old Flames",
+"articulo": "Old Flames (La Roux album)",
+"fecha": "2026-11-06",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Shygirl",
+"titulo": "Swallow!",
+"articulo": "Swallow!",
+"fecha": "2026-11-06",
+"genero": "Experimental pop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Steven Wilson",
+"titulo": "Requiem for a Village",
+"articulo": "Requiem for a Village",
+"fecha": "2026-11-06",
+"genero": "Progressive rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Tove Styrke",
+"titulo": "I Thought This Story Wasn't About Me",
+"articulo": "I Thought This Story Wasn't About Me",
+"fecha": "2026-11-06",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "2hollis",
+"titulo": "Pirouette",
+"articulo": "Pirouette (2hollis album)",
+"fecha": "2026-11-11",
+"genero": "EDM, electropop, rage",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Chanmina",
+"titulo": "Legend",
+"articulo": "Legend (Chanmina album)",
+"fecha": "2026-11-11",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Ecco2k",
+"titulo": "Echo",
+"articulo": "Echo (Ecco2k album)",
+"fecha": "2026-11-12",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Aesop Rock and Blockhead",
+"titulo": "Trouble Mountain",
+"articulo": "Trouble Mountain",
+"fecha": "2026-11-13",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Becky Hill",
+"titulo": "Rebecca",
+"articulo": "Rebecca (album)",
+"fecha": "2026-11-13",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Daniela Lalita",
+"titulo": "Tac Tac",
+"articulo": "Tac Tac (EP)",
+"fecha": "2026-11-13",
+"genero": "Experimental electronic, avant-pop, art-pop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "DJ Heartstring",
+"titulo": "Sentimental Ultra",
+"articulo": "Sentimental Ultra",
+"fecha": "2026-11-13",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Iron Savior",
+"titulo": "Deathbringer",
+"articulo": "Deathbringer (album)",
+"fecha": "2026-11-13",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Jake Bugg",
+"titulo": "Alamo",
+"articulo": "Alamo (Jake Bugg album)",
+"fecha": "2026-11-13",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Royal Blood",
+"titulo": "Dead Company",
+"articulo": "Dead Company",
+"fecha": "2026-11-13",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Say Now",
+"titulo": "Say What You See",
+"articulo": "Say What You See",
+"fecha": "2026-11-13",
+"genero": "Electropop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "U2",
+"titulo": "Carnaval de Luz",
+"articulo": "Carnaval de Luz",
+"fecha": "2026-11-13",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Wavves",
+"titulo": "Cherry Soda",
+"articulo": "Cherry Soda (album)",
+"fecha": "2026-11-13",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Waylon Jennings",
+"titulo": "Diamonds",
+"articulo": "Diamonds (Waylon Jennings album)",
+"fecha": "2026-11-13",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Tomorrow X Together",
+"titulo": "Perfect Storm",
+"articulo": "Perfect Storm (EP)",
+"fecha": "2026-11-16",
+"genero": "Avant-pop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Atlas Sound",
+"titulo": "Thanatos",
+"articulo": "Thanatos (Atlas Sound album)",
+"fecha": "2026-11-20",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Down",
+"titulo": "Volume V",
+"articulo": "Volume V (album)",
+"fecha": "2026-11-20",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Marvin Sapp",
+"titulo": "Restoration",
+"articulo": "Restoration (Marvin Sapp album)",
+"fecha": "2026-11-20",
+"genero": "Gospel",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Take That",
+"titulo": "Dreamers",
+"articulo": "Dreamers (Take That album)",
+"fecha": "2026-11-20",
+"genero": "Pop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Trivium",
+"titulo": "Crown in the Grave",
+"articulo": "Crown in the Grave",
+"fecha": "2026-11-20",
+"genero": "Metalcore, thrash metal, heavy metal",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Stray Kids",
+"titulo": "Suiatsu",
+"articulo": "Suiatsu",
+"fecha": "2026-11-25",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Mystic Prophecy",
+"titulo": "In Metal",
+"articulo": "In Metal",
+"fecha": "2026-11-27",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Peter Gabriel",
+"titulo": "O\\I",
+"articulo": "O\\I",
+"fecha": "2026-11-27",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Whiplash",
+"titulo": "Roar",
+"articulo": "Roar (album)",
+"fecha": "2026-11-27",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Taeyeon",
+"titulo": "Unspecial",
+"articulo": "Unspecial",
+"fecha": "2026-11-30",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Hanabie.",
+"titulo": "Umami",
+"articulo": "Umami (Hanabie. album)",
+"fecha": "2026-12-02",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Don Toliver",
+"titulo": "Nitrous",
+"articulo": "Nitrous (album)",
+"fecha": "2026-12-04",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Forrest Frank",
+"titulo": "The Jesus Generation",
+"articulo": "The Jesus Generation (album)",
+"fecha": "2026-12-04",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "King Gizzard & the Lizard Wizard",
+"titulo": "Entropy",
+"articulo": "Entropy (album)",
+"fecha": "2026-12-04",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Slayyyter",
+"titulo": "Worst Man in America",
+"articulo": "Worst Man in America",
+"fecha": "2026-12-04",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Noah Kahan",
+"titulo": "Live from The Great Divide",
+"articulo": "Live from The Great Divide",
+"fecha": "2026-12-11",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Robin Carolan",
+"titulo": "Werwulf",
+"articulo": "Werwulf (soundtrack)",
+"fecha": "2026-12-18",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Man with a Mission",
+"titulo": "The Circus",
+"articulo": "The Circus (Man with a Mission album)",
+"fecha": "2026-12-23",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Rawayana",
+"titulo": "¿Dónde es el after?",
+"articulo": "¿Dónde es el after?",
+"fecha": "2026-01-01",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Paleface Swiss",
+"titulo": "The Wilted EP",
+"articulo": "The Wilted EP",
+"fecha": "2026-01-02",
+"genero": "Beatdown hardcore, nu metalcore, deathcore",
+"nuestro": true,
+"ep": true
+},
+{
+"artista": "Petra",
+"titulo": "Hope",
+"articulo": "Hope (Petra album)",
+"fecha": "2026-01-05",
+"genero": "Christian metal",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Vince Gill",
+"titulo": "Brown's Diner Bar",
+"articulo": "Brown's Diner Bar",
+"fecha": "2026-01-05",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Chuu",
+"titulo": "XO, My Cyberlove",
+"articulo": "XO, My Cyberlove",
+"fecha": "2026-01-07",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Alter Bridge",
+"titulo": "Alter Bridge",
+"articulo": "Alter Bridge (album)",
+"fecha": "2026-01-09",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Beyond the Black",
+"titulo": "Break the Silence",
+"articulo": "Break the Silence (Beyond the Black album)",
+"fecha": "2026-01-09",
+"genero": "Power metal, symphonic metal",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Blue",
+"titulo": "Reflections",
+"articulo": "Reflections (Blue album)",
+"fecha": "2026-01-09",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The Cribs",
+"titulo": "Selling a Vibe",
+"articulo": "Selling a Vibe",
+"fecha": "2026-01-09",
+"genero": "Indie rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Dry Cleaning",
+"titulo": "Secret Love",
+"articulo": "Secret Love (Dry Cleaning album)",
+"fecha": "2026-01-09",
+"genero": "Post-punk, spoken word",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Jenny on Holiday",
+"titulo": "Quicksand Heart",
+"articulo": "Quicksand Heart",
+"fecha": "2026-01-09",
+"genero": "Alternative pop, synth-pop",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "The Kid Laroi",
+"titulo": "Before I Forget",
+"articulo": "Before I Forget (The Kid Laroi album)",
+"fecha": "2026-01-09",
+"genero": "R&B",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The Protomen",
+"titulo": "Act III: This City Made Us",
+"articulo": "Act III: This City Made Us",
+"fecha": "2026-01-09",
+"genero": "Rock opera, progressive rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Zach Bryan",
+"titulo": "With Heaven on Top",
+"articulo": "With Heaven on Top",
+"fecha": "2026-01-09",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Alpha Drive One",
+"titulo": "Euphoria",
+"articulo": "Euphoria (EP)",
+"fecha": "2026-01-12",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Luísa Sonza, Roberto Menescal, and Toquinho",
+"titulo": "Bossa Sempre Nova",
+"articulo": "Bossa Sempre Nova",
+"fecha": "2026-01-13",
+"genero": "Bossa nova",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "@onefive",
+"titulo": "Doh Yoh",
+"articulo": "Doh Yoh",
+"fecha": "2026-01-15",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Robbie Williams",
+"titulo": "Britpop",
+"articulo": "Britpop (Robbie Williams album)",
+"fecha": "2026-01-15",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "They Might Be Giants",
+"titulo": "Eyeball",
+"articulo": "Eyeball (EP)",
+"fecha": "2026-01-15",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "ASAP Rocky",
+"titulo": "Don't Be Dumb",
+"articulo": "Don't Be Dumb",
+"fecha": "2026-01-16",
+"genero": "Experimental hip-hop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Cavetown",
+"titulo": "Running with Scissors",
+"articulo": "Running with Scissors (Cavetown album)",
+"fecha": "2026-01-16",
+"genero": "Hyperpop, bedroom pop, dream pop",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Courtney Marie Andrews",
+"titulo": "Valentine",
+"articulo": "Valentine (Courtney Marie Andrews album)",
+"fecha": "2026-01-16",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Enhypen",
+"titulo": "The Sin: Vanish",
+"articulo": "The Sin: Vanish",
+"fecha": "2026-01-16",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Julianna Barwick and Mary Lattimore",
+"titulo": "Tragic Magic",
+"articulo": "Tragic Magic (Julianna Barwick and Mary Lattimore album)",
+"fecha": "2026-01-16",
+"genero": "Ambient",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Kreator",
+"titulo": "Krushers of the World",
+"articulo": "Krushers of the World",
+"fecha": "2026-01-16",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Langhorne Slim",
+"titulo": "The Dreamin' Kind",
+"articulo": "The Dreamin' Kind",
+"fecha": "2026-01-16",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Madison Beer",
+"titulo": "Locket",
+"articulo": "Locket (album)",
+"fecha": "2026-01-16",
+"genero": "Pop, R&B",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Peter Peter",
+"titulo": "Heated Rivalry (Original Series Soundtrack)",
+"articulo": "Heated Rivalry (soundtrack)",
+"fecha": "2026-01-16",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Richard Marx",
+"titulo": "After Hours",
+"articulo": "After Hours (Richard Marx album)",
+"fecha": "2026-01-16",
+"genero": "Jazz, easy listening",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Sleaford Mods",
+"titulo": "The Demise of Planet X",
+"articulo": "The Demise of Planet X",
+"fecha": "2026-01-16",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Soen",
+"titulo": "Reliance",
+"articulo": "Reliance (Soen album)",
+"fecha": "2026-01-16",
+"genero": "Alternative metal, progressive metal, progressive rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Xiu Xiu",
+"titulo": "Xiu Mutha Fuckin' Xiu: Vol. 1",
+"articulo": "Xiu Mutha Fuckin' Xiu: Vol. 1",
+"fecha": "2026-01-16",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "YoungBoy Never Broke Again",
+"titulo": "Slime Cry",
+"articulo": "Slime Cry",
+"fecha": "2026-01-16",
+"genero": "Hip-hop, trap",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Exo",
+"titulo": "Reverxe",
+"articulo": "Reverxe",
+"fecha": "2026-01-19",
+"genero": "K-pop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Ari Lennox",
+"titulo": "Vacancy",
+"articulo": "Vacancy (Ari Lennox album)",
+"fecha": "2026-01-23",
+"genero": "R&B, soul",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Craven Faults",
+"titulo": "Sidings",
+"articulo": "Sidings (album)",
+"fecha": "2026-01-23",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Crystal Lake",
+"titulo": "The Weight of Sound",
+"articulo": "The Weight of Sound",
+"fecha": "2026-01-23",
+"genero": "Metalcore, deathcore",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "The Damned",
+"titulo": "Not Like Everybody Else",
+"articulo": "Not Like Everybody Else",
+"fecha": "2026-01-23",
+"genero": "Rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "The Format",
+"titulo": "Boycott Heaven",
+"articulo": "Boycott Heaven",
+"fecha": "2026-01-23",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Goldfinger",
+"titulo": "Nine Lives",
+"articulo": "Nine Lives (Goldfinger album)",
+"fecha": "2026-01-23",
+"genero": "Pop-punk, ska punk",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "IDK",
+"titulo": "E.T.D.S.",
+"articulo": "E.T.D.S.",
+"fecha": "2026-01-23",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Jamie MacDonald",
+"titulo": "Jamie MacDonald",
+"articulo": "Jamie MacDonald (album)",
+"fecha": "2026-01-23",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Julian Lage",
+"titulo": "Scenes from Above",
+"articulo": "Scenes from Above",
+"fecha": "2026-01-23",
+"genero": "Jazz",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Louis Tomlinson",
+"titulo": "How Did I Get Here?",
+"articulo": "How Did I Get Here?",
+"fecha": "2026-01-23",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Lucinda Williams",
+"titulo": "World's Gone Wrong",
+"articulo": "World's Gone Wrong",
+"fecha": "2026-01-23",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Megadeth",
+"titulo": "Megadeth",
+"articulo": "Megadeth (album)",
+"fecha": "2026-01-23",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Mika",
+"titulo": "Hyperlove",
+"articulo": "Hyperlove",
+"fecha": "2026-01-23",
+"genero": "Pop, electropop, synth-pop",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "The Paper Kites",
+"titulo": "If You Go There, I Hope You Find It",
+"articulo": "If You Go There, I Hope You Find It",
+"fecha": "2026-01-23",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Poppy",
+"titulo": "Empty Hands",
+"articulo": "Empty Hands (album)",
+"fecha": "2026-01-23",
+"genero": "Metalcore, alternative metal, industrial metal",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Sky Valley Mistress",
+"titulo": "Luna Mausoleum",
+"articulo": "Luna Mausoleum",
+"fecha": "2026-01-23",
+"genero": "Blues rock, desert rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Textures",
+"titulo": "Genotype",
+"articulo": "Genotype (album)",
+"fecha": "2026-01-23",
+"genero": "Progressive metalcore, djent",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Van Morrison",
+"titulo": "Somebody Tried to Sell Me a Bridge",
+"articulo": "Somebody Tried to Sell Me a Bridge",
+"fecha": "2026-01-23",
+"genero": "Blues",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Wizkid and Asake",
+"titulo": "Real, Vol. 1",
+"articulo": "Real, Vol. 1",
+"fecha": "2026-01-23",
+"genero": "Afrobeats, afro fusion",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "KiiiKiii",
+"titulo": "Delulu Pack",
+"articulo": "Delulu Pack",
+"fecha": "2026-01-26",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Fakemink",
+"titulo": "The Boy Who Cried Terrified",
+"articulo": "The Boy Who Cried Terrified",
+"fecha": "2026-01-29",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "A. G. Cook",
+"titulo": "The Moment (The Score)",
+"articulo": "The Moment (The Score)",
+"fecha": "2026-01-30",
+"genero": "Electronic, techno, ambient",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Buzzcocks",
+"titulo": "Attitude Adjustment",
+"articulo": "Attitude Adjustment (Buzzcocks album)",
+"fecha": "2026-01-30",
+"genero": "Power pop, punk rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "By Storm",
+"titulo": "My Ghosts Go Ghost",
+"articulo": "My Ghosts Go Ghost",
+"fecha": "2026-01-30",
+"genero": "Experimental hip-hop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "DaBaby",
+"titulo": "Be More Grateful",
+"articulo": "Be More Grateful",
+"fecha": "2026-01-30",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Don Toliver",
+"titulo": "Octane",
+"articulo": "Octane (Don Toliver album)",
+"fecha": "2026-01-30",
+"genero": "Alternative hip-hop, trap",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Joel Ross",
+"titulo": "Gospel Music",
+"articulo": "Gospel Music (album)",
+"fecha": "2026-01-30",
+"genero": "Jazz",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Joyce Manor",
+"titulo": "I Used to Go to This Bar",
+"articulo": "I Used to Go to This Bar",
+"fecha": "2026-01-30",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Labrinth",
+"titulo": "Cosmic Opera: Act I",
+"articulo": "Cosmic Opera: Act I",
+"fecha": "2026-01-30",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The Molotovs",
+"titulo": "Wasted on Youth",
+"articulo": "Wasted on Youth",
+"fecha": "2026-01-30",
+"genero": "Rock, punk",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Onewe",
+"titulo": "Studio We: Recording #4",
+"articulo": "Studio We: Recording 4",
+"fecha": "2026-01-30",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Sébastien Tellier",
+"titulo": "Kiss the Beast",
+"articulo": "Kiss the Beast",
+"fecha": "2026-01-30",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Softcult",
+"titulo": "When a Flower Doesn't Grow",
+"articulo": "When a Flower Doesn't Grow",
+"fecha": "2026-01-30",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "We the Kingdom",
+"titulo": "Dear Jesus",
+"articulo": "Dear Jesus",
+"fecha": "2026-01-30",
+"genero": "Folk rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Xaviersobased",
+"titulo": "Xavier",
+"articulo": "Xavier (album)",
+"fecha": "2026-01-30",
+"genero": "New York hip-hop, jerk, cloud rap",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Freya Skye",
+"titulo": "Stardust",
+"articulo": "Stardust (EP)",
+"fecha": "2026-02-04",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "MiSaMo",
+"titulo": "Play",
+"articulo": "Play (MiSaMo album)",
+"fecha": "2026-02-04",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Ateez",
+"titulo": "Golden Hour: Part.4",
+"articulo": "Golden Hour: Part.4",
+"fecha": "2026-02-06",
+"genero": "K-pop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Beverly Glenn-Copeland",
+"titulo": "Laughter in Summer",
+"articulo": "Laughter in Summer",
+"fecha": "2026-02-06",
+"genero": "Experimental",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Dirt Buyer",
+"titulo": "Dirt Buyer III",
+"articulo": "Dirt Buyer III",
+"fecha": "2026-02-06",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Ella Mai",
+"titulo": "Do You Still Love Me?",
+"articulo": "Do You Still Love Me? (album)",
+"fecha": "2026-02-06",
+"genero": "R&B",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Illenium",
+"titulo": "Odyssey",
+"articulo": "Odyssey (Illenium album)",
+"fecha": "2026-02-06",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "J. Cole",
+"titulo": "The Fall-Off",
+"articulo": "The Fall-Off",
+"fecha": "2026-02-06",
+"genero": "Hip-hop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Joji",
+"titulo": "Piss in the Wind",
+"articulo": "Piss in the Wind",
+"fecha": "2026-02-06",
+"genero": "Alternative R&B, trip hop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Karnivool",
+"titulo": "In Verses",
+"articulo": "In Verses",
+"fecha": "2026-02-06",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Keli Holiday",
+"titulo": "Capital Fiction",
+"articulo": "Capital Fiction",
+"fecha": "2026-02-06",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "KMFDM",
+"titulo": "Enemy",
+"articulo": "Enemy (KMFDM album)",
+"fecha": "2026-02-06",
+"genero": "Electro-industrial, industrial rock, industrial metal",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Mandy, Indiana",
+"titulo": "Urgh",
+"articulo": "Urgh",
+"fecha": "2026-02-06",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Mayhem",
+"titulo": "Liturgy of Death",
+"articulo": "Liturgy of Death",
+"fecha": "2026-02-06",
+"genero": "Black metal",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Nick Jonas",
+"titulo": "Sunday Best",
+"articulo": "Sunday Best (album)",
+"fecha": "2026-02-06",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Ratboys",
+"titulo": "Singin' to an Empty Chair",
+"articulo": "Singin' to an Empty Chair",
+"fecha": "2026-02-06",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Silversun Pickups",
+"titulo": "Tenterhooks",
+"articulo": "Tenterhooks (Silversun Pickups album)",
+"fecha": "2026-02-06",
+"genero": "Alternative rock, dream pop, indie rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Tigran Hamasyan",
+"titulo": "Manifeste",
+"articulo": "Manifeste",
+"fecha": "2026-02-06",
+"genero": "Jazz",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Sk8star",
+"titulo": "Designer Junkie",
+"articulo": "Designer Junkie",
+"fecha": "2026-02-11",
+"genero": "Rage, trap",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Bic Runga",
+"titulo": "Red Sunset",
+"articulo": "Red Sunset",
+"fecha": "2026-02-13",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Brent Faiyaz",
+"titulo": "Icon",
+"articulo": "Icon (Brent Faiyaz album)",
+"fecha": "2026-02-13",
+"genero": "R&B",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Charli XCX",
+"titulo": "Wuthering Heights",
+"articulo": "Wuthering Heights (soundtrack)",
+"fecha": "2026-02-13",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Converge",
+"titulo": "Love Is Not Enough",
+"articulo": "Love Is Not Enough (Converge album)",
+"fecha": "2026-02-13",
+"genero": "Hardcore punk, metalcore, sludge metal",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Femtanyl",
+"titulo": "Man Bites Dog",
+"articulo": "Man Bites Dog (album)",
+"fecha": "2026-02-13",
+"genero": "Digital hardcore",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Gogol Bordello",
+"titulo": "We Mean It, Man!",
+"articulo": "We Mean It, Man!",
+"fecha": "2026-02-13",
+"genero": "Gypsy punk, post-punk, folk punk",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Hemlocke Springs",
+"titulo": "The Apple Tree Under the Sea",
+"articulo": "The Apple Tree Under the Sea",
+"fecha": "2026-02-13",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Jill Scott",
+"titulo": "To Whom This May Concern",
+"articulo": "To Whom This May Concern",
+"fecha": "2026-02-13",
+"genero": "R&B, neo soul",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Story of the Year",
+"titulo": "A.R.S.O.N.",
+"articulo": "A.R.S.O.N.",
+"fecha": "2026-02-13",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Willow",
+"titulo": "Petal Rock Black",
+"articulo": "Petal Rock Black",
+"fecha": "2026-02-17",
+"genero": "Jazz fusion",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "U2",
+"titulo": "Days of Ash",
+"articulo": "Days of Ash",
+"fecha": "2026-02-18",
+"genero": "Rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Absolutely",
+"titulo": "Paracosm",
+"articulo": "Paracosm (Absolutely album)",
+"fecha": "2026-02-20",
+"genero": "R&B, pop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Apparat",
+"titulo": "A Hum of Maybe",
+"articulo": "A Hum of Maybe",
+"fecha": "2026-02-20",
+"genero": "Electronic",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Baby Keem",
+"titulo": "Casino",
+"articulo": "Casino (Baby Keem album)",
+"fecha": "2026-02-20",
+"genero": "Hip-hop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Elevation Worship",
+"titulo": "So Be It",
+"articulo": "So Be It (album)",
+"fecha": "2026-02-20",
+"genero": "Contemporary worship",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Hen Ogledd",
+"titulo": "Discombobulated",
+"articulo": "Discombobulated",
+"fecha": "2026-02-20",
+"genero": "Alternative rock, experimental",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Hilary Duff",
+"titulo": "Luck... or Something",
+"articulo": "Luck... or Something",
+"fecha": "2026-02-20",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Leigh-Anne",
+"titulo": "My Ego Told Me To",
+"articulo": "My Ego Told Me To",
+"fecha": "2026-02-20",
+"genero": "Pop, R&B",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "May-a",
+"titulo": "Goodbye (If You Call That Gone)",
+"articulo": "Goodbye (If You Call That Gone)",
+"fecha": "2026-02-20",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Megan Moroney",
+"titulo": "Cloud 9",
+"articulo": "Cloud 9 (Megan Moroney album)",
+"fecha": "2026-02-20",
+"genero": "Country",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Meg Mac",
+"titulo": "It's My Party",
+"articulo": "It's My Party (album)",
+"fecha": "2026-02-20",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Moby",
+"titulo": "Future Quiet",
+"articulo": "Future Quiet",
+"fecha": "2026-02-20",
+"genero": "Ambient",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Mumford & Sons",
+"titulo": "Prizefighter",
+"articulo": "Prizefighter (album)",
+"fecha": "2026-02-20",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Nathan Fake",
+"titulo": "Evaporator",
+"articulo": "Evaporator (album)",
+"fecha": "2026-02-20",
+"genero": "Electronic",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "New Found Glory",
+"titulo": "Listen Up!",
+"articulo": "Listen Up! (New Found Glory album)",
+"fecha": "2026-02-20",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Sylosis",
+"titulo": "The New Flesh",
+"articulo": "The New Flesh",
+"fecha": "2026-02-20",
+"genero": "Melodic death metal",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Tom Busby",
+"titulo": "Rockhampton Hangover",
+"articulo": "Rockhampton Hangover",
+"fecha": "2026-02-20",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Ive",
+"titulo": "Revive+",
+"articulo": "Revive+",
+"fecha": "2026-02-23",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "NCT JNJM",
+"titulo": "Both Sides",
+"articulo": "Both Sides (EP)",
+"fecha": "2026-02-23",
+"genero": "Hip-hop, R&B",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Bill Callahan",
+"titulo": "My Days of 58",
+"articulo": "My Days of 58",
+"fecha": "2026-02-27",
+"genero": "Alternative rock, indie folk, Americana",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Bill Frisell",
+"titulo": "In My Dreams",
+"articulo": "In My Dreams (Bill Frisell album)",
+"fecha": "2026-02-27",
+"genero": "Folk, jazz",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Blackpink",
+"titulo": "Deadline",
+"articulo": "Deadline (EP)",
+"fecha": "2026-02-27",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Bruno Mars",
+"titulo": "The Romantic",
+"articulo": "The Romantic (album)",
+"fecha": "2026-02-27",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Em Beihold",
+"titulo": "Tales of a Failed Shapeshifter",
+"articulo": "Tales of a Failed Shapeshifter",
+"fecha": "2026-02-27",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Gena (Liv.e and Karriem Riggins)",
+"titulo": "The Pleasure Is Yours",
+"articulo": "The Pleasure Is Yours",
+"fecha": "2026-02-27",
+"genero": "Neo soul, hip-hop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Gorillaz",
+"titulo": "The Mountain",
+"articulo": "The Mountain (Gorillaz album)",
+"fecha": "2026-02-27",
+"genero": "World, synth-pop, psychedelia",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Iron & Wine",
+"titulo": "Hen's Teeth",
+"articulo": "Hen's Teeth",
+"fecha": "2026-02-27",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Lala Lala",
+"titulo": "Heaven 2",
+"articulo": "Heaven 2",
+"fecha": "2026-02-27",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Maria BC",
+"titulo": "Marathon",
+"articulo": "Marathon (Maria BC album)",
+"fecha": "2026-02-27",
+"genero": "Ambient",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Mitski",
+"titulo": "Nothing's About to Happen to Me",
+"articulo": "Nothing's About to Happen to Me",
+"fecha": "2026-02-27",
+"genero": "Americana, art pop",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Motorpsycho",
+"titulo": "The Gaia II Space Corps",
+"articulo": "The Gaia II Space Corps",
+"fecha": "2026-02-27",
+"genero": "Psychedelic rock, hard rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Neal Morse Band",
+"titulo": "L.I.F.T.",
+"articulo": "L.I.F.T.",
+"fecha": "2026-02-27",
+"genero": "Progressive rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Nine Inch Nails",
+"titulo": "Tron Ares: Divergence",
+"articulo": "Tron Ares: Divergence",
+"fecha": "2026-02-27",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Pacific Avenue",
+"titulo": "Lovesick Sentimental",
+"articulo": "Lovesick Sentimental",
+"fecha": "2026-02-27",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Rob Zombie",
+"titulo": "The Great Satan",
+"articulo": "The Great Satan (Rob Zombie album)",
+"fecha": "2026-02-27",
+"genero": "Industrial metal, groove metal, thrash metal",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Shane Parish",
+"titulo": "Autechre Guitar",
+"articulo": "Autechre Guitar",
+"fecha": "2026-02-27",
+"genero": "Acoustic, avant-garde",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Varials",
+"titulo": "Where the Light Leaves",
+"articulo": "Where the Light Leaves",
+"fecha": "2026-02-27",
+"genero": "Hardcore punk, nu metal, metalcore",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Bonnie \"Prince\" Billy",
+"titulo": "We Are Together Again",
+"articulo": "We Are Together Again",
+"fecha": "2026-03-06",
+"genero": "Country",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Erra",
+"titulo": "Silence Outlives the Earth",
+"articulo": "Silence Outlives the Earth",
+"fecha": "2026-03-06",
+"genero": "Progressive metalcore, djent",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Flying Lotus",
+"titulo": "Big Mama",
+"articulo": "Big Mama (EP)",
+"fecha": "2026-03-06",
+"genero": "Electronic",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Gnarls Barkley",
+"titulo": "Atlanta",
+"articulo": "Atlanta (Gnarls Barkley album)",
+"fecha": "2026-03-06",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Joshua Idehen",
+"titulo": "I Know You're Hurting, Everyone Is Hurting, Everyone Is Trying, You Have Got to Try",
+"articulo": "I Know You're Hurting, Everyone Is Hurting, Everyone Is Trying, You Have Got to Try",
+"fecha": "2026-03-06",
+"genero": "Electronic, dance, spoken word",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Lost Society",
+"titulo": "Hell Is a State of Mind",
+"articulo": "Hell Is a State of Mind",
+"fecha": "2026-03-06",
+"genero": "Nu metal, metalcore",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Morrissey",
+"titulo": "Make-Up Is a Lie",
+"articulo": "Make-Up Is a Lie",
+"fecha": "2026-03-06",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Nettspend",
+"titulo": "Early Life Crisis",
+"articulo": "Early Life Crisis",
+"fecha": "2026-03-06",
+"genero": "Rage, trap",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The Scythe",
+"titulo": "Strictly 4 the Scythe",
+"articulo": "Strictly 4 the Scythe",
+"fecha": "2026-03-06",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Squeeze",
+"titulo": "Trixies",
+"articulo": "Trixies",
+"fecha": "2026-03-06",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Various artists",
+"titulo": "Help(2)",
+"articulo": "Help(2)",
+"fecha": "2026-03-06",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "William Clark Green",
+"titulo": "Watterson Hall",
+"articulo": "Watterson Hall",
+"fecha": "2026-03-06",
+"genero": "Texas country, red dirt",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Ben Wendel",
+"titulo": "Barcode",
+"articulo": "Barcode (album)",
+"fecha": "2026-03-13",
+"genero": "Jazz",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The Black Crowes",
+"titulo": "A Pound of Feathers",
+"articulo": "A Pound of Feathers",
+"fecha": "2026-03-13",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Chalk",
+"titulo": "Crystalpunk",
+"articulo": "Crystalpunk",
+"fecha": "2026-03-13",
+"genero": "Post-punk, electronic rock, dance-punk",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Elucid and Sebb Bash",
+"titulo": "I Guess U Had to Be There",
+"articulo": "I Guess U Had to Be There",
+"fecha": "2026-03-13",
+"genero": "Hip-hop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Eric Cantona",
+"titulo": "Perfect Imperfection",
+"articulo": "Perfect Imperfection (Eric Cantona album)",
+"fecha": "2026-03-13",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Gong",
+"titulo": "Bright Spirit",
+"articulo": "Bright Spirit",
+"fecha": "2026-03-13",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Jack Harlow",
+"titulo": "Monica",
+"articulo": "Monica (album)",
+"fecha": "2026-03-13",
+"genero": "R&B",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "James Blake",
+"titulo": "Trying Times",
+"articulo": "Trying Times (album)",
+"fecha": "2026-03-13",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Johnny Blue Skies & the Dark Clouds",
+"titulo": "Mutiny After Midnight",
+"articulo": "Mutiny After Midnight",
+"fecha": "2026-03-13",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Kim Gordon",
+"titulo": "Play Me",
+"articulo": "Play Me (Kim Gordon album)",
+"fecha": "2026-03-13",
+"genero": "Trap, industrial, trip hop",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Lamb of God",
+"titulo": "Into Oblivion",
+"articulo": "Into Oblivion (Lamb of God album)",
+"fecha": "2026-03-13",
+"genero": "Groove metal, metalcore",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Tinariwen",
+"titulo": "Hoggar",
+"articulo": "Hoggar",
+"fecha": "2026-03-13",
+"genero": "African blues, world",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Yonaka",
+"titulo": "Until You're Satisfied",
+"articulo": "Until You're Satisfied",
+"fecha": "2026-03-13",
+"genero": "Rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Dropkick Murphys and Haywire",
+"titulo": "New England Forever",
+"articulo": "New England Forever",
+"fecha": "2026-03-17",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Ca7riel & Paco Amoroso",
+"titulo": "Free Spirits",
+"articulo": "Free Spirits (Ca7riel & Paco Amoroso album)",
+"fecha": "2026-03-19",
+"genero": "Latin",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Alex Isley",
+"titulo": "When the City Sleeps",
+"articulo": "When the City Sleeps",
+"fecha": "2026-03-20",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Avalon Emerson & the Charm",
+"titulo": "Written into Changes",
+"articulo": "Written into Changes",
+"fecha": "2026-03-20",
+"genero": "Dream pop, synth-pop, electronica",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Bad Dreems",
+"titulo": "Ultra Dundee",
+"articulo": "Ultra Dundee",
+"fecha": "2026-03-20",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Boiled in Lead",
+"titulo": "King of the Dogwoods",
+"articulo": "King of the Dogwoods",
+"fecha": "2026-03-20",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "BTS",
+"titulo": "Arirang",
+"articulo": "Arirang (album)",
+"fecha": "2026-03-20",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Exodus",
+"titulo": "Goliath",
+"articulo": "Goliath (Exodus album)",
+"fecha": "2026-03-20",
+"genero": "Thrash metal",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Grace Ives",
+"titulo": "Girlfriend",
+"articulo": "Girlfriend (Grace Ives album)",
+"fecha": "2026-03-20",
+"genero": "Pop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Hurray for the Riff Raff",
+"titulo": "Live Forever",
+"articulo": "Live Forever (Hurray for the Riff Raff album)",
+"fecha": "2026-03-20",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Ladytron",
+"titulo": "Paradises",
+"articulo": "Paradises (album)",
+"fecha": "2026-03-20",
+"genero": "Electronic",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Luke Combs",
+"titulo": "The Way I Am",
+"articulo": "The Way I Am (Luke Combs album)",
+"fecha": "2026-03-20",
+"genero": "Country",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Mike Will Made It",
+"titulo": "R3set",
+"articulo": "R3set",
+"fecha": "2026-03-20",
+"genero": "Hip-hop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Morgan Evans",
+"titulo": "Steel Town",
+"articulo": "Steel Town (album)",
+"fecha": "2026-03-20",
+"genero": "Country",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Naomi Scott",
+"titulo": "F.I.G",
+"articulo": "F.I.G",
+"fecha": "2026-03-20",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Nessa Barrett",
+"titulo": "Jesus Loves a Primadonna",
+"articulo": "Jesus Loves a Primadonna",
+"fecha": "2026-03-20",
+"genero": "Alternative pop, dark pop, pop-rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Neurosis",
+"titulo": "An Undying Love for a Burning World",
+"articulo": "An Undying Love for a Burning World",
+"fecha": "2026-03-20",
+"genero": "Post-metal, sludge metal, post-hardcore",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Peach PRC",
+"titulo": "Porcelain",
+"articulo": "Porcelain (Peach PRC album)",
+"fecha": "2026-03-20",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Poison the Well",
+"titulo": "Peace in Place",
+"articulo": "Peace in Place",
+"fecha": "2026-03-20",
+"genero": "Metalcore",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Son Little",
+"titulo": "Cityfolk",
+"articulo": "Cityfolk",
+"fecha": "2026-03-20",
+"genero": "Soul",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Tedeschi Trucks Band",
+"titulo": "Future Soul",
+"articulo": "Future Soul (album)",
+"fecha": "2026-03-20",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Underscores",
+"titulo": "U",
+"articulo": "U (Underscores album)",
+"fecha": "2026-03-20",
+"genero": "Pop, hyperpop, dance-pop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "William Crighton",
+"titulo": "Colonial Drift",
+"articulo": "Colonial Drift",
+"fecha": "2026-03-20",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Yuna",
+"titulo": "Ice Cream",
+"articulo": "Ice Cream (EP)",
+"fecha": "2026-03-23",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The Academy Is...",
+"titulo": "Almost There",
+"articulo": "Almost There (The Academy Is... album)",
+"fecha": "2026-03-27",
+"genero": "Pop rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Black Label Society",
+"titulo": "Engines of Demolition",
+"articulo": "Engines of Demolition",
+"fecha": "2026-03-27",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Bugoy Drilon",
+"titulo": "Anthems",
+"articulo": "Anthems (Bugoy Drilon album)",
+"fecha": "2026-03-27",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Central Cee",
+"titulo": "All Roads Lead Home",
+"articulo": "All Roads Lead Home (EP)",
+"fecha": "2026-03-27",
+"genero": "UK hip-hop, UK drill",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Charlie Puth",
+"titulo": "Whatever's Clever!",
+"articulo": "Whatever's Clever!",
+"fecha": "2026-03-27",
+"genero": "Pop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Che",
+"titulo": "Fully Loaded",
+"articulo": "Fully Loaded (Che EP)",
+"fecha": "2026-03-27",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Courtney Barnett",
+"titulo": "Creature of Habit",
+"articulo": "Creature of Habit (album)",
+"fecha": "2026-03-27",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Don Broco",
+"titulo": "Nightmare Tripping",
+"articulo": "Nightmare Tripping",
+"fecha": "2026-03-27",
+"genero": "Nu metal, metalcore, rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Flea",
+"titulo": "Honora",
+"articulo": "Honora (album)",
+"fecha": "2026-03-27",
+"genero": "Jazz",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Melanie Martinez",
+"titulo": "Hades",
+"articulo": "Hades (album)",
+"fecha": "2026-03-27",
+"genero": "Dark pop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Melissa Etheridge",
+"titulo": "Rise",
+"articulo": "Rise (Melissa Etheridge album)",
+"fecha": "2026-03-27",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Myrath",
+"titulo": "Wilderness of Mirrors",
+"articulo": "Wilderness of Mirrors (Myrath album)",
+"fecha": "2026-03-27",
+"genero": "Progressive metal, power metal",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Needtobreathe",
+"titulo": "The Long Surrender",
+"articulo": "The Long Surrender",
+"fecha": "2026-03-27",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The New Pornographers",
+"titulo": "The Former Site Of",
+"articulo": "The Former Site Of",
+"fecha": "2026-03-27",
+"genero": "Indie folk",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Raye",
+"titulo": "This Music May Contain Hope",
+"articulo": "This Music May Contain Hope",
+"fecha": "2026-03-27",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Robyn",
+"titulo": "Sexistential",
+"articulo": "Sexistential",
+"fecha": "2026-03-27",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Slayyyter",
+"titulo": "Worst Girl in America",
+"articulo": "Worst Girl in America",
+"fecha": "2026-03-27",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Snail Mail",
+"titulo": "Ricochet",
+"articulo": "Ricochet (Snail Mail album)",
+"fecha": "2026-03-27",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Tigers Jaw",
+"titulo": "Lost on You",
+"articulo": "Lost on You (Tigers Jaw album)",
+"fecha": "2026-03-27",
+"genero": "Emo, indie rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Tommee Profitt",
+"titulo": "The Resurrection of a King",
+"articulo": "The Resurrection of a King",
+"fecha": "2026-03-27",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The Twilight Sad",
+"titulo": "It's the Long Goodbye",
+"articulo": "It's the Long Goodbye",
+"fecha": "2026-03-27",
+"genero": "Post-punk, indie rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Yeat",
+"titulo": "ADL",
+"articulo": "ADL (album)",
+"fecha": "2026-03-27",
+"genero": "Hip-hop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Kanye West",
+"titulo": "Bully",
+"articulo": "Bully (album)",
+"fecha": "2026-03-28",
+"genero": "Hip-hop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Irene",
+"titulo": "Biggest Fan",
+"articulo": "Biggest Fan (album)",
+"fecha": "2026-03-30",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Angine de Poitrine",
+"titulo": "Vol. II",
+"articulo": "Vol. II (Angine de Poitrine album)",
+"fecha": "2026-04-03",
+"genero": "Experimental rock",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Arlo Parks",
+"titulo": "Ambiguous Desire",
+"articulo": "Ambiguous Desire",
+"fecha": "2026-04-03",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Bruce Hornsby and the Noisemakers",
+"titulo": "Indigo Park",
+"articulo": "Indigo Park",
+"fecha": "2026-04-03",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Charley Crockett",
+"titulo": "Age of the Ram",
+"articulo": "Age of the Ram",
+"fecha": "2026-04-03",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Corrosion of Conformity",
+"titulo": "Good God / Baad Man",
+"articulo": "Good God / Baad Man",
+"fecha": "2026-04-03",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Dermot Kennedy",
+"titulo": "The Weight of the Woods",
+"articulo": "The Weight of the Woods",
+"fecha": "2026-04-03",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Earl Sweatshirt, Mike and Surf Gang",
+"titulo": "Pompeii // Utility",
+"articulo": "Pompeii // Utility",
+"fecha": "2026-04-03",
+"genero": "Hip-hop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Good Kid",
+"titulo": "Can We Hang Out Sometime?",
+"articulo": "Can We Hang Out Sometime?",
+"fecha": "2026-04-03",
+"genero": "Indie rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Green Carnation",
+"titulo": "A Dark Poem, Pt. II: Sanguis",
+"articulo": "A Dark Poem, Pt. II: Sanguis",
+"fecha": "2026-04-03",
+"genero": "Doom metal, gothic metal, progressive metal",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Green Carnation",
+"titulo": "A Dark Poem, Pt. III: The Messiah Complex",
+"articulo": "A Dark Poem, Pt. III: The Messiah Complex",
+"fecha": "2026-04-03",
+"genero": "Gothic metal, progressive doom",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Nine Vicious",
+"titulo": "Emotions",
+"articulo": "Emotions (Nine Vicious album)",
+"fecha": "2026-04-03",
+"genero": "Hip-hop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Sam Barber",
+"titulo": "Broken View",
+"articulo": "Broken View",
+"fecha": "2026-04-03",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Sunn O)))",
+"titulo": "Sunn O)))",
+"articulo": "Sunn O))) (album)",
+"fecha": "2026-04-03",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "T.O.P",
+"titulo": "Another Dimension",
+"articulo": "Another Dimension (T.O.P album)",
+"fecha": "2026-04-03",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Thundercat",
+"titulo": "Distracted",
+"articulo": "Distracted (album)",
+"fecha": "2026-04-03",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "U2",
+"titulo": "Easter Lily",
+"articulo": "Easter Lily (EP)",
+"fecha": "2026-04-03",
+"genero": "Rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Wendy Eisenberg",
+"titulo": "Wendy Eisenberg",
+"articulo": "Wendy Eisenberg",
+"fecha": "2026-04-03",
+"genero": "Folk rock, country pop",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "KickFlip",
+"titulo": "My First Kick",
+"articulo": "My First Kick",
+"fecha": "2026-04-06",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Luísa Sonza",
+"titulo": "Brutal Paraíso",
+"articulo": "Brutal Paraíso",
+"fecha": "2026-04-07",
+"genero": "Pop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Hulvey",
+"titulo": "Could Be Tonight",
+"articulo": "Could Be Tonight",
+"fecha": "2026-04-08",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Bilmuri",
+"titulo": "Kinda Hard",
+"articulo": "Kinda Hard",
+"fecha": "2026-04-10",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Ella Langley",
+"titulo": "Dandelion",
+"articulo": "Dandelion (album)",
+"fecha": "2026-04-10",
+"genero": "Country",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Enter Shikari",
+"titulo": "Lose Your Self",
+"articulo": "Lose Your Self",
+"fecha": "2026-04-10",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Gregg Allman Band",
+"titulo": "Great As Ever: Live in Philadelphia '86",
+"articulo": "Great As Ever: Live in Philadelphia '86",
+"fecha": "2026-04-10",
+"genero": "Rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Hannah Lew",
+"titulo": "Hannah Lew",
+"articulo": "Hannah Lew (album)",
+"fecha": "2026-04-10",
+"genero": "Synth-pop",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Holly Humberstone",
+"titulo": "Cruel World",
+"articulo": "Cruel World (album)",
+"fecha": "2026-04-10",
+"genero": "Pop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Immolation",
+"titulo": "Descent",
+"articulo": "Descent (Immolation album)",
+"fecha": "2026-04-10",
+"genero": "Death metal",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Joe Jackson",
+"titulo": "Hope and Fury",
+"articulo": "Hope and Fury",
+"fecha": "2026-04-10",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Metal Church",
+"titulo": "Dead to Rights",
+"articulo": "Dead to Rights (album)",
+"fecha": "2026-04-10",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "My New Band Believe",
+"titulo": "My New Band Believe",
+"articulo": "My New Band Believe (album)",
+"fecha": "2026-04-10",
+"genero": "Chamber pop, art rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Serena Brancale",
+"titulo": "Sacro",
+"articulo": "Sacro (album)",
+"fecha": "2026-04-10",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Snoop Dogg",
+"titulo": "10 Til' Midnight",
+"articulo": "10 Til' Midnight",
+"fecha": "2026-04-10",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Squarepusher",
+"titulo": "Kammerkonzert",
+"articulo": "Kammerkonzert (album)",
+"fecha": "2026-04-10",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Tigercub",
+"titulo": "Nets to Catch the Wind",
+"articulo": "Nets to Catch the Wind",
+"fecha": "2026-04-10",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "T'Pau",
+"titulo": "Be Wonderful",
+"articulo": "Be Wonderful",
+"fecha": "2026-04-10",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Tomorrow X Together",
+"titulo": "7th Year: A Moment of Stillness in the Thorns",
+"articulo": "7th Year: A Moment of Stillness in the Thorns",
+"fecha": "2026-04-13",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "They Might Be Giants",
+"titulo": "The World Is to Dig",
+"articulo": "The World Is to Dig",
+"fecha": "2026-04-14",
+"genero": "Alternative rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Anitta",
+"titulo": "Equilibrium",
+"articulo": "Equilibrium (Anitta album)",
+"fecha": "2026-04-16",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Anne Hathaway",
+"titulo": "Mother Mary: Greatest Hits",
+"articulo": "Mother Mary (soundtrack)",
+"fecha": "2026-04-17",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Charley",
+"titulo": "The Chronicles of a Serial Idealist",
+"articulo": "The Chronicles of a Serial Idealist",
+"fecha": "2026-04-17",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "From Ashes to New",
+"titulo": "Reflections",
+"articulo": "Reflections (From Ashes to New album)",
+"fecha": "2026-04-17",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Jessie Ware",
+"titulo": "Superbloom",
+"articulo": "Superbloom (Jessie Ware album)",
+"fecha": "2026-04-17",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Kuru",
+"titulo": "Backstage Hologram",
+"articulo": "Backstage Hologram",
+"fecha": "2026-04-17",
+"genero": "Trap",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The Last Ten Seconds of Life",
+"titulo": "The Dead Ones",
+"articulo": "The Dead Ones",
+"fecha": "2026-04-17",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "LØLØ",
+"titulo": "God Forbid a Girl Spits Out Her Feelings!",
+"articulo": "God Forbid a Girl Spits Out Her Feelings!",
+"fecha": "2026-04-17",
+"genero": "Pop rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Matt Corby",
+"titulo": "Tragic Magic",
+"articulo": "Tragic Magic (Matt Corby album)",
+"fecha": "2026-04-17",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "M.I.A.",
+"titulo": "M.I.7",
+"articulo": "M.I.7 (album)",
+"fecha": "2026-04-17",
+"genero": "Pop, Christian",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Nine Inch Noize",
+"titulo": "Nine Inch Noize",
+"articulo": "Nine Inch Noize (album)",
+"fecha": "2026-04-17",
+"genero": "Industrial rock",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Tomora",
+"titulo": "Come Closer",
+"articulo": "Come Closer (Tomora album)",
+"fecha": "2026-04-17",
+"genero": "Electronica, trip hop, techno",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Vanessa Carlton",
+"titulo": "Veils",
+"articulo": "Veils",
+"fecha": "2026-04-17",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Wage War",
+"titulo": "It Calls Me by Name",
+"articulo": "It Calls Me by Name",
+"fecha": "2026-04-17",
+"genero": "Metalcore",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Yaya Bey",
+"titulo": "Fidelity",
+"articulo": "Fidelity (album)",
+"fecha": "2026-04-17",
+"genero": "R&B",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Zayn",
+"titulo": "Konnakol",
+"articulo": "Konnakol (album)",
+"fecha": "2026-04-17",
+"genero": "Pop, R&B",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Roy Hargrove",
+"titulo": "Bern",
+"articulo": "Bern (album)",
+"fecha": "2026-04-18",
+"genero": "Jazz",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Azealia Banks",
+"titulo": "Zenzealia",
+"articulo": "Zenzealia",
+"fecha": "2026-04-21",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The Amity Affliction",
+"titulo": "House of Cards",
+"articulo": "House of Cards (The Amity Affliction album)",
+"fecha": "2026-04-24",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Atreyu",
+"titulo": "The End Is Not the End",
+"articulo": "The End Is Not the End (Atreyu album)",
+"fecha": "2026-04-24",
+"genero": "Alternative metal, metalcore",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "At the Gates",
+"titulo": "The Ghost of a Future Dead",
+"articulo": "The Ghost of a Future Dead",
+"fecha": "2026-04-24",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Foo Fighters",
+"titulo": "Your Favorite Toy",
+"articulo": "Your Favorite Toy",
+"fecha": "2026-04-24",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Friko",
+"titulo": "Something Worth Waiting For",
+"articulo": "Something Worth Waiting For",
+"fecha": "2026-04-24",
+"genero": "Indie rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Jason Aldean",
+"titulo": "Songs About Us",
+"articulo": "Songs About Us",
+"fecha": "2026-04-24",
+"genero": "Country, country rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Kehlani",
+"titulo": "Kehlani",
+"articulo": "Kehlani (album)",
+"fecha": "2026-04-24",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Meghan Trainor",
+"titulo": "Toy with Me",
+"articulo": "Toy with Me",
+"fecha": "2026-04-24",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Metric",
+"titulo": "Romanticize the Dive",
+"articulo": "Romanticize the Dive",
+"fecha": "2026-04-24",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Mikaela Davis",
+"titulo": "Graceland Way",
+"articulo": "Graceland Way",
+"fecha": "2026-04-24",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Noah Kahan",
+"titulo": "The Great Divide",
+"articulo": "The Great Divide (Noah Kahan album)",
+"fecha": "2026-04-24",
+"genero": "Folk, folk rock, Americana",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Oliver Tree",
+"titulo": "Love You Madly Hate You Badly",
+"articulo": "Love You Madly Hate You Badly",
+"fecha": "2026-04-24",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Ringo Starr",
+"titulo": "Long Long Road",
+"articulo": "Long Long Road",
+"fecha": "2026-04-24",
+"genero": "Country rock, country",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Ruby Fields",
+"titulo": "Small Achievements",
+"articulo": "Small Achievements",
+"fecha": "2026-04-24",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Sepultura",
+"titulo": "The Cloud of Unknowing",
+"articulo": "The Cloud of Unknowing (EP)",
+"fecha": "2026-04-24",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Terror",
+"titulo": "Still Suffer",
+"articulo": "Still Suffer",
+"fecha": "2026-04-24",
+"genero": "Hardcore punk",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Yoasobi",
+"titulo": "E-Side 4",
+"articulo": "E-Side 4",
+"fecha": "2026-04-24",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Illit",
+"titulo": "Mamihlapinatapai",
+"articulo": "Mamihlapinatapai (EP)",
+"fecha": "2026-04-30",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "American Football",
+"titulo": "American Football",
+"articulo": "American Football (2026 album)",
+"fecha": "2026-05-01",
+"genero": "Post-rock, emo",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Asake",
+"titulo": "M$ney",
+"articulo": "M$ney",
+"fecha": "2026-05-01",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The Black Keys",
+"titulo": "Peaches!",
+"articulo": "Peaches!",
+"fecha": "2026-05-01",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Bonner Kramer and Thurston Moore",
+"titulo": "They Came Like Swallows – Seven Requiems for the Children of Gaza",
+"articulo": "They Came Like Swallows",
+"fecha": "2026-05-01",
+"genero": "Ambient, avant-rock",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The Claypool Lennon Delirium",
+"titulo": "The Great Parrot-Ox and the Golden Egg of Empathy",
+"articulo": "The Great Parrot-Ox and the Golden Egg of Empathy",
+"fecha": "2026-05-01",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Haste the Day",
+"titulo": "Dissenter",
+"articulo": "Dissenter (album)",
+"fecha": "2026-05-01",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Isaiah Rashad",
+"titulo": "It's Been Awful",
+"articulo": "It's Been Awful",
+"fecha": "2026-05-01",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Jesca Hoop",
+"titulo": "Long Wave Home",
+"articulo": "Long Wave Home",
+"fecha": "2026-05-01",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Kacey Musgraves",
+"titulo": "Middle of Nowhere",
+"articulo": "Middle of Nowhere (Kacey Musgraves album)",
+"fecha": "2026-05-01",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Kneecap",
+"titulo": "Fenian",
+"articulo": "Fenian (album)",
+"fecha": "2026-05-01",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Lip Critic",
+"titulo": "Theft World",
+"articulo": "Theft World",
+"fecha": "2026-05-01",
+"genero": "Digital hardcore, electro-punk",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Melanie C",
+"titulo": "Sweat",
+"articulo": "Sweat (Melanie C album)",
+"fecha": "2026-05-01",
+"genero": "Dance",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "North West",
+"titulo": "N0rth4evr",
+"articulo": "N0rth4evr",
+"fecha": "2026-05-01",
+"genero": "Rage",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Rachael Fahim",
+"titulo": "Who You Are",
+"articulo": "Who You Are (Rachael Fahim album)",
+"fecha": "2026-05-01",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Seefeel",
+"titulo": "Sol.Hz",
+"articulo": "Sol.Hz",
+"fecha": "2026-05-01",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Sevendust",
+"titulo": "One",
+"articulo": "One (Sevendust album)",
+"fecha": "2026-05-01",
+"genero": "Alternative metal, hard rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Tauren Wells",
+"titulo": "Breathe on It",
+"articulo": "Breathe on It",
+"fecha": "2026-05-01",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Tori Amos",
+"titulo": "In Times of Dragons",
+"articulo": "In Times of Dragons",
+"fecha": "2026-05-01",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Venom",
+"titulo": "Into Oblivion",
+"articulo": "Into Oblivion (Venom album)",
+"fecha": "2026-05-01",
+"genero": "Heavy metal, thrash metal, black metal",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Zara Larsson",
+"titulo": "Midnight Sun: Girls Trip",
+"articulo": "Midnight Sun: Girls Trip",
+"fecha": "2026-05-01",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Cortis",
+"titulo": "GreenGreen",
+"articulo": "GreenGreen",
+"fecha": "2026-05-04",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Babymonster",
+"titulo": "Choom",
+"articulo": "Choom (EP)",
+"fecha": "2026-05-04",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Aldous Harding",
+"titulo": "Train on the Island",
+"articulo": "Train on the Island",
+"fecha": "2026-05-08",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Amy Grant",
+"titulo": "The Me That Remains",
+"articulo": "The Me That Remains",
+"fecha": "2026-05-08",
+"genero": "Folk pop",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Ashley McBryde",
+"titulo": "Wild",
+"articulo": "Wild (Ashley McBryde album)",
+"fecha": "2026-05-08",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Black Veil Brides",
+"titulo": "Vindicate",
+"articulo": "Vindicate",
+"fecha": "2026-05-08",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Broken Social Scene",
+"titulo": "Remember the Humans",
+"articulo": "Remember the Humans",
+"fecha": "2026-05-08",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Brother Wallace",
+"titulo": "Electric Love",
+"articulo": "Electric Love (Brother Wallace album)",
+"fecha": "2026-05-08",
+"genero": "Soul, R&B",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Chris Brown",
+"titulo": "Brown",
+"articulo": "Brown (Chris Brown album)",
+"fecha": "2026-05-08",
+"genero": "R&B",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Draconian",
+"titulo": "In Somnolent Ruin",
+"articulo": "In Somnolent Ruin",
+"fecha": "2026-05-08",
+"genero": "Gothic metal, doom metal",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Glaive and Kurtains",
+"titulo": "God Save the Three",
+"articulo": "God Save the Three",
+"fecha": "2026-05-08",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "India Ramey",
+"titulo": "Villain Era",
+"articulo": "Villain Era",
+"fecha": "2026-05-08",
+"genero": "Country",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "The Jungle Giants",
+"titulo": "Experiencing Feelings of Joy",
+"articulo": "Experiencing Feelings of Joy",
+"fecha": "2026-05-08",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The Lemon Twigs",
+"titulo": "Look for Your Mind!",
+"articulo": "Look for Your Mind!",
+"fecha": "2026-05-08",
+"genero": "Power pop, psychedelic rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Loraine James",
+"titulo": "Detached from the Rest of You",
+"articulo": "Detached from the Rest of You",
+"fecha": "2026-05-08",
+"genero": "Electronic, IDM, glitch",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Lykke Li",
+"titulo": "The Afterparty",
+"articulo": "The Afterparty (Lykke Li album)",
+"fecha": "2026-05-08",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Muna",
+"titulo": "Dancing on the Wall",
+"articulo": "Dancing on the Wall",
+"fecha": "2026-05-08",
+"genero": "Pop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Neil Diamond",
+"titulo": "Wild at Heart",
+"articulo": "Wild at Heart (Neil Diamond album)",
+"fecha": "2026-05-08",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Shye Ben Tzur and Jonny Greenwood with the Rajasthan Express",
+"titulo": "Ranjha",
+"articulo": "Ranjha (album)",
+"fecha": "2026-05-08",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Social Distortion",
+"titulo": "Born to Kill",
+"articulo": "Born to Kill (album)",
+"fecha": "2026-05-08",
+"genero": "Punk rock, rock and roll",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Stephen Sanchez",
+"titulo": "Love, Love, Love",
+"articulo": "Love, Love, Love (Stephen Sanchez album)",
+"fecha": "2026-05-08",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Thaiboy Digital and Swedm®",
+"titulo": "Paradise",
+"articulo": "Paradise (Thaiboy Digital and Swedm album)",
+"fecha": "2026-05-08",
+"genero": "EDM, trance",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Nmixx",
+"titulo": "Heavy Serenade",
+"articulo": "Heavy Serenade",
+"fecha": "2026-05-11",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Lady Gaga",
+"titulo": "Apple Music Live: Mayhem Requiem",
+"articulo": "Apple Music Live: Mayhem Requiem",
+"fecha": "2026-05-14",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Leroy",
+"titulo": "Status Update Music",
+"articulo": "Status Update Music",
+"fecha": "2026-05-14",
+"genero": "Dariacore, EDM",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Salem",
+"titulo": "Red Dragon",
+"articulo": "Red Dragon (album)",
+"fecha": "2026-05-14",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "49 Winchester",
+"titulo": "Change of Plans",
+"articulo": "Change of Plans (album)",
+"fecha": "2026-05-15",
+"genero": "Alternative country, Americana",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "The All-American Rejects",
+"titulo": "Sandbox",
+"articulo": "Sandbox (The All-American Rejects album)",
+"fecha": "2026-05-15",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Brooke Fraser",
+"titulo": "Eat",
+"articulo": "Eat (album)",
+"fecha": "2026-05-15",
+"genero": "Worship",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Drake",
+"titulo": "Habibti",
+"articulo": "Habibti (album)",
+"fecha": "2026-05-15",
+"genero": "R&B",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Drake",
+"titulo": "Iceman",
+"articulo": "Iceman (album)",
+"fecha": "2026-05-15",
+"genero": "Hip-hop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Drake",
+"titulo": "Maid of Honour",
+"articulo": "Maid of Honour (album)",
+"fecha": "2026-05-15",
+"genero": "Dance",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Dua Saleh",
+"titulo": "Of Earth & Wires",
+"articulo": "Of Earth & Wires",
+"fecha": "2026-05-15",
+"genero": "Pop, R&B",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Genesis Owusu",
+"titulo": "Redstar Wu & the Worldwide Scourge",
+"articulo": "Redstar Wu & the Worldwide Scourge",
+"fecha": "2026-05-15",
+"genero": "Neo soul, alt-pop, synth-punk",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The Hoosiers",
+"titulo": "Compassion",
+"articulo": "Compassion (The Hoosiers album)",
+"fecha": "2026-05-15",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Kevin Morby",
+"titulo": "Little Wide Open",
+"articulo": "Little Wide Open",
+"fecha": "2026-05-15",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Lucki",
+"titulo": "Dr*gs R Bad",
+"articulo": "Dr*gs R Bad",
+"fecha": "2026-05-15",
+"genero": "Hip-hop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Mya",
+"titulo": "Retrospect",
+"articulo": "Retrospect (Mya album)",
+"fecha": "2026-05-15",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Periphery",
+"titulo": "A Pale White Dot",
+"articulo": "A Pale White Dot",
+"fecha": "2026-05-15",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Stella Lefty",
+"titulo": "Is This Heaven?",
+"articulo": "Is This Heaven?",
+"fecha": "2026-05-15",
+"genero": "Country pop, indie folk",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Itzy",
+"titulo": "Motto",
+"articulo": "Motto (EP)",
+"fecha": "2026-05-18",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "I.O.I",
+"titulo": "I.O.I: Loop",
+"articulo": "I.O.I: Loop",
+"fecha": "2026-05-19",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "JPEGMafia",
+"titulo": "Experimental Rap",
+"articulo": "Experimental Rap (album)",
+"fecha": "2026-05-21",
+"genero": "Experimental hip-hop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "6lack",
+"titulo": "Love Is the New Gangsta",
+"articulo": "Love Is the New Gangsta",
+"fecha": "2026-05-22",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "A",
+"titulo": "Prang",
+"articulo": "Prang (album)",
+"fecha": "2026-05-22",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Armored Saint",
+"titulo": "Emotion Factory Reset",
+"articulo": "Emotion Factory Reset",
+"fecha": "2026-05-22",
+"genero": "Heavy metal",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Bill Orcutt and Mabe Fratti",
+"titulo": "Almost Waking",
+"articulo": "Almost Waking",
+"fecha": "2026-05-22",
+"genero": "Experimental",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Bladee",
+"titulo": "Sulfur Surfer",
+"articulo": "Sulfur Surfer",
+"fecha": "2026-05-22",
+"genero": "Cloud rap",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Bleachers",
+"titulo": "Everyone for Ten Minutes",
+"articulo": "Everyone for Ten Minutes",
+"fecha": "2026-05-22",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Dimmu Borgir",
+"titulo": "Grand Serpent Rising",
+"articulo": "Grand Serpent Rising",
+"fecha": "2026-05-22",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Ecca Vandal",
+"titulo": "Looking for People to Unfollow",
+"articulo": "Looking for People to Unfollow",
+"fecha": "2026-05-22",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Ed O'Brien",
+"titulo": "Blue Morpho",
+"articulo": "Blue Morpho (album)",
+"fecha": "2026-05-22",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Fakemink",
+"titulo": "Terrified",
+"articulo": "Terrified (Fakemink album)",
+"fecha": "2026-05-22",
+"genero": "Cloud rap",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Kingswood",
+"titulo": "Midnight Mavericks",
+"articulo": "Midnight Mavericks",
+"fecha": "2026-05-22",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Le Sserafim",
+"titulo": "Pureflow Pt. 1",
+"articulo": "Pureflow Pt. 1",
+"fecha": "2026-05-22",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Maisie Peters",
+"titulo": "Florescence",
+"articulo": "Florescence",
+"fecha": "2026-05-22",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "RaiNao",
+"titulo": "Marcriá",
+"articulo": "Marcriá",
+"fecha": "2026-05-25",
+"genero": "Reggaeton, Latin pop, R&B",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "And2ble",
+"titulo": "Sequence 01: Curiosity",
+"articulo": "Sequence 01: Curiosity",
+"fecha": "2026-05-26",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Feeble Little Horse",
+"titulo": "Bitknot",
+"articulo": "Bitknot",
+"fecha": "2026-05-26",
+"genero": "Indie rock, shoegaze",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Ayase",
+"titulo": "Dialogue",
+"articulo": "Dialogue (EP)",
+"fecha": "2026-05-27",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Aespa",
+"titulo": "Lemonade",
+"articulo": "Lemonade (Aespa album)",
+"fecha": "2026-05-29",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Boards of Canada",
+"titulo": "Inferno",
+"articulo": "Inferno (Boards of Canada album)",
+"fecha": "2026-05-29",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The Bug Club",
+"titulo": "Every Single Muscle",
+"articulo": "Every Single Muscle",
+"fecha": "2026-05-29",
+"genero": "Garage punk",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Devin Townsend",
+"titulo": "The Moth",
+"articulo": "The Moth (Devin Townsend album)",
+"fecha": "2026-05-29",
+"genero": "Symphonic metal, avant-garde metal, progressive metal",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Ear",
+"titulo": "Rumspringa",
+"articulo": "Rumspringa (album)",
+"fecha": "2026-05-29",
+"genero": "Electronica",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Freya Ridings",
+"titulo": "Mother of Pearl",
+"articulo": "Mother of Pearl (album)",
+"fecha": "2026-05-29",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Guided by Voices",
+"titulo": "Crawlspace of the Pantheon",
+"articulo": "Crawlspace of the Pantheon",
+"fecha": "2026-05-29",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Iceage",
+"titulo": "For Love of Grace & the Hereafter",
+"articulo": "For Love of Grace & the Hereafter",
+"fecha": "2026-05-29",
+"genero": "Indie rock, post-punk",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Joakim Berg",
+"titulo": "Framtiden som aldrig blev av",
+"articulo": "Framtiden som aldrig blev av",
+"fecha": "2026-05-29",
+"genero": "Pop rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Joe Lovano",
+"titulo": "Paramount Quartet",
+"articulo": "Paramount Quartet",
+"fecha": "2026-05-29",
+"genero": "Jazz",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Kim Petras",
+"titulo": "Detour",
+"articulo": "Detour (Kim Petras album)",
+"fecha": "2026-05-29",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Kurt Vile",
+"titulo": "Philadelphia's Been Good to Me",
+"articulo": "Philadelphia's Been Good to Me",
+"fecha": "2026-05-29",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Latto",
+"titulo": "Big Mama",
+"articulo": "Big Mama (album)",
+"fecha": "2026-05-29",
+"genero": "Hip-hop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Lenka",
+"titulo": "Good Days",
+"articulo": "Good Days (Lenka album)",
+"fecha": "2026-05-29",
+"genero": "Pop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Paul McCartney",
+"titulo": "The Boys of Dungeon Lane",
+"articulo": "The Boys of Dungeon Lane",
+"fecha": "2026-05-29",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Renée Fleming and Béla Fleck",
+"titulo": "The Fiddle and the Drum",
+"articulo": "The Fiddle and the Drum (Renée Fleming and Béla Fleck album)",
+"fecha": "2026-05-29",
+"genero": "Americana, folk, bluegrass",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Shinedown",
+"titulo": "Eight",
+"articulo": "Eight (Shinedown album)",
+"fecha": "2026-05-29",
+"genero": "Hard rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Violet Grohl",
+"titulo": "Be Sweet to Me",
+"articulo": "Be Sweet to Me",
+"fecha": "2026-05-29",
+"genero": "Alternative rock, grunge",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Willie Nelson",
+"titulo": "Dream Chaser",
+"articulo": "Dream Chaser (album)",
+"fecha": "2026-05-29",
+"genero": "Country",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Meovv",
+"titulo": "Bite Now",
+"articulo": "Bite Now",
+"fecha": "2026-06-01",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Shinee",
+"titulo": "Atmos",
+"articulo": "Atmos (EP)",
+"fecha": "2026-06-01",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "August Burns Red",
+"titulo": "Season of Surrender",
+"articulo": "Season of Surrender",
+"fecha": "2026-06-05",
+"genero": "Metalcore",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Barry Manilow",
+"titulo": "What a Time",
+"articulo": "What a Time (album)",
+"fecha": "2026-06-05",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Big Special",
+"titulo": "O'Joy!",
+"articulo": "O'Joy!",
+"fecha": "2026-06-05",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Converge",
+"titulo": "Hum of Hurt",
+"articulo": "Hum of Hurt",
+"fecha": "2026-06-05",
+"genero": "Metalcore",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Death Cab for Cutie",
+"titulo": "I Built You a Tower",
+"articulo": "I Built You a Tower",
+"fecha": "2026-06-05",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Evanescence",
+"titulo": "Sanctuary",
+"articulo": "Sanctuary (Evanescence album)",
+"fecha": "2026-06-05",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Holly Humberstone",
+"titulo": "It's a Real Cruel World",
+"articulo": "It's a Real Cruel World",
+"fecha": "2026-06-05",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "HorsegiirL",
+"titulo": "Nature Is Healing",
+"articulo": "Nature Is Healing (album)",
+"fecha": "2026-06-05",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Jo Dee Messina",
+"titulo": "Bridges",
+"articulo": "Bridges (Jo Dee Messina album)",
+"fecha": "2026-06-05",
+"genero": "Country",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Lizzo",
+"titulo": "Bitch",
+"articulo": "Bitch (album)",
+"fecha": "2026-06-05",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Malcolm Todd",
+"titulo": "Do That Again",
+"articulo": "Do That Again (Malcolm Todd album)",
+"fecha": "2026-06-05",
+"genero": "Indie pop",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Modest Mouse",
+"titulo": "An Eraser and a Maze",
+"articulo": "An Eraser and a Maze",
+"fecha": "2026-06-05",
+"genero": "Indie rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Niall Horan",
+"titulo": "Dinner Party",
+"articulo": "Dinner Party (album)",
+"fecha": "2026-06-05",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "of Montreal",
+"titulo": "Aethermead",
+"articulo": "Aethermead",
+"fecha": "2026-06-05",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Osees",
+"titulo": "Off Course",
+"articulo": "Off Course (Osees album)",
+"fecha": "2026-06-05",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The Red Clay Strays",
+"titulo": "Grateful",
+"articulo": "Grateful (The Red Clay Strays album)",
+"fecha": "2026-06-05",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Rosa Walton",
+"titulo": "Tell Me It's a Dream",
+"articulo": "Tell Me It's a Dream",
+"fecha": "2026-06-05",
+"genero": "Synth-pop, indie pop, alternative pop",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Skrillex",
+"titulo": "Soma",
+"articulo": "Soma (Skrillex album)",
+"fecha": "2026-06-05",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Vika and Linda",
+"titulo": "Where Do You Come From?",
+"articulo": "Where Do You Come From?",
+"fecha": "2026-06-05",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Vince Staples",
+"titulo": "Cry Baby",
+"articulo": "Cry Baby (Vince Staples album)",
+"fecha": "2026-06-05",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Vybz Kartel",
+"titulo": "God & Time",
+"articulo": "God & Time",
+"fecha": "2026-06-05",
+"genero": "Dancehall",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "BoyNextDoor",
+"titulo": "Home",
+"articulo": "Home (BoyNextDoor album)",
+"fecha": "2026-06-08",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Bebe Rexha",
+"titulo": "Dirty Blonde",
+"articulo": "Dirty Blonde (album)",
+"fecha": "2026-06-12",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The Bobby Lees",
+"titulo": "New Self",
+"articulo": "New Self",
+"fecha": "2026-06-12",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Goose",
+"titulo": "Big Modern!",
+"articulo": "Big Modern!",
+"fecha": "2026-06-12",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Horse Lords",
+"titulo": "Demand to Be Taken to Heaven Alive!",
+"articulo": "Demand to Be Taken to Heaven Alive!",
+"fecha": "2026-06-12",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Jessie Reyez",
+"titulo": "A Little Vengeance",
+"articulo": "A Little Vengeance",
+"fecha": "2026-06-12",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Josh Pyke",
+"titulo": "Kingdom Within",
+"articulo": "Kingdom Within",
+"fecha": "2026-06-12",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Mon Laferte",
+"titulo": "Femme Fatale Vol. 2",
+"articulo": "Femme Fatale Vol. 2",
+"fecha": "2026-06-12",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Olivia Rodrigo",
+"titulo": "You Seem Pretty Sad for a Girl So in Love",
+"articulo": "You Seem Pretty Sad for a Girl So in Love",
+"fecha": "2026-06-12",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Sleeping with Sirens",
+"titulo": "An Ending in Itself",
+"articulo": "An Ending in Itself",
+"fecha": "2026-06-12",
+"genero": "Post-hardcore, alternative rock, pop-punk",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Sonny Fodera",
+"titulo": "Can We Do It All Again?",
+"articulo": "Can We Do It All Again?",
+"fecha": "2026-06-12",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Spacey Jane",
+"titulo": "Exit Wounds",
+"articulo": "Exit Wounds (EP)",
+"fecha": "2026-06-12",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Sublime",
+"titulo": "Until the Sun Explodes",
+"articulo": "Until the Sun Explodes",
+"fecha": "2026-06-12",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Tarja Turunen",
+"titulo": "Frisson Noir",
+"articulo": "Frisson Noir",
+"fecha": "2026-06-12",
+"genero": "Symphonic metal",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Tori Kelly",
+"titulo": "God Must Really Love Me",
+"articulo": "God Must Really Love Me (album)",
+"fecha": "2026-06-12",
+"genero": "Pop, R&B, gospel",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Wiki",
+"titulo": "Ancient History",
+"articulo": "Ancient History (album)",
+"fecha": "2026-06-12",
+"genero": "Hip-hop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Yes",
+"titulo": "Aurora",
+"articulo": "Aurora (Yes album)",
+"fecha": "2026-06-12",
+"genero": "Progressive rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Riize",
+"titulo": "II",
+"articulo": "II (Riize EP)",
+"fecha": "2026-06-15",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Graham Coxon",
+"titulo": "Castle Park",
+"articulo": "Castle Park (album)",
+"fecha": "2026-06-19",
+"genero": "Power pop, garage rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Natasha Hamilton",
+"titulo": "Extraction",
+"articulo": "Extraction (EP)",
+"fecha": "2026-06-19",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Matt Proxy",
+"titulo": "Trojan Horse",
+"articulo": "Trojan Horse (album)",
+"fecha": "2026-06-19",
+"genero": "Experimental hip-hop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Myles Smith",
+"titulo": "My Mess, My Heart, My Life",
+"articulo": "My Mess, My Heart, My Life",
+"fecha": "2026-06-19",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "PJ Morton",
+"titulo": "Saturday Night/Sunday Morning",
+"articulo": "Saturday Night/Sunday Morning",
+"fecha": "2026-06-19",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Pond",
+"titulo": "Terrestrials",
+"articulo": "Terrestrials (Pond album)",
+"fecha": "2026-06-19",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "YG",
+"titulo": "The Gentlemen's Club",
+"articulo": "The Gentlemen's Club",
+"fecha": "2026-06-19",
+"genero": "West coast hip-hop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Pz",
+"titulo": "No Turning Back",
+"articulo": "No Turning Back (mixtape)",
+"fecha": "2026-06-21",
+"genero": "Rage, trap",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Amberian Dawn",
+"titulo": "Temptation's Gates",
+"articulo": "Temptation's Gates",
+"fecha": "2026-06-26",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Beth Orton",
+"titulo": "The Ground Above",
+"articulo": "The Ground Above",
+"fecha": "2026-06-26",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Brutalismus 3000",
+"titulo": "Harmony",
+"articulo": "Harmony (Brutalismus 3000 album)",
+"fecha": "2026-06-26",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Butthole Surfers",
+"titulo": "After the Astronaut",
+"articulo": "After the Astronaut",
+"fecha": "2026-06-26",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Cécile McLorin Salvant",
+"titulo": "With Every Breath I Take",
+"articulo": "With Every Breath I Take",
+"fecha": "2026-06-26",
+"genero": "Jazz",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Downtown Boys",
+"titulo": "Public Luxury",
+"articulo": "Public Luxury",
+"fecha": "2026-06-26",
+"genero": "Punk rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Go-Jo",
+"titulo": "The Go-Jo Variety Show",
+"articulo": "The Go-Jo Variety Show",
+"fecha": "2026-06-26",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Kita Alexander",
+"titulo": "Rage",
+"articulo": "Rage (Kita Alexander album)",
+"fecha": "2026-06-26",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Madeon",
+"titulo": "Victory",
+"articulo": "Victory (Madeon album)",
+"fecha": "2026-06-26",
+"genero": "New rave, electropop",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Masterplan",
+"titulo": "Metalmorphosis",
+"articulo": "Metalmorphosis",
+"fecha": "2026-06-26",
+"genero": "Power metal",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Mico",
+"titulo": "When the Lights Turn On",
+"articulo": "When the Lights Turn On",
+"fecha": "2026-06-26",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Muse",
+"titulo": "The Wow! Signal",
+"articulo": "The Wow! Signal (album)",
+"fecha": "2026-06-26",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Naomi Sharon",
+"titulo": "No Sleep in Paradise",
+"articulo": "No Sleep in Paradise",
+"fecha": "2026-06-26",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The Pretty Reckless",
+"titulo": "Dear God",
+"articulo": "Dear God (album)",
+"fecha": "2026-06-26",
+"genero": "Hard rock",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Some Velvet Sidewalk",
+"titulo": "Critters Encore",
+"articulo": "Critters Encore",
+"fecha": "2026-06-26",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Switchfoot",
+"titulo": "Forever Now",
+"articulo": "Forever Now (Switchfoot album)",
+"fecha": "2026-06-26",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "T.I.",
+"titulo": "Kill the King",
+"articulo": "Kill the King (album)",
+"fecha": "2026-06-26",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Yoasobi",
+"titulo": "The Book For",
+"articulo": "The Book For,",
+"fecha": "2026-06-26",
+"genero": null,
+"nuestro": false,
+"ep": false
+}
+]
+}

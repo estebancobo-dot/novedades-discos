@@ -18,6 +18,7 @@ fases:
   # usabilidad y velocidad (revisión del 29-nov) y requisitos que no tenían fase
   W8: [U1, U2, U3, U4, U5, U6, U7, U8, U9, U10, R39, B6, E5, E10, I5, I6, E11, E12]
   W9: [X1, X2, X3, X4, X5, X6, X7, X8, X9]          # navegación y usabilidad (docs/ux-navegacion.md, 4-dic)
+  W10: [X10, X11, X12, X13, X14, R42, C21]          # móvil Android y discos conocidos primero (peticiones del 4-dic)
 requisitos:
 - id: R1
   texto: Web de novedades de country/americana/folk y hard rock/AOR
@@ -185,7 +186,6 @@ requisitos:
   comprobaciones:
   - cobertura_campos
   - resenas_cobertura
-  - resenas_discos_conocidos
   - resenas_por_mes
 - id: R27
   texto: Cuadrícula de portadas por semanas, lo más reciente arriba
@@ -1044,3 +1044,89 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X9
+# ---- 4-dic-2026: peticiones del chat que no estaban apuntadas (data/peticiones.yaml)
+- id: R42
+  texto: 'Los discos conocidos primero (dentro de cada semana, por fama real: oyentes, seguidores, críticas, Wikipedia)'
+  origen: data/peticiones.yaml (Q066)
+  capa: web
+  comprobaciones:
+  - fama_cobertura
+  - web:R42
+- id: R43
+  texto: 'Ningún disco conocido perdido (≥ 95 % de los discos con artículo en las listas de Wikipedia de nuestros géneros están en la web)'
+  origen: data/peticiones.yaml (Q066, Q051)
+  capa: descubrimiento
+  comprobaciones:
+  - famosos_presentes
+- id: R44
+  texto: 'Los discos que el usuario dijo que faltaban están en la web o tienen su causa apuntada (data/revision_perdidos.csv)'
+  origen: data/peticiones.yaml (Q061)
+  capa: descubrimiento
+  comprobaciones:
+  - perdidos_reportados
+- id: R45
+  texto: 'Los discos conocidos tienen sus críticas (≥ 3 reseñas en el 90 % de los que tienen nota de Metacritic)'
+  origen: data/peticiones.yaml (Q062)
+  capa: datos
+  comprobaciones:
+  - resenas_discos_conocidos
+- id: R46
+  texto: 'Decisiones de géneros y subgéneros explicadas (de dónde sale cada familia y cada regla) en docs/taxonomia.md'
+  origen: data/peticiones.yaml (Q070, Q027)
+  capa: datos
+  comprobaciones:
+  - doc_taxonomia
+- id: R47
+  texto: 'Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados, explicado en docs/arquitectura.md'
+  origen: data/peticiones.yaml (Q068)
+  capa: procesos
+  comprobaciones:
+  - doc_proceso_datos
+- id: P8
+  texto: 'Los discos de cada semana entran solos y a tiempo (la última recogida tiene ≤ 8 días)'
+  origen: data/peticiones.yaml (Q067, Q014)
+  capa: procesos
+  comprobaciones:
+  - datos_al_dia
+- id: P9
+  texto: 'Todas las peticiones del chat apuntadas con sus requisitos; su estado se calcula solo (data/peticiones.yaml)'
+  origen: data/peticiones.yaml (Q034, Q044, Q071)
+  capa: procesos
+  comprobaciones:
+  - peticiones_registradas
+- id: C21
+  texto: 'Cada canción de la ficha enlaza a su página (Deezer)'
+  origen: data/peticiones.yaml (Q060)
+  capa: web
+  comprobaciones:
+  - web:C21
+- id: X10
+  texto: 'El logo lleva al inicio (Novedades)'
+  origen: data/peticiones.yaml (Q064)
+  capa: web
+  comprobaciones:
+  - web:X10
+- id: X11
+  texto: '«Quitar filtros» a la vista encima de los resultados en cuanto hay algún filtro'
+  origen: data/peticiones.yaml (Q064)
+  capa: web
+  comprobaciones:
+  - web:X11
+- id: X12
+  texto: 'Leyenda de las marcas (nota en color, puntos de fama, Destacado, Directo) a un toque desde la portada'
+  origen: data/peticiones.yaml (Q065)
+  capa: web
+  comprobaciones:
+  - web:X12
+- id: X13
+  texto: 'Probado en tamaño Android (Pixel 9, 412 × 923) además de iPhone'
+  origen: data/peticiones.yaml (Q064, Q013)
+  capa: web
+  comprobaciones:
+  - web:X13
+- id: X14
+  texto: 'El encabezado de la semana dice la verdad («Esta semana» solo si es la semana actual)'
+  origen: data/peticiones.yaml (Q064)
+  capa: web
+  comprobaciones:
+  - web:X14

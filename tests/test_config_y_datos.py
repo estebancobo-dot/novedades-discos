@@ -185,3 +185,21 @@ def test_titular_leido_como_artista_se_corrige_con_las_etiquetas():
                  ("Ned Hill Band", "Ned Hill"), ("Ritchie Blackmore’s RAINBOW", "Ritchie Blackmore"),
                  ("Bruce Springsteen", "Bruce")]:
         assert artista_desde_etiquetas(a, [e], rx) == a
+
+
+def test_lecturas_parciales_conservan_los_descartes_anteriores():
+    """La recogida semanal (solo relee las últimas semanas) y --solo no borran por qué se descartó un disco."""
+    from scraper.recoger import fusionar_descartados
+    previos = [
+        {"artista": "Friko", "titulo": "Something Worth Waiting For", "motivo": "x", "fuentes": ["wikipedia"], "fecha": "2026-03-01"},
+        {"artista": "Viejo", "titulo": "Fuera de ventana", "motivo": "x", "fuentes": ["klof"], "fecha": "2025-01-01"},
+        {"artista": "Ya Entró", "titulo": "Disco", "motivo": "x", "fuentes": ["klof"], "fecha": "2026-05-01"},
+        {"artista": "Releído", "titulo": "Disco", "motivo": "x", "fuentes": ["radar_deezer"], "fecha": "2026-05-01"},
+    ]
+    nuevos = [{"artista": "Nuevo", "titulo": "Disco", "motivo": "y", "fuentes": ["radar_deezer"], "fecha": "2026-11-01"}]
+    aceptados = [{"artista": "Ya entró", "titulo": "Disco"}]
+    res = fusionar_descartados(previos, nuevos, aceptados, {"radar_deezer"}, "2026-01-01")
+    assert [x["artista"] for x in res] == ["Friko", "Nuevo"]
+    # semanal (sin --solo): lo releído también se conserva si no ha vuelto a salir
+    res = fusionar_descartados(previos, nuevos, aceptados, None, "2026-01-01")
+    assert [x["artista"] for x in res] == ["Friko", "Releído", "Nuevo"]

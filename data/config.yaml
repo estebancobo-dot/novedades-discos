@@ -196,6 +196,7 @@ rutas:
   estado_pipeline: data/estado_pipeline.json # fases hechas de la última ejecución (para reanudar)
   cache_artistas: data/cache/artistas.json   # origen y discografía de cada artista (MusicBrainz)
   cache_criticas_wikipedia: data/cache/criticas_wikipedia.json  # tabla de críticas de cada artículo de Wikipedia
+  referencia_wikipedia: data/referencia_wikipedia.json   # discos conocidos (con artículo) de las listas de Wikipedia (R43)
   artistas: data/artistas.json               # lo que usa la web (por identificador de MusicBrainz)
   popularidad: data/popularidad.json         # oyentes de cada disco (ListenBrainz)
   cache_radar_deezer: data/cache/radar_deezer.json  # número de Deezer de cada artista y sus relacionados (radar)
@@ -226,6 +227,9 @@ validacion:
   resenas_mes_min_fraccion: 0.5   # ningún mes con menos de la mitad de la media de discos con reseña (30-nov)
   resenas_conocidos_min: 3          # discos con nota de Metacritic (Wikipedia): al menos 3 reseñas…
   resenas_conocidos_min_pct: 90     # …en el 90 % de ellos (4-dic)
+  datos_max_dias: 8                 # P8: la última recogida no puede tener más de 8 días
+  famosos_min_pct: 95               # R43: discos conocidos de nuestros géneros (listas de Wikipedia) presentes
+  fama_min_pct: 95                  # R42: discos publicados con medida de fama
   cobertura_min_pct: {portada: 95, fecha_exacta: 85, sello: 70, pistas: 80, enlace_escucha: 80, subgenero: 75}
   salto_max_pct: 30                 # cambio semana a semana que se marca como aviso
   listas_anuales_desde: 2019

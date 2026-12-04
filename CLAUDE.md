@@ -29,6 +29,11 @@ corta (límite de tokens, de sesión o semanal).
    de requisitos en `data/requisitos.yaml` (`fases:`); se publica en `main` solo si `python -m scraper.validar --fase W2`
    dice que cumplen todos. Las capturas (`docs/capturas/`) se envían al usuario como información, no para pedir permiso.
 5. Explica las cosas al usuario en español sencillo, sin jerga técnica.
+6. **Cada mensaje del usuario se apunta en `data/peticiones.yaml`** (4-dic-2026), en el mismo paso en que se
+   atiende: qué pide, con qué requisitos de `data/requisitos.yaml` se cumple (o `rechazada` y por qué), y si no
+   pide nada, en `mensajes_sin_peticion`. La comprobación `peticiones_registradas` (P9) falla si falta algún
+   mensaje, y `docs/validacion.md` («Tus peticiones») enseña el estado de cada una. Nada de lo que pida el usuario
+   puede quedar solo en el chat.
 
 ## Reglas del usuario (obligatorias)
 
