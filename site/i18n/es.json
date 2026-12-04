@@ -93,6 +93,7 @@
   "inicio.mejores_notas": "Mejores notas recientes",
   "inicio.proximos": "Próximos lanzamientos",
   "inicio.ver_proximos": "Ver los {n} próximos",
+  "inicio.menos_conocidos": "Ver {n} discos menos conocidos",
   "inicio.semanas_anteriores": "Ver semanas anteriores",
   "cal.dia": {
     "one": "{dia}: {n} disco",
@@ -191,7 +192,7 @@
   "filtros.activos": "Filtros activos",
   "filtros.quitar": "Quitar el filtro {nombre}",
   "filtros.nota": "Nota {n}+",
-  "filtros.quitar_todo": "Quitar todo",
+  "filtros.quitar_todo": "Quitar filtros",
   "ficha.escuchar_aqui": "Escuchar aquí con el reproductor de Deezer",
   "ficha.anterior": "Disco anterior",
   "ficha.siguiente": "Disco siguiente",
@@ -240,5 +241,16 @@
   "nav.mejor": "Lo mejor",
   "nav.proximos": "Próximos",
   "nav.mia": "Mi música",
-  "nav.atras": "Atrás"
+  "nav.atras": "Atrás",
+  "nav.inicio": "Cara A · inicio",
+  "panel.periodo": "Periodo",
+  "inicio.semana_pasada": "La semana pasada",
+  "leyenda.abrir": "¿Qué significan las marcas?",
+  "leyenda.titulo": "Qué significa cada marca",
+  "leyenda.nota": "Nota media de las reseñas de prensa, sobre 10: verde 8 o más, amarilla de 6 a 7,9, roja menos de 6.",
+  "leyenda.puntos": "Lo conocido que es el disco, de 1 a 5: seguidores del artista en Deezer, oyentes en ListenBrainz, reseñas, listas del año y si tiene artículo en Wikipedia. Cada semana salen primero los que tienen más.",
+  "leyenda.destacado": "Nota media de 8 o más, o 3 reseñas o más. Se puede filtrar en Filtros.",
+  "leyenda.tipo": "No es un disco de estudio (en directo, recopilatorio…).",
+  "leyenda.lista": "Está en Mi lista.",
+  "comun.cerrar": "Cerrar"
 }

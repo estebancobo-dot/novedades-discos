@@ -263,3 +263,33 @@ def test_traducciones_de_la_taxonomia():
     # sin traducción: no se exporta nada (la web usa el nombre principal)
     assert "i18n" not in _sub("aor", {"nombre": "AOR"}, "hardrock", ["es", "en"])
     assert _traducciones(["es"], nombre=_en_idiomas({"nombre": "x"}, "nombre", ["es"])) == {}
+
+
+def test_fama_pone_primero_a_los_conocidos():
+    """R42: la fama junta seguidores del artista (la mejor de Deezer y ListenBrainz), oyentes del disco, reseñas,
+    listas y Wikipedia; un artista con muchos seguidores en Deezer y ninguno en ListenBrainz (country comercial) cuenta."""
+    from scraper.web import fama, interes, cortes_fama
+    s = {
+        "famoso_deezer": {"fans": 900000, "oyentes_artista": 0, "oyentes_disco": 0, "resenas": 3, "listas": 0, "wikipedia": 1},
+        "famoso_lb": {"fans": 0, "oyentes_artista": 50000, "oyentes_disco": 900, "resenas": 2, "listas": 1, "wikipedia": 0},
+        "medio": {"fans": 2000, "oyentes_artista": 300, "oyentes_disco": 5, "resenas": 1, "listas": 0, "wikipedia": 0},
+        "desconocido": {"fans": 10, "oyentes_artista": 0, "oyentes_disco": 0, "resenas": 0, "listas": 0, "wikipedia": 0},
+        "sin_nada": {"fans": 0, "oyentes_artista": 0, "oyentes_disco": 0, "resenas": 0, "listas": 0, "wikipedia": 0},
+    }
+    f = fama(s)
+    assert f["famoso_deezer"] > f["medio"] > f["desconocido"] > f["sin_nada"] == 0
+    assert f["famoso_lb"] > f["medio"]
+    n = interes(f)
+    assert max(n.values()) == 5 and min(n["famoso_deezer"], n["famoso_lb"]) >= 4 and n["sin_nada"] == 1
+    cortes = cortes_fama(f, n)
+    # la web calcula los puntos con los cortes: tiene que dar lo mismo que el servidor
+    assert all(1 + sum(f[k] >= c for c in cortes) == n[k] for k in f)
+
+
+def test_artista_de_deezer_desde_las_canciones():
+    from scraper.artistas import artista_deezer
+    cs = [{"artist": {"id": 7, "name": "Invitado"}}, {"artist": {"id": 3, "name": "Ella Langley"}},
+          {"artist": {"id": 3, "name": "Ella Langley"}}]
+    assert artista_deezer(cs, "Ella Langley") == 3
+    assert artista_deezer([{"artist": {"id": 7, "name": "Invitado"}}] * 2 + cs[1:2], "Ella Langley") == 3
+    assert artista_deezer([], "X") is None

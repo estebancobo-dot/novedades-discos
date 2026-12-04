@@ -7,8 +7,12 @@ MusicBrainz y popularidad de cada disco (J5) de ListenBrainz.
   y se vuelve a pedir pasados `refrescar_discografia_dias`. Como mucho `max_consultas` por ejecución (reanudable:
   la siguiente sigue por donde se quedó).
 - Popularidad: oyentes y escuchas de cada disco (ListenBrainz, en lotes; sin clave).
+- Fama del artista (4-dic, para poner primero los discos conocidos): oyentes del artista en ListenBrainz (en lotes)
+  y seguidores en Deezer (1 consulta por artista; su número de Deezer sale de las canciones del disco ya guardadas).
+  Se guarda en data/fama_artistas.json y se vuelve a pedir pasados `fama.refrescar_dias`.
+  Solo esta parte:  python -m scraper.artistas --solo-fama
 
-Salidas: data/artistas.json (por MBID) y data/popularidad.json (por MBID del disco). La web las lee (scraper/web.py).
+Salidas: data/artistas.json (por MBID), data/popularidad.json (por MBID del disco) y data/fama_artistas.json. La web las lee (scraper/web.py).
 Todo configurable en data/config.yaml → artistas. Sin datos inventados: si no hay MBID o la fuente no lo sabe, no
 se pone nada."""
 from __future__ import annotations
@@ -23,7 +27,7 @@ import urllib.request
 from collections import Counter
 
 from .config import RAIZ, cargar_config, ruta
-from .http import Bloqueado, Navegador, guardar_json
+from .http import Bloqueado, Navegador, Prohibido, guardar_json
 
 API_MB = "https://musicbrainz.org/ws/2/"
 
@@ -75,7 +79,105 @@ def principal(d: dict) -> str | None:
     return ids[0] if ids else None
 
 
+def artista_deezer(canciones: list[dict], artista: str) -> int | None:
+    """El número de Deezer del artista del disco: el que más se repite en sus canciones, prefiriendo el que se
+    llama como el artista del disco (en una canción con invitados, el primero puede ser otro)."""
+    from .util import similitud
+    ids = Counter()
+    nombres = {}
+    for c in canciones or []:
+        a = c.get("artist") or {}
+        if a.get("id"):
+            ids[a["id"]] += 1
+            nombres[a["id"]] = a.get("name") or ""
+    if not ids:
+        return None
+    iguales = [i for i in ids if similitud(nombres[i], artista) >= 0.85]
+    return max(iguales or ids, key=lambda i: ids[i])
+
+
+def fama_artistas(config: dict, discos: list[dict], nav: Navegador) -> dict:
+    """Oyentes de cada artista en ListenBrainz y seguidores en Deezer → data/fama_artistas.json
+    {lb: {mbid: oyentes}, dz: {id_deezer: {fans, fecha}}, dz_disco: {id_album_deezer: id_artista_deezer}}."""
+    cfg = (config.get("artistas") or {}).get("fama") or {}
+    R = config["rutas"]
+    p = ruta(R.get("fama_artistas", "data/fama_artistas.json"))
+    fama = _leer_json(p, {})
+    fama.setdefault("lb", {}), fama.setdefault("dz", {}), fama.setdefault("dz_disco", {})
+    if not cfg.get("activo", True):
+        return fama
+    hoy = dt.date.today()
+    # 1. ListenBrainz: oyentes de cada artista, en lotes (sin clave)
+    mbids = sorted({m for d in discos for m in (d.get("mbid_artistas") or [])[:1]})
+    lote, pausa = int(cfg.get("lote", 100)), float(cfg.get("pausa", 1.5))
+    for j in range(0, len(mbids), lote):
+        cuerpo = json.dumps({"artist_mbids": mbids[j:j + lote]}).encode()
+        req = urllib.request.Request(cfg.get("url_listenbrainz", "https://api.listenbrainz.org/1/popularity/artist"), data=cuerpo,
+                                     headers={"Content-Type": "application/json", "User-Agent": config["identificacion"]["user_agent_musicbrainz"]})
+        try:
+            with urllib.request.urlopen(req, timeout=40) as r:
+                for x in json.load(r):
+                    if x.get("artist_mbid"):
+                        fama["lb"][x["artist_mbid"]] = x.get("total_user_count") or 0
+        except Exception as e:          # no es imprescindible: se avisa y se sigue
+            print(f"  fama: lote {j // lote + 1} de ListenBrainz sin respuesta ({e})")
+            if "429" in str(e):
+                time.sleep(10)
+        time.sleep(pausa)
+    print(f"fama: {sum(1 for m in mbids if fama['lb'].get(m))} artistas con oyentes en ListenBrainz (de {len(mbids)})")
+    # 2. Deezer: el número del artista sale de las canciones del disco (ya guardadas) y sus seguidores, de su ficha
+    refrescar, maximo = int(cfg.get("refrescar_dias", 90)), int(cfg.get("max_consultas_deezer", 4000))
+    consultas = 0
+    for i, d in enumerate(discos):
+        alb = (d.get("deezer") or {}).get("id")
+        if not alb:
+            continue
+        k = str(alb)
+        if k not in fama["dz_disco"]:
+            url = f"https://api.deezer.com/album/{alb}/tracks?limit=100"
+            r = _cache_http(nav, url)
+            if r is None and consultas < maximo:
+                try:
+                    pag = nav.get(url, usar_cache=True, acepta="application/json")
+                    consultas += 1
+                    r = json.loads(pag.texto) if pag.estado == 200 else None
+                except (Bloqueado, Prohibido) as e:      # regla del usuario: parar y avisar
+                    print(f"  ⚠ Deezer bloquea: {e}. Se para y se avisa.")
+                    break
+                except (ConnectionError, ValueError):
+                    r = None
+            aid = artista_deezer((r or {}).get("data") or [], d.get("artista") or "")
+            if aid:
+                fama["dz_disco"][k] = aid
+        aid = fama["dz_disco"].get(k)
+        if not aid:
+            continue
+        e = fama["dz"].get(str(aid)) or {}
+        if e.get("fecha") and (hoy - dt.date.fromisoformat(e["fecha"])).days <= refrescar:
+            continue
+        if consultas >= maximo:
+            break
+        try:
+            pag = nav.get(f"https://api.deezer.com/artist/{aid}", usar_cache=True, acepta="application/json")
+            consultas += 1
+            info = json.loads(pag.texto) if pag.estado == 200 else {}
+        except (Bloqueado, Prohibido) as e:
+            print(f"  ⚠ Deezer bloquea: {e}. Se para y se avisa.")
+            break
+        except (ConnectionError, ValueError):
+            continue
+        if "nb_fan" in info:
+            fama["dz"][str(aid)] = {"fans": info["nb_fan"], "fecha": hoy.isoformat()}
+        if consultas % 200 == 0:
+            guardar_json(p, fama, ensure_ascii=False, indent=0, sort_keys=True)
+            print(f"  fama: {i}/{len(discos)} discos · {consultas} consultas a Deezer", flush=True)
+    guardar_json(p, fama, ensure_ascii=False, indent=0, sort_keys=True)
+    print(f"fama: {len(fama['dz'])} artistas con seguidores en Deezer · {consultas} consultas")
+    return fama
+
+
 def main(argv: list[str] | None = None) -> int:
+    argv = argv or []
     config = cargar_config()
     cfg = config.get("artistas") or {}
     if not cfg.get("activo", True):
@@ -86,6 +188,9 @@ def main(argv: list[str] | None = None) -> int:
     discos = _leer_json(ruta(R["discos"]), [])
     discos = discos["discos"] if isinstance(discos, dict) else discos
     nav = Navegador(config, RAIZ)
+    if "--solo-fama" in argv:
+        fama_artistas(config, discos, nav)
+        return 0
     p_cache = ruta(R.get("cache_artistas", "data/cache/artistas.json"))
     cache = _leer_json(p_cache, {})
     tipos = cfg.get("tipos_discografia") or ["Album", "EP"]
@@ -172,6 +277,8 @@ def main(argv: list[str] | None = None) -> int:
             time.sleep(pausa)
         guardar_json(p_pop, pop, ensure_ascii=False, indent=0, sort_keys=True)
         print(f"popularidad: {ok} discos con oyentes en ListenBrainz (de {len(rgs)} con identificador)")
+    if not bloqueo:
+        fama_artistas(config, discos, nav)
     return 0
 
 

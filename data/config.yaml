@@ -199,6 +199,7 @@ rutas:
   referencia_wikipedia: data/referencia_wikipedia.json   # discos conocidos (con artículo) de las listas de Wikipedia (R43)
   artistas: data/artistas.json               # lo que usa la web (por identificador de MusicBrainz)
   popularidad: data/popularidad.json         # oyentes de cada disco (ListenBrainz)
+  fama_artistas: data/fama_artistas.json     # oyentes (ListenBrainz) y seguidores (Deezer) de cada artista
   cache_radar_deezer: data/cache/radar_deezer.json  # número de Deezer de cada artista y sus relacionados (radar)
 
 # Datos de artista (scraper/artistas.py, W7): origen y discografía de MusicBrainz (≤ 1 petición/s) y popularidad
@@ -209,6 +210,10 @@ artistas:
   refrescar_discografia_dias: 60
   max_consultas: 4000                 # por ejecución; la siguiente sigue por donde se quedó
   popularidad: {activo: true, lote: 100, pausa: 1.5, url: "https://api.listenbrainz.org/1/popularity/release-group"}
+  # Fama del artista (4-dic): oyentes en ListenBrainz y seguidores en Deezer (gratis, sin clave). La web ordena
+  # cada semana por fama (web.fama) para que los discos conocidos salgan primero.
+  fama: {activo: true, lote: 100, pausa: 1.5, url_listenbrainz: "https://api.listenbrainz.org/1/popularity/artist",
+         refrescar_dias: 90, max_consultas_deezer: 4000}
 
 # Validación automática de todas las capas (scraper/validar.py). Umbrales de cada comprobación.
 validacion:
@@ -256,6 +261,10 @@ web:
   # descripcion_en… y sus textos de site/i18n/<idioma>.json. Idioma para móviles en otro idioma:
   idiomas: [es, en]
   idioma_por_defecto: en
+  # Fama de cada disco (R42, 4-dic), para poner primero los conocidos y para los puntos de la tarjeta: cada señal se
+  # pasa a su posición entre todos los discos y se suman con estos pesos. "artista" = la mejor de seguidores en
+  # Deezer y oyentes en ListenBrainz; "disco" = oyentes del disco en ListenBrainz; "wikipedia" = tiene artículo.
+  fama: {pesos: {artista: 3, disco: 1, resenas: 2, listas: 1, wikipedia: 1}}
   # "Discos a seguir" de la portada: discos de los últimos N días con la frase de su mejor reseña (máx. letras)
   citas_dias: 60
   # "Imprescindibles" (como los must-hear de AOTY): nota media mínima y número mínimo de reseñas con nota

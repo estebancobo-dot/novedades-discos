@@ -78,3 +78,18 @@ pantalla en el móvil (sin la web asomando detrás); «Atrás» del móvil vuelv
 
 Además, cada cambio de la web se valora con las 10 heurísticas de usabilidad de Nielsen (lista en
 `docs/ux-heuristicas.md`) y se envían capturas al usuario como información.
+
+## 5. W10 (4-dic-2026): lo que faltaba en Android
+
+El usuario (Pixel 9): «¿cómo se vuelve al inicio?, ¿cómo se limpian los filtros?, ¿qué significan las etiquetas y los
+iconos?, hay discos al azar y faltan los importantes». La revisión de W9 se hizo solo en tamaño iPhone y con medidas
+propias, no con personas.
+
+| ID | Requisito | Comprobación automática (Pixel 9, 412 × 923) |
+|---|---|---|
+| X10 | El logo lleva al inicio | desde «Lo mejor» con un filtro, tocar el logo deja Novedades, sin filtros y arriba |
+| X11 | «Quitar filtros» a la vista | con un solo filtro, el botón está entero en pantalla y lo quita todo |
+| X12 | Leyenda de las marcas | «¿Qué significan las marcas?» abre la explicación de nota, puntos, Destacado, Directo y Mi lista (sin errores de accesibilidad) |
+| X13 | Probado en Android | sin desplazamiento lateral, barra de secciones abajo, primer disco a ≤ 40 % del alto |
+| X14 | Encabezado de la semana veraz | «Esta semana» solo si es la de hoy; con el reloj dos semanas después dice «Semana del …» |
+| R42 | Los conocidos primero | puntos de más a menos; los de 1–2 puntos plegados tras un botón que los despliega |

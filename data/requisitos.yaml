@@ -593,7 +593,7 @@ requisitos:
   comprobaciones:
   - web:D4
 - id: E1
-  texto: 'Periodo: esta semana · 30 días · 90 días · año'
+  texto: 'Periodo: esta semana · 30 días · año a un toque; 90 días y este mes en Filtros → Fechas (4-dic, Q064: menos cosas arriba)'
   origen: docs/requisitos-web.md
   capa: web
   comprobaciones:
@@ -985,7 +985,7 @@ requisitos:
   comprobaciones:
   - web:E11
 - id: E12
-  texto: 'Filtros rápidos de fecha a la vista: recientes, esta semana, 30 y 90 días, este mes, este año, próximos, todas'
+  texto: 'Filtros rápidos de fecha: 5 a la vista (recientes, esta semana, 30 días, este año, todas) y todos en Filtros → Fechas; «Próximos» es su sección (4-dic, Q064)'
   origen: docs/requisitos-web.md
   capa: web
   comprobaciones:

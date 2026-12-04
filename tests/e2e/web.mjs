@@ -105,7 +105,8 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
       proximosCompactos: !!document.querySelector('[data-seccion=proximos] .lista-compacta'),
     };
   });
-  aceptacion(/esta semana/i.test(portada.primera), `la portada abre en "Esta semana" (abre en "${portada.primera.trim()}")`, 'A1');
+  // X14: el encabezado dice la verdad («Esta semana», «La semana pasada» o «Semana del …» según el día de hoy)
+  aceptacion(/esta semana|semana pasada|semana del/i.test(portada.primera), `la portada abre en la semana más reciente (abre en "${portada.primera.trim()}")`, 'A1');
   aceptacion(['semana', 'destacados', 'recientes', 'proximos'].every(x => portada.secciones.includes(x)), 'secciones Esta semana, Destacados, Recientes y Próximos', 'A2');
   aceptacion(portada.proximosCompactos && !/próximamente/i.test(portada.primera), 'próximos aparte, en lista compacta', 'A4');
   aceptacion(portada.cuadrosColor === 0, `sin cuadros de color con el nombre (${portada.cuadrosColor} en las 12 primeras)`, 'A5');
@@ -430,18 +431,23 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   await p.click('#limpiar');
   await p.click('#cerrarFiltros');
   comprobar(await p.evaluate(() => getComputedStyle(document.body).overflow) !== 'hidden', 'al cerrar el panel, la página vuelve a desplazarse');
-  // E12 y E1: filtros rápidos de fecha a la vista (sin abrir Filtros): 30 días, próximos, todas las fechas
+  // E12 y E1: filtros rápidos de fecha a la vista (sin abrir Filtros): 5 arriba (recientes, semana, 30 días, año, todas)
+  // y todos en Filtros → Fechas (4-dic: menos cosas arriba; «Próximos» ya es una sección de la barra)
   const rapidos = await p.evaluate(() => [...document.querySelectorAll('header #rapidos button')].map(b => b.dataset.rapido));
+  const rapidosPanel = await p.evaluate(() => [...document.querySelectorAll('#rapidosPanel button')].map(b => b.dataset.rapido));
   await p.click('#rapidos button[data-rapido="30"]'); await p.waitForTimeout(300);
   const ids30 = await p.evaluate(() => [...document.querySelectorAll('#contenido .tarjeta, #contenido .abre-ficha')].map(e => e.dataset.id));
   const d30 = new Date(datosE.hoy + 'T12:00:00Z'); d30.setUTCDate(d30.getUTCDate() - 30); const desde30 = d30.toISOString().slice(0, 10);
   const ok30 = ids30.length > 0 && ids30.every(i => datosE.fechas[i] >= desde30 && datosE.fechas[i] <= datosE.hoy)
     && await p.evaluate(() => document.querySelector('#rapidos button[data-rapido="30"]').getAttribute('aria-pressed') === 'true');
-  await p.click('#rapidos button[data-rapido="proximos"]'); await p.waitForTimeout(300);
+  await p.click('#abrirFiltros'); await p.waitForTimeout(150);
+  await p.click('#rapidosPanel button[data-rapido="proximos"]'); await p.waitForTimeout(300);
+  await p.click('#cerrarFiltros'); await p.waitForTimeout(250);
   const idsProx = await p.evaluate(() => [...document.querySelectorAll('#contenido .tarjeta, #contenido .abre-ficha')].map(e => e.dataset.id));
   const okProx = idsProx.length > 0 && idsProx.every(i => datosE.fechas[i] > datosE.hoy);
-  comprobar(['recientes', 'semana', '30', '90', 'mes', 'anio', 'proximos', 'todo'].every(k => rapidos.includes(k)) && ok30 && okProx,
-    `filtros rápidos de fecha a la vista (${rapidos.length}): "30 días" (${ids30.length}) y "Próximos" (${idsProx.length}) filtran bien`, 'E12');
+  comprobar(['recientes', 'semana', '30', 'anio', 'todo'].every(k => rapidos.includes(k)) && rapidos.length <= 5
+    && ['recientes', 'semana', '30', '90', 'mes', 'anio', 'proximos', 'todo'].every(k => rapidosPanel.includes(k)) && ok30 && okProx,
+    `filtros rápidos de fecha: ${rapidos.length} a la vista y ${rapidosPanel.length} en Filtros; "30 días" (${ids30.length}) y "Próximos" (${idsProx.length}) filtran bien`, 'E12');
   comprobar(ok30, 'periodo "30 días" en un toque', 'E1');
   await p.click('#rapidos button[data-rapido="recientes"]'); await p.waitForTimeout(300);
   // E9: tabla de todos los lanzamientos, ordenable
@@ -672,6 +678,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     const enlaces = await p.evaluate(() => [...document.querySelectorAll('dialog#ficha .canciones li a.c-titulo')].map(a => a.href));
     comprobar(enlaces.length === can.length && enlaces.every(h => /^https:\/\/www\.deezer\.com\/track\/\d+$/.test(h)),
       `ficha: cada canción enlaza a su página en Deezer (${enlaces.length})`, 'C10');
+    apuntar('C21', enlaces.length === can.length && enlaces.length > 0 && enlaces.every(h => /^https:\/\/www\.deezer\.com\/track\/\d+$/.test(h)));
   } else comprobar(false, 'ficha: lista de canciones con duración (ningún disco tiene canciones)', 'C10');
   if (w6.conOtros) {
     await p.goto(BASE + '#disco=' + encodeURIComponent(w6.conOtros), { waitUntil: 'networkidle' });
@@ -957,7 +964,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   const cambio = await p.evaluate(() => ({ lang: document.documentElement.lang, h2: document.querySelector('[data-seccion="semana"] h2')?.textContent || '',
     marca: document.querySelector('.marca [data-i18n="marca"]')?.textContent.trim() }));
   comprobar(inicio.marca === 'Side A' && cambio.marca === 'Cara A' && inicio.logo && /Side A/.test(inicio.titulo), `nombre propio con logo: "${inicio.marca}" en inglés, "${cambio.marca}" en español`, 'L6');
-  comprobar(cambio.lang === 'es' && /esta semana/i.test(cambio.h2), 'el selector cambia la web a español', 'L1');
+  comprobar(cambio.lang === 'es' && /esta semana|semana pasada|semana del/i.test(cambio.h2), 'el selector cambia la web a español', 'L1');
   await p.reload({ waitUntil: 'networkidle' });
   const recordado = await p.evaluate(() => document.documentElement.lang);
   await p.goto(BASE + '?lang=en', { waitUntil: 'networkidle' });
@@ -966,6 +973,98 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(recordado === 'es' && porEnlace === 'en' && p.url().includes('lang=en'), `se recuerda la elección (${recordado}) y ?lang=en manda y se conserva (${porEnlace})`, 'L2');
   comprobar(pedidos.has('en') && pedidos.has('es'), 'los textos salen de site/i18n/en.json y es.json', 'L3');
   comprobar(errores.length === 0, `sin errores de JavaScript en inglés${errores.length ? ': ' + errores.slice(0, 3).join(' | ') : ''}`, 'contenido');
+  await ctx.close();
+}
+// ---- W10 (4-dic, peticiones Q064–Q066): móvil Android (Pixel 9, 412 × 923), discos conocidos primero, logo que
+// lleva al inicio, «Quitar filtros» a la vista, leyenda de las marcas y encabezado de la semana veraz
+{
+  console.log('— Pixel 9 (Android)');
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 2.625, isMobile: true, hasTouch: true,
+    userAgent: 'Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36',
+    locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkaPhfDwAEhQHNwUYG6wAAAABJRU5ErkJggg==', 'base64');
+  await ctx.route(/^https?:\/\/(?!localhost)/, r => r.request().resourceType() === 'image'
+    ? r.fulfill({ status: 200, contentType: 'image/png', body: PNG }) : r.abort());
+  const p = await ctx.newPage();
+  const errores = [];
+  p.on('pageerror', e => errores.push(e.message));
+  const CAP = process.env.CAPTURAS ? path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../docs/capturas') : null;
+  const capturar = async n => { if (CAP) { fs.mkdirSync(CAP, { recursive: true }); await p.screenshot({ path: path.join(CAP, `w10-${n}-pixel9.jpg`), type: 'jpeg', quality: 55 }); } };
+  await p.goto(BASE, { waitUntil: 'networkidle' });
+  await p.locator('[data-seccion="semana"] .tarjeta').first().waitFor({ timeout: 8000 }).catch(() => {});
+  await capturar('1-inicio');
+  // X13: en tamaño Android, sin desplazamiento lateral, barra de secciones abajo y el primer disco pronto
+  const x13 = await p.evaluate(() => {
+    const barra = document.querySelector('#secciones')?.getBoundingClientRect();
+    const t0 = document.querySelector('[data-seccion="semana"] .tarjeta')?.getBoundingClientRect();
+    return { ancho: document.documentElement.scrollWidth - innerWidth, barra: !!barra && barra.height > 0 && barra.bottom <= innerHeight + 1,
+      primera: t0 ? t0.top / innerHeight : 1 };
+  });
+  // R42: en la semana, los discos por puntos de fama (de más a menos) y los poco conocidos plegados detrás de un botón
+  const r42 = await p.evaluate(async () => {
+    const x = await (await fetch('data/discos.json')).json(), cortes = x.fama_cortes || [];
+    const fama = new Map(x.discos.map(d => [d.id, d.fama || 0])), nivel = id => 1 + cortes.filter(c => fama.get(id) >= c).length;
+    const sec = document.querySelector('[data-seccion="semana"]');
+    const vis = [...sec.querySelectorAll('.rejilla:not([hidden]) .tarjeta')].map(t => nivel(t.dataset.id));
+    const ocultas = [...sec.querySelectorAll('.rejilla[hidden] .tarjeta')].map(t => nivel(t.dataset.id));
+    const puntos = [...sec.querySelectorAll('.rejilla:not([hidden]) .tarjeta')].every(t => t.querySelectorAll('.interes i.si').length === nivel(t.dataset.id));
+    return { vis, ocultas, puntos, cortes: cortes.length, boton: !!sec.querySelector('.menos-conocidos') };
+  });
+  let despliega = true;
+  if (r42.ocultas.length) {
+    await p.click('[data-seccion="semana"] .menos-conocidos'); await p.waitForTimeout(150);
+    despliega = await p.evaluate(() => { const b = document.querySelector('[data-seccion="semana"] .menos-conocidos');
+      return b.getAttribute('aria-expanded') === 'true' && !b.nextElementSibling.hidden; });
+  }
+  const ordenado = [...r42.vis, ...r42.ocultas].every((v, i, a) => i === 0 || a[i - 1] >= v);
+  comprobar(r42.vis.length > 0 && r42.cortes === 4 && ordenado && r42.puntos && r42.ocultas.every(n => n <= 2) && despliega,
+    `discos conocidos primero: puntos ${r42.vis.join('')}${r42.ocultas.length ? ' | plegados ' + r42.ocultas.join('') : ''}; el botón los despliega`, 'R42');
+  // X12: leyenda de las marcas a un toque desde la portada, sin errores de accesibilidad
+  await p.click('[data-seccion="semana"] .abre-leyenda'); await p.waitForTimeout(200);
+  await capturar('2-leyenda');
+  const ley = await p.evaluate(() => ({ abierta: !!document.querySelector('dialog#leyenda[open]'), marcas: document.querySelectorAll('#leyenda dt').length,
+    puntos: /Deezer/.test(document.querySelector('#leyenda')?.innerText || '') }));
+  const gravesLey = await auditar(p, 'leyenda');
+  await p.click('#cerrarLeyenda'); await p.waitForTimeout(150);
+  const cerrada = await p.evaluate(() => !document.querySelector('dialog#leyenda[open]'));
+  comprobar(ley.abierta && ley.marcas >= 5 && ley.puntos && cerrada && gravesLey === 0, `leyenda de las marcas a un toque (${ley.marcas} marcas, se cierra, accesibilidad ${gravesLey})`, 'X12');
+  // X11: con un filtro, «Quitar filtros» se ve entero en pantalla sin desplazar nada, y lo quita todo
+  await p.locator('#familias [role=tab]').nth(1).click(); await p.waitForTimeout(300);
+  await capturar('3-filtro');
+  const qf = await p.evaluate(() => { const b = document.querySelector('#activos:not([hidden]) .quitar-todo'); if (!b) return null;
+    const r = b.getBoundingClientRect(); return { dentro: r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight, texto: b.textContent.trim() }; });
+  if (qf) { await p.click('#activos .quitar-todo'); await p.waitForTimeout(300); }
+  const limpio = await p.evaluate(() => document.querySelector('#activos').hidden && !/[?&](fam|sub|sello|nmin)=/.test(location.search));
+  comprobar(!!qf && qf.dentro && /quitar filtros/i.test(qf.texto) && limpio, `«${qf?.texto}» a la vista con un solo filtro y lo quita todo`, 'X11');
+  // X10: desde otra sección y con filtros, el logo vuelve al inicio (Novedades, sin filtros, arriba)
+  await p.locator('#familias [role=tab]').nth(1).click(); await p.waitForTimeout(200);
+  await p.click('#secciones [data-destino="mejor"]'); await p.waitForTimeout(300);
+  await p.click('#irInicio'); await p.waitForTimeout(400);
+  const inicio = await p.evaluate(() => ({ seccion: document.querySelector('#secciones [aria-current="page"]')?.dataset.destino,
+    sinFiltros: document.querySelector('#activos').hidden, semana: !!document.querySelector('[data-seccion="semana"]'), arriba: scrollY < 5,
+    nombre: document.querySelector('#irInicio')?.getAttribute('aria-label') || '' }));
+  comprobar(inicio.seccion === 'novedades' && inicio.sinFiltros && inicio.semana && inicio.arriba && !!inicio.nombre,
+    `el logo lleva al inicio (sección ${inicio.seccion}, sin filtros: ${inicio.sinFiltros})`, 'X10');
+  // X14: «Esta semana» solo si es la semana de hoy; con el reloj del móvil dos semanas después, «Semana del …»
+  const semanaDe = async () => p.evaluate(async () => {
+    const x = await (await fetch('data/discos.json')).json();
+    const lunes = f => { const d = new Date(f + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); return d.toISOString().slice(0, 10); };
+    const max = x.discos.filter(d => d.fecha <= x.actualizado).reduce((m, d) => d.fecha > m ? d.fecha : m, '');
+    const hoy = new Date().toISOString().slice(0, 10), pas = new Date(lunes(hoy) + 'T12:00:00Z'); pas.setUTCDate(pas.getUTCDate() - 7);
+    const k0 = lunes(max), h = document.querySelector('[data-seccion="semana"] h2 span')?.textContent.trim() || '';
+    const esperado = k0 === lunes(hoy) ? /^esta semana$/i : k0 === pas.toISOString().slice(0, 10) ? /^la semana pasada$/i : /^semana del /i;
+    return { h, ok: esperado.test(h) };
+  });
+  const hoyReal = await semanaDe();
+  const act = await p.evaluate(async () => (await (await fetch('data/discos.json')).json()).actualizado);
+  const despues = new Date(act + 'T12:00:00Z'); despues.setUTCDate(despues.getUTCDate() + 14);
+  await p.clock.setFixedTime(despues);
+  await p.reload({ waitUntil: 'networkidle' });
+  await p.locator('[data-seccion="semana"] h2').first().waitFor({ timeout: 8000 }).catch(() => {});
+  const luego = await semanaDe();
+  comprobar(hoyReal.ok && luego.ok && /^semana del /i.test(luego.h), `encabezado veraz: hoy «${hoyReal.h}», dos semanas después «${luego.h}»`, 'X14');
+  comprobar(x13.ancho <= 1 && x13.barra && x13.primera <= 0.4 && errores.length === 0,
+    `Pixel 9: sin desplazamiento lateral, barra abajo, primer disco a ${Math.round(x13.primera * 100)} % del alto${errores.length ? '; errores: ' + errores.slice(0, 2).join(' | ') : ''}`, 'X13');
   await ctx.close();
 }
 await navegador.close();

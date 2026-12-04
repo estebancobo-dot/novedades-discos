@@ -163,6 +163,25 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
    - En marcha (scratchpad `cadena2.sh` y `cadena3.sh`): relectura de 10 webs de reseñas desde enero (`paginacion.hasta:
      400`) y radar de Deezer ampliado (6.000 artistas y vecinos); después No Depression, Glide, Americana Highways y KLOF
      con la regla nueva, y `pipeline --desde=enriquecer`. Si un reinicio los corta, relanzar (las cachés lo reanudan).
-10. **Siguiente**: al terminar, `validar --fase W1…W9`, prueba en navegador, comprobar Dandelion (Ella Langley) con
-    reseñas y Caitlyn Smith «Peace in My Mind», petición a `main` y publicar si todo cumple.
+10. **Tus 85 mensajes apuntados (4-dic, hecho)**: `data/peticiones.yaml` (71 peticiones con sus requisitos; 1 rechazada:
+    saltarse Cloudflare, por tu propia regla) y la comprobación `peticiones_registradas` (P9); su estado sale en
+    `docs/validacion.md` («Tus peticiones»): 54 cumplidas, 16 pendientes. Regla nueva en `CLAUDE.md`: cada mensaje se
+    apunta ahí en el mismo paso. Documentados `docs/taxonomia.md` (de dónde sale cada género, R46) y «Cómo se completan
+    los datos» en `docs/arquitectura.md` (R47). **Fallo encontrado y corregido**: la recogida semanal (solo relee 3
+    semanas) y las parciales (`--solo`) borraban los descartes anteriores, la fecha de la última recogida completa y los
+    bloqueos de otras webs; por eso no se sabía por qué faltaban discos famosos (prueba nueva).
+11. **Discos famosos primero (4-dic, R42, en la rama)**: fama de cada disco de 0 a 100 con seguidores del artista en Deezer
+    y oyentes en ListenBrainz (la mejor de las dos), oyentes del disco, reseñas, listas y Wikipedia
+    (`scraper/artistas.py` → `data/fama_artistas.json`; pesos en `web.fama`). Los puntos de la tarjeta son la fama en
+    quintiles; cada semana va de más a menos puntos y los de 1–2 puntos quedan plegados tras «Ver N discos menos
+    conocidos». Comprobaciones: `fama_cobertura` (≥ 95 % con alguna medida) y la prueba en navegador R42.
+12. **Móvil Android (4-dic, W10, en la rama)**: logo → inicio sin filtros (X10), «Quitar filtros» primero en cuanto hay
+    uno (X11), leyenda «¿Qué significan las marcas?» (X12), prueba completa en tamaño Pixel 9 412 × 923 (X13), «Esta
+    semana» solo si lo es, con el reloj del móvil (X14), 5 fechas rápidas arriba y todas en Filtros. W10: 6 de 7 (falta
+    `fama_cobertura`, 91,7 %, hasta que termine la descarga de seguidores de Deezer).
+13. **Siguiente**: terminar la descarga de fama (scratchpad `fama.log`) y `cadena4.sh` (fuentes nuevas + Wikipedia con el
+    código nuevo + `pipeline --desde=enriquecer`); corregir `data/estado_fuentes.json` (`fecha` = última recogida
+    completa, 29-nov; las lecturas de hoy fueron parciales con el código viejo); ver por qué faltan los famosos de
+    `famosos_presentes` (ahora con su motivo de descarte); `validar --fase W1…W10`, prueba en navegador, capturas Pixel 9
+    al usuario, petición a `main` y publicar si todo cumple.
 

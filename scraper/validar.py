@@ -1030,14 +1030,21 @@ def perdidos_reportados(c):
 
 @comprobacion
 def fama_cobertura(c):
-    """Cada disco publicado tiene una medida de fama (oyentes, seguidores, críticas, Wikipedia) para ordenar."""
+    """R42: cada disco publicado tiene alguna medida de lo conocido que es (seguidores del artista en Deezer, oyentes
+    en ListenBrainz o reseñas) para ponerlo en su sitio; sin ninguna, quedaría al final aunque fuera famoso."""
+    from .web import senales_fama
+    fama_art = _leer(c.rutas.get("fama_artistas", "data/fama_artistas.json"), None)
+    if not fama_art:
+        return R("sin_datos", detalle="aún no hay data/fama_artistas.json (fase artistas)")
+    pop = _leer(c.rutas.get("popularidad", "data/popularidad.json"), {})
     pub = _publicados(c)
-    con = [d for d in pub if d.get("fama") is not None]
-    if not con:
+    sin = [d for d in pub if not any(v for k, v in senales_fama(d, fama_art, pop).items() if k != "wikipedia")]
+    pct = round(100 * (len(pub) - len(sin)) / len(pub), 1) if pub else None
+    if pct is None:
         return R("sin_datos")
-    pct = round(100 * len(con) / len(pub), 1)
     minimo = float(c.umb.get("fama_min_pct", 95))
-    return R("ok" if pct >= minimo else "fallo", pct, f"{len(con)} de {len(pub)} discos con medida de fama (mínimo {minimo} %)")
+    return R("ok" if pct >= minimo else "fallo", pct, f"{len(pub) - len(sin)} de {len(pub)} discos con alguna medida de fama (mínimo {minimo} %)",
+             [f"{d['artista']} – {d['titulo']}" for d in sin])
 
 
 # ---------------------------------------------------------------- motor

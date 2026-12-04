@@ -126,6 +126,9 @@ def main():
     p_art, p_pop = ruta(config["rutas"].get("artistas", "data/artistas.json")), ruta(config["rutas"].get("popularidad", "data/popularidad.json"))
     artistas = json.load(open(p_art, encoding="utf-8")) if os.path.exists(p_art) else {}
     popularidad = json.load(open(p_pop, encoding="utf-8")) if os.path.exists(p_pop) else {}
+    p_fama = ruta(config["rutas"].get("fama_artistas", "data/fama_artistas.json"))
+    fama_art = json.load(open(p_fama, encoding="utf-8")) if os.path.exists(p_fama) else {}
+    senales = {}            # señales de fama de cada disco (se convierten en la fama 0–100 al final)
     principal = lambda d: (d.get("mbid_artistas") or [None])[0]
     salida = []
     for d in discos:
@@ -136,6 +139,7 @@ def main():
         en_listas = d.get("listas_anuales", [])
         puntos = puntuacion(notas, len(en_listas), len(d.get("resenas", [])), len({x["id"] for x in d.get("fuentes", [])}),
                             destacado, media_global, peso_prior)
+        senales[d["id"]] = senales_fama(d, fama_art, popularidad)
         salida.append({
             "id": d["id"], "artista": d["artista"], "titulo": d["titulo"],
             "fecha": d["fecha"], "fecha_exacta": d.get("fecha_exacta", True),
@@ -176,11 +180,12 @@ def main():
     # y los detalles de la ficha (enlaces, fuentes, reseñas…) por meses, solo al abrir un disco.
     indice, fichas = [], {}
     cfg_web = config.get("web") or {}
-    niveles = interes(salida)
+    famas = fama(senales, (cfg_web.get("fama") or {}).get("pesos"))
+    niveles = interes(famas)
     hoy_d = dt.date.fromisoformat(actualizado)
     desde_citas = (hoy_d - dt.timedelta(days=int(cfg_web.get("citas_dias", 60)))).isoformat()
     for d in salida:
-        d["interes"] = niveles[d["id"]]
+        d["interes"], d["fama"] = niveles[d["id"]], famas[d["id"]]
         if d["fecha"] >= desde_citas:          # "Discos a seguir": la frase de su mejor reseña
             c = cita(d, int(cfg_web.get("cita_max", 200)))
             if c:
@@ -188,7 +193,8 @@ def main():
     for d in salida:
         det = {k: d[k] for k in CAMPOS_FICHA if d.get(k) not in (None, [], {})}
         fichas.setdefault(d["fecha"][:7], {})[d["id"]] = det
-        indice.append(compactar({**{k: v for k, v in d.items() if k not in CAMPOS_FICHA}, "n_resenas": len(d["resenas"])}))
+        # los puntos (interes) no van en el índice: la web los calcula con la fama y los cortes de cada nivel
+        indice.append(compactar({**{k: v for k, v in d.items() if k not in CAMPOS_FICHA and k != "interes"}, "n_resenas": len(d["resenas"])}))
     _paginas_artista(base, discos, salida, artistas)
     dir_fichas = os.path.join(base, "data/fichas")
     if os.path.isdir(dir_fichas):
@@ -211,6 +217,7 @@ def main():
                    "imprescindible": cfg_web.get("imprescindible") or {"nota": 8.0, "resenas": 3},
                    "ranking_max": cfg_web.get("ranking_max") or {"anio": 100, "mes": 50, "semana": 20},
                    "resenas_visibles": int(cfg_web.get("resenas_visibles", 6)),
+                   "fama_cortes": cortes_fama(famas, niveles),
                    "discos": indice}, f,
                   ensure_ascii=False, separators=(",", ":"))
     # U10: índice de inicio con lo que enseña la portada (desde un poco antes de los últimos 5 meses, y los próximos);
@@ -298,14 +305,58 @@ def compactar(d: dict) -> dict:
     return x
 
 
-def interes(discos: list[dict]) -> dict:
-    """Interés de 1 a 5 (los puntos de la tarjeta, como la popularidad de New Music Tracker): cuántas fuentes
-    lo anuncian, cuántas reseñas tiene y en cuántas listas de fin de año sale, por quintiles de todos los discos."""
+def senales_fama(d: dict, fama_art: dict, popularidad: dict) -> dict:
+    """Lo que dice lo conocido que es un disco (4-dic): seguidores del artista en Deezer, oyentes del artista y del
+    disco en ListenBrainz, reseñas de prensa, listas de fin de año y si tiene artículo en Wikipedia."""
+    mb = (d.get("mbid_artistas") or [None])[0]
+    dz = (fama_art.get("dz_disco") or {}).get(str((d.get("deezer") or {}).get("id")))
+    return {"fans": ((fama_art.get("dz") or {}).get(str(dz)) or {}).get("fans") or 0,
+            "oyentes_artista": (fama_art.get("lb") or {}).get(mb) or 0,
+            "oyentes_disco": (popularidad.get(d.get("mbid")) or {}).get("oyentes") or 0,
+            "resenas": len(d.get("resenas", [])),
+            "listas": len(d.get("listas_anuales") or []),
+            "wikipedia": 1 if d.get("wikipedia") else 0}
+
+
+PESOS_FAMA = {"artista": 3, "disco": 1, "resenas": 2, "listas": 1, "wikipedia": 1}
+
+
+def fama(senales: dict, pesos: dict | None = None) -> dict:
+    """Fama de 0 a 100 de cada disco: cada señal se pasa a su posición entre todos los discos (0 = el que menos,
+    1 = el que más; sin dato = 0) y se suman con los pesos de data/config.yaml (web.fama.pesos). Del artista cuenta
+    la mejor de sus dos medidas (Deezer o ListenBrainz): cada una tiene un público distinto (el country comercial
+    está en Deezer y casi nada en ListenBrainz)."""
     import bisect
-    valor = {d["id"]: len(d["fuentes"]) + 1.5 * len(d["resenas"]) + 2 * len(d.get("listas") or []) for d in discos}
-    orden = sorted(valor.values())
+    pesos = {**PESOS_FAMA, **(pesos or {})}
+    claves = ["fans", "oyentes_artista", "oyentes_disco", "resenas", "listas", "wikipedia"]
+    ordenados = {k: sorted(v[k] for v in senales.values()) for k in claves}
+    n = len(senales) or 1
+
+    def pos(k, v):
+        return bisect.bisect_left(ordenados[k], v) / n if v else 0.0
+
+    total = sum(pesos.values()) or 1
+    res = {}
+    for i, v in senales.items():
+        p = {"artista": max(pos("fans", v["fans"]), pos("oyentes_artista", v["oyentes_artista"])),
+             "disco": pos("oyentes_disco", v["oyentes_disco"]), "resenas": pos("resenas", v["resenas"]),
+             "listas": pos("listas", v["listas"]), "wikipedia": float(v["wikipedia"])}
+        res[i] = round(100 * sum(pesos[k] * p[k] for k in pesos if k in p) / total)
+    return res
+
+
+def cortes_fama(famas: dict, niveles: dict) -> list[int]:
+    """La fama mínima de cada nivel de puntos, del 2 al 5 (la web calcula los puntos con ellos: así el índice no
+    lleva los dos números)."""
+    return [min((famas[k] for k, n in niveles.items() if n >= nivel), default=101) for nivel in (2, 3, 4, 5)]
+
+
+def interes(famas: dict) -> dict:
+    """Los puntos de la tarjeta (1 a 5): la fama del disco por quintiles (el 20 % más conocido tiene 5)."""
+    import bisect
+    orden = sorted(famas.values())
     n = len(orden) or 1
-    return {k: min(5, 1 + int(5 * bisect.bisect_left(orden, v) / n)) for k, v in valor.items()}
+    return {k: min(5, 1 + int(5 * bisect.bisect_left(orden, v) / n)) for k, v in famas.items()}
 
 
 def cita(d: dict, maximo: int = 200) -> dict | None:
@@ -450,10 +501,11 @@ _RX_LIGERA = re.compile(r"dzcdn\.net|coverartarchive\.org|bcbits\.com|mzstatic\.
 
 
 def _orden_semana(d: dict) -> tuple:
-    """Orden de "Esta semana" (igual que ordenSemana en site/app.js): con portada primero; entre ellas, las de tamaño
-    de tarjeta antes que las grandes de las revistas (la primera imagen llega antes); destacados; más reseñas; artista."""
-    return (not d.get("portada"), not _RX_LIGERA.search(d.get("portada") or ""), not d.get("destacado"),
-            -len(d.get("resenas", [])), d["artista"])
+    """Orden de cada semana (igual que ordenFama en site/app.js, R42): más puntos de fama primero; dentro de cada
+    nivel, con portada antes, por fama, las portadas de tamaño de tarjeta antes que las grandes (la primera imagen
+    llega antes), más reseñas y artista."""
+    return (-(d.get("interes") or 0), not d.get("portada"), -(d.get("fama") or 0),
+            not _RX_LIGERA.search(d.get("portada") or ""), -len(d.get("resenas", [])), d["artista"])
 
 
 def _previa_portada(base: str, discos: list[dict], hoy: str, n: int = 6) -> None:

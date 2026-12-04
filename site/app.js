@@ -12,7 +12,7 @@ const SERVICIOS = { deezer: "Deezer", spotify: "Spotify", apple: "Apple Music", 
   qobuz: "Qobuz", youtube: "YouTube", musicbrainz: "MusicBrainz", discogs: "Discogs", allmusic: "AllMusic" };
 const SIN_SUB = "_sin";
 
-let DATOS = null, SUB = {}, HOY = "", POR_ID = {};
+let DATOS = null, SUB = {}, HOY = "", POR_ID = {}, FAMA_CORTES = [];
 const estado = { familia: "todas", subs: new Set(), desde: "", hasta: "", sello: "", q: "",
   orden: "fecha", destacados: false, milista: false, tandas: 1, anio: "", notaMin: 0, conResenas: false, misArtistas: false, artista: "", unoPorArtista: false, pais: "" };
 
@@ -422,11 +422,15 @@ function rangosRapidos() {
     ["90", dias(-90), HOY], ["mes", mes + "-01", finMes(mes)], ["anio", anio + "-01-01", anio + "-12-31"],
     ["proximos", dias(1), ""], ["todo", "", ""]];
 }
+// 4-dic (Q064, menos confuso): arriba solo 5; todos, en Filtros → Fechas. «Próximos» ya es una sección de la barra.
+const RAPIDOS_ARRIBA = ["recientes", "semana", "30", "anio", "todo"];
 function pintarRapidos() {
   // W9: las fechas rápidas, solo en Novedades (en Lo mejor, Próximos, Mi música y el artista no hacen nada)
   $("#rapidos").hidden = seccionActual() !== "novedades" || !!estado.artista;
-  $("#rapidos").innerHTML = rangosRapidos().map(([k, d, h]) => `<button class="chip chip-sm" data-rapido="${k}"
-    aria-pressed="${estado.desde === d && estado.hasta === h}">${t("rapido." + k)}</button>`).join("");
+  const chip = ([k, d, h]) => `<button class="chip chip-sm" data-rapido="${k}"
+    aria-pressed="${estado.desde === d && estado.hasta === h}">${t("rapido." + k)}</button>`;
+  $("#rapidos").innerHTML = rangosRapidos().filter(r => RAPIDOS_ARRIBA.includes(r[0])).map(chip).join("");
+  $("#rapidosPanel").innerHTML = rangosRapidos().map(chip).join("");
 }
 
 let TURNO_PINTADO = 0;
@@ -491,9 +495,7 @@ function pintar() {
     // primero lo que ya ha salido con portada; los que no tienen, al final
     // con portada primero y, entre ellos, las de tamaño de tarjeta (Deezer, Cover Art Archive, Bandcamp) antes que las
     // grandes de las revistas: la primera imagen llega antes (U10). Debe coincidir con scraper/web.py (_orden_semana).
-    const ligera = d => /dzcdn\.net|coverartarchive\.org|bcbits\.com|mzstatic\.com/.test(d.portada || "");
-    const ordenSemana = ds => ds.sort((a, b) => (!!b.portada - !!a.portada) || (ligera(b) - ligera(a)) || (b.destacado - a.destacado)
-      || b.n_resenas - a.n_resenas || a.artista.localeCompare(b.artista));
+    const ordenSemana = ordenFama;
     // 0. D4: novedades de los artistas que sigues, arriba (los dos últimos meses y lo próximo)
     if (Object.keys(SIGUIENDO).length) {
       const desdeSeg = restarMeses(HOY, 2);
@@ -504,9 +506,10 @@ function pintar() {
     // 1. Esta semana (la última semana con discos publicados)
     if (claves.length) {
       const k0 = claves[0], ds = ordenSemana(semanas.get(k0));
-      html += `<section class="semana" data-seccion="semana" data-mes="${k0.slice(0, 7)}"><h2><span>${t("inicio.esta_semana")}</span><span>${ds.length} ${verTodo({ desde: k0, hasta: finSemana(k0), orden: "fecha" })}</span></h2>
-        <p class="sub-semana">${t("inicio.semana_del", { fecha: fechaLarga(k0) })} · ${t("discos.n", { n: ds.length })}</p>
-        <div class="rejilla">${ds.map(tarjeta).join("")}</div></section>`;
+      html += `<section class="semana" data-seccion="semana" data-mes="${k0.slice(0, 7)}"><h2><span>${tituloSemana(k0)}</span><span>${ds.length} ${verTodo({ desde: k0, hasta: finSemana(k0), orden: "fecha" })}</span></h2>
+        <p class="sub-semana">${t("inicio.semana_del", { fecha: fechaLarga(k0) })} · ${t("discos.n", { n: ds.length })}
+          <button class="abre-leyenda" aria-haspopup="dialog">${t("leyenda.abrir")}</button></p>
+        ${rejillaFama(ds)}</section>`;
     }
     // 2. Mejores notas recientes (último mes), como AnyDecentMusic
     const haceUnMes = restarMeses(HOY, 1);
@@ -548,7 +551,7 @@ function pintar() {
         const ds = ordenSemana(semanas.get(k));
         const mes = ds.reduce((m, d) => d.fecha.slice(0, 7) > m ? d.fecha.slice(0, 7) : m, "");
         html += `<section class="semana" data-mes="${mes}"><h2><span>${t("inicio.semana_del", { fecha: fechaLarga(k) })}</span><span>${ds.length} ${verTodo({ desde: k, hasta: finSemana(k), orden: "fecha" })}</span></h2>
-          <div class="rejilla">${ds.map(tarjeta).join("")}</div></section>`;
+          ${rejillaFama(ds)}</section>`;
       }
       html += `</div>`;
     }
@@ -588,16 +591,14 @@ function pintarPorDias(lista, main) {
   for (const d of exactos) { if (!dias.has(d.fecha)) dias.set(d.fecha, []); dias.get(d.fecha).push(d); }
   const claves = [...dias.keys()].sort().reverse();
   const visibles = claves.slice(0, estado.tandas * DIAS_POR_TANDA);
-  const ligera = d => /dzcdn\.net|coverartarchive\.org|bcbits\.com|mzstatic\.com/.test(d.portada || "");
-  const orden = ds => ds.sort((a, b) => (!!b.portada - !!a.portada) || (ligera(b) - ligera(a)) || (b.destacado - a.destacado)
-    || b.n_resenas - a.n_resenas || a.artista.localeCompare(b.artista));
+  const orden = ordenFama;
   let html = `<nav class="linea-tiempo" aria-label="${t("dias.saltar")}">${claves.map(k =>
     `<button class="chip chip-sm" data-dia="${k}"${k === HOY ? ' aria-current="date"' : ""}>${esc(FMT.diaCorto.format(comoFecha(k)))}<small>${FMT.num.format(dias.get(k).length)}</small></button>`).join("")}
     ${sinDia.length ? `<button class="chip chip-sm" data-dia="sin">${t("dias.sin_dia")}<small>${FMT.num.format(sinDia.length)}</small></button>` : ""}</nav>`;
   for (const k of visibles) {
     const ds = orden(dias.get(k));
     html += `<section class="semana dia" id="dia-${k}" data-seccion="dia"><h2><span>${esc(FMT.diaLargo.format(comoFecha(k)))}${k > HOY ? ` · ${t("ficha.proximamente")}` : ""}</span><span>${t("discos.n", { n: ds.length })}</span></h2>
-      <div class="rejilla">${ds.map(tarjeta).join("")}</div></section>`;
+      ${rejillaFama(ds)}</section>`;
   }
   const todos = visibles.length === claves.length;
   if (!todos) html += `<button class="mas" id="mas">${t("comun.ver_mas")}</button>`;
@@ -693,6 +694,33 @@ function pintarArtista(lista, main) {
   main.querySelectorAll(".artista-cab [data-filtro-sub]").forEach(b => { b.onclick = () => {
     Object.assign(estado, { artista: "", subs: new Set([b.dataset.filtroSub]), desde: "", tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); }; });
   main.querySelectorAll("[data-discografia]").forEach(b => { b.onclick = () => { estado.discografiaEntera = b.dataset.discografia; pintar(); }; });
+}
+
+// X14: «Esta semana» solo si de verdad es la semana de hoy (con el reloj del móvil, no con la fecha de los datos:
+// los datos se recogen los sábados y el viernes siguiente esa semana ya es «la pasada»).
+function tituloSemana(k) {
+  const hoyReal = new Date().toISOString().slice(0, 10), estaSemana = lunes(hoyReal);
+  const pasada = comoFecha(estaSemana); pasada.setUTCDate(pasada.getUTCDate() - 7);
+  return k === estaSemana ? t("inicio.esta_semana") : k === pasada.toISOString().slice(0, 10) ? t("inicio.semana_pasada")
+    : t("inicio.semana_del", { fecha: fechaLarga(k) });
+}
+// R42 (4-dic): los discos más conocidos primero. Por puntos (la fama en quintiles: seguidores y oyentes del artista,
+// reseñas, listas, Wikipedia); dentro de cada nivel, con portada antes y por fama. Debe coincidir con
+// scraper/web.py (_orden_semana): las primeras tarjetas ya vienen escritas en la página.
+const LIGERA = /dzcdn\.net|coverartarchive\.org|bcbits\.com|mzstatic\.com/;
+function ordenFama(ds) {
+  return ds.sort((a, b) => (b.interes || 0) - (a.interes || 0) || (!!b.portada - !!a.portada) || (b.fama || 0) - (a.fama || 0)
+    || (LIGERA.test(b.portada || "") - LIGERA.test(a.portada || "")) || b.n_resenas - a.n_resenas || a.artista.localeCompare(b.artista));
+}
+// Rejilla de una semana o un día: los conocidos a la vista y los poco conocidos (1–2 puntos) plegados detrás de un
+// botón, para que no tapen a los importantes. Si casi todos son poco conocidos, se enseñan al menos MIN_VISIBLES.
+const MIN_VISIBLES = 8;
+function rejillaFama(ds) {
+  const n = Math.max(MIN_VISIBLES, ds.filter(d => (d.interes || 0) >= 3).length);
+  const vis = ds.slice(0, n), resto = ds.slice(n);
+  return `<div class="rejilla">${vis.map(tarjeta).join("")}</div>` + (resto.length
+    ? `<button class="mas menos-conocidos" aria-expanded="false">${t("inicio.menos_conocidos", { n: resto.length })}</button>
+       <div class="rejilla" hidden>${resto.map(tarjeta).join("")}</div>` : "");
 }
 
 function conectarMas() {
@@ -994,7 +1022,8 @@ function pintarActivos() {
   const rapido = rangosRapidos().find(([, d, h]) => estado.desde === d && estado.hasta === h);
   if (!rapido) etiqueta("fechas", `${estado.desde ? fechaLarga(estado.desde) : "…"} – ${estado.hasta ? fechaLarga(estado.hasta) : "…"}`);
   else if (rapido[0] !== "recientes") etiqueta("fechas", t("rapido." + rapido[0]));
-  if (et.length > 1) et.push(`<button class="chip chip-sm quitar-todo" data-quitar="todo">${t("filtros.quitar_todo")}</button>`);
+  // X11: «Quitar filtros» en cuanto hay alguno, el primero (a la vista sin desplazar la fila)
+  if (et.length) et.unshift(`<button class="chip chip-sm quitar-todo" data-quitar="todo">${t("filtros.quitar_todo")}</button>`);
   const caja = $("#activos"); caja.innerHTML = et.join(""); caja.hidden = !et.length;
 }
 
@@ -1008,6 +1037,7 @@ function normalizar(ds) {          // índice ligero (U6): portadas abreviadas y
   for (const d of ds) {
     d.portada = expandirPortada(d.portada); d.portada_alt = expandirPortada(d.portada_alt);
     d.fecha_exacta ??= true; d.destacado ??= false; d.tipo ??= "álbum"; d.listas ??= []; d.nota ??= null; d.sello ??= null;
+    d.fama ??= 0; d.interes = 1 + FAMA_CORTES.filter(c => d.fama >= c).length;     // puntos de 1 a 5 (R42)
   }
 }
 const todosLosAnios = () => Object.keys(DATOS.anios || {}).sort();
@@ -1304,6 +1334,8 @@ async function abrirFicha(id) {
 // ------------------------------------------------------------ eventos
 function eventos() {
   $("#contenido").addEventListener("click", e => {
+    const mc = e.target.closest(".menos-conocidos");
+    if (mc) { const r = mc.nextElementSibling; r.hidden = !r.hidden; mc.setAttribute("aria-expanded", String(!r.hidden)); return; }
     const v = e.target.closest(".ver-todo");
     if (v) { e.preventDefault(); Object.assign(estado, JSON.parse(v.dataset.ver), { tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); return; }
     const ir = e.target.closest("[data-ir-artista]"); if (ir) { irArtista(ir.dataset.irArtista); return; }
@@ -1408,13 +1440,24 @@ function eventos() {
   $("#vRejilla").onclick = () => { VISTA = "rejilla"; local.set("vista", VISTA); actualizar(); };
   $("#vLista").onclick = () => { VISTA = "lista"; local.set("vista", VISTA); actualizar(); };
   $("#vTabla").onclick = () => { VISTA = "tabla"; local.set("vista", VISTA); estado.tandas = 1; actualizar(); };
-  $("#rapidos").onclick = e => {
+  $("#rapidos").onclick = $("#rapidosPanel").onclick = e => {
     const b = e.target.closest("button[data-rapido]"); if (!b) return;
     const [, desde, hasta] = rangosRapidos().find(r => r[0] === b.dataset.rapido);
     Object.assign(estado, { desde, hasta, tandas: 1 });
     if (estado.orden === "mejor") estado.orden = "fecha";
     actualizar();
   };
+  // X10: el logo vuelve al inicio (Novedades, sin filtros)
+  $("#irInicio").onclick = e => {
+    e.preventDefault();
+    Object.assign(estado, { familia: "todas", subs: new Set(), sello: "", destacados: false, notaMin: 0, conResenas: false,
+      misArtistas: false, pais: "", desde: restarMeses(HOY, 5), hasta: "", orden: "fecha" });
+    irSeccion("novedades");
+  };
+  // X12: leyenda de las marcas
+  $("#contenido").addEventListener("click", e => { if (e.target.closest(".abre-leyenda")) $("#leyenda").showModal(); });
+  $("#cerrarLeyenda").onclick = () => $("#leyenda").close();
+  $("#leyenda").addEventListener("click", e => { if (e.target === $("#leyenda")) $("#leyenda").close(); });
   // idioma: se guarda la elección; con el panel o una ficha abiertos, se repintan en el idioma nuevo
   $("#idioma").onchange = async e => {
     const l = e.target.value; local.set("idioma", l);
@@ -1436,6 +1479,7 @@ Promise.all([primerasPortadas.then(() => fetch("data/inicio.json", { cache: "no-
   .then(([datos]) => {
     DATOS = datos;
     HOY = datos.actualizado;
+    FAMA_CORTES = datos.fama_cortes || [];
     COMPLETO = !datos.desde_inicio || !datos.anios;            // sin índice de inicio por años: ya está todo
     normalizar(datos.discos);
     for (const [fk, f] of Object.entries(datos.familias))
