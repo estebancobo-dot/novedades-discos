@@ -152,7 +152,7 @@ def main():
             "canciones": d.get("canciones") or None,
             "dicen": resumen(d.get("descripciones", []), config.get("web") or {}),
             "resenas": [{"nombre": nombre_publico(r["nombre"], cfg_fuentes.get(r.get("fuente"))), "url": r.get("url"), "nota": r.get("nota"), "fecha": r.get("fecha"),
-                         **({"frase": r["frase"]} if r.get("frase") else {})}
+                         **({"frase": r["frase"]} if r.get("frase") else {}), **({"autor": r["autor"]} if r.get("autor") else {})}
                         for r in d.get("resenas", [])],
             "fuentes": [{"nombre": nombre_publico(x["nombre"], cfg_fuentes.get(x.get("id"))), "url": x.get("url"), "fecha": x.get("fecha"), "rol": x.get("rol")}
                         for x in d.get("fuentes", [])],

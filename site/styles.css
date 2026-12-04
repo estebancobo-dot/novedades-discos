@@ -446,6 +446,9 @@ main#contenido { min-height: 100vh; }
 .r-cab { margin: 0; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
 .r-cab .medio { font-weight: 700; }
 .r-fecha { font-size: 12.5px; color: var(--tinta-suave); white-space: nowrap; }
+.r-autor { font-size: 12.5px; color: var(--tinta-suave); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.r-autor::before { content: "· "; }
+.r-cab .r-fecha { margin-left: auto; }
 .resena-tarjeta .frase { margin: 6px 0; line-height: 1.45; }
 .resena-tarjeta a { font-size: 13px; font-weight: 600; color: var(--acento); }
 .ico-sm { width: 14px; height: 14px; }
