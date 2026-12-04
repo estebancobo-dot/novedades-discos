@@ -128,7 +128,12 @@ def leer_radar(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente:
 def leer_radar_deezer(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente:
     """Discografía al día de cada artista de interés en Deezer (API pública, sin clave).
     Idea de ydniM/Music-Releases-Feed. El artista se identifica por nombre exacto
-    (normalizado) y solo se aceptan lanzamientos de tipo álbum."""
+    (normalizado) y solo se aceptan lanzamientos de tipo álbum.
+
+    Vecinos (30-nov): también los "artistas relacionados" de Deezer que salen relacionados con al menos
+    `vecinos.min_coincidencias` de los nuestros (Caitlyn Smith: relacionada con Kacey Musgraves, Lori McKenna y
+    Maren Morris, y ninguna fuente la había nombrado). El número de Deezer de cada artista y sus relacionados se
+    guardan en `cache_radar_deezer` para no repetir la búsqueda cada semana."""
     res = ResultadoFuente(cfg["id"])
     _ids, nombres_norm = artistas_de_interes(config)
     p = ruta(config["rutas"]["cache_musicbrainz"])
@@ -138,19 +143,25 @@ def leer_radar_deezer(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente
     lo = desde or hoy - dt.timedelta(days=45)
     hi = hoy + dt.timedelta(days=int(cfg.get("dias_adelante", 180)))
     maximo = int(cfg.get("max_artistas", 1000))
-    for nombre in nombres[:maximo]:
-        q = urllib.parse.quote(nombre)
-        r = nav.get(f"https://api.deezer.com/search/artist?limit=5&q={q}", acepta="application/json")
+    vec = cfg.get("vecinos") or {}
+    p_rd = ruta(config["rutas"].get("cache_radar_deezer", "data/cache/radar_deezer.json"))
+    rd = json.load(open(p_rd, encoding="utf-8")) if os.path.exists(p_rd) else {}
+    ids_dz, relacionados = rd.setdefault("ids", {}), rd.setdefault("relacionados", {})
+    dias_rel = int(vec.get("refrescar_dias", 30))
+
+    def json_dz(url):
+        r = nav.get(url, acepta="application/json")
         res.paginas += 1
         if r.estado != 200:
-            continue
-        cands = [a for a in json.loads(r.texto).get("data", []) if normalizar(a.get("name")) == normalizar(nombre)]
-        if len(cands) != 1:          # homónimos: no se adivina
-            continue
-        r = nav.get(f"https://api.deezer.com/artist/{cands[0]['id']}/albums?limit=50", acepta="application/json")
-        if r.estado != 200:
-            continue
-        for a in json.loads(r.texto).get("data", []):
+            return None
+        try:
+            return json.loads(r.texto)
+        except ValueError:
+            return None
+
+    def albumes(aid, nombre):
+        d = json_dz(f"https://api.deezer.com/artist/{aid}/albums?limit=50")
+        for a in (d or {}).get("data", []):
             if a.get("record_type") != "album" or not a.get("release_date"):
                 continue
             try:
@@ -160,5 +171,39 @@ def leer_radar_deezer(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente
             if lo <= f <= hi:
                 res.items.append(Item(fuente=cfg["id"], artista=nombre, titulo=a.get("title") or "", fecha=f,
                                       fecha_tipo="lanzamiento", url=a.get("link"), portada=a.get("cover_medium")))
-    res.detalle = f"{len(nombres)} artistas consultados"
+
+    vecinos, nombre_vecino = {}, {}
+    for nombre in nombres[:maximo]:
+        k = normalizar(nombre)
+        if k not in ids_dz:
+            d = json_dz(f"https://api.deezer.com/search/artist?limit=5&q={urllib.parse.quote(nombre)}")
+            if d is None:
+                continue
+            cands = [a for a in d.get("data", []) if normalizar(a.get("name")) == k]
+            ids_dz[k] = cands[0]["id"] if len(cands) == 1 else None        # homónimos: no se adivina
+        aid = ids_dz.get(k)
+        if not aid:
+            continue
+        albumes(aid, nombre)
+        if vec.get("activo"):
+            e = relacionados.get(str(aid))
+            if not e or (hoy - dt.date.fromisoformat(e["fecha"])).days > dias_rel:
+                d = json_dz(f"https://api.deezer.com/artist/{aid}/related?limit=20")
+                if d is not None:
+                    e = relacionados[str(aid)] = {"fecha": hoy.isoformat(),
+                                                  "lista": [[a["id"], a["name"]] for a in d.get("data", []) if a.get("id")]}
+            for vid, vnombre in (e or {}).get("lista", []):
+                if normalizar(vnombre) not in nombres_norm:
+                    vecinos[vid] = vecinos.get(vid, 0) + 1
+                    nombre_vecino[vid] = vnombre
+    elegidos = []
+    if vec.get("activo"):
+        minimo = int(vec.get("min_coincidencias", 2))
+        elegidos = sorted((v for v, n in vecinos.items() if n >= minimo), key=lambda v: -vecinos[v])[:int(vec.get("max", 3000))]
+        for vid in elegidos:
+            albumes(vid, nombre_vecino[vid])
+    os.makedirs(os.path.dirname(p_rd), exist_ok=True)
+    with open(p_rd, "w", encoding="utf-8") as f:
+        json.dump(rd, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    res.detalle = f"{min(len(nombres), maximo)} artistas consultados y {len(elegidos)} relacionados (vecinos)"
     return res

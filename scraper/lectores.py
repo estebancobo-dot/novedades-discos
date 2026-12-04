@@ -426,6 +426,20 @@ def portada_de_rss(html_entrada: str, regla, titulo: str | None = None) -> str |
     return None
 
 
+_RX_OG_IMAGEN = re.compile(r'<meta[^>]+(?:property|name)=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']|'
+                           r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']og:image["\']', re.I)
+
+
+def portada_de_pagina(html_pagina: str, titulo: str | None) -> str | None:
+    """J1 (4-dic): la imagen principal (og:image) de la página de una reseña como portada, con la regla "titulo":
+    solo si el nombre del archivo lleva el título del disco o "cover" (si no, suele ser una foto del grupo)."""
+    for m in _RX_OG_IMAGEN.finditer(html_pagina or ""):
+        url = m.group(1) or m.group(2)
+        if url and portada_de_rss(f'<img src="{url}">', "titulo", titulo):
+            return portada_de_rss(f'<img src="{url}">', "titulo", titulo)
+    return None
+
+
 def primera_frase(texto: str | None, minimo: int = 60, maximo: int = 280, quitar: str | None = None,
                   artista: str | None = None, titulo: str | None = None) -> str | None:
     """Primeras frases del extracto de una reseña (lo que el propio medio publica en su RSS), sin datos de

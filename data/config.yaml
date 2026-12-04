@@ -179,6 +179,7 @@ rutas:
   cache_artistas: data/cache/artistas.json   # origen y discografía de cada artista (MusicBrainz)
   artistas: data/artistas.json               # lo que usa la web (por identificador de MusicBrainz)
   popularidad: data/popularidad.json         # oyentes de cada disco (ListenBrainz)
+  cache_radar_deezer: data/cache/radar_deezer.json  # número de Deezer de cada artista y sus relacionados (radar)
 
 # Datos de artista (scraper/artistas.py, W7): origen y discografía de MusicBrainz (≤ 1 petición/s) y popularidad
 # de cada disco en ListenBrainz (en lotes, sin clave).
@@ -203,6 +204,7 @@ validacion:
   muestra_acierto_min_pct: 85
   acuerdo_wikipedia_min_pct: 85
   resenas_min_pct: 50             # discos publicados con al menos una reseña
+  resenas_mes_min_fraccion: 0.5   # ningún mes con menos de la mitad de la media de discos con reseña (30-nov)
   cobertura_min_pct: {portada: 95, fecha_exacta: 85, sello: 70, pistas: 80, enlace_escucha: 80, subgenero: 75}
   salto_max_pct: 30                 # cambio semana a semana que se marca como aviso
   listas_anuales_desde: 2019

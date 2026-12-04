@@ -6,10 +6,10 @@ Ventana: del **2026-01-01** (5 meses atrás) al **2027-05-29** (anunciados). Gen
 
 | | |
 |---|---|
-| Discos en la web | **3981** (3863 publicados · 118 próximamente) |
+| Discos en la web | **3980** (3863 publicados · 117 próximamente) |
 | Country / Americana / Folk | 1358 |
 | Hard rock / AOR | 636 |
-| Rock y metal | 1886 |
+| Rock y metal | 1885 |
 | Punk y garage | 500 |
 | Indie y pop-rock | 661 |
 | Blues | 307 |
@@ -17,9 +17,9 @@ Ventana: del **2026-01-01** (5 meses atrás) al **2027-05-29** (anunciados). Gen
 | Cantautores | 185 |
 | Con subgénero | 3185 (80 %) |
 | En Bandcamp | 2074 (52 %) |
-| Aparecen en una sola fuente | 1448 (36 %) |
+| Aparecen en una sola fuente | 1447 (36 %) |
 | Con al menos una reseña | 1946 (49 %) |
-| Descartados | 3596 (EP, reediciones, otro idioma, fuera de fecha, otros géneros…) |
+| Descartados | 3621 (EP, reediciones, otro idioma, fuera de fecha, otros géneros…) |
 
 > «En Bandcamp» = MusicBrainz enlaza el disco o el artista a Bandcamp, o se ha encontrado la página del disco. La búsqueda de Bandcamp está prohibida a robots y no se usa.
 
@@ -90,14 +90,14 @@ Cuántos discos de la web aparecen en cada fuente, por mes de salida. «Web» es
 
 **Blues**
 
-| Mes | Web | Blues Blast Magazine | Radar de artistas (MusicBrainz) | Blues Rock Review | Pause & Play | Mejor fuente sola |
+| Mes | Web | Blues Blast Magazine | Radar de artistas (MusicBrainz) | Blues Rock Review | Wikipedia | Mejor fuente sola |
 |---|---:|---:|---:|---:|---:|---:|
-| junio 2026 | **26** | 13 | 6 | 6 | 0 | 13 (50 %) |
-| julio 2026 | **25** | 13 | 5 | 6 | 0 | 13 (52 %) |
-| agosto 2026 | **26** | 14 | 8 | 7 | 10 | 14 (54 %) |
-| septiembre 2026 | **32** | 17 | 8 | 8 | 0 | 17 (53 %) |
-| octubre 2026 | **38** | 10 | 8 | 10 | 7 | 10 (26 %) |
-| noviembre 2026 | **15** | 5 | 3 | 3 | 6 | 6 (40 %) |
+| junio 2026 | **26** | 13 | 6 | 6 | 5 | 13 (50 %) |
+| julio 2026 | **25** | 13 | 5 | 6 | 4 | 13 (52 %) |
+| agosto 2026 | **26** | 14 | 8 | 7 | 6 | 14 (54 %) |
+| septiembre 2026 | **32** | 17 | 8 | 8 | 3 | 17 (53 %) |
+| octubre 2026 | **38** | 10 | 8 | 10 | 4 | 10 (26 %) |
+| noviembre 2026 | **15** | 5 | 3 | 3 | 4 | 6 (40 %) |
 
 **Synthwave y dark wave**
 
@@ -123,14 +123,14 @@ Cuántos discos de la web aparecen en cada fuente, por mes de salida. «Web» es
 
 ### ¿Los encuentra antes?
 
-- **118 discos anunciados** que todavía no han salido ya están en la web; 4 de ellos tienen ya alguna reseña.
+- **117 discos anunciados** que todavía no han salido ya están en la web; 4 de ellos tienen ya alguna reseña.
 - De los 1946 discos reseñados por la prensa, **1215 (62 %)** también estaban en listados, anuncios o sellos, es decir, se encuentran sin esperar a la reseña.
 - 1921 discos publicados (50 %) no tienen ninguna reseña en las fuentes leídas: son los que un lector de prensa no vería.
 - **Limitación honesta:** en esta primera carga no sé *cuándo* anunció cada web cada disco, solo que lo anunció. Cada disco guarda la fecha en que el robot lo vio por primera vez (`detectado`); a partir de las ejecuciones semanales el informe podrá medir los días de antelación reales.
 
 ### ¿Asigna bien el subgénero?
 
-No hay una referencia independiente fiable (AOTY no es legible). Como control, en los 1157 discos en los que la prensa da un género reconocible, el subgénero asignado lo incluye en **99 %** de los casos. Discos sin subgénero: **796** (20 %).
+No hay una referencia independiente fiable (AOTY no es legible). Como control, en los 1157 discos en los que la prensa da un género reconocible, el subgénero asignado lo incluye en **99 %** de los casos. Discos sin subgénero: **795** (20 %).
 
 Ejemplos de desacuerdo para revisar:
 
@@ -147,13 +147,13 @@ Ejemplos de desacuerdo para revisar:
 
 | Campo | Discos | % |
 |---|---:|---:|
-| Portada | 3709 | 93 % |
+| Portada | 3784 | 95 % |
 | Sello | 3679 | 92 % |
-| Número de pistas | 3662 | 92 % |
-| Fecha exacta (día) | 3688 | 93 % |
+| Número de pistas | 3665 | 92 % |
+| Fecha exacta (día) | 3687 | 93 % |
 | Idioma verificado | 2641 | 66 % |
 | Identificado en MusicBrainz | 3064 | 77 % |
-| Enlace para escuchar (Deezer, Bandcamp, Apple…) | 3635 | 91 % |
+| Enlace para escuchar (Deezer, Bandcamp, Apple…) | 3683 | 93 % |
 | Subgénero | 3185 | 80 % |
 | Al menos una reseña | 1946 | 49 % |
 
@@ -176,7 +176,7 @@ De los **1273** discos con subgénero que vienen de una fuente especializada en 
 
 ### Posibles duplicados para revisar
 
-Parejas del mismo artista con títulos muy parecidos que **no** se han unido: **23** (sobre 3981 discos). Pueden ser el mismo disco escrito de dos formas o discos distintos (p. ej. un directo y el de estudio):
+Parejas del mismo artista con títulos muy parecidos que **no** se han unido: **23** (sobre 3980 discos). Pueden ser el mismo disco escrito de dos formas o discos distintos (p. ej. un directo y el de estudio):
 
 - Paper Wings: *Mountains on the Moon* (2026-03-01) · *Mountain on the Moon* (2026-05-01) — similitud 0.98
 - The Plot In You: *The Volumes Series* (2026-07-10) · *The Volume Series* (2026-07-10) — similitud 0.96
@@ -277,7 +277,7 @@ Errores y su causa:
 | Fronteras | Soft rock *(frontera)* | 14 |
 | — | *sin subgénero* | 121 |
 
-### Rock y metal · 1886 discos
+### Rock y metal · 1885 discos
 
 | Grupo | Subgénero | Discos |
 |---|---|---:|
@@ -336,7 +336,7 @@ Errores y su causa:
 | Rock y metal | Twist | 0 |
 | Rock y metal | Viking metal | 5 |
 | Rock y metal | Yé-Yé | 0 |
-| — | *sin subgénero* | 105 |
+| — | *sin subgénero* | 104 |
 
 ### Punk y garage · 500 discos
 
@@ -443,7 +443,7 @@ Errores y su causa:
 | Fireworks Magazine – reseñas del número actual | ✅ funciona | 8 | 1 |
 | Angelic Warlord – Release Dates | ✅ funciona | 10 | 0 |
 | Get Ready to ROCK! | ✅ funciona | 144 | 51 |
-| Loudwire – 2026 Hard Rock + Metal Release Calendar | ✅ funciona | 771 | 136 |
+| Loudwire – 2026 Hard Rock + Metal Release Calendar | ✅ funciona | 770 | 135 |
 | Metal Planet Music | ✅ funciona | 40 | 1 |
 | Louder (Classic Rock / Prog) – reseñas | ✅ funciona | 20 | 0 |
 | Pause & Play – On the CD Front | ✅ funciona | 641 | 53 |
@@ -507,7 +507,7 @@ Webs que respondieron con bloqueo o verificación anti-bots en esta ejecución:
 
 | Motivo | Discos |
 |---|---:|
-| clasificación | 1548 |
+| clasificación | 1549 |
 | otro género | 510 |
 | no es nuevo | 474 |
 | reedición o formato especial | 296 |
@@ -515,7 +515,7 @@ Webs que respondieron con bloqueo o verificación anti-bots en esta ejecución:
 | fuera de la ventana | 157 |
 | EP según MusicBrainz | 108 |
 | tipo excluido | 106 |
-| no es un disco de un artista | 40 |
+| no es un disco de un artista | 64 |
 | idioma jpn | 29 |
 | idioma deu | 22 |
 | SINGLE según MusicBrainz | 20 |

@@ -4,7 +4,6 @@
   "meta.descripcion": "Cara A: discos nuevos de country, americana, folk, rock, metal, punk, indie y blues, con las notas y reseñas de la crítica. Actualizado cada semana.",
   "marca": "Cara A",
   "idioma.etiqueta": "Idioma",
-  "cab.mi_lista": "Mi lista",
   "cab.filtros": "Filtros",
   "cab.buscar": "Buscar",
   "cab.buscar_ph": "Artista, disco o sello",
@@ -15,8 +14,6 @@
   "orden.fecha": "Más recientes",
   "orden.nota": "Mejor valorados",
   "orden.resenas": "Más reseñados",
-  "orden.mejor": "Lo mejor del año",
-  "orden.calendario": "Calendario",
   "orden.anio": "Año",
   "vista.etiqueta": "Vista",
   "vista.rejilla": "Cuadrícula",
@@ -55,7 +52,6 @@
   "pie.informe": "Informe",
   "pie.fuentes": "Fuentes",
   "comun.ver_mas": "Ver más",
-  "comun.cerrar": "Cerrar",
   "comun.enlace_copiado": "Enlace copiado",
   "comun.copia_enlace": "Copia el enlace:",
   "comun.busqueda": "Búsqueda",
@@ -237,5 +233,12 @@
     "other": "{n} oyentes en ListenBrainz"
   },
   "ficha.oyentes_fuente": "Personas que lo han escuchado según ListenBrainz",
-  "ficha.cancion_deezer": "Escuchar «{titulo}» en Deezer"
+  "ficha.cancion_deezer": "Escuchar «{titulo}» en Deezer",
+  "busqueda.quisiste": "¿Buscabas…?",
+  "nav.secciones": "Secciones",
+  "nav.novedades": "Novedades",
+  "nav.mejor": "Lo mejor",
+  "nav.proximos": "Próximos",
+  "nav.mia": "Mi música",
+  "nav.atras": "Atrás"
 }

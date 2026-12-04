@@ -3015,7 +3015,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/14/9b/da/149bda16-1563-12dc-a2f3-f29a63e5f023/885288140934.jpg/250x250bb.jpg",
   "pistas": 13,
   "tipo": "álbum",
   "tipo_verificado": true,
@@ -3039,7 +3039,8 @@
   "resenas": [],
   "enlaces": {
    "amazon": "https://www.amazon.com/gp/product/B0HKTSZCQM",
-   "musicbrainz": "https://musicbrainz.org/release-group/c00665ea-fc2a-425f-9fb0-1167ee8ff8ec"
+   "musicbrainz": "https://musicbrainz.org/release-group/c00665ea-fc2a-425f-9fb0-1167ee8ff8ec",
+   "apple": "https://music.apple.com/us/album/the-bigger-picture/6815407850?uo=4"
   },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
@@ -3049,7 +3050,8 @@
   ],
   "requiere_subgenero": false,
   "primera_mencion": null,
-  "detectado": "2026-11-22"
+  "detectado": "2026-11-22",
+  "portada_origen": "apple"
  },
  {
   "id": "whait-sympathy-at-home",
@@ -4313,7 +4315,7 @@
    "big music",
    "new pop"
   ],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1e/54/a4/1e54a47d-0386-f4e3-e573-004de9d64df8/4099964251142.jpg/250x250bb.jpg",
   "pistas": 13,
   "tipo": "álbum",
   "tipo_verificado": true,
@@ -4339,7 +4341,8 @@
    "simpleminds.com": "https://www.simpleminds.com/2026/09/03/new-album-sacrosanct/",
    "store.simpleminds.com": "https://store.simpleminds.com/product/sacrosanct-cd",
    "musicbrainz": "https://musicbrainz.org/release-group/ade5d860-ef46-46ae-8d26-01f5ac143792",
-   "deezer": "https://www.deezer.com/album/1127959891"
+   "deezer": "https://www.deezer.com/album/1127959891",
+   "apple": "https://music.apple.com/us/album/sacrosanct/6803466727?uo=4"
   },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
@@ -4425,7 +4428,8 @@
     "i": 4364345181
    }
   ],
-  "sello_origen": "deezer"
+  "sello_origen": "deezer",
+  "portada_origen": "apple"
  },
  {
   "id": "mandrake-handshake-laputa",
@@ -8595,7 +8599,7 @@
   "etiquetas_originales": [],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/51/1c/fd/511cfd7a-45a5-1a17-3781-688a53f25a28/798576466299.png/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -8610,7 +8614,9 @@
    }
   ],
   "resenas": [],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/annihilate-ep/6829995883?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -8618,7 +8624,8 @@
   "requiere_subgenero": true,
   "primera_mencion": null,
   "detectado": "2026-11-28",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "apple"
  },
  {
   "id": "u-d-o-accept-voodoo-ranger",
@@ -9016,11 +9023,11 @@
   "detectado": "2026-11-29",
   "deezer": {
    "id": 1151898411,
-   "url": "https://www.deezer.com/album/1151898411",
-   "tipo": "album",
    "pistas": 10,
    "portada": null,
-   "portada_grande": null
+   "portada_grande": null,
+   "tipo": "album",
+   "url": "https://www.deezer.com/album/1151898411"
   },
   "canciones": [
    {
@@ -9140,7 +9147,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/23/2d/4f/232d4f24-47da-586a-e66e-3b4f3226d79d/26UM1IM33082.rgb.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -9162,7 +9169,9 @@
    }
   ],
   "resenas": [],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/impressi%C3%B8n-of-a-human-children-of-the-c%C3%B8rnerman/6825904976?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -9170,7 +9179,8 @@
   "requiere_subgenero": false,
   "primera_mencion": "2026-11-16",
   "detectado": "2026-11-22",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "apple"
  },
  {
   "id": "south-arcade-welcome-2-the-real-world",
@@ -9402,7 +9412,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c8/f5/d6/c8f5d61c-0845-24d3-6aed-0b7b2f81665e/26UM1IM24096.rgb.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -9424,7 +9434,9 @@
    }
   ],
   "resenas": [],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/songbook/6817451623?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -9432,7 +9444,8 @@
   "requiere_subgenero": false,
   "primera_mencion": "2026-10-07",
   "detectado": "2026-11-22",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "apple"
  },
  {
   "id": "rachel-sumner-noise-and-fantastics",
@@ -9455,7 +9468,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/de/9c/51/de9c513e-06d4-5e5c-2cf9-cc63c81fddf2/700978406544_cover.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -9470,14 +9483,17 @@
    }
   ],
   "resenas": [],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/noise-fantastics/6822393503?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
   "mbid_artistas": [],
   "requiere_subgenero": false,
   "primera_mencion": null,
-  "detectado": "2026-11-22"
+  "detectado": "2026-11-22",
+  "portada_origen": "apple"
  },
  {
   "id": "ollee-owens-from-now-on",
@@ -10827,7 +10843,7 @@
   "etiquetas_originales": [],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/11/43/2f/11432f38-f9ee-8dd4-44f3-a1a75f8c70d8/885288283228.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -10842,7 +10858,9 @@
    }
   ],
   "resenas": [],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/child-of-the-south/6800437312?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -10850,7 +10868,8 @@
   "requiere_subgenero": false,
   "primera_mencion": null,
   "detectado": "2026-11-22",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "apple"
  },
  {
   "id": "cactus-auxiliary-studios-1971",
@@ -10953,7 +10972,7 @@
   "etiquetas_originales": [],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/02/d0/a9/02d0a97b-897d-8af2-8f92-df33d80100e1/885288754209.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -10968,7 +10987,9 @@
    }
   ],
   "resenas": [],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/the-legion-awakens/6818271611?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -10976,7 +10997,8 @@
   "requiere_subgenero": true,
   "primera_mencion": null,
   "detectado": "2026-11-22",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "apple"
  },
  {
   "id": "bob-bradshaw-times-got-a-mind-of-its-own",
@@ -11602,7 +11624,7 @@
   "etiquetas_originales": [],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5d/3b/86/5d3b8640-aac0-7758-63a9-13040425408e/artwork.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -11617,7 +11639,9 @@
    }
   ],
   "resenas": [],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/hot-hits-heavy-hooves-2026-version/6830485778?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -11625,7 +11649,8 @@
   "requiere_subgenero": true,
   "primera_mencion": null,
   "detectado": "2026-11-22",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "apple"
  },
  {
   "id": "robbie-bennett-the-war-on-drugs-steloken",
@@ -12939,7 +12964,7 @@
   "etiquetas_originales": [],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d4/5d/c0/d45dc041-55ad-60f6-710a-03cb7969c1b6/0.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -12954,7 +12979,9 @@
    }
   ],
   "resenas": [],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/liturgia-della-notte/6817887636?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -12962,7 +12989,8 @@
   "requiere_subgenero": true,
   "primera_mencion": null,
   "detectado": "2026-11-22",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "apple"
  },
  {
   "id": "dosser-born-for-nothing-born-by-mistake",
@@ -13079,7 +13107,7 @@
   "etiquetas_originales": [],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b9/d4/5a/b9d45a7d-2eec-606b-d1d3-b4a013d905c4/885288707380.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -13094,7 +13122,9 @@
    }
   ],
   "resenas": [],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/rock-will-never-die/6815848438?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -13102,7 +13132,8 @@
   "requiere_subgenero": true,
   "primera_mencion": null,
   "detectado": "2026-11-22",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "apple"
  },
  {
   "id": "chris-johnson-from-the-cowboy-place",
@@ -13226,7 +13257,7 @@
   "etiquetas_originales": [],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/53/a7/9d/53a79d7f-4807-90fa-d1bb-8139c4448c17/885288727227.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -13241,7 +13272,9 @@
    }
   ],
   "resenas": [],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/going-for-the-kill/6817010520?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -13249,7 +13282,8 @@
   "requiere_subgenero": true,
   "primera_mencion": null,
   "detectado": "2026-11-22",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "apple"
  },
  {
   "id": "kira-roessler-enigma",
@@ -13498,8 +13532,8 @@
   "etiquetas_originales": [],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
-  "pistas": null,
+  "portada": "https://cdn-images.dzcdn.net/images/cover/a002e7b4d1c11fad659f1f85df367a1e/250x250-000000-80-0-0.jpg",
+  "pistas": 33,
   "tipo": "álbum",
   "tipo_verificado": false,
   "idioma": null,
@@ -13513,7 +13547,9 @@
    }
   ],
   "resenas": [],
-  "enlaces": {},
+  "enlaces": {
+   "deezer": "https://www.deezer.com/album/1052706072"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -13521,7 +13557,182 @@
   "requiere_subgenero": true,
   "primera_mencion": null,
   "detectado": "2026-11-22",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "deezer": {
+   "id": 1052706072,
+   "url": "https://www.deezer.com/album/1052706072",
+   "tipo": "album",
+   "pistas": 33,
+   "portada": "https://cdn-images.dzcdn.net/images/cover/a002e7b4d1c11fad659f1f85df367a1e/250x250-000000-80-0-0.jpg",
+   "portada_grande": "https://cdn-images.dzcdn.net/images/cover/a002e7b4d1c11fad659f1f85df367a1e/1000x1000-000000-80-0-0.jpg"
+  },
+  "canciones": [
+   {
+    "t": "Black Shadows",
+    "s": 264,
+    "i": 4220009842
+   },
+   {
+    "t": "Delusional Shells",
+    "s": 275,
+    "i": 4220009852
+   },
+   {
+    "t": "Dance With Me",
+    "s": 285,
+    "i": 4220009862
+   },
+   {
+    "t": "Domani Chissa'",
+    "s": 179,
+    "i": 4220009872
+   },
+   {
+    "t": "Una Distanza Che Non C'e'",
+    "s": 188,
+    "i": 4220009882
+   },
+   {
+    "t": "Never Fear The Pain",
+    "s": 192,
+    "i": 4220009892
+   },
+   {
+    "t": "Too Far From Your Light",
+    "s": 206,
+    "i": 4220009902
+   },
+   {
+    "t": "I'm Driving Mad",
+    "s": 263,
+    "i": 4220009912
+   },
+   {
+    "t": "If I Lose You I Lose Myself",
+    "s": 251,
+    "i": 4220009922
+   },
+   {
+    "t": "Lady Night",
+    "s": 188,
+    "i": 4220009932
+   },
+   {
+    "t": "You're Like A Heavy Rain",
+    "s": 270,
+    "i": 4220009942
+   },
+   {
+    "t": "Sole E Luna",
+    "s": 259,
+    "i": 4220009952
+   },
+   {
+    "t": "The Last To Love Me",
+    "s": 183,
+    "i": 4220009962
+   },
+   {
+    "t": "Within Your Ocean",
+    "s": 223,
+    "i": 4220009972
+   },
+   {
+    "t": "Who Knows What Tomorrow Brings",
+    "s": 178,
+    "i": 4220009982
+   },
+   {
+    "t": "Woods Of Madness",
+    "s": 270,
+    "i": 4220009992
+   },
+   {
+    "t": "See Through The Darkness",
+    "s": 267,
+    "i": 4220010002
+   },
+   {
+    "t": "Dark Theorem",
+    "s": 235,
+    "i": 4220010012
+   },
+   {
+    "t": "As Snow We'd Fall",
+    "s": 232,
+    "i": 4220010022
+   },
+   {
+    "t": "Forbidden Dream",
+    "s": 258,
+    "i": 4220010032
+   },
+   {
+    "t": "You'll Come Back To Me",
+    "s": 205,
+    "i": 4220010042
+   },
+   {
+    "t": "Circus On The Moon",
+    "s": 262,
+    "i": 4220010052
+   },
+   {
+    "t": "Here Comes The Rain",
+    "s": 247,
+    "i": 4220010062
+   },
+   {
+    "t": "A Song To Say Goodnight",
+    "s": 265,
+    "i": 4220010072
+   },
+   {
+    "t": "Mary",
+    "s": 240,
+    "i": 4220010082
+   },
+   {
+    "t": "Redemption",
+    "s": 230,
+    "i": 4220010092
+   },
+   {
+    "t": "Pretending",
+    "s": 199,
+    "i": 4220010102
+   },
+   {
+    "t": "We'll Never Die",
+    "s": 251,
+    "i": 4220010112
+   },
+   {
+    "t": "How Do You Know",
+    "s": 237,
+    "i": 4220010122
+   },
+   {
+    "t": "Sorrow",
+    "s": 274,
+    "i": 4220010132
+   },
+   {
+    "t": "Still Here",
+    "s": 235,
+    "i": 4220010142
+   },
+   {
+    "t": "The Devil Won't Take Me Home",
+    "s": 232,
+    "i": 4220010152
+   },
+   {
+    "t": "Vlad In Tears",
+    "s": 256,
+    "i": 4220010162
+   }
+  ]
  },
  {
   "id": "various-artists-hanzom-100",
@@ -13860,7 +14071,7 @@
   "fecha_exacta": true,
   "fecha_origen": "fuente",
   "estado": "proximamente",
-  "sello": null,
+  "sello": "Interscope Records",
   "familias": [
    "country"
   ],
@@ -13871,7 +14082,7 @@
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
   "portada": null,
-  "pistas": null,
+  "pistas": 27,
   "tipo": "álbum",
   "tipo_verificado": false,
   "idioma": null,
@@ -13885,7 +14096,9 @@
    }
   ],
   "resenas": [],
-  "enlaces": {},
+  "enlaces": {
+   "deezer": "https://www.deezer.com/album/1155054411"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -13893,7 +14106,153 @@
   "requiere_subgenero": false,
   "primera_mencion": null,
   "detectado": "2026-11-29",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "deezer": {
+   "id": 1155054411,
+   "url": "https://www.deezer.com/album/1155054411",
+   "tipo": "album",
+   "pistas": 27,
+   "portada": null,
+   "portada_grande": null
+  },
+  "canciones": [
+   {
+    "t": "The Free State Of Luckenbach (Live at Luckenbach)",
+    "s": 198,
+    "i": 4438058761
+   },
+   {
+    "t": "Fourth Of July (Live at Luckenbach)",
+    "s": 287,
+    "i": 4438058771
+   },
+   {
+    "t": "Ready For Confetti (Intro) (Live at Luckenbach)",
+    "s": 19,
+    "i": 4438058781
+   },
+   {
+    "t": "Ready For Confetti (Live at Luckenbach)",
+    "s": 220,
+    "i": 4438058791
+   },
+   {
+    "t": "Think It Over (Intro) (Live at Luckenbach)",
+    "s": 28,
+    "i": 4438058801
+   },
+   {
+    "t": "Think It Over (Live at Luckenbach)",
+    "s": 219,
+    "i": 4438058811
+   },
+   {
+    "t": "Charlie Duke Took Country Music To The Moon (Intro) (Live at Luckenbach)",
+    "s": 46,
+    "i": 4438058821
+   },
+   {
+    "t": "Charlie Duke Took Country Music To The Moon (Live at Luckenbach)",
+    "s": 208,
+    "i": 4438058831
+   },
+   {
+    "t": "L.A. Freeway (Intro) (Live at Luckenbach)",
+    "s": 49,
+    "i": 4438058841
+   },
+   {
+    "t": "L.A. Freeway (Live at Luckenbach)",
+    "s": 322,
+    "i": 4438058851
+   },
+   {
+    "t": "Up Against The Wall Redneck Mother (Live at Luckenbach)",
+    "s": 317,
+    "i": 4438058861
+   },
+   {
+    "t": "Black Baldy Stallion (Intro) (Live at Luckenbach)",
+    "s": 122,
+    "i": 4438058871
+   },
+   {
+    "t": "Black Baldy Stallion (Live at Luckenbach)",
+    "s": 247,
+    "i": 4438058881
+   },
+   {
+    "t": "Jesse With The Long Hair Hanging Down (Intro) (Live at Luckenbach)",
+    "s": 100,
+    "i": 4438058901
+   },
+   {
+    "t": "Jesse With The Long Hair Hanging Down (Live at Luckenbach)",
+    "s": 246,
+    "i": 4438058911
+   },
+   {
+    "t": "Five Pound Bass (Intro) (Live at Luckenbach)",
+    "s": 11,
+    "i": 4438058921
+   },
+   {
+    "t": "Five Pound Bass (Live at Luckenbach)",
+    "s": 279,
+    "i": 4438058931
+   },
+   {
+    "t": "What I Really Mean (Intro) (Live at Luckenbach)",
+    "s": 18,
+    "i": 4438058941
+   },
+   {
+    "t": "What I Really Mean (Live at Luckenbach)",
+    "s": 228,
+    "i": 4438058951
+   },
+   {
+    "t": "Waves (Intro) (Live at Luckenbach)",
+    "s": 21,
+    "i": 4438058961
+   },
+   {
+    "t": "Waves (Live at Luckenbach)",
+    "s": 237,
+    "i": 4438058971
+   },
+   {
+    "t": "Marfa (Live at Luckenbach)",
+    "s": 302,
+    "i": 4438058981
+   },
+   {
+    "t": "Dreadful Selfish Crime (Live at Luckenbach)",
+    "s": 475,
+    "i": 4438058991
+   },
+   {
+    "t": "Hello Stranger (Intro) (Live at Luckenbach)",
+    "s": 70,
+    "i": 4438059001
+   },
+   {
+    "t": "Hello Stranger (Live at Luckenbach)",
+    "s": 207,
+    "i": 4438059011
+   },
+   {
+    "t": "I Gotta Go (Intro) (Live at Luckenbach)",
+    "s": 12,
+    "i": 4438059021
+   },
+   {
+    "t": "I Gotta Go (Live at Luckenbach)",
+    "s": 286,
+    "i": 4438059031
+   }
+  ],
+  "sello_origen": "deezer"
  },
  {
   "id": "parkway-drive-home-live-at-the-sydney-opera-house",
@@ -14071,8 +14430,8 @@
   "etiquetas_originales": [],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
-  "pistas": null,
+  "portada": "https://cdn-images.dzcdn.net/images/cover/fe157cfcd08eff730770bff700bc04d8/250x250-000000-80-0-0.jpg",
+  "pistas": 10,
   "tipo": "álbum",
   "tipo_verificado": false,
   "idioma": null,
@@ -14086,7 +14445,9 @@
    }
   ],
   "resenas": [],
-  "enlaces": {},
+  "enlaces": {
+   "deezer": "https://www.deezer.com/album/1146216211"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -14094,7 +14455,67 @@
   "requiere_subgenero": true,
   "primera_mencion": null,
   "detectado": "2026-11-28",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "deezer": {
+   "id": 1146216211,
+   "url": "https://www.deezer.com/album/1146216211",
+   "tipo": "album",
+   "pistas": 10,
+   "portada": "https://cdn-images.dzcdn.net/images/cover/fe157cfcd08eff730770bff700bc04d8/250x250-000000-80-0-0.jpg",
+   "portada_grande": "https://cdn-images.dzcdn.net/images/cover/fe157cfcd08eff730770bff700bc04d8/1000x1000-000000-80-0-0.jpg"
+  },
+  "canciones": [
+   {
+    "t": "Telekom R'lyeh (Intro)",
+    "s": 99,
+    "i": 4412689981
+   },
+   {
+    "t": "Sober",
+    "s": 252,
+    "i": 4412689991
+   },
+   {
+    "t": "Pasadena 1994",
+    "s": 267,
+    "i": 4412690001
+   },
+   {
+    "t": "Wall of Love (Interlude)",
+    "s": 132,
+    "i": 4412690011
+   },
+   {
+    "t": "Disco Metal",
+    "s": 275,
+    "i": 4412690021
+   },
+   {
+    "t": "Il Cacciatore della Notte",
+    "s": 204,
+    "i": 4412690031
+   },
+   {
+    "t": "Norwegian Reggaeton",
+    "s": 296,
+    "i": 4412690041
+   },
+   {
+    "t": "Feet & Greet",
+    "s": 210,
+    "i": 4412690051
+   },
+   {
+    "t": "Praise Odin (Interlude)",
+    "s": 55,
+    "i": 4412690061
+   },
+   {
+    "t": "Valhalleluja",
+    "s": 358,
+    "i": 4412690071
+   }
+  ]
  },
  {
   "id": "morphine-cocoon",
@@ -14411,7 +14832,7 @@
   "etiquetas_originales": [],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/82/eb/c4/82ebc443-22ff-31b0-1c9b-30d60945d012/199538909500.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -14426,7 +14847,9 @@
    }
   ],
   "resenas": [],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/river-of-music-the-power-of-duets-vol-1/1841696666?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -14434,7 +14857,8 @@
   "requiere_subgenero": true,
   "primera_mencion": null,
   "detectado": "2026-11-22",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "apple"
  },
  {
   "id": "harakiri-for-the-sky-reliving-the-trauma-live-at-theater-akzent",
@@ -14691,7 +15115,7 @@
   "etiquetas_originales": [],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1a/76/32/1a7632e6-1d58-3dba-2b46-350f8a5a5a79/885288677331.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -14706,7 +15130,9 @@
    }
   ],
   "resenas": [],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/pass-the-torch/6817007269?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -14714,7 +15140,8 @@
   "requiere_subgenero": true,
   "primera_mencion": null,
   "detectado": "2026-11-22",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "apple"
  },
  {
   "id": "don-toliver-nitrous",
@@ -14858,8 +15285,8 @@
   "etiquetas_originales": [],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
-  "pistas": null,
+  "portada": "https://cdn-images.dzcdn.net/images/cover/0a0e711868429d40b24f510d9088e708/250x250-000000-80-0-0.jpg",
+  "pistas": 5,
   "tipo": "álbum",
   "tipo_verificado": false,
   "idioma": null,
@@ -14873,7 +15300,9 @@
    }
   ],
   "resenas": [],
-  "enlaces": {},
+  "enlaces": {
+   "deezer": "https://www.deezer.com/album/1146972151"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -14881,7 +15310,42 @@
   "requiere_subgenero": true,
   "primera_mencion": null,
   "detectado": "2026-11-28",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "deezer": {
+   "id": 1146972151,
+   "url": "https://www.deezer.com/album/1146972151",
+   "tipo": "ep",
+   "pistas": 5,
+   "portada": "https://cdn-images.dzcdn.net/images/cover/0a0e711868429d40b24f510d9088e708/250x250-000000-80-0-0.jpg",
+   "portada_grande": "https://cdn-images.dzcdn.net/images/cover/0a0e711868429d40b24f510d9088e708/1000x1000-000000-80-0-0.jpg"
+  },
+  "canciones": [
+   {
+    "t": "Feeding the Mouths of Ghosts",
+    "s": 190,
+    "i": 4414455681
+   },
+   {
+    "t": "Die Clean",
+    "s": 226,
+    "i": 4414455691
+   },
+   {
+    "t": "...Of Bitterness and Blood",
+    "s": 195,
+    "i": 4414455701
+   },
+   {
+    "t": "The Vampire's Grave",
+    "s": 241,
+    "i": 4414455711
+   },
+   {
+    "t": "March Towards Annihilation",
+    "s": 281,
+    "i": 4414455721
+   }
+  ]
  },
  {
   "id": "avulsed-eminence-in-putrescence-2026-redux",
@@ -15072,7 +15536,7 @@
   "etiquetas_originales": [],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3e/17/de/3e17de3f-81b0-4eb5-8149-386336d906c4/cover.jpg/250x250bb.jpg",
   "pistas": 8,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -15088,7 +15552,8 @@
   ],
   "resenas": [],
   "enlaces": {
-   "deezer": "https://www.deezer.com/album/1069901891"
+   "deezer": "https://www.deezer.com/album/1069901891",
+   "apple": "https://music.apple.com/us/album/live-at-hellfest-2022/6808147024?uo=4"
   },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
@@ -15147,7 +15612,8 @@
     "s": 620,
     "i": 4263589771
    }
-  ]
+  ],
+  "portada_origen": "apple"
  },
  {
   "id": "2-chainz-and-statik-selektah-playaz-only-live-once",
@@ -17153,7 +17619,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/55/89/77/55897713-7b11-0260-2f01-62eec1548132/68339.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -17177,7 +17643,9 @@
     "frase": "On The Remembering, while Roman Norfleet and Be Present Art Group wear the work of their forebears proudly, they also make it their own: a musical totem pole with the godheads of fire music’s past speaking through the ensemble with preternatural command...an intergenerational…"
    }
   ],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/the-remembering/6802358009?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -17185,7 +17653,8 @@
   "requiere_subgenero": false,
   "primera_mencion": "2026-11-27",
   "detectado": "2026-11-28",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "apple"
  },
  {
   "id": "rolling-stones-aftermath-us-edition",
@@ -18031,7 +18500,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://americanahighways.org/wp-content/uploads/2026/11/PTJ-BYT-Cover.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -18063,7 +18532,8 @@
   "requiere_subgenero": false,
   "primera_mencion": "2026-11-27",
   "detectado": "2026-11-28",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "resena"
  },
  {
   "id": "peter-gabriel-o-i",
@@ -24356,7 +24826,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://americanahighways.org/wp-content/uploads/2026/11/DanceParty_CoverArt-400x400-1.png",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -24388,7 +24858,8 @@
   "requiere_subgenero": false,
   "primera_mencion": "2026-11-22",
   "detectado": "2026-11-28",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "resena"
  },
  {
   "id": "sharon-lazibyrd-tides-keep-turning",
@@ -31428,7 +31899,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/72/ad/7c/72ad7c2b-9401-44da-ecbd-12fa9f1b18bb/885288364071.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -31443,7 +31914,9 @@
    }
   ],
   "resenas": [],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/i-aint-no-outlaw/6802703942?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -31451,7 +31924,8 @@
   "requiere_subgenero": false,
   "primera_mencion": "2026-11-20",
   "detectado": "2026-11-22",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "apple"
  },
  {
   "id": "budgie-running-from-my-soul-the-mca-years-1973-75",
@@ -33340,7 +33814,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://storage.ghost.io/c/18/d0/18d08e58-3b1b-4720-ae25-a31b44e69d4b/content/images/size/w1200/2026/11/Cover---Neal-Casal---Book-of-Stories.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -33372,7 +33846,8 @@
   "requiere_subgenero": false,
   "primera_mencion": "2026-11-19",
   "detectado": "2026-11-22",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "resena"
  },
  {
   "id": "maria-teresa-pirrigheddu-and-vieri-mura-rundinas",
@@ -33395,7 +33870,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://klofmag.com/wp-content/uploads/2026/11/cropped-Rundinas.jpeg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -33427,7 +33902,8 @@
   "requiere_subgenero": false,
   "primera_mencion": "2026-11-19",
   "detectado": "2026-11-22",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "resena"
  },
  {
   "id": "in-strict-confidence-final-kiss",
@@ -34050,7 +34526,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://americanahighways.org/wp-content/uploads/2026/11/Delmark898_cover_400px.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -34082,7 +34558,8 @@
   "requiere_subgenero": false,
   "primera_mencion": "2026-11-18",
   "detectado": "2026-11-28",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "resena"
  },
  {
   "id": "heather-littlefield-wildflowers",
@@ -35193,7 +35670,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a9/07/f5/a907f5c3-e157-b43e-3963-a7ae5f7c3ca9/885000563294.png/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -35217,7 +35694,9 @@
     "frase": "This showcase begins with a long instrumental start — stirring with interplay between mandolin, violin, drums & throbbing bass."
    }
   ],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/over-hill-and-hollow/6817860049?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -35225,7 +35704,8 @@
   "requiere_subgenero": false,
   "primera_mencion": "2026-11-16",
   "detectado": "2026-11-28",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "apple"
  },
  {
   "id": "nico-amara-punishment-machinery",
@@ -51991,7 +52471,7 @@
   "etiquetas_originales": [],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d0/29/90/d0299046-bdd8-baf1-fccc-a87a1e059800/199800327414.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -52006,7 +52486,9 @@
    }
   ],
   "resenas": [],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/the-promised-land/1834636632?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -52014,7 +52496,8 @@
   "requiere_subgenero": false,
   "primera_mencion": null,
   "detectado": "2026-11-22",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "apple"
  },
  {
   "id": "kirner-and-montcorbier-aor-project-ride-the-open-sky",
@@ -52032,7 +52515,7 @@
   "etiquetas_originales": [],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/10/3b/73/103b733a-a87e-b9a0-194c-c188865eeb52/1346264.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -52047,7 +52530,9 @@
    }
   ],
   "resenas": [],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/ride-the-open-sky/6808726627?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -52055,7 +52540,8 @@
   "requiere_subgenero": false,
   "primera_mencion": null,
   "detectado": "2026-11-22",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "apple"
  },
  {
   "id": "justin-saladino-band-steal-my-soul",
@@ -75047,7 +75533,7 @@
   "etiquetas_originales": [],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6e/3a/5e/6e3a5ecb-b627-f43c-2626-6b85f329996e/artwork.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -75062,7 +75548,9 @@
    }
   ],
   "resenas": [],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/the-inquisition/6829122906?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -75070,7 +75558,8 @@
   "requiere_subgenero": false,
   "primera_mencion": null,
   "detectado": "2026-11-22",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "apple"
  },
  {
   "id": "various-artists-hydrometeor-03",
@@ -75558,7 +76047,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/dc/de/e2/dcdee2de-713b-7e3d-b566-f40977ce4994/8721554546029_Cover.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -75582,14 +76071,17 @@
     "frase": "‘Mother’ is a well honed and passionately sung conceptual rock-blues debut album from a New York based, Arizona raised vocalist, who makes the most of some cross-genre impulses to broach funk, soul and Americana. …"
    }
   ],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/mother/6813006777?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
   "mbid_artistas": [],
   "requiere_subgenero": false,
   "primera_mencion": "2026-10-31",
-  "detectado": "2026-11-22"
+  "detectado": "2026-11-22",
+  "portada_origen": "apple"
  },
  {
   "id": "guitar-shorty-live-birmingham-alabama",
@@ -92642,7 +93134,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://americanahighways.org/wp-content/uploads/2026/10/brad-loss-34v10i3.png",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -92674,7 +93166,8 @@
   "requiere_subgenero": false,
   "primera_mencion": "2026-10-26",
   "detectado": "2026-11-28",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "resena"
  },
  {
   "id": "soft-machine-slightly-all-the-time-the-recordings-1970-1974",
@@ -131232,7 +131725,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://americanahighways.org/wp-content/uploads/2026/10/Battleground-EP-Cover.png",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -131264,7 +131757,8 @@
   "requiere_subgenero": false,
   "primera_mencion": "2026-10-14",
   "detectado": "2026-11-28",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "resena"
  },
  {
   "id": "great-lakes-fear-of-the-fear",
@@ -147464,7 +147958,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7d/c4/54/7dc45443-537b-e358-4ce4-748fa28024c4/601937222024_Cover.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -147488,7 +147982,9 @@
     "frase": "I noticed the independent artist Ms. Sage on her first albums years ago."
    }
   ],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/under-my-canopy/6789548629?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -147496,7 +147992,8 @@
   "requiere_subgenero": false,
   "primera_mencion": "2026-10-06",
   "detectado": "2026-11-28",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "apple"
  },
  {
   "id": "love-in-chains-good-lovin",
@@ -147634,7 +148131,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://klofmag.com/wp-content/uploads/2026/10/cropped-Sketches-for-Trane.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -147666,7 +148163,8 @@
   "requiere_subgenero": false,
   "primera_mencion": "2026-10-06",
   "detectado": "2026-11-22",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "resena"
  },
  {
   "id": "hot-machine-comin-in-hot",
@@ -147957,7 +148455,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d4/8c/c5/d48cc50f-08e1-35b8-faaa-601eb578ff12/603369284489_cover.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -147981,7 +148479,9 @@
     "frase": "Another debut set with that features a banjo, fiddle & mandolin anchored less in tradition as much as a more mainstream bluegrass unit via the pop music highway."
    }
   ],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/little-storms/6791331810?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -147989,7 +148489,8 @@
   "requiere_subgenero": false,
   "primera_mencion": "2026-10-06",
   "detectado": "2026-11-28",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "apple"
  },
  {
   "id": "christopher-wyze-and-the-tellers-naptown-blues",
@@ -166756,7 +167257,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://klofmag.com/wp-content/uploads/2026/09/cropped-First-Songs.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -166788,7 +167289,8 @@
   "requiere_subgenero": false,
   "primera_mencion": "2026-09-29",
   "detectado": "2026-11-22",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "resena"
  },
  {
   "id": "jamie-holka-git-in-where-you-fit-in",
@@ -166806,7 +167308,7 @@
   "etiquetas_originales": [],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/9f/5b/e8/9f5be806-a746-7dca-81c8-904e6b19e7db/888174516288.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -166821,7 +167323,9 @@
    }
   ],
   "resenas": [],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/git-in-where-you-fit-in/819720105?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -166829,7 +167333,8 @@
   "requiere_subgenero": false,
   "primera_mencion": null,
   "detectado": "2026-11-22",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "apple"
  },
  {
   "id": "hybryds-7even-deadly-sins",
@@ -192530,7 +193035,7 @@
   "etiquetas_originales": [],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d3/ca/b0/d3cab0e9-4da1-582c-f6d3-9966e5029e32/875531030730.png/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -192545,7 +193050,9 @@
    }
   ],
   "resenas": [],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/better-off-in-time-other-songs-for-the-dance-floor/6804003170?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -192553,7 +193060,8 @@
   "requiere_subgenero": false,
   "primera_mencion": null,
   "detectado": "2026-11-22",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "apple"
  },
  {
   "id": "sea-sleeper-burden-of-antlers",
@@ -196445,7 +196953,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://regenmag.com/wp-content/uploads/2026/10/JesseDraxler_TongueofAngels.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -196476,7 +196984,8 @@
   "mbid_artistas": [],
   "requiere_subgenero": true,
   "primera_mencion": "2026-10-31",
-  "detectado": "2026-11-28"
+  "detectado": "2026-11-28",
+  "portada_origen": "resena"
  },
  {
   "id": "jake-xerxes-fussell-old-beloved-path",
@@ -210416,7 +210925,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/aa/64/e5/aa64e5da-ea0c-1376-623d-5e4efecaf8b7/195269414634_cover.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -210440,7 +210949,9 @@
     "frase": "(Sunshine Drenchy Records) Considered their third release, you might be one of a lucky few if you’re even familiar with either Ed Woltil or Steve Robinson."
    }
   ],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/temporary-sun/6776401595?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -210448,7 +210959,8 @@
   "requiere_subgenero": false,
   "primera_mencion": "2026-09-11",
   "detectado": "2026-11-28",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "apple"
  },
  {
   "id": "standing-on-the-corner-sotc-ii",
@@ -218773,7 +219285,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://distortedsoundmag.com/wp-content/uploads/2026/09/Midnight-Swim-Midnight-Swim.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -218819,7 +219331,8 @@
   "mbid_artistas": [],
   "requiere_subgenero": true,
   "primera_mencion": "2026-09-08",
-  "detectado": "2026-11-28"
+  "detectado": "2026-11-28",
+  "portada_origen": "resena"
  },
  {
   "id": "leeann-atherton-good-god",
@@ -222730,7 +223243,7 @@
    "hard rock",
    "in your face rock"
   ],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d9/5f/04/d95f04d5-6486-49a7-df81-f07dce3c5649/4069977426776_cover.jpg/250x250bb.jpg",
   "pistas": 17,
   "tipo": "álbum (directo)",
   "tipo_verificado": true,
@@ -222754,7 +223267,8 @@
   "resenas": [],
   "enlaces": {
    "discogs": "https://www.discogs.com/release/38492343",
-   "musicbrainz": "https://musicbrainz.org/release-group/9a4e3738-fc7e-4497-aeaa-55c53341eb7e"
+   "musicbrainz": "https://musicbrainz.org/release-group/9a4e3738-fc7e-4497-aeaa-55c53341eb7e",
+   "apple": "https://music.apple.com/us/album/green-live/6783923179?uo=4"
   },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
@@ -222764,7 +223278,8 @@
   ],
   "requiere_subgenero": false,
   "primera_mencion": null,
-  "detectado": "2026-11-22"
+  "detectado": "2026-11-22",
+  "portada_origen": "apple"
  },
  {
   "id": "season-of-melancholy-in-sleep",
@@ -233796,7 +234311,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://americanahighways.org/wp-content/uploads/2026/09/Mitch-Woods-a-Night-in-New-Orleans-Hi-Res-Cover-scaled-1-1024x1024-1.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -233828,7 +234343,8 @@
   "requiere_subgenero": false,
   "primera_mencion": "2026-09-01",
   "detectado": "2026-11-28",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "resena"
  },
  {
   "id": "kyle-frederick-force-majeure",
@@ -234359,7 +234875,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/dd/82/eb/dd82eb68-f4cb-c0e8-cc57-e98c888efe3f/5063858037210_cover.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -234383,14 +234899,17 @@
     "frase": "When one thinks of Beijing, progressive power metal probably isn’t the first genre that comes to mind."
    }
   ],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/asymmetry/1850320870?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
   "mbid_artistas": [],
   "requiere_subgenero": true,
   "primera_mencion": "2026-08-30",
-  "detectado": "2026-11-28"
+  "detectado": "2026-11-28",
+  "portada_origen": "apple"
  },
  {
   "id": "aoki-hina-blaze",
@@ -236994,7 +237513,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/22/da/d0/22dad068-253d-00f3-0776-6e122ce6c68a/196873976563.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -237025,7 +237544,9 @@
     "frase": "Some years ago when I saw Steve Rothery’s band his second guitarist Dave Foster was providing support."
    }
   ],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/the-roaring-waves/6779396111?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -237033,7 +237554,8 @@
   "requiere_subgenero": false,
   "primera_mencion": "2026-08-28",
   "detectado": "2026-11-22",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "apple"
  },
  {
   "id": "steve-hackett-genesis-and-steve-rothery-marillion-roaring-waves",
@@ -238065,7 +238587,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/36/7f/e0/367fe00f-46ff-b4da-d6b0-81b8fe9a13d0/17118.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -238089,7 +238611,9 @@
     "frase": "The Grateful Dead were not a bluegrass outfit, but their leader Jerry Garcia was an aficionado of the music."
    }
   ],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/new-horse-and-buggy/6784344443?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -238097,7 +238621,8 @@
   "requiere_subgenero": false,
   "primera_mencion": "2026-08-28",
   "detectado": "2026-11-28",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "apple"
  },
  {
   "id": "sarah-davachi-will-of-tongues",
@@ -244065,7 +244590,7 @@
    "America co-founder’s 12th solo album; producers: Beckley, Jeff Larson; new single: “Norwegian Wood”; Hear here; Vinyl; Amazon UK; Download; Apple Music; America: On Tour"
   ],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e5/be/b6/e5beb6cc-f86c-1d20-47a7-92a78d5fcf65/820200853462.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -244096,7 +244621,9 @@
     "frase": "Sometimes pensive music can be penetrating. Former multi-platinum member of America (“A Horse With No Name”) multi-instrumentalist & vocalist Gerry Beckley is exceptional with reflective, melodic songs that explore relationships, moving boundaries as we age, savoring old ideas…"
    }
   ],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/merciful/1894343130?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -244104,7 +244631,8 @@
   "requiere_subgenero": false,
   "primera_mencion": "2026-08-26",
   "detectado": "2026-11-22",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "apple"
  },
  {
   "id": "gami-underneath",
@@ -251802,7 +252330,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://bluesrockreview.com/wp-content/uploads/2026/08/stage.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -251841,7 +252369,8 @@
   "requiere_subgenero": false,
   "primera_mencion": "2026-08-25",
   "detectado": "2026-11-22",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "resena"
  },
  {
   "id": "bap-kennedy-above-all-love",
@@ -281078,7 +281607,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d4/ec/c2/d4ecc210-f171-66ef-49ab-8563111c30ee/artwork.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -281102,14 +281631,17 @@
     "frase": "Dirtshack Records www.brigittepurdy.net 9 songs time – 33:18 Los Angeles based singer-songwriter, blues DJ Brigitte Purdy on this her second release, unleashes her powerhouse of a voice to the accompaniment of a sympathetic producer and first-rate band."
    }
   ],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/mother-of-the-crossroads/6786250346?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
   "mbid_artistas": [],
   "requiere_subgenero": true,
   "primera_mencion": "2026-08-08",
-  "detectado": "2026-11-28"
+  "detectado": "2026-11-28",
+  "portada_origen": "apple"
  },
  {
   "id": "xandria-eclipse",
@@ -286223,7 +286755,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://regenmag.com/wp-content/uploads/2026/10/HopefulMachines_35Witchspace.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -286254,7 +286786,8 @@
   "mbid_artistas": [],
   "requiere_subgenero": true,
   "primera_mencion": "2026-10-31",
-  "detectado": "2026-11-28"
+  "detectado": "2026-11-28",
+  "portada_origen": "resena"
  },
  {
   "id": "hollywood-vampires-at-montreux-jazz-festival",
@@ -290699,7 +291232,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://klofmag.com/wp-content/uploads/2026/08/cropped-Brugmansia.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -290731,7 +291264,8 @@
   "requiere_subgenero": false,
   "primera_mencion": "2026-08-06",
   "detectado": "2026-11-22",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "resena"
  },
  {
   "id": "bird-held-here-together",
@@ -291216,7 +291750,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ed/07/cd/ed07cd58-9189-f7bd-c5a7-c4427141625e/430701.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -291240,14 +291774,17 @@
     "frase": "Melbourne-based roots and Americana band FINN, piloted by brothers Mark and Luke Finn, releases their tenth long player, Control, a collection of 11 songs exploring various motifs."
    }
   ],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/control/1885843168?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
   "mbid_artistas": [],
   "requiere_subgenero": false,
   "primera_mencion": "2026-08-05",
-  "detectado": "2026-11-28"
+  "detectado": "2026-11-28",
+  "portada_origen": "apple"
  },
  {
   "id": "clayton-denwood-looking-for-a-road",
@@ -292595,7 +293132,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://americanahighways.org/wp-content/uploads/2026/08/The-HillBenders-Live-at-The-Grand-Ole-Opry-album-cover-.png",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -292627,7 +293164,8 @@
   "requiere_subgenero": false,
   "primera_mencion": "2026-08-02",
   "detectado": "2026-11-28",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "resena"
  },
  {
   "id": "julez-and-the-rollerz-dirty-little-rock-n-roller",
@@ -299256,7 +299794,7 @@
    "third album from Americana collective featuring former Poco members; new single: “Aruba”; See here; Download; Apple Music"
   ],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/75/b5/c5/75b5c518-d847-815a-558c-1c08142cbe18/820233696937.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -299294,14 +299832,17 @@
     "frase": "Coming across as a spatially rejuvenated exponent of Poco, the Eagles, Mason Proffit, Flying Burrito Brothers, & a ‘70s Epic Records country band West (“Just Like Tom Thumbs Blues,” “Six Days On the Road”)."
    }
   ],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/same-sky/6778927944?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
   "mbid_artistas": [],
   "requiere_subgenero": false,
   "primera_mencion": "2026-08-07",
-  "detectado": "2026-11-22"
+  "detectado": "2026-11-22",
+  "portada_origen": "apple"
  },
  {
   "id": "chandler-ward-x-loman-cold-pressed",
@@ -314542,7 +315083,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a9/fc/6c/a9fc6cb0-b4fd-5809-34be-1dcdbd912802/666449290398.png/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -314581,7 +315122,9 @@
     "frase": "LIttle Village Records www.maryflower.com 11 Tracks – 41 minutes Mary Flower and Leon Cotter bring a unique instrumental duo configuration to the world of blues and jazz."
    }
   ],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/chants-of-rain/6783548527?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -314589,7 +315132,8 @@
   "requiere_subgenero": false,
   "primera_mencion": "2026-07-21",
   "detectado": "2026-11-28",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "apple"
  },
  {
   "id": "martin-carthy-along-the-road-forever-live-at-the-bbc",
@@ -323687,7 +324231,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://regenmag.com/wp-content/uploads/2026/10/Chiron_ADarkBeauty.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -323725,7 +324269,8 @@
   "mbid_artistas": [],
   "requiere_subgenero": true,
   "primera_mencion": "2026-10-07",
-  "detectado": "2026-11-28"
+  "detectado": "2026-11-28",
+  "portada_origen": "resena"
  },
  {
   "id": "carbon-tomb-passage-to-a-neutron-star",
@@ -330156,7 +330701,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://distortedsoundmag.com/wp-content/uploads/2026/04/The-Volume-Series-The-Plot-In-You.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -330187,7 +330732,8 @@
   "mbid_artistas": [],
   "requiere_subgenero": true,
   "primera_mencion": "2026-07-10",
-  "detectado": "2026-11-28"
+  "detectado": "2026-11-28",
+  "portada_origen": "resena"
  },
  {
   "id": "garden-bootleg",
@@ -359139,7 +359685,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/78/d6/4e/78d64e46-ab85-9119-39bc-d2661d52dfd0/8721628692713.png/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -359163,14 +359709,17 @@
     "frase": "At the end of 2020, David Nilsson of Swedish death metallers FERAL decided he wanted to pay homage to the ‘true, sword-wielding heavy metal’"
    }
   ],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/crowned-in-grey-skies/6793902868?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
   "mbid_artistas": [],
   "requiere_subgenero": true,
   "primera_mencion": "2026-06-24",
-  "detectado": "2026-11-28"
+  "detectado": "2026-11-28",
+  "portada_origen": "apple"
  },
  {
   "id": "john-brennan-down-home",
@@ -359435,7 +359984,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://klofmag.com/wp-content/uploads/2026/06/cropped-Ten-Signs.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -359467,7 +360016,8 @@
   "requiere_subgenero": false,
   "primera_mencion": "2026-06-24",
   "detectado": "2026-11-22",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "resena"
  },
  {
   "id": "ady-johnson-under-gainsborough-skies",
@@ -360477,7 +361027,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/99/f8/51/99f8519a-eea6-8141-e5e5-7edd9ac91dd6/820200722317.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -360516,14 +361066,17 @@
     "frase": "MoMojo Records – 2026 www.gregpiccolo.com 11 tracks; 44 minutes Now 75, Greg Piccolo has had a stellar career and remains an in-demand sax player on the scene."
    }
   ],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/who-knows-what-the-future-holds/1895760055?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
   "mbid_artistas": [],
   "requiere_subgenero": false,
   "primera_mencion": "2026-06-21",
-  "detectado": "2026-11-22"
+  "detectado": "2026-11-22",
+  "portada_origen": "apple"
  },
  {
   "id": "freda-dsouza-and-remade",
@@ -365843,7 +366396,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://regenmag.com/wp-content/uploads/2026/10/Inlitnment_SpiritualWarfare.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -365874,7 +366427,8 @@
   "mbid_artistas": [],
   "requiere_subgenero": true,
   "primera_mencion": "2026-10-30",
-  "detectado": "2026-11-28"
+  "detectado": "2026-11-28",
+  "portada_origen": "resena"
  },
  {
   "id": "inscribed-upon-the-twisted-throne",
@@ -369370,7 +369924,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8c/32/31/8c323141-da47-e71e-5402-4aa77260208b/cover.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -369394,14 +369948,17 @@
     "frase": "Pete Feenstra chatted to Carl Carlton and Melanie Wiegmann for his Feature show on Get Ready to ROCK!"
    }
   ],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/miles-of-time/1845821158?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
   "mbid_artistas": [],
   "requiere_subgenero": false,
   "primera_mencion": "2026-06-16",
-  "detectado": "2026-11-22"
+  "detectado": "2026-11-22",
+  "portada_origen": "apple"
  },
  {
   "id": "adam-gaffney-and-the-balladeers-product-of-another-sad-song",
@@ -385818,7 +386375,7 @@
   "etiquetas_originales": [],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b2/50/c1/b250c14d-f301-371e-5d39-55e80a1130a0/9341004148932_Cover.jpg/250x250bb.jpg",
   "pistas": 11,
   "tipo": "álbum",
   "tipo_verificado": true,
@@ -385836,7 +386393,8 @@
   "enlaces": {
    "discogs": "https://www.discogs.com/release/37798146",
    "vikaandlinda.bandtshirts.com.au": "https://vikaandlinda.bandtshirts.com.au/buy/vika-linda/where-do-you-come-from-cd-19560",
-   "musicbrainz": "https://musicbrainz.org/release-group/719d3786-1691-41fc-af9c-8e389aa2e594"
+   "musicbrainz": "https://musicbrainz.org/release-group/719d3786-1691-41fc-af9c-8e389aa2e594",
+   "apple": "https://music.apple.com/us/album/where-do-you-come-from/1873269890?uo=4"
   },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
@@ -385864,7 +386422,8 @@
     "etiqueta": "Folk, World, & Country",
     "origen": "discogs"
    }
-  ]
+  ],
+  "portada_origen": "apple"
  },
  {
   "id": "urzah-tranquil-void",
@@ -400100,7 +400659,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cf/2d/82/cf2d826d-d779-cbbb-d32b-c925eaa265fd/823000034468.png/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -400124,14 +400683,17 @@
     "frase": "The opening diiirty diiirty blues notes of this album got me, like being a fish swimming around quite happy minding my own business, then I see a big wiggly worm on the horizon, I can’t resist, I …"
    }
   ],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/take-a-left/1888010791?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
   "mbid_artistas": [],
   "requiere_subgenero": false,
   "primera_mencion": "2026-06-02",
-  "detectado": "2026-11-28"
+  "detectado": "2026-11-28",
+  "portada_origen": "apple"
  },
  {
   "id": "slift-fantasia",
@@ -401852,7 +402414,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://regenmag.com/wp-content/uploads/2026/05/KNIGHTS_SupernaturalLover.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -401883,7 +402445,8 @@
   "mbid_artistas": [],
   "requiere_subgenero": true,
   "primera_mencion": "2026-05-31",
-  "detectado": "2026-11-28"
+  "detectado": "2026-11-28",
+  "portada_origen": "resena"
  },
  {
   "id": "w-a-s-p-seven-savage-1984-1992",
@@ -428978,7 +429541,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://regenmag.com/wp-content/uploads/2026/08/Epta7_HereCometheFreaks.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -429009,7 +429572,8 @@
   "mbid_artistas": [],
   "requiere_subgenero": true,
   "primera_mencion": "2026-08-31",
-  "detectado": "2026-11-28"
+  "detectado": "2026-11-28",
+  "portada_origen": "resena"
  },
  {
   "id": "desecresy-secret-of-death",
@@ -432906,7 +433470,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://regenmag.com/wp-content/uploads/2026/10/SurrealistGesture_CastratedLion.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -432937,7 +433501,8 @@
   "mbid_artistas": [],
   "requiere_subgenero": true,
   "primera_mencion": "2026-10-30",
-  "detectado": "2026-11-28"
+  "detectado": "2026-11-28",
+  "portada_origen": "resena"
  },
  {
   "id": "super-sometimes-show-the-world-whats-underneath",
@@ -463298,7 +463863,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://regenmag.com/wp-content/uploads/2026/08/Draculater_ScopeCreep.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -463329,7 +463894,8 @@
   "mbid_artistas": [],
   "requiere_subgenero": true,
   "primera_mencion": "2026-08-30",
-  "detectado": "2026-11-28"
+  "detectado": "2026-11-28",
+  "portada_origen": "resena"
  },
  {
   "id": "doyeon-kim-wellspring",
@@ -481291,7 +481857,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c6/9e/fe/c69efe13-64c7-7dbd-4cfc-52e4a275f752/PCD-25518.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -481315,7 +481881,9 @@
     "frase": "P-Vine – 2026 https://anywherestore.p-vine.jp/en 7 tracks; 1 hour 13 minutes Chicago Bluesman Carlos Johnson has long been revered in Japan, even if his name carries a quieter weight in the U.S."
    }
   ],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/blues-its-powerful-stuff/1877009218?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -481323,7 +481891,8 @@
   "requiere_subgenero": true,
   "primera_mencion": "2026-04-21",
   "detectado": "2026-11-28",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "apple"
  },
  {
   "id": "uga-buga-valley-of-the-wolf",
@@ -486791,7 +487360,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/10/9e/8c/109e8ce2-4a3f-4dcf-758d-8dff2838985a/666449277696.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -486815,7 +487384,9 @@
     "frase": "Stella Blue Music www.shblues.com 10 tracks – 43 minutes Stefan Hillesheim was born in Germany but moved to America in 2014 to attend the Musicians Institute in Los Angeles."
    }
   ],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/live-at-the-chicago-blues-festival/1869528038?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -486823,7 +487394,8 @@
   "requiere_subgenero": true,
   "primera_mencion": "2026-04-17",
   "detectado": "2026-11-28",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "apple"
  },
  {
   "id": "stacy-mitchhart-no-rhyme-or-reason",
@@ -499817,7 +500389,7 @@
   "etiquetas_originales": [],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/65/55/ce/6555cec1-fb3a-d11e-a931-74e303474dab/artwork.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -499832,7 +500404,9 @@
    }
   ],
   "resenas": [],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/heading-west/1888009119?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -499840,7 +500414,8 @@
   "requiere_subgenero": false,
   "primera_mencion": null,
   "detectado": "2026-11-28",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "apple"
  },
  {
   "id": "palette-knife-keyframe",
@@ -500311,7 +500886,7 @@
   "etiquetas_originales": [],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/cc/22/8c/cc228c48-5987-598c-7ef8-db647abd5d7c/cover.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -500326,7 +500901,9 @@
    }
   ],
   "resenas": [],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/n-o-hits-at-all-vol-9/1713194037?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -500334,7 +500911,8 @@
   "requiere_subgenero": true,
   "primera_mencion": null,
   "detectado": "2026-11-28",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "apple"
  },
  {
   "id": "my-new-band-believe-my-new-band-believe",
@@ -550213,7 +550791,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://distortedsoundmag.com/wp-content/uploads/2026/03/Sanctus-Propaganda-Sessions-Vol.5-Instigators.png",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -550244,7 +550822,8 @@
   "mbid_artistas": [],
   "requiere_subgenero": true,
   "primera_mencion": "2026-03-13",
-  "detectado": "2026-11-28"
+  "detectado": "2026-11-28",
+  "portada_origen": "resena"
  },
  {
   "id": "haute-and-freddy-big-disgrace",
@@ -550958,7 +551537,7 @@
   "etiquetas_originales": [],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/64/4f/0f/644f0fc5-ff01-4675-b691-05748141e6d1/cover.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -550973,7 +551552,9 @@
    }
   ],
   "resenas": [],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/firesky/1884914647?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -550981,7 +551562,8 @@
   "requiere_subgenero": false,
   "primera_mencion": null,
   "detectado": "2026-11-28",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "apple"
  },
  {
   "id": "eihwar-hugrheim",
@@ -596393,7 +596975,7 @@
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://regenmag.com/wp-content/uploads/2026/06/MetaMeat_Alive.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -596424,7 +597006,8 @@
   "mbid_artistas": [],
   "requiere_subgenero": true,
   "primera_mencion": "2026-06-30",
-  "detectado": "2026-11-28"
+  "detectado": "2026-11-28",
+  "portada_origen": "resena"
  },
  {
   "id": "argyre-planitia-ediacara",
@@ -650510,7 +651093,7 @@
   "etiquetas_originales": [],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
+  "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/68/b9/3e/68b93e08-839e-88ed-fd3a-15cb265ece35/199891031702_cover.jpg/250x250bb.jpg",
   "pistas": null,
   "tipo": "álbum",
   "tipo_verificado": false,
@@ -650525,7 +651108,9 @@
    }
   ],
   "resenas": [],
-  "enlaces": {},
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/country-gold/1857100357?uo=4"
+  },
   "enlace_artista_bandcamp": null,
   "en_bandcamp": false,
   "mbid": null,
@@ -650533,7 +651118,8 @@
   "requiere_subgenero": false,
   "primera_mencion": null,
   "detectado": "2026-11-28",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "portada_origen": "apple"
  },
  {
   "id": "trevor-b-power-band-two-crows",

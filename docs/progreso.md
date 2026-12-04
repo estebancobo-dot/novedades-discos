@@ -30,7 +30,27 @@ Si la sesión se corta, la siguiente empieza por aquí. Cada línea de "Hecho" e
 | 17 | Fuentes que sustituyen a Heavy Harmonies | ✅ Ultimate Classic Rock y Burning Minds/Art of Melody (`docs/fuentes.md`) |
 | 15 | Por qué faltan los discos perdidos | ✅ 2 eran fallos de comparación y 1 un duplicado (corregidos: mismo nombre con "&", "and", "the"); quedan 5 reales con su causa |
 
+## W9 navegación y usabilidad (4-dic) — 9 de 9 en la rama
+
+El usuario: «la navegación y usabilidad es muy rara y mal hecha». Estudio nuevo de navegación (no solo de funciones),
+con fuentes (Material 3, Apple HIG, NN/g, Baymard, apps de música), problemas medidos y diseño nuevo
+(`docs/ux-navegacion.md`, `docs/ux-heuristicas.md`, capturas de antes y después en `docs/capturas/ux/`):
+- barra de 4 secciones (Novedades, Lo mejor, Próximos, Mi música) abajo en el móvil y arriba en pantallas grandes;
+- cabecera compacta (logo, buscador, Filtros); familias y, solo en Novedades, las fechas rápidas;
+- orden, Destacados, vistas e idioma pasan a Filtros (que empieza por Ordenar; los meses van plegados);
+- el artista es una página con «←»; el disco ocupa toda la pantalla en el móvil con su barra («←», título, ‹ ›);
+- cada sección y página con título y dirección propios; «Atrás» vuelve paso a paso.
+Medidas: controles antes del contenido 27 → 20; el contenido empieza a 295 → 193 px (44 % → 29 %).
+Comprobaciones X1–X9 en la prueba en navegador, incluidas 7 tareas típicas en ≤ 3 toques.
+Además (4-dic): portadas 94,9 % → 95,6 % (Deezer vuelve a buscar en cuanto sale el disco; carátula de la página de
+la reseña con la regla del título: 26). Pendiente de datos: Jack Barksdale «Finds His Place on» y «Michael Hurley’s
+1964» son artistas mal leídos de titulares.
+
 ## Avisos abiertos (los detectó la validación automática)
+
+- **Americana UK (4-dic)**: ahora responde con la comprobación anti-robots de Cloudflare («Just a moment…», 403).
+  Regla del usuario: no se intenta saltar. La recogida la marca como bloqueada y sigue con el resto; se conservan sus
+  358 reseñas ya publicadas (marzo–noviembre). Si sigue bloqueada, buscar otra fuente de reseñas de americana.
 
 - **Louder Than War** (29-nov): responde con un **captcha** (SiteGround). Regla del usuario: no se intenta saltar.
   La recogida ya lo reconoce como bloqueo (`bloqueo.textos` en `data/config.yaml`) y deja la web; aviso al usuario.
@@ -72,6 +92,12 @@ Si la sesión se corta, la siguiente empieza por aquí. Cada línea de "Hecho" e
 - **Descartes revisados (29-nov)**: `data/revision_descartes.csv` guarda con sus pruebas los descartados con ≥ 2 reseñas ya
   revisados (Laurelyn Dossett: EP; The Darkness «Crock of Hits»: recopilatorio); la comprobación solo avisa de los nuevos.
 - La prueba de la ficha abre ahora un disco con nota (el primero de la semana puede no tenerla y C4/C15 fallaban).
+
+- **W4 completa (30-nov)**: portadas al 95,0 % de los publicados (J1). Las 47 que faltaban salen de la búsqueda de Apple
+  (iTunes, sin clave, 4 s entre consultas: 160 consultas), guardadas en 250 px para la tarjeta y 1000 px para la ficha
+  (`itunes()` guarda ahora la portada; en el proceso semanal se usa con los discos sin portada). W4: 2 de 2.
+- **Reinicio del equipo (30-nov, 00:40)**: la descarga de artistas se paró en 2.400 de 2.993; se relanzó y siguió por donde
+  iba (la caché guarda cada 100).
 
 ## Publicado en `main`
 

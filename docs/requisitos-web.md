@@ -139,7 +139,7 @@ nota se ve sin abrir nada y no hay ruido**.
 
 | ID | Requisito | Fuente gratuita | Estado | Prio |
 |---|---|---|---|---|
-| J1 | Portadas en el 95 % de los publicados (hoy 79 %) | Deezer, Cover Art Archive, Bandcamp | 🟡 | P1 |
+| J1 | Portadas en el 95 % de los publicados (hoy 79 %) | Deezer, Cover Art Archive, Bandcamp | ✅ 30-nov: 95,0 % (Deezer, Cover Art Archive, Bandcamp, revistas y, desde el 29-nov, Apple) | P1 |
 | J2 | Primera frase de cada reseña | el propio RSS de la reseña | ❌ | P1 |
 | J3 | Lista de canciones | MusicBrainz | ✅ 85 % | P2 |
 | J4 | Origen del artista | MusicBrainz | ❌ | P3 |

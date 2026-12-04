@@ -42,11 +42,12 @@ Action lo marca en rojo y no publica en silencio.
 | W1 | (añadido) Nombre propio "Cara A" / "Side A" y logo | L6 | ✅ |
 | W2 | Página del disco (estilo Metacritic / AnyDecentMusic) **y web en español e inglés** | C1–C7, C13, C15–C19, J2, L1–L5 | ✅ 20 de 20, publicada (#13, 29-nov) |
 | W3 | Rankings numerados, imprescindibles del mes, mejor de la semana | F1, F3, F7 | ✅ 3 de 3 (29-nov) |
-| W4 | Portadas al 95 %; años por plantilla (cargar 2025 = cambiar un número) | J1, P1 | 🟡 P1 ✅; portadas 94,0 % (antes 80 %): las de RSS por título y los casi iguales de Deezer entran en la recogida semanal |
+| W4 | Portadas al 95 %; años por plantilla (cargar 2025 = cambiar un número) | J1, P1 | ✅ 30-nov (`validar --fase W4`: 2 de 2; portadas 95,0 %) |
 | W5 | Artista, seguir, escuchados, favoritos | D1, D4, G2–G4 | ✅ 29-nov (`validar --fase W5`: 5 de 5) |
 | W6 | Canciones, más del artista, semana / 30 / 90 días, tabla ordenable | C10, C11, E1, E9, J3 | ✅ 5 de 5 (29-nov) |
 | W7 | Extras | D2, D3, E4, C9, C20, F6, F8, J4–J6 | ❌ |
 | W8 | Usabilidad y velocidad (revisión del 29-nov) | U1–U10, R39, B6, E5, E10, I5, I6 | ✅ 29-nov (`validar --fase W8`: 18 de 18) |
+| W9 | Navegación y usabilidad (estudio con fuentes, 4-dic) | X1–X9 | ✅ 4-dic en la rama (`validar --fase W9`: 9 de 9) |
 
 **Orden:** V1–V8 y W1 a la vez → W2 → W3 → W4 → W5 → W6 → W7. Cada fase de la web se enseña con capturas
 del móvil antes de publicarse.

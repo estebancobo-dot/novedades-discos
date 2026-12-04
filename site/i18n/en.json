@@ -4,7 +4,6 @@
   "meta.descripcion": "Side A: new country, Americana, folk, rock, metal, punk, indie and blues albums, with critics' scores and reviews. Updated every week.",
   "marca": "Side A",
   "idioma.etiqueta": "Language",
-  "cab.mi_lista": "My list",
   "cab.filtros": "Filters",
   "cab.buscar": "Search",
   "cab.buscar_ph": "Artist, album or label",
@@ -15,8 +14,6 @@
   "orden.fecha": "Newest",
   "orden.nota": "Top rated",
   "orden.resenas": "Most reviewed",
-  "orden.mejor": "Best of the year",
-  "orden.calendario": "Calendar",
   "orden.anio": "Year",
   "vista.etiqueta": "View",
   "vista.rejilla": "Grid",
@@ -55,7 +52,6 @@
   "pie.informe": "Report",
   "pie.fuentes": "Sources",
   "comun.ver_mas": "Show more",
-  "comun.cerrar": "Close",
   "comun.enlace_copiado": "Link copied",
   "comun.copia_enlace": "Copy the link:",
   "comun.busqueda": "Search",
@@ -237,5 +233,12 @@
     "other": "{n} listeners on ListenBrainz"
   },
   "ficha.oyentes_fuente": "People who have listened to it according to ListenBrainz",
-  "ficha.cancion_deezer": "Listen to “{titulo}” on Deezer"
+  "ficha.cancion_deezer": "Listen to “{titulo}” on Deezer",
+  "busqueda.quisiste": "Did you mean…?",
+  "nav.secciones": "Sections",
+  "nav.novedades": "New",
+  "nav.mejor": "Best",
+  "nav.proximos": "Upcoming",
+  "nav.mia": "My music",
+  "nav.atras": "Back"
 }

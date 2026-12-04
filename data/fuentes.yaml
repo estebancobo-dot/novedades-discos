@@ -87,7 +87,9 @@ fuentes:
   rol: resena
   lector: rss
   urls: [https://savingcountrymusic.com/feed/]
-  paginacion: {plantilla: "https://savingcountrymusic.com/feed/?paged={n}", desde: 2, hasta: 25}
+  # 30-nov: hasta el principio de la ventana (se para sola al llegar a lo anterior); antes 25 páginas
+  # solo llegaban a unos meses atrás y faltaban reseñas de enero–junio (p. ej. Ella Langley – Dandelion)
+  paginacion: {plantilla: "https://savingcountrymusic.com/feed/?paged={n}", desde: 2, hasta: 400}
   filtro: '^Album Review'
   patrones:
     - '^Album Review\s*[–-]\s*(?P<artista>.+?)\s*[–-]\s*{{T}}'
@@ -131,7 +133,9 @@ fuentes:
   rol: noticia
   lector: rss
   urls: [https://www.whiskeyriff.com/feed/]
-  paginacion: {plantilla: "https://www.whiskeyriff.com/feed/?paged={n}", desde: 2, hasta: 40}
+  # 30-nov: hasta el principio de la ventana (se para sola al llegar a lo anterior); antes 40 páginas
+  # solo llegaban a unos meses atrás y faltaban reseñas de enero–junio (p. ej. Ella Langley – Dandelion)
+  paginacion: {plantilla: "https://www.whiskeyriff.com/feed/?paged={n}", desde: 2, hasta: 400}
   patrones: *noticias
 
 - id: americanauk
@@ -142,7 +146,9 @@ fuentes:
   portada_rss: cuadrada     # la primera imagen cuadrada de la entrada es la carátula (comprobado 29-nov)
   lector: rss
   urls: [https://americana-uk.com/category/reviews/album-reviews/feed]
-  paginacion: {plantilla: "https://americana-uk.com/category/reviews/album-reviews/feed?paged={n}", desde: 2, hasta: 40}
+  # 30-nov: hasta el principio de la ventana (se para sola al llegar a lo anterior); antes 40 páginas
+  # solo llegaban a unos meses atrás y faltaban reseñas de enero–junio (p. ej. Ella Langley – Dandelion)
+  paginacion: {plantilla: "https://americana-uk.com/category/reviews/album-reviews/feed?paged={n}", desde: 2, hasta: 400}
   patrones:
     - '^(?P<artista>[^“"‘\n]+?)\s+{{T}}\s*$'
   detalle:                      # la nota (X/10) solo está en la página de la reseña
@@ -157,7 +163,9 @@ fuentes:
   rol: resena
   lector: rss
   urls: [https://twangville.com/feed/]
-  paginacion: {plantilla: "https://twangville.com/feed/?paged={n}", desde: 2, hasta: 20}
+  # 30-nov: hasta el principio de la ventana (se para sola al llegar a lo anterior); antes 20 páginas
+  # solo llegaban a unos meses atrás y faltaban reseñas de enero–junio (p. ej. Ella Langley – Dandelion)
+  paginacion: {plantilla: "https://twangville.com/feed/?paged={n}", desde: 2, hasta: 400}
   excluir: '(?i)^(Monday Morning Video|Now & Then|Videos?\b|Playlist|Podcast)'
   patrones:
     - '^(?:Readers[’'']\s*Pick:\s*)?(?P<artista>[^–:\n]+?)\s+–\s+(?P<titulo>[^–\n]+)$'
@@ -219,7 +227,9 @@ fuentes:
   rol: resena
   lector: rss
   urls: [https://klofmag.com/feed/]
-  paginacion: {plantilla: "https://klofmag.com/feed/?paged={n}", desde: 2, hasta: 30}
+  # 30-nov: hasta el principio de la ventana (se para sola al llegar a lo anterior); antes 30 páginas
+  # solo llegaban a unos meses atrás y faltaban reseñas de enero–junio (p. ej. Ella Langley – Dandelion)
+  paginacion: {plantilla: "https://klofmag.com/feed/?paged={n}", desde: 2, hasta: 400}
   excluir: '(?i)(interview|^KLOF No|premiere|\blive at\b|session|playlist|in conversation)'
   patrones:
     - '^(?P<artista>[^–:\n“"‘]+?)\s+–\s+(?P<titulo>[^–\n]+)$'
@@ -246,7 +256,9 @@ fuentes:
   portada_rss: titulo      # la imagen de la entrada, solo si su archivo lleva el título del disco o "cover" (29-nov)
   lector: rss
   urls: [https://americanahighways.org/feed/]
-  paginacion: {plantilla: "https://americanahighways.org/feed/?paged={n}", desde: 2, hasta: 40}
+  # 30-nov: hasta el principio de la ventana (se para sola al llegar a lo anterior); antes 40 páginas
+  # solo llegaban a unos meses atrás y faltaban reseñas de enero–junio (p. ej. Ella Langley – Dandelion)
+  paginacion: {plantilla: "https://americanahighways.org/feed/?paged={n}", desde: 2, hasta: 400}
   filtro: '^REVIEW:'
   patrones:
     - '^REVIEW:\s*(?P<artista>[^“"‘\n]+?)\s+{{T}}\s*$'
@@ -320,7 +332,9 @@ fuentes:
   portada_rss: titulo      # la imagen de la entrada, solo si su archivo lleva el título del disco o "cover" (29-nov)
   lector: rss
   urls: [https://www.getreadytorock.me.uk/blog/feed/]
-  paginacion: {plantilla: "https://www.getreadytorock.me.uk/blog/feed/?paged={n}", desde: 2, hasta: 60}
+  # 30-nov: hasta el principio de la ventana (se para sola al llegar a lo anterior); antes 60 páginas
+  # solo llegaban a unos meses atrás y faltaban reseñas de enero–junio (p. ej. Ella Langley – Dandelion)
+  paginacion: {plantilla: "https://www.getreadytorock.me.uk/blog/feed/?paged={n}", desde: 2, hasta: 400}
   filtro: '(?i)^album review'
   patrones:
     - '(?i)^album review\s*:\s*(?P<artista>.+?)\s+[–-]\s+(?P<titulo>.+?)(?:\s*\((?P<extra>[^)]*)\))?\s*$'
@@ -362,7 +376,9 @@ fuentes:
   mixta: true
   lector: rss
   urls: [https://metalplanetmusic.com/feed/]
-  paginacion: {plantilla: "https://metalplanetmusic.com/feed/?paged={n}", desde: 2, hasta: 60}
+  # 30-nov: hasta el principio de la ventana (se para sola al llegar a lo anterior); antes 60 páginas
+  # solo llegaban a unos meses atrás y faltaban reseñas de enero–junio (p. ej. Ella Langley – Dandelion)
+  paginacion: {plantilla: "https://metalplanetmusic.com/feed/?paged={n}", desde: 2, hasta: 400}
   filtro: '(?i)^(album|ep) review'
   patrones:
     - '(?i)^(?P<tipo>Album|EP) Review\s*:\s*(?P<artista>.+?)\s+[–:-]\s+(?:{{T}}|(?P<titulo_5>[^(\n]+?))\s*(?:\((?P<extra>[^)]*)\))?\s*$'
@@ -391,7 +407,9 @@ fuentes:
   lector: texto
   fecha_es: publicacion
   urls: [https://www.loudersound.com/reviews]
-  paginacion: {plantilla: "https://www.loudersound.com/reviews/page/{n}", desde: 2, hasta: 12}
+  # 30-nov: hasta el principio de la ventana (se para sola al llegar a lo anterior); antes 12 páginas
+  # solo llegaban a unos meses atrás y faltaban reseñas de enero–junio (p. ej. Ella Langley – Dandelion)
+  paginacion: {plantilla: "https://www.loudersound.com/reviews/page/{n}", desde: 2, hasta: 400}
   texto:
     marcas: {".article-name": "«»"}
   patrones:
@@ -547,7 +565,9 @@ fuentes:
   familia_sin_subgenero: blues
   lector: rss
   urls: [https://bluesrockreview.com/feed]
-  paginacion: {plantilla: "https://bluesrockreview.com/feed?paged={n}", desde: 2, hasta: 30}
+  # 30-nov: hasta el principio de la ventana (se para sola al llegar a lo anterior); antes 30 páginas
+  # solo llegaban a unos meses atrás y faltaban reseñas de enero–junio (p. ej. Ella Langley – Dandelion)
+  paginacion: {plantilla: "https://bluesrockreview.com/feed?paged={n}", desde: 2, hasta: 400}
   patrones:
     - '^(?P<artista>[^:\n]{2,60}):\s*(?P<titulo>.+?)\s+Review$'
     - '^(?P<mencion>.+)\s+Review$'
@@ -763,7 +783,10 @@ fuentes:
   lector: radar_deezer
   fecha_es: lanzamiento
   dias_adelante: 180
-  max_artistas: 1000
+  max_artistas: 6000            # todos los conocidos (antes 1000 por orden alfabético: de la mitad en adelante no se miraban)
+  # 30-nov: también los "artistas relacionados" de Deezer que salen relacionados con al menos 2 de los nuestros
+  # (Caitlyn Smith – Peace in My Mind no lo nombraba ninguna fuente; Deezer la relaciona con Kacey Musgraves y otros)
+  vecinos: {activo: true, min_coincidencias: 2, max: 3000, refrescar_dias: 30}
 
 # ============================================================ SELLOS
 - id: newwest
