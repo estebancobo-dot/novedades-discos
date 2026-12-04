@@ -1,4 +1,4 @@
-# Validación automática · 2026-12-03
+# Validación automática · 2026-12-04
 
 Generado por `python -m scraper.validar` (cada semana en la Action). Cada requisito de `data/requisitos.yaml` se comprueba solo, con los datos; nada se revisa a mano.
 
@@ -25,9 +25,9 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Comprobaciones que fallan o avisan
 
-- 🔴 **cobertura_campos**: 3864 discos ya publicados — portada 94.2, fecha_exacta 92.4, sello 92.9, pistas 92.8, subgenero 80.3, enlace_escucha 91.9
-    - portada: 94.2 % (mínimo 95 %)
-- 🔴 **cobertura_portadas**: mínimo 95 % — 94.2
+- 🔴 **cobertura_campos**: 3878 discos ya publicados — portada 94.0, fecha_exacta 92.4, sello 92.9, pistas 92.7, subgenero 80.1, enlace_escucha 91.7
+    - portada: 94.0 % (mínimo 95 %)
+- 🔴 **cobertura_portadas**: mínimo 95 % — 94.0
 - 🟡 **fuentes_por_familia**: fuentes especializadas por familia (mínimo 5; además cuentan las generales y los radares) — country 21, hardrock 17, rockmetal 4, blues 5, punkgarage 1, indiepop 1, synthdark 4
     - rockmetal: 4
     - punkgarage: 1
