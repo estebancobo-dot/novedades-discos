@@ -48,6 +48,10 @@ la reseña con la regla del título: 26). Pendiente de datos: Jack Barksdale «F
 
 ## Avisos abiertos (los detectó la validación automática)
 
+- **Americana UK (4-dic)**: ahora responde con la comprobación anti-robots de Cloudflare («Just a moment…», 403).
+  Regla del usuario: no se intenta saltar. La recogida la marca como bloqueada y sigue con el resto; se conservan sus
+  358 reseñas ya publicadas (marzo–noviembre). Si sigue bloqueada, buscar otra fuente de reseñas de americana.
+
 - **Louder Than War** (29-nov): responde con un **captcha** (SiteGround). Regla del usuario: no se intenta saltar.
   La recogida ya lo reconoce como bloqueo (`bloqueo.textos` en `data/config.yaml`) y deja la web; aviso al usuario.
   Si sigue, buscar otra fuente de reseñas de punk/post-punk/indie.
