@@ -30,6 +30,14 @@ Si la sesión se corta, la siguiente empieza por aquí. Cada línea de "Hecho" e
 | 17 | Fuentes que sustituyen a Heavy Harmonies | ✅ Ultimate Classic Rock y Burning Minds/Art of Melody (`docs/fuentes.md`) |
 | 15 | Por qué faltan los discos perdidos | ✅ 2 eran fallos de comparación y 1 un duplicado (corregidos: mismo nombre con "&", "and", "the"); quedan 5 reales con su causa |
 
+## W9 navegación y usabilidad (4-dic, en curso)
+
+El usuario: «la navegación y usabilidad es muy rara y mal hecha». Estudio nuevo de navegación (no solo de funciones),
+con fuentes (Material 3, Apple HIG, NN/g, Baymard, apps de música), problemas medidos (27 controles y 5 filas antes
+del primer disco; secciones dentro del desplegable de orden; artista como filtro; disco como ventana) y diseño nuevo:
+barra de 4 secciones, cabecera compacta, artista y disco como páginas, filtros ordenados. Requisitos X1–X9 con
+comprobación automática (`docs/ux-navegacion.md`, `docs/ux-heuristicas.md`, capturas de antes en `docs/capturas/ux/`).
+
 ## Avisos abiertos (los detectó la validación automática)
 
 - **Louder Than War** (29-nov): responde con un **captcha** (SiteGround). Regla del usuario: no se intenta saltar.

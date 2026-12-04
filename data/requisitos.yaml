@@ -17,6 +17,7 @@ fases:
   W7: [D2, D3, E4, C9, F6, F8, J4, J5, J6]          # C20 fuera (usuario, 29-nov): sin datos gratuitos fiables
   # usabilidad y velocidad (revisión del 29-nov) y requisitos que no tenían fase
   W8: [U1, U2, U3, U4, U5, U6, U7, U8, U9, U10, R39, B6, E5, E10, I5, I6, E11, E12]
+  W9: [X1, X2, X3, X4, X5, X6, X7, X8, X9]          # navegación y usabilidad (docs/ux-navegacion.md, 4-dic)
 requisitos:
 - id: R1
   texto: Web de novedades de country/americana/folk y hard rock/AOR
@@ -988,3 +989,57 @@ requisitos:
   capa: web
   comprobaciones:
   - web:E12
+- id: X1
+  texto: 'Barra de secciones (Novedades, Lo mejor, Próximos, Mi música) siempre visible en móvil, con la activa marcada'
+  origen: docs/ux-navegacion.md
+  capa: web
+  comprobaciones:
+  - web:X1
+- id: X2
+  texto: 'El contenido empieza pronto: primer disco a ≤ 30 % del alto de pantalla y sin controles de orden ni de vista encima'
+  origen: docs/ux-navegacion.md
+  capa: web
+  comprobaciones:
+  - web:X2
+- id: X3
+  texto: 'Ninguna sección dentro de un desplegable: Lo mejor, Próximos y Mi música se abren desde la barra'
+  origen: docs/ux-navegacion.md
+  capa: web
+  comprobaciones:
+  - web:X3
+- id: X4
+  texto: 'Artista y disco son páginas: barra superior con «←» y título, sin controles de lista'
+  origen: docs/ux-navegacion.md
+  capa: web
+  comprobaciones:
+  - web:X4
+- id: X5
+  texto: 'Filtros ordenados por uso (empiezan por Ordenar) y meses plegados'
+  origen: docs/ux-navegacion.md
+  capa: web
+  comprobaciones:
+  - web:X5
+- id: X6
+  texto: '«Atrás» vuelve a la pantalla anterior paso a paso (sección → artista → disco)'
+  origen: docs/ux-navegacion.md
+  capa: web
+  comprobaciones:
+  - web:X6
+- id: X7
+  texto: 'Objetivos táctiles de la barra y la cabecera de al menos 44 × 44 px'
+  origen: docs/ux-navegacion.md
+  capa: web
+  comprobaciones:
+  - web:X7
+- id: X8
+  texto: 'Cada sección y página con dirección y título propios'
+  origen: docs/ux-navegacion.md
+  capa: web
+  comprobaciones:
+  - web:X8
+- id: X9
+  texto: 'Tareas típicas en ≤ 3 toques (6 tareas automatizadas)'
+  origen: docs/ux-navegacion.md
+  capa: web
+  comprobaciones:
+  - web:X9
