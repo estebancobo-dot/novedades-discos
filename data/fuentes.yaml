@@ -202,12 +202,16 @@ fuentes:
   web: https://nodepression.org
   familia: country
   rol: resena
-  lector: rss
-  urls: [https://nodepression.org/rss/]
-  filtro: '^ALBUM REVIEW'
+  # 4-dic: su RSS solo trae las 15 últimas entradas (unas 5 críticas); la etiqueta "Album Reviews" tiene páginas
+  # con todas las críticas desde enero (página 20 ≈ marzo). Se lee la lista: enlace, titular, autor y fecha.
+  lector: texto
+  fecha_es: publicacion
+  urls: [https://nodepression.org/tag/album-reviews/]
+  paginacion: {plantilla: "https://nodepression.org/tag/album-reviews/page/{n}/", desde: 2, hasta: 60}
+  texto: {enlaces: true}
   patrones:
-    - '^ALBUM REVIEW:\s*(?P<artista>[A-Z][^’''‘:,\n]{1,40}?)[’'']s\s+{{T}}'
-    - '^ALBUM REVIEW:\s*(?P<mencion>.+)$'
+    - '⟦(?P<url>https://nodepression\.org/album-review[^⟧]+)⟧\s*ALBUM REVIEW:\s*(?P<artista>[A-Z][^’''‘:,\n]{1,40}?)[’'']s\s+{{T}}[^\n]*\n(?:[^\n⟦]+\n){0,2}?(?P<fecha>\d{1,2} [A-Z][a-z]{2} \d{4})$'
+    - '⟦(?P<url>https://nodepression\.org/album-review[^⟧]+)⟧\s*ALBUM REVIEW:\s*(?P<mencion>[^\n]+)\n(?:[^\n⟦]+\n){0,2}?(?P<fecha>\d{1,2} [A-Z][a-z]{2} \d{4})$'
 
 - id: bluegrasstoday
   activa: false                 # 0 discos en 5 meses (22-nov): no titula sobre discos
@@ -240,12 +244,16 @@ fuentes:
   web: https://glidemagazine.com
   familia: country
   rol: resena
-  lector: rss
-  urls: [https://glidemagazine.com/feed.xml]
-  filtro: '\(ALBUM REVIEW\)'
-  excluir: '(?i)reissue|remaster|anniversary'
+  # 4-dic: su RSS solo trae las 10 últimas entradas (1–2 críticas); la sección "Album Reviews" tiene páginas con
+  # todas (≈ 400 en 2026). Se lee la lista: enlace, titular y fecha.
+  lector: texto
+  fecha_es: publicacion
+  urls: [https://glidemagazine.com/category/reviews/albumreviews/]
+  paginacion: {plantilla: "https://glidemagazine.com/category/reviews/albumreviews/page/{n}/", desde: 2, hasta: 60}
+  texto: {enlaces: true}
+  excluir: '(?i)reissue|remaster|anniversary|\b(?:box|vol(?:ume)?\.?)\s*\d|garcialive|dave.s picks|live at|in concert'
   patrones:
-    - '^(?P<mencion>.+)\(ALBUM REVIEW\)'
+    - '⟦(?P<url>https://glidemagazine\.com/\d+/[^⟧]+-album-review/)⟧(?P<mencion>[^\n⟦]+?)\s*\(ALBUM REVIEW\)\n(?P<fecha>{{MES}} \d{1,2}, \d{4})$'
 
 - id: americanahighways
   nombre: Americana Highways
