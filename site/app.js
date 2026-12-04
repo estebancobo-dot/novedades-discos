@@ -36,10 +36,43 @@ function alternarSeguir(a) {
 const botonSeguir = (a, id = "") => `<button class="b-seguir"${id ? ` id="${id}"` : ""} data-seguir="${esc(a)}" aria-pressed="${sigue(a)}">${t(sigue(a) ? "artista.siguiendo" : "artista.seguir")}</button>`;
 // D1: la página del artista (todos sus discos, sin límite de fechas)
 function irArtista(nombre) {
+  nuevoPaso();
   Object.assign(estado, { familia: "todas", subs: new Set(), desde: "", hasta: "", q: "", sello: "", milista: false, destacados: false,
     orden: "fecha", tandas: 1, artista: nombre, notaMin: 0, conResenas: false, misArtistas: false });
   actualizar(); window.scrollTo({ top: 0 });
 }
+// ------------------------------------------------------------ W9: secciones y páginas (docs/ux-navegacion.md)
+// Novedades · Lo mejor · Próximos · Mi música, en una barra siempre a la vista (X1); cada cambio de sección o de
+// página deja un paso en el historial, para que «Atrás» vuelva a donde se estaba (X6).
+const seccionActual = () => estado.milista ? "mia" : estado.orden === "mejor" ? "mejor" : estado.orden === "calendario" ? "proximos" : "novedades";
+let PASOS = 0;                  // pasos propios en el historial (para saber si «←» puede volver atrás)
+function nuevoPaso() { history.pushState({ app: ++PASOS }, "", location.pathname + location.search); }
+function irSeccion(s) {
+  if ($("#ficha").open) { FICHA_EN_HISTORIAL = false; $("#ficha").close(); }
+  nuevoPaso();
+  Object.assign(estado, { artista: "", q: "", milista: s === "mia", tandas: 1 });
+  $("#q").value = "";
+  if (s === "mejor") { estado.orden = "mejor"; if (!estado.anio) estado.anio = anioPorDefecto(); }
+  else if (s === "proximos") estado.orden = "calendario";
+  else if (estado.orden === "mejor" || estado.orden === "calendario") estado.orden = "fecha";
+  if (s === "novedades" && !estado.desde) estado.desde = restarMeses(HOY, 5);
+  actualizar(); window.scrollTo({ top: 0 });
+}
+function pintarSecciones() {
+  const s = seccionActual();
+  document.querySelectorAll("#secciones [data-destino]").forEach(b => {
+    if (b.dataset.destino === s && !estado.artista) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+  // el artista es una página: barra con «←» y su nombre en lugar de familias, fechas y filtros aplicados (X4)
+  const pagina = !!estado.artista;
+  $("#paginaBarra").hidden = !pagina;
+  $("#abrirFiltros").hidden = pagina;          // en la página del artista los filtros no hacen nada
+  $("#familias").hidden = pagina;
+  if (pagina) $("#tituloPagina").textContent = estado.artista;
+  // título de la pestaña: la sección o la página (X8)
+  const nombre = pagina ? estado.artista : { novedades: t("nav.novedades"), mejor: t("nav.mejor"), proximos: t("nav.proximos"), mia: t("nav.mia") }[s];
+  document.title = `${nombre} · ${t("marca")}`;
+}
+
 // E4 / D2: nombre del país en el idioma de la web (código ISO de MusicBrainz)
 function nombrePais(c) {
   try { return new Intl.DisplayNames([LANG], { type: "region" }).of(c) || c; } catch (e) { return c; }
@@ -390,7 +423,8 @@ function rangosRapidos() {
     ["proximos", dias(1), ""], ["todo", "", ""]];
 }
 function pintarRapidos() {
-  $("#rapidos").hidden = !!estado.artista;        // en la página del artista no hay fechas (salen todos sus discos)
+  // W9: las fechas rápidas, solo en Novedades (en Lo mejor, Próximos, Mi música y el artista no hacen nada)
+  $("#rapidos").hidden = seccionActual() !== "novedades" || !!estado.artista;
   $("#rapidos").innerHTML = rangosRapidos().map(([k, d, h]) => `<button class="chip chip-sm" data-rapido="${k}"
     aria-pressed="${estado.desde === d && estado.hasta === h}">${t("rapido." + k)}</button>`).join("");
 }
@@ -788,9 +822,10 @@ function pintarRanking(lista, main) {
   orden = orden.slice(0, max[estado.periodo] || 50);
   const r = DATOS.imprescindible || { nota: 8, resenas: 3 };
   const boton = (p, txt) => `<button data-periodo="${p}" aria-pressed="${estado.periodo === p}">${txt}</button>`;
+  const selAnio = selectorAnio();
   main.innerHTML = `<section class="semana" data-seccion="ranking"><h2><span>${esc(titulo)}</span><span>${t("mejores.top", { n: orden.length })}</span></h2>
     <div class="periodos" role="group" aria-label="${t("mejores.periodo")}">
-      ${boton("anio", t("mejores.anio"))}${boton("mes", t("mejores.mes"))}${boton("semana", t("mejores.semana"))}
+      ${selAnio}${boton("anio", t("mejores.anio"))}${boton("mes", t("mejores.mes"))}${boton("semana", t("mejores.semana"))}
       ${estado.periodo === "mes" ? `<label class="orden"><span class="sr">${t("mejores.mes")}</span><select id="mesRanking">${meses.slice().reverse().map(m =>
         `<option value="${m}"${m === estado.mesRanking ? " selected" : ""}>${esc(FMT.mesAnio.format(comoFecha(m + "-01")))}</option>`).join("")}</select></label>` : ""}
     </div>
@@ -806,6 +841,12 @@ function pintarRanking(lista, main) {
   main.querySelector("#unoPorArtista").onchange = e => { estado.unoPorArtista = e.target.checked; actualizar(); };
 }
 
+// W9: el año de «Lo mejor», en su propia cabecera (antes en la de la web, junto al orden)
+function selectorAnio() {
+  const anios = Object.keys(DATOS.mejores || {}).sort().reverse();
+  return `<label class="orden anio-mejor"><span class="sr">${t("orden.anio")}</span><select id="anio">${anios.map(a =>
+    `<option${a === String(estado.anio) ? " selected" : ""}>${a}</option>`).join("")}</select></label>`;
+}
 function pintarMejores(lista, main) {
   const info = DATOS.mejores?.[estado.anio] || {};
   pintarMeses();
@@ -819,6 +860,7 @@ function pintarMejores(lista, main) {
   const filas = (info.lista || []).filter(e => estado.familia === "todas" || (e.familias || []).includes(estado.familia))
     .filter(e => !estado.q || norm(`${e.artista} ${e.titulo}`).includes(norm(estado.q)));
   main.innerHTML = `<section class="semana"><h2><span>${t("mejores.titulo", { anio: String(estado.anio) })}</span><span>${filas.length}</span></h2>
+    <div class="periodos">${selectorAnio()}</div>
     <p class="aviso">${t("mejores.listas")}</p>
     <ol class="ranking">${filas.map(e => `<li><b>${esc(e.artista)}</b> – ${esc(e.titulo)}
       <span class="aviso">${esc(e.listas.join(" · "))}</span>
@@ -927,12 +969,9 @@ function contarFiltros() {
   const n = estado.subs.size + (estado.sello ? 1 : 0) + (estado.hasta ? 1 : 0) + (estado.desde !== restarMeses(HOY, 5) ? 1 : 0)
     + (estado.notaMin ? 1 : 0) + (estado.conResenas ? 1 : 0) + (estado.misArtistas ? 1 : 0) + (estado.pais ? 1 : 0);
   const el = $("#numFiltros"); el.hidden = !n; el.textContent = n;
-  $("#numLista").textContent = Object.keys(MI_LISTA).length;
-  $("#btnLista").setAttribute("aria-pressed", estado.milista);
+  const nl = Object.keys(MI_LISTA).length; $("#numLista").textContent = nl || ""; $("#numLista").hidden = !nl;
   $("#btnDest").setAttribute("aria-pressed", estado.destacados);
-  $("#orden").value = estado.orden;
-  $("#selAnio").hidden = estado.orden !== "mejor";
-  if (estado.orden === "mejor" && estado.anio) $("#anio").value = estado.anio;
+  if (["fecha", "nota", "resenas"].includes(estado.orden)) $("#orden").value = estado.orden;
   $("#vRejilla").setAttribute("aria-pressed", VISTA === "rejilla");
   $("#vLista").setAttribute("aria-pressed", VISTA === "lista");
   $("#vTabla").setAttribute("aria-pressed", VISTA === "tabla");
@@ -942,7 +981,7 @@ function contarFiltros() {
 function pintarActivos() {
   const et = [];
   const etiqueta = (quitar, texto) => et.push(`<button class="chip chip-sm activo" data-quitar="${esc(quitar)}" aria-label="${esc(t("filtros.quitar", { nombre: texto }))}">${esc(texto)} <span aria-hidden="true">×</span></button>`);
-  if (estado.artista) etiqueta("artista", estado.artista);
+  if (estado.artista) { const caja = $("#activos"); caja.innerHTML = ""; caja.hidden = true; return; }
   if (estado.q) etiqueta("q", `«${estado.q}»`);
   if (estado.familia !== "todas") etiqueta("familia", tx(DATOS.familias[estado.familia], "corto") || estado.familia);
   for (const s of estado.subs) etiqueta("sub:" + s, s === SIN_SUB ? t("panel.sin_subgenero") : nombreSub(s));
@@ -1002,12 +1041,12 @@ function necesitaCompleto() {
 
 function actualizar() {
   if (necesitaCompleto()) {          // lo pedido está fuera del índice de inicio: se pinta cuando llega el completo (U10)
-    escribirURL(); pintarFamilias(); pintarRapidos(); pintarActivos(); contarFiltros();
+    escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); contarFiltros();
     const main = $("#contenido"); main.setAttribute("aria-busy", "true");
     cargarAnios(aniosNecesarios()).then(() => { main.removeAttribute("aria-busy"); actualizar(); });
     return;
   }
-  escribirURL(); pintarFamilias(); pintarRapidos(); pintarActivos(); pintar(); contarFiltros();
+  escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); pintar(); contarFiltros();
   if (!$("#panel").hidden) pintarPanel();
 }
 
@@ -1159,9 +1198,14 @@ async function abrirFicha(id) {
   // U8: al abrir desde un listado, se puede pasar al disco anterior o siguiente de lo que se ve, sin cerrar la ficha
   if (!dlg.open) NAV_FICHA = [...new Set([...document.querySelectorAll("#contenido [data-id]")].map(x => x.dataset.id))];
   const pos = NAV_FICHA.indexOf(d.id);
-  dlg.innerHTML = `<div class="f-cab">
-      <div class="f-portada${d.portada ? "" : " sin"}">${portadaHTML(d, true)}<button class="f-cerrar" aria-label="${t("comun.cerrar")}">×</button>
-        ${pos >= 0 ? `<div class="f-nav"><button id="fAnterior" aria-label="${t("ficha.anterior")}" title="${t("ficha.anterior")}"${pos > 0 ? "" : " disabled"}>‹</button><button id="fSiguiente" aria-label="${t("ficha.siguiente")}" title="${t("ficha.siguiente")}"${pos < NAV_FICHA.length - 1 ? "" : " disabled"}>›</button></div>` : ""}</div>
+  // W9 (X4): el disco es una página: barra superior con «←», el título y anterior / siguiente
+  dlg.innerHTML = `<div class="f-barra">
+      <button class="f-cerrar volver" aria-label="${t("nav.atras")}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span class="f-barra-titulo">${esc(d.titulo)}</span>
+      ${pos >= 0 ? `<div class="f-nav"><button id="fAnterior" aria-label="${t("ficha.anterior")}" title="${t("ficha.anterior")}"${pos > 0 ? "" : " disabled"}>‹</button><button id="fSiguiente" aria-label="${t("ficha.siguiente")}" title="${t("ficha.siguiente")}"${pos < NAV_FICHA.length - 1 ? "" : " disabled"}>›</button></div>` : ""}
+    </div>
+    <div class="f-cab">
+      <div class="f-portada${d.portada ? "" : " sin"}">${portadaHTML(d, true)}</div>
       <div class="f-id">
         <nav class="migas" aria-label="${t("ficha.migas")}"><button class="enlace-filtro" data-migas-artista>${esc(d.artista)}</button><span aria-hidden="true">/</span><span>${esc(d.titulo)}</span></nav>
         <p class="f-meta">${meta}</p>
@@ -1354,15 +1398,13 @@ function eventos() {
     else estado[tipo] = tipo === "notaMin" ? 0 : tipo === "sello" || tipo === "pais" ? "" : false;
     estado.tandas = 1; actualizar();
   };
-  $("#orden").onchange = e => {
-    estado.orden = e.target.value; estado.tandas = 1;
-    if (estado.orden === "mejor" && !estado.anio) estado.anio = anioPorDefecto();
-    actualizar();
-  };
-  $("#anio").value = estado.anio || $("#anio").value;
-  $("#anio").onchange = e => { estado.anio = e.target.value; actualizar(); };
+  $("#orden").onchange = e => { estado.orden = e.target.value; estado.tandas = 1; actualizar(); };
+  // el año de «Lo mejor» está en su propia cabecera (W9)
+  $("#contenido").addEventListener("change", e => { if (e.target.id === "anio") { estado.anio = e.target.value; actualizar(); } });
+  $("#secciones").onclick = e => { const b = e.target.closest("[data-destino]"); if (b) irSeccion(b.dataset.destino); };
+  $("#volver").onclick = () => { if (PASOS > 0) history.back(); else irSeccion("novedades"); };
   $("#btnDest").onclick = () => { estado.destacados = !estado.destacados; estado.tandas = 1; actualizar(); };
-  $("#btnLista").onclick = () => { estado.milista = !estado.milista; estado.tandas = 1; actualizar(); };
+
   $("#vRejilla").onclick = () => { VISTA = "rejilla"; local.set("vista", VISTA); actualizar(); };
   $("#vLista").onclick = () => { VISTA = "lista"; local.set("vista", VISTA); actualizar(); };
   $("#vTabla").onclick = () => { VISTA = "tabla"; local.set("vista", VISTA); estado.tandas = 1; actualizar(); };
@@ -1410,10 +1452,10 @@ Promise.all([primerasPortadas.then(() => fetch("data/inicio.json", { cache: "no-
       $("#sellos").innerHTML = sellos.map(s => `<option value="${esc(s)}">`).join("");
     });
     aplicarTextos();
-    $("#anio").innerHTML = Object.keys(datos.mejores || {}).sort().reverse().map(a => `<option>${a}</option>`).join("");
+
     leerURL();
     if (estado.orden === "mejor" && !DATOS.mejores?.[estado.anio]) estado.anio = anioPorDefecto();   // enlace sin año (o con uno sin datos)
-    if (estado.anio) $("#anio").value = estado.anio;
+
     eventos(); actualizar();
     // el completo se pide en cuanto se usa la página (bajar, tocar, teclado); quien solo mira la portada no lo descarga
     const USO = ["scroll", "pointerdown", "keydown", "touchstart"];
@@ -1424,8 +1466,13 @@ Promise.all([primerasPortadas.then(() => fetch("data/inicio.json", { cache: "no-
       history.replaceState(null, "", location.pathname + location.search);
       abrirFicha(decodeURIComponent(m[1]));
     }
-    addEventListener("popstate", () => {
-      if ($("#ficha").open && !location.hash.includes("disco=")) { FICHA_EN_HISTORIAL = false; $("#ficha").close(); }
+    addEventListener("popstate", e => {
+      if ($("#ficha").open && !location.hash.includes("disco=")) { FICHA_EN_HISTORIAL = false; $("#ficha").close(); return; }
+      // X6: «Atrás» vuelve a la sección o página anterior (y reabre la ficha si se venía de ella)
+      PASOS = Math.max(0, (e.state && e.state.app) || 0);
+      leerURL(); $("#q").value = estado.q; actualizar();
+      const h = location.hash.match(/disco=([^&]+)/);
+      if (h && !$("#ficha").open) { FICHA_EN_HISTORIAL = true; abrirFicha(decodeURIComponent(h[1])); }
     });
     // un enlace a otro disco abierto con la web ya cargada (misma pestaña) también abre su ficha
     addEventListener("hashchange", () => {

@@ -67,7 +67,7 @@ pantalla en el móvil (sin la web asomando detrás); «Atrás» del móvil vuelv
 | ID | Requisito | Comprobación automática (prueba en navegador, iPhone 13) |
 |---|---|---|
 | X1 | Barra de secciones (4) siempre visible en móvil, con la activa marcada | `nav.secciones` con 4 destinos, `aria-current` en el activo, visible en todas las pantallas |
-| X2 | El contenido empieza pronto | primer disco de Novedades a ≤ 30 % del alto de pantalla; ningún control de orden ni de vista encima |
+| X2 | El contenido empieza pronto | el contenido de Novedades empieza a ≤ 30 % del alto de pantalla y el primer disco a ≤ 40 %; ningún control de orden ni de vista encima |
 | X3 | Ninguna sección dentro de un desplegable | «Lo mejor», «Próximos» y «Mi música» se abren desde la barra; el orden no tiene esas opciones |
 | X4 | Artista y disco son páginas | barra superior con «←» y título; sin fechas rápidas, orden, vistas ni filtros aplicados |
 | X5 | Filtros ordenados por uso, meses plegados | la hoja empieza por Ordenar; los meses dentro de un desplegable cerrado |

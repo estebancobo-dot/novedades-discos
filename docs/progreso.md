@@ -30,13 +30,21 @@ Si la sesión se corta, la siguiente empieza por aquí. Cada línea de "Hecho" e
 | 17 | Fuentes que sustituyen a Heavy Harmonies | ✅ Ultimate Classic Rock y Burning Minds/Art of Melody (`docs/fuentes.md`) |
 | 15 | Por qué faltan los discos perdidos | ✅ 2 eran fallos de comparación y 1 un duplicado (corregidos: mismo nombre con "&", "and", "the"); quedan 5 reales con su causa |
 
-## W9 navegación y usabilidad (4-dic, en curso)
+## W9 navegación y usabilidad (4-dic) — 9 de 9 en la rama
 
 El usuario: «la navegación y usabilidad es muy rara y mal hecha». Estudio nuevo de navegación (no solo de funciones),
-con fuentes (Material 3, Apple HIG, NN/g, Baymard, apps de música), problemas medidos (27 controles y 5 filas antes
-del primer disco; secciones dentro del desplegable de orden; artista como filtro; disco como ventana) y diseño nuevo:
-barra de 4 secciones, cabecera compacta, artista y disco como páginas, filtros ordenados. Requisitos X1–X9 con
-comprobación automática (`docs/ux-navegacion.md`, `docs/ux-heuristicas.md`, capturas de antes en `docs/capturas/ux/`).
+con fuentes (Material 3, Apple HIG, NN/g, Baymard, apps de música), problemas medidos y diseño nuevo
+(`docs/ux-navegacion.md`, `docs/ux-heuristicas.md`, capturas de antes y después en `docs/capturas/ux/`):
+- barra de 4 secciones (Novedades, Lo mejor, Próximos, Mi música) abajo en el móvil y arriba en pantallas grandes;
+- cabecera compacta (logo, buscador, Filtros); familias y, solo en Novedades, las fechas rápidas;
+- orden, Destacados, vistas e idioma pasan a Filtros (que empieza por Ordenar; los meses van plegados);
+- el artista es una página con «←»; el disco ocupa toda la pantalla en el móvil con su barra («←», título, ‹ ›);
+- cada sección y página con título y dirección propios; «Atrás» vuelve paso a paso.
+Medidas: controles antes del contenido 27 → 20; el contenido empieza a 295 → 193 px (44 % → 29 %).
+Comprobaciones X1–X9 en la prueba en navegador, incluidas 7 tareas típicas en ≤ 3 toques.
+Además (4-dic): portadas 94,9 % → 95,6 % (Deezer vuelve a buscar en cuanto sale el disco; carátula de la página de
+la reseña con la regla del título: 26). Pendiente de datos: Jack Barksdale «Finds His Place on» y «Michael Hurley’s
+1964» son artistas mal leídos de titulares.
 
 ## Avisos abiertos (los detectó la validación automática)
 

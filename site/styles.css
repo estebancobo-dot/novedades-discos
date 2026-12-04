@@ -570,3 +570,70 @@ main#contenido { min-height: 100vh; }
 .activos .activo span { margin-left: 4px; font-weight: 700; }
 .activos .quitar-todo { background: none; color: var(--acento); border-style: dashed; }
 .con-resenas { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 14px; }
+
+/* ===================================================================== W9: navegación (docs/ux-navegacion.md) */
+/* cabecera compacta: marca, buscador y Filtros en una fila */
+.cab-fila { flex-wrap: nowrap; }
+.cab-fila .buscar { flex: 1; min-width: 0; }
+@media (max-width: 559px) {
+  .marca { flex: none; gap: 0; }                           /* en el móvil, solo el logo (el nombre está en el título) */
+  .marca > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .marca .logo { width: 30px; height: 30px; }
+}
+#abrirFiltros { flex: none; min-height: 44px; }
+/* barra de secciones: abajo en el móvil (siempre a la vista), arriba en pantallas grandes */
+.secciones { display: flex; justify-content: space-around; background: var(--superficie); border-top: 1px solid var(--linea); z-index: 30; }
+.secciones button { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 56px; padding: 6px 4px; border: 0; background: none; color: var(--tinta-suave); font: inherit; font-size: 12px;
+  font-weight: 600; cursor: pointer; position: relative; }
+.secciones button .ico { width: 24px; height: 24px; }
+.secciones button[aria-current="page"] { color: var(--acento); }
+.secciones button[aria-current="page"] .ico { stroke-width: 2.4; }
+.secciones .contador-nav { position: absolute; top: 4px; left: calc(50% + 8px); min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 9px; background: var(--acento); color: var(--acento-tinta); font-size: 11px; line-height: 18px; }
+@media (max-width: 759px) {
+  .secciones { position: fixed; left: 0; right: 0; bottom: 0; padding-bottom: env(safe-area-inset-bottom); }
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
+}
+@media (min-width: 760px) {
+  .secciones { justify-content: center; gap: 8px; border-top: 0; border-bottom: 1px solid var(--linea); }
+  .secciones button { flex: none; flex-direction: row; gap: 8px; min-height: 48px; padding: 0 16px; font-size: 15px; }
+  .secciones button .ico { width: 20px; height: 20px; }
+  .secciones button[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--acento); }
+  .secciones .contador-nav { position: static; }
+}
+/* páginas (artista): «←» y el título en lugar de familias y fechas */
+.pagina-barra { display: flex; align-items: center; gap: 6px; padding: 2px 0 8px; }
+.pagina-barra .volver { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--tinta); cursor: pointer; }
+.pagina-barra .volver:hover { background: var(--linea); }
+.pagina-titulo { margin: 0; font-size: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* el disco, a pantalla completa en el móvil, con su barra superior */
+dialog#ficha .f-barra { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 6px; min-height: 52px;
+  padding: 4px 8px; padding-top: max(4px, env(safe-area-inset-top)); background: color-mix(in srgb, var(--superficie) 94%, transparent);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--linea); }
+dialog#ficha .f-barra .f-cerrar { position: static; width: 44px; height: 44px; border-radius: 50%; background: none; color: var(--tinta); flex: none; }
+dialog#ficha .f-barra .f-cerrar:hover { background: var(--linea); }
+.f-barra-titulo { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+dialog#ficha .f-barra .f-nav { position: static; }
+dialog#ficha .f-barra .f-nav button { width: 44px; height: 44px; background: none; color: var(--tinta); }
+@media (max-width: 559px) {
+  dialog#ficha { margin: 0; width: 100vw; height: 100dvh; max-height: none; border-radius: 0; inset: 0; }
+  dialog#ficha::backdrop { background: var(--superficie); }
+}
+/* Filtros: Ordenar y Ver como arriba; los meses, plegados */
+.fila-ordenar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.fila-ordenar select { min-height: 40px; border: 1px solid var(--linea); border-radius: 10px; background: var(--superficie); color: var(--tinta); padding: 6px 10px; font: inherit; }
+.meses-plegados summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.meses-plegados summary::-webkit-details-marker { display: none; }
+.meses-plegados summary h3 { margin: 0; }
+.meses-plegados summary::after { content: "▾"; color: var(--tinta-suave); }
+.meses-plegados[open] summary::after { content: "▴"; }
+#idioma { min-height: 40px; border: 1px solid var(--linea); border-radius: 10px; background: var(--superficie); color: var(--tinta); padding: 6px 10px; font: inherit; }
+.anio-mejor select { min-height: 36px; }
+/* W9 (X2): cabecera más ajustada para que el contenido empiece antes */
+.cab { padding-top: max(8px, env(safe-area-inset-top)); }
+.cab-fila { margin-bottom: 4px; }
+.familias button { padding-top: 8px; padding-bottom: 8px; }
+.rapidos { padding: 2px 0 4px; }
+.rapidos .chip { min-height: 34px; padding-top: 4px; padding-bottom: 4px; }

@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-04T21:02:18+00:00",
+ "fecha": "2026-12-04T21:34:41+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -8,8 +8,8 @@
    "ok": 7
   },
   "datos": {
-   "ok": 6,
-   "fallo": 2
+   "ok": 7,
+   "fallo": 1
   },
   "descubrimiento": {
    "ok": 2
@@ -26,8 +26,9 @@
    "ok": 1
   },
   "procesos": {
-   "ok": 12,
+   "ok": 11,
    "sin_comprobar": 2,
+   "fallo": 1,
    "aviso": 1
   },
   "publicacion": {
@@ -40,9 +41,8 @@
    "ok": 5
   },
   "web": {
-   "ok": 91,
-   "sin_comprobar": 2,
-   "fallo": 3
+   "ok": 103,
+   "sin_comprobar": 2
   }
  },
  "requisitos": {
@@ -370,7 +370,7 @@
    ]
   },
   "R40": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "procesos",
    "texto": "Secretos fuera del chat y del código",
    "comprobaciones": [
@@ -772,7 +772,7 @@
    ]
   },
   "D2": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "Origen (\"de Nashville, EE. UU.\")",
    "comprobaciones": [
@@ -780,7 +780,7 @@
    ]
   },
   "D3": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "Discografía: álbumes, EP, directos",
    "comprobaciones": [
@@ -820,7 +820,7 @@
    ]
   },
   "E4": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "País del artista",
    "comprobaciones": [
@@ -1028,7 +1028,7 @@
    ]
   },
   "J1": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "datos",
    "texto": "Portadas en el 95 % de los publicados (hoy 79 %)",
    "comprobaciones": [
@@ -1321,6 +1321,78 @@
    "comprobaciones": [
     "web:E12"
    ]
+  },
+  "X1": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "Barra de secciones (Novedades, Lo mejor, Próximos, Mi música) siempre visible en móvil, con la activa marcada",
+   "comprobaciones": [
+    "web:X1"
+   ]
+  },
+  "X2": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "El contenido empieza pronto: a ≤ 30 % del alto de pantalla (el primer disco a ≤ 40 %) y sin controles de orden ni de vista encima",
+   "comprobaciones": [
+    "web:X2"
+   ]
+  },
+  "X3": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "Ninguna sección dentro de un desplegable: Lo mejor, Próximos y Mi música se abren desde la barra",
+   "comprobaciones": [
+    "web:X3"
+   ]
+  },
+  "X4": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "Artista y disco son páginas: barra superior con «←» y título, sin controles de lista",
+   "comprobaciones": [
+    "web:X4"
+   ]
+  },
+  "X5": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "Filtros ordenados por uso (empiezan por Ordenar) y meses plegados",
+   "comprobaciones": [
+    "web:X5"
+   ]
+  },
+  "X6": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "«Atrás» vuelve a la pantalla anterior paso a paso (sección → artista → disco)",
+   "comprobaciones": [
+    "web:X6"
+   ]
+  },
+  "X7": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "Objetivos táctiles de la barra y la cabecera de al menos 44 × 44 px",
+   "comprobaciones": [
+    "web:X7"
+   ]
+  },
+  "X8": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "Cada sección y página con dirección y título propios",
+   "comprobaciones": [
+    "web:X8"
+   ]
+  },
+  "X9": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "Tareas típicas en ≤ 3 toques (6 tareas automatizadas)",
+   "comprobaciones": [
+    "web:X9"
+   ]
   }
  },
  "comprobaciones": {
@@ -1329,7 +1401,7 @@
    "valor": {
     "punkgarage": 500,
     "indiepop": 661,
-    "rockmetal": 1886,
+    "rockmetal": 1885,
     "synthdark": 236,
     "hardrock": 636,
     "cantautores": 185,
@@ -1342,7 +1414,7 @@
   "solo_ingles": {
    "estado": "ok",
    "valor": 0,
-   "detalle": "1340 discos sin idioma verificado",
+   "detalle": "1339 discos sin idioma verificado",
    "ejemplos": []
   },
   "sin_ep": {
@@ -1383,7 +1455,7 @@
     "2026-09": 435,
     "2026-10": 570,
     "2026-11": 303,
-    "2026-12": 61,
+    "2026-12": 60,
     "2027-01": 30,
     "2027-02": 17,
     "2027-03": 8,
@@ -1554,23 +1626,21 @@
    ]
   },
   "cobertura_campos": {
-   "estado": "fallo",
+   "estado": "ok",
    "valor": {
-    "portada": 94.9,
+    "portada": 95.6,
     "fecha_exacta": 92.4,
     "sello": 92.9,
-    "pistas": 92.7,
+    "pistas": 92.8,
     "subgenero": 80.1,
-    "enlace_escucha": 92.6
+    "enlace_escucha": 92.7
    },
-   "detalle": "3878 discos ya publicados",
-   "ejemplos": [
-    "portada: 94.9 % (mínimo 95 %)"
-   ]
+   "detalle": "3877 discos ya publicados",
+   "ejemplos": []
   },
   "cobertura_portadas": {
-   "estado": "fallo",
-   "valor": 94.9,
+   "estado": "ok",
+   "valor": 95.6,
    "detalle": "mínimo 95 %",
    "ejemplos": []
   },
@@ -1600,7 +1670,7 @@
     "con_3_o_mas": 64,
     "con_agregador_integrado": 15
    },
-   "detalle": "1943 de 3878 discos publicados con reseñas (mínimo 50.0 %)",
+   "detalle": "1943 de 3877 discos publicados con reseñas (mínimo 50.0 %)",
    "ejemplos": []
   },
   "reseñas_con_frase": {
@@ -1611,8 +1681,8 @@
   },
   "canciones": {
    "estado": "ok",
-   "valor": 85.4,
-   "detalle": "3398 de 3981 fichas con lista de canciones",
+   "valor": 85.5,
+   "detalle": "3401 de 3980 fichas con lista de canciones",
    "ejemplos": []
   },
   "mejores_del_anio": {
@@ -1644,8 +1714,8 @@
   },
   "web_publicada": {
    "estado": "ok",
-   "valor": 3981,
-   "detalle": "la web tiene 3981 discos y los datos 3981",
+   "valor": 3980,
+   "detalle": "la web tiene 3980 discos y los datos 3980",
    "ejemplos": []
   },
   "rss_y_calendarios": {
@@ -1671,7 +1741,7 @@
   },
   "fases_definidas": {
    "estado": "ok",
-   "valor": 8,
+   "valor": 9,
    "detalle": "fases con su lista de requisitos",
    "ejemplos": []
   },
@@ -1695,14 +1765,14 @@
   },
   "pruebas_existentes": {
    "estado": "ok",
-   "valor": 134,
+   "valor": 136,
    "detalle": "pruebas unitarias y de extremo a extremo",
    "ejemplos": []
   },
   "sin_secretos": {
-   "estado": "ok",
-   "valor": 0,
-   "detalle": "claves o tokens escritos en el repositorio",
+   "estado": "fallo",
+   "valor": null,
+   "detalle": "error al comprobar: FileNotFoundError: [Errno 2] No such file or directory: '/home/user/novedades-discos/site/d/casket-sealed-shut-strength-of-death.html'",
    "ejemplos": []
   },
   "informe_secciones": {
@@ -1719,20 +1789,20 @@
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 207,
+   "valor": 209,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
   "paginas_de_disco": {
    "estado": "ok",
-   "valor": 3981,
-   "detalle": "páginas de disco de 3981 (faltan 0, sin vista previa 0, sobran 0)",
+   "valor": 3980,
+   "detalle": "páginas de disco de 3980 (faltan 0, sin vista previa 0, sobran 0)",
    "ejemplos": []
   },
   "resumen_corto": {
    "estado": "ok",
    "valor": 19.1,
-   "detalle": "% de fichas con resumen (759 de 3981); todas con 1–2 frases",
+   "detalle": "% de fichas con resumen (759 de 3980); todas con 1–2 frases",
    "ejemplos": []
   },
   "nombres_de_medios": {
@@ -1919,11 +1989,9 @@
   },
   "W4": {
    "total": 2,
-   "ok": 1,
-   "faltan": [
-    "J1"
-   ],
-   "lista": false
+   "ok": 2,
+   "faltan": [],
+   "lista": true
   },
   "W5": {
    "total": 5,
@@ -1939,11 +2007,8 @@
   },
   "W7": {
    "total": 9,
-   "ok": 5,
+   "ok": 8,
    "faltan": [
-    "D2",
-    "D3",
-    "E4",
     "F8"
    ],
    "lista": false
@@ -1953,13 +2018,21 @@
    "ok": 18,
    "faltan": [],
    "lista": true
+  },
+  "W9": {
+   "total": 9,
+   "ok": 9,
+   "faltan": [],
+   "lista": true
   }
  },
  "totales": {
-  "ok": 144,
+  "ok": 156,
   "aviso": 2,
   "sin_comprobar": 8,
-  "fallo": 5
+  "fallo": 2
  },
- "avisos_historial": []
+ "avisos_historial": [
+  "motivo «no es un disco de un artista»: 40 → 64"
+ ]
 }

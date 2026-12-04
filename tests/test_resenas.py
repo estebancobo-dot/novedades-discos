@@ -94,3 +94,11 @@ def test_portada_de_rss_por_titulo():
     html = '<img src="https://www.getreadytorock.me.uk/blog/wp-content/uploads/THE-ROLLING-STONES-Foreign-Tongues-Loose-Lips-150x150.jpg">'
     assert portada_de_rss(html, "titulo", "Foreign Tongues, Loose Lips").endswith("Foreign-Tongues-Loose-Lips.jpg")
     assert portada_de_rss('<img src="https://x/SAXON-150x150.jpg">', "titulo", "A’s & B’s 1979-1988") is None
+
+
+def test_portada_de_la_pagina_de_la_resena_solo_si_es_la_caratula():
+    from scraper.lectores import portada_de_pagina
+    pag = '<html><head><meta property="og:image" content="https://x.com/wp-content/uploads/2026/10/Sun-Creek-cover-1024x1024.jpg"></head></html>'
+    assert portada_de_pagina(pag, "Sun Creek") == "https://x.com/wp-content/uploads/2026/10/Sun-Creek-cover.jpg"
+    foto = '<meta content="https://x.com/uploads/band-live-photo.jpg" property="og:image">'
+    assert portada_de_pagina(foto, "Sun Creek") is None             # una foto del grupo no vale

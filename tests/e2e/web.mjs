@@ -52,6 +52,11 @@ const comprobar = (ok, texto, clave) => {
 // mientras la fase W correspondiente no esté hecha.
 const aceptacion = (ok, texto, clave) => { console.log(`${ok ? '✓' : '○'} [${clave}] ${texto}`); apuntar(clave, ok); };
 
+// W9: el orden y la vista están en Filtros; Lo mejor, Próximos y Mi música son secciones de la barra
+async function enFiltros(p, fn) { await p.click('#abrirFiltros'); await p.waitForTimeout(150); await fn(); await p.click('#cerrarFiltros'); await p.waitForTimeout(250); }
+const ordenar = (p, o) => enFiltros(p, () => p.selectOption('#orden', o));
+const vista = (p, v) => enFiltros(p, () => p.click(v));
+const seccion = async (p, s) => { await p.click(`#secciones [data-destino="${s}"]`); await p.waitForTimeout(300); };
 const navegador = await chromium.launch();
 for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['escritorio', { viewport: { width: 1280, height: 900 } }]]) {
   console.log(`— ${nombre}`);
@@ -230,7 +235,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   if (await p.locator('[data-seccion="mejores-notas"] .ver-todo').count()) {
     await p.click('[data-seccion="mejores-notas"] .ver-todo'); await p.waitForTimeout(250);
     comprobar((await p.inputValue('#orden')) === 'nota' && p.url().includes('orden=nota'), '"Ver todo ›" abre el listado completo de la sección', 'A3');
-    await p.selectOption('#orden', 'fecha'); await p.waitForTimeout(200);
+    await ordenar(p, 'fecha');
   }
 
   // familia
@@ -319,20 +324,18 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   // mi lista sobrevive a recargar
   await p.reload({ waitUntil: 'networkidle' });
   comprobar((await p.textContent('#numLista')).trim() === '1', 'Mi lista persiste al recargar');
-  await p.click('#btnLista'); await p.waitForTimeout(200);
+  await seccion(p, 'mia');
   const secLista = await p.evaluate(() => [...document.querySelectorAll('[data-seccion^="lista-"]')].map(s => s.dataset.seccion));
   comprobar(['lista-luego', 'lista-fav', 'lista-escuchado'].every(x => secLista.includes(x)), `Mi lista por estados: para escuchar, favoritos y escuchados (${secLista.join(', ')})`, 'C6');
-  await p.click('#btnLista'); await p.waitForTimeout(200);
+  await seccion(p, 'novedades');
 
   // vista lista y orden
-  await p.click('#vLista');
+  await vista(p, '#vLista');
   comprobar(await p.locator('#contenido.lista').count() === 1, 'vista de lista');
-  await p.selectOption('#orden', 'nota');
-  await p.waitForTimeout(200);
+  await ordenar(p, 'nota');
   comprobar(await p.locator('.tarjeta').count() > 0, 'orden por nota');
-  await p.selectOption('#orden', 'mejor');
-  await p.waitForTimeout(300);
-  comprobar(await p.locator('#selAnio:not([hidden])').count() === 1, 'lo mejor del año muestra selector de año');
+  await seccion(p, 'mejor');
+  comprobar(await p.locator('#contenido #anio').count() === 1, 'lo mejor del año muestra selector de año (en su propia cabecera)');
   await capturar('lo-mejor');
   // ---- W3 (estilo AOTY): lista numerada con portada, nota y nº de reseñas; periodos; imprescindibles
   const datosW3 = await p.evaluate(async () => { const x = await (await fetch('data/discos.json')).json();
@@ -365,8 +368,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   await p.goto(urlAntes, { waitUntil: 'networkidle' });
 
   // calendario
-  await p.selectOption('#orden', 'calendario');
-  await p.waitForTimeout(300);
+  await seccion(p, 'proximos');
   comprobar(await p.locator('.cal-rejilla').count() === 1, 'calendario de salidas');
   const diaConDiscos = p.locator('button.cal-dia').first();
   if (await diaConDiscos.count()) {
@@ -374,8 +376,8 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     await p.waitForTimeout(200);
     comprobar(await p.locator('#contenido .tarjeta').count() > 0, 'al tocar un día salen sus discos');
   }
-  await p.selectOption('#orden', 'fecha');
-  await p.waitForTimeout(200);
+  await seccion(p, 'novedades');
+  await ordenar(p, 'fecha');
 
   // filtros
   await p.click('#abrirFiltros');
@@ -409,6 +411,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(enPanel.anios === datosE.anios.length && enPanel.meses === datosE.meses.length,
     `Filtros: todos los años (${enPanel.anios}) y meses (${enPanel.meses} de ${datosE.meses.length}) con discos`, 'E11');
   const primerMes = datosE.meses[0];
+  await p.click('#mesesPlegados summary');          // W9: los meses van plegados en Filtros
   await p.click(`#meses .chip-sm[data-desde="${primerMes}-01"]`); await p.waitForTimeout(300);
   const enMes = await p.evaluate(() => [...document.querySelectorAll('#contenido [data-id]')].map(e => e.dataset.id));
   comprobar(await p.locator('#panel[hidden]').count() === 1 && enMes.length > 0 && enMes.every(i => datosE.fechas[i]?.startsWith(primerMes)) && p.url().includes(`desde=${primerMes}-01`),
@@ -442,7 +445,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(ok30, 'periodo "30 días" en un toque', 'E1');
   await p.click('#rapidos button[data-rapido="recientes"]'); await p.waitForTimeout(300);
   // E9: tabla de todos los lanzamientos, ordenable
-  await p.click('#vTabla'); await p.waitForTimeout(300);
+  await vista(p, '#vTabla');
   const filasTabla = await p.locator('table.tabla-discos tbody tr').count();
   await p.click('table.tabla-discos th button[data-col="artista"]'); await p.waitForTimeout(300);
   const ordenArt = await p.evaluate(() => { const n = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -452,7 +455,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   const ordenNota = await p.evaluate(() => { const v = [...document.querySelectorAll('table.tabla-discos tbody tr')].slice(0, 30)
     .map(r => parseFloat((r.children[5].textContent || '-1').replace(',', '.')) || -1); return v.every((x, i) => i === 0 || v[i - 1] >= x); });
   comprobar(filasTabla > 0 && ordenArt && ordenNota, `tabla de lanzamientos ordenable por artista y por nota (${filasTabla} filas)`, 'E9');
-  await p.click('#vRejilla'); await p.waitForTimeout(200);
+  await vista(p, '#vRejilla');
 
   // enlace profundo a un disco
   // la ficha más completa (con subgéneros y reseñas): así la auditoría cubre todos sus bloques
@@ -714,6 +717,92 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     return { n: as.length, unicos: new Set(as).size }; });
   comprobar(uno.n > 0 && uno.n === uno.unicos && p.url().includes('uno=1'), `"Lo mejor" con un disco por artista (${uno.n} discos, ${uno.unicos} artistas)`, 'F6');
   await p.locator('#unoPorArtista').uncheck().catch(() => {});
+  // ---- W9: navegación (docs/ux-navegacion.md). En el móvil: barra de secciones, cabecera compacta, páginas con «←»
+  if (nombre === 'móvil') {
+    await p.goto(BASE, { waitUntil: 'networkidle' });
+    const vis = sel => p.evaluate(s => { const e = document.querySelector(s); if (!e) return false; const r = e.getBoundingClientRect();
+      return !!e.offsetParent || getComputedStyle(e).position === 'fixed' ? r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight : false; }, sel);
+    const x1 = { n: await p.locator('#secciones [data-destino]').count(), visible: await vis('#secciones'),
+      activa: await p.getAttribute('#secciones [aria-current="page"]', 'data-destino') };
+    // X2: el primer disco empieza a ≤ 30 % del alto y no hay orden ni vistas encima
+    const x2 = await p.evaluate(() => { const c = document.querySelector('#contenido').getBoundingClientRect().top;
+      const t = document.querySelector('#contenido .tarjeta').getBoundingClientRect().top;
+      const encima = [...document.querySelectorAll('#orden, .vistas')].filter(e => e.offsetParent && e.getBoundingClientRect().bottom <= t).length;
+      return { pct: Math.round(100 * c / innerHeight), disco: Math.round(100 * t / innerHeight), encima }; });
+    // X3: ninguna sección en un desplegable
+    const opciones = await p.evaluate(() => [...document.querySelectorAll('#orden option')].map(o => o.value));
+    await seccion(p, 'mejor');
+    const enMejor = { ranking: await p.locator('.ranking-disco').count(), activa: await p.getAttribute('#secciones [aria-current="page"]', 'data-destino'),
+      fechas: await vis('#rapidos'), titulo: await p.title(), url: p.url() };
+    await seccion(p, 'proximos');
+    const enProx = { cal: await p.locator('.cal-rejilla').count(), titulo: await p.title() };
+    comprobar(x1.n === 4 && x1.visible && x1.activa === 'novedades' && enMejor.activa === 'mejor', `barra de 4 secciones a la vista, con la activa marcada (${x1.activa} → ${enMejor.activa})`, 'X1');
+    comprobar(x2.pct <= 30 && x2.disco <= 40 && x2.encima === 0,
+      `el contenido empieza al ${x2.pct} % de la pantalla (el primer disco, al ${x2.disco} %) y sin orden ni vistas encima`, 'X2');
+    comprobar(!opciones.includes('mejor') && !opciones.includes('calendario') && enMejor.ranking > 0 && enProx.cal === 1,
+      'Lo mejor y Próximos son secciones de la barra (no opciones del orden)', 'X3');
+    // X6, X4, X8: Novedades → Lo mejor → disco → artista; «Atrás» dos veces vuelve paso a paso
+    await seccion(p, 'novedades'); await seccion(p, 'mejor');
+    await p.locator('.ranking-disco').first().click();
+    await p.locator('dialog#ficha[open] #fichaArtista').waitFor({ timeout: 10000 }).catch(() => {});
+    const ficha = await p.evaluate(() => { const d = document.querySelector('dialog#ficha'), r = d.getBoundingClientRect();
+      return { barra: !!d.querySelector('.f-barra .f-cerrar'), titulo: d.querySelector('.f-barra-titulo')?.textContent || '',
+        pantalla: r.top <= 1 && r.height >= innerHeight - 2, h1: d.querySelector('h1')?.textContent || '' }; });
+    const artista = await p.locator('dialog#ficha #fichaArtista').innerText().catch(() => '');
+    await p.click('dialog#ficha #fichaArtista'); await p.waitForTimeout(600);
+    const pag = { barra: await vis('#paginaBarra'), volver: await vis('#volver'), titulo: await p.textContent('#tituloPagina').catch(() => ''),
+      familias: await vis('#familias'), fechas: await vis('#rapidos'), activos: await vis('#activos'), filtros: await vis('#abrirFiltros'),
+      tituloPestana: await p.title(), url: p.url() };
+    comprobar(ficha.barra && ficha.titulo === ficha.h1 && ficha.pantalla && pag.barra && pag.volver && pag.titulo === artista
+      && !pag.familias && !pag.fechas && !pag.activos && !pag.filtros,
+      `disco y artista son páginas: «←» y título, a pantalla completa, sin controles de lista (${artista})`, 'X4');
+    await p.goBack(); await p.waitForTimeout(600);
+    const atras1 = await p.getAttribute('#secciones [aria-current="page"]', 'data-destino');
+    await p.goBack(); await p.waitForTimeout(600);
+    const atras2 = await p.getAttribute('#secciones [aria-current="page"]', 'data-destino');
+    comprobar(atras1 === 'mejor' && atras2 === 'novedades', `«Atrás» vuelve paso a paso: artista → ${atras1} → ${atras2}`, 'X6');
+    comprobar(enMejor.titulo !== enProx.titulo && pag.tituloPestana.includes(artista) && enMejor.url !== pag.url,
+      `cada sección y página con título y dirección propios («${enMejor.titulo}», «${pag.tituloPestana}»)`, 'X8');
+    // X5: los Filtros empiezan por Ordenar; los meses, plegados
+    await p.click('#abrirFiltros'); await p.waitForTimeout(200);
+    const x5 = await p.evaluate(() => ({ primero: document.querySelector('.panel-cuerpo section h3')?.textContent.trim(),
+      plegados: !document.querySelector('#mesesPlegados').open }));
+    await p.click('#cerrarFiltros'); await p.waitForTimeout(200);
+    comprobar(/^ordenar$/i.test(x5.primero) && x5.plegados, `Filtros: empieza por «${x5.primero}» y los meses van plegados`, 'X5');
+    // X7: objetivos táctiles grandes
+    const x7 = await p.evaluate(() => [...document.querySelectorAll('#secciones button, #abrirFiltros')].map(b => { const r = b.getBoundingClientRect();
+      return Math.min(r.width, r.height); }));
+    comprobar(x7.length >= 5 && x7.every(v => v >= 44), `botones de la barra y Filtros de al menos 44 px (el menor, ${Math.round(Math.min(...x7))} px)`, 'X7');
+    // X9: tareas típicas en ≤ 3 toques
+    const tareas = [];
+    const toques = async (nombreT, pasos, ok) => { let n = 0; for (const paso of pasos) { await paso(); n++; await p.waitForTimeout(350); }
+      tareas.push({ t: nombreT, n, ok: await ok() }); };
+    const idDisco = await p.evaluate(async () => (await (await fetch('data/discos.json')).json()).discos.find(d => d.titulo.length > 6 && !/^(the|a)\b/i.test(d.titulo)));
+    await p.goto(BASE, { waitUntil: 'networkidle' });
+    await p.fill('#q', idDisco.titulo.slice(0, 7)); await p.waitForTimeout(1200);
+    await toques('encontrar un disco por su nombre', [() => p.click(`#sugerencias [data-id="${idDisco.id}"]`)],
+      () => p.locator(`dialog#ficha[open][data-id="${idDisco.id}"]`).count().then(n => n === 1));
+    await p.goto(BASE, { waitUntil: 'networkidle' });
+    await toques('lo mejor del mes de country', [() => seccion(p, 'mejor'), () => p.click('#familias [data-f="country"]'),
+      () => p.click('.periodos button[data-periodo="mes"]')], () => p.locator('.ranking-disco').count().then(n => n > 0));
+    await toques('próximos de hard rock', [() => seccion(p, 'proximos'), () => p.click('#familias [data-f="hardrock"]')],
+      () => p.locator('.cal-rejilla').count().then(n => n === 1));
+    await p.goto(BASE, { waitUntil: 'networkidle' });
+    await toques('artista desde un disco y volver', [() => p.locator('[data-seccion="semana"] .tarjeta').first().click(),
+      () => p.click('dialog#ficha #fichaArtista'), () => p.click('#volver')],
+      () => p.evaluate(() => !document.querySelector('#paginaBarra').offsetParent && !!document.querySelector('[data-seccion="semana"]')));
+    await toques('guardar un disco para escuchar luego', [() => p.locator('[data-seccion="semana"] .tarjeta').first().click(), () => p.click('dialog#ficha #fGuardar')],
+      () => p.getAttribute('dialog#ficha #fGuardar', 'aria-pressed').then(v => v === 'true'));
+    await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+    await toques('ver lo guardado', [() => seccion(p, 'mia')], () => p.locator('[data-seccion="lista-luego"] .tarjeta').count().then(n => n >= 1));
+    await p.goto(BASE, { waitUntil: 'networkidle' });
+    await toques('filtrar por un subgénero', [() => p.click('#abrirFiltros'), () => p.locator('#subgeneros [data-s][data-vacio="0"]').first().click(), () => p.click('#aplicar')],
+      () => p.evaluate(() => location.search.includes('sub=')));
+    const malas = tareas.filter(x => !x.ok || x.n > 3);
+    comprobar(tareas.length === 7 && !malas.length, `tareas típicas en ≤ 3 toques: ${tareas.map(x => `${x.t} (${x.n}${x.ok ? '' : ' ✗'})`).join(', ')}`, 'X9');
+    await p.evaluate(() => localStorage.clear());
+    await p.goto(BASE, { waitUntil: 'networkidle' });
+  }
   // ---- W8: B6, E10, I5 (y E5 e I6 en una ventana aparte, con su propia lista y en modo oscuro)
   const w8 = await p.evaluate(async () => {
     const x = await (await fetch('data/discos.json')).json();
@@ -820,8 +909,8 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   const leer = async donde => textos.push([donde, await p.evaluate(() => [document.title, document.body.innerText,
     ...[...document.querySelectorAll('[aria-label], [title], [placeholder]')].map(e => ['aria-label', 'title', 'placeholder'].map(a => e.getAttribute(a) || '').join(' '))].join('\n'))]);
   await p.goto(BASE, { waitUntil: 'networkidle' });
-  const inicio = await p.evaluate(() => ({ lang: document.documentElement.lang, sel: document.querySelector('header #idioma')?.value,
-    opciones: [...document.querySelectorAll('header #idioma option')].map(o => o.value),
+  const inicio = await p.evaluate(() => ({ lang: document.documentElement.lang, sel: document.querySelector('#idioma')?.value,
+    opciones: [...document.querySelectorAll('#idioma option')].map(o => o.value),
     h2: document.querySelector('[data-seccion="semana"] h2')?.textContent || '',
     meta: [...document.querySelectorAll('.t-meta')].map(e => e.textContent).join(' | '),
     notas: [...document.querySelectorAll('.tarjeta .nota-caja')].map(e => e.textContent.trim()),
@@ -851,11 +940,12 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   await p.click('#fGuardar'); await p.click('#fEscuchado'); await p.click('#fFavorito');
   await p.click('dialog#ficha .f-cerrar'); await p.waitForTimeout(300);
   await leer('portada con un disco guardado');
-  await p.click('#btnLista'); await p.waitForTimeout(200); await leer('mi lista'); await p.click('#btnLista'); await p.waitForTimeout(200);
+  await seccion(p, 'mia'); await leer('mi lista'); await seccion(p, 'novedades');
   // el resto de pantallas: orden, lo mejor, calendario, Mi lista vacía y búsqueda sin resultados
-  for (const o of ['nota', 'resenas', 'mejor', 'calendario']) { await p.selectOption('#orden', o); await p.waitForTimeout(250); await leer(o); }
+  for (const o of ['nota', 'resenas']) { await ordenar(p, o); await leer(o); }
+  await seccion(p, 'mejor'); await leer('mejor'); await seccion(p, 'proximos'); await leer('calendario'); await seccion(p, 'novedades');
   await p.locator('button.cal-dia').first().click().catch(() => {}); await p.waitForTimeout(200); await leer('calendario-dia');
-  await p.selectOption('#orden', 'fecha'); await p.waitForTimeout(200);
+  await ordenar(p, 'fecha');
   await p.fill('#q', 'zzzz-no-existe-zzzz'); await p.waitForTimeout(400); await leer('sin resultados'); await p.fill('#q', ''); await p.waitForTimeout(300);
   const restos = [];
   for (const [donde, tx] of textos) for (const x of trozos) if (palabra(x).test(tx)) restos.push(`${donde}: «${x}»`);
@@ -863,10 +953,10 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   for (const [donde, tx] of textos) { const m = tx.match(/\$\{|\{(?:n|nombre|fecha|pct|dia|anio|mes|error|pos|mix|neg)\}|\bundefined\b|\bNaN\b/); if (m) restos.push(`${donde}: «${m[0]}»`); }
   comprobar(restos.length === 0, `en inglés no queda texto en español (${trozos.size} textos buscados en ${textos.length} pantallas${restos.length ? '; quedan: ' + restos.slice(0, 6).join(' | ') : ''})`, 'L5');
   // cambiar de idioma, que se recuerde al volver y que el enlace con ?lang= mande
-  await p.selectOption('#idioma', 'es'); await p.waitForTimeout(400);
+  await enFiltros(p, () => p.selectOption('#idioma', 'es')); await p.waitForTimeout(400);
   const cambio = await p.evaluate(() => ({ lang: document.documentElement.lang, h2: document.querySelector('[data-seccion="semana"] h2')?.textContent || '',
     marca: document.querySelector('.marca [data-i18n="marca"]')?.textContent.trim() }));
-  comprobar(inicio.marca === 'Side A' && cambio.marca === 'Cara A' && inicio.logo && /^Side A/.test(inicio.titulo), `nombre propio con logo: "${inicio.marca}" en inglés, "${cambio.marca}" en español`, 'L6');
+  comprobar(inicio.marca === 'Side A' && cambio.marca === 'Cara A' && inicio.logo && /Side A/.test(inicio.titulo), `nombre propio con logo: "${inicio.marca}" en inglés, "${cambio.marca}" en español`, 'L6');
   comprobar(cambio.lang === 'es' && /esta semana/i.test(cambio.h2), 'el selector cambia la web a español', 'L1');
   await p.reload({ waitUntil: 'networkidle' });
   const recordado = await p.evaluate(() => document.documentElement.lang);

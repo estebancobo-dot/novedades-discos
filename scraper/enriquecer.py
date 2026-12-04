@@ -121,7 +121,7 @@ class Extras:
         return self.cache[k]
 
     # ---------------------------------------------------------------- Deezer
-    def deezer(self, artista: str, titulo: str) -> dict:
+    def deezer(self, artista: str, titulo: str, fecha: str | None = None) -> dict:
         """Disco en Deezer (API pública, sin clave): enlace, tipo (album/ep/single),
         fecha, pistas y portada. Sirve también para el reproductor de 30 s."""
         k = f"dz:{normalizar(artista)}|{normalizar(titulo)}"
@@ -131,7 +131,10 @@ class Extras:
         # "no está en Deezer" caduca: un disco anunciado aparece en Deezer el día que sale (antes se guardaba
         # para siempre y 438 discos ya publicados se quedaban sin portada; 29-nov-2026)
         dias = int((self.cfg.get("deezer") or {}).get("reintentar_dias", 7))
-        if previo is not None and previo.get("_no", "") > (dt.date.today() - dt.timedelta(days=dias)).isoformat():
+        # y si se buscó antes de que saliera el disco, se vuelve a buscar en cuanto sale (4-dic: 228 sin portada)
+        hoy_iso = dt.date.today().isoformat()
+        buscado_antes = bool(previo and fecha and previo.get("_no", "") < fecha <= hoy_iso)
+        if previo is not None and not buscado_antes and previo.get("_no", "") > (dt.date.today() - dt.timedelta(days=dias)).isoformat():
             return {}
         mejor, puntos = None, 0.0
         # primero la búsqueda exacta (artista y disco); si no da nada, la libre (Deezer es estricto con los signos)
@@ -247,6 +250,25 @@ class Extras:
         return self.cache[k]
 
 
+def portada_de_resena(d: dict, nav, roles: dict) -> str | None:
+    """J1 (4-dic): sin portada en Deezer, Apple ni Cover Art Archive, la imagen principal de la página de su reseña
+    (solo si el archivo lleva el título del disco o "cover"; lectores.portada_de_pagina)."""
+    from .lectores import portada_de_pagina
+    for r in (d.get("resenas") or []) + (d.get("fuentes") or []):
+        url, fid = r.get("url"), (r.get("fuente") or r.get("id") or "")
+        if not url or roles.get(fid.split(":")[0]) != "resena":
+            continue
+        try:
+            pag = nav.get(url)
+        except Exception:
+            continue
+        if pag.estado == 200:
+            img = portada_de_pagina(pag.texto, d.get("titulo"))
+            if img:
+                return img
+    return None
+
+
 def completar_con_deezer(d: dict, ex: "Extras", cfg: dict) -> bool:
     """R26: sello y fecha exacta desde la ficha del disco en Deezer, solo si lo encontrado es el disco completo (no el
     sencillo de adelanto) y, para la fecha, solo si cae cerca de la aproximada (la de la reseña). → True si cambió."""
@@ -288,6 +310,7 @@ def main():
     usar_deezer = cfg.get("deezer", {}).get("activo")
     usar_canciones = usar_deezer and cfg.get("deezer", {}).get("canciones", True)
     usar_itunes = cfg.get("itunes", {}).get("activo")
+    roles = {f["id"]: f.get("rol") for f in (cargar_yaml(R["fuentes"]).get("fuentes") or []) if f.get("id")}
 
     def procesar(d) -> tuple[int, int]:
         """→ (1 si estaba sin subgénero, 1 si las etiquetas extra se lo dieron)."""
@@ -299,7 +322,7 @@ def main():
                 if lista:
                     fusionar_resenas(d, lista, ag["id"])
         if usar_deezer:                          # a todos: enlace, tipo, reproductor y portada
-            dz = ex.deezer(d["artista"], d["titulo"])
+            dz = ex.deezer(d["artista"], d["titulo"], d.get("fecha"))
             if dz:
                 d["deezer"] = dz
                 d.setdefault("enlaces", {}).setdefault("deezer", dz.get("url"))
@@ -325,6 +348,10 @@ def main():
                       for e in ex.discogs(d.get("enlaces", {}).get("discogs"), enl_art.get("discogs"), d["titulo"])]
         if cfg.get("lastfm", {}).get("activo"):
             extra += [{"etiqueta": e, "origen": "lastfm"} for e in ex.lastfm(d["artista"], d["titulo"])]
+        if not d.get("portada") and not (d.get("deezer") or {}).get("portada") and cfg.get("portada_de_resena", True):
+            pr = portada_de_resena(d, nav, roles)  # J1: la carátula de la página de su reseña
+            if pr:
+                d["portada"], d["portada_origen"] = pr, "resena"
         if usar_itunes and not d.get("portada"):     # J1: sin portada, la de Apple
             it = ex.itunes(d["artista"], d["titulo"])
             if it.get("portada"):

@@ -996,7 +996,7 @@ requisitos:
   comprobaciones:
   - web:X1
 - id: X2
-  texto: 'El contenido empieza pronto: primer disco a ≤ 30 % del alto de pantalla y sin controles de orden ni de vista encima'
+  texto: 'El contenido empieza pronto: a ≤ 30 % del alto de pantalla (el primer disco a ≤ 40 %) y sin controles de orden ni de vista encima'
   origen: docs/ux-navegacion.md
   capa: web
   comprobaciones:

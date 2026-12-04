@@ -18,44 +18,33 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<nav class="secciones" id="secciones" aria-label="Secciones" data-i18n-attr="aria-label=nav.secciones">
+  <button data-destino="novedades" id="secNovedades"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v5H4zM13 14h7v5h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i18n="nav.novedades">Novedades</span></button>
+  <button data-destino="mejor" id="secMejor"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v4a4 4 0 0 1-8 0zM12 12v4M8 20h8M10 16h4M16 5h3v2a3 3 0 0 1-3 3M8 5H5v2a3 3 0 0 0 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="nav.mejor">Lo mejor</span></button>
+  <button data-destino="proximos" id="secProximos"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="nav.proximos">Próximos</span></button>
+  <button data-destino="mia" id="btnLista"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i18n="nav.mia">Mi música</span><span class="contador-nav" id="numLista"></span></button>
+</nav>
 <header class="cab">
   <div class="cab-fila">
     <h1 class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1d1a17"/><circle cx="16" cy="16" r="11.5" fill="none" stroke="#3a3530" stroke-width=".8"/><circle cx="16" cy="16" r="9" fill="none" stroke="#3a3530" stroke-width=".8"/><circle cx="16" cy="16" r="6.5" fill="#a5561f"/><text x="16" y="19.6" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" font-weight="700" fill="#fff">A</text></svg><span data-i18n="marca">Cara A</span></h1>
-    <button class="btn-pill" id="btnLista" aria-pressed="false" title="Mi lista" data-i18n-attr="title=cab.mi_lista"><span class="sr" data-i18n="cab.mi_lista">Mi lista</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span id="numLista">0</span></button>
-    <button class="btn-pill" id="abrirFiltros" aria-controls="panel" aria-expanded="false">
-      <span data-i18n="cab.filtros">Filtros</span> <span class="contador" id="numFiltros" hidden></span>
-    </button>
-    <label class="idioma"><span class="sr" data-i18n="idioma.etiqueta">Idioma</span><select id="idioma"></select></label>
-  </div>
-  <div class="cab-fila">
     <label class="buscar">
       <span class="sr" data-i18n="cab.buscar">Buscar</span>
       <input id="q" type="search" placeholder="Artista, disco o sello" data-i18n-attr="placeholder=cab.buscar_ph" autocomplete="off" enterkeyhint="search"
         role="combobox" aria-autocomplete="list" aria-controls="sugerencias" aria-expanded="false">
     </label>
+    <button class="btn-pill" id="abrirFiltros" aria-controls="panel" aria-expanded="false">
+      <span data-i18n="cab.filtros">Filtros</span> <span class="contador" id="numFiltros" hidden></span>
+    </button>
     <ul id="sugerencias" class="sugerencias" role="listbox" aria-label="Sugerencias" data-i18n-attr="aria-label=sug.titulo" hidden></ul>
+  </div>
+  <!-- W9: en el artista (y otras páginas), una barra con «←» y el título en lugar de familias y fechas -->
+  <div class="pagina-barra" id="paginaBarra" hidden>
+    <button class="volver" id="volver" aria-label="Atrás" data-i18n-attr="aria-label=nav.atras"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <h2 class="pagina-titulo" id="tituloPagina"></h2>
   </div>
   <nav class="familias" id="familias" role="tablist" aria-label="Familia de géneros" data-i18n-attr="aria-label=cab.familias"></nav>
   <div class="rapidos" id="rapidos" role="group" aria-label="Fechas" data-i18n-attr="aria-label=panel.fechas"></div>
   <div class="activos" id="activos" role="group" aria-label="Filtros activos" data-i18n-attr="aria-label=filtros.activos" hidden></div>
-  <div class="barra">
-    <label class="orden"><span class="sr" data-i18n="orden.etiqueta">Ordenar</span>
-      <select id="orden">
-        <option value="fecha" data-i18n="orden.fecha">Más recientes</option>
-        <option value="nota" data-i18n="orden.nota">Mejor valorados</option>
-        <option value="resenas" data-i18n="orden.resenas">Más reseñados</option>
-        <option value="mejor" data-i18n="orden.mejor">Lo mejor del año</option>
-        <option value="calendario" data-i18n="orden.calendario">Calendario</option>
-      </select>
-    </label>
-    <label class="orden" id="selAnio" hidden><span class="sr" data-i18n="orden.anio">Año</span><select id="anio"></select></label>
-    <button class="chip chip-sm" id="btnDest" aria-pressed="false" data-i18n="cab.destacados">Destacados</button>
-    <div class="vistas" role="group" aria-label="Vista" data-i18n-attr="aria-label=vista.etiqueta">
-      <button id="vRejilla" aria-pressed="true" title="Cuadrícula" aria-label="Cuadrícula" data-i18n-attr="title=vista.rejilla;aria-label=vista.rejilla"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="currentColor"/></svg></button>
-      <button id="vLista" aria-pressed="false" title="Lista" aria-label="Lista" data-i18n-attr="title=vista.lista;aria-label=vista.lista"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-      <button id="vTabla" aria-pressed="false" title="Tabla" aria-label="Tabla" data-i18n-attr="title=vista.tabla;aria-label=vista.tabla"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 10h18M3 15h18M9 5v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
-    </div>
-  </div>
 </header>
 
 <main id="contenido" aria-live="polite">
@@ -70,9 +59,28 @@
       <button class="cerrar" id="cerrarFiltros" aria-label="Cerrar filtros" data-i18n-attr="aria-label=panel.cerrar">×</button>
     </div>
     <div class="panel-cuerpo">
+    <section class="sec-ordenar">
+      <h3><label for="orden" data-i18n="orden.etiqueta">Ordenar</label></h3>
+      <div class="fila-ordenar">
+        <select id="orden">
+        <option value="fecha" data-i18n="orden.fecha">Más recientes</option>
+        <option value="nota" data-i18n="orden.nota">Mejor valorados</option>
+        <option value="resenas" data-i18n="orden.resenas">Más reseñados</option>
+        </select>
+        <button class="chip" id="btnDest" aria-pressed="false" data-i18n="cab.destacados">Destacados</button>
+      </div>
+      <h3 data-i18n="vista.etiqueta">Ver como</h3>
+      <div class="vistas" role="group" aria-label="Vista" data-i18n-attr="aria-label=vista.etiqueta">
+      <button id="vRejilla" aria-pressed="true" title="Cuadrícula" aria-label="Cuadrícula" data-i18n-attr="title=vista.rejilla;aria-label=vista.rejilla"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="currentColor"/></svg></button>
+      <button id="vLista" aria-pressed="false" title="Lista" aria-label="Lista" data-i18n-attr="title=vista.lista;aria-label=vista.lista"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <button id="vTabla" aria-pressed="false" title="Tabla" aria-label="Tabla" data-i18n-attr="title=vista.tabla;aria-label=vista.tabla"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 10h18M3 15h18M9 5v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+    </div>
+    </section>
     <section>
-      <h3 data-i18n="panel.anio_mes">Año y mes</h3>
-      <nav class="meses" id="meses" aria-label="Año y mes" data-i18n-attr="aria-label=panel.anio_mes"></nav>
+      <details class="meses-plegados" id="mesesPlegados">
+        <summary><h3 data-i18n="panel.anio_mes">Año y mes</h3></summary>
+        <nav class="meses" id="meses" aria-label="Año y mes" data-i18n-attr="aria-label=panel.anio_mes"></nav>
+      </details>
     </section>
     <section>
       <h3 data-i18n="panel.fechas">Fechas</h3>
@@ -111,6 +119,10 @@
     <section>
       <h3 data-i18n="panel.suscribirse">Suscribirse</h3>
       <div class="enlaces" id="suscribir"></div>
+    </section>
+    <section>
+      <h3><label for="idioma" data-i18n="idioma.etiqueta">Idioma</label></h3>
+      <select id="idioma"></select>
     </section>
     </div>
     <div class="panel-pie">

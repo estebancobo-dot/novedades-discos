@@ -327,3 +327,16 @@ def test_radar_deezer_mira_los_artistas_relacionados(tmp_path, monkeypatch):
     assert [(i.artista, i.titulo) for i in res.items] == [("Caitlyn Smith", "Peace in My Mind")]   # 77 y 88: solo 1 vez
     guardado = json.loads((tmp_path / "rd.json").read_text())
     assert guardado["ids"] == {"kacey musgraves": 10, "maren morris": 20} and "10" in guardado["relacionados"]
+
+
+def test_deezer_vuelve_a_buscar_si_se_busco_antes_de_salir(tmp_path):
+    """4-dic: un disco buscado cuando aún no había salido se vuelve a buscar en cuanto sale (sin esperar 7 días)."""
+    import datetime as dt
+    hoy = dt.date.today()
+    ex = Extras(Nav(lambda u: {"data": [{"id": 5, "title": "T", "artist": {"name": "A"}, "record_type": "album", "nb_tracks": 9,
+                                         "cover_medium": "c", "cover_xl": "x", "link": "l", "release_date": hoy.isoformat()}]}),
+                {"deezer": {"reintentar_dias": 7}}, str(tmp_path / "c.json"))
+    k = "dz:a|t"
+    ex.cache[k] = {"_no": (hoy - dt.timedelta(days=2)).isoformat()}
+    assert ex.deezer("A", "T", fecha=(hoy - dt.timedelta(days=5)).isoformat()) == {}          # ya había salido: espera
+    assert ex.deezer("A", "T", fecha=(hoy - dt.timedelta(days=1)).isoformat()).get("id") == 5   # salió después: se busca

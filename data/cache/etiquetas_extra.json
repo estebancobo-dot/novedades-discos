@@ -10388,7 +10388,12 @@
 "url": "https://www.deezer.com/album/1110662222"
 },
 "dz:casket sealed shut|strength of death": {
-"_no": "2026-11-29"
+"id": 1146972151,
+"pistas": 5,
+"portada": "https://cdn-images.dzcdn.net/images/cover/0a0e711868429d40b24f510d9088e708/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/0a0e711868429d40b24f510d9088e708/1000x1000-000000-80-0-0.jpg",
+"tipo": "ep",
+"url": "https://www.deezer.com/album/1146972151"
 },
 "dz:casket|in the long run we are all dead": {
 "id": 820509321,
@@ -27154,7 +27159,7 @@
 "url": "https://www.deezer.com/album/942627171"
 },
 "dz:melissa auf der mar|bass womb room": {
-"_no": "2026-11-29"
+"_no": "2026-12-04"
 },
 "dz:melissa errico|i can dream cant i": {
 "id": 897735342,
@@ -28793,7 +28798,12 @@
 },
 "dz:nameless friends|quiet part loudly": {},
 "dz:nanowar of steel|where barbagiannis dare live at summer breeze 2026": {
-"_no": "2026-11-29"
+"id": 1146216211,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/fe157cfcd08eff730770bff700bc04d8/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/fe157cfcd08eff730770bff700bc04d8/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/1146216211"
 },
 "dz:naomi jane|kinda sorta country": {
 "id": 1079047532,
@@ -33082,7 +33092,12 @@
 "url": "https://www.deezer.com/album/898978382"
 },
 "dz:robert earl keen|4th of july live at luckenbach": {
-"_no": "2026-11-29"
+"id": 1155054411,
+"pistas": 27,
+"portada": null,
+"portada_grande": null,
+"tipo": "album",
+"url": "https://www.deezer.com/album/1155054411"
 },
 "dz:robert gorl daf and sylvie marks|dark silver moon light": {
 "_no": "2026-11-29"
@@ -41172,7 +41187,12 @@
 "url": "https://www.deezer.com/album/932508421"
 },
 "dz:vlad in tears|undead": {
-"_no": "2026-11-29"
+"id": 1052706072,
+"pistas": 33,
+"portada": "https://cdn-images.dzcdn.net/images/cover/a002e7b4d1c11fad659f1f85df367a1e/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/a002e7b4d1c11fad659f1f85df367a1e/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/1052706072"
 },
 "dz:vlimmer|kiemenatmung": {
 "id": 1132221111,
@@ -45374,6 +45394,11 @@
 "dza:1154800111": {
 "fecha": "2026-11-27",
 "sello": "Charly | International Artists",
+"tipo": "album"
+},
+"dza:1155054411": {
+"fecha": "2026-12-05",
+"sello": "Interscope Records",
 "tipo": "album"
 },
 "dza:12381332": {
@@ -96732,6 +96757,173 @@
 "t": "Chasing & Waiting"
 }
 ],
+"dzc:1052706072": [
+{
+"i": 4220009842,
+"s": 264,
+"t": "Black Shadows"
+},
+{
+"i": 4220009852,
+"s": 275,
+"t": "Delusional Shells"
+},
+{
+"i": 4220009862,
+"s": 285,
+"t": "Dance With Me"
+},
+{
+"i": 4220009872,
+"s": 179,
+"t": "Domani Chissa'"
+},
+{
+"i": 4220009882,
+"s": 188,
+"t": "Una Distanza Che Non C'e'"
+},
+{
+"i": 4220009892,
+"s": 192,
+"t": "Never Fear The Pain"
+},
+{
+"i": 4220009902,
+"s": 206,
+"t": "Too Far From Your Light"
+},
+{
+"i": 4220009912,
+"s": 263,
+"t": "I'm Driving Mad"
+},
+{
+"i": 4220009922,
+"s": 251,
+"t": "If I Lose You I Lose Myself"
+},
+{
+"i": 4220009932,
+"s": 188,
+"t": "Lady Night"
+},
+{
+"i": 4220009942,
+"s": 270,
+"t": "You're Like A Heavy Rain"
+},
+{
+"i": 4220009952,
+"s": 259,
+"t": "Sole E Luna"
+},
+{
+"i": 4220009962,
+"s": 183,
+"t": "The Last To Love Me"
+},
+{
+"i": 4220009972,
+"s": 223,
+"t": "Within Your Ocean"
+},
+{
+"i": 4220009982,
+"s": 178,
+"t": "Who Knows What Tomorrow Brings"
+},
+{
+"i": 4220009992,
+"s": 270,
+"t": "Woods Of Madness"
+},
+{
+"i": 4220010002,
+"s": 267,
+"t": "See Through The Darkness"
+},
+{
+"i": 4220010012,
+"s": 235,
+"t": "Dark Theorem"
+},
+{
+"i": 4220010022,
+"s": 232,
+"t": "As Snow We'd Fall"
+},
+{
+"i": 4220010032,
+"s": 258,
+"t": "Forbidden Dream"
+},
+{
+"i": 4220010042,
+"s": 205,
+"t": "You'll Come Back To Me"
+},
+{
+"i": 4220010052,
+"s": 262,
+"t": "Circus On The Moon"
+},
+{
+"i": 4220010062,
+"s": 247,
+"t": "Here Comes The Rain"
+},
+{
+"i": 4220010072,
+"s": 265,
+"t": "A Song To Say Goodnight"
+},
+{
+"i": 4220010082,
+"s": 240,
+"t": "Mary"
+},
+{
+"i": 4220010092,
+"s": 230,
+"t": "Redemption"
+},
+{
+"i": 4220010102,
+"s": 199,
+"t": "Pretending"
+},
+{
+"i": 4220010112,
+"s": 251,
+"t": "We'll Never Die"
+},
+{
+"i": 4220010122,
+"s": 237,
+"t": "How Do You Know"
+},
+{
+"i": 4220010132,
+"s": 274,
+"t": "Sorrow"
+},
+{
+"i": 4220010142,
+"s": 235,
+"t": "Still Here"
+},
+{
+"i": 4220010152,
+"s": 232,
+"t": "The Devil Won't Take Me Home"
+},
+{
+"i": 4220010162,
+"s": 256,
+"t": "Vlad In Tears"
+}
+],
 "dzc:1052754312": [
 {
 "i": 4220128012,
@@ -139793,6 +139985,58 @@
 "t": "twisted"
 }
 ],
+"dzc:1146216211": [
+{
+"i": 4412689981,
+"s": 99,
+"t": "Telekom R'lyeh (Intro)"
+},
+{
+"i": 4412689991,
+"s": 252,
+"t": "Sober"
+},
+{
+"i": 4412690001,
+"s": 267,
+"t": "Pasadena 1994"
+},
+{
+"i": 4412690011,
+"s": 132,
+"t": "Wall of Love (Interlude)"
+},
+{
+"i": 4412690021,
+"s": 275,
+"t": "Disco Metal"
+},
+{
+"i": 4412690031,
+"s": 204,
+"t": "Il Cacciatore della Notte"
+},
+{
+"i": 4412690041,
+"s": 296,
+"t": "Norwegian Reggaeton"
+},
+{
+"i": 4412690051,
+"s": 210,
+"t": "Feet & Greet"
+},
+{
+"i": 4412690061,
+"s": 55,
+"t": "Praise Odin (Interlude)"
+},
+{
+"i": 4412690071,
+"s": 358,
+"t": "Valhalleluja"
+}
+],
 "dzc:1146887031": [
 {
 "i": 4414260521,
@@ -139873,6 +140117,33 @@
 "i": 4414260771,
 "s": 254,
 "t": "The Devil's Lullaby"
+}
+],
+"dzc:1146972151": [
+{
+"i": 4414455681,
+"s": 190,
+"t": "Feeding the Mouths of Ghosts"
+},
+{
+"i": 4414455691,
+"s": 226,
+"t": "Die Clean"
+},
+{
+"i": 4414455701,
+"s": 195,
+"t": "...Of Bitterness and Blood"
+},
+{
+"i": 4414455711,
+"s": 241,
+"t": "The Vampire's Grave"
+},
+{
+"i": 4414455721,
+"s": 281,
+"t": "March Towards Annihilation"
 }
 ],
 "dzc:1147868801": [
@@ -140967,6 +141238,143 @@
 "i": 4437348591,
 "s": 298,
 "t": "Scarlet and Gold"
+}
+],
+"dzc:1155054411": [
+{
+"i": 4438058761,
+"s": 198,
+"t": "The Free State Of Luckenbach (Live at Luckenbach)"
+},
+{
+"i": 4438058771,
+"s": 287,
+"t": "Fourth Of July (Live at Luckenbach)"
+},
+{
+"i": 4438058781,
+"s": 19,
+"t": "Ready For Confetti (Intro) (Live at Luckenbach)"
+},
+{
+"i": 4438058791,
+"s": 220,
+"t": "Ready For Confetti (Live at Luckenbach)"
+},
+{
+"i": 4438058801,
+"s": 28,
+"t": "Think It Over (Intro) (Live at Luckenbach)"
+},
+{
+"i": 4438058811,
+"s": 219,
+"t": "Think It Over (Live at Luckenbach)"
+},
+{
+"i": 4438058821,
+"s": 46,
+"t": "Charlie Duke Took Country Music To The Moon (Intro) (Live at Luckenbach)"
+},
+{
+"i": 4438058831,
+"s": 208,
+"t": "Charlie Duke Took Country Music To The Moon (Live at Luckenbach)"
+},
+{
+"i": 4438058841,
+"s": 49,
+"t": "L.A. Freeway (Intro) (Live at Luckenbach)"
+},
+{
+"i": 4438058851,
+"s": 322,
+"t": "L.A. Freeway (Live at Luckenbach)"
+},
+{
+"i": 4438058861,
+"s": 317,
+"t": "Up Against The Wall Redneck Mother (Live at Luckenbach)"
+},
+{
+"i": 4438058871,
+"s": 122,
+"t": "Black Baldy Stallion (Intro) (Live at Luckenbach)"
+},
+{
+"i": 4438058881,
+"s": 247,
+"t": "Black Baldy Stallion (Live at Luckenbach)"
+},
+{
+"i": 4438058901,
+"s": 100,
+"t": "Jesse With The Long Hair Hanging Down (Intro) (Live at Luckenbach)"
+},
+{
+"i": 4438058911,
+"s": 246,
+"t": "Jesse With The Long Hair Hanging Down (Live at Luckenbach)"
+},
+{
+"i": 4438058921,
+"s": 11,
+"t": "Five Pound Bass (Intro) (Live at Luckenbach)"
+},
+{
+"i": 4438058931,
+"s": 279,
+"t": "Five Pound Bass (Live at Luckenbach)"
+},
+{
+"i": 4438058941,
+"s": 18,
+"t": "What I Really Mean (Intro) (Live at Luckenbach)"
+},
+{
+"i": 4438058951,
+"s": 228,
+"t": "What I Really Mean (Live at Luckenbach)"
+},
+{
+"i": 4438058961,
+"s": 21,
+"t": "Waves (Intro) (Live at Luckenbach)"
+},
+{
+"i": 4438058971,
+"s": 237,
+"t": "Waves (Live at Luckenbach)"
+},
+{
+"i": 4438058981,
+"s": 302,
+"t": "Marfa (Live at Luckenbach)"
+},
+{
+"i": 4438058991,
+"s": 475,
+"t": "Dreadful Selfish Crime (Live at Luckenbach)"
+},
+{
+"i": 4438059001,
+"s": 70,
+"t": "Hello Stranger (Intro) (Live at Luckenbach)"
+},
+{
+"i": 4438059011,
+"s": 207,
+"t": "Hello Stranger (Live at Luckenbach)"
+},
+{
+"i": 4438059021,
+"s": 12,
+"t": "I Gotta Go (Intro) (Live at Luckenbach)"
+},
+{
+"i": 4438059031,
+"s": 286,
+"t": "I Gotta Go (Live at Luckenbach)"
 }
 ],
 "dzc:12381332": [
