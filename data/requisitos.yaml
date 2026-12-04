@@ -185,6 +185,7 @@ requisitos:
   comprobaciones:
   - cobertura_campos
   - resenas_cobertura
+  - resenas_discos_conocidos
   - resenas_por_mes
 - id: R27
   texto: Cuadrícula de portadas por semanas, lo más reciente arriba

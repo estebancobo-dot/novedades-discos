@@ -60,12 +60,17 @@ def fusionar_resenas(d: dict, resenas: list[dict], agregador: str) -> int:
                 r["frase"] = x["frase"]
             if x.get("nota") and not r.get("nota"):
                 r["nota"] = x["nota"]
+            if x.get("fecha") and not r.get("fecha"):
+                r["fecha"] = x["fecha"]
             if x.get("url") and agregador in (r.get("url") or ""):
                 r["url"] = x["url"]
             r["nombre"] = re.sub(r"\s*\(vía [^)]*\)\s*$", "", r["nombre"])
         else:
-            actuales.append({"fuente": f"{agregador}:{normalizar(x['medio'])}", "nombre": x["medio"], "url": x.get("url"),
-                             "nota": x.get("nota"), "frase": x.get("frase"), "fecha": None, "via": agregador})
+            nueva = {"fuente": f"{agregador}:{normalizar(x['medio'])}", "nombre": x["medio"], "url": x.get("url"),
+                     "nota": x.get("nota"), "frase": x.get("frase"), "fecha": x.get("fecha"), "via": agregador}
+            if x.get("autor"):
+                nueva["autor"] = x["autor"]
+            actuales.append(nueva)
             por_medio[_medio(x["medio"])] = actuales[-1]
             nuevas += 1
     return nuevas

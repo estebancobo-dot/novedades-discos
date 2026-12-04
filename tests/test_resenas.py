@@ -1,4 +1,5 @@
 """Reseñas completas desde el agregador: se leen con los selectores de la configuración y se fusionan por medio."""
+import os
 from scraper.config import cargar_config
 from scraper.resenas import fusionar_resenas, leer_agregador
 
@@ -102,3 +103,46 @@ def test_portada_de_la_pagina_de_la_resena_solo_si_es_la_caratula():
     assert portada_de_pagina(pag, "Sun Creek") == "https://x.com/wp-content/uploads/2026/10/Sun-Creek-cover.jpg"
     foto = '<meta content="https://x.com/uploads/band-live-photo.jpg" property="og:image">'
     assert portada_de_pagina(foto, "Sun Creek") is None             # una foto del grupo no vale
+
+
+# ---- críticas de Wikipedia (4-dic): la tabla «Album ratings» del artículo del disco
+def _fixture(nombre):
+    with open(os.path.join(os.path.dirname(__file__), "fixtures", nombre), encoding="utf-8") as f:
+        return f.read()
+
+
+def test_criticas_de_wikipedia_dandelion():
+    """Ella Langley – Dandelion no tenía reseñas; su artículo trae 5 críticas y la nota de Metacritic. La de The
+    Independent está como <ref name="Independent" /> (definida en otro párrafo): se resuelve por su nombre."""
+    from scraper.criticas_wikipedia import criticas
+    lista, agregadas = criticas(_fixture("wikipedia_dandelion.txt"), ["Album ratings", "Music ratings"])
+    assert [c["medio"] for c in lista] == ["AllMusic", "Associated Press", "The Independent", "Rolling Stone", "NME"]
+    assert [c["nota"] for c in lista] == ["4/5", "4/5", "5/5", "4/5", "4.5/5"]
+    assert all(c["url"].startswith("https://") for c in lista)
+    ind = lista[2]
+    assert "independent.co.uk" in ind["url"] and ind["autor"] == "Helen Brown" and ind["fecha"] == "2026-04-10"
+    assert agregadas == {"MC": "86/100"}
+
+
+def test_articulos_de_la_lista_de_wikipedia():
+    """Solo los discos con su título enlazado a un artículo; el título del artículo puede ser distinto del disco."""
+    from scraper.criticas_wikipedia import articulos_de_lista, clave_disco
+    m = articulos_de_lista(_fixture("wikipedia_lista.txt"))
+    assert m[clave_disco("Ella Langley", "Dandelion")] == "Dandelion (album)"
+    assert m[clave_disco("Bilmuri", "Kinda Hard")] == "Kinda Hard"
+    assert m[clave_disco("Holly Humberstone", "Cruel World")] == "Cruel World (album)"
+    assert clave_disco("Bodysnatcher", "Hell Is Here, Hell Is Home") not in m       # sin artículo: no se inventa
+
+
+def test_criticas_de_wikipedia_se_fusionan_como_resenas():
+    """Se añaden como reseñas (vía wikipedia) con nota, enlace, fecha y autor; la del mismo medio se completa."""
+    from scraper.resenas import fusionar_resenas
+    d = {"artista": "Ella Langley", "titulo": "Dandelion",
+         "resenas": [{"fuente": "nme", "nombre": "NME", "url": "https://www.nme.com/x", "nota": None, "frase": None, "fecha": None}]}
+    n = fusionar_resenas(d, [{"medio": "NME", "nota": "4.5/5", "url": "https://www.nme.com/x", "fecha": "2026-04-15"},
+                             {"medio": "Rolling Stone", "nota": "4/5", "url": "https://rs/x", "fecha": "2026-04-09",
+                              "autor": "Will Hermes"}], "wikipedia")
+    assert n == 1 and len(d["resenas"]) == 2
+    assert d["resenas"][0]["nota"] == "4.5/5" and d["resenas"][0]["fecha"] == "2026-04-15"
+    rs = d["resenas"][1]
+    assert rs["via"] == "wikipedia" and rs["autor"] == "Will Hermes" and rs["fecha"] == "2026-04-09"

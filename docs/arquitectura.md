@@ -23,6 +23,12 @@ público de la web.
                   extra.json
 ```
 
+Entre `enriquecer` y `clasificar` va la fase **`criticas`** (`scraper/criticas_wikipedia.py`, 4-dic-2026): para los
+discos que las listas «List of AAAA albums» de Wikipedia enlazan a su artículo, lee la tabla de críticas
+(«Album ratings»: medio, nota, enlace, titular, autor, fecha) y la nota de Metacritic, y las añade como reseñas
+(vía «wikipedia»). Caché `data/cache/criticas_wikipedia.json`. Después de `clasificar_2` va `artistas` (origen,
+discografía y popularidad) y, al final, `referencias` y `validar`.
+
 **Patrón:** *git scraping* (datos que un proceso programado recoge y guarda como archivos
 versionados en el propio repositorio) + **web estática** (HTML, CSS y JavaScript sin
 servidor) + **GitHub Actions** como ejecutor. Se eligió porque:

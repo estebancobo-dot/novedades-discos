@@ -466,6 +466,22 @@ def duplicados(c):
 
 
 @comprobacion
+def resenas_discos_conocidos(c):
+    """Los discos conocidos (con nota de Metacritic en su artículo de Wikipedia) deben tener sus críticas: ≥ 3
+    reseñas. Nació del caso Ella Langley – Dandelion (4-dic): muy conocido y sin ninguna reseña en la web."""
+    conocidos = [d for d in _publicados(c) if (d.get("notas_agregadas") or {}).get("MC")]
+    if not conocidos:
+        return R("sin_datos")
+    minimo_n = int(c.umb.get("resenas_conocidos_min", 3))
+    pocos = [d for d in conocidos if len(d.get("resenas", [])) < minimo_n]
+    pct = round(100 * (len(conocidos) - len(pocos)) / len(conocidos), 1)
+    minimo = float(c.umb.get("resenas_conocidos_min_pct", 90))
+    return R("ok" if pct >= minimo else "fallo", pct,
+             f"{len(conocidos) - len(pocos)} de {len(conocidos)} discos con nota de Metacritic tienen ≥ {minimo_n} reseñas (mínimo {minimo} %)",
+             [f"{d['artista']} – {d['titulo']}: {len(d.get('resenas', []))} reseñas" for d in pocos])
+
+
+@comprobacion
 def resenas_cobertura(c):
     """Reseñas por disco: cuántos discos publicados tienen alguna, cuántos tres o más (destacables) y, de
     los que salen en un agregador de crítica, si tienen ya todas sus reseñas integradas."""

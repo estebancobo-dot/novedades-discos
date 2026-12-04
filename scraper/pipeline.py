@@ -1,6 +1,6 @@
 """Orquestador de fases, reanudable:  python -m scraper.pipeline [--incremental] [--nueva] [--git]
 
-Ejecuta en orden recoger → enriquecer → clasificar → mapear → clasificar → informe → web.
+Ejecuta en orden recoger → enriquecer → criticas → clasificar → mapear → clasificar → informe → web.
 Cada fase es un proceso aparte y su resultado queda en archivos (data/, docs/, site/), así
 que si la ejecución se corta (reinicio de la máquina, límite de tiempo de la Action, error
 de red), al relanzar este mismo comando se sigue por la primera fase que no terminó.
@@ -29,6 +29,7 @@ from .http import guardar_json
 FASES = [
     ("recoger", "scraper.recoger", []),
     ("enriquecer", "scraper.enriquecer", []),
+    ("criticas", "scraper.criticas_wikipedia", []),   # tabla de críticas de Wikipedia de los discos conocidos
     ("clasificar", "scraper.clasificar", []),
     ("mapear", "scraper.mapear", []),
     ("clasificar_2", "scraper.clasificar", []),

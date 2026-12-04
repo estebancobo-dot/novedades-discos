@@ -131,6 +131,20 @@ consolidacion:
   artista_recopilatorio: '(?i)^\s*(various artists|various|va|v\.a\.|tributes?|multiple artists|varios artistas)\s*$'
   titulo_no_nuevo: '(?i)(^\s*(watch (the )?(new |official )?video for|listen to )|original (motion picture )?soundtrack|\bOST\b|music from the (motion picture|series|film)|\bthe best of (19|20)\d\d\b|\(so far\)|\bgreatest hits\b|\bthe very best of\b|\b(19|20)\d\d\s*[-–]\s*(19|20)?\d\d\b|(?<=\w)\s+(deluxe|redux|expanded)( edition| version)?\s*$|[(\[-]\s*(deluxe|redux|expanded|anniversary)\b)'
 
+# Críticas de los medios desde Wikipedia (scraper/criticas_wikipedia.py, fase "criticas", 4-dic-2026): la tabla
+# «Album ratings» del artículo de cada disco conocido (medio, nota y la cita: enlace, titular, autor, fecha) y la nota
+# de Metacritic. El artículo de cada disco sale de las listas «List of AAAA albums» (sin búsquedas a ciegas). Se lee
+# /wiki/Título?action=raw (lo que permite el robots.txt de Wikipedia; /w/ y la API no). Caché: se vuelve a leer a los
+# `refrescar_dias` solo si el disco tiene menos de `refrescar_si_menos_de_dias` (las críticas se añaden al principio).
+criticas_wikipedia:
+  activo: true
+  listas: ["List_of_{anio}_albums_(January–June)", "List_of_{anio}_albums_(July–December)"]
+  articulo: "https://en.wikipedia.org/wiki/{titulo}?action=raw"
+  plantillas: ["Album ratings", "Music ratings"]
+  refrescar_dias: 14
+  refrescar_si_menos_de_dias: 240
+  max_articulos: 1500
+
 enriquecimiento:
   musicbrainz: true
   bandcamp:
@@ -181,6 +195,7 @@ rutas:
   listas_anuales: data/listas_anuales.json   # listas de fin de año (lo mejor de cada año)
   estado_pipeline: data/estado_pipeline.json # fases hechas de la última ejecución (para reanudar)
   cache_artistas: data/cache/artistas.json   # origen y discografía de cada artista (MusicBrainz)
+  cache_criticas_wikipedia: data/cache/criticas_wikipedia.json  # tabla de críticas de cada artículo de Wikipedia
   artistas: data/artistas.json               # lo que usa la web (por identificador de MusicBrainz)
   popularidad: data/popularidad.json         # oyentes de cada disco (ListenBrainz)
   cache_radar_deezer: data/cache/radar_deezer.json  # número de Deezer de cada artista y sus relacionados (radar)
@@ -209,6 +224,8 @@ validacion:
   acuerdo_wikipedia_min_pct: 85
   resenas_min_pct: 50             # discos publicados con al menos una reseña
   resenas_mes_min_fraccion: 0.5   # ningún mes con menos de la mitad de la media de discos con reseña (30-nov)
+  resenas_conocidos_min: 3          # discos con nota de Metacritic (Wikipedia): al menos 3 reseñas…
+  resenas_conocidos_min_pct: 90     # …en el 90 % de ellos (4-dic)
   cobertura_min_pct: {portada: 95, fecha_exacta: 85, sello: 70, pistas: 80, enlace_escucha: 80, subgenero: 75}
   salto_max_pct: 30                 # cambio semana a semana que se marca como aviso
   listas_anuales_desde: 2019

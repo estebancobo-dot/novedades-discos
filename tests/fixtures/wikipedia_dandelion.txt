@@ -1,0 +1,20 @@
+{{Infobox album
+| name = Dandelion
+| artist = [[Ella Langley]]
+}}
+Intro.<ref name="Independent" >{{Cite web |date=2026-04-10 |title=Ella Langley’s Dandelion is a saloon-door-slamming country classic – review |url=https://www.independent.co.uk/arts-entertainment/music/reviews/ella-langley-dandelion-review-new-album-b2954589.html |access-date=2026-04-20 |website=The Independent |language=en|first=Helen|last=Brown}}</ref>
+
+== Critical reception ==
+{{Album ratings
+| MC = 86/100<ref name="Metacritic">{{Cite web|url=https://www.metacritic.com/music/dandelion/ella-langley|title=Ella Langley’s Dandelion|website=[[Metacritic]]|access-date=2026-04-22}}</ref>
+| rev1      = [[AllMusic]]
+| rev1Score = {{Rating|4|5}}<ref name="AllMusic">{{cite web |last1=Donelson |first1=Marcy |title=Dandelion — Ella Langley |url=https://www.allmusic.com/album/dandelion-mw0004769688 |website=[[AllMusic]] |access-date=June 22, 2026}}</ref>
+| rev2      = [[Associated Press]]
+| rev2Score = {{Rating|4|5}}<ref>{{cite web |last1=Sherman |first1=Maria |title=Music Review: Make way for Ella Langley’s ‘Dandelion,’ a new era of old-soul country |url=https://apnews.com/article/ella-langley-dandelion-music-review-1abd0aaeb05016560f95f369ba796fcf |publisher=[[Associated Press]] |access-date=June 22, 2026 |date=April 8, 2026}}</ref>
+| rev3      = ''[[The Independent]]''
+| rev3Score = {{Rating|5|5}}<ref name="Independent" />
+| rev4      = ''[[Rolling Stone]]''
+| rev4Score = {{Rating|4|5}}<ref name="Rolling">{{Cite web |date=April 9, 2026|title=Ella Langley Shows Why She’s a Budding Country Superstar on ‘Dandelion’|url=https://www.rollingstone.com/music/music-album-reviews/ella-langley-dandelion-review-1235544258/ |access-date=April 22, 2026 |website=[[Rolling Stone]]|language=en|first=Will|last=Hermes}}</ref>
+| rev5      = ''[[NME]]''
+| rev5Score = {{Rating|4.5|5}}<ref name="NME">{{Cite web|url=https://www.nme.com/reviews/album/ella-langley-dandelion-review-3940125|title=Ella Langley – ‘Dandelion’ review: infectious, irresistible country pop for those who dare to dream bigger|website=[[New Musical Express|NME]]|first=Kayleigh|last=Watson|date=April 15, 2026|access-date=April 22, 2026}}</ref>
+}}
