@@ -230,7 +230,7 @@ fuentes:
   # 30-nov: hasta el principio de la ventana (se para sola al llegar a lo anterior); antes 30 páginas
   # solo llegaban a unos meses atrás y faltaban reseñas de enero–junio (p. ej. Ella Langley – Dandelion)
   paginacion: {plantilla: "https://klofmag.com/feed/?paged={n}", desde: 2, hasta: 400}
-  excluir: '(?i)(interview|^KLOF No|premiere|\blive at\b|session|playlist|in conversation)'
+  excluir: '(?i)(interview|^KLOF No|premiere|\blive at\b|session|playlist|in conversation|reissue|re-?release|remaster|anniversary)'
   patrones:
     - '^(?P<artista>[^–:\n“"‘]+?)\s+–\s+(?P<titulo>[^–\n]+)$'
     - '(?i)^{{ART}}\s+{{VERBO}}\b[^“"‘\n]*?\b(?:album|LP|record)\b[,:]?\s*{{T}}'

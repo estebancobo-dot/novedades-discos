@@ -103,6 +103,10 @@ reglas:
   # Familia que da una fuente especializada (p. ej. una revista de country): "si_no_hay_subgeneros_claros" (solo si el
   # disco no tiene subgéneros claros de otra familia; decidido por el usuario el 29-nov) o "siempre" (como antes).
   familia_de_la_fuente: si_no_hay_subgeneros_claros
+  # Titular leído como nombre de artista ("Jack Barksdale Finds His Place on", "Michael Hurley’s 1964"): si una
+  # etiqueta de la propia fuente (de 2 palabras o más) es el principio del nombre leído y lo que sobra encaja aquí,
+  # el artista es la etiqueta. Lo que sobra en un nombre de grupo ("& The Moon", "Band") no encaja (4-dic).
+  artista_resto_titular: '^(?:[''’]s\s+\d{4}\b.*|\s+Surprise\b.*|.*\s[a-z]+)$'
   artista_generico: '(?i)^\s*(compilations?|various( artists)?|varios( artistas)?|v\.?/?a\.?|soundtracks?|ost|unknown artist)\s*$'
   # Número de canciones mencionado en una descripción ("13-song record", "five-song EP").
   pistas_en_texto: '(?i)\b(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)[- ](?:song|track)s?\b'

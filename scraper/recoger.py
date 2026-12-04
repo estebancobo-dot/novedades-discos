@@ -121,6 +121,17 @@ def _mayusculas(s: str) -> bool:
     return len(letras) > 3 and sum(c.isupper() for c in letras) / len(letras) > 0.8
 
 
+
+def artista_desde_etiquetas(artista: str, etiquetas: list[str], rx_resto: re.Pattern) -> str:
+    """Si el titular se leyó entero como artista ("Jack Barksdale Finds His Place on"), el artista es la etiqueta
+    de la fuente que lo empieza ("Jack Barksdale"), siempre que lo que sobra encaje en `rx_resto` (regla
+    reglas.artista_resto_titular). Solo etiquetas de 2 palabras o más; si no, se deja como estaba."""
+    a = artista or ""
+    for e in sorted((e.strip() for e in etiquetas if e), key=len, reverse=True):
+        if len(e.split()) >= 2 and len(a) > len(e) and a.lower().startswith(e.lower()) and rx_resto.match(a[len(e):]):
+            return a[:len(e)]
+    return a
+
 def main():
     args = sys.argv[1:]
     config = cargar_config()
@@ -153,6 +164,7 @@ def main():
     rx_homo = re.compile(reglas["titulo_homonimo"])
     rx_no_disco = re.compile(reglas["no_es_disco"]) if reglas.get("no_es_disco") else None
     rx_generico = re.compile(reglas["artista_generico"]) if reglas.get("artista_generico") else None
+    rx_resto = re.compile(reglas["artista_resto_titular"]) if reglas.get("artista_resto_titular") else None
     rx_pistas = re.compile(reglas["pistas_en_texto"])
 
     # ------------------------------------------------------------ 1. leer
@@ -233,6 +245,8 @@ def main():
         if rx_generico and rx_generico.match(it.artista or ""):
             descartados.append(_descartado([it], f"no es un disco de un artista: recopilatorio de varios («{it.artista}»)", por_id))
             continue
+        if rx_resto and it.etiquetas:
+            it.artista = artista_desde_etiquetas(it.artista, it.etiquetas, rx_resto)
         if rx_homo.match(it.titulo or ""):
             it.titulo = it.artista
         texto_tipo = " ".join(x for x in (it.tipo, it.extra, it.genero) if x)

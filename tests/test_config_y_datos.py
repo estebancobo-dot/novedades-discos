@@ -170,3 +170,18 @@ def test_cargar_2025_es_cambiar_un_numero():
     config["ventana"] = {**config["ventana"], "anios_completos": [2025, 2026]}
     wiki = next(f for f in cargar_fuentes(config) if f["id"] == "wikipedia")
     assert wiki["_anio_ventana"] == 2025
+
+
+def test_titular_leido_como_artista_se_corrige_con_las_etiquetas():
+    """'REVIEW: Jack Barksdale Finds His Place on “Battleground”' → el artista es la etiqueta 'Jack Barksdale';
+    un nombre de grupo que empieza por una etiqueta ('Buck Owens and the Buckaroos') no se toca."""
+    from scraper.recoger import artista_desde_etiquetas
+    from scraper.config import cargar_config
+    rx = re.compile(cargar_config()["reglas"]["artista_resto_titular"])
+    assert artista_desde_etiquetas("Jack Barksdale Finds His Place on", ["Reviews", "Jack Barksdale"], rx) == "Jack Barksdale"
+    assert artista_desde_etiquetas("Michael Hurley’s 1964", ["News", "Michael Hurley"], rx) == "Michael Hurley"
+    assert artista_desde_etiquetas("Charley Crockett Surprise", ["Charley Crockett"], rx) == "Charley Crockett"
+    for a, e in [("Buck Owens and the Buckaroos", "Buck Owens"), ("Brad Wolfe & the Moon", "Brad Wolfe"),
+                 ("Ned Hill Band", "Ned Hill"), ("Ritchie Blackmore’s RAINBOW", "Ritchie Blackmore"),
+                 ("Bruce Springsteen", "Bruce")]:
+        assert artista_desde_etiquetas(a, [e], rx) == a
