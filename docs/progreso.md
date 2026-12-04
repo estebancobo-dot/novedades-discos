@@ -101,6 +101,9 @@ la reseña con la regla del título: 26). Pendiente de datos: Jack Barksdale «F
 
 ## Publicado en `main`
 
+- 4-dic-2026: #26 (W9 navegación nueva 9/9, portadas 95,6 %, datos de artista de W7, búsqueda con erratas). Comprobado en
+  la web real: `vivo.mjs` ES/EN (3.980 discos) y navegación en móvil: 4 secciones, el contenido empieza al 24 % de la
+  pantalla, «Lo mejor» con 100 puestos y «Atrás» vuelve a Novedades.
 - 29-nov-2026: #21 (U10 velocidad), #22 (W8 completa), #23 (W5) y #24 (enlace de cada canción a Deezer, búsqueda en Tidal, familia de la fuente, F6, C9, índice por años), cada uno comprobado en la web real: `vivo.mjs` ES/EN; en #24 además la ficha de Fontaines D.C. con 11 canciones enlazadas, Tidal directo y «Comprar».
 - 28-nov-2026: petición #11 fusionada. Desde ahora **cada ejecución en GitHub valida todas las capas** (fases
   `referencias` y `validar`, prueba en navegador y semáforo en el resumen de la Action).
@@ -148,3 +151,18 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
    2026]` y recogida completa (después de terminar la fase artistas, para no pasar de 1 petición/s a MusicBrainz).
 7. W4 portadas 94 % → revalidar tras la recogida del sábado. Después W5 (artista) y W7 (extras).
 8. Cargar 2025 (P1): antes, índice por años (cada año en su archivo) para que la web no pese el doble.
+9. **Datos y reseñas (4-dic, en la rama)**:
+   - Artistas leídos de titulares («Jack Barksdale Finds His Place on», «Michael Hurley’s 1964», «Charley Crockett
+     Surprise»): regla `reglas.artista_resto_titular` + `artista_desde_etiquetas` en `scraper/recoger.py` (usa la etiqueta
+     de la propia fuente; los nombres de grupo como «Buck Owens and the Buckaroos» no se tocan; prueba en
+     `tests/test_config_y_datos.py`). KLOF descarta reediciones en el titular.
+   - **No Depression** (5 → 142 críticas de 2026) y **Glide** (2 → ~400): se leen sus listas de críticas con páginas en vez
+     del RSS (que solo trae las 10–15 últimas entradas).
+   - Sin arreglo fácil: MelodicRock casi no publica críticas desde junio (no es fallo de lectura); la lista de Holler no
+     lleva fechas (su mapa del sitio sí, pero con fechas de modificación poco fiables).
+   - En marcha (scratchpad `cadena2.sh` y `cadena3.sh`): relectura de 10 webs de reseñas desde enero (`paginacion.hasta:
+     400`) y radar de Deezer ampliado (6.000 artistas y vecinos); después No Depression, Glide, Americana Highways y KLOF
+     con la regla nueva, y `pipeline --desde=enriquecer`. Si un reinicio los corta, relanzar (las cachés lo reanudan).
+10. **Siguiente**: al terminar, `validar --fase W1…W9`, prueba en navegador, comprobar Dandelion (Ella Langley) con
+    reseñas y Caitlyn Smith «Peace in My Mind», petición a `main` y publicar si todo cumple.
+
