@@ -1,4 +1,4 @@
-# Validación automática · 2026-11-30
+# Validación automática · 2026-12-04
 
 Generado por `python -m scraper.validar` (cada semana en la Action). Cada requisito de `data/requisitos.yaml` se comprueba solo, con los datos; nada se revisa a mano.
 
@@ -10,7 +10,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 |---|---:|---:|---:|---:|---:|
 | alcance | 1 | 0 | 0 | 0 | 0 |
 | clasificacion | 7 | 0 | 0 | 0 | 0 |
-| datos | 4 | 0 | 1 | 3 | 0 |
+| datos | 6 | 0 | 2 | 0 | 0 |
 | descubrimiento | 2 | 0 | 0 | 0 | 0 |
 | estudio | 2 | 0 | 0 | 0 | 0 |
 | fuentes | 12 | 1 | 0 | 0 | 4 |
@@ -21,10 +21,13 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | validacion | 5 | 0 | 0 | 0 | 0 |
 | web | 91 | 0 | 3 | 0 | 2 |
 
-**Total: 159 requisitos** · cumplen 142 · aviso 2 · no cumplen 4 · sin datos 3 · sin comprobación 8
+**Total: 159 requisitos** · cumplen 144 · aviso 2 · no cumplen 5 · sin datos 0 · sin comprobación 8
 
 ## Comprobaciones que fallan o avisan
 
+- 🔴 **cobertura_campos**: 3878 discos ya publicados — portada 94.9, fecha_exacta 92.4, sello 92.9, pistas 92.7, subgenero 80.1, enlace_escucha 92.6
+    - portada: 94.9 % (mínimo 95 %)
+- 🔴 **cobertura_portadas**: mínimo 95 % — 94.9
 - 🔴 **resenas_por_mes**: % de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media — blues {'2026-01': 75.9, '2026-02': 68.4, '2026-03': 82.4, '2026-04': 72.0, '2026-05': 74.3, '2026-06': 84.6, '2026-07': 96.0, '2026-08': 76.9, '2026-09': 93.8, '2026-10': 76.3, '2026-11': 66.7}, cantautores {'2026-05': 25.9, '2026-06': 55.6, '2026-08': 54.5, '2026-09': 33.3, '2026-10': 30.0}, country {'2026-01': 20.4, '2026-02': 16.4, '2026-03': 39.6, '2026-04': 47.4, '2026-05': 46.2, '2026-06': 53.8, '2026-07': 68.4, '2026-08': 60.7, '2026-09': 70.7, '2026-10': 61.6, '2026-11': 58.8}, hardrock {'2026-01': 50.0, '2026-02': 41.9, '2026-03': 51.4, '2026-04': 52.9, '2026-05': 54.3, '2026-06': 76.1, '2026-07': 47.7, '2026-08': 37.8, '2026-09': 37.4, '2026-10': 39.3, '2026-11': 44.1}, indiepop {'2026-01': 15.0, '2026-02': 12.7, '2026-03': 19.1, '2026-04': 17.9, '2026-05': 23.8, '2026-06': 23.4, '2026-07': 27.8, '2026-08': 32.8, '2026-09': 20.0, '2026-10': 15.4, '2026-11': 16.3}, punkgarage {'2026-01': 31.0, '2026-02': 44.7, '2026-03': 51.4, '2026-04': 37.2, '2026-05': 44.3, '2026-06': 34.7, '2026-07': 48.9, '2026-08': 38.5, '2026-09': 39.6, '2026-10': 27.3, '2026-11': 33.3}, rockmetal {'2026-01': 47.8, '2026-02': 58.2, '2026-03': 54.3, '2026-04': 53.6, '2026-05': 56.7, '2026-06': 58.6, '2026-07': 53.3, '2026-08': 60.9, '2026-09': 50.0, '2026-10': 45.8, '2026-11': 46.6}, synthdark {'2026-01': 27.8, '2026-02': 28.6, '2026-03': 13.6, '2026-04': 16.7, '2026-05': 30.8, '2026-06': 17.4, '2026-07': 40.0, '2026-09': 9.1, '2026-10': 26.9, '2026-11': 0.0}
     - country 2026-01: 20.4 % (media de la familia 49 %)
     - country 2026-02: 16.4 % (media de la familia 49 %)
@@ -47,10 +50,10 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W1 | 🟢 20 de 20 | — |
 | W2 | 🟢 20 de 20 | — |
 | W3 | 🟢 3 de 3 | — |
-| W4 | 🟢 2 de 2 | — |
+| W4 | 1 de 2 | J1 |
 | W5 | 🟢 5 de 5 | — |
 | W6 | 🟢 5 de 5 | — |
-| W7 | 2 de 9 | D2, D3, E4, F8, J4, J5, J6 |
+| W7 | 5 de 9 | D2, D3, E4, F8 |
 | W8 | 🟢 18 de 18 | — |
 
 ## Todos los requisitos
@@ -180,12 +183,12 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | I4 | Iconos propios, sin emojis | web | 🟢 cumple |
 | I5 | Escritorio: rejilla de 4–6 columnas; página del disco en dos columnas | web | 🟢 cumple |
 | I6 | Modo oscuro | web | 🟢 cumple |
-| J1 | Portadas en el 95 % de los publicados (hoy 79 %) | datos | 🟢 cumple |
+| J1 | Portadas en el 95 % de los publicados (hoy 79 %) | datos | 🔴 no cumple |
 | J2 | Primera frase de cada reseña | datos | 🟢 cumple |
 | J3 | Lista de canciones | datos | 🟢 cumple |
-| J4 | Origen del artista | datos | ⚪ sin datos todavía |
-| J5 | Popularidad | datos | ⚪ sin datos todavía |
-| J6 | Discografía del artista | datos | ⚪ sin datos todavía |
+| J4 | Origen del artista | datos | 🟢 cumple |
+| J5 | Popularidad | datos | 🟢 cumple |
+| J6 | Discografía del artista | datos | 🟢 cumple |
 | K1 | Capturas de cada pantalla en móvil y escritorio en cada ejecución; cada fase se publica so | validacion | 🟢 cumple |
 | K2 | Pruebas automáticas de contenido: portada en la primera pantalla, título y artista visible | validacion | 🟢 cumple |
 | K3 | Comparación lado a lado con NMT en las mismas pantallas | validacion | 🟢 cumple |
