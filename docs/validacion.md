@@ -10,7 +10,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 |---|---:|---:|---:|---:|---:|
 | alcance | 1 | 0 | 0 | 0 | 0 |
 | clasificacion | 7 | 0 | 0 | 0 | 0 |
-| datos | 5 | 0 | 0 | 3 | 0 |
+| datos | 4 | 0 | 1 | 3 | 0 |
 | descubrimiento | 2 | 0 | 0 | 0 | 0 |
 | estudio | 2 | 0 | 0 | 0 | 0 |
 | fuentes | 12 | 1 | 0 | 0 | 4 |
@@ -21,10 +21,15 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | validacion | 5 | 0 | 0 | 0 | 0 |
 | web | 91 | 0 | 3 | 0 | 2 |
 
-**Total: 159 requisitos** · cumplen 143 · aviso 2 · no cumplen 3 · sin datos 3 · sin comprobación 8
+**Total: 159 requisitos** · cumplen 142 · aviso 2 · no cumplen 4 · sin datos 3 · sin comprobación 8
 
 ## Comprobaciones que fallan o avisan
 
+- 🔴 **resenas_por_mes**: % de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media — blues {'2026-01': 75.9, '2026-02': 68.4, '2026-03': 82.4, '2026-04': 72.0, '2026-05': 74.3, '2026-06': 84.6, '2026-07': 96.0, '2026-08': 76.9, '2026-09': 93.8, '2026-10': 76.3, '2026-11': 66.7}, cantautores {'2026-05': 25.9, '2026-06': 55.6, '2026-08': 54.5, '2026-09': 33.3, '2026-10': 30.0}, country {'2026-01': 20.4, '2026-02': 16.4, '2026-03': 39.6, '2026-04': 47.4, '2026-05': 46.2, '2026-06': 53.8, '2026-07': 68.4, '2026-08': 60.7, '2026-09': 70.7, '2026-10': 61.6, '2026-11': 58.8}, hardrock {'2026-01': 50.0, '2026-02': 41.9, '2026-03': 51.4, '2026-04': 52.9, '2026-05': 54.3, '2026-06': 76.1, '2026-07': 47.7, '2026-08': 37.8, '2026-09': 37.4, '2026-10': 39.3, '2026-11': 44.1}, indiepop {'2026-01': 15.0, '2026-02': 12.7, '2026-03': 19.1, '2026-04': 17.9, '2026-05': 23.8, '2026-06': 23.4, '2026-07': 27.8, '2026-08': 32.8, '2026-09': 20.0, '2026-10': 15.4, '2026-11': 16.3}, punkgarage {'2026-01': 31.0, '2026-02': 44.7, '2026-03': 51.4, '2026-04': 37.2, '2026-05': 44.3, '2026-06': 34.7, '2026-07': 48.9, '2026-08': 38.5, '2026-09': 39.6, '2026-10': 27.3, '2026-11': 33.3}, rockmetal {'2026-01': 47.8, '2026-02': 58.2, '2026-03': 54.3, '2026-04': 53.6, '2026-05': 56.7, '2026-06': 58.6, '2026-07': 53.3, '2026-08': 60.9, '2026-09': 50.0, '2026-10': 45.8, '2026-11': 46.6}, synthdark {'2026-01': 27.8, '2026-02': 28.6, '2026-03': 13.6, '2026-04': 16.7, '2026-05': 30.8, '2026-06': 17.4, '2026-07': 40.0, '2026-09': 9.1, '2026-10': 26.9, '2026-11': 0.0}
+    - country 2026-01: 20.4 % (media de la familia 49 %)
+    - country 2026-02: 16.4 % (media de la familia 49 %)
+    - synthdark 2026-09: 9.1 % (media de la familia 21 %)
+    - synthdark 2026-11: 0.0 % (media de la familia 21 %)
 - 🟡 **fuentes_por_familia**: fuentes especializadas por familia (mínimo 5; además cuentan las generales y los radares) — country 21, hardrock 17, rockmetal 4, blues 5, punkgarage 1, indiepop 1, synthdark 4
     - rockmetal: 4
     - punkgarage: 1
@@ -78,7 +83,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R23 | Usar los repositorios compartidos (agenda-conciertos, radar de MusicBrainz, Deezer, UI de  | fuentes | 🟢 cumple |
 | R24 | Year End Lists; evaluar Musicboard, MusicTaste, Shfl, New Music Tracker | fuentes | 🟢 cumple |
 | R25 | Spotify, Tidal | fuentes | ⚫ sin comprobación automática |
-| R26 | Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, ti | datos | 🟢 cumple |
+| R26 | Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, ti | datos | 🔴 no cumple |
 | R27 | Cuadrícula de portadas por semanas, lo más reciente arriba | web | 🟢 cumple |
 | R28 | Ficha del disco | web | 🟢 cumple |
 | R29 | Filtros: familia, subgénero múltiple, fechas (5 meses por defecto), sello, búsqueda | web | 🟢 cumple |

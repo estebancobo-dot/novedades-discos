@@ -817,6 +817,32 @@ def popularidad_discos(c):
 
 
 @comprobacion
+def resenas_por_mes(c):
+    """30-nov: las reseñas tienen que llegar a todo el año, no solo a los últimos meses (las fuentes se leían hasta
+    un número fijo de páginas y de enero a junio faltaban: Ella Langley – Dandelion). Por familia y mes: % de discos
+    con alguna reseña; fallo si un mes (con 15 discos o más) queda por debajo de la mitad de la media de su familia
+    (validacion.resenas_mes_min_fraccion)."""
+    anios = {str(a) for a in c.config["ventana"].get("anios_completos") or []}
+    pub = [d for d in _publicados(c) if d.get("fecha", "")[:4] in anios]
+    cuenta = {}
+    for d in pub:
+        for f in d.get("familias") or []:
+            t, n = cuenta.get((f, d["fecha"][:7]), (0, 0))
+            cuenta[(f, d["fecha"][:7])] = (t + 1, n + (1 if d.get("resenas") else 0))
+    cuenta = {k: v for k, v in cuenta.items() if v[0] >= 15}
+    if not cuenta:
+        return R("sin_datos")
+    fr = float(c.umb.get("resenas_mes_min_fraccion", 0.5))
+    tabla, bajos = {}, []
+    for f in sorted({k[0] for k in cuenta}):
+        pct = {m: round(100 * n / t, 1) for (g, m), (t, n) in sorted(cuenta.items()) if g == f}
+        media = sum(pct.values()) / len(pct)
+        tabla[f] = pct
+        bajos += [f"{f} {m}: {v} % (media de la familia {media:.0f} %)" for m, v in pct.items() if v < fr * media]
+    return R("fallo" if bajos else "ok", tabla, f"% de discos con reseña por familia y mes; ningún mes por debajo del {fr:.0%} de su media", bajos)
+
+
+@comprobacion
 def taxonomia_traducida(c):
     """Familias, grupos y descripciones de subgéneros con su texto en cada idioma (nombre_en, grupos_en,
     descripcion_en…). Los nombres de subgénero son nombres propios del género: si no hay traducción se usa el principal."""

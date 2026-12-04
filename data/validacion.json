@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-30T00:43:30+00:00",
+ "fecha": "2026-11-30T01:07:55+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -8,7 +8,8 @@
    "ok": 7
   },
   "datos": {
-   "ok": 5,
+   "ok": 4,
+   "fallo": 1,
    "sin_datos": 3
   },
   "descubrimiento": {
@@ -256,12 +257,13 @@
    "comprobaciones": []
   },
   "R26": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "datos",
    "texto": "Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces",
    "comprobaciones": [
     "cobertura_campos",
-    "resenas_cobertura"
+    "resenas_cobertura",
+    "resenas_por_mes"
    ]
   },
   "R27": {
@@ -1692,7 +1694,7 @@
   },
   "pruebas_existentes": {
    "estado": "ok",
-   "valor": 133,
+   "valor": 134,
    "detalle": "pruebas unitarias y de extremo a extremo",
    "ejemplos": []
   },
@@ -1716,7 +1718,7 @@
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 206,
+   "valor": 207,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
@@ -1756,6 +1758,115 @@
    "detalle": "aún no se ha consultado ListenBrainz",
    "ejemplos": []
   },
+  "resenas_por_mes": {
+   "estado": "fallo",
+   "valor": {
+    "blues": {
+     "2026-01": 75.9,
+     "2026-02": 68.4,
+     "2026-03": 82.4,
+     "2026-04": 72.0,
+     "2026-05": 74.3,
+     "2026-06": 84.6,
+     "2026-07": 96.0,
+     "2026-08": 76.9,
+     "2026-09": 93.8,
+     "2026-10": 76.3,
+     "2026-11": 66.7
+    },
+    "cantautores": {
+     "2026-05": 25.9,
+     "2026-06": 55.6,
+     "2026-08": 54.5,
+     "2026-09": 33.3,
+     "2026-10": 30.0
+    },
+    "country": {
+     "2026-01": 20.4,
+     "2026-02": 16.4,
+     "2026-03": 39.6,
+     "2026-04": 47.4,
+     "2026-05": 46.2,
+     "2026-06": 53.8,
+     "2026-07": 68.4,
+     "2026-08": 60.7,
+     "2026-09": 70.7,
+     "2026-10": 61.6,
+     "2026-11": 58.8
+    },
+    "hardrock": {
+     "2026-01": 50.0,
+     "2026-02": 41.9,
+     "2026-03": 51.4,
+     "2026-04": 52.9,
+     "2026-05": 54.3,
+     "2026-06": 76.1,
+     "2026-07": 47.7,
+     "2026-08": 37.8,
+     "2026-09": 37.4,
+     "2026-10": 39.3,
+     "2026-11": 44.1
+    },
+    "indiepop": {
+     "2026-01": 15.0,
+     "2026-02": 12.7,
+     "2026-03": 19.1,
+     "2026-04": 17.9,
+     "2026-05": 23.8,
+     "2026-06": 23.4,
+     "2026-07": 27.8,
+     "2026-08": 32.8,
+     "2026-09": 20.0,
+     "2026-10": 15.4,
+     "2026-11": 16.3
+    },
+    "punkgarage": {
+     "2026-01": 31.0,
+     "2026-02": 44.7,
+     "2026-03": 51.4,
+     "2026-04": 37.2,
+     "2026-05": 44.3,
+     "2026-06": 34.7,
+     "2026-07": 48.9,
+     "2026-08": 38.5,
+     "2026-09": 39.6,
+     "2026-10": 27.3,
+     "2026-11": 33.3
+    },
+    "rockmetal": {
+     "2026-01": 47.8,
+     "2026-02": 58.2,
+     "2026-03": 54.3,
+     "2026-04": 53.6,
+     "2026-05": 56.7,
+     "2026-06": 58.6,
+     "2026-07": 53.3,
+     "2026-08": 60.9,
+     "2026-09": 50.0,
+     "2026-10": 45.8,
+     "2026-11": 46.6
+    },
+    "synthdark": {
+     "2026-01": 27.8,
+     "2026-02": 28.6,
+     "2026-03": 13.6,
+     "2026-04": 16.7,
+     "2026-05": 30.8,
+     "2026-06": 17.4,
+     "2026-07": 40.0,
+     "2026-09": 9.1,
+     "2026-10": 26.9,
+     "2026-11": 0.0
+    }
+   },
+   "detalle": "% de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media",
+   "ejemplos": [
+    "country 2026-01: 20.4 % (media de la familia 49 %)",
+    "country 2026-02: 16.4 % (media de la familia 49 %)",
+    "synthdark 2026-09: 9.1 % (media de la familia 21 %)",
+    "synthdark 2026-11: 0.0 % (media de la familia 21 %)"
+   ]
+  },
   "taxonomia_traducida": {
    "estado": "ok",
    "valor": 0,
@@ -1764,7 +1875,7 @@
   },
   "validacion_automatica": {
    "estado": "ok",
-   "valor": 56,
+   "valor": 57,
    "detalle": "comprobaciones automáticas en scraper/validar.py",
    "ejemplos": []
   },
@@ -1845,10 +1956,10 @@
   }
  },
  "totales": {
-  "ok": 143,
+  "ok": 142,
   "aviso": 2,
   "sin_comprobar": 8,
-  "fallo": 3,
+  "fallo": 4,
   "sin_datos": 3
  },
  "avisos_historial": []
