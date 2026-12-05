@@ -197,6 +197,11 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
     `docs/taxonomia.md` (de dónde sale cada familia). **Falta**: reclasificar (`pipeline --desde=enriquecer`, en cuanto
     acabe la recogida en marcha) y volver a pasar `migrar_taxonomia` para las listas de fin de año y el estado que
     escriba la recogida; hasta entonces las pruebas de formato de `data/discos.json` fallan (ids antiguos).
-15. **Siguiente**: cuando acabe `cadena5.sh`: motivos de los famosos que faltan, Caitlyn Smith y Zeitgeist, reseñas de
+15. **Forma de trabajar (5-dic, mensaje 90)**: el usuario se queja con razón de que su mensaje de las 23:06 (géneros)
+    estuvo 8 horas sin respuesta y de que todo depende de la sesión y gasta sus tokens. Comprobado en la conversación
+    guardada: sus 8 mensajes desde las 21:39 del 4-dic están apuntados (Q063–Q074). Cambios: regla 7 de `CLAUDE.md`
+    (contestar primero), regla 8 y P10 (lo largo con la Action en la rama, que ya no publica fuera de `main`; comprobación
+    `trabajo_largo_en_github`).
+16. **Siguiente**: cuando acabe `cadena5.sh`: motivos de los famosos que faltan, Caitlyn Smith y Zeitgeist, reseñas de
     discos conocidos; `validar --fase W1…W10`, prueba en navegador, petición a `main` y publicar si todo cumple (la
     Action del sábado 5-dic en `main` puede chocar con los datos de la rama). Después, la taxonomía si el usuario la decide.

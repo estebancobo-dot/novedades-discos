@@ -34,6 +34,12 @@ corta (límite de tokens, de sesión o semanal).
    pide nada, en `mensajes_sin_peticion`. La comprobación `peticiones_registradas` (P9) falla si falta algún
    mensaje, y `docs/validacion.md` («Tus peticiones») enseña el estado de cada una. Nada de lo que pida el usuario
    puede quedar solo en el chat.
+7. **Contestar primero** (5-dic-2026): cada mensaje del usuario se contesta en cuanto llega, aunque sea en dos líneas y
+   aunque haya trabajo en marcha; después se sigue. Nunca se queda un mensaje horas sin respuesta.
+8. **Lo largo, en GitHub y no en la sesión** (5-dic-2026, P10): recogidas completas, reclasificaciones y relecturas se
+   lanzan con la Action (`gh api repos/estebancobo-dot/novedades-discos/actions/workflows/semanal.yml/dispatches -f
+   ref=<rama> -f 'inputs[modo]=completa'`); en la rama guarda los datos y no publica. La sesión solo mira el resultado.
+   Así no se gastan los tokens del plan esperando.
 
 ## Reglas del usuario (obligatorias)
 

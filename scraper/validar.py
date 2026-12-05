@@ -1074,6 +1074,24 @@ def taxonomia_util(c):
              f"{', '.join(m['grandes']) or 'ninguna'} (propuesta en docs/taxonomia-propuesta.md)", malos)
 
 
+@comprobacion
+def trabajo_largo_en_github(c):
+    """P10 (5-dic): las tareas largas no dependen de la sesión. La Action se puede lanzar a mano (también en la rama de
+    trabajo, con modo completa o incremental) y solo publica la web desde main."""
+    p = ruta(".github/workflows/semanal.yml")
+    if not os.path.exists(p):
+        return R("fallo", None, "falta .github/workflows/semanal.yml")
+    with open(p, encoding="utf-8") as f:
+        wf = yaml.safe_load(f)
+    disparadores = wf.get("on") or wf.get(True) or {}
+    malos = []
+    if "workflow_dispatch" not in disparadores:
+        malos.append("no se puede lanzar a mano (workflow_dispatch)")
+    if "refs/heads/main" not in str((wf.get("jobs") or {}).get("publicar", {}).get("if", "")):
+        malos.append("el paso de publicar no se limita a main: lanzarla en la rama publicaría la rama")
+    return R("fallo" if malos else "ok", len(malos), "la Action hace lo largo en cualquier rama y publica solo desde main", malos)
+
+
 # ---------------------------------------------------------------- motor
 def ejecutar() -> dict:
     c = Contexto()

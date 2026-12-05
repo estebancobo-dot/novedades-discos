@@ -179,7 +179,9 @@ jobs:
 
   publicar:
     needs: datos
-    if: always() && (needs.datos.result == 'success' || needs.datos.result == 'skipped')
+    # solo se publica desde main: lanzada a mano en la rama de trabajo, la Action hace las tareas largas (recogida,
+    # reclasificación) y guarda los datos en la rama, sin gastar sesión y sin publicar (P10, 5-dic)
+    if: always() && github.ref == 'refs/heads/main' && (needs.datos.result == 'success' || needs.datos.result == 'skipped')
     runs-on: ubuntu-latest
     environment:
       name: github-pages
