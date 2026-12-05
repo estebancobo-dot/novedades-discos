@@ -217,3 +217,10 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
     **Arquitectura decidida (mensaje 99)**: lo largo lo hace la Action en la rama, no la sesión (regla 8); falta que la Action
     compruebe W1…W10 y fusione sola a `main` (visto bueno del usuario, 5-dic). `acuerdo_wikipedia` sale «sin datos» en la sesión
     porque `data/cache/lecturas/` no se guarda en git; en la Action sí tiene datos.
+19. **Fusión automática a `main` (5-dic, en la rama)**: `.github/workflows/publicar-rama.yml`. Cuando «Pruebas» termina en verde en una
+    rama `claude/**` y `data/estado_pipeline.json` dice `terminada` (ningún proceso a medias): une `main` en la rama (si hay
+    conflictos se para en rojo), pasa la prueba en navegador y `python -m scraper.validar --puerta` (fases W1…W10 de
+    `publicacion.fases` en `data/config.yaml`, menos `publicacion.aceptados`: hoy F8), abre la petición, la fusiona y pide a
+    `semanal.yml` publicar (`modo=publicar`: solo la web, sin recoger). Prueba: `test_puerta_de_publicacion`. GitHub ejecuta este
+    workflow tal como está en `main`, así que **funciona desde que este cambio se fusione a `main`** (la primera vez, a mano).
+    Para quitar F8 de `aceptados`: K7 (cargar 2025). No se ha podido probar de extremo a extremo hasta que esté en `main`.

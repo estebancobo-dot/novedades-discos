@@ -41,6 +41,7 @@ corta (límite de tokens, de sesión o semanal).
    lanzan con la Action (`gh api repos/estebancobo-dot/novedades-discos/actions/workflows/semanal.yml/dispatches -f
    ref=<rama> -f 'inputs[modo]=completa'`); en la rama guarda los datos y no publica. La sesión solo mira el resultado.
    Así no se gastan los tokens del plan esperando.
+   La rama se fusiona sola a `main` (`publicar-rama.yml`) si pruebas y `validar --puerta` cumplen; la sesión no tiene que hacerlo.
 9. **Ahorrar cuota** (5-dic-2026: 18 % de la cuota semanal en una noche). Lo que más gasta es el contexto largo: cada
    paso vuelve a enviar toda la conversación. Por eso: sesión nueva en cuanto el contexto pase de la mitad (todo está en
    `docs/progreso.md` y `docs/estado.md`); pasos grandes y pocos; nada de esperar ni de vigilar procesos desde la sesión;

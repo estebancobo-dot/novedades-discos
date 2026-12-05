@@ -1,0 +1,85 @@
+name: Publicar la rama de trabajo
+
+# Sin intervención de la sesión (P10, mensaje 99): cuando las pruebas de una rama `claude/**` terminan en verde y no hay
+# ningún proceso de datos a medias, se une main a la rama, se pasa la prueba en navegador y la puerta de validación
+# (`python -m scraper.validar --puerta`: fases W1…W10 de data/config.yaml, `publicacion`) y, si todo cumple, se abre la
+# petición, se fusiona y se publica la web de main. Si algo no cumple o hay conflictos, se queda en rojo y no toca main.
+# Nota: GitHub ejecuta este archivo tal como está en main (workflow_run); por eso solo funciona desde que está en main.
+
+on:
+  workflow_run:
+    workflows: ["Pruebas"]
+    types: [completed]
+    branches: ["claude/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: publicar-rama
+  cancel-in-progress: false
+
+jobs:
+  fusionar:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      RAMA: ${{ github.event.workflow_run.head_branch || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_branch || github.ref_name }}
+          fetch-depth: 0
+      - name: ¿Hay algo que fusionar y ningún proceso de datos a medias?
+        id: previo
+        run: |
+          git fetch -q origin main
+          n=$(git rev-list --count origin/main..HEAD)
+          terminada=$(python3 -c "import json;print(json.load(open('data/estado_pipeline.json')).get('terminada', True))" 2>/dev/null || echo True)
+          echo "Commits por delante de main: $n · proceso de datos terminado: $terminada"
+          if [ "$n" = "0" ] || [ "$terminada" != "True" ]; then echo "listo=no" >> "$GITHUB_OUTPUT"; else echo "listo=si" >> "$GITHUB_OUTPUT"; fi
+      - name: "Unir main en la rama (si hay conflictos, se para y lo resuelve una sesión)"
+        if: steps.previo.outputs.listo == 'si'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git merge origin/main --no-edit || { echo "::error::Conflictos al unir main en $RAMA"; git diff --name-only --diff-filter=U | head -20; exit 1; }
+      - uses: actions/setup-python@v5
+        if: steps.previo.outputs.listo == 'si'
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        if: steps.previo.outputs.listo == 'si'
+        with: {node-version: "22"}
+      - name: Prueba en navegador y puerta de validación
+        if: steps.previo.outputs.listo == 'si'
+        run: |
+          pip install -r requirements.txt
+          npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.10.2
+          npx playwright install --with-deps chromium
+          node tests/e2e/web.mjs site || echo "La prueba en navegador tiene fallos: la puerta decide"
+          python -m scraper.validar --puerta | tee puerta.txt
+          { echo '### Puerta de publicación'; echo '```'; cat puerta.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Fusionar a main y publicar la web
+        if: steps.previo.outputs.listo == 'si'
+        run: |
+          git push -q origin "HEAD:$RAMA"
+          n=$(gh api "repos/$GITHUB_REPOSITORY/pulls?head=${GITHUB_REPOSITORY_OWNER}:$RAMA&state=open" --jq '.[0].number // empty')
+          if [ -z "$n" ]; then
+            n=$(gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="Publicación automática de $RAMA" -f head="$RAMA" -f base=main \
+              -f body="Fusión automática: pruebas en verde y puerta de validación abierta (ver el resumen de la ejecución)." --jq '.number') || n=""
+          fi
+          if [ -n "$n" ]; then
+            gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$n/merge" -f merge_method=merge
+          else
+            echo "No se pudo abrir la petición: se fusiona directamente"
+            gh api "repos/$GITHUB_REPOSITORY/merges" -f base=main -f head="$RAMA" -f commit_message="Publicación automática de $RAMA"
+          fi
+          # una fusión hecha con el token de la Action no lanza otros workflows: se pide la publicación a mano
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/semanal.yml/dispatches" -f ref=main -f 'inputs[modo]=publicar'

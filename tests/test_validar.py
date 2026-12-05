@@ -45,3 +45,23 @@ def test_descubrimiento_cuenta_perdidos_frente_a_la_referencia(monkeypatch, tmp_
     assert r["estado"] == "ok" and "perdidos 1 (10.0 %)" in r["detalle"] and r["ejemplos"][0].startswith("perdido: b")
     ref["referencias"]["m"]["items"] += [{"artista": "c", "titulo": "v", "resultado": "perdido"}]
     assert validar.descubrimiento_referencias(c)["estado"] == "fallo"
+
+
+def test_puerta_de_publicacion():
+    """La puerta abre solo si todas las fases cumplen, salvo los requisitos aceptados como pendientes."""
+    salida = {"fases": {"W1": {"faltan": []}, "W7": {"faltan": ["F8"]}, "W9": {"faltan": ["X3"]}}}
+    cfg = {"fases": ["W1", "W7"], "aceptados": ["F8"]}
+    ok, lineas = validar.puerta(salida, cfg)
+    assert ok and lineas[-1].startswith("PUERTA: abierta")
+    ok, lineas = validar.puerta(salida, {"fases": ["W1", "W7", "W9"], "aceptados": ["F8"]})
+    assert not ok and any("X3" in l for l in lineas)
+    ok, _ = validar.puerta(salida, {"fases": ["W1", "W99"]})        # una fase que no existe cierra la puerta
+    assert not ok
+    ok, _ = validar.puerta(salida, {"fases": ["W7"], "aceptados": []})   # sin aceptados, F8 cierra la puerta
+    assert not ok
+
+
+def test_la_puerta_de_publicacion_usa_fases_que_existen():
+    fases = yaml.safe_load(open(RAIZ + "/data/requisitos.yaml", encoding="utf-8"))["fases"]
+    cfg = yaml.safe_load(open(RAIZ + "/data/config.yaml", encoding="utf-8"))["publicacion"]
+    assert set(cfg["fases"]) <= set(fases)

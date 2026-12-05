@@ -286,3 +286,9 @@ web:
   resumen_corte: '(?i)^(see|read|hear|listen|watch|stream)( it)? here\b|^(vinyl|cd|cassette|download|digital|apple music|spotify|amazon|bandcamp|tidal|qobuz|on tour|tour dates|merch|pre-?order|buy|shop|target|walmart|indie|limited|deluxe|exclusive)\b|exclusive|box set'
   resumen_max_trozos: 3
   resumen_max: 2
+
+# Puerta para fusionar la rama de trabajo a main sin intervención (python -m scraper.validar --puerta;
+# workflow publicar-rama.yml). Se fusiona solo si todas estas fases cumplen todos sus requisitos, salvo los aceptados.
+publicacion:
+  fases: [W1, W2, W3, W4, W5, W6, W7, W8, W9, W10]
+  aceptados: [F8]          # «tal día como hoy» necesita cargar 2025 (K7, opcional)
