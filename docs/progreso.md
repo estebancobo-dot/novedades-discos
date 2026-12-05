@@ -101,6 +101,8 @@ la reseña con la regla del título: 26). Pendiente de datos: Jack Barksdale «F
 
 ## Publicado en `main`
 
+- 5-dic-2026: #28 (géneros nuevos para discos: 9 familias y 54 subgéneros, reclasificación completa con los 209 discos que solo estaban en `main`; 4.820 discos). Comprobado en la web real: `vivo.mjs` ES/EN, familias nuevas en el índice. Fases: W1–W6 y W8–W10 cumplen todo; W7 8/9 (F8 necesita 2025). Pruebas: pytest 179 y navegador en verde. Dos ajustes de validación al cambiar de taxonomía: R13 con `validacion.familias_afines` (country↔folk/blues, hardrock↔metal; 75,5 % → 91,6 %) y U6 por disco (≤ 420 B; hoy 383) en vez de 1,6 MB fijos.
+
 - 4-dic-2026: #26 (W9 navegación nueva 9/9, portadas 95,6 %, datos de artista de W7, búsqueda con erratas). Comprobado en
   la web real: `vivo.mjs` ES/EN (3.980 discos) y navegación en móvil: 4 secciones, el contenido empieza al 24 % de la
   pantalla, «Lo mejor» con 100 puestos y «Atrás» vuelve a Novedades.
@@ -209,3 +211,9 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
 17. **Siguiente**: cuando acabe `cadena5.sh`: motivos de los famosos que faltan, Caitlyn Smith y Zeitgeist, reseñas de
     discos conocidos; `validar --fase W1…W10`, prueba en navegador, petición a `main` y publicar si todo cumple (la
     Action del sábado 5-dic en `main` puede chocar con los datos de la rama). Después, la taxonomía si el usuario la decide.
+18. **Hecho (5-dic, K1)**: reclasificación con los géneros nuevos publicada (#28). **Siguiente (en este orden)**: K2 famosos al 95 %
+    (R44: Caitlyn Smith, Zeitgeist; `famosos_presentes` 167 de 197), K3 críticas de discos conocidos y reseñas por mes (R45, R26),
+    K4 comprobaciones de lo ya contestado, K5 confianza por fuente, K6 fuentes de punk/indie/cantautores/synth, K7 cargar 2025 (opcional).
+    **Arquitectura decidida (mensaje 99)**: lo largo lo hace la Action en la rama, no la sesión (regla 8); falta que la Action
+    compruebe W1…W10 y fusione sola a `main` (visto bueno del usuario, 5-dic). `acuerdo_wikipedia` sale «sin datos» en la sesión
+    porque `data/cache/lecturas/` no se guarda en git; en la Action sí tiene datos.
