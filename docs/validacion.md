@@ -1,4 +1,4 @@
-# Validación automática · 2026-12-04
+# Validación automática · 2026-12-05
 
 Generado por `python -m scraper.validar` (cada semana en la Action). Cada requisito de `data/requisitos.yaml` se comprueba solo, con los datos; nada se revisa a mano.
 
@@ -13,35 +13,54 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | datos | 7 | 0 | 1 | 0 | 0 |
 | descubrimiento | 2 | 0 | 0 | 0 | 0 |
 | estudio | 2 | 0 | 0 | 0 | 0 |
-| fuentes | 12 | 1 | 0 | 0 | 4 |
+| fuentes | 8 | 1 | 4 | 0 | 4 |
 | informe | 1 | 0 | 0 | 0 | 0 |
-| procesos | 11 | 1 | 1 | 0 | 2 |
+| procesos | 10 | 2 | 1 | 0 | 2 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
 | web | 103 | 0 | 0 | 0 | 2 |
 
-**Total: 168 requisitos** · cumplen 156 · aviso 2 · no cumplen 2 · sin datos 0 · sin comprobación 8
+**Total: 168 requisitos** · cumplen 151 · aviso 3 · no cumplen 6 · sin datos 0 · sin comprobación 8
 
 ## Cambios bruscos frente a la ejecución anterior
 
-- motivo «no es un disco de un artista»: 40 → 64
+- fuente «americanauk»: 48 → 0
+- fuente «louder»: 120 → 4000
+- fuente «pauseandplay»: 144 → 0
+- fuente «bluesblast»: 22 → 14
+- fuente «louderthanwar»: 24 → 0
+- fuente «radar_deezer»: 53 → 248
+- fuente «americanauk» ha dejado de dar discos (48 → 0)
+- fuente «glide» ha dejado de dar discos (2 → 0)
+- fuente «pauseandplay» ha dejado de dar discos (144 → 0)
+- fuente «regen» ha dejado de dar discos (10 → 0)
+- fuente «louderthanwar» ha dejado de dar discos (24 → 0)
 
 ## Comprobaciones que fallan o avisan
 
-- 🔴 **sin_secretos**: error al comprobar: FileNotFoundError: [Errno 2] No such file or directory: '/home/user/novedades-discos/site/d/casket-sealed-shut-strength-of-death.html' — None
-- 🔴 **resenas_por_mes**: % de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media — blues {'2026-01': 75.9, '2026-02': 68.4, '2026-03': 82.4, '2026-04': 72.0, '2026-05': 74.3, '2026-06': 84.6, '2026-07': 96.0, '2026-08': 76.9, '2026-09': 93.8, '2026-10': 76.3, '2026-11': 66.7}, cantautores {'2026-05': 25.9, '2026-06': 55.6, '2026-08': 54.5, '2026-09': 33.3, '2026-10': 30.0}, country {'2026-01': 20.4, '2026-02': 16.4, '2026-03': 39.6, '2026-04': 47.4, '2026-05': 46.2, '2026-06': 53.8, '2026-07': 68.4, '2026-08': 60.7, '2026-09': 70.7, '2026-10': 61.6, '2026-11': 58.8}, hardrock {'2026-01': 50.0, '2026-02': 41.9, '2026-03': 51.4, '2026-04': 52.9, '2026-05': 54.3, '2026-06': 76.1, '2026-07': 47.7, '2026-08': 37.8, '2026-09': 37.4, '2026-10': 39.3, '2026-11': 44.1}, indiepop {'2026-01': 15.0, '2026-02': 12.7, '2026-03': 19.1, '2026-04': 17.9, '2026-05': 23.8, '2026-06': 23.4, '2026-07': 27.8, '2026-08': 32.8, '2026-09': 20.0, '2026-10': 15.4, '2026-11': 16.3}, punkgarage {'2026-01': 31.0, '2026-02': 44.7, '2026-03': 51.4, '2026-04': 37.2, '2026-05': 44.3, '2026-06': 34.7, '2026-07': 48.9, '2026-08': 38.5, '2026-09': 39.6, '2026-10': 27.3, '2026-11': 33.3}, rockmetal {'2026-01': 47.8, '2026-02': 58.2, '2026-03': 54.3, '2026-04': 53.6, '2026-05': 56.7, '2026-06': 58.6, '2026-07': 53.3, '2026-08': 60.9, '2026-09': 50.0, '2026-10': 45.8, '2026-11': 46.6}, synthdark {'2026-01': 27.8, '2026-02': 28.6, '2026-03': 13.6, '2026-04': 16.7, '2026-05': 30.8, '2026-06': 17.4, '2026-07': 40.0, '2026-09': 9.1, '2026-10': 26.9, '2026-11': 0.0}
-    - country 2026-01: 20.4 % (media de la familia 49 %)
-    - country 2026-02: 16.4 % (media de la familia 49 %)
-    - synthdark 2026-09: 9.1 % (media de la familia 21 %)
-    - synthdark 2026-11: 0.0 % (media de la familia 21 %)
+- 🔴 **fuentes_estado**: 63 de 71 fuentes leídas bien — 88.7
+    - Americana UK: bloqueada americana-uk.com: cabecera cf-mitigated: challenge
+    - Glide Magazine: vacia 
+    - Heavy Harmonies – New Additions: prohibida robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/n
+    - Pause & Play – On the CD Front: bloqueada pauseandplay.com: página de verificación (/.well-known/sgcaptcha/)
+    - ReGen Magazine – reseñas (industrial, synthpop, darkwave): bloqueada regenmag.com: página de verificación (/.well-known/sgcaptcha/)
+- 🔴 **sin_secretos**: error al comprobar: FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/novedades-discos/novedades-discos/site/d/angus-mcsix-angus-mcsix-and-the-all-seeing-astral-eye.html' — None
+- 🔴 **resenas_por_mes**: % de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media — blues {'2026-01': 75.9, '2026-02': 68.4, '2026-03': 88.2, '2026-04': 72.0, '2026-05': 77.1, '2026-06': 84.6, '2026-07': 96.0, '2026-08': 76.9, '2026-09': 93.9, '2026-10': 78.6, '2026-11': 66.7}, cantautores {'2026-04': 35.3, '2026-05': 40.0, '2026-06': 52.6, '2026-08': 62.5, '2026-09': 33.3, '2026-10': 31.0}, country {'2026-01': 20.0, '2026-02': 20.6, '2026-03': 42.6, '2026-04': 45.1, '2026-05': 47.3, '2026-06': 52.6, '2026-07': 67.7, '2026-08': 61.2, '2026-09': 71.0, '2026-10': 59.8, '2026-11': 61.0}, hardrock {'2026-01': 51.4, '2026-02': 41.9, '2026-03': 47.2, '2026-04': 54.7, '2026-05': 55.1, '2026-06': 77.8, '2026-07': 48.8, '2026-08': 37.0, '2026-09': 40.0, '2026-10': 39.3, '2026-11': 42.9}, indiepop {'2026-01': 20.9, '2026-02': 17.7, '2026-03': 27.1, '2026-04': 19.0, '2026-05': 28.6, '2026-06': 28.8, '2026-07': 41.0, '2026-08': 32.8, '2026-09': 21.9, '2026-10': 15.7, '2026-11': 17.3}, punkgarage {'2026-01': 35.7, '2026-02': 41.5, '2026-03': 52.8, '2026-04': 35.4, '2026-05': 44.3, '2026-06': 35.8, '2026-07': 56.5, '2026-08': 40.5, '2026-09': 42.9, '2026-10': 27.1, '2026-11': 31.1}, rockmetal {'2026-01': 48.6, '2026-02': 60.6, '2026-03': 54.3, '2026-04': 53.5, '2026-05': 59.0, '2026-06': 57.6, '2026-07': 53.9, '2026-08': 58.6, '2026-09': 48.6, '2026-10': 44.3, '2026-11': 48.1, '2026-12': 26.3}, synthdark {'2026-01': 31.6, '2026-02': 43.5, '2026-03': 22.7, '2026-04': 16.7, '2026-05': 34.6, '2026-06': 19.2, '2026-07': 43.8, '2026-09': 9.1, '2026-10': 27.6, '2026-11': 4.0}
+    - country 2026-01: 20.0 % (media de la familia 50 %)
+    - country 2026-02: 20.6 % (media de la familia 50 %)
+    - synthdark 2026-09: 9.1 % (media de la familia 25 %)
+    - synthdark 2026-11: 4.0 % (media de la familia 25 %)
+- 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 0 ya revisados — 2
+    - Diana Darby – Otterson: clasificación: fuente mixta y ningún subgénero de la taxonom
+    - Our Man in the Field – Silverado: clasificación: fuente mixta y ningún subgénero de la taxonom
 - 🟡 **fuentes_por_familia**: fuentes especializadas por familia (mínimo 5; además cuentan las generales y los radares) — country 21, hardrock 17, rockmetal 4, blues 5, punkgarage 1, indiepop 1, synthdark 4
     - rockmetal: 4
     - punkgarage: 1
     - indiepop: 1
     - synthdark: 4
     - cantautores: 0
-- 🟡 **pruebas_por_fuente**: cada disco con fuente y fecha; falta la confianza por fuente (P7) — 60.7
+- 🟡 **pruebas_por_fuente**: cada disco con fuente y fecha; falta la confianza por fuente (P7) — 64.1
 
 ## Fases de la web: ¿se pueden publicar?
 
@@ -77,9 +96,9 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R11 | Nunca crear subgéneros; proponerlos en el informe | clasificacion | 🟢 cumple |
 | R12 | LLM solo con el plan Pro, sin pagar API | procesos | 🟢 cumple |
 | R13 | Clasificación correcta | clasificacion | 🟢 cumple |
-| R14 | Verificar cada fuente propuesta | fuentes | 🟢 cumple |
+| R14 | Verificar cada fuente propuesta | fuentes | 🔴 no cumple |
 | R15 | 5 fuentes extra por familia | fuentes | 🟡 aviso |
-| R16 | Usar todas las fuentes posibles | fuentes | 🟢 cumple |
+| R16 | Usar todas las fuentes posibles | fuentes | 🔴 no cumple |
 | R17 | Bandcamp ≤ 1 petición / 4 s; MusicBrainz ≤ 1 / s | fuentes | 🟢 cumple |
 | R18 | Captcha o bloqueo: no saltarlo, avisar | fuentes | 🟢 cumple |
 | R19 | Respetar robots.txt | fuentes | 🟢 cumple |
@@ -107,9 +126,9 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | M1 | El informe debe dar: discos por familia y subgénero, % con subgénero, % en Bandcamp, disco | informe | 🟢 cumple |
 | M2 | Subgéneros "frontera" (country-blues, southern-gospel, heartland-rock; melodic-metal, powe | clasificacion | 🟢 cumple |
 | M3 | Un disco puede tener varios subgéneros | clasificacion | 🟢 cumple |
-| M4 | Fuentes concretas de prensa, listados y sellos | fuentes | 🟢 cumple |
+| M4 | Fuentes concretas de prensa, listados y sellos | fuentes | 🔴 no cumple |
 | M5 | Preguntas y explicaciones no técnicas | procesos | ⚫ sin comprobación automática |
-| M6 | Fuentes de r/Music: Pause & Play, Hello Weimar Republic, Bandcamp Daily, Metacritic, AllMu | fuentes | 🟢 cumple |
+| M6 | Fuentes de r/Music: Pause & Play, Hello Weimar Republic, Bandcamp Daily, Metacritic, AllMu | fuentes | 🔴 no cumple |
 | M7 | Repos: albumoftheyearapi, album-of-the-year-analysis, topic "allmusic", radares de Spotify | fuentes | ⚫ sin comprobación automática |
 | M8 | Fuentes de agenda-conciertos: Wikipedia, Wikidata, Discogs, MusicBrainz, Last.fm, ReccoBea | fuentes | ⚫ sin comprobación automática |
 | M9 | Pruebas de concepto saltándose Cloudflare | fuentes | 🟢 cumple |
@@ -200,7 +219,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | P1 | Cargar un año entero (p. ej. 2025) cambiando solo la configuración | procesos | 🟢 cumple |
 | P2 | Recogida semanal automática | procesos | 🟢 cumple |
 | P3 | Auditoría "¿perdemos discos?" cada semana | procesos | 🟢 cumple |
-| P4 | Validación automática del procesamiento | procesos | 🟢 cumple |
+| P4 | Validación automática del procesamiento | procesos | 🟡 aviso |
 | P5 | Estudio del estado del arte repetible | procesos | 🟢 cumple |
 | P7 | Cada disco con sus pruebas por fuente (quién lo anunció, cuándo, con qué fecha) y una conf | procesos | 🟡 aviso |
 | P6 | Webs que bloquean (AOTY, RYM, AllMusic) | procesos | 🟢 cumple |
