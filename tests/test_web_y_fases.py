@@ -178,13 +178,20 @@ def test_mapear_ciclos_en_la_jerarquia_no_cuelgan():
 
 
 def test_pipeline_solo_reanudar_sin_nada_pendiente(tmp_path, monkeypatch):
-    p_estado = tmp_path / "estado.json"
-    monkeypatch.setattr(pipeline, "cargar_config", lambda: {"rutas": {"estado_pipeline": str(p_estado)}})
+    import datetime as dt
+    import pytest
+    p_estado, p_fu = tmp_path / "estado.json", tmp_path / "fuentes.json"
+    p_fu.write_text(json.dumps({"fecha": dt.date.today().isoformat()}))
+    monkeypatch.setattr(pipeline, "cargar_config", lambda: {"rutas": {"estado_pipeline": str(p_estado), "estado_fuentes": str(p_fu)}})
     monkeypatch.setattr(pipeline, "ruta", lambda r: r)
     monkeypatch.setattr(pipeline.subprocess, "run", lambda *a, **k: (_ for _ in ()).throw(AssertionError("no debía ejecutar")))
     assert pipeline.main(["--solo-reanudar"]) == 0
     p_estado.write_text(json.dumps({"modo": "completa", "inicio": "2020-01-01T00:00:00+00:00", "fases": {}}))
     assert pipeline.main(["--solo-reanudar"]) == 0        # caducada: tampoco
+    # 5-dic: si la última recogida tiene más de 7 días (GitHub no lanzó la del sábado), la revisión diaria la hace
+    p_fu.write_text(json.dumps({"fecha": (dt.date.today() - dt.timedelta(days=8)).isoformat()}))
+    with pytest.raises(AssertionError, match="no debía ejecutar"):
+        pipeline.main(["--solo-reanudar"])
 
 
 def test_pipeline_desde_una_fase(tmp_path, monkeypatch):
