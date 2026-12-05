@@ -65,3 +65,12 @@ def test_la_puerta_de_publicacion_usa_fases_que_existen():
     fases = yaml.safe_load(open(RAIZ + "/data/requisitos.yaml", encoding="utf-8"))["fases"]
     cfg = yaml.safe_load(open(RAIZ + "/data/config.yaml", encoding="utf-8"))["publicacion"]
     assert set(cfg["fases"]) <= set(fases)
+
+
+def test_unir_main_resuelve_solo_datos_generados():
+    from scraper.unir_main import clasificar_conflictos
+    pat = yaml.safe_load(open(RAIZ + "/data/config.yaml", encoding="utf-8"))["publicacion"]["datos_de_la_rama"]
+    sol, reales = clasificar_conflictos(["data/validacion.json", "docs/estado.md", "site/data/anio/2026.json", "data/cache/musicbrainz.json",
+                                         "scraper/web.py", "site/app.js", "data/config.yaml", "data/requisitos.yaml"], pat)
+    assert "data/validacion.json" in sol and "site/data/anio/2026.json" in sol and "docs/estado.md" in sol
+    assert set(reales) == {"scraper/web.py", "site/app.js", "data/config.yaml", "data/requisitos.yaml"}   # configuración y código: a mano

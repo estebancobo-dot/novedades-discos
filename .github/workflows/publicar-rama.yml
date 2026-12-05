@@ -43,17 +43,18 @@ jobs:
           terminada=$(python3 -c "import json;print(json.load(open('data/estado_pipeline.json')).get('terminada', True))" 2>/dev/null || echo True)
           echo "Commits por delante de main: $n · proceso de datos terminado: $terminada"
           if [ "$n" = "0" ] || [ "$terminada" != "True" ]; then echo "listo=no" >> "$GITHUB_OUTPUT"; else echo "listo=si" >> "$GITHUB_OUTPUT"; fi
-      - name: "Unir main en la rama (si hay conflictos, se para y lo resuelve una sesión)"
-        if: steps.previo.outputs.listo == 'si'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git merge origin/main --no-edit || { echo "::error::Conflictos al unir main en $RAMA"; git diff --name-only --diff-filter=U | head -20; exit 1; }
       - uses: actions/setup-python@v5
         if: steps.previo.outputs.listo == 'si'
         with:
           python-version: "3.12"
           cache: pip
+      - name: "Unir main en la rama (los datos generados los gana la rama; un conflicto en código para y lo resuelve una sesión)"
+        if: steps.previo.outputs.listo == 'si'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          pip install -r requirements.txt
+          python -m scraper.unir_main
       - uses: actions/setup-node@v4
         if: steps.previo.outputs.listo == 'si'
         with: {node-version: "22"}
