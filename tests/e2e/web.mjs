@@ -1108,6 +1108,26 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(r.cambian.length === 0 && r.con > 4, `ninguna portada pasa de un disco a otro al cargar (${r.con} imágenes vigiladas${r.cambian.length ? '; cambian: ' + r.cambian.join(', ') : ''})`, 'X16');
   await ctx.close();
 }
+// X19: la ficha cabe en el ancho de la pantalla y sus reseñas tienen margen a los dos lados (antes tocaban el borde derecho)
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(BASE, { waitUntil: 'networkidle' });
+  await p.waitForSelector('.tarjeta');
+  await p.locator('.tarjeta:has(.nota-caja)').first().click();
+  await p.waitForSelector('#ficha .resena-tarjeta', { timeout: 8000 }).catch(() => {});
+  await p.waitForTimeout(500);
+  // se fuerza el caso peor: una reseña con una palabra larguísima (un título con barras o una dirección) no debe ensanchar la ficha
+  await p.evaluate(() => { const t = document.querySelector('#ficha .resena-tarjeta:not([hidden])'); (t.lastElementChild || t).insertAdjacentHTML('beforeend', '<p class="frase">' + 'x'.repeat(300) + '</p>'); });
+  await p.waitForTimeout(300);
+  const f = await p.evaluate(() => { const W = innerWidth, c = [...document.querySelectorAll('#ficha .resena-tarjeta')].filter(e => e.getBoundingClientRect().width > 0);
+    return { n: c.length, margen: c.length ? Math.round(W - Math.max(...c.map(e => e.getBoundingClientRect().right))) : -1, izq: c.length ? Math.round(Math.min(...c.map(e => e.getBoundingClientRect().left))) : -1,
+      sobra: document.querySelector('#ficha').scrollWidth - document.querySelector('#ficha').clientWidth,
+      atras: document.querySelector('#ficha .volver svg path')?.getAttribute('d') || '', nav: !!document.querySelector('#ficha .f-nav') }; });
+  comprobar(f.n > 0 && f.margen >= 8 && f.izq >= 8 && f.sobra <= 0, `ficha dentro del ancho: ${f.n} reseñas con margen ${f.izq} px a la izquierda y ${f.margen} px a la derecha, sin desplazamiento lateral (sobran ${f.sobra} px)`, 'X19');
+  comprobar(/H5|12H/.test(f.atras) || !f.nav, '«volver» es una flecha (←) distinta de anterior/siguiente (‹ ›)', 'X19');
+  await ctx.close();
+}
 // X17: «Limpiar» deja todo como al entrar (también el orden y Destacados)
 {
   const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });

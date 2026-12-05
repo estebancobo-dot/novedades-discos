@@ -1235,7 +1235,7 @@ async function abrirFicha(id) {
   const pos = NAV_FICHA.indexOf(d.id);
   // W9 (X4): el disco es una página: barra superior con «←», el título y anterior / siguiente
   dlg.innerHTML = `<div class="f-barra">
-      <button class="f-cerrar volver" aria-label="${t("nav.atras")}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="f-cerrar volver" aria-label="${t("nav.atras")}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <span class="f-barra-titulo">${esc(d.titulo)}</span>
       ${pos >= 0 ? `<div class="f-nav"><button id="fAnterior" aria-label="${t("ficha.anterior")}" title="${t("ficha.anterior")}"${pos > 0 ? "" : " disabled"}>‹</button><button id="fSiguiente" aria-label="${t("ficha.siguiente")}" title="${t("ficha.siguiente")}"${pos < NAV_FICHA.length - 1 ? "" : " disabled"}>›</button></div>` : ""}
     </div>

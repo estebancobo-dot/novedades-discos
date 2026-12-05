@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-05T18:07:12+00:00",
+ "fecha": "2026-12-05T18:28:28+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -42,7 +42,7 @@
    "ok": 5
   },
   "web": {
-   "ok": 112,
+   "ok": 113,
    "sin_comprobar": 2,
    "aviso": 2
   }
@@ -1564,6 +1564,14 @@
    "comprobaciones": [
     "web:X18"
    ]
+  },
+  "X19": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "La ficha del disco cabe en la pantalla: las reseñas tienen margen a los dos lados, sin desplazamiento lateral, y «volver» (←) no se confunde con anterior/siguiente (‹ ›)",
+   "comprobaciones": [
+    "web:X19"
+   ]
   }
  },
  "comprobaciones": {
@@ -2324,14 +2332,14 @@
    "lista": true
   },
   "W11": {
-   "total": 4,
-   "ok": 4,
+   "total": 5,
+   "ok": 5,
    "faltan": [],
    "lista": true
   }
  },
  "totales": {
-  "ok": 174,
+  "ok": 175,
   "sin_datos": 1,
   "aviso": 4,
   "sin_comprobar": 8,

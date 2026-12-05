@@ -19,9 +19,9 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
-| web | 112 | 2 | 0 | 0 | 2 |
+| web | 113 | 2 | 0 | 0 | 2 |
 
-**Total: 189 requisitos** · cumplen 174 · aviso 4 · no cumplen 2 · sin datos 1 · sin comprobación 8
+**Total: 190 requisitos** · cumplen 175 · aviso 4 · no cumplen 2 · sin datos 1 · sin comprobación 8
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -155,7 +155,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W8 | 🟢 18 de 18 | — |
 | W9 | 🟢 9 de 9 | — |
 | W10 | 🟢 7 de 7 | — |
-| W11 | 🟢 4 de 4 | — |
+| W11 | 🟢 5 de 5 | — |
 
 ## Todos los requisitos
 
@@ -350,3 +350,4 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X16 | Al cargar, ninguna tarjeta enseña la portada de otro disco (la portada de cada disco no ca | web | 🟢 cumple |
 | X17 | «Limpiar» en Filtros deja todo como al entrar: también el orden y Destacados | web | 🟢 cumple |
 | X18 | La hoja de Filtros tiene aire entre sus bloques (≥ 8 px entre etiqueta y lo de encima): na | web | 🟢 cumple |
+| X19 | La ficha del disco cabe en la pantalla: las reseñas tienen margen a los dos lados, sin des | web | 🟢 cumple |

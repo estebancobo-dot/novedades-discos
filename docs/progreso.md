@@ -251,4 +251,11 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
     **Sin arreglar todavía (pendiente)**: (a) 358 portadas dependen de Cover Art Archive (redirecciones, 1,2–1,7 s) y 262 discos no tienen
     portada: copiar miniaturas a `site/` en la fase web; (b) «Sin subgénero» tiene 535 discos; (c) con un filtro, la portada agrupa por
     semana («La semana pasada · 2 discos») aunque el botón diga «Ver 187»: pensar una vista de resultados plana al filtrar.
+22. **Revisión de todas las pantallas (5-dic, tras «yo no la he visto entera»)**: capturas y lectura de Novedades, Lo mejor, Próximos, Mi música,
+    ficha y artista (móvil). Nuevo fallo (X19): en la ficha las reseñas llegaban al borde derecho (una palabra larga ensanchaba la columna;
+    ahora `minmax(0,1fr)` + `overflow-wrap`) y la barra tenía dos «‹» seguidos (volver y anterior): ahora «←» y un grupo «‹ ›».
+    **Cómo se valida desde ahora (regla del usuario: no basta el semáforo)**: cada queja visible se convierte en una prueba que falla con la
+    versión anterior de la web (se comprueba ejecutándola contra `git show HEAD:site/…`) y pasa con la nueva; además se mira la captura de
+    cada pantalla y se envía al usuario. **Datos vistos y sin arreglar**: «Crock of Hits» (The Darkness, recopilatorio) está publicado aunque
+    `data/revision_descartes.csv` dice que se descarta; 262 discos sin portada (círculo gris); «Sin subgénero» 535.
 

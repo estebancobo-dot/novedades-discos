@@ -682,3 +682,11 @@ dialog.leyenda .interes i { width: 8px; height: 8px; }
 .abre-leyenda { display: inline-block; margin: 0 0 6px; padding: 6px 2px; }
 .sub-semana { margin: -4px 0 6px; }
 .espera-idioma .cab, .espera-idioma .secciones { visibility: hidden; }
+/* W11: reseñas de la ficha dentro del ancho (las tarjetas llegaban al borde derecho: un texto largo ensanchaba la columna) */
+.resenas { grid-template-columns: minmax(0, 1fr); }
+.resena-tarjeta { min-width: 0; box-sizing: border-box; overflow-wrap: anywhere; }
+.resena-tarjeta > * { min-width: 0; }
+/* «←» (volver) y «‹ ›» (anterior / siguiente) no se parecen: los dos chevrones forman un grupo con borde */
+.f-nav { display: inline-flex; border: 1px solid var(--linea); border-radius: 999px; overflow: hidden; }
+.f-nav button { min-width: 44px; }
+.f-nav button + button { border-left: 1px solid var(--linea); }

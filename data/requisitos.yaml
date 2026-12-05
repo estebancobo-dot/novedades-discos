@@ -19,7 +19,7 @@ fases:
   W8: [U1, U2, U3, U4, U5, U6, U7, U8, U9, U10, R39, B6, E5, E10, I5, I6, E11, E12]
   W9: [X1, X2, X3, X4, X5, X6, X7, X8, X9]          # navegación y usabilidad (docs/ux-navegacion.md, 4-dic)
   W10: [X10, X11, X12, X13, X14, R42, C21]          # móvil Android y discos conocidos primero (peticiones del 4-dic)
-  W11: [X15, X16, X17, X18]                              # quejas del 5-dic: idioma, portadas equivocadas y «Limpiar»
+  W11: [X15, X16, X17, X18, X19]                              # quejas del 5-dic: idioma, portadas equivocadas y «Limpiar»
 requisitos:
 - id: R1
   texto: Web de novedades de country/americana/folk y hard rock/AOR
@@ -1175,3 +1175,9 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X18
+- id: X19
+  texto: 'La ficha del disco cabe en la pantalla: las reseñas tienen margen a los dos lados, sin desplazamiento lateral, y «volver» (←) no se confunde con anterior/siguiente (‹ ›)'
+  origen: data/peticiones.yaml (Q082)
+  capa: web
+  comprobaciones:
+  - web:X19
