@@ -6,6 +6,16 @@ valida** (criterio comprobable), **quién** la hace y **estado**. Actualizado el
 **Plan único.** Incluye los requisitos de datos (`docs/requisitos.md`), los de la web y los procesos
 (`docs/requisitos-web.md`, IDs A–K y P) y el estudio del estado del arte (`docs/estado-del-arte/README.md`).
 
+## Estado (5-dic-2026)
+
+El estado al día de **cada petición del chat** está en `docs/validacion.md` («Tus peticiones»), calculado solo a partir
+de sus requisitos: 72 peticiones, 58 cumplidas, 13 pendientes y 1 rechazada por una regla del usuario (saltarse
+Cloudflare). Requisitos: 168 de 183 en verde, 4 en rojo (discos famosos 91 % de 95 %, discos que faltan, reseñas por
+mes, géneros para discos hasta reclasificar), 2 avisos (fuentes por familia, confianza por fuente), 1 sin datos todavía
+(críticas de discos conocidos) y 8 sin comprobación automática (preguntas ya contestadas: Tidal, repositorios,
+fuentes de la agenda, explicaciones sin jerga, plan antes de programar; y C20/F8). Fases de la web: W1–W6, W8–W10
+completas; W7 8 de 9.
+
 ## Lo que se hizo a mano y cómo queda automático
 
 | Trabajo hecho en el chat | Qué queda | ¿Se repite solo? |
@@ -45,9 +55,10 @@ Action lo marca en rojo y no publica en silencio.
 | W4 | Portadas al 95 %; años por plantilla (cargar 2025 = cambiar un número) | J1, P1 | ✅ 30-nov (`validar --fase W4`: 2 de 2; portadas 95,0 %) |
 | W5 | Artista, seguir, escuchados, favoritos | D1, D4, G2–G4 | ✅ 29-nov (`validar --fase W5`: 5 de 5) |
 | W6 | Canciones, más del artista, semana / 30 / 90 días, tabla ordenable | C10, C11, E1, E9, J3 | ✅ 5 de 5 (29-nov) |
-| W7 | Extras | D2, D3, E4, C9, C20, F6, F8, J4–J6 | ❌ |
+| W7 | Extras | D2, D3, E4, C9, F6, F8, J4–J6 (C20 fuera, decidido por el usuario) | ⏳ 8 de 9: falta F8 «tal día como hoy», que necesita otro año cargado (P1) |
 | W8 | Usabilidad y velocidad (revisión del 29-nov) | U1–U10, R39, B6, E5, E10, I5, I6 | ✅ 29-nov (`validar --fase W8`: 18 de 18) |
-| W9 | Navegación y usabilidad (estudio con fuentes, 4-dic) | X1–X9 | ✅ 4-dic en la rama (`validar --fase W9`: 9 de 9) |
+| W9 | Navegación y usabilidad (estudio con fuentes, 4-dic) | X1–X9 | ✅ publicada (#26, 4-dic): 9 de 9 |
+| W10 | Móvil Android (Pixel 9) y discos conocidos primero (peticiones del 4-dic) | X10–X14, R42, C21 | ✅ 7 de 7 en la rama; se publica con la reclasificación |
 
 **Orden:** V1–V8 y W1 a la vez → W2 → W3 → W4 → W5 → W6 → W7. Cada fase de la web se enseña con capturas
 del móvil antes de publicarse.
@@ -146,7 +157,7 @@ Blues por una etiqueta de MusicBrainz; Kontrast – *Imperium – Proteus* se tr
 | ID | Tarea | Cómo se validó |
 |---|---|---|
 | H1 | Fuentes verificadas (≈70) y documentadas | Cada una probada con el robot real (`docs/fuentes.md`) |
-| H2 | Taxonomía de 8 familias, alias y mapeo de etiquetas | Prueba de coherencia; clasificación de 5 meses (76 %) |
+| H2 | Taxonomía con alias y mapeo de etiquetas; desde el 5-dic, **pensada para discos** (9 familias, 54 subgéneros, aprobada por el usuario) | Prueba de coherencia; `taxonomia_util` (≥ 10 discos por subgénero, ninguna familia > 30 %); `docs/taxonomia.md` |
 | H3 | Web: cuadrícula, ficha, filtros, Mi lista, orden, calendario, lo mejor, RSS, .ics, app instalable | 50 comprobaciones en navegador (móvil y escritorio) |
 | H4 | Robustez: reanudar, lecturas guardadas, escrituras atómicas, 429, fuentes que fallan | Pruebas unitarias y de extremo a extremo |
 | H5 | Pruebas en GitHub en cada envío (cobertura ≥ 70 %, accesibilidad WCAG 2.1 AA) | Ejecuciones en verde en GitHub |

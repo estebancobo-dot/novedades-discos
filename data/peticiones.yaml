@@ -94,4 +94,4 @@ peticiones:
   - {id: Q073, mensaje: 88, fecha: 2026-12-05, pide: "Adelante con la propuesta de géneros tal cual (y de dónde la he sacado)", requisitos: [R48, R46]}
 
 # Mensajes que no piden nada nuevo (preguntas de estado, confirmaciones o permisos): no generan petición.
-mensajes_sin_peticion: [5, 7, 12, 18, 19, 20, 21, 28, 35, 37, 38, 39, 40, 41, 50, 60, 61, 64, 65, 66, 68, 69, 70, 71, 72, 75, 78, 79, 84, 87]   # 87 (5-dic): pregunta qué pasa si baja el modelo a Sonnet o el esfuerzo a medio
+mensajes_sin_peticion: [5, 7, 12, 18, 19, 20, 21, 28, 35, 37, 38, 39, 40, 41, 50, 60, 61, 64, 65, 66, 68, 69, 70, 71, 72, 75, 78, 79, 84, 87, 89]   # 87: qué pasa si baja el modelo; 89: qué está hecho y qué queda del plan y si todo es automático (respuesta: docs/plan.md «Estado»)
