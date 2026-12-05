@@ -259,3 +259,7 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
     cada pantalla y se envía al usuario. **Datos vistos y sin arreglar**: «Crock of Hits» (The Darkness, recopilatorio) está publicado aunque
     `data/revision_descartes.csv` dice que se descarta; 262 discos sin portada (círculo gris); «Sin subgénero» 535.
 
+23. **Fusión automática y puerta (5-dic)**: `publicar-rama.yml` ahora usa `scraper/unir_main.py` (resuelve solo los conflictos de datos generados).
+    Orden de la vista previa y de la app igualados por `id` (portadas equivocadas). `validar --puerta` abierta: `sin_secretos` ignora ficheros
+    que git lista pero ya no existen; las claves `pais.XW/XE` se reconocen como prefijo dinámico. **Siguiente**: comprobar el PR automático
+    (¿«Allow GitHub Actions to create pull requests» activado?), miniaturas propias, vista plana al filtrar, R44, K3–K6.

@@ -519,9 +519,10 @@ _RX_LIGERA = re.compile(r"dzcdn\.net|coverartarchive\.org|bcbits\.com|mzstatic\.
 def _orden_semana(d: dict) -> tuple:
     """Orden de cada semana (igual que ordenFama en site/app.js, R42): más puntos de fama primero; dentro de cada
     nivel, con portada antes, por fama, las portadas de tamaño de tarjeta antes que las grandes (la primera imagen
-    llega antes), más reseñas y artista."""
+    llega antes), más reseñas y, para desempatar, el id (igual en Python y en JavaScript: antes era el nombre del
+    artista, que Python y localeCompare ordenan distinto y hacía que la previa de la página no coincidiera con la web)."""
     return (-(d.get("interes") or 0), not d.get("portada"), -(d.get("fama") or 0),
-            not _RX_LIGERA.search(d.get("portada") or ""), -len(d.get("resenas", [])), d["artista"])
+            not _RX_LIGERA.search(d.get("portada") or ""), -len(d.get("resenas", [])), d["id"])
 
 
 def _previa_portada(base: str, discos: list[dict], hoy: str, n: int = 6) -> None:
