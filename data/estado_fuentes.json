@@ -2,7 +2,7 @@
  "fecha": "2026-11-29",
  "ventana": [
   "2026-01-01",
-  "2027-06-04"
+  "2027-06-05"
  ],
  "fuentes": {
   "scm_radar": {
@@ -91,9 +91,9 @@
    "familia": "country",
    "rol": "resena",
    "estado": "ok",
-   "detalle": "(lectura guardada)",
-   "paginas": 1,
-   "items": 5
+   "detalle": "",
+   "paginas": 24,
+   "items": 142
   },
   "klof": {
    "nombre": "KLOF Mag (antes Folk Radio UK)",
@@ -103,17 +103,17 @@
    "estado": "ok",
    "detalle": "",
    "paginas": 57,
-   "items": 252
+   "items": 250
   },
   "glide": {
    "nombre": "Glide Magazine",
    "web": "https://glidemagazine.com",
    "familia": "country",
    "rol": "resena",
-   "estado": "ok",
-   "detalle": "(lectura guardada)",
+   "estado": "vacia",
+   "detalle": "",
    "paginas": 1,
-   "items": 2
+   "items": 0
   },
   "americanahighways": {
    "nombre": "Americana Highways",
@@ -121,7 +121,7 @@
    "familia": "country",
    "rol": "resena",
    "estado": "ok",
-   "detalle": "",
+   "detalle": "(lectura guardada)",
    "paginas": 92,
    "items": 526
   },
@@ -217,13 +217,13 @@
   },
   "wikipedia": {
    "nombre": "Wikipedia – List of albums",
-   "web": "https://en.wikipedia.org/wiki/List_of_2026_albums",
+   "web": "https://en.wikipedia.org/wiki/Lists_of_albums",
    "familia": "todas",
    "rol": "listado",
    "estado": "ok",
-   "detalle": "https://en.wikipedia.org/wiki/List_of_2027_albums_(January%E2%80%93June) → HTTP 404; (lectura guardada)",
-   "paginas": 3,
-   "items": 1743
+   "detalle": "https://en.wikipedia.org/wiki/List_of_2027_albums_(January%E2%80%93June) → HTTP 404; https://en.wikipedia.org/wiki/List_of_2027_albums_(July%E2%80%93December) → HTTP 404;",
+   "paginas": 4,
+   "items": 1791
   },
   "pitchfork_proximos": {
    "nombre": "Pitchfork – guía de próximos discos",
@@ -411,9 +411,9 @@
    "familia": "todas",
    "rol": "listado",
    "estado": "ok",
-   "detalle": "3125 artistas consultados (lectura guardada)",
-   "paginas": 1000,
-   "items": 967
+   "detalle": "3256 artistas consultados y 3000 relacionados (vecinos) (lectura guardada)",
+   "paginas": 11808,
+   "items": 4572
   },
   "newwest": {
    "nombre": "New West Records – Recent Releases",
@@ -707,21 +707,21 @@
   }
  },
  "musicbrainz": {
-  "consultas": 816,
+  "consultas": 286,
   "bloqueado": null
  },
  "bandcamp": {
-  "paginas": 62,
+  "paginas": 372,
   "bloqueado": null
  },
- "peticiones": 2735,
+ "peticiones": 637,
  "hosts_bloqueados": {
   "louderthanwar.com": "louderthanwar.com: página de verificación (/.well-known/sgcaptcha/)",
   "americana-uk.com": "americana-uk.com: cabecera cf-mitigated: challenge"
  },
  "menciones": {
-  "total": 4004,
-  "sin_pareja": 3207
+  "total": 130,
+  "sin_pareja": 54
  },
- "fecha_lectura_parcial": "2026-12-04"
+ "fecha_lectura_parcial": "2026-12-05"
 }
