@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-04T23:00:47+00:00",
+ "fecha": "2026-12-05T07:02:08+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -9,7 +9,7 @@
   },
   "datos": {
    "ok": 8,
-   "fallo": 1,
+   "fallo": 2,
    "sin_datos": 1
   },
   "descubrimiento": {
@@ -1444,6 +1444,14 @@
     "doc_proceso_datos"
    ]
   },
+  "R48": {
+   "estado": "fallo",
+   "capa": "datos",
+   "texto": "Géneros pensados para discos nuevos, no copiados de la agenda de conciertos: cada subgénero con ≥ 10 discos y ninguna familia con más del 30 % (propuesta en data/taxonomia_propuesta.yaml; la decide el usuario)",
+   "comprobaciones": [
+    "taxonomia_util"
+   ]
+  },
   "P8": {
    "estado": "ok",
    "capa": "procesos",
@@ -1632,12 +1640,13 @@
   },
   "acuerdo_wikipedia": {
    "estado": "ok",
-   "valor": 98.1,
-   "detalle": "154 de 157 discos con la familia que indica Wikipedia; mínimo 85.0 %",
+   "valor": 97.5,
+   "detalle": "157 de 161 discos con la familia que indica Wikipedia; mínimo 85.0 %",
    "ejemplos": [
-    "Steve Lacy – Oh yeah?: Wikipedia «Rock, R&B, experimental», aquí ['indiepop', 'rockmetal']",
     "The Damned – Not Like Everybody Else: Wikipedia «Rock», aquí ['punkgarage', 'rockmetal']",
-    "Yonaka – Until You’re Satisfied: Wikipedia «Rock», aquí ['indiepop', 'rockmetal']"
+    "Lala Lala – Heaven 2: Wikipedia «Synth-pop», aquí ['indiepop', 'rockmetal']",
+    "Yonaka – Until You’re Satisfied: Wikipedia «Rock», aquí ['indiepop', 'rockmetal']",
+    "Steve Lacy – Oh yeah?: Wikipedia «Rock, R&B, experimental», aquí ['indiepop', 'rockmetal']"
    ]
   },
   "fuentes_estado": {
@@ -1857,7 +1866,7 @@
   },
   "capturas_al_dia": {
    "estado": "ok",
-   "valor": 0.1,
+   "valor": 0.3,
    "detalle": "días desde las capturas más antiguas (máximo 8)",
    "ejemplos": []
   },
@@ -1887,7 +1896,7 @@
   },
   "pruebas_existentes": {
    "estado": "ok",
-   "valor": 143,
+   "valor": 144,
    "detalle": "pruebas unitarias y de extremo a extremo",
    "ejemplos": []
   },
@@ -2068,7 +2077,7 @@
   },
   "validacion_automatica": {
    "estado": "ok",
-   "valor": 65,
+   "valor": 66,
    "detalle": "comprobaciones automáticas en scraper/validar.py",
    "ejemplos": []
   },
@@ -2091,14 +2100,14 @@
   },
   "peticiones_registradas": {
    "estado": "ok",
-   "valor": 71,
-   "detalle": "71 peticiones de 85 mensajes; todas con requisito",
+   "valor": 72,
+   "detalle": "72 peticiones de 86 mensajes; todas con requisito",
    "ejemplos": []
   },
   "datos_al_dia": {
    "estado": "ok",
-   "valor": 0,
-   "detalle": "última recogida de todas las fuentes el 2026-12-04 (hace 0 días; máximo 8)",
+   "valor": 6,
+   "detalle": "última recogida de todas las fuentes el 2026-11-29 (hace 6 días; máximo 8)",
    "ejemplos": []
   },
   "doc_taxonomia": {
@@ -2154,6 +2163,26 @@
     "Miranda Lambert – Songline",
     "henry o henry – Apocrypha",
     "Bob Catley – Far Away... Live in Concert"
+   ]
+  },
+  "taxonomia_util": {
+   "estado": "fallo",
+   "valor": {
+    "subgeneros_pocos": 69,
+    "familias_grandes": 2
+   },
+   "detalle": "69 de 156 subgéneros con pocos discos; familias demasiado grandes: country, rockmetal (propuesta en docs/taxonomia-propuesta.md)",
+   "ejemplos": [
+    "familia con más del 30 %: country (1316 de 3877)",
+    "familia con más del 30 %: rockmetal (1840 de 3877)",
+    "subgénero con menos de 10 discos: 80s-hard-rock (1)",
+    "subgénero con menos de 10 discos: acid-rock (4)",
+    "subgénero con menos de 10 discos: arena-rock (2)",
+    "subgénero con menos de 10 discos: bakersfield (0)",
+    "subgénero con menos de 10 discos: beat (0)",
+    "subgénero con menos de 10 discos: boogie-woogie (1)",
+    "subgénero con menos de 10 discos: cantautor (0)",
+    "subgénero con menos de 10 discos: chicago-blues (4)"
    ]
   }
  },
@@ -2225,13 +2254,13 @@
   "ok": 168,
   "aviso": 2,
   "sin_comprobar": 8,
-  "fallo": 3,
+  "fallo": 4,
   "sin_datos": 1
  },
  "peticiones": {
-  "total": 71,
+  "total": 72,
   "cumplida": 58,
-  "pendiente": 12,
+  "pendiente": 13,
   "rechazada": 1,
   "lista": [
    {
@@ -2757,28 +2786,17 @@
     "pide": "Todo lo del chat grabado en tareas validadas; proceso automático y que no dependa del chat",
     "estado": "cumplida",
     "faltan": []
+   },
+   {
+    "id": "Q072",
+    "mensaje": 86,
+    "pide": "¿Tiene sentido para discos el árbol de géneros sacado de la agenda de conciertos? Quiero esos géneros o parecidos, pero la taxonomía puede ser completamente diferente (y el estado de todo)",
+    "estado": "pendiente",
+    "faltan": [
+     "R48"
+    ]
    }
   ]
  },
- "avisos_historial": [
-  "fuente «americanauk»: 385 → 0",
-  "fuente «twangville»: 82 → 146",
-  "fuente «klof»: 129 → 252",
-  "fuente «americanahighways»: 241 → 526",
-  "fuente «getreadytorock»: 190 → 288",
-  "fuente «metalplanet»: 54 → 116",
-  "fuente «louder»: 120 → 4000",
-  "fuente «bluesrockreview»: 55 → 102",
-  "motivo «EP»: 185 → 5",
-  "motivo «EP según MusicBrainz»: 108 → 11",
-  "motivo «SINGLE según MusicBrainz»: 20 → 1",
-  "motivo «fuera de la ventana»: 157 → 19",
-  "motivo «idioma deu»: 22 → 2",
-  "motivo «idioma jpn»: 29 → 1",
-  "motivo «no es nuevo»: 474 → 63",
-  "motivo «no es un disco de un artista»: 40 → 6",
-  "motivo «reedición o formato especial»: 296 → 15",
-  "motivo «tipo excluido»: 106 → 12",
-  "fuente «americanauk» ha dejado de dar discos (385 → 0)"
- ]
+ "avisos_historial": []
 }

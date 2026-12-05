@@ -1,4 +1,4 @@
-# Validación automática · 2026-12-04
+# Validación automática · 2026-12-05
 
 Generado por `python -m scraper.validar` (cada semana en la Action). Cada requisito de `data/requisitos.yaml` se comprueba solo, con los datos; nada se revisa a mano.
 
@@ -10,7 +10,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 |---|---:|---:|---:|---:|---:|
 | alcance | 1 | 0 | 0 | 0 | 0 |
 | clasificacion | 7 | 0 | 0 | 0 | 0 |
-| datos | 8 | 0 | 1 | 1 | 0 |
+| datos | 8 | 0 | 2 | 1 | 0 |
 | descubrimiento | 2 | 0 | 2 | 0 | 0 |
 | estudio | 2 | 0 | 0 | 0 | 0 |
 | fuentes | 12 | 1 | 0 | 0 | 4 |
@@ -21,29 +21,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | validacion | 5 | 0 | 0 | 0 | 0 |
 | web | 110 | 0 | 0 | 0 | 2 |
 
-**Total: 182 requisitos** · cumplen 168 · aviso 2 · no cumplen 3 · sin datos 1 · sin comprobación 8
-
-## Cambios bruscos frente a la ejecución anterior
-
-- fuente «americanauk»: 385 → 0
-- fuente «twangville»: 82 → 146
-- fuente «klof»: 129 → 252
-- fuente «americanahighways»: 241 → 526
-- fuente «getreadytorock»: 190 → 288
-- fuente «metalplanet»: 54 → 116
-- fuente «louder»: 120 → 4000
-- fuente «bluesrockreview»: 55 → 102
-- motivo «EP»: 185 → 5
-- motivo «EP según MusicBrainz»: 108 → 11
-- motivo «SINGLE según MusicBrainz»: 20 → 1
-- motivo «fuera de la ventana»: 157 → 19
-- motivo «idioma deu»: 22 → 2
-- motivo «idioma jpn»: 29 → 1
-- motivo «no es nuevo»: 474 → 63
-- motivo «no es un disco de un artista»: 40 → 6
-- motivo «reedición o formato especial»: 296 → 15
-- motivo «tipo excluido»: 106 → 12
-- fuente «americanauk» ha dejado de dar discos (385 → 0)
+**Total: 183 requisitos** · cumplen 168 · aviso 2 · no cumplen 4 · sin datos 1 · sin comprobación 8
 
 ## Comprobaciones que fallan o avisan
 
@@ -61,6 +39,12 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 - 🔴 **perdidos_reportados**: 1 de 3 en la web; 0 con causa apuntada — 1
     - Caitlyn Smith – Peace in My Mind
     - Zeitgeist – These Colours
+- 🔴 **taxonomia_util**: 69 de 156 subgéneros con pocos discos; familias demasiado grandes: country, rockmetal (propuesta en docs/taxonomia-propuesta.md) — subgeneros_pocos 69, familias_grandes 2
+    - familia con más del 30 %: country (1316 de 3877)
+    - familia con más del 30 %: rockmetal (1840 de 3877)
+    - subgénero con menos de 10 discos: 80s-hard-rock (1)
+    - subgénero con menos de 10 discos: acid-rock (4)
+    - subgénero con menos de 10 discos: arena-rock (2)
 - 🟡 **fuentes_por_familia**: fuentes especializadas por familia (mínimo 5; además cuentan las generales y los radares) — country 21, hardrock 17, rockmetal 4, blues 5, punkgarage 1, indiepop 1, synthdark 4
     - rockmetal: 4
     - punkgarage: 1
@@ -71,7 +55,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**71 peticiones** sacadas del chat · cumplidas 58 · pendientes 12 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
+**72 peticiones** sacadas del chat · cumplidas 58 · pendientes 13 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
 
 | Petición | Mensaje | Qué pediste | Estado | Requisitos que faltan |
 |---|---:|---|---|---|
@@ -87,6 +71,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q062 | — | ¿Cómo haces las críticas? Ella Langley – Dandelion es muy famoso y no tiene ninguna (mensaje con capturas) | 🔴 pendiente | R45 |
 | Q066 | 85 | Demasiados discos al azar y nada famosos; faltan los importantes de artistas de éxito, en todos los estilos | 🔴 pendiente | R43 |
 | Q068 | 85 | Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados | 🔴 pendiente | P7 |
+| Q072 | 86 | ¿Tiene sentido para discos el árbol de géneros sacado de la agenda de conciertos? Quiero esos géneros o pareci | 🔴 pendiente | R48 |
 | Q025 | 10 | Pruebas de concepto saltándose Cloudflare con otras apps | ⛔ rechazada | La regla del propio usuario (mensaje 1 y CLAUDE.md) es no saltarse captchas ni b |
 | Q001 | 1 | Web de novedades de country/americana/folk y hard rock/AOR, solo discos en inglés | 🟢 cumplida | — |
 | Q002 | 1 | Mejor que el mercado frente a AOTY y la prensa: más discos, antes y con el subgénero correcto; si no, decirlo | 🟢 cumplida | — |
@@ -342,6 +327,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R45 | Los discos conocidos tienen sus críticas (≥ 3 reseñas en el 90 % de los que tienen nota de | datos | ⚪ sin datos todavía |
 | R46 | Decisiones de géneros y subgéneros explicadas (de dónde sale cada familia y cada regla) en | datos | 🟢 cumple |
 | R47 | Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados, | procesos | 🟢 cumple |
+| R48 | Géneros pensados para discos nuevos, no copiados de la agenda de conciertos: cada subgéner | datos | 🔴 no cumple |
 | P8 | Los discos de cada semana entran solos y a tiempo (la última recogida tiene ≤ 8 días) | procesos | 🟢 cumple |
 | P9 | Todas las peticiones del chat apuntadas con sus requisitos; su estado se calcula solo (dat | procesos | 🟢 cumple |
 | C21 | Cada canción de la ficha enlaza a su página (Deezer) | web | 🟢 cumple |
