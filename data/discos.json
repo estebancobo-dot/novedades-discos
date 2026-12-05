@@ -540556,9 +540556,11 @@
   "estado": "publicado",
   "sello": "Does Are",
   "familias": [
+   "indiepop",
    "rock"
   ],
   "subgeneros": [
+   "pop-rock",
    "psychedelic-rock"
   ],
   "etiquetas_originales": [],
@@ -543766,10 +543768,14 @@
   "estado": "publicado",
   "sello": "epic label",
   "familias": [
-   "indiepop"
+   "indiepop",
+   "punkgarage"
   ],
   "subgeneros": [
-   "indie-rock"
+   "indie-rock",
+   "punk",
+   "garage-rock",
+   "post-hardcore"
   ],
   "etiquetas_originales": [],
   "descripciones": [

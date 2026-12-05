@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-05T12:11:23+00:00",
+ "fecha": "2026-12-05T12:24:56+00:00",
  "referencias": {
   "metacritic": {
    "nombre": "Metacritic – All New Music by Release Date",
@@ -702,11 +702,7 @@
       "whattomakeofthesemortalhands"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "generos": [
-      "death industrial",
-      "post-industrial"
-     ],
-     "resultado": "perdido"
+     "resultado": "en_web"
     },
     {
      "artista": "michael kiwanuka",
@@ -1105,8 +1101,8 @@
       "lindashead"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "descartado",
+     "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía"
     },
     {
      "artista": "johnny marr",
@@ -1601,12 +1597,12 @@
     }
    ],
    "resumen": {
-    "sin_genero": 5,
-    "en_web": 112,
+    "sin_genero": 4,
+    "en_web": 113,
     "no_es_nuevo": 7,
-    "descartado": 18,
+    "descartado": 19,
     "fuera_de_genero": 4,
-    "perdido": 5
+    "perdido": 4
    }
   }
  }

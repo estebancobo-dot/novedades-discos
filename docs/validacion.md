@@ -25,24 +25,25 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Cambios bruscos frente a la ejecución anterior
 
-- familia «synthdark»: 236 → 377
+- familia «synthdark»: 236 → 390
 - fuente «radar_deezer»: 967 → 4572
 - motivo «no es nuevo»: 63 → 330
 - fuente «glide» ha dejado de dar discos (2 → 0)
 
 ## Comprobaciones que fallan o avisan
 
-- 🔴 **coherencia_fuentes**: 1094 de 1451; mínimo 90.0 % — 75.4
+- 🔴 **coherencia_fuentes**: 1100 de 1457; mínimo 90.0 % — 75.5
     - Tophouse – The Bigger Picture: fuente de country, subgéneros ['indie-folk']
     - The Revivalists – Get It Honest: fuente de country, subgéneros ['alternative-rock']
     - Nicole Mitchell & Joe Westerlund – Written in the Universe: fuente de country, subgéneros ['experimental-rock']
     - in:tides – In:Tides: fuente de metal, subgéneros ['post-rock']
     - Yngwie Malmsteen – Hell or High Water: fuente de hardrock, subgéneros ['heavy-metal']
-- 🔴 **sin_secretos**: error al comprobar: FileNotFoundError: [Errno 2] No such file or directory: '/home/user/novedades-discos/site/d/25-year-screamer-and-from-the-deep-there-is-a-light.html' — None
-- 🔴 **resenas_por_mes**: % de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media — blues {'2026-01': 71.8, '2026-02': 68.8, '2026-03': 83.7, '2026-04': 71.4, '2026-05': 76.1, '2026-06': 75.0, '2026-07': 92.6, '2026-08': 93.3, '2026-09': 85.7, '2026-10': 65.3, '2026-11': 50.0}, country {'2026-01': 72.1, '2026-02': 67.1, '2026-03': 71.3, '2026-04': 70.4, '2026-05': 68.0, '2026-06': 64.4, '2026-07': 70.7, '2026-08': 65.2, '2026-09': 73.8, '2026-10': 69.8, '2026-11': 65.2}, folk {'2026-01': 52.8, '2026-02': 54.8, '2026-03': 62.1, '2026-04': 57.8, '2026-05': 62.5, '2026-06': 55.7, '2026-07': 53.5, '2026-08': 63.1, '2026-09': 63.9, '2026-10': 55.2, '2026-11': 42.5}, hardrock {'2026-01': 47.1, '2026-02': 43.3, '2026-03': 55.6, '2026-04': 55.3, '2026-05': 60.8, '2026-06': 76.3, '2026-07': 35.5, '2026-08': 30.6, '2026-09': 31.8, '2026-10': 34.2, '2026-11': 40.4}, indiepop {'2026-01': 31.5, '2026-02': 28.2, '2026-03': 37.3, '2026-04': 28.6, '2026-05': 39.8, '2026-06': 35.2, '2026-07': 50.0, '2026-08': 37.1, '2026-09': 30.8, '2026-10': 23.3, '2026-11': 14.8}, metal {'2026-01': 58.3, '2026-02': 72.9, '2026-03': 67.0, '2026-04': 66.3, '2026-05': 73.6, '2026-06': 62.0, '2026-07': 63.3, '2026-08': 71.1, '2026-09': 61.2, '2026-10': 55.2, '2026-11': 56.3}, punkgarage {'2026-01': 54.1, '2026-02': 40.9, '2026-03': 53.5, '2026-04': 45.3, '2026-05': 47.9, '2026-06': 42.6, '2026-07': 55.3, '2026-08': 43.5, '2026-09': 38.2, '2026-10': 29.4, '2026-11': 27.7}, rock {'2026-01': 35.8, '2026-02': 46.0, '2026-03': 40.3, '2026-04': 41.0, '2026-05': 51.2, '2026-06': 50.6, '2026-07': 47.7, '2026-08': 45.2, '2026-09': 39.6, '2026-10': 30.2, '2026-11': 28.3}
+- 🔴 **sin_secretos**: error al comprobar: FileNotFoundError: [Errno 2] No such file or directory: '/home/user/novedades-discos/site/data/artistas/robber-robber.json' — None
+- 🔴 **resenas_por_mes**: % de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media — blues {'2026-01': 71.8, '2026-02': 66.7, '2026-03': 83.7, '2026-04': 69.4, '2026-05': 76.1, '2026-06': 75.0, '2026-07': 92.6, '2026-08': 93.3, '2026-09': 85.7, '2026-10': 65.3, '2026-11': 52.4}, country {'2026-01': 72.1, '2026-02': 66.2, '2026-03': 69.2, '2026-04': 69.7, '2026-05': 66.4, '2026-06': 63.9, '2026-07': 70.7, '2026-08': 65.2, '2026-09': 73.3, '2026-10': 69.8, '2026-11': 65.2}, folk {'2026-01': 51.4, '2026-02': 54.8, '2026-03': 60.3, '2026-04': 51.0, '2026-05': 60.8, '2026-06': 54.0, '2026-07': 53.3, '2026-08': 62.1, '2026-09': 63.9, '2026-10': 53.5, '2026-11': 41.5}, hardrock {'2026-01': 47.1, '2026-02': 43.3, '2026-03': 54.1, '2026-04': 55.3, '2026-05': 60.8, '2026-06': 76.3, '2026-07': 34.4, '2026-08': 30.6, '2026-09': 31.5, '2026-10': 34.2, '2026-11': 39.7}, indiepop {'2026-01': 30.9, '2026-02': 27.0, '2026-03': 37.3, '2026-04': 27.6, '2026-05': 39.3, '2026-06': 33.3, '2026-07': 48.9, '2026-08': 36.6, '2026-09': 29.6, '2026-10': 21.8, '2026-11': 14.8}, metal {'2026-01': 58.3, '2026-02': 72.9, '2026-03': 67.0, '2026-04': 66.3, '2026-05': 73.6, '2026-06': 62.0, '2026-07': 62.6, '2026-08': 69.6, '2026-09': 61.2, '2026-10': 55.2, '2026-11': 57.0, '2026-12': 13.3}, punkgarage {'2026-01': 52.6, '2026-02': 39.1, '2026-03': 53.5, '2026-04': 42.1, '2026-05': 47.3, '2026-06': 40.4, '2026-07': 54.2, '2026-08': 42.6, '2026-09': 36.8, '2026-10': 29.0, '2026-11': 27.1}, rock {'2026-01': 35.2, '2026-02': 43.3, '2026-03': 38.6, '2026-04': 39.8, '2026-05': 48.8, '2026-06': 48.3, '2026-07': 44.9, '2026-08': 44.6, '2026-09': 37.5, '2026-10': 29.5, '2026-11': 26.3}
     - indiepop 2026-11: 14.8 % (media de la familia 32 %)
-    - synthdark 2026-11: 10.0 % (media de la familia 31 %)
-- 🔴 **famosos_presentes**: 166 de 196 discos conocidos de nuestros géneros están en la web (mínimo 95.0 %); 10 apartados por las reglas (EP, reedición, otro idioma…) — 84.7
+    - metal 2026-12: 13.3 % (media de la familia 60 %)
+    - synthdark 2026-11: 9.1 % (media de la familia 31 %)
+- 🔴 **famosos_presentes**: 167 de 197 discos conocidos de nuestros géneros están en la web (mínimo 95.0 %); 9 apartados por las reglas (EP, reedición, otro idioma…) — 84.8
     - The Kid Laroi – Before I Forget (R&B): descartado, otro género (según la descripción de la fuente)
     - Madison Beer – Locket (Pop, R&B): descartado, otro género (según la descripción de la fuente)
     - Ari Lennox – Vacancy (R&B, soul): descartado, otro género (según la descripción de la fuente)
@@ -57,7 +58,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
     - rock: 0
     - punkgarage: 1
     - indiepop: 1
-- 🟡 **pruebas_por_fuente**: cada disco con fuente y fecha; falta la confianza por fuente (P7) — 59.1
+- 🟡 **pruebas_por_fuente**: cada disco con fuente y fecha; falta la confianza por fuente (P7) — 59.7
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
