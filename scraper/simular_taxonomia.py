@@ -63,18 +63,14 @@ def _etiquetas(d: dict) -> set[str]:
     return res
 
 
-# familia nueva de un disco sin subgénero, según su familia actual (y si la fuente lo llama metal o country)
-def _familia_sin_subgenero(d: dict, etiquetas: set[str]) -> str | None:
+# familia nueva de un disco sin subgénero, según su familia actual (`principios.familias_antes`); si pasa a dos, la
+# que nombren sus etiquetas («metal», «folk»…) o la primera
+def _familia_sin_subgenero(d: dict, etiquetas: set[str], antes: dict | None = None) -> str | None:
     fams = d.get("familias") or []
     if not fams:
         return None
-    f = fams[0]
-    if f == "rockmetal":
-        return "metal" if any("metal" in e for e in etiquetas) else "rock"
-    if f == "country":
-        return "folk" if "folk" in etiquetas and "country" not in etiquetas else "country"
-    return {"hardrock": "hardrock", "punkgarage": "punk", "indiepop": "indie", "blues": "blues", "synthdark": "synth",
-            "cantautores": "folk"}.get(f, f)
+    cands = (antes or {}).get(fams[0]) or [fams[0]]
+    return next((c for c in cands if any(c in e for e in etiquetas)), cands[0])
 
 
 def asignar(discos: list[dict], prop: dict, max_sub: int = 4) -> list[dict]:
@@ -95,7 +91,7 @@ def asignar(discos: list[dict], prop: dict, max_sub: int = 4) -> list[dict]:
                 subs.append(n)
         fams = sorted({familia[s] for s in subs} | {gen[e] for e in tags if e in gen})
         if not fams:
-            f = _familia_sin_subgenero(d, tags)
+            f = _familia_sin_subgenero(d, tags, (prop.get("principios") or {}).get("familias_antes"))
             fams = [f] if f else []
         res.append({"id": d["id"], "subgeneros": subs[:max_sub], "familias": fams})
     return res

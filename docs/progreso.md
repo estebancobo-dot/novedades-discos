@@ -185,15 +185,18 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
     equipo se reinició a las 06:53 y cortó la recogida (MusicBrainz 4.150 de 4.211): relanzada como `cadena5.sh`
     (scratchpad: radar de Deezer + No Depression, Glide, Americana Highways, KLOF y Wikipedia con `--fusionar`, y
     después `pipeline --desde=enriquecer`; logs `cadena5.log`, `fuentes5.log`, `pipeline8.log`).
-14. **Géneros pensados para discos (5-dic, R48, mensaje 86)**: el usuario pregunta si el árbol sacado de la agenda de
-    conciertos sirve para discos. Diagnóstico medido (comprobación nueva `taxonomia_util`, hoy en rojo): 156 subgéneros,
-    69 con menos de 10 discos en 2026, «Rock y metal» con el 47 % de los discos, estilos repetidos en dos familias.
-    **Propuesta** (no en uso, la decide el usuario): `data/taxonomia_propuesta.yaml`, 9 familias y 54 subgéneros, todos
-    con ≥ 10 discos y ninguna familia por encima del 30 %; números en `docs/taxonomia-propuesta.md`
-    (`python -m scraper.simular_taxonomia`). Cada subgénero actual pasa a uno nuevo (prueba
-    `tests/test_taxonomia_propuesta.py`). Si la aprueba: reescribir `data/taxonomia.yaml` con alias de los ids viejos,
-    trasladar `mapeo_etiquetas.csv` y `revision_clasificacion.csv`, ids de familia en la web, RSS y calendarios, y
-    `pipeline --desde=clasificar`.
+14. **Géneros pensados para discos (5-dic, R48, mensajes 86 y 88)**: el usuario preguntó si el árbol sacado de la
+    agenda de conciertos sirve para discos (no: 156 subgéneros, 69 con menos de 10 discos, «Rock y metal» con el 47 %)
+    y **aprobó la propuesta tal cual**. Aplicada con `python -m scraper.migrar_taxonomia` (nuevo, reutilizable):
+    `data/taxonomia.yaml` con 9 familias (Country y americana, Folk y cantautores, Blues, Hard rock y AOR, Metal, Rock,
+    Punk y garage, Indie y pop-rock, Synthwave y dark wave) y 54 subgéneros con nombre y explicación en español e inglés
+    y todos los alias de los antiguos (`antes`); trasladados `mapeo_etiquetas.csv` (254 etiquetas),
+    `revision_clasificacion.csv` (37 filas), la familia de 5 fuentes (las de metal → `metal`, RMR folk → `folk`) y
+    `estado_fuentes.json`. Ids de familia conservados para no cambiar RSS ni calendarios (`rockmetal` → `metal` + `rock`,
+    `cantautores` → `folk`). Quitado `scraper/importar_taxonomia.py` (la importación de la agenda). Documentado en
+    `docs/taxonomia.md` (de dónde sale cada familia). **Falta**: reclasificar (`pipeline --desde=enriquecer`, en cuanto
+    acabe la recogida en marcha) y volver a pasar `migrar_taxonomia` para las listas de fin de año y el estado que
+    escriba la recogida; hasta entonces las pruebas de formato de `data/discos.json` fallan (ids antiguos).
 15. **Siguiente**: cuando acabe `cadena5.sh`: motivos de los famosos que faltan, Caitlyn Smith y Zeitgeist, reseñas de
     discos conocidos; `validar --fase W1…W10`, prueba en navegador, petición a `main` y publicar si todo cumple (la
     Action del sábado 5-dic en `main` puede chocar con los datos de la rama). Después, la taxonomía si el usuario la decide.

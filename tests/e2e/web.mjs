@@ -931,13 +931,14 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(inicio.lang === 'en' && inicio.sel === 'en', `con el móvil en inglés, la web sale en inglés (lang=${inicio.lang})`, 'L2');
   comprobar(inicio.opciones.includes('es') && inicio.opciones.includes('en') && /this week|last week|week of/i.test(inicio.h2), `selector ES / EN en la cabecera y portada en inglés ("${inicio.h2.trim()}")`, 'L1');
   comprobar(meses.test(inicio.meta) && inicio.notas.length > 0 && inicio.notas.every(n => /^\d+\.\d$/.test(n)) && nombresEn.every(n => inicio.pestanas.includes(n)),
-    'fechas, notas y familias en inglés ("Nov 28", "7.5", "Rock & metal")', 'L4');
+    'fechas, notas y familias en inglés ("Nov 28", "7.5", "Country · Americana")', 'L4');
   // filtros, con la descripción de un subgénero abierta
   await p.click('#abrirFiltros');
   await p.locator('#subgeneros .info').first().click().catch(() => {});
   await leer('filtros');
   const grupos = await p.evaluate(() => [...document.querySelectorAll('#subgeneros h4, #subgeneros .fam-titulo')].map(e => e.textContent));
-  comprobar(grupos.includes('Crossovers') && !grupos.includes('Fronteras'), 'grupos de subgéneros en inglés', 'L4');
+  comprobar(grupos.some(g => ['AOR & melodic', 'Singer-songwriters', 'Extreme', 'Classic', 'Modern'].includes(g)) &&
+    !grupos.some(g => ['AOR y melodic', 'Cantautores', 'Extremo', 'Clásico', 'Moderno', 'Fronteras'].includes(g)), 'grupos de subgéneros en inglés', 'L4');
   await p.click('#cerrarFiltros');
   // la ficha más completa
   const id = (datos.discos.find(d => d.subgeneros.length && d.n_notas >= 3) || datos.discos[0]).id;

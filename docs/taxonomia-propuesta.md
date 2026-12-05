@@ -1,5 +1,8 @@
 # Propuesta de géneros pensada para discos (estimación con los discos reales)
 
+> **Aprobada por el usuario el 5-dic-2026 y aplicada** (`python -m scraper.migrar_taxonomia`). Números calculados con la
+> clasificación anterior, antes del cambio.
+
 Generado por `python -m scraper.simular_taxonomia` con `data/taxonomia_propuesta.yaml` y los 3980 discos de `data/discos.json`.
 La lista en uso sigue siendo `data/taxonomia.yaml`: esta es una **propuesta** para que la decida el usuario.
 

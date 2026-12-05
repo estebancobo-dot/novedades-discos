@@ -2,8 +2,8 @@
 #
 # Campos:
 #   id, nombre, web       identificación
-#   familia               id de una familia de taxonomia.yaml (country, hardrock, rockmetal,
-#                         punkgarage, indiepop, blues, synthdark, cantautores) | todas | ninguna
+#   familia               id de una familia de taxonomia.yaml (country, folk, blues, hardrock, metal, rock,
+#                         punkgarage, indiepop, synthdark) | todas | ninguna
 #   rol                   listado (anuncia lanzamientos) | resena | noticia | sello |
 #                         lista_anual (lista de fin de año, para "Lo mejor del año")
 #   lector                texto | rss | sonda | radar_musicbrainz | radar_deezer
@@ -354,7 +354,7 @@ fuentes:
   familia: hardrock
   rol: listado
   mixta: true
-  familia_sin_subgenero: rockmetal
+  familia_sin_subgenero: metal
   lector: texto
   fecha_es: lanzamiento
   # un calendario por año: del primero de la ventana (data/config.yaml) al año que viene
@@ -675,7 +675,7 @@ fuentes:
 - id: angrymetalguy
   nombre: Angry Metal Guy – reseñas
   web: https://www.angrymetalguy.com
-  familia: rockmetal
+  familia: metal
   rol: resena
   portada_rss: cuadrada     # la primera imagen cuadrada de la entrada es la carátula (comprobado 29-nov)
   lector: rss
@@ -689,7 +689,7 @@ fuentes:
 - id: distortedsound
   nombre: Distorted Sound – reseñas
   web: https://distortedsoundmag.com
-  familia: rockmetal
+  familia: metal
   rol: resena
   mixta: true          # también rock alternativo e indie
   lector: rss
@@ -703,7 +703,7 @@ fuentes:
 - id: blabbermouth
   nombre: Blabbermouth – noticias (metal y hard rock)
   web: https://blabbermouth.net
-  familia: rockmetal
+  familia: metal
   rol: noticia
   mixta: true          # también hard rock: la familia la decide el subgénero
   lector: rss
@@ -1097,7 +1097,7 @@ fuentes:
 - id: rmr_folk
   nombre: Roots Music Report – Top Folk Album Chart del año
   web: https://www.rootsmusicreport.com
-  familia: country
+  familia: folk
   rol: lista_anual
   lector: texto
   anio_desde_url: 'yearly/(\d{4})'

@@ -348,7 +348,7 @@
   "angrymetalguy": {
    "nombre": "Angry Metal Guy – reseñas",
    "web": "https://www.angrymetalguy.com",
-   "familia": "rockmetal",
+   "familia": "metal",
    "rol": "resena",
    "estado": "ok",
    "detalle": "(lectura guardada)",
@@ -358,7 +358,7 @@
   "distortedsound": {
    "nombre": "Distorted Sound – reseñas",
    "web": "https://distortedsoundmag.com",
-   "familia": "rockmetal",
+   "familia": "metal",
    "rol": "resena",
    "estado": "ok",
    "detalle": "(lectura guardada)",
@@ -368,7 +368,7 @@
   "blabbermouth": {
    "nombre": "Blabbermouth – noticias (metal y hard rock)",
    "web": "https://blabbermouth.net",
-   "familia": "rockmetal",
+   "familia": "metal",
    "rol": "noticia",
    "estado": "ok",
    "detalle": "(lectura guardada)",
@@ -618,7 +618,7 @@
   "rmr_folk": {
    "nombre": "Roots Music Report – Top Folk Album Chart del año",
    "web": "https://www.rootsmusicreport.com",
-   "familia": "country",
+   "familia": "folk",
    "rol": "lista_anual",
    "estado": "ok",
    "detalle": "(lectura guardada)",

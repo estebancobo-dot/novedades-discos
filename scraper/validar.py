@@ -860,8 +860,9 @@ def resenas_por_mes(c):
 
 @comprobacion
 def taxonomia_traducida(c):
-    """Familias, grupos y descripciones de subgéneros con su texto en cada idioma (nombre_en, grupos_en,
-    descripcion_en…). Los nombres de subgénero son nombres propios del género: si no hay traducción se usa el principal."""
+    """Familias, grupos, nombres y descripciones de subgéneros con su texto en cada idioma (nombre_en, grupos_en,
+    descripcion_en…). Desde el 5-dic los nombres de subgénero están en español («Country tradicional y honky-tonk»), así
+    que cada uno necesita también su nombre en cada idioma."""
     idiomas = (c.config.get("web") or {}).get("idiomas") or ["es"]
     faltan = []
     for l in idiomas[1:]:
@@ -874,6 +875,7 @@ def taxonomia_traducida(c):
             for subs in fd["grupos"].values():
                 faltan += [f"{l}: {sid} sin descripcion_{l}" for sid, sd in subs.items()
                            if sd.get("descripcion") and not sd.get(f"descripcion_{l}")]
+                faltan += [f"{l}: {sid} sin nombre_{l}" for sid, sd in subs.items() if not sd.get(f"nombre_{l}")]
     return R("fallo" if faltan else "ok", len(faltan), "textos de la taxonomía sin traducir", faltan)
 
 
