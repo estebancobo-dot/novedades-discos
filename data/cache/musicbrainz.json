@@ -47327,6 +47327,26 @@
 "nombre": "Dälek",
 "pais": "US"
 },
+"art:4f472453-04fa-4049-a844-9640980305c4": {
+"enlaces": {
+"deezer": "https://www.deezer.com/artist/125834",
+"discogs": "https://www.discogs.com/artist/1131591",
+"instagram": "https://www.instagram.com/__ellathompson__/",
+"spotify": "https://open.spotify.com/artist/54o0UmPHSaZ2ADMID5o6y3",
+"tidal": "https://tidal.com/artist/4238844",
+"wikidata": "https://www.wikidata.org/wiki/Q125027990"
+},
+"etiquetas": [
+"r&b",
+"soul"
+],
+"generos": [
+"r&b",
+"soul"
+],
+"nombre": "Ella Thompson",
+"pais": "AU"
+},
 "art:4f48167c-29b8-4bde-a749-6803ce0a3922": {
 "enlaces": {
 "allmusic": "https://www.allmusic.com/artist/mn0000790604",
@@ -175651,6 +175671,9 @@
 "tipos_secundarios": [],
 "titulo": "Fantasy & Reveries"
 },
+"rg:brad mehldau|fantasy reveries": {
+"no_encontrado": "2026-12-05"
+},
 "rg:brad paisley|tacklebox disc 1": {
 "artista": "Brad Paisley",
 "artistas_id": [
@@ -200378,6 +200401,18 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Dandelion"
+},
+"rg:ella thompson|triumph and sadness": {
+"artista": "Ella Thompson",
+"artistas_id": [
+"4f472453-04fa-4049-a844-9640980305c4"
+],
+"primera_fecha": "2026-10-16",
+"puntuacion": 1.02,
+"rg": "54f03937-ce31-4b88-a22d-11b370f6e561",
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Triumph & Sadness"
 },
 "rg:ellen allien|new life": {
 "artista": "Ellen Allien",

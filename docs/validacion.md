@@ -8,107 +8,83 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 | Capa | 🟢 | 🟡 | 🔴 | ⚪ | ⚫ |
 |---|---:|---:|---:|---:|---:|
-| alcance | 0 | 0 | 1 | 0 | 0 |
-| clasificacion | 2 | 0 | 5 | 0 | 0 |
-| datos | 8 | 0 | 2 | 1 | 0 |
-| descubrimiento | 3 | 0 | 1 | 0 | 0 |
+| alcance | 1 | 0 | 0 | 0 | 0 |
+| clasificacion | 6 | 0 | 1 | 0 | 0 |
+| datos | 10 | 0 | 1 | 0 | 0 |
+| descubrimiento | 2 | 0 | 2 | 0 | 0 |
 | estudio | 2 | 0 | 0 | 0 | 0 |
 | fuentes | 12 | 1 | 0 | 0 | 4 |
 | informe | 1 | 0 | 0 | 0 | 0 |
-| procesos | 16 | 1 | 0 | 0 | 2 |
+| procesos | 16 | 1 | 1 | 0 | 2 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
 | web | 110 | 0 | 0 | 0 | 2 |
 
-**Total: 184 requisitos** · cumplen 164 · aviso 2 · no cumplen 9 · sin datos 1 · sin comprobación 8
+**Total: 185 requisitos** · cumplen 170 · aviso 2 · no cumplen 5 · sin datos 0 · sin comprobación 8
 
 ## Cambios bruscos frente a la ejecución anterior
 
+- familia «synthdark»: 236 → 377
 - fuente «radar_deezer»: 967 → 4572
 - motivo «no es nuevo»: 63 → 330
 - fuente «glide» ha dejado de dar discos (2 → 0)
 
 ## Comprobaciones que fallan o avisan
 
-- 🔴 **familias_presentes**: mínimo 20 por familia — punkgarage 500, indiepop 661, rockmetal 1885, synthdark 236, hardrock 636, cantautores 185, country 1358, blues 307
-    - folk: 0
-    - metal: 0
-    - rock: 0
-- 🔴 **taxonomia_valida**: subgéneros y familias que no existen en la taxonomía — 2408
-    - The Molotovs – Welcome To Urbia: ['mod', 'punk']
-    - Panchiko – Chimera: ['alternative-rock', 'indie-rock', 'dream-pop', 'emo']
-    - Bullet for My Valentine – Social Apocalypse: ['metalcore']
-    - Bruce Dickinson – PsychoGod: ['heavy-metal']
-    - The Chats – Half Cut: ['punk', 'garage-rock', 'hard-rock']
-- 🔴 **coherencia_fuentes**: 908 de 1297; mínimo 90.0 % — 70.0
+- 🔴 **coherencia_fuentes**: 1094 de 1451; mínimo 90.0 % — 75.4
     - Tophouse – The Bigger Picture: fuente de country, subgéneros ['indie-folk']
-    - in:tides – In:Tides: fuente de metal, subgéneros ['instrumental', 'post-rock']
-    - Grymheart – Wake Not The Beast: fuente de metal, subgéneros ['folk-metal', 'power-metal']
-    - Girish and The Chronicles – Disintegrate: fuente de hardrock, subgéneros ['hard-rock']
-    - Yngwie Malmsteen – Hell or High Water: fuente de hardrock, subgéneros ['heavy-metal', 'power-metal']
-- 🔴 **muestra_de_referencia**: 44 de 53 discos de referencia exactamente bien; mínimo 85.0 % — 83.0
-    - Onasander & RNGMNN – Illumination Phases: ha desaparecido de la web
-    - Sick Joy – More Forever: le falta alternative-rock
-    - The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock
-    - Art d’Ecco – Scheele's Green: le falta glam-sleaze
-    - Linda Perry – Let It Die Here: sobra classic-rock
-- 🔴 **acuerdo_wikipedia**: 101 de 167 discos con la familia que indica Wikipedia; mínimo 85.0 % — 60.5
-    - Beyond the Black – Break the Silence: Wikipedia «Power metal, symphonic metal», aquí ['rockmetal']
-    - Crystal Lake – The Weight of Sound: Wikipedia «Metalcore, deathcore», aquí ['rockmetal']
-    - The Damned – Not Like Everybody Else: Wikipedia «Rock», aquí ['punkgarage', 'rockmetal']
-    - Poppy – Empty Hands: Wikipedia «Metalcore, alternative metal, industrial metal», aquí ['rockmetal']
-    - Textures – Genotype: Wikipedia «Progressive metalcore, djent», aquí ['rockmetal']
-- 🔴 **resenas_por_mes**: % de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media — blues {'2026-01': 75.9, '2026-02': 68.4, '2026-03': 82.4, '2026-04': 72.0, '2026-05': 74.3, '2026-06': 84.6, '2026-07': 96.0, '2026-08': 76.9, '2026-09': 93.8, '2026-10': 76.3, '2026-11': 66.7}, cantautores {'2026-05': 25.9, '2026-06': 55.6, '2026-08': 54.5, '2026-09': 33.3, '2026-10': 30.0}, country {'2026-01': 20.4, '2026-02': 16.4, '2026-03': 39.6, '2026-04': 47.4, '2026-05': 46.2, '2026-06': 53.8, '2026-07': 68.4, '2026-08': 60.7, '2026-09': 70.7, '2026-10': 61.6, '2026-11': 58.8}, hardrock {'2026-01': 50.0, '2026-02': 41.9, '2026-03': 51.4, '2026-04': 52.9, '2026-05': 54.3, '2026-06': 76.1, '2026-07': 47.7, '2026-08': 37.8, '2026-09': 37.4, '2026-10': 39.3, '2026-11': 44.1}, indiepop {'2026-01': 15.0, '2026-02': 12.7, '2026-03': 19.1, '2026-04': 17.9, '2026-05': 23.8, '2026-06': 23.4, '2026-07': 27.8, '2026-08': 32.8, '2026-09': 20.0, '2026-10': 15.4, '2026-11': 16.3}, punkgarage {'2026-01': 31.0, '2026-02': 44.7, '2026-03': 51.4, '2026-04': 37.2, '2026-05': 44.3, '2026-06': 34.7, '2026-07': 48.9, '2026-08': 38.5, '2026-09': 39.6, '2026-10': 27.3, '2026-11': 33.3}, rockmetal {'2026-01': 47.8, '2026-02': 58.2, '2026-03': 54.3, '2026-04': 53.6, '2026-05': 56.7, '2026-06': 58.6, '2026-07': 53.3, '2026-08': 60.9, '2026-09': 50.0, '2026-10': 45.8, '2026-11': 46.6}, synthdark {'2026-01': 27.8, '2026-02': 28.6, '2026-03': 13.6, '2026-04': 16.7, '2026-05': 30.8, '2026-06': 17.4, '2026-07': 40.0, '2026-09': 9.1, '2026-10': 26.9, '2026-11': 0.0}
-    - country 2026-01: 20.4 % (media de la familia 49 %)
-    - country 2026-02: 16.4 % (media de la familia 49 %)
-    - synthdark 2026-09: 9.1 % (media de la familia 21 %)
-    - synthdark 2026-11: 0.0 % (media de la familia 21 %)
+    - The Revivalists – Get It Honest: fuente de country, subgéneros ['alternative-rock']
+    - Nicole Mitchell & Joe Westerlund – Written in the Universe: fuente de country, subgéneros ['experimental-rock']
+    - in:tides – In:Tides: fuente de metal, subgéneros ['post-rock']
+    - Yngwie Malmsteen – Hell or High Water: fuente de hardrock, subgéneros ['heavy-metal']
+- 🔴 **sin_secretos**: error al comprobar: FileNotFoundError: [Errno 2] No such file or directory: '/home/user/novedades-discos/site/d/25-year-screamer-and-from-the-deep-there-is-a-light.html' — None
+- 🔴 **resenas_por_mes**: % de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media — blues {'2026-01': 71.8, '2026-02': 68.8, '2026-03': 83.7, '2026-04': 71.4, '2026-05': 76.1, '2026-06': 75.0, '2026-07': 92.6, '2026-08': 93.3, '2026-09': 85.7, '2026-10': 65.3, '2026-11': 50.0}, country {'2026-01': 72.1, '2026-02': 67.1, '2026-03': 71.3, '2026-04': 70.4, '2026-05': 68.0, '2026-06': 64.4, '2026-07': 70.7, '2026-08': 65.2, '2026-09': 73.8, '2026-10': 69.8, '2026-11': 65.2}, folk {'2026-01': 52.8, '2026-02': 54.8, '2026-03': 62.1, '2026-04': 57.8, '2026-05': 62.5, '2026-06': 55.7, '2026-07': 53.5, '2026-08': 63.1, '2026-09': 63.9, '2026-10': 55.2, '2026-11': 42.5}, hardrock {'2026-01': 47.1, '2026-02': 43.3, '2026-03': 55.6, '2026-04': 55.3, '2026-05': 60.8, '2026-06': 76.3, '2026-07': 35.5, '2026-08': 30.6, '2026-09': 31.8, '2026-10': 34.2, '2026-11': 40.4}, indiepop {'2026-01': 31.5, '2026-02': 28.2, '2026-03': 37.3, '2026-04': 28.6, '2026-05': 39.8, '2026-06': 35.2, '2026-07': 50.0, '2026-08': 37.1, '2026-09': 30.8, '2026-10': 23.3, '2026-11': 14.8}, metal {'2026-01': 58.3, '2026-02': 72.9, '2026-03': 67.0, '2026-04': 66.3, '2026-05': 73.6, '2026-06': 62.0, '2026-07': 63.3, '2026-08': 71.1, '2026-09': 61.2, '2026-10': 55.2, '2026-11': 56.3}, punkgarage {'2026-01': 54.1, '2026-02': 40.9, '2026-03': 53.5, '2026-04': 45.3, '2026-05': 47.9, '2026-06': 42.6, '2026-07': 55.3, '2026-08': 43.5, '2026-09': 38.2, '2026-10': 29.4, '2026-11': 27.7}, rock {'2026-01': 35.8, '2026-02': 46.0, '2026-03': 40.3, '2026-04': 41.0, '2026-05': 51.2, '2026-06': 50.6, '2026-07': 47.7, '2026-08': 45.2, '2026-09': 39.6, '2026-10': 30.2, '2026-11': 28.3}
+    - indiepop 2026-11: 14.8 % (media de la familia 32 %)
+    - synthdark 2026-11: 10.0 % (media de la familia 31 %)
+- 🔴 **famosos_presentes**: 166 de 196 discos conocidos de nuestros géneros están en la web (mínimo 95.0 %); 10 apartados por las reglas (EP, reedición, otro idioma…) — 84.7
+    - The Kid Laroi – Before I Forget (R&B): descartado, otro género (según la descripción de la fuente)
+    - Madison Beer – Locket (Pop, R&B): descartado, otro género (según la descripción de la fuente)
+    - Ari Lennox – Vacancy (R&B, soul): descartado, otro género (según la descripción de la fuente)
+    - We the Kingdom – Dear Jesus (Folk rock): descartado, otro género (según MusicBrainz: contemporary christian, contemporary christian)
+    - Ella Mai – Do You Still Love Me? (R&B): descartado, otro género (según la descripción de la fuente)
 - 🔴 **perdidos_reportados**: 1 de 3 en la web; 0 con causa apuntada — 1
     - Caitlyn Smith – Peace in My Mind
     - Zeitgeist – These Colours
-- 🔴 **taxonomia_util**: 8 de 54 subgéneros con pocos discos; familias demasiado grandes: country, rockmetal (propuesta en docs/taxonomia-propuesta.md) — subgeneros_pocos 8, familias_grandes 2
-    - familia con más del 30 %: country (1316 de 3877)
-    - familia con más del 30 %: rockmetal (1840 de 3877)
-    - subgénero con menos de 10 discos: acoustic-blues (0)
-    - subgénero con menos de 10 discos: alternative-metal (0)
-    - subgénero con menos de 10 discos: classic-hard-rock (6)
 - 🟡 **fuentes_por_familia**: fuentes especializadas por familia (mínimo 5; además cuentan las generales y los radares) — country 20, hardrock 17, metal 4, blues 5, punkgarage 1, indiepop 1, synthdark 4, folk 1
     - folk: 1
     - metal: 4
     - rock: 0
     - punkgarage: 1
     - indiepop: 1
-- 🟡 **pruebas_por_fuente**: cada disco con fuente y fecha; falta la confianza por fuente (P7) — 60.7
+- 🟡 **pruebas_por_fuente**: cada disco con fuente y fecha; falta la confianza por fuente (P7) — 59.1
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**74 peticiones** sacadas del chat · cumplidas 54 · pendientes 19 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
+**79 peticiones** sacadas del chat · cumplidas 64 · pendientes 14 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
 
 | Petición | Mensaje | Qué pediste | Estado | Requisitos que faltan |
 |---|---:|---|---|---|
-| Q001 | 1 | Web de novedades de country/americana/folk y hard rock/AOR, solo discos en inglés | 🔴 pendiente | R1 |
-| Q003 | 1 | Taxonomía cerrada con alias, varios subgéneros por disco y subgéneros frontera | 🔴 pendiente | R8, M2 |
-| Q005 | 1 | Nunca crear subgéneros automáticamente: proponerlos en el informe | 🔴 pendiente | R11 |
 | Q008 | 1 | Buscar 5 fuentes más por familia y proponerlas | 🔴 pendiente | R15 |
 | Q009 | 1 | Datos de cada disco (artista, título, fecha, sello, subgéneros, etiquetas, portada, pistas, tipo, fuentes, res | 🔴 pendiente | R26 |
 | Q016 | 1 | Plan corto antes de programar y un commit por fase | 🔴 pendiente | R34 |
 | Q018 | 2 | Preguntas y explicaciones sin tecnicismos | 🔴 pendiente | M5 |
 | Q022 | 8 | Repositorios: albumoftheyearapi, album-of-the-year-analysis, topic allmusic, radares de Spotify, MusicReleases | 🔴 pendiente | M7 |
 | Q023 | 8 | Fuentes de agenda-conciertos: Wikipedia, Wikidata, Discogs, MusicBrainz, Last.fm, ReccoBeats, Wikimedia | 🔴 pendiente | M8 |
-| Q027 | 13 | Añadir los géneros y subgéneros de agenda-conciertos (rock, pop y afines; también el mensaje 14) | 🔴 pendiente | R9 |
 | Q033 | 24 | ¿Tidal tiene API gratis? | 🔴 pendiente | M10, R25 |
-| Q051 | 57 | Saber cómo entran los discos nuevos cada semana y que no se pierden | 🔴 pendiente | R44 |
+| Q035 | 27 | Claves LASTFM_KEY y DISCOGS_TOKEN como secretos, sin que salgan en claro | 🔴 pendiente | R40 |
+| Q051 | 57 | Saber cómo entran los discos nuevos cada semana y que no se pierden | 🔴 pendiente | R43, R44 |
 | Q052 | 57 | Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) | 🔴 pendiente | R13 |
 | Q058 | 76 | Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) | 🔴 pendiente | R13 |
 | Q061 | 80 | ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensi | 🔴 pendiente | R44 |
-| Q062 | — | ¿Cómo haces las críticas? Ella Langley – Dandelion es muy famoso y no tiene ninguna (mensaje con capturas) | 🔴 pendiente | R45 |
+| Q066 | 85 | Demasiados discos al azar y nada famosos; faltan los importantes de artistas de éxito, en todos los estilos | 🔴 pendiente | R43 |
 | Q068 | 85 | Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados | 🔴 pendiente | P7 |
-| Q072 | 86 | ¿Tiene sentido para discos el árbol de géneros sacado de la agenda de conciertos? Quiero esos géneros o pareci | 🔴 pendiente | R48 |
-| Q073 | 88 | Adelante con la propuesta de géneros tal cual (y de dónde la he sacado) | 🔴 pendiente | R48 |
 | Q025 | 10 | Pruebas de concepto saltándose Cloudflare con otras apps | ⛔ rechazada | La regla del propio usuario (mensaje 1 y CLAUDE.md) es no saltarse captchas ni b |
+| Q001 | 1 | Web de novedades de country/americana/folk y hard rock/AOR, solo discos en inglés | 🟢 cumplida | — |
 | Q002 | 1 | Mejor que el mercado frente a AOTY y la prensa: más discos, antes y con el subgénero correcto; si no, decirlo | 🟢 cumplida | — |
+| Q003 | 1 | Taxonomía cerrada con alias, varios subgéneros por disco y subgéneros frontera | 🟢 cumplida | — |
 | Q004 | 1 | Etiquetas que no encajan: al LLM una sola vez y guardar la respuesta en mapeo_etiquetas.csv | 🟢 cumplida | — |
+| Q005 | 1 | Nunca crear subgéneros automáticamente: proponerlos en el informe | 🟢 cumplida | — |
 | Q006 | 1 | Fuentes de prensa, listados y sellos concretos, verificadas una a una; descartar las de captcha | 🟢 cumplida | — |
 | Q007 | 1 | Enriquecer con Bandcamp y MusicBrainz a 1 petición/4 s y 1/s; ante captcha o bloqueo, parar y avisar | 🟢 cumplida | — |
 | Q010 | 1 | Portada: cuadrícula de portadas por semana, la más reciente arriba | 🟢 cumplida | — |
@@ -123,13 +99,13 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q021 | 4 | Fuentes de r/Music: Pause & Play, Hello Weimar Republic, Bandcamp Daily, Metacritic, AllMusic, AOTY (también e | 🟢 cumplida | — |
 | Q024 | 9 | Usar de verdad los repositorios que he pasado | 🟢 cumplida | — |
 | Q026 | 11 | Usar la lista de Wikipedia «List of 2026 albums» | 🟢 cumplida | — |
+| Q027 | 13 | Añadir los géneros y subgéneros de agenda-conciertos (rock, pop y afines; también el mensaje 14) | 🟢 cumplida | — |
 | Q028 | 13 | Sacar los discos de todo 2026 | 🟢 cumplida | — |
 | Q029 | 13 | Vistas reducidas con los mejores discos de cada año | 🟢 cumplida | — |
 | Q030 | 15 | UX moderna, usable y flexible tras un estudio del estado del arte a fondo de todas las webs parecidas | 🟢 cumplida | — |
 | Q031 | 16 | Revisar qué ofrecen AOTY, RYM, Metacritic y AllMusic, de forma automática (también 17, 26, 30 y 57) | 🟢 cumplida | — |
 | Q032 | 22 | Repositorios de GitHub sobre novedades de discos y sus capturas (también el 23) | 🟢 cumplida | — |
 | Q034 | 25 | Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48) | 🟢 cumplida | — |
-| Q035 | 27 | Claves LASTFM_KEY y DISCOGS_TOKEN como secretos, sin que salgan en claro | 🟢 cumplida | — |
 | Q036 | 29 | Ser automático y autónomo | 🟢 cumplida | — |
 | Q037 | 31 | Lo mejor del año: cómo se hace y qué géneros incluye | 🟢 cumplida | — |
 | Q038 | 32 | No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33) | 🟢 cumplida | — |
@@ -152,15 +128,22 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q057 | 74 | Todos los años y meses en los filtros y filtros rápidos de fechas | 🟢 cumplida | — |
 | Q059 | 76 | Enlace a Tidal (¿fijo o búsqueda?) | 🟢 cumplida | — |
 | Q060 | 77 | Enlace de cada canción | 🟢 cumplida | — |
+| Q062 | — | ¿Cómo haces las críticas? Ella Langley – Dandelion es muy famoso y no tiene ninguna (mensaje con capturas) | 🟢 cumplida | — |
 | Q063 | 83 | Navegación y usabilidad con un estudio de la UX más moderna | 🟢 cumplida | — |
 | Q064 | 85 | En el móvil (Pixel 9): cómo se vuelve al inicio y cómo se limpian los filtros; menos confuso | 🟢 cumplida | — |
 | Q065 | 85 | Qué significan Destacados (Featured) y los distintos iconos | 🟢 cumplida | — |
-| Q066 | 85 | Demasiados discos al azar y nada famosos; faltan los importantes de artistas de éxito, en todos los estilos | 🟢 cumplida | — |
 | Q067 | 85 | Que los discos de cada semana entren solos | 🟢 cumplida | — |
 | Q069 | 85 | ¿Se han tenido en cuenta las listas de años que pasé? | 🟢 cumplida | — |
 | Q070 | 85 | Cómo se decidieron los géneros y subgéneros | 🟢 cumplida | — |
 | Q071 | 85 | Todo lo del chat grabado en tareas validadas; proceso automático y que no dependa del chat | 🟢 cumplida | — |
+| Q072 | 86 | ¿Tiene sentido para discos el árbol de géneros sacado de la agenda de conciertos? Quiero esos géneros o pareci | 🟢 cumplida | — |
+| Q073 | 88 | Adelante con la propuesta de géneros tal cual (y de dónde la he sacado) | 🟢 cumplida | — |
 | Q074 | 90 | Contestar cada mensaje y tenerlo en cuenta en el plan; terminar sin depender de la sesión (se queda sin tokens | 🟢 cumplida | — |
+| Q075 | 91 | Saber el estado de las tareas: hecho, en marcha, pendiente, % acabado y cuántos días faltan | 🟢 cumplida | — |
+| Q076 | 92 | Gastar mucho menos cuota (18 % de la semanal desde las 22 h) y no quedarse parado de madrugada | 🟢 cumplida | — |
+| Q077 | 93 | Qué hay en la web y qué discos entran este sábado: la recogida programada tiene que funcionar sí o sí | 🟢 cumplida | — |
+| Q078 | 95 | No perder trabajo por cortes (¿qué persistencia y cada cuánto?) y no tener que abrir él sesiones nuevas | 🟢 cumplida | — |
+| Q079 | 97 | ¿Todo es automático y tú no haces nada? Gastar pocos tokens pero acabar todas las tareas pendientes del plan;  | 🟢 cumplida | — |
 
 ## Fases de la web: ¿se pueden publicar?
 
@@ -183,7 +166,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 
 | ID | Requisito | Capa | Estado |
 |---|---|---|---|
-| R1 | Web de novedades de country/americana/folk y hard rock/AOR | alcance | 🔴 no cumple |
+| R1 | Web de novedades de country/americana/folk y hard rock/AOR | alcance | 🟢 cumple |
 | R2 | Solo discos en inglés | reglas | 🟢 cumple |
 | R3 | "Mejor que el mercado" frente a AOTY (más discos, antes, subgénero correcto) y decirlo si  | descubrimiento | 🟢 cumple |
 | R4 | Descartar EP | reglas | 🟢 cumple |
@@ -191,10 +174,10 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R5 | Descartar reediciones / remasters | reglas | 🟢 cumple |
 | R6 | Todo 2026 (enero–diciembre) además de los 5 últimos meses | descubrimiento | 🟢 cumple |
 | R7 | "Lo mejor de cada año" | web | 🟢 cumple |
-| R8 | Taxonomía cerrada del usuario con alias | clasificacion | 🔴 no cumple |
-| R9 | Familias "en foco" de agenda-conciertos (rock y metal, punk y garage, indie y pop-rock, bl | clasificacion | 🔴 no cumple |
+| R8 | Taxonomía cerrada del usuario con alias | clasificacion | 🟢 cumple |
+| R9 | Familias "en foco" de agenda-conciertos (rock y metal, punk y garage, indie y pop-rock, bl | clasificacion | 🟢 cumple |
 | R10 | Etiqueta nueva → LLM una sola vez → mapeo_etiquetas.csv | clasificacion | 🟢 cumple |
-| R11 | Nunca crear subgéneros; proponerlos en el informe | clasificacion | 🔴 no cumple |
+| R11 | Nunca crear subgéneros; proponerlos en el informe | clasificacion | 🟢 cumple |
 | R12 | LLM solo con el plan Pro, sin pagar API | procesos | 🟢 cumple |
 | R13 | Clasificación correcta | clasificacion | 🔴 no cumple |
 | R14 | Verificar cada fuente propuesta | fuentes | 🟢 cumple |
@@ -223,9 +206,9 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R37 | Persistencia, tolerancia a fallos, reanudar | procesos | 🟢 cumple |
 | R38 | Escenarios nominales, de borde, esquina y error | procesos | 🟢 cumple |
 | R39 | Rendimiento | web | 🟢 cumple |
-| R40 | Secretos fuera del chat y del código | procesos | 🟢 cumple |
+| R40 | Secretos fuera del chat y del código | procesos | 🔴 no cumple |
 | M1 | El informe debe dar: discos por familia y subgénero, % con subgénero, % en Bandcamp, disco | informe | 🟢 cumple |
-| M2 | Subgéneros "frontera" (country-blues, southern-gospel, heartland-rock; melodic-metal, powe | clasificacion | 🔴 no cumple |
+| M2 | Subgéneros "frontera" (country-blues, southern-gospel, heartland-rock; melodic-metal, powe | clasificacion | 🟢 cumple |
 | M3 | Un disco puede tener varios subgéneros | clasificacion | 🟢 cumple |
 | M4 | Fuentes concretas de prensa, listados y sellos | fuentes | 🟢 cumple |
 | M5 | Preguntas y explicaciones no técnicas | procesos | ⚫ sin comprobación automática |
@@ -352,13 +335,14 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X8 | Cada sección y página con dirección y título propios | web | 🟢 cumple |
 | X9 | Tareas típicas en ≤ 3 toques (6 tareas automatizadas) | web | 🟢 cumple |
 | R42 | Los discos conocidos primero (dentro de cada semana, por fama real: oyentes, seguidores, c | web | 🟢 cumple |
-| R43 | Ningún disco conocido perdido (≥ 95 % de los discos con artículo en las listas de Wikipedi | descubrimiento | 🟢 cumple |
+| R43 | Ningún disco conocido perdido (≥ 95 % de los discos con artículo en las listas de Wikipedi | descubrimiento | 🔴 no cumple |
 | R44 | Los discos que el usuario dijo que faltaban están en la web o tienen su causa apuntada (da | descubrimiento | 🔴 no cumple |
-| R45 | Los discos conocidos tienen sus críticas (≥ 3 reseñas en el 90 % de los que tienen nota de | datos | ⚪ sin datos todavía |
+| R45 | Los discos conocidos tienen sus críticas (≥ 3 reseñas en el 90 % de los que tienen nota de | datos | 🟢 cumple |
 | R46 | Decisiones de géneros y subgéneros explicadas (de dónde sale cada familia y cada regla) en | datos | 🟢 cumple |
 | R47 | Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados, | procesos | 🟢 cumple |
 | P10 | Lo largo (recogidas, reclasificación, releer fuentes) se hace en GitHub y no en la sesión: | procesos | 🟢 cumple |
-| R48 | Géneros pensados para discos nuevos, no copiados de la agenda de conciertos: cada subgéner | datos | 🔴 no cumple |
+| P11 | Saber en todo momento, sin preguntar a la sesión, qué % está hecho, qué está en marcha, qu | procesos | 🟢 cumple |
+| R48 | Géneros pensados para discos nuevos, no copiados de la agenda de conciertos: cada subgéner | datos | 🟢 cumple |
 | P8 | Los discos de cada semana entran solos y a tiempo (la última recogida tiene ≤ 8 días) | procesos | 🟢 cumple |
 | P9 | Todas las peticiones del chat apuntadas con sus requisitos; su estado se calcula solo (dat | procesos | 🟢 cumple |
 | C21 | Cada canción de la ficha enlaza a su página (Deezer) | web | 🟢 cumple |

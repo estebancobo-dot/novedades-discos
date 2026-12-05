@@ -1,21 +1,20 @@
 {
- "fecha": "2026-12-05T07:34:26+00:00",
+ "fecha": "2026-12-05T12:11:44+00:00",
  "capas": {
   "alcance": {
-   "fallo": 1
+   "ok": 1
   },
   "clasificacion": {
-   "fallo": 5,
-   "ok": 2
+   "ok": 6,
+   "fallo": 1
   },
   "datos": {
-   "ok": 8,
-   "fallo": 2,
-   "sin_datos": 1
+   "ok": 10,
+   "fallo": 1
   },
   "descubrimiento": {
-   "ok": 3,
-   "fallo": 1
+   "ok": 2,
+   "fallo": 2
   },
   "estudio": {
    "ok": 2
@@ -31,6 +30,7 @@
   "procesos": {
    "ok": 16,
    "sin_comprobar": 2,
+   "fallo": 1,
    "aviso": 1
   },
   "publicacion": {
@@ -49,7 +49,7 @@
  },
  "requisitos": {
   "R1": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "alcance",
    "texto": "Web de novedades de country/americana/folk y hard rock/AOR",
    "comprobaciones": [
@@ -113,7 +113,7 @@
    ]
   },
   "R8": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "clasificacion",
    "texto": "Taxonomía cerrada del usuario con alias",
    "comprobaciones": [
@@ -121,7 +121,7 @@
    ]
   },
   "R9": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "clasificacion",
    "texto": "Familias \"en foco\" de agenda-conciertos (rock y metal, punk y garage, indie y pop-rock, blues, synthwave y dark wave, cantautores; americana = country; \"sin clasificar\" como filtro). Desde el 5-dic-2026 (R48) metal y rock van por separado y los cantautores están en «Folk y cantautores»",
    "comprobaciones": [
@@ -138,7 +138,7 @@
    ]
   },
   "R11": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "clasificacion",
    "texto": "Nunca crear subgéneros; proponerlos en el informe",
    "comprobaciones": [
@@ -372,7 +372,7 @@
    ]
   },
   "R40": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "procesos",
    "texto": "Secretos fuera del chat y del código",
    "comprobaciones": [
@@ -388,7 +388,7 @@
    ]
   },
   "M2": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "clasificacion",
    "texto": "Subgéneros \"frontera\" (country-blues, southern-gospel, heartland-rock; melodic-metal, power-metal, soft-rock): se etiquetan pero no son el foco. Desde el 5-dic-2026 (géneros pensados para discos, R48) todas las familias son foco y esos estilos están dentro de Blues acústico, Americana, Heavy y power metal y AOR; la regla sigue en el código por si vuelve a haber frontera",
    "comprobaciones": [
@@ -1406,7 +1406,7 @@
    ]
   },
   "R43": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "descubrimiento",
    "texto": "Ningún disco conocido perdido (≥ 95 % de los discos con artículo en las listas de Wikipedia de nuestros géneros están en la web)",
    "comprobaciones": [
@@ -1422,7 +1422,7 @@
    ]
   },
   "R45": {
-   "estado": "sin_datos",
+   "estado": "ok",
    "capa": "datos",
    "texto": "Los discos conocidos tienen sus críticas (≥ 3 reseñas en el 90 % de los que tienen nota de Metacritic)",
    "comprobaciones": [
@@ -1453,8 +1453,16 @@
     "trabajo_largo_en_github"
    ]
   },
+  "P11": {
+   "estado": "ok",
+   "capa": "procesos",
+   "texto": "Saber en todo momento, sin preguntar a la sesión, qué % está hecho, qué está en marcha, qué falta y cuántos días (docs/estado.md, escrito solo por el proceso y la validación)",
+   "comprobaciones": [
+    "estado_al_dia"
+   ]
+  },
   "R48": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "datos",
    "texto": "Géneros pensados para discos nuevos, no copiados de la agenda de conciertos: cada subgénero con ≥ 10 discos y ninguna familia con más del 30 % (propuesta en data/taxonomia_propuesta.yaml; la decide el usuario)",
    "comprobaciones": [
@@ -1528,28 +1536,25 @@
  },
  "comprobaciones": {
   "familias_presentes": {
-   "estado": "fallo",
+   "estado": "ok",
    "valor": {
-    "punkgarage": 500,
-    "indiepop": 661,
-    "rockmetal": 1885,
-    "synthdark": 236,
-    "hardrock": 636,
-    "cantautores": 185,
-    "country": 1358,
-    "blues": 307
+    "punkgarage": 588,
+    "indiepop": 777,
+    "rock": 881,
+    "metal": 1159,
+    "hardrock": 565,
+    "synthdark": 377,
+    "country": 1199,
+    "folk": 661,
+    "blues": 394
    },
    "detalle": "mínimo 20 por familia",
-   "ejemplos": [
-    "folk: 0",
-    "metal: 0",
-    "rock: 0"
-   ]
+   "ejemplos": []
   },
   "solo_ingles": {
    "estado": "ok",
    "valor": 0,
-   "detalle": "1339 discos sin idioma verificado",
+   "detalle": "1573 discos sin idioma verificado",
    "ejemplos": []
   },
   "sin_ep": {
@@ -1579,46 +1584,35 @@
   "ventana_y_meses": {
    "estado": "ok",
    "valor": {
-    "2026-01": 244,
-    "2026-02": 255,
-    "2026-03": 303,
-    "2026-04": 318,
-    "2026-05": 405,
-    "2026-06": 362,
-    "2026-07": 296,
-    "2026-08": 372,
-    "2026-09": 435,
-    "2026-10": 570,
-    "2026-11": 303,
-    "2026-12": 60,
-    "2027-01": 30,
-    "2027-02": 17,
-    "2027-03": 8,
-    "2027-04": 2
+    "2026-01": 324,
+    "2026-02": 338,
+    "2026-03": 399,
+    "2026-04": 403,
+    "2026-05": 485,
+    "2026-06": 419,
+    "2026-07": 324,
+    "2026-08": 414,
+    "2026-09": 475,
+    "2026-10": 637,
+    "2026-11": 339,
+    "2026-12": 78,
+    "2027-01": 35,
+    "2027-02": 25,
+    "2027-03": 11,
+    "2027-04": 3
    },
    "detalle": "ventana ['2026-01-01', '2027-06-05']; mínimo 30 por mes",
    "ejemplos": []
   },
   "taxonomia_valida": {
-   "estado": "fallo",
-   "valor": 2408,
+   "estado": "ok",
+   "valor": 0,
    "detalle": "subgéneros y familias que no existen en la taxonomía",
-   "ejemplos": [
-    "The Molotovs – Welcome To Urbia: ['mod', 'punk']",
-    "Panchiko – Chimera: ['alternative-rock', 'indie-rock', 'dream-pop', 'emo']",
-    "Bullet for My Valentine – Social Apocalypse: ['metalcore']",
-    "Bruce Dickinson – PsychoGod: ['heavy-metal']",
-    "The Chats – Half Cut: ['punk', 'garage-rock', 'hard-rock']",
-    "Staind – The Space Between the Darkness and the Light: ['alternative-rock', 'heavy-metal', 'nu-metal']",
-    "Still Ruins – Through The Glass: ['darkwave', 'dream-pop', 'post-punk', 'synth-pop']",
-    "Slash featuring Myles Kennedy and the Conspirators – Flying Blind: ['hard-rock']",
-    "Ryley Walker – Darkening the Glass: ['indie-folk', 'indie-rock', 'singer-songwriter']",
-    "Blondie – High Noon: ['new-wave', 'punk', 'pop-rock', 'power-pop']"
-   ]
+   "ejemplos": []
   },
   "varios_subgeneros": {
    "estado": "ok",
-   "valor": 2037,
+   "valor": 2089,
    "detalle": "discos con dos o más subgéneros",
    "ejemplos": []
   },
@@ -1634,53 +1628,40 @@
   },
   "coherencia_fuentes": {
    "estado": "fallo",
-   "valor": 70.0,
-   "detalle": "908 de 1297; mínimo 90.0 %",
+   "valor": 75.4,
+   "detalle": "1094 de 1451; mínimo 90.0 %",
    "ejemplos": [
     "Tophouse – The Bigger Picture: fuente de country, subgéneros ['indie-folk']",
-    "in:tides – In:Tides: fuente de metal, subgéneros ['instrumental', 'post-rock']",
-    "Grymheart – Wake Not The Beast: fuente de metal, subgéneros ['folk-metal', 'power-metal']",
-    "Girish and The Chronicles – Disintegrate: fuente de hardrock, subgéneros ['hard-rock']",
-    "Yngwie Malmsteen – Hell or High Water: fuente de hardrock, subgéneros ['heavy-metal', 'power-metal']",
-    "Shaina Hayes – Take the Case of a Rose: fuente de country, subgéneros ['indie-folk', 'contemporary-folk', 'indie-pop']",
+    "The Revivalists – Get It Honest: fuente de country, subgéneros ['alternative-rock']",
+    "Nicole Mitchell & Joe Westerlund – Written in the Universe: fuente de country, subgéneros ['experimental-rock']",
+    "in:tides – In:Tides: fuente de metal, subgéneros ['post-rock']",
+    "Yngwie Malmsteen – Hell or High Water: fuente de hardrock, subgéneros ['heavy-metal']",
+    "Shaina Hayes – Take the Case of a Rose: fuente de country, subgéneros ['contemporary-folk', 'indie-folk', 'indie-pop']",
     "Radie Peat – No Human Tongue Can Tell: fuente de country, subgéneros ['contemporary-folk']",
     "Jaren Johnston – The Guest Room: fuente de country, subgéneros ['southern-rock']",
     "James Felice – Homeworld Blue: fuente de country, subgéneros ['contemporary-folk', 'singer-songwriter']",
-    "Iron Savior – Deathbringer: fuente de hardrock, subgéneros ['heavy-metal', 'power-metal', 'speed-metal']"
+    "Iron Savior – Deathbringer: fuente de hardrock, subgéneros ['heavy-metal']"
    ]
   },
   "muestra_de_referencia": {
-   "estado": "fallo",
-   "valor": 83.0,
-   "detalle": "44 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
+   "estado": "ok",
+   "valor": 86.8,
+   "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
-    "Onasander & RNGMNN – Illumination Phases: ha desaparecido de la web",
-    "Sick Joy – More Forever: le falta alternative-rock",
+    "Onasander & RNGMNN – Illumination Phases: le falta synthwave; falta la familia synthdark",
     "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
     "Art d’Ecco – Scheele's Green: le falta glam-sleaze",
     "Linda Perry – Let It Die Here: sobra classic-rock",
-    "Æther Realm – Season of Bloodshed: le falta symphonic-metal|death-metal",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
     "Kahil El’Zabar – Sketches For Trane: debía quedar fuera",
-    "Michael Bormann’s Jaded Hard – South West: le falta classic-hard-rock"
+    "Hildur Guðnadóttir; Deutsches Symphonie-Orchester Berlin, Robert Ames – This Will Be Us: debía quedar fuera"
    ]
   },
   "acuerdo_wikipedia": {
-   "estado": "fallo",
-   "valor": 60.5,
-   "detalle": "101 de 167 discos con la familia que indica Wikipedia; mínimo 85.0 %",
-   "ejemplos": [
-    "Beyond the Black – Break the Silence: Wikipedia «Power metal, symphonic metal», aquí ['rockmetal']",
-    "Crystal Lake – The Weight of Sound: Wikipedia «Metalcore, deathcore», aquí ['rockmetal']",
-    "The Damned – Not Like Everybody Else: Wikipedia «Rock», aquí ['punkgarage', 'rockmetal']",
-    "Poppy – Empty Hands: Wikipedia «Metalcore, alternative metal, industrial metal», aquí ['rockmetal']",
-    "Textures – Genotype: Wikipedia «Progressive metalcore, djent», aquí ['rockmetal']",
-    "Beverly Glenn‐Copeland – Laughter in Summer: Wikipedia «Experimental», aquí ['country']",
-    "Mayhem – Liturgy of Death: Wikipedia «Black metal», aquí ['rockmetal']",
-    "Hen Ogledd – Discombobulated: Wikipedia «Alternative rock, experimental», aquí ['rockmetal']",
-    "Sylosis – The New Flesh: Wikipedia «Melodic death metal», aquí ['rockmetal']",
-    "Bill Frisell – In My Dreams: Wikipedia «Folk, jazz», aquí ['country']"
-   ]
+   "estado": "sin_datos",
+   "valor": null,
+   "detalle": "",
+   "ejemplos": []
   },
   "fuentes_estado": {
    "estado": "ok",
@@ -1789,19 +1770,19 @@
   "cobertura_campos": {
    "estado": "ok",
    "valor": {
-    "portada": 95.6,
-    "fecha_exacta": 92.4,
-    "sello": 92.9,
-    "pistas": 92.8,
+    "portada": 95.0,
+    "fecha_exacta": 91.8,
+    "sello": 92.1,
+    "pistas": 92.3,
     "subgenero": 80.1,
-    "enlace_escucha": 92.7
+    "enlace_escucha": 91.9
    },
-   "detalle": "3877 discos ya publicados",
+   "detalle": "4587 discos ya publicados",
    "ejemplos": []
   },
   "cobertura_portadas": {
    "estado": "ok",
-   "valor": 95.6,
+   "valor": 95.0,
    "detalle": "mínimo 95 %",
    "ejemplos": []
   },
@@ -1813,7 +1794,7 @@
   },
   "pruebas_por_fuente": {
    "estado": "aviso",
-   "valor": 60.7,
+   "valor": 59.1,
    "detalle": "cada disco con fuente y fecha; falta la confianza por fuente (P7)",
    "ejemplos": []
   },
@@ -1824,32 +1805,32 @@
    "ejemplos": []
   },
   "resenas_discos_conocidos": {
-   "estado": "sin_datos",
-   "valor": null,
-   "detalle": "",
+   "estado": "ok",
+   "valor": 100.0,
+   "detalle": "161 de 161 discos con nota de Metacritic tienen ≥ 3 reseñas (mínimo 90.0 %)",
    "ejemplos": []
   },
   "resenas_cobertura": {
    "estado": "ok",
    "valor": {
-    "con_resena_pct": 50.1,
-    "media_por_disco": 1.3,
-    "con_3_o_mas": 64,
-    "con_agregador_integrado": 15
+    "con_resena_pct": 53.9,
+    "media_por_disco": 1.9,
+    "con_3_o_mas": 371,
+    "con_agregador_integrado": 317
    },
-   "detalle": "1943 de 3877 discos publicados con reseñas (mínimo 50.0 %)",
+   "detalle": "2471 de 4587 discos publicados con reseñas (mínimo 50.0 %)",
    "ejemplos": []
   },
   "reseñas_con_frase": {
    "estado": "ok",
-   "valor": 95.0,
-   "detalle": "2415 de 2542 reseñas con frase",
+   "valor": 71.1,
+   "detalle": "3402 de 4784 reseñas con frase",
    "ejemplos": []
   },
   "canciones": {
    "estado": "ok",
-   "valor": 85.5,
-   "detalle": "3401 de 3980 fichas con lista de canciones",
+   "valor": 84.9,
+   "detalle": "4000 de 4709 fichas con lista de canciones",
    "ejemplos": []
   },
   "mejores_del_anio": {
@@ -1881,15 +1862,15 @@
   },
   "web_publicada": {
    "estado": "ok",
-   "valor": 3980,
-   "detalle": "la web tiene 3980 discos y los datos 3980",
+   "valor": 4709,
+   "detalle": "la web tiene 4709 discos y los datos 4709",
    "ejemplos": []
   },
   "rss_y_calendarios": {
    "estado": "ok",
    "valor": {
-    "rss": 165,
-    "calendarios": 9
+    "rss": 173,
+    "calendarios": 12
    },
    "detalle": "",
    "ejemplos": []
@@ -1902,7 +1883,7 @@
   },
   "capturas_al_dia": {
    "estado": "ok",
-   "valor": 0.4,
+   "valor": 0.1,
    "detalle": "días desde las capturas más antiguas (máximo 8)",
    "ejemplos": []
   },
@@ -1932,14 +1913,14 @@
   },
   "pruebas_existentes": {
    "estado": "ok",
-   "valor": 149,
+   "valor": 150,
    "detalle": "pruebas unitarias y de extremo a extremo",
    "ejemplos": []
   },
   "sin_secretos": {
-   "estado": "ok",
-   "valor": 0,
-   "detalle": "claves o tokens escritos en el repositorio",
+   "estado": "fallo",
+   "valor": null,
+   "detalle": "error al comprobar: FileNotFoundError: [Errno 2] No such file or directory: '/home/user/novedades-discos/site/d/25-year-screamer-and-from-the-deep-there-is-a-light.html'",
    "ejemplos": []
   },
   "informe_secciones": {
@@ -1950,7 +1931,7 @@
   },
   "estudio_repetible": {
    "estado": "ok",
-   "valor": 6,
+   "valor": 7,
    "detalle": "días desde el último estudio (máximo 120)",
    "ejemplos": []
   },
@@ -1962,14 +1943,14 @@
   },
   "paginas_de_disco": {
    "estado": "ok",
-   "valor": 3980,
-   "detalle": "páginas de disco de 3980 (faltan 0, sin vista previa 0, sobran 0)",
+   "valor": 4709,
+   "detalle": "páginas de disco de 4709 (faltan 0, sin vista previa 0, sobran 0)",
    "ejemplos": []
   },
   "resumen_corto": {
    "estado": "ok",
-   "valor": 19.1,
-   "detalle": "% de fichas con resumen (759 de 3980); todas con 1–2 frases",
+   "valor": 2.4,
+   "detalle": "% de fichas con resumen (113 de 4709); todas con 1–2 frases",
    "ejemplos": []
   },
   "nombres_de_medios": {
@@ -1980,7 +1961,7 @@
   },
   "origen_artistas": {
    "estado": "ok",
-   "valor": 91.9,
+   "valor": 92.4,
    "detalle": "% de discos (con artista en MusicBrainz) con el país del artista (mínimo 80 %)",
    "ejemplos": []
   },
@@ -1992,7 +1973,7 @@
   },
   "popularidad_discos": {
    "estado": "ok",
-   "valor": 67.5,
+   "valor": 67.6,
    "detalle": "% de discos (con identificador) con oyentes en ListenBrainz (mínimo 5 %)",
    "ejemplos": []
   },
@@ -2000,109 +1981,127 @@
    "estado": "fallo",
    "valor": {
     "blues": {
-     "2026-01": 75.9,
-     "2026-02": 68.4,
-     "2026-03": 82.4,
-     "2026-04": 72.0,
-     "2026-05": 74.3,
-     "2026-06": 84.6,
-     "2026-07": 96.0,
-     "2026-08": 76.9,
-     "2026-09": 93.8,
-     "2026-10": 76.3,
-     "2026-11": 66.7
-    },
-    "cantautores": {
-     "2026-05": 25.9,
-     "2026-06": 55.6,
-     "2026-08": 54.5,
-     "2026-09": 33.3,
-     "2026-10": 30.0
+     "2026-01": 71.8,
+     "2026-02": 68.8,
+     "2026-03": 83.7,
+     "2026-04": 71.4,
+     "2026-05": 76.1,
+     "2026-06": 75.0,
+     "2026-07": 92.6,
+     "2026-08": 93.3,
+     "2026-09": 85.7,
+     "2026-10": 65.3,
+     "2026-11": 50.0
     },
     "country": {
-     "2026-01": 20.4,
-     "2026-02": 16.4,
-     "2026-03": 39.6,
-     "2026-04": 47.4,
-     "2026-05": 46.2,
-     "2026-06": 53.8,
-     "2026-07": 68.4,
-     "2026-08": 60.7,
-     "2026-09": 70.7,
-     "2026-10": 61.6,
-     "2026-11": 58.8
+     "2026-01": 72.1,
+     "2026-02": 67.1,
+     "2026-03": 71.3,
+     "2026-04": 70.4,
+     "2026-05": 68.0,
+     "2026-06": 64.4,
+     "2026-07": 70.7,
+     "2026-08": 65.2,
+     "2026-09": 73.8,
+     "2026-10": 69.8,
+     "2026-11": 65.2
+    },
+    "folk": {
+     "2026-01": 52.8,
+     "2026-02": 54.8,
+     "2026-03": 62.1,
+     "2026-04": 57.8,
+     "2026-05": 62.5,
+     "2026-06": 55.7,
+     "2026-07": 53.5,
+     "2026-08": 63.1,
+     "2026-09": 63.9,
+     "2026-10": 55.2,
+     "2026-11": 42.5
     },
     "hardrock": {
-     "2026-01": 50.0,
-     "2026-02": 41.9,
-     "2026-03": 51.4,
-     "2026-04": 52.9,
-     "2026-05": 54.3,
-     "2026-06": 76.1,
-     "2026-07": 47.7,
-     "2026-08": 37.8,
-     "2026-09": 37.4,
-     "2026-10": 39.3,
-     "2026-11": 44.1
+     "2026-01": 47.1,
+     "2026-02": 43.3,
+     "2026-03": 55.6,
+     "2026-04": 55.3,
+     "2026-05": 60.8,
+     "2026-06": 76.3,
+     "2026-07": 35.5,
+     "2026-08": 30.6,
+     "2026-09": 31.8,
+     "2026-10": 34.2,
+     "2026-11": 40.4
     },
     "indiepop": {
-     "2026-01": 15.0,
-     "2026-02": 12.7,
-     "2026-03": 19.1,
-     "2026-04": 17.9,
-     "2026-05": 23.8,
-     "2026-06": 23.4,
-     "2026-07": 27.8,
-     "2026-08": 32.8,
-     "2026-09": 20.0,
-     "2026-10": 15.4,
-     "2026-11": 16.3
+     "2026-01": 31.5,
+     "2026-02": 28.2,
+     "2026-03": 37.3,
+     "2026-04": 28.6,
+     "2026-05": 39.8,
+     "2026-06": 35.2,
+     "2026-07": 50.0,
+     "2026-08": 37.1,
+     "2026-09": 30.8,
+     "2026-10": 23.3,
+     "2026-11": 14.8
+    },
+    "metal": {
+     "2026-01": 58.3,
+     "2026-02": 72.9,
+     "2026-03": 67.0,
+     "2026-04": 66.3,
+     "2026-05": 73.6,
+     "2026-06": 62.0,
+     "2026-07": 63.3,
+     "2026-08": 71.1,
+     "2026-09": 61.2,
+     "2026-10": 55.2,
+     "2026-11": 56.3
     },
     "punkgarage": {
-     "2026-01": 31.0,
-     "2026-02": 44.7,
-     "2026-03": 51.4,
-     "2026-04": 37.2,
-     "2026-05": 44.3,
-     "2026-06": 34.7,
-     "2026-07": 48.9,
-     "2026-08": 38.5,
-     "2026-09": 39.6,
-     "2026-10": 27.3,
-     "2026-11": 33.3
+     "2026-01": 54.1,
+     "2026-02": 40.9,
+     "2026-03": 53.5,
+     "2026-04": 45.3,
+     "2026-05": 47.9,
+     "2026-06": 42.6,
+     "2026-07": 55.3,
+     "2026-08": 43.5,
+     "2026-09": 38.2,
+     "2026-10": 29.4,
+     "2026-11": 27.7
     },
-    "rockmetal": {
-     "2026-01": 47.8,
-     "2026-02": 58.2,
-     "2026-03": 54.3,
-     "2026-04": 53.6,
-     "2026-05": 56.7,
-     "2026-06": 58.6,
-     "2026-07": 53.3,
-     "2026-08": 60.9,
-     "2026-09": 50.0,
-     "2026-10": 45.8,
-     "2026-11": 46.6
+    "rock": {
+     "2026-01": 35.8,
+     "2026-02": 46.0,
+     "2026-03": 40.3,
+     "2026-04": 41.0,
+     "2026-05": 51.2,
+     "2026-06": 50.6,
+     "2026-07": 47.7,
+     "2026-08": 45.2,
+     "2026-09": 39.6,
+     "2026-10": 30.2,
+     "2026-11": 28.3
     },
     "synthdark": {
-     "2026-01": 27.8,
-     "2026-02": 28.6,
-     "2026-03": 13.6,
-     "2026-04": 16.7,
-     "2026-05": 30.8,
-     "2026-06": 17.4,
-     "2026-07": 40.0,
-     "2026-09": 9.1,
-     "2026-10": 26.9,
-     "2026-11": 0.0
+     "2026-01": 39.3,
+     "2026-02": 43.8,
+     "2026-03": 25.0,
+     "2026-04": 21.4,
+     "2026-05": 40.0,
+     "2026-06": 21.1,
+     "2026-07": 42.9,
+     "2026-08": 40.9,
+     "2026-09": 35.3,
+     "2026-10": 26.2,
+     "2026-11": 10.0
     }
    },
    "detalle": "% de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media",
    "ejemplos": [
-    "country 2026-01: 20.4 % (media de la familia 49 %)",
-    "country 2026-02: 16.4 % (media de la familia 49 %)",
-    "synthdark 2026-09: 9.1 % (media de la familia 21 %)",
-    "synthdark 2026-11: 0.0 % (media de la familia 21 %)"
+    "indiepop 2026-11: 14.8 % (media de la familia 32 %)",
+    "synthdark 2026-11: 10.0 % (media de la familia 31 %)"
    ]
   },
   "taxonomia_traducida": {
@@ -2113,31 +2112,31 @@
   },
   "validacion_automatica": {
    "estado": "ok",
-   "valor": 67,
+   "valor": 68,
    "detalle": "comprobaciones automáticas en scraper/validar.py",
    "ejemplos": []
   },
   "descubrimiento_referencias": {
    "estado": "ok",
    "valor": null,
-   "detalle": "Metacritic – All New Music by Release Date: ok, 151 discos · en la web 104 · perdidos 3 (2.8 %) · descartados con motivo 25 · no son novedad 5 · de otros géneros 7 · sin poder saber su género 7 (máximo 10.0 % perdidos)",
+   "detalle": "Metacritic – All New Music by Release Date: ok, 151 discos · en la web 112 · perdidos 5 (4.3 %) · descartados con motivo 18 · no son novedad 7 · de otros géneros 4 · sin poder saber su género 5 (máximo 10.0 % perdidos)",
    "ejemplos": [
     "perdido: dis fig – what to make of these mortal hands (death industrial, post-industrial)",
+    "perdido: ella thompson – triumph and sadness (r&b, soul)",
+    "perdido: susanne sundfor – revelations of divine love (art pop, electropop, jazz)",
     "perdido: faust – moi (krautrock, experimental rock, progressive rock)",
     "perdido: miley – bass persuades (pop, pop rock, rock)",
     "sin género: all – all",
     "sin género: howlin rain – watermelon",
     "sin género: anna butterss john raymond ben lumsdaine – beginningless",
     "sin género:  at – autosmile",
-    "sin género: helen – lindas head",
-    "sin género: wishy – natures pill",
-    "sin género: hug – hug"
+    "sin género: helen – lindas head"
    ]
   },
   "peticiones_registradas": {
    "estado": "ok",
-   "valor": 74,
-   "detalle": "74 peticiones de 90 mensajes; todas con requisito",
+   "valor": 79,
+   "detalle": "79 peticiones de 98 mensajes; todas con requisito",
    "ejemplos": []
   },
   "datos_al_dia": {
@@ -2159,20 +2158,20 @@
    "ejemplos": []
   },
   "famosos_presentes": {
-   "estado": "ok",
-   "valor": 96.3,
-   "detalle": "158 de 164 discos conocidos de nuestros géneros están en la web (mínimo 95.0 %); 9 apartados por las reglas (EP, reedición, otro idioma…)",
+   "estado": "fallo",
+   "valor": 84.7,
+   "detalle": "166 de 196 discos conocidos de nuestros géneros están en la web (mínimo 95.0 %); 10 apartados por las reglas (EP, reedición, otro idioma…)",
    "ejemplos": [
-    "Nia Archives – Emotional Junglist (Jungle, R&B, Britpop): descartado, otro género (según MusicBrainz: jungle, contemporary r&b, jungle)",
-    "Røry – Bloodletting (Alternative rock, metalcore): descartado, otro género (según MusicBrainz: female vocals)",
-    "Metalite – Discovery (Power metal)",
+    "The Kid Laroi – Before I Forget (R&B): descartado, otro género (según la descripción de la fuente)",
+    "Madison Beer – Locket (Pop, R&B): descartado, otro género (según la descripción de la fuente)",
+    "Ari Lennox – Vacancy (R&B, soul): descartado, otro género (según la descripción de la fuente)",
     "We the Kingdom – Dear Jesus (Folk rock): descartado, otro género (según MusicBrainz: contemporary christian, contemporary christian)",
-    "Bill Orcutt and Mabe Fratti – Almost Waking (Experimental)",
-    "Violet Grohl – Be Sweet to Me (Alternative rock, grunge): descartado, otro género (según MusicBrainz: female vocals)",
-    "(regla) Haken – In a Fever Dream (Progressive metal): descartado, EP según MusicBrainz",
-    "(regla) Tucker Wetmore – Sunburn Mixtape (Country pop): descartado, EP según MusicBrainz",
-    "(regla) Grateful Dead – Summer Magic 1985 (Rock): descartado, tipo excluido: Compilation",
-    "(regla) U2 – Days of Ash (Rock): descartado, EP según MusicBrainz"
+    "Ella Mai – Do You Still Love Me? (R&B): descartado, otro género (según la descripción de la fuente)",
+    "Brent Faiyaz – Icon (R&B): descartado, otro género (según la descripción de la fuente)",
+    "Jill Scott – To Whom This May Concern (R&B, neo soul): descartado, otro género (según la descripción de la fuente)",
+    "Absolutely – Paracosm (R&B, pop): descartado, otro género (según la descripción de la fuente)",
+    "Leigh-Anne – My Ego Told Me To (Pop, R&B): descartado, otro género (según la descripción de la fuente)",
+    "NCT JNJM – Both Sides (Hip-hop, R&B): descartado, otro género (según la descripción de la fuente)"
    ]
   },
   "perdidos_reportados": {
@@ -2186,45 +2185,40 @@
   },
   "fama_cobertura": {
    "estado": "ok",
-   "valor": 96.6,
-   "detalle": "3744 de 3877 discos con alguna medida de fama (mínimo 95.0 %)",
+   "valor": 97.0,
+   "detalle": "4449 de 4587 discos con alguna medida de fama (mínimo 95.0 %)",
    "ejemplos": [
     "Stone – Psalms of Dust and Bone",
     "Stone – FALLING.....Stone",
+    "Mike Miley & Rival Sons – Mike Miley Trio - Drummer Boy (A Tribute to Vince Guaraldi)",
     "Zebra – V",
     "CTRL CLICK – Systems for Disassembly",
     "BOM, Miranda!, Lali – BAILAR O MORIR",
     "Psychic Death – The Garden / The Grave",
     "春山後潮 Spring Hill Post Tide – 打開城邦的門 The City Portal Will Be Open",
-    "Miranda Lambert – Songline",
-    "henry o henry – Apocrypha",
-    "Bob Catley – Far Away... Live in Concert"
+    "Andrew Wasylyk and Tommy Perman – House With a Curse",
+    "Miranda Lambert – Songline"
    ]
   },
   "taxonomia_util": {
-   "estado": "fallo",
+   "estado": "ok",
    "valor": {
-    "subgeneros_pocos": 8,
-    "familias_grandes": 2
+    "subgeneros_pocos": 0,
+    "familias_grandes": 0
    },
-   "detalle": "8 de 54 subgéneros con pocos discos; familias demasiado grandes: country, rockmetal (propuesta en docs/taxonomia-propuesta.md)",
-   "ejemplos": [
-    "familia con más del 30 %: country (1316 de 3877)",
-    "familia con más del 30 %: rockmetal (1840 de 3877)",
-    "subgénero con menos de 10 discos: acoustic-blues (0)",
-    "subgénero con menos de 10 discos: alternative-metal (0)",
-    "subgénero con menos de 10 discos: classic-hard-rock (6)",
-    "subgénero con menos de 10 discos: electric-blues (8)",
-    "subgénero con menos de 10 discos: experimental-rock (0)",
-    "subgénero con menos de 10 discos: soul-blues (0)",
-    "subgénero con menos de 10 discos: symphonic-metal (0)",
-    "subgénero con menos de 10 discos: traditional-country (5)"
-   ]
+   "detalle": "0 de 54 subgéneros con pocos discos; familias demasiado grandes: ninguna (propuesta en docs/taxonomia-propuesta.md)",
+   "ejemplos": []
   },
   "trabajo_largo_en_github": {
    "estado": "ok",
    "valor": 0,
    "detalle": "la Action hace lo largo en cualquier rama y publica solo desde main",
+   "ejemplos": []
+  },
+  "estado_al_dia": {
+   "estado": "ok",
+   "valor": 0,
+   "detalle": "docs/estado.md con lo hecho, lo que está en marcha y lo que falta",
    "ejemplos": []
   }
  },
@@ -2293,26 +2287,23 @@
   }
  },
  "totales": {
-  "fallo": 9,
-  "ok": 164,
+  "ok": 170,
+  "fallo": 5,
   "aviso": 2,
-  "sin_comprobar": 8,
-  "sin_datos": 1
+  "sin_comprobar": 8
  },
  "peticiones": {
-  "total": 74,
-  "pendiente": 19,
-  "cumplida": 54,
+  "total": 79,
+  "cumplida": 64,
+  "pendiente": 14,
   "rechazada": 1,
   "lista": [
    {
     "id": "Q001",
     "mensaje": 1,
     "pide": "Web de novedades de country/americana/folk y hard rock/AOR, solo discos en inglés",
-    "estado": "pendiente",
-    "faltan": [
-     "R1"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q002",
@@ -2325,11 +2316,8 @@
     "id": "Q003",
     "mensaje": 1,
     "pide": "Taxonomía cerrada con alias, varios subgéneros por disco y subgéneros frontera",
-    "estado": "pendiente",
-    "faltan": [
-     "R8",
-     "M2"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q004",
@@ -2342,10 +2330,8 @@
     "id": "Q005",
     "mensaje": 1,
     "pide": "Nunca crear subgéneros automáticamente: proponerlos en el informe",
-    "estado": "pendiente",
-    "faltan": [
-     "R11"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q006",
@@ -2511,10 +2497,8 @@
     "id": "Q027",
     "mensaje": 13,
     "pide": "Añadir los géneros y subgéneros de agenda-conciertos (rock, pop y afines; también el mensaje 14)",
-    "estado": "pendiente",
-    "faltan": [
-     "R9"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q028",
@@ -2572,8 +2556,10 @@
     "id": "Q035",
     "mensaje": 27,
     "pide": "Claves LASTFM_KEY y DISCOGS_TOKEN como secretos, sin que salgan en claro",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "R40"
+    ]
    },
    {
     "id": "Q036",
@@ -2686,6 +2672,7 @@
     "pide": "Saber cómo entran los discos nuevos cada semana y que no se pierden",
     "estado": "pendiente",
     "faltan": [
+     "R43",
      "R44"
     ]
    },
@@ -2769,10 +2756,8 @@
     "id": "Q062",
     "mensaje": 0,
     "pide": "¿Cómo haces las críticas? Ella Langley – Dandelion es muy famoso y no tiene ninguna (mensaje con capturas)",
-    "estado": "pendiente",
-    "faltan": [
-     "R45"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q063",
@@ -2799,8 +2784,10 @@
     "id": "Q066",
     "mensaje": 85,
     "pide": "Demasiados discos al azar y nada famosos; faltan los importantes de artistas de éxito, en todos los estilos",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "R43"
+    ]
    },
    {
     "id": "Q067",
@@ -2843,19 +2830,15 @@
     "id": "Q072",
     "mensaje": 86,
     "pide": "¿Tiene sentido para discos el árbol de géneros sacado de la agenda de conciertos? Quiero esos géneros o parecidos, pero la taxonomía puede ser completamente diferente (y el estado de todo)",
-    "estado": "pendiente",
-    "faltan": [
-     "R48"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q073",
     "mensaje": 88,
     "pide": "Adelante con la propuesta de géneros tal cual (y de dónde la he sacado)",
-    "estado": "pendiente",
-    "faltan": [
-     "R48"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q074",
@@ -2863,10 +2846,46 @@
     "pide": "Contestar cada mensaje y tenerlo en cuenta en el plan; terminar sin depender de la sesión (se queda sin tokens)",
     "estado": "cumplida",
     "faltan": []
+   },
+   {
+    "id": "Q075",
+    "mensaje": 91,
+    "pide": "Saber el estado de las tareas: hecho, en marcha, pendiente, % acabado y cuántos días faltan",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q076",
+    "mensaje": 92,
+    "pide": "Gastar mucho menos cuota (18 % de la semanal desde las 22 h) y no quedarse parado de madrugada",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q077",
+    "mensaje": 93,
+    "pide": "Qué hay en la web y qué discos entran este sábado: la recogida programada tiene que funcionar sí o sí",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q078",
+    "mensaje": 95,
+    "pide": "No perder trabajo por cortes (¿qué persistencia y cada cuánto?) y no tener que abrir él sesiones nuevas",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q079",
+    "mensaje": 97,
+    "pide": "¿Todo es automático y tú no haces nada? Gastar pocos tokens pero acabar todas las tareas pendientes del plan; la sesión nueva no debe perder el contexto",
+    "estado": "cumplida",
+    "faltan": []
    }
   ]
  },
  "avisos_historial": [
+  "familia «synthdark»: 236 → 377",
   "fuente «radar_deezer»: 967 → 4572",
   "motivo «no es nuevo»: 63 → 330",
   "fuente «glide» ha dejado de dar discos (2 → 0)"
