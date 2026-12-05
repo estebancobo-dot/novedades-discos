@@ -106,7 +106,7 @@
 "articulo": "Before I Forget (The Kid Laroi album)",
 "fecha": "2026-01-09",
 "genero": "R&B",
-"nuestro": true,
+"nuestro": false,
 "ep": false
 },
 {
@@ -241,7 +241,7 @@
 "articulo": "Locket (album)",
 "fecha": "2026-01-16",
 "genero": "Pop, R&B",
-"nuestro": true,
+"nuestro": false,
 "ep": false
 },
 {
@@ -313,7 +313,7 @@
 "articulo": "Vacancy (Ari Lennox album)",
 "fecha": "2026-01-23",
 "genero": "R&B, soul",
-"nuestro": true,
+"nuestro": false,
 "ep": false
 },
 {
@@ -673,7 +673,7 @@
 "articulo": "Do You Still Love Me? (album)",
 "fecha": "2026-02-06",
 "genero": "R&B",
-"nuestro": true,
+"nuestro": false,
 "ep": false
 },
 {
@@ -808,7 +808,7 @@
 "articulo": "Icon (Brent Faiyaz album)",
 "fecha": "2026-02-13",
 "genero": "R&B",
-"nuestro": true,
+"nuestro": false,
 "ep": false
 },
 {
@@ -862,7 +862,7 @@
 "articulo": "To Whom This May Concern",
 "fecha": "2026-02-13",
 "genero": "R&B, neo soul",
-"nuestro": true,
+"nuestro": false,
 "ep": false
 },
 {
@@ -898,7 +898,7 @@
 "articulo": "Paracosm (Absolutely album)",
 "fecha": "2026-02-20",
 "genero": "R&B, pop",
-"nuestro": true,
+"nuestro": false,
 "ep": false
 },
 {
@@ -952,7 +952,7 @@
 "articulo": "My Ego Told Me To",
 "fecha": "2026-02-20",
 "genero": "Pop, R&B",
-"nuestro": true,
+"nuestro": false,
 "ep": false
 },
 {
@@ -1051,7 +1051,7 @@
 "articulo": "Both Sides (EP)",
 "fecha": "2026-02-23",
 "genero": "Hip-hop, R&B",
-"nuestro": true,
+"nuestro": false,
 "ep": false
 },
 {
@@ -1384,7 +1384,7 @@
 "articulo": "Monica (album)",
 "fecha": "2026-03-13",
 "genero": "R&B",
-"nuestro": true,
+"nuestro": false,
 "ep": false
 },
 {
@@ -2338,7 +2338,7 @@
 "articulo": "Fidelity (album)",
 "fecha": "2026-04-17",
 "genero": "R&B",
-"nuestro": true,
+"nuestro": false,
 "ep": false
 },
 {
@@ -2347,7 +2347,7 @@
 "articulo": "Konnakol (album)",
 "fecha": "2026-04-17",
 "genero": "Pop, R&B",
-"nuestro": true,
+"nuestro": false,
 "ep": false
 },
 {
@@ -2779,7 +2779,7 @@
 "articulo": "Electric Love (Brother Wallace album)",
 "fecha": "2026-05-08",
 "genero": "Soul, R&B",
-"nuestro": true,
+"nuestro": false,
 "ep": false
 },
 {
@@ -2788,7 +2788,7 @@
 "articulo": "Brown (Chris Brown album)",
 "fecha": "2026-05-08",
 "genero": "R&B",
-"nuestro": true,
+"nuestro": false,
 "ep": false
 },
 {
@@ -2977,7 +2977,7 @@
 "articulo": "Habibti (album)",
 "fecha": "2026-05-15",
 "genero": "R&B",
-"nuestro": true,
+"nuestro": false,
 "ep": false
 },
 {
@@ -3004,7 +3004,7 @@
 "articulo": "Of Earth & Wires",
 "fecha": "2026-05-15",
 "genero": "Pop, R&B",
-"nuestro": true,
+"nuestro": false,
 "ep": false
 },
 {
@@ -3220,7 +3220,7 @@
 "articulo": "Marcriá",
 "fecha": "2026-05-25",
 "genero": "Reggaeton, Latin pop, R&B",
-"nuestro": true,
+"nuestro": false,
 "ep": false
 },
 {
@@ -3769,7 +3769,7 @@
 "articulo": "God Must Really Love Me (album)",
 "fecha": "2026-06-12",
 "genero": "Pop, R&B, gospel",
-"nuestro": true,
+"nuestro": false,
 "ep": false
 },
 {
@@ -4363,7 +4363,7 @@
 "articulo": "Made You Think I Was Gone ...But",
 "fecha": "2026-07-17",
 "genero": "Hip-hop, R&B",
-"nuestro": true,
+"nuestro": false,
 "ep": false
 },
 {
@@ -4417,7 +4417,7 @@
 "articulo": "Gentleman (Budjerah album)",
 "fecha": "2026-07-24",
 "genero": "R&B, pop, soul",
-"nuestro": true,
+"nuestro": false,
 "ep": false
 },
 {
@@ -4543,7 +4543,7 @@
 "articulo": "Petal (album)",
 "fecha": "2026-07-31",
 "genero": "Pop, R&B",
-"nuestro": true,
+"nuestro": false,
 "ep": false
 },
 {
@@ -4570,7 +4570,7 @@
 "articulo": "Oriadé",
 "fecha": "2026-07-31",
 "genero": "Afrobeats, R&B, amapiano",
-"nuestro": true,
+"nuestro": false,
 "ep": false
 },
 {
@@ -4696,7 +4696,7 @@
 "articulo": "Therapy at the Club",
 "fecha": "2026-08-07",
 "genero": "R&B, pop",
-"nuestro": true,
+"nuestro": false,
 "ep": false
 },
 {
@@ -5785,7 +5785,7 @@
 "articulo": "Audacity (Jae Stephens album)",
 "fecha": "2026-09-25",
 "genero": "R&B, pop",
-"nuestro": true,
+"nuestro": false,
 "ep": false
 },
 {
@@ -6001,7 +6001,7 @@
 "articulo": "Frequency of Love",
 "fecha": "2026-10-02",
 "genero": "R&B",
-"nuestro": true,
+"nuestro": false,
 "ep": false
 },
 {

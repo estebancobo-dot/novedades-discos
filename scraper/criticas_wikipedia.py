@@ -204,12 +204,14 @@ def _frase(titulo_cita: str | None, d: dict) -> str | None:
     return titulo_cita if len(resto) >= 4 else None
 
 
-def es_de_nuestras_familias(genero: str | None, tax) -> bool:
+def es_de_nuestras_familias(genero: str | None, tax, ambiguos=()) -> bool:
     """¿El género que pone Wikipedia es de alguna de nuestras familias? (alias y palabras de la taxonomía)."""
     # solo el nombre entero de un género («Alternative rock», «Metalcore», «Rock»), no palabras sueltas: con
     # palabras sueltas «Experimental hip-hop» o «Experimental pop» parecían nuestros
     for t in re.split(r"[,/;]| and ", genero or ""):
         n = normalizar(t)
+        if n in ambiguos:                  # «R&B» solo no es nuestro (reglas.alias_ambiguos)
+            continue
         if n and (n in tax.alias or n in tax.genericas):
             return True
     return False
@@ -227,6 +229,7 @@ def guardar_referencia(config: dict, articulos: dict[str, str]) -> None:
         return
     tax = Taxonomia(cargar_yaml(R["taxonomia"]))
     rx_ep = re.compile(config["reglas"].get("ep") or r"\bEP\b")
+    ambiguos = {normalizar(a) for a in config["reglas"].get("alias_ambiguos") or []}
     items = json.load(open(p_lect, encoding="utf-8")).get("items", [])
     discos, vistos = [], set()
     for it in items:
@@ -235,7 +238,7 @@ def guardar_referencia(config: dict, articulos: dict[str, str]) -> None:
             continue
         vistos.add(k)
         discos.append({"artista": it["artista"], "titulo": it["titulo"], "articulo": articulos[k], "fecha": it.get("fecha"),
-                       "genero": it.get("genero"), "nuestro": es_de_nuestras_familias(it.get("genero"), tax),
+                       "genero": it.get("genero"), "nuestro": es_de_nuestras_familias(it.get("genero"), tax, ambiguos),
                        "ep": bool(rx_ep.search(it.get("titulo") or ""))})
     guardar_json(ruta(R.get("referencia_wikipedia", "data/referencia_wikipedia.json")),
                  {"fecha": dt.date.today().isoformat(), "discos": discos}, ensure_ascii=False, indent=0)

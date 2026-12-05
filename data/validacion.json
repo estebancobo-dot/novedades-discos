@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-05T13:39:04+00:00",
+ "fecha": "2026-12-05T17:05:36+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -13,8 +13,8 @@
    "fallo": 1
   },
   "descubrimiento": {
-   "ok": 2,
-   "fallo": 2
+   "ok": 3,
+   "fallo": 1
   },
   "estudio": {
    "ok": 2
@@ -1405,7 +1405,7 @@
    ]
   },
   "R43": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "descubrimiento",
    "texto": "Ningún disco conocido perdido (≥ 95 % de los discos con artículo en las listas de Wikipedia de nuestros géneros están en la web)",
    "comprobaciones": [
@@ -1648,7 +1648,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: le falta synthwave; falta la familia synthdark",
-    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
+    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
     "Art d’Ecco – Scheele's Green: le falta glam-sleaze",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -1882,7 +1882,7 @@
   },
   "capturas_al_dia": {
    "estado": "ok",
-   "valor": 0.1,
+   "valor": 0.3,
    "detalle": "días desde las capturas más antiguas (máximo 8)",
    "ejemplos": []
   },
@@ -1912,7 +1912,7 @@
   },
   "pruebas_existentes": {
    "estado": "ok",
-   "valor": 152,
+   "valor": 153,
    "detalle": "pruebas unitarias y de extremo a extremo",
    "ejemplos": []
   },
@@ -2134,8 +2134,8 @@
   },
   "peticiones_registradas": {
    "estado": "ok",
-   "valor": 80,
-   "detalle": "80 peticiones de 105 mensajes; todas con requisito",
+   "valor": 81,
+   "detalle": "81 peticiones de 107 mensajes; todas con requisito",
    "ejemplos": []
   },
   "datos_al_dia": {
@@ -2157,20 +2157,20 @@
    "ejemplos": []
   },
   "famosos_presentes": {
-   "estado": "fallo",
-   "valor": 84.8,
-   "detalle": "167 de 197 discos conocidos de nuestros géneros están en la web (mínimo 95.0 %); 9 apartados por las reglas (EP, reedición, otro idioma…)",
+   "estado": "ok",
+   "valor": 97.1,
+   "detalle": "167 de 172 discos conocidos de nuestros géneros están en la web (mínimo 95.0 %); 9 apartados por las reglas (EP, reedición, otro idioma…)",
    "ejemplos": [
-    "The Kid Laroi – Before I Forget (R&B): descartado, otro género (según la descripción de la fuente)",
-    "Madison Beer – Locket (Pop, R&B): descartado, otro género (según la descripción de la fuente)",
-    "Ari Lennox – Vacancy (R&B, soul): descartado, otro género (según la descripción de la fuente)",
     "We the Kingdom – Dear Jesus (Folk rock): descartado, otro género (según MusicBrainz: contemporary christian, contemporary christian)",
-    "Ella Mai – Do You Still Love Me? (R&B): descartado, otro género (según la descripción de la fuente)",
-    "Brent Faiyaz – Icon (R&B): descartado, otro género (según la descripción de la fuente)",
-    "Jill Scott – To Whom This May Concern (R&B, neo soul): descartado, otro género (según la descripción de la fuente)",
-    "Absolutely – Paracosm (R&B, pop): descartado, otro género (según la descripción de la fuente)",
-    "Leigh-Anne – My Ego Told Me To (Pop, R&B): descartado, otro género (según la descripción de la fuente)",
-    "NCT JNJM – Both Sides (Hip-hop, R&B): descartado, otro género (según la descripción de la fuente)"
+    "Violet Grohl – Be Sweet to Me (Alternative rock, grunge): descartado, otro género (según MusicBrainz: female vocals)",
+    "Madeon – Victory (New rave, electropop): descartado, otro género (según MusicBrainz: electronic, electropop, electro house)",
+    "Nia Archives – Emotional Junglist (Jungle, R&B, Britpop): descartado, otro género (según MusicBrainz: jungle, contemporary r&b, jungle)",
+    "Tove Styrke – I Thought This Story Wasn't About Me (Pop, electropop): descartado, otro género (según la descripción de la fuente)",
+    "(regla) U2 – Days of Ash (Rock): descartado, EP según MusicBrainz",
+    "(regla) Nessa Barrett – Jesus Loves a Primadonna (Alternative pop, dark pop, pop rock): descartado, EP según MusicBrainz",
+    "(regla) U2 – Easter Lily (Rock): descartado, EP según MusicBrainz",
+    "(regla) Wage War – It Calls Me by Name (Metalcore): descartado, EP según MusicBrainz",
+    "(regla) Stella Lefty – Is This Heaven? (Country pop, indie folk): descartado, EP según MusicBrainz"
    ]
   },
   "perdidos_reportados": {
@@ -2286,16 +2286,16 @@
   }
  },
  "totales": {
-  "ok": 171,
+  "ok": 172,
   "sin_datos": 1,
   "aviso": 2,
   "sin_comprobar": 8,
-  "fallo": 3
+  "fallo": 2
  },
  "peticiones": {
-  "total": 80,
-  "cumplida": 66,
-  "pendiente": 13,
+  "total": 81,
+  "cumplida": 68,
+  "pendiente": 12,
   "rechazada": 1,
   "lista": [
    {
@@ -2670,7 +2670,6 @@
     "pide": "Saber cómo entran los discos nuevos cada semana y que no se pierden",
     "estado": "pendiente",
     "faltan": [
-     "R43",
      "R44"
     ]
    },
@@ -2782,10 +2781,8 @@
     "id": "Q066",
     "mensaje": 85,
     "pide": "Demasiados discos al azar y nada famosos; faltan los importantes de artistas de éxito, en todos los estilos",
-    "estado": "pendiente",
-    "faltan": [
-     "R43"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q067",
@@ -2884,6 +2881,13 @@
     "id": "Q080",
     "mensaje": 102,
     "pide": "Que decida yo la arquitectura y el orden: sin ruido, sin gastar tokens, automático y asíncrono (fusión automática a main)",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q081",
+    "mensaje": 107,
+    "pide": "Seguir todo de forma automática sin consultarle, salvo lo que se salga de lo planeado",
     "estado": "cumplida",
     "faltan": []
    }

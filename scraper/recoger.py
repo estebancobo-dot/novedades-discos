@@ -302,9 +302,13 @@ def main():
                 if v["subgenero"] not in ("pendiente", "", "ninguno")}
     rx_ajena = re.compile(reglas["descripcion_ajena"]) if reglas.get("descripcion_ajena") else None
 
+    ambiguos = {normalizar(a) for a in reglas.get("alias_ambiguos") or []}
+
     def de_nuestras_familias(textos: list[str]) -> bool:
         for t in textos:
             n = normalizar(t)
+            if n in ambiguos:              # «R&B» solo no basta (reglas.alias_ambiguos)
+                continue
             if n in tax.alias or n in tax.genericas or n in mapeadas:
                 return True
             palabras = set(n.split())

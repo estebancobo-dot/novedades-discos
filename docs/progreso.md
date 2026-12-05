@@ -227,3 +227,14 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
     `publicar-rama.yml` sin nada que fusionar (para a tiempo). **Sin probar aún**: el camino de fusión real (abrir la petición con el token
     de la Action y fusionar); se verá la próxima vez que una rama tenga cambios. Si falla por permisos, activar en Settings → Actions →
     «Allow GitHub Actions to create and approve pull requests» (cae a la fusión directa si no).
+20. **K2 famosos (5-dic, en la rama)**: de los 30 famosos que «faltaban», 26 eran R&B actual (Drake, Ariana Grande…): el alias «R&B» de
+    *Soul-blues y R&B* los daba por «nuestros». Nueva regla `reglas.alias_ambiguos` (config): «R&B» solo no basta (en la referencia de
+    Wikipedia y en el descarte de la recogida); con «Blues» sí. `famosos_presentes` (R43): 167 de 172 = 97,1 %, en verde. Quedan 5
+    explicados: We the Kingdom (cristiano contemporáneo), Madeon y Tove Styrke (electropop) y Nia Archives (jungle) son de otros
+    géneros; **Violet Grohl** (grunge) se descartó mal porque su única etiqueta en MusicBrainz era «female vocals» (no es un género):
+    arreglo pendiente en `recoger.enriquecer_mb` (descartar solo con una etiqueta que sí sea de otro género).
+    **R44**: Caitlyn Smith – Peace in My Mind (16-oct-2026) y Zeitgeist – These Colours (6-nov-2026) existen en Deezer pero no
+    entraron: Caitlyn sale como vecina del radar (3 coincidencias) y aun así no está; se lanza la recogida completa con la Action en la
+    rama para ver si el radar la trae (si no, hay un fallo en la fase de vecinos). Zeitgeist (conjunto de música nueva de Minnesota en
+    Deezer) puede no ser de nuestros géneros: se verá en la clasificación. Cuando la Action termine, `publicar-rama.yml` fusiona sola.
+

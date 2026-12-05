@@ -203,3 +203,17 @@ def test_lecturas_parciales_conservan_los_descartes_anteriores():
     # semanal (sin --solo): lo releído también se conserva si no ha vuelto a salir
     res = fusionar_descartados(previos, nuevos, aceptados, None, "2026-01-01")
     assert [x["artista"] for x in res] == ["Friko", "Releído", "Nuevo"]
+
+
+def test_rnb_solo_no_es_de_nuestros_generos():
+    """«R&B» es alias de Soul-blues y R&B, pero el R&B actual no es blues (K2): solo no basta; con «Blues» sí."""
+    from scraper.clasificar import Taxonomia
+    from scraper.config import cargar_config, cargar_yaml
+    from scraper.criticas_wikipedia import es_de_nuestras_familias
+    from scraper.util import normalizar
+    config = cargar_config()
+    tax = Taxonomia(cargar_yaml(config["rutas"]["taxonomia"]))
+    amb = {normalizar(a) for a in config["reglas"]["alias_ambiguos"]}
+    assert not es_de_nuestras_familias("Pop, R&B", tax, amb)
+    assert es_de_nuestras_familias("Pop, R&B", tax)                 # sin la regla, sí contaba
+    assert es_de_nuestras_familias("Blues rock, R&B", tax, amb)
