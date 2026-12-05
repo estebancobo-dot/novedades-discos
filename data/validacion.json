@@ -1,12 +1,12 @@
 {
- "fecha": "2026-12-05T12:25:00+00:00",
+ "fecha": "2026-12-05T12:37:21+00:00",
  "capas": {
   "alcance": {
    "ok": 1
   },
   "clasificacion": {
    "ok": 6,
-   "fallo": 1
+   "sin_datos": 1
   },
   "datos": {
    "ok": 10,
@@ -28,9 +28,8 @@
    "ok": 1
   },
   "procesos": {
-   "ok": 16,
+   "ok": 17,
    "sin_comprobar": 2,
-   "fallo": 1,
    "aviso": 1
   },
   "publicacion": {
@@ -154,7 +153,7 @@
    ]
   },
   "R13": {
-   "estado": "fallo",
+   "estado": "sin_datos",
    "capa": "clasificacion",
    "texto": "Clasificación correcta",
    "comprobaciones": [
@@ -372,7 +371,7 @@
    ]
   },
   "R40": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "procesos",
    "texto": "Secretos fuera del chat y del código",
    "comprobaciones": [
@@ -1627,20 +1626,20 @@
    "ejemplos": []
   },
   "coherencia_fuentes": {
-   "estado": "fallo",
-   "valor": 75.5,
-   "detalle": "1100 de 1457; mínimo 90.0 %",
+   "estado": "ok",
+   "valor": 91.6,
+   "detalle": "1335 de 1457; mínimo 90.0 %",
    "ejemplos": [
-    "Tophouse – The Bigger Picture: fuente de country, subgéneros ['indie-folk']",
     "The Revivalists – Get It Honest: fuente de country, subgéneros ['alternative-rock']",
     "Nicole Mitchell & Joe Westerlund – Written in the Universe: fuente de country, subgéneros ['experimental-rock']",
     "in:tides – In:Tides: fuente de metal, subgéneros ['post-rock']",
-    "Yngwie Malmsteen – Hell or High Water: fuente de hardrock, subgéneros ['heavy-metal']",
-    "Shaina Hayes – Take the Case of a Rose: fuente de country, subgéneros ['contemporary-folk', 'indie-folk', 'indie-pop']",
-    "Radie Peat – No Human Tongue Can Tell: fuente de country, subgéneros ['contemporary-folk']",
     "Jaren Johnston – The Guest Room: fuente de country, subgéneros ['southern-rock']",
-    "James Felice – Homeworld Blue: fuente de country, subgéneros ['contemporary-folk', 'singer-songwriter']",
-    "Iron Savior – Deathbringer: fuente de hardrock, subgéneros ['heavy-metal']"
+    "Twisted Teens – The Holy Cross Tigers: fuente de country, subgéneros ['punk', 'garage-rock']",
+    "Bryan Adams – How’s It Goin: fuente de country, subgéneros ['aor', 'pop-rock']",
+    "Oren Ambarchi – Cooked: fuente de country, subgéneros ['experimental-rock']",
+    "Grey DeLisle – Don't Turn Around: fuente de hardrock, subgéneros ['singer-songwriter', 'outlaw-country']",
+    "Eivør – Tungl: fuente de metal, subgéneros ['contemporary-folk']",
+    "Blood and Sun – Aion’s Light: fuente de metal, subgéneros ['contemporary-folk', 'ebm']"
    ]
   },
   "muestra_de_referencia": {
@@ -1649,7 +1648,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: le falta synthwave; falta la familia synthdark",
-    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
+    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
     "Art d’Ecco – Scheele's Green: le falta glam-sleaze",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -1918,9 +1917,9 @@
    "ejemplos": []
   },
   "sin_secretos": {
-   "estado": "fallo",
-   "valor": null,
-   "detalle": "error al comprobar: FileNotFoundError: [Errno 2] No such file or directory: '/home/user/novedades-discos/site/data/artistas/robber-robber.json'",
+   "estado": "ok",
+   "valor": 0,
+   "detalle": "claves o tokens escritos en el repositorio",
    "ejemplos": []
   },
   "informe_secciones": {
@@ -2287,15 +2286,16 @@
   }
  },
  "totales": {
-  "ok": 170,
-  "fallo": 5,
+  "ok": 171,
+  "sin_datos": 1,
   "aviso": 2,
-  "sin_comprobar": 8
+  "sin_comprobar": 8,
+  "fallo": 3
  },
  "peticiones": {
   "total": 79,
-  "cumplida": 64,
-  "pendiente": 14,
+  "cumplida": 65,
+  "pendiente": 13,
   "rechazada": 1,
   "lista": [
    {
@@ -2556,10 +2556,8 @@
     "id": "Q035",
     "mensaje": 27,
     "pide": "Claves LASTFM_KEY y DISCOGS_TOKEN como secretos, sin que salgan en claro",
-    "estado": "pendiente",
-    "faltan": [
-     "R40"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q036",

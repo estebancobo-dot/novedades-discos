@@ -219,11 +219,13 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   const ligera = await p.evaluate(() => ({ elementos: document.querySelectorAll('*').length,
     semanas: document.querySelectorAll('[data-seccion="recientes"] .semana').length }));
   const pesoIndice = fs.statSync(path.join(RAIZ, 'data/discos.json')).size;
+  const _idx = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/discos.json'), 'utf8'));
+  const nDiscos = Math.max(1, (Array.isArray(_idx) ? _idx : (_idx.discos || [])).length);   // el límite es por disco: el catálogo crece
   await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(700);
   const semanasTras = await p.evaluate(() => document.querySelectorAll('[data-seccion="recientes"] .semana').length);
   await p.evaluate(() => window.scrollTo(0, 0));
-  comprobar(ligera.elementos < 4000 && pesoIndice < 1.6e6 && semanasTras > ligera.semanas,
-    `carga ligera: ${ligera.elementos} elementos al abrir, índice de ${(pesoIndice / 1e6).toFixed(2)} MB, al bajar ${ligera.semanas} → ${semanasTras} semanas`, 'U6');
+  comprobar(ligera.elementos < 4000 && pesoIndice / nDiscos < 420 && semanasTras > ligera.semanas,
+    `carga ligera: ${ligera.elementos} elementos al abrir, índice de ${(pesoIndice / 1e6).toFixed(2)} MB (${Math.round(pesoIndice / nDiscos)} B por disco, máx. 420), al bajar ${ligera.semanas} → ${semanasTras} semanas`, 'U6');
   // "Mejores notas recientes" con la nota ponderada por el nº de reseñas: una sola reseña de 10 no pasa delante
   const ordenNotas = await p.evaluate(async () => {
     const datos = await (await fetch('data/discos.json')).json(), { media, peso } = datos.ponderacion;

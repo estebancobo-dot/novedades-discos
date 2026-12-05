@@ -1,11 +1,11 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-05 12:25 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-05T12:25:00+00:00.
+Escrito solo el 2026-12-05 12:37 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-05T12:37:21+00:00.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 170 de 185 en verde (**92 %**) · 🔴 fallo 5 · 🟡 aviso 2 · ⚫ sin comprobar 8
-- **Tus peticiones del chat**: 64 de 78 cumplidas (**82 %**); 1 rechazada por una regla tuya
+- **Requisitos**: 171 de 185 en verde (**92 %**) · ⚪ sin datos 1 · 🟡 aviso 2 · ⚫ sin comprobar 8 · 🔴 fallo 3
+- **Tus peticiones del chat**: 65 de 78 cumplidas (**83 %**); 1 rechazada por una regla tuya
 - **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 5/5 · W6 5/5 · W7 8/9 · W8 18/18 · W9 9/9 · W10 7/7
 
 ## En marcha
@@ -37,7 +37,6 @@ Un paso está hecho cuando todos sus requisitos están en verde. Los días son e
 - Q022 (mensaje 8): Repositorios: albumoftheyearapi, album-of-the-year-analysis, topic allmusic, radares de Spotify, MusicReleases — falta M7
 - Q023 (mensaje 8): Fuentes de agenda-conciertos: Wikipedia, Wikidata, Discogs, MusicBrainz, Last.fm, ReccoBeats, Wikimedia — falta M8
 - Q033 (mensaje 24): ¿Tidal tiene API gratis? — falta M10, R25
-- Q035 (mensaje 27): Claves LASTFM_KEY y DISCOGS_TOKEN como secretos, sin que salgan en claro — falta R40
 - Q051 (mensaje 57): Saber cómo entran los discos nuevos cada semana y que no se pierden — falta R43, R44
 - Q052 (mensaje 57): Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) — falta R13
 - Q058 (mensaje 76): Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) — falta R13

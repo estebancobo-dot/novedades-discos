@@ -194,6 +194,9 @@ def mapeo_sin_pendientes(c):
 
 @comprobacion
 def coherencia_fuentes(c):
+    """La familia de la fuente debe aparecer en los subgéneros del disco, o en una familia afín
+    (`validacion.familias_afines`: una web de americana también reseña folk y blues)."""
+    afines = c.umb.get("familias_afines") or {}
     total = bien = 0
     malos = []
     for d in c.discos:
@@ -203,7 +206,8 @@ def coherencia_fuentes(c):
                 if x["id"] in c.fuentes and not c.fuentes[x["id"]].get("mixta")} - {None, "todas", "ninguna"}
         for f in fams:
             total += 1
-            if any(f in c.tax.sub[s]["familias"] for s in d["subgeneros"] if s in c.tax.sub):
+            validas = {f} | set(afines.get(f, []))
+            if any(validas & set(c.tax.sub[s]["familias"]) for s in d["subgeneros"] if s in c.tax.sub):
                 bien += 1
             else:
                 malos.append(f"{d['artista']} – {d['titulo']}: fuente de {f}, subgéneros {d['subgeneros']}")

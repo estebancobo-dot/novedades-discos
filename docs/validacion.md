@@ -9,19 +9,19 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Capa | 🟢 | 🟡 | 🔴 | ⚪ | ⚫ |
 |---|---:|---:|---:|---:|---:|
 | alcance | 1 | 0 | 0 | 0 | 0 |
-| clasificacion | 6 | 0 | 1 | 0 | 0 |
+| clasificacion | 6 | 0 | 0 | 1 | 0 |
 | datos | 10 | 0 | 1 | 0 | 0 |
 | descubrimiento | 2 | 0 | 2 | 0 | 0 |
 | estudio | 2 | 0 | 0 | 0 | 0 |
 | fuentes | 12 | 1 | 0 | 0 | 4 |
 | informe | 1 | 0 | 0 | 0 | 0 |
-| procesos | 16 | 1 | 1 | 0 | 2 |
+| procesos | 17 | 1 | 0 | 0 | 2 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
 | web | 110 | 0 | 0 | 0 | 2 |
 
-**Total: 185 requisitos** · cumplen 170 · aviso 2 · no cumplen 5 · sin datos 0 · sin comprobación 8
+**Total: 185 requisitos** · cumplen 171 · aviso 2 · no cumplen 3 · sin datos 1 · sin comprobación 8
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -32,13 +32,6 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Comprobaciones que fallan o avisan
 
-- 🔴 **coherencia_fuentes**: 1100 de 1457; mínimo 90.0 % — 75.5
-    - Tophouse – The Bigger Picture: fuente de country, subgéneros ['indie-folk']
-    - The Revivalists – Get It Honest: fuente de country, subgéneros ['alternative-rock']
-    - Nicole Mitchell & Joe Westerlund – Written in the Universe: fuente de country, subgéneros ['experimental-rock']
-    - in:tides – In:Tides: fuente de metal, subgéneros ['post-rock']
-    - Yngwie Malmsteen – Hell or High Water: fuente de hardrock, subgéneros ['heavy-metal']
-- 🔴 **sin_secretos**: error al comprobar: FileNotFoundError: [Errno 2] No such file or directory: '/home/user/novedades-discos/site/data/artistas/robber-robber.json' — None
 - 🔴 **resenas_por_mes**: % de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media — blues {'2026-01': 71.8, '2026-02': 66.7, '2026-03': 83.7, '2026-04': 69.4, '2026-05': 76.1, '2026-06': 75.0, '2026-07': 92.6, '2026-08': 93.3, '2026-09': 85.7, '2026-10': 65.3, '2026-11': 52.4}, country {'2026-01': 72.1, '2026-02': 66.2, '2026-03': 69.2, '2026-04': 69.7, '2026-05': 66.4, '2026-06': 63.9, '2026-07': 70.7, '2026-08': 65.2, '2026-09': 73.3, '2026-10': 69.8, '2026-11': 65.2}, folk {'2026-01': 51.4, '2026-02': 54.8, '2026-03': 60.3, '2026-04': 51.0, '2026-05': 60.8, '2026-06': 54.0, '2026-07': 53.3, '2026-08': 62.1, '2026-09': 63.9, '2026-10': 53.5, '2026-11': 41.5}, hardrock {'2026-01': 47.1, '2026-02': 43.3, '2026-03': 54.1, '2026-04': 55.3, '2026-05': 60.8, '2026-06': 76.3, '2026-07': 34.4, '2026-08': 30.6, '2026-09': 31.5, '2026-10': 34.2, '2026-11': 39.7}, indiepop {'2026-01': 30.9, '2026-02': 27.0, '2026-03': 37.3, '2026-04': 27.6, '2026-05': 39.3, '2026-06': 33.3, '2026-07': 48.9, '2026-08': 36.6, '2026-09': 29.6, '2026-10': 21.8, '2026-11': 14.8}, metal {'2026-01': 58.3, '2026-02': 72.9, '2026-03': 67.0, '2026-04': 66.3, '2026-05': 73.6, '2026-06': 62.0, '2026-07': 62.6, '2026-08': 69.6, '2026-09': 61.2, '2026-10': 55.2, '2026-11': 57.0, '2026-12': 13.3}, punkgarage {'2026-01': 52.6, '2026-02': 39.1, '2026-03': 53.5, '2026-04': 42.1, '2026-05': 47.3, '2026-06': 40.4, '2026-07': 54.2, '2026-08': 42.6, '2026-09': 36.8, '2026-10': 29.0, '2026-11': 27.1}, rock {'2026-01': 35.2, '2026-02': 43.3, '2026-03': 38.6, '2026-04': 39.8, '2026-05': 48.8, '2026-06': 48.3, '2026-07': 44.9, '2026-08': 44.6, '2026-09': 37.5, '2026-10': 29.5, '2026-11': 26.3}
     - indiepop 2026-11: 14.8 % (media de la familia 32 %)
     - metal 2026-12: 13.3 % (media de la familia 60 %)
@@ -62,7 +55,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**79 peticiones** sacadas del chat · cumplidas 64 · pendientes 14 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
+**79 peticiones** sacadas del chat · cumplidas 65 · pendientes 13 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
 
 | Petición | Mensaje | Qué pediste | Estado | Requisitos que faltan |
 |---|---:|---|---|---|
@@ -73,7 +66,6 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q022 | 8 | Repositorios: albumoftheyearapi, album-of-the-year-analysis, topic allmusic, radares de Spotify, MusicReleases | 🔴 pendiente | M7 |
 | Q023 | 8 | Fuentes de agenda-conciertos: Wikipedia, Wikidata, Discogs, MusicBrainz, Last.fm, ReccoBeats, Wikimedia | 🔴 pendiente | M8 |
 | Q033 | 24 | ¿Tidal tiene API gratis? | 🔴 pendiente | M10, R25 |
-| Q035 | 27 | Claves LASTFM_KEY y DISCOGS_TOKEN como secretos, sin que salgan en claro | 🔴 pendiente | R40 |
 | Q051 | 57 | Saber cómo entran los discos nuevos cada semana y que no se pierden | 🔴 pendiente | R43, R44 |
 | Q052 | 57 | Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) | 🔴 pendiente | R13 |
 | Q058 | 76 | Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) | 🔴 pendiente | R13 |
@@ -107,6 +99,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q031 | 16 | Revisar qué ofrecen AOTY, RYM, Metacritic y AllMusic, de forma automática (también 17, 26, 30 y 57) | 🟢 cumplida | — |
 | Q032 | 22 | Repositorios de GitHub sobre novedades de discos y sus capturas (también el 23) | 🟢 cumplida | — |
 | Q034 | 25 | Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48) | 🟢 cumplida | — |
+| Q035 | 27 | Claves LASTFM_KEY y DISCOGS_TOKEN como secretos, sin que salgan en claro | 🟢 cumplida | — |
 | Q036 | 29 | Ser automático y autónomo | 🟢 cumplida | — |
 | Q037 | 31 | Lo mejor del año: cómo se hace y qué géneros incluye | 🟢 cumplida | — |
 | Q038 | 32 | No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33) | 🟢 cumplida | — |
@@ -180,7 +173,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R10 | Etiqueta nueva → LLM una sola vez → mapeo_etiquetas.csv | clasificacion | 🟢 cumple |
 | R11 | Nunca crear subgéneros; proponerlos en el informe | clasificacion | 🟢 cumple |
 | R12 | LLM solo con el plan Pro, sin pagar API | procesos | 🟢 cumple |
-| R13 | Clasificación correcta | clasificacion | 🔴 no cumple |
+| R13 | Clasificación correcta | clasificacion | ⚪ sin datos todavía |
 | R14 | Verificar cada fuente propuesta | fuentes | 🟢 cumple |
 | R15 | 5 fuentes extra por familia | fuentes | 🟡 aviso |
 | R16 | Usar todas las fuentes posibles | fuentes | 🟢 cumple |
@@ -207,7 +200,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R37 | Persistencia, tolerancia a fallos, reanudar | procesos | 🟢 cumple |
 | R38 | Escenarios nominales, de borde, esquina y error | procesos | 🟢 cumple |
 | R39 | Rendimiento | web | 🟢 cumple |
-| R40 | Secretos fuera del chat y del código | procesos | 🔴 no cumple |
+| R40 | Secretos fuera del chat y del código | procesos | 🟢 cumple |
 | M1 | El informe debe dar: discos por familia y subgénero, % con subgénero, % en Bandcamp, disco | informe | 🟢 cumple |
 | M2 | Subgéneros "frontera" (country-blues, southern-gospel, heartland-rock; melodic-metal, powe | clasificacion | 🟢 cumple |
 | M3 | Un disco puede tener varios subgéneros | clasificacion | 🟢 cumple |
