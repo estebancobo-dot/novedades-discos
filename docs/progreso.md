@@ -179,9 +179,21 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
     uno (X11), leyenda «¿Qué significan las marcas?» (X12), prueba completa en tamaño Pixel 9 412 × 923 (X13), «Esta
     semana» solo si lo es, con el reloj del móvil (X14), 5 fechas rápidas arriba y todas en Filtros. W10: 6 de 7 (falta
     `fama_cobertura`, 91,7 %, hasta que termine la descarga de seguidores de Deezer).
-13. **Siguiente**: terminar la descarga de fama (scratchpad `fama.log`) y `cadena4.sh` (fuentes nuevas + Wikipedia con el
-    código nuevo + `pipeline --desde=enriquecer`); corregir `data/estado_fuentes.json` (`fecha` = última recogida
-    completa, 29-nov; las lecturas de hoy fueron parciales con el código viejo); ver por qué faltan los famosos de
-    `famosos_presentes` (ahora con su motivo de descarte); `validar --fase W1…W10`, prueba en navegador, capturas Pixel 9
-    al usuario, petición a `main` y publicar si todo cumple.
-
+13. **Hecho (5-dic)**: fama al 96,6 % (`fama_cobertura` en verde, W10: 7 de 7); `data/estado_fuentes.json` corregido;
+    la recogida guarda ahora por qué se descarta cada disco famoso (`famosos_presentes` 91,3 %: 158 de 173; los que
+    faltan por EP, directo o recopilatorio cuentan aparte con su motivo, `validacion.famosos_motivos_validos`). El
+    equipo se reinició a las 06:53 y cortó la recogida (MusicBrainz 4.150 de 4.211): relanzada como `cadena5.sh`
+    (scratchpad: radar de Deezer + No Depression, Glide, Americana Highways, KLOF y Wikipedia con `--fusionar`, y
+    después `pipeline --desde=enriquecer`; logs `cadena5.log`, `fuentes5.log`, `pipeline8.log`).
+14. **Géneros pensados para discos (5-dic, R48, mensaje 86)**: el usuario pregunta si el árbol sacado de la agenda de
+    conciertos sirve para discos. Diagnóstico medido (comprobación nueva `taxonomia_util`, hoy en rojo): 156 subgéneros,
+    69 con menos de 10 discos en 2026, «Rock y metal» con el 47 % de los discos, estilos repetidos en dos familias.
+    **Propuesta** (no en uso, la decide el usuario): `data/taxonomia_propuesta.yaml`, 9 familias y 54 subgéneros, todos
+    con ≥ 10 discos y ninguna familia por encima del 30 %; números en `docs/taxonomia-propuesta.md`
+    (`python -m scraper.simular_taxonomia`). Cada subgénero actual pasa a uno nuevo (prueba
+    `tests/test_taxonomia_propuesta.py`). Si la aprueba: reescribir `data/taxonomia.yaml` con alias de los ids viejos,
+    trasladar `mapeo_etiquetas.csv` y `revision_clasificacion.csv`, ids de familia en la web, RSS y calendarios, y
+    `pipeline --desde=clasificar`.
+15. **Siguiente**: cuando acabe `cadena5.sh`: motivos de los famosos que faltan, Caitlyn Smith y Zeitgeist, reseñas de
+    discos conocidos; `validar --fase W1…W10`, prueba en navegador, petición a `main` y publicar si todo cumple (la
+    Action del sábado 5-dic en `main` puede chocar con los datos de la rama). Después, la taxonomía si el usuario la decide.

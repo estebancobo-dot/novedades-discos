@@ -1053,6 +1053,25 @@ def fama_cobertura(c):
              [f"{d['artista']} – {d['titulo']}" for d in sin])
 
 
+@comprobacion
+def taxonomia_util(c):
+    """R48 (5-dic): la lista de géneros está pensada para discos nuevos: cada subgénero tiene al menos
+    `taxonomia_min_discos_subgenero` discos (si no, no ayuda a filtrar) y ninguna familia pasa de
+    `taxonomia_max_pct_familia` % de los discos (una familia enorme no ayuda a elegir)."""
+    from .simular_taxonomia import _subgeneros_actuales, metricas
+    pub = [d for d in _publicados(c) if d.get("familias")]
+    if not pub:
+        return R("sin_datos")
+    m = metricas([{"subgeneros": d.get("subgeneros") or [], "familias": d.get("familias") or []} for d in pub],
+                 _subgeneros_actuales(c.tax_datos), int(c.umb.get("taxonomia_min_discos_subgenero", 10)),
+                 float(c.umb.get("taxonomia_max_pct_familia", 30)))
+    malos = [f"familia con más del {c.umb.get('taxonomia_max_pct_familia', 30)} %: {f} ({m['familias'][f]} de {len(pub)})" for f in m["grandes"]]
+    malos += [f"subgénero con menos de {c.umb.get('taxonomia_min_discos_subgenero', 10)} discos: {s} ({m['subgeneros'][s]})" for s in m["pocos"]]
+    return R("fallo" if malos else "ok", {"subgeneros_pocos": len(m["pocos"]), "familias_grandes": len(m["grandes"])},
+             f"{len(m['pocos'])} de {m['n_subgeneros']} subgéneros con pocos discos; familias demasiado grandes: "
+             f"{', '.join(m['grandes']) or 'ninguna'} (propuesta en docs/taxonomia-propuesta.md)", malos)
+
+
 # ---------------------------------------------------------------- motor
 def ejecutar() -> dict:
     c = Contexto()

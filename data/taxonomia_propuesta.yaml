@@ -1,0 +1,127 @@
+# PROPUESTA de taxonomía pensada para discos (5-dic-2026). NO está en uso: la que usa el proceso es
+# data/taxonomia.yaml. Regla del usuario: los subgéneros no se crean solos, se proponen; esta lista la decide él.
+#
+# Cómo se ha hecho (docs/taxonomia-propuesta.md, que genera `python -m scraper.simular_taxonomia`):
+# - Familias = los géneros que pidió el usuario (mensajes 1 y 14), cortados como se buscan los discos nuevos:
+#   el metal aparte del rock (en la actual, «Rock y metal» tiene el 47 % de los discos) y «Country y americana»
+#   aparte de «Folk y cantautores» (la prensa de americana cubre country y americana; el folk y los cantautores son
+#   otro público, y el usuario pidió «Cantautores» como género).
+# - Las dos familias que escribió el usuario (Country/Americana/Folk y Hard rock/AOR) conservan sus grupos; solo
+#   se juntan los subgéneros que casi no tienen discos (el nombre antiguo queda como «antes», no se pierde).
+# - Cada subgénero tiene que servir para filtrar discos nuevos: objetivo ≥ 10 discos al año. Los estilos casi
+#   vacíos se juntan con el más cercano.
+# - Ningún subgénero en dos familias (un disco sí puede estar en dos, con dos subgéneros).
+# - «etiquetas»: etiquetas de las fuentes que llevan a ese subgénero aunque la lista actual no las tenga
+#   (salen de las etiquetas más repetidas de los 3.980 discos de 2026).
+#
+# Formato: familia → {nombre, genericas (etiquetas generales que dan la familia), grupos: {grupo: {subgénero: {nombre, antes: [ids actuales], etiquetas: [...]}}}}
+
+principios:
+  min_discos_anio: 10          # un subgénero con menos discos al año no ayuda a filtrar: se junta con otro
+  max_pct_familia: 30          # ninguna familia con más del 30 % de los discos
+  fuera_de_foco: [j-rock, ye-ye, twist, doo-wop, lounge, swamp-pop, skiffle]   # estilos de Discogs sin discos nuevos en inglés
+
+familias:
+  country:
+    nombre: Country y americana
+    genericas: [country, americana]     # etiquetas generales: dan la familia aunque no haya subgénero
+    grupos:
+      Country:
+        country-pop: {nombre: "Country actual (pop, Nashville)", antes: [country-pop], etiquetas: [nashville, contemporary country, modern country, bro country]}
+        traditional-country: {nombre: Country tradicional y honky-tonk, antes: [traditional-country, honky-tonk, bakersfield, western-swing, western]}
+        outlaw-country: {nombre: Outlaw y red dirt, antes: [outlaw-country, texas-red-dirt]}
+        country-rock: {nombre: Country-rock, antes: [country-rock, cowpunk]}
+      Americana:
+        americana: {nombre: Americana y roots, antes: [americana, roots-rock, heartland-rock, country-soul, southern-gothic, cosmic-country, southern-gospel], etiquetas: [roots]}
+        alt-country: {nombre: Alt-country, antes: [alt-country], etiquetas: [alternative country]}
+      Bluegrass:
+        bluegrass: {nombre: Bluegrass y old-time, antes: [bluegrass, newgrass, old-time]}
+  folk:
+    nombre: Folk y cantautores
+    genericas: [folk]
+    grupos:
+      Folk:
+        contemporary-folk: {nombre: Folk, antes: [contemporary-folk, traditional-folk]}
+        indie-folk: {nombre: Indie folk y folk-pop, antes: [indie-folk, folk-pop, psych-folk]}
+        folk-rock: {nombre: Folk-rock, antes: [folk-rock]}
+      Cantautores:
+        singer-songwriter: {nombre: Cantautores, antes: [singer-songwriter, cantautor], etiquetas: [singer songwriter, acoustic]}
+  blues:
+    nombre: Blues
+    genericas: [blues]
+    grupos:
+      Blues:
+        blues-rock: {nombre: Blues-rock, antes: [blues-rock]}
+        electric-blues: {nombre: Blues eléctrico, antes: [electric-blues, modern-electric-blues, chicago-blues, texas-blues, jump-blues]}
+        acoustic-blues: {nombre: Blues acústico y tradicional, antes: [country-blues, hill-country-blues, piano-blues, harmonica-blues, boogie-woogie, east-coast-blues, memphis-blues, louisiana-blues]}
+        soul-blues: {nombre: Soul-blues y R&B, antes: [rhythm-and-blues], etiquetas: [soul blues, r and b]}
+  hardrock:
+    nombre: Hard rock y AOR
+    grupos:
+      AOR y melodic:
+        aor: {nombre: AOR y melodic rock, antes: [aor, melodic-rock, westcoast, arena-rock, melodic-hard-rock, soft-rock]}
+      Hard rock:
+        classic-hard-rock: {nombre: Hard rock clásico, antes: [classic-hard-rock, 80s-hard-rock, hard-rock, retro-rock]}
+        modern-hard-rock: {nombre: Hard rock actual, antes: [modern-hard-rock], etiquetas: [post grunge, active rock]}
+        glam-sleaze: {nombre: Glam y sleaze, antes: [glam-sleaze, glam]}
+        southern-rock: {nombre: Southern rock, antes: [southern-rock]}
+        stoner-rock: {nombre: Stoner y desert rock, antes: [stoner-rock], etiquetas: [stoner, desert rock]}
+      Prog:
+        prog-rock: {nombre: Rock progresivo, antes: [prog-rock, prog-aor], etiquetas: [progressive rock]}
+  metal:
+    nombre: Metal
+    genericas: [metal, extreme metal]
+    grupos:
+      Clásico:
+        heavy-metal: {nombre: Heavy y power metal, antes: [heavy-metal, power-metal, speed-metal, melodic-metal], etiquetas: [nwobhm]}
+        thrash: {nombre: Thrash y groove, antes: [thrash, groove-metal], etiquetas: [thrash metal]}
+        symphonic-metal: {nombre: "Sinfónico, gótico y folk metal", antes: [gothic-metal, folk-metal, viking-metal], etiquetas: [symphonic metal]}
+      Extremo:
+        death-metal: {nombre: Death metal, antes: [death-metal, melodic-death-metal, technical-death-metal], etiquetas: [blackened death metal, brutal death metal]}
+        black-metal: {nombre: Black metal, antes: [black-metal, atmospheric-black-metal, depressive-black-metal], etiquetas: [melodic black metal]}
+        doom-metal: {nombre: "Doom, sludge y stoner metal", antes: [doom-metal, funeral-doom-metal, sludge-metal], etiquetas: [stoner metal, sludge, doom]}
+        grindcore: {nombre: Grindcore, antes: [grindcore, goregrind, pornogrind, noisecore, power-violence]}
+      Moderno:
+        progressive-metal: {nombre: Metal progresivo, antes: [progressive-metal]}
+        metalcore: {nombre: Metalcore y deathcore, antes: [metalcore, deathcore]}
+        alternative-metal: {nombre: Metal alternativo y nu metal, antes: [nu-metal, funk-metal, industrial-metal], etiquetas: [alternative metal]}
+        post-metal: {nombre: Post-metal, antes: [post-metal]}
+  rock:
+    nombre: Rock
+    grupos:
+      Rock:
+        alternative-rock: {nombre: Rock alternativo y grunge, antes: [alternative-rock, grunge]}
+        classic-rock: {nombre: Rock clásico, antes: [classic-rock, rock-opera]}
+        psychedelic-rock: {nombre: "Psicodélico, space rock y krautrock", antes: [psychedelic-rock, acid-rock, space-rock, krautrock], etiquetas: [neo psychedelia]}
+        post-rock: {nombre: Post-rock y math rock, antes: [post-rock, math-rock, instrumental]}
+        experimental-rock: {nombre: "Art rock, noise rock y experimental", antes: [experimental, noise, avantgarde], etiquetas: [art rock, noise rock, experimental rock]}
+  punk:
+    nombre: Punk y garage
+    genericas: [punk]
+    grupos:
+      Punk:
+        punk: {nombre: Punk, antes: [punk, oi, pub-rock], etiquetas: [punk rock]}
+        hardcore: {nombre: Hardcore, antes: [hardcore, melodic-hardcore, crust], etiquetas: [hardcore punk]}
+        post-hardcore: {nombre: Post-hardcore y emo, antes: [post-hardcore, emo]}
+        pop-punk: {nombre: Pop-punk, antes: [pop-punk, ska]}
+        post-punk: {nombre: Post-punk, antes: [post-punk, no-wave]}
+      Garage:
+        garage-rock: {nombre: Garage y rock and roll, antes: [garage-rock, rock-and-roll, beat, mod, surf, rockabilly, psychobilly]}
+  indie:
+    nombre: Indie y pop-rock
+    grupos:
+      Indie:
+        indie-rock: {nombre: Indie rock, antes: [indie-rock, lo-fi]}
+        indie-pop: {nombre: Indie pop, antes: [indie-pop, jangle-pop], etiquetas: [bedroom pop, art pop, alternative pop]}
+        shoegaze: {nombre: Shoegaze y dream pop, antes: [shoegaze, dream-pop]}
+        pop-rock: {nombre: Pop-rock y power pop, antes: [pop-rock, power-pop, brit-pop]}
+        new-wave: {nombre: New wave, antes: [new-wave]}
+  synth:
+    nombre: Synthwave y dark wave
+    grupos:
+      Synth:
+        synth-pop: {nombre: Synth-pop y electropop, antes: [synth-pop, electroclash, italo-disco], etiquetas: [synthpop, electropop]}
+        synthwave: {nombre: Synthwave y retrowave, antes: [synthwave, chillwave, vaporwave, dungeon-synth]}
+        darkwave: {nombre: Darkwave y coldwave, antes: [darkwave, coldwave, ethereal, witch-house], etiquetas: [dark wave]}
+        ebm: {nombre: EBM e industrial, antes: [ebm, industrial]}
+        goth-rock: {nombre: Rock gótico y deathrock, antes: [goth-rock, deathrock], etiquetas: [gothic rock, goth]}

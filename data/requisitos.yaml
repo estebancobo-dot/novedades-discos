@@ -1082,6 +1082,12 @@ requisitos:
   capa: procesos
   comprobaciones:
   - doc_proceso_datos
+- id: R48
+  texto: 'Géneros pensados para discos nuevos, no copiados de la agenda de conciertos: cada subgénero con ≥ 10 discos y ninguna familia con más del 30 % (propuesta en data/taxonomia_propuesta.yaml; la decide el usuario)'
+  origen: data/peticiones.yaml (Q072)
+  capa: datos
+  comprobaciones:
+  - taxonomia_util
 - id: P8
   texto: 'Los discos de cada semana entran solos y a tiempo (la última recogida tiene ≤ 8 días)'
   origen: data/peticiones.yaml (Q067, Q014)

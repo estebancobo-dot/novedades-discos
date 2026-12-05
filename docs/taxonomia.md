@@ -64,3 +64,13 @@ Cada disco junta etiquetas de varios sitios y cada sitio pesa distinto (`reglas.
 - `taxonomia_valida`: ningún disco tiene un subgénero o una familia que no estén en el YAML.
 - `mapeo_sin_pendientes`: no quedan etiquetas sin preguntar que dejen discos sin subgénero.
 - `doc_taxonomia`: este documento nombra todas las familias.
+
+## 5. Propuesta de lista nueva pensada para discos (5-dic-2026)
+
+El usuario preguntó si este árbol, sacado de la agenda de conciertos, sirve para discos. Medido con los discos de 2026
+(comprobación `taxonomia_util`, requisito R48): no del todo. Hay 156 subgéneros y 69 tienen menos de 10 discos al año,
+«Rock y metal» junta el 47 % de los discos y varios estilos están en dos familias (hard rock, glam, cantautor,
+blues-rock). La propuesta está en `data/taxonomia_propuesta.yaml` y sus números en `docs/taxonomia-propuesta.md`
+(`python -m scraper.simular_taxonomia`): 9 familias (metal aparte del rock; country y americana aparte de folk y
+cantautores) y 54 subgéneros, cada uno con 10 discos o más y ninguna familia por encima del 30 %. No se usa hasta que
+el usuario la decida.
