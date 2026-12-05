@@ -75,6 +75,7 @@ function pintarSecciones() {
 
 // E4 / D2: nombre del país en el idioma de la web (código ISO de MusicBrainz)
 function nombrePais(c) {
+  const k = "pais." + c; if (TEXTOS[k]) return TEXTOS[k];            // códigos que no son un país (XW = mundial, XE = Europa)
   try { return new Intl.DisplayNames([LANG], { type: "region" }).of(c) || c; } catch (e) { return c; }
 }
 // E4: filtro por país del artista (con su número de discos, de lo que se ve sin ese filtro)
@@ -141,6 +142,7 @@ const nombreSub = id => tx(SUB[id], "nombre") || id;
 const nota1 = n => FMT.nota.format(Math.round(n * 10) / 10);
 function aplicarTextos() {
   document.documentElement.lang = LANG;
+  document.documentElement.classList.remove("espera-idioma");      // X15: ya hay textos en el idioma de quien entra
   document.title = t("meta.titulo");
   document.querySelector('meta[name="description"]')?.setAttribute("content", t("meta.descripcion"));
   document.querySelectorAll("[data-i18n]").forEach(e => { e.textContent = t(e.dataset.i18n); });
@@ -215,7 +217,10 @@ function fusionar(viejo, nuevo) {
   n.forEach((c, i) => {
     const w = v[i];
     if (!w) viejo.appendChild(c);
-    else if (c.nodeType === 1 && w.nodeType === 1 && c.tagName === w.tagName) fusionar(w, c);
+    else if (c.nodeType === 1 && w.nodeType === 1 && c.tagName === w.tagName) {
+      // una tarjeta de OTRO disco no se aprovecha: la portada vieja se vería con el título nuevo hasta cargar la nueva
+      if (c.dataset?.id && w.dataset?.id && c.dataset.id !== w.dataset.id) w.replaceWith(c); else fusionar(w, c);
+    }
     else if (c.nodeType === 3 && w.nodeType === 3) { if (w.data !== c.data) w.data = c.data; }
     else w.replaceWith(c);
   });
@@ -710,7 +715,7 @@ function tituloSemana(k) {
 const LIGERA = /dzcdn\.net|coverartarchive\.org|bcbits\.com|mzstatic\.com/;
 function ordenFama(ds) {
   return ds.sort((a, b) => (b.interes || 0) - (a.interes || 0) || (!!b.portada - !!a.portada) || (b.fama || 0) - (a.fama || 0)
-    || (LIGERA.test(b.portada || "") - LIGERA.test(a.portada || "")) || b.n_resenas - a.n_resenas || a.artista.localeCompare(b.artista));
+    || (LIGERA.test(b.portada || "") - LIGERA.test(a.portada || "")) || b.n_resenas - a.n_resenas || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));   // el id desempata igual que en scraper/web.py (_orden_semana)
 }
 // Rejilla de una semana o un día: los conocidos a la vista y los poco conocidos (1–2 puntos) plegados detrás de un
 // botón, para que no tapen a los importantes. Si casi todos son poco conocidos, se enseñan al menos MIN_VISIBLES.
@@ -1230,7 +1235,7 @@ async function abrirFicha(id) {
   const pos = NAV_FICHA.indexOf(d.id);
   // W9 (X4): el disco es una página: barra superior con «←», el título y anterior / siguiente
   dlg.innerHTML = `<div class="f-barra">
-      <button class="f-cerrar volver" aria-label="${t("nav.atras")}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="f-cerrar volver" aria-label="${t("nav.atras")}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <span class="f-barra-titulo">${esc(d.titulo)}</span>
       ${pos >= 0 ? `<div class="f-nav"><button id="fAnterior" aria-label="${t("ficha.anterior")}" title="${t("ficha.anterior")}"${pos > 0 ? "" : " disabled"}>‹</button><button id="fSiguiente" aria-label="${t("ficha.siguiente")}" title="${t("ficha.siguiente")}"${pos < NAV_FICHA.length - 1 ? "" : " disabled"}>›</button></div>` : ""}
     </div>
@@ -1409,7 +1414,8 @@ function eventos() {
   $("#fHasta").onchange = e => { estado.hasta = e.target.value; actualizar(); };
   $("#fSello").onchange = e => { estado.sello = e.target.value.trim(); actualizar(); };
   $("#limpiar").onclick = () => { estado.subs.clear(); estado.sello = ""; estado.hasta = ""; estado.desde = restarMeses(HOY, 5);
-    estado.notaMin = 0; estado.conResenas = false; estado.misArtistas = false; estado.pais = ""; actualizar(); };
+    estado.notaMin = 0; estado.conResenas = false; estado.misArtistas = false; estado.pais = "";
+    estado.orden = "fecha"; estado.destacados = false; estado.tandas = 1; actualizar(); };
   // U3: nota mínima y solo con reseñas
   $("#notaMin").onclick = e => { const b = e.target.closest("button[data-nmin]"); if (!b) return;
     estado.notaMin = +b.dataset.nmin || 0; estado.tandas = 1; actualizar(); };
@@ -1471,11 +1477,12 @@ function eventos() {
 // U10: primero el índice de inicio (lo que enseña la portada); el completo, después y solo cuando hace falta.
 // El de inicio se pide cuando ya han llegado las primeras portadas escritas en la página (o al cabo de 1,2 s): en una
 // red lenta lo primero que se ve no comparte la conexión con los datos.
-const primerasPortadas = Promise.race([new Promise(r => setTimeout(r, 1200)),
+const primerasPortadas = Promise.race([new Promise(r => setTimeout(r, 600)),
   Promise.all([...document.querySelectorAll('.previa img[fetchpriority="high"]')].map(i => i.complete ? null
     : new Promise(r => { i.addEventListener("load", r, { once: true }); i.addEventListener("error", r, { once: true }); })))]);
+const IDIOMA_LISTO = cargarIdioma(idiomaInicial()).then(() => aplicarTextos());   // los textos fijos ya en su idioma, sin esperar a los datos
 Promise.all([primerasPortadas.then(() => fetch("data/inicio.json", { cache: "no-cache" }))
-  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), cargarIdioma(idiomaInicial())])
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), IDIOMA_LISTO])
   .then(([datos]) => {
     DATOS = datos;
     HOY = datos.actualizado;

@@ -72,6 +72,9 @@ bloqueo:
     cf-mitigated: challenge
 
 reglas:
+  # Alias de la taxonomía que, solos, NO bastan para decir que un disco es de nuestros géneros: «R&B» es el alias de
+  # «Soul-blues y R&B» (Blues), pero el R&B actual (Drake, Ariana Grande, Chris Brown…) no es blues (5-dic, K2).
+  alias_ambiguos: [r and b, rhythm and blues]
   idiomas_permitidos: [eng]
   # Si MusicBrainz no sabe el idioma: "mantener" (marcado como sin verificar) o "descartar".
   idioma_desconocido: mantener
@@ -290,5 +293,7 @@ web:
 # Puerta para fusionar la rama de trabajo a main sin intervención (python -m scraper.validar --puerta;
 # workflow publicar-rama.yml). Se fusiona solo si todas estas fases cumplen todos sus requisitos, salvo los aceptados.
 publicacion:
-  fases: [W1, W2, W3, W4, W5, W6, W7, W8, W9, W10]
+  fases: [W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11]
+  datos_de_la_rama: ["data/*.json", "data/*/*.json", "data/mapeo_etiquetas.csv", "site/data/*", "site/data/*/*", "site/rss/*", "site/cal/*", "site/d/*", "docs/estado.md",
+    "docs/validacion.md", "docs/informe.md", "docs/capturas/*", "docs/capturas/*/*"]     # al unir main, estos conflictos los gana la rama
   aceptados: [F8]          # «tal día como hoy» necesita cargar 2025 (K7, opcional)

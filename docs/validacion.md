@@ -9,19 +9,19 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Capa | 🟢 | 🟡 | 🔴 | ⚪ | ⚫ |
 |---|---:|---:|---:|---:|---:|
 | alcance | 1 | 0 | 0 | 0 | 0 |
-| clasificacion | 7 | 0 | 0 | 0 | 0 |
+| clasificacion | 6 | 0 | 0 | 1 | 0 |
 | datos | 10 | 0 | 1 | 0 | 0 |
 | descubrimiento | 3 | 0 | 1 | 0 | 0 |
 | estudio | 2 | 0 | 0 | 0 | 0 |
 | fuentes | 12 | 1 | 0 | 0 | 4 |
 | informe | 1 | 0 | 0 | 0 | 0 |
-| procesos | 15 | 2 | 1 | 0 | 2 |
+| procesos | 16 | 2 | 0 | 0 | 2 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
-| web | 110 | 0 | 0 | 0 | 2 |
+| web | 115 | 0 | 0 | 0 | 2 |
 
-**Total: 185 requisitos** · cumplen 171 · aviso 3 · no cumplen 3 · sin datos 0 · sin comprobación 8
+**Total: 190 requisitos** · cumplen 176 · aviso 3 · no cumplen 2 · sin datos 1 · sin comprobación 8
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -44,7 +44,6 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Comprobaciones que fallan o avisan
 
-- 🔴 **sin_secretos**: error al comprobar: FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/novedades-discos/novedades-discos/site/d/dbs-cycles-per-second-us-tour-2024.html' — None
 - 🔴 **resenas_por_mes**: % de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media — blues {'2026-01': 70.5, '2026-02': 70.3, '2026-03': 82.2, '2026-04': 67.5, '2026-05': 78.8, '2026-06': 73.7, '2026-07': 86.1, '2026-08': 90.6, '2026-09': 82.5, '2026-10': 64.3, '2026-11': 62.5}, country {'2026-01': 72.3, '2026-02': 64.4, '2026-03': 68.6, '2026-04': 69.7, '2026-05': 66.1, '2026-06': 63.3, '2026-07': 70.9, '2026-08': 64.3, '2026-09': 72.4, '2026-10': 68.8, '2026-11': 70.7}, folk {'2026-01': 51.4, '2026-02': 54.8, '2026-03': 63.2, '2026-04': 54.0, '2026-05': 62.2, '2026-06': 54.0, '2026-07': 52.2, '2026-08': 62.1, '2026-09': 63.9, '2026-10': 52.1, '2026-11': 46.3}, hardrock {'2026-01': 48.6, '2026-02': 43.3, '2026-03': 56.8, '2026-04': 56.5, '2026-05': 59.2, '2026-06': 76.3, '2026-07': 35.5, '2026-08': 31.7, '2026-09': 32.9, '2026-10': 34.2, '2026-11': 40.4}, indiepop {'2026-01': 35.7, '2026-02': 28.8, '2026-03': 40.7, '2026-04': 30.3, '2026-05': 40.4, '2026-06': 36.8, '2026-07': 50.0, '2026-08': 38.0, '2026-09': 29.6, '2026-10': 22.7, '2026-11': 17.0}, metal {'2026-01': 58.3, '2026-02': 72.9, '2026-03': 67.0, '2026-04': 66.3, '2026-05': 73.6, '2026-06': 62.0, '2026-07': 62.6, '2026-08': 68.8, '2026-09': 59.4, '2026-10': 55.2, '2026-11': 59.1}, punkgarage {'2026-01': 52.6, '2026-02': 41.3, '2026-03': 55.8, '2026-04': 42.1, '2026-05': 46.6, '2026-06': 42.1, '2026-07': 57.1, '2026-08': 44.7, '2026-09': 38.6, '2026-10': 30.4, '2026-11': 29.2}, rock {'2026-01': 38.9, '2026-02': 43.3, '2026-03': 45.1, '2026-04': 40.7, '2026-05': 50.0, '2026-06': 48.3, '2026-07': 45.7, '2026-08': 44.0, '2026-09': 39.2, '2026-10': 30.8, '2026-11': 29.8}
     - synthdark 2026-11: 11.8 % (media de la familia 32 %)
 - 🔴 **perdidos_reportados**: 1 de 3 en la web; 0 con causa apuntada — 1
@@ -63,7 +62,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**80 peticiones** sacadas del chat · cumplidas 63 · pendientes 16 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
+**82 peticiones** sacadas del chat · cumplidas 65 · pendientes 16 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
 
 | Petición | Mensaje | Qué pediste | Estado | Requisitos que faltan |
 |---|---:|---|---|---|
@@ -74,13 +73,13 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q022 | 8 | Repositorios: albumoftheyearapi, album-of-the-year-analysis, topic allmusic, radares de Spotify, MusicReleases | 🔴 pendiente | M7 |
 | Q023 | 8 | Fuentes de agenda-conciertos: Wikipedia, Wikidata, Discogs, MusicBrainz, Last.fm, ReccoBeats, Wikimedia | 🔴 pendiente | M8 |
 | Q033 | 24 | ¿Tidal tiene API gratis? | 🔴 pendiente | M10, R25 |
-| Q035 | 27 | Claves LASTFM_KEY y DISCOGS_TOKEN como secretos, sin que salgan en claro | 🔴 pendiente | R40 |
 | Q038 | 32 | No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33) | 🔴 pendiente | P4 |
 | Q043 | 47 | Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? | 🔴 pendiente | P4 |
 | Q046 | 52 | Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53) | 🔴 pendiente | P4 |
 | Q051 | 57 | Saber cómo entran los discos nuevos cada semana y que no se pierden | 🔴 pendiente | R44 |
-| Q052 | 57 | Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) | 🔴 pendiente | P4 |
+| Q052 | 57 | Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) | 🔴 pendiente | P4, R13 |
 | Q053 | 59 | Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada | 🔴 pendiente | P4 |
+| Q058 | 76 | Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) | 🔴 pendiente | R13 |
 | Q061 | 80 | ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensi | 🔴 pendiente | R44 |
 | Q068 | 85 | Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados | 🔴 pendiente | P7 |
 | Q025 | 10 | Pruebas de concepto saltándose Cloudflare con otras apps | ⛔ rechazada | La regla del propio usuario (mensaje 1 y CLAUDE.md) es no saltarse captchas ni b |
@@ -110,6 +109,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q031 | 16 | Revisar qué ofrecen AOTY, RYM, Metacritic y AllMusic, de forma automática (también 17, 26, 30 y 57) | 🟢 cumplida | — |
 | Q032 | 22 | Repositorios de GitHub sobre novedades de discos y sus capturas (también el 23) | 🟢 cumplida | — |
 | Q034 | 25 | Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48) | 🟢 cumplida | — |
+| Q035 | 27 | Claves LASTFM_KEY y DISCOGS_TOKEN como secretos, sin que salgan en claro | 🟢 cumplida | — |
 | Q036 | 29 | Ser automático y autónomo | 🟢 cumplida | — |
 | Q037 | 31 | Lo mejor del año: cómo se hace y qué géneros incluye | 🟢 cumplida | — |
 | Q039 | 34 | Listas de fin de año de yearendlists.com (AllMusic y todas las de discos) | 🟢 cumplida | — |
@@ -126,7 +126,6 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q055 | 67 | Lo valoras tú contra los requisitos, no yo | 🟢 cumplida | — |
 | Q056 | 73 | Mejoras de usabilidad en todas las secciones (listados, velocidad, filtros, detalles) y todos los requisitos e | 🟢 cumplida | — |
 | Q057 | 74 | Todos los años y meses en los filtros y filtros rápidos de fechas | 🟢 cumplida | — |
-| Q058 | 76 | Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) | 🟢 cumplida | — |
 | Q059 | 76 | Enlace a Tidal (¿fijo o búsqueda?) | 🟢 cumplida | — |
 | Q060 | 77 | Enlace de cada canción | 🟢 cumplida | — |
 | Q062 | — | ¿Cómo haces las críticas? Ella Langley – Dandelion es muy famoso y no tiene ninguna (mensaje con capturas) | 🟢 cumplida | — |
@@ -147,6 +146,8 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q078 | 95 | No perder trabajo por cortes (¿qué persistencia y cada cuánto?) y no tener que abrir él sesiones nuevas | 🟢 cumplida | — |
 | Q079 | 97 | ¿Todo es automático y tú no haces nada? Gastar pocos tokens pero acabar todas las tareas pendientes del plan;  | 🟢 cumplida | — |
 | Q080 | 102 | Que decida yo la arquitectura y el orden: sin ruido, sin gastar tokens, automático y asíncrono (fusión automát | 🟢 cumplida | — |
+| Q081 | 107 | Seguir todo de forma automática sin consultarle, salvo lo que se salga de lo planeado | 🟢 cumplida | — |
+| Q082 | 109 | Revisar la web de arriba a abajo en detalle: carga en español y pasa a inglés, márgenes mal entre widgets, por | 🟢 cumplida | — |
 
 ## Fases de la web: ¿se pueden publicar?
 
@@ -164,6 +165,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W8 | 🟢 18 de 18 | — |
 | W9 | 🟢 9 de 9 | — |
 | W10 | 🟢 7 de 7 | — |
+| W11 | 🟢 5 de 5 | — |
 
 ## Todos los requisitos
 
@@ -182,7 +184,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R10 | Etiqueta nueva → LLM una sola vez → mapeo_etiquetas.csv | clasificacion | 🟢 cumple |
 | R11 | Nunca crear subgéneros; proponerlos en el informe | clasificacion | 🟢 cumple |
 | R12 | LLM solo con el plan Pro, sin pagar API | procesos | 🟢 cumple |
-| R13 | Clasificación correcta | clasificacion | 🟢 cumple |
+| R13 | Clasificación correcta | clasificacion | ⚪ sin datos todavía |
 | R14 | Verificar cada fuente propuesta | fuentes | 🟢 cumple |
 | R15 | 5 fuentes extra por familia | fuentes | 🟡 aviso |
 | R16 | Usar todas las fuentes posibles | fuentes | 🟢 cumple |
@@ -209,7 +211,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R37 | Persistencia, tolerancia a fallos, reanudar | procesos | 🟢 cumple |
 | R38 | Escenarios nominales, de borde, esquina y error | procesos | 🟢 cumple |
 | R39 | Rendimiento | web | 🟢 cumple |
-| R40 | Secretos fuera del chat y del código | procesos | 🔴 no cumple |
+| R40 | Secretos fuera del chat y del código | procesos | 🟢 cumple |
 | M1 | El informe debe dar: discos por familia y subgénero, % con subgénero, % en Bandcamp, disco | informe | 🟢 cumple |
 | M2 | Subgéneros "frontera" (country-blues, southern-gospel, heartland-rock; melodic-metal, powe | clasificacion | 🟢 cumple |
 | M3 | Un disco puede tener varios subgéneros | clasificacion | 🟢 cumple |
@@ -354,3 +356,8 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X12 | Leyenda de las marcas (nota en color, puntos de fama, Destacado, Directo) a un toque desde | web | 🟢 cumple |
 | X13 | Probado en tamaño Android (Pixel 9, 412 × 923) además de iPhone | web | 🟢 cumple |
 | X14 | El encabezado de la semana dice la verdad («Esta semana» solo si es la semana actual) | web | 🟢 cumple |
+| X15 | Al entrar con el navegador en inglés no se ve español y luego inglés (ningún fotograma con | web | 🟢 cumple |
+| X16 | Al cargar, ninguna tarjeta enseña la portada de otro disco (la portada de cada disco no ca | web | 🟢 cumple |
+| X17 | «Limpiar» en Filtros deja todo como al entrar: también el orden y Destacados | web | 🟢 cumple |
+| X18 | La hoja de Filtros tiene aire entre sus bloques (≥ 8 px entre etiqueta y lo de encima): na | web | 🟢 cumple |
+| X19 | La ficha del disco cabe en la pantalla: las reseñas tienen margen a los dos lados, sin des | web | 🟢 cumple |

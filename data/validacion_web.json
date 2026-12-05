@@ -34,7 +34,6 @@
  "C5": true,
  "C15": true,
  "C18": true,
- "parecidos": true,
  "movil": true,
  "mi_lista": true,
  "C6": true,
@@ -52,6 +51,7 @@
  "E12": true,
  "E1": true,
  "E9": true,
+ "parecidos": true,
  "C16": true,
  "C17": true,
  "U5": true,
@@ -99,5 +99,10 @@
  "X11": true,
  "X10": true,
  "X14": true,
- "X13": true
+ "X13": true,
+ "X15": true,
+ "X16": true,
+ "X19": true,
+ "X18": true,
+ "X17": true
 }

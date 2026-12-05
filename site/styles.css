@@ -666,3 +666,27 @@ dialog.leyenda .interes i { width: 8px; height: 8px; }
 .activos { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 .activos .quitar-todo { flex: none; font-weight: 700; }
 .activos .chip { flex: none; }
+
+/* W11 (5-dic): márgenes. Las etiquetas de la hoja de Filtros iban pegadas a lo de encima (VISTA bajo el selector,
+   Desde/Hasta bajo los botones) y la barra de vistas ocupaba todo el ancho vacía. */
+.panel h3 { margin: 16px 0 8px; }
+.panel section > h3:first-child, .panel section > summary h3 { margin-top: 0; }
+.panel .vistas { margin: 0; display: inline-flex; }
+.panel .fechas { margin-top: 14px; }
+.panel .chips + .chips, .panel .chips + .fechas { margin-top: 12px; }
+.panel .con-resenas { margin-top: 12px; }
+.panel .aviso { margin: 8px 0 0; }
+.panel .busca-sub { display: block; margin: 8px 0 12px; }
+.panel .meses-plegados summary { min-height: 40px; }
+.panel section { padding: 14px 0; }
+.abre-leyenda { display: inline-block; margin: 0 0 6px; padding: 6px 2px; }
+.sub-semana { margin: -4px 0 6px; }
+.espera-idioma .cab, .espera-idioma .secciones { visibility: hidden; }
+/* W11: reseñas de la ficha dentro del ancho (las tarjetas llegaban al borde derecho: un texto largo ensanchaba la columna) */
+.resenas { grid-template-columns: minmax(0, 1fr); }
+.resena-tarjeta { min-width: 0; box-sizing: border-box; overflow-wrap: anywhere; }
+.resena-tarjeta > * { min-width: 0; }
+/* «←» (volver) y «‹ ›» (anterior / siguiente) no se parecen: los dos chevrones forman un grupo con borde */
+.f-nav { display: inline-flex; border: 1px solid var(--linea); border-radius: 999px; overflow: hidden; }
+.f-nav button { min-width: 44px; }
+.f-nav button + button { border-left: 1px solid var(--linea); }

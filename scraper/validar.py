@@ -642,6 +642,8 @@ def sin_secretos(c):
     malos = []
     for a in archivos:
         p = os.path.join(RAIZ, a)
+        if not os.path.isfile(p):
+            continue                                  # listado en git pero ya no está en disco
         if os.path.getsize(p) > 2_000_000 or a.endswith((".jpg", ".png")):
             continue
         try:
@@ -714,7 +716,7 @@ def idiomas_completos(c):
     # claves pedidas: t("clave"…) en app.js, data-i18n y data-i18n-attr en index.html
     pedidas = set(re.findall(r'\bt\(\s*"([^"]+)"', app)) | set(re.findall(r'data-i18n="([^"]+)"', html))
     pedidas |= {k for attrs in re.findall(r'data-i18n-attr="([^"]+)"', html) for k in re.findall(r"=([\w.]+)", attrs)}
-    prefijos = tuple(k for k in pedidas if k.endswith((".", "_")))      # t("lista." + estado): claves por prefijo
+    prefijos = tuple({k for k in pedidas if k.endswith((".", "_"))} | set(re.findall(r'"([a-z_]+\.)"\s*\+', app)))      # t("lista." + estado): claves por prefijo
     problemas += [f"clave usada en la web y sin texto: «{k}»" for k in sorted(pedidas) if k not in base and k not in prefijos]
     # textos que salen de los datos: el tipo de disco ("álbum (directo)") tiene su texto en cada idioma
     tipos = {d.get("tipo") for d in c.web.get("discos", []) if d.get("tipo") and d.get("tipo") != "álbum"}

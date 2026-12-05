@@ -227,3 +227,39 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
     `publicar-rama.yml` sin nada que fusionar (para a tiempo). **Sin probar aún**: el camino de fusión real (abrir la petición con el token
     de la Action y fusionar); se verá la próxima vez que una rama tenga cambios. Si falla por permisos, activar en Settings → Actions →
     «Allow GitHub Actions to create and approve pull requests» (cae a la fusión directa si no).
+20. **K2 famosos (5-dic, en la rama)**: de los 30 famosos que «faltaban», 26 eran R&B actual (Drake, Ariana Grande…): el alias «R&B» de
+    *Soul-blues y R&B* los daba por «nuestros». Nueva regla `reglas.alias_ambiguos` (config): «R&B» solo no basta (en la referencia de
+    Wikipedia y en el descarte de la recogida); con «Blues» sí. `famosos_presentes` (R43): 167 de 172 = 97,1 %, en verde. Quedan 5
+    explicados: We the Kingdom (cristiano contemporáneo), Madeon y Tove Styrke (electropop) y Nia Archives (jungle) son de otros
+    géneros; **Violet Grohl** (grunge) se descartó mal porque su única etiqueta en MusicBrainz era «female vocals» (no es un género):
+    arreglo pendiente en `recoger.enriquecer_mb` (descartar solo con una etiqueta que sí sea de otro género).
+    **R44**: Caitlyn Smith – Peace in My Mind (16-oct-2026) y Zeitgeist – These Colours (6-nov-2026) existen en Deezer pero no
+    entraron: Caitlyn sale como vecina del radar (3 coincidencias) y aun así no está; se lanza la recogida completa con la Action en la
+    rama para ver si el radar la trae (si no, hay un fallo en la fase de vecinos). Zeitgeist (conjunto de música nueva de Minnesota en
+    Deezer) puede no ser de nuestros géneros: se verá en la clasificación. Cuando la Action termine, `publicar-rama.yml` fusiona sola.
+21. **Revisión de la web de arriba a abajo (5-dic, mensaje 109, W11, en la rama)**: el usuario: «la página da pena: carga en español y
+    pasa a inglés, márgenes mal, portadas lentas, filtros que no funcionan». Revisado con el navegador sobre la web real (móvil y
+    escritorio). Hallado y arreglado (cada uno con prueba automática que falla en la versión anterior y pasa en la nueva):
+    - **X15 idioma**: los textos fijos (barra, cabecera) salían en español hasta que llegaban los datos; ahora se aplican en cuanto llega
+      el idioma y, hasta entonces, la cabecera y la barra se ocultan si el idioma no es el de la página (`espera-idioma`). 0 fotogramas en español.
+    - **X16 portadas**: `fusionar` (U10) reutilizaba por posición las tarjetas escritas en la página, y mientras cargaba la portada nueva
+      se veía la de OTRO disco (p. ej. «Doomsayer» con la de Peter Gabriel). Ahora una tarjeta de otro disco se sustituye entera.
+    - **X17 «Limpiar»** no reiniciaba el orden ni Destacados (la dirección seguía con `?orden=nota`).
+    - **X18 márgenes** de la hoja de Filtros: «VISTA» y «Desde/Hasta» iban pegados (0 px); ahora ≥ 8 px. Buscador acortado («Buscar artista, disco…»).
+    - País «XW» salía tal cual en el selector: ahora «Mundial» / «Worldwide» (y «XE»).
+    - Espera previa a los datos 1,2 s → 0,6 s.
+    **Sin arreglar todavía (pendiente)**: (a) 358 portadas dependen de Cover Art Archive (redirecciones, 1,2–1,7 s) y 262 discos no tienen
+    portada: copiar miniaturas a `site/` en la fase web; (b) «Sin subgénero» tiene 535 discos; (c) con un filtro, la portada agrupa por
+    semana («La semana pasada · 2 discos») aunque el botón diga «Ver 187»: pensar una vista de resultados plana al filtrar.
+22. **Revisión de todas las pantallas (5-dic, tras «yo no la he visto entera»)**: capturas y lectura de Novedades, Lo mejor, Próximos, Mi música,
+    ficha y artista (móvil). Nuevo fallo (X19): en la ficha las reseñas llegaban al borde derecho (una palabra larga ensanchaba la columna;
+    ahora `minmax(0,1fr)` + `overflow-wrap`) y la barra tenía dos «‹» seguidos (volver y anterior): ahora «←» y un grupo «‹ ›».
+    **Cómo se valida desde ahora (regla del usuario: no basta el semáforo)**: cada queja visible se convierte en una prueba que falla con la
+    versión anterior de la web (se comprueba ejecutándola contra `git show HEAD:site/…`) y pasa con la nueva; además se mira la captura de
+    cada pantalla y se envía al usuario. **Datos vistos y sin arreglar**: «Crock of Hits» (The Darkness, recopilatorio) está publicado aunque
+    `data/revision_descartes.csv` dice que se descarta; 262 discos sin portada (círculo gris); «Sin subgénero» 535.
+
+23. **Fusión automática y puerta (5-dic)**: `publicar-rama.yml` ahora usa `scraper/unir_main.py` (resuelve solo los conflictos de datos generados).
+    Orden de la vista previa y de la app igualados por `id` (portadas equivocadas). `validar --puerta` abierta: `sin_secretos` ignora ficheros
+    que git lista pero ya no existen; las claves `pais.XW/XE` se reconocen como prefijo dinámico. **Siguiente**: comprobar el PR automático
+    (¿«Allow GitHub Actions to create pull requests» activado?), miniaturas propias, vista plana al filtrar, R44, K3–K6.
