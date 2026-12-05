@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-05T12:37:21+00:00",
+ "fecha": "2026-12-05T13:39:04+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -1912,7 +1912,7 @@
   },
   "pruebas_existentes": {
    "estado": "ok",
-   "valor": 150,
+   "valor": 152,
    "detalle": "pruebas unitarias y de extremo a extremo",
    "ejemplos": []
   },
@@ -2134,8 +2134,8 @@
   },
   "peticiones_registradas": {
    "estado": "ok",
-   "valor": 79,
-   "detalle": "79 peticiones de 99 mensajes; todas con requisito",
+   "valor": 80,
+   "detalle": "80 peticiones de 105 mensajes; todas con requisito",
    "ejemplos": []
   },
   "datos_al_dia": {
@@ -2293,8 +2293,8 @@
   "fallo": 3
  },
  "peticiones": {
-  "total": 79,
-  "cumplida": 65,
+  "total": 80,
+  "cumplida": 66,
   "pendiente": 13,
   "rechazada": 1,
   "lista": [
@@ -2877,6 +2877,13 @@
     "id": "Q079",
     "mensaje": 97,
     "pide": "¿Todo es automático y tú no haces nada? Gastar pocos tokens pero acabar todas las tareas pendientes del plan; la sesión nueva no debe perder el contexto",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q080",
+    "mensaje": 102,
+    "pide": "Que decida yo la arquitectura y el orden: sin ruido, sin gastar tokens, automático y asíncrono (fusión automática a main)",
     "estado": "cumplida",
     "faltan": []
    }

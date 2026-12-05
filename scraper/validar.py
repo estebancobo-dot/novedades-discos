@@ -1229,6 +1229,24 @@ def escribir_md(salida: dict, avisos: list[str]) -> str:
     return "\n".join(L) + "\n"
 
 
+def puerta(salida: dict, cfg: dict) -> tuple[bool, list[str]]:
+    """¿Se puede fusionar a main? Todas las fases de `publicacion.fases` cumplen todos sus requisitos, salvo los de
+    `publicacion.aceptados` (pendientes conocidos, apuntados en docs/progreso.md). Devuelve (sí/no, líneas)."""
+    aceptados = set(cfg.get("aceptados") or [])
+    ok, lineas = True, []
+    for f in cfg.get("fases") or []:
+        v = salida["fases"].get(f)
+        if not v:
+            ok = False
+            lineas.append(f"Fase {f}: no existe en data/requisitos.yaml")
+            continue
+        faltan = [i for i in v["faltan"] if i not in aceptados]
+        lineas.append(f"Fase {f}: " + ("cumple" if not faltan else "faltan " + ", ".join(faltan)))
+        ok = ok and not faltan
+    lineas.append("PUERTA: " + ("abierta, se puede fusionar" if ok else "cerrada"))
+    return ok, lineas
+
+
 def main(args: list[str] | None = None) -> int:
     args = sys.argv[1:] if args is None else args
     if "--lighthouse" in args:               # resumen de un informe de Lighthouse → data/lighthouse.json
@@ -1251,6 +1269,11 @@ def main(args: list[str] | None = None) -> int:
         print(f"  {ICONO[peor]} {capa}: " + " · ".join(f"{NOMBRE_ESTADO[e]} {n}" for e, n in sorted(cnt.items(), key=lambda kv: ORDEN[kv[0]])))
     if avisos:
         print("Cambios bruscos: " + "; ".join(avisos[:5]))
+    if "--puerta" in args:            # puerta para fusionar a main sin intervención (workflow publicar-rama.yml)
+        cfg = (cargar_config().get("publicacion") or {})
+        ok, lineas = puerta(salida, cfg)
+        print("\n".join(lineas))
+        return 0 if ok else 1
     if "--fase" in args:              # puerta para publicar una fase de la web
         f = args[args.index("--fase") + 1]
         v = salida["fases"].get(f)

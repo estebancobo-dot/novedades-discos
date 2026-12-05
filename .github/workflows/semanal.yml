@@ -16,7 +16,7 @@ on:
       modo:
         description: "incremental (últimas semanas) o completa (toda la ventana)"
         type: choice
-        options: [incremental, completa]
+        options: [incremental, completa, publicar]   # «publicar»: solo publica la web de main (lo usa publicar-rama.yml)
         default: incremental
   push:
     branches: [main]
@@ -34,7 +34,7 @@ concurrency:
 
 jobs:
   datos:
-    if: github.event_name != 'push'
+    if: github.event_name != 'push' && inputs.modo != 'publicar'
     runs-on: ubuntu-latest
     timeout-minutes: 340          # el máximo de GitHub son 360; lo pendiente sigue al día siguiente
     steps:
