@@ -113111,9 +113111,11 @@
   "estado": "publicado",
   "sello": "Does Are",
   "familias": [
+   "indiepop",
    "rockmetal"
   ],
   "subgeneros": [
+   "power-pop",
    "psychedelic-rock"
   ],
   "etiquetas_originales": [],
@@ -159893,8 +159895,10 @@
    "rockmetal"
   ],
   "subgeneros": [
+   "noise",
    "prog-rock",
-   "punk"
+   "punk",
+   "space-rock"
   ],
   "etiquetas_originales": [],
   "descripciones": [
@@ -270261,10 +270265,15 @@
   "estado": "publicado",
   "sello": "epic label",
   "familias": [
-   "indiepop"
+   "indiepop",
+   "punkgarage",
+   "rockmetal"
   ],
   "subgeneros": [
-   "indie-rock"
+   "indie-rock",
+   "punk",
+   "emo",
+   "garage-rock"
   ],
   "etiquetas_originales": [],
   "descripciones": [
