@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-05T07:02:08+00:00",
+ "fecha": "2026-12-05T07:07:18+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -1896,7 +1896,7 @@
   },
   "pruebas_existentes": {
    "estado": "ok",
-   "valor": 144,
+   "valor": 146,
    "detalle": "pruebas unitarias y de extremo a extremo",
    "ejemplos": []
   },
@@ -2101,7 +2101,7 @@
   "peticiones_registradas": {
    "estado": "ok",
    "valor": 72,
-   "detalle": "72 peticiones de 86 mensajes; todas con requisito",
+   "detalle": "72 peticiones de 87 mensajes; todas con requisito",
    "ejemplos": []
   },
   "datos_al_dia": {

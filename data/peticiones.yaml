@@ -93,4 +93,4 @@ peticiones:
   - {id: Q072, mensaje: 86, fecha: 2026-12-05, pide: "¿Tiene sentido para discos el árbol de géneros sacado de la agenda de conciertos? Quiero esos géneros o parecidos, pero la taxonomía puede ser completamente diferente (y el estado de todo)", requisitos: [R48]}
 
 # Mensajes que no piden nada nuevo (preguntas de estado, confirmaciones o permisos): no generan petición.
-mensajes_sin_peticion: [5, 7, 12, 18, 19, 20, 21, 28, 35, 37, 38, 39, 40, 41, 50, 60, 61, 64, 65, 66, 68, 69, 70, 71, 72, 75, 78, 79, 84]
+mensajes_sin_peticion: [5, 7, 12, 18, 19, 20, 21, 28, 35, 37, 38, 39, 40, 41, 50, 60, 61, 64, 65, 66, 68, 69, 70, 71, 72, 75, 78, 79, 84, 87]   # 87 (5-dic): pregunta qué pasa si baja el modelo a Sonnet o el esfuerzo a medio
