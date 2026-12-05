@@ -104,8 +104,17 @@ def main(args: list[str] | None = None) -> int:
     estado = cargar_estado(p_estado)
     if "--solo-reanudar" in args:
         if not estado or estado.get("terminada") or not ejecucion_vigente(estado, estado.get("modo"), dt.datetime.now(dt.timezone.utc)):
-            print("No hay ninguna ejecución a medias: nada que reanudar.", flush=True)
-            return 0
+            # 5-dic: GitHub no lanzó la recogida del sábado. Si la última recogida completa tiene más de una semana,
+            # la revisión diaria hace la semanal (incremental) en vez de no hacer nada.
+            p_fu = ruta(config["rutas"]["estado_fuentes"])
+            fecha = (json.load(open(p_fu, encoding="utf-8")).get("fecha") if os.path.exists(p_fu) else None) or "2000-01-01"
+            dias = (dt.date.today() - dt.date.fromisoformat(fecha[:10])).days
+            if dias <= int((config.get("validacion") or {}).get("datos_max_dias", 8)) - 1:
+                print("No hay ninguna ejecución a medias: nada que reanudar.", flush=True)
+                return 0
+            print(f"La última recogida es de hace {dias} días (¿no se lanzó la del sábado?): hago la semanal.", flush=True)
+            args = [a for a in args if a != "--solo-reanudar"] + ["--incremental", "--nueva"]
+            return main(args)
         modo = estado["modo"]
     desde = next((a.split("=", 1)[1] for a in args if a.startswith("--desde=")), None)
     if desde:
