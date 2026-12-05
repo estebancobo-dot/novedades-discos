@@ -94,6 +94,7 @@ peticiones:
   - {id: Q073, mensaje: 88, fecha: 2026-12-05, pide: "Adelante con la propuesta de géneros tal cual (y de dónde la he sacado)", requisitos: [R48, R46]}
   - {id: Q074, mensaje: 90, fecha: 2026-12-05, pide: "Contestar cada mensaje y tenerlo en cuenta en el plan; terminar sin depender de la sesión (se queda sin tokens)", requisitos: [P9, P10]}
   - {id: Q075, mensaje: 91, fecha: 2026-12-05, pide: "Saber el estado de las tareas: hecho, en marcha, pendiente, % acabado y cuántos días faltan", requisitos: [P11]}
+  - {id: Q076, mensaje: 92, fecha: 2026-12-05, pide: "Gastar mucho menos cuota (18 % de la semanal desde las 22 h) y no quedarse parado de madrugada", requisitos: [P10, P11]}
 
 # Mensajes que no piden nada nuevo (preguntas de estado, confirmaciones o permisos): no generan petición.
 mensajes_sin_peticion: [5, 7, 12, 18, 19, 20, 21, 28, 35, 37, 38, 39, 40, 41, 50, 60, 61, 64, 65, 66, 68, 69, 70, 71, 72, 75, 78, 79, 84, 87, 89]   # 87: qué pasa si baja el modelo; 89: qué está hecho y qué queda del plan y si todo es automático (respuesta: docs/plan.md «Estado»)
