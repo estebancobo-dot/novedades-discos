@@ -202,6 +202,10 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
     guardada: sus 8 mensajes desde las 21:39 del 4-dic están apuntados (Q063–Q074). Cambios: regla 7 de `CLAUDE.md`
     (contestar primero), regla 8 y P10 (lo largo con la Action en la rama, que ya no publica fuera de `main`; comprobación
     `trabajo_largo_en_github`).
-16. **Siguiente**: cuando acabe `cadena5.sh`: motivos de los famosos que faltan, Caitlyn Smith y Zeitgeist, reseñas de
+16. **Estado sin preguntar (5-dic, mensaje 91, P11)**: `docs/estado.md` se escribe solo (al empezar y acabar cada fase
+    del proceso y en cada validación, `scraper/estado.py`): % de requisitos y de peticiones cumplidas, fases de la web,
+    qué está en marcha, qué falta para terminar con los días estimados (`data/plan_cierre.yaml`; cada paso se da por
+    hecho cuando sus requisitos están en verde) y las peticiones pendientes. Comprobación `estado_al_dia`.
+17. **Siguiente**: cuando acabe `cadena5.sh`: motivos de los famosos que faltan, Caitlyn Smith y Zeitgeist, reseñas de
     discos conocidos; `validar --fase W1…W10`, prueba en navegador, petición a `main` y publicar si todo cumple (la
     Action del sábado 5-dic en `main` puede chocar con los datos de la rama). Después, la taxonomía si el usuario la decide.

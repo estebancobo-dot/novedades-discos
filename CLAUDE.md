@@ -8,6 +8,7 @@ corta (límite de tokens, de sesión o semanal).
 | Qué | Dónde |
 |---|---|
 | **Progreso: qué se está haciendo, último paso y el siguiente** | `docs/progreso.md` ← **empieza aquí** |
+| Estado para el usuario: % hecho, en marcha, qué falta y días (se escribe solo) | `docs/estado.md` (pasos en `data/plan_cierre.yaml`) |
 | Plan único (bloques V, W, A–G, con estado y validación) | `docs/plan.md` |
 | Requisitos de la web y de los procesos (IDs A–K, P) | `docs/requisitos-web.md` |
 | Requisitos de datos y fuentes (1–40) | `docs/requisitos.md` |

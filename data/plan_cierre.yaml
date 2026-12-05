@@ -1,0 +1,11 @@
+# Lo que falta para terminar (5-dic-2026, petición del mensaje 91). Un paso está hecho cuando todos sus requisitos
+# están en verde en data/validacion.json: eso lo calcula la máquina. Los días son mi estimación de trabajo con sesión.
+# docs/estado.md (python -m scraper.estado; lo escriben solos el proceso y la validación) suma lo que queda.
+pasos:
+  - {id: K1, que: "Géneros pensados para discos: reclasificar y publicar (con el móvil Android y los conocidos primero)", requisitos: [R48, X10, X11, X12, X13, X14, R42, C21], dias: 0.5}
+  - {id: K2, que: "Discos famosos al 95 % y los que dijiste que faltaban (Caitlyn Smith, Zeitgeist)", requisitos: [R43, R44], dias: 1}
+  - {id: K3, que: "Críticas de los discos conocidos (Dandelion…) y reseñas en todos los meses", requisitos: [R45, R26], dias: 0.5}
+  - {id: K4, que: "Comprobación automática de las preguntas ya contestadas (Tidal, repositorios, fuentes de la agenda, plan, sin jerga)", requisitos: [R25, R34, M5, M7, M8, M10], dias: 0.5}
+  - {id: K5, que: "Confianza por fuente en cada disco", requisitos: [P7], dias: 0.5}
+  - {id: K6, que: "5 fuentes especializadas por familia (faltan en punk, indie, cantautores y synth)", requisitos: [R15], dias: 1, continuo: true}
+  - {id: K7, que: "Cargar 2025 entero (hace funcionar «tal día como hoy»)", requisitos: [F8], dias: 1, opcional: true}

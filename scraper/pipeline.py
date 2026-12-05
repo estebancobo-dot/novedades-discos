@@ -90,6 +90,12 @@ def git_guardar(mensaje: str) -> None:
     raise RuntimeError("no se pudo subir a git tras 4 intentos")
 
 
+def escribir_estado() -> None:
+    """docs/estado.md al día (qué está hecho, en marcha y pendiente) sin que el usuario tenga que preguntar."""
+    from .estado import escribir_sin_fallar
+    escribir_sin_fallar()
+
+
 def main(args: list[str] | None = None) -> int:
     args = sys.argv[1:] if args is None else args
     modo = "incremental" if "--incremental" in args else "completa"
@@ -127,6 +133,7 @@ def main(args: list[str] | None = None) -> int:
         print(f"== {nombre} ({ahora()})", flush=True)
         estado["fases"][nombre] = {"estado": "en_curso", "inicio": ahora()}
         guardar_json(p_estado, estado, ensure_ascii=False, indent=1)
+        escribir_estado()
         t0 = time.time()
         r = subprocess.run(argv, cwd=RAIZ)
         fase = estado["fases"][nombre]
@@ -135,15 +142,18 @@ def main(args: list[str] | None = None) -> int:
             fase["estado"] = "fallida"
             fase["codigo"] = r.returncode
             guardar_json(p_estado, estado, ensure_ascii=False, indent=1)
+            escribir_estado()
             print(f"!! La fase {nombre} ha fallado (código {r.returncode}). Al relanzar se seguirá desde aquí.", flush=True)
             return 1
         fase["estado"] = "hecha"
         guardar_json(p_estado, estado, ensure_ascii=False, indent=1)
+        escribir_estado()
         if "--git" in args:
             git_guardar(f"Datos ({modo}): fase {nombre}")
     estado["terminada"] = True
     estado["fin"] = ahora()
     guardar_json(p_estado, estado, ensure_ascii=False, indent=1)
+    escribir_estado()
     if "--git" in args:
         git_guardar(f"Datos ({modo}): ejecución terminada")
     print("== Terminado", flush=True)

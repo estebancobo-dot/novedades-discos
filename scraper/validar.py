@@ -1092,6 +1092,17 @@ def trabajo_largo_en_github(c):
     return R("fallo" if malos else "ok", len(malos), "la Action hace lo largo en cualquier rama y publica solo desde main", malos)
 
 
+@comprobacion
+def estado_al_dia(c):
+    """P11 (5-dic): docs/estado.md dice, sin preguntar a la sesión, cuánto está hecho (%), qué está en marcha, qué falta
+    y cuántos días (data/plan_cierre.yaml). Lo escriben solos el proceso y la validación."""
+    texto = _leer("docs/estado.md", "") or ""
+    faltan = [s for s in ("## Cuánto está hecho", "## En marcha", "## Qué falta para terminar", "Quedan unos") if s not in texto]
+    if not os.path.exists(ruta("data/plan_cierre.yaml")):
+        faltan.append("data/plan_cierre.yaml")
+    return R("fallo" if faltan else "ok", len(faltan), "docs/estado.md con lo hecho, lo que está en marcha y lo que falta", faltan)
+
+
 # ---------------------------------------------------------------- motor
 def ejecutar() -> dict:
     c = Contexto()
@@ -1226,6 +1237,8 @@ def main(args: list[str] | None = None) -> int:
     guardar_json(ruta("data/validacion.json"), salida, ensure_ascii=False, indent=1)
     with open(ruta("docs/validacion.md"), "w", encoding="utf-8") as f:
         f.write(escribir_md(salida, avisos))
+    from .estado import escribir_sin_fallar
+    escribir_sin_fallar()                    # docs/estado.md: hecho, en marcha y pendiente
     t = salida["totales"]
     print(f"Validación: {sum(t.values())} requisitos · 🟢 {t.get('ok', 0)} · 🟡 {t.get('aviso', 0)} · 🔴 {t.get('fallo', 0)} · "
           f"⚪ {t.get('sin_datos', 0)} · ⚫ {t.get('sin_comprobar', 0)}")

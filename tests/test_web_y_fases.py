@@ -301,3 +301,22 @@ def test_la_fama_del_artista_vale_para_todos_sus_discos():
          "b": {"fans": 0, "oyentes_artista": 0, "oyentes_disco": 0, "resenas": 0, "listas": 0, "wikipedia": 0}}
     compartir_fama_artista(s, {"a": "Miranda Lambert", "b": "MIRANDA LAMBERT"})
     assert s["b"]["fans"] == 500000 and s["b"]["oyentes_disco"] == 0
+
+
+def test_estado_del_proyecto_suma_lo_que_falta():
+    from scraper.estado import texto_estado
+    val = {"fecha": "2026-12-05", "totales": {"ok": 9, "fallo": 1},
+           "requisitos": {"A": {"estado": "ok"}, "B": {"estado": "fallo"}, "C": {"estado": "ok"}},
+           "peticiones": {"total": 4, "cumplida": 2, "rechazada": 1, "pendiente": 1,
+                          "lista": [{"id": "Q1", "mensaje": 3, "pide": "algo", "estado": "pendiente", "faltan": ["B"]}]},
+           "fases": {"W1": {"ok": 2, "total": 2}, "W10": {"ok": 1, "total": 1}}}
+    plan = {"pasos": [{"id": "K1", "que": "x", "requisitos": ["A"], "dias": 2}, {"id": "K2", "que": "y", "requisitos": ["B"], "dias": 1.5},
+                      {"id": "K3", "que": "z", "requisitos": ["B"], "dias": 1, "opcional": True}]}
+    en_marcha = {"modo": "completa", "inicio": "2026-12-05T07:29", "terminada": False,
+                 "fases": {"recoger": {"estado": "hecha"}, "web": {"estado": "en_curso"}}}
+    t = texto_estado(val, en_marcha, plan, ["recoger", "web", "validar"], "ahora")
+    assert "**90 %**" in t and "2 de 3 cumplidas" in t and "fase **web** (2 de 3)" in t and "Faltan: validar" in t
+    assert "Quedan unos 1.5 días" in t and "más 1 de lo opcional" in t and "Q1 (mensaje 3)" in t
+    assert "W1 2/2 · W10 1/1" in t
+    t2 = texto_estado(val, {**en_marcha, "terminada": True, "fin": "2026-12-05T09:00"}, plan, ["recoger"], "ahora")
+    assert "- Nada." in t2

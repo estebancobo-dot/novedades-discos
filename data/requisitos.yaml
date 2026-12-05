@@ -1090,6 +1090,12 @@ requisitos:
   capa: procesos
   comprobaciones:
   - trabajo_largo_en_github
+- id: P11
+  texto: 'Saber en todo momento, sin preguntar a la sesión, qué % está hecho, qué está en marcha, qué falta y cuántos días (docs/estado.md, escrito solo por el proceso y la validación)'
+  origen: data/peticiones.yaml (Q075)
+  capa: procesos
+  comprobaciones:
+  - estado_al_dia
 - id: R48
   texto: 'Géneros pensados para discos nuevos, no copiados de la agenda de conciertos: cada subgénero con ≥ 10 discos y ninguna familia con más del 30 % (propuesta en data/taxonomia_propuesta.yaml; la decide el usuario)'
   origen: data/peticiones.yaml (Q072)
