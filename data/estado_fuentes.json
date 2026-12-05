@@ -723,5 +723,17 @@
   "total": 130,
   "sin_pareja": 54
  },
- "fecha_lectura_parcial": "2026-12-05"
+ "fecha_lectura_parcial": "2026-12-05",
+ "etiquetas_extra": {
+  "discos_sin_subgenero": 3129,
+  "con_subgenero_tras_extra": 155,
+  "consultas": {
+   "deezer": 4577,
+   "wikidata": 54
+  },
+  "bloqueos": {
+   "discogs": "api.discogs.com: HTTP 401"
+  },
+  "lastfm_sin_clave": true
+ }
 }
