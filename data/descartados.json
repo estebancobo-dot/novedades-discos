@@ -2319,6 +2319,16 @@
   ]
  },
  {
+  "artista": "Megafang",
+  "titulo": "FOG ABS.",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-30",
+  "etiquetas": []
+ },
+ {
   "artista": "Methane",
   "titulo": "360° Of Destruction",
   "motivo": "clasificación: SINGLE según Deezer",
@@ -2881,6 +2891,16 @@
   ]
  },
  {
+  "artista": "THE DEAD DAISIES",
+  "titulo": "Lift Me Up",
+  "motivo": "clasificación: SINGLE según Deezer",
+  "fuentes": [
+   "blabbermouth"
+  ],
+  "fecha": "2026-12-04",
+  "etiquetas": []
+ },
+ {
   "artista": "Knights",
   "titulo": "Supernatural Lover",
   "motivo": "clasificación: SINGLE según Deezer",
@@ -3021,6 +3041,18 @@
   "etiquetas": [
    "Reviews",
    "Johnny WigWag"
+  ]
+ },
+ {
+  "artista": "The Texas Night Crawlers",
+  "titulo": "Chasing The Wind",
+  "motivo": "clasificación: SINGLE según Deezer",
+  "fuentes": [
+   "scm_radar"
+  ],
+  "fecha": "2026-12-18",
+  "etiquetas": [
+   "Country rock"
   ]
  },
  {
@@ -3563,6 +3595,16 @@
   "etiquetas": []
  },
  {
+  "artista": "Neal Morse & The Resonance",
+  "titulo": "Shine Until Tomorrow",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "radar_musicbrainz"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
   "artista": "Mya Mehmi",
   "titulo": "M1",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -4009,6 +4051,24 @@
    "bandcampdaily"
   ],
   "fecha": "2026-11-11",
+  "etiquetas": [
+   "Hip-Hop/Rap",
+   "boom-bap",
+   "dark",
+   "rap",
+   "underground",
+   "underground hip-hop",
+   "Des Moines"
+  ]
+ },
+ {
+  "artista": "Teller Bank$",
+  "titulo": "Noah",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-10-03",
   "etiquetas": [
    "Hip-Hop/Rap",
    "boom-bap",
@@ -10360,6 +10420,559 @@
   "etiquetas": []
  },
  {
+  "artista": "FEET",
+  "titulo": "Gung-Ho",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "radar_deezer"
+  ],
+  "fecha": "2027-04-02",
+  "etiquetas": []
+ },
+ {
+  "artista": "Jon Anderson and the Band Geeks",
+  "titulo": "True: Deluxe Edition",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "ucr_lanzamientos"
+  ],
+  "fecha": "2026-04-17",
+  "etiquetas": []
+ },
+ {
+  "artista": "Lancer",
+  "titulo": "Giving Up",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-12-04",
+  "etiquetas": []
+ },
+ {
+  "artista": "Molly Santana",
+  "titulo": "Black Punk",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": []
+ },
+ {
+  "artista": "The Cindys",
+  "titulo": "Love Century",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-19",
+  "etiquetas": []
+ },
+ {
+  "artista": "Sarah Meth",
+  "titulo": "Something Shameful",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists",
+   "tlobf"
+  ],
+  "fecha": "2026-10-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Chris Lyons",
+  "titulo": "New Love for the Old Flame",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-10-16",
+  "etiquetas": []
+ },
+ {
+  "artista": "Ceebo",
+  "titulo": "Bloccstar",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-10-02",
+  "etiquetas": []
+ },
+ {
+  "artista": "Errol Holden",
+  "titulo": "SUPREME MAGNETIC 3",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-09-29",
+  "etiquetas": []
+ },
+ {
+  "artista": "Your Old Droog",
+  "titulo": "Bread & Butter",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-09-25",
+  "etiquetas": [
+   "hip hop",
+   "abstract hip hop",
+   "boom bap",
+   "hardcore hip hop",
+   "jazz rap",
+   "drumless",
+   "rap",
+   "rap musicians",
+   "Hip-Hop/Rap",
+   "New York"
+  ]
+ },
+ {
+  "artista": "Harmony Index",
+  "titulo": "Lights On",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-09-25",
+  "etiquetas": [
+   "Pop",
+   "Los Angeles"
+  ]
+ },
+ {
+  "artista": "Cain Culto",
+  "titulo": "CULTO",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-09-24",
+  "etiquetas": []
+ },
+ {
+  "artista": "300SkullsAndCounting & Jenny Sparks",
+  "titulo": "This Is Spa Town!",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-09-24",
+  "etiquetas": [
+   "Alternative",
+   "Electronic",
+   "United Kingdom"
+  ]
+ },
+ {
+  "artista": "Cop Tears",
+  "titulo": "The Rules Of The Game",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-08-07",
+  "etiquetas": [
+   "garage classical NYC",
+   "London"
+  ]
+ },
+ {
+  "artista": "Mallory Hawk",
+  "titulo": "Chinook",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists",
+   "stereogum_aotw"
+  ],
+  "fecha": "2026-07-31",
+  "etiquetas": [
+   "Album Of The Week",
+   "Reviews",
+   "Mallory Hawk"
+  ]
+ },
+ {
+  "artista": "Sam and Louise Sullivan",
+  "titulo": "Love & Devotion",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-07-24",
+  "etiquetas": []
+ },
+ {
+  "artista": "Georgia Gets By",
+  "titulo": "Heavy Meadow",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-06-26",
+  "etiquetas": []
+ },
+ {
+  "artista": "DJ Plead",
+  "titulo": "Please",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-06-26",
+  "etiquetas": [
+   "afro house",
+   "breakbeat",
+   "breaks",
+   "club",
+   "dance",
+   "deep house",
+   "dubstep",
+   "electronic",
+   "electronica",
+   "house"
+  ]
+ },
+ {
+  "artista": "Tiger Island",
+  "titulo": "Let's Go Out",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-06-19",
+  "etiquetas": []
+ },
+ {
+  "artista": "Amil Raja",
+  "titulo": "ephemera",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-06-19",
+  "etiquetas": [
+   "Electronic",
+   "London"
+  ]
+ },
+ {
+  "artista": "Jaeychino",
+  "titulo": "If You Knew",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-06-12",
+  "etiquetas": []
+ },
+ {
+  "artista": "Beatrice M.",
+  "titulo": "Sinking",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-06-05",
+  "etiquetas": [
+   "Electronic",
+   "bass",
+   "dubstep",
+   "leftfield",
+   "techno",
+   "Paris"
+  ]
+ },
+ {
+  "artista": "Anthony Calonico",
+  "titulo": "Spacious Heart",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-05-21",
+  "etiquetas": []
+ },
+ {
+  "artista": "B0YG1RL & NovaGang",
+  "titulo": "Exit 2B",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-05-18",
+  "etiquetas": []
+ },
+ {
+  "artista": "Phillip Golub",
+  "titulo": "Partisan Ship",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-05-15",
+  "etiquetas": [
+   "Jazz",
+   "contemporary classical",
+   "free jazz",
+   "improvisation",
+   "new music",
+   "New York"
+  ]
+ },
+ {
+  "artista": "K Wata",
+  "titulo": "Give U Space",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-05-15",
+  "etiquetas": [
+   "Electronic",
+   "bass",
+   "club",
+   "drums",
+   "dub",
+   "slink",
+   "space",
+   "techno",
+   "New York"
+  ]
+ },
+ {
+  "artista": "Ibrahim Alfa Jnr",
+  "titulo": "Infinite Black Inside",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-05-15",
+  "etiquetas": []
+ },
+ {
+  "artista": "The Handover",
+  "titulo": "تسليم وتسلم منه فيه New Old Medicine",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-05-01",
+  "etiquetas": [
+   "arabic music",
+   "egyptian music",
+   "oud",
+   "spiritual jazz",
+   "violin",
+   "Seattle"
+  ]
+ },
+ {
+  "artista": "Hekt",
+  "titulo": "Forever",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-05-01",
+  "etiquetas": [
+   "Electronic",
+   "Fine",
+   "Valeria Litvakov",
+   "electronic",
+   "glasgow",
+   "hekt",
+   "nmbrs",
+   "numbers",
+   "smerz",
+   "Copenhagen"
+  ]
+ },
+ {
+  "artista": "Jump Source",
+  "titulo": "Fold",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-04-30",
+  "etiquetas": [
+   "Electronic",
+   "ambient",
+   "house",
+   "indie dance",
+   "techhouse",
+   "techno",
+   "Montreal"
+  ]
+ },
+ {
+  "artista": "Loukeman",
+  "titulo": "Sd-3",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-04-24",
+  "etiquetas": []
+ },
+ {
+  "artista": "Burned As Witches",
+  "titulo": "Burned As Witches",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-04-17",
+  "etiquetas": []
+ },
+ {
+  "artista": "National Photo Committee",
+  "titulo": "Red Hot Photo Committee",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-04-03",
+  "etiquetas": []
+ },
+ {
+  "artista": "Nubiyan Twist",
+  "titulo": "Chasing Shadows",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-03-20",
+  "etiquetas": [
+   "afrobeat",
+   "jazz",
+   "hip hop",
+   "soul",
+   "afro-beat",
+   "neo-soul",
+   "Jazz",
+   "RnB",
+   "Soul",
+   "UK Jazz"
+  ]
+ },
+ {
+  "artista": "Inara George",
+  "titulo": "Songs of Douglass & Littell",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-03-20",
+  "etiquetas": []
+ },
+ {
+  "artista": "House of All",
+  "titulo": "Inklings",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-03-20",
+  "etiquetas": []
+ },
+ {
+  "artista": "Arima Ederra",
+  "titulo": "A Rush To Nowhere",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-03-06",
+  "etiquetas": []
+ },
+ {
+  "artista": "Tony Bontana",
+  "titulo": "Tumpit 3",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "bandcampdaily"
+  ],
+  "fecha": "2026-10-02",
+  "etiquetas": []
+ },
+ {
+  "artista": "Zel",
+  "titulo": "Still Right Here",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-02-12",
+  "etiquetas": []
+ },
+ {
+  "artista": "Nilza Costa",
+  "titulo": "Cantigas",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-02-06",
+  "etiquetas": [
+   "@afrojazz @afroqorld",
+   "Brazil",
+   "World",
+   "african jazz",
+   "afro",
+   "world music",
+   "Bologna"
+  ]
+ },
+ {
+  "artista": "Lord Jah‐Monte Ogbon",
+  "titulo": "As of Now",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-01-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "European Sun",
+  "titulo": "When Britain Was Great",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-01-23",
+  "etiquetas": []
+ },
+ {
+  "artista": "GBSR Duo / Taylor MacLennan",
+  "titulo": "Morton Feldman: Trios",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-01-11",
+  "etiquetas": []
+ },
+ {
+  "artista": "Winged Wheel",
+  "titulo": "Desert So Green",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-01-09",
+  "etiquetas": [
+   "Rock",
+   "Detroit"
+  ]
+ },
+ {
   "artista": "Mouth Ulcers",
   "titulo": "You’re Not In Heaven",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -12205,16 +12818,6 @@
    "radar_deezer"
   ],
   "fecha": "2026-01-16",
-  "etiquetas": []
- },
- {
-  "artista": "Seether",
-  "titulo": "Rare On Air (Studio Session)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-11-20",
   "etiquetas": []
  },
  {
@@ -14179,16 +14782,6 @@
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "radar_deezer"
-  ],
-  "fecha": "2026-10-02",
-  "etiquetas": []
- },
- {
-  "artista": "Tony Bontana",
-  "titulo": "Tumpit 3",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "bandcampdaily"
   ],
   "fecha": "2026-10-02",
   "etiquetas": []
@@ -16667,6 +17260,19 @@
   ]
  },
  {
+  "artista": "The Memory Of Snow",
+  "titulo": "Obsidian Dust",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "sideline"
+  ],
+  "fecha": "2026-12-04",
+  "etiquetas": [
+   "Reviews",
+   "The Memory Of Snow"
+  ]
+ },
+ {
   "artista": "Sebastian Brown",
   "titulo": "Windrose",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -18455,16 +19061,6 @@
  {
   "artista": "Little Feat",
   "titulo": "Little Feat: Deluxe Edition",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "ucr_lanzamientos"
-  ],
-  "fecha": "2026-04-17",
-  "etiquetas": []
- },
- {
-  "artista": "Jon Anderson and the Band Geeks",
-  "titulo": "True: Deluxe Edition",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "ucr_lanzamientos"
@@ -21000,6 +21596,540 @@
    "radar_deezer"
   ],
   "fecha": "2026-01-01",
+  "etiquetas": []
+ },
+ {
+  "artista": "Pierre Kwenders",
+  "titulo": "Triangle D’or: Shadows Into Gold",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "pitchfork_proximos"
+  ],
+  "fecha": "2027-03-05",
+  "etiquetas": []
+ },
+ {
+  "artista": "Sophie Hunger",
+  "titulo": "Fall and Rise at Hotel Hunger",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "lineofbestfit"
+  ],
+  "fecha": "2027-02-26",
+  "etiquetas": []
+ },
+ {
+  "artista": "Trooper Salute",
+  "titulo": "友達がいました (Tomodachi ga Imashita)",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-12-04",
+  "etiquetas": []
+ },
+ {
+  "artista": "Slayr",
+  "titulo": "Half Blood (BloodLuxe)",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-12-04",
+  "etiquetas": []
+ },
+ {
+  "artista": "Pont Du Hawk",
+  "titulo": "Higher Forces",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "sideline"
+  ],
+  "fecha": "2026-12-04",
+  "etiquetas": [
+   "Reviews",
+   "Pont Du Hawk"
+  ]
+ },
+ {
+  "artista": "Paint",
+  "titulo": "Whip of an Ear",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-10-16",
+  "etiquetas": []
+ },
+ {
+  "artista": "Lucki",
+  "titulo": "Drugs R Bad",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-12-04",
+  "etiquetas": []
+ },
+ {
+  "artista": "Anja Ngozi",
+  "titulo": "Context",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-12-04",
+  "etiquetas": []
+ },
+ {
+  "artista": "Will Hasell",
+  "titulo": "Roadkill Heart",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-12-03",
+  "etiquetas": []
+ },
+ {
+  "artista": "The Brickbats",
+  "titulo": "Let the Goodtimes Rot",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "sideline"
+  ],
+  "fecha": "2026-11-06",
+  "etiquetas": [
+   "Reviews",
+   "The Brickbats"
+  ]
+ },
+ {
+  "artista": "Sofia Wolfson",
+  "titulo": "Thrown",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-06",
+  "etiquetas": []
+ },
+ {
+  "artista": "Inkblot Page",
+  "titulo": "Guide These Eyes",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-12-03",
+  "etiquetas": []
+ },
+ {
+  "artista": "Dark The Keeper",
+  "titulo": "Psychic Microbe",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "sideline"
+  ],
+  "fecha": "2026-12-03",
+  "etiquetas": [
+   "Reviews",
+   "Dark the Keeper"
+  ]
+ },
+ {
+  "artista": "Abu Nein",
+  "titulo": "Is Anyone Awake?",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "sideline"
+  ],
+  "fecha": "2026-12-03",
+  "etiquetas": [
+   "News",
+   "abu nein"
+  ]
+ },
+ {
+  "artista": "Red Industrie",
+  "titulo": "Navigator",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "sideline"
+  ],
+  "fecha": "2026-12-02",
+  "etiquetas": [
+   "Reviews",
+   "Red Industrie"
+  ]
+ },
+ {
+  "artista": "Trueno",
+  "titulo": "Turrazo",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-12-01",
+  "etiquetas": []
+ },
+ {
+  "artista": "Mariá Portugal",
+  "titulo": "EROSÃO Percussion Trio",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-12-01",
+  "etiquetas": []
+ },
+ {
+  "artista": "Mamer",
+  "titulo": "All the Joys, All the Pains",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-12-01",
+  "etiquetas": []
+ },
+ {
+  "artista": "Laurie Anderson & Sexmob",
+  "titulo": "Let X=X (Live)",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-12-01",
+  "etiquetas": []
+ },
+ {
+  "artista": "Helen",
+  "titulo": "Linda's Head",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-10-02",
+  "etiquetas": []
+ },
+ {
+  "artista": "Father Dionysios Tabakis",
+  "titulo": "Paradise Metal",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-12-01",
+  "etiquetas": []
+ },
+ {
+  "artista": "Djrum",
+  "titulo": "DJ-Kicks",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-12-01",
+  "etiquetas": []
+ },
+ {
+  "artista": "Basma & Temir Alcy",
+  "titulo": "NAD (ناض)",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-12-01",
+  "etiquetas": []
+ },
+ {
+  "artista": "X & Stacy",
+  "titulo": "Command & Coordination",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "sideline"
+  ],
+  "fecha": "2026-11-25",
+  "etiquetas": [
+   "News",
+   "X & Stacy"
+  ]
+ },
+ {
+  "artista": "The Cheap Thrills",
+  "titulo": "Keep Cheap",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Simon Bromide & the Bromides",
+  "titulo": "Forest Mountain Forest",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Rum Lad",
+  "titulo": "Cocknocker",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Phantom Electric Ghost",
+  "titulo": "The Heavy Gray",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "sideline"
+  ],
+  "fecha": "2026-11-30",
+  "etiquetas": [
+   "News",
+   "Phantom Electric Ghost"
+  ]
+ },
+ {
+  "artista": "Moundrag",
+  "titulo": "Red Moon",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "psychedelicbaby"
+  ],
+  "fecha": "2026-11-30",
+  "etiquetas": [
+   "Uncategorized",
+   "Moundrag",
+   "Premieres"
+  ]
+ },
+ {
+  "artista": "Molly Vulpyne Band",
+  "titulo": "Houndstooth and the Hum",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Micko & the Mellotronics",
+  "titulo": "The Trinity",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "MC16",
+  "titulo": "We're Gonna Need a Milkman",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Malcolm McIntyre",
+  "titulo": "Every Bullet Hit",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Immanuel Wilkins",
+  "titulo": "Immanuel Wilkins Quartet: Live at the Village Vanguard Vol. 1",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "ID ID ID",
+  "titulo": "Sour",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Here X",
+  "titulo": "Nekranthema",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "sideline"
+  ],
+  "fecha": "2026-11-30",
+  "etiquetas": [
+   "Reviews",
+   "Here X"
+  ]
+ },
+ {
+  "artista": "Gas Kunst",
+  "titulo": "Charm Offensive",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Extinction of Mankind",
+  "titulo": "Slaves to No One",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Ella Clayton",
+  "titulo": "Could It Be You?",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Dead Stilettos",
+  "titulo": "Bodge Job",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "David J",
+  "titulo": "Postcards From The Afterlife",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "sideline"
+  ],
+  "fecha": "2026-11-27",
+  "etiquetas": [
+   "News",
+   "David J"
+  ]
+ },
+ {
+  "artista": "Davey Woodward",
+  "titulo": "The Bristolian",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Dan O'Farrell & the Difference Engine",
+  "titulo": "The Fish That Learned to Drown",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Crapsons",
+  "titulo": "Sunshine on Keith",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-10-02",
+  "etiquetas": []
+ },
+ {
+  "artista": "Bugeye",
+  "titulo": "The Shape of Things",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Blue Rose Code",
+  "titulo": "East of Eden",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-06",
+  "etiquetas": []
+ },
+ {
+  "artista": "Bela Spit",
+  "titulo": "sings/sobs",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Amass / Cress",
+  "titulo": "What Is the Government Scared Of?",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "yearendlists"
+  ],
+  "fecha": "2026-11-30",
+  "etiquetas": []
+ },
+ {
+  "artista": "Anaxia",
+  "titulo": "Maska",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "sideline"
+  ],
+  "fecha": "2026-11-28",
+  "etiquetas": [
+   "Reviews",
+   "Anaxia"
+  ]
+ },
+ {
+  "artista": "Raven",
+  "titulo": "Live In Gouda, Netherlands, 1982",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "radar_deezer"
+  ],
+  "fecha": "2026-11-27",
   "etiquetas": []
  },
  {
@@ -30642,6 +31772,78 @@
   ],
   "motivo": "no es un disco de un artista: recopilatorio de varios («Compilations»)",
   "fecha": "2026-08-02"
+ },
+ {
+  "artista": "Compilations",
+  "titulo": "Mascot Records' Guitar Center Volume 1",
+  "fuentes": [
+   "heavyharmonies"
+  ],
+  "motivo": "no es un disco de un artista: recopilatorio de varios («Compilations»)",
+  "fecha": "2026-10-21"
+ },
+ {
+  "artista": "Compilations",
+  "titulo": "Crossfire - A Salute to Stevie Ray",
+  "fuentes": [
+   "heavyharmonies"
+  ],
+  "motivo": "no es un disco de un artista: recopilatorio de varios («Compilations»)",
+  "fecha": "2026-08-10"
+ },
+ {
+  "artista": "Compilations",
+  "titulo": "L.A. Blues Authority Volume V - Cream of the Crop (A Tribute)",
+  "fuentes": [
+   "heavyharmonies"
+  ],
+  "motivo": "no es un disco de un artista: recopilatorio de varios («Compilations»)",
+  "fecha": "2026-08-10"
+ },
+ {
+  "artista": "Compilations",
+  "titulo": "L.A. Blues Authority Volume IV - Fit for a King",
+  "fuentes": [
+   "heavyharmonies"
+  ],
+  "motivo": "no es un disco de un artista: recopilatorio de varios («Compilations»)",
+  "fecha": "2026-08-10"
+ },
+ {
+  "artista": "Compilations",
+  "titulo": "L.A. Blues Authority Volume III - Hats Off to Stevie Ray",
+  "fuentes": [
+   "heavyharmonies"
+  ],
+  "motivo": "no es un disco de un artista: recopilatorio de varios («Compilations»)",
+  "fecha": "2026-08-10"
+ },
+ {
+  "artista": "Compilations",
+  "titulo": "L.A. Blues Authority Volume II (Glen Hughes Blues)",
+  "fuentes": [
+   "heavyharmonies"
+  ],
+  "motivo": "no es un disco de un artista: recopilatorio de varios («Compilations»)",
+  "fecha": "2026-08-04"
+ },
+ {
+  "artista": "Compilations",
+  "titulo": "Desmond Child",
+  "fuentes": [
+   "heavyharmonies"
+  ],
+  "motivo": "no es un disco de un artista: recopilatorio de varios («Compilations»)",
+  "fecha": "2026-08-02"
+ },
+ {
+  "artista": "Soundtracks",
+  "titulo": "The Transformers - The Movie - The Soundtrack: The Reformatted Edition",
+  "fuentes": [
+   "heavyharmonies"
+  ],
+  "motivo": "no es un disco de un artista: recopilatorio de varios («Soundtracks»)",
+  "fecha": "2026-07-31"
  },
  {
   "artista": "Soundtracks",

@@ -1,73 +1,32 @@
 {
  "modo": "completa",
- "inicio": "2026-12-05T07:29:04+00:00",
- "terminada": true,
+ "inicio": "2026-12-05T12:12:20+00:00",
+ "terminada": false,
  "fases": {
   "recoger": {
    "estado": "hecha",
    "nota": "dada por hecha (--desde)",
-   "fin": "2026-12-05T07:29:04+00:00"
+   "fin": "2026-12-05T12:12:20+00:00"
   },
   "enriquecer": {
    "estado": "hecha",
-   "inicio": "2026-12-05T07:29:04+00:00",
-   "fin": "2026-12-05T07:48:17+00:00",
-   "segundos": 1153
+   "nota": "dada por hecha (--desde)",
+   "fin": "2026-12-05T12:12:20+00:00"
   },
   "criticas": {
    "estado": "hecha",
-   "inicio": "2026-12-05T07:48:17+00:00",
-   "fin": "2026-12-05T07:49:08+00:00",
-   "segundos": 51
+   "nota": "dada por hecha (--desde)",
+   "fin": "2026-12-05T12:12:20+00:00"
   },
   "clasificar": {
    "estado": "hecha",
-   "inicio": "2026-12-05T07:49:08+00:00",
-   "fin": "2026-12-05T07:49:14+00:00",
-   "segundos": 6
-  },
-  "mapear": {
-   "estado": "hecha",
-   "inicio": "2026-12-05T10:38:08+00:00",
-   "fin": "2026-12-05T11:27:08+00:00",
-   "segundos": 2940
-  },
-  "clasificar_2": {
-   "estado": "hecha",
-   "inicio": "2026-12-05T11:27:08+00:00",
-   "fin": "2026-12-05T11:27:15+00:00",
+   "inicio": "2026-12-05T12:12:20+00:00",
+   "fin": "2026-12-05T12:12:27+00:00",
    "segundos": 7
   },
-  "artistas": {
-   "estado": "hecha",
-   "inicio": "2026-12-05T11:27:15+00:00",
-   "fin": "2026-12-05T12:11:16+00:00",
-   "segundos": 2641
-  },
-  "informe": {
-   "estado": "hecha",
-   "inicio": "2026-12-05T12:11:16+00:00",
-   "fin": "2026-12-05T12:11:17+00:00",
-   "segundos": 1
-  },
-  "web": {
-   "estado": "hecha",
-   "inicio": "2026-12-05T12:11:17+00:00",
-   "fin": "2026-12-05T12:11:22+00:00",
-   "segundos": 4
-  },
-  "referencias": {
-   "estado": "hecha",
-   "inicio": "2026-12-05T12:11:22+00:00",
-   "fin": "2026-12-05T12:11:42+00:00",
-   "segundos": 20
-  },
-  "validar": {
-   "estado": "hecha",
-   "inicio": "2026-12-05T12:11:42+00:00",
-   "fin": "2026-12-05T12:11:45+00:00",
-   "segundos": 3
+  "mapear": {
+   "estado": "en_curso",
+   "inicio": "2026-12-05T12:12:27+00:00"
   }
- },
- "fin": "2026-12-05T12:11:45+00:00"
+ }
 }
