@@ -1,6 +1,6 @@
 """Orquestador de fases, reanudable:  python -m scraper.pipeline [--incremental] [--nueva] [--git]
 
-Ejecuta en orden recoger → enriquecer → clasificar → mapear → clasificar → informe → web.
+Ejecuta en orden recoger → enriquecer → criticas → clasificar → mapear → clasificar → informe → web.
 Cada fase es un proceso aparte y su resultado queda en archivos (data/, docs/, site/), así
 que si la ejecución se corta (reinicio de la máquina, límite de tiempo de la Action, error
 de red), al relanzar este mismo comando se sigue por la primera fase que no terminó.
@@ -29,6 +29,7 @@ from .http import guardar_json
 FASES = [
     ("recoger", "scraper.recoger", []),
     ("enriquecer", "scraper.enriquecer", []),
+    ("criticas", "scraper.criticas_wikipedia", []),   # tabla de críticas de Wikipedia de los discos conocidos
     ("clasificar", "scraper.clasificar", []),
     ("mapear", "scraper.mapear", []),
     ("clasificar_2", "scraper.clasificar", []),
@@ -89,6 +90,12 @@ def git_guardar(mensaje: str) -> None:
     raise RuntimeError("no se pudo subir a git tras 4 intentos")
 
 
+def escribir_estado() -> None:
+    """docs/estado.md al día (qué está hecho, en marcha y pendiente) sin que el usuario tenga que preguntar."""
+    from .estado import escribir_sin_fallar
+    escribir_sin_fallar()
+
+
 def main(args: list[str] | None = None) -> int:
     args = sys.argv[1:] if args is None else args
     modo = "incremental" if "--incremental" in args else "completa"
@@ -97,8 +104,17 @@ def main(args: list[str] | None = None) -> int:
     estado = cargar_estado(p_estado)
     if "--solo-reanudar" in args:
         if not estado or estado.get("terminada") or not ejecucion_vigente(estado, estado.get("modo"), dt.datetime.now(dt.timezone.utc)):
-            print("No hay ninguna ejecución a medias: nada que reanudar.", flush=True)
-            return 0
+            # 5-dic: GitHub no lanzó la recogida del sábado. Si la última recogida completa tiene más de una semana,
+            # la revisión diaria hace la semanal (incremental) en vez de no hacer nada.
+            p_fu = ruta(config["rutas"].get("estado_fuentes", "data/estado_fuentes.json"))
+            fecha = (json.load(open(p_fu, encoding="utf-8")).get("fecha") if os.path.exists(p_fu) else None) or "2000-01-01"
+            dias = (dt.date.today() - dt.date.fromisoformat(fecha[:10])).days
+            if dias <= int((config.get("validacion") or {}).get("datos_max_dias", 8)) - 1:
+                print("No hay ninguna ejecución a medias: nada que reanudar.", flush=True)
+                return 0
+            print(f"La última recogida es de hace {dias} días (¿no se lanzó la del sábado?): hago la semanal.", flush=True)
+            args = [a for a in args if a != "--solo-reanudar"] + ["--incremental", "--nueva"]
+            return main(args)
         modo = estado["modo"]
     desde = next((a.split("=", 1)[1] for a in args if a.startswith("--desde=")), None)
     if desde:
@@ -126,6 +142,7 @@ def main(args: list[str] | None = None) -> int:
         print(f"== {nombre} ({ahora()})", flush=True)
         estado["fases"][nombre] = {"estado": "en_curso", "inicio": ahora()}
         guardar_json(p_estado, estado, ensure_ascii=False, indent=1)
+        escribir_estado()
         t0 = time.time()
         r = subprocess.run(argv, cwd=RAIZ)
         fase = estado["fases"][nombre]
@@ -134,15 +151,18 @@ def main(args: list[str] | None = None) -> int:
             fase["estado"] = "fallida"
             fase["codigo"] = r.returncode
             guardar_json(p_estado, estado, ensure_ascii=False, indent=1)
+            escribir_estado()
             print(f"!! La fase {nombre} ha fallado (código {r.returncode}). Al relanzar se seguirá desde aquí.", flush=True)
             return 1
         fase["estado"] = "hecha"
         guardar_json(p_estado, estado, ensure_ascii=False, indent=1)
+        escribir_estado()
         if "--git" in args:
             git_guardar(f"Datos ({modo}): fase {nombre}")
     estado["terminada"] = True
     estado["fin"] = ahora()
     guardar_json(p_estado, estado, ensure_ascii=False, indent=1)
+    escribir_estado()
     if "--git" in args:
         git_guardar(f"Datos ({modo}): ejecución terminada")
     print("== Terminado", flush=True)

@@ -8,6 +8,7 @@ corta (límite de tokens, de sesión o semanal).
 | Qué | Dónde |
 |---|---|
 | **Progreso: qué se está haciendo, último paso y el siguiente** | `docs/progreso.md` ← **empieza aquí** |
+| Estado para el usuario: % hecho, en marcha, qué falta y días (se escribe solo) | `docs/estado.md` (pasos en `data/plan_cierre.yaml`) |
 | Plan único (bloques V, W, A–G, con estado y validación) | `docs/plan.md` |
 | Requisitos de la web y de los procesos (IDs A–K, P) | `docs/requisitos-web.md` |
 | Requisitos de datos y fuentes (1–40) | `docs/requisitos.md` |
@@ -29,6 +30,22 @@ corta (límite de tokens, de sesión o semanal).
    de requisitos en `data/requisitos.yaml` (`fases:`); se publica en `main` solo si `python -m scraper.validar --fase W2`
    dice que cumplen todos. Las capturas (`docs/capturas/`) se envían al usuario como información, no para pedir permiso.
 5. Explica las cosas al usuario en español sencillo, sin jerga técnica.
+6. **Cada mensaje del usuario se apunta en `data/peticiones.yaml`** (4-dic-2026), en el mismo paso en que se
+   atiende: qué pide, con qué requisitos de `data/requisitos.yaml` se cumple (o `rechazada` y por qué), y si no
+   pide nada, en `mensajes_sin_peticion`. La comprobación `peticiones_registradas` (P9) falla si falta algún
+   mensaje, y `docs/validacion.md` («Tus peticiones») enseña el estado de cada una. Nada de lo que pida el usuario
+   puede quedar solo en el chat.
+7. **Contestar primero** (5-dic-2026): cada mensaje del usuario se contesta en cuanto llega, aunque sea en dos líneas y
+   aunque haya trabajo en marcha; después se sigue. Nunca se queda un mensaje horas sin respuesta.
+8. **Lo largo, en GitHub y no en la sesión** (5-dic-2026, P10): recogidas completas, reclasificaciones y relecturas se
+   lanzan con la Action (`gh api repos/estebancobo-dot/novedades-discos/actions/workflows/semanal.yml/dispatches -f
+   ref=<rama> -f 'inputs[modo]=completa'`); en la rama guarda los datos y no publica. La sesión solo mira el resultado.
+   Así no se gastan los tokens del plan esperando.
+9. **Ahorrar cuota** (5-dic-2026: 18 % de la cuota semanal en una noche). Lo que más gasta es el contexto largo: cada
+   paso vuelve a enviar toda la conversación. Por eso: sesión nueva en cuanto el contexto pase de la mitad (todo está en
+   `docs/progreso.md` y `docs/estado.md`); pasos grandes y pocos; nada de esperar ni de vigilar procesos desde la sesión;
+   no guardar en git cada pocos minutos las cachés que escribe un proceso en marcha (se guardan al terminar).
+   Si se agota el límite de 5 horas, la sesión no sigue sola: decirlo al usuario antes de que pase.
 
 ## Reglas del usuario (obligatorias)
 

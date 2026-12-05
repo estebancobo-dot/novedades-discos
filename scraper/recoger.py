@@ -121,6 +121,17 @@ def _mayusculas(s: str) -> bool:
     return len(letras) > 3 and sum(c.isupper() for c in letras) / len(letras) > 0.8
 
 
+
+def artista_desde_etiquetas(artista: str, etiquetas: list[str], rx_resto: re.Pattern) -> str:
+    """Si el titular se leyó entero como artista ("Jack Barksdale Finds His Place on"), el artista es la etiqueta
+    de la fuente que lo empieza ("Jack Barksdale"), siempre que lo que sobra encaje en `rx_resto` (regla
+    reglas.artista_resto_titular). Solo etiquetas de 2 palabras o más; si no, se deja como estaba."""
+    a = artista or ""
+    for e in sorted((e.strip() for e in etiquetas if e), key=len, reverse=True):
+        if len(e.split()) >= 2 and len(a) > len(e) and a.lower().startswith(e.lower()) and rx_resto.match(a[len(e):]):
+            return a[:len(e)]
+    return a
+
 def main():
     args = sys.argv[1:]
     config = cargar_config()
@@ -153,6 +164,7 @@ def main():
     rx_homo = re.compile(reglas["titulo_homonimo"])
     rx_no_disco = re.compile(reglas["no_es_disco"]) if reglas.get("no_es_disco") else None
     rx_generico = re.compile(reglas["artista_generico"]) if reglas.get("artista_generico") else None
+    rx_resto = re.compile(reglas["artista_resto_titular"]) if reglas.get("artista_resto_titular") else None
     rx_pistas = re.compile(reglas["pistas_en_texto"])
 
     # ------------------------------------------------------------ 1. leer
@@ -233,6 +245,8 @@ def main():
         if rx_generico and rx_generico.match(it.artista or ""):
             descartados.append(_descartado([it], f"no es un disco de un artista: recopilatorio de varios («{it.artista}»)", por_id))
             continue
+        if rx_resto and it.etiquetas:
+            it.artista = artista_desde_etiquetas(it.artista, it.etiquetas, rx_resto)
         if rx_homo.match(it.titulo or ""):
             it.titulo = it.artista
         texto_tipo = " ".join(x for x in (it.tipo, it.extra, it.genero) if x)
@@ -435,12 +449,21 @@ def main():
     estado["hosts_bloqueados"] = nav.hosts_bloqueados
     estado["menciones"] = {"total": len(menciones), "sin_pareja": sin_pareja}
     _escribir(ruta(config["rutas"]["candidatos"]), salida)
-    _escribir(ruta(config["rutas"]["descartados"]), sorted(descartados, key=lambda x: x["motivo"]))
+    p_desc = ruta(config["rutas"]["descartados"])
+    if fusionar and os.path.exists(p_desc):
+        descartados = fusionar_descartados(_leer(p_desc), descartados, salida, set(solo) if solo else None,
+                                           desde.isoformat())
+    _escribir(p_desc, sorted(descartados, key=lambda x: x["motivo"]))
     if solo and os.path.exists(ruta(config["rutas"]["estado_fuentes"])):
         with open(ruta(config["rutas"]["estado_fuentes"]), encoding="utf-8") as fe:
             previo_estado = json.load(fe)
         previo_estado.get("fuentes", {}).update(estado["fuentes"])
         estado["fuentes"] = previo_estado.get("fuentes", estado["fuentes"])
+        # la fecha de la recogida es la de la última lectura de todas las fuentes (la semanal o la completa);
+        # una lectura parcial se apunta aparte (la comprobación datos_al_dia mira la primera)
+        estado["fecha_lectura_parcial"], estado["fecha"] = estado["fecha"], previo_estado.get("fecha", estado["fecha"])
+        # los bloqueos de las demás webs siguen apuntados (regla del usuario: avisar de cada bloqueo)
+        estado["hosts_bloqueados"] = {**(previo_estado.get("hosts_bloqueados") or {}), **(estado.get("hosts_bloqueados") or {})}
     _escribir(ruta(config["rutas"]["estado_fuentes"]), estado)
     log(f"Discos: {len(salida)} · descartados: {len(descartados)} · peticiones: {nav.peticiones}")
 
@@ -466,6 +489,24 @@ def _fusionar(nuevos: list[dict], previos: dict, limite: dt.date) -> list[dict]:
         if p.get("primera_mencion") and (not d.get("primera_mencion") or p["primera_mencion"] < d["primera_mencion"]):
             d["primera_mencion"] = p["primera_mencion"]
     return list(por_id.values())
+
+
+def fusionar_descartados(previos: list[dict], nuevos: list[dict], aceptados: list[dict], leidas: set | None,
+                         desde: str) -> list[dict]:
+    """Lecturas parciales (la semanal solo relee las últimas semanas; --solo, unas pocas fuentes): se conservan los
+    descartes anteriores para que siga apuntado por qué falta un disco. Antes se sobrescribían (4-dic). Se quita un
+    descarte anterior si el disco ya entró, si se ha vuelto a descartar ahora, si viene solo de fuentes releídas
+    con --solo o si quedó fuera de la ventana de fechas."""
+    clave_d = lambda x: clave(x.get("artista") or "", x.get("titulo") or "")
+    fuera = {clave_d(x) for x in aceptados} | {clave_d(x) for x in nuevos}
+    quedan = [x for x in previos if clave_d(x) not in fuera and (x.get("fecha") or "9999") >= desde
+              and not (leidas and set(x.get("fuentes") or []) <= leidas)]
+    return quedan + nuevos
+
+
+def _leer(p: str):
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
 
 
 def _descartado(grupo, motivo, por_id):

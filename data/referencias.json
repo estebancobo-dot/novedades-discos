@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-05T09:56:48+00:00",
+ "fecha": "2026-12-05T12:24:56+00:00",
  "referencias": {
   "metacritic": {
    "nombre": "Metacritic – All New Music by Release Date",
@@ -24,8 +24,7 @@
       "wortmaninamerica"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "descartado",
-     "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía"
+     "resultado": "en_web"
     },
     {
      "artista": "peter gabriel",
@@ -321,8 +320,7 @@
       "snakesladders"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "descartado",
-     "motivo": "clasificación: solo subgéneros frontera y fuente mixta"
+     "resultado": "en_web"
     },
     {
      "artista": "twisted teens",
@@ -586,8 +584,7 @@
       "burningsong"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "descartado",
-     "motivo": "clasificación: solo subgéneros frontera y fuente mixta"
+     "resultado": "en_web"
     },
     {
      "artista": "ministry",
@@ -735,8 +732,7 @@
       "itsastylesport"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "descartado",
-     "motivo": "clasificación: solo subgéneros frontera y fuente mixta"
+     "resultado": "en_web"
     },
     {
      "artista": "fenne lily",
@@ -851,7 +847,7 @@
       "r&b",
       "soul"
      ],
-     "resultado": "fuera_de_genero"
+     "resultado": "perdido"
     },
     {
      "artista": "teenage fanclub",
@@ -982,12 +978,7 @@
       "valleystructure"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "generos": [
-      "experimental",
-      "glitch",
-      "noise"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "en_web"
     },
     {
      "artista": "jamie t",
@@ -1027,13 +1018,8 @@
       "musicisinvisiblepentimentovolumethree"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "generos": [
-      "acid jazz",
-      "ambient",
-      "jazz",
-      "tribal ambient"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "descartado",
+     "motivo": "otro género (según MusicBrainz: acid jazz, ambient, jazz)"
     },
     {
      "artista": "drink the sea",
@@ -1187,7 +1173,7 @@
       "electronic",
       "indie rock"
      ],
-     "resultado": "fuera_de_genero"
+     "resultado": "perdido"
     },
     {
      "artista": "peter hammill",
@@ -1207,8 +1193,7 @@
       "cooked"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "descartado",
-     "motivo": "clasificación: solo subgéneros frontera y fuente mixta"
+     "resultado": "en_web"
     },
     {
      "artista": "julia jacklin",
@@ -1248,8 +1233,7 @@
       "quietstorm"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "descartado",
-     "motivo": "clasificación: solo subgéneros frontera y fuente mixta"
+     "resultado": "en_web"
     },
     {
      "artista": "tinashe",
@@ -1300,14 +1284,8 @@
       "happinessanytime"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "generos": [
-      "r&b",
-      "soul",
-      "neo soul",
-      "regional mexicano",
-      "smooth soul"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "descartado",
+     "motivo": "otro género (según MusicBrainz: r&b, soul, neo soul)"
     },
     {
      "artista": "protomartyr",
@@ -1425,8 +1403,7 @@
       "radicalframe"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "descartado",
-     "motivo": "clasificación: solo subgéneros frontera y fuente mixta"
+     "resultado": "en_web"
     },
     {
      "artista": "boy harsher",
@@ -1621,11 +1598,11 @@
    ],
    "resumen": {
     "sin_genero": 4,
-    "descartado": 24,
-    "en_web": 105,
+    "en_web": 113,
     "no_es_nuevo": 7,
-    "fuera_de_genero": 9,
-    "perdido": 2
+    "descartado": 19,
+    "fuera_de_genero": 4,
+    "perdido": 4
    }
   }
  }

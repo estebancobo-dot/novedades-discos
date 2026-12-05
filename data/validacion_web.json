@@ -69,6 +69,7 @@
  "C7": true,
  "C13": true,
  "C10": true,
+ "C21": true,
  "C11": true,
  "accesibilidad": true,
  "F6": true,
@@ -92,5 +93,11 @@
  "L4": true,
  "L5": true,
  "L6": true,
- "L3": true
+ "L3": true,
+ "R42": true,
+ "X12": true,
+ "X11": true,
+ "X10": true,
+ "X14": true,
+ "X13": true
 }

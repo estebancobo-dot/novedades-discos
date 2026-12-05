@@ -145,11 +145,19 @@ def test_no_quedan_solo_subgeneros_frontera_si_hay_otro():
     from collections import Counter
     from scraper.clasificar import Taxonomia, clasificar_disco
     from scraper.config import cargar_yaml
+    # con la lista para discos (5-dic) el power metal es «Heavy y power metal», de la familia Metal: ya no es frontera
     tax = Taxonomia(cargar_yaml("data/taxonomia.yaml"))
     d = {"artista": "Temperance", "titulo": "Arcani", "etiquetas_originales": ["Power Metal", "Melodic Metal"],
          "etiquetas_musicbrainz_bandcamp": ["power metal", "symphonic metal", "heavy metal"]}
     subs = clasificar_disco(d, tax, {}, Counter(), {})["subgeneros"]
-    assert "power-metal" in subs and any(not tax.sub[s]["frontera"] for s in subs)
+    assert subs[0] == "heavy-metal" and tax.sub["heavy-metal"]["familias"] == ["metal"]
+    assert not any(sd["frontera"] for sd in tax.sub.values())
+    # la regla sigue funcionando si un día vuelve a haber subgéneros frontera
+    tax2 = Taxonomia({"familias": {"m": {"grupos": {"g": {"power-metal": {"frontera": True}, "heavy-metal": {}}}}}})
+    d2 = {"artista": "A", "titulo": "B", "etiquetas_originales": ["Power Metal", "Power Metal"],
+          "etiquetas_musicbrainz_bandcamp": ["heavy metal"]}
+    subs2 = clasificar_disco(d2, tax2, {}, Counter(), {})["subgeneros"]
+    assert "power-metal" in subs2 and "heavy-metal" in subs2
 
 
 def test_familia_de_la_fuente_solo_sin_subgeneros_claros_de_otra():

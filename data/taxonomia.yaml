@@ -1,11 +1,12 @@
-# Taxonomía cerrada. Un disco puede tener varios subgéneros.
+# Taxonomía cerrada, pensada para discos nuevos (aprobada por el usuario el 5-dic-2026; antes se usaba la lista
+# importada de agenda-conciertos). De dónde sale y por qué: docs/taxonomia.md. Un disco puede tener varios subgéneros.
 # - alias: variantes de escritura de las etiquetas de origen (MusicBrainz, Bandcamp,
 #   prensa…). Se comparan sin mayúsculas, acentos ni signos.
-# - frontera: true → se etiqueta, pero no es el foco: un disco que solo tenga
-#   subgéneros frontera y venga solo de fuentes "mixtas" no entra en la web.
-# - Los subgéneros nuevos NUNCA se crean solos: se proponen en docs/informe.md.
-#
-# Para añadir una familia o un subgénero basta con editar este archivo.
+# - antes: subgéneros de la lista anterior que este junta (sus alias están aquí; no se pierde ninguno).
+# - Cada subgénero tiene que servir para filtrar: ≥ 10 discos al año y ninguna familia con más del 30 % de los
+#   discos (comprobación taxonomia_util). Ningún subgénero en dos familias.
+# - Los subgéneros nuevos NUNCA se crean solos: se proponen (data/taxonomia_propuesta.yaml,
+#   `python -m scraper.simular_taxonomia`) y, si el usuario los aprueba, `python -m scraper.migrar_taxonomia`.
 
 reglas:
   max_subgeneros: 4
@@ -42,673 +43,487 @@ reglas:
   genericas_suman_familia: [country, blues]
 
 familias:
-
   country:
-    nombre: Country / Americana / Folk
-    nombre_corto: Country · Americana · Folk
-    nombre_en: "Country / Americana / Folk"
-    nombre_corto_en: "Country · Americana · Folk"
-    grupos_en: {"Country": "Country", "Americana": "Americana", "Bluegrass y old-time": "Bluegrass & old-time", "Folk": "Folk", "Fronteras": "Crossovers"}
-    # Indican la familia pero no un subgénero concreto.
-    genericas: [country, country music, country and western, country & western, c&w, nashville]
+    nombre: Country y americana
+    nombre_corto: Country · Americana
+    nombre_en: Country & Americana
+    nombre_corto_en: Country · Americana
+    grupos_en: {Country: Country, Americana: Americana, Bluegrass: Bluegrass}
+    genericas: [country]
     grupos:
       Country:
-        traditional-country:
-          nombre: Traditional country
-          descripcion: "Country clásico de violín y steel guitar, y su revival neotradicional de los 80-90."
-          descripcion_en: "Classic fiddle-and-steel country and its neotraditional revival of the 80s and 90s."
-          alias: [traditional country, classic country, neotraditional, neotraditional country, neo-traditional country, neo traditional country, old-school country, real country, traditional country music]
-        honky-tonk:
-          nombre: Honky-tonk
-          descripcion: "Country de bar y baile: ritmo marcado, steel guitar y letras de desamor y alcohol."
-          descripcion_en: "Bar-room dance country: a strong beat, steel guitar and songs of heartbreak and drinking."
-          alias: [honky tonk, honky-tonk, honkytonk, honky tonk country]
-        outlaw-country:
-          nombre: Outlaw country
-          descripcion: "El country rebelde de los 70 (Waylon, Willie) y sus herederos: crudo y fuera de Nashville."
-          descripcion_en: "The rebel country of the 70s (Waylon, Willie) and its heirs: raw and outside Nashville."
-          alias: [outlaw country, outlaw, outlaw music]
-        bakersfield:
-          nombre: Bakersfield
-          descripcion: "Country eléctrico y seco de California (Buck Owens, Merle Haggard): Telecaster y twang."
-          descripcion_en: "Dry, electric California country (Buck Owens, Merle Haggard): Telecaster and twang."
-          alias: [bakersfield, bakersfield sound]
-        western-swing:
-          nombre: Western swing
-          descripcion: "Country bailable con swing y jazz de Texas y Oklahoma (Bob Wills)."
-          descripcion_en: "Danceable country with swing and jazz from Texas and Oklahoma (Bob Wills)."
-          alias: [western swing]
-        texas-red-dirt:
-          nombre: Texas / Red Dirt
-          descripcion: "Country de Texas y Oklahoma, entre el honky-tonk y el rock, con escena propia."
-          descripcion_en: "Texas and Oklahoma country, between honky-tonk and rock, with a scene of its own."
-          alias: [texas country, red dirt, red dirt country, texas red dirt, red dirt music, texas music]
         country-pop:
-          nombre: Country pop
-          descripcion: "El country de las radios: producción pop y estribillos grandes."
-          descripcion_en: "Radio country: pop production and big choruses."
-          alias: [country pop, country-pop, pop country, contemporary country, mainstream country, modern country, bro-country, bro country, nashville pop, new country]
+          nombre: Country actual (pop, Nashville)
+          nombre_en: Contemporary country (pop, Nashville)
+          descripcion: 'El country que suena en la radio de Nashville hoy: producción pop, estribillos grandes y estrellas de las listas.'
+          descripcion_en: 'The country heard on Nashville radio today: pop production, big choruses and chart stars.'
+          antes: [country-pop]
+          alias: [nashville, contemporary country, modern country, bro country, pop country, mainstream country, nashville pop, new country]
+        traditional-country:
+          nombre: Country tradicional y honky-tonk
+          nombre_en: Traditional country & honky-tonk
+          descripcion: 'Country de violín y steel guitar: honky-tonk, sonido Bakersfield, western swing y el revival neotradicional.'
+          descripcion_en: 'Fiddle-and-steel country: honky-tonk, the Bakersfield sound, western swing and the neotraditional revival.'
+          antes: [traditional-country, honky-tonk, bakersfield, western-swing, western]
+          alias: [classic country, neotraditional, neotraditional country, neo-traditional country, old-school country, real country, traditional
+              country music, honky tonk, honkytonk, honky tonk country, bakersfield, bakersfield sound, western swing, western, cowboy, cowboy
+              songs, cowboy music, western music, cowboy western]
+        outlaw-country:
+          nombre: Outlaw y red dirt
+          nombre_en: Outlaw & red dirt
+          descripcion: 'Country de carretera y fuera de Nashville: los herederos de Waylon y Willie y la escena red dirt de Texas y Oklahoma.'
+          descripcion_en: 'Country from outside Nashville: heirs of Waylon and Willie and the red dirt scene of Texas and Oklahoma.'
+          antes: [outlaw-country, texas-red-dirt]
+          alias: [outlaw, outlaw music, texas red dirt, texas country, red dirt, red dirt country, red dirt music, texas music]
         country-rock:
-          nombre: Country rock
-          descripcion: "Country con batería y guitarras eléctricas del rock (Eagles, Poco)."
-          descripcion_en: "Country with rock drums and electric guitars (Eagles, Poco)."
-          alias: [country rock, country-rock, southern country rock]
-        cosmic-country:
-          nombre: Cosmic country
-          descripcion: "Country con psicodelia y ambición progresiva (Gram Parsons, Sturgill Simpson)."
-          descripcion_en: "Country with psychedelia and progressive ambition (Gram Parsons, Sturgill Simpson)."
-          alias: [cosmic country, progressive country, cosmic american music, psychedelic country, psych country]
-        western:
-          nombre: Western
-          descripcion: "Canciones de vaqueros y del Oeste americano."
-          descripcion_en: "Cowboy songs and songs of the American West."
-          alias: [western, cowboy, cowboy songs, cowboy music, western music, cowboy western]
+          nombre: Country-rock
+          nombre_en: Country rock
+          descripcion: Country con guitarras eléctricas y batería de rock, del country-rock clásico al cowpunk.
+          descripcion_en: Country with electric guitars and rock drums, from classic country rock to cowpunk.
+          antes: [country-rock, cowpunk]
+          alias: [southern country rock, cowpunk, cow punk, country punk, punk country]
       Americana:
         americana:
-          nombre: Americana
-          descripcion: "Raíces estadounidenses mezcladas: country, folk, rock, blues y soul con sensibilidad de autor."
-          descripcion_en: "Blended American roots: country, folk, rock, blues and soul with a songwriter's touch."
-          alias: [americana, roots, roots music, american roots, american roots music, roots americana]
+          nombre: Americana y roots
+          nombre_en: Americana & roots
+          descripcion: 'Música de raíz americana que mezcla country, folk, soul, gospel y rock: roots rock, heartland y gótico sureño.'
+          descripcion_en: 'American roots music blending country, folk, soul, gospel and rock: roots rock, heartland and Southern gothic.'
+          antes: [americana, roots-rock, heartland-rock, country-soul, southern-gothic, cosmic-country, southern-gospel]
+          alias: [roots, roots music, american roots, american roots music, roots americana, roots rock, american roots rock, heartland rock,
+            heartland, country soul, southern gothic, gothic americana, gothic country, dark americana, dark country, cosmic country, progressive
+              country, cosmic american music, psychedelic country, psych country, southern gospel, country gospel, bluegrass gospel]
         alt-country:
           nombre: Alt-country
-          descripcion: "Country alternativo nacido del punk y el indie (Uncle Tupelo, Whiskeytown)."
-          descripcion_en: "Alternative country born from punk and indie (Uncle Tupelo, Whiskeytown)."
-          alias: [alt-country, alt country, alternative country, insurgent country, altcountry]
-        roots-rock:
-          nombre: Roots rock
-          descripcion: "Rock de raíces: directo, terrenal, cercano al country y al blues."
-          descripcion_en: "Roots rock: direct and earthy, close to country and blues."
-          alias: [roots rock, roots-rock, american roots rock]
-        southern-gothic:
-          nombre: Southern gothic
-          descripcion: "Americana oscura de historias sureñas sombrías y atmósfera inquietante."
-          descripcion_en: "Dark Americana of grim Southern stories and an unsettling atmosphere."
-          alias: [southern gothic, gothic americana, gothic country, dark americana, dark country]
-        country-soul:
-          nombre: Country soul
-          descripcion: "El encuentro del country y el soul sureño (Muscle Shoals, Memphis)."
-          descripcion_en: "Where country meets Southern soul (Muscle Shoals, Memphis)."
-          alias: [country soul, country-soul]
-        cowpunk:
-          nombre: Cowpunk
-          descripcion: "Country tocado con la energía y la actitud del punk."
-          descripcion_en: "Country played with the energy and attitude of punk."
-          alias: [cowpunk, cow punk, country punk, punk country]
-      Bluegrass y old-time:
+          nombre_en: Alt-country
+          descripcion: 'Country alternativo o insurgente: actitud indie o punk con raíces de country.'
+          descripcion_en: 'Alternative or insurgent country: indie or punk attitude with country roots.'
+          antes: [alt-country]
+          alias: [alternative country, insurgent country, altcountry]
+      Bluegrass:
         bluegrass:
-          nombre: Bluegrass
-          descripcion: "Banjo, mandolina y violín acústicos, armonías y virtuosismo (Bill Monroe)."
-          descripcion_en: "Acoustic banjo, mandolin and fiddle, harmonies and virtuosity (Bill Monroe)."
-          alias: [bluegrass, traditional bluegrass, bluegrass music]
-        newgrass:
-          nombre: Newgrass
-          descripcion: "Bluegrass progresivo que se abre al rock, el jazz y la improvisación."
-          descripcion_en: "Progressive bluegrass open to rock, jazz and improvisation."
-          alias: [newgrass, progressive bluegrass, jamgrass, new grass]
-        old-time:
-          nombre: Old-time
-          descripcion: "Música de cuerda tradicional de los Apalaches, anterior al bluegrass."
-          descripcion_en: "Traditional Appalachian string music that predates bluegrass."
-          alias: [old-time, old time, oldtime, old-time music, string band, appalachian, appalachian music, clawhammer, old time music]
+          nombre: Bluegrass y old-time
+          nombre_en: Bluegrass & old-time
+          descripcion: 'Banjo, mandolina, violín y armonías: bluegrass tradicional, newgrass y música old-time de los Apalaches.'
+          descripcion_en: 'Banjo, mandolin, fiddle and harmonies: traditional bluegrass, newgrass and Appalachian old-time music.'
+          antes: [bluegrass, newgrass, old-time]
+          alias: [traditional bluegrass, bluegrass music, newgrass, progressive bluegrass, jamgrass, new grass, old time, oldtime, old-time music,
+            string band, appalachian, appalachian music, clawhammer]
+  folk:
+    nombre: Folk y cantautores
+    nombre_corto: Folk · Cantautores
+    nombre_en: Folk & singer-songwriters
+    nombre_corto_en: Folk · Singer-songwriters
+    grupos_en: {Folk: Folk, Cantautores: Singer-songwriters}
+    grupos:
       Folk:
-        singer-songwriter:
-          nombre: Singer-songwriter
-          tambien_en: [cantautores]
-          descripcion: "Canciones de autor centradas en la letra y la voz."
-          descripcion_en: "Songwriter-led songs built around the lyrics and the voice."
-          alias: [singer-songwriter, singer songwriter, singer/songwriter, songwriter]
         contemporary-folk:
-          nombre: Contemporary folk
-          descripcion: "Folk actual de raíz acústica y canción de autor."
-          descripcion_en: "Present-day folk with acoustic roots and personal songwriting."
-          alias: [contemporary folk, folk, modern folk, folk music, acoustic folk, american folk]
+          nombre: Folk
+          nombre_en: Folk
+          descripcion: 'Folk acústico, de hoy o tradicional: canciones y baladas con guitarra, voz y pocos instrumentos.'
+          descripcion_en: 'Acoustic folk, contemporary or traditional: songs and ballads with guitar, voice and few instruments.'
+          antes: [contemporary-folk, traditional-folk]
+          alias: [folk, modern folk, folk music, acoustic folk, american folk, traditional folk, trad folk, british folk, english folk, celtic
+              folk, irish folk, scottish folk, appalachian folk, celtic, folk traditional]
         indie-folk:
-          nombre: Indie folk
-          descripcion: "Folk con sensibilidad y producción indie."
-          descripcion_en: "Folk with an indie sensibility and production."
-          alias: [indie folk, indie-folk, folk indie]
+          nombre: Indie folk y folk-pop
+          nombre_en: Indie folk & folk pop
+          descripcion: Folk con sensibilidad indie o pop, también el folk psicodélico.
+          descripcion_en: Folk with an indie or pop sensibility, including psychedelic folk.
+          antes: [indie-folk, folk-pop, psych-folk]
+          alias: [folk indie, folk pop, indie folk pop, psych folk, psychedelic folk, freak folk, acid folk]
         folk-rock:
-          nombre: Folk rock
-          descripcion: "Folk electrificado con banda de rock (Byrds, Fairport Convention)."
-          descripcion_en: "Electrified folk with a rock band (Byrds, Fairport Convention)."
-          alias: [folk rock, folk-rock, electric folk]
-        traditional-folk:
-          nombre: Traditional folk
-          descripcion: "Canciones tradicionales británicas, irlandesas, celtas o apalaches."
-          descripcion_en: "Traditional British, Irish, Celtic or Appalachian songs."
-          alias: [traditional folk, trad folk, british folk, english folk, celtic folk, irish folk, scottish folk, appalachian folk, celtic, folk traditional]
-        psych-folk:
-          nombre: Psych folk
-          descripcion: "Folk con psicodelia, rarezas y atmósferas oníricas."
-          descripcion_en: "Folk with psychedelia, oddities and dreamlike atmospheres."
-          alias: [psych folk, psych-folk, psychedelic folk, freak folk, acid folk, freak-folk]
-        folk-pop:
-          nombre: Folk pop
-          descripcion: "Folk accesible con estribillos pop (stomp and holler)."
-          descripcion_en: "Accessible folk with pop choruses (stomp and holler)."
-          alias: [folk pop, folk-pop, indie folk pop]
-      Fronteras:
-        country-blues:
-          nombre: Country blues
-          tambien_en: [blues]
-          descripcion: "Blues acústico rural del Delta y del Piedmont."
-          descripcion_en: "Rural acoustic blues from the Delta and the Piedmont."
-          frontera: true
-          alias: [country blues, acoustic blues, delta blues, piedmont blues]
-        southern-gospel:
-          nombre: Southern gospel
-          descripcion: "Gospel cristiano del sur blanco, con armonías vocales."
-          descripcion_en: "Christian gospel from the white South, with vocal harmonies."
-          frontera: true
-          alias: [southern gospel, country gospel, bluegrass gospel]
-        heartland-rock:
-          nombre: Heartland rock
-          descripcion: "Rock del corazón de EE. UU., directo y narrativo (Springsteen, Mellencamp)."
-          descripcion_en: "Rock from America's heartland, direct and narrative (Springsteen, Mellencamp)."
-          frontera: true
-          alias: [heartland rock, heartland]
-
-  hardrock:
-    nombre: Hard rock / AOR
-    nombre_corto: Hard rock · AOR
-    nombre_en: "Hard rock / AOR"
-    nombre_corto_en: "Hard rock · AOR"
-    grupos_en: {"AOR y melodic": "AOR & melodic", "Hard rock": "Hard rock", "Prog": "Prog", "Fronteras": "Crossovers"}
-    genericas: [hard rock, hard-rock, hardrock, rock, classic rock, heavy rock]
-    grupos:
-      AOR y melodic:
-        aor:
-          nombre: AOR
-          tambien_en: [rockmetal]
-          descripcion: "Rock adulto melódico de los 70-80: teclados, coros y estribillos (Journey, Foreigner)."
-          descripcion_en: "Melodic adult rock of the 70s and 80s: keyboards, backing vocals and choruses (Journey, Foreigner)."
-          alias: [aor, adult oriented rock, album oriented rock, melodic rock / aor, melodic rock aor]
-        melodic-rock:
-          nombre: Melodic rock
-          descripcion: "Rock con melodía y estribillo por delante, heredero del AOR."
-          descripcion_en: "Rock that puts melody and the chorus first, heir to AOR."
-          alias: [melodic rock, melodic rock / aor, melodic rock aor]
-        westcoast:
-          nombre: Westcoast
-          descripcion: "AOR suave y sofisticado de la costa oeste, con jazz y soul (Toto, Airplay)."
-          descripcion_en: "Smooth, sophisticated West Coast AOR with jazz and soul (Toto, Airplay)."
-          alias: [westcoast, west coast, west coast aor, pop aor, pop aor / westcoast, yacht rock]
-        arena-rock:
-          nombre: Arena rock
-          tambien_en: [rockmetal]
-          descripcion: "Rock de grandes estadios: himnos para corear."
-          descripcion_en: "Stadium rock: anthems to sing along to."
-          alias: [arena rock, stadium rock]
-        melodic-hard-rock:
-          nombre: Melodic hard rock
-          descripcion: "Hard rock con melodías AOR; muy fuerte en la escena escandinava."
-          descripcion_en: "Hard rock with AOR melodies; very strong in the Scandinavian scene."
-          alias: [melodic hard rock, scandinavian melodic rock, swedish melodic rock, scandinavian hard rock, swedish hard rock]
-      Hard rock:
-        classic-hard-rock:
-          nombre: Classic hard rock (70s)
-          descripcion: "Hard rock de los 70 o que suena a él (Deep Purple, Bad Company)."
-          descripcion_en: "70s hard rock or bands that sound like it (Deep Purple, Bad Company)."
-          alias: [classic hard rock, 70s hard rock, 1970s hard rock, 70s rock, proto-metal, proto metal]
-        80s-hard-rock:
-          nombre: 80s hard rock
-          descripcion: "Hard rock de los 80: guitarras afiladas y producción grande."
-          descripcion_en: "80s hard rock: sharp guitars and big production."
-          alias: [80s hard rock, 1980s hard rock, 80s rock, 80s hard rock / heavy metal]
-        glam-sleaze:
-          nombre: Glam / sleaze
-          descripcion: "Hair metal, glam y sleaze: actitud, laca y riffs (Mötley Crüe, Skid Row)."
-          descripcion_en: "Hair metal, glam and sleaze: attitude, hairspray and riffs (Mötley Crüe, Skid Row)."
-          alias: [glam metal, hair metal, sleaze rock, sleaze, sleaze glam, sleaze metal, pop metal, glam sleaze, hair rock]
-        blues-rock:
-          nombre: Blues rock
-          tambien_en: [blues]
-          descripcion: "Rock duro basado en el blues."
-          descripcion_en: "Heavy rock built on the blues."
-          alias: [blues rock, blues-rock, hard blues, heavy blues, southern or blues rock, blues rock / hard rock]
-        southern-rock:
-          nombre: Southern rock
-          descripcion: "Rock del sur de EE. UU. con boogie, blues y country (Lynyrd Skynyrd)."
-          descripcion_en: "Rock from the American South with boogie, blues and country (Lynyrd Skynyrd)."
-          alias: [southern rock, southern or blues rock, southern hard rock]
-        modern-hard-rock:
-          nombre: Modern hard rock
-          descripcion: "Hard rock actual de radio: post-grunge y active rock."
-          descripcion_en: "Today's radio hard rock: post-grunge and active rock."
-          alias: [modern hard rock, post-grunge, post grunge, active rock, modern rock, hard rock modern]
-        retro-rock:
-          nombre: Retro rock
-          descripcion: "Bandas nuevas que suenan a rock de los 70 (Greta Van Fleet, Rival Sons)."
-          descripcion_en: "New bands that sound like 70s rock (Greta Van Fleet, Rival Sons)."
-          alias: [retro rock, new wave of classic rock, nwocr, classic rock revival, 70s rock revival, rock revival]
-        stoner-rock:
-          nombre: Stoner rock
-          tambien_en: [rockmetal]
-          descripcion: "Riffs lentos y graves, fuzz y desierto (Kyuss, Fu Manchu)."
-          descripcion_en: "Slow, heavy riffs, fuzz and the desert (Kyuss, Fu Manchu)."
-          alias: [stoner rock, stoner, desert rock, fuzz rock, stoner metal]
-      Prog:
-        prog-rock:
-          nombre: Prog rock
-          tambien_en: [rockmetal]
-          descripcion: "Rock progresivo: estructuras largas, virtuosismo y ambición."
-          descripcion_en: "Progressive rock: long structures, virtuosity and ambition."
-          alias: [progressive rock, prog rock, prog, prog-rock, symphonic prog, symphonic rock, art rock]
-        prog-aor:
-          nombre: Prog AOR / neo-prog
-          descripcion: "Progresivo melódico y neo-prog, cerca del AOR (Marillion, IQ)."
-          descripcion_en: "Melodic progressive and neo-prog, close to AOR (Marillion, IQ)."
-          alias: [melodic prog, neo-prog, neo prog, neo-progressive, neo-progressive rock, prog aor, progressive aor, crossover prog]
-      Fronteras:
-        melodic-metal:
-          nombre: Melodic metal
-          descripcion: "Heavy metal melódico, frontera con el hard rock."
-          descripcion_en: "Melodic heavy metal on the border with hard rock."
-          frontera: true
-          alias: [melodic metal, melodic heavy metal]
-        power-metal:
-          nombre: Power metal
-          tambien_en: [rockmetal]
-          descripcion: "Metal rápido y épico de estribillos grandes."
-          descripcion_en: "Fast, epic metal with big choruses."
-          frontera: true
-          alias: [power metal, melodic power metal, symphonic power metal]
-        soft-rock:
-          nombre: Soft rock
-          tambien_en: [indiepop]
-          descripcion: "Rock suave de radio adulta, frontera con el westcoast."
-          descripcion_en: "Soft adult-radio rock, on the border with westcoast."
-          frontera: true
-          alias: [soft rock, soft-rock, adult contemporary rock]
-
-  # ---- Importado de agenda-conciertos (familias en foco) con scraper/importar_taxonomia.py ----
-  rockmetal:
-    nombre: Rock y metal
-    nombre_corto: Rock y metal
-    nombre_en: "Rock & metal"
-    nombre_corto_en: "Rock & metal"
-    grupos_en: {"Rock y metal": "Rock & metal"}
-    genericas: [metal, metal music, heavy, rock & metal, rock and metal]
-    grupos:
-      Rock y metal:
-        acid-rock:
-          nombre: "Acid rock"
-          alias: ["acid rock"]
-        alternative-rock:
-          nombre: "Alternative rock"
-          alias: ["alternative rock", "rock alternativo"]
-        atmospheric-black-metal:
-          nombre: "Atmospheric black metal"
-          alias: ["atmospheric black metal"]
-        avantgarde:
-          nombre: "Avantgarde"
-          alias: ["avantgarde"]
-          frontera: true        # "avant-garde" a secas también es clásica o jazz: solo no basta
-        black-metal:
-          nombre: "Black metal"
-          alias: ["black metal"]
-        classic-rock:
-          nombre: "Classic rock"
-          tambien_en: [hardrock]
-          alias: ["classic rock", "rock clasico"]
-        death-metal:
-          nombre: "Death metal"
-          alias: ["death metal"]
-        deathcore:
-          nombre: "Deathcore"
-          alias: ["deathcore"]
-        depressive-black-metal:
-          nombre: "Depressive black metal"
-          alias: ["depressive black metal"]
-        doo-wop:
-          nombre: "Doo-wop"
-          alias: ["doo wop"]
-        doom-metal:
-          nombre: "Doom metal"
-          alias: ["doom", "doom metal"]
-        emo:
-          nombre: "Emo"
-          alias: ["emo"]
-        ethereal:
-          nombre: "Ethereal"
-          alias: ["ethereal"]
-        experimental:
-          nombre: "Experimental"
-          alias: ["experimental"]
-          frontera: true        # "experimental" a secas también es electrónica, clásica o jazz
-        folk-metal:
-          nombre: "Folk metal"
-          alias: ["folk metal"]
-        funeral-doom-metal:
-          nombre: "Funeral doom metal"
-          alias: ["funeral doom metal"]
-        funk-metal:
-          nombre: "Funk metal"
-          alias: ["funk metal"]
-        glam:
-          nombre: "Glam"
-          alias: ["glam", "glam rock"]
-        goregrind:
-          nombre: "Goregrind"
-          alias: ["goregrind"]
-        goth-rock:
-          nombre: "Goth rock"
-          alias: ["goth rock", "gothic rock", "rock gotico"]
-        gothic-metal:
-          nombre: "Gothic metal"
-          alias: ["gothic metal"]
-        grindcore:
-          nombre: "Grindcore"
-          alias: ["grindcore"]
-        groove-metal:
-          nombre: "Groove metal"
-          alias: ["groove metal"]
-        grunge:
-          nombre: "Grunge"
-          alias: ["grunge"]
-        hard-rock:
-          nombre: "Hard rock"
-          tambien_en: [hardrock]
-          alias: ["hard rock", "rock duro"]
-        heavy-metal:
-          nombre: "Heavy metal"
-          alias: ["heavy metal", "new wave of british heavy metal", "nwobhm"]
-        industrial:
-          nombre: "Industrial"
-          alias: ["industrial"]
-        industrial-metal:
-          nombre: "Industrial metal"
-          alias: ["industrial metal"]
-        instrumental:
-          nombre: "Instrumental"
-          alias: ["instrumental"]
-        j-rock:
-          nombre: "J-Rock"
-          alias: ["j-rock"]
-        krautrock:
-          nombre: "Krautrock"
-          alias: ["krautrock"]
-        lounge:
-          nombre: "Lounge"
-          alias: ["lounge"]
-        math-rock:
-          nombre: "Math rock"
-          alias: ["math rock"]
-        melodic-death-metal:
-          nombre: "Melodic death metal"
-          alias: ["melodic death metal"]
-        metalcore:
-          nombre: "Metalcore"
-          alias: ["metalcore"]
-        noise:
-          nombre: "Noise"
-          alias: ["noise", "noise rock"]
-        noisecore:
-          nombre: "Noisecore"
-          alias: ["noisecore"]
-        nu-metal:
-          nombre: "Nu metal"
-          alias: ["metal alternativo", "nu metal"]
-        pornogrind:
-          nombre: "Pornogrind"
-          alias: ["pornogrind"]
-        post-rock:
-          nombre: "Post-rock"
-          alias: ["post rock", "post-rock"]
-        post-metal:
-          nombre: "Post-Metal"
-          alias: ["post-metal"]
-        power-violence:
-          nombre: "Powerviolence"
-          alias: ["power violence"]
-        progressive-metal:
-          nombre: "Progressive metal"
-          alias: ["metal progresivo", "progressive metal"]
-        psychedelic-rock:
-          nombre: "Psychedelic rock"
-          alias: ["psicodelia", "psych", "psychedelic", "psychedelic rock", "rock psicodelico"]
-        rock-opera:
-          nombre: "Rock opera"
-          alias: ["rock opera"]
-        skiffle:
-          nombre: "Skiffle"
-          alias: ["skiffle"]
-        sludge-metal:
-          nombre: "Sludge metal"
-          alias: ["sludge", "sludge metal"]
-        space-rock:
-          nombre: "Space rock"
-          alias: ["space rock"]
-        speed-metal:
-          nombre: "Speed metal"
-          alias: ["speed metal"]
-        swamp-pop:
-          nombre: "Swamp pop"
-          alias: ["swamp pop"]
-        technical-death-metal:
-          nombre: "Technical death metal"
-          alias: ["technical death metal"]
-        thrash:
-          nombre: "Thrash"
-          alias: ["thrash", "thrash metal"]
-        twist:
-          nombre: "Twist"
-          alias: ["twist"]
-        viking-metal:
-          nombre: "Viking metal"
-          alias: ["viking metal"]
-        ye-ye:
-          nombre: "Yé-Yé"
-          alias: ["yé-yé"]
-  punkgarage:
-    nombre: Punk y garage
-    nombre_corto: Punk y garage
-    nombre_en: "Punk & garage"
-    nombre_corto_en: "Punk & garage"
-    grupos_en: {"Punk y garage": "Punk & garage"}
-    genericas: [punks]
-    grupos:
-      Punk y garage:
-        beat:
-          nombre: "Beat"
-          alias: ["beat"]
-        crust:
-          nombre: "Crust"
-          alias: ["crust"]
-        deathrock:
-          nombre: "Deathrock"
-          alias: ["deathrock"]
-        garage-rock:
-          nombre: "Garage rock"
-          alias: ["garage", "garage punk", "garage rock"]
-        hardcore:
-          nombre: "Hardcore"
-          alias: ["hardcore", "hardcore punk"]
-        melodic-hardcore:
-          nombre: "Melodic hardcore"
-          alias: ["melodic hardcore"]
-        mod:
-          nombre: "Mod"
-          alias: ["mod"]
-        no-wave:
-          nombre: "No wave"
-          alias: ["no wave"]
-        oi:
-          nombre: "Oi!"
-          alias: ["oi"]
-        pop-punk:
-          nombre: "Pop punk"
-          alias: ["pop punk"]
-        post-hardcore:
-          nombre: "Post-Hardcore"
-          alias: ["post-hardcore"]
-        post-punk:
-          nombre: "Post-Punk"
-          alias: ["post punk", "post-punk"]
-        psychobilly:
-          nombre: "Psychobilly"
-          alias: ["psychobilly"]
-        pub-rock:
-          nombre: "Pub rock"
-          alias: ["pub rock"]
-        punk:
-          nombre: "Punk"
-          alias: ["punk", "punk rock"]
-        rock-and-roll:
-          nombre: "Rock & roll"
-          alias: ["rock & roll", "rock and roll", "rock n roll"]
-        rockabilly:
-          nombre: "Rockabilly"
-          alias: ["rockabilly"]
-        ska:
-          nombre: "Ska"
-          alias: ["ska", "ska punk"]
-        surf:
-          nombre: "Surf"
-          alias: ["surf", "surf rock"]
-  indiepop:
-    nombre: Indie y pop-rock
-    nombre_corto: Indie y pop-rock
-    nombre_en: "Indie & pop-rock"
-    nombre_corto_en: "Indie & pop-rock"
-    grupos_en: {"Indie y pop-rock": "Indie & pop-rock"}
-    genericas: [indie, alternative, alt, indie alternative, indie music]
-    grupos:
-      Indie y pop-rock:
-        brit-pop:
-          nombre: "Britpop"
-          alias: ["brit pop", "britpop"]
-        dream-pop:
-          nombre: "Dream pop"
-          alias: ["dream pop"]
-        indie-pop:
-          nombre: "Indie pop"
-          alias: ["indie pop"]
-        indie-rock:
-          nombre: "Indie rock"
-          alias: ["indie rock"]
-        jangle-pop:
-          nombre: "Jangle pop"
-          alias: ["jangle pop"]
-        lo-fi:
-          nombre: "Lo-fi"
-          alias: ["lo-fi"]
-        new-wave:
-          nombre: "New wave"
-          alias: ["new wave"]
-        pop-rock:
-          nombre: "Pop rock"
-          alias: ["pop / rock", "pop rock", "pop, rock", "pop-rock"]
-        power-pop:
-          nombre: "Power pop"
-          alias: ["power pop"]
-        shoegaze:
-          nombre: "Shoegaze"
-          alias: ["shoegaze"]
+          nombre: Folk-rock
+          nombre_en: Folk rock
+          descripcion: Canciones de folk tocadas con banda eléctrica.
+          descripcion_en: Folk songs played with an electric band.
+          antes: [folk-rock]
+          alias: [electric folk]
+      Cantautores:
+        singer-songwriter:
+          nombre: Cantautores
+          nombre_en: Singer-songwriter
+          descripcion: Discos centrados en la voz y las letras de quien escribe las canciones.
+          descripcion_en: Records built around the voice and lyrics of the person who writes the songs.
+          antes: [singer-songwriter, cantautor]
+          alias: [songwriter, cantautor, cancion de autor, cantautora]
   blues:
     nombre: Blues
     nombre_corto: Blues
-    nombre_en: "Blues"
-    nombre_corto_en: "Blues"
-    grupos_en: {"Blues": "Blues"}
+    nombre_en: Blues
+    nombre_corto_en: Blues
+    grupos_en: {Blues: Blues}
     genericas: [blues, blues music]
     grupos:
       Blues:
-        boogie-woogie:
-          nombre: "Boogie-woogie"
-          alias: ["boogie woogie", "boogie-woogie"]
-        chicago-blues:
-          nombre: "Chicago blues"
-          alias: ["chicago blues"]
-        east-coast-blues:
-          nombre: "East Coast blues"
-          alias: ["east coast blues"]
+        blues-rock:
+          nombre: Blues-rock
+          nombre_en: Blues rock
+          descripcion: 'Blues con la fuerza y el volumen del rock: guitarras eléctricas y solos.'
+          descripcion_en: 'Blues with the power and volume of rock: electric guitars and solos.'
+          antes: [blues-rock]
+          alias: [hard blues, heavy blues, southern or blues rock, blues rock / hard rock]
         electric-blues:
-          nombre: "Electric blues"
-          alias: ["blues electrico", "electric blues"]
-        harmonica-blues:
-          nombre: "Harmonica blues"
-          alias: ["harmonica blues"]
-        hill-country-blues:
-          nombre: "Hill country blues"
-          alias: ["hill country blues"]
-        jump-blues:
-          nombre: "Jump blues"
-          alias: ["jump blues"]
-        louisiana-blues:
-          nombre: "Louisiana blues"
-          alias: ["louisiana blues"]
-        memphis-blues:
-          nombre: "Memphis blues"
-          alias: ["memphis blues"]
-        modern-electric-blues:
-          nombre: "Modern electric blues"
-          alias: ["modern electric blues"]
-        piano-blues:
-          nombre: "Piano blues"
-          alias: ["piano blues"]
-        rhythm-and-blues:
-          nombre: "Rhythm & blues"
-          alias: ["rhythm & blues", "rhythm and blues"]
-        texas-blues:
-          nombre: "Texas blues"
-          alias: ["texas blues"]
+          nombre: Blues eléctrico
+          nombre_en: Electric blues
+          descripcion: Blues de banda eléctrica, del sonido de Chicago y Texas al blues eléctrico actual.
+          descripcion_en: Electric band blues, from the Chicago and Texas sounds to today's electric blues.
+          antes: [electric-blues, modern-electric-blues, chicago-blues, texas-blues, jump-blues]
+          alias: [blues electrico, modern electric blues, chicago blues, texas blues, jump blues]
+        acoustic-blues:
+          nombre: Blues acústico y tradicional
+          nombre_en: Acoustic & traditional blues
+          descripcion: Blues de guitarra acústica, piano o armónica y los estilos regionales clásicos (Delta, hill country, Piedmont).
+          descripcion_en: Acoustic guitar, piano or harmonica blues and the classic regional styles (Delta, hill country, Piedmont).
+          antes: [country-blues, hill-country-blues, piano-blues, harmonica-blues, boogie-woogie, east-coast-blues, memphis-blues, louisiana-blues]
+          alias: [country blues, delta blues, piedmont blues, hill country blues, piano blues, harmonica blues, boogie woogie, east coast blues,
+            memphis blues, louisiana blues]
+        soul-blues:
+          nombre: Soul-blues y R&B
+          nombre_en: Soul blues & R&B
+          descripcion: Blues con voz y vientos de soul y rhythm and blues.
+          descripcion_en: Blues with soul and rhythm and blues vocals and horns.
+          antes: [rhythm-and-blues]
+          alias: [r and b, rhythm and blues]
+  hardrock:
+    nombre: Hard rock y AOR
+    nombre_corto: Hard rock · AOR
+    nombre_en: Hard rock & AOR
+    nombre_corto_en: Hard rock · AOR
+    grupos_en: {AOR y melodic: AOR & melodic, Hard rock: Hard rock, Prog: Prog}
+    genericas: [hardrock, heavy rock]
+    grupos:
+      AOR y melodic:
+        aor:
+          nombre: AOR y melodic rock
+          nombre_en: AOR & melodic rock
+          descripcion: 'Rock melódico de estribillos grandes y teclados: AOR, arena rock, westcoast y melodic hard rock.'
+          descripcion_en: 'Melodic rock with big choruses and keyboards: AOR, arena rock, westcoast and melodic hard rock.'
+          antes: [aor, melodic-rock, westcoast, arena-rock, melodic-hard-rock, soft-rock]
+          alias: [adult oriented rock, album oriented rock, melodic rock / aor, melodic rock, westcoast, west coast, west coast aor, pop aor,
+            pop aor / westcoast, yacht rock, arena rock, stadium rock, melodic hard rock, scandinavian melodic rock, swedish melodic rock, scandinavian
+              hard rock, swedish hard rock, soft rock, adult contemporary rock]
+      Hard rock:
+        classic-hard-rock:
+          nombre: Hard rock clásico
+          nombre_en: Classic hard rock
+          descripcion: Hard rock de riffs y guitarras al estilo de los 70 y 80, también los grupos actuales que lo recuperan.
+          descripcion_en: Riff-driven hard rock in the style of the 70s and 80s, including today's bands reviving it.
+          antes: [classic-hard-rock, 80s-hard-rock, hard-rock, retro-rock]
+          alias: [Classic hard rock (70s), 70s hard rock, 1970s hard rock, 70s rock, proto-metal, 80s hard rock, 1980s hard rock, 80s rock, 80s
+              hard rock / heavy metal, hard rock, rock duro, retro rock, new wave of classic rock, nwocr, classic rock revival, 70s rock revival,
+            rock revival]
+        modern-hard-rock:
+          nombre: Hard rock actual
+          nombre_en: Modern hard rock
+          descripcion: 'Hard rock de sonido moderno, el de la radio rock americana: post-grunge y active rock.'
+          descripcion_en: 'Hard rock with a modern sound, as on American rock radio: post-grunge and active rock.'
+          antes: [modern-hard-rock]
+          alias: [post grunge, active rock, modern rock, hard rock modern]
+        glam-sleaze:
+          nombre: Glam y sleaze
+          nombre_en: Glam & sleaze
+          descripcion: 'Rock de actitud callejera y fiesta: glam, sleaze y hair metal.'
+          descripcion_en: 'Street-attitude party rock: glam, sleaze and hair metal.'
+          antes: [glam-sleaze, glam]
+          alias: [glam metal, hair metal, sleaze rock, sleaze, sleaze glam, sleaze metal, pop metal, hair rock, glam, glam rock]
+        southern-rock:
+          nombre: Southern rock
+          nombre_en: Southern rock
+          descripcion: Rock del sur de Estados Unidos con guitarras dobles, blues y country.
+          descripcion_en: Rock from the American South with twin guitars, blues and country.
+          antes: [southern-rock]
+          alias: [southern or blues rock, southern hard rock]
+        stoner-rock:
+          nombre: Stoner y desert rock
+          nombre_en: Stoner & desert rock
+          descripcion: 'Rock pesado, lento y con fuzz: stoner y desert rock.'
+          descripcion_en: 'Heavy, slow, fuzz-laden rock: stoner and desert rock.'
+          antes: [stoner-rock]
+          alias: [stoner, desert rock, fuzz rock]
+      Prog:
+        prog-rock:
+          nombre: Rock progresivo
+          nombre_en: Progressive rock
+          descripcion: Rock de canciones largas, cambios de ritmo y mucha instrumentación.
+          descripcion_en: Rock with long songs, changing time signatures and rich instrumentation.
+          antes: [prog-rock, prog-aor]
+          alias: [progressive rock, prog, symphonic prog, symphonic rock, prog aor, Prog AOR / neo-prog, melodic prog, neo-prog, neo-progressive,
+            neo-progressive rock, progressive aor, crossover prog]
+  metal:
+    nombre: Metal
+    nombre_corto: Metal
+    nombre_en: Metal
+    nombre_corto_en: Metal
+    grupos_en: {Clásico: Classic, Extremo: Extreme, Moderno: Modern}
+    genericas: [metal, metal music, heavy, extreme metal]
+    grupos:
+      Clásico:
+        heavy-metal:
+          nombre: Heavy y power metal
+          nombre_en: Heavy & power metal
+          descripcion: 'Metal clásico de voces altas y guitarras dobles: heavy, power y speed metal.'
+          descripcion_en: 'Classic metal with high vocals and twin guitars: heavy, power and speed metal.'
+          antes: [heavy-metal, power-metal, speed-metal, melodic-metal]
+          alias: [nwobhm, new wave of british heavy metal, power metal, melodic power metal, symphonic power metal, speed metal, melodic metal,
+            melodic heavy metal]
+        thrash:
+          nombre: Thrash y groove
+          nombre_en: Thrash & groove metal
+          descripcion: Metal rápido y agresivo de riffs cortantes, y su versión más lenta y pesada, el groove metal.
+          descripcion_en: Fast, aggressive metal with sharp riffs, and its slower, heavier cousin, groove metal.
+          antes: [thrash, groove-metal]
+          alias: [thrash metal, groove metal]
+        symphonic-metal:
+          nombre: Sinfónico, gótico y folk metal
+          nombre_en: Symphonic, gothic & folk metal
+          descripcion: 'Metal con orquesta, coros o instrumentos populares: sinfónico, gótico, folk y viking metal.'
+          descripcion_en: 'Metal with orchestra, choirs or folk instruments: symphonic, gothic, folk and viking metal.'
+          antes: [gothic-metal, folk-metal, viking-metal]
+          alias: [gothic metal, folk metal, viking metal]
+      Extremo:
+        death-metal:
+          nombre: Death metal
+          nombre_en: Death metal
+          descripcion: Metal extremo de voces guturales, del death clásico al melódico y al técnico.
+          descripcion_en: Extreme metal with growled vocals, from classic death to melodic and technical death metal.
+          antes: [death-metal, melodic-death-metal, technical-death-metal]
+          alias: [blackened death metal, brutal death metal, melodic death metal, technical death metal]
+        black-metal:
+          nombre: Black metal
+          nombre_en: Black metal
+          descripcion: Metal extremo de voces rasgadas, trémolo y atmósfera fría, también el atmosférico.
+          descripcion_en: Extreme metal with shrieked vocals, tremolo picking and a cold atmosphere, including atmospheric black metal.
+          antes: [black-metal, atmospheric-black-metal, depressive-black-metal]
+          alias: [melodic black metal, atmospheric black metal, depressive black metal]
+        doom-metal:
+          nombre: Doom, sludge y stoner metal
+          nombre_en: Doom, sludge & stoner metal
+          descripcion: 'Metal lento y muy pesado: doom, funeral doom, sludge y stoner metal.'
+          descripcion_en: 'Slow, crushing metal: doom, funeral doom, sludge and stoner metal.'
+          antes: [doom-metal, funeral-doom-metal, sludge-metal]
+          alias: [stoner metal, sludge, doom, funeral doom metal, sludge metal]
+        grindcore:
+          nombre: Grindcore
+          nombre_en: Grindcore
+          descripcion: Canciones muy cortas y muy rápidas entre el metal extremo y el hardcore.
+          descripcion_en: Very short, very fast songs between extreme metal and hardcore.
+          antes: [grindcore, goregrind, pornogrind, noisecore, power-violence]
+          alias: [goregrind, pornogrind, noisecore, power violence, Powerviolence]
+      Moderno:
+        progressive-metal:
+          nombre: Metal progresivo
+          nombre_en: Progressive metal
+          descripcion: Metal técnico de estructuras largas y complejas, también el djent.
+          descripcion_en: Technical metal with long, complex structures, including djent.
+          antes: [progressive-metal]
+          alias: [metal progresivo]
+        metalcore:
+          nombre: Metalcore y deathcore
+          nombre_en: Metalcore & deathcore
+          descripcion: 'Metal mezclado con hardcore: breakdowns, voces gritadas y estribillos limpios.'
+          descripcion_en: 'Metal mixed with hardcore: breakdowns, screamed vocals and clean choruses.'
+          antes: [metalcore, deathcore]
+          alias: [deathcore]
+        alternative-metal:
+          nombre: Metal alternativo y nu metal
+          nombre_en: Alternative & nu metal
+          descripcion: 'Metal alternativo, nu metal y metal industrial: el metal que suena en la radio rock.'
+          descripcion_en: 'Alternative metal, nu metal and industrial metal: the metal heard on rock radio.'
+          antes: [nu-metal, funk-metal, industrial-metal]
+          alias: [nu metal, metal alternativo, funk metal, industrial metal]
+        post-metal:
+          nombre: Post-metal
+          nombre_en: Post-metal
+          descripcion: Metal atmosférico de crescendos largos, a medio camino con el post-rock.
+          descripcion_en: Atmospheric metal with long crescendos, halfway to post-rock.
+          antes: [post-metal]
+          alias: []
+  rock:
+    nombre: Rock
+    nombre_corto: Rock
+    nombre_en: Rock
+    nombre_corto_en: Rock
+    grupos_en: {Rock: Rock}
+    genericas: [rock, rock music]
+    grupos:
+      Rock:
+        alternative-rock:
+          nombre: Rock alternativo y grunge
+          nombre_en: Alternative rock & grunge
+          descripcion: Rock alternativo de guitarras, del grunge de los 90 a los grupos de hoy.
+          descripcion_en: Guitar-driven alternative rock, from 90s grunge to today's bands.
+          antes: [alternative-rock, grunge]
+          alias: [rock alternativo, grunge]
+        classic-rock:
+          nombre: Rock clásico
+          nombre_en: Classic rock
+          descripcion: Rock de los grandes nombres de los 60 y 70 y de quienes siguen su estela.
+          descripcion_en: Rock from the big names of the 60s and 70s and those following in their footsteps.
+          antes: [classic-rock, rock-opera]
+          alias: [rock clasico, rock opera]
+        psychedelic-rock:
+          nombre: Psicodélico, space rock y krautrock
+          nombre_en: Psychedelic, space rock & krautrock
+          descripcion: 'Rock de viaje y repetición: psicodelia, space rock y krautrock.'
+          descripcion_en: 'Trippy, repetitive rock: psychedelia, space rock and krautrock.'
+          antes: [psychedelic-rock, acid-rock, space-rock, krautrock]
+          alias: [neo psychedelia, psicodelia, psych, psychedelic, rock psicodelico, acid rock, space rock, krautrock]
+        post-rock:
+          nombre: Post-rock y math rock
+          nombre_en: Post-rock & math rock
+          descripcion: Rock sobre todo instrumental, de texturas y crescendos o de ritmos complicados.
+          descripcion_en: Mostly instrumental rock built on textures and crescendos or on intricate rhythms.
+          antes: [post-rock, math-rock, instrumental]
+          alias: [math rock, instrumental]
+        experimental-rock:
+          nombre: Art rock, noise rock y experimental
+          nombre_en: Art rock, noise rock & experimental
+          descripcion: 'Rock que busca sonidos nuevos: art rock, noise rock y vanguardia.'
+          descripcion_en: 'Rock in search of new sounds: art rock, noise rock and the avant-garde.'
+          antes: [experimental, noise, avantgarde]
+          alias: [art rock, noise rock, experimental, noise, avantgarde]
+  punkgarage:
+    nombre: Punk y garage
+    nombre_corto: Punk · Garage
+    nombre_en: Punk & garage
+    nombre_corto_en: Punk · Garage
+    grupos_en: {Punk: Punk, Garage: Garage}
+    genericas: [punks]
+    grupos:
+      Punk:
+        punk:
+          nombre: Punk
+          nombre_en: Punk
+          descripcion: Punk rock directo y rápido, también el oi! y el pub rock.
+          descripcion_en: Fast, direct punk rock, including oi! and pub rock.
+          antes: [punk, oi, pub-rock]
+          alias: [punk rock, oi, pub rock]
+        hardcore:
+          nombre: Hardcore
+          nombre_en: Hardcore
+          descripcion: 'Punk más rápido y duro: hardcore, hardcore melódico y crust.'
+          descripcion_en: 'Faster, harder punk: hardcore, melodic hardcore and crust.'
+          antes: [hardcore, melodic-hardcore, crust]
+          alias: [hardcore punk, melodic hardcore, crust]
+        post-hardcore:
+          nombre: Post-hardcore y emo
+          nombre_en: Post-hardcore & emo
+          descripcion: 'Hardcore con más melodía y emoción: post-hardcore y emo.'
+          descripcion_en: 'Hardcore with more melody and emotion: post-hardcore and emo.'
+          antes: [post-hardcore, emo]
+          alias: [emo]
+        pop-punk:
+          nombre: Pop-punk
+          nombre_en: Pop punk
+          descripcion: Punk con melodías pop y estribillos pegadizos (también el ska punk).
+          descripcion_en: Punk with pop melodies and catchy choruses (ska punk too).
+          antes: [pop-punk, ska]
+          alias: [ska, ska punk]
+        post-punk:
+          nombre: Post-punk
+          nombre_en: Post-punk
+          descripcion: Punk oscuro y angular de bajos al frente, también la no wave.
+          descripcion_en: Dark, angular punk with the bass up front, including no wave.
+          antes: [post-punk, no-wave]
+          alias: [no wave]
+      Garage:
+        garage-rock:
+          nombre: Garage y rock and roll
+          nombre_en: Garage & rock and roll
+          descripcion: 'Rock crudo de garaje y sus raíces: rock and roll, beat, surf, rockabilly y psychobilly.'
+          descripcion_en: 'Raw garage rock and its roots: rock and roll, beat, surf, rockabilly and psychobilly.'
+          antes: [garage-rock, rock-and-roll, beat, mod, surf, rockabilly, psychobilly]
+          alias: [garage, garage punk, rock and roll, rock n roll, beat, mod, surf, surf rock, rockabilly, psychobilly]
+  indiepop:
+    nombre: Indie y pop-rock
+    nombre_corto: Indie · Pop-rock
+    nombre_en: Indie & pop-rock
+    nombre_corto_en: Indie · Pop-rock
+    grupos_en: {Indie: Indie}
+    genericas: [indie, alternative, alt, indie alternative, indie music]
+    grupos:
+      Indie:
+        indie-rock:
+          nombre: Indie rock
+          nombre_en: Indie rock
+          descripcion: Rock de sellos independientes y espíritu propio, también el lo-fi.
+          descripcion_en: Rock from independent labels with its own spirit, including lo-fi.
+          antes: [indie-rock, lo-fi]
+          alias: [lo fi]
+        indie-pop:
+          nombre: Indie pop
+          nombre_en: Indie pop
+          descripcion: 'Pop independiente: jangle pop, bedroom pop y art pop.'
+          descripcion_en: 'Independent pop: jangle pop, bedroom pop and art pop.'
+          antes: [indie-pop, jangle-pop]
+          alias: [bedroom pop, art pop, alternative pop, jangle pop]
+        shoegaze:
+          nombre: Shoegaze y dream pop
+          nombre_en: Shoegaze & dream pop
+          descripcion: 'Guitarras envolventes y voces difuminadas: shoegaze y dream pop.'
+          descripcion_en: 'Washes of guitar and hazy vocals: shoegaze and dream pop.'
+          antes: [shoegaze, dream-pop]
+          alias: [dream pop]
+        pop-rock:
+          nombre: Pop-rock y power pop
+          nombre_en: Pop rock & power pop
+          descripcion: 'Rock de canciones pop: pop-rock, power pop y britpop.'
+          descripcion_en: 'Rock built on pop songs: pop rock, power pop and Britpop.'
+          antes: [pop-rock, power-pop, brit-pop]
+          alias: [power pop, brit pop, Britpop]
+        new-wave:
+          nombre: New wave
+          nombre_en: New wave
+          descripcion: Pop y rock de guitarras y sintetizadores al estilo de finales de los 70 y los 80.
+          descripcion_en: Guitar and synth pop and rock in the style of the late 70s and 80s.
+          antes: [new-wave]
+          alias: []
   synthdark:
     nombre: Synthwave y dark wave
-    nombre_corto: Synthwave y dark wave
-    nombre_en: "Synthwave & dark wave"
-    nombre_corto_en: "Synthwave & dark wave"
-    grupos_en: {"Synthwave y dark wave": "Synthwave & dark wave"}
+    nombre_corto: Synthwave · Dark wave
+    nombre_en: Synthwave & dark wave
+    nombre_corto_en: Synthwave · Dark wave
+    grupos_en: {Synth: Synth}
     genericas: [synth, synths, 80s synth]
     grupos:
-      Synthwave y dark wave:
-        chillwave:
-          nombre: "Chillwave"
-          alias: ["chillwave"]
-        coldwave:
-          nombre: "Coldwave"
-          alias: ["cold wave", "coldwave", "minimal synth", "minimal wave", "minimal-wave"]
-        darkwave:
-          nombre: "Darkwave"
-          alias: ["dark wave", "dark-wave", "darkwave", "ethereal wave", "neue deutsche todeskunst"]
-        dungeon-synth:
-          nombre: "Dungeon synth"
-          alias: ["dungeon synth"]
-        ebm:
-          nombre: "EBM"
-          alias: ["aggrotech", "dark electro", "ebm", "electro industrial", "electro-industrial", "electronic body music", "future pop", "futurepop", "industrial dance"]
-        electroclash:
-          nombre: "Electroclash"
-          alias: ["electroclash"]
-        italo-disco:
-          nombre: "Italo-Disco"
-          alias: ["italo disco", "italo-disco", "italodisco"]
+      Synth:
         synth-pop:
-          nombre: "Synth-pop"
-          alias: ["electro pop synth", "new romantic", "synth pop", "synth-pop", "synthpop", "techno pop", "technopop", "tecnopop"]
+          nombre: Synth-pop y electropop
+          nombre_en: Synth-pop & electropop
+          descripcion: Pop hecho con sintetizadores, de los 80 a hoy, también el italo disco.
+          descripcion_en: Pop made with synthesizers, from the 80s to today, including Italo disco.
+          antes: [synth-pop, electroclash, italo-disco]
+          alias: [synthpop, electropop, electro pop synth, new romantic, techno pop, technopop, tecnopop, electroclash, italo disco, italodisco]
         synthwave:
-          nombre: "Synthwave"
-          alias: ["chillsynth", "chillwave synth", "cybersynth", "dark synth", "darksynth", "dreamwave", "new retro wave", "newretrowave", "outrun", "retro wave", "retrowave", "sovietwave", "space synth", "spacesynth", "synth rock", "synth wave", "synth-wave", "synthrock", "synthwave"]
-        vaporwave:
-          nombre: "Vaporwave"
-          alias: ["vaporwave"]
-        witch-house:
-          nombre: "Witch house"
-          alias: ["witch house"]
-  cantautores:
-    nombre: Cantautores
-    nombre_corto: Cantautores
-    nombre_en: "Singer-songwriters"
-    nombre_corto_en: "Singer-songwriters"
-    grupos_en: {"Cantautores": "Singer-songwriters"}
-    grupos:
-      Cantautores:
-        cantautor:
-          nombre: "Cantautor"
-          nombre_en: Singer-songwriter
-          alias: ["cancion de autor", "canción de autor", "cantautor", "cantautora"]
+          nombre: Synthwave y retrowave
+          nombre_en: Synthwave & retrowave
+          descripcion: 'Música de sintetizadores que recrea el sonido de los 80: synthwave, retrowave y chillwave.'
+          descripcion_en: 'Synth music recreating the sound of the 80s: synthwave, retrowave and chillwave.'
+          antes: [synthwave, chillwave, vaporwave, dungeon-synth]
+          alias: [chillsynth, chillwave synth, cybersynth, dark synth, darksynth, dreamwave, new retro wave, newretrowave, outrun, retro wave,
+            retrowave, sovietwave, space synth, spacesynth, synth rock, synth wave, synthrock, chillwave, vaporwave, dungeon synth]
+        darkwave:
+          nombre: Darkwave y coldwave
+          nombre_en: Darkwave & coldwave
+          descripcion: 'Electrónica oscura y fría de sintetizadores y cajas de ritmos: darkwave, coldwave y ethereal.'
+          descripcion_en: 'Dark, cold electronic music of synths and drum machines: darkwave, coldwave and ethereal.'
+          antes: [darkwave, coldwave, ethereal, witch-house]
+          alias: [dark wave, ethereal wave, neue deutsche todeskunst, coldwave, cold wave, minimal synth, minimal wave, ethereal, witch house]
+        ebm:
+          nombre: EBM e industrial
+          nombre_en: EBM & industrial
+          descripcion: Ritmos electrónicos duros para bailar y música industrial.
+          descripcion_en: Hard electronic beats for dancing and industrial music.
+          antes: [ebm, industrial]
+          alias: [aggrotech, dark electro, electro industrial, electronic body music, future pop, futurepop, industrial dance, industrial]
+        goth-rock:
+          nombre: Rock gótico y deathrock
+          nombre_en: Gothic rock & deathrock
+          descripcion: 'Rock oscuro de guitarras con eco y voces graves: rock gótico y deathrock.'
+          descripcion_en: 'Dark rock with echoing guitars and deep vocals: gothic rock and deathrock.'
+          antes: [goth-rock, deathrock]
+          alias: [gothic rock, goth, rock gotico, deathrock]
 
-# Categorías de los feeds y otras etiquetas que no son géneros (se ignoran sin consultar al LLM).
 ignorar_regex: '(?i)\b(album reviews?|reviews?|news|all posts|posts?|videos?|streams?|premieres?|interviews?|playlists?|readers|pick|featured|of the (week|month|year)|best of|reissues?|box ?sets?|artist of|exclusives?|galler(y|ies)|podcasts?|tours?|mobile|charts?|uncategori[sz]ed|lists?|essentials?|features?|columns?|blog|giveaways?|contests?|special purpose|guitarist|songwriting|concept album|live album|debut album|single|singles|ep|eps|pure metal)\b|\b(pr|publicity|press|records|recordings|music group)\s*$|^#|^(american|belgian|brazilian|british|danish|dutch|english|french|german|irish|italian|japanese|polish|russian|spanish|swedish|norwegian|finnish|scottish|austrian|swiss|chilean|peruvian|portuguese|icelandic|belarusian|costa rican|greek|international|uk|u\.k\.|us|new zealand)\s+(metal|rock)$'
 
 # Etiquetas que no dicen nada de género (lugares, décadas, formatos…). No se

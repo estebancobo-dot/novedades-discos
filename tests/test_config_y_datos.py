@@ -170,3 +170,36 @@ def test_cargar_2025_es_cambiar_un_numero():
     config["ventana"] = {**config["ventana"], "anios_completos": [2025, 2026]}
     wiki = next(f for f in cargar_fuentes(config) if f["id"] == "wikipedia")
     assert wiki["_anio_ventana"] == 2025
+
+
+def test_titular_leido_como_artista_se_corrige_con_las_etiquetas():
+    """'REVIEW: Jack Barksdale Finds His Place on “Battleground”' → el artista es la etiqueta 'Jack Barksdale';
+    un nombre de grupo que empieza por una etiqueta ('Buck Owens and the Buckaroos') no se toca."""
+    from scraper.recoger import artista_desde_etiquetas
+    from scraper.config import cargar_config
+    rx = re.compile(cargar_config()["reglas"]["artista_resto_titular"])
+    assert artista_desde_etiquetas("Jack Barksdale Finds His Place on", ["Reviews", "Jack Barksdale"], rx) == "Jack Barksdale"
+    assert artista_desde_etiquetas("Michael Hurley’s 1964", ["News", "Michael Hurley"], rx) == "Michael Hurley"
+    assert artista_desde_etiquetas("Charley Crockett Surprise", ["Charley Crockett"], rx) == "Charley Crockett"
+    for a, e in [("Buck Owens and the Buckaroos", "Buck Owens"), ("Brad Wolfe & the Moon", "Brad Wolfe"),
+                 ("Ned Hill Band", "Ned Hill"), ("Ritchie Blackmore’s RAINBOW", "Ritchie Blackmore"),
+                 ("Bruce Springsteen", "Bruce")]:
+        assert artista_desde_etiquetas(a, [e], rx) == a
+
+
+def test_lecturas_parciales_conservan_los_descartes_anteriores():
+    """La recogida semanal (solo relee las últimas semanas) y --solo no borran por qué se descartó un disco."""
+    from scraper.recoger import fusionar_descartados
+    previos = [
+        {"artista": "Friko", "titulo": "Something Worth Waiting For", "motivo": "x", "fuentes": ["wikipedia"], "fecha": "2026-03-01"},
+        {"artista": "Viejo", "titulo": "Fuera de ventana", "motivo": "x", "fuentes": ["klof"], "fecha": "2025-01-01"},
+        {"artista": "Ya Entró", "titulo": "Disco", "motivo": "x", "fuentes": ["klof"], "fecha": "2026-05-01"},
+        {"artista": "Releído", "titulo": "Disco", "motivo": "x", "fuentes": ["radar_deezer"], "fecha": "2026-05-01"},
+    ]
+    nuevos = [{"artista": "Nuevo", "titulo": "Disco", "motivo": "y", "fuentes": ["radar_deezer"], "fecha": "2026-11-01"}]
+    aceptados = [{"artista": "Ya entró", "titulo": "Disco"}]
+    res = fusionar_descartados(previos, nuevos, aceptados, {"radar_deezer"}, "2026-01-01")
+    assert [x["artista"] for x in res] == ["Friko", "Nuevo"]
+    # semanal (sin --solo): lo releído también se conserva si no ha vuelto a salir
+    res = fusionar_descartados(previos, nuevos, aceptados, None, "2026-01-01")
+    assert [x["artista"] for x in res] == ["Friko", "Releído", "Nuevo"]

@@ -97,7 +97,7 @@ def test_pipeline_reanuda_tras_un_fallo(tmp_path, monkeypatch):
 
     monkeypatch.setattr(pipeline.subprocess, "run", run)
     assert pipeline.main([]) == 1
-    assert llamadas == ["scraper.recoger", "scraper.enriquecer", "scraper.clasificar"]
+    assert llamadas == ["scraper.recoger", "scraper.enriquecer", "scraper.criticas_wikipedia", "scraper.clasificar"]
     estado = json.loads(p_estado.read_text())
     assert estado["fases"]["recoger"]["estado"] == "hecha" and estado["fases"]["clasificar"]["estado"] == "fallida"
     # se relanza: no repite recoger ni enriquecer
@@ -178,13 +178,20 @@ def test_mapear_ciclos_en_la_jerarquia_no_cuelgan():
 
 
 def test_pipeline_solo_reanudar_sin_nada_pendiente(tmp_path, monkeypatch):
-    p_estado = tmp_path / "estado.json"
-    monkeypatch.setattr(pipeline, "cargar_config", lambda: {"rutas": {"estado_pipeline": str(p_estado)}})
+    import datetime as dt
+    import pytest
+    p_estado, p_fu = tmp_path / "estado.json", tmp_path / "fuentes.json"
+    p_fu.write_text(json.dumps({"fecha": dt.date.today().isoformat()}))
+    monkeypatch.setattr(pipeline, "cargar_config", lambda: {"rutas": {"estado_pipeline": str(p_estado), "estado_fuentes": str(p_fu)}})
     monkeypatch.setattr(pipeline, "ruta", lambda r: r)
     monkeypatch.setattr(pipeline.subprocess, "run", lambda *a, **k: (_ for _ in ()).throw(AssertionError("no debía ejecutar")))
     assert pipeline.main(["--solo-reanudar"]) == 0
     p_estado.write_text(json.dumps({"modo": "completa", "inicio": "2020-01-01T00:00:00+00:00", "fases": {}}))
     assert pipeline.main(["--solo-reanudar"]) == 0        # caducada: tampoco
+    # 5-dic: si la última recogida tiene más de 7 días (GitHub no lanzó la del sábado), la revisión diaria la hace
+    p_fu.write_text(json.dumps({"fecha": (dt.date.today() - dt.timedelta(days=8)).isoformat()}))
+    with pytest.raises(AssertionError, match="no debía ejecutar"):
+        pipeline.main(["--solo-reanudar"])
 
 
 def test_pipeline_desde_una_fase(tmp_path, monkeypatch):
@@ -263,3 +270,60 @@ def test_traducciones_de_la_taxonomia():
     # sin traducción: no se exporta nada (la web usa el nombre principal)
     assert "i18n" not in _sub("aor", {"nombre": "AOR"}, "hardrock", ["es", "en"])
     assert _traducciones(["es"], nombre=_en_idiomas({"nombre": "x"}, "nombre", ["es"])) == {}
+
+
+def test_fama_pone_primero_a_los_conocidos():
+    """R42: la fama junta seguidores del artista (la mejor de Deezer y ListenBrainz), oyentes del disco, reseñas,
+    listas y Wikipedia; un artista con muchos seguidores en Deezer y ninguno en ListenBrainz (country comercial) cuenta."""
+    from scraper.web import fama, interes, cortes_fama
+    s = {
+        "famoso_deezer": {"fans": 900000, "oyentes_artista": 0, "oyentes_disco": 0, "resenas": 3, "listas": 0, "wikipedia": 1},
+        "famoso_lb": {"fans": 0, "oyentes_artista": 50000, "oyentes_disco": 900, "resenas": 2, "listas": 1, "wikipedia": 0},
+        "medio": {"fans": 2000, "oyentes_artista": 300, "oyentes_disco": 5, "resenas": 1, "listas": 0, "wikipedia": 0},
+        "desconocido": {"fans": 10, "oyentes_artista": 0, "oyentes_disco": 0, "resenas": 0, "listas": 0, "wikipedia": 0},
+        "sin_nada": {"fans": 0, "oyentes_artista": 0, "oyentes_disco": 0, "resenas": 0, "listas": 0, "wikipedia": 0},
+    }
+    f = fama(s)
+    assert f["famoso_deezer"] > f["medio"] > f["desconocido"] > f["sin_nada"] == 0
+    assert f["famoso_lb"] > f["medio"]
+    n = interes(f)
+    assert max(n.values()) == 5 and min(n["famoso_deezer"], n["famoso_lb"]) >= 4 and n["sin_nada"] == 1
+    cortes = cortes_fama(f, n)
+    # la web calcula los puntos con los cortes: tiene que dar lo mismo que el servidor
+    assert all(1 + sum(f[k] >= c for c in cortes) == n[k] for k in f)
+
+
+def test_artista_de_deezer_desde_las_canciones():
+    from scraper.artistas import artista_deezer
+    cs = [{"artist": {"id": 7, "name": "Invitado"}}, {"artist": {"id": 3, "name": "Ella Langley"}},
+          {"artist": {"id": 3, "name": "Ella Langley"}}]
+    assert artista_deezer(cs, "Ella Langley") == 3
+    assert artista_deezer([{"artist": {"id": 7, "name": "Invitado"}}] * 2 + cs[1:2], "Ella Langley") == 3
+    assert artista_deezer([], "X") is None
+
+
+def test_la_fama_del_artista_vale_para_todos_sus_discos():
+    from scraper.web import compartir_fama_artista
+    s = {"a": {"fans": 500000, "oyentes_artista": 0, "oyentes_disco": 10, "resenas": 0, "listas": 0, "wikipedia": 0},
+         "b": {"fans": 0, "oyentes_artista": 0, "oyentes_disco": 0, "resenas": 0, "listas": 0, "wikipedia": 0}}
+    compartir_fama_artista(s, {"a": "Miranda Lambert", "b": "MIRANDA LAMBERT"})
+    assert s["b"]["fans"] == 500000 and s["b"]["oyentes_disco"] == 0
+
+
+def test_estado_del_proyecto_suma_lo_que_falta():
+    from scraper.estado import texto_estado
+    val = {"fecha": "2026-12-05", "totales": {"ok": 9, "fallo": 1},
+           "requisitos": {"A": {"estado": "ok"}, "B": {"estado": "fallo"}, "C": {"estado": "ok"}},
+           "peticiones": {"total": 4, "cumplida": 2, "rechazada": 1, "pendiente": 1,
+                          "lista": [{"id": "Q1", "mensaje": 3, "pide": "algo", "estado": "pendiente", "faltan": ["B"]}]},
+           "fases": {"W1": {"ok": 2, "total": 2}, "W10": {"ok": 1, "total": 1}}}
+    plan = {"pasos": [{"id": "K1", "que": "x", "requisitos": ["A"], "dias": 2}, {"id": "K2", "que": "y", "requisitos": ["B"], "dias": 1.5},
+                      {"id": "K3", "que": "z", "requisitos": ["B"], "dias": 1, "opcional": True}]}
+    en_marcha = {"modo": "completa", "inicio": "2026-12-05T07:29", "terminada": False,
+                 "fases": {"recoger": {"estado": "hecha"}, "web": {"estado": "en_curso"}}}
+    t = texto_estado(val, en_marcha, plan, ["recoger", "web", "validar"], "ahora")
+    assert "**90 %**" in t and "2 de 3 cumplidas" in t and "fase **web** (2 de 3)" in t and "Faltan: validar" in t
+    assert "Quedan unos 1.5 días" in t and "más 1 de lo opcional" in t and "Q1 (mensaje 3)" in t
+    assert "W1 2/2 · W10 1/1" in t
+    t2 = texto_estado(val, {**en_marcha, "terminada": True, "fin": "2026-12-05T09:00"}, plan, ["recoger"], "ahora")
+    assert "- Nada." in t2

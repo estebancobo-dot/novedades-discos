@@ -194,6 +194,9 @@ def mapeo_sin_pendientes(c):
 
 @comprobacion
 def coherencia_fuentes(c):
+    """La familia de la fuente debe aparecer en los subgéneros del disco, o en una familia afín
+    (`validacion.familias_afines`: una web de americana también reseña folk y blues)."""
+    afines = c.umb.get("familias_afines") or {}
     total = bien = 0
     malos = []
     for d in c.discos:
@@ -203,7 +206,8 @@ def coherencia_fuentes(c):
                 if x["id"] in c.fuentes and not c.fuentes[x["id"]].get("mixta")} - {None, "todas", "ninguna"}
         for f in fams:
             total += 1
-            if any(f in c.tax.sub[s]["familias"] for s in d["subgeneros"] if s in c.tax.sub):
+            validas = {f} | set(afines.get(f, []))
+            if any(validas & set(c.tax.sub[s]["familias"]) for s in d["subgeneros"] if s in c.tax.sub):
                 bien += 1
             else:
                 malos.append(f"{d['artista']} – {d['titulo']}: fuente de {f}, subgéneros {d['subgeneros']}")
@@ -463,6 +467,22 @@ def duplicados(c):
     mb = Counter(d.get("mbid") for d in c.discos if d.get("mbid"))
     dup += [f"MusicBrainz {k} repetido {n} veces" for k, n in mb.items() if n > 1]
     return R("fallo" if dup else "ok", len(dup), "mismo artista y título, o mismo disco de MusicBrainz", dup)
+
+
+@comprobacion
+def resenas_discos_conocidos(c):
+    """Los discos conocidos (con nota de Metacritic en su artículo de Wikipedia) deben tener sus críticas: ≥ 3
+    reseñas. Nació del caso Ella Langley – Dandelion (4-dic): muy conocido y sin ninguna reseña en la web."""
+    conocidos = [d for d in _publicados(c) if (d.get("notas_agregadas") or {}).get("MC")]
+    if not conocidos:
+        return R("sin_datos")
+    minimo_n = int(c.umb.get("resenas_conocidos_min", 3))
+    pocos = [d for d in conocidos if len(d.get("resenas", [])) < minimo_n]
+    pct = round(100 * (len(conocidos) - len(pocos)) / len(conocidos), 1)
+    minimo = float(c.umb.get("resenas_conocidos_min_pct", 90))
+    return R("ok" if pct >= minimo else "fallo", pct,
+             f"{len(conocidos) - len(pocos)} de {len(conocidos)} discos con nota de Metacritic tienen ≥ {minimo_n} reseñas (mínimo {minimo} %)",
+             [f"{d['artista']} – {d['titulo']}: {len(d.get('resenas', []))} reseñas" for d in pocos])
 
 
 @comprobacion
@@ -844,8 +864,9 @@ def resenas_por_mes(c):
 
 @comprobacion
 def taxonomia_traducida(c):
-    """Familias, grupos y descripciones de subgéneros con su texto en cada idioma (nombre_en, grupos_en,
-    descripcion_en…). Los nombres de subgénero son nombres propios del género: si no hay traducción se usa el principal."""
+    """Familias, grupos, nombres y descripciones de subgéneros con su texto en cada idioma (nombre_en, grupos_en,
+    descripcion_en…). Desde el 5-dic los nombres de subgénero están en español («Country tradicional y honky-tonk»), así
+    que cada uno necesita también su nombre en cada idioma."""
     idiomas = (c.config.get("web") or {}).get("idiomas") or ["es"]
     faltan = []
     for l in idiomas[1:]:
@@ -858,6 +879,7 @@ def taxonomia_traducida(c):
             for subs in fd["grupos"].values():
                 faltan += [f"{l}: {sid} sin descripcion_{l}" for sid, sd in subs.items()
                            if sd.get("descripcion") and not sd.get(f"descripcion_{l}")]
+                faltan += [f"{l}: {sid} sin nombre_{l}" for sid, sd in subs.items() if not sd.get(f"nombre_{l}")]
     return R("fallo" if faltan else "ok", len(faltan), "textos de la taxonomía sin traducir", faltan)
 
 
@@ -889,6 +911,200 @@ def descubrimiento_referencias(c):
         elif pct > tope:
             peor = "fallo"
     return R(peor, None, " | ".join(detalle) + f" (máximo {tope} % perdidos)", ejemplos)
+
+
+# ---------------------------------------------------------------- peticiones del usuario y discos conocidos (4-dic)
+def _yaml(rel, defecto=None):
+    p = ruta(rel)
+    return yaml.safe_load(open(p, encoding="utf-8")) if os.path.exists(p) else defecto
+
+
+@comprobacion
+def peticiones_registradas(c):
+    """Cada petición del chat (data/peticiones.yaml) nombra requisitos que existen, y todos los mensajes del
+    usuario están apuntados (en una petición, como repetición o como «sin petición»)."""
+    pet = _yaml("data/peticiones.yaml")
+    if not pet:
+        return R("fallo", 0, "falta data/peticiones.yaml")
+    ids = {r["id"] for r in yaml.safe_load(open(ruta("data/requisitos.yaml"), encoding="utf-8"))["requisitos"]}
+    malas = [f"{p['id']}: sin requisitos" for p in pet["peticiones"] if not p.get("requisitos")]
+    malas += [f"{p['id']}: requisito desconocido {r}" for p in pet["peticiones"] for r in p.get("requisitos", []) if r not in ids]
+    vistos = {p["mensaje"] for p in pet["peticiones"]} | {m for p in pet["peticiones"] for m in p.get("tambien", [])} \
+        | set(pet.get("mensajes_sin_peticion") or [])
+    ultimo = max(vistos - {0}) if vistos - {0} else 0
+    huecos = sorted(set(range(1, ultimo + 1)) - vistos)
+    malas += [f"mensaje {m} sin apuntar" for m in huecos]
+    return R("fallo" if malas else "ok", len(pet["peticiones"]),
+             f"{len(pet['peticiones'])} peticiones de {ultimo} mensajes; todas con requisito", malas)
+
+
+@comprobacion
+def datos_al_dia(c):
+    """Los discos de cada semana entran solos: la última recogida de todas las fuentes (la semanal o una completa)
+    no tiene más de `datos_max_dias` días. Una lectura parcial de unas pocas fuentes no cuenta (va aparte)."""
+    f = (c.estado_fuentes or {}).get("fecha")
+    if not f:
+        return R("sin_datos")
+    dias = (c.hoy - dt.date.fromisoformat(f[:10])).days
+    tope = int(c.umb.get("datos_max_dias", 8))
+    return R("ok" if dias <= tope else "fallo", dias, f"última recogida de todas las fuentes el {f[:10]} (hace {dias} días; máximo {tope})")
+
+
+@comprobacion
+def doc_taxonomia(c):
+    """docs/taxonomia.md explica de dónde sale cada familia de géneros y las reglas (y nombra todas las familias)."""
+    texto = _leer("docs/taxonomia.md", "") or ""
+    if not texto:
+        return R("fallo", None, "falta docs/taxonomia.md")
+    faltan = [v["nombre"] for v in c.tax_datos["familias"].values() if v["nombre"] not in texto]
+    return R("fallo" if faltan else "ok", len(c.tax_datos["familias"]) - len(faltan), "familias explicadas", faltan)
+
+
+@comprobacion
+def doc_proceso_datos(c):
+    """docs/arquitectura.md explica cómo se completan los datos de los discos nuevos, los que ya estaban y los de
+    años pasados."""
+    texto = (_leer("docs/arquitectura.md", "") or "").lower()
+    i = texto.find("## cómo se completan los datos")
+    if i < 0:
+        return R("fallo", None, "falta el apartado «Cómo se completan los datos» en docs/arquitectura.md")
+    trozo = texto[i:i + 6000]
+    faltan = [p for p in ("discos nuevos", "ya estaban", "años pasados") if p not in trozo]
+    return R("fallo" if faltan else "ok", None, "nuevos, existentes y años pasados", faltan)
+
+
+def _clave_titulo(t: str) -> str:
+    from .util import clave_nombre
+    return clave_nombre(re.sub(r"\s*[\(\[][^)\]]*[\)\]]", "", t or "")) or clave_nombre(t)
+
+
+@comprobacion
+def famosos_presentes(c):
+    """De los discos conocidos de nuestros géneros (con artículo en las listas «List of AAAA albums» de
+    Wikipedia, que guarda la fase criticas en data/referencia_wikipedia.json), cuántos están en la web."""
+    from .util import clave_nombre
+    ref = _leer(c.rutas.get("referencia_wikipedia", "data/referencia_wikipedia.json"), None)
+    if not ref:
+        return R("sin_datos")
+    pub = _publicados(c)
+    claves = {(clave_nombre(d["artista"]), _clave_titulo(d["titulo"])) for d in pub}
+    por_artista = defaultdict(list)
+    for d in pub:
+        por_artista[clave_nombre(d["artista"])].append(_clave_titulo(d["titulo"]))
+    desc = {(clave_nombre(x.get("artista")), _clave_titulo(x.get("titulo"))): x.get("motivo") for x in c.descartados}
+    hoy = c.hoy.isoformat()
+    nuestros = [x for x in ref.get("discos", []) if x.get("nuestro") and not x.get("ep") and (x.get("fecha") or "") <= hoy]
+    if not nuestros:
+        return R("sin_datos")
+    faltan, explicados = [], []
+    rx_valido = re.compile(c.umb["famosos_motivos_validos"]) if c.umb.get("famosos_motivos_validos") else None
+    for x in nuestros:
+        a, t = clave_nombre(x["artista"]), _clave_titulo(x["titulo"])
+        if (a, t) in claves:
+            continue
+        # «Ei8ht» / «Eight», «Part III» / «Pt. III»: mismo artista y título muy parecido
+        import difflib
+        if any(difflib.SequenceMatcher(None, t, o).ratio() >= 0.8 for o in por_artista.get(a, [])):
+            continue
+        motivo = desc.get((a, t))
+        texto = f"{x['artista']} – {x['titulo']} ({x.get('genero') or 's/g'})" + (f": descartado, {motivo}" if motivo else "")
+        # apartado por una regla del usuario (EP, reedición, recopilatorio, otro idioma…): no es un disco perdido
+        (explicados if motivo and rx_valido and rx_valido.search(motivo) else faltan).append(texto)
+    base = len(nuestros) - len(explicados)
+    pct = round(100 * (base - len(faltan)) / base, 1) if base else None
+    minimo = float(c.umb.get("famosos_min_pct", 95))
+    return R("ok" if pct is not None and pct >= minimo else "fallo", pct,
+             f"{base - len(faltan)} de {base} discos conocidos de nuestros géneros están en la web (mínimo {minimo} %); "
+             f"{len(explicados)} apartados por las reglas (EP, reedición, otro idioma…)", faltan + [f"(regla) {e}" for e in explicados])
+
+
+@comprobacion
+def perdidos_reportados(c):
+    """Los discos que el usuario dijo que faltaban (data/revision_perdidos.csv) están en la web, o tienen apuntada
+    una causa comprobada que lo impide (p. ej. sale después de la última recogida)."""
+    from .util import clave_nombre
+    p = ruta("data/revision_perdidos.csv")
+    if not os.path.exists(p):
+        return R("sin_datos")
+    filas = list(csv.DictReader(open(p, encoding="utf-8")))
+    claves = {(clave_nombre(d["artista"]), _clave_titulo(d["titulo"])) for d in _publicados(c)}
+    faltan, explicados = [], []
+    for f in filas:
+        if (clave_nombre(f["artista"]), _clave_titulo(f["titulo"])) in claves:
+            continue
+        (explicados if (f.get("causa") or "").strip() else faltan).append(
+            f"{f['artista']} – {f['titulo']}" + (f": {f['causa']}" if f.get("causa") else ""))
+    estado = "fallo" if faltan else ("aviso" if explicados else "ok")
+    return R(estado, len(filas) - len(faltan) - len(explicados),
+             f"{len(filas) - len(faltan) - len(explicados)} de {len(filas)} en la web; {len(explicados)} con causa apuntada",
+             faltan + explicados)
+
+
+@comprobacion
+def fama_cobertura(c):
+    """R42: cada disco publicado tiene alguna medida de lo conocido que es (seguidores del artista en Deezer, oyentes
+    en ListenBrainz o reseñas) para ponerlo en su sitio; sin ninguna, quedaría al final aunque fuera famoso."""
+    from .web import senales_fama
+    fama_art = _leer(c.rutas.get("fama_artistas", "data/fama_artistas.json"), None)
+    if not fama_art:
+        return R("sin_datos", detalle="aún no hay data/fama_artistas.json (fase artistas)")
+    pop = _leer(c.rutas.get("popularidad", "data/popularidad.json"), {})
+    pub = _publicados(c)
+    sin = [d for d in pub if not any(v for k, v in senales_fama(d, fama_art, pop).items() if k != "wikipedia")]
+    pct = round(100 * (len(pub) - len(sin)) / len(pub), 1) if pub else None
+    if pct is None:
+        return R("sin_datos")
+    minimo = float(c.umb.get("fama_min_pct", 95))
+    return R("ok" if pct >= minimo else "fallo", pct, f"{len(pub) - len(sin)} de {len(pub)} discos con alguna medida de fama (mínimo {minimo} %)",
+             [f"{d['artista']} – {d['titulo']}" for d in sin])
+
+
+@comprobacion
+def taxonomia_util(c):
+    """R48 (5-dic): la lista de géneros está pensada para discos nuevos: cada subgénero tiene al menos
+    `taxonomia_min_discos_subgenero` discos (si no, no ayuda a filtrar) y ninguna familia pasa de
+    `taxonomia_max_pct_familia` % de los discos (una familia enorme no ayuda a elegir)."""
+    from .simular_taxonomia import _subgeneros_actuales, metricas
+    pub = [d for d in _publicados(c) if d.get("familias")]
+    if not pub:
+        return R("sin_datos")
+    m = metricas([{"subgeneros": d.get("subgeneros") or [], "familias": d.get("familias") or []} for d in pub],
+                 _subgeneros_actuales(c.tax_datos), int(c.umb.get("taxonomia_min_discos_subgenero", 10)),
+                 float(c.umb.get("taxonomia_max_pct_familia", 30)))
+    malos = [f"familia con más del {c.umb.get('taxonomia_max_pct_familia', 30)} %: {f} ({m['familias'][f]} de {len(pub)})" for f in m["grandes"]]
+    malos += [f"subgénero con menos de {c.umb.get('taxonomia_min_discos_subgenero', 10)} discos: {s} ({m['subgeneros'][s]})" for s in m["pocos"]]
+    return R("fallo" if malos else "ok", {"subgeneros_pocos": len(m["pocos"]), "familias_grandes": len(m["grandes"])},
+             f"{len(m['pocos'])} de {m['n_subgeneros']} subgéneros con pocos discos; familias demasiado grandes: "
+             f"{', '.join(m['grandes']) or 'ninguna'} (propuesta en docs/taxonomia-propuesta.md)", malos)
+
+
+@comprobacion
+def trabajo_largo_en_github(c):
+    """P10 (5-dic): las tareas largas no dependen de la sesión. La Action se puede lanzar a mano (también en la rama de
+    trabajo, con modo completa o incremental) y solo publica la web desde main."""
+    p = ruta(".github/workflows/semanal.yml")
+    if not os.path.exists(p):
+        return R("fallo", None, "falta .github/workflows/semanal.yml")
+    with open(p, encoding="utf-8") as f:
+        wf = yaml.safe_load(f)
+    disparadores = wf.get("on") or wf.get(True) or {}
+    malos = []
+    if "workflow_dispatch" not in disparadores:
+        malos.append("no se puede lanzar a mano (workflow_dispatch)")
+    if "refs/heads/main" not in str((wf.get("jobs") or {}).get("publicar", {}).get("if", "")):
+        malos.append("el paso de publicar no se limita a main: lanzarla en la rama publicaría la rama")
+    return R("fallo" if malos else "ok", len(malos), "la Action hace lo largo en cualquier rama y publica solo desde main", malos)
+
+
+@comprobacion
+def estado_al_dia(c):
+    """P11 (5-dic): docs/estado.md dice, sin preguntar a la sesión, cuánto está hecho (%), qué está en marcha, qué falta
+    y cuántos días (data/plan_cierre.yaml). Lo escriben solos el proceso y la validación."""
+    texto = _leer("docs/estado.md", "") or ""
+    faltan = [s for s in ("## Cuánto está hecho", "## En marcha", "## Qué falta para terminar", "Quedan unos") if s not in texto]
+    if not os.path.exists(ruta("data/plan_cierre.yaml")):
+        faltan.append("data/plan_cierre.yaml")
+    return R("fallo" if faltan else "ok", len(faltan), "docs/estado.md con lo hecho, lo que está en marcha y lo que falta", faltan)
 
 
 # ---------------------------------------------------------------- motor
@@ -923,8 +1139,21 @@ def ejecutar() -> dict:
         fases[f] = {"total": len(lista), "ok": len(lista) - len(faltan), "faltan": faltan, "lista": not faltan}
     salida = {"fecha": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "capas": resumen,
               "requisitos": res_req, "comprobaciones": res_comp, "fases": fases,
-              "totales": dict(Counter(v["estado"] for v in res_req.values()))}
+              "totales": dict(Counter(v["estado"] for v in res_req.values())),
+              "peticiones": estado_peticiones(res_req)}
     return salida, c
+
+
+def estado_peticiones(res_req: dict) -> dict:
+    """Estado de cada petición del usuario, calculado con el de sus requisitos (no se escribe a mano)."""
+    pet = _yaml("data/peticiones.yaml") or {}
+    lista = []
+    for p in pet.get("peticiones") or []:
+        faltan = [r for r in p.get("requisitos", []) if res_req.get(r, {}).get("estado") != "ok"]
+        estado = "rechazada" if p.get("rechazada") else ("cumplida" if not faltan else "pendiente")
+        lista.append({"id": p["id"], "mensaje": p["mensaje"], "pide": p["pide"], "estado": estado, "faltan": faltan,
+                      **({"rechazada": p["rechazada"]} if p.get("rechazada") else {})})
+    return {"total": len(lista), **Counter(x["estado"] for x in lista), "lista": lista}
 
 
 def historial(salida: dict, c: Contexto) -> list[str]:
@@ -977,6 +1206,17 @@ def escribir_md(salida: dict, avisos: list[str]) -> str:
             val = r["valor"] if not isinstance(r["valor"], dict) else ", ".join(f"{k} {v}" for k, v in list(r["valor"].items())[:8])
             L.append(f"- {ICONO[r['estado']]} **{n}**: {r['detalle']} — {val}")
             L += [f"    - {e}" for e in r["ejemplos"][:5]]
+    pe = salida.get("peticiones") or {}
+    if pe.get("lista"):
+        L += ["", "## Tus peticiones (`data/peticiones.yaml`)", "",
+              f"**{pe['total']} peticiones** sacadas del chat · cumplidas {pe.get('cumplida', 0)} · pendientes "
+              f"{pe.get('pendiente', 0)} · rechazadas por una regla tuya {pe.get('rechazada', 0)}. El estado sale de "
+              "sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.", "",
+              "| Petición | Mensaje | Qué pediste | Estado | Requisitos que faltan |", "|---|---:|---|---|---|"]
+        icono = {"cumplida": "🟢", "pendiente": "🔴", "rechazada": "⛔"}
+        for x in sorted(pe["lista"], key=lambda x: ({"pendiente": 0, "rechazada": 1, "cumplida": 2}[x["estado"]], x["id"])):
+            L.append(f"| {x['id']} | {x['mensaje'] or '—'} | {x['pide'][:110]} | {icono[x['estado']]} {x['estado']} | "
+                     f"{', '.join(x['faltan']) if x['estado'] == 'pendiente' else (x.get('rechazada', '')[:80] or '—')} |")
     if salida.get("fases"):
         L += ["", "## Fases de la web: ¿se pueden publicar?", "",
               "Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper.validar --fase W2`).", "",
@@ -1001,6 +1241,8 @@ def main(args: list[str] | None = None) -> int:
     guardar_json(ruta("data/validacion.json"), salida, ensure_ascii=False, indent=1)
     with open(ruta("docs/validacion.md"), "w", encoding="utf-8") as f:
         f.write(escribir_md(salida, avisos))
+    from .estado import escribir_sin_fallar
+    escribir_sin_fallar()                    # docs/estado.md: hecho, en marcha y pendiente
     t = salida["totales"]
     print(f"Validación: {sum(t.values())} requisitos · 🟢 {t.get('ok', 0)} · 🟡 {t.get('aviso', 0)} · 🔴 {t.get('fallo', 0)} · "
           f"⚪ {t.get('sin_datos', 0)} · ⚫ {t.get('sin_comprobar', 0)}")

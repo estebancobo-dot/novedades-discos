@@ -59,6 +59,10 @@
 "escuchas": 225,
 "oyentes": 14
 },
+"01686c8e-b905-48ea-ace9-37de17a9635c": {
+"escuchas": 120,
+"oyentes": 39
+},
 "018ef28f-9a83-4963-b751-6ad555bfa873": {
 "escuchas": 14417,
 "oyentes": 1493
@@ -90,6 +94,10 @@
 "0213e96a-7278-473f-85e8-c8e6745a1745": {
 "escuchas": 915,
 "oyentes": 287
+},
+"022900f9-f342-422a-8799-87c531551a79": {
+"escuchas": 107,
+"oyentes": 8
 },
 "0256e8bf-dd1a-4755-ab91-28055648e05a": {
 "escuchas": 2191,
@@ -127,6 +135,10 @@
 "escuchas": 6,
 "oyentes": 2
 },
+"032f84c0-4da2-48ea-b2c7-6c17e87eb9c8": {
+"escuchas": 943,
+"oyentes": 130
+},
 "0375c2ba-edd4-40e4-b856-72e951150c76": {
 "escuchas": 15080,
 "oyentes": 1168
@@ -142,6 +154,10 @@
 "03e6825f-9665-4621-8d72-5fac36688d52": {
 "escuchas": 138,
 "oyentes": 19
+},
+"03ea2dd9-4d45-4b1b-ba7e-1a0d6fb0d113": {
+"escuchas": 651,
+"oyentes": 130
 },
 "03fcd4e5-7663-472a-adbe-9446f31c00c2": {
 "escuchas": 18,
@@ -175,6 +191,10 @@
 "escuchas": 1214,
 "oyentes": 78
 },
+"048eaae9-59e5-4135-b2ca-f528b5827754": {
+"escuchas": 74,
+"oyentes": 22
+},
 "04948698-b2dc-4214-9b8e-0b1211bec4b2": {
 "escuchas": 4,
 "oyentes": 3
@@ -191,6 +211,10 @@
 "escuchas": 3919,
 "oyentes": 611
 },
+"04ebc0ce-2b00-4b5c-9057-d07999cf0af2": {
+"escuchas": 864,
+"oyentes": 222
+},
 "05516078-e27b-4d68-b561-e82ff6a8dcfe": {
 "escuchas": 2102,
 "oyentes": 203
@@ -202,6 +226,10 @@
 "05712a99-991b-48da-bb09-3991b0b07430": {
 "escuchas": 981,
 "oyentes": 159
+},
+"05cd1d85-878a-4ef4-88ca-86d657ce81a1": {
+"escuchas": 168,
+"oyentes": 37
 },
 "05e5f441-f7c7-41a5-a573-0fe844f55099": {
 "escuchas": 161,
@@ -251,6 +279,10 @@
 "escuchas": 3,
 "oyentes": 1
 },
+"06e8594a-cc88-4b45-a5f7-5487fa62747a": {
+"escuchas": 95,
+"oyentes": 25
+},
 "072f2219-f561-4b21-bc8f-6161eb8bcd48": {
 "escuchas": 14,
 "oyentes": 3
@@ -299,6 +331,10 @@
 "escuchas": 40,
 "oyentes": 8
 },
+"07de1d51-bc40-498f-8377-764203be6dc7": {
+"escuchas": 640,
+"oyentes": 121
+},
 "07de8cfe-5ef6-448f-888f-3eeb9d3fb112": {
 "escuchas": 42412,
 "oyentes": 2874
@@ -310,6 +346,10 @@
 "08112a6c-52a7-45bb-a51b-f3eafa16879e": {
 "escuchas": 437,
 "oyentes": 76
+},
+"088efa53-06aa-411e-acda-c54b168c6aa6": {
+"escuchas": 28,
+"oyentes": 2
 },
 "08921ee0-c9f0-4435-adad-89c9ae25be9a": {
 "escuchas": 11552,
@@ -355,6 +395,10 @@
 "escuchas": 405,
 "oyentes": 96
 },
+"0980a2ac-f4eb-4263-bc1b-81764da6cf25": {
+"escuchas": 3836,
+"oyentes": 443
+},
 "098ceaae-fb00-40e1-9afd-464ba4909206": {
 "escuchas": 3915,
 "oyentes": 403
@@ -382,6 +426,10 @@
 "09fa3e3a-8d36-4268-8105-6f71e06213e3": {
 "escuchas": 81,
 "oyentes": 30
+},
+"09fb6b34-169a-4377-985e-f9dc42f502da": {
+"escuchas": 558,
+"oyentes": 65
 },
 "0a1f72ee-1463-4077-8fb3-e1ea3a502505": {
 "escuchas": 365,
@@ -430,6 +478,10 @@
 "0c433ea3-8778-45ea-8120-03ab9d7b0001": {
 "escuchas": 1170,
 "oyentes": 160
+},
+"0c76604f-e9b4-4d5a-8e70-7c07cb695ffe": {
+"escuchas": 5513,
+"oyentes": 533
 },
 "0cc5820e-8402-46db-99f2-7cd6ac75ddec": {
 "escuchas": 2515,
@@ -495,13 +547,29 @@
 "escuchas": 143,
 "oyentes": 25
 },
+"0ec30b20-dfdc-4c34-8028-21b87d6c1c4a": {
+"escuchas": 135,
+"oyentes": 35
+},
 "0ed0f7d1-9bf7-47a9-8819-5c90c0785c5b": {
 "escuchas": 1314,
 "oyentes": 157
 },
+"0f307546-04f7-4ba1-84fc-a8d18b0c8495": {
+"escuchas": 867,
+"oyentes": 145
+},
 "0f5409e7-23e8-453e-b66d-7862bc7591b6": {
 "escuchas": 1307,
 "oyentes": 139
+},
+"0f66dde2-301d-4c70-bd53-6510141ab715": {
+"escuchas": 95,
+"oyentes": 31
+},
+"0f82c884-320e-4f75-b8be-59db65bac51e": {
+"escuchas": 54,
+"oyentes": 18
 },
 "0f9ef7d5-9481-44f4-ad09-9fb7b1abbc2d": {
 "escuchas": 42,
@@ -555,6 +623,10 @@
 "escuchas": 16,
 "oyentes": 6
 },
+"116672ad-95ca-4be3-a5c2-3f040981249f": {
+"escuchas": 450,
+"oyentes": 44
+},
 "119d0bc5-c3c0-48e3-b9a5-435e275fcc80": {
 "escuchas": 181,
 "oyentes": 7
@@ -578,6 +650,10 @@
 "11ef4b88-6c31-4928-9ca6-e0071a386845": {
 "escuchas": 2,
 "oyentes": 2
+},
+"11f5e6eb-bd51-4335-bd39-ad17ba61e92c": {
+"escuchas": 3516,
+"oyentes": 447
 },
 "11fe1a51-e90f-4178-afa9-ad4d08042a38": {
 "escuchas": 75,
@@ -630,6 +706,10 @@
 "12afb6ed-bcb1-4bbc-a767-ac4242f1311e": {
 "escuchas": 898,
 "oyentes": 159
+},
+"12e9159e-483e-48cd-8dc8-da822049929e": {
+"escuchas": 4417,
+"oyentes": 278
 },
 "12eab879-62a6-4302-b8e2-c110666d3f15": {
 "escuchas": 41,
@@ -723,6 +803,10 @@
 "escuchas": 1269,
 "oyentes": 145
 },
+"15497376-20d2-4f0f-ade9-64f882ea11e5": {
+"escuchas": 4,
+"oyentes": 3
+},
 "158e10a7-60da-4017-89cb-2cd9a9e9eb91": {
 "escuchas": 284,
 "oyentes": 37
@@ -739,9 +823,17 @@
 "escuchas": 3523,
 "oyentes": 269
 },
+"15e0cca6-27e1-491b-87bf-5b5ed4922837": {
+"escuchas": 1341,
+"oyentes": 173
+},
 "15e36126-2fd8-4ae9-87fe-51cc8c938c96": {
 "escuchas": 2047,
 "oyentes": 268
+},
+"16091810-6171-441c-b433-a8c7d64e774c": {
+"escuchas": 442,
+"oyentes": 72
 },
 "1628bded-55f2-42f2-b417-4184604948f5": {
 "escuchas": 35,
@@ -754,6 +846,10 @@
 "164f216b-2d07-4fb4-88ae-dc87eff59a00": {
 "escuchas": 16,
 "oyentes": 9
+},
+"1657acb7-e76a-47dc-926b-e0897ba640ef": {
+"escuchas": 116,
+"oyentes": 26
 },
 "16580d7c-cbad-4995-8343-60ffb0392e2d": {
 "escuchas": 340,
@@ -806,6 +902,10 @@
 "17cd6320-2cde-4fd1-8b93-723565c1772d": {
 "escuchas": 143,
 "oyentes": 15
+},
+"17dc8586-ebbc-47f5-908a-b7c42d75dc97": {
+"escuchas": 33,
+"oyentes": 12
 },
 "17f61135-0346-4a83-a281-aa3b6d96681c": {
 "escuchas": 25,
@@ -891,6 +991,10 @@
 "escuchas": 98,
 "oyentes": 55
 },
+"19f36f86-79f0-46bd-8582-eee3d537d5e4": {
+"escuchas": 1281,
+"oyentes": 134
+},
 "1a289153-7142-46ce-b95e-02fd6dfd79af": {
 "escuchas": 5358,
 "oyentes": 707
@@ -966,6 +1070,10 @@
 "1c81b9d1-f549-4fe0-9aa2-9e3900df5aa3": {
 "escuchas": 613,
 "oyentes": 128
+},
+"1cb00ac1-e974-4d54-a62d-f002cbf0dc6b": {
+"escuchas": 1093,
+"oyentes": 76
 },
 "1cb96671-a8f6-411e-9af3-72a758c13636": {
 "escuchas": 183,
@@ -1107,6 +1215,10 @@
 "escuchas": 2748,
 "oyentes": 273
 },
+"1ff22425-45c8-4d4e-906c-d31879d991e7": {
+"escuchas": 511,
+"oyentes": 52
+},
 "1ff5a9d8-446b-48e7-8ad3-8c8a5ae5ee7b": {
 "escuchas": 73,
 "oyentes": 10
@@ -1147,6 +1259,18 @@
 "escuchas": 41,
 "oyentes": 9
 },
+"2113a9c0-21b4-4e03-a91a-1dbc608e21fa": {
+"escuchas": 253,
+"oyentes": 61
+},
+"2114379a-de2d-4d37-99db-cea4f883b249": {
+"escuchas": 53,
+"oyentes": 18
+},
+"21144e5e-29af-4aab-951e-86bc00b91cf9": {
+"escuchas": 85,
+"oyentes": 37
+},
 "21250117-a80a-4468-96ea-3a9342906c51": {
 "escuchas": 10075,
 "oyentes": 915
@@ -1179,6 +1303,10 @@
 "escuchas": 7268,
 "oyentes": 578
 },
+"21924d18-6bce-4a12-8e18-a7df43697131": {
+"escuchas": 102,
+"oyentes": 33
+},
 "219bcead-e8a1-4077-b56f-d97a7bb5cc65": {
 "escuchas": 799,
 "oyentes": 109
@@ -1190,6 +1318,10 @@
 "21ad082e-9661-49a1-95ef-5fa6a00dbcb8": {
 "escuchas": 59,
 "oyentes": 28
+},
+"21bda319-be35-4691-95fc-e4987f8dfab5": {
+"escuchas": 399,
+"oyentes": 87
 },
 "21e2bed8-9b02-4c5d-a27d-608c21f04f17": {
 "escuchas": 426,
@@ -1251,6 +1383,10 @@
 "escuchas": 2,
 "oyentes": 2
 },
+"22bb09ca-f0d9-4d50-8b88-e375b7e047ab": {
+"escuchas": 36,
+"oyentes": 7
+},
 "22bd59b3-7ec2-4fe1-8fda-e1ecb393b96f": {
 "escuchas": 1080,
 "oyentes": 122
@@ -1267,6 +1403,14 @@
 "escuchas": 1,
 "oyentes": 1
 },
+"23334e21-41de-4673-9df3-a3cc90ad7ab8": {
+"escuchas": 430,
+"oyentes": 43
+},
+"23335105-9ab7-4cc2-b398-f5d14969994c": {
+"escuchas": 2459,
+"oyentes": 270
+},
 "23421396-70b6-490b-b712-02b96c76d5a2": {
 "escuchas": 455,
 "oyentes": 90
@@ -1279,9 +1423,17 @@
 "escuchas": 6,
 "oyentes": 3
 },
+"234e869a-610b-4fb3-8896-c621ce9a20cd": {
+"escuchas": 7977,
+"oyentes": 838
+},
 "235b2694-df5e-423e-a12e-7710ac5f4712": {
 "escuchas": 540,
 "oyentes": 224
+},
+"236c05d9-9e34-4160-bbea-665041bd04b6": {
+"escuchas": 4710,
+"oyentes": 612
 },
 "23801649-3bd5-4c21-ae8d-8ec66595fd1b": {
 "escuchas": 107,
@@ -1295,10 +1447,6 @@
 "escuchas": 16,
 "oyentes": 10
 },
-"23c3a0e1-e958-497f-9a5a-f1f5d6ddeec0": {
-"escuchas": 2064,
-"oyentes": 249
-},
 "23d9015c-7e55-4720-bc04-c947268fcee5": {
 "escuchas": 5759,
 "oyentes": 549
@@ -1307,9 +1455,17 @@
 "escuchas": 14549,
 "oyentes": 945
 },
+"240eab4c-73ac-4204-bd51-c7583f7f345a": {
+"escuchas": 55,
+"oyentes": 13
+},
 "240f644c-23db-4cf0-9fcd-5fbb71ca710f": {
 "escuchas": 85,
 "oyentes": 13
+},
+"243481e1-7335-4b4f-84e6-3c581eb9bcc8": {
+"escuchas": 8,
+"oyentes": 8
 },
 "2446b287-cf70-4edd-8c04-2b54748f3d61": {
 "escuchas": 173,
@@ -1331,6 +1487,10 @@
 "escuchas": 624,
 "oyentes": 42
 },
+"249fa93d-9cec-4008-847e-f3d0e04e0c23": {
+"escuchas": 301,
+"oyentes": 28
+},
 "24cef81f-e0c2-4f9f-9342-b0b2c1be0ae8": {
 "escuchas": 1163,
 "oyentes": 161
@@ -1346,6 +1506,10 @@
 "24fc1f0f-cdf5-4820-abc9-dc3c007d7859": {
 "escuchas": 17,
 "oyentes": 7
+},
+"253d43b7-a040-44f8-b156-e6a0f0a5a120": {
+"escuchas": 11849,
+"oyentes": 1158
 },
 "254347a4-9b87-4bd9-8c57-b99bcf71cc93": {
 "escuchas": 534,
@@ -1367,6 +1531,10 @@
 "escuchas": 121,
 "oyentes": 59
 },
+"25b63144-8711-47ba-b989-0a5cde590abc": {
+"escuchas": 107673,
+"oyentes": 5437
+},
 "25b77699-79e9-4f10-b16d-d2d89b37c5e4": {
 "escuchas": 221,
 "oyentes": 15
@@ -1379,6 +1547,10 @@
 "escuchas": 4,
 "oyentes": 2
 },
+"25f821ff-d5b5-4a63-a4e3-cac4ccb73fec": {
+"escuchas": 156,
+"oyentes": 17
+},
 "263acd05-cbdb-422b-9cc1-e8f77d376ee2": {
 "escuchas": 34,
 "oyentes": 11
@@ -1386,6 +1558,10 @@
 "263b5322-8907-45f2-afb0-405a8b5d5f3c": {
 "escuchas": 81,
 "oyentes": 10
+},
+"2655fe82-be81-4d7e-a5ab-3c21900e8129": {
+"escuchas": 18,
+"oyentes": 1
 },
 "265d8e77-c857-4e1b-a24e-6ef5f0d64821": {
 "escuchas": 3069,
@@ -1511,6 +1687,10 @@
 "escuchas": 287,
 "oyentes": 31
 },
+"2933ce36-729e-4745-b648-4bdcb77d0dcb": {
+"escuchas": 1826,
+"oyentes": 329
+},
 "2957f35b-1069-4d1d-acb7-fc352bb8af64": {
 "escuchas": 638,
 "oyentes": 114
@@ -1555,6 +1735,10 @@
 "escuchas": 55,
 "oyentes": 14
 },
+"2a41408c-553c-4ad7-b154-bb2b9797999b": {
+"escuchas": 36,
+"oyentes": 8
+},
 "2a4e1159-5486-4718-91ff-b5c5b571dcb6": {
 "escuchas": 51,
 "oyentes": 6
@@ -1575,6 +1759,10 @@
 "escuchas": 1453,
 "oyentes": 253
 },
+"2a98ffdf-ea60-409f-aaaf-30af61cc904e": {
+"escuchas": 288,
+"oyentes": 10
+},
 "2abab9f6-2489-48df-9895-95f66557e71a": {
 "escuchas": 363,
 "oyentes": 39
@@ -1591,13 +1779,33 @@
 "escuchas": 355,
 "oyentes": 110
 },
+"2b3f1ce2-0c5a-4ffb-8aa9-406bb5bd85fa": {
+"escuchas": 176,
+"oyentes": 41
+},
 "2b94cebf-b45e-4955-a2fb-91b191634317": {
 "escuchas": 1648,
 "oyentes": 137
 },
+"2bc696d1-790f-4921-8c10-b40ce9f6cd3f": {
+"escuchas": 407,
+"oyentes": 91
+},
 "2bc6ce1e-9ce8-49a3-ac6e-dfb1eace630e": {
 "escuchas": 41,
 "oyentes": 13
+},
+"2bde021a-d96e-4e43-b7fd-9f5f438e5235": {
+"escuchas": 54,
+"oyentes": 10
+},
+"2bde36e8-56c6-414c-9a6b-6de5733a9dc2": {
+"escuchas": 33,
+"oyentes": 2
+},
+"2be073f3-16bc-4ea8-aa58-8887690b5bb6": {
+"escuchas": 378,
+"oyentes": 71
 },
 "2c07567b-771e-44cd-93dd-1c267c8cee4a": {
 "escuchas": 7,
@@ -1642,6 +1850,10 @@
 "2d03286a-0aa3-49fc-bfbd-a50cf8360f99": {
 "escuchas": 257,
 "oyentes": 34
+},
+"2d1028c2-6ef6-4f6e-868f-7f27d5f82ed4": {
+"escuchas": 101,
+"oyentes": 18
 },
 "2d1031af-498b-4839-b446-7daaddea78b6": {
 "escuchas": 2228,
@@ -1791,6 +2003,10 @@
 "escuchas": 63,
 "oyentes": 11
 },
+"314c80f4-b629-423e-b7fe-250844e9526f": {
+"escuchas": 67,
+"oyentes": 13
+},
 "319029e5-8254-4411-9595-c066c0841aac": {
 "escuchas": 3040,
 "oyentes": 191
@@ -1823,6 +2039,18 @@
 "escuchas": 3,
 "oyentes": 1
 },
+"325feb7c-9a88-46aa-90d8-9e710c631576": {
+"escuchas": 27,
+"oyentes": 5
+},
+"32815d54-37c0-40f4-b511-bec9b74e3ff7": {
+"escuchas": 1501,
+"oyentes": 272
+},
+"32870e4d-2f9d-4fc3-b50d-336a688d2ab9": {
+"escuchas": 246,
+"oyentes": 36
+},
 "328da104-5721-48e4-86d7-b05edd9dba85": {
 "escuchas": 150,
 "oyentes": 16
@@ -1839,6 +2067,14 @@
 "escuchas": 351,
 "oyentes": 141
 },
+"32ae464d-0af8-4d15-9449-7a20226225a9": {
+"escuchas": 534,
+"oyentes": 106
+},
+"32b15ebc-00b3-45a2-8375-8f88caf82ba0": {
+"escuchas": 38,
+"oyentes": 3
+},
 "32b2768b-7f9a-4e0f-89f4-4394897fd6a6": {
 "escuchas": 13,
 "oyentes": 3
@@ -1847,9 +2083,17 @@
 "escuchas": 1594,
 "oyentes": 184
 },
+"3303b521-6eae-4899-b79d-31970b551f1c": {
+"escuchas": 40,
+"oyentes": 9
+},
 "33384986-2021-43fc-b4ba-b9d55acc2712": {
 "escuchas": 1836,
 "oyentes": 436
+},
+"333e5a8b-d648-4852-a498-537055fedd68": {
+"escuchas": 48,
+"oyentes": 26
 },
 "33426b7f-de89-40d0-bd1c-e9818f0139e4": {
 "escuchas": 318,
@@ -1891,6 +2135,10 @@
 "escuchas": 153,
 "oyentes": 27
 },
+"34c6b8b6-770a-4760-9ab6-24820ea010f8": {
+"escuchas": 502,
+"oyentes": 139
+},
 "34da8a97-36f5-4d5f-945b-a70f1f335b59": {
 "escuchas": 394,
 "oyentes": 50
@@ -1926,6 +2174,10 @@
 "35827722-9c5b-451c-93d3-7b70cee79b15": {
 "escuchas": 34,
 "oyentes": 7
+},
+"3588f64c-f05b-41dc-891b-37b136bc08b5": {
+"escuchas": 658,
+"oyentes": 189
 },
 "358fe7b9-8fbe-4745-8656-ee227aaa8cf0": {
 "escuchas": 454,
@@ -1975,6 +2227,18 @@
 "escuchas": 161,
 "oyentes": 55
 },
+"36972ef6-7906-4acf-a0ac-e04711586074": {
+"escuchas": 7,
+"oyentes": 2
+},
+"36a4c26a-00bb-456e-8335-45dad7bc95e9": {
+"escuchas": 10347,
+"oyentes": 330
+},
+"36a54df2-ca22-4446-84d0-befc2f0c77e8": {
+"escuchas": 6,
+"oyentes": 6
+},
 "36b0b67f-315f-4d3c-92d6-1efd36ad6fd1": {
 "escuchas": 199,
 "oyentes": 7
@@ -2006,6 +2270,10 @@
 "3755f47a-cc07-4f46-aa28-b49fc8b9c8db": {
 "escuchas": 94,
 "oyentes": 24
+},
+"376e58c2-5cb5-40f4-bf9f-4c331568f056": {
+"escuchas": 718,
+"oyentes": 66
 },
 "3771e270-5fc8-438c-bd26-9772170aabb7": {
 "escuchas": 64,
@@ -2039,9 +2307,17 @@
 "escuchas": 462,
 "oyentes": 125
 },
+"37e79334-7d02-4176-9a90-a36c9357d0fb": {
+"escuchas": 2072,
+"oyentes": 208
+},
 "37eac0e5-8719-4283-996c-6ed77831dca6": {
 "escuchas": 306,
 "oyentes": 28
+},
+"37f5adc4-cb7b-4457-acdb-97fd78a3042d": {
+"escuchas": 35,
+"oyentes": 4
 },
 "380ae97c-1f75-46d9-a69a-9bbef4e7e970": {
 "escuchas": 3121,
@@ -2071,6 +2347,10 @@
 "escuchas": 2599,
 "oyentes": 353
 },
+"38e06671-1f78-4cbc-9ff3-37eb18721e8a": {
+"escuchas": 28,
+"oyentes": 18
+},
 "39019e8e-407d-40fd-9dbe-1a341d5bb559": {
 "escuchas": 152,
 "oyentes": 19
@@ -2082,6 +2362,10 @@
 "395e1f0e-a8b6-470c-bc27-2f79670732cf": {
 "escuchas": 79,
 "oyentes": 13
+},
+"3963368f-2950-4823-b926-9f4661ccb287": {
+"escuchas": 18,
+"oyentes": 11
 },
 "39637e03-584c-4b91-9bc0-cbe5a9873437": {
 "escuchas": 149,
@@ -2106,6 +2390,10 @@
 "3a152e22-99c1-408c-9d5f-74fd38608e1a": {
 "escuchas": 492,
 "oyentes": 51
+},
+"3a31004b-7ca2-44c4-9676-dd49188e0ec9": {
+"escuchas": 10,
+"oyentes": 1
 },
 "3a442603-74c7-4797-bfc4-df4242e7713f": {
 "escuchas": 1135,
@@ -2162,6 +2450,10 @@
 "3c0103ad-401e-44bd-bfc4-03ea92f57258": {
 "escuchas": 57,
 "oyentes": 28
+},
+"3c11ff61-1135-45d3-84de-1033fe6156dd": {
+"escuchas": 39,
+"oyentes": 6
 },
 "3c5b7a9c-fd18-46a3-8b75-bf4419df37de": {
 "escuchas": 1284,
@@ -2259,6 +2551,10 @@
 "escuchas": 775,
 "oyentes": 155
 },
+"3f5ce4a8-1649-489a-a72d-f4e898c56952": {
+"escuchas": 508,
+"oyentes": 71
+},
 "3f60d246-cc01-4d0d-a9a0-12562a7eae00": {
 "escuchas": 109,
 "oyentes": 28
@@ -2266,6 +2562,10 @@
 "3f674da3-768e-4033-8d2d-e1544ad168b8": {
 "escuchas": 9,
 "oyentes": 2
+},
+"3f771dcd-3a6d-4b45-ac0b-24b4c3d0291d": {
+"escuchas": 849,
+"oyentes": 96
 },
 "3fd31378-d38e-43b8-a2e8-5a4ff6656776": {
 "escuchas": 4,
@@ -2295,9 +2595,17 @@
 "escuchas": 26047,
 "oyentes": 2647
 },
+"40b689aa-734d-4e00-b229-a992ca88dfaa": {
+"escuchas": 62,
+"oyentes": 7
+},
 "40bda527-763e-4401-9850-7ccc8eeac39a": {
 "escuchas": 1171,
 "oyentes": 257
+},
+"40cccbe0-9ee9-4ad2-98b8-4aef7f507a01": {
+"escuchas": 47,
+"oyentes": 14
 },
 "40e00560-260a-40a9-933b-567b48136a52": {
 "escuchas": 1155,
@@ -2395,9 +2703,17 @@
 "escuchas": 271,
 "oyentes": 29
 },
+"43df210c-d6e2-4f86-b0f4-0ceec79ddff5": {
+"escuchas": 37,
+"oyentes": 15
+},
 "441e441d-f6d7-449a-b6d2-65413620277a": {
 "escuchas": 653,
 "oyentes": 68
+},
+"442377c3-63a9-44fc-a6bf-197d9a896245": {
+"escuchas": 18,
+"oyentes": 3
 },
 "4429fa2d-93d1-4760-803f-034ffe2d22fd": {
 "escuchas": 21,
@@ -2439,9 +2755,17 @@
 "escuchas": 1,
 "oyentes": 1
 },
+"45079544-3314-44e1-933f-c2c1486645e9": {
+"escuchas": 43,
+"oyentes": 25
+},
 "4519275d-8719-4fb9-a068-69918acffc80": {
 "escuchas": 14,
 "oyentes": 2
+},
+"451ef1c8-1daa-48d9-82de-6619a315102b": {
+"escuchas": 159,
+"oyentes": 43
 },
 "452b8c63-c56e-442b-9456-80aebf98ccb0": {
 "escuchas": 4,
@@ -2463,6 +2787,14 @@
 "escuchas": 18,
 "oyentes": 12
 },
+"45841e07-7288-4efd-bdf1-4381d990171a": {
+"escuchas": 686,
+"oyentes": 97
+},
+"45a7bd3c-33b2-4730-a1f4-8b14ab828030": {
+"escuchas": 281,
+"oyentes": 61
+},
 "45acb428-f781-4d4b-8576-a3eccc690a5c": {
 "escuchas": 43,
 "oyentes": 15
@@ -2471,9 +2803,21 @@
 "escuchas": 157,
 "oyentes": 26
 },
+"45f52345-5e4a-4504-b4ea-fd43b3378240": {
+"escuchas": 36,
+"oyentes": 14
+},
+"46205bf4-6bc8-4255-9b66-353de88d0ca7": {
+"escuchas": 1,
+"oyentes": 1
+},
 "46241e81-7d0b-43cb-8e3b-1d145ebaf65a": {
 "escuchas": 49,
 "oyentes": 8
+},
+"465870ef-c05a-4523-8cd2-fb29ca506f33": {
+"escuchas": 590,
+"oyentes": 43
 },
 "46598d49-1762-41f4-a263-3f33a90f1a9d": {
 "escuchas": 250,
@@ -2511,9 +2855,17 @@
 "escuchas": 1,
 "oyentes": 1
 },
+"47230fe6-6417-4ce3-8f4d-687d2ba15461": {
+"escuchas": 3,
+"oyentes": 2
+},
 "47378423-784f-47f5-b6f7-d2e5e7ec0181": {
 "escuchas": 688,
 "oyentes": 80
+},
+"477ac4ca-6e09-4b0e-b399-9ae27d752c79": {
+"escuchas": 1864,
+"oyentes": 235
 },
 "47817906-4a3e-4390-8033-bfda558b8f3d": {
 "escuchas": 3042,
@@ -2535,6 +2887,10 @@
 "escuchas": 265,
 "oyentes": 65
 },
+"48736efd-eff3-476e-9bfb-b488432fe96b": {
+"escuchas": 5,
+"oyentes": 1
+},
 "48a44950-eee6-4248-bed6-bad4d2d69b62": {
 "escuchas": 1613,
 "oyentes": 137
@@ -2547,6 +2903,18 @@
 "escuchas": 16,
 "oyentes": 4
 },
+"48c721ca-ba0a-4eff-bb4d-e7b6baff72e3": {
+"escuchas": 28,
+"oyentes": 6
+},
+"48d018fd-e58c-4cbf-aee5-b005e75fde96": {
+"escuchas": 293,
+"oyentes": 22
+},
+"48e73818-a676-428f-9d87-f49e0d884ed6": {
+"escuchas": 2830,
+"oyentes": 261
+},
 "4909dd96-8448-4d2b-9d99-3ebc100a9b3a": {
 "escuchas": 1945,
 "oyentes": 207
@@ -2554,6 +2922,10 @@
 "49104963-1675-45d3-b04c-a98369c8f7bf": {
 "escuchas": 386,
 "oyentes": 42
+},
+"4922fbfb-3327-4217-8793-5fbebcc321d2": {
+"escuchas": 1793,
+"oyentes": 252
 },
 "49605643-d21b-4352-a043-2e2e38932795": {
 "escuchas": 8,
@@ -2571,6 +2943,14 @@
 "escuchas": 9,
 "oyentes": 4
 },
+"49cf2e47-8b75-40d7-a09c-3ba5573a9910": {
+"escuchas": 2,
+"oyentes": 1
+},
+"49e2c0e8-88e0-4282-ab92-0d1e51085b52": {
+"escuchas": 913,
+"oyentes": 242
+},
 "49f1085e-c620-43b7-b1f1-c0a9413ace97": {
 "escuchas": 1535,
 "oyentes": 157
@@ -2578,6 +2958,10 @@
 "49fb57e4-1d26-4315-82d3-fcb90779772b": {
 "escuchas": 3053,
 "oyentes": 223
+},
+"4a13cdc6-a985-4375-bee4-4789a74bb1c7": {
+"escuchas": 22,
+"oyentes": 7
 },
 "4a340f25-f3ef-42c2-a3e0-4e295a834461": {
 "escuchas": 179,
@@ -2607,6 +2991,10 @@
 "escuchas": 758,
 "oyentes": 123
 },
+"4aa08f5c-bb74-48df-b2bd-2e639bbcfe46": {
+"escuchas": 438,
+"oyentes": 74
+},
 "4aaa4921-ea51-400c-bde7-271209ca54c5": {
 "escuchas": 144,
 "oyentes": 20
@@ -2622,6 +3010,10 @@
 "4acf7a35-944a-4361-b37c-69c38fe03ed8": {
 "escuchas": 2758,
 "oyentes": 291
+},
+"4ae4b2cb-af27-46b7-b2bb-94d86f5342ba": {
+"escuchas": 31,
+"oyentes": 6
 },
 "4ae56c16-a820-4157-b02c-0358425a1b6a": {
 "escuchas": 8,
@@ -2651,9 +3043,17 @@
 "escuchas": 259,
 "oyentes": 106
 },
+"4c179227-9d61-47f7-b2af-4fa9b94c3d75": {
+"escuchas": 1607,
+"oyentes": 185
+},
 "4c190842-93cc-40fe-b39b-035a06ffbb4c": {
 "escuchas": 44,
 "oyentes": 11
+},
+"4c1a18ba-6236-4f75-af16-cb9c3a683cc4": {
+"escuchas": 28,
+"oyentes": 6
 },
 "4c379675-b7c0-41ae-a613-e5519dee7de4": {
 "escuchas": 2090,
@@ -2691,6 +3091,10 @@
 "escuchas": 1633,
 "oyentes": 199
 },
+"4c8478be-aab4-4f1c-a19e-2d41d35617a9": {
+"escuchas": 11,
+"oyentes": 2
+},
 "4c88fc9d-6c57-4dab-86c1-b749c31e5642": {
 "escuchas": 11,
 "oyentes": 3
@@ -2715,6 +3119,10 @@
 "escuchas": 25,
 "oyentes": 7
 },
+"4d125e8d-e0a3-407d-989e-a6b79e65d77c": {
+"escuchas": 498,
+"oyentes": 58
+},
 "4d20f89c-27d0-4e91-9c32-6ceb6b274042": {
 "escuchas": 995,
 "oyentes": 152
@@ -2722,6 +3130,14 @@
 "4d5d1023-3829-46e4-8930-dcfef1e69a3c": {
 "escuchas": 1079,
 "oyentes": 195
+},
+"4d78aeb2-2b9e-4d75-972d-805cc03f515d": {
+"escuchas": 680,
+"oyentes": 96
+},
+"4d931e2e-648d-48e4-a4f4-6501d8417125": {
+"escuchas": 17,
+"oyentes": 6
 },
 "4d992eaa-46e5-4df2-bee0-6f8dde25b085": {
 "escuchas": 1506,
@@ -2743,9 +3159,21 @@
 "escuchas": 66,
 "oyentes": 8
 },
+"4e09e525-5025-4af4-a6e4-495cf12e20cf": {
+"escuchas": 2635,
+"oyentes": 179
+},
 "4e0b36f2-d38a-4319-80d3-5194a7cd029d": {
 "escuchas": 405,
 "oyentes": 65
+},
+"4e269b17-c8ea-425e-8d03-1eec61868f7d": {
+"escuchas": 19,
+"oyentes": 3
+},
+"4e3fa06e-cf08-486a-8300-72e4e3dfd4a1": {
+"escuchas": 1534,
+"oyentes": 143
 },
 "4e554943-96d5-423c-88ac-8d4ae03ce014": {
 "escuchas": 331,
@@ -2767,6 +3195,10 @@
 "escuchas": 226,
 "oyentes": 26
 },
+"4eac010b-38a4-41b6-9d31-6b14121f6c9b": {
+"escuchas": 631,
+"oyentes": 32
+},
 "4ed69a4d-510e-418f-b45b-14cd2110a1ac": {
 "escuchas": 765,
 "oyentes": 118
@@ -2778,6 +3210,10 @@
 "4efeedff-9031-4f36-a280-1c14d914ca17": {
 "escuchas": 903,
 "oyentes": 138
+},
+"4f3da476-056b-49b9-a611-288322df4e08": {
+"escuchas": 1,
+"oyentes": 1
 },
 "4f970687-42ff-4030-be7e-aa5298e3e52e": {
 "escuchas": 55,
@@ -2795,6 +3231,14 @@
 "escuchas": 74,
 "oyentes": 19
 },
+"4fd51b3f-0fbd-47c0-9512-cd0aee39f57b": {
+"escuchas": 76,
+"oyentes": 16
+},
+"4fd6a903-cbd8-4cbe-8789-645137ac43da": {
+"escuchas": 10,
+"oyentes": 1
+},
 "50051674-45d3-4716-af46-975752cbbac7": {
 "escuchas": 6,
 "oyentes": 2
@@ -2810,6 +3254,10 @@
 "502bc590-24f7-4deb-8fe8-3d34ead517c6": {
 "escuchas": 398,
 "oyentes": 43
+},
+"5042635b-81ec-4d58-a7c5-44dbfc142cb9": {
+"escuchas": 40,
+"oyentes": 10
 },
 "5042f653-e897-410e-b0a7-b0d42f949ac8": {
 "escuchas": 58,
@@ -2871,6 +3319,10 @@
 "escuchas": 49,
 "oyentes": 11
 },
+"51aa0b26-5453-40d8-9023-2a931b6d9260": {
+"escuchas": 209,
+"oyentes": 31
+},
 "51b05854-921a-459e-ac3f-aa70220c192f": {
 "escuchas": 24,
 "oyentes": 12
@@ -2903,9 +3355,17 @@
 "escuchas": 61,
 "oyentes": 17
 },
+"524bac42-b0fa-4457-ade5-e6f894b45a1a": {
+"escuchas": 535,
+"oyentes": 87
+},
 "52783369-5be9-4449-9c49-977e638ee5a5": {
 "escuchas": 2227,
 "oyentes": 179
+},
+"52a4b6f3-fd27-4ebb-a5f1-f20750055e9f": {
+"escuchas": 879,
+"oyentes": 89
 },
 "52d84c5b-4fb7-4b0c-a6a8-43c2970e3630": {
 "escuchas": 82,
@@ -2931,6 +3391,14 @@
 "escuchas": 651,
 "oyentes": 74
 },
+"53a91ceb-c11b-4c2d-a584-9023ab1d65fc": {
+"escuchas": 198,
+"oyentes": 20
+},
+"53d350a2-4612-4ccf-99bb-8ece7855a1e5": {
+"escuchas": 106,
+"oyentes": 13
+},
 "53d6d985-6bf3-4dc1-83d5-327a0cb74769": {
 "escuchas": 415,
 "oyentes": 36
@@ -2938,6 +3406,10 @@
 "5406772e-afff-4185-bbd3-4329c4ecce26": {
 "escuchas": 53,
 "oyentes": 10
+},
+"5407bfe7-c876-49d1-b268-f1ffbd2baf1b": {
+"escuchas": 764,
+"oyentes": 32
 },
 "546aa3c3-d369-4fcf-93a2-a4407da27a89": {
 "escuchas": 108,
@@ -2954,6 +3426,10 @@
 "54e85d75-ae18-4996-b160-61bf2bafc715": {
 "escuchas": 447,
 "oyentes": 95
+},
+"54f3282a-9355-4d27-a86d-8045b00f584c": {
+"escuchas": 136,
+"oyentes": 19
 },
 "55467a76-63f5-4618-a2d9-69a51493ef2b": {
 "escuchas": 63,
@@ -3019,6 +3495,10 @@
 "escuchas": 717,
 "oyentes": 157
 },
+"56701d6b-06f8-4e0b-afee-c60ee7de8516": {
+"escuchas": 3520,
+"oyentes": 391
+},
 "56917127-342e-4c30-9ac9-db37fdd2f60e": {
 "escuchas": 497,
 "oyentes": 31
@@ -3035,9 +3515,17 @@
 "escuchas": 221,
 "oyentes": 22
 },
+"56e28982-ea12-4596-a0e3-574c9af2fb0c": {
+"escuchas": 1223,
+"oyentes": 197
+},
 "56f0b3cc-bf65-4490-815e-5e849684f55b": {
 "escuchas": 1347,
 "oyentes": 246
+},
+"572e2e67-0179-4897-a6c1-f9c4def89d4e": {
+"escuchas": 247,
+"oyentes": 116
 },
 "5741944a-7e8b-436e-a140-f0df4605b35d": {
 "escuchas": 19,
@@ -3087,6 +3575,10 @@
 "escuchas": 1323,
 "oyentes": 264
 },
+"58084ed7-23a8-43de-b35f-8b105b2017df": {
+"escuchas": 1362,
+"oyentes": 248
+},
 "580b7c85-e72c-4e2e-accb-286c18c60de2": {
 "escuchas": 15022,
 "oyentes": 980
@@ -3099,6 +3591,10 @@
 "escuchas": 5,
 "oyentes": 4
 },
+"583ff74b-744a-40be-8d39-4b87913239ca": {
+"escuchas": 849,
+"oyentes": 109
+},
 "584c9a0e-ea91-46aa-90a2-4ae7d01bcdb8": {
 "escuchas": 377,
 "oyentes": 98
@@ -3110,6 +3606,10 @@
 "587890dc-1016-40b6-866c-2bd434c6e780": {
 "escuchas": 170,
 "oyentes": 77
+},
+"588181e2-722e-497a-96fa-2160654d346b": {
+"escuchas": 707,
+"oyentes": 113
 },
 "588da281-6fec-49f0-8985-9c4ffcf3f5aa": {
 "escuchas": 1,
@@ -3158,6 +3658,14 @@
 "597bcce2-5e06-4753-9f8b-822d058a174c": {
 "escuchas": 3145,
 "oyentes": 297
+},
+"598c9c3f-c183-4275-8595-fcbccc256d2f": {
+"escuchas": 1008,
+"oyentes": 191
+},
+"598faa89-a149-4a3f-988c-d66ea4e1171a": {
+"escuchas": 455,
+"oyentes": 63
 },
 "59beeb63-6366-4cb3-b24f-1bd5c1f0d843": {
 "escuchas": 1,
@@ -3226,6 +3734,10 @@
 "5bc9e45a-6c2f-454f-acca-f063f99b40c6": {
 "escuchas": 126,
 "oyentes": 42
+},
+"5bcfb646-1742-40ad-b0bc-cfe0e699c918": {
+"escuchas": 124,
+"oyentes": 48
 },
 "5bf554ab-33cb-4a0b-97f5-3b3857886fc9": {
 "escuchas": 9317,
@@ -3299,9 +3811,17 @@
 "escuchas": 2,
 "oyentes": 2
 },
+"5dc75326-e31e-4634-8d1e-1f12311977b1": {
+"escuchas": 157,
+"oyentes": 17
+},
 "5dcd5b61-ad0e-44b5-9306-365845cd4df4": {
 "escuchas": 95,
 "oyentes": 32
+},
+"5e01f8ee-db39-44fe-986b-f1944ae4756e": {
+"escuchas": 1577,
+"oyentes": 274
 },
 "5e04b92a-1309-4943-b146-eba3251ed509": {
 "escuchas": 33,
@@ -3335,9 +3855,21 @@
 "escuchas": 92,
 "oyentes": 21
 },
+"5ea0b0f9-645e-4680-9249-c308f7d7ecca": {
+"escuchas": 59,
+"oyentes": 8
+},
+"5ef6f944-f322-4cab-aad3-6687e135dc80": {
+"escuchas": 212,
+"oyentes": 19
+},
 "5f03982a-2c03-4b40-bcee-56dee4a681e3": {
 "escuchas": 33,
 "oyentes": 8
+},
+"5f5fb088-7ae4-4952-b91b-942db3d20d41": {
+"escuchas": 628,
+"oyentes": 63
 },
 "5f7f5ebb-b138-45e7-80fc-070e8399369d": {
 "escuchas": 837,
@@ -3355,13 +3887,25 @@
 "escuchas": 505,
 "oyentes": 60
 },
+"5fee8634-4bf9-4953-9265-db31342463c8": {
+"escuchas": 7,
+"oyentes": 3
+},
 "6006701e-8238-4f82-99f3-a5a596b6af34": {
 "escuchas": 296,
 "oyentes": 72
 },
+"60144bbc-c5bb-4e7a-8cd8-2afc9c7bd337": {
+"escuchas": 2,
+"oyentes": 1
+},
 "60306f52-4067-4048-baf3-b72198b83328": {
 "escuchas": 142,
 "oyentes": 24
+},
+"6037c0c6-628c-4c1a-b205-28edb76b554b": {
+"escuchas": 810,
+"oyentes": 64
 },
 "603e81d8-8050-4656-97b9-6e3b60a79c2d": {
 "escuchas": 17,
@@ -3439,6 +3983,10 @@
 "escuchas": 1372,
 "oyentes": 110
 },
+"61fb1f41-bb71-4d92-951c-7f4a8600312c": {
+"escuchas": 48,
+"oyentes": 10
+},
 "6242cea9-aa4d-4aca-9e67-e13b296d76d4": {
 "escuchas": 33,
 "oyentes": 8
@@ -3475,6 +4023,10 @@
 "escuchas": 10872,
 "oyentes": 855
 },
+"6330a9e9-b010-42ea-9e5e-efedb6bf2bbd": {
+"escuchas": 180,
+"oyentes": 38
+},
 "636861dd-44b5-4301-9c3c-b8def2ea7499": {
 "escuchas": 408,
 "oyentes": 104
@@ -3482,6 +4034,10 @@
 "637dde42-2859-49b3-ab11-4d9a34012602": {
 "escuchas": 102,
 "oyentes": 25
+},
+"638b9e3b-0042-40eb-ad62-f7152d0a95d3": {
+"escuchas": 13,
+"oyentes": 3
 },
 "63a095a6-e55e-4f47-874d-490ec5f6e490": {
 "escuchas": 605,
@@ -3491,9 +4047,17 @@
 "escuchas": 33202,
 "oyentes": 1071
 },
+"63bc7637-2441-453b-b1fb-1177c47480ab": {
+"escuchas": 557,
+"oyentes": 73
+},
 "63c79ebc-aa08-4e79-b6a8-081d66d91fcd": {
 "escuchas": 97,
 "oyentes": 4
+},
+"63ddc5e9-fa2a-4fbf-9c8d-c0a3881ecb34": {
+"escuchas": 230,
+"oyentes": 27
 },
 "63e084e2-8b6c-4b93-9b60-9d2b21596e4b": {
 "escuchas": 4474,
@@ -3513,6 +4077,10 @@
 },
 "6446e7fa-d0d7-446d-9949-b5a3ca3dd475": {
 "escuchas": 224,
+"oyentes": 45
+},
+"64727e34-1f63-41ed-9693-092f890e4675": {
+"escuchas": 691,
 "oyentes": 45
 },
 "64872f1d-21f6-4a47-8932-09b408d7c2bd": {
@@ -3563,6 +4131,10 @@
 "escuchas": 81,
 "oyentes": 22
 },
+"65db19c7-b349-4d92-95fa-11acf2ccca90": {
+"escuchas": 242,
+"oyentes": 45
+},
 "65dfd7cf-cff5-4cac-8224-1d6811b86fa3": {
 "escuchas": 7,
 "oyentes": 1
@@ -3570,6 +4142,10 @@
 "65e72e8a-36d4-4a6b-a411-3904a9943d71": {
 "escuchas": 3267,
 "oyentes": 513
+},
+"65f28424-7bcc-4557-9c89-501363b57413": {
+"escuchas": 68,
+"oyentes": 10
 },
 "65fc063a-0de9-4c68-a1a5-5462cdbe614e": {
 "escuchas": 219,
@@ -3583,9 +4159,17 @@
 "escuchas": 23682,
 "oyentes": 1229
 },
+"662fe1f9-ddc9-463c-a8e3-5010955c3a73": {
+"escuchas": 77,
+"oyentes": 20
+},
 "663bfc5e-59e3-4c7d-a75c-ea2de4a0152a": {
 "escuchas": 130,
 "oyentes": 50
+},
+"664572d1-3c77-4573-8fef-c7439c8df36c": {
+"escuchas": 1243,
+"oyentes": 170
 },
 "66567534-5419-42da-9e01-f860c7299925": {
 "escuchas": 261,
@@ -3614,6 +4198,18 @@
 "6733a1b9-037b-4113-9ca6-bc7f31b3c5e0": {
 "escuchas": 206,
 "oyentes": 94
+},
+"67364b44-71db-40be-ab59-d72483fc54d7": {
+"escuchas": 277,
+"oyentes": 26
+},
+"675d365d-c456-4907-a1de-6e75db352966": {
+"escuchas": 1578,
+"oyentes": 225
+},
+"676cda8e-d618-4f17-b821-8f9dc07ecee0": {
+"escuchas": 4835,
+"oyentes": 486
 },
 "6770108e-1f45-490d-9d24-8c1cace94eaf": {
 "escuchas": 739,
@@ -3675,9 +4271,17 @@
 "escuchas": 139,
 "oyentes": 21
 },
+"694e809d-8dd4-498f-a314-774be5d2ebe6": {
+"escuchas": 476,
+"oyentes": 65
+},
 "69719cb3-5d98-47de-b184-73798d42b90d": {
 "escuchas": 10,
 "oyentes": 2
+},
+"6979f223-6f0c-4efa-95a8-f2ec51f788b9": {
+"escuchas": 272,
+"oyentes": 83
 },
 "697eeefc-9495-4813-a677-51aca498b72d": {
 "escuchas": 405,
@@ -3703,6 +4307,10 @@
 "escuchas": 6,
 "oyentes": 1
 },
+"69eacd91-112a-4fc6-942a-eed7d5fb8cf4": {
+"escuchas": 1,
+"oyentes": 1
+},
 "6a33b5d7-6853-43aa-91eb-35757d1ef490": {
 "escuchas": 3078,
 "oyentes": 287
@@ -3714,6 +4322,10 @@
 "6a5bdd37-3c3e-41f9-8179-785a423125ba": {
 "escuchas": 3,
 "oyentes": 2
+},
+"6a7433de-3515-4e4b-ac64-9cac43bb4875": {
+"escuchas": 714,
+"oyentes": 42
 },
 "6a7eece5-f88c-4fbe-975d-eb8466bb1f5b": {
 "escuchas": 29,
@@ -3758,6 +4370,10 @@
 "6bb975e6-7289-443d-99b8-8e19c35ee92e": {
 "escuchas": 10170,
 "oyentes": 1019
+},
+"6bdcbecd-890b-4384-947c-5de57a52bef9": {
+"escuchas": 787,
+"oyentes": 135
 },
 "6bdeca29-33be-493e-932a-3b0f148c8bf7": {
 "escuchas": 18,
@@ -3859,9 +4475,17 @@
 "escuchas": 59,
 "oyentes": 16
 },
+"6f371e8c-f0aa-4fc5-a086-b802bb4e2304": {
+"escuchas": 11,
+"oyentes": 3
+},
 "6f8d5d62-6ff6-4eac-8b8e-2a7c8e557079": {
 "escuchas": 2734,
 "oyentes": 332
+},
+"6fb078cd-535f-4bed-ac0b-8ba4799cd510": {
+"escuchas": 196,
+"oyentes": 42
 },
 "702d057b-d3cf-452a-80b9-a12f0ce69739": {
 "escuchas": 241,
@@ -3891,6 +4515,10 @@
 "escuchas": 627,
 "oyentes": 111
 },
+"70bb121d-fcc4-4279-9b6c-71929daffc21": {
+"escuchas": 47,
+"oyentes": 7
+},
 "70d27148-b320-4eba-8384-a58aa701889c": {
 "escuchas": 1939,
 "oyentes": 278
@@ -3907,9 +4535,17 @@
 "escuchas": 872,
 "oyentes": 145
 },
+"71171937-6c51-446a-a8fb-6fd5afaa4f50": {
+"escuchas": 60,
+"oyentes": 8
+},
 "711f0d00-ed58-41b4-98ea-363e5054f5e5": {
 "escuchas": 21,
 "oyentes": 2
+},
+"714041a6-2312-4944-827d-e8cb1f386fa9": {
+"escuchas": 426,
+"oyentes": 57
 },
 "717c7b32-7164-437a-8b5e-b12cbc9ccbd3": {
 "escuchas": 42,
@@ -3927,6 +4563,10 @@
 "escuchas": 36,
 "oyentes": 6
 },
+"71d18db0-6a9d-437c-b860-b8d7deef749a": {
+"escuchas": 37,
+"oyentes": 3
+},
 "71dd843f-6cc3-4a24-a5c4-a7eaf3d193e1": {
 "escuchas": 49,
 "oyentes": 16
@@ -3934,6 +4574,10 @@
 "7214ca8f-fe1d-4db2-974a-eef5536e5cc2": {
 "escuchas": 3385,
 "oyentes": 654
+},
+"7250b70b-d852-466b-8e30-60dc5769839e": {
+"escuchas": 888,
+"oyentes": 128
 },
 "72620a9e-f7a7-425e-89cd-4607f4a41cd1": {
 "escuchas": 1537,
@@ -3958,6 +4602,10 @@
 "72d19750-92f2-422b-963b-7aec0f6f9aa8": {
 "escuchas": 2,
 "oyentes": 2
+},
+"72febf7b-9a58-4c51-b0b2-40f7ffd4e4b0": {
+"escuchas": 483,
+"oyentes": 126
 },
 "730de659-64d7-4a9a-a616-78e7047070bb": {
 "escuchas": 117,
@@ -3991,6 +4639,10 @@
 "escuchas": 6,
 "oyentes": 5
 },
+"73ff5763-afda-48ba-9c71-36635c5257df": {
+"escuchas": 29,
+"oyentes": 8
+},
 "744372c3-6396-4994-b09b-b24a4d7ea358": {
 "escuchas": 561,
 "oyentes": 165
@@ -4002,6 +4654,10 @@
 "745fbdbd-7312-4235-b1ea-93ba080b57b3": {
 "escuchas": 224,
 "oyentes": 36
+},
+"747846d8-eb67-47dc-a192-b787f8841c1e": {
+"escuchas": 46,
+"oyentes": 16
 },
 "749bc391-4b16-4f33-a99f-9979db8b1922": {
 "escuchas": 102,
@@ -4035,6 +4691,10 @@
 "escuchas": 2664,
 "oyentes": 312
 },
+"7553de08-fd70-4799-a08a-a25c1efca8bc": {
+"escuchas": 179,
+"oyentes": 48
+},
 "7569d6b0-7018-4ccb-b438-b552363b06d8": {
 "escuchas": 7,
 "oyentes": 3
@@ -4042,6 +4702,10 @@
 "75897a68-eeb9-4798-909e-00f5e6b73cae": {
 "escuchas": 6,
 "oyentes": 2
+},
+"7593d518-a1e4-4538-974d-767540fc8356": {
+"escuchas": 673,
+"oyentes": 109
 },
 "75bb61ac-b69f-4ae8-a5fd-f4e17f63ad02": {
 "escuchas": 414,
@@ -4167,6 +4831,10 @@
 "escuchas": 1403,
 "oyentes": 246
 },
+"798d0e15-4758-4d0a-bc8b-da925a23a7f5": {
+"escuchas": 2155,
+"oyentes": 199
+},
 "79a555ac-f5e9-463e-9cf5-3a2ea973b692": {
 "escuchas": 58,
 "oyentes": 9
@@ -4190,6 +4858,10 @@
 "7a78980e-0e2a-4bd3-bc1c-e85d87e028ee": {
 "escuchas": 865,
 "oyentes": 121
+},
+"7a91974d-ff93-4092-967c-e69a3665a821": {
+"escuchas": 3270,
+"oyentes": 159
 },
 "7a935c83-a709-4886-8c84-a576e3683cbe": {
 "escuchas": 5081,
@@ -4242,6 +4914,10 @@
 "7c737119-0944-4c02-a838-afe183d08899": {
 "escuchas": 433,
 "oyentes": 121
+},
+"7c7909ef-759c-468b-a07c-2122d30dae0b": {
+"escuchas": 468,
+"oyentes": 104
 },
 "7c7d99b0-810a-458d-889c-5a566391a389": {
 "escuchas": 1169,
@@ -4319,6 +4995,10 @@
 "escuchas": 1,
 "oyentes": 1
 },
+"7f405142-b4ef-441c-a91d-d07d0cab1eea": {
+"escuchas": 104,
+"oyentes": 7
+},
 "7f59f410-6555-416b-806d-d4a661e9f253": {
 "escuchas": 817,
 "oyentes": 104
@@ -4347,6 +5027,10 @@
 "escuchas": 732,
 "oyentes": 92
 },
+"804781a1-4565-4bdd-8d62-e0f8a3cb6b19": {
+"escuchas": 16,
+"oyentes": 4
+},
 "804c4db2-be88-475c-9eb7-7ad7cc590f3f": {
 "escuchas": 3215,
 "oyentes": 345
@@ -4362,6 +5046,10 @@
 "80a45886-7bfc-4d52-824b-02d7fa94e0e1": {
 "escuchas": 12697,
 "oyentes": 857
+},
+"80f1ad04-463a-41de-b15e-8ce6048619ba": {
+"escuchas": 663,
+"oyentes": 88
 },
 "811ce8bf-30b5-478d-abbc-185acd6d3e0c": {
 "escuchas": 71648,
@@ -4455,6 +5143,10 @@
 "escuchas": 293,
 "oyentes": 4
 },
+"834af5cf-afa5-488d-b7a1-137e0ab00450": {
+"escuchas": 7,
+"oyentes": 1
+},
 "8371c099-b807-474a-af3c-a5365d4ebb43": {
 "escuchas": 741,
 "oyentes": 87
@@ -4523,9 +5215,17 @@
 "escuchas": 4579,
 "oyentes": 437
 },
+"8483a4b2-dd46-45f4-b16b-4a40372e320f": {
+"escuchas": 549,
+"oyentes": 35
+},
 "849bac04-a22c-4647-b086-59b64096bca3": {
 "escuchas": 4787,
 "oyentes": 435
+},
+"84bf4091-f4b4-464d-911d-c1d096c870ba": {
+"escuchas": 811,
+"oyentes": 257
 },
 "84bf95c1-f2d4-4d6b-aafb-90d6c043a240": {
 "escuchas": 54,
@@ -4595,6 +5295,10 @@
 "escuchas": 258,
 "oyentes": 40
 },
+"866ea635-4b92-4101-9e42-759701298c7f": {
+"escuchas": 452,
+"oyentes": 58
+},
 "8676b232-108c-4229-be09-f1b09b0ec5f6": {
 "escuchas": 60282,
 "oyentes": 3847
@@ -4631,6 +5335,10 @@
 "escuchas": 175,
 "oyentes": 22
 },
+"870d2b05-dbba-4b81-8811-50f87f9db41a": {
+"escuchas": 308,
+"oyentes": 33
+},
 "8719b661-efa5-48af-ae0a-d6eb5d17775c": {
 "escuchas": 319,
 "oyentes": 37
@@ -4650,6 +5358,10 @@
 "875f341a-5605-41a8-8780-f20dc58d0874": {
 "escuchas": 733,
 "oyentes": 61
+},
+"8765db58-fba9-48e2-a2e7-7cf10f91952b": {
+"escuchas": 1,
+"oyentes": 1
 },
 "877871d8-9cfd-4c8d-b540-cabb2dfd0f26": {
 "escuchas": 176,
@@ -4674,6 +5386,14 @@
 "87fcb76d-a006-4d1b-bb2a-1d80b003dba3": {
 "escuchas": 77,
 "oyentes": 16
+},
+"8820ae90-4dd2-4ccd-89c2-f5abc4593833": {
+"escuchas": 379,
+"oyentes": 127
+},
+"8829c66c-d421-4f23-b5a7-f9ebd8de7c42": {
+"escuchas": 379,
+"oyentes": 75
 },
 "885619e4-3549-4d65-b04f-cdf2ef23d387": {
 "escuchas": 579,
@@ -4723,13 +5443,29 @@
 "escuchas": 1336,
 "oyentes": 215
 },
+"890f0256-c08e-450d-9593-212fb6340e96": {
+"escuchas": 416,
+"oyentes": 96
+},
+"89354dc2-953d-4406-a608-ee5d2e9c0970": {
+"escuchas": 733,
+"oyentes": 166
+},
 "895d432b-4fe9-4a12-a015-9ea1c6f400b1": {
 "escuchas": 734,
 "oyentes": 82
 },
+"89b231e5-7507-4e9e-9a04-ce443bfd95d0": {
+"escuchas": 156,
+"oyentes": 24
+},
 "89b67ca1-b407-4fb8-8ab7-bc73356f3772": {
 "escuchas": 409,
 "oyentes": 53
+},
+"89bfcbd4-dd88-4af5-b593-bbd7f7820714": {
+"escuchas": 688,
+"oyentes": 76
 },
 "89d6234a-864e-4706-8d96-463c4fb07bec": {
 "escuchas": 56,
@@ -4759,6 +5495,10 @@
 "escuchas": 145,
 "oyentes": 37
 },
+"8a4afb38-b05f-492b-a735-f7fedb736adb": {
+"escuchas": 1,
+"oyentes": 1
+},
 "8a4bb0f5-0f1d-4029-8cdf-3e9559d52064": {
 "escuchas": 1388,
 "oyentes": 147
@@ -4778,6 +5518,10 @@
 "8ac92b2c-57e7-4e61-a10c-02cb1ec804ba": {
 "escuchas": 874,
 "oyentes": 148
+},
+"8ac97e74-cf15-4afe-82c1-bb08292f1574": {
+"escuchas": 390,
+"oyentes": 67
 },
 "8adaf59c-2e0b-484d-b2f2-b58fb30c6078": {
 "escuchas": 44,
@@ -4815,6 +5559,10 @@
 "escuchas": 71,
 "oyentes": 9
 },
+"8c3d9a00-d94e-4724-a02a-4e68c2fba63e": {
+"escuchas": 466,
+"oyentes": 117
+},
 "8c5b7320-b1c6-42e3-bb33-8a94dbfc5bcc": {
 "escuchas": 1672,
 "oyentes": 240
@@ -4843,6 +5591,10 @@
 "escuchas": 185,
 "oyentes": 25
 },
+"8cd9bf9c-b160-488e-b253-99e5b50c0445": {
+"escuchas": 149,
+"oyentes": 15
+},
 "8d02e3b3-ee28-4d51-be85-682a2e3b1da4": {
 "escuchas": 2,
 "oyentes": 2
@@ -4863,6 +5615,10 @@
 "escuchas": 3683,
 "oyentes": 172
 },
+"8e11ff4a-fb34-4109-a998-d770355e37bb": {
+"escuchas": 144,
+"oyentes": 23
+},
 "8e1a7419-c807-4114-ac0e-24e34947406e": {
 "escuchas": 573,
 "oyentes": 46
@@ -4875,6 +5631,10 @@
 "escuchas": 547,
 "oyentes": 12
 },
+"8e67b95d-6a62-46ef-a5d6-1e813e2d4929": {
+"escuchas": 63,
+"oyentes": 9
+},
 "8e6e9a95-069a-43e3-a79f-00d2838cd891": {
 "escuchas": 162,
 "oyentes": 41
@@ -4883,9 +5643,21 @@
 "escuchas": 870,
 "oyentes": 100
 },
+"8e963165-2f70-40f3-980a-847610339f10": {
+"escuchas": 157,
+"oyentes": 12
+},
+"8e9e1833-072c-4dc2-a313-7b0a2569c376": {
+"escuchas": 6,
+"oyentes": 6
+},
 "8ea4e9cf-24f4-4440-898f-24718796e74c": {
 "escuchas": 56,
 "oyentes": 8
+},
+"8ea73408-f67e-46c7-b95e-75e3eff50700": {
+"escuchas": 154,
+"oyentes": 20
 },
 "8ec7ac16-5003-42d3-9f5e-1475f9a9d428": {
 "escuchas": 3509,
@@ -4951,6 +5723,10 @@
 "escuchas": 323,
 "oyentes": 36
 },
+"8fcdbdc9-d9ff-451a-8fd6-6a85dc5b6a3a": {
+"escuchas": 105,
+"oyentes": 14
+},
 "8fdec749-cb7e-4107-83b8-fc42373fbef0": {
 "escuchas": 4718,
 "oyentes": 529
@@ -4975,6 +5751,10 @@
 "escuchas": 454,
 "oyentes": 64
 },
+"9092fcb5-da2b-4e40-82a3-ef57efeaa0ce": {
+"escuchas": 4879,
+"oyentes": 391
+},
 "90a3f178-d4a2-44d6-b734-eb68ed7c3cb4": {
 "escuchas": 71,
 "oyentes": 8
@@ -4987,6 +5767,14 @@
 "escuchas": 85,
 "oyentes": 14
 },
+"90f975ba-80f7-4103-aee3-a4a87512cae1": {
+"escuchas": 641,
+"oyentes": 92
+},
+"90fe8d8d-1535-49a0-b68c-a1068019d42d": {
+"escuchas": 898,
+"oyentes": 132
+},
 "912d54ec-e1e4-4079-9419-f1b58bcd7d6c": {
 "escuchas": 33,
 "oyentes": 5
@@ -4998,6 +5786,10 @@
 "91472766-92c9-4ad2-9ecf-26db157b63a1": {
 "escuchas": 15,
 "oyentes": 10
+},
+"9166d9ec-7a97-43fd-92fe-e9dfc1c50014": {
+"escuchas": 312,
+"oyentes": 28
 },
 "91948591-7a9e-4e05-ae76-28334b7de5af": {
 "escuchas": 58,
@@ -5039,6 +5831,10 @@
 "escuchas": 1597,
 "oyentes": 216
 },
+"93085eac-46ac-41a0-83b8-8890851f26ce": {
+"escuchas": 302,
+"oyentes": 24
+},
 "9367ddd5-e7ff-44f5-ad6d-375d310bdcfa": {
 "escuchas": 82,
 "oyentes": 12
@@ -5055,6 +5851,14 @@
 "escuchas": 41,
 "oyentes": 13
 },
+"93912c2c-5de1-4e1c-b085-4febee98776f": {
+"escuchas": 1159,
+"oyentes": 195
+},
+"93eeb27b-53e0-4784-b65e-6fa1334a20b3": {
+"escuchas": 8793,
+"oyentes": 764
+},
 "94086e7a-17dd-46f6-8c3f-674696118d31": {
 "escuchas": 62,
 "oyentes": 9
@@ -5062,6 +5866,10 @@
 "94348247-3f17-4589-bab2-df61cf98632f": {
 "escuchas": 625,
 "oyentes": 22
+},
+"944a1b4d-040d-4eac-b5ae-5690e8b49a67": {
+"escuchas": 36,
+"oyentes": 4
 },
 "9453f2bf-bc94-4321-a1ed-867428190e35": {
 "escuchas": 120,
@@ -5131,6 +5939,10 @@
 "escuchas": 29,
 "oyentes": 13
 },
+"95e916d9-17c6-465a-8c6e-743c51155246": {
+"escuchas": 704,
+"oyentes": 144
+},
 "95f25301-da18-4fe9-9445-8dc453adfe78": {
 "escuchas": 1620,
 "oyentes": 188
@@ -5166,6 +5978,10 @@
 "974bf4a2-89c0-4e3f-89b3-052ccc3aad58": {
 "escuchas": 275,
 "oyentes": 29
+},
+"974f4208-ec19-4543-a38a-305808bbacfa": {
+"escuchas": 1,
+"oyentes": 1
 },
 "97adb99c-dc93-4ab7-9b71-fd776b6e4679": {
 "escuchas": 323,
@@ -5203,6 +6019,10 @@
 "escuchas": 2,
 "oyentes": 2
 },
+"98361f22-9983-416b-937f-87f48d68c208": {
+"escuchas": 3649,
+"oyentes": 387
+},
 "984049c2-e711-4b78-bb2c-bf65c54faa8e": {
 "escuchas": 1,
 "oyentes": 1
@@ -5214,6 +6034,14 @@
 "9889e00c-7701-4231-851f-204847a8fb17": {
 "escuchas": 112,
 "oyentes": 39
+},
+"98d5cd42-0da9-4983-a60e-552b88f80922": {
+"escuchas": 35,
+"oyentes": 14
+},
+"98ea2144-1300-450c-af23-ba584d5455c8": {
+"escuchas": 1109,
+"oyentes": 105
 },
 "9900a1aa-bba7-490a-ae3b-9e0f494482d1": {
 "escuchas": 3547,
@@ -5307,6 +6135,14 @@
 "escuchas": 360,
 "oyentes": 43
 },
+"9c1310fc-27cf-460b-ad20-ed8925b9b882": {
+"escuchas": 300,
+"oyentes": 51
+},
+"9c14353c-bd9f-4917-bf76-314ec3adaefe": {
+"escuchas": 1563,
+"oyentes": 168
+},
 "9c388ec4-acbe-4589-8103-19e91480a298": {
 "escuchas": 57,
 "oyentes": 4
@@ -5335,6 +6171,10 @@
 "escuchas": 288,
 "oyentes": 27
 },
+"9d3d0d43-aeea-4fc7-9ba0-27adfbfa514d": {
+"escuchas": 108,
+"oyentes": 35
+},
 "9d4c9d08-93d5-4198-ac2b-e93a5dab0f91": {
 "escuchas": 7253,
 "oyentes": 995
@@ -5351,6 +6191,10 @@
 "escuchas": 6,
 "oyentes": 3
 },
+"9dd97e4e-f437-466a-9916-151321eb63e3": {
+"escuchas": 24,
+"oyentes": 9
+},
 "9debf470-7b30-45c6-b4ab-9729111bd1c7": {
 "escuchas": 4,
 "oyentes": 3
@@ -5363,9 +6207,25 @@
 "escuchas": 957,
 "oyentes": 71
 },
+"9e245c04-2f06-4a01-aed5-fd24a3ccd1e9": {
+"escuchas": 3,
+"oyentes": 1
+},
+"9e280a1b-f10c-4f8e-aa24-08f0d0e0dc73": {
+"escuchas": 521,
+"oyentes": 67
+},
 "9e37cde8-4a68-4555-8177-6378d0f039df": {
 "escuchas": 83,
 "oyentes": 13
+},
+"9e3c6745-e494-475a-885a-1666ed20edd6": {
+"escuchas": 143,
+"oyentes": 41
+},
+"9e3d3377-9b53-4518-bbdd-ed46d4dc3d2e": {
+"escuchas": 231,
+"oyentes": 68
 },
 "9e51f63e-022b-495f-ae39-5a618bb5ace2": {
 "escuchas": 254,
@@ -5382,6 +6242,10 @@
 "9ec5c22f-eeff-4377-b5b4-f19201ef4853": {
 "escuchas": 8743,
 "oyentes": 574
+},
+"9edd6687-ac9f-4b29-ab89-f860f59c5dcd": {
+"escuchas": 484,
+"oyentes": 80
 },
 "9ee2c3f0-cc27-40ed-bb62-40c23732adc0": {
 "escuchas": 1449,
@@ -5402,6 +6266,10 @@
 "9f6ff3bd-4a20-4072-80e2-ea589e2c301f": {
 "escuchas": 3144,
 "oyentes": 281
+},
+"9f74a2ba-a9de-4881-ade9-b2e38d2eb0e3": {
+"escuchas": 31,
+"oyentes": 6
 },
 "9f7ddb83-7574-496b-acea-86b361bdcdef": {
 "escuchas": 6,
@@ -5439,6 +6307,10 @@
 "escuchas": 1249,
 "oyentes": 175
 },
+"a04bb4f3-d831-41f6-ac9d-9eb33c1ab521": {
+"escuchas": 2409,
+"oyentes": 312
+},
 "a05b632c-54bb-4539-aed9-36ac29eaa0e2": {
 "escuchas": 387,
 "oyentes": 117
@@ -5467,6 +6339,18 @@
 "escuchas": 400,
 "oyentes": 31
 },
+"a111ecf1-b4f4-4b4a-b500-682ff6e1f394": {
+"escuchas": 234,
+"oyentes": 42
+},
+"a14e2f77-b77b-405f-8a1b-6bc63296e8ab": {
+"escuchas": 3,
+"oyentes": 3
+},
+"a16d35c0-15c1-456b-a0a1-80da62577bdd": {
+"escuchas": 114,
+"oyentes": 52
+},
 "a16da401-fad6-4bc9-b936-7ba2eefbe724": {
 "escuchas": 18,
 "oyentes": 13
@@ -5483,9 +6367,17 @@
 "escuchas": 20,
 "oyentes": 2
 },
+"a1c241fe-d881-4f42-a06f-df025eaa5e4d": {
+"escuchas": 16,
+"oyentes": 11
+},
 "a1f972c1-a4fb-49e8-9a81-e93ddd9e3fb5": {
 "escuchas": 468,
 "oyentes": 31
+},
+"a220051a-a834-41b3-bf28-4242ff3bd665": {
+"escuchas": 222,
+"oyentes": 12
 },
 "a22199d0-7260-49aa-9617-c4d5f8476621": {
 "escuchas": 226,
@@ -5498,6 +6390,10 @@
 "a240c522-0cb8-4a81-b099-4f32849eb6f4": {
 "escuchas": 271,
 "oyentes": 56
+},
+"a24bbe58-6a26-48fb-b3c5-992565cc456d": {
+"escuchas": 29701,
+"oyentes": 1063
 },
 "a25a1d0f-55cc-4e52-a563-8aeb4ff90b8d": {
 "escuchas": 3,
@@ -5538,6 +6434,10 @@
 "a3882693-fd94-4b42-87d1-1ba6035f189a": {
 "escuchas": 28,
 "oyentes": 4
+},
+"a391ce10-f9c0-409d-abca-62222be1bc77": {
+"escuchas": 474,
+"oyentes": 64
 },
 "a398a851-96ed-43c9-91b2-97cb23348074": {
 "escuchas": 178,
@@ -5587,9 +6487,17 @@
 "escuchas": 249,
 "oyentes": 54
 },
+"a4902d17-6edc-44bd-9d3a-485ec8cf4a2d": {
+"escuchas": 1171,
+"oyentes": 150
+},
 "a49761d0-cfc4-4a97-b769-9d22acba6fcd": {
 "escuchas": 650,
 "oyentes": 137
+},
+"a49bd5e7-5a9b-4cbd-84ab-90b3fd6b4c09": {
+"escuchas": 19743,
+"oyentes": 2542
 },
 "a49dab85-50c6-4316-8239-767af81d9bda": {
 "escuchas": 15193,
@@ -5618,6 +6526,10 @@
 "a50a94c3-68fd-49c2-b65e-a31f6e911590": {
 "escuchas": 63,
 "oyentes": 18
+},
+"a51f61ac-f2d5-4835-bdf4-ba49020d3c6f": {
+"escuchas": 94,
+"oyentes": 2
 },
 "a5229605-2a3d-41a9-9027-852c2ac830f9": {
 "escuchas": 1590,
@@ -5679,6 +6591,10 @@
 "escuchas": 1486,
 "oyentes": 270
 },
+"a6927b59-bf01-4cfc-adeb-be24c65ccb7c": {
+"escuchas": 138,
+"oyentes": 16
+},
 "a6a02c12-2016-435c-ad3d-e7f999829eb8": {
 "escuchas": 11854,
 "oyentes": 1176
@@ -5707,6 +6623,10 @@
 "escuchas": 9,
 "oyentes": 3
 },
+"a748ce7b-84e3-4238-9517-84f8eaa71a8c": {
+"escuchas": 3,
+"oyentes": 3
+},
 "a761c6fe-802b-413a-9069-e940f4a2feb7": {
 "escuchas": 4,
 "oyentes": 4
@@ -5722,6 +6642,10 @@
 "a7d57b42-515f-447e-9e56-18bb93d368aa": {
 "escuchas": 303,
 "oyentes": 24
+},
+"a7e28463-419a-47c8-92b7-4534902d4aee": {
+"escuchas": 69,
+"oyentes": 17
 },
 "a7fc5586-831c-4e31-970d-4782899f77d0": {
 "escuchas": 8806,
@@ -5851,6 +6775,10 @@
 "escuchas": 377,
 "oyentes": 59
 },
+"aac3775d-e4c0-4b9c-9fc9-31a5b8711587": {
+"escuchas": 157,
+"oyentes": 79
+},
 "aad8a495-d447-477f-b4eb-15bef65aa311": {
 "escuchas": 8813,
 "oyentes": 995
@@ -5871,9 +6799,21 @@
 "escuchas": 303,
 "oyentes": 38
 },
+"ab4d143b-2101-40b7-9b54-0032cc0d6a1d": {
+"escuchas": 1891,
+"oyentes": 265
+},
+"ab55ae51-4591-49ac-aa1e-c134e7f9f671": {
+"escuchas": 2372,
+"oyentes": 360
+},
 "aba09952-8a11-492f-91b7-9cb6db43cf50": {
 "escuchas": 2011,
 "oyentes": 221
+},
+"abb57104-5627-4ad8-989c-3c47de05036b": {
+"escuchas": 204,
+"oyentes": 19
 },
 "abc9468c-4d6e-49f1-a60a-7432a6c0cf5d": {
 "escuchas": 9724,
@@ -5891,6 +6831,10 @@
 "escuchas": 367,
 "oyentes": 27
 },
+"abf42dc9-835e-4857-bbef-ecaffd8fb113": {
+"escuchas": 154,
+"oyentes": 41
+},
 "ac07550a-d8cf-41ac-8410-7c3d5240069a": {
 "escuchas": 1,
 "oyentes": 1
@@ -5906,6 +6850,10 @@
 "ac7d6212-8c4b-49cd-9cc9-971bc3a0b3b8": {
 "escuchas": 178,
 "oyentes": 19
+},
+"aca9719d-c640-41fc-a3a2-f3c52101e0ff": {
+"escuchas": 154524,
+"oyentes": 3774
 },
 "acd140cd-d71f-42fc-80b8-01eb03303189": {
 "escuchas": 90,
@@ -5930,6 +6878,10 @@
 "ade22425-0afa-4ec1-8338-83e44d9fd3f6": {
 "escuchas": 3,
 "oyentes": 3
+},
+"ade44fad-89a1-485f-b696-39827237df20": {
+"escuchas": 109,
+"oyentes": 23
 },
 "adeaa0d5-4353-45d5-a0f1-224a8a108ad8": {
 "escuchas": 165,
@@ -6023,9 +6975,21 @@
 "escuchas": 17,
 "oyentes": 10
 },
+"af8f74a8-194d-4ab3-adaf-3a03d551225e": {
+"escuchas": 112,
+"oyentes": 21
+},
 "afcbf21c-ddc3-4542-ba91-7fa8ec1d061a": {
 "escuchas": 3752,
 "oyentes": 328
+},
+"afcee58c-0a53-43d6-b9ba-8ab11f036073": {
+"escuchas": 139,
+"oyentes": 25
+},
+"afd44824-5054-4480-996a-9e5af9e315fa": {
+"escuchas": 155,
+"oyentes": 15
 },
 "b000b5d8-c3a6-49df-95a6-1cc7d3aed7ab": {
 "escuchas": 118,
@@ -6051,6 +7015,10 @@
 "escuchas": 132,
 "oyentes": 12
 },
+"b0959ec4-a9a3-4dd9-877d-1eb76900174c": {
+"escuchas": 43,
+"oyentes": 11
+},
 "b0c1d4fd-8fbc-41c7-8da7-c64e26d6a6a5": {
 "escuchas": 12,
 "oyentes": 4
@@ -6062,6 +7030,10 @@
 "b1019538-ab37-40c4-b5e1-0d333c2cee7d": {
 "escuchas": 2091,
 "oyentes": 222
+},
+"b1156aa8-0852-40d0-930b-c80d75abe1ba": {
+"escuchas": 24,
+"oyentes": 15
 },
 "b129efcd-e9a6-49a3-ad21-d132a928d43c": {
 "escuchas": 6,
@@ -6079,6 +7051,10 @@
 "escuchas": 1141,
 "oyentes": 86
 },
+"b19abdcf-8c99-4090-83a8-0f197825a470": {
+"escuchas": 34,
+"oyentes": 25
+},
 "b1d01cbe-67b6-41b6-9ec3-096f85da774f": {
 "escuchas": 382,
 "oyentes": 44
@@ -6094,6 +7070,10 @@
 "b21c8df2-a79a-4bc9-adda-780b11ff0d22": {
 "escuchas": 409,
 "oyentes": 29
+},
+"b22414ac-d37d-4886-9b46-7bf3f180f0c3": {
+"escuchas": 34,
+"oyentes": 6
 },
 "b229f312-d034-42f6-b013-0bcb629d9c91": {
 "escuchas": 4,
@@ -6163,6 +7143,14 @@
 "escuchas": 282,
 "oyentes": 81
 },
+"b3e39b84-6b38-4634-9e18-d89dbb74c6cc": {
+"escuchas": 343,
+"oyentes": 32
+},
+"b3f4be7e-b3f3-4f02-9579-65cd83052cca": {
+"escuchas": 21,
+"oyentes": 10
+},
 "b440fbee-23e8-48b9-b274-08222f9393d3": {
 "escuchas": 11,
 "oyentes": 2
@@ -6175,9 +7163,21 @@
 "escuchas": 1174,
 "oyentes": 257
 },
+"b51a2dee-5b33-417f-b92e-98aed1d33ac4": {
+"escuchas": 5121,
+"oyentes": 361
+},
 "b54f40a6-3b3d-4264-80dc-f0eda059bc53": {
 "escuchas": 107,
 "oyentes": 13
+},
+"b56159a5-2941-4440-9dad-ad9f559472f2": {
+"escuchas": 54,
+"oyentes": 10
+},
+"b58122d5-23e0-4299-ac4a-8fd68921d8db": {
+"escuchas": 20,
+"oyentes": 14
 },
 "b5830eb0-afdb-4463-ba20-27656f4c0a1c": {
 "escuchas": 211,
@@ -6186,6 +7186,10 @@
 "b5a7daba-d8cb-4d23-9619-55f3d8f2d461": {
 "escuchas": 43,
 "oyentes": 13
+},
+"b5b9eb6c-f4a6-43fb-aefd-d1f28bfea799": {
+"escuchas": 12,
+"oyentes": 6
 },
 "b5dbe28a-2c11-499d-9cf4-d3de515c32ef": {
 "escuchas": 420,
@@ -6251,6 +7255,10 @@
 "escuchas": 135,
 "oyentes": 22
 },
+"b72f8b94-7c1d-4e06-a0f1-4b9bfde6326d": {
+"escuchas": 634,
+"oyentes": 108
+},
 "b7534134-66f5-4949-959d-01a0cce252c2": {
 "escuchas": 4,
 "oyentes": 1
@@ -6274,6 +7282,10 @@
 "b7db4834-a3df-4743-b712-b8c6b63314ad": {
 "escuchas": 2,
 "oyentes": 1
+},
+"b7f284d3-775a-4637-8f84-c8a5913a47a7": {
+"escuchas": 52,
+"oyentes": 5
 },
 "b7f2e87e-ad4b-41d6-831a-808e49e07322": {
 "escuchas": 15,
@@ -6307,6 +7319,10 @@
 "escuchas": 344,
 "oyentes": 50
 },
+"b8eaf9a8-4324-4c8a-a119-9aa011a9aab6": {
+"escuchas": 6713,
+"oyentes": 798
+},
 "b8edcb3d-7d8d-4593-8454-5e244969fb7d": {
 "escuchas": 2330,
 "oyentes": 279
@@ -6339,6 +7355,10 @@
 "escuchas": 1,
 "oyentes": 1
 },
+"b97d8b44-e58f-4f2f-919d-38d41c164d14": {
+"escuchas": 4977,
+"oyentes": 225
+},
 "b98db99a-679c-4bb4-acca-a366cb8bcd76": {
 "escuchas": 310,
 "oyentes": 73
@@ -6358,6 +7378,10 @@
 "b9df3445-4699-4221-9994-734c1c912468": {
 "escuchas": 36216,
 "oyentes": 2592
+},
+"ba030f21-2937-4b00-a6e4-e9f5c7050127": {
+"escuchas": 2773,
+"oyentes": 237
 },
 "ba56a8a2-920e-4fc5-a7cf-b52b0487de8d": {
 "escuchas": 2751,
@@ -6391,6 +7415,10 @@
 "escuchas": 261,
 "oyentes": 61
 },
+"baf802be-45e4-44e8-8fa0-f8f5d0befeeb": {
+"escuchas": 98,
+"oyentes": 29
+},
 "bb241e08-a2ed-4fdf-b8a3-0b4b5a0d331e": {
 "escuchas": 5,
 "oyentes": 4
@@ -6398,6 +7426,10 @@
 "bbaac5ab-101b-4360-8a56-e36629608a2c": {
 "escuchas": 774,
 "oyentes": 114
+},
+"bbdefefb-4fd8-4f2a-8c3b-ee92768ba279": {
+"escuchas": 373,
+"oyentes": 108
 },
 "bbf4a948-93b8-4649-8c0b-cd7c0fd9c539": {
 "escuchas": 628,
@@ -6419,9 +7451,17 @@
 "escuchas": 26,
 "oyentes": 4
 },
+"bccce0dd-43ee-4b30-9c2f-5bfd1da19e9a": {
+"escuchas": 2047,
+"oyentes": 165
+},
 "bcd3498e-dd9e-46e5-bdee-2c88ff91d23d": {
 "escuchas": 402,
 "oyentes": 68
+},
+"bce04298-334a-4c11-a7f9-968dce347be4": {
+"escuchas": 757,
+"oyentes": 175
 },
 "bce3f3e6-d02a-4d50-b15a-b2ee8360a258": {
 "escuchas": 9999,
@@ -6439,9 +7479,17 @@
 "escuchas": 4709,
 "oyentes": 222
 },
+"bd4a10df-20c2-423f-9b2c-ee5f5ad64702": {
+"escuchas": 6218,
+"oyentes": 472
+},
 "bd68ca99-c1ae-4fdb-8dd9-0cf047c67b79": {
 "escuchas": 8817,
 "oyentes": 589
+},
+"bd8de109-0673-4d09-b595-903d1728cd19": {
+"escuchas": 671,
+"oyentes": 77
 },
 "bda49060-b2dc-4f86-90db-fb767468bfbe": {
 "escuchas": 16,
@@ -6483,6 +7531,10 @@
 "escuchas": 1582,
 "oyentes": 291
 },
+"be40ae91-b119-4cf6-965e-122ffbd460c2": {
+"escuchas": 747,
+"oyentes": 64
+},
 "be5aa3e4-058c-4d6d-a2db-9011b6be5c06": {
 "escuchas": 773,
 "oyentes": 77
@@ -6495,6 +7547,14 @@
 "escuchas": 488,
 "oyentes": 56
 },
+"be90707b-a964-433d-a2ce-eade8a07a4d9": {
+"escuchas": 35,
+"oyentes": 18
+},
+"bec30368-d532-497d-a417-819f991ed3fe": {
+"escuchas": 1,
+"oyentes": 1
+},
 "bee72d15-d0e8-4629-bf43-73726b6da0b9": {
 "escuchas": 192,
 "oyentes": 28
@@ -6503,6 +7563,10 @@
 "escuchas": 593,
 "oyentes": 86
 },
+"bf4f3cb5-c2ee-425b-a2d7-17a7cd3f6836": {
+"escuchas": 13,
+"oyentes": 3
+},
 "bf6c521f-96fd-4f66-a911-e38bf44f82ce": {
 "escuchas": 198,
 "oyentes": 120
@@ -6510,6 +7574,10 @@
 "bf94e24a-bfa8-4a2e-9c6c-13b4a7add200": {
 "escuchas": 585,
 "oyentes": 26
+},
+"bfb58c64-f545-4a8b-b834-36c114ffd53f": {
+"escuchas": 35,
+"oyentes": 8
 },
 "bfcbfa21-26d0-4ebf-abf4-0cd7c2277eb2": {
 "escuchas": 1569,
@@ -6547,6 +7615,10 @@
 "escuchas": 1,
 "oyentes": 1
 },
+"c08e8c46-4df8-430d-8aa5-5a95805bd921": {
+"escuchas": 695,
+"oyentes": 147
+},
 "c0a1abd4-0335-443b-9361-90ae733a76cc": {
 "escuchas": 1,
 "oyentes": 1
@@ -6566,6 +7638,10 @@
 "c13ff161-d102-4e41-ae5d-9da5a6972262": {
 "escuchas": 15,
 "oyentes": 2
+},
+"c15d18ff-73b5-4ef7-be44-4f6c20f21a96": {
+"escuchas": 262,
+"oyentes": 36
 },
 "c1697547-91ee-4e53-b656-6670175e6d44": {
 "escuchas": 1647,
@@ -6590,6 +7666,10 @@
 "c22eb247-a489-47e9-a25b-df31b00243dc": {
 "escuchas": 284,
 "oyentes": 39
+},
+"c2386611-7602-454a-85f6-996b7b49777b": {
+"escuchas": 15,
+"oyentes": 3
 },
 "c2509cf8-99fe-477f-b402-96aca1906e2f": {
 "escuchas": 3086,
@@ -6634,6 +7714,10 @@
 "c3858ec8-ea6b-4cb7-b342-a7b16e958789": {
 "escuchas": 540,
 "oyentes": 56
+},
+"c38a2a66-acf0-4ae6-af3b-acaa8249ad38": {
+"escuchas": 1426,
+"oyentes": 362
 },
 "c3b69075-f8ea-4b1a-8d61-eeef27a981b3": {
 "escuchas": 107,
@@ -6695,6 +7779,10 @@
 "escuchas": 25781,
 "oyentes": 1680
 },
+"c50fcf08-b680-42d8-b1f8-dc5f6111db87": {
+"escuchas": 120,
+"oyentes": 12
+},
 "c519e4a5-ee12-4fb5-8124-c4fd33c487d6": {
 "escuchas": 7,
 "oyentes": 1
@@ -6719,6 +7807,10 @@
 "escuchas": 202,
 "oyentes": 27
 },
+"c585d002-2abc-4606-abaa-396c3d3e8383": {
+"escuchas": 18,
+"oyentes": 3
+},
 "c59d6d32-8ed7-4f02-a0e3-a43a693d0168": {
 "escuchas": 10,
 "oyentes": 2
@@ -6731,9 +7823,17 @@
 "escuchas": 376,
 "oyentes": 53
 },
+"c63b0167-5794-43fb-9f14-dcd52413bb2f": {
+"escuchas": 681,
+"oyentes": 106
+},
 "c63b851b-b3dc-45cc-9398-23c51cc16a45": {
 "escuchas": 72,
 "oyentes": 25
+},
+"c658f39a-a3bc-4048-81b8-faad2f2cb720": {
+"escuchas": 4,
+"oyentes": 1
 },
 "c65a7275-568f-4caa-8ceb-732d60d832e9": {
 "escuchas": 239,
@@ -6746,6 +7846,10 @@
 "c6755851-a337-46c8-ab66-221bd181d415": {
 "escuchas": 723,
 "oyentes": 147
+},
+"c679fa9c-1725-4fee-b091-68bc25b233f7": {
+"escuchas": 282,
+"oyentes": 82
 },
 "c67de1e7-c131-4415-accb-80819cc00ab4": {
 "escuchas": 403,
@@ -6815,6 +7919,14 @@
 "escuchas": 916,
 "oyentes": 86
 },
+"c8bbf304-fd7b-4b4d-ade9-2422171d95a1": {
+"escuchas": 91,
+"oyentes": 12
+},
+"c8c59294-76b9-4986-a560-d904307feed5": {
+"escuchas": 39,
+"oyentes": 10
+},
 "c8d3b8f4-cfe2-4ebc-b3a7-cadeb17fd2b9": {
 "escuchas": 1463,
 "oyentes": 462
@@ -6834,6 +7946,10 @@
 "c96968c8-c3f1-4fa3-ac0c-08c380a5820f": {
 "escuchas": 730,
 "oyentes": 147
+},
+"c9c8956f-503e-4b2f-b0d7-e06230725ede": {
+"escuchas": 13,
+"oyentes": 1
 },
 "c9d38d4d-ea9d-4060-9399-9914e56dc48f": {
 "escuchas": 566,
@@ -6859,6 +7975,10 @@
 "escuchas": 102,
 "oyentes": 43
 },
+"ca54ab78-87d8-42cd-8961-e398ad32d019": {
+"escuchas": 796,
+"oyentes": 32
+},
 "cab3b7b8-74d2-4921-b885-39e1c55a1369": {
 "escuchas": 2984,
 "oyentes": 386
@@ -6879,13 +7999,25 @@
 "escuchas": 18772,
 "oyentes": 1284
 },
+"cb28a96f-1bce-4a8f-bb58-a35791ebf0e1": {
+"escuchas": 16,
+"oyentes": 7
+},
 "cb3f8de5-56fc-46b8-af00-bc323ddc80ad": {
 "escuchas": 1640,
 "oyentes": 202
 },
+"cb57bdec-a34b-4446-ad67-cd7fb65df418": {
+"escuchas": 963,
+"oyentes": 140
+},
 "cb5918d1-18c6-4186-bc1c-a712b0084fa5": {
 "escuchas": 323,
 "oyentes": 40
+},
+"cb6fa30b-ea88-4102-bf7a-605de0555cfb": {
+"escuchas": 34,
+"oyentes": 14
 },
 "cbad1ad5-a4d2-4521-93ca-ff22cadeef4c": {
 "escuchas": 7209,
@@ -6911,6 +8043,18 @@
 "escuchas": 56,
 "oyentes": 4
 },
+"cc6d7640-8846-49bb-a80d-7953d1f26e90": {
+"escuchas": 71,
+"oyentes": 22
+},
+"cc730be4-c288-4f33-9ca6-f1257e4b8c80": {
+"escuchas": 3,
+"oyentes": 3
+},
+"cc79b7e4-944a-43d5-bb7c-7994a182fb1a": {
+"escuchas": 97,
+"oyentes": 34
+},
 "cc98ff5c-a3e0-4ecf-a3fc-f1a8bbcbddf1": {
 "escuchas": 556,
 "oyentes": 55
@@ -6922,6 +8066,10 @@
 "ccc1d51a-2ef5-414b-83ea-d788516095b0": {
 "escuchas": 40,
 "oyentes": 4
+},
+"cccba6f9-1232-4b87-8027-cb49364e2e1c": {
+"escuchas": 48,
+"oyentes": 19
 },
 "cce80e75-82a4-47fb-a1c0-f1da3de3189d": {
 "escuchas": 12,
@@ -6943,9 +8091,17 @@
 "escuchas": 10,
 "oyentes": 7
 },
+"cd1ef832-598e-42ee-b9d4-6d7f74ebae65": {
+"escuchas": 2099,
+"oyentes": 218
+},
 "cd21af94-fcba-44db-b676-55ff7ef31f7e": {
 "escuchas": 11891,
 "oyentes": 1331
+},
+"cd2599cf-117a-4b39-a580-37a49b62ec8e": {
+"escuchas": 17,
+"oyentes": 3
 },
 "cd296c6a-f6c0-4586-b48e-fb9bef097b63": {
 "escuchas": 22,
@@ -6979,6 +8135,10 @@
 "escuchas": 112,
 "oyentes": 29
 },
+"cdadb621-0a46-4c29-8ab7-ec62e7a7c412": {
+"escuchas": 175,
+"oyentes": 60
+},
 "cdb103b7-8acf-4a97-9459-2d30c9ac630b": {
 "escuchas": 666,
 "oyentes": 97
@@ -7011,6 +8171,14 @@
 "escuchas": 5202,
 "oyentes": 506
 },
+"ce40e106-98aa-4de8-9c59-26cb2e4c923b": {
+"escuchas": 292,
+"oyentes": 38
+},
+"cebbefef-21f2-4844-8df7-51c9b867ec20": {
+"escuchas": 1386,
+"oyentes": 174
+},
 "ced3f1ea-b63f-4de0-b3a5-93950ac75ea9": {
 "escuchas": 354,
 "oyentes": 71
@@ -7023,6 +8191,10 @@
 "escuchas": 77,
 "oyentes": 31
 },
+"cf299449-1e01-4e4a-accb-395c8e43e676": {
+"escuchas": 17,
+"oyentes": 5
+},
 "cf43eb3d-19e3-4278-b0b9-d0d64147f4e3": {
 "escuchas": 1212,
 "oyentes": 138
@@ -7030,6 +8202,10 @@
 "cf46e821-cc44-4d1b-ab5a-51ee19c0ae47": {
 "escuchas": 166,
 "oyentes": 18
+},
+"cf54b37c-a02a-4f13-a82c-c2805e30a4ae": {
+"escuchas": 34,
+"oyentes": 9
 },
 "cfaad5aa-3381-4945-8dbc-3a2997acf820": {
 "escuchas": 1824,
@@ -7067,6 +8243,10 @@
 "escuchas": 4050,
 "oyentes": 509
 },
+"d08717bb-0376-4585-9cd2-70b4698b80f2": {
+"escuchas": 86,
+"oyentes": 34
+},
 "d0b4413f-ddfa-4258-9a8e-133bf4684951": {
 "escuchas": 5716,
 "oyentes": 580
@@ -7099,6 +8279,10 @@
 "escuchas": 7,
 "oyentes": 2
 },
+"d11c16cd-c332-4ed4-b580-e32ce747a53a": {
+"escuchas": 51,
+"oyentes": 26
+},
 "d16f4165-aa9e-4b8d-8045-7e125aaa5123": {
 "escuchas": 105,
 "oyentes": 16
@@ -7111,9 +8295,21 @@
 "escuchas": 1682,
 "oyentes": 104
 },
+"d1c60fde-adf4-4137-88c1-de315be80a3b": {
+"escuchas": 110,
+"oyentes": 26
+},
+"d1cecc19-441e-4de2-b177-458fd03f7bcd": {
+"escuchas": 1504,
+"oyentes": 189
+},
 "d1dc315f-36c7-443d-884a-0c09bf14ac92": {
 "escuchas": 5,
 "oyentes": 4
+},
+"d203782f-a15d-4165-8b97-fa5bafd64534": {
+"escuchas": 1,
+"oyentes": 1
 },
 "d2077e8b-4121-4709-9e8b-61a6d164f44e": {
 "escuchas": 8,
@@ -7123,6 +8319,14 @@
 "escuchas": 31,
 "oyentes": 1
 },
+"d22f0759-8130-46e8-ab95-865f4440edee": {
+"escuchas": 59,
+"oyentes": 10
+},
+"d26bce57-49dc-466a-bd83-d00306bc1e62": {
+"escuchas": 353,
+"oyentes": 67
+},
 "d2ca8c0f-64f2-41be-9b81-5b9383867fe3": {
 "escuchas": 5553,
 "oyentes": 745
@@ -7130,6 +8334,10 @@
 "d2db696b-4411-470e-84d4-34f112ec600e": {
 "escuchas": 10,
 "oyentes": 9
+},
+"d2ef81c8-f711-4361-a8b3-0f12429a6004": {
+"escuchas": 775,
+"oyentes": 81
 },
 "d3086246-642d-468d-a9f8-a3490c83c86e": {
 "escuchas": 49,
@@ -7195,9 +8403,17 @@
 "escuchas": 305,
 "oyentes": 14
 },
+"d46da43c-47cf-4ce1-81af-0bd14c15005e": {
+"escuchas": 350,
+"oyentes": 8
+},
 "d49adeef-a767-4c11-82db-b348ac75ab30": {
 "escuchas": 642,
 "oyentes": 104
+},
+"d49be408-888e-449c-b20c-890783735c38": {
+"escuchas": 172,
+"oyentes": 38
 },
 "d4aa6fe6-d5d7-41dd-9732-d3de3b63513f": {
 "escuchas": 39,
@@ -7210,6 +8426,10 @@
 "d4bf1021-e71a-48f8-9d68-6e34e5efdcdb": {
 "escuchas": 880,
 "oyentes": 200
+},
+"d4cd503b-ff57-494b-9744-a56fe95db26f": {
+"escuchas": 6071,
+"oyentes": 298
 },
 "d534cf14-b5dc-4612-9ccd-4009186b194e": {
 "escuchas": 62,
@@ -7246,6 +8466,10 @@
 "d6099e1d-3e45-466e-9af6-af3dd0209f88": {
 "escuchas": 82,
 "oyentes": 3
+},
+"d6154068-92af-46a2-b9ab-9f1528a9bc01": {
+"escuchas": 149,
+"oyentes": 17
 },
 "d62211ab-328d-4fe2-860d-2c7ce12fa917": {
 "escuchas": 6571,
@@ -7311,9 +8535,21 @@
 "escuchas": 212,
 "oyentes": 59
 },
+"d7858bdf-6813-4f70-b163-5839e359134f": {
+"escuchas": 553,
+"oyentes": 16
+},
+"d7a0327e-2ae9-4c64-ac04-2b9d6ecec4cd": {
+"escuchas": 45,
+"oyentes": 10
+},
 "d7abb45a-831b-4841-9390-cd41a8b7ad43": {
 "escuchas": 58,
 "oyentes": 10
+},
+"d7b1289c-7479-4f80-b2e6-0a20688f5039": {
+"escuchas": 794,
+"oyentes": 137
 },
 "d7c42d66-6a58-4d6a-805d-a015c092470b": {
 "escuchas": 2,
@@ -7327,6 +8563,14 @@
 "escuchas": 10,
 "oyentes": 5
 },
+"d81698c6-79b0-46f2-a02e-32b2cd2d359c": {
+"escuchas": 33,
+"oyentes": 7
+},
+"d82fa38c-249f-40ab-8bee-6ebca5738af1": {
+"escuchas": 47,
+"oyentes": 4
+},
 "d83aa1d4-4c46-4ca9-926e-3abacd3a8bd7": {
 "escuchas": 769,
 "oyentes": 97
@@ -7339,6 +8583,10 @@
 "escuchas": 104,
 "oyentes": 24
 },
+"d888c809-5119-4abc-968e-96f926862a7c": {
+"escuchas": 905,
+"oyentes": 80
+},
 "d896b75c-554a-41bf-b747-06c756705e11": {
 "escuchas": 4224,
 "oyentes": 321
@@ -7350,6 +8598,10 @@
 "d8da124a-9266-4be5-9283-0874c660c935": {
 "escuchas": 319,
 "oyentes": 40
+},
+"d8f78af6-a017-4cc1-be41-539955e5446a": {
+"escuchas": 1056,
+"oyentes": 138
 },
 "d8f7ff41-aaae-48d4-9c23-0c009245666c": {
 "escuchas": 10,
@@ -7370,6 +8622,10 @@
 "d959a21a-dca1-42b1-9e52-b882427f9b98": {
 "escuchas": 167,
 "oyentes": 48
+},
+"d96593f1-e8b0-4e92-bc9b-ba29ae225e96": {
+"escuchas": 23,
+"oyentes": 4
 },
 "d98f4cf1-de9c-4d8a-b5a5-921826e06f46": {
 "escuchas": 56,
@@ -7407,6 +8663,10 @@
 "escuchas": 320,
 "oyentes": 38
 },
+"da6e8c6e-edcb-4fe6-a81a-aeb5148961de": {
+"escuchas": 5347,
+"oyentes": 721
+},
 "da7dbf5b-183e-44f4-a1f2-b73d19a8fbbb": {
 "escuchas": 758,
 "oyentes": 76
@@ -7423,13 +8683,25 @@
 "escuchas": 40,
 "oyentes": 13
 },
+"db475814-9b28-40c2-886c-e7db55493fc7": {
+"escuchas": 1684,
+"oyentes": 123
+},
 "db4cb3db-ef8c-48db-a4f2-28ce42548e43": {
 "escuchas": 14835,
 "oyentes": 962
 },
+"db54925b-ed39-4ae7-b91b-061aae5748f4": {
+"escuchas": 84,
+"oyentes": 4
+},
 "db6a9d3b-1a7f-4cb5-ad3e-c1b16f6e036c": {
 "escuchas": 3611,
 "oyentes": 250
+},
+"db88fb5b-002d-4359-a52a-1a8ad3287357": {
+"escuchas": 150,
+"oyentes": 39
 },
 "dbe9bd8a-c4d2-4f31-8717-2047be1514ef": {
 "escuchas": 66,
@@ -7463,6 +8735,10 @@
 "escuchas": 1862,
 "oyentes": 205
 },
+"dcfa344d-a02c-4812-bdd6-2de7ce7adf82": {
+"escuchas": 78,
+"oyentes": 29
+},
 "dcfb4eaa-8ca4-4e02-b6fd-0f243a882fa0": {
 "escuchas": 2,
 "oyentes": 2
@@ -7487,9 +8763,25 @@
 "escuchas": 149,
 "oyentes": 25
 },
+"ddf1dfb8-df6a-4c45-af3b-f1cf10619894": {
+"escuchas": 267,
+"oyentes": 70
+},
+"de360ad3-a07a-4e41-93d0-31df2d1f3e8b": {
+"escuchas": 374,
+"oyentes": 50
+},
+"de3cee0f-bb9b-4673-80ed-5c7dac103887": {
+"escuchas": 56,
+"oyentes": 18
+},
 "de620007-a4f8-4172-9591-67519dc7ae81": {
 "escuchas": 423,
 "oyentes": 64
+},
+"de62f617-cbcd-49c1-9798-3862b9f730b7": {
+"escuchas": 108,
+"oyentes": 12
 },
 "de928b96-183b-4c3f-926d-9ea2c67695e3": {
 "escuchas": 15,
@@ -7502,6 +8794,10 @@
 "deaa166a-3776-47a2-aa6e-2dfc8fef0294": {
 "escuchas": 136,
 "oyentes": 34
+},
+"deca614f-7b89-4546-b77e-2dbeccfe0c75": {
+"escuchas": 162866,
+"oyentes": 4156
 },
 "deda8a8d-f5dd-4706-a303-3e8c94b55d68": {
 "escuchas": 80,
@@ -7563,6 +8859,10 @@
 "escuchas": 1765,
 "oyentes": 198
 },
+"e01e1e4d-268b-44c0-bfce-62948c94a395": {
+"escuchas": 52,
+"oyentes": 15
+},
 "e02742d0-2ea1-491c-8480-776934df6cd5": {
 "escuchas": 625,
 "oyentes": 63
@@ -7570,6 +8870,10 @@
 "e0456847-6cd4-47cb-80cd-052a2be87673": {
 "escuchas": 2,
 "oyentes": 2
+},
+"e04addab-4f6a-42e2-989c-315af1978820": {
+"escuchas": 1567,
+"oyentes": 111
 },
 "e04ae9c6-d12d-4e89-b03e-0b6ad6d0daec": {
 "escuchas": 32,
@@ -7671,6 +8975,10 @@
 "escuchas": 20,
 "oyentes": 12
 },
+"e3625e8c-088c-4a34-a0c7-9e4e5e6aadbc": {
+"escuchas": 32,
+"oyentes": 2
+},
 "e37da122-752f-4ac3-afc8-8a34b7a66fe4": {
 "escuchas": 31,
 "oyentes": 7
@@ -7695,6 +9003,10 @@
 "escuchas": 212,
 "oyentes": 22
 },
+"e46cbaec-a643-4e26-a417-431ba4ea8f05": {
+"escuchas": 911,
+"oyentes": 128
+},
 "e48c2fc1-b358-46e7-a2bc-705f376f1509": {
 "escuchas": 144,
 "oyentes": 27
@@ -7714,6 +9026,10 @@
 "e4eb4522-3f61-4cf9-8015-a654aa54db98": {
 "escuchas": 6,
 "oyentes": 3
+},
+"e511f2f9-6c33-4050-9f5a-5962e0442e54": {
+"escuchas": 52,
+"oyentes": 11
 },
 "e51ba7cc-d3de-4a1b-ac0d-8f042ef03c57": {
 "escuchas": 2,
@@ -7747,6 +9063,10 @@
 "escuchas": 48,
 "oyentes": 14
 },
+"e5ce5f45-f8fe-4c3f-8b8b-c9d83ee2407a": {
+"escuchas": 495,
+"oyentes": 75
+},
 "e5d157bb-2d61-4f86-ad9f-3189d77173f8": {
 "escuchas": 222,
 "oyentes": 55
@@ -7766,6 +9086,10 @@
 "e615300f-38d5-4cc7-8efc-077041344309": {
 "escuchas": 3,
 "oyentes": 3
+},
+"e61d936c-7088-4524-adda-f24410d709a9": {
+"escuchas": 256,
+"oyentes": 50
 },
 "e620ae5d-8f37-430d-afeb-affbca5c85b0": {
 "escuchas": 422,
@@ -7815,6 +9139,10 @@
 "escuchas": 587,
 "oyentes": 53
 },
+"e7138604-ffba-4257-a5e7-6d6d7f4793b3": {
+"escuchas": 980,
+"oyentes": 100
+},
 "e7201ec4-c52b-445a-b4d7-77256ff467b9": {
 "escuchas": 509,
 "oyentes": 94
@@ -7826,6 +9154,18 @@
 "e7a05483-5ef7-4729-abd7-522c8a935288": {
 "escuchas": 5645,
 "oyentes": 454
+},
+"e7c4771d-adcd-4dfd-8698-dbd580c3f0e0": {
+"escuchas": 976,
+"oyentes": 84
+},
+"e7d72193-1faa-4b86-9665-e2f68ed1191c": {
+"escuchas": 2485,
+"oyentes": 346
+},
+"e7d75f5d-8a64-4f39-87f4-5bc645465389": {
+"escuchas": 96,
+"oyentes": 22
 },
 "e7e24760-1839-4d25-873a-7dd94bcbd794": {
 "escuchas": 309,
@@ -7867,6 +9207,10 @@
 "escuchas": 123,
 "oyentes": 20
 },
+"e89847ba-e16d-4bf8-ad94-6bc286e8561b": {
+"escuchas": 3,
+"oyentes": 1
+},
 "e8f89f77-cd5b-4a0f-86e3-716938141a20": {
 "escuchas": 3322,
 "oyentes": 509
@@ -7890,6 +9234,10 @@
 "e9662fe4-2e8b-40ea-b700-686c51106241": {
 "escuchas": 582,
 "oyentes": 39
+},
+"e96b11da-9c44-440c-8cc7-2dd0afa0783c": {
+"escuchas": 32,
+"oyentes": 3
 },
 "e96e0c73-dfe3-4967-8b01-aceaef8c2b0f": {
 "escuchas": 278,
@@ -7927,6 +9275,10 @@
 "escuchas": 1428,
 "oyentes": 287
 },
+"ea98cdff-00fa-473a-8f8d-c80c88e4eefa": {
+"escuchas": 117,
+"oyentes": 24
+},
 "eabb1fa1-84fa-49a9-9390-f1cccfacaba9": {
 "escuchas": 7662,
 "oyentes": 649
@@ -7955,6 +9307,10 @@
 "escuchas": 1056,
 "oyentes": 126
 },
+"ebcc835f-3f18-4f3b-a222-3452fb160594": {
+"escuchas": 2537,
+"oyentes": 438
+},
 "ebcd8232-4460-48d8-a744-37abb851f8fa": {
 "escuchas": 2679,
 "oyentes": 287
@@ -7970,6 +9326,10 @@
 "ec22ccdc-7c5f-4f4c-923d-d32a9db80d42": {
 "escuchas": 1644,
 "oyentes": 250
+},
+"ec2a4e57-661b-4c2e-900c-f373131ae5f5": {
+"escuchas": 25,
+"oyentes": 11
 },
 "ec4465c8-7590-4455-a095-599af468a73e": {
 "escuchas": 4492,
@@ -8002,6 +9362,10 @@
 "ece1ff1b-02a1-455d-ab53-3bd46e979dba": {
 "escuchas": 2,
 "oyentes": 2
+},
+"ed09ac37-5510-4b5a-8c2f-d0ae2dd4feb4": {
+"escuchas": 1184,
+"oyentes": 176
 },
 "ed31ea42-39b1-4fa8-be85-05decbba6589": {
 "escuchas": 1176,
@@ -8055,6 +9419,10 @@
 "escuchas": 206,
 "oyentes": 36
 },
+"eed184e6-84ed-4f47-961f-fa3b89d29646": {
+"escuchas": 1218,
+"oyentes": 51
+},
 "eed8a881-369a-4fab-91c9-7a6f012e1330": {
 "escuchas": 26,
 "oyentes": 9
@@ -8091,6 +9459,10 @@
 "escuchas": 750,
 "oyentes": 77
 },
+"efe7f30f-af42-4819-bc3c-dc27e63d6301": {
+"escuchas": 66,
+"oyentes": 26
+},
 "f01b9a90-da8c-495b-9855-8cbe86e70125": {
 "escuchas": 666,
 "oyentes": 90
@@ -8106,6 +9478,10 @@
 "f075d022-497c-4bbb-b4a2-25bf38c18ca5": {
 "escuchas": 1250,
 "oyentes": 158
+},
+"f0b43b96-2ee9-44a8-934f-717b45e24fa6": {
+"escuchas": 2983,
+"oyentes": 746
 },
 "f0da6897-1919-44eb-a97d-1c910465e516": {
 "escuchas": 19,
@@ -8154,6 +9530,10 @@
 "f22de39d-d5ff-42a5-b757-f41bb54ad595": {
 "escuchas": 819,
 "oyentes": 100
+},
+"f234671e-4f28-4eb0-b3a0-f31191f01c80": {
+"escuchas": 116,
+"oyentes": 48
 },
 "f23ca7e4-d758-46b2-86f4-c0a4b24f2808": {
 "escuchas": 118,
@@ -8215,6 +9595,10 @@
 "escuchas": 93,
 "oyentes": 17
 },
+"f3d21a81-58c6-494e-88e4-c5d286797048": {
+"escuchas": 21,
+"oyentes": 9
+},
 "f3f1a62f-1fd2-4194-bb88-e57d5fc515e0": {
 "escuchas": 168,
 "oyentes": 12
@@ -8230,6 +9614,10 @@
 "f497ed74-a656-4c5c-b8f0-9cf47c817424": {
 "escuchas": 1,
 "oyentes": 1
+},
+"f4b798ce-37e0-4b56-8df6-f6694300ce6e": {
+"escuchas": 596,
+"oyentes": 48
 },
 "f4bd8d9d-b5ca-477f-9ba3-40c49ca2a317": {
 "escuchas": 150,
@@ -8250,6 +9638,14 @@
 "f522073a-94f6-4580-ba78-d1ae4f8d0206": {
 "escuchas": 282,
 "oyentes": 37
+},
+"f56d5b36-3b3b-4344-8c94-d3e6e882fc71": {
+"escuchas": 773,
+"oyentes": 143
+},
+"f56fe029-5c0b-41e6-a167-027fbcde49d2": {
+"escuchas": 149,
+"oyentes": 26
 },
 "f59cd2b3-d33d-4af4-92af-b8f8dd89db5f": {
 "escuchas": 121,
@@ -8274,6 +9670,10 @@
 "f635b793-e8d8-48e5-a04b-0400a4894b48": {
 "escuchas": 1511,
 "oyentes": 190
+},
+"f636e425-d933-4020-b828-aed26fedec6b": {
+"escuchas": 1147,
+"oyentes": 232
 },
 "f63bba12-dfe3-48ff-b37a-bce22c56208e": {
 "escuchas": 1494,
@@ -8302,6 +9702,10 @@
 "f703c01a-1c08-498d-8811-c78d0d363569": {
 "escuchas": 46,
 "oyentes": 11
+},
+"f7333b27-e785-476e-8c08-bc95bf35f4e1": {
+"escuchas": 243,
+"oyentes": 51
 },
 "f77b5152-6478-4734-be12-2fc341fc4d75": {
 "escuchas": 917,
@@ -8335,6 +9739,10 @@
 "escuchas": 232,
 "oyentes": 22
 },
+"f869fb97-b6a8-4c99-8e74-826cf4273b5f": {
+"escuchas": 5,
+"oyentes": 3
+},
 "f87f5a13-c17d-4d0c-a36c-1e2b639466db": {
 "escuchas": 220,
 "oyentes": 57
@@ -8363,6 +9771,10 @@
 "escuchas": 2749,
 "oyentes": 378
 },
+"f9763975-eec5-4daa-a25a-773cc0bf76ef": {
+"escuchas": 1055,
+"oyentes": 101
+},
 "f979b1c9-5e94-4d1f-9519-3c92c9ff0809": {
 "escuchas": 6,
 "oyentes": 2
@@ -8383,6 +9795,10 @@
 "escuchas": 1051,
 "oyentes": 171
 },
+"fa295ba3-2a88-4961-9a94-8afc1dcca7c9": {
+"escuchas": 580,
+"oyentes": 69
+},
 "fa3be597-35ba-472b-b81e-8a84f372c2fe": {
 "escuchas": 1123,
 "oyentes": 49
@@ -8399,9 +9815,17 @@
 "escuchas": 28,
 "oyentes": 8
 },
+"faa07b31-558e-449e-8731-2f54fba2731c": {
+"escuchas": 852,
+"oyentes": 126
+},
 "fab09fbb-31db-4e0b-8d40-6169de2b04d1": {
 "escuchas": 1227,
 "oyentes": 200
+},
+"fab4eef7-9a10-4f18-8326-b412e51867d1": {
+"escuchas": 82,
+"oyentes": 17
 },
 "fac562a0-32c1-4694-a0a6-93a4fe56dc52": {
 "escuchas": 5,
@@ -8443,6 +9867,10 @@
 "escuchas": 1595,
 "oyentes": 193
 },
+"fb412b67-3711-4cf6-9b1f-c84b74259819": {
+"escuchas": 24,
+"oyentes": 8
+},
 "fb5facb5-1bd9-49b1-852c-dd741afd6f7e": {
 "escuchas": 846,
 "oyentes": 147
@@ -8455,9 +9883,25 @@
 "escuchas": 11,
 "oyentes": 6
 },
+"fb8011c9-6074-4aba-a737-0887ec3f5e42": {
+"escuchas": 88,
+"oyentes": 44
+},
 "fba2965f-ff11-4fa7-a9b8-fc8f567d535f": {
 "escuchas": 506,
 "oyentes": 48
+},
+"fba33414-d499-48f7-9fe5-417f400d319c": {
+"escuchas": 446,
+"oyentes": 94
+},
+"fbaca899-bc66-4668-8742-27e2ba434193": {
+"escuchas": 775,
+"oyentes": 122
+},
+"fbc4bd82-3bb0-4d4e-aee9-b67088337a74": {
+"escuchas": 51,
+"oyentes": 14
 },
 "fbcebdeb-c0f8-42b1-aefa-2b7997683bfd": {
 "escuchas": 55,
@@ -8471,6 +9915,18 @@
 "escuchas": 384,
 "oyentes": 26
 },
+"fc15e168-2fa1-4aef-aaf5-62c1156138fc": {
+"escuchas": 851,
+"oyentes": 156
+},
+"fc1a7420-a532-4e28-b7cd-0b0671462e84": {
+"escuchas": 73,
+"oyentes": 15
+},
+"fc47a20b-a1b2-45ce-b98f-b0b9f6bef958": {
+"escuchas": 219,
+"oyentes": 48
+},
 "fc4e2771-481f-4e59-be3c-bfb1b5604761": {
 "escuchas": 929,
 "oyentes": 148
@@ -8479,9 +9935,21 @@
 "escuchas": 552,
 "oyentes": 108
 },
+"fc8d5f32-08d8-442f-88b7-d845435af728": {
+"escuchas": 1990,
+"oyentes": 284
+},
+"fc8dccd3-cf5a-449c-861a-531e52512c9f": {
+"escuchas": 342,
+"oyentes": 51
+},
 "fc907b91-0ec5-4ae3-9acc-07e9d7814b41": {
 "escuchas": 1448,
 "oyentes": 58
+},
+"fca226db-0d4b-46ac-9e1e-fb316d69671f": {
+"escuchas": 25,
+"oyentes": 3
 },
 "fca868f5-26eb-424d-b5e6-533556eb3840": {
 "escuchas": 509,
@@ -8498,6 +9966,10 @@
 "fcf90487-0f29-41fc-a8ea-60b2c35afeb7": {
 "escuchas": 798,
 "oyentes": 125
+},
+"fd0464ad-ba2e-48cd-a013-da8d0e4fa46e": {
+"escuchas": 1560,
+"oyentes": 254
 },
 "fd1da0bc-8e3b-4559-93e1-19c6967a485a": {
 "escuchas": 106,
@@ -8547,6 +10019,10 @@
 "escuchas": 30,
 "oyentes": 11
 },
+"fdef50d6-6ba6-4aab-9286-2b400961f22d": {
+"escuchas": 205,
+"oyentes": 33
+},
 "fe1c6494-4406-4a09-9bc7-1c8ccf366095": {
 "escuchas": 145,
 "oyentes": 33
@@ -8567,6 +10043,10 @@
 "escuchas": 512,
 "oyentes": 128
 },
+"fe7ada3b-4df0-4a14-98a7-d831b60467b6": {
+"escuchas": 1,
+"oyentes": 1
+},
 "fe9200f1-4bac-4b33-b0e2-09af3c75aa6a": {
 "escuchas": 1841,
 "oyentes": 156
@@ -8579,9 +10059,21 @@
 "escuchas": 80,
 "oyentes": 11
 },
+"fedd26c1-5a26-48ac-9ae6-4009bf504f99": {
+"escuchas": 4,
+"oyentes": 3
+},
 "fef9f590-df15-4e39-ba7e-8070e5de5175": {
 "escuchas": 1369,
 "oyentes": 164
+},
+"fefe223a-b5e9-4559-85cf-fceafada08ce": {
+"escuchas": 181,
+"oyentes": 33
+},
+"ff042e1a-817c-4e7b-a5d7-4df88f332d39": {
+"escuchas": 818,
+"oyentes": 234
 },
 "ff20e29f-ef49-46aa-b683-741081e51b10": {
 "escuchas": 2241,
@@ -8594,6 +10086,18 @@
 "ff45baf7-53db-4215-97cd-e72fc5475db2": {
 "escuchas": 1452,
 "oyentes": 109
+},
+"ff67c60c-321d-43fc-bc32-87c857fc0567": {
+"escuchas": 3892,
+"oyentes": 461
+},
+"ffaddaa7-3e18-45c6-b6b7-6c9bb2db7ffd": {
+"escuchas": 535,
+"oyentes": 85
+},
+"ffc77cb1-051c-4d30-94ac-030858721518": {
+"escuchas": 6,
+"oyentes": 1
 },
 "ffe3b1ae-b328-462b-8540-0ca66820bf64": {
 "escuchas": 1,

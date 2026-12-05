@@ -101,6 +101,9 @@ la reseña con la regla del título: 26). Pendiente de datos: Jack Barksdale «F
 
 ## Publicado en `main`
 
+- 4-dic-2026: #26 (W9 navegación nueva 9/9, portadas 95,6 %, datos de artista de W7, búsqueda con erratas). Comprobado en
+  la web real: `vivo.mjs` ES/EN (3.980 discos) y navegación en móvil: 4 secciones, el contenido empieza al 24 % de la
+  pantalla, «Lo mejor» con 100 puestos y «Atrás» vuelve a Novedades.
 - 29-nov-2026: #21 (U10 velocidad), #22 (W8 completa), #23 (W5) y #24 (enlace de cada canción a Deezer, búsqueda en Tidal, familia de la fuente, F6, C9, índice por años), cada uno comprobado en la web real: `vivo.mjs` ES/EN; en #24 además la ficha de Fontaines D.C. con 11 canciones enlazadas, Tidal directo y «Comprar».
 - 28-nov-2026: petición #11 fusionada. Desde ahora **cada ejecución en GitHub valida todas las capas** (fases
   `referencias` y `validar`, prueba en navegador y semáforo en el resumen de la Action).
@@ -148,3 +151,61 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
    2026]` y recogida completa (después de terminar la fase artistas, para no pasar de 1 petición/s a MusicBrainz).
 7. W4 portadas 94 % → revalidar tras la recogida del sábado. Después W5 (artista) y W7 (extras).
 8. Cargar 2025 (P1): antes, índice por años (cada año en su archivo) para que la web no pese el doble.
+9. **Datos y reseñas (4-dic, en la rama)**:
+   - Artistas leídos de titulares («Jack Barksdale Finds His Place on», «Michael Hurley’s 1964», «Charley Crockett
+     Surprise»): regla `reglas.artista_resto_titular` + `artista_desde_etiquetas` en `scraper/recoger.py` (usa la etiqueta
+     de la propia fuente; los nombres de grupo como «Buck Owens and the Buckaroos» no se tocan; prueba en
+     `tests/test_config_y_datos.py`). KLOF descarta reediciones en el titular.
+   - **No Depression** (5 → 142 críticas de 2026) y **Glide** (2 → ~400): se leen sus listas de críticas con páginas en vez
+     del RSS (que solo trae las 10–15 últimas entradas).
+   - Sin arreglo fácil: MelodicRock casi no publica críticas desde junio (no es fallo de lectura); la lista de Holler no
+     lleva fechas (su mapa del sitio sí, pero con fechas de modificación poco fiables).
+   - En marcha (scratchpad `cadena2.sh` y `cadena3.sh`): relectura de 10 webs de reseñas desde enero (`paginacion.hasta:
+     400`) y radar de Deezer ampliado (6.000 artistas y vecinos); después No Depression, Glide, Americana Highways y KLOF
+     con la regla nueva, y `pipeline --desde=enriquecer`. Si un reinicio los corta, relanzar (las cachés lo reanudan).
+10. **Tus 85 mensajes apuntados (4-dic, hecho)**: `data/peticiones.yaml` (71 peticiones con sus requisitos; 1 rechazada:
+    saltarse Cloudflare, por tu propia regla) y la comprobación `peticiones_registradas` (P9); su estado sale en
+    `docs/validacion.md` («Tus peticiones»): 54 cumplidas, 16 pendientes. Regla nueva en `CLAUDE.md`: cada mensaje se
+    apunta ahí en el mismo paso. Documentados `docs/taxonomia.md` (de dónde sale cada género, R46) y «Cómo se completan
+    los datos» en `docs/arquitectura.md` (R47). **Fallo encontrado y corregido**: la recogida semanal (solo relee 3
+    semanas) y las parciales (`--solo`) borraban los descartes anteriores, la fecha de la última recogida completa y los
+    bloqueos de otras webs; por eso no se sabía por qué faltaban discos famosos (prueba nueva).
+11. **Discos famosos primero (4-dic, R42, en la rama)**: fama de cada disco de 0 a 100 con seguidores del artista en Deezer
+    y oyentes en ListenBrainz (la mejor de las dos), oyentes del disco, reseñas, listas y Wikipedia
+    (`scraper/artistas.py` → `data/fama_artistas.json`; pesos en `web.fama`). Los puntos de la tarjeta son la fama en
+    quintiles; cada semana va de más a menos puntos y los de 1–2 puntos quedan plegados tras «Ver N discos menos
+    conocidos». Comprobaciones: `fama_cobertura` (≥ 95 % con alguna medida) y la prueba en navegador R42.
+12. **Móvil Android (4-dic, W10, en la rama)**: logo → inicio sin filtros (X10), «Quitar filtros» primero en cuanto hay
+    uno (X11), leyenda «¿Qué significan las marcas?» (X12), prueba completa en tamaño Pixel 9 412 × 923 (X13), «Esta
+    semana» solo si lo es, con el reloj del móvil (X14), 5 fechas rápidas arriba y todas en Filtros. W10: 6 de 7 (falta
+    `fama_cobertura`, 91,7 %, hasta que termine la descarga de seguidores de Deezer).
+13. **Hecho (5-dic)**: fama al 96,6 % (`fama_cobertura` en verde, W10: 7 de 7); `data/estado_fuentes.json` corregido;
+    la recogida guarda ahora por qué se descarta cada disco famoso (`famosos_presentes` 91,3 %: 158 de 173; los que
+    faltan por EP, directo o recopilatorio cuentan aparte con su motivo, `validacion.famosos_motivos_validos`). El
+    equipo se reinició a las 06:53 y cortó la recogida (MusicBrainz 4.150 de 4.211): relanzada como `cadena5.sh`
+    (scratchpad: radar de Deezer + No Depression, Glide, Americana Highways, KLOF y Wikipedia con `--fusionar`, y
+    después `pipeline --desde=enriquecer`; logs `cadena5.log`, `fuentes5.log`, `pipeline8.log`).
+14. **Géneros pensados para discos (5-dic, R48, mensajes 86 y 88)**: el usuario preguntó si el árbol sacado de la
+    agenda de conciertos sirve para discos (no: 156 subgéneros, 69 con menos de 10 discos, «Rock y metal» con el 47 %)
+    y **aprobó la propuesta tal cual**. Aplicada con `python -m scraper.migrar_taxonomia` (nuevo, reutilizable):
+    `data/taxonomia.yaml` con 9 familias (Country y americana, Folk y cantautores, Blues, Hard rock y AOR, Metal, Rock,
+    Punk y garage, Indie y pop-rock, Synthwave y dark wave) y 54 subgéneros con nombre y explicación en español e inglés
+    y todos los alias de los antiguos (`antes`); trasladados `mapeo_etiquetas.csv` (254 etiquetas),
+    `revision_clasificacion.csv` (37 filas), la familia de 5 fuentes (las de metal → `metal`, RMR folk → `folk`) y
+    `estado_fuentes.json`. Ids de familia conservados para no cambiar RSS ni calendarios (`rockmetal` → `metal` + `rock`,
+    `cantautores` → `folk`). Quitado `scraper/importar_taxonomia.py` (la importación de la agenda). Documentado en
+    `docs/taxonomia.md` (de dónde sale cada familia). **Falta**: reclasificar (`pipeline --desde=enriquecer`, en cuanto
+    acabe la recogida en marcha) y volver a pasar `migrar_taxonomia` para las listas de fin de año y el estado que
+    escriba la recogida; hasta entonces las pruebas de formato de `data/discos.json` fallan (ids antiguos).
+15. **Forma de trabajar (5-dic, mensaje 90)**: el usuario se queja con razón de que su mensaje de las 23:06 (géneros)
+    estuvo 8 horas sin respuesta y de que todo depende de la sesión y gasta sus tokens. Comprobado en la conversación
+    guardada: sus 8 mensajes desde las 21:39 del 4-dic están apuntados (Q063–Q074). Cambios: regla 7 de `CLAUDE.md`
+    (contestar primero), regla 8 y P10 (lo largo con la Action en la rama, que ya no publica fuera de `main`; comprobación
+    `trabajo_largo_en_github`).
+16. **Estado sin preguntar (5-dic, mensaje 91, P11)**: `docs/estado.md` se escribe solo (al empezar y acabar cada fase
+    del proceso y en cada validación, `scraper/estado.py`): % de requisitos y de peticiones cumplidas, fases de la web,
+    qué está en marcha, qué falta para terminar con los días estimados (`data/plan_cierre.yaml`; cada paso se da por
+    hecho cuando sus requisitos están en verde) y las peticiones pendientes. Comprobación `estado_al_dia`.
+17. **Siguiente**: cuando acabe `cadena5.sh`: motivos de los famosos que faltan, Caitlyn Smith y Zeitgeist, reseñas de
+    discos conocidos; `validar --fase W1…W10`, prueba en navegador, petición a `main` y publicar si todo cumple (la
+    Action del sábado 5-dic en `main` puede chocar con los datos de la rama). Después, la taxonomía si el usuario la decide.

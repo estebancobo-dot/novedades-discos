@@ -103,6 +103,10 @@ reglas:
   # Familia que da una fuente especializada (p. ej. una revista de country): "si_no_hay_subgeneros_claros" (solo si el
   # disco no tiene subgéneros claros de otra familia; decidido por el usuario el 29-nov) o "siempre" (como antes).
   familia_de_la_fuente: si_no_hay_subgeneros_claros
+  # Titular leído como nombre de artista ("Jack Barksdale Finds His Place on", "Michael Hurley’s 1964"): si una
+  # etiqueta de la propia fuente (de 2 palabras o más) es el principio del nombre leído y lo que sobra encaja aquí,
+  # el artista es la etiqueta. Lo que sobra en un nombre de grupo ("& The Moon", "Band") no encaja (4-dic).
+  artista_resto_titular: '^(?:[''’]s\s+\d{4}\b.*|\s+Surprise\b.*|.*\s[a-z]+)$'
   artista_generico: '(?i)^\s*(compilations?|various( artists)?|varios( artistas)?|v\.?/?a\.?|soundtracks?|ost|unknown artist)\s*$'
   # Número de canciones mencionado en una descripción ("13-song record", "five-song EP").
   pistas_en_texto: '(?i)\b(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)[- ](?:song|track)s?\b'
@@ -126,6 +130,20 @@ consolidacion:
     ei8ht: eight
   artista_recopilatorio: '(?i)^\s*(various artists|various|va|v\.a\.|tributes?|multiple artists|varios artistas)\s*$'
   titulo_no_nuevo: '(?i)(^\s*(watch (the )?(new |official )?video for|listen to )|original (motion picture )?soundtrack|\bOST\b|music from the (motion picture|series|film)|\bthe best of (19|20)\d\d\b|\(so far\)|\bgreatest hits\b|\bthe very best of\b|\b(19|20)\d\d\s*[-–]\s*(19|20)?\d\d\b|(?<=\w)\s+(deluxe|redux|expanded)( edition| version)?\s*$|[(\[-]\s*(deluxe|redux|expanded|anniversary)\b)'
+
+# Críticas de los medios desde Wikipedia (scraper/criticas_wikipedia.py, fase "criticas", 4-dic-2026): la tabla
+# «Album ratings» del artículo de cada disco conocido (medio, nota y la cita: enlace, titular, autor, fecha) y la nota
+# de Metacritic. El artículo de cada disco sale de las listas «List of AAAA albums» (sin búsquedas a ciegas). Se lee
+# /wiki/Título?action=raw (lo que permite el robots.txt de Wikipedia; /w/ y la API no). Caché: se vuelve a leer a los
+# `refrescar_dias` solo si el disco tiene menos de `refrescar_si_menos_de_dias` (las críticas se añaden al principio).
+criticas_wikipedia:
+  activo: true
+  listas: ["List_of_{anio}_albums_(January–June)", "List_of_{anio}_albums_(July–December)"]
+  articulo: "https://en.wikipedia.org/wiki/{titulo}?action=raw"
+  plantillas: ["Album ratings", "Music ratings"]
+  refrescar_dias: 14
+  refrescar_si_menos_de_dias: 240
+  max_articulos: 1500
 
 enriquecimiento:
   musicbrainz: true
@@ -177,8 +195,11 @@ rutas:
   listas_anuales: data/listas_anuales.json   # listas de fin de año (lo mejor de cada año)
   estado_pipeline: data/estado_pipeline.json # fases hechas de la última ejecución (para reanudar)
   cache_artistas: data/cache/artistas.json   # origen y discografía de cada artista (MusicBrainz)
+  cache_criticas_wikipedia: data/cache/criticas_wikipedia.json  # tabla de críticas de cada artículo de Wikipedia
+  referencia_wikipedia: data/referencia_wikipedia.json   # discos conocidos (con artículo) de las listas de Wikipedia (R43)
   artistas: data/artistas.json               # lo que usa la web (por identificador de MusicBrainz)
   popularidad: data/popularidad.json         # oyentes de cada disco (ListenBrainz)
+  fama_artistas: data/fama_artistas.json     # oyentes (ListenBrainz) y seguidores (Deezer) de cada artista
   cache_radar_deezer: data/cache/radar_deezer.json  # número de Deezer de cada artista y sus relacionados (radar)
 
 # Datos de artista (scraper/artistas.py, W7): origen y discografía de MusicBrainz (≤ 1 petición/s) y popularidad
@@ -189,9 +210,15 @@ artistas:
   refrescar_discografia_dias: 60
   max_consultas: 4000                 # por ejecución; la siguiente sigue por donde se quedó
   popularidad: {activo: true, lote: 100, pausa: 1.5, url: "https://api.listenbrainz.org/1/popularity/release-group"}
+  # Fama del artista (4-dic): oyentes en ListenBrainz y seguidores en Deezer (gratis, sin clave). La web ordena
+  # cada semana por fama (web.fama) para que los discos conocidos salgan primero.
+  fama: {activo: true, lote: 100, pausa: 1.5, url_listenbrainz: "https://api.listenbrainz.org/1/popularity/artist",
+         refrescar_dias: 90, max_consultas_deezer: 4000}
 
 # Validación automática de todas las capas (scraper/validar.py). Umbrales de cada comprobación.
 validacion:
+  # Con la taxonomía de 9 familias (5-dic), una fuente de una familia también reseña estas otras (R13, coherencia con las fuentes)
+  familias_afines: {country: [folk, blues], hardrock: [metal], metal: [hardrock]}
   lighthouse_min: 90           # nota mínima de rendimiento en móvil (R39, U10, K5)
   # Palabras que delatan un titular de noticia colado como disco (aviso semanal con ejemplos, para ampliar
   # reglas.no_es_disco si aparece un patrón nuevo). Incluye casos dudosos a propósito: se revisan por el aviso.
@@ -205,6 +232,15 @@ validacion:
   acuerdo_wikipedia_min_pct: 85
   resenas_min_pct: 50             # discos publicados con al menos una reseña
   resenas_mes_min_fraccion: 0.5   # ningún mes con menos de la mitad de la media de discos con reseña (30-nov)
+  resenas_conocidos_min: 3          # discos con nota de Metacritic (Wikipedia): al menos 3 reseñas…
+  resenas_conocidos_min_pct: 90     # …en el 90 % de ellos (4-dic)
+  datos_max_dias: 8                 # P8: la última recogida no puede tener más de 8 días
+  famosos_min_pct: 95               # R43: discos conocidos de nuestros géneros (listas de Wikipedia) presentes
+  # R43: un disco conocido apartado por una regla del usuario no cuenta como perdido (sí se lista aparte)
+  famosos_motivos_validos: '(?i)\bEP\b|SINGLE|reedición|Compilation|recopilatorio|idioma [a-z]{3}|Live\b|directo|fuera de la ventana'
+  fama_min_pct: 95                  # R42: discos publicados con medida de fama
+  taxonomia_min_discos_subgenero: 10   # R48: un subgénero con menos discos no ayuda a filtrar
+  taxonomia_max_pct_familia: 30        # R48: ninguna familia con más de este % de los discos
   cobertura_min_pct: {portada: 95, fecha_exacta: 85, sello: 70, pistas: 80, enlace_escucha: 80, subgenero: 75}
   salto_max_pct: 30                 # cambio semana a semana que se marca como aviso
   listas_anuales_desde: 2019
@@ -231,6 +267,10 @@ web:
   # descripcion_en… y sus textos de site/i18n/<idioma>.json. Idioma para móviles en otro idioma:
   idiomas: [es, en]
   idioma_por_defecto: en
+  # Fama de cada disco (R42, 4-dic), para poner primero los conocidos y para los puntos de la tarjeta: cada señal se
+  # pasa a su posición entre todos los discos y se suman con estos pesos. "artista" = la mejor de seguidores en
+  # Deezer y oyentes en ListenBrainz; "disco" = oyentes del disco en ListenBrainz; "wikipedia" = tiene artículo.
+  fama: {pesos: {artista: 3, disco: 1, resenas: 2, listas: 1, wikipedia: 1}}
   # "Discos a seguir" de la portada: discos de los últimos N días con la frase de su mejor reseña (máx. letras)
   citas_dias: 60
   # "Imprescindibles" (como los must-hear de AOTY): nota media mínima y número mínimo de reseñas con nota

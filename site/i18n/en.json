@@ -93,6 +93,7 @@
   "inicio.mejores_notas": "Top recent scores",
   "inicio.proximos": "Upcoming releases",
   "inicio.ver_proximos": "See all {n} upcoming",
+  "inicio.menos_conocidos": "Show {n} lesser-known albums",
   "inicio.semanas_anteriores": "Show earlier weeks",
   "cal.dia": {
     "one": "{dia}: {n} album",
@@ -191,7 +192,7 @@
   "filtros.activos": "Active filters",
   "filtros.quitar": "Remove the {nombre} filter",
   "filtros.nota": "Score {n}+",
-  "filtros.quitar_todo": "Clear all",
+  "filtros.quitar_todo": "Clear filters",
   "ficha.escuchar_aqui": "Play it here with the Deezer player",
   "ficha.anterior": "Previous album",
   "ficha.siguiente": "Next album",
@@ -240,5 +241,16 @@
   "nav.mejor": "Best",
   "nav.proximos": "Upcoming",
   "nav.mia": "My music",
-  "nav.atras": "Back"
+  "nav.atras": "Back",
+  "nav.inicio": "Side A · home",
+  "panel.periodo": "Period",
+  "inicio.semana_pasada": "Last week",
+  "leyenda.abrir": "What do the marks mean?",
+  "leyenda.titulo": "What each mark means",
+  "leyenda.nota": "Average press review score out of 10: green 8 or more, yellow 6 to 7.9, red under 6.",
+  "leyenda.puntos": "How well known the album is, 1 to 5: the artist's Deezer followers, ListenBrainz listeners, reviews, year-end lists and whether it has a Wikipedia article. Each week the best known come first.",
+  "leyenda.destacado": "Average score of 8 or more, or 3 or more reviews. You can filter by it in Filters.",
+  "leyenda.tipo": "Not a studio album (live, compilation…).",
+  "leyenda.lista": "It's in My list.",
+  "comun.cerrar": "Close"
 }

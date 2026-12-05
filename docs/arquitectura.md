@@ -23,6 +23,12 @@ público de la web.
                   extra.json
 ```
 
+Entre `enriquecer` y `clasificar` va la fase **`criticas`** (`scraper/criticas_wikipedia.py`, 4-dic-2026): para los
+discos que las listas «List of AAAA albums» de Wikipedia enlazan a su artículo, lee la tabla de críticas
+(«Album ratings»: medio, nota, enlace, titular, autor, fecha) y la nota de Metacritic, y las añade como reseñas
+(vía «wikipedia»). Caché `data/cache/criticas_wikipedia.json`. Después de `clasificar_2` va `artistas` (origen,
+discografía y popularidad) y, al final, `referencias` y `validar`.
+
 **Patrón:** *git scraping* (datos que un proceso programado recoge y guarda como archivos
 versionados en el propio repositorio) + **web estática** (HTML, CSS y JavaScript sin
 servidor) + **GitHub Actions** como ejecutor. Se eligió porque:
@@ -96,6 +102,41 @@ un corte a mitad de escritura deja el archivo anterior intacto.
 **Ritmos que se respetan siempre:** MusicBrainz 1 petición cada 1,1 s (aunque haya consultas
 en paralelo: un candado por web controla el inicio de cada petición), Bandcamp 1 cada 4 s,
 iTunes 1 cada 3,1 s, Discogs 1 cada 2,5 s, el resto 1 cada 2 s o lo que diga su `robots.txt`.
+
+## Cómo se completan los datos
+
+Respuesta a la pregunta del usuario (4-dic-2026). La comprobación `doc_proceso_datos` (requisito R47) avisa si esta
+sección desaparece. Todo lo hace la Action de cada sábado (`.github/workflows/semanal.yml`), sin sesión de Claude.
+
+**Discos nuevos** (los que aparecen esa semana):
+
+1. `recoger` relee las últimas 3 semanas de cada fuente (`recogida.dias_relectura_incremental: 21`): prensa, sellos,
+   listados, radares de MusicBrainz y Deezer, listas de Wikipedia y listas de fin de año. Une repetidos, busca el disco
+   en MusicBrainz y Bandcamp y aplica las reglas (EP, idioma, reediciones, fechas). Lo que se aparta queda en
+   `data/descartados.json` con el motivo.
+2. `enriquecer`: Deezer a todos (enlace, álbum/EP, portada, canciones); Wikidata, Discogs y Last.fm solo a los que
+   aún no tienen subgénero.
+3. `criticas`: si Wikipedia tiene artículo del disco, su tabla de críticas (medio, nota, autor, fecha, enlace).
+4. `clasificar` → `mapear` (etiquetas nuevas: Wikidata y, si hay token, Claude del plan Pro) → `clasificar`.
+5. `artistas` (origen y discografía de MusicBrainz, oyentes de ListenBrainz), `web`, `referencias` y `validar`.
+
+**Discos que ya estaban** (de semanas anteriores):
+
+- Se conservan con todo lo que ya tenían y se les **suman** las fuentes y reseñas nuevas (`_fusionar` en
+  `scraper/recoger.py`): una reseña que sale un mes después del disco se añade a su ficha.
+- Los descartes anteriores también se conservan (antes se borraban en cada lectura parcial; corregido el 4-dic).
+- Lo que se guarda caduca y se vuelve a pedir: «no está en Deezer» a los 7 días (un anunciado aparece el día que
+  sale), «no está en MusicBrainz» a los 10, las críticas de Wikipedia cada 14 días mientras el disco tenga menos de 8 meses, la
+  discografía de cada artista cada 60.
+
+**Años pasados:**
+
+- La ventana es todo 2026 más los últimos 5 meses y los próximos 6 (`ventana` en `data/config.yaml`). Los discos de
+  antes **no se recogen** semana a semana.
+- «Lo mejor de cada año» de 2019 a 2025 sale solo de las 22 listas de fin de año (`rol: lista_anual` en
+  `data/fuentes.yaml`, guardadas en `data/listas_anuales.json`): no hay catálogo completo de esos años.
+- Cargar el catálogo completo de 2025 está pendiente (P1 en `docs/plan.md`): basta con poner 2025 en
+  `ventana.anios_completos` y lanzar una recogida completa (varias horas por el ritmo de MusicBrainz y Bandcamp).
 
 ## 5. Clasificación y uso de IA
 

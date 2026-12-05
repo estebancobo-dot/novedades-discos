@@ -1,0 +1,103 @@
+# Todas las peticiones del usuario en el chat, desde el primer mensaje (21-nov-2026), con los requisitos que
+# las cubren (data/requisitos.yaml). Sacadas una a una del historial de la conversación el 4-dic-2026.
+#
+# El estado NO se escribe a mano: lo calcula scraper/validar.py (comprobación `peticiones_registradas`) con el
+# estado de sus requisitos en la última validación: cumplida (todos en verde) o pendiente (y cuáles faltan).
+# Falla si una petición no tiene requisito o nombra uno que no existe.
+#
+# Cómo se mantiene: cada mensaje nuevo del usuario que pida algo se apunta aquí en el mismo paso de trabajo
+# (CLAUDE.md, «Cómo se trabaja»). `mensaje` es su número en docs/peticiones.md.
+#
+# Campos: id · mensaje · tambien (otros mensajes que piden lo mismo) · fecha · pide (en palabras del usuario, resumido) · requisitos · rechazada (si una regla
+# del propio usuario lo impide; se explica por qué).
+
+peticiones:
+  # ---- 21-nov: el encargo inicial (mensaje 1)
+  - {id: Q001, mensaje: 1, fecha: 2026-11-21, pide: "Web de novedades de country/americana/folk y hard rock/AOR, solo discos en inglés", requisitos: [R1, R2]}
+  - {id: Q002, mensaje: 1, fecha: 2026-11-21, pide: "Mejor que el mercado frente a AOTY y la prensa: más discos, antes y con el subgénero correcto; si no, decirlo", requisitos: [R3]}
+  - {id: Q003, mensaje: 1, fecha: 2026-11-21, pide: "Taxonomía cerrada con alias, varios subgéneros por disco y subgéneros frontera", requisitos: [R8, M2, M3]}
+  - {id: Q004, mensaje: 1, fecha: 2026-11-21, pide: "Etiquetas que no encajan: al LLM una sola vez y guardar la respuesta en mapeo_etiquetas.csv", requisitos: [R10]}
+  - {id: Q005, mensaje: 1, fecha: 2026-11-21, pide: "Nunca crear subgéneros automáticamente: proponerlos en el informe", requisitos: [R11]}
+  - {id: Q006, mensaje: 1, fecha: 2026-11-21, pide: "Fuentes de prensa, listados y sellos concretos, verificadas una a una; descartar las de captcha", requisitos: [R14, M4, R18]}
+  - {id: Q007, mensaje: 1, fecha: 2026-11-21, pide: "Enriquecer con Bandcamp y MusicBrainz a 1 petición/4 s y 1/s; ante captcha o bloqueo, parar y avisar", requisitos: [R17, R18, R19]}
+  - {id: Q008, mensaje: 1, fecha: 2026-11-21, pide: "Buscar 5 fuentes más por familia y proponerlas", requisitos: [R15]}
+  - {id: Q009, mensaje: 1, fecha: 2026-11-21, pide: "Datos de cada disco (artista, título, fecha, sello, subgéneros, etiquetas, portada, pistas, tipo, fuentes, reseñas, enlaces); los EP se descartan", requisitos: [R26, R4]}
+  - {id: Q010, mensaje: 1, fecha: 2026-11-21, pide: "Portada: cuadrícula de portadas por semana, la más reciente arriba", requisitos: [R27]}
+  - {id: Q011, mensaje: 1, fecha: 2026-11-21, pide: "Ficha: portada, artista, título, fecha, sello, subgéneros, reseñado en (con notas) y enlaces", requisitos: [R28]}
+  - {id: Q012, mensaje: 1, fecha: 2026-11-21, pide: "Filtros: familia, subgénero múltiple, fechas (5 meses por defecto), sello y búsqueda", requisitos: [R29]}
+  - {id: Q013, mensaje: 1, fecha: 2026-11-21, pide: "Pensada primero para móvil", requisitos: [R30, X13]}
+  - {id: Q014, mensaje: 1, fecha: 2026-11-21, pide: "Estática en GitHub Pages y datos actualizados cada semana con una Action", requisitos: [R31, R35, P8]}
+  - {id: Q015, mensaje: 1, fecha: 2026-11-21, pide: "Informe: discos por familia y subgénero, % con subgénero, % en Bandcamp, solo en una fuente, comparación con AOTY", requisitos: [M1]}
+  - {id: Q016, mensaje: 1, fecha: 2026-11-21, pide: "Plan corto antes de programar y un commit por fase", requisitos: [R34]}
+  - {id: Q017, mensaje: 1, fecha: 2026-11-21, pide: "No inventar datos ni fuentes; si algo no funciona, decirlo y seguir", requisitos: [R20]}
+  # ---- 21/22-nov
+  - {id: Q018, mensaje: 2, fecha: 2026-11-21, pide: "Preguntas y explicaciones sin tecnicismos", requisitos: [M5]}
+  - {id: Q019, mensaje: 3, tambien: [44, 45, 46, 51], fecha: 2026-11-21, pide: "LLM solo con el plan Pro, sin clave ni gasto (repetido en los mensajes 44, 45, 46 y 51)", requisitos: [R12]}
+  - {id: Q020, mensaje: 4, fecha: 2026-11-21, pide: "Extensible sin código escrito a mano: todo configurable", requisitos: [R21]}
+  - {id: Q021, mensaje: 4, tambien: [6], fecha: 2026-11-21, pide: "Fuentes de r/Music: Pause & Play, Hello Weimar Republic, Bandcamp Daily, Metacritic, AllMusic, AOTY (también el mensaje 6)", requisitos: [M6]}
+  - {id: Q022, mensaje: 8, fecha: 2026-11-22, pide: "Repositorios: albumoftheyearapi, album-of-the-year-analysis, topic allmusic, radares de Spotify, MusicReleases", requisitos: [M7]}
+  - {id: Q023, mensaje: 8, fecha: 2026-11-22, pide: "Fuentes de agenda-conciertos: Wikipedia, Wikidata, Discogs, MusicBrainz, Last.fm, ReccoBeats, Wikimedia", requisitos: [M8]}
+  - {id: Q024, mensaje: 9, fecha: 2026-11-22, pide: "Usar de verdad los repositorios que he pasado", requisitos: [R23]}
+  - {id: Q025, mensaje: 10, fecha: 2026-11-22, pide: "Pruebas de concepto saltándose Cloudflare con otras apps", requisitos: [M9], rechazada: "La regla del propio usuario (mensaje 1 y CLAUDE.md) es no saltarse captchas ni bloqueos, tampoco desde otras máquinas o servicios. Se respeta y se avisa."}
+  - {id: Q026, mensaje: 11, fecha: 2026-11-22, pide: "Usar la lista de Wikipedia «List of 2026 albums»", requisitos: [R22]}
+  - {id: Q027, mensaje: 13, tambien: [14], fecha: 2026-11-22, pide: "Añadir los géneros y subgéneros de agenda-conciertos (rock, pop y afines; también el mensaje 14)", requisitos: [R9, R46]}
+  - {id: Q028, mensaje: 13, fecha: 2026-11-22, pide: "Sacar los discos de todo 2026", requisitos: [R6]}
+  - {id: Q029, mensaje: 13, fecha: 2026-11-22, pide: "Vistas reducidas con los mejores discos de cada año", requisitos: [R7, F1, F4]}
+  - {id: Q030, mensaje: 15, fecha: 2026-11-22, pide: "UX moderna, usable y flexible tras un estudio del estado del arte a fondo de todas las webs parecidas", requisitos: [R32, P5, X1, X2, X3, X4]}
+  - {id: Q031, mensaje: 16, tambien: [17, 26, 30, 57], fecha: 2026-11-22, pide: "Revisar qué ofrecen AOTY, RYM, Metacritic y AllMusic, de forma automática (también 17, 26, 30 y 57)", requisitos: [R33, P6]}
+  - {id: Q032, mensaje: 22, tambien: [23], fecha: 2026-11-22, pide: "Repositorios de GitHub sobre novedades de discos y sus capturas (también el 23)", requisitos: [R23, P5]}
+  - {id: Q033, mensaje: 24, fecha: 2026-11-22, pide: "¿Tidal tiene API gratis?", requisitos: [M10, R25]}
+  - {id: Q034, mensaje: 25, tambien: [47, 48], fecha: 2026-11-22, pide: "Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48)", requisitos: [P9, R37]}
+  - {id: Q035, mensaje: 27, fecha: 2026-11-22, pide: "Claves LASTFM_KEY y DISCOGS_TOKEN como secretos, sin que salgan en claro", requisitos: [R40]}
+  - {id: Q036, mensaje: 29, fecha: 2026-11-22, pide: "Ser automático y autónomo", requisitos: [R36]}
+  - {id: Q037, mensaje: 31, fecha: 2026-11-22, pide: "Lo mejor del año: cómo se hace y qué géneros incluye", requisitos: [R7, F1, F2, F5]}
+  - {id: Q038, mensaje: 32, tambien: [33], fecha: 2026-11-22, pide: "No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33)", requisitos: [R16, R36, P4]}
+  - {id: Q039, mensaje: 34, fecha: 2026-11-22, pide: "Listas de fin de año de yearendlists.com (AllMusic y todas las de discos)", requisitos: [R24, F4]}
+  - {id: Q040, mensaje: 36, fecha: 2026-11-22, pide: "¿Aportan Musicboard, MusicTaste y The Shfl?", requisitos: [R24]}
+  # ---- 27/28-nov
+  - {id: Q041, mensaje: 42, fecha: 2026-11-27, pide: "Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker?", requisitos: [R37, R31, M11]}
+  - {id: Q042, mensaje: 43, fecha: 2026-11-27, pide: "Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad, IA, UX y estado del arte, todo automático sin gastar", requisitos: [R37, R38, R39, R12, R32, P5, R36]}
+  - {id: Q043, mensaje: 47, fecha: 2026-11-27, pide: "Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa?", requisitos: [P9, P4, P5]}
+  - {id: Q044, mensaje: 48, fecha: 2026-11-27, pide: "Revisar el chat de arriba a abajo y escribir lo pedido, lo hecho y lo validado", requisitos: [P9]}
+  - {id: Q045, mensaje: 49, fecha: 2026-11-27, pide: "Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar lo posible", requisitos: [P9, R37]}
+  - {id: Q046, mensaje: 52, tambien: [53], fecha: 2026-11-28, pide: "Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53)", requisitos: [R36, P4]}
+  - {id: Q047, mensaje: 54, fecha: 2026-11-28, pide: "Aprobar las peticiones de cambio de forma automática", requisitos: [K1]}
+  - {id: Q048, mensaje: 55, fecha: 2026-11-28, pide: "Web profesional: carátulas, reseñas integradas, puntuaciones claras y artistas claros", requisitos: [B1, J1, B4, C4, C5, D1, I3]}
+  - {id: Q049, mensaje: 56, fecha: 2026-11-28, pide: "Revisar a fondo New Music Tracker", requisitos: [M11, K3]}
+  - {id: Q050, mensaje: 57, fecha: 2026-11-28, pide: "Poder cargar el año 2025 en el futuro", requisitos: [P1]}
+  - {id: Q051, mensaje: 57, fecha: 2026-11-28, pide: "Saber cómo entran los discos nuevos cada semana y que no se pierden", requisitos: [P2, P3, P8, R43, R44]}
+  - {id: Q052, mensaje: 57, tambien: [58], fecha: 2026-11-28, pide: "Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas)", requisitos: [P4, R13, P3]}
+  - {id: Q053, mensaje: 59, fecha: 2026-11-28, pide: "Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada", requisitos: [P4, R37, K1]}
+  - {id: Q054, mensaje: 62, tambien: [63], fecha: 2026-11-28, pide: "Web en inglés y español con selector (y el 63: cambiar el título)", requisitos: [L1, L2, L3, L4, L5, L6]}
+  # ---- 29-nov
+  - {id: Q055, mensaje: 67, fecha: 2026-11-29, pide: "Lo valoras tú contra los requisitos, no yo", requisitos: [K1]}
+  - {id: Q056, mensaje: 73, fecha: 2026-11-29, pide: "Mejoras de usabilidad en todas las secciones (listados, velocidad, filtros, detalles) y todos los requisitos en la web", requisitos: [U1, U2, U3, U4, U5, U6, U7, U8, U9, U10]}
+  - {id: Q057, mensaje: 74, fecha: 2026-11-29, pide: "Todos los años y meses en los filtros y filtros rápidos de fechas", requisitos: [E11, E12]}
+  - {id: Q058, mensaje: 76, fecha: 2026-11-29, pide: "Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20)", requisitos: [R13]}
+  - {id: Q059, mensaje: 76, fecha: 2026-11-29, pide: "Enlace a Tidal (¿fijo o búsqueda?)", requisitos: [C8]}
+  - {id: Q060, mensaje: 77, fecha: 2026-11-29, pide: "Enlace de cada canción", requisitos: [C21]}
+  # ---- 30-nov
+  - {id: Q061, mensaje: 80, tambien: [81, 82], fecha: 2026-11-30, pide: "¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensifier (80–82)", requisitos: [R44, P3, R16]}
+  - {id: Q062, mensaje: 0, fecha: 2026-11-30, pide: "¿Cómo haces las críticas? Ella Langley – Dandelion es muy famoso y no tiene ninguna (mensaje con capturas)", requisitos: [R45]}
+  - {id: Q063, mensaje: 83, fecha: 2026-11-30, pide: "Navegación y usabilidad con un estudio de la UX más moderna", requisitos: [X1, X2, X3, X4, X5, X6, X7, X8, X9]}
+  # ---- 4-dic
+  - {id: Q064, mensaje: 85, fecha: 2026-12-04, pide: "En el móvil (Pixel 9): cómo se vuelve al inicio y cómo se limpian los filtros; menos confuso", requisitos: [X10, X11, X13, X14]}
+  - {id: Q065, mensaje: 85, fecha: 2026-12-04, pide: "Qué significan Destacados (Featured) y los distintos iconos", requisitos: [X12]}
+  - {id: Q066, mensaje: 85, fecha: 2026-12-04, pide: "Demasiados discos al azar y nada famosos; faltan los importantes de artistas de éxito, en todos los estilos", requisitos: [R42, R43]}
+  - {id: Q067, mensaje: 85, fecha: 2026-12-04, pide: "Que los discos de cada semana entren solos", requisitos: [P2, P8]}
+  - {id: Q068, mensaje: 85, fecha: 2026-12-04, pide: "Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados", requisitos: [P7, P1, R47]}
+  - {id: Q069, mensaje: 85, fecha: 2026-12-04, pide: "¿Se han tenido en cuenta las listas de años que pasé?", requisitos: [R24, F4]}
+  - {id: Q070, mensaje: 85, fecha: 2026-12-04, pide: "Cómo se decidieron los géneros y subgéneros", requisitos: [R46]}
+  - {id: Q071, mensaje: 85, fecha: 2026-12-04, pide: "Todo lo del chat grabado en tareas validadas; proceso automático y que no dependa del chat", requisitos: [P9, R36]}
+  # ---- 5-dic
+  - {id: Q072, mensaje: 86, fecha: 2026-12-05, pide: "¿Tiene sentido para discos el árbol de géneros sacado de la agenda de conciertos? Quiero esos géneros o parecidos, pero la taxonomía puede ser completamente diferente (y el estado de todo)", requisitos: [R48]}
+  - {id: Q073, mensaje: 88, fecha: 2026-12-05, pide: "Adelante con la propuesta de géneros tal cual (y de dónde la he sacado)", requisitos: [R48, R46]}
+  - {id: Q074, mensaje: 90, fecha: 2026-12-05, pide: "Contestar cada mensaje y tenerlo en cuenta en el plan; terminar sin depender de la sesión (se queda sin tokens)", requisitos: [P9, P10]}
+  - {id: Q075, mensaje: 91, fecha: 2026-12-05, pide: "Saber el estado de las tareas: hecho, en marcha, pendiente, % acabado y cuántos días faltan", requisitos: [P11]}
+  - {id: Q076, mensaje: 92, fecha: 2026-12-05, pide: "Gastar mucho menos cuota (18 % de la semanal desde las 22 h) y no quedarse parado de madrugada", requisitos: [P10, P11]}
+  - {id: Q077, mensaje: 93, fecha: 2026-12-05, pide: "Qué hay en la web y qué discos entran este sábado: la recogida programada tiene que funcionar sí o sí", requisitos: [P8, P2]}
+  - {id: Q078, mensaje: 95, fecha: 2026-12-05, pide: "No perder trabajo por cortes (¿qué persistencia y cada cuánto?) y no tener que abrir él sesiones nuevas", requisitos: [P10, P2]}
+  - {id: Q079, mensaje: 97, fecha: 2026-12-05, pide: "¿Todo es automático y tú no haces nada? Gastar pocos tokens pero acabar todas las tareas pendientes del plan; la sesión nueva no debe perder el contexto", requisitos: [P10, P11]}
+
+# Mensajes que no piden nada nuevo (preguntas de estado, confirmaciones o permisos): no generan petición.
+mensajes_sin_peticion: [5, 7, 12, 18, 19, 20, 21, 28, 35, 37, 38, 39, 40, 41, 50, 60, 61, 64, 65, 66, 68, 69, 70, 71, 72, 75, 78, 79, 84, 87, 89, 94, 96, 98, 99]   # 99: delega la arquitectura (sin ruido, sin gastar tokens, todo automático y asíncrono; ya cubierto por Q074/Q076/Q078, P10); 87: qué pasa si baja el modelo; 98: ¿puede bajar ya a Sonnet medio? (sí: lo que queda es mecánico); 89: qué está hecho y qué queda del plan y si todo es automático (respuesta: docs/plan.md «Estado»); 94: estado tras lanzar él la Action de main; 96: pide programar la sesión de las 11:30 (tarea programada trig_01RJRgt2BNqTnHUbBzQV9fHU)
