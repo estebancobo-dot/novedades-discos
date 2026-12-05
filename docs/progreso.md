@@ -223,4 +223,7 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
     `publicacion.fases` en `data/config.yaml`, menos `publicacion.aceptados`: hoy F8), abre la petición, la fusiona y pide a
     `semanal.yml` publicar (`modo=publicar`: solo la web, sin recoger). Prueba: `test_puerta_de_publicacion`. GitHub ejecuta este
     workflow tal como está en `main`, así que **funciona desde que este cambio se fusione a `main`** (la primera vez, a mano).
-    Para quitar F8 de `aceptados`: K7 (cargar 2025). No se ha podido probar de extremo a extremo hasta que esté en `main`.
+    Para quitar F8 de `aceptados`: K7 (cargar 2025). Fusionado a `main` (#29). Probado en GitHub: el modo `publicar` de `semanal.yml` (publica sin recoger, web real con `vivo.mjs` en verde) y
+    `publicar-rama.yml` sin nada que fusionar (para a tiempo). **Sin probar aún**: el camino de fusión real (abrir la petición con el token
+    de la Action y fusionar); se verá la próxima vez que una rama tenga cambios. Si falla por permisos, activar en Settings → Actions →
+    «Allow GitHub Actions to create and approve pull requests» (cae a la fusión directa si no).
