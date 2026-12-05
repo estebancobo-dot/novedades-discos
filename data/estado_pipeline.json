@@ -27,8 +27,20 @@
    "segundos": 6
   },
   "mapear": {
+   "estado": "hecha",
+   "inicio": "2026-12-05T10:38:08+00:00",
+   "fin": "2026-12-05T11:27:08+00:00",
+   "segundos": 2940
+  },
+  "clasificar_2": {
+   "estado": "hecha",
+   "inicio": "2026-12-05T11:27:08+00:00",
+   "fin": "2026-12-05T11:27:15+00:00",
+   "segundos": 7
+  },
+  "artistas": {
    "estado": "en_curso",
-   "inicio": "2026-12-05T10:38:08+00:00"
+   "inicio": "2026-12-05T11:27:15+00:00"
   }
  }
 }

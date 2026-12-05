@@ -27997,8 +27997,8 @@
    "metal"
   ],
   "subgeneros": [
-   "symphonic-metal",
-   "folk-rock"
+   "folk-rock",
+   "symphonic-metal"
   ],
   "etiquetas_originales": [],
   "descripciones": [],
@@ -78425,8 +78425,8 @@
   "subgeneros": [
    "experimental-rock",
    "grindcore",
-   "progressive-metal",
-   "hardcore"
+   "hardcore",
+   "progressive-metal"
   ],
   "etiquetas_originales": [],
   "descripciones": [],
@@ -141185,10 +141185,12 @@
   "estado": "publicado",
   "sello": "Century Media",
   "familias": [
-   "metal"
+   "metal",
+   "rock"
   ],
   "subgeneros": [
-   "metalcore"
+   "metalcore",
+   "alternative-rock"
   ],
   "etiquetas_originales": [],
   "descripciones": [],
@@ -243930,9 +243932,11 @@
   "estado": "publicado",
   "sello": "Stroom",
   "familias": [
+   "folk",
    "rock"
   ],
   "subgeneros": [
+   "indie-folk",
    "experimental-rock"
   ],
   "etiquetas_originales": [],
@@ -273525,12 +273529,10 @@
   "estado": "publicado",
   "sello": "Mystic Production",
   "familias": [
-   "hardrock",
-   "rock"
+   "hardrock"
   ],
   "subgeneros": [
-   "prog-rock",
-   "experimental-rock"
+   "prog-rock"
   ],
   "etiquetas_originales": [],
   "descripciones": [],
@@ -414364,6 +414366,7 @@
   ],
   "subgeneros": [
    "experimental-rock",
+   "post-rock",
    "psychedelic-rock"
   ],
   "etiquetas_originales": [],
@@ -522545,9 +522548,11 @@
   "sello": "Easy Eye Sound",
   "familias": [
    "blues",
+   "indiepop",
    "punkgarage"
   ],
   "subgeneros": [
+   "pop-rock",
    "garage-rock",
    "soul-blues"
   ],
@@ -637457,14 +637462,10 @@
   "estado": "publicado",
   "sello": "BMG Rights Management (US) LLC",
   "familias": [
-   "indiepop",
-   "rock"
+   "indiepop"
   ],
   "subgeneros": [
-   "pop-rock",
-   "classic-rock",
-   "indie-pop",
-   "psychedelic-rock"
+   "pop-rock"
   ],
   "etiquetas_originales": [],
   "descripciones": [],
