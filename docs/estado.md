@@ -12,7 +12,7 @@ Escrito solo el 2026-12-05 14:44 UTC (proceso y validación: `python -m scraper.
 
 ## En marcha
 
-- Proceso de datos (incremental), empezado el 2026-12-05 14:33 UTC: fase **—** (3 de 11). Faltan: clasificar, mapear, clasificar_2, artistas, informe, web, referencias, validar.
+- Proceso de datos (incremental), empezado el 2026-12-05 14:33 UTC: fase **—** (4 de 11). Faltan: mapear, clasificar_2, artistas, informe, web, referencias, validar.
 
 ## Qué falta para terminar
 
