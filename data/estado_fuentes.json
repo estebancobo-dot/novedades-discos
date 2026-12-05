@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-29",
+ "fecha": "2026-12-05",
  "ventana": [
   "2026-01-01",
   "2027-06-05"
@@ -13,7 +13,7 @@
    "estado": "ok",
    "detalle": "(lectura guardada)",
    "paginas": 3,
-   "items": 713
+   "items": 714
   },
   "scm_resenas": {
    "nombre": "Saving Country Music – reseñas",
@@ -21,9 +21,9 @@
    "familia": "country",
    "rol": "resena",
    "estado": "ok",
-   "detalle": "",
-   "paginas": 18,
-   "items": 24
+   "detalle": "(lectura guardada)",
+   "paginas": 2,
+   "items": 3
   },
   "scm_noticias": {
    "nombre": "Saving Country Music – noticias",
@@ -32,8 +32,8 @@
    "rol": "noticia",
    "estado": "ok",
    "detalle": "(lectura guardada)",
-   "paginas": 18,
-   "items": 20
+   "paginas": 2,
+   "items": 1
   },
   "holler": {
    "nombre": "Holler – First Listen",
@@ -51,19 +51,19 @@
    "familia": "country",
    "rol": "noticia",
    "estado": "ok",
-   "detalle": "",
-   "paginas": 400,
-   "items": 52
+   "detalle": "(lectura guardada)",
+   "paginas": 30,
+   "items": 1
   },
   "americanauk": {
    "nombre": "Americana UK",
    "web": "https://americana-uk.com",
    "familia": "country",
    "rol": "resena",
-   "estado": "bloqueada",
-   "detalle": "americana-uk.com: cabecera cf-mitigated: challenge",
-   "paginas": 0,
-   "items": 0
+   "estado": "ok",
+   "detalle": "",
+   "paginas": 4,
+   "items": 39
   },
   "twangville": {
    "nombre": "Twangville",
@@ -71,9 +71,9 @@
    "familia": "country",
    "rol": "resena",
    "estado": "ok",
-   "detalle": "",
-   "paginas": 37,
-   "items": 146
+   "detalle": "(lectura guardada)",
+   "paginas": 3,
+   "items": 10
   },
   "cst": {
    "nombre": "Country Standard Time – CD releases",
@@ -83,7 +83,7 @@
    "estado": "ok",
    "detalle": "(lectura guardada)",
    "paginas": 1,
-   "items": 30
+   "items": 26
   },
   "nodepression": {
    "nombre": "No Depression",
@@ -92,8 +92,8 @@
    "rol": "resena",
    "estado": "ok",
    "detalle": "",
-   "paginas": 24,
-   "items": 142
+   "paginas": 2,
+   "items": 12
   },
   "klof": {
    "nombre": "KLOF Mag (antes Folk Radio UK)",
@@ -102,8 +102,8 @@
    "rol": "resena",
    "estado": "ok",
    "detalle": "",
-   "paginas": 57,
-   "items": 250
+   "paginas": 4,
+   "items": 16
   },
   "glide": {
    "nombre": "Glide Magazine",
@@ -122,18 +122,18 @@
    "rol": "resena",
    "estado": "ok",
    "detalle": "(lectura guardada)",
-   "paginas": 92,
-   "items": 526
+   "paginas": 6,
+   "items": 35
   },
   "heavyharmonies": {
    "nombre": "Heavy Harmonies – New Additions",
    "web": "https://heavyharmonies.com",
    "familia": "hardrock",
    "rol": "listado",
-   "estado": "ok",
-   "detalle": "(lectura guardada)",
-   "paginas": 1,
-   "items": 300
+   "estado": "prohibida",
+   "detalle": "robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/newcds.cgi",
+   "paginas": 0,
+   "items": 0
   },
   "melodicrock": {
    "nombre": "MelodicRock.com",
@@ -171,19 +171,19 @@
    "familia": "hardrock",
    "rol": "resena",
    "estado": "ok",
-   "detalle": "",
-   "paginas": 92,
-   "items": 288
+   "detalle": "(lectura guardada)",
+   "paginas": 7,
+   "items": 21
   },
   "loudwire": {
-   "nombre": "Loudwire – 2026 Hard Rock + Metal Release Calendar",
+   "nombre": "Loudwire – Hard Rock + Metal Release Calendar",
    "web": "https://loudwire.com",
    "familia": "hardrock",
    "rol": "listado",
    "estado": "ok",
-   "detalle": "https://loudwire.com/2027-hard-rock-metal-album-release-calendar/ → HTTP 404; (lectura guardada)",
+   "detalle": "https://loudwire.com/2027-hard-rock-metal-album-release-calendar/ → HTTP 404;",
    "paginas": 2,
-   "items": 1021
+   "items": 1029
   },
   "metalplanet": {
    "nombre": "Metal Planet Music",
@@ -191,9 +191,9 @@
    "familia": "hardrock",
    "rol": "resena",
    "estado": "ok",
-   "detalle": "",
-   "paginas": 150,
-   "items": 116
+   "detalle": "(lectura guardada)",
+   "paginas": 9,
+   "items": 11
   },
   "louder": {
    "nombre": "Louder (Classic Rock / Prog) – reseñas",
@@ -201,7 +201,7 @@
    "familia": "hardrock",
    "rol": "resena",
    "estado": "ok",
-   "detalle": "",
+   "detalle": "(lectura guardada)",
    "paginas": 400,
    "items": 4000
   },
@@ -210,10 +210,10 @@
    "web": "https://www.pauseandplay.com",
    "familia": "todas",
    "rol": "listado",
-   "estado": "ok",
-   "detalle": "(lectura guardada)",
-   "paginas": 51,
-   "items": 1096
+   "estado": "bloqueada",
+   "detalle": "pauseandplay.com: página de verificación (/.well-known/sgcaptcha/)",
+   "paginas": 0,
+   "items": 0
   },
   "wikipedia": {
    "nombre": "Wikipedia – List of albums",
@@ -221,7 +221,7 @@
    "familia": "todas",
    "rol": "listado",
    "estado": "ok",
-   "detalle": "https://en.wikipedia.org/wiki/List_of_2027_albums_(January%E2%80%93June) → HTTP 404; https://en.wikipedia.org/wiki/List_of_2027_albums_(July%E2%80%93December) → HTTP 404;",
+   "detalle": "https://en.wikipedia.org/wiki/List_of_2027_albums_(January%E2%80%93June) → HTTP 404; https://en.wikipedia.org/wiki/List_of_2027_albums_(July%E2%80%93December) → HTTP 404; (lectura guardada)",
    "paginas": 4,
    "items": 1791
   },
@@ -233,7 +233,7 @@
    "estado": "ok",
    "detalle": "(lectura guardada)",
    "paginas": 1,
-   "items": 46
+   "items": 48
   },
   "lineofbestfit": {
    "nombre": "The Line of Best Fit – Album release schedule",
@@ -243,7 +243,7 @@
    "estado": "ok",
    "detalle": "(lectura guardada)",
    "paginas": 1,
-   "items": 70
+   "items": 71
   },
   "anydecentmusic": {
    "nombre": "Any Decent Music – agregador de crítica",
@@ -282,8 +282,8 @@
    "rol": "resena",
    "estado": "ok",
    "detalle": "(lectura guardada)",
-   "paginas": 29,
-   "items": 226
+   "paginas": 2,
+   "items": 14
   },
   "bluesrockreview": {
    "nombre": "Blues Rock Review",
@@ -291,9 +291,9 @@
    "familia": "todas",
    "rol": "resena",
    "estado": "ok",
-   "detalle": "",
-   "paginas": 56,
-   "items": 102
+   "detalle": "(lectura guardada)",
+   "paginas": 5,
+   "items": 12
   },
   "dyingscene": {
    "nombre": "Dying Scene (punk)",
@@ -302,8 +302,8 @@
    "rol": "resena",
    "estado": "ok",
    "detalle": "(lectura guardada)",
-   "paginas": 27,
-   "items": 2
+   "paginas": 3,
+   "items": 1
   },
   "punktastic": {
    "nombre": "Punktastic – reseñas (punk, emo, hardcore)",
@@ -311,9 +311,19 @@
    "familia": "punkgarage",
    "rol": "resena",
    "estado": "ok",
-   "detalle": "",
-   "paginas": 22,
-   "items": 117
+   "detalle": "(lectura guardada)",
+   "paginas": 3,
+   "items": 13
+  },
+  "tlobf": {
+   "nombre": "The Line of Best Fit – reseñas (indie)",
+   "web": "https://www.thelineofbestfit.com",
+   "familia": "indiepop",
+   "rol": "resena",
+   "estado": "ok",
+   "detalle": "(lectura guardada)",
+   "paginas": 20,
+   "items": 774
   },
   "quietus": {
    "nombre": "The Quietus",
@@ -322,8 +332,8 @@
    "rol": "noticia",
    "estado": "ok",
    "detalle": "(lectura guardada)",
-   "paginas": 30,
-   "items": 62
+   "paginas": 4,
+   "items": 4
   },
   "sideline": {
    "nombre": "Side-Line (dark electrónico, EBM, synth, goth)",
@@ -332,18 +342,18 @@
    "rol": "noticia",
    "estado": "ok",
    "detalle": "(lectura guardada)",
-   "paginas": 49,
-   "items": 578
+   "paginas": 6,
+   "items": 67
   },
   "regen": {
    "nombre": "ReGen Magazine – reseñas (industrial, synthpop, darkwave)",
    "web": "https://www.regenmag.com",
    "familia": "synthdark",
    "rol": "resena",
-   "estado": "ok",
-   "detalle": "(lectura guardada)",
-   "paginas": 15,
-   "items": 148
+   "estado": "bloqueada",
+   "detalle": "regenmag.com: página de verificación (/.well-known/sgcaptcha/)",
+   "paginas": 0,
+   "items": 0
   },
   "angrymetalguy": {
    "nombre": "Angry Metal Guy – reseñas",
@@ -351,9 +361,9 @@
    "familia": "metal",
    "rol": "resena",
    "estado": "ok",
-   "detalle": "(lectura guardada)",
-   "paginas": 68,
-   "items": 587
+   "detalle": "",
+   "paginas": 6,
+   "items": 49
   },
   "distortedsound": {
    "nombre": "Distorted Sound – reseñas",
@@ -361,9 +371,9 @@
    "familia": "metal",
    "rol": "resena",
    "estado": "ok",
-   "detalle": "(lectura guardada)",
-   "paginas": 46,
-   "items": 337
+   "detalle": "",
+   "paginas": 4,
+   "items": 28
   },
   "blabbermouth": {
    "nombre": "Blabbermouth – noticias (metal y hard rock)",
@@ -371,9 +381,9 @@
    "familia": "metal",
    "rol": "noticia",
    "estado": "ok",
-   "detalle": "(lectura guardada)",
+   "detalle": "",
    "paginas": 1,
-   "items": 2
+   "items": 3
   },
   "louderthanwar": {
    "nombre": "Louder Than War (punk, post-punk, indie)",
@@ -392,8 +402,8 @@
    "rol": "noticia",
    "estado": "ok",
    "detalle": "(lectura guardada)",
-   "paginas": 72,
-   "items": 73
+   "paginas": 5,
+   "items": 2
   },
   "radar_musicbrainz": {
    "nombre": "Radar de artistas (MusicBrainz)",
@@ -401,9 +411,9 @@
    "familia": "todas",
    "rol": "listado",
    "estado": "ok",
-   "detalle": "3199 artistas por id y 3535 por nombre (lectura guardada)",
-   "paginas": 18,
-   "items": 2284
+   "detalle": "3305 artistas por id y 3566 por nombre (lectura guardada)",
+   "paginas": 8,
+   "items": 132
   },
   "radar_deezer": {
    "nombre": "Radar de artistas (Deezer)",
@@ -411,9 +421,9 @@
    "familia": "todas",
    "rol": "listado",
    "estado": "ok",
-   "detalle": "3256 artistas consultados y 3000 relacionados (vecinos) (lectura guardada)",
-   "paginas": 11808,
-   "items": 4572
+   "detalle": "3215 artistas consultados y 3000 relacionados (vecinos) (lectura guardada)",
+   "paginas": 11695,
+   "items": 248
   },
   "newwest": {
    "nombre": "New West Records – Recent Releases",
@@ -480,10 +490,10 @@
    "web": "https://heavyharmonies.com",
    "familia": "hardrock",
    "rol": "lista_anual",
-   "estado": "ok",
-   "detalle": "https://heavyharmonies.com/cgi-bin/2026best.cgi → HTTP 404; (lectura guardada)",
-   "paginas": 11,
-   "items": 866
+   "estado": "prohibida",
+   "detalle": "robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/2016best.cgi",
+   "paginas": 0,
+   "items": 0
   },
   "scm_esenciales": {
    "nombre": "Saving Country Music – Essential Albums",
@@ -501,9 +511,9 @@
    "familia": "country",
    "rol": "lista_anual",
    "estado": "ok",
-   "detalle": "https://savingcountrymusic.com/2020-saving-country-music-album-of-the-year-nominees/ → HTTP 404; https://savingcountrymusic.com/2021-saving-country-music-album-of-the-year-nominees/ → HTTP 404; https://savingcountrymusic.com/2022-saving-country-music-album-of-the-year-nominees/ → HTTP 404; https://savingcountrymusic.com/2023-saving-country-music-album-of-the-year-nominees/ → HTTP 404; https://savingcountrymusic.com/2024-saving-country-music-album-of-the-year-nominees/ → HTTP 404; https://savingcountrymusic.com/2026-saving-country-music-album-of-the-year-nominees/ → HTTP 404; (lectura guardada)",
+   "detalle": "https://savingcountrymusic.com/2020-saving-country-music-album-of-the-year-nominees/ → HTTP 404; https://savingcountrymusic.com/2021-saving-country-music-album-of-the-year-nominees/ → HTTP 404; https://savingcountrymusic.com/2022-saving-country-music-album-of-the-year-nominees/ → HTTP 404; https://savingcountrymusic.com/2023-saving-country-music-album-of-the-year-nominees/ → HTTP 404; https://savingcountrymusic.com/2024-saving-country-music-album-of-the-year-nominees/ → HTTP 404; (lectura guardada)",
    "paginas": 7,
-   "items": 15
+   "items": 36
   },
   "holler_mejores": {
    "nombre": "Holler – Best Country Music Albums",
@@ -560,10 +570,10 @@
    "web": "https://www.pastemagazine.com",
    "familia": "todas",
    "rol": "lista_anual",
-   "estado": "ok",
-   "detalle": "https://www.pastemagazine.com/music/best-albums/the-50-best-albums-of-2026 → HTTP 404; (lectura guardada)",
-   "paginas": 2,
-   "items": 50
+   "estado": "bloqueada",
+   "detalle": "pastemagazine.com: cabecera cf-mitigated: challenge",
+   "paginas": 0,
+   "items": 0
   },
   "bpm_mejores": {
    "nombre": "Beats Per Minute – Top 50 albums",
@@ -581,9 +591,9 @@
    "familia": "todas",
    "rol": "lista_anual",
    "estado": "ok",
-   "detalle": "https://www.yearendlists.com/category/2025-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2025-albums/page/8 → HTTP 404; https://www.yearendlists.com/category/2026-albums/page/2 → HTTP 404; https://www.yearendlists.com/category/2026-albums/page/3 → HTTP 404; https://www.yearendlists.com/category/2026-albums/page/4 → HTTP 404; https://www.yearendlists.com/category/2026-albums/page/5 → HTTP 404; https://www.yearendlists.com/category/2026-albums/page/6 → HTTP 404; https://www.yearendlists.com/category/2026-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2026-albums/page/8 → HTTP 404; (lectura guardada)",
+   "detalle": "https://www.yearendlists.com/category/2025-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2025-albums/page/8 → HTTP 404; https://www.yearendlists.com/category/2026-albums/page/3 → HTTP 404; https://www.yearendlists.com/category/2026-albums/page/4 → HTTP 404; https://www.yearendlists.com/category/2026-albums/page/5 → HTTP 404; https://www.yearendlists.com/category/2026-albums/page/6 → HTTP 404; https://www.yearendlists.com/category/2026-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2026-albums/page/8 → HTTP 404; (lectura guardada)",
    "paginas": 16,
-   "items": 5466
+   "items": 6726
   },
   "shfl": {
    "nombre": "Shfl – selección de músicos y críticos",
@@ -621,7 +631,7 @@
    "familia": "folk",
    "rol": "lista_anual",
    "estado": "ok",
-   "detalle": "(lectura guardada)",
+   "detalle": "",
    "paginas": 1,
    "items": 50
   },
@@ -693,7 +703,7 @@
    "estado": "ok",
    "detalle": "(lectura guardada)",
    "paginas": 1,
-   "items": 688
+   "items": 686
   },
   "burningminds_aor": {
    "nombre": "Burning Minds / Art of Melody Music – lanzamientos (AOR, melodic rock, westcoast)",
@@ -707,29 +717,30 @@
   }
  },
  "musicbrainz": {
-  "consultas": 286,
+  "consultas": 119,
   "bloqueado": null
  },
  "bandcamp": {
-  "paginas": 372,
+  "paginas": 24,
   "bloqueado": null
  },
- "peticiones": 637,
+ "peticiones": 234,
  "hosts_bloqueados": {
+  "pauseandplay.com": "pauseandplay.com: página de verificación (/.well-known/sgcaptcha/)",
+  "regenmag.com": "regenmag.com: página de verificación (/.well-known/sgcaptcha/)",
   "louderthanwar.com": "louderthanwar.com: página de verificación (/.well-known/sgcaptcha/)",
-  "americana-uk.com": "americana-uk.com: cabecera cf-mitigated: challenge"
+  "pastemagazine.com": "pastemagazine.com: cabecera cf-mitigated: challenge"
  },
  "menciones": {
-  "total": 130,
-  "sin_pareja": 54
+  "total": 4824,
+  "sin_pareja": 3437
  },
- "fecha_lectura_parcial": "2026-12-05",
  "etiquetas_extra": {
-  "discos_sin_subgenero": 3129,
-  "con_subgenero_tras_extra": 155,
+  "discos_sin_subgenero": 3199,
+  "con_subgenero_tras_extra": 121,
   "consultas": {
-   "deezer": 4577,
-   "wikidata": 54
+   "deezer": 194,
+   "wikidata": 5
   },
   "bloqueos": {
    "discogs": "api.discogs.com: HTTP 401"

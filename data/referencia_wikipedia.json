@@ -1208,6 +1208,15 @@
 "ep": false
 },
 {
+"artista": "Sideshow",
+"titulo": "Tigray Funk",
+"articulo": "Tigray Funk",
+"fecha": "2026-02-27",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
 "artista": "Varials",
 "titulo": "Where the Light Leaves",
 "articulo": "Where the Light Leaves",
@@ -6455,6 +6464,15 @@
 "ep": false
 },
 {
+"artista": "HorsegiirL",
+"titulo": "Hardcore Healing",
+"articulo": "Hardcore Healing",
+"fecha": "2026-10-30",
+"genero": "Hardcore, happy hardcore",
+"nuestro": true,
+"ep": false
+},
+{
 "artista": "Ministry",
 "titulo": "Hate to Go – Take Out or Delivery",
 "articulo": "Hate to Go – Take Out or Delivery",
@@ -6728,6 +6746,15 @@
 "artista": "2hollis",
 "titulo": "Pirouette",
 "articulo": "Pirouette (2hollis album)",
+"fecha": "2026-11-11",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Armand Hammer",
+"titulo": "Snakes & Ladders",
+"articulo": "Snakes & Ladders (Armand Hammer album)",
 "fecha": "2026-11-11",
 "genero": null,
 "nuestro": false,
