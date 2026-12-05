@@ -293,3 +293,11 @@ def test_artista_de_deezer_desde_las_canciones():
     assert artista_deezer(cs, "Ella Langley") == 3
     assert artista_deezer([{"artist": {"id": 7, "name": "Invitado"}}] * 2 + cs[1:2], "Ella Langley") == 3
     assert artista_deezer([], "X") is None
+
+
+def test_la_fama_del_artista_vale_para_todos_sus_discos():
+    from scraper.web import compartir_fama_artista
+    s = {"a": {"fans": 500000, "oyentes_artista": 0, "oyentes_disco": 10, "resenas": 0, "listas": 0, "wikipedia": 0},
+         "b": {"fans": 0, "oyentes_artista": 0, "oyentes_disco": 0, "resenas": 0, "listas": 0, "wikipedia": 0}}
+    compartir_fama_artista(s, {"a": "Miranda Lambert", "b": "MIRANDA LAMBERT"})
+    assert s["b"]["fans"] == 500000 and s["b"]["oyentes_disco"] == 0

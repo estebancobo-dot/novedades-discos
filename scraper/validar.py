@@ -990,7 +990,8 @@ def famosos_presentes(c):
     nuestros = [x for x in ref.get("discos", []) if x.get("nuestro") and not x.get("ep") and (x.get("fecha") or "") <= hoy]
     if not nuestros:
         return R("sin_datos")
-    faltan = []
+    faltan, explicados = [], []
+    rx_valido = re.compile(c.umb["famosos_motivos_validos"]) if c.umb.get("famosos_motivos_validos") else None
     for x in nuestros:
         a, t = clave_nombre(x["artista"]), _clave_titulo(x["titulo"])
         if (a, t) in claves:
@@ -999,11 +1000,16 @@ def famosos_presentes(c):
         import difflib
         if any(difflib.SequenceMatcher(None, t, o).ratio() >= 0.8 for o in por_artista.get(a, [])):
             continue
-        faltan.append(f"{x['artista']} – {x['titulo']} ({x.get('genero') or 's/g'})" + (f": descartado, {desc[(a, t)]}" if (a, t) in desc else ""))
-    pct = round(100 * (len(nuestros) - len(faltan)) / len(nuestros), 1)
+        motivo = desc.get((a, t))
+        texto = f"{x['artista']} – {x['titulo']} ({x.get('genero') or 's/g'})" + (f": descartado, {motivo}" if motivo else "")
+        # apartado por una regla del usuario (EP, reedición, recopilatorio, otro idioma…): no es un disco perdido
+        (explicados if motivo and rx_valido and rx_valido.search(motivo) else faltan).append(texto)
+    base = len(nuestros) - len(explicados)
+    pct = round(100 * (base - len(faltan)) / base, 1) if base else None
     minimo = float(c.umb.get("famosos_min_pct", 95))
-    return R("ok" if pct >= minimo else "fallo", pct,
-             f"{len(nuestros) - len(faltan)} de {len(nuestros)} discos conocidos de nuestros géneros están en la web (mínimo {minimo} %)", faltan)
+    return R("ok" if pct is not None and pct >= minimo else "fallo", pct,
+             f"{base - len(faltan)} de {base} discos conocidos de nuestros géneros están en la web (mínimo {minimo} %); "
+             f"{len(explicados)} apartados por las reglas (EP, reedición, otro idioma…)", faltan + [f"(regla) {e}" for e in explicados])
 
 
 @comprobacion

@@ -234,6 +234,8 @@ validacion:
   resenas_conocidos_min_pct: 90     # …en el 90 % de ellos (4-dic)
   datos_max_dias: 8                 # P8: la última recogida no puede tener más de 8 días
   famosos_min_pct: 95               # R43: discos conocidos de nuestros géneros (listas de Wikipedia) presentes
+  # R43: un disco conocido apartado por una regla del usuario no cuenta como perdido (sí se lista aparte)
+  famosos_motivos_validos: '(?i)\bEP\b|SINGLE|reedición|Compilation|recopilatorio|idioma [a-z]{3}|Live\b|directo|fuera de la ventana'
   fama_min_pct: 95                  # R42: discos publicados con medida de fama
   cobertura_min_pct: {portada: 95, fecha_exacta: 85, sello: 70, pistas: 80, enlace_escucha: 80, subgenero: 75}
   salto_max_pct: 30                 # cambio semana a semana que se marca como aviso

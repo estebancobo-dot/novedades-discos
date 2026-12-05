@@ -19,9 +19,9 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
-| web | 103 | 0 | 0 | 1 | 8 |
+| web | 110 | 0 | 0 | 0 | 2 |
 
-**Total: 182 requisitos** · cumplen 161 · aviso 2 · no cumplen 3 · sin datos 2 · sin comprobación 14
+**Total: 182 requisitos** · cumplen 168 · aviso 2 · no cumplen 3 · sin datos 1 · sin comprobación 8
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -52,7 +52,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
     - country 2026-02: 16.4 % (media de la familia 49 %)
     - synthdark 2026-09: 9.1 % (media de la familia 21 %)
     - synthdark 2026-11: 0.0 % (media de la familia 21 %)
-- 🔴 **famosos_presentes**: 158 de 173 discos conocidos de nuestros géneros están en la web (mínimo 95.0 %) — 91.3
+- 🔴 **famosos_presentes**: 158 de 173 discos conocidos de nuestros géneros están en la web (mínimo 95.0 %); 0 apartados por las reglas (EP, reedición, otro idioma…) — 91.3
     - Haken – In a Fever Dream (Progressive metal)
     - Nia Archives – Emotional Junglist (Jungle, R&B, Britpop)
     - Tucker Wetmore – Sunburn Mixtape (Country pop)
@@ -71,25 +71,21 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**71 peticiones** sacadas del chat · cumplidas 54 · pendientes 16 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
+**71 peticiones** sacadas del chat · cumplidas 58 · pendientes 12 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
 
 | Petición | Mensaje | Qué pediste | Estado | Requisitos que faltan |
 |---|---:|---|---|---|
 | Q008 | 1 | Buscar 5 fuentes más por familia y proponerlas | 🔴 pendiente | R15 |
 | Q009 | 1 | Datos de cada disco (artista, título, fecha, sello, subgéneros, etiquetas, portada, pistas, tipo, fuentes, res | 🔴 pendiente | R26 |
-| Q013 | 1 | Pensada primero para móvil | 🔴 pendiente | X13 |
 | Q016 | 1 | Plan corto antes de programar y un commit por fase | 🔴 pendiente | R34 |
 | Q018 | 2 | Preguntas y explicaciones sin tecnicismos | 🔴 pendiente | M5 |
 | Q022 | 8 | Repositorios: albumoftheyearapi, album-of-the-year-analysis, topic allmusic, radares de Spotify, MusicReleases | 🔴 pendiente | M7 |
 | Q023 | 8 | Fuentes de agenda-conciertos: Wikipedia, Wikidata, Discogs, MusicBrainz, Last.fm, ReccoBeats, Wikimedia | 🔴 pendiente | M8 |
 | Q033 | 24 | ¿Tidal tiene API gratis? | 🔴 pendiente | M10, R25 |
 | Q051 | 57 | Saber cómo entran los discos nuevos cada semana y que no se pierden | 🔴 pendiente | R43, R44 |
-| Q060 | 77 | Enlace de cada canción | 🔴 pendiente | C21 |
 | Q061 | 80 | ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensi | 🔴 pendiente | R44 |
 | Q062 | — | ¿Cómo haces las críticas? Ella Langley – Dandelion es muy famoso y no tiene ninguna (mensaje con capturas) | 🔴 pendiente | R45 |
-| Q064 | 85 | En el móvil (Pixel 9): cómo se vuelve al inicio y cómo se limpian los filtros; menos confuso | 🔴 pendiente | X10, X11, X13, X14 |
-| Q065 | 85 | Qué significan Destacados (Featured) y los distintos iconos | 🔴 pendiente | X12 |
-| Q066 | 85 | Demasiados discos al azar y nada famosos; faltan los importantes de artistas de éxito, en todos los estilos | 🔴 pendiente | R42, R43 |
+| Q066 | 85 | Demasiados discos al azar y nada famosos; faltan los importantes de artistas de éxito, en todos los estilos | 🔴 pendiente | R43 |
 | Q068 | 85 | Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados | 🔴 pendiente | P7 |
 | Q025 | 10 | Pruebas de concepto saltándose Cloudflare con otras apps | ⛔ rechazada | La regla del propio usuario (mensaje 1 y CLAUDE.md) es no saltarse captchas ni b |
 | Q001 | 1 | Web de novedades de country/americana/folk y hard rock/AOR, solo discos en inglés | 🟢 cumplida | — |
@@ -102,6 +98,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q010 | 1 | Portada: cuadrícula de portadas por semana, la más reciente arriba | 🟢 cumplida | — |
 | Q011 | 1 | Ficha: portada, artista, título, fecha, sello, subgéneros, reseñado en (con notas) y enlaces | 🟢 cumplida | — |
 | Q012 | 1 | Filtros: familia, subgénero múltiple, fechas (5 meses por defecto), sello y búsqueda | 🟢 cumplida | — |
+| Q013 | 1 | Pensada primero para móvil | 🟢 cumplida | — |
 | Q014 | 1 | Estática en GitHub Pages y datos actualizados cada semana con una Action | 🟢 cumplida | — |
 | Q015 | 1 | Informe: discos por familia y subgénero, % con subgénero, % en Bandcamp, solo en una fuente, comparación con A | 🟢 cumplida | — |
 | Q017 | 1 | No inventar datos ni fuentes; si algo no funciona, decirlo y seguir | 🟢 cumplida | — |
@@ -141,7 +138,10 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q057 | 74 | Todos los años y meses en los filtros y filtros rápidos de fechas | 🟢 cumplida | — |
 | Q058 | 76 | Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) | 🟢 cumplida | — |
 | Q059 | 76 | Enlace a Tidal (¿fijo o búsqueda?) | 🟢 cumplida | — |
+| Q060 | 77 | Enlace de cada canción | 🟢 cumplida | — |
 | Q063 | 83 | Navegación y usabilidad con un estudio de la UX más moderna | 🟢 cumplida | — |
+| Q064 | 85 | En el móvil (Pixel 9): cómo se vuelve al inicio y cómo se limpian los filtros; menos confuso | 🟢 cumplida | — |
+| Q065 | 85 | Qué significan Destacados (Featured) y los distintos iconos | 🟢 cumplida | — |
 | Q067 | 85 | Que los discos de cada semana entren solos | 🟢 cumplida | — |
 | Q069 | 85 | ¿Se han tenido en cuenta las listas de años que pasé? | 🟢 cumplida | — |
 | Q070 | 85 | Cómo se decidieron los géneros y subgéneros | 🟢 cumplida | — |
@@ -162,7 +162,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W7 | 8 de 9 | F8 |
 | W8 | 🟢 18 de 18 | — |
 | W9 | 🟢 9 de 9 | — |
-| W10 | 0 de 7 | X10, X11, X12, X13, X14, R42, C21 |
+| W10 | 🟢 7 de 7 | — |
 
 ## Todos los requisitos
 
@@ -262,7 +262,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | D2 | Origen ("de Nashville, EE. UU.") | web | 🟢 cumple |
 | D3 | Discografía: álbumes, EP, directos | web | 🟢 cumple |
 | D4 | Seguir al artista → sus novedades arriba en la portada | web | 🟢 cumple |
-| E1 | Periodo: esta semana · 30 días · 90 días · año | web | 🟢 cumple |
+| E1 | Periodo: esta semana · 30 días · año a un toque; 90 días y este mes en Filtros → Fechas (4 | web | 🟢 cumple |
 | E2 | Familia (chips) y subgénero dentro | web | 🟢 cumple |
 | E3 | Orden: más nuevos · mejor nota · más reseñados | web | 🟢 cumple |
 | E4 | País del artista | web | 🟢 cumple |
@@ -326,7 +326,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | U9 | Buscador con sugerencias de artistas y discos | web | 🟢 cumple |
 | U10 | Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente | web | 🟢 cumple |
 | E11 | Todos los años y meses con discos en los filtros, agrupados por año y con su número de dis | web | 🟢 cumple |
-| E12 | Filtros rápidos de fecha a la vista: recientes, esta semana, 30 y 90 días, este mes, este  | web | 🟢 cumple |
+| E12 | Filtros rápidos de fecha: 5 a la vista (recientes, esta semana, 30 días, este año, todas)  | web | 🟢 cumple |
 | X1 | Barra de secciones (Novedades, Lo mejor, Próximos, Mi música) siempre visible en móvil, co | web | 🟢 cumple |
 | X2 | El contenido empieza pronto: a ≤ 30 % del alto de pantalla (el primer disco a ≤ 40 %) y si | web | 🟢 cumple |
 | X3 | Ninguna sección dentro de un desplegable: Lo mejor, Próximos y Mi música se abren desde la | web | 🟢 cumple |
@@ -336,7 +336,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X7 | Objetivos táctiles de la barra y la cabecera de al menos 44 × 44 px | web | 🟢 cumple |
 | X8 | Cada sección y página con dirección y título propios | web | 🟢 cumple |
 | X9 | Tareas típicas en ≤ 3 toques (6 tareas automatizadas) | web | 🟢 cumple |
-| R42 | Los discos conocidos primero (dentro de cada semana, por fama real: oyentes, seguidores, c | web | ⚪ sin datos todavía |
+| R42 | Los discos conocidos primero (dentro de cada semana, por fama real: oyentes, seguidores, c | web | 🟢 cumple |
 | R43 | Ningún disco conocido perdido (≥ 95 % de los discos con artículo en las listas de Wikipedi | descubrimiento | 🔴 no cumple |
 | R44 | Los discos que el usuario dijo que faltaban están en la web o tienen su causa apuntada (da | descubrimiento | 🔴 no cumple |
 | R45 | Los discos conocidos tienen sus críticas (≥ 3 reseñas en el 90 % de los que tienen nota de | datos | ⚪ sin datos todavía |
@@ -344,9 +344,9 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R47 | Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados, | procesos | 🟢 cumple |
 | P8 | Los discos de cada semana entran solos y a tiempo (la última recogida tiene ≤ 8 días) | procesos | 🟢 cumple |
 | P9 | Todas las peticiones del chat apuntadas con sus requisitos; su estado se calcula solo (dat | procesos | 🟢 cumple |
-| C21 | Cada canción de la ficha enlaza a su página (Deezer) | web | ⚫ sin comprobación automática |
-| X10 | El logo lleva al inicio (Novedades) | web | ⚫ sin comprobación automática |
-| X11 | «Quitar filtros» a la vista encima de los resultados en cuanto hay algún filtro | web | ⚫ sin comprobación automática |
-| X12 | Leyenda de las marcas (nota en color, puntos de fama, Destacado, Directo) a un toque desde | web | ⚫ sin comprobación automática |
-| X13 | Probado en tamaño Android (Pixel 9, 412 × 923) además de iPhone | web | ⚫ sin comprobación automática |
-| X14 | El encabezado de la semana dice la verdad («Esta semana» solo si es la semana actual) | web | ⚫ sin comprobación automática |
+| C21 | Cada canción de la ficha enlaza a su página (Deezer) | web | 🟢 cumple |
+| X10 | El logo lleva al inicio (Novedades) | web | 🟢 cumple |
+| X11 | «Quitar filtros» a la vista encima de los resultados en cuanto hay algún filtro | web | 🟢 cumple |
+| X12 | Leyenda de las marcas (nota en color, puntos de fama, Destacado, Directo) a un toque desde | web | 🟢 cumple |
+| X13 | Probado en tamaño Android (Pixel 9, 412 × 923) además de iPhone | web | 🟢 cumple |
+| X14 | El encabezado de la semana dice la verdad («Esta semana» solo si es la semana actual) | web | 🟢 cumple |

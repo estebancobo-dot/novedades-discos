@@ -2,7 +2,7 @@
  "fecha": "2026-11-29",
  "ventana": [
   "2026-01-01",
-  "2027-05-29"
+  "2027-06-04"
  ],
  "fuentes": {
   "scm_radar": {
@@ -21,7 +21,7 @@
    "familia": "country",
    "rol": "resena",
    "estado": "ok",
-   "detalle": "(lectura guardada)",
+   "detalle": "",
    "paginas": 18,
    "items": 24
   },
@@ -51,19 +51,19 @@
    "familia": "country",
    "rol": "noticia",
    "estado": "ok",
-   "detalle": "(lectura guardada)",
-   "paginas": 40,
-   "items": 2
+   "detalle": "",
+   "paginas": 400,
+   "items": 52
   },
   "americanauk": {
    "nombre": "Americana UK",
    "web": "https://americana-uk.com",
    "familia": "country",
    "rol": "resena",
-   "estado": "ok",
-   "detalle": "(lectura guardada)",
-   "paginas": 40,
-   "items": 385
+   "estado": "bloqueada",
+   "detalle": "americana-uk.com: cabecera cf-mitigated: challenge",
+   "paginas": 0,
+   "items": 0
   },
   "twangville": {
    "nombre": "Twangville",
@@ -71,9 +71,9 @@
    "familia": "country",
    "rol": "resena",
    "estado": "ok",
-   "detalle": "(lectura guardada)",
-   "paginas": 20,
-   "items": 82
+   "detalle": "",
+   "paginas": 37,
+   "items": 146
   },
   "cst": {
    "nombre": "Country Standard Time – CD releases",
@@ -101,9 +101,9 @@
    "familia": "country",
    "rol": "resena",
    "estado": "ok",
-   "detalle": "(lectura guardada)",
-   "paginas": 30,
-   "items": 129
+   "detalle": "",
+   "paginas": 57,
+   "items": 252
   },
   "glide": {
    "nombre": "Glide Magazine",
@@ -121,9 +121,9 @@
    "familia": "country",
    "rol": "resena",
    "estado": "ok",
-   "detalle": "(lectura guardada)",
-   "paginas": 40,
-   "items": 241
+   "detalle": "",
+   "paginas": 92,
+   "items": 526
   },
   "heavyharmonies": {
    "nombre": "Heavy Harmonies – New Additions",
@@ -171,9 +171,9 @@
    "familia": "hardrock",
    "rol": "resena",
    "estado": "ok",
-   "detalle": "(lectura guardada)",
-   "paginas": 60,
-   "items": 190
+   "detalle": "",
+   "paginas": 92,
+   "items": 288
   },
   "loudwire": {
    "nombre": "Loudwire – 2026 Hard Rock + Metal Release Calendar",
@@ -191,9 +191,9 @@
    "familia": "hardrock",
    "rol": "resena",
    "estado": "ok",
-   "detalle": "(lectura guardada)",
-   "paginas": 60,
-   "items": 54
+   "detalle": "",
+   "paginas": 150,
+   "items": 116
   },
   "louder": {
    "nombre": "Louder (Classic Rock / Prog) – reseñas",
@@ -201,9 +201,9 @@
    "familia": "hardrock",
    "rol": "resena",
    "estado": "ok",
-   "detalle": "(lectura guardada)",
-   "paginas": 12,
-   "items": 120
+   "detalle": "",
+   "paginas": 400,
+   "items": 4000
   },
   "pauseandplay": {
    "nombre": "Pause & Play – On the CD Front",
@@ -291,9 +291,9 @@
    "familia": "todas",
    "rol": "resena",
    "estado": "ok",
-   "detalle": "(lectura guardada)",
-   "paginas": 30,
-   "items": 55
+   "detalle": "",
+   "paginas": 56,
+   "items": 102
   },
   "dyingscene": {
    "nombre": "Dying Scene (punk)",
@@ -707,28 +707,21 @@
   }
  },
  "musicbrainz": {
-  "consultas": 106,
+  "consultas": 816,
   "bloqueado": null
  },
  "bandcamp": {
-  "paginas": 351,
+  "paginas": 62,
   "bloqueado": null
  },
- "peticiones": 499,
+ "peticiones": 2735,
  "hosts_bloqueados": {
-  "louderthanwar.com": "louderthanwar.com: página de verificación (/.well-known/sgcaptcha/)"
+  "louderthanwar.com": "louderthanwar.com: página de verificación (/.well-known/sgcaptcha/)",
+  "americana-uk.com": "americana-uk.com: cabecera cf-mitigated: challenge"
  },
  "menciones": {
-  "total": 166,
-  "sin_pareja": 103
+  "total": 4004,
+  "sin_pareja": 3207
  },
- "etiquetas_extra": {
-  "discos_sin_subgenero": 2178,
-  "con_subgenero_tras_extra": 63,
-  "consultas": {
-   "deezer": 11280
-  },
-  "bloqueos": {},
-  "lastfm_sin_clave": true
- }
+ "fecha_lectura_parcial": "2026-12-04"
 }

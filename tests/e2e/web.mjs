@@ -784,6 +784,8 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     const tareas = [];
     const toques = async (nombreT, pasos, ok) => { let n = 0; for (const paso of pasos) { await paso(); n++; await p.waitForTimeout(350); }
       tareas.push({ t: nombreT, n, ok: await ok() }); };
+    // con Mi lista vacía: si una prueba anterior guardó el primer disco de la semana, «Guardar» lo quitaría
+    await p.evaluate(() => localStorage.clear());
     const idDisco = await p.evaluate(async () => (await (await fetch('data/discos.json')).json()).discos.find(d => d.titulo.length > 6 && !/^(the|a)\b/i.test(d.titulo)));
     await p.goto(BASE, { waitUntil: 'networkidle' });
     await p.fill('#q', idDisco.titulo.slice(0, 7)); await p.waitForTimeout(1200);
@@ -927,7 +929,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   const meses = /\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{1,2}\b/;
   const nombresEn = Object.values(datos.familias).map(f => f.i18n?.en?.corto || f.corto);
   comprobar(inicio.lang === 'en' && inicio.sel === 'en', `con el móvil en inglés, la web sale en inglés (lang=${inicio.lang})`, 'L2');
-  comprobar(inicio.opciones.includes('es') && inicio.opciones.includes('en') && /this week/i.test(inicio.h2), `selector ES / EN en la cabecera y portada en inglés ("${inicio.h2.trim()}")`, 'L1');
+  comprobar(inicio.opciones.includes('es') && inicio.opciones.includes('en') && /this week|last week|week of/i.test(inicio.h2), `selector ES / EN en la cabecera y portada en inglés ("${inicio.h2.trim()}")`, 'L1');
   comprobar(meses.test(inicio.meta) && inicio.notas.length > 0 && inicio.notas.every(n => /^\d+\.\d$/.test(n)) && nombresEn.every(n => inicio.pestanas.includes(n)),
     'fechas, notas y familias en inglés ("Nov 28", "7.5", "Rock & metal")', 'L4');
   // filtros, con la descripción de un subgénero abierta

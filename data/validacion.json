@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-04T22:41:38+00:00",
+ "fecha": "2026-12-04T23:00:47+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -42,9 +42,8 @@
    "ok": 5
   },
   "web": {
-   "ok": 103,
-   "sin_comprobar": 8,
-   "sin_datos": 1
+   "ok": 110,
+   "sin_comprobar": 2
   }
  },
  "requisitos": {
@@ -800,7 +799,7 @@
   "E1": {
    "estado": "ok",
    "capa": "web",
-   "texto": "Periodo: esta semana · 30 días · 90 días · año",
+   "texto": "Periodo: esta semana · 30 días · año a un toque; 90 días y este mes en Filtros → Fechas (4-dic, Q064: menos cosas arriba)",
    "comprobaciones": [
     "web:E1"
    ]
@@ -1319,7 +1318,7 @@
   "E12": {
    "estado": "ok",
    "capa": "web",
-   "texto": "Filtros rápidos de fecha a la vista: recientes, esta semana, 30 y 90 días, este mes, este año, próximos, todas",
+   "texto": "Filtros rápidos de fecha: 5 a la vista (recientes, esta semana, 30 días, este año, todas) y todos en Filtros → Fechas; «Próximos» es su sección (4-dic, Q064)",
    "comprobaciones": [
     "web:E12"
    ]
@@ -1397,7 +1396,7 @@
    ]
   },
   "R42": {
-   "estado": "sin_datos",
+   "estado": "ok",
    "capa": "web",
    "texto": "Los discos conocidos primero (dentro de cada semana, por fama real: oyentes, seguidores, críticas, Wikipedia)",
    "comprobaciones": [
@@ -1462,7 +1461,7 @@
    ]
   },
   "C21": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Cada canción de la ficha enlaza a su página (Deezer)",
    "comprobaciones": [
@@ -1470,7 +1469,7 @@
    ]
   },
   "X10": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "El logo lleva al inicio (Novedades)",
    "comprobaciones": [
@@ -1478,7 +1477,7 @@
    ]
   },
   "X11": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "«Quitar filtros» a la vista encima de los resultados en cuanto hay algún filtro",
    "comprobaciones": [
@@ -1486,7 +1485,7 @@
    ]
   },
   "X12": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Leyenda de las marcas (nota en color, puntos de fama, Destacado, Directo) a un toque desde la portada",
    "comprobaciones": [
@@ -1494,7 +1493,7 @@
    ]
   },
   "X13": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Probado en tamaño Android (Pixel 9, 412 × 923) además de iPhone",
    "comprobaciones": [
@@ -1502,7 +1501,7 @@
    ]
   },
   "X14": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "El encabezado de la semana dice la verdad («Esta semana» solo si es la semana actual)",
    "comprobaciones": [
@@ -1624,7 +1623,7 @@
    "detalle": "47 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: ha desaparecido de la web",
-    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
+    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
     "Art d’Ecco – Scheele's Green: le falta glam",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -1888,7 +1887,7 @@
   },
   "pruebas_existentes": {
    "estado": "ok",
-   "valor": 141,
+   "valor": 143,
    "detalle": "pruebas unitarias y de extremo a extremo",
    "ejemplos": []
   },
@@ -1912,7 +1911,7 @@
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 209,
+   "valor": 221,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
@@ -2117,7 +2116,7 @@
   "famosos_presentes": {
    "estado": "fallo",
    "valor": 91.3,
-   "detalle": "158 de 173 discos conocidos de nuestros géneros están en la web (mínimo 95.0 %)",
+   "detalle": "158 de 173 discos conocidos de nuestros géneros están en la web (mínimo 95.0 %); 0 apartados por las reglas (EP, reedición, otro idioma…)",
    "ejemplos": [
     "Haken – In a Fever Dream (Progressive metal)",
     "Nia Archives – Emotional Junglist (Jungle, R&B, Britpop)",
@@ -2141,10 +2140,21 @@
    ]
   },
   "fama_cobertura": {
-   "estado": "sin_datos",
-   "valor": null,
-   "detalle": "",
-   "ejemplos": []
+   "estado": "ok",
+   "valor": 96.6,
+   "detalle": "3744 de 3877 discos con alguna medida de fama (mínimo 95.0 %)",
+   "ejemplos": [
+    "Stone – Psalms of Dust and Bone",
+    "Stone – FALLING.....Stone",
+    "Zebra – V",
+    "CTRL CLICK – Systems for Disassembly",
+    "BOM, Miranda!, Lali – BAILAR O MORIR",
+    "Psychic Death – The Garden / The Grave",
+    "春山後潮 Spring Hill Post Tide – 打開城邦的門 The City Portal Will Be Open",
+    "Miranda Lambert – Songline",
+    "henry o henry – Apocrypha",
+    "Bob Catley – Far Away... Live in Concert"
+   ]
   }
  },
  "fases": {
@@ -2206,30 +2216,22 @@
   },
   "W10": {
    "total": 7,
-   "ok": 0,
-   "faltan": [
-    "X10",
-    "X11",
-    "X12",
-    "X13",
-    "X14",
-    "R42",
-    "C21"
-   ],
-   "lista": false
+   "ok": 7,
+   "faltan": [],
+   "lista": true
   }
  },
  "totales": {
-  "ok": 161,
+  "ok": 168,
   "aviso": 2,
-  "sin_comprobar": 14,
+  "sin_comprobar": 8,
   "fallo": 3,
-  "sin_datos": 2
+  "sin_datos": 1
  },
  "peticiones": {
   "total": 71,
-  "cumplida": 54,
-  "pendiente": 16,
+  "cumplida": 58,
+  "pendiente": 12,
   "rechazada": 1,
   "lista": [
    {
@@ -2324,10 +2326,8 @@
     "id": "Q013",
     "mensaje": 1,
     "pide": "Pensada primero para móvil",
-    "estado": "pendiente",
-    "faltan": [
-     "X13"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q014",
@@ -2670,10 +2670,8 @@
     "id": "Q060",
     "mensaje": 77,
     "pide": "Enlace de cada canción",
-    "estado": "pendiente",
-    "faltan": [
-     "C21"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q061",
@@ -2704,22 +2702,15 @@
     "id": "Q064",
     "mensaje": 85,
     "pide": "En el móvil (Pixel 9): cómo se vuelve al inicio y cómo se limpian los filtros; menos confuso",
-    "estado": "pendiente",
-    "faltan": [
-     "X10",
-     "X11",
-     "X13",
-     "X14"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q065",
     "mensaje": 85,
     "pide": "Qué significan Destacados (Featured) y los distintos iconos",
-    "estado": "pendiente",
-    "faltan": [
-     "X12"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q066",
@@ -2727,7 +2718,6 @@
     "pide": "Demasiados discos al azar y nada famosos; faltan los importantes de artistas de éxito, en todos los estilos",
     "estado": "pendiente",
     "faltan": [
-     "R42",
      "R43"
     ]
    },

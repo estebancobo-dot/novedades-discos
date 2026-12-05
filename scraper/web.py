@@ -180,6 +180,7 @@ def main():
     # y los detalles de la ficha (enlaces, fuentes, reseñas…) por meses, solo al abrir un disco.
     indice, fichas = [], {}
     cfg_web = config.get("web") or {}
+    compartir_fama_artista(senales, {d["id"]: d["artista"] for d in salida})
     famas = fama(senales, (cfg_web.get("fama") or {}).get("pesos"))
     niveles = interes(famas)
     hoy_d = dt.date.fromisoformat(actualizado)
@@ -316,6 +317,21 @@ def senales_fama(d: dict, fama_art: dict, popularidad: dict) -> dict:
             "resenas": len(d.get("resenas", [])),
             "listas": len(d.get("listas_anuales") or []),
             "wikipedia": 1 if d.get("wikipedia") else 0}
+
+
+def compartir_fama_artista(senales: dict, artistas: dict) -> None:
+    """Lo conocido que es un artista vale para todos sus discos: si uno no se encontró en Deezer ni en MusicBrainz
+    (p. ej. Miranda Lambert – Songline, aún sin ficha), toma los seguidores y oyentes de otro disco del mismo artista."""
+    from .util import clave_nombre
+    mejor = {}
+    for i, v in senales.items():
+        k = clave_nombre(artistas.get(i) or "")
+        m = mejor.setdefault(k, {"fans": 0, "oyentes_artista": 0})
+        m["fans"], m["oyentes_artista"] = max(m["fans"], v["fans"]), max(m["oyentes_artista"], v["oyentes_artista"])
+    for i, v in senales.items():
+        m = mejor.get(clave_nombre(artistas.get(i) or ""))
+        if m:
+            v["fans"], v["oyentes_artista"] = max(v["fans"], m["fans"]), max(v["oyentes_artista"], m["oyentes_artista"])
 
 
 PESOS_FAMA = {"artista": 3, "disco": 1, "resenas": 2, "listas": 1, "wikipedia": 1}
