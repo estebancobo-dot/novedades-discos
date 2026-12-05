@@ -16,6 +16,9 @@
 <link rel="apple-touch-icon" href="icono-192.png">
 <link rel="alternate" type="application/rss+xml" title="Todas las novedades" data-i18n-attr="title=panel.rss_todo" href="rss/todo.xml">
 <link rel="stylesheet" href="styles.css">
+<!-- X15: si el idioma de quien entra no es el de los textos escritos en esta página (es), se ocultan la cabecera y la barra
+     hasta tener sus textos en su idioma (app.js quita la clase en aplicarTextos): así no se ve español y luego inglés -->
+<script>(function(){try{var d=document.documentElement,L=(d.dataset.idiomas||"es").split(/\s+/),p=new URLSearchParams(location.search).get("lang"),g=null,l=null;try{g=JSON.parse(localStorage.getItem("nd:idioma"))}catch(e){}if(L.indexOf(p)>=0)l=p;else if(L.indexOf(g)>=0)l=g;else{var n=navigator.languages||[navigator.language||""];for(var i=0;i<n.length&&!l;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(L.indexOf(c)>=0)l=c}}if(!l)l=L.indexOf(d.dataset.defecto)>=0?d.dataset.defecto:L[0];if(l!==L[0]){d.classList.add("espera-idioma");setTimeout(function(){d.classList.remove("espera-idioma")},2500)}}catch(e){}})()</script>
 </head>
 <body>
 <nav class="secciones" id="secciones" aria-label="Secciones" data-i18n-attr="aria-label=nav.secciones">
@@ -29,7 +32,7 @@
     <h1 class="marca"><a href="./" id="irInicio" class="marca-enlace" aria-label="Cara A · inicio" data-i18n-attr="aria-label=nav.inicio"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1d1a17"/><circle cx="16" cy="16" r="11.5" fill="none" stroke="#3a3530" stroke-width=".8"/><circle cx="16" cy="16" r="9" fill="none" stroke="#3a3530" stroke-width=".8"/><circle cx="16" cy="16" r="6.5" fill="#a5561f"/><text x="16" y="19.6" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" font-weight="700" fill="#fff">A</text></svg><span data-i18n="marca">Cara A</span></a></h1>
     <label class="buscar">
       <span class="sr" data-i18n="cab.buscar">Buscar</span>
-      <input id="q" type="search" placeholder="Artista, disco o sello" data-i18n-attr="placeholder=cab.buscar_ph" autocomplete="off" enterkeyhint="search"
+      <input id="q" type="search" placeholder="Buscar artista, disco…" data-i18n-attr="placeholder=cab.buscar_ph" autocomplete="off" enterkeyhint="search"
         role="combobox" aria-autocomplete="list" aria-controls="sugerencias" aria-expanded="false">
     </label>
     <button class="btn-pill" id="abrirFiltros" aria-controls="panel" aria-expanded="false">

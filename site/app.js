@@ -75,6 +75,7 @@ function pintarSecciones() {
 
 // E4 / D2: nombre del país en el idioma de la web (código ISO de MusicBrainz)
 function nombrePais(c) {
+  const k = "pais." + c; if (TEXTOS[k]) return TEXTOS[k];            // códigos que no son un país (XW = mundial, XE = Europa)
   try { return new Intl.DisplayNames([LANG], { type: "region" }).of(c) || c; } catch (e) { return c; }
 }
 // E4: filtro por país del artista (con su número de discos, de lo que se ve sin ese filtro)
@@ -141,6 +142,7 @@ const nombreSub = id => tx(SUB[id], "nombre") || id;
 const nota1 = n => FMT.nota.format(Math.round(n * 10) / 10);
 function aplicarTextos() {
   document.documentElement.lang = LANG;
+  document.documentElement.classList.remove("espera-idioma");      // X15: ya hay textos en el idioma de quien entra
   document.title = t("meta.titulo");
   document.querySelector('meta[name="description"]')?.setAttribute("content", t("meta.descripcion"));
   document.querySelectorAll("[data-i18n]").forEach(e => { e.textContent = t(e.dataset.i18n); });
@@ -215,7 +217,10 @@ function fusionar(viejo, nuevo) {
   n.forEach((c, i) => {
     const w = v[i];
     if (!w) viejo.appendChild(c);
-    else if (c.nodeType === 1 && w.nodeType === 1 && c.tagName === w.tagName) fusionar(w, c);
+    else if (c.nodeType === 1 && w.nodeType === 1 && c.tagName === w.tagName) {
+      // una tarjeta de OTRO disco no se aprovecha: la portada vieja se vería con el título nuevo hasta cargar la nueva
+      if (c.dataset?.id && w.dataset?.id && c.dataset.id !== w.dataset.id) w.replaceWith(c); else fusionar(w, c);
+    }
     else if (c.nodeType === 3 && w.nodeType === 3) { if (w.data !== c.data) w.data = c.data; }
     else w.replaceWith(c);
   });
@@ -1409,7 +1414,8 @@ function eventos() {
   $("#fHasta").onchange = e => { estado.hasta = e.target.value; actualizar(); };
   $("#fSello").onchange = e => { estado.sello = e.target.value.trim(); actualizar(); };
   $("#limpiar").onclick = () => { estado.subs.clear(); estado.sello = ""; estado.hasta = ""; estado.desde = restarMeses(HOY, 5);
-    estado.notaMin = 0; estado.conResenas = false; estado.misArtistas = false; estado.pais = ""; actualizar(); };
+    estado.notaMin = 0; estado.conResenas = false; estado.misArtistas = false; estado.pais = "";
+    estado.orden = "fecha"; estado.destacados = false; estado.tandas = 1; actualizar(); };
   // U3: nota mínima y solo con reseñas
   $("#notaMin").onclick = e => { const b = e.target.closest("button[data-nmin]"); if (!b) return;
     estado.notaMin = +b.dataset.nmin || 0; estado.tandas = 1; actualizar(); };
@@ -1471,11 +1477,12 @@ function eventos() {
 // U10: primero el índice de inicio (lo que enseña la portada); el completo, después y solo cuando hace falta.
 // El de inicio se pide cuando ya han llegado las primeras portadas escritas en la página (o al cabo de 1,2 s): en una
 // red lenta lo primero que se ve no comparte la conexión con los datos.
-const primerasPortadas = Promise.race([new Promise(r => setTimeout(r, 1200)),
+const primerasPortadas = Promise.race([new Promise(r => setTimeout(r, 600)),
   Promise.all([...document.querySelectorAll('.previa img[fetchpriority="high"]')].map(i => i.complete ? null
     : new Promise(r => { i.addEventListener("load", r, { once: true }); i.addEventListener("error", r, { once: true }); })))]);
+const IDIOMA_LISTO = cargarIdioma(idiomaInicial()).then(() => aplicarTextos());   // los textos fijos ya en su idioma, sin esperar a los datos
 Promise.all([primerasPortadas.then(() => fetch("data/inicio.json", { cache: "no-cache" }))
-  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), cargarIdioma(idiomaInicial())])
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), IDIOMA_LISTO])
   .then(([datos]) => {
     DATOS = datos;
     HOY = datos.actualizado;

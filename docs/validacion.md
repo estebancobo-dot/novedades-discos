@@ -19,9 +19,9 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
-| web | 110 | 0 | 0 | 0 | 2 |
+| web | 112 | 2 | 0 | 0 | 2 |
 
-**Total: 185 requisitos** · cumplen 172 · aviso 2 · no cumplen 2 · sin datos 1 · sin comprobación 8
+**Total: 189 requisitos** · cumplen 174 · aviso 4 · no cumplen 2 · sin datos 1 · sin comprobación 8
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -46,10 +46,13 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
     - punkgarage: 1
     - indiepop: 1
 - 🟡 **pruebas_por_fuente**: cada disco con fuente y fecha; falta la confianza por fuente (P7) — 59.7
+- 🟡 **idiomas_completos**: textos en es, en completos y con los mismos huecos; 2 sin usar — 223
+    - pais.XW
+    - pais.XE
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**81 peticiones** sacadas del chat · cumplidas 68 · pendientes 12 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
+**82 peticiones** sacadas del chat · cumplidas 68 · pendientes 13 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
 
 | Petición | Mensaje | Qué pediste | Estado | Requisitos que faltan |
 |---|---:|---|---|---|
@@ -62,6 +65,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q033 | 24 | ¿Tidal tiene API gratis? | 🔴 pendiente | M10, R25 |
 | Q051 | 57 | Saber cómo entran los discos nuevos cada semana y que no se pierden | 🔴 pendiente | R44 |
 | Q052 | 57 | Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) | 🔴 pendiente | R13 |
+| Q054 | 62 | Web en inglés y español con selector (y el 63: cambiar el título) | 🔴 pendiente | L3, L5 |
 | Q058 | 76 | Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) | 🔴 pendiente | R13 |
 | Q061 | 80 | ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensi | 🔴 pendiente | R44 |
 | Q068 | 85 | Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados | 🔴 pendiente | P7 |
@@ -109,7 +113,6 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q049 | 56 | Revisar a fondo New Music Tracker | 🟢 cumplida | — |
 | Q050 | 57 | Poder cargar el año 2025 en el futuro | 🟢 cumplida | — |
 | Q053 | 59 | Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada | 🟢 cumplida | — |
-| Q054 | 62 | Web en inglés y español con selector (y el 63: cambiar el título) | 🟢 cumplida | — |
 | Q055 | 67 | Lo valoras tú contra los requisitos, no yo | 🟢 cumplida | — |
 | Q056 | 73 | Mejoras de usabilidad en todas las secciones (listados, velocidad, filtros, detalles) y todos los requisitos e | 🟢 cumplida | — |
 | Q057 | 74 | Todos los años y meses en los filtros y filtros rápidos de fechas | 🟢 cumplida | — |
@@ -134,6 +137,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q079 | 97 | ¿Todo es automático y tú no haces nada? Gastar pocos tokens pero acabar todas las tareas pendientes del plan;  | 🟢 cumplida | — |
 | Q080 | 102 | Que decida yo la arquitectura y el orden: sin ruido, sin gastar tokens, automático y asíncrono (fusión automát | 🟢 cumplida | — |
 | Q081 | 107 | Seguir todo de forma automática sin consultarle, salvo lo que se salga de lo planeado | 🟢 cumplida | — |
+| Q082 | 109 | Revisar la web de arriba a abajo en detalle: carga en español y pasa a inglés, márgenes mal entre widgets, por | 🟢 cumplida | — |
 
 ## Fases de la web: ¿se pueden publicar?
 
@@ -142,7 +146,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | Fase | Cumplen | Faltan |
 |---|---|---|
 | W1 | 🟢 20 de 20 | — |
-| W2 | 🟢 20 de 20 | — |
+| W2 | 18 de 20 | L3, L5 |
 | W3 | 🟢 3 de 3 | — |
 | W4 | 🟢 2 de 2 | — |
 | W5 | 🟢 5 de 5 | — |
@@ -151,6 +155,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W8 | 🟢 18 de 18 | — |
 | W9 | 🟢 9 de 9 | — |
 | W10 | 🟢 7 de 7 | — |
+| W11 | 🟢 4 de 4 | — |
 
 ## Todos los requisitos
 
@@ -299,9 +304,9 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | P6 | Webs que bloquean (AOTY, RYM, AllMusic) | procesos | 🟢 cumple |
 | L1 | Web en español e inglés, con selector ES / EN en la cabecera | web | 🟢 cumple |
 | L2 | Idioma inicial el del móvil; se recuerda la elección; enlace con ?lang=en | web | 🟢 cumple |
-| L3 | Textos en archivos por idioma (site/i18n/es.json, en.json) | web | 🟢 cumple |
+| L3 | Textos en archivos por idioma (site/i18n/es.json, en.json) | web | 🟡 aviso |
 | L4 | Familias y grupos con nombre en los dos idiomas; fechas y números según el idioma | web | 🟢 cumple |
-| L5 | Todos los textos existen en los dos idiomas y no queda texto sin traducir | web | 🟢 cumple |
+| L5 | Todos los textos existen en los dos idiomas y no queda texto sin traducir | web | 🟡 aviso |
 | L6 | Nombre propio: Cara A (Side A) y logo de etiqueta de disco | web | 🟢 cumple |
 | U1 | El botón «atrás» del móvil cierra la ficha (no sale de la web) | web | 🟢 cumple |
 | U2 | Filtros activos a la vista, como etiquetas con × encima de los resultados | web | 🟢 cumple |
@@ -341,3 +346,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X12 | Leyenda de las marcas (nota en color, puntos de fama, Destacado, Directo) a un toque desde | web | 🟢 cumple |
 | X13 | Probado en tamaño Android (Pixel 9, 412 × 923) además de iPhone | web | 🟢 cumple |
 | X14 | El encabezado de la semana dice la verdad («Esta semana» solo si es la semana actual) | web | 🟢 cumple |
+| X15 | Al entrar con el navegador en inglés no se ve español y luego inglés (ningún fotograma con | web | 🟢 cumple |
+| X16 | Al cargar, ninguna tarjeta enseña la portada de otro disco (la portada de cada disco no ca | web | 🟢 cumple |
+| X17 | «Limpiar» en Filtros deja todo como al entrar: también el orden y Destacados | web | 🟢 cumple |
+| X18 | La hoja de Filtros tiene aire entre sus bloques (≥ 8 px entre etiqueta y lo de encima): na | web | 🟢 cumple |

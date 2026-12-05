@@ -19,6 +19,7 @@ fases:
   W8: [U1, U2, U3, U4, U5, U6, U7, U8, U9, U10, R39, B6, E5, E10, I5, I6, E11, E12]
   W9: [X1, X2, X3, X4, X5, X6, X7, X8, X9]          # navegación y usabilidad (docs/ux-navegacion.md, 4-dic)
   W10: [X10, X11, X12, X13, X14, R42, C21]          # móvil Android y discos conocidos primero (peticiones del 4-dic)
+  W11: [X15, X16, X17, X18]                              # quejas del 5-dic: idioma, portadas equivocadas y «Limpiar»
 requisitos:
 - id: R1
   texto: Web de novedades de country/americana/folk y hard rock/AOR
@@ -1150,3 +1151,27 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X14
+- id: X15
+  texto: 'Al entrar con el navegador en inglés no se ve español y luego inglés (ningún fotograma con los textos fijos en el idioma equivocado)'
+  origen: data/peticiones.yaml (Q082)
+  capa: web
+  comprobaciones:
+  - web:X15
+- id: X16
+  texto: 'Al cargar, ninguna tarjeta enseña la portada de otro disco (la portada de cada disco no cambia mientras se pinta la portada de la web)'
+  origen: data/peticiones.yaml (Q082)
+  capa: web
+  comprobaciones:
+  - web:X16
+- id: X17
+  texto: '«Limpiar» en Filtros deja todo como al entrar: también el orden y Destacados'
+  origen: data/peticiones.yaml (Q082)
+  capa: web
+  comprobaciones:
+  - web:X17
+- id: X18
+  texto: 'La hoja de Filtros tiene aire entre sus bloques (≥ 8 px entre etiqueta y lo de encima): nada pegado'
+  origen: data/peticiones.yaml (Q082)
+  capa: web
+  comprobaciones:
+  - web:X18

@@ -237,4 +237,18 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
     entraron: Caitlyn sale como vecina del radar (3 coincidencias) y aun así no está; se lanza la recogida completa con la Action en la
     rama para ver si el radar la trae (si no, hay un fallo en la fase de vecinos). Zeitgeist (conjunto de música nueva de Minnesota en
     Deezer) puede no ser de nuestros géneros: se verá en la clasificación. Cuando la Action termine, `publicar-rama.yml` fusiona sola.
+21. **Revisión de la web de arriba a abajo (5-dic, mensaje 109, W11, en la rama)**: el usuario: «la página da pena: carga en español y
+    pasa a inglés, márgenes mal, portadas lentas, filtros que no funcionan». Revisado con el navegador sobre la web real (móvil y
+    escritorio). Hallado y arreglado (cada uno con prueba automática que falla en la versión anterior y pasa en la nueva):
+    - **X15 idioma**: los textos fijos (barra, cabecera) salían en español hasta que llegaban los datos; ahora se aplican en cuanto llega
+      el idioma y, hasta entonces, la cabecera y la barra se ocultan si el idioma no es el de la página (`espera-idioma`). 0 fotogramas en español.
+    - **X16 portadas**: `fusionar` (U10) reutilizaba por posición las tarjetas escritas en la página, y mientras cargaba la portada nueva
+      se veía la de OTRO disco (p. ej. «Doomsayer» con la de Peter Gabriel). Ahora una tarjeta de otro disco se sustituye entera.
+    - **X17 «Limpiar»** no reiniciaba el orden ni Destacados (la dirección seguía con `?orden=nota`).
+    - **X18 márgenes** de la hoja de Filtros: «VISTA» y «Desde/Hasta» iban pegados (0 px); ahora ≥ 8 px. Buscador acortado («Buscar artista, disco…»).
+    - País «XW» salía tal cual en el selector: ahora «Mundial» / «Worldwide» (y «XE»).
+    - Espera previa a los datos 1,2 s → 0,6 s.
+    **Sin arreglar todavía (pendiente)**: (a) 358 portadas dependen de Cover Art Archive (redirecciones, 1,2–1,7 s) y 262 discos no tienen
+    portada: copiar miniaturas a `site/` en la fase web; (b) «Sin subgénero» tiene 535 discos; (c) con un filtro, la portada agrupa por
+    semana («La semana pasada · 2 discos») aunque el botón diga «Ver 187»: pensar una vista de resultados plana al filtrar.
 

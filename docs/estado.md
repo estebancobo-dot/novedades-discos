@@ -1,12 +1,12 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-05 17:05 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-05T17:05:36+00:00.
+Escrito solo el 2026-12-05 18:07 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-05T18:07:12+00:00.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 172 de 185 en verde (**93 %**) · ⚪ sin datos 1 · 🟡 aviso 2 · ⚫ sin comprobar 8 · 🔴 fallo 2
-- **Tus peticiones del chat**: 68 de 80 cumplidas (**85 %**); 1 rechazada por una regla tuya
-- **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 5/5 · W6 5/5 · W7 8/9 · W8 18/18 · W9 9/9 · W10 7/7
+- **Requisitos**: 174 de 189 en verde (**92 %**) · ⚪ sin datos 1 · 🟡 aviso 4 · ⚫ sin comprobar 8 · 🔴 fallo 2
+- **Tus peticiones del chat**: 68 de 81 cumplidas (**84 %**); 1 rechazada por una regla tuya
+- **Fases de la web**: W1 20/20 · W2 18/20 · W3 3/3 · W4 2/2 · W5 5/5 · W6 5/5 · W7 8/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 4/4
 
 ## En marcha
 
@@ -39,6 +39,7 @@ Un paso está hecho cuando todos sus requisitos están en verde. Los días son e
 - Q033 (mensaje 24): ¿Tidal tiene API gratis? — falta M10, R25
 - Q051 (mensaje 57): Saber cómo entran los discos nuevos cada semana y que no se pierden — falta R44
 - Q052 (mensaje 57): Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) — falta R13
+- Q054 (mensaje 62): Web en inglés y español con selector (y el 63: cambiar el título) — falta L3, L5
 - Q058 (mensaje 76): Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) — falta R13
 - Q061 (mensaje 80): ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensifier (80–82) — falta R44
 - Q068 (mensaje 85): Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados — falta P7

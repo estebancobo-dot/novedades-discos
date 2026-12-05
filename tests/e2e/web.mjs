@@ -1072,6 +1072,65 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     `Pixel 9: sin desplazamiento lateral, barra abajo, primer disco a ${Math.round(x13.primera * 100)} % del alto${errores.length ? '; errores: ' + errores.slice(0, 2).join(' | ') : ''}`, 'X13');
   await ctx.close();
 }
+// X15 y X16 (5-dic, quejas del usuario): al cargar con el navegador en inglés no se ve español y luego inglés, y ninguna
+// tarjeta enseña la portada de otro disco mientras carga. Se mira fotograma a fotograma desde el primer pintado.
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true,
+    locale: 'en-US', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  // se fuerza el peor caso: las tarjetas escritas en la página (previa) en distinto orden que las de la web, como pasó en
+  // la web real (la primera tarjeta enseñaba la portada de otro disco hasta que cargaba la suya)
+  await p.route(BASE, async r => {
+    let html = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
+    html = html.replace(/(<section class="semana previa"[^>]*>.*?<div class="rejilla">)(.*?)(<\/div><\/section>)/s, (m, ini, tarjetas, fin) =>
+      ini + (tarjetas.match(/<button class="tarjeta".*?<\/button>/gs) || []).reverse().join('') + fin);
+    await r.fulfill({ body: html, contentType: 'text/html' });
+  });
+  await p.addInitScript(() => {
+    window.__fot = { es: 0, fotos: 0, vistas: 0, cambian: [] };
+    const dueno = new WeakMap();      // imagen → disco de su tarjeta la primera vez que se vio
+    const f = () => {
+      const nav = document.querySelector('#secciones'); window.__fot.fotos++;
+      if (nav && getComputedStyle(nav).visibility !== 'hidden' && /Novedades/.test(nav.innerText) && !/New/.test(nav.innerText)) window.__fot.es++;
+      for (const t of document.querySelectorAll('.tarjeta[data-id] img')) {
+        const id = t.closest('.tarjeta').dataset.id;
+        if (!dueno.has(t)) { dueno.set(t, id); window.__fot.vistas++; }
+        else if (dueno.get(t) !== id && window.__fot.cambian.length < 3) window.__fot.cambian.push(dueno.get(t) + ' → ' + id);   // la portada de un disco con el título de otro
+      }
+      if (performance.now() < 5000) requestAnimationFrame(f);
+    };
+    requestAnimationFrame(f);
+  });
+  await p.goto(BASE, { waitUntil: 'commit' });
+  await p.waitForTimeout(5200);
+  const r = await p.evaluate(() => ({ es: window.__fot.es, fotos: window.__fot.fotos, cambian: window.__fot.cambian, con: window.__fot.vistas }));
+  comprobar(r.es === 0 && r.fotos > 20, `en inglés no se ve español al cargar (${r.es} fotogramas en español de ${r.fotos})`, 'X15');
+  comprobar(r.cambian.length === 0 && r.con > 4, `ninguna portada pasa de un disco a otro al cargar (${r.con} imágenes vigiladas${r.cambian.length ? '; cambian: ' + r.cambian.join(', ') : ''})`, 'X16');
+  await ctx.close();
+}
+// X17: «Limpiar» deja todo como al entrar (también el orden y Destacados)
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(BASE, { waitUntil: 'networkidle' });
+  await p.waitForSelector('.tarjeta');
+  await p.click('#abrirFiltros');
+  await p.waitForTimeout(500);
+  // X18: aire entre los bloques de la hoja de Filtros (antes «VISTA» y «Desde/Hasta» iban pegados a lo de encima)
+  const aire = await p.evaluate(() => {
+    const r = e => e.getBoundingClientRect(), hueco = (arriba, abajo) => Math.round(r(abajo).top - r(arriba).bottom);
+    const vista = [...document.querySelectorAll('#panel h3')].find(h => h.dataset.i18n === 'vista.etiqueta');
+    return { vista: hueco(document.querySelector('.fila-ordenar'), vista), fechas: hueco(document.querySelector('#rapidosPanel'), document.querySelector('#panel .fechas')),
+      nota: hueco(document.querySelector('#panel .con-resenas'), document.querySelector('#misArtistas').closest('label')) };
+  });
+  comprobar(aire.vista >= 8 && aire.fechas >= 8 && aire.nota >= 6, `hoja de Filtros con aire entre bloques (Ordenar→Vista ${aire.vista} px, botones→Desde/Hasta ${aire.fechas} px, casillas ${aire.nota} px; mínimo 8)`, 'X18');
+  await p.selectOption('#orden', 'nota'); await p.waitForTimeout(200);
+  await p.click('#btnDest'); await p.waitForTimeout(200);
+  await p.click('#limpiar'); await p.waitForTimeout(500);
+  const l = await p.evaluate(() => ({ url: location.search, orden: document.querySelector('#orden').value, dest: document.querySelector('#btnDest').getAttribute('aria-pressed') }));
+  comprobar(l.orden === 'fecha' && l.dest === 'false' && !/orden=|dest/.test(l.url), `«Limpiar» deja el orden y Destacados como al entrar (orden ${l.orden}, destacados ${l.dest}, dirección «${l.url}»)`, 'X17');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta

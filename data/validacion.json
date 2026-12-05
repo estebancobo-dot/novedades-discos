@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-05T17:05:36+00:00",
+ "fecha": "2026-12-05T18:07:12+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -42,8 +42,9 @@
    "ok": 5
   },
   "web": {
-   "ok": 110,
-   "sin_comprobar": 2
+   "ok": 112,
+   "sin_comprobar": 2,
+   "aviso": 2
   }
  },
  "requisitos": {
@@ -1191,7 +1192,7 @@
    ]
   },
   "L3": {
-   "estado": "ok",
+   "estado": "aviso",
    "capa": "web",
    "texto": "Textos en archivos por idioma (site/i18n/es.json, en.json)",
    "comprobaciones": [
@@ -1209,7 +1210,7 @@
    ]
   },
   "L5": {
-   "estado": "ok",
+   "estado": "aviso",
    "capa": "web",
    "texto": "Todos los textos existen en los dos idiomas y no queda texto sin traducir",
    "comprobaciones": [
@@ -1531,6 +1532,38 @@
    "comprobaciones": [
     "web:X14"
    ]
+  },
+  "X15": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "Al entrar con el navegador en inglés no se ve español y luego inglés (ningún fotograma con los textos fijos en el idioma equivocado)",
+   "comprobaciones": [
+    "web:X15"
+   ]
+  },
+  "X16": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "Al cargar, ninguna tarjeta enseña la portada de otro disco (la portada de cada disco no cambia mientras se pinta la portada de la web)",
+   "comprobaciones": [
+    "web:X16"
+   ]
+  },
+  "X17": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "«Limpiar» en Filtros deja todo como al entrar: también el orden y Destacados",
+   "comprobaciones": [
+    "web:X17"
+   ]
+  },
+  "X18": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "La hoja de Filtros tiene aire entre sus bloques (≥ 8 px entre etiqueta y lo de encima): nada pegado",
+   "comprobaciones": [
+    "web:X18"
+   ]
   }
  },
  "comprobaciones": {
@@ -1648,7 +1681,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: le falta synthwave; falta la familia synthdark",
-    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
+    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
     "Art d’Ecco – Scheele's Green: le falta glam-sleaze",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -1888,7 +1921,7 @@
   },
   "fases_definidas": {
    "estado": "ok",
-   "valor": 10,
+   "valor": 11,
    "detalle": "fases con su lista de requisitos",
    "ejemplos": []
   },
@@ -1935,10 +1968,13 @@
    "ejemplos": []
   },
   "idiomas_completos": {
-   "estado": "ok",
-   "valor": 221,
-   "detalle": "textos en es, en completos y con los mismos huecos",
-   "ejemplos": []
+   "estado": "aviso",
+   "valor": 223,
+   "detalle": "textos en es, en completos y con los mismos huecos; 2 sin usar",
+   "ejemplos": [
+    "pais.XW",
+    "pais.XE"
+   ]
   },
   "paginas_de_disco": {
    "estado": "ok",
@@ -2134,8 +2170,8 @@
   },
   "peticiones_registradas": {
    "estado": "ok",
-   "valor": 81,
-   "detalle": "81 peticiones de 107 mensajes; todas con requisito",
+   "valor": 82,
+   "detalle": "82 peticiones de 109 mensajes; todas con requisito",
    "ejemplos": []
   },
   "datos_al_dia": {
@@ -2230,9 +2266,12 @@
   },
   "W2": {
    "total": 20,
-   "ok": 20,
-   "faltan": [],
-   "lista": true
+   "ok": 18,
+   "faltan": [
+    "L3",
+    "L5"
+   ],
+   "lista": false
   },
   "W3": {
    "total": 3,
@@ -2283,19 +2322,25 @@
    "ok": 7,
    "faltan": [],
    "lista": true
+  },
+  "W11": {
+   "total": 4,
+   "ok": 4,
+   "faltan": [],
+   "lista": true
   }
  },
  "totales": {
-  "ok": 172,
+  "ok": 174,
   "sin_datos": 1,
-  "aviso": 2,
+  "aviso": 4,
   "sin_comprobar": 8,
   "fallo": 2
  },
  "peticiones": {
-  "total": 81,
+  "total": 82,
   "cumplida": 68,
-  "pendiente": 12,
+  "pendiente": 13,
   "rechazada": 1,
   "lista": [
    {
@@ -2693,8 +2738,11 @@
     "id": "Q054",
     "mensaje": 62,
     "pide": "Web en inglés y español con selector (y el 63: cambiar el título)",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "L3",
+     "L5"
+    ]
    },
    {
     "id": "Q055",
@@ -2888,6 +2936,13 @@
     "id": "Q081",
     "mensaje": 107,
     "pide": "Seguir todo de forma automática sin consultarle, salvo lo que se salga de lo planeado",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q082",
+    "mensaje": 109,
+    "pide": "Revisar la web de arriba a abajo en detalle: carga en español y pasa a inglés, márgenes mal entre widgets, portadas lentas, filtros que no funcionan",
     "estado": "cumplida",
     "faltan": []
    }
