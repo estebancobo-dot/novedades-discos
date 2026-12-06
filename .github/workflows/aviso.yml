@@ -1,0 +1,30 @@
+name: Aviso de ejecuciones terminadas
+
+# Despierta a la sesión de trabajo sin que tenga que mirar nada: al terminar una ejecución importante deja un comentario
+# en la petición de cambios #30 (ya cerrada; la sesión está suscrita a ella). Así la sesión sigue sola cuando termina
+# la recogida, la publicación o una prueba que falla, sin sondeos ni esperas que gasten cuota.
+# (El archivo debe estar en main: las ejecuciones por workflow_run usan la versión de main.)
+
+on:
+  workflow_run:
+    workflows: ["Actualización de datos y web", "Publicar la rama de trabajo", "Pruebas"]
+    types: [completed]
+
+permissions:
+  pull-requests: write
+  issues: write
+  contents: read
+
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    # ruido fuera: las pruebas solo avisan si fallan; la publicación de la rama, solo si falla
+    if: >-
+      github.event.workflow_run.name == 'Actualización de datos y web'
+      || github.event.workflow_run.conclusion == 'failure'
+    steps:
+      - name: Comentar en #30
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api repos/${{ github.repository }}/issues/30/comments -f body="Aviso automático: «${{ github.event.workflow_run.name }}» en \`${{ github.event.workflow_run.head_branch }}\` terminó con **${{ github.event.workflow_run.conclusion }}** (${{ github.event.workflow_run.html_url }})."

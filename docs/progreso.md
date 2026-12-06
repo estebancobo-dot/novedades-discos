@@ -275,4 +275,5 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
 25. **Sin vigilar (6-dic, mensaje 119: «yo no puedo estar mirando eso»)**: lo que corre solo en GitHub (la recogida completa con 2025, la fusión
     a `main`, el despliegue y `vivo.mjs` tras publicar) no se vigila con sondeos: queda **una sola revisión programada** (`send_later` a las
     13:20 UTC, tarea «Revisar carga de 2025») que mira el resultado, arregla lo que falle y deja el resumen. Si la recogida no ha acabado,
-    reprograma otra de 120 min. Las recogidas cortadas se reanudan solas cada día a las 04:47 UTC.
+    reprograma otra de 120 min. **Corrección (mensaje 120)**: sin esperas ni sondeos: la sesión está suscrita a la PR #30 (cerrada) y el flujo
+    `aviso.yml` comenta ahí al terminar cada recogida/publicación y cuando algo falla, lo que despierta a la sesión sola. Las recogidas cortadas se reanudan solas cada día a las 04:47 UTC.
