@@ -9,9 +9,9 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Capa | 🟢 | 🟡 | 🔴 | ⚪ | ⚫ |
 |---|---:|---:|---:|---:|---:|
 | alcance | 1 | 0 | 0 | 0 | 0 |
-| clasificacion | 6 | 0 | 0 | 1 | 0 |
+| clasificacion | 7 | 0 | 0 | 0 | 0 |
 | datos | 11 | 0 | 0 | 0 | 0 |
-| descubrimiento | 3 | 0 | 1 | 0 | 0 |
+| descubrimiento | 3 | 1 | 0 | 0 | 0 |
 | estudio | 2 | 0 | 0 | 0 | 0 |
 | fuentes | 17 | 0 | 0 | 0 | 0 |
 | informe | 1 | 0 | 0 | 0 | 0 |
@@ -21,35 +21,36 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | validacion | 5 | 0 | 0 | 0 | 0 |
 | web | 119 | 0 | 0 | 0 | 1 |
 
-**Total: 193 requisitos** · cumplen 189 · aviso 1 · no cumplen 1 · sin datos 1 · sin comprobación 1
+**Total: 193 requisitos** · cumplen 190 · aviso 2 · no cumplen 0 · sin datos 0 · sin comprobación 1
 
 ## Cambios bruscos frente a la ejecución anterior
 
 - fuente «heavyharmonies»: 300 → 0
+- fuente «radar_deezer»: 4572 → 6147
 - fuente «hh_mejores»: 866 → 0
 - fuente «paste_mejores»: 50 → 0
-- motivo «SINGLE según MusicBrainz»: 22 → 29
-- motivo «fuera de la ventana»: 23 → 182
-- motivo «no es nuevo»: 330 → 656
+- motivo «SINGLE según MusicBrainz»: 22 → 31
+- motivo «fuera de la ventana»: 23 → 190
+- motivo «no es nuevo»: 330 → 748
 - motivo «no es un disco de un artista»: 38 → 337
-- motivo «otro género»: 351 → 552
-- motivo «reedición o formato especial»: 219 → 471
+- motivo «otro género»: 351 → 622
+- motivo «reedición o formato especial»: 219 → 524
+- motivo «tipo excluido»: 148 → 227
 - fuente «heavyharmonies» ha dejado de dar discos (300 → 0)
 - fuente «hh_mejores» ha dejado de dar discos (866 → 0)
 - fuente «paste_mejores» ha dejado de dar discos (50 → 0)
 
 ## Comprobaciones que fallan o avisan
 
-- 🔴 **perdidos_reportados**: 1 de 3 en la web; 1 con causa apuntada — 1
-    - Caitlyn Smith – Peace in My Mind
-    - Zeitgeist – These Colours: comprobado 2026-12-06: no figura en MusicBrainz ni en Deezer (búsqueda por artista y por título); sin fuente que lo anuncie no se puede añadir
 - 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 2 ya revisados — 2
     - Black Stone Cherry – Celebrate: EP (según la fuente)
     - Bob Dylan – Rolling Thunder Revue: The 1976 Live Recordings: tipo excluido: Compilation
+- 🟡 **perdidos_reportados**: 2 de 3 en la web; 1 con causa apuntada — 2
+    - Zeitgeist – These Colours: comprobado 2026-12-06: no figura en MusicBrainz ni en Deezer (búsqueda por artista y por título); sin fuente que lo anuncie no se puede añadir
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**83 peticiones** sacadas del chat · cumplidas 74 · pendientes 8 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
+**83 peticiones** sacadas del chat · cumplidas 75 · pendientes 7 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
 
 | Petición | Mensaje | Qué pediste | Estado | Requisitos que faltan |
 |---|---:|---|---|---|
@@ -57,9 +58,8 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q043 | 47 | Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? | 🔴 pendiente | P4 |
 | Q046 | 52 | Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53) | 🔴 pendiente | P4 |
 | Q051 | 57 | Saber cómo entran los discos nuevos cada semana y que no se pierden | 🔴 pendiente | R44 |
-| Q052 | 57 | Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) | 🔴 pendiente | P4, R13 |
+| Q052 | 57 | Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) | 🔴 pendiente | P4 |
 | Q053 | 59 | Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada | 🔴 pendiente | P4 |
-| Q058 | 76 | Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) | 🔴 pendiente | R13 |
 | Q061 | 80 | ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensi | 🔴 pendiente | R44 |
 | Q025 | 10 | Pruebas de concepto saltándose Cloudflare con otras apps | ⛔ rechazada | La regla del propio usuario (mensaje 1 y CLAUDE.md) es no saltarse captchas ni b |
 | Q001 | 1 | Web de novedades de country/americana/folk y hard rock/AOR, solo discos en inglés | 🟢 cumplida | — |
@@ -112,6 +112,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q055 | 67 | Lo valoras tú contra los requisitos, no yo | 🟢 cumplida | — |
 | Q056 | 73 | Mejoras de usabilidad en todas las secciones (listados, velocidad, filtros, detalles) y todos los requisitos e | 🟢 cumplida | — |
 | Q057 | 74 | Todos los años y meses en los filtros y filtros rápidos de fechas | 🟢 cumplida | — |
+| Q058 | 76 | Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) | 🟢 cumplida | — |
 | Q059 | 76 | Enlace a Tidal (¿fijo o búsqueda?) | 🟢 cumplida | — |
 | Q060 | 77 | Enlace de cada canción | 🟢 cumplida | — |
 | Q062 | — | ¿Cómo haces las críticas? Ella Langley – Dandelion es muy famoso y no tiene ninguna (mensaje con capturas) | 🟢 cumplida | — |
@@ -173,7 +174,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R10 | Etiqueta nueva → LLM una sola vez → mapeo_etiquetas.csv | clasificacion | 🟢 cumple |
 | R11 | Nunca crear subgéneros; proponerlos en el informe | clasificacion | 🟢 cumple |
 | R12 | LLM solo con el plan Pro, sin pagar API | procesos | 🟢 cumple |
-| R13 | Clasificación correcta | clasificacion | ⚪ sin datos todavía |
+| R13 | Clasificación correcta | clasificacion | 🟢 cumple |
 | R14 | Verificar cada fuente propuesta | fuentes | 🟢 cumple |
 | R15 | 5 fuentes extra por familia | fuentes | 🟢 cumple |
 | R16 | Usar todas las fuentes posibles | fuentes | 🟢 cumple |
@@ -330,7 +331,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X9 | Tareas típicas en ≤ 3 toques (6 tareas automatizadas) | web | 🟢 cumple |
 | R42 | Los discos conocidos primero (dentro de cada semana, por fama real: oyentes, seguidores, c | web | 🟢 cumple |
 | R43 | Ningún disco conocido perdido (≥ 95 % de los discos con artículo en las listas de Wikipedi | descubrimiento | 🟢 cumple |
-| R44 | Los discos que el usuario dijo que faltaban están en la web o tienen su causa apuntada (da | descubrimiento | 🔴 no cumple |
+| R44 | Los discos que el usuario dijo que faltaban están en la web o tienen su causa apuntada (da | descubrimiento | 🟡 aviso |
 | R45 | Los discos conocidos tienen sus críticas (≥ 3 reseñas en el 90 % de los que tienen nota de | datos | 🟢 cumple |
 | R46 | Decisiones de géneros y subgéneros explicadas (de dónde sale cada familia y cada regla) en | datos | 🟢 cumple |
 | R47 | Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados, | procesos | 🟢 cumple |
