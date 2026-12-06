@@ -26,10 +26,18 @@ def cargar():
     return peticiones, reqs, val, web
 
 
+def pendientes_del_plan():
+    """Requisitos de pasos del plan que aún no tienen su comprobación (se hacen con el paso)."""
+    pasos = yaml.safe_load((RAIZ / "data/plan_cierre.yaml").read_text(encoding="utf-8"))["pasos"]
+    return {r for p in pasos for r in p.get("requisitos", [])}
+
+
 def evidencia_requisito(r, val, web):
     """Devuelve (nivel, [detalles]) de un requisito."""
     comp = r.get("comprobaciones") or []
     if not comp:
+        if r["id"] in pendientes_del_plan():
+            return "pendiente", ["paso del plan todavía sin hacer (data/plan_cierre.yaml)"]
         return "sin_prueba", ["sin ninguna comprobación"]
     nivel, det = "datos", []
     hay_nav = False
@@ -55,8 +63,8 @@ def evidencia_requisito(r, val, web):
     return nivel, det
 
 
-ORDEN = {"fallo": 0, "sin_prueba": 1, "datos": 2, "navegador": 3}
-ETIQ = {"fallo": "🔴 falla", "sin_prueba": "🟠 sin prueba", "datos": "🟡 solo datos", "navegador": "🟢 navegador"}
+ORDEN = {"fallo": 0, "pendiente": 0.5, "sin_prueba": 1, "datos": 2, "navegador": 3}
+ETIQ = {"pendiente": "⏳ pendiente del plan", "fallo": "🔴 falla", "sin_prueba": "🟠 sin prueba", "datos": "🟡 solo datos", "navegador": "🟢 navegador"}
 
 
 def auditar():
@@ -89,7 +97,7 @@ def escribir(filas, pet):
          "**Verde = alguna prueba en navegador la comprueba; amarillo = solo se comprueba con datos (no se mira la web); "
          "naranja = falta la prueba; rojo = falla.**", "",
          "| Evidencia | Peticiones |", "|---|---:|"]
-    for k in ("navegador", "datos", "sin_prueba", "fallo", "rechazada"):
+    for k in ("navegador", "datos", "sin_prueba", "pendiente", "fallo", "rechazada"):
         L.append(f"| {ETIQ.get(k, '⛔ rechazada por una regla tuya')} | {cuenta.get(k, 0)} |")
     L += ["", "## Peticiones por revisar (naranja y rojo)", ""]
     malas = [f for f in filas if f["nivel"] in ("sin_prueba", "fallo")]

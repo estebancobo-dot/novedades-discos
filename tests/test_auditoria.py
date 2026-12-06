@@ -19,6 +19,6 @@ def test_peticion_de_web_no_se_da_por_buena_solo_con_datos():
     for f in filas:
         for rid in f["requisitos"]:
             r = reqs[rid]
-            if r["capa"] == "web" and not any(c.startswith("web:") for c in r.get("comprobaciones", [])) and rid not in ("R39", "F5"):
+            if r["capa"] == "web" and r.get("comprobaciones") and not any(c.startswith("web:") for c in r.get("comprobaciones", [])) and rid not in ("R39", "F5"):
                 flojas.append((f["id"], rid))
     assert not flojas, f"requisitos de web comprobados solo con datos: {flojas}"

@@ -1252,3 +1252,33 @@ requisitos:
   comprobaciones:
   - web:X20
   - pruebas_por_fuente
+- id: N1
+  texto: 'La carga de datos y el desarrollo de la web no se pisan: los datos generados van a su propia rama y la web se publica sin esperar a la carga (Q094)'
+  origen: data/peticiones.yaml
+  capa: proceso
+  comprobaciones: []
+- id: N2
+  texto: 'La auditoría de mensajes revisa, petición por petición de la web, que la prueba mide lo pedido (con capturas) (Q093)'
+  origen: data/peticiones.yaml
+  capa: proceso
+  comprobaciones: []
+- id: N3
+  texto: 'Velocidad medida de los listados y de la navegación entre ellos; portadas que faltan copiadas a la propia web (Q085)'
+  origen: data/peticiones.yaml
+  capa: web
+  comprobaciones: []
+- id: N4
+  texto: 'Discografía del artista con tipo, orden y «ocultar singles»; puesto del año en la ficha; puesto en cada lista anual (AllMusic, AOTY, RYM; Q087–Q092)'
+  origen: data/peticiones.yaml
+  capa: web
+  comprobaciones: []
+- id: N5
+  texto: 'Página de géneros con descripción y número de discos; «Under the radar» (RYM, AOTY; Q090–Q092)'
+  origen: data/peticiones.yaml
+  capa: web
+  comprobaciones: []
+- id: N6
+  texto: '«Elige tu servicio» de escucha: el botón principal lleva al servicio preferido (Q085)'
+  origen: data/peticiones.yaml
+  capa: web
+  comprobaciones: []
