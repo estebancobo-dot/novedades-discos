@@ -263,6 +263,15 @@ def main():
         if info.get("lista") is not None:
             with open(os.path.join(dir_mejores, f"{anio}.json"), "w", encoding="utf-8") as f:
                 json.dump(info["lista"], f, ensure_ascii=False, separators=(",", ":"))
+    # X28: las listas de fin de año completas, una por medio, con sus discos (se piden al desplegarlas)
+    dir_listas = os.path.join(base, "data/listas")
+    os.makedirs(dir_listas, exist_ok=True)
+    for anio, entradas in listas.items():
+        por_lista = listas_por_medio(entradas)
+        if por_lista:
+            with open(os.path.join(dir_listas, f"{anio}.json"), "w", encoding="utf-8") as f:
+                json.dump(por_lista, f, ensure_ascii=False, separators=(",", ":"))
+            mejores.setdefault(anio, {"tipo": "discos"})["n_listas"] = len(por_lista)
     mejores_ligero = {a: {k: v for k, v in i.items() if k != "lista"} for a, i in mejores.items()}
     with open(os.path.join(base, "data/discos.json"), "w", encoding="utf-8") as f:
         json.dump({"actualizado": actualizado, "familias": familias, "mejores": mejores_ligero,
@@ -502,6 +511,16 @@ def nombre_publico(nombre: str | None, fuente: dict | None = None) -> str:
         return str(fuente["nombre_web"])
     n = re.split(r"\s+[–—]\s+", nombre or "", maxsplit=1)[0]
     return re.sub(r"\s*\([^)]*\)\s*$", "", n).strip() or (nombre or "")
+
+
+def listas_por_medio(entradas: dict) -> list[dict]:
+    """X28: de «disco → listas en las que sale» a «lista → discos»: [{"n": nombre, "d": [[artista, título], …]}], las más largas primero."""
+    por = {}
+    for e in entradas.values():
+        for nombre in e.get("listas", []):
+            por.setdefault(nombre, []).append([e["artista"], e["titulo"]])
+    return [{"n": n, "d": sorted(ds, key=lambda x: (x[0].lower(), x[1].lower()))}
+            for n, ds in sorted(por.items(), key=lambda kv: (-len(kv[1]), kv[0].lower()))]
 
 
 def puntuacion(notas: list[float], n_listas: int, n_resenas: int, n_fuentes: int, destacado: bool,

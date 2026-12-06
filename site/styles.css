@@ -702,3 +702,10 @@ dialog.leyenda .interes i { width: 8px; height: 8px; }
 
 /* X27: en móvil los filtros rápidos de fecha caben enteros en una sola fila (antes el último quedaba cortado) */
 @media (max-width: 559px) { .rapidos { gap: 4px; } .rapidos .chip { padding-inline: 7px; font-size: 12.5px; } }
+
+/* X28: listas de fin de año desplegables (una por medio) */
+.lista-anual { border-bottom: 1px solid var(--linea); padding: 8px 0; }
+.lista-anual summary { cursor: pointer; display: flex; justify-content: space-between; gap: 12px; min-height: 44px; align-items: center; }
+.lista-anual summary span { color: var(--tinta-suave); font-size: 13px; white-space: nowrap; }
+.lista-anual ol { margin: 6px 0 4px; padding-left: 26px; }
+.lista-anual li { padding: 3px 0; }

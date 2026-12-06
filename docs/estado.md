@@ -1,12 +1,12 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-06 11:35 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-06T11:35:39+00:00.
+Escrito solo el 2026-12-06 14:02 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-06T14:02:56+00:00.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 196 de 201 en verde (**98 %**) · 🟡 aviso 2 · ⚪ sin datos 1 · ⚫ sin comprobar 2
-- **Tus peticiones del chat**: 78 de 85 cumplidas (**92 %**); 1 rechazada por una regla tuya
-- **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 5/5 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 11/11
+- **Requisitos**: 197 de 201 en verde (**98 %**) · 🟡 aviso 2 · ⚪ sin datos 1 · ⚫ sin comprobar 1
+- **Tus peticiones del chat**: 80 de 85 cumplidas (**94 %**); 1 rechazada por una regla tuya
+- **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 5/5 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 12/12
 
 ## En marcha
 
@@ -35,5 +35,3 @@ Un paso está hecho cuando todos sus requisitos están en verde. Los días son e
 - Q052 (mensaje 57): Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) — falta R13
 - Q058 (mensaje 76): Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) — falta R13
 - Q061 (mensaje 80): ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensifier (80–82) — falta R44
-- Q084 (mensaje 122): Análisis honesto y completo (qué queda del plan; usabilidad y funcional; cada pantalla revisada; carga lenta; filtros; filtros rápidos de fechas; márgenes; navegación confusa; estilo moderno; Tidal no abre la app; cómo se validó; discografía con los discos reseñados con otro color; imágenes lentas; texto y divisiones confusos; cómo funcionan las webs de referencia; dónde están los listados anuales completos; qué hacemos mejor, peor o igual) — falta X28
-- Q085 (mensaje 123): La foto del detalle de un disco tarda ~2 s con 5G/wifi y los listados tardan; comprobar que «Limpiar filtros» funciona; Tidal se abría la app y ya no; analizar al 100 % en detalle todo lo pedido (cientos de cosas) y decir qué se arregla y cómo — falta X28

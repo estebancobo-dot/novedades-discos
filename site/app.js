@@ -881,6 +881,7 @@ function pintarRanking(lista, main) {
     <label class="con-resenas"><input type="checkbox" id="unoPorArtista"${estado.unoPorArtista ? " checked" : ""}> <span>${t("mejores.uno_por_artista")}</span></label>
     <p class="aviso">${t("mejores.orden")} ${t("mejores.imprescindible_def", { nota: nota1(r.nota), n: r.resenas })}</p>
     ${orden.length ? `<ol class="ranking-lista">${orden.map(filaRanking).join("")}</ol>` : `<p class="estado">${t("mejores.sin_discos")}</p>`}</section>`;
+  main.insertAdjacentHTML("beforeend", seccionListasAnuales());
   main.insertAdjacentHTML("beforeend", seccionTalDia());
   main.querySelector(".periodos").onclick = e => {
     const b = e.target.closest("button[data-periodo]"); if (!b) return;
@@ -903,6 +904,23 @@ function seccionTalDia() {
   return `<section class="semana" data-seccion="tal-dia"><h2><span>${t("hoy.titulo")}</span><span>${l.length}</span></h2>
     <ul class="mini-tarjetas">${l.map(x => `<li><button class="mini" data-abrir="${esc(x.id)}">
       <div class="portada">${portadaHTML(x, false, "112px")}</div><span class="m-titulo">${esc(x.artista)} – ${esc(x.titulo)}</span><span class="m-fecha">${fechaLarga(x.fecha, x.fecha_exacta)}</span></button></li>`).join("")}</ul></section>`;
+}
+
+// X28: las listas de fin de año completas (una por medio, con sus discos) en «Lo mejor», para cualquier año
+function seccionListasAnuales() {
+  const n = DATOS.mejores?.[estado.anio]?.n_listas;
+  if (!n) return "";
+  return `<section class="bloque" data-seccion="listas-anuales"><h2><span>${t("listas.titulo", { anio: String(estado.anio) })}</span><span>${n}</span></h2>
+    <p class="aviso">${t("listas.aviso")}</p>
+    <button class="mas" id="verListas" data-anio="${esc(estado.anio)}">${t("listas.ver", { n })}</button><div id="listasAnuales"></div></section>`;
+}
+async function mostrarListasAnuales(anio) {
+  const caja = $("#listasAnuales"); if (!caja) return;
+  $("#verListas").hidden = true; caja.innerHTML = `<p class="estado">${t("estado.cargando")}</p>`;
+  const ls = await fetch(`data/listas/${anio}.json`).then(r => r.ok ? r.json() : []).catch(() => []);
+  caja.innerHTML = ls.map(l => `<details class="lista-anual"><summary><b>${esc(l.n)}</b> <span>${t("discos.n", { n: l.d.length })}</span></summary>
+    <ol>${l.d.map(([a, ti]) => `<li><button class="enlace-filtro" data-buscar="${esc(a + " " + ti)}">${esc(a)}</button> – ${esc(ti)}</li>`).join("")}</ol></details>`).join("")
+    || `<p class="estado">${t("estado.sin_resultados")}</p>`;
 }
 
 // W9: el año de «Lo mejor», en su propia cabecera (antes en la de la web, junto al orden)
@@ -929,6 +947,7 @@ function pintarMejores(lista, main) {
     <ol class="ranking">${filas.map(e => `<li><b>${esc(e.artista)}</b> – ${esc(e.titulo)}
       <span class="aviso">${esc(e.listas.join(" · "))}</span>
       <a class="busqueda" href="https://www.albumoftheyear.org/search/albums/?q=${enc(e.artista + " " + e.titulo)}" target="_blank" rel="noopener">AOTY ${ICO_BUSCAR}</a></li>`).join("")}</ol></section>`;
+  main.insertAdjacentHTML("beforeend", seccionListasAnuales());
 }
 
 // U4: buscar un subgénero por su nombre (o su clave) dentro del panel: se ocultan los demás y los grupos vacíos
@@ -1480,6 +1499,10 @@ function eventos() {
   };
   $("#orden").onchange = e => { estado.orden = e.target.value; estado.tandas = 1; actualizar(); };
   // el año de «Lo mejor» está en su propia cabecera (W9)
+  $("#contenido").addEventListener("click", e => {          // X28: desplegar las listas de fin de año
+    const b = e.target.closest("#verListas"); if (b) mostrarListasAnuales(b.dataset.anio);
+    const q = e.target.closest("[data-buscar]"); if (q) { estado.q = q.dataset.buscar; $("#q").value = estado.q; estado.orden = "fecha"; estado.desde = ""; estado.hasta = ""; estado.tandas = 1; actualizar(); }
+  });
   $("#contenido").addEventListener("change", e => { if (e.target.id === "anio") { estado.anio = e.target.value; actualizar(); } });
   $("#secciones").onclick = e => { const b = e.target.closest("[data-destino]"); if (b) irSeccion(b.dataset.destino); };
   $("#volver").onclick = () => { if (PASOS > 0) history.back(); else irSeccion("novedades"); };
