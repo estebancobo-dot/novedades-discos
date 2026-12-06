@@ -1214,13 +1214,17 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   const p = await ctx.newPage();
   await p.goto(BASE, { waitUntil: 'domcontentloaded' });
   await p.waitForSelector('.tarjeta');
-  const abrir = async () => { if (await p.locator('#panel:not([hidden])').count() === 0) { await p.click('#abrirFiltros'); await p.waitForTimeout(300); } };
-  const cerrar = async () => { if (await p.locator('#panel:not([hidden])').count()) await p.click('#cerrarFiltros'); await p.waitForTimeout(700); };
+  const abrir = async () => { if (!(await p.locator('#panel').isVisible())) { await p.click('#abrirFiltros'); await p.locator('#panel').waitFor({ state: 'visible' }); await p.waitForTimeout(400); } };
+  const cerrar = async () => { if (await p.locator('#panel').isVisible()) await p.click('#cerrarFiltros'); await p.waitForTimeout(700); };
   const ver = async () => p.evaluate(() => ({ secciones: [...document.querySelectorAll('#contenido [data-seccion]')].map(e => e.dataset.seccion),
     cab: document.querySelector('[data-seccion="resultados"] h2')?.innerText.replace(/\s+/g, ' ') || '', ver: document.querySelector('#aplicar, #verResultados, #numResultados')?.innerText || '' }));
   for (const [chip, nombre] of [['anio', 'Este año'], ['todo', 'Todas las fechas']]) {
-    await abrir(); 
-    await p.locator(`#panel [data-rapido="${chip}"]`).click({ timeout: 15000 }); await p.waitForTimeout(300);
+    for (let intento = 0; intento < 4; intento++) {          // el panel puede cerrarse solo si la página aún termina de cargar datos
+      await abrir();
+      if (await p.locator(`#panel [data-rapido="${chip}"]`).click({ timeout: 4000 }).then(() => true).catch(() => false)) break;
+      await p.waitForTimeout(800);
+    }
+    await p.waitForTimeout(300);
     await cerrar();
     const r = await ver();
     comprobar(r.secciones.includes('resultados') && !r.secciones.includes('semana'), `«${nombre}» da una lista de resultados y no la portada con sus secciones (${r.secciones.join(', ')}; ${r.cab})`, 'X23');
@@ -1278,6 +1282,27 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     await p.click('#ficha .f-cerrar'); await p.waitForTimeout(300);
   }
   comprobar(conDirecto > 0 && malos.length === 0, `enlaces de Tidal/Spotify/Apple: directos al disco en ${conDirecto} fichas, y los de solo búsqueda llevan la nota (${conBusqueda} fichas; fallos: ${malos.join(', ') || 'ninguno'})`, 'X26');
+  await ctx.close();
+}
+// X28: las listas de fin de año completas (por medio, con sus discos) se pueden recorrer en «Lo mejor»
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await p.waitForSelector('.tarjeta');
+  await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && DATOS.mejores, null, { timeout: 20000 });
+  const anios = await p.evaluate(() => Object.entries(DATOS.mejores).filter(([, v]) => v.n_listas).map(([a, v]) => [a, v.n_listas]));
+  await p.click('#secMejor'); await p.waitForSelector('#anio');
+  let ok = anios.length >= 2, det = [];
+  for (const [a, n] of anios.slice(0, 3)) {
+    await p.selectOption('#anio', a); await p.waitForSelector('#verListas', { timeout: 15000 });
+    await p.click('#verListas'); await p.waitForSelector('.lista-anual', { timeout: 15000 });
+    const r = await p.evaluate(() => { const ds = [...document.querySelectorAll('.lista-anual')]; ds[0].open = true;
+      return { listas: ds.length, discos: ds[0].querySelectorAll('li').length, nombre: ds[0].querySelector('summary b').textContent }; });
+    det.push(`${a}: ${r.listas}/${n} listas, la primera «${r.nombre.slice(0, 30)}» con ${r.discos} discos`);
+    if (r.listas !== n || r.discos < 1) ok = false;
+  }
+  comprobar(ok, `«Lo mejor» muestra cada lista de fin de año con sus discos (${det.join('; ')})`, 'X28');
   await ctx.close();
 }
 // X29 y X30 (Q085): ficha con portada al instante y «Limpiar» total

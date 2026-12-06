@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06T11:35:39+00:00",
+ "fecha": "2026-12-06T14:02:56+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -37,8 +37,8 @@
    "ok": 5
   },
   "web": {
-   "ok": 126,
-   "sin_comprobar": 2
+   "ok": 127,
+   "sin_comprobar": 1
   }
  },
  "requisitos": {
@@ -1653,7 +1653,7 @@
    ]
   },
   "X28": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Los listados anuales completos de la web de listados (cada lista con su medio y sus discos, de 2019 a hoy) se pueden consultar en «Lo mejor»",
    "comprobaciones": [
@@ -2044,7 +2044,7 @@
   },
   "capturas_al_dia": {
    "estado": "ok",
-   "valor": 1.0,
+   "valor": 1.1,
    "detalle": "días desde las capturas más antiguas (máximo 8)",
    "ejemplos": []
   },
@@ -2098,7 +2098,7 @@
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 233,
+   "valor": 236,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
@@ -2470,23 +2470,23 @@
    "lista": true
   },
   "W12": {
-   "total": 11,
-   "ok": 11,
+   "total": 12,
+   "ok": 12,
    "faltan": [],
    "lista": true
   }
  },
  "totales": {
-  "ok": 196,
+  "ok": 197,
   "aviso": 2,
   "sin_datos": 1,
-  "sin_comprobar": 2
+  "sin_comprobar": 1
  },
  "peticiones": {
   "total": 86,
-  "cumplida": 78,
+  "cumplida": 80,
   "rechazada": 1,
-  "pendiente": 7,
+  "pendiente": 5,
   "lista": [
    {
     "id": "Q001",
@@ -3084,19 +3084,15 @@
     "id": "Q084",
     "mensaje": 122,
     "pide": "Análisis honesto y completo (qué queda del plan; usabilidad y funcional; cada pantalla revisada; carga lenta; filtros; filtros rápidos de fechas; márgenes; navegación confusa; estilo moderno; Tidal no abre la app; cómo se validó; discografía con los discos reseñados con otro color; imágenes lentas; texto y divisiones confusos; cómo funcionan las webs de referencia; dónde están los listados anuales completos; qué hacemos mejor, peor o igual)",
-    "estado": "pendiente",
-    "faltan": [
-     "X28"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q085",
     "mensaje": 123,
     "pide": "La foto del detalle de un disco tarda ~2 s con 5G/wifi y los listados tardan; comprobar que «Limpiar filtros» funciona; Tidal se abría la app y ya no; analizar al 100 % en detalle todo lo pedido (cientos de cosas) y decir qué se arregla y cómo",
-    "estado": "pendiente",
-    "faltan": [
-     "X28"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q086",
