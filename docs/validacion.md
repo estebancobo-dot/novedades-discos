@@ -1,4 +1,4 @@
-# Validación automática · 2026-12-05
+# Validación automática · 2026-12-06
 
 Generado por `python -m scraper.validar` (cada semana en la Action). Cada requisito de `data/requisitos.yaml` se comprueba solo, con los datos; nada se revisa a mano.
 
@@ -23,25 +23,6 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 **Total: 190 requisitos** · cumplen 176 · aviso 3 · no cumplen 2 · sin datos 1 · sin comprobación 8
 
-## Cambios bruscos frente a la ejecución anterior
-
-- familia «synthdark»: 230 → 398
-- familia «blues»: 324 → 451
-- fuente «louder»: 120 → 4000
-- fuente «pauseandplay»: 144 → 0
-- fuente «bluesblast»: 22 → 14
-- fuente «louderthanwar»: 24 → 0
-- fuente «radar_deezer»: 53 → 248
-- motivo «EP según MusicBrainz»: 84 → 112
-- motivo «clasificación»: 1730 → 2313
-- motivo «no es nuevo»: 173 → 461
-- motivo «reedición o formato especial»: 269 → 456
-- motivo «tipo excluido»: 68 → 171
-- fuente «glide» ha dejado de dar discos (2 → 0)
-- fuente «pauseandplay» ha dejado de dar discos (144 → 0)
-- fuente «regen» ha dejado de dar discos (10 → 0)
-- fuente «louderthanwar» ha dejado de dar discos (24 → 0)
-
 ## Comprobaciones que fallan o avisan
 
 - 🔴 **resenas_por_mes**: % de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media — blues {'2026-01': 70.5, '2026-02': 70.3, '2026-03': 82.2, '2026-04': 67.5, '2026-05': 78.8, '2026-06': 73.7, '2026-07': 86.1, '2026-08': 90.6, '2026-09': 82.5, '2026-10': 64.3, '2026-11': 62.5}, country {'2026-01': 72.3, '2026-02': 64.4, '2026-03': 68.6, '2026-04': 69.7, '2026-05': 66.1, '2026-06': 63.3, '2026-07': 70.9, '2026-08': 64.3, '2026-09': 72.4, '2026-10': 68.8, '2026-11': 70.7}, folk {'2026-01': 51.4, '2026-02': 54.8, '2026-03': 63.2, '2026-04': 54.0, '2026-05': 62.2, '2026-06': 54.0, '2026-07': 52.2, '2026-08': 62.1, '2026-09': 63.9, '2026-10': 52.1, '2026-11': 46.3}, hardrock {'2026-01': 48.6, '2026-02': 43.3, '2026-03': 56.8, '2026-04': 56.5, '2026-05': 59.2, '2026-06': 76.3, '2026-07': 35.5, '2026-08': 31.7, '2026-09': 32.9, '2026-10': 34.2, '2026-11': 40.4}, indiepop {'2026-01': 35.7, '2026-02': 28.8, '2026-03': 40.7, '2026-04': 30.3, '2026-05': 40.4, '2026-06': 36.8, '2026-07': 50.0, '2026-08': 38.0, '2026-09': 29.6, '2026-10': 22.7, '2026-11': 17.0}, metal {'2026-01': 58.3, '2026-02': 72.9, '2026-03': 67.0, '2026-04': 66.3, '2026-05': 73.6, '2026-06': 62.0, '2026-07': 62.6, '2026-08': 68.8, '2026-09': 59.4, '2026-10': 55.2, '2026-11': 59.1}, punkgarage {'2026-01': 52.6, '2026-02': 41.3, '2026-03': 55.8, '2026-04': 42.1, '2026-05': 46.6, '2026-06': 42.1, '2026-07': 57.1, '2026-08': 44.7, '2026-09': 38.6, '2026-10': 30.4, '2026-11': 29.2}, rock {'2026-01': 38.9, '2026-02': 43.3, '2026-03': 45.1, '2026-04': 40.7, '2026-05': 50.0, '2026-06': 48.3, '2026-07': 45.7, '2026-08': 44.0, '2026-09': 39.2, '2026-10': 30.8, '2026-11': 29.8}
@@ -62,7 +43,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**82 peticiones** sacadas del chat · cumplidas 65 · pendientes 16 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
+**83 peticiones** sacadas del chat · cumplidas 66 · pendientes 16 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
 
 | Petición | Mensaje | Qué pediste | Estado | Requisitos que faltan |
 |---|---:|---|---|---|
@@ -148,6 +129,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q080 | 102 | Que decida yo la arquitectura y el orden: sin ruido, sin gastar tokens, automático y asíncrono (fusión automát | 🟢 cumplida | — |
 | Q081 | 107 | Seguir todo de forma automática sin consultarle, salvo lo que se salga de lo planeado | 🟢 cumplida | — |
 | Q082 | 109 | Revisar la web de arriba a abajo en detalle: carga en español y pasa a inglés, márgenes mal entre widgets, por | 🟢 cumplida | — |
+| Q083 | 117 | Hacer de forma continuada todas las tareas posibles hasta acabar el plan, validado al 100 % y automático (sin  | 🟢 cumplida | — |
 
 ## Fases de la web: ¿se pueden publicar?
 
