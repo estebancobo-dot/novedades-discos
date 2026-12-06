@@ -303,6 +303,7 @@ def main():
     rx_ajena = re.compile(reglas["descripcion_ajena"]) if reglas.get("descripcion_ajena") else None
 
     ambiguos = {normalizar(a) for a in reglas.get("alias_ambiguos") or []}
+    no_genero = {normalizar(a) for a in reglas.get("etiquetas_no_genero") or []}
 
     def de_nuestras_familias(textos: list[str]) -> bool:
         for t in textos:
@@ -330,7 +331,8 @@ def main():
         d["mb"] = mb.buscar(it0.artista, it0.titulo, inter, completar=not solo_mixta) if mb else None
         d["mb_artistas"] = [mb.artista(a) for a in (d["mb"] or {}).get("artistas_id", [])[:2]] if mb and d["mb"] else []
         if solo_mixta and d["mb"]:
-            etiquetas = [e for a in d["mb_artistas"] for e in (a.get("generos") or []) + (a.get("etiquetas") or [])]
+            etiquetas = [e for a in d["mb_artistas"] for e in (a.get("generos") or []) + (a.get("etiquetas") or [])
+                         if normalizar(e) not in no_genero]
             if etiquetas and not de_nuestras_familias(etiquetas):
                 d["ajeno"] = "según MusicBrainz: " + ", ".join(etiquetas[:3])
                 return

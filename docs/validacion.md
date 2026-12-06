@@ -15,16 +15,18 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | estudio | 2 | 0 | 0 | 0 | 0 |
 | fuentes | 17 | 0 | 0 | 0 | 0 |
 | informe | 1 | 0 | 0 | 0 | 0 |
-| procesos | 19 | 1 | 0 | 0 | 0 |
+| procesos | 19 | 0 | 1 | 0 | 0 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
-| web | 117 | 0 | 0 | 0 | 1 |
+| web | 117 | 0 | 1 | 0 | 2 |
 
-**Total: 191 requisitos** · cumplen 187 · aviso 1 · no cumplen 1 · sin datos 1 · sin comprobación 1
+**Total: 193 requisitos** · cumplen 187 · aviso 0 · no cumplen 3 · sin datos 1 · sin comprobación 2
 
 ## Comprobaciones que fallan o avisan
 
+- 🔴 **descartes_revisados_sin_publicar**: 2 descartes revisados a mano; los publicados son errores — 1
+    - The Darkness – Crock of Hits (recopilatorio)
 - 🔴 **perdidos_reportados**: 1 de 3 en la web; 1 con causa apuntada — 1
     - Caitlyn Smith – Peace in My Mind
     - Zeitgeist – These Colours: comprobado 2026-12-06: no figura en MusicBrainz ni en Deezer (búsqueda por artista y por título); sin fuente que lo anuncie no se puede añadir
@@ -282,7 +284,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | P1 | Cargar un año entero (p. ej. 2025) cambiando solo la configuración | procesos | 🟢 cumple |
 | P2 | Recogida semanal automática | procesos | 🟢 cumple |
 | P3 | Auditoría "¿perdemos discos?" cada semana | procesos | 🟢 cumple |
-| P4 | Validación automática del procesamiento | procesos | 🟡 aviso |
+| P4 | Validación automática del procesamiento | procesos | 🔴 no cumple |
 | P5 | Estudio del estado del arte repetible | procesos | 🟢 cumple |
 | P7 | Cada disco con sus pruebas por fuente (quién lo anunció, cuándo, con qué fecha) y una conf | procesos | 🟢 cumple |
 | P6 | Webs que bloquean (AOTY, RYM, AllMusic) | procesos | 🟢 cumple |
@@ -335,4 +337,6 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X17 | «Limpiar» en Filtros deja todo como al entrar: también el orden y Destacados | web | 🟢 cumple |
 | X18 | La hoja de Filtros tiene aire entre sus bloques (≥ 8 px entre etiqueta y lo de encima): na | web | 🟢 cumple |
 | X19 | La ficha del disco cabe en la pantalla: las reseñas tienen margen a los dos lados, sin des | web | 🟢 cumple |
+| X21 | Al filtrar o buscar, la portada es una sola lista de resultados (los más conocidos primero | web | 🔴 no cumple |
+| X22 | Las portadas lentas (Cover Art Archive) se sirven desde la propia web y cargan al momento | web | ⚫ sin comprobación automática |
 | X20 | Cada disco dice cuánto se fía uno de su fecha (alta, media o baja según cuántas pruebas co | web | 🟢 cumple |

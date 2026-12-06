@@ -228,7 +228,19 @@ def main():
     rx_generico = re.compile(config["reglas"]["artista_generico"]) if config["reglas"].get("artista_generico") else None
     min_resenas_album = int(config["reglas"].get("resenas_que_confirman_album", 2))
     familia_fuente = config["reglas"].get("familia_de_la_fuente", "si_no_hay_subgeneros_claros")
+    # discos que ya se revisaron a mano y su descarte es correcto (data/revision_descartes.csv): no vuelven a publicarse
+    revisados = {}
+    p_rev = ruta("data/revision_descartes.csv")
+    if os.path.exists(p_rev):
+        with open(p_rev, encoding="utf-8", newline="") as f:
+            revisados = {(normalizar(r["artista"]), normalizar(r["titulo"])): r["motivo_real"]
+                         for r in csv.DictReader(f) if r.get("veredicto") == "descarte correcto"}
     for d in discos:
+        rev = revisados.get((normalizar(d["artista"]), normalizar(d["titulo"])))
+        if rev:
+            descartados.append({"artista": d["artista"], "titulo": d["titulo"], "fuentes": [x["id"] for x in d["fuentes"]],
+                                "motivo": f"clasificación: revisado a mano, {rev}", "fecha": d["fecha"]})
+            continue
         if not (ventana[0] <= d["fecha"] <= ventana[1]):
             descartados.append({"artista": d["artista"], "titulo": d["titulo"], "fuentes": [x["id"] for x in d["fuentes"]],
                                 "motivo": f"clasificación: fuera de la ventana {ventana[0]} – {ventana[1]} ({d['fecha']})",

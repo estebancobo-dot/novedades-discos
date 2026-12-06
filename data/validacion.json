@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06T04:14:02+00:00",
+ "fecha": "2026-12-06T04:22:30+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -26,7 +26,7 @@
   },
   "procesos": {
    "ok": 19,
-   "aviso": 1
+   "fallo": 1
   },
   "publicacion": {
    "ok": 1
@@ -39,7 +39,8 @@
   },
   "web": {
    "ok": 117,
-   "sin_comprobar": 1
+   "sin_comprobar": 2,
+   "fallo": 1
   }
  },
  "requisitos": {
@@ -1150,12 +1151,13 @@
    ]
   },
   "P4": {
-   "estado": "aviso",
+   "estado": "fallo",
    "capa": "procesos",
    "texto": "Validación automática del procesamiento",
    "comprobaciones": [
     "validacion_automatica",
-    "descartes_con_resenas"
+    "descartes_con_resenas",
+    "descartes_revisados_sin_publicar"
    ]
   },
   "P5": {
@@ -1580,6 +1582,22 @@
     "web:X19"
    ]
   },
+  "X21": {
+   "estado": "fallo",
+   "capa": "web",
+   "texto": "Al filtrar o buscar, la portada es una sola lista de resultados (los más conocidos primero) con su número, no agrupada por semanas",
+   "comprobaciones": [
+    "web:X21"
+   ]
+  },
+  "X22": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Las portadas lentas (Cover Art Archive) se sirven desde la propia web y cargan al momento",
+   "comprobaciones": [
+    "web:X22"
+   ]
+  },
   "X20": {
    "estado": "ok",
    "capa": "web",
@@ -1626,6 +1644,14 @@
    "ejemplos": [
     "Diana Darby – Otterson: clasificación: fuente mixta y ningún subgénero de la taxonom",
     "Our Man in the Field – Silverado: clasificación: fuente mixta y ningún subgénero de la taxonom"
+   ]
+  },
+  "descartes_revisados_sin_publicar": {
+   "estado": "fallo",
+   "valor": 1,
+   "detalle": "2 descartes revisados a mano; los publicados son errores",
+   "ejemplos": [
+    "The Darkness – Crock of Hits (recopilatorio)"
    ]
   },
   "titulos_de_noticia": {
@@ -1708,7 +1734,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: le falta synthwave; falta la familia synthdark",
-    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
+    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
     "Art d’Ecco – Scheele's Green: le falta glam-sleaze",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -1986,7 +2012,7 @@
   },
   "pruebas_existentes": {
    "estado": "ok",
-   "valor": 156,
+   "valor": 157,
    "detalle": "pruebas unitarias y de extremo a extremo",
    "ejemplos": []
   },
@@ -2010,7 +2036,7 @@
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 228,
+   "valor": 229,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
@@ -2173,7 +2199,7 @@
   },
   "validacion_automatica": {
    "estado": "ok",
-   "valor": 74,
+   "valor": 75,
    "detalle": "comprobaciones automáticas en scraper/validar.py",
    "ejemplos": []
   },
@@ -2394,9 +2420,8 @@
  "totales": {
   "ok": 187,
   "sin_datos": 1,
-  "sin_comprobar": 1,
-  "aviso": 1,
-  "fallo": 1
+  "sin_comprobar": 2,
+  "fallo": 3
  },
  "peticiones": {
   "total": 83,

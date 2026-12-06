@@ -491,6 +491,15 @@ function pintar() {
       <div class="rejilla">${vis.map(tarjeta).join("")}</div></section>`;
     if (orden.length > vis.length) html += `<button class="mas" id="mas">${t("comun.ver_mas")}</button>`;
     main.innerHTML = html; pintarMeses();
+  } else if (hayBusqueda() && !porDias()) {
+    // Con un filtro o una búsqueda: una sola lista de resultados, los más conocidos primero (no agrupada por semanas,
+    // que enseñaba «La semana pasada · 2 discos» aunque el botón dijera «Ver 187»)
+    const orden = ordenFama([...lista]);
+    const vis = orden.slice(0, estado.tandas * DISCOS_POR_TANDA);
+    html += `<section class="semana" data-seccion="resultados"><h2><span>${t("resultados.titulo")}</span><span>${t("discos.n", { n: orden.length })}</span></h2>
+      <div class="rejilla">${vis.map(tarjeta).join("")}</div></section>`;
+    if (orden.length > vis.length) html += `<button class="mas" id="mas">${t("comun.ver_mas")}</button>`;
+    main.innerHTML = html; pintarMeses();
   } else {
     const prox = lista.filter(d => d.fecha > HOY).sort((a, b) => a.fecha.localeCompare(b.fecha));
     const publ = lista.filter(d => d.fecha <= HOY);
@@ -712,7 +721,7 @@ function tituloSemana(k) {
 // R42 (4-dic): los discos más conocidos primero. Por puntos (la fama en quintiles: seguidores y oyentes del artista,
 // reseñas, listas, Wikipedia); dentro de cada nivel, con portada antes y por fama. Debe coincidir con
 // scraper/web.py (_orden_semana): las primeras tarjetas ya vienen escritas en la página.
-const LIGERA = /dzcdn\.net|coverartarchive\.org|bcbits\.com|mzstatic\.com/;
+const LIGERA = /^img\/|dzcdn\.net|coverartarchive\.org|bcbits\.com|mzstatic\.com/;
 function ordenFama(ds) {
   return ds.sort((a, b) => (b.interes || 0) - (a.interes || 0) || (!!b.portada - !!a.portada) || (b.fama || 0) - (a.fama || 0)
     || (LIGERA.test(b.portada || "") - LIGERA.test(a.portada || "")) || b.n_resenas - a.n_resenas || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));   // el id desempata igual que en scraper/web.py (_orden_semana)
@@ -1011,6 +1020,12 @@ function pintarPanel() {
   const subsReales = [...estado.subs].filter(s => s !== SIN_SUB);
   if (subsReales.length === 1) sus += `<a href="rss/${subsReales[0]}.xml">RSS · ${esc(nombreSub(subsReales[0]))}</a>`;
   $("#suscribir").innerHTML = sus;
+}
+
+// ¿Hay algo que acote lo que se ve (búsqueda, familia, subgénero, sello, nota, país…)? Entonces se enseña una lista plana
+function hayBusqueda() {
+  return !!(estado.q || estado.familia !== "todas" || estado.subs.size || estado.sello || estado.notaMin || estado.conResenas
+    || estado.misArtistas || estado.pais || estado.destacados);
 }
 
 function contarFiltros() {
