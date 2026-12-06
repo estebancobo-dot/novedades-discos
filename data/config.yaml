@@ -283,6 +283,8 @@ web:
   citas_dias: 60
   # "Imprescindibles" (como los must-hear de AOTY): nota media mínima y número mínimo de reseñas con nota
   imprescindible: {nota: 8.0, resenas: 3}
+  # "Under the radar" (N5.3): discos con al menos N reseñas de medios y poca fama (por debajo de este valor de 0 a 100), máx. los que salen
+  under_radar: {resenas: 2, fama_max: 31, max: 8}
   # Cuántos discos enseña cada ranking de "Lo mejor"
   ranking_max: {anio: 100, mes: 50, semana: 20}
   # Ficha: reseñas que se ven antes de «Ver las N reseñas» (U5)

@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06T19:26:51+00:00",
+ "fecha": "2026-12-06T19:43:15+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -40,7 +40,7 @@
    "ok": 5
   },
   "web": {
-   "ok": 133,
+   "ok": 135,
    "sin_comprobar": 5
   }
  },
@@ -1763,6 +1763,22 @@
    "comprobaciones": [
     "web:X39"
    ]
+  },
+  "X40": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "La portada tiene «Under the radar»: discos con varias reseñas de medios y poca fama (el criterio está en data/config.yaml), al menos 5",
+   "comprobaciones": [
+    "web:X40"
+   ]
+  },
+  "X41": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "En inglés, la pantalla de Géneros, la miga y «Under the radar» salen en inglés, sin texto en español",
+   "comprobaciones": [
+    "web:X41"
+   ]
   }
  },
  "comprobaciones": {
@@ -2169,7 +2185,7 @@
   },
   "pruebas_existentes": {
    "estado": "ok",
-   "valor": 163,
+   "valor": 164,
    "detalle": "pruebas unitarias y de extremo a extremo",
    "ejemplos": []
   },
@@ -2193,7 +2209,7 @@
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 249,
+   "valor": 251,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
@@ -2565,14 +2581,14 @@
    "lista": true
   },
   "W12": {
-   "total": 18,
-   "ok": 18,
+   "total": 20,
+   "ok": 20,
    "faltan": [],
    "lista": true
   }
  },
  "totales": {
-  "ok": 203,
+  "ok": 205,
   "aviso": 2,
   "sin_datos": 1,
   "sin_comprobar": 8
