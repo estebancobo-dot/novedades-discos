@@ -112,3 +112,11 @@ def test_portadas_pendientes_de_copiar():
     # b ya está copiada; c usa Deezer; d dio 404 hace 10 días (no se reintenta aún); a sí
     assert pendientes(discos, {b}, {d: "2026-11-26"}, hoy, 60) == [a]
     assert pendientes(discos, {b}, {d: "2026-01-01"}, hoy, 60) == [a, d]
+
+
+def test_titular_mal_partido_se_une_al_disco_real():
+    from scraper.consolidar import unir_duplicados
+    a = {"artista": "Robin Trower", "titulo": "One Moment in Time: Live in the USA", "fecha": "2026-01-30", "mbid": "m1", "fuentes": [{"id": "w"}]}
+    b = {"artista": "Robin Trower – One Moment In Time", "titulo": "Live In The USA", "fecha": "2026-01-27", "fuentes": [{"id": "b"}]}
+    salida, n = unir_duplicados([a, b])
+    assert len(salida) == 1 and n == 1 and salida[0]["artista"] == "Robin Trower"

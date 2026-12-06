@@ -1,11 +1,11 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-06 05:02 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-06T05:02:11+00:00.
+Escrito solo el 2026-12-06 05:16 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-06T05:16:27+00:00.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 186 de 193 en verde (**96 %**) · 🟡 aviso 2 · 🔴 fallo 3 · ⚫ sin comprobar 2
-- **Tus peticiones del chat**: 73 de 82 cumplidas (**89 %**); 1 rechazada por una regla tuya
+- **Requisitos**: 189 de 193 en verde (**98 %**) · ⚪ sin datos 1 · ⚫ sin comprobar 1 · 🟡 aviso 1 · 🔴 fallo 1
+- **Tus peticiones del chat**: 74 de 82 cumplidas (**90 %**); 1 rechazada por una regla tuya
 - **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 5/5 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 1/1
 
 ## En marcha
@@ -30,7 +30,6 @@ Un paso está hecho cuando todos sus requisitos están en verde. Los días son e
 
 ## Tus peticiones pendientes
 
-- Q004 (mensaje 1): Etiquetas que no encajan: al LLM una sola vez y guardar la respuesta en mapeo_etiquetas.csv — falta R10
 - Q038 (mensaje 32): No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33) — falta P4
 - Q043 (mensaje 47): Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? — falta P4
 - Q046 (mensaje 52): Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53) — falta P4

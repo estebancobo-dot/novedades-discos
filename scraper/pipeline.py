@@ -140,8 +140,10 @@ def main(args: list[str] | None = None) -> int:
             estado["fases"][nombre] = {"estado": "hecha", "nota": "módulo no disponible", "fin": ahora()}
             continue
         argv = [sys.executable, "-u", "-m", modulo, *extra]
-        if nombre == "recoger" and modo == "incremental":
-            argv.append("--incremental")
+        if nombre == "recoger":
+            # la completa también conserva lo recogido antes (--fusionar): fuentes como Heavy Harmonies solo enseñan lo
+            # añadido hace poco y, al releer de cero, los discos de meses atrás desaparecían (153 el 6-dic)
+            argv.append("--incremental" if modo == "incremental" else "--fusionar")
         print(f"== {nombre} ({ahora()})", flush=True)
         estado["fases"][nombre] = {"estado": "en_curso", "inicio": ahora()}
         guardar_json(p_estado, estado, ensure_ascii=False, indent=1)
