@@ -98,3 +98,17 @@ def test_confianza_de_la_fecha():
     assert confianza_fecha({**base, "fuentes": [lista("b", "resena", "2026-05-01")]}) == ("media", 1)
     # sin MusicBrainz ni coincidencias → baja
     assert confianza_fecha({"fecha": "2026-05-01", "fecha_origen": "fuente", "fuentes": [lista("a", "listado", "2026-05-02")]}) == ("baja", 0)
+
+
+def test_portadas_pendientes_de_copiar():
+    import datetime as dt
+    from scraper.portadas import pendientes
+    a, b, c, d = ("a" * 8 + "-aaaa-aaaa-aaaa-" + "a" * 12, "b" * 8 + "-bbbb-bbbb-bbbb-" + "b" * 12,
+                  "c" * 8 + "-cccc-cccc-cccc-" + "c" * 12, "d" * 8 + "-dddd-dddd-dddd-" + "d" * 12)
+    url = lambda m: f"https://coverartarchive.org/release-group/{m}/front-250"
+    discos = [{"portada": url(a)}, {"portada": url(b)}, {"portada": url(c), "deezer": {"portada": "x"}}, {"portada": url(d)},
+              {"portada": "https://f4.bcbits.com/img/a1_2.jpg"}]
+    hoy = dt.date(2026, 12, 6)
+    # b ya está copiada; c usa Deezer; d dio 404 hace 10 días (no se reintenta aún); a sí
+    assert pendientes(discos, {b}, {d: "2026-11-26"}, hoy, 60) == [a]
+    assert pendientes(discos, {b}, {d: "2026-01-01"}, hoy, 60) == [a, d]

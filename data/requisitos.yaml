@@ -20,7 +20,7 @@ fases:
   W9: [X1, X2, X3, X4, X5, X6, X7, X8, X9]          # navegación y usabilidad (docs/ux-navegacion.md, 4-dic)
   W10: [X10, X11, X12, X13, X14, R42, C21]          # móvil Android y discos conocidos primero (peticiones del 4-dic)
   W11: [X15, X16, X17, X18, X19]
-  W12: [X20, P7]
+  W12: [X20, P7, X21, X22]
   W12: [X20]                              # quejas del 5-dic: idioma, portadas equivocadas y «Limpiar»
 requisitos:
 - id: R1
@@ -864,6 +864,7 @@ requisitos:
   comprobaciones:
   - validacion_automatica
   - descartes_con_resenas
+  - descartes_revisados_sin_publicar
 - id: P5
   texto: Estudio del estado del arte repetible
   origen: docs/requisitos-web.md
@@ -1183,6 +1184,18 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X19
+- id: X21
+  texto: 'Al filtrar o buscar, la portada es una sola lista de resultados (los más conocidos primero) con su número, no agrupada por semanas'
+  origen: docs/progreso.md (punto 22, «sin arreglar»)
+  capa: web
+  comprobaciones:
+  - web:X21
+- id: X22
+  texto: 'Las portadas lentas (Cover Art Archive) se sirven desde la propia web y cargan al momento'
+  origen: docs/progreso.md (punto 21, «sin arreglar»)
+  capa: web
+  comprobaciones:
+  - web:X22
 - id: X20
   texto: 'Cada disco dice cuánto se fía uno de su fecha (alta, media o baja según cuántas pruebas coinciden) y la ficha lo muestra'
   origen: data/requisitos-web.md (P7)

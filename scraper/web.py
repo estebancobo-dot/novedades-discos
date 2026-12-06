@@ -107,6 +107,9 @@ def _portadas(url: str | None, deezer: dict | None) -> tuple[str | None, str | N
     if not url:
         return None, None
     if "coverartarchive.org" in url:
+        m = re.search(r"release-group/([0-9a-f-]{36})/front-250$", url)
+        if m and os.path.exists(ruta(f"site/img/caa/{m.group(1)}.jpg")):       # copia propia (scraper/portadas.py)
+            return f"img/caa/{m.group(1)}.jpg", url.replace("front-250", "front-500")
         return url, url.replace("front-250", "front-500")
     m = re.match(r"(https://f\d\.bcbits\.com/img/[a-z]?\d+)_\d+\.(jpg|png)", url)
     if m:  # Bandcamp: _2 = 350 px, _16 = 700 px
@@ -562,7 +565,7 @@ def _idiomas_en_html(base: str, idiomas: list[str], defecto: str) -> None:
             f.write(nuevo)
 
 
-_RX_LIGERA = re.compile(r"dzcdn\.net|coverartarchive\.org|bcbits\.com|mzstatic\.com")
+_RX_LIGERA = re.compile(r"^img/|dzcdn\.net|coverartarchive\.org|bcbits\.com|mzstatic\.com")
 
 
 def _orden_semana(d: dict) -> tuple:

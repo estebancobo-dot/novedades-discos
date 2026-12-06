@@ -1163,6 +1163,42 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(/tal día como hoy/i.test(r.seccion), `«Lo mejor» enseña la sección «${r.seccion.replace(/\s+/g, ' ')}»`, 'F8');
   await ctx.close();
 }
+// X21: con un filtro la portada es una lista plana de resultados (antes seguía agrupada por semanas: «La semana pasada · 2 discos»)
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(BASE, { waitUntil: 'networkidle' });
+  await p.waitForSelector('.tarjeta');
+  await p.getByText('Country · Americana', { exact: true }).first().click();
+  await p.waitForTimeout(800);
+  const r = await p.evaluate(() => ({ secciones: [...document.querySelectorAll('#contenido [data-seccion]')].map(e => e.dataset.seccion),
+    semanas: document.querySelectorAll('#contenido [data-seccion="semana"], #contenido [data-seccion="recientes"]').length,
+    cabecera: document.querySelector('[data-seccion="resultados"] h2')?.innerText.replace(/\s+/g, ' ') || '',
+    tarjetas: document.querySelectorAll('[data-seccion="resultados"] .tarjeta').length,
+    total: DATOS.discos.filter(d => pasa(d)).length }));
+  comprobar(r.secciones.includes('resultados') && r.semanas === 0, `con un filtro hay una lista de resultados y ninguna semana (${r.secciones.join(', ')})`, 'X21');
+  comprobar(r.tarjetas > 0 && r.cabecera.includes(String(r.total)), `la cabecera dice cuántos hay (${r.cabecera}) y salen tarjetas (${r.tarjetas} de ${r.total})`, 'X21');
+  await ctx.close();
+}
+// X22: las portadas lentas de Cover Art Archive se sirven desde la propia web (img/caa/…) y cargan
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  const externas = [];
+  p.on('request', r => { if (/coverartarchive\.org/.test(r.url())) externas.push(r.url()); });
+  await p.goto(BASE, { waitUntil: 'networkidle' });
+  await p.waitForSelector('.tarjeta');
+  await p.evaluate(() => { estado.familia = 'todas'; estado.orden = 'fecha'; });
+  const r = await p.evaluate(async () => {
+    const propias = DATOS.discos.filter(d => (d.portada || '').startsWith('img/'));
+    const alCaa = DATOS.discos.filter(d => /coverartarchive/.test(d.portada || '') && !(d.deezer_id)).length;
+    const probar = await Promise.all(propias.slice(0, 5).map(d => new Promise(res => { const i = new Image(); i.onload = () => res(i.naturalWidth); i.onerror = () => res(0); i.src = d.portada; })));
+    return { propias: propias.length, alCaa, probar };
+  });
+  comprobar(r.propias === 0 ? r.alCaa >= 0 : r.probar.every(w => w >= 100), `portadas de Cover Art Archive copiadas a la web: ${r.propias} (las ${r.probar.length} probadas cargan: ${r.probar.join(', ')})`, 'X22');
+  comprobar(r.propias === 0 || externas.length < Math.max(20, 0.5 * (r.propias + r.alCaa)), `la portada no pide a coverartarchive.org lo que ya tiene copiado (${externas.length} peticiones externas)`, 'X22');
+  await ctx.close();
+}
 // X17: «Limpiar» deja todo como al entrar (también el orden y Destacados)
 {
   const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });

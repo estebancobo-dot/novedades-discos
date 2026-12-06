@@ -6,15 +6,17 @@ valida** (criterio comprobable), **quién** la hace y **estado**. Actualizado el
 **Plan único.** Incluye los requisitos de datos (`docs/requisitos.md`), los de la web y los procesos
 (`docs/requisitos-web.md`, IDs A–K y P) y el estudio del estado del arte (`docs/estado-del-arte/README.md`).
 
-## Estado (5-dic-2026)
+## Estado (6-dic-2026)
 
-El estado al día de **cada petición del chat** está en `docs/validacion.md` («Tus peticiones»), calculado solo a partir
-de sus requisitos: 72 peticiones, 58 cumplidas, 13 pendientes y 1 rechazada por una regla del usuario (saltarse
-Cloudflare). Requisitos: 168 de 183 en verde, 4 en rojo (discos famosos 91 % de 95 %, discos que faltan, reseñas por
-mes, géneros para discos hasta reclasificar), 2 avisos (fuentes por familia, confianza por fuente), 1 sin datos todavía
-(críticas de discos conocidos) y 8 sin comprobación automática (preguntas ya contestadas: Tidal, repositorios,
-fuentes de la agenda, explicaciones sin jerga, plan antes de programar; y C20/F8). Fases de la web: W1–W6, W8–W10
-completas; W7 8 de 9.
+El estado al día (cuánto está hecho, qué está en marcha y qué falta, con días) lo escribe solo `docs/estado.md`; el de **cada
+petición del chat**, `docs/validacion.md` («Tus peticiones»). Lo que se ha cerrado en esta fase final del plan:
+
+- **K1** reclasificar con los géneros nuevos · **K2** discos famosos (R43) y los reportados (R44) · **K3** reseñas por mes (se miden
+  30 días después de acabar el mes) · **K4** respuestas ya dadas comprobadas solas (`data/respuestas.yaml`) · **K5** confianza de la
+  fecha de cada disco y exactitud por fuente · **K6** fuentes candidatas probadas (`data/fuentes_candidatas.yaml`) y dos nuevas ·
+  **K7** cargar 2025 (opcional, `ventana.anios_completos`).
+- **W12**: confianza en la ficha (X20), lista plana al filtrar (X21), portadas lentas copiadas a la propia web (X22), «tal día como hoy» (F8).
+
 
 ## Lo que se hizo a mano y cómo queda automático
 
@@ -59,6 +61,8 @@ Action lo marca en rojo y no publica en silencio.
 | W8 | Usabilidad y velocidad (revisión del 29-nov) | U1–U10, R39, B6, E5, E10, I5, I6 | ✅ 29-nov (`validar --fase W8`: 18 de 18) |
 | W9 | Navegación y usabilidad (estudio con fuentes, 4-dic) | X1–X9 | ✅ publicada (#26, 4-dic): 9 de 9 |
 | W10 | Móvil Android (Pixel 9) y discos conocidos primero (peticiones del 4-dic) | X10–X14, R42, C21 | ✅ 7 de 7 en la rama; se publica con la reclasificación |
+| W11 | Revisión de arriba a abajo (5-dic): idioma sin parpadeo, portadas en su sitio, «Limpiar», márgenes, ficha | X15–X19 | ✅ 5 de 5, publicada (6-dic)
+| W12 | Confianza de la fecha, lista plana al filtrar, portadas propias | X20, X21, X22, P7 | ⏳ en la rama; se publica cuando la puerta cumple
 
 **Orden:** V1–V8 y W1 a la vez → W2 → W3 → W4 → W5 → W6 → W7. Cada fase de la web se enseña con capturas
 del móvil antes de publicarse.

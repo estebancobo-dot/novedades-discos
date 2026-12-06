@@ -35,12 +35,13 @@ FASES = [
     ("clasificar_2", "scraper.clasificar", []),
     ("artistas", "scraper.artistas", []),       # origen y discografía (MusicBrainz) y popularidad (ListenBrainz)
     ("informe", "scraper.informe", []),
+    ("portadas", "scraper.portadas", []),       # copia a la web las portadas lentas de Cover Art Archive
     ("web", "scraper.web", []),
     ("referencias", "scraper.referencias", []),  # ¿perdemos discos? frente a referencias independientes
     ("validar", "scraper.validar", []),     # comprobación automática de todas las capas (docs/validacion.md)
 ]
 CADUCIDAD_DIAS = 3          # una ejecución a medias más antigua no se reanuda: se empieza otra
-GIT_RUTAS = ["data", "docs", "site/data", "site/rss", "site/cal"]
+GIT_RUTAS = ["data", "docs", "site/data", "site/rss", "site/cal", "site/img"]
 
 
 def ahora() -> str:
