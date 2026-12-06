@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**54 tareas** · pendientes 36 · en curso 1 · hechas 17
+**56 tareas** · pendientes 37 · en curso 1 · hechas 18
 
 
 ## N0
@@ -40,7 +40,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 
 | Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
 |---|---|---|---|---|
-| N2.1 | Tabla data/revision_mensajes.csv: por cada petición de la web, ¿la prueba mide lo pedido? (sí/parcial/no + captura) | data/revision_mensajes.csv, docs/capturas/revision/ | comprobación revision_mensajes: ninguna petición de web sin fila; las «no/parcial» abren tarea | pendiente |
+| N2.1 | Tabla data/revision_mensajes.csv: por cada petición de la web, ¿la prueba mide lo pedido? (sí/parcial/no + captura) | data/revision_mensajes.csv, docs/capturas/revision/ | tests/test_revision_mensajes.py: ninguna petición de web sin fila; las «no/parcial» abren tarea | hecha |
 | N2.2 | Msj 85/Q066: discos famosos de todos los estilos en la portada | tests/e2e/web.mjs | prueba X45: ≥ 60 % de los 12 primeros de la semana tienen fama ≥ corte | hecha |
 | N2.3 | Msj 109: idioma sin parpadeo, márgenes, portadas lentas, filtros | tests/e2e/web.mjs | X15–X18 siguen en verde en 4 anchos (360, 412, 768, 1280) | pendiente |
 | N2.4 | Msj 122: cada pantalla revisada (Novedades, Lo mejor, Próximos, Mi música, ficha, artista) en móvil, escritorio e inglés | docs/capturas/revision/ | script de capturas guarda las 6×3 pantallas y compara con las de la semana anterior | pendiente |
@@ -98,3 +98,10 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N7.2 | Antes de cada push: pytest y pruebas locales obligatorias (hook propio), para no subir pruebas rotas | .claude/settings.json o scripts/subir.sh | tests/test_subir.py: scripts/subir.sh falla si pytest falla y no hace push | hecha |
 | N7.3 | Cada mensaje nuevo del usuario crea su petición y sus tareas aquí (no solo en el chat) | CLAUDE.md, scraper/tareas.py | comprobación peticiones_registradas (P9) y tareas_con_valida | hecha |
 | N7.4 | La carga larga se para sola a los 320 min para que se guarde la memoria de páginas (6-dic: cortada a 340 min sin guardar, se perdieron 5 h 40) | .github/workflows/semanal.yml | tests/test_workflow.py: el paso de la recogida usa timeout 320m y acepta el código 124; el límite del trabajo es mayor | hecha |
+
+## N2
+
+| Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
+|---|---|---|---|---|
+| N2.8 | Pruebas propias para R27 (portada agrupada por semanas, la más reciente arriba), R28 (contenido de la ficha: portada, sello, subgéneros, reseñas, enlaces) y R29 (5 meses por defecto y varios subgéneros a la vez), en lugar de enlazarlas por texto | tests/e2e/web.mjs | prueba X46/X47/X48 en navegador y la comprobación revision_mensajes sigue en verde | pendiente |
+| N2.9 | Prueba en navegador del orden ponderado de «Lo mejor» (un disco con 1 reseña no supera a uno con varias) | tests/e2e/web.mjs | prueba X49: en «Lo mejor» ningún disco con 1 reseña está por encima de uno con ≥ 3 y mejor nota ponderada | pendiente |
