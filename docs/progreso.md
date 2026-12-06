@@ -117,7 +117,7 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
 ## Siguiente paso
 
 **(6-dic noche) Hecho en local mientras corría la carga de 2025:** N4.2 filtro por tipo (X31), N4.3 orden (X32), N4.4 no aplica (sin singles en los datos),
-N4.5 fila con portada/año/reseñas/nota (X34), N4.6 puesto del año en la ficha (X35). N5.1 pantalla «Géneros» (X38: cada subgénero con su nº real; tocarlo filtra con el mismo nº; pestaña «Géneros» junto a las familias, `?generos=1`). N5.2 hecha (X39: `?genero=`, recarga, «Atrás», miga). N5.3 hecha («Under the radar», X40, criterio en config). N5.4 hecha (X41, inglés completo). Paso N5 terminado. N6 hecha («Mi servicio de escucha», X42–X44). Siguiente: N7 y N1–N3 pendientes (ver docs/tareas.md); luego el resto de `docs/tareas.md`.
+N4.5 fila con portada/año/reseñas/nota (X34), N4.6 puesto del año en la ficha (X35). N5.1 pantalla «Géneros» (X38: cada subgénero con su nº real; tocarlo filtra con el mismo nº; pestaña «Géneros» junto a las familias, `?generos=1`). N5.2 hecha (X39: `?genero=`, recarga, «Atrás», miga). N5.3 hecha («Under the radar», X40, criterio en config). N5.4 hecha (X41, inglés completo). Paso N5 terminado. N6 hecha («Mi servicio de escucha», X42–X44). N7.2 y N7.3 hechas (scripts/subir.sh), N7.1 en curso (esperar 10 ejecuciones seguidas sin fallo en la Action). Siguiente: N2 y N3 y, tras la carga, N1 y N0 (ver docs/tareas.md); luego el resto de `docs/tareas.md`.
 Lección: una prueba que cambia el tamaño de la ventana debe devolverlo como estaba (rompió la de escritorio).
 
 **Lista detallada: `docs/tareas.md` (53 tareas con su comprobación automática; fuente `data/tareas.yaml`).**
