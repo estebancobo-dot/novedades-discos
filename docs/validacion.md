@@ -9,19 +9,19 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Capa | 🟢 | 🟡 | 🔴 | ⚪ | ⚫ |
 |---|---:|---:|---:|---:|---:|
 | alcance | 1 | 0 | 0 | 0 | 0 |
-| clasificacion | 7 | 0 | 0 | 0 | 0 |
+| clasificacion | 6 | 0 | 0 | 1 | 0 |
 | datos | 11 | 0 | 0 | 0 | 0 |
-| descubrimiento | 3 | 1 | 0 | 0 | 0 |
+| descubrimiento | 2 | 2 | 0 | 0 | 0 |
 | estudio | 2 | 0 | 0 | 0 | 0 |
 | fuentes | 17 | 0 | 0 | 0 | 0 |
 | informe | 1 | 0 | 0 | 0 | 0 |
-| procesos | 19 | 1 | 0 | 0 | 0 |
+| procesos | 20 | 0 | 0 | 0 | 0 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
 | web | 119 | 0 | 0 | 0 | 1 |
 
-**Total: 193 requisitos** · cumplen 190 · aviso 2 · no cumplen 0 · sin datos 0 · sin comprobación 1
+**Total: 193 requisitos** · cumplen 189 · aviso 2 · no cumplen 0 · sin datos 1 · sin comprobación 1
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -42,24 +42,25 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Comprobaciones que fallan o avisan
 
-- 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 2 ya revisados — 2
-    - Black Stone Cherry – Celebrate: EP (según la fuente)
-    - Bob Dylan – Rolling Thunder Revue: The 1976 Live Recordings: tipo excluido: Compilation
+- 🟡 **ventana_y_meses**: ventana ['2026-01-01', '2027-06-06']; mínimo 30 por mes — 2026-01 358, 2026-02 394, 2026-03 448, 2026-04 469, 2026-05 533, 2026-06 459, 2026-07 369, 2026-08 456
+    - 2025-01: 0
+    - 2025-02: 0
+    - 2025-03: 0
+    - 2025-04: 0
+    - 2025-05: 0
 - 🟡 **perdidos_reportados**: 2 de 3 en la web; 1 con causa apuntada — 2
     - Zeitgeist – These Colours: comprobado 2026-12-06: no figura en MusicBrainz ni en Deezer (búsqueda por artista y por título); sin fuente que lo anuncie no se puede añadir
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**83 peticiones** sacadas del chat · cumplidas 75 · pendientes 7 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
+**83 peticiones** sacadas del chat · cumplidas 77 · pendientes 5 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
 
 | Petición | Mensaje | Qué pediste | Estado | Requisitos que faltan |
 |---|---:|---|---|---|
-| Q038 | 32 | No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33) | 🔴 pendiente | P4 |
-| Q043 | 47 | Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? | 🔴 pendiente | P4 |
-| Q046 | 52 | Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53) | 🔴 pendiente | P4 |
+| Q028 | 13 | Sacar los discos de todo 2026 | 🔴 pendiente | R6 |
 | Q051 | 57 | Saber cómo entran los discos nuevos cada semana y que no se pierden | 🔴 pendiente | R44 |
-| Q052 | 57 | Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) | 🔴 pendiente | P4 |
-| Q053 | 59 | Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada | 🔴 pendiente | P4 |
+| Q052 | 57 | Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) | 🔴 pendiente | R13 |
+| Q058 | 76 | Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) | 🔴 pendiente | R13 |
 | Q061 | 80 | ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensi | 🔴 pendiente | R44 |
 | Q025 | 10 | Pruebas de concepto saltándose Cloudflare con otras apps | ⛔ rechazada | La regla del propio usuario (mensaje 1 y CLAUDE.md) es no saltarse captchas ni b |
 | Q001 | 1 | Web de novedades de country/americana/folk y hard rock/AOR, solo discos en inglés | 🟢 cumplida | — |
@@ -88,7 +89,6 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q024 | 9 | Usar de verdad los repositorios que he pasado | 🟢 cumplida | — |
 | Q026 | 11 | Usar la lista de Wikipedia «List of 2026 albums» | 🟢 cumplida | — |
 | Q027 | 13 | Añadir los géneros y subgéneros de agenda-conciertos (rock, pop y afines; también el mensaje 14) | 🟢 cumplida | — |
-| Q028 | 13 | Sacar los discos de todo 2026 | 🟢 cumplida | — |
 | Q029 | 13 | Vistas reducidas con los mejores discos de cada año | 🟢 cumplida | — |
 | Q030 | 15 | UX moderna, usable y flexible tras un estudio del estado del arte a fondo de todas las webs parecidas | 🟢 cumplida | — |
 | Q031 | 16 | Revisar qué ofrecen AOTY, RYM, Metacritic y AllMusic, de forma automática (también 17, 26, 30 y 57) | 🟢 cumplida | — |
@@ -98,21 +98,24 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q035 | 27 | Claves LASTFM_KEY y DISCOGS_TOKEN como secretos, sin que salgan en claro | 🟢 cumplida | — |
 | Q036 | 29 | Ser automático y autónomo | 🟢 cumplida | — |
 | Q037 | 31 | Lo mejor del año: cómo se hace y qué géneros incluye | 🟢 cumplida | — |
+| Q038 | 32 | No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33) | 🟢 cumplida | — |
 | Q039 | 34 | Listas de fin de año de yearendlists.com (AllMusic y todas las de discos) | 🟢 cumplida | — |
 | Q040 | 36 | ¿Aportan Musicboard, MusicTaste y The Shfl? | 🟢 cumplida | — |
 | Q041 | 42 | Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker? | 🟢 cumplida | — |
 | Q042 | 43 | Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad,  | 🟢 cumplida | — |
+| Q043 | 47 | Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? | 🟢 cumplida | — |
 | Q044 | 48 | Revisar el chat de arriba a abajo y escribir lo pedido, lo hecho y lo validado | 🟢 cumplida | — |
 | Q045 | 49 | Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar | 🟢 cumplida | — |
+| Q046 | 52 | Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53) | 🟢 cumplida | — |
 | Q047 | 54 | Aprobar las peticiones de cambio de forma automática | 🟢 cumplida | — |
 | Q048 | 55 | Web profesional: carátulas, reseñas integradas, puntuaciones claras y artistas claros | 🟢 cumplida | — |
 | Q049 | 56 | Revisar a fondo New Music Tracker | 🟢 cumplida | — |
 | Q050 | 57 | Poder cargar el año 2025 en el futuro | 🟢 cumplida | — |
+| Q053 | 59 | Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada | 🟢 cumplida | — |
 | Q054 | 62 | Web en inglés y español con selector (y el 63: cambiar el título) | 🟢 cumplida | — |
 | Q055 | 67 | Lo valoras tú contra los requisitos, no yo | 🟢 cumplida | — |
 | Q056 | 73 | Mejoras de usabilidad en todas las secciones (listados, velocidad, filtros, detalles) y todos los requisitos e | 🟢 cumplida | — |
 | Q057 | 74 | Todos los años y meses en los filtros y filtros rápidos de fechas | 🟢 cumplida | — |
-| Q058 | 76 | Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) | 🟢 cumplida | — |
 | Q059 | 76 | Enlace a Tidal (¿fijo o búsqueda?) | 🟢 cumplida | — |
 | Q060 | 77 | Enlace de cada canción | 🟢 cumplida | — |
 | Q062 | — | ¿Cómo haces las críticas? Ella Langley – Dandelion es muy famoso y no tiene ninguna (mensaje con capturas) | 🟢 cumplida | — |
@@ -167,14 +170,14 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R4 | Descartar EP | reglas | 🟢 cumple |
 | R41 | Solo discos: nada de titulares de noticia (estrenos de canciones, fichajes, anuncios) | reglas | 🟢 cumple |
 | R5 | Descartar reediciones / remasters | reglas | 🟢 cumple |
-| R6 | Todo 2026 (enero–diciembre) además de los 5 últimos meses | descubrimiento | 🟢 cumple |
+| R6 | Todo 2026 (enero–diciembre) además de los 5 últimos meses | descubrimiento | 🟡 aviso |
 | R7 | "Lo mejor de cada año" | web | 🟢 cumple |
 | R8 | Taxonomía cerrada del usuario con alias | clasificacion | 🟢 cumple |
 | R9 | Familias "en foco" de agenda-conciertos (rock y metal, punk y garage, indie y pop-rock, bl | clasificacion | 🟢 cumple |
 | R10 | Etiqueta nueva → LLM una sola vez → mapeo_etiquetas.csv | clasificacion | 🟢 cumple |
 | R11 | Nunca crear subgéneros; proponerlos en el informe | clasificacion | 🟢 cumple |
 | R12 | LLM solo con el plan Pro, sin pagar API | procesos | 🟢 cumple |
-| R13 | Clasificación correcta | clasificacion | 🟢 cumple |
+| R13 | Clasificación correcta | clasificacion | ⚪ sin datos todavía |
 | R14 | Verificar cada fuente propuesta | fuentes | 🟢 cumple |
 | R15 | 5 fuentes extra por familia | fuentes | 🟢 cumple |
 | R16 | Usar todas las fuentes posibles | fuentes | 🟢 cumple |
@@ -298,7 +301,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | P1 | Cargar un año entero (p. ej. 2025) cambiando solo la configuración | procesos | 🟢 cumple |
 | P2 | Recogida semanal automática | procesos | 🟢 cumple |
 | P3 | Auditoría "¿perdemos discos?" cada semana | procesos | 🟢 cumple |
-| P4 | Validación automática del procesamiento | procesos | 🟡 aviso |
+| P4 | Validación automática del procesamiento | procesos | 🟢 cumple |
 | P5 | Estudio del estado del arte repetible | procesos | 🟢 cumple |
 | P7 | Cada disco con sus pruebas por fuente (quién lo anunció, cuándo, con qué fecha) y una conf | procesos | 🟢 cumple |
 | P6 | Webs que bloquean (AOTY, RYM, AllMusic) | procesos | 🟢 cumple |

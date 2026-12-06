@@ -1,18 +1,19 @@
 {
- "fecha": "2026-12-06T08:13:34+00:00",
+ "fecha": "2026-12-06T09:03:42+00:00",
  "capas": {
   "alcance": {
    "ok": 1
   },
   "clasificacion": {
-   "ok": 7
+   "ok": 6,
+   "sin_datos": 1
   },
   "datos": {
    "ok": 11
   },
   "descubrimiento": {
-   "ok": 3,
-   "aviso": 1
+   "ok": 2,
+   "aviso": 2
   },
   "estudio": {
    "ok": 2
@@ -24,8 +25,7 @@
    "ok": 1
   },
   "procesos": {
-   "ok": 19,
-   "aviso": 1
+   "ok": 20
   },
   "publicacion": {
    "ok": 1
@@ -91,7 +91,7 @@
    ]
   },
   "R6": {
-   "estado": "ok",
+   "estado": "aviso",
    "capa": "descubrimiento",
    "texto": "Todo 2026 (enero–diciembre) además de los 5 últimos meses",
    "comprobaciones": [
@@ -148,7 +148,7 @@
    ]
   },
   "R13": {
-   "estado": "ok",
+   "estado": "sin_datos",
    "capa": "clasificacion",
    "texto": "Clasificación correcta",
    "comprobaciones": [
@@ -1149,7 +1149,7 @@
    ]
   },
   "P4": {
-   "estado": "aviso",
+   "estado": "ok",
    "capa": "procesos",
    "texto": "Validación automática del procesamiento",
    "comprobaciones": [
@@ -1636,18 +1636,15 @@
    "ejemplos": []
   },
   "descartes_con_resenas": {
-   "estado": "aviso",
-   "valor": 2,
-   "detalle": "descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 2 ya revisados",
-   "ejemplos": [
-    "Black Stone Cherry – Celebrate: EP (según la fuente)",
-    "Bob Dylan – Rolling Thunder Revue: The 1976 Live Recordings: tipo excluido: Compilation"
-   ]
+   "estado": "ok",
+   "valor": 0,
+   "detalle": "descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 4 ya revisados",
+   "ejemplos": []
   },
   "descartes_revisados_sin_publicar": {
    "estado": "ok",
    "valor": 0,
-   "detalle": "2 descartes revisados a mano; los publicados son errores",
+   "detalle": "4 descartes revisados a mano; los publicados son errores",
    "ejemplos": []
   },
   "titulos_de_noticia": {
@@ -1663,7 +1660,7 @@
    "ejemplos": []
   },
   "ventana_y_meses": {
-   "estado": "ok",
+   "estado": "aviso",
    "valor": {
     "2026-01": 358,
     "2026-02": 394,
@@ -1683,7 +1680,18 @@
     "2027-04": 3
    },
    "detalle": "ventana ['2026-01-01', '2027-06-06']; mínimo 30 por mes",
-   "ejemplos": []
+   "ejemplos": [
+    "2025-01: 0",
+    "2025-02: 0",
+    "2025-03: 0",
+    "2025-04: 0",
+    "2025-05: 0",
+    "2025-06: 0",
+    "2025-07: 0",
+    "2025-08: 0",
+    "2025-09: 0",
+    "2025-10: 0"
+   ]
   },
   "taxonomia_valida": {
    "estado": "ok",
@@ -1730,7 +1738,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: le falta synthwave; falta la familia synthdark",
-    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
+    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
     "Art d’Ecco – Scheele's Green: le falta glam-sleaze",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -1739,13 +1747,10 @@
    ]
   },
   "acuerdo_wikipedia": {
-   "estado": "ok",
-   "valor": 98.9,
-   "detalle": "186 de 188 discos con la familia que indica Wikipedia; mínimo 85.0 %",
-   "ejemplos": [
-    "The Damned – Not Like Everybody Else: Wikipedia «Rock», aquí ['punkgarage', 'synthdark']",
-    "The Gregg Allman Band – Great as Ever: Live in Philadelphia 86: Wikipedia «Rock», aquí ['blues', 'hardrock']"
-   ]
+   "estado": "sin_datos",
+   "valor": null,
+   "detalle": "",
+   "ejemplos": []
   },
   "fuentes_estado": {
    "estado": "ok",
@@ -1975,7 +1980,7 @@
   },
   "capturas_al_dia": {
    "estado": "ok",
-   "valor": 0.1,
+   "valor": 0.9,
    "detalle": "días desde las capturas más antiguas (máximo 8)",
    "ejemplos": []
   },
@@ -2276,7 +2281,7 @@
   },
   "plan_y_commits_de_fase": {
    "estado": "ok",
-   "valor": 67,
+   "valor": 70,
    "detalle": "plan escrito y un commit por fase",
    "ejemplos": []
   },
@@ -2408,15 +2413,16 @@
   }
  },
  "totales": {
-  "ok": 190,
-  "sin_comprobar": 1,
-  "aviso": 2
+  "ok": 189,
+  "aviso": 2,
+  "sin_datos": 1,
+  "sin_comprobar": 1
  },
  "peticiones": {
   "total": 83,
-  "cumplida": 75,
+  "cumplida": 77,
   "rechazada": 1,
-  "pendiente": 7,
+  "pendiente": 5,
   "lista": [
    {
     "id": "Q001",
@@ -2612,8 +2618,10 @@
     "id": "Q028",
     "mensaje": 13,
     "pide": "Sacar los discos de todo 2026",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "R6"
+    ]
    },
    {
     "id": "Q029",
@@ -2682,10 +2690,8 @@
     "id": "Q038",
     "mensaje": 32,
     "pide": "No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33)",
-    "estado": "pendiente",
-    "faltan": [
-     "P4"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q039",
@@ -2719,10 +2725,8 @@
     "id": "Q043",
     "mensaje": 47,
     "pide": "Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa?",
-    "estado": "pendiente",
-    "faltan": [
-     "P4"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q044",
@@ -2742,10 +2746,8 @@
     "id": "Q046",
     "mensaje": 52,
     "pide": "Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53)",
-    "estado": "pendiente",
-    "faltan": [
-     "P4"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q047",
@@ -2790,17 +2792,15 @@
     "pide": "Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas)",
     "estado": "pendiente",
     "faltan": [
-     "P4"
+     "R13"
     ]
    },
    {
     "id": "Q053",
     "mensaje": 59,
     "pide": "Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada",
-    "estado": "pendiente",
-    "faltan": [
-     "P4"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q054",
@@ -2834,8 +2834,10 @@
     "id": "Q058",
     "mensaje": 76,
     "pide": "Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20)",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "R13"
+    ]
    },
    {
     "id": "Q059",
