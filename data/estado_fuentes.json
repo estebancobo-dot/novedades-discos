@@ -752,5 +752,17 @@
  "menciones": {
   "total": 4948,
   "sin_pareja": 3450
+ },
+ "etiquetas_extra": {
+  "discos_sin_subgenero": 3307,
+  "con_subgenero_tras_extra": 183,
+  "consultas": {
+   "deezer": 3810,
+   "wikidata": 21
+  },
+  "bloqueos": {
+   "discogs": "api.discogs.com: HTTP 401"
+  },
+  "lastfm_sin_clave": true
  }
 }
