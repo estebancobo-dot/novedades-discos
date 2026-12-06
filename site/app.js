@@ -689,9 +689,11 @@ function htmlDiscografia(a, id) {
       `<option value="${k}"${k === orden ? " selected" : ""}>${t("dorden." + k)}</option>`).join("")}</select></label></div>` : "";
   return `<section class="bloque" data-seccion="discografia"><h2><span>${t("artista.discografia")}</span><span data-disco-n>${ds.length}</span></h2>
     ${controles}
-    <ol class="discografia">${ds.slice(0, n).map(x => `<li${x.id ? ' class="nuestro"' : ""} data-clase="${claseDisco(x)}"><span class="d-anio">${x.a || "—"}</span>
-      ${x.id ? `<button class="enlace-filtro abre-ficha" data-id="${esc(x.id)}">${esc(x.t)}</button>` : `<span class="d-titulo">${esc(x.t)}</span>`}
-      <span class="d-tipo">${tipoDisco(x)}</span></li>`).join("")}</ol>
+    <ol class="discografia">${ds.slice(0, n).map(x => { const d = x.id ? POR_ID[x.id] : null;       // N4.5: portada, año, reseñas y nota (solo de los discos que tenemos)
+      return `<li${x.id ? ' class="nuestro"' : ""} data-clase="${claseDisco(x)}"><span class="portada d-port">${d ? portadaHTML(d) : '<div class="vacia" aria-hidden="true"></div>'}</span><span class="d-anio">${x.a || "—"}</span>
+      <span class="d-cuerpo">${x.id ? `<button class="enlace-filtro abre-ficha" data-id="${esc(x.id)}">${esc(x.t)}</button>` : `<span class="d-titulo">${esc(x.t)}</span>`}
+      ${d && d.n_resenas ? `<small class="d-resenas">${t("resenas.n", { n: d.n_resenas })}</small>` : ""}</span>
+      <span class="d-tipo">${tipoDisco(x)}</span><span class="d-nota">${d ? cajaNota(d) : ""}</span></li>`; }).join("")}</ol>
     ${ds.length > n ? `<button class="mas" data-discografia="${esc(id)}">${t("artista.discografia_entera", { n: ds.length })}</button>` : ""}
     <p class="aviso">${t("artista.fuente_mb")}</p></section>`;
 }

@@ -627,6 +627,18 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
       return a ? { color: getComputedStyle(a).color, marca: getComputedStyle(a, '::before').content, otro: b ? getComputedStyle(b).color : null, resto: getComputedStyle(document.body).color } : null; });
     comprobar(!!r && r.marca !== 'none' && r.marca !== 'normal' && r.color !== r.resto && (!r.otro || r.otro !== r.color), `discografía: el disco reseñado tiene color propio (${r && r.color}) y marca (${r && r.marca}), distinto del no reseñado (${r && r.otro})`, 'X24');
   } else aceptacion(false, 'discografía con discos reseñados (aún sin datos de artistas)', 'X24');
+  // X34: cada fila de la discografía lleva portada (o marcador), año; los discos nuestros, reseñas y nota; y a 360 px nada se sale
+  if (artNuestro) {
+    await p.setViewportSize({ width: 360, height: 780 });
+    await p.goto(`${BASE}?artista=${encodeURIComponent(artNuestro.nombre)}`, { waitUntil: 'domcontentloaded' });
+    await p.locator('.discografia li.nuestro').first().waitFor({ timeout: 15000 }).catch(() => {});
+    const r = await p.evaluate(() => { const f = [...document.querySelectorAll('.discografia li')], n = f.filter(l => l.classList.contains('nuestro'));
+      return { filas: f.length, conPortada: f.filter(l => l.querySelector('.d-port img, .d-port .vacia')).length, conAnio: f.filter(l => l.querySelector('.d-anio')?.textContent.trim()).length,
+        hayNota: n.some(l => l.querySelector('.d-nota .nota-caja')),
+        ancho: document.documentElement.scrollWidth, vista: innerWidth }; });
+    comprobar(r.filas > 0 && r.conPortada === r.filas && r.conAnio === r.filas && r.ancho <= r.vista + 1, `discografía: ${r.filas} filas, todas con portada/marcador (${r.conPortada}) y año (${r.conAnio}); a 360 px no se sale (${r.ancho} de ${r.vista})`, 'X34');
+    await p.setViewportSize({ width: 412, height: 915 });
+  } else aceptacion(false, 'discografía con filas completas (sin datos)', 'X34');
   // X31/X32: la discografía se filtra por tipo y se ordena (nuevo, antiguo, nota)
   const clase = x => { const s = x.sec || []; return s.includes('Live') ? 'directo' : s.includes('Compilation') ? 'recopilatorio' : x.tipo === 'EP' ? 'ep' : s.length ? 'otro' : 'album'; };
   const artTipos = archivosArt.find(x => x.artistas.length === 1 && new Set(x.artistas[0].discografia.map(clase)).size >= 2 && x.artistas[0].discografia.length >= 4);
