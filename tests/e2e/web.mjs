@@ -618,6 +618,15 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     comprobar(origenTxt.includes(artUno.artistas[0].ciudad), `página del artista: origen «${origenTxt}»`, 'D2');
     comprobar(filas === Math.min(12, artUno.artistas[0].discografia.length), `página del artista: discografía de MusicBrainz (${filas} de ${artUno.artistas[0].discografia.length})`, 'D3');
   } else { aceptacion(false, 'página del artista: origen (aún sin datos de artistas: fase artistas)', 'D2'); aceptacion(false, 'discografía (aún sin datos de artistas)', 'D3'); }
+  // X24: en la discografía, los discos reseñados (enlace) se distinguen por color y por una marca
+  const artNuestro = archivosArt.find(x => x.artistas.length === 1 && x.artistas[0].discografia?.some(d => d.id) && x.artistas[0].discografia.slice(0, 12).some(d => d.id));
+  if (artNuestro) {
+    await p.goto(`${BASE}?artista=${encodeURIComponent(artNuestro.nombre)}`, { waitUntil: 'networkidle' });
+    await p.locator('.discografia li.nuestro').first().waitFor({ timeout: 8000 }).catch(() => {});
+    const r = await p.evaluate(() => { const a = document.querySelector('.discografia li.nuestro .enlace-filtro'), b = document.querySelector('.discografia li:not(.nuestro) .d-titulo');
+      return a ? { color: getComputedStyle(a).color, marca: getComputedStyle(a, '::before').content, otro: b ? getComputedStyle(b).color : null, resto: getComputedStyle(document.body).color } : null; });
+    comprobar(!!r && r.marca !== 'none' && r.marca !== 'normal' && r.color !== r.resto && (!r.otro || r.otro !== r.color), `discografía: el disco reseñado tiene color propio (${r && r.color}) y marca (${r && r.marca}), distinto del no reseñado (${r && r.otro})`, 'X24');
+  } else aceptacion(false, 'discografía con discos reseñados (aún sin datos de artistas)', 'X24');
   const varios = archivosArt.find(x => x.artistas.length > 1);
   if (varios) {
     await p.goto(`${BASE}?artista=${encodeURIComponent(varios.nombre)}`, { waitUntil: 'networkidle' });

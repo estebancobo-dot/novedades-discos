@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06T11:00:10+00:00",
+ "fecha": "2026-12-06T11:03:37+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -37,8 +37,8 @@
    "ok": 5
   },
   "web": {
-   "ok": 122,
-   "sin_comprobar": 6
+   "ok": 123,
+   "sin_comprobar": 5
   }
  },
  "requisitos": {
@@ -1621,7 +1621,7 @@
    ]
   },
   "X24": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "En la discografía de un artista, los discos que tenemos reseñados se distinguen a simple vista (color propio del enlace y una marca), no solo por la negrita",
    "comprobaciones": [
@@ -1802,7 +1802,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: le falta synthwave; falta la familia synthdark",
-    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
+    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
     "Art d’Ecco – Scheele's Green: le falta glam-sleaze",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -2470,17 +2470,17 @@
    "lista": true
   },
   "W12": {
-   "total": 7,
-   "ok": 7,
+   "total": 8,
+   "ok": 8,
    "faltan": [],
    "lista": true
   }
  },
  "totales": {
-  "ok": 192,
+  "ok": 193,
   "aviso": 2,
   "sin_datos": 1,
-  "sin_comprobar": 6
+  "sin_comprobar": 5
  },
  "peticiones": {
   "total": 86,
@@ -3086,7 +3086,6 @@
     "pide": "Análisis honesto y completo (qué queda del plan; usabilidad y funcional; cada pantalla revisada; carga lenta; filtros; filtros rápidos de fechas; márgenes; navegación confusa; estilo moderno; Tidal no abre la app; cómo se validó; discografía con los discos reseñados con otro color; imágenes lentas; texto y divisiones confusos; cómo funcionan las webs de referencia; dónde están los listados anuales completos; qué hacemos mejor, peor o igual)",
     "estado": "pendiente",
     "faltan": [
-     "X24",
      "X25",
      "X26",
      "X27",
@@ -3100,7 +3099,6 @@
     "estado": "pendiente",
     "faltan": [
      "X26",
-     "X24",
      "X25",
      "X27",
      "X28"

@@ -75,7 +75,10 @@ button, input { font: inherit; color: inherit; }
 .discografia li { display: grid; grid-template-columns: 48px 1fr auto; gap: 10px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--linea); }
 .discografia .d-anio { color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
 .discografia .d-tipo { color: var(--tinta-suave); font-size: 13px; }
-.discografia li.nuestro .enlace-filtro { font-weight: 600; text-align: left; }
+.discografia li.nuestro .enlace-filtro { font-weight: 600; text-align: left; color: var(--acento); text-decoration-color: var(--acento); }
+/* X24: los discos que tenemos reseñados llevan una marca (punto de color) y el enlace en el color de acento */
+.discografia li.nuestro .enlace-filtro::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--acento); margin-right: 8px; vertical-align: 1px; }
+.discografia li:not(.nuestro) .d-titulo { color: var(--tinta-suave); }
 .homonimo { border-top: 2px solid var(--linea); padding-top: 12px; margin-top: 8px; }
 .h-nombre { font-size: 20px; margin: 0 0 4px; }
 .h-nombre small { font-weight: 400; color: var(--tinta-suave); font-size: 15px; }
