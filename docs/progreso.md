@@ -293,3 +293,4 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
 - **X23 hecho** (6-dic): un rango de fechas largo, «Este año» o «Todas las fechas» ahora dan la lista plana de resultados (`hayBusqueda()` cuenta las fechas); prueba en el navegador en `tests/e2e/web.mjs`. Siguen X24–X28.
 - **X24 hecho**: en la discografía, el disco reseñado lleva punto de color y enlace en el color de acento; el no reseñado va en gris. Prueba en el navegador.
 - **X25 hecho**: a más de 1280 px la cabecera se alinea con el contenido (antes el logo iba a 16 px y el contenido a 336 px en 1920). Prueba a 1280, 1600 y 1920 px.
+- **X27 hecho**: filtros rápidos de fecha arriba con nombres cortos (Semana, Año, Todas) y más compactos: caben enteros a 360 px en español e inglés; en Filtros siguen los nombres largos. Prueba en el navegador.

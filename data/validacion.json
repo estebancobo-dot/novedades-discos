@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06T11:07:10+00:00",
+ "fecha": "2026-12-06T11:18:24+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -37,8 +37,8 @@
    "ok": 5
   },
   "web": {
-   "ok": 124,
-   "sin_comprobar": 4
+   "ok": 125,
+   "sin_comprobar": 3
   }
  },
  "requisitos": {
@@ -1645,7 +1645,7 @@
    ]
   },
   "X27": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Los filtros rápidos de fechas se ven enteros (ninguno cortado en el borde) o dejan claro que se desplazan",
    "comprobaciones": [
@@ -2098,7 +2098,7 @@
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 229,
+   "valor": 232,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
@@ -2470,17 +2470,17 @@
    "lista": true
   },
   "W12": {
-   "total": 9,
-   "ok": 9,
+   "total": 10,
+   "ok": 10,
    "faltan": [],
    "lista": true
   }
  },
  "totales": {
-  "ok": 194,
+  "ok": 195,
   "aviso": 2,
   "sin_datos": 1,
-  "sin_comprobar": 4
+  "sin_comprobar": 3
  },
  "peticiones": {
   "total": 86,
@@ -3087,7 +3087,6 @@
     "estado": "pendiente",
     "faltan": [
      "X26",
-     "X27",
      "X28"
     ]
    },
@@ -3098,7 +3097,6 @@
     "estado": "pendiente",
     "faltan": [
      "X26",
-     "X27",
      "X28"
     ]
    },

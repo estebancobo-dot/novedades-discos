@@ -1248,6 +1248,19 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     await ctx.close();
   }
 }
+// X27: los filtros rápidos de fecha se ven enteros en móvil, en español y en inglés
+{
+  for (const [ancho, loc] of [[360, 'en-US'], [390, 'es-ES'], [412, 'en-US']]) {
+    const ctx = await navegador.newContext({ viewport: { width: ancho, height: 800 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: loc, serviceWorkers: 'block', reducedMotion: 'reduce' });
+    const p = await ctx.newPage();
+    await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+    await p.waitForSelector('.tarjeta'); await p.waitForTimeout(500);
+    const r = await p.evaluate(() => { const c = [...document.querySelectorAll('.cab [data-rapido]')].filter(e => e.offsetParent); const pr = c[0].parentElement.getBoundingClientRect();
+      return { n: c.length, cortados: c.filter(e => e.getBoundingClientRect().right > pr.right + 1 || e.getBoundingClientRect().left < pr.left - 1).map(e => e.textContent.trim()) }; });
+    comprobar(r.n >= 4 && r.cortados.length === 0, `a ${ancho} px (${loc}) los ${r.n} filtros rápidos de fecha se ven enteros (cortados: ${r.cortados.join(', ') || 'ninguno'})`, 'X27');
+    await ctx.close();
+  }
+}
 // X29 y X30 (Q085): ficha con portada al instante y «Limpiar» total
 {
   const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
