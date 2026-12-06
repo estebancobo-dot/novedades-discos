@@ -50,6 +50,8 @@ button, input { font: inherit; color: inherit; }
   padding: 10px var(--gutter) 0; padding-top: max(10px, env(safe-area-inset-top));
 }
 .cab-fila { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; position: relative; }
+/* X25: en pantallas anchas la cabecera empieza en la misma línea izquierda que el contenido (main: 1280 px centrado) */
+@media (min-width: 1281px) { .cab { padding-inline: calc((100% - 1280px) / 2 + var(--gutter)); } }
 [hidden] { display: none !important; }     /* lo oculto no lo vuelve a enseñar ningún display de las reglas de abajo */
 /* B6: marca de directo / recopilatorio en la tarjeta */
 .t-tipo { position: absolute; left: 6px; top: 6px; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700;

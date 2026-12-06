@@ -1234,6 +1234,20 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(r2.secciones.includes('resultados') && !r2.secciones.includes('semana'), `un rango de fechas largo da una lista de resultados (${r2.secciones.join(', ')})`, 'X23');
   await ctx.close();
 }
+// X25: en escritorio, logo, pestañas de familias y contenido empiezan en la misma línea izquierda (a cualquier ancho)
+{
+  for (const ancho of [1280, 1600, 1920]) {
+    const ctx = await navegador.newContext({ viewport: { width: ancho, height: 900 }, deviceScaleFactor: 1, locale: 'en-US', serviceWorkers: 'block', reducedMotion: 'reduce' });
+    const p = await ctx.newPage();
+    await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+    await p.waitForSelector('.tarjeta'); await p.waitForTimeout(500);
+    const r = await p.evaluate(() => { const x = s => { const e = document.querySelector(s); return e ? Math.round(e.getBoundingClientRect().left) : null; };
+      return { logo: x('.cab .marca'), fam: x('.familias button, .familias a'), contenido: x('#contenido .tarjeta') }; });
+    const quedan = [r.logo, r.fam, r.contenido];
+    comprobar(quedan.every(v => v !== null) && Math.max(...quedan) - Math.min(...quedan) <= 2, `a ${ancho} px logo (${r.logo}), pestañas (${r.fam}) y contenido (${r.contenido}) empiezan en la misma línea`, 'X25');
+    await ctx.close();
+  }
+}
 // X29 y X30 (Q085): ficha con portada al instante y «Limpiar» total
 {
   const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });

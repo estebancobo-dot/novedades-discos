@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06T11:03:37+00:00",
+ "fecha": "2026-12-06T11:07:10+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -37,8 +37,8 @@
    "ok": 5
   },
   "web": {
-   "ok": 123,
-   "sin_comprobar": 5
+   "ok": 124,
+   "sin_comprobar": 4
   }
  },
  "requisitos": {
@@ -1629,7 +1629,7 @@
    ]
   },
   "X25": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Márgenes coherentes en escritorio: logo, buscador, pestañas, chips de fechas y contenido empiezan en la misma línea izquierda",
    "comprobaciones": [
@@ -2470,17 +2470,17 @@
    "lista": true
   },
   "W12": {
-   "total": 8,
-   "ok": 8,
+   "total": 9,
+   "ok": 9,
    "faltan": [],
    "lista": true
   }
  },
  "totales": {
-  "ok": 193,
+  "ok": 194,
   "aviso": 2,
   "sin_datos": 1,
-  "sin_comprobar": 5
+  "sin_comprobar": 4
  },
  "peticiones": {
   "total": 86,
@@ -3086,7 +3086,6 @@
     "pide": "Análisis honesto y completo (qué queda del plan; usabilidad y funcional; cada pantalla revisada; carga lenta; filtros; filtros rápidos de fechas; márgenes; navegación confusa; estilo moderno; Tidal no abre la app; cómo se validó; discografía con los discos reseñados con otro color; imágenes lentas; texto y divisiones confusos; cómo funcionan las webs de referencia; dónde están los listados anuales completos; qué hacemos mejor, peor o igual)",
     "estado": "pendiente",
     "faltan": [
-     "X25",
      "X26",
      "X27",
      "X28"
@@ -3099,7 +3098,6 @@
     "estado": "pendiente",
     "faltan": [
      "X26",
-     "X25",
      "X27",
      "X28"
     ]
