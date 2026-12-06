@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06T14:38:18+00:00",
+ "fecha": "2026-12-06T14:40:35+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -2280,8 +2280,8 @@
   },
   "peticiones_registradas": {
    "estado": "ok",
-   "valor": 91,
-   "detalle": "91 peticiones de 135 mensajes; todas con requisito",
+   "valor": 92,
+   "detalle": "92 peticiones de 136 mensajes; todas con requisito",
    "ejemplos": []
   },
   "datos_al_dia": {
@@ -2483,8 +2483,8 @@
   "sin_comprobar": 1
  },
  "peticiones": {
-  "total": 91,
-  "cumplida": 85,
+  "total": 92,
+  "cumplida": 86,
   "rechazada": 1,
   "pendiente": 5,
   "lista": [
@@ -3133,6 +3133,13 @@
     "id": "Q091",
     "mensaje": 135,
     "pide": "Lote 2 de capturas de RYM (resto de la discografía por tipo y la página de géneros con sus subgéneros) como referencia",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q092",
+    "mensaje": 136,
+    "pide": "Último lote de capturas de RYM (fin de géneros, listas de éxitos del año con notas y enlaces de escucha, y listas destacadas/populares) como referencia",
     "estado": "cumplida",
     "faltan": []
    }
