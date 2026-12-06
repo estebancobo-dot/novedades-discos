@@ -15,14 +15,14 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | estudio | 2 | 0 | 0 | 0 | 0 |
 | fuentes | 17 | 0 | 0 | 0 | 0 |
 | informe | 1 | 0 | 0 | 0 | 0 |
-| proceso | 0 | 0 | 0 | 0 | 2 |
+| proceso | 0 | 0 | 0 | 0 | 3 |
 | procesos | 20 | 0 | 0 | 0 | 0 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
 | web | 127 | 0 | 0 | 0 | 5 |
 
-**Total: 207 requisitos** · cumplen 197 · aviso 2 · no cumplen 0 · sin datos 1 · sin comprobación 7
+**Total: 208 requisitos** · cumplen 197 · aviso 2 · no cumplen 0 · sin datos 1 · sin comprobación 8
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -384,3 +384,4 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | N4 | Discografía del artista con tipo, orden y «ocultar singles»; puesto del año en la ficha; p | web | ⚫ sin comprobación automática |
 | N5 | Página de géneros con descripción y número de discos; «Under the radar» (RYM, AOTY; Q090–Q | web | ⚫ sin comprobación automática |
 | N6 | «Elige tu servicio» de escucha: el botón principal lleva al servicio preferido (Q085) | web | ⚫ sin comprobación automática |
+| N7 | Proceso sano: pruebas estables en GitHub y nada se sube con pruebas rotas; cada mensaje de | proceso | ⚫ sin comprobación automática |

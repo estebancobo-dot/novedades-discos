@@ -1,0 +1,99 @@
+# Tareas detalladas
+
+Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
+
+**53 tareas** · pendientes 53 · en curso 0 · hechas 0
+
+
+## N0
+
+| Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
+|---|---|---|---|---|
+| N0.1 | Cuando acabe la carga de 2025: fusionar a main y comprobar la web real | git merge, node tests/e2e/vivo.mjs | vivo.mjs pasa en la URL publicada y muestra X23–X30 | pendiente |
+| N0.2 | R6: todo 2026 (ene–dic) presente | data/config.yaml ventana | comprobación ventana_y_meses en verde | pendiente |
+| N0.3 | R44: Caitlyn Smith, Zeitgeist y Wycked Angel en la web o con causa apuntada | data/revision_perdidos.csv | comprobación perdidos_reportados en verde | pendiente |
+| N0.4 | R13: clasificación correcta con datos suficientes (acuerdo con Wikipedia) | data/referencia_wikipedia.json | comprobación acuerdo_wikipedia con datos y ≥ umbral | pendiente |
+| N0.5 | C20 estados de ánimo: quitarlos de la web (el usuario lo pidió, Q058) | site/app.js, site/i18n/*.json | prueba web:C20 comprueba que no aparece ningún estado de ánimo | pendiente |
+| N0.6 | F5 orden ponderado por nº de reseñas sin prueba en navegador | tests/e2e/web.mjs | prueba web:F5: un disco con 1 reseña no queda por encima de uno con 6 de nota parecida | pendiente |
+| N0.7 | Q039/Q069: listas del usuario (yearendlists) tenidas en cuenta, comprobado en la web | tests/e2e/web.mjs | web:X28 ya la cubre; revisar que lista 2019–2024 tiene ≥ 3 listas tras la carga | pendiente |
+| N0.8 | Americana UK y Louder Than War bloqueadas: buscar fuente alternativa legal (sin saltar bloqueos) | data/fuentes.yaml, data/fuentes_candidatas.yaml | estado_fuentes.json: fuente nueva en ok con ≥ 20 reseñas | pendiente |
+| N0.9 | «Crock of Hits» publicado aunque revision_descartes.csv lo descarta | scraper/consolidar.py | prueba nueva: ningún id de revision_descartes.csv(descartar) está en discos.json | pendiente |
+| N0.10 | 535 discos «Sin subgénero»: bajar con reglas de la taxonomía (sin crear subgéneros) | data/mapeo_etiquetas.csv | comprobación cobertura_subgenero sube y no baja el acierto de revision_clasificacion.csv | pendiente |
+
+## N1
+
+| Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
+|---|---|---|---|---|
+| N1.1 | Crear la rama `datos` con el estado actual de los datos generados | git branch datos | script scraper/ramas.py comprueba que `datos` existe y tiene site/data y data/*.json | pendiente |
+| N1.2 | La recogida guarda SOLO en `datos` (GIT_RUTAS y push) | scraper/pipeline.py, .github/workflows/semanal.yml | test: el workflow semanal hace checkout y push de `datos`, y nunca de la rama de código | pendiente |
+| N1.3 | Mover a `datos` lo que escribe la máquina: docs/estado.md, validacion.md, informe.md, auditoria-mensajes.md, data/validacion*.json | scraper/estado.py, scraper/validar.py, scraper/auditoria.py | test: esos ficheros no están versionados en main | pendiente |
+| N1.4 | Workflow nuevo `publicar.yml`: une código de main + datos de `datos`, prueba y despliega; cola propia `publicar` | .github/workflows/publicar.yml | test: grupo de concurrencia distinto de `datos`; ejecución real de prueba termina en < 10 min | pendiente |
+| N1.5 | Disparadores de publicar: push a main (site/**), fin de la recogida y a mano | .github/workflows/publicar.yml, .github/workflows/semanal.yml | test: los tres `on:` presentes; prueba real: un cambio de código se publica con la carga corriendo | pendiente |
+| N1.6 | Quitar del semanal el trabajo de despliegue (deja de bloquear la cola) | .github/workflows/semanal.yml | test: semanal.yml no contiene deploy-pages | pendiente |
+| N1.7 | publicar-rama.yml solo para código y sin empujar a la rama de trabajo (evita el choque) | .github/workflows/publicar-rama.yml, scraper/unir_main.py | test: no hay `git push` a la rama de trabajo; 5 push seguidos sin fallo en la Action | pendiente |
+| N1.8 | Datos de ejemplo para las pruebas del navegador (≈200 discos) guardados con el código | tests/fixtures/site/, tests/e2e/web.mjs | `node tests/e2e/web.mjs fixture` pasa sin la carpeta site/data real | pendiente |
+| N1.9 | Comprobación automática: un commit de código no toca datos generados y al revés | scraper/validar.py | comprobación separacion_codigo_datos en verde; falla si se mete un fichero de datos en main | pendiente |
+| N1.10 | Prueba de humo real: recogida incremental en marcha + cambio de interfaz publicado a la vez | Action manual | ambas terminan en success y la web real muestra el cambio | pendiente |
+| N1.11 | Documentar la arquitectura nueva en lenguaje sencillo y actualizar relevo y CLAUDE.md | docs/arquitectura.md, docs/relevo.md, CLAUDE.md | comprobación sin_jerga y relevo.md menciona la rama datos | pendiente |
+
+## N2
+
+| Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
+|---|---|---|---|---|
+| N2.1 | Tabla data/revision_mensajes.csv: por cada petición de la web, ¿la prueba mide lo pedido? (sí/parcial/no + captura) | data/revision_mensajes.csv, docs/capturas/revision/ | comprobación revision_mensajes: ninguna petición de web sin fila; las «no/parcial» abren tarea | pendiente |
+| N2.2 | Msj 85/Q066: discos famosos de todos los estilos en la portada | tests/e2e/web.mjs | prueba: ≥ 60 % de los 12 primeros de la semana tienen fama ≥ corte | pendiente |
+| N2.3 | Msj 109: idioma sin parpadeo, márgenes, portadas lentas, filtros | tests/e2e/web.mjs | X15–X18 siguen en verde en 4 anchos (360, 412, 768, 1280) | pendiente |
+| N2.4 | Msj 122: cada pantalla revisada (Novedades, Lo mejor, Próximos, Mi música, ficha, artista) en móvil, escritorio e inglés | docs/capturas/revision/ | script de capturas guarda las 6×3 pantallas y compara con las de la semana anterior | pendiente |
+| N2.5 | Msj 122: texto y divisiones confusos: lista de textos largos/ambiguos y su arreglo | site/i18n/*.json, site/styles.css | prueba: ningún texto de interfaz > 80 caracteres sin salto; sin_jerga en es y en | pendiente |
+| N2.6 | Msj 123: Tidal: porcentaje de discos con enlace directo (hoy 1931 de 5245) y mejora con ID de Tidal si hay fuente abierta | scraper/enriquecer.py | medida en validacion.json: % con enlace directo no baja; nota de búsqueda visible en el resto (X26) | pendiente |
+| N2.7 | Auditoría automática en cada validación (que `docs/auditoria-mensajes.md` no se quede desfasado) | scraper/pipeline.py | fase `auditoria` en el pipeline; test que falla si el informe tiene > 1 día de antigüedad | pendiente |
+
+## N3
+
+| Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
+|---|---|---|---|---|
+| N3.1 | Medir el tiempo de pintar el listado al cambiar filtro, semana o sección (CPU 4× más lenta, red 4G) | tests/e2e/rendimiento.mjs | informe data/rendimiento_web.json; umbral: lista visible < 400 ms | pendiente |
+| N3.2 | Medir el tiempo de la portada de la ficha con 4G (hoy 0,1–0,9 s desde servidor) | tests/e2e/rendimiento.mjs | umbral: portada pequeña < 300 ms y grande < 1,5 s en 4G | pendiente |
+| N3.3 | Copiar a `site/img` las ~237 portadas que aún vienen de fuera | scraper/portadas.py | comprobación portadas_locales ≥ 99 % de los que tienen portada | pendiente |
+| N3.4 | 262 discos sin portada: buscar en Deezer, iTunes y Cover Art Archive (solo fuentes ya permitidas) | scraper/portadas.py, data/portadas_sin.json | sin_portada baja; los que quedan tienen causa apuntada | pendiente |
+| N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | scraper/portadas.py, site/app.js | peso medio de la portada del listado < 12 KB; prueba X22 sigue pasando | pendiente |
+| N3.6 | Precargar la ficha al tocar/pasar sobre una tarjeta | site/app.js | prueba: la ficha abre con datos ya cargados en < 150 ms tras el toque | pendiente |
+| N3.7 | Lighthouse móvil ≥ 90 se mantiene | data/lighthouse.json | comprobación rendimiento_movil en verde | pendiente |
+
+## N4
+
+| Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
+|---|---|---|---|---|
+| N4.1 | Campo `tipo` fiable por disco (álbum, EP, single, directo, recopilatorio) en los datos | scraper/clasificar.py, scraper/web.py | comprobación tipo_presente ≥ 99 % de los discos | pendiente |
+| N4.2 | Discografía del artista: filtro por tipo (Todos, Álbumes, EP, Singles, Directos, Recopilatorios) | site/app.js, site/styles.css, site/i18n/*.json | prueba X31: cada tipo muestra solo ese tipo y el contador coincide | pendiente |
+| N4.3 | Discografía: orden por fecha, nota o popularidad | site/app.js, site/i18n/*.json | prueba X32: orden correcto en las 3 opciones, también con empates | pendiente |
+| N4.4 | Discografía: «ocultar singles» | site/app.js | prueba X33: con el interruptor no queda ningún single | pendiente |
+| N4.5 | Fila de discografía con portada, año, nº de reseñas y nota (como RYM y AOTY) | site/app.js, site/styles.css | prueba X34: cada fila tiene portada o marcador, año y nota si hay; sin desbordes a 360 px | pendiente |
+| N4.6 | Puesto del año en la ficha («#12 de 2026») calculado con nuestro ranking | scraper/web.py, site/app.js | prueba X35: el puesto de la ficha = posición en «Lo mejor» de ese año | pendiente |
+| N4.7 | Guardar el puesto de cada disco en cada lista anual (hoy sale alfabético) | scraper/lectores.py, scraper/web.py, site/data/listas/ | prueba X36: las listas salen en el orden del medio; test de datos: puesto 1..n sin huecos cuando la fuente lo da | pendiente |
+| N4.8 | Charts de «Lo mejor» filtrables por género y por semana además de año | site/app.js | prueba X37: filtro de género reduce la lista y el número del botón coincide | pendiente |
+
+## N5
+
+| Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
+|---|---|---|---|---|
+| N5.1 | Pantalla Géneros: familias y subgéneros con nº de discos (sin textos inventados: solo los nuestros) | site/app.js, scraper/web.py, site/i18n/*.json | prueba X38: cada subgénero lista su nº real y al tocarlo filtra con ese mismo nº | pendiente |
+| N5.2 | Dirección propia `?genero=` y migas | site/app.js | prueba X39: recargar conserva el género; «Atrás» vuelve a Géneros | pendiente |
+| N5.3 | «Under the radar»: discos con ≥ 2 reseñas de medios especializados y poca fama | scraper/web.py, site/app.js | test de datos: criterio en data/config.yaml; prueba X40: la sección sale y tiene ≥ 5 discos | pendiente |
+| N5.4 | Español e inglés completos en todo lo nuevo | site/i18n/*.json | comprobaciones idiomas_completos y prueba en inglés sin texto en español | pendiente |
+
+## N6
+
+| Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
+|---|---|---|---|---|
+| N6.1 | Ajuste «Mi servicio de escucha» (Spotify, Apple, Tidal, Deezer, YouTube, Bandcamp) guardado en el navegador | site/app.js, site/i18n/*.json | prueba X41: se guarda y se recuerda tras recargar | pendiente |
+| N6.2 | El botón principal de la ficha lleva a ese servicio; si no hay enlace directo, a la búsqueda de ese servicio con la nota | site/app.js | prueba X42: con 4 servicios distintos el primer botón cambia; sin servicio elegido, comportamiento actual | pendiente |
+| N6.3 | Mismo comportamiento en tarjetas y en canciones | site/app.js | prueba X43: los enlaces de canción respetan el servicio elegido | pendiente |
+
+## N7
+
+| Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
+|---|---|---|---|---|
+| N7.1 | Pruebas inestables (X25, X26) más robustas en GitHub: esperas por estado, no por tiempo | tests/e2e/web.mjs | 10 ejecuciones seguidas en la Action sin fallo | pendiente |
+| N7.2 | Antes de cada push: pytest y pruebas locales obligatorias (hook propio), para no subir pruebas rotas | .claude/settings.json o scripts/subir.sh | script scripts/subir.sh falla si pytest falla y no hace push | pendiente |
+| N7.3 | Cada mensaje nuevo del usuario crea su petición y sus tareas aquí (no solo en el chat) | CLAUDE.md, scraper/tareas.py | comprobación peticiones_registradas (P9) y tareas_con_valida | pendiente |

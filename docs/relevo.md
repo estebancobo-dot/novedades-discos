@@ -16,6 +16,9 @@
 - Cuando acabe llega un aviso de la PR #30: entonces `git fetch` + merge de la rama, `python -m scraper.web`, `python -m pytest -q`, `node tests/e2e/web.mjs site`,
   `python -m scraper.validar --puerta`, subir, y comprobar la web real con `URL_WEB=https://estebancobo-dot.github.io/novedades-discos/ node tests/e2e/vivo.mjs`.
 
+## Lista detallada de tareas
+`docs/tareas.md` (se escribe con `python -m scraper.tareas` desde `data/tareas.yaml`): 53 tareas, cada una con qué cambia, dónde y cómo se comprueba sola. Al hacer una: cambiar su `estado` y comprobar que su `valida` pasa.
+
 ## Qué sigue (pasos N1–N6 en `data/plan_cierre.yaml`; detalle en `docs/plan.md`, bloque N)
 1. Cuando acabe la carga: fusionar a `main`, mirar R6, R44, R13.
 2. N1 separar datos y web (rama `datos` aparte + publicación con cola propia). Hoy chocan: es lo que más molesta al usuario.

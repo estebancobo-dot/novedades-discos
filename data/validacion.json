@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06T16:44:12+00:00",
+ "fecha": "2026-12-06T17:22:32+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -25,7 +25,7 @@
    "ok": 1
   },
   "proceso": {
-   "sin_comprobar": 2
+   "sin_comprobar": 3
   },
   "procesos": {
    "ok": 20
@@ -1709,6 +1709,12 @@
    "capa": "web",
    "texto": "«Elige tu servicio» de escucha: el botón principal lleva al servicio preferido (Q085)",
    "comprobaciones": []
+  },
+  "N7": {
+   "estado": "sin_comprobar",
+   "capa": "proceso",
+   "texto": "Proceso sano: pruebas estables en GitHub y nada se sube con pruebas rotas; cada mensaje del usuario genera su petición y sus tareas (data/tareas.yaml)",
+   "comprobaciones": []
   }
  },
  "comprobaciones": {
@@ -2115,7 +2121,7 @@
   },
   "pruebas_existentes": {
    "estado": "ok",
-   "valor": 162,
+   "valor": 163,
    "detalle": "pruebas unitarias y de extremo a extremo",
    "ejemplos": []
   },
@@ -2521,7 +2527,7 @@
   "ok": 197,
   "aviso": 2,
   "sin_datos": 1,
-  "sin_comprobar": 7
+  "sin_comprobar": 8
  },
  "peticiones": {
   "total": 95,
