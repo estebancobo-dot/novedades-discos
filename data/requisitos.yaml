@@ -19,7 +19,9 @@ fases:
   W8: [U1, U2, U3, U4, U5, U6, U7, U8, U9, U10, R39, B6, E5, E10, I5, I6, E11, E12]
   W9: [X1, X2, X3, X4, X5, X6, X7, X8, X9]          # navegación y usabilidad (docs/ux-navegacion.md, 4-dic)
   W10: [X10, X11, X12, X13, X14, R42, C21]          # móvil Android y discos conocidos primero (peticiones del 4-dic)
-  W11: [X15, X16, X17, X18, X19]                              # quejas del 5-dic: idioma, portadas equivocadas y «Limpiar»
+  W11: [X15, X16, X17, X18, X19]
+  W12: [X20, P7]
+  W12: [X20]                              # quejas del 5-dic: idioma, portadas equivocadas y «Limpiar»
 requisitos:
 - id: R1
   texto: Web de novedades de country/americana/folk y hard rock/AOR
@@ -180,7 +182,7 @@ requisitos:
   texto: Spotify, Tidal
   origen: docs/requisitos.md
   capa: fuentes
-  comprobaciones: []
+  comprobaciones: [respuesta_r25]
 - id: R26
   texto: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces
   origen: docs/requisitos.md
@@ -237,7 +239,7 @@ requisitos:
   texto: Plan corto y OK antes de programar; un commit por fase
   origen: docs/requisitos.md
   capa: procesos
-  comprobaciones: []
+  comprobaciones: [plan_y_commits_de_fase]
 - id: R35
   texto: Action semanal
   origen: docs/requisitos.md
@@ -306,7 +308,7 @@ requisitos:
   texto: Preguntas y explicaciones no técnicas
   origen: docs/requisitos.md
   capa: procesos
-  comprobaciones: []
+  comprobaciones: [sin_jerga]
 - id: M6
   texto: 'Fuentes de r/Music: Pause & Play, Hello Weimar Republic, Bandcamp Daily, Metacritic, AllMusic, AOTY'
   origen: docs/requisitos.md
@@ -317,12 +319,12 @@ requisitos:
   texto: 'Repos: albumoftheyearapi, album-of-the-year-analysis, topic "allmusic", radares de Spotify (robbyrussell, PaulMcInnis, dttncl, MusicReleases)'
   origen: docs/requisitos.md
   capa: fuentes
-  comprobaciones: []
+  comprobaciones: [respuesta_m7]
 - id: M8
   texto: 'Fuentes de agenda-conciertos: Wikipedia, Wikidata, Discogs, MusicBrainz, Last.fm, ReccoBeats, Wikimedia Commons'
   origen: docs/requisitos.md
   capa: fuentes
-  comprobaciones: []
+  comprobaciones: [respuesta_m8]
 - id: M9
   texto: Pruebas de concepto saltándose Cloudflare
   origen: docs/requisitos.md
@@ -333,7 +335,7 @@ requisitos:
   texto: ¿Tidal tiene API gratis?
   origen: docs/requisitos.md
   capa: fuentes
-  comprobaciones: []
+  comprobaciones: [respuesta_m10]
 - id: M11
   texto: New Music Tracker
   origen: docs/requisitos.md
@@ -1181,3 +1183,10 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X19
+- id: X20
+  texto: 'Cada disco dice cuánto se fía uno de su fecha (alta, media o baja según cuántas pruebas coinciden) y la ficha lo muestra'
+  origen: data/requisitos-web.md (P7)
+  capa: web
+  comprobaciones:
+  - web:X20
+  - pruebas_por_fuente

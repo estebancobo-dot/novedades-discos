@@ -1212,7 +1212,7 @@ async function abrirFicha(id) {
   const subs = d.subgeneros.map(s => `<button class="chip" data-filtro-sub="${esc(s)}" title="${esc(t("ficha.ver_sub", { nombre: nombreSub(s) }))}">${esc(nombreSub(s))}</button>`).join(" ");
   const descs = d.subgeneros.filter(s => tx(SUB[s], "descripcion")).map(s => `<p class="sub-desc"><b>${esc(nombreSub(s))}:</b> ${esc(tx(SUB[s], "descripcion"))}</p>`).join("");
   const fuentes = d.fuentes.map(f => `<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nombre)}</a>
-      <span class="aviso">${f.fecha ? fechaLarga(f.fecha) : ""}</span></li>`).join("");
+      <span class="aviso">${f.fecha ? fechaLarga(f.fecha) : ""}${f.coincide === false ? " · " + t("ficha.fecha_distinta") : ""}</span></li>`).join("");
   const q = enc(`${d.artista} ${d.titulo}`);
   const otras = `<a class="busqueda" href="https://www.albumoftheyear.org/search/albums/?q=${q}" target="_blank" rel="noopener">Album of the Year</a>
     <a class="busqueda" href="https://www.metacritic.com/search/${enc(d.titulo)}/" target="_blank" rel="noopener">Metacritic</a>
@@ -1272,6 +1272,7 @@ async function abrirFicha(id) {
         <div class="portada">${portadaHTML(x, false, "112px")}</div><span class="m-titulo">${esc(x.titulo)}</span><span class="m-fecha">${fechaLarga(x.fecha, x.fecha_exacta)}</span></button></li>`).join("")}</ul>` : ""}
       <h3>${t("ficha.ver_nota_en")}</h3><div class="enlaces">${otras}</div>
       <h3>${t("ficha.aparece_en")}</h3><ul class="f-lista">${fuentes}</ul>
+      ${d.confianza ? `<p class="aviso confianza" data-confianza="${esc(d.confianza)}">${t("ficha.confianza." + d.confianza, { n: d.confianza_n })}</p>` : ""}
       ${d.enlaces?.musicbrainz ? `<p class="aviso"><a href="${esc(d.enlaces.musicbrainz)}" target="_blank" rel="noopener">${t("ficha.musicbrainz")}</a></p>` : ""}
       ${d.idioma ? "" : `<p class="aviso">${t("ficha.idioma_sin_verificar")}</p>`}
     </div>`;

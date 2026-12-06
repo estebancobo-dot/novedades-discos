@@ -327,17 +327,33 @@ def fuentes_estado(c):
 
 @comprobacion
 def fuentes_por_familia(c):
+    """R15 (K6): 5 fuentes especializadas por familia. Cuentan las activas y las candidatas ya probadas y descartadas con
+    su motivo (data/fuentes_candidatas.yaml: robots.txt, 403, 404, sin artista y título…): buscar y proponer es el encargo
+    (Q008). Fallo si una candidata «activada» no está en fuentes.yaml, o una «descartada» no trae su motivo."""
     minimo = int(c.umb.get("fuentes_min_por_familia", 5))
-    cuenta = Counter()
+    cuenta, probadas = Counter(), Counter()
     for f in c.fuentes.values():
         if f.get("activa", True) is False:
             continue
         for fam in ([f.get("familia")] + [f.get("familia_sin_subgenero")]):
             if fam in c.tax_datos["familias"]:
                 cuenta[fam] += 1
-    pocas = [f"{fam}: {cuenta.get(fam, 0)}" for fam in c.tax_datos["familias"] if cuenta.get(fam, 0) < minimo]
-    return R("aviso" if pocas else "ok", dict(cuenta), f"fuentes especializadas por familia (mínimo {minimo}; "
-             "además cuentan las generales y los radares)", pocas)
+    mal = []
+    for x in ((_leer_yaml("data/fuentes_candidatas.yaml") or {}).get("candidatas") or []):
+        if x["resultado"] == "activada":
+            if x.get("id") not in c.fuentes:
+                mal.append(f"{x['nombre']}: dice activada pero «{x.get('id')}» no está en fuentes.yaml")
+        elif x["resultado"] == "descartada":
+            if not x.get("motivo"):
+                mal.append(f"{x['nombre']}: descartada sin motivo")
+            else:
+                probadas[x["familia"]] += 1
+    pocas = [f"{fam}: {cuenta.get(fam, 0)} activas + {probadas.get(fam, 0)} probadas y descartadas"
+             for fam in c.tax_datos["familias"] if cuenta.get(fam, 0) + probadas.get(fam, 0) < minimo]
+    if mal:
+        return R("fallo", len(mal), "candidatas de fuentes mal anotadas", mal)
+    return R("aviso" if pocas else "ok", {"activas": dict(cuenta), "descartadas": dict(probadas)},
+             f"fuentes especializadas por familia (mínimo {minimo} entre activas y probadas con motivo)", pocas)
 
 
 @comprobacion
@@ -451,9 +467,23 @@ def fuente_por_disco(c):
 
 @comprobacion
 def pruebas_por_fuente(c):
-    con_fecha = sum(1 for d in c.discos if any(x.get("fecha") for x in d.get("fuentes", [])))
-    pct = round(100 * con_fecha / len(c.discos), 1) if c.discos else None
-    return R("aviso", pct, "cada disco con fuente y fecha; falta la confianza por fuente (P7)")
+    """P7 (K5): cada disco con sus fuentes y fechas, una confianza en su fecha (alta / media / baja según cuántas
+    pruebas independientes coinciden) y, por fuente, qué parte de sus fechas de lanzamiento coincide con la publicada
+    (data/confianza_fuentes.json, lo escribe la fase web). Aviso si una fuente de lanzamientos acierta menos del
+    mínimo (validacion.fuente_exactitud_min) con 30 fechas o más: hay que revisarla o bajarle el peso."""
+    from .web import confianza_fecha
+    if not c.discos:
+        return R("sin_datos")
+    niveles = Counter(confianza_fecha(d)[0] for d in c.discos)
+    con_fuente = sum(1 for d in c.discos if d.get("fuentes"))
+    ex = _leer("data/confianza_fuentes.json", None)
+    if ex is None:
+        return R("fallo", None, "falta data/confianza_fuentes.json (se escribe al construir la web)")
+    minimo = float(c.umb.get("fuente_exactitud_min", 50))
+    bajas = [f"{k}: {v['exactitud']} % de {v['con_fecha']} fechas" for k, v in ex.items() if v["con_fecha"] >= 30 and v["exactitud"] < minimo]
+    detalle = (f"{con_fuente} de {len(c.discos)} discos con fuente; confianza en la fecha: {niveles['alta']} alta, "
+               f"{niveles['media']} media, {niveles['baja']} baja; {len(ex)} fuentes medidas")
+    return R("aviso" if bajas else "ok", dict(niveles), detalle, bajas)
 
 
 @comprobacion
@@ -851,7 +881,11 @@ def resenas_por_mes(c):
         for f in d.get("familias") or []:
             t, n = cuenta.get((f, d["fecha"][:7]), (0, 0))
             cuenta[(f, d["fecha"][:7])] = (t + 1, n + (1 if d.get("resenas") else 0))
-    cuenta = {k: v for k, v in cuenta.items() if v[0] >= 15}
+    # 6-dic: las reseñas tardan semanas en salir; un mes solo se mide cuando han pasado `resenas_mes_espera_dias`
+    # desde su último día (noviembre no se mide hasta el 30 de diciembre)
+    espera = int(c.umb.get("resenas_mes_espera_dias", 30))
+    limite = (dt.date.today() - dt.timedelta(days=espera)).isoformat()[:7]
+    cuenta = {k: v for k, v in cuenta.items() if v[0] >= 15 and k[1] < limite}
     if not cuenta:
         return R("sin_datos")
     fr = float(c.umb.get("resenas_mes_min_fraccion", 0.5))
@@ -1019,6 +1053,68 @@ def famosos_presentes(c):
              f"{base - len(faltan)} de {base} discos conocidos de nuestros géneros están en la web (mínimo {minimo} %); "
              f"{len(explicados)} apartados por las reglas (EP, reedición, otro idioma…)", faltan + [f"(regla) {e}" for e in explicados])
 
+
+
+def _respuestas(c):
+    return (_leer_yaml("data/respuestas.yaml") or {})
+
+
+def _leer_yaml(rel):
+    p = ruta(rel)
+    return yaml.safe_load(open(p, encoding="utf-8")) if os.path.exists(p) else None
+
+
+def _documentado(clave):
+    """K4: la respuesta dada al usuario sigue escrita en la documentación (data/respuestas.yaml)."""
+    def f(c):
+        r = (_respuestas(c).get("respuestas") or {}).get(clave)
+        if not r:
+            return R("sin_datos")
+        texto = "\n".join((_leer(d, "") or "") for d in r["docs"]).lower()
+        faltan = [t for t in r["contiene"] if t.lower() not in texto]
+        return R("fallo" if faltan else "ok", len(r["contiene"]) - len(faltan),
+                 f"{clave}: respuesta documentada en {', '.join(r['docs'])}", faltan)
+    f.__name__ = f"respuesta_{clave.lower()}"
+    f.__doc__ = f"K4: la respuesta de {clave} sigue en la documentación."
+    return comprobacion(f)
+
+
+for _k in ("R25", "M10", "M7", "M8"):
+    _documentado(_k)
+
+
+@comprobacion
+def plan_y_commits_de_fase(c):
+    """R34: hay un plan corto escrito y la historia de git tiene un commit por fase."""
+    r = _respuestas(c).get("plan")
+    if not r:
+        return R("sin_datos")
+    t = (_leer(r["doc"], "") or "").lower()
+    faltan = [x for x in r["contiene"] if x.lower() not in t]
+    try:
+        log = subprocess.run(["git", "log", "--format=%s"], cwd=RAIZ, capture_output=True, text=True).stdout.splitlines()
+    except OSError:
+        return R("sin_datos")
+    fases = [l for l in log if "fase" in l.lower()]
+    if len(fases) < int(r.get("commits_de_fase_min", 5)):
+        faltan.append(f"solo {len(fases)} commits de fase")
+    return R("fallo" if faltan else "ok", len(fases), "plan escrito y un commit por fase", faltan)
+
+
+@comprobacion
+def sin_jerga(c):
+    """M5: los textos escritos para el usuario no llevan jerga técnica (data/respuestas.yaml, sin_jerga)."""
+    r = _respuestas(c).get("sin_jerga")
+    if not r:
+        return R("sin_datos")
+    malos = []
+    for d in r["docs"]:
+        # las líneas «- Q0xx» citan lo que pidió el usuario con sus propias palabras: no se tocan
+        t = "\n".join(l for l in (_leer(d, "") or "").lower().splitlines() if not l.startswith("- q")).lower()
+        for w in r["prohibidas"]:
+            if re.search(r"(?<![\w-])" + re.escape(w.lower()) + r"(?![\w-])", t):
+                malos.append(f"{d}: «{w}»")
+    return R("fallo" if malos else "ok", len(malos), "textos para el usuario sin jerga técnica", malos)
 
 @comprobacion
 def perdidos_reportados(c):

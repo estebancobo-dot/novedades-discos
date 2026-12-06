@@ -63,7 +63,7 @@ def texto_estado(val: dict, pipeline: dict | None, plan: dict, fases_orden: list
         L.append(f"- Nada. Último proceso de datos terminado el {fin[:16].replace('T', ' ') or '—'} UTC. "
                  "El siguiente, solo: el sábado (y cada día de madrugada se retoma lo que quede a medias).")
     L += ["", "## Qué falta para terminar", "",
-          "Un paso está hecho cuando todos sus requisitos están en verde. Los días son estimación (`data/plan_cierre.yaml`).", "",
+          "Un paso está hecho cuando todos sus requisitos están en verde. Los días son estimación.", "",
           "| Paso | Qué | Estado | Requisitos que faltan | Días |", "|---|---|---|---|---:|"]
     quedan = quedan_opc = 0.0
     for p in plan.get("pasos") or []:
