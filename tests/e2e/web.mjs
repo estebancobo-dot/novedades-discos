@@ -627,6 +627,23 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
       return a ? { color: getComputedStyle(a).color, marca: getComputedStyle(a, '::before').content, otro: b ? getComputedStyle(b).color : null, resto: getComputedStyle(document.body).color } : null; });
     comprobar(!!r && r.marca !== 'none' && r.marca !== 'normal' && r.color !== r.resto && (!r.otro || r.otro !== r.color), `discografía: el disco reseñado tiene color propio (${r && r.color}) y marca (${r && r.marca}), distinto del no reseñado (${r && r.otro})`, 'X24');
   } else aceptacion(false, 'discografía con discos reseñados (aún sin datos de artistas)', 'X24');
+  // X31/X32: la discografía se filtra por tipo y se ordena (nuevo, antiguo, nota)
+  const clase = x => { const s = x.sec || []; return s.includes('Live') ? 'directo' : s.includes('Compilation') ? 'recopilatorio' : x.tipo === 'EP' ? 'ep' : s.length ? 'otro' : 'album'; };
+  const artTipos = archivosArt.find(x => x.artistas.length === 1 && new Set(x.artistas[0].discografia.map(clase)).size >= 2 && x.artistas[0].discografia.length >= 4);
+  if (artTipos) {
+    const dg = artTipos.artistas[0].discografia, tipoPrueba = [...new Set(dg.map(clase))].find(k => k === 'ep' || k === 'album') || clase(dg[0]);
+    await p.goto(`${BASE}?artista=${encodeURIComponent(artTipos.nombre)}`, { waitUntil: 'domcontentloaded' });
+    await p.waitForSelector('[data-disco-tipo]', { timeout: 15000 }).catch(() => {});
+    await p.click(`[data-disco-tipo="${tipoPrueba}"]`);
+    const r = await p.evaluate(() => ({ clases: [...document.querySelectorAll('.discografia li')].map(l => l.dataset.clase), n: +document.querySelector('[data-disco-n]').textContent }));
+    const esperado = dg.filter(x => clase(x) === tipoPrueba).length;
+    comprobar(r.clases.length > 0 && r.clases.every(c => c === tipoPrueba) && r.n === esperado, `discografía: el filtro «${tipoPrueba}» deja solo ese tipo y el contador (${r.n}) es el real (${esperado})`, 'X31');
+    await p.click('[data-disco-tipo="todos"]');
+    const anios = async () => p.evaluate(() => [...document.querySelectorAll('.discografia .d-anio')].map(e => parseInt(e.textContent, 10) || 0));
+    await p.selectOption('[data-disco-orden]', 'antiguo'); const asc = await anios();
+    await p.selectOption('[data-disco-orden]', 'nuevo'); const desc = await anios();
+    comprobar(asc.length > 1 && asc.every((v, i) => i === 0 || asc[i - 1] <= v) && desc.every((v, i) => i === 0 || desc[i - 1] >= v), `discografía: «más antiguo» (${asc.slice(0, 4)}) sube y «más nuevo» (${desc.slice(0, 4)}) baja`, 'X32');
+  } else { aceptacion(false, 'discografía con varios tipos (sin datos de artistas)', 'X31'); aceptacion(false, 'discografía ordenable (sin datos)', 'X32'); }
   const varios = archivosArt.find(x => x.artistas.length > 1);
   if (varios) {
     await p.goto(`${BASE}?artista=${encodeURIComponent(varios.nombre)}`, { waitUntil: 'networkidle' });

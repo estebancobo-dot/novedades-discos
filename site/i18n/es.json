@@ -267,5 +267,14 @@
   "leyenda.destacado": "Nota media de 8 o más, o 3 reseñas o más. Se puede filtrar en Filtros.",
   "leyenda.tipo": "No es un disco de estudio (en directo, recopilatorio…).",
   "leyenda.lista": "Está en Mi lista.",
-  "comun.cerrar": "Cerrar"
+  "comun.cerrar": "Cerrar",
+  "dtipo.todos": "Todos",
+  "dtipo.album": "Álbumes",
+  "dtipo.ep": "EP",
+  "dtipo.directo": "Directos",
+  "dtipo.recopilatorio": "Recopilatorios",
+  "dorden.etiqueta": "Orden",
+  "dorden.nuevo": "Más nuevo",
+  "dorden.antiguo": "Más antiguo",
+  "dorden.nota": "Mejor nota"
 }

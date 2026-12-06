@@ -20,9 +20,9 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
-| web | 127 | 0 | 0 | 0 | 5 |
+| web | 129 | 0 | 0 | 0 | 5 |
 
-**Total: 208 requisitos** · cumplen 197 · aviso 2 · no cumplen 0 · sin datos 1 · sin comprobación 8
+**Total: 210 requisitos** · cumplen 199 · aviso 2 · no cumplen 0 · sin datos 1 · sin comprobación 8
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -54,7 +54,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**95 peticiones** sacadas del chat · cumplidas 88 · pendientes 6 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
+**96 peticiones** sacadas del chat · cumplidas 88 · pendientes 7 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
 
 | Petición | Mensaje | Qué pediste | Estado | Requisitos que faltan |
 |---|---:|---|---|---|
@@ -64,6 +64,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q058 | 76 | Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) | 🔴 pendiente | R13 |
 | Q061 | 80 | ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensi | 🔴 pendiente | R44 |
 | Q095 | 143 | ¿Está todo apuntado de verdad en el plan y la agenda? (con capturas: la carga de 2025 a medias y el uso del pl | 🔴 pendiente | N1, N2, N3, N4, N5, N6 |
+| Q096 | 144 | Que el relevo entre sesiones funcione (no quiere cambiar de sesión) y que haya un plan detallado a bajo nivel  | 🔴 pendiente | N7 |
 | Q025 | 10 | Pruebas de concepto saltándose Cloudflare con otras apps | ⛔ rechazada | La regla del propio usuario (mensaje 1 y CLAUDE.md) es no saltarse captchas ni b |
 | Q001 | 1 | Web de novedades de country/americana/folk y hard rock/AOR, solo discos en inglés | 🟢 cumplida | — |
 | Q002 | 1 | Mejor que el mercado frente a AOTY y la prensa: más discos, antes y con el subgénero correcto; si no, decirlo | 🟢 cumplida | — |
@@ -171,7 +172,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W9 | 🟢 9 de 9 | — |
 | W10 | 🟢 7 de 7 | — |
 | W11 | 🟢 5 de 5 | — |
-| W12 | 🟢 12 de 12 | — |
+| W12 | 🟢 14 de 14 | — |
 
 ## Todos los requisitos
 
@@ -385,3 +386,5 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | N5 | Página de géneros con descripción y número de discos; «Under the radar» (RYM, AOTY; Q090–Q | web | ⚫ sin comprobación automática |
 | N6 | «Elige tu servicio» de escucha: el botón principal lleva al servicio preferido (Q085) | web | ⚫ sin comprobación automática |
 | N7 | Proceso sano: pruebas estables en GitHub y nada se sube con pruebas rotas; cada mensaje de | proceso | ⚫ sin comprobación automática |
+| X31 | En la página del artista, la discografía se puede filtrar por tipo (álbumes, EP, directos, | web | 🟢 cumple |
+| X32 | En la página del artista, la discografía se puede ordenar por más nuevo, más antiguo y mej | web | 🟢 cumple |

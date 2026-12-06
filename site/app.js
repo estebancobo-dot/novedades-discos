@@ -659,12 +659,37 @@ function tipoDisco(x) {
   return sec.includes("Live") ? t("tipo.directo") : sec.includes("Compilation") ? t("tipo.recopilatorio")
     : x.tipo === "EP" ? "EP" : sec.length ? esc(sec[0]) : t("ficha.album");
 }
+// X31–X33: la discografía se filtra por tipo y se ordena. En los datos de MusicBrainz solo hay Álbum y EP (los singles no se piden),
+// con «Live», «Compilation»… como secundarios; por eso no hay filtro de singles.
+function claseDisco(x) {
+  const sec = x.sec || [];
+  return sec.includes("Live") ? "directo" : sec.includes("Compilation") ? "recopilatorio" : x.tipo === "EP" ? "ep" : sec.length ? "otro" : "album";
+}
+const TIPOS_DISCO = ["todos", "album", "ep", "directo", "recopilatorio"];
+function ordenarDiscografia(ds, orden) {
+  const nota = x => { const d = x.id ? POR_ID[x.id] : null; return d && d.nota != null ? d.nota : -1; };
+  const anio = x => parseInt(x.a, 10) || 0;
+  const r = [...ds];
+  if (orden === "antiguo") r.sort((a, b) => anio(a) - anio(b));
+  else if (orden === "nota") r.sort((a, b) => nota(b) - nota(a) || anio(b) - anio(a));
+  else r.sort((a, b) => anio(b) - anio(a));
+  return r;
+}
 function htmlDiscografia(a, id) {
-  const ds = a.discografia || [];
-  if (!ds.length) return "";
+  const todos = a.discografia || [];
+  if (!todos.length) return "";
+  const tipo = TIPOS_DISCO.includes(estado.discoTipo) ? estado.discoTipo : "todos", orden = estado.discoOrden || "nuevo";
+  const hay = new Set(todos.map(claseDisco));
+  const ds = ordenarDiscografia(tipo === "todos" ? todos : todos.filter(x => claseDisco(x) === tipo), orden);
   const n = estado.discografiaEntera === id ? ds.length : 12;
-  return `<section class="bloque" data-seccion="discografia"><h2><span>${t("artista.discografia")}</span><span>${ds.length}</span></h2>
-    <ol class="discografia">${ds.slice(0, n).map(x => `<li${x.id ? ' class="nuestro"' : ""}><span class="d-anio">${x.a || "—"}</span>
+  const controles = hay.size > 1 || todos.length > 1 ? `<div class="d-controles">
+    <div class="chips">${TIPOS_DISCO.filter(k => k === "todos" || hay.has(k)).map(k =>
+      `<button class="chip chip-sm${k === tipo ? " activo" : ""}" data-disco-tipo="${k}">${t("dtipo." + k)}</button>`).join("")}</div>
+    <label class="d-orden">${t("dorden.etiqueta")} <select data-disco-orden>${["nuevo", "antiguo", "nota"].map(k =>
+      `<option value="${k}"${k === orden ? " selected" : ""}>${t("dorden." + k)}</option>`).join("")}</select></label></div>` : "";
+  return `<section class="bloque" data-seccion="discografia"><h2><span>${t("artista.discografia")}</span><span data-disco-n>${ds.length}</span></h2>
+    ${controles}
+    <ol class="discografia">${ds.slice(0, n).map(x => `<li${x.id ? ' class="nuestro"' : ""} data-clase="${claseDisco(x)}"><span class="d-anio">${x.a || "—"}</span>
       ${x.id ? `<button class="enlace-filtro abre-ficha" data-id="${esc(x.id)}">${esc(x.t)}</button>` : `<span class="d-titulo">${esc(x.t)}</span>`}
       <span class="d-tipo">${tipoDisco(x)}</span></li>`).join("")}</ol>
     ${ds.length > n ? `<button class="mas" data-discografia="${esc(id)}">${t("artista.discografia_entera", { n: ds.length })}</button>` : ""}
@@ -714,6 +739,8 @@ function pintarArtista(lista, main) {
   main.innerHTML = html; pintarMeses();
   main.querySelectorAll(".artista-cab [data-filtro-sub]").forEach(b => { b.onclick = () => {
     Object.assign(estado, { artista: "", subs: new Set([b.dataset.filtroSub]), desde: "", tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); }; });
+  main.querySelectorAll("[data-disco-tipo]").forEach(b => { b.onclick = () => { estado.discoTipo = b.dataset.discoTipo; pintar(); }; });
+  main.querySelectorAll("[data-disco-orden]").forEach(s => { s.onchange = () => { estado.discoOrden = s.value; pintar(); }; });
   main.querySelectorAll("[data-discografia]").forEach(b => { b.onclick = () => { estado.discografiaEntera = b.dataset.discografia; pintar(); }; });
 }
 

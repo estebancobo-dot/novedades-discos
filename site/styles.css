@@ -709,3 +709,7 @@ dialog.leyenda .interes i { width: 8px; height: 8px; }
 .lista-anual summary span { color: var(--tinta-suave); font-size: 13px; white-space: nowrap; }
 .lista-anual ol { margin: 6px 0 4px; padding-left: 26px; }
 .lista-anual li { padding: 3px 0; }
+
+.d-controles { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; margin: 4px 0 10px; }
+.d-orden { font-size: 13px; color: var(--tinta-suave); display: flex; gap: 6px; align-items: center; }
+.d-orden select { font: inherit; padding: 4px 6px; border-radius: 8px; border: 1px solid var(--linea); background: var(--fondo-2, transparent); color: inherit; }
