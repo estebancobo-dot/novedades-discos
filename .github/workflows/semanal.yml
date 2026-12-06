@@ -63,13 +63,18 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # El proceso se para solo a los 320 min (antes del límite de 340): así el paso termina con normalidad, se guarda la
+          # memoria de páginas leídas y la ejecución diaria reanuda. (6-dic: GitHub lo cortó a mitad, la memoria no se guardó
+          # y se perdieron 5 h 40 min de trabajo.)
+          LIMITE="timeout -s TERM 320m"
           if [ "$EVENTO" = "schedule" ] && [ "$CRON" = "47 4 * * *" ]; then
-            python -m scraper.pipeline --solo-reanudar --git
+            ORDEN="python -m scraper.pipeline --solo-reanudar --git"
           elif [ "$MODO" = "completa" ]; then
-            python -m scraper.pipeline --git
+            ORDEN="python -m scraper.pipeline --git"
           else
-            python -m scraper.pipeline --incremental --git
+            ORDEN="python -m scraper.pipeline --incremental --git"
           fi
+          $LIMITE $ORDEN || { c=$?; if [ $c -eq 124 ]; then echo "::warning::Parado a los 320 min a propósito: se reanuda en la ejecución diaria."; else exit $c; fi; }
       # ---- Etiquetas que Wikidata no resolvió: Claude Code con el plan Pro (sin API de pago) ----
       # Solo si existe el secreto CLAUDE_CODE_OAUTH_TOKEN (se genera con `claude setup-token`) y
       # quedan etiquetas pendientes. Claude solo lee la lista y escribe un JSON de respuestas; el

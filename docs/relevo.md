@@ -30,3 +30,7 @@
 - IDs de requisitos: no reutilizar (L1–L6 son del idioma; los nuevos son N1–N6). Hay prueba de claves repetidas.
 - `X25`/`X26` en `tests/e2e/web.mjs` pueden ser inestables en GitHub: si falla solo ahí, hacerlas robustas, no saltarlas.
 - Un commit con pruebas rotas se sube igual si encadeno `&&` mal: comprobar `pytest` antes de `git push`.
+
+## 6-dic noche: la carga de 2025 se cortó a los 340 min sin guardar nada
+Causa: GitHub la cortó a mitad de fase y la memoria de páginas (`data/cache/http`) no se pudo guardar («file changed as we read it»).
+Arreglo (N7.4): el paso usa `timeout 320m` y acepta el código 124; la reanudación diaria (04:47 UTC) sigue donde quedó. Relanzada después.
