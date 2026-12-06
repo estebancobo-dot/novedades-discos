@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06T19:04:43+00:00",
+ "fecha": "2026-12-06T19:20:58+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -40,7 +40,7 @@
    "ok": 5
   },
   "web": {
-   "ok": 131,
+   "ok": 132,
    "sin_comprobar": 5
   }
  },
@@ -1747,6 +1747,14 @@
    "comprobaciones": [
     "web:X35"
    ]
+  },
+  "X38": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "Hay una pantalla «Géneros» con todos los subgéneros de nuestra clasificación, cada uno con su número real de discos y su descripción; al tocar uno se ve la lista con ese mismo número",
+   "comprobaciones": [
+    "web:X38"
+   ]
   }
  },
  "comprobaciones": {
@@ -1881,7 +1889,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: le falta synthwave; falta la familia synthdark",
-    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
+    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
     "Art d’Ecco – Scheele's Green: le falta glam-sleaze",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -2177,7 +2185,7 @@
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 246,
+   "valor": 249,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
@@ -2549,14 +2557,14 @@
    "lista": true
   },
   "W12": {
-   "total": 16,
-   "ok": 16,
+   "total": 17,
+   "ok": 17,
    "faltan": [],
    "lista": true
   }
  },
  "totales": {
-  "ok": 201,
+  "ok": 202,
   "aviso": 2,
   "sin_datos": 1,
   "sin_comprobar": 8

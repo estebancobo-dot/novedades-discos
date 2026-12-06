@@ -720,3 +720,13 @@ dialog.leyenda .interes i { width: 8px; height: 8px; }
 .discografia .d-nota { justify-self: end; }
 
 .f-puesto { margin: 2px 0 6px; font-size: 14px; font-weight: 600; }
+
+/* N5.1: pantalla de géneros */
+.f-generos { margin-left: 4px; }
+.g-intro { margin: 4px 0 8px; font-size: 14px; opacity: .75; }
+.generos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.genero { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; text-align: left; padding: 10px 12px; border: 1px solid #8884; border-radius: 10px; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+.genero:hover { border-color: currentColor; }
+.g-nombre { font-weight: 600; }
+.g-n { font-variant-numeric: tabular-nums; opacity: .7; }
+.g-desc { grid-column: 1 / -1; font-size: 12.5px; opacity: .75; }

@@ -20,9 +20,9 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
-| web | 131 | 0 | 0 | 0 | 5 |
+| web | 132 | 0 | 0 | 0 | 5 |
 
-**Total: 212 requisitos** · cumplen 201 · aviso 2 · no cumplen 0 · sin datos 1 · sin comprobación 8
+**Total: 213 requisitos** · cumplen 202 · aviso 2 · no cumplen 0 · sin datos 1 · sin comprobación 8
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -173,7 +173,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W9 | 🟢 9 de 9 | — |
 | W10 | 🟢 7 de 7 | — |
 | W11 | 🟢 5 de 5 | — |
-| W12 | 🟢 16 de 16 | — |
+| W12 | 🟢 17 de 17 | — |
 
 ## Todos los requisitos
 
@@ -391,3 +391,4 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X32 | En la página del artista, la discografía se puede ordenar por más nuevo, más antiguo y mej | web | 🟢 cumple |
 | X34 | Cada fila de la discografía lleva portada (o marcador), año y, en los discos que tenemos,  | web | 🟢 cumple |
 | X35 | La ficha dice el puesto del disco en «Lo mejor» de su año («Puesto n.º 3 de 2026»), igual  | web | 🟢 cumple |
+| X38 | Hay una pantalla «Géneros» con todos los subgéneros de nuestra clasificación, cada uno con | web | 🟢 cumple |

@@ -117,7 +117,7 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
 ## Siguiente paso
 
 **(6-dic noche) Hecho en local mientras corría la carga de 2025:** N4.2 filtro por tipo (X31), N4.3 orden (X32), N4.4 no aplica (sin singles en los datos),
-N4.5 fila con portada/año/reseñas/nota (X34), N4.6 puesto del año en la ficha (X35). Siguiente: N5.1 pantalla de géneros, luego el resto de `docs/tareas.md`.
+N4.5 fila con portada/año/reseñas/nota (X34), N4.6 puesto del año en la ficha (X35). N5.1 pantalla «Géneros» (X38: cada subgénero con su nº real; tocarlo filtra con el mismo nº; pestaña «Géneros» junto a las familias, `?generos=1`). Siguiente: N5.2 (`?genero=` y migas), luego el resto de `docs/tareas.md`.
 Lección: una prueba que cambia el tamaño de la ventana debe devolverlo como estaba (rompió la de escritorio).
 
 **Lista detallada: `docs/tareas.md` (53 tareas con su comprobación automática; fuente `data/tareas.yaml`).**

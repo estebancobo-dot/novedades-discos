@@ -277,5 +277,8 @@
   "dorden.nuevo": "Newest",
   "dorden.antiguo": "Oldest",
   "dorden.nota": "Best rated",
-  "ficha.puesto": "Ranked #{n} for {anio}"
+  "ficha.puesto": "Ranked #{n} for {anio}",
+  "generos.boton": "Genres",
+  "generos.titulo": "Genres",
+  "generos.intro": "Every genre on the site with its number of records. Tap one to see them."
 }
