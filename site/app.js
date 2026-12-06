@@ -1031,7 +1031,8 @@ function pintarPanel() {
 // ¿Hay algo que acote lo que se ve (búsqueda, familia, subgénero, sello, nota, país…)? Entonces se enseña una lista plana
 function hayBusqueda() {
   return !!(estado.q || estado.familia !== "todas" || estado.subs.size || estado.sello || estado.notaMin || estado.conResenas
-    || estado.misArtistas || estado.pais || estado.destacados);
+    || estado.misArtistas || estado.pais || estado.destacados
+    || estado.hasta || estado.desde !== restarMeses(HOY, 5));      // X23: también un rango de fechas («Este año», «Todas las fechas»)
 }
 
 function contarFiltros() {

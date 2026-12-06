@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06T10:14:51+00:00",
+ "fecha": "2026-12-06T11:07:10+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -37,8 +37,8 @@
    "ok": 5
   },
   "web": {
-   "ok": 121,
-   "sin_comprobar": 7
+   "ok": 124,
+   "sin_comprobar": 4
   }
  },
  "requisitos": {
@@ -1613,7 +1613,7 @@
    ]
   },
   "X23": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Cualquier filtro (también un rango de fechas, «Este año» o «Todas las fechas») termina en una lista de resultados con el número que dijo el botón «Ver N»; nunca vuelve a la portada con sus secciones",
    "comprobaciones": [
@@ -1621,7 +1621,7 @@
    ]
   },
   "X24": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "En la discografía de un artista, los discos que tenemos reseñados se distinguen a simple vista (color propio del enlace y una marca), no solo por la negrita",
    "comprobaciones": [
@@ -1629,7 +1629,7 @@
    ]
   },
   "X25": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Márgenes coherentes en escritorio: logo, buscador, pestañas, chips de fechas y contenido empiezan en la misma línea izquierda",
    "comprobaciones": [
@@ -1802,7 +1802,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: le falta synthwave; falta la familia synthdark",
-    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
+    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
     "Art d’Ecco – Scheele's Green: le falta glam-sleaze",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -2281,7 +2281,7 @@
   "peticiones_registradas": {
    "estado": "ok",
    "valor": 86,
-   "detalle": "86 peticiones de 125 mensajes; todas con requisito",
+   "detalle": "86 peticiones de 126 mensajes; todas con requisito",
    "ejemplos": []
   },
   "datos_al_dia": {
@@ -2470,17 +2470,17 @@
    "lista": true
   },
   "W12": {
-   "total": 6,
-   "ok": 6,
+   "total": 9,
+   "ok": 9,
    "faltan": [],
    "lista": true
   }
  },
  "totales": {
-  "ok": 191,
+  "ok": 194,
   "aviso": 2,
   "sin_datos": 1,
-  "sin_comprobar": 7
+  "sin_comprobar": 4
  },
  "peticiones": {
   "total": 86,
@@ -3086,9 +3086,6 @@
     "pide": "Análisis honesto y completo (qué queda del plan; usabilidad y funcional; cada pantalla revisada; carga lenta; filtros; filtros rápidos de fechas; márgenes; navegación confusa; estilo moderno; Tidal no abre la app; cómo se validó; discografía con los discos reseñados con otro color; imágenes lentas; texto y divisiones confusos; cómo funcionan las webs de referencia; dónde están los listados anuales completos; qué hacemos mejor, peor o igual)",
     "estado": "pendiente",
     "faltan": [
-     "X23",
-     "X24",
-     "X25",
      "X26",
      "X27",
      "X28"
@@ -3101,9 +3098,6 @@
     "estado": "pendiente",
     "faltan": [
      "X26",
-     "X23",
-     "X24",
-     "X25",
      "X27",
      "X28"
     ]
