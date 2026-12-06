@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-05T14:52:21+00:00",
+ "fecha": "2026-12-06T05:02:06+00:00",
  "referencias": {
   "metacritic": {
    "nombre": "Metacritic – All New Music by Release Date",
@@ -213,12 +213,8 @@
       "fantasyreveries"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "generos": [
-      "jazz",
-      "post-bop",
-      "third stream"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "descartado",
+     "motivo": "idioma nld"
     },
     {
      "artista": "wavves",
@@ -259,7 +255,8 @@
       "liveatbarbican"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "otro género (según la descripción de la fuente)"
     },
     {
      "artista": "jake bugg",
@@ -361,7 +358,7 @@
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
      "resultado": "descartado",
-     "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía"
+     "motivo": "otro género (según la descripción de la fuente)"
     },
     {
      "artista": "ane brun",
@@ -391,7 +388,8 @@
       "inendlessaweagony"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "otro género (según la descripción de la fuente)"
     },
     {
      "artista": "shygirl",
@@ -452,7 +450,8 @@
       "pirouette"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "otro género (según la descripción de la fuente)"
     },
     {
      "artista": "la roux",
@@ -513,8 +512,7 @@
       "whatsinbetween"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "descartado",
-     "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía"
+     "resultado": "en_web"
     },
     {
      "artista": "chuck roth",
@@ -554,17 +552,8 @@
       "anantaspiritofcoltrane"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "generos": [
-      "ambient",
-      "classical",
-      "contemporary jazz",
-      "electronic",
-      "hip hop",
-      "jazz",
-      "new age",
-      "pop"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "descartado",
+     "motivo": "otro género (según MusicBrainz: ambient, classical, contemporary jazz)"
     },
     {
      "artista": "exre",
@@ -624,12 +613,8 @@
       "nuzamrock"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "generos": [
-      "hip hop",
-      "r&b",
-      "soul"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "descartado",
+     "motivo": "otro género (según MusicBrainz: hip hop, r&b, soul)"
     },
     {
      "artista": "moses boyd",
@@ -732,7 +717,8 @@
       "itsastylesport"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "otro género (según la descripción de la fuente)"
     },
     {
      "artista": "fenne lily",
@@ -843,11 +829,8 @@
       "triumphsadness"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "generos": [
-      "r&b",
-      "soul"
-     ],
-     "resultado": "perdido"
+     "resultado": "descartado",
+     "motivo": "otro género (según MusicBrainz: r&b, soul, r&b)"
     },
     {
      "artista": "teenage fanclub",
@@ -868,7 +851,7 @@
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
      "resultado": "descartado",
-     "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía"
+     "motivo": "otro género (según la descripción de la fuente)"
     },
     {
      "artista": "imperial teen",
@@ -938,7 +921,8 @@
       "manfromfuture"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "otro género (según la descripción de la fuente)"
     },
     {
      "artista": "remi wolf",
@@ -958,7 +942,8 @@
       "creoleculture"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "otro género (según MusicBrainz: pop, soul, pop)"
     },
     {
      "artista": "jess williamson",
@@ -1070,7 +1055,8 @@
       "ruinitsnotjustmusic"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "otro género (según la descripción de la fuente)"
     },
     {
      "artista": "meshell ndegeocello",
@@ -1597,11 +1583,11 @@
    ],
    "resumen": {
     "sin_genero": 4,
-    "en_web": 114,
+    "en_web": 108,
     "no_es_nuevo": 7,
-    "descartado": 18,
-    "fuera_de_genero": 4,
-    "perdido": 4
+    "descartado": 28,
+    "fuera_de_genero": 1,
+    "perdido": 3
    }
   }
  }

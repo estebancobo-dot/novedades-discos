@@ -121,6 +121,21 @@ def descartes_con_resenas(c):
 
 
 @comprobacion
+def descartes_revisados_sin_publicar(c):
+    """Un disco cuyo descarte se revisó a mano y era correcto (data/revision_descartes.csv) no puede estar en la web
+    (nació del caso The Darkness – Crock of Hits, un recopilatorio publicado a pesar de la revisión)."""
+    p = ruta("data/revision_descartes.csv")
+    if not os.path.exists(p):
+        return R("sin_datos")
+    with open(p, encoding="utf-8", newline="") as f:
+        malos = {(clave_nombre(r["artista"]), clave_nombre(r["titulo"])): f"{r['artista']} – {r['titulo']} ({r['motivo_real']})"
+                 for r in csv.DictReader(f) if r.get("veredicto") == "descarte correcto"}
+    publicados = {(clave_nombre(d["artista"]), clave_nombre(d["titulo"])) for d in c.discos}
+    dentro = [v for k, v in malos.items() if k in publicados]
+    return R("fallo" if dentro else "ok", len(dentro), f"{len(malos)} descartes revisados a mano; los publicados son errores", dentro)
+
+
+@comprobacion
 def titulos_de_noticia(c):
     """R41: en la web solo hay discos. Fallo si pasa algo que la regla reglas.no_es_disco descarta; aviso con
     ejemplos si aparecen palabras de titular (validacion.titulos_sospechosos), para ampliar la regla."""

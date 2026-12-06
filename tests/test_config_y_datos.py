@@ -217,3 +217,10 @@ def test_rnb_solo_no_es_de_nuestros_generos():
     assert not es_de_nuestras_familias("Pop, R&B", tax, amb)
     assert es_de_nuestras_familias("Pop, R&B", tax)                 # sin la regla, sí contaba
     assert es_de_nuestras_familias("Blues rock, R&B", tax, amb)
+
+
+def test_etiquetas_que_no_son_genero_estan_configuradas():
+    from scraper.config import cargar_config
+    from scraper.util import normalizar
+    nog = {normalizar(x) for x in cargar_config()["reglas"]["etiquetas_no_genero"]}
+    assert "female vocals" in nog and "grunge" not in nog and "country" not in nog

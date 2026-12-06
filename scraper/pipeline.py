@@ -35,12 +35,13 @@ FASES = [
     ("clasificar_2", "scraper.clasificar", []),
     ("artistas", "scraper.artistas", []),       # origen y discografía (MusicBrainz) y popularidad (ListenBrainz)
     ("informe", "scraper.informe", []),
+    ("portadas", "scraper.portadas", []),       # copia a la web las portadas lentas de Cover Art Archive
     ("web", "scraper.web", []),
     ("referencias", "scraper.referencias", []),  # ¿perdemos discos? frente a referencias independientes
     ("validar", "scraper.validar", []),     # comprobación automática de todas las capas (docs/validacion.md)
 ]
 CADUCIDAD_DIAS = 3          # una ejecución a medias más antigua no se reanuda: se empieza otra
-GIT_RUTAS = ["data", "docs", "site/data", "site/rss", "site/cal"]
+GIT_RUTAS = ["data", "docs", "site/data", "site/rss", "site/cal", "site/img"]
 
 
 def ahora() -> str:
@@ -139,8 +140,10 @@ def main(args: list[str] | None = None) -> int:
             estado["fases"][nombre] = {"estado": "hecha", "nota": "módulo no disponible", "fin": ahora()}
             continue
         argv = [sys.executable, "-u", "-m", modulo, *extra]
-        if nombre == "recoger" and modo == "incremental":
-            argv.append("--incremental")
+        if nombre == "recoger":
+            # la completa también conserva lo recogido antes (--fusionar): fuentes como Heavy Harmonies solo enseñan lo
+            # añadido hace poco y, al releer de cero, los discos de meses atrás desaparecían (153 el 6-dic)
+            argv.append("--incremental" if modo == "incremental" else "--fusionar")
         print(f"== {nombre} ({ahora()})", flush=True)
         estado["fases"][nombre] = {"estado": "en_curso", "inicio": ahora()}
         guardar_json(p_estado, estado, ensure_ascii=False, indent=1)

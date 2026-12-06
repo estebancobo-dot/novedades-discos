@@ -19,18 +19,33 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
-| web | 117 | 0 | 0 | 0 | 1 |
+| web | 119 | 0 | 0 | 0 | 1 |
 
-**Total: 191 requisitos** · cumplen 187 · aviso 1 · no cumplen 1 · sin datos 1 · sin comprobación 1
+**Total: 193 requisitos** · cumplen 189 · aviso 1 · no cumplen 1 · sin datos 1 · sin comprobación 1
+
+## Cambios bruscos frente a la ejecución anterior
+
+- fuente «heavyharmonies»: 300 → 0
+- fuente «hh_mejores»: 866 → 0
+- fuente «paste_mejores»: 50 → 0
+- motivo «SINGLE según MusicBrainz»: 22 → 29
+- motivo «fuera de la ventana»: 23 → 182
+- motivo «no es nuevo»: 330 → 656
+- motivo «no es un disco de un artista»: 38 → 337
+- motivo «otro género»: 351 → 552
+- motivo «reedición o formato especial»: 219 → 471
+- fuente «heavyharmonies» ha dejado de dar discos (300 → 0)
+- fuente «hh_mejores» ha dejado de dar discos (866 → 0)
+- fuente «paste_mejores» ha dejado de dar discos (50 → 0)
 
 ## Comprobaciones que fallan o avisan
 
 - 🔴 **perdidos_reportados**: 1 de 3 en la web; 1 con causa apuntada — 1
     - Caitlyn Smith – Peace in My Mind
     - Zeitgeist – These Colours: comprobado 2026-12-06: no figura en MusicBrainz ni en Deezer (búsqueda por artista y por título); sin fuente que lo anuncie no se puede añadir
-- 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 1 ya revisados — 2
-    - Diana Darby – Otterson: clasificación: fuente mixta y ningún subgénero de la taxonom
-    - Our Man in the Field – Silverado: clasificación: fuente mixta y ningún subgénero de la taxonom
+- 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 2 ya revisados — 2
+    - Black Stone Cherry – Celebrate: EP (según la fuente)
+    - Bob Dylan – Rolling Thunder Revue: The 1976 Live Recordings: tipo excluido: Compilation
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
@@ -335,4 +350,6 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X17 | «Limpiar» en Filtros deja todo como al entrar: también el orden y Destacados | web | 🟢 cumple |
 | X18 | La hoja de Filtros tiene aire entre sus bloques (≥ 8 px entre etiqueta y lo de encima): na | web | 🟢 cumple |
 | X19 | La ficha del disco cabe en la pantalla: las reseñas tienen margen a los dos lados, sin des | web | 🟢 cumple |
+| X21 | Al filtrar o buscar, la portada es una sola lista de resultados (los más conocidos primero | web | 🟢 cumple |
+| X22 | Las portadas lentas (Cover Art Archive) se sirven desde la propia web y cargan al momento | web | 🟢 cumple |
 | X20 | Cada disco dice cuánto se fía uno de su fecha (alta, media o baja según cuántas pruebas co | web | 🟢 cumple |

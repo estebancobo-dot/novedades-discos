@@ -99,6 +99,17 @@ def unir_duplicados(discos: list[dict], umbral: float = 0.95, dias: int = 45,
     espacios y signos) se admite más distancia entre fechas: una fuente da la fecha del anuncio y
     otra la de salida ("Imaginos IV: Rhyme of the Starclock" / "... Star Clock", 50 días)."""
     uniones = 0
+    # 0) un titular mal partido («Robin Trower – One Moment In Time» como artista y «Live In The USA» como título):
+    #    si lo que va antes del guion es el artista de otro disco, ese es el artista y el resto pasa al título
+    artistas = {clave_nombre(d.get("artista")) for d in discos}
+    reparados = []
+    for d in discos:
+        a = d.get("artista") or ""
+        m = re.match(r"^(.+?)\s+[–—-]\s+(.+)$", a)
+        if m and clave_nombre(a) not in artistas - {clave_nombre(a)} and clave_nombre(m.group(1)) in artistas:
+            d = {**d, "artista": m.group(1).strip(), "titulo": f"{m.group(2).strip()} {d.get('titulo') or ''}".strip()}
+        reparados.append(d)
+    discos = reparados
     # 1) mismo MBID
     por_mbid, sin_mbid = {}, []
     for d in discos:

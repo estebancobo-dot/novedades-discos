@@ -75,6 +75,9 @@ reglas:
   # Alias de la taxonomía que, solos, NO bastan para decir que un disco es de nuestros géneros: «R&B» es el alias de
   # «Soul-blues y R&B» (Blues), pero el R&B actual (Drake, Ariana Grande, Chris Brown…) no es blues (5-dic, K2).
   alias_ambiguos: [r and b, rhythm and blues]
+  # Etiquetas de MusicBrainz que no dicen nada del género (voz, país, «visto en directo»…): no bastan para descartar un disco
+  # como «de otro género» (Violet Grohl, grunge, se descartó por su única etiqueta «female vocals», 5-dic)
+  etiquetas_no_genero: [female vocals, male vocals, vocalist, seen live, american, british, canadian, australian, female, male, usa, uk]
   idiomas_permitidos: [eng]
   # Si MusicBrainz no sabe el idioma: "mantener" (marcado como sin verificar) o "descartar".
   idioma_desconocido: mantener
@@ -299,3 +302,8 @@ publicacion:
   datos_de_la_rama: ["data/*.json", "data/*/*.json", "data/mapeo_etiquetas.csv", "site/data/*", "site/data/*/*", "site/rss/*", "site/cal/*", "site/d/*", "docs/estado.md",
     "docs/validacion.md", "docs/informe.md", "docs/capturas/*", "docs/capturas/*/*"]     # al unir main, estos conflictos los gana la rama
   aceptados: []
+
+portadas:                  # copia de las portadas lentas de Cover Art Archive a la propia web (scraper/portadas.py)
+  max_por_ejecucion: 600
+  intervalo: 3             # segundos entre peticiones (a 1,2 s Cover Art Archive respondió 429 tras 124)
+  reintento_dias: 60       # las que no tiene (404) no se vuelven a pedir hasta pasado este tiempo
