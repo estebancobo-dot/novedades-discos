@@ -1492,6 +1492,9 @@ async function abrirFicha(id) {
   // (el foco se queda en el botón pulsado aunque la ficha se vuelva a pintar; las flechas, en eventos())
   const ir = (paso, boton) => { const otro = NAV_FICHA[pos + paso];
     if (otro) abrirFicha(otro).then(() => { const b = $(boton, dlg); (b && !b.disabled ? b : $(".f-nav button:not(:disabled)", dlg))?.focus(); }); };
+  // N3.8: los vecinos (anterior y siguiente) se preparan ya: su detalle y su portada grande, para que pasar de uno a otro sea inmediato
+  if (pos >= 0) setTimeout(() => { for (const i of [pos + 1, pos - 1, pos + 2]) { const v = POR_ID[NAV_FICHA[i]]; if (!v) continue;
+    (v._detalle || cargarDetalle(v)).catch?.(() => {}); const u = (v.portada_grande || v.portada || "").replace("/1000x1000-", "/600x600-"); if (u) new Image().src = u; } }, 250);
   if (pos >= 0) { $("#fAnterior", dlg).onclick = () => ir(-1, "#fAnterior"); $("#fSiguiente", dlg).onclick = () => ir(1, "#fSiguiente"); }
   // U1: la ficha deja un paso en el historial: "atrás" (el botón del móvil) la cierra sin salir de la web
   dlg.onclose = () => {

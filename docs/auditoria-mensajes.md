@@ -4,7 +4,7 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 
 | Evidencia | Peticiones |
 |---|---:|
-| 🟢 navegador | 17 |
+| 🟢 navegador | 18 |
 | 🟡 solo datos | 72 |
 | 🟠 sin prueba | 0 |
 | ⏳ pendiente del plan | 2 |
@@ -124,6 +124,7 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q094 | 141 (+142) | Separar el desarrollo de la interfaz de la web de la carga de discos (hoy chocan y no se puede publicar mientr | 🟡 solo datos | R31 |
 | Q095 | 143 | ¿Está todo apuntado de verdad en el plan y la agenda? (con capturas: la carga de 2025 a medias y el uso del pl | ⏳ pendiente del plan | N1, N2, N3, N4, N5, N6 |
 | Q096 | 144 (+145,146) | Que el relevo entre sesiones funcione (no quiere cambiar de sesión) y que haya un plan detallado a bajo nivel  | ⏳ pendiente del plan | N7 |
+| Q098 | 154 | En el móvil: la cabecera está muy junta y sin espacio; al pulsar un disco sale un color azul raro; y al ir al  | 🟢 navegador | X51, X52, X53 |
 | Q097 | 147 (+148) | Hacer ya lo que dije que se podía hacer en paralelo sin chocar con la carga: N4.5 (filas de discografía con po | 🟢 navegador | X31, X32, X34, X35 |
 
 ## Mensajes que no piden nada (64)

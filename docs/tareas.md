@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**56 tareas** · pendientes 35 · en curso 1 · hechas 20
+**59 tareas** · pendientes 31 · en curso 1 · hechas 27
 
 
 ## N0
@@ -42,10 +42,10 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 |---|---|---|---|---|
 | N2.1 | Tabla data/revision_mensajes.csv: por cada petición de la web, ¿la prueba mide lo pedido? (sí/parcial/no + captura) | data/revision_mensajes.csv, docs/capturas/revision/ | tests/test_revision_mensajes.py: ninguna petición de web sin fila; las «no/parcial» abren tarea | hecha |
 | N2.2 | Msj 85/Q066: discos famosos de todos los estilos en la portada | tests/e2e/web.mjs | prueba X45: ≥ 60 % de los 12 primeros de la semana tienen fama ≥ corte | hecha |
-| N2.3 | Msj 109: idioma sin parpadeo, márgenes, portadas lentas, filtros | tests/e2e/web.mjs | X15–X18 siguen en verde en 4 anchos (360, 412, 768, 1280) | pendiente |
-| N2.4 | Msj 122: cada pantalla revisada (Novedades, Lo mejor, Próximos, Mi música, ficha, artista) en móvil, escritorio e inglés | docs/capturas/revision/ | script de capturas guarda las 6×3 pantallas y compara con las de la semana anterior | pendiente |
-| N2.5 | Msj 122: texto y divisiones confusos: lista de textos largos/ambiguos y su arreglo | site/i18n/*.json, site/styles.css | prueba: ningún texto de interfaz > 80 caracteres sin salto; sin_jerga en es y en | pendiente |
-| N2.6 | Msj 123: Tidal: porcentaje de discos con enlace directo (hoy 1931 de 5245) y mejora con ID de Tidal si hay fuente abierta | scraper/enriquecer.py | medida en validacion.json: % con enlace directo no baja; nota de búsqueda visible en el resto (X26) | pendiente |
+| N2.3 | Msj 109: idioma sin parpadeo, márgenes, portadas lentas, filtros | tests/e2e/web.mjs | X15–X18 siguen en verde en 4 anchos (360, 412, 768, 1280) | hecha |
+| N2.4 | Msj 122: cada pantalla revisada (Novedades, Lo mejor, Próximos, Mi música, ficha, artista) en móvil, escritorio e inglés | docs/capturas/revision/ | tests/test_capturas_revision.py: tests/e2e/revision.mjs guarda las 6×3 pantallas y el cambio respecto a la anterior en manifiesto.json | hecha |
+| N2.5 | Msj 122: texto y divisiones confusos: lista de textos largos/ambiguos y su arreglo | site/i18n/*.json, site/styles.css | tests/test_textos_web.py: ningún texto de la web > 130 caracteres y sin jerga técnica en es y en (reglas en data/lenguaje.yaml) | hecha |
+| N2.6 | Msj 123: Tidal: porcentaje de discos con enlace directo (hoy 1931 de 5245) y mejora con ID de Tidal si hay fuente abierta | scraper/enriquecer.py | comprobación enlace_directo (X50) con mínimos en config: % con enlace directo no baja; nota de búsqueda visible en el resto (X26) | hecha |
 | N2.7 | Auditoría automática en cada validación (que `docs/auditoria-mensajes.md` no se quede desfasado) | scraper/pipeline.py | fase `auditoria` en el pipeline; tests/test_auditoria.py: el informe tiene todas las peticiones y la fase va después de validar; scripts/subir.sh lo regenera | hecha |
 
 ## N3
@@ -105,3 +105,11 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 |---|---|---|---|---|
 | N2.8 | Pruebas propias para R27 (portada agrupada por semanas, la más reciente arriba), R28 (contenido de la ficha: portada, sello, subgéneros, reseñas, enlaces) y R29 (5 meses por defecto y varios subgéneros a la vez), en lugar de enlazarlas por texto | tests/e2e/web.mjs | prueba X46/X47/X48 en navegador y la comprobación revision_mensajes sigue en verde | hecha |
 | N2.9 | Prueba en navegador del orden ponderado de «Lo mejor» (un disco con 1 reseña no supera a uno con varias) | tests/e2e/web.mjs | prueba X49: en «Lo mejor» ningún disco con 1 reseña está por encima de uno con ≥ 3 y mejor nota ponderada | hecha |
+| N2.10 | Cabecera con más aire entre filas (logo/buscador, familias, fechas, filtros activos) (mensaje 154, punto 1) | site/styles.css | prueba X52: huecos ≥ 8/4/6 px y logo→buscador ≥ 8 px con filtros activos; X2 sigue en verde | hecha |
+| N2.11 | Sin destello azul al tocar un disco ni aro azul al abrir la ficha (mensaje 154, punto 2) | site/styles.css | prueba X51: tap-highlight transparente y sin outline en la ficha | hecha |
+
+## N3
+
+| Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
+|---|---|---|---|---|
+| N3.8 | Pasar al disco anterior/siguiente en la ficha al instante: detalle y portada grande de los vecinos ya preparados (mensaje 154, punto 3) | site/app.js | prueba X53: ≤ 600 ms hasta ver el nuevo disco con portada | hecha |

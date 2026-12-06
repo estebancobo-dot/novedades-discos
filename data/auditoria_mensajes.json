@@ -1,7 +1,7 @@
 {
  "cuenta": {
   "datos": 72,
-  "navegador": 17,
+  "navegador": 18,
   "rechazada": 1,
   "fallo": 5,
   "pendiente": 2
@@ -1573,6 +1573,23 @@
    "nivel": "pendiente",
    "detalle": [
     "N7 · paso del plan todavía sin hacer (data/plan_cierre.yaml)"
+   ]
+  },
+  {
+   "id": "Q098",
+   "mensaje": 154,
+   "tambien": [],
+   "pide": "En el móvil: la cabecera está muy junta y sin espacio; al pulsar un disco sale un color azul raro; y al ir al disco anterior o siguiente en el detalle tarda mucho la imagen y todo",
+   "requisitos": [
+    "X51",
+    "X52",
+    "X53"
+   ],
+   "nivel": "navegador",
+   "detalle": [
+    "X51 · web:X51: pasa en el navegador",
+    "X52 · web:X52: pasa en el navegador",
+    "X53 · web:X53: pasa en el navegador"
    ]
   },
   {

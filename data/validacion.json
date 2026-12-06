@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06T21:42:34+00:00",
+ "fecha": "2026-12-06T22:51:08+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -9,7 +9,7 @@
    "sin_datos": 1
   },
   "datos": {
-   "ok": 11
+   "ok": 12
   },
   "descubrimiento": {
    "ok": 2,
@@ -40,7 +40,7 @@
    "ok": 5
   },
   "web": {
-   "ok": 143,
+   "ok": 146,
    "sin_comprobar": 5
   }
  },
@@ -1846,6 +1846,38 @@
    "comprobaciones": [
     "web:X49"
    ]
+  },
+  "X50": {
+   "estado": "ok",
+   "capa": "datos",
+   "texto": "El porcentaje de discos con enlace directo (no solo búsqueda) en Tidal, Spotify y Apple Music no baja de lo que hay hoy (35 %, 35 % y 45 %)",
+   "comprobaciones": [
+    "enlace_directo"
+   ]
+  },
+  "X51": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "Al tocar un disco no sale el destello azul del navegador y la ficha no muestra un aro azul de enfoque",
+   "comprobaciones": [
+    "web:X51"
+   ]
+  },
+  "X52": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "La cabecera tiene aire entre sus filas (logo y buscador, familias, filtros de fecha y filtros activos), también con filtros activos en móvil",
+   "comprobaciones": [
+    "web:X52"
+   ]
+  },
+  "X53": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "En la ficha, pasar al disco anterior o siguiente tarda menos de 0,6 s hasta ver el nuevo disco con su portada",
+   "comprobaciones": [
+    "web:X53"
+   ]
   }
  },
  "comprobaciones": {
@@ -2122,6 +2154,12 @@
    "detalle": "mínimo 95 %",
    "ejemplos": []
   },
+  "enlace_directo": {
+   "estado": "ok",
+   "valor": "tidal 37.6 % · spotify 38.3 % · apple 47.3 %",
+   "detalle": "enlace directo por servicio",
+   "ejemplos": []
+  },
   "fuente_por_disco": {
    "estado": "ok",
    "valor": 0,
@@ -2252,7 +2290,7 @@
   },
   "pruebas_existentes": {
    "estado": "ok",
-   "valor": 186,
+   "valor": 189,
    "detalle": "pruebas unitarias y de extremo a extremo",
    "ejemplos": []
   },
@@ -2439,7 +2477,7 @@
   },
   "validacion_automatica": {
    "estado": "ok",
-   "valor": 75,
+   "valor": 76,
    "detalle": "comprobaciones automáticas en scraper/validar.py",
    "ejemplos": []
   },
@@ -2458,8 +2496,8 @@
   },
   "peticiones_registradas": {
    "estado": "ok",
-   "valor": 97,
-   "detalle": "97 peticiones de 152 mensajes; todas con requisito",
+   "valor": 98,
+   "detalle": "98 peticiones de 154 mensajes; todas con requisito",
    "ejemplos": []
   },
   "datos_al_dia": {
@@ -2648,21 +2686,21 @@
    "lista": true
   },
   "W12": {
-   "total": 28,
-   "ok": 28,
+   "total": 31,
+   "ok": 31,
    "faltan": [],
    "lista": true
   }
  },
  "totales": {
-  "ok": 213,
+  "ok": 217,
   "aviso": 2,
   "sin_datos": 1,
   "sin_comprobar": 8
  },
  "peticiones": {
-  "total": 97,
-  "cumplida": 89,
+  "total": 98,
+  "cumplida": 90,
   "rechazada": 1,
   "pendiente": 7,
   "lista": [
@@ -3357,6 +3395,13 @@
     "faltan": [
      "N7"
     ]
+   },
+   {
+    "id": "Q098",
+    "mensaje": 154,
+    "pide": "En el móvil: la cabecera está muy junta y sin espacio; al pulsar un disco sale un color azul raro; y al ir al disco anterior o siguiente en el detalle tarda mucho la imagen y todo",
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q097",

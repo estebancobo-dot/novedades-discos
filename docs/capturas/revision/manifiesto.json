@@ -1,0 +1,95 @@
+{
+ "generado": "2026-12-06",
+ "capturas": {
+  "novedades-movil.jpg": {
+   "bytes": 40454,
+   "antes": null,
+   "cambio_pct": null
+  },
+  "mejor-movil.jpg": {
+   "bytes": 42908,
+   "antes": null,
+   "cambio_pct": null
+  },
+  "proximos-movil.jpg": {
+   "bytes": 21471,
+   "antes": null,
+   "cambio_pct": null
+  },
+  "mia-movil.jpg": {
+   "bytes": 12210,
+   "antes": null,
+   "cambio_pct": null
+  },
+  "ficha-movil.jpg": {
+   "bytes": 39950,
+   "antes": null,
+   "cambio_pct": null
+  },
+  "artista-movil.jpg": {
+   "bytes": 26679,
+   "antes": null,
+   "cambio_pct": null
+  },
+  "novedades-escritorio.jpg": {
+   "bytes": 115825,
+   "antes": null,
+   "cambio_pct": null
+  },
+  "mejor-escritorio.jpg": {
+   "bytes": 60826,
+   "antes": null,
+   "cambio_pct": null
+  },
+  "proximos-escritorio.jpg": {
+   "bytes": 55660,
+   "antes": null,
+   "cambio_pct": null
+  },
+  "mia-escritorio.jpg": {
+   "bytes": 23467,
+   "antes": null,
+   "cambio_pct": null
+  },
+  "ficha-escritorio.jpg": {
+   "bytes": 83284,
+   "antes": null,
+   "cambio_pct": null
+  },
+  "artista-escritorio.jpg": {
+   "bytes": 34855,
+   "antes": null,
+   "cambio_pct": null
+  },
+  "novedades-movil-en.jpg": {
+   "bytes": 39820,
+   "antes": null,
+   "cambio_pct": null
+  },
+  "mejor-movil-en.jpg": {
+   "bytes": 41578,
+   "antes": null,
+   "cambio_pct": null
+  },
+  "proximos-movil-en.jpg": {
+   "bytes": 21028,
+   "antes": null,
+   "cambio_pct": null
+  },
+  "mia-movil-en.jpg": {
+   "bytes": 12009,
+   "antes": null,
+   "cambio_pct": null
+  },
+  "ficha-movil-en.jpg": {
+   "bytes": 39969,
+   "antes": null,
+   "cambio_pct": null
+  },
+  "artista-movil-en.jpg": {
+   "bytes": 26555,
+   "antes": null,
+   "cambio_pct": null
+  }
+ }
+}

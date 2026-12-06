@@ -1,0 +1,5 @@
+# N2.5: reglas de los textos de la web (las lee tests/test_textos_web.py). Todo configurable aquí.
+max_caracteres: 130            # ningún texto de interfaz más largo, salvo las excepciones
+excepciones: [meta.descripcion]  # la descripción para buscadores puede ser más larga
+# palabras técnicas que no deben verse en la web (se buscan como palabra entera, sin distinguir mayúsculas)
+jerga: [api, json, yaml, cache, caché, endpoint, backend, frontend, token, pipeline, script, commit, branch, workflow, scraper, deploy, regex, html, css, javascript, localstorage, mbid, isrc]

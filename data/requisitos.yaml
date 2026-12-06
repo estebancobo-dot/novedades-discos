@@ -20,7 +20,7 @@ fases:
   W9: [X1, X2, X3, X4, X5, X6, X7, X8, X9]          # navegación y usabilidad (docs/ux-navegacion.md, 4-dic)
   W10: [X10, X11, X12, X13, X14, R42, C21]          # móvil Android y discos conocidos primero (peticiones del 4-dic)
   W11: [X15, X16, X17, X18, X19]
-  W12: [X20, P7, X21, X22, X23, X24, X25, X26, X27, X28, X29, X30, X31, X32, X34, X35, X38, X39, X40, X41, X42, X43, X44, X45, X46, X47, X48, X49]      # quejas del 5-dic y 6-dic: idioma, portadas, «Limpiar», ficha rápida
+  W12: [X20, P7, X21, X22, X23, X24, X25, X26, X27, X28, X29, X30, X31, X32, X34, X35, X38, X39, X40, X41, X42, X43, X44, X45, X46, X47, X48, X49, X51, X52, X53]      # quejas del 5-dic y 6-dic: idioma, portadas, «Limpiar», ficha rápida
 requisitos:
 - id: R1
   texto: Web de novedades de country/americana/folk y hard rock/AOR
@@ -1386,3 +1386,27 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X49
+- id: X50
+  texto: 'El porcentaje de discos con enlace directo (no solo búsqueda) en Tidal, Spotify y Apple Music no baja de lo que hay hoy (35 %, 35 % y 45 %)'
+  origen: data/tareas.yaml (N2.6, Q059, Q085)
+  capa: datos
+  comprobaciones:
+  - enlace_directo
+- id: X51
+  texto: 'Al tocar un disco no sale el destello azul del navegador y la ficha no muestra un aro azul de enfoque'
+  origen: data/tareas.yaml (N2.11, mensaje 154)
+  capa: web
+  comprobaciones:
+  - web:X51
+- id: X52
+  texto: 'La cabecera tiene aire entre sus filas (logo y buscador, familias, filtros de fecha y filtros activos), también con filtros activos en móvil'
+  origen: data/tareas.yaml (N2.10, mensaje 154)
+  capa: web
+  comprobaciones:
+  - web:X52
+- id: X53
+  texto: 'En la ficha, pasar al disco anterior o siguiente tarda menos de 0,6 s hasta ver el nuevo disco con su portada'
+  origen: data/tareas.yaml (N3.8, mensaje 154)
+  capa: web
+  comprobaciones:
+  - web:X53
