@@ -20,9 +20,9 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
-| web | 133 | 0 | 0 | 0 | 5 |
+| web | 134 | 0 | 0 | 0 | 5 |
 
-**Total: 214 requisitos** · cumplen 203 · aviso 2 · no cumplen 0 · sin datos 1 · sin comprobación 8
+**Total: 215 requisitos** · cumplen 204 · aviso 2 · no cumplen 0 · sin datos 1 · sin comprobación 8
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -173,7 +173,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W9 | 🟢 9 de 9 | — |
 | W10 | 🟢 7 de 7 | — |
 | W11 | 🟢 5 de 5 | — |
-| W12 | 🟢 18 de 18 | — |
+| W12 | 🟢 19 de 19 | — |
 
 ## Todos los requisitos
 
@@ -393,3 +393,4 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X35 | La ficha dice el puesto del disco en «Lo mejor» de su año («Puesto n.º 3 de 2026»), igual  | web | 🟢 cumple |
 | X38 | Hay una pantalla «Géneros» con todos los subgéneros de nuestra clasificación, cada uno con | web | 🟢 cumple |
 | X39 | Un género tiene dirección propia («?genero=»): recargar lo conserva, «Atrás» vuelve a la p | web | 🟢 cumple |
+| X40 | La portada tiene «Under the radar»: discos con varias reseñas de medios y poca fama (el cr | web | 🟢 cumple |

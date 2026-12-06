@@ -277,6 +277,7 @@ def main():
         json.dump({"actualizado": actualizado, "familias": familias, "mejores": mejores_ligero,
                    "ponderacion": {"media": round(media_global, 2), "peso": peso_prior},
                    "imprescindible": cfg_web.get("imprescindible") or {"nota": 8.0, "resenas": 3},
+                   "under_radar": cfg_web.get("under_radar") or {"resenas": 2, "fama_max": 31, "max": 8},
                    "ranking_max": cfg_web.get("ranking_max") or {"anio": 100, "mes": 50, "semana": 20},
                    "resenas_visibles": int(cfg_web.get("resenas_visibles", 6)),
                    "fama_cortes": cortes_fama(famas, niveles),

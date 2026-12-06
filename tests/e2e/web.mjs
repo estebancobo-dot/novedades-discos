@@ -1384,6 +1384,18 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(n1 > 0 && n1 === n2 && n3 === n1 && atras && miga, `género con dirección propia: tocar ${n1}, recargar ${n2}, ?genero= ${n3}, «Atrás» a Géneros (${atras}), miga (${miga})`, 'X39');
   await ctx.close();
 }
+// X40: la portada tiene «Under the radar»: discos con reseñas y poca fama, al menos 5, todos cumpliendo el criterio de la configuración
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' }); await p.waitForSelector('.tarjeta');
+  await p.waitForSelector('[data-seccion="under-radar"] .tarjeta', { timeout: 30000 }).catch(() => {});
+  const r = await p.evaluate(() => { const ur = DATOS.under_radar, ids = [...document.querySelectorAll('[data-seccion="under-radar"] .tarjeta')].map(b => b.dataset.id);
+    const malos = ids.filter(id => { const d = POR_ID[id]; return !d || d.n_resenas < ur.resenas || (d.fama ?? 0) >= ur.fama_max; });
+    return { n: ids.length, malos: malos.length, ur }; });
+  comprobar(r.n >= 5 && r.malos === 0, `«Under the radar»: ${r.n} discos, ${r.malos} fuera del criterio (≥${r.ur.resenas} reseñas, fama <${r.ur.fama_max})`, 'X40');
+  await ctx.close();
+}
 // X28: las listas de fin de año completas (por medio, con sus discos) se pueden recorrer en «Lo mejor»
 {
   const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });

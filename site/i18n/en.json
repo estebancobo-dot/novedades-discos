@@ -280,5 +280,7 @@
   "ficha.puesto": "Ranked #{n} for {anio}",
   "generos.boton": "Genres",
   "generos.titulo": "Genres",
-  "generos.intro": "Every genre on the site with its number of records. Tap one to see them."
+  "generos.intro": "Every genre on the site with its number of records. Tap one to see them.",
+  "inicio.under_radar": "Under the radar",
+  "inicio.under_radar_desc": "Records with at least {n} critic reviews that few people know yet."
 }

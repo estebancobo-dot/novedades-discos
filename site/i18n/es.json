@@ -280,5 +280,7 @@
   "ficha.puesto": "Puesto n.º {n} de {anio}",
   "generos.boton": "Géneros",
   "generos.titulo": "Géneros",
-  "generos.intro": "Todos los géneros de la web con el número de discos de cada uno. Toca uno para ver sus discos."
+  "generos.intro": "Todos los géneros de la web con el número de discos de cada uno. Toca uno para ver sus discos.",
+  "inicio.under_radar": "Under the radar",
+  "inicio.under_radar_desc": "Discos con al menos {n} reseñas de medios y poco conocidos."
 }

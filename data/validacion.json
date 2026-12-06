@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06T19:26:51+00:00",
+ "fecha": "2026-12-06T19:38:27+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -40,7 +40,7 @@
    "ok": 5
   },
   "web": {
-   "ok": 133,
+   "ok": 134,
    "sin_comprobar": 5
   }
  },
@@ -1763,6 +1763,14 @@
    "comprobaciones": [
     "web:X39"
    ]
+  },
+  "X40": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "La portada tiene «Under the radar»: discos con varias reseñas de medios y poca fama (el criterio está en data/config.yaml), al menos 5",
+   "comprobaciones": [
+    "web:X40"
+   ]
   }
  },
  "comprobaciones": {
@@ -1897,7 +1905,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: le falta synthwave; falta la familia synthdark",
-    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
+    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
     "Art d’Ecco – Scheele's Green: le falta glam-sleaze",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -2169,7 +2177,7 @@
   },
   "pruebas_existentes": {
    "estado": "ok",
-   "valor": 163,
+   "valor": 164,
    "detalle": "pruebas unitarias y de extremo a extremo",
    "ejemplos": []
   },
@@ -2193,7 +2201,7 @@
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 249,
+   "valor": 251,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
@@ -2565,14 +2573,14 @@
    "lista": true
   },
   "W12": {
-   "total": 18,
-   "ok": 18,
+   "total": 19,
+   "ok": 19,
    "faltan": [],
    "lista": true
   }
  },
  "totales": {
-  "ok": 203,
+  "ok": 204,
   "aviso": 2,
   "sin_datos": 1,
   "sin_comprobar": 8

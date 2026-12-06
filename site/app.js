@@ -581,6 +581,11 @@ function pintar() {
     imp = imp.sort((a, b) => b.puntos - a.puntos).slice(0, 8);
     if (imp.length) html += `<section class="semana" data-seccion="imprescindibles"><h2><span>${esc(t("inicio.imprescindibles", { mes: FMT.mesLargo.format(comoFecha(mesImp + "-01")) }))}</span><span>${imp.length} ${verTodo({ orden: "mejor", anio: mesImp.slice(0, 4), periodo: "mes", mesRanking: mesImp })}</span></h2>
       <div class="rejilla">${imp.map(tarjeta).join("")}</div></section>`;
+    // 1 ter. Under the radar (N5.3): bien reseñados por los medios y poco conocidos (criterio en data/config.yaml)
+    const ur = DATOS.under_radar || { resenas: 2, fama_max: 31, max: 8 };
+    const radar = publ.filter(d => d.n_resenas >= ur.resenas && (d.fama ?? 0) < ur.fama_max).sort((a, b) => b.puntos - a.puntos).slice(0, ur.max);
+    if (radar.length) html += `<section class="semana" data-seccion="under-radar"><h2><span>${esc(t("inicio.under_radar"))}</span><span>${radar.length} ${verTodo({ orden: "resenas" })}</span></h2>
+      <p class="g-intro">${esc(t("inicio.under_radar_desc", { n: ur.resenas }))}</p><div class="rejilla">${radar.map(tarjeta).join("")}</div></section>`;
     // 2 bis. Discos a seguir: la frase de su mejor reseña
     const aSeguir = publ.filter(d => d.cita && d.fecha >= haceUnMes)
       .sort((a, b) => (b.cita.n ?? 0) - (a.cita.n ?? 0) || b.puntos - a.puntos).slice(0, 4);
