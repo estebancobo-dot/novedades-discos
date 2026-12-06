@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06T21:00:16+00:00",
+ "fecha": "2026-12-06T21:42:34+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -40,7 +40,7 @@
    "ok": 5
   },
   "web": {
-   "ok": 139,
+   "ok": 143,
    "sin_comprobar": 5
   }
  },
@@ -272,7 +272,8 @@
    "capa": "web",
    "texto": "Cuadrícula de portadas por semanas, lo más reciente arriba",
    "comprobaciones": [
-    "web:portada_semanas"
+    "web:portada_semanas",
+    "web:X46"
    ]
   },
   "R28": {
@@ -280,7 +281,8 @@
    "capa": "web",
    "texto": "Ficha del disco",
    "comprobaciones": [
-    "web:ficha"
+    "web:ficha",
+    "web:X47"
    ]
   },
   "R29": {
@@ -288,7 +290,8 @@
    "capa": "web",
    "texto": "Filtros: familia, subgénero múltiple, fechas (5 meses por defecto), sello, búsqueda",
    "comprobaciones": [
-    "web:filtros"
+    "web:filtros",
+    "web:X48"
    ]
   },
   "R30": {
@@ -1811,6 +1814,38 @@
    "comprobaciones": [
     "web:X45"
    ]
+  },
+  "X46": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "La portada agrupa los discos por semanas (cada semana abarca 7 días como mucho) con la más reciente arriba",
+   "comprobaciones": [
+    "web:X46"
+   ]
+  },
+  "X47": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "La ficha de un disco con notas lleva portada, artista, título, fecha, sello, subgéneros, nota, reseñas y enlaces",
+   "comprobaciones": [
+    "web:X47"
+   ]
+  },
+  "X48": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "Los filtros empiezan en 5 meses y dos subgéneros a la vez suman sus discos, con la cuenta hecha aparte",
+   "comprobaciones": [
+    "web:X48"
+   ]
+  },
+  "X49": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "«Lo mejor» del año está ponderado por número de reseñas: un disco con 1 reseña solo va por encima de uno con 3 o más si tiene mejor nota",
+   "comprobaciones": [
+    "web:X49"
+   ]
   }
  },
  "comprobaciones": {
@@ -1945,7 +1980,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: le falta synthwave; falta la familia synthdark",
-    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
+    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
     "Art d’Ecco – Scheele's Green: le falta glam-sleaze",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -2187,7 +2222,7 @@
   },
   "capturas_al_dia": {
    "estado": "ok",
-   "valor": 1.4,
+   "valor": 1.5,
    "detalle": "días desde las capturas más antiguas (máximo 8)",
    "ejemplos": []
   },
@@ -2217,7 +2252,7 @@
   },
   "pruebas_existentes": {
    "estado": "ok",
-   "valor": 184,
+   "valor": 186,
    "detalle": "pruebas unitarias y de extremo a extremo",
    "ejemplos": []
   },
@@ -2424,7 +2459,7 @@
   "peticiones_registradas": {
    "estado": "ok",
    "valor": 97,
-   "detalle": "97 peticiones de 149 mensajes; todas con requisito",
+   "detalle": "97 peticiones de 152 mensajes; todas con requisito",
    "ejemplos": []
   },
   "datos_al_dia": {
@@ -2488,7 +2523,7 @@
   },
   "plan_y_commits_de_fase": {
    "estado": "ok",
-   "valor": 70,
+   "valor": 71,
    "detalle": "plan escrito y un commit por fase",
    "ejemplos": []
   },
@@ -2613,14 +2648,14 @@
    "lista": true
   },
   "W12": {
-   "total": 24,
-   "ok": 24,
+   "total": 28,
+   "ok": 28,
    "faltan": [],
    "lista": true
   }
  },
  "totales": {
-  "ok": 209,
+  "ok": 213,
   "aviso": 2,
   "sin_datos": 1,
   "sin_comprobar": 8

@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**56 tareas** · pendientes 37 · en curso 1 · hechas 18
+**56 tareas** · pendientes 35 · en curso 1 · hechas 20
 
 
 ## N0
@@ -103,5 +103,5 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 
 | Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
 |---|---|---|---|---|
-| N2.8 | Pruebas propias para R27 (portada agrupada por semanas, la más reciente arriba), R28 (contenido de la ficha: portada, sello, subgéneros, reseñas, enlaces) y R29 (5 meses por defecto y varios subgéneros a la vez), en lugar de enlazarlas por texto | tests/e2e/web.mjs | prueba X46/X47/X48 en navegador y la comprobación revision_mensajes sigue en verde | pendiente |
-| N2.9 | Prueba en navegador del orden ponderado de «Lo mejor» (un disco con 1 reseña no supera a uno con varias) | tests/e2e/web.mjs | prueba X49: en «Lo mejor» ningún disco con 1 reseña está por encima de uno con ≥ 3 y mejor nota ponderada | pendiente |
+| N2.8 | Pruebas propias para R27 (portada agrupada por semanas, la más reciente arriba), R28 (contenido de la ficha: portada, sello, subgéneros, reseñas, enlaces) y R29 (5 meses por defecto y varios subgéneros a la vez), en lugar de enlazarlas por texto | tests/e2e/web.mjs | prueba X46/X47/X48 en navegador y la comprobación revision_mensajes sigue en verde | hecha |
+| N2.9 | Prueba en navegador del orden ponderado de «Lo mejor» (un disco con 1 reseña no supera a uno con varias) | tests/e2e/web.mjs | prueba X49: en «Lo mejor» ningún disco con 1 reseña está por encima de uno con ≥ 3 y mejor nota ponderada | hecha |

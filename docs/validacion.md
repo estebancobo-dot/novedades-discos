@@ -20,9 +20,9 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
-| web | 139 | 0 | 0 | 0 | 5 |
+| web | 143 | 0 | 0 | 0 | 5 |
 
-**Total: 220 requisitos** · cumplen 209 · aviso 2 · no cumplen 0 · sin datos 1 · sin comprobación 8
+**Total: 224 requisitos** · cumplen 213 · aviso 2 · no cumplen 0 · sin datos 1 · sin comprobación 8
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -173,7 +173,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W9 | 🟢 9 de 9 | — |
 | W10 | 🟢 7 de 7 | — |
 | W11 | 🟢 5 de 5 | — |
-| W12 | 🟢 24 de 24 | — |
+| W12 | 🟢 28 de 28 | — |
 
 ## Todos los requisitos
 
@@ -399,3 +399,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X43 | El botón principal de la ficha lleva al servicio elegido (enlace directo, o su búsqueda co | web | 🟢 cumple |
 | X44 | Los enlaces de canción de la ficha buscan en el servicio elegido y cambian al cambiar de s | web | 🟢 cumple |
 | X45 | La portada pone primero discos conocidos de todos los estilos: al menos el 60 % de los 12  | web | 🟢 cumple |
+| X46 | La portada agrupa los discos por semanas (cada semana abarca 7 días como mucho) con la más | web | 🟢 cumple |
+| X47 | La ficha de un disco con notas lleva portada, artista, título, fecha, sello, subgéneros, n | web | 🟢 cumple |
+| X48 | Los filtros empiezan en 5 meses y dos subgéneros a la vez suman sus discos, con la cuenta  | web | 🟢 cumple |
+| X49 | «Lo mejor» del año está ponderado por número de reseñas: un disco con 1 reseña solo va por | web | 🟢 cumple |

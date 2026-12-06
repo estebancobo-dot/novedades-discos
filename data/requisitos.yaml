@@ -20,7 +20,7 @@ fases:
   W9: [X1, X2, X3, X4, X5, X6, X7, X8, X9]          # navegación y usabilidad (docs/ux-navegacion.md, 4-dic)
   W10: [X10, X11, X12, X13, X14, R42, C21]          # móvil Android y discos conocidos primero (peticiones del 4-dic)
   W11: [X15, X16, X17, X18, X19]
-  W12: [X20, P7, X21, X22, X23, X24, X25, X26, X27, X28, X29, X30, X31, X32, X34, X35, X38, X39, X40, X41, X42, X43, X44, X45]      # quejas del 5-dic y 6-dic: idioma, portadas, «Limpiar», ficha rápida
+  W12: [X20, P7, X21, X22, X23, X24, X25, X26, X27, X28, X29, X30, X31, X32, X34, X35, X38, X39, X40, X41, X42, X43, X44, X45, X46, X47, X48, X49]      # quejas del 5-dic y 6-dic: idioma, portadas, «Limpiar», ficha rápida
 requisitos:
 - id: R1
   texto: Web de novedades de country/americana/folk y hard rock/AOR
@@ -197,18 +197,21 @@ requisitos:
   capa: web
   comprobaciones:
   - web:portada_semanas
+  - web:X46
 - id: R28
   texto: Ficha del disco
   origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:ficha
+  - web:X47
 - id: R29
   texto: 'Filtros: familia, subgénero múltiple, fechas (5 meses por defecto), sello, búsqueda'
   origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:filtros
+  - web:X48
 - id: R30
   texto: Pensada para móvil
   origen: docs/requisitos.md
@@ -1359,3 +1362,27 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X45
+- id: X46
+  texto: 'La portada agrupa los discos por semanas (cada semana abarca 7 días como mucho) con la más reciente arriba'
+  origen: data/tareas.yaml (N2.8, R27)
+  capa: web
+  comprobaciones:
+  - web:X46
+- id: X47
+  texto: 'La ficha de un disco con notas lleva portada, artista, título, fecha, sello, subgéneros, nota, reseñas y enlaces'
+  origen: data/tareas.yaml (N2.8, R28)
+  capa: web
+  comprobaciones:
+  - web:X47
+- id: X48
+  texto: 'Los filtros empiezan en 5 meses y dos subgéneros a la vez suman sus discos, con la cuenta hecha aparte'
+  origen: data/tareas.yaml (N2.8, R29)
+  capa: web
+  comprobaciones:
+  - web:X48
+- id: X49
+  texto: '«Lo mejor» del año está ponderado por número de reseñas: un disco con 1 reseña solo va por encima de uno con 3 o más si tiene mejor nota'
+  origen: data/tareas.yaml (N2.9, F5)
+  capa: web
+  comprobaciones:
+  - web:X49
