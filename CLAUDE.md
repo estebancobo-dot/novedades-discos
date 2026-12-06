@@ -24,6 +24,7 @@ corta (límite de tokens, de sesión o semanal).
 2. Trabaja en pasos pequeños. **Después de cada paso**: pruebas (`python -m pytest -q`; si toca la web,
    `node tests/e2e/web.mjs site`), actualiza `docs/progreso.md` y sube (`git commit` + `git push`).
    Nada importante puede quedar solo en el chat.
+   Para subir usa `scripts/subir.sh "mensaje"`: ejecuta pytest (y la web si tocaste `site/`), y solo entonces hace commit, fusiona y sube.
 3. Lo que se valide debe quedar **automático** (una comprobación en `scraper/validar.py`, una prueba o una
    regla), nunca "lo revisé a mano en el chat". Si hace falta una revisión humana, se guarda su resultado
    como dato de referencia (p. ej. `data/revision_clasificacion.csv`) y se comprueba solo cada semana.
@@ -35,7 +36,7 @@ corta (límite de tokens, de sesión o semanal).
    atiende: qué pide, con qué requisitos de `data/requisitos.yaml` se cumple (o `rechazada` y por qué), y si no
    pide nada, en `mensajes_sin_peticion`. La comprobación `peticiones_registradas` (P9) falla si falta algún
    mensaje, y `docs/validacion.md` («Tus peticiones») enseña el estado de cada una. Nada de lo que pida el usuario
-   puede quedar solo en el chat.
+   puede quedar solo en el chat. Si el mensaje pide trabajo nuevo, también se añade como tarea en `data/tareas.yaml` (cada una con `valida`; lo comprueba `tests/test_tareas.py`).
 7. **Contestar primero** (5-dic-2026): cada mensaje del usuario se contesta en cuanto llega, aunque sea en dos líneas y
    aunque haya trabajo en marcha; después se sigue. Nunca se queda un mensaje horas sin respuesta.
 8. **Lo largo, en GitHub y no en la sesión** (5-dic-2026, P10): recogidas completas, reclasificaciones y relecturas se

@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**53 tareas** · pendientes 41 · en curso 0 · hechas 12
+**53 tareas** · pendientes 38 · en curso 1 · hechas 14
 
 
 ## N0
@@ -94,6 +94,6 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 
 | Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
 |---|---|---|---|---|
-| N7.1 | Pruebas inestables (X25, X26) más robustas en GitHub: esperas por estado, no por tiempo | tests/e2e/web.mjs | 10 ejecuciones seguidas en la Action sin fallo | pendiente |
-| N7.2 | Antes de cada push: pytest y pruebas locales obligatorias (hook propio), para no subir pruebas rotas | .claude/settings.json o scripts/subir.sh | script scripts/subir.sh falla si pytest falla y no hace push | pendiente |
-| N7.3 | Cada mensaje nuevo del usuario crea su petición y sus tareas aquí (no solo en el chat) | CLAUDE.md, scraper/tareas.py | comprobación peticiones_registradas (P9) y tareas_con_valida | pendiente |
+| N7.1 | Pruebas inestables (X25, X26) más robustas en GitHub: esperas por estado, no por tiempo | tests/e2e/web.mjs | 10 ejecuciones seguidas en la Action sin fallo | en_curso |
+| N7.2 | Antes de cada push: pytest y pruebas locales obligatorias (hook propio), para no subir pruebas rotas | .claude/settings.json o scripts/subir.sh | tests/test_subir.py: scripts/subir.sh falla si pytest falla y no hace push | hecha |
+| N7.3 | Cada mensaje nuevo del usuario crea su petición y sus tareas aquí (no solo en el chat) | CLAUDE.md, scraper/tareas.py | comprobación peticiones_registradas (P9) y tareas_con_valida | hecha |
