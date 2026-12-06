@@ -138216,8 +138216,8 @@
    "punkgarage"
   ],
   "subgeneros": [
-   "indie-pop",
    "pop-punk",
+   "indie-pop",
    "post-hardcore"
   ],
   "etiquetas_originales": [],
@@ -204713,14 +204713,10 @@
   "estado": "publicado",
   "sello": "[no label]",
   "familias": [
-   "hardrock",
-   "indiepop",
    "synthdark"
   ],
   "subgeneros": [
-   "synthwave",
-   "indie-rock",
-   "prog-rock"
+   "synthwave"
   ],
   "etiquetas_originales": [],
   "descripciones": [],
@@ -219256,12 +219252,10 @@
   "estado": "publicado",
   "sello": "Despotz Records",
   "familias": [
-   "metal",
-   "synthdark"
+   "metal"
   ],
   "subgeneros": [
-   "symphonic-metal",
-   "goth-rock"
+   "symphonic-metal"
   ],
   "etiquetas_originales": [],
   "descripciones": [],
@@ -314308,8 +314302,8 @@
    "synthdark"
   ],
   "subgeneros": [
-   "synthwave",
-   "contemporary-folk"
+   "contemporary-folk",
+   "synthwave"
   ],
   "etiquetas_originales": [],
   "descripciones": [],
@@ -438910,14 +438904,9 @@
   "estado": "publicado",
   "sello": "Time Traveler",
   "familias": [
-   "blues",
-   "folk",
-   "hardrock"
+   "blues"
   ],
   "subgeneros": [
-   "contemporary-folk",
-   "prog-rock",
-   "singer-songwriter",
    "soul-blues"
   ],
   "etiquetas_originales": [],
