@@ -277,3 +277,16 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
     13:20 UTC, tarea «Revisar carga de 2025») que mira el resultado, arregla lo que falle y deja el resumen. Si la recogida no ha acabado,
     reprograma otra de 120 min. **Corrección (mensaje 120)**: sin esperas ni sondeos: la sesión está suscrita a la PR #30 (cerrada) y el flujo
     `aviso.yml` comenta ahí al terminar cada recogida/publicación y cuando algo falla, lo que despierta a la sesión sola. Las recogidas cortadas se reanudan solas cada día a las 04:47 UTC.
+
+### 26. 6-dic (tarde) — respuesta al mensaje 123 (Q085): ficha lenta, «Limpiar», Tidal
+- **Medido** en la web publicada (conexión rápida del servidor): la portada de la ficha tarda 0,1–0,9 s y es de 1000×1000 px,
+  de servidores externos; en móvil real será peor. Además la imagen de la ficha llevaba `loading="lazy"` (retraso añadido).
+  **Arreglado** (X29): la portada pequeña del listado sale al instante, la grande (600 px) se funde encima, y la de la ficha ya no es perezosa.
+- **«Limpiar»** funcionaba con los filtros del panel (sello, fechas, nota) pero NO quitaba la búsqueda, el género de arriba ni el artista.
+  **Arreglado** (X30) con prueba en el navegador.
+- **Tidal**: el botón siempre fue `tidal.com/search?q=…` salvo si el disco tiene su identificador (1931 de 5245 discos), en cuyo caso
+  el enlace es `tidal.com/album/ID`, que sí abre la app. Es lo único comprobable; no hay forma de abrir la app sin identificador.
+- Fallo propio hallado: `requisitos.yaml` tenía la clave `W12` repetida y la segunda borraba la primera (X21 y X22 nunca se comprobaban).
+  Unificada + prueba `test_yaml_sin_claves_repetidas`.
+- **Pendiente** (no hecho aún): X23–X28 (fechas→lista plana, discografía con color, márgenes de escritorio, chips de fechas, listas anuales completas),
+  medir la navegación entre listados, 237 portadas por copiar. NO se sube a la rama mientras corra la Action de 2025 (en curso).

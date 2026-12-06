@@ -224,3 +224,27 @@ def test_etiquetas_que_no_son_genero_estan_configuradas():
     from scraper.util import normalizar
     nog = {normalizar(x) for x in cargar_config()["reglas"]["etiquetas_no_genero"]}
     assert "female vocals" in nog and "grunge" not in nog and "country" not in nog
+
+
+def test_yaml_sin_claves_repetidas():
+    """Una clave repetida en un YAML se come a la anterior sin avisar (pasó con la fase W12 de requisitos.yaml)."""
+    import glob
+    import yaml
+
+    class Estricto(yaml.SafeLoader):
+        pass
+
+    def mapa(loader, nodo, deep=False):
+        vistas = set()
+        for k, _ in nodo.value:
+            clave = loader.construct_object(k, deep=deep)
+            assert clave not in vistas, f"clave repetida «{clave}» en línea {k.start_mark.line + 1}"
+            vistas.add(clave)
+        return yaml.SafeLoader.construct_mapping(loader, nodo, deep)
+
+    Estricto.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, mapa)
+    for f in glob.glob("data/*.yaml"):
+        try:
+            yaml.load(open(f, encoding="utf-8"), Loader=Estricto)
+        except AssertionError as e:
+            raise AssertionError(f"{f}: {e}")
