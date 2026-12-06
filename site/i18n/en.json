@@ -267,5 +267,14 @@
   "leyenda.destacado": "Average score of 8 or more, or 3 or more reviews. You can filter by it in Filters.",
   "leyenda.tipo": "Not a studio album (live, compilation…).",
   "leyenda.lista": "It's in My list.",
-  "comun.cerrar": "Close"
+  "comun.cerrar": "Close",
+  "dtipo.todos": "All",
+  "dtipo.album": "Albums",
+  "dtipo.ep": "EPs",
+  "dtipo.directo": "Live",
+  "dtipo.recopilatorio": "Compilations",
+  "dorden.etiqueta": "Sort",
+  "dorden.nuevo": "Newest",
+  "dorden.antiguo": "Oldest",
+  "dorden.nota": "Best rated"
 }

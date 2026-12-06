@@ -1,12 +1,12 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-06 17:25 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-06T17:22:32+00:00.
+Escrito solo el 2026-12-06 17:35 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-06T17:35:38+00:00.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 197 de 208 en verde (**95 %**) · 🟡 aviso 2 · ⚪ sin datos 1 · ⚫ sin comprobar 8
-- **Tus peticiones del chat**: 88 de 94 cumplidas (**94 %**); 1 rechazada por una regla tuya
-- **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 5/5 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 12/12
+- **Requisitos**: 199 de 210 en verde (**95 %**) · 🟡 aviso 2 · ⚪ sin datos 1 · ⚫ sin comprobar 8
+- **Tus peticiones del chat**: 88 de 95 cumplidas (**93 %**); 1 rechazada por una regla tuya
+- **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 5/5 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 14/14
 
 ## En marcha
 
@@ -43,3 +43,4 @@ Un paso está hecho cuando todos sus requisitos están en verde. Los días son e
 - Q058 (mensaje 76): Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) — falta R13
 - Q061 (mensaje 80): ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensifier (80–82) — falta R44
 - Q095 (mensaje 143): ¿Está todo apuntado de verdad en el plan y la agenda? (con capturas: la carga de 2025 a medias y el uso del plan al 75 % semanal y 68 % de contexto) — falta N1, N2, N3, N4, N5, N6
+- Q096 (mensaje 144): Que el relevo entre sesiones funcione (no quiere cambiar de sesión) y que haya un plan detallado a bajo nivel de todas las tareas pendientes, con cómo validar cada una automáticamente — falta N7

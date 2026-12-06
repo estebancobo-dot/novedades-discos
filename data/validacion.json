@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06T17:22:32+00:00",
+ "fecha": "2026-12-06T17:35:38+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -40,7 +40,7 @@
    "ok": 5
   },
   "web": {
-   "ok": 127,
+   "ok": 129,
    "sin_comprobar": 5
   }
  },
@@ -1715,6 +1715,22 @@
    "capa": "proceso",
    "texto": "Proceso sano: pruebas estables en GitHub y nada se sube con pruebas rotas; cada mensaje del usuario genera su petición y sus tareas (data/tareas.yaml)",
    "comprobaciones": []
+  },
+  "X31": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "En la página del artista, la discografía se puede filtrar por tipo (álbumes, EP, directos, recopilatorios) y el número cuadra",
+   "comprobaciones": [
+    "web:X31"
+   ]
+  },
+  "X32": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "En la página del artista, la discografía se puede ordenar por más nuevo, más antiguo y mejor nota",
+   "comprobaciones": [
+    "web:X32"
+   ]
   }
  },
  "comprobaciones": {
@@ -1849,7 +1865,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: le falta synthwave; falta la familia synthdark",
-    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
+    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
     "Art d’Ecco – Scheele's Green: le falta glam-sleaze",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -2145,7 +2161,7 @@
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 236,
+   "valor": 245,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
@@ -2327,8 +2343,8 @@
   },
   "peticiones_registradas": {
    "estado": "ok",
-   "valor": 95,
-   "detalle": "95 peticiones de 143 mensajes; todas con requisito",
+   "valor": 96,
+   "detalle": "96 peticiones de 146 mensajes; todas con requisito",
    "ejemplos": []
   },
   "datos_al_dia": {
@@ -2517,23 +2533,23 @@
    "lista": true
   },
   "W12": {
-   "total": 12,
-   "ok": 12,
+   "total": 14,
+   "ok": 14,
    "faltan": [],
    "lista": true
   }
  },
  "totales": {
-  "ok": 197,
+  "ok": 199,
   "aviso": 2,
   "sin_datos": 1,
   "sin_comprobar": 8
  },
  "peticiones": {
-  "total": 95,
+  "total": 96,
   "cumplida": 88,
   "rechazada": 1,
-  "pendiente": 6,
+  "pendiente": 7,
   "lista": [
    {
     "id": "Q001",
@@ -3216,6 +3232,15 @@
      "N4",
      "N5",
      "N6"
+    ]
+   },
+   {
+    "id": "Q096",
+    "mensaje": 144,
+    "pide": "Que el relevo entre sesiones funcione (no quiere cambiar de sesión) y que haya un plan detallado a bajo nivel de todas las tareas pendientes, con cómo validar cada una automáticamente",
+    "estado": "pendiente",
+    "faltan": [
+     "N7"
     ]
    }
   ]
