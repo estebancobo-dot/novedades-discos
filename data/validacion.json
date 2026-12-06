@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06T11:18:24+00:00",
+ "fecha": "2026-12-06T11:35:39+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -37,8 +37,8 @@
    "ok": 5
   },
   "web": {
-   "ok": 125,
-   "sin_comprobar": 3
+   "ok": 126,
+   "sin_comprobar": 2
   }
  },
  "requisitos": {
@@ -1637,7 +1637,7 @@
    ]
   },
   "X26": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Los botones de escucha abren la aplicación (Tidal, Spotify, Apple Music) cuando el disco tiene su identificador; si solo hay búsqueda, se dice",
    "comprobaciones": [
@@ -2098,7 +2098,7 @@
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 232,
+   "valor": 233,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
@@ -2470,17 +2470,17 @@
    "lista": true
   },
   "W12": {
-   "total": 10,
-   "ok": 10,
+   "total": 11,
+   "ok": 11,
    "faltan": [],
    "lista": true
   }
  },
  "totales": {
-  "ok": 195,
+  "ok": 196,
   "aviso": 2,
   "sin_datos": 1,
-  "sin_comprobar": 3
+  "sin_comprobar": 2
  },
  "peticiones": {
   "total": 86,
@@ -3086,7 +3086,6 @@
     "pide": "Análisis honesto y completo (qué queda del plan; usabilidad y funcional; cada pantalla revisada; carga lenta; filtros; filtros rápidos de fechas; márgenes; navegación confusa; estilo moderno; Tidal no abre la app; cómo se validó; discografía con los discos reseñados con otro color; imágenes lentas; texto y divisiones confusos; cómo funcionan las webs de referencia; dónde están los listados anuales completos; qué hacemos mejor, peor o igual)",
     "estado": "pendiente",
     "faltan": [
-     "X26",
      "X28"
     ]
    },
@@ -3096,7 +3095,6 @@
     "pide": "La foto del detalle de un disco tarda ~2 s con 5G/wifi y los listados tardan; comprobar que «Limpiar filtros» funciona; Tidal se abría la app y ya no; analizar al 100 % en detalle todo lo pedido (cientos de cosas) y decir qué se arregla y cómo",
     "estado": "pendiente",
     "faltan": [
-     "X26",
      "X28"
     ]
    },

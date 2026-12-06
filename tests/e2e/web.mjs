@@ -1218,9 +1218,9 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   const cerrar = async () => { if (await p.locator('#panel:not([hidden])').count()) await p.click('#cerrarFiltros'); await p.waitForTimeout(700); };
   const ver = async () => p.evaluate(() => ({ secciones: [...document.querySelectorAll('#contenido [data-seccion]')].map(e => e.dataset.seccion),
     cab: document.querySelector('[data-seccion="resultados"] h2')?.innerText.replace(/\s+/g, ' ') || '', ver: document.querySelector('#aplicar, #verResultados, #numResultados')?.innerText || '' }));
-  for (const [chip, nombre] of [['This year', 'Este año'], ['All dates', 'Todas las fechas']]) {
+  for (const [chip, nombre] of [['anio', 'Este año'], ['todo', 'Todas las fechas']]) {
     await abrir(); 
-    await p.locator('#panel').getByRole('button', { name: chip, exact: true }).first().click(); await p.waitForTimeout(300);
+    await p.locator(`#panel [data-rapido="${chip}"]`).click({ timeout: 15000 }); await p.waitForTimeout(300);
     await cerrar();
     const r = await ver();
     comprobar(r.secciones.includes('resultados') && !r.secciones.includes('semana'), `«${nombre}» da una lista de resultados y no la portada con sus secciones (${r.secciones.join(', ')}; ${r.cab})`, 'X23');
@@ -1260,6 +1260,25 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     comprobar(r.n >= 4 && r.cortados.length === 0, `a ${ancho} px (${loc}) los ${r.n} filtros rápidos de fecha se ven enteros (cortados: ${r.cortados.join(', ') || 'ninguno'})`, 'X27');
     await ctx.close();
   }
+}
+// X26: los botones de escucha con identificador llevan al disco (abren la app en el móvil); los que solo buscan lo dicen
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await p.waitForSelector('.tarjeta');
+  let conDirecto = 0, conBusqueda = 0, malos = [];
+  for (let i = 0; i < 12 && (!conDirecto || !conBusqueda); i++) {
+    await p.locator('.tarjeta').nth(i).click(); await p.waitForSelector('#ficha .enlaces a'); await p.waitForTimeout(700);
+    const r = await p.evaluate(() => { const a = [...document.querySelectorAll('#ficha .enlaces a')].filter(x => /tidal|spotify|apple/.test(x.href));
+      return { directos: a.filter(x => !x.classList.contains('busqueda') && /\/(album|track|playlist)\//.test(x.href)).length, busq: a.filter(x => x.classList.contains('busqueda')).length,
+        otros: a.filter(x => !x.classList.contains('busqueda') && !/\/(album|track|playlist)\//.test(x.href)).map(x => x.href),
+        nota: !!document.querySelector('#ficha .nota-busqueda') && document.querySelector('#ficha .nota-busqueda').offsetParent !== null }; });
+    if (r.directos) conDirecto++; if (r.busq) { conBusqueda++; if (!r.nota) malos.push('sin nota'); } malos.push(...r.otros);
+    await p.click('#ficha .f-cerrar'); await p.waitForTimeout(300);
+  }
+  comprobar(conDirecto > 0 && malos.length === 0, `enlaces de Tidal/Spotify/Apple: directos al disco en ${conDirecto} fichas, y los de solo búsqueda llevan la nota (${conBusqueda} fichas; fallos: ${malos.join(', ') || 'ninguno'})`, 'X26');
+  await ctx.close();
 }
 // X29 y X30 (Q085): ficha con portada al instante y «Limpiar» total
 {
