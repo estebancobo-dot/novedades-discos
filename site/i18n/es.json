@@ -276,5 +276,9 @@
   "dorden.etiqueta": "Orden",
   "dorden.nuevo": "Más nuevo",
   "dorden.antiguo": "Más antiguo",
-  "dorden.nota": "Mejor nota"
+  "dorden.nota": "Mejor nota",
+  "ficha.puesto": "Puesto n.º {n} de {anio}",
+  "generos.boton": "Géneros",
+  "generos.titulo": "Géneros",
+  "generos.intro": "Todos los géneros de la web con el número de discos de cada uno. Toca uno para ver sus discos."
 }

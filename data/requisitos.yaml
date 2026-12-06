@@ -20,7 +20,7 @@ fases:
   W9: [X1, X2, X3, X4, X5, X6, X7, X8, X9]          # navegación y usabilidad (docs/ux-navegacion.md, 4-dic)
   W10: [X10, X11, X12, X13, X14, R42, C21]          # móvil Android y discos conocidos primero (peticiones del 4-dic)
   W11: [X15, X16, X17, X18, X19]
-  W12: [X20, P7, X21, X22, X23, X24, X25, X26, X27, X28, X29, X30, X31, X32]      # quejas del 5-dic y 6-dic: idioma, portadas, «Limpiar», ficha rápida
+  W12: [X20, P7, X21, X22, X23, X24, X25, X26, X27, X28, X29, X30, X31, X32, X34, X35, X38, X39]      # quejas del 5-dic y 6-dic: idioma, portadas, «Limpiar», ficha rápida
 requisitos:
 - id: R1
   texto: Web de novedades de country/americana/folk y hard rock/AOR
@@ -1299,3 +1299,27 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X32
+- id: X34
+  texto: 'Cada fila de la discografía lleva portada (o marcador), año y, en los discos que tenemos, reseñas y nota; en el móvil nada se sale de la pantalla'
+  origen: data/tareas.yaml (N4.5)
+  capa: web
+  comprobaciones:
+  - web:X34
+- id: X35
+  texto: 'La ficha dice el puesto del disco en «Lo mejor» de su año («Puesto n.º 3 de 2026»), igual que esa lista, y al tocarlo se va a ella'
+  origen: data/tareas.yaml (N4.6)
+  capa: web
+  comprobaciones:
+  - web:X35
+- id: X38
+  texto: 'Hay una pantalla «Géneros» con todos los subgéneros de nuestra clasificación, cada uno con su número real de discos y su descripción; al tocar uno se ve la lista con ese mismo número'
+  origen: data/tareas.yaml (N5.1)
+  capa: web
+  comprobaciones:
+  - web:X38
+- id: X39
+  texto: 'Un género tiene dirección propia («?genero=»): recargar lo conserva, «Atrás» vuelve a la pantalla de Géneros y hay una miga «‹ Géneros»'
+  origen: data/tareas.yaml (N5.2)
+  capa: web
+  comprobaciones:
+  - web:X39

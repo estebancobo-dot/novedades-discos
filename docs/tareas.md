@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**53 tareas** · pendientes 50 · en curso 2 · hechas 1
+**53 tareas** · pendientes 46 · en curso 0 · hechas 7
 
 
 ## N0
@@ -65,11 +65,11 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
 |---|---|---|---|---|
 | N4.1 | Campo `tipo` fiable por disco (álbum, EP, single, directo, recopilatorio) en los datos | scraper/clasificar.py, scraper/web.py | comprobación tipo_presente ≥ 99 % de los discos | pendiente |
-| N4.2 | Discografía del artista: filtro por tipo (Todos, Álbumes, EP, Singles, Directos, Recopilatorios) | site/app.js, site/styles.css, site/i18n/*.json | prueba X31: cada tipo muestra solo ese tipo y el contador coincide | en_curso |
-| N4.3 | Discografía: orden por fecha, nota o popularidad | site/app.js, site/i18n/*.json | prueba X32: orden correcto en las 3 opciones, también con empates | en_curso |
+| N4.2 | Discografía del artista: filtro por tipo (Todos, Álbumes, EP, Singles, Directos, Recopilatorios) | site/app.js, site/styles.css, site/i18n/*.json | prueba X31: cada tipo muestra solo ese tipo y el contador coincide | hecha |
+| N4.3 | Discografía: orden por fecha, nota o popularidad | site/app.js, site/i18n/*.json | prueba X32: orden correcto en las 3 opciones, también con empates | hecha |
 | N4.4 | Discografía: «ocultar singles» — NO APLICA: los datos de MusicBrainz solo traen Álbum y EP (no se piden singles) | scraper/artistas.py | comprobación de datos: ningún tipo «Single» en site/data/artistas; si algún día se piden singles, se añade el interruptor | hecha |
-| N4.5 | Fila de discografía con portada, año, nº de reseñas y nota (como RYM y AOTY) | site/app.js, site/styles.css | prueba X34: cada fila tiene portada o marcador, año y nota si hay; sin desbordes a 360 px | pendiente |
-| N4.6 | Puesto del año en la ficha («#12 de 2026») calculado con nuestro ranking | scraper/web.py, site/app.js | prueba X35: el puesto de la ficha = posición en «Lo mejor» de ese año | pendiente |
+| N4.5 | Fila de discografía con portada, año, nº de reseñas y nota (como RYM y AOTY) | site/app.js, site/styles.css | prueba X34: cada fila tiene portada o marcador y año; sin desbordes a 360 px (reseñas y nota solo en los discos que tenemos) | hecha |
+| N4.6 | Puesto del año en la ficha («#12 de 2026») calculado con nuestro ranking | scraper/web.py, site/app.js | prueba X35: el puesto de la ficha = posición en «Lo mejor» de ese año | hecha |
 | N4.7 | Guardar el puesto de cada disco en cada lista anual (hoy sale alfabético) | scraper/lectores.py, scraper/web.py, site/data/listas/ | prueba X36: las listas salen en el orden del medio; test de datos: puesto 1..n sin huecos cuando la fuente lo da | pendiente |
 | N4.8 | Charts de «Lo mejor» filtrables por género y por semana además de año | site/app.js | prueba X37: filtro de género reduce la lista y el número del botón coincide | pendiente |
 
@@ -77,8 +77,8 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 
 | Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
 |---|---|---|---|---|
-| N5.1 | Pantalla Géneros: familias y subgéneros con nº de discos (sin textos inventados: solo los nuestros) | site/app.js, scraper/web.py, site/i18n/*.json | prueba X38: cada subgénero lista su nº real y al tocarlo filtra con ese mismo nº | pendiente |
-| N5.2 | Dirección propia `?genero=` y migas | site/app.js | prueba X39: recargar conserva el género; «Atrás» vuelve a Géneros | pendiente |
+| N5.1 | Pantalla Géneros: familias y subgéneros con nº de discos (sin textos inventados: solo los nuestros) | site/app.js, scraper/web.py, site/i18n/*.json | prueba X38: cada subgénero lista su nº real y al tocarlo filtra con ese mismo nº | hecha |
+| N5.2 | Dirección propia `?genero=` y migas | site/app.js | prueba X39: recargar conserva el género; «Atrás» vuelve a Géneros | hecha |
 | N5.3 | «Under the radar»: discos con ≥ 2 reseñas de medios especializados y poca fama | scraper/web.py, site/app.js | test de datos: criterio en data/config.yaml; prueba X40: la sección sale y tiene ≥ 5 discos | pendiente |
 | N5.4 | Español e inglés completos en todo lo nuevo | site/i18n/*.json | comprobaciones idiomas_completos y prueba en inglés sin texto en español | pendiente |
 

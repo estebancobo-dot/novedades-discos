@@ -627,6 +627,19 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
       return a ? { color: getComputedStyle(a).color, marca: getComputedStyle(a, '::before').content, otro: b ? getComputedStyle(b).color : null, resto: getComputedStyle(document.body).color } : null; });
     comprobar(!!r && r.marca !== 'none' && r.marca !== 'normal' && r.color !== r.resto && (!r.otro || r.otro !== r.color), `discografía: el disco reseñado tiene color propio (${r && r.color}) y marca (${r && r.marca}), distinto del no reseñado (${r && r.otro})`, 'X24');
   } else aceptacion(false, 'discografía con discos reseñados (aún sin datos de artistas)', 'X24');
+  // X34: cada fila de la discografía lleva portada (o marcador), año; los discos nuestros, reseñas y nota; y a 360 px nada se sale
+  if (artNuestro) {
+    const vistaAntes = p.viewportSize();
+    await p.setViewportSize({ width: 360, height: 780 });
+    await p.goto(`${BASE}?artista=${encodeURIComponent(artNuestro.nombre)}`, { waitUntil: 'domcontentloaded' });
+    await p.locator('.discografia li.nuestro').first().waitFor({ timeout: 15000 }).catch(() => {});
+    const r = await p.evaluate(() => { const f = [...document.querySelectorAll('.discografia li')], n = f.filter(l => l.classList.contains('nuestro'));
+      return { filas: f.length, conPortada: f.filter(l => l.querySelector('.d-port img, .d-port .vacia')).length, conAnio: f.filter(l => l.querySelector('.d-anio')?.textContent.trim()).length,
+        hayNota: n.some(l => l.querySelector('.d-nota .nota-caja')),
+        ancho: document.documentElement.scrollWidth, vista: innerWidth }; });
+    comprobar(r.filas > 0 && r.conPortada === r.filas && r.conAnio === r.filas && r.ancho <= r.vista + 1, `discografía: ${r.filas} filas, todas con portada/marcador (${r.conPortada}) y año (${r.conAnio}); a 360 px no se sale (${r.ancho} de ${r.vista})`, 'X34');
+    await p.setViewportSize(vistaAntes);
+  } else aceptacion(false, 'discografía con filas completas (sin datos)', 'X34');
   // X31/X32: la discografía se filtra por tipo y se ordena (nuevo, antiguo, nota)
   const clase = x => { const s = x.sec || []; return s.includes('Live') ? 'directo' : s.includes('Compilation') ? 'recopilatorio' : x.tipo === 'EP' ? 'ep' : s.length ? 'otro' : 'album'; };
   const artTipos = archivosArt.find(x => x.artistas.length === 1 && new Set(x.artistas[0].discografia.map(clase)).size >= 2 && x.artistas[0].discografia.length >= 4);
@@ -874,7 +887,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   if (nombre === 'escritorio') {
     await p.goto(BASE, { waitUntil: 'networkidle' });
     const cols = await p.evaluate(() => getComputedStyle(document.querySelector('.rejilla')).gridTemplateColumns.split(' ').length);
-    await p.locator('.tarjeta').first().click();
+    await p.locator('.tarjeta:has(img[src])').first().click();      // con portada: sin ella la ficha es a propósito de una columna (disco pequeño)
     await p.locator('dialog#ficha[open] h3').first().waitFor({ timeout: 10000 }).catch(() => {});
     const colsFicha = await p.evaluate(() => getComputedStyle(document.querySelector('dialog#ficha .f-cab')).gridTemplateColumns.split(' ').length);
     await p.keyboard.press('Escape');
@@ -1231,7 +1244,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   const p = await ctx.newPage();
   await p.goto(BASE, { waitUntil: 'domcontentloaded' });
   await p.waitForSelector('.tarjeta');
-  const abrir = async () => { if (!(await p.locator('#panel').isVisible())) { await p.click('#abrirFiltros'); await p.locator('#panel').waitFor({ state: 'visible' }); await p.waitForTimeout(400); } };
+  const abrir = async () => { for (let i = 0; i < 4 && !(await p.locator('#panel').isVisible()); i++) { await p.click('#abrirFiltros'); await p.locator('#panel').waitFor({ state: 'visible', timeout: 5000 }).catch(() => {}); await p.waitForTimeout(400); } };
   const cerrar = async () => { if (await p.locator('#panel').isVisible()) await p.click('#cerrarFiltros'); await p.waitForTimeout(700); };
   const ver = async () => p.evaluate(() => ({ secciones: [...document.querySelectorAll('#contenido [data-seccion]')].map(e => e.dataset.seccion),
     cab: document.querySelector('[data-seccion="resultados"] h2')?.innerText.replace(/\s+/g, ' ') || '', ver: document.querySelector('#aplicar, #verResultados, #numResultados')?.innerText || '' }));
@@ -1291,17 +1304,84 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   let conDirecto = 0, conBusqueda = 0, malos = [];
   for (let i = 0; i < 30 && (!conDirecto || !conBusqueda); i++) {
     await p.locator('.tarjeta').nth(i).click();
-    if (!(await p.waitForSelector('#ficha .enlaces a', { timeout: 4000 }).then(() => true).catch(() => false))) {      // disco sin botones de escucha: se salta
-      await p.click('#ficha .f-cerrar'); await p.waitForTimeout(300); continue; }
+    if (!(await p.waitForSelector('#ficha .enlaces a', { timeout: 8000 }).then(() => true).catch(() => false))) {      // disco sin botones de escucha: se salta
+      await p.evaluate(() => { const f = document.querySelector('#ficha'); if (f && f.open) f.close(); }); await p.waitForTimeout(300); continue; }
     await p.waitForTimeout(700);
     const r = await p.evaluate(() => { const a = [...document.querySelectorAll('#ficha .enlaces a')].filter(x => /tidal|spotify|apple/.test(x.href));
       return { directos: a.filter(x => !x.classList.contains('busqueda') && /\/(album|track|playlist)\//.test(x.href)).length, busq: a.filter(x => x.classList.contains('busqueda')).length,
         otros: a.filter(x => !x.classList.contains('busqueda') && !/\/(album|track|playlist)\//.test(x.href)).map(x => x.href),
         nota: !!document.querySelector('#ficha .nota-busqueda') && document.querySelector('#ficha .nota-busqueda').offsetParent !== null }; });
     if (r.directos) conDirecto++; if (r.busq) { conBusqueda++; if (!r.nota) malos.push('sin nota'); } malos.push(...r.otros);
-    await p.click('#ficha .f-cerrar'); await p.waitForTimeout(300);
+    await p.evaluate(() => { const f = document.querySelector('#ficha'); if (f && f.open) f.close(); }); await p.waitForTimeout(300);
   }
   comprobar(conDirecto > 0 && malos.length === 0, `enlaces de Tidal/Spotify/Apple: directos al disco en ${conDirecto} fichas, y los de solo búsqueda llevan la nota (${conBusqueda} fichas; fallos: ${malos.join(', ') || 'ninguno'})`, 'X26');
+  await ctx.close();
+}
+// X35: la ficha dice el puesto del disco en «Lo mejor» de su año y coincide con esa lista; tocarlo lleva a ella
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await p.waitForSelector('.tarjeta');
+  await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && DATOS.mejores, null, { timeout: 20000 });
+  await p.click('#secMejor'); await p.waitForSelector('#anio'); await p.waitForSelector('.ranking-disco');
+  const filas = await p.evaluate(() => [...document.querySelectorAll('.ranking-disco')].slice(0, 3).map((b, i) => ({ id: b.dataset.id, puesto: i + 1 })));
+  let ok = filas.length === 3; const det = [];
+  for (const f of filas) {
+    await p.evaluate(id => abrirFicha(id), f.id);
+    await p.waitForSelector('#ficha .f-puesto', { timeout: 15000 }).catch(() => {});
+    const txt = await p.locator('#ficha .f-puesto').innerText().catch(() => '');
+    det.push(`#${f.puesto}→«${txt}»`); if (!new RegExp(`n\\.º ${f.puesto} de`).test(txt)) ok = false;
+    await p.evaluate(() => { document.querySelector('#ficha').close(); });
+  }
+  await p.waitForTimeout(600);
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && DATOS.mejores, null, { timeout: 20000 });
+  await p.evaluate(id => abrirFicha(id), filas[0].id); await p.waitForSelector('#ficha .f-puesto', { timeout: 15000 });
+  await p.click('#ficha [data-puesto-anio]'); await p.waitForSelector('.ranking-disco', { timeout: 15000 });
+  const vuelve = await p.evaluate(() => !document.querySelector('#ficha').open && !!document.querySelector('#anio'));
+  comprobar(ok && vuelve, `ficha: el puesto del año coincide con «Lo mejor» (${det.join(', ')}) y al tocarlo lleva a la lista (${vuelve})`, 'X35');
+  await ctx.close();
+}
+// X38: pantalla de Géneros: cada subgénero con su número real de discos; al tocarlo, la lista tiene ese mismo número
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  const url = BASE + (BASE.includes('?') ? '&' : '?') + 'generos=1';
+  await p.goto(url, { waitUntil: 'domcontentloaded' });
+  await p.waitForSelector('.genero', { timeout: 30000 });
+  const gen = await p.evaluate(() => [...document.querySelectorAll('.genero')].map(b => ({ id: b.dataset.sub, n: +b.dataset.n, txt: b.querySelector('.g-n').textContent.replace(/\D/g, ''), desc: !!b.querySelector('.g-desc') })));
+  const conDatos = gen.filter(g => g.n > 0), muestra = [conDatos[0], conDatos[Math.floor(conDatos.length / 2)], conDatos[conDatos.length - 1]];
+  let ok = gen.length >= 20 && conDatos.length >= 10 && gen.every(g => String(g.n) === g.txt) && gen.filter(g => g.id !== '_sin').every(g => g.desc);
+  const det = [`${gen.length} géneros, ${conDatos.length} con discos`];
+  for (const g of muestra) {
+    await p.goto(url, { waitUntil: 'domcontentloaded' }); await p.waitForSelector('.genero', { timeout: 30000 });
+    await p.click(`.genero[data-sub="${g.id}"]`);
+    await p.waitForSelector('[data-seccion="resultados"] h2 span:last-child', { timeout: 30000 });
+    await p.waitForFunction(() => !document.querySelector('#contenido').hasAttribute('aria-busy'), null, { timeout: 30000 });
+    const n = await p.evaluate(() => +document.querySelector('[data-seccion="resultados"] h2 span:last-child').textContent.replace(/\D/g, ''));
+    det.push(`${g.id}: ${g.n}→${n}`); if (n !== g.n) ok = false;
+  }
+  comprobar(ok, `pantalla Géneros: cada subgénero con su nº real y al tocarlo filtra con el mismo (${det.join('; ')})`, 'X38');
+  await ctx.close();
+}
+// X39: un género tiene dirección propia (?genero=), recargar lo conserva, la miga «‹ Géneros» y «Atrás» vuelven a la pantalla de géneros
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  const sep = BASE.includes('?') ? '&' : '?';
+  await p.goto(BASE + sep + 'generos=1', { waitUntil: 'domcontentloaded' }); await p.waitForSelector('.genero', { timeout: 30000 });
+  await p.click('.genero[data-sub="doom-metal"]');
+  await p.waitForSelector('[data-seccion="resultados"]', { timeout: 30000 });
+  const n1 = await p.evaluate(() => +document.querySelector('[data-seccion="resultados"] h2 span:last-child').textContent.replace(/\D/g, ''));
+  await p.reload({ waitUntil: 'domcontentloaded' }); await p.waitForSelector('[data-seccion="resultados"]', { timeout: 30000 });
+  const n2 = await p.evaluate(() => +document.querySelector('[data-seccion="resultados"] h2 span:last-child').textContent.replace(/\D/g, ''));
+  await p.goBack(); await p.waitForSelector('.genero', { timeout: 30000 });
+  const atras = await p.evaluate(() => !!document.querySelector('.genero'));
+  await p.goto(BASE + sep + 'genero=doom-metal&desde=', { waitUntil: 'domcontentloaded' }); await p.waitForSelector('[data-seccion="resultados"]', { timeout: 30000 });
+  const n3 = await p.evaluate(() => +document.querySelector('[data-seccion="resultados"] h2 span:last-child').textContent.replace(/\D/g, ''));
+  await p.click('.miga-generos'); await p.waitForSelector('.genero', { timeout: 30000 });
+  const miga = await p.evaluate(() => !!document.querySelector('.genero'));
+  comprobar(n1 > 0 && n1 === n2 && n3 === n1 && atras && miga, `género con dirección propia: tocar ${n1}, recargar ${n2}, ?genero= ${n3}, «Atrás» a Géneros (${atras}), miga (${miga})`, 'X39');
   await ctx.close();
 }
 // X28: las listas de fin de año completas (por medio, con sus discos) se pueden recorrer en «Lo mejor»

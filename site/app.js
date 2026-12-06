@@ -252,7 +252,7 @@ async function compartir(titulo, texto, url) {
 function leerURL() {
   const p = new URLSearchParams(location.search);
   estado.familia = p.get("familia") || "todas";
-  estado.subs = new Set((p.get("sub") || "").split(",").filter(Boolean));
+  estado.subs = new Set((p.get("sub") || p.get("genero") || "").split(",").filter(Boolean));       // N5.2: «?genero=» es un alias de «?sub=»
   estado.desde = p.get("desde") ?? restarMeses(HOY, 5);
   estado.hasta = p.get("hasta") || "";
   estado.sello = p.get("sello") || "";
@@ -271,6 +271,7 @@ function leerURL() {
   estado.mesRanking = p.get("mes") || "";
   estado.unoPorArtista = p.get("uno") === "1";
   estado.lang = IDIOMAS.includes(p.get("lang")) ? p.get("lang") : "";
+  estado.generos = p.get("generos") === "1";
 }
 function urlEstado() {
   const p = new URLSearchParams();
@@ -292,6 +293,7 @@ function urlEstado() {
   if (estado.orden === "mejor" && estado.periodo !== "anio") p.set("periodo", estado.periodo);
   if (estado.orden === "mejor" && estado.periodo === "mes" && estado.mesRanking) p.set("mes", estado.mesRanking);
   if (estado.orden === "mejor" && estado.unoPorArtista) p.set("uno", "1");
+  if (estado.generos) p.set("generos", "1");
   if (estado.lang) p.set("lang", LANG);           // el enlace con idioma lo conserva
   const qs = p.toString();
   return qs ? "?" + qs : location.pathname;
@@ -336,9 +338,12 @@ function pintarFamilias() {
   const nav = $("#familias");
   const opciones = [["todas", t("cab.todo")], ...Object.entries(DATOS.familias).map(([k, f]) => [k, tx(f, "corto") || tx(f, "nombre")])];
   nav.innerHTML = opciones.map(([k, n]) =>
-    `<button role="tab" data-f="${k}" aria-selected="${estado.familia === k}">${esc(n)}</button>`).join("");
+    `<button role="tab" data-f="${k}" aria-selected="${estado.familia === k && !estado.generos}">${esc(n)}</button>`).join("")
+    + `<button role="tab" class="f-generos" data-generos="1" aria-selected="${!!estado.generos}">${esc(t("generos.boton"))}</button>`;
   nav.onclick = e => {
     const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.generos) { nuevoPaso(); Object.assign(estado, { generos: !estado.generos, artista: "", q: "", tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); return; }
+    estado.generos = false;
     estado.familia = b.dataset.f;
     if (estado.familia !== "todas") estado.subs = new Set([...estado.subs].filter(s => s === SIN_SUB || SUB[s]?.familias?.includes(estado.familia)));
     estado.tandas = 1; actualizar();
@@ -446,9 +451,37 @@ function pintarRapidos() {
 }
 
 let TURNO_PINTADO = 0;
+// N5.1: pantalla de géneros: cada subgénero de nuestra clasificación con su número real de discos; al tocarlo, esos discos
+function pintarGeneros() {
+  const cuenta = {};
+  for (const d of DATOS.discos) { for (const s of d.subgeneros) cuenta[s] = (cuenta[s] || 0) + 1; if (!d.subgeneros.length) cuenta[SIN_SUB] = (cuenta[SIN_SUB] || 0) + 1; }
+  const fila = (id, nombre, desc) => `<button class="genero" data-sub="${id}" data-n="${cuenta[id] || 0}"><span class="g-nombre">${esc(nombre)}</span>
+    <span class="g-n">${FMT.num.format(cuenta[id] || 0)}</span>${desc ? `<span class="g-desc">${esc(desc)}</span>` : ""}</button>`;
+  let html = `<section class="semana" data-seccion="generos"><h2><span>${esc(t("generos.titulo"))}</span><span>${t("discos.n", { n: DATOS.discos.length })}</span></h2><p class="g-intro">${esc(t("generos.intro"))}</p>`;
+  for (const [fk, fam] of Object.entries(DATOS.familias)) {
+    html += `<h3 class="fam-titulo fam-${fk}">${esc(tx(fam, "nombre"))}</h3>`;
+    for (const g of fam.grupos) {
+      if (g.otras) continue;
+      html += `<div class="grupo"><h4>${esc(tx(g, "nombre"))}</h4><div class="generos">${g.subs.map(s => fila(s.id, tx(s, "nombre"), tx(s, "descripcion"))).join("")}</div></div>`;
+    }
+  }
+  html += `<div class="grupo"><h4>${esc(t("panel.otros"))}</h4><div class="generos">${fila(SIN_SUB, t("panel.sin_subgenero"), "")}</div></div></section>`;
+  const main = $("#contenido");
+  main.classList.remove("lista", "tabla");
+  main.innerHTML = html;
+  main.onclick = e => {
+    const b = e.target.closest(".genero"); if (!b) return;
+    nuevoPaso();
+    Object.assign(estado, { generos: false, familia: "todas", subs: new Set([b.dataset.sub]), desde: "", hasta: "", q: "", sello: "", notaMin: 0,
+      conResenas: false, misArtistas: false, pais: "", destacados: false, milista: false, artista: "", orden: "fecha", tandas: 1 });
+    actualizar(); window.scrollTo({ top: 0 });
+  };
+}
+
 function pintar() {
   TURNO_PINTADO++;
   PRIORITARIAS = 4;
+  if (estado.generos) return pintarGeneros();
   const lista = DATOS.discos.filter(d => pasa(d));
   const main = $("#contenido");
   main.classList.toggle("lista", VISTA === "lista");
@@ -689,9 +722,11 @@ function htmlDiscografia(a, id) {
       `<option value="${k}"${k === orden ? " selected" : ""}>${t("dorden." + k)}</option>`).join("")}</select></label></div>` : "";
   return `<section class="bloque" data-seccion="discografia"><h2><span>${t("artista.discografia")}</span><span data-disco-n>${ds.length}</span></h2>
     ${controles}
-    <ol class="discografia">${ds.slice(0, n).map(x => `<li${x.id ? ' class="nuestro"' : ""} data-clase="${claseDisco(x)}"><span class="d-anio">${x.a || "—"}</span>
-      ${x.id ? `<button class="enlace-filtro abre-ficha" data-id="${esc(x.id)}">${esc(x.t)}</button>` : `<span class="d-titulo">${esc(x.t)}</span>`}
-      <span class="d-tipo">${tipoDisco(x)}</span></li>`).join("")}</ol>
+    <ol class="discografia">${ds.slice(0, n).map(x => { const d = x.id ? POR_ID[x.id] : null;       // N4.5: portada, año, reseñas y nota (solo de los discos que tenemos)
+      return `<li${x.id ? ' class="nuestro"' : ""} data-clase="${claseDisco(x)}"><span class="portada d-port">${d ? portadaHTML(d) : '<div class="vacia" aria-hidden="true"></div>'}</span><span class="d-anio">${x.a || "—"}</span>
+      <span class="d-cuerpo">${x.id ? `<button class="enlace-filtro abre-ficha" data-id="${esc(x.id)}">${esc(x.t)}</button>` : `<span class="d-titulo">${esc(x.t)}</span>`}
+      ${d && d.n_resenas ? `<small class="d-resenas">${t("resenas.n", { n: d.n_resenas })}</small>` : ""}</span>
+      <span class="d-tipo">${tipoDisco(x)}</span><span class="d-nota">${d ? cajaNota(d) : ""}</span></li>`; }).join("")}</ol>
     ${ds.length > n ? `<button class="mas" data-discografia="${esc(id)}">${t("artista.discografia_entera", { n: ds.length })}</button>` : ""}
     <p class="aviso">${t("artista.fuente_mb")}</p></section>`;
 }
@@ -860,6 +895,15 @@ function imprescindible(d) {
   return d.nota != null && d.nota >= r.nota && d.n_notas >= r.resenas;
 }
 const ETIQUETA_IMPRESCINDIBLE = () => `<span class="imprescindible">${t("mejores.imprescindible")}</span>`;
+
+// N4.6 (como el «#69 de 2026» de RYM): el puesto del disco en «Lo mejor» de su año, con el mismo orden que esa lista.
+function puestoAnio(d) {
+  const anio = d.fecha.slice(0, 4), max = (DATOS.ranking_max || { anio: 100 }).anio;
+  if (!(d.puntos > 0) || !anioCargado(anio)) return 0;
+  const orden = DATOS.discos.filter(x => x.fecha.startsWith(anio)).sort((a, b) => b.puntos - a.puntos || b.fecha.localeCompare(a.fecha));
+  const i = orden.findIndex(x => x.id === d.id);
+  return i >= 0 && i < max ? i + 1 : 0;
+}
 
 // Fila del ranking (F1, estilo AOTY): puesto, portada, título y artista, fecha y estilo, nota y nº de reseñas.
 function filaRanking(d, i) {
@@ -1113,6 +1157,8 @@ function pintarActivos() {
   else if (rapido[0] !== "recientes") etiqueta("fechas", t("rapido." + rapido[0]));
   // X11: «Quitar filtros» en cuanto hay alguno, el primero (a la vista sin desplazar la fila)
   if (et.length) et.unshift(`<button class="chip chip-sm quitar-todo" data-quitar="todo">${t("filtros.quitar_todo")}</button>`);
+  // N5.2: migas: con un solo género elegido, «‹ Géneros» vuelve a la pantalla de géneros
+  if (estado.subs.size === 1 && et.length && !estado.generos) et.unshift(`<button class="chip chip-sm miga-generos" data-miga="generos">‹ ${esc(t("generos.boton"))}</button>`);
   const caja = $("#activos"); caja.innerHTML = et.join(""); caja.hidden = !et.length;
 }
 
@@ -1148,7 +1194,7 @@ const cargarRecientes = () => cargarAnios(todosLosAnios().filter(a => a >= HOY.s
 // años que necesita lo que se ve (además del índice de inicio)
 function aniosNecesarios() {
   const todos = todosLosAnios();
-  if (estado.artista || estado.q || estado.sello || estado.milista) return todos;          // buscar: en todos los años
+  if (estado.generos || estado.artista || estado.q || estado.sello || estado.milista) return todos;          // buscar: en todos los años
   if (estado.orden === "mejor") return todos.filter(a => a === String(estado.anio));
   if (estado.desde && estado.desde >= DATOS.desde_inicio) return [];
   const desde = (estado.desde || "0000").slice(0, 4), hasta = (estado.hasta || "9999").slice(0, 4);
@@ -1329,6 +1375,7 @@ async function abrirFicha(id) {
       <div class="f-id">
         <nav class="migas" aria-label="${t("ficha.migas")}"><button class="enlace-filtro" data-migas-artista>${esc(d.artista)}</button><span aria-hidden="true">/</span><span>${esc(d.titulo)}</span></nav>
         <p class="f-meta">${meta}</p>
+        <p class="f-puesto" hidden></p>
         <h1 id="fichaTitulo" class="f-titulo">${esc(d.titulo)}</h1>
         <p class="de-artista">${t("ficha.de")} <button class="enlace-filtro" id="fichaArtista" title="${t("ficha.ver_artista")}">${esc(d.artista)}</button> ${botonSeguir(d.artista, "fSeguir")}</p>
         ${htmlNotaGrande(d)}
@@ -1393,6 +1440,11 @@ async function abrirFicha(id) {
   });
   $("#fichaArtista", dlg).onclick = () => filtrarPor("artista", d.artista);           // D1: su página
   $("[data-migas-artista]", dlg).onclick = () => filtrarPor("artista", d.artista);
+  // el puesto del año se añade en cuanto está cargado el año (sin hacer esperar a la ficha)
+  const ponerPuesto = () => { const n = puestoAnio(d), p = $(".f-puesto", dlg); if (!n || !p || FICHA_ABIERTA !== d.id) return; const a = d.fecha.slice(0, 4);
+    p.innerHTML = `<button class="enlace-filtro" data-puesto-anio="${esc(a)}">${t("ficha.puesto", { n, anio: a })}</button>`; p.hidden = false;
+    p.firstChild.onclick = () => { estado.anio = a; irSeccion("mejor"); }; };
+  ponerPuesto(); if (!puestoAnio(d)) cargarAnios([d.fecha.slice(0, 4)]).then(ponerPuesto);
   if (d.sello) $("#fichaSello", dlg).onclick = () => filtrarPor("sello", d.sello);
   dlg.querySelectorAll("[data-abrir]").forEach(b => { b.onclick = () => abrirFicha(b.dataset.abrir); });
   // U5: «Ver las N reseñas»
@@ -1512,6 +1564,8 @@ function eventos() {
   $("#fPais").onchange = e => { estado.pais = e.target.value; estado.tandas = 1; actualizar(); };
   // U2: quitar un filtro activo desde su etiqueta
   $("#activos").onclick = e => {
+    const m = e.target.closest("button[data-miga]");
+    if (m) { nuevoPaso(); Object.assign(estado, { generos: true, subs: new Set(), tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); return; }
     const b = e.target.closest("button[data-quitar]"); if (!b) return;
     const [tipo, valor] = b.dataset.quitar.split(":");
     if (tipo === "sub") estado.subs.delete(valor);
