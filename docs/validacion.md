@@ -20,9 +20,9 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
-| web | 138 | 0 | 0 | 0 | 5 |
+| web | 139 | 0 | 0 | 0 | 5 |
 
-**Total: 219 requisitos** · cumplen 208 · aviso 2 · no cumplen 0 · sin datos 1 · sin comprobación 8
+**Total: 220 requisitos** · cumplen 209 · aviso 2 · no cumplen 0 · sin datos 1 · sin comprobación 8
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -173,7 +173,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W9 | 🟢 9 de 9 | — |
 | W10 | 🟢 7 de 7 | — |
 | W11 | 🟢 5 de 5 | — |
-| W12 | 🟢 23 de 23 | — |
+| W12 | 🟢 24 de 24 | — |
 
 ## Todos los requisitos
 
@@ -398,3 +398,4 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X42 | Hay un ajuste «Mi servicio de escucha» en la ficha; se guarda en el navegador y se recuerd | web | 🟢 cumple |
 | X43 | El botón principal de la ficha lleva al servicio elegido (enlace directo, o su búsqueda co | web | 🟢 cumple |
 | X44 | Los enlaces de canción de la ficha buscan en el servicio elegido y cambian al cambiar de s | web | 🟢 cumple |
+| X45 | La portada pone primero discos conocidos de todos los estilos: al menos el 60 % de los 12  | web | 🟢 cumple |

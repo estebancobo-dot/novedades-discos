@@ -1451,6 +1451,19 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(!!cancion && /tidal\.com/.test(cancion) && /spotify\.com/.test(tras), `enlaces de canción: con Tidal «${cancion && new URL(cancion).host}», al cambiar a Spotify «${tras && new URL(tras).host}»`, 'X44');
   await ctx.close();
 }
+// X45 (mensaje 85): la portada pone primero discos conocidos de todos los estilos: ≥ 60 % de los 12 primeros de «Esta semana» tienen fama ≥ corte
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 });
+  const r = await p.evaluate(() => { const corte = DATOS.fama_cortes[0];
+    const ds = [...document.querySelectorAll('[data-seccion="semana"]')][0]?.querySelectorAll('.tarjeta') || [];
+    const primeros = [...ds].slice(0, 12).map(b => POR_ID[b.dataset.id]).filter(Boolean);
+    return { n: primeros.length, conocidos: primeros.filter(d => (d.fama ?? 0) >= corte).length, corte }; });
+  comprobar(r.n >= 8 && r.conocidos / r.n >= 0.6, `portada: ${r.conocidos} de los ${r.n} primeros discos de la semana son conocidos (fama ≥ ${r.corte}); mínimo 60 %`, 'X45');
+  await ctx.close();
+}
 // X28: las listas de fin de año completas (por medio, con sus discos) se pueden recorrer en «Lo mejor»
 {
   const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });

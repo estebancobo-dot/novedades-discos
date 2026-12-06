@@ -66,3 +66,18 @@ def test_niveles_de_evidencia_de_un_requisito():
 def test_requisito_sin_comprobaciones_de_un_paso_del_plan_esta_pendiente(monkeypatch):
     monkeypatch.setattr(auditoria, "pendientes_del_plan", lambda: {"T"})
     assert auditoria.evidencia_requisito({"id": "T", "comprobaciones": []}, {"comprobaciones": {}}, {})[0] == "pendiente"
+
+
+def test_el_informe_de_auditoria_incluye_todas_las_peticiones():
+    """N2.7: el informe escrito (docs/auditoria-mensajes.md) no se queda atrás: tiene todas las peticiones del momento."""
+    import json
+    from scraper.auditoria import RAIZ
+    filas, _ = auditoria.auditar()
+    escrito = json.loads((RAIZ / "data/auditoria_mensajes.json").read_text(encoding="utf-8"))
+    assert [f["id"] for f in escrito["peticiones"]] == [f["id"] for f in filas], "ejecuta: python -m scraper.auditoria"
+
+
+def test_la_auditoria_es_una_fase_del_proceso_automatico():
+    from scraper.pipeline import FASES
+    nombres = [f[0] for f in FASES]
+    assert "auditoria" in nombres and nombres.index("auditoria") > nombres.index("validar")

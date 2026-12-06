@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**54 tareas** · pendientes 38 · en curso 1 · hechas 15
+**54 tareas** · pendientes 36 · en curso 1 · hechas 17
 
 
 ## N0
@@ -41,12 +41,12 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
 |---|---|---|---|---|
 | N2.1 | Tabla data/revision_mensajes.csv: por cada petición de la web, ¿la prueba mide lo pedido? (sí/parcial/no + captura) | data/revision_mensajes.csv, docs/capturas/revision/ | comprobación revision_mensajes: ninguna petición de web sin fila; las «no/parcial» abren tarea | pendiente |
-| N2.2 | Msj 85/Q066: discos famosos de todos los estilos en la portada | tests/e2e/web.mjs | prueba: ≥ 60 % de los 12 primeros de la semana tienen fama ≥ corte | pendiente |
+| N2.2 | Msj 85/Q066: discos famosos de todos los estilos en la portada | tests/e2e/web.mjs | prueba X45: ≥ 60 % de los 12 primeros de la semana tienen fama ≥ corte | hecha |
 | N2.3 | Msj 109: idioma sin parpadeo, márgenes, portadas lentas, filtros | tests/e2e/web.mjs | X15–X18 siguen en verde en 4 anchos (360, 412, 768, 1280) | pendiente |
 | N2.4 | Msj 122: cada pantalla revisada (Novedades, Lo mejor, Próximos, Mi música, ficha, artista) en móvil, escritorio e inglés | docs/capturas/revision/ | script de capturas guarda las 6×3 pantallas y compara con las de la semana anterior | pendiente |
 | N2.5 | Msj 122: texto y divisiones confusos: lista de textos largos/ambiguos y su arreglo | site/i18n/*.json, site/styles.css | prueba: ningún texto de interfaz > 80 caracteres sin salto; sin_jerga en es y en | pendiente |
 | N2.6 | Msj 123: Tidal: porcentaje de discos con enlace directo (hoy 1931 de 5245) y mejora con ID de Tidal si hay fuente abierta | scraper/enriquecer.py | medida en validacion.json: % con enlace directo no baja; nota de búsqueda visible en el resto (X26) | pendiente |
-| N2.7 | Auditoría automática en cada validación (que `docs/auditoria-mensajes.md` no se quede desfasado) | scraper/pipeline.py | fase `auditoria` en el pipeline; test que falla si el informe tiene > 1 día de antigüedad | pendiente |
+| N2.7 | Auditoría automática en cada validación (que `docs/auditoria-mensajes.md` no se quede desfasado) | scraper/pipeline.py | fase `auditoria` en el pipeline; tests/test_auditoria.py: el informe tiene todas las peticiones y la fase va después de validar; scripts/subir.sh lo regenera | hecha |
 
 ## N3
 
