@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06T19:38:27+00:00",
+ "fecha": "2026-12-06T19:43:15+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -40,7 +40,7 @@
    "ok": 5
   },
   "web": {
-   "ok": 134,
+   "ok": 135,
    "sin_comprobar": 5
   }
  },
@@ -1771,6 +1771,14 @@
    "comprobaciones": [
     "web:X40"
    ]
+  },
+  "X41": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "En inglés, la pantalla de Géneros, la miga y «Under the radar» salen en inglés, sin texto en español",
+   "comprobaciones": [
+    "web:X41"
+   ]
   }
  },
  "comprobaciones": {
@@ -1905,7 +1913,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: le falta synthwave; falta la familia synthdark",
-    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
+    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
     "Art d’Ecco – Scheele's Green: le falta glam-sleaze",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -2573,14 +2581,14 @@
    "lista": true
   },
   "W12": {
-   "total": 19,
-   "ok": 19,
+   "total": 20,
+   "ok": 20,
    "faltan": [],
    "lista": true
   }
  },
  "totales": {
-  "ok": 204,
+  "ok": 205,
   "aviso": 2,
   "sin_datos": 1,
   "sin_comprobar": 8

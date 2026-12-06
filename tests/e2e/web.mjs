@@ -1396,6 +1396,25 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(r.n >= 5 && r.malos === 0, `«Under the radar»: ${r.n} discos, ${r.malos} fuera del criterio (≥${r.ur.resenas} reseñas, fama <${r.ur.fama_max})`, 'X40');
   await ctx.close();
 }
+// X41: en inglés, lo nuevo (Géneros, miga, Under the radar) sale en inglés y las descripciones de género también
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'en-US', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  const sep = BASE.includes('?') ? '&' : '?';
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' }); await p.waitForSelector('.tarjeta');
+  await p.waitForSelector('[data-seccion="under-radar"] h2', { timeout: 30000 }).catch(() => {});
+  const radar = await p.evaluate(() => document.querySelector('[data-seccion="under-radar"] h2 span')?.textContent || '');
+  const desc = await p.evaluate(() => document.querySelector('[data-seccion="under-radar"] .g-intro')?.textContent || '');
+  await p.goto(BASE + sep + 'generos=1', { waitUntil: 'domcontentloaded' }); await p.waitForSelector('.genero', { timeout: 30000 });
+  const g = await p.evaluate(() => ({ tab: document.querySelector('.f-generos')?.textContent, titulo: document.querySelector('[data-seccion="generos"] h2 span')?.textContent,
+    intro: document.querySelector('.g-intro')?.textContent, texto: document.querySelector('[data-seccion="generos"]').innerText }));
+  await p.click('.genero:not([data-sub="_sin"])'); await p.waitForSelector('.miga-generos', { timeout: 30000 });
+  const miga = await p.evaluate(() => document.querySelector('.miga-generos').textContent);
+  const espanol = /Géneros|Toca uno|discos|Sin subgénero|reseñas de medios/.test(g.texto + desc + miga + radar);
+  comprobar(g.tab === 'Genres' && g.titulo === 'Genres' && /Tap one/.test(g.intro) && /Genres/.test(miga) && radar === 'Under the radar' && /critic reviews/.test(desc) && !espanol,
+    `en inglés: pestaña «${g.tab}», título «${g.titulo}», miga «${miga}», «${radar}» (texto en español: ${espanol})`, 'X41');
+  await ctx.close();
+}
 // X28: las listas de fin de año completas (por medio, con sus discos) se pueden recorrer en «Lo mejor»
 {
   const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });

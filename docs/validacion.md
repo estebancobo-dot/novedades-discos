@@ -20,9 +20,9 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
-| web | 134 | 0 | 0 | 0 | 5 |
+| web | 135 | 0 | 0 | 0 | 5 |
 
-**Total: 215 requisitos** · cumplen 204 · aviso 2 · no cumplen 0 · sin datos 1 · sin comprobación 8
+**Total: 216 requisitos** · cumplen 205 · aviso 2 · no cumplen 0 · sin datos 1 · sin comprobación 8
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -173,7 +173,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W9 | 🟢 9 de 9 | — |
 | W10 | 🟢 7 de 7 | — |
 | W11 | 🟢 5 de 5 | — |
-| W12 | 🟢 19 de 19 | — |
+| W12 | 🟢 20 de 20 | — |
 
 ## Todos los requisitos
 
@@ -394,3 +394,4 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X38 | Hay una pantalla «Géneros» con todos los subgéneros de nuestra clasificación, cada uno con | web | 🟢 cumple |
 | X39 | Un género tiene dirección propia («?genero=»): recargar lo conserva, «Atrás» vuelve a la p | web | 🟢 cumple |
 | X40 | La portada tiene «Under the radar»: discos con varias reseñas de medios y poca fama (el cr | web | 🟢 cumple |
+| X41 | En inglés, la pantalla de Géneros, la miga y «Under the radar» salen en inglés, sin texto  | web | 🟢 cumple |

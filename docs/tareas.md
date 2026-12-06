@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**53 tareas** · pendientes 45 · en curso 0 · hechas 8
+**53 tareas** · pendientes 44 · en curso 0 · hechas 9
 
 
 ## N0
@@ -80,7 +80,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N5.1 | Pantalla Géneros: familias y subgéneros con nº de discos (sin textos inventados: solo los nuestros) | site/app.js, scraper/web.py, site/i18n/*.json | prueba X38: cada subgénero lista su nº real y al tocarlo filtra con ese mismo nº | hecha |
 | N5.2 | Dirección propia `?genero=` y migas | site/app.js | prueba X39: recargar conserva el género; «Atrás» vuelve a Géneros | hecha |
 | N5.3 | «Under the radar»: discos con ≥ 2 reseñas de medios especializados y poca fama | scraper/web.py, site/app.js | test de datos: criterio en data/config.yaml; prueba X40: la sección sale y tiene ≥ 5 discos | hecha |
-| N5.4 | Español e inglés completos en todo lo nuevo | site/i18n/*.json | comprobaciones idiomas_completos y prueba en inglés sin texto en español | pendiente |
+| N5.4 | Español e inglés completos en todo lo nuevo | site/i18n/*.json | comprobaciones idiomas_completos y prueba en inglés sin texto en español | hecha |
 
 ## N6
 
