@@ -305,5 +305,5 @@ publicacion:
 
 portadas:                  # copia de las portadas lentas de Cover Art Archive a la propia web (scraper/portadas.py)
   max_por_ejecucion: 600
-  intervalo: 1.2           # segundos entre peticiones
+  intervalo: 3             # segundos entre peticiones (a 1,2 s Cover Art Archive respondió 429 tras 124)
   reintento_dias: 60       # las que no tiene (404) no se vuelven a pedir hasta pasado este tiempo
