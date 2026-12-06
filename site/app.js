@@ -865,6 +865,7 @@ function pintarRanking(lista, main) {
     <label class="con-resenas"><input type="checkbox" id="unoPorArtista"${estado.unoPorArtista ? " checked" : ""}> <span>${t("mejores.uno_por_artista")}</span></label>
     <p class="aviso">${t("mejores.orden")} ${t("mejores.imprescindible_def", { nota: nota1(r.nota), n: r.resenas })}</p>
     ${orden.length ? `<ol class="ranking-lista">${orden.map(filaRanking).join("")}</ol>` : `<p class="estado">${t("mejores.sin_discos")}</p>`}</section>`;
+  main.insertAdjacentHTML("beforeend", seccionTalDia());
   main.querySelector(".periodos").onclick = e => {
     const b = e.target.closest("button[data-periodo]"); if (!b) return;
     estado.periodo = b.dataset.periodo; actualizar();
@@ -872,6 +873,20 @@ function pintarRanking(lista, main) {
   const sel = main.querySelector("#mesRanking");
   if (sel) sel.onchange = () => { estado.mesRanking = sel.value; actualizar(); };
   main.querySelector("#unoPorArtista").onchange = e => { estado.unoPorArtista = e.target.checked; actualizar(); };
+}
+
+// F8 «Tal día como hoy»: discos de años anteriores publicados el mismo día y mes que hoy (los mejor puntuados primero)
+function discosDeHoy(discos, hoy, max = 8) {
+  const md = hoy.slice(5), anio = hoy.slice(0, 4);
+  return discos.filter(d => d.fecha.slice(5) === md && d.fecha.slice(0, 4) < anio && d.fecha_exacta !== false)
+    .sort((a, b) => b.puntos - a.puntos || b.fecha.localeCompare(a.fecha)).slice(0, max);
+}
+function seccionTalDia() {
+  const l = discosDeHoy(DATOS.discos, HOY);
+  if (!l.length) return "";
+  return `<section class="semana" data-seccion="tal-dia"><h2><span>${t("hoy.titulo")}</span><span>${l.length}</span></h2>
+    <ul class="mini-tarjetas">${l.map(x => `<li><button class="mini" data-abrir="${esc(x.id)}">
+      <div class="portada">${portadaHTML(x, false, "112px")}</div><span class="m-titulo">${esc(x.artista)} – ${esc(x.titulo)}</span><span class="m-fecha">${fechaLarga(x.fecha, x.fecha_exacta)}</span></button></li>`).join("")}</ul></section>`;
 }
 
 // W9: el año de «Lo mejor», en su propia cabecera (antes en la de la web, junto al orden)

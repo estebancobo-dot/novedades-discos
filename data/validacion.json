@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06T04:00:47+00:00",
+ "fecha": "2026-12-06T04:14:02+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -38,8 +38,8 @@
    "ok": 5
   },
   "web": {
-   "ok": 116,
-   "sin_comprobar": 2
+   "ok": 117,
+   "sin_comprobar": 1
   }
  },
  "requisitos": {
@@ -941,7 +941,7 @@
    ]
   },
   "F8": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "\"Tal día como hoy\": discos que cumplen años",
    "comprobaciones": [
@@ -1708,7 +1708,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: le falta synthwave; falta la familia synthdark",
-    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
+    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
     "Art d’Ecco – Scheele's Green: le falta glam-sleaze",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -1740,7 +1740,7 @@
    "estado": "ok",
    "valor": {
     "activas": {
-     "country": 20,
+     "country": 22,
      "hardrock": 17,
      "metal": 4,
      "blues": 5,
@@ -2010,7 +2010,7 @@
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 227,
+   "valor": 228,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
@@ -2356,11 +2356,9 @@
   },
   "W7": {
    "total": 9,
-   "ok": 8,
-   "faltan": [
-    "F8"
-   ],
-   "lista": false
+   "ok": 9,
+   "faltan": [],
+   "lista": true
   },
   "W8": {
    "total": 18,
@@ -2394,9 +2392,9 @@
   }
  },
  "totales": {
-  "ok": 186,
+  "ok": 187,
   "sin_datos": 1,
-  "sin_comprobar": 2,
+  "sin_comprobar": 1,
   "aviso": 1,
   "fallo": 1
  },

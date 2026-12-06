@@ -134,6 +134,7 @@
   "ficha.confianza.alta": "Reliable date: {n} sources agree.",
   "ficha.confianza.media": "Date backed by a single source.",
   "ficha.confianza.baja": "Date not confirmed by any source.",
+  "hoy.titulo": "On this day",
   "ficha.aparece_en": "Featured in",
   "ficha.musicbrainz": "MusicBrainz page",
   "ficha.idioma_sin_verificar": "Language not verified.",

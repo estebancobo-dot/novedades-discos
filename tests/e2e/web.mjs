@@ -1140,6 +1140,29 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(['alta', 'media', 'baja'].includes(c.nivel) && /fecha/i.test(c.texto) && !/\{n\}|ficha\./.test(c.texto), `la ficha muestra la fiabilidad de la fecha: «${c.texto}»`, 'X20');
   await ctx.close();
 }
+// F8 «Tal día como hoy»: sale en «Lo mejor» cuando hay discos de otros años en la misma fecha y no sale si no los hay
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(BASE, { waitUntil: 'networkidle' });
+  await p.waitForSelector('.tarjeta');
+  const r = await p.evaluate(() => {
+    const base = DATOS.discos[0];
+    const falso = (id, f) => ({ ...base, id, fecha: f, puntos: 5, fecha_exacta: true });
+    const hoy = '2026-12-06';
+    const hay = discosDeHoy([falso('a', '2025-12-06'), falso('b', '2024-12-06'), falso('c', '2025-12-07'), falso('d', '2026-12-06')], hoy).map(x => x.id);
+    const nadie = discosDeHoy([falso('c', '2025-12-07'), falso('d', '2026-12-06')], hoy).length;
+    // en pantalla: con un disco de otro año en la fecha de hoy, «Lo mejor» enseña la sección
+    DATOS.discos.push(falso('prueba-f8', (Number(HOY.slice(0, 4)) - 1) + HOY.slice(4)));
+    estado.orden = 'mejor'; if (!estado.anio) estado.anio = anioPorDefecto(); pintar();
+    const seccion = document.querySelector('[data-seccion="tal-dia"] h2')?.innerText || '';
+    DATOS.discos.pop();
+    return { hay, nadie, seccion };
+  });
+  comprobar(r.hay.join() === 'a,b' && r.nadie === 0, `«Tal día como hoy» elige solo discos de años anteriores del mismo día y mes (${r.hay.join(',')})`, 'F8');
+  comprobar(/tal día como hoy/i.test(r.seccion), `«Lo mejor» enseña la sección «${r.seccion.replace(/\s+/g, ' ')}»`, 'F8');
+  await ctx.close();
+}
 // X17: «Limpiar» deja todo como al entrar (también el orden y Destacados)
 {
   const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });

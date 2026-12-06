@@ -24,6 +24,24 @@ def git(*a: str, ok: bool = False) -> subprocess.CompletedProcess:
     return subprocess.run(["git", *a], capture_output=True, text=True, check=not ok)
 
 
+def resolver_union_en_curso() -> bool:
+    """Tras un `git merge`/`git pull` con conflictos: los de datos generados se resuelven con la versión propia y se
+    termina la unión; si hay alguno que no es de datos, se aborta la unión y devuelve False."""
+    patrones = (cargar_config().get("publicacion") or {}).get("datos_de_la_rama") or []
+    conflictos = [f for f in git("diff", "--name-only", "--diff-filter=U", ok=True).stdout.split() if f]
+    if not conflictos:
+        return True
+    sol, reales = clasificar_conflictos(conflictos, patrones)
+    if reales:
+        git("merge", "--abort", ok=True)
+        return False
+    for f in sol:
+        git("checkout", "--ours", "--", f, ok=True)
+        git("add", "--", f, ok=True)
+    git("commit", "-q", "--no-edit", ok=True)
+    return True
+
+
 def main() -> int:
     patrones = (cargar_config().get("publicacion") or {}).get("datos_de_la_rama") or []
     r = git("merge", "origin/main", "--no-edit", ok=True)

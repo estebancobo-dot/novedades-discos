@@ -263,3 +263,12 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
     Orden de la vista previa y de la app igualados por `id` (portadas equivocadas). `validar --puerta` abierta: `sin_secretos` ignora ficheros
     que git lista pero ya no existen; las claves `pais.XW/XE` se reconocen como prefijo dinámico. **Siguiente**: comprobar el PR automático
     (¿«Allow GitHub Actions to create pull requests» activado?), miniaturas propias, vista plana al filtrar, R44, K3–K6.
+24. **Plan K2–K7 en una noche (6-dic, mensaje 117: «hazlo todo hasta acabar el plan»)**: K4 hecho (`data/respuestas.yaml` + comprobaciones
+    `respuesta_*`, `plan_y_commits_de_fase`, `sin_jerga`); K3: «reseñas por mes» mide un mes cuando han pasado 30 días desde su fin;
+    K5 hecho (confianza de la fecha alta/media/baja por disco, exactitud por fuente en `data/confianza_fuentes.json`, línea en la ficha, prueba X20);
+    K6 hecho (`data/fuentes_candidatas.yaml`: 26 candidatas probadas, 2 activadas: Beats Per Minute y Folking; el resto con su motivo);
+    F8 «Tal día como hoy» en «Lo mejor» (se llena sola al cargar otro año). `americanauk` y `klof` llevan `familia_sin_subgenero: country`
+    (Diana Darby – Otterson, Our Man in the Field – Silverado). `pipeline.git_guardar` resuelve conflictos de datos generados.
+    **Lección**: no subir a la rama mientras corre una recogida completa (el choque en docs/estado.md la paró a las 04:05).
+    **Siguiente**: recogida completa en la Action (Caitlyn Smith, las 2 fuentes nuevas, americanauk/klof) → mirar R44 y descartes; después K7
+    (`ventana.anios_completos: [2025, 2026]`) en otra Action.

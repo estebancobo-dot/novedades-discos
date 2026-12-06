@@ -19,9 +19,9 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
-| web | 116 | 0 | 0 | 0 | 2 |
+| web | 117 | 0 | 0 | 0 | 1 |
 
-**Total: 191 requisitos** · cumplen 186 · aviso 1 · no cumplen 1 · sin datos 1 · sin comprobación 2
+**Total: 191 requisitos** · cumplen 187 · aviso 1 · no cumplen 1 · sin datos 1 · sin comprobación 1
 
 ## Comprobaciones que fallan o avisan
 
@@ -134,7 +134,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W4 | 🟢 2 de 2 | — |
 | W5 | 🟢 5 de 5 | — |
 | W6 | 🟢 5 de 5 | — |
-| W7 | 8 de 9 | F8 |
+| W7 | 🟢 9 de 9 | — |
 | W8 | 🟢 18 de 18 | — |
 | W9 | 🟢 9 de 9 | — |
 | W10 | 🟢 7 de 7 | — |
@@ -256,7 +256,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | F5 | Orden ponderado por nº de reseñas (que un disco con 1 reseña no gane) | web | 🟢 cumple |
 | F6 | Opción "un disco por artista" en los rankings | web | 🟢 cumple |
 | F7 | "Imprescindibles" del mes (los de mejor nota con un mínimo de reseñas) | web | 🟢 cumple |
-| F8 | "Tal día como hoy": discos que cumplen años | web | ⚫ sin comprobación automática |
+| F8 | "Tal día como hoy": discos que cumplen años | web | 🟢 cumple |
 | G1 | Escuchar luego | web | 🟢 cumple |
 | G2 | Escuchados | web | 🟢 cumple |
 | G3 | Favoritos | web | 🟢 cumple |
