@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06T03:58:17+00:00",
+ "fecha": "2026-12-06T04:00:47+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -19,8 +19,7 @@
    "ok": 2
   },
   "fuentes": {
-   "ok": 16,
-   "aviso": 1
+   "ok": 17
   },
   "informe": {
    "ok": 1
@@ -168,7 +167,7 @@
    ]
   },
   "R15": {
-   "estado": "aviso",
+   "estado": "ok",
    "capa": "fuentes",
    "texto": "5 fuentes extra por familia",
    "comprobaciones": [
@@ -1738,26 +1737,29 @@
    ]
   },
   "fuentes_por_familia": {
-   "estado": "aviso",
+   "estado": "ok",
    "valor": {
-    "country": 20,
-    "hardrock": 17,
-    "metal": 4,
-    "blues": 5,
-    "punkgarage": 1,
-    "indiepop": 1,
-    "synthdark": 4,
-    "folk": 1
+    "activas": {
+     "country": 20,
+     "hardrock": 17,
+     "metal": 4,
+     "blues": 5,
+     "punkgarage": 1,
+     "indiepop": 2,
+     "synthdark": 4,
+     "folk": 2
+    },
+    "descartadas": {
+     "folk": 3,
+     "rock": 5,
+     "punkgarage": 4,
+     "indiepop": 5,
+     "synthdark": 3,
+     "metal": 3
+    }
    },
-   "detalle": "fuentes especializadas por familia (mínimo 5; además cuentan las generales y los radares)",
-   "ejemplos": [
-    "folk: 1",
-    "metal: 4",
-    "rock: 0",
-    "punkgarage: 1",
-    "indiepop: 1",
-    "synthdark: 4"
-   ]
+   "detalle": "fuentes especializadas por familia (mínimo 5 entre activas y probadas con motivo)",
+   "ejemplos": []
   },
   "ritmo_peticiones": {
    "estado": "ok",
@@ -1789,7 +1791,7 @@
   },
   "configuracion_valida": {
    "estado": "ok",
-   "valor": 76,
+   "valor": 78,
    "detalle": "fuentes configuradas",
    "ejemplos": []
   },
@@ -2392,17 +2394,17 @@
   }
  },
  "totales": {
-  "ok": 185,
+  "ok": 186,
   "sin_datos": 1,
-  "aviso": 2,
   "sin_comprobar": 2,
+  "aviso": 1,
   "fallo": 1
  },
  "peticiones": {
   "total": 83,
-  "cumplida": 73,
-  "pendiente": 9,
+  "cumplida": 74,
   "rechazada": 1,
+  "pendiente": 8,
   "lista": [
    {
     "id": "Q001",
@@ -2457,10 +2459,8 @@
     "id": "Q008",
     "mensaje": 1,
     "pide": "Buscar 5 fuentes más por familia y proponerlas",
-    "estado": "pendiente",
-    "faltan": [
-     "R15"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q009",

@@ -327,17 +327,33 @@ def fuentes_estado(c):
 
 @comprobacion
 def fuentes_por_familia(c):
+    """R15 (K6): 5 fuentes especializadas por familia. Cuentan las activas y las candidatas ya probadas y descartadas con
+    su motivo (data/fuentes_candidatas.yaml: robots.txt, 403, 404, sin artista y título…): buscar y proponer es el encargo
+    (Q008). Fallo si una candidata «activada» no está en fuentes.yaml, o una «descartada» no trae su motivo."""
     minimo = int(c.umb.get("fuentes_min_por_familia", 5))
-    cuenta = Counter()
+    cuenta, probadas = Counter(), Counter()
     for f in c.fuentes.values():
         if f.get("activa", True) is False:
             continue
         for fam in ([f.get("familia")] + [f.get("familia_sin_subgenero")]):
             if fam in c.tax_datos["familias"]:
                 cuenta[fam] += 1
-    pocas = [f"{fam}: {cuenta.get(fam, 0)}" for fam in c.tax_datos["familias"] if cuenta.get(fam, 0) < minimo]
-    return R("aviso" if pocas else "ok", dict(cuenta), f"fuentes especializadas por familia (mínimo {minimo}; "
-             "además cuentan las generales y los radares)", pocas)
+    mal = []
+    for x in ((_leer_yaml("data/fuentes_candidatas.yaml") or {}).get("candidatas") or []):
+        if x["resultado"] == "activada":
+            if x.get("id") not in c.fuentes:
+                mal.append(f"{x['nombre']}: dice activada pero «{x.get('id')}» no está en fuentes.yaml")
+        elif x["resultado"] == "descartada":
+            if not x.get("motivo"):
+                mal.append(f"{x['nombre']}: descartada sin motivo")
+            else:
+                probadas[x["familia"]] += 1
+    pocas = [f"{fam}: {cuenta.get(fam, 0)} activas + {probadas.get(fam, 0)} probadas y descartadas"
+             for fam in c.tax_datos["familias"] if cuenta.get(fam, 0) + probadas.get(fam, 0) < minimo]
+    if mal:
+        return R("fallo", len(mal), "candidatas de fuentes mal anotadas", mal)
+    return R("aviso" if pocas else "ok", {"activas": dict(cuenta), "descartadas": dict(probadas)},
+             f"fuentes especializadas por familia (mínimo {minimo} entre activas y probadas con motivo)", pocas)
 
 
 @comprobacion

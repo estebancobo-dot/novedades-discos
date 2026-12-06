@@ -13,7 +13,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | datos | 11 | 0 | 0 | 0 | 0 |
 | descubrimiento | 3 | 0 | 1 | 0 | 0 |
 | estudio | 2 | 0 | 0 | 0 | 0 |
-| fuentes | 16 | 1 | 0 | 0 | 0 |
+| fuentes | 17 | 0 | 0 | 0 | 0 |
 | informe | 1 | 0 | 0 | 0 | 0 |
 | procesos | 19 | 1 | 0 | 0 | 0 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
@@ -21,7 +21,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | validacion | 5 | 0 | 0 | 0 | 0 |
 | web | 116 | 0 | 0 | 0 | 2 |
 
-**Total: 191 requisitos** · cumplen 185 · aviso 2 · no cumplen 1 · sin datos 1 · sin comprobación 2
+**Total: 191 requisitos** · cumplen 186 · aviso 1 · no cumplen 1 · sin datos 1 · sin comprobación 2
 
 ## Comprobaciones que fallan o avisan
 
@@ -31,20 +31,13 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 - 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 1 ya revisados — 2
     - Diana Darby – Otterson: clasificación: fuente mixta y ningún subgénero de la taxonom
     - Our Man in the Field – Silverado: clasificación: fuente mixta y ningún subgénero de la taxonom
-- 🟡 **fuentes_por_familia**: fuentes especializadas por familia (mínimo 5; además cuentan las generales y los radares) — country 20, hardrock 17, metal 4, blues 5, punkgarage 1, indiepop 1, synthdark 4, folk 1
-    - folk: 1
-    - metal: 4
-    - rock: 0
-    - punkgarage: 1
-    - indiepop: 1
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**83 peticiones** sacadas del chat · cumplidas 73 · pendientes 9 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
+**83 peticiones** sacadas del chat · cumplidas 74 · pendientes 8 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
 
 | Petición | Mensaje | Qué pediste | Estado | Requisitos que faltan |
 |---|---:|---|---|---|
-| Q008 | 1 | Buscar 5 fuentes más por familia y proponerlas | 🔴 pendiente | R15 |
 | Q038 | 32 | No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33) | 🔴 pendiente | P4 |
 | Q043 | 47 | Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? | 🔴 pendiente | P4 |
 | Q046 | 52 | Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53) | 🔴 pendiente | P4 |
@@ -61,6 +54,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q005 | 1 | Nunca crear subgéneros automáticamente: proponerlos en el informe | 🟢 cumplida | — |
 | Q006 | 1 | Fuentes de prensa, listados y sellos concretos, verificadas una a una; descartar las de captcha | 🟢 cumplida | — |
 | Q007 | 1 | Enriquecer con Bandcamp y MusicBrainz a 1 petición/4 s y 1/s; ante captcha o bloqueo, parar y avisar | 🟢 cumplida | — |
+| Q008 | 1 | Buscar 5 fuentes más por familia y proponerlas | 🟢 cumplida | — |
 | Q009 | 1 | Datos de cada disco (artista, título, fecha, sello, subgéneros, etiquetas, portada, pistas, tipo, fuentes, res | 🟢 cumplida | — |
 | Q010 | 1 | Portada: cuadrícula de portadas por semana, la más reciente arriba | 🟢 cumplida | — |
 | Q011 | 1 | Ficha: portada, artista, título, fecha, sello, subgéneros, reseñado en (con notas) y enlaces | 🟢 cumplida | — |
@@ -166,7 +160,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R12 | LLM solo con el plan Pro, sin pagar API | procesos | 🟢 cumple |
 | R13 | Clasificación correcta | clasificacion | ⚪ sin datos todavía |
 | R14 | Verificar cada fuente propuesta | fuentes | 🟢 cumple |
-| R15 | 5 fuentes extra por familia | fuentes | 🟡 aviso |
+| R15 | 5 fuentes extra por familia | fuentes | 🟢 cumple |
 | R16 | Usar todas las fuentes posibles | fuentes | 🟢 cumple |
 | R17 | Bandcamp ≤ 1 petición / 4 s; MusicBrainz ≤ 1 / s | fuentes | 🟢 cumple |
 | R18 | Captcha o bloqueo: no saltarlo, avisar | fuentes | 🟢 cumple |

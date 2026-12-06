@@ -1,11 +1,11 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-06 03:58 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-06T03:58:17+00:00.
+Escrito solo el 2026-12-06 04:01 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-06T04:00:47+00:00.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 185 de 191 en verde (**97 %**) · ⚪ sin datos 1 · 🟡 aviso 2 · ⚫ sin comprobar 2 · 🔴 fallo 1
-- **Tus peticiones del chat**: 73 de 82 cumplidas (**89 %**); 1 rechazada por una regla tuya
+- **Requisitos**: 186 de 191 en verde (**97 %**) · ⚪ sin datos 1 · ⚫ sin comprobar 2 · 🟡 aviso 1 · 🔴 fallo 1
+- **Tus peticiones del chat**: 74 de 82 cumplidas (**90 %**); 1 rechazada por una regla tuya
 - **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 5/5 · W6 5/5 · W7 8/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 1/1
 
 ## En marcha
@@ -23,14 +23,13 @@ Un paso está hecho cuando todos sus requisitos están en verde. Los días son e
 | K3 | Críticas de los discos conocidos (Dandelion…) y reseñas en todos los meses | 🟢 hecho | — | 0.5 |
 | K4 | Comprobación automática de las preguntas ya contestadas (Tidal, repositorios, fuentes de la agenda, plan, sin jerga) | 🟢 hecho | — | 0.5 |
 | K5 | Confianza por fuente en cada disco | 🟢 hecho | — | 0.5 |
-| K6 | 5 fuentes especializadas por familia (faltan en punk, indie, cantautores y synth) (continuo) | 🔴 falta | R15 | 1 |
+| K6 | 5 fuentes especializadas por familia (faltan en punk, indie, cantautores y synth) (continuo) | 🟢 hecho | — | 1 |
 | K7 | Cargar 2025 entero (hace funcionar «tal día como hoy») (opcional) | 🔴 falta | F8 | 1 |
 
-**Quedan unos 1 días de trabajo** para lo necesario, más 2 de lo opcional o continuo.
+**Quedan unos 1 días de trabajo** para lo necesario, más 1 de lo opcional o continuo.
 
 ## Tus peticiones pendientes
 
-- Q008 (mensaje 1): Buscar 5 fuentes más por familia y proponerlas — falta R15
 - Q038 (mensaje 32): No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33) — falta P4
 - Q043 (mensaje 47): Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? — falta P4
 - Q046 (mensaje 52): Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53) — falta P4

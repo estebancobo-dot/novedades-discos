@@ -1214,3 +1214,31 @@ fuentes:
   excluir: '(?i)\((single|ep)\)'
   patrones:
     - '^(?P<artista>[^\n]{2,60}?) - (?P<titulo>[^\n]+)\nRelease date: (?P<fecha>\d{2}-\d{2}-\d{4})'
+
+# ---- K6 (6-dic-2026): fuentes nuevas probadas con `python -m scraper.probar` (candidatas en data/fuentes_candidatas.yaml)
+- id: beatsperminute
+  nombre: Beats Per Minute – reseñas (indie)
+  web: https://www.beatsperminute.com
+  familia: indiepop
+  rol: resena
+  mixta: true          # indie de todo tipo: solo suma reseñas a discos ya conocidos o con subgénero propio
+  lector: rss
+  # robots.txt permite leer; sin verificación anti-bots (comprobado 6-dic-2026)
+  urls: [https://www.beatsperminute.com/feed/]
+  paginacion: {plantilla: "https://www.beatsperminute.com/feed/?paged={n}", desde: 2, hasta: 40}
+  filtro: '^Album Review'
+  patrones:
+    - '^Album Review:\s*(?P<artista>[^\n]{1,80}?)\s+[–-]\s+(?P<titulo>[^\n]{1,120})$'
+
+- id: folking
+  nombre: Folking.com – reseñas (folk)
+  web: https://www.folking.com
+  familia: folk
+  rol: resena
+  mixta: true
+  lector: rss
+  # robots.txt permite leer (comprobado 6-dic-2026); titulares «ARTISTA – Título (referencia)»
+  urls: [https://www.folking.com/feed/]
+  paginacion: {plantilla: "https://www.folking.com/feed/?paged={n}", desde: 2, hasta: 40}
+  patrones:
+    - '^(?P<artista>[^\n–]{1,80}?)\s+[–-]\s+(?P<titulo>[^\n(]{1,120}?)\s*(?:\([^)]*\))?\s*$'
