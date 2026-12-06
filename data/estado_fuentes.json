@@ -61,7 +61,7 @@
    "familia": "country",
    "rol": "resena",
    "estado": "ok",
-   "detalle": "",
+   "detalle": "(lectura guardada)",
    "paginas": 52,
    "items": 501
   },
@@ -101,7 +101,7 @@
    "familia": "country",
    "rol": "resena",
    "estado": "ok",
-   "detalle": "",
+   "detalle": "(lectura guardada)",
    "paginas": 57,
    "items": 250
   },
@@ -421,9 +421,9 @@
    "familia": "todas",
    "rol": "listado",
    "estado": "ok",
-   "detalle": "3950 artistas consultados y 3000 relacionados (vecinos) (lectura guardada)",
-   "paginas": 7729,
-   "items": 4955
+   "detalle": "4132 artistas consultados y 6000 relacionados (vecinos)",
+   "paginas": 11184,
+   "items": 6147
   },
   "newwest": {
    "nombre": "New West Records – Recent Releases",
@@ -721,7 +721,7 @@
    "familia": "indiepop",
    "rol": "resena",
    "estado": "ok",
-   "detalle": "",
+   "detalle": "(lectura guardada)",
    "paginas": 10,
    "items": 177
   },
@@ -731,38 +731,25 @@
    "familia": "folk",
    "rol": "resena",
    "estado": "ok",
-   "detalle": "",
+   "detalle": "(lectura guardada)",
    "paginas": 40,
    "items": 36
   }
  },
  "musicbrainz": {
-  "consultas": 1297,
+  "consultas": 2176,
   "bloqueado": null
  },
  "bandcamp": {
-  "paginas": 133,
-  "bloqueado": "theblackdog.bandcamp.com: HTTP 429"
+  "paginas": 256,
+  "bloqueado": null
  },
- "peticiones": 275,
+ "peticiones": 12125,
  "hosts_bloqueados": {
-  "pastemagazine.com": "pastemagazine.com: cabecera cf-mitigated: challenge",
-  "theblackdog.bandcamp.com": "theblackdog.bandcamp.com: HTTP 429"
+  "pastemagazine.com": "pastemagazine.com: cabecera cf-mitigated: challenge"
  },
  "menciones": {
   "total": 4948,
-  "sin_pareja": 3450
- },
- "etiquetas_extra": {
-  "discos_sin_subgenero": 3307,
-  "con_subgenero_tras_extra": 183,
-  "consultas": {
-   "deezer": 3810,
-   "wikidata": 21
-  },
-  "bloqueos": {
-   "discogs": "api.discogs.com: HTTP 401"
-  },
-  "lastfm_sin_clave": true
+  "sin_pareja": 3446
  }
 }
