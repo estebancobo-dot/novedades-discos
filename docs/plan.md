@@ -18,6 +18,12 @@ petición del chat**, `docs/validacion.md` («Tus peticiones»). Lo que se ha ce
 - **W12**: confianza en la ficha (X20), lista plana al filtrar (X21), portadas lentas copiadas a la propia web (X22), «tal día como hoy» (F8).
 
 
+## Bloque N · Lo que sigue (6-dic-2026, noche; pasos N1–N6 en `data/plan_cierre.yaml`)
+
+En este orden: **N1** separar carga de datos y web (hoy chocan; no se empieza hasta que acabe la carga de 2025) · **N2** auditoría de mensajes
+contra la web real (`docs/auditoria-mensajes.md` ya existe; falta revisar que cada prueba mide lo pedido) · **N3** velocidad y portadas · **N4–N6** mejoras
+sacadas de AllMusic, AOTY y RYM (capturas en `docs/referencias/`). Cada una con su requisito y su prueba antes de darla por hecha.
+
 ## Lo que se hizo a mano y cómo queda automático
 
 | Trabajo hecho en el chat | Qué queda | ¿Se repite solo? |

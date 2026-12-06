@@ -5,7 +5,7 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Evidencia | Peticiones |
 |---|---:|
 | 🟢 navegador | 16 |
-| 🟡 solo datos | 71 |
+| 🟡 solo datos | 72 |
 | 🟠 sin prueba | 0 |
 | 🔴 falla | 5 |
 | ⛔ rechazada por una regla tuya | 1 |
@@ -120,7 +120,8 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q091 | 135 | Lote 2 de capturas de RYM (resto de la discografía por tipo y la página de géneros con sus subgéneros) como re | 🟡 solo datos | R3 |
 | Q092 | 136 | Último lote de capturas de RYM (fin de géneros, listas de éxitos del año con notas y enlaces de escucha, y lis | 🟡 solo datos | R3 |
 | Q093 | 139 (+138) | Analizar al 100 % y a bajo nivel las 3 webs de referencia (AllMusic, AOTY, RYM) para saber qué cambiar y en qu | 🟡 solo datos | R3 |
+| Q094 | 141 (+142) | Separar el desarrollo de la interfaz de la web de la carga de discos (hoy chocan y no se puede publicar mientr | 🟡 solo datos | R31 |
 
-## Mensajes que no piden nada (58)
+## Mensajes que no piden nada (59)
 
-5, 7, 12, 18, 19, 20, 21, 28, 35, 37, 38, 39, 40, 41, 50, 60, 61, 64, 65, 66, 68, 69, 70, 71, 72, 75, 78, 79, 84, 87, 89, 94, 96, 98, 99, 100, 101, 104, 106, 108, 110, 111, 112, 113, 114, 115, 116, 118, 119, 120, 121, 125, 126, 127, 128, 129, 130, 137
+5, 7, 12, 18, 19, 20, 21, 28, 35, 37, 38, 39, 40, 41, 50, 60, 61, 64, 65, 66, 68, 69, 70, 71, 72, 75, 78, 79, 84, 87, 89, 94, 96, 98, 99, 100, 101, 104, 106, 108, 110, 111, 112, 113, 114, 115, 116, 118, 119, 120, 121, 125, 126, 127, 128, 129, 130, 137, 140

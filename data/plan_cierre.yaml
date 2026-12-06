@@ -9,3 +9,9 @@ pasos:
   - {id: K5, que: "Confianza por fuente en cada disco", requisitos: [P7], dias: 0.5}
   - {id: K6, que: "5 fuentes especializadas por familia (faltan en punk, indie, cantautores y synth)", requisitos: [R15], dias: 1, continuo: true}
   - {id: K7, que: "Cargar 2025 entero (hace funcionar «tal día como hoy»)", requisitos: [F8], dias: 1, opcional: true}
+  - {id: N1, que: "Separar la carga de datos del desarrollo de la web (rama de datos propia y publicación independiente) — se hace en cuanto acabe la carga de 2025", requisitos: [N1], dias: 1}
+  - {id: N2, que: "Revisar tus mensajes uno a uno contra lo que hace la web (empezando por 85, 109, 122, 123), con capturas", requisitos: [N2], dias: 1}
+  - {id: N3, que: "Medir la velocidad de listados y navegación; copiar las portadas que faltan", requisitos: [N3], dias: 1}
+  - {id: N4, que: "Discografía con tipo y orden, puesto del año en la ficha y puesto en las listas anuales", requisitos: [N4], dias: 1.5}
+  - {id: N5, que: "Página de géneros y «Under the radar»", requisitos: [N5], dias: 1}
+  - {id: N6, que: "«Elige tu servicio» de escucha", requisitos: [N6], dias: 0.5}

@@ -1,6 +1,6 @@
 {
  "cuenta": {
-  "datos": 71,
+  "datos": 72,
   "navegador": 16,
   "rechazada": 1,
   "fallo": 5
@@ -1515,6 +1515,21 @@
    "nivel": "datos",
    "detalle": [
     "R3 · descubrimiento_referencias: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q094",
+   "mensaje": 141,
+   "tambien": [
+    142
+   ],
+   "pide": "Separar el desarrollo de la interfaz de la web de la carga de discos (hoy chocan y no se puede publicar mientras corre la carga); explicar sin términos técnicos y decidir sin consultarle; mejorar la gestión del ciclo de vida del proyecto",
+   "requisitos": [
+    "R31"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "R31 · web_publicada: ok (datos)"
    ]
   }
  ]

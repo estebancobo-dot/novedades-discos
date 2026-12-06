@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06T16:01:49+00:00",
+ "fecha": "2026-12-06T16:44:12+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -24,6 +24,9 @@
   "informe": {
    "ok": 1
   },
+  "proceso": {
+   "sin_comprobar": 2
+  },
   "procesos": {
    "ok": 20
   },
@@ -38,7 +41,7 @@
   },
   "web": {
    "ok": 127,
-   "sin_comprobar": 1
+   "sin_comprobar": 5
   }
  },
  "requisitos": {
@@ -1670,6 +1673,42 @@
     "web:X20",
     "pruebas_por_fuente"
    ]
+  },
+  "N1": {
+   "estado": "sin_comprobar",
+   "capa": "proceso",
+   "texto": "La carga de datos y el desarrollo de la web no se pisan: los datos generados van a su propia rama y la web se publica sin esperar a la carga (Q094)",
+   "comprobaciones": []
+  },
+  "N2": {
+   "estado": "sin_comprobar",
+   "capa": "proceso",
+   "texto": "La auditoría de mensajes revisa, petición por petición de la web, que la prueba mide lo pedido (con capturas) (Q093)",
+   "comprobaciones": []
+  },
+  "N3": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Velocidad medida de los listados y de la navegación entre ellos; portadas que faltan copiadas a la propia web (Q085)",
+   "comprobaciones": []
+  },
+  "N4": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Discografía del artista con tipo, orden y «ocultar singles»; puesto del año en la ficha; puesto en cada lista anual (AllMusic, AOTY, RYM; Q087–Q092)",
+   "comprobaciones": []
+  },
+  "N5": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Página de géneros con descripción y número de discos; «Under the radar» (RYM, AOTY; Q090–Q092)",
+   "comprobaciones": []
+  },
+  "N6": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "«Elige tu servicio» de escucha: el botón principal lleva al servicio preferido (Q085)",
+   "comprobaciones": []
   }
  },
  "comprobaciones": {
@@ -2046,7 +2085,7 @@
   },
   "capturas_al_dia": {
    "estado": "ok",
-   "valor": 1.2,
+   "valor": 1.3,
    "detalle": "días desde las capturas más antiguas (máximo 8)",
    "ejemplos": []
   },
@@ -2282,8 +2321,8 @@
   },
   "peticiones_registradas": {
    "estado": "ok",
-   "valor": 93,
-   "detalle": "93 peticiones de 139 mensajes; todas con requisito",
+   "valor": 95,
+   "detalle": "95 peticiones de 143 mensajes; todas con requisito",
    "ejemplos": []
   },
   "datos_al_dia": {
@@ -2482,13 +2521,13 @@
   "ok": 197,
   "aviso": 2,
   "sin_datos": 1,
-  "sin_comprobar": 1
+  "sin_comprobar": 7
  },
  "peticiones": {
-  "total": 93,
-  "cumplida": 87,
+  "total": 95,
+  "cumplida": 88,
   "rechazada": 1,
-  "pendiente": 5,
+  "pendiente": 6,
   "lista": [
    {
     "id": "Q001",
@@ -3151,6 +3190,27 @@
     "pide": "Analizar al 100 % y a bajo nivel las 3 webs de referencia (AllMusic, AOTY, RYM) para saber qué cambiar y en qué orden, sin cambiar nada todavía; y por qué no se ha hecho la revisión de todos los mensajes (tabla de mensajes contra el comportamiento real de la web, con pruebas)",
     "estado": "cumplida",
     "faltan": []
+   },
+   {
+    "id": "Q094",
+    "mensaje": 141,
+    "pide": "Separar el desarrollo de la interfaz de la web de la carga de discos (hoy chocan y no se puede publicar mientras corre la carga); explicar sin términos técnicos y decidir sin consultarle; mejorar la gestión del ciclo de vida del proyecto",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q095",
+    "mensaje": 143,
+    "pide": "¿Está todo apuntado de verdad en el plan y la agenda? (con capturas: la carga de 2025 a medias y el uso del plan al 75 % semanal y 68 % de contexto)",
+    "estado": "pendiente",
+    "faltan": [
+     "N1",
+     "N2",
+     "N3",
+     "N4",
+     "N5",
+     "N6"
+    ]
    }
   ]
  },

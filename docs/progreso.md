@@ -116,6 +116,11 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
 
 ## Siguiente paso
 
+**(6-dic noche) Pasos N1–N6 de `data/plan_cierre.yaml` / bloque L de `docs/plan.md`.** Orden: 1) esperar el aviso de la carga de 2025 (Action
+47663091166, rama de trabajo; el usuario ve MusicBrainz ~1350/16769 a las 17:39 y casi todo son consultas reales, así que **puede volver a cortarse
+por tiempo**: si pasa, relanzar `completa`); 2) con la carga acabada: fusionar a `main`, `vivo.mjs`, mirar R6/R44/R13; 3) N1 separar datos y web;
+4) N2 auditoría de mensajes; 5) N3–N6. Regla del usuario: no preguntarle cosas técnicas, decidir y avisar en una frase. Contexto de la sesión al 68 %: abrir sesión nueva.
+
 **Regla (29-nov):** las fases las valora Claude contra los requisitos (`python -m scraper.validar --fase WN`).
 
 1. ✅ Publicado y comprobado en la web real (29-nov): W1, W2, W3, W6 (#13–#15); U1 "atrás" cierra la ficha y U6 carga ligera

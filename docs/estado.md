@@ -1,11 +1,11 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-06 16:40 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-06T16:01:49+00:00.
+Escrito solo el 2026-12-06 16:45 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-06T16:44:12+00:00.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 197 de 201 en verde (**98 %**) · 🟡 aviso 2 · ⚪ sin datos 1 · ⚫ sin comprobar 1
-- **Tus peticiones del chat**: 87 de 92 cumplidas (**95 %**); 1 rechazada por una regla tuya
+- **Requisitos**: 197 de 207 en verde (**95 %**) · 🟡 aviso 2 · ⚪ sin datos 1 · ⚫ sin comprobar 7
+- **Tus peticiones del chat**: 88 de 94 cumplidas (**94 %**); 1 rechazada por una regla tuya
 - **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 5/5 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 12/12
 
 ## En marcha
@@ -25,8 +25,14 @@ Un paso está hecho cuando todos sus requisitos están en verde. Los días son e
 | K5 | Confianza por fuente en cada disco | 🟢 hecho | — | 0.5 |
 | K6 | 5 fuentes especializadas por familia (faltan en punk, indie, cantautores y synth) (continuo) | 🟢 hecho | — | 1 |
 | K7 | Cargar 2025 entero (hace funcionar «tal día como hoy») (opcional) | 🟢 hecho | — | 1 |
+| N1 | Separar la carga de datos del desarrollo de la web (rama de datos propia y publicación independiente) — se hace en cuanto acabe la carga de 2025 | 🔴 falta | N1 | 1 |
+| N2 | Revisar tus mensajes uno a uno contra lo que hace la web (empezando por 85, 109, 122, 123), con capturas | 🔴 falta | N2 | 1 |
+| N3 | Medir la velocidad de listados y navegación; copiar las portadas que faltan | 🔴 falta | N3 | 1 |
+| N4 | Discografía con tipo y orden, puesto del año en la ficha y puesto en las listas anuales | 🔴 falta | N4 | 1.5 |
+| N5 | Página de géneros y «Under the radar» | 🔴 falta | N5 | 1 |
+| N6 | «Elige tu servicio» de escucha | 🔴 falta | N6 | 0.5 |
 
-**Quedan unos 1 días de trabajo** para lo necesario, más 0 de lo opcional o continuo.
+**Quedan unos 7 días de trabajo** para lo necesario, más 0 de lo opcional o continuo.
 
 ## Tus peticiones pendientes
 
@@ -35,3 +41,4 @@ Un paso está hecho cuando todos sus requisitos están en verde. Los días son e
 - Q052 (mensaje 57): Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) — falta R13
 - Q058 (mensaje 76): Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) — falta R13
 - Q061 (mensaje 80): ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensifier (80–82) — falta R44
+- Q095 (mensaje 143): ¿Está todo apuntado de verdad en el plan y la agenda? (con capturas: la carga de 2025 a medias y el uso del plan al 75 % semanal y 68 % de contexto) — falta N1, N2, N3, N4, N5, N6

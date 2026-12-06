@@ -15,13 +15,14 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | estudio | 2 | 0 | 0 | 0 | 0 |
 | fuentes | 17 | 0 | 0 | 0 | 0 |
 | informe | 1 | 0 | 0 | 0 | 0 |
+| proceso | 0 | 0 | 0 | 0 | 2 |
 | procesos | 20 | 0 | 0 | 0 | 0 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
-| web | 127 | 0 | 0 | 0 | 1 |
+| web | 127 | 0 | 0 | 0 | 5 |
 
-**Total: 201 requisitos** · cumplen 197 · aviso 2 · no cumplen 0 · sin datos 1 · sin comprobación 1
+**Total: 207 requisitos** · cumplen 197 · aviso 2 · no cumplen 0 · sin datos 1 · sin comprobación 7
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -53,7 +54,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**93 peticiones** sacadas del chat · cumplidas 87 · pendientes 5 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
+**95 peticiones** sacadas del chat · cumplidas 88 · pendientes 6 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
 
 | Petición | Mensaje | Qué pediste | Estado | Requisitos que faltan |
 |---|---:|---|---|---|
@@ -62,6 +63,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q052 | 57 | Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) | 🔴 pendiente | R13 |
 | Q058 | 76 | Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) | 🔴 pendiente | R13 |
 | Q061 | 80 | ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensi | 🔴 pendiente | R44 |
+| Q095 | 143 | ¿Está todo apuntado de verdad en el plan y la agenda? (con capturas: la carga de 2025 a medias y el uso del pl | 🔴 pendiente | N1, N2, N3, N4, N5, N6 |
 | Q025 | 10 | Pruebas de concepto saltándose Cloudflare con otras apps | ⛔ rechazada | La regla del propio usuario (mensaje 1 y CLAUDE.md) es no saltarse captchas ni b |
 | Q001 | 1 | Web de novedades de country/americana/folk y hard rock/AOR, solo discos en inglés | 🟢 cumplida | — |
 | Q002 | 1 | Mejor que el mercado frente a AOTY y la prensa: más discos, antes y con el subgénero correcto; si no, decirlo | 🟢 cumplida | — |
@@ -150,6 +152,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q091 | 135 | Lote 2 de capturas de RYM (resto de la discografía por tipo y la página de géneros con sus subgéneros) como re | 🟢 cumplida | — |
 | Q092 | 136 | Último lote de capturas de RYM (fin de géneros, listas de éxitos del año con notas y enlaces de escucha, y lis | 🟢 cumplida | — |
 | Q093 | 139 | Analizar al 100 % y a bajo nivel las 3 webs de referencia (AllMusic, AOTY, RYM) para saber qué cambiar y en qu | 🟢 cumplida | — |
+| Q094 | 141 | Separar el desarrollo de la interfaz de la web de la carga de discos (hoy chocan y no se puede publicar mientr | 🟢 cumplida | — |
 
 ## Fases de la web: ¿se pueden publicar?
 
@@ -375,3 +378,9 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X27 | Los filtros rápidos de fechas se ven enteros (ninguno cortado en el borde) o dejan claro q | web | 🟢 cumple |
 | X28 | Los listados anuales completos de la web de listados (cada lista con su medio y sus discos | web | 🟢 cumple |
 | X20 | Cada disco dice cuánto se fía uno de su fecha (alta, media o baja según cuántas pruebas co | web | 🟢 cumple |
+| N1 | La carga de datos y el desarrollo de la web no se pisan: los datos generados van a su prop | proceso | ⚫ sin comprobación automática |
+| N2 | La auditoría de mensajes revisa, petición por petición de la web, que la prueba mide lo pe | proceso | ⚫ sin comprobación automática |
+| N3 | Velocidad medida de los listados y de la navegación entre ellos; portadas que faltan copia | web | ⚫ sin comprobación automática |
+| N4 | Discografía del artista con tipo, orden y «ocultar singles»; puesto del año en la ficha; p | web | ⚫ sin comprobación automática |
+| N5 | Página de géneros con descripción y número de discos; «Under the radar» (RYM, AOTY; Q090–Q | web | ⚫ sin comprobación automática |
+| N6 | «Elige tu servicio» de escucha: el botón principal lleva al servicio preferido (Q085) | web | ⚫ sin comprobación automática |
