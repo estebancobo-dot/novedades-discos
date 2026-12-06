@@ -1,10 +1,10 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-06 16:46 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-06T16:44:12+00:00.
+Escrito solo el 2026-12-06 17:25 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-06T17:22:32+00:00.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 197 de 207 en verde (**95 %**) · 🟡 aviso 2 · ⚪ sin datos 1 · ⚫ sin comprobar 7
+- **Requisitos**: 197 de 208 en verde (**95 %**) · 🟡 aviso 2 · ⚪ sin datos 1 · ⚫ sin comprobar 8
 - **Tus peticiones del chat**: 88 de 94 cumplidas (**94 %**); 1 rechazada por una regla tuya
 - **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 5/5 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 12/12
 
@@ -31,8 +31,9 @@ Un paso está hecho cuando todos sus requisitos están en verde. Los días son e
 | N4 | Discografía con tipo y orden, puesto del año en la ficha y puesto en las listas anuales | 🔴 falta | N4 | 1.5 |
 | N5 | Página de géneros y «Under the radar» | 🔴 falta | N5 | 1 |
 | N6 | «Elige tu servicio» de escucha | 🔴 falta | N6 | 0.5 |
+| N7 | Proceso sano: pruebas estables y nada se sube roto; cada mensaje genera sus tareas | 🔴 falta | N7 | 0.5 |
 
-**Quedan unos 7 días de trabajo** para lo necesario, más 0 de lo opcional o continuo.
+**Quedan unos 7.5 días de trabajo** para lo necesario, más 0 de lo opcional o continuo.
 
 ## Tus peticiones pendientes
 

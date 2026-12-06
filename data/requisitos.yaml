@@ -1282,3 +1282,8 @@ requisitos:
   origen: data/peticiones.yaml
   capa: web
   comprobaciones: []
+- id: N7
+  texto: 'Proceso sano: pruebas estables en GitHub y nada se sube con pruebas rotas; cada mensaje del usuario genera su petición y sus tareas (data/tareas.yaml)'
+  origen: data/peticiones.yaml (Q095)
+  capa: proceso
+  comprobaciones: []

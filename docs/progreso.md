@@ -116,6 +116,8 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
 
 ## Siguiente paso
 
+**Lista detallada: `docs/tareas.md` (53 tareas con su comprobación automática; fuente `data/tareas.yaml`).**
+
 **(6-dic noche) Pasos N1–N6 de `data/plan_cierre.yaml` / bloque L de `docs/plan.md`.** Orden: 1) esperar el aviso de la carga de 2025 (Action
 47663091166, rama de trabajo; el usuario ve MusicBrainz ~1350/16769 a las 17:39 y casi todo son consultas reales, así que **puede volver a cortarse
 por tiempo**: si pasa, relanzar `completa`); 2) con la carga acabada: fusionar a `main`, `vivo.mjs`, mirar R6/R44/R13; 3) N1 separar datos y web;

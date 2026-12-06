@@ -15,3 +15,4 @@ pasos:
   - {id: N4, que: "Discografía con tipo y orden, puesto del año en la ficha y puesto en las listas anuales", requisitos: [N4], dias: 1.5}
   - {id: N5, que: "Página de géneros y «Under the radar»", requisitos: [N5], dias: 1}
   - {id: N6, que: "«Elige tu servicio» de escucha", requisitos: [N6], dias: 0.5}
+  - {id: N7, que: "Proceso sano: pruebas estables y nada se sube roto; cada mensaje genera sus tareas", requisitos: [N7], dias: 0.5}

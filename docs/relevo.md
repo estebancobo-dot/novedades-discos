@@ -1,0 +1,32 @@
+# Relevo (una página): leer esto primero si el contexto se corta o se resume
+
+**Actualizado: 6-dic-2026 noche.** El usuario NO quiere cambiar de sesión: se sigue en la misma. Esto es solo un seguro por si el sistema resume o corta.
+
+## Reglas del usuario (las que más se olvidan)
+- Español sencillo, sin jerga. **No preguntarle cosas técnicas**: decidir y avisar en una frase.
+- No cambiar nada sin que se pueda comprobar con prueba automática; no decir «hecho» sin evidencia. «No me engañes».
+- Cada mensaje suyo se contesta enseguida y se apunta en `data/peticiones.yaml` (Q0xx; último Q095, mensaje 143).
+- No saltarse captchas/bloqueos. No gastar dinero. Taxonomía cerrada. Todo en `data/*.yaml`.
+
+## Qué está corriendo
+- Action «Actualización de datos y web» id 47663091166, rama `claude/discografia-country-rock-web-a98s2b`, lanzada 14:49 UTC en modo `completa`
+  (carga de 2025). Límite 340 min (hasta ~20:29 UTC). Puede cortarse: si pasa, relanzar
+  `gh api repos/estebancobo-dot/novedades-discos/actions/workflows/semanal.yml/dispatches -f ref=claude/discografia-country-rock-web-a98s2b -f 'inputs[modo]=completa'`.
+- Mientras corre: **no subir a la rama** (la publicación automática choca y da avisos de fallo; la carga no se rompe pero se evita). Se puede trabajar en local y hacer `git commit`.
+- Cuando acabe llega un aviso de la PR #30: entonces `git fetch` + merge de la rama, `python -m scraper.web`, `python -m pytest -q`, `node tests/e2e/web.mjs site`,
+  `python -m scraper.validar --puerta`, subir, y comprobar la web real con `URL_WEB=https://estebancobo-dot.github.io/novedades-discos/ node tests/e2e/vivo.mjs`.
+
+## Lista detallada de tareas
+`docs/tareas.md` (se escribe con `python -m scraper.tareas` desde `data/tareas.yaml`): 53 tareas, cada una con qué cambia, dónde y cómo se comprueba sola. Al hacer una: cambiar su `estado` y comprobar que su `valida` pasa.
+
+## Qué sigue (pasos N1–N6 en `data/plan_cierre.yaml`; detalle en `docs/plan.md`, bloque N)
+1. Cuando acabe la carga: fusionar a `main`, mirar R6, R44, R13.
+2. N1 separar datos y web (rama `datos` aparte + publicación con cola propia). Hoy chocan: es lo que más molesta al usuario.
+3. N2 auditoría de mensajes: `python -m scraper.auditoria` → `docs/auditoria-mensajes.md`; falta revisar a mano (con capturas) que cada prueba mide lo pedido, empezando por los mensajes 85, 109, 122, 123.
+4. N3 medir velocidad de listados; copiar ~237 portadas. N4 discografía con tipo/orden + puesto del año; N5 géneros + «Under the radar»; N6 «Elige tu servicio».
+   Referencias de diseño: `docs/referencias/{allmusic,aoty,rym}/LEEME.md` (solo capturas; no se sacan datos).
+
+## Trampas ya vistas
+- IDs de requisitos: no reutilizar (L1–L6 son del idioma; los nuevos son N1–N6). Hay prueba de claves repetidas.
+- `X25`/`X26` en `tests/e2e/web.mjs` pueden ser inestables en GitHub: si falla solo ahí, hacerlas robustas, no saltarlas.
+- Un commit con pruebas rotas se sube igual si encadeno `&&` mal: comprobar `pytest` antes de `git push`.
