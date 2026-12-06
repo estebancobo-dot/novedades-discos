@@ -1199,6 +1199,32 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(r.propias === 0 || externas.length < Math.max(20, 0.5 * (r.propias + r.alCaa)), `la portada no pide a coverartarchive.org lo que ya tiene copiado (${externas.length} peticiones externas)`, 'X22');
   await ctx.close();
 }
+// X23: un filtro de fechas (rango largo, «Este año», «Todas las fechas») termina en una lista plana con el número del botón «Ver N»
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'en-US', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await p.waitForSelector('.tarjeta');
+  const abrir = async () => { if (await p.locator('#panel:not([hidden])').count() === 0) { await p.click('#abrirFiltros'); await p.waitForTimeout(300); } };
+  const cerrar = async () => { if (await p.locator('#panel:not([hidden])').count()) await p.click('#cerrarFiltros'); await p.waitForTimeout(700); };
+  const ver = async () => p.evaluate(() => ({ secciones: [...document.querySelectorAll('#contenido [data-seccion]')].map(e => e.dataset.seccion),
+    cab: document.querySelector('[data-seccion="resultados"] h2')?.innerText.replace(/\s+/g, ' ') || '', ver: document.querySelector('#aplicar, #verResultados, #numResultados')?.innerText || '' }));
+  for (const [chip, nombre] of [['This year', 'Este año'], ['All dates', 'Todas las fechas']]) {
+    await abrir(); 
+    await p.locator('#panel').getByRole('button', { name: chip, exact: true }).first().click(); await p.waitForTimeout(300);
+    await cerrar();
+    const r = await ver();
+    comprobar(r.secciones.includes('resultados') && !r.secciones.includes('semana'), `«${nombre}» da una lista de resultados y no la portada con sus secciones (${r.secciones.join(', ')}; ${r.cab})`, 'X23');
+    await p.goto(BASE, { waitUntil: 'domcontentloaded' }); await p.waitForSelector('.tarjeta');
+  }
+  await abrir();
+  await p.fill('#fDesde', '2026-01-01'); await p.dispatchEvent('#fDesde', 'change');
+  await p.fill('#fHasta', '2026-06-30'); await p.dispatchEvent('#fHasta', 'change');
+  await cerrar();
+  const r2 = await ver();
+  comprobar(r2.secciones.includes('resultados') && !r2.secciones.includes('semana'), `un rango de fechas largo da una lista de resultados (${r2.secciones.join(', ')})`, 'X23');
+  await ctx.close();
+}
 // X29 y X30 (Q085): ficha con portada al instante y «Limpiar» total
 {
   const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
@@ -1212,7 +1238,6 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     return { n: im.length, eager: im.every(i => i.loading !== 'lazy'), urls: im.map(i => i.getAttribute('src')), baseLista: !im.some(i => i.classList.contains('base')) || im.find(i => i.classList.contains('base')).naturalWidth > 0 }; });
   comprobar(f.n >= 1 && f.eager && f.baseLista, `la portada de la ficha no es «lazy» y la pequeña ya está pintada (${f.n} imagen/es)`, 'X29');
   comprobar(!f.urls.some(u => /1000x1000/.test(u || '')), 'la portada de la ficha no pide 1000 px', 'X29');
-  await p.keyboard.press('Escape'); await p.goBack().catch(() => {});
   await p.goto(BASE + '?familia=country&q=sub', { waitUntil: 'domcontentloaded' }); await p.waitForSelector('#abrirFiltros');
   await p.click('#abrirFiltros'); await p.waitForTimeout(300);
   await p.click('#limpiar'); await p.waitForTimeout(400);
