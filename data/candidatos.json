@@ -40502,7 +40502,11 @@
     "s": 307,
     "t": "Sacrament (Dark-Side Mix)"
    }
-  ]
+  ],
+  "wikipedia": "O\\I",
+  "notas_agregadas": {
+   "MC": "70/100"
+  }
  },
  {
   "id": "peelingflesh-peelingflesh",
@@ -41520,7 +41524,8 @@
     "s": 226,
     "t": "Warrior of Asgard"
    }
-  ]
+  ],
+  "wikipedia": "In Metal"
  },
  {
   "id": "mya-mehmi-m1",
@@ -62708,7 +62713,8 @@
     "s": 227,
     "t": "Kora"
    }
-  ]
+  ],
+  "wikipedia": "Thanatos (Atlas Sound album)"
  },
  {
   "id": "arlo-mckinley-untitled",
@@ -77905,7 +77911,8 @@
     "s": 318,
     "t": "Forever And A Day"
    }
-  ]
+  ],
+  "wikipedia": "Deathbringer (album)"
  },
  {
   "id": "internet-girl-yes",
@@ -84357,7 +84364,7 @@
     "nombre": "Rolling Stone",
     "url": "https://www.rollingstone.com/music/music-album-reviews/u2-carnaval-de-luz-album-review-1235645569/",
     "nota": "9/10",
-    "fecha": null,
+    "fecha": "2026-11-01",
     "frase": "The rock legends return with a tightly focused album that stands as a counterargument to pop-culture doomsaying"
    },
    {
@@ -84645,7 +84652,11 @@
     "s": 270,
     "t": "Torn"
    }
-  ]
+  ],
+  "wikipedia": "Carnaval de Luz",
+  "notas_agregadas": {
+   "MC": "76/100"
+  }
  },
  {
   "id": "rogue-fx-corporate-world",
@@ -96306,7 +96317,11 @@
     "s": 120,
     "t": "The Old God is Buried"
    }
-  ]
+  ],
+  "wikipedia": "Requiem for a Village",
+  "notas_agregadas": {
+   "MC": "82/100"
+  }
  },
  {
   "id": "split-vision-betacity",
@@ -98143,7 +98158,11 @@
     "s": 223,
     "t": "The Closer"
    }
-  ]
+  ],
+  "wikipedia": "Dead Company",
+  "notas_agregadas": {
+   "MC": "75/100"
+  }
  },
  {
   "id": "rex-orange-county-dream-fatigue",
@@ -105191,7 +105210,8 @@
     "t": "Forever And A Day"
    }
   ],
-  "sello_origen": "deezer"
+  "sello_origen": "deezer",
+  "wikipedia": "Deathbringer (album)"
  },
  {
   "id": "hypno5e-trame-noire",
@@ -106097,7 +106117,8 @@
     "s": 85,
     "t": "Poison Planet (COC cover)"
    }
-  ]
+  ],
+  "wikipedia": "Fatal Paradox"
  },
  {
   "id": "grayson-capps-weight-of-the-world",
@@ -107975,7 +107996,8 @@
     "s": 363,
     "t": "End of Times"
    }
-  ]
+  ],
+  "wikipedia": "Aura of Decay"
  },
  {
   "id": "eva-x-turbopink",
@@ -109482,7 +109504,7 @@
     "nombre": "musicOMH",
     "url": "https://www.musicomh.com/reviews/albums/django-django-doveland",
     "nota": "8/10",
-    "fecha": null,
+    "fecha": "2026-11-06",
     "frase": "Ditching erratic experimentation for an ambient concept, the indie shapeshifters' sixth album is their most coherent in years"
    },
    {
@@ -109490,7 +109512,7 @@
     "nombre": "The Skinny",
     "url": "https://www.theskinny.co.uk/music/reviews/albums/django-django-doveland",
     "nota": "8/10",
-    "fecha": null,
+    "fecha": "2026-11-02",
     "frase": "Electronic experimentalists Django Django ditch synths for sparseness on a gorgeous, ruminative sixth LP"
    },
    {
@@ -109646,7 +109668,12 @@
     "s": 200,
     "t": "Feel Alright"
    }
-  ]
+  ],
+  "wikipedia": "Doveland (album)",
+  "notas_agregadas": {
+   "ADM": "7.7/10",
+   "MC": "86/100"
+  }
  },
  {
   "id": "distant-into-despair",
@@ -111903,7 +111930,8 @@
     "s": 462,
     "t": "Licking Love From A Knife"
    }
-  ]
+  ],
+  "wikipedia": "More than Misery"
  },
  {
   "id": "carmen-quill-harmless",
@@ -122258,7 +122286,8 @@
     "s": 571,
     "t": "Sacred Echoes"
    }
-  ]
+  ],
+  "wikipedia": "Lacuna (The Church album)"
  },
  {
   "id": "black-dog-black-dog-live-at-dekmantel-2026",
@@ -125698,7 +125727,11 @@
     "s": 238,
     "t": "Run Away From the Mob"
    }
-  ]
+  ],
+  "wikipedia": "Perfecth",
+  "notas_agregadas": {
+   "MC": "80/100"
+  }
  },
  {
   "id": "presley-regier-sensitive-to-the-room-sensitive-to-the-sound",
@@ -126140,7 +126173,11 @@
     "s": 398,
     "t": "i keep trying to change the ending"
    }
-  ]
+  ],
+  "wikipedia": "You Made Me / Skin on Linen",
+  "notas_agregadas": {
+   "MC": "85/100"
+  }
  },
  {
   "id": "pantheist-uncanny-times",
@@ -127084,7 +127121,11 @@
     "s": 200,
     "t": "Last Night Was Fun"
    }
-  ]
+  ],
+  "wikipedia": "Everything Under the Sun (Nickelback album)",
+  "notas_agregadas": {
+   "MC": "75/100"
+  }
  },
  {
   "id": "nation-nation-3",
@@ -133804,7 +133845,8 @@
     "s": 240,
     "t": "The Hills We Died Upon"
    }
-  ]
+  ],
+  "wikipedia": "Surface, Echo & Sound"
  },
  {
   "id": "dustin-lynch-clean-slate",
@@ -134448,7 +134490,8 @@
     "s": 263,
     "t": "SPOTLIGHT / INNER CHILD"
    }
-  ]
+  ],
+  "wikipedia": "How to Quit Smoking"
  },
  {
   "id": "disterbenz-icky-guy",
@@ -135702,7 +135745,8 @@
     "s": 321,
     "t": "Dirty Foot Lane"
    }
-  ]
+  ],
+  "wikipedia": "Dirty Foot Lane"
  },
  {
   "id": "darkest-hour-suffer-divine",
@@ -154931,7 +154975,7 @@
     "nombre": "Clash",
     "url": "https://www.clashmusic.com/reviews/michael-kiwanuka-fudge/",
     "nota": "8/10",
-    "fecha": null,
+    "fecha": "2026-10-23",
     "frase": "Sombre and reflective songwriting from a modern soul great"
    },
    {
@@ -155186,7 +155230,11 @@
     "s": 206,
     "t": "Swings and Roundabouts"
    }
-  ]
+  ],
+  "wikipedia": "Fudge (album)",
+  "notas_agregadas": {
+   "MC": "82/100"
+  }
  },
  {
   "id": "metoronori-forgot-reef-number",
@@ -155651,7 +155699,8 @@
     "s": 405,
     "t": "Ride Of The Valkyries"
    }
-  ]
+  ],
+  "wikipedia": "Echoes of a Forlorn Land"
  },
  {
   "id": "mason-hill-world-so-wonderful",
@@ -157666,7 +157715,8 @@
     "s": 211,
     "t": "Sail Off"
    }
-  ]
+  ],
+  "wikipedia": "Muse (John Legend album)"
  },
  {
   "id": "john-anderson-john-anderson",
@@ -161131,7 +161181,8 @@
     "s": 137,
     "t": "Much to say"
    }
-  ]
+  ],
+  "wikipedia": "Jazz Dreams"
  },
  {
   "id": "fenne-lily-win-win",
@@ -162640,7 +162691,8 @@
     "s": 274,
     "t": "Running in the Night"
    }
-  ]
+  ],
+  "wikipedia": "Prophecies (Dragonland album)"
  },
  {
   "id": "dj-suzy-kira-krash",
@@ -173581,7 +173633,8 @@
     "s": 195,
     "t": "God Bless The USA"
    }
-  ]
+  ],
+  "wikipedia": "Halfway 2 Jesus"
  },
  {
   "id": "george-michael-listen-without-prejudice",
@@ -177340,7 +177393,7 @@
     "nombre": "Clash",
     "url": "https://www.clashmusic.com/reviews/the-avalanches-no-bad-memories/",
     "nota": "9/10",
-    "fecha": null,
+    "fecha": "2026-10-15",
     "frase": "Mad, joyous and utterly absorbing, ‘No Bad Memories’ proves that more than two decades on, The Avalanches can still surprise, and still make a concept this heady feel like pure play"
    },
    {
@@ -177667,7 +177720,12 @@
     "s": 134,
     "t": "The Pavements Light"
    }
-  ]
+  ],
+  "wikipedia": "No Bad Memories",
+  "notas_agregadas": {
+   "ADM": "7.8/10",
+   "MC": "83/100"
+  }
  },
  {
   "id": "afters-new-day-new-life",
@@ -177957,7 +178015,8 @@
     "s": 167,
     "t": "The World"
    }
-  ]
+  ],
+  "wikipedia": "Arcani (album)"
  },
  {
   "id": "television-marquee-moon-adventure",
@@ -178560,7 +178619,8 @@
     "s": 255,
     "t": "Burn"
    }
-  ]
+  ],
+  "wikipedia": "The Greatest Album of All Time"
  },
  {
   "id": "so-soon-everything-matters-nothing-matters",
@@ -180979,7 +181039,11 @@
     "s": 227,
     "t": "Crash this car"
    }
-  ]
+  ],
+  "wikipedia": "I Think I Spoke Too Soon",
+  "notas_agregadas": {
+   "MC": "77/100"
+  }
  },
  {
   "id": "p-rish-rita",
@@ -185942,7 +186006,8 @@
     "s": 418,
     "t": "Journey's End"
    }
-  ]
+  ],
+  "wikipedia": "Netherworlds"
  },
  {
   "id": "iapetus-mother-void",
@@ -186494,7 +186559,8 @@
     "s": 209,
     "t": "THERE`S A CROWN FOR ALL"
    }
-  ]
+  ],
+  "wikipedia": "We Are All Demons (album)"
  },
  {
   "id": "golden-bug-happiness-delays-and-drum-machines",
@@ -187570,7 +187636,12 @@
     "s": 237,
     "t": "Intimate"
    }
-  ]
+  ],
+  "wikipedia": "Dopamine Chamber",
+  "notas_agregadas": {
+   "ADM": "8.2/10",
+   "MC": "84/100"
+  }
  },
  {
   "id": "florrie-magic-for-a-while",
@@ -194431,7 +194502,11 @@
    "Paste: The 50 Best Albums of 2026",
    "Exclaim: 50 Best Albums of 2026",
    "Loud And Quiet: Albums of the Year 2026"
-  ]
+  ],
+  "wikipedia": "Autosmile",
+  "notas_agregadas": {
+   "MC": "83/100"
+  }
  },
  {
   "id": "1-dads-every-little-fire",
@@ -200546,7 +200621,8 @@
     "s": 296,
     "t": "Silhouette"
    }
-  ]
+  ],
+  "wikipedia": "Landfall (Wage War album)"
  },
  {
   "id": "v-v-lightbody-period-piece",
@@ -201173,7 +201249,8 @@
     "s": 232,
     "t": "The Forge"
    }
-  ]
+  ],
+  "wikipedia": "Ashes (Tungsten album)"
  },
  {
   "id": "troye-sivan-shes-the-best",
@@ -201276,7 +201353,7 @@
     "nombre": "The Guardian",
     "url": "https://www.theguardian.com/music/2026/oct/09/troye-sivan-shes-the-best-album-review",
     "nota": "8/10",
-    "fecha": null,
+    "fecha": "2026-10-08",
     "frase": "Adored by the A-list and filling arenas, but without huge smash hits, the Australian singer treads his own distinctive path through pop via shoegaze, Balearic and the Smiths"
    },
    {
@@ -201542,7 +201619,11 @@
     "s": 240,
     "t": "Lost Time"
    }
-  ]
+  ],
+  "wikipedia": "She's the Best",
+  "notas_agregadas": {
+   "MC": "81/100"
+  }
  },
  {
   "id": "tramhaus-blister",
@@ -205355,7 +205436,11 @@
     "s": 251,
     "t": "Yellow Rose"
    }
-  ]
+  ],
+  "wikipedia": "Mud (Remi Wolf album)",
+  "notas_agregadas": {
+   "MC": "77/100"
+  }
  },
  {
   "id": "ray-charles-atlantic-soul-legends",
@@ -210063,7 +210148,8 @@
     "s": 265,
     "t": "Tallahassee"
    }
-  ]
+  ],
+  "wikipedia": "Ghosts (100 Days of Morning)"
  },
  {
   "id": "jackson-dean-magnolia-sage-in-full-bloom",
@@ -215006,7 +215092,12 @@
     "s": 278,
     "t": "Vines (Live at Carnegie Hall)"
    }
-  ]
+  ],
+  "wikipedia": "Live at Carnegie Hall (Cameron Winter album)",
+  "notas_agregadas": {
+   "ADM": "8.3/10",
+   "MC": "84/100"
+  }
  },
  {
   "id": "calla-de-facto",
@@ -222581,7 +222672,8 @@
     "s": 225,
     "t": "For You"
    }
-  ]
+  ],
+  "wikipedia": "Frequency of Love"
  },
  {
   "id": "very-old-morris-boogedy-boogedy-boogedy-shoop",
@@ -225011,7 +225103,8 @@
     "s": 382,
     "t": "The Book"
    }
-  ]
+  ],
+  "wikipedia": "Post Script"
  },
  {
   "id": "beatles-rubber-soul-2026-mix",
@@ -230641,7 +230734,8 @@
     "s": 213,
     "t": "Sunset Marquis"
    }
-  ]
+  ],
+  "wikipedia": "Crisco (album)"
  },
  {
   "id": "midori-hirano-juniper-tree",
@@ -231121,7 +231215,8 @@
     "s": 338,
     "t": "With God On Our Side"
    }
-  ]
+  ],
+  "wikipedia": "Synonym (album)"
  },
  {
   "id": "mental-discipline-bring-the-light",
@@ -234289,7 +234384,8 @@
     "s": 297,
     "t": "Exodus"
    }
-  ]
+  ],
+  "wikipedia": "Axis Mundi (Imminence album)"
  },
  {
   "id": "howlin-jaws-living-the-dream",
@@ -240403,7 +240499,8 @@
     "s": 209,
     "t": "How Much Is The Fish"
    }
-  ]
+  ],
+  "wikipedia": "What We Leave Behind (album)"
  },
  {
   "id": "bobbie-dazzle-star-power",
@@ -242529,7 +242626,8 @@
     "s": 265,
     "t": "In another life…"
    }
-  ]
+  ],
+  "wikipedia": "Life 1"
  },
  {
   "id": "pabllo-vittar-lost-in-lust",
@@ -251171,7 +251269,8 @@
     "s": 267,
     "t": "Leave Your Light On"
    }
-  ]
+  ],
+  "wikipedia": "Beyonder (album)"
  },
  {
   "id": "starcleaner-reunion-umbrella",
@@ -256365,7 +256464,8 @@
     "s": 249,
     "t": "Triforce"
    }
-  ]
+  ],
+  "wikipedia": "Discovery (Metalite album)"
  },
  {
   "id": "max-mcnown-leave-on-a-light",
@@ -259100,7 +259200,11 @@
     "s": 180,
     "t": "I Wish"
    }
-  ]
+  ],
+  "wikipedia": "The Gem (album)",
+  "notas_agregadas": {
+   "MC": "81/100"
+  }
  },
  {
   "id": "jules-reidy-clerestory",
@@ -261652,7 +261756,11 @@
     "s": 698,
     "t": "Consume Me"
    }
-  ]
+  ],
+  "wikipedia": "Decay (Godflesh album)",
+  "notas_agregadas": {
+   "MC": "83/100"
+  }
  },
  {
   "id": "girlschool-nothin-to-lose-live-in-reading-1981",
@@ -262324,7 +262432,11 @@
     "s": 180,
     "t": "At the Gallop"
    }
-  ]
+  ],
+  "wikipedia": "Pugnello",
+  "notas_agregadas": {
+   "MC": "85/100"
+  }
  },
  {
   "id": "gallus-life-is-bliss",
@@ -266499,7 +266611,12 @@
     "s": 256,
     "t": "Fur Elise"
    }
-  ]
+  ],
+  "wikipedia": "Violins (album)",
+  "notas_agregadas": {
+   "ADM": "7.7/10",
+   "MC": "80/100"
+  }
  },
  {
   "id": "bill-scorzari-sidereal-days-day-2",
@@ -279023,7 +279140,11 @@
     "s": 131,
     "t": "source of life"
    }
-  ]
+  ],
+  "wikipedia": "Estrus (album)",
+  "notas_agregadas": {
+   "MC": "74/100"
+  }
  },
  {
   "id": "noctambulant-revival",
@@ -280781,7 +280902,8 @@
     "s": 216,
     "t": "Protectors"
    }
-  ]
+  ],
+  "wikipedia": "Furthermore (Team Dresch album)"
  },
  {
   "id": "susanna-hoffs-bangles-list",
@@ -284156,7 +284278,8 @@
    "Mojo: The 75 Best Albums of 2026",
    "Uncut: 80 Best Albums of 2026",
    "Ultimate Classic Rock: Top 20 Rock Albums of 2026"
-  ]
+  ],
+  "wikipedia": "Second Song"
  },
  {
   "id": "neil-young-and-chrome-hearts-second-song",
@@ -284262,7 +284385,8 @@
    "Mojo: The 75 Best Albums of 2026",
    "Uncut: 80 Best Albums of 2026",
    "Ultimate Classic Rock: Top 20 Rock Albums of 2026"
-  ]
+  ],
+  "wikipedia": "Second Song"
  },
  {
   "id": "neil-young-and-the-chrome-hearts-second-song",
@@ -284373,7 +284497,8 @@
    "Mojo: The 75 Best Albums of 2026",
    "Uncut: 80 Best Albums of 2026",
    "Ultimate Classic Rock: Top 20 Rock Albums of 2026"
-  ]
+  ],
+  "wikipedia": "Second Song"
  },
  {
   "id": "neil-sedaka-good-times",
@@ -285216,7 +285341,12 @@
     "t": "Bass Persuades"
    }
   ],
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "wikipedia": "Bass Persuades",
+  "notas_agregadas": {
+   "ADM": "5.8/10",
+   "MC": "63/100"
+  }
  },
  {
   "id": "matthew-curry-blues-caravan-2026",
@@ -285737,7 +285867,11 @@
     "s": 198,
     "t": "Angel"
    }
-  ]
+  ],
+  "wikipedia": "Angel (Lizzy McAlpine album)",
+  "notas_agregadas": {
+   "MC": "81/100"
+  }
  },
  {
   "id": "leon-iii-candy-cigarettes",
@@ -290300,7 +290434,8 @@
     "etiqueta": "Pop",
     "origen": "discogs"
    }
-  ]
+  ],
+  "wikipedia": "The Most Beautiful Colours"
  },
  {
   "id": "flo-therapy-at-the-club-club-therapy-with-honey-dijon",
@@ -290881,7 +291016,8 @@
     "s": 174,
     "t": "Dream House"
    }
-  ]
+  ],
+  "wikipedia": "Dream House (Empress Of album)"
  },
  {
   "id": "emma-ruth-rundle-these-killing-times",
@@ -293740,7 +293876,12 @@
     "s": 242,
     "t": "Super Sage"
    }
-  ]
+  ],
+  "wikipedia": "Day and Night (Carly Rae Jepsen album)",
+  "notas_agregadas": {
+   "ADM": "7.6/10",
+   "MC": "82/100"
+  }
  },
  {
   "id": "c-o-f-f-i-n-out-in-oslo",
@@ -295792,7 +295933,11 @@
     "s": 333,
     "t": "Beyond The Light"
    }
-  ]
+  ],
+  "wikipedia": "Ride Lonesome (album)",
+  "notas_agregadas": {
+   "MC": "83/100"
+  }
  },
  {
   "id": "beabadoobee-pylon",
@@ -296076,7 +296221,12 @@
     "s": 285,
     "t": "Satellite"
    }
-  ]
+  ],
+  "wikipedia": "Pylon (Beabadoobee album)",
+  "notas_agregadas": {
+   "ADM": "7.4/10",
+   "MC": "77/100"
+  }
  },
  {
   "id": "bea-miller-mr-peaked-in-high-school",
@@ -296711,7 +296861,8 @@
     "etiqueta": "Hip Hop",
     "origen": "discogs"
    }
-  ]
+  ],
+  "wikipedia": "No Rest for the Wicked (AZ Chike album)"
  },
  {
   "id": "ayanna-witter-johnson-new-roots",
@@ -304807,7 +304958,11 @@
     "s": 198,
     "t": "Don't You Cry in Lonesomeness"
    }
-  ]
+  ],
+  "wikipedia": "The Singer in My Band",
+  "notas_agregadas": {
+   "MC": "82/100"
+  }
  },
  {
   "id": "yawpers-teething",
@@ -306702,7 +306857,8 @@
     "s": 180,
     "t": "Plastic Sword"
    }
-  ]
+  ],
+  "wikipedia": "Ow ∞"
  },
  {
   "id": "steve-robinson-and-ed-woltil-temporary-sun",
@@ -307236,6 +307392,16 @@
     "nota": "9/10",
     "fecha": "2026-09-11",
     "frase": "Three, two, one! RØRY’s second studio album is here, and no amount of emotional armour is going to protect against…"
+   },
+   {
+    "fuente": "wikipedia:distorted sound",
+    "nombre": "Distorted Sound",
+    "url": "https://distortedsoundmag.com/album-review-bloodletting-rory/",
+    "nota": "9/10",
+    "frase": null,
+    "fecha": "2026-09-11",
+    "via": "wikipedia",
+    "autor": "Lucy Dunnet"
    }
   ],
   "enlaces": {
@@ -307327,7 +307493,8 @@
     "s": 144,
     "i": 4030887961
    }
-  ]
+  ],
+  "wikipedia": "Bloodletting (Røry album)"
  },
  {
   "id": "raphael-weinroth-browne-empyrean",
@@ -309552,7 +309719,8 @@
     "s": 89,
     "t": "Golden Coast"
    }
-  ]
+  ],
+  "wikipedia": "Westside Whimsy"
  },
  {
   "id": "jess-by-the-lake-human",
@@ -313852,7 +314020,12 @@
     "s": 206,
     "t": "Love Bombs (Demo)"
    }
-  ]
+  ],
+  "wikipedia": "Anatomy of a Brief Romance",
+  "notas_agregadas": {
+   "ADM": "4.9/10",
+   "MC": "53/100"
+  }
  },
  {
   "id": "archgoat-nightbringer-lightbringer",
@@ -322894,7 +323067,8 @@
     "s": 263,
     "t": "White Devil"
    }
-  ]
+  ],
+  "wikipedia": "Blood of Your Empire"
  },
  {
   "id": "personal-trainer-human-assholes",
@@ -329945,7 +330119,8 @@
     "s": 206,
     "t": "Ravers"
    }
-  ]
+  ],
+  "wikipedia": "I Know Too Much"
  },
  {
   "id": "dexys-midnight-runners-love",
@@ -330181,7 +330356,11 @@
     "s": 355,
     "t": "My Life In England Pt. 2"
    }
-  ]
+  ],
+  "wikipedia": "Love (Dexys Midnight Runners album)",
+  "notas_agregadas": {
+   "MC": "88/100"
+  }
  },
  {
   "id": "devil-master-bloody-dreams",
@@ -331111,7 +331290,11 @@
     "s": 203,
     "t": "October All the Time"
    }
-  ]
+  ],
+  "wikipedia": "Who Loves the Sun (album)",
+  "notas_agregadas": {
+   "MC": "82/100"
+  }
  },
  {
   "id": "castle-carrie-chains",
@@ -340662,7 +340845,8 @@
     "s": 205,
     "t": "Kerosene"
    }
-  ]
+  ],
+  "wikipedia": "Everything's Falling"
  },
  {
   "id": "national-parks-national-parks",
@@ -342850,7 +343034,8 @@
     "s": 256,
     "t": "New Born Soul"
    }
-  ]
+  ],
+  "wikipedia": "Sound Signal Serenades"
  },
  {
   "id": "sha-boom-another-nail-in-the-coffin",
@@ -346654,7 +346839,12 @@
     "s": 467,
     "t": "The Three Fates"
    }
-  ]
+  ],
+  "wikipedia": "Marrow Deep",
+  "notas_agregadas": {
+   "ADM": "7.7/10",
+   "MC": "81/100"
+  }
  },
  {
   "id": "marci-mask-lady-and-late-night-girl",
@@ -350292,7 +350482,11 @@
     "s": 221,
     "t": "Sudden"
    }
-  ]
+  ],
+  "wikipedia": "This Mirror Weighs a Ton",
+  "notas_agregadas": {
+   "MC": "83/100"
+  }
  },
  {
   "id": "in-this-moment-witch",
@@ -350524,7 +350718,8 @@
     "s": 418,
     "t": "Something I Can Never Have"
    }
-  ]
+  ],
+  "wikipedia": "Witch (In This Moment album)"
  },
  {
   "id": "ian-parrys-consortium-project-vi-legacy-of-empires",
@@ -353029,7 +353224,8 @@
     "etiqueta": "Folk, World, & Country",
     "origen": "discogs"
    }
-  ]
+  ],
+  "wikipedia": "Embers to Ashes"
  },
  {
   "id": "erykah-badu-and-the-alchemist-before-the-world-blows",
@@ -353208,7 +353404,8 @@
    "Complex: The 50 Best Albums of 2026",
    "Rolling Stone: The 100 Best Albums of 2026",
    "Glide: 20 Best Albums of 2026"
-  ]
+  ],
+  "wikipedia": "Before the World Blows"
  },
  {
   "id": "erykah-badu-before-the-world-blows",
@@ -353337,7 +353534,8 @@
    "Complex: The 50 Best Albums of 2026",
    "Rolling Stone: The 100 Best Albums of 2026",
    "Glide: 20 Best Albums of 2026"
-  ]
+  ],
+  "wikipedia": "Before the World Blows"
  },
  {
   "id": "enneads-enneads",
@@ -354788,7 +354986,11 @@
     "s": 194,
     "t": "No One's Ready"
    }
-  ]
+  ],
+  "wikipedia": "There Near",
+  "notas_agregadas": {
+   "MC": "81/100"
+  }
  },
  {
   "id": "david-quinn-down-and-dirty",
@@ -357009,7 +357211,11 @@
     "s": 250,
     "t": "Debra's Waltz"
    }
-  ]
+  ],
+  "wikipedia": "So Much for Goodbyes",
+  "notas_agregadas": {
+   "MC": "90/100"
+  }
  },
  {
   "id": "big-truck-midday-at-the-middleway",
@@ -357776,7 +357982,8 @@
     "s": 233,
     "t": "I Made It"
    }
-  ]
+  ],
+  "wikipedia": "Pure Ecstasy"
  },
  {
   "id": "ayumi-tanaka-thomas-morgan-and-thomas-str-nen-windflower",
@@ -359310,7 +359517,11 @@
     "s": 280,
     "t": "Tied To You"
    }
-  ]
+  ],
+  "wikipedia": "I Must Be Dreaming",
+  "notas_agregadas": {
+   "MC": "82/100"
+  }
  },
  {
   "id": "agonanist-spirit-of-gravity",
@@ -361189,7 +361400,11 @@
     "etiqueta": "Electronic",
     "origen": "discogs"
    }
-  ]
+  ],
+  "wikipedia": "Thank You (Mike D album)",
+  "notas_agregadas": {
+   "MC": "71/100"
+  }
  },
  {
   "id": "ledmotiv-ghost-of-carrion",
@@ -364878,7 +365093,8 @@
     "s": 207,
     "t": "This Dance"
    }
-  ]
+  ],
+  "wikipedia": "The Lost Theatre"
  },
  {
   "id": "mark-easton-dark-horse",
@@ -366581,7 +366797,11 @@
     "s": 163,
     "t": "You Could Have Died There On The Dancefloor"
    }
-  ]
+  ],
+  "wikipedia": "It Goes On",
+  "notas_agregadas": {
+   "MC": "87/100"
+  }
  },
  {
   "id": "weezer-weezer",
@@ -369426,7 +369646,11 @@
     "s": 370,
     "t": "A Simulation"
    }
-  ]
+  ],
+  "wikipedia": "Soft Control",
+  "notas_agregadas": {
+   "MC": "81/100"
+  }
  },
  {
   "id": "terrian-mad-big-world",
@@ -370099,7 +370323,8 @@
     "s": 157,
     "t": "Why Wouldn't We"
    }
-  ]
+  ],
+  "wikipedia": "Long Way Home (Stella Lefty album)"
  },
  {
   "id": "squirrel-flower-say-a-prayer-to-the-gods-of-getting-going",
@@ -371341,7 +371566,11 @@
     "s": 270,
     "t": "To Be Free"
    }
-  ]
+  ],
+  "wikipedia": "Hazel Eyes (album)",
+  "notas_agregadas": {
+   "MC": "78/100"
+  }
  },
  {
   "id": "ruth-b-peace-to-make",
@@ -375104,7 +375333,12 @@
     "s": 279,
     "t": "No Chicago"
    }
-  ]
+  ],
+  "wikipedia": "Punching the Clown (album)",
+  "notas_agregadas": {
+   "ADM": "8.0/10",
+   "MC": "86/100"
+  }
  },
  {
   "id": "kolton-moore-and-the-clever-few-dear-mom",
@@ -375990,7 +376224,8 @@
     "s": 235,
     "t": "One Day Away"
    }
-  ]
+  ],
+  "wikipedia": "The Breakdown (album)"
  },
  {
   "id": "kate-waters-some-comfort",
@@ -376380,7 +376615,11 @@
     "s": 214,
     "t": "Materia 3"
    }
-  ]
+  ],
+  "wikipedia": "Materia (Julia Holter album)",
+  "notas_agregadas": {
+   "MC": "81/100"
+  }
  },
  {
   "id": "joyous-wolf-in-between",
@@ -376757,7 +376996,11 @@
     "s": 188,
     "t": "When It Gets Like That"
    }
-  ]
+  ],
+  "wikipedia": "What Are the Odds (album)",
+  "notas_agregadas": {
+   "MC": "73/100"
+  }
  },
  {
   "id": "joe-jordan-heart-sessions",
@@ -380124,7 +380367,8 @@
     "s": 201,
     "t": "Heatin Park"
    }
-  ]
+  ],
+  "wikipedia": "DMA's (album)"
  },
  {
   "id": "distraction4ever-carousel",
@@ -382926,7 +383170,11 @@
     "s": 343,
     "t": "An American Dream"
    }
-  ]
+  ],
+  "wikipedia": "Thrasher (album)",
+  "notas_agregadas": {
+   "MC": "73/100"
+  }
  },
  {
   "id": "black-marble-life-in-small-spaces",
@@ -389621,7 +389869,8 @@
     "s": 216,
     "t": "Write Lightly"
    }
-  ]
+  ],
+  "wikipedia": "You Say I Romanticize"
  },
  {
   "id": "sparks-sparks-live-on-the-moon",
@@ -389839,7 +390088,8 @@
     "t": "All That"
    }
   ],
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "wikipedia": "Sparks Live on the Moon"
  },
  {
   "id": "soulgrind-ad-pulchram-mortem",
@@ -391924,7 +392174,12 @@
     "s": 129,
     "t": "Lost Weekend (Reprise)"
    }
-  ]
+  ],
+  "wikipedia": "Lost Weekend (Phoebe Bridgers album)",
+  "notas_agregadas": {
+   "ADM": "8.9/10",
+   "MC": "91/100"
+  }
  },
  {
   "id": "peter-parcek-most-of-the-time",
@@ -392725,7 +392980,68 @@
     "fecha": null
    }
   ],
-  "resenas": [],
+  "resenas": [
+   {
+    "fuente": "wikipedia:allmusic",
+    "nombre": "AllMusic",
+    "url": "https://www.allmusic.com/album/doomed!-mw0004829256",
+    "nota": "4/5",
+    "frase": null,
+    "fecha": null,
+    "via": "wikipedia",
+    "autor": "Paul Simpson"
+   },
+   {
+    "fuente": "wikipedia:guardian",
+    "nombre": "The Guardian",
+    "url": "https://www.theguardian.com/music/2026/aug/14/open-mike-eagle-and-kenny-segal-doomed-review",
+    "nota": "3/5",
+    "frase": "Open Mike Eagle and Kenny Segal: Doomed! review – caustic, crushing breakup album flirts with catharsis",
+    "fecha": "2026-08-14",
+    "via": "wikipedia",
+    "autor": "Will Pritchard"
+   },
+   {
+    "fuente": "wikipedia:needle drop",
+    "nombre": "The Needle Drop",
+    "url": "https://www.youtube.com/watch?v=pjVax4yKCQw",
+    "nota": "8/10",
+    "frase": null,
+    "fecha": "2026-08-20",
+    "via": "wikipedia",
+    "autor": "Anthony Fantano"
+   },
+   {
+    "fuente": "wikipedia:paste",
+    "nombre": "Paste",
+    "url": "https://www.pastemagazine.com/music/open-mike-eagle/open-mike-eagle-kenny-segal-doomed-review",
+    "nota": "B",
+    "frase": null,
+    "fecha": "2026-08-14",
+    "via": "wikipedia",
+    "autor": "Grant Sharples"
+   },
+   {
+    "fuente": "wikipedia:pitchfork",
+    "nombre": "Pitchfork",
+    "url": "https://pitchfork.com/reviews/albums/open-mike-eagle-kenny-segal-doomed/",
+    "nota": "7.8/10",
+    "frase": null,
+    "fecha": "2026-08-14",
+    "via": "wikipedia",
+    "autor": "Dash Lewis"
+   },
+   {
+    "fuente": "wikipedia:slant",
+    "nombre": "Slant",
+    "url": "https://www.slantmagazine.com/music/open-mike-eagle-kenny-segal-doomed-album-review/",
+    "nota": "4.5/5",
+    "frase": null,
+    "fecha": "2026-08-09",
+    "via": "wikipedia",
+    "autor": "Jon Negroni"
+   }
+  ],
   "enlaces": {
    "spotify": "https://open.spotify.com/album/68u9jhydxogDOTQ9EBzzWI",
    "deezer": "https://www.deezer.com/album/998793451",
@@ -392764,7 +393080,11 @@
     "etiqueta": "alternative hip-hop",
     "origen": "wikidata"
    }
-  ]
+  ],
+  "wikipedia": "Doomed! (album)",
+  "notas_agregadas": {
+   "MC": "83/100"
+  }
  },
  {
   "id": "only-echoes-born-adrift",
@@ -393952,7 +394272,11 @@
     "s": 311,
     "t": "church of no one"
    }
-  ]
+  ],
+  "wikipedia": "Fata Morgana (L'Rain album)",
+  "notas_agregadas": {
+   "MC": "86/100"
+  }
  },
  {
   "id": "living-weapon-death-in-the-family",
@@ -395080,7 +395404,8 @@
     "s": 389,
     "t": "Atomic Collapse"
    }
-  ]
+  ],
+  "wikipedia": "Alien Metal"
  },
  {
   "id": "kelly-finnigan-b-sides-singles-and-forgotten-gems",
@@ -399617,7 +399942,8 @@
     "etiqueta": "Pop",
     "origen": "discogs"
    }
-  ]
+  ],
+  "wikipedia": "Starrgirl"
  },
  {
   "id": "ashley-cooke-ashley-cooke",
@@ -401577,7 +401903,8 @@
     "s": 206,
     "t": "Midnight Doctor (Mercury Comet)"
    }
-  ]
+  ],
+  "wikipedia": "Mercury Comet (album)"
  },
  {
   "id": "scar-chamber-ugly-on-the-inside",
@@ -405364,7 +405691,11 @@
     "s": 123,
     "t": "Last Day"
    }
-  ]
+  ],
+  "wikipedia": "Days (The Mountain Goats album)",
+  "notas_agregadas": {
+   "MC": "80/100"
+  }
  },
  {
   "id": "grascals-not-that-gone",
@@ -408711,7 +409042,12 @@
     "s": 182,
     "t": "Let Us In"
    }
-  ]
+  ],
+  "wikipedia": "Blue Island (album)",
+  "notas_agregadas": {
+   "ADM": "7.5/10",
+   "MC": "79/100"
+  }
  },
  {
   "id": "q-marsden-do-you-see-me",
@@ -409755,7 +410091,11 @@
     "s": 195,
     "t": "After The Rain"
    }
-  ]
+  ],
+  "wikipedia": "Pure Devotion (Overmono album)",
+  "notas_agregadas": {
+   "MC": "78/100"
+  }
  },
  {
   "id": "osees-live-in-los-angeles",
@@ -416334,7 +416674,8 @@
     "s": 202,
     "t": "Fools Like You"
    }
-  ]
+  ],
+  "wikipedia": "Give Me Dirt"
  },
  {
   "id": "brett-young-brett-young",
@@ -422679,7 +423020,8 @@
   "requiere_subgenero": true,
   "primera_mencion": null,
   "detectado": "2026-11-22",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "wikipedia": "Starface"
  },
  {
   "id": "triptides-past-lives",
@@ -423843,7 +424185,11 @@
     "s": 207,
     "t": "All They See Is Fire"
    }
-  ]
+  ],
+  "wikipedia": "Renascent (album)",
+  "notas_agregadas": {
+   "MC": "82/100"
+  }
  },
  {
   "id": "darling-buds-same-sun-same-sky",
@@ -429061,7 +429407,8 @@
     "s": 195,
     "t": "Scapegoat"
    }
-  ]
+  ],
+  "wikipedia": "Legacy (Five Finger Death Punch album)"
  },
  {
   "id": "family-stereo-thread",
@@ -431867,7 +432214,12 @@
     "s": 172,
     "t": "nowhere, nobody"
    }
-  ]
+  ],
+  "wikipedia": "Petal (album)",
+  "notas_agregadas": {
+   "ADM": "6.3/10",
+   "MC": "67/100"
+  }
  },
  {
   "id": "arca-xxxxx",
@@ -432187,7 +432539,12 @@
     "s": 254,
     "t": "Sueño"
    }
-  ]
+  ],
+  "wikipedia": "XXXXX (album)",
+  "notas_agregadas": {
+   "ADM": "7.5/10",
+   "MC": "82/100"
+  }
  },
  {
   "id": "altarage-cogwheel",
@@ -438070,7 +438427,8 @@
     "s": 180,
     "t": "GIRLS NEED GUNS (feat. Ginny Knight)"
    }
-  ]
+  ],
+  "wikipedia": "Jinx (Waterparks album)"
  },
  {
   "id": "v-b-o-vice-business-only",
@@ -438681,7 +439039,12 @@
     "s": 177,
     "t": "HOT TUBS"
    }
-  ]
+  ],
+  "wikipedia": "A*Pop",
+  "notas_agregadas": {
+   "ADM": "6.9/10",
+   "MC": "79/100"
+  }
  },
  {
   "id": "transformers-movie-soundtrack",
@@ -439147,7 +439510,11 @@
     "s": 252,
     "t": "Tyrants of the Mellow Moon"
    }
-  ]
+  ],
+  "wikipedia": "Reality Awaits",
+  "notas_agregadas": {
+   "MC": "70/100"
+  }
  },
  {
   "id": "revivalists-get-it-honest",
@@ -439779,7 +440146,8 @@
     "s": 211,
     "t": "Second Face"
    }
-  ]
+  ],
+  "wikipedia": "Hun (album)"
  },
  {
   "id": "anthony-paule-soul-orchestra-featuring-willy-jordan-what-can-we-do",
@@ -440711,7 +441079,12 @@
     "s": 255,
     "t": "Little Miss Twain"
    }
-  ]
+  ],
+  "wikipedia": "Little Miss Twain",
+  "notas_agregadas": {
+   "ADM": "6.1/10",
+   "MC": "67/100"
+  }
  },
  {
   "id": "samuel-blaney-island-rains",
@@ -441449,7 +441822,12 @@
     "s": 200,
     "t": "Wasted"
    }
-  ]
+  ],
+  "wikipedia": "The Confuser",
+  "notas_agregadas": {
+   "ADM": "7.9/10",
+   "MC": "86/100"
+  }
  },
  {
   "id": "ripper-towards-rebirth",
@@ -444964,7 +445342,8 @@
     "s": 146,
     "t": "Chase a Dream"
    }
-  ]
+  ],
+  "wikipedia": "Not Your Kingdom"
  },
  {
   "id": "love-spells-love-is-the-law",
@@ -448710,7 +449089,12 @@
     "s": 342,
     "t": "No One Lasts Forever featuring David Cronenberg"
    }
-  ]
+  ],
+  "wikipedia": "Music, Fashion, Film",
+  "notas_agregadas": {
+   "ADM": "8.0/10",
+   "MC": "81/100"
+  }
  },
  {
   "id": "charles-wesley-godwin-christian-name",
@@ -450023,7 +450407,11 @@
     "s": 212,
     "t": "Everything All In A Row"
    }
-  ]
+  ],
+  "wikipedia": "Tally (album)",
+  "notas_agregadas": {
+   "MC": "77/100"
+  }
  },
  {
   "id": "babygirl-stay-here-where-its-warm-er",
@@ -454360,7 +454748,12 @@
     "s": 272,
     "t": "Over The Barrel"
    }
-  ]
+  ],
+  "wikipedia": "You're Gonna Need a Little Music",
+  "notas_agregadas": {
+   "ADM": "7.8/10",
+   "MC": "77/100"
+  }
  },
  {
   "id": "welshly-arms-nothing-but-static",
@@ -456747,7 +457140,11 @@
     "s": 167,
     "t": "bebe"
    }
-  ]
+  ],
+  "wikipedia": "Oh Yeah? (album)",
+  "notas_agregadas": {
+   "MC": "75/100"
+  }
  },
  {
   "id": "slow-accordion-slow-accordion",
@@ -457444,7 +457841,8 @@
     "s": 164,
     "t": "Bring On The Psychics"
    }
-  ]
+  ],
+  "wikipedia": "Bring On the Psychics"
  },
  {
   "id": "pyrroline-ambiguity",
@@ -457973,7 +458371,8 @@
     "s": 449,
     "t": "The Mariner"
    }
-  ]
+  ],
+  "wikipedia": "Within (Protest the Hero album)"
  },
  {
   "id": "prayers-desire-path",
@@ -459340,7 +459739,11 @@
     "s": 154,
     "t": "Boys In Blue"
    }
-  ]
+  ],
+  "wikipedia": "Emotional Junglist",
+  "notas_agregadas": {
+   "MC": "80/100"
+  }
  },
  {
   "id": "newman-your-next-move",
@@ -460137,7 +460540,8 @@
     "s": 189,
     "t": "Fight Like Hell (feat. Outlier)"
    }
-  ]
+  ],
+  "wikipedia": "Decades (Motionless in White album)"
  },
  {
   "id": "mock-media-rat-bastard",
@@ -462537,7 +462941,12 @@
     "s": 176,
     "t": "Cold Goodbyes"
    }
-  ]
+  ],
+  "wikipedia": "Daughter from Hell",
+  "notas_agregadas": {
+   "ADM": "5.7/10",
+   "MC": "63/100"
+  }
  },
  {
   "id": "gin-wigmore-beautiful-mess",
@@ -470774,7 +471183,8 @@
     "s": 197,
     "t": "i deserve better."
    }
-  ]
+  ],
+  "wikipedia": "My Reckless Abandon"
  },
  {
   "id": "xyz-betrayal-tapes",
@@ -473740,7 +474150,11 @@
     "s": 325,
     "t": "Kuru"
    }
-  ]
+  ],
+  "wikipedia": "Sungazer (album)",
+  "notas_agregadas": {
+   "MC": "74/100"
+  }
  },
  {
   "id": "plot-in-you-volumes-series",
@@ -474608,7 +475022,11 @@
     "s": 213,
     "t": "Weirdo"
    }
-  ]
+  ],
+  "wikipedia": "Loveland (Suki Waterhouse album)",
+  "notas_agregadas": {
+   "MC": "75/100"
+  }
  },
  {
   "id": "spread-the-disease-darkness-the-dread-the-suffering",
@@ -476645,7 +477063,12 @@
     "s": 209,
     "t": "Beautiful Delilah"
    }
-  ]
+  ],
+  "wikipedia": "Foreign Tongues",
+  "notas_agregadas": {
+   "ADM": "7.1/10",
+   "MC": "75/100"
+  }
  },
  {
   "id": "remy-sher-heat",
@@ -477734,7 +478157,8 @@
     "s": 232,
     "t": "If I Roped The Moon"
    }
-  ]
+  ],
+  "wikipedia": "Highway 79 (album)"
  },
  {
   "id": "my-chemical-romance-danger-days-the-true-lives-of-the-fabulous-killjoy",
@@ -479614,7 +480038,12 @@
     "s": 165,
     "t": "if we meet again"
    }
-  ]
+  ],
+  "wikipedia": "New Avatar",
+  "notas_agregadas": {
+   "ADM": "7.9/10",
+   "MC": "86/100"
+  }
  },
  {
   "id": "jonny-houlihan-119-grove-st",
@@ -480190,7 +480619,12 @@
     "s": 305,
     "t": "Neighbors Blues"
    }
-  ]
+  ],
+  "wikipedia": "Frozen Charlotte (album)",
+  "notas_agregadas": {
+   "ADM": "7.5/10",
+   "MC": "83/100"
+  }
  },
  {
   "id": "iron-slaught-metallic-torments",
@@ -482433,7 +482867,8 @@
     "s": 355,
     "t": "Nova"
    }
-  ]
+  ],
+  "wikipedia": "Heavenly Body: If I'm the Bottle You're the Message"
  },
  {
   "id": "dysgnostic-end-whispers",
@@ -483725,7 +484160,8 @@
     "s": 268,
     "t": "Dehumanized"
    }
-  ]
+  ],
+  "wikipedia": "Count Your Blessings: Repented"
  },
  {
   "id": "baby-smith-lately-love-is-dead",
@@ -484616,7 +485052,8 @@
     "s": 345,
     "t": "Good Omens"
    }
-  ]
+  ],
+  "wikipedia": "In the Hour of Chaos (album)"
  },
  {
   "id": "alex-zhang-huangtai-orion-mother",
@@ -490904,7 +491341,12 @@
     "s": 297,
     "t": "Mouse"
    }
-  ]
+  ],
+  "wikipedia": "Role Model Hermit",
+  "notas_agregadas": {
+   "ADM": "8.0/10",
+   "MC": "82/100"
+  }
  },
  {
   "id": "margo-price-days-of-unrest",
@@ -491385,7 +491827,12 @@
     "s": 170,
     "t": "L.E.S. Girl"
    }
-  ]
+  ],
+  "wikipedia": "Confessions II",
+  "notas_agregadas": {
+   "ADM": "7.4/10",
+   "MC": "82/100"
+  }
  },
  {
   "id": "low-cut-connie-livin-in-the-usa",
@@ -493670,7 +494117,8 @@
     "s": 219,
     "t": "Splat!"
    }
-  ]
+  ],
+  "wikipedia": "Splat! (album)"
  },
  {
   "id": "coprolith-putrescence",
@@ -499461,7 +499909,8 @@
     "s": 44,
     "t": "Life Evermore Pt. 1"
    }
-  ]
+  ],
+  "wikipedia": "Dear God (album)"
  },
  {
   "id": "memory-of-snow-inside",
@@ -500568,7 +501017,8 @@
     "s": 194,
     "t": "The Butterfly Effect"
    }
-  ]
+  ],
+  "wikipedia": "Forever Now (Switchfoot album)"
  },
  {
   "id": "sting-night-watch-live-at-the-rijksmuseum",
@@ -505246,7 +505696,12 @@
     "s": 323,
     "t": "Space Debris"
    }
-  ]
+  ],
+  "wikipedia": "The Wow! Signal (album)",
+  "notas_agregadas": {
+   "ADM": "6.6/10",
+   "MC": "66/100"
+  }
  },
  {
   "id": "mr-fantasy-fantasyland",
@@ -506703,7 +507158,8 @@
     "s": 258,
     "t": "Rise Again"
    }
-  ]
+  ],
+  "wikipedia": "Metalmorphosis"
  },
  {
   "id": "maren-morris-hero-a-second-wind",
@@ -506997,7 +507453,8 @@
     "s": 230,
     "t": "Lonely Space Age"
    }
-  ]
+  ],
+  "wikipedia": "Victory (Madeon album)"
  },
  {
   "id": "las-robertas-all-we-need-is-now",
@@ -507467,7 +507924,8 @@
     "s": 193,
     "t": "Rage"
    }
-  ]
+  ],
+  "wikipedia": "Rage (Kita Alexander album)"
  },
  {
   "id": "king-tuff-cozy-and-twisted-vol-1-grandmas-favorites",
@@ -511157,7 +511615,8 @@
     "s": 125,
     "t": "Public Luxury"
    }
-  ]
+  ],
+  "wikipedia": "Public Luxury"
  },
  {
   "id": "doc-lewis-between-the-lovin-and-the-leavin",
@@ -513348,7 +513807,8 @@
     "etiqueta": "Electronic",
     "origen": "discogs"
    }
-  ]
+  ],
+  "wikipedia": "Harmony (Brutalismus 3000 album)"
  },
  {
   "id": "brandon-jane-making-peace",
@@ -513935,7 +514395,12 @@
     "s": 290,
     "t": "Otherside"
    }
-  ]
+  ],
+  "wikipedia": "The Ground Above",
+  "notas_agregadas": {
+   "ADM": "7.8/10",
+   "MC": "83/100"
+  }
  },
  {
   "id": "au-ra-heartcore",
@@ -519575,7 +520040,8 @@
     "etiqueta": "Hip Hop",
     "origen": "discogs"
    }
-  ]
+  ],
+  "wikipedia": "The Gentlemen's Club"
  },
  {
   "id": "ye-bully-deluxe",
@@ -524252,7 +524718,8 @@
     "t": "Yesterday Today Forevermore"
    }
   ],
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "wikipedia": "Saturday Night/Sunday Morning"
  },
  {
   "id": "oubliette-all-songs",
@@ -525176,7 +525643,8 @@
     "t": "God (with current joys & never goodbye)"
    }
   ],
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "wikipedia": "Trojan Horse (album)"
  },
  {
   "id": "lost-in-kyiv-were-all-going-to-be-fine",
@@ -527816,7 +528284,12 @@
     "s": 131,
     "t": "All The Rage"
    }
-  ]
+  ],
+  "wikipedia": "Castle Park (album)",
+  "notas_agregadas": {
+   "ADM": "7.4/10",
+   "MC": "78/100"
+  }
  },
  {
   "id": "gold-spire-steps-into-shadow",
@@ -533167,7 +533640,11 @@
     "s": 282,
     "t": "Watching the River Roll"
    }
-  ]
+  ],
+  "wikipedia": "Aurora (Yes album)",
+  "notas_agregadas": {
+   "MC": "72/100"
+  }
  },
  {
   "id": "voila-wilt-to-live-part-i",
@@ -534203,7 +534680,8 @@
     "s": 175,
     "t": "Bliss"
    }
-  ]
+  ],
+  "wikipedia": "God Must Really Love Me (album)"
  },
  {
   "id": "tommy-goodroad-goddammit",
@@ -535240,7 +535718,8 @@
     "s": 65,
     "t": "Outro"
    }
-  ]
+  ],
+  "wikipedia": "Frisson Noir"
  },
  {
   "id": "tarja-frisson-noir",
@@ -535683,7 +536162,11 @@
     "s": 215,
     "t": "Thanx Again"
    }
-  ]
+  ],
+  "wikipedia": "Until the Sun Explodes",
+  "notas_agregadas": {
+   "MC": "53/100"
+  }
  },
  {
   "id": "stormkeep-t",
@@ -539397,7 +539880,12 @@
     "s": 340,
     "t": "cigarette smoke"
    }
-  ]
+  ],
+  "wikipedia": "You Seem Pretty Sad for a Girl So in Love",
+  "notas_agregadas": {
+   "ADM": "8.5/10",
+   "MC": "87/100"
+  }
  },
  {
   "id": "october-9th-levi-foster-appalachian-funk",
@@ -543100,7 +543588,8 @@
     "s": 288,
     "t": "EGO ATROPHY"
    }
-  ]
+  ],
+  "wikipedia": "A Little Vengeance"
  },
  {
   "id": "jeffrey-alexander-and-the-heavy-lidders-liquid-donnon",
@@ -543921,7 +544410,11 @@
     "s": 509,
     "t": "Demand to Be Taken to Heaven Alive!"
    }
-  ]
+  ],
+  "wikipedia": "Demand to Be Taken to Heaven Alive!",
+  "notas_agregadas": {
+   "MC": "79/100"
+  }
  },
  {
   "id": "gronwall-eriksplanations-vol-1-3",
@@ -549325,7 +549818,8 @@
     "s": 168,
     "t": "Sad Girls"
    }
-  ]
+  ],
+  "wikipedia": "Dirty Blonde (album)"
  },
  {
   "id": "basic-basic",
@@ -555750,7 +556244,12 @@
     "etiqueta": "Rock",
     "origen": "discogs"
    }
-  ]
+  ],
+  "wikipedia": "Cry Baby (Vince Staples album)",
+  "notas_agregadas": {
+   "ADM": "8.0/10",
+   "MC": "88/100"
+  }
  },
  {
   "id": "vika-and-linda-where-do-you-come-from",
@@ -560108,7 +560607,11 @@
     "s": 213,
     "t": "Romance Is Dead On"
    }
-  ]
+  ],
+  "wikipedia": "Tell Me It's a Dream",
+  "notas_agregadas": {
+   "MC": "79/100"
+  }
  },
  {
   "id": "roger-sanchez-spectrum",
@@ -560894,7 +561397,8 @@
   ],
   "requiere_subgenero": true,
   "primera_mencion": null,
-  "detectado": "2026-11-28"
+  "detectado": "2026-11-28",
+  "wikipedia": "Off Course (Osees album)"
  },
  {
   "id": "old-crow-medicine-show-union-made",
@@ -561488,7 +561992,8 @@
     "s": 223,
     "t": "Dismissal Mosaics"
    }
-  ]
+  ],
+  "wikipedia": "Aethermead"
  },
  {
   "id": "nostromo-hysteron-proteron-stripped",
@@ -562451,7 +562956,11 @@
     "s": 188,
     "t": "Do That Again"
    }
-  ]
+  ],
+  "wikipedia": "Do That Again (Malcolm Todd album)",
+  "notas_agregadas": {
+   "MC": "67/100"
+  }
  },
  {
   "id": "makes-my-blood-dance-z3r0-2-lght-p33d",
@@ -562813,7 +563322,12 @@
     "s": 198,
     "t": "Goodmorning!"
    }
-  ]
+  ],
+  "wikipedia": "Bitch (album)",
+  "notas_agregadas": {
+   "ADM": "4.6/10",
+   "MC": "49/100"
+  }
  },
  {
   "id": "liz-lawrence-vespers",
@@ -565422,7 +565936,11 @@
     "etiqueta": "Pop",
     "origen": "discogs"
    }
-  ]
+  ],
+  "wikipedia": "Nature Is Healing (album)",
+  "notas_agregadas": {
+   "MC": "80/100"
+  }
  },
  {
   "id": "hollie-rogers-everythings-fine",
@@ -568214,7 +568732,8 @@
     "s": 215,
     "t": "Wide Open Heart"
    }
-  ]
+  ],
+  "wikipedia": "Sanctuary (Evanescence album)"
  },
  {
   "id": "embryonic-autopsy-rise-of-the-mutated",
@@ -570517,7 +571036,8 @@
     "s": 295,
     "t": "Nothing is Over"
    }
-  ]
+  ],
+  "wikipedia": "Hum of Hurt"
  },
  {
   "id": "charlie-marie-signs",
@@ -571579,7 +572099,8 @@
     "etiqueta": "Rock",
     "origen": "discogs"
    }
-  ]
+  ],
+  "wikipedia": "O'Joy!"
  },
  {
   "id": "benny-bleu-when-i-am-a-fossil",
@@ -573137,7 +573658,8 @@
     "s": 405,
     "t": "Forged by Failure"
    }
-  ]
+  ],
+  "wikipedia": "Season of Surrender"
  },
  {
   "id": "apostle-splinter-in-the-infinite-noumenon",
@@ -580027,7 +580549,8 @@
     "s": 143,
     "t": "Developing My Pictures"
    }
-  ]
+  ],
+  "wikipedia": "Dream Chaser (album)"
  },
  {
   "id": "widemouth-no-gasoline",
@@ -580232,6 +580755,116 @@
     "url": "https://www.thelineofbestfit.com/albums/violet-grohl-be-sweet-to-me-brings-the-90s-back-to-life",
     "nota": null,
     "fecha": null
+   },
+   {
+    "fuente": "wikipedia:allmusic",
+    "nombre": "AllMusic",
+    "url": "https://www.allmusic.com/album/be-sweet-to-me-mw0004780826",
+    "nota": "3.5/5",
+    "frase": null,
+    "fecha": null,
+    "via": "wikipedia",
+    "autor": "Neil Z. Yeung"
+   },
+   {
+    "fuente": "wikipedia:clash",
+    "nombre": "Clash",
+    "url": "https://www.clashmusic.com/reviews/violet-grohl-be-sweet-to-me/",
+    "nota": "8/10",
+    "frase": null,
+    "fecha": "2026-05-27",
+    "via": "wikipedia",
+    "autor": "Paulina Subia"
+   },
+   {
+    "fuente": "wikipedia:classic pop",
+    "nombre": "Classic Pop",
+    "url": null,
+    "nota": "4/5",
+    "frase": null,
+    "fecha": "2026-06-01",
+    "via": "wikipedia",
+    "autor": "John Earls"
+   },
+   {
+    "fuente": "wikipedia:classic rock",
+    "nombre": "Classic Rock",
+    "url": "https://www.loudersound.com/bands-artists/violet-grohl-be-sweet-to-me-review",
+    "nota": "3.5/5",
+    "frase": "'She may have had the biggest leg-up in the world, but Violet Grohl has the talent to back it up.' Dave Grohl's eldest daughter pens a love letter to the '90s with debut album Be Sweet To Me",
+    "fecha": "2026-05-29",
+    "via": "wikipedia",
+    "autor": "Emma Johnston"
+   },
+   {
+    "fuente": "wikipedia:exclaim",
+    "nombre": "Exclaim!",
+    "url": "https://exclaim.ca/music/article/violet-grohl-be-sweet-to-me-album-review",
+    "nota": "8/10",
+    "frase": "Violet Grohl Is No Pretender on 'Be Sweet to Me'",
+    "fecha": "2026-05-29",
+    "via": "wikipedia",
+    "autor": "David James Young"
+   },
+   {
+    "fuente": "wikipedia:guardian",
+    "nombre": "The Guardian",
+    "url": "https://www.theguardian.com/music/2026/may/29/violet-grohl-be-sweet-to-me-review",
+    "nota": "3/5",
+    "frase": "Violet Grohl: Be Sweet to Me review – alt-rock arriviste aces the part",
+    "fecha": "2026-05-29",
+    "via": "wikipedia",
+    "autor": "Katie Hawthorne"
+   },
+   {
+    "fuente": "wikipedia:kerrang",
+    "nombre": "Kerrang!",
+    "url": "https://www.kerrang.com/album-review-violet-grohl-be-sweet-to-me",
+    "nota": "4/5",
+    "frase": null,
+    "fecha": "2026-05-26",
+    "via": "wikipedia",
+    "autor": "Rachel Roberts"
+   },
+   {
+    "fuente": "wikipedia:line of best fit",
+    "nombre": "The Line of Best Fit",
+    "url": "https://www.thelineofbestfit.com/albums/violet-grohl-be-sweet-to-me-brings-the-90s-back-to-life",
+    "nota": "8/10",
+    "frase": null,
+    "fecha": "2026-05-27",
+    "via": "wikipedia",
+    "autor": "Marie Hascoët"
+   },
+   {
+    "fuente": "wikipedia:mojo",
+    "nombre": "Mojo",
+    "url": null,
+    "nota": "4/5",
+    "frase": null,
+    "fecha": "2026-07-01",
+    "via": "wikipedia",
+    "autor": "Stephen Thomas Erlewine"
+   },
+   {
+    "fuente": "wikipedia:musikexpress",
+    "nombre": "Musikexpress",
+    "url": "https://www.musikexpress.de/reviews/violet-grohl-be-sweet-to-me-review/",
+    "nota": "3.5/6",
+    "frase": "Violet Grohl – Be Sweet To Me: 90s-Erbe, neu erzählt",
+    "fecha": "2026-05-29",
+    "via": "wikipedia",
+    "autor": "André Boße"
+   },
+   {
+    "fuente": "wikipedia:paste",
+    "nombre": "Paste",
+    "url": "https://www.pastemagazine.com/music/violet-grohl/violet-grohl-sweet-to-me-album-review",
+    "nota": "C−",
+    "frase": "References are more decorative than distinctive on Violet Grohl's debut album",
+    "fecha": "2026-06-04",
+    "via": "wikipedia",
+    "autor": "Grace Robins-Somerville"
    }
   ],
   "enlaces": {
@@ -580317,7 +580950,11 @@
     "s": 279,
     "i": 4037457151
    }
-  ]
+  ],
+  "wikipedia": "Be Sweet to Me",
+  "notas_agregadas": {
+   "MC": "76/100"
+  }
  },
  {
   "id": "vilt-divine-intervention",
@@ -582489,7 +583126,8 @@
     "s": 157,
     "t": "My Uncle Warren Drives a Passat"
    }
-  ]
+  ],
+  "wikipedia": "Every Single Muscle"
  },
  {
   "id": "alexis-p-suter-band-featuring-garth-hudson-just-stay-live-recorded-live-at-the-falcon",
@@ -583924,7 +584562,11 @@
   "detectado": "2026-11-28",
   "listas_anuales": [
    "Loudwire: 25 Best Rock + Metal Albums of 2026"
-  ]
+  ],
+  "wikipedia": "Eight (Shinedown album)",
+  "notas_agregadas": {
+   "MC": "75/100"
+  }
  },
  {
   "id": "shaun-murphy-brand-new-blues",
@@ -586064,7 +586706,12 @@
     "s": 244,
     "t": "Momma Gets By"
    }
-  ]
+  ],
+  "wikipedia": "The Boys of Dungeon Lane",
+  "notas_agregadas": {
+   "ADM": "7.8/10",
+   "MC": "84/100"
+  }
  },
  {
   "id": "paper-pools-everything",
@@ -588826,7 +589473,8 @@
     "s": 185,
     "t": "Freak It"
    }
-  ]
+  ],
+  "wikipedia": "Detour (Kim Petras album)"
  },
  {
   "id": "kim-mitchell-live",
@@ -589764,7 +590412,8 @@
     "s": 345,
     "t": "Fåglarna"
    }
-  ]
+  ],
+  "wikipedia": "Framtiden som aldrig blev av"
  },
  {
   "id": "jayler-voices-unheard",
@@ -590437,7 +591086,11 @@
     "s": 204,
     "t": "True Blue"
    }
-  ]
+  ],
+  "wikipedia": "For Love of Grace & the Hereafter",
+  "notas_agregadas": {
+   "MC": "87/100"
+  }
  },
  {
   "id": "hecate-enthroned-corpse-of-a-titan-a-lament-long-buried",
@@ -593440,7 +594093,8 @@
     "s": 110,
     "t": "We Don't Deserve Dogs"
    }
-  ]
+  ],
+  "wikipedia": "The Moth (Devin Townsend album)"
  },
  {
   "id": "deer-fellow-hues",
@@ -596298,7 +596952,8 @@
   ],
   "requiere_subgenero": true,
   "primera_mencion": null,
-  "detectado": "2026-12-05"
+  "detectado": "2026-12-05",
+  "wikipedia": "Lemonade (Aespa album)"
  },
  {
   "id": "aaron-lee-tasjan-get-over-it-underdog",
@@ -600211,7 +600866,8 @@
     "s": 171,
     "t": "Marcriá"
    }
-  ]
+  ],
+  "wikipedia": "Marcriá"
  },
  {
   "id": "jamie-williams-and-the-roots-collective-in-the-moment",
@@ -607281,7 +607937,11 @@
     "s": 207,
     "t": "Nothing Like Being In Love"
    }
-  ]
+  ],
+  "wikipedia": "Florescence",
+  "notas_agregadas": {
+   "ADM": "TBA"
+  }
  },
  {
   "id": "magic-tuber-stringband-heavy-water",
@@ -607987,7 +608647,8 @@
     "t": "Liminal Space"
    }
   ],
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "wikipedia": "Pureflow Pt. 1"
  },
  {
   "id": "laura-cannell-laura-cannell-live-at-cafe-oto",
@@ -610598,7 +611259,11 @@
     "s": 593,
     "t": "Obrigado"
    }
-  ]
+  ],
+  "wikipedia": "Blue Morpho (album)",
+  "notas_agregadas": {
+   "MC": "86/100"
+  }
  },
  {
   "id": "ed-obrien-radiohead-blue-morpho",
@@ -610866,7 +611531,11 @@
     "s": 253,
     "t": "CAME HERE FOR THE LOOT"
    }
-  ]
+  ],
+  "wikipedia": "Looking for People to Unfollow",
+  "notas_agregadas": {
+   "MC": "79/100"
+  }
  },
  {
   "id": "dua-lipa-dua-lipa-live-from-mexico",
@@ -613607,7 +614276,12 @@
     "s": 188,
     "t": "upstairs at els"
    }
-  ]
+  ],
+  "wikipedia": "Everyone for Ten Minutes",
+  "notas_agregadas": {
+   "ADM": "6.5/10",
+   "MC": "69/100"
+  }
  },
  {
   "id": "bill-orcutt-and-mabe-fratti-almost-waking",
@@ -613733,7 +614407,11 @@
    "Mojo: The 75 Best Albums of 2026",
    "Crack Magazine: The Top 50 Albums of 2026",
    "Loud And Quiet: Albums of the Year 2026"
-  ]
+  ],
+  "wikipedia": "Almost Waking",
+  "notas_agregadas": {
+   "MC": "82/100"
+  }
  },
  {
   "id": "bill-orcutt-almost-waking",
@@ -613830,7 +614508,11 @@
    "Mojo: The 75 Best Albums of 2026",
    "Crack Magazine: The Top 50 Albums of 2026",
    "Loud And Quiet: Albums of the Year 2026"
-  ]
+  ],
+  "wikipedia": "Almost Waking",
+  "notas_agregadas": {
+   "MC": "82/100"
+  }
  },
  {
   "id": "bill-kirchen-cat-out-of-the-bag",
@@ -614596,7 +615278,8 @@
     "s": 282,
     "t": "Epilogue"
    }
-  ]
+  ],
+  "wikipedia": "Emotion Factory Reset"
  },
  {
   "id": "annie-taylor-out-of-scale",
@@ -616239,7 +616922,8 @@
     "s": 118,
     "t": "You will always lose money chasing women, but you will never lose women chasing money"
    }
-  ]
+  ],
+  "wikipedia": "Experimental Rap (album)"
  },
  {
   "id": "epta7-here-come-the-freaks",
@@ -618448,7 +619132,8 @@
   "requiere_subgenero": true,
   "primera_mencion": null,
   "detectado": "2026-11-28",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "wikipedia": "I.O.I: Loop"
  },
  {
   "id": "faith-nyc-love-is-a-wish-away",
@@ -621767,7 +622452,8 @@
     "s": 207,
     "t": "Permission to Rest"
    }
-  ]
+  ],
+  "wikipedia": "Compassion (The Hoosiers album)"
  },
  {
   "id": "ghoulstars-dark-overlords-of-the-universe",
@@ -622578,7 +623264,8 @@
     "s": 256,
     "t": "Search Party! (Live From Medium Sized Backyard)"
    }
-  ]
+  ],
+  "wikipedia": "Sandbox (The All-American Rejects album)"
  },
  {
   "id": "telehealth-green-world-image",
@@ -627869,7 +628556,11 @@
     "s": 275,
     "t": "Field Guide For The Butterflies"
    }
-  ]
+  ],
+  "wikipedia": "Little Wide Open",
+  "notas_agregadas": {
+   "MC": "86/100"
+  }
  },
  {
   "id": "kelley-stoltz-if-you-dont-know-me-buy-now",
@@ -630901,7 +631592,12 @@
     "s": 225,
     "t": "ONE4ALL"
    }
-  ]
+  ],
+  "wikipedia": "Redstar Wu & the Worldwide Scourge",
+  "notas_agregadas": {
+   "ADM": "8.2/10",
+   "MC": "88/100"
+  }
  },
  {
   "id": "frontline-rebirth",
@@ -633738,7 +634434,8 @@
   "requiere_subgenero": true,
   "primera_mencion": null,
   "detectado": "2026-11-28",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "wikipedia": "Eat (album)"
  },
  {
   "id": "braxton-keith-real-damn-deal",
@@ -640890,7 +641587,12 @@
     "s": 230,
     "t": "Your True Enemy"
    }
-  ]
+  ],
+  "wikipedia": "Look for Your Mind!",
+  "notas_agregadas": {
+   "ADM": "7.6/10",
+   "MC": "84/100"
+  }
  },
  {
   "id": "jungle-giants-experiencing-feelings-of-joy",
@@ -642303,7 +643005,11 @@
     "s": 246,
     "t": "Over You"
    }
-  ]
+  ],
+  "wikipedia": "Born to Kill (album)",
+  "notas_agregadas": {
+   "MC": "72/100"
+  }
  },
  {
   "id": "sleep-of-mirrors-crown",
@@ -645922,7 +646628,12 @@
     "s": 158,
     "t": "Euphoria"
    }
-  ]
+  ],
+  "wikipedia": "The Afterparty (Lykke Li album)",
+  "notas_agregadas": {
+   "ADM": "7.1/10",
+   "MC": "75/100"
+  }
  },
  {
   "id": "lucky-break-made-it",
@@ -651327,7 +652038,8 @@
     "s": 432,
     "t": "Lethe"
    }
-  ]
+  ],
+  "wikipedia": "In Somnolent Ruin"
  },
  {
   "id": "davey-jones-ball-cap-blues",
@@ -653248,7 +653960,12 @@
     "s": 163,
     "t": "Parking Lot Dreams"
    }
-  ]
+  ],
+  "wikipedia": "Remember the Humans",
+  "notas_agregadas": {
+   "ADM": "7.4/10",
+   "MC": "81/100"
+  }
  },
  {
   "id": "black-veil-brides-vindicate",
@@ -653463,7 +654180,8 @@
     "s": 233,
     "t": "Death of Seasons"
    }
-  ]
+  ],
+  "wikipedia": "Vindicate"
  },
  {
   "id": "black-orchid-empire-lore",
@@ -654397,7 +655115,8 @@
     "s": 210,
     "t": "The Other Side Of Goodbye"
    }
-  ]
+  ],
+  "wikipedia": "The Me That Remains"
  },
  {
   "id": "alice-cooper-welcome-2-my-nightmare",
@@ -654860,7 +655579,12 @@
     "s": 208,
     "t": "Coats"
    }
-  ]
+  ],
+  "wikipedia": "Train on the Island",
+  "notas_agregadas": {
+   "ADM": "8.1/10",
+   "MC": "87/100"
+  }
  },
  {
   "id": "alarm-failure-by-design",
@@ -660078,7 +660802,8 @@
     "s": 203,
     "t": "Unholy Mother"
    }
-  ]
+  ],
+  "wikipedia": "Into Oblivion (Venom album)"
  },
  {
   "id": "vctms-pain-processing-ii",
@@ -660747,7 +661472,11 @@
     "s": 402,
     "t": "23 Peaks"
    }
-  ]
+  ],
+  "wikipedia": "In Times of Dragons",
+  "notas_agregadas": {
+   "MC": "82/100"
+  }
  },
  {
   "id": "toadies-charmer",
@@ -661962,7 +662691,8 @@
     "s": 776,
     "t": "It’s a Wrap"
    }
-  ]
+  ],
+  "wikipedia": "The Great Parrot-Ox and the Golden Egg of Empathy"
  },
  {
   "id": "boo-radleys-in-spite-of-everything",
@@ -662983,7 +663713,8 @@
     "s": 313,
     "t": "Misdirection"
    }
-  ]
+  ],
+  "wikipedia": "One (Sevendust album)"
  },
  {
   "id": "septemberistheonlytimeidontthinkofyou-scars-like-kimberly",
@@ -668319,7 +669050,12 @@
     "s": 188,
     "t": "Hell On Me"
    }
-  ]
+  ],
+  "wikipedia": "Middle of Nowhere (Kacey Musgraves album)",
+  "notas_agregadas": {
+   "ADM": "7.7/10",
+   "MC": "84/100"
+  }
  },
  {
   "id": "josephine-foster-adormidera",
@@ -668772,7 +669508,11 @@
     "s": 276,
     "t": "Long Wave Home"
    }
-  ]
+  ],
+  "wikipedia": "Long Wave Home",
+  "notas_agregadas": {
+   "MC": "83"
+  }
  },
  {
   "id": "jesca-hoop-long-wave-home",
@@ -668997,7 +669737,11 @@
     "s": 276,
     "t": "Long Wave Home"
    }
-  ]
+  ],
+  "wikipedia": "Long Wave Home",
+  "notas_agregadas": {
+   "MC": "83"
+  }
  },
  {
   "id": "jerry-garcia-and-merl-saunders-garcialive-volume-22-september-25th-1971-lions-share-san-an",
@@ -673758,7 +674502,11 @@
   "mbid_artistas": [],
   "requiere_subgenero": true,
   "primera_mencion": null,
-  "detectado": "2026-11-28"
+  "detectado": "2026-11-28",
+  "wikipedia": "They Came Like Swallows",
+  "notas_agregadas": {
+   "MC": "79/100"
+  }
  },
  {
   "id": "bonner-kramer-and-thurston-moore-they-came-like-swallows",
@@ -675015,7 +675763,12 @@
     "s": 344,
     "t": "No Soul to Save"
    }
-  ]
+  ],
+  "wikipedia": "American Football (2026 album)",
+  "notas_agregadas": {
+   "ADM": "7.5/10",
+   "MC": "81/100"
+  }
  },
  {
   "id": "american-football-lp4",
@@ -682351,7 +683104,8 @@
     "s": 480,
     "t": "Deconstruct It"
    }
-  ]
+  ],
+  "wikipedia": "Still Suffer"
  },
  {
   "id": "tempers-delusion",
@@ -683832,7 +684586,11 @@
     "s": 129,
     "t": "Scrambler"
    }
-  ]
+  ],
+  "wikipedia": "Sol.Hz",
+  "notas_agregadas": {
+   "MC": "84/100"
+  }
  },
  {
   "id": "sawtooth-witch-chariot",
@@ -684864,7 +685622,11 @@
     "s": 219,
     "t": "Long Long Road"
    }
-  ]
+  ],
+  "wikipedia": "Long Long Road",
+  "notas_agregadas": {
+   "MC": "77/100"
+  }
  },
  {
   "id": "rachel-brooke-this-ones-for-you",
@@ -686400,7 +687162,8 @@
     "s": 141,
     "t": "How It Ends"
    }
-  ]
+  ],
+  "wikipedia": "Love You Madly Hate You Badly"
  },
  {
   "id": "noah-kahan-great-divide",
@@ -686674,7 +687437,8 @@
     "s": 306,
     "t": "Dan"
    }
-  ]
+  ],
+  "wikipedia": "The Great Divide (Noah Kahan album)"
  },
  {
   "id": "nick-cave-jo-nesb-s-detective-hole-original-series-soundtrack",
@@ -687995,7 +688759,11 @@
     "s": 215,
     "t": "Leave You On A High"
    }
-  ]
+  ],
+  "wikipedia": "Romanticize the Dive",
+  "notas_agregadas": {
+   "MC": "75/100"
+  }
  },
  {
   "id": "maxwell-farrington-and-le-superhomard-window-tax",
@@ -688869,7 +689637,11 @@
     "s": 257,
     "t": "Unlearn"
    }
-  ]
+  ],
+  "wikipedia": "Kehlani (album)",
+  "notas_agregadas": {
+   "MC": "82/100"
+  }
  },
  {
   "id": "keelan-mcgrath-reel-road",
@@ -689782,7 +690554,8 @@
     "s": 194,
     "t": "Lovin' Me Too Long"
    }
-  ]
+  ],
+  "wikipedia": "Songs About Us"
  },
  {
   "id": "jailen-josey-serial-romantic",
@@ -691918,7 +692691,11 @@
     "s": 269,
     "t": "Asking For A Friend"
    }
-  ]
+  ],
+  "wikipedia": "Your Favorite Toy",
+  "notas_agregadas": {
+   "MC": "74/100"
+  }
  },
  {
   "id": "first-aid-tech-back-to-agartha",
@@ -696402,7 +697179,8 @@
     "s": 291,
     "t": "Break the Glass"
    }
-  ]
+  ],
+  "wikipedia": "The End Is Not the End (Atreyu album)"
  },
  {
   "id": "at-the-gates-ghost-of-a-future-dead",
@@ -707380,7 +708158,8 @@
     "s": 159,
     "t": "XXXXXXXXXX (feat. Storm Strope)"
    }
-  ]
+  ],
+  "wikipedia": "The Dead Ones"
  },
  {
   "id": "dbs-cycles-per-second-us-tour-2024",
@@ -712757,7 +713536,8 @@
     "s": 149,
     "t": "lobotomy & u"
    }
-  ]
+  ],
+  "wikipedia": "God Forbid a Girl Spits Out Her Feelings!"
  },
  {
   "id": "l-spirit-isnt-life-beautiful",
@@ -714774,7 +715554,12 @@
     "etiqueta": "Pop",
     "origen": "discogs"
    }
-  ]
+  ],
+  "wikipedia": "Superbloom (Jessie Ware album)",
+  "notas_agregadas": {
+   "ADM": "7.4/10",
+   "MC": "76/100"
+  }
  },
  {
   "id": "im-with-her-sing-me-alive",
@@ -716327,7 +717112,8 @@
     "s": 203,
     "t": "Your Ghost"
    }
-  ]
+  ],
+  "wikipedia": "Reflections (From Ashes to New album)"
  },
  {
   "id": "frog-frog-for-sale",
@@ -721661,7 +722447,11 @@
    }
   ],
   "sello_origen": "deezer",
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "wikipedia": "Lose Your Self",
+  "notas_agregadas": {
+   "MC": "75/100"
+  }
  },
  {
   "id": "dix-ludovicus-bosco-hic-fuit",
@@ -726011,7 +726801,8 @@
     "s": 222,
     "t": "Be Wonderful"
    }
-  ]
+  ],
+  "wikipedia": "Be Wonderful"
  },
  {
   "id": "truckfighters-masterflow",
@@ -726461,7 +727252,8 @@
     "s": 235,
     "t": "Sadness, Don't You Worry"
    }
-  ]
+  ],
+  "wikipedia": "Nets to Catch the Wind"
  },
  {
   "id": "thomas-stone-shunned-path",
@@ -726783,7 +727575,8 @@
     "s": 156,
     "t": "They Might Be Feral"
    }
-  ]
+  ],
+  "wikipedia": "The World Is to Dig"
  },
  {
   "id": "pictish-trail-life-slime",
@@ -727233,7 +728026,8 @@
     "s": 254,
     "t": "And Then"
    }
-  ]
+  ],
+  "wikipedia": "Joy Next Door"
  },
  {
   "id": "lords-of-altamont-forever-loaded",
@@ -730055,7 +730849,12 @@
     "s": 138,
     "t": "One Night"
    }
-  ]
+  ],
+  "wikipedia": "My New Band Believe (album)",
+  "notas_agregadas": {
+   "ADM": "8.3/10",
+   "MC": "86/100"
+  }
  },
  {
   "id": "metal-church-dead-to-rights",
@@ -732829,7 +733628,8 @@
     "s": 204,
     "t": "See You In September"
    }
-  ]
+  ],
+  "wikipedia": "Hope and Fury"
  },
  {
   "id": "joe-glass-still-here-somehow",
@@ -733660,7 +734460,8 @@
     "s": 357,
     "t": "Descent"
    }
-  ]
+  ],
+  "wikipedia": "Descent (Immolation album)"
  },
  {
   "id": "iguana-death-cult-guns-out",
@@ -735292,7 +736093,11 @@
     "etiqueta": "Folk, World, & Country",
     "origen": "discogs"
    }
-  ]
+  ],
+  "wikipedia": "Dandelion (album)",
+  "notas_agregadas": {
+   "MC": "86/100"
+  }
  },
  {
   "id": "duran-duran-duran-duran-the-wedding-album-thank-you",
@@ -737059,7 +737864,8 @@
     "s": 195,
     "t": "WAVES"
    }
-  ]
+  ],
+  "wikipedia": "Kinda Hard"
  },
  {
   "id": "bhopals-flowers-poivre-rose",
@@ -739121,7 +739927,11 @@
     "s": 196,
     "t": "Spaceship Earth (III. Maestoso)"
    }
-  ]
+  ],
+  "wikipedia": "Lose Your Self",
+  "notas_agregadas": {
+   "MC": "75/100"
+  }
  },
  {
   "id": "dead-voices-on-air-y-mor-marw",
@@ -743591,7 +744401,12 @@
     "s": 280,
     "t": "The Walls"
    }
-  ]
+  ],
+  "wikipedia": "Wendy Eisenberg",
+  "notas_agregadas": {
+   "ADM": "8.0/10",
+   "MC": "89/100"
+  }
  },
  {
   "id": "void-of-light-asymmetries",
@@ -744366,7 +745181,8 @@
     "s": 228,
     "t": "IT'S NOT LIKE THAT ANYMORE"
    }
-  ]
+  ],
+  "wikipedia": "Halo (Tiffany Day album)"
  },
  {
   "id": "thundercat-distracted",
@@ -744658,7 +745474,12 @@
     "etiqueta": "Funk / Soul",
     "origen": "discogs"
    }
-  ]
+  ],
+  "wikipedia": "Distracted (album)",
+  "notas_agregadas": {
+   "ADM": "7.6/10",
+   "MC": "81/100"
+  }
  },
  {
   "id": "thomm-jutz-ring-a-bellin",
@@ -745979,7 +746800,11 @@
     "s": 625,
     "t": "Glory Black"
    }
-  ]
+  ],
+  "wikipedia": "Sunn O))) (album)",
+  "notas_agregadas": {
+   "MC": "85/100"
+  }
  },
  {
   "id": "sting-desert-rose-reimagined",
@@ -751300,7 +752125,8 @@
     "s": 325,
     "t": "Lunar Tale"
    }
-  ]
+  ],
+  "wikipedia": "A Dark Poem, Pt. II: Sanguis"
  },
  {
   "id": "green-carnation-dark-poem-pt-iii-the-messiah-complex",
@@ -751370,7 +752196,8 @@
   "mbid_artistas": [],
   "requiere_subgenero": true,
   "primera_mencion": null,
-  "detectado": "2026-11-28"
+  "detectado": "2026-11-28",
+  "wikipedia": "A Dark Poem, Pt. III: The Messiah Complex"
  },
  {
   "id": "grade-2-talk-about-it",
@@ -751691,7 +752518,8 @@
     "s": 179,
     "t": "Ginger Lemonade"
    }
-  ]
+  ],
+  "wikipedia": "Can We Hang Out Sometime?"
  },
  {
   "id": "goetia-saligia",
@@ -752428,7 +753256,56 @@
     "fecha": null
    }
   ],
-  "resenas": [],
+  "resenas": [
+   {
+    "fuente": "wikipedia:guardian",
+    "nombre": "The Guardian",
+    "url": "https://www.theguardian.com/music/2026/apr/03/earl-sweatshirt-mike-surf-gang-pompeii-utility-review",
+    "nota": "4/5",
+    "frase": "Earl Sweatshirt, Mike and Surf Gang: Pompeii // Utility review – rap radicals' appealing study in contrasts",
+    "fecha": "2026-04-03",
+    "via": "wikipedia",
+    "autor": "Shaad D'Souza"
+   },
+   {
+    "fuente": "wikipedia:needle drop",
+    "nombre": "The Needle Drop",
+    "url": "https://www.youtube.com/watch?v=GJLsIVSw_Gc",
+    "nota": "5/10",
+    "frase": null,
+    "fecha": null,
+    "via": "wikipedia"
+   },
+   {
+    "fuente": "wikipedia:nme",
+    "nombre": "NME",
+    "url": "https://www.nme.com/reviews/album/earl-sweatshirt-mike-surf-gang-pompeii-utility-review-3938090",
+    "nota": "4/5",
+    "frase": "Earl Sweatshirt, MIKE and Surf Gang – 'Pompeii // Utility' review: a sprawling, two-headed opus from rap's most restless minds",
+    "fecha": "2026-04-03",
+    "via": "wikipedia",
+    "autor": "Oumar Saleh"
+   },
+   {
+    "fuente": "wikipedia:paste",
+    "nombre": "Paste",
+    "url": "https://www.pastemagazine.com/music/earl-sweatshirt-mike/earl-sweatshirt-mike-pompeii-utility-album-review",
+    "nota": "C",
+    "frase": "Earl Sweatshirt and MIKE sound directionless on the SURF GANG-produced POMPEII // UTILITY",
+    "fecha": "2026-04-04",
+    "via": "wikipedia",
+    "autor": "Liam Inscoe-Jones"
+   },
+   {
+    "fuente": "wikipedia:pitchfork",
+    "nombre": "Pitchfork",
+    "url": null,
+    "nota": "7.3/10",
+    "frase": null,
+    "fecha": null,
+    "via": "wikipedia"
+   }
+  ],
   "enlaces": {
    "bandcamp": "https://mikelikesrap.bandcamp.com/album/pompeii-utility",
    "spotify": "https://open.spotify.com/album/3RoyVaZOzBSTfo6jm4dvSR",
@@ -752447,7 +753324,11 @@
   ],
   "requiere_subgenero": true,
   "primera_mencion": null,
-  "detectado": "2026-12-06"
+  "detectado": "2026-12-06",
+  "wikipedia": "Pompeii // Utility",
+  "notas_agregadas": {
+   "MC": "77/100"
+  }
  },
  {
   "id": "dust-thoughts-of-a-falling-man",
@@ -756201,7 +757082,12 @@
     "s": 190,
     "t": "Floette"
    }
-  ]
+  ],
+  "wikipedia": "Ambiguous Desire",
+  "notas_agregadas": {
+   "ADM": "7.5/10",
+   "MC": "77/100"
+  }
  },
  {
   "id": "antonio-carlos-e-jocafi-adrian-younge-and-ali-shaheed-muhammad-antonio-carlos-and-jocafi-j",
@@ -756588,7 +757474,12 @@
     "s": 377,
     "t": "Angor"
    }
-  ]
+  ],
+  "wikipedia": "Vol. II (Angine de Poitrine album)",
+  "notas_agregadas": {
+   "ADM": "8.4/10",
+   "MC": "83/100"
+  }
  },
  {
   "id": "ain-sof-aur-theos-vel-samael",
@@ -757405,7 +758296,8 @@
     "s": 173,
     "t": "SAY YOU (CLOSER)"
    }
-  ]
+  ],
+  "wikipedia": "Act III (Kasabian album)"
  },
  {
   "id": "corvus-corax-in-ecclesia-live",
@@ -763871,7 +764763,8 @@
     "s": 212,
     "t": "Lost on You"
    }
-  ]
+  ],
+  "wikipedia": "Lost on You (Tigers Jaw album)"
  },
  {
   "id": "threat-signal-revelations",
@@ -764460,7 +765353,11 @@
     "s": 349,
     "t": "TV PEOPLE STILL THROWING TVS AT PEOPLE"
    }
-  ]
+  ],
+  "wikipedia": "It's the Long Goodbye",
+  "notas_agregadas": {
+   "MC": "85/100"
+  }
  },
  {
   "id": "talbot-trail-boys-talbot-trail-boys",
@@ -764961,7 +765858,12 @@
     "s": 398,
     "t": "The Former Site Of"
    }
-  ]
+  ],
+  "wikipedia": "The Former Site Of",
+  "notas_agregadas": {
+   "ADM": "7.2/10",
+   "MC": "78/100"
+  }
  },
  {
   "id": "goo-goo-dolls-live-from-nprs-tiny-desk",
@@ -765626,7 +766528,8 @@
     "s": 280,
     "t": "Ten Years"
    }
-  ]
+  ],
+  "wikipedia": "Almost There (The Academy Is... album)"
  },
  {
   "id": "taroug-chott",
@@ -766528,7 +767431,12 @@
     "s": 212,
     "t": "Reverie"
    }
-  ]
+  ],
+  "wikipedia": "Ricochet (Snail Mail album)",
+  "notas_agregadas": {
+   "ADM": "7.2/10",
+   "MC": "71/100"
+  }
  },
  {
   "id": "sluice-companion",
@@ -766902,7 +767810,12 @@
     "t": "BRITTANY MURPHY."
    }
   ],
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "wikipedia": "Worst Girl in America",
+  "notas_agregadas": {
+   "ADM": "7.6/10",
+   "MC": "85/100"
+  }
  },
  {
   "id": "slayyyter-wor-t-girl-in-america",
@@ -768264,7 +769177,12 @@
     "etiqueta": "Pop",
     "origen": "discogs"
    }
-  ]
+  ],
+  "wikipedia": "Sexistential",
+  "notas_agregadas": {
+   "ADM": "8.2/10",
+   "MC": "84/100"
+  }
  },
  {
   "id": "robert-francis-phantasmagoria",
@@ -768963,7 +769881,12 @@
     "s": 387,
     "t": "Fin."
    }
-  ]
+  ],
+  "wikipedia": "This Music May Contain Hope",
+  "notas_agregadas": {
+   "ADM": "8.4/10",
+   "MC": "86/100"
+  }
  },
  {
   "id": "queen-queen-ii",
@@ -770750,7 +771673,8 @@
     "s": 225,
     "t": "The Long Surrender"
    }
-  ]
+  ],
+  "wikipedia": "The Long Surrender"
  },
  {
   "id": "myrath-wilderness-of-mirrors",
@@ -770954,7 +771878,8 @@
     "s": 347,
     "t": "Through the Seasons"
    }
-  ]
+  ],
+  "wikipedia": "Wilderness of Mirrors (Myrath album)"
  },
  {
   "id": "moodring-death-fetish",
@@ -777791,7 +778716,12 @@
     "s": 313,
     "t": "Free As I Want to Be"
    }
-  ]
+  ],
+  "wikipedia": "Honora (album)",
+  "notas_agregadas": {
+   "ADM": "7.2/10",
+   "MC": "75/100"
+  }
  },
  {
   "id": "flatland-cavalry-work-of-heart",
@@ -779220,7 +780150,8 @@
     "s": 263,
     "t": "The Corner"
    }
-  ]
+  ],
+  "wikipedia": "Nightmare Tripping"
  },
  {
   "id": "dionysiaque-la-tourbe-des-reves",
@@ -781908,7 +782839,11 @@
     "s": 329,
     "t": "Ozzy's Song"
    }
-  ]
+  ],
+  "wikipedia": "Engines of Demolition",
+  "notas_agregadas": {
+   "MC": "72/100"
+  }
  },
  {
   "id": "big-harp-runs-to-blue",
@@ -786098,7 +787033,12 @@
     "s": 325,
     "t": "Another Beautiful Day"
    }
-  ]
+  ],
+  "wikipedia": "Creature of Habit (album)",
+  "notas_agregadas": {
+   "ADM": "7.5/10",
+   "MC": "80/100"
+  }
  },
  {
   "id": "blush-puppy-here-you-dream",
@@ -792503,7 +793443,8 @@
     "s": 585,
     "t": "Plague Them The Most"
    }
-  ]
+  ],
+  "wikipedia": "Peace in Place"
  },
  {
   "id": "plankton-wat-vanishing-world",
@@ -794024,7 +794965,11 @@
     "s": 1017,
     "t": "Last Light"
    }
-  ]
+  ],
+  "wikipedia": "An Undying Love for a Burning World",
+  "notas_agregadas": {
+   "MC": "88/100"
+  }
  },
  {
   "id": "naomi-scott-f-i-g",
@@ -794180,7 +795125,8 @@
     "s": 174,
     "t": "Gracie"
    }
-  ]
+  ],
+  "wikipedia": "F.I.G"
  },
  {
   "id": "melissa-laveaux-at-my-softest-i-am-most-dangerous",
@@ -795235,7 +796181,11 @@
     "s": 154,
     "t": "A Man Was Born"
    }
-  ]
+  ],
+  "wikipedia": "The Way I Am (Luke Combs album)",
+  "notas_agregadas": {
+   "MC": "70/100"
+  }
  },
  {
   "id": "lost-in-hollywood-lost-in-hollywood",
@@ -799233,7 +800183,8 @@
     "s": 309,
     "t": "The Dirtiest Of The Dozen"
    }
-  ]
+  ],
+  "wikipedia": "Goliath (Exodus album)"
  },
  {
   "id": "evermore-mournbraid",
@@ -801290,7 +802241,8 @@
     "s": 242,
     "t": "Love, Farewell"
    }
-  ]
+  ],
+  "wikipedia": "King of the Dogwoods"
  },
  {
   "id": "blodwyn-pig-jethro-tulls-mick-abrahams-recordings-1969-1974",
@@ -802143,7 +803095,11 @@
    "Our Culture: The 100 Best Albums of 2026",
    "Rolling Stone: The 100 Best Albums of 2026",
    "Gorilla vs. Bear: Albums of 2026"
-  ]
+  ],
+  "wikipedia": "Written into Changes",
+  "notas_agregadas": {
+   "MC": "81/100"
+  }
  },
  {
   "id": "aure-printemps",
@@ -807903,7 +808859,11 @@
     "s": 245,
     "t": "Aba Malik"
    }
-  ]
+  ],
+  "wikipedia": "Hoggar",
+  "notas_agregadas": {
+   "MC": "89/100"
+  }
  },
  {
   "id": "third-mind-spellbinder",
@@ -810081,7 +811041,12 @@
     "s": 282,
     "t": "Doomsday Doggerel"
    }
-  ]
+  ],
+  "wikipedia": "A Pound of Feathers",
+  "notas_agregadas": {
+   "ADM": "7.6/10",
+   "MC": "87/100"
+  }
  },
  {
   "id": "tenderness-true",
@@ -814709,7 +815674,8 @@
     "s": 229,
     "t": "Devise / Destroy"
    }
-  ]
+  ],
+  "wikipedia": "Into Oblivion (Lamb of God album)"
  },
  {
   "id": "kim-gordon-sonic-youth-play-me",
@@ -815067,7 +816033,12 @@
     "s": 147,
     "t": "BYEBYE25!"
    }
-  ]
+  ],
+  "wikipedia": "Play Me (Kim Gordon album)",
+  "notas_agregadas": {
+   "ADM": "7.5/10",
+   "MC": "80/100"
+  }
  },
  {
   "id": "karshni-buck-wild",
@@ -815601,7 +816572,12 @@
     "s": 259,
     "t": "Just A Little Higher"
    }
-  ]
+  ],
+  "wikipedia": "Trying Times (album)",
+  "notas_agregadas": {
+   "ADM": "7.7/10",
+   "MC": "77/100"
+  }
  },
  {
   "id": "isik-kural-as-flurries",
@@ -816372,7 +817348,8 @@
     "s": 408,
     "t": "Eternal Hand"
    }
-  ]
+  ],
+  "wikipedia": "Bright Spirit"
  },
  {
   "id": "gluttony-eulogy-to-blashphemy",
@@ -818433,7 +819410,11 @@
     "s": 271,
     "t": "Ache"
    }
-  ]
+  ],
+  "wikipedia": "Crystalpunk",
+  "notas_agregadas": {
+   "MC": "83/100"
+  }
  },
  {
   "id": "cat-clyde-mud-blood-bone",
@@ -831283,7 +832264,11 @@
     "s": 297,
     "t": "The Monsters of Pig Alley"
    }
-  ]
+  ],
+  "wikipedia": "Make-Up Is a Lie",
+  "notas_agregadas": {
+   "MC": "59/100"
+  }
  },
  {
   "id": "modeselektor-classics-vol-1-we-tried-hard-and-failed-again-enjoy",
@@ -834850,7 +835835,8 @@
     "s": 157,
     "t": "Accept It"
    }
-  ]
+  ],
+  "wikipedia": "Atlanta (Gnarls Barkley album)"
  },
  {
   "id": "fire-magic-memories-of-fire",
@@ -835345,7 +836331,8 @@
     "s": 280,
     "t": "iii. twilight in the reflection of dreams"
    }
-  ]
+  ],
+  "wikipedia": "Silence Outlives the Earth"
  },
  {
   "id": "dune-rats-old-mates",
@@ -837162,7 +838149,11 @@
     "s": 260,
     "t": "Bride of the Lion"
    }
-  ]
+  ],
+  "wikipedia": "We Are Together Again",
+  "notas_agregadas": {
+   "MC": "82/100"
+  }
  },
  {
   "id": "black-lung-forever-beyond",
@@ -843001,7 +843992,8 @@
     "s": 61,
     "t": "[intothequiet]"
    }
-  ]
+  ],
+  "wikipedia": "Where the Light Leaves"
  },
  {
   "id": "unverkalt-hereditaire",
@@ -845909,7 +846901,11 @@
     "s": 248,
     "t": "Clipper"
    }
-  ]
+  ],
+  "wikipedia": "Autechre Guitar",
+  "notas_agregadas": {
+   "MC": "83/100"
+  }
  },
  {
   "id": "sarah-kirkland-snider-forward-into-light",
@@ -846486,7 +847482,11 @@
     "s": 60,
     "t": "Grave Discontent"
    }
-  ]
+  ],
+  "wikipedia": "The Great Satan (Rob Zombie album)",
+  "notas_agregadas": {
+   "MC": "74/100"
+  }
  },
  {
   "id": "rjd2-and-supastition-according-to",
@@ -848775,7 +849775,8 @@
     "s": 444,
     "t": "Fully Alive"
    }
-  ]
+  ],
+  "wikipedia": "L.I.F.T."
  },
  {
   "id": "motorpsycho-gaia-ii-space-corps",
@@ -848931,7 +849932,11 @@
     "s": 354,
     "t": "Black As Night"
    }
-  ]
+  ],
+  "wikipedia": "The Gaia II Space Corps",
+  "notas_agregadas": {
+   "MC": "70/100"
+  }
  },
  {
   "id": "mitski-nothings-about-to-happen-to-me",
@@ -849254,7 +850259,12 @@
     "s": 177,
     "t": "Lightning"
    }
-  ]
+  ],
+  "wikipedia": "Nothing's About to Happen to Me",
+  "notas_agregadas": {
+   "ADM": "8.5/10",
+   "MC": "87/100"
+  }
  },
  {
   "id": "michelle-david-and-the-true-tones-soul-woman",
@@ -850876,7 +851886,8 @@
     "s": 218,
     "t": "Wyoming Dirt"
    }
-  ]
+  ],
+  "wikipedia": "Heaven 2"
  },
  {
   "id": "kye-alfred-hillig-all-night-costume-company",
@@ -852462,7 +853473,11 @@
     "s": 196,
     "t": "Half Measures"
    }
-  ]
+  ],
+  "wikipedia": "Hen's Teeth",
+  "notas_agregadas": {
+   "MC": "79/100"
+  }
  },
  {
   "id": "houston-bernard-oklahoma-stars",
@@ -857071,7 +858086,12 @@
     "s": 219,
     "t": "Dance With Me"
    }
-  ]
+  ],
+  "wikipedia": "The Romantic (album)",
+  "notas_agregadas": {
+   "ADM": "6.0/10",
+   "MC": "66/100"
+  }
  },
  {
   "id": "brock-davis-nothing-lasts-forever",
@@ -857596,7 +858616,11 @@
     "s": 338,
     "t": "Home on the Range"
    }
-  ]
+  ],
+  "wikipedia": "In My Dreams (Bill Frisell album)",
+  "notas_agregadas": {
+   "MC": "78/100"
+  }
  },
  {
   "id": "bill-callahan-my-days-of-58",
@@ -857876,7 +858900,11 @@
     "s": 269,
     "t": "The World is Still"
    }
-  ]
+  ],
+  "wikipedia": "My Days of 58",
+  "notas_agregadas": {
+   "MC": "82/100"
+  }
  },
  {
   "id": "bibi-club-amaro",
@@ -862746,7 +863774,12 @@
     "s": 289,
     "t": "The Sad God (feat. Black Thought, Ajay Prasanna and Anoushka Shankar)"
    }
-  ]
+  ],
+  "wikipedia": "The Mountain (Gorillaz album)",
+  "notas_agregadas": {
+   "ADM": "7.8/10",
+   "MC": "86/100"
+  }
  },
  {
   "id": "duke-robillard-and-his-all-star-band-blast-off",
@@ -866476,7 +867509,8 @@
     "s": 325,
     "t": "Seeds In The River"
    }
-  ]
+  ],
+  "wikipedia": "The New Flesh"
  },
  {
   "id": "story-untold-generation-404",
@@ -870854,7 +871888,11 @@
     "s": 205,
     "t": "Waiting On the Rain"
    }
-  ]
+  ],
+  "wikipedia": "Cloud 9 (Megan Moroney album)",
+  "notas_agregadas": {
+   "MC": "73/100"
+  }
  },
  {
   "id": "meg-mac-its-my-party",
@@ -871002,7 +872040,8 @@
     "etiqueta": "blues rock",
     "origen": "wikidata"
    }
-  ]
+  ],
+  "wikipedia": "It's My Party (album)"
  },
  {
   "id": "may-a-goodbye-if-you-call-that-gone",
@@ -871975,7 +873014,8 @@
     "s": 184,
     "t": "Heaven"
    }
-  ]
+  ],
+  "wikipedia": "My Ego Told Me To"
  },
  {
   "id": "keeley-girl-on-the-edge-of-the-world",
@@ -872684,7 +873724,11 @@
     "s": 280,
     "t": "Land of the dead"
    }
-  ]
+  ],
+  "wikipedia": "Discombobulated",
+  "notas_agregadas": {
+   "MC": "84/100"
+  }
  },
  {
   "id": "hemi-hemingway-wings-of-desire",
@@ -884443,7 +885487,8 @@
     "s": 207,
     "t": "I Don't Wanna Feel Like This Anymore"
    }
-  ]
+  ],
+  "wikipedia": "A.R.S.O.N."
  },
  {
   "id": "stetson-fox-and-dunn-nethering",
@@ -888607,7 +889652,11 @@
     "s": 161,
     "t": "Sincerely Do"
    }
-  ]
+  ],
+  "wikipedia": "To Whom This May Concern",
+  "notas_agregadas": {
+   "MC": "82/100"
+  }
  },
  {
   "id": "jeremy-ivey-its-shape-will-reveal-itself",
@@ -889353,7 +890402,12 @@
     "s": 333,
     "t": "be the girl!"
    }
-  ]
+  ],
+  "wikipedia": "The Apple Tree Under the Sea",
+  "notas_agregadas": {
+   "ADM": "7.8/10",
+   "MC": "81/100"
+  }
  },
  {
   "id": "good-neighbours-blue-sky-mentality",
@@ -889755,7 +890809,8 @@
     "s": 233,
     "t": "Solidarity (Nick Launay Mix)"
    }
-  ]
+  ],
+  "wikipedia": "We Mean It, Man!"
  },
  {
   "id": "frozen-ocean-askdrommar",
@@ -891721,7 +892776,12 @@
     "s": 253,
     "t": "We Were Never the Same"
    }
-  ]
+  ],
+  "wikipedia": "Love Is Not Enough (Converge album)",
+  "notas_agregadas": {
+   "ADM": "8/10",
+   "MC": "84/100"
+  }
  },
  {
   "id": "congratulations-join-hands",
@@ -892657,7 +893717,8 @@
     "s": 143,
     "t": "vanilla sky."
    }
-  ]
+  ],
+  "wikipedia": "Icon (Brent Faiyaz album)"
  },
  {
   "id": "bratakus-hagridden",
@@ -898619,7 +899680,11 @@
     "s": 210,
     "t": "Hot Wired"
    }
-  ]
+  ],
+  "wikipedia": "Tenterhooks (Silversun Pickups album)",
+  "notas_agregadas": {
+   "MC": "59/100"
+  }
  },
  {
   "id": "seamus-fogarty-ships",
@@ -899510,7 +900575,12 @@
     "s": 196,
     "t": "At Peace in the Hundred Acre Wood"
    }
-  ]
+  ],
+  "wikipedia": "Singin' to an Empty Chair",
+  "notas_agregadas": {
+   "ADM": "8.1/10",
+   "MC": "85/100"
+  }
  },
  {
   "id": "rafael-anton-irisarri-points-of-inaccessibility",
@@ -901563,7 +902633,8 @@
     "s": 448,
     "t": "The Sentence of Absolution"
    }
-  ]
+  ],
+  "wikipedia": "Liturgy of Death"
  },
  {
   "id": "marc-broussard-s-o-s-v-songs-of-the-50s",
@@ -902149,7 +903220,11 @@
     "s": 209,
     "t": "I'll Ask Her"
    }
-  ]
+  ],
+  "wikipedia": "Urgh",
+  "notas_agregadas": {
+   "MC": "85/100"
+  }
  },
  {
   "id": "lucy-dreams-vvvvv",
@@ -902553,7 +903628,8 @@
     "s": 266,
     "t": "THE SECOND COMING"
    }
-  ]
+  ],
+  "wikipedia": "Enemy (KMFDM album)"
  },
  {
   "id": "keni-titus-angelpink",
@@ -903117,7 +904193,11 @@
     "s": 113,
     "t": "Dior"
    }
-  ]
+  ],
+  "wikipedia": "Piss in the Wind",
+  "notas_agregadas": {
+   "MC": "66/100"
+  }
  },
  {
   "id": "john-craigie-i-swam-here",
@@ -905868,7 +906948,8 @@
     "s": 172,
     "t": "No Angels"
    }
-  ]
+  ],
+  "wikipedia": "Do You Still Love Me? (album)"
  },
  {
   "id": "dream-nails-you-wish",
@@ -906274,7 +907355,8 @@
     "s": 247,
     "t": "When You Were a Kid"
    }
-  ]
+  ],
+  "wikipedia": "Dirt Buyer III"
  },
  {
   "id": "dim-compendium-v",
@@ -907726,7 +908808,11 @@
     "s": 291,
     "t": "Let Us Dance (Movement Two)"
    }
-  ]
+  ],
+  "wikipedia": "Laughter in Summer",
+  "notas_agregadas": {
+   "MC": "83/100"
+  }
  },
  {
   "id": "bellbird-call",
@@ -917627,7 +918713,11 @@
     "s": 241,
     "t": "When A Flower Doesn't Grow"
    }
-  ]
+  ],
+  "wikipedia": "When a Flower Doesn't Grow",
+  "notas_agregadas": {
+   "MC": "86/100"
+  }
  },
  {
   "id": "skulld-abyss-calls-to-abyss",
@@ -923477,7 +924567,8 @@
     "s": 133,
     "t": "Grey Guitar"
    }
-  ]
+  ],
+  "wikipedia": "I Used to Go to This Bar"
  },
  {
   "id": "josh-pyke-josh-pyke-live-with-the-adelaide-symphony-orchestra",
@@ -928740,7 +929831,11 @@
     "etiqueta": "Hip Hop",
     "origen": "discogs"
    }
-  ]
+  ],
+  "wikipedia": "My Ghosts Go Ghost",
+  "notas_agregadas": {
+   "MC": "80/100"
+  }
  },
  {
   "id": "buzzcocks-attitude-adjustment",
@@ -928999,7 +930094,11 @@
     "s": 245,
     "t": "The Greatest Of Them All"
    }
-  ]
+  ],
+  "wikipedia": "Attitude Adjustment (Buzzcocks album)",
+  "notas_agregadas": {
+   "MC": "70/100"
+  }
  },
  {
   "id": "brian-wilson-cows-in-the-pasture",
@@ -931283,7 +932382,11 @@
     "s": 200,
     "t": "Sweet Home"
    }
-  ]
+  ],
+  "wikipedia": "Octane (Don Toliver album)",
+  "notas_agregadas": {
+   "MC": "72/100"
+  }
  },
  {
   "id": "bhajan-bhoy-meditations",
@@ -950857,7 +951960,7 @@
     "fuente": "americanauk",
     "nombre": "Americana UK",
     "url": "https://americana-uk.com/van-morrison-somebody-tried-to-sell-me-a-bridge",
-    "nota": null,
+    "nota": "7/10",
     "fecha": "2026-01-21",
     "frase": "Popular music icon explores the blues in depth and sounds just fine."
    },
@@ -951030,7 +952133,11 @@
     "s": 333,
     "t": "Rock Me Baby"
    }
-  ]
+  ],
+  "wikipedia": "Somebody Tried to Sell Me a Bridge",
+  "notas_agregadas": {
+   "MC": "69/100"
+  }
  },
  {
   "id": "under-what-happened-in-roundwood",
@@ -953359,7 +954466,11 @@
     "s": 232,
     "t": "The Last Time"
    }
-  ]
+  ],
+  "wikipedia": "Not Like Everybody Else",
+  "notas_agregadas": {
+   "MC": "61/100"
+  }
  },
  {
   "id": "clause-victim-of-a-casual-thing",
@@ -954302,7 +955413,8 @@
     "s": 564,
     "t": "Blue Desert II"
    }
-  ]
+  ],
+  "wikipedia": "Luna Mausoleum"
  },
  {
   "id": "shintaro-sakamoto-yoo-hoo",
@@ -955657,7 +956769,11 @@
     "s": 189,
     "t": "Empty Hands"
    }
-  ]
+  ],
+  "wikipedia": "Empty Hands (album)",
+  "notas_agregadas": {
+   "MC": "81/100"
+  }
  },
  {
   "id": "paganizer-massdeath-maniac",
@@ -957031,7 +958147,8 @@
     "s": 176,
     "t": "Immortal Love"
    }
-  ]
+  ],
+  "wikipedia": "Hyperlove"
  },
  {
   "id": "megadeth-megadeth",
@@ -957343,7 +958460,11 @@
     "s": 371,
     "t": "Ride The Lightning (Bonus Track)"
    }
-  ]
+  ],
+  "wikipedia": "Megadeth (album)",
+  "notas_agregadas": {
+   "MC": "61/100"
+  }
  },
  {
   "id": "lucinda-williams-worlds-gone-wrong",
@@ -957857,7 +958978,12 @@
     "etiqueta": "Pop",
     "origen": "discogs"
    }
-  ]
+  ],
+  "wikipedia": "How Did I Get Here?",
+  "notas_agregadas": {
+   "ADM": "6.5/10",
+   "MC": "69/100"
+  }
  },
  {
   "id": "lina-filipovich-flowers-of-evil-ii",
@@ -959367,7 +960493,8 @@
     "t": "SCRAMBLED EGGS - TBC :("
    }
   ],
-  "etiquetas_extra": []
+  "etiquetas_extra": [],
+  "wikipedia": "E.T.D.S."
  },
  {
   "id": "hot-face-automated-response",
@@ -959990,7 +961117,8 @@
     "s": 195,
     "t": "COLLEGE"
    }
-  ]
+  ],
+  "wikipedia": "Nine Lives (Goldfinger album)"
  },
  {
   "id": "gesaffelstein-enter-the-gamma-live",
@@ -969453,7 +970581,12 @@
     "s": 145,
     "t": "The Unwrap"
    }
-  ]
+  ],
+  "wikipedia": "The Demise of Planet X",
+  "notas_agregadas": {
+   "ADM": "7.4/10",
+   "MC": "76/100"
+  }
  },
  {
   "id": "shaking-hand-shaking-hand",
@@ -970065,7 +971198,11 @@
     "s": 223,
     "t": "Desire (Official FIFA Anthem) (feat. Laura Pausini)"
    }
-  ]
+  ],
+  "wikipedia": "Britpop (Robbie Williams album)",
+  "notas_agregadas": {
+   "MC": "76/100"
+  }
  },
  {
   "id": "peaer-doppelganger",
@@ -972593,7 +973730,12 @@
     "s": 188,
     "t": "nothing at all"
    }
-  ]
+  ],
+  "wikipedia": "Locket (album)",
+  "notas_agregadas": {
+   "ADM": "6.7/10",
+   "MC": "72/100"
+  }
  },
  {
   "id": "lucy-mellenfield-tell-the-water-she-will-listen",
@@ -976526,7 +977668,12 @@
     "s": 225,
     "t": "Hangman"
    }
-  ]
+  ],
+  "wikipedia": "Valentine (Courtney Marie Andrews album)",
+  "notas_agregadas": {
+   "ADM": "7.2/10",
+   "MC": "80/100"
+  }
  },
  {
   "id": "corb-lund-cabin-fever-deluxe",
@@ -977193,7 +978340,8 @@
     "s": 150,
     "t": "Running With Scissors"
    }
-  ]
+  ],
+  "wikipedia": "Running with Scissors (Cavetown album)"
  },
  {
   "id": "carrion-veal-slay-utterly",
@@ -982403,7 +983551,11 @@
     "s": 233,
     "t": "With Heaven On Top"
    }
-  ]
+  ],
+  "wikipedia": "With Heaven on Top",
+  "notas_agregadas": {
+   "MC": "74/100"
+  }
  },
  {
   "id": "winged-wheel-desert-so-green",
@@ -983757,7 +984909,12 @@
     "s": 181,
     "t": "Brothers Won't Break"
    }
-  ]
+  ],
+  "wikipedia": "Selling a Vibe",
+  "notas_agregadas": {
+   "ADM": "7.7/10",
+   "MC": "78/100"
+  }
  },
  {
   "id": "bends-call-to-the-void",
@@ -986276,7 +987433,12 @@
     "s": 289,
     "t": "Appetite"
    }
-  ]
+  ],
+  "wikipedia": "Quicksand Heart",
+  "notas_agregadas": {
+   "ADM": "7.3/10",
+   "MC": "72/100"
+  }
  },
  {
   "id": "iotunn-waves-over-copenhell",
@@ -987130,7 +988292,12 @@
     "s": 173,
     "t": "Joy"
    }
-  ]
+  ],
+  "wikipedia": "Secret Love (Dry Cleaning album)",
+  "notas_agregadas": {
+   "ADM": "8.0/10",
+   "MC": "87/100"
+  }
  },
  {
   "id": "diplo-d00mscrvll",
@@ -987852,7 +989019,8 @@
     "etiqueta": "popular music",
     "origen": "wikidata"
    }
-  ]
+  ],
+  "wikipedia": "Reflections (Blue album)"
  },
  {
   "id": "bite-down-violent-playground",
@@ -988260,7 +989428,8 @@
     "s": 213,
     "t": "Weltschmerz"
    }
-  ]
+  ],
+  "wikipedia": "Break the Silence (Beyond the Black album)"
  },
  {
   "id": "alter-bridge-myles-kennedy-mark-tremonti-alter-bridge",
@@ -988567,7 +989736,8 @@
     "s": 542,
     "t": "Slave To Master"
    }
-  ]
+  ],
+  "wikipedia": "Alter Bridge (album)"
  },
  {
   "id": "open-string-department-we-can-be-anyone",
