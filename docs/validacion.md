@@ -9,37 +9,64 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Capa | 🟢 | 🟡 | 🔴 | ⚪ | ⚫ |
 |---|---:|---:|---:|---:|---:|
 | alcance | 1 | 0 | 0 | 0 | 0 |
-| clasificacion | 6 | 0 | 0 | 1 | 0 |
+| clasificacion | 5 | 1 | 1 | 0 | 0 |
 | datos | 11 | 0 | 0 | 0 | 0 |
 | descubrimiento | 3 | 0 | 1 | 0 | 0 |
 | estudio | 2 | 0 | 0 | 0 | 0 |
 | fuentes | 17 | 0 | 0 | 0 | 0 |
 | informe | 1 | 0 | 0 | 0 | 0 |
-| procesos | 19 | 0 | 1 | 0 | 0 |
+| procesos | 19 | 1 | 0 | 0 | 0 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
 | web | 117 | 0 | 1 | 0 | 2 |
 
-**Total: 193 requisitos** · cumplen 187 · aviso 0 · no cumplen 3 · sin datos 1 · sin comprobación 2
+**Total: 193 requisitos** · cumplen 186 · aviso 2 · no cumplen 3 · sin datos 0 · sin comprobación 2
+
+## Cambios bruscos frente a la ejecución anterior
+
+- fuente «heavyharmonies»: 300 → 0
+- fuente «hh_mejores»: 866 → 0
+- fuente «paste_mejores»: 50 → 0
+- motivo «SINGLE según MusicBrainz»: 22 → 29
+- motivo «fuera de la ventana»: 23 → 182
+- motivo «no es nuevo»: 330 → 656
+- motivo «no es un disco de un artista»: 38 → 337
+- motivo «otro género»: 351 → 552
+- motivo «reedición o formato especial»: 219 → 471
+- fuente «heavyharmonies» ha dejado de dar discos (300 → 0)
+- fuente «hh_mejores» ha dejado de dar discos (866 → 0)
+- fuente «paste_mejores» ha dejado de dar discos (50 → 0)
 
 ## Comprobaciones que fallan o avisan
 
-- 🔴 **descartes_revisados_sin_publicar**: 2 descartes revisados a mano; los publicados son errores — 1
-    - The Darkness – Crock of Hits (recopilatorio)
-- 🔴 **perdidos_reportados**: 1 de 3 en la web; 1 con causa apuntada — 1
+- 🔴 **muestra_de_referencia**: 45 de 53 discos de referencia exactamente bien; mínimo 85.0 % — 84.9
+    - Onasander & RNGMNN – Illumination Phases: le falta synthwave; falta la familia synthdark
+    - The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock
+    - Art d’Ecco – Scheele's Green: le falta glam-sleaze
+    - Linda Perry – Let It Die Here: sobra classic-rock
+    - MY PET ROCKET – Last of the Analogue Superheroes: sobra punk
+- 🔴 **perdidos_reportados**: 0 de 3 en la web; 1 con causa apuntada — 0
     - Caitlyn Smith – Peace in My Mind
+    - Wycked Angel – Intensifier
     - Zeitgeist – These Colours: comprobado 2026-12-06: no figura en MusicBrainz ni en Deezer (búsqueda por artista y por título); sin fuente que lo anuncie no se puede añadir
-- 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 1 ya revisados — 2
-    - Diana Darby – Otterson: clasificación: fuente mixta y ningún subgénero de la taxonom
-    - Our Man in the Field – Silverado: clasificación: fuente mixta y ningún subgénero de la taxonom
+- 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 2 ya revisados — 2
+    - Black Stone Cherry – Celebrate: EP (según la fuente)
+    - Bob Dylan – Rolling Thunder Revue: The 1976 Live Recordings: tipo excluido: Compilation
+- 🟡 **mapeo_sin_pendientes**: etiquetas pendientes que dejan discos sin subgénero; ids que no existen — pendientes 134, en_discos_sin_subgenero 11, ids_invalidos 0
+    - Rob Updegraff
+    - Sam Gillespie
+    - Sara Jory
+    - Tell Me What You Were Gonna Tell Me
+    - The Worlds Unfold
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**83 peticiones** sacadas del chat · cumplidas 74 · pendientes 8 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
+**83 peticiones** sacadas del chat · cumplidas 73 · pendientes 9 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
 
 | Petición | Mensaje | Qué pediste | Estado | Requisitos que faltan |
 |---|---:|---|---|---|
+| Q004 | 1 | Etiquetas que no encajan: al LLM una sola vez y guardar la respuesta en mapeo_etiquetas.csv | 🔴 pendiente | R10 |
 | Q038 | 32 | No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33) | 🔴 pendiente | P4 |
 | Q043 | 47 | Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? | 🔴 pendiente | P4 |
 | Q046 | 52 | Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53) | 🔴 pendiente | P4 |
@@ -52,7 +79,6 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q001 | 1 | Web de novedades de country/americana/folk y hard rock/AOR, solo discos en inglés | 🟢 cumplida | — |
 | Q002 | 1 | Mejor que el mercado frente a AOTY y la prensa: más discos, antes y con el subgénero correcto; si no, decirlo | 🟢 cumplida | — |
 | Q003 | 1 | Taxonomía cerrada con alias, varios subgéneros por disco y subgéneros frontera | 🟢 cumplida | — |
-| Q004 | 1 | Etiquetas que no encajan: al LLM una sola vez y guardar la respuesta en mapeo_etiquetas.csv | 🟢 cumplida | — |
 | Q005 | 1 | Nunca crear subgéneros automáticamente: proponerlos en el informe | 🟢 cumplida | — |
 | Q006 | 1 | Fuentes de prensa, listados y sellos concretos, verificadas una a una; descartar las de captcha | 🟢 cumplida | — |
 | Q007 | 1 | Enriquecer con Bandcamp y MusicBrainz a 1 petición/4 s y 1/s; ante captcha o bloqueo, parar y avisar | 🟢 cumplida | — |
@@ -157,10 +183,10 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R7 | "Lo mejor de cada año" | web | 🟢 cumple |
 | R8 | Taxonomía cerrada del usuario con alias | clasificacion | 🟢 cumple |
 | R9 | Familias "en foco" de agenda-conciertos (rock y metal, punk y garage, indie y pop-rock, bl | clasificacion | 🟢 cumple |
-| R10 | Etiqueta nueva → LLM una sola vez → mapeo_etiquetas.csv | clasificacion | 🟢 cumple |
+| R10 | Etiqueta nueva → LLM una sola vez → mapeo_etiquetas.csv | clasificacion | 🟡 aviso |
 | R11 | Nunca crear subgéneros; proponerlos en el informe | clasificacion | 🟢 cumple |
 | R12 | LLM solo con el plan Pro, sin pagar API | procesos | 🟢 cumple |
-| R13 | Clasificación correcta | clasificacion | ⚪ sin datos todavía |
+| R13 | Clasificación correcta | clasificacion | 🔴 no cumple |
 | R14 | Verificar cada fuente propuesta | fuentes | 🟢 cumple |
 | R15 | 5 fuentes extra por familia | fuentes | 🟢 cumple |
 | R16 | Usar todas las fuentes posibles | fuentes | 🟢 cumple |
@@ -284,7 +310,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | P1 | Cargar un año entero (p. ej. 2025) cambiando solo la configuración | procesos | 🟢 cumple |
 | P2 | Recogida semanal automática | procesos | 🟢 cumple |
 | P3 | Auditoría "¿perdemos discos?" cada semana | procesos | 🟢 cumple |
-| P4 | Validación automática del procesamiento | procesos | 🔴 no cumple |
+| P4 | Validación automática del procesamiento | procesos | 🟡 aviso |
 | P5 | Estudio del estado del arte repetible | procesos | 🟢 cumple |
 | P7 | Cada disco con sus pruebas por fuente (quién lo anunció, cuándo, con qué fecha) y una conf | procesos | 🟢 cumple |
 | P6 | Webs que bloquean (AOTY, RYM, AllMusic) | procesos | 🟢 cumple |
