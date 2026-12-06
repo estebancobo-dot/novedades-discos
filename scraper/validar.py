@@ -475,6 +475,18 @@ def cobertura_portadas(c):
 
 
 @comprobacion
+def enlace_directo(c):
+    """N2.6: qué parte de los discos publicados tiene enlace directo (no solo búsqueda) en Tidal, Spotify y Apple Music."""
+    pub = _publicados(c)
+    if not pub:
+        return R("sin_datos")
+    minimos = c.umb.get("enlace_directo_min_pct") or {}
+    pct = {k: round(100 * sum(1 for d in pub if (d.get("enlaces") or {}).get(k)) / len(pub), 1) for k in minimos}
+    bajos = [f"{k} {v} % (mínimo {minimos[k]} %)" for k, v in pct.items() if v < minimos[k]]
+    return R("fallo" if bajos else "ok", " · ".join(f"{k} {v} %" for k, v in pct.items()), "enlace directo por servicio", bajos)
+
+
+@comprobacion
 def fuente_por_disco(c):
     malos = [d for d in c.discos if not d.get("fuentes") or not any(x.get("id") for x in d["fuentes"])]
     return R("fallo" if malos else "ok", len(malos), "discos sin fuente", [f"{d['artista']} – {d['titulo']}" for d in malos])

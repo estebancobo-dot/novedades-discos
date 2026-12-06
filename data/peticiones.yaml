@@ -123,6 +123,7 @@ peticiones:
   - {id: Q094, mensaje: 141, tambien: [142], fecha: 2026-12-06, pide: "Separar el desarrollo de la interfaz de la web de la carga de discos (hoy chocan y no se puede publicar mientras corre la carga); explicar sin términos técnicos y decidir sin consultarle; mejorar la gestión del ciclo de vida del proyecto", requisitos: [R31]}
   - {id: Q095, mensaje: 143, fecha: 2026-12-06, pide: "¿Está todo apuntado de verdad en el plan y la agenda? (con capturas: la carga de 2025 a medias y el uso del plan al 75 % semanal y 68 % de contexto)", requisitos: [N1, N2, N3, N4, N5, N6]}
   - {id: Q096, mensaje: 144, tambien: [145, 146], fecha: 2026-12-06, pide: "Que el relevo entre sesiones funcione (no quiere cambiar de sesión) y que haya un plan detallado a bajo nivel de todas las tareas pendientes, con cómo validar cada una automáticamente", requisitos: [N7]}
+  - {id: Q098, mensaje: 154, fecha: 2026-12-06, pide: "En el móvil: la cabecera está muy junta y sin espacio; al pulsar un disco sale un color azul raro; y al ir al disco anterior o siguiente en el detalle tarda mucho la imagen y todo", requisitos: [X51, X52, X53]}
   - {id: Q097, mensaje: 147, tambien: [148], fecha: 2026-12-06, pide: "Hacer ya lo que dije que se podía hacer en paralelo sin chocar con la carga: N4.5 (filas de discografía con portada, año, reseñas y nota), N4.6 (puesto del año en la ficha) y N5.1 (pantalla de géneros)", requisitos: [X31, X32, X34, X35]}
 
 # Mensajes que no piden nada nuevo (preguntas de estado, confirmaciones o permisos): no generan petición.

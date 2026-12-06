@@ -1113,8 +1113,8 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
 }
 // X15 y X16 (5-dic, quejas del usuario): al cargar con el navegador en inglés no se ve español y luego inglés, y ninguna
 // tarjeta enseña la portada de otro disco mientras carga. Se mira fotograma a fotograma desde el primer pintado.
-{
-  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true,
+for (const ancho of [360, 412, 768, 1280]) {
+  const ctx = await navegador.newContext({ viewport: { width: ancho, height: ancho < 768 ? 923 : 900 }, deviceScaleFactor: 2, isMobile: ancho < 768, hasTouch: ancho < 768,
     locale: 'en-US', serviceWorkers: 'block', reducedMotion: 'reduce' });
   const p = await ctx.newPage();
   // se fuerza el peor caso: las tarjetas escritas en la página (previa) en distinto orden que las de la web, como pasó en
@@ -1143,8 +1143,8 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   await p.goto(BASE, { waitUntil: 'commit' });
   await p.waitForTimeout(5200);
   const r = await p.evaluate(() => ({ es: window.__fot.es, fotos: window.__fot.fotos, cambian: window.__fot.cambian, con: window.__fot.vistas }));
-  comprobar(r.es === 0 && r.fotos > 20, `en inglés no se ve español al cargar (${r.es} fotogramas en español de ${r.fotos})`, 'X15');
-  comprobar(r.cambian.length === 0 && r.con > 4, `ninguna portada pasa de un disco a otro al cargar (${r.con} imágenes vigiladas${r.cambian.length ? '; cambian: ' + r.cambian.join(', ') : ''})`, 'X16');
+  comprobar(r.es === 0 && r.fotos > 20, `en inglés no se ve español al cargar (${r.es} fotogramas en español de ${r.fotos}) [${ancho} px]`, 'X15');
+  comprobar(r.cambian.length === 0 && r.con > 4, `ninguna portada pasa de un disco a otro al cargar (${r.con} imágenes vigiladas${r.cambian.length ? '; cambian: ' + r.cambian.join(', ') : ''}) [${ancho} px]`, 'X16');
   await ctx.close();
 }
 // X19: la ficha cabe en el ancho de la pantalla y sus reseñas tienen margen a los dos lados (antes tocaban el borde derecho)
@@ -1532,6 +1532,37 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(r.n >= 20 && r.malos === 0, `«Lo mejor» ponderado: ${r.n} discos (${r.unaResena} con 1 reseña), ${r.pares} pares de 1 reseña sobre ≥3 reseñas, ${r.malos} con peor nota arriba`, 'X49');
   await ctx.close();
 }
+// X51–X53 (mensaje 154): sin destello azul al tocar un disco, cabecera con aire entre filas, y pasar al disco anterior/siguiente al instante
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'en-US', serviceWorkers: 'block', reducedMotion: 'reduce', colorScheme: 'dark' });
+  const p = await ctx.newPage();
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 });
+  // X52: aire entre las filas de la cabecera (logo/buscador, familias, fechas, filtros activos), con filtros activos como en la captura del usuario
+  await p.locator('#familias [role=tab]').nth(1).click(); await p.waitForTimeout(300);
+  await p.click('#rapidos [data-rapido="30"], #rapidos .chip:nth-child(3)').catch(() => {}); await p.waitForTimeout(300);
+  const h = await p.evaluate(() => { const r = s => document.querySelector(s)?.getBoundingClientRect(); const hueco = (a, b) => (r(a) && r(b)) ? Math.round(r(b).top - r(a).bottom) : null;
+    return { fila_familias: hueco('.cab-fila', '#familias'), familias_rapidos: hueco('#familias button', '#rapidos .chip'), rapidos_activos: hueco('#rapidos .chip', '#activos .chip'),
+      logo_buscar: Math.round(r('.buscar').left - r('.marca-enlace').right), activos: !document.querySelector('#activos').hidden }; });
+  comprobar(h.activos && h.fila_familias >= 8 && h.familias_rapidos >= 4 && h.rapidos_activos >= 6 && h.logo_buscar >= 8,
+    `cabecera con aire: logo→buscador ${h.logo_buscar} px, fila→familias ${h.fila_familias}, familias→fechas ${h.familias_rapidos}, fechas→activos ${h.rapidos_activos} (activos ${h.activos})`, 'X52');
+  // X51: el navegador no pone el destello azul al tocar, ni aro azul en la ficha
+  await p.click('#limpiar, .quitar-todo').catch(() => {}); await p.waitForTimeout(300);
+  await p.waitForSelector('.tarjeta');
+  const t = await p.evaluate(() => { const c = getComputedStyle(document.querySelector('.tarjeta')); return { tarjeta: c.webkitTapHighlightColor, html: getComputedStyle(document.documentElement).webkitTapHighlightColor }; });
+  await p.locator('.tarjeta').first().click(); await p.waitForSelector('#ficha .f-titulo', { timeout: 15000 });
+  const aro = await p.evaluate(() => { const c = getComputedStyle(document.querySelector('#ficha')); return { estilo: c.outlineStyle, ancho: c.outlineWidth }; });
+  const transp = v => /rgba\(0, 0, 0, 0\)|transparent/.test(v);
+  comprobar(transp(t.tarjeta) && transp(t.html) && (aro.estilo === 'none' || parseFloat(aro.ancho) === 0), `sin destello azul al tocar (tarjeta ${t.tarjeta}) y sin aro azul en la ficha (${aro.estilo} ${aro.ancho})`, 'X51');
+  // X53: pasar al siguiente disco tarda poco (sus datos y su portada ya están preparados)
+  await p.waitForTimeout(1500);
+  const ms = await p.evaluate(async () => { const t0 = performance.now(); const antes = document.querySelector('#ficha .f-titulo').textContent;
+    document.querySelector('#fSiguiente').click();
+    await new Promise(r => { const iv = setInterval(() => { const n = document.querySelector('#ficha .f-titulo')?.textContent; if (n && n !== antes) { clearInterval(iv); r(); } }, 10); setTimeout(() => { clearInterval(iv); r(); }, 5000); });
+    const base = document.querySelector('#ficha .f-portada img.base, #ficha .f-portada img'); return { ms: Math.round(performance.now() - t0), img: !!base && (base.complete || !base.src) }; });
+  comprobar(ms.ms <= 600 && ms.img, `pasar al disco siguiente: ${ms.ms} ms hasta ver el nuevo disco con su portada (máximo 600)`, 'X53');
+  await ctx.close();
+}
 // X28: las listas de fin de año completas (por medio, con sus discos) se pueden recorrer en «Lo mejor»
 {
   const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
@@ -1574,8 +1605,8 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   await ctx.close();
 }
 // X17: «Limpiar» deja todo como al entrar (también el orden y Destacados)
-{
-  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+for (const ancho of [360, 412, 768, 1280]) {
+  const ctx = await navegador.newContext({ viewport: { width: ancho, height: ancho < 768 ? 923 : 900 }, deviceScaleFactor: 1, isMobile: ancho < 768, hasTouch: ancho < 768, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
   const p = await ctx.newPage();
   await p.goto(BASE, { waitUntil: 'networkidle' });
   await p.waitForSelector('.tarjeta');
@@ -1588,12 +1619,12 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     return { vista: hueco(document.querySelector('.fila-ordenar'), vista), fechas: hueco(document.querySelector('#rapidosPanel'), document.querySelector('#panel .fechas')),
       nota: hueco(document.querySelector('#panel .con-resenas'), document.querySelector('#misArtistas').closest('label')) };
   });
-  comprobar(aire.vista >= 8 && aire.fechas >= 8 && aire.nota >= 6, `hoja de Filtros con aire entre bloques (Ordenar→Vista ${aire.vista} px, botones→Desde/Hasta ${aire.fechas} px, casillas ${aire.nota} px; mínimo 8)`, 'X18');
+  comprobar(aire.vista >= 8 && aire.fechas >= 8 && aire.nota >= 6, `hoja de Filtros con aire entre bloques (Ordenar→Vista ${aire.vista} px, botones→Desde/Hasta ${aire.fechas} px, casillas ${aire.nota} px; mínimo 8) [${ancho} px]`, 'X18');
   await p.selectOption('#orden', 'nota'); await p.waitForTimeout(200);
   await p.click('#btnDest'); await p.waitForTimeout(200);
   await p.click('#limpiar'); await p.waitForTimeout(500);
   const l = await p.evaluate(() => ({ url: location.search, orden: document.querySelector('#orden').value, dest: document.querySelector('#btnDest').getAttribute('aria-pressed') }));
-  comprobar(l.orden === 'fecha' && l.dest === 'false' && !/orden=|dest/.test(l.url), `«Limpiar» deja el orden y Destacados como al entrar (orden ${l.orden}, destacados ${l.dest}, dirección «${l.url}»)`, 'X17');
+  comprobar(l.orden === 'fecha' && l.dest === 'false' && !/orden=|dest/.test(l.url), `«Limpiar» deja el orden y Destacados como al entrar (orden ${l.orden}, destacados ${l.dest}, dirección «${l.url}») [${ancho} px]`, 'X17');
   await ctx.close();
 }
 await navegador.close();

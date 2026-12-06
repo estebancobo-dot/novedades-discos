@@ -730,3 +730,16 @@ dialog.leyenda .interes i { width: 8px; height: 8px; }
 .g-nombre { font-weight: 600; }
 .g-n { font-variant-numeric: tabular-nums; opacity: .7; }
 .g-desc { grid-column: 1 / -1; font-size: 12.5px; opacity: .75; }
+
+/* N2.10: la cabecera respira: más aire entre la fila del logo, las familias, los filtros de fecha y los filtros activos */
+.cab-fila { gap: 12px; margin-bottom: 10px; }
+.rapidos { padding: 4px 0 6px; }
+.activos { padding: 4px 0 8px; }
+.marca { gap: 10px; }
+.familias { margin-bottom: 6px; }
+#contenido > .semana:first-child { margin-top: 10px; margin-bottom: 10px; }      /* lo que se ve primero sube lo que la cabecera ganó en aire */
+/* N2.11: al tocar un disco no sale el destello azul del navegador (ni el aro azul de enfoque al abrir la ficha con el dedo) */
+html { -webkit-tap-highlight-color: transparent; }
+button, a, .tarjeta, dialog { -webkit-tap-highlight-color: transparent; }
+dialog#ficha:focus, dialog#ficha:focus:not(:focus-visible), dialog#ficha :focus:not(:focus-visible) { outline: none; }
+.tarjeta:active { opacity: .85; }

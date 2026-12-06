@@ -250,6 +250,8 @@ validacion:
   taxonomia_min_discos_subgenero: 10   # R48: un subgénero con menos discos no ayuda a filtrar
   taxonomia_max_pct_familia: 30        # R48: ninguna familia con más de este % de los discos
   cobertura_min_pct: {portada: 95, fecha_exacta: 85, sello: 70, pistas: 80, enlace_escucha: 80, subgenero: 75}
+  # N2.6: % mínimo de discos publicados con enlace directo (no solo búsqueda) en cada servicio de escucha; no debe bajar
+  enlace_directo_min_pct: {tidal: 35, spotify: 35, apple: 45}
   salto_max_pct: 30                 # cambio semana a semana que se marca como aviso
   listas_anuales_desde: 2019
   listas_anuales_min: 20

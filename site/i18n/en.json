@@ -263,7 +263,7 @@
   "leyenda.abrir": "What do the marks mean?",
   "leyenda.titulo": "What each mark means",
   "leyenda.nota": "Average press review score out of 10: green 8 or more, yellow 6 to 7.9, red under 6.",
-  "leyenda.puntos": "How well known the album is, 1 to 5: the artist's Deezer followers, ListenBrainz listeners, reviews, year-end lists and whether it has a Wikipedia article. Each week the best known come first.",
+  "leyenda.puntos": "How well known the album is, 1 to 5: Deezer followers, listeners, reviews, lists and Wikipedia. The best known come first.",
   "leyenda.destacado": "Average score of 8 or more, or 3 or more reviews. You can filter by it in Filters.",
   "leyenda.tipo": "Not a studio album (live, compilation…).",
   "leyenda.lista": "It's in My list.",
