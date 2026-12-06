@@ -1213,7 +1213,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(f.n >= 1 && f.eager && f.baseLista, `la portada de la ficha no es «lazy» y la pequeña ya está pintada (${f.n} imagen/es)`, 'X29');
   comprobar(!f.urls.some(u => /1000x1000/.test(u || '')), 'la portada de la ficha no pide 1000 px', 'X29');
   await p.keyboard.press('Escape'); await p.goBack().catch(() => {});
-  await p.goto(BASE + '?familia=country&q=sub', { waitUntil: 'networkidle' });
+  await p.goto(BASE + '?familia=country&q=sub', { waitUntil: 'domcontentloaded' }); await p.waitForSelector('#abrirFiltros');
   await p.click('#abrirFiltros'); await p.waitForTimeout(300);
   await p.click('#limpiar'); await p.waitForTimeout(400);
   const l = await p.evaluate(() => ({ q: document.querySelector('#q').value, url: location.search, res: !!document.querySelector('[data-seccion="resultados"]') }));
