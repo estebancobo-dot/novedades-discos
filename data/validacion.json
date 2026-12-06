@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06T03:51:27+00:00",
+ "fecha": "2026-12-06T03:58:17+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -26,9 +26,8 @@
    "ok": 1
   },
   "procesos": {
-   "ok": 17,
-   "fallo": 1,
-   "aviso": 2
+   "ok": 19,
+   "aviso": 1
   },
   "publicacion": {
    "ok": 1
@@ -40,7 +39,7 @@
    "ok": 5
   },
   "web": {
-   "ok": 115,
+   "ok": 116,
    "sin_comprobar": 2
   }
  },
@@ -413,7 +412,7 @@
    ]
   },
   "M5": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "procesos",
    "texto": "Preguntas y explicaciones no técnicas",
    "comprobaciones": [
@@ -1169,7 +1168,7 @@
    ]
   },
   "P7": {
-   "estado": "aviso",
+   "estado": "ok",
    "capa": "procesos",
    "texto": "Cada disco con sus pruebas por fuente (quién lo anunció, cuándo, con qué fecha) y una confianza",
    "comprobaciones": [
@@ -1581,6 +1580,15 @@
    "comprobaciones": [
     "web:X19"
    ]
+  },
+  "X20": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "Cada disco dice cuánto se fía uno de su fecha (alta, media o baja según cuántas pruebas coinciden) y la ficha lo muestra",
+   "comprobaciones": [
+    "web:X20",
+    "pruebas_por_fuente"
+   ]
   }
  },
  "comprobaciones": {
@@ -1853,9 +1861,12 @@
    "ejemplos": []
   },
   "pruebas_por_fuente": {
-   "estado": "aviso",
-   "valor": 62.4,
-   "detalle": "cada disco con fuente y fecha; falta la confianza por fuente (P7)",
+   "estado": "ok",
+   "valor": {
+    "media": 3737,
+    "baja": 1138
+   },
+   "detalle": "4875 de 4875 discos con fuente; confianza en la fecha: 0 alta, 3737 media, 1138 baja; 1 fuentes medidas",
    "ejemplos": []
   },
   "duplicados": {
@@ -1949,7 +1960,7 @@
   },
   "fases_definidas": {
    "estado": "ok",
-   "valor": 11,
+   "valor": 12,
    "detalle": "fases con su lista de requisitos",
    "ejemplos": []
   },
@@ -1973,7 +1984,7 @@
   },
   "pruebas_existentes": {
    "estado": "ok",
-   "valor": 154,
+   "valor": 156,
    "detalle": "pruebas unitarias y de extremo a extremo",
    "ejemplos": []
   },
@@ -1997,7 +2008,7 @@
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 223,
+   "valor": 227,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
@@ -2251,13 +2262,10 @@
    "ejemplos": []
   },
   "sin_jerga": {
-   "estado": "fallo",
-   "valor": 2,
+   "estado": "ok",
+   "valor": 0,
    "detalle": "textos para el usuario sin jerga técnica",
-   "ejemplos": [
-    "docs/estado.md: «commit»",
-    "docs/estado.md: «yaml»"
-   ]
+   "ejemplos": []
   },
   "perdidos_reportados": {
    "estado": "fallo",
@@ -2375,19 +2383,25 @@
    "ok": 5,
    "faltan": [],
    "lista": true
+  },
+  "W12": {
+   "total": 1,
+   "ok": 1,
+   "faltan": [],
+   "lista": true
   }
  },
  "totales": {
-  "ok": 182,
+  "ok": 185,
   "sin_datos": 1,
-  "aviso": 3,
-  "fallo": 2,
-  "sin_comprobar": 2
+  "aviso": 2,
+  "sin_comprobar": 2,
+  "fallo": 1
  },
  "peticiones": {
   "total": 83,
-  "cumplida": 71,
-  "pendiente": 11,
+  "cumplida": 73,
+  "pendiente": 9,
   "rechazada": 1,
   "lista": [
    {
@@ -2515,10 +2529,8 @@
     "id": "Q018",
     "mensaje": 2,
     "pide": "Preguntas y explicaciones sin tecnicismos",
-    "estado": "pendiente",
-    "faltan": [
-     "M5"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q019",
@@ -2885,10 +2897,8 @@
     "id": "Q068",
     "mensaje": 85,
     "pide": "Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados",
-    "estado": "pendiente",
-    "faltan": [
-     "P7"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q069",

@@ -451,9 +451,23 @@ def fuente_por_disco(c):
 
 @comprobacion
 def pruebas_por_fuente(c):
-    con_fecha = sum(1 for d in c.discos if any(x.get("fecha") for x in d.get("fuentes", [])))
-    pct = round(100 * con_fecha / len(c.discos), 1) if c.discos else None
-    return R("aviso", pct, "cada disco con fuente y fecha; falta la confianza por fuente (P7)")
+    """P7 (K5): cada disco con sus fuentes y fechas, una confianza en su fecha (alta / media / baja según cuántas
+    pruebas independientes coinciden) y, por fuente, qué parte de sus fechas de lanzamiento coincide con la publicada
+    (data/confianza_fuentes.json, lo escribe la fase web). Aviso si una fuente de lanzamientos acierta menos del
+    mínimo (validacion.fuente_exactitud_min) con 30 fechas o más: hay que revisarla o bajarle el peso."""
+    from .web import confianza_fecha
+    if not c.discos:
+        return R("sin_datos")
+    niveles = Counter(confianza_fecha(d)[0] for d in c.discos)
+    con_fuente = sum(1 for d in c.discos if d.get("fuentes"))
+    ex = _leer("data/confianza_fuentes.json", None)
+    if ex is None:
+        return R("fallo", None, "falta data/confianza_fuentes.json (se escribe al construir la web)")
+    minimo = float(c.umb.get("fuente_exactitud_min", 50))
+    bajas = [f"{k}: {v['exactitud']} % de {v['con_fecha']} fechas" for k, v in ex.items() if v["con_fecha"] >= 30 and v["exactitud"] < minimo]
+    detalle = (f"{con_fuente} de {len(c.discos)} discos con fuente; confianza en la fecha: {niveles['alta']} alta, "
+               f"{niveles['media']} media, {niveles['baja']} baja; {len(ex)} fuentes medidas")
+    return R("aviso" if bajas else "ok", dict(niveles), detalle, bajas)
 
 
 @comprobacion

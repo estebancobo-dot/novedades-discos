@@ -235,6 +235,7 @@ validacion:
   acuerdo_wikipedia_min_pct: 85
   resenas_min_pct: 50             # discos publicados con al menos una reseña
   resenas_mes_min_fraccion: 0.5   # ningún mes con menos de la mitad de la media de discos con reseña (30-nov)
+  fuente_exactitud_min: 50      # % de fechas de lanzamiento que tiene que acertar una fuente (K5)
   resenas_mes_espera_dias: 30   # las reseñas tardan semanas: un mes se mide cuando han pasado 30 días desde su fin
   resenas_conocidos_min: 3          # discos con nota de Metacritic (Wikipedia): al menos 3 reseñas…
   resenas_conocidos_min_pct: 90     # …en el 90 % de ellos (4-dic)
@@ -294,7 +295,7 @@ web:
 # Puerta para fusionar la rama de trabajo a main sin intervención (python -m scraper.validar --puerta;
 # workflow publicar-rama.yml). Se fusiona solo si todas estas fases cumplen todos sus requisitos, salvo los aceptados.
 publicacion:
-  fases: [W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11]
+  fases: [W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12]
   datos_de_la_rama: ["data/*.json", "data/*/*.json", "data/mapeo_etiquetas.csv", "site/data/*", "site/data/*/*", "site/rss/*", "site/cal/*", "site/d/*", "docs/estado.md",
     "docs/validacion.md", "docs/informe.md", "docs/capturas/*", "docs/capturas/*/*"]     # al unir main, estos conflictos los gana la rama
   aceptados: [F8]          # «tal día como hoy» necesita cargar 2025 (K7, opcional)

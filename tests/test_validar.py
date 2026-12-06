@@ -86,3 +86,15 @@ def test_sin_jerga_ignora_citas_del_usuario(tmp_path, monkeypatch):
     assert validar.sin_jerga(None)["estado"] == "ok"
     (tmp_path / "docs/e.md").write_text("Hice un commit\n")
     assert validar.sin_jerga(None)["estado"] == "fallo"
+
+
+def test_confianza_de_la_fecha():
+    from scraper.web import confianza_fecha
+    base = {"fecha": "2026-05-01", "fecha_origen": "musicbrainz", "fecha_exacta": True}
+    lista = lambda *f: {"id": f[0], "rol": f[1], "fecha": f[2]}
+    # MusicBrainz + una fuente de lanzamientos que coincide → alta
+    assert confianza_fecha({**base, "fuentes": [lista("a", "listado", "2026-05-01")]}) == ("alta", 2)
+    # una reseña da la fecha de publicación: no cuenta como prueba de la salida
+    assert confianza_fecha({**base, "fuentes": [lista("b", "resena", "2026-05-01")]}) == ("media", 1)
+    # sin MusicBrainz ni coincidencias → baja
+    assert confianza_fecha({"fecha": "2026-05-01", "fecha_origen": "fuente", "fuentes": [lista("a", "listado", "2026-05-02")]}) == ("baja", 0)

@@ -1128,6 +1128,18 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(/H5|12H/.test(f.atras) || !f.nav, '«volver» es una flecha (←) distinta de anterior/siguiente (‹ ›)', 'X19');
   await ctx.close();
 }
+// X20 (K5/P7): la ficha dice cuánto se fía uno de la fecha, y los datos de cada disco traen su confianza
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(BASE, { waitUntil: 'networkidle' });
+  await p.waitForSelector('.tarjeta');
+  await p.locator('.tarjeta').first().click();
+  await p.waitForSelector('#ficha .confianza', { timeout: 8000 }).catch(() => {});
+  const c = await p.evaluate(() => { const e = document.querySelector('#ficha .confianza'); return { nivel: e?.dataset.confianza || '', texto: e?.innerText || '' }; });
+  comprobar(['alta', 'media', 'baja'].includes(c.nivel) && /fecha/i.test(c.texto) && !/\{n\}|ficha\./.test(c.texto), `la ficha muestra la fiabilidad de la fecha: «${c.texto}»`, 'X20');
+  await ctx.close();
+}
 // X17: «Limpiar» deja todo como al entrar (también el orden y Destacados)
 {
   const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });

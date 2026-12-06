@@ -23,8 +23,53 @@ from .config import cargar_config, cargar_yaml, ruta
 
 URL_WEB = os.environ.get("URL_WEB", "")
 # Campos que solo usa la ficha: van en site/data/fichas/AAAA-MM.json, no en el índice.
-CAMPOS_FICHA = ("portada_grande", "pistas", "idioma", "deezer_id", "dicen", "resenas", "fuentes", "enlaces", "etiquetas",
+CAMPOS_FICHA = ("confianza", "confianza_n", "portada_grande", "pistas", "idioma", "deezer_id", "dicen", "resenas", "fuentes", "enlaces", "etiquetas",
                 "canciones", "oyentes")
+
+
+ROLES_CON_FECHA_DE_LANZAMIENTO = ("listado", "sello")    # una reseña o una noticia dan la fecha en que se publicó, no la del disco
+
+
+_SIN_LANZAMIENTO: set | None = None
+
+
+def _ids_sin_lanzamiento() -> set:
+    """Fuentes cuya fecha no es la de salida del disco (fecha_es: alta, publicacion o ninguna en data/fuentes.yaml)."""
+    global _SIN_LANZAMIENTO
+    if _SIN_LANZAMIENTO is None:
+        try:
+            f = cargar_yaml("data/fuentes.yaml") or {}
+            lista = f.get("fuentes", []) if isinstance(f, dict) else f
+            _SIN_LANZAMIENTO = {x["id"] for x in lista if x.get("fecha_es") in ("alta", "publicacion", "ninguna")}
+        except Exception:
+            _SIN_LANZAMIENTO = set()
+    return _SIN_LANZAMIENTO
+
+
+def _da_lanzamiento(x: dict) -> bool:
+    return bool(x.get("fecha")) and x.get("rol") in ROLES_CON_FECHA_DE_LANZAMIENTO and x.get("id") not in _ids_sin_lanzamiento()
+
+
+def confianza_fecha(d: dict) -> tuple[str, int]:
+    """K5 / P7: cuánto se fía uno de la fecha de un disco, según cuántas pruebas independientes coinciden con ella:
+    las fuentes que la dan y coinciden con la fecha publicada, y MusicBrainz si la fecha es suya y exacta.
+    2 o más → «alta»; 1 → «media»; ninguna → «baja»."""
+    coinciden = {x.get("id") for x in d.get("fuentes", []) if _da_lanzamiento(x) and x["fecha"] == d.get("fecha")}
+    n = len(coinciden) + (1 if d.get("fecha_origen") == "musicbrainz" and d.get("fecha_exacta", True) else 0)
+    return ("alta" if n >= 2 else "media" if n == 1 else "baja"), n
+
+
+def exactitud_fuentes(discos: list[dict]) -> dict:
+    """Por fuente: de los discos en que da fecha, en cuántos coincide con la publicada (se guarda en
+    data/confianza_fuentes.json cada vez que se construye la web)."""
+    cuenta: dict = {}
+    for d in discos:
+        for x in d.get("fuentes", []):
+            if _da_lanzamiento(x):
+                c = cuenta.setdefault(x["id"], [0, 0])
+                c[0] += 1
+                c[1] += 1 if x["fecha"] == d.get("fecha") else 0
+    return {k: {"con_fecha": v[0], "coinciden": v[1], "exactitud": round(100 * v[1] / v[0], 1)} for k, v in sorted(cuenta.items())}
 
 
 def clave_archivo(nombre: str | None) -> str:
@@ -158,13 +203,17 @@ def main():
             "resenas": [{"nombre": nombre_publico(r["nombre"], cfg_fuentes.get(r.get("fuente"))), "url": r.get("url"), "nota": r.get("nota"), "fecha": r.get("fecha"),
                          **({"frase": r["frase"]} if r.get("frase") else {}), **({"autor": r["autor"]} if r.get("autor") else {})}
                         for r in d.get("resenas", [])],
-            "fuentes": [{"nombre": nombre_publico(x["nombre"], cfg_fuentes.get(x.get("id"))), "url": x.get("url"), "fecha": x.get("fecha"), "rol": x.get("rol")}
+            "fuentes": [{"nombre": nombre_publico(x["nombre"], cfg_fuentes.get(x.get("id"))), "url": x.get("url"), "fecha": x.get("fecha"), "rol": x.get("rol"),
+                         **({"coincide": x["fecha"] == d["fecha"]} if _da_lanzamiento(x) else {})}
                         for x in d.get("fuentes", [])],
+            "confianza": confianza_fecha(d)[0], "confianza_n": confianza_fecha(d)[1],
             "enlaces": {k: v for k, v in (d.get("enlaces") or {}).items() if v},
             "etiquetas": etiquetas_visibles(d, tax_obj, mapeo),
         })
     base = ruta("site")
     os.makedirs(os.path.join(base, "data"), exist_ok=True)
+    with open(ruta("data/confianza_fuentes.json"), "w", encoding="utf-8") as fc:      # K5
+        json.dump(exactitud_fuentes(discos), fc, ensure_ascii=False, indent=1)
     # "Lo mejor de cada año": con nuestros discos si el año tiene datos; si no, con las listas de fin de año
     mejores = {}
     anios_discos = {}
