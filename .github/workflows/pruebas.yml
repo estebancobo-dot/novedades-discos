@@ -5,8 +5,7 @@ name: Pruebas
 # prueba de la web en un navegador real, en móvil y escritorio.
 
 on:
-  push:
-  pull_request:
+  push:             # cubre también las ramas con PR; el «pull_request» extra salía en rojo sin ejecutar nada cuando el PR automático se fusiona al instante
   workflow_dispatch:
 
 permissions:
