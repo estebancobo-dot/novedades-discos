@@ -1,6 +1,8 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-06 04:14 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-06T04:14:02+00:00.
+Escrito solo el 2026-12-06 04:32 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-06T04:14:02+00:00.
+
+> Hay un proceso en marcha: los números de abajo son de la última validación y pueden estar desfasados hasta que termine.
 
 ## Cuánto está hecho
 
@@ -10,7 +12,7 @@ Escrito solo el 2026-12-06 04:14 UTC (proceso y validación: `python -m scraper.
 
 ## En marcha
 
-- Nada. Último proceso de datos terminado el 2026-12-05 14:52 UTC. El siguiente, solo: el sábado (y cada día de madrugada se retoma lo que quede a medias).
+- Proceso de datos (completa), empezado el 2026-12-06 04:15 UTC: fase **—** (1 de 11). Faltan: enriquecer, criticas, clasificar, mapear, clasificar_2, artistas, informe, web, referencias, validar.
 
 ## Qué falta para terminar
 

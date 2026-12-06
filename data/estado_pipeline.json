@@ -1,74 +1,13 @@
 {
- "modo": "incremental",
- "inicio": "2026-12-05T14:33:03+00:00",
- "terminada": true,
+ "modo": "completa",
+ "inicio": "2026-12-06T04:15:00+00:00",
+ "terminada": false,
  "fases": {
   "recoger": {
    "estado": "hecha",
-   "inicio": "2026-12-05T14:33:03+00:00",
-   "fin": "2026-12-05T14:41:50+00:00",
-   "segundos": 527
-  },
-  "enriquecer": {
-   "estado": "hecha",
-   "inicio": "2026-12-05T14:41:55+00:00",
-   "fin": "2026-12-05T14:43:10+00:00",
-   "segundos": 75
-  },
-  "criticas": {
-   "estado": "hecha",
-   "inicio": "2026-12-05T14:43:15+00:00",
-   "fin": "2026-12-05T14:44:41+00:00",
-   "segundos": 85
-  },
-  "clasificar": {
-   "estado": "hecha",
-   "inicio": "2026-12-05T14:44:45+00:00",
-   "fin": "2026-12-05T14:44:49+00:00",
-   "segundos": 4
-  },
-  "mapear": {
-   "estado": "hecha",
-   "inicio": "2026-12-05T14:44:53+00:00",
-   "fin": "2026-12-05T14:46:04+00:00",
-   "segundos": 72
-  },
-  "clasificar_2": {
-   "estado": "hecha",
-   "inicio": "2026-12-05T14:46:06+00:00",
-   "fin": "2026-12-05T14:46:11+00:00",
-   "segundos": 4
-  },
-  "artistas": {
-   "estado": "hecha",
-   "inicio": "2026-12-05T14:46:12+00:00",
-   "fin": "2026-12-05T14:52:10+00:00",
-   "segundos": 358
-  },
-  "informe": {
-   "estado": "hecha",
-   "inicio": "2026-12-05T14:52:13+00:00",
-   "fin": "2026-12-05T14:52:14+00:00",
-   "segundos": 1
-  },
-  "web": {
-   "estado": "hecha",
-   "inicio": "2026-12-05T14:52:15+00:00",
-   "fin": "2026-12-05T14:52:17+00:00",
-   "segundos": 2
-  },
-  "referencias": {
-   "estado": "hecha",
-   "inicio": "2026-12-05T14:52:20+00:00",
-   "fin": "2026-12-05T14:52:21+00:00",
-   "segundos": 1
-  },
-  "validar": {
-   "estado": "hecha",
-   "inicio": "2026-12-05T14:52:23+00:00",
-   "fin": "2026-12-05T14:52:25+00:00",
-   "segundos": 2
+   "inicio": "2026-12-06T04:15:00+00:00",
+   "fin": "2026-12-06T04:32:00+00:00",
+   "segundos": 1020
   }
- },
- "fin": "2026-12-05T14:52:26+00:00"
+ }
 }

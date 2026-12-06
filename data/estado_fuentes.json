@@ -1,8 +1,8 @@
 {
- "fecha": "2026-12-05",
+ "fecha": "2026-12-06",
  "ventana": [
   "2026-01-01",
-  "2027-06-05"
+  "2027-06-06"
  ],
  "fuentes": {
   "scm_radar": {
@@ -22,8 +22,8 @@
    "rol": "resena",
    "estado": "ok",
    "detalle": "(lectura guardada)",
-   "paginas": 2,
-   "items": 3
+   "paginas": 18,
+   "items": 24
   },
   "scm_noticias": {
    "nombre": "Saving Country Music – noticias",
@@ -32,8 +32,8 @@
    "rol": "noticia",
    "estado": "ok",
    "detalle": "(lectura guardada)",
-   "paginas": 2,
-   "items": 1
+   "paginas": 18,
+   "items": 20
   },
   "holler": {
    "nombre": "Holler – First Listen",
@@ -52,8 +52,8 @@
    "rol": "noticia",
    "estado": "ok",
    "detalle": "(lectura guardada)",
-   "paginas": 30,
-   "items": 1
+   "paginas": 400,
+   "items": 52
   },
   "americanauk": {
    "nombre": "Americana UK",
@@ -62,8 +62,8 @@
    "rol": "resena",
    "estado": "ok",
    "detalle": "",
-   "paginas": 4,
-   "items": 39
+   "paginas": 52,
+   "items": 501
   },
   "twangville": {
    "nombre": "Twangville",
@@ -72,8 +72,8 @@
    "rol": "resena",
    "estado": "ok",
    "detalle": "(lectura guardada)",
-   "paginas": 3,
-   "items": 10
+   "paginas": 37,
+   "items": 146
   },
   "cst": {
    "nombre": "Country Standard Time – CD releases",
@@ -91,9 +91,9 @@
    "familia": "country",
    "rol": "resena",
    "estado": "ok",
-   "detalle": "",
-   "paginas": 2,
-   "items": 12
+   "detalle": "(lectura guardada)",
+   "paginas": 24,
+   "items": 142
   },
   "klof": {
    "nombre": "KLOF Mag (antes Folk Radio UK)",
@@ -102,8 +102,8 @@
    "rol": "resena",
    "estado": "ok",
    "detalle": "",
-   "paginas": 4,
-   "items": 16
+   "paginas": 57,
+   "items": 250
   },
   "glide": {
    "nombre": "Glide Magazine",
@@ -122,8 +122,8 @@
    "rol": "resena",
    "estado": "ok",
    "detalle": "(lectura guardada)",
-   "paginas": 6,
-   "items": 35
+   "paginas": 92,
+   "items": 526
   },
   "heavyharmonies": {
    "nombre": "Heavy Harmonies – New Additions",
@@ -172,8 +172,8 @@
    "rol": "resena",
    "estado": "ok",
    "detalle": "(lectura guardada)",
-   "paginas": 7,
-   "items": 21
+   "paginas": 92,
+   "items": 287
   },
   "loudwire": {
    "nombre": "Loudwire – Hard Rock + Metal Release Calendar",
@@ -181,7 +181,7 @@
    "familia": "hardrock",
    "rol": "listado",
    "estado": "ok",
-   "detalle": "https://loudwire.com/2027-hard-rock-metal-album-release-calendar/ → HTTP 404;",
+   "detalle": "https://loudwire.com/2027-hard-rock-metal-album-release-calendar/ → HTTP 404; (lectura guardada)",
    "paginas": 2,
    "items": 1029
   },
@@ -192,8 +192,8 @@
    "rol": "resena",
    "estado": "ok",
    "detalle": "(lectura guardada)",
-   "paginas": 9,
-   "items": 11
+   "paginas": 150,
+   "items": 116
   },
   "louder": {
    "nombre": "Louder (Classic Rock / Prog) – reseñas",
@@ -210,10 +210,10 @@
    "web": "https://www.pauseandplay.com",
    "familia": "todas",
    "rol": "listado",
-   "estado": "bloqueada",
-   "detalle": "pauseandplay.com: página de verificación (/.well-known/sgcaptcha/)",
-   "paginas": 0,
-   "items": 0
+   "estado": "ok",
+   "detalle": "(lectura guardada)",
+   "paginas": 52,
+   "items": 1117
   },
   "wikipedia": {
    "nombre": "Wikipedia – List of albums",
@@ -282,8 +282,8 @@
    "rol": "resena",
    "estado": "ok",
    "detalle": "(lectura guardada)",
-   "paginas": 2,
-   "items": 14
+   "paginas": 29,
+   "items": 225
   },
   "bluesrockreview": {
    "nombre": "Blues Rock Review",
@@ -292,8 +292,8 @@
    "rol": "resena",
    "estado": "ok",
    "detalle": "(lectura guardada)",
-   "paginas": 5,
-   "items": 12
+   "paginas": 56,
+   "items": 101
   },
   "dyingscene": {
    "nombre": "Dying Scene (punk)",
@@ -302,8 +302,8 @@
    "rol": "resena",
    "estado": "ok",
    "detalle": "(lectura guardada)",
-   "paginas": 3,
-   "items": 1
+   "paginas": 28,
+   "items": 2
   },
   "punktastic": {
    "nombre": "Punktastic – reseñas (punk, emo, hardcore)",
@@ -312,8 +312,8 @@
    "rol": "resena",
    "estado": "ok",
    "detalle": "(lectura guardada)",
-   "paginas": 3,
-   "items": 13
+   "paginas": 23,
+   "items": 122
   },
   "tlobf": {
    "nombre": "The Line of Best Fit – reseñas (indie)",
@@ -332,8 +332,8 @@
    "rol": "noticia",
    "estado": "ok",
    "detalle": "(lectura guardada)",
-   "paginas": 4,
-   "items": 4
+   "paginas": 30,
+   "items": 62
   },
   "sideline": {
    "nombre": "Side-Line (dark electrónico, EBM, synth, goth)",
@@ -342,18 +342,18 @@
    "rol": "noticia",
    "estado": "ok",
    "detalle": "(lectura guardada)",
-   "paginas": 6,
-   "items": 67
+   "paginas": 50,
+   "items": 583
   },
   "regen": {
    "nombre": "ReGen Magazine – reseñas (industrial, synthpop, darkwave)",
    "web": "https://www.regenmag.com",
    "familia": "synthdark",
    "rol": "resena",
-   "estado": "bloqueada",
-   "detalle": "regenmag.com: página de verificación (/.well-known/sgcaptcha/)",
-   "paginas": 0,
-   "items": 0
+   "estado": "ok",
+   "detalle": "(lectura guardada)",
+   "paginas": 15,
+   "items": 148
   },
   "angrymetalguy": {
    "nombre": "Angry Metal Guy – reseñas",
@@ -361,9 +361,9 @@
    "familia": "metal",
    "rol": "resena",
    "estado": "ok",
-   "detalle": "",
-   "paginas": 6,
-   "items": 49
+   "detalle": "(lectura guardada)",
+   "paginas": 69,
+   "items": 596
   },
   "distortedsound": {
    "nombre": "Distorted Sound – reseñas",
@@ -371,9 +371,9 @@
    "familia": "metal",
    "rol": "resena",
    "estado": "ok",
-   "detalle": "",
-   "paginas": 4,
-   "items": 28
+   "detalle": "(lectura guardada)",
+   "paginas": 46,
+   "items": 333
   },
   "blabbermouth": {
    "nombre": "Blabbermouth – noticias (metal y hard rock)",
@@ -381,7 +381,7 @@
    "familia": "metal",
    "rol": "noticia",
    "estado": "ok",
-   "detalle": "",
+   "detalle": "(lectura guardada)",
    "paginas": 1,
    "items": 3
   },
@@ -390,10 +390,10 @@
    "web": "https://louderthanwar.com",
    "familia": "todas",
    "rol": "resena",
-   "estado": "bloqueada",
-   "detalle": "louderthanwar.com: página de verificación (/.well-known/sgcaptcha/)",
-   "paginas": 0,
-   "items": 0
+   "estado": "ok",
+   "detalle": "(lectura guardada)",
+   "paginas": 110,
+   "items": 263
   },
   "psychedelicbaby": {
    "nombre": "Psychedelic Baby Magazine (psicodelia, garage, prog)",
@@ -402,8 +402,8 @@
    "rol": "noticia",
    "estado": "ok",
    "detalle": "(lectura guardada)",
-   "paginas": 5,
-   "items": 2
+   "paginas": 74,
+   "items": 74
   },
   "radar_musicbrainz": {
    "nombre": "Radar de artistas (MusicBrainz)",
@@ -411,9 +411,9 @@
    "familia": "todas",
    "rol": "listado",
    "estado": "ok",
-   "detalle": "3305 artistas por id y 3566 por nombre (lectura guardada)",
-   "paginas": 8,
-   "items": 132
+   "detalle": "4099 artistas por id y 4398 por nombre (lectura guardada)",
+   "paginas": 19,
+   "items": 2290
   },
   "radar_deezer": {
    "nombre": "Radar de artistas (Deezer)",
@@ -421,9 +421,9 @@
    "familia": "todas",
    "rol": "listado",
    "estado": "ok",
-   "detalle": "3215 artistas consultados y 3000 relacionados (vecinos) (lectura guardada)",
-   "paginas": 11695,
-   "items": 248
+   "detalle": "3950 artistas consultados y 3000 relacionados (vecinos) (lectura guardada)",
+   "paginas": 7729,
+   "items": 4955
   },
   "newwest": {
    "nombre": "New West Records – Recent Releases",
@@ -631,7 +631,7 @@
    "familia": "folk",
    "rol": "lista_anual",
    "estado": "ok",
-   "detalle": "",
+   "detalle": "(lectura guardada)",
    "paginas": 1,
    "items": 50
   },
@@ -714,37 +714,43 @@
    "detalle": "(lectura guardada)",
    "paginas": 1,
    "items": 4
+  },
+  "beatsperminute": {
+   "nombre": "Beats Per Minute – reseñas (indie)",
+   "web": "https://www.beatsperminute.com",
+   "familia": "indiepop",
+   "rol": "resena",
+   "estado": "ok",
+   "detalle": "",
+   "paginas": 10,
+   "items": 177
+  },
+  "folking": {
+   "nombre": "Folking.com – reseñas (folk)",
+   "web": "https://www.folking.com",
+   "familia": "folk",
+   "rol": "resena",
+   "estado": "ok",
+   "detalle": "",
+   "paginas": 40,
+   "items": 36
   }
  },
  "musicbrainz": {
-  "consultas": 119,
+  "consultas": 1297,
   "bloqueado": null
  },
  "bandcamp": {
-  "paginas": 24,
-  "bloqueado": null
+  "paginas": 133,
+  "bloqueado": "theblackdog.bandcamp.com: HTTP 429"
  },
- "peticiones": 234,
+ "peticiones": 275,
  "hosts_bloqueados": {
-  "pauseandplay.com": "pauseandplay.com: página de verificación (/.well-known/sgcaptcha/)",
-  "regenmag.com": "regenmag.com: página de verificación (/.well-known/sgcaptcha/)",
-  "louderthanwar.com": "louderthanwar.com: página de verificación (/.well-known/sgcaptcha/)",
-  "pastemagazine.com": "pastemagazine.com: cabecera cf-mitigated: challenge"
+  "pastemagazine.com": "pastemagazine.com: cabecera cf-mitigated: challenge",
+  "theblackdog.bandcamp.com": "theblackdog.bandcamp.com: HTTP 429"
  },
  "menciones": {
-  "total": 4824,
-  "sin_pareja": 3437
- },
- "etiquetas_extra": {
-  "discos_sin_subgenero": 3199,
-  "con_subgenero_tras_extra": 121,
-  "consultas": {
-   "deezer": 194,
-   "wikidata": 5
-  },
-  "bloqueos": {
-   "discogs": "api.discogs.com: HTTP 401"
-  },
-  "lastfm_sin_clave": true
+  "total": 4948,
+  "sin_pareja": 3450
  }
 }
