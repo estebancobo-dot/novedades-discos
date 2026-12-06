@@ -19,9 +19,9 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
-| web | 119 | 0 | 0 | 0 | 7 |
+| web | 121 | 0 | 0 | 0 | 7 |
 
-**Total: 199 requisitos** · cumplen 189 · aviso 2 · no cumplen 0 · sin datos 1 · sin comprobación 7
+**Total: 201 requisitos** · cumplen 191 · aviso 2 · no cumplen 0 · sin datos 1 · sin comprobación 7
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -53,7 +53,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**84 peticiones** sacadas del chat · cumplidas 77 · pendientes 6 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
+**85 peticiones** sacadas del chat · cumplidas 77 · pendientes 7 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
 
 | Petición | Mensaje | Qué pediste | Estado | Requisitos que faltan |
 |---|---:|---|---|---|
@@ -63,6 +63,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q058 | 76 | Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) | 🔴 pendiente | R13 |
 | Q061 | 80 | ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensi | 🔴 pendiente | R44 |
 | Q084 | 122 | Análisis honesto y completo (qué queda del plan; usabilidad y funcional; cada pantalla revisada; carga lenta;  | 🔴 pendiente | X23, X24, X25, X26, X27, X28 |
+| Q085 | 123 | La foto del detalle de un disco tarda ~2 s con 5G/wifi y los listados tardan; comprobar que «Limpiar filtros»  | 🔴 pendiente | X26, X23, X24, X25, X27, X28 |
 | Q025 | 10 | Pruebas de concepto saltándose Cloudflare con otras apps | ⛔ rechazada | La regla del propio usuario (mensaje 1 y CLAUDE.md) es no saltarse captchas ni b |
 | Q001 | 1 | Web de novedades de country/americana/folk y hard rock/AOR, solo discos en inglés | 🟢 cumplida | — |
 | Q002 | 1 | Mejor que el mercado frente a AOTY y la prensa: más discos, antes y con el subgénero correcto; si no, decirlo | 🟢 cumplida | — |
@@ -159,7 +160,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W9 | 🟢 9 de 9 | — |
 | W10 | 🟢 7 de 7 | — |
 | W11 | 🟢 5 de 5 | — |
-| W12 | 🟢 1 de 1 | — |
+| W12 | 🟢 6 de 6 | — |
 
 ## Todos los requisitos
 
@@ -357,6 +358,8 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X19 | La ficha del disco cabe en la pantalla: las reseñas tienen margen a los dos lados, sin des | web | 🟢 cumple |
 | X21 | Al filtrar o buscar, la portada es una sola lista de resultados (los más conocidos primero | web | 🟢 cumple |
 | X22 | Las portadas lentas (Cover Art Archive) se sirven desde la propia web y cargan al momento | web | 🟢 cumple |
+| X29 | En la ficha de un disco la portada se ve al instante (la pequeña del listado) y la grande, | web | 🟢 cumple |
+| X30 | «Limpiar» deja la web como al entrar: quita también la búsqueda por texto, el género de ar | web | 🟢 cumple |
 | X23 | Cualquier filtro (también un rango de fechas, «Este año» o «Todas las fechas») termina en  | web | ⚫ sin comprobación automática |
 | X24 | En la discografía de un artista, los discos que tenemos reseñados se distinguen a simple v | web | ⚫ sin comprobación automática |
 | X25 | Márgenes coherentes en escritorio: logo, buscador, pestañas, chips de fechas y contenido e | web | ⚫ sin comprobación automática |

@@ -1199,6 +1199,27 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(r.propias === 0 || externas.length < Math.max(20, 0.5 * (r.propias + r.alCaa)), `la portada no pide a coverartarchive.org lo que ya tiene copiado (${externas.length} peticiones externas)`, 'X22');
   await ctx.close();
 }
+// X29 y X30 (Q085): ficha con portada al instante y «Limpiar» total
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+  const p = await ctx.newPage();
+  await p.goto(BASE, { waitUntil: 'networkidle' });
+  await p.waitForSelector('.tarjeta[data-portada]');
+  await p.locator('.tarjeta[data-portada]').first().click();
+  await p.waitForSelector('#ficha .f-portada img');
+  await p.waitForTimeout(1500);
+  const f = await p.evaluate(() => { const im = [...document.querySelectorAll('#ficha .f-portada img')];
+    return { n: im.length, eager: im.every(i => i.loading !== 'lazy'), urls: im.map(i => i.getAttribute('src')), baseLista: !im.some(i => i.classList.contains('base')) || im.find(i => i.classList.contains('base')).naturalWidth > 0 }; });
+  comprobar(f.n >= 1 && f.eager && f.baseLista, `la portada de la ficha no es «lazy» y la pequeña ya está pintada (${f.n} imagen/es)`, 'X29');
+  comprobar(!f.urls.some(u => /1000x1000/.test(u || '')), 'la portada de la ficha no pide 1000 px', 'X29');
+  await p.keyboard.press('Escape'); await p.goBack().catch(() => {});
+  await p.goto(BASE + '?familia=country&q=sub', { waitUntil: 'networkidle' });
+  await p.click('#abrirFiltros'); await p.waitForTimeout(300);
+  await p.click('#limpiar'); await p.waitForTimeout(400);
+  const l = await p.evaluate(() => ({ q: document.querySelector('#q').value, url: location.search, res: !!document.querySelector('[data-seccion="resultados"]') }));
+  comprobar(l.q === '' && !/q=|familia=|artista=/.test(l.url) && !l.res, `«Limpiar» quita también búsqueda y género (q="${l.q}", url="${l.url}")`, 'X30');
+  await ctx.close();
+}
 // X17: «Limpiar» deja todo como al entrar (también el orden y Destacados)
 {
   const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });

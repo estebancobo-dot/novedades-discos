@@ -690,3 +690,7 @@ dialog.leyenda .interes i { width: 8px; height: 8px; }
 .f-nav { display: inline-flex; border: 1px solid var(--linea); border-radius: 999px; overflow: hidden; }
 .f-nav button { min-width: 44px; }
 .f-nav button + button { border-left: 1px solid var(--linea); }
+
+/* ficha: la portada pequeña sale al instante y la grande se funde encima cuando llega */
+.f-portada img.grande { position: absolute; inset: 0; opacity: 0; transition: opacity .25s; }
+.f-portada img.grande.lista { opacity: 1; }

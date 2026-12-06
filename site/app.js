@@ -185,7 +185,13 @@ function portadaHTML(d, grande = false, tamanos = TAMANOS) {
   const alt = d.portada_alt ? ` data-alt="${esc(d.portada_alt)}"` : "";
   const juego = grande ? null : srcsetPortada(url);
   const srcset = juego ? ` srcset="${esc(juego)}" sizes="${tamanos}"` : "";
-  const carga = !grande && PRIORITARIAS > 0 ? (PRIORITARIAS--, ' loading="eager" fetchpriority="high"') : ' loading="lazy"';
+  const carga = grande || PRIORITARIAS > 0 ? (grande || PRIORITARIAS--, ' loading="eager" fetchpriority="high"') : ' loading="lazy"';   // la de la ficha nunca es perezosa: es lo primero que se mira
+  if (grande && url && d.portada && url !== d.portada) {
+    // ficha: la portada pequeña (ya descargada en el listado) sale al instante y la grande aparece encima al llegar;
+    // la grande se pide a 600 px (en el móvil 1000 px eran el doble de peso sin diferencia visible)
+    const g = url.replace("/1000x1000-", "/600x600-");
+    return `${vacia}<img class="base" src="${esc(d.portada)}" alt="" decoding="async"><img class="grande" src="${esc(g)}"${alt} alt="" decoding="async" fetchpriority="high" onload="this.classList.add('lista')" onerror="portadaFallida(this)">`;
+  }
   return url ? `${vacia}<img src="${esc(url)}"${srcset}${alt} alt=""${carga} decoding="async" onerror="portadaFallida(this)">` : vacia;
 }
 // Portada abreviada en el índice ("caa:<id>", "dz:<id>"): debe coincidir con compactar_portada() de scraper/web.py.
@@ -1446,7 +1452,9 @@ function eventos() {
   $("#fSello").onchange = e => { estado.sello = e.target.value.trim(); actualizar(); };
   $("#limpiar").onclick = () => { estado.subs.clear(); estado.sello = ""; estado.hasta = ""; estado.desde = restarMeses(HOY, 5);
     estado.notaMin = 0; estado.conResenas = false; estado.misArtistas = false; estado.pais = "";
-    estado.orden = "fecha"; estado.destacados = false; estado.tandas = 1; actualizar(); };
+    estado.orden = "fecha"; estado.destacados = false; estado.tandas = 1;
+    // «Limpiar» deja la página como al entrar: también la búsqueda, el género de arriba y el artista (antes seguían puestos)
+    estado.q = ""; $("#q").value = ""; estado.familia = "todas"; estado.artista = ""; actualizar(); };
   // U3: nota mínima y solo con reseñas
   $("#notaMin").onclick = e => { const b = e.target.closest("button[data-nmin]"); if (!b) return;
     estado.notaMin = +b.dataset.nmin || 0; estado.tandas = 1; actualizar(); };
