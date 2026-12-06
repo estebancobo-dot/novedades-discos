@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06T17:35:38+00:00",
+ "fecha": "2026-12-06T19:04:43+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -40,7 +40,7 @@
    "ok": 5
   },
   "web": {
-   "ok": 129,
+   "ok": 131,
    "sin_comprobar": 5
   }
  },
@@ -1731,6 +1731,22 @@
    "comprobaciones": [
     "web:X32"
    ]
+  },
+  "X34": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "Cada fila de la discografía lleva portada (o marcador), año y, en los discos que tenemos, reseñas y nota; en el móvil nada se sale de la pantalla",
+   "comprobaciones": [
+    "web:X34"
+   ]
+  },
+  "X35": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "La ficha dice el puesto del disco en «Lo mejor» de su año («Puesto n.º 3 de 2026»), igual que esa lista, y al tocarlo se va a ella",
+   "comprobaciones": [
+    "web:X35"
+   ]
   }
  },
  "comprobaciones": {
@@ -1865,7 +1881,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: le falta synthwave; falta la familia synthdark",
-    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
+    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
     "Art d’Ecco – Scheele's Green: le falta glam-sleaze",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -2107,7 +2123,7 @@
   },
   "capturas_al_dia": {
    "estado": "ok",
-   "valor": 1.3,
+   "valor": 1.4,
    "detalle": "días desde las capturas más antiguas (máximo 8)",
    "ejemplos": []
   },
@@ -2161,7 +2177,7 @@
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 245,
+   "valor": 246,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
@@ -2343,8 +2359,8 @@
   },
   "peticiones_registradas": {
    "estado": "ok",
-   "valor": 96,
-   "detalle": "96 peticiones de 146 mensajes; todas con requisito",
+   "valor": 97,
+   "detalle": "97 peticiones de 148 mensajes; todas con requisito",
    "ejemplos": []
   },
   "datos_al_dia": {
@@ -2533,21 +2549,21 @@
    "lista": true
   },
   "W12": {
-   "total": 14,
-   "ok": 14,
+   "total": 16,
+   "ok": 16,
    "faltan": [],
    "lista": true
   }
  },
  "totales": {
-  "ok": 199,
+  "ok": 201,
   "aviso": 2,
   "sin_datos": 1,
   "sin_comprobar": 8
  },
  "peticiones": {
-  "total": 96,
-  "cumplida": 88,
+  "total": 97,
+  "cumplida": 89,
   "rechazada": 1,
   "pendiente": 7,
   "lista": [
@@ -3242,6 +3258,13 @@
     "faltan": [
      "N7"
     ]
+   },
+   {
+    "id": "Q097",
+    "mensaje": 147,
+    "pide": "Hacer ya lo que dije que se podía hacer en paralelo sin chocar con la carga: N4.5 (filas de discografía con portada, año, reseñas y nota), N4.6 (puesto del año en la ficha) y N5.1 (pantalla de géneros)",
+    "estado": "cumplida",
+    "faltan": []
    }
   ]
  },

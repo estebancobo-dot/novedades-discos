@@ -718,3 +718,5 @@ dialog.leyenda .interes i { width: 8px; height: 8px; }
 .discografia .d-cuerpo { min-width: 0; display: flex; flex-direction: column; overflow-wrap: anywhere; }
 .discografia .d-resenas { color: var(--tinta-suave); font-size: 12px; }
 .discografia .d-nota { justify-self: end; }
+
+.f-puesto { margin: 2px 0 6px; font-size: 14px; font-weight: 600; }

@@ -863,6 +863,15 @@ function imprescindible(d) {
 }
 const ETIQUETA_IMPRESCINDIBLE = () => `<span class="imprescindible">${t("mejores.imprescindible")}</span>`;
 
+// N4.6 (como el «#69 de 2026» de RYM): el puesto del disco en «Lo mejor» de su año, con el mismo orden que esa lista.
+function puestoAnio(d) {
+  const anio = d.fecha.slice(0, 4), max = (DATOS.ranking_max || { anio: 100 }).anio;
+  if (!(d.puntos > 0) || !anioCargado(anio)) return 0;
+  const orden = DATOS.discos.filter(x => x.fecha.startsWith(anio)).sort((a, b) => b.puntos - a.puntos || b.fecha.localeCompare(a.fecha));
+  const i = orden.findIndex(x => x.id === d.id);
+  return i >= 0 && i < max ? i + 1 : 0;
+}
+
 // Fila del ranking (F1, estilo AOTY): puesto, portada, título y artista, fecha y estilo, nota y nº de reseñas.
 function filaRanking(d, i) {
   const estilo = d.subgeneros.slice(0, 2).map(nombreSub).join(" · ");
@@ -1331,6 +1340,7 @@ async function abrirFicha(id) {
       <div class="f-id">
         <nav class="migas" aria-label="${t("ficha.migas")}"><button class="enlace-filtro" data-migas-artista>${esc(d.artista)}</button><span aria-hidden="true">/</span><span>${esc(d.titulo)}</span></nav>
         <p class="f-meta">${meta}</p>
+        <p class="f-puesto" hidden></p>
         <h1 id="fichaTitulo" class="f-titulo">${esc(d.titulo)}</h1>
         <p class="de-artista">${t("ficha.de")} <button class="enlace-filtro" id="fichaArtista" title="${t("ficha.ver_artista")}">${esc(d.artista)}</button> ${botonSeguir(d.artista, "fSeguir")}</p>
         ${htmlNotaGrande(d)}
@@ -1395,6 +1405,11 @@ async function abrirFicha(id) {
   });
   $("#fichaArtista", dlg).onclick = () => filtrarPor("artista", d.artista);           // D1: su página
   $("[data-migas-artista]", dlg).onclick = () => filtrarPor("artista", d.artista);
+  // el puesto del año se añade en cuanto está cargado el año (sin hacer esperar a la ficha)
+  const ponerPuesto = () => { const n = puestoAnio(d), p = $(".f-puesto", dlg); if (!n || !p || FICHA_ABIERTA !== d.id) return; const a = d.fecha.slice(0, 4);
+    p.innerHTML = `<button class="enlace-filtro" data-puesto-anio="${esc(a)}">${t("ficha.puesto", { n, anio: a })}</button>`; p.hidden = false;
+    p.firstChild.onclick = () => { estado.anio = a; irSeccion("mejor"); }; };
+  ponerPuesto(); if (!puestoAnio(d)) cargarAnios([d.fecha.slice(0, 4)]).then(ponerPuesto);
   if (d.sello) $("#fichaSello", dlg).onclick = () => filtrarPor("sello", d.sello);
   dlg.querySelectorAll("[data-abrir]").forEach(b => { b.onclick = () => abrirFicha(b.dataset.abrir); });
   // U5: «Ver las N reseñas»

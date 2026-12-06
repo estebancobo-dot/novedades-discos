@@ -276,5 +276,6 @@
   "dorden.etiqueta": "Orden",
   "dorden.nuevo": "Más nuevo",
   "dorden.antiguo": "Más antiguo",
-  "dorden.nota": "Mejor nota"
+  "dorden.nota": "Mejor nota",
+  "ficha.puesto": "Puesto n.º {n} de {anio}"
 }
