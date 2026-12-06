@@ -272,3 +272,7 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
     **Lección**: no subir a la rama mientras corre una recogida completa (el choque en docs/estado.md la paró a las 04:05).
     **Siguiente**: recogida completa en la Action (Caitlyn Smith, las 2 fuentes nuevas, americanauk/klof) → mirar R44 y descartes; después K7
     (`ventana.anios_completos: [2025, 2026]`) en otra Action.
+25. **Sin vigilar (6-dic, mensaje 119: «yo no puedo estar mirando eso»)**: lo que corre solo en GitHub (la recogida completa con 2025, la fusión
+    a `main`, el despliegue y `vivo.mjs` tras publicar) no se vigila con sondeos: queda **una sola revisión programada** (`send_later` a las
+    13:20 UTC, tarea «Revisar carga de 2025») que mira el resultado, arregla lo que falle y deja el resumen. Si la recogida no ha acabado,
+    reprograma otra de 120 min. Las recogidas cortadas se reanudan solas cada día a las 04:47 UTC.
