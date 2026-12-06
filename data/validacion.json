@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06T20:01:34+00:00",
+ "fecha": "2026-12-06T21:00:16+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -40,7 +40,7 @@
    "ok": 5
   },
   "web": {
-   "ok": 138,
+   "ok": 139,
    "sin_comprobar": 5
   }
  },
@@ -1803,6 +1803,14 @@
    "comprobaciones": [
     "web:X44"
    ]
+  },
+  "X45": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "La portada pone primero discos conocidos de todos los estilos: al menos el 60 % de los 12 primeros de «Esta semana» tienen fama por encima del corte (mensaje 85)",
+   "comprobaciones": [
+    "web:X45"
+   ]
   }
  },
  "comprobaciones": {
@@ -1937,7 +1945,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: le falta synthwave; falta la familia synthdark",
-    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
+    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
     "Art d’Ecco – Scheele's Green: le falta glam-sleaze",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -2209,7 +2217,7 @@
   },
   "pruebas_existentes": {
    "estado": "ok",
-   "valor": 164,
+   "valor": 184,
    "detalle": "pruebas unitarias y de extremo a extremo",
    "ejemplos": []
   },
@@ -2416,7 +2424,7 @@
   "peticiones_registradas": {
    "estado": "ok",
    "valor": 97,
-   "detalle": "97 peticiones de 148 mensajes; todas con requisito",
+   "detalle": "97 peticiones de 149 mensajes; todas con requisito",
    "ejemplos": []
   },
   "datos_al_dia": {
@@ -2605,14 +2613,14 @@
    "lista": true
   },
   "W12": {
-   "total": 23,
-   "ok": 23,
+   "total": 24,
+   "ok": 24,
    "faltan": [],
    "lista": true
   }
  },
  "totales": {
-  "ok": 208,
+  "ok": 209,
   "aviso": 2,
   "sin_datos": 1,
   "sin_comprobar": 8

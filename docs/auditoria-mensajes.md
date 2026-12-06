@@ -4,10 +4,10 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 
 | Evidencia | Peticiones |
 |---|---:|
-| 🟢 navegador | 16 |
+| 🟢 navegador | 17 |
 | 🟡 solo datos | 72 |
 | 🟠 sin prueba | 0 |
-| ⏳ pendiente del plan | 1 |
+| ⏳ pendiente del plan | 2 |
 | 🔴 falla | 5 |
 | ⛔ rechazada por una regla tuya | 1 |
 
@@ -123,7 +123,9 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q093 | 139 (+138) | Analizar al 100 % y a bajo nivel las 3 webs de referencia (AllMusic, AOTY, RYM) para saber qué cambiar y en qu | 🟡 solo datos | R3 |
 | Q094 | 141 (+142) | Separar el desarrollo de la interfaz de la web de la carga de discos (hoy chocan y no se puede publicar mientr | 🟡 solo datos | R31 |
 | Q095 | 143 | ¿Está todo apuntado de verdad en el plan y la agenda? (con capturas: la carga de 2025 a medias y el uso del pl | ⏳ pendiente del plan | N1, N2, N3, N4, N5, N6 |
+| Q096 | 144 (+145,146) | Que el relevo entre sesiones funcione (no quiere cambiar de sesión) y que haya un plan detallado a bajo nivel  | ⏳ pendiente del plan | N7 |
+| Q097 | 147 (+148) | Hacer ya lo que dije que se podía hacer en paralelo sin chocar con la carga: N4.5 (filas de discografía con po | 🟢 navegador | X31, X32, X34, X35 |
 
-## Mensajes que no piden nada (59)
+## Mensajes que no piden nada (60)
 
-5, 7, 12, 18, 19, 20, 21, 28, 35, 37, 38, 39, 40, 41, 50, 60, 61, 64, 65, 66, 68, 69, 70, 71, 72, 75, 78, 79, 84, 87, 89, 94, 96, 98, 99, 100, 101, 104, 106, 108, 110, 111, 112, 113, 114, 115, 116, 118, 119, 120, 121, 125, 126, 127, 128, 129, 130, 137, 140
+5, 7, 12, 18, 19, 20, 21, 28, 35, 37, 38, 39, 40, 41, 50, 60, 61, 64, 65, 66, 68, 69, 70, 71, 72, 75, 78, 79, 84, 87, 89, 94, 96, 98, 99, 100, 101, 104, 106, 108, 110, 111, 112, 113, 114, 115, 116, 118, 119, 120, 121, 125, 126, 127, 128, 129, 130, 137, 140, 149

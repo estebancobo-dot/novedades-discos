@@ -1,10 +1,10 @@
 {
  "cuenta": {
   "datos": 72,
-  "navegador": 16,
+  "navegador": 17,
   "rechazada": 1,
   "fallo": 5,
-  "pendiente": 1
+  "pendiente": 2
  },
  "peticiones": [
   {
@@ -1554,6 +1554,43 @@
     "N4 · paso del plan todavía sin hacer (data/plan_cierre.yaml)",
     "N5 · paso del plan todavía sin hacer (data/plan_cierre.yaml)",
     "N6 · paso del plan todavía sin hacer (data/plan_cierre.yaml)"
+   ]
+  },
+  {
+   "id": "Q096",
+   "mensaje": 144,
+   "tambien": [
+    145,
+    146
+   ],
+   "pide": "Que el relevo entre sesiones funcione (no quiere cambiar de sesión) y que haya un plan detallado a bajo nivel de todas las tareas pendientes, con cómo validar cada una automáticamente",
+   "requisitos": [
+    "N7"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "N7 · paso del plan todavía sin hacer (data/plan_cierre.yaml)"
+   ]
+  },
+  {
+   "id": "Q097",
+   "mensaje": 147,
+   "tambien": [
+    148
+   ],
+   "pide": "Hacer ya lo que dije que se podía hacer en paralelo sin chocar con la carga: N4.5 (filas de discografía con portada, año, reseñas y nota), N4.6 (puesto del año en la ficha) y N5.1 (pantalla de géneros)",
+   "requisitos": [
+    "X31",
+    "X32",
+    "X34",
+    "X35"
+   ],
+   "nivel": "navegador",
+   "detalle": [
+    "X31 · web:X31: pasa en el navegador",
+    "X32 · web:X32: pasa en el navegador",
+    "X34 · web:X34: pasa en el navegador",
+    "X35 · web:X35: pasa en el navegador"
    ]
   }
  ]

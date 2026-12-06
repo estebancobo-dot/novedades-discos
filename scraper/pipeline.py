@@ -39,6 +39,7 @@ FASES = [
     ("web", "scraper.web", []),
     ("referencias", "scraper.referencias", []),  # ¿perdemos discos? frente a referencias independientes
     ("validar", "scraper.validar", []),     # comprobación automática de todas las capas (docs/validacion.md)
+    ("auditoria", "scraper.auditoria", []),  # N2.7: cruza cada petición con su prueba (docs/auditoria-mensajes.md)
 ]
 CADUCIDAD_DIAS = 3          # una ejecución a medias más antigua no se reanuda: se empieza otra
 GIT_RUTAS = ["data", "docs", "site/data", "site/rss", "site/cal", "site/img"]
