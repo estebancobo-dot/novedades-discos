@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**53 tareas** · pendientes 44 · en curso 0 · hechas 9
+**53 tareas** · pendientes 41 · en curso 0 · hechas 12
 
 
 ## N0
@@ -86,9 +86,9 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 
 | Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
 |---|---|---|---|---|
-| N6.1 | Ajuste «Mi servicio de escucha» (Spotify, Apple, Tidal, Deezer, YouTube, Bandcamp) guardado en el navegador | site/app.js, site/i18n/*.json | prueba X41: se guarda y se recuerda tras recargar | pendiente |
-| N6.2 | El botón principal de la ficha lleva a ese servicio; si no hay enlace directo, a la búsqueda de ese servicio con la nota | site/app.js | prueba X42: con 4 servicios distintos el primer botón cambia; sin servicio elegido, comportamiento actual | pendiente |
-| N6.3 | Mismo comportamiento en tarjetas y en canciones | site/app.js | prueba X43: los enlaces de canción respetan el servicio elegido | pendiente |
+| N6.1 | Ajuste «Mi servicio de escucha» (Spotify, Apple, Tidal, Deezer, YouTube, Bandcamp) guardado en el navegador | site/app.js, site/i18n/*.json | prueba X42: se guarda y se recuerda tras recargar | hecha |
+| N6.2 | El botón principal de la ficha lleva a ese servicio; si no hay enlace directo, a la búsqueda de ese servicio con la nota | site/app.js | prueba X43: con 4 servicios distintos el primer botón cambia; sin servicio elegido, comportamiento actual | hecha |
+| N6.3 | Mismo comportamiento en tarjetas y en canciones | site/app.js | prueba X44: los enlaces de canción respetan el servicio elegido | hecha |
 
 ## N7
 

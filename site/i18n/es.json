@@ -282,5 +282,9 @@
   "generos.titulo": "Géneros",
   "generos.intro": "Todos los géneros de la web con el número de discos de cada uno. Toca uno para ver sus discos.",
   "inicio.under_radar": "Under the radar",
-  "inicio.under_radar_desc": "Discos con al menos {n} reseñas de medios y poco conocidos."
+  "inicio.under_radar_desc": "Discos con al menos {n} reseñas de medios y poco conocidos.",
+  "ficha.mi_servicio": "Mi servicio de escucha",
+  "ficha.sin_servicio": "Sin elegir",
+  "ficha.escuchar_en": "Escuchar en {servicio}",
+  "ficha.cancion_en": "Buscar «{titulo}» en {servicio}"
 }

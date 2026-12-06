@@ -1415,6 +1415,42 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     `en inglés: pestaña «${g.tab}», título «${g.titulo}», miga «${miga}», «${radar}» (texto en español: ${espanol})`, 'X41');
   await ctx.close();
 }
+// X42–X44: «Mi servicio de escucha»: se recuerda tras recargar; el botón principal de la ficha y los enlaces de canción van a ese servicio
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' }); await p.waitForSelector('.tarjeta');
+  await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 });
+  await p.evaluate(() => localStorage.removeItem('nd:servicio'));
+  await p.locator('.tarjeta').first().click(); await p.waitForSelector('#fServicio', { timeout: 15000 });
+  const sinElegir = await p.evaluate(() => !document.querySelector('#fPrincipalEnlace'));
+  const hosts = {}; const quiere = { spotify: 'spotify.com', apple: 'music.apple.com', tidal: 'tidal.com', deezer: 'deezer.com' };
+  for (const k of Object.keys(quiere)) {
+    await p.selectOption('#fServicio', k);
+    hosts[k] = await p.evaluate(() => document.querySelector('#fPrincipalEnlace')?.href || '');
+  }
+  const distintos = Object.entries(quiere).every(([k, h]) => hosts[k].includes(h)) && new Set(Object.values(hosts)).size === 4;
+  comprobar(sinElegir && distintos, `botón principal de la ficha: sin servicio no hay (${sinElegir}); con 4 servicios va a cada uno (${Object.entries(hosts).map(([k, u]) => k + '→' + new URL(u).host).join(', ')})`, 'X43');
+  await p.selectOption('#fServicio', 'tidal');
+  await p.reload({ waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 });
+  const guardado = await p.evaluate(() => localStorage.getItem('nd:servicio'));
+  if (!(await p.evaluate(() => document.querySelector('#ficha').open))) await p.locator('.tarjeta').first().click();
+  await p.waitForSelector('#fServicio', { timeout: 15000 });
+  const sel = await p.evaluate(() => document.querySelector('#fServicio').value);
+  comprobar(guardado === '"tidal"' && sel === 'tidal', `«Mi servicio» se guarda y se recuerda tras recargar (${guardado}, selector ${sel})`, 'X42');
+  // canciones: se busca en el servicio elegido; probamos con una ficha que tenga canciones
+  let cancion = null;
+  for (let i = 0; i < 30 && !cancion; i++) {
+    await p.evaluate(() => { const f = document.querySelector('#ficha'); if (f && f.open) f.close(); });
+    await p.locator('.tarjeta').nth(i).click(); await p.waitForSelector('#fServicio', { timeout: 15000 }).catch(() => {});
+    await p.waitForTimeout(400);
+    cancion = await p.evaluate(() => document.querySelector('#ficha .canciones a.c-titulo')?.href || null);
+  }
+  await p.selectOption('#fServicio', 'spotify');
+  const tras = await p.evaluate(() => document.querySelector('#ficha .canciones a.c-titulo')?.href || '');
+  comprobar(!!cancion && /tidal\.com/.test(cancion) && /spotify\.com/.test(tras), `enlaces de canción: con Tidal «${cancion && new URL(cancion).host}», al cambiar a Spotify «${tras && new URL(tras).host}»`, 'X44');
+  await ctx.close();
+}
 // X28: las listas de fin de año completas (por medio, con sus discos) se pueden recorrer en «Lo mejor»
 {
   const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });

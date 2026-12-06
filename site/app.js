@@ -1223,6 +1223,28 @@ function actualizar() {
 // ------------------------------------------------------------ ficha
 // C9: Bandcamp y Qobuz van en «Comprar»; el resto, en «Escuchar» (enlace directo si lo hay; si no, búsqueda)
 const COMPRA = new Set(["bandcamp", "qobuz"]);
+// N6: «Mi servicio de escucha»: se guarda en el navegador; el botón principal de la ficha y los enlaces de canción van a él
+const SERVICIOS_ESC = { spotify: "Spotify", apple: "Apple Music", tidal: "Tidal", deezer: "Deezer", youtube: "YouTube Music", bandcamp: "Bandcamp" };
+let SERVICIO_ESC = local.get("servicio", ""); if (!SERVICIOS_ESC[SERVICIO_ESC]) SERVICIO_ESC = "";
+function urlServicio(d, k, extra = "") {
+  const directo = !extra && d.enlaces?.[k];
+  if (directo) return { url: directo, directo: true };
+  const q = enc(`${d.artista} ${extra || d.titulo}`);
+  const url = { spotify: `https://open.spotify.com/search/${q}`, apple: `https://music.apple.com/search?term=${q}`, tidal: `https://tidal.com/search?q=${q}`,
+    deezer: `https://www.deezer.com/search/${q}`, youtube: `https://music.youtube.com/search?q=${q}`, bandcamp: `https://bandcamp.com/search?q=${q}&item_type=${extra ? "t" : "a"}` }[k];
+  return { url, directo: false };
+}
+function htmlPrincipal(d) {
+  if (!SERVICIO_ESC) return "";
+  const { url, directo } = urlServicio(d, SERVICIO_ESC);
+  return `<a class="b-escuchar principal" id="fPrincipalEnlace" href="${esc(url)}" target="_blank" rel="noopener">${esc(t("ficha.escuchar_en", { servicio: SERVICIOS_ESC[SERVICIO_ESC] }))}${directo ? "" : " " + ICO_BUSCAR}</a>`;
+}
+function elegirServicio(d, k) {
+  SERVICIO_ESC = SERVICIOS_ESC[k] ? k : ""; local.set("servicio", SERVICIO_ESC);
+  $("#fPrincipal").innerHTML = htmlPrincipal(d);
+  const ol = document.querySelector("#ficha .canciones");
+  if (ol && d.canciones?.length) ol.outerHTML = htmlCanciones(d.canciones, d).match(/<ol class="canciones">[\s\S]*?<\/ol>/)[0];
+}
 function enlacesEscucha(d, para = "escuchar") {
   const q = enc(`${d.artista} ${d.titulo}`);
   const es = k => (para === "comprar") === COMPRA.has(k);
@@ -1329,10 +1351,12 @@ function htmlNotaGrande(d) {
 let FICHA_ABIERTA = null, FICHA_EN_HISTORIAL = false, NAV_FICHA = [];
 // Canciones con su duración (C10, como New Music Tracker), y el total.
 const duracion = s => s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "";
-function htmlCanciones(cs) {
+function htmlCanciones(cs, d) {
   const total = cs.reduce((a, c) => a + (c.s || 0), 0);
   // cada canción enlaza a su página en Deezer (enlace fijo, del mismo disco de Deezer)
-  const titulo = c => c.i ? `<a class="c-titulo" href="https://www.deezer.com/track/${encodeURIComponent(c.i)}" target="_blank" rel="noopener"
+  const titulo = c => SERVICIO_ESC && d ? `<a class="c-titulo" data-cancion="${esc(c.t)}" href="${esc(urlServicio(d, SERVICIO_ESC, c.t).url)}" target="_blank" rel="noopener"
+    title="${esc(t("ficha.cancion_en", { titulo: c.t, servicio: SERVICIOS_ESC[SERVICIO_ESC] }))}">${esc(c.t)}</a>`
+    : c.i ? `<a class="c-titulo" href="https://www.deezer.com/track/${encodeURIComponent(c.i)}" target="_blank" rel="noopener"
     title="${esc(t("ficha.cancion_deezer", { titulo: c.t }))}">${esc(c.t)}</a>` : `<span class="c-titulo">${esc(c.t)}</span>`;
   return `<h3>${t("ficha.canciones")}</h3><ol class="canciones">${cs.map(c => `<li>${titulo(c)}<span class="c-dur">${duracion(c.s)}</span></li>`).join("")}</ol>
     <p class="aviso">${t("ficha.duracion", { n: cs.length, min: Math.round(total / 60) })}</p>`;
@@ -1397,8 +1421,10 @@ async function abrirFicha(id) {
       <h2 class="f-seccion">${t("ficha.critica")}</h2>
       ${htmlCritica(d)}
       ${d.listas?.length ? `<h3>${t("ficha.listas")}</h3><ul class="f-lista listas-anio">${d.listas.map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}
-      ${d.canciones?.length ? htmlCanciones(d.canciones) : ""}
+      ${d.canciones?.length ? htmlCanciones(d.canciones, d) : ""}
       <h3>${t("ficha.escuchar")}</h3>
+      <div class="mi-servicio"><label>${t("ficha.mi_servicio")} <select id="fServicio"><option value="">${t("ficha.sin_servicio")}</option>${Object.entries(SERVICIOS_ESC).map(([k, n]) => `<option value="${k}"${k === SERVICIO_ESC ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label></div>
+      <div id="fPrincipal">${htmlPrincipal(d)}</div>
       ${d.deezer_id ? `<div class="reproductor"><button class="b-escuchar" id="fEscuchar">${t("ficha.escuchar_aqui")}</button></div>` : ""}
       <div class="enlaces" style="margin-top:8px">${enlacesEscucha(d)}</div>
       <h3>${t("ficha.comprar")}</h3><div class="enlaces">${enlacesEscucha(d, "comprar")}</div>
@@ -1455,6 +1481,7 @@ async function abrirFicha(id) {
   // U5: «Ver las N reseñas»
   const verResenas = $("#verResenas", dlg);
   if (verResenas) verResenas.onclick = () => { dlg.querySelectorAll("[data-plegada]").forEach(li => { li.hidden = false; li.removeAttribute("data-plegada"); }); verResenas.remove(); };
+  const selServicio = $("#fServicio", dlg); if (selServicio) selServicio.onchange = () => elegirServicio(d, selServicio.value);
   // U7: el reproductor de Deezer se carga solo al pulsar (antes, con cada ficha)
   const escuchar = $("#fEscuchar", dlg);
   if (escuchar) escuchar.onclick = () => {
