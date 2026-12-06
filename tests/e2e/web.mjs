@@ -1272,8 +1272,11 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   await p.goto(BASE, { waitUntil: 'domcontentloaded' });
   await p.waitForSelector('.tarjeta');
   let conDirecto = 0, conBusqueda = 0, malos = [];
-  for (let i = 0; i < 12 && (!conDirecto || !conBusqueda); i++) {
-    await p.locator('.tarjeta').nth(i).click(); await p.waitForSelector('#ficha .enlaces a'); await p.waitForTimeout(700);
+  for (let i = 0; i < 30 && (!conDirecto || !conBusqueda); i++) {
+    await p.locator('.tarjeta').nth(i).click();
+    if (!(await p.waitForSelector('#ficha .enlaces a', { timeout: 4000 }).then(() => true).catch(() => false))) {      // disco sin botones de escucha: se salta
+      await p.click('#ficha .f-cerrar'); await p.waitForTimeout(300); continue; }
+    await p.waitForTimeout(700);
     const r = await p.evaluate(() => { const a = [...document.querySelectorAll('#ficha .enlaces a')].filter(x => /tidal|spotify|apple/.test(x.href));
       return { directos: a.filter(x => !x.classList.contains('busqueda') && /\/(album|track|playlist)\//.test(x.href)).length, busq: a.filter(x => x.classList.contains('busqueda')).length,
         otros: a.filter(x => !x.classList.contains('busqueda') && !/\/(album|track|playlist)\//.test(x.href)).map(x => x.href),

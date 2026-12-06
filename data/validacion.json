@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06T14:02:56+00:00",
+ "fecha": "2026-12-06T14:38:18+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -1802,7 +1802,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: le falta synthwave; falta la familia synthdark",
-    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
+    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
     "Art d’Ecco – Scheele's Green: le falta glam-sleaze",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -2044,7 +2044,7 @@
   },
   "capturas_al_dia": {
    "estado": "ok",
-   "valor": 1.1,
+   "valor": 1.2,
    "detalle": "días desde las capturas más antiguas (máximo 8)",
    "ejemplos": []
   },
@@ -2280,8 +2280,8 @@
   },
   "peticiones_registradas": {
    "estado": "ok",
-   "valor": 86,
-   "detalle": "86 peticiones de 126 mensajes; todas con requisito",
+   "valor": 91,
+   "detalle": "91 peticiones de 135 mensajes; todas con requisito",
    "ejemplos": []
   },
   "datos_al_dia": {
@@ -2483,8 +2483,8 @@
   "sin_comprobar": 1
  },
  "peticiones": {
-  "total": 86,
-  "cumplida": 80,
+  "total": 91,
+  "cumplida": 85,
   "rechazada": 1,
   "pendiente": 5,
   "lista": [
@@ -3098,6 +3098,41 @@
     "id": "Q086",
     "mensaje": 124,
     "pide": "Cómo solucionar que AOTY, RYM y AllMusic bloqueen con Cloudflare (hoy solo se conocen por documentación). Respuesta: no se salta el bloqueo (regla del usuario); opciones legales: fuentes abiertas equivalentes, sus avisos por correo o RSS si existen, o exportaciones hechas por el usuario desde su navegador",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q087",
+    "mensaje": 131,
+    "pide": "Capturas hechas por el usuario de AllMusic (nuevos lanzamientos por semana, ficha de disco, crítica, lista de temas, ficha de artista y discografía) como referencia de cómo funciona; se guardan como referencia y se compara con nuestra web",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q088",
+    "mensaje": 132,
+    "pide": "Capturas hechas por el usuario de Album of the Year (portada, ficha de disco con notas de crítica y de usuarios, ficha de artista) como referencia (lote 1); se guardan y se compara con nuestra web",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q089",
+    "mensaje": 133,
+    "pide": "Último lote de capturas de AOTY (discografía del artista con filtros y orden, lista de temas con nota, y la página de listas de fin de año por medio y por año) como referencia de dónde están las listas anuales completas",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q090",
+    "mensaje": 134,
+    "pide": "Lote 1 de capturas de RYM (portada, reseñas, ficha de disco y de artista con discografía) como referencia, ya que RYM bloquea a navegadores automáticos",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q091",
+    "mensaje": 135,
+    "pide": "Lote 2 de capturas de RYM (resto de la discografía por tipo y la página de géneros con sus subgéneros) como referencia",
     "estado": "cumplida",
     "faltan": []
    }
