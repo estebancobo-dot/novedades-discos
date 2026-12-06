@@ -52,7 +52,7 @@ tareas:
 - {id: N4.8, paso: N4, que: "Charts de «Lo mejor» filtrables por género y por semana además de año", cambios: ["site/app.js"], valida: "prueba X37: filtro de género reduce la lista y el número del botón coincide", estado: pendiente}
 # ── N5 · géneros y «Under the radar» ──────────────────────────────────────────────────────
 - {id: N5.1, paso: N5, que: "Pantalla Géneros: familias y subgéneros con nº de discos (sin textos inventados: solo los nuestros)", cambios: ["site/app.js", "scraper/web.py", "site/i18n/*.json"], valida: "prueba X38: cada subgénero lista su nº real y al tocarlo filtra con ese mismo nº", estado: hecha}
-- {id: N5.2, paso: N5, que: "Dirección propia `?genero=` y migas", cambios: ["site/app.js"], valida: "prueba X39: recargar conserva el género; «Atrás» vuelve a Géneros", estado: pendiente}
+- {id: N5.2, paso: N5, que: "Dirección propia `?genero=` y migas", cambios: ["site/app.js"], valida: "prueba X39: recargar conserva el género; «Atrás» vuelve a Géneros", estado: hecha}
 - {id: N5.3, paso: N5, que: "«Under the radar»: discos con ≥ 2 reseñas de medios especializados y poca fama", cambios: ["scraper/web.py", "site/app.js"], valida: "test de datos: criterio en data/config.yaml; prueba X40: la sección sale y tiene ≥ 5 discos", estado: pendiente}
 - {id: N5.4, paso: N5, que: "Español e inglés completos en todo lo nuevo", cambios: ["site/i18n/*.json"], valida: "comprobaciones idiomas_completos y prueba en inglés sin texto en español", estado: pendiente}
 # ── N6 · elige tu servicio ────────────────────────────────────────────────────────────────

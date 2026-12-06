@@ -1364,6 +1364,26 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(ok, `pantalla Géneros: cada subgénero con su nº real y al tocarlo filtra con el mismo (${det.join('; ')})`, 'X38');
   await ctx.close();
 }
+// X39: un género tiene dirección propia (?genero=), recargar lo conserva, la miga «‹ Géneros» y «Atrás» vuelven a la pantalla de géneros
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  const sep = BASE.includes('?') ? '&' : '?';
+  await p.goto(BASE + sep + 'generos=1', { waitUntil: 'domcontentloaded' }); await p.waitForSelector('.genero', { timeout: 30000 });
+  await p.click('.genero[data-sub="doom-metal"]');
+  await p.waitForSelector('[data-seccion="resultados"]', { timeout: 30000 });
+  const n1 = await p.evaluate(() => +document.querySelector('[data-seccion="resultados"] h2 span:last-child').textContent.replace(/\D/g, ''));
+  await p.reload({ waitUntil: 'domcontentloaded' }); await p.waitForSelector('[data-seccion="resultados"]', { timeout: 30000 });
+  const n2 = await p.evaluate(() => +document.querySelector('[data-seccion="resultados"] h2 span:last-child').textContent.replace(/\D/g, ''));
+  await p.goBack(); await p.waitForSelector('.genero', { timeout: 30000 });
+  const atras = await p.evaluate(() => !!document.querySelector('.genero'));
+  await p.goto(BASE + sep + 'genero=doom-metal&desde=', { waitUntil: 'domcontentloaded' }); await p.waitForSelector('[data-seccion="resultados"]', { timeout: 30000 });
+  const n3 = await p.evaluate(() => +document.querySelector('[data-seccion="resultados"] h2 span:last-child').textContent.replace(/\D/g, ''));
+  await p.click('.miga-generos'); await p.waitForSelector('.genero', { timeout: 30000 });
+  const miga = await p.evaluate(() => !!document.querySelector('.genero'));
+  comprobar(n1 > 0 && n1 === n2 && n3 === n1 && atras && miga, `género con dirección propia: tocar ${n1}, recargar ${n2}, ?genero= ${n3}, «Atrás» a Géneros (${atras}), miga (${miga})`, 'X39');
+  await ctx.close();
+}
 // X28: las listas de fin de año completas (por medio, con sus discos) se pueden recorrer en «Lo mejor»
 {
   const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });

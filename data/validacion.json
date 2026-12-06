@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06T19:20:58+00:00",
+ "fecha": "2026-12-06T19:26:51+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -40,7 +40,7 @@
    "ok": 5
   },
   "web": {
-   "ok": 132,
+   "ok": 133,
    "sin_comprobar": 5
   }
  },
@@ -1755,6 +1755,14 @@
    "comprobaciones": [
     "web:X38"
    ]
+  },
+  "X39": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "Un género tiene dirección propia («?genero=»): recargar lo conserva, «Atrás» vuelve a la pantalla de Géneros y hay una miga «‹ Géneros»",
+   "comprobaciones": [
+    "web:X39"
+   ]
   }
  },
  "comprobaciones": {
@@ -2557,14 +2565,14 @@
    "lista": true
   },
   "W12": {
-   "total": 17,
-   "ok": 17,
+   "total": 18,
+   "ok": 18,
    "faltan": [],
    "lista": true
   }
  },
  "totales": {
-  "ok": 202,
+  "ok": 203,
   "aviso": 2,
   "sin_datos": 1,
   "sin_comprobar": 8

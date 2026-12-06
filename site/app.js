@@ -252,7 +252,7 @@ async function compartir(titulo, texto, url) {
 function leerURL() {
   const p = new URLSearchParams(location.search);
   estado.familia = p.get("familia") || "todas";
-  estado.subs = new Set((p.get("sub") || "").split(",").filter(Boolean));
+  estado.subs = new Set((p.get("sub") || p.get("genero") || "").split(",").filter(Boolean));       // N5.2: «?genero=» es un alias de «?sub=»
   estado.desde = p.get("desde") ?? restarMeses(HOY, 5);
   estado.hasta = p.get("hasta") || "";
   estado.sello = p.get("sello") || "";
@@ -1157,6 +1157,8 @@ function pintarActivos() {
   else if (rapido[0] !== "recientes") etiqueta("fechas", t("rapido." + rapido[0]));
   // X11: «Quitar filtros» en cuanto hay alguno, el primero (a la vista sin desplazar la fila)
   if (et.length) et.unshift(`<button class="chip chip-sm quitar-todo" data-quitar="todo">${t("filtros.quitar_todo")}</button>`);
+  // N5.2: migas: con un solo género elegido, «‹ Géneros» vuelve a la pantalla de géneros
+  if (estado.subs.size === 1 && et.length && !estado.generos) et.unshift(`<button class="chip chip-sm miga-generos" data-miga="generos">‹ ${esc(t("generos.boton"))}</button>`);
   const caja = $("#activos"); caja.innerHTML = et.join(""); caja.hidden = !et.length;
 }
 
@@ -1562,6 +1564,8 @@ function eventos() {
   $("#fPais").onchange = e => { estado.pais = e.target.value; estado.tandas = 1; actualizar(); };
   // U2: quitar un filtro activo desde su etiqueta
   $("#activos").onclick = e => {
+    const m = e.target.closest("button[data-miga]");
+    if (m) { nuevoPaso(); Object.assign(estado, { generos: true, subs: new Set(), tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); return; }
     const b = e.target.closest("button[data-quitar]"); if (!b) return;
     const [tipo, valor] = b.dataset.quitar.split(":");
     if (tipo === "sub") estado.subs.delete(valor);
