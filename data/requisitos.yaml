@@ -1196,6 +1196,42 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X22
+- id: X23
+  texto: 'Cualquier filtro (también un rango de fechas, «Este año» o «Todas las fechas») termina en una lista de resultados con el número que dijo el botón «Ver N»; nunca vuelve a la portada con sus secciones'
+  origen: data/peticiones.yaml (Q084)
+  capa: web
+  comprobaciones:
+  - web:X23
+- id: X24
+  texto: 'En la discografía de un artista, los discos que tenemos reseñados se distinguen a simple vista (color propio del enlace y una marca), no solo por la negrita'
+  origen: data/peticiones.yaml (Q084)
+  capa: web
+  comprobaciones:
+  - web:X24
+- id: X25
+  texto: 'Márgenes coherentes en escritorio: logo, buscador, pestañas, chips de fechas y contenido empiezan en la misma línea izquierda'
+  origen: data/peticiones.yaml (Q084)
+  capa: web
+  comprobaciones:
+  - web:X25
+- id: X26
+  texto: 'Los botones de escucha abren la aplicación (Tidal, Spotify, Apple Music) cuando el disco tiene su identificador; si solo hay búsqueda, se dice'
+  origen: data/peticiones.yaml (Q084)
+  capa: web
+  comprobaciones:
+  - web:X26
+- id: X27
+  texto: 'Los filtros rápidos de fechas se ven enteros (ninguno cortado en el borde) o dejan claro que se desplazan'
+  origen: data/peticiones.yaml (Q084)
+  capa: web
+  comprobaciones:
+  - web:X27
+- id: X28
+  texto: 'Los listados anuales completos de la web de listados (cada lista con su medio y sus discos, de 2019 a hoy) se pueden consultar en «Lo mejor»'
+  origen: data/peticiones.yaml (Q084)
+  capa: web
+  comprobaciones:
+  - web:X28
 - id: X20
   texto: 'Cada disco dice cuánto se fía uno de su fecha (alta, media o baja según cuántas pruebas coinciden) y la ficha lo muestra'
   origen: data/requisitos-web.md (P7)

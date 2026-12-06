@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06T09:03:42+00:00",
+ "fecha": "2026-12-06T09:43:08+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -38,7 +38,7 @@
   },
   "web": {
    "ok": 119,
-   "sin_comprobar": 1
+   "sin_comprobar": 7
   }
  },
  "requisitos": {
@@ -1596,6 +1596,54 @@
     "web:X22"
    ]
   },
+  "X23": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Cualquier filtro (también un rango de fechas, «Este año» o «Todas las fechas») termina en una lista de resultados con el número que dijo el botón «Ver N»; nunca vuelve a la portada con sus secciones",
+   "comprobaciones": [
+    "web:X23"
+   ]
+  },
+  "X24": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "En la discografía de un artista, los discos que tenemos reseñados se distinguen a simple vista (color propio del enlace y una marca), no solo por la negrita",
+   "comprobaciones": [
+    "web:X24"
+   ]
+  },
+  "X25": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Márgenes coherentes en escritorio: logo, buscador, pestañas, chips de fechas y contenido empiezan en la misma línea izquierda",
+   "comprobaciones": [
+    "web:X25"
+   ]
+  },
+  "X26": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Los botones de escucha abren la aplicación (Tidal, Spotify, Apple Music) cuando el disco tiene su identificador; si solo hay búsqueda, se dice",
+   "comprobaciones": [
+    "web:X26"
+   ]
+  },
+  "X27": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Los filtros rápidos de fechas se ven enteros (ninguno cortado en el borde) o dejan claro que se desplazan",
+   "comprobaciones": [
+    "web:X27"
+   ]
+  },
+  "X28": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Los listados anuales completos de la web de listados (cada lista con su medio y sus discos, de 2019 a hoy) se pueden consultar en «Lo mejor»",
+   "comprobaciones": [
+    "web:X28"
+   ]
+  },
   "X20": {
    "estado": "ok",
    "capa": "web",
@@ -1980,7 +2028,7 @@
   },
   "capturas_al_dia": {
    "estado": "ok",
-   "valor": 0.9,
+   "valor": 1.0,
    "detalle": "días desde las capturas más antiguas (máximo 8)",
    "ejemplos": []
   },
@@ -2216,8 +2264,8 @@
   },
   "peticiones_registradas": {
    "estado": "ok",
-   "valor": 83,
-   "detalle": "83 peticiones de 117 mensajes; todas con requisito",
+   "valor": 84,
+   "detalle": "84 peticiones de 122 mensajes; todas con requisito",
    "ejemplos": []
   },
   "datos_al_dia": {
@@ -2416,13 +2464,13 @@
   "ok": 189,
   "aviso": 2,
   "sin_datos": 1,
-  "sin_comprobar": 1
+  "sin_comprobar": 7
  },
  "peticiones": {
-  "total": 83,
+  "total": 84,
   "cumplida": 77,
   "rechazada": 1,
-  "pendiente": 5,
+  "pendiente": 6,
   "lista": [
    {
     "id": "Q001",
@@ -3015,6 +3063,20 @@
     "pide": "Hacer de forma continuada todas las tareas posibles hasta acabar el plan, validado al 100 % y automático (sin móvil 8 horas)",
     "estado": "cumplida",
     "faltan": []
+   },
+   {
+    "id": "Q084",
+    "mensaje": 122,
+    "pide": "Análisis honesto y completo (qué queda del plan; usabilidad y funcional; cada pantalla revisada; carga lenta; filtros; filtros rápidos de fechas; márgenes; navegación confusa; estilo moderno; Tidal no abre la app; cómo se validó; discografía con los discos reseñados con otro color; imágenes lentas; texto y divisiones confusos; cómo funcionan las webs de referencia; dónde están los listados anuales completos; qué hacemos mejor, peor o igual)",
+    "estado": "pendiente",
+    "faltan": [
+     "X23",
+     "X24",
+     "X25",
+     "X26",
+     "X27",
+     "X28"
+    ]
    }
   ]
  },
