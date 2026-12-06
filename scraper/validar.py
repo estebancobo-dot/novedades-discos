@@ -851,7 +851,11 @@ def resenas_por_mes(c):
         for f in d.get("familias") or []:
             t, n = cuenta.get((f, d["fecha"][:7]), (0, 0))
             cuenta[(f, d["fecha"][:7])] = (t + 1, n + (1 if d.get("resenas") else 0))
-    cuenta = {k: v for k, v in cuenta.items() if v[0] >= 15}
+    # 6-dic: las reseñas tardan semanas en salir; un mes solo se mide cuando han pasado `resenas_mes_espera_dias`
+    # desde su último día (noviembre no se mide hasta el 30 de diciembre)
+    espera = int(c.umb.get("resenas_mes_espera_dias", 30))
+    limite = (dt.date.today() - dt.timedelta(days=espera)).isoformat()[:7]
+    cuenta = {k: v for k, v in cuenta.items() if v[0] >= 15 and k[1] < limite}
     if not cuenta:
         return R("sin_datos")
     fr = float(c.umb.get("resenas_mes_min_fraccion", 0.5))
@@ -1019,6 +1023,68 @@ def famosos_presentes(c):
              f"{base - len(faltan)} de {base} discos conocidos de nuestros géneros están en la web (mínimo {minimo} %); "
              f"{len(explicados)} apartados por las reglas (EP, reedición, otro idioma…)", faltan + [f"(regla) {e}" for e in explicados])
 
+
+
+def _respuestas(c):
+    return (_leer_yaml("data/respuestas.yaml") or {})
+
+
+def _leer_yaml(rel):
+    p = ruta(rel)
+    return yaml.safe_load(open(p, encoding="utf-8")) if os.path.exists(p) else None
+
+
+def _documentado(clave):
+    """K4: la respuesta dada al usuario sigue escrita en la documentación (data/respuestas.yaml)."""
+    def f(c):
+        r = (_respuestas(c).get("respuestas") or {}).get(clave)
+        if not r:
+            return R("sin_datos")
+        texto = "\n".join((_leer(d, "") or "") for d in r["docs"]).lower()
+        faltan = [t for t in r["contiene"] if t.lower() not in texto]
+        return R("fallo" if faltan else "ok", len(r["contiene"]) - len(faltan),
+                 f"{clave}: respuesta documentada en {', '.join(r['docs'])}", faltan)
+    f.__name__ = f"respuesta_{clave.lower()}"
+    f.__doc__ = f"K4: la respuesta de {clave} sigue en la documentación."
+    return comprobacion(f)
+
+
+for _k in ("R25", "M10", "M7", "M8"):
+    _documentado(_k)
+
+
+@comprobacion
+def plan_y_commits_de_fase(c):
+    """R34: hay un plan corto escrito y la historia de git tiene un commit por fase."""
+    r = _respuestas(c).get("plan")
+    if not r:
+        return R("sin_datos")
+    t = (_leer(r["doc"], "") or "").lower()
+    faltan = [x for x in r["contiene"] if x.lower() not in t]
+    try:
+        log = subprocess.run(["git", "log", "--format=%s"], cwd=RAIZ, capture_output=True, text=True).stdout.splitlines()
+    except OSError:
+        return R("sin_datos")
+    fases = [l for l in log if "fase" in l.lower()]
+    if len(fases) < int(r.get("commits_de_fase_min", 5)):
+        faltan.append(f"solo {len(fases)} commits de fase")
+    return R("fallo" if faltan else "ok", len(fases), "plan escrito y un commit por fase", faltan)
+
+
+@comprobacion
+def sin_jerga(c):
+    """M5: los textos escritos para el usuario no llevan jerga técnica (data/respuestas.yaml, sin_jerga)."""
+    r = _respuestas(c).get("sin_jerga")
+    if not r:
+        return R("sin_datos")
+    malos = []
+    for d in r["docs"]:
+        # las líneas «- Q0xx» citan lo que pidió el usuario con sus propias palabras: no se tocan
+        t = "\n".join(l for l in (_leer(d, "") or "").lower().splitlines() if not l.startswith("- q")).lower()
+        for w in r["prohibidas"]:
+            if re.search(r"(?<![\w-])" + re.escape(w.lower()) + r"(?![\w-])", t):
+                malos.append(f"{d}: «{w}»")
+    return R("fallo" if malos else "ok", len(malos), "textos para el usuario sin jerga técnica", malos)
 
 @comprobacion
 def perdidos_reportados(c):

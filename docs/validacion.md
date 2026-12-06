@@ -10,26 +10,27 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 |---|---:|---:|---:|---:|---:|
 | alcance | 1 | 0 | 0 | 0 | 0 |
 | clasificacion | 6 | 0 | 0 | 1 | 0 |
-| datos | 10 | 0 | 1 | 0 | 0 |
+| datos | 11 | 0 | 0 | 0 | 0 |
 | descubrimiento | 3 | 0 | 1 | 0 | 0 |
 | estudio | 2 | 0 | 0 | 0 | 0 |
-| fuentes | 12 | 1 | 0 | 0 | 4 |
+| fuentes | 16 | 1 | 0 | 0 | 0 |
 | informe | 1 | 0 | 0 | 0 | 0 |
-| procesos | 16 | 2 | 0 | 0 | 2 |
+| procesos | 17 | 2 | 1 | 0 | 0 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
 | web | 115 | 0 | 0 | 0 | 2 |
 
-**Total: 190 requisitos** · cumplen 176 · aviso 3 · no cumplen 2 · sin datos 1 · sin comprobación 8
+**Total: 190 requisitos** · cumplen 182 · aviso 3 · no cumplen 2 · sin datos 1 · sin comprobación 2
 
 ## Comprobaciones que fallan o avisan
 
-- 🔴 **resenas_por_mes**: % de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media — blues {'2026-01': 70.5, '2026-02': 70.3, '2026-03': 82.2, '2026-04': 67.5, '2026-05': 78.8, '2026-06': 73.7, '2026-07': 86.1, '2026-08': 90.6, '2026-09': 82.5, '2026-10': 64.3, '2026-11': 62.5}, country {'2026-01': 72.3, '2026-02': 64.4, '2026-03': 68.6, '2026-04': 69.7, '2026-05': 66.1, '2026-06': 63.3, '2026-07': 70.9, '2026-08': 64.3, '2026-09': 72.4, '2026-10': 68.8, '2026-11': 70.7}, folk {'2026-01': 51.4, '2026-02': 54.8, '2026-03': 63.2, '2026-04': 54.0, '2026-05': 62.2, '2026-06': 54.0, '2026-07': 52.2, '2026-08': 62.1, '2026-09': 63.9, '2026-10': 52.1, '2026-11': 46.3}, hardrock {'2026-01': 48.6, '2026-02': 43.3, '2026-03': 56.8, '2026-04': 56.5, '2026-05': 59.2, '2026-06': 76.3, '2026-07': 35.5, '2026-08': 31.7, '2026-09': 32.9, '2026-10': 34.2, '2026-11': 40.4}, indiepop {'2026-01': 35.7, '2026-02': 28.8, '2026-03': 40.7, '2026-04': 30.3, '2026-05': 40.4, '2026-06': 36.8, '2026-07': 50.0, '2026-08': 38.0, '2026-09': 29.6, '2026-10': 22.7, '2026-11': 17.0}, metal {'2026-01': 58.3, '2026-02': 72.9, '2026-03': 67.0, '2026-04': 66.3, '2026-05': 73.6, '2026-06': 62.0, '2026-07': 62.6, '2026-08': 68.8, '2026-09': 59.4, '2026-10': 55.2, '2026-11': 59.1}, punkgarage {'2026-01': 52.6, '2026-02': 41.3, '2026-03': 55.8, '2026-04': 42.1, '2026-05': 46.6, '2026-06': 42.1, '2026-07': 57.1, '2026-08': 44.7, '2026-09': 38.6, '2026-10': 30.4, '2026-11': 29.2}, rock {'2026-01': 38.9, '2026-02': 43.3, '2026-03': 45.1, '2026-04': 40.7, '2026-05': 50.0, '2026-06': 48.3, '2026-07': 45.7, '2026-08': 44.0, '2026-09': 39.2, '2026-10': 30.8, '2026-11': 29.8}
-    - synthdark 2026-11: 11.8 % (media de la familia 32 %)
-- 🔴 **perdidos_reportados**: 1 de 3 en la web; 0 con causa apuntada — 1
+- 🔴 **sin_jerga**: textos para el usuario sin jerga técnica — 2
+    - docs/estado.md: «commit»
+    - docs/estado.md: «yaml»
+- 🔴 **perdidos_reportados**: 1 de 3 en la web; 1 con causa apuntada — 1
     - Caitlyn Smith – Peace in My Mind
-    - Zeitgeist – These Colours
+    - Zeitgeist – These Colours: comprobado 2026-12-06: no figura en MusicBrainz ni en Deezer (búsqueda por artista y por título); sin fuente que lo anuncie no se puede añadir
 - 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 1 ya revisados — 2
     - Diana Darby – Otterson: clasificación: fuente mixta y ningún subgénero de la taxonom
     - Our Man in the Field – Silverado: clasificación: fuente mixta y ningún subgénero de la taxonom
@@ -43,17 +44,12 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**83 peticiones** sacadas del chat · cumplidas 66 · pendientes 16 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
+**83 peticiones** sacadas del chat · cumplidas 71 · pendientes 11 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
 
 | Petición | Mensaje | Qué pediste | Estado | Requisitos que faltan |
 |---|---:|---|---|---|
 | Q008 | 1 | Buscar 5 fuentes más por familia y proponerlas | 🔴 pendiente | R15 |
-| Q009 | 1 | Datos de cada disco (artista, título, fecha, sello, subgéneros, etiquetas, portada, pistas, tipo, fuentes, res | 🔴 pendiente | R26 |
-| Q016 | 1 | Plan corto antes de programar y un commit por fase | 🔴 pendiente | R34 |
 | Q018 | 2 | Preguntas y explicaciones sin tecnicismos | 🔴 pendiente | M5 |
-| Q022 | 8 | Repositorios: albumoftheyearapi, album-of-the-year-analysis, topic allmusic, radares de Spotify, MusicReleases | 🔴 pendiente | M7 |
-| Q023 | 8 | Fuentes de agenda-conciertos: Wikipedia, Wikidata, Discogs, MusicBrainz, Last.fm, ReccoBeats, Wikimedia | 🔴 pendiente | M8 |
-| Q033 | 24 | ¿Tidal tiene API gratis? | 🔴 pendiente | M10, R25 |
 | Q038 | 32 | No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33) | 🔴 pendiente | P4 |
 | Q043 | 47 | Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? | 🔴 pendiente | P4 |
 | Q046 | 52 | Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53) | 🔴 pendiente | P4 |
@@ -71,16 +67,20 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q005 | 1 | Nunca crear subgéneros automáticamente: proponerlos en el informe | 🟢 cumplida | — |
 | Q006 | 1 | Fuentes de prensa, listados y sellos concretos, verificadas una a una; descartar las de captcha | 🟢 cumplida | — |
 | Q007 | 1 | Enriquecer con Bandcamp y MusicBrainz a 1 petición/4 s y 1/s; ante captcha o bloqueo, parar y avisar | 🟢 cumplida | — |
+| Q009 | 1 | Datos de cada disco (artista, título, fecha, sello, subgéneros, etiquetas, portada, pistas, tipo, fuentes, res | 🟢 cumplida | — |
 | Q010 | 1 | Portada: cuadrícula de portadas por semana, la más reciente arriba | 🟢 cumplida | — |
 | Q011 | 1 | Ficha: portada, artista, título, fecha, sello, subgéneros, reseñado en (con notas) y enlaces | 🟢 cumplida | — |
 | Q012 | 1 | Filtros: familia, subgénero múltiple, fechas (5 meses por defecto), sello y búsqueda | 🟢 cumplida | — |
 | Q013 | 1 | Pensada primero para móvil | 🟢 cumplida | — |
 | Q014 | 1 | Estática en GitHub Pages y datos actualizados cada semana con una Action | 🟢 cumplida | — |
 | Q015 | 1 | Informe: discos por familia y subgénero, % con subgénero, % en Bandcamp, solo en una fuente, comparación con A | 🟢 cumplida | — |
+| Q016 | 1 | Plan corto antes de programar y un commit por fase | 🟢 cumplida | — |
 | Q017 | 1 | No inventar datos ni fuentes; si algo no funciona, decirlo y seguir | 🟢 cumplida | — |
 | Q019 | 3 | LLM solo con el plan Pro, sin clave ni gasto (repetido en los mensajes 44, 45, 46 y 51) | 🟢 cumplida | — |
 | Q020 | 4 | Extensible sin código escrito a mano: todo configurable | 🟢 cumplida | — |
 | Q021 | 4 | Fuentes de r/Music: Pause & Play, Hello Weimar Republic, Bandcamp Daily, Metacritic, AllMusic, AOTY (también e | 🟢 cumplida | — |
+| Q022 | 8 | Repositorios: albumoftheyearapi, album-of-the-year-analysis, topic allmusic, radares de Spotify, MusicReleases | 🟢 cumplida | — |
+| Q023 | 8 | Fuentes de agenda-conciertos: Wikipedia, Wikidata, Discogs, MusicBrainz, Last.fm, ReccoBeats, Wikimedia | 🟢 cumplida | — |
 | Q024 | 9 | Usar de verdad los repositorios que he pasado | 🟢 cumplida | — |
 | Q026 | 11 | Usar la lista de Wikipedia «List of 2026 albums» | 🟢 cumplida | — |
 | Q027 | 13 | Añadir los géneros y subgéneros de agenda-conciertos (rock, pop y afines; también el mensaje 14) | 🟢 cumplida | — |
@@ -89,6 +89,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q030 | 15 | UX moderna, usable y flexible tras un estudio del estado del arte a fondo de todas las webs parecidas | 🟢 cumplida | — |
 | Q031 | 16 | Revisar qué ofrecen AOTY, RYM, Metacritic y AllMusic, de forma automática (también 17, 26, 30 y 57) | 🟢 cumplida | — |
 | Q032 | 22 | Repositorios de GitHub sobre novedades de discos y sus capturas (también el 23) | 🟢 cumplida | — |
+| Q033 | 24 | ¿Tidal tiene API gratis? | 🟢 cumplida | — |
 | Q034 | 25 | Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48) | 🟢 cumplida | — |
 | Q035 | 27 | Claves LASTFM_KEY y DISCOGS_TOKEN como secretos, sin que salgan en claro | 🟢 cumplida | — |
 | Q036 | 29 | Ser automático y autónomo | 🟢 cumplida | — |
@@ -178,8 +179,8 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R22 | Wikipedia "List of 2026 albums" | fuentes | 🟢 cumple |
 | R23 | Usar los repositorios compartidos (agenda-conciertos, radar de MusicBrainz, Deezer, UI de  | fuentes | 🟢 cumple |
 | R24 | Year End Lists; evaluar Musicboard, MusicTaste, Shfl, New Music Tracker | fuentes | 🟢 cumple |
-| R25 | Spotify, Tidal | fuentes | ⚫ sin comprobación automática |
-| R26 | Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, ti | datos | 🔴 no cumple |
+| R25 | Spotify, Tidal | fuentes | 🟢 cumple |
+| R26 | Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, ti | datos | 🟢 cumple |
 | R27 | Cuadrícula de portadas por semanas, lo más reciente arriba | web | 🟢 cumple |
 | R28 | Ficha del disco | web | 🟢 cumple |
 | R29 | Filtros: familia, subgénero múltiple, fechas (5 meses por defecto), sello, búsqueda | web | 🟢 cumple |
@@ -187,7 +188,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R31 | Estática en GitHub Pages | publicacion | 🟢 cumple |
 | R32 | Mejoras de UX del estudio (Mi lista, nota, orden, lista, compartir, calendario .ics, RSS,  | web | 🟢 cumple |
 | R33 | Estudio de las funciones de AOTY, RYM, Metacritic, AllMusic | estudio | 🟢 cumple |
-| R34 | Plan corto y OK antes de programar; un commit por fase | procesos | ⚫ sin comprobación automática |
+| R34 | Plan corto y OK antes de programar; un commit por fase | procesos | 🟢 cumple |
 | R35 | Action semanal | procesos | 🟢 cumple |
 | R36 | Todo automático, sin sesión ni gasto | procesos | 🟢 cumple |
 | R37 | Persistencia, tolerancia a fallos, reanudar | procesos | 🟢 cumple |
@@ -198,12 +199,12 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | M2 | Subgéneros "frontera" (country-blues, southern-gospel, heartland-rock; melodic-metal, powe | clasificacion | 🟢 cumple |
 | M3 | Un disco puede tener varios subgéneros | clasificacion | 🟢 cumple |
 | M4 | Fuentes concretas de prensa, listados y sellos | fuentes | 🟢 cumple |
-| M5 | Preguntas y explicaciones no técnicas | procesos | ⚫ sin comprobación automática |
+| M5 | Preguntas y explicaciones no técnicas | procesos | 🔴 no cumple |
 | M6 | Fuentes de r/Music: Pause & Play, Hello Weimar Republic, Bandcamp Daily, Metacritic, AllMu | fuentes | 🟢 cumple |
-| M7 | Repos: albumoftheyearapi, album-of-the-year-analysis, topic "allmusic", radares de Spotify | fuentes | ⚫ sin comprobación automática |
-| M8 | Fuentes de agenda-conciertos: Wikipedia, Wikidata, Discogs, MusicBrainz, Last.fm, ReccoBea | fuentes | ⚫ sin comprobación automática |
+| M7 | Repos: albumoftheyearapi, album-of-the-year-analysis, topic "allmusic", radares de Spotify | fuentes | 🟢 cumple |
+| M8 | Fuentes de agenda-conciertos: Wikipedia, Wikidata, Discogs, MusicBrainz, Last.fm, ReccoBea | fuentes | 🟢 cumple |
 | M9 | Pruebas de concepto saltándose Cloudflare | fuentes | 🟢 cumple |
-| M10 | ¿Tidal tiene API gratis? | fuentes | ⚫ sin comprobación automática |
+| M10 | ¿Tidal tiene API gratis? | fuentes | 🟢 cumple |
 | M11 | New Music Tracker | estudio | 🟢 cumple |
 | A1 | Abrir en "Esta semana" (de viernes a jueves) con discos ya publicados | web | 🟢 cumple |
 | A2 | Secciones: Esta semana · Destacados (mejor nota / más reseñas) · Recientes · Próximos | web | 🟢 cumple |

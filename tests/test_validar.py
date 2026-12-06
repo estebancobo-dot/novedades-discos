@@ -74,3 +74,15 @@ def test_unir_main_resuelve_solo_datos_generados():
                                          "scraper/web.py", "site/app.js", "data/config.yaml", "data/requisitos.yaml"], pat)
     assert "data/validacion.json" in sol and "site/data/anio/2026.json" in sol and "docs/estado.md" in sol
     assert set(reales) == {"scraper/web.py", "site/app.js", "data/config.yaml", "data/requisitos.yaml"}   # configuración y código: a mano
+
+
+def test_sin_jerga_ignora_citas_del_usuario(tmp_path, monkeypatch):
+    from scraper import validar
+    monkeypatch.setattr(validar, "ruta", lambda rel: str(tmp_path / rel))
+    (tmp_path / "data").mkdir()
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "data/respuestas.yaml").write_text("sin_jerga: {docs: [docs/e.md], prohibidas: [commit]}\n")
+    (tmp_path / "docs/e.md").write_text("- Q016: un commit por fase\nTodo bien\n")
+    assert validar.sin_jerga(None)["estado"] == "ok"
+    (tmp_path / "docs/e.md").write_text("Hice un commit\n")
+    assert validar.sin_jerga(None)["estado"] == "fallo"

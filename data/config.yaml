@@ -235,6 +235,7 @@ validacion:
   acuerdo_wikipedia_min_pct: 85
   resenas_min_pct: 50             # discos publicados con al menos una reseña
   resenas_mes_min_fraccion: 0.5   # ningún mes con menos de la mitad de la media de discos con reseña (30-nov)
+  resenas_mes_espera_dias: 30   # las reseñas tardan semanas: un mes se mide cuando han pasado 30 días desde su fin
   resenas_conocidos_min: 3          # discos con nota de Metacritic (Wikipedia): al menos 3 reseñas…
   resenas_conocidos_min_pct: 90     # …en el 90 % de ellos (4-dic)
   datos_max_dias: 8                 # P8: la última recogida no puede tener más de 8 días

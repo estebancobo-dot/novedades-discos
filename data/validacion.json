@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06T03:46:49+00:00",
+ "fecha": "2026-12-06T03:51:27+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -9,8 +9,7 @@
    "sin_datos": 1
   },
   "datos": {
-   "ok": 10,
-   "fallo": 1
+   "ok": 11
   },
   "descubrimiento": {
    "ok": 3,
@@ -20,16 +19,15 @@
    "ok": 2
   },
   "fuentes": {
-   "ok": 12,
-   "aviso": 1,
-   "sin_comprobar": 4
+   "ok": 16,
+   "aviso": 1
   },
   "informe": {
    "ok": 1
   },
   "procesos": {
-   "ok": 16,
-   "sin_comprobar": 2,
+   "ok": 17,
+   "fallo": 1,
    "aviso": 2
   },
   "publicacion": {
@@ -251,13 +249,15 @@
    ]
   },
   "R25": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "fuentes",
    "texto": "Spotify, Tidal",
-   "comprobaciones": []
+   "comprobaciones": [
+    "respuesta_r25"
+   ]
   },
   "R26": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "datos",
    "texto": "Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces",
    "comprobaciones": [
@@ -324,10 +324,12 @@
    ]
   },
   "R34": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "procesos",
    "texto": "Plan corto y OK antes de programar; un commit por fase",
-   "comprobaciones": []
+   "comprobaciones": [
+    "plan_y_commits_de_fase"
+   ]
   },
   "R35": {
    "estado": "ok",
@@ -411,10 +413,12 @@
    ]
   },
   "M5": {
-   "estado": "sin_comprobar",
+   "estado": "fallo",
    "capa": "procesos",
    "texto": "Preguntas y explicaciones no técnicas",
-   "comprobaciones": []
+   "comprobaciones": [
+    "sin_jerga"
+   ]
   },
   "M6": {
    "estado": "ok",
@@ -425,16 +429,20 @@
    ]
   },
   "M7": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "fuentes",
    "texto": "Repos: albumoftheyearapi, album-of-the-year-analysis, topic \"allmusic\", radares de Spotify (robbyrussell, PaulMcInnis, dttncl, MusicReleases)",
-   "comprobaciones": []
+   "comprobaciones": [
+    "respuesta_m7"
+   ]
   },
   "M8": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "fuentes",
    "texto": "Fuentes de agenda-conciertos: Wikipedia, Wikidata, Discogs, MusicBrainz, Last.fm, ReccoBeats, Wikimedia Commons",
-   "comprobaciones": []
+   "comprobaciones": [
+    "respuesta_m8"
+   ]
   },
   "M9": {
    "estado": "ok",
@@ -445,10 +453,12 @@
    ]
   },
   "M10": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "fuentes",
    "texto": "¿Tidal tiene API gratis?",
-   "comprobaciones": []
+   "comprobaciones": [
+    "respuesta_m10"
+   ]
   },
   "M11": {
    "estado": "ok",
@@ -1691,7 +1701,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: le falta synthwave; falta la familia synthdark",
-    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
+    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
     "Art d’Ecco – Scheele's Green: le falta glam-sleaze",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -2028,7 +2038,7 @@
    "ejemplos": []
   },
   "resenas_por_mes": {
-   "estado": "fallo",
+   "estado": "ok",
    "valor": {
     "blues": {
      "2026-01": 70.5,
@@ -2040,8 +2050,7 @@
      "2026-07": 86.1,
      "2026-08": 90.6,
      "2026-09": 82.5,
-     "2026-10": 64.3,
-     "2026-11": 62.5
+     "2026-10": 64.3
     },
     "country": {
      "2026-01": 72.3,
@@ -2053,8 +2062,7 @@
      "2026-07": 70.9,
      "2026-08": 64.3,
      "2026-09": 72.4,
-     "2026-10": 68.8,
-     "2026-11": 70.7
+     "2026-10": 68.8
     },
     "folk": {
      "2026-01": 51.4,
@@ -2066,8 +2074,7 @@
      "2026-07": 52.2,
      "2026-08": 62.1,
      "2026-09": 63.9,
-     "2026-10": 52.1,
-     "2026-11": 46.3
+     "2026-10": 52.1
     },
     "hardrock": {
      "2026-01": 48.6,
@@ -2079,8 +2086,7 @@
      "2026-07": 35.5,
      "2026-08": 31.7,
      "2026-09": 32.9,
-     "2026-10": 34.2,
-     "2026-11": 40.4
+     "2026-10": 34.2
     },
     "indiepop": {
      "2026-01": 35.7,
@@ -2092,8 +2098,7 @@
      "2026-07": 50.0,
      "2026-08": 38.0,
      "2026-09": 29.6,
-     "2026-10": 22.7,
-     "2026-11": 17.0
+     "2026-10": 22.7
     },
     "metal": {
      "2026-01": 58.3,
@@ -2105,8 +2110,7 @@
      "2026-07": 62.6,
      "2026-08": 68.8,
      "2026-09": 59.4,
-     "2026-10": 55.2,
-     "2026-11": 59.1
+     "2026-10": 55.2
     },
     "punkgarage": {
      "2026-01": 52.6,
@@ -2118,8 +2122,7 @@
      "2026-07": 57.1,
      "2026-08": 44.7,
      "2026-09": 38.6,
-     "2026-10": 30.4,
-     "2026-11": 29.2
+     "2026-10": 30.4
     },
     "rock": {
      "2026-01": 38.9,
@@ -2131,8 +2134,7 @@
      "2026-07": 45.7,
      "2026-08": 44.0,
      "2026-09": 39.2,
-     "2026-10": 30.8,
-     "2026-11": 29.8
+     "2026-10": 30.8
     },
     "synthdark": {
      "2026-01": 39.3,
@@ -2144,14 +2146,11 @@
      "2026-07": 43.5,
      "2026-08": 40.9,
      "2026-09": 34.3,
-     "2026-10": 23.9,
-     "2026-11": 11.8
+     "2026-10": 23.9
     }
    },
    "detalle": "% de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media",
-   "ejemplos": [
-    "synthdark 2026-11: 11.8 % (media de la familia 32 %)"
-   ]
+   "ejemplos": []
   },
   "taxonomia_traducida": {
    "estado": "ok",
@@ -2161,7 +2160,7 @@
   },
   "validacion_automatica": {
    "estado": "ok",
-   "valor": 68,
+   "valor": 74,
    "detalle": "comprobaciones automáticas en scraper/validar.py",
    "ejemplos": []
   },
@@ -2221,13 +2220,52 @@
     "(regla) Grateful Dead – Summer Magic 1985 (Rock): descartado, tipo excluido: Compilation"
    ]
   },
+  "respuesta_r25": {
+   "estado": "ok",
+   "valor": 3,
+   "detalle": "R25: respuesta documentada en docs/requisitos.md",
+   "ejemplos": []
+  },
+  "respuesta_m10": {
+   "estado": "ok",
+   "valor": 2,
+   "detalle": "M10: respuesta documentada en docs/requisitos.md",
+   "ejemplos": []
+  },
+  "respuesta_m7": {
+   "estado": "ok",
+   "valor": 7,
+   "detalle": "M7: respuesta documentada en docs/fuentes.md",
+   "ejemplos": []
+  },
+  "respuesta_m8": {
+   "estado": "ok",
+   "valor": 7,
+   "detalle": "M8: respuesta documentada en docs/fuentes.md, docs/requisitos.md",
+   "ejemplos": []
+  },
+  "plan_y_commits_de_fase": {
+   "estado": "ok",
+   "valor": 47,
+   "detalle": "plan escrito y un commit por fase",
+   "ejemplos": []
+  },
+  "sin_jerga": {
+   "estado": "fallo",
+   "valor": 2,
+   "detalle": "textos para el usuario sin jerga técnica",
+   "ejemplos": [
+    "docs/estado.md: «commit»",
+    "docs/estado.md: «yaml»"
+   ]
+  },
   "perdidos_reportados": {
    "estado": "fallo",
    "valor": 1,
-   "detalle": "1 de 3 en la web; 0 con causa apuntada",
+   "detalle": "1 de 3 en la web; 1 con causa apuntada",
    "ejemplos": [
     "Caitlyn Smith – Peace in My Mind",
-    "Zeitgeist – These Colours"
+    "Zeitgeist – These Colours: comprobado 2026-12-06: no figura en MusicBrainz ni en Deezer (búsqueda por artista y por título); sin fuente que lo anuncie no se puede añadir"
    ]
   },
   "fama_cobertura": {
@@ -2340,16 +2378,16 @@
   }
  },
  "totales": {
-  "ok": 176,
+  "ok": 182,
   "sin_datos": 1,
   "aviso": 3,
-  "sin_comprobar": 8,
-  "fallo": 2
+  "fallo": 2,
+  "sin_comprobar": 2
  },
  "peticiones": {
   "total": 83,
-  "cumplida": 66,
-  "pendiente": 16,
+  "cumplida": 71,
+  "pendiente": 11,
   "rechazada": 1,
   "lista": [
    {
@@ -2414,10 +2452,8 @@
     "id": "Q009",
     "mensaje": 1,
     "pide": "Datos de cada disco (artista, título, fecha, sello, subgéneros, etiquetas, portada, pistas, tipo, fuentes, reseñas, enlaces); los EP se descartan",
-    "estado": "pendiente",
-    "faltan": [
-     "R26"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q010",
@@ -2465,10 +2501,8 @@
     "id": "Q016",
     "mensaje": 1,
     "pide": "Plan corto antes de programar y un commit por fase",
-    "estado": "pendiente",
-    "faltan": [
-     "R34"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q017",
@@ -2511,19 +2545,15 @@
     "id": "Q022",
     "mensaje": 8,
     "pide": "Repositorios: albumoftheyearapi, album-of-the-year-analysis, topic allmusic, radares de Spotify, MusicReleases",
-    "estado": "pendiente",
-    "faltan": [
-     "M7"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q023",
     "mensaje": 8,
     "pide": "Fuentes de agenda-conciertos: Wikipedia, Wikidata, Discogs, MusicBrainz, Last.fm, ReccoBeats, Wikimedia",
-    "estado": "pendiente",
-    "faltan": [
-     "M8"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q024",
@@ -2593,11 +2623,8 @@
     "id": "Q033",
     "mensaje": 24,
     "pide": "¿Tidal tiene API gratis?",
-    "estado": "pendiente",
-    "faltan": [
-     "M10",
-     "R25"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q034",
