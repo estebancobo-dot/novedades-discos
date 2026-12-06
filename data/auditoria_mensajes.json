@@ -152,7 +152,8 @@
    ],
    "nivel": "navegador",
    "detalle": [
-    "R27 · web:portada_semanas: pasa en el navegador"
+    "R27 · web:portada_semanas: pasa en el navegador",
+    "R27 · web:X46: pasa en el navegador"
    ]
   },
   {
@@ -165,7 +166,8 @@
    ],
    "nivel": "navegador",
    "detalle": [
-    "R28 · web:ficha: pasa en el navegador"
+    "R28 · web:ficha: pasa en el navegador",
+    "R28 · web:X47: pasa en el navegador"
    ]
   },
   {
@@ -178,7 +180,8 @@
    ],
    "nivel": "navegador",
    "detalle": [
-    "R29 · web:filtros: pasa en el navegador"
+    "R29 · web:filtros: pasa en el navegador",
+    "R29 · web:X48: pasa en el navegador"
    ]
   },
   {

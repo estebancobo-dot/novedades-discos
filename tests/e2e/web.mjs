@@ -1464,6 +1464,74 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(r.n >= 8 && r.conocidos / r.n >= 0.6, `portada: ${r.conocidos} de los ${r.n} primeros discos de la semana son conocidos (fama ≥ ${r.corte}); mínimo 60 %`, 'X45');
   await ctx.close();
 }
+// X46 (R27): la portada agrupa por semanas, cada semana con discos de ese rango de 7 días y la más reciente arriba
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 });
+  for (let i = 0; i < 12; i++) { if (await p.evaluate(() => document.querySelectorAll('#contenido section.semana').length) >= 5) break; await p.evaluate(() => window.scrollBy(0, 1500)); await p.waitForTimeout(500); }
+  const r = await p.evaluate(() => { const dia = f => Date.parse(f) / 864e5;
+    const sec = [...document.querySelectorAll('#contenido section.semana')].filter(e => /semana|week/i.test(e.querySelector('h2')?.textContent || '') && !/^(destacados|imprescindibles)/i.test(e.querySelector('h2')?.textContent || '')).map(e => [...e.querySelectorAll('.tarjeta')].map(b => POR_ID[b.dataset.id]?.fecha).filter(Boolean)).filter(f => f.length);
+    const anchos = sec.map(f => dia(f.reduce((a, b) => a > b ? a : b)) - dia(f.reduce((a, b) => a < b ? a : b)));
+    const maximos = sec.map(f => f.reduce((a, b) => a > b ? a : b));
+    return { n: sec.length, anchoMax: Math.max(...anchos), ordenadas: maximos.every((m, i) => i === 0 || m <= maximos[i - 1]) }; });
+  comprobar(r.n >= 2 && r.anchoMax <= 6 && r.ordenadas, `portada por semanas: ${r.n} semanas, ancho máximo ${r.anchoMax} días (≤ 6), la más reciente arriba (${r.ordenadas})`, 'X46');
+  await ctx.close();
+}
+// X47 (R28): la ficha de un disco con notas lleva portada, artista, título, fecha, sello, subgéneros, nota, reseñas y enlaces
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 });
+  const id = await p.evaluate(() => (DATOS.discos.find(d => d.portada && d.sello && d.subgeneros.length && d.nota != null && d.n_resenas >= 2) || {}).id);
+  await p.evaluate(i => abrirFicha(i), id); await p.waitForSelector('#ficha .f-titulo', { timeout: 15000 });
+  const f = await p.evaluate(i => { const d = POR_ID[i], q = s => document.querySelector('#ficha ' + s);
+    return { portada: !!q('.f-portada img'), artista: q('#fichaArtista')?.textContent === d.artista, titulo: q('.f-titulo')?.textContent === d.titulo,
+      fecha: (q('.f-meta')?.textContent || '').length > 8, sello: q('#fichaSello')?.textContent === d.sello,
+      subs: document.querySelectorAll('#ficha .f-cuerpo .chips .chip').length === d.subgeneros.length,
+      nota: !!q('.nota-grande'), resenas: document.querySelectorAll('#ficha .f-cuerpo .f-seccion').length >= 1 && !!q('.f-cuerpo li, .f-cuerpo .resena'),
+      enlaces: document.querySelectorAll('#ficha .enlaces a').length > 0 }; }, id);
+  const malos = Object.entries(f).filter(([, v]) => !v).map(([k]) => k);
+  comprobar(!!id && malos.length === 0, `ficha completa (${id}): portada, artista, título, fecha, sello, subgéneros, nota, reseñas y enlaces (faltan: ${malos.join(', ') || 'ninguno'})`, 'X47');
+  await ctx.close();
+}
+// X48 (R29): los filtros empiezan en 5 meses y dos subgéneros a la vez suman sus discos (cuenta hecha aparte, con los datos)
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 });
+  const defecto = await p.evaluate(() => { const h = new Date(HOY + 'T12:00:00Z'); h.setUTCMonth(h.getUTCMonth() - 5);
+    const esperado = h.toISOString().slice(0, 10), meses = (Date.parse(HOY) - Date.parse(estado.desde)) / 864e5 / 30.4; return { esperado, desde: estado.desde, meses: Math.round(meses * 10) / 10 }; });
+  await p.click('#abrirFiltros'); await p.locator('#panel').waitFor({ state: 'visible' }); await p.waitForTimeout(400);
+  const dos = await p.evaluate(() => [...document.querySelectorAll('#subgeneros .chip[data-s]')].filter(b => +b.dataset.vacio === 0 && b.dataset.s !== '_sin').slice(0, 2).map(b => b.dataset.s));
+  for (const sub of dos) { await p.click(`#subgeneros .chip[data-s="${sub}"]`); await p.waitForTimeout(250); }
+  const r = await p.evaluate(subs => { const desde = estado.desde;
+    const esperados = DATOS.discos.filter(d => d.fecha >= desde && d.subgeneros.some(s => subs.includes(s))).length;
+    return { esperados, boton: +document.querySelector('#numResultados').textContent.replace(/\D/g, ''), activos: estado.subs.size }; }, dos);
+  comprobar(defecto.desde === defecto.esperado && dos.length === 2 && r.activos === 2 && r.boton === r.esperados,
+    `filtros: por defecto desde ${defecto.desde} (5 meses); con ${dos.join(' + ')} el botón dice ${r.boton} y la cuenta aparte ${r.esperados}`, 'X48');
+  await ctx.close();
+}
+// X49 (F5): «Lo mejor» está ponderado por nº de reseñas: un disco con 1 reseña solo va por encima de otro con ≥ 3 si su nota es mayor
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && DATOS.mejores, null, { timeout: 30000 });
+  await p.click('#secMejor'); await p.waitForSelector('.ranking-disco', { timeout: 20000 });
+  const r = await p.evaluate(() => { const ds = [...document.querySelectorAll('.ranking-disco')].map(b => POR_ID[b.dataset.id]).filter(d => d && d.nota != null);
+    let malos = 0, pares = 0;
+    for (let i = 0; i < ds.length; i++) for (let j = i + 1; j < ds.length; j++) {
+      const a = ds[i], b = ds[j];
+      if (a.n_resenas === 1 && b.n_resenas >= 3) { pares++; if (b.nota > a.nota) malos++; }
+    }
+    return { n: ds.length, pares, malos, unaResena: ds.filter(d => d.n_resenas === 1).length }; });
+  comprobar(r.n >= 20 && r.malos === 0, `«Lo mejor» ponderado: ${r.n} discos (${r.unaResena} con 1 reseña), ${r.pares} pares de 1 reseña sobre ≥3 reseñas, ${r.malos} con peor nota arriba`, 'X49');
+  await ctx.close();
+}
 // X28: las listas de fin de año completas (por medio, con sus discos) se pueden recorrer en «Lo mejor»
 {
   const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });

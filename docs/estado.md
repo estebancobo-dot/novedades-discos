@@ -1,12 +1,12 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-06 21:14 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-06T21:00:16+00:00.
+Escrito solo el 2026-12-06 21:43 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-06T21:42:34+00:00.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 209 de 220 en verde (**95 %**) · 🟡 aviso 2 · ⚪ sin datos 1 · ⚫ sin comprobar 8
+- **Requisitos**: 213 de 224 en verde (**95 %**) · 🟡 aviso 2 · ⚪ sin datos 1 · ⚫ sin comprobar 8
 - **Tus peticiones del chat**: 89 de 96 cumplidas (**93 %**); 1 rechazada por una regla tuya
-- **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 5/5 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 24/24
+- **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 5/5 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 28/28
 
 ## En marcha
 
