@@ -282,5 +282,9 @@
   "generos.titulo": "Genres",
   "generos.intro": "Every genre on the site with its number of records. Tap one to see them.",
   "inicio.under_radar": "Under the radar",
-  "inicio.under_radar_desc": "Records with at least {n} critic reviews that few people know yet."
+  "inicio.under_radar_desc": "Records with at least {n} critic reviews that few people know yet.",
+  "ficha.mi_servicio": "My streaming service",
+  "ficha.sin_servicio": "Not chosen",
+  "ficha.escuchar_en": "Listen on {servicio}",
+  "ficha.cancion_en": "Search “{titulo}” on {servicio}"
 }

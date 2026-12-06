@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06T19:43:15+00:00",
+ "fecha": "2026-12-06T20:01:34+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -40,7 +40,7 @@
    "ok": 5
   },
   "web": {
-   "ok": 135,
+   "ok": 138,
    "sin_comprobar": 5
   }
  },
@@ -1779,6 +1779,30 @@
    "comprobaciones": [
     "web:X41"
    ]
+  },
+  "X42": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "Hay un ajuste «Mi servicio de escucha» en la ficha; se guarda en el navegador y se recuerda tras recargar",
+   "comprobaciones": [
+    "web:X42"
+   ]
+  },
+  "X43": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "El botón principal de la ficha lleva al servicio elegido (enlace directo, o su búsqueda con la lupa); sin servicio elegido no hay botón principal",
+   "comprobaciones": [
+    "web:X43"
+   ]
+  },
+  "X44": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "Los enlaces de canción de la ficha buscan en el servicio elegido y cambian al cambiar de servicio",
+   "comprobaciones": [
+    "web:X44"
+   ]
   }
  },
  "comprobaciones": {
@@ -1913,7 +1937,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: le falta synthwave; falta la familia synthdark",
-    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
+    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
     "Art d’Ecco – Scheele's Green: le falta glam-sleaze",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -2209,7 +2233,7 @@
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 251,
+   "valor": 255,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
@@ -2581,14 +2605,14 @@
    "lista": true
   },
   "W12": {
-   "total": 20,
-   "ok": 20,
+   "total": 23,
+   "ok": 23,
    "faltan": [],
    "lista": true
   }
  },
  "totales": {
-  "ok": 205,
+  "ok": 208,
   "aviso": 2,
   "sin_datos": 1,
   "sin_comprobar": 8
