@@ -296,3 +296,13 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
 - **X27 hecho**: filtros rápidos de fecha arriba con nombres cortos (Semana, Año, Todas) y más compactos: caben enteros a 360 px en español e inglés; en Filtros siguen los nombres largos. Prueba en el navegador.
 - **X26 hecho (en lo que se puede comprobar)**: con identificador, Tidal/Spotify/Apple llevan al disco (en móvil abre la app); sin él son una búsqueda y ahora la ficha lo dice con una nota. No se puede probar desde aquí que el móvil abra la app: solo que el enlace es el correcto.
 - **X28 hecho**: «Lo mejor» tiene una sección «Listas de fin de año» con cada lista (medio) y sus discos, para cada año (site/data/listas/<año>.json, generado por scraper/web.py). yearendlists se lee desde 2019 (antes 2025): se verá en la próxima recogida; hoy 2019–2024 tienen solo 1–2 listas. Orden alfabético: no se guardaba el puesto.
+
+### 27. 6-dic (noche) — auditoría de mensajes (mensajes 138–139, Q093; el usuario dijo «sí, haz el punto 1»)
+- Nuevo `scraper/auditoria.py` (`python -m scraper.auditoria`) → `docs/auditoria-mensajes.md` y `data/auditoria_mensajes.json`: cada una de las 92 peticiones
+  cruzada con sus requisitos y con la evidencia real (prueba en navegador / solo datos / sin prueba / falla). Resultado: 16 con prueba en navegador,
+  71 solo con datos (la mayoría son de datos, fuentes y procesos, no de la web), 5 fallan (R6, R13, R44: las de la recogida de 2025), 1 rechazada.
+- Hallado: 4 peticiones de «Lo mejor» (Q029, Q037, Q039, Q069) se daban por cumplidas solo con datos. `R7` y `F4` ahora también exigen su prueba en navegador
+  (`web:mejores`, `web:X28`). Quedan solo con datos `R39` (Lighthouse, medida real) y `F5` (orden ponderado: sin prueba en navegador todavía).
+- Pruebas `tests/test_auditoria.py`: ninguna petición sin evidencia y ningún requisito de web comprobado solo con datos (salvo R39 y F5).
+- **Límite que hay que decir**: la auditoría automática dice si hay prueba y si pasa, no si la prueba comprueba bien lo que el usuario quería decir.
+  Siguiente: revisar, petición por petición de la web (22 + las de ficha/listados), que la prueba mide lo pedido (con capturas), empezando por los mensajes 85, 109, 122, 123.

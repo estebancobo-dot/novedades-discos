@@ -1,0 +1,117 @@
+"""Auditoría de mensajes: para cada petición del usuario, qué requisitos la cubren y con qué evidencia real.
+
+Escribe docs/auditoria-mensajes.md y data/auditoria_mensajes.json. No inventa nada: cruza data/peticiones.yaml,
+data/requisitos.yaml, data/validacion.json (comprobaciones de datos) y data/validacion_web.json (prueba en navegador).
+
+Niveles de evidencia de cada petición (el peor de sus requisitos manda):
+  navegador  · todos sus requisitos de web tienen su prueba en navegador y esa prueba se ejecutó y pasó
+  datos      · se comprueba con los datos (no se mira la web)
+  sin_prueba · algún requisito no tiene ninguna comprobación, o su prueba no se ejecutó
+  fallo      · alguna comprobación falla o avisa
+"""
+import json
+import sys
+from pathlib import Path
+
+import yaml
+
+RAIZ = Path(__file__).resolve().parent.parent
+
+
+def cargar():
+    peticiones = yaml.safe_load((RAIZ / "data/peticiones.yaml").read_text(encoding="utf-8"))
+    reqs = {r["id"]: r for r in yaml.safe_load((RAIZ / "data/requisitos.yaml").read_text(encoding="utf-8"))["requisitos"]}
+    val = json.loads((RAIZ / "data/validacion.json").read_text(encoding="utf-8"))
+    web = json.loads((RAIZ / "data/validacion_web.json").read_text(encoding="utf-8"))
+    return peticiones, reqs, val, web
+
+
+def evidencia_requisito(r, val, web):
+    """Devuelve (nivel, [detalles]) de un requisito."""
+    comp = r.get("comprobaciones") or []
+    if not comp:
+        return "sin_prueba", ["sin ninguna comprobación"]
+    nivel, det = "datos", []
+    hay_nav = False
+    for c in comp:
+        if c.startswith("web:"):
+            k = c[4:]
+            if k not in web:
+                nivel = "sin_prueba"; det.append(f"{c}: la prueba en navegador NO se ejecutó")
+            elif web[k] is not True and not (isinstance(web[k], dict) and web[k].get("ok")):
+                nivel = "fallo"; det.append(f"{c}: falla")
+            else:
+                hay_nav = True; det.append(f"{c}: pasa en el navegador")
+        else:
+            e = (val["comprobaciones"].get(c) or {}).get("estado")
+            if e is None:
+                nivel = "sin_prueba"; det.append(f"{c}: no existe en la última validación")
+            elif e != "ok":
+                nivel = "fallo"; det.append(f"{c}: {e}")
+            else:
+                det.append(f"{c}: ok (datos)")
+    if nivel == "datos" and hay_nav:
+        nivel = "navegador"
+    return nivel, det
+
+
+ORDEN = {"fallo": 0, "sin_prueba": 1, "datos": 2, "navegador": 3}
+ETIQ = {"fallo": "🔴 falla", "sin_prueba": "🟠 sin prueba", "datos": "🟡 solo datos", "navegador": "🟢 navegador"}
+
+
+def auditar():
+    pet, reqs, val, web = cargar()
+    filas = []
+    for p in pet["peticiones"]:
+        niveles, det = [], []
+        for rid in p.get("requisitos") or []:
+            r = reqs.get(rid)
+            if not r:
+                niveles.append("sin_prueba"); det.append(f"{rid}: no existe"); continue
+            n, d = evidencia_requisito(r, val, web)
+            niveles.append(n); det += [f"{rid} · {x}" for x in d]
+        if p.get("rechazada"):
+            nivel = "rechazada"
+        else:
+            nivel = min(niveles, key=lambda n: ORDEN[n]) if niveles else "sin_prueba"
+        filas.append({"id": p["id"], "mensaje": p["mensaje"], "tambien": p.get("tambien", []), "pide": p["pide"],
+                      "requisitos": p.get("requisitos") or [], "nivel": nivel, "detalle": det})
+    return filas, pet
+
+
+def escribir(filas, pet):
+    cuenta = {}
+    for f in filas:
+        cuenta[f["nivel"]] = cuenta.get(f["nivel"], 0) + 1
+    L = ["# Auditoría de mensajes", "",
+         "Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/peticiones.yaml` con sus requisitos y con "
+         "la evidencia real de la última validación (comprobaciones de datos y prueba en navegador). "
+         "**Verde = alguna prueba en navegador la comprueba; amarillo = solo se comprueba con datos (no se mira la web); "
+         "naranja = falta la prueba; rojo = falla.**", "",
+         "| Evidencia | Peticiones |", "|---|---:|"]
+    for k in ("navegador", "datos", "sin_prueba", "fallo", "rechazada"):
+        L.append(f"| {ETIQ.get(k, '⛔ rechazada por una regla tuya')} | {cuenta.get(k, 0)} |")
+    L += ["", "## Peticiones por revisar (naranja y rojo)", ""]
+    malas = [f for f in filas if f["nivel"] in ("sin_prueba", "fallo")]
+    if not malas:
+        L.append("Ninguna.")
+    for f in malas:
+        L.append(f"- **{f['id']}** (mensaje {f['mensaje']}): {f['pide']}")
+        for d in f["detalle"]:
+            if "pasa" not in d and "(datos)" not in d:
+                L.append(f"  - {d}")
+    L += ["", "## Todas las peticiones", "", "| Petición | Msj | Qué pediste | Evidencia | Requisitos |", "|---|---:|---|---|---|"]
+    for f in filas:
+        m = f"{f['mensaje']}" + (f" (+{','.join(map(str, f['tambien']))})" if f["tambien"] else "")
+        L.append(f"| {f['id']} | {m} | {f['pide'][:110].replace('|', '/')} | {ETIQ.get(f['nivel'], '⛔')} | {', '.join(f['requisitos'])} |")
+    sin = pet.get("mensajes_sin_peticion") or []
+    L += ["", f"## Mensajes que no piden nada ({len(sin)})", "", ", ".join(map(str, sin)), ""]
+    (RAIZ / "docs/auditoria-mensajes.md").write_text("\n".join(L), encoding="utf-8")
+    (RAIZ / "data/auditoria_mensajes.json").write_text(json.dumps({"cuenta": cuenta, "peticiones": filas}, ensure_ascii=False, indent=1), encoding="utf-8")
+    return cuenta
+
+
+if __name__ == "__main__":
+    f, p = auditar()
+    print(escribir(f, p))
+    sys.exit(0)
