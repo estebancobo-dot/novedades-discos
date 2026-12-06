@@ -86,6 +86,8 @@ def git_guardar(mensaje: str) -> None:
         if subprocess.run(["git", "push", "-q"], cwd=RAIZ).returncode == 0:
             return
         subprocess.run(["git", "pull", "-q", "--no-rebase", "--no-edit"], cwd=RAIZ, check=False)
+        from .unir_main import resolver_union_en_curso      # conflictos en datos generados: gana lo recogido aquí
+        resolver_union_en_curso()
         time.sleep(2 ** (intento + 1))
     raise RuntimeError("no se pudo subir a git tras 4 intentos")
 

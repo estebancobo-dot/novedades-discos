@@ -134,6 +134,7 @@
   "ficha.confianza.alta": "Fecha fiable: {n} pruebas coinciden.",
   "ficha.confianza.media": "Fecha con una sola prueba.",
   "ficha.confianza.baja": "Fecha sin confirmar por ninguna fuente.",
+  "hoy.titulo": "Tal día como hoy",
   "ficha.aparece_en": "Aparece en",
   "ficha.musicbrainz": "Ficha en MusicBrainz",
   "ficha.idioma_sin_verificar": "Idioma sin verificar.",

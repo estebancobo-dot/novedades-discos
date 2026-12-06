@@ -142,6 +142,7 @@ fuentes:
   nombre: Americana UK
   web: https://americana-uk.com
   familia: country
+  familia_sin_subgenero: country   # 6-dic: reseña Americana y country; sin etiqueta de género ajena, el disco entra en su familia (Diana Darby – Otterson)
   rol: resena
   portada_rss: cuadrada     # la primera imagen cuadrada de la entrada es la carátula (comprobado 29-nov)
   lector: rss
@@ -228,6 +229,7 @@ fuentes:
   nombre: KLOF Mag (antes Folk Radio UK)
   web: https://klofmag.com
   familia: country
+  familia_sin_subgenero: country   # 6-dic: reseña Americana y country; sin etiqueta de género ajena, el disco entra en su familia (Diana Darby – Otterson)
   rol: resena
   lector: rss
   urls: [https://klofmag.com/feed/]
