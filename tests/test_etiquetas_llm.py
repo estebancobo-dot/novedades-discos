@@ -32,3 +32,27 @@ def test_aplicar_varios_ids_y_maximo_tres():
     m = mapeo()
     aplicar(m, {"Nordicana": ["americana|alt-country|americana", "mezcla"]}, TAX)
     assert m["nordicana"]["subgenero"] == "americana|alt-country" and m["nordicana"]["nota"] == "mezcla"
+
+
+def test_main_sin_orden_valida_muestra_ayuda(monkeypatch, tmp_path, capsys):
+    from scraper import etiquetas_llm as e
+    monkeypatch.setattr(e, "ruta", lambda r: str(tmp_path / r.replace("/", "_")))
+    assert e.main([]) == 2
+    assert e.main(["otra"]) == 2
+
+
+def test_main_aplicar_sin_respuestas_o_con_formato_malo(monkeypatch, tmp_path, capsys):
+    from scraper import etiquetas_llm as e
+    monkeypatch.setattr(e, "ruta", lambda r: str(tmp_path / r.replace("/", "_")))
+    assert e.main(["aplicar", "no_existe.json"]) == 0
+    assert "nada que aplicar" in capsys.readouterr().out
+    (tmp_path / "mala.json").write_text("{no es json", encoding="utf-8")
+    assert e.main(["aplicar", "mala.json"]) == 1
+    assert "formato inválido" in capsys.readouterr().out
+
+
+def test_main_exportar_escribe_la_lista_de_pendientes(monkeypatch, tmp_path, capsys):
+    from scraper import etiquetas_llm as e
+    monkeypatch.setattr(e, "ruta", lambda r: str(tmp_path / r.replace("/", "_")))
+    assert e.main(["exportar", "--max=5"]) == 0
+    assert "etiquetas pendientes" in capsys.readouterr().out
