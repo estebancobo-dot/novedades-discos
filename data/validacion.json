@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-05T19:21:44+00:00",
+ "fecha": "2026-12-06T03:46:49+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -1691,7 +1691,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: le falta synthwave; falta la familia synthdark",
-    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
+    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
     "Art d’Ecco – Scheele's Green: le falta glam-sleaze",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -1933,7 +1933,7 @@
   },
   "capturas_al_dia": {
    "estado": "ok",
-   "valor": 0.4,
+   "valor": 0.7,
    "detalle": "días desde las capturas más antiguas (máximo 8)",
    "ejemplos": []
   },
@@ -2182,14 +2182,14 @@
   },
   "peticiones_registradas": {
    "estado": "ok",
-   "valor": 82,
-   "detalle": "82 peticiones de 109 mensajes; todas con requisito",
+   "valor": 83,
+   "detalle": "83 peticiones de 117 mensajes; todas con requisito",
    "ejemplos": []
   },
   "datos_al_dia": {
    "estado": "ok",
-   "valor": 0,
-   "detalle": "última recogida de todas las fuentes el 2026-12-05 (hace 0 días; máximo 8)",
+   "valor": 1,
+   "detalle": "última recogida de todas las fuentes el 2026-12-05 (hace 1 días; máximo 8)",
    "ejemplos": []
   },
   "doc_taxonomia": {
@@ -2347,8 +2347,8 @@
   "fallo": 2
  },
  "peticiones": {
-  "total": 82,
-  "cumplida": 65,
+  "total": 83,
+  "cumplida": 66,
   "pendiente": 16,
   "rechazada": 1,
   "lista": [
@@ -2960,25 +2960,15 @@
     "pide": "Revisar la web de arriba a abajo en detalle: carga en español y pasa a inglés, márgenes mal entre widgets, portadas lentas, filtros que no funcionan",
     "estado": "cumplida",
     "faltan": []
+   },
+   {
+    "id": "Q083",
+    "mensaje": 117,
+    "pide": "Hacer de forma continuada todas las tareas posibles hasta acabar el plan, validado al 100 % y automático (sin móvil 8 horas)",
+    "estado": "cumplida",
+    "faltan": []
    }
   ]
  },
- "avisos_historial": [
-  "familia «synthdark»: 230 → 398",
-  "familia «blues»: 324 → 451",
-  "fuente «louder»: 120 → 4000",
-  "fuente «pauseandplay»: 144 → 0",
-  "fuente «bluesblast»: 22 → 14",
-  "fuente «louderthanwar»: 24 → 0",
-  "fuente «radar_deezer»: 53 → 248",
-  "motivo «EP según MusicBrainz»: 84 → 112",
-  "motivo «clasificación»: 1730 → 2313",
-  "motivo «no es nuevo»: 173 → 461",
-  "motivo «reedición o formato especial»: 269 → 456",
-  "motivo «tipo excluido»: 68 → 171",
-  "fuente «glide» ha dejado de dar discos (2 → 0)",
-  "fuente «pauseandplay» ha dejado de dar discos (144 → 0)",
-  "fuente «regen» ha dejado de dar discos (10 → 0)",
-  "fuente «louderthanwar» ha dejado de dar discos (24 → 0)"
- ]
+ "avisos_historial": []
 }
