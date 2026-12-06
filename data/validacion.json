@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06T14:40:35+00:00",
+ "fecha": "2026-12-06T16:01:49+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -103,7 +103,8 @@
    "capa": "web",
    "texto": "\"Lo mejor de cada año\"",
    "comprobaciones": [
-    "mejores_del_anio"
+    "mejores_del_anio",
+    "web:mejores"
    ]
   },
   "R8": {
@@ -912,7 +913,8 @@
    "capa": "web",
    "texto": "Listas de fin de año de la prensa (2019–2025)",
    "comprobaciones": [
-    "listas_anuales"
+    "listas_anuales",
+    "web:X28"
    ]
   },
   "F5": {
@@ -1802,7 +1804,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: le falta synthwave; falta la familia synthdark",
-    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
+    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
     "Art d’Ecco – Scheele's Green: le falta glam-sleaze",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -2074,7 +2076,7 @@
   },
   "pruebas_existentes": {
    "estado": "ok",
-   "valor": 160,
+   "valor": 162,
    "detalle": "pruebas unitarias y de extremo a extremo",
    "ejemplos": []
   },
@@ -2280,8 +2282,8 @@
   },
   "peticiones_registradas": {
    "estado": "ok",
-   "valor": 92,
-   "detalle": "92 peticiones de 136 mensajes; todas con requisito",
+   "valor": 93,
+   "detalle": "93 peticiones de 139 mensajes; todas con requisito",
    "ejemplos": []
   },
   "datos_al_dia": {
@@ -2483,8 +2485,8 @@
   "sin_comprobar": 1
  },
  "peticiones": {
-  "total": 92,
-  "cumplida": 86,
+  "total": 93,
+  "cumplida": 87,
   "rechazada": 1,
   "pendiente": 5,
   "lista": [
@@ -3140,6 +3142,13 @@
     "id": "Q092",
     "mensaje": 136,
     "pide": "Último lote de capturas de RYM (fin de géneros, listas de éxitos del año con notas y enlaces de escucha, y listas destacadas/populares) como referencia",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q093",
+    "mensaje": 139,
+    "pide": "Analizar al 100 % y a bajo nivel las 3 webs de referencia (AllMusic, AOTY, RYM) para saber qué cambiar y en qué orden, sin cambiar nada todavía; y por qué no se ha hecho la revisión de todos los mensajes (tabla de mensajes contra el comportamiento real de la web, con pruebas)",
     "estado": "cumplida",
     "faltan": []
    }

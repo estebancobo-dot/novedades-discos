@@ -70,6 +70,7 @@ requisitos:
   capa: web
   comprobaciones:
   - mejores_del_anio
+  - web:mejores
 - id: R8
   texto: Taxonomía cerrada del usuario con alias
   origen: docs/requisitos.md
@@ -680,6 +681,7 @@ requisitos:
   capa: web
   comprobaciones:
   - listas_anuales
+  - web:X28
 - id: F5
   texto: Orden ponderado por nº de reseñas (que un disco con 1 reseña no gane)
   origen: docs/requisitos-web.md
