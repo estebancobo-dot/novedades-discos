@@ -9,7 +9,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Capa | 🟢 | 🟡 | 🔴 | ⚪ | ⚫ |
 |---|---:|---:|---:|---:|---:|
 | alcance | 1 | 0 | 0 | 0 | 0 |
-| clasificacion | 5 | 1 | 0 | 1 | 0 |
+| clasificacion | 6 | 1 | 0 | 0 | 0 |
 | datos | 11 | 0 | 1 | 0 | 0 |
 | descubrimiento | 3 | 1 | 0 | 0 | 0 |
 | estudio | 2 | 0 | 0 | 0 | 0 |
@@ -22,19 +22,19 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | validacion | 5 | 0 | 0 | 0 | 0 |
 | web | 151 | 0 | 0 | 0 | 5 |
 
-**Total: 233 requisitos** · cumplen 219 · aviso 4 · no cumplen 1 · sin datos 1 · sin comprobación 8
+**Total: 233 requisitos** · cumplen 220 · aviso 4 · no cumplen 1 · sin datos 0 · sin comprobación 8
 
 ## Cambios bruscos frente a la ejecución anterior
 
-- familia «punkgarage»: 665 → 1053
-- familia «indiepop»: 900 → 1474
-- familia «rock»: 1030 → 1622
-- familia «metal»: 1234 → 2124
-- familia «hardrock»: 588 → 938
-- familia «synthdark»: 449 → 771
-- familia «country»: 1274 → 2295
-- familia «folk»: 758 → 1330
-- familia «blues»: 460 → 784
+- familia «punkgarage»: 665 → 1146
+- familia «indiepop»: 900 → 1496
+- familia «rock»: 1030 → 1713
+- familia «metal»: 1234 → 2454
+- familia «hardrock»: 588 → 988
+- familia «synthdark»: 449 → 884
+- familia «country»: 1274 → 2298
+- familia «folk»: 758 → 1347
+- familia «blues»: 460 → 789
 - fuente «scm_resenas»: 24 → 47
 - fuente «americanauk»: 501 → 994
 - fuente «twangville»: 146 → 284
@@ -57,6 +57,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 - motivo «EP»: 195 → 340
 - motivo «EP según MusicBrainz»: 127 → 173
 - motivo «SINGLE según MusicBrainz»: 31 → 47
+- motivo «clasificación»: 2714 → 4837
 - motivo «fuera de la ventana»: 190 → 84
 - motivo «idioma deu»: 28 → 61
 - motivo «idioma fra»: 27 → 62
@@ -70,34 +71,33 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Comprobaciones que fallan o avisan
 
-- 🔴 **resenas_por_mes**: % de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media — blues {'2025-01': 78.9, '2025-02': 46.7, '2025-03': 57.1, '2025-04': 57.7, '2025-05': 59.3, '2025-06': 64.0, '2025-07': 68.8, '2025-08': 76.0, '2025-09': 72.7, '2025-10': 70.0, '2025-11': 74.3, '2025-12': 84.2, '2026-01': 80.0, '2026-02': 75.6, '2026-03': 83.3, '2026-04': 54.5, '2026-05': 75.5, '2026-06': 75.7, '2026-07': 79.5, '2026-08': 70.7, '2026-09': 83.3, '2026-10': 66.0}, country {'2025-01': 90.7, '2025-02': 86.6, '2025-03': 85.2, '2025-04': 86.2, '2025-05': 82.1, '2025-06': 89.4, '2025-07': 83.3, '2025-08': 84.7, '2025-09': 85.7, '2025-10': 88.5, '2025-11': 88.2, '2025-12': 91.2, '2026-01': 77.8, '2026-02': 71.2, '2026-03': 76.1, '2026-04': 68.2, '2026-05': 65.6, '2026-06': 64.2, '2026-07': 74.7, '2026-08': 61.5, '2026-09': 71.6, '2026-10': 68.2}, folk {'2025-01': 82.9, '2025-02': 76.9, '2025-03': 59.6, '2025-04': 71.8, '2025-05': 54.4, '2025-06': 67.3, '2025-07': 57.1, '2025-08': 60.4, '2025-09': 66.2, '2025-10': 65.3, '2025-11': 55.6, '2025-12': 68.8, '2026-01': 60.0, '2026-02': 51.0, '2026-03': 67.1, '2026-04': 47.6, '2026-05': 57.8, '2026-06': 54.2, '2026-07': 51.0, '2026-08': 57.1, '2026-09': 61.5, '2026-10': 53.8}, hardrock {'2025-01': 50.0, '2025-02': 42.3, '2025-03': 50.0, '2025-04': 56.7, '2025-05': 43.6, '2025-06': 44.4, '2025-07': 64.0, '2025-08': 44.4, '2025-09': 58.3, '2025-10': 38.2, '2025-11': 55.2, '2026-01': 48.6, '2026-02': 54.3, '2026-03': 69.0, '2026-04': 54.0, '2026-05': 62.0, '2026-06': 81.1, '2026-07': 36.4, '2026-08': 33.8, '2026-09': 33.3, '2026-10': 35.5}, indiepop {'2025-01': 25.0, '2025-02': 35.6, '2025-03': 35.8, '2025-04': 30.4, '2025-05': 31.7, '2025-06': 37.2, '2025-07': 34.6, '2025-08': 34.4, '2025-09': 32.7, '2025-10': 34.4, '2025-11': 26.7, '2025-12': 4.5, '2026-01': 37.3, '2026-02': 36.6, '2026-03': 42.3, '2026-04': 34.1, '2026-05': 45.5, '2026-06': 35.3, '2026-07': 51.8, '2026-08': 39.5, '2026-09': 31.0, '2026-10': 24.6}, metal {'2025-01': 13.6, '2025-02': 18.9, '2025-03': 21.2, '2025-04': 15.5, '2025-05': 9.8, '2025-06': 18.8, '2025-07': 7.8, '2025-08': 16.2, '2025-09': 17.8, '2025-10': 18.9, '2025-11': 31.6, '2025-12': 34.1, '2026-01': 59.4, '2026-02': 67.0, '2026-03': 66.1, '2026-04': 62.2, '2026-05': 68.1, '2026-06': 59.8, '2026-07': 59.8, '2026-08': 64.3, '2026-09': 57.7, '2026-10': 54.4}, punkgarage {'2025-01': 25.0, '2025-02': 33.3, '2025-03': 25.0, '2025-04': 34.5, '2025-05': 30.6, '2025-06': 20.0, '2025-07': 10.5, '2025-08': 34.3, '2025-09': 22.2, '2025-10': 25.6, '2025-11': 36.8, '2026-01': 51.1, '2026-02': 44.9, '2026-03': 57.8, '2026-04': 47.7, '2026-05': 47.5, '2026-06': 46.8, '2026-07': 62.3, '2026-08': 41.5, '2026-09': 41.2, '2026-10': 29.5}, rock {'2025-01': 25.8, '2025-02': 20.9, '2025-03': 30.0, '2025-04': 37.1, '2025-05': 39.3, '2025-06': 39.0, '2025-07': 36.4, '2025-08': 43.1, '2025-09': 48.2, '2025-10': 37.3, '2025-11': 31.1, '2025-12': 29.6, '2026-01': 44.3, '2026-02': 39.7, '2026-03': 48.1, '2026-04': 41.7, '2026-05': 45.5, '2026-06': 53.8, '2026-07': 50.0, '2026-08': 46.4, '2026-09': 45.3, '2026-10': 34.4}
-    - indiepop 2025-12: 4.5 % (media de la familia 34 %)
-    - metal 2025-01: 13.6 % (media de la familia 38 %)
-    - metal 2025-02: 18.9 % (media de la familia 38 %)
-    - metal 2025-04: 15.5 % (media de la familia 38 %)
-    - metal 2025-05: 9.8 % (media de la familia 38 %)
-- 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 3 ya revisados — 3
+- 🔴 **resenas_por_mes**: % de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media — blues {'2025-01': 80.0, '2025-02': 46.7, '2025-03': 57.1, '2025-04': 57.7, '2025-05': 59.3, '2025-06': 63.0, '2025-07': 68.8, '2025-08': 76.9, '2025-09': 72.7, '2025-10': 70.0, '2025-11': 72.2, '2025-12': 84.2, '2026-01': 80.0, '2026-02': 75.6, '2026-03': 83.3, '2026-04': 54.5, '2026-05': 75.5, '2026-06': 75.7, '2026-07': 79.5, '2026-08': 70.7, '2026-09': 83.3, '2026-10': 66.0}, country {'2025-01': 90.7, '2025-02': 86.6, '2025-03': 85.2, '2025-04': 86.4, '2025-05': 82.1, '2025-06': 88.4, '2025-07': 83.3, '2025-08': 84.7, '2025-09': 85.7, '2025-10': 88.6, '2025-11': 88.1, '2025-12': 91.2, '2026-01': 77.8, '2026-02': 71.2, '2026-03': 76.1, '2026-04': 68.2, '2026-05': 65.6, '2026-06': 64.2, '2026-07': 74.7, '2026-08': 61.5, '2026-09': 71.6, '2026-10': 68.2}, folk {'2025-01': 83.3, '2025-02': 77.4, '2025-03': 60.4, '2025-04': 72.5, '2025-05': 56.7, '2025-06': 67.3, '2025-07': 57.1, '2025-08': 66.7, '2025-09': 68.7, '2025-10': 65.4, '2025-11': 55.3, '2025-12': 64.7, '2026-01': 60.0, '2026-02': 51.0, '2026-03': 67.5, '2026-04': 47.6, '2026-05': 57.8, '2026-06': 54.2, '2026-07': 51.0, '2026-08': 57.1, '2026-09': 61.5, '2026-10': 53.8}, hardrock {'2025-01': 76.9, '2025-02': 53.6, '2025-03': 58.0, '2025-04': 62.9, '2025-05': 50.0, '2025-06': 63.9, '2025-07': 77.1, '2025-08': 60.9, '2025-09': 63.2, '2025-10': 62.2, '2025-11': 62.1, '2026-01': 50.0, '2026-02': 54.3, '2026-03': 69.0, '2026-04': 54.0, '2026-05': 62.0, '2026-06': 81.1, '2026-07': 36.4, '2026-08': 33.8, '2026-09': 33.3, '2026-10': 35.5}, indiepop {'2025-01': 36.4, '2025-02': 41.3, '2025-03': 37.7, '2025-04': 37.7, '2025-05': 40.6, '2025-06': 38.6, '2025-07': 37.0, '2025-08': 35.9, '2025-09': 38.5, '2025-10': 38.2, '2025-11': 30.8, '2025-12': 8.0, '2026-01': 37.3, '2026-02': 37.3, '2026-03': 42.3, '2026-04': 34.1, '2026-05': 45.5, '2026-06': 35.3, '2026-07': 51.8, '2026-08': 39.5, '2026-09': 31.0, '2026-10': 24.6}, metal {'2025-01': 67.0, '2025-02': 59.8, '2025-03': 66.1, '2025-04': 63.2, '2025-05': 60.9, '2025-06': 67.4, '2025-07': 61.9, '2025-08': 65.4, '2025-09': 59.8, '2025-10': 64.1, '2025-11': 64.1, '2025-12': 39.0, '2026-01': 59.4, '2026-02': 68.1, '2026-03': 66.7, '2026-04': 62.2, '2026-05': 68.1, '2026-06': 59.8, '2026-07': 59.8, '2026-08': 64.3, '2026-09': 57.7, '2026-10': 54.4}, punkgarage {'2025-01': 79.2, '2025-02': 56.8, '2025-03': 42.1, '2025-04': 38.9, '2025-05': 67.3, '2025-06': 45.8, '2025-07': 33.3, '2025-08': 47.6, '2025-09': 34.0, '2025-10': 42.0, '2025-11': 46.7, '2025-12': 22.2, '2026-01': 52.2, '2026-02': 46.9, '2026-03': 57.8, '2026-04': 48.5, '2026-05': 47.5, '2026-06': 46.8, '2026-07': 62.3, '2026-08': 41.5, '2026-09': 41.2, '2026-10': 29.5}, rock {'2025-01': 50.0, '2025-02': 44.9, '2025-03': 40.0, '2025-04': 49.3, '2025-05': 45.3, '2025-06': 53.0, '2025-07': 59.3, '2025-08': 46.0, '2025-09': 59.7, '2025-10': 56.5, '2025-11': 40.7, '2025-12': 27.3, '2026-01': 45.2, '2026-02': 39.7, '2026-03': 48.1, '2026-04': 42.2, '2026-05': 45.5, '2026-06': 53.8, '2026-07': 50.0, '2026-08': 46.4, '2026-09': 45.3, '2026-10': 34.4}
+    - indiepop 2025-12: 8.0 % (media de la familia 36 %)
+    - punkgarage 2025-12: 22.2 % (media de la familia 47 %)
+- 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 4 ya revisados — 11
     - Tuk Smith & The Restless Hearts – Troubled Paradise: EP (según la fuente)
     - Parker Barrow – Hold The Mash: EP según MusicBrainz
-    - Scaler – Endlessly: otro género (según MusicBrainz: electronic, electronic)
+    - Armand Hammer & The Alchemist – Mercy: clasificación: fuente mixta y ningún subgénero de la taxonom
+    - Really Big Really Clever – ...huh: clasificación: fuente mixta y ningún subgénero de la taxonom
+    - Ryan Davis & the Roadhouse Band – New Threats From the Soul: clasificación: fuente mixta y ningún subgénero de la taxonom
 - 🟡 **titulos_de_noticia**: títulos con palabras de titular (revisar si son discos) — 6
     - Lucy Liyou – Every Video Without Your Face, Every Sound Without Your Name
     - Various Artists, Ippei Torii, John Fraser & Vasili Igor – Ena: Dream Bbq (Chapter 1) [Original Video Game Soundtrack]
     - Kiss Off – a Special Twangville Playlist, Part 8
     - Black Brunswicker – A Raga Called John (Song of the Day + Documentary)
     - Chestnut Vibes on a Saturday Night – A Boston Playlist
-- 🟡 **mapeo_sin_pendientes**: etiquetas pendientes que dejan discos sin subgénero; ids que no existen — pendientes 1885, en_discos_sin_subgenero 557, ids_invalidos 0
+- 🟡 **mapeo_sin_pendientes**: etiquetas pendientes que dejan discos sin subgénero; ids que no existen — pendientes 3152, en_discos_sin_subgenero 542, ids_invalidos 0
     - < Steohen Braxton
     - A Curious Mind
-    - Brownswood
-    - Bruce Bears
-    - Bruce Lopez
+    - Buthel
+    - Caleb Willitz
+    - Cameron Palmer
 - 🟡 **perdidos_reportados**: 2 de 3 en la web; 1 con causa apuntada — 2
     - Zeitgeist – These Colours: comprobado 2026-12-06: no figura en MusicBrainz ni en Deezer (búsqueda por artista y por título); sin fuente que lo anuncie no se puede añadir
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**103 peticiones** sacadas del chat · cumplidas 85 · pendientes 17 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
+**103 peticiones** sacadas del chat · cumplidas 86 · pendientes 16 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
 
 | Petición | Mensaje | Qué pediste | Estado | Requisitos que faltan |
 |---|---:|---|---|---|
@@ -107,9 +107,8 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q043 | 47 | Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? | 🔴 pendiente | P4 |
 | Q046 | 52 | Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53) | 🔴 pendiente | P4 |
 | Q051 | 57 | Saber cómo entran los discos nuevos cada semana y que no se pierden | 🔴 pendiente | R44 |
-| Q052 | 57 | Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) | 🔴 pendiente | P4, R13 |
+| Q052 | 57 | Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) | 🔴 pendiente | P4 |
 | Q053 | 59 | Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada | 🔴 pendiente | P4 |
-| Q058 | 76 | Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) | 🔴 pendiente | R13 |
 | Q061 | 80 | ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensi | 🔴 pendiente | R44 |
 | Q095 | 143 | ¿Está todo apuntado de verdad en el plan y la agenda? (con capturas: la carga de 2025 a medias y el uso del pl | 🔴 pendiente | N1, N2, N3, N4, N5, N6 |
 | Q096 | 144 | Que el relevo entre sesiones funcione (no quiere cambiar de sesión) y que haya un plan detallado a bajo nivel  | 🔴 pendiente | N7 |
@@ -167,6 +166,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q055 | 67 | Lo valoras tú contra los requisitos, no yo | 🟢 cumplida | — |
 | Q056 | 73 | Mejoras de usabilidad en todas las secciones (listados, velocidad, filtros, detalles) y todos los requisitos e | 🟢 cumplida | — |
 | Q057 | 74 | Todos los años y meses en los filtros y filtros rápidos de fechas | 🟢 cumplida | — |
+| Q058 | 76 | Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) | 🟢 cumplida | — |
 | Q059 | 76 | Enlace a Tidal (¿fijo o búsqueda?) | 🟢 cumplida | — |
 | Q060 | 77 | Enlace de cada canción | 🟢 cumplida | — |
 | Q062 | — | ¿Cómo haces las críticas? Ella Langley – Dandelion es muy famoso y no tiene ninguna (mensaje con capturas) | 🟢 cumplida | — |
@@ -241,7 +241,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R10 | Etiqueta nueva → LLM una sola vez → mapeo_etiquetas.csv | clasificacion | 🟡 aviso |
 | R11 | Nunca crear subgéneros; proponerlos en el informe | clasificacion | 🟢 cumple |
 | R12 | LLM solo con el plan Pro, sin pagar API | procesos | 🟢 cumple |
-| R13 | Clasificación correcta | clasificacion | ⚪ sin datos todavía |
+| R13 | Clasificación correcta | clasificacion | 🟢 cumple |
 | R14 | Verificar cada fuente propuesta | fuentes | 🟢 cumple |
 | R15 | 5 fuentes extra por familia | fuentes | 🟢 cumple |
 | R16 | Usar todas las fuentes posibles | fuentes | 🟢 cumple |
