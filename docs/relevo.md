@@ -1,3 +1,13 @@
+> **7-dic 17:00 — SEPARACIÓN EN PRODUCCIÓN.** `main` solo tiene código (280 ficheros); los datos van en `datos`. La web real
+> (9394 discos) se publicó bien con ese sistema. Queda N1.10: cerrar cuando la carga 47849025649 (incremental, en `datos`, desde las
+> 15:02 UTC) termine en success; al acabar, `datos` tendrá las cifras del pie (N4.21) y la web las mostrará tras la publicación que pide la Action.
+> Siguiente en el orden de `docs/tareas.md`: N0.4, N0.10, N8.2, N0.7, N3.3, N3.4, N3.7, N7.1…
+
+> **7-dic 16:30 — DOS CARRILES HECHOS (N1.1–N1.3, N1.7–N1.9, N1.11):** el código (main + rama de trabajo) ya no guarda los 18 009 ficheros de
+> datos generados; viven en la rama `datos`. Léelo en `docs/arquitectura.md` §0 y en `CLAUDE.md`. En local: `git fetch origin datos &&
+> python -m scraper.ramas superponer`. Falta N1.10 (prueba de humo: la carga 47849025649 está en marcha en `datos` y ya se publicó
+> un cambio de la web a la vez; cuando acabe en success, cerrarla).
+
 > **7-dic 16:00 — N1.1 y N1.2 HECHAS (rama `datos`).** Las cargas de datos (semanal.yml) hacen checkout de `datos`, traen el código de
 > main (`python -m scraper.ramas sincronizar`) y solo suben a `datos`. La web se publica con el código de main + los datos de
 > `datos` (`publicar.yml` → `python -m scraper.ramas superponer`). Lista de «datos generados» = `data/config.yaml` →
@@ -58,3 +68,15 @@ Arreglo (N7.4): el paso usa `timeout 320m` y acepta el código 124; la reanudaci
 ## 7-dic 02:05: la carga se paró sola a los 320 min (como estaba previsto) y guardó la memoria
 Se quedó en MusicBrainz 10100/16703 (7901 consultas hechas, guardadas en la memoria de páginas). No guardó datos nuevos porque la fase «recoger» no terminó.
 Relanzada a las 02:10 con esa memoria: se espera que termine con ~3-4 h más (quedan ~6600 por mirar). Si vuelve a pararse a los 320 min, repetir: cada pasada avanza.
+
+## 7-dic 19:00 — RELEVO (sesión al 90 % de tokens)
+- **Hecho hoy en la web (subido, GitHub lo prueba):** N8.1–N8.5, N4.15, N4.17, N4.18, N4.19, N4.23, N0.6. **Cerradas:** N1.10 (datos en rama `datos`).
+- **En marcha:** carga `completa` 47875607915 (semanal.yml, ref main, escribe a `datos`). Al acabar: comprobar pie con cifras en la web, y hacer N0.14, N0.4, N0.10 (clasificar ~175 etiquetas con aspecto de género en `data/mapeo_etiquetas.csv`, de la rama `datos`), N0.7.
+- **Regla nueva (CLAUDE.md 10):** pruebas completas solo en GitHub; en local solo `node --check` + bloque rápido.
+- **Sin datos, siguen:** N7.1 (X25/X26 robustas), N3.7, N3.5, N4.1/N4.22/N4.7 (código de scraper, efecto tras carga). **Bloqueadas por fuente:** N4.20 (logos reales), N4.11 (destacados de crítica: AllMusic/RYM bloqueados), N0.8 (Americana UK/Louder Than War).
+- **PRIORIDAD 1 de la próxima sesión (N9.1, mensaje 182):** análisis UX/diseño pantalla por pantalla vs referencias y guías de internet (empezar por la ficha de disco). Hoy solo existe la comparativa de FUNCIONES (`data/comparativa_referencias.csv`: 105 capturas, 35 sí/40 parcial/30 no) y la revisión N8.2 contra nuestros requisitos. Falta: diseño, jerarquía, usabilidad, guías de internet. Resultado en `docs/analisis-ux.md`.
+- **Recomendación de modelo (mensaje 183):** N9.1 (análisis UX/diseño, investigación en internet, decidir qué falla) pide una sesión con modelo potente (Opus) y esfuerzo alto; lo mecánico (N0.14, N0.4, N0.10, N0.7, N4.22, tras la carga `completa`) puede ir con Sonnet medio. El cambio de modelo lo hace el usuario en la sesión.
+- **7-dic 19:30 — DECISIÓN DEL USUARIO (mensaje 188):** se sigue con Sonnet en esta sesión; las N9 van la semana que viene; **N9.1 se rehace desde cero** (el borrador de hoy, `docs/analisis-ux.md` y N9.2–N9.6, se borró). No lanzar sesión nueva con Opus.
+- **N4.1 (revisada 7-dic):** `tipo` ya está en el 100 % de los discos pero solo con «álbum» (9.097) y «álbum (directo)» (348). Deezer da `record_type` single/ep solo en 130 discos (118 single, 12 ep): el valor es bajo; la pipeline descarta EP/single con pocas reseñas a propósito (`clasificar.py:181`). Si se quiere EP/single/recopilatorio en la ficha, habrá que decidir si entran en la lista; no hacer sin esa decisión.
+- **N4.1 cerrada (mensaje 191):** el usuario decide que solo entran «álbum» y «álbum en directo»; ya es así (100 % de discos con `tipo`).
+- **7-dic 19:40 — decisión del usuario (mensaje 199):** ya solo se espera a la carga `completa` y se cierran las tareas que dependen de ella (N0.14, N0.4, N0.10, N0.7, N4.22, N4.7 y el pie con cifras). Apuntada N4.26 (exportar/importar Mi música). N9 la semana que viene.

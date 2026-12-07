@@ -67,3 +67,20 @@ def test_superponer_pone_los_datos_de_datos_sobre_main(tmp_path):
     assert res["ok"] and res["ficheros"] == 1
     assert (tmp_path / "data/discos.json").read_text() == "DATOS-NUEVO"
     assert (tmp_path / "scraper/a.py").read_text() == "v2"             # el código sigue siendo el de main
+    assert "data/discos.json" not in _g(r, "diff", "--cached", "--name-only")   # y no se guarda en git (solo en la carpeta)
+
+
+def test_superponer_toma_de_datos_solo_la_previa_de_index(tmp_path):
+    """N8.5: index.html es código de main; solo la previa y la precarga (que dependen de los datos) salen de `datos`."""
+    r = _repo(tmp_path)
+    plantilla = "<html>CODIGO-{v}<!-- previa:inicio -->{p}<!-- previa:fin --><!-- precarga:inicio -->{c}<!-- precarga:fin --></html>"
+    _g(r, "checkout", "-q", "datos")
+    (tmp_path / "site").mkdir(exist_ok=True)
+    (tmp_path / "site/index.html").write_text(plantilla.format(v="VIEJO", p="NUEVA", c="NUEVA2"))
+    _g(r, "add", "-A"); _g(r, "commit", "-qm", "index datos")
+    _g(r, "checkout", "-q", "main")
+    (tmp_path / "site").mkdir(exist_ok=True)
+    (tmp_path / "site/index.html").write_text(plantilla.format(v="NUEVO", p="vieja", c="vieja2"))
+    res = ramas.superponer(r, ["data/*.json"], origen="datos")
+    assert res["index"] is True
+    assert (tmp_path / "site/index.html").read_text() == plantilla.format(v="NUEVO", p="NUEVA", c="NUEVA2")

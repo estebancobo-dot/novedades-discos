@@ -22,9 +22,9 @@ from .config import RAIZ, cargar_config
 RAMA_DATOS = "datos"
 
 
-# Lo que nunca se trae de main a `datos`: los workflows (con el token de una Action no se pueden subir cambios en ellos) y
-# lo que ya es del propio entorno de git.
-NO_SINCRONIZAR = [".github/*", ".git/*"]
+# Lo que nunca se trae de main a `datos`: los workflows (con el token de una Action no se pueden subir cambios en ellos),
+# el .gitignore (en `datos` se guardan justo los datos generados que main ignora) y lo del propio entorno de git.
+NO_SINCRONIZAR = [".github/*", ".git/*", ".gitignore"]      # `datos` tiene su propio .gitignore: guarda lo que main ignora
 
 
 def _git(*args: str, raiz: str | None = None) -> str | None:
@@ -40,11 +40,13 @@ def es_generado(ruta: str, patrones: list[str]) -> bool:
     return any(fnmatch.fnmatch(ruta, p) for p in patrones)
 
 
-def _pathspec(raiz: str, ref: str, rutas: list[str]) -> bool:
-    """git checkout <ref> -- <rutas> (sin límite de argumentos: las rutas van por la entrada estándar)."""
+def _pathspec(raiz: str, ref: str, rutas: list[str], solo_carpeta: bool = False) -> bool:
+    """Trae las rutas de `ref` (sin límite de argumentos: van por la entrada estándar). Con solo_carpeta no toca el
+    índice de git (los ficheros quedan sin guardar: así el código no los versiona por error)."""
     if not rutas:
         return True
-    r = subprocess.run(["git", "checkout", ref, "--pathspec-from-file=-", "--pathspec-file-nul"], cwd=raiz,
+    orden = (["git", "restore", f"--source={ref}", "--worktree"] if solo_carpeta else ["git", "checkout", ref])
+    r = subprocess.run([*orden, "--pathspec-from-file=-", "--pathspec-file-nul"], cwd=raiz,
                        input="\0".join(rutas), capture_output=True, text=True)
     return r.returncode == 0
 
@@ -72,8 +74,32 @@ def superponer(raiz: str, patrones: list[str], origen: str = "origin/datos") -> 
     sustituidos). No hace commit: solo prepara la carpeta que se publica."""
     en_origen = [r for r in (_git("ls-tree", "-r", "--name-only", origen, raiz=raiz) or "").split("\n") if r]
     generados = [r for r in en_origen if es_generado(r, patrones)]
-    ok = _pathspec(raiz, origen, generados)
-    return {"ok": ok, "ficheros": len(generados)}
+    ok = _pathspec(raiz, origen, generados, solo_carpeta=True)
+    return {"ok": ok, "ficheros": len(generados), "index": _regiones_de_index(raiz, origen)}
+
+
+# site/index.html es código (lo edita la sesión) pero `scraper.web` escribe en él trozos que dependen de los datos:
+# la previa de las primeras tarjetas y la precarga de portadas. Se toman de `datos`; el resto del archivo es el de main.
+_REGIONES_INDEX = ("previa", "precarga")
+
+
+def _regiones_de_index(raiz: str, origen: str) -> bool:
+    ruta = os.path.join(raiz, "site", "index.html")
+    de_datos = _git("show", f"{origen}:site/index.html", raiz=raiz)
+    if de_datos is None or not os.path.exists(ruta):
+        return False
+    with open(ruta, encoding="utf-8") as f:
+        html = f.read()
+    nuevo = html
+    for r in _REGIONES_INDEX:
+        rx = re.compile(rf"<!-- {r}:inicio -->.*?<!-- {r}:fin -->", re.S)
+        m = rx.search(de_datos)
+        if m and rx.search(nuevo):
+            nuevo = rx.sub(lambda _: m.group(0), nuevo, count=1)
+    if nuevo != html:
+        with open(ruta, "w", encoding="utf-8") as f:
+            f.write(nuevo)
+    return nuevo != html
 
 
 def ficheros_de_datos(rama: str = RAMA_DATOS) -> list[str] | None:

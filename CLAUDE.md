@@ -18,6 +18,11 @@ corta (límite de tokens, de sesión o semanal).
 | Estudio del estado del arte (repetible) | `docs/estado-del-arte/README.md`, `estudio/` |
 | Arquitectura | `docs/arquitectura.md` |
 
+> **Dos carriles (7-dic-2026, `docs/arquitectura.md` §0):** el código vive en `main` y los datos que escribe la máquina en la rama `datos`.
+> Los ficheros de `docs/estado.md`, `docs/validacion.md`, `docs/informe.md` y `docs/auditoria-mensajes.md`, `data/*.json` y `site/data` **no están
+> en `main`**: están en `datos`. Para tenerlos en local: `git fetch origin datos && python -m scraper.ramas superponer`. Nunca subir datos a
+> `main` ni a la rama de trabajo (lo comprueba `tests/test_separacion_codigo_datos.py`); las cargas largas suben solo a `datos`.
+
 ## Cómo se trabaja
 
 1. Lee `docs/progreso.md` y sigue con el "Siguiente paso".
@@ -49,6 +54,8 @@ corta (límite de tokens, de sesión o semanal).
    `docs/progreso.md` y `docs/estado.md`); pasos grandes y pocos; nada de esperar ni de vigilar procesos desde la sesión;
    no guardar en git cada pocos minutos las cachés que escribe un proceso en marcha (se guardan al terminar).
    Si se agota el límite de 5 horas, la sesión no sigue sola: decirlo al usuario antes de que pase.
+
+10. **Las pruebas completas se ejecutan en GitHub, no en la sesión** (7-dic-2026, mensaje 172): `Pruebas` (python y navegador, en paralelo, unos 5 min) corre al subir la rama y la puerta de `publicar-rama.yml` protege `main`. En la sesión solo: `node --check`, una prueba rápida del cambio concreto (un bloque, no `web.mjs` entero) y `python -m scraper.tareas`/`validar` si hace falta. Nunca repetir la prueba completa en local ni esperarla; se sube y se mira el resultado en GitHub.
 
 ## Reglas del usuario (obligatorias)
 

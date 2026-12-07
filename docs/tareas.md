@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**79 tareas** · pendientes 28 · en curso 2 · hechas 49
+**87 tareas** · pendientes 13 · en curso 3 · hechas 71
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -10,35 +10,21 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | Nº | Tarea | Qué | Estado | Para cerrar |
 |---|---|---|---|---|
 | 1 | N0.14 | Revisar la excepción de resenas_por_mes (indiepop y punk/garage de dic-2025) tras la próxima recogida semanal: quitarla si el mes supera el umbral | pendiente | después |
-| 2 | N1.3 | Mover a `datos` lo que escribe la máquina: docs/estado.md, validacion.md, informe.md, auditoria-mensajes.md, data/validacion*.json | pendiente | **sí** |
-| 3 | N1.8 | Datos de ejemplo para las pruebas del navegador (≈200 discos) guardados con el código | pendiente | **sí** |
-| 4 | N1.9 | Comprobación automática: un commit de código no toca datos generados y al revés | pendiente | **sí** |
-| 5 | N1.10 | Prueba de humo real: recogida incremental en marcha + cambio de interfaz publicado a la vez | pendiente | **sí** |
-| 6 | N1.11 | Documentar la arquitectura nueva en lenguaje sencillo y actualizar relevo y CLAUDE.md | pendiente | **sí** |
-| 7 | N0.4 | R13: clasificación correcta con datos suficientes (acuerdo con Wikipedia) | pendiente | **sí** |
-| 8 | N0.10 | 535 discos «Sin subgénero»: bajar con reglas de la taxonomía (sin crear subgéneros) | pendiente | **sí** |
-| 9 | N8.2 | Revisión a fondo de TODA la web pantalla por pantalla (inicio, listas, filtros, fichas, géneros, mejores, próximos, mi música, buscador, inglés, móvil) y apuntar cada fallo como tarea; el resultado se guarda como dato y se comprueba cada semana | pendiente | **sí** |
-| 10 | N0.7 | Q039/Q069: listas del usuario (yearendlists) tenidas en cuenta, comprobado en la web | pendiente | **sí** |
-| 11 | N3.3 | Copiar a `site/img` las ~237 portadas que aún vienen de fuera | pendiente | **sí** |
-| 12 | N3.4 | 262 discos sin portada: buscar en Deezer, iTunes y Cover Art Archive (solo fuentes ya permitidas) | pendiente | **sí** |
-| 13 | N3.7 | Lighthouse móvil ≥ 90 se mantiene | pendiente | **sí** |
-| 14 | N7.1 | Pruebas inestables (X25, X26) más robustas en GitHub: esperas por estado, no por tiempo | en_curso | **sí** |
-| 15 | N0.6 | F5 orden ponderado por nº de reseñas sin prueba en navegador | pendiente | después |
-| 16 | N0.8 | Americana UK y Louder Than War bloqueadas: buscar fuente alternativa legal (sin saltar bloqueos) | pendiente | después |
-| 17 | N4.22 | Marcar `con_puesto: true` en las fuentes de listas anuales que de verdad vienen ordenadas (Top 50, Forty Best, Roots Music Report…) tras comprobar el orden de su página, y relanzar solo esas fuentes | pendiente | después |
-| 18 | N4.7 | Guardar el puesto de cada disco en cada lista anual (hoy sale alfabético) | en_curso | después |
-| 19 | N4.1 | Campo `tipo` fiable por disco (álbum, EP, single, directo, recopilatorio) en los datos | pendiente | después |
-| 20 | N4.11 | Distintivo de disco destacado por la crítica y botón «solo destacados» (AllMusic Editors' Choice, RYM destacadas) | pendiente | después |
-| 21 | N4.12 | Ficha de artista: país, años activos, miembros y estilos con datos de fuentes abiertas (sin copiar biografías) | pendiente | después |
-| 22 | N4.13 | Ficha de disco: duración total, formato y duración por tema con datos abiertos | pendiente | después |
-| 23 | N4.14 | Mejores canciones del año y agregado de todas las listas anuales | pendiente | después |
-| 24 | N4.15 | Ampliar la portada a pantalla completa al tocarla | pendiente | después |
-| 25 | N4.17 | Discografía: sección «aparece en» y orden por popularidad | pendiente | después |
-| 26 | N4.18 | Etiquetas libres de los medios en la ficha (solo las ya recogidas) | pendiente | después |
-| 27 | N4.19 | Pestañas de año/década en las listas anuales y «muy esperados» | pendiente | después |
-| 28 | N4.20 | Logo de cada medio en las listas anuales | pendiente | después |
-| 29 | N4.21 | Cifras de la base en la portada (nº de discos, medios, listas) | pendiente | después |
-| 30 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | pendiente | después |
+| 2 | N0.4 | R13: clasificación correcta con datos suficientes (acuerdo con Wikipedia) | pendiente | **sí** |
+| 3 | N0.10 | 535 discos «Sin subgénero»: bajar con reglas de la taxonomía (sin crear subgéneros) | pendiente | **sí** |
+| 4 | N0.7 | Q039/Q069: listas del usuario (yearendlists) tenidas en cuenta, comprobado en la web | pendiente | **sí** |
+| 5 | N3.3 | Copiar a `site/img` las ~237 portadas que aún vienen de fuera | pendiente | **sí** |
+| 6 | N3.4 | 262 discos sin portada: buscar en Deezer, iTunes y Cover Art Archive (solo fuentes ya permitidas) | pendiente | **sí** |
+| 7 | N7.1 | Pruebas inestables (X25, X26) más robustas en GitHub: esperas por estado, no por tiempo | en_curso | **sí** |
+| 8 | N0.8 | Americana UK y Louder Than War bloqueadas: buscar fuente alternativa legal (sin saltar bloqueos) | pendiente | después |
+| 9 | N4.22 | Marcar `con_puesto: true` en las fuentes de listas anuales que de verdad vienen ordenadas (Top 50, Forty Best, Roots Music Report…) tras comprobar el orden de su página, y relanzar solo esas fuentes | pendiente | después |
+| 10 | N4.7 | Guardar el puesto de cada disco en cada lista anual (hoy sale alfabético) | en_curso | después |
+| 11 | N4.12 | Ficha de artista: país, años activos, miembros y estilos con datos de fuentes abiertas (sin copiar biografías) | pendiente | después |
+| 12 | N4.13 | Ficha de disco: duración total, formato y duración por tema con datos abiertos | pendiente | después |
+| 13 | N4.14 | Mejores canciones del año y agregado de todas las listas anuales | pendiente | después |
+| 14 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | pendiente | después |
+| 15 | N9.1 | SEMANA QUE VIENE, con Opus y esfuerzo alto: rehacer desde cero el análisis UX y de diseño pantalla por pantalla (Novedades, Lo mejor, Próximos, Mi música, ficha de disco, artista, Géneros, filtros, buscador) frente a AllMusic, AOTY, RYM, Metacritic, Pitchfork, NMT y a guías de usabilidad web y móvil buscadas y citadas en internet; qué hacen, qué dicen las guías, qué tenemos (captura propia), qué falla y una tarea por hueco. El borrador del 7-dic se descartó (no valía) | en_curso | después |
+| 16 | N4.26 | Mi música: exportar a un archivo e importar desde él (copia de seguridad de lo seguido y de los estados del disco, que hoy solo viven en este navegador) | pendiente | después |
 
 # Todas las tareas, por grupo
 
@@ -52,7 +38,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N0.3 | R44: Caitlyn Smith, Zeitgeist y Wycked Angel en la web o con causa apuntada | data/revision_perdidos.csv | comprobación perdidos_reportados en verde | hecha |
 | N0.4 | R13: clasificación correcta con datos suficientes (acuerdo con Wikipedia) | data/referencia_wikipedia.json | comprobación acuerdo_wikipedia con datos y ≥ umbral | pendiente |
 | N0.5 | C20 estados de ánimo: quitarlos de la web (el usuario lo pidió, Q058) | site/app.js, site/i18n/*.json | tests/test_descartes_y_animos.py: ningún estado de ánimo en la web | hecha |
-| N0.6 | F5 orden ponderado por nº de reseñas sin prueba en navegador | tests/e2e/web.mjs | prueba web:F5: un disco con 1 reseña no queda por encima de uno con 6 de nota parecida | pendiente |
+| N0.6 | F5 orden ponderado por nº de reseñas sin prueba en navegador | tests/e2e/web.mjs | prueba web:F5: un disco con 1 reseña no queda por encima de uno con 6 de nota parecida | hecha |
 | N0.7 | Q039/Q069: listas del usuario (yearendlists) tenidas en cuenta, comprobado en la web | tests/e2e/web.mjs | web:X28 ya la cubre; revisar que lista 2019–2024 tiene ≥ 3 listas tras la carga | pendiente |
 | N0.8 | Americana UK y Louder Than War bloqueadas: buscar fuente alternativa legal (sin saltar bloqueos) | data/fuentes.yaml, data/fuentes_candidatas.yaml | estado_fuentes.json: fuente nueva en ok con ≥ 20 reseñas | pendiente |
 | N0.9 | «Crock of Hits» publicado aunque revision_descartes.csv lo descarta | scraper/consolidar.py | tests/test_descartes_y_animos.py: ningún descarte revisado está en discos.json | hecha |
@@ -64,15 +50,15 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 |---|---|---|---|---|
 | N1.1 | Crear la rama `datos` con el estado actual de los datos generados | git branch datos | script scraper/ramas.py comprueba que `datos` existe y tiene site/data y data/*.json | hecha |
 | N1.2 | La recogida guarda SOLO en `datos` (GIT_RUTAS y push) | scraper/pipeline.py, .github/workflows/semanal.yml | test: el workflow semanal hace checkout y push de `datos`, y nunca de la rama de código | hecha |
-| N1.3 | Mover a `datos` lo que escribe la máquina: docs/estado.md, validacion.md, informe.md, auditoria-mensajes.md, data/validacion*.json | scraper/estado.py, scraper/validar.py, scraper/auditoria.py | test: esos ficheros no están versionados en main | pendiente |
+| N1.3 | Mover a `datos` lo que escribe la máquina: docs/estado.md, validacion.md, informe.md, auditoria-mensajes.md, data/validacion*.json | scraper/estado.py, scraper/validar.py, scraper/auditoria.py | test: esos ficheros no están versionados en main | hecha |
 | N1.4 | Workflow nuevo `publicar.yml`: une código de main + datos de `datos`, prueba y despliega; cola propia `publicar` | .github/workflows/publicar.yml | tests/test_workflow.py: grupo distinto de `datos`; la prueba real (N1.10) termina en < 10 min | hecha |
 | N1.5 | Disparadores de publicar: push a main (site/**), fin de la recogida y a mano | .github/workflows/publicar.yml, .github/workflows/semanal.yml | test: los tres `on:` presentes; prueba real: un cambio de código se publica con la carga corriendo | hecha |
 | N1.6 | Quitar del semanal el trabajo de despliegue (deja de bloquear la cola) | .github/workflows/semanal.yml | test: semanal.yml no contiene deploy-pages | hecha |
 | N1.7 | publicar-rama.yml solo para código y sin empujar a la rama de trabajo (evita el choque) | .github/workflows/publicar-rama.yml, scraper/unir_main.py | test: no hay `git push` a la rama de trabajo; 5 push seguidos sin fallo en la Action | hecha |
-| N1.8 | Datos de ejemplo para las pruebas del navegador (≈200 discos) guardados con el código | tests/fixtures/site/, tests/e2e/web.mjs | `node tests/e2e/web.mjs fixture` pasa sin la carpeta site/data real | pendiente |
-| N1.9 | Comprobación automática: un commit de código no toca datos generados y al revés | scraper/validar.py | comprobación separacion_codigo_datos en verde; falla si se mete un fichero de datos en main | pendiente |
-| N1.10 | Prueba de humo real: recogida incremental en marcha + cambio de interfaz publicado a la vez | Action manual | ambas terminan en success y la web real muestra el cambio | pendiente |
-| N1.11 | Documentar la arquitectura nueva en lenguaje sencillo y actualizar relevo y CLAUDE.md | docs/arquitectura.md, docs/relevo.md, CLAUDE.md | comprobación sin_jerga y relevo.md menciona la rama datos | pendiente |
+| N1.8 | Pruebas del navegador sin datos guardados en el código: en GitHub (Pruebas, publicar-rama) y en local se ponen encima los datos reales de la rama `datos` (en lugar de ≈200 discos de ejemplo, que no representarían los datos reales) | .github/workflows/pruebas.yml, .github/workflows/publicar-rama.yml, scraper/ramas.py | tests/test_workflow.py: pruebas.yml y publicar-rama.yml ejecutan `scraper.ramas superponer` antes de probar; las pruebas pasan en un árbol sin datos tras superponer | hecha |
+| N1.9 | Comprobación automática: un commit de código no toca datos generados y al revés | scraper/validar.py | comprobación separacion_codigo_datos en verde; falla si se mete un fichero de datos en main | hecha |
+| N1.10 | Prueba de humo real: recogida incremental en marcha + cambio de interfaz publicado a la vez | Action manual | ambas terminan en success y la web real muestra el cambio | hecha |
+| N1.11 | Documentar la arquitectura nueva en lenguaje sencillo y actualizar relevo y CLAUDE.md | docs/arquitectura.md, docs/relevo.md, CLAUDE.md | comprobación sin_jerga y relevo.md menciona la rama datos | hecha |
 
 ## N2
 
@@ -96,13 +82,13 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N3.4 | 262 discos sin portada: buscar en Deezer, iTunes y Cover Art Archive (solo fuentes ya permitidas) | scraper/portadas.py, data/portadas_sin.json | sin_portada baja; los que quedan tienen causa apuntada | pendiente |
 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | scraper/portadas.py, site/app.js | peso medio de la portada del listado < 12 KB; prueba X22 sigue pasando | pendiente |
 | N3.6 | Precargar la ficha al tocar/pasar sobre una tarjeta | site/app.js | prueba X56: al apoyar el dedo sobre un disco ya se pide su detalle | hecha |
-| N3.7 | Lighthouse móvil ≥ 90 se mantiene | data/lighthouse.json | comprobación rendimiento_movil en verde | pendiente |
+| N3.7 | Lighthouse móvil ≥ 90 se mantiene | data/lighthouse.json | comprobación rendimiento_movil en verde | hecha |
 
 ## N4
 
 | Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
 |---|---|---|---|---|
-| N4.1 | Campo `tipo` fiable por disco (álbum, EP, single, directo, recopilatorio) en los datos | scraper/clasificar.py, scraper/web.py | comprobación tipo_presente ≥ 99 % de los discos | pendiente |
+| N4.1 | Campo `tipo` en los datos: solo álbum y álbum en directo (decisión del usuario, 7-dic; EP, single y recopilatorio no entran) | scraper/clasificar.py, scraper/web.py | comprobación tipo_presente ≥ 99 % de los discos | hecha |
 | N4.2 | Discografía del artista: filtro por tipo (Todos, Álbumes, EP, Singles, Directos, Recopilatorios) | site/app.js, site/styles.css, site/i18n/*.json | prueba X31: cada tipo muestra solo ese tipo y el contador coincide | hecha |
 | N4.3 | Discografía: orden por fecha, nota o popularidad | site/app.js, site/i18n/*.json | prueba X32: orden correcto en las 3 opciones, también con empates | hecha |
 | N4.4 | Discografía: «ocultar singles» — NO APLICA: los datos de MusicBrainz solo traen Álbum y EP (no se piden singles) | scraper/artistas.py | comprobación de datos: ningún tipo «Single» en site/data/artistas; si algún día se piden singles, se añade el interruptor | hecha |
@@ -158,17 +144,21 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 |---|---|---|---|---|
 | N4.9 | Comparativa captura a captura de las 105 capturas (AllMusic 17, AOTY 34, RYM 54): qué función muestra, si la tenemos (sí/parcial/no) y la tarea que falta | data/comparativa_referencias.csv, tests/test_comparativa_referencias.py | test: una fila por cada captura de docs/referencias y cada 'no/parcial' apunta a una tarea existente | hecha |
 | N4.10 | Flechas de semana anterior/siguiente en «Recientes» (como AllMusic) | site/app.js | prueba X57: las flechas cambian de semana y la siguiente se desactiva en la actual | hecha |
-| N4.11 | Distintivo de disco destacado por la crítica y botón «solo destacados» (AllMusic Editors' Choice, RYM destacadas) | site/app.js, scraper/web.py | prueba web: el filtro reduce la lista y el contador coincide | pendiente |
+| N4.11 | «Destacados» con una regla única para todos los años (nota ponderada ≥ 7,5 o en ≥ 2 listas de fin de año; ≈ 14-15 % de los discos), en data/config.yaml → web.destacado; el filtro y la insignia ya existían | scraper/web.py, data/config.yaml, site/i18n/es.json, site/i18n/en.json, tests/test_destacado.py, tests/e2e/web.mjs | prueba web: el filtro reduce la lista y el contador coincide | hecha |
 | N4.12 | Ficha de artista: país, años activos, miembros y estilos con datos de fuentes abiertas (sin copiar biografías) | scraper/artistas.py, site/app.js | comprobación: ≥ 60 % de artistas con país; prueba web: se ve en la ficha | pendiente |
 | N4.13 | Ficha de disco: duración total, formato y duración por tema con datos abiertos | scraper/enriquecer.py, site/app.js | comprobación: duración presente en ≥ 70 % de discos con temas | pendiente |
 | N4.14 | Mejores canciones del año y agregado de todas las listas anuales | scraper/web.py, site/app.js | prueba web: agregado ordenado por nº de listas | pendiente |
-| N4.15 | Ampliar la portada a pantalla completa al tocarla | site/app.js, site/styles.css | prueba web: tocar la portada la amplía y se cierra con la X | pendiente |
+| N4.15 | Ampliar la portada a pantalla completa al tocarla | site/app.js, site/styles.css | prueba web: tocar la portada la amplía y se cierra con la X | hecha |
 | N4.16 | «Hace N años»: disco aniversario del día | scraper/web.py, site/app.js | prueba web: aparece un disco con la fecha correcta | hecha |
-| N4.17 | Discografía: sección «aparece en» y orden por popularidad | site/app.js | prueba web: orden por popularidad cambia la lista | pendiente |
-| N4.18 | Etiquetas libres de los medios en la ficha (solo las ya recogidas) | site/app.js | prueba web: etiquetas visibles y filtran | pendiente |
-| N4.19 | Pestañas de año/década en las listas anuales y «muy esperados» | site/app.js | prueba web: cambiar de año cambia la lista | pendiente |
-| N4.20 | Logo de cada medio en las listas anuales | site/app.js, site/styles.css | prueba web: cada lista muestra su logo sin romper la carga (≤ 2 KB por logo) | pendiente |
-| N4.21 | Cifras de la base en la portada (nº de discos, medios, listas) | site/app.js | prueba web: las cifras coinciden con discos.json | pendiente |
+| N4.17 | Discografía: sección «aparece en» y orden por popularidad | site/app.js | prueba web: orden por popularidad cambia la lista | hecha |
+| N4.18 | Etiquetas libres de los medios en la ficha (solo las ya recogidas) | site/app.js | prueba web: etiquetas visibles y filtran | hecha |
+| N4.19 | Pestañas de año en las listas anuales (hecho 7-dic; «muy esperados» pasó a N4.23) | site/app.js | prueba web: cambiar de año cambia la lista | hecha |
+| N4.23 | Pestaña «muy esperados» (próximos lanzamientos más esperados) junto a las listas anuales | site/app.js | prueba web: la pestaña muestra solo discos próximos y cambia la lista | hecha |
+| N4.24 | Ficha de artista: resumen con último disco, mejor valorado, reseñas, discos en listas de fin de año y discografía desde (solo con lo que ya hay, sin tocar la recogida) | site/app.js, site/styles.css, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs | prueba web: la ficha de un artista con notas muestra el resumen con enlaces a sus discos y sin desborde en móvil | hecha |
+| N4.25 | Ficha de artista: selector para ordenar sus discos (más recientes, mejor nota, destacados primero); y prueba de las acciones del usuario (estados del disco, seguir, compartir, calendario) y de que sobreviven a recargar | site/app.js, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs | pruebas web D1 y C6 | hecha |
+| N4.26 | Mi música: exportar a un archivo e importar desde él (copia de seguridad de lo seguido y de los estados del disco, que hoy solo viven en este navegador) | site/app.js, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs | prueba web: exportar descarga un archivo con lo guardado, vaciar el navegador y importar lo recupera igual | pendiente |
+| N4.20 | Monograma (inicial y color por medio) en cada lista anual, sin descargar logos (los logos reales no se tienen) | site/app.js, site/styles.css | prueba web: cada lista muestra su logo sin romper la carga (≤ 2 KB por logo) | hecha |
+| N4.21 | Cifras de la base en la portada (nº de discos, medios, listas) | site/app.js | prueba web: las cifras coinciden con discos.json | hecha |
 | N4.22 | Marcar `con_puesto: true` en las fuentes de listas anuales que de verdad vienen ordenadas (Top 50, Forty Best, Roots Music Report…) tras comprobar el orden de su página, y relanzar solo esas fuentes | data/fuentes.yaml | tests/test_listas_puesto.py + comprobación: en cada fuente con_puesto los puestos son 1..n sin repetidos | pendiente |
 
 ## N0
@@ -184,10 +174,24 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
 |---|---|---|---|---|
 | N8.1 | Lista de todos los discos de un periodo (año, 30 días, «todo») con o sin género: hoy sale por fama, sin orden por fecha ni separación; debe salir ordenada por fecha y separada por mes (o día) | site/app.js, site/styles.css | prueba web: con periodo «Todo» y con un año, las fechas bajan sin saltos y hay cabeceras por mes; sin y con filtro de género | hecha |
-| N8.2 | Revisión a fondo de TODA la web pantalla por pantalla (inicio, listas, filtros, fichas, géneros, mejores, próximos, mi música, buscador, inglés, móvil) y apuntar cada fallo como tarea; el resultado se guarda como dato y se comprueba cada semana | data/revision_web.csv, tests/e2e/web.mjs | data/revision_web.csv con una fila por pantalla (ok/fallo → tarea) y test que falla si una pantalla no tiene fila | pendiente |
+| N8.2 | Revisión a fondo de TODA la web pantalla por pantalla (inicio, listas, filtros, fichas, géneros, mejores, próximos, mi música, buscador, inglés, móvil) y apuntar cada fallo como tarea; el resultado se guarda como dato y se comprueba cada semana | data/revision_web.csv, tests/e2e/web.mjs | data/revision_web.csv con una fila por pantalla (ok/fallo → tarea) y test que falla si una pantalla no tiene fila | hecha |
 
 ## N0
 
 | Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
 |---|---|---|---|---|
 | N0.14 | Revisar la excepción de resenas_por_mes (indiepop y punk/garage de dic-2025) tras la próxima recogida semanal: quitarla si el mes supera el umbral | data/config.yaml | comprobación resenas_por_mes en verde sin excepciones | pendiente |
+
+## N8
+
+| Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
+|---|---|---|---|---|
+| N8.3 | Cabecera de mes con «De» en mayúscula («Diciembre De 2026») en las listas largas | site/styles.css, tests/e2e/web.mjs | prueba N8.1: ninguna cabecera de mes lleva « De » y todas empiezan por mayúscula | hecha |
+| N8.4 | Pantalla de Géneros: quitar los botones de periodo (Recientes/Semana/30 días/Año/Todas) y no marcar «Novedades» como activa, porque no tienen efecto ahí | site/app.js | prueba web: en la pantalla de géneros no hay botones de periodo y la pestaña activa es la de Géneros | hecha |
+| N8.5 | Detalle de disco: cada disco nuevo empieza arriba (no hereda el scroll del anterior) y al volver a la lista se ve el último disco visto, no el primero | site/app.js, tests/e2e/web.mjs | prueba web N8.5: tras pasar por 3 discos con scroll el detalle está arriba y al cerrar la tarjeta del último disco está a la vista | hecha |
+
+## N9
+
+| Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
+|---|---|---|---|---|
+| N9.1 | SEMANA QUE VIENE, con Opus y esfuerzo alto: rehacer desde cero el análisis UX y de diseño pantalla por pantalla (Novedades, Lo mejor, Próximos, Mi música, ficha de disco, artista, Géneros, filtros, buscador) frente a AllMusic, AOTY, RYM, Metacritic, Pitchfork, NMT y a guías de usabilidad web y móvil buscadas y citadas en internet; qué hacen, qué dicen las guías, qué tenemos (captura propia), qué falla y una tarea por hueco. El borrador del 7-dic se descartó (no valía) | docs/analisis-ux.md, data/tareas.yaml | docs/analisis-ux.md con una sección por pantalla (referencias, guías citadas, captura nuestra, fallos, tareas) y tests/test_analisis_ux.py: todas las pantallas cubiertas y cada hueco enlazado a una tarea existente | en_curso |

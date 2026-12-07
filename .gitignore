@@ -8,3 +8,20 @@ data/etiquetas_pendientes.json
 data/respuestas_llm.json
 .coverage
 .coverage.*
+
+# --- Datos generados (N1.3, 7-dic): viven en la rama `datos`, no en el código (main y la rama de trabajo no los guardan) ---
+# Para trabajar en local con datos reales:  git fetch origin datos && python -m scraper.ramas superponer
+# (la rama `datos` mantiene su propio .gitignore, sin estas líneas: scraper/ramas.py no lo sincroniza)
+/data/*.json
+/data/cache/
+/data/mapeo_etiquetas.csv
+/site/data/
+/site/d/
+/site/img/
+/site/rss/
+/site/cal/
+/docs/estado.md
+/docs/validacion.md
+/docs/informe.md
+/docs/auditoria-mensajes.md
+/docs/capturas/

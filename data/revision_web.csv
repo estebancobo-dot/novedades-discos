@@ -1,0 +1,15 @@
+pantalla,descripcion,resultado,hallazgo,tarea
+inicio,Portada: esta semana,ok,sin fallos visibles en móvil ni escritorio,
+todo,Lista de todos los discos (todas las fechas),fallo,«Diciembre De 2026»: el CSS ponía mayúscula a «De»,N8.3
+anio,Lista del año,fallo,lo mismo que «todo» (misma cabecera de mes),N8.3
+genero,Un género en todas las fechas,fallo,lo mismo que «todo» (misma cabecera de mes),N8.3
+filtros,Hoja de filtros abierta,ok,sin fallos visibles,
+mejores,Lo mejor del año,ok,sin fallos visibles,
+proximos,Calendario / próximos,ok,sin fallos visibles,
+generos,Pantalla de géneros,fallo,enseña los botones Recientes/Semana/30 días/Año/Todas que no tienen efecto aquí,N8.4
+buscar,Búsqueda de un artista,ok,sin fallos visibles,
+ficha,Ficha de un disco,ok,sin fallos visibles,
+artista,Página de un artista,ok,sin fallos visibles,
+milista,Mi lista (vacía),ok,sin fallos visibles,
+inicio_en,Portada en inglés,ok,sin fallos visibles,
+ficha_en,Ficha en inglés,ok,sin fallos visibles,
