@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**84 tareas** · pendientes 15 · en curso 3 · hechas 66
+**84 tareas** · pendientes 14 · en curso 3 · hechas 67
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -19,14 +19,13 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 8 | N0.8 | Americana UK y Louder Than War bloqueadas: buscar fuente alternativa legal (sin saltar bloqueos) | pendiente | después |
 | 9 | N4.22 | Marcar `con_puesto: true` en las fuentes de listas anuales que de verdad vienen ordenadas (Top 50, Forty Best, Roots Music Report…) tras comprobar el orden de su página, y relanzar solo esas fuentes | pendiente | después |
 | 10 | N4.7 | Guardar el puesto de cada disco en cada lista anual (hoy sale alfabético) | en_curso | después |
-| 11 | N4.1 | Campo `tipo` fiable por disco (álbum, EP, single, directo, recopilatorio) en los datos | pendiente | después |
-| 12 | N4.11 | Distintivo de disco destacado por la crítica y botón «solo destacados» (AllMusic Editors' Choice, RYM destacadas) | pendiente | después |
-| 13 | N4.12 | Ficha de artista: país, años activos, miembros y estilos con datos de fuentes abiertas (sin copiar biografías) | pendiente | después |
-| 14 | N4.13 | Ficha de disco: duración total, formato y duración por tema con datos abiertos | pendiente | después |
-| 15 | N4.14 | Mejores canciones del año y agregado de todas las listas anuales | pendiente | después |
-| 16 | N4.20 | Logo de cada medio en las listas anuales | pendiente | después |
-| 17 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | pendiente | después |
-| 18 | N9.1 | SEMANA QUE VIENE, con Opus y esfuerzo alto: rehacer desde cero el análisis UX y de diseño pantalla por pantalla (Novedades, Lo mejor, Próximos, Mi música, ficha de disco, artista, Géneros, filtros, buscador) frente a AllMusic, AOTY, RYM, Metacritic, Pitchfork, NMT y a guías de usabilidad web y móvil buscadas y citadas en internet; qué hacen, qué dicen las guías, qué tenemos (captura propia), qué falla y una tarea por hueco. El borrador del 7-dic se descartó (no valía) | en_curso | después |
+| 11 | N4.11 | Distintivo de disco destacado por la crítica y botón «solo destacados» (AllMusic Editors' Choice, RYM destacadas) | pendiente | después |
+| 12 | N4.12 | Ficha de artista: país, años activos, miembros y estilos con datos de fuentes abiertas (sin copiar biografías) | pendiente | después |
+| 13 | N4.13 | Ficha de disco: duración total, formato y duración por tema con datos abiertos | pendiente | después |
+| 14 | N4.14 | Mejores canciones del año y agregado de todas las listas anuales | pendiente | después |
+| 15 | N4.20 | Logo de cada medio en las listas anuales | pendiente | después |
+| 16 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | pendiente | después |
+| 17 | N9.1 | SEMANA QUE VIENE, con Opus y esfuerzo alto: rehacer desde cero el análisis UX y de diseño pantalla por pantalla (Novedades, Lo mejor, Próximos, Mi música, ficha de disco, artista, Géneros, filtros, buscador) frente a AllMusic, AOTY, RYM, Metacritic, Pitchfork, NMT y a guías de usabilidad web y móvil buscadas y citadas en internet; qué hacen, qué dicen las guías, qué tenemos (captura propia), qué falla y una tarea por hueco. El borrador del 7-dic se descartó (no valía) | en_curso | después |
 
 # Todas las tareas, por grupo
 
@@ -90,7 +89,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 
 | Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
 |---|---|---|---|---|
-| N4.1 | Campo `tipo` fiable por disco (álbum, EP, single, directo, recopilatorio) en los datos | scraper/clasificar.py, scraper/web.py | comprobación tipo_presente ≥ 99 % de los discos | pendiente |
+| N4.1 | Campo `tipo` en los datos: solo álbum y álbum en directo (decisión del usuario, 7-dic; EP, single y recopilatorio no entran) | scraper/clasificar.py, scraper/web.py | comprobación tipo_presente ≥ 99 % de los discos | hecha |
 | N4.2 | Discografía del artista: filtro por tipo (Todos, Álbumes, EP, Singles, Directos, Recopilatorios) | site/app.js, site/styles.css, site/i18n/*.json | prueba X31: cada tipo muestra solo ese tipo y el contador coincide | hecha |
 | N4.3 | Discografía: orden por fecha, nota o popularidad | site/app.js, site/i18n/*.json | prueba X32: orden correcto en las 3 opciones, también con empates | hecha |
 | N4.4 | Discografía: «ocultar singles» — NO APLICA: los datos de MusicBrainz solo traen Álbum y EP (no se piden singles) | scraper/artistas.py | comprobación de datos: ningún tipo «Single» en site/data/artistas; si algún día se piden singles, se añade el interruptor | hecha |
