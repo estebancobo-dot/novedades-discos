@@ -1618,6 +1618,23 @@ for (const ancho of [360, 412, 768, 1280]) {
   comprobar(!!id && listo && pedidos.length >= 1, `al apoyar el dedo en un disco se pide su detalle antes de abrirlo (${pedidos.length} petición, listo ${listo})`, 'X56');
   await ctx.close();
 }
+// X57 (N4.10): con «Esta semana» elegida salen flechas que van a la semana anterior y de vuelta a la siguiente
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 });
+  await p.click('#rapidos [data-rapido="semana"]'); await p.waitForTimeout(400);
+  const t0 = await p.locator('.semana-txt').textContent();
+  const sinSig = await p.locator('button[data-semana][aria-label="Semana siguiente"]').isDisabled();
+  await p.click('button[data-semana][aria-label="Semana anterior"]'); await p.waitForTimeout(400);
+  const t1 = await p.locator('.semana-txt').textContent();
+  const conSig = !(await p.locator('button[data-semana][aria-label="Semana siguiente"]').isDisabled());
+  await p.click('button[data-semana][aria-label="Semana siguiente"]'); await p.waitForTimeout(400);
+  const t2 = await p.locator('.semana-txt').textContent();
+  comprobar(sinSig && conSig && t0 !== t1 && t2 === t0, `flechas de semana: «${t0}» → «${t1}» → «${t2}» (siguiente desactivada en la actual: ${sinSig})`, 'X57');
+  await ctx.close();
+}
 // X37 (N4.8): en «Lo mejor» el filtro de género reduce la lista y todas las filas son de ese género; el mes y la semana también
 {
   const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });

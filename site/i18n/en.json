@@ -286,5 +286,9 @@
   "ficha.mi_servicio": "My streaming service",
   "ficha.sin_servicio": "Not chosen",
   "ficha.escuchar_en": "Listen on {servicio}",
-  "ficha.cancion_en": "Search “{titulo}” on {servicio}"
+  "ficha.cancion_en": "Search “{titulo}” on {servicio}",
+  "semana.nav": "Change week",
+  "semana.anterior": "Previous week",
+  "semana.siguiente": "Next week",
+  "semana.de": "Week of {fecha}"
 }
