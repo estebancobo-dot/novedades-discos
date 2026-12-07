@@ -2324,11 +2324,13 @@
   "titulo": "Troubled Paradise",
   "motivo": "EP (según la fuente)",
   "fuentes": [
+   "distortedsound",
    "metalplanet"
   ],
   "fecha": "2025-10-05",
   "familia": [
-   "hardrock"
+   "hardrock",
+   "metal"
   ]
  },
  {
@@ -3314,6 +3316,475 @@
   ]
  },
  {
+  "artista": "neuroboy",
+  "titulo": "dead.leaves.drop EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-12-26",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Vox Umbra",
+  "titulo": "Unchained EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2026-04-30",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Stoneburner",
+  "titulo": "Invasive Species EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2026-03-06",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Ghostbells",
+  "titulo": "Catacouture EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2026-02-05",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Miss FD",
+  "titulo": "Euphoria EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-08-08",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Conn.RAR",
+  "titulo": "Navigation and Mapping Unit V2 EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2026-01-09",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Angstraum",
+  "titulo": "No God, No Master EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-10-31",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Dotsun Moon",
+  "titulo": "Moments in the Sun EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-10-06",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Trepaneringsritualen",
+  "titulo": "A Diadem of Fire EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-09-19",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Pillars of a Twisted City",
+  "titulo": "Brimstone Prophecies EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-07-30",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Calico Jack",
+  "titulo": "Jack Speak Shanties EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-07-18",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Dumb Moon",
+  "titulo": "Szepty Mroku EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2026-01-31",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Kate Stein & Lord Fascinator",
+  "titulo": "Primary EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-04-25",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Devilhusk",
+  "titulo": "Sleep Like the Dead EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-11-27",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Klaendestine",
+  "titulo": "We Shall Share EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-10-31",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "PLEZZURE",
+  "titulo": "PLEZZURE EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-10-17",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Clone",
+  "titulo": "Care to Try? EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-10-03",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "GØK2",
+  "titulo": "Therapy Doesn’t Work EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-09-23",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Otero Vargas",
+  "titulo": "Post EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-09-01",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Suicide Commando",
+  "titulo": "Final Stage EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-07-18",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "DOOUX",
+  "titulo": "Preludio EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-04-11",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Covenant",
+  "titulo": "Andreas EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-10-17",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Cervello Elettronico",
+  "titulo": "Theory EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-06-27",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "The Sea at Midnight",
+  "titulo": "Burning EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-04-22",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Light of Eternity",
+  "titulo": "Distraction EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-10-03",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Digital Negative",
+  "titulo": "Intersect EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-07-11",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Sword Tongue",
+  "titulo": "Bonfire in the Tempest EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-07-03",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Anatoly Grinberg & Andreas Davids",
+  "titulo": "Emergency Landing EP / Anatoly Grinberg & Mark Spybey – Crop-Dusting",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2024-11-04",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Semita Serpens",
+  "titulo": "Prayer For Oblivion EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-08-14",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Nuovo Testamento",
+  "titulo": "Trouble EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "postpunk_mejores",
+   "regen"
+  ],
+  "fecha": "2025-07-25",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Elay Arson",
+  "titulo": "Undead / Evade EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-07-04",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Machine Command",
+  "titulo": "Two Point Zero EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-06-14",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Dog Race",
+  "titulo": "Return the Day EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-06-06",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Kiji Suedo",
+  "titulo": "Hypnosis EP / Velvet Textures EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-02-12",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Obšar",
+  "titulo": "V Rabstvi Merzotnyka EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-06-06",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Imminent · Thorofon",
+  "titulo": "Fear No More EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-02-20",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Gillian Dream",
+  "titulo": "Bijou EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2024-12-06",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Princess Ugly",
+  "titulo": "Bring the Axes EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2024-11-26",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Robin Guthrie",
+  "titulo": "Astoria EP",
+  "motivo": "EP (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2024-11-08",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
   "artista": "Rotten Sound",
   "titulo": "Mass Extinction EP",
   "motivo": "EP (según la fuente)",
@@ -3467,18 +3938,6 @@
   "fecha": "2026-09-26",
   "familia": [
    "todas"
-  ]
- },
- {
-  "artista": "Nuovo Testamento",
-  "titulo": "Trouble EP",
-  "motivo": "EP (según la fuente)",
-  "fuentes": [
-   "postpunk_mejores"
-  ],
-  "fecha": null,
-  "familia": [
-   "synthdark"
   ]
  },
  {
@@ -5511,6 +5970,30 @@
   ]
  },
  {
+  "artista": "Namebearer",
+  "titulo": "Industries of the Fading Sun",
+  "motivo": "EP según MusicBrainz",
+  "fuentes": [
+   "angrymetalguy"
+  ],
+  "fecha": "2025-05-12",
+  "familia": [
+   "metal"
+  ]
+ },
+ {
+  "artista": "Kerberos",
+  "titulo": "Apostle to the Malevolent",
+  "motivo": "EP según MusicBrainz",
+  "fuentes": [
+   "angrymetalguy"
+  ],
+  "fecha": "2025-03-16",
+  "familia": [
+   "metal"
+  ]
+ },
+ {
   "artista": "Deviated Instinct",
   "titulo": "Scavenger Gospel",
   "motivo": "EP según MusicBrainz",
@@ -6099,6 +6582,30 @@
   ]
  },
  {
+  "artista": "SPANKTHENUN",
+  "titulo": "BLAK",
+  "motivo": "SINGLE según MusicBrainz",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-09-12",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Neural Emissions",
+  "titulo": "Anachronism",
+  "motivo": "SINGLE según MusicBrainz",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-12-19",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
   "artista": "Amaseffer",
   "titulo": "When the Lions Leave Their Den",
   "motivo": "SINGLE según MusicBrainz",
@@ -6110,6 +6617,18 @@
   "familia": [
    "metal",
    "todas"
+  ]
+ },
+ {
+  "artista": "Nosound",
+  "titulo": "To The Core",
+  "motivo": "SINGLE según MusicBrainz",
+  "fuentes": [
+   "distortedsound"
+  ],
+  "fecha": "2025-07-01",
+  "familia": [
+   "metal"
   ]
  },
  {
@@ -7140,6 +7659,19 @@
   "etiquetas": []
  },
  {
+  "artista": "Annie Hogan",
+  "titulo": "Tongues In My Head",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2026-02-06",
+  "etiquetas": [
+   "ReViews",
+   "Gothic / Chamber Folk / Avant-Garde"
+  ]
+ },
+ {
   "artista": "Many Hands",
   "titulo": "There are Moss Balls in Paradise",
   "motivo": "clasificación: EP según Deezer",
@@ -7287,6 +7819,19 @@
   ]
  },
  {
+  "artista": "obli_x_vion",
+  "titulo": "Hymns For the Wretched",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-09-12",
+  "etiquetas": [
+   "ReViews",
+   "Darkwave / Industrial"
+  ]
+ },
+ {
   "artista": "Douglas Wayne",
   "titulo": "Saturn Burlesque",
   "motivo": "clasificación: EP según Deezer",
@@ -7412,6 +7957,19 @@
   ]
  },
  {
+  "artista": "Larsovitch",
+  "titulo": "Normal’No",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-03-15",
+  "etiquetas": [
+   "ReViews",
+   "Synthpunk / Electro"
+  ]
+ },
+ {
   "artista": "Sacred Vagabonds",
   "titulo": "All That Matters",
   "motivo": "clasificación: EP según Deezer",
@@ -7422,6 +7980,19 @@
   "etiquetas": [
    "Reviews",
    "Sacred Vagabonds"
+  ]
+ },
+ {
+  "artista": "Das Institut",
+  "titulo": "Die Hinterkaifeck Chroniken",
+  "motivo": "clasificación: EP según Deezer",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-02-18",
+  "etiquetas": [
+   "ReViews",
+   "Experimental / Dark Ambient / Industrial"
   ]
  },
  {
@@ -8269,6 +8840,19 @@
   "etiquetas": [
    "Reviews",
    "Camy Huot"
+  ]
+ },
+ {
+  "artista": "Whitney Tai",
+  "titulo": "American Wasteland",
+  "motivo": "clasificación: SINGLE según Deezer",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-09-12",
+  "etiquetas": [
+   "ReViews",
+   "Alternative Rock / Pop"
   ]
  },
  {
@@ -11725,10 +12309,18 @@
   "titulo": "New Addiction",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
+   "distortedsound",
    "radar_deezer"
   ],
   "fecha": "2025-07-25",
-  "etiquetas": []
+  "etiquetas": [
+   "Album Reviews",
+   "Alternative",
+   "Reviews",
+   "Nettwerk",
+   "New Addiction",
+   "The Haunt"
+  ]
  },
  {
   "artista": "Slam band",
@@ -14388,20 +14980,10 @@
    "radar_deezer"
   ],
   "fecha": "2025-12-12",
-  "etiquetas": []
- },
- {
-  "artista": "RØRY",
-  "titulo": "RESTORATION",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "punktastic",
-   "radar_musicbrainz",
-   "radar_deezer"
-  ],
-  "fecha": "2025-01-25",
   "etiquetas": [
-   "female vocals"
+   "Pop",
+   "nate amos",
+   "New York"
   ]
  },
  {
@@ -17088,7 +17670,15 @@
   "fecha": "2025-07-15",
   "etiquetas": [
    "Reviews",
-   "protoU"
+   "protoU",
+   "Ambient",
+   "atmospheric",
+   "dark ambient",
+   "drone",
+   "field recordings",
+   "mothership",
+   "soundscapes",
+   "space ambient"
   ]
  },
  {
@@ -17761,17 +18351,6 @@
    "electronica",
    "house"
   ]
- },
- {
-  "artista": "CJ Wildheart",
-  "titulo": "Slots",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz",
-   "radar_deezer"
-  ],
-  "fecha": "2025-01-29",
-  "etiquetas": []
  },
  {
   "artista": "CASTLEBEAT",
@@ -18545,10 +19124,18 @@
   "titulo": "Recency Bias",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
+   "distortedsound",
    "radar_deezer"
   ],
   "fecha": "2025-02-21",
-  "etiquetas": []
+  "etiquetas": [
+   "Album Reviews",
+   "Alternative",
+   "Reviews",
+   "After Hours PR",
+   "Recency Bias",
+   "Rum Jungle"
+  ]
  },
  {
   "artista": "Roger Sanchez",
@@ -21736,18 +22323,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Pet Needs",
-  "titulo": "Kind of Acoustic",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "punktastic",
-   "radar_musicbrainz",
-   "radar_deezer"
-  ],
-  "fecha": "2025-01-24",
-  "etiquetas": []
- },
- {
   "artista": "Myrath",
   "titulo": "Reflections: Best Of",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -23032,16 +23607,6 @@
    "radar_deezer"
   ],
   "fecha": "2026-09-18",
-  "etiquetas": []
- },
- {
-  "artista": "Night Ritualz",
-  "titulo": "Time Is A Thief",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "pauseandplay"
-  ],
-  "fecha": "2026-02-20",
   "etiquetas": []
  },
  {
@@ -25201,7 +25766,14 @@
   "fecha": "2025-12-19",
   "etiquetas": [
    "Reviews",
-   "Stärker"
+   "Stärker",
+   "Electronic",
+   "IDM",
+   "Techno",
+   "edm",
+   "glitch",
+   "instrumental",
+   "France"
   ]
  },
  {
@@ -25214,7 +25786,14 @@
   "fecha": "2025-12-19",
   "etiquetas": [
    "Reviews",
-   "Nacht"
+   "Nacht",
+   "Electronic",
+   "IDM",
+   "Techno",
+   "edm",
+   "glitch",
+   "instrumental",
+   "France"
   ]
  },
  {
@@ -25289,19 +25868,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Juliana Hatfield",
-  "titulo": "Lightning Might Strike",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "pauseandplay",
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-12-12",
-  "etiquetas": [
-   "rock"
-  ]
- },
- {
   "artista": "Dééfait",
   "titulo": "Dééfait",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -25311,34 +25877,6 @@
   ],
   "fecha": "2025-12-12",
   "etiquetas": []
- },
- {
-  "artista": "David Galas",
-  "titulo": "The Nihilist",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-12-12",
-  "etiquetas": [
-   "Reviews",
-   "David Galas",
-   "News"
-  ]
- },
- {
-  "artista": "Cubic",
-  "titulo": "Back to 808",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-12-12",
-  "etiquetas": [
-   "News",
-   "808 DOT POP",
-   "Cubic"
-  ]
  },
  {
   "artista": "John T. Gast",
@@ -25489,7 +26027,11 @@
   "fecha": "2025-12-04",
   "etiquetas": [
    "Reviews",
-   "Wolfskin"
+   "Wolfskin",
+   "ambient",
+   "drone",
+   "ritual",
+   "France"
   ]
  },
  {
@@ -25515,20 +26057,10 @@
   "fecha": "2025-12-04",
   "etiquetas": [
    "Reviews",
-   "O Saala Sakraal"
-  ]
- },
- {
-  "artista": "Born Erased",
-  "titulo": "Birds Drink My Blood",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-12-04",
-  "etiquetas": [
-   "Reviews",
-   "Born Erased"
+   "O Saala Sakraal",
+   "ritual ambient",
+   "tribal",
+   "France"
   ]
  },
  {
@@ -25561,7 +26093,14 @@
   "fecha": "2025-12-02",
   "etiquetas": [
    "Reviews",
-   "Kristof Bathory & Blakmoth"
+   "Kristof Bathory & Blakmoth",
+   "Ambient",
+   "atmospheric",
+   "dark ambient",
+   "drone",
+   "field recordings",
+   "soundscapes",
+   "Oregon"
   ]
  },
  {
@@ -25635,19 +26174,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Falling You",
-  "titulo": "Metanoia",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-12-01",
-  "etiquetas": [
-   "News",
-   "Falling You"
-  ]
- },
- {
   "artista": "The Doors",
   "titulo": "1966",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -25677,7 +26203,14 @@
    "radar_deezer"
   ],
   "fecha": "2025-11-28",
-  "etiquetas": []
+  "etiquetas": [
+   "Jazz",
+   "afro",
+   "big band",
+   "electro",
+   "electronic",
+   "Helsinki"
+  ]
  },
  {
   "artista": "Forever Pavot",
@@ -25697,7 +26230,10 @@
    "pauseandplay"
   ],
   "fecha": "2025-11-28",
-  "etiquetas": []
+  "etiquetas": [
+   "Alternative",
+   "Los Angeles"
+  ]
  },
  {
   "artista": "Crack the Sky",
@@ -25799,16 +26335,6 @@
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "radar_deezer"
-  ],
-  "fecha": "2025-11-21",
-  "etiquetas": []
- },
- {
-  "artista": "The Salt Collective",
-  "titulo": "A Brief History of Blindness",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "pauseandplay"
   ],
   "fecha": "2025-11-21",
   "etiquetas": []
@@ -26007,7 +26533,13 @@
    "pauseandplay"
   ],
   "fecha": "2025-11-14",
-  "etiquetas": []
+  "etiquetas": [
+   "Pop",
+   "frisco",
+   "metal",
+   "west bay",
+   "San Francisco"
+  ]
  },
  {
   "artista": "The Spitters",
@@ -26042,19 +26574,6 @@
   "etiquetas": []
  },
  {
-  "artista": "The Black Veils",
-  "titulo": "Gaslight",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-11-14",
-  "etiquetas": [
-   "Reviews",
-   "The Black Veils"
-  ]
- },
- {
   "artista": "Sword II",
   "titulo": "Electric Hour",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -26083,24 +26602,6 @@
   ],
   "fecha": "2025-11-14",
   "etiquetas": []
- },
- {
-  "artista": "Preyrs",
-  "titulo": "The Wounded Healer",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "distortedsound"
-  ],
-  "fecha": "2025-11-14",
-  "etiquetas": [
-   "Album Reviews",
-   "Alternative",
-   "Reviews",
-   "Hold Tight Co",
-   "Pelagic Records",
-   "Preyrs",
-   "The Wounded Healer"
-  ]
  },
  {
   "artista": "Nicholas Craven & Boldy James",
@@ -26195,16 +26696,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Hélène Barbier",
-  "titulo": "Panorama",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "pauseandplay"
-  ],
-  "fecha": "2025-11-14",
-  "etiquetas": []
- },
- {
   "artista": "Ed Harcourt",
   "titulo": "Otto Baxter not a F *ing horror story (Original Television Soundtrack)",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -26242,17 +26733,6 @@
    "radar_deezer"
   ],
   "fecha": "2026-01-30",
-  "etiquetas": []
- },
- {
-  "artista": "Westerman",
-  "titulo": "A Jackal's Wedding",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "pauseandplay",
-   "radar_deezer"
-  ],
-  "fecha": "2025-11-07",
   "etiquetas": []
  },
  {
@@ -26510,20 +26990,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Magnetic Skies",
-  "titulo": "Fragments",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-11-07",
-  "etiquetas": [
-   "Reviews",
-   "Magnetic Skies",
-   "News"
-  ]
- },
- {
   "artista": "Jonathan Jeremiah",
   "titulo": "Live at Royal Theatre Carré",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -26663,7 +27129,14 @@
   "fecha": "2025-11-04",
   "etiquetas": [
    "Reviews",
-   "Primal Era Worship"
+   "Primal Era Worship",
+   "Ambient",
+   "atmospheric",
+   "dark ambient",
+   "drone",
+   "field recordings",
+   "soundscapes",
+   "Oregon"
   ]
  },
  {
@@ -26676,7 +27149,14 @@
   "fecha": "2025-04-22",
   "etiquetas": [
    "Reviews",
-   "Primal Era Worship"
+   "Primal Era Worship",
+   "Ambient",
+   "atmospheric",
+   "dark ambient",
+   "drone",
+   "field recordings",
+   "soundscapes",
+   "Oregon"
   ]
  },
  {
@@ -26732,7 +27212,11 @@
    "electronic",
    "grime",
    "hip hop",
-   "metal"
+   "metal",
+   "Electronic",
+   "Hip Hop",
+   "Metal",
+   "London"
   ]
  },
  {
@@ -26754,19 +27238,6 @@
   ],
   "fecha": "2026-11-27",
   "etiquetas": []
- },
- {
-  "artista": "Corbeau Hangs",
-  "titulo": "Archive State",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-10-31",
-  "etiquetas": [
-   "Reviews",
-   "Corbeau Hangs"
-  ]
  },
  {
   "artista": "AQuilla",
@@ -26882,32 +27353,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Moljebka Pvlse",
-  "titulo": "An Expression of a Poetry That Was Lost",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-10-27",
-  "etiquetas": [
-   "Reviews",
-   "Moljebka Pvlse"
-  ]
- },
- {
-  "artista": "Kristoffer Oustad",
-  "titulo": "Magnor",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-10-27",
-  "etiquetas": [
-   "Reviews",
-   "Kristoffer Oustad"
-  ]
- },
- {
   "artista": "Clyde and the Milltailers",
   "titulo": "Falcon Studio Sessions",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -26989,16 +27434,16 @@
   "etiquetas": []
  },
  {
-  "artista": "Scenius",
-  "titulo": "13 Billion Dark Years",
+  "artista": "Sandōkaï",
+  "titulo": "Special Computer",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
-   "sideline"
+   "regen"
   ],
   "fecha": "2025-10-24",
   "etiquetas": [
-   "Reviews",
-   "Scenius"
+   "ReViews",
+   "Electronic / Rock"
   ]
  },
  {
@@ -27075,20 +27520,6 @@
   ]
  },
  {
-  "artista": "Chimehours",
-  "titulo": "Underneath the Earth",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-10-24",
-  "etiquetas": [
-   "Reviews",
-   "Chimehours",
-   "News"
-  ]
- },
- {
   "artista": "ERG ONE, Boneweso & Estee Nack",
   "titulo": "THE LIFE OF ERG",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -27107,19 +27538,6 @@
   ],
   "fecha": "2026-10-23",
   "etiquetas": []
- },
- {
-  "artista": "Shedir",
-  "titulo": "We Are All Strangers",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-10-17",
-  "etiquetas": [
-   "Reviews",
-   "Shedir"
-  ]
  },
  {
   "artista": "Senser",
@@ -27208,20 +27626,6 @@
   ],
   "fecha": "2025-08-01",
   "etiquetas": []
- },
- {
-  "artista": "Spammerheads",
-  "titulo": "The Mire Chronicles",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-10-16",
-  "etiquetas": [
-   "Reviews",
-   "Spammerheads",
-   "News"
-  ]
  },
  {
   "artista": "JMSN",
@@ -27330,7 +27734,15 @@
   "fecha": "2025-10-10",
   "etiquetas": [
    "Reviews",
-   "Llyn Y Cwn"
+   "Llyn Y Cwn",
+   "Ambient",
+   "Drone",
+   "Stone Circle",
+   "ambient",
+   "ambient dub",
+   "atmospheric",
+   "drone",
+   "environmental"
   ]
  },
  {
@@ -27457,6 +27869,20 @@
    "naff",
    "physical therapy",
    "squirrel flower"
+  ]
+ },
+ {
+  "artista": "Moundrag",
+  "titulo": "Red Moon",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "psychedelicbaby"
+  ],
+  "fecha": "2026-11-30",
+  "etiquetas": [
+   "Uncategorized",
+   "Moundrag",
+   "Premieres"
   ]
  },
  {
@@ -27811,18 +28237,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Beyond Extinction",
-  "titulo": "Where They Gather",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "metalplanet"
-  ],
-  "fecha": "2025-09-26",
-  "etiquetas": [
-   "Albums"
-  ]
- },
- {
   "artista": "Brooddark",
   "titulo": "Overvoltage",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -27832,7 +28246,14 @@
   "fecha": "2025-09-23",
   "etiquetas": [
    "Reviews",
-   "Brooddark"
+   "Brooddark",
+   "Ambient",
+   "atmospheric",
+   "dark ambient",
+   "drone",
+   "field recordings",
+   "soundscapes",
+   "Oregon"
   ]
  },
  {
@@ -28023,29 +28444,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Thorofon",
-  "titulo": "Guilty",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-09-15",
-  "etiquetas": [
-   "Reviews",
-   "Thorofon"
-  ]
- },
- {
-  "artista": "Spite House",
-  "titulo": "Desertion",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-09-12",
-  "etiquetas": []
- },
- {
   "artista": "Spite House",
   "titulo": "Spite House on Audiotree Live",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -28183,29 +28581,6 @@
   "etiquetas": [
    "Reviews",
    "AVFALL"
-  ]
- },
- {
-  "artista": "Ho99o9",
-  "titulo": "Tomorrow We Escape",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer",
-   "beatsperminute",
-   "tlobf"
-  ],
-  "fecha": "2025-09-09",
-  "etiquetas": [
-   "Album Reviews",
-   "Reviews",
-   "chelsea wolfe",
-   "deathkult",
-   "dillinger escape plan",
-   "greg puciato",
-   "ho99o9",
-   "Last Gang Records",
-   "nova twins",
-   "pink siifu"
   ]
  },
  {
@@ -28633,7 +29008,14 @@
   "fecha": "2025-08-26",
   "etiquetas": [
    "Reviews",
-   "NoRinTon"
+   "NoRinTon",
+   "Ambient",
+   "atmospheric",
+   "dark ambient",
+   "drone",
+   "field recordings",
+   "soundscapes",
+   "Oregon"
   ]
  },
  {
@@ -28718,10 +29100,19 @@
   "titulo": "...huh",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
-   "punktastic"
+   "punktastic",
+   "distortedsound"
   ],
   "fecha": "2025-08-22",
-  "etiquetas": []
+  "etiquetas": [
+   "Album Reviews",
+   "Alternative",
+   "Reviews",
+   "...huh",
+   "Major Press",
+   "really big really clever",
+   "Sugar Free Records"
+  ]
  },
  {
   "artista": "John Fogerty",
@@ -29033,7 +29424,15 @@
   "fecha": "2025-08-05",
   "etiquetas": [
    "Reviews",
-   "Underwater Sleep Orchestra"
+   "Underwater Sleep Orchestra",
+   "Ambient",
+   "VHS",
+   "analog",
+   "atmospheric",
+   "dark ambient",
+   "drone",
+   "field recordings",
+   "gloomcore"
   ]
  },
  {
@@ -29068,17 +29467,15 @@
   "etiquetas": []
  },
  {
-  "artista": "S Y Z Y G Y X",
-  "titulo": "SINNER",
+  "artista": "Terrordome",
+  "titulo": "Plagued With Violence",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
-   "sideline",
-   "radar_deezer"
+   "loudwire"
   ],
   "fecha": "2025-08-01",
   "etiquetas": [
-   "Reviews",
-   "S Y Z Y G Y X"
+   "Poland"
   ]
  },
  {
@@ -29202,7 +29599,15 @@
   "fecha": "2025-07-25",
   "etiquetas": [
    "Reviews",
-   "The Allegorist"
+   "The Allegorist",
+   "#cinematic",
+   "#dark",
+   "#darkambient",
+   "#darktechno",
+   "#electronic",
+   "Electronic",
+   "ambient",
+   "cinematic"
   ]
  },
  {
@@ -29406,18 +29811,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Ward XVI",
-  "titulo": "Id3ntity",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "loudwire"
-  ],
-  "fecha": "2025-07-11",
-  "etiquetas": [
-   "avant-garde metal"
-  ]
- },
- {
   "artista": "Undoubting Thomas",
   "titulo": "In the Process Of...",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -29516,20 +29909,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Agency-V",
-  "titulo": "Never Meant To Be",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-07-11",
-  "etiquetas": [
-   "Reviews",
-   "Agency-V",
-   "News"
-  ]
- },
- {
   "artista": "Sababa 5",
   "titulo": "Around The Sun - Batov Records - 10 Years",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -29593,7 +29972,15 @@
   "fecha": "2025-07-01",
   "etiquetas": [
    "Reviews",
-   "Silent Universe"
+   "Silent Universe",
+   "Ambient",
+   "Mothership",
+   "atmospheric",
+   "dark ambient",
+   "drone",
+   "field recordings",
+   "sci-fi music",
+   "scifi"
   ]
  },
  {
@@ -29899,6 +30286,26 @@
   ]
  },
  {
+  "artista": "Jethro Tull",
+  "titulo": "Under Wraps (The Unwrapped Edition)",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "radar_deezer"
+  ],
+  "fecha": "2026-05-15",
+  "etiquetas": []
+ },
+ {
+  "artista": "Jethro Tull",
+  "titulo": "Still Living In The Past",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "radar_deezer"
+  ],
+  "fecha": "2025-07-11",
+  "etiquetas": []
+ },
+ {
   "artista": "Herman Düne",
   "titulo": "Songs of Odysseús (the Cassette Tapes) (Cassette Version)",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -29917,19 +30324,6 @@
   ],
   "fecha": "2026-12-04",
   "etiquetas": []
- },
- {
-  "artista": "Protokoll 19",
-  "titulo": "Somewhere Between Purgatory and Hell",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-06-10",
-  "etiquetas": [
-   "Reviews",
-   "Protokoll 19"
-  ]
  },
  {
   "artista": "Xotox",
@@ -29995,6 +30389,24 @@
   "etiquetas": []
  },
  {
+  "artista": "Lowswimmer",
+  "titulo": "Godspeed, Fantasy",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "distortedsound"
+  ],
+  "fecha": "2025-06-06",
+  "etiquetas": [
+   "Album Reviews",
+   "Alternative",
+   "Reviews",
+   "Godspeed Fantasy",
+   "Lowswimmer",
+   "Self Release",
+   "Turn The Page"
+  ]
+ },
+ {
   "artista": "Loaded Honey",
   "titulo": "Love Made Trees",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -30045,16 +30457,15 @@
   "etiquetas": []
  },
  {
-  "artista": "Cosmobrigade",
-  "titulo": "Hollow Obsessions",
+  "artista": "HolyRoller",
+  "titulo": "Rat King",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
-   "sideline"
+   "loudwire"
   ],
   "fecha": "2025-06-06",
   "etiquetas": [
-   "Reviews",
-   "CosmoBrigade"
+   "San Ramon"
   ]
  },
  {
@@ -30097,7 +30508,14 @@
   "fecha": "2025-06-03",
   "etiquetas": [
    "Reviews",
-   "Caldon Glover"
+   "Caldon Glover",
+   "Ambient",
+   "atmospheric",
+   "dark ambient",
+   "drone",
+   "field recordings",
+   "soundscapes",
+   "Oregon"
   ]
  },
  {
@@ -30140,7 +30558,14 @@
   "fecha": "2025-05-30",
   "etiquetas": [
    "Reviews",
-   "Swansither"
+   "Swansither",
+   "Electronic",
+   "ambient",
+   "eurorack modular",
+   "experimental electronic",
+   "modular synth",
+   "organic",
+   "United Kingdom"
   ]
  },
  {
@@ -30253,19 +30678,6 @@
   "etiquetas": []
  },
  {
-  "artista": "My Love Kills",
-  "titulo": "Mors Nobis",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-05-23",
-  "etiquetas": [
-   "Reviews",
-   "My Love Kills"
-  ]
- },
- {
   "artista": "Matt Simons",
   "titulo": "Sun In California",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -30320,19 +30732,6 @@
   ],
   "fecha": "2026-10-23",
   "etiquetas": []
- },
- {
-  "artista": "Data H",
-  "titulo": "Silence Between Errors",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-05-17",
-  "etiquetas": [
-   "Reviews",
-   "Data H"
-  ]
  },
  {
   "artista": "Windser",
@@ -30549,19 +30948,6 @@
   ]
  },
  {
-  "artista": "tAngerinecAt",
-  "titulo": "Grief",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-05-09",
-  "etiquetas": [
-   "Reviews",
-   "tAngerinecAt"
-  ]
- },
- {
   "artista": "Sleep Token",
   "titulo": "Even In Arcadia (Instrumental)",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -30590,19 +30976,6 @@
   ],
   "fecha": "2025-02-14",
   "etiquetas": []
- },
- {
-  "artista": "Oliver Decrow",
-  "titulo": "Restless Imagination",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-05-09",
-  "etiquetas": [
-   "Reviews",
-   "Oliver Decrow"
-  ]
  },
  {
   "artista": "Nippa",
@@ -30803,20 +31176,6 @@
   "etiquetas": []
  },
  {
-  "artista": "SIIE",
-  "titulo": "Acmé",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-05-02",
-  "etiquetas": [
-   "Reviews",
-   "SIIE",
-   "News"
-  ]
- },
- {
   "artista": "SENTRIES",
   "titulo": "Gem of the West",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -30940,7 +31299,13 @@
   "etiquetas": [
    "Reviews",
    "Sylvgheist Maëlström",
-   "News"
+   "News",
+   "#electronic",
+   "#electronica",
+   "#industrialmusic",
+   "#rhythmnnoise",
+   "industrialtechno",
+   "Dortmund"
   ]
  },
  {
@@ -31062,32 +31427,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Incendie",
-  "titulo": "Drowning",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-04-25",
-  "etiquetas": [
-   "Reviews",
-   "Incendie"
-  ]
- },
- {
-  "artista": "Espectra Negra",
-  "titulo": "Empire",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-04-25",
-  "etiquetas": [
-   "Reviews",
-   "Espectra Negra"
-  ]
- },
- {
   "artista": "Diagram",
   "titulo": "Short Circuit Control",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -31098,19 +31437,6 @@
   "etiquetas": [
    "News",
    "Diagram"
-  ]
- },
- {
-  "artista": "b°tong",
-  "titulo": "Zenihilist",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-04-25",
-  "etiquetas": [
-   "Reviews",
-   "B°tong"
   ]
  },
  {
@@ -31221,19 +31547,6 @@
   "etiquetas": []
  },
  {
-  "artista": "King Kraken",
-  "titulo": "March of the Gods",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "metalplanet",
-   "punktastic"
-  ],
-  "fecha": "2025-04-18",
-  "etiquetas": [
-   "Albums"
-  ]
- },
- {
   "artista": "Hawkwind",
   "titulo": "The Bristol Custom Bike Show Concert 1986",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -31302,10 +31615,17 @@
   "titulo": "Get Better",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
+   "distortedsound",
    "radar_deezer"
   ],
   "fecha": "2025-04-11",
   "etiquetas": [
+   "Album Reviews",
+   "Alternative",
+   "Reviews",
+   "Get Better",
+   "Mascot Records",
+   "Storm Orchestra",
    "metal"
   ]
  },
@@ -31414,19 +31734,6 @@
   ],
   "fecha": "2025-04-04",
   "etiquetas": []
- },
- {
-  "artista": "Closed Mouth",
-  "titulo": "After The Tears The Fury",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-04-04",
-  "etiquetas": [
-   "Reviews",
-   "Closed Mouth"
-  ]
  },
  {
   "artista": "Laura Krieg",
@@ -31679,19 +31986,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Rina Pavar",
-  "titulo": "six",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-03-21",
-  "etiquetas": [
-   "Reviews",
-   "Rina Pavar"
-  ]
- },
- {
   "artista": "Minuit Machine",
   "titulo": "Le Match du XXIe siècle (Bande originale du documentaire)",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -31790,32 +32084,6 @@
   ],
   "fecha": "2025-03-21",
   "etiquetas": []
- },
- {
-  "artista": "Anton",
-  "titulo": "Glacier / Volcan",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-03-21",
-  "etiquetas": [
-   "Reviews",
-   "Anton"
-  ]
- },
- {
-  "artista": "Ceremony Shadows",
-  "titulo": "Ascension",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-03-20",
-  "etiquetas": [
-   "Reviews",
-   "Ceremony Shadows"
-  ]
  },
  {
   "artista": "Étienne de Crécy",
@@ -31917,36 +32185,6 @@
    "radar_deezer"
   ],
   "fecha": "2025-07-15",
-  "etiquetas": []
- },
- {
-  "artista": "Jethro Tull",
-  "titulo": "Under Wraps (The Unwrapped Edition)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-05-15",
-  "etiquetas": []
- },
- {
-  "artista": "Jethro Tull",
-  "titulo": "Still Living In The Past",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-07-11",
-  "etiquetas": []
- },
- {
-  "artista": "Jethro Tull",
-  "titulo": "Live from Baloise Session Basel 15/11/2008",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-06-13",
   "etiquetas": []
  },
  {
@@ -32242,27 +32480,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Bong‐Ra",
-  "titulo": "Black Noise",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "loudwire"
-  ],
-  "fecha": "2025-02-21",
-  "etiquetas": [
-   "breakcore",
-   "raggacore",
-   "electronic",
-   "idm",
-   "jungle",
-   "cybergrind",
-   "breakbeat",
-   "breaks",
-   "doom metal",
-   "drum and bass"
-  ]
- },
- {
   "artista": "Anxious",
   "titulo": "Symptoms",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -32280,6 +32497,16 @@
    "radar_deezer"
   ],
   "fecha": "2025-02-20",
+  "etiquetas": []
+ },
+ {
+  "artista": "Winona Fighter",
+  "titulo": "Brutal & Extremely Underrated",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "lineofbestfit"
+  ],
+  "fecha": "2027-01-22",
   "etiquetas": []
  },
  {
@@ -32773,16 +33000,6 @@
   "etiquetas": [
    "Albums"
   ]
- },
- {
-  "artista": "Slowly Slowly",
-  "titulo": "Forgiving Spree",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "punktastic"
-  ],
-  "fecha": "2025-01-24",
-  "etiquetas": []
  },
  {
   "artista": "Sam Amidon",
@@ -33343,16 +33560,6 @@
    "lineofbestfit"
   ],
   "fecha": "2027-01-29",
-  "etiquetas": []
- },
- {
-  "artista": "Winona Fighter",
-  "titulo": "Brutal & Extremely Underrated",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "lineofbestfit"
-  ],
-  "fecha": "2027-01-22",
   "etiquetas": []
  },
  {
@@ -34851,20 +35058,6 @@
   "etiquetas": [
    "News",
    "Phantom Electric Ghost"
-  ]
- },
- {
-  "artista": "Moundrag",
-  "titulo": "Red Moon",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "psychedelicbaby"
-  ],
-  "fecha": "2026-11-30",
-  "etiquetas": [
-   "Uncategorized",
-   "Moundrag",
-   "Premieres"
   ]
  },
  {
@@ -46445,19 +46638,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Sister May",
-  "titulo": "VII",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2026-04-12",
-  "etiquetas": [
-   "Reviews",
-   "Sister May"
-  ]
- },
- {
   "artista": "Pillars Of Creation",
   "titulo": "Be Careful What You Wish For",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -47133,19 +47313,6 @@
   ]
  },
  {
-  "artista": "Abel Autopsy",
-  "titulo": "uunder",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2026-03-20",
-  "etiquetas": [
-   "News",
-   "Abel Autopsy"
-  ]
- },
- {
   "artista": "Neil Zaza",
   "titulo": "Live Across Europe",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -47622,19 +47789,6 @@
   ]
  },
  {
-  "artista": "Stabbed By Prongs",
-  "titulo": "Static Skin",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2026-02-27",
-  "etiquetas": [
-   "News",
-   "Stabbed By Prongs"
-  ]
- },
- {
   "artista": "Lice",
   "titulo": "Miami Lice: Season Four",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -47852,6 +48006,22 @@
    "Uncategorized",
    "Premieres",
    "The Glass Key"
+  ]
+ },
+ {
+  "artista": "Stabbed By Prongs",
+  "titulo": "Static Skin",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "sideline",
+   "regen"
+  ],
+  "fecha": "2026-02-27",
+  "etiquetas": [
+   "News",
+   "Stabbed By Prongs",
+   "ReViews",
+   "Electro / Post-Industrial / Techno"
   ]
  },
  {
@@ -49766,16 +49936,6 @@
   "etiquetas": []
  },
  {
-  "artista": "ESA (Electronic Substance Abuse)",
-  "titulo": "Sounds For Your Happiness",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-07-05",
-  "etiquetas": []
- },
- {
   "artista": "David Huckfelt",
   "titulo": "I Was Born But …",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -49794,6 +49954,19 @@
   ],
   "fecha": "2026-01-16",
   "etiquetas": []
+ },
+ {
+  "artista": "Order of the Machine",
+  "titulo": "System Online",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2026-01-14",
+  "etiquetas": [
+   "ReViews",
+   "Electro / EDM / Rock"
+  ]
  },
  {
   "artista": "Carl Sjöström from Scapa Flow",
@@ -51085,19 +51258,6 @@
   ]
  },
  {
-  "artista": "Stoneburner",
-  "titulo": "Post . Industrial . Occult",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-11-18",
-  "etiquetas": [
-   "Reviews",
-   "Stoneburner"
-  ]
- },
- {
   "artista": "Helicon",
   "titulo": "Atmospheric Post-Rock",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -52127,6 +52287,19 @@
   "etiquetas": []
  },
  {
+  "artista": "Royal Strays",
+  "titulo": "Royal Strays",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-10-10",
+  "etiquetas": [
+   "ReViews",
+   "Dark Cabaret / Dark Rock"
+  ]
+ },
+ {
   "artista": "JayDon",
   "titulo": "Me My Songs & I",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -52918,6 +53091,23 @@
   "etiquetas": []
  },
  {
+  "artista": "Origami Ghosts",
+  "titulo": "A Fine Time To Talk About Nothing",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "distortedsound"
+  ],
+  "fecha": "2025-08-08",
+  "etiquetas": [
+   "Album Reviews",
+   "Alternative",
+   "Reviews",
+   "A Fine Time To Talk About Nothing",
+   "Baby Robot Media",
+   "Origami Ghosts"
+  ]
+ },
+ {
   "artista": "Descendents",
   "titulo": "Come And Share (Live St. Louis '87)",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -52941,6 +53131,19 @@
   ]
  },
  {
+  "artista": "Tulip Tiger",
+  "titulo": "Da Meanz of Production",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-08-08",
+  "etiquetas": [
+   "ReViews",
+   "Electronic / Big Beat / Techno"
+  ]
+ },
+ {
   "artista": "The Queers",
   "titulo": "Your Brain's In Space (Live East Orange '91)",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -52949,6 +53152,19 @@
   ],
   "fecha": "2025-08-08",
   "etiquetas": []
+ },
+ {
+  "artista": "Matt Howden & Keith Howden",
+  "titulo": "Language For Stone",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-08-08",
+  "etiquetas": [
+   "ReViews",
+   "Neoclassical / Dark Folk / Spoken Word"
+  ]
  },
  {
   "artista": "Gordi",
@@ -52969,30 +53185,6 @@
   ],
   "fecha": "2025-08-08",
   "etiquetas": []
- },
- {
-  "artista": "As December Falls",
-  "titulo": "Everything's On Fire But I'm Fine",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "punktastic",
-   "radar_deezer"
-  ],
-  "fecha": "2025-08-08",
-  "etiquetas": []
- },
- {
-  "artista": "Hold Me Down",
-  "titulo": "Devour",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-09-05",
-  "etiquetas": [
-   "News",
-   "Hold Me Down"
-  ]
  },
  {
   "artista": "Organ Tapes",
@@ -53293,24 +53485,6 @@
   ],
   "fecha": "2025-07-14",
   "etiquetas": []
- },
- {
-  "artista": "Ava Mendoza, gabby fluke-mogul and Carolina Pérez",
-  "titulo": "Mama Killa",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "beatsperminute"
-  ],
-  "fecha": "2025-07-14",
-  "etiquetas": [
-   "Album Reviews",
-   "Recommended",
-   "Reviews",
-   "Ava Mendoza",
-   "burning ambulance music",
-   "Carolina Perez",
-   "gabby fluke-mogul"
-  ]
  },
  {
   "artista": "Kadaitcha",
@@ -53719,6 +53893,19 @@
   "etiquetas": []
  },
  {
+  "artista": "The Amatory Murder",
+  "titulo": "The Sounds of Seven Angels",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-06-23",
+  "etiquetas": [
+   "ReViews",
+   "Alternative / Dark Rock"
+  ]
+ },
+ {
   "artista": "Will Young",
   "titulo": "85% Proof (Remixes)",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -53757,19 +53944,6 @@
   ],
   "fecha": "2025-06-18",
   "etiquetas": []
- },
- {
-  "artista": "Mojave Phone Booth",
-  "titulo": "Blood Doctor Volume One",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-06-16",
-  "etiquetas": [
-   "News",
-   "Mojave Phone Booth"
-  ]
  },
  {
   "artista": "Darrell Scott",
@@ -53951,19 +54125,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Robots In Love",
-  "titulo": "Activate!",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-05-23",
-  "etiquetas": [
-   "News",
-   "Robots In Love"
-  ]
- },
- {
   "artista": "Minusheart",
   "titulo": "M6",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -54028,16 +54189,6 @@
  {
   "artista": "The Wedding Present",
   "titulo": "Marc Riley Sessions, Vol. 5",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-05-23",
-  "etiquetas": []
- },
- {
-  "artista": "Poison the Preacher",
-  "titulo": "Vs The World",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "radar_deezer"
@@ -54593,16 +54744,6 @@
    "radar_deezer"
   ],
   "fecha": "2025-04-20",
-  "etiquetas": []
- },
- {
-  "artista": "PATRIARKH",
-  "titulo": "PROPHET ILJA",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-01-03",
   "etiquetas": []
  },
  {
@@ -57015,15 +57156,6 @@
   "fecha": "2026-04-03"
  },
  {
-  "artista": "We Are Scientists",
-  "titulo": "Qualifying Miles (Deluxe Edition)",
-  "motivo": "clasificación: no es un disco nuevo («(Deluxe» en el título)",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-03-27"
- },
- {
   "artista": "Rogue Wave",
   "titulo": "Out of the Shadow (Deluxe Edition)",
   "motivo": "clasificación: no es un disco nuevo («(Deluxe» en el título)",
@@ -57345,6 +57477,7 @@
   "motivo": "clasificación: no es un disco nuevo («(Deluxe» en el título)",
   "fuentes": [
    "metalplanet",
+   "distortedsound",
    "radar_deezer"
   ],
   "fecha": "2025-10-10"
@@ -57431,6 +57564,16 @@
    "radar_deezer"
   ],
   "fecha": "2025-07-25"
+ },
+ {
+  "artista": "We Are Scientists",
+  "titulo": "Qualifying Miles (Deluxe Edition)",
+  "motivo": "clasificación: no es un disco nuevo («(Deluxe» en el título)",
+  "fuentes": [
+   "regen",
+   "radar_deezer"
+  ],
+  "fecha": "2025-07-18"
  },
  {
   "artista": "Jessie Murph",
@@ -60178,6 +60321,18 @@
   ]
  },
  {
+  "artista": "Orbiter",
+  "titulo": "Distorted Folklore",
+  "motivo": "fuera de la ventana (2024-12-24)",
+  "fuentes": [
+   "distortedsound"
+  ],
+  "fecha": "2024-12-24",
+  "familia": [
+   "metal"
+  ]
+ },
+ {
   "artista": "Motörhead",
   "titulo": "The Löst Tapes (Vol. 6 / Live at Eissporthalle, Berlin, 14th Dec, 1992)",
   "motivo": "fuera de la ventana (2024-12-24)",
@@ -60719,6 +60874,18 @@
   ]
  },
  {
+  "artista": "Polar Dust",
+  "titulo": "Fragmented Veil",
+  "motivo": "fuera de la ventana (salió el 2024-11-29)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2024-11-29",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
   "artista": "ATHENA XIX",
   "titulo": "Everflow Part 1: Frames Of Humanity",
   "motivo": "fuera de la ventana (salió el 2024-12-06)",
@@ -60747,11 +60914,13 @@
   "titulo": "ÜL",
   "motivo": "idioma arn",
   "fuentes": [
+   "angrymetalguy",
    "loudwire"
   ],
   "fecha": "2025-07-18",
   "familia": [
-   "hardrock"
+   "hardrock",
+   "metal"
   ]
  },
  {
@@ -60860,15 +61029,16 @@
   ]
  },
  {
-  "artista": "Vanir",
-  "titulo": "Wyrd",
+  "artista": "Sunken",
+  "titulo": "Lykke",
   "motivo": "idioma dan",
   "fuentes": [
-   "radar_deezer",
-   "radar_musicbrainz"
+   "angrymetalguy",
+   "radar_deezer"
   ],
-  "fecha": "2026-04-03",
+  "fecha": "2025-11-04",
   "familia": [
+   "metal",
    "todas"
   ]
  },
@@ -60877,21 +61047,24 @@
   "titulo": "Svekkelse",
   "motivo": "idioma dan",
   "fuentes": [
+   "angrymetalguy",
    "radar_deezer"
   ],
-  "fecha": "2025-09-26",
+  "fecha": "2025-10-11",
   "familia": [
+   "metal",
    "todas"
   ]
  },
  {
-  "artista": "Sunken",
-  "titulo": "Lykke",
+  "artista": "Vanir",
+  "titulo": "Wyrd",
   "motivo": "idioma dan",
   "fuentes": [
-   "radar_deezer"
+   "radar_deezer",
+   "radar_musicbrainz"
   ],
-  "fecha": "2025-10-24",
+  "fecha": "2026-04-03",
   "familia": [
    "todas"
   ]
@@ -61300,6 +61473,20 @@
   ]
  },
  {
+  "artista": "Eisbrecher",
+  "titulo": "Kaltfront",
+  "motivo": "idioma deu",
+  "fuentes": [
+   "radar_deezer",
+   "regen"
+  ],
+  "fecha": "2025-03-14",
+  "familia": [
+   "synthdark",
+   "todas"
+  ]
+ },
+ {
   "artista": "Autumnblaze",
   "titulo": "Glut",
   "motivo": "idioma deu",
@@ -61315,6 +61502,31 @@
   ]
  },
  {
+  "artista": "Rauhnåcht",
+  "titulo": "Zwischenwelten",
+  "motivo": "idioma deu",
+  "fuentes": [
+   "angrymetalguy"
+  ],
+  "fecha": "2025-09-25",
+  "familia": [
+   "metal"
+  ]
+ },
+ {
+  "artista": "Bergthron",
+  "titulo": "Neu Asen Land",
+  "motivo": "idioma deu",
+  "fuentes": [
+   "angrymetalguy",
+   "distortedsound"
+  ],
+  "fecha": "2025-01-08",
+  "familia": [
+   "metal"
+  ]
+ },
+ {
   "artista": "Fluisteraars",
   "titulo": "Jacht der Mysteriën",
   "motivo": "idioma deu",
@@ -61323,6 +61535,20 @@
    "radar_deezer"
   ],
   "fecha": "2026-09-10",
+  "familia": [
+   "metal",
+   "todas"
+  ]
+ },
+ {
+  "artista": "Karg",
+  "titulo": "Marodeur",
+  "motivo": "idioma deu",
+  "fuentes": [
+   "distortedsound",
+   "radar_deezer"
+  ],
+  "fecha": "2025-04-22",
   "familia": [
    "metal",
    "todas"
@@ -61483,30 +61709,6 @@
    "radar_deezer"
   ],
   "fecha": "2026-05-15",
-  "familia": [
-   "todas"
-  ]
- },
- {
-  "artista": "Eisbrecher",
-  "titulo": "Kaltfront",
-  "motivo": "idioma deu",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-03-14",
-  "familia": [
-   "todas"
-  ]
- },
- {
-  "artista": "Karg",
-  "titulo": "Marodeur",
-  "motivo": "idioma deu",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-04-18",
   "familia": [
    "todas"
   ]
@@ -61709,12 +61911,15 @@
   "titulo": "Tavastland",
   "motivo": "idioma fin",
   "fuentes": [
+   "angrymetalguy",
+   "distortedsound",
    "loudwire",
    "radar_deezer"
   ],
   "fecha": "2025-02-28",
   "familia": [
    "hardrock",
+   "metal",
    "todas"
   ]
  },
@@ -61742,6 +61947,18 @@
   "familia": [
    "metal",
    "todas"
+  ]
+ },
+ {
+  "artista": "Entheomorphosis",
+  "titulo": "Pyhä Kuilu",
+  "motivo": "idioma fin",
+  "fuentes": [
+   "angrymetalguy"
+  ],
+  "fecha": "2025-05-16",
+  "familia": [
+   "metal"
   ]
  },
  {
@@ -61811,6 +62028,7 @@
   "titulo": "Les Maitres Fous",
   "motivo": "idioma fra",
   "fuentes": [
+   "distortedsound",
    "loudwire",
    "punktastic",
    "radar_deezer"
@@ -61818,6 +62036,7 @@
   "fecha": "2025-05-23",
   "familia": [
    "hardrock",
+   "metal",
    "punkgarage",
    "todas"
   ]
@@ -61827,12 +62046,14 @@
   "titulo": "Utopie",
   "motivo": "idioma fra",
   "fuentes": [
+   "distortedsound",
    "loudwire",
    "radar_deezer"
   ],
   "fecha": "2025-10-31",
   "familia": [
    "hardrock",
+   "metal",
    "todas"
   ]
  },
@@ -61956,6 +62177,20 @@
   ]
  },
  {
+  "artista": "FANGE",
+  "titulo": "Purulences",
+  "motivo": "idioma fra",
+  "fuentes": [
+   "radar_deezer",
+   "regen"
+  ],
+  "fecha": "2025-03-14",
+  "familia": [
+   "synthdark",
+   "todas"
+  ]
+ },
+ {
   "artista": "Aodon",
   "titulo": "Khamsin",
   "motivo": "idioma fra",
@@ -61991,6 +62226,68 @@
    "angrymetalguy"
   ],
   "fecha": "2026-02-28",
+  "familia": [
+   "metal"
+  ]
+ },
+ {
+  "artista": "Décryptal",
+  "titulo": "Simulacre",
+  "motivo": "idioma fra",
+  "fuentes": [
+   "angrymetalguy"
+  ],
+  "fecha": "2025-07-07",
+  "familia": [
+   "metal"
+  ]
+ },
+ {
+  "artista": "Wÿntër Ärvń",
+  "titulo": "Sous l’Orage Noir – L’Astre et la Chute",
+  "motivo": "idioma fra",
+  "fuentes": [
+   "angrymetalguy"
+  ],
+  "fecha": "2025-03-13",
+  "familia": [
+   "metal"
+  ]
+ },
+ {
+  "artista": "Norilsk",
+  "titulo": "Antipole",
+  "motivo": "idioma fra",
+  "fuentes": [
+   "angrymetalguy"
+  ],
+  "fecha": "2025-02-11",
+  "familia": [
+   "metal"
+  ]
+ },
+ {
+  "artista": "À Terre",
+  "titulo": "Embrasser La Nuit",
+  "motivo": "idioma fra",
+  "fuentes": [
+   "angrymetalguy",
+   "radar_deezer"
+  ],
+  "fecha": "2025-02-04",
+  "familia": [
+   "metal",
+   "todas"
+  ]
+ },
+ {
+  "artista": "Elyose",
+  "titulo": "Évidence",
+  "motivo": "idioma fra",
+  "fuentes": [
+   "angrymetalguy"
+  ],
+  "fecha": "2025-01-10",
   "familia": [
    "metal"
   ]
@@ -62238,18 +62535,6 @@
   ]
  },
  {
-  "artista": "Fange",
-  "titulo": "Purulences",
-  "motivo": "idioma fra",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-03-14",
-  "familia": [
-   "todas"
-  ]
- },
- {
   "artista": "Lou-Adriane Cassidy",
   "titulo": "Triste Animal",
   "motivo": "idioma fra",
@@ -62353,18 +62638,6 @@
    "radar_deezer"
   ],
   "fecha": "2026-03-13",
-  "familia": [
-   "todas"
-  ]
- },
- {
-  "artista": "À Terre",
-  "titulo": "Embrasser La Nuit",
-  "motivo": "idioma fra",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-01-25",
   "familia": [
    "todas"
   ]
@@ -62517,6 +62790,18 @@
   ]
  },
  {
+  "artista": "Fós",
+  "titulo": "Níl mo chroí in aon rud",
+  "motivo": "idioma gle",
+  "fuentes": [
+   "angrymetalguy"
+  ],
+  "fecha": "2025-01-27",
+  "familia": [
+   "metal"
+  ]
+ },
+ {
   "artista": "Chepang",
   "titulo": "Jhyappa",
   "motivo": "idioma hin",
@@ -62567,6 +62852,18 @@
    "angrymetalguy"
   ],
   "fecha": "2026-12-03",
+  "familia": [
+   "metal"
+  ]
+ },
+ {
+  "artista": "Törzs",
+  "titulo": "Menedék",
+  "motivo": "idioma hun",
+  "fuentes": [
+   "distortedsound"
+  ],
+  "fecha": "2025-05-23",
   "familia": [
    "metal"
   ]
@@ -62794,12 +63091,14 @@
   "titulo": "Genknosis",
   "motivo": "idioma jpn",
   "fuentes": [
+   "distortedsound",
    "loudwire",
    "radar_deezer"
   ],
   "fecha": "2025-08-01",
   "familia": [
    "hardrock",
+   "metal",
    "todas"
   ]
  },
@@ -62841,6 +63140,18 @@
   "familia": [
    "synthdark",
    "todas"
+  ]
+ },
+ {
+  "artista": "Esprit D’Air",
+  "titulo": "Aeons",
+  "motivo": "idioma jpn",
+  "fuentes": [
+   "angrymetalguy"
+  ],
+  "fecha": "2025-11-12",
+  "familia": [
+   "metal"
   ]
  },
  {
@@ -62904,6 +63215,18 @@
   ]
  },
  {
+  "artista": "Meitei",
+  "titulo": "Sen'nyū",
+  "motivo": "idioma jpn",
+  "fuentes": [
+   "radar_deezer"
+  ],
+  "fecha": "2025-08-08",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
   "artista": "Einar Solberg",
   "titulo": "Vox Occulta",
   "motivo": "idioma lat",
@@ -62925,6 +63248,18 @@
   "fecha": "2026-04-24",
   "familia": [
    "hardrock"
+  ]
+ },
+ {
+  "artista": "Patristic",
+  "titulo": "Catechesis",
+  "motivo": "idioma lat",
+  "fuentes": [
+   "angrymetalguy"
+  ],
+  "fecha": "2025-06-20",
+  "familia": [
+   "metal"
   ]
  },
  {
@@ -63010,6 +63345,20 @@
   ]
  },
  {
+  "artista": "Walg",
+  "titulo": "V",
+  "motivo": "idioma nld",
+  "fuentes": [
+   "angrymetalguy",
+   "radar_deezer"
+  ],
+  "fecha": "2025-06-02",
+  "familia": [
+   "metal",
+   "todas"
+  ]
+ },
+ {
   "artista": "Camille",
   "titulo": "Negen levens",
   "motivo": "idioma nld",
@@ -63017,18 +63366,6 @@
    "radar_musicbrainz"
   ],
   "fecha": "2026-05-22",
-  "familia": [
-   "todas"
-  ]
- },
- {
-  "artista": "Walg",
-  "titulo": "V",
-  "motivo": "idioma nld",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-05-25",
   "familia": [
    "todas"
   ]
@@ -63094,12 +63431,15 @@
   "titulo": "Birna",
   "motivo": "idioma nor",
   "fuentes": [
+   "angrymetalguy",
+   "distortedsound",
    "loudwire",
    "radar_deezer"
   ],
   "fecha": "2025-01-24",
   "familia": [
    "hardrock",
+   "metal",
    "todas"
   ]
  },
@@ -63108,11 +63448,13 @@
   "titulo": "Tidloes Naadesloes",
   "motivo": "idioma nor",
   "fuentes": [
+   "angrymetalguy",
    "loudwire"
   ],
   "fecha": "2025-03-21",
   "familia": [
-   "hardrock"
+   "hardrock",
+   "metal"
   ]
  },
  {
@@ -63186,6 +63528,32 @@
   ]
  },
  {
+  "artista": "Enevelde",
+  "titulo": "Pandemonium",
+  "motivo": "idioma nor",
+  "fuentes": [
+   "angrymetalguy"
+  ],
+  "fecha": "2025-04-17",
+  "familia": [
+   "metal"
+  ]
+ },
+ {
+  "artista": "Purified in Blood",
+  "titulo": "Primal Pulse Thunder",
+  "motivo": "idioma nor",
+  "fuentes": [
+   "angrymetalguy",
+   "radar_deezer"
+  ],
+  "fecha": "2025-03-18",
+  "familia": [
+   "metal",
+   "todas"
+  ]
+ },
+ {
   "artista": "Rúnahild",
   "titulo": "Seid",
   "motivo": "idioma nor",
@@ -63234,18 +63602,6 @@
   ]
  },
  {
-  "artista": "Purified In Blood",
-  "titulo": "Primal Pulse Thunder",
-  "motivo": "idioma nor",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-03-14",
-  "familia": [
-   "todas"
-  ]
- },
- {
   "artista": "Cocanha",
   "titulo": "Flame Folclòre",
   "motivo": "idioma oci",
@@ -63278,6 +63634,7 @@
   "titulo": "bez|kres",
   "motivo": "idioma pol",
   "fuentes": [
+   "regen",
    "sideline"
   ],
   "fecha": "2025-04-27",
@@ -63297,6 +63654,18 @@
   "familia": [
    "metal",
    "todas"
+  ]
+ },
+ {
+  "artista": "Sexmag",
+  "titulo": "Sexorcyzm",
+  "motivo": "idioma pol",
+  "fuentes": [
+   "angrymetalguy"
+  ],
+  "fecha": "2025-05-19",
+  "familia": [
+   "metal"
   ]
  },
  {
@@ -63522,11 +63891,13 @@
   "titulo": "The Radiant Veil",
   "motivo": "idioma qaa",
   "fuentes": [
+   "distortedsound",
    "loudwire"
   ],
   "fecha": "2025-07-25",
   "familia": [
-   "hardrock"
+   "hardrock",
+   "metal"
   ]
  },
  {
@@ -63542,6 +63913,18 @@
   "familia": [
    "hardrock",
    "todas"
+  ]
+ },
+ {
+  "artista": "Arkhaaik",
+  "titulo": "Uihtis",
+  "motivo": "idioma qaa",
+  "fuentes": [
+   "angrymetalguy"
+  ],
+  "fecha": "2025-08-05",
+  "familia": [
+   "metal"
   ]
  },
  {
@@ -63733,12 +64116,14 @@
   "titulo": "Alcázares",
   "motivo": "idioma spa",
   "fuentes": [
+   "angrymetalguy",
    "loudwire",
    "radar_deezer"
   ],
   "fecha": "2025-07-11",
   "familia": [
    "hardrock",
+   "metal",
    "todas"
   ]
  },
@@ -64140,12 +64525,14 @@
   "titulo": "Månen Ska Lysa Din Väg",
   "motivo": "idioma swe",
   "fuentes": [
+   "angrymetalguy",
    "loudwire",
    "radar_deezer"
   ],
   "fecha": "2025-05-09",
   "familia": [
    "hardrock",
+   "metal",
    "todas"
   ]
  },
@@ -64154,12 +64541,14 @@
   "titulo": "Vattenkrafternas Spel",
   "motivo": "idioma swe",
   "fuentes": [
+   "angrymetalguy",
    "loudwire",
    "radar_deezer"
   ],
   "fecha": "2025-09-26",
   "familia": [
    "hardrock",
+   "metal",
    "todas"
   ]
  },
@@ -64227,6 +64616,78 @@
   "familia": [
    "metal",
    "todas"
+  ]
+ },
+ {
+  "artista": "Skogskult",
+  "titulo": "Skogskult",
+  "motivo": "idioma swe",
+  "fuentes": [
+   "angrymetalguy"
+  ],
+  "fecha": "2025-12-04",
+  "familia": [
+   "metal"
+  ]
+ },
+ {
+  "artista": "Jord",
+  "titulo": "Emellan Träden",
+  "motivo": "idioma swe",
+  "fuentes": [
+   "angrymetalguy"
+  ],
+  "fecha": "2025-09-11",
+  "familia": [
+   "metal"
+  ]
+ },
+ {
+  "artista": "Jordfäst",
+  "titulo": "Blodsdåd Och Hor",
+  "motivo": "idioma swe",
+  "fuentes": [
+   "angrymetalguy"
+  ],
+  "fecha": "2025-07-28",
+  "familia": [
+   "metal"
+  ]
+ },
+ {
+  "artista": "Vildhjarta",
+  "titulo": "Där skogen sjunger under evighetens granar",
+  "motivo": "idioma swe",
+  "fuentes": [
+   "angrymetalguy"
+  ],
+  "fecha": "2025-06-02",
+  "familia": [
+   "metal"
+  ]
+ },
+ {
+  "artista": "Istapp",
+  "titulo": "Sól Tér Sortna",
+  "motivo": "idioma swe",
+  "fuentes": [
+   "angrymetalguy"
+  ],
+  "fecha": "2025-03-17",
+  "familia": [
+   "metal"
+  ]
+ },
+ {
+  "artista": "Häxkapell",
+  "titulo": "Om Jordens Blod Och Urgravens Grepp",
+  "motivo": "idioma swe",
+  "fuentes": [
+   "distortedsound"
+  ],
+  "fecha": "2025-02-03",
+  "familia": [
+   "metal"
   ]
  },
  {
@@ -66478,6 +66939,18 @@
   ]
  },
  {
+  "artista": "COIL",
+  "titulo": "Backwards",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 1993",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2026-01-23",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
   "artista": "A Flock of Seagulls",
   "titulo": "The Best Of A Flock Of Seagulls",
   "motivo": "no es nuevo: MusicBrainz lo fecha el 1993",
@@ -68362,18 +68835,6 @@
   ]
  },
  {
-  "artista": "Black Rain",
-  "titulo": "Black Rain",
-  "motivo": "no es nuevo: MusicBrainz lo fecha el 2006",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-09-12",
-  "familia": [
-   "synthdark"
-  ]
- },
- {
   "artista": "Zombina & The Skeletones",
   "titulo": "Death Valley High",
   "motivo": "no es nuevo: MusicBrainz lo fecha el 2006",
@@ -69850,6 +70311,18 @@
   "fecha": "2026-01-28",
   "familia": [
    "todas"
+  ]
+ },
+ {
+  "artista": "Wolves",
+  "titulo": "Wolves",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2013-12-25",
+  "fuentes": [
+   "angrymetalguy"
+  ],
+  "fecha": "2025-09-17",
+  "familia": [
+   "metal"
   ]
  },
  {
@@ -72610,6 +73083,18 @@
   ]
  },
  {
+  "artista": "Caregah",
+  "titulo": "Osmium",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2023-10-06",
+  "fuentes": [
+   "distortedsound"
+  ],
+  "fecha": "2025-06-04",
+  "familia": [
+   "metal"
+  ]
+ },
+ {
   "artista": "Blokeacola",
   "titulo": "Quasars and Fluff",
   "motivo": "no es nuevo: MusicBrainz lo fecha el 2023-10-06",
@@ -72846,6 +73331,18 @@
   ]
  },
  {
+  "artista": "The Defect",
+  "titulo": "Death x Destiny",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2024",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-02-07",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
   "artista": "saoirse dream",
   "titulo": "saoirse dream",
   "motivo": "no es nuevo: MusicBrainz lo fecha el 2024",
@@ -72960,11 +73457,25 @@
   "titulo": "Sirens",
   "motivo": "no es nuevo: MusicBrainz lo fecha el 2024-01-31",
   "fuentes": [
+   "distortedsound",
    "loudwire"
   ],
   "fecha": "2025-01-10",
   "familia": [
-   "hardrock"
+   "hardrock",
+   "metal"
+  ]
+ },
+ {
+  "artista": "Plague of Stars",
+  "titulo": "Extinction",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2024-01-31",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-01-31",
+  "familia": [
+   "synthdark"
   ]
  },
  {
@@ -73304,6 +73815,7 @@
   "motivo": "no es nuevo: MusicBrainz lo fecha el 2024-06-06",
   "fuentes": [
    "radar_deezer",
+   "regen",
    "sideline"
   ],
   "fecha": "2025-06-21",
@@ -74410,6 +74922,18 @@
   ]
  },
  {
+  "artista": "Interpersonal",
+  "titulo": "The Long Bright Dark",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2024-10-22",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-01-24",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
   "artista": "Near Earth Orbit",
   "titulo": "Divine Inferno",
   "motivo": "no es nuevo: MusicBrainz lo fecha el 2024-10-24",
@@ -75016,6 +75540,18 @@
   ]
  },
  {
+  "artista": "Kingcrown",
+  "titulo": "Nova Atlantis",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2024-11-22",
+  "fuentes": [
+   "angrymetalguy"
+  ],
+  "fecha": "2024-12-15",
+  "familia": [
+   "metal"
+  ]
+ },
+ {
   "artista": "Kendrick Lamar",
   "titulo": "GNX",
   "motivo": "no es nuevo: MusicBrainz lo fecha el 2024-11-22",
@@ -75097,6 +75633,30 @@
   "fecha": "2025-01-18",
   "familia": [
    "synthdark"
+  ]
+ },
+ {
+  "artista": "Filii Nigrantium Infernalium",
+  "titulo": "Pérfida Contracção do Aço",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2024-11-29",
+  "fuentes": [
+   "angrymetalguy"
+  ],
+  "fecha": "2025-01-17",
+  "familia": [
+   "metal"
+  ]
+ },
+ {
+  "artista": "Goatroach",
+  "titulo": "Satanic Decay",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2024-11-30",
+  "fuentes": [
+   "distortedsound"
+  ],
+  "fecha": "2024-12-11",
+  "familia": [
+   "metal"
   ]
  },
  {
@@ -75281,6 +75841,42 @@
   ]
  },
  {
+  "artista": "The Old Dead Tree",
+  "titulo": "Second Thoughts",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2024-12-06",
+  "fuentes": [
+   "angrymetalguy"
+  ],
+  "fecha": "2024-12-10",
+  "familia": [
+   "metal"
+  ]
+ },
+ {
+  "artista": "Nanowar Of Steel",
+  "titulo": "XX Years Of Steel",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2024-12-06",
+  "fuentes": [
+   "distortedsound"
+  ],
+  "fecha": "2024-12-11",
+  "familia": [
+   "metal"
+  ]
+ },
+ {
+  "artista": "Ghostwound",
+  "titulo": "Ghostwound",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2024-12-06",
+  "fuentes": [
+   "distortedsound"
+  ],
+  "fecha": "2024-12-10",
+  "familia": [
+   "metal"
+  ]
+ },
+ {
   "artista": "Josh Rouse",
   "titulo": "Streets of Your Town",
   "motivo": "no es nuevo: MusicBrainz lo fecha el 2024-12-06",
@@ -75338,6 +75934,30 @@
   "fecha": "2025-01-07",
   "familia": [
    "indiepop"
+  ]
+ },
+ {
+  "artista": "Wuldorgast",
+  "titulo": "Cold Light",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2024-12-11",
+  "fuentes": [
+   "angrymetalguy"
+  ],
+  "fecha": "2025-01-19",
+  "familia": [
+   "metal"
+  ]
+ },
+ {
+  "artista": "Caressing Misery",
+  "titulo": "Lost And Serene",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2024-12-12",
+  "fuentes": [
+   "distortedsound"
+  ],
+  "fecha": "2024-12-28",
+  "familia": [
+   "metal"
   ]
  },
  {
@@ -75438,6 +76058,66 @@
   ]
  },
  {
+  "artista": "August Moon",
+  "titulo": "Something Eldritch and Macabre",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2024-12-13",
+  "fuentes": [
+   "angrymetalguy"
+  ],
+  "fecha": "2025-02-18",
+  "familia": [
+   "metal"
+  ]
+ },
+ {
+  "artista": "Winds of Tragedy",
+  "titulo": "Death Wash Over Me",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2024-12-13",
+  "fuentes": [
+   "angrymetalguy"
+  ],
+  "fecha": "2024-12-14",
+  "familia": [
+   "metal"
+  ]
+ },
+ {
+  "artista": "Misanthropy",
+  "titulo": "The Ever-Crushing Weight of Stagnance",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2024-12-13",
+  "fuentes": [
+   "angrymetalguy"
+  ],
+  "fecha": "2024-12-12",
+  "familia": [
+   "metal"
+  ]
+ },
+ {
+  "artista": "Lord Sin",
+  "titulo": "Confessions",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2024-12-13",
+  "fuentes": [
+   "distortedsound"
+  ],
+  "fecha": "2024-12-14",
+  "familia": [
+   "metal"
+  ]
+ },
+ {
+  "artista": "Hades Rising",
+  "titulo": "Chaos",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2024-12-18",
+  "fuentes": [
+   "angrymetalguy"
+  ],
+  "fecha": "2024-12-16",
+  "familia": [
+   "metal"
+  ]
+ },
+ {
   "artista": "Hunter As a Horse",
   "titulo": "The Lost Tapes",
   "motivo": "no es nuevo: MusicBrainz lo fecha el 2024-12-18",
@@ -75471,6 +76151,18 @@
   "fecha": "2024-12-19",
   "familia": [
    "todas"
+  ]
+ },
+ {
+  "artista": "Moondark",
+  "titulo": "The Abysmal Womb",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2024-12-20",
+  "fuentes": [
+   "angrymetalguy"
+  ],
+  "fecha": "2025-02-01",
+  "familia": [
+   "metal"
   ]
  },
  {
@@ -75732,6 +76424,18 @@
   ]
  },
  {
+  "artista": "Dominum",
+  "titulo": "The Dead Don’t Die",
+  "motivo": "no es nuevo: MusicBrainz lo fecha el 2024-12-27",
+  "fuentes": [
+   "distortedsound"
+  ],
+  "fecha": "2025-01-05",
+  "familia": [
+   "metal"
+  ]
+ },
+ {
   "artista": "Rauhbein",
   "titulo": "Adrenalin",
   "motivo": "no es nuevo: MusicBrainz lo fecha el 2024-12-27",
@@ -75920,18 +76624,6 @@
   "artista": "Catherine Leduc",
   "titulo": "Les jours où il neige à tous les postes",
   "motivo": "no es nuevo: MusicBrainz lo fecha el 2025-04-18",
-  "fuentes": [
-   "yearendlists"
-  ],
-  "fecha": "2026-09-22",
-  "familia": [
-   "todas"
-  ]
- },
- {
-  "artista": "PUP",
-  "titulo": "Who Will Look After the Dogs?",
-  "motivo": "no es nuevo: MusicBrainz lo fecha el 2025-05-02",
   "fuentes": [
    "yearendlists"
   ],
@@ -77724,6 +78416,18 @@
    "regen"
   ],
   "fecha": "2025-09-19",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Various Artists",
+  "titulo": "Wish You Were Here (Pink Floyd Tribute – 50 Years Later)",
+  "motivo": "no es un disco de un artista: recopilatorio de varios («Various Artists»)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-09-12",
   "familia": [
    "synthdark"
   ]
@@ -85236,6 +85940,7 @@
   "titulo": "Swan Grinder",
   "motivo": "otro género (según MusicBrainz: australia)",
   "fuentes": [
+   "regen",
    "sideline"
   ],
   "fecha": "2025-10-22",
@@ -85304,6 +86009,18 @@
   "fecha": "2025-12-07",
   "familia": [
    "todas"
+  ]
+ },
+ {
+  "artista": "Bill Leeb",
+  "titulo": "Machine Vision",
+  "motivo": "otro género (según MusicBrainz: bill leeb)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-08-22",
+  "familia": [
+   "synthdark"
   ]
  },
  {
@@ -85590,6 +86307,7 @@
   "titulo": "Synesthesia",
   "motivo": "otro género (según MusicBrainz: classical, jazz, neoclassical new age)",
   "fuentes": [
+   "regen",
    "sideline"
   ],
   "fecha": "2026-02-24",
@@ -85840,18 +86558,6 @@
   "fecha": "2026-08-21",
   "familia": [
    "todas"
-  ]
- },
- {
-  "artista": "Blind Equation",
-  "titulo": "A Funeral In Purgatory",
-  "motivo": "otro género (según MusicBrainz: cybergrind, chiptune, cybergrind)",
-  "fuentes": [
-   "loudwire"
-  ],
-  "fecha": "2025-07-18",
-  "familia": [
-   "hardrock"
   ]
  },
  {
@@ -86519,6 +87225,18 @@
   ]
  },
  {
+  "artista": "Adrian Sherwood",
+  "titulo": "The Collapse of Everything",
+  "motivo": "otro género (según MusicBrainz: dub, trip hop, dub)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-08-22",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
   "artista": "Mount Kimbie",
   "titulo": "The Sunset Violent (Live in Heidelberg)",
   "motivo": "otro género (según MusicBrainz: dubstep, deep house, electronic)",
@@ -86671,6 +87389,7 @@
   "titulo": "Energy & Entropy",
   "motivo": "otro género (según MusicBrainz: electro, electro)",
   "fuentes": [
+   "regen",
    "sideline"
   ],
   "fecha": "2025-06-06",
@@ -87005,6 +87724,7 @@
   "motivo": "otro género (según MusicBrainz: electronic, electronic)",
   "fuentes": [
    "radar_deezer",
+   "regen",
    "sideline"
   ],
   "fecha": "2025-10-01",
@@ -87030,6 +87750,7 @@
   "titulo": "The Coloured Breeze Is A New Dimension",
   "motivo": "otro género (según MusicBrainz: electronic, electronic)",
   "fuentes": [
+   "regen",
    "sideline"
   ],
   "fecha": "2025-05-16",
@@ -87093,6 +87814,32 @@
    "regen"
   ],
   "fecha": "2026-03-20",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Scaler",
+  "titulo": "Endlessly",
+  "motivo": "otro género (según MusicBrainz: electronic, electronic)",
+  "fuentes": [
+   "distortedsound",
+   "regen"
+  ],
+  "fecha": "2025-09-26",
+  "familia": [
+   "metal",
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "King Yosef",
+  "titulo": "Spire of Fear",
+  "motivo": "otro género (según MusicBrainz: electronic, electronic)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-08-15",
   "familia": [
    "synthdark"
   ]
@@ -88301,6 +89048,18 @@
    "radar_musicbrainz"
   ],
   "fecha": "2025-09-28",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
+  "artista": "DJ Drama",
+  "titulo": "Still Snowin'",
+  "motivo": "otro género (según MusicBrainz: hip hop, gangsta rap, southern hip hop)",
+  "fuentes": [
+   "radar_deezer"
+  ],
+  "fecha": "2025-09-29",
   "familia": [
    "todas"
   ]
@@ -90680,18 +91439,6 @@
   ]
  },
  {
-  "artista": "Danheim",
-  "titulo": "Heimferd",
-  "motivo": "otro género (según MusicBrainz: neofolk, neofolk)",
-  "fuentes": [
-   "loudwire"
-  ],
-  "fecha": "2025-10-31",
-  "familia": [
-   "hardrock"
-  ]
- },
- {
   "artista": "1tbsp",
   "titulo": "Big Soaps",
   "motivo": "otro género (según MusicBrainz: neoperreo, outsider house, neoperreo)",
@@ -92844,6 +93591,7 @@
   "titulo": "Ego Death",
   "motivo": "otro género (según MusicBrainz: techno, techno)",
   "fuentes": [
+   "regen",
    "sideline"
   ],
   "fecha": "2026-02-19",
@@ -92857,6 +93605,7 @@
   "motivo": "otro género (según MusicBrainz: techno, techno)",
   "fuentes": [
    "radar_deezer",
+   "regen",
    "sideline"
   ],
   "fecha": "2025-04-10",
@@ -92873,6 +93622,18 @@
    "sideline"
   ],
   "fecha": "2025-03-05",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Simon Carter",
+  "titulo": "Outliers",
+  "motivo": "otro género (según MusicBrainz: techno, techno)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-10-03",
   "familia": [
    "synthdark"
   ]
@@ -95835,6 +96596,42 @@
   ]
  },
  {
+  "artista": "Jah Wobble",
+  "titulo": "Dub Volume 1",
+  "motivo": "otro género (según la descripción de la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-05-26",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Raz Ohara",
+  "titulo": "Memories of Tomorrow",
+  "motivo": "otro género (según la descripción de la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-07-11",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Jason van Wyk",
+  "titulo": "Inherent",
+  "motivo": "otro género (según la descripción de la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-06-13",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
   "artista": "Alda Nova",
   "titulo": "This Is Your Reality",
   "motivo": "otro género (según la descripción de la fuente)",
@@ -95878,6 +96675,30 @@
    "angrymetalguy"
   ],
   "fecha": "2026-03-13",
+  "familia": [
+   "metal"
+  ]
+ },
+ {
+  "artista": "Æl-Fierlen",
+  "titulo": "All Is Far Away",
+  "motivo": "probable EP (4 pistas)",
+  "fuentes": [
+   "angrymetalguy"
+  ],
+  "fecha": "2025-09-22",
+  "familia": [
+   "metal"
+  ]
+ },
+ {
+  "artista": "Ash Twin Project",
+  "titulo": "Tales of a Dying Sun",
+  "motivo": "probable EP (5 pistas)",
+  "fuentes": [
+   "angrymetalguy"
+  ],
+  "fecha": "2025-05-26",
   "familia": [
    "metal"
   ]
@@ -97784,11 +98605,13 @@
   "titulo": "Disburden Disciple",
   "motivo": "reedición o formato especial (según la fuente)",
   "fuentes": [
-   "loudwire"
+   "loudwire",
+   "regen"
   ],
   "fecha": "2025-04-25",
   "familia": [
-   "hardrock"
+   "hardrock",
+   "synthdark"
   ]
  },
  {
@@ -97822,12 +98645,14 @@
   "titulo": "The Host",
   "motivo": "reedición o formato especial (según la fuente)",
   "fuentes": [
+   "distortedsound",
    "loudwire",
    "radar_deezer"
   ],
   "fecha": "2025-05-02",
   "familia": [
    "hardrock",
+   "metal",
    "todas"
   ]
  },
@@ -100207,15 +101032,27 @@
   ]
  },
  {
-  "artista": "Exile",
-  "titulo": "EXILE HITS Anniversary Edition",
+  "artista": "Soma",
+  "titulo": "The Inner Cinema (Reissue)",
   "motivo": "reedición o formato especial (según la fuente)",
   "fuentes": [
-   "radar_musicbrainz"
+   "regen"
   ],
-  "fecha": "2025-05-02",
+  "fecha": "2025-11-12",
   "familia": [
-   "todas"
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Kadaitcha",
+  "titulo": "Urban Somnambulistics (2017 Reissue)",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-04-07",
+  "familia": [
+   "synthdark"
   ]
  },
  {
@@ -100224,9 +101061,35 @@
   "motivo": "reedición o formato especial (según la fuente)",
   "fuentes": [
    "radar_deezer",
-   "radar_musicbrainz"
+   "radar_musicbrainz",
+   "regen"
   ],
   "fecha": "2025-07-04",
+  "familia": [
+   "synthdark",
+   "todas"
+  ]
+ },
+ {
+  "artista": "Bullet For My Valentine",
+  "titulo": "The Poison (20th Anniversary Edition)",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "distortedsound"
+  ],
+  "fecha": "2024-12-20",
+  "familia": [
+   "metal"
+  ]
+ },
+ {
+  "artista": "Exile",
+  "titulo": "EXILE HITS Anniversary Edition",
+  "motivo": "reedición o formato especial (según la fuente)",
+  "fuentes": [
+   "radar_musicbrainz"
+  ],
+  "fecha": "2025-05-02",
   "familia": [
    "todas"
   ]
@@ -108167,6 +109030,7 @@
   "motivo": "tipo excluido: Compilation",
   "fuentes": [
    "radar_deezer",
+   "regen",
    "sideline"
   ],
   "fecha": "2025-07-11",
@@ -108190,6 +109054,18 @@
   ]
  },
  {
+  "artista": "Anders Manga",
+  "titulo": "Singles [2020-2025]",
+  "motivo": "tipo excluido: Compilation",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-07-15",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
   "artista": "Kanonenfieber",
   "titulo": "Soldatenschicksale",
   "motivo": "tipo excluido: Compilation",
@@ -108198,6 +109074,20 @@
    "radar_deezer"
   ],
   "fecha": "2026-01-29",
+  "familia": [
+   "metal",
+   "todas"
+  ]
+ },
+ {
+  "artista": "Black Stone Cherry",
+  "titulo": "This is Black Stone Cherry’s RSD album. The Band Really Likes It",
+  "motivo": "tipo excluido: Compilation",
+  "fuentes": [
+   "distortedsound",
+   "radar_deezer"
+  ],
+  "fecha": "2025-04-13",
   "familia": [
    "metal",
    "todas"
@@ -108259,18 +109149,6 @@
    "radar_deezer"
   ],
   "fecha": "2025-07-26",
-  "familia": [
-   "todas"
-  ]
- },
- {
-  "artista": "Black Stone Cherry",
-  "titulo": "This is Black Stone Cherry's RSD album. The band really likes it.",
-  "motivo": "tipo excluido: Compilation",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-04-18",
   "familia": [
    "todas"
   ]
@@ -110759,11 +111637,13 @@
   "titulo": "Harbingers",
   "motivo": "tipo excluido: Demo",
   "fuentes": [
+   "angrymetalguy",
    "loudwire"
   ],
   "fecha": "2025-06-13",
   "familia": [
-   "hardrock"
+   "hardrock",
+   "metal"
   ]
  },
  {
@@ -111128,6 +112008,18 @@
   ]
  },
  {
+  "artista": "JayDon",
+  "titulo": "Me My Songs & I",
+  "motivo": "tipo excluido: Mixtape/Street",
+  "fuentes": [
+   "radar_deezer"
+  ],
+  "fecha": "2025-10-10",
+  "familia": [
+   "todas"
+  ]
+ },
+ {
   "artista": "The Home Team",
   "titulo": "It Lives, It Changes",
   "motivo": "tipo excluido: Remix",
@@ -111217,6 +112109,32 @@
   ]
  },
  {
+  "artista": "Attrition",
+  "titulo": "A Permanent View? Black Maria Remixed",
+  "motivo": "tipo excluido: Remix",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-01-20",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "As It Is",
+  "titulo": "Never Happy, Ever After X",
+  "motivo": "tipo excluido: Remix",
+  "fuentes": [
+   "distortedsound",
+   "radar_deezer"
+  ],
+  "fecha": "2025-04-26",
+  "familia": [
+   "metal",
+   "todas"
+  ]
+ },
+ {
   "artista": "1000 Eyes",
   "titulo": "SIGNALIS: MEMORIES (Side B)",
   "motivo": "tipo excluido: Remix",
@@ -111248,18 +112166,6 @@
    "radar_deezer"
   ],
   "fecha": "2026-03-25",
-  "familia": [
-   "todas"
-  ]
- },
- {
-  "artista": "As It Is",
-  "titulo": "Never Happy, Ever After X",
-  "motivo": "tipo excluido: Remix",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-04-18",
   "familia": [
    "todas"
   ]
@@ -112078,6 +112984,44 @@
   ]
  },
  {
+  "artista": "Illustrious",
+  "titulo": "Mesmerine 111",
+  "motivo": "tipo excluido: Soundtrack",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-09-15",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
+  "artista": "Nine Inch Nails",
+  "titulo": "Tron: Ares (Original Motion Picture Soundtrack)",
+  "motivo": "tipo excluido: Soundtrack",
+  "fuentes": [
+   "radar_deezer",
+   "regen"
+  ],
+  "fecha": "2025-09-19",
+  "familia": [
+   "synthdark",
+   "todas"
+  ]
+ },
+ {
+  "artista": "FEBRVVM",
+  "titulo": "Space is Red Soundtrack",
+  "motivo": "tipo excluido: Soundtrack",
+  "fuentes": [
+   "regen"
+  ],
+  "fecha": "2025-11-28",
+  "familia": [
+   "synthdark"
+  ]
+ },
+ {
   "artista": "Adrian Younge",
   "titulo": "Strung (Original Motion Picture Soundtrack)",
   "motivo": "tipo excluido: Soundtrack",
@@ -112469,18 +113413,6 @@
    "radar_deezer"
   ],
   "fecha": "2026-08-28",
-  "familia": [
-   "todas"
-  ]
- },
- {
-  "artista": "Nine Inch Nails",
-  "titulo": "TRON: Ares (Original Motion Picture Soundtrack)",
-  "motivo": "tipo excluido: Soundtrack",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-09-19",
   "familia": [
    "todas"
   ]

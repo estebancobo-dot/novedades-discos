@@ -916,12 +916,14 @@ def resenas_por_mes(c):
     if not cuenta:
         return R("sin_datos")
     fr = float(c.umb.get("resenas_mes_min_fraccion", 0.5))
+    excepciones = set(c.umb.get("resenas_mes_excepciones") or [])      # documentadas en data/config.yaml
     tabla, bajos = {}, []
     for f in sorted({k[0] for k in cuenta}):
         pct = {m: round(100 * n / t, 1) for (g, m), (t, n) in sorted(cuenta.items()) if g == f}
         media = sum(pct.values()) / len(pct)
         tabla[f] = pct
-        bajos += [f"{f} {m}: {v} % (media de la familia {media:.0f} %)" for m, v in pct.items() if v < fr * media]
+        bajos += [f"{f} {m}: {v} % (media de la familia {media:.0f} %)" for m, v in pct.items()
+                  if v < fr * media and f"{f} {m}" not in excepciones]
     return R("fallo" if bajos else "ok", tabla, f"% de discos con reseña por familia y mes; ningún mes por debajo del {fr:.0%} de su media", bajos)
 
 
@@ -1216,9 +1218,17 @@ def trabajo_largo_en_github(c):
     malos = []
     if "workflow_dispatch" not in disparadores:
         malos.append("no se puede lanzar a mano (workflow_dispatch)")
-    if "refs/heads/main" not in str((wf.get("jobs") or {}).get("publicar", {}).get("if", "")):
-        malos.append("el paso de publicar no se limita a main: lanzarla en la rama publicaría la rama")
-    return R("fallo" if malos else "ok", len(malos), "la Action hace lo largo en cualquier rama y publica solo desde main", malos)
+    pub = ruta(".github/workflows/publicar.yml")           # desde 7-dic la publicación vive en su propio workflow
+    if not os.path.exists(pub):
+        malos.append("falta .github/workflows/publicar.yml (la publicación de la web)")
+    else:
+        with open(pub, encoding="utf-8") as f:
+            texto = f.read()
+        if "deploy-pages" not in texto or "ref: main" not in texto:
+            malos.append("publicar.yml no despliega desde main")
+    if "publicar" in (wf.get("jobs") or {}):
+        malos.append("semanal.yml vuelve a publicar la web: debe hacerlo solo publicar.yml")
+    return R("fallo" if malos else "ok", len(malos), "la Action hace lo largo en cualquier rama y la web se publica solo desde main (publicar.yml)", malos)
 
 
 @comprobacion

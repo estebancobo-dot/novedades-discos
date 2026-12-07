@@ -2,17 +2,17 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**78 tareas** · pendientes 31 · en curso 3 · hechas 44
+**79 tareas** · pendientes 32 · en curso 2 · hechas 45
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
 
 | Nº | Tarea | Qué | Estado | Para cerrar |
 |---|---|---|---|---|
-| 1 | N0.13 | Tras cargar 2025: discos con reseña por mes por debajo del 50 % de su media (resenas_por_mes); decidir si es falta de fuentes en 2025 o fallo | en_curso | **sí** |
-| 2 | N8.1 | Lista de todos los discos de un periodo (año, 30 días, «todo») con o sin género: hoy sale por fama, sin orden por fecha ni separación; debe salir ordenada por fecha y separada por mes (o día) | pendiente | **sí** |
-| 3 | N1.1 | Crear la rama `datos` con el estado actual de los datos generados | pendiente | **sí** |
-| 4 | N1.2 | La recogida guarda SOLO en `datos` (GIT_RUTAS y push) | pendiente | **sí** |
+| 1 | N8.1 | Lista de todos los discos de un periodo (año, 30 días, «todo») con o sin género: hoy sale por fama, sin orden por fecha ni separación; debe salir ordenada por fecha y separada por mes (o día) | pendiente | **sí** |
+| 2 | N1.1 | Crear la rama `datos` con el estado actual de los datos generados | pendiente | **sí** |
+| 3 | N1.2 | La recogida guarda SOLO en `datos` (GIT_RUTAS y push) | pendiente | **sí** |
+| 4 | N0.14 | Revisar la excepción de resenas_por_mes (indiepop y punk/garage de dic-2025) tras la próxima recogida semanal: quitarla si el mes supera el umbral | pendiente | después |
 | 5 | N1.3 | Mover a `datos` lo que escribe la máquina: docs/estado.md, validacion.md, informe.md, auditoria-mensajes.md, data/validacion*.json | pendiente | **sí** |
 | 6 | N1.7 | publicar-rama.yml solo para código y sin empujar a la rama de trabajo (evita el choque) | pendiente | **sí** |
 | 7 | N1.8 | Datos de ejemplo para las pruebas del navegador (≈200 discos) guardados con el código | pendiente | **sí** |
@@ -181,7 +181,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 |---|---|---|---|---|
 | N0.11 | Tras cargar 2025: quitar los 2 duplicados (Hayward x Dälek; WheelOfTime – Asymmetry con fechas 2025-11-12 y 2026-08-30) | scraper/consolidar.py | comprobación duplicados en verde | hecha |
 | N0.12 | Tras cargar 2025: coherencia fuente/subgénero al 88,6 % (mínimo 90 %): revisar las reglas de las fuentes de country/metal con discos de otros géneros | data/fuentes.yaml, data/mapeo_etiquetas.csv | comprobación coherencia_fuentes ≥ 90 % | hecha |
-| N0.13 | Tras cargar 2025: discos con reseña por mes por debajo del 50 % de su media (resenas_por_mes); decidir si es falta de fuentes en 2025 o fallo | data/config.yaml | comprobación resenas_por_mes en verde o excepción documentada | en_curso |
+| N0.13 | Tras cargar 2025: discos con reseña por mes por debajo del 50 % de su media (resenas_por_mes); decidir si es falta de fuentes en 2025 o fallo | data/config.yaml | resenas_por_mes: metal 2025 al 60-67 %; dic-2025 de indiepop y punk/garage con excepción documentada (N0.14) | hecha |
 
 ## N8
 
@@ -189,3 +189,9 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 |---|---|---|---|---|
 | N8.1 | Lista de todos los discos de un periodo (año, 30 días, «todo») con o sin género: hoy sale por fama, sin orden por fecha ni separación; debe salir ordenada por fecha y separada por mes (o día) | site/app.js, site/styles.css | prueba web: con periodo «Todo» y con un año, las fechas bajan sin saltos y hay cabeceras por mes; sin y con filtro de género | pendiente |
 | N8.2 | Revisión a fondo de TODA la web pantalla por pantalla (inicio, listas, filtros, fichas, géneros, mejores, próximos, mi música, buscador, inglés, móvil) y apuntar cada fallo como tarea; el resultado se guarda como dato y se comprueba cada semana | data/revision_web.csv, tests/e2e/web.mjs | data/revision_web.csv con una fila por pantalla (ok/fallo → tarea) y test que falla si una pantalla no tiene fila | pendiente |
+
+## N0
+
+| Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
+|---|---|---|---|---|
+| N0.14 | Revisar la excepción de resenas_por_mes (indiepop y punk/garage de dic-2025) tras la próxima recogida semanal: quitarla si el mes supera el umbral | data/config.yaml | comprobación resenas_por_mes en verde sin excepciones | pendiente |

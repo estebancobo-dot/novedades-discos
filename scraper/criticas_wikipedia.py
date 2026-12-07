@@ -261,13 +261,20 @@ def main(argv: list[str] | None = None) -> int:
     base = cfg.get("articulo", "https://en.wikipedia.org/wiki/{titulo}?action=raw")
     nombres = cfg.get("plantillas") or ["Album ratings", "Music ratings"]
 
+    bloqueo: list[str] = []          # si Wikipedia nos frena (429/bloqueo): no se le pide nada más, se sigue con la caché
+
     def leer(titulo: str) -> str | None:
+        if bloqueo:
+            return None
         for _ in range(3):                                     # sigue hasta 2 redirecciones
             url = base.format(titulo=urllib.parse.quote(titulo.replace(" ", "_"), safe="()_,'!-.%"))
             try:
                 r = nav.get(url)
-            except (Bloqueado, Prohibido) as e:               # regla del usuario: parar y avisar
-                raise SystemExit(f"críticas de Wikipedia: {e}. Se para y se avisa.")
+            except (Bloqueado, Prohibido) as e:               # regla del usuario: parar y avisar (sin saltarlo)
+                bloqueo.append(str(e))
+                print(f"!! críticas de Wikipedia: {e}. No se le pide nada más a Wikipedia en esta ejecución; "
+                      f"se usan las críticas ya guardadas y el resto de fases sigue.", flush=True)
+                return None
             except ConnectionError:
                 return None
             if r.estado != 200:
@@ -330,6 +337,8 @@ def main(argv: list[str] | None = None) -> int:
         nuevas += fusionar_resenas(d, resenas, "wikipedia")
     guardar_json(p_cache, cache, ensure_ascii=False, indent=0, sort_keys=True)
     guardar_json(p_cand, candidatos, ensure_ascii=False, indent=1)
+    if bloqueo:
+        print("!! AVISO: Wikipedia frenó las lecturas; las críticas nuevas quedan para la próxima ejecución.", flush=True)
     print(f"críticas de Wikipedia: {con_tabla} discos con tabla de críticas · {nuevas} reseñas nuevas · "
           f"{leidos} artículos leídos ahora")
     return 0
