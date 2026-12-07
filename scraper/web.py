@@ -22,7 +22,20 @@ from .util import normalizar
 from .config import cargar_config, cargar_yaml, ruta
 
 URL_WEB = os.environ.get("URL_WEB", "")
-# Campos que solo usa la ficha: van en site/data/fichas/AAAA-MM.json, no en el índice.
+TROZOS_FICHA = 32      # N3.2: los detalles de cada mes se reparten en 32 archivos pequeños (site/data/fichas/AAAA-MM-NN.json): abrir un disco baja ~10 KB, no 0,3 MB
+
+
+def trozo_ficha(id_: str) -> int:
+    """FNV-1a de 32 bits sobre las unidades UTF-16 del id; debe coincidir con trozoFicha() de site/app.js."""
+    h = 0x811C9DC5
+    datos = id_.encode("utf-16-le")
+    for i in range(0, len(datos), 2):
+        h ^= datos[i] | (datos[i + 1] << 8)
+        h = (h * 0x01000193) & 0xFFFFFFFF
+    return h % TROZOS_FICHA
+
+
+# Campos que solo usa la ficha: van en site/data/fichas/AAAA-MM-NN.json, no en el índice.
 CAMPOS_FICHA = ("confianza", "confianza_n", "portada_grande", "pistas", "idioma", "deezer_id", "dicen", "resenas", "fuentes", "enlaces", "etiquetas",
                 "canciones", "oyentes")
 
@@ -245,7 +258,7 @@ def main():
                 d["cita"] = c
     for d in salida:
         det = {k: d[k] for k in CAMPOS_FICHA if d.get(k) not in (None, [], {})}
-        fichas.setdefault(d["fecha"][:7], {})[d["id"]] = det
+        fichas.setdefault(f'{d["fecha"][:7]}-{trozo_ficha(d["id"]):02d}', {})[d["id"]] = det
         # los puntos (interes) no van en el índice: la web los calcula con la fama y los cortes de cada nivel
         indice.append(compactar({**{k: v for k, v in d.items() if k not in CAMPOS_FICHA and k != "interes"}, "n_resenas": len(d["resenas"])}))
     _paginas_artista(base, discos, salida, artistas)
