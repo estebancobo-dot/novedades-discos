@@ -32,8 +32,8 @@ def escribir():
     t, pasos = cargar()
     L = ["# Tareas detalladas", "", "Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.", "",
          f"**{len(t)} tareas** · pendientes {sum(x['estado']=='pendiente' for x in t)} · en curso {sum(x['estado']=='en_curso' for x in t)} · hechas {sum(x['estado']=='hecha' for x in t)}", ""]
-    L += ["", "## Orden de trabajo (lo que falta, en el orden en que se hace)", "", "| Nº | Tarea | Qué | Estado |", "|---|---|---|---|"]
-    L += [f"| {x['orden']} | {x['id']} | {x['que']} | {x['estado']} |" for x in sorted((y for y in t if y['estado'] != 'hecha'), key=lambda y: y['orden'])]
+    L += ["", "## Orden de trabajo (lo que falta, en el orden en que se hace)", "", "| Nº | Tarea | Qué | Estado | Para cerrar |", "|---|---|---|---|---|"]
+    L += [f"| {x['orden']} | {x['id']} | {x['que']} | {x['estado']} | {'**sí**' if x.get('cierre') else 'después'} |" for x in sorted((y for y in t if y['estado'] != 'hecha'), key=lambda y: y['orden'])]
     L += ["", "# Todas las tareas, por grupo", ""]
     grupo = None
     for x in t:
