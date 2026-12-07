@@ -746,3 +746,8 @@ dialog#ficha:focus, dialog#ficha:focus:not(:focus-visible), dialog#ficha :focus:
 
 .lista-anual ul.sin-numero{list-style:none;padding-left:0}
 .flechas-semana{display:inline-flex;align-items:center;gap:6px;margin-left:8px}.flechas-semana .semana-txt{font-size:.8rem;white-space:nowrap}.flechas-semana button:disabled{opacity:.4}
+
+/* N8.1: cabecera de cada mes dentro de una lista larga de resultados */
+.mes-grupo { display: flex; justify-content: space-between; align-items: baseline; margin: 1.6rem 0 .6rem; padding-bottom: .3rem;
+  border-bottom: 1px solid var(--linea, rgba(255,255,255,.14)); font-size: 1.05rem; text-transform: capitalize; }
+.mes-grupo span:last-child { font-size: .85rem; opacity: .7; text-transform: none; }

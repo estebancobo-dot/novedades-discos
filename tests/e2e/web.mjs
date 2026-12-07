@@ -1638,6 +1638,22 @@ for (const ancho of [360, 412, 768, 1280]) {
   comprobar(sinSig && conSig && t0 !== t1 && t2 === t0, `flechas de semana: «${t0}» → «${t1}» → «${t2}» (siguiente desactivada en la actual: ${sinSig})`, 'X57');
   await ctx.close();
 }
+// N8.1 (7-dic): lista larga de resultados (todas las fechas, con y sin género): ordenada por fecha y separada por meses
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES' });
+  const p = await ctx.newPage();
+  for (const [nombre, url] of [['todas las fechas', '?desde=2000-01-01'], ['todas las fechas con género', '?familia=country&desde=2000-01-01']]) {
+    await p.goto(BASE + url, { waitUntil: 'domcontentloaded' });
+    await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('.tarjeta'), null, { timeout: 30000 });
+    await p.waitForTimeout(400);
+    const r = await p.evaluate(() => {
+      const ms = [...document.querySelectorAll('[data-seccion="resultados"] .mes-grupo')].map(h => h.dataset.mes);
+      return { ms, orden: ms.every((m, i) => i === 0 || ms[i - 1] > m), unicos: new Set(ms).size === ms.length };
+    });
+    comprobar(r.ms.length >= 1 && r.orden && r.unicos, `N8.1 ${nombre}: meses de más reciente a más antiguo, cada uno una vez (${r.ms.slice(0, 4).join(', ')}…)`, 'N8.1');
+  }
+  await ctx.close();
+}
 // X37 (N4.8): en «Lo mejor» el filtro de género reduce la lista y todas las filas son de ese género; el mes y la semana también
 {
   const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });

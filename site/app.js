@@ -547,10 +547,22 @@ function pintar() {
   } else if (hayBusqueda() && !porDias()) {
     // Con un filtro o una búsqueda: una sola lista de resultados, los más conocidos primero (no agrupada por semanas,
     // que enseñaba «La semana pasada · 2 discos» aunque el botón dijera «Ver 187»)
-    const orden = ordenFama([...lista]);
+    // N8.1 (7-dic): sin texto de búsqueda y ordenado por fecha (un año, «Todas las fechas», un género…): los meses van de
+    // más reciente a más antiguo, cada uno con su cabecera, y dentro de cada mes los más conocidos primero. Con texto
+    // de búsqueda manda lo que más se parece (los más conocidos primero), como antes.
+    const porMeses = !estado.q && estado.orden === "fecha";
+    const orden = porMeses ? [...lista].sort((a, b) => b.fecha.localeCompare(a.fecha)) : ordenFama([...lista]);
     const vis = orden.slice(0, estado.tandas * DISCOS_POR_TANDA);
+    let cuerpo;
+    if (porMeses) {
+      const grupos = new Map();
+      for (const d of vis) { const m = d.fecha.slice(0, 7); if (!grupos.has(m)) grupos.set(m, []); grupos.get(m).push(d); }
+      const totales = {}; for (const d of orden) { const m = d.fecha.slice(0, 7); totales[m] = (totales[m] || 0) + 1; }
+      cuerpo = [...grupos].map(([m, ds]) => `<h3 class="mes-grupo" data-mes="${m}"><span>${esc(FMT.mesAnio.format(comoFecha(m + "-01")))}${m > HOY.slice(0, 7) ? ` · ${t("ficha.proximamente")}` : ""}</span><span>${t("discos.n", { n: totales[m] })}</span></h3>
+        <div class="rejilla">${ordenFama(ds).map(tarjeta).join("")}</div>`).join("");
+    } else cuerpo = `<div class="rejilla">${vis.map(tarjeta).join("")}</div>`;
     html += `<section class="semana" data-seccion="resultados"><h2><span>${t("resultados.titulo")}</span><span>${t("discos.n", { n: orden.length })}</span></h2>
-      <div class="rejilla">${vis.map(tarjeta).join("")}</div></section>`;
+      ${cuerpo}</section>`;
     if (orden.length > vis.length) html += `<button class="mas" id="mas">${t("comun.ver_mas")}</button>`;
     main.innerHTML = html; pintarMeses();
   } else {
