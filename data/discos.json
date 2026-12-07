@@ -776197,14 +776197,12 @@
   "sello": "Anti‐",
   "familias": [
    "country",
-   "folk",
    "indiepop"
   ],
   "subgeneros": [
    "alt-country",
-   "indie-rock",
    "americana",
-   "contemporary-folk"
+   "indie-rock"
   ],
   "etiquetas_originales": [
    "Album Reviews",
@@ -790482,14 +790480,10 @@
   "estado": "publicado",
   "sello": "[no label]",
   "familias": [
-   "hardrock",
-   "rock"
+   "hardrock"
   ],
   "subgeneros": [
-   "aor",
-   "classic-hard-rock",
-   "prog-rock",
-   "classic-rock"
+   "aor"
   ],
   "etiquetas_originales": [
    "ALBUM REVIEWS",
@@ -898591,13 +898585,11 @@
   "estado": "publicado",
   "sello": "[no label]",
   "familias": [
-   "blues",
    "country"
   ],
   "subgeneros": [
    "alt-country",
-   "americana",
-   "blues-rock"
+   "americana"
   ],
   "etiquetas_originales": [
    "Album Reviews",
@@ -951071,7 +951063,8 @@
   ],
   "subgeneros": [
    "indie-folk",
-   "singer-songwriter"
+   "singer-songwriter",
+   "contemporary-folk"
   ],
   "etiquetas_originales": [
    "Album Reviews",
@@ -1143484,7 +1143477,9 @@
   "familias": [
    "blues"
   ],
-  "subgeneros": [],
+  "subgeneros": [
+   "acoustic-blues"
+  ],
   "etiquetas_originales": [
    "Album Reviews",
    "Bentonia blues",
@@ -1146195,7 +1146190,9 @@
   "familias": [
    "blues"
   ],
-  "subgeneros": [],
+  "subgeneros": [
+   "acoustic-blues"
+  ],
   "etiquetas_originales": [
    "Album Reviews",
    "Bentonia blues",
