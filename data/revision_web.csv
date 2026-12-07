@@ -6,7 +6,7 @@ genero,Un género en todas las fechas,fallo,lo mismo que «todo» (misma cabecer
 filtros,Hoja de filtros abierta,ok,sin fallos visibles,
 mejores,Lo mejor del año,ok,sin fallos visibles,
 proximos,Calendario / próximos,ok,sin fallos visibles,
-generos,Pantalla de géneros,fallo,enseña los botones Recientes/Semana/30 días/Año/Todas y marca «Novedades» aunque no tienen efecto aquí,N8.4
+generos,Pantalla de géneros,fallo,enseña los botones Recientes/Semana/30 días/Año/Todas que no tienen efecto aquí,N8.4
 buscar,Búsqueda de un artista,ok,sin fallos visibles,
 ficha,Ficha de un disco,ok,sin fallos visibles,
 artista,Página de un artista,ok,sin fallos visibles,

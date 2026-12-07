@@ -446,7 +446,7 @@ function rangosRapidos() {
 const RAPIDOS_ARRIBA = ["recientes", "semana", "30", "anio", "todo"];
 function pintarRapidos() {
   // W9: las fechas rápidas, solo en Novedades (en Lo mejor, Próximos, Mi música y el artista no hacen nada)
-  $("#rapidos").hidden = seccionActual() !== "novedades" || !!estado.artista;
+  $("#rapidos").hidden = seccionActual() !== "novedades" || !!estado.artista || estado.generos;
   // arriba, nombres cortos (X27: así caben enteros en una fila en el móvil); en Filtros, los largos
   const chip = corto => ([k, d, h]) => `<button class="chip chip-sm" data-rapido="${k}"
     aria-pressed="${estado.desde === d && estado.hasta === h}">${t(corto && ["semana", "anio", "todo"].includes(k) ? "rapidoc." + k : "rapido." + k)}</button>`;
