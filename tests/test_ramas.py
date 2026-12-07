@@ -1,0 +1,69 @@
+"""N1.1: la rama `datos` existe y tiene los datos; la lógica de comprobación falla cuando falta algo."""
+import pytest
+
+from scraper import ramas
+
+
+def test_sin_rama_o_sin_datos_falla():
+    assert ramas.problemas_de_datos(None)
+    assert len(ramas.problemas_de_datos(["scraper/web.py"])) == 2
+
+
+def test_con_datos_pasa():
+    assert not ramas.problemas_de_datos(["site/data/discos.json", "data/discos.json", "scraper/web.py"])
+
+
+def test_la_rama_datos_real_tiene_site_data_y_data_json():
+    rutas = ramas.ficheros_de_datos()
+    if rutas is None:
+        pytest.skip("la rama datos no está descargada en este entorno")
+    assert not ramas.problemas_de_datos(rutas)
+
+
+# ---- N1.2: sincronizar (main → datos) y superponer (datos → lo que se publica), con un repositorio de juguete ----
+import subprocess
+
+
+def _g(cwd, *a):
+    return subprocess.run(["git", *a], cwd=cwd, capture_output=True, text=True, check=True).stdout
+
+
+def _repo(tmp_path):
+    r = str(tmp_path)
+    _g(r, "init", "-q", "-b", "main"); _g(r, "config", "user.email", "t@t"); _g(r, "config", "user.name", "t")
+    for ruta, txt in {"scraper/a.py": "v1", "scraper/vieja.py": "x", "data/fuentes.yaml": "f1", "data/discos.json": "main-viejo",
+                      "site/app.js": "js1", ".github/workflows/w.yml": "w1"}.items():
+        (tmp_path / ruta).parent.mkdir(parents=True, exist_ok=True); (tmp_path / ruta).write_text(txt)
+    _g(r, "add", "-A"); _g(r, "commit", "-qm", "base")
+    _g(r, "branch", "datos")
+    # main sigue: cambia código y configuración, borra un fichero, toca un workflow y un dato generado
+    (tmp_path / "scraper/a.py").write_text("v2"); (tmp_path / "data/fuentes.yaml").write_text("f2")
+    (tmp_path / "scraper/nueva.py").write_text("n"); (tmp_path / ".github/workflows/w.yml").write_text("w2")
+    (tmp_path / "data/discos.json").write_text("main-otro")
+    _g(r, "rm", "-q", "scraper/vieja.py"); _g(r, "add", "-A"); _g(r, "commit", "-qm", "main avanza")
+    _g(r, "checkout", "-q", "datos")
+    (tmp_path / "data/discos.json").write_text("DATOS-NUEVO"); _g(r, "add", "-A"); _g(r, "commit", "-qm", "carga")
+    return r
+
+
+def test_sincronizar_trae_el_codigo_de_main_y_respeta_los_datos(tmp_path):
+    r = _repo(tmp_path)
+    res = ramas.sincronizar(r, ["data/*.json"], base="main")
+    assert res["ok"] and res["commit"]
+    assert (tmp_path / "scraper/a.py").read_text() == "v2"             # código nuevo
+    assert (tmp_path / "scraper/nueva.py").exists()                    # fichero nuevo de main
+    assert not (tmp_path / "scraper/vieja.py").exists()                # lo que main borró
+    assert (tmp_path / "data/fuentes.yaml").read_text() == "f2"        # configuración (no generada): de main
+    assert (tmp_path / "data/discos.json").read_text() == "DATOS-NUEVO"  # dato generado: el de `datos`
+    assert (tmp_path / ".github/workflows/w.yml").read_text() == "w1"  # los workflows no se tocan
+    assert not ramas.sincronizar(r, ["data/*.json"], base="main")["commit"]   # repetirlo no cambia nada
+
+
+def test_superponer_pone_los_datos_de_datos_sobre_main(tmp_path):
+    r = _repo(tmp_path)
+    _g(r, "checkout", "-q", "main")
+    assert (tmp_path / "data/discos.json").read_text() == "main-otro"
+    res = ramas.superponer(r, ["data/*.json"], origen="datos")
+    assert res["ok"] and res["ficheros"] == 1
+    assert (tmp_path / "data/discos.json").read_text() == "DATOS-NUEVO"
+    assert (tmp_path / "scraper/a.py").read_text() == "v2"             # el código sigue siendo el de main

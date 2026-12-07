@@ -47,6 +47,27 @@ def test_publicar_se_lanza_con_cambios_de_la_web_a_mano_y_desde_publicar_rama():
     assert "publicar.yml/dispatches" in open(os.path.join(RAIZ, ".github/workflows/semanal.yml"), encoding="utf-8").read()
 
 
-def test_publicar_rama_reintenta_si_la_rama_avanzo():
+def test_publicar_rama_no_empuja_a_la_rama_de_trabajo():
+    """N1.7: la fusión a main la hace GitHub en el servidor; el workflow no hace `git push` (evita chocar con la sesión)."""
     t = open(os.path.join(RAIZ, ".github/workflows/publicar-rama.yml"), encoding="utf-8").read()
-    assert "for i in 1 2 3 4" in t and 'git push -q origin "HEAD:$RAMA" && break' in t
+    assert "git push" not in "\n".join(l for l in t.splitlines() if not l.strip().startswith("#"))
+    assert "estado_pipeline" not in t, "ya no espera a ninguna carga de datos"
+    assert "pulls/$n/merge" in t and "publicar.yml/dispatches" in t
+
+
+def test_las_cargas_de_datos_trabajan_solo_en_la_rama_datos():
+    """N1.2: semanal.yml hace checkout de `datos`, trae el código de main y no sube nunca a la rama de código."""
+    wf = yaml.safe_load(open(os.path.join(RAIZ, ".github/workflows/semanal.yml"), encoding="utf-8").read())
+    pasos = wf["jobs"]["datos"]["steps"]
+    co = next(p for p in pasos if str(p.get("uses", "")).startswith("actions/checkout"))
+    assert co["with"]["ref"] == "datos"
+    txt = open(os.path.join(RAIZ, ".github/workflows/semanal.yml"), encoding="utf-8").read()
+    assert "scraper.ramas sincronizar" in txt
+    assert not re.search(r"git push[^\n]*(main|claude/)", txt), "la carga no puede subir a main ni a la rama de código"
+    assert "-f ref=main" in txt and "publicar.yml/dispatches" in txt      # y al acabar pide publicar con main + datos
+
+
+def test_publicar_pone_los_datos_de_datos_sobre_el_codigo_de_main():
+    txt = open(os.path.join(RAIZ, ".github/workflows/publicar.yml"), encoding="utf-8").read()
+    assert "ref: main" in txt and "git fetch -q origin datos" in txt and "scraper.ramas superponer" in txt
+    assert txt.index("scraper.ramas superponer") < txt.index("upload-pages-artifact")   # antes de empaquetar la web

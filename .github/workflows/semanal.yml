@@ -35,12 +35,24 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 340          # el máximo de GitHub son 360; lo pendiente sigue al día siguiente
     steps:
+      # 7-dic (N1.2): las cargas de datos trabajan SOLO en la rama `datos` (con el código de main) y solo suben a `datos`.
+      # Así un cambio de la web en main no choca con una carga larga, ni espera a que acabe. La web se publica
+      # con el código de main y los datos de `datos` (publicar.yml).
       - uses: actions/checkout@v4
+        with:
+          ref: datos
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Traer a la rama de datos el código de main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q origin main
+          python -m scraper.ramas sincronizar
       - name: Recuperar páginas y lecturas guardadas de la ejecución anterior
         uses: actions/cache/restore@v4
         with:
@@ -180,9 +192,9 @@ jobs:
           PY
 
       # La publicación de la web es otro workflow con su propia cola (publicar.yml): una carga larga ya no la bloquea
-      # y publicar un cambio de la web ya no pasa por aquí. Solo en main (la semanal): al acabar los datos, se publica.
+      # y publicar un cambio de la web ya no pasa por aquí. Al acabar los datos (en cualquier rama desde la que se lance), se publica.
       - name: Pedir la publicación de la web (solo en main)
-        if: github.ref == 'refs/heads/main' && success()
+        if: success()
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/publicar.yml/dispatches" -f ref=main

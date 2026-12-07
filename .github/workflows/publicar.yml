@@ -1,6 +1,6 @@
 name: Publicar la web
 
-# Solo despliega la web de `main` en GitHub Pages. Cola propia («publicar»): no espera a las cargas de datos (semanal.yml, cola «datos»)
+# Despliega en GitHub Pages el código de la web de `main` con los datos de la rama `datos` encima. Cola propia («publicar»): no espera a las cargas de datos (semanal.yml, cola «datos»)
 # ni las bloquea. Se lanza: al cambiar el código de la web en main, desde publicar-rama.yml tras fusionar, al acabar la semanal y a mano.
 # (N1.4–N1.6, 7-dic-2026)
 
@@ -30,6 +30,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
+      # 7-dic (N1.2): el código de la web sale de main y los DATOS de la rama `datos` (lo que escriben las cargas):
+      # una carga larga y un cambio de la web ya no se estorban.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Poner encima los datos de la rama datos
+        run: |
+          git fetch -q origin datos
+          python -m scraper.ramas superponer
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

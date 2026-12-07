@@ -1,0 +1,110 @@
+"""N1.1: la rama `datos` (7-dic-2026). Guarda lo que escribe la máquina (data/*.json, site/data, site/img, …) para que una
+carga larga de datos y un cambio de la web no se estorben: el código vive en `main` y los datos en `datos`.
+
+    python -m scraper.ramas                  # comprueba que `datos` existe y tiene site/data y data/*.json
+    python -m scraper.ramas sincronizar      # (en la rama `datos`) trae de main TODO lo que no es dato generado
+    python -m scraper.ramas superponer       # (en main) pone encima los datos generados de la rama `datos`
+
+«Dato generado» = los patrones de data/config.yaml → publicacion.datos_de_la_rama (una sola lista para todo).
+Las cargas de datos trabajan en `datos` (con el código de main) y solo suben a `datos`; la publicación de la web toma el
+código de main y los datos de `datos`. Así nada de lo uno espera a lo otro (N1.2).
+"""
+from __future__ import annotations
+
+import fnmatch
+import os
+import re
+import subprocess
+import sys
+
+from .config import RAIZ, cargar_config
+
+RAMA_DATOS = "datos"
+
+
+# Lo que nunca se trae de main a `datos`: los workflows (con el token de una Action no se pueden subir cambios en ellos) y
+# lo que ya es del propio entorno de git.
+NO_SINCRONIZAR = [".github/*", ".git/*"]
+
+
+def _git(*args: str, raiz: str | None = None) -> str | None:
+    r = subprocess.run(["git", *args], cwd=raiz or RAIZ, capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+def patrones_generados() -> list[str]:
+    return list((cargar_config().get("publicacion") or {}).get("datos_de_la_rama") or [])
+
+
+def es_generado(ruta: str, patrones: list[str]) -> bool:
+    return any(fnmatch.fnmatch(ruta, p) for p in patrones)
+
+
+def _pathspec(raiz: str, ref: str, rutas: list[str]) -> bool:
+    """git checkout <ref> -- <rutas> (sin límite de argumentos: las rutas van por la entrada estándar)."""
+    if not rutas:
+        return True
+    r = subprocess.run(["git", "checkout", ref, "--pathspec-from-file=-", "--pathspec-file-nul"], cwd=raiz,
+                       input="\0".join(rutas), capture_output=True, text=True)
+    return r.returncode == 0
+
+
+def sincronizar(raiz: str, patrones: list[str], base: str = "origin/main") -> dict:
+    """En la rama actual (`datos`): deja TODO lo que no es dato generado igual que en `base` (main): ficheros nuevos o
+    cambiados se copian y los que main ya no tiene se quitan. Lo generado no se toca. Hace un commit si hay cambios."""
+    en_base = [r for r in (_git("ls-tree", "-r", "--name-only", base, raiz=raiz) or "").split("\n") if r]
+    aqui = [r for r in (_git("ls-files", raiz=raiz) or "").split("\n") if r]
+    propio = lambda r: es_generado(r, patrones) or any(fnmatch.fnmatch(r, p) for p in NO_SINCRONIZAR)
+    traer = [r for r in en_base if not propio(r)]
+    quitar = [r for r in aqui if r not in set(en_base) and not propio(r)]
+    ok = _pathspec(raiz, base, traer)
+    for r in quitar:
+        subprocess.run(["git", "rm", "-q", "-f", "--", r], cwd=raiz, capture_output=True)
+    subprocess.run(["git", "add", "-A", "--", *traer] if traer else ["git", "status", "-s"], cwd=raiz, capture_output=True)
+    hay = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=raiz).returncode != 0
+    if hay:
+        subprocess.run(["git", "commit", "-q", "-m", "Código de main (sincronizado)"], cwd=raiz, capture_output=True)
+    return {"ok": ok, "traidos": len(traer), "quitados": len(quitar), "commit": hay}
+
+
+def superponer(raiz: str, patrones: list[str], origen: str = "origin/datos") -> dict:
+    """En la copia de main que se va a publicar: los datos generados salen de `datos` (los de main, si hay, quedan
+    sustituidos). No hace commit: solo prepara la carpeta que se publica."""
+    en_origen = [r for r in (_git("ls-tree", "-r", "--name-only", origen, raiz=raiz) or "").split("\n") if r]
+    generados = [r for r in en_origen if es_generado(r, patrones)]
+    ok = _pathspec(raiz, origen, generados)
+    return {"ok": ok, "ficheros": len(generados)}
+
+
+def ficheros_de_datos(rama: str = RAMA_DATOS) -> list[str] | None:
+    """Rutas de la rama `datos` (la local o la remota); None si no existe o no está descargada."""
+    for ref in (f"origin/{rama}", rama):
+        salida = _git("ls-tree", "-r", "--name-only", ref)
+        if salida is not None:
+            return salida.split("\n")
+    return None
+
+
+def problemas_de_datos(rutas: list[str] | None) -> list[str]:
+    if rutas is None:
+        return ["la rama `datos` no existe (o no está descargada)"]
+    p = []
+    if not any(r.startswith("site/data/") for r in rutas):
+        p.append("`datos` no tiene site/data")
+    if not any(re.fullmatch(r"data/[^/]+\.json", r) for r in rutas):
+        p.append("`datos` no tiene data/*.json")
+    return p
+
+
+def main() -> int:
+    if len(sys.argv) > 1 and sys.argv[1] in ("sincronizar", "superponer"):
+        r = (sincronizar if sys.argv[1] == "sincronizar" else superponer)(RAIZ, patrones_generados())
+        print(sys.argv[1], r)
+        return 0 if r["ok"] else 1
+    p = problemas_de_datos(ficheros_de_datos())
+    print("rama datos: " + ("correcta" if not p else "; ".join(p)))
+    return 1 if p else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
