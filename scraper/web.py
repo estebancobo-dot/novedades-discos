@@ -192,7 +192,9 @@ def main():
     senales = {}            # señales de fama de cada disco (se convierten en la fama 0–100 al final)
     principal = lambda d: (d.get("mbid_artistas") or [None])[0]
     salida = []
+    ids_fuentes: set = set()       # N4.21: cuántas fuentes distintas aparecen en los discos (cifra del pie de la web)
     for d in discos:
+        ids_fuentes.update(x["id"] for x in d.get("fuentes", []))
         peq, gra = _portadas(d.get("portada"), d.get("deezer"))
         notas = [n for n in (nota_10(r.get("nota")) for r in d.get("resenas", [])) if n is not None]
         media = round(sum(notas) / len(notas), 1) if notas else None
@@ -288,6 +290,7 @@ def main():
     mejores_ligero = {a: {k: v for k, v in i.items() if k != "lista"} for a, i in mejores.items()}
     with open(os.path.join(base, "data/discos.json"), "w", encoding="utf-8") as f:
         json.dump({"actualizado": actualizado, "familias": familias, "mejores": mejores_ligero,
+                   "cifras": {"fuentes": len(ids_fuentes), "listas": sum(i.get("n_listas", 0) for i in mejores_ligero.values())},
                    "ponderacion": {"media": round(media_global, 2), "peso": peso_prior},
                    "imprescindible": cfg_web.get("imprescindible") or {"nota": 8.0, "resenas": 3},
                    "under_radar": cfg_web.get("under_radar") or {"resenas": 2, "fama_max": 31, "max": 8},

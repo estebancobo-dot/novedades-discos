@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**79 tareas** · pendientes 28 · en curso 2 · hechas 49
+**79 tareas** · pendientes 27 · en curso 2 · hechas 50
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -37,8 +37,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 26 | N4.18 | Etiquetas libres de los medios en la ficha (solo las ya recogidas) | pendiente | después |
 | 27 | N4.19 | Pestañas de año/década en las listas anuales y «muy esperados» | pendiente | después |
 | 28 | N4.20 | Logo de cada medio en las listas anuales | pendiente | después |
-| 29 | N4.21 | Cifras de la base en la portada (nº de discos, medios, listas) | pendiente | después |
-| 30 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | pendiente | después |
+| 29 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | pendiente | después |
 
 # Todas las tareas, por grupo
 
@@ -168,7 +167,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N4.18 | Etiquetas libres de los medios en la ficha (solo las ya recogidas) | site/app.js | prueba web: etiquetas visibles y filtran | pendiente |
 | N4.19 | Pestañas de año/década en las listas anuales y «muy esperados» | site/app.js | prueba web: cambiar de año cambia la lista | pendiente |
 | N4.20 | Logo de cada medio en las listas anuales | site/app.js, site/styles.css | prueba web: cada lista muestra su logo sin romper la carga (≤ 2 KB por logo) | pendiente |
-| N4.21 | Cifras de la base en la portada (nº de discos, medios, listas) | site/app.js | prueba web: las cifras coinciden con discos.json | pendiente |
+| N4.21 | Cifras de la base en la portada (nº de discos, medios, listas) | site/app.js | prueba web: las cifras coinciden con discos.json | hecha |
 | N4.22 | Marcar `con_puesto: true` en las fuentes de listas anuales que de verdad vienen ordenadas (Top 50, Forty Best, Roots Music Report…) tras comprobar el orden de su página, y relanzar solo esas fuentes | data/fuentes.yaml | tests/test_listas_puesto.py + comprobación: en cada fuente con_puesto los puestos son 1..n sin repetidos | pendiente |
 
 ## N0

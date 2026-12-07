@@ -151,7 +151,11 @@ function aplicarTextos() {
   }));
   const sel = $("#idioma");
   if (sel) { sel.innerHTML = IDIOMAS.map(l => `<option value="${l}" lang="${l}">${l.toUpperCase()}</option>`).join(""); sel.value = LANG; }
-  if (DATOS) $("#actualizado").textContent = t("pie.actualizado", { n: DATOS.total ?? DATOS.discos.length, fecha: fechaLarga(DATOS.actualizado) });
+  if (DATOS) {
+    $("#actualizado").textContent = t("pie.actualizado", { n: DATOS.total ?? DATOS.discos.length, fecha: fechaLarga(DATOS.actualizado) });
+    // N4.21: las cifras de la base (fuentes y listas anuales), solo si el índice las trae
+    if (DATOS.cifras) $("#actualizado").textContent += " · " + t("pie.cifras", { fuentes: FMT.num.format(DATOS.cifras.fuentes), listas: FMT.num.format(DATOS.cifras.listas) });
+  }
 }
 
 // ------------------------------------------------------------ utilidades
