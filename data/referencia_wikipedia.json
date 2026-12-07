@@ -1,5 +1,5 @@
 {
-"fecha": "2026-12-06",
+"fecha": "2026-12-07",
 "discos": [
 {
 "artista": "Rawayana",
@@ -4826,6 +4826,15 @@
 "ep": false
 },
 {
+"artista": "Joshua Bassett",
+"titulo": "Easier",
+"articulo": "Easier (album)",
+"fecha": "2026-08-14",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
 "artista": "Jungle",
 "titulo": "Sunshine",
 "articulo": "Sunshine (Jungle album)",
@@ -6799,7 +6808,7 @@
 {
 "artista": "Daniela Lalita",
 "titulo": "Tac Tac",
-"articulo": "Tac Tac (EP)",
+"articulo": "Tac Tac",
 "fecha": "2026-11-13",
 "genero": null,
 "nuestro": false,
@@ -7026,7 +7035,7 @@
 "titulo": "Worst Man in America",
 "articulo": "Worst Man in America",
 "fecha": "2026-12-04",
-"genero": null,
+"genero": "Pop",
 "nuestro": false,
 "ep": false
 },
