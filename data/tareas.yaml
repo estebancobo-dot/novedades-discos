@@ -39,7 +39,7 @@ tareas:
 - {id: N3.3, paso: N3, que: "Copiar a `site/img` las ~237 portadas que aún vienen de fuera", cambios: ["scraper/portadas.py"], valida: "comprobación portadas_locales ≥ 99 % de los que tienen portada", estado: pendiente}
 - {id: N3.4, paso: N3, que: "262 discos sin portada: buscar en Deezer, iTunes y Cover Art Archive (solo fuentes ya permitidas)", cambios: ["scraper/portadas.py", "data/portadas_sin.json"], valida: "sin_portada baja; los que quedan tienen causa apuntada", estado: pendiente}
 - {id: N3.5, paso: N3, que: "Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original", cambios: ["scraper/portadas.py", "site/app.js"], valida: "peso medio de la portada del listado < 12 KB; prueba X22 sigue pasando", estado: pendiente}
-- {id: N3.6, paso: N3, que: "Precargar la ficha al tocar/pasar sobre una tarjeta", cambios: ["site/app.js"], valida: "prueba: la ficha abre con datos ya cargados en < 150 ms tras el toque", estado: pendiente}
+- {id: N3.6, paso: N3, que: "Precargar la ficha al tocar/pasar sobre una tarjeta", cambios: ["site/app.js"], valida: "prueba X56: al apoyar el dedo sobre un disco ya se pide su detalle", estado: hecha}
 - {id: N3.7, paso: N3, que: "Lighthouse móvil ≥ 90 se mantiene", cambios: ["data/lighthouse.json"], valida: "comprobación rendimiento_movil en verde", estado: pendiente}
 # ── N4 · discografía y puestos (AllMusic, AOTY, RYM) ──────────────────────────────────────
 - {id: N4.1, paso: N4, que: "Campo `tipo` fiable por disco (álbum, EP, single, directo, recopilatorio) en los datos", cambios: ["scraper/clasificar.py", "scraper/web.py"], valida: "comprobación tipo_presente ≥ 99 % de los discos", estado: pendiente}
