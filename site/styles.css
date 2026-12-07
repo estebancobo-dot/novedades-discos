@@ -749,5 +749,6 @@ dialog#ficha:focus, dialog#ficha:focus:not(:focus-visible), dialog#ficha :focus:
 
 /* N8.1: cabecera de cada mes dentro de una lista larga de resultados */
 .mes-grupo { display: flex; justify-content: space-between; align-items: baseline; margin: 1.6rem 0 .6rem; padding-bottom: .3rem;
-  border-bottom: 1px solid var(--linea, rgba(255,255,255,.14)); font-size: 1.05rem; text-transform: capitalize; }
+  border-bottom: 1px solid var(--linea, rgba(255,255,255,.14)); font-size: 1.05rem; }
+.mes-grupo span:first-child::first-letter { text-transform: uppercase; }   /* «Diciembre de 2026» (capitalize ponía «De») */
 .mes-grupo span:last-child { font-size: .85rem; opacity: .7; text-transform: none; }

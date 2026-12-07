@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**79 tareas** · pendientes 23 · en curso 2 · hechas 54
+**81 tareas** · pendientes 23 · en curso 2 · hechas 56
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -13,27 +13,27 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 2 | N1.10 | Prueba de humo real: recogida incremental en marcha + cambio de interfaz publicado a la vez | pendiente | **sí** |
 | 3 | N0.4 | R13: clasificación correcta con datos suficientes (acuerdo con Wikipedia) | pendiente | **sí** |
 | 4 | N0.10 | 535 discos «Sin subgénero»: bajar con reglas de la taxonomía (sin crear subgéneros) | pendiente | **sí** |
-| 5 | N8.2 | Revisión a fondo de TODA la web pantalla por pantalla (inicio, listas, filtros, fichas, géneros, mejores, próximos, mi música, buscador, inglés, móvil) y apuntar cada fallo como tarea; el resultado se guarda como dato y se comprueba cada semana | pendiente | **sí** |
-| 6 | N0.7 | Q039/Q069: listas del usuario (yearendlists) tenidas en cuenta, comprobado en la web | pendiente | **sí** |
-| 7 | N3.3 | Copiar a `site/img` las ~237 portadas que aún vienen de fuera | pendiente | **sí** |
-| 8 | N3.4 | 262 discos sin portada: buscar en Deezer, iTunes y Cover Art Archive (solo fuentes ya permitidas) | pendiente | **sí** |
-| 9 | N3.7 | Lighthouse móvil ≥ 90 se mantiene | pendiente | **sí** |
-| 10 | N7.1 | Pruebas inestables (X25, X26) más robustas en GitHub: esperas por estado, no por tiempo | en_curso | **sí** |
-| 11 | N0.6 | F5 orden ponderado por nº de reseñas sin prueba en navegador | pendiente | después |
-| 12 | N0.8 | Americana UK y Louder Than War bloqueadas: buscar fuente alternativa legal (sin saltar bloqueos) | pendiente | después |
-| 13 | N4.22 | Marcar `con_puesto: true` en las fuentes de listas anuales que de verdad vienen ordenadas (Top 50, Forty Best, Roots Music Report…) tras comprobar el orden de su página, y relanzar solo esas fuentes | pendiente | después |
-| 14 | N4.7 | Guardar el puesto de cada disco en cada lista anual (hoy sale alfabético) | en_curso | después |
-| 15 | N4.1 | Campo `tipo` fiable por disco (álbum, EP, single, directo, recopilatorio) en los datos | pendiente | después |
-| 16 | N4.11 | Distintivo de disco destacado por la crítica y botón «solo destacados» (AllMusic Editors' Choice, RYM destacadas) | pendiente | después |
-| 17 | N4.12 | Ficha de artista: país, años activos, miembros y estilos con datos de fuentes abiertas (sin copiar biografías) | pendiente | después |
-| 18 | N4.13 | Ficha de disco: duración total, formato y duración por tema con datos abiertos | pendiente | después |
-| 19 | N4.14 | Mejores canciones del año y agregado de todas las listas anuales | pendiente | después |
-| 20 | N4.15 | Ampliar la portada a pantalla completa al tocarla | pendiente | después |
-| 21 | N4.17 | Discografía: sección «aparece en» y orden por popularidad | pendiente | después |
-| 22 | N4.18 | Etiquetas libres de los medios en la ficha (solo las ya recogidas) | pendiente | después |
-| 23 | N4.19 | Pestañas de año/década en las listas anuales y «muy esperados» | pendiente | después |
-| 24 | N4.20 | Logo de cada medio en las listas anuales | pendiente | después |
-| 25 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | pendiente | después |
+| 5 | N0.7 | Q039/Q069: listas del usuario (yearendlists) tenidas en cuenta, comprobado en la web | pendiente | **sí** |
+| 6 | N3.3 | Copiar a `site/img` las ~237 portadas que aún vienen de fuera | pendiente | **sí** |
+| 7 | N3.4 | 262 discos sin portada: buscar en Deezer, iTunes y Cover Art Archive (solo fuentes ya permitidas) | pendiente | **sí** |
+| 8 | N3.7 | Lighthouse móvil ≥ 90 se mantiene | pendiente | **sí** |
+| 9 | N7.1 | Pruebas inestables (X25, X26) más robustas en GitHub: esperas por estado, no por tiempo | en_curso | **sí** |
+| 10 | N0.6 | F5 orden ponderado por nº de reseñas sin prueba en navegador | pendiente | después |
+| 11 | N0.8 | Americana UK y Louder Than War bloqueadas: buscar fuente alternativa legal (sin saltar bloqueos) | pendiente | después |
+| 12 | N4.22 | Marcar `con_puesto: true` en las fuentes de listas anuales que de verdad vienen ordenadas (Top 50, Forty Best, Roots Music Report…) tras comprobar el orden de su página, y relanzar solo esas fuentes | pendiente | después |
+| 13 | N4.7 | Guardar el puesto de cada disco en cada lista anual (hoy sale alfabético) | en_curso | después |
+| 14 | N4.1 | Campo `tipo` fiable por disco (álbum, EP, single, directo, recopilatorio) en los datos | pendiente | después |
+| 15 | N4.11 | Distintivo de disco destacado por la crítica y botón «solo destacados» (AllMusic Editors' Choice, RYM destacadas) | pendiente | después |
+| 16 | N4.12 | Ficha de artista: país, años activos, miembros y estilos con datos de fuentes abiertas (sin copiar biografías) | pendiente | después |
+| 17 | N4.13 | Ficha de disco: duración total, formato y duración por tema con datos abiertos | pendiente | después |
+| 18 | N4.14 | Mejores canciones del año y agregado de todas las listas anuales | pendiente | después |
+| 19 | N4.15 | Ampliar la portada a pantalla completa al tocarla | pendiente | después |
+| 20 | N4.17 | Discografía: sección «aparece en» y orden por popularidad | pendiente | después |
+| 21 | N4.18 | Etiquetas libres de los medios en la ficha (solo las ya recogidas) | pendiente | después |
+| 22 | N4.19 | Pestañas de año/década en las listas anuales y «muy esperados» | pendiente | después |
+| 23 | N4.20 | Logo de cada medio en las listas anuales | pendiente | después |
+| 24 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | pendiente | después |
+| 25 | N8.4 | Pantalla de Géneros: quitar los botones de periodo (Recientes/Semana/30 días/Año/Todas) y no marcar «Novedades» como activa, porque no tienen efecto ahí | pendiente | después |
 
 # Todas las tareas, por grupo
 
@@ -179,10 +179,17 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
 |---|---|---|---|---|
 | N8.1 | Lista de todos los discos de un periodo (año, 30 días, «todo») con o sin género: hoy sale por fama, sin orden por fecha ni separación; debe salir ordenada por fecha y separada por mes (o día) | site/app.js, site/styles.css | prueba web: con periodo «Todo» y con un año, las fechas bajan sin saltos y hay cabeceras por mes; sin y con filtro de género | hecha |
-| N8.2 | Revisión a fondo de TODA la web pantalla por pantalla (inicio, listas, filtros, fichas, géneros, mejores, próximos, mi música, buscador, inglés, móvil) y apuntar cada fallo como tarea; el resultado se guarda como dato y se comprueba cada semana | data/revision_web.csv, tests/e2e/web.mjs | data/revision_web.csv con una fila por pantalla (ok/fallo → tarea) y test que falla si una pantalla no tiene fila | pendiente |
+| N8.2 | Revisión a fondo de TODA la web pantalla por pantalla (inicio, listas, filtros, fichas, géneros, mejores, próximos, mi música, buscador, inglés, móvil) y apuntar cada fallo como tarea; el resultado se guarda como dato y se comprueba cada semana | data/revision_web.csv, tests/e2e/web.mjs | data/revision_web.csv con una fila por pantalla (ok/fallo → tarea) y test que falla si una pantalla no tiene fila | hecha |
 
 ## N0
 
 | Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
 |---|---|---|---|---|
 | N0.14 | Revisar la excepción de resenas_por_mes (indiepop y punk/garage de dic-2025) tras la próxima recogida semanal: quitarla si el mes supera el umbral | data/config.yaml | comprobación resenas_por_mes en verde sin excepciones | pendiente |
+
+## N8
+
+| Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
+|---|---|---|---|---|
+| N8.3 | Cabecera de mes con «De» en mayúscula («Diciembre De 2026») en las listas largas | site/styles.css, tests/e2e/web.mjs | prueba N8.1: ninguna cabecera de mes lleva « De » y todas empiezan por mayúscula | hecha |
+| N8.4 | Pantalla de Géneros: quitar los botones de periodo (Recientes/Semana/30 días/Año/Todas) y no marcar «Novedades» como activa, porque no tienen efecto ahí | site/app.js | prueba web: en la pantalla de géneros no hay botones de periodo y la pestaña activa es la de Géneros | pendiente |

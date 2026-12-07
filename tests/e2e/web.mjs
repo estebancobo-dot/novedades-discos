@@ -1651,9 +1651,10 @@ for (const ancho of [360, 412, 768, 1280]) {
     const r = await p.evaluate(() => {
       const ms = [...document.querySelectorAll('[data-seccion="resultados"] .mes-grupo')].map(h => h.dataset.mes);
       const hoy = new Date().toISOString().slice(0, 7), ya = ms.filter(m => m <= hoy), prox = ms.filter(m => m > hoy);
-      return { ms, orden: ya.every((m, i) => i === 0 || ya[i - 1] > m) && prox.every((m, i) => i === 0 || prox[i - 1] < m) && ms.join() === ya.concat(prox).join(), unicos: new Set(ms).size === ms.length };
+      const cab = [...document.querySelectorAll('[data-seccion="resultados"] .mes-grupo span:first-child')].map(s => s.textContent);
+      return { cabeceraBien: cab.every(t => /^\p{Lu}/u.test(t) && !/\sDe\s/.test(t)), ms, orden: ya.every((m, i) => i === 0 || ya[i - 1] > m) && prox.every((m, i) => i === 0 || prox[i - 1] < m) && ms.join() === ya.concat(prox).join(), unicos: new Set(ms).size === ms.length };
     });
-    comprobar(r.ms.length >= 1 && r.orden && r.unicos, `N8.1 ${nombre}: meses ya salidos de más reciente a más antiguo, los próximos al final, cada mes una vez (${r.ms.slice(0, 4).join(', ')}…)`, 'N8.1');
+    comprobar(r.ms.length >= 1 && r.orden && r.unicos && r.cabeceraBien, `N8.1 ${nombre}: meses ya salidos de más reciente a más antiguo, los próximos al final, cada mes una vez (${r.ms.slice(0, 4).join(', ')}…)`, 'N8.1');
   }
   await ctx.close();
 }
