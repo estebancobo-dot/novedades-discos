@@ -2,30 +2,36 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**83 tareas** · pendientes 15 · en curso 2 · hechas 66
+**89 tareas** · pendientes 20 · en curso 3 · hechas 66
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
 
 | Nº | Tarea | Qué | Estado | Para cerrar |
 |---|---|---|---|---|
-| 1 | N0.14 | Revisar la excepción de resenas_por_mes (indiepop y punk/garage de dic-2025) tras la próxima recogida semanal: quitarla si el mes supera el umbral | pendiente | después |
-| 2 | N0.4 | R13: clasificación correcta con datos suficientes (acuerdo con Wikipedia) | pendiente | **sí** |
-| 3 | N0.10 | 535 discos «Sin subgénero»: bajar con reglas de la taxonomía (sin crear subgéneros) | pendiente | **sí** |
-| 4 | N0.7 | Q039/Q069: listas del usuario (yearendlists) tenidas en cuenta, comprobado en la web | pendiente | **sí** |
-| 5 | N3.3 | Copiar a `site/img` las ~237 portadas que aún vienen de fuera | pendiente | **sí** |
-| 6 | N3.4 | 262 discos sin portada: buscar en Deezer, iTunes y Cover Art Archive (solo fuentes ya permitidas) | pendiente | **sí** |
-| 7 | N7.1 | Pruebas inestables (X25, X26) más robustas en GitHub: esperas por estado, no por tiempo | en_curso | **sí** |
-| 8 | N0.8 | Americana UK y Louder Than War bloqueadas: buscar fuente alternativa legal (sin saltar bloqueos) | pendiente | después |
-| 9 | N4.22 | Marcar `con_puesto: true` en las fuentes de listas anuales que de verdad vienen ordenadas (Top 50, Forty Best, Roots Music Report…) tras comprobar el orden de su página, y relanzar solo esas fuentes | pendiente | después |
-| 10 | N4.7 | Guardar el puesto de cada disco en cada lista anual (hoy sale alfabético) | en_curso | después |
-| 11 | N4.1 | Campo `tipo` fiable por disco (álbum, EP, single, directo, recopilatorio) en los datos | pendiente | después |
-| 12 | N4.11 | Distintivo de disco destacado por la crítica y botón «solo destacados» (AllMusic Editors' Choice, RYM destacadas) | pendiente | después |
-| 13 | N4.12 | Ficha de artista: país, años activos, miembros y estilos con datos de fuentes abiertas (sin copiar biografías) | pendiente | después |
-| 14 | N4.13 | Ficha de disco: duración total, formato y duración por tema con datos abiertos | pendiente | después |
-| 15 | N4.14 | Mejores canciones del año y agregado de todas las listas anuales | pendiente | después |
-| 16 | N4.20 | Logo de cada medio en las listas anuales | pendiente | después |
-| 17 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | pendiente | después |
+| 1 | N9.1 | Análisis UX y diseño pantalla por pantalla (Novedades, Lo mejor, Próximos, Mi música, ficha de disco, artista, Géneros, filtros, buscador) frente a AllMusic, AOTY, RYM, Metacritic, Pitchfork, NMT y a las guías de usabilidad web y móvil de internet: qué hacen, qué dicen las guías, qué tenemos (captura propia), qué falla y tarea por cada hueco; empezar por la ficha de disco, que el usuario encuentra confusa | en_curso | después |
+| 2 | N0.14 | Revisar la excepción de resenas_por_mes (indiepop y punk/garage de dic-2025) tras la próxima recogida semanal: quitarla si el mes supera el umbral | pendiente | después |
+| 3 | N0.4 | R13: clasificación correcta con datos suficientes (acuerdo con Wikipedia) | pendiente | **sí** |
+| 4 | N0.10 | 535 discos «Sin subgénero»: bajar con reglas de la taxonomía (sin crear subgéneros) | pendiente | **sí** |
+| 5 | N0.7 | Q039/Q069: listas del usuario (yearendlists) tenidas en cuenta, comprobado en la web | pendiente | **sí** |
+| 6 | N3.3 | Copiar a `site/img` las ~237 portadas que aún vienen de fuera | pendiente | **sí** |
+| 7 | N3.4 | 262 discos sin portada: buscar en Deezer, iTunes y Cover Art Archive (solo fuentes ya permitidas) | pendiente | **sí** |
+| 8 | N7.1 | Pruebas inestables (X25, X26) más robustas en GitHub: esperas por estado, no por tiempo | en_curso | **sí** |
+| 9 | N0.8 | Americana UK y Louder Than War bloqueadas: buscar fuente alternativa legal (sin saltar bloqueos) | pendiente | después |
+| 10 | N4.22 | Marcar `con_puesto: true` en las fuentes de listas anuales que de verdad vienen ordenadas (Top 50, Forty Best, Roots Music Report…) tras comprobar el orden de su página, y relanzar solo esas fuentes | pendiente | después |
+| 11 | N4.7 | Guardar el puesto de cada disco en cada lista anual (hoy sale alfabético) | en_curso | después |
+| 12 | N4.1 | Campo `tipo` fiable por disco (álbum, EP, single, directo, recopilatorio) en los datos | pendiente | después |
+| 13 | N4.11 | Distintivo de disco destacado por la crítica y botón «solo destacados» (AllMusic Editors' Choice, RYM destacadas) | pendiente | después |
+| 14 | N4.12 | Ficha de artista: país, años activos, miembros y estilos con datos de fuentes abiertas (sin copiar biografías) | pendiente | después |
+| 15 | N4.13 | Ficha de disco: duración total, formato y duración por tema con datos abiertos | pendiente | después |
+| 16 | N4.14 | Mejores canciones del año y agregado de todas las listas anuales | pendiente | después |
+| 17 | N4.20 | Logo de cada medio en las listas anuales | pendiente | después |
+| 18 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | pendiente | después |
+| 19 | N9.2 | Ficha de disco: cabecera compacta (portada ≤ 30 % de la pantalla en móvil; nota y título visibles sin bajar) | pendiente | después |
+| 20 | N9.3 | Ficha de disco: «Escuchar» como botón principal arriba, «Comprar» agrupado, y guardar/escuchado/favorito como iconos | pendiente | después |
+| 21 | N9.4 | Ficha de disco: reseñas 5 a la vista y «ver las N», listas y canciones plegadas (la ficha no pasa de 2,5 pantallas) | pendiente | después |
+| 22 | N9.5 | Ficha de disco: botones anterior/siguiente completos y sin aro negro en el de volver | pendiente | después |
+| 23 | N9.6 | Comprobar por qué reseñas de medios distintos salen todas con 10,0 y la media es 8,1 (posible fallo de conversión de notas) | pendiente | después |
 
 # Todas las tareas, por grupo
 
@@ -155,6 +161,22 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N4.18 | Etiquetas libres de los medios en la ficha (solo las ya recogidas) | site/app.js | prueba web: etiquetas visibles y filtran | hecha |
 | N4.19 | Pestañas de año en las listas anuales (hecho 7-dic; «muy esperados» pasó a N4.23) | site/app.js | prueba web: cambiar de año cambia la lista | hecha |
 | N4.23 | Pestaña «muy esperados» (próximos lanzamientos más esperados) junto a las listas anuales | site/app.js | prueba web: la pestaña muestra solo discos próximos y cambia la lista | hecha |
+
+## N9
+
+| Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
+|---|---|---|---|---|
+| N9.1 | Análisis UX y diseño pantalla por pantalla (Novedades, Lo mejor, Próximos, Mi música, ficha de disco, artista, Géneros, filtros, buscador) frente a AllMusic, AOTY, RYM, Metacritic, Pitchfork, NMT y a las guías de usabilidad web y móvil de internet: qué hacen, qué dicen las guías, qué tenemos (captura propia), qué falla y tarea por cada hueco; empezar por la ficha de disco, que el usuario encuentra confusa | docs/analisis-ux.md, data/tareas.yaml | docs/analisis-ux.md con una sección por pantalla (referencias, guías citadas, captura nuestra, fallos, tareas) y tests/test_analisis_ux.py: todas las pantallas cubiertas y cada hueco enlazado a una tarea existente | en_curso |
+| N9.2 | Ficha de disco: cabecera compacta (portada ≤ 30 % de la pantalla en móvil; nota y título visibles sin bajar) | site/app.js, site/styles.css, tests/e2e/web.mjs | prueba web: en 412×923 el título y la nota están dentro de la primera pantalla y la portada ocupa ≤ 30 % del alto | pendiente |
+| N9.3 | Ficha de disco: «Escuchar» como botón principal arriba, «Comprar» agrupado, y guardar/escuchado/favorito como iconos | site/app.js, site/styles.css, tests/e2e/web.mjs | prueba web: el botón Escuchar está en la primera pantalla de la ficha | pendiente |
+| N9.4 | Ficha de disco: reseñas 5 a la vista y «ver las N», listas y canciones plegadas (la ficha no pasa de 2,5 pantallas) | site/app.js, site/styles.css, tests/e2e/web.mjs | prueba web: alto de la ficha ≤ 2,5 × el alto de pantalla en móvil con 30+ reseñas | pendiente |
+| N9.5 | Ficha de disco: botones anterior/siguiente completos y sin aro negro en el de volver | site/app.js, site/styles.css, tests/e2e/web.mjs | prueba web: ambos botones dentro de la barra, ≥ 44 px, sin outline al abrir | pendiente |
+| N9.6 | Comprobar por qué reseñas de medios distintos salen todas con 10,0 y la media es 8,1 (posible fallo de conversión de notas) | site/app.js, site/styles.css, tests/e2e/web.mjs | comprobación de datos: ninguna reseña con nota 10 sin que el medio la dé; test con el caso Fontaines D.C. – Dopamine Chamber | pendiente |
+
+## N4
+
+| Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
+|---|---|---|---|---|
 | N4.20 | Logo de cada medio en las listas anuales | site/app.js, site/styles.css | prueba web: cada lista muestra su logo sin romper la carga (≤ 2 KB por logo) | pendiente |
 | N4.21 | Cifras de la base en la portada (nº de discos, medios, listas) | site/app.js | prueba web: las cifras coinciden con discos.json | hecha |
 | N4.22 | Marcar `con_puesto: true` en las fuentes de listas anuales que de verdad vienen ordenadas (Top 50, Forty Best, Roots Music Report…) tras comprobar el orden de su página, y relanzar solo esas fuentes | data/fuentes.yaml | tests/test_listas_puesto.py + comprobación: en cada fuente con_puesto los puestos son 1..n sin repetidos | pendiente |
