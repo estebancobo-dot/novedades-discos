@@ -1433,6 +1433,15 @@
 "ep": false
 },
 {
+"artista": "Laura Pausini",
+"titulo": "Io canto 2",
+"articulo": "Io canto 2",
+"fecha": "2026-03-13",
+"genero": "Pop",
+"nuestro": false,
+"ep": false
+},
+{
 "artista": "Tinariwen",
 "titulo": "Hoggar",
 "articulo": "Hoggar",
@@ -3863,6 +3872,15 @@
 "ep": false
 },
 {
+"artista": "Tierra Whack",
+"titulo": "Whack's Museum",
+"articulo": "Whack's Museum",
+"fecha": "2026-06-19",
+"genero": "Hip-hop",
+"nuestro": false,
+"ep": false
+},
+{
 "artista": "YG",
 "titulo": "The Gentlemen's Club",
 "articulo": "The Gentlemen's Club",
@@ -5492,6 +5510,15 @@
 "ep": false
 },
 {
+"artista": "Røry",
+"titulo": "Bloodletting",
+"articulo": "Bloodletting (Røry album)",
+"fecha": "2026-09-04",
+"genero": "Alternative rock, metalcore",
+"nuestro": true,
+"ep": false
+},
+{
 "artista": "Bloc Party",
 "titulo": "Anatomy of a Brief Romance",
 "articulo": "Anatomy of a Brief Romance",
@@ -5843,6 +5870,15 @@
 "ep": false
 },
 {
+"artista": "Ms. Rachel",
+"titulo": "I'm So Happy",
+"articulo": "I'm So Happy",
+"fecha": "2026-09-25",
+"genero": "Children's",
+"nuestro": false,
+"ep": false
+},
+{
 "artista": "Nessa Barrett",
 "titulo": "Tough Love",
 "articulo": "Tough Love (Nessa Barrett album)",
@@ -5936,6 +5972,15 @@
 "artista": "Brymir",
 "titulo": "What We Leave Behind",
 "articulo": "What We Leave Behind (album)",
+"fecha": "2026-10-02",
+"genero": "Melodic death metal, symphonic death metal",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Ella Hooper",
+"titulo": "Overnight Success",
+"articulo": "Overnight Success (Ella Hooper album)",
 "fecha": "2026-10-02",
 "genero": null,
 "nuestro": false,
@@ -6063,7 +6108,7 @@
 "titulo": "A Man from the Future",
 "articulo": "A Man from the Future",
 "fecha": "2026-10-09",
-"genero": null,
+"genero": "Electronic, spoken word",
 "nuestro": false,
 "ep": false
 },
@@ -6315,8 +6360,8 @@
 "titulo": "Prophecies",
 "articulo": "Prophecies (Dragonland album)",
 "fecha": "2026-10-23",
-"genero": null,
-"nuestro": false,
+"genero": "Power metal",
+"nuestro": true,
 "ep": false
 },
 {
@@ -6657,7 +6702,7 @@
 "titulo": "Aura of Decay",
 "articulo": "Aura of Decay",
 "fecha": "2026-11-06",
-"genero": "Progressive death metal, black metal",
+"genero": "Progressive death metal, blackened death metal",
 "nuestro": true,
 "ep": false
 },
@@ -6693,7 +6738,7 @@
 "titulo": "Fresh",
 "articulo": "Fresh (Lil Baby album)",
 "fecha": "2026-11-06",
-"genero": "Southern hip-hop, trap",
+"genero": "Southern rap, trap",
 "nuestro": false,
 "ep": false
 },
@@ -6747,8 +6792,8 @@
 "titulo": "I Thought This Story Wasn't About Me",
 "articulo": "I Thought This Story Wasn't About Me",
 "fecha": "2026-11-06",
-"genero": "Pop, electropop",
-"nuestro": true,
+"genero": "Pop, electronic",
+"nuestro": false,
 "ep": false
 },
 {
@@ -6756,7 +6801,7 @@
 "titulo": "Pirouette",
 "articulo": "Pirouette (2hollis album)",
 "fecha": "2026-11-11",
-"genero": null,
+"genero": "EDM, rage",
 "nuestro": false,
 "ep": false
 },
@@ -6810,8 +6855,8 @@
 "titulo": "Tac Tac",
 "articulo": "Tac Tac",
 "fecha": "2026-11-13",
-"genero": null,
-"nuestro": false,
+"genero": "Experimental electronic, avant-pop, art-pop",
+"nuestro": true,
 "ep": false
 },
 {
@@ -7008,7 +7053,7 @@
 "titulo": "Nitrous",
 "articulo": "Nitrous (album)",
 "fecha": "2026-12-04",
-"genero": "hip-hop",
+"genero": "Hip-hop",
 "nuestro": false,
 "ep": false
 },
