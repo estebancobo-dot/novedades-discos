@@ -593,6 +593,7 @@ def _traducciones(idiomas: list[str], **campos: dict) -> dict:
 def _sub(sid: str, sd: dict, fk: str, idiomas: list[str]) -> dict:
     return {"id": sid, "nombre": sd.get("nombre", sid), "frontera": bool(sd.get("frontera")),
             "descripcion": sd.get("descripcion", ""), "familia": fk,
+            "alias": sorted({normalizar(x) for x in (sd.get("alias") or [])} - {""}),      # N4.18: las etiquetas de la ficha que son de este subgénero filtran por él
             **_traducciones(idiomas, nombre=_en_idiomas(sd, "nombre", idiomas),
                             descripcion=_en_idiomas(sd, "descripcion", idiomas))}
 

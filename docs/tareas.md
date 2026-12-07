@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**83 tareas** · pendientes 18 · en curso 2 · hechas 63
+**83 tareas** · pendientes 17 · en curso 2 · hechas 64
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -25,10 +25,9 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 14 | N4.12 | Ficha de artista: país, años activos, miembros y estilos con datos de fuentes abiertas (sin copiar biografías) | pendiente | después |
 | 15 | N4.13 | Ficha de disco: duración total, formato y duración por tema con datos abiertos | pendiente | después |
 | 16 | N4.14 | Mejores canciones del año y agregado de todas las listas anuales | pendiente | después |
-| 17 | N4.18 | Etiquetas libres de los medios en la ficha (solo las ya recogidas) | pendiente | después |
-| 18 | N4.20 | Logo de cada medio en las listas anuales | pendiente | después |
-| 19 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | pendiente | después |
-| 20 | N4.23 | Pestaña «muy esperados» (próximos lanzamientos más esperados) junto a las listas anuales | pendiente | después |
+| 17 | N4.20 | Logo de cada medio en las listas anuales | pendiente | después |
+| 18 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | pendiente | después |
+| 19 | N4.23 | Pestaña «muy esperados» (próximos lanzamientos más esperados) junto a las listas anuales | pendiente | después |
 
 # Todas las tareas, por grupo
 
@@ -155,7 +154,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N4.15 | Ampliar la portada a pantalla completa al tocarla | site/app.js, site/styles.css | prueba web: tocar la portada la amplía y se cierra con la X | hecha |
 | N4.16 | «Hace N años»: disco aniversario del día | scraper/web.py, site/app.js | prueba web: aparece un disco con la fecha correcta | hecha |
 | N4.17 | Discografía: sección «aparece en» y orden por popularidad | site/app.js | prueba web: orden por popularidad cambia la lista | hecha |
-| N4.18 | Etiquetas libres de los medios en la ficha (solo las ya recogidas) | site/app.js | prueba web: etiquetas visibles y filtran | pendiente |
+| N4.18 | Etiquetas libres de los medios en la ficha (solo las ya recogidas) | site/app.js | prueba web: etiquetas visibles y filtran | hecha |
 | N4.19 | Pestañas de año en las listas anuales (hecho 7-dic; «muy esperados» pasó a N4.23) | site/app.js | prueba web: cambiar de año cambia la lista | hecha |
 | N4.23 | Pestaña «muy esperados» (próximos lanzamientos más esperados) junto a las listas anuales | site/app.js | prueba web: la pestaña muestra solo discos próximos y cambia la lista | pendiente |
 | N4.20 | Logo de cada medio en las listas anuales | site/app.js, site/styles.css | prueba web: cada lista muestra su logo sin romper la carga (≤ 2 KB por logo) | pendiente |

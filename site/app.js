@@ -12,7 +12,7 @@ const SERVICIOS = { deezer: "Deezer", spotify: "Spotify", apple: "Apple Music", 
   qobuz: "Qobuz", youtube: "YouTube", musicbrainz: "MusicBrainz", discogs: "Discogs", allmusic: "AllMusic" };
 const SIN_SUB = "_sin";
 
-let DATOS = null, SUB = {}, HOY = "", POR_ID = {}, FAMA_CORTES = [];
+let DATOS = null, ALIAS_SUB = {}, SUB = {}, HOY = "", POR_ID = {}, FAMA_CORTES = [];
 const estado = { familia: "todas", subs: new Set(), desde: "", hasta: "", sello: "", q: "",
   orden: "fecha", destacados: false, milista: false, tandas: 1, anio: "", notaMin: 0, conResenas: false, misArtistas: false, artista: "", unoPorArtista: false, pais: "" };
 
@@ -161,6 +161,8 @@ function aplicarTextos() {
 // ------------------------------------------------------------ utilidades
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+// igual que scraper.util.normalizar (la clave con la que el servidor guarda los alias de cada subgénero)
+const claveEtiqueta = s => norm(s).replace(/[&+]/g, " and ").replace(/['’`]/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/^(the|a|an) /, "").replace(/\s+/g, " ").trim();
 const enc = encodeURIComponent;
 const comoFecha = iso => new Date(iso.slice(0, 10) + "T12:00:00Z");
 function fechaLarga(iso, exacta = true) {
@@ -1487,7 +1489,8 @@ async function abrirFicha(id) {
       ${d.deezer_id ? `<div class="reproductor"><button class="b-escuchar" id="fEscuchar">${t("ficha.escuchar_aqui")}</button></div>` : ""}
       <div class="enlaces" style="margin-top:8px">${enlacesEscucha(d)}</div>
       <h3>${t("ficha.comprar")}</h3><div class="enlaces">${enlacesEscucha(d, "comprar")}</div>
-      ${d.etiquetas?.length ? `<h3>${t("ficha.etiquetas")}</h3><p class="etiquetas">${d.etiquetas.map(t => `<span>${esc(t)}</span>`).join("")}</p>` : ""}
+      ${d.etiquetas?.length ? `<h3>${t("ficha.etiquetas")}</h3><p class="etiquetas">${d.etiquetas.map(e => { const sb = ALIAS_SUB[claveEtiqueta(e)];
+        return sb ? `<button class="etiqueta-enlace" data-filtro-sub="${esc(sb)}" title="${esc(t("ficha.ver_sub", { nombre: nombreSub(sb) }))}">${esc(e)}</button>` : `<span>${esc(e)}</span>`; }).join("")}</p>` : ""}
       <div id="fRelacionados">${htmlRelacionados(d)}</div>
       <h3>${t("ficha.ver_nota_en")}</h3><div class="enlaces">${otras}</div>
       <h3>${t("ficha.aparece_en")}</h3><ul class="f-lista">${fuentes}</ul>
@@ -1771,6 +1774,8 @@ Promise.all([primerasPortadas.then(() => fetch("data/inicio.json", { cache: "no-
         const prev = SUB[s.id];
         SUB[s.id] = { ...(prev || s), familias: [...new Set([...(prev?.familias || []), fk])] };
       }
+    for (const f of Object.values(datos.familias)) for (const g of f.grupos) for (const sb of g.subs)      // N4.18: etiqueta → subgénero (por alias de la taxonomía)
+      for (const al of [...(sb.alias || []), claveEtiqueta(sb.nombre || "")]) if (al && !(al in ALIAS_SUB)) ALIAS_SUB[al] = sb.id;
     for (const d of datos.discos) POR_ID[d.id] = d;
     // las sugerencias de sello (~1.400) se crean al tocar el campo, no al abrir la web (eran el 40 % de la página; U10)
     $("#fSello").addEventListener("focus", async () => {

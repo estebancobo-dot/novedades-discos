@@ -1868,6 +1868,25 @@ for (const ancho of [360, 412, 768, 1280]) {
   comprobar(r.primero && r.ultimo && r.opciones.includes('popular') && (!r.hayLista || r.listas), `discografía: orden «más popular» (el más famoso primero, los que no conocemos al final) y «aparece en N listas» (${JSON.stringify(r)})`, 'N4.17');
   await ctx.close();
 }
+// N4.18: las etiquetas de la ficha que son un subgénero de la taxonomía se ven y filtran por él
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 60000 });
+  await p.waitForSelector('.tarjeta'); await p.waitForTimeout(800);
+  const prep = await p.evaluate(async () => {
+    const sub = Object.values(DATOS.familias)[0].grupos[0].subs[0]; const d = DATOS.discos[0];
+    await cargarDetalle(d); d.etiquetas = [sub.nombre.toUpperCase(), 'etiqueta-que-no-es-estilo'];
+    await abrirFicha(d.id); return { sub: sub.id, nombre: sub.nombre };
+  });
+  await p.waitForSelector('#ficha .etiquetas', { timeout: 15000 });
+  const t = await p.evaluate(() => ({ enlaces: document.querySelectorAll('#ficha .etiquetas button[data-filtro-sub]').length, planas: document.querySelectorAll('#ficha .etiquetas span').length }));
+  await p.click('#ficha .etiquetas button[data-filtro-sub]'); await p.waitForTimeout(600);
+  const f = await p.evaluate(() => ({ subs: [...estado.subs], ficha: document.querySelector('#ficha').open }));
+  comprobar(t.enlaces === 1 && t.planas === 1 && f.subs.join() === prep.sub && !f.ficha, `etiquetas de la ficha: «${prep.nombre}» es enlace y filtra por su subgénero (${JSON.stringify({ ...t, ...f })}), la que no es estilo queda plana`, 'N4.18');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta

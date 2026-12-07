@@ -765,3 +765,7 @@ dialog#ficha .ampliada .amp-x { position: absolute; top: 8px; right: 8px; width:
 .pestanas-listas { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 10px; }
 .pestanas-listas button { min-height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid var(--linea); background: none; color: var(--tinta); font: inherit; cursor: pointer; }
 .pestanas-listas button[aria-selected="true"] { background: var(--tinta); color: var(--fondo, #fff); border-color: var(--tinta); }
+
+/* N4.18: las etiquetas de la ficha que son un subgénero de la taxonomía filtran por él */
+.etiquetas .etiqueta-enlace { font: inherit; font-size: 12px; border: 1px solid var(--linea); border-radius: 999px; padding: 2px 9px; background: none; color: var(--tinta); cursor: pointer; text-decoration: underline dotted; min-height: 28px; }
+.etiquetas .etiqueta-enlace:hover { background: var(--linea); }
