@@ -4,7 +4,7 @@
   "navegador": 18,
   "rechazada": 1,
   "fallo": 5,
-  "pendiente": 2
+  "pendiente": 3
  },
  "peticiones": [
   {
@@ -1611,6 +1611,21 @@
     "X32 · web:X32: pasa en el navegador",
     "X34 · web:X34: pasa en el navegador",
     "X35 · web:X35: pasa en el navegador"
+   ]
+  },
+  {
+   "id": "Q099",
+   "mensaje": 156,
+   "tambien": [],
+   "pide": "Cuánto queda de 2025 (gestión asíncrona sola, sin que él vigile); comparar una por una las capturas de AllMusic, AOTY y RYM con nuestra web a bajo nivel; y por qué N0 y N1 no se hacen ya",
+   "requisitos": [
+    "N4",
+    "N7"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "N4 · paso del plan todavía sin hacer (data/plan_cierre.yaml)",
+    "N7 · paso del plan todavía sin hacer (data/plan_cierre.yaml)"
    ]
   }
  ]
