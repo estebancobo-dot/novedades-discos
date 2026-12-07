@@ -210,6 +210,8 @@
   "filtros.nota": "Score {n}+",
   "filtros.quitar_todo": "Clear filters",
   "ficha.escuchar_aqui": "Play it here with the Deezer player",
+  "ficha.ampliar": "Enlarge the cover",
+  "ficha.cerrar_portada": "Close the enlarged cover",
   "ficha.anterior": "Previous album",
   "ficha.siguiente": "Next album",
   "ficha.ver_todas_resenas": "See all {n} reviews",

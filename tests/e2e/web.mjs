@@ -1806,6 +1806,28 @@ for (const ancho of [360, 412, 768, 1280]) {
   comprobar(r.ultimo === true, `al volver a la lista se ve el último disco visto (${r.ultimo})`, 'X53');
   await ctx.close();
 }
+// N4.15: tocar la portada de la ficha la amplía a pantalla completa y se cierra con la X o con Esc (la ficha sigue abierta)
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 60000 });
+  await p.waitForSelector('.tarjeta'); await p.waitForTimeout(1000);
+  await p.evaluate(() => { const t = [...document.querySelectorAll('#contenido .tarjeta')].find(x => x.querySelector('img')); t.click(); });
+  await p.waitForSelector('#ficha .f-portada.amplificable', { timeout: 15000 }); await p.waitForTimeout(800);
+  await p.evaluate(() => document.querySelector('#ficha .f-portada').click()); await p.waitForTimeout(400);
+  const a = await p.evaluate(() => { const v = document.querySelector('#ficha .ampliada'); if (!v) return null; const r = v.getBoundingClientRect(), i = v.querySelector('img').getBoundingClientRect();
+    return { cubre: r.width >= innerWidth - 1 && r.height >= innerHeight - 1, ancho: Math.round(i.width), x: !!v.querySelector('.amp-x') }; });
+  comprobar(a && a.cubre && a.x && a.ancho >= 380, `tocar la portada la amplía a pantalla completa (${JSON.stringify(a)})`, 'N4.15');
+  await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+  const e = await p.evaluate(() => ({ amp: !!document.querySelector('#ficha .ampliada'), ficha: document.querySelector('#ficha').open }));
+  comprobar(!e.amp && e.ficha, `Esc cierra la portada ampliada y deja la ficha abierta (${JSON.stringify(e)})`, 'N4.15');
+  await p.evaluate(() => document.querySelector('#ficha .f-portada').click()); await p.waitForTimeout(300);
+  await p.evaluate(() => document.querySelector('#ficha .ampliada .amp-x').click()); await p.waitForTimeout(300);
+  const x = await p.evaluate(() => ({ amp: !!document.querySelector('#ficha .ampliada'), ficha: document.querySelector('#ficha').open }));
+  comprobar(!x.amp && x.ficha, `la X cierra la portada ampliada y deja la ficha abierta (${JSON.stringify(x)})`, 'N4.15');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta

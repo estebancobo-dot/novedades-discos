@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**82 tareas** · pendientes 20 · en curso 2 · hechas 60
+**82 tareas** · pendientes 19 · en curso 2 · hechas 61
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -25,12 +25,11 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 14 | N4.12 | Ficha de artista: país, años activos, miembros y estilos con datos de fuentes abiertas (sin copiar biografías) | pendiente | después |
 | 15 | N4.13 | Ficha de disco: duración total, formato y duración por tema con datos abiertos | pendiente | después |
 | 16 | N4.14 | Mejores canciones del año y agregado de todas las listas anuales | pendiente | después |
-| 17 | N4.15 | Ampliar la portada a pantalla completa al tocarla | pendiente | después |
-| 18 | N4.17 | Discografía: sección «aparece en» y orden por popularidad | pendiente | después |
-| 19 | N4.18 | Etiquetas libres de los medios en la ficha (solo las ya recogidas) | pendiente | después |
-| 20 | N4.19 | Pestañas de año/década en las listas anuales y «muy esperados» | pendiente | después |
-| 21 | N4.20 | Logo de cada medio en las listas anuales | pendiente | después |
-| 22 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | pendiente | después |
+| 17 | N4.17 | Discografía: sección «aparece en» y orden por popularidad | pendiente | después |
+| 18 | N4.18 | Etiquetas libres de los medios en la ficha (solo las ya recogidas) | pendiente | después |
+| 19 | N4.19 | Pestañas de año/década en las listas anuales y «muy esperados» | pendiente | después |
+| 20 | N4.20 | Logo de cada medio en las listas anuales | pendiente | después |
+| 21 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | pendiente | después |
 
 # Todas las tareas, por grupo
 
@@ -154,7 +153,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N4.12 | Ficha de artista: país, años activos, miembros y estilos con datos de fuentes abiertas (sin copiar biografías) | scraper/artistas.py, site/app.js | comprobación: ≥ 60 % de artistas con país; prueba web: se ve en la ficha | pendiente |
 | N4.13 | Ficha de disco: duración total, formato y duración por tema con datos abiertos | scraper/enriquecer.py, site/app.js | comprobación: duración presente en ≥ 70 % de discos con temas | pendiente |
 | N4.14 | Mejores canciones del año y agregado de todas las listas anuales | scraper/web.py, site/app.js | prueba web: agregado ordenado por nº de listas | pendiente |
-| N4.15 | Ampliar la portada a pantalla completa al tocarla | site/app.js, site/styles.css | prueba web: tocar la portada la amplía y se cierra con la X | pendiente |
+| N4.15 | Ampliar la portada a pantalla completa al tocarla | site/app.js, site/styles.css | prueba web: tocar la portada la amplía y se cierra con la X | hecha |
 | N4.16 | «Hace N años»: disco aniversario del día | scraper/web.py, site/app.js | prueba web: aparece un disco con la fecha correcta | hecha |
 | N4.17 | Discografía: sección «aparece en» y orden por popularidad | site/app.js | prueba web: orden por popularidad cambia la lista | pendiente |
 | N4.18 | Etiquetas libres de los medios en la ficha (solo las ya recogidas) | site/app.js | prueba web: etiquetas visibles y filtran | pendiente |

@@ -1527,6 +1527,10 @@ async function abrirFicha(id) {
   if (verResenas) verResenas.onclick = () => { dlg.querySelectorAll("[data-plegada]").forEach(li => { li.hidden = false; li.removeAttribute("data-plegada"); }); verResenas.remove(); };
   completo.then(() => { const caja = $("#fRelacionados", dlg); if (!caja || FICHA_ABIERTA !== d.id) return;
     caja.innerHTML = htmlRelacionados(d); caja.querySelectorAll("[data-abrir]").forEach(b => { b.onclick = () => abrirFicha(b.dataset.abrir); }); }).catch(() => {});
+  // N4.15: tocar la portada la amplía a pantalla completa (se cierra con la X, tocando o con Esc)
+  const caja = $(".f-portada:not(.sin)", dlg);
+  if (caja) { caja.classList.add("amplificable"); caja.tabIndex = 0; caja.setAttribute("role", "button"); caja.setAttribute("aria-label", t("ficha.ampliar"));
+    const abrir = () => ampliarPortada(dlg, d); caja.onclick = abrir; caja.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(); } }; }
   const selServicio = $("#fServicio", dlg); if (selServicio) selServicio.onchange = () => elegirServicio(d, selServicio.value);
   // U7: el reproductor de Deezer se carga solo al pulsar (antes, con cada ficha)
   const escuchar = $("#fEscuchar", dlg);
@@ -1564,6 +1568,21 @@ async function abrirFicha(id) {
   const conFicha = location.pathname + location.search + "#disco=" + enc(id);
   if (FICHA_EN_HISTORIAL) history.replaceState({ ficha: true }, "", conFicha);      // de una ficha a otra: el mismo paso
   else { history.pushState({ ficha: true }, "", conFicha); FICHA_EN_HISTORIAL = true; }
+}
+
+function ampliarPortada(dlg, d) {
+  $(".ampliada", dlg)?.remove();
+  const img = $(".f-portada img.grande", dlg) || $(".f-portada img:not(.base)", dlg) || $(".f-portada img", dlg);
+  const url = (img?.currentSrc || img?.src || d.portada_grande || d.portada || "").replace("/600x600-", "/1000x1000-");
+  if (!url) return;
+  const v = document.createElement("div");
+  v.className = "ampliada"; v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-label", t("ficha.ampliar"));
+  v.innerHTML = `<button class="amp-x" aria-label="${t("ficha.cerrar_portada")}">×</button><img src="${esc(url)}" alt="${esc(d.artista + " – " + d.titulo)}">`;
+  const cerrar = () => { v.remove(); document.removeEventListener("keydown", tecla, true); $(".f-portada", dlg)?.focus({ preventScroll: true }); };
+  const tecla = e => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); cerrar(); } };
+  document.addEventListener("keydown", tecla, true);
+  v.onclick = cerrar;
+  dlg.appendChild(v); $(".amp-x", v).focus();
 }
 
 // ------------------------------------------------------------ eventos
