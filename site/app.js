@@ -891,6 +891,17 @@ function pintarTabla(lista, main) {
 // Calendario de salidas: un mes por bloque (lunes a domingo); cada día con su número de discos y
 // una portada. Al tocar un día se muestran sus discos debajo. Por defecto, el mes en curso.
 function pintarCalendario(lista, main) {
+  // N4.23: pestañas «Calendario» y «Muy esperados» (los próximos lanzamientos más conocidos, de más a menos fama)
+  const vista = estado.vistaProx === "esperados" ? "esperados" : "calendario";
+  const pestanas = `<div class="pestanas-listas pestanas-prox" role="tablist" aria-label="${t("prox.vistas")}">${["calendario", "esperados"].map(k =>
+    `<button role="tab" data-vista-prox="${k}" aria-selected="${k === vista}">${t(k === "esperados" ? "prox.esperados_corto" : "prox.calendario")}</button>`).join("")}</div>`;
+  if (vista === "esperados") {
+    const prox = ordenFama(lista.filter(d => d.fecha > HOY)).slice(0, 30);
+    main.innerHTML = `${pestanas}<section class="semana" data-seccion="esperados"><h2><span>${t("prox.esperados")}</span><span>${prox.length}</span></h2>
+      ${prox.length ? `<div class="rejilla">${prox.map(tarjeta).join("")}</div>` : `<p class="estado">${t("estado.sin_resultados")}</p>`}</section>`;
+    main.querySelectorAll("[data-vista-prox]").forEach(b => { b.onclick = () => { estado.vistaProx = b.dataset.vistaProx; pintar(); }; });
+    return;
+  }
   const porDia = new Map();
   for (const d of lista) { if (!porDia.has(d.fecha)) porDia.set(d.fecha, []); porDia.get(d.fecha).push(d); }
   const meses = [...new Set(lista.map(d => d.fecha.slice(0, 7)))].sort();
@@ -910,7 +921,7 @@ function pintarCalendario(lista, main) {
       : `<div class="cal-dia${f === HOY ? " hoy" : ""}"><span class="n">${dia}</span></div>`;
   }
   const delDia = estado.diaCal?.startsWith(mes) ? (porDia.get(estado.diaCal) || []) : [];
-  main.innerHTML = `<section class="semana calendario"><h2>
+  main.innerHTML = `${pestanas}<section class="semana calendario"><h2>
       <button class="cal-nav" id="calAnt" ${i <= 0 ? "disabled" : ""} aria-label="${t("cal.anterior")}">‹</button>
       <span>${FMT.mesAnio.format(comoFecha(mes + "-01"))}</span>
       <button class="cal-nav" id="calSig" ${i >= meses.length - 1 ? "disabled" : ""} aria-label="${t("cal.siguiente")}">›</button></h2>
@@ -918,6 +929,7 @@ function pintarCalendario(lista, main) {
       <div class="cal-rejilla">${celdas}</div></section>
     ${delDia.length ? `<section class="semana"><h2><span>${fechaLarga(estado.diaCal)}</span><span>${delDia.length}</span></h2>
       <div class="rejilla">${delDia.map(tarjeta).join("")}</div></section>` : `<p class="aviso">${t("cal.toca_dia")}</p>`}`;
+  main.querySelectorAll("[data-vista-prox]").forEach(b => { b.onclick = () => { estado.vistaProx = b.dataset.vistaProx; pintar(); }; });
   $("#calAnt").onclick = () => { estado.mesCal = meses[i - 1]; pintar(); };
   $("#calSig").onclick = () => { estado.mesCal = meses[i + 1]; pintar(); };
   main.querySelectorAll("[data-dia]").forEach(b => { b.onclick = () => { estado.diaCal = b.dataset.dia; pintar(); }; });

@@ -1290,14 +1290,23 @@ for (const ancho of [360, 412, 768, 1280]) {
   comprobar(r2.secciones.includes('resultados') && !r2.secciones.includes('semana'), `un rango de fechas largo da una lista de resultados (${r2.secciones.join(', ')})`, 'X23');
   await ctx.close();
 }
+// N7.1: esperar por estado, no por tiempo: se repite la medida hasta que dé lo mismo 3 veces seguidas (máx. 10 s)
+async function estable(p, medir) {
+  let ultimo = null, iguales = 0;
+  for (let i = 0; i < 100 && iguales < 3; i++) {
+    const v = JSON.stringify(await p.evaluate(medir).catch(() => null));
+    iguales = v !== 'null' && v === ultimo ? iguales + 1 : 0; ultimo = v; await p.waitForTimeout(100);
+  }
+  return JSON.parse(ultimo || 'null');
+}
 // X25: en escritorio, logo, pestañas de familias y contenido empiezan en la misma línea izquierda (a cualquier ancho)
 {
   for (const ancho of [1280, 1600, 1920]) {
     const ctx = await navegador.newContext({ viewport: { width: ancho, height: 900 }, deviceScaleFactor: 1, locale: 'en-US', serviceWorkers: 'block', reducedMotion: 'reduce' });
     const p = await ctx.newPage();
     await p.goto(BASE, { waitUntil: 'domcontentloaded' });
-    await p.waitForSelector('.tarjeta'); await p.waitForSelector('.familias button, .familias a', { timeout: 15000 }); await p.waitForTimeout(500);
-    const r = await p.evaluate(() => { const x = s => { const e = document.querySelector(s); return e ? Math.round(e.getBoundingClientRect().left) : null; };
+    await p.waitForSelector('.tarjeta'); await p.waitForSelector('.familias button, .familias a', { timeout: 15000 });
+    const r = await estable(p, () => { const x = s => { const e = document.querySelector(s); return e ? Math.round(e.getBoundingClientRect().left) : null; };
       return { logo: x('.cab .marca'), fam: x('.familias button, .familias a'), contenido: x('#contenido .tarjeta') }; });
     const quedan = [r.logo, r.fam, r.contenido];
     comprobar(quedan.every(v => v !== null) && Math.max(...quedan) - Math.min(...quedan) <= 2, `a ${ancho} px logo (${r.logo}), pestañas (${r.fam}) y contenido (${r.contenido}) empiezan en la misma línea`, 'X25');
@@ -1325,16 +1334,15 @@ for (const ancho of [360, 412, 768, 1280]) {
   await p.waitForSelector('.tarjeta');
   let conDirecto = 0, conBusqueda = 0, malos = [];
   for (let i = 0; i < 30 && (!conDirecto || !conBusqueda); i++) {
-    await p.locator('.tarjeta').nth(i).click();
+    await p.locator('.tarjeta').nth(i).click({ timeout: 10000 });
     if (!(await p.waitForSelector('#ficha .enlaces a', { timeout: 8000 }).then(() => true).catch(() => false))) {      // disco sin botones de escucha: se salta
       await p.evaluate(() => { const f = document.querySelector('#ficha'); if (f && f.open) f.close(); }); await p.waitForTimeout(300); continue; }
-    await p.waitForTimeout(700);
-    const r = await p.evaluate(() => { const a = [...document.querySelectorAll('#ficha .enlaces a')].filter(x => /tidal|spotify|apple/.test(x.href));
+    const r = await estable(p, () => { const a = [...document.querySelectorAll('#ficha .enlaces a')].filter(x => /tidal|spotify|apple/.test(x.href));
       return { directos: a.filter(x => !x.classList.contains('busqueda') && /\/(album|track|playlist)\//.test(x.href)).length, busq: a.filter(x => x.classList.contains('busqueda')).length,
         otros: a.filter(x => !x.classList.contains('busqueda') && !/\/(album|track|playlist)\//.test(x.href)).map(x => x.href),
         nota: !!document.querySelector('#ficha .nota-busqueda') && document.querySelector('#ficha .nota-busqueda').offsetParent !== null }; });
     if (r.directos) conDirecto++; if (r.busq) { conBusqueda++; if (!r.nota) malos.push('sin nota'); } malos.push(...r.otros);
-    await p.evaluate(() => { const f = document.querySelector('#ficha'); if (f && f.open) f.close(); }); await p.waitForTimeout(300);
+    await p.evaluate(() => { const f = document.querySelector('#ficha'); if (f && f.open) f.close(); }); await p.waitForFunction(() => !document.querySelector('#ficha').open, null, { timeout: 5000 }).catch(() => {});
   }
   comprobar(conDirecto > 0 && malos.length === 0, `enlaces de Tidal/Spotify/Apple: directos al disco en ${conDirecto} fichas, y los de solo búsqueda llevan la nota (${conBusqueda} fichas; fallos: ${malos.join(', ') || 'ninguno'})`, 'X26');
   await ctx.close();
@@ -1885,6 +1893,23 @@ for (const ancho of [360, 412, 768, 1280]) {
   await p.click('#ficha .etiquetas button[data-filtro-sub]'); await p.waitForTimeout(600);
   const f = await p.evaluate(() => ({ subs: [...estado.subs], ficha: document.querySelector('#ficha').open }));
   comprobar(t.enlaces === 1 && t.planas === 1 && f.subs.join() === prep.sub && !f.ficha, `etiquetas de la ficha: «${prep.nombre}» es enlace y filtra por su subgénero (${JSON.stringify({ ...t, ...f })}), la que no es estilo queda plana`, 'N4.18');
+  await ctx.close();
+}
+// N4.23: en Próximos, pestaña «Muy esperados»: solo discos que aún no han salido, de más a menos fama
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 60000 });
+  await p.waitForTimeout(800);
+  await p.evaluate(() => irSeccion('proximos')); await p.waitForSelector('.pestanas-prox', { timeout: 15000 });
+  const cal = await p.evaluate(() => !!document.querySelector('.cal-rejilla'));
+  await p.click('[data-vista-prox="esperados"]'); await p.waitForSelector('[data-seccion="esperados"]', { timeout: 15000 });
+  const r = await p.evaluate(() => { const ids = [...document.querySelectorAll('[data-seccion="esperados"] .tarjeta')].map(b => POR_ID[b.dataset.id]);
+    return { n: ids.length, futuros: ids.every(d => d.fecha > HOY), orden: ids.every((d, i) => i === 0 || (ids[i - 1].fama || 0) >= (d.fama || 0) || (ids[i - 1].interes || 0) >= (d.interes || 0)),
+      calendario: !!document.querySelector('.cal-rejilla'), sel: document.querySelector('[data-vista-prox="esperados"]').getAttribute('aria-selected') }; });
+  await p.click('[data-vista-prox="calendario"]'); await p.waitForSelector('.cal-rejilla', { timeout: 10000 });
+  comprobar(cal && r.n > 0 && r.futuros && r.orden && !r.calendario && r.sel === 'true', `Próximos: pestaña «Muy esperados» con solo discos futuros por fama y vuelta al calendario (${JSON.stringify(r)})`, 'N4.23');
   await ctx.close();
 }
 await navegador.close();
