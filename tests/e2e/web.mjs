@@ -1290,14 +1290,23 @@ for (const ancho of [360, 412, 768, 1280]) {
   comprobar(r2.secciones.includes('resultados') && !r2.secciones.includes('semana'), `un rango de fechas largo da una lista de resultados (${r2.secciones.join(', ')})`, 'X23');
   await ctx.close();
 }
+// N7.1: esperar por estado, no por tiempo: se repite la medida hasta que dé lo mismo 3 veces seguidas (máx. 10 s)
+async function estable(p, medir) {
+  let ultimo = null, iguales = 0;
+  for (let i = 0; i < 100 && iguales < 3; i++) {
+    const v = JSON.stringify(await p.evaluate(medir).catch(() => null));
+    iguales = v !== 'null' && v === ultimo ? iguales + 1 : 0; ultimo = v; await p.waitForTimeout(100);
+  }
+  return JSON.parse(ultimo || 'null');
+}
 // X25: en escritorio, logo, pestañas de familias y contenido empiezan en la misma línea izquierda (a cualquier ancho)
 {
   for (const ancho of [1280, 1600, 1920]) {
     const ctx = await navegador.newContext({ viewport: { width: ancho, height: 900 }, deviceScaleFactor: 1, locale: 'en-US', serviceWorkers: 'block', reducedMotion: 'reduce' });
     const p = await ctx.newPage();
     await p.goto(BASE, { waitUntil: 'domcontentloaded' });
-    await p.waitForSelector('.tarjeta'); await p.waitForSelector('.familias button, .familias a', { timeout: 15000 }); await p.waitForTimeout(500);
-    const r = await p.evaluate(() => { const x = s => { const e = document.querySelector(s); return e ? Math.round(e.getBoundingClientRect().left) : null; };
+    await p.waitForSelector('.tarjeta'); await p.waitForSelector('.familias button, .familias a', { timeout: 15000 });
+    const r = await estable(p, () => { const x = s => { const e = document.querySelector(s); return e ? Math.round(e.getBoundingClientRect().left) : null; };
       return { logo: x('.cab .marca'), fam: x('.familias button, .familias a'), contenido: x('#contenido .tarjeta') }; });
     const quedan = [r.logo, r.fam, r.contenido];
     comprobar(quedan.every(v => v !== null) && Math.max(...quedan) - Math.min(...quedan) <= 2, `a ${ancho} px logo (${r.logo}), pestañas (${r.fam}) y contenido (${r.contenido}) empiezan en la misma línea`, 'X25');
@@ -1325,16 +1334,15 @@ for (const ancho of [360, 412, 768, 1280]) {
   await p.waitForSelector('.tarjeta');
   let conDirecto = 0, conBusqueda = 0, malos = [];
   for (let i = 0; i < 30 && (!conDirecto || !conBusqueda); i++) {
-    await p.locator('.tarjeta').nth(i).click();
+    await p.locator('.tarjeta').nth(i).click({ timeout: 10000 });
     if (!(await p.waitForSelector('#ficha .enlaces a', { timeout: 8000 }).then(() => true).catch(() => false))) {      // disco sin botones de escucha: se salta
       await p.evaluate(() => { const f = document.querySelector('#ficha'); if (f && f.open) f.close(); }); await p.waitForTimeout(300); continue; }
-    await p.waitForTimeout(700);
-    const r = await p.evaluate(() => { const a = [...document.querySelectorAll('#ficha .enlaces a')].filter(x => /tidal|spotify|apple/.test(x.href));
+    const r = await estable(p, () => { const a = [...document.querySelectorAll('#ficha .enlaces a')].filter(x => /tidal|spotify|apple/.test(x.href));
       return { directos: a.filter(x => !x.classList.contains('busqueda') && /\/(album|track|playlist)\//.test(x.href)).length, busq: a.filter(x => x.classList.contains('busqueda')).length,
         otros: a.filter(x => !x.classList.contains('busqueda') && !/\/(album|track|playlist)\//.test(x.href)).map(x => x.href),
         nota: !!document.querySelector('#ficha .nota-busqueda') && document.querySelector('#ficha .nota-busqueda').offsetParent !== null }; });
     if (r.directos) conDirecto++; if (r.busq) { conBusqueda++; if (!r.nota) malos.push('sin nota'); } malos.push(...r.otros);
-    await p.evaluate(() => { const f = document.querySelector('#ficha'); if (f && f.open) f.close(); }); await p.waitForTimeout(300);
+    await p.evaluate(() => { const f = document.querySelector('#ficha'); if (f && f.open) f.close(); }); await p.waitForFunction(() => !document.querySelector('#ficha').open, null, { timeout: 5000 }).catch(() => {});
   }
   comprobar(conDirecto > 0 && malos.length === 0, `enlaces de Tidal/Spotify/Apple: directos al disco en ${conDirecto} fichas, y los de solo búsqueda llevan la nota (${conBusqueda} fichas; fallos: ${malos.join(', ') || 'ninguno'})`, 'X26');
   await ctx.close();
