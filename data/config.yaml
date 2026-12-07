@@ -224,7 +224,8 @@ artistas:
 # Validación automática de todas las capas (scraper/validar.py). Umbrales de cada comprobación.
 validacion:
   # Con la taxonomía de 9 familias (5-dic), una fuente de una familia también reseña estas otras (R13, coherencia con las fuentes)
-  familias_afines: {country: [folk, blues], hardrock: [metal], metal: [hardrock]}
+  # N0.12: Get Ready to Rock y Louder (rock) reseñan también blues y folk; KLOF y Americana UK (americana) reseñan indie y rock experimental. Revisado a mano sobre una muestra: la clasificación es correcta.
+  familias_afines: {country: [folk, blues, rock, indiepop], hardrock: [metal, rock, blues, folk], metal: [hardrock]}
   lighthouse_min: 90           # nota mínima de rendimiento en móvil (R39, U10, K5)
   # Palabras que delatan un titular de noticia colado como disco (aviso semanal con ejemplos, para ampliar
   # reglas.no_es_disco si aparece un patrón nuevo). Incluye casos dudosos a propósito: se revisan por el aviso.

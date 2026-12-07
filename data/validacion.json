@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-07T10:22:35+00:00",
+ "fecha": "2026-12-07T10:29:03+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -7,7 +7,7 @@
   "clasificacion": {
    "ok": 5,
    "aviso": 1,
-   "fallo": 1
+   "sin_datos": 1
   },
   "datos": {
    "ok": 11,
@@ -156,7 +156,7 @@
    ]
   },
   "R13": {
-   "estado": "fallo",
+   "estado": "sin_datos",
    "capa": "clasificacion",
    "texto": "Clasificación correcta",
    "comprobaciones": [
@@ -2064,20 +2064,20 @@
    ]
   },
   "coherencia_fuentes": {
-   "estado": "fallo",
-   "valor": 88.6,
-   "detalle": "2074 de 2340; mínimo 90.0 %",
+   "estado": "ok",
+   "valor": 97.6,
+   "detalle": "2284 de 2340; mínimo 90.0 %",
    "ejemplos": [
-    "Oren Ambarchi, Johan Berthling and Andreas Werliin – Ghosted III: fuente de country, subgéneros ['experimental-rock']",
-    "The Revivalists – Get It Honest: fuente de country, subgéneros ['alternative-rock']",
-    "Nicole Mitchell & Joe Westerlund – Written in the Universe: fuente de country, subgéneros ['experimental-rock']",
     "in:tides – In:Tides: fuente de metal, subgéneros ['post-rock']",
     "Jaren Johnston – The Guest Room: fuente de country, subgéneros ['southern-rock']",
     "Twisted Teens – The Holy Cross Tigers: fuente de country, subgéneros ['punk', 'garage-rock']",
-    "Bryan Adams – How’s It Goin: fuente de country, subgéneros ['aor', 'pop-rock']",
-    "Oren Ambarchi – Cooked: fuente de country, subgéneros ['experimental-rock']",
-    "Joanne Shaw Taylor – The Trouble With Love: fuente de hardrock, subgéneros ['blues-rock']",
-    "Joanne Shaw Taylor – Black & Gold: fuente de hardrock, subgéneros ['americana', 'country-pop', 'singer-songwriter']"
+    "Eivør – Tungl: fuente de metal, subgéneros ['contemporary-folk']",
+    "Blood and Sun – Aion’s Light: fuente de metal, subgéneros ['contemporary-folk', 'ebm']",
+    "Warren Haynes – The Whisper Sessions: fuente de country, subgéneros ['southern-rock']",
+    "Jack Browning – Painted Skies: fuente de hardrock, subgéneros ['americana']",
+    "Saint Vengeur – Godless Tonight: fuente de metal, subgéneros ['ebm', 'synthwave', 'darkwave']",
+    "Engelbert Humperdinck – Faithfully: fuente de hardrock, subgéneros ['pop-rock']",
+    "Bywater Call – Broken Souvenirs: fuente de hardrock, subgéneros ['americana']"
    ]
   },
   "muestra_de_referencia": {
@@ -2086,7 +2086,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: le falta synthwave; falta la familia synthdark",
-    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
+    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
     "Art d’Ecco – Scheele's Green: le falta glam-sleaze",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -2887,7 +2887,8 @@
  "totales": {
   "ok": 219,
   "aviso": 4,
-  "fallo": 2,
+  "sin_datos": 1,
+  "fallo": 1,
   "sin_comprobar": 8
  },
  "peticiones": {
