@@ -743,3 +743,5 @@ html { -webkit-tap-highlight-color: transparent; }
 button, a, .tarjeta, dialog { -webkit-tap-highlight-color: transparent; }
 dialog#ficha:focus, dialog#ficha:focus:not(:focus-visible), dialog#ficha :focus:not(:focus-visible) { outline: none; }
 .tarjeta:active { opacity: .85; }
+
+.lista-anual ul.sin-numero{list-style:none;padding-left:0}

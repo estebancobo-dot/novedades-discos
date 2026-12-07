@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**72 tareas** · pendientes 37 · en curso 1 · hechas 34
+**73 tareas** · pendientes 37 · en curso 2 · hechas 34
 
 
 ## N0
@@ -70,7 +70,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N4.4 | Discografía: «ocultar singles» — NO APLICA: los datos de MusicBrainz solo traen Álbum y EP (no se piden singles) | scraper/artistas.py | comprobación de datos: ningún tipo «Single» en site/data/artistas; si algún día se piden singles, se añade el interruptor | hecha |
 | N4.5 | Fila de discografía con portada, año, nº de reseñas y nota (como RYM y AOTY) | site/app.js, site/styles.css | prueba X34: cada fila tiene portada o marcador y año; sin desbordes a 360 px (reseñas y nota solo en los discos que tenemos) | hecha |
 | N4.6 | Puesto del año en la ficha («#12 de 2026») calculado con nuestro ranking | scraper/web.py, site/app.js | prueba X35: el puesto de la ficha = posición en «Lo mejor» de ese año | hecha |
-| N4.7 | Guardar el puesto de cada disco en cada lista anual (hoy sale alfabético) | scraper/lectores.py, scraper/web.py, site/data/listas/ | prueba X36: las listas salen en el orden del medio; test de datos: puesto 1..n sin huecos cuando la fuente lo da | pendiente |
+| N4.7 | Guardar el puesto de cada disco en cada lista anual (hoy sale alfabético) | scraper/lectores.py, scraper/web.py, site/data/listas/ | prueba X36: las listas salen en el orden del medio; test de datos: puesto 1..n sin huecos cuando la fuente lo da | en_curso |
 | N4.8 | Charts de «Lo mejor» filtrables por género y por semana además de año | site/app.js | prueba X37: filtro de género reduce la lista y todas las filas son de ese género | hecha |
 
 ## N5
@@ -131,3 +131,4 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N4.19 | Pestañas de año/década en las listas anuales y «muy esperados» | site/app.js | prueba web: cambiar de año cambia la lista | pendiente |
 | N4.20 | Logo de cada medio en las listas anuales | site/app.js, site/styles.css | prueba web: cada lista muestra su logo sin romper la carga (≤ 2 KB por logo) | pendiente |
 | N4.21 | Cifras de la base en la portada (nº de discos, medios, listas) | site/app.js | prueba web: las cifras coinciden con discos.json | pendiente |
+| N4.22 | Marcar `con_puesto: true` en las fuentes de listas anuales que de verdad vienen ordenadas (Top 50, Forty Best, Roots Music Report…) tras comprobar el orden de su página, y relanzar solo esas fuentes | data/fuentes.yaml | tests/test_listas_puesto.py + comprobación: en cada fuente con_puesto los puestos son 1..n sin repetidos | pendiente |

@@ -222,6 +222,7 @@ def main():
     # año; algunos no salen en ninguna otra fuente). Pasan por las mismas reglas que cualquier otro.
     anios_ventana = set(range(desde.year, hasta.year + 1))
     descubrir_listas = bool(rec.get("descubrir_en_listas_anuales", True))
+    contador_puestos = defaultdict(int)   # (año, lista) → nº de discos vistos, para listas con puesto (N4.7)
     for it in items:
         f = por_id[it.fuente]
         if f.get("rol") == "lista_anual":          # listas de fin de año: para "lo mejor de cada año"
@@ -231,6 +232,10 @@ def main():
                 nombre_lista = (it.extra if f.get("lista_por_item") and it.extra else f["nombre"])
                 if nombre_lista not in e["listas"]:
                     e["listas"].append(nombre_lista)
+                    if f.get("con_puesto"):      # la fuente ya viene ordenada de mejor a peor: el puesto es el orden de lectura
+                        clave_c = (str(it.anio), nombre_lista)
+                        contador_puestos[clave_c] += 1
+                        e.setdefault("puestos", {})[nombre_lista] = contador_puestos[clave_c]
                 if f.get("familia") and f["familia"] not in e["familias"]:
                     e["familias"].append(f["familia"])
             if not (descubrir_listas and it.anio and int(it.anio) in anios_ventana):
@@ -439,6 +444,8 @@ def main():
             if k in del_anio:
                 for campo in ("listas", "familias"):
                     del_anio[k][campo] = del_anio[k].get(campo, []) + [x for x in e.get(campo, []) if x not in del_anio[k].get(campo, [])]
+                if e.get("puestos"):
+                    del_anio[k].setdefault("puestos", {}).update(e["puestos"])
             else:
                 del_anio[k] = e
     if listas or previas:
