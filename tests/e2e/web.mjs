@@ -1657,6 +1657,18 @@ for (const ancho of [360, 412, 768, 1280]) {
   }
   await ctx.close();
 }
+// N4.21 (7-dic): el pie dice cuántos discos, fuentes y listas anuales hay, y las cifras son las de discos.json
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES' });
+  const p = await ctx.newPage();
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 });
+  const pie = await p.locator('#actualizado').textContent();
+  const cif = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/discos.json'), 'utf8')).cifras;
+  const num = n => new Intl.NumberFormat('es-ES').format(n);
+  comprobar(!!cif && pie.includes(`${num(cif.fuentes)} fuentes`) && pie.includes(`${num(cif.listas)} listas anuales`), `N4.21 el pie enseña las cifras de la base (${pie.trim()})`, 'N4.21');
+  await ctx.close();
+}
 // X37 (N4.8): en «Lo mejor» el filtro de género reduce la lista y todas las filas son de ese género; el mes y la semana también
 {
   const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });

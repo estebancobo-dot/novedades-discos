@@ -49,6 +49,7 @@
     "one": "{n} album · updated {fecha}",
     "other": "{n} albums · updated {fecha}"
   },
+  "pie.cifras": "{fuentes} sources · {listas} year-end lists read",
   "pie.datos": "Data from the specialist press, labels,",
   "pie.y": "and",
   "pie.informe": "Report",

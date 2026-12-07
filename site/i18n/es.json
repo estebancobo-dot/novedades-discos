@@ -49,6 +49,7 @@
     "one": "{n} disco · actualizado el {fecha}",
     "other": "{n} discos · actualizado el {fecha}"
   },
+  "pie.cifras": "{fuentes} fuentes · {listas} listas anuales leídas",
   "pie.datos": "Datos de prensa especializada, sellos,",
   "pie.y": "y",
   "pie.informe": "Informe",
