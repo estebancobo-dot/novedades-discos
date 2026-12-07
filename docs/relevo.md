@@ -1,3 +1,10 @@
+> **7-dic 16:00 — N1.1 y N1.2 HECHAS (rama `datos`).** Las cargas de datos (semanal.yml) hacen checkout de `datos`, traen el código de
+> main (`python -m scraper.ramas sincronizar`) y solo suben a `datos`. La web se publica con el código de main + los datos de
+> `datos` (`publicar.yml` → `python -m scraper.ramas superponer`). Lista de «datos generados» = `data/config.yaml` →
+> `publicacion.datos_de_la_rama`. Falta (N1.3, N1.7–N1.11): sacar los datos generados de main, publicar-rama solo para código,
+> datos de ejemplo para las pruebas del navegador, comprobación de separación, prueba de humo real, documentación.
+> Si algo falla en la carga: `datos` se puede reconstruir desde main + una recogida; la rama de trabajo ya no guarda datos nuevos.
+
 > **7-dic 14:20 — CARGA N0.13 TERMINADA Y BUENA** (run 47827807825, continuó desde `criticas`). Ahora 9394 discos (2025 = 4085);
 > metal 2025 pasó del 8-19 % al 60-67 % de discos con reseña. `validar`: 0 rojos. Quedan excepciones de dic-2025 (indiepop,
 > punk/garage; tarea N0.14). Hecho: merge, web regenerada (9394 páginas), pruebas. Siguiente: subir (scripts/subir.sh), dejar que

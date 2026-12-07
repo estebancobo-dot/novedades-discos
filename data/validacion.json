@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-07T13:56:05+00:00",
+ "fecha": "2026-12-07T14:47:54+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -2085,7 +2085,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: le falta synthwave; falta la familia synthdark",
-    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
+    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
     "Art d’Ecco – Scheele's Green: le falta glam-sleaze",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -2333,7 +2333,7 @@
   },
   "capturas_al_dia": {
    "estado": "ok",
-   "valor": 2.1,
+   "valor": 2.2,
    "detalle": "días desde las capturas más antiguas (máximo 8)",
    "ejemplos": []
   },
@@ -2363,7 +2363,7 @@
   },
   "pruebas_existentes": {
    "estado": "ok",
-   "valor": 206,
+   "valor": 213,
    "detalle": "pruebas unitarias y de extremo a extremo",
    "ejemplos": []
   },
