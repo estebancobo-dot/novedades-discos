@@ -351,9 +351,9 @@
    "familia": "synthdark",
    "rol": "resena",
    "estado": "ok",
-   "detalle": "(lectura guardada)",
-   "paginas": 15,
-   "items": 148
+   "detalle": "",
+   "paginas": 40,
+   "items": 397
   },
   "angrymetalguy": {
    "nombre": "Angry Metal Guy – reseñas",
@@ -361,9 +361,9 @@
    "familia": "metal",
    "rol": "resena",
    "estado": "ok",
-   "detalle": "(lectura guardada)",
-   "paginas": 70,
-   "items": 599
+   "detalle": "",
+   "paginas": 139,
+   "items": 1177
   },
   "distortedsound": {
    "nombre": "Distorted Sound – reseñas",
@@ -371,9 +371,9 @@
    "familia": "metal",
    "rol": "resena",
    "estado": "ok",
-   "detalle": "(lectura guardada)",
-   "paginas": 50,
-   "items": 361
+   "detalle": "",
+   "paginas": 102,
+   "items": 738
   },
   "blabbermouth": {
    "nombre": "Blabbermouth – noticias (metal y hard rock)",
@@ -737,31 +737,19 @@
   }
  },
  "musicbrainz": {
-  "consultas": 15977,
+  "consultas": 1553,
   "bloqueado": null
  },
  "bandcamp": {
   "paginas": 600,
   "bloqueado": null
  },
- "peticiones": 12022,
+ "peticiones": 2915,
  "hosts_bloqueados": {
   "pastemagazine.com": "pastemagazine.com: cabecera cf-mitigated: challenge"
  },
  "menciones": {
   "total": 4955,
-  "sin_pareja": 2872
- },
- "etiquetas_extra": {
-  "discos_sin_subgenero": 7104,
-  "con_subgenero_tras_extra": 270,
-  "consultas": {
-   "deezer": 13842,
-   "wikidata": 273
-  },
-  "bloqueos": {
-   "discogs": "api.discogs.com: HTTP 401"
-  },
-  "lastfm_sin_clave": true
+  "sin_pareja": 2871
  }
 }
