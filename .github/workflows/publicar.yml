@@ -33,7 +33,7 @@ jobs:
           fetch-depth: 0
       # 7-dic (N1.2): el código de la web sale de main y los DATOS de la rama `datos` (lo que escriben las cargas):
       # una carga larga y un cambio de la web ya no se estorban.
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip

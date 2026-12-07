@@ -43,7 +43,7 @@ jobs:
           echo "Commits por delante de main: $n"
           # (desde N1.2 las cargas de datos viven en la rama `datos`: ya no hay que esperar a que acaben)
           if [ "$n" = "0" ]; then echo "listo=no" >> "$GITHUB_OUTPUT"; else echo "listo=si" >> "$GITHUB_OUTPUT"; fi
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         if: steps.previo.outputs.listo == 'si'
         with:
           python-version: "3.12"
