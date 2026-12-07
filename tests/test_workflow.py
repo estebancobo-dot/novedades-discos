@@ -72,3 +72,12 @@ def test_publicar_pone_los_datos_de_datos_sobre_el_codigo_de_main():
     txt = open(os.path.join(RAIZ, ".github/workflows/publicar.yml"), encoding="utf-8").read()
     assert "ref: main" in txt and "git fetch -q origin datos" in txt and "scraper.ramas superponer" in txt
     assert txt.index("scraper.ramas superponer") < txt.index("upload-pages-artifact")   # antes de empaquetar la web
+
+
+def test_las_pruebas_ponen_encima_los_datos_de_datos_antes_de_probar():
+    """N1.3/N1.8: el código no guarda datos generados, así que cada sitio que prueba los trae de la rama `datos`."""
+    for wf in ("pruebas.yml", "publicar-rama.yml"):
+        txt = open(os.path.join(RAIZ, ".github/workflows", wf), encoding="utf-8").read()
+        assert "scraper.ramas superponer" in txt and "git fetch -q origin datos" in txt, wf
+    pr = open(os.path.join(RAIZ, ".github/workflows/pruebas.yml"), encoding="utf-8").read()
+    assert "branches-ignore: [datos]" in pr, "las cargas suben fase a fase a `datos`: no se prueban"

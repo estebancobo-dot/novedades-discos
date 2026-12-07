@@ -22,9 +22,9 @@ from .config import RAIZ, cargar_config
 RAMA_DATOS = "datos"
 
 
-# Lo que nunca se trae de main a `datos`: los workflows (con el token de una Action no se pueden subir cambios en ellos) y
-# lo que ya es del propio entorno de git.
-NO_SINCRONIZAR = [".github/*", ".git/*"]
+# Lo que nunca se trae de main a `datos`: los workflows (con el token de una Action no se pueden subir cambios en ellos),
+# el .gitignore (en `datos` se guardan justo los datos generados que main ignora) y lo del propio entorno de git.
+NO_SINCRONIZAR = [".github/*", ".git/*", ".gitignore"]      # `datos` tiene su propio .gitignore: guarda lo que main ignora
 
 
 def _git(*args: str, raiz: str | None = None) -> str | None:
