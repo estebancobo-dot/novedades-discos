@@ -1384,7 +1384,7 @@ function htmlNotaGrande(d) {
     <p class="leyenda-barra"><span>${t("nota.positivas", { pct: pct(pos), n: pos })}</span><span>${t("nota.mixtas", { pct: pct(mix), n: mix })}</span><span>${t("nota.negativas", { pct: pct(neg), n: neg })}</span></p>` : ""}`;
 }
 
-let FICHA_ABIERTA = null, FICHA_EN_HISTORIAL = false, NAV_FICHA = [];
+let LISTA_AL_ABRIR = "", FICHA_ABIERTA = null, FICHA_EN_HISTORIAL = false, NAV_FICHA = [];
 // Canciones con su duración (C10, como New Music Tracker), y el total.
 const duracion = s => s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "";
 function htmlCanciones(cs, d) {
@@ -1437,6 +1437,7 @@ async function abrirFicha(id) {
     d.oyentes ? `<span class="oyentes" title="${t("ficha.oyentes_fuente")}">${t("ficha.oyentes", { n: d.oyentes })}</span>` : ""].filter(Boolean).join(" · ");
   const dlg = $("#ficha");
   // U8: al abrir desde un listado, se puede pasar al disco anterior o siguiente de lo que se ve, sin cerrar la ficha
+  if (!dlg.open) LISTA_AL_ABRIR = urlEstado();
   if (!dlg.open) NAV_FICHA = [...new Set([...document.querySelectorAll("#contenido [data-id]")].map(x => x.dataset.id))];
   const pos = NAV_FICHA.indexOf(d.id);
   // W9 (X4): el disco es una página: barra superior con «←», el título y anterior / siguiente
@@ -1546,9 +1547,20 @@ async function abrirFicha(id) {
     if (FICHA_EN_HISTORIAL) { FICHA_EN_HISTORIAL = false; if (location.hash.includes("disco=")) history.back(); }
     else if (location.hash) history.replaceState(null, "", location.pathname + location.search);
     pintar();
+    // N8.5: la lista vuelve al ÚLTIMO disco visto (el navegador devolvía el foco, y con él la pantalla, al primero que se abrió;
+    // y «atrás» restaura el scroll de antes de abrir): se recoloca ya y otra vez cuando el navegador ha terminado
+    const vistoId = FICHA_ABIERTA;
+    let tocado = false; const marca = () => { tocado = true; };
+    for (const ev of ["pointerdown", "keydown", "wheel", "touchstart"]) addEventListener(ev, marca, { once: true, passive: true, capture: true });
+    // (si se cerró para ir a otra lista o a un artista, esa pantalla empieza arriba)
+    const alUltimo = () => { if (tocado || $("#ficha").open || urlEstado() !== LISTA_AL_ABRIR) return;
+      const c = [...document.querySelectorAll("#contenido [data-id]")].find(x => x.dataset.id === vistoId);
+      if (c) c.scrollIntoView({ block: "center" }); };
+    alUltimo(); for (const ms of [60, 250]) setTimeout(alUltimo, ms);
   };
   dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
   if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0; dlg.querySelectorAll(".f-cuerpo, .f-scroll").forEach(x => { x.scrollTop = 0; });   // N8.5: cada disco empieza arriba (antes heredaba el scroll del anterior)
   const conFicha = location.pathname + location.search + "#disco=" + enc(id);
   if (FICHA_EN_HISTORIAL) history.replaceState({ ficha: true }, "", conFicha);      // de una ficha a otra: el mismo paso
   else { history.pushState({ ficha: true }, "", conFicha); FICHA_EN_HISTORIAL = true; }

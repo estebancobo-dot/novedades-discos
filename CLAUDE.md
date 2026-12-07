@@ -55,6 +55,8 @@ corta (límite de tokens, de sesión o semanal).
    no guardar en git cada pocos minutos las cachés que escribe un proceso en marcha (se guardan al terminar).
    Si se agota el límite de 5 horas, la sesión no sigue sola: decirlo al usuario antes de que pase.
 
+10. **Las pruebas completas se ejecutan en GitHub, no en la sesión** (7-dic-2026, mensaje 172): `Pruebas` (python y navegador, en paralelo, unos 5 min) corre al subir la rama y la puerta de `publicar-rama.yml` protege `main`. En la sesión solo: `node --check`, una prueba rápida del cambio concreto (un bloque, no `web.mjs` entero) y `python -m scraper.tareas`/`validar` si hace falta. Nunca repetir la prueba completa en local ni esperarla; se sube y se mira el resultado en GitHub.
+
 ## Reglas del usuario (obligatorias)
 
 - Si aparece un captcha o un bloqueo: **parar y avisar. No intentar saltárselo** (tampoco desde otras

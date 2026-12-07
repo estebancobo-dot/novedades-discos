@@ -1766,6 +1766,32 @@ for (const ancho of [360, 412, 768, 1280]) {
   comprobar(l.orden === 'fecha' && l.dest === 'false' && !/orden=|dest/.test(l.url), `«Limpiar» deja el orden y Destacados como al entrar (orden ${l.orden}, destacados ${l.dest}, dirección «${l.url}») [${ancho} px]`, 'X17');
   await ctx.close();
 }
+// N8.5: pasar de un disco a otro empieza arriba, y al volver a la lista se ve el ÚLTIMO disco visto (no el primero)
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(BASE + '?familia=todas&desde=&hasta=', { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 60000 });
+  await p.waitForSelector('.tarjeta'); await p.waitForTimeout(1500);
+  await p.evaluate(() => window.scrollTo(0, 1200)); await p.waitForTimeout(400);
+  await p.evaluate(() => { const t = [...document.querySelectorAll('#contenido .tarjeta')].find(x => x.getBoundingClientRect().top > 100); t.click(); });
+  await p.waitForSelector('#ficha .f-titulo', { timeout: 15000 }); await p.waitForTimeout(1200);
+  const r = { arriba: [], ultimo: null };
+  for (let i = 0; i < 12; i++) {
+    await p.evaluate(() => { const d = document.querySelector('#ficha'); d.scrollTop = 600; d.querySelectorAll('*').forEach(x => { if (x.scrollHeight > x.clientHeight + 50 && getComputedStyle(x).overflowY !== 'visible') x.scrollTop = 600; }); });
+    const antes = await p.evaluate(() => document.querySelector('#ficha .f-titulo').textContent);
+    await p.evaluate(() => document.querySelector('#fSiguiente').click());
+    await p.waitForFunction(a => document.querySelector('#ficha .f-titulo')?.textContent !== a, antes, { timeout: 8000 }).catch(() => {});
+    await p.waitForTimeout(500);
+    r.arriba.push(await p.evaluate(() => Math.max(document.querySelector('#ficha').scrollTop, ...[...document.querySelectorAll('#ficha *')].map(x => x.scrollTop))));
+  }
+  const id = await p.evaluate(() => document.querySelector('#ficha').dataset.id);
+  await p.evaluate(() => document.querySelector('#ficha').close()); await p.waitForTimeout(800);
+  r.ultimo = await p.evaluate(i => { const c = [...document.querySelectorAll('#contenido [data-id]')].find(x => x.dataset.id === i); if (!c) return null; const b = c.getBoundingClientRect(); return b.bottom > 0 && b.top < innerHeight; }, id);
+  comprobar(r.arriba.every(y => y < 5), `cada disco nuevo del detalle empieza arriba (scroll tras cambiar: ${r.arriba.join(', ')})`, 'X53');
+  comprobar(r.ultimo === true, `al volver a la lista se ve el último disco visto (${r.ultimo})`, 'X53');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta
