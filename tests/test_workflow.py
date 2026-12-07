@@ -47,9 +47,12 @@ def test_publicar_se_lanza_con_cambios_de_la_web_a_mano_y_desde_publicar_rama():
     assert "publicar.yml/dispatches" in open(os.path.join(RAIZ, ".github/workflows/semanal.yml"), encoding="utf-8").read()
 
 
-def test_publicar_rama_reintenta_si_la_rama_avanzo():
+def test_publicar_rama_no_empuja_a_la_rama_de_trabajo():
+    """N1.7: la fusión a main la hace GitHub en el servidor; el workflow no hace `git push` (evita chocar con la sesión)."""
     t = open(os.path.join(RAIZ, ".github/workflows/publicar-rama.yml"), encoding="utf-8").read()
-    assert "for i in 1 2 3 4" in t and 'git push -q origin "HEAD:$RAMA" && break' in t
+    assert "git push" not in "\n".join(l for l in t.splitlines() if not l.strip().startswith("#"))
+    assert "estado_pipeline" not in t, "ya no espera a ninguna carga de datos"
+    assert "pulls/$n/merge" in t and "publicar.yml/dispatches" in t
 
 
 def test_las_cargas_de_datos_trabajan_solo_en_la_rama_datos():
