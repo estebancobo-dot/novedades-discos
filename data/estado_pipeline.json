@@ -1,80 +1,13 @@
 {
  "modo": "completa",
- "inicio": "2026-12-06T05:17:09+00:00",
- "terminada": true,
+ "inicio": "2026-12-07T02:07:22+00:00",
+ "terminada": false,
  "fases": {
   "recoger": {
    "estado": "hecha",
-   "inicio": "2026-12-06T05:17:09+00:00",
-   "fin": "2026-12-06T07:20:05+00:00",
-   "segundos": 7376
-  },
-  "enriquecer": {
-   "estado": "hecha",
-   "inicio": "2026-12-06T07:20:25+00:00",
-   "fin": "2026-12-06T07:30:31+00:00",
-   "segundos": 606
-  },
-  "criticas": {
-   "estado": "hecha",
-   "inicio": "2026-12-06T07:30:36+00:00",
-   "fin": "2026-12-06T07:30:56+00:00",
-   "segundos": 20
-  },
-  "clasificar": {
-   "estado": "hecha",
-   "inicio": "2026-12-06T07:31:01+00:00",
-   "fin": "2026-12-06T07:31:05+00:00",
-   "segundos": 4
-  },
-  "mapear": {
-   "estado": "hecha",
-   "inicio": "2026-12-06T07:31:10+00:00",
-   "fin": "2026-12-06T07:40:07+00:00",
-   "segundos": 537
-  },
-  "clasificar_2": {
-   "estado": "hecha",
-   "inicio": "2026-12-06T07:40:08+00:00",
-   "fin": "2026-12-06T07:40:12+00:00",
-   "segundos": 4
-  },
-  "artistas": {
-   "estado": "hecha",
-   "inicio": "2026-12-06T07:40:16+00:00",
-   "fin": "2026-12-06T07:50:54+00:00",
-   "segundos": 638
-  },
-  "informe": {
-   "estado": "hecha",
-   "inicio": "2026-12-06T07:50:57+00:00",
-   "fin": "2026-12-06T07:50:58+00:00",
-   "segundos": 1
-  },
-  "portadas": {
-   "estado": "hecha",
-   "inicio": "2026-12-06T07:51:00+00:00",
-   "fin": "2026-12-06T08:13:09+00:00",
-   "segundos": 1329
-  },
-  "web": {
-   "estado": "hecha",
-   "inicio": "2026-12-06T08:13:12+00:00",
-   "fin": "2026-12-06T08:13:17+00:00",
-   "segundos": 5
-  },
-  "referencias": {
-   "estado": "hecha",
-   "inicio": "2026-12-06T08:13:20+00:00",
-   "fin": "2026-12-06T08:13:29+00:00",
-   "segundos": 8
-  },
-  "validar": {
-   "estado": "hecha",
-   "inicio": "2026-12-06T08:13:30+00:00",
-   "fin": "2026-12-06T08:13:34+00:00",
-   "segundos": 4
+   "inicio": "2026-12-07T02:07:22+00:00",
+   "fin": "2026-12-07T06:33:54+00:00",
+   "segundos": 15992
   }
- },
- "fin": "2026-12-06T08:13:36+00:00"
+ }
 }
