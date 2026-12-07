@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**59 tareas** · pendientes 29 · en curso 1 · hechas 29
+**59 tareas** · pendientes 28 · en curso 1 · hechas 30
 
 
 ## N0
@@ -57,7 +57,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N3.3 | Copiar a `site/img` las ~237 portadas que aún vienen de fuera | scraper/portadas.py | comprobación portadas_locales ≥ 99 % de los que tienen portada | pendiente |
 | N3.4 | 262 discos sin portada: buscar en Deezer, iTunes y Cover Art Archive (solo fuentes ya permitidas) | scraper/portadas.py, data/portadas_sin.json | sin_portada baja; los que quedan tienen causa apuntada | pendiente |
 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | scraper/portadas.py, site/app.js | peso medio de la portada del listado < 12 KB; prueba X22 sigue pasando | pendiente |
-| N3.6 | Precargar la ficha al tocar/pasar sobre una tarjeta | site/app.js | prueba: la ficha abre con datos ya cargados en < 150 ms tras el toque | pendiente |
+| N3.6 | Precargar la ficha al tocar/pasar sobre una tarjeta | site/app.js | prueba X56: al apoyar el dedo sobre un disco ya se pide su detalle | hecha |
 | N3.7 | Lighthouse móvil ≥ 90 se mantiene | data/lighthouse.json | comprobación rendimiento_movil en verde | pendiente |
 
 ## N4

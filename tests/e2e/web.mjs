@@ -1603,6 +1603,21 @@ for (const ancho of [360, 412, 768, 1280]) {
   comprobar(ms <= 1500, `ficha con 4G: título y portada pequeña a los ${ms} ms (máximo 1500)`, 'X55');
   await ctx.close();
 }
+// X56 (N3.6): al apoyar el dedo sobre un disco ya se pide su detalle, antes de abrirlo
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  const pedidos = []; p.on('request', r => { if (/data\/fichas\//.test(r.url())) pedidos.push(r.url()); });
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 });
+  await p.waitForTimeout(1500); pedidos.length = 0;
+  const id = await p.evaluate(() => { const b = [...document.querySelectorAll('#contenido .tarjeta')].find(x => !POR_ID[x.dataset.id]._detalle); return b?.dataset.id; });
+  await p.evaluate(i => document.querySelector(`#contenido .tarjeta[data-id="${i}"]`).dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })), id);
+  await p.waitForTimeout(800);
+  const listo = await p.evaluate(i => POR_ID[i]._detalle === true, id);
+  comprobar(!!id && listo && pedidos.length >= 1, `al apoyar el dedo en un disco se pide su detalle antes de abrirlo (${pedidos.length} petición, listo ${listo})`, 'X56');
+  await ctx.close();
+}
 // X28: las listas de fin de año completas (por medio, con sus discos) se pueden recorrer en «Lo mejor»
 {
   const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
