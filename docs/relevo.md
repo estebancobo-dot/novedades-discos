@@ -1,3 +1,8 @@
+> **7-dic 17:00 — SEPARACIÓN EN PRODUCCIÓN.** `main` solo tiene código (280 ficheros); los datos van en `datos`. La web real
+> (9394 discos) se publicó bien con ese sistema. Queda N1.10: cerrar cuando la carga 47849025649 (incremental, en `datos`, desde las
+> 15:02 UTC) termine en success; al acabar, `datos` tendrá las cifras del pie (N4.21) y la web las mostrará tras la publicación que pide la Action.
+> Siguiente en el orden de `docs/tareas.md`: N0.4, N0.10, N8.2, N0.7, N3.3, N3.4, N3.7, N7.1…
+
 > **7-dic 16:30 — DOS CARRILES HECHOS (N1.1–N1.3, N1.7–N1.9, N1.11):** el código (main + rama de trabajo) ya no guarda los 18 009 ficheros de
 > datos generados; viven en la rama `datos`. Léelo en `docs/arquitectura.md` §0 y en `CLAUDE.md`. En local: `git fetch origin datos &&
 > python -m scraper.ramas superponer`. Falta N1.10 (prueba de humo: la carga 47849025649 está en marcha en `datos` y ya se publicó

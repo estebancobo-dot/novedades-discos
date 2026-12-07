@@ -144,7 +144,7 @@ consolidacion:
 # `refrescar_dias` solo si el disco tiene menos de `refrescar_si_menos_de_dias` (las críticas se añaden al principio).
 criticas_wikipedia:
   activo: true
-  listas: ["List_of_{anio}_albums_(January–June)", "List_of_{anio}_albums_(July–December)"]
+  listas: ["List_of_{anio}_albums", "List_of_{anio}_albums_(January–June)", "List_of_{anio}_albums_(July–December)"]   # una o dos páginas por año; la que no existe da 404 y se salta
   articulo: "https://en.wikipedia.org/wiki/{titulo}?action=raw"
   plantillas: ["Album ratings", "Music ratings"]
   refrescar_dias: 14
