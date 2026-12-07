@@ -713394,9 +713394,11 @@
   "estado": "publicado",
   "sello": "Drag City",
   "familias": [
-   "country"
+   "punkgarage"
   ],
-  "subgeneros": [],
+  "subgeneros": [
+   "garage-rock"
+  ],
   "etiquetas_originales": [
    "Albums",
    "drag city",
@@ -728533,9 +728535,7 @@
   ],
   "subgeneros": [
    "contemporary-folk",
-   "post-rock",
-   "indie-folk",
-   "singer-songwriter"
+   "post-rock"
   ],
   "etiquetas_originales": [],
   "descripciones": [],
@@ -1026761,9 +1026761,11 @@
   "estado": "publicado",
   "sello": "Scarlet Records",
   "familias": [
-   "metal"
+   "metal",
+   "punkgarage"
   ],
   "subgeneros": [
+   "punk",
    "symphonic-metal"
   ],
   "etiquetas_originales": [],
