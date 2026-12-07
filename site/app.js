@@ -771,6 +771,13 @@ function htmlDiscografia(a, id) {
     <p class="aviso">${t("artista.fuente_mb")}</p></section>`;
 }
 // N9-aparte (7-dic, mensaje 197): resumen de la ficha del artista con lo que ya tenemos (sin tocar la recogida)
+// orden de los discos de un artista: más recientes (por defecto), mejor nota, o destacados primero
+function ordenDiscosArtista(a, b) {
+  const o = estado.artistaOrden || "fecha", f = b.fecha.localeCompare(a.fecha);
+  if (o === "nota") return (b.nota ?? -1) - (a.nota ?? -1) || f;
+  if (o === "destacados") return (!!b.destacado - !!a.destacado) || f;
+  return f;
+}
 function resumenArtista(ds, homonimos) {
   const publ = ds.filter(d => d.fecha <= HOY), ultimo = [...publ].sort((a, b) => b.fecha.localeCompare(a.fecha))[0];
   const conNota = ds.filter(d => d.nota != null), mejor = [...conNota].sort((a, b) => b.nota - a.nota || (b.n_notas || 0) - (a.n_notas || 0))[0];
@@ -804,12 +811,15 @@ function pintarArtista(lista, main) {
     <p class="a-datos">${t("discos.n", { n: ds.length })}${media != null ? ` · ${t("artista.nota_media", { n: nota1(media) })}` : ""}${sellos.length ? ` · ${esc(sellos.join(", "))}` : ""}</p>
     ${subs.length ? `<div class="chips">${subs.map(s => `<button class="chip chip-sm" data-filtro-sub="${esc(s)}">${esc(nombreSub(s))}</button>`).join("")}</div>` : ""}
     ${resumenArtista(ds, homonimos)}
+    ${ds.length >= 3 ? `<label class="d-orden a-orden">${t("dorden.etiqueta")} <select data-artista-orden>${["fecha", "nota", "destacados"].map(k =>
+      `<option value="${k}"${k === (estado.artistaOrden || "fecha") ? " selected" : ""}>${t("aorden." + k)}</option>`).join("")}</select></label>` : ""}
     <div class="a-acciones">${botonSeguir(nombre, "seguirArtista")}</div></section>`;
   const bloque = (titulo, lista2, clave) => {
     const prox = lista2.filter(d => d.fecha > HOY), publ = lista2.filter(d => d.fecha <= HOY);
     let h = "";
     if (prox.length) h += `<section class="semana" data-seccion="${clave}-proximos"><h2><span>${titulo ? esc(titulo) + " · " : ""}${t("inicio.proximos")}</span><span>${prox.length}</span></h2>
       <div class="rejilla">${prox.reverse().map(tarjeta).join("")}</div></section>`;
+    if (publ.length) publ.sort(ordenDiscosArtista);
     if (publ.length) h += `<section class="semana" data-seccion="${clave}-discos"><h2><span>${titulo ? esc(titulo) + " · " : ""}${t("artista.discos")}</span><span>${publ.length}</span></h2>
       <div class="rejilla">${publ.map(tarjeta).join("")}</div></section>`;
     return h;
@@ -828,6 +838,7 @@ function pintarArtista(lista, main) {
     if (homonimos.length === 1) html += htmlDiscografia(homonimos[0], homonimos[0].mbid);
   }
   main.innerHTML = html; pintarMeses();
+  main.querySelectorAll("[data-artista-orden]").forEach(x => { x.onchange = () => { estado.artistaOrden = x.value; pintar(); }; });
   main.querySelectorAll(".artista-cab [data-filtro-sub]").forEach(b => { b.onclick = () => {
     Object.assign(estado, { artista: "", subs: new Set([b.dataset.filtroSub]), desde: "", tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); }; });
   main.querySelectorAll("[data-disco-tipo]").forEach(b => { b.onclick = () => { estado.discoTipo = b.dataset.discoTipo; pintar(); }; });
