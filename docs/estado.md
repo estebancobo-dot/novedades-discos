@@ -1,16 +1,18 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-07 06:38 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-07T06:04:25+00:00.
+Escrito solo el 2026-12-07 06:33 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-06T22:51:08+00:00.
+
+> Hay un proceso en marcha: los números de abajo son de la última validación y pueden estar desfasados hasta que termine.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 220 de 231 en verde (**95 %**) · 🟡 aviso 2 · ⚪ sin datos 1 · ⚫ sin comprobar 8
+- **Requisitos**: 217 de 228 en verde (**95 %**) · 🟡 aviso 2 · ⚪ sin datos 1 · ⚫ sin comprobar 8
 - **Tus peticiones del chat**: 90 de 97 cumplidas (**93 %**); 1 rechazada por una regla tuya
-- **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 5/5 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 34/34
+- **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 5/5 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 31/31
 
 ## En marcha
 
-- Nada. Último proceso de datos terminado el 2026-12-06 08:13 UTC. El siguiente, solo: el sábado (y cada día de madrugada se retoma lo que quede a medias).
+- Proceso de datos (completa), empezado el 2026-12-07 02:07 UTC: fase **—** (1 de 13). Faltan: enriquecer, criticas, clasificar, mapear, clasificar_2, artistas, informe, portadas, web, referencias, validar, auditoria.
 
 ## Qué falta para terminar
 
