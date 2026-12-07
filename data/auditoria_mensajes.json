@@ -4,7 +4,7 @@
   "fallo": 10,
   "navegador": 18,
   "rechazada": 1,
-  "pendiente": 3
+  "pendiente": 4
  },
  "peticiones": [
   {
@@ -1625,6 +1625,19 @@
    "nivel": "pendiente",
    "detalle": [
     "N4 · paso del plan todavía sin hacer (data/plan_cierre.yaml)",
+    "N7 · paso del plan todavía sin hacer (data/plan_cierre.yaml)"
+   ]
+  },
+  {
+   "id": "Q100",
+   "mensaje": 159,
+   "tambien": [],
+   "pide": "Que el listado de tareas esté en orden y completo (una sola lista ordenada de lo que falta)",
+   "requisitos": [
+    "N7"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
     "N7 · paso del plan todavía sin hacer (data/plan_cierre.yaml)"
    ]
   }

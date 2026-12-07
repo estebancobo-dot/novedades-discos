@@ -7,7 +7,7 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | 🟢 navegador | 18 |
 | 🟡 solo datos | 67 |
 | 🟠 sin prueba | 0 |
-| ⏳ pendiente del plan | 3 |
+| ⏳ pendiente del plan | 4 |
 | 🔴 falla | 10 |
 | ⛔ rechazada por una regla tuya | 1 |
 
@@ -138,6 +138,7 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q098 | 154 | En el móvil: la cabecera está muy junta y sin espacio; al pulsar un disco sale un color azul raro; y al ir al  | 🟢 navegador | X51, X52, X53 |
 | Q097 | 147 (+148) | Hacer ya lo que dije que se podía hacer en paralelo sin chocar con la carga: N4.5 (filas de discografía con po | 🟢 navegador | X31, X32, X34, X35 |
 | Q099 | 156 | Cuánto queda de 2025 (gestión asíncrona sola, sin que él vigile); comparar una por una las capturas de AllMusi | ⏳ pendiente del plan | N4, N7 |
+| Q100 | 159 | Que el listado de tareas esté en orden y completo (una sola lista ordenada de lo que falta) | ⏳ pendiente del plan | N7 |
 
 ## Mensajes que no piden nada (67)
 
