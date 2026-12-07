@@ -21,6 +21,10 @@ def problemas(tareas, pasos):
         if not x.get("cambios"): p.append(f"{x['id']}: sin ficheros/cambios")
         if x["paso"] not in pasos | {"N7"}: p.append(f"{x['id']}: paso {x['paso']} no existe")
         if x.get("estado") not in ("pendiente", "en_curso", "hecha"): p.append(f"{x['id']}: estado raro")
+        if x.get("estado") != "hecha" and not isinstance(x.get("orden"), int): p.append(f"{x['id']}: sin número de orden")
+    ordenes = [x["orden"] for x in tareas if x.get("estado") != "hecha" and isinstance(x.get("orden"), int)]
+    if len(ordenes) != len(set(ordenes)): p.append("hay números de orden repetidos")
+    if sorted(ordenes) != list(range(1, len(ordenes) + 1)): p.append("los números de orden deben ser 1..n sin huecos")
     return p
 
 
@@ -28,6 +32,9 @@ def escribir():
     t, pasos = cargar()
     L = ["# Tareas detalladas", "", "Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.", "",
          f"**{len(t)} tareas** · pendientes {sum(x['estado']=='pendiente' for x in t)} · en curso {sum(x['estado']=='en_curso' for x in t)} · hechas {sum(x['estado']=='hecha' for x in t)}", ""]
+    L += ["", "## Orden de trabajo (lo que falta, en el orden en que se hace)", "", "| Nº | Tarea | Qué | Estado |", "|---|---|---|---|"]
+    L += [f"| {x['orden']} | {x['id']} | {x['que']} | {x['estado']} |" for x in sorted((y for y in t if y['estado'] != 'hecha'), key=lambda y: y['orden'])]
+    L += ["", "# Todas las tareas, por grupo", ""]
     grupo = None
     for x in t:
         g = x["id"].split(".")[0]
