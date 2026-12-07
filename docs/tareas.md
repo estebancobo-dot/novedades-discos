@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**84 tareas** · pendientes 12 · en curso 3 · hechas 69
+**85 tareas** · pendientes 12 · en curso 3 · hechas 70
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -153,6 +153,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N4.18 | Etiquetas libres de los medios en la ficha (solo las ya recogidas) | site/app.js | prueba web: etiquetas visibles y filtran | hecha |
 | N4.19 | Pestañas de año en las listas anuales (hecho 7-dic; «muy esperados» pasó a N4.23) | site/app.js | prueba web: cambiar de año cambia la lista | hecha |
 | N4.23 | Pestaña «muy esperados» (próximos lanzamientos más esperados) junto a las listas anuales | site/app.js | prueba web: la pestaña muestra solo discos próximos y cambia la lista | hecha |
+| N4.24 | Ficha de artista: resumen con último disco, mejor valorado, reseñas, discos en listas de fin de año y discografía desde (solo con lo que ya hay, sin tocar la recogida) | site/app.js, site/styles.css, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs | prueba web: la ficha de un artista con notas muestra el resumen con enlaces a sus discos y sin desborde en móvil | hecha |
 | N4.20 | Monograma (inicial y color por medio) en cada lista anual, sin descargar logos (los logos reales no se tienen) | site/app.js, site/styles.css | prueba web: cada lista muestra su logo sin romper la carga (≤ 2 KB por logo) | hecha |
 | N4.21 | Cifras de la base en la portada (nº de discos, medios, listas) | site/app.js | prueba web: las cifras coinciden con discos.json | hecha |
 | N4.22 | Marcar `con_puesto: true` en las fuentes de listas anuales que de verdad vienen ordenadas (Top 50, Forty Best, Roots Music Report…) tras comprobar el orden de su página, y relanzar solo esas fuentes | data/fuentes.yaml | tests/test_listas_puesto.py + comprobación: en cada fuente con_puesto los puestos son 1..n sin repetidos | pendiente |

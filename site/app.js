@@ -770,6 +770,21 @@ function htmlDiscografia(a, id) {
     ${ds.length > n ? `<button class="mas" data-discografia="${esc(id)}">${t("artista.discografia_entera", { n: ds.length })}</button>` : ""}
     <p class="aviso">${t("artista.fuente_mb")}</p></section>`;
 }
+// N9-aparte (7-dic, mensaje 197): resumen de la ficha del artista con lo que ya tenemos (sin tocar la recogida)
+function resumenArtista(ds, homonimos) {
+  const publ = ds.filter(d => d.fecha <= HOY), ultimo = [...publ].sort((a, b) => b.fecha.localeCompare(a.fecha))[0];
+  const conNota = ds.filter(d => d.nota != null), mejor = [...conNota].sort((a, b) => b.nota - a.nota || (b.n_notas || 0) - (a.n_notas || 0))[0];
+  const resenas = ds.reduce((x, d) => x + (d.n_resenas || 0), 0), enListas = ds.filter(d => d.listas?.length).length;
+  const anios = (homonimos.length === 1 ? (homonimos[0].discografia || []) : []).map(x => parseInt(x.a, 10)).filter(Boolean);
+  const desde = anios.length ? Math.min(...anios) : null;
+  const casilla = (k, v) => `<div><dt>${t("artista.res." + k)}</dt><dd>${v}</dd></div>`;
+  const abre = d => `<button class="enlace-filtro abre-ficha" data-id="${esc(d.id)}">${esc(d.titulo)}</button>`;
+  const c = [ultimo && casilla("ultimo", `${abre(ultimo)}<small>${fechaLarga(ultimo.fecha, ultimo.fecha_exacta)}</small>`),
+    mejor && casilla("mejor", `${abre(mejor)}<small>${t("artista.res.nota", { n: nota1(mejor.nota), r: mejor.n_notas || 0 })}</small>`),
+    resenas && casilla("resenas", FMT.num.format(resenas)), enListas && casilla("listas", FMT.num.format(enListas)),
+    desde && casilla("desde", String(desde))].filter(Boolean);
+  return c.length ? `<dl class="a-resumen">${c.join("")}</dl>` : "";
+}
 function pintarArtista(lista, main) {
   const ds = [...lista].sort((a, b) => b.fecha.localeCompare(a.fecha));
   const nombre = ds[0]?.artista || estado.artista;
@@ -788,6 +803,7 @@ function pintarArtista(lista, main) {
     ${homonimos.length === 1 ? lineaOrigen(homonimos[0]) : homonimos.length > 1 ? `<p class="a-origen">${t("artista.homonimos", { n: homonimos.length })}</p>` : ""}
     <p class="a-datos">${t("discos.n", { n: ds.length })}${media != null ? ` · ${t("artista.nota_media", { n: nota1(media) })}` : ""}${sellos.length ? ` · ${esc(sellos.join(", "))}` : ""}</p>
     ${subs.length ? `<div class="chips">${subs.map(s => `<button class="chip chip-sm" data-filtro-sub="${esc(s)}">${esc(nombreSub(s))}</button>`).join("")}</div>` : ""}
+    ${resumenArtista(ds, homonimos)}
     <div class="a-acciones">${botonSeguir(nombre, "seguirArtista")}</div></section>`;
   const bloque = (titulo, lista2, clave) => {
     const prox = lista2.filter(d => d.fecha > HOY), publ = lista2.filter(d => d.fecha <= HOY);

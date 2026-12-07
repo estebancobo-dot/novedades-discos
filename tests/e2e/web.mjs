@@ -1942,6 +1942,21 @@ for (const ancho of [360, 412, 768, 1280]) {
   comprobar(r.n > 0 && r.con === r.n && r.colores > 1 && r.desborda <= 0 && externas.length === 0, `listas de fin de año: ${r.con}/${r.n} con monograma de su medio (${r.colores} colores, sin logos externos: ${externas.length}, desborde ${r.desborda})`, 'N4.20');
   await ctx.close();
 }
+// ficha de artista: resumen con último disco, mejor valorado, reseñas, listas y desde cuándo (lo que ya tenemos)
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 60000 });
+  await p.waitForTimeout(800);
+  const nombre = await p.evaluate(() => { const m = {}; DATOS.discos.forEach(d => { (m[d.artista] = m[d.artista] || []).push(d); });
+    return Object.entries(m).filter(([, l]) => l.some(d => d.nota != null)).sort((a, b) => b[1].length - a[1].length)[0][0]; });
+  await p.evaluate(n => irArtista(n), nombre); await p.waitForSelector('.a-resumen', { timeout: 15000 });
+  const r = await p.evaluate(() => ({ casillas: [...document.querySelectorAll('.a-resumen dt')].map(e => e.textContent.trim()), enlaces: document.querySelectorAll('.a-resumen .abre-ficha').length,
+    desborda: document.documentElement.scrollWidth - innerWidth }));
+  comprobar(r.casillas.length >= 2 && r.casillas.includes('Último disco') && r.casillas.includes('Mejor valorado') && r.enlaces >= 2 && r.desborda <= 0, `ficha de artista (${nombre}): resumen con ${r.casillas.join(', ')} y enlaces a sus discos (desborde ${r.desborda})`, 'D1');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta
