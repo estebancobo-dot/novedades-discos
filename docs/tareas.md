@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**59 tareas** · pendientes 28 · en curso 1 · hechas 30
+**60 tareas** · pendientes 27 · en curso 1 · hechas 32
 
 
 ## N0
@@ -13,11 +13,11 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N0.2 | R6: todo 2026 (ene–dic) presente | data/config.yaml ventana | comprobación ventana_y_meses en verde | pendiente |
 | N0.3 | R44: Caitlyn Smith, Zeitgeist y Wycked Angel en la web o con causa apuntada | data/revision_perdidos.csv | comprobación perdidos_reportados en verde | pendiente |
 | N0.4 | R13: clasificación correcta con datos suficientes (acuerdo con Wikipedia) | data/referencia_wikipedia.json | comprobación acuerdo_wikipedia con datos y ≥ umbral | pendiente |
-| N0.5 | C20 estados de ánimo: quitarlos de la web (el usuario lo pidió, Q058) | site/app.js, site/i18n/*.json | prueba web:C20 comprueba que no aparece ningún estado de ánimo | pendiente |
+| N0.5 | C20 estados de ánimo: quitarlos de la web (el usuario lo pidió, Q058) | site/app.js, site/i18n/*.json | tests/test_descartes_y_animos.py: ningún estado de ánimo en la web | hecha |
 | N0.6 | F5 orden ponderado por nº de reseñas sin prueba en navegador | tests/e2e/web.mjs | prueba web:F5: un disco con 1 reseña no queda por encima de uno con 6 de nota parecida | pendiente |
 | N0.7 | Q039/Q069: listas del usuario (yearendlists) tenidas en cuenta, comprobado en la web | tests/e2e/web.mjs | web:X28 ya la cubre; revisar que lista 2019–2024 tiene ≥ 3 listas tras la carga | pendiente |
 | N0.8 | Americana UK y Louder Than War bloqueadas: buscar fuente alternativa legal (sin saltar bloqueos) | data/fuentes.yaml, data/fuentes_candidatas.yaml | estado_fuentes.json: fuente nueva en ok con ≥ 20 reseñas | pendiente |
-| N0.9 | «Crock of Hits» publicado aunque revision_descartes.csv lo descarta | scraper/consolidar.py | prueba nueva: ningún id de revision_descartes.csv(descartar) está en discos.json | pendiente |
+| N0.9 | «Crock of Hits» publicado aunque revision_descartes.csv lo descarta | scraper/consolidar.py | tests/test_descartes_y_animos.py: ningún descarte revisado está en discos.json | hecha |
 | N0.10 | 535 discos «Sin subgénero»: bajar con reglas de la taxonomía (sin crear subgéneros) | data/mapeo_etiquetas.csv | comprobación cobertura_subgenero sube y no baja el acierto de revision_clasificacion.csv | pendiente |
 
 ## N1
@@ -113,3 +113,9 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
 |---|---|---|---|---|
 | N3.8 | Pasar al disco anterior/siguiente en la ficha al instante: detalle y portada grande de los vecinos ya preparados (mensaje 154, punto 3) | site/app.js | prueba X53: ≤ 600 ms hasta ver el nuevo disco con portada | hecha |
+
+## N4
+
+| Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
+|---|---|---|---|---|
+| N4.9 | Comparativa captura a captura de las 105 capturas (AllMusic 17, AOTY 34, RYM 54): qué función muestra, si la tenemos (sí/parcial/no) y la tarea que falta | data/comparativa_referencias.csv, tests/test_comparativa_referencias.py | test: una fila por cada captura de docs/referencias y cada 'no/parcial' apunta a una tarea existente | pendiente |
