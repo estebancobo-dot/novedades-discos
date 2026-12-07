@@ -9,7 +9,7 @@
 - No saltarse captchas/bloqueos. No gastar dinero. Taxonomía cerrada. Todo en `data/*.yaml`.
 
 ## Qué está corriendo
-- Action «Actualización de datos y web» id 47663091166, rama `claude/discografia-country-rock-web-a98s2b`, lanzada 14:49 UTC en modo `completa`
+- Action «Actualización de datos y web» id 47733267325 (lanzada 7-dic 02:05 UTC; si se corta a los 320 min relanzar `completa`), rama `claude/discografia-country-rock-web-a98s2b`, lanzada 14:49 UTC en modo `completa`
   (carga de 2025). Límite 340 min (hasta ~20:29 UTC). Puede cortarse: si pasa, relanzar
   `gh api repos/estebancobo-dot/novedades-discos/actions/workflows/semanal.yml/dispatches -f ref=claude/discografia-country-rock-web-a98s2b -f 'inputs[modo]=completa'`.
 - Mientras corre: **no subir a la rama** (la publicación automática choca y da avisos de fallo; la carga no se rompe pero se evita). Se puede trabajar en local y hacer `git commit`.

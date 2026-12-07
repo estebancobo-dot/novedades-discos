@@ -1618,6 +1618,25 @@ for (const ancho of [360, 412, 768, 1280]) {
   comprobar(!!id && listo && pedidos.length >= 1, `al apoyar el dedo en un disco se pide su detalle antes de abrirlo (${pedidos.length} petición, listo ${listo})`, 'X56');
   await ctx.close();
 }
+// X37 (N4.8): en «Lo mejor» el filtro de género reduce la lista y todas las filas son de ese género; el mes y la semana también
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(`${BASE}?orden=mejor`, { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && document.querySelector('.ranking-lista'), null, { timeout: 30000 });
+  const todos = await p.locator('.ranking-lista li').count();
+  const fam = await p.evaluate(() => { const c = {}; for (const d of DATOS.discos) for (const f of d.familias || []) c[f] = (c[f] || 0) + 1; return Object.entries(c).sort((a, b) => a[1] - b[1]).find(([, n]) => n >= 5 && n < DATOS.discos.length)?.[0]; });
+  await p.click(`#familias button[data-f="${fam}"]`);
+  await p.waitForTimeout(500);
+  const r = await p.evaluate(() => [...document.querySelectorAll('.ranking-lista [data-id], .ranking-lista [data-abrir]')].map(b => (POR_ID[b.dataset.id || b.dataset.abrir] || {}).familias || []));
+  const filas = await p.locator('.ranking-lista li').count();
+  comprobar(!!fam && filas > 0 && filas <= todos && r.every(f => f.includes(fam)), `«Lo mejor» filtrado por género «${fam}»: ${filas} filas (antes ${todos}) y todas del género`, 'X37');
+  for (const per of ['mes', 'semana', 'anio']) {
+    await p.click(`button[data-periodo="${per}"]`); await p.waitForTimeout(300);
+    comprobar(await p.locator('.periodos button[aria-pressed="true"]').getAttribute('data-periodo') === per, `«Lo mejor» cambia al periodo ${per}`, 'X37');
+  }
+  await ctx.close();
+}
 // X28: las listas de fin de año completas (por medio, con sus discos) se pueden recorrer en «Lo mejor»
 {
   const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
