@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**73 tareas** · pendientes 36 · en curso 2 · hechas 35
+**76 tareas** · pendientes 39 · en curso 2 · hechas 35
 
 
 ## N0
@@ -132,3 +132,11 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N4.20 | Logo de cada medio en las listas anuales | site/app.js, site/styles.css | prueba web: cada lista muestra su logo sin romper la carga (≤ 2 KB por logo) | pendiente |
 | N4.21 | Cifras de la base en la portada (nº de discos, medios, listas) | site/app.js | prueba web: las cifras coinciden con discos.json | pendiente |
 | N4.22 | Marcar `con_puesto: true` en las fuentes de listas anuales que de verdad vienen ordenadas (Top 50, Forty Best, Roots Music Report…) tras comprobar el orden de su página, y relanzar solo esas fuentes | data/fuentes.yaml | tests/test_listas_puesto.py + comprobación: en cada fuente con_puesto los puestos son 1..n sin repetidos | pendiente |
+
+## N0
+
+| Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
+|---|---|---|---|---|
+| N0.11 | Tras cargar 2025: quitar los 2 duplicados (Hayward x Dälek; WheelOfTime – Asymmetry con fechas 2025-11-12 y 2026-08-30) | scraper/consolidar.py | comprobación duplicados en verde | pendiente |
+| N0.12 | Tras cargar 2025: coherencia fuente/subgénero al 88,6 % (mínimo 90 %): revisar las reglas de las fuentes de country/metal con discos de otros géneros | data/fuentes.yaml, data/mapeo_etiquetas.csv | comprobación coherencia_fuentes ≥ 90 % | pendiente |
+| N0.13 | Tras cargar 2025: discos con reseña por mes por debajo del 50 % de su media (resenas_por_mes); decidir si es falta de fuentes en 2025 o fallo | data/config.yaml | comprobación resenas_por_mes en verde o excepción documentada | pendiente |

@@ -1,8 +1,8 @@
 {
  "cuenta": {
   "datos": 67,
-  "fallo": 10,
-  "navegador": 18,
+  "fallo": 12,
+  "navegador": 16,
   "rechazada": 1,
   "pendiente": 3
  },
@@ -839,7 +839,7 @@
     "P4 · descartes_revisados_sin_publicar: ok (datos)",
     "R13 · coherencia_fuentes: fallo",
     "R13 · muestra_de_referencia: ok (datos)",
-    "R13 · acuerdo_wikipedia: ok (datos)",
+    "R13 · acuerdo_wikipedia: sin_datos",
     "P3 · descubrimiento_referencias: ok (datos)"
    ]
   },
@@ -923,7 +923,7 @@
     "U9",
     "U10"
    ],
-   "nivel": "navegador",
+   "nivel": "fallo",
    "detalle": [
     "U1 · web:U1: pasa en el navegador",
     "U2 · web:U2: pasa en el navegador",
@@ -933,7 +933,7 @@
     "U6 · web:U6: pasa en el navegador",
     "U7 · web:U7: pasa en el navegador",
     "U8 · web:U8: pasa en el navegador",
-    "U9 · web:U9: pasa en el navegador",
+    "U9 · web:U9: falla",
     "U10 · rendimiento_movil: ok (datos)",
     "U10 · web:U10: pasa en el navegador"
    ]
@@ -965,7 +965,7 @@
    "detalle": [
     "R13 · coherencia_fuentes: fallo",
     "R13 · muestra_de_referencia: ok (datos)",
-    "R13 · acuerdo_wikipedia: ok (datos)"
+    "R13 · acuerdo_wikipedia: sin_datos"
    ]
   },
   {
@@ -1585,11 +1585,11 @@
     "X52",
     "X53"
    ],
-   "nivel": "navegador",
+   "nivel": "fallo",
    "detalle": [
     "X51 · web:X51: pasa en el navegador",
     "X52 · web:X52: pasa en el navegador",
-    "X53 · web:X53: pasa en el navegador"
+    "X53 · web:X53: falla"
    ]
   },
   {

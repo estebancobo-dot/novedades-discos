@@ -532,7 +532,9 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     const x = await (await fetch('data/discos.json')).json(), c = {};
     for (const d of x.discos) c[d.artista] = (c[d.artista] || 0) + 1;
     const artista = Object.keys(c).filter(a => c[a] > 1 && a.length >= 6).sort((a, b) => c[b] - c[a])[0];
-    const disco = x.discos.find(d => d.titulo.length >= 8 && !/^(the|a|an)\b/i.test(d.titulo));
+    const pre = {}; for (const d of x.discos) { const k = d.titulo.slice(0, 7).toLowerCase(); pre[k] = (pre[k] || 0) + 1; }
+    const hoy = new Date().toISOString().slice(0, 10);
+    const disco = x.discos.find(d => d.fecha <= hoy && /^[A-Za-z]{6}/.test(d.titulo) && d.titulo.length >= 8 && !/^(the|a|an)\b/i.test(d.titulo) && pre[d.titulo.slice(0, 7).toLowerCase()] === 1);
     return { artista, n: c[artista], disco: disco && { id: disco.id, q: disco.titulo.slice(0, 7), titulo: disco.titulo } };
   });
   await p.fill('#q', sug.artista.slice(0, 5));
@@ -830,7 +832,8 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
       tareas.push({ t: nombreT, n, ok: await ok() }); };
     // con Mi lista vacía: si una prueba anterior guardó el primer disco de la semana, «Guardar» lo quitaría
     await p.evaluate(() => localStorage.clear());
-    const idDisco = await p.evaluate(async () => (await (await fetch('data/discos.json')).json()).discos.find(d => d.titulo.length > 6 && !/^(the|a)\b/i.test(d.titulo)));
+    const idDisco = await p.evaluate(async () => { const ds = (await (await fetch('data/discos.json')).json()).discos, pre = {}; for (const d of ds) { const k = d.titulo.slice(0, 7).toLowerCase(); pre[k] = (pre[k] || 0) + 1; }
+      const hoy = new Date().toISOString().slice(0, 10); return ds.find(d => d.fecha <= hoy && d.titulo.length > 6 && !/^(the|a)\b/i.test(d.titulo) && pre[d.titulo.slice(0, 7).toLowerCase()] === 1); });
     await p.goto(BASE, { waitUntil: 'networkidle' });
     await p.fill('#q', idDisco.titulo.slice(0, 7)); await p.waitForTimeout(1200);
     await toques('encontrar un disco por su nombre', [() => p.click(`#sugerencias [data-id="${idDisco.id}"]`)],
@@ -1562,7 +1565,7 @@ for (const ancho of [360, 412, 768, 1280]) {
   const ms = await p.evaluate(async () => { const t0 = performance.now(); const antes = document.querySelector('#ficha .f-titulo').textContent;
     document.querySelector('#fSiguiente').click();
     await new Promise(r => { const iv = setInterval(() => { const n = document.querySelector('#ficha .f-titulo')?.textContent; if (n && n !== antes) { clearInterval(iv); r(); } }, 10); setTimeout(() => { clearInterval(iv); r(); }, 5000); });
-    const base = document.querySelector('#ficha .f-portada img.base, #ficha .f-portada img'); return { ms: Math.round(performance.now() - t0), img: !!base && (base.complete || !base.src) }; });
+    const base = document.querySelector('#ficha .f-portada img.base, #ficha .f-portada img'); const nuevo = POR_ID[document.querySelector('#ficha').dataset.id]; return { ms: Math.round(performance.now() - t0), img: base ? (base.complete || !base.src) : !(nuevo && nuevo.portada) }; });
   comprobar(ms.ms <= 600 && ms.img, `pasar al disco siguiente: ${ms.ms} ms hasta ver el nuevo disco con su portada (máximo 600)`, 'X53');
   await ctx.close();
 }

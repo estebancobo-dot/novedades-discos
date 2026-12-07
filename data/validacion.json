@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-07T10:01:52+00:00",
+ "fecha": "2026-12-07T10:03:53+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -2095,13 +2095,10 @@
    ]
   },
   "acuerdo_wikipedia": {
-   "estado": "ok",
-   "valor": 98.9,
-   "detalle": "187 de 189 discos con la familia que indica Wikipedia; mínimo 85.0 %",
-   "ejemplos": [
-    "The Damned – Not Like Everybody Else: Wikipedia «Rock», aquí ['punkgarage', 'synthdark']",
-    "The Gregg Allman Band – Great as Ever: Live in Philadelphia 86: Wikipedia «Rock», aquí ['blues', 'hardrock']"
-   ]
+   "estado": "sin_datos",
+   "valor": null,
+   "detalle": "",
+   "ejemplos": []
   },
   "fuentes_estado": {
    "estado": "ok",
@@ -2340,7 +2337,7 @@
   },
   "capturas_al_dia": {
    "estado": "ok",
-   "valor": 0.1,
+   "valor": 2.0,
    "detalle": "días desde las capturas más antiguas (máximo 8)",
    "ejemplos": []
   },
@@ -2759,7 +2756,7 @@
   },
   "plan_y_commits_de_fase": {
    "estado": "ok",
-   "valor": 10,
+   "valor": 84,
    "detalle": "plan escrito y un commit por fase",
    "ejemplos": []
   },
