@@ -75,7 +75,31 @@ def superponer(raiz: str, patrones: list[str], origen: str = "origin/datos") -> 
     en_origen = [r for r in (_git("ls-tree", "-r", "--name-only", origen, raiz=raiz) or "").split("\n") if r]
     generados = [r for r in en_origen if es_generado(r, patrones)]
     ok = _pathspec(raiz, origen, generados, solo_carpeta=True)
-    return {"ok": ok, "ficheros": len(generados)}
+    return {"ok": ok, "ficheros": len(generados), "index": _regiones_de_index(raiz, origen)}
+
+
+# site/index.html es código (lo edita la sesión) pero `scraper.web` escribe en él trozos que dependen de los datos:
+# la previa de las primeras tarjetas y la precarga de portadas. Se toman de `datos`; el resto del archivo es el de main.
+_REGIONES_INDEX = ("previa", "precarga")
+
+
+def _regiones_de_index(raiz: str, origen: str) -> bool:
+    ruta = os.path.join(raiz, "site", "index.html")
+    de_datos = _git("show", f"{origen}:site/index.html", raiz=raiz)
+    if de_datos is None or not os.path.exists(ruta):
+        return False
+    with open(ruta, encoding="utf-8") as f:
+        html = f.read()
+    nuevo = html
+    for r in _REGIONES_INDEX:
+        rx = re.compile(rf"<!-- {r}:inicio -->.*?<!-- {r}:fin -->", re.S)
+        m = rx.search(de_datos)
+        if m and rx.search(nuevo):
+            nuevo = rx.sub(lambda _: m.group(0), nuevo, count=1)
+    if nuevo != html:
+        with open(ruta, "w", encoding="utf-8") as f:
+            f.write(nuevo)
+    return nuevo != html
 
 
 def ficheros_de_datos(rama: str = RAMA_DATOS) -> list[str] | None:
