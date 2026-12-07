@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**60 tareas** · pendientes 27 · en curso 1 · hechas 32
+**72 tareas** · pendientes 38 · en curso 1 · hechas 33
 
 
 ## N0
@@ -118,4 +118,16 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 
 | Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
 |---|---|---|---|---|
-| N4.9 | Comparativa captura a captura de las 105 capturas (AllMusic 17, AOTY 34, RYM 54): qué función muestra, si la tenemos (sí/parcial/no) y la tarea que falta | data/comparativa_referencias.csv, tests/test_comparativa_referencias.py | test: una fila por cada captura de docs/referencias y cada 'no/parcial' apunta a una tarea existente | pendiente |
+| N4.9 | Comparativa captura a captura de las 105 capturas (AllMusic 17, AOTY 34, RYM 54): qué función muestra, si la tenemos (sí/parcial/no) y la tarea que falta | data/comparativa_referencias.csv, tests/test_comparativa_referencias.py | test: una fila por cada captura de docs/referencias y cada 'no/parcial' apunta a una tarea existente | hecha |
+| N4.10 | Selector de semana y flechas anterior/siguiente en «Recientes» (como AllMusic) | site/app.js | prueba web nueva: el selector lleva a la semana elegida y las flechas cambian de semana | pendiente |
+| N4.11 | Distintivo de disco destacado por la crítica y botón «solo destacados» (AllMusic Editors' Choice, RYM destacadas) | site/app.js, scraper/web.py | prueba web: el filtro reduce la lista y el contador coincide | pendiente |
+| N4.12 | Ficha de artista: país, años activos, miembros y estilos con datos de fuentes abiertas (sin copiar biografías) | scraper/artistas.py, site/app.js | comprobación: ≥ 60 % de artistas con país; prueba web: se ve en la ficha | pendiente |
+| N4.13 | Ficha de disco: duración total, formato y duración por tema con datos abiertos | scraper/enriquecer.py, site/app.js | comprobación: duración presente en ≥ 70 % de discos con temas | pendiente |
+| N4.14 | Mejores canciones del año y agregado de todas las listas anuales | scraper/web.py, site/app.js | prueba web: agregado ordenado por nº de listas | pendiente |
+| N4.15 | Ampliar la portada a pantalla completa al tocarla | site/app.js, site/styles.css | prueba web: tocar la portada la amplía y se cierra con la X | pendiente |
+| N4.16 | «Hace N años»: disco aniversario del día | scraper/web.py, site/app.js | prueba web: aparece un disco con la fecha correcta | pendiente |
+| N4.17 | Discografía: sección «aparece en» y orden por popularidad | site/app.js | prueba web: orden por popularidad cambia la lista | pendiente |
+| N4.18 | Etiquetas libres de los medios en la ficha (solo las ya recogidas) | site/app.js | prueba web: etiquetas visibles y filtran | pendiente |
+| N4.19 | Pestañas de año/década en las listas anuales y «muy esperados» | site/app.js | prueba web: cambiar de año cambia la lista | pendiente |
+| N4.20 | Logo de cada medio en las listas anuales | site/app.js, site/styles.css | prueba web: cada lista muestra su logo sin romper la carga (≤ 2 KB por logo) | pendiente |
+| N4.21 | Cifras de la base en la portada (nº de discos, medios, listas) | site/app.js | prueba web: las cifras coinciden con discos.json | pendiente |

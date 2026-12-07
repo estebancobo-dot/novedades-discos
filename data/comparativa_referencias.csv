@@ -1,0 +1,106 @@
+captura,que_muestra,tenemos,nuestra_web,tarea
+allmusic/19006ef6-image.png,"Discografía del artista con filtro Main Albums y orden por año, estrellas y sello",sí,"Discografía con tipo, año, reseñas y nota (N4.5)",
+allmusic/1f36b230-image.png,Selector desplegable de semanas en Nuevos lanzamientos,parcial,Secciones por semana con desplazamiento; sin selector directo,N4.10
+allmusic/3072cb3c-image.png,"Tarjetas de lanzamientos con sello Editors' Choice, género, estrellas y reseña corta",parcial,Tarjetas con nota y reseñas; sin sello de disco destacado por la crítica,N4.11
+allmusic/36234a9e-image.png,"Ficha de artista: foto, seguidores, biografía corta",parcial,Ficha de artista sin foto ni biografía (no se copian textos),N4.12
+allmusic/37a78ec7-image.png,"Enlaces Amazon/Apple Music, «Set Your Streaming Service» y discos destacados del artista",sí,Selector «Elige tu servicio» (N6) y discografía,
+allmusic/4112dc46-image.png,Discografía con desplegable Main Albums / Singles & EPs / All,sí,Filtro por tipo en la discografía (N4.5),
+allmusic/5c5765fe-image.png,"Menú del artista: biografía, discografía, temas, créditos, relacionados, moods",parcial,"Una ficha con discografía y relacionados; sin créditos (moods rechazados, C20)",N4.12
+allmusic/66315629-image.png,"Ficha de disco: fecha, duración, género y estilos",parcial,"Fecha, sello y subgéneros; sin duración total",N4.13
+allmusic/74d268d8-image.png,Ficha de disco: portada grande y notas AllMusic / usuarios / la tuya,parcial,Portada y notas por medio; la nota propia no (sin cuentas),rechazada: no hay cuentas de usuario
+allmusic/79788500-image.png,Texto completo de la crítica con su autor,no,Enlazamos a la crítica original; no se copia el texto,rechazada: derechos de autor
+allmusic/9609eb67-image.png,"Nuevos lanzamientos con carátulas, estrellas y resumen (clásica)",sí,"Tarjetas con portada, nota y resumen corto",
+allmusic/9668b14d-image.png,"Menú del disco: crítica, reseñas de usuarios, temas, créditos, ediciones, parecidos, moods",parcial,"Reseñas por medio, temas y «Relacionados»; sin créditos ni ediciones",N4.13
+allmusic/a91895c8-image.png,Portada de Nuevos lanzamientos: botones Featured / Editors' Choice / All y selector de semana,parcial,Filtros rápidos y semanas; sin botón de «solo destacados de la crítica»,N4.11
+allmusic/d4f69106-image.png,"Datos de artista (activo, nacimiento, género, estilos) y reproductor de Spotify incrustado",parcial,Sin datos de artista ni reproductor incrustado,N4.12
+allmusic/e76a6283-image.png,Menú del disco en la parte baja con registro a boletín,no,Fuera de alcance (sin cuentas ni correo),rechazada: sin cuentas
+allmusic/f966d00c-image.png,Semana anterior / siguiente con flechas y selector,parcial,Sin flechas; se baja por semanas,N4.10
+allmusic/fd1bbf0c-image.png,"Lista de temas con número, título, duración y favorito",parcial,Lista de temas con enlace al servicio; sin duración,N4.13
+aoty/06f95bdc-image.png,"Ficha de disco: pestañas, portada y bloque Critic Score / User Score con nº de reseñas",sí,Ficha con notas por medio y nº de reseñas,
+aoty/0f16a133-image.png,Mejores canciones de usuarios del año y listas de mejores álbumes por medio,parcial,Listas anuales por medio en «Lo mejor»; sin canciones,N4.14
+aoty/1749f6b6-image.png,"Mejores álbumes del año por medio (Pitchfork, NME…) y géneros populares",sí,Listas anuales por medio y pantalla de géneros (N5),
+aoty/244315cd-image.png,Portada: nuevos lanzamientos con nota crítica y de usuarios,sí,Tarjetas con nota y nº de reseñas,
+aoty/270d22b1-image.png,Portada de disco ampliada (Cover Art),parcial,Portada grande en la ficha; sin ampliar a pantalla completa,N4.15
+aoty/451f0d3a-image.png,Mejor música reciente en cuadrícula de portadas y menú Albums/Artists/Year End Lists,sí,Cuadrícula de recientes y «Lo mejor»,
+aoty/4637edd9-image.png,Portada ampliada dentro de la ficha,parcial,Igual que arriba,N4.15
+aoty/58fefe50-image.png,"Listas de fin de año de muchos medios (Slant, PopMatters, Pitchfork…)",sí,Listas anuales por medio,
+aoty/5a4c2331-image.png,"Medios relacionados, artistas parecidos y etiquetas",sí,«Relacionados» por género y artista (N5.x),
+aoty/6829740b-image.png,Under the Radar y «On this day» (disco de hace 15 años),parcial,Under the radar sí; «hace N años» no,N4.16
+aoty/6d3e0eb6-image.png,"Discografía con filtro y orden: Release, Critic Score, User Score, Popularity",parcial,"Orden por fecha, nota y reseñas; sin popularidad de usuarios",N4.17
+aoty/7414e142-image.png,Newsworthy: noticias de medios,no,Fuera de alcance (no somos un medio de noticias),rechazada: fuera del alcance
+aoty/82a5874d-image.png,"Detalles del disco: fecha, formato, sello, géneros, enlaces Amazon/Apple/Spotify",parcial,"Fecha, sello, géneros y servicios; sin formato",N4.13
+aoty/8476c92a-image.png,Listas de todos los tiempos por medio,no,Solo discos nuevos del año; no es nuestro foco,rechazada: fuera del alcance
+aoty/8913f68d-image.png,Lista de temas con nota por canción y listas de usuarios,parcial,Temas sin nota por canción; sin listas de usuarios,N4.14
+aoty/9b075dd1-image.png,"Listas misceláneas (década, mejores del siglo)",no,Fuera del alcance (solo discos nuevos),rechazada: fuera del alcance
+aoty/9ba6ed0d-image.png,"Ficha de artista: foto, notas, seguidores, formado/disuelto, país, miembros",parcial,Ficha de artista sin país ni miembros,N4.12
+aoty/9d3dff6e-image.png,"Discografía del artista con tipo, año, nota crítica y de usuarios",sí,"Discografía con tipo, año, reseñas y nota (N4.5)",
+aoty/9d8b872e-image.png,"Reseñas de críticos con nota, medio, autor, extracto y enlace a la completa",sí,Reseñas por medio con enlace a la original,
+aoty/a39562fc-image.png,"Menú principal: mejores álbumes, descubrir, nuevos, listas, géneros, comunidad",sí,Navegación con pestañas de sección,
+aoty/a5bcb94e-image.png,"Ficha de disco: portada, notas y pestañas Overview/User reviews/Lists",parcial,Sin reseñas de usuarios propias (no hay cuentas),rechazada: no hay cuentas de usuario
+aoty/ab63f7c9-image.png,Listas de fin de año 2026: agregado de listas críticas,parcial,Listas por medio; sin agregado de todas,N4.14
+aoty/b30ae5d5-image.png,"Discografía filtrada por tipo (Album, EP, Single, Live, Compilation) con contadores",sí,Filtro por tipo con contador (N4.5),
+aoty/b824f822-image.png,"Más álbumes, «You may also like», etiquetas y colaboradores",parcial,Relacionados sí; sin etiquetas libres,N4.18
+aoty/beeef588-image.png,"Nota de usuarios, botón Follow y seguidores",no,Sin cuentas ni seguidores,rechazada: no hay cuentas de usuario
+aoty/bf04ed37-image.png,Cuadrícula de álbumes con nota crítica y de usuarios,sí,Tarjetas con nota y reseñas,
+aoty/cba0c419-image.png,Reseñas populares de usuarios,no,Sin comunidad,rechazada: no hay cuentas de usuario
+aoty/cf045efe-image.png,Comentarios de usuarios y aviso de enlace de afiliado,no,Sin comunidad ni afiliación,rechazada: sin dinero ni cuentas
+aoty/d832e772-image.png,"Explorar por década, año, mes y semana; álbumes muy esperados",parcial,Rango de fechas y filtros rápidos; sin «muy esperados»,N4.19
+aoty/da7fe674-image.png,Ficha de disco: portada y notas,sí,Ficha con portada y notas,
+aoty/e44011a4-image.png,Mejores recientes con puntuación por álbum y «Popular now»,sí,Recientes y por nota,
+aoty/eb880022-image.png,"Listas destacadas 2026 por medio (AP, BBC 6, Bleep…) con logo",parcial,Listas por medio sin logo,N4.20
+aoty/f6274b71-image.png,Otras listas 2026 (primera mitad) y enlace a 2025,sí,Listas por medio y por año,
+aoty/fdc0848b-image.png,Discografía: filtro y orden Release,sí,Orden por fecha (N4.5),
+rym/lote1_01.png,Portada de RYM: menú Nuevos / Géneros / Charts / Listas y cifras de la base,parcial,Pestañas de sección; sin cifras de la base,N4.21
+rym/lote1_02.png,"Reseñas destacadas con portada grande, nota media, nº de valoraciones y géneros",parcial,Tarjetas con nota y géneros; sin «destacada de la semana»,N4.11
+rym/lote1_03.png,"Reseña destacada: géneros y descriptores (ánimo, voz, estilo)",parcial,"Géneros sí; descriptores no (moods rechazados, C20)",rechazada: estados de ánimo fuera (C20)
+rym/lote1_04.png,Aniversario de álbum (1980s) con portada,parcial,Sin «hace N años»,N4.16
+rym/lote1_05.png,Últimas reseñas por día con texto largo,no,Sin comunidad ni reseñas propias,rechazada: no hay cuentas de usuario
+rym/lote1_06.png,Reseñas de usuarios en varios idiomas,no,Sin comunidad,rechazada: no hay cuentas de usuario
+rym/lote1_07.png,Más reseñas de usuarios,no,Sin comunidad,rechazada: no hay cuentas de usuario
+rym/lote1_08.png,"Ficha de disco: tipo, fecha, grabación, nota, puesto del año, géneros, descriptores",parcial,"Fecha, géneros y puesto del año (N4.6); sin fecha de grabación",N4.13
+rym/lote1_09.png,"Ficha: servicios de escucha (Apple, Bandcamp, Spotify, Tidal, Deezer, Qobuz)",sí,Selector de servicio con 6 servicios (N6),
+rym/lote1_10.png,Lista de temas con duración y créditos,parcial,Temas sin duración ni créditos,N4.13
+rym/lote1_11.png,Lista de temas de varias versiones,parcial,Igual,N4.13
+rym/lote1_12.png,"Valorar/catalogar, issues, créditos y reseñas paginadas",no,Sin cuentas,rechazada: no hay cuentas de usuario
+rym/lote1_13.png,Reseña larga de usuario,no,Sin comunidad,rechazada: no hay cuentas de usuario
+rym/lote1_14.png,Catálogo de usuarios que valoran el disco,no,Sin comunidad,rechazada: no hay cuentas de usuario
+rym/lote1_15.png,"Ficha de artista: nacimiento, miembros, notas, géneros",parcial,Ficha de artista sin biografía (no se copian textos),N4.12
+rym/lote1_16.png,Artista: seguidores y pestañas Discografía/Créditos/Filmografía,parcial,Discografía sí; créditos no,N4.12
+rym/lote1_17.png,Discografía con filtro de texto y secciones por tipo (Album),sí,Discografía con tipo y filtro (N4.5),
+rym/lote1_18.png,"Discografía: Live, EP con contadores y «Show all»",sí,Filtro por tipo con contadores (N4.5),
+rym/lote1_19.png,"Discografía: videos musicales y «Aparece en» con tipo, año y nota",parcial,Sin «aparece en» ni vídeos,N4.17
+rym/lote1_20.png,Discografía: recopilatorios y V/A con «Show all»,sí,Filtro por tipo incl. recopilatorios (N4.5),
+rym/lote2_01.png,"Discografía: lista de álbumes con año, nº de valoraciones y nota media",sí,"Filas con portada, año, reseñas y nota (N4.5)",
+rym/lote2_02.png,"Discografía: Live, EP, Singles con «Show all»",sí,Filtro por tipo (N4.5),
+rym/lote2_03.png,Discografía: más Live y Singles con nota,sí,Igual (N4.5),
+rym/lote2_04.png,Discografía: vídeos y «Aparece en»,parcial,Sin vídeos ni apariciones,N4.17
+rym/lote2_05.png,Discografía: recopilatorios y bootlegs,parcial,Bootlegs descartados por regla,rechazada: solo discos oficiales
+rym/lote2_06.png,"Página de géneros: Ambient, Blues… con descripción y nº de subgéneros",sí,Pantalla de géneros con descripción y contador (N5.1),
+rym/lote2_07.png,"Géneros: Classical, Country con descripción",sí,Pantalla de géneros (N5.1),
+rym/lote2_08.png,"Géneros: Dance, Easy Listening",parcial,Solo género de nuestra taxonomía cerrada; Dance/Easy fuera,"rechazada: solo country, folk, rock, metal, punk, indie y blues"
+rym/lote2_09.png,"Géneros: Electronic, Experimental, Folk",sí,Folk en nuestra taxonomía,
+rym/lote2_10.png,"Géneros: Folk, Hip Hop, Industrial",parcial,Solo Folk; el resto fuera de la taxonomía,rechazada: fuera de la taxonomía
+rym/lote2_11.png,"Géneros: Jazz, Metal con descripción",sí,Metal en la pantalla de géneros (N5.1),
+rym/lote2_12.png,"Géneros: Pop, Psychedelia, Punk con nº de subgéneros",sí,Punk y Psychedelia en géneros (N5.1),
+rym/lote2_13.png,"Géneros: R&B, Reggae, Regional",parcial,Fuera de la taxonomía,rechazada: fuera de la taxonomía
+rym/lote2_14.png,Géneros: Spoken Word y sin categoría,no,Fuera de la taxonomía,rechazada: fuera de la taxonomía
+rym/lote2_15.png,"Géneros: Rock, Escenas, Singer-Songwriter",sí,Rock y Singer-Songwriter en géneros (N5.1),
+rym/lote2_16.png,"Géneros sin categoría: Audio Documentary, Beatboxing…",no,Fuera de la taxonomía,rechazada: fuera de la taxonomía
+rym/lote2_17.png,"Géneros sin categoría: Comedy, Concert Band, Dark Cabaret",no,Fuera de la taxonomía,rechazada: fuera de la taxonomía
+rym/lote2_18.png,"Géneros sin categoría: Darkwave, Field Recording, Gospel",no,Fuera de la taxonomía,rechazada: fuera de la taxonomía
+rym/lote2_19.png,"Géneros sin categoría: Hanmai, Hauntology, Hymn, Jingles",no,Fuera de la taxonomía,rechazada: fuera de la taxonomía
+rym/lote2_20.png,"Géneros sin categoría: Krautrock, Mantra, March",no,Fuera de la taxonomía,rechazada: fuera de la taxonomía
+rym/lote3_01.png,"Géneros: Rock, Escenas y Movimientos, Singer-Songwriter (repetida)",sí,Pantalla de géneros (N5.1),
+rym/lote3_02.png,"Géneros sin categoría: Ambient Pop, ASMR, Audio Documentary",no,Fuera de la taxonomía,rechazada: fuera de la taxonomía
+rym/lote3_03.png,"Géneros sin categoría (repetida): Audio Documentary, Beatboxing, Bugle Call",no,Fuera de la taxonomía,rechazada: fuera de la taxonomía
+rym/lote3_04.png,"Géneros sin categoría (repetida): Comedy, Concert Band",no,Fuera de la taxonomía,rechazada: fuera de la taxonomía
+rym/lote3_05.png,"Géneros sin categoría (repetida): Darkwave, Field Recording, Gospel",no,Fuera de la taxonomía,rechazada: fuera de la taxonomía
+rym/lote3_06.png,"Géneros sin categoría (repetida): Krautrock, Mantra, March",no,Fuera de la taxonomía,rechazada: fuera de la taxonomía
+rym/lote3_07.png,"Géneros sin categoría: Marching Band, Mashup, Novelty",no,Fuera de la taxonomía,rechazada: fuera de la taxonomía
+rym/lote3_08.png,"Géneros sin categoría (repetida): Hanmai, Hauntology, Hymn",no,Fuera de la taxonomía,rechazada: fuera de la taxonomía
+rym/lote3_09.png,"Charts: Top albums of 2026 con filtros de año, vista y paginación",parcial,Lista por año con filtros; sin elegir otra década como pestaña,N4.19
+rym/lote3_10.png,"Charts: puesto, portada, fecha, géneros, enlaces a servicios, nota y nº de valoraciones",sí,"Tarjetas con puesto del año, servicios y nota (N4.6, N6)",
+rym/lote3_11.png,Charts: más puestos con enlaces de escucha y notas,sí,Igual,
+rym/lote3_12.png,Listas destacadas de usuarios (Featured lists),no,Sin comunidad,rechazada: no hay cuentas de usuario
+rym/lote3_13.png,Listas con descripción larga ampliable,no,Sin comunidad,rechazada: no hay cuentas de usuario
+rym/lote3_14.png,Listas populares: lista de recomendados,no,Sin comunidad,rechazada: no hay cuentas de usuario
