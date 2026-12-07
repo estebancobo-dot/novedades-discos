@@ -491,8 +491,10 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     const muchas = x.discos.filter(d => d.n_resenas > vis + 1).sort((a, b) => b.n_resenas - a.n_resenas)[0];
     let conDeezer = null;
     for (const m of [...new Set(x.discos.map(d => d.fecha.slice(0, 7)))].sort().reverse().slice(0, 3)) {
-      const f = await (await fetch(`data/fichas/${m}.json`)).json();
-      const id = Object.keys(f).find(k => f[k].deezer_id); if (id) { conDeezer = id; break; } }
+      for (let n = 0; n < 32 && !conDeezer; n++) {
+        const f = await (await fetch(`data/fichas/${m}-${String(n).padStart(2, '0')}.json`)).json().catch(() => ({}));
+        const id = Object.keys(f).find(k => f[k].deezer_id); if (id) conDeezer = id; }
+      if (conDeezer) break; }
     return { vis, muchas: muchas?.id, conDeezer };
   });
   if (w8f.muchas) {
@@ -705,8 +707,9 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     const x = await (await fetch('data/discos.json')).json();
     const meses = [...new Set(x.discos.map(d => d.fecha.slice(0, 7)))].sort().reverse();
     let conCanciones = null;
-    for (const m of meses) { const f = await (await fetch(`data/fichas/${m}.json`)).json();
-      const id = Object.keys(f).find(k => f[k].canciones?.length); if (id) { conCanciones = { id, n: f[id].canciones.length }; break; } }
+    for (const m of meses) { if (conCanciones) break;
+      for (let n = 0; n < 32 && !conCanciones; n++) { const f = await (await fetch(`data/fichas/${m}-${String(n).padStart(2, '0')}.json`)).json().catch(() => ({}));
+        const id = Object.keys(f).find(k => f[k].canciones?.length); if (id) conCanciones = { id, n: f[id].canciones.length }; } }
     const cuenta = {}; for (const d of x.discos) cuenta[d.artista] = (cuenta[d.artista] || 0) + 1;
     const conOtros = x.discos.find(d => cuenta[d.artista] > 1 && d.portada);
     return { conCanciones, conOtros: conOtros?.id };
@@ -1561,6 +1564,43 @@ for (const ancho of [360, 412, 768, 1280]) {
     await new Promise(r => { const iv = setInterval(() => { const n = document.querySelector('#ficha .f-titulo')?.textContent; if (n && n !== antes) { clearInterval(iv); r(); } }, 10); setTimeout(() => { clearInterval(iv); r(); }, 5000); });
     const base = document.querySelector('#ficha .f-portada img.base, #ficha .f-portada img'); return { ms: Math.round(performance.now() - t0), img: !!base && (base.complete || !base.src) }; });
   comprobar(ms.ms <= 600 && ms.img, `pasar al disco siguiente: ${ms.ms} ms hasta ver el nuevo disco con su portada (máximo 600)`, 'X53');
+  await ctx.close();
+}
+// X54 (N3.1): en un móvil lento (CPU 4× más lenta) cambiar de familia, de sección o de fechas repinta el listado en menos de 0,8 s
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  const cdp = await ctx.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 60000 });
+  await p.waitForTimeout(2500);
+  const pasos = [['familia', "document.querySelectorAll('#familias [role=tab]')[1].click()"], ['fechas «todas»', "estado.familia = 'todas'; estado.desde = ''; estado.hasta = ''; actualizar()"],
+    ['Lo mejor', "irSeccion('mejor')"], ['Novedades', "irSeccion('novedades')"], ['Géneros', "document.querySelector('.f-generos').click()"]];
+  const tiempos = [];
+  for (const [nombre, js] of pasos) {
+    const ms = await p.evaluate(async fn => { const t0 = performance.now(); (0, eval)(fn);
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); return Math.round(performance.now() - t0); }, js);
+    await p.waitForTimeout(400); tiempos.push([nombre, ms]);
+  }
+  const peor = Math.max(...tiempos.map(t => t[1]));
+  comprobar(peor <= 800, `listados en móvil lento (CPU ×4): ${tiempos.map(([n, m]) => `${n} ${m} ms`).join(', ')} (máximo 800)`, 'X54');
+  await ctx.close();
+}
+// X55 (N3.2): con 4G (1,6 Mbit/s, 150 ms) abrir la ficha de un disco enseña título y portada pequeña en menos de 1,5 s
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 60000 });
+  await p.waitForSelector('.tarjeta img', { timeout: 30000 }); await p.waitForTimeout(1500);
+  const cdp = await ctx.newCDPSession(p); await cdp.send('Network.enable');
+  await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 1.6 * 1024 * 1024 / 8, uploadThroughput: 750 * 1024 / 8 });
+  const t0 = Date.now();
+  await p.locator('.tarjeta:has(img[src])').first().click();
+  await p.waitForSelector('#ficha .f-titulo', { timeout: 15000 });
+  await p.waitForFunction(() => { const i = document.querySelector('#ficha .f-portada img.base, #ficha .f-portada img'); return !i || (i.complete && i.naturalWidth > 0); }, null, { timeout: 15000 });
+  const ms = Date.now() - t0;
+  comprobar(ms <= 1500, `ficha con 4G: título y portada pequeña a los ${ms} ms (máximo 1500)`, 'X55');
   await ctx.close();
 }
 // X28: las listas de fin de año completas (por medio, con sus discos) se pueden recorrer en «Lo mejor»

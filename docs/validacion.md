@@ -1,4 +1,4 @@
-# Validación automática · 2026-12-06
+# Validación automática · 2026-12-07
 
 Generado por `python -m scraper.validar` (cada semana en la Action). Cada requisito de `data/requisitos.yaml` se comprueba solo, con los datos; nada se revisa a mano.
 
@@ -20,26 +20,9 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
-| web | 146 | 0 | 0 | 0 | 5 |
+| web | 148 | 0 | 0 | 0 | 5 |
 
-**Total: 228 requisitos** · cumplen 217 · aviso 2 · no cumplen 0 · sin datos 1 · sin comprobación 8
-
-## Cambios bruscos frente a la ejecución anterior
-
-- fuente «heavyharmonies»: 300 → 0
-- fuente «radar_deezer»: 4572 → 6147
-- fuente «hh_mejores»: 866 → 0
-- fuente «paste_mejores»: 50 → 0
-- motivo «SINGLE según MusicBrainz»: 22 → 31
-- motivo «fuera de la ventana»: 23 → 190
-- motivo «no es nuevo»: 330 → 748
-- motivo «no es un disco de un artista»: 38 → 337
-- motivo «otro género»: 351 → 622
-- motivo «reedición o formato especial»: 219 → 524
-- motivo «tipo excluido»: 148 → 227
-- fuente «heavyharmonies» ha dejado de dar discos (300 → 0)
-- fuente «hh_mejores» ha dejado de dar discos (866 → 0)
-- fuente «paste_mejores» ha dejado de dar discos (50 → 0)
+**Total: 230 requisitos** · cumplen 219 · aviso 2 · no cumplen 0 · sin datos 1 · sin comprobación 8
 
 ## Comprobaciones que fallan o avisan
 
@@ -174,7 +157,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W9 | 🟢 9 de 9 | — |
 | W10 | 🟢 7 de 7 | — |
 | W11 | 🟢 5 de 5 | — |
-| W12 | 🟢 31 de 31 | — |
+| W12 | 🟢 33 de 33 | — |
 
 ## Todos los requisitos
 
@@ -408,3 +391,5 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X51 | Al tocar un disco no sale el destello azul del navegador y la ficha no muestra un aro azul | web | 🟢 cumple |
 | X52 | La cabecera tiene aire entre sus filas (logo y buscador, familias, filtros de fecha y filt | web | 🟢 cumple |
 | X53 | En la ficha, pasar al disco anterior o siguiente tarda menos de 0,6 s hasta ver el nuevo d | web | 🟢 cumple |
+| X54 | En un móvil lento (CPU 4× más lenta) cambiar de familia, de sección o de fechas repinta el | web | 🟢 cumple |
+| X55 | Con una conexión 4G (1,6 Mbit/s, 150 ms) abrir la ficha de un disco enseña título y portad | web | 🟢 cumple |

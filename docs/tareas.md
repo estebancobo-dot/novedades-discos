@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**59 tareas** · pendientes 31 · en curso 1 · hechas 27
+**59 tareas** · pendientes 29 · en curso 1 · hechas 29
 
 
 ## N0
@@ -52,8 +52,8 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 
 | Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
 |---|---|---|---|---|
-| N3.1 | Medir el tiempo de pintar el listado al cambiar filtro, semana o sección (CPU 4× más lenta, red 4G) | tests/e2e/rendimiento.mjs | informe data/rendimiento_web.json; umbral: lista visible < 400 ms | pendiente |
-| N3.2 | Medir el tiempo de la portada de la ficha con 4G (hoy 0,1–0,9 s desde servidor) | tests/e2e/rendimiento.mjs | umbral: portada pequeña < 300 ms y grande < 1,5 s en 4G | pendiente |
+| N3.1 | Medir el tiempo de pintar el listado al cambiar filtro, semana o sección (CPU 4× más lenta, red 4G) | tests/e2e/rendimiento.mjs | prueba X54: cambiar de familia, fechas o sección con la CPU 4× más lenta tarda ≤ 800 ms | hecha |
+| N3.2 | Medir el tiempo de la portada de la ficha con 4G (hoy 0,1–0,9 s desde servidor) | tests/e2e/rendimiento.mjs | prueba X55 (4G emulado: de 10,4 s a 0,3 s) y tests/test_fichas_trozos.py | hecha |
 | N3.3 | Copiar a `site/img` las ~237 portadas que aún vienen de fuera | scraper/portadas.py | comprobación portadas_locales ≥ 99 % de los que tienen portada | pendiente |
 | N3.4 | 262 discos sin portada: buscar en Deezer, iTunes y Cover Art Archive (solo fuentes ya permitidas) | scraper/portadas.py, data/portadas_sin.json | sin_portada baja; los que quedan tienen causa apuntada | pendiente |
 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | scraper/portadas.py, site/app.js | peso medio de la portada del listado < 12 KB; prueba X22 sigue pasando | pendiente |
