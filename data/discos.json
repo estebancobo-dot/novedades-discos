@@ -692083,7 +692083,10 @@
    "post-punk",
    "synthwave"
   ],
-  "etiquetas_originales": [],
+  "etiquetas_originales": [
+   "Reviews",
+   "Undertheskin"
+  ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [
    "post-punk",
@@ -692101,6 +692104,13 @@
     "rol": "listado",
     "url": "https://www.deezer.com/album/842486632",
     "fecha": null
+   },
+   {
+    "id": "sideline",
+    "nombre": "Side-Line (dark electrónico, EBM, synth, goth)",
+    "rol": "noticia",
+    "url": "https://www.side-line.com/undertheskin-never-return-digital-cd-vinyl-cassette-album-young-and-cold-rrecords/",
+    "fecha": "2026-04-10"
    }
   ],
   "resenas": [],
@@ -692118,7 +692128,7 @@
    "ad817377-9abb-45cd-8975-b446fc72c6d3"
   ],
   "requiere_subgenero": true,
-  "primera_mencion": null,
+  "primera_mencion": "2026-04-10",
   "detectado": "2026-12-07",
   "deezer": {
    "id": 842486632,
@@ -692164,6 +692174,9 @@
     "s": 354,
     "i": 3615286692
    }
+  ],
+  "unidos": [
+   "undertheskin-never-return"
   ],
   "subgeneros_frontera": []
  },
@@ -696059,6 +696072,13 @@
     "rol": "resena",
     "url": "https://regenmag.com/reviews/review-haywardxdalek-haywardxdalek-dalek-brilliance-of-a-falling-moon/",
     "fecha": "2026-10-30"
+   },
+   {
+    "id": "loudwire",
+    "nombre": "Loudwire – Hard Rock + Metal Release Calendar",
+    "rol": "listado",
+    "url": "https://loudwire.com",
+    "fecha": null
    }
   ],
   "resenas": [
@@ -696091,50 +696111,9 @@
   "primera_mencion": "2026-10-30",
   "detectado": "2026-12-07",
   "unidos": [
+   "hayward-x-dalek-hayward-x-dalek",
    "haywardxdalek-haywardxdalek-dalek-brilliance-of-a-falling-moon"
   ],
-  "subgeneros_frontera": []
- },
- {
-  "id": "hayward-x-dalek-hayward-x-dalek",
-  "artista": "Hayward x Dälek",
-  "titulo": "Hayward x Dälek",
-  "fecha": "2025-12-05",
-  "fecha_exacta": true,
-  "fecha_origen": "fuente",
-  "estado": "publicado",
-  "sello": "Relapse",
-  "familias": [
-   "metal"
-  ],
-  "subgeneros": [],
-  "etiquetas_originales": [],
-  "descripciones": [],
-  "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
-  "pistas": null,
-  "tipo": "álbum",
-  "tipo_verificado": false,
-  "idioma": null,
-  "fuentes": [
-   {
-    "id": "loudwire",
-    "nombre": "Loudwire – Hard Rock + Metal Release Calendar",
-    "rol": "listado",
-    "url": "https://loudwire.com",
-    "fecha": null
-   }
-  ],
-  "resenas": [],
-  "enlaces": {},
-  "enlace_artista_bandcamp": null,
-  "en_bandcamp": false,
-  "mbid": null,
-  "mbid_artistas": [],
-  "requiere_subgenero": true,
-  "primera_mencion": null,
-  "detectado": "2026-12-07",
-  "etiquetas_extra": [],
   "subgeneros_frontera": []
  },
  {
@@ -719248,7 +719227,8 @@
    "Asymmetry",
    "C Squared Music",
    "Self Release",
-   "Wheel Of Time"
+   "Wheel Of Time",
+   "Progressive / Power Metal"
   ],
   "descripciones": [],
   "etiquetas_musicbrainz_bandcamp": [
@@ -719266,6 +719246,13 @@
     "rol": "resena",
     "url": "https://distortedsoundmag.com/album-review-asymmetry-wheel-of-time/",
     "fecha": "2025-11-19"
+   },
+   {
+    "id": "regen",
+    "nombre": "ReGen Magazine – reseñas (industrial, synthpop, darkwave)",
+    "rol": "resena",
+    "url": "https://regenmag.com/reviews/review-wheeloftime-asymmetry/",
+    "fecha": "2026-08-30"
    }
   ],
   "resenas": [
@@ -719276,6 +719263,14 @@
     "nota": "8/10",
     "fecha": "2025-11-19",
     "frase": "Weaved from the mind of one Jimme Hong, Asymmetry is the debut full length album from Beijing based progressive power…"
+   },
+   {
+    "fuente": "regen",
+    "nombre": "ReGen Magazine – reseñas (industrial, synthpop, darkwave)",
+    "url": "https://regenmag.com/reviews/review-wheeloftime-asymmetry/",
+    "nota": null,
+    "fecha": "2026-08-30",
+    "frase": "When one thinks of Beijing, progressive power metal probably isn’t the first genre that comes to mind."
    }
   ],
   "enlaces": {
@@ -719347,62 +719342,9 @@
    }
   ],
   "sello_origen": "deezer",
-  "subgeneros_frontera": []
- },
- {
-  "id": "wheeloftime-asymmetry",
-  "artista": "WheelOfTime",
-  "titulo": "Asymmetry",
-  "fecha": "2026-08-30",
-  "fecha_exacta": false,
-  "fecha_origen": "reseña",
-  "estado": "publicado",
-  "sello": null,
-  "familias": [
-   "metal"
+  "unidos": [
+   "wheeloftime-asymmetry"
   ],
-  "subgeneros": [
-   "heavy-metal",
-   "progressive-metal"
-  ],
-  "etiquetas_originales": [
-   "ReViews",
-   "Progressive / Power Metal"
-  ],
-  "descripciones": [],
-  "etiquetas_musicbrainz_bandcamp": [],
-  "portada": null,
-  "pistas": null,
-  "tipo": "álbum",
-  "tipo_verificado": false,
-  "idioma": null,
-  "fuentes": [
-   {
-    "id": "regen",
-    "nombre": "ReGen Magazine – reseñas (industrial, synthpop, darkwave)",
-    "rol": "resena",
-    "url": "https://regenmag.com/reviews/review-wheeloftime-asymmetry/",
-    "fecha": "2026-08-30"
-   }
-  ],
-  "resenas": [
-   {
-    "fuente": "regen",
-    "nombre": "ReGen Magazine – reseñas (industrial, synthpop, darkwave)",
-    "url": "https://regenmag.com/reviews/review-wheeloftime-asymmetry/",
-    "nota": null,
-    "fecha": "2026-08-30",
-    "frase": "When one thinks of Beijing, progressive power metal probably isn’t the first genre that comes to mind."
-   }
-  ],
-  "enlaces": {},
-  "enlace_artista_bandcamp": null,
-  "en_bandcamp": false,
-  "mbid": null,
-  "mbid_artistas": [],
-  "requiere_subgenero": true,
-  "primera_mencion": "2026-08-30",
-  "detectado": "2026-11-28",
   "subgeneros_frontera": []
  },
  {

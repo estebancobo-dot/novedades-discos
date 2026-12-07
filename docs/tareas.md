@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**76 tareas** · pendientes 39 · en curso 2 · hechas 35
+**76 tareas** · pendientes 38 · en curso 2 · hechas 36
 
 
 ## N0
@@ -137,6 +137,6 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 
 | Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
 |---|---|---|---|---|
-| N0.11 | Tras cargar 2025: quitar los 2 duplicados (Hayward x Dälek; WheelOfTime – Asymmetry con fechas 2025-11-12 y 2026-08-30) | scraper/consolidar.py | comprobación duplicados en verde | pendiente |
+| N0.11 | Tras cargar 2025: quitar los 2 duplicados (Hayward x Dälek; WheelOfTime – Asymmetry con fechas 2025-11-12 y 2026-08-30) | scraper/consolidar.py | comprobación duplicados en verde | hecha |
 | N0.12 | Tras cargar 2025: coherencia fuente/subgénero al 88,6 % (mínimo 90 %): revisar las reglas de las fuentes de country/metal con discos de otros géneros | data/fuentes.yaml, data/mapeo_etiquetas.csv | comprobación coherencia_fuentes ≥ 90 % | pendiente |
 | N0.13 | Tras cargar 2025: discos con reseña por mes por debajo del 50 % de su media (resenas_por_mes); decidir si es falta de fuentes en 2025 o fallo | data/config.yaml | comprobación resenas_por_mes en verde o excepción documentada | pendiente |

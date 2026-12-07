@@ -1,8 +1,8 @@
 {
  "cuenta": {
   "datos": 67,
-  "fallo": 12,
-  "navegador": 16,
+  "fallo": 10,
+  "navegador": 18,
   "rechazada": 1,
   "pendiente": 3
  },
@@ -923,7 +923,7 @@
     "U9",
     "U10"
    ],
-   "nivel": "fallo",
+   "nivel": "navegador",
    "detalle": [
     "U1 · web:U1: pasa en el navegador",
     "U2 · web:U2: pasa en el navegador",
@@ -933,7 +933,7 @@
     "U6 · web:U6: pasa en el navegador",
     "U7 · web:U7: pasa en el navegador",
     "U8 · web:U8: pasa en el navegador",
-    "U9 · web:U9: falla",
+    "U9 · web:U9: pasa en el navegador",
     "U10 · rendimiento_movil: ok (datos)",
     "U10 · web:U10: pasa en el navegador"
    ]
@@ -1585,11 +1585,11 @@
     "X52",
     "X53"
    ],
-   "nivel": "fallo",
+   "nivel": "navegador",
    "detalle": [
     "X51 · web:X51: pasa en el navegador",
     "X52 · web:X52: pasa en el navegador",
-    "X53 · web:X53: falla"
+    "X53 · web:X53: pasa en el navegador"
    ]
   },
   {

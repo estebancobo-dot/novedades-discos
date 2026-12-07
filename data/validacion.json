@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-07T10:03:53+00:00",
+ "fecha": "2026-12-07T10:22:35+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -1931,7 +1931,7 @@
     "punkgarage": 1053,
     "indiepop": 1474,
     "rock": 1622,
-    "metal": 2126,
+    "metal": 2124,
     "hardrock": 938,
     "synthdark": 771,
     "country": 2295,
@@ -1944,7 +1944,7 @@
   "solo_ingles": {
    "estado": "ok",
    "valor": 0,
-   "detalle": "2690 discos sin idioma verificado",
+   "detalle": "2688 discos sin idioma verificado",
    "ejemplos": []
   },
   "sin_ep": {
@@ -2009,7 +2009,7 @@
     "2025-09": 369,
     "2025-10": 430,
     "2025-11": 314,
-    "2025-12": 157,
+    "2025-12": 156,
     "2026-01": 363,
     "2026-02": 402,
     "2026-03": 450,
@@ -2017,7 +2017,7 @@
     "2026-05": 542,
     "2026-06": 461,
     "2026-07": 372,
-    "2026-08": 460,
+    "2026-08": 459,
     "2026-09": 523,
     "2026-10": 684,
     "2026-11": 380,
@@ -2038,7 +2038,7 @@
   },
   "varios_subgeneros": {
    "estado": "ok",
-   "valor": 3856,
+   "valor": 3855,
    "detalle": "discos con dos o más subgéneros",
    "ejemplos": []
   },
@@ -2086,7 +2086,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: le falta synthwave; falta la familia synthdark",
-    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
+    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
     "Art d’Ecco – Scheele's Green: le falta glam-sleaze",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -2219,7 +2219,7 @@
     "subgenero": 78.7,
     "enlace_escucha": 92.3
    },
-   "detalle": "8710 discos ya publicados",
+   "detalle": "8708 discos ya publicados",
    "ejemplos": []
   },
   "cobertura_portadas": {
@@ -2244,19 +2244,16 @@
    "estado": "ok",
    "valor": {
     "media": 6945,
-    "baja": 1912
+    "baja": 1910
    },
-   "detalle": "8857 de 8857 discos con fuente; confianza en la fecha: 0 alta, 6945 media, 1912 baja; 1 fuentes medidas",
+   "detalle": "8855 de 8855 discos con fuente; confianza en la fecha: 0 alta, 6945 media, 1910 baja; 1 fuentes medidas",
    "ejemplos": []
   },
   "duplicados": {
-   "estado": "fallo",
-   "valor": 2,
+   "estado": "ok",
+   "valor": 0,
    "detalle": "mismo artista y título, o mismo disco de MusicBrainz",
-   "ejemplos": [
-    "Hayward x Dälek – Hayward x Dälek (2025-12-05 y 2025-12-05)",
-    "WheelOfTime – Asymmetry (2026-08-30 y 2025-11-12)"
-   ]
+   "ejemplos": []
   },
   "resenas_discos_conocidos": {
    "estado": "ok",
@@ -2272,7 +2269,7 @@
     "con_3_o_mas": 504,
     "con_agregador_integrado": 335
    },
-   "detalle": "4465 de 8710 discos publicados con reseñas (mínimo 50.0 %)",
+   "detalle": "4464 de 8708 discos publicados con reseñas (mínimo 50.0 %)",
    "ejemplos": []
   },
   "reseñas_con_frase": {
@@ -2284,7 +2281,7 @@
   "canciones": {
    "estado": "ok",
    "valor": 85.6,
-   "detalle": "7579 de 8857 fichas con lista de canciones",
+   "detalle": "7579 de 8855 fichas con lista de canciones",
    "ejemplos": []
   },
   "mejores_del_anio": {
@@ -2316,8 +2313,8 @@
   },
   "web_publicada": {
    "estado": "ok",
-   "valor": 8857,
-   "detalle": "la web tiene 8857 discos y los datos 8857",
+   "valor": 8855,
+   "detalle": "la web tiene 8855 discos y los datos 8855",
    "ejemplos": []
   },
   "rss_y_calendarios": {
@@ -2367,7 +2364,7 @@
   },
   "pruebas_existentes": {
    "estado": "ok",
-   "valor": 198,
+   "valor": 201,
    "detalle": "pruebas unitarias y de extremo a extremo",
    "ejemplos": []
   },
@@ -2397,14 +2394,14 @@
   },
   "paginas_de_disco": {
    "estado": "ok",
-   "valor": 8857,
-   "detalle": "páginas de disco de 8857 (faltan 0, sin vista previa 0, sobran 0)",
+   "valor": 8855,
+   "detalle": "páginas de disco de 8855 (faltan 0, sin vista previa 0, sobran 0)",
    "ejemplos": []
   },
   "resumen_corto": {
    "estado": "ok",
    "valor": 9.2,
-   "detalle": "% de fichas con resumen (814 de 8857); todas con 1–2 frases",
+   "detalle": "% de fichas con resumen (814 de 8855); todas con 1–2 frases",
    "ejemplos": []
   },
   "nombres_de_medios": {
@@ -2565,7 +2562,7 @@
      "2025-09": 17.8,
      "2025-10": 18.9,
      "2025-11": 31.6,
-     "2025-12": 33.3,
+     "2025-12": 34.1,
      "2026-01": 59.4,
      "2026-02": 67.0,
      "2026-03": 66.1,
@@ -2573,7 +2570,7 @@
      "2026-05": 68.1,
      "2026-06": 59.8,
      "2026-07": 59.8,
-     "2026-08": 64.6,
+     "2026-08": 64.3,
      "2026-09": 57.7,
      "2026-10": 54.4
     },
@@ -2756,7 +2753,7 @@
   },
   "plan_y_commits_de_fase": {
    "estado": "ok",
-   "valor": 84,
+   "valor": 85,
    "detalle": "plan escrito y un commit por fase",
    "ejemplos": []
   },
@@ -2777,7 +2774,7 @@
   "fama_cobertura": {
    "estado": "ok",
    "valor": 98.0,
-   "detalle": "8537 de 8710 discos con alguna medida de fama (mínimo 95.0 %)",
+   "detalle": "8536 de 8708 discos con alguna medida de fama (mínimo 95.0 %)",
    "ejemplos": [
     "Stone – Psalms of Dust and Bone",
     "Stone – FALLING.....Stone",
@@ -3632,7 +3629,7 @@
   "familia «punkgarage»: 665 → 1053",
   "familia «indiepop»: 900 → 1474",
   "familia «rock»: 1030 → 1622",
-  "familia «metal»: 1234 → 2126",
+  "familia «metal»: 1234 → 2124",
   "familia «hardrock»: 588 → 938",
   "familia «synthdark»: 449 → 771",
   "familia «country»: 1274 → 2295",
@@ -3657,7 +3654,7 @@
   "motivo «EP»: 195 → 302",
   "motivo «EP según MusicBrainz»: 127 → 171",
   "motivo «SINGLE según MusicBrainz»: 31 → 44",
-  "motivo «clasificación»: 2714 → 4881",
+  "motivo «clasificación»: 2714 → 4880",
   "motivo «fuera de la ventana»: 190 → 82",
   "motivo «idioma deu»: 28 → 59",
   "motivo «idioma fra»: 27 → 58",
