@@ -9,7 +9,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Capa | 🟢 | 🟡 | 🔴 | ⚪ | ⚫ |
 |---|---:|---:|---:|---:|---:|
 | alcance | 1 | 0 | 0 | 0 | 0 |
-| clasificacion | 5 | 1 | 0 | 1 | 0 |
+| clasificacion | 6 | 1 | 0 | 0 | 0 |
 | datos | 12 | 0 | 0 | 0 | 0 |
 | descubrimiento | 3 | 1 | 0 | 0 | 0 |
 | estudio | 2 | 0 | 0 | 0 | 0 |
@@ -22,79 +22,62 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | validacion | 5 | 0 | 0 | 0 | 0 |
 | web | 151 | 0 | 0 | 0 | 5 |
 
-**Total: 233 requisitos** · cumplen 220 · aviso 4 · no cumplen 0 · sin datos 1 · sin comprobación 8
+**Total: 233 requisitos** · cumplen 221 · aviso 4 · no cumplen 0 · sin datos 0 · sin comprobación 8
 
 ## Cambios bruscos frente a la ejecución anterior
 
-- familia «punkgarage»: 665 → 1146
-- familia «indiepop»: 900 → 1496
-- familia «rock»: 1030 → 1713
-- familia «metal»: 1234 → 2454
-- familia «hardrock»: 588 → 988
-- familia «synthdark»: 449 → 884
-- familia «country»: 1274 → 2298
-- familia «folk»: 758 → 1347
-- familia «blues»: 460 → 789
-- fuente «scm_resenas»: 24 → 47
-- fuente «americanauk»: 501 → 994
-- fuente «twangville»: 146 → 284
-- fuente «klof»: 250 → 542
-- fuente «americanahighways»: 526 → 1059
-- fuente «getreadytorock»: 287 → 531
-- fuente «loudwire»: 1029 → 2094
-- fuente «metalplanet»: 116 → 253
-- fuente «bluesblast»: 225 → 294
-- fuente «bluesrockreview»: 101 → 204
-- fuente «punktastic»: 122 → 205
-- fuente «sideline»: 583 → 953
-- fuente «regen»: 148 → 397
-- fuente «angrymetalguy»: 596 → 1177
-- fuente «distortedsound»: 333 → 738
-- fuente «radar_musicbrainz»: 2290 → 3200
-- fuente «radar_deezer»: 6147 → 10767
+- familia «metal»: 1179 → 2472
+- familia «punkgarage»: 605 → 1158
+- familia «indiepop»: 806 → 1516
+- familia «rock»: 933 → 1745
+- familia «folk»: 678 → 1356
+- familia «hardrock»: 563 → 991
+- familia «synthdark»: 398 → 892
+- familia «country»: 1207 → 2295
+- familia «blues»: 451 → 798
+- fuente «loudwire»: 1029 → 2096
+- fuente «radar_musicbrainz»: 132 → 241
+- fuente «radar_deezer»: 248 → 394
 - fuente «yearendlists»: 6726 → 14213
-- fuente «beatsperminute»: 177 → 355
-- motivo «EP»: 195 → 340
-- motivo «EP según MusicBrainz»: 127 → 173
-- motivo «SINGLE según MusicBrainz»: 31 → 47
-- motivo «clasificación»: 2714 → 4837
-- motivo «fuera de la ventana»: 190 → 84
-- motivo «idioma deu»: 28 → 61
-- motivo «idioma fra»: 27 → 62
-- motivo «idioma spa»: 25 → 39
-- motivo «no es nuevo»: 748 → 978
-- motivo «no es un disco de un artista»: 337 → 643
-- motivo «no es un disco»: 27 → 48
-- motivo «otro género»: 622 → 938
-- motivo «reedición o formato especial»: 524 → 820
-- motivo «tipo excluido»: 227 → 473
+- motivo «EP»: 130 → 327
+- motivo «EP según MusicBrainz»: 112 → 180
+- motivo «SINGLE según MusicBrainz»: 29 → 49
+- motivo «clasificación»: 2313 → 4881
+- motivo «fuera de la ventana»: 82 → 35
+- motivo «idioma spa»: 21 → 41
+- motivo «no es nuevo»: 461 → 880
+- motivo «no es un disco de un artista»: 90 → 615
+- motivo «no es un disco»: 23 → 45
+- motivo «otro género»: 352 → 928
+- motivo «reedición o formato especial»: 456 → 815
+- motivo «tipo excluido»: 171 → 475
 
 ## Comprobaciones que fallan o avisan
 
-- 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 4 ya revisados — 11
+- 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 2 ya revisados — 10
     - Tuk Smith & The Restless Hearts – Troubled Paradise: EP (según la fuente)
-    - Parker Barrow – Hold The Mash: EP según MusicBrainz
+    - Diana Darby – Otterson: clasificación: fuente mixta y ningún subgénero de la taxonom
     - Armand Hammer & The Alchemist – Mercy: clasificación: fuente mixta y ningún subgénero de la taxonom
     - Really Big Really Clever – ...huh: clasificación: fuente mixta y ningún subgénero de la taxonom
-    - Ryan Davis & the Roadhouse Band – New Threats From the Soul: clasificación: fuente mixta y ningún subgénero de la taxonom
+    - billy woods – GOLLIWOG: clasificación: fuente mixta y ningún subgénero de la taxonom
 - 🟡 **titulos_de_noticia**: títulos con palabras de titular (revisar si son discos) — 6
     - Lucy Liyou – Every Video Without Your Face, Every Sound Without Your Name
     - Various Artists, Ippei Torii, John Fraser & Vasili Igor – Ena: Dream Bbq (Chapter 1) [Original Video Game Soundtrack]
     - Kiss Off – a Special Twangville Playlist, Part 8
     - Black Brunswicker – A Raga Called John (Song of the Day + Documentary)
     - Chestnut Vibes on a Saturday Night – A Boston Playlist
-- 🟡 **mapeo_sin_pendientes**: etiquetas pendientes que dejan discos sin subgénero; ids que no existen — pendientes 3152, en_discos_sin_subgenero 542, ids_invalidos 0
+- 🟡 **mapeo_sin_pendientes**: etiquetas pendientes que dejan discos sin subgénero; ids que no existen — pendientes 2795, en_discos_sin_subgenero 481, ids_invalidos 0
     - < Steohen Braxton
-    - A Curious Mind
-    - Buthel
-    - Caleb Willitz
-    - Cameron Palmer
+    - D'Quantae "Q" Johnson
+    - Derek Banach
+    - Derek James
+    - Diane Hubka
 - 🟡 **perdidos_reportados**: 2 de 3 en la web; 1 con causa apuntada — 2
     - Zeitgeist – These Colours: comprobado 2026-12-06: no figura en MusicBrainz ni en Deezer (búsqueda por artista y por título); sin fuente que lo anuncie no se puede añadir
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**103 peticiones** sacadas del chat · cumplidas 86 · pendientes 16 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
+**103 peticiones** sacadas del chat · cumplidas 87 · pendientes 15 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
 
 | Petición | Mensaje | Qué pediste | Estado | Requisitos que faltan |
 |---|---:|---|---|---|
@@ -103,9 +86,8 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q043 | 47 | Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? | 🔴 pendiente | P4 |
 | Q046 | 52 | Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53) | 🔴 pendiente | P4 |
 | Q051 | 57 | Saber cómo entran los discos nuevos cada semana y que no se pierden | 🔴 pendiente | R44 |
-| Q052 | 57 | Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) | 🔴 pendiente | P4, R13 |
+| Q052 | 57 | Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) | 🔴 pendiente | P4 |
 | Q053 | 59 | Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada | 🔴 pendiente | P4 |
-| Q058 | 76 | Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) | 🔴 pendiente | R13 |
 | Q061 | 80 | ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensi | 🔴 pendiente | R44 |
 | Q095 | 143 | ¿Está todo apuntado de verdad en el plan y la agenda? (con capturas: la carga de 2025 a medias y el uso del pl | 🔴 pendiente | N1, N2, N3, N4, N5, N6 |
 | Q096 | 144 | Que el relevo entre sesiones funcione (no quiere cambiar de sesión) y que haya un plan detallado a bajo nivel  | 🔴 pendiente | N7 |
@@ -164,6 +146,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q055 | 67 | Lo valoras tú contra los requisitos, no yo | 🟢 cumplida | — |
 | Q056 | 73 | Mejoras de usabilidad en todas las secciones (listados, velocidad, filtros, detalles) y todos los requisitos e | 🟢 cumplida | — |
 | Q057 | 74 | Todos los años y meses en los filtros y filtros rápidos de fechas | 🟢 cumplida | — |
+| Q058 | 76 | Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) | 🟢 cumplida | — |
 | Q059 | 76 | Enlace a Tidal (¿fijo o búsqueda?) | 🟢 cumplida | — |
 | Q060 | 77 | Enlace de cada canción | 🟢 cumplida | — |
 | Q062 | — | ¿Cómo haces las críticas? Ella Langley – Dandelion es muy famoso y no tiene ninguna (mensaje con capturas) | 🟢 cumplida | — |
@@ -238,7 +221,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R10 | Etiqueta nueva → LLM una sola vez → mapeo_etiquetas.csv | clasificacion | 🟡 aviso |
 | R11 | Nunca crear subgéneros; proponerlos en el informe | clasificacion | 🟢 cumple |
 | R12 | LLM solo con el plan Pro, sin pagar API | procesos | 🟢 cumple |
-| R13 | Clasificación correcta | clasificacion | ⚪ sin datos todavía |
+| R13 | Clasificación correcta | clasificacion | 🟢 cumple |
 | R14 | Verificar cada fuente propuesta | fuentes | 🟢 cumple |
 | R15 | 5 fuentes extra por familia | fuentes | 🟢 cumple |
 | R16 | Usar todas las fuentes posibles | fuentes | 🟢 cumple |
