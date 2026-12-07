@@ -1926,6 +1926,22 @@ for (const ancho of [360, 412, 768, 1280]) {
   comprobar(r.n > 0 && r.marcados && r.filtrados < r.total && r.cab.includes(String(r.filtrados)) && r.pulsado === 'true', `«Destacados»: el filtro deja ${r.filtrados} de ${r.total} discos, todos marcados, y la cabecera lo dice (${r.cab})`, 'N4.11');
   await ctx.close();
 }
+// N4.20: cada lista de fin de año lleva el monograma de su medio (sin descargar logos)
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage(); const externas = [];
+  p.on('request', r => { if (/logo|favicon|\.svg|\.ico/i.test(new URL(r.url()).pathname) && !r.url().startsWith(BASE)) externas.push(r.url()); });
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 60000 });
+  await p.waitForTimeout(800);
+  await p.evaluate(() => { irSeccion('mejor'); estado.anio = '2026'; actualizar(); });
+  await p.waitForSelector('#verListas', { timeout: 15000 }); await p.click('#verListas'); await p.waitForSelector('#listasAnuales .lista-anual', { timeout: 15000 });
+  const r = await p.evaluate(() => { const s = [...document.querySelectorAll('#listasAnuales .lista-anual summary')];
+    return { n: s.length, con: s.filter(x => { const l = x.querySelector('.logo-medio'); return l && l.textContent.trim().length >= 1 && l.getAttribute('aria-hidden') === 'true' && l.getBoundingClientRect().width >= 24; }).length,
+      colores: new Set(s.map(x => x.querySelector('.logo-medio')?.style.getPropertyValue('--h'))).size, desborda: document.documentElement.scrollWidth - innerWidth }; });
+  comprobar(r.n > 0 && r.con === r.n && r.colores > 1 && r.desborda <= 0 && externas.length === 0, `listas de fin de año: ${r.con}/${r.n} con monograma de su medio (${r.colores} colores, sin logos externos: ${externas.length}, desborde ${r.desborda})`, 'N4.20');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta
