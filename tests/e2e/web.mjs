@@ -1912,6 +1912,20 @@ for (const ancho of [360, 412, 768, 1280]) {
   comprobar(cal && r.n > 0 && r.futuros && r.orden && !r.calendario && r.sel === 'true', `Próximos: pestaña «Muy esperados» con solo discos futuros por fama y vuelta al calendario (${JSON.stringify(r)})`, 'N4.23');
   await ctx.close();
 }
+// N4.11: «Destacados»: el filtro reduce la lista, solo salen discos marcados y el contador coincide
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(BASE + '?familia=todas&desde=&hasta=&dest=1', { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 60000 });
+  await p.waitForSelector('[data-seccion="resultados"] .tarjeta', { timeout: 15000 }); await p.waitForTimeout(600);
+  const r = await p.evaluate(() => ({ todos: DATOS.discos.filter(d => pasa({ ...d }, 'x') !== undefined).length, filtrados: DATOS.discos.filter(d => pasa(d)).length,
+    cab: document.querySelector('[data-seccion="resultados"] h2')?.innerText.replace(/\s+/g, ' ') || '',
+    marcados: [...document.querySelectorAll('[data-seccion="resultados"] .tarjeta')].every(b => POR_ID[b.dataset.id].destacado), n: document.querySelectorAll('[data-seccion="resultados"] .tarjeta').length,
+    total: DATOS.discos.length, pulsado: document.querySelector('#btnDest').getAttribute('aria-pressed') }));
+  comprobar(r.n > 0 && r.marcados && r.filtrados < r.total && r.cab.includes(String(r.filtrados)) && r.pulsado === 'true', `«Destacados»: el filtro deja ${r.filtrados} de ${r.total} discos, todos marcados, y la cabecera lo dice (${r.cab})`, 'N4.11');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta

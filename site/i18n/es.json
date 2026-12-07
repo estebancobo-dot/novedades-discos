@@ -272,7 +272,7 @@
   "leyenda.titulo": "Qué significa cada marca",
   "leyenda.nota": "Nota media de las reseñas de prensa, sobre 10: verde 8 o más, amarilla de 6 a 7,9, roja menos de 6.",
   "leyenda.puntos": "Lo conocido que es el disco, de 1 a 5: seguidores en Deezer, oyentes, reseñas, listas y Wikipedia. Primero, los más conocidos.",
-  "leyenda.destacado": "Nota media de 8 o más, o 3 reseñas o más. Se puede filtrar en Filtros.",
+  "leyenda.destacado": "Nota ponderada de 7,5 o más, o en 2 o más listas de fin de año. Se puede filtrar en Filtros.",
   "leyenda.tipo": "No es un disco de estudio (en directo, recopilatorio…).",
   "leyenda.lista": "Está en Mi lista.",
   "comun.cerrar": "Cerrar",
