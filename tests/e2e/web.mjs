@@ -266,6 +266,8 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
 
   // ficha (se abre de forma asíncrona: espera a que esté abierta y con sus detalles). Un disco con nota: las
   // comprobaciones de la nota grande (C4, C15) necesitan reseñas con nota (el primero de la semana puede no tenerlas)
+  // (N8.1: la lista de un filtro va por fecha y lo más reciente aún no tiene notas: se pide «Ver más» hasta que haya una)
+  for (let i = 0; i < 12 && (await p.locator('.tarjeta[data-nota]').count()) === 0; i++) { await p.locator('#mas').click().catch(() => {}); await p.waitForTimeout(500); }
   await p.locator('.tarjeta[data-nota]').first().click();
   await p.locator('dialog#ficha[open] h3').first().waitFor({ timeout: 10000 }).catch(() => {});
   comprobar(await p.locator('dialog#ficha[open]').count() === 1, 'abre la ficha');
