@@ -47,23 +47,26 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 - fuente «bluesrockreview»: 101 → 204
 - fuente «punktastic»: 122 → 205
 - fuente «sideline»: 583 → 953
+- fuente «regen»: 148 → 397
+- fuente «angrymetalguy»: 596 → 1177
+- fuente «distortedsound»: 333 → 738
 - fuente «radar_musicbrainz»: 2290 → 3200
 - fuente «radar_deezer»: 6147 → 10767
 - fuente «yearendlists»: 6726 → 14213
 - fuente «beatsperminute»: 177 → 355
-- motivo «EP»: 195 → 302
-- motivo «EP según MusicBrainz»: 127 → 171
-- motivo «SINGLE según MusicBrainz»: 31 → 44
-- motivo «clasificación»: 2714 → 4880
-- motivo «fuera de la ventana»: 190 → 82
-- motivo «idioma deu»: 28 → 59
-- motivo «idioma fra»: 27 → 58
+- motivo «EP»: 195 → 340
+- motivo «EP según MusicBrainz»: 127 → 173
+- motivo «SINGLE según MusicBrainz»: 31 → 47
+- motivo «fuera de la ventana»: 190 → 84
+- motivo «idioma deu»: 28 → 61
+- motivo «idioma fra»: 27 → 62
 - motivo «idioma spa»: 25 → 39
-- motivo «no es un disco de un artista»: 337 → 642
+- motivo «no es nuevo»: 748 → 978
+- motivo «no es un disco de un artista»: 337 → 643
 - motivo «no es un disco»: 27 → 48
-- motivo «otro género»: 622 → 931
-- motivo «reedición o formato especial»: 524 → 817
-- motivo «tipo excluido»: 227 → 468
+- motivo «otro género»: 622 → 938
+- motivo «reedición o formato especial»: 524 → 820
+- motivo «tipo excluido»: 227 → 473
 
 ## Comprobaciones que fallan o avisan
 
@@ -73,12 +76,10 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
     - metal 2025-02: 18.9 % (media de la familia 38 %)
     - metal 2025-04: 15.5 % (media de la familia 38 %)
     - metal 2025-05: 9.8 % (media de la familia 38 %)
-- 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 4 ya revisados — 10
+- 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 3 ya revisados — 3
+    - Tuk Smith & The Restless Hearts – Troubled Paradise: EP (según la fuente)
     - Parker Barrow – Hold The Mash: EP según MusicBrainz
-    - Armand Hammer & The Alchemist – Mercy: clasificación: fuente mixta y ningún subgénero de la taxonom
-    - Ho99o9 – Tomorrow We Escape: clasificación: fuente mixta y ningún subgénero de la taxonom
-    - Ryan Davis & the Roadhouse Band – New Threats From the Soul: clasificación: fuente mixta y ningún subgénero de la taxonom
-    - billy woods – GOLLIWOG: clasificación: fuente mixta y ningún subgénero de la taxonom
+    - Scaler – Endlessly: otro género (según MusicBrainz: electronic, electronic)
 - 🟡 **titulos_de_noticia**: títulos con palabras de titular (revisar si son discos) — 6
     - Lucy Liyou – Every Video Without Your Face, Every Sound Without Your Name
     - Various Artists, Ippei Torii, John Fraser & Vasili Igor – Ena: Dream Bbq (Chapter 1) [Original Video Game Soundtrack]
@@ -96,7 +97,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**99 peticiones** sacadas del chat · cumplidas 85 · pendientes 13 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
+**103 peticiones** sacadas del chat · cumplidas 85 · pendientes 17 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
 
 | Petición | Mensaje | Qué pediste | Estado | Requisitos que faltan |
 |---|---:|---|---|---|
@@ -113,6 +114,10 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q095 | 143 | ¿Está todo apuntado de verdad en el plan y la agenda? (con capturas: la carga de 2025 a medias y el uso del pl | 🔴 pendiente | N1, N2, N3, N4, N5, N6 |
 | Q096 | 144 | Que el relevo entre sesiones funcione (no quiere cambiar de sesión) y que haya un plan detallado a bajo nivel  | 🔴 pendiente | N7 |
 | Q099 | 156 | Cuánto queda de 2025 (gestión asíncrona sola, sin que él vigile); comparar una por una las capturas de AllMusi | 🔴 pendiente | N4, N7 |
+| Q100 | 159 | Que el listado de tareas esté en orden y completo (una sola lista ordenada de lo que falta) | 🔴 pendiente | N7 |
+| Q101 | 160 | Queja grave: cerca de 3 semanas sin producto cerrado ni horizonte; duda de que el plan tenga todo y de cómo se | 🔴 pendiente | N7 |
+| Q102 | 161 | Que una subida por mejora de la web no lance todo entero ni espere a la carga de datos (decenas de tareas de l | 🔴 pendiente | N7 |
+| Q103 | 164 | No decir que la web funciona sin revisarla: contar tareas de web frente a backend; arreglar el listado de todo | 🔴 pendiente | N7 |
 | Q025 | 10 | Pruebas de concepto saltándose Cloudflare con otras apps | ⛔ rechazada | La regla del propio usuario (mensaje 1 y CLAUDE.md) es no saltarse captchas ni b |
 | Q001 | 1 | Web de novedades de country/americana/folk y hard rock/AOR, solo discos en inglés | 🟢 cumplida | — |
 | Q002 | 1 | Mejor que el mercado frente a AOTY y la prensa: más discos, antes y con el subgénero correcto; si no, decirlo | 🟢 cumplida | — |

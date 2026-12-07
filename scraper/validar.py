@@ -1216,9 +1216,17 @@ def trabajo_largo_en_github(c):
     malos = []
     if "workflow_dispatch" not in disparadores:
         malos.append("no se puede lanzar a mano (workflow_dispatch)")
-    if "refs/heads/main" not in str((wf.get("jobs") or {}).get("publicar", {}).get("if", "")):
-        malos.append("el paso de publicar no se limita a main: lanzarla en la rama publicaría la rama")
-    return R("fallo" if malos else "ok", len(malos), "la Action hace lo largo en cualquier rama y publica solo desde main", malos)
+    pub = ruta(".github/workflows/publicar.yml")           # desde 7-dic la publicación vive en su propio workflow
+    if not os.path.exists(pub):
+        malos.append("falta .github/workflows/publicar.yml (la publicación de la web)")
+    else:
+        with open(pub, encoding="utf-8") as f:
+            texto = f.read()
+        if "deploy-pages" not in texto or "ref: main" not in texto:
+            malos.append("publicar.yml no despliega desde main")
+    if "publicar" in (wf.get("jobs") or {}):
+        malos.append("semanal.yml vuelve a publicar la web: debe hacerlo solo publicar.yml")
+    return R("fallo" if malos else "ok", len(malos), "la Action hace lo largo en cualquier rama y la web se publica solo desde main (publicar.yml)", malos)
 
 
 @comprobacion

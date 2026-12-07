@@ -1,13 +1,13 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-07 12:42 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-07T10:29:03+00:00.
+Escrito solo el 2026-12-07 12:58 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-07T12:56:40+00:00.
 
 > Hay un proceso en marcha: los números de abajo son de la última validación y pueden estar desfasados hasta que termine.
 
 ## Cuánto está hecho
 
 - **Requisitos**: 219 de 233 en verde (**94 %**) · 🟡 aviso 4 · ⚪ sin datos 1 · 🔴 fallo 1 · ⚫ sin comprobar 8
-- **Tus peticiones del chat**: 85 de 98 cumplidas (**87 %**); 1 rechazada por una regla tuya
+- **Tus peticiones del chat**: 85 de 102 cumplidas (**83 %**); 1 rechazada por una regla tuya
 - **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 5/5 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36
 
 ## En marcha
@@ -52,3 +52,7 @@ Un paso está hecho cuando todos sus requisitos están en verde. Los días son e
 - Q095 (mensaje 143): ¿Está todo apuntado de verdad en el plan y la agenda? (con capturas: la carga de 2025 a medias y el uso del plan al 75 % semanal y 68 % de contexto) — falta N1, N2, N3, N4, N5, N6
 - Q096 (mensaje 144): Que el relevo entre sesiones funcione (no quiere cambiar de sesión) y que haya un plan detallado a bajo nivel de todas las tareas pendientes, con cómo validar cada una automáticamente — falta N7
 - Q099 (mensaje 156): Cuánto queda de 2025 (gestión asíncrona sola, sin que él vigile); comparar una por una las capturas de AllMusic, AOTY y RYM con nuestra web a bajo nivel; y por qué N0 y N1 no se hacen ya — falta N4, N7
+- Q100 (mensaje 159): Que el listado de tareas esté en orden y completo (una sola lista ordenada de lo que falta) — falta N7
+- Q101 (mensaje 160): Queja grave: cerca de 3 semanas sin producto cerrado ni horizonte; duda de que el plan tenga todo y de cómo se gestiona el proyecto. Pide un cierre claro (qué es «cerrado», qué falta, cuándo) — falta N7
+- Q102 (mensaje 161): Que una subida por mejora de la web no lance todo entero ni espere a la carga de datos (decenas de tareas de la web bloqueadas por eso); abordarlo antes de seguir — falta N7
+- Q103 (mensaje 164): No decir que la web funciona sin revisarla: contar tareas de web frente a backend; arreglar el listado de todos los discos del año (sin orden ni separación) y revisar la web a fondo apuntando cada fallo — falta N7

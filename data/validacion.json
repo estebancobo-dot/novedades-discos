@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-07T10:29:03+00:00",
+ "fecha": "2026-12-07T12:56:40+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -1955,19 +1955,12 @@
   },
   "descartes_con_resenas": {
    "estado": "aviso",
-   "valor": 10,
-   "detalle": "descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 4 ya revisados",
+   "valor": 3,
+   "detalle": "descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 3 ya revisados",
    "ejemplos": [
+    "Tuk Smith & The Restless Hearts – Troubled Paradise: EP (según la fuente)",
     "Parker Barrow – Hold The Mash: EP según MusicBrainz",
-    "Armand Hammer & The Alchemist – Mercy: clasificación: fuente mixta y ningún subgénero de la taxonom",
-    "Ho99o9 – Tomorrow We Escape: clasificación: fuente mixta y ningún subgénero de la taxonom",
-    "Ryan Davis & the Roadhouse Band – New Threats From the Soul: clasificación: fuente mixta y ningún subgénero de la taxonom",
-    "billy woods – GOLLIWOG: clasificación: fuente mixta y ningún subgénero de la taxonom",
-    "King Kraken – March of the Gods: clasificación: fuente mixta y ningún subgénero de la taxonom",
-    "The Last Dinner Party – From The Pyre: clasificación: fuente mixta y ningún subgénero de la taxonom",
-    "Wet Leg – moisturizer: clasificación: fuente mixta y ningún subgénero de la taxonom",
-    "Orla Gartland – Everybody Needs A Hero (Extended Edition): clasificación: fuente mixta y ningún subgénero de la taxonom",
-    "Viagra Boys – viagr aboys: clasificación: fuente mixta y ningún subgénero de la taxonom"
+    "Scaler – Endlessly: otro género (según MusicBrainz: electronic, electronic)"
    ]
   },
   "descartes_revisados_sin_publicar": {
@@ -2086,7 +2079,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: le falta synthwave; falta la familia synthdark",
-    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
+    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
     "Art d’Ecco – Scheele's Green: le falta glam-sleaze",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -2334,7 +2327,7 @@
   },
   "capturas_al_dia": {
    "estado": "ok",
-   "valor": 2.0,
+   "valor": 2.1,
    "detalle": "días desde las capturas más antiguas (máximo 8)",
    "ejemplos": []
   },
@@ -2364,7 +2357,7 @@
   },
   "pruebas_existentes": {
    "estado": "ok",
-   "valor": 201,
+   "valor": 206,
    "detalle": "pruebas unitarias y de extremo a extremo",
    "ejemplos": []
   },
@@ -2688,8 +2681,8 @@
   },
   "peticiones_registradas": {
    "estado": "ok",
-   "valor": 99,
-   "detalle": "99 peticiones de 156 mensajes; todas con requisito",
+   "valor": 103,
+   "detalle": "103 peticiones de 164 mensajes; todas con requisito",
    "ejemplos": []
   },
   "datos_al_dia": {
@@ -2753,7 +2746,7 @@
   },
   "plan_y_commits_de_fase": {
    "estado": "ok",
-   "valor": 85,
+   "valor": 87,
    "detalle": "plan escrito y un commit por fase",
    "ejemplos": []
   },
@@ -2800,7 +2793,7 @@
   "trabajo_largo_en_github": {
    "estado": "ok",
    "valor": 0,
-   "detalle": "la Action hace lo largo en cualquier rama y publica solo desde main",
+   "detalle": "la Action hace lo largo en cualquier rama y la web se publica solo desde main (publicar.yml)",
    "ejemplos": []
   },
   "estado_al_dia": {
@@ -2892,9 +2885,9 @@
   "sin_comprobar": 8
  },
  "peticiones": {
-  "total": 99,
+  "total": 103,
   "cumplida": 85,
-  "pendiente": 13,
+  "pendiente": 17,
   "rechazada": 1,
   "lista": [
    {
@@ -3623,6 +3616,42 @@
      "N4",
      "N7"
     ]
+   },
+   {
+    "id": "Q100",
+    "mensaje": 159,
+    "pide": "Que el listado de tareas esté en orden y completo (una sola lista ordenada de lo que falta)",
+    "estado": "pendiente",
+    "faltan": [
+     "N7"
+    ]
+   },
+   {
+    "id": "Q101",
+    "mensaje": 160,
+    "pide": "Queja grave: cerca de 3 semanas sin producto cerrado ni horizonte; duda de que el plan tenga todo y de cómo se gestiona el proyecto. Pide un cierre claro (qué es «cerrado», qué falta, cuándo)",
+    "estado": "pendiente",
+    "faltan": [
+     "N7"
+    ]
+   },
+   {
+    "id": "Q102",
+    "mensaje": 161,
+    "pide": "Que una subida por mejora de la web no lance todo entero ni espere a la carga de datos (decenas de tareas de la web bloqueadas por eso); abordarlo antes de seguir",
+    "estado": "pendiente",
+    "faltan": [
+     "N7"
+    ]
+   },
+   {
+    "id": "Q103",
+    "mensaje": 164,
+    "pide": "No decir que la web funciona sin revisarla: contar tareas de web frente a backend; arreglar el listado de todos los discos del año (sin orden ni separación) y revisar la web a fondo apuntando cada fallo",
+    "estado": "pendiente",
+    "faltan": [
+     "N7"
+    ]
    }
   ]
  },
@@ -3648,22 +3677,25 @@
   "fuente «bluesrockreview»: 101 → 204",
   "fuente «punktastic»: 122 → 205",
   "fuente «sideline»: 583 → 953",
+  "fuente «regen»: 148 → 397",
+  "fuente «angrymetalguy»: 596 → 1177",
+  "fuente «distortedsound»: 333 → 738",
   "fuente «radar_musicbrainz»: 2290 → 3200",
   "fuente «radar_deezer»: 6147 → 10767",
   "fuente «yearendlists»: 6726 → 14213",
   "fuente «beatsperminute»: 177 → 355",
-  "motivo «EP»: 195 → 302",
-  "motivo «EP según MusicBrainz»: 127 → 171",
-  "motivo «SINGLE según MusicBrainz»: 31 → 44",
-  "motivo «clasificación»: 2714 → 4880",
-  "motivo «fuera de la ventana»: 190 → 82",
-  "motivo «idioma deu»: 28 → 59",
-  "motivo «idioma fra»: 27 → 58",
+  "motivo «EP»: 195 → 340",
+  "motivo «EP según MusicBrainz»: 127 → 173",
+  "motivo «SINGLE según MusicBrainz»: 31 → 47",
+  "motivo «fuera de la ventana»: 190 → 84",
+  "motivo «idioma deu»: 28 → 61",
+  "motivo «idioma fra»: 27 → 62",
   "motivo «idioma spa»: 25 → 39",
-  "motivo «no es un disco de un artista»: 337 → 642",
+  "motivo «no es nuevo»: 748 → 978",
+  "motivo «no es un disco de un artista»: 337 → 643",
   "motivo «no es un disco»: 27 → 48",
-  "motivo «otro género»: 622 → 931",
-  "motivo «reedición o formato especial»: 524 → 817",
-  "motivo «tipo excluido»: 227 → 468"
+  "motivo «otro género»: 622 → 938",
+  "motivo «reedición o formato especial»: 524 → 820",
+  "motivo «tipo excluido»: 227 → 473"
  ]
 }
