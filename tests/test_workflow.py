@@ -45,3 +45,8 @@ def test_publicar_se_lanza_con_cambios_de_la_web_a_mano_y_desde_publicar_rama():
     rama = open(os.path.join(RAIZ, ".github/workflows/publicar-rama.yml"), encoding="utf-8").read()
     assert "workflows/publicar.yml/dispatches" in rama and "semanal.yml/dispatches" not in rama
     assert "publicar.yml/dispatches" in open(os.path.join(RAIZ, ".github/workflows/semanal.yml"), encoding="utf-8").read()
+
+
+def test_publicar_rama_reintenta_si_la_rama_avanzo():
+    t = open(os.path.join(RAIZ, ".github/workflows/publicar-rama.yml"), encoding="utf-8").read()
+    assert "for i in 1 2 3 4" in t and 'git push -q origin "HEAD:$RAMA" && break' in t
