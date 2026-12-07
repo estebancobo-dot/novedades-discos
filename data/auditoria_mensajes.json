@@ -837,7 +837,7 @@
     "P4 · validacion_automatica: ok (datos)",
     "P4 · descartes_con_resenas: aviso",
     "P4 · descartes_revisados_sin_publicar: ok (datos)",
-    "R13 · coherencia_fuentes: fallo",
+    "R13 · coherencia_fuentes: ok (datos)",
     "R13 · muestra_de_referencia: ok (datos)",
     "R13 · acuerdo_wikipedia: sin_datos",
     "P3 · descubrimiento_referencias: ok (datos)"
@@ -963,7 +963,7 @@
    ],
    "nivel": "fallo",
    "detalle": [
-    "R13 · coherencia_fuentes: fallo",
+    "R13 · coherencia_fuentes: ok (datos)",
     "R13 · muestra_de_referencia: ok (datos)",
     "R13 · acuerdo_wikipedia: sin_datos"
    ]
