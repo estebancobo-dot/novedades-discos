@@ -53,6 +53,7 @@ def test_publicar_rama_no_empuja_a_la_rama_de_trabajo():
     assert "git push" not in "\n".join(l for l in t.splitlines() if not l.strip().startswith("#"))
     assert "estado_pipeline" not in t, "ya no espera a ninguna carga de datos"
     assert "pulls/$n/merge" in t and "publicar.yml/dispatches" in t
+    assert "for i in 1 2 3 4 5 6 7 8" in t, "la fusión se reintenta: una petición recién abierta aún no sabe si se puede fusionar"
 
 
 def test_las_cargas_de_datos_trabajan_solo_en_la_rama_datos():
