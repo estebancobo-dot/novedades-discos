@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**81 tareas** · pendientes 23 · en curso 2 · hechas 56
+**81 tareas** · pendientes 22 · en curso 2 · hechas 57
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -33,7 +33,6 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 22 | N4.19 | Pestañas de año/década en las listas anuales y «muy esperados» | pendiente | después |
 | 23 | N4.20 | Logo de cada medio en las listas anuales | pendiente | después |
 | 24 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | pendiente | después |
-| 25 | N8.4 | Pantalla de Géneros: quitar los botones de periodo (Recientes/Semana/30 días/Año/Todas) y no marcar «Novedades» como activa, porque no tienen efecto ahí | pendiente | después |
 
 # Todas las tareas, por grupo
 
@@ -192,4 +191,4 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
 |---|---|---|---|---|
 | N8.3 | Cabecera de mes con «De» en mayúscula («Diciembre De 2026») en las listas largas | site/styles.css, tests/e2e/web.mjs | prueba N8.1: ninguna cabecera de mes lleva « De » y todas empiezan por mayúscula | hecha |
-| N8.4 | Pantalla de Géneros: quitar los botones de periodo (Recientes/Semana/30 días/Año/Todas) y no marcar «Novedades» como activa, porque no tienen efecto ahí | site/app.js | prueba web: en la pantalla de géneros no hay botones de periodo y la pestaña activa es la de Géneros | pendiente |
+| N8.4 | Pantalla de Géneros: quitar los botones de periodo (Recientes/Semana/30 días/Año/Todas) y no marcar «Novedades» como activa, porque no tienen efecto ahí | site/app.js | prueba web: en la pantalla de géneros no hay botones de periodo y la pestaña activa es la de Géneros | hecha |

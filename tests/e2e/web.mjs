@@ -1651,8 +1651,9 @@ for (const ancho of [360, 412, 768, 1280]) {
     const r = await p.evaluate(() => {
       const ms = [...document.querySelectorAll('[data-seccion="resultados"] .mes-grupo')].map(h => h.dataset.mes);
       const hoy = new Date().toISOString().slice(0, 7), ya = ms.filter(m => m <= hoy), prox = ms.filter(m => m > hoy);
-      const cab = [...document.querySelectorAll('[data-seccion="resultados"] .mes-grupo span:first-child')].map(s => s.textContent);
-      return { cabeceraBien: cab.every(t => /^\p{Lu}/u.test(t) && !/\sDe\s/.test(t)), ms, orden: ya.every((m, i) => i === 0 || ya[i - 1] > m) && prox.every((m, i) => i === 0 || prox[i - 1] < m) && ms.join() === ya.concat(prox).join(), unicos: new Set(ms).size === ms.length };
+      const cab = [...document.querySelectorAll('[data-seccion="resultados"] .mes-grupo span:first-child')];
+      // la mayúscula inicial la pone el estilo (::first-letter): se comprueba el estilo y que el texto no lleve « De »
+      return { cabeceraBien: cab.length > 0 && cab.every(s => getComputedStyle(s, '::first-letter').textTransform === 'uppercase' && !/\sDe\s/.test(s.innerText)), ms, orden: ya.every((m, i) => i === 0 || ya[i - 1] > m) && prox.every((m, i) => i === 0 || prox[i - 1] < m) && ms.join() === ya.concat(prox).join(), unicos: new Set(ms).size === ms.length };
     });
     comprobar(r.ms.length >= 1 && r.orden && r.unicos && r.cabeceraBien, `N8.1 ${nombre}: meses ya salidos de más reciente a más antiguo, los próximos al final, cada mes una vez (${r.ms.slice(0, 4).join(', ')}…)`, 'N8.1');
   }
@@ -1669,6 +1670,17 @@ for (const ancho of [360, 412, 768, 1280]) {
   const num = n => new Intl.NumberFormat('es-ES').format(n);
   // (si los datos aún no traen las cifras —carga anterior al cambio—, el pie no las inventa)
   comprobar(cif ? pie.includes(`${num(cif.fuentes)} fuentes`) && pie.includes(`${num(cif.listas)} listas anuales`) : !pie.includes('listas anuales'), `N4.21 el pie enseña las cifras de la base solo si los datos las traen (${pie.trim()})`, 'N4.21');
+  await ctx.close();
+}
+// N8.4 (7-dic): en la pantalla de Géneros no salen los botones de periodo (no tienen efecto ahí)
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES' });
+  const p = await ctx.newPage();
+  await p.goto(BASE + '?generos=1', { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 });
+  await p.waitForTimeout(400);
+  const r = await p.evaluate(() => ({ chips: document.querySelector('#rapidos')?.hidden, tab: document.querySelector('.f-generos')?.getAttribute('aria-selected') }));
+  comprobar(r.chips === true && r.tab === 'true', `N8.4 en Géneros no hay botones de periodo y la pestaña Géneros está activa (${JSON.stringify(r)})`, 'N8.4');
   await ctx.close();
 }
 // X37 (N4.8): en «Lo mejor» el filtro de género reduce la lista y todas las filas son de ese género; el mes y la semana también
