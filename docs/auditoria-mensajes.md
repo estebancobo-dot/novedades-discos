@@ -5,18 +5,16 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Evidencia | Peticiones |
 |---|---:|
 | 🟢 navegador | 18 |
-| 🟡 solo datos | 68 |
+| 🟡 solo datos | 69 |
 | 🟠 sin prueba | 0 |
 | ⏳ pendiente del plan | 7 |
-| 🔴 falla | 9 |
+| 🔴 falla | 8 |
 | ⛔ rechazada por una regla tuya | 1 |
 
 ## Peticiones por revisar (naranja y rojo)
 
 - **Q004** (mensaje 1): Etiquetas que no encajan: al LLM una sola vez y guardar la respuesta en mapeo_etiquetas.csv
   - R10 · mapeo_sin_pendientes: aviso
-- **Q009** (mensaje 1): Datos de cada disco (artista, título, fecha, sello, subgéneros, etiquetas, portada, pistas, tipo, fuentes, reseñas, enlaces); los EP se descartan
-  - R26 · resenas_por_mes: fallo
 - **Q038** (mensaje 32): No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33)
   - P4 · descartes_con_resenas: aviso
 - **Q043** (mensaje 47): Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa?
@@ -44,7 +42,7 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q006 | 1 | Fuentes de prensa, listados y sellos concretos, verificadas una a una; descartar las de captcha | 🟡 solo datos | R14, M4, R18 |
 | Q007 | 1 | Enriquecer con Bandcamp y MusicBrainz a 1 petición/4 s y 1/s; ante captcha o bloqueo, parar y avisar | 🟡 solo datos | R17, R18, R19 |
 | Q008 | 1 | Buscar 5 fuentes más por familia y proponerlas | 🟡 solo datos | R15 |
-| Q009 | 1 | Datos de cada disco (artista, título, fecha, sello, subgéneros, etiquetas, portada, pistas, tipo, fuentes, res | 🔴 falla | R26, R4 |
+| Q009 | 1 | Datos de cada disco (artista, título, fecha, sello, subgéneros, etiquetas, portada, pistas, tipo, fuentes, res | 🟡 solo datos | R26, R4 |
 | Q010 | 1 | Portada: cuadrícula de portadas por semana, la más reciente arriba | 🟢 navegador | R27 |
 | Q011 | 1 | Ficha: portada, artista, título, fecha, sello, subgéneros, reseñado en (con notas) y enlaces | 🟢 navegador | R28 |
 | Q012 | 1 | Filtros: familia, subgénero múltiple, fechas (5 meses por defecto), sello y búsqueda | 🟢 navegador | R29 |
