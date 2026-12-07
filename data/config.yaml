@@ -311,7 +311,7 @@ publicacion:
   fases: [W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12]
   datos_de_la_rama: ["data/*.json", "data/*/*.json", "data/mapeo_etiquetas.csv", "site/data/*", "site/data/*/*", "site/rss/*", "site/cal/*", "site/d/*", "docs/estado.md",
     "docs/validacion.md", "docs/informe.md", "docs/auditoria-mensajes.md", "docs/capturas/*", "docs/capturas/*/*",
-    "site/img/*", "site/img/*/*", "data/lighthouse.json"]     # al unir main, estos conflictos los gana la rama
+    "site/img/*", "site/img/*/*"]     # al unir main, estos conflictos los gana la rama
   aceptados: []
 
 portadas:                  # copia de las portadas lentas de Cover Art Archive a la propia web (scraper/portadas.py)

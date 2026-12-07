@@ -4,6 +4,29 @@ Este documento explica cómo está hecho el sistema, dónde se guarda cada cosa,
 cuando algo falla y qué está probado. Está escrito para quien lo mantenga, no para el
 público de la web.
 
+## 0. Dos carriles que no se estorban: el código y los datos (7-dic-2026)
+
+Antes todo viajaba por la misma rama: un cambio de la web tenía que esperar a que acabara una carga de datos de horas, y al revés.
+Ahora hay **dos carriles**:
+
+| Carril | Rama | Qué guarda | Quién escribe |
+|---|---|---|---|
+| **Código** | `main` (y la rama de trabajo, que se fusiona sola a `main`) | programas, la web (`site/app.js`, estilos, textos), configuración (`data/*.yaml`), pruebas, documentos escritos a mano | la sesión de trabajo |
+| **Datos** | `datos` | todo lo que escribe la máquina: discos recogidos (`data/*.json`, `site/data`, `site/d`, `site/img`, `site/rss`, `site/cal`), estado y validación (`docs/estado.md`, `docs/validacion.md`, `docs/informe.md`, `docs/auditoria-mensajes.md`, capturas) | las cargas de GitHub (`semanal.yml`) |
+
+- La **carga de datos** (`semanal.yml`) trabaja en `datos`: antes de empezar trae el código de `main` (`python -m scraper.ramas sincronizar`)
+  y solo sube a `datos`. Nunca toca `main` ni la rama de trabajo.
+- La **publicación de la web** (`publicar.yml`) toma el código de `main`, le pone encima los datos de `datos`
+  (`python -m scraper.ramas superponer`) y lo publica. Tiene su propia cola: no espera a ninguna carga, y una carga no espera a ella.
+- **Publicar un cambio de código** (`publicar-rama.yml`): cuando las pruebas pasan, lo fusiona a `main` en el servidor de GitHub (no sube
+  nada a la rama de trabajo) y pide la publicación.
+- Las **pruebas** (`pruebas.yml`) y la puerta de publicación ponen encima los datos reales de `datos` antes de probar. Si una prueba
+  necesita datos y no hay, se vuelve a ejecutar `python -m scraper.ramas superponer`.
+- Qué es «dato generado» lo dice una sola lista: `data/config.yaml` → `publicacion.datos_de_la_rama`. Una prueba
+  (`tests/test_separacion_codigo_datos.py`) falla si alguien guarda uno en el código.
+- **En local**: `git fetch origin datos && python -m scraper.ramas superponer` deja los datos reales en tu copia (están ignorados por git:
+  no se guardan por error). Para ver el estado del proyecto (`docs/estado.md`, `docs/validacion.md`) en GitHub hay que mirar la rama `datos`.
+
 ## 1. Visión general
 
 ```

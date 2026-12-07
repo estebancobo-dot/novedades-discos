@@ -18,6 +18,11 @@ corta (límite de tokens, de sesión o semanal).
 | Estudio del estado del arte (repetible) | `docs/estado-del-arte/README.md`, `estudio/` |
 | Arquitectura | `docs/arquitectura.md` |
 
+> **Dos carriles (7-dic-2026, `docs/arquitectura.md` §0):** el código vive en `main` y los datos que escribe la máquina en la rama `datos`.
+> Los ficheros de `docs/estado.md`, `docs/validacion.md`, `docs/informe.md` y `docs/auditoria-mensajes.md`, `data/*.json` y `site/data` **no están
+> en `main`**: están en `datos`. Para tenerlos en local: `git fetch origin datos && python -m scraper.ramas superponer`. Nunca subir datos a
+> `main` ni a la rama de trabajo (lo comprueba `tests/test_separacion_codigo_datos.py`); las cargas largas suben solo a `datos`.
+
 ## Cómo se trabaja
 
 1. Lee `docs/progreso.md` y sigue con el "Siguiente paso".

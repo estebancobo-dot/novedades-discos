@@ -5,7 +5,9 @@ name: Pruebas
 # prueba de la web en un navegador real, en móvil y escritorio.
 
 on:
-  push:             # cubre también las ramas con PR; el «pull_request» extra salía en rojo sin ejecutar nada cuando el PR automático se fusiona al instante
+  push:             # (no en `datos`: cada fase de una carga sube allí y no hay código que probar)
+    branches-ignore: [datos]
+    # cubre también las ramas con PR; el «pull_request» extra salía en rojo sin ejecutar nada cuando el PR automático se fusiona al instante
   workflow_dispatch:
 
 permissions:
@@ -22,6 +24,12 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt -r requirements-dev.txt
+      # N1.3: el código no guarda datos generados; las pruebas los toman de la rama `datos` y regeneran lo que depende del código
+      - name: Datos reales de la rama datos
+        run: |
+          git fetch -q origin datos
+          python -m scraper.ramas superponer
+          python -m scraper.auditoria > /dev/null
       - name: Pruebas y cobertura
         run: |
           python -m pytest --cov=scraper --cov-config=.coveragerc --cov-report=term --cov-report=markdown-append:"$GITHUB_STEP_SUMMARY" --cov-fail-under=70
@@ -31,6 +39,15 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Datos reales de la rama datos
+        run: |
+          git fetch -q origin datos
+          python -m scraper.ramas superponer
       - uses: actions/setup-node@v4
         with:
           node-version: "22"

@@ -1,3 +1,8 @@
+> **7-dic 16:30 — DOS CARRILES HECHOS (N1.1–N1.3, N1.7–N1.9, N1.11):** el código (main + rama de trabajo) ya no guarda los 18 009 ficheros de
+> datos generados; viven en la rama `datos`. Léelo en `docs/arquitectura.md` §0 y en `CLAUDE.md`. En local: `git fetch origin datos &&
+> python -m scraper.ramas superponer`. Falta N1.10 (prueba de humo: la carga 47849025649 está en marcha en `datos` y ya se publicó
+> un cambio de la web a la vez; cuando acabe en success, cerrarla).
+
 > **7-dic 16:00 — N1.1 y N1.2 HECHAS (rama `datos`).** Las cargas de datos (semanal.yml) hacen checkout de `datos`, traen el código de
 > main (`python -m scraper.ramas sincronizar`) y solo suben a `datos`. La web se publica con el código de main + los datos de
 > `datos` (`publicar.yml` → `python -m scraper.ramas superponer`). Lista de «datos generados» = `data/config.yaml` →

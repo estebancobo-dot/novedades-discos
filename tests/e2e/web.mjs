@@ -1666,7 +1666,8 @@ for (const ancho of [360, 412, 768, 1280]) {
   const pie = await p.locator('#actualizado').textContent();
   const cif = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/discos.json'), 'utf8')).cifras;
   const num = n => new Intl.NumberFormat('es-ES').format(n);
-  comprobar(!!cif && pie.includes(`${num(cif.fuentes)} fuentes`) && pie.includes(`${num(cif.listas)} listas anuales`), `N4.21 el pie enseña las cifras de la base (${pie.trim()})`, 'N4.21');
+  // (si los datos aún no traen las cifras —carga anterior al cambio—, el pie no las inventa)
+  comprobar(cif ? pie.includes(`${num(cif.fuentes)} fuentes`) && pie.includes(`${num(cif.listas)} listas anuales`) : !pie.includes('listas anuales'), `N4.21 el pie enseña las cifras de la base solo si los datos las traen (${pie.trim()})`, 'N4.21');
   await ctx.close();
 }
 // X37 (N4.8): en «Lo mejor» el filtro de género reduce la lista y todas las filas son de ese género; el mes y la semana también

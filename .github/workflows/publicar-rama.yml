@@ -55,6 +55,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           pip install -r requirements.txt
           python -m scraper.unir_main
+          git fetch -q origin datos
+          python -m scraper.ramas superponer        # N1.3: el código no guarda datos; la prueba usa los de la rama `datos`
       - uses: actions/setup-node@v4
         if: steps.previo.outputs.listo == 'si'
         with: {node-version: "22"}

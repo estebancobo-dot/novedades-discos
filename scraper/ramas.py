@@ -22,9 +22,9 @@ from .config import RAIZ, cargar_config
 RAMA_DATOS = "datos"
 
 
-# Lo que nunca se trae de main a `datos`: los workflows (con el token de una Action no se pueden subir cambios en ellos) y
-# lo que ya es del propio entorno de git.
-NO_SINCRONIZAR = [".github/*", ".git/*"]
+# Lo que nunca se trae de main a `datos`: los workflows (con el token de una Action no se pueden subir cambios en ellos),
+# el .gitignore (en `datos` se guardan justo los datos generados que main ignora) y lo del propio entorno de git.
+NO_SINCRONIZAR = [".github/*", ".git/*", ".gitignore"]      # `datos` tiene su propio .gitignore: guarda lo que main ignora
 
 
 def _git(*args: str, raiz: str | None = None) -> str | None:
@@ -40,11 +40,13 @@ def es_generado(ruta: str, patrones: list[str]) -> bool:
     return any(fnmatch.fnmatch(ruta, p) for p in patrones)
 
 
-def _pathspec(raiz: str, ref: str, rutas: list[str]) -> bool:
-    """git checkout <ref> -- <rutas> (sin límite de argumentos: las rutas van por la entrada estándar)."""
+def _pathspec(raiz: str, ref: str, rutas: list[str], solo_carpeta: bool = False) -> bool:
+    """Trae las rutas de `ref` (sin límite de argumentos: van por la entrada estándar). Con solo_carpeta no toca el
+    índice de git (los ficheros quedan sin guardar: así el código no los versiona por error)."""
     if not rutas:
         return True
-    r = subprocess.run(["git", "checkout", ref, "--pathspec-from-file=-", "--pathspec-file-nul"], cwd=raiz,
+    orden = (["git", "restore", f"--source={ref}", "--worktree"] if solo_carpeta else ["git", "checkout", ref])
+    r = subprocess.run([*orden, "--pathspec-from-file=-", "--pathspec-file-nul"], cwd=raiz,
                        input="\0".join(rutas), capture_output=True, text=True)
     return r.returncode == 0
 
@@ -72,7 +74,7 @@ def superponer(raiz: str, patrones: list[str], origen: str = "origin/datos") -> 
     sustituidos). No hace commit: solo prepara la carpeta que se publica."""
     en_origen = [r for r in (_git("ls-tree", "-r", "--name-only", origen, raiz=raiz) or "").split("\n") if r]
     generados = [r for r in en_origen if es_generado(r, patrones)]
-    ok = _pathspec(raiz, origen, generados)
+    ok = _pathspec(raiz, origen, generados, solo_carpeta=True)
     return {"ok": ok, "ficheros": len(generados)}
 
 
