@@ -20,9 +20,9 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 4 | 0 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
-| web | 148 | 0 | 0 | 0 | 5 |
+| web | 149 | 0 | 0 | 0 | 5 |
 
-**Total: 230 requisitos** · cumplen 219 · aviso 2 · no cumplen 0 · sin datos 1 · sin comprobación 8
+**Total: 231 requisitos** · cumplen 220 · aviso 2 · no cumplen 0 · sin datos 1 · sin comprobación 8
 
 ## Comprobaciones que fallan o avisan
 
@@ -157,7 +157,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W9 | 🟢 9 de 9 | — |
 | W10 | 🟢 7 de 7 | — |
 | W11 | 🟢 5 de 5 | — |
-| W12 | 🟢 33 de 33 | — |
+| W12 | 🟢 34 de 34 | — |
 
 ## Todos los requisitos
 
@@ -393,3 +393,4 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X53 | En la ficha, pasar al disco anterior o siguiente tarda menos de 0,6 s hasta ver el nuevo d | web | 🟢 cumple |
 | X54 | En un móvil lento (CPU 4× más lenta) cambiar de familia, de sección o de fechas repinta el | web | 🟢 cumple |
 | X55 | Con una conexión 4G (1,6 Mbit/s, 150 ms) abrir la ficha de un disco enseña título y portad | web | 🟢 cumple |
+| X56 | Al apoyar el dedo (o pasar el ratón) sobre un disco ya se piden su detalle y su portada gr | web | 🟢 cumple |

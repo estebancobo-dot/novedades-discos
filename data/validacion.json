@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-07T02:16:50+00:00",
+ "fecha": "2026-12-07T06:04:25+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -40,7 +40,7 @@
    "ok": 5
   },
   "web": {
-   "ok": 148,
+   "ok": 149,
    "sin_comprobar": 5
   }
  },
@@ -1894,6 +1894,14 @@
    "comprobaciones": [
     "web:X55"
    ]
+  },
+  "X56": {
+   "estado": "ok",
+   "capa": "web",
+   "texto": "Al apoyar el dedo (o pasar el ratón) sobre un disco ya se piden su detalle y su portada grande, antes de abrir la ficha",
+   "comprobaciones": [
+    "web:X56"
+   ]
   }
  },
  "comprobaciones": {
@@ -2276,7 +2284,7 @@
   },
   "capturas_al_dia": {
    "estado": "ok",
-   "valor": 1.7,
+   "valor": 1.8,
    "detalle": "días desde las capturas más antiguas (máximo 8)",
    "ejemplos": []
   },
@@ -2702,14 +2710,14 @@
    "lista": true
   },
   "W12": {
-   "total": 33,
-   "ok": 33,
+   "total": 34,
+   "ok": 34,
    "faltan": [],
    "lista": true
   }
  },
  "totales": {
-  "ok": 219,
+  "ok": 220,
   "aviso": 2,
   "sin_datos": 1,
   "sin_comprobar": 8
