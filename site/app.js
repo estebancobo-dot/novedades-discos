@@ -12,7 +12,7 @@ const SERVICIOS = { deezer: "Deezer", spotify: "Spotify", apple: "Apple Music", 
   qobuz: "Qobuz", youtube: "YouTube", musicbrainz: "MusicBrainz", discogs: "Discogs", allmusic: "AllMusic" };
 const SIN_SUB = "_sin";
 
-let DATOS = null, SUB = {}, HOY = "", POR_ID = {}, FAMA_CORTES = [];
+let DATOS = null, ALIAS_SUB = {}, SUB = {}, HOY = "", POR_ID = {}, FAMA_CORTES = [];
 const estado = { familia: "todas", subs: new Set(), desde: "", hasta: "", sello: "", q: "",
   orden: "fecha", destacados: false, milista: false, tandas: 1, anio: "", notaMin: 0, conResenas: false, misArtistas: false, artista: "", unoPorArtista: false, pais: "" };
 
@@ -161,6 +161,8 @@ function aplicarTextos() {
 // ------------------------------------------------------------ utilidades
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+// igual que scraper.util.normalizar (la clave con la que el servidor guarda los alias de cada subgénero)
+const claveEtiqueta = s => norm(s).replace(/[&+]/g, " and ").replace(/['’`]/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/^(the|a|an) /, "").replace(/\s+/g, " ").trim();
 const enc = encodeURIComponent;
 const comoFecha = iso => new Date(iso.slice(0, 10) + "T12:00:00Z");
 function fechaLarga(iso, exacta = true) {
@@ -737,9 +739,11 @@ const TIPOS_DISCO = ["todos", "album", "ep", "directo", "recopilatorio"];
 function ordenarDiscografia(ds, orden) {
   const nota = x => { const d = x.id ? POR_ID[x.id] : null; return d && d.nota != null ? d.nota : -1; };
   const anio = x => parseInt(x.a, 10) || 0;
+  const fama = x => { const d = x.id ? POR_ID[x.id] : null; return d ? (d.fama || 0) + (d.listas?.length || 0) : -1; };
   const r = [...ds];
   if (orden === "antiguo") r.sort((a, b) => anio(a) - anio(b));
   else if (orden === "nota") r.sort((a, b) => nota(b) - nota(a) || anio(b) - anio(a));
+  else if (orden === "popular") r.sort((a, b) => fama(b) - fama(a) || nota(b) - nota(a) || anio(b) - anio(a));   // N4.17: los que conocemos, por fama; el resto, por año
   else r.sort((a, b) => anio(b) - anio(a));
   return r;
 }
@@ -753,14 +757,15 @@ function htmlDiscografia(a, id) {
   const controles = hay.size > 1 || todos.length > 1 ? `<div class="d-controles">
     <div class="chips">${TIPOS_DISCO.filter(k => k === "todos" || hay.has(k)).map(k =>
       `<button class="chip chip-sm${k === tipo ? " activo" : ""}" data-disco-tipo="${k}">${t("dtipo." + k)}</button>`).join("")}</div>
-    <label class="d-orden">${t("dorden.etiqueta")} <select data-disco-orden>${["nuevo", "antiguo", "nota"].map(k =>
+    <label class="d-orden">${t("dorden.etiqueta")} <select data-disco-orden>${["nuevo", "antiguo", "nota", "popular"].map(k =>
       `<option value="${k}"${k === orden ? " selected" : ""}>${t("dorden." + k)}</option>`).join("")}</select></label></div>` : "";
   return `<section class="bloque" data-seccion="discografia"><h2><span>${t("artista.discografia")}</span><span data-disco-n>${ds.length}</span></h2>
     ${controles}
     <ol class="discografia">${ds.slice(0, n).map(x => { const d = x.id ? POR_ID[x.id] : null;       // N4.5: portada, año, reseñas y nota (solo de los discos que tenemos)
       return `<li${x.id ? ' class="nuestro"' : ""} data-clase="${claseDisco(x)}"><span class="portada d-port">${d ? portadaHTML(d) : '<div class="vacia" aria-hidden="true"></div>'}</span><span class="d-anio">${x.a || "—"}</span>
       <span class="d-cuerpo">${x.id ? `<button class="enlace-filtro abre-ficha" data-id="${esc(x.id)}">${esc(x.t)}</button>` : `<span class="d-titulo">${esc(x.t)}</span>`}
-      ${d && d.n_resenas ? `<small class="d-resenas">${t("resenas.n", { n: d.n_resenas })}</small>` : ""}</span>
+      ${d && d.n_resenas ? `<small class="d-resenas">${t("resenas.n", { n: d.n_resenas })}</small>` : ""}
+      ${d && d.listas?.length ? `<small class="d-listas">${t("d.en_listas", { n: d.listas.length })}</small>` : ""}</span>
       <span class="d-tipo">${tipoDisco(x)}</span><span class="d-nota">${d ? cajaNota(d) : ""}</span></li>`; }).join("")}</ol>
     ${ds.length > n ? `<button class="mas" data-discografia="${esc(id)}">${t("artista.discografia_entera", { n: ds.length })}</button>` : ""}
     <p class="aviso">${t("artista.fuente_mb")}</p></section>`;
@@ -1016,14 +1021,23 @@ function seccionTalDia() {
 function seccionListasAnuales() {
   const n = DATOS.mejores?.[estado.anio]?.n_listas;
   if (!n) return "";
-  return `<section class="bloque" data-seccion="listas-anuales"><h2><span>${t("listas.titulo", { anio: String(estado.anio) })}</span><span>${n}</span></h2>
-    <p class="aviso">${t("listas.aviso")}</p>
+  // N4.19: pestañas con cada año que tiene listas; cambiar de pestaña cambia las listas que se enseñan
+  const anios = Object.entries(DATOS.mejores || {}).filter(([, v]) => v.n_listas).map(([a]) => a).sort().reverse();
+  const pestanas = anios.length > 1 ? `<div class="pestanas-listas" role="tablist" aria-label="${t("listas.anios")}">${anios.map(a =>
+    `<button role="tab" data-anio-listas="${a}" aria-selected="${a === String(estado.anio)}">${a}</button>`).join("")}</div>` : "";
+  return `<section class="bloque" data-seccion="listas-anuales"><h2><span class="lista-titulo">${t("listas.titulo", { anio: String(estado.anio) })}</span><span class="lista-n">${n}</span></h2>
+    ${pestanas}<p class="aviso">${t("listas.aviso")}</p>
     <button class="mas" id="verListas" data-anio="${esc(estado.anio)}">${t("listas.ver", { n })}</button><div id="listasAnuales"></div></section>`;
 }
 async function mostrarListasAnuales(anio) {
   const caja = $("#listasAnuales"); if (!caja) return;
+  const sec = caja.closest("section"), n = DATOS.mejores?.[anio]?.n_listas || "";
   $("#verListas").hidden = true; caja.innerHTML = `<p class="estado">${t("estado.cargando")}</p>`;
+  sec.querySelectorAll("[data-anio-listas]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.anioListas === String(anio))));
+  $(".lista-titulo", sec).textContent = t("listas.titulo", { anio: String(anio) }); $(".lista-n", sec).textContent = n;
+  sec.dataset.anioMostrado = anio;
   const ls = await fetch(`data/listas/${anio}.json`).then(r => r.ok ? r.json() : []).catch(() => []);
+  if (sec.dataset.anioMostrado !== String(anio)) return;       // se pulsó otro año mientras llegaba este
   caja.innerHTML = ls.map(l => `<details class="lista-anual"><summary><b>${esc(l.n)}</b> <span>${t("discos.n", { n: l.d.length })}</span></summary>
     <${l.o ? "ol" : "ul class=\"sin-numero\""}>${l.d.map(([a, ti]) => `<li><button class="enlace-filtro" data-buscar="${esc(a + " " + ti)}">${esc(a)}</button> – ${esc(ti)}</li>`).join("")}</${l.o ? "ol" : "ul"}></details>`).join("")
     || `<p class="estado">${t("estado.sin_resultados")}</p>`;
@@ -1475,7 +1489,8 @@ async function abrirFicha(id) {
       ${d.deezer_id ? `<div class="reproductor"><button class="b-escuchar" id="fEscuchar">${t("ficha.escuchar_aqui")}</button></div>` : ""}
       <div class="enlaces" style="margin-top:8px">${enlacesEscucha(d)}</div>
       <h3>${t("ficha.comprar")}</h3><div class="enlaces">${enlacesEscucha(d, "comprar")}</div>
-      ${d.etiquetas?.length ? `<h3>${t("ficha.etiquetas")}</h3><p class="etiquetas">${d.etiquetas.map(t => `<span>${esc(t)}</span>`).join("")}</p>` : ""}
+      ${d.etiquetas?.length ? `<h3>${t("ficha.etiquetas")}</h3><p class="etiquetas">${d.etiquetas.map(e => { const sb = ALIAS_SUB[claveEtiqueta(e)];
+        return sb ? `<button class="etiqueta-enlace" data-filtro-sub="${esc(sb)}" title="${esc(t("ficha.ver_sub", { nombre: nombreSub(sb) }))}">${esc(e)}</button>` : `<span>${esc(e)}</span>`; }).join("")}</p>` : ""}
       <div id="fRelacionados">${htmlRelacionados(d)}</div>
       <h3>${t("ficha.ver_nota_en")}</h3><div class="enlaces">${otras}</div>
       <h3>${t("ficha.aparece_en")}</h3><ul class="f-lista">${fuentes}</ul>
@@ -1527,6 +1542,10 @@ async function abrirFicha(id) {
   if (verResenas) verResenas.onclick = () => { dlg.querySelectorAll("[data-plegada]").forEach(li => { li.hidden = false; li.removeAttribute("data-plegada"); }); verResenas.remove(); };
   completo.then(() => { const caja = $("#fRelacionados", dlg); if (!caja || FICHA_ABIERTA !== d.id) return;
     caja.innerHTML = htmlRelacionados(d); caja.querySelectorAll("[data-abrir]").forEach(b => { b.onclick = () => abrirFicha(b.dataset.abrir); }); }).catch(() => {});
+  // N4.15: tocar la portada la amplía a pantalla completa (se cierra con la X, tocando o con Esc)
+  const caja = $(".f-portada:not(.sin)", dlg);
+  if (caja) { caja.classList.add("amplificable"); caja.tabIndex = 0; caja.setAttribute("role", "button"); caja.setAttribute("aria-label", t("ficha.ampliar"));
+    const abrir = () => ampliarPortada(dlg, d); caja.onclick = abrir; caja.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(); } }; }
   const selServicio = $("#fServicio", dlg); if (selServicio) selServicio.onchange = () => elegirServicio(d, selServicio.value);
   // U7: el reproductor de Deezer se carga solo al pulsar (antes, con cada ficha)
   const escuchar = $("#fEscuchar", dlg);
@@ -1564,6 +1583,21 @@ async function abrirFicha(id) {
   const conFicha = location.pathname + location.search + "#disco=" + enc(id);
   if (FICHA_EN_HISTORIAL) history.replaceState({ ficha: true }, "", conFicha);      // de una ficha a otra: el mismo paso
   else { history.pushState({ ficha: true }, "", conFicha); FICHA_EN_HISTORIAL = true; }
+}
+
+function ampliarPortada(dlg, d) {
+  $(".ampliada", dlg)?.remove();
+  const img = $(".f-portada img.grande", dlg) || $(".f-portada img:not(.base)", dlg) || $(".f-portada img", dlg);
+  const url = (img?.currentSrc || img?.src || d.portada_grande || d.portada || "").replace("/600x600-", "/1000x1000-");
+  if (!url) return;
+  const v = document.createElement("div");
+  v.className = "ampliada"; v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-label", t("ficha.ampliar"));
+  v.innerHTML = `<button class="amp-x" aria-label="${t("ficha.cerrar_portada")}">×</button><img src="${esc(url)}" alt="${esc(d.artista + " – " + d.titulo)}">`;
+  const cerrar = () => { v.remove(); document.removeEventListener("keydown", tecla, true); $(".f-portada", dlg)?.focus({ preventScroll: true }); };
+  const tecla = e => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); cerrar(); } };
+  document.addEventListener("keydown", tecla, true);
+  v.onclick = cerrar;
+  dlg.appendChild(v); $(".amp-x", v).focus();
 }
 
 // ------------------------------------------------------------ eventos
@@ -1679,6 +1713,7 @@ function eventos() {
   // el año de «Lo mejor» está en su propia cabecera (W9)
   $("#contenido").addEventListener("click", e => {          // X28: desplegar las listas de fin de año
     const b = e.target.closest("#verListas"); if (b) mostrarListasAnuales(b.dataset.anio);
+    const tp = e.target.closest("[data-anio-listas]"); if (tp) mostrarListasAnuales(tp.dataset.anioListas);
     const q = e.target.closest("[data-buscar]"); if (q) { estado.q = q.dataset.buscar; $("#q").value = estado.q; estado.orden = "fecha"; estado.desde = ""; estado.hasta = ""; estado.tandas = 1; actualizar(); }
   });
   $("#contenido").addEventListener("change", e => { if (e.target.id === "anio") { estado.anio = e.target.value; actualizar(); } });
@@ -1739,6 +1774,8 @@ Promise.all([primerasPortadas.then(() => fetch("data/inicio.json", { cache: "no-
         const prev = SUB[s.id];
         SUB[s.id] = { ...(prev || s), familias: [...new Set([...(prev?.familias || []), fk])] };
       }
+    for (const f of Object.values(datos.familias)) for (const g of f.grupos) for (const sb of g.subs)      // N4.18: etiqueta → subgénero (por alias de la taxonomía)
+      for (const al of [...(sb.alias || []), claveEtiqueta(sb.nombre || "")]) if (al && !(al in ALIAS_SUB)) ALIAS_SUB[al] = sb.id;
     for (const d of datos.discos) POR_ID[d.id] = d;
     // las sugerencias de sello (~1.400) se crean al tocar el campo, no al abrir la web (eran el 40 % de la página; U10)
     $("#fSello").addEventListener("focus", async () => {

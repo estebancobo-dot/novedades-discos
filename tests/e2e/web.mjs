@@ -1806,6 +1806,87 @@ for (const ancho of [360, 412, 768, 1280]) {
   comprobar(r.ultimo === true, `al volver a la lista se ve el último disco visto (${r.ultimo})`, 'X53');
   await ctx.close();
 }
+// N4.15: tocar la portada de la ficha la amplía a pantalla completa y se cierra con la X o con Esc (la ficha sigue abierta)
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 60000 });
+  await p.waitForSelector('.tarjeta'); await p.waitForTimeout(1000);
+  await p.evaluate(() => { const t = [...document.querySelectorAll('#contenido .tarjeta')].find(x => x.querySelector('img')); t.click(); });
+  await p.waitForSelector('#ficha .f-portada.amplificable', { timeout: 15000 }); await p.waitForTimeout(800);
+  await p.evaluate(() => document.querySelector('#ficha .f-portada').click()); await p.waitForTimeout(400);
+  const a = await p.evaluate(() => { const v = document.querySelector('#ficha .ampliada'); if (!v) return null; const r = v.getBoundingClientRect(), i = v.querySelector('img').getBoundingClientRect();
+    return { cubre: r.width >= innerWidth - 1 && r.height >= innerHeight - 1, ancho: Math.round(i.width), x: !!v.querySelector('.amp-x') }; });
+  comprobar(a && a.cubre && a.x && a.ancho >= 380, `tocar la portada la amplía a pantalla completa (${JSON.stringify(a)})`, 'N4.15');
+  await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+  const e = await p.evaluate(() => ({ amp: !!document.querySelector('#ficha .ampliada'), ficha: document.querySelector('#ficha').open }));
+  comprobar(!e.amp && e.ficha, `Esc cierra la portada ampliada y deja la ficha abierta (${JSON.stringify(e)})`, 'N4.15');
+  await p.evaluate(() => document.querySelector('#ficha .f-portada').click()); await p.waitForTimeout(300);
+  await p.evaluate(() => document.querySelector('#ficha .ampliada .amp-x').click()); await p.waitForTimeout(300);
+  const x = await p.evaluate(() => ({ amp: !!document.querySelector('#ficha .ampliada'), ficha: document.querySelector('#ficha').open }));
+  comprobar(!x.amp && x.ficha, `la X cierra la portada ampliada y deja la ficha abierta (${JSON.stringify(x)})`, 'N4.15');
+  await ctx.close();
+}
+// N4.19: pestañas de año en las listas de fin de año: cambiar de año cambia las listas
+{
+  const ctx = await navegador.newContext({ viewport: { width: 1280, height: 900 }, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 60000 });
+  await p.waitForTimeout(800);
+  await p.evaluate(() => { irSeccion('mejor'); estado.anio = '2026'; actualizar(); });
+  await p.waitForSelector('[data-seccion="listas-anuales"] .pestanas-listas', { timeout: 15000 });
+  await p.click('#verListas'); await p.waitForSelector('#listasAnuales .lista-anual', { timeout: 15000 });
+  const nombres = () => p.evaluate(() => [...document.querySelectorAll('#listasAnuales .lista-anual summary b')].map(b => b.textContent).slice(0, 5).join('|'));
+  const antes = await nombres(), tit0 = await p.textContent('[data-seccion="listas-anuales"] .lista-titulo');
+  await p.click('[data-anio-listas="2025"]'); await p.waitForFunction(a => document.querySelector('#listasAnuales .lista-anual summary b')?.textContent && [...document.querySelectorAll('#listasAnuales .lista-anual summary b')].slice(0, 5).map(b => b.textContent).join('|') !== a, antes, { timeout: 15000 }).catch(() => {});
+  const despues = await nombres();
+  const r = await p.evaluate(() => ({ tit: document.querySelector('[data-seccion="listas-anuales"] .lista-titulo').textContent, n: document.querySelector('[data-seccion="listas-anuales"] .lista-n').textContent,
+    sel: document.querySelector('[data-anio-listas="2025"]').getAttribute('aria-selected'), sel26: document.querySelector('[data-anio-listas="2026"]').getAttribute('aria-selected') }));
+  comprobar(r.sel === 'true' && r.sel26 === 'false' && /2025/.test(r.tit) && /2026/.test(tit0) && despues && despues !== antes && r.n === String(await p.evaluate(() => DATOS.mejores['2025'].n_listas)),
+    `listas de fin de año: pestaña de año cambia título (${tit0} → ${r.tit}), cuenta (${r.n}) y listas (${antes.slice(0, 30)} → ${despues.slice(0, 30)})`, 'N4.19');
+  await ctx.close();
+}
+// N4.17: discografía por popularidad y «aparece en N listas» (con una discografía de prueba hecha con discos reales de la web)
+{
+  const ctx = await navegador.newContext({ viewport: { width: 1280, height: 900 }, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 60000 });
+  await p.waitForTimeout(800);
+  const r = await p.evaluate(() => {
+    const conLista = DATOS.discos.filter(d => d.listas?.length).slice(0, 1), famosos = [...DATOS.discos].filter(d => d.fama).sort((a, b) => b.fama - a.fama);
+    const alto = famosos[0], bajo = famosos[famosos.length - 1];
+    const a = { discografia: [{ a: '2000', t: 'Sin datos', tipo: 'Album' }, { a: '2010', t: bajo.titulo, tipo: 'Album', id: bajo.id }, { a: '2005', t: alto.titulo, tipo: 'Album', id: alto.id }, ...conLista.map(d => ({ a: '2012', t: d.titulo, tipo: 'Album', id: d.id }))] };
+    estado.discoOrden = 'popular'; estado.discoTipo = 'todos';
+    const caja = document.createElement('div'); caja.innerHTML = htmlDiscografia(a, 'x');
+    const filas = [...caja.querySelectorAll('.discografia li')];
+    const opciones = [...caja.querySelectorAll('[data-disco-orden] option')].map(o => o.value);
+    return { primero: filas[0]?.textContent.includes(alto.titulo), ultimo: filas[filas.length - 1]?.textContent.includes('Sin datos'), opciones, listas: !!caja.querySelector('.d-listas'), hayLista: conLista.length };
+  });
+  comprobar(r.primero && r.ultimo && r.opciones.includes('popular') && (!r.hayLista || r.listas), `discografía: orden «más popular» (el más famoso primero, los que no conocemos al final) y «aparece en N listas» (${JSON.stringify(r)})`, 'N4.17');
+  await ctx.close();
+}
+// N4.18: las etiquetas de la ficha que son un subgénero de la taxonomía se ven y filtran por él
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 60000 });
+  await p.waitForSelector('.tarjeta'); await p.waitForTimeout(800);
+  const prep = await p.evaluate(async () => {
+    const sub = Object.values(DATOS.familias)[0].grupos[0].subs[0]; const d = DATOS.discos[0];
+    await cargarDetalle(d); d.etiquetas = [sub.nombre.toUpperCase(), 'etiqueta-que-no-es-estilo'];
+    await abrirFicha(d.id); return { sub: sub.id, nombre: sub.nombre };
+  });
+  await p.waitForSelector('#ficha .etiquetas', { timeout: 15000 });
+  const t = await p.evaluate(() => ({ enlaces: document.querySelectorAll('#ficha .etiquetas button[data-filtro-sub]').length, planas: document.querySelectorAll('#ficha .etiquetas span').length }));
+  await p.click('#ficha .etiquetas button[data-filtro-sub]'); await p.waitForTimeout(600);
+  const f = await p.evaluate(() => ({ subs: [...estado.subs], ficha: document.querySelector('#ficha').open }));
+  comprobar(t.enlaces === 1 && t.planas === 1 && f.subs.join() === prep.sub && !f.ficha, `etiquetas de la ficha: «${prep.nombre}» es enlace y filtra por su subgénero (${JSON.stringify({ ...t, ...f })}), la que no es estilo queda plana`, 'N4.18');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta

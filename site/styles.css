@@ -717,6 +717,7 @@ dialog.leyenda .interes i { width: 8px; height: 8px; }
 .discografia .d-port { width: 40px; height: 40px; border-radius: 6px; box-shadow: none; }
 .discografia .d-cuerpo { min-width: 0; display: flex; flex-direction: column; overflow-wrap: anywhere; }
 .discografia .d-resenas { color: var(--tinta-suave); font-size: 12px; }
+.discografia .d-listas { display: block; color: var(--tinta-suave); font-size: 12px; }
 .discografia .d-nota { justify-self: end; }
 
 .f-puesto { margin: 2px 0 6px; font-size: 14px; font-weight: 600; }
@@ -752,3 +753,19 @@ dialog#ficha:focus, dialog#ficha:focus:not(:focus-visible), dialog#ficha :focus:
   border-bottom: 1px solid var(--linea, rgba(255,255,255,.14)); font-size: 1.05rem; }
 .mes-grupo span:first-child::first-letter { text-transform: uppercase; }   /* «Diciembre de 2026» (capitalize ponía «De») */
 .mes-grupo span:last-child { font-size: .85rem; opacity: .7; text-transform: none; }
+
+/* N4.15: portada a pantalla completa dentro de la ficha */
+.f-portada.amplificable { cursor: zoom-in; }
+.f-portada.amplificable:focus-visible { outline: 2px solid var(--acento); outline-offset: -2px; }
+dialog#ficha .ampliada { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: rgb(0 0 0 / .92); cursor: zoom-out; }
+dialog#ficha .ampliada img { max-width: 100vw; max-height: 100dvh; width: auto; height: auto; object-fit: contain; display: block; }
+dialog#ficha .ampliada .amp-x { position: absolute; top: 8px; right: 8px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgb(255 255 255 / .16); color: #fff; font-size: 30px; line-height: 1; cursor: pointer; }
+
+/* N4.19: pestañas de año en las listas de fin de año */
+.pestanas-listas { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 10px; }
+.pestanas-listas button { min-height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid var(--linea); background: none; color: var(--tinta); font: inherit; cursor: pointer; }
+.pestanas-listas button[aria-selected="true"] { background: var(--tinta); color: var(--fondo, #fff); border-color: var(--tinta); }
+
+/* N4.18: las etiquetas de la ficha que son un subgénero de la taxonomía filtran por él */
+.etiquetas .etiqueta-enlace { font: inherit; font-size: 12px; border: 1px solid var(--linea); border-radius: 999px; padding: 2px 9px; background: none; color: var(--tinta); cursor: pointer; text-decoration: underline dotted; min-height: 28px; }
+.etiquetas .etiqueta-enlace:hover { background: var(--linea); }
