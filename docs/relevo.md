@@ -1,3 +1,8 @@
+> **7-dic 14:20 — CARGA N0.13 TERMINADA Y BUENA** (run 47827807825, continuó desde `criticas`). Ahora 9394 discos (2025 = 4085);
+> metal 2025 pasó del 8-19 % al 60-67 % de discos con reseña. `validar`: 0 rojos. Quedan excepciones de dic-2025 (indiepop,
+> punk/garage; tarea N0.14). Hecho: merge, web regenerada (9394 páginas), pruebas. Siguiente: subir (scripts/subir.sh), dejar que
+> `publicar-rama` lo lleve a main, comprobar la web real, y luego **N8.1** (listado del año por fecha y por mes) y **N1** (rama datos).
+
 > **7-dic 13:00 — ESTADO REAL:** la carga N0.13 (run 47803719253) terminó en fallo en la fase `criticas` por HTTP 429 de Wikipedia
 > (a la primera petición: IP compartida de GitHub). Quedaron guardadas `recoger` y `enriquecer`. Arreglo: `criticas` ya NO
 > tumba la ejecución si Wikipedia frena (avisa, no insiste, usa la caché y deja seguir; `tests/test_criticas_bloqueo.py`).

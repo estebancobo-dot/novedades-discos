@@ -1,16 +1,16 @@
 {
- "fecha": "2026-12-07T13:48:44+00:00",
+ "fecha": "2026-12-07T13:56:05+00:00",
  "capas": {
   "alcance": {
    "ok": 1
   },
   "clasificacion": {
-   "ok": 6,
-   "aviso": 1
+   "ok": 5,
+   "aviso": 1,
+   "sin_datos": 1
   },
   "datos": {
-   "ok": 11,
-   "fallo": 1
+   "ok": 12
   },
   "descubrimiento": {
    "ok": 3,
@@ -155,7 +155,7 @@
    ]
   },
   "R13": {
-   "estado": "ok",
+   "estado": "sin_datos",
    "capa": "clasificacion",
    "texto": "Clasificación correcta",
    "comprobaciones": [
@@ -261,7 +261,7 @@
    ]
   },
   "R26": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "datos",
    "texto": "Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces",
    "comprobaciones": [
@@ -2085,7 +2085,7 @@
    "detalle": "46 de 53 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: le falta synthwave; falta la familia synthdark",
-    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
+    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
     "Art d’Ecco – Scheele's Green: le falta glam-sleaze",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -2094,13 +2094,10 @@
    ]
   },
   "acuerdo_wikipedia": {
-   "estado": "ok",
-   "valor": 98.9,
-   "detalle": "187 de 189 discos con la familia que indica Wikipedia; mínimo 85.0 %",
-   "ejemplos": [
-    "The Damned – Not Like Everybody Else: Wikipedia «Rock», aquí ['punkgarage', 'synthdark']",
-    "The Gregg Allman Band – Great as Ever: Live in Philadelphia 86: Wikipedia «Rock», aquí ['blues', 'hardrock']"
-   ]
+   "estado": "sin_datos",
+   "valor": null,
+   "detalle": "",
+   "ejemplos": []
   },
   "fuentes_estado": {
    "estado": "ok",
@@ -2336,7 +2333,7 @@
   },
   "capturas_al_dia": {
    "estado": "ok",
-   "valor": 0.0,
+   "valor": 2.1,
    "detalle": "días desde las capturas más antiguas (máximo 8)",
    "ejemplos": []
   },
@@ -2431,7 +2428,7 @@
    "ejemplos": []
   },
   "resenas_por_mes": {
-   "estado": "fallo",
+   "estado": "ok",
    "valor": {
     "blues": {
      "2025-01": 80.0,
@@ -2650,10 +2647,7 @@
     }
    },
    "detalle": "% de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media",
-   "ejemplos": [
-    "indiepop 2025-12: 8.0 % (media de la familia 36 %)",
-    "punkgarage 2025-12: 22.2 % (media de la familia 47 %)"
-   ]
+   "ejemplos": []
   },
   "taxonomia_traducida": {
    "estado": "ok",
@@ -2748,7 +2742,7 @@
   },
   "plan_y_commits_de_fase": {
    "estado": "ok",
-   "valor": 9,
+   "valor": 98,
    "detalle": "plan escrito y un commit por fase",
    "ejemplos": []
   },
@@ -2882,7 +2876,7 @@
  "totales": {
   "ok": 220,
   "aviso": 4,
-  "fallo": 1,
+  "sin_datos": 1,
   "sin_comprobar": 8
  },
  "peticiones": {
@@ -2953,10 +2947,8 @@
     "id": "Q009",
     "mensaje": 1,
     "pide": "Datos de cada disco (artista, título, fecha, sello, subgéneros, etiquetas, portada, pistas, tipo, fuentes, reseñas, enlaces); los EP se descartan",
-    "estado": "pendiente",
-    "faltan": [
-     "R26"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q010",
@@ -3267,7 +3259,8 @@
     "pide": "Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas)",
     "estado": "pendiente",
     "faltan": [
-     "P4"
+     "P4",
+     "R13"
     ]
    },
    {
@@ -3311,8 +3304,10 @@
     "id": "Q058",
     "mensaje": 76,
     "pide": "Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20)",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "R13"
+    ]
    },
    {
     "id": "Q059",

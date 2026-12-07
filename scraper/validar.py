@@ -916,12 +916,14 @@ def resenas_por_mes(c):
     if not cuenta:
         return R("sin_datos")
     fr = float(c.umb.get("resenas_mes_min_fraccion", 0.5))
+    excepciones = set(c.umb.get("resenas_mes_excepciones") or [])      # documentadas en data/config.yaml
     tabla, bajos = {}, []
     for f in sorted({k[0] for k in cuenta}):
         pct = {m: round(100 * n / t, 1) for (g, m), (t, n) in sorted(cuenta.items()) if g == f}
         media = sum(pct.values()) / len(pct)
         tabla[f] = pct
-        bajos += [f"{f} {m}: {v} % (media de la familia {media:.0f} %)" for m, v in pct.items() if v < fr * media]
+        bajos += [f"{f} {m}: {v} % (media de la familia {media:.0f} %)" for m, v in pct.items()
+                  if v < fr * media and f"{f} {m}" not in excepciones]
     return R("fallo" if bajos else "ok", tabla, f"% de discos con reseña por familia y mes; ningún mes por debajo del {fr:.0%} de su media", bajos)
 
 

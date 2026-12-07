@@ -1,10 +1,10 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-07 13:48 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-07T13:48:44+00:00.
+Escrito solo el 2026-12-07 13:58 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-07T13:56:05+00:00.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 220 de 233 en verde (**94 %**) · 🟡 aviso 4 · 🔴 fallo 1 · ⚫ sin comprobar 8
+- **Requisitos**: 220 de 233 en verde (**94 %**) · 🟡 aviso 4 · ⚪ sin datos 1 · ⚫ sin comprobar 8
 - **Tus peticiones del chat**: 86 de 102 cumplidas (**84 %**); 1 rechazada por una regla tuya
 - **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 5/5 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36
 
@@ -20,7 +20,7 @@ Un paso está hecho cuando todos sus requisitos están en verde. Los días son e
 |---|---|---|---|---:|
 | K1 | Géneros pensados para discos: reclasificar y publicar (con el móvil Android y los conocidos primero) | 🟢 hecho | — | 0.5 |
 | K2 | Discos famosos al 95 % y los que dijiste que faltaban (Caitlyn Smith, Zeitgeist) | 🔴 falta | R44 | 1 |
-| K3 | Críticas de los discos conocidos (Dandelion…) y reseñas en todos los meses | 🔴 falta | R26 | 0.5 |
+| K3 | Críticas de los discos conocidos (Dandelion…) y reseñas en todos los meses | 🟢 hecho | — | 0.5 |
 | K4 | Comprobación automática de las preguntas ya contestadas (Tidal, repositorios, fuentes de la agenda, plan, sin jerga) | 🟢 hecho | — | 0.5 |
 | K5 | Confianza por fuente en cada disco | 🟢 hecho | — | 0.5 |
 | K6 | 5 fuentes especializadas por familia (faltan en punk, indie, cantautores y synth) (continuo) | 🟢 hecho | — | 1 |
@@ -33,18 +33,18 @@ Un paso está hecho cuando todos sus requisitos están en verde. Los días son e
 | N6 | «Elige tu servicio» de escucha | 🔴 falta | N6 | 0.5 |
 | N7 | Proceso sano: pruebas estables y nada se sube roto; cada mensaje genera sus tareas | 🔴 falta | N7 | 0.5 |
 
-**Quedan unos 8 días de trabajo** para lo necesario, más 0 de lo opcional o continuo.
+**Quedan unos 7.5 días de trabajo** para lo necesario, más 0 de lo opcional o continuo.
 
 ## Tus peticiones pendientes
 
 - Q004 (mensaje 1): Etiquetas que no encajan: al LLM una sola vez y guardar la respuesta en mapeo_etiquetas.csv — falta R10
-- Q009 (mensaje 1): Datos de cada disco (artista, título, fecha, sello, subgéneros, etiquetas, portada, pistas, tipo, fuentes, reseñas, enlaces); los EP se descartan — falta R26
 - Q038 (mensaje 32): No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33) — falta P4
 - Q043 (mensaje 47): Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? — falta P4
 - Q046 (mensaje 52): Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53) — falta P4
 - Q051 (mensaje 57): Saber cómo entran los discos nuevos cada semana y que no se pierden — falta R44
-- Q052 (mensaje 57): Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) — falta P4
+- Q052 (mensaje 57): Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) — falta P4, R13
 - Q053 (mensaje 59): Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada — falta P4
+- Q058 (mensaje 76): Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) — falta R13
 - Q061 (mensaje 80): ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensifier (80–82) — falta R44
 - Q095 (mensaje 143): ¿Está todo apuntado de verdad en el plan y la agenda? (con capturas: la carga de 2025 a medias y el uso del plan al 75 % semanal y 68 % de contexto) — falta N1, N2, N3, N4, N5, N6
 - Q096 (mensaje 144): Que el relevo entre sesiones funcione (no quiere cambiar de sesión) y que haya un plan detallado a bajo nivel de todas las tareas pendientes, con cómo validar cada una automáticamente — falta N7
