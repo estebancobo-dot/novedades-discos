@@ -6,7 +6,7 @@ Escrito tras la queja del usuario: «cerca de 3 semanas de trabajo, no hay un pr
 La web publicada (https://estebancobo-dot.github.io/novedades-discos/) ya funciona con 8.855 discos (2025, 2026 y lo anunciado de 2027),
 reseñas, listas anuales, géneros, filtros y «Elige tu servicio». Se actualiza sola cada sábado. Las pruebas pasan y la puerta de publicación está abierta.
 
-## Cerrado = estas 8 tareas (columna «Para cerrar» de `docs/tareas.md`)
+## Cerrado = estas tareas (las 8 de abajo y el resto de N1) (columna «Para cerrar» de `docs/tareas.md`)
 | Tarea | Qué | Por qué cuenta |
 |---|---|---|
 | N0.13 | Reseñas de metal/synthdark hasta enero de 2025 (carga en marcha) | falla la comprobación `resenas_por_mes` |
@@ -19,8 +19,10 @@ reseñas, listas anuales, géneros, filtros y «Elige tu servicio». Se actualiz
 | N7.1 | El sábado 12-dic la actualización semanal termina en verde y publica sola | demuestra que no hace falta vigilarlo |
 
 ## Lo que NO es necesario para cerrar (se hace después, por este orden)
-1. N1 (separar datos y web): evita los choques entre cargas largas y cambios de la web. Una vez cerrado, el sistema solo toca datos los sábados y no hace falta.
-2. Mejoras sacadas de comparar las 105 capturas (N4.11–N4.21), N4.22/N4.7/N4.1, N0.6, N0.8, N3.5.
+N1 (separar datos y web) **sí cuenta para cerrar**: es lo que hace que una mejora de la web no espere a una carga de datos. Hecho el 7-dic: la publicación de la web ya tiene su propia cola (`publicar.yml`). Falta separar los datos en su propia rama (N1.1–N1.3, N1.7–N1.11).
+
+Se hace después:
+1. Mejoras sacadas de comparar las 105 capturas (N4.11–N4.21), N4.22/N4.7/N4.1, N0.6, N0.8, N3.5.
 
 ## Horizonte honesto
 Si no aparece ningún problema nuevo: **sábado 12-dic** (la semanal es la prueba final). Depende de: que acabe la carga actual, dos cargas más

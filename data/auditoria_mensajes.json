@@ -4,7 +4,7 @@
   "fallo": 10,
   "navegador": 18,
   "rechazada": 1,
-  "pendiente": 5
+  "pendiente": 6
  },
  "peticiones": [
   {
@@ -1651,6 +1651,21 @@
    ],
    "nivel": "pendiente",
    "detalle": [
+    "N7 · paso del plan todavía sin hacer (data/plan_cierre.yaml)"
+   ]
+  },
+  {
+   "id": "Q102",
+   "mensaje": 161,
+   "tambien": [],
+   "pide": "Que una subida por mejora de la web no lance todo entero ni espere a la carga de datos (decenas de tareas de la web bloqueadas por eso); abordarlo antes de seguir",
+   "requisitos": [
+    "R31",
+    "N7"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "R31 · web_publicada: ok (datos)",
     "N7 · paso del plan todavía sin hacer (data/plan_cierre.yaml)"
    ]
   }

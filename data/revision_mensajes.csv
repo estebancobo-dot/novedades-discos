@@ -29,3 +29,4 @@ Q098,154,Cabecera muy junta; destello azul al pulsar un disco; ir al disco anter
 Q099,156,Cuánto queda de 2025; comparar una a una las capturas de las 3 webs; por qué N0 y N1 no se hacen ya,,no,"No hay comparativa captura a captura: se hace en N4.9",N4.9,
 Q100,159,Que el listado de tareas esté en orden y completo,,sí,"docs/tareas.md empieza con la tabla «Orden de trabajo» (nº 1..n sin huecos); lo comprueba tests/test_tareas.py",,
 Q101,160,Queja: sin producto cerrado ni horizonte; plan dudoso,,sí,"docs/cierre.md define «cerrado» (8 tareas marcadas en docs/tareas.md) y el horizonte; lo comprueba tests/test_tareas.py",,
+Q102,161,Una mejora de la web no debe lanzar todo ni esperar a la carga,,parcial,"publicar.yml con cola propia (tests/test_workflow.py); falta separar los datos en su rama (N1.1–N1.3) para que publicar-rama no espere a las cargas",N1.1,

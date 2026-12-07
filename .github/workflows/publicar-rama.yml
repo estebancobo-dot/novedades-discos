@@ -83,4 +83,4 @@ jobs:
             gh api "repos/$GITHUB_REPOSITORY/merges" -f base=main -f head="$RAMA" -f commit_message="Publicación automática de $RAMA"
           fi
           # una fusión hecha con el token de la Action no lanza otros workflows: se pide la publicación a mano
-          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/semanal.yml/dispatches" -f ref=main -f 'inputs[modo]=publicar'
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/publicar.yml/dispatches" -f ref=main

@@ -1,6 +1,6 @@
 # Relevo (una página): leer esto primero si el contexto se corta o se resume
 
-**7-dic 11:40: LEE `docs/cierre.md` (qué es «cerrado»: 8 tareas marcadas «Para cerrar» en `docs/tareas.md`, horizonte sábado 12-dic) y sigue `docs/tareas.md` «Orden de trabajo». El usuario está muy molesto por no ver un producto cerrado: no añadir tareas nuevas ni relanzar cargas largas sin necesidad; no subir a la rama mientras corre la carga (choques con publicar-rama).**
+**7-dic 12:40: N1 es lo PRIMERO (el usuario lo exige: una mejora de la web no puede esperar a las cargas). Hecho N1.4–N1.6 (`publicar.yml` con cola propia). Falta la rama `datos` (N1.1–N1.3, N1.7–N1.11) en cuanto acabe la carga N0.13.** **7-dic 11:40: LEE `docs/cierre.md` (qué es «cerrado»: 8 tareas marcadas «Para cerrar» en `docs/tareas.md`, horizonte sábado 12-dic) y sigue `docs/tareas.md` «Orden de trabajo». El usuario está muy molesto por no ver un producto cerrado: no añadir tareas nuevas ni relanzar cargas largas sin necesidad; no subir a la rama mientras corre la carga (choques con publicar-rama).**
 
 **Actualizado: 6-dic-2026 noche.** El usuario NO quiere cambiar de sesión: se sigue en la misma. Esto es solo un seguro por si el sistema resume o corta.
 
