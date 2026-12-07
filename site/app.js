@@ -1287,8 +1287,14 @@ function alternarEstado(d, st) {
 
 // Detalles de la ficha (enlaces, fuentes, reseñas…): un archivo por mes, que se pide al abrir un disco.
 const FICHAS = new Map();
+// N3.2: el detalle está repartido en 32 archivos pequeños por mes (debe coincidir con trozo_ficha() de scraper/web.py)
+function trozoFicha(id) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h % 32;
+}
 function cargarDetalle(d) {
-  const mes = d.fecha.slice(0, 7);
+  const mes = `${d.fecha.slice(0, 7)}-${String(trozoFicha(d.id)).padStart(2, "0")}`;
   if (!FICHAS.has(mes)) FICHAS.set(mes, fetch(`data/fichas/${mes}.json`).then(r => r.ok ? r.json() : {}).catch(() => null));
   return FICHAS.get(mes).then(dets => {
     if (dets === null) FICHAS.delete(mes);            // sin red: se volverá a intentar
@@ -1362,13 +1368,30 @@ function htmlCanciones(cs, d) {
     <p class="aviso">${t("ficha.duracion", { n: cs.length, min: Math.round(total / 60) })}</p>`;
 }
 
+// «Parecidos» y «Más de este artista»: necesitan el índice completo del año; la ficha sale sin esperarlo y esto se rellena al llegar (N3.2)
+function htmlRelacionados(d) {
+  const mismos = DATOS.discos.filter(x => x.id !== d.id && norm(x.artista) === norm(d.artista)).sort((a, b) => b.fecha.localeCompare(a.fecha));
+  // parecidos: comparten algún subgénero, de otro artista, ordenados por subgéneros en común y cercanía de fecha
+  const subsD = new Set(d.subgeneros), tD = Date.parse(d.fecha);
+  const parecidos = subsD.size ? DATOS.discos
+    .filter(x => x.id !== d.id && norm(x.artista) !== norm(d.artista) && x.subgeneros.some(s => subsD.has(s)))
+    .map(x => [x, x.subgeneros.filter(s => subsD.has(s)).length, Math.abs(Date.parse(x.fecha) - tD)])
+    .sort((a, b) => b[1] - a[1] || a[2] - b[2]).slice(0, 6).map(([x]) => x) : [];
+  return `
+      ${parecidos.length ? `<h3>${t("ficha.parecidos")}</h3><ul class="f-lista">${parecidos.map(x => `<li><button class="enlace-filtro" data-abrir="${esc(x.id)}">${esc(x.artista)} – ${esc(x.titulo)}</button>
+        <span class="aviso">${fechaLarga(x.fecha, x.fecha_exacta)}</span></li>`).join("")}</ul>` : ""}
+      ${mismos.length ? `<h3>${t("ficha.mismo_artista")}</h3><ul class="mini-tarjetas">${mismos.map(x => `<li><button class="mini" data-abrir="${esc(x.id)}">
+        <div class="portada">${portadaHTML(x, false, "112px")}</div><span class="m-titulo">${esc(x.titulo)}</span><span class="m-fecha">${fechaLarga(x.fecha, x.fecha_exacta)}</span></button></li>`).join("")}</ul>` : ""}
+`;
+}
+
 async function abrirFicha(id) {
   // parecidos y "más del artista" necesitan el índice completo: se pide a la vez que el detalle del disco
   const completo = cargarRecientes();
   if (!POR_ID[id]) await cargarCompleto();
   const d = POR_ID[id]; if (!d) return;
   FICHA_ABIERTA = id;
-  await Promise.all([completo, d._detalle || cargarDetalle(d)]);
+  await (d._detalle || cargarDetalle(d));          // N3.2: la ficha sale con su detalle; el índice del año (0,5 MB) solo completa «Parecidos» y «Más del artista»
   const subs = d.subgeneros.map(s => `<button class="chip" data-filtro-sub="${esc(s)}" title="${esc(t("ficha.ver_sub", { nombre: nombreSub(s) }))}">${esc(nombreSub(s))}</button>`).join(" ");
   const descs = d.subgeneros.filter(s => tx(SUB[s], "descripcion")).map(s => `<p class="sub-desc"><b>${esc(nombreSub(s))}:</b> ${esc(tx(SUB[s], "descripcion"))}</p>`).join("");
   const fuentes = d.fuentes.map(f => `<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nombre)}</a>
@@ -1378,13 +1401,6 @@ async function abrirFicha(id) {
     <a class="busqueda" href="https://www.metacritic.com/search/${enc(d.titulo)}/" target="_blank" rel="noopener">Metacritic</a>
     <a class="busqueda" href="https://rateyourmusic.com/search?searchterm=${q}&searchtype=l" target="_blank" rel="noopener">Rate Your Music</a>`;
   const proximo = d.fecha > HOY;
-  const mismos = DATOS.discos.filter(x => x.id !== d.id && norm(x.artista) === norm(d.artista)).sort((a, b) => b.fecha.localeCompare(a.fecha));
-  // parecidos: comparten algún subgénero, de otro artista, ordenados por subgéneros en común y cercanía de fecha
-  const subsD = new Set(d.subgeneros), tD = Date.parse(d.fecha);
-  const parecidos = subsD.size ? DATOS.discos
-    .filter(x => x.id !== d.id && norm(x.artista) !== norm(d.artista) && x.subgeneros.some(s => subsD.has(s)))
-    .map(x => [x, x.subgeneros.filter(s => subsD.has(s)).length, Math.abs(Date.parse(x.fecha) - tD)])
-    .sort((a, b) => b[1] - a[1] || a[2] - b[2]).slice(0, 6).map(([x]) => x) : [];
   const tipo = !d.tipo || d.tipo === "álbum" ? t("ficha.album") : TEXTOS["ficha.tipo." + d.tipo] ? t("ficha.tipo." + d.tipo) : esc(d.tipo);
   const meta = [tipo, fechaLarga(d.fecha, d.fecha_exacta) + (proximo ? ` · ${t("ficha.proximamente")}` : ""),
     d.sello ? `<button class="enlace-filtro" id="fichaSello" title="${t("ficha.ver_sello")}">${esc(d.sello)}</button>` : "",
@@ -1429,10 +1445,7 @@ async function abrirFicha(id) {
       <div class="enlaces" style="margin-top:8px">${enlacesEscucha(d)}</div>
       <h3>${t("ficha.comprar")}</h3><div class="enlaces">${enlacesEscucha(d, "comprar")}</div>
       ${d.etiquetas?.length ? `<h3>${t("ficha.etiquetas")}</h3><p class="etiquetas">${d.etiquetas.map(t => `<span>${esc(t)}</span>`).join("")}</p>` : ""}
-      ${parecidos.length ? `<h3>${t("ficha.parecidos")}</h3><ul class="f-lista">${parecidos.map(x => `<li><button class="enlace-filtro" data-abrir="${esc(x.id)}">${esc(x.artista)} – ${esc(x.titulo)}</button>
-        <span class="aviso">${fechaLarga(x.fecha, x.fecha_exacta)}</span></li>`).join("")}</ul>` : ""}
-      ${mismos.length ? `<h3>${t("ficha.mismo_artista")}</h3><ul class="mini-tarjetas">${mismos.map(x => `<li><button class="mini" data-abrir="${esc(x.id)}">
-        <div class="portada">${portadaHTML(x, false, "112px")}</div><span class="m-titulo">${esc(x.titulo)}</span><span class="m-fecha">${fechaLarga(x.fecha, x.fecha_exacta)}</span></button></li>`).join("")}</ul>` : ""}
+      <div id="fRelacionados">${htmlRelacionados(d)}</div>
       <h3>${t("ficha.ver_nota_en")}</h3><div class="enlaces">${otras}</div>
       <h3>${t("ficha.aparece_en")}</h3><ul class="f-lista">${fuentes}</ul>
       ${d.confianza ? `<p class="aviso confianza" data-confianza="${esc(d.confianza)}">${t("ficha.confianza." + d.confianza, { n: d.confianza_n })}</p>` : ""}
@@ -1481,6 +1494,8 @@ async function abrirFicha(id) {
   // U5: «Ver las N reseñas»
   const verResenas = $("#verResenas", dlg);
   if (verResenas) verResenas.onclick = () => { dlg.querySelectorAll("[data-plegada]").forEach(li => { li.hidden = false; li.removeAttribute("data-plegada"); }); verResenas.remove(); };
+  completo.then(() => { const caja = $("#fRelacionados", dlg); if (!caja || FICHA_ABIERTA !== d.id) return;
+    caja.innerHTML = htmlRelacionados(d); caja.querySelectorAll("[data-abrir]").forEach(b => { b.onclick = () => abrirFicha(b.dataset.abrir); }); }).catch(() => {});
   const selServicio = $("#fServicio", dlg); if (selServicio) selServicio.onchange = () => elegirServicio(d, selServicio.value);
   // U7: el reproductor de Deezer se carga solo al pulsar (antes, con cada ficha)
   const escuchar = $("#fEscuchar", dlg);
@@ -1511,6 +1526,11 @@ async function abrirFicha(id) {
 
 // ------------------------------------------------------------ eventos
 function eventos() {
+  // N3.6: al apoyar el dedo (o pasar el ratón) sobre un disco ya se piden su detalle y su portada grande, antes de abrirlo
+  const precargarFicha = e => { const b = e.target.closest?.("[data-id]"); const d = b && POR_ID[b.dataset.id]; if (!d || d._precargado) return; d._precargado = true;
+    if (!d._detalle) cargarDetalle(d).catch(() => {}); const u = (d.portada_grande || "").replace("/1000x1000-", "/600x600-"); if (u) new Image().src = u; };
+  $("#contenido").addEventListener("pointerdown", precargarFicha, { passive: true });
+  $("#contenido").addEventListener("mouseover", precargarFicha, { passive: true });
   $("#contenido").addEventListener("click", e => {
     const mc = e.target.closest(".menos-conocidos");
     if (mc) { const r = mc.nextElementSibling; r.hidden = !r.hidden; mc.setAttribute("aria-expanded", String(!r.hidden)); return; }

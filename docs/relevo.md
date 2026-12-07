@@ -34,3 +34,7 @@
 ## 6-dic noche: la carga de 2025 se cortó a los 340 min sin guardar nada
 Causa: GitHub la cortó a mitad de fase y la memoria de páginas (`data/cache/http`) no se pudo guardar («file changed as we read it»).
 Arreglo (N7.4): el paso usa `timeout 320m` y acepta el código 124; la reanudación diaria (04:47 UTC) sigue donde quedó. Relanzada después.
+
+## 7-dic 02:05: la carga se paró sola a los 320 min (como estaba previsto) y guardó la memoria
+Se quedó en MusicBrainz 10100/16703 (7901 consultas hechas, guardadas en la memoria de páginas). No guardó datos nuevos porque la fase «recoger» no terminó.
+Relanzada a las 02:10 con esa memoria: se espera que termine con ~3-4 h más (quedan ~6600 por mirar). Si vuelve a pararse a los 320 min, repetir: cada pasada avanza.
