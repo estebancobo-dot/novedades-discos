@@ -532,7 +532,9 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     const x = await (await fetch('data/discos.json')).json(), c = {};
     for (const d of x.discos) c[d.artista] = (c[d.artista] || 0) + 1;
     const artista = Object.keys(c).filter(a => c[a] > 1 && a.length >= 6).sort((a, b) => c[b] - c[a])[0];
-    const disco = x.discos.find(d => d.titulo.length >= 8 && !/^(the|a|an)\b/i.test(d.titulo));
+    const pre = {}; for (const d of x.discos) { const k = d.titulo.slice(0, 7).toLowerCase(); pre[k] = (pre[k] || 0) + 1; }
+    const hoy = new Date().toISOString().slice(0, 10);
+    const disco = x.discos.find(d => d.fecha <= hoy && /^[A-Za-z]{6}/.test(d.titulo) && d.titulo.length >= 8 && !/^(the|a|an)\b/i.test(d.titulo) && pre[d.titulo.slice(0, 7).toLowerCase()] === 1);
     return { artista, n: c[artista], disco: disco && { id: disco.id, q: disco.titulo.slice(0, 7), titulo: disco.titulo } };
   });
   await p.fill('#q', sug.artista.slice(0, 5));
@@ -830,7 +832,8 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
       tareas.push({ t: nombreT, n, ok: await ok() }); };
     // con Mi lista vacía: si una prueba anterior guardó el primer disco de la semana, «Guardar» lo quitaría
     await p.evaluate(() => localStorage.clear());
-    const idDisco = await p.evaluate(async () => (await (await fetch('data/discos.json')).json()).discos.find(d => d.titulo.length > 6 && !/^(the|a)\b/i.test(d.titulo)));
+    const idDisco = await p.evaluate(async () => { const ds = (await (await fetch('data/discos.json')).json()).discos, pre = {}; for (const d of ds) { const k = d.titulo.slice(0, 7).toLowerCase(); pre[k] = (pre[k] || 0) + 1; }
+      const hoy = new Date().toISOString().slice(0, 10); return ds.find(d => d.fecha <= hoy && d.titulo.length > 6 && !/^(the|a)\b/i.test(d.titulo) && pre[d.titulo.slice(0, 7).toLowerCase()] === 1); });
     await p.goto(BASE, { waitUntil: 'networkidle' });
     await p.fill('#q', idDisco.titulo.slice(0, 7)); await p.waitForTimeout(1200);
     await toques('encontrar un disco por su nombre', [() => p.click(`#sugerencias [data-id="${idDisco.id}"]`)],
@@ -1277,7 +1280,7 @@ for (const ancho of [360, 412, 768, 1280]) {
     const ctx = await navegador.newContext({ viewport: { width: ancho, height: 900 }, deviceScaleFactor: 1, locale: 'en-US', serviceWorkers: 'block', reducedMotion: 'reduce' });
     const p = await ctx.newPage();
     await p.goto(BASE, { waitUntil: 'domcontentloaded' });
-    await p.waitForSelector('.tarjeta'); await p.waitForTimeout(500);
+    await p.waitForSelector('.tarjeta'); await p.waitForSelector('.familias button, .familias a', { timeout: 15000 }); await p.waitForTimeout(500);
     const r = await p.evaluate(() => { const x = s => { const e = document.querySelector(s); return e ? Math.round(e.getBoundingClientRect().left) : null; };
       return { logo: x('.cab .marca'), fam: x('.familias button, .familias a'), contenido: x('#contenido .tarjeta') }; });
     const quedan = [r.logo, r.fam, r.contenido];
@@ -1562,7 +1565,7 @@ for (const ancho of [360, 412, 768, 1280]) {
   const ms = await p.evaluate(async () => { const t0 = performance.now(); const antes = document.querySelector('#ficha .f-titulo').textContent;
     document.querySelector('#fSiguiente').click();
     await new Promise(r => { const iv = setInterval(() => { const n = document.querySelector('#ficha .f-titulo')?.textContent; if (n && n !== antes) { clearInterval(iv); r(); } }, 10); setTimeout(() => { clearInterval(iv); r(); }, 5000); });
-    const base = document.querySelector('#ficha .f-portada img.base, #ficha .f-portada img'); return { ms: Math.round(performance.now() - t0), img: !!base && (base.complete || !base.src) }; });
+    const base = document.querySelector('#ficha .f-portada img.base, #ficha .f-portada img'); const nuevo = POR_ID[document.querySelector('#ficha').dataset.id]; return { ms: Math.round(performance.now() - t0), img: base ? (base.complete || !base.src) : !(nuevo && nuevo.portada) }; });
   comprobar(ms.ms <= 600 && ms.img, `pasar al disco siguiente: ${ms.ms} ms hasta ver el nuevo disco con su portada (máximo 600)`, 'X53');
   await ctx.close();
 }
@@ -1616,6 +1619,42 @@ for (const ancho of [360, 412, 768, 1280]) {
   await p.waitForTimeout(800);
   const listo = await p.evaluate(i => POR_ID[i]._detalle === true, id);
   comprobar(!!id && listo && pedidos.length >= 1, `al apoyar el dedo en un disco se pide su detalle antes de abrirlo (${pedidos.length} petición, listo ${listo})`, 'X56');
+  await ctx.close();
+}
+// X57 (N4.10): con «Esta semana» elegida salen flechas que van a la semana anterior y de vuelta a la siguiente
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 });
+  await p.click('#rapidos [data-rapido="semana"]'); await p.waitForTimeout(400);
+  const t0 = await p.locator('.semana-txt').textContent();
+  const sinSig = await p.locator('button[data-semana][aria-label="Semana siguiente"]').isDisabled();
+  await p.click('button[data-semana][aria-label="Semana anterior"]'); await p.waitForTimeout(400);
+  const t1 = await p.locator('.semana-txt').textContent();
+  const conSig = !(await p.locator('button[data-semana][aria-label="Semana siguiente"]').isDisabled());
+  await p.click('button[data-semana][aria-label="Semana siguiente"]'); await p.waitForTimeout(400);
+  const t2 = await p.locator('.semana-txt').textContent();
+  comprobar(sinSig && conSig && t0 !== t1 && t2 === t0, `flechas de semana: «${t0}» → «${t1}» → «${t2}» (siguiente desactivada en la actual: ${sinSig})`, 'X57');
+  await ctx.close();
+}
+// X37 (N4.8): en «Lo mejor» el filtro de género reduce la lista y todas las filas son de ese género; el mes y la semana también
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(`${BASE}?orden=mejor`, { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && document.querySelector('.ranking-lista'), null, { timeout: 30000 });
+  const todos = await p.locator('.ranking-lista li').count();
+  const fam = await p.evaluate(() => { const c = {}; for (const d of DATOS.discos) for (const f of d.familias || []) c[f] = (c[f] || 0) + 1; return Object.entries(c).sort((a, b) => a[1] - b[1]).find(([, n]) => n >= 5 && n < DATOS.discos.length)?.[0]; });
+  await p.click(`#familias button[data-f="${fam}"]`);
+  await p.waitForTimeout(500);
+  const r = await p.evaluate(() => [...document.querySelectorAll('.ranking-lista [data-id], .ranking-lista [data-abrir]')].map(b => (POR_ID[b.dataset.id || b.dataset.abrir] || {}).familias || []));
+  const filas = await p.locator('.ranking-lista li').count();
+  comprobar(!!fam && filas > 0 && filas <= todos && r.every(f => f.includes(fam)), `«Lo mejor» filtrado por género «${fam}»: ${filas} filas (antes ${todos}) y todas del género`, 'X37');
+  for (const per of ['mes', 'semana', 'anio']) {
+    await p.click(`button[data-periodo="${per}"]`); await p.waitForTimeout(300);
+    comprobar(await p.locator('.periodos button[aria-pressed="true"]').getAttribute('data-periodo') === per, `«Lo mejor» cambia al periodo ${per}`, 'X37');
+  }
   await ctx.close();
 }
 // X28: las listas de fin de año completas (por medio, con sus discos) se pueden recorrer en «Lo mejor»

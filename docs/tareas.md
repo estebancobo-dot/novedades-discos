@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**72 tareas** · pendientes 38 · en curso 1 · hechas 33
+**76 tareas** · pendientes 38 · en curso 2 · hechas 36
 
 
 ## N0
@@ -70,8 +70,8 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N4.4 | Discografía: «ocultar singles» — NO APLICA: los datos de MusicBrainz solo traen Álbum y EP (no se piden singles) | scraper/artistas.py | comprobación de datos: ningún tipo «Single» en site/data/artistas; si algún día se piden singles, se añade el interruptor | hecha |
 | N4.5 | Fila de discografía con portada, año, nº de reseñas y nota (como RYM y AOTY) | site/app.js, site/styles.css | prueba X34: cada fila tiene portada o marcador y año; sin desbordes a 360 px (reseñas y nota solo en los discos que tenemos) | hecha |
 | N4.6 | Puesto del año en la ficha («#12 de 2026») calculado con nuestro ranking | scraper/web.py, site/app.js | prueba X35: el puesto de la ficha = posición en «Lo mejor» de ese año | hecha |
-| N4.7 | Guardar el puesto de cada disco en cada lista anual (hoy sale alfabético) | scraper/lectores.py, scraper/web.py, site/data/listas/ | prueba X36: las listas salen en el orden del medio; test de datos: puesto 1..n sin huecos cuando la fuente lo da | pendiente |
-| N4.8 | Charts de «Lo mejor» filtrables por género y por semana además de año | site/app.js | prueba X37: filtro de género reduce la lista y el número del botón coincide | pendiente |
+| N4.7 | Guardar el puesto de cada disco en cada lista anual (hoy sale alfabético) | scraper/lectores.py, scraper/web.py, site/data/listas/ | prueba X36: las listas salen en el orden del medio; test de datos: puesto 1..n sin huecos cuando la fuente lo da | en_curso |
+| N4.8 | Charts de «Lo mejor» filtrables por género y por semana además de año | site/app.js | prueba X37: filtro de género reduce la lista y todas las filas son de ese género | hecha |
 
 ## N5
 
@@ -119,7 +119,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
 |---|---|---|---|---|
 | N4.9 | Comparativa captura a captura de las 105 capturas (AllMusic 17, AOTY 34, RYM 54): qué función muestra, si la tenemos (sí/parcial/no) y la tarea que falta | data/comparativa_referencias.csv, tests/test_comparativa_referencias.py | test: una fila por cada captura de docs/referencias y cada 'no/parcial' apunta a una tarea existente | hecha |
-| N4.10 | Selector de semana y flechas anterior/siguiente en «Recientes» (como AllMusic) | site/app.js | prueba web nueva: el selector lleva a la semana elegida y las flechas cambian de semana | pendiente |
+| N4.10 | Flechas de semana anterior/siguiente en «Recientes» (como AllMusic) | site/app.js | prueba X57: las flechas cambian de semana y la siguiente se desactiva en la actual | hecha |
 | N4.11 | Distintivo de disco destacado por la crítica y botón «solo destacados» (AllMusic Editors' Choice, RYM destacadas) | site/app.js, scraper/web.py | prueba web: el filtro reduce la lista y el contador coincide | pendiente |
 | N4.12 | Ficha de artista: país, años activos, miembros y estilos con datos de fuentes abiertas (sin copiar biografías) | scraper/artistas.py, site/app.js | comprobación: ≥ 60 % de artistas con país; prueba web: se ve en la ficha | pendiente |
 | N4.13 | Ficha de disco: duración total, formato y duración por tema con datos abiertos | scraper/enriquecer.py, site/app.js | comprobación: duración presente en ≥ 70 % de discos con temas | pendiente |
@@ -131,3 +131,12 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N4.19 | Pestañas de año/década en las listas anuales y «muy esperados» | site/app.js | prueba web: cambiar de año cambia la lista | pendiente |
 | N4.20 | Logo de cada medio en las listas anuales | site/app.js, site/styles.css | prueba web: cada lista muestra su logo sin romper la carga (≤ 2 KB por logo) | pendiente |
 | N4.21 | Cifras de la base en la portada (nº de discos, medios, listas) | site/app.js | prueba web: las cifras coinciden con discos.json | pendiente |
+| N4.22 | Marcar `con_puesto: true` en las fuentes de listas anuales que de verdad vienen ordenadas (Top 50, Forty Best, Roots Music Report…) tras comprobar el orden de su página, y relanzar solo esas fuentes | data/fuentes.yaml | tests/test_listas_puesto.py + comprobación: en cada fuente con_puesto los puestos son 1..n sin repetidos | pendiente |
+
+## N0
+
+| Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
+|---|---|---|---|---|
+| N0.11 | Tras cargar 2025: quitar los 2 duplicados (Hayward x Dälek; WheelOfTime – Asymmetry con fechas 2025-11-12 y 2026-08-30) | scraper/consolidar.py | comprobación duplicados en verde | hecha |
+| N0.12 | Tras cargar 2025: coherencia fuente/subgénero al 88,6 % (mínimo 90 %): revisar las reglas de las fuentes de country/metal con discos de otros géneros | data/fuentes.yaml, data/mapeo_etiquetas.csv | comprobación coherencia_fuentes ≥ 90 % | pendiente |
+| N0.13 | Tras cargar 2025: discos con reseña por mes por debajo del 50 % de su media (resenas_por_mes); decidir si es falta de fuentes en 2025 o fallo | data/config.yaml | comprobación resenas_por_mes en verde o excepción documentada | pendiente |

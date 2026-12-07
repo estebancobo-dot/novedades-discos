@@ -743,3 +743,6 @@ html { -webkit-tap-highlight-color: transparent; }
 button, a, .tarjeta, dialog { -webkit-tap-highlight-color: transparent; }
 dialog#ficha:focus, dialog#ficha:focus:not(:focus-visible), dialog#ficha :focus:not(:focus-visible) { outline: none; }
 .tarjeta:active { opacity: .85; }
+
+.lista-anual ul.sin-numero{list-style:none;padding-left:0}
+.flechas-semana{display:inline-flex;align-items:center;gap:6px;margin-left:8px}.flechas-semana .semana-txt{font-size:.8rem;white-space:nowrap}.flechas-semana button:disabled{opacity:.4}

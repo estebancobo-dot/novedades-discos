@@ -4183,6 +4183,20 @@
 ],
 "fecha": "2026-12-04"
 },
+"Easier (album)": {
+"agregadas": {},
+"criticas": [
+{
+"autor": "Jeffrey Davies",
+"fecha": "September 9, 2026",
+"medio": "PopMatters",
+"nota": "8/10",
+"titulo": "Joshua Bassett Digs Deeper on 'Easier'",
+"url": "https://www.popmatters.com/joshua-bassett-easier"
+}
+],
+"fecha": "2026-12-07"
+},
 "Eat (album)": {
 "agregadas": {},
 "criticas": [
@@ -8079,6 +8093,35 @@
 "criticas": [],
 "fecha": "2026-12-04"
 },
+"Kiss the Beast": {
+"agregadas": {},
+"criticas": [
+{
+"autor": "Heather Phares",
+"medio": "AllMusic",
+"nota": "3.5/5",
+"titulo": "AllMusic Review",
+"url": "https://www.allmusic.com/album/kiss-the-beast-mw0004630137"
+},
+{
+"autor": "Lauren Hunter",
+"fecha": "29 January 2026",
+"medio": "Far Out",
+"nota": "1.5/5",
+"titulo": "Sébastien Tellier – 'Kiss The Beast' album review: French sexiness can only mask so much",
+"url": "https://faroutmagazine.co.uk/sebastien-tellier-kiss-the-beast-album-review/"
+},
+{
+"autor": "Will Hodgkinson",
+"fecha": "30 January 2026",
+"medio": "The Times",
+"nota": "4/5",
+"titulo": "The 10 best new tracks and albums to listen to this week",
+"url": "https://www.thetimes.com/culture/music/article/best-new-albums-tracks-listen-this-week-5x2zspvl9"
+}
+],
+"fecha": "2026-12-07"
+},
 "Konnakol (album)": {
 "agregadas": {},
 "criticas": [],
@@ -11245,6 +11288,25 @@
 }
 ],
 "fecha": "2026-12-04"
+},
+"Paracosm (Absolutely album)": {
+"agregadas": {},
+"criticas": [
+{
+"medio": "DIY",
+"nota": "4/5",
+"titulo": "Album Review: Absolutely – Paracosm",
+"url": "https://diymag.com/review/album/absolutely-paracosm"
+},
+{
+"fecha": "19 February 2026",
+"medio": "Shatter the Standards",
+"nota": "4/5",
+"titulo": "Album Review: Paracosm by Absolutely",
+"url": "https://www.shatterthestandards.com/p/album-review-paracosm-by-absolutely"
+}
+],
+"fecha": "2026-12-07"
 },
 "Paradise (Peking Duk album)": {
 "agregadas": {},
@@ -16920,6 +16982,91 @@
 }
 ],
 "fecha": "2026-12-04"
+},
+"Tragic Magic (Julianna Barwick and Mary Lattimore album)": {
+"agregadas": {
+"MC": "83/100"
+},
+"criticas": [
+{
+"autor": "Heather Phares",
+"medio": "AllMusic",
+"nota": "4.5/5",
+"titulo": "Tragic Magic - Julianna Barwick, Mary Lattimore",
+"url": "https://www.allmusic.com/album/tragic-magic-mw0004643233"
+},
+{
+"autor": "Chase McMullen",
+"fecha": "January 16, 2026",
+"medio": "Beats Per Minute",
+"nota": "80%",
+"titulo": "Album Review: Julianna Barwick & Mary Lattimore – Tragic Magic",
+"url": "https://beatsperminute.com/album-review-julianna-barwick-mary-lattimore-tragic-magic/"
+},
+{
+"autor": "Richie Assaly",
+"fecha": "January 15, 2026",
+"medio": "Exclaim!",
+"nota": "7/10",
+"titulo": "Julianna Barwick and Mary Lattimore's 'Tragic Magic' Is for Getting Lost",
+"url": "https://exclaim.ca/music/article/julianna-barwick-and-mary-lattimore-tragic-magic-album-review"
+},
+{
+"autor": "Safi Bugel",
+"fecha": "January 16, 2026",
+"medio": "The Guardian",
+"nota": "4/5",
+"titulo": "Julianna Barwick and Mary Lattimore: Tragic Magic review – tragedy and hope in a dreamlike haze",
+"url": "https://www.theguardian.com/music/2026/jan/16/julianna-barwick-and-mary-lattimore-tragic-magic-review"
+},
+{
+"autor": "David Sheppard",
+"fecha": "February 2026",
+"medio": "Mojo",
+"nota": "4/5",
+"titulo": "Mojo Filter"
+},
+{
+"autor": "Mark Richardson",
+"fecha": "January 16, 2026",
+"medio": "Pitchfork",
+"nota": "7.4/10",
+"titulo": "Julianna Barwick / Mary Lattimore: Tragic Magic",
+"url": "https://pitchfork.com/reviews/albums/julianna-barwick-mary-lattimore-tragic-magic/"
+},
+{
+"autor": "Joe Creely",
+"fecha": "January 12, 2026",
+"medio": "The Skinny",
+"nota": "4/5",
+"titulo": "Julianna Barwick & Mary Lattimore – Tragic Magic",
+"url": "https://www.theskinny.co.uk/music/reviews/albums/julianna-barwick-mary-lattimore-tragic-magic"
+},
+{
+"autor": "Ryan Pecoraro",
+"fecha": "January 27, 2026",
+"medio": "Sputnikmusic",
+"nota": "4.6/5",
+"titulo": "Review: Julianna Barwick and Mary Lattimore - Tragic Magic",
+"url": "https://www.sputnikmusic.com/review/90490/Julianna-Barwick-and-Mary-Lattimore-Tragic-Magic/"
+},
+{
+"autor": "Stuart Stubbs",
+"fecha": "January 2026",
+"medio": "Uncut",
+"nota": "7/10",
+"titulo": "New Albums"
+},
+{
+"autor": "Scotty Dransfield",
+"fecha": "February 10, 2026",
+"medio": "Under the Radar",
+"nota": "7/10",
+"titulo": "Julianna Barwick & Mary Lattimore: Tragic Magic (InFiné)",
+"url": "https://www.undertheradarmag.com/reviews/tragic_magic_julianna_barwick_mary_lattimore"
+}
+],
+"fecha": "2026-12-07"
 },
 "Tragic Magic (Matt Corby album)": {
 "agregadas": {},

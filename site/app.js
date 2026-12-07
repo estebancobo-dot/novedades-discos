@@ -446,8 +446,21 @@ function pintarRapidos() {
   // arriba, nombres cortos (X27: así caben enteros en una fila en el móvil); en Filtros, los largos
   const chip = corto => ([k, d, h]) => `<button class="chip chip-sm" data-rapido="${k}"
     aria-pressed="${estado.desde === d && estado.hasta === h}">${t(corto && ["semana", "anio", "todo"].includes(k) ? "rapidoc." + k : "rapido." + k)}</button>`;
-  $("#rapidos").innerHTML = rangosRapidos().filter(r => RAPIDOS_ARRIBA.includes(r[0])).map(chip(true)).join("");
+  $("#rapidos").innerHTML = rangosRapidos().filter(r => RAPIDOS_ARRIBA.includes(r[0])).map(chip(true)).join("") + htmlFlechasSemana();
   $("#rapidosPanel").innerHTML = rangosRapidos().map(chip(false)).join("");
+}
+
+// N4.10 (como AllMusic): con una semana entera elegida, flechas para ir a la anterior y a la siguiente
+function htmlFlechasSemana() {
+  const { desde, hasta } = estado;
+  if (!desde || !hasta || lunes(desde) !== desde || finSemana(desde) !== hasta) return "";
+  const suma = n => { const x = comoFecha(desde); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+  const ant = suma(-7), sig = suma(7);
+  const hayAnt = DATOS.discos.some(d => d.fecha < desde), haySig = sig <= HOY;
+  return `<span class="flechas-semana" role="group" aria-label="${esc(t("semana.nav"))}">
+    <button class="chip chip-sm" data-semana="${ant}" ${hayAnt ? "" : "disabled"} aria-label="${esc(t("semana.anterior"))}">‹</button>
+    <b class="semana-txt">${esc(t("semana.de", { fecha: fechaLarga(desde) }))}</b>
+    <button class="chip chip-sm" data-semana="${sig}" ${haySig ? "" : "disabled"} aria-label="${esc(t("semana.siguiente"))}">›</button></span>`;
 }
 
 let TURNO_PINTADO = 0;
@@ -995,7 +1008,7 @@ async function mostrarListasAnuales(anio) {
   $("#verListas").hidden = true; caja.innerHTML = `<p class="estado">${t("estado.cargando")}</p>`;
   const ls = await fetch(`data/listas/${anio}.json`).then(r => r.ok ? r.json() : []).catch(() => []);
   caja.innerHTML = ls.map(l => `<details class="lista-anual"><summary><b>${esc(l.n)}</b> <span>${t("discos.n", { n: l.d.length })}</span></summary>
-    <ol>${l.d.map(([a, ti]) => `<li><button class="enlace-filtro" data-buscar="${esc(a + " " + ti)}">${esc(a)}</button> – ${esc(ti)}</li>`).join("")}</ol></details>`).join("")
+    <${l.o ? "ol" : "ul class=\"sin-numero\""}>${l.d.map(([a, ti]) => `<li><button class="enlace-filtro" data-buscar="${esc(a + " " + ti)}">${esc(a)}</button> – ${esc(ti)}</li>`).join("")}</${l.o ? "ol" : "ul"}></details>`).join("")
     || `<p class="estado">${t("estado.sin_resultados")}</p>`;
 }
 
@@ -1648,6 +1661,8 @@ function eventos() {
   $("#vLista").onclick = () => { VISTA = "lista"; local.set("vista", VISTA); actualizar(); };
   $("#vTabla").onclick = () => { VISTA = "tabla"; local.set("vista", VISTA); estado.tandas = 1; actualizar(); };
   $("#rapidos").onclick = $("#rapidosPanel").onclick = e => {
+    const f = e.target.closest("button[data-semana]");
+    if (f && !f.disabled) { nuevoPaso(); Object.assign(estado, { desde: f.dataset.semana, hasta: finSemana(f.dataset.semana), tandas: 1 }); actualizar(); return; }
     const b = e.target.closest("button[data-rapido]"); if (!b) return;
     const [, desde, hasta] = rangosRapidos().find(r => r[0] === b.dataset.rapido);
     Object.assign(estado, { desde, hasta, tandas: 1 });

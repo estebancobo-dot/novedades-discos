@@ -82,6 +82,8 @@ def _solo_cambia_el_numero(t1: str, t2: str) -> bool:
 
 def _mismo_titulo(d: dict, q: dict, umbral: float, dias_entre: int | None, equivalentes: dict | None = None) -> bool:
     t1, t2 = canon(d.get("titulo"), equivalentes), canon(q.get("titulo"), equivalentes)
+    if t1 and t1.replace(" ", "") == t2.replace(" ", ""):      # «Hayward x Dälek» = «HAYWARDxDÄLEK» (la «x» no es un número)
+        return True
     if not t1 or not t2 or _solo_cambia_el_numero(t1, t2):
         return False
     if similitud(t1, t2) >= umbral or t1.replace(" ", "") == t2.replace(" ", ""):
@@ -90,6 +92,18 @@ def _mismo_titulo(d: dict, q: dict, umbral: float, dias_entre: int | None, equiv
     # ("A Beaumont Bar" / "From a Beaumont Bar", "Songs of Rebellion & Redemption" / "Making Noise: Songs of ...")
     if dias_entre is not None and dias_entre <= 3 and min(len(t1), len(t2)) >= 8:
         return similitud(t1, t2) >= 0.75 or t1 in t2 or t2 in t1
+    return False
+
+
+def _solo_resenas_posterior(d: dict, q: dict, fa, fb) -> bool:
+    """Uno de los dos solo viene de reseñas (sin MusicBrainz ni listados) y es posterior al otro: su fecha es la de la
+    reseña, no la de salida («Wheel of Time – Asymmetry»: salió el 12-nov-2025 y una reseña de ago-2026 lo cuenta)."""
+    if not fa or not fb:
+        return False
+    for solo, otro, f_solo, f_otro in ((d, q, fa, fb), (q, d, fb, fa)):
+        fuentes = solo.get("fuentes") or []
+        if fuentes and not solo.get("mbid") and all(f.get("rol") == "resena" for f in fuentes) and f_solo > f_otro:
+            return True
     return False
 
 
@@ -135,6 +149,8 @@ def unir_duplicados(discos: list[dict], umbral: float = 0.95, dias: int = 45,
                 entre = abs((fa - fb).days) if fa and fb else None
                 identico = canon(d.get("titulo"), equivalentes).replace(" ", "") == canon(q.get("titulo"), equivalentes).replace(" ", "")
                 cerca = entre is None or entre <= (dias_identico if identico else dias)
+                if identico and not cerca and _solo_resenas_posterior(d, q, fa, fb):      # N0.11: la fecha de una reseña no es la de salida
+                    cerca = True
                 parecido = _mismo_titulo(d, q, umbral, entre, equivalentes)
                 mbids_distintos = d.get("mbid") and q.get("mbid") and d["mbid"] != q["mbid"]
                 if parecido and cerca and not mbids_distintos:

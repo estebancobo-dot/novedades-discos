@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06T08:13:22+00:00",
+ "fecha": "2026-12-07T10:01:38+00:00",
  "referencias": {
   "metacritic": {
    "nombre": "Metacritic – All New Music by Release Date",
@@ -159,36 +159,15 @@
      "motivo": "idioma urd"
     },
     {
-     "artista": "jake bugg",
-     "titulo": "alamo",
+     "artista": "aesop rock blockhead",
+     "titulo": "trouble mountain",
      "clave": [
-      "jakebugg",
-      "alamo"
+      "aesoprockblockhead",
+      "troublemountain"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "howlin rain",
-     "titulo": "watermelon",
-     "clave": [
-      "howlinrain",
-      "watermelon"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "generos": [],
-     "resultado": "sin_genero"
-    },
-    {
-     "artista": "anna butterss john raymond ben lumsdaine",
-     "titulo": "beginningless",
-     "clave": [
-      "annabutterssjohnraymondbenlumsdaine",
-      "beginningless"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "descartado",
+     "motivo": "otro género (según la descripción de la fuente)"
     },
     {
      "artista": "various artists",
@@ -223,24 +202,15 @@
      "motivo": "idioma nld"
     },
     {
-     "artista": "radie peat",
-     "titulo": "no human tongue can tell",
+     "artista": "kim deal",
+     "titulo": "live at the barbican",
      "clave": [
-      "radiepeat",
-      "nohumantonguecantell"
+      "kimdeal",
+      "liveatbarbican"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "wavves",
-     "titulo": "cherry soda",
-     "clave": [
-      "wavves",
-      "cherrysoda"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "otro género (según la descripción de la fuente)"
     },
     {
      "artista": "the body cel genesis",
@@ -268,26 +238,36 @@
      "resultado": "fuera_de_genero"
     },
     {
-     "artista": "kim deal",
-     "titulo": "live at the barbican",
+     "artista": "howlin rain",
+     "titulo": "watermelon",
      "clave": [
-      "kimdeal",
-      "liveatbarbican"
+      "howlinrain",
+      "watermelon"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "descartado",
-     "motivo": "otro género (según la descripción de la fuente)"
+     "generos": [],
+     "resultado": "sin_genero"
     },
     {
-     "artista": "aesop rock blockhead",
-     "titulo": "trouble mountain",
+     "artista": "anna butterss john raymond ben lumsdaine",
+     "titulo": "beginningless",
      "clave": [
-      "aesoprockblockhead",
-      "troublemountain"
+      "annabutterssjohnraymondbenlumsdaine",
+      "beginningless"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "descartado",
-     "motivo": "otro género (según la descripción de la fuente)"
+     "generos": [],
+     "resultado": "sin_genero"
+    },
+    {
+     "artista": "wavves",
+     "titulo": "cherry soda",
+     "clave": [
+      "wavves",
+      "cherrysoda"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
+     "resultado": "en_web"
     },
     {
      "artista": "los bitchos",
@@ -295,6 +275,16 @@
      "clave": [
       "losbitchos",
       "losbitchosfriendsvol1"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
+     "resultado": "en_web"
+    },
+    {
+     "artista": "jake bugg",
+     "titulo": "alamo",
+     "clave": [
+      "jakebugg",
+      "alamo"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
      "resultado": "en_web"
@@ -310,31 +300,21 @@
      "resultado": "en_web"
     },
     {
+     "artista": "radie peat",
+     "titulo": "no human tongue can tell",
+     "clave": [
+      "radiepeat",
+      "nohumantonguecantell"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
+     "resultado": "en_web"
+    },
+    {
      "artista": "armand hammer",
      "titulo": "snakes ladders",
      "clave": [
       "armandhammer",
       "snakesladders"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "django django",
-     "titulo": "doveland",
-     "clave": [
-      "djangodjango",
-      "doveland"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "do nothing",
-     "titulo": "friend world",
-     "clave": [
-      "donothing",
-      "friendworld"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
      "resultado": "en_web"
@@ -371,47 +351,6 @@
      "resultado": "en_web"
     },
     {
-     "artista": "bob dylan",
-     "titulo": "the rolling thunder revue the 1976 live recordings box set",
-     "clave": [
-      "bobdylan",
-      "rollingthunderrevue1976liverecordingsboxset"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "no_es_nuevo"
-    },
-    {
-     "artista": "willi carlisle",
-     "titulo": "the universal bubba",
-     "clave": [
-      "willicarlisle",
-      "universalbubba"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "twisted teens",
-     "titulo": "the holy cross tigers",
-     "clave": [
-      "twistedteens",
-      "holycrosstigers"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "daine",
-     "titulo": "in endless awe agony",
-     "clave": [
-      "daine",
-      "inendlessaweagony"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "descartado",
-     "motivo": "otro género (según la descripción de la fuente)"
-    },
-    {
      "artista": "la roux",
      "titulo": "old flames",
      "clave": [
@@ -432,22 +371,21 @@
      "resultado": "en_web"
     },
     {
-     "artista": "shygirl",
-     "titulo": "swallow!",
-     "clave": [
-      "shygirl",
-      "swallow"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "descartado",
-     "motivo": "otro género (según MusicBrainz: hip hop, hip hop)"
-    },
-    {
      "artista": "royal blood",
      "titulo": "dead company",
      "clave": [
       "royalblood",
       "deadcompany"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
+     "resultado": "en_web"
+    },
+    {
+     "artista": "steven wilson",
+     "titulo": "requiem for a village",
+     "clave": [
+      "stevenwilson",
+      "requiemforavillage"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
      "resultado": "en_web"
@@ -464,21 +402,73 @@
      "motivo": "otro género (según la descripción de la fuente)"
     },
     {
-     "artista": "steven wilson",
-     "titulo": "requiem for a village",
+     "artista": "daine",
+     "titulo": "in endless awe agony",
      "clave": [
-      "stevenwilson",
-      "requiemforavillage"
+      "daine",
+      "inendlessaweagony"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
+     "resultado": "descartado",
+     "motivo": "otro género (según la descripción de la fuente)"
+    },
+    {
+     "artista": "shygirl",
+     "titulo": "swallow!",
+     "clave": [
+      "shygirl",
+      "swallow"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
+     "resultado": "descartado",
+     "motivo": "otro género (según MusicBrainz: hip hop, hip hop)"
+    },
+    {
+     "artista": "django django",
+     "titulo": "doveland",
+     "clave": [
+      "djangodjango",
+      "doveland"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
      "resultado": "en_web"
     },
     {
-     "artista": "editors",
-     "titulo": "surface echo sound",
+     "artista": "do nothing",
+     "titulo": "friend world",
      "clave": [
-      "editors",
-      "surfaceechosound"
+      "donothing",
+      "friendworld"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
+     "resultado": "en_web"
+    },
+    {
+     "artista": "twisted teens",
+     "titulo": "the holy cross tigers",
+     "clave": [
+      "twistedteens",
+      "holycrosstigers"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
+     "resultado": "en_web"
+    },
+    {
+     "artista": "bob dylan",
+     "titulo": "the rolling thunder revue the 1976 live recordings box set",
+     "clave": [
+      "bobdylan",
+      "rollingthunderrevue1976liverecordingsboxset"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
+     "resultado": "no_es_nuevo"
+    },
+    {
+     "artista": "willi carlisle",
+     "titulo": "the universal bubba",
+     "clave": [
+      "willicarlisle",
+      "universalbubba"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
      "resultado": "en_web"
@@ -546,33 +536,31 @@
      "motivo": "otro género (según MusicBrainz: ambient, classical, contemporary jazz)"
     },
     {
-     "artista": "moses boyd",
-     "titulo": "songs for sinners",
+     "artista": "exre",
+     "titulo": "save as",
      "clave": [
-      "mosesboyd",
-      "songsforsinners"
+      "exre",
+      "saveas"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "descartado",
-     "motivo": "otro género (según MusicBrainz: electronic, grime, hip hop)"
+     "resultado": "en_web"
     },
     {
-     "artista": "sampa the great",
-     "titulo": "nu zamrock",
+     "artista": "kali malone",
+     "titulo": "burning song",
      "clave": [
-      "sampagreat",
-      "nuzamrock"
+      "kalimalone",
+      "burningsong"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "descartado",
-     "motivo": "otro género (según MusicBrainz: hip hop, r&b, soul)"
+     "resultado": "en_web"
     },
     {
-     "artista": "chuck roth",
-     "titulo": "texture songs",
+     "artista": "editors",
+     "titulo": "surface echo sound",
      "clave": [
-      "chuckroth",
-      "texturesongs"
+      "editors",
+      "surfaceechosound"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
      "resultado": "en_web"
@@ -584,27 +572,17 @@
       "samburton",
       "fairweatherfriend"
      ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
      "resultado": "en_web"
     },
     {
-     "artista": "kali malone",
-     "titulo": "burning song",
+     "artista": "chuck roth",
+     "titulo": "texture songs",
      "clave": [
-      "kalimalone",
-      "burningsong"
+      "chuckroth",
+      "texturesongs"
      ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "exre",
-     "titulo": "save as",
-     "clave": [
-      "exre",
-      "saveas"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
      "resultado": "en_web"
     },
     {
@@ -1048,6 +1026,17 @@
      "motivo": "otro género (según MusicBrainz: acid jazz, ambient, jazz)"
     },
     {
+     "artista": "drink the sea",
+     "titulo": "drink the sea iii",
+     "clave": [
+      "drinksea",
+      "drinkseaiii"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "descartado",
+     "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía"
+    },
+    {
      "artista": "greg freeman",
      "titulo": "all set the bone",
      "clave": [
@@ -1056,6 +1045,78 @@
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
      "resultado": "en_web"
+    },
+    {
+     "artista": "victoria monet",
+     "titulo": "frequency of love",
+     "clave": [
+      "victoriamonet",
+      "frequencyoflove"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "en_web"
+    },
+    {
+     "artista": "kaitlyn aurelia smith",
+     "titulo": "ruin its not just music",
+     "clave": [
+      "kaitlynaureliasmith",
+      "ruinitsnotjustmusic"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "descartado",
+     "motivo": "otro género (según la descripción de la fuente)"
+    },
+    {
+     "artista": "the beatles",
+     "titulo": "rubber soul special edition super deluxe box set",
+     "clave": [
+      "beatles",
+      "rubbersoulspecialeditionsuperdeluxeboxset"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "no_es_nuevo"
+    },
+    {
+     "artista": "susanne sundfor",
+     "titulo": "revelations of divine love",
+     "clave": [
+      "susannesundfor",
+      "revelationsofdivinelove"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "generos": [
+      "art pop",
+      "electropop",
+      "jazz",
+      "alternative rock",
+      "chamber pop",
+      "dream pop",
+      "electronic",
+      "indie rock"
+     ],
+     "resultado": "perdido"
+    },
+    {
+     "artista": "wynonna",
+     "titulo": "the hard truth",
+     "clave": [
+      "wynonna",
+      "hardtruth"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "en_web"
+    },
+    {
+     "artista": "helen",
+     "titulo": "lindas head",
+     "clave": [
+      "helen",
+      "lindashead"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "descartado",
+     "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía"
     },
     {
      "artista": "fat dog",
@@ -1078,46 +1139,25 @@
      "resultado": "en_web"
     },
     {
-     "artista": "victoria monet",
-     "titulo": "frequency of love",
+     "artista": "tinashe",
+     "titulo": "popstar",
      "clave": [
-      "victoriamonet",
-      "frequencyoflove"
+      "tinashe",
+      "popstar"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "descartado",
+     "motivo": "otro género (según la descripción de la fuente)"
+    },
+    {
+     "artista": "gurriers",
+     "titulo": "nobodys coming to save you",
+     "clave": [
+      "gurriers",
+      "nobodyscomingtosaveyou"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
      "resultado": "en_web"
-    },
-    {
-     "artista": "the beatles",
-     "titulo": "rubber soul special edition super deluxe box set",
-     "clave": [
-      "beatles",
-      "rubbersoulspecialeditionsuperdeluxeboxset"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "no_es_nuevo"
-    },
-    {
-     "artista": "drink the sea",
-     "titulo": "drink the sea iii",
-     "clave": [
-      "drinksea",
-      "drinkseaiii"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "descartado",
-     "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía"
-    },
-    {
-     "artista": "helen",
-     "titulo": "lindas head",
-     "clave": [
-      "helen",
-      "lindashead"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "descartado",
-     "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía"
     },
     {
      "artista": "julia jacklin",
@@ -1198,92 +1238,11 @@
      "resultado": "en_web"
     },
     {
-     "artista": "m83",
-     "titulo": "i wrote you a letter",
+     "artista": "oren ambarchi",
+     "titulo": "cooked",
      "clave": [
-      "m83",
-      "iwroteyoualetter"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "can",
-     "titulo": "live in arles 1975",
-     "clave": [
-      "can",
-      "liveinarles1975"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "tom morello",
-     "titulo": "everyone gets everything they want",
-     "clave": [
-      "tommorello",
-      "everyonegetseverythingtheywant"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "blondshell",
-     "titulo": "violins",
-     "clave": [
-      "blondshell",
-      "violins"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "peter hammill",
-     "titulo": "tears in time",
-     "clave": [
-      "peterhammill",
-      "tearsintime"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "protomartyr",
-     "titulo": "hotel usona",
-     "clave": [
-      "protomartyr",
-      "hotelusona"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "joy division",
-     "titulo": "eternal live box set",
-     "clave": [
-      "joydivision",
-      "eternalliveboxset"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "no_es_nuevo"
-    },
-    {
-     "artista": "tinashe",
-     "titulo": "popstar",
-     "clave": [
-      "tinashe",
-      "popstar"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "descartado",
-     "motivo": "otro género (según la descripción de la fuente)"
-    },
-    {
-     "artista": "gurriers",
-     "titulo": "nobodys coming to save you",
-     "clave": [
-      "gurriers",
-      "nobodyscomingtosaveyou"
+      "orenambarchi",
+      "cooked"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
      "resultado": "en_web"
@@ -1298,16 +1257,6 @@
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
      "resultado": "descartado",
      "motivo": "otro género (según MusicBrainz: r&b, soul, neo soul)"
-    },
-    {
-     "artista": "oren ambarchi",
-     "titulo": "cooked",
-     "clave": [
-      "orenambarchi",
-      "cooked"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
     },
     {
      "artista": "gilla band",
@@ -1330,6 +1279,76 @@
      "resultado": "en_web"
     },
     {
+     "artista": "joy division",
+     "titulo": "eternal live box set",
+     "clave": [
+      "joydivision",
+      "eternalliveboxset"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "no_es_nuevo"
+    },
+    {
+     "artista": "blondshell",
+     "titulo": "violins",
+     "clave": [
+      "blondshell",
+      "violins"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "en_web"
+    },
+    {
+     "artista": "peter hammill",
+     "titulo": "tears in time",
+     "clave": [
+      "peterhammill",
+      "tearsintime"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "en_web"
+    },
+    {
+     "artista": "m83",
+     "titulo": "i wrote you a letter",
+     "clave": [
+      "m83",
+      "iwroteyoualetter"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "en_web"
+    },
+    {
+     "artista": "can",
+     "titulo": "live in arles 1975",
+     "clave": [
+      "can",
+      "liveinarles1975"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "en_web"
+    },
+    {
+     "artista": "protomartyr",
+     "titulo": "hotel usona",
+     "clave": [
+      "protomartyr",
+      "hotelusona"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "en_web"
+    },
+    {
+     "artista": "tom morello",
+     "titulo": "everyone gets everything they want",
+     "clave": [
+      "tommorello",
+      "everyonegetseverythingtheywant"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "en_web"
+    },
+    {
      "artista": "taylor swift",
      "titulo": "the life of a showgirl the encore",
      "clave": [
@@ -1340,21 +1359,11 @@
      "resultado": "no_es_nuevo"
     },
     {
-     "artista": "the mary wallopers",
-     "titulo": "paddywhackery",
+     "artista": "son lux",
+     "titulo": "out into",
      "clave": [
-      "marywallopers",
-      "paddywhackery"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "echo the bunnymen",
-     "titulo": "apples for isaac",
-     "clave": [
-      "echobunnymen",
-      "applesforisaac"
+      "sonlux",
+      "outinto"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
      "resultado": "en_web"
@@ -1400,96 +1409,6 @@
      "resultado": "en_web"
     },
     {
-     "artista": "jake xerxes fussell",
-     "titulo": "the old beloved path",
-     "clave": [
-      "jakexerxesfussell",
-      "oldbelovedpath"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "nicole atkins",
-     "titulo": "drama",
-     "clave": [
-      "nicoleatkins",
-      "drama"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "orville peck",
-     "titulo": "mule",
-     "clave": [
-      "orvillepeck",
-      "mule"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "rodrigo y gabriela",
-     "titulo": "ourhome",
-     "clave": [
-      "rodrigoygabriela",
-      "ourhome"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "emma ruth rundle",
-     "titulo": "these killing times",
-     "clave": [
-      "emmaruthrundle",
-      "thesekillingtimes"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "beabadoobee",
-     "titulo": "pylon",
-     "clave": [
-      "beabadoobee",
-      "pylon"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "neil young and the chrome hearts",
-     "titulo": "second song",
-     "clave": [
-      "neilyoungchromehearts",
-      "secondsong"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "carly rae jepsen",
-     "titulo": "day and night",
-     "clave": [
-      "carlyraejepsen",
-      "daynight"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "son lux",
-     "titulo": "out into",
-     "clave": [
-      "sonlux",
-      "outinto"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
      "artista": "actress",
      "titulo": "radical frame",
      "clave": [
@@ -1520,11 +1439,111 @@
      "resultado": "en_web"
     },
     {
+     "artista": "rodrigo y gabriela",
+     "titulo": "ourhome",
+     "clave": [
+      "rodrigoygabriela",
+      "ourhome"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "en_web"
+    },
+    {
+     "artista": "nicole atkins",
+     "titulo": "drama",
+     "clave": [
+      "nicoleatkins",
+      "drama"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "en_web"
+    },
+    {
+     "artista": "neil young and the chrome hearts",
+     "titulo": "second song",
+     "clave": [
+      "neilyoungchromehearts",
+      "secondsong"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "en_web"
+    },
+    {
+     "artista": "carly rae jepsen",
+     "titulo": "day and night",
+     "clave": [
+      "carlyraejepsen",
+      "daynight"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "en_web"
+    },
+    {
      "artista": "kristin hersh",
      "titulo": "sugar on blackstone",
      "clave": [
       "kristinhersh",
       "sugaronblackstone"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "en_web"
+    },
+    {
+     "artista": "emma ruth rundle",
+     "titulo": "these killing times",
+     "clave": [
+      "emmaruthrundle",
+      "thesekillingtimes"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "en_web"
+    },
+    {
+     "artista": "echo the bunnymen",
+     "titulo": "apples for isaac",
+     "clave": [
+      "echobunnymen",
+      "applesforisaac"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "en_web"
+    },
+    {
+     "artista": "beabadoobee",
+     "titulo": "pylon",
+     "clave": [
+      "beabadoobee",
+      "pylon"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "en_web"
+    },
+    {
+     "artista": "orville peck",
+     "titulo": "mule",
+     "clave": [
+      "orvillepeck",
+      "mule"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "en_web"
+    },
+    {
+     "artista": "jake xerxes fussell",
+     "titulo": "the old beloved path",
+     "clave": [
+      "jakexerxesfussell",
+      "oldbelovedpath"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "en_web"
+    },
+    {
+     "artista": "the mary wallopers",
+     "titulo": "paddywhackery",
+     "clave": [
+      "marywallopers",
+      "paddywhackery"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
      "resultado": "en_web"
@@ -1542,11 +1561,11 @@
    ],
    "resumen": {
     "sin_genero": 4,
-    "en_web": 107,
+    "en_web": 108,
     "no_es_nuevo": 7,
-    "descartado": 27,
+    "descartado": 26,
     "fuera_de_genero": 1,
-    "perdido": 2
+    "perdido": 3
    }
   }
  }

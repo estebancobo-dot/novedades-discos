@@ -665,7 +665,7 @@ fuentes:
   portada_rss: titulo      # la imagen de la entrada, solo si su archivo lleva el título del disco o "cover" (29-nov)
   lector: rss
   urls: [https://www.regenmag.com/category/reviews/feed/]
-  paginacion: {plantilla: "https://www.regenmag.com/category/reviews/feed/?paged={n}", desde: 2, hasta: 15}
+  paginacion: {plantilla: "https://www.regenmag.com/category/reviews/feed/?paged={n}", desde: 2, hasta: 40}
   patrones:
     - '^ReView:\s*(?P<artista>.+?)\s+[–-]\s+(?P<titulo>.+)$'
   # El cuerpo trae ficha: "Album: X Category: Synthpop / Dark Electro Label: Y Release Date: 2026-10-23"
@@ -682,7 +682,7 @@ fuentes:
   portada_rss: cuadrada     # la primera imagen cuadrada de la entrada es la carátula (comprobado 29-nov)
   lector: rss
   urls: [https://www.angrymetalguy.com/feed/]
-  paginacion: {plantilla: "https://www.angrymetalguy.com/feed/?paged={n}", desde: 2, hasta: 70}
+  paginacion: {plantilla: "https://www.angrymetalguy.com/feed/?paged={n}", desde: 2, hasta: 140}
   excluir: '(?i)^(Things You Might|Record|Stuck in the Filter|Angry Metal|Ask |Top Ten|Rodeo)'
   patrones:
     - '^(?P<artista>.+?)\s+[–-]\s+(?P<titulo>.+?)\s+Review$'
@@ -696,7 +696,7 @@ fuentes:
   mixta: true          # también rock alternativo e indie
   lector: rss
   urls: [https://distortedsoundmag.com/category/reviews/feed/]
-  paginacion: {plantilla: "https://distortedsoundmag.com/category/reviews/feed/?paged={n}", desde: 2, hasta: 50}
+  paginacion: {plantilla: "https://distortedsoundmag.com/category/reviews/feed/?paged={n}", desde: 2, hasta: 110}
   patrones:
     # aquí va primero el título y luego el artista: "ALBUM REVIEW: Crown In The Grave – Trivium"
     - '^ALBUM REVIEW:\s*(?P<titulo>.+?)\s+[–-]\s+(?P<artista>[^–\n]+)$'

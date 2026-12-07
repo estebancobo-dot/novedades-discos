@@ -528,13 +528,23 @@ def nombre_publico(nombre: str | None, fuente: dict | None = None) -> str:
 
 
 def listas_por_medio(entradas: dict) -> list[dict]:
-    """X28: de «disco → listas en las que sale» a «lista → discos»: [{"n": nombre, "d": [[artista, título], …]}], las más largas primero."""
-    por = {}
+    """X28: de «disco → listas en las que sale» a «lista → discos»: [{"n": nombre, "d": [[artista, título], …]}], las más largas primero.
+    N4.7: si la fuente da el puesto de todos sus discos, la lista sale en ese orden y lleva "o": 1 (los números son reales);
+    si no, sale por orden alfabético y sin numerar."""
+    por, puestos = {}, {}
     for e in entradas.values():
         for nombre in e.get("listas", []):
             por.setdefault(nombre, []).append([e["artista"], e["titulo"]])
-    return [{"n": n, "d": sorted(ds, key=lambda x: (x[0].lower(), x[1].lower()))}
-            for n, ds in sorted(por.items(), key=lambda kv: (-len(kv[1]), kv[0].lower()))]
+            puestos.setdefault(nombre, []).append((e.get("puestos") or {}).get(nombre))
+    salida = []
+    for n, ds in sorted(por.items(), key=lambda kv: (-len(kv[1]), kv[0].lower())):
+        con_puesto = all(p is not None for p in puestos[n])
+        if con_puesto:
+            ds = [d for _, d in sorted(zip(puestos[n], ds), key=lambda x: x[0])]
+            salida.append({"n": n, "o": 1, "d": ds})
+        else:
+            salida.append({"n": n, "d": sorted(ds, key=lambda x: (x[0].lower(), x[1].lower()))})
+    return salida
 
 
 def puntuacion(notas: list[float], n_listas: int, n_resenas: int, n_fuentes: int, destacado: bool,

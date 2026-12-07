@@ -286,5 +286,9 @@
   "ficha.mi_servicio": "Mi servicio de escucha",
   "ficha.sin_servicio": "Sin elegir",
   "ficha.escuchar_en": "Escuchar en {servicio}",
-  "ficha.cancion_en": "Buscar «{titulo}» en {servicio}"
+  "ficha.cancion_en": "Buscar «{titulo}» en {servicio}",
+  "semana.nav": "Cambiar de semana",
+  "semana.anterior": "Semana anterior",
+  "semana.siguiente": "Semana siguiente",
+  "semana.de": "Semana del {fecha}"
 }
