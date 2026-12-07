@@ -1016,14 +1016,23 @@ function seccionTalDia() {
 function seccionListasAnuales() {
   const n = DATOS.mejores?.[estado.anio]?.n_listas;
   if (!n) return "";
-  return `<section class="bloque" data-seccion="listas-anuales"><h2><span>${t("listas.titulo", { anio: String(estado.anio) })}</span><span>${n}</span></h2>
-    <p class="aviso">${t("listas.aviso")}</p>
+  // N4.19: pestañas con cada año que tiene listas; cambiar de pestaña cambia las listas que se enseñan
+  const anios = Object.entries(DATOS.mejores || {}).filter(([, v]) => v.n_listas).map(([a]) => a).sort().reverse();
+  const pestanas = anios.length > 1 ? `<div class="pestanas-listas" role="tablist" aria-label="${t("listas.anios")}">${anios.map(a =>
+    `<button role="tab" data-anio-listas="${a}" aria-selected="${a === String(estado.anio)}">${a}</button>`).join("")}</div>` : "";
+  return `<section class="bloque" data-seccion="listas-anuales"><h2><span class="lista-titulo">${t("listas.titulo", { anio: String(estado.anio) })}</span><span class="lista-n">${n}</span></h2>
+    ${pestanas}<p class="aviso">${t("listas.aviso")}</p>
     <button class="mas" id="verListas" data-anio="${esc(estado.anio)}">${t("listas.ver", { n })}</button><div id="listasAnuales"></div></section>`;
 }
 async function mostrarListasAnuales(anio) {
   const caja = $("#listasAnuales"); if (!caja) return;
+  const sec = caja.closest("section"), n = DATOS.mejores?.[anio]?.n_listas || "";
   $("#verListas").hidden = true; caja.innerHTML = `<p class="estado">${t("estado.cargando")}</p>`;
+  sec.querySelectorAll("[data-anio-listas]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.anioListas === String(anio))));
+  $(".lista-titulo", sec).textContent = t("listas.titulo", { anio: String(anio) }); $(".lista-n", sec).textContent = n;
+  sec.dataset.anioMostrado = anio;
   const ls = await fetch(`data/listas/${anio}.json`).then(r => r.ok ? r.json() : []).catch(() => []);
+  if (sec.dataset.anioMostrado !== String(anio)) return;       // se pulsó otro año mientras llegaba este
   caja.innerHTML = ls.map(l => `<details class="lista-anual"><summary><b>${esc(l.n)}</b> <span>${t("discos.n", { n: l.d.length })}</span></summary>
     <${l.o ? "ol" : "ul class=\"sin-numero\""}>${l.d.map(([a, ti]) => `<li><button class="enlace-filtro" data-buscar="${esc(a + " " + ti)}">${esc(a)}</button> – ${esc(ti)}</li>`).join("")}</${l.o ? "ol" : "ul"}></details>`).join("")
     || `<p class="estado">${t("estado.sin_resultados")}</p>`;
@@ -1698,6 +1707,7 @@ function eventos() {
   // el año de «Lo mejor» está en su propia cabecera (W9)
   $("#contenido").addEventListener("click", e => {          // X28: desplegar las listas de fin de año
     const b = e.target.closest("#verListas"); if (b) mostrarListasAnuales(b.dataset.anio);
+    const tp = e.target.closest("[data-anio-listas]"); if (tp) mostrarListasAnuales(tp.dataset.anioListas);
     const q = e.target.closest("[data-buscar]"); if (q) { estado.q = q.dataset.buscar; $("#q").value = estado.q; estado.orden = "fecha"; estado.desde = ""; estado.hasta = ""; estado.tandas = 1; actualizar(); }
   });
   $("#contenido").addEventListener("change", e => { if (e.target.id === "anio") { estado.anio = e.target.value; actualizar(); } });

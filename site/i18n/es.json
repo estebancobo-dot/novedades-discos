@@ -110,6 +110,7 @@
   "mejores.orden": "Orden: nota media de las reseñas (con pocas reseñas cuenta menos), listas de fin de año, número de reseñas y de fuentes.",
   "listas.titulo": "Listas de fin de año de {anio}",
   "listas.aviso": "Cada lista de la prensa y los blogs, con los discos que incluye (en orden alfabético: no guardamos el puesto de cada disco).",
+  "listas.anios": "Año de las listas",
   "listas.ver": "Ver las {n} listas",
   "mejores.listas": "Según las listas de fin de año de la prensa especializada (más arriba, en más listas).",
   "fecha.aprox": "{mes} (aprox.)",

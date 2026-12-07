@@ -1828,6 +1828,26 @@ for (const ancho of [360, 412, 768, 1280]) {
   comprobar(!x.amp && x.ficha, `la X cierra la portada ampliada y deja la ficha abierta (${JSON.stringify(x)})`, 'N4.15');
   await ctx.close();
 }
+// N4.19: pestañas de año en las listas de fin de año: cambiar de año cambia las listas
+{
+  const ctx = await navegador.newContext({ viewport: { width: 1280, height: 900 }, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 60000 });
+  await p.waitForTimeout(800);
+  await p.evaluate(() => { irSeccion('mejor'); estado.anio = '2026'; actualizar(); });
+  await p.waitForSelector('[data-seccion="listas-anuales"] .pestanas-listas', { timeout: 15000 });
+  await p.click('#verListas'); await p.waitForSelector('#listasAnuales .lista-anual', { timeout: 15000 });
+  const nombres = () => p.evaluate(() => [...document.querySelectorAll('#listasAnuales .lista-anual summary b')].map(b => b.textContent).slice(0, 5).join('|'));
+  const antes = await nombres(), tit0 = await p.textContent('[data-seccion="listas-anuales"] .lista-titulo');
+  await p.click('[data-anio-listas="2025"]'); await p.waitForFunction(a => document.querySelector('#listasAnuales .lista-anual summary b')?.textContent && [...document.querySelectorAll('#listasAnuales .lista-anual summary b')].slice(0, 5).map(b => b.textContent).join('|') !== a, antes, { timeout: 15000 }).catch(() => {});
+  const despues = await nombres();
+  const r = await p.evaluate(() => ({ tit: document.querySelector('[data-seccion="listas-anuales"] .lista-titulo').textContent, n: document.querySelector('[data-seccion="listas-anuales"] .lista-n').textContent,
+    sel: document.querySelector('[data-anio-listas="2025"]').getAttribute('aria-selected'), sel26: document.querySelector('[data-anio-listas="2026"]').getAttribute('aria-selected') }));
+  comprobar(r.sel === 'true' && r.sel26 === 'false' && /2025/.test(r.tit) && /2026/.test(tit0) && despues && despues !== antes && r.n === String(await p.evaluate(() => DATOS.mejores['2025'].n_listas)),
+    `listas de fin de año: pestaña de año cambia título (${tit0} → ${r.tit}), cuenta (${r.n}) y listas (${antes.slice(0, 30)} → ${despues.slice(0, 30)})`, 'N4.19');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta

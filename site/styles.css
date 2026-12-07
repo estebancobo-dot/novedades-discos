@@ -759,3 +759,8 @@ dialog#ficha:focus, dialog#ficha:focus:not(:focus-visible), dialog#ficha :focus:
 dialog#ficha .ampliada { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: rgb(0 0 0 / .92); cursor: zoom-out; }
 dialog#ficha .ampliada img { max-width: 100vw; max-height: 100dvh; width: auto; height: auto; object-fit: contain; display: block; }
 dialog#ficha .ampliada .amp-x { position: absolute; top: 8px; right: 8px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgb(255 255 255 / .16); color: #fff; font-size: 30px; line-height: 1; cursor: pointer; }
+
+/* N4.19: pestañas de año en las listas de fin de año */
+.pestanas-listas { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 10px; }
+.pestanas-listas button { min-height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid var(--linea); background: none; color: var(--tinta); font: inherit; cursor: pointer; }
+.pestanas-listas button[aria-selected="true"] { background: var(--tinta); color: var(--fondo, #fff); border-color: var(--tinta); }
