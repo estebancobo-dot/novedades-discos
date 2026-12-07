@@ -774,3 +774,11 @@ dialog#ficha .ampliada .amp-x { position: absolute; top: 8px; right: 8px; width:
 .lista-anual summary .logo-medio { flex: none; width: 28px; height: 28px; border-radius: 50%; display: inline-grid; place-items: center; font: 700 11px/1 system-ui, sans-serif;
   letter-spacing: .02em; color: #fff; background: hsl(var(--h) 45% 38%); white-space: normal; }
 .lista-anual summary b { flex: 1; min-width: 0; }
+
+/* resumen de la ficha del artista (7-dic, mensaje 197) */
+.a-resumen { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 16px; margin: 14px 0 6px; padding: 12px 0; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+.a-resumen div { min-width: 0; }
+.a-resumen dt { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-suave); }
+.a-resumen dd { margin: 2px 0 0; font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+.a-resumen dd small { display: block; font-weight: 400; font-size: 12px; color: var(--tinta-suave); }
+@media (min-width: 760px) { .a-resumen { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); } }
