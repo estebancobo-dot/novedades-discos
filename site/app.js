@@ -548,10 +548,10 @@ function pintar() {
     // Con un filtro o una búsqueda: una sola lista de resultados, los más conocidos primero (no agrupada por semanas,
     // que enseñaba «La semana pasada · 2 discos» aunque el botón dijera «Ver 187»)
     // N8.1 (7-dic): sin texto de búsqueda y ordenado por fecha (un año, «Todas las fechas», un género…): los meses van de
-    // más reciente a más antiguo, cada uno con su cabecera, y dentro de cada mes los más conocidos primero. Con texto
+    // más reciente a más antiguo (lo que aún no ha salido, al final), cada uno con su cabecera, y dentro de cada mes los más conocidos primero. Con texto
     // de búsqueda manda lo que más se parece (los más conocidos primero), como antes.
     const porMeses = !estado.q && estado.orden === "fecha";
-    const orden = porMeses ? [...lista].sort((a, b) => b.fecha.localeCompare(a.fecha)) : ordenFama([...lista]);
+    const orden = porMeses ? [...lista].sort((a, b) => ((a.fecha > HOY) - (b.fecha > HOY)) || (a.fecha > HOY ? a.fecha.localeCompare(b.fecha) : b.fecha.localeCompare(a.fecha)))   // ya salidos, del más reciente al más antiguo; los próximos al final, por orden de salida : ordenFama([...lista]);
     const vis = orden.slice(0, estado.tandas * DISCOS_POR_TANDA);
     let cuerpo;
     if (porMeses) {
