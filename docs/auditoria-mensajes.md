@@ -5,10 +5,10 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Evidencia | Peticiones |
 |---|---:|
 | 🟢 navegador | 18 |
-| 🟡 solo datos | 67 |
+| 🟡 solo datos | 68 |
 | 🟠 sin prueba | 0 |
 | ⏳ pendiente del plan | 7 |
-| 🔴 falla | 10 |
+| 🔴 falla | 9 |
 | ⛔ rechazada por una regla tuya | 1 |
 
 ## Peticiones por revisar (naranja y rojo)
@@ -27,11 +27,8 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
   - R44 · perdidos_reportados: aviso
 - **Q052** (mensaje 57): Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas)
   - P4 · descartes_con_resenas: aviso
-  - R13 · acuerdo_wikipedia: sin_datos
 - **Q053** (mensaje 59): Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada
   - P4 · descartes_con_resenas: aviso
-- **Q058** (mensaje 76): Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20)
-  - R13 · acuerdo_wikipedia: sin_datos
 - **Q061** (mensaje 80): ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensifier (80–82)
   - R44 · perdidos_reportados: aviso
 
@@ -96,7 +93,7 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q055 | 67 | Lo valoras tú contra los requisitos, no yo | 🟡 solo datos | K1 |
 | Q056 | 73 | Mejoras de usabilidad en todas las secciones (listados, velocidad, filtros, detalles) y todos los requisitos e | 🟢 navegador | U1, U2, U3, U4, U5, U6, U7, U8, U9, U10 |
 | Q057 | 74 | Todos los años y meses en los filtros y filtros rápidos de fechas | 🟢 navegador | E11, E12 |
-| Q058 | 76 | Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) | 🔴 falla | R13 |
+| Q058 | 76 | Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) | 🟡 solo datos | R13 |
 | Q059 | 76 | Enlace a Tidal (¿fijo o búsqueda?) | 🟢 navegador | C8 |
 | Q060 | 77 | Enlace de cada canción | 🟢 navegador | C21 |
 | Q061 | 80 (+81,82) | ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensi | 🔴 falla | R44, P3, R16 |
