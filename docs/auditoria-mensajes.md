@@ -7,7 +7,7 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | 🟢 navegador | 18 |
 | 🟡 solo datos | 67 |
 | 🟠 sin prueba | 0 |
-| ⏳ pendiente del plan | 6 |
+| ⏳ pendiente del plan | 7 |
 | 🔴 falla | 10 |
 | ⛔ rechazada por una regla tuya | 1 |
 
@@ -141,7 +141,8 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q100 | 159 | Que el listado de tareas esté en orden y completo (una sola lista ordenada de lo que falta) | ⏳ pendiente del plan | N7 |
 | Q101 | 160 | Queja grave: cerca de 3 semanas sin producto cerrado ni horizonte; duda de que el plan tenga todo y de cómo se | ⏳ pendiente del plan | N7 |
 | Q102 | 161 | Que una subida por mejora de la web no lance todo entero ni espere a la carga de datos (decenas de tareas de l | ⏳ pendiente del plan | R31, N7 |
+| Q103 | 164 | No decir que la web funciona sin revisarla: contar tareas de web frente a backend; arreglar el listado de todo | ⏳ pendiente del plan | R31, N7 |
 
-## Mensajes que no piden nada (67)
+## Mensajes que no piden nada (69)
 
-5, 7, 12, 18, 19, 20, 21, 28, 35, 37, 38, 39, 40, 41, 50, 60, 61, 64, 65, 66, 68, 69, 70, 71, 72, 75, 78, 79, 84, 87, 89, 94, 96, 98, 99, 100, 101, 104, 106, 108, 110, 111, 112, 113, 114, 115, 116, 118, 119, 120, 121, 125, 126, 127, 128, 129, 130, 137, 140, 149, 150, 151, 152, 153, 155, 157, 158
+5, 7, 12, 162, 163, 18, 19, 20, 21, 28, 35, 37, 38, 39, 40, 41, 50, 60, 61, 64, 65, 66, 68, 69, 70, 71, 72, 75, 78, 79, 84, 87, 89, 94, 96, 98, 99, 100, 101, 104, 106, 108, 110, 111, 112, 113, 114, 115, 116, 118, 119, 120, 121, 125, 126, 127, 128, 129, 130, 137, 140, 149, 150, 151, 152, 153, 155, 157, 158

@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**76 tareas** · pendientes 29 · en curso 3 · hechas 44
+**78 tareas** · pendientes 31 · en curso 3 · hechas 44
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -10,37 +10,39 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | Nº | Tarea | Qué | Estado | Para cerrar |
 |---|---|---|---|---|
 | 1 | N0.13 | Tras cargar 2025: discos con reseña por mes por debajo del 50 % de su media (resenas_por_mes); decidir si es falta de fuentes en 2025 o fallo | en_curso | **sí** |
-| 2 | N1.1 | Crear la rama `datos` con el estado actual de los datos generados | pendiente | **sí** |
-| 3 | N1.2 | La recogida guarda SOLO en `datos` (GIT_RUTAS y push) | pendiente | **sí** |
-| 4 | N1.3 | Mover a `datos` lo que escribe la máquina: docs/estado.md, validacion.md, informe.md, auditoria-mensajes.md, data/validacion*.json | pendiente | **sí** |
-| 5 | N1.7 | publicar-rama.yml solo para código y sin empujar a la rama de trabajo (evita el choque) | pendiente | **sí** |
-| 6 | N1.8 | Datos de ejemplo para las pruebas del navegador (≈200 discos) guardados con el código | pendiente | **sí** |
-| 7 | N1.9 | Comprobación automática: un commit de código no toca datos generados y al revés | pendiente | **sí** |
-| 8 | N1.10 | Prueba de humo real: recogida incremental en marcha + cambio de interfaz publicado a la vez | pendiente | **sí** |
-| 9 | N1.11 | Documentar la arquitectura nueva en lenguaje sencillo y actualizar relevo y CLAUDE.md | pendiente | **sí** |
-| 10 | N0.4 | R13: clasificación correcta con datos suficientes (acuerdo con Wikipedia) | pendiente | **sí** |
-| 11 | N0.10 | 535 discos «Sin subgénero»: bajar con reglas de la taxonomía (sin crear subgéneros) | pendiente | **sí** |
-| 12 | N0.7 | Q039/Q069: listas del usuario (yearendlists) tenidas en cuenta, comprobado en la web | pendiente | **sí** |
-| 13 | N3.3 | Copiar a `site/img` las ~237 portadas que aún vienen de fuera | pendiente | **sí** |
-| 14 | N3.4 | 262 discos sin portada: buscar en Deezer, iTunes y Cover Art Archive (solo fuentes ya permitidas) | pendiente | **sí** |
-| 15 | N3.7 | Lighthouse móvil ≥ 90 se mantiene | pendiente | **sí** |
-| 16 | N7.1 | Pruebas inestables (X25, X26) más robustas en GitHub: esperas por estado, no por tiempo | en_curso | **sí** |
-| 17 | N0.6 | F5 orden ponderado por nº de reseñas sin prueba en navegador | pendiente | después |
-| 18 | N0.8 | Americana UK y Louder Than War bloqueadas: buscar fuente alternativa legal (sin saltar bloqueos) | pendiente | después |
-| 19 | N4.22 | Marcar `con_puesto: true` en las fuentes de listas anuales que de verdad vienen ordenadas (Top 50, Forty Best, Roots Music Report…) tras comprobar el orden de su página, y relanzar solo esas fuentes | pendiente | después |
-| 20 | N4.7 | Guardar el puesto de cada disco en cada lista anual (hoy sale alfabético) | en_curso | después |
-| 21 | N4.1 | Campo `tipo` fiable por disco (álbum, EP, single, directo, recopilatorio) en los datos | pendiente | después |
-| 22 | N4.11 | Distintivo de disco destacado por la crítica y botón «solo destacados» (AllMusic Editors' Choice, RYM destacadas) | pendiente | después |
-| 23 | N4.12 | Ficha de artista: país, años activos, miembros y estilos con datos de fuentes abiertas (sin copiar biografías) | pendiente | después |
-| 24 | N4.13 | Ficha de disco: duración total, formato y duración por tema con datos abiertos | pendiente | después |
-| 25 | N4.14 | Mejores canciones del año y agregado de todas las listas anuales | pendiente | después |
-| 26 | N4.15 | Ampliar la portada a pantalla completa al tocarla | pendiente | después |
-| 27 | N4.17 | Discografía: sección «aparece en» y orden por popularidad | pendiente | después |
-| 28 | N4.18 | Etiquetas libres de los medios en la ficha (solo las ya recogidas) | pendiente | después |
-| 29 | N4.19 | Pestañas de año/década en las listas anuales y «muy esperados» | pendiente | después |
-| 30 | N4.20 | Logo de cada medio en las listas anuales | pendiente | después |
-| 31 | N4.21 | Cifras de la base en la portada (nº de discos, medios, listas) | pendiente | después |
-| 32 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | pendiente | después |
+| 2 | N8.1 | Lista de todos los discos de un periodo (año, 30 días, «todo») con o sin género: hoy sale por fama, sin orden por fecha ni separación; debe salir ordenada por fecha y separada por mes (o día) | pendiente | **sí** |
+| 3 | N1.1 | Crear la rama `datos` con el estado actual de los datos generados | pendiente | **sí** |
+| 4 | N1.2 | La recogida guarda SOLO en `datos` (GIT_RUTAS y push) | pendiente | **sí** |
+| 5 | N1.3 | Mover a `datos` lo que escribe la máquina: docs/estado.md, validacion.md, informe.md, auditoria-mensajes.md, data/validacion*.json | pendiente | **sí** |
+| 6 | N1.7 | publicar-rama.yml solo para código y sin empujar a la rama de trabajo (evita el choque) | pendiente | **sí** |
+| 7 | N1.8 | Datos de ejemplo para las pruebas del navegador (≈200 discos) guardados con el código | pendiente | **sí** |
+| 8 | N1.9 | Comprobación automática: un commit de código no toca datos generados y al revés | pendiente | **sí** |
+| 9 | N1.10 | Prueba de humo real: recogida incremental en marcha + cambio de interfaz publicado a la vez | pendiente | **sí** |
+| 10 | N1.11 | Documentar la arquitectura nueva en lenguaje sencillo y actualizar relevo y CLAUDE.md | pendiente | **sí** |
+| 11 | N0.4 | R13: clasificación correcta con datos suficientes (acuerdo con Wikipedia) | pendiente | **sí** |
+| 12 | N0.10 | 535 discos «Sin subgénero»: bajar con reglas de la taxonomía (sin crear subgéneros) | pendiente | **sí** |
+| 13 | N8.2 | Revisión a fondo de TODA la web pantalla por pantalla (inicio, listas, filtros, fichas, géneros, mejores, próximos, mi música, buscador, inglés, móvil) y apuntar cada fallo como tarea; el resultado se guarda como dato y se comprueba cada semana | pendiente | **sí** |
+| 14 | N0.7 | Q039/Q069: listas del usuario (yearendlists) tenidas en cuenta, comprobado en la web | pendiente | **sí** |
+| 15 | N3.3 | Copiar a `site/img` las ~237 portadas que aún vienen de fuera | pendiente | **sí** |
+| 16 | N3.4 | 262 discos sin portada: buscar en Deezer, iTunes y Cover Art Archive (solo fuentes ya permitidas) | pendiente | **sí** |
+| 17 | N3.7 | Lighthouse móvil ≥ 90 se mantiene | pendiente | **sí** |
+| 18 | N7.1 | Pruebas inestables (X25, X26) más robustas en GitHub: esperas por estado, no por tiempo | en_curso | **sí** |
+| 19 | N0.6 | F5 orden ponderado por nº de reseñas sin prueba en navegador | pendiente | después |
+| 20 | N0.8 | Americana UK y Louder Than War bloqueadas: buscar fuente alternativa legal (sin saltar bloqueos) | pendiente | después |
+| 21 | N4.22 | Marcar `con_puesto: true` en las fuentes de listas anuales que de verdad vienen ordenadas (Top 50, Forty Best, Roots Music Report…) tras comprobar el orden de su página, y relanzar solo esas fuentes | pendiente | después |
+| 22 | N4.7 | Guardar el puesto de cada disco en cada lista anual (hoy sale alfabético) | en_curso | después |
+| 23 | N4.1 | Campo `tipo` fiable por disco (álbum, EP, single, directo, recopilatorio) en los datos | pendiente | después |
+| 24 | N4.11 | Distintivo de disco destacado por la crítica y botón «solo destacados» (AllMusic Editors' Choice, RYM destacadas) | pendiente | después |
+| 25 | N4.12 | Ficha de artista: país, años activos, miembros y estilos con datos de fuentes abiertas (sin copiar biografías) | pendiente | después |
+| 26 | N4.13 | Ficha de disco: duración total, formato y duración por tema con datos abiertos | pendiente | después |
+| 27 | N4.14 | Mejores canciones del año y agregado de todas las listas anuales | pendiente | después |
+| 28 | N4.15 | Ampliar la portada a pantalla completa al tocarla | pendiente | después |
+| 29 | N4.17 | Discografía: sección «aparece en» y orden por popularidad | pendiente | después |
+| 30 | N4.18 | Etiquetas libres de los medios en la ficha (solo las ya recogidas) | pendiente | después |
+| 31 | N4.19 | Pestañas de año/década en las listas anuales y «muy esperados» | pendiente | después |
+| 32 | N4.20 | Logo de cada medio en las listas anuales | pendiente | después |
+| 33 | N4.21 | Cifras de la base en la portada (nº de discos, medios, listas) | pendiente | después |
+| 34 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | pendiente | después |
 
 # Todas las tareas, por grupo
 
@@ -180,3 +182,10 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N0.11 | Tras cargar 2025: quitar los 2 duplicados (Hayward x Dälek; WheelOfTime – Asymmetry con fechas 2025-11-12 y 2026-08-30) | scraper/consolidar.py | comprobación duplicados en verde | hecha |
 | N0.12 | Tras cargar 2025: coherencia fuente/subgénero al 88,6 % (mínimo 90 %): revisar las reglas de las fuentes de country/metal con discos de otros géneros | data/fuentes.yaml, data/mapeo_etiquetas.csv | comprobación coherencia_fuentes ≥ 90 % | hecha |
 | N0.13 | Tras cargar 2025: discos con reseña por mes por debajo del 50 % de su media (resenas_por_mes); decidir si es falta de fuentes en 2025 o fallo | data/config.yaml | comprobación resenas_por_mes en verde o excepción documentada | en_curso |
+
+## N8
+
+| Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
+|---|---|---|---|---|
+| N8.1 | Lista de todos los discos de un periodo (año, 30 días, «todo») con o sin género: hoy sale por fama, sin orden por fecha ni separación; debe salir ordenada por fecha y separada por mes (o día) | site/app.js, site/styles.css | prueba web: con periodo «Todo» y con un año, las fechas bajan sin saltos y hay cabeceras por mes; sin y con filtro de género | pendiente |
+| N8.2 | Revisión a fondo de TODA la web pantalla por pantalla (inicio, listas, filtros, fichas, géneros, mejores, próximos, mi música, buscador, inglés, móvil) y apuntar cada fallo como tarea; el resultado se guarda como dato y se comprueba cada semana | data/revision_web.csv, tests/e2e/web.mjs | data/revision_web.csv con una fila por pantalla (ok/fallo → tarea) y test que falla si una pantalla no tiene fila | pendiente |
