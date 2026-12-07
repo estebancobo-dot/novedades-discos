@@ -4,7 +4,7 @@
   "fallo": 10,
   "navegador": 18,
   "rechazada": 1,
-  "pendiente": 3
+  "pendiente": 7
  },
  "peticiones": [
   {
@@ -1625,6 +1625,62 @@
    "nivel": "pendiente",
    "detalle": [
     "N4 · paso del plan todavía sin hacer (data/plan_cierre.yaml)",
+    "N7 · paso del plan todavía sin hacer (data/plan_cierre.yaml)"
+   ]
+  },
+  {
+   "id": "Q100",
+   "mensaje": 159,
+   "tambien": [],
+   "pide": "Que el listado de tareas esté en orden y completo (una sola lista ordenada de lo que falta)",
+   "requisitos": [
+    "N7"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "N7 · paso del plan todavía sin hacer (data/plan_cierre.yaml)"
+   ]
+  },
+  {
+   "id": "Q101",
+   "mensaje": 160,
+   "tambien": [],
+   "pide": "Queja grave: cerca de 3 semanas sin producto cerrado ni horizonte; duda de que el plan tenga todo y de cómo se gestiona el proyecto. Pide un cierre claro (qué es «cerrado», qué falta, cuándo)",
+   "requisitos": [
+    "N7"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "N7 · paso del plan todavía sin hacer (data/plan_cierre.yaml)"
+   ]
+  },
+  {
+   "id": "Q102",
+   "mensaje": 161,
+   "tambien": [],
+   "pide": "Que una subida por mejora de la web no lance todo entero ni espere a la carga de datos (decenas de tareas de la web bloqueadas por eso); abordarlo antes de seguir",
+   "requisitos": [
+    "R31",
+    "N7"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "R31 · web_publicada: ok (datos)",
+    "N7 · paso del plan todavía sin hacer (data/plan_cierre.yaml)"
+   ]
+  },
+  {
+   "id": "Q103",
+   "mensaje": 164,
+   "tambien": [],
+   "pide": "No decir que la web funciona sin revisarla: contar tareas de web frente a backend; arreglar el listado de todos los discos del año (sin orden ni separación) y revisar la web a fondo apuntando cada fallo",
+   "requisitos": [
+    "R31",
+    "N7"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "R31 · web_publicada: ok (datos)",
     "N7 · paso del plan todavía sin hacer (data/plan_cierre.yaml)"
    ]
   }

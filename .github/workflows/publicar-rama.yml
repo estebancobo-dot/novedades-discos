@@ -70,7 +70,13 @@ jobs:
       - name: Fusionar a main y publicar la web
         if: steps.previo.outputs.listo == 'si'
         run: |
-          git push -q origin "HEAD:$RAMA"
+          # si la rama avanzó mientras tanto (una carga guardando datos, un commit de la sesión), se trae y se reintenta
+          for i in 1 2 3 4; do
+            git push -q origin "HEAD:$RAMA" && break
+            [ "$i" = 4 ] && { echo "::error::no se pudo subir la rama tras 4 intentos"; exit 1; }
+            git fetch -q origin "$RAMA" && git merge -q --no-edit FETCH_HEAD || { echo "::error::conflicto al traer la rama"; exit 1; }
+            sleep $((i * 5))
+          done
           n=$(gh api "repos/$GITHUB_REPOSITORY/pulls?head=${GITHUB_REPOSITORY_OWNER}:$RAMA&state=open" --jq '.[0].number // empty')
           if [ -z "$n" ]; then
             n=$(gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="Publicación automática de $RAMA" -f head="$RAMA" -f base=main \
@@ -83,4 +89,4 @@ jobs:
             gh api "repos/$GITHUB_REPOSITORY/merges" -f base=main -f head="$RAMA" -f commit_message="Publicación automática de $RAMA"
           fi
           # una fusión hecha con el token de la Action no lanza otros workflows: se pide la publicación a mano
-          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/semanal.yml/dispatches" -f ref=main -f 'inputs[modo]=publicar'
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/publicar.yml/dispatches" -f ref=main

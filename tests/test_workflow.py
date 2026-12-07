@@ -18,3 +18,35 @@ def test_la_recogida_se_para_sola_antes_del_limite_del_trabajo():
     # y la memoria de páginas se guarda siempre, también si algo falla
     guardar = [p for p in wf["jobs"]["datos"]["steps"] if str(p.get("uses", "")).startswith("actions/cache/save")]
     assert guardar and guardar[0].get("if") == "always()"
+
+
+# ---- N1.4–N1.6 (7-dic-2026): publicar la web no espera a las cargas de datos ----
+def _wf(nombre):
+    import yaml
+    return yaml.safe_load(open(os.path.join(RAIZ, ".github/workflows", nombre), encoding="utf-8").read())
+
+
+def test_publicar_tiene_su_propia_cola_distinta_de_la_de_datos():
+    pub, sem = _wf("publicar.yml"), _wf("semanal.yml")
+    assert pub["concurrency"]["group"] == "publicar"
+    assert sem["concurrency"]["group"] == "datos" and pub["concurrency"]["group"] != sem["concurrency"]["group"]
+
+
+def test_la_semanal_ya_no_despliega_ni_se_lanza_por_cambios_de_la_web():
+    texto = open(os.path.join(RAIZ, ".github/workflows/semanal.yml"), encoding="utf-8").read()
+    sem = _wf("semanal.yml")
+    assert "deploy-pages" not in texto and "upload-pages-artifact" not in texto
+    assert "push" not in sem[True] and set(sem["jobs"]) == {"datos"}
+
+
+def test_publicar_se_lanza_con_cambios_de_la_web_a_mano_y_desde_publicar_rama():
+    pub = _wf("publicar.yml")
+    assert pub[True]["push"]["paths"] == ["site/**"] and "workflow_dispatch" in pub[True]
+    rama = open(os.path.join(RAIZ, ".github/workflows/publicar-rama.yml"), encoding="utf-8").read()
+    assert "workflows/publicar.yml/dispatches" in rama and "semanal.yml/dispatches" not in rama
+    assert "publicar.yml/dispatches" in open(os.path.join(RAIZ, ".github/workflows/semanal.yml"), encoding="utf-8").read()
+
+
+def test_publicar_rama_reintenta_si_la_rama_avanzo():
+    t = open(os.path.join(RAIZ, ".github/workflows/publicar-rama.yml"), encoding="utf-8").read()
+    assert "for i in 1 2 3 4" in t and 'git push -q origin "HEAD:$RAMA" && break' in t
