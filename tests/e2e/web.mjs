@@ -266,6 +266,8 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
 
   // ficha (se abre de forma asíncrona: espera a que esté abierta y con sus detalles). Un disco con nota: las
   // comprobaciones de la nota grande (C4, C15) necesitan reseñas con nota (el primero de la semana puede no tenerlas)
+  // (N8.1: la lista de un filtro va por fecha y lo más reciente aún no tiene notas: se pide «Ver más» hasta que haya una)
+  for (let i = 0; i < 12 && (await p.locator('.tarjeta[data-nota]').count()) === 0; i++) { await p.locator('#mas').click().catch(() => {}); await p.waitForTimeout(500); }
   await p.locator('.tarjeta[data-nota]').first().click();
   await p.locator('dialog#ficha[open] h3').first().waitFor({ timeout: 10000 }).catch(() => {});
   comprobar(await p.locator('dialog#ficha[open]').count() === 1, 'abre la ficha');
@@ -1636,6 +1638,23 @@ for (const ancho of [360, 412, 768, 1280]) {
   await p.click('button[data-semana][aria-label="Semana siguiente"]'); await p.waitForTimeout(400);
   const t2 = await p.locator('.semana-txt').textContent();
   comprobar(sinSig && conSig && t0 !== t1 && t2 === t0, `flechas de semana: «${t0}» → «${t1}» → «${t2}» (siguiente desactivada en la actual: ${sinSig})`, 'X57');
+  await ctx.close();
+}
+// N8.1 (7-dic): lista larga de resultados (todas las fechas, con y sin género): ordenada por fecha y separada por meses
+{
+  const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES' });
+  const p = await ctx.newPage();
+  for (const [nombre, url] of [['todas las fechas', '?desde=2000-01-01'], ['todas las fechas con género', '?familia=country&desde=2000-01-01']]) {
+    await p.goto(BASE + url, { waitUntil: 'domcontentloaded' });
+    await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('.tarjeta'), null, { timeout: 30000 });
+    await p.waitForTimeout(400);
+    const r = await p.evaluate(() => {
+      const ms = [...document.querySelectorAll('[data-seccion="resultados"] .mes-grupo')].map(h => h.dataset.mes);
+      const hoy = new Date().toISOString().slice(0, 7), ya = ms.filter(m => m <= hoy), prox = ms.filter(m => m > hoy);
+      return { ms, orden: ya.every((m, i) => i === 0 || ya[i - 1] > m) && prox.every((m, i) => i === 0 || prox[i - 1] < m) && ms.join() === ya.concat(prox).join(), unicos: new Set(ms).size === ms.length };
+    });
+    comprobar(r.ms.length >= 1 && r.orden && r.unicos, `N8.1 ${nombre}: meses ya salidos de más reciente a más antiguo, los próximos al final, cada mes una vez (${r.ms.slice(0, 4).join(', ')}…)`, 'N8.1');
+  }
   await ctx.close();
 }
 // X37 (N4.8): en «Lo mejor» el filtro de género reduce la lista y todas las filas son de ese género; el mes y la semana también
