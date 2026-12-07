@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**82 tareas** · pendientes 21 · en curso 2 · hechas 59
+**82 tareas** · pendientes 20 · en curso 2 · hechas 60
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -17,21 +17,20 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 6 | N3.4 | 262 discos sin portada: buscar en Deezer, iTunes y Cover Art Archive (solo fuentes ya permitidas) | pendiente | **sí** |
 | 7 | N3.7 | Lighthouse móvil ≥ 90 se mantiene | pendiente | **sí** |
 | 8 | N7.1 | Pruebas inestables (X25, X26) más robustas en GitHub: esperas por estado, no por tiempo | en_curso | **sí** |
-| 9 | N0.6 | F5 orden ponderado por nº de reseñas sin prueba en navegador | pendiente | después |
-| 10 | N0.8 | Americana UK y Louder Than War bloqueadas: buscar fuente alternativa legal (sin saltar bloqueos) | pendiente | después |
-| 11 | N4.22 | Marcar `con_puesto: true` en las fuentes de listas anuales que de verdad vienen ordenadas (Top 50, Forty Best, Roots Music Report…) tras comprobar el orden de su página, y relanzar solo esas fuentes | pendiente | después |
-| 12 | N4.7 | Guardar el puesto de cada disco en cada lista anual (hoy sale alfabético) | en_curso | después |
-| 13 | N4.1 | Campo `tipo` fiable por disco (álbum, EP, single, directo, recopilatorio) en los datos | pendiente | después |
-| 14 | N4.11 | Distintivo de disco destacado por la crítica y botón «solo destacados» (AllMusic Editors' Choice, RYM destacadas) | pendiente | después |
-| 15 | N4.12 | Ficha de artista: país, años activos, miembros y estilos con datos de fuentes abiertas (sin copiar biografías) | pendiente | después |
-| 16 | N4.13 | Ficha de disco: duración total, formato y duración por tema con datos abiertos | pendiente | después |
-| 17 | N4.14 | Mejores canciones del año y agregado de todas las listas anuales | pendiente | después |
-| 18 | N4.15 | Ampliar la portada a pantalla completa al tocarla | pendiente | después |
-| 19 | N4.17 | Discografía: sección «aparece en» y orden por popularidad | pendiente | después |
-| 20 | N4.18 | Etiquetas libres de los medios en la ficha (solo las ya recogidas) | pendiente | después |
-| 21 | N4.19 | Pestañas de año/década en las listas anuales y «muy esperados» | pendiente | después |
-| 22 | N4.20 | Logo de cada medio en las listas anuales | pendiente | después |
-| 23 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | pendiente | después |
+| 9 | N0.8 | Americana UK y Louder Than War bloqueadas: buscar fuente alternativa legal (sin saltar bloqueos) | pendiente | después |
+| 10 | N4.22 | Marcar `con_puesto: true` en las fuentes de listas anuales que de verdad vienen ordenadas (Top 50, Forty Best, Roots Music Report…) tras comprobar el orden de su página, y relanzar solo esas fuentes | pendiente | después |
+| 11 | N4.7 | Guardar el puesto de cada disco en cada lista anual (hoy sale alfabético) | en_curso | después |
+| 12 | N4.1 | Campo `tipo` fiable por disco (álbum, EP, single, directo, recopilatorio) en los datos | pendiente | después |
+| 13 | N4.11 | Distintivo de disco destacado por la crítica y botón «solo destacados» (AllMusic Editors' Choice, RYM destacadas) | pendiente | después |
+| 14 | N4.12 | Ficha de artista: país, años activos, miembros y estilos con datos de fuentes abiertas (sin copiar biografías) | pendiente | después |
+| 15 | N4.13 | Ficha de disco: duración total, formato y duración por tema con datos abiertos | pendiente | después |
+| 16 | N4.14 | Mejores canciones del año y agregado de todas las listas anuales | pendiente | después |
+| 17 | N4.15 | Ampliar la portada a pantalla completa al tocarla | pendiente | después |
+| 18 | N4.17 | Discografía: sección «aparece en» y orden por popularidad | pendiente | después |
+| 19 | N4.18 | Etiquetas libres de los medios en la ficha (solo las ya recogidas) | pendiente | después |
+| 20 | N4.19 | Pestañas de año/década en las listas anuales y «muy esperados» | pendiente | después |
+| 21 | N4.20 | Logo de cada medio en las listas anuales | pendiente | después |
+| 22 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | pendiente | después |
 
 # Todas las tareas, por grupo
 
@@ -45,7 +44,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N0.3 | R44: Caitlyn Smith, Zeitgeist y Wycked Angel en la web o con causa apuntada | data/revision_perdidos.csv | comprobación perdidos_reportados en verde | hecha |
 | N0.4 | R13: clasificación correcta con datos suficientes (acuerdo con Wikipedia) | data/referencia_wikipedia.json | comprobación acuerdo_wikipedia con datos y ≥ umbral | pendiente |
 | N0.5 | C20 estados de ánimo: quitarlos de la web (el usuario lo pidió, Q058) | site/app.js, site/i18n/*.json | tests/test_descartes_y_animos.py: ningún estado de ánimo en la web | hecha |
-| N0.6 | F5 orden ponderado por nº de reseñas sin prueba en navegador | tests/e2e/web.mjs | prueba web:F5: un disco con 1 reseña no queda por encima de uno con 6 de nota parecida | pendiente |
+| N0.6 | F5 orden ponderado por nº de reseñas sin prueba en navegador | tests/e2e/web.mjs | prueba web:F5: un disco con 1 reseña no queda por encima de uno con 6 de nota parecida | hecha |
 | N0.7 | Q039/Q069: listas del usuario (yearendlists) tenidas en cuenta, comprobado en la web | tests/e2e/web.mjs | web:X28 ya la cubre; revisar que lista 2019–2024 tiene ≥ 3 listas tras la carga | pendiente |
 | N0.8 | Americana UK y Louder Than War bloqueadas: buscar fuente alternativa legal (sin saltar bloqueos) | data/fuentes.yaml, data/fuentes_candidatas.yaml | estado_fuentes.json: fuente nueva en ok con ≥ 20 reseñas | pendiente |
 | N0.9 | «Crock of Hits» publicado aunque revision_descartes.csv lo descarta | scraper/consolidar.py | tests/test_descartes_y_animos.py: ningún descarte revisado está en discos.json | hecha |

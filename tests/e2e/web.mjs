@@ -234,6 +234,20 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     return v.length > 0 && v.every((x, i) => i === 0 || v[i - 1] >= x - 1e-9);
   });
   comprobar(ordenNotas, '"Mejores notas recientes" ordenadas con la nota ponderada por el número de reseñas', 'A9');
+  // F5: en «Lo mejor» (sin contar las listas de fin de año, que suman aparte) un disco con una sola reseña no queda por encima de uno con 6 o más de nota parecida (±0,5)
+  await p.evaluate(() => { irSeccion('mejor'); estado.periodo = 'mes'; estado.mesRanking = '2026-11'; estado.unoPorArtista = false; actualizar(); }); await p.waitForSelector('.ranking-disco', { timeout: 15000 }); await p.waitForTimeout(600);   // por mes: ahí entran discos con solo reseñas
+  const f5 = await p.evaluate(async () => {
+    const datos = await (await fetch('data/discos.json')).json(); const por = Object.fromEntries(datos.discos.map(d => [d.id, d]));
+    const orden = [...document.querySelectorAll('.ranking-disco')].map(b => por[b.dataset.id]).filter(d => d && d.nota != null && !(d.listas || []).length);
+    let malos = 0, ejemplo = '', pares = 0;
+    for (let i = 0; i < orden.length; i++) for (let j = 0; j < orden.length; j++) {
+      const poco = orden[i], mucho = orden[j];
+      if ((poco.n_notas || 0) <= 1 && (mucho.n_notas || 0) >= 6 && mucho.nota >= poco.nota - 0.5) {
+        pares++; if (i < j) { malos++; ejemplo = `${poco.titulo} (${poco.n_notas}) > ${mucho.titulo} (${mucho.n_notas})`; } } }
+    return { n: orden.length, malos, ejemplo, pares };
+  });
+  comprobar(f5.n >= 5 && f5.pares > 0 && f5.malos === 0, `«Lo mejor» sin listas: ningún disco con 1 reseña queda por encima de uno con 6 o más de nota parecida (${f5.n} discos, ${f5.pares} parejas comparables, ${f5.malos} mal ${f5.ejemplo})`, 'F5');
+  await p.evaluate(() => { estado.periodo = 'anio'; irSeccion('novedades'); }); await p.waitForTimeout(400);
   // "Ver todo ›" de "Mejores notas" lleva al orden por nota
   if (await p.locator('[data-seccion="mejores-notas"] .ver-todo').count()) {
     await p.click('[data-seccion="mejores-notas"] .ver-todo'); await p.waitForTimeout(250);
