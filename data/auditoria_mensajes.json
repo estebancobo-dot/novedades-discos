@@ -1,9 +1,9 @@
 {
  "cuenta": {
-  "datos": 72,
+  "datos": 67,
+  "fallo": 10,
   "navegador": 18,
   "rechazada": 1,
-  "fallo": 5,
   "pendiente": 3
  },
  "peticiones": [
@@ -60,9 +60,9 @@
    "requisitos": [
     "R10"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R10 · mapeo_sin_pendientes: ok (datos)"
+    "R10 · mapeo_sin_pendientes: aviso"
    ]
   },
   {
@@ -134,11 +134,11 @@
     "R26",
     "R4"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
     "R26 · cobertura_campos: ok (datos)",
     "R26 · resenas_cobertura: ok (datos)",
-    "R26 · resenas_por_mes: ok (datos)",
+    "R26 · resenas_por_mes: fallo",
     "R4 · sin_ep: ok (datos)"
    ]
   },
@@ -405,9 +405,9 @@
    "requisitos": [
     "R6"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
-    "R6 · ventana_y_meses: aviso"
+    "R6 · ventana_y_meses: ok (datos)"
    ]
   },
   {
@@ -582,13 +582,13 @@
     "R36",
     "P4"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
     "R16 · fuentes_estado: ok (datos)",
     "R36 · action_semanal: ok (datos)",
     "R36 · llm_sin_pago: ok (datos)",
     "P4 · validacion_automatica: ok (datos)",
-    "P4 · descartes_con_resenas: ok (datos)",
+    "P4 · descartes_con_resenas: aviso",
     "P4 · descartes_revisados_sin_publicar: ok (datos)"
    ]
   },
@@ -675,11 +675,11 @@
     "P4",
     "P5"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
     "P9 · peticiones_registradas: ok (datos)",
     "P4 · validacion_automatica: ok (datos)",
-    "P4 · descartes_con_resenas: ok (datos)",
+    "P4 · descartes_con_resenas: aviso",
     "P4 · descartes_revisados_sin_publicar: ok (datos)",
     "P5 · estudio_repetible: ok (datos)"
    ]
@@ -723,12 +723,12 @@
     "R36",
     "P4"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
     "R36 · action_semanal: ok (datos)",
     "R36 · llm_sin_pago: ok (datos)",
     "P4 · validacion_automatica: ok (datos)",
-    "P4 · descartes_con_resenas: ok (datos)",
+    "P4 · descartes_con_resenas: aviso",
     "P4 · descartes_revisados_sin_publicar: ok (datos)"
    ]
   },
@@ -835,11 +835,11 @@
    "nivel": "fallo",
    "detalle": [
     "P4 · validacion_automatica: ok (datos)",
-    "P4 · descartes_con_resenas: ok (datos)",
+    "P4 · descartes_con_resenas: aviso",
     "P4 · descartes_revisados_sin_publicar: ok (datos)",
-    "R13 · coherencia_fuentes: ok (datos)",
+    "R13 · coherencia_fuentes: fallo",
     "R13 · muestra_de_referencia: ok (datos)",
-    "R13 · acuerdo_wikipedia: sin_datos",
+    "R13 · acuerdo_wikipedia: ok (datos)",
     "P3 · descubrimiento_referencias: ok (datos)"
    ]
   },
@@ -853,10 +853,10 @@
     "R37",
     "K1"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
     "P4 · validacion_automatica: ok (datos)",
-    "P4 · descartes_con_resenas: ok (datos)",
+    "P4 · descartes_con_resenas: aviso",
     "P4 · descartes_revisados_sin_publicar: ok (datos)",
     "R37 · reanudacion: ok (datos)",
     "K1 · capturas_al_dia: ok (datos)",
@@ -963,9 +963,9 @@
    ],
    "nivel": "fallo",
    "detalle": [
-    "R13 · coherencia_fuentes: ok (datos)",
+    "R13 · coherencia_fuentes: fallo",
     "R13 · muestra_de_referencia: ok (datos)",
-    "R13 · acuerdo_wikipedia: sin_datos"
+    "R13 · acuerdo_wikipedia: ok (datos)"
    ]
   },
   {
