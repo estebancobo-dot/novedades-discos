@@ -4,7 +4,7 @@
   "fallo": 10,
   "navegador": 18,
   "rechazada": 1,
-  "pendiente": 4
+  "pendiente": 5
  },
  "peticiones": [
   {
@@ -1633,6 +1633,19 @@
    "mensaje": 159,
    "tambien": [],
    "pide": "Que el listado de tareas esté en orden y completo (una sola lista ordenada de lo que falta)",
+   "requisitos": [
+    "N7"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "N7 · paso del plan todavía sin hacer (data/plan_cierre.yaml)"
+   ]
+  },
+  {
+   "id": "Q101",
+   "mensaje": 160,
+   "tambien": [],
+   "pide": "Queja grave: cerca de 3 semanas sin producto cerrado ni horizonte; duda de que el plan tenga todo y de cómo se gestiona el proyecto. Pide un cierre claro (qué es «cerrado», qué falta, cuándo)",
    "requisitos": [
     "N7"
    ],

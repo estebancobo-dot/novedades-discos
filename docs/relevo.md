@@ -1,5 +1,7 @@
 # Relevo (una página): leer esto primero si el contexto se corta o se resume
 
+**7-dic 11:40: LEE `docs/cierre.md` (qué es «cerrado»: 8 tareas marcadas «Para cerrar» en `docs/tareas.md`, horizonte sábado 12-dic) y sigue `docs/tareas.md` «Orden de trabajo». El usuario está muy molesto por no ver un producto cerrado: no añadir tareas nuevas ni relanzar cargas largas sin necesidad; no subir a la rama mientras corre la carga (choques con publicar-rama).**
+
 **Actualizado: 6-dic-2026 noche.** El usuario NO quiere cambiar de sesión: se sigue en la misma. Esto es solo un seguro por si el sistema resume o corta.
 
 ## Reglas del usuario (las que más se olvidan)
