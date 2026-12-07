@@ -1277,7 +1277,7 @@ for (const ancho of [360, 412, 768, 1280]) {
     const ctx = await navegador.newContext({ viewport: { width: ancho, height: 900 }, deviceScaleFactor: 1, locale: 'en-US', serviceWorkers: 'block', reducedMotion: 'reduce' });
     const p = await ctx.newPage();
     await p.goto(BASE, { waitUntil: 'domcontentloaded' });
-    await p.waitForSelector('.tarjeta'); await p.waitForTimeout(500);
+    await p.waitForSelector('.tarjeta'); await p.waitForSelector('.familias button, .familias a', { timeout: 15000 }); await p.waitForTimeout(500);
     const r = await p.evaluate(() => { const x = s => { const e = document.querySelector(s); return e ? Math.round(e.getBoundingClientRect().left) : null; };
       return { logo: x('.cab .marca'), fam: x('.familias button, .familias a'), contenido: x('#contenido .tarjeta') }; });
     const quedan = [r.logo, r.fam, r.contenido];
