@@ -68,3 +68,9 @@ Arreglo (N7.4): el paso usa `timeout 320m` y acepta el código 124; la reanudaci
 ## 7-dic 02:05: la carga se paró sola a los 320 min (como estaba previsto) y guardó la memoria
 Se quedó en MusicBrainz 10100/16703 (7901 consultas hechas, guardadas en la memoria de páginas). No guardó datos nuevos porque la fase «recoger» no terminó.
 Relanzada a las 02:10 con esa memoria: se espera que termine con ~3-4 h más (quedan ~6600 por mirar). Si vuelve a pararse a los 320 min, repetir: cada pasada avanza.
+
+## 7-dic 19:00 — RELEVO (sesión al 90 % de tokens)
+- **Hecho hoy en la web (subido, GitHub lo prueba):** N8.1–N8.5, N4.15, N4.17, N4.18, N4.19, N4.23, N0.6. **Cerradas:** N1.10 (datos en rama `datos`).
+- **En marcha:** carga `completa` 47875607915 (semanal.yml, ref main, escribe a `datos`). Al acabar: comprobar pie con cifras en la web, y hacer N0.14, N0.4, N0.10 (clasificar ~175 etiquetas con aspecto de género en `data/mapeo_etiquetas.csv`, de la rama `datos`), N0.7.
+- **Regla nueva (CLAUDE.md 10):** pruebas completas solo en GitHub; en local solo `node --check` + bloque rápido.
+- **Sin datos, siguen:** N7.1 (X25/X26 robustas), N3.7, N3.5, N4.1/N4.22/N4.7 (código de scraper, efecto tras carga). **Bloqueadas por fuente:** N4.20 (logos reales), N4.11 (destacados de crítica: AllMusic/RYM bloqueados), N0.8 (Americana UK/Louder Than War).
