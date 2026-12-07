@@ -280,6 +280,8 @@
   "dorden.etiqueta": "Orden",
   "dorden.nuevo": "Más nuevo",
   "dorden.antiguo": "Más antiguo",
+  "dorden.popular": "Más popular",
+  "d.en_listas": "Aparece en {n} listas de fin de año",
   "dorden.nota": "Mejor nota",
   "ficha.puesto": "Puesto n.º {n} de {anio}",
   "generos.boton": "Géneros",

@@ -1848,6 +1848,26 @@ for (const ancho of [360, 412, 768, 1280]) {
     `listas de fin de año: pestaña de año cambia título (${tit0} → ${r.tit}), cuenta (${r.n}) y listas (${antes.slice(0, 30)} → ${despues.slice(0, 30)})`, 'N4.19');
   await ctx.close();
 }
+// N4.17: discografía por popularidad y «aparece en N listas» (con una discografía de prueba hecha con discos reales de la web)
+{
+  const ctx = await navegador.newContext({ viewport: { width: 1280, height: 900 }, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 60000 });
+  await p.waitForTimeout(800);
+  const r = await p.evaluate(() => {
+    const conLista = DATOS.discos.filter(d => d.listas?.length).slice(0, 1), famosos = [...DATOS.discos].filter(d => d.fama).sort((a, b) => b.fama - a.fama);
+    const alto = famosos[0], bajo = famosos[famosos.length - 1];
+    const a = { discografia: [{ a: '2000', t: 'Sin datos', tipo: 'Album' }, { a: '2010', t: bajo.titulo, tipo: 'Album', id: bajo.id }, { a: '2005', t: alto.titulo, tipo: 'Album', id: alto.id }, ...conLista.map(d => ({ a: '2012', t: d.titulo, tipo: 'Album', id: d.id }))] };
+    estado.discoOrden = 'popular'; estado.discoTipo = 'todos';
+    const caja = document.createElement('div'); caja.innerHTML = htmlDiscografia(a, 'x');
+    const filas = [...caja.querySelectorAll('.discografia li')];
+    const opciones = [...caja.querySelectorAll('[data-disco-orden] option')].map(o => o.value);
+    return { primero: filas[0]?.textContent.includes(alto.titulo), ultimo: filas[filas.length - 1]?.textContent.includes('Sin datos'), opciones, listas: !!caja.querySelector('.d-listas'), hayLista: conLista.length };
+  });
+  comprobar(r.primero && r.ultimo && r.opciones.includes('popular') && (!r.hayLista || r.listas), `discografía: orden «más popular» (el más famoso primero, los que no conocemos al final) y «aparece en N listas» (${JSON.stringify(r)})`, 'N4.17');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta

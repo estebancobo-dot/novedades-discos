@@ -280,6 +280,8 @@
   "dorden.etiqueta": "Sort",
   "dorden.nuevo": "Newest",
   "dorden.antiguo": "Oldest",
+  "dorden.popular": "Most popular",
+  "d.en_listas": "On {n} year-end lists",
   "dorden.nota": "Best rated",
   "ficha.puesto": "Ranked #{n} for {anio}",
   "generos.boton": "Genres",
