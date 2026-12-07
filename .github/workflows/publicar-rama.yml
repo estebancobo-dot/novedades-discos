@@ -1,7 +1,7 @@
 name: Publicar la rama de trabajo
 
 # Sin intervención de la sesión (P10, mensaje 99): cuando las pruebas de una rama `claude/**` terminan en verde y no hay
-# ningún proceso de datos a medias, se une main a la rama, se pasa la prueba en navegador y la puerta de validación
+# nada más que fusionar, se une main (solo en la copia de la prueba, sin subirla) a la rama, se pasa la prueba en navegador y la puerta de validación
 # (`python -m scraper.validar --puerta`: fases W1…W10 de data/config.yaml, `publicacion`) y, si todo cumple, se abre la
 # petición, se fusiona y se publica la web de main. Si algo no cumple o hay conflictos, se queda en rojo y no toca main.
 # Nota: GitHub ejecuta este archivo tal como está en main (workflow_run); por eso solo funciona desde que está en main.
@@ -40,9 +40,9 @@ jobs:
         run: |
           git fetch -q origin main
           n=$(git rev-list --count origin/main..HEAD)
-          terminada=$(python3 -c "import json;print(json.load(open('data/estado_pipeline.json')).get('terminada', True))" 2>/dev/null || echo True)
-          echo "Commits por delante de main: $n · proceso de datos terminado: $terminada"
-          if [ "$n" = "0" ] || [ "$terminada" != "True" ]; then echo "listo=no" >> "$GITHUB_OUTPUT"; else echo "listo=si" >> "$GITHUB_OUTPUT"; fi
+          echo "Commits por delante de main: $n"
+          # (desde N1.2 las cargas de datos viven en la rama `datos`: ya no hay que esperar a que acaben)
+          if [ "$n" = "0" ]; then echo "listo=no" >> "$GITHUB_OUTPUT"; else echo "listo=si" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-python@v5
         if: steps.previo.outputs.listo == 'si'
         with:
@@ -70,13 +70,8 @@ jobs:
       - name: Fusionar a main y publicar la web
         if: steps.previo.outputs.listo == 'si'
         run: |
-          # si la rama avanzó mientras tanto (una carga guardando datos, un commit de la sesión), se trae y se reintenta
-          for i in 1 2 3 4; do
-            git push -q origin "HEAD:$RAMA" && break
-            [ "$i" = 4 ] && { echo "::error::no se pudo subir la rama tras 4 intentos"; exit 1; }
-            git fetch -q origin "$RAMA" && git merge -q --no-edit FETCH_HEAD || { echo "::error::conflicto al traer la rama"; exit 1; }
-            sleep $((i * 5))
-          done
+          # N1.7 (7-dic): aquí NO se sube nada a la rama de trabajo (antes chocaba con los commits de la sesión y de las cargas).
+          # La unión con main solo se usó para probar; la fusión real la hace GitHub en el servidor (petición o /merges).
           n=$(gh api "repos/$GITHUB_REPOSITORY/pulls?head=${GITHUB_REPOSITORY_OWNER}:$RAMA&state=open" --jq '.[0].number // empty')
           if [ -z "$n" ]; then
             n=$(gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="Publicación automática de $RAMA" -f head="$RAMA" -f base=main \
