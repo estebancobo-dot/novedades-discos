@@ -176,7 +176,8 @@ def main():
     p_listas = ruta(config["rutas"].get("listas_anuales", "data/listas_anuales.json"))
     listas = json.load(open(p_listas, encoding="utf-8")) if os.path.exists(p_listas) else {}
     reglas = (tax.get("reglas") or {})
-    umbral_dest = float(reglas.get("destacado_nota", 8.0))
+    cfg_dest = ((config.get("web") or {}).get("destacado") or {})
+    umbral_dest_nota, umbral_dest_listas = float(cfg_dest.get("nota_ponderada", 7.5)), int(cfg_dest.get("listas", 2))
     # Para ordenar "lo mejor", nota media ponderada (bayesiana, como IMDb): con pocas reseñas se
     # acerca a la media de todas; una sola reseña de 10 no gana a cinco de 8,5. La nota que se
     # muestra sigue siendo la media real.
@@ -198,8 +199,10 @@ def main():
         peq, gra = _portadas(d.get("portada"), d.get("deezer"))
         notas = [n for n in (nota_10(r.get("nota")) for r in d.get("resenas", [])) if n is not None]
         media = round(sum(notas) / len(notas), 1) if notas else None
-        destacado = bool((media is not None and media >= umbral_dest and len(notas) >= 1) or len(d.get("resenas", [])) >= 3)
         en_listas = d.get("listas_anuales", [])
+        # N4.11 (7-dic, mensajes 191-195): «destacado» con la misma regla para todos los años (data/config.yaml → web.destacado):
+        # nota ponderada (la de «Lo mejor») ≥ umbral, o estar en N o más listas de fin de año
+        destacado = es_destacado(notas, len(en_listas), media_global, peso_prior, umbral_dest_nota, umbral_dest_listas)
         puntos = puntuacion(notas, len(en_listas), len(d.get("resenas", [])), len({x["id"] for x in d.get("fuentes", [])}),
                             destacado, media_global, peso_prior)
         senales[d["id"]] = senales_fama(d, fama_art, popularidad)
@@ -548,6 +551,12 @@ def listas_por_medio(entradas: dict) -> list[dict]:
         else:
             salida.append({"n": n, "d": sorted(ds, key=lambda x: (x[0].lower(), x[1].lower()))})
     return salida
+
+
+def es_destacado(notas: list[float], n_listas: int, media_global: float, peso: float, nota_min: float, listas_min: int) -> bool:
+    """N4.11: la misma regla para todos los años: nota ponderada (bayesiana, como «Lo mejor») ≥ nota_min, o en listas_min o más listas."""
+    ponderada = (sum(notas) + media_global * peso) / (len(notas) + peso) if notas else None
+    return bool((ponderada is not None and ponderada >= nota_min) or n_listas >= listas_min)
 
 
 def puntuacion(notas: list[float], n_listas: int, n_resenas: int, n_fuentes: int, destacado: bool,

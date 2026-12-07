@@ -1030,6 +1030,13 @@ function seccionTalDia() {
 }
 
 // X28: las listas de fin de año completas (una por medio, con sus discos) en «Lo mejor», para cualquier año
+// N4.20: «logo» de cada medio sin descargar nada: un monograma con su inicial y un color fijo sacado de su nombre
+function medioDeLista(nombre) { return String(nombre).split(/\s+[–-]\s+|:\s/)[0].trim(); }
+function logoMedio(nombre) {
+  const m = medioDeLista(nombre); let h = 0; for (const c of m) h = (h * 31 + c.codePointAt(0)) % 360;
+  const letras = (m.match(/[\p{L}\p{N}]+/gu) || [m]).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+  return `<span class="logo-medio" style="--h:${h}" aria-hidden="true">${esc(letras)}</span>`;
+}
 function seccionListasAnuales() {
   const n = DATOS.mejores?.[estado.anio]?.n_listas;
   if (!n) return "";
@@ -1050,7 +1057,7 @@ async function mostrarListasAnuales(anio) {
   sec.dataset.anioMostrado = anio;
   const ls = await fetch(`data/listas/${anio}.json`).then(r => r.ok ? r.json() : []).catch(() => []);
   if (sec.dataset.anioMostrado !== String(anio)) return;       // se pulsó otro año mientras llegaba este
-  caja.innerHTML = ls.map(l => `<details class="lista-anual"><summary><b>${esc(l.n)}</b> <span>${t("discos.n", { n: l.d.length })}</span></summary>
+  caja.innerHTML = ls.map(l => `<details class="lista-anual"><summary>${logoMedio(l.n)}<b>${esc(l.n)}</b> <span>${t("discos.n", { n: l.d.length })}</span></summary>
     <${l.o ? "ol" : "ul class=\"sin-numero\""}>${l.d.map(([a, ti]) => `<li><button class="enlace-filtro" data-buscar="${esc(a + " " + ti)}">${esc(a)}</button> – ${esc(ti)}</li>`).join("")}</${l.o ? "ol" : "ul"}></details>`).join("")
     || `<p class="estado">${t("estado.sin_resultados")}</p>`;
 }

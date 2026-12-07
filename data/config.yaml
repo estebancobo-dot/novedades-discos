@@ -279,6 +279,9 @@ validacion:
 
 # Página web (scraper/web.py)
 web:
+  # N4.11: un disco es «destacado» con la misma regla para todos los años: nota ponderada (la de «Lo mejor») ≥ nota_ponderada,
+  # o estar en `listas` o más listas de fin de año (hoy ≈ 14-15 % de los discos de 2025 y de 2026)
+  destacado: {nota_ponderada: 7.5, listas: 2}
   # Idiomas de la web: el primero es el de la taxonomía (nombre, descripcion); los demás leen nombre_en,
   # descripcion_en… y sus textos de site/i18n/<idioma>.json. Idioma para móviles en otro idioma:
   idiomas: [es, en]
