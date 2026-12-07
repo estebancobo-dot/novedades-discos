@@ -455,11 +455,11 @@ fuentes:
   lector: texto
   fecha_es: lanzamiento
   anio_desde_url: 'List_of_(\d{4})_albums'
-  # dos páginas por año (enero–junio y julio–diciembre), del primero de la ventana al año que viene
+  # una página por año («List of 2025 albums»), del primero de la ventana al año que viene. (7-dic: las dos mitades
+  # «(January–June)» y «(July–December)» NO existen para 2024–2027, devolvían 404 y no se leía ni un disco de esos años)
   paginacion:
     anios:
-      plantillas: ["https://en.wikipedia.org/wiki/List_of_{anio}_albums_(January%E2%80%93June)",
-                   "https://en.wikipedia.org/wiki/List_of_{anio}_albums_(July%E2%80%93December)"]
+      plantillas: ["https://en.wikipedia.org/wiki/List_of_{anio}_albums"]
       desde: ventana
       hasta: siguiente
   texto:
