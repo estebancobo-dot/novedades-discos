@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**88 tareas** · pendientes 12 · en curso 4 · hechas 72
+**88 tareas** · pendientes 12 · en curso 3 · hechas 73
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -24,7 +24,6 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 13 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | pendiente | después |
 | 14 | N9.1 | SEMANA QUE VIENE, con Opus y esfuerzo alto: rehacer desde cero el análisis UX y de diseño pantalla por pantalla (Novedades, Lo mejor, Próximos, Mi música, ficha de disco, artista, Géneros, filtros, buscador) frente a AllMusic, AOTY, RYM, Metacritic, Pitchfork, NMT y a guías de usabilidad web y móvil buscadas y citadas en internet; qué hacen, qué dicen las guías, qué tenemos (captura propia), qué falla y una tarea por hueco. El borrador del 7-dic se descartó (no valía) | en_curso | después |
 | 15 | N4.26 | Mi música: exportar a un archivo e importar desde él (copia de seguridad de lo seguido y de los estados del disco, que hoy solo viven en este navegador) | pendiente | después |
-| 16 | N0.15 | Portadas nuevas de Cover Art Archive no se guardaban en datos (git add sin -f: 148 con 404 en la web); arreglado y relanzar recogida | en_curso | después |
 
 # Todas las tareas, por grupo
 
@@ -200,4 +199,4 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 
 | Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
 |---|---|---|---|---|
-| N0.15 | Portadas nuevas de Cover Art Archive no se guardaban en datos (git add sin -f: 148 con 404 en la web); arreglado y relanzar recogida | scraper/pipeline.py, tests/test_git_guardar_ignorados.py | tests/test_git_guardar_ignorados.py y la prueba X22 de web.mjs (portadas propias cargan) en verde en GitHub | en_curso |
+| N0.15 | Portadas nuevas de Cover Art Archive no se guardaban en datos (git add sin -f: 148 con 404 en la web); arreglado y relanzar recogida | scraper/pipeline.py, tests/test_git_guardar_ignorados.py | tests/test_git_guardar_ignorados.py y la prueba X22 de web.mjs (portadas propias cargan) en verde en GitHub | hecha |
