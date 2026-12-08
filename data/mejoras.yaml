@@ -60,7 +60,7 @@ fases:
     mejoras:
       - {id: K1, que: "Regla de palabras antes de Claude", estado: hecha, medida: "88 % / 56 %"}
       - {id: K2, que: "Embeddings MiniLM y rapidfuzz para etiquetas", estado: descartada, medida: "48-65 % y 77 % (con 27 % de cobertura): peores que la regla"}
-      - {id: K3, que: "Ampliar la muestra revisada de 60 a 300 discos", estado: pendiente, tarea: N0.19}
+      - {id: K3, que: "Ampliar la muestra revisada de 60 a 300 discos", estado: pendiente, tarea: N0.19, medida: "8-dic: de 60 a 84; de 24 revisados, 16 correctos (67 %), 5 parciales/incorrectos, 3 sin subgénero"}
       - {id: K4, que: "Modelo NLI sin ejemplos contra las 479 etiquetas", estado: pendiente, tarea: N0.23}
       - {id: K5, que: "Lista oficial de géneros de MusicBrainz (~2.000) y estilos de Discogs (400) como diccionario de alias de la taxonomía", estado: pendiente, tarea: N0.23}
       - {id: K6, que: "Árbol de géneros de Wikidata (subclase de, P279): llevar cualquier etiqueta a un nodo de nuestra taxonomía", estado: pendiente, tarea: N0.10}
