@@ -28,3 +28,8 @@ def test_pop_y_electro_no_entran():
 
 def test_indie_rock_da_subgenero():
     assert "indie-rock" in clasif(["Alternative", "Indie Rock/Rock Pop"])["subgeneros"]
+
+
+def test_theaudiodb_estilo_da_subgenero():
+    d = {"artista": "x", "titulo": "y", "etiquetas_extra": [{"etiqueta": "Death Metal", "origen": "theaudiodb"}]}
+    assert "death-metal" in clasificar_disco(d, TAX, MAPEO, Counter(), {})["subgeneros"]

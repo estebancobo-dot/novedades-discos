@@ -233,6 +233,24 @@ class Extras:
         self.cache[k] = res
         return res
 
+    # ----------------------------------------------------------- TheAudioDB
+    def theaudiodb(self, artista: str) -> list[str]:
+        """Género y estilo del ARTISTA (clave pública de prueba, sin registro). N0.19: 14 de 40 discos sin etiquetas."""
+        k = f"tadb:{normalizar(artista)}"
+        if k in self.cache:
+            return self.cache[k]
+        if self.consultas["theaudiodb"] >= int(self.cfg.get("theaudiodb", {}).get("max_por_carga", 1200)):
+            return []                      # 1200 × 2,2 s ≈ 45 min por carga; la caché sigue en la siguiente
+        d = self._json("theaudiodb", f"https://www.theaudiodb.com/api/v1/json/123/search.php?s={urllib.parse.quote(artista)}")
+        if d is None:
+            return []
+        a = next(iter((d or {}).get("artists") or []), None)
+        res = []
+        if a and similitud(a.get("strArtist"), artista) >= 0.86:
+            res = list(dict.fromkeys(x for x in (a.get("strGenre"), a.get("strStyle")) if x))
+        self.cache[k] = res
+        return res
+
     # --------------------------------------------------------------- Last.fm
     def lastfm(self, artista: str, titulo: str) -> list[str]:
         clave = os.environ.get(self.cfg.get("lastfm", {}).get("variable_clave", "LASTFM_KEY"), "")
@@ -365,6 +383,8 @@ def main():
                 d.setdefault("enlaces", {}).setdefault("apple", it.get("url"))
                 if it.get("genero"):
                     extra.append({"etiqueta": it["genero"], "origen": "itunes"})
+        if cfg.get("theaudiodb", {}).get("activo"):
+            extra += [{"etiqueta": e, "origen": "theaudiodb"} for e in ex.theaudiodb(d["artista"])]
         if cfg.get("deezer", {}).get("generos", True) and (d.get("deezer") or {}).get("id"):
             extra += [{"etiqueta": g, "origen": "deezer"} for g in ex.deezer_disco(d["deezer"]["id"]).get("generos", [])]
         d["etiquetas_extra"] = extra

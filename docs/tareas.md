@@ -63,7 +63,8 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 2. b) Discogs-EffNet o Essentia sobre 100 previas de Deezer sin etiquetas
 3. c) sentimiento de reseñas frente a notas reales
 4. d) NLI frente a las 479 etiquetas
-5. e) TheAudioDB/fanart.tv para las portadas sin MBID
+5. HECHO 8-dic: TheAudioDB integrado para géneros (14/40)
+6. e) TheAudioDB/fanart.tv para las portadas sin MBID
 
 **N0.21** — Evaluar con medidas las alternativas gratuitas de docs/alternativas-por-fase.md, empezando por tres: volcado de MusicBrainz como universo, embeddings (all-MiniLM-L6-v2) para las etiquetas y rapidfuzz para duplicados; adoptar solo las que mejoren la medida
 
