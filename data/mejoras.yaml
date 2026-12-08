@@ -16,8 +16,8 @@ fases:
       - {id: R4, que: "Rescatar los descartados sin etiquetas con géneros de Deezer y TheAudioDB (ver enriquecer)", estado: hecha, medida: "Deezer 39/40 con género; TheAudioDB 14/40 por artista"}
       - {id: R5, que: "Más fuentes de reseñas por género (blues, folk, punk, indie)", estado: hecha, medida: "folkandtumble añadida; Punknews y Sputnikmusic pendientes de probar", tarea: N0.19}
       - {id: R6, que: "Wikidata SPARQL: álbumes con fecha y género en un rango", estado: descartada, medida: "8-dic: solo 104 álbumes en todo noviembre 2026 (81 con género) frente a ≈1.300 por semana en el universo: sirve de complemento, no de fuente", fuente: "query.wikidata.org, CC0"}
-      - {id: R7, que: "Apple Music: feed público de novedades (rss.marketingtools.apple.com), sin clave", estado: pendiente, tarea: N0.23, fuente: "feed oficial de Apple; por verificar"}
-      - {id: R8, que: "Deezer: novedades editoriales por país/género (api.deezer.com/editorial, ya se usa el dominio)", estado: pendiente, tarea: N0.23}
+      - {id: R7, que: "Apple Music: feed público de novedades", estado: descartada, medida: "8-dic: rss.marketingtools.apple.com responde 502 y el feed antiguo solo trae listas de «más escuchados», no novedades por fecha"}
+      - {id: R8, que: "Deezer: novedades editoriales por género (/editorial/ID/releases)", estado: descartada, medida: "8-dic: devuelve 0 discos en los 5 géneros probados (0, 152, 84, 85, 129); el radar de Deezer actual sigue siendo la vía"}
       - {id: R9, que: "Volcados de Discogs (CC0, mensuales): lanzamientos con género y estilo por año", estado: pendiente, tarea: N0.23, fuente: "data.discogs.com"}
       - {id: R10, que: "Estudiar proyectos de GitHub de seguimiento de novedades (MusicReleaseTracker, ynori7/music, numutracker) para fuentes que no tenemos", estado: pendiente, tarea: N0.19}
       - {id: R11, que: "Scrapy/trafilatura/extruct (schema.org MusicAlbum) para fuentes sin RSS", estado: pendiente, tarea: N0.23}
