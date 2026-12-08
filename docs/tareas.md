@@ -60,7 +60,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 **N0.23** — Mejoras por fase: medir uno a uno los candidatos gratuitos de docs/mejoras-por-fase.md (volcado MusicBrainz, modelos de audio, NLI, sentimiento, TheAudioDB/fanart.tv) y adoptar solo lo que supere la medida actual
 
 1. Fuente de verdad: data/mejoras.yaml (límites y mejoras de cada fase; docs/mejoras-backlog.md). Se aplican una a una; «hecha» exige medida
-2. a) volcado MusicBrainz: discos por mes frente a nuestros
+2. a) volcado MusicBrainz: HECHO el código (scraper/universo.py, universo.yml); lanzar el workflow, mirar data/universo_mb.json en datos y añadir la comprobación cobertura_universo
 3. b) Discogs-EffNet o Essentia sobre 100 previas de Deezer sin etiquetas
 4. c) sentimiento de reseñas frente a notas reales
 5. d) NLI frente a las 479 etiquetas

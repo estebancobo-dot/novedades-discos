@@ -18,7 +18,7 @@ Escrito por `python -m scraper.mejoras` desde `data/mejoras.yaml`. Se aplican un
 
 - `R1` [hecha] Radar de ListenBrainz (novedades por fecha) — código en main; efecto en la carga de hoy (N0.20)
 - `R2` [hecha] Radar de MusicBrainz por etiquetas del disco (synthwave, retrowave…) — código en main; synthwave 166 → comprobar tras la carga (N0.16)
-- `R3` [pendiente] Volcado completo de MusicBrainz: discos por mes frente a los nuestros (tarea N0.23)
+- `R3` [pendiente] Volcado completo de MusicBrainz: discos por mes frente a los nuestros — 8-dic: lector scraper/universo.py + workflow universo.yml listos (prueba con paquete inventado); falta ejecutarlo en GitHub (~8 GB) y medir (tarea N0.23)
 - `R4` [hecha] Rescatar los descartados sin etiquetas con géneros de Deezer y TheAudioDB (ver enriquecer) — Deezer 39/40 con género; TheAudioDB 14/40 por artista
 - `R5` [hecha] Más fuentes de reseñas por género (blues, folk, punk, indie) — folkandtumble añadida; Punknews y Sputnikmusic pendientes de probar (tarea N0.19)
 - `R6` [descartada] Wikidata SPARQL: álbumes con fecha y género en un rango — 8-dic: solo 104 álbumes en todo noviembre 2026 (81 con género) frente a ≈1.300 por semana en el universo: sirve de complemento, no de fuente

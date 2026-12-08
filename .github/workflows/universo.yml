@@ -1,0 +1,42 @@
+name: Universo de discos (volcado de MusicBrainz)
+
+# N0.20/N0.23: cuenta cuántos álbumes se publican en el mundo cada mes (volcado completo y libre de MusicBrainz, ~8 GB en
+# streaming, sin guardarlo) y cuáles llevan etiquetas de nuestros géneros. Escribe data/universo_mb.json en la rama `datos`.
+# Propio grupo de concurrencia: no se mezcla con la carga de datos.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 8 * *"        # día 8 de cada mes (el volcado se publica los sábados y miércoles)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: universo
+  cancel-in-progress: false
+
+jobs:
+  universo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Leer el volcado
+        run: python -m scraper.universo
+      - name: Guardar en la rama datos
+        run: |
+          cp data/universo_mb.json "$RUNNER_TEMP/universo_mb.json"
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git fetch origin datos
+          git checkout -f -B datos origin/datos
+          cp "$RUNNER_TEMP/universo_mb.json" data/universo_mb.json
+          git add -f data/universo_mb.json
+          git commit -m "Universo de discos (volcado de MusicBrainz)" || exit 0
+          for i in 1 2 3 4; do git push origin datos && exit 0; git pull --rebase origin datos; sleep 5; done
+          exit 1
