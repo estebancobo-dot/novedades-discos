@@ -829864,8 +829864,8 @@
    "synthdark"
   ],
   "subgeneros": [
-   "darkwave",
-   "ebm"
+   "ebm",
+   "darkwave"
   ],
   "etiquetas_originales": [
    "Reviews",
@@ -946719,8 +946719,8 @@
    "indiepop"
   ],
   "subgeneros": [
-   "pop-rock",
-   "prog-rock"
+   "prog-rock",
+   "pop-rock"
   ],
   "etiquetas_originales": [
    "ALBUM REVIEWS",
@@ -1005962,8 +1005962,7 @@
    "metal"
   ],
   "subgeneros": [
-   "death-metal",
-   "doom-metal"
+   "death-metal"
   ],
   "etiquetas_originales": [
    "Reviews",
@@ -1027451,8 +1027450,8 @@
    "country"
   ],
   "subgeneros": [
-   "blues-rock",
    "electric-blues",
+   "blues-rock",
    "outlaw-country"
   ],
   "etiquetas_originales": [
@@ -1120507,13 +1120506,15 @@
   "sello": "Scissor Tail",
   "familias": [
    "blues",
+   "country",
    "folk",
    "rock"
   ],
   "subgeneros": [
    "acoustic-blues",
    "contemporary-folk",
-   "experimental-rock"
+   "experimental-rock",
+   "bluegrass"
   ],
   "etiquetas_originales": [
    "Albums",
@@ -1130726,8 +1130727,7 @@
    "synthdark"
   ],
   "subgeneros": [
-   "ebm",
-   "darkwave"
+   "ebm"
   ],
   "etiquetas_originales": [
    "ReViews",
@@ -1166263,8 +1166263,7 @@
    "metal"
   ],
   "subgeneros": [
-   "doom-metal",
-   "progressive-metal"
+   "doom-metal"
   ],
   "etiquetas_originales": [
    "Reviews",
@@ -1183686,8 +1183685,8 @@
    "punkgarage"
   ],
   "subgeneros": [
-   "post-punk",
-   "punk"
+   "punk",
+   "post-punk"
   ],
   "etiquetas_originales": [],
   "descripciones": [],
@@ -1203376,9 +1203375,9 @@
    "indiepop"
   ],
   "subgeneros": [
+   "indie-rock",
    "contemporary-folk",
-   "indie-pop",
-   "indie-rock"
+   "indie-pop"
   ],
   "etiquetas_originales": [],
   "descripciones": [],
@@ -1229199,7 +1229198,8 @@
   "subgeneros": [
    "glam-sleaze",
    "pop-punk",
-   "indie-pop"
+   "indie-pop",
+   "indie-rock"
   ],
   "etiquetas_originales": [
    "Pop-punk, pop metal"
@@ -1278307,10 +1278307,12 @@
   "estado": "publicado",
   "sello": "Marathon Artists",
   "familias": [
-   "punkgarage"
+   "punkgarage",
+   "rock"
   ],
   "subgeneros": [
    "garage-rock",
+   "psychedelic-rock",
    "punk"
   ],
   "etiquetas_originales": [
@@ -1284307,12 +1284309,14 @@
   "sello": "Kenyon Records",
   "familias": [
    "hardrock",
+   "punkgarage",
    "rock"
   ],
   "subgeneros": [
    "classic-hard-rock",
    "classic-rock",
-   "glam-sleaze"
+   "glam-sleaze",
+   "punk"
   ],
   "etiquetas_originales": [
    "ALBUM REVIEWS",
@@ -1284659,8 +1284663,8 @@
    "rock"
   ],
   "subgeneros": [
-   "experimental-rock",
-   "psychedelic-rock"
+   "psychedelic-rock",
+   "experimental-rock"
   ],
   "etiquetas_originales": [],
   "descripciones": [],
@@ -1307647,7 +1307651,8 @@
    "rock"
   ],
   "subgeneros": [
-   "experimental-rock"
+   "experimental-rock",
+   "psychedelic-rock"
   ],
   "etiquetas_originales": [
    "ReViews",
@@ -1322206,8 +1322211,8 @@
   ],
   "subgeneros": [
    "progressive-metal",
-   "metalcore",
-   "thrash"
+   "thrash",
+   "metalcore"
   ],
   "etiquetas_originales": [
    "Albums",
@@ -1350181,9 +1350186,9 @@
    "punkgarage"
   ],
   "subgeneros": [
+   "contemporary-folk",
    "punk",
-   "bluegrass",
-   "contemporary-folk"
+   "bluegrass"
   ],
   "etiquetas_originales": [
    "Album Reviews",
@@ -1527253,7 +1527258,9 @@
    "blues",
    "country"
   ],
-  "subgeneros": [],
+  "subgeneros": [
+   "acoustic-blues"
+  ],
   "etiquetas_originales": [
    "Album Reviews",
    "Big\" Al Dorn",
@@ -1548569,7 +1548576,9 @@
   "familias": [
    "blues"
   ],
-  "subgeneros": [],
+  "subgeneros": [
+   "soul-blues"
+  ],
   "etiquetas_originales": [
    "Album Reviews",
    "all-original",
