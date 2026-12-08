@@ -14312,6 +14312,15 @@
 "ep": false
 },
 {
+"artista": "Pooh Shiesty",
+"titulo": "All Eyes on Shiest",
+"articulo": "All Eyes on Shiest",
+"fecha": "2026-08-07",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
 "artista": "Ravyn Lenae",
 "titulo": "Blue Island",
 "articulo": "Blue Island (album)",
@@ -16082,6 +16091,15 @@
 "fecha": "2026-10-30",
 "genero": "Hardcore, happy hardcore",
 "nuestro": true,
+"ep": false
+},
+{
+"artista": "Kali Malone",
+"titulo": "Burning Song",
+"articulo": "Burning Song",
+"fecha": "2026-10-30",
+"genero": null,
+"nuestro": false,
 "ep": false
 },
 {

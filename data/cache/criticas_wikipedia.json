@@ -6553,6 +6553,38 @@
 ],
 "fecha": "2026-12-07"
 },
+"Burning Song": {
+"agregadas": {
+"MC": "80/100"
+},
+"criticas": [
+{
+"autor": "Laura Snapes",
+"fecha": "October 30, 2026",
+"medio": "The Guardian",
+"nota": "5/5",
+"titulo": "Kali Malone: Burning Song review – drone composer wields Bach's organ to breathtaking effect",
+"url": "https://www.theguardian.com/music/2026/oct/30/kali-malone-burning-song-review"
+},
+{
+"autor": "Sasha Geffen",
+"fecha": "November 3, 2026",
+"medio": "Pitchfork",
+"nota": "8.1/10",
+"titulo": "Kali Malone: Burning Song",
+"url": "https://pitchfork.com/reviews/albums/kali-malone-burning-song/"
+},
+{
+"autor": "Tony Inglis",
+"fecha": "October 30, 2026",
+"medio": "The Skinny",
+"nota": "4/5",
+"titulo": "Kali Malone - Burning Song: album review",
+"url": "https://www.theskinny.co.uk/music/reviews/albums/kali-malone-burning-song"
+}
+],
+"fecha": "2026-12-08"
+},
 "Burnover": {
 "agregadas": {},
 "criticas": [
@@ -14390,6 +14422,11 @@
 }
 ],
 "fecha": "2026-12-07"
+},
+"For the People (Dropkick Murphys album)": {
+"agregadas": {},
+"criticas": [],
+"fecha": "2026-12-08"
 },
 "Forbidden (Forbidden album)": {
 "agregadas": {},
@@ -28698,6 +28735,29 @@
 "criticas": [],
 "fecha": "2026-12-07"
 },
+"Night Light (White Lies album)": {
+"agregadas": {
+"MC": "65/100"
+},
+"criticas": [
+{
+"autor": "Neil Z. Yeung",
+"medio": "AllMusic",
+"nota": "3.5/5",
+"titulo": "Night Light - White Lies",
+"url": "https://www.allmusic.com/album/night-light-mw0004585247"
+},
+{
+"autor": "Rick Fulton",
+"fecha": "7 November 2025",
+"medio": "The Skinny",
+"nota": "4/5",
+"titulo": "White Lies – Night Light",
+"url": "https://www.theskinny.co.uk/music/reviews/albums/white-lies-night-light"
+}
+],
+"fecha": "2026-12-08"
+},
 "Nightmare Tripping": {
 "agregadas": {},
 "criticas": [
@@ -38119,6 +38179,98 @@
 }
 ],
 "fecha": "2026-12-07"
+},
+"Stardust (Danny Brown album)": {
+"agregadas": {
+"ADM": "7.4/10",
+"MC": "77/100"
+},
+"criticas": [
+{
+"autor": "Fred Thomas",
+"medio": "AllMusic",
+"nota": "4.5/5",
+"titulo": "Stardust – Danny Brown",
+"url": "https://www.allmusic.com/album/stardust-mw0004645664"
+},
+{
+"autor": "Karan Singh",
+"fecha": "7 November 2025",
+"medio": "Clash",
+"nota": "7/10",
+"titulo": "Danny Brown – Stardust",
+"url": "https://www.clashmusic.com/reviews/danny-brown-stardust/"
+},
+{
+"autor": "Joe Goggins",
+"fecha": "2025-11-05",
+"medio": "DIY",
+"nota": "4/5",
+"titulo": "Danny Brown - Stardust",
+"url": "https://diymag.com/review/album/danny-brown-stardust"
+},
+{
+"autor": "Wesley McLean",
+"fecha": "2025-11-07",
+"medio": "Exclaim!",
+"nota": "8/10",
+"titulo": "Danny Brown Clears His Head with Hyperpop on the Sparkling Stardust",
+"url": "https://exclaim.ca/music/article/danny-brown-stardust-album-review"
+},
+{
+"autor": "Alexis Petridis",
+"fecha": "2025-11-06",
+"medio": "The Guardian",
+"nota": "4/5",
+"titulo": "Danny Brown: Stardust review – hyperpop-rap powered up with post-rehab positivity",
+"url": "https://www.theguardian.com/music/2025/nov/06/danny-brown-stardust-review-hyperpop-rap-powered-up-with-post-rehab-positivity"
+},
+{
+"autor": "Kyann-Sian Williams",
+"fecha": "2025-11-07",
+"medio": "NME",
+"nota": "4/5",
+"titulo": "Danny Brown – Stardust review: rap's wildest mind finds clarity in chaos",
+"url": "https://www.nme.com/reviews/album/danny-brown-stardust-review-3906282"
+},
+{
+"medio": "Paste",
+"nota": "7.8/10",
+"titulo": "Danny Brown, Stardust Album Review",
+"url": "https://www.pastemagazine.com/music/danny-brown/danny-brown-stardust-album-review"
+},
+{
+"autor": "Kieran Press-Reynolds",
+"fecha": "2025-11-12",
+"medio": "'Pitchfork'",
+"nota": "6.7/10",
+"titulo": "Danny Brown: Stardust",
+"url": "https://pitchfork.com/reviews/albums/danny-brown-stardust/"
+},
+{
+"autor": "Stephen Kearse",
+"fecha": "November 10, 2025",
+"medio": "Rolling Stone",
+"nota": "3/5",
+"titulo": "Stardust Is Danny Brown-lite",
+"url": "https://www.rollingstone.com/music/music-album-reviews/danny-brown-stardiust-review-1235462655/"
+},
+{
+"medio": "The Skinny",
+"nota": "4/5",
+"titulo": "Danny Brown - Stardust album review: The Skinny",
+"url": "https://www.theskinny.co.uk/music/reviews/albums/danny-brown-stardust"
+},
+{
+"autor": "Nick Seip",
+"fecha": "November 7, 2025",
+"medio": "Slant Magazine",
+"nota": "4/5",
+"titulo": "Danny Brown Stardust Review: Alt-Rap's Elder Statesman Gets Clear-Eyed and Forward-Minded",
+"url": "https://www.slantmagazine.com/music/danny-brown-stardust-album-review/"
+}
+],
+"fecha": "2026-12-08"
 },
 "Starface": {
 "agregadas": {},
