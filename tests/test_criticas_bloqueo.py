@@ -18,7 +18,8 @@ def test_un_bloqueo_de_wikipedia_no_rompe_la_fase(tmp_path, monkeypatch, capsys)
     cand.write_text(json.dumps({"discos": [{"artista": "A", "titulo": "B", "fecha": "2026-01-01"}]}))
     cfg = {"criticas_wikipedia": {"activo": True, "listas": ["L_{anio}"]},
            "rutas": {"candidatos": str(cand), "referencia_wikipedia": str(tmp_path / "ref.json"),
-                     "cache_criticas_wikipedia": str(tmp_path / "cache.json")}}
+                     "cache_criticas_wikipedia": str(tmp_path / "cache.json"),
+                     "cache_lecturas": str(tmp_path / "lecturas")}}      # sin esto, con los datos de la rama `datos` puestos encima, la fase llega a leer la taxonomía
     monkeypatch.setattr(cw, "cargar_config", lambda: cfg)
     assert cw.main([]) == 0
     assert len(llamadas) == 1, "tras el bloqueo no se hacen más peticiones"
