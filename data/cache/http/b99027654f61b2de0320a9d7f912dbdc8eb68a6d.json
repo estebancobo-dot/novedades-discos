@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22John%20Mellencamp%22%20album%3A%22Johnny%20Cougar%20-%20American%20Dream%3A%20The%20Mainman%20Recordings%201976-1977%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

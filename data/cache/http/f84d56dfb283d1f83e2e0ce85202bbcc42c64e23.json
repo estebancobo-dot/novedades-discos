@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Bnny%22%20album%3A%22One%20Million%20and%20Three%20Love%20Songs%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

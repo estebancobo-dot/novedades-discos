@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Dead%20Daisies%22%20album%3A%22untitled%20album%20with%20Foreigner%27s%20Kelly%20Hansen%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Duran%20Duran%20%5C%5BThe%20Wedding%20Album%5C%5D%3B%20Thank%20You%22%20AND%20artist%3A%22Duran%20Duran%22", "estado": 200, "texto": "{\"created\":\"2026-11-28T12:42:33.814Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

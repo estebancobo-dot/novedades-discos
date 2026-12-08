@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22IAN%22%20album%3A%22Come%20On%20Everybody%2C%20Let%27s%20Do%20Nothing%21%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

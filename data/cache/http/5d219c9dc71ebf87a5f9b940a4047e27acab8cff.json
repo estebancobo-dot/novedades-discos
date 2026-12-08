@@ -1,0 +1,1 @@
+{"url": "https://www.wikidata.org/w/api.php?format=json&action=wbsearchentities&search=experimental+produciton&language=en&type=item&limit=7", "estado": 200, "texto": "{\"searchinfo\":{\"search\":\"experimental produciton\"},\"search\":[],\"success\":1}"}

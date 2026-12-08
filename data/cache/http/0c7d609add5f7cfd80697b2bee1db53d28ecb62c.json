@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22orchid%20mantis%22%20album%3A%22rain%20tape%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Luisa%20Almaguer%22%20album%3A%22Sin%20L%C3%A1zaro%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

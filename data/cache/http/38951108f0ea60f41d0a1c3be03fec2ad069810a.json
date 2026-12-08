@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Pink%20Floyd%22%20album%3A%22Live%20From%20the%20Los%20Angeles%20Sports%20Arena%2C%20April%2026th%2C%201975%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

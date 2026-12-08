@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Farseer%22%20album%3A%22Th3%20Gr3at%20Journ3y%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Hydra%22%20album%3A%22darkroom%20demos%3A%20a%20lovergirl%20prelude%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

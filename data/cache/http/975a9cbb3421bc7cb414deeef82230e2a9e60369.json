@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22The%20Gregg%20Allman%20Band%22%20album%3A%22One%20Night%20in%20DC%2C%20May%2015%2C%201984%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

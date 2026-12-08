@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Soul%20Condition%22%20AND%20artist%3A%22aldridge%22", "estado": 200, "texto": "{\"created\":\"2026-12-07T19:49:41.088Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

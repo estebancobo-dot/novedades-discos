@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Evan%20Parker%20and%20John%20Zorn%22%20album%3A%22Those%20Landings%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

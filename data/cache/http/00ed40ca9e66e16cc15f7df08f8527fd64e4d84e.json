@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Live%20At%20Circus%20Krone%20%5C-%20Frankfurt%2C%20Germany%20%5C-%20April%2013%2C%201973%22%20AND%20artist%3A%22Jack%20Bruce%22", "estado": 200, "texto": "{\"created\":\"2026-12-07T19:54:44.074Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

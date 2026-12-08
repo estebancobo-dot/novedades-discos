@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Various%20artists%22%20album%3A%22Now%20Yearbook%20%2799%3A%20Extra%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

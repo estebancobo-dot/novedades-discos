@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Dave%20Harrington%2C%20Max%20Jaffe%2C%20Patrick%20Shiroishi%22%20album%3A%22Making%20Colors%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Queen%22%20album%3A%22Queen%20II%20Collector%27s%20Edition%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Johnny%20Cougar%20%5C-%20American%20Dream%5C%3A%20The%20Mainman%20Recordings%201976%5C-1977%22%20AND%20artist%3A%22John%20Mellencamp%22", "estado": 200, "texto": "{\"created\":\"2026-11-28T12:48:19.615Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

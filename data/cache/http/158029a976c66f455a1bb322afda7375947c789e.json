@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22The%20End%20of%20All%20Gods%22%20AND%20artist%3A%22Kerry%20King%20%5C%5BSlayer%5C%5D%22", "estado": 200, "texto": "{\"created\":\"2026-11-28T12:35:25.067Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

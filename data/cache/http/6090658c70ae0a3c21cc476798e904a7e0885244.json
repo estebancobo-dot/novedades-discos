@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22MC16%22%20album%3A%22We%27re%20Gonna%20Need%20a%20Milkman%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

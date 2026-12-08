@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Dave%20Hill%20%5BSlade%5D%22%20album%3A%22Dirty%20Foot%20Lane%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

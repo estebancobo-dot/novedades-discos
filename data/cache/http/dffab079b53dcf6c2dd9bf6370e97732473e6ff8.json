@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Jeff%20Bridges%22%20album%3A%22Slow%20Magic%2C%201977%E2%80%931978%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

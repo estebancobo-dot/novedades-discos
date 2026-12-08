@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Lazer%20Dim%20700%22%20album%3A%22Gangway%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

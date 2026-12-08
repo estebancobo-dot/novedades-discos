@@ -1,0 +1,1 @@
+{"url": "https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=labels&languages=en&ids=Q898709", "estado": 200, "texto": "{\"entities\":{\"Q898709\":{\"type\":\"item\",\"id\":\"Q898709\",\"labels\":{\"en\":{\"language\":\"en\",\"value\":\"rave music\"}}}},\"success\":1}"}

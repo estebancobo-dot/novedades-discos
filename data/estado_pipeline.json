@@ -1,86 +1,13 @@
 {
  "modo": "completa",
- "inicio": "2026-12-07T22:38:55+00:00",
- "terminada": true,
+ "inicio": "2026-12-08T04:55:34+00:00",
+ "terminada": false,
  "fases": {
   "recoger": {
    "estado": "hecha",
-   "inicio": "2026-12-07T22:38:55+00:00",
-   "fin": "2026-12-07T23:13:32+00:00",
-   "segundos": 2077
-  },
-  "enriquecer": {
-   "estado": "hecha",
-   "inicio": "2026-12-07T23:13:42+00:00",
-   "fin": "2026-12-07T23:35:17+00:00",
-   "segundos": 1295
-  },
-  "criticas": {
-   "estado": "hecha",
-   "inicio": "2026-12-07T23:35:29+00:00",
-   "fin": "2026-12-08T00:05:04+00:00",
-   "segundos": 1775
-  },
-  "clasificar": {
-   "estado": "hecha",
-   "inicio": "2026-12-08T00:05:13+00:00",
-   "fin": "2026-12-08T00:05:22+00:00",
-   "segundos": 9
-  },
-  "mapear": {
-   "estado": "hecha",
-   "inicio": "2026-12-08T00:05:28+00:00",
-   "fin": "2026-12-08T00:24:16+00:00",
-   "segundos": 1128
-  },
-  "clasificar_2": {
-   "estado": "hecha",
-   "inicio": "2026-12-08T00:24:18+00:00",
-   "fin": "2026-12-08T00:24:27+00:00",
-   "segundos": 9
-  },
-  "artistas": {
-   "estado": "hecha",
-   "inicio": "2026-12-08T00:24:32+00:00",
-   "fin": "2026-12-08T00:52:45+00:00",
-   "segundos": 1692
-  },
-  "informe": {
-   "estado": "hecha",
-   "inicio": "2026-12-08T00:52:49+00:00",
-   "fin": "2026-12-08T00:52:51+00:00",
-   "segundos": 2
-  },
-  "portadas": {
-   "estado": "hecha",
-   "inicio": "2026-12-08T00:52:52+00:00",
-   "fin": "2026-12-08T01:03:42+00:00",
-   "segundos": 649
-  },
-  "web": {
-   "estado": "hecha",
-   "inicio": "2026-12-08T01:03:43+00:00",
-   "fin": "2026-12-08T01:03:52+00:00",
-   "segundos": 8
-  },
-  "referencias": {
-   "estado": "hecha",
-   "inicio": "2026-12-08T01:03:58+00:00",
-   "fin": "2026-12-08T01:04:00+00:00",
-   "segundos": 3
-  },
-  "validar": {
-   "estado": "hecha",
-   "inicio": "2026-12-08T01:04:02+00:00",
-   "fin": "2026-12-08T01:04:09+00:00",
-   "segundos": 7
-  },
-  "auditoria": {
-   "estado": "hecha",
-   "inicio": "2026-12-08T01:04:10+00:00",
-   "fin": "2026-12-08T01:04:11+00:00",
-   "segundos": 0
+   "inicio": "2026-12-08T04:55:34+00:00",
+   "fin": "2026-12-08T07:20:25+00:00",
+   "segundos": 8691
   }
- },
- "fin": "2026-12-08T01:04:12+00:00"
+ }
 }

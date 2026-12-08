@@ -1,0 +1,1 @@
+{"url": "https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=labels&languages=en&ids=Q47781397", "estado": 200, "texto": "{\"entities\":{\"Q47781397\":{\"type\":\"item\",\"id\":\"Q47781397\",\"labels\":{\"en\":{\"language\":\"en\",\"value\":\"EDM trap music\"}}}},\"success\":1}"}

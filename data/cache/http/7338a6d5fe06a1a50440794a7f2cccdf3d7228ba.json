@@ -1,0 +1,1 @@
+{"url": "https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=labels&languages=en&ids=Q613408", "estado": 200, "texto": "{\"entities\":{\"Q613408\":{\"type\":\"item\",\"id\":\"Q613408\",\"labels\":{\"en\":{\"language\":\"en\",\"value\":\"country rock\"}}}},\"success\":1}"}

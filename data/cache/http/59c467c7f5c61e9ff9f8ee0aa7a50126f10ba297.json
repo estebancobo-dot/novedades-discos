@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Mediocre%20Mirage%22%20AND%20artist%3A%22Marcoca%22", "estado": 200, "texto": "{\"created\":\"2026-12-05T09:01:30.995Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

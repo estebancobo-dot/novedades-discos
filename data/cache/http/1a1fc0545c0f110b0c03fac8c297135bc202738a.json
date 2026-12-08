@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Jinsei%20%C3%97%20Boku%20%3D%22%20AND%20artist%3A%22rock%22", "estado": 200, "texto": "{\"created\":\"2026-12-07T20:01:56.485Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

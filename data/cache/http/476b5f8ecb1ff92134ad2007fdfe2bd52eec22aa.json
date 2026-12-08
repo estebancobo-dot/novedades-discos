@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%2220th%20Century%20Paddy%20%E2%80%93%20The%20Songs%20of%20Shane%20MacGowan%22%20AND%20artist%3A%22Dropkick%20Murphys%22", "estado": 200, "texto": "{\"created\":\"2026-12-05T08:52:29.008Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

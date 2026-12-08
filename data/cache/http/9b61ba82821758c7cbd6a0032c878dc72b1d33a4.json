@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22K%20L%20P%20S%22%20AND%20artist%3A%22Kollaps%5C%5Ce%22", "estado": 200, "texto": "{\"created\":\"2026-12-07T19:57:13.506Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

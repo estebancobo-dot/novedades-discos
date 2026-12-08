@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22James%20Elkington%22%20album%3A%22Pastel%20De%20Nada%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22they%22%20album%3A%22when%20we%20fall%20asleep%2C%20do%20we%20enter%20into%20an%20state%20of%20endless%20lassitude%3F%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

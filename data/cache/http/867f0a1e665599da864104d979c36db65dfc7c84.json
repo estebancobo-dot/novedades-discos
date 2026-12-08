@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Dave%20Blunts%22%20album%3A%22You%20Can%E2%80%99t%20Say%20That%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

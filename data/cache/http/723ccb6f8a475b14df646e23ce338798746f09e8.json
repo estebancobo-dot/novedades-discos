@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22The%20Essential%20Nick%20Heyward%22%20AND%20artist%3A%22Nick%20Heyward%20%5C%5BHaircut%20One%20Hundred%5C%5D%22", "estado": 200, "texto": "{\"created\":\"2026-11-28T12:31:23.787Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

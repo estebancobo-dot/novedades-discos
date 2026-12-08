@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Ride%20the%20Rainbow%5C%3A%20The%20Ultimate%20Tribute%20to%20Ritchie%20Blackmore%E2%80%99s%20Rainbow%22%20AND%20artist%3A%22Various%20artists%22", "estado": 200, "texto": "{\"created\":\"2026-11-28T12:41:27.034Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

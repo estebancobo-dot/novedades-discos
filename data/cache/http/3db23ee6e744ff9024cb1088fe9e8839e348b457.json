@@ -1,0 +1,1 @@
+{"url": "https://www.wikidata.org/w/api.php?format=json&action=wbsearchentities&search=emo+folk&language=en&type=item&limit=7", "estado": 200, "texto": "{\"searchinfo\":{\"search\":\"emo folk\"},\"search\":[],\"success\":1}"}

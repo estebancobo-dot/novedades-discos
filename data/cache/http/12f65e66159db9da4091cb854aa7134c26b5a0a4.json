@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Comments%20on%20Tarot%20%5C%28The%20American%20Band%5C%29%20by%20Founder%20Kenneth%20Shipman%22%20AND%20artist%3A%22Tarot%22", "estado": 200, "texto": "{\"created\":\"2026-12-07T20:14:50.849Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22John%20Densmore%20%5BThe%20Doors%5D%20and%20Chuck%20D%22%20album%3A%22Do%2Bpe%20%3D%20No%20Country%20for%20Old%20Men%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

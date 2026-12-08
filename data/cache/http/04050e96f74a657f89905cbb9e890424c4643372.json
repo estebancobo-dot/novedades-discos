@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Jungle%20Lion%20%E2%80%93%20The%20Upsetter%20Singles%201973%5C%3A%20Chapter%201%22%20AND%20artist%3A%22Lee%20%5C%22Scratch%5C%22%20Perry%22", "estado": 200, "texto": "{\"created\":\"2026-11-28T12:42:11.034Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

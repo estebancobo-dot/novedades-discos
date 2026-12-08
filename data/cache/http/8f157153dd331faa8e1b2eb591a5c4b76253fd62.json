@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Grateful%20Dead%22%20album%3A%22Fillmore%20Auditorium%2C%20San%20Francisco%2C%20CA%20%287/3/66%29%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Brad%20Goodall%22%20album%3A%22Hometown%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

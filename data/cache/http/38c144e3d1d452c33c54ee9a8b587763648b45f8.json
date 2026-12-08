@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Merzbow%20-%20Mats%20Gustafsson%20-%20Bal%C3%A1zs%20P%C3%A1ndi%22%20album%3A%22Cuts%20Cut%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

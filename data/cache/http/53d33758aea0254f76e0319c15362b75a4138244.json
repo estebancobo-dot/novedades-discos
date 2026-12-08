@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Peter%20Case%20%5BPlimsouls%5D%22%20album%3A%22My%20Life%20to%20Live%3A%20Peter%20Case%20at%20McCabe%27s%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

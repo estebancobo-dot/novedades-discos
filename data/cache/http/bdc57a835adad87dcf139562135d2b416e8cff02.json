@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22The%20Spook%20School%22%20album%3A%22Like%20a%20Heartbeat%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

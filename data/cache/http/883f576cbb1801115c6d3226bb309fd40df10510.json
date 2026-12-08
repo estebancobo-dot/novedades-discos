@@ -1,0 +1,1 @@
+{"url": "https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=labels&languages=en&ids=Q89363113", "estado": 200, "texto": "{\"entities\":{\"Q89363113\":{\"type\":\"item\",\"id\":\"Q89363113\",\"labels\":{\"en\":{\"language\":\"en\",\"value\":\"singer-songwriter music\"}}}},\"success\":1}"}

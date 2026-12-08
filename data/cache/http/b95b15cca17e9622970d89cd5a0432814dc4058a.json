@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Kitship%22%20album%3A%22am%20i%20a%20rock%3F%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

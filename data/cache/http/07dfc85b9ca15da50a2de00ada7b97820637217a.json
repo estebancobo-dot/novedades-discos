@@ -1,0 +1,1 @@
+{"url": "https://www.wikidata.org/w/api.php?format=json&action=wbsearchentities&search=cosmic+indie&language=en&type=item&limit=7", "estado": 200, "texto": "{\"searchinfo\":{\"search\":\"cosmic indie\"},\"search\":[],\"success\":1}"}

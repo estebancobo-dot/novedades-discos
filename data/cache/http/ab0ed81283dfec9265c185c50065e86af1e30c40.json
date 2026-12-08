@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22David%20Grubbs%22%20album%3A%22J%27ai%20pens%C3%A9%20sans%20paroles%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

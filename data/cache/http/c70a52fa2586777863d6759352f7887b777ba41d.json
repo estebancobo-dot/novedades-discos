@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22The%20Shape%20of%20Things%22%20AND%20artist%3A%22Bugeye%22", "estado": 200, "texto": "{\"created\":\"2026-12-05T09:13:43.802Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

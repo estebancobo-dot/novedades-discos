@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Marc%20Almond%20%5BSoft%20Cell%5D%22%20album%3A%22That%20Dress%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

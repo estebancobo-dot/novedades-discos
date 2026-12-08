@@ -1,8 +1,8 @@
 {
- "fecha": "2026-12-07",
+ "fecha": "2026-12-08",
  "ventana": [
   "2025-01-01",
-  "2027-06-07"
+  "2027-06-08"
  ],
  "fuentes": {
   "scm_radar": {
@@ -121,7 +121,7 @@
    "familia": "country",
    "rol": "resena",
    "estado": "ok",
-   "detalle": "",
+   "detalle": "(lectura guardada)",
    "paginas": 192,
    "items": 1058
   },
@@ -411,9 +411,9 @@
    "familia": "todas",
    "rol": "listado",
    "estado": "ok",
-   "detalle": "7405 artistas por id y 7885 por nombre (lectura guardada)",
+   "detalle": "8030 artistas por id y 8498 por nombre",
    "paginas": 31,
-   "items": 4706
+   "items": 7681
   },
   "radar_deezer": {
    "nombre": "Radar de artistas (Deezer)",
@@ -531,7 +531,7 @@
    "familia": "country",
    "rol": "lista_anual",
    "estado": "ok",
-   "detalle": "(lectura guardada)",
+   "detalle": "",
    "paginas": 1,
    "items": 10
   },
@@ -541,7 +541,7 @@
    "familia": "hardrock",
    "rol": "lista_anual",
    "estado": "ok",
-   "detalle": "(lectura guardada)",
+   "detalle": "",
    "paginas": 1,
    "items": 10
   },
@@ -581,9 +581,9 @@
    "familia": "todas",
    "rol": "lista_anual",
    "estado": "ok",
-   "detalle": "https://beatsperminute.com/bpms-top-50-albums-of-2026/ → HTTP 404; (lectura guardada)",
+   "detalle": "https://beatsperminute.com/bpms-top-50-albums-of-2026/ → HTTP 404;",
    "paginas": 2,
-   "items": 48
+   "items": 50
   },
   "yearendlists": {
    "nombre": "Year End Lists – listas de discos del año (Mojo, Uncut, Decibel, AllMusic, Clash…)",
@@ -611,7 +611,7 @@
    "familia": "blues",
    "rol": "lista_anual",
    "estado": "ok",
-   "detalle": "(lectura guardada)",
+   "detalle": "",
    "paginas": 1,
    "items": 50
   },
@@ -621,7 +621,7 @@
    "familia": "country",
    "rol": "lista_anual",
    "estado": "ok",
-   "detalle": "(lectura guardada)",
+   "detalle": "",
    "paginas": 1,
    "items": 50
   },
@@ -631,7 +631,7 @@
    "familia": "folk",
    "rol": "lista_anual",
    "estado": "ok",
-   "detalle": "(lectura guardada)",
+   "detalle": "",
    "paginas": 1,
    "items": 50
   },
@@ -641,7 +641,7 @@
    "familia": "country",
    "rol": "lista_anual",
    "estado": "ok",
-   "detalle": "(lectura guardada)",
+   "detalle": "",
    "paginas": 1,
    "items": 50
   },
@@ -651,7 +651,7 @@
    "familia": "blues",
    "rol": "lista_anual",
    "estado": "ok",
-   "detalle": "(lectura guardada)",
+   "detalle": "",
    "paginas": 1,
    "items": 50
   },
@@ -661,7 +661,7 @@
    "familia": "blues",
    "rol": "lista_anual",
    "estado": "ok",
-   "detalle": "(lectura guardada)",
+   "detalle": "",
    "paginas": 1,
    "items": 10
   },
@@ -671,7 +671,7 @@
    "familia": "synthdark",
    "rol": "lista_anual",
    "estado": "ok",
-   "detalle": "https://www.synthpopfanatic.com/best/the-25-best-synthpop-albums-of-2026/ → HTTP 404; (lectura guardada)",
+   "detalle": "https://www.synthpopfanatic.com/best/the-25-best-synthpop-albums-of-2026/ → HTTP 404;",
    "paginas": 2,
    "items": 25
   },
@@ -737,31 +737,19 @@
   }
  },
  "musicbrainz": {
-  "consultas": 5303,
+  "consultas": 3143,
   "bloqueado": null
  },
  "bandcamp": {
   "paginas": 600,
   "bloqueado": null
  },
- "peticiones": 543,
+ "peticiones": 5318,
  "hosts_bloqueados": {
   "pastemagazine.com": "pastemagazine.com: cabecera cf-mitigated: challenge"
  },
  "menciones": {
   "total": 4955,
-  "sin_pareja": 3251
- },
- "etiquetas_extra": {
-  "discos_sin_subgenero": 8059,
-  "con_subgenero_tras_extra": 279,
-  "consultas": {
-   "deezer": 5154,
-   "wikidata": 160
-  },
-  "bloqueos": {
-   "discogs": "api.discogs.com: HTTP 401"
-  },
-  "lastfm_sin_clave": true
+  "sin_pareja": 3243
  }
 }

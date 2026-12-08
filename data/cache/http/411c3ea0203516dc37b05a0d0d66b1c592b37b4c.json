@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22La%20vie%20de%20ch%C3%A2teau%2C%20mon%20enfance%20%C3%A0%20Versailles%20%5C%28Bande%20originale%20du%20film%5C%29%22%20AND%20artist%3A%22simone%22", "estado": 200, "texto": "{\"created\":\"2026-12-07T20:24:44.846Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

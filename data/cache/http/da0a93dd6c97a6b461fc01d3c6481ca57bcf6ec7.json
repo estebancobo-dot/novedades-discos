@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Filed%20Under%3A%20Joe%20Jackson%22%20album%3A%22Megadeth%2C%20Squeeze%2C%20UCR%2C%20Yes%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

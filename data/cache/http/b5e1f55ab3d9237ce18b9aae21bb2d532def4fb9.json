@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Nicole%20Mitchell%20%26%20Joe%20Westerlund%22%20album%3A%22Written%20in%20the%20Universe%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

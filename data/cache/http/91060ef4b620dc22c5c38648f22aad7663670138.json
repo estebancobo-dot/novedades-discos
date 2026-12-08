@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Arthur%20Buck%202%22%20AND%20artist%3A%22Arthur%20Buck%20%5C%28Peter%20Buck%20and%20Joseph%20Arthur%5C%29%22", "estado": 200, "texto": "{\"created\":\"2026-12-07T19:01:29.224Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

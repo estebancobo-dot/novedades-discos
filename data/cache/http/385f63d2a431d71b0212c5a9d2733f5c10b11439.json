@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Gold%20%5C-%20The%20Best%20Of%20Spandau%20Ballet%20%5C%28Steven%20Wilson%20Remix%2C%20Deluxe%20Edition%5C%29%22%20AND%20artist%3A%22Spandau%20Ballet%22", "estado": 200, "texto": "{\"created\":\"2026-12-05T08:57:49.073Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

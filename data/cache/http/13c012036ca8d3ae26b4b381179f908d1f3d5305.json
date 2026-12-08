@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Live%201982%22%20AND%20artist%3A%22Richard%20and%20Linda%20Thompson%22", "estado": 200, "texto": "{\"created\":\"2026-11-28T12:32:58.118Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22%E8%87%AA%E7%84%B6%E3%81%AE%E6%81%90%E6%80%96%22%20AND%20artist%3A%22s%22", "estado": 200, "texto": "{\"created\":\"2026-12-08T05:59:13.885Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

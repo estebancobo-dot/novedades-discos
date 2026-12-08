@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Icon%5C%3A%201992%5C-2025%22%20AND%20artist%3A%22Mike%20Peters%20%5C%5BThe%20Alarm%5C%5D%22", "estado": 200, "texto": "{\"created\":\"2026-11-28T12:37:13.045Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

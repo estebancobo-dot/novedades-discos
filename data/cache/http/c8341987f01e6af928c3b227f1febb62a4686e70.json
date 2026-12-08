@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Liquid%20Mike%22%20album%3A%22Hell%20Is%20An%20Airport%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

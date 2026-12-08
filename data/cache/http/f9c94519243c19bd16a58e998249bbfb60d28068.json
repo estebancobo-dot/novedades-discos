@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Megadeth%2C%20Squeeze%2C%20UCR%2C%20Yes%22%20AND%20artist%3A%22Filed%20Under%5C%3A%20Joe%20Jackson%22", "estado": 200, "texto": "{\"created\":\"2026-11-28T12:51:23.507Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

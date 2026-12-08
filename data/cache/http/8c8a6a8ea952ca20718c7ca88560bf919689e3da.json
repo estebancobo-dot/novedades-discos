@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22The%20Distance%20Between%20the%20Killer%20and%20the%20Killing%22%20AND%20artist%3A%22David%20Sylvian%20%5C%5BJapan%5C%5D%22", "estado": 200, "texto": "{\"created\":\"2026-11-28T12:35:21.769Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

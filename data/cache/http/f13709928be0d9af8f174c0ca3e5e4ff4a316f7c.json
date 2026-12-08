@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Message%20to%20Bears%22%20album%3A%22Tired%20Eyes%2C%20Waking%20Hearts%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22The%20Mavericks%22%20album%3A%22It%27s%20Now%2C%20It%27s%20Live%21%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

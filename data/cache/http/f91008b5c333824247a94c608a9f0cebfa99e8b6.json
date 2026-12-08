@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Celeste%22%20album%3A%22Prince%20of%20One%20Day%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

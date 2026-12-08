@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Hans%20Zimmer%22%20album%3A%22Hans%20Zimmer%20Live%20%E2%80%93%20The%20Next%20Level%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

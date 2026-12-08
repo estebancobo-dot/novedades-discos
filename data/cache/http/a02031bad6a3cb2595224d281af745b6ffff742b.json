@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22University%22%20album%3A%22McCartney%2C%20It%27ll%20Be%20OK%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

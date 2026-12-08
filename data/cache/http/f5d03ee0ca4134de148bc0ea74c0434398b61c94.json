@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22John%20Zorn%2C%20Brian%20Marsella%2C%20Jorge%20Roeder%20%26%20Ches%20Smith%22%20album%3A%22Impromptus%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

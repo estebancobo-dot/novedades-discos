@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Judgment%20Day%20Guitarmageddon%22%20AND%20artist%3A%22Vinnie%20Vincent%20Invasion%20%5C%5BKiss%5C%5D%22", "estado": 200, "texto": "{\"created\":\"2026-11-28T12:51:11.541Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

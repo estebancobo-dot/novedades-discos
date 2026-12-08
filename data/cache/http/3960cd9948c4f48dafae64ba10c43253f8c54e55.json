@@ -1,0 +1,1 @@
+{"url": "https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=labels&languages=en&ids=Q123907465", "estado": 200, "texto": "{\"entities\":{\"Q123907465\":{\"type\":\"item\",\"id\":\"Q123907465\",\"labels\":{\"en\":{\"language\":\"en\",\"value\":\"Michigan rap\"}}}},\"success\":1}"}

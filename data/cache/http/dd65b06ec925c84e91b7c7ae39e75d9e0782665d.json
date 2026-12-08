@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Generation%20Radio%20%5BChicago/Tom%20Petty%5D%22%20album%3A%22Take%20Two%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

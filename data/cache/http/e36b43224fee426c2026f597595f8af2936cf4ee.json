@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Jack%20Bruce%22%20album%3A%22Live%20At%20Circus%20Krone%20-%20Frankfurt%2C%20Germany%20-%20April%2013%2C%201973%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

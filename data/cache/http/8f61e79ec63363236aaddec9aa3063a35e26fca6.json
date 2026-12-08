@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Arthur%20Buck%20%28Peter%20Buck%20and%20Joseph%20Arthur%29%22%20album%3A%22Arthur%20Buck%202%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

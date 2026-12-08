@@ -1,0 +1,1 @@
+{"url": "https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=labels&languages=en&ids=Q20378", "estado": 200, "texto": "{\"entities\":{\"Q20378\":{\"type\":\"item\",\"id\":\"Q20378\",\"labels\":{\"en\":{\"language\":\"en\",\"value\":\"alternative metal\"}}}},\"success\":1}"}

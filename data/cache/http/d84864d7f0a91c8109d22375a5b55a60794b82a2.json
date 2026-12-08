@@ -1,0 +1,1 @@
+{"url": "https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=labels&languages=en&ids=Q965635", "estado": 200, "texto": "{\"entities\":{\"Q965635\":{\"type\":\"item\",\"id\":\"Q965635\",\"labels\":{\"en\":{\"language\":\"en\",\"value\":\"underground hip-hop\"}}}},\"success\":1}"}

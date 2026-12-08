@@ -1,0 +1,1 @@
+{"url": "https://www.wikidata.org/w/api.php?format=json&action=wbsearchentities&search=northwest+emo&language=en&type=item&limit=7", "estado": 200, "texto": "{\"searchinfo\":{\"search\":\"northwest emo\"},\"search\":[],\"success\":1}"}

@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Ruby%20Haunt%22%20album%3A%22Blinking%20in%20the%20Wind%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

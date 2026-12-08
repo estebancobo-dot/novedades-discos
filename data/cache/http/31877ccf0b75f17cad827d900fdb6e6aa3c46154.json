@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Joe%20Strummer%20003%5C%3A%20The%20101%27ers%20Years%5C%3A%201974%5C-1976%22%20AND%20artist%3A%22Joe%20Strummer%20%5C%5BThe%20Clash%5C%5D%22", "estado": 200, "texto": "{\"created\":\"2026-11-28T12:31:16.188Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

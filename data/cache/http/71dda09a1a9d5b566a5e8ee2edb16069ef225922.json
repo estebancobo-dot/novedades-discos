@@ -1,0 +1,1 @@
+{"url": "https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=labels&languages=en&ids=Q876171", "estado": 200, "texto": "{\"entities\":{\"Q876171\":{\"type\":\"item\",\"id\":\"Q876171\",\"labels\":{\"en\":{\"language\":\"en\",\"value\":\"East Coast hip-hop\"}}}},\"success\":1}"}

@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Trauma%22%20AND%20artist%3A%22DBA%5C%3A%20Downes%20Braide%20Association%20%5C%5BGeoff%20Downes%5C%5D%22", "estado": 200, "texto": "{\"created\":\"2026-11-28T12:39:16.119Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

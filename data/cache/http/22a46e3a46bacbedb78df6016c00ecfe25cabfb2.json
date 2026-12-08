@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Tyde%22%20album%3A%22Red%20Moon%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

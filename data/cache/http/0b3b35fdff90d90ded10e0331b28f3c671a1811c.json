@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Tio%20Manuel%22%20album%3A%22THE%20TRACK%20OF%20THE%20MAGNIFICENT%209%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

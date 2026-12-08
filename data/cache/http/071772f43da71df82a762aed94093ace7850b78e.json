@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22John%20Zorn%22%20album%3A%22The%20Bagatelles%20Vol.%206%20-%20Brian%20Marsella%20Trio%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

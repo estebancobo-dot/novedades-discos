@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Unbridled%22%20AND%20artist%3A%22Pride%20of%20Lions%20%5C%5BSurvivor%5C/Ides%20of%20March%27s%20Jim%20Peterik%5C%5D%22", "estado": 200, "texto": "{\"created\":\"2026-11-28T12:40:28.727Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}
