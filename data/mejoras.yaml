@@ -12,7 +12,7 @@ fases:
     mejoras:
       - {id: R1, que: "Radar de ListenBrainz (novedades por fecha)", estado: hecha, medida: "código en main; efecto en la carga de hoy (N0.20)"}
       - {id: R2, que: "Radar de MusicBrainz por etiquetas del disco (synthwave, retrowave…)", estado: hecha, medida: "código en main; synthwave 166 → comprobar tras la carga (N0.16)"}
-      - {id: R3, que: "Volcado completo de MusicBrainz: discos por mes frente a los nuestros", estado: pendiente, tarea: N0.23}
+      - {id: R3, que: "Volcado completo de MusicBrainz: discos por mes frente a los nuestros", estado: pendiente, tarea: N0.23, medida: "8-dic: lector scraper/universo.py + workflow universo.yml listos (prueba con paquete inventado); falta ejecutarlo en GitHub (~8 GB) y medir"}
       - {id: R4, que: "Rescatar los descartados sin etiquetas con géneros de Deezer y TheAudioDB (ver enriquecer)", estado: hecha, medida: "Deezer 39/40 con género; TheAudioDB 14/40 por artista"}
       - {id: R5, que: "Más fuentes de reseñas por género (blues, folk, punk, indie)", estado: hecha, medida: "folkandtumble añadida; Punknews y Sputnikmusic pendientes de probar", tarea: N0.19}
       - {id: R6, que: "Wikidata SPARQL: álbumes con fecha y género en un rango", estado: descartada, medida: "8-dic: solo 104 álbumes en todo noviembre 2026 (81 con género) frente a ≈1.300 por semana en el universo: sirve de complemento, no de fuente", fuente: "query.wikidata.org, CC0"}
