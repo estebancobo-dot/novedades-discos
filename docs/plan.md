@@ -174,3 +174,6 @@ Blues por una etiqueta de MusicBrainz; Kontrast – *Imperium – Proteus* se tr
 | H6 | LLM solo con el plan Pro; API de pago desactivada | Pruebas con cliente falso |
 | H7 | Velocidad: fuentes, radar y etiquetas en paralelo sin pasar del ritmo de cada web | Prueba de ritmo con hilos; recogida real |
 | H8 | Calidad medida en el informe y consolidación (duplicados, no-novedades) | Revisión manual de cada unión y descarte |
+
+## Actualización 8-dic: mejoras por fase
+Cada fase tiene ahora su lista de opciones gratuitas en `docs/mejoras-por-fase.md` (tarea N0.23); orden de trabajo vivo en `docs/tareas.md` (`python -m scraper.tareas --siguiente`).
