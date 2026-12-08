@@ -1,86 +1,23 @@
 {
- "modo": "completa",
- "inicio": "2026-12-08T08:35:09+00:00",
- "terminada": true,
+ "modo": "incremental",
+ "inicio": "2026-12-08T10:21:44+00:00",
+ "terminada": false,
  "fases": {
   "recoger": {
    "estado": "hecha",
-   "inicio": "2026-12-08T08:35:09+00:00",
-   "fin": "2026-12-08T08:35:36+00:00",
-   "segundos": 27
-  },
-  "enriquecer": {
-   "estado": "hecha",
-   "inicio": "2026-12-08T08:35:56+00:00",
-   "fin": "2026-12-08T09:35:03+00:00",
-   "segundos": 3547
+   "nota": "no pedida (--fases)",
+   "fin": "2026-12-08T10:21:44+00:00"
   },
   "criticas": {
    "estado": "hecha",
-   "inicio": "2026-12-08T09:35:32+00:00",
-   "fin": "2026-12-08T09:41:46+00:00",
-   "segundos": 374
+   "nota": "no pedida (--fases)",
+   "fin": "2026-12-08T10:21:44+00:00"
   },
-  "clasificar": {
+  "enriquecer": {
    "estado": "hecha",
-   "inicio": "2026-12-08T09:41:48+00:00",
-   "fin": "2026-12-08T09:41:57+00:00",
-   "segundos": 10
-  },
-  "mapear": {
-   "estado": "hecha",
-   "inicio": "2026-12-08T09:42:08+00:00",
-   "fin": "2026-12-08T09:44:11+00:00",
-   "segundos": 123
-  },
-  "clasificar_2": {
-   "estado": "hecha",
-   "inicio": "2026-12-08T09:44:16+00:00",
-   "fin": "2026-12-08T09:44:26+00:00",
-   "segundos": 10
-  },
-  "artistas": {
-   "estado": "hecha",
-   "inicio": "2026-12-08T09:44:33+00:00",
-   "fin": "2026-12-08T10:12:22+00:00",
-   "segundos": 1669
-  },
-  "informe": {
-   "estado": "hecha",
-   "inicio": "2026-12-08T10:12:34+00:00",
-   "fin": "2026-12-08T10:12:36+00:00",
-   "segundos": 2
-  },
-  "portadas": {
-   "estado": "hecha",
-   "inicio": "2026-12-08T10:12:38+00:00",
-   "fin": "2026-12-08T10:13:37+00:00",
-   "segundos": 59
-  },
-  "web": {
-   "estado": "hecha",
-   "inicio": "2026-12-08T10:13:40+00:00",
-   "fin": "2026-12-08T10:13:49+00:00",
-   "segundos": 9
-  },
-  "referencias": {
-   "estado": "hecha",
-   "inicio": "2026-12-08T10:13:56+00:00",
-   "fin": "2026-12-08T10:13:59+00:00",
-   "segundos": 3
-  },
-  "validar": {
-   "estado": "hecha",
-   "inicio": "2026-12-08T10:14:01+00:00",
-   "fin": "2026-12-08T10:14:23+00:00",
-   "segundos": 22
-  },
-  "auditoria": {
-   "estado": "hecha",
-   "inicio": "2026-12-08T10:14:25+00:00",
-   "fin": "2026-12-08T10:14:25+00:00",
-   "segundos": 0
+   "inicio": "2026-12-08T10:21:44+00:00",
+   "fin": "2026-12-08T11:47:26+00:00",
+   "segundos": 5142
   }
- },
- "fin": "2026-12-08T10:14:27+00:00"
+ }
 }
