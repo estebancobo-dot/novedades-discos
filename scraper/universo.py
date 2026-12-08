@@ -35,7 +35,8 @@ def leer(tars, desde_anio: int):
     if isinstance(tars, tarfile.TarFile):
         tars = [tars]
     rg, meta, sec, tags, tag_nombre, ac = {}, {}, set(), defaultdict(list), {}, {}
-    for tar in tars:
+    for t in tars:
+        tar = t() if callable(t) else t           # se abre justo antes de leerlo: una conexión abierta y parada la corta el servidor
         _leer_uno(tar, desde_anio, rg, meta, sec, tags, tag_nombre, ac)
     print(f"  release_group (álbumes) {len(rg)} · meta desde {desde_anio}: {len(meta)} · con tipo secundario {len(sec)} · "
           f"discos con etiquetas {len(tags)} · etiquetas {len(tag_nombre)} · créditos {len(ac)}", flush=True)
@@ -100,7 +101,7 @@ def main():
     else:
         ultimo = urllib.request.urlopen(urllib.request.Request(BASE + "LATEST", headers={"User-Agent": UA}), timeout=60).read().decode().strip()
         abrir = lambda n: tarfile.open(fileobj=urllib.request.urlopen(urllib.request.Request(f"{BASE}{ultimo}/{n}", headers={"User-Agent": UA}), timeout=120), mode="r|bz2")
-        tar = [abrir("mbdump-derived.tar.bz2"), abrir("mbdump.tar.bz2")]      # el segundo pesa ~8 GB: va en streaming
+        tar = [lambda: abrir("mbdump-derived.tar.bz2"), lambda: abrir("mbdump.tar.bz2")]      # el segundo pesa ~8 GB: va en streaming
     datos = resumen(*leer(tar, desde), nuestras)
     with open(ruta(u.get("salida", "data/universo_mb.json")), "w", encoding="utf-8") as f:
         json.dump(datos, f, ensure_ascii=False, indent=1)
