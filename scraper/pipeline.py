@@ -80,7 +80,7 @@ def pendientes(estado: dict) -> list[tuple[str, str, list[str]]]:
 
 def git_guardar(mensaje: str) -> None:
     """Guarda y sube los datos. Si el remoto tiene commits nuevos, los integra y reintenta."""
-    subprocess.run(["git", "add", "-A", *GIT_RUTAS], cwd=RAIZ, check=False)
+    subprocess.run(["git", "add", "-A", "-f", *GIT_RUTAS], cwd=RAIZ, check=False)
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=RAIZ).returncode == 0:
         return
     subprocess.run(["git", "commit", "-q", "-m", mensaje], cwd=RAIZ, check=True)
