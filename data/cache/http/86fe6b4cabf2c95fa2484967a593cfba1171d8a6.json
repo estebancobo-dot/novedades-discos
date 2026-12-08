@@ -1,0 +1,1 @@
+{"url": "https://www.wikidata.org/w/api.php?format=json&action=wbsearchentities&search=Mother+Blues&language=en&type=item&limit=7", "estado": 200, "texto": "{\"searchinfo\":{\"search\":\"Mother Blues\"},\"search\":[],\"success\":1}"}

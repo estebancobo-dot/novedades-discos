@@ -1,0 +1,1 @@
+{"url": "https://www.wikidata.org/w/api.php?format=json&action=wbsearchentities&search=Red+Eye+Temple&language=en&type=item&limit=7", "estado": 200, "texto": "{\"searchinfo\":{\"search\":\"Red Eye Temple\"},\"search\":[],\"success\":1}"}
