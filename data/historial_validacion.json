@@ -2162,18 +2162,18 @@
 {
 "fecha": "2026-12-08",
 "modo": "completa",
-"discos": 10638,
-"descartados": 12673,
+"discos": 11745,
+"descartados": 11185,
 "por_familia": {
-"country": 2359,
-"folk": 1491,
-"indiepop": 1777,
-"rock": 2129,
-"metal": 2569,
-"punkgarage": 1278,
-"hardrock": 1076,
-"synthdark": 1360,
-"blues": 863
+"folk": 2071,
+"indiepop": 2384,
+"metal": 2487,
+"punkgarage": 1292,
+"rock": 2123,
+"hardrock": 1214,
+"country": 2093,
+"blues": 1124,
+"synthdark": 1352
 },
 "por_fuente": {
 "scm_radar": 716,
@@ -2248,14 +2248,15 @@
 "ucr_lanzamientos": 686,
 "burningminds_aor": 4,
 "beatsperminute": 355,
-"folking": 35
+"folking": 35,
+"radar_listenbrainz": 0
 },
 "por_motivo": {
-"EP": 343,
+"EP": 336,
 "EP según MusicBrainz": 217,
 "SINGLE según MusicBrainz": 56,
-"clasificación": 6564,
-"fuera de la ventana": 93,
+"clasificación": 5450,
+"fuera de la ventana": 6,
 "idioma ara": 1,
 "idioma arn": 1,
 "idioma aym": 1,
@@ -2278,7 +2279,7 @@
 "idioma ind": 3,
 "idioma isl": 3,
 "idioma ita": 27,
-"idioma jpn": 40,
+"idioma jpn": 39,
 "idioma lat": 4,
 "idioma lit": 2,
 "idioma mri": 1,
@@ -2299,15 +2300,14 @@
 "idioma ukr": 1,
 "idioma urd": 1,
 "idioma zho": 3,
-"mencionado solo antes de la ventana": 5,
-"no es nuevo": 1112,
-"no es un disco de un artista": 833,
-"no es un disco": 48,
-"otro género": 1447,
+"no es nuevo": 973,
+"no es un disco de un artista": 796,
+"no es un disco": 45,
+"otro género": 1364,
 "probable EP": 12,
-"reedición o formato especial": 885,
+"reedición o formato especial": 874,
 "sin fecha conocida": 112,
-"tipo excluido": 503
+"tipo excluido": 502
 }
 }
 ]

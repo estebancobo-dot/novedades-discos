@@ -10,7 +10,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 |---|---:|---:|---:|---:|---:|
 | alcance | 1 | 0 | 0 | 0 | 0 |
 | clasificacion | 6 | 1 | 0 | 0 | 0 |
-| datos | 11 | 0 | 1 | 0 | 0 |
+| datos | 10 | 0 | 2 | 0 | 0 |
 | descubrimiento | 3 | 1 | 0 | 0 | 0 |
 | estudio | 2 | 0 | 0 | 0 | 0 |
 | fuentes | 17 | 0 | 0 | 0 | 0 |
@@ -22,46 +22,53 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | validacion | 5 | 0 | 0 | 0 | 0 |
 | web | 151 | 0 | 0 | 0 | 5 |
 
-**Total: 233 requisitos** · cumplen 220 · aviso 4 · no cumplen 1 · sin datos 0 · sin comprobación 8
+**Total: 233 requisitos** · cumplen 219 · aviso 4 · no cumplen 2 · sin datos 0 · sin comprobación 8
 
 ## Cambios bruscos frente a la ejecución anterior
 
-- familia «synthdark»: 884 → 1360
+- familia «folk»: 1347 → 2071
+- familia «indiepop»: 1496 → 2384
+- familia «blues»: 789 → 1124
+- familia «synthdark»: 884 → 1352
 - fuente «wikipedia»: 1793 → 3563
 - fuente «radar_musicbrainz»: 3200 → 7681
-- motivo «clasificación»: 4837 → 6564
+- motivo «fuera de la ventana»: 84 → 6
 - motivo «idioma fra»: 62 → 91
 - motivo «idioma spa»: 39 → 52
-- motivo «otro género»: 938 → 1447
+- motivo «otro género»: 938 → 1364
 
 ## Comprobaciones que fallan o avisan
 
-- 🔴 **resenas_por_mes**: % de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media — blues {'2025-01': 68.2, '2025-02': 55.6, '2025-03': 62.5, '2025-04': 54.8, '2025-05': 54.3, '2025-06': 74.2, '2025-07': 66.7, '2025-08': 85.3, '2025-09': 65.0, '2025-10': 75.6, '2025-11': 76.9, '2025-12': 89.5, '2026-01': 80.5, '2026-02': 73.2, '2026-03': 78.4, '2026-04': 54.5, '2026-05': 72.7, '2026-06': 72.5, '2026-07': 73.8, '2026-08': 67.4, '2026-09': 80.0, '2026-10': 63.2}, country {'2025-01': 91.5, '2025-02': 84.7, '2025-03': 82.6, '2025-04': 86.0, '2025-05': 83.5, '2025-06': 87.3, '2025-07': 81.7, '2025-08': 83.9, '2025-09': 83.2, '2025-10': 85.3, '2025-11': 87.1, '2025-12': 86.1, '2026-01': 77.8, '2026-02': 67.4, '2026-03': 76.1, '2026-04': 67.3, '2026-05': 64.2, '2026-06': 63.1, '2026-07': 73.9, '2026-08': 61.9, '2026-09': 71.1, '2026-10': 67.0}, folk {'2025-01': 69.0, '2025-02': 70.5, '2025-03': 56.5, '2025-04': 70.4, '2025-05': 52.3, '2025-06': 68.8, '2025-07': 64.5, '2025-08': 68.9, '2025-09': 66.7, '2025-10': 61.1, '2025-11': 53.8, '2025-12': 57.9, '2026-01': 55.1, '2026-02': 49.0, '2026-03': 63.6, '2026-04': 46.2, '2026-05': 55.7, '2026-06': 50.6, '2026-07': 46.3, '2026-08': 56.3, '2026-09': 60.8, '2026-10': 52.8}, hardrock {'2025-01': 58.8, '2025-02': 53.1, '2025-03': 58.2, '2025-04': 57.9, '2025-05': 55.3, '2025-06': 75.0, '2025-07': 78.4, '2025-08': 61.3, '2025-09': 63.6, '2025-10': 55.8, '2025-11': 55.6, '2025-12': 44.4, '2026-01': 47.5, '2026-02': 50.0, '2026-03': 63.0, '2026-04': 52.9, '2026-05': 60.4, '2026-06': 78.9, '2026-07': 35.3, '2026-08': 32.8, '2026-09': 33.0, '2026-10': 35.9}, indiepop {'2025-01': 23.7, '2025-02': 47.1, '2025-03': 47.8, '2025-04': 52.8, '2025-05': 46.0, '2025-06': 51.7, '2025-07': 48.8, '2025-08': 51.2, '2025-09': 40.0, '2025-10': 42.4, '2025-11': 33.8, '2025-12': 6.5, '2026-01': 37.3, '2026-02': 35.6, '2026-03': 40.0, '2026-04': 34.5, '2026-05': 43.3, '2026-06': 33.3, '2026-07': 50.9, '2026-08': 36.6, '2026-09': 30.7, '2026-10': 23.4}, metal {'2025-01': 63.6, '2025-02': 55.7, '2025-03': 67.3, '2025-04': 59.2, '2025-05': 61.2, '2025-06': 66.3, '2025-07': 61.4, '2025-08': 64.3, '2025-09': 57.3, '2025-10': 61.4, '2025-11': 61.1, '2025-12': 37.5, '2026-01': 55.8, '2026-02': 66.0, '2026-03': 65.0, '2026-04': 59.5, '2026-05': 65.8, '2026-06': 58.7, '2026-07': 59.3, '2026-08': 63.0, '2026-09': 57.5, '2026-10': 53.0}, punkgarage {'2025-01': 71.9, '2025-02': 49.0, '2025-03': 48.0, '2025-04': 38.1, '2025-05': 59.0, '2025-06': 47.1, '2025-07': 41.2, '2025-08': 51.0, '2025-09': 33.3, '2025-10': 39.4, '2025-11': 45.3, '2025-12': 26.3, '2026-01': 50.0, '2026-02': 46.0, '2026-03': 53.1, '2026-04': 48.5, '2026-05': 46.9, '2026-06': 44.6, '2026-07': 61.1, '2026-08': 40.7, '2026-09': 40.6, '2026-10': 28.8}, rock {'2025-01': 28.2, '2025-02': 37.5, '2025-03': 42.5, '2025-04': 45.3, '2025-05': 37.2, '2025-06': 56.1, '2025-07': 43.5, '2025-08': 53.2, '2025-09': 52.4, '2025-10': 52.1, '2025-11': 38.2, '2025-12': 21.7, '2026-01': 36.4, '2026-02': 35.6, '2026-03': 41.1, '2026-04': 40.5, '2026-05': 43.0, '2026-06': 48.0, '2026-07': 44.0, '2026-08': 42.4, '2026-09': 43.4, '2026-10': 31.8}
+- 🔴 **enlace_directo**: enlace directo por servicio — tidal 32.9 % · spotify 37.3 % · apple 43.1 %
+    - tidal 32.9 % (mínimo 35 %)
+    - apple 43.1 % (mínimo 45 %)
+- 🔴 **resenas_cobertura**: 5677 de 11745 discos publicados con reseñas (mínimo 50.0 %) — con_resena_pct 48.3, media_por_disco 2.1, con_3_o_mas 1007, con_agregador_integrado 900
+- 🔴 **resenas_por_mes**: % de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media — blues {'2025-01': 63.0, '2025-02': 47.8, '2025-03': 50.0, '2025-04': 43.1, '2025-05': 41.5, '2025-06': 72.2, '2025-07': 46.9, '2025-08': 75.6, '2025-09': 58.7, '2025-10': 62.3, '2025-11': 65.3, '2025-12': 73.1, '2026-01': 72.0, '2026-02': 65.3, '2026-03': 69.4, '2026-04': 49.0, '2026-05': 66.1, '2026-06': 60.4, '2026-07': 59.6, '2026-08': 54.4, '2026-09': 64.6, '2026-10': 52.4}, country {'2025-01': 85.2, '2025-02': 75.7, '2025-03': 72.1, '2025-04': 73.7, '2025-05': 70.6, '2025-06': 79.1, '2025-07': 70.4, '2025-08': 73.2, '2025-09': 76.3, '2025-10': 75.6, '2025-11': 81.6, '2025-12': 68.6, '2026-01': 64.6, '2026-02': 61.2, '2026-03': 66.7, '2026-04': 59.8, '2026-05': 58.4, '2026-06': 54.5, '2026-07': 65.8, '2026-08': 51.6, '2026-09': 63.1, '2026-10': 58.5}, folk {'2025-01': 69.5, '2025-02': 65.9, '2025-03': 59.3, '2025-04': 68.8, '2025-05': 55.3, '2025-06': 68.4, '2025-07': 63.6, '2025-08': 71.4, '2025-09': 68.0, '2025-10': 61.9, '2025-11': 53.3, '2025-12': 58.6, '2026-01': 48.6, '2026-02': 43.4, '2026-03': 61.1, '2026-04': 51.1, '2026-05': 51.3, '2026-06': 53.3, '2026-07': 49.3, '2026-08': 56.0, '2026-09': 61.5, '2026-10': 52.3}, hardrock {'2025-01': 51.4, '2025-02': 44.7, '2025-03': 51.7, '2025-04': 51.2, '2025-05': 49.1, '2025-06': 62.8, '2025-07': 68.2, '2025-08': 50.0, '2025-09': 53.8, '2025-10': 50.0, '2025-11': 46.7, '2025-12': 34.8, '2026-01': 40.0, '2026-02': 42.9, '2026-03': 55.8, '2026-04': 50.9, '2026-05': 57.1, '2026-06': 69.0, '2026-07': 30.2, '2026-08': 30.1, '2026-09': 32.3, '2026-10': 31.1}, indiepop {'2025-01': 26.8, '2025-02': 43.2, '2025-03': 41.0, '2025-04': 50.0, '2025-05': 42.4, '2025-06': 43.8, '2025-07': 36.6, '2025-08': 48.1, '2025-09': 36.1, '2025-10': 34.8, '2025-11': 28.3, '2025-12': 8.5, '2026-01': 34.1, '2026-02': 35.2, '2026-03': 37.1, '2026-04': 33.6, '2026-05': 40.7, '2026-06': 34.6, '2026-07': 44.1, '2026-08': 34.0, '2026-09': 36.1, '2026-10': 24.0}, metal {'2025-01': 62.5, '2025-02': 57.8, '2025-03': 69.7, '2025-04': 60.7, '2025-05': 62.7, '2025-06': 68.4, '2025-07': 65.1, '2025-08': 63.2, '2025-09': 58.9, '2025-10': 61.8, '2025-11': 61.7, '2025-12': 39.5, '2026-01': 55.2, '2026-02': 65.3, '2026-03': 65.0, '2026-04': 58.6, '2026-05': 66.9, '2026-06': 59.3, '2026-07': 60.0, '2026-08': 63.6, '2026-09': 58.1, '2026-10': 51.0}, punkgarage {'2025-01': 71.9, '2025-02': 49.0, '2025-03': 49.0, '2025-04': 37.2, '2025-05': 59.0, '2025-06': 49.1, '2025-07': 41.7, '2025-08': 51.0, '2025-09': 32.8, '2025-10': 38.8, '2025-11': 43.6, '2025-12': 28.6, '2026-01': 48.1, '2026-02': 45.1, '2026-03': 52.0, '2026-04': 47.1, '2026-05': 48.8, '2026-06': 43.9, '2026-07': 61.1, '2026-08': 40.7, '2026-09': 40.3, '2026-10': 26.7}, rock {'2025-01': 27.8, '2025-02': 37.1, '2025-03': 42.7, '2025-04': 43.8, '2025-05': 36.5, '2025-06': 56.1, '2025-07': 43.5, '2025-08': 51.9, '2025-09': 51.8, '2025-10': 51.7, '2025-11': 38.2, '2025-12': 21.3, '2026-01': 36.4, '2026-02': 35.2, '2026-03': 41.1, '2026-04': 39.8, '2026-05': 42.6, '2026-06': 47.6, '2026-07': 43.5, '2026-08': 41.5, '2026-09': 42.6, '2026-10': 30.6}
     - synthdark 2025-01: 7.1 % (media de la familia 26 %)
-- 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 4 ya revisados — 9
+- 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 4 ya revisados — 7
     - Tuk Smith & The Restless Hearts – Troubled Paradise: EP (según la fuente)
     - Parker Barrow – Hold The Mash: EP según MusicBrainz
     - Armand Hammer & The Alchemist – Mercy: clasificación: fuente mixta y ningún subgénero de la taxonom
-    - Really Big Really Clever – ...huh: clasificación: fuente mixta y ningún subgénero de la taxonom
     - billy woods – Golliwog: clasificación: fuente mixta y ningún subgénero de la taxonom
-- 🟡 **titulos_de_noticia**: títulos con palabras de titular (revisar si son discos) — 8
+    - Wet Leg – Moisturizer: clasificación: fuente mixta y ningún subgénero de la taxonom
+- 🟡 **titulos_de_noticia**: títulos con palabras de titular (revisar si son discos) — 10
+    - Ewah – Houston Nights | The Playlist
     - Lucy Liyou – Every Video Without Your Face, Every Sound Without Your Name
     - Various Artists, Ippei Torii, John Fraser & Vasili Igor – Ena: Dream Bbq (Chapter 1) [Original Video Game Soundtrack]
     - Playlist Influencer – New Scene
     - Playlist Influencer – Ctrl+F Discovery
-    - Kiss Off – a Special Twangville Playlist, Part 8
-- 🟡 **mapeo_sin_pendientes**: etiquetas pendientes que dejan discos sin subgénero; ids que no existen — pendientes 1907, en_discos_sin_subgenero 279, ids_invalidos 0
+- 🟡 **mapeo_sin_pendientes**: etiquetas pendientes que dejan discos sin subgénero; ids que no existen — pendientes 1041, en_discos_sin_subgenero 123, ids_invalidos 0
     - < Steohen Braxton
-    - LC Franke
-    - Larry Taylor
-    - Laura Nyro
-    - Lavinia Meijer
+    - International Pop
+    - Maplewood Studios Chicago
+    - Memphis Slim
+    - Mother Blues
 - 🟡 **perdidos_reportados**: 2 de 3 en la web; 1 con causa apuntada — 2
     - Zeitgeist – These Colours: comprobado 2026-12-06: no figura en MusicBrainz ni en Deezer (búsqueda por artista y por título); sin fuente que lo anuncie no se puede añadir
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**114 peticiones** sacadas del chat · cumplidas 97 · pendientes 16 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
+**120 peticiones** sacadas del chat · cumplidas 103 · pendientes 16 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
 
 | Petición | Mensaje | Qué pediste | Estado | Requisitos que faltan |
 |---|---:|---|---|---|
@@ -179,6 +186,12 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q112 | 199 | Apuntar la exportación e importación de Mi música; y esperar ya solo a las tareas de la carga completa para ce | 🟢 cumplida | — |
 | Q113 | 203 | Hacer sin parar y en orden N3.3, N3.4, N4.22, N4.7, N3.5, N4.26; confirmar que yearendlists se recorre por año | 🟢 cumplida | — |
 | Q114 | 204 | Tidal abre el navegador y no la app (Spotify sí abre la app); en la web Spotify sale destacado y Tidal con lup | 🟢 cumplida | — |
+| Q115 | 205 | Por qué las fases son así, qué hacen las apps profesionales, qué frameworks, proyectos de GitHub, persistencia | 🟢 cumplida | — |
+| Q116 | 206 | La aplicación pierde discos (no los encuentra o los categoriza mal) y cada fase no está llevada a su límite; p | 🟢 cumplida | — |
+| Q117 | 207 | Gestionar el proyecto de forma profesional y autónoma: saber el orden y la lista de tareas encadenadas, tener  | 🟢 cumplida | — |
+| Q118 | 210 | Revisar una a una las 13 fases con sus mejoras y, por cada fase y etapa, usar todas las opciones (modelos de I | 🟢 cumplida | — |
+| Q119 | 212 | Si el token de Discogs ya es secreto; catálogo de mejoras posibles por fase (servicios, modelos de IA entrenad | 🟢 cumplida | — |
+| Q120 | 211 | Prueba de Tidal con datos reales: el disco salía como inexistente | 🟢 cumplida | — |
 
 ## Fases de la web: ¿se pueden publicar?
 
@@ -427,7 +440,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X47 | La ficha de un disco con notas lleva portada, artista, título, fecha, sello, subgéneros, n | web | 🟢 cumple |
 | X48 | Los filtros empiezan en 5 meses y dos subgéneros a la vez suman sus discos, con la cuenta  | web | 🟢 cumple |
 | X49 | «Lo mejor» del año está ponderado por número de reseñas: un disco con 1 reseña solo va por | web | 🟢 cumple |
-| X50 | El porcentaje de discos con enlace directo (no solo búsqueda) en Tidal, Spotify y Apple Mu | datos | 🟢 cumple |
+| X50 | El porcentaje de discos con enlace directo (no solo búsqueda) en Tidal, Spotify y Apple Mu | datos | 🔴 no cumple |
 | X51 | Al tocar un disco no sale el destello azul del navegador y la ficha no muestra un aro azul | web | 🟢 cumple |
 | X52 | La cabecera tiene aire entre sus filas (logo y buscador, familias, filtros de fecha y filt | web | 🟢 cumple |
 | X53 | En la ficha, pasar al disco anterior o siguiente tarda menos de 0,6 s hasta ver el nuevo d | web | 🟢 cumple |
