@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Arty%20Punkhouser%22%20album%3A%22Arty%20%28Featuring%20the%20Eternal%20Security%20Trilogy%20%26%20Other%20Hits%29%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

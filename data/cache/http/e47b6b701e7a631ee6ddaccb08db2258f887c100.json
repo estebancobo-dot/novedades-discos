@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Kenny%20Segal%22%20album%3A%22Maps%20Instrumentals%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

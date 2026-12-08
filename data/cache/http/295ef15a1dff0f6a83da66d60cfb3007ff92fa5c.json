@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Hello%20Meteor%22%20album%3A%22Species%20of%20Special%20Concern%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

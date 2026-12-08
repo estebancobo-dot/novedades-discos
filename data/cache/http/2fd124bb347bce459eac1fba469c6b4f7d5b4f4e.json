@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Farragol%22%20album%3A%22Stayed%20Up%20All%20Night%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

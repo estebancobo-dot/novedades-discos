@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Bad%20Sex%22%20album%3A%22My%20New%20Computer%20%E7%A7%81%E3%81%AE%E6%96%B0%E3%81%97%E3%81%84%E3%82%B3%E3%83%B3%E3%83%94%E3%83%A5%E3%83%BC%E3%82%BF%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

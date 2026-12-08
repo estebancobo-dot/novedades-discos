@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22post-ironic%20stress%20disorder%22%20album%3A%22sorry%20for%20bothering%20you.%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

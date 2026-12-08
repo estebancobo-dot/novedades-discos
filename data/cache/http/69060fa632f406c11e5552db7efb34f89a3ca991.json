@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Tom%20Challenger%20%26%20Evan%20Parker%22%20album%3A%22May%20Spring%20Last%20a%20Lifetime%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

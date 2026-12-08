@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22International%20Telecom%22%20album%3A%22%EF%BC%A1%EF%BD%94%EF%BC%AE%EF%BD%89%EF%BD%87%EF%BD%88%EF%BD%94/%EF%BC%A4%EF%BD%81%EF%BD%92%EF%BD%8B%EF%BC%B3%EF%BD%85%EF%BD%91%EF%BD%95%EF%BD%85%EF%BD%8E%EF%BD%83%EF%BD%85%EF%BD%93%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

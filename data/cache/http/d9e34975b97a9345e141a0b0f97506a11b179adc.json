@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Parasol%22%20album%3A%22Talk%20to%20Me%20About%20Love%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

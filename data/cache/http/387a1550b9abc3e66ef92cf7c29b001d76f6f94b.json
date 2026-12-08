@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22%EF%BC%AB%EF%BC%A1%EF%BC%B3%EF%BC%A8%20%EF%BC%AE%EF%BC%87%20%EF%BC%AB%EF%BC%A1%EF%BC%B2%EF%BC%B2%EF%BC%B9%20%EF%BC%B3%EF%BC%A8%EF%BC%AF%EF%BC%B0%EF%BC%B0%EF%BC%A9%EF%BC%AE%EF%BC%A7%20%EF%BC%A3%EF%BC%A1%EF%BC%B2%EF%BC%B4%22%20album%3A%22Surfers%27%20Epitaph%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

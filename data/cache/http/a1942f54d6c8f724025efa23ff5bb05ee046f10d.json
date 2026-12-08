@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22%EB%AF%B8%ED%99%95%EC%9D%B8%EB%8F%99%EB%AC%BCologist%22%20album%3A%222003%3A%20a%20place%20on%20the%20sea%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

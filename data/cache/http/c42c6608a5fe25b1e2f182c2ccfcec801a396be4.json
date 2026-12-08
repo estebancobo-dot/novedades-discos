@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22C%20L%20E%20A%20R%20W%20A%20T%20E%20R%22%20album%3A%22Can%20We%20Go%20to%20the%20Pool%3F%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

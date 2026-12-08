@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22itachi%20%E3%83%84%E3%82%AF%E3%83%A8%E3%83%9F%22%20album%3A%22%E3%82%B9%E3%82%BF%E3%83%BC%E8%AA%95%E7%94%9F%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

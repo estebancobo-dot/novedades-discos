@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22not%20a%20monster%22%20album%3A%22%E4%BA%BA%E6%B0%91%E6%97%A0%E4%B8%8E%20//%20%E4%BC%A6%E6%AF%94%E7%9A%84%E6%97%AD%E6%97%A5%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

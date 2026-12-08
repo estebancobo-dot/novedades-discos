@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22known%20artiste%22%20album%3A%22%F0%9D%94%AB%F0%9D%94%AC%20%F0%9D%94%AB%F0%9D%94%9E%F0%9D%94%AA%F0%9D%94%A2%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

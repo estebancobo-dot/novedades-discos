@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22John%20Zorn%20%26%20Trigger%22%20album%3A%22The%20Bagatelles%2C%20Vol.%203%20-%20Trigger%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

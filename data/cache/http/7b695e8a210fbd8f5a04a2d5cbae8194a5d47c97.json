@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22dj%20rapture%22%20album%3A%22VAPOR%3A%20PRELUDE%20TO%20THE%20DREAM%20%EF%BC%8A%2A%E2%80%A2%CC%A9%CC%A9%CD%99%E2%9C%A9%E2%80%A2%CC%A9%CC%A9%CD%99%2A%CB%9A%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

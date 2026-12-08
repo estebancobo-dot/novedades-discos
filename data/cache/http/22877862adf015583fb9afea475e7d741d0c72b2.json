@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Lost%20Colossus%22%20album%3A%22OST%20from%20an%20MMORPG%20that%20closed%20before%20we%20were%20ready%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

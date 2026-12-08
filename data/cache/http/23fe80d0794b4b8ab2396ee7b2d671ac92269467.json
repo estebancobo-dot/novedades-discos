@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22%E7%A9%BA%E9%96%93%E7%9A%84%E8%AB%96%E7%90%86%E3%81%A8%E3%81%8D%20ANIMAL%20OBSERVER%22%20album%3A%22%E7%A9%BA%E9%96%93%E7%9A%84%E8%AB%96%E7%90%86%E3%81%A8%E3%81%8D%20OBSERVER%20IX%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22I%E2%80%99ll%20Lift%20You%20Up%2C%20We%20Can%20Love%20or%20Cry%20%28Hey%2C%20I%E2%80%99m%20in%20Love%2C%20I%E2%80%99ll%20Take%20You%20Up%20Again%29%22%20album%3A%22It%27s%20Down%20to%20You%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

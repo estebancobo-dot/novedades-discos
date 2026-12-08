@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Wave%20Notation%22%20album%3A%22Another%20Night%20Surf%20on%20the%20Gulf%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

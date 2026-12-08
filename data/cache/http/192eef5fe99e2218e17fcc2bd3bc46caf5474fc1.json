@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Paco%20Moreno%22%20album%3A%22b%20a%20l%20c%20o%20n%20y%20_%20p%20l%20a%20n%20t%20s%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

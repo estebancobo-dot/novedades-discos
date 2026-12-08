@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Cat%20O%20Nein%22%20album%3A%22Promo%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

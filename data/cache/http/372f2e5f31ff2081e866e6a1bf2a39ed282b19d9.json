@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Satori%22%20album%3A%22Your%20Life%20Is%20Worth%20Nothing%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}
