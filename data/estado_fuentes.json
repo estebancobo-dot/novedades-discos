@@ -2,7 +2,7 @@
  "fecha": "2026-12-08",
  "ventana": [
   "2025-01-01",
-  "2027-06-08"
+  "2026-12-08"
  ],
  "fuentes": {
   "scm_radar": {
@@ -734,34 +734,33 @@
    "detalle": "(lectura guardada)",
    "paginas": 40,
    "items": 35
+  },
+  "radar_listenbrainz": {
+   "nombre": "Lanzamientos del mundo por semana (ListenBrainz)",
+   "web": "https://listenbrainz.org",
+   "familia": "todas",
+   "rol": "listado",
+   "estado": "error",
+   "detalle": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+   "paginas": 0,
+   "items": 0
   }
  },
  "musicbrainz": {
-  "consultas": 3143,
+  "consultas": 0,
   "bloqueado": null
  },
  "bandcamp": {
-  "paginas": 600,
+  "paginas": 0,
   "bloqueado": null
  },
- "peticiones": 5318,
+ "peticiones": 8,
  "hosts_bloqueados": {
   "pastemagazine.com": "pastemagazine.com: cabecera cf-mitigated: challenge"
  },
  "menciones": {
-  "total": 4955,
-  "sin_pareja": 3243
+  "total": 0,
+  "sin_pareja": 0
  },
- "etiquetas_extra": {
-  "discos_sin_subgenero": 8761,
-  "con_subgenero_tras_extra": 287,
-  "consultas": {
-   "deezer": 2597,
-   "wikidata": 12
-  },
-  "bloqueos": {
-   "discogs": "api.discogs.com: HTTP 401"
-  },
-  "lastfm_sin_clave": true
- }
+ "fecha_lectura_parcial": "2026-12-08"
 }
