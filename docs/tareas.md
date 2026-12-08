@@ -59,12 +59,13 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 
 **N0.23** — Mejoras por fase: medir uno a uno los candidatos gratuitos de docs/mejoras-por-fase.md (volcado MusicBrainz, modelos de audio, NLI, sentimiento, TheAudioDB/fanart.tv) y adoptar solo lo que supere la medida actual
 
-1. a) volcado MusicBrainz: discos por mes frente a nuestros
-2. b) Discogs-EffNet o Essentia sobre 100 previas de Deezer sin etiquetas
-3. c) sentimiento de reseñas frente a notas reales
-4. d) NLI frente a las 479 etiquetas
-5. HECHO 8-dic: TheAudioDB integrado para géneros (14/40)
-6. e) TheAudioDB/fanart.tv para las portadas sin MBID
+1. Fuente de verdad: data/mejoras.yaml (límites y mejoras de cada fase; docs/mejoras-backlog.md). Se aplican una a una; «hecha» exige medida
+2. a) volcado MusicBrainz: discos por mes frente a nuestros
+3. b) Discogs-EffNet o Essentia sobre 100 previas de Deezer sin etiquetas
+4. c) sentimiento de reseñas frente a notas reales
+5. d) NLI frente a las 479 etiquetas
+6. HECHO 8-dic: TheAudioDB integrado para géneros (14/40)
+7. e) TheAudioDB/fanart.tv para las portadas sin MBID
 
 **N0.21** — Evaluar con medidas las alternativas gratuitas de docs/alternativas-por-fase.md, empezando por tres: volcado de MusicBrainz como universo, embeddings (all-MiniLM-L6-v2) para las etiquetas y rapidfuzz para duplicados; adoptar solo las que mejoren la medida
 
@@ -264,4 +265,4 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N0.20 | Una implementación más de la fase recoger (no se rehace la app): leer cada día los lanzamientos del mundo (ListenBrainz fresh-releases, gratis) y medir cada semana cuántos álbumes de nuestros géneros están en la web; descubrir con las etiquetas del disco y del artista los que faltan | scraper/radar.py, data/fuentes.yaml, data/config.yaml | comprobación cobertura_universo: ≥ 80 % de los álbumes con etiqueta de nuestros géneros de las últimas 4 semanas están en la web o descartados con motivo | en_curso |
 | N0.21 | Evaluar con medidas las alternativas gratuitas de docs/alternativas-por-fase.md, empezando por tres: volcado de MusicBrainz como universo, embeddings (all-MiniLM-L6-v2) para las etiquetas y rapidfuzz para duplicados; adoptar solo las que mejoren la medida | docs/alternativas-por-fase.md, requirements.txt, scraper/mapear.py | tabla con medida antes/después de cada alternativa en docs/alternativas-por-fase.md; test que falla si baja la precisión de la regla adoptada | pendiente |
 | N0.22 | Gestión del proyecto: dependencias, bloqueos y pasos de bajo nivel por tarea; «siguiente tarea» automática; índice de docs | scraper/tareas.py, data/tareas.yaml, docs/README.md, CLAUDE.md | tests/test_tareas.py (dependencias existen, sin ciclos, orden respeta dependencias) y python -m scraper.tareas --siguiente | hecha |
-| N0.23 | Mejoras por fase: medir uno a uno los candidatos gratuitos de docs/mejoras-por-fase.md (volcado MusicBrainz, modelos de audio, NLI, sentimiento, TheAudioDB/fanart.tv) y adoptar solo lo que supere la medida actual | docs/mejoras-por-fase.md, docs/alternativas-por-fase.md, scraper/enriquecer.py | cada candidato con cifra frente a la medida base en docs/alternativas-por-fase.md; test del que se adopte | pendiente |
+| N0.23 | Mejoras por fase: medir uno a uno los candidatos gratuitos de docs/mejoras-por-fase.md (volcado MusicBrainz, modelos de audio, NLI, sentimiento, TheAudioDB/fanart.tv) y adoptar solo lo que supere la medida actual | data/mejoras.yaml, scraper/mejoras.py, docs/mejoras-por-fase.md, docs/alternativas-por-fase.md, scraper/enriquecer.py | cada candidato con cifra frente a la medida base en docs/alternativas-por-fase.md; test del que se adopte | pendiente |

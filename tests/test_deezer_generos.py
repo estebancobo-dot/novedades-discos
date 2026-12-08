@@ -33,3 +33,12 @@ def test_indie_rock_da_subgenero():
 def test_theaudiodb_estilo_da_subgenero():
     d = {"artista": "x", "titulo": "y", "etiquetas_extra": [{"etiqueta": "Death Metal", "origen": "theaudiodb"}]}
     assert "death-metal" in clasificar_disco(d, TAX, MAPEO, Counter(), {})["subgeneros"]
+
+
+def test_artista_principal_y_titulo_base():
+    from scraper.enriquecer import artista_principal, titulo_base
+    assert artista_principal("Julien Baker & TORRES") == "Julien Baker"
+    assert artista_principal("Ike Reilly feat. Shane Reilly") == "Ike Reilly"
+    assert artista_principal("Simon & Garfunkel") == "Simon"      # límite conocido: solo se usa como segundo intento
+    assert titulo_base("Words Are Dead (Deluxe Edition)") == "Words Are Dead"
+    assert titulo_base("Older (Live in Concert)") == "Older (Live in Concert)"

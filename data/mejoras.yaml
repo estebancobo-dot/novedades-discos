@@ -1,0 +1,86 @@
+# Límites conocidos y mejoras posibles de cada fase de la carga (scraper/pipeline.py FASES).
+# Se aplican UNA A UNA, en el orden de la lista. estado: hecha | pendiente | usuario (lo tiene que hacer el usuario) | descartada
+# Cada mejora hecha dice con qué se midió; cada descartada, por qué. Escribe docs/mejoras-backlog.md (python -m scraper.mejoras).
+fases:
+  recoger:
+    limites:
+      - "Identificar en MusicBrainz va a 1 consulta/s (intervalos de data/config.yaml)"
+      - "Cada RSS paginado se lee hasta 40 páginas; lo anterior no se ve"
+      - "5.074 candidatos descartados por «fuente mixta y ningún subgénero»; 4.073 sin ninguna etiqueta (medido 8-dic)"
+      - "Semana 20-27 nov: 40 de 1.318 álbumes de nuestros géneros y solo 2 en la web (medido 8-dic)"
+      - "Las reseñas tardan semanas (resenas_mes_espera_dias 30): un mes reciente siempre parece pobre"
+    mejoras:
+      - {id: R1, que: "Radar de ListenBrainz (novedades por fecha)", estado: hecha, medida: "código en main; efecto en la carga de hoy (N0.20)"}
+      - {id: R2, que: "Radar de MusicBrainz por etiquetas del disco (synthwave, retrowave…)", estado: hecha, medida: "código en main; synthwave 166 → comprobar tras la carga (N0.16)"}
+      - {id: R3, que: "Volcado completo de MusicBrainz: discos por mes frente a los nuestros", estado: pendiente, tarea: N0.23}
+      - {id: R4, que: "Rescatar los descartados sin etiquetas con géneros de Deezer y TheAudioDB (ver enriquecer)", estado: hecha, medida: "Deezer 39/40 con género; TheAudioDB 14/40 por artista"}
+      - {id: R5, que: "Más fuentes de reseñas por género (blues, folk, punk, indie)", estado: hecha, medida: "folkandtumble añadida; Punknews y Sputnikmusic pendientes de probar", tarea: N0.19}
+  enriquecer:
+    limites:
+      - "Deezer: 8.661 de 10.185 discos publicados con enlace (85 %); faltan 1.524 (colaboraciones, «Deluxe Edition», artista mal leído)"
+      - "Discogs responde 401 sin token; Last.fm sin clave; iTunes apagado por bloqueo"
+      - "Solo 279 de 8.059 discos sin subgénero se resolvieron con etiquetas extra (3,5 %)"
+      - "Wikidata solo para artistas con enlace en MusicBrainz (160 consultas)"
+    mejoras:
+      - {id: E1, que: "Géneros del álbum de Deezer como etiqueta", estado: hecha, medida: "39 de 40 sin etiquetas los tienen; 5 de 40 reciben subgénero con la regla actual; tests/test_deezer_generos.py"}
+      - {id: E2, que: "TheAudioDB (clave pública) para género/estilo del artista", estado: hecha, medida: "14 de 40 (35 %); tope 1.200 consultas por carga"}
+      - {id: E3, que: "Deezer: segundo intento con el primer artista y sin «(Deluxe Edition)»", estado: hecha, medida: "15 de 60 de los que fallaban se rescatan (25 %, ≈380 discos); «Live» no se toca"}
+      - {id: E4, que: "Token de Discogs (gratis)", estado: usuario, medida: "sin token 401 comprobado el 8-dic"}
+      - {id: E5, que: "Clave de Last.fm (gratis)", estado: usuario}
+      - {id: E6, que: "Modelo de audio (Essentia/Discogs-EffNet) sobre la muestra de 30 s de Deezer", estado: pendiente, tarea: N0.23}
+      - {id: E7, que: "Wikidata también por búsqueda de nombre cuando MusicBrainz no trae enlace", estado: pendiente}
+  criticas:
+    limites:
+      - "Solo discos con artículo propio en Wikipedia (≈1.062 en 2025, 791 en 2026)"
+      - "Listas de fin de año: 2 por año en 2023 y 2024"
+    mejoras:
+      - {id: C1, que: "Listas de fin de año de 2023 y 2024 (más fuentes)", estado: pendiente, tarea: N0.7}
+      - {id: C2, que: "Modelo de sentimiento sobre el texto de reseñas sin nota", estado: pendiente, tarea: N0.23}
+  clasificar:
+    limites:
+      - "Regla de palabras: 88 % de precisión y 56 % de cobertura (medido)"
+      - "Muestra revisada de 60 discos (38 correctos): pequeña"
+      - "Familias genéricas (Rock, Metal) no bastan en fuentes mixtas: se exige subgénero"
+    mejoras:
+      - {id: K1, que: "Regla de palabras antes de Claude", estado: hecha, medida: "88 % / 56 %"}
+      - {id: K2, que: "Embeddings MiniLM y rapidfuzz para etiquetas", estado: descartada, medida: "48-65 % y 77 % (con 27 % de cobertura): peores que la regla"}
+      - {id: K3, que: "Ampliar la muestra revisada de 60 a 300 discos", estado: pendiente, tarea: N0.19}
+      - {id: K4, que: "Modelo NLI sin ejemplos contra las 479 etiquetas", estado: pendiente, tarea: N0.23}
+  mapear:
+    limites:
+      - "2.630 etiquetas pendientes; sin Claude (el usuario no pone el token)"
+    mejoras:
+      - {id: M1, que: "Vaciar pendientes con regla de palabras + Wikidata en cada carga", estado: hecha, medida: "default --max 1000"}
+      - {id: M2, que: "NLI / DBpedia para el resto", estado: pendiente, tarea: N0.10}
+  clasificar_2:
+    limites: ["Repite clasificar con lo mapeado; mismo límite"]
+    mejoras: []
+  artistas:
+    limites:
+      - "max_consultas 4.000 por ejecución; la ficha no tiene miembros ni estilos"
+    mejoras:
+      - {id: A1, que: "Miembros, años y estilos con Wikidata", estado: pendiente, tarea: N4.12}
+  informe:
+    limites: ["Solo texto generado; sin medida propia"]
+    mejoras: []
+  portadas:
+    limites:
+      - "428 discos sin MBID sin portada del Cover Art Archive; iTunes apagado; 263 portadas de revistas sin re-alojar"
+    mejoras:
+      - {id: P1, que: "Guardar siempre las portadas nuevas (git add -f)", estado: hecha, medida: "N0.15, 474 portadas"}
+      - {id: P2, que: "TheAudioDB y fanart.tv como portada de respaldo", estado: pendiente, tarea: N3.4}
+  web:
+    limites: ["Rediseño pendiente (N9)", "Tidal: enlace directo en 36 % de los discos"]
+    mejoras:
+      - {id: W1, que: "Probar variantes de enlace Tidal en el móvil", estado: usuario, medida: "site/prueba-tidal.html", tarea: N0.17}
+  referencias:
+    limites: ["Una sola referencia independiente (Metacritic)"]
+    mejoras:
+      - {id: F1, que: "Comparar con las listas de Wikipedia y el volcado de MusicBrainz", estado: pendiente, tarea: N0.23}
+  validar:
+    limites: ["8 requisitos sin comprobar; 4 avisos"]
+    mejoras:
+      - {id: V1, que: "Comprobaciones de cobertura del universo (≥ 80 % últimas 4 semanas) y synthwave", estado: pendiente, tarea: N0.20}
+  auditoria:
+    limites: ["Solo cruza peticiones con pruebas"]
+    mejoras: []

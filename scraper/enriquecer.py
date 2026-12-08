@@ -24,6 +24,20 @@ from .http import Bloqueado, Navegador, Prohibido, guardar_json
 from .util import normalizar, similitud
 
 
+RX_COLAB = re.compile(r"\s+(?:&|and|vs\.?|feat\.?|ft\.?|with|x|\+|/|special guests?:?)\s+|\s*,\s+", re.I)
+RX_EDICION = re.compile(r"\s*[\(\[][^)\]]*(deluxe|edition|remaster|version|expanded|anniversary|bonus)[^)\]]*[\)\]]", re.I)
+
+
+def artista_principal(a: str) -> str:
+    """«Julien Baker & TORRES» → «Julien Baker» (Deezer lista al primero)."""
+    return RX_COLAB.split(a)[0].strip() or a
+
+
+def titulo_base(t: str) -> str:
+    """Quita «(Deluxe Edition)», «[Remastered]»…; NO quita «Live»: un directo es otro disco."""
+    return RX_EDICION.sub("", t).strip() or t
+
+
 class Extras:
     def __init__(self, nav: Navegador, cfg: dict, ruta_cache: str):
         self.nav, self.cfg, self.ruta = nav, cfg, ruta_cache
@@ -148,6 +162,14 @@ class Extras:
                     mejor, puntos = a, st + sa
             if mejor:
                 break
+        if not mejor:                      # N0.19: colaboraciones y «(Deluxe Edition)»: 15 de 60 de los que fallaban se rescatan
+            art2, tit2 = artista_principal(artista), titulo_base(titulo)
+            if (art2, tit2) != (artista, titulo):
+                d = self._json("deezer", f'https://api.deezer.com/search/album?limit=10&q={urllib.parse.quote(f"artist:{chr(34)}{art2}{chr(34)} album:{chr(34)}{tit2}{chr(34)}")}')
+                for a in (d or {}).get("data", []):
+                    st, sa = similitud(a.get("title"), tit2), similitud((a.get("artist") or {}).get("name"), art2)
+                    if st >= 0.86 and sa >= 0.86 and st + sa > puntos:
+                        mejor, puntos = a, st + sa
         res = {"_no": dt.date.today().isoformat()}
         if mejor:
             res = {"id": mejor["id"], "url": mejor.get("link"), "tipo": mejor.get("record_type"),
