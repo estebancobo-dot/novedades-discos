@@ -103,3 +103,14 @@ depende de que alguna fuente nombre el disco. No hay que rehacer la app: es **un
 - **Hallazgo:** Deezer ya se consultaba para cada disco pero se ignoraban sus géneros. En una muestra de 40 sin etiquetas, 39 tenían género en Deezer; con la regla actual 5 de 40 obtienen subgénero (indie-rock, folk…) y los de «Country»/«Blues» suman familia (3 de 4 «Country» acertados; «Maoli» fue un falso positivo). Pop, Electro y Dance siguen fuera, como debe ser. «Metal» y «Rock» solos no bastan (la taxonomía exige subgénero): siguen fuera, a propósito.
 - **Cambio hecho:** `scraper/enriquecer.py` guarda los géneros de Deezer como etiquetas con origen `deezer` (peso 2); prueba `tests/test_deezer_generos.py`. Efecto real: se mide en la próxima carga (`etiquetas_extra.con_subgenero_tras_extra` en `data/estado_fuentes.json`, hoy 279).
 - **Pendiente:** Discogs (token), probar MusicBrainz por artista para los 3.058 de `radar_deezer` sin MBID, y repetir la muestra de 45 tras la carga.
+
+### Fuentes de reseñas buscadas el 8-dic (N0.19, paso 4)
+| Fuente | Resultado |
+|---|---|
+| Folk and Tumble (folk/americana/blues) | **Añadida** (`folkandtumble`): RSS limpio, robots lo permite; pocas reseñas al mes |
+| American Blues Scene | Descartada: mezcla conciertos y reseñas sin patrón fiable |
+| Folk Radio UK | Ya cubierta (`klof`, redirige a klofmag.com) |
+| Under the Radar | Cloudflare («Just a moment», 403): no se intenta saltar |
+| Brooklyn Vegan | Feed existe, pero es noticias y conciertos: sin probar para reseñas |
+| Punknews | Sin feed confirmado: pendiente |
+| Sputnikmusic (géneros), Metacritic por género, AOTY por género | Metacritic ya se usa como referencia; AOTY bloquea; Sputnik pendiente de probar |
