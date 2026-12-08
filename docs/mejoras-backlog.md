@@ -2,7 +2,7 @@
 
 Escrito por `python -m scraper.mejoras` desde `data/mejoras.yaml`. Se aplican una a una; «hecha» exige medida.
 
-**48 mejoras** · hechas 11 · pendientes 29 · del usuario 4 · descartadas 4
+**48 mejoras** · hechas 12 · pendientes 27 · del usuario 2 · descartadas 7
 
 ## recoger
 
@@ -22,8 +22,8 @@ Escrito por `python -m scraper.mejoras` desde `data/mejoras.yaml`. Se aplican un
 - `R4` [hecha] Rescatar los descartados sin etiquetas con géneros de Deezer y TheAudioDB (ver enriquecer) — Deezer 39/40 con género; TheAudioDB 14/40 por artista
 - `R5` [hecha] Más fuentes de reseñas por género (blues, folk, punk, indie) — folkandtumble añadida; Punknews y Sputnikmusic pendientes de probar (tarea N0.19)
 - `R6` [descartada] Wikidata SPARQL: álbumes con fecha y género en un rango — 8-dic: solo 104 álbumes en todo noviembre 2026 (81 con género) frente a ≈1.300 por semana en el universo: sirve de complemento, no de fuente
-- `R7` [pendiente] Apple Music: feed público de novedades (rss.marketingtools.apple.com), sin clave (tarea N0.23)
-- `R8` [pendiente] Deezer: novedades editoriales por país/género (api.deezer.com/editorial, ya se usa el dominio) (tarea N0.23)
+- `R7` [descartada] Apple Music: feed público de novedades — 8-dic: rss.marketingtools.apple.com responde 502 y el feed antiguo solo trae listas de «más escuchados», no novedades por fecha
+- `R8` [descartada] Deezer: novedades editoriales por género (/editorial/ID/releases) — 8-dic: devuelve 0 discos en los 5 géneros probados (0, 152, 84, 85, 129); el radar de Deezer actual sigue siendo la vía
 - `R9` [pendiente] Volcados de Discogs (CC0, mensuales): lanzamientos con género y estilo por año (tarea N0.23)
 - `R10` [pendiente] Estudiar proyectos de GitHub de seguimiento de novedades (MusicReleaseTracker, ynori7/music, numutracker) para fuentes que no tenemos (tarea N0.19)
 - `R11` [pendiente] Scrapy/trafilatura/extruct (schema.org MusicAlbum) para fuentes sin RSS (tarea N0.23)
@@ -43,8 +43,8 @@ Escrito por `python -m scraper.mejoras` desde `data/mejoras.yaml`. Se aplican un
 - `E1` [hecha] Géneros del álbum de Deezer como etiqueta — 39 de 40 sin etiquetas los tienen; 5 de 40 reciben subgénero con la regla actual; tests/test_deezer_generos.py
 - `E2` [hecha] TheAudioDB (clave pública) para género/estilo del artista — 14 de 40 (35 %); tope 1.200 consultas por carga
 - `E3` [hecha] Deezer: segundo intento con el primer artista y sin «(Deluxe Edition)» — 15 de 60 de los que fallaban se rescatan (25 %, ≈380 discos); «Live» no se toca
-- `E4` [usuario] Token de Discogs (gratis): el workflow ya lo lee de secrets.DISCOGS_TOKEN pero el registro de la carga del 7-dic muestra DISCOGS_TOKEN vacío, o sea el secreto NO existe — registro de la carga 47936183408 y 401 comprobado
-- `E5` [usuario] Clave de Last.fm (gratis): LASTFM_KEY también vacío en el registro — mismo registro
+- `E4` [hecha] Token de Discogs (gratis): el workflow ya lo lee de secrets.DISCOGS_TOKEN pero el registro de la carga del 7-dic muestra DISCOGS_TOKEN vacío, o sea el secreto NO existe — 8-dic: el usuario creó el secreto DISCOGS_TOKEN; falta comprobar en la próxima carga que estado_fuentes.json ya no dice «discogs: HTTP 401» y cuántos discos resuelve
+- `E5` [descartada] Clave de Last.fm (gratis): LASTFM_KEY también vacío en el registro — 8-dic: Last.fm no deja crear la clave (lo dice el usuario); se sustituye por ListenBrainz, Deezer y TheAudioDB
 - `E8` [hecha] Comprobar que el enlace de Tidal existe (404 → se quita y la web ofrece búsqueda) — 3 de 60 enlaces de MusicBrainz eran 404 (5 %, ≈190 de 3.716), el del Molotovs incluido; tests/test_deezer_generos.py (tarea N0.17)
 - `E6` [pendiente] Modelo de audio (Essentia/Discogs-EffNet) sobre la muestra de 30 s de Deezer (tarea N0.23)
 - `E7` [pendiente] Wikidata también por búsqueda de nombre cuando MusicBrainz no trae enlace
