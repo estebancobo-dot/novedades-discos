@@ -1,0 +1,1 @@
+{"url": "https://www.wikidata.org/w/api.php?format=json&action=wbsearchentities&search=doompop&language=en&type=item&limit=7", "estado": 200, "texto": "{\"searchinfo\":{\"search\":\"doompop\"},\"search\":[],\"success\":1}"}
