@@ -2,7 +2,7 @@
 
 Escrito por `python -m scraper.mejoras` desde `data/mejoras.yaml`. Se aplican una a una; «hecha» exige medida.
 
-**49 mejoras** · hechas 13 · pendientes 27 · del usuario 2 · descartadas 7
+**49 mejoras** · hechas 14 · pendientes 26 · del usuario 2 · descartadas 7
 
 ## recoger
 
@@ -18,7 +18,7 @@ Escrito por `python -m scraper.mejoras` desde `data/mejoras.yaml`. Se aplican un
 
 - `R1` [hecha] Radar de ListenBrainz (novedades por fecha) — código en main; efecto en la carga de hoy (N0.20)
 - `R2` [hecha] Radar de MusicBrainz por etiquetas del disco (synthwave, retrowave…) — código en main; synthwave 166 → comprobar tras la carga (N0.16)
-- `R3` [pendiente] Volcado completo de MusicBrainz: discos por mes frente a los nuestros — 8-dic: lector scraper/universo.py + workflow universo.yml listos (prueba con paquete inventado); falta ejecutarlo en GitHub (~8 GB) y medir (tarea N0.23)
+- `R3` [hecha] Volcado completo de MusicBrainz: discos por mes frente a los nuestros — 8-dic: universo medido (docs/auditoria-carga.md §9): 7.737 álbumes 2025-26 con etiquetas de nuestros géneros, 2.209 en la web = 29 %; falta decidir el subconjunto para la comprobación (tarea N0.23)
 - `R4` [hecha] Rescatar los descartados sin etiquetas con géneros de Deezer y TheAudioDB (ver enriquecer) — Deezer 39/40 con género; TheAudioDB 14/40 por artista
 - `R13` [hecha] Tramo de fechas (--fechas) ya no descarta los discos posteriores al tramo — 8-dic: el relleno 2025-01-01:2026-12-08 dejó 0 de 198 discos próximos (Próximos vacío en la web); corregido en recoger.py y prueba en tests/test_casos_de_uso.py; los próximos vuelven con la siguiente recogida normal
 - `R5` [hecha] Más fuentes de reseñas por género (blues, folk, punk, indie) — folkandtumble añadida; Punknews y Sputnikmusic pendientes de probar (tarea N0.19)

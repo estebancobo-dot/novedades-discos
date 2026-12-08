@@ -134,3 +134,15 @@ Se revisaron 24 discos más (de 40 al azar; los 16 restantes no pude juzgarlos c
 | Nightride.fm (blog) | Sin RSS (devuelve la web) |
 | AOTY «New Synthwave Albums» | Bloquea (regla del proyecto: no se intenta saltar) |
 Quedan Sideline y ReGen (ya en uso) para la familia synthdark; el hueco de reseñas de synthwave sigue abierto (excepción `synthdark 2025-01`).
+
+## 9. Universo de MusicBrainz medido (8-dic-2026, N0.20 / R3)
+
+Volcado completo de MusicBrainz (CC0, `universo.yml`, tercer intento): **7.737 álbumes de 2025 en adelante con alguna etiqueta que cae en nuestros géneros**. Comparados por `mbid` con `data/discos.json` (11.745 discos):
+
+| Tramo | Álbumes en MusicBrainz | Ya en la web | Cobertura |
+|---|---|---|---|
+| Todo 2025-2026 | 7.737 | 2.209 | **29 %** |
+| 2026-03 a 2026-10 (meses completos) | 158–230 por mes | 46–96 por mes | 25–42 % |
+| 2026-11 | 110 | 39 | 35 % |
+
+Lectura honesta: el umbral del 80 % de N0.20 **no se cumple y no se puede cumplir con esta definición**. El universo incluye muchos álbumes de autoedición con una sola etiqueta puesta por un usuario, que ninguna reseña ni calendario recoge. Antes de poner la comprobación automática hay que decidir qué subconjunto cuenta (p. ej. con ≥ 2 etiquetas o con reseña/Deezer/Bandcamp). Hoy la cifra queda medida y apuntada, no cerrada.
