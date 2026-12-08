@@ -16777,9 +16777,11 @@
   "estado": "proximamente",
   "sello": "Joy of Life International",
   "familias": [
+   "folk",
    "indiepop"
   ],
   "subgeneros": [
+   "folk-rock",
    "indie-rock"
   ],
   "etiquetas_originales": [],
@@ -35015,7 +35017,8 @@
    "metal"
   ],
   "subgeneros": [
-   "black-metal"
+   "black-metal",
+   "doom-metal"
   ],
   "etiquetas_originales": [
    "atmospheric black metal, black doom metal, black metal ambient, black metal doom metal belarus, doom metal, dsbm, epic black metal, folk metal, metal, post black metal, true black metal"
@@ -49196,8 +49199,8 @@
    "metal"
   ],
   "subgeneros": [
-   "black-metal",
-   "grindcore"
+   "grindcore",
+   "black-metal"
   ],
   "etiquetas_originales": [
    "black metal, grindcore, metal"
@@ -79784,13 +79787,11 @@
   "sello": "Cultus",
   "familias": [
    "metal",
-   "punkgarage",
    "rock"
   ],
   "subgeneros": [
-   "experimental-rock",
    "grindcore",
-   "punk"
+   "experimental-rock"
   ],
   "etiquetas_originales": [
    "goregrind"
@@ -719919,6 +719920,193 @@
     "i": 3911988161,
     "s": 207,
     "t": "All or Nothing"
+   }
+  ],
+  "subgeneros_frontera": []
+ },
+ {
+  "id": "fetty-wap-zavier",
+  "artista": "Fetty Wap",
+  "titulo": "Zavier",
+  "fecha": "2026-03-27",
+  "fecha_exacta": true,
+  "fecha_origen": "musicbrainz",
+  "estado": "publicado",
+  "sello": "300 Entertainment",
+  "familias": [
+   "hardrock"
+  ],
+  "subgeneros": [
+   "aor"
+  ],
+  "etiquetas_originales": [],
+  "descripciones": [],
+  "etiquetas_musicbrainz_bandcamp": [
+   "hip hop",
+   "pop rap",
+   "trap",
+   "contemporary r&b",
+   "east coast hip hop",
+   "electronic",
+   "uk garage",
+   "2010s",
+   "trap rap"
+  ],
+  "portada": "https://coverartarchive.org/release-group/67881c3a-77c1-4e8a-9759-aa1d771568c3/front-250",
+  "pistas": 18,
+  "tipo": "álbum",
+  "tipo_verificado": true,
+  "idioma": "eng",
+  "fuentes": [
+   {
+    "id": "radar_deezer",
+    "nombre": "Radar de artistas (Deezer)",
+    "rol": "listado",
+    "url": "https://www.deezer.com/album/946676491",
+    "fecha": null
+   }
+  ],
+  "resenas": [],
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/1885054146",
+   "spotify": "https://open.spotify.com/prerelease/6oRLAcmOrMC0D6havW0KuY",
+   "tidal": "https://tidal.com/album/509801268",
+   "musicbrainz": "https://musicbrainz.org/release-group/67881c3a-77c1-4e8a-9759-aa1d771568c3",
+   "deezer": "https://www.deezer.com/album/946676491"
+  },
+  "enlace_artista_bandcamp": null,
+  "en_bandcamp": false,
+  "mbid": "67881c3a-77c1-4e8a-9759-aa1d771568c3",
+  "mbid_artistas": [
+   "e3492ea0-5997-4241-a7bf-2fd7fb1bfad1"
+  ],
+  "requiere_subgenero": true,
+  "primera_mencion": null,
+  "detectado": "2026-12-07",
+  "deezer": {
+   "id": 946676491,
+   "pistas": 17,
+   "portada": "https://cdn-images.dzcdn.net/images/cover/ec6b1d0ad443cb806e71f7976d02ab9f/250x250-000000-80-0-0.jpg",
+   "portada_grande": "https://cdn-images.dzcdn.net/images/cover/ec6b1d0ad443cb806e71f7976d02ab9f/1000x1000-000000-80-0-0.jpg",
+   "tipo": "album",
+   "url": "https://www.deezer.com/album/946676491"
+  },
+  "canciones": [
+   {
+    "i": 3919515911,
+    "s": 155,
+    "t": "Right Back To You"
+   },
+   {
+    "i": 3919515921,
+    "s": 218,
+    "t": "Like A Taylor (feat. Wiz Khalifa)"
+   },
+   {
+    "i": 3919515931,
+    "s": 185,
+    "t": "Real Love (feat. Honey Bxby)"
+   },
+   {
+    "i": 3919515941,
+    "s": 224,
+    "t": "White Roses (feat. Divinity & Ymanie)"
+   },
+   {
+    "i": 3919515951,
+    "s": 127,
+    "t": "Nasty (feat. Tink)"
+   },
+   {
+    "i": 3919515961,
+    "s": 206,
+    "t": "N LUV (feat. Monty)"
+   },
+   {
+    "i": 3919515971,
+    "s": 162,
+    "t": "Spot Back (feat. Rob McCoy)"
+   },
+   {
+    "i": 3919515981,
+    "s": 236,
+    "t": "Favorite Girl"
+   },
+   {
+    "i": 3919515991,
+    "s": 289,
+    "t": "Fool For You"
+   },
+   {
+    "i": 3919516001,
+    "s": 192,
+    "t": "Say When"
+   },
+   {
+    "i": 3919516011,
+    "s": 189,
+    "t": "With It Or What"
+   },
+   {
+    "i": 3919516021,
+    "s": 163,
+    "t": "BossDon (feat. Max B)"
+   },
+   {
+    "i": 3919516031,
+    "s": 259,
+    "t": "Eastside Mz"
+   },
+   {
+    "i": 3919516041,
+    "s": 181,
+    "t": "LYG (feat. Oskama Esteban)"
+   },
+   {
+    "i": 3919516051,
+    "s": 224,
+    "t": "Real Ones (feat. Albee Al & Harrd Luck)"
+   },
+   {
+    "i": 3919516061,
+    "s": 162,
+    "t": "Never Tell"
+   },
+   {
+    "i": 3919516071,
+    "s": 328,
+    "t": "I Remember/Dear Zavier (feat. G Herbo)"
+   }
+  ],
+  "sello_origen": "deezer",
+  "etiquetas_extra": [
+   {
+    "etiqueta": "hip-hop",
+    "origen": "wikidata"
+   },
+   {
+    "etiqueta": "trap music",
+    "origen": "wikidata"
+   },
+   {
+    "etiqueta": "pop rap",
+    "origen": "wikidata"
+   },
+   {
+    "etiqueta": "Hip Hop",
+    "origen": "discogs"
+   },
+   {
+    "etiqueta": "Rap",
+    "origen": "theaudiodb"
+   },
+   {
+    "etiqueta": "West Coast Rap",
+    "origen": "theaudiodb"
+   },
+   {
+    "etiqueta": "Rap/Hip Hop",
+    "origen": "deezer"
    }
   ],
   "subgeneros_frontera": []
@@ -1466772,7 +1466960,9 @@
   "familias": [
    "country"
   ],
-  "subgeneros": [],
+  "subgeneros": [
+   "traditional-country"
+  ],
   "etiquetas_originales": [
    "Reviews",
    "Melvin Litton",
@@ -1632909,6 +1633099,59 @@
    {
     "etiqueta": "Folk",
     "origen": "deezer"
+   }
+  ],
+  "subgeneros_frontera": []
+ },
+ {
+  "id": "lil-yachty-its-us-vol-2",
+  "artista": "Lil Yachty",
+  "titulo": "It's Us Vol. 2",
+  "fecha": "2026-03-09",
+  "fecha_exacta": true,
+  "fecha_origen": "fuente",
+  "estado": "publicado",
+  "sello": null,
+  "familias": [
+   "hardrock"
+  ],
+  "subgeneros": [
+   "aor"
+  ],
+  "etiquetas_originales": [],
+  "descripciones": [],
+  "etiquetas_musicbrainz_bandcamp": [],
+  "portada": "https://cdn-images.dzcdn.net/images/cover/9007524fd5288a1f9f03643f2ada2fcc/250x250-000000-80-0-0.jpg",
+  "pistas": null,
+  "tipo": "álbum",
+  "tipo_verificado": false,
+  "idioma": null,
+  "fuentes": [
+   {
+    "id": "radar_deezer",
+    "nombre": "Radar de artistas (Deezer)",
+    "rol": "listado",
+    "url": "https://www.deezer.com/album/934464711",
+    "fecha": null
+   }
+  ],
+  "resenas": [],
+  "enlaces": {},
+  "enlace_artista_bandcamp": null,
+  "en_bandcamp": false,
+  "mbid": null,
+  "mbid_artistas": [],
+  "requiere_subgenero": true,
+  "primera_mencion": null,
+  "detectado": "2026-12-06",
+  "etiquetas_extra": [
+   {
+    "etiqueta": "Hip-Hop",
+    "origen": "theaudiodb"
+   },
+   {
+    "etiqueta": "West Coast Rap",
+    "origen": "theaudiodb"
    }
   ],
   "subgeneros_frontera": []
