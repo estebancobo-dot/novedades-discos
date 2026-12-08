@@ -18276,6 +18276,72 @@
   "subgeneros_frontera": []
  },
  {
+  "id": "kenneth-james-gibson-liturgies-of-erosion-and-return",
+  "artista": "Kenneth James Gibson",
+  "titulo": "Liturgies of Erosion and Return",
+  "fecha": "2027-01-20",
+  "fecha_exacta": true,
+  "fecha_origen": "musicbrainz",
+  "estado": "proximamente",
+  "sello": "Past Inside the Present",
+  "familias": [
+   "rock"
+  ],
+  "subgeneros": [
+   "experimental-rock"
+  ],
+  "etiquetas_originales": [],
+  "descripciones": [],
+  "etiquetas_musicbrainz_bandcamp": [
+   "Ambient",
+   "ambience",
+   "ambient electronic",
+   "ambient music",
+   "background music",
+   "drone",
+   "drone ambient",
+   "meditation",
+   "meditative",
+   "minimal ambient",
+   "Indianapolis"
+  ],
+  "portada": "https://coverartarchive.org/release-group/49086ef4-cc53-4126-b53f-e3add385061f/front-250",
+  "pistas": 8,
+  "tipo": "álbum",
+  "tipo_verificado": true,
+  "idioma": "eng",
+  "fuentes": [
+   {
+    "id": "wikipedia",
+    "nombre": "Wikipedia – List of albums",
+    "rol": "listado",
+    "url": "https://en.wikipedia.org/wiki/Lists_of_albums",
+    "fecha": null
+   }
+  ],
+  "resenas": [],
+  "enlaces": {
+   "bandcamp": "https://pitp.bandcamp.com/album/liturgies-of-erosion-and-return",
+   "musicbrainz": "https://musicbrainz.org/release-group/49086ef4-cc53-4126-b53f-e3add385061f"
+  },
+  "enlace_artista_bandcamp": "https://kennethjamesgibson.bandcamp.com/",
+  "en_bandcamp": true,
+  "mbid": "49086ef4-cc53-4126-b53f-e3add385061f",
+  "mbid_artistas": [
+   "7a1d28be-3e8c-4abd-a53d-deffb81750d9"
+  ],
+  "requiere_subgenero": true,
+  "primera_mencion": null,
+  "detectado": "2026-12-07",
+  "etiquetas_extra": [
+   {
+    "etiqueta": "techno",
+    "origen": "wikidata"
+   }
+  ],
+  "subgeneros_frontera": []
+ },
+ {
   "id": "valley-do-you-need-to-be-entertained",
   "artista": "Valley",
   "titulo": "Do You Need to Be Entertained?",
@@ -174446,12 +174512,10 @@
   "estado": "publicado",
   "sello": "Young God Records",
   "familias": [
-   "punkgarage",
    "rock"
   ],
   "subgeneros": [
-   "experimental-rock",
-   "post-punk"
+   "experimental-rock"
   ],
   "etiquetas_originales": [
    "News",
@@ -617119,6 +617183,117 @@
   "subgeneros_frontera": []
  },
  {
+  "id": "bong-ra-esoterik",
+  "artista": "Bong-Ra",
+  "titulo": "Esoterik",
+  "fecha": "2026-03-20",
+  "fecha_exacta": true,
+  "fecha_origen": "musicbrainz",
+  "estado": "publicado",
+  "sello": "Debemur Morti Productions",
+  "familias": [
+   "punkgarage"
+  ],
+  "subgeneros": [
+   "hardcore"
+  ],
+  "etiquetas_originales": [],
+  "descripciones": [],
+  "etiquetas_musicbrainz_bandcamp": [
+   "breakcore",
+   "raggacore",
+   "electronic",
+   "idm",
+   "jungle",
+   "cybergrind",
+   "breakbeat",
+   "breaks",
+   "doom metal",
+   "drum and bass",
+   "dubstep",
+   "electronica",
+   "gabber",
+   "hard techno",
+   "industrial",
+   "metal",
+   "noise",
+   "speedcore",
+   "techno",
+   "elektronisch"
+  ],
+  "portada": "https://coverartarchive.org/release-group/9d572cae-84fd-45bb-9f6f-a8b77d9605c3/front-250",
+  "pistas": 5,
+  "tipo": "álbum",
+  "tipo_verificado": true,
+  "idioma": "eng",
+  "fuentes": [
+   {
+    "id": "radar_deezer",
+    "nombre": "Radar de artistas (Deezer)",
+    "rol": "listado",
+    "url": "https://www.deezer.com/album/901889752",
+    "fecha": null
+   }
+  ],
+  "resenas": [],
+  "enlaces": {
+   "discogs": "https://www.discogs.com/release/36834295",
+   "bandcamp": "https://bong-ra.bandcamp.com/album/esoterik",
+   "spotify": "https://open.spotify.com/album/4CeFM8zBJgQfefXrRp2GzX",
+   "qobuz": "https://www.qobuz.com/gb-en/album/esoterik-bong-ra/nvzd8wyj578fr",
+   "tidal": "https://tidal.com/album/491461228",
+   "debemur-morti.com": "https://www.debemur-morti.com/en/bong-ra/3208-bong-ra-esoterik-dmp-exclusive-vinyl-0652733800794.html",
+   "musicbrainz": "https://musicbrainz.org/release-group/9d572cae-84fd-45bb-9f6f-a8b77d9605c3",
+   "deezer": "https://www.deezer.com/album/901889752"
+  },
+  "enlace_artista_bandcamp": "https://bong-ra.bandcamp.com/",
+  "en_bandcamp": true,
+  "mbid": "9d572cae-84fd-45bb-9f6f-a8b77d9605c3",
+  "mbid_artistas": [
+   "2d3fce56-b69f-4385-a2e4-0a70fbf5f2ee"
+  ],
+  "requiere_subgenero": true,
+  "primera_mencion": null,
+  "detectado": "2026-12-07",
+  "deezer": {
+   "id": 901889752,
+   "url": "https://www.deezer.com/album/901889752",
+   "tipo": "album",
+   "pistas": 5,
+   "portada": "https://cdn-images.dzcdn.net/images/cover/770d138bb9ccac5baa920f5a197172b8/250x250-000000-80-0-0.jpg",
+   "portada_grande": "https://cdn-images.dzcdn.net/images/cover/770d138bb9ccac5baa920f5a197172b8/1000x1000-000000-80-0-0.jpg"
+  },
+  "canciones": [
+   {
+    "t": "Harmony Cloak",
+    "s": 362,
+    "i": 3787561162
+   },
+   {
+    "t": "Pleasures of the Flesh",
+    "s": 440,
+    "i": 3787561172
+   },
+   {
+    "t": "Serpentine Helix",
+    "s": 412,
+    "i": 3787561182
+   },
+   {
+    "t": "Duality Of One",
+    "s": 568,
+    "i": 3787561192
+   },
+   {
+    "t": "Machine Halo",
+    "s": 584,
+    "i": 3787561202
+   }
+  ],
+  "etiquetas_extra": [],
+  "subgeneros_frontera": []
+ },
+ {
   "id": "bong-ra-black-noise",
   "artista": "Bong‐Ra",
   "titulo": "Black Noise",
@@ -619399,7 +619574,8 @@
   "subgeneros": [
    "indie-folk",
    "contemporary-folk",
-   "experimental-rock"
+   "experimental-rock",
+   "singer-songwriter"
   ],
   "etiquetas_originales": [],
   "descripciones": [],
@@ -619476,7 +619652,8 @@
   "subgeneros": [
    "indie-folk",
    "contemporary-folk",
-   "experimental-rock"
+   "experimental-rock",
+   "singer-songwriter"
   ],
   "etiquetas_originales": [],
   "descripciones": [],
@@ -619553,7 +619730,8 @@
   "subgeneros": [
    "indie-folk",
    "contemporary-folk",
-   "experimental-rock"
+   "experimental-rock",
+   "singer-songwriter"
   ],
   "etiquetas_originales": [],
   "descripciones": [],
@@ -619630,7 +619808,8 @@
   "subgeneros": [
    "indie-folk",
    "contemporary-folk",
-   "experimental-rock"
+   "experimental-rock",
+   "singer-songwriter"
   ],
   "etiquetas_originales": [],
   "descripciones": [],
@@ -619707,7 +619886,8 @@
   "subgeneros": [
    "indie-folk",
    "contemporary-folk",
-   "experimental-rock"
+   "experimental-rock",
+   "singer-songwriter"
   ],
   "etiquetas_originales": [],
   "descripciones": [],
@@ -619784,7 +619964,8 @@
   "subgeneros": [
    "indie-folk",
    "contemporary-folk",
-   "experimental-rock"
+   "experimental-rock",
+   "singer-songwriter"
   ],
   "etiquetas_originales": [],
   "descripciones": [],
@@ -840339,10 +840520,12 @@
   "estado": "publicado",
   "sello": "Independent",
   "familias": [
-   "folk"
+   "folk",
+   "rock"
   ],
   "subgeneros": [
-   "contemporary-folk"
+   "contemporary-folk",
+   "experimental-rock"
   ],
   "etiquetas_originales": [
    "Albums",
@@ -862678,6 +862861,174 @@
   "subgeneros_frontera": []
  },
  {
+  "id": "kettama-archangel",
+  "artista": "Kettama",
+  "titulo": "Archangel",
+  "fecha": "2025-10-03",
+  "fecha_exacta": true,
+  "fecha_origen": "musicbrainz",
+  "estado": "publicado",
+  "sello": "Steel City Dance Discs",
+  "familias": [
+   "punkgarage"
+  ],
+  "subgeneros": [
+   "garage-rock"
+  ],
+  "etiquetas_originales": [],
+  "descripciones": [],
+  "etiquetas_musicbrainz_bandcamp": [
+   "garage house",
+   "hardgroove techno",
+   "house",
+   "speed garage",
+   "techno",
+   "euro trance"
+  ],
+  "portada": "https://coverartarchive.org/release-group/1a6337b8-d182-45bd-bb13-3f5838ca28fe/front-250",
+  "pistas": 15,
+  "tipo": "álbum",
+  "tipo_verificado": true,
+  "idioma": "eng",
+  "fuentes": [
+   {
+    "id": "wikipedia",
+    "nombre": "Wikipedia – List of albums",
+    "rol": "listado",
+    "url": "https://en.wikipedia.org/wiki/Lists_of_albums",
+    "fecha": null
+   }
+  ],
+  "resenas": [
+   {
+    "fuente": "wikipedia:clash",
+    "nombre": "Clash",
+    "url": "https://www.clashmusic.com/reviews/kettama-archangel/",
+    "nota": "8/10",
+    "frase": null,
+    "fecha": "2025-10-03",
+    "via": "wikipedia",
+    "autor": "Ben Broyd"
+   },
+   {
+    "fuente": "wikipedia:musicomh",
+    "nombre": "MusicOMH",
+    "url": "https://www.musicomh.com/reviews/albums/kettama-archangel",
+    "nota": "3/5",
+    "frase": null,
+    "fecha": "2025-10-04",
+    "via": "wikipedia",
+    "autor": "Ben Devlin"
+   }
+  ],
+  "enlaces": {
+   "amazon": "https://www.amazon.co.uk/gp/product/B0FNV1T5VQ",
+   "beatport.com": "https://www.beatport.com/release/archangel/5314740",
+   "spotify": "https://open.spotify.com/album/2EEBcfRDbyyZQDESqiT48d",
+   "deezer": "https://www.deezer.com/album/803737591",
+   "apple": "https://music.apple.com/gb/album/1832786026",
+   "tidal": "https://tidal.com/album/453722817",
+   "musicbrainz": "https://musicbrainz.org/release-group/1a6337b8-d182-45bd-bb13-3f5838ca28fe"
+  },
+  "enlace_artista_bandcamp": "https://kettama.bandcamp.com/",
+  "en_bandcamp": true,
+  "mbid": "1a6337b8-d182-45bd-bb13-3f5838ca28fe",
+  "mbid_artistas": [
+   "e457531c-4add-45f0-9998-f65ec53a305c"
+  ],
+  "requiere_subgenero": true,
+  "primera_mencion": null,
+  "detectado": "2026-12-07",
+  "deezer": {
+   "id": 803737591,
+   "url": "https://www.deezer.com/album/803737591",
+   "tipo": "album",
+   "pistas": 15,
+   "portada": "https://cdn-images.dzcdn.net/images/cover/11182371ddcea1496288f110160fd7f7/250x250-000000-80-0-0.jpg",
+   "portada_grande": "https://cdn-images.dzcdn.net/images/cover/11182371ddcea1496288f110160fd7f7/1000x1000-000000-80-0-0.jpg"
+  },
+  "canciones": [
+   {
+    "t": "Archangel",
+    "s": 191,
+    "i": 3505466031
+   },
+   {
+    "t": "Split in two minds",
+    "s": 142,
+    "i": 3505466041
+   },
+   {
+    "t": "Yosemite",
+    "s": 266,
+    "i": 3505466051
+   },
+   {
+    "t": "Take Me",
+    "s": 265,
+    "i": 3505466061
+   },
+   {
+    "t": "Fade Away (It's a Feeling)",
+    "s": 278,
+    "i": 3505466071
+   },
+   {
+    "t": "Man With a Second Face",
+    "s": 282,
+    "i": 3505466081
+   },
+   {
+    "t": "If U Want My Heart",
+    "s": 203,
+    "i": 3505466091
+   },
+   {
+    "t": "Do Not Go Gentle",
+    "s": 224,
+    "i": 3505466101
+   },
+   {
+    "t": "11th of January",
+    "s": 258,
+    "i": 3505466111
+   },
+   {
+    "t": "Air Maxes",
+    "s": 181,
+    "i": 3505466121
+   },
+   {
+    "t": "Gotta Have It",
+    "s": 265,
+    "i": 3505466131
+   },
+   {
+    "t": "I Believe",
+    "s": 255,
+    "i": 3505466141
+   },
+   {
+    "t": "It Gets Better",
+    "s": 253,
+    "i": 3505466151
+   },
+   {
+    "t": "Airmaxes",
+    "s": 214,
+    "i": 3505466161
+   },
+   {
+    "t": "Sort It Out",
+    "s": 271,
+    "i": 3505466171
+   }
+  ],
+  "etiquetas_extra": [],
+  "wikipedia": "Archangel (Kettama album)",
+  "subgeneros_frontera": []
+ },
+ {
   "id": "katie-spencer-what-love-is",
   "artista": "Katie Spencer",
   "titulo": "What Love Is",
@@ -884279,6 +884630,166 @@
   "subgeneros_frontera": []
  },
  {
+  "id": "sammy-virji-same-day-cleaning",
+  "artista": "Sammy Virji",
+  "titulo": "Same Day Cleaning",
+  "fecha": "2025-09-19",
+  "fecha_exacta": true,
+  "fecha_origen": "musicbrainz",
+  "estado": "publicado",
+  "sello": "Capitol Records UK",
+  "familias": [
+   "punkgarage"
+  ],
+  "subgeneros": [
+   "garage-rock"
+  ],
+  "etiquetas_originales": [],
+  "descripciones": [],
+  "etiquetas_musicbrainz_bandcamp": [
+   "uk garage",
+   "bass house",
+   "bassline",
+   "dance",
+   "electronic",
+   "speed garage",
+   "uk funky",
+   "english",
+   "garage",
+   "old school bassline",
+   "uk",
+   "uk electronic",
+   "united kingdom"
+  ],
+  "portada": "https://coverartarchive.org/release-group/c1073605-14cd-4938-94fe-f8905176f791/front-250",
+  "pistas": 16,
+  "tipo": "álbum",
+  "tipo_verificado": true,
+  "idioma": "eng",
+  "fuentes": [
+   {
+    "id": "wikipedia",
+    "nombre": "Wikipedia – List of albums",
+    "rol": "listado",
+    "url": "https://en.wikipedia.org/wiki/Lists_of_albums",
+    "fecha": null
+   }
+  ],
+  "resenas": [],
+  "enlaces": {
+   "spotify": "https://open.spotify.com/album/3cK1SNCDJcYQUBc8t6EgMT",
+   "deezer": "https://www.deezer.com/album/820179991",
+   "qobuz": "https://www.qobuz.com/us-en/album/same-day-cleaning-sammy-virji/k2mp0l8gww66a",
+   "tidal": "https://tidal.com/album/460096773",
+   "apple": "https://music.apple.com/us/album/1819697255",
+   "musicbrainz": "https://musicbrainz.org/release-group/c1073605-14cd-4938-94fe-f8905176f791"
+  },
+  "enlace_artista_bandcamp": "https://sammyvirji.bandcamp.com/",
+  "en_bandcamp": true,
+  "mbid": "c1073605-14cd-4938-94fe-f8905176f791",
+  "mbid_artistas": [
+   "e23abc5f-478a-4594-ad18-b3805b3c5316"
+  ],
+  "requiere_subgenero": true,
+  "primera_mencion": null,
+  "detectado": "2026-12-07",
+  "listas_anuales": [
+   "Exclaim: 50 Best Albums of 2025"
+  ],
+  "deezer": {
+   "id": 820179981,
+   "url": "https://www.deezer.com/album/820179981",
+   "tipo": "album",
+   "pistas": 16,
+   "portada": "https://cdn-images.dzcdn.net/images/cover/4135b099e22cca6cd36019ce0885c5fa/250x250-000000-80-0-0.jpg",
+   "portada_grande": "https://cdn-images.dzcdn.net/images/cover/4135b099e22cca6cd36019ce0885c5fa/1000x1000-000000-80-0-0.jpg"
+  },
+  "canciones": [
+   {
+    "t": "One For The Books",
+    "s": 203,
+    "i": 3552790461
+   },
+   {
+    "t": "Doctor",
+    "s": 165,
+    "i": 3552790471
+   },
+   {
+    "t": "Cops & Robbers",
+    "s": 160,
+    "i": 3552790481
+   },
+   {
+    "t": "Up & Down",
+    "s": 238,
+    "i": 3552790491
+   },
+   {
+    "t": "925",
+    "s": 169,
+    "i": 3552790501
+   },
+   {
+    "t": "Dis Badman",
+    "s": 172,
+    "i": 3552790511
+   },
+   {
+    "t": "Survive",
+    "s": 279,
+    "i": 3552790521
+   },
+   {
+    "t": "Burn The River",
+    "s": 225,
+    "i": 3552790531
+   },
+   {
+    "t": "Tremor Take-Two (Interlude)",
+    "s": 108,
+    "i": 3552790541
+   },
+   {
+    "t": "Match My Mood",
+    "s": 172,
+    "i": 3552790551
+   },
+   {
+    "t": "Roads Roulette",
+    "s": 185,
+    "i": 3552790561
+   },
+   {
+    "t": "Nostalgia",
+    "s": 211,
+    "i": 3552790571
+   },
+   {
+    "t": "Dub It In",
+    "s": 222,
+    "i": 3552790581
+   },
+   {
+    "t": "So Over You",
+    "s": 206,
+    "i": 3552790591
+   },
+   {
+    "t": "I Guess We're Not The Same",
+    "s": 212,
+    "i": 3552790601
+   },
+   {
+    "t": "Leroy St",
+    "s": 274,
+    "i": 3552790611
+   }
+  ],
+  "etiquetas_extra": [],
+  "subgeneros_frontera": []
+ },
+ {
   "id": "sam-shackleton-scottish-cowboy-ballads-and-early-american-folk-songs",
   "artista": "Sam Shackleton",
   "titulo": "Scottish Cowboy Ballads & Early American Folk Songs",
@@ -889917,14 +890428,10 @@
   "estado": "publicado",
   "sello": "[no label]",
   "familias": [
-   "hardrock",
-   "punkgarage",
-   "rock"
+   "hardrock"
   ],
   "subgeneros": [
-   "stoner-rock",
-   "alternative-rock",
-   "punk"
+   "stoner-rock"
   ],
   "etiquetas_originales": [
    "Album Reviews",
@@ -1036896,10 +1037403,12 @@
   "estado": "publicado",
   "sello": "Diamond West Records",
   "familias": [
+   "blues",
    "rock"
   ],
   "subgeneros": [
-   "psychedelic-rock"
+   "psychedelic-rock",
+   "soul-blues"
   ],
   "etiquetas_originales": [],
   "descripciones": [],
@@ -1070530,10 +1071039,12 @@
   "estado": "publicado",
   "sello": "Rune Grammofon",
   "familias": [
+   "punkgarage",
    "rock"
   ],
   "subgeneros": [
-   "post-rock"
+   "post-rock",
+   "punk"
   ],
   "etiquetas_originales": [],
   "descripciones": [],
@@ -1186701,8 +1187212,8 @@
   ],
   "subgeneros": [
    "pop-punk",
-   "punk",
-   "post-hardcore"
+   "post-hardcore",
+   "punk"
   ],
   "etiquetas_originales": [],
   "descripciones": [],
@@ -1196927,8 +1197438,8 @@
    "blues"
   ],
   "subgeneros": [
-   "blues-rock",
-   "electric-blues"
+   "electric-blues",
+   "blues-rock"
   ],
   "etiquetas_originales": [],
   "descripciones": [],
