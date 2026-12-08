@@ -10757,16 +10757,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Simple Minds",
-  "titulo": "Once Upon A Time (2025 Mix)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-08-21",
-  "etiquetas": []
- },
- {
   "artista": "Modeselektor",
   "titulo": "Classics Vol. 1 (We tried hard and failed again... enjoy!)",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -10774,16 +10764,6 @@
    "radar_deezer"
   ],
   "fecha": "2026-03-06",
-  "etiquetas": []
- },
- {
-  "artista": "Warhaus",
-  "titulo": "The Karaoke Show (Live At Ancienne Belgique, Brussels, 2025)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-11-24",
   "etiquetas": []
  },
  {
@@ -10908,17 +10888,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Haxprocess",
-  "titulo": "Beyond What Eyes Can See",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz",
-   "radar_deezer"
-  ],
-  "fecha": "2025-07-25",
-  "etiquetas": []
- },
- {
   "artista": "Ghost Funk Orchestra",
   "titulo": "Live in Europe",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -10926,25 +10895,6 @@
    "radar_deezer"
   ],
   "fecha": "2026-04-17",
-  "etiquetas": [
-   "jazz-funk",
-   "psychedelic soul",
-   "Deep Funk",
-   "Funk",
-   "Jazz-Funk",
-   "Lounge",
-   "Psychedelic Soul",
-   "New York"
-  ]
- },
- {
-  "artista": "Ghost Funk Orchestra",
-  "titulo": "Demos For LA",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-01-11",
   "etiquetas": [
    "jazz-funk",
    "psychedelic soul",
@@ -11035,16 +10985,6 @@
    "radar_musicbrainz"
   ],
   "fecha": "2026-01-05",
-  "etiquetas": []
- },
- {
-  "artista": "Polypores",
-  "titulo": "Hungry Vortex",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-12-02",
   "etiquetas": []
  },
  {
@@ -11352,77 +11292,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Leviathan",
-  "titulo": "Leviathan",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-08-08",
-  "etiquetas": []
- },
- {
-  "artista": "Leviathan",
-  "titulo": "C A T A R S I S - B",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer",
-   "radar_deezer"
-  ],
-  "fecha": "2026-05-02",
-  "etiquetas": []
- },
- {
-  "artista": "Leviathan",
-  "titulo": "Alternate Universe",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-04-30",
-  "etiquetas": []
- },
- {
-  "artista": "Leviathan",
-  "titulo": "Tomorrow at Dawn",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-04-30",
-  "etiquetas": []
- },
- {
-  "artista": "Leviathan",
-  "titulo": "CGSP Zapopan ll",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-03-01",
-  "etiquetas": []
- },
- {
-  "artista": "Leviathan",
-  "titulo": "CGSP Zapopan",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-01-31",
-  "etiquetas": []
- },
- {
-  "artista": "Leviathan",
-  "titulo": "Proyecto Macabro",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-10-31",
-  "etiquetas": []
- },
- {
   "artista": "Laura Cannell",
   "titulo": "The Given World",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -11588,28 +11457,6 @@
  },
  {
   "artista": "The Black Dog",
-  "titulo": "Feral Grace",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz",
-   "radar_deezer"
-  ],
-  "fecha": "2026-07-03",
-  "etiquetas": [
-   "idm",
-   "ambient techno",
-   "techno",
-   "ambient",
-   "breakbeat",
-   "dark ambient",
-   "downtempo",
-   "electronic",
-   "electronica",
-   "experimental"
-  ]
- },
- {
-  "artista": "The Black Dog",
   "titulo": "Loud Ambient 2",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
@@ -11741,16 +11588,6 @@
    "radar_deezer"
   ],
   "fecha": "2025-01-03",
-  "etiquetas": []
- },
- {
-  "artista": "Prieuré / Arkaist / La Chambre Ardente / Wyrms / Zmyrna / Morte France",
-  "titulo": "Sainte-Vehme",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-11-20",
   "etiquetas": []
  },
  {
@@ -12095,26 +11932,6 @@
    "radar_deezer"
   ],
   "fecha": "2025-07-25",
-  "etiquetas": []
- },
- {
-  "artista": "Steven Page",
-  "titulo": "Steven's Greetings",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "wikipedia"
-  ],
-  "fecha": "2026-11-13",
-  "etiquetas": []
- },
- {
-  "artista": "Sleepwalk",
-  "titulo": "View From the Outside",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-11-13",
   "etiquetas": []
  },
  {
@@ -12531,16 +12348,6 @@
   "etiquetas": []
  },
  {
-  "artista": "J.TRIPP",
-  "titulo": "Hylic",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-12-01",
-  "etiquetas": []
- },
- {
   "artista": "Hudson Freeman",
   "titulo": "Doom Country",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -12743,16 +12550,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Last Ceremony",
-  "titulo": "Drifting Between Dreams",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-11-19",
-  "etiquetas": []
- },
- {
   "artista": "Maris Anguis",
   "titulo": "Asuka 2096",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -12821,20 +12618,6 @@
   ],
   "fecha": "2026-11-15",
   "etiquetas": []
- },
- {
-  "artista": "meat computer",
-  "titulo": "new world disorder",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-11-27",
-  "etiquetas": [
-   "cloud rap",
-   "digicore",
-   "experimental hip hop"
-  ]
  },
  {
   "artista": "meat computer",
@@ -12925,29 +12708,6 @@
   ],
   "fecha": "2026-03-18",
   "etiquetas": []
- },
- {
-  "artista": "The Haunt",
-  "titulo": "New Addiction",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "wikipedia",
-   "distortedsound",
-   "radar_deezer"
-  ],
-  "fecha": "2025-07-25",
-  "etiquetas": [
-   "Album Reviews",
-   "Alternative",
-   "Reviews",
-   "Nettwerk",
-   "New Addiction",
-   "The Haunt",
-   "Alternative",
-   "Indie",
-   "Rock",
-   "Florida"
-  ]
  },
  {
   "artista": "Slam band",
@@ -13077,19 +12837,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Get Well Soon",
-  "titulo": "Séance",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-10-30",
-  "etiquetas": [
-   "german",
-   "rock and indie"
-  ]
- },
- {
   "artista": "Fuel",
   "titulo": "Tree of life",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -13197,26 +12944,6 @@
    "radar_deezer"
   ],
   "fecha": "2026-10-16",
-  "etiquetas": []
- },
- {
-  "artista": "Bloedmaan",
-  "titulo": "Circle of the Moon",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-10-30",
-  "etiquetas": []
- },
- {
-  "artista": "Bloedmaan",
-  "titulo": "Vampyric War in Blood",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-12-19",
   "etiquetas": []
  },
  {
@@ -13364,52 +13091,12 @@
  },
  {
   "artista": "known artiste",
-  "titulo": "𝗢𝗠𝗡𝗜 𝗗𝗘𝗖𝗢𝗗𝗘",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-08-18",
-  "etiquetas": []
- },
- {
-  "artista": "known artiste",
-  "titulo": "News Letter集 5",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-06-27",
-  "etiquetas": []
- },
- {
-  "artista": "known artiste",
-  "titulo": "Paroketh",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-06-03",
-  "etiquetas": []
- },
- {
-  "artista": "known artiste",
   "titulo": "Lifesizer",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "radar_musicbrainz"
   ],
   "fecha": "2026-05-11",
-  "etiquetas": []
- },
- {
-  "artista": "known artiste",
-  "titulo": "𝗢𝗠𝗡𝗜 𝗘𝗡𝗖𝗢𝗗𝗘",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-03-23",
   "etiquetas": []
  },
  {
@@ -13440,56 +13127,6 @@
    "radar_musicbrainz"
   ],
   "fecha": "2026-01-09",
-  "etiquetas": []
- },
- {
-  "artista": "known artiste",
-  "titulo": "響/reflect/響",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-12-01",
-  "etiquetas": []
- },
- {
-  "artista": "known artiste",
-  "titulo": "Stone Martyrs",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-11-15",
-  "etiquetas": []
- },
- {
-  "artista": "known artiste",
-  "titulo": "𝔫𝔬 𝔫𝔞𝔪𝔢",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-05-30",
-  "etiquetas": []
- },
- {
-  "artista": "known artiste",
-  "titulo": "MODE感覚的な",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-04-22",
-  "etiquetas": []
- },
- {
-  "artista": "known artiste",
-  "titulo": "News Letter集 3",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-04-01",
   "etiquetas": []
  },
  {
@@ -13706,36 +13343,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Elyvilon",
-  "titulo": "Tales from the Path: Vol II",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-10-23",
-  "etiquetas": []
- },
- {
-  "artista": "Elyvilon",
-  "titulo": "The Shrouded Isle",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-01-30",
-  "etiquetas": []
- },
- {
-  "artista": "Elyvilon",
-  "titulo": "Versebound",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-05-02",
-  "etiquetas": []
- },
- {
   "artista": "brakence",
   "titulo": "marroW",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -13922,38 +13529,6 @@
   "etiquetas": []
  },
  {
-  "artista": "kmAndras",
-  "titulo": "Dome Under the Red Skies",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-10-16",
-  "etiquetas": [
-   "instrumental",
-   "atmospheric",
-   "cinematic electronic",
-   "film score",
-   "sci-fi"
-  ]
- },
- {
-  "artista": "kmAndras",
-  "titulo": "The Keeper of Hours",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-05-21",
-  "etiquetas": [
-   "instrumental",
-   "atmospheric",
-   "cinematic electronic",
-   "film score",
-   "sci-fi"
-  ]
- },
- {
   "artista": "Kid Francescoli",
   "titulo": "A Kind Wave",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -14011,16 +13586,6 @@
    "radar_deezer"
   ],
   "fecha": "2026-05-15",
-  "etiquetas": []
- },
- {
-  "artista": "Bhajan Bhoy",
-  "titulo": "Electrisol",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-10-16",
   "etiquetas": []
  },
  {
@@ -14101,16 +13666,6 @@
    "radar_deezer"
   ],
   "fecha": "2026-10-13",
-  "etiquetas": []
- },
- {
-  "artista": "УВБ-76",
-  "titulo": "voices drifting like clouds through the air",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-10-09",
   "etiquetas": []
  },
  {
@@ -14254,16 +13809,6 @@
  },
  {
   "artista": "Goldmund",
-  "titulo": "Layers of Afternoon",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-06-13",
-  "etiquetas": []
- },
- {
-  "artista": "Goldmund",
   "titulo": "When We Are Free",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
@@ -14375,16 +13920,6 @@
  },
  {
   "artista": "DARK DESIRE",
-  "titulo": "Rough Cuts 3",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-08-12",
-  "etiquetas": []
- },
- {
-  "artista": "DARK DESIRE",
   "titulo": "Nothing Powered Soul",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
@@ -14405,32 +13940,12 @@
  },
  {
   "artista": "DARK DESIRE",
-  "titulo": "VANITY RENEGADE",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-02-06",
-  "etiquetas": []
- },
- {
-  "artista": "DARK DESIRE",
   "titulo": "The Lost Epoch Collection",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "radar_musicbrainz"
   ],
   "fecha": "2025-07-11",
-  "etiquetas": []
- },
- {
-  "artista": "DARK DESIRE",
-  "titulo": "HEAT SIGNALS",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-04-11",
   "etiquetas": []
  },
  {
@@ -14461,26 +13976,6 @@
    "radar_deezer"
   ],
   "fecha": "2026-11-29",
-  "etiquetas": []
- },
- {
-  "artista": "Walt Disco",
-  "titulo": "walt disco",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-10-02",
-  "etiquetas": []
- },
- {
-  "artista": "The Fall",
-  "titulo": "Peel Sessions: 1978",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "ucr_lanzamientos"
-  ],
-  "fecha": "2026-09-11",
   "etiquetas": []
  },
  {
@@ -14545,16 +14040,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Satori",
-  "titulo": "Your Life Is Worth Nothing",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-10-02",
-  "etiquetas": []
- },
- {
   "artista": "Rockitneedspace & Surf Gang",
   "titulo": "Next Day Air.",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -14572,27 +14057,6 @@
    "radar_musicbrainz"
   ],
   "fecha": "2026-03-27",
-  "etiquetas": []
- },
- {
-  "artista": "Old Mervs",
-  "titulo": "Carparks",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-10-02",
-  "etiquetas": []
- },
- {
-  "artista": "Old Mervs",
-  "titulo": "Old Mervs",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "wikipedia",
-   "radar_deezer"
-  ],
-  "fecha": "2025-03-21",
   "etiquetas": []
  },
  {
@@ -14712,56 +14176,6 @@
  },
  {
   "artista": "GODSPEED 音",
-  "titulo": "LOST AUDIO VOL. V",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-06-26",
-  "etiquetas": []
- },
- {
-  "artista": "GODSPEED 音",
-  "titulo": "LOST AUDIO VOL. IV",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-03-11",
-  "etiquetas": []
- },
- {
-  "artista": "GODSPEED 音",
-  "titulo": "LOST AUDIO VOL. III",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-02-13",
-  "etiquetas": []
- },
- {
-  "artista": "GODSPEED 音",
-  "titulo": "LOST AUDIO VOL. II",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-12-19",
-  "etiquetas": []
- },
- {
-  "artista": "GODSPEED 音",
-  "titulo": "LOST AUDIO VOL. I",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-11-29",
-  "etiquetas": []
- },
- {
-  "artista": "GODSPEED 音",
   "titulo": "RIVALS LP",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
@@ -14792,21 +14206,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Colossloth",
-  "titulo": "The Harmony Knife",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline",
-   "radar_musicbrainz",
-   "radar_deezer"
-  ],
-  "fecha": "2025-02-28",
-  "etiquetas": [
-   "Reviews",
-   "Colossloth"
-  ]
- },
- {
   "artista": "Ceebo",
   "titulo": "Bloccstar",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -14834,26 +14233,6 @@
    "pauseandplay"
   ],
   "fecha": "2026-10-02",
-  "etiquetas": []
- },
- {
-  "artista": "Andy Boay",
-  "titulo": "You Took That Walk for the Two of Us",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-07-11",
-  "etiquetas": []
- },
- {
-  "artista": "The Cinelli Brothers",
-  "titulo": "Live Here and There",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-04-18",
   "etiquetas": []
  },
  {
@@ -14941,16 +14320,6 @@
   "etiquetas": []
  },
  {
-  "artista": "The Golden Dregs",
-  "titulo": "Godspeed",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-04-25",
-  "etiquetas": []
- },
- {
   "artista": "Susannah Joffe",
   "titulo": "Dust Settles and So Will I",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -15035,16 +14404,6 @@
   "etiquetas": [
    "Children's"
   ]
- },
- {
-  "artista": "Mason",
-  "titulo": "Seconds to Impact",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-10-10",
-  "etiquetas": []
  },
  {
   "artista": "Mary Gauthier",
@@ -15470,16 +14829,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Il Est Vilaine",
-  "titulo": "Best Service",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-09-18",
-  "etiquetas": []
- },
- {
   "artista": "Huddy",
   "titulo": "Here Now, There Forever",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -15550,16 +14899,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Bob Catley",
-  "titulo": "Tales & Whispers (Acoustic)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-09-18",
-  "etiquetas": []
- },
- {
   "artista": "AZ Chike",
   "titulo": "No Rest for The Wicked",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -15584,18 +14923,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Anthrax",
-  "titulo": "Cursom Perficio",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "metalplanet"
-  ],
-  "fecha": "2026-09-24",
-  "etiquetas": [
-   "Albums"
-  ]
- },
- {
   "artista": "alva noto & Ryuichi Sakamoto",
   "titulo": "12 Conversations",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -15614,26 +14941,6 @@
    "micromontage",
    "art pop",
    "classical"
-  ]
- },
- {
-  "artista": "Adam Wiltzie & Johann Johannsson",
-  "titulo": "Friendship Survival Guide",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz",
-   "radar_deezer"
-  ],
-  "fecha": "2026-09-18",
-  "etiquetas": [
-   "ambient",
-   "instrumental",
-   "modern classical",
-   "4ad",
-   "dance and electronica",
-   "film composer",
-   "icelandic",
-   "qi-patronymic"
   ]
  },
  {
@@ -15667,96 +14974,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Giovanni Scorpio",
-  "titulo": "To fear and be feared",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-09-16",
-  "etiquetas": []
- },
- {
-  "artista": "Giovanni Scorpio",
-  "titulo": "Adventures in extreme violence",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-08-01",
-  "etiquetas": []
- },
- {
-  "artista": "Giovanni Scorpio",
-  "titulo": "Society simulator 2026",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-05-24",
-  "etiquetas": []
- },
- {
-  "artista": "Giovanni Scorpio",
-  "titulo": "Blame",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-04-12",
-  "etiquetas": []
- },
- {
-  "artista": "Giovanni Scorpio",
-  "titulo": "Just like real life, only worse",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-03-04",
-  "etiquetas": []
- },
- {
-  "artista": "Giovanni Scorpio",
-  "titulo": "Let's hurt eachother",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-08-23",
-  "etiquetas": []
- },
- {
-  "artista": "Giovanni Scorpio",
-  "titulo": "Trafficanti",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-06-13",
-  "etiquetas": []
- },
- {
-  "artista": "Giovanni Scorpio",
-  "titulo": "ci sarà mai pace per qualcuno come me?",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-05-05",
-  "etiquetas": []
- },
- {
-  "artista": "Giovanni Scorpio",
-  "titulo": "目を覚ませ、お前は地獄にいる",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-07-17",
-  "etiquetas": []
- },
- {
   "artista": "Xiu Xiu",
   "titulo": "Xiu Mutha F*ckin’ Xiu: Vol. 1",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -15764,46 +14981,6 @@
    "pauseandplay"
   ],
   "fecha": "2026-01-16",
-  "etiquetas": []
- },
- {
-  "artista": "Metro Rail",
-  "titulo": "Westbound to Santa Monica",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-09-13",
-  "etiquetas": []
- },
- {
-  "artista": "Metro Rail",
-  "titulo": "Westbound to LAX/Metro Transit Center",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-11-28",
-  "etiquetas": []
- },
- {
-  "artista": "Metro Rail",
-  "titulo": "Eastbound to Union Station",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-08-22",
-  "etiquetas": []
- },
- {
-  "artista": "Metro Rail",
-  "titulo": "Northbound to Azusa",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-08-15",
   "etiquetas": []
  },
  {
@@ -15815,24 +14992,6 @@
   ],
   "fecha": "2025-08-22",
   "etiquetas": []
- },
- {
-  "artista": "This Is Lorelei",
-  "titulo": "Holo Boy",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "pauseandplay",
-   "wikipedia",
-   "radar_musicbrainz",
-   "radar_deezer"
-  ],
-  "fecha": "2025-12-12",
-  "etiquetas": [
-   "Rock",
-   "Pop",
-   "nate amos",
-   "New York"
-  ]
  },
  {
   "artista": "Misha Panfilov",
@@ -16012,16 +15171,6 @@
   "etiquetas": []
  },
  {
-  "artista": "New Power & Dragoon",
-  "titulo": "PROMISED LAND",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-09-04",
-  "etiquetas": []
- },
- {
   "artista": "Mike Zito",
   "titulo": "Help Yourself",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -16044,17 +15193,6 @@
    "psychedelic soul",
    "soul"
   ]
- },
- {
-  "artista": "Medium Build",
-  "titulo": "takeaways",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer",
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-11-21",
-  "etiquetas": []
  },
  {
   "artista": "Mad Max",
@@ -16147,38 +15285,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Kingcrown",
-  "titulo": "Moonfall",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-09-04",
-  "etiquetas": []
- },
- {
-  "artista": "Jamie Webster",
-  "titulo": "Running Round the Sun",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "wikipedia",
-   "radar_deezer",
-   "yearendlists"
-  ],
-  "fecha": "2026-09-04",
-  "etiquetas": []
- },
- {
-  "artista": "Jamie Webster",
-  "titulo": "Live from Sefton Park",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-07-11",
-  "etiquetas": []
- },
- {
   "artista": "GIRLFRIEND",
   "titulo": "Rebel",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -16186,26 +15292,6 @@
    "radar_deezer"
   ],
   "fecha": "2026-01-19",
-  "etiquetas": []
- },
- {
-  "artista": "Futurebirds",
-  "titulo": "Far Out Country II",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-09-04",
-  "etiquetas": []
- },
- {
-  "artista": "Futurebirds",
-  "titulo": "Deluxe Company",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-10-31",
   "etiquetas": []
  },
  {
@@ -16248,24 +15334,6 @@
   ],
   "fecha": "2026-09-03",
   "etiquetas": []
- },
- {
-  "artista": "Sleep",
-  "titulo": "Seasons",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-06-11",
-  "etiquetas": [
-   "Hip Hop",
-   "Hip-Hop/Rap",
-   "Rap",
-   "Seattle Hip Hop",
-   "portland oregon",
-   "undergound",
-   "Portland"
-  ]
  },
  {
   "artista": "Kite",
@@ -16413,16 +15481,6 @@
   "etiquetas": []
  },
  {
-  "artista": "LA Priest",
-  "titulo": "Into The Sky",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-08-28",
-  "etiquetas": []
- },
- {
   "artista": "Fane",
   "titulo": "1Day",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -16470,17 +15528,6 @@
    "radar_deezer"
   ],
   "fecha": "2025-01-16",
-  "etiquetas": []
- },
- {
-  "artista": "Asher White",
-  "titulo": "8 Tips for Full Catastrophe Living",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz",
-   "radar_deezer"
-  ],
-  "fecha": "2025-09-12",
   "etiquetas": []
  },
  {
@@ -16536,38 +15583,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Saul Williams",
-  "titulo": "Leap Life",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "pauseandplay",
-   "tlobf"
-  ],
-  "fecha": "2026-08-26",
-  "etiquetas": [
-   "alternative hip hop",
-   "poetry",
-   "spoken word",
-   "american",
-   "hip hop rnb and dance hall",
-   "hip-hop",
-   "Electronic",
-   "Hip-Hop",
-   "Hip-Hop/Rap",
-   "Rap"
-  ]
- },
- {
-  "artista": "Projector",
-  "titulo": "Before the last light",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-08-26",
-  "etiquetas": []
- },
- {
   "artista": "William Shatner",
   "titulo": "Love & Other Mysteries",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -16585,16 +15600,6 @@
    "ucr_lanzamientos"
   ],
   "fecha": "2026-01-30",
-  "etiquetas": []
- },
- {
-  "artista": "Vera Blue",
-  "titulo": "Chroma Blast",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-07-12",
   "etiquetas": []
  },
  {
@@ -16698,26 +15703,6 @@
   "etiquetas": []
  },
  {
-  "artista": "KISS",
-  "titulo": "Destroys Anaheim '76 (Live At Anaheim Stadium, Anaheim, California - August 20, 1976)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-08-21",
-  "etiquetas": []
- },
- {
-  "artista": "KISS",
-  "titulo": "KISS Off The Soundboard: Live in San Antonio (December 3, 1985)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-03-28",
-  "etiquetas": []
- },
- {
   "artista": "Julia Holter",
   "titulo": "Materia 2",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -16735,16 +15720,6 @@
    "radar_deezer"
   ],
   "fecha": "2026-08-21",
-  "etiquetas": []
- },
- {
-  "artista": "Hether",
-  "titulo": "Holy Water",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-10-24",
   "etiquetas": []
  },
  {
@@ -17179,26 +16154,6 @@
   "etiquetas": []
  },
  {
-  "artista": "本物NoreMac",
-  "titulo": "Lonely Nights",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-08-11",
-  "etiquetas": []
- },
- {
-  "artista": "本物NoreMac",
-  "titulo": "heartbreak karaoke",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-10-01",
-  "etiquetas": []
- },
- {
   "artista": "Darkpines",
   "titulo": "A Voice Comes Over the Sea",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -17216,16 +16171,6 @@
    "radar_deezer"
   ],
   "fecha": "2025-03-28",
-  "etiquetas": []
- },
- {
-  "artista": "video forum",
-  "titulo": "digital heaven",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-08-07",
   "etiquetas": []
  },
  {
@@ -17375,16 +16320,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Din of Celestial Birds",
-  "titulo": "Live at Dunk!Festival 2024",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-04-04",
-  "etiquetas": []
- },
- {
   "artista": "Demonのけ者",
   "titulo": "Comfy",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -17466,186 +16401,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Cinematic Sequences",
-  "titulo": "Charlie's Answering Machine 1989",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-08-03",
-  "etiquetas": []
- },
- {
-  "artista": "Cinematic Sequences",
-  "titulo": "Workprint 2023-AB",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-02-12",
-  "etiquetas": []
- },
- {
-  "artista": "Cinematic Sequences",
-  "titulo": "Workprint 2025-GH",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-02-12",
-  "etiquetas": []
- },
- {
-  "artista": "Cinematic Sequences",
-  "titulo": "Workprint 2024-MC",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-02-12",
-  "etiquetas": []
- },
- {
-  "artista": "Cinematic Sequences",
-  "titulo": "Petrol Ofisi",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-11-05",
-  "etiquetas": []
- },
- {
-  "artista": "Remittere Momentum",
-  "titulo": "CONCORDIA",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-08-02",
-  "etiquetas": []
- },
- {
-  "artista": "Remittere Momentum",
-  "titulo": "MISERICORDIA",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-05-28",
-  "etiquetas": []
- },
- {
-  "artista": "Remittere Momentum",
-  "titulo": "GRAVITAS",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-05-04",
-  "etiquetas": []
- },
- {
-  "artista": "Remittere Momentum",
-  "titulo": "ORIGO",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-03-17",
-  "etiquetas": []
- },
- {
-  "artista": "Remittere Momentum",
-  "titulo": "DESIDERIUM CORDIUM",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-02-26",
-  "etiquetas": []
- },
- {
-  "artista": "Remittere Momentum",
-  "titulo": "BELLUM",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-01-27",
-  "etiquetas": []
- },
- {
-  "artista": "Remittere Momentum",
-  "titulo": "PRAEDO MDCCXXX",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-12-26",
-  "etiquetas": []
- },
- {
-  "artista": "Remittere Momentum",
-  "titulo": "HORROR HUMANUS III",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-10-30",
-  "etiquetas": []
- },
- {
-  "artista": "Remittere Momentum",
-  "titulo": "DESERO",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-10-15",
-  "etiquetas": []
- },
- {
-  "artista": "Remittere Momentum",
-  "titulo": "STOISKS",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-08-13",
-  "etiquetas": []
- },
- {
-  "artista": "Remittere Momentum",
-  "titulo": "TAURUS",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-08-06",
-  "etiquetas": []
- },
- {
-  "artista": "Remittere Momentum",
-  "titulo": "PRODITIO",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-06-20",
-  "etiquetas": []
- },
- {
-  "artista": "Remittere Momentum",
-  "titulo": "VENARI",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-04-17",
-  "etiquetas": []
- },
- {
   "artista": "leatherjacket liaison",
   "titulo": "cœur",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -17711,21 +16466,6 @@
   ],
   "fecha": "2026-11-13",
   "etiquetas": []
- },
- {
-  "artista": "Mallory Hawk",
-  "titulo": "Chinook",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "yearendlists",
-   "stereogum_aotw"
-  ],
-  "fecha": "2026-07-31",
-  "etiquetas": [
-   "Album Of The Week",
-   "Reviews",
-   "Mallory Hawk"
-  ]
  },
  {
   "artista": "Hozokauh",
@@ -17824,26 +16564,6 @@
  },
  {
   "artista": "gopha",
-  "titulo": "Conjuration",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-07-30",
-  "etiquetas": []
- },
- {
-  "artista": "gopha",
-  "titulo": "Destroy",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-07-30",
-  "etiquetas": []
- },
- {
-  "artista": "gopha",
   "titulo": "バキータ",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
@@ -17901,16 +16621,6 @@
    "radar_deezer"
   ],
   "fecha": "2026-02-09",
-  "etiquetas": []
- },
- {
-  "artista": "Sam and Louise Sullivan",
-  "titulo": "Love & Devotion",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "yearendlists"
-  ],
-  "fecha": "2026-07-24",
   "etiquetas": []
  },
  {
@@ -18050,18 +16760,6 @@
   ],
   "fecha": "2025-09-26",
   "etiquetas": []
- },
- {
-  "artista": "Alex Cameron",
-  "titulo": "Late to Set",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-07-24",
-  "etiquetas": [
-   "indie"
-  ]
  },
  {
   "artista": "Alex Cameron",
@@ -18350,16 +17048,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Lido Pimienta",
-  "titulo": "La Belleza",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-05-16",
-  "etiquetas": []
- },
- {
   "artista": "Lenny Kaye",
   "titulo": "Riot on Oxford Street",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -18601,16 +17289,6 @@
   ]
  },
  {
-  "artista": "Black Sites",
-  "titulo": "R4",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-06-27",
-  "etiquetas": []
- },
- {
   "artista": "Aisha Vaughan",
   "titulo": "Water World",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -18690,39 +17368,6 @@
    "field recordings",
    "sci-fi",
    "soundscapes"
-  ]
- },
- {
-  "artista": "protoU",
-  "titulo": "Dark Orbit",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-07-15",
-  "etiquetas": [
-   "Reviews",
-   "protoU",
-   "Ambient",
-   "atmospheric",
-   "dark ambient",
-   "drone",
-   "field recordings",
-   "mothership",
-   "soundscapes",
-   "space ambient"
-  ]
- },
- {
-  "artista": "Daughtry",
-  "titulo": "Shock to the System",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "metalplanet"
-  ],
-  "fecha": "2026-06-05",
-  "etiquetas": [
-   "Albums"
   ]
  },
  {
@@ -18893,16 +17538,6 @@
    "radar_deezer"
   ],
   "fecha": "2026-01-28",
-  "etiquetas": []
- },
- {
-  "artista": "AWITW",
-  "titulo": "Cursed Mall 2 - The Soundtrack",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-07-10",
   "etiquetas": []
  },
  {
@@ -19086,16 +17721,6 @@
   "etiquetas": []
  },
  {
-  "artista": "GLOAMWALKER",
-  "titulo": "LAZULINE",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-07-03",
-  "etiquetas": []
- },
- {
   "artista": "DΛRKNΣSS",
   "titulo": "希望が消えゆくとき",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -19143,116 +17768,6 @@
    "radar_musicbrainz"
   ],
   "fecha": "2026-02-06",
-  "etiquetas": []
- },
- {
-  "artista": "PZA",
-  "titulo": "P U R E // V O L U M E",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-06-29",
-  "etiquetas": []
- },
- {
-  "artista": "PZA",
-  "titulo": "SIX HOME WORLDS",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-05-31",
-  "etiquetas": []
- },
- {
-  "artista": "PZA",
-  "titulo": "SOFT MOTION",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-08-03",
-  "etiquetas": []
- },
- {
-  "artista": "PZA",
-  "titulo": "DEAD CLOUD SERVER V1.O",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-07-14",
-  "etiquetas": []
- },
- {
-  "artista": "PZA",
-  "titulo": "GHOUL SCHOOL",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-05-13",
-  "etiquetas": []
- },
- {
-  "artista": "PZA",
-  "titulo": "I'M GOING TO SILENT HILL",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-04-20",
-  "etiquetas": []
- },
- {
-  "artista": "PZA",
-  "titulo": "R E D // E Y E S.black_dragon",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-03-29",
-  "etiquetas": []
- },
- {
-  "artista": "PZA",
-  "titulo": "B L O O D // M O O N",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-02-13",
-  "etiquetas": []
- },
- {
-  "artista": "PZA",
-  "titulo": "MIDNIGHT MADNESS",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-01-02",
-  "etiquetas": []
- },
- {
-  "artista": "PZA",
-  "titulo": "VIVID VOLTAGE",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-01-01",
-  "etiquetas": []
- },
- {
-  "artista": "PZA",
-  "titulo": "ヴェイパーウェイヴは本当に死んだ",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-04-01",
   "etiquetas": []
  },
  {
@@ -19313,16 +17828,6 @@
    "radar_deezer"
   ],
   "fecha": "2025-12-19",
-  "etiquetas": []
- },
- {
-  "artista": "Tran Uy Duc",
-  "titulo": "ByyShh",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-06-26",
   "etiquetas": []
  },
  {
@@ -19393,16 +17898,6 @@
    "radar_deezer"
   ],
   "fecha": "2025-09-26",
-  "etiquetas": []
- },
- {
-  "artista": "Savatage",
-  "titulo": "Madness Reigns From The Gutter (1990) (Live)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-06-26",
   "etiquetas": []
  },
  {
@@ -19501,16 +17996,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Georgia Gets By",
-  "titulo": "Heavy Meadow",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "yearendlists"
-  ],
-  "fecha": "2026-06-26",
-  "etiquetas": []
- },
- {
   "artista": "DJ Plead",
   "titulo": "Please",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -19530,26 +18015,6 @@
    "electronica",
    "house"
   ]
- },
- {
-  "artista": "CASTLEBEAT",
-  "titulo": "CASTLEBEAT II",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-06-26",
-  "etiquetas": []
- },
- {
-  "artista": "CASTLEBEAT",
-  "titulo": "Revival",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-06-20",
-  "etiquetas": []
  },
  {
   "artista": "Atta Boy",
@@ -19572,16 +18037,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Sangam",
-  "titulo": "Elusive Path",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-06-25",
-  "etiquetas": []
- },
- {
   "artista": "Hooligan Hefs",
   "titulo": "Sixth Sense",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -19589,16 +18044,6 @@
    "wikipedia"
   ],
   "fecha": "2026-06-25",
-  "etiquetas": []
- },
- {
-  "artista": "Alek Lee",
-  "titulo": "Cold Feet",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-09-12",
   "etiquetas": []
  },
  {
@@ -19610,29 +18055,6 @@
   ],
   "fecha": "2026-06-24",
   "etiquetas": []
- },
- {
-  "artista": "YG",
-  "titulo": "The Gentlemen's Club",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "wikipedia",
-   "radar_deezer",
-   "beatsperminute"
-  ],
-  "fecha": "2026-06-19",
-  "etiquetas": [
-   "West coast hip-hop",
-   "Album Reviews",
-   "Reviews",
-   "4hunnid music",
-   "ab-soul",
-   "j.i.d.",
-   "pusha t",
-   "tyler the creator",
-   "YG",
-   "hip hop"
-  ]
  },
  {
   "artista": "Tiger Island",
@@ -19753,28 +18175,6 @@
  },
  {
   "artista": "Pye Corner Audio",
-  "titulo": "More Songs About the Sun",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz",
-   "radar_deezer"
-  ],
-  "fecha": "2026-06-19",
-  "etiquetas": [
-   "electronic",
-   "ambient",
-   "ambient techno",
-   "techno",
-   "deep house",
-   "electro",
-   "electronica",
-   "idm",
-   "minimal synth",
-   "minimal techno"
-  ]
- },
- {
-  "artista": "Pye Corner Audio",
   "titulo": "Lake Deep Memory",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
@@ -19796,26 +18196,6 @@
   ]
  },
  {
-  "artista": "particle dreams & Florida Rains",
-  "titulo": "dreamtowers",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-06-19",
-  "etiquetas": []
- },
- {
-  "artista": "Paco Moreno & E Z R A ゴーバー",
-  "titulo": "Let's Party (again)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-06-19",
-  "etiquetas": []
- },
- {
   "artista": "Oubliette",
   "titulo": "Erasure",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -19823,16 +18203,6 @@
    "radar_deezer"
   ],
   "fecha": "2026-11-13",
-  "etiquetas": []
- },
- {
-  "artista": "Mattador",
-  "titulo": "Save Us From Ourselves",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-08-15",
   "etiquetas": []
  },
  {
@@ -19851,16 +18221,6 @@
   ]
  },
  {
-  "artista": "Barns Courtney",
-  "titulo": "Live And Wired",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-06-19",
-  "etiquetas": []
- },
- {
   "artista": "Amil Raja",
   "titulo": "ephemera",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -19872,16 +18232,6 @@
    "Electronic",
    "London"
   ]
- },
- {
-  "artista": "Dreamer Isioma",
-  "titulo": "StarX Lover",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-04-04",
-  "etiquetas": []
  },
  {
   "artista": "Unlike Pluto",
@@ -20075,24 +18425,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Ezéchiel Pailhès",
-  "titulo": "SOL",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-06-12",
-  "etiquetas": [
-   "Alternative",
-   "Pop",
-   "chanson française",
-   "electro pop",
-   "french song",
-   "pop acoustic",
-   "Paris"
-  ]
- },
- {
   "artista": "Eloise",
   "titulo": "My Man & Me",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -20110,16 +18442,6 @@
    "radar_deezer"
   ],
   "fecha": "2025-09-12",
-  "etiquetas": []
- },
- {
-  "artista": "David A. Jaycock",
-  "titulo": "Children of the Cold War: Phase 7",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-06-12",
   "etiquetas": []
  },
  {
@@ -20176,16 +18498,6 @@
  },
  {
   "artista": "Dirty River",
-  "titulo": "Default Soundscape",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-06-09",
-  "etiquetas": []
- },
- {
-  "artista": "Dirty River",
   "titulo": "Airport",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
@@ -20212,56 +18524,6 @@
    "radar_musicbrainz"
   ],
   "fecha": "2025-05-22",
-  "etiquetas": []
- },
- {
-  "artista": "Jelusick",
-  "titulo": "Live At Home (Zagreb 2024)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-06-08",
-  "etiquetas": []
- },
- {
-  "artista": "Jelusick",
-  "titulo": "Apolitical Ecstasy",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-09-19",
-  "etiquetas": []
- },
- {
-  "artista": "Dream.Corp",
-  "titulo": "T3XTVRE GR1D",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-06-07",
-  "etiquetas": []
- },
- {
-  "artista": "Dream.Corp",
-  "titulo": "LandScapes™",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-02-04",
-  "etiquetas": []
- },
- {
-  "artista": "Dream.Corp",
-  "titulo": "百科事典98: DESKTOP TEMPLE",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-03-13",
   "etiquetas": []
  },
  {
@@ -20546,16 +18808,6 @@
    "radar_musicbrainz"
   ],
   "fecha": "2025-11-12",
-  "etiquetas": []
- },
- {
-  "artista": "nightfall",
-  "titulo": "when night falls",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-06-03",
   "etiquetas": []
  },
  {
@@ -21066,32 +19318,12 @@
  },
  {
   "artista": "Fea",
-  "titulo": "The Nerve",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-05-30",
-  "etiquetas": []
- },
- {
-  "artista": "Fea",
   "titulo": "THURSDAY.",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "radar_deezer"
   ],
   "fecha": "2026-11-27",
-  "etiquetas": []
- },
- {
-  "artista": "Taste",
-  "titulo": "1/2 Fantasy",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-05-29",
   "etiquetas": []
  },
  {
@@ -21135,26 +19367,6 @@
   "etiquetas": []
  },
  {
-  "artista": "SCARLET",
-  "titulo": "Glorified Daydreams",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-05-02",
-  "etiquetas": []
- },
- {
-  "artista": "Scarlet",
-  "titulo": "Понтика",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-06-02",
-  "etiquetas": []
- },
- {
   "artista": "Sarcasm",
   "titulo": "Soulless Machine",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -21172,16 +19384,6 @@
    "radar_deezer"
   ],
   "fecha": "2025-11-04",
-  "etiquetas": []
- },
- {
-  "artista": "Dinamarca",
-  "titulo": "DRÖMHUS",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-05-29",
   "etiquetas": []
  },
  {
@@ -21212,26 +19414,6 @@
    "radar_deezer"
   ],
   "fecha": "2026-01-15",
-  "etiquetas": []
- },
- {
-  "artista": "Albion",
-  "titulo": "Live at The TAM",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-07-17",
-  "etiquetas": []
- },
- {
-  "artista": "Albion",
-  "titulo": "TESTAMENT",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-02-26",
   "etiquetas": []
  },
  {
@@ -21411,16 +19593,6 @@
   ]
  },
  {
-  "artista": "Gitkin",
-  "titulo": "Where the South Winds Wail",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-05-22",
-  "etiquetas": []
- },
- {
   "artista": "Escaping Aghartha",
   "titulo": "Despite Everything...Beauty Exists",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -21501,16 +19673,6 @@
   "etiquetas": []
  },
  {
-  "artista": "GLOOMCVLT",
-  "titulo": "ONE THAT CAN SEE",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-05-21",
-  "etiquetas": []
- },
- {
   "artista": "Desecresy",
   "titulo": "Arches of Entrophy",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -21553,66 +19715,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Professional Hairdresser",
-  "titulo": "PH 2000 III: FOG WORLD",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-05-19",
-  "etiquetas": []
- },
- {
-  "artista": "Professional Hairdresser",
-  "titulo": "PH 2000 II",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-04-20",
-  "etiquetas": []
- },
- {
-  "artista": "Professional Hairdresser",
-  "titulo": "The Down-Low on the Comedown",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-11-25",
-  "etiquetas": []
- },
- {
-  "artista": "Professional Hairdresser",
-  "titulo": "LIVE LONG ENOUGH TO BECOME THE VILLAIN",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-10-30",
-  "etiquetas": []
- },
- {
-  "artista": "Professional Hairdresser",
-  "titulo": "PH 2000",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-05-12",
-  "etiquetas": []
- },
- {
-  "artista": "Professional Hairdresser",
-  "titulo": "لقد نجوت من الموت، وانظر أين أوصلني ذلك",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-03-24",
-  "etiquetas": []
- },
- {
   "artista": "B0YG1RL & NovaGang",
   "titulo": "Exit 2B",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -21620,16 +19722,6 @@
    "yearendlists"
   ],
   "fecha": "2026-05-18",
-  "etiquetas": []
- },
- {
-  "artista": "The Lanskies",
-  "titulo": "War Machine",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-05-17",
   "etiquetas": []
  },
  {
@@ -21670,16 +19762,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Martyna Basta",
-  "titulo": "Winged in Collapse",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-05-15",
-  "etiquetas": []
- },
- {
   "artista": "Kreidler",
   "titulo": "Schemes",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -21695,37 +19777,6 @@
   ]
  },
  {
-  "artista": "K Wata",
-  "titulo": "Give U Space",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer",
-   "yearendlists"
-  ],
-  "fecha": "2026-05-15",
-  "etiquetas": [
-   "Electronic",
-   "bass",
-   "club",
-   "drums",
-   "dub",
-   "slink",
-   "space",
-   "techno",
-   "New York"
-  ]
- },
- {
-  "artista": "Ibrahim Alfa Jnr",
-  "titulo": "Infinite Black Inside",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "yearendlists"
-  ],
-  "fecha": "2026-05-15",
-  "etiquetas": []
- },
- {
   "artista": "gold blue-27",
   "titulo": "Sunny Blu 27",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -21734,63 +19785,6 @@
   ],
   "fecha": "2026-05-15",
   "etiquetas": []
- },
- {
-  "artista": "Frank Zappa",
-  "titulo": "The MOFO Project/Object (4 Disc Version)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-09-29",
-  "etiquetas": []
- },
- {
-  "artista": "Frank Zappa",
-  "titulo": "Road Tapes, Venue #2 (Live Finlandia Hall, Helsinki, Finland/1973)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-12-19",
-  "etiquetas": []
- },
- {
-  "artista": "Frank Zappa",
-  "titulo": "Halloween 78 (Super Deluxe / Live At The Palladium, NYC - October 1978)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-10-28",
-  "etiquetas": []
- },
- {
-  "artista": "Frank Zappa",
-  "titulo": "Cheaper Than Cheep: The Soundtrack (Live)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-06-27",
-  "etiquetas": []
- },
- {
-  "artista": "Discovery Zone",
-  "titulo": "Library Copy Do Not Remove",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-05-15",
-  "etiquetas": [
-   "indie",
-   "Pop",
-   "drum machines",
-   "mystical pop",
-   "sound collage",
-   "New York"
-  ]
  },
  {
   "artista": "Discovery Zone",
@@ -21850,16 +19844,6 @@
    "radar_deezer"
   ],
   "fecha": "2026-05-13",
-  "etiquetas": []
- },
- {
-  "artista": "Whitehorse",
-  "titulo": "Compilation 1",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-08-27",
   "etiquetas": []
  },
  {
@@ -21995,36 +19979,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Kiesza",
-  "titulo": "Dancing and Crying: Vol. 1+2",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-09-02",
-  "etiquetas": []
- },
- {
-  "artista": "Eradikated",
-  "titulo": "Wiring of Violence",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-05-08",
-  "etiquetas": []
- },
- {
-  "artista": "Elder Island",
-  "titulo": "Hello Baby Okay",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-05-08",
-  "etiquetas": []
- },
- {
   "artista": "D*Time",
   "titulo": "Nightwoven",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -22081,96 +20035,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Muslimgauze",
-  "titulo": "No title",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-09-11",
-  "etiquetas": []
- },
- {
-  "artista": "Muslimgauze",
-  "titulo": "Turn On Arabic American Radio - unsorted",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-07-18",
-  "etiquetas": []
- },
- {
-  "artista": "Muslimgauze",
-  "titulo": "Zilver: Feel The Hiss",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-07-18",
-  "etiquetas": []
- },
- {
-  "artista": "Muslimgauze",
-  "titulo": "Islamic Songs",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-07-04",
-  "etiquetas": []
- },
- {
-  "artista": "Muslimgauze",
-  "titulo": "No Human Rights for Arabs in Israel - Remix",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-06-27",
-  "etiquetas": []
- },
- {
-  "artista": "Muslimgauze",
-  "titulo": "RMX Tape 13",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-04-18",
-  "etiquetas": []
- },
- {
-  "artista": "Muslimgauze",
-  "titulo": "Home Demo",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-04-18",
-  "etiquetas": []
- },
- {
-  "artista": "Muslimgauze",
-  "titulo": "Live at Stubnitz 22-06-97",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-04-18",
-  "etiquetas": []
- },
- {
-  "artista": "Muslimgauze",
-  "titulo": "Deceiver Vol. 3 & 4",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-03-07",
-  "etiquetas": []
- },
- {
   "artista": "Darko US",
   "titulo": "Oni 2 Instrumentals",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -22218,16 +20082,6 @@
    "radar_musicbrainz"
   ],
   "fecha": "2026-05-02",
-  "etiquetas": []
- },
- {
-  "artista": "Yana Pavlova & Pavel Milyakov",
-  "titulo": "Thrill",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-05-01",
   "etiquetas": []
  },
  {
@@ -22648,16 +20502,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Tacoma Park",
-  "titulo": "Glosson Circle Sessions",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-10-30",
-  "etiquetas": []
- },
- {
   "artista": "Skyrunner 🜚",
   "titulo": "Whose Bourn No Traveler Returns",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -22807,16 +20651,6 @@
    "ageofextinction",
    "underground"
   ]
- },
- {
-  "artista": "Dave Harrington, Max Jaffe, Patrick Shiroishi",
-  "titulo": "Making Colors",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-04-24",
-  "etiquetas": []
  },
  {
   "artista": "Casablanca Drivers",
@@ -23014,17 +20848,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Pale Blue Eyes",
-  "titulo": "New Place",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz",
-   "radar_deezer"
-  ],
-  "fecha": "2025-03-07",
-  "etiquetas": []
- },
- {
   "artista": "Judas Priest",
   "titulo": "untitled",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -23044,18 +20867,6 @@
   ],
   "fecha": "2025-08-15",
   "etiquetas": []
- },
- {
-  "artista": "Dallas Good + Richard Reed Parry",
-  "titulo": "Were \"The Watchtowers",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "wikipedia"
-  ],
-  "fecha": "2026-04-18",
-  "etiquetas": [
-   "canadian"
-  ]
  },
  {
   "artista": "バーチャルボーイA t s u & M00NofS0rr0W",
@@ -23098,17 +20909,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Sean Solomon",
-  "titulo": "The World Is Not Good Enough",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer",
-   "tlobf"
-  ],
-  "fecha": "2026-04-17",
-  "etiquetas": []
- },
- {
   "artista": "Lø Spirit",
   "titulo": "Isn't Life Beautiful",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -23117,23 +20917,6 @@
   ],
   "fecha": "2026-04-17",
   "etiquetas": []
- },
- {
-  "artista": "Kathryn Mohr",
-  "titulo": "Waiting Room",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz",
-   "radar_deezer",
-   "beatsperminute"
-  ],
-  "fecha": "2025-01-24",
-  "etiquetas": [
-   "Album Reviews",
-   "Reviews",
-   "Kathryn Mohr",
-   "the flenser"
-  ]
  },
  {
   "artista": "Frog",
@@ -23261,26 +21044,6 @@
  {
   "artista": "Zorrovian & Trashiii",
   "titulo": "Industrial Future",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-04-10",
-  "etiquetas": []
- },
- {
-  "artista": "We Stood Like Kings",
-  "titulo": "Pinocchio",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-04-10",
-  "etiquetas": []
- },
- {
-  "artista": "Vanity Productions",
-  "titulo": "The Vanity Project",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "radar_musicbrainz"
@@ -23451,26 +21214,6 @@
   "etiquetas": []
  },
  {
-  "artista": "orchid mantis",
-  "titulo": "Possession Pact",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-04-25",
-  "etiquetas": []
- },
- {
-  "artista": "orchid mantis",
-  "titulo": "rain tape",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-01-24",
-  "etiquetas": []
- },
- {
   "artista": "Orchid Mantis",
   "titulo": "a river of light",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -23548,22 +21291,6 @@
   ]
  },
  {
-  "artista": "François & the Atlas Mountains",
-  "titulo": "Âge fleuve",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-01-31",
-  "etiquetas": [
-   "electronic",
-   "pop",
-   "alternative",
-   "french pop",
-   "indie"
-  ]
- },
- {
   "artista": "DEZI",
   "titulo": "Lemonade and Cyanide",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -23626,17 +21353,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Amerikan Kaos",
-  "titulo": "All That Jive",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer",
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-04-04",
-  "etiquetas": []
- },
- {
   "artista": "Stickerbush",
   "titulo": "Leaper",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -23682,16 +21398,6 @@
   "etiquetas": []
  },
  {
-  "artista": "The Clockworks",
-  "titulo": "The Entertainment",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-03-27",
-  "etiquetas": []
- },
- {
   "artista": "Sonnig 991",
   "titulo": "Recently",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -23719,26 +21425,6 @@
    "radar_deezer"
   ],
   "fecha": "2025-08-22",
-  "etiquetas": []
- },
- {
-  "artista": "Lansdowne",
-  "titulo": "Wish You Well",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-03-27",
-  "etiquetas": []
- },
- {
-  "artista": "L.A. Sagne",
-  "titulo": "Good Company",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-03-27",
   "etiquetas": []
  },
  {
@@ -23845,21 +21531,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Adrian Quesada",
-  "titulo": "Trio Asesino",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-03-27",
-  "etiquetas": [
-   "Rock",
-   "latin soul",
-   "soul",
-   "Austin"
-  ]
- },
- {
   "artista": "Une vraie gothique",
   "titulo": "R.D.V. au cimetière",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -23920,16 +21591,6 @@
    "radar_musicbrainz"
   ],
   "fecha": "2026-04-13",
-  "etiquetas": []
- },
- {
-  "artista": "Soul Asylum",
-  "titulo": "MPLS Unplugged (Live)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-08-28",
   "etiquetas": []
  },
  {
@@ -24218,28 +21879,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Camp Claude",
-  "titulo": "Never Say Never",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-03-20",
-  "etiquetas": []
- },
- {
-  "artista": "Bandit Bandit",
-  "titulo": "Cavalcades \"ce que la nuit ne dit pas",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-03-20",
-  "etiquetas": [
-   "rock"
-  ]
- },
- {
   "artista": "Bandit Bandit",
   "titulo": "Live à Ferber",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -24247,96 +21886,6 @@
    "radar_deezer"
   ],
   "fecha": "2026-12-04",
-  "etiquetas": []
- },
- {
-  "artista": "Mike Scott",
-  "titulo": "Pocketry, Vol. 1",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-03-18",
-  "etiquetas": []
- },
- {
-  "artista": "Mike Scott",
-  "titulo": "Pocketry, Vol. 11",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-08-18",
-  "etiquetas": []
- },
- {
-  "artista": "Mike Scott",
-  "titulo": "Pocketry, Vol. 10",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-05-22",
-  "etiquetas": []
- },
- {
-  "artista": "Mike Scott",
-  "titulo": "Pocketry, Vol. 9",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-05-15",
-  "etiquetas": []
- },
- {
-  "artista": "Mike Scott",
-  "titulo": "Pocketry, Vol. 8",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-05-08",
-  "etiquetas": []
- },
- {
-  "artista": "Mike Scott",
-  "titulo": "Pocketry, Vol. 6",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-04-24",
-  "etiquetas": []
- },
- {
-  "artista": "Mike Scott",
-  "titulo": "Pocketry, Vol. 4",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-04-10",
-  "etiquetas": []
- },
- {
-  "artista": "Mike Scott",
-  "titulo": "Pocketry, Vol. 3",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-04-03",
-  "etiquetas": []
- },
- {
-  "artista": "Mike Scott",
-  "titulo": "Pocketry, Vol. 2",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-03-27",
   "etiquetas": []
  },
  {
@@ -24403,16 +21952,6 @@
  },
  {
   "artista": "We Three",
-  "titulo": "She Left for America",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-03-13",
-  "etiquetas": []
- },
- {
-  "artista": "We Three",
   "titulo": "Live Reflections",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
@@ -24430,19 +21969,6 @@
   ],
   "fecha": "2026-03-02",
   "etiquetas": []
- },
- {
-  "artista": "The Sophs",
-  "titulo": "Goldstar",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-03-13",
-  "etiquetas": [
-   "Alternative",
-   "Los Angeles"
-  ]
  },
  {
   "artista": "Sarah and the Sundays",
@@ -24486,46 +22012,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Monstrosity",
-  "titulo": "What Evil Men Do",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-05-27",
-  "etiquetas": []
- },
- {
-  "artista": "Monstrosity",
-  "titulo": "Street Villains",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-03-11",
-  "etiquetas": []
- },
- {
-  "artista": "Monstrosity",
-  "titulo": "Impostor",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-02-25",
-  "etiquetas": []
- },
- {
-  "artista": "Monstrosity",
-  "titulo": "The Forgotten Realms",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-02-18",
-  "etiquetas": []
- },
- {
   "artista": "Messticator",
   "titulo": "Total Mastery",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -24566,38 +22052,11 @@
   "etiquetas": []
  },
  {
-  "artista": "Chaton Laveur",
-  "titulo": "Labyrinthe",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-03-13",
-  "etiquetas": [
-   "Alternative",
-   "ambient",
-   "dreampop synthpop",
-   "indie",
-   "krautpop",
-   "Liège"
-  ]
- },
- {
   "artista": "Bruiser Wolf & Sheefy McFly",
   "titulo": "Push & Paint",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "wikipedia"
-  ],
-  "fecha": "2026-03-13",
-  "etiquetas": []
- },
- {
-  "artista": "Bound in Fear",
-  "titulo": "A Mind Too Sick to Heal",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
   ],
   "fecha": "2026-03-13",
   "etiquetas": []
@@ -24630,16 +22089,6 @@
    "radar_deezer"
   ],
   "fecha": "2025-03-31",
-  "etiquetas": []
- },
- {
-  "artista": "Steve Blanco",
-  "titulo": "Shadow Arc Suite",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-03-10",
   "etiquetas": []
  },
  {
@@ -24763,22 +22212,6 @@
   "etiquetas": []
  },
  {
-  "artista": "waterbaby",
-  "titulo": "Memory Be a Blade",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer",
-   "yearendlists"
-  ],
-  "fecha": "2026-03-06",
-  "etiquetas": [
-   "Alternative",
-   "Pop",
-   "sub pop",
-   "Stockholm"
-  ]
- },
- {
   "artista": "Terrace Martin & Marcus Gilmore",
   "titulo": "PURPOSE",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -24883,16 +22316,6 @@
    "radar_deezer"
   ],
   "fecha": "2026-07-17",
-  "etiquetas": []
- },
- {
-  "artista": "Bono / Burattini",
-  "titulo": "Ora Sono Un Lago",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-03-06",
   "etiquetas": []
  },
  {
@@ -25061,26 +22484,6 @@
   ]
  },
  {
-  "artista": "Light Blending In",
-  "titulo": "Voyager 92",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-02-25",
-  "etiquetas": []
- },
- {
-  "artista": "Light Blending In",
-  "titulo": "Moontide",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-01-23",
-  "etiquetas": []
- },
- {
   "artista": "AM Surveillance あなたの後ろに",
   "titulo": "Subterranean Winters",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -25245,46 +22648,6 @@
   "etiquetas": []
  },
  {
-  "artista": "FOTOshoppeツ",
-  "titulo": "Macintosh Quadra",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-03-26",
-  "etiquetas": []
- },
- {
-  "artista": "midnight première",
-  "titulo": "confessions & reflections",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-02-16",
-  "etiquetas": []
- },
- {
-  "artista": "midnight première",
-  "titulo": "illumination",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-10-29",
-  "etiquetas": []
- },
- {
-  "artista": "midnight première",
-  "titulo": "oceanside",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-05-31",
-  "etiquetas": []
- },
- {
   "artista": "Polar Soda",
   "titulo": "奇科夢女 (Chicom Dreamgirl)",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -25302,16 +22665,6 @@
    "radar_musicbrainz"
   ],
   "fecha": "2026-02-01",
-  "etiquetas": []
- },
- {
-  "artista": "Kitbuilders",
-  "titulo": "Stupid Games",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-02-14",
   "etiquetas": []
  },
  {
@@ -25352,16 +22705,6 @@
    "radar_deezer"
   ],
   "fecha": "2026-05-05",
-  "etiquetas": []
- },
- {
-  "artista": "Shake Stew",
-  "titulo": "TEN ONE TWO",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-02-13",
   "etiquetas": []
  },
  {
@@ -25435,16 +22778,6 @@
    "radar_deezer"
   ],
   "fecha": "2025-08-27",
-  "etiquetas": []
- },
- {
-  "artista": "Dimscûa",
-  "titulo": "Dust Eater",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-06-03",
   "etiquetas": []
  },
  {
@@ -25584,16 +22917,6 @@
    "radar_deezer"
   ],
   "fecha": "2025-02-07",
-  "etiquetas": []
- },
- {
-  "artista": "A.M.",
-  "titulo": "Impractical Vessels",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-02-06",
   "etiquetas": []
  },
  {
@@ -26023,16 +23346,6 @@
  },
  {
   "artista": "Sagenbringer",
-  "titulo": "Zwischen Den Welten",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-01-30",
-  "etiquetas": []
- },
- {
-  "artista": "Sagenbringer",
   "titulo": "Die Nacht Der Geschichten in Leipzig (Live)",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
@@ -26263,26 +23576,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Webinar™",
-  "titulo": "MicroVista",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-01-25",
-  "etiquetas": []
- },
- {
-  "artista": "Webinar™",
-  "titulo": "NETSCAPE",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-04-07",
-  "etiquetas": []
- },
- {
   "artista": "Victoryland",
   "titulo": "My Heart Is a Room With No Cameras in It",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -26354,16 +23647,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Megadeth",
-  "titulo": "Countdown to Extinction; Youthanasia",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "ucr_lanzamientos"
-  ],
-  "fecha": "2026-05-29",
-  "etiquetas": []
- },
- {
   "artista": "Mac Glocky",
   "titulo": "Fantasy Covers, Vol. 6",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -26404,23 +23687,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Kæry Ann",
-  "titulo": "Moonstone",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "psychedelicbaby"
-  ],
-  "fecha": "2026-01-23",
-  "etiquetas": [
-   "Uncategorized",
-   "Kæry Ann",
-   "Premieres",
-   "Alternative",
-   "dark folk",
-   "Italy"
-  ]
- },
- {
   "artista": "king kiwano",
   "titulo": "untitled",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -26436,16 +23702,6 @@
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "wikipedia"
-  ],
-  "fecha": "2026-01-23",
-  "etiquetas": []
- },
- {
-  "artista": "HamaSaari",
-  "titulo": "Pictures",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
   ],
   "fecha": "2026-01-23",
   "etiquetas": []
@@ -26561,16 +23817,6 @@
    "electronic",
    "idm"
   ]
- },
- {
-  "artista": "𝕺𝖇𝖎𝖙𝖚𝖆𝖗𝖞 隠者",
-  "titulo": "Casus Belli",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-01-21",
-  "etiquetas": []
  },
  {
   "artista": "𝕺𝖇𝖎𝖙𝖚𝖆𝖗𝖞 隠者",
@@ -26709,36 +23955,6 @@
  {
   "artista": "Lia Kohl",
   "titulo": "Music for Union Station",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-01-16",
-  "etiquetas": []
- },
- {
-  "artista": "Lia Kohl",
-  "titulo": "Various Small Whistles and a Song",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "beatsperminute"
-  ],
-  "fecha": "2025-11-14",
-  "etiquetas": [
-   "Album Reviews",
-   "Reviews",
-   "claire rousay",
-   "Colin Held",
-   "dauw",
-   "Jesse Perlstein",
-   "lia kohl",
-   "macie stewart",
-   "Patrick Shiroishi"
-  ]
- },
- {
-  "artista": "LAPA & Metro Rail",
-  "titulo": "Estación a Once",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "radar_musicbrainz"
@@ -26950,25 +24166,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Blue",
-  "titulo": "Reflections",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "pauseandplay",
-   "wikipedia"
-  ],
-  "fecha": "2026-01-09",
-  "etiquetas": [
-   "pop",
-   "contemporary r&b",
-   "boy band",
-   "british",
-   "english",
-   "pop and chart",
-   "uk"
-  ]
- },
- {
   "artista": "kiwii",
   "titulo": "Twelve Tales: Conker 64",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -27086,16 +24283,6 @@
    "radar_musicbrainz"
   ],
   "fecha": "2026-01-02",
-  "etiquetas": []
- },
- {
-  "artista": "SKINDANCE",
-  "titulo": "(a depiction of heaven) - 天堂的描繪 (ALBUM VERSION)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-01-01",
   "etiquetas": []
  },
  {
@@ -27280,26 +24467,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Sister Hazel",
-  "titulo": "Bootleg: Live From The Windjammer",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-08-28",
-  "etiquetas": []
- },
- {
-  "artista": "Aexion",
-  "titulo": "Twilight Night",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-12-25",
-  "etiquetas": []
- },
- {
   "artista": "Aexion",
   "titulo": "Magnificent Night",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -27308,56 +24475,6 @@
   ],
   "fecha": "2025-06-07",
   "etiquetas": []
- },
- {
-  "artista": "CoH & Wladimir Schall",
-  "titulo": "Covers",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-12-21",
-  "etiquetas": []
- },
- {
-  "artista": "Avi C. Engel",
-  "titulo": "A Little Light",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-12-21",
-  "etiquetas": []
- },
- {
-  "artista": "Avi C. Engel",
-  "titulo": "Mote",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-08-08",
-  "etiquetas": []
- },
- {
-  "artista": "Stärker",
-  "titulo": "Spectral",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-12-19",
-  "etiquetas": [
-   "Reviews",
-   "Stärker",
-   "Electronic",
-   "IDM",
-   "Techno",
-   "edm",
-   "glitch",
-   "instrumental",
-   "France"
-  ]
  },
  {
   "artista": "Nacht",
@@ -27378,16 +24495,6 @@
    "instrumental",
    "France"
   ]
- },
- {
-  "artista": "Bound by Endogamy",
-  "titulo": "Steamy Highways Have No End",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-12-18",
-  "etiquetas": []
  },
  {
   "artista": "dj rapture",
@@ -27447,65 +24554,11 @@
   "etiquetas": []
  },
  {
-  "artista": "Zero 9:36",
-  "titulo": "They Were Always Here",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-12-12",
-  "etiquetas": [
-   "rock"
-  ]
- },
- {
-  "artista": "Walk in Darkness",
-  "titulo": "Gods Don’t Take Calls",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-12-12",
-  "etiquetas": [
-   "metal"
-  ]
- },
- {
   "artista": "SWiTCH",
   "titulo": "Triple Tap",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "radar_musicbrainz"
-  ],
-  "fecha": "2025-12-12",
-  "etiquetas": []
- },
- {
-  "artista": "Stesy",
-  "titulo": "Turn Up the Crazy",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-12-12",
-  "etiquetas": []
- },
- {
-  "artista": "Stain the Canvas",
-  "titulo": "Honey Rot",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-12-12",
-  "etiquetas": []
- },
- {
-  "artista": "Jeremiah Kane",
-  "titulo": "Kings of Wave",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
   ],
   "fecha": "2025-12-12",
   "etiquetas": []
@@ -27572,26 +24625,6 @@
   "etiquetas": []
  },
  {
-  "artista": "John T. Gast",
-  "titulo": "Infant",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-12-10",
-  "etiquetas": []
- },
- {
-  "artista": "JJerome87",
-  "titulo": "The Canyon",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-12-10",
-  "etiquetas": []
- },
- {
   "artista": "BARBERプラス",
   "titulo": "BARBERTAPES VOL. 1",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -27652,23 +24685,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Nigh/T\\mare",
-  "titulo": "Through",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-12-08",
-  "etiquetas": [
-   "Reviews",
-   "Nigh\\T/mare",
-   "dark ambient",
-   "industrial techno",
-   "tribal ambient",
-   "post industrial"
-  ]
- },
- {
   "artista": "Tom Smith",
   "titulo": "A Year In The Life",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -27709,17 +24725,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Rina Pavar",
-  "titulo": "Remixes",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz",
-   "radar_deezer"
-  ],
-  "fecha": "2025-12-05",
-  "etiquetas": []
- },
- {
   "artista": "Fredrika Stahl",
   "titulo": "La Maison",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -27737,16 +24742,6 @@
    "radar_deezer"
   ],
   "fecha": "2025-12-05",
-  "etiquetas": []
- },
- {
-  "artista": "Disiniblud",
-  "titulo": "Disiniblud",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-07-18",
   "etiquetas": []
  },
  {
@@ -27807,34 +24802,8 @@
   ]
  },
  {
-  "artista": "O Saala Sakraal",
-  "titulo": "Oastar",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-12-04",
-  "etiquetas": [
-   "Reviews",
-   "O Saala Sakraal",
-   "ritual ambient",
-   "tribal",
-   "France"
-  ]
- },
- {
   "artista": "Binary Order",
   "titulo": "Black's Nightmare",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-12-04",
-  "etiquetas": []
- },
- {
-  "artista": "Anthony Naples",
-  "titulo": "In Studio Magic",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "radar_deezer"
@@ -27952,36 +24921,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Florida Rains",
-  "titulo": "corporate skylines",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-12-01",
-  "etiquetas": []
- },
- {
-  "artista": "Florida Rains",
-  "titulo": "mooncity",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-01-03",
-  "etiquetas": []
- },
- {
-  "artista": "Moron Police",
-  "titulo": "Pachinko",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-11-28",
-  "etiquetas": []
- },
- {
   "artista": "lucille",
   "titulo": "SHATTER",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -28040,19 +24979,6 @@
   ],
   "fecha": "2026-05-05",
   "etiquetas": []
- },
- {
-  "artista": "Crash Richard",
-  "titulo": "Sensitive Devil",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "pauseandplay"
-  ],
-  "fecha": "2025-11-28",
-  "etiquetas": [
-   "Alternative",
-   "Los Angeles"
-  ]
  },
  {
   "artista": "Crack the Sky",
@@ -28241,16 +25167,6 @@
   "etiquetas": []
  },
  {
-  "artista": "The Smith Street Band",
-  "titulo": "Once I Was Wild",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-11-21",
-  "etiquetas": []
- },
- {
   "artista": "The Grey Lake",
   "titulo": "The Grey Lake",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -28262,31 +25178,6 @@
    "Reviews",
    "The Grey Lake"
   ]
- },
- {
-  "artista": "slime city",
-  "titulo": "National Record Of Achievement",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "beatsperminute"
-  ],
-  "fecha": "2025-11-21",
-  "etiquetas": [
-   "Album Reviews",
-   "Reviews",
-   "slime city",
-   "slime city death club"
-  ]
- },
- {
-  "artista": "Seven Blood",
-  "titulo": "Life Is Just a Phase",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-11-21",
-  "etiquetas": []
  },
  {
   "artista": "Seven Blood",
@@ -28367,28 +25258,6 @@
   ],
   "fecha": "2025-02-07",
   "etiquetas": []
- },
- {
-  "artista": "Ella Eyre",
-  "titulo": "everything, in time",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "pauseandplay",
-   "wikipedia",
-   "radar_deezer",
-   "beatsperminute"
-  ],
-  "fecha": "2025-11-21",
-  "etiquetas": [
-   "Album Reviews",
-   "Reviews",
-   "ella eyre",
-   "pias",
-   "play it again sam",
-   "tiggs da author",
-   "alternative r&b",
-   "neo soul"
-  ]
  },
  {
   "artista": "Depravity",
@@ -28491,26 +25360,6 @@
   "etiquetas": []
  },
  {
-  "artista": "The Spitters",
-  "titulo": "Fake Brutal",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-11-14",
-  "etiquetas": []
- },
- {
-  "artista": "Sword II",
-  "titulo": "Electric Hour",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-11-14",
-  "etiquetas": []
- },
- {
   "artista": "Sudoestemara",
   "titulo": "You Found Me",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -28565,16 +25414,6 @@
   ]
  },
  {
-  "artista": "Low End Activist",
-  "titulo": "Airdrop II",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-11-14",
-  "etiquetas": []
- },
- {
   "artista": "Jî Drû",
   "titulo": "Poems for Dance",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -28612,16 +25451,6 @@
    "radar_deezer"
   ],
   "fecha": "2025-02-28",
-  "etiquetas": []
- },
- {
-  "artista": "Mitchell Brown - Paul McCarthy - Joe Potts - Alex Stevens - John Wiese",
-  "titulo": "Porch Music",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-11-13",
   "etiquetas": []
  },
  {
@@ -28745,30 +25574,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Pentastone",
-  "titulo": "Make You Mine",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-11-07",
-  "etiquetas": []
- },
- {
-  "artista": "Mini Trees",
-  "titulo": "Slow It Down",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "beatsperminute"
-  ],
-  "fecha": "2025-11-07",
-  "etiquetas": [
-   "Album Reviews",
-   "Reviews",
-   "mini trees"
-  ]
- },
- {
   "artista": "Melanie",
   "titulo": "Lullabies From Heaven - Melanie's Children's Album",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -28797,19 +25602,6 @@
    "piano",
    "italian",
    "composer"
-  ]
- },
- {
-  "artista": "Insecure Men",
-  "titulo": "A Man for All Seasons",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-11-07",
-  "etiquetas": [
-   "alternative",
-   "indie"
   ]
  },
  {
@@ -28930,16 +25722,6 @@
   "etiquetas": []
  },
  {
-  "artista": "November Növelet",
-  "titulo": "Electrical",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-11-05",
-  "etiquetas": []
- },
- {
   "artista": "Primal Era Worship",
   "titulo": "Narcomancer",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -29047,16 +25829,6 @@
    "radar_deezer"
   ],
   "fecha": "2026-09-23",
-  "etiquetas": []
- },
- {
-  "artista": "Redshark",
-  "titulo": "Sudden Impact",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-10-31",
   "etiquetas": []
  },
  {
@@ -29199,16 +25971,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Mydreamfever & Huremic",
-  "titulo": "3. How I See Nothing but You",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-10-29",
-  "etiquetas": []
- },
- {
   "artista": "Mikayla Geier",
   "titulo": "HOT POT!",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -29266,27 +26028,6 @@
    "radar_musicbrainz"
   ],
   "fecha": "2025-08-09",
-  "etiquetas": []
- },
- {
-  "artista": "The Beatles",
-  "titulo": "Rubber Soul (Super Deluxe)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer",
-   "louder"
-  ],
-  "fecha": "2026-10-02",
-  "etiquetas": []
- },
- {
-  "artista": "Farragol",
-  "titulo": "Stayed Up All Night",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-10-25",
   "etiquetas": []
  },
  {
@@ -29383,28 +26124,6 @@
   ]
  },
  {
-  "artista": "Henry Moodie",
-  "titulo": "Mood Swings",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-10-24",
-  "etiquetas": []
- },
- {
-  "artista": "Elijah",
-  "titulo": "lowest",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-10-24",
-  "etiquetas": [
-   "rock"
-  ]
- },
- {
   "artista": "Cameron Hayes",
   "titulo": "The Fault Is Mine",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -29464,19 +26183,6 @@
   ],
   "fecha": "2025-10-17",
   "etiquetas": []
- },
- {
-  "artista": "Senser",
-  "titulo": "Sonic Dissidence",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-10-17",
-  "etiquetas": [
-   "rock",
-   "rap"
-  ]
  },
  {
   "artista": "Ruen Brothers",
@@ -29551,16 +26257,6 @@
    "Reviews",
    "EMMON"
   ]
- },
- {
-  "artista": "Elias Rønnenfelt",
-  "titulo": "Speak Daggers",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-10-17",
-  "etiquetas": []
  },
  {
   "artista": "Det",
@@ -29795,36 +26491,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Other Lives",
-  "titulo": "Sheerar Sessions",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-05-22",
-  "etiquetas": []
- },
- {
-  "artista": "Not for Radio",
-  "titulo": "Melt",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-10-10",
-  "etiquetas": []
- },
- {
-  "artista": "Nightbus",
-  "titulo": "Passenger",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-10-10",
-  "etiquetas": []
- },
- {
   "artista": "Morke",
   "titulo": "Winter Wrath",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -29952,16 +26618,6 @@
  },
  {
   "artista": "Dead Eyes",
-  "titulo": "Black Hole Heart",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-10-10",
-  "etiquetas": []
- },
- {
-  "artista": "Dead Eyes",
   "titulo": "Only Yourz",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
@@ -30078,16 +26734,6 @@
   "etiquetas": []
  },
  {
-  "artista": "metra.vestlud",
-  "titulo": "aqua 💦 channel",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-10-06",
-  "etiquetas": []
- },
- {
   "artista": "Huis",
   "titulo": "Jule Bangers (det grå album)",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -30128,17 +26774,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Victoria Canal",
-  "titulo": "Slowly, It Dawns",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "wikipedia",
-   "radar_deezer"
-  ],
-  "fecha": "2025-01-17",
-  "etiquetas": []
- },
- {
   "artista": "Taylor Swift",
   "titulo": "The Life of a Showgirl + Acoustic Collection",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -30153,27 +26788,6 @@
   "titulo": "Stef Kamil Carlens & The Poem",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-10-03",
-  "etiquetas": []
- },
- {
-  "artista": "Sody",
-  "titulo": "The Hell of April",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-10-03",
-  "etiquetas": []
- },
- {
-  "artista": "Romy Hausmann, Fortuna Ehrenfeld",
-  "titulo": "Himmelerdenblau",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz",
    "radar_deezer"
   ],
   "fecha": "2025-10-03",
@@ -30236,18 +26850,6 @@
   ],
   "fecha": "2025-10-01",
   "etiquetas": []
- },
- {
-  "artista": "Discovery Zone & John Moods",
-  "titulo": "Dreaming For Miles",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-10-01",
-  "etiquetas": [
-   "indie"
-  ]
  },
  {
   "artista": "alcor.",
@@ -30467,33 +27069,12 @@
  },
  {
   "artista": "M. Sage",
-  "titulo": "Chamber Music for Lawn Mowers",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz",
-   "radar_deezer"
-  ],
-  "fecha": "2025-05-27",
-  "etiquetas": []
- },
- {
-  "artista": "M. Sage",
   "titulo": "Shelter",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "radar_deezer"
   ],
   "fecha": "2026-04-10",
-  "etiquetas": []
- },
- {
-  "artista": "Lady Wray",
-  "titulo": "Cover Girl (Instrumentals)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-05-08",
   "etiquetas": []
  },
  {
@@ -30709,28 +27290,8 @@
   ]
  },
  {
-  "artista": "Vígljós",
-  "titulo": "Tome II: Ignis sacer",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-09-19",
-  "etiquetas": []
- },
- {
   "artista": "Trsh",
   "titulo": "String Theory",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-09-19",
-  "etiquetas": []
- },
- {
-  "artista": "The Happy Fits",
-  "titulo": "Lovesick",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "radar_deezer"
@@ -30799,16 +27360,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Lukid",
-  "titulo": "Underloop",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-09-19",
-  "etiquetas": []
- },
- {
   "artista": "Leæther Strip",
   "titulo": "Opening Wounds Of The Shocking Truth",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -30859,26 +27410,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Chaoseum",
-  "titulo": "Life 4 Sale",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-09-19",
-  "etiquetas": []
- },
- {
-  "artista": "Maria Violenza",
-  "titulo": "Terrona",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-09-17",
-  "etiquetas": []
- },
- {
   "artista": "Sleepless City",
   "titulo": "View of Forever",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -30896,16 +27427,6 @@
    "radar_musicbrainz"
   ],
   "fecha": "2025-07-28",
-  "etiquetas": []
- },
- {
-  "artista": "Ghostmemory",
-  "titulo": "Frutiger-Mart",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-09-15",
   "etiquetas": []
  },
  {
@@ -30959,40 +27480,6 @@
   "etiquetas": [
    "female vocals"
   ]
- },
- {
-  "artista": "Not Enough Space",
-  "titulo": "Weaponize Your Rage",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "wikipedia",
-   "radar_deezer"
-  ],
-  "fecha": "2025-09-12",
-  "etiquetas": []
- },
- {
-  "artista": "Mother Motor",
-  "titulo": "Night Shark",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-09-12",
-  "etiquetas": [
-   "Reviews",
-   "Mother Motor"
-  ]
- },
- {
-  "artista": "LÜT",
-  "titulo": "LÜT",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-09-12",
-  "etiquetas": []
  },
  {
   "artista": "Love Ranger",
@@ -31109,19 +27596,6 @@
   ]
  },
  {
-  "artista": "Avfall",
-  "titulo": "Weltschmerz",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-09-12",
-  "etiquetas": [
-   "Reviews",
-   "AVFALL"
-  ]
- },
- {
   "artista": "Aerobic",
   "titulo": "Listening Studio in the Garage",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -31182,54 +27656,8 @@
   "etiquetas": []
  },
  {
-  "artista": "Snowbeasts",
-  "titulo": "Dire Days",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-09-05",
-  "etiquetas": []
- },
- {
-  "artista": "Snowbeasts",
-  "titulo": "Energy",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-04-12",
-  "etiquetas": []
- },
- {
   "artista": "Silent Theory",
   "titulo": "Theoretically Speaking III",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-09-05",
-  "etiquetas": []
- },
- {
-  "artista": "Shallowater",
-  "titulo": "God’s Gonna Give You a Million Dollars",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer",
-   "beatsperminute"
-  ],
-  "fecha": "2025-09-05",
-  "etiquetas": [
-   "Album Reviews",
-   "Recommended",
-   "Reviews",
-   "Shallowater"
-  ]
- },
- {
-  "artista": "Red Rum Club",
-  "titulo": "BUCK",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "radar_deezer"
@@ -31308,16 +27736,6 @@
   "etiquetas": []
  },
  {
-  "artista": "james K",
-  "titulo": "Friend",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-09-05",
-  "etiquetas": []
- },
- {
   "artista": "hyperborea32x",
   "titulo": "VIsta Nostalgia",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -31368,28 +27786,8 @@
   "etiquetas": []
  },
  {
-  "artista": "Ambush",
-  "titulo": "Crash Course 2 (Original Game Soundtrack)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-05-19",
-  "etiquetas": []
- },
- {
   "artista": "グルーヴィー groom",
   "titulo": "thief of hearts // classic",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-09-04",
-  "etiquetas": []
- },
- {
-  "artista": "International Telecom & Florida Rains",
-  "titulo": "ＳｔａｒｌｉｎｅｓＡｉｒｗａｙｓ",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "radar_musicbrainz"
@@ -31539,16 +27937,6 @@
   "etiquetas": []
  },
  {
-  "artista": "c a l d o r 32x",
-  "titulo": "𝚊𝚞𝚍𝚒𝚋𝚕𝚎 𝚊𝚖𝚎𝚝𝚑𝚢𝚜𝚝 [FM]",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-08-29",
-  "etiquetas": []
- },
- {
   "artista": "Belinda Carlisle",
   "titulo": "The Heaven on Earth Tour (Live at Indigo at the O2, London, 13/10/2017)",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -31566,16 +27954,6 @@
    "radar_deezer"
   ],
   "fecha": "2025-10-01",
-  "etiquetas": []
- },
- {
-  "artista": "Bad Bad Hats",
-  "titulo": "Megasound",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-08-07",
   "etiquetas": []
  },
  {
@@ -31604,31 +27982,6 @@
    "radar_deezer"
   ],
   "fecha": "2025-08-28",
-  "etiquetas": []
- },
- {
-  "artista": "Oren Ambarchi & Fredrik Rasten",
-  "titulo": "Dragon's Return",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz",
-   "radar_deezer"
-  ],
-  "fecha": "2025-08-27",
-  "etiquetas": [
-   "eai",
-   "experimental electronic",
-   "free improvisation"
-  ]
- },
- {
-  "artista": "Ohm-N-I",
-  "titulo": "Golden Hour Hues",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-08-27",
   "etiquetas": []
  },
  {
@@ -31708,16 +28061,6 @@
   ]
  },
  {
-  "artista": "The Frights",
-  "titulo": "Ready When You Are",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-08-22",
-  "etiquetas": []
- },
- {
   "artista": "Rudimental",
   "titulo": "Rudim3ntal",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -31737,16 +28080,6 @@
    "pop",
    "soul"
   ]
- },
- {
-  "artista": "known artiste + Dragoon",
-  "titulo": "Club Aeonian: Spirit Resort",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-08-22",
-  "etiquetas": []
  },
  {
   "artista": "John Fogerty",
@@ -31814,18 +28147,6 @@
   ],
   "fecha": "2025-08-22",
   "etiquetas": []
- },
- {
-  "artista": "Bioscope",
-  "titulo": "Gentō",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "metalplanet"
-  ],
-  "fecha": "2025-08-22",
-  "etiquetas": [
-   "Albums"
-  ]
  },
  {
   "artista": "Eternal Supermarket Stock",
@@ -32112,16 +28433,6 @@
   "etiquetas": []
  },
  {
-  "artista": "R85O",
-  "titulo": "𝒥𝒶𝓃𝑒𝓉𝒲𝒶𝓋𝑒",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-08-12",
-  "etiquetas": []
- },
- {
   "artista": "Emma Swift",
   "titulo": "Live at Layman Drug Company",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -32149,26 +28460,6 @@
    "ucr_lanzamientos"
   ],
   "fecha": "2026-04-17",
-  "etiquetas": []
- },
- {
-  "artista": "Teethe",
-  "titulo": "Magic of the Sale",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-08-08",
-  "etiquetas": []
- },
- {
-  "artista": "T. Hardy Morris",
-  "titulo": "Artificial Tears",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-08-08",
   "etiquetas": []
  },
  {
@@ -32273,16 +28564,6 @@
   ]
  },
  {
-  "artista": "Angelspit",
-  "titulo": "How to Bottle a Star",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-08-17",
-  "etiquetas": []
- },
- {
   "artista": "Professional Musician",
   "titulo": "The Long Dream",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -32340,16 +28621,6 @@
    "radar_musicbrainz"
   ],
   "fecha": "2025-05-16",
-  "etiquetas": []
- },
- {
-  "artista": "Swanee",
-  "titulo": "Believe",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "wikipedia"
-  ],
-  "fecha": "2025-08-01",
   "etiquetas": []
  },
  {
@@ -32537,16 +28808,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Hedonist",
-  "titulo": "Eat Thus",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-01-24",
-  "etiquetas": []
- },
- {
   "artista": "Call of Charon",
   "titulo": "Black Lion Productions + Local Radio Present Bremer Metal Festival Revisited - The Second Strike",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -32621,16 +28882,6 @@
    "radar_deezer"
   ],
   "fecha": "2026-07-17",
-  "etiquetas": []
- },
- {
-  "artista": "Cinchel",
-  "titulo": "A Marble Sentiment",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-07-29",
   "etiquetas": []
  },
  {
@@ -32778,16 +29029,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Bleary Eyed",
-  "titulo": "Easy",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-07-25",
-  "etiquetas": []
- },
- {
   "artista": "Beheaded",
   "titulo": "Beheaded 2",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -32932,21 +29173,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Vines",
-  "titulo": "I'll Be Here",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "beatsperminute"
-  ],
-  "fecha": "2025-07-18",
-  "etiquetas": [
-   "Album Reviews",
-   "Reviews",
-   "vines",
-   "rock"
-  ]
- },
- {
   "artista": "The Rolling Stones",
   "titulo": "1",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -32964,16 +29190,6 @@
    "ucr_lanzamientos"
   ],
   "fecha": "2026-11-27",
-  "etiquetas": []
- },
- {
-  "artista": "Reign of Glory",
-  "titulo": "Slingshot",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "angelicwarlord"
-  ],
-  "fecha": "2025-07-18",
   "etiquetas": []
  },
  {
@@ -32997,31 +29213,11 @@
   "etiquetas": []
  },
  {
-  "artista": "Message to Bears",
-  "titulo": "Tired Eyes, Waking Hearts",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-07-18",
-  "etiquetas": []
- },
- {
   "artista": "Hollowpulse",
   "titulo": "Night Train",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "radar_musicbrainz"
-  ],
-  "fecha": "2025-07-18",
-  "etiquetas": []
- },
- {
-  "artista": "Forth Wanderers",
-  "titulo": "The Longer This Goes On",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
   ],
   "fecha": "2025-07-18",
   "etiquetas": []
@@ -33150,16 +29346,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Undoubting Thomas",
-  "titulo": "In the Process Of...",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "angelicwarlord"
-  ],
-  "fecha": "2025-07-11",
-  "etiquetas": []
- },
- {
   "artista": "Symphobia",
   "titulo": "Coma",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -33282,17 +29468,6 @@
   ]
  },
  {
-  "artista": "Aho Ssan & Resina",
-  "titulo": "Ego Death",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz",
-   "radar_deezer"
-  ],
-  "fecha": "2025-07-11",
-  "etiquetas": []
- },
- {
   "artista": "ToNiCariトニカリ",
   "titulo": "Avenues de Luxe",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -33310,16 +29485,6 @@
    "radar_deezer"
   ],
   "fecha": "2026-07-23",
-  "etiquetas": []
- },
- {
-  "artista": "Kratzwerk",
-  "titulo": "ｐｕｒｅ ａｍｅｒｉｃａｎ ａｄｓ",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-07-05",
   "etiquetas": []
  },
  {
@@ -33382,16 +29547,6 @@
    "radar_musicbrainz"
   ],
   "fecha": "2025-07-04",
-  "etiquetas": []
- },
- {
-  "artista": "Double Virgo",
-  "titulo": "Shakedown",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-07-03",
   "etiquetas": []
  },
  {
@@ -33653,16 +29808,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Awaken I Am",
-  "titulo": "The Only Way Out Is Through",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-06-27",
-  "etiquetas": []
- },
- {
   "artista": "Sodom",
   "titulo": "Ten Black Years - Best Of",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -33703,36 +29848,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Pat Travers",
-  "titulo": "Bluesed Out In Houston - Live in Houston, TX - March 20, 2004",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-06-26",
-  "etiquetas": []
- },
- {
-  "artista": "Pat Travers",
-  "titulo": "Live In Baltimore 1982",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-04-04",
-  "etiquetas": []
- },
- {
-  "artista": "Neggy Gemmy",
-  "titulo": "She Comes From Nowhere",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-06-20",
-  "etiquetas": []
- },
- {
   "artista": "Mugshot",
   "titulo": "SIE7E",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -33750,16 +29865,6 @@
    "radar_deezer"
   ],
   "fecha": "2025-07-25",
-  "etiquetas": []
- },
- {
-  "artista": "Georgi1802",
-  "titulo": "Once That Always Was",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-06-20",
   "etiquetas": []
  },
  {
@@ -33825,16 +29930,6 @@
  {
   "artista": "Robin Hood 泥棒",
   "titulo": "Arrows for Oligarchs",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-06-14",
-  "etiquetas": []
- },
- {
-  "artista": "midnight première & Florida Rains",
-  "titulo": "executive views",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "radar_musicbrainz"
@@ -33916,61 +30011,11 @@
   "etiquetas": []
  },
  {
-  "artista": "Mister Romantic",
-  "titulo": "What’s Not to Love?",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "wikipedia"
-  ],
-  "fecha": "2025-06-13",
-  "etiquetas": []
- },
- {
-  "artista": "Jethro Tull",
-  "titulo": "Under Wraps (The Unwrapped Edition)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-05-15",
-  "etiquetas": []
- },
- {
-  "artista": "Jethro Tull",
-  "titulo": "Still Living In The Past",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-07-11",
-  "etiquetas": []
- },
- {
-  "artista": "Drangsal",
-  "titulo": "Aus keiner meiner Brücken die in Asche liegen ist je ein Phönix emporgestiegen",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-06-13",
-  "etiquetas": []
- },
- {
   "artista": "Devony Smith, Danny Zelibor, Michael Nicolas",
   "titulo": "In This Short Life",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "radar_musicbrainz"
-  ],
-  "fecha": "2025-06-13",
-  "etiquetas": []
- },
- {
-  "artista": "Calum Hood",
-  "titulo": "ORDER chaos ORDER",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "wikipedia"
   ],
   "fecha": "2025-06-13",
   "etiquetas": []
@@ -34060,16 +30105,6 @@
  },
  {
   "artista": "The Inspector Cluzo",
-  "titulo": "LESS IS MORE",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-06-06",
-  "etiquetas": []
- },
- {
-  "artista": "The Inspector Cluzo",
   "titulo": "THE INSPECTOR CLUZO & L'Orchestre de Pau Pays de Béarn LIVE AT PLUMACON",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
@@ -34094,27 +30129,6 @@
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "radar_musicbrainz"
-  ],
-  "fecha": "2025-06-06",
-  "etiquetas": []
- },
- {
-  "artista": "Loaded Honey",
-  "titulo": "Love Made Trees",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-06-06",
-  "etiquetas": []
- },
- {
-  "artista": "Lifeguard",
-  "titulo": "Ripped and Torn",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "wikipedia",
-   "radar_deezer"
   ],
   "fecha": "2025-06-06",
   "etiquetas": []
@@ -34185,16 +30199,6 @@
    "dance-pop",
    "electronic"
   ]
- },
- {
-  "artista": "Civilistjävel! & Mayssa Jallad",
-  "titulo": "Marjaa: The Battle of the Hotels (versions)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-06-06",
-  "etiquetas": []
  },
  {
   "artista": "Brian Eno and Beatie Wolfe",
@@ -34464,18 +30468,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Miley Cyrus",
-  "titulo": "Bass Persuades",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "wikipedia",
-   "tlobf",
-   "radar_deezer"
-  ],
-  "fecha": "2026-09-18",
-  "etiquetas": []
- },
- {
   "artista": "Keep",
   "titulo": "Ю.Л.А",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -34496,18 +30488,6 @@
   "etiquetas": []
  },
  {
-  "artista": "great area",
-  "titulo": "Good Coding",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-05-30",
-  "etiquetas": [
-   "experimental electronic"
-  ]
- },
- {
   "artista": "Ben Caplan",
   "titulo": "2 Meter Sessions",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -34525,16 +30505,6 @@
    "radar_musicbrainz"
   ],
   "fecha": "2025-05-26",
-  "etiquetas": []
- },
- {
-  "artista": "The Grogans",
-  "titulo": "Stagger",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "wikipedia"
-  ],
-  "fecha": "2025-05-23",
   "etiquetas": []
  },
  {
@@ -34570,16 +30540,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Primal Age",
-  "titulo": "Until the Last Breath",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-05-23",
-  "etiquetas": []
- },
- {
   "artista": "Matt Simons",
   "titulo": "Sun In California",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -34597,16 +30557,6 @@
    "radar_deezer"
   ],
   "fecha": "2026-11-20",
-  "etiquetas": []
- },
- {
-  "artista": "Klangwelt",
-  "titulo": "Second Nature",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-05-23",
   "etiquetas": []
  },
  {
@@ -34675,26 +30625,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Tyne‐James Organ",
-  "titulo": "The Other Side",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "wikipedia"
-  ],
-  "fecha": "2025-05-16",
-  "etiquetas": []
- },
- {
-  "artista": "Slow Fall",
-  "titulo": "Blood Eclipse",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-05-16",
-  "etiquetas": []
- },
- {
   "artista": "Paul Di'Anno",
   "titulo": "Di'Anno: Iron Maiden's Lost Singer",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -34755,16 +30685,6 @@
   "etiquetas": []
  },
  {
-  "artista": "LARCɆNIA ROɆ",
-  "titulo": "Extraction",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-05-16",
-  "etiquetas": []
- },
- {
   "artista": "Joy Guidry",
   "titulo": "Five Prayers",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -34787,26 +30707,6 @@
    "radar_deezer"
   ],
   "fecha": "2025-05-16",
-  "etiquetas": []
- },
- {
-  "artista": "Absolva",
-  "titulo": "One Night in Mannheim (Live)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-10-02",
-  "etiquetas": []
- },
- {
-  "artista": "Shad Shadows",
-  "titulo": "Wunderkammer Desire",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-05-15",
   "etiquetas": []
  },
  {
@@ -34837,16 +30737,6 @@
    "radar_deezer"
   ],
   "fecha": "2026-06-01",
-  "etiquetas": []
- },
- {
-  "artista": "known artiste & Hozokauh",
-  "titulo": "ARGOS",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-05-14",
   "etiquetas": []
  },
  {
@@ -34887,16 +30777,6 @@
    "radar_musicbrainz"
   ],
   "fecha": "2025-05-13",
-  "etiquetas": []
- },
- {
-  "artista": "ホテル shampoo & Florida Rains",
-  "titulo": "ＷＯＮＤＥＲ ＷＨＥＥＬ",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-05-09",
   "etiquetas": []
  },
  {
@@ -35008,16 +30888,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Exilium Noctis",
-  "titulo": "Pactum Diaboli",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-05-09",
-  "etiquetas": []
- },
- {
   "artista": "billy woods",
   "titulo": "Golliwog",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -35088,16 +30958,6 @@
    "drumless hip hop",
    "jazz rap"
   ]
- },
- {
-  "artista": "ll nøthing ll",
-  "titulo": "EMOTIONAL SENSE",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-05-07",
-  "etiquetas": []
  },
  {
   "artista": "Dinamarca & Meth Math",
@@ -35177,26 +31037,6 @@
    "radar_musicbrainz"
   ],
   "fecha": "2025-05-02",
-  "etiquetas": []
- },
- {
-  "artista": "ホテル shampoo",
-  "titulo": "Private 𝘋𝘢𝘺𝘴",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-05-02",
-  "etiquetas": []
- },
- {
-  "artista": "ホテル shampoo",
-  "titulo": "1-900-4YOU",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-04-11",
   "etiquetas": []
  },
  {
@@ -35282,16 +31122,6 @@
    "Reviews",
    "Red Industrie"
   ]
- },
- {
-  "artista": "Rainy Miller",
-  "titulo": "Joseph, What Have You Done?",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-05-02",
-  "etiquetas": []
  },
  {
   "artista": "Misfire",
@@ -35461,36 +31291,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Whitesnake",
-  "titulo": "The Purple Album: Special Gold Edition",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-08-14",
-  "etiquetas": []
- },
- {
-  "artista": "Whitesnake",
-  "titulo": "Love Songs (2020 Remix)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-01-06",
-  "etiquetas": []
- },
- {
-  "artista": "Whitesnake",
-  "titulo": "The Rock Album (2020 Remix)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-01-06",
-  "etiquetas": []
- },
- {
   "artista": "Weeping Husk",
   "titulo": "House Infernal",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -35509,26 +31309,6 @@
   ],
   "fecha": "2025-07-04",
   "etiquetas": []
- },
- {
-  "artista": "Sylvgheist Maëlström",
-  "titulo": "Grieve",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2025-04-25",
-  "etiquetas": [
-   "Reviews",
-   "Sylvgheist Maëlström",
-   "News",
-   "#electronic",
-   "#electronica",
-   "#industrialmusic",
-   "#rhythmnnoise",
-   "industrialtechno",
-   "Dortmund"
-  ]
  },
  {
   "artista": "Siamgda ꕾ Marie",
@@ -35936,16 +31716,6 @@
   "etiquetas": []
  },
  {
-  "artista": "OK Go",
-  "titulo": "Oh No (Extra Nice Edition)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-08-28",
-  "etiquetas": []
- },
- {
   "artista": "Josh Joplin Group",
   "titulo": "Colored Copies (The GpYr Remixes +)",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -35983,16 +31753,6 @@
    "radar_musicbrainz"
   ],
   "fecha": "2025-04-08",
-  "etiquetas": []
- },
- {
-  "artista": "Vanity Productions & Lundin Oil",
-  "titulo": "Forever United",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-04-07",
   "etiquetas": []
  },
  {
@@ -36076,16 +31836,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Arthur Satàn",
-  "titulo": "A Journey That Never Was",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-04-04",
-  "etiquetas": []
- },
- {
   "artista": "Perila",
   "titulo": "The Air Outside Feels Crazy Right Now",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -36106,17 +31856,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Laura Krieg",
-  "titulo": "Crépuscule",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz",
-   "radar_deezer"
-  ],
-  "fecha": "2025-04-03",
-  "etiquetas": []
- },
- {
   "artista": "Denuit",
   "titulo": "nothing lasts | forever",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -36129,16 +31868,6 @@
  {
   "artista": "Moth Dust",
   "titulo": "Saturnalia",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-04-02",
-  "etiquetas": []
- },
- {
-  "artista": "Linekraft / Iggor Cavalera",
-  "titulo": "Humiliating Human",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "radar_musicbrainz"
@@ -36308,16 +32037,6 @@
    "radar_deezer"
   ],
   "fecha": "2026-03-27",
-  "etiquetas": []
- },
- {
-  "artista": "Florida Rains & 2000MC",
-  "titulo": "Shelter In Place",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-03-28",
   "etiquetas": []
  },
  {
@@ -36532,31 +32251,11 @@
   "etiquetas": []
  },
  {
-  "artista": "Minuit Machine",
-  "titulo": "Le Match du XXIe siècle (Bande originale du documentaire)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-09-24",
-  "etiquetas": []
- },
- {
   "artista": "Kybernaut 783",
   "titulo": "The Great Equalizer",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "radar_musicbrainz"
-  ],
-  "fecha": "2025-03-21",
-  "etiquetas": []
- },
- {
-  "artista": "Güner Künier",
-  "titulo": "Yaramaz",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
   ],
   "fecha": "2025-03-21",
   "etiquetas": []
@@ -36570,18 +32269,6 @@
   ],
   "fecha": "2026-10-17",
   "etiquetas": []
- },
- {
-  "artista": "Ed Kuepper & Jim White",
-  "titulo": "After the Flood",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-03-21",
-  "etiquetas": [
-   "rock"
-  ]
  },
  {
   "artista": "Diatheke",
@@ -36604,28 +32291,8 @@
   "etiquetas": []
  },
  {
-  "artista": "Cousines like Shit",
-  "titulo": "Permanent Earthquake",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-03-21",
-  "etiquetas": []
- },
- {
   "artista": "Bryce Fox",
   "titulo": "The Butterfly and the Bomb",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-03-21",
-  "etiquetas": []
- },
- {
-  "artista": "Bodybox",
-  "titulo": "3",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "radar_deezer"
@@ -36706,16 +32373,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Midnight Odyssey",
-  "titulo": "A Mass Of Fallen Stars (Live in Toulon)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-05-15",
-  "etiquetas": []
- },
- {
   "artista": "Das Beat",
   "titulo": "Frau Fatal",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -36733,16 +32390,6 @@
    "radar_deezer"
   ],
   "fecha": "2025-10-24",
-  "etiquetas": []
- },
- {
-  "artista": "SelloRekT / LA Dreams",
-  "titulo": "Data",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-03-13",
   "etiquetas": []
  },
  {
@@ -36786,16 +32433,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Ventura",
-  "titulo": "Superheld",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-03-07",
-  "etiquetas": []
- },
- {
   "artista": "Unitopia",
   "titulo": "The Garden 2020",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -36803,27 +32440,6 @@
    "radar_deezer"
   ],
   "fecha": "2025-07-15",
-  "etiquetas": []
- },
- {
-  "artista": "Patrick Shiroishi & Piotr Kurek",
-  "titulo": "Greyhound Days",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz",
-   "radar_deezer"
-  ],
-  "fecha": "2025-03-07",
-  "etiquetas": []
- },
- {
-  "artista": "Impurity",
-  "titulo": "The Eternal Sleep",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-03-07",
   "etiquetas": []
  },
  {
@@ -36867,16 +32483,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Fertita",
-  "titulo": "One Year, 一年間, un año",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-03-07",
-  "etiquetas": []
- },
- {
   "artista": "Alabaster dePlume",
   "titulo": "To Cy & Lee: Instrumentals Vol. 1 (IA11 Edition)",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -36895,19 +32501,6 @@
   ],
   "fecha": "2025-03-03",
   "etiquetas": []
- },
- {
-  "artista": "Venamoris",
-  "titulo": "To Cross or To Burn",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "loudwire"
-  ],
-  "fecha": "2025-02-28",
-  "etiquetas": [
-   "Pop",
-   "Los Angeles"
-  ]
  },
  {
   "artista": "Matt McBane",
@@ -36954,21 +32547,6 @@
   ],
   "fecha": "2025-02-28",
   "etiquetas": []
- },
- {
-  "artista": "Big Black Delta",
-  "titulo": "Adonai",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "beatsperminute"
-  ],
-  "fecha": "2025-02-28",
-  "etiquetas": [
-   "Album Reviews",
-   "Reviews",
-   "Big Black Delta",
-   "electronic rock"
-  ]
  },
  {
   "artista": "Mae Martin",
@@ -37062,16 +32640,6 @@
   "etiquetas": []
  },
  {
-  "artista": "GOONTANG CLAN",
-  "titulo": "一期一会 。。。",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2026-06-01",
-  "etiquetas": []
- },
- {
   "artista": "Dal Av & Jackson Rose",
   "titulo": "Petrichor",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -37092,48 +32660,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Marinero",
-  "titulo": "La La La",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-02-14",
-  "etiquetas": []
- },
- {
-  "artista": "Leifur James",
-  "titulo": "Magic Seeds II",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-02-14",
-  "etiquetas": []
- },
- {
-  "artista": "John Glacier",
-  "titulo": "Like a Ribbon",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "wikipedia",
-   "radar_deezer"
-  ],
-  "fecha": "2025-02-14",
-  "etiquetas": [
-   "abstract hip hop",
-   "cloud rap",
-   "dance",
-   "electronica",
-   "experimental hip hop",
-   "glitch hop",
-   "hip hop",
-   "house",
-   "pop",
-   "rock"
-  ]
- },
- {
   "artista": "HANDS LIKE HOUSES",
   "titulo": "A T M O S P H E R I C S",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -37141,26 +32667,6 @@
    "punktastic"
   ],
   "fecha": "2025-02-17",
-  "etiquetas": []
- },
- {
-  "artista": "Civilistjävel!",
-  "titulo": "Följd",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-02-14",
-  "etiquetas": []
- },
- {
-  "artista": "Cathedrale",
-  "titulo": "Poison",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-02-14",
   "etiquetas": []
  },
  {
@@ -37247,37 +32753,6 @@
   ]
  },
  {
-  "artista": "Tyga",
-  "titulo": "NSFW",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "wikipedia",
-   "radar_deezer"
-  ],
-  "fecha": "2025-02-07",
-  "etiquetas": [
-   "hip hop",
-   "pop rap",
-   "west coast hip hop",
-   "ratchet music",
-   "trap",
-   "pop",
-   "contemporary rap",
-   "ai",
-   "ai-generated"
-  ]
- },
- {
-  "artista": "Tyga",
-  "titulo": "Starface",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "wikipedia"
-  ],
-  "fecha": "2026-07-31",
-  "etiquetas": []
- },
- {
   "artista": "Scratch Massive",
   "titulo": "Live at L'Olympia",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -37285,16 +32760,6 @@
    "radar_deezer"
   ],
   "fecha": "2026-11-19",
-  "etiquetas": []
- },
- {
-  "artista": "Sarah Klang",
-  "titulo": "Beautiful Woman",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-02-07",
   "etiquetas": []
  },
  {
@@ -37483,16 +32948,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Karl Kave & Glaring",
-  "titulo": "Mantras",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-02-06",
-  "etiquetas": []
- },
- {
   "artista": "IST IST",
   "titulo": "Live at Paradiso",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -37553,27 +33008,6 @@
   ],
   "fecha": "2025-01-31",
   "etiquetas": []
- },
- {
-  "artista": "Red Telephone",
-  "titulo": "Delay the New Day",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-01-31",
-  "etiquetas": [
-   "rock",
-   "alternative",
-   "british music",
-   "cardiff band",
-   "cardiff bands",
-   "cardiff music",
-   "cardiff music scene",
-   "formed in 2017",
-   "formed in cardiff",
-   "indie"
-  ]
  },
  {
   "artista": "Mike",
@@ -37658,20 +33092,6 @@
   ],
   "fecha": "2026-05-01",
   "etiquetas": []
- },
- {
-  "artista": "Henric de La Cour",
-  "titulo": "My Bones, Your Ashes",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline",
-   "radar_deezer"
-  ],
-  "fecha": "2025-01-31",
-  "etiquetas": [
-   "Reviews",
-   "Henric De La Cour"
-  ]
  },
  {
   "artista": "Brooke Combe",
@@ -37906,22 +33326,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Dilettante",
-  "titulo": "Life of the Party",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "beatsperminute"
-  ],
-  "fecha": "2025-01-24",
-  "etiquetas": [
-   "Album Reviews",
-   "Reviews",
-   "Dilettante",
-   "emi north",
-   "Launchpad+"
-  ]
- },
- {
   "artista": "David Allred",
   "titulo": "It's Allredy Music",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -37969,16 +33373,6 @@
    "radar_deezer"
   ],
   "fecha": "2025-05-28",
-  "etiquetas": []
- },
- {
-  "artista": "Baba Stiltz & Okay Kaya",
-  "titulo": "Blurb",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-01-24",
   "etiquetas": []
  },
  {
@@ -38073,16 +33467,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Sanctvs /Sotherion",
-  "titulo": "Inter Mortuos Liber",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz"
-  ],
-  "fecha": "2025-01-10",
-  "etiquetas": []
- },
- {
   "artista": "Haunted Horses",
   "titulo": "Split",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -38100,16 +33484,6 @@
    "radar_deezer"
   ],
   "fecha": "2025-01-08",
-  "etiquetas": []
- },
- {
-  "artista": "Guy Verlinde & Tom Eylenbosch",
-  "titulo": "Promised Land Blues",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-01-06",
   "etiquetas": []
  },
  {
@@ -42941,16 +38315,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Johnny Thunders",
-  "titulo": "Dawn of the Dead: Live at Max's",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "ucr_lanzamientos"
-  ],
-  "fecha": "2026-10-02",
-  "etiquetas": []
- },
- {
   "artista": "Johnny Marr [The Smiths]",
   "titulo": "The Age of Everything",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -42986,16 +38350,6 @@
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "pauseandplay"
-  ],
-  "fecha": "2026-10-02",
-  "etiquetas": []
- },
- {
-  "artista": "Gin Blossoms",
-  "titulo": "Gin Blossoms' Idiot Summer",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
   ],
   "fecha": "2026-10-02",
   "etiquetas": []
@@ -43041,26 +38395,6 @@
    "radar_deezer"
   ],
   "fecha": "2026-10-02",
-  "etiquetas": []
- },
- {
-  "artista": "American Hi-Fi",
-  "titulo": "Rock N’ Roll Noodle Shop Live From Tokyo (Live)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-10-02",
-  "etiquetas": []
- },
- {
-  "artista": "Whitecross",
-  "titulo": "Legado de Fuego: Clásicos en Español",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "angelicwarlord"
-  ],
-  "fecha": "2026-10-01",
   "etiquetas": []
  },
  {
@@ -43585,16 +38919,6 @@
   ]
  },
  {
-  "artista": "Smashing Pumpkins",
-  "titulo": "Pisces Iscariot; Adore",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "ucr_lanzamientos"
-  ],
-  "fecha": "2026-09-18",
-  "etiquetas": []
- },
- {
   "artista": "Roger Taylor [Queen]",
   "titulo": "Violence Insane in a Beautiful World",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -43612,26 +38936,6 @@
    "wikipedia"
   ],
   "fecha": "2026-09-18",
-  "etiquetas": []
- },
- {
-  "artista": "Neil Sedaka",
-  "titulo": "The Good Times",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-09-18",
-  "etiquetas": []
- },
- {
-  "artista": "Neil Sedaka",
-  "titulo": "Summertime Madness",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-07-03",
   "etiquetas": []
  },
  {
@@ -43715,16 +39019,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Hole",
-  "titulo": "Pretty on the Inside; Live Through This; Celebrity Skin",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "ucr_lanzamientos"
-  ],
-  "fecha": "2026-09-18",
-  "etiquetas": []
- },
- {
   "artista": "Gary John Barden [Michael Schenker Group]",
   "titulo": "Empowered Emotions",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -43759,31 +39053,11 @@
   ]
  },
  {
-  "artista": "FLO",
-  "titulo": "THERAPY AT THE CLUB: Club Therapy with Honey Dijon",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-09-18",
-  "etiquetas": []
- },
- {
   "artista": "Dragonflies (Nigel Godrich and Dhani Harrison)",
   "titulo": "Dragonflies",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "wikipedia"
-  ],
-  "fecha": "2026-09-18",
-  "etiquetas": []
- },
- {
-  "artista": "Dirty Shirt",
-  "titulo": "Dirty Thirty (Live)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
   ],
   "fecha": "2026-09-18",
   "etiquetas": []
@@ -43839,16 +39113,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Fiddler's Green",
-  "titulo": "it is clear why the angels come no more",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-09-17",
-  "etiquetas": []
- },
- {
   "artista": "Patristic",
   "titulo": "Live in Poland MMXXVI (Live)",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -43857,18 +39121,6 @@
   ],
   "fecha": "2026-09-16",
   "etiquetas": []
- },
- {
-  "artista": "NY Loose",
-  "titulo": "Monolith Kids",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "metalplanet"
-  ],
-  "fecha": "2026-09-16",
-  "etiquetas": [
-   "Albums"
-  ]
  },
  {
   "artista": "Trhä",
@@ -43968,19 +39220,6 @@
   "etiquetas": []
  },
  {
-  "artista": "AkA",
-  "titulo": "Echo Ex Voto",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2026-09-12",
-  "etiquetas": [
-   "Reviews",
-   "AkA"
-  ]
- },
- {
   "artista": "Yuksek",
   "titulo": "Le nouveau monde (Live au grand auditorium de Radio France)",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -44006,16 +39245,6 @@
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "angelicwarlord"
-  ],
-  "fecha": "2026-09-11",
-  "etiquetas": []
- },
- {
-  "artista": "Ted Nugent",
-  "titulo": "Nuge Vault, Vol. 3: Scream Dream 1980 Demos & Studio Rarites",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
   ],
   "fecha": "2026-09-11",
   "etiquetas": []
@@ -44071,16 +39300,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Devendra Banhart",
-  "titulo": "HUG",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-09-11",
-  "etiquetas": []
- },
- {
   "artista": "All Hail Y.T. & DJ Manifest",
   "titulo": "Soul In The Mirror II",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -44104,27 +39323,7 @@
   ]
  },
  {
-  "artista": "Tony Rice",
-  "titulo": "Best Of Tony Rice",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-09-09",
-  "etiquetas": []
- },
- {
   "artista": "The Tony Rice Unit",
-  "titulo": "Best Of Tony Rice",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-09-09",
-  "etiquetas": []
- },
- {
-  "artista": "The Bluegrass Album Band",
   "titulo": "Best Of Tony Rice",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
@@ -44222,16 +39421,6 @@
   "etiquetas": []
  },
  {
-  "artista": "The Mooney Suzuki",
-  "titulo": "Live at The Cooler, 1999",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-09-04",
-  "etiquetas": []
- },
- {
   "artista": "Striped Light",
   "titulo": "For All This Beauty",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -44298,26 +39487,6 @@
    "ucr_lanzamientos"
   ],
   "fecha": "2026-09-04",
-  "etiquetas": []
- },
- {
-  "artista": "Elis",
-  "titulo": "Never Learn",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-09-04",
-  "etiquetas": []
- },
- {
-  "artista": "Elis",
-  "titulo": "невыпущенное",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-12-29",
   "etiquetas": []
  },
  {
@@ -44442,26 +39611,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Sortilège",
-  "titulo": "Larmes Des Héros",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-08-28",
-  "etiquetas": []
- },
- {
-  "artista": "Night Ranger",
-  "titulo": "Best of Night Ranger",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "ucr_lanzamientos"
-  ],
-  "fecha": "2026-08-28",
-  "etiquetas": []
- },
- {
   "artista": "MC16",
   "titulo": "We’re Gonna Need A Milkman",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -44545,16 +39694,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Astray Valley",
-  "titulo": "Veni, Vidi, Vociferavi (Ix / Mmxxv - Viii / Mmxxvi)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-08-28",
-  "etiquetas": []
- },
- {
   "artista": "Adekunle Gold",
   "titulo": "Fuji Orchestra (Live From The Royal Festival Hall, London, 2025)",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -44572,29 +39711,6 @@
    "radar_deezer"
   ],
   "fecha": "2026-05-08",
-  "etiquetas": []
- },
- {
-  "artista": "Young Thug",
-  "titulo": "Slime Language 3: Side A",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer",
-   "radar_deezer",
-   "radar_deezer"
-  ],
-  "fecha": "2026-08-27",
-  "etiquetas": []
- },
- {
-  "artista": "Young Thug",
-  "titulo": "UY Scuti",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "wikipedia",
-   "radar_deezer"
-  ],
-  "fecha": "2025-09-26",
   "etiquetas": []
  },
  {
@@ -44794,62 +39910,8 @@
   "etiquetas": []
  },
  {
-  "artista": "Weezer",
-  "titulo": "Weezer (Gold Album)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "pauseandplay",
-   "wikipedia",
-   "yearendlists"
-  ],
-  "fecha": "2026-08-21",
-  "etiquetas": []
- },
- {
-  "artista": "Richie Kotzen",
-  "titulo": "others)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "ucr_lanzamientos"
-  ],
-  "fecha": "2026-08-21",
-  "etiquetas": []
- },
- {
-  "artista": "Richie Kotzen",
-  "titulo": "Black Light / White Noise",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-03-07",
-  "etiquetas": []
- },
- {
   "artista": "Plastikman",
   "titulo": "Do Da Doo",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-08-21",
-  "etiquetas": []
- },
- {
-  "artista": "Paul Heaton",
-  "titulo": "Jenius",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "pauseandplay",
-   "wikipedia",
-   "radar_deezer"
-  ],
-  "fecha": "2026-08-21",
-  "etiquetas": []
- },
- {
-  "artista": "Happy Mondays",
-  "titulo": "Pills 'n' Thrills and Bellyaches (Super Deluxe Edition)",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "radar_deezer"
@@ -44888,16 +39950,6 @@
   ]
  },
  {
-  "artista": "Rhonda Vincent",
-  "titulo": "A Possibility",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-08-19",
-  "etiquetas": []
- },
- {
   "artista": "The Get Arounds",
   "titulo": "Going Out Tonight",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -44910,26 +39962,6 @@
    "Premieres",
    "The Get Arounds"
   ]
- },
- {
-  "artista": "Culture Club",
-  "titulo": "Do You Really Want To Chill?",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-08-17",
-  "etiquetas": []
- },
- {
-  "artista": "Culture Club",
-  "titulo": "I’ll Run 4 Ya",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-07-31",
-  "etiquetas": []
  },
  {
   "artista": "Portion Control",
@@ -44998,31 +40030,11 @@
   ]
  },
  {
-  "artista": "Boldy James",
-  "titulo": "1LB",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-08-14",
-  "etiquetas": []
- },
- {
   "artista": "Bob Marley and the Wailers",
   "titulo": "Roots, Rock, Reggae: Live at the Hammersmith Oden",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "ucr_lanzamientos"
-  ],
-  "fecha": "2026-08-14",
-  "etiquetas": []
- },
- {
-  "artista": "A Swarm of the Sun",
-  "titulo": "Live at Dunk Festival 2025 (Live)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
   ],
   "fecha": "2026-08-14",
   "etiquetas": []
@@ -45036,19 +40048,6 @@
   ],
   "fecha": "2026-08-13",
   "etiquetas": []
- },
- {
-  "artista": "Jude",
-  "titulo": "Zakaz",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "sideline"
-  ],
-  "fecha": "2026-08-12",
-  "etiquetas": [
-   "Reviews",
-   "Jude"
-  ]
  },
  {
   "artista": "Kobold",
@@ -45133,46 +40132,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Thee Oh Sees",
-  "titulo": "Live In Los Angeles",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-08-07",
-  "etiquetas": []
- },
- {
-  "artista": "Thee Oh Sees",
-  "titulo": "OFF COURSE",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-06-05",
-  "etiquetas": []
- },
- {
-  "artista": "Thee Oh Sees",
-  "titulo": "Live At The Broad",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-10-03",
-  "etiquetas": []
- },
- {
-  "artista": "Thee Oh Sees",
-  "titulo": "ABOMINATION REVEALED AT LAST",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-08-08",
-  "etiquetas": []
- },
- {
   "artista": "The Charlie Daniels Band",
   "titulo": "Songs In The Key Of E",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -45208,16 +40167,6 @@
  {
   "artista": "Hooky",
   "titulo": "molly picture",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-08-07",
-  "etiquetas": []
- },
- {
-  "artista": "Hollywood Vampires",
-  "titulo": "At Montreux Jazz Festival (Live)",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "radar_deezer"
@@ -45347,16 +40296,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Moor Mother",
-  "titulo": "Peace Anthems",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-07-31",
-  "etiquetas": []
- },
- {
   "artista": "Mad Mission",
   "titulo": "Into Orbit",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -45368,16 +40307,6 @@
    "News",
    "Mad Mission"
   ]
- },
- {
-  "artista": "Green Day",
-  "titulo": "Saviors (édition de luxe)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-08-29",
-  "etiquetas": []
  },
  {
   "artista": "Girl Group",
@@ -45407,46 +40336,6 @@
    "radar_deezer"
   ],
   "fecha": "2025-01-03",
-  "etiquetas": []
- },
- {
-  "artista": "DEVO",
-  "titulo": "Nitrous Nightmare (Halloween Live '75)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-07-31",
-  "etiquetas": []
- },
- {
-  "artista": "DEVO",
-  "titulo": "Somewhere With Devo (Live)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-01-30",
-  "etiquetas": []
- },
- {
-  "artista": "DEVO",
-  "titulo": "Time Bomb (Live)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-08-27",
-  "etiquetas": []
- },
- {
-  "artista": "DEVO",
-  "titulo": "Fits The Bill (Live)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-08-04",
   "etiquetas": []
  },
  {
@@ -45574,26 +40463,6 @@
    "radar_deezer"
   ],
   "fecha": "2025-12-31",
-  "etiquetas": []
- },
- {
-  "artista": "Snow Patrol",
-  "titulo": "Eyes Open (20 Year Anniversary Special Edition)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-07-24",
-  "etiquetas": []
- },
- {
-  "artista": "Snow Patrol",
-  "titulo": "The Forest Is The Path (Extended Edition)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-03-14",
   "etiquetas": []
  },
  {
@@ -45766,16 +40635,6 @@
   ]
  },
  {
-  "artista": "Secrets of the Moon",
-  "titulo": "Arcana Vanity Death (The Demo Years)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-07-21",
-  "etiquetas": []
- },
- {
   "artista": "Shoun Shoun",
   "titulo": "Drip",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -45843,36 +40702,6 @@
   ]
  },
  {
-  "artista": "The Alchemist",
-  "titulo": "Better Than McDonald's",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-07-17",
-  "etiquetas": []
- },
- {
-  "artista": "The Alchemist",
-  "titulo": "Life Is Beautiful (Chopped Not Slopped)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-02-28",
-  "etiquetas": []
- },
- {
-  "artista": "The Alchemist",
-  "titulo": "The Great Escape (ALC Edition)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-01-20",
-  "etiquetas": []
- },
- {
   "artista": "Rein",
   "titulo": "REIN",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -45923,16 +40752,6 @@
   "etiquetas": []
  },
  {
-  "artista": "New Order",
-  "titulo": "(The Best of & The Rest of) New Order",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-07-17",
-  "etiquetas": []
- },
- {
   "artista": "Lenny Kaye [Patti Smith Group]",
   "titulo": "Goin' Local",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -45950,36 +40769,6 @@
    "bandcampdaily"
   ],
   "fecha": "2026-07-17",
-  "etiquetas": []
- },
- {
-  "artista": "Helado Negro",
-  "titulo": "Helado Tropical",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-07-17",
-  "etiquetas": []
- },
- {
-  "artista": "Ambrosia",
-  "titulo": "Hues",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-07-17",
-  "etiquetas": []
- },
- {
-  "artista": "Wisin",
-  "titulo": "PERREO LEGENDARIO: WISIN MIX",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-07-16",
   "etiquetas": []
  },
  {
@@ -46060,16 +40849,6 @@
    "Album Reviews",
    "Music Reviews"
   ]
- },
- {
-  "artista": "Xmal Deutschland",
-  "titulo": "Peel (The Complete Peel Sessions)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-07-10",
-  "etiquetas": []
  },
  {
   "artista": "Strawhouses",
@@ -46259,16 +41038,6 @@
   ]
  },
  {
-  "artista": "Liturgy",
-  "titulo": "The Paranoiac Miracle / Eternal Void (2005/2006)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-07-04",
-  "etiquetas": []
- },
- {
   "artista": "Devil-M",
   "titulo": "TITANOMACHIE (The Remixes)",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -46313,16 +41082,6 @@
    "News",
    "Calva Y Nada"
   ]
- },
- {
-  "artista": "YoungBoy Never Broke Again",
-  "titulo": "More Leaks 2",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "wikipedia"
-  ],
-  "fecha": "2026-06-26",
-  "etiquetas": []
  },
  {
   "artista": "Young Lovers",
@@ -46393,6 +41152,17 @@
   "etiquetas": []
  },
  {
+  "artista": "Maren Morris",
+  "titulo": "Dreamsicle",
+  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
+  "fuentes": [
+   "wikipedia",
+   "radar_deezer"
+  ],
+  "fecha": "2025-05-09",
+  "etiquetas": []
+ },
+ {
   "artista": "Julez And The Rollerz",
   "titulo": "Dirty Little Rock ‘N’ Roller",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -46406,16 +41176,6 @@
    "Glam Rock Reviews",
    "Pop Punk Reviews"
   ]
- },
- {
-  "artista": "Inquisition",
-  "titulo": "For the Burning of All Holiness (Live at Steelfest 2022)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-06-26",
-  "etiquetas": []
  },
  {
   "artista": "Eddie Money",
@@ -46556,26 +41316,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Sammie",
-  "titulo": "Time To Eat",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-06-19",
-  "etiquetas": []
- },
- {
-  "artista": "Sammie",
-  "titulo": "Sammie's album",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-03-06",
-  "etiquetas": []
- },
- {
   "artista": "Nenjah Nycist & Cut Beetlez",
   "titulo": "I Challenged The Master… AND WON!",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -46623,19 +41363,6 @@
   ],
   "fecha": "2026-06-19",
   "etiquetas": []
- },
- {
-  "artista": "Placebo",
-  "titulo": "RE:CREATED",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "louderthanwar"
-  ],
-  "fecha": "2026-06-17",
-  "etiquetas": [
-   "Album Reviews",
-   "Alt Rock Reviews"
-  ]
  },
  {
   "artista": "NEOSIR • TIME FRAGMENT",
@@ -46735,26 +41462,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Skid Row",
-  "titulo": "Gargoyle of the Garden State",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-06-12",
-  "etiquetas": []
- },
- {
-  "artista": "Skid Row",
-  "titulo": "Live at the Moscow Music Peace Festival",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "ucr_lanzamientos"
-  ],
-  "fecha": "2026-04-17",
-  "etiquetas": []
- },
- {
   "artista": "Mike Campbell and the Dirty Knobs [Tom Petty]",
   "titulo": "Mission of Mercy",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -46812,16 +41519,6 @@
    "ucr_lanzamientos"
   ],
   "fecha": "2026-06-12",
-  "etiquetas": []
- },
- {
-  "artista": "Cream",
-  "titulo": "Wheels of Fire: Live at the Fillmore Auditorium and Winterland Ballroom",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "ucr_lanzamientos"
-  ],
-  "fecha": "2026-04-17",
   "etiquetas": []
  },
  {
@@ -46890,20 +41587,6 @@
   ]
  },
  {
-  "artista": "Beastie Boys",
-  "titulo": "Thank You",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "quietus"
-  ],
-  "fecha": "2026-06-09",
-  "etiquetas": [
-   "News",
-   "Beastie Boys",
-   "Mike D"
-  ]
- },
- {
   "artista": "Jaakko Eino Kalevi",
   "titulo": "Black Diamond Versions",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -46930,16 +41613,6 @@
  {
   "artista": "WRABEL",
   "titulo": "up up above",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-06-05",
-  "etiquetas": []
- },
- {
-  "artista": "Voivod",
-  "titulo": "Symphonique (Live)",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "radar_deezer"
@@ -47102,486 +41775,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Felt",
-  "titulo": "Blackout Motion",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-06-01",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Black Marble",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-02-09",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Background Beats",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-01-12",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Hopeful Endeavours",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-01-08",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Heartbeats Vol 2",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-01-07",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Evolving Stories",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-12-22",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "The Worlds of Jupiter",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-12-15",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Victory",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-12-10",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "La Vie",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-12-04",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Reality Check",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-12-02",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Contemporary Thinking",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-11-26",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Poignant Piano",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-11-25",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "90s Chill",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-11-25",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Picture Perfect",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-11-24",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Feelgood Beats 2",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-11-21",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Elysium Unbound",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-11-18",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "UK Bass",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-11-17",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "A Wind of Faith",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-11-12",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Bound To You",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-11-07",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Dramatic Modern Strings 4",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-11-06",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Shade and Echoes",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-10-27",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Extra Jazzy",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-10-22",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Frontiers",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-10-13",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Crime Time",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-10-09",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "glo",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-10-07",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Journey to Greece",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-08-19",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Blacklight",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-08-12",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "This is 80s",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-08-07",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Complete Peace",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-07-31",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Juicebox",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-07-24",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Busy Hands",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-07-18",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Scene Setters",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-07-17",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Dramatic Modern Strings 3",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-07-08",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "The Shape Of Things",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-06-19",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Alma Latina",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-06-17",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Do It Correctly",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-06-12",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "High Voltage - Recharged",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-06-10",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Amapiano Lounge",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-06-03",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Tangled Cinema",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-05-30",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Life's Like A Movie",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-05-28",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Cool Kids On The Block",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-05-21",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Puzzle Pieces",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-05-17",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Sabor Del Alma",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-05-16",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Aventura",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-05-14",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Ultraviolet",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-05-14",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Koi Dance",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-05-14",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "Pressure Point",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-05-13",
-  "etiquetas": []
- },
- {
-  "artista": "Felt",
-  "titulo": "The Sound of Greece",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-05-13",
-  "etiquetas": []
- },
- {
   "artista": "W.A.S.P.",
   "titulo": "untitled",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -47667,26 +41860,6 @@
   ]
  },
  {
-  "artista": "Nick Jonas",
-  "titulo": "Greetings From Your Hometown",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-08-08",
-  "etiquetas": []
- },
- {
-  "artista": "Nick Jonas",
-  "titulo": "Live From The O2 London",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-06-13",
-  "etiquetas": []
- },
- {
   "artista": "Matt White",
   "titulo": "Matt White’s Dolly",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -47739,16 +41912,6 @@
   ]
  },
  {
-  "artista": "Electric Light Orchestra",
-  "titulo": "Out of the Blue; Discovery",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "ucr_lanzamientos"
-  ],
-  "fecha": "2026-05-29",
-  "etiquetas": []
- },
- {
   "artista": "AfterWinter",
   "titulo": "Boundless",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -47756,36 +41919,6 @@
    "angelicwarlord"
   ],
   "fecha": "2026-05-29",
-  "etiquetas": []
- },
- {
-  "artista": "Solas",
-  "titulo": "Sharp Focus Minimalist Piano",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-05-28",
-  "etiquetas": []
- },
- {
-  "artista": "Solas",
-  "titulo": "Structured Piano For Logical Sequences",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-05-25",
-  "etiquetas": []
- },
- {
-  "artista": "Solas",
-  "titulo": "Piano Minimalism For Mental Clarity",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-05-20",
   "etiquetas": []
  },
  {
@@ -47869,36 +42002,6 @@
    "pauseandplay"
   ],
   "fecha": "2026-05-22",
-  "etiquetas": []
- },
- {
-  "artista": "Neil Young",
-  "titulo": "Unplugged; Mirror Ball",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "ucr_lanzamientos"
-  ],
-  "fecha": "2026-05-22",
-  "etiquetas": []
- },
- {
-  "artista": "Neil Young",
-  "titulo": "As Time Explodes - Live Album",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-05-01",
-  "etiquetas": []
- },
- {
-  "artista": "Neil Young",
-  "titulo": "Coastal Soundtrack",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-04-22",
   "etiquetas": []
  },
  {
@@ -48002,17 +42105,6 @@
   "etiquetas": []
  },
  {
-  "artista": "Dua Lipa",
-  "titulo": "Dua Lipa – Live From Mexico",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "pauseandplay",
-   "radar_deezer"
-  ],
-  "fecha": "2026-05-22",
-  "etiquetas": []
- },
- {
   "artista": "Mana ERG",
   "titulo": "Concealed Under A Stranger Tongue",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -48054,66 +42146,6 @@
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "angelicwarlord"
-  ],
-  "fecha": "2026-05-15",
-  "etiquetas": []
- },
- {
-  "artista": "Obscurity",
-  "titulo": "White Rabbit, Bad Luck: Remixes",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-05-15",
-  "etiquetas": []
- },
- {
-  "artista": "Gene",
-  "titulo": "Apollo (Live)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-05-15",
-  "etiquetas": []
- },
- {
-  "artista": "Gene",
-  "titulo": "SEVEN",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-06-13",
-  "etiquetas": []
- },
- {
-  "artista": "Gene",
-  "titulo": "As Good As It Gets - The Best Of Gene",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2025-05-30",
-  "etiquetas": []
- },
- {
-  "artista": "Dylan LeBlanc",
-  "titulo": "Delusions of Grandeur",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-05-01",
-  "etiquetas": []
- },
- {
-  "artista": "Coin",
-  "titulo": "SPLASH",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
   ],
   "fecha": "2026-05-15",
   "etiquetas": []
@@ -48214,36 +42246,6 @@
    "Bands & Artists",
    "Music"
   ]
- },
- {
-  "artista": "Body Count",
-  "titulo": "Riordan's Revenge",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-05-13",
-  "etiquetas": []
- },
- {
-  "artista": "Body Count",
-  "titulo": "Connor's Claim",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-03-11",
-  "etiquetas": []
- },
- {
-  "artista": "Body Count",
-  "titulo": "Arran's Obsession",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
-  ],
-  "fecha": "2026-01-21",
-  "etiquetas": []
  },
  {
   "artista": "Savage Circus",
@@ -48362,16 +42364,6 @@
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
    "ucr_lanzamientos"
-  ],
-  "fecha": "2026-05-08",
-  "etiquetas": []
- },
- {
-  "artista": "Laurie Anderson",
-  "titulo": "Let X=X (Live)",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_deezer"
   ],
   "fecha": "2026-05-08",
   "etiquetas": []
