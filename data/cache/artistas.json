@@ -9070,6 +9070,22 @@
 "tipo": "Group"
 }
 },
+"02f8ee19-5a42-4acf-8690-5d83dc4a78ed": {
+"discografia": [
+{
+"a": "2026",
+"rg": "a82180b1-75f8-4621-933e-90194d279969",
+"t": "Heute: Krake",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Krake",
+"origen": {
+"pais": "DE",
+"tipo": "Group"
+}
+},
 "02f9ca6c-d468-44c4-a28b-d70943e2830e": {
 "discografia": [
 {
@@ -23833,6 +23849,23 @@
 "tipo": "Person"
 }
 },
+"072ad9d4-009d-43f8-97ac-17327821557c": {
+"discografia": [
+{
+"a": "2027",
+"rg": "4a7265db-419d-4d2c-bd00-c0ec1115adc3",
+"t": "The Weight of Nothingness",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Cascade Effect",
+"origen": {
+"inicio": "2023",
+"pais": "US",
+"tipo": "Group"
+}
+},
 "0741e38b-f795-4809-a0ba-9cdc744a69e7": {
 "discografia": [
 {
@@ -35642,6 +35675,58 @@
 "tipo": "Person"
 }
 },
+"0b9964e5-4f55-4014-b6e5-6f50b17a1e63": {
+"discografia": [
+{
+"a": "2026",
+"rg": "0a64878d-3f57-4d27-8406-cc9102127ca1",
+"t": "7",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "bb8c11a7-964f-4234-b3d8-2ccad663612a",
+"t": "6",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "93326682-5871-4f0f-a7fe-7affb9a27ab6",
+"t": "Fifth",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "5ac606a1-e2c2-4c7f-b141-c78621e80c1b",
+"t": "Q",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "3857a31b-29fd-4e18-b2fb-8696e76990fe",
+"t": "Krokofant III",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "bbd338ff-4410-4c6b-bebc-6082a0e9eef5",
+"t": "Krokofant II",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "27a8be58-2172-4b67-9b7b-1ab8315516c0",
+"t": "Krokofant",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Krokofant",
+"origen": {
+"pais": "NO",
+"tipo": "Group"
+}
+},
 "0ba9aa75-d820-4b26-acdb-25e51d935f5a": {
 "discografia": [
 {
@@ -36427,6 +36512,239 @@
 "inicio": "2012",
 "pais": "US",
 "tipo": "Group"
+}
+},
+"0be325a6-3c6d-4e3a-97ed-e59539b1014f": {
+"discografia": [
+{
+"rg": "625044e2-5cfc-3b61-8a9b-c98884d9add8",
+"sec": [
+"Compilation"
+],
+"t": "Discover Card Trisha Yearwood Sampler",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "ef6e0e3f-4767-47f6-bc57-ebcd2ba2edcd",
+"t": "The Mirror",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "7cada234-e6d2-46fb-a8b9-535c316bc7c6",
+"t": "Girls Night In",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "3fc96058-8fc8-433d-b9ad-95b1402e4a5f",
+"t": "Christmastime",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "df61822b-8f4f-498e-b487-96314de3d7c8",
+"t": "Every Girl",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "c31200d6-31ee-4aa3-bcb6-d0aa85e43acf",
+"t": "Let’s Be Frank",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "5682ccb0-c66c-4588-8337-f2336a73d4cb",
+"sec": [
+"Live"
+],
+"t": "Big Bang Concert Series: Trisha Yearwood (Live)",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "60eccfae-2579-4ea0-a471-8e29cb37d9f8",
+"sec": [
+"Compilation"
+],
+"t": "Icon Christmas",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "f2063af3-91f3-4764-977d-648e6ee7a5a2",
+"t": "Christmas Together",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "48bcabfc-0321-4aae-89b1-738b67a48f7e",
+"t": "PrizeFighter: Hit After Hit",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "5d9db8da-665d-4109-a4bb-dc1db3f84fb3",
+"sec": [
+"Compilation"
+],
+"t": "Icon 2",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "a49a886c-d460-4b1b-872f-f1b3f75eaf69",
+"sec": [
+"Compilation"
+],
+"t": "Ballads",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "bed69114-3320-49a1-847a-e30cfbad4eba",
+"sec": [
+"Compilation"
+],
+"t": "Personally Trisha",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "55255e49-48b4-4a8f-b091-e44b1f76d959",
+"sec": [
+"Compilation"
+],
+"t": "Love Songs",
+"tipo": "Album"
+},
+{
+"a": "2007",
+"rg": "db0a0039-d7fd-44e1-9bf6-12480388970b",
+"sec": [
+"Live"
+],
+"t": "Studio 330 Session (Up-Close Unplugged)",
+"tipo": "EP"
+},
+{
+"a": "2007",
+"rg": "aeda9327-db15-37f8-b01a-e9aa8c1a8a74",
+"t": "Heaven, Heartache and the Power of Love",
+"tipo": "Album"
+},
+{
+"a": "2007",
+"rg": "229d8d9d-709a-31ab-a4c1-a5627cc8b4a4",
+"sec": [
+"Compilation"
+],
+"t": "Greatest Hits",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "58030182-4716-4621-9898-393a9811da01",
+"t": "Jasper County (sampler)",
+"tipo": "EP"
+},
+{
+"a": "2005",
+"rg": "62598a57-69d6-3d81-b801-f12563d07bea",
+"t": "Jasper County",
+"tipo": "Album"
+},
+{
+"a": "2001",
+"rg": "551bf3bc-4234-3ffa-a6b9-26aa81d40d25",
+"t": "Inside Out",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "ed7402a1-1a99-3bd2-a00a-111acc1385e1",
+"t": "Real Live Woman",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "277cd9ac-4af0-3874-86de-2febe0d6a851",
+"t": "Where Your Road Leads",
+"tipo": "Album"
+},
+{
+"a": "1997",
+"rg": "b6781982-8a08-37f2-81c0-1510382767b4",
+"sec": [
+"Compilation"
+],
+"t": "Home for the Holidays",
+"tipo": "Album"
+},
+{
+"a": "1997",
+"rg": "7b9608f1-cb15-3204-b417-1acdb7450bcc",
+"sec": [
+"Compilation"
+],
+"t": "(Songbook) A Collection of Hits",
+"tipo": "Album"
+},
+{
+"a": "1996",
+"rg": "0b82f2d5-11d7-4fc9-b07d-74407f355bf2",
+"sec": [
+"Compilation"
+],
+"t": "Hit Disc",
+"tipo": "Album"
+},
+{
+"a": "1996",
+"rg": "90592a85-a4dd-3de0-9d76-29c90568637e",
+"t": "Everybody Knows",
+"tipo": "Album"
+},
+{
+"a": "1995",
+"rg": "8b7249d5-ea1e-3a40-bb4b-4a794193e822",
+"t": "Thinkin’ About You",
+"tipo": "Album"
+},
+{
+"a": "1994",
+"rg": "93779730-e93a-397c-8737-f4e136c3a0dc",
+"t": "The Sweetest Gift",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "24389b31-b4fd-3b99-9c4f-2a12bf9a909b",
+"t": "The Song Remembers When",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "285d06a6-04ab-3d93-a3d9-cf6e16db328e",
+"t": "Hearts in Armor",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "56fb6dc7-542a-30d5-b360-2b9ecdbb3899",
+"t": "Trisha Yearwood",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Trisha Yearwood",
+"origen": {
+"ciudad": "Monticello",
+"inicio": "1964",
+"pais": "US",
+"tipo": "Person"
 }
 },
 "0be59867-0da4-4e45-9b64-728cdf25487c": {
@@ -45034,6 +45352,23 @@
 "tipo": "Person"
 }
 },
+"0f1b2ca2-f4ee-4d12-916a-e50520307d67": {
+"discografia": [
+{
+"a": "2026",
+"rg": "2856db4d-530a-47c6-aaf4-90ff260205e8",
+"t": "Wishing on Numbers",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Spouse",
+"origen": {
+"inicio": "2022",
+"pais": "AU",
+"tipo": "Group"
+}
+},
 "0f1e84e4-2417-4f9e-a3f4-6db2cf11a46d": {
 "discografia": [
 {
@@ -46131,6 +46466,224 @@
 "inicio": "2004",
 "pais": "GB",
 "tipo": "Group"
+}
+},
+"0f8febf0-725c-491c-ac14-e785e164eb77": {
+"discografia": [
+{
+"a": "2026",
+"rg": "cda76965-285b-4599-a5f4-e577a68021bd",
+"t": "The Moo.d",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "2719631d-0fa0-489b-b21b-df368c61a543",
+"t": "Catboy Breakfast",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "2d52101b-cced-4e53-bc6f-a71c2a465ea7",
+"t": "Orchid, or \"How to Bloom in Total Darkness\"",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "d0efb785-0fb5-46b4-914c-e524e3d10595",
+"sec": [
+"Compilation"
+],
+"t": "Wild Woman (Rarities Compilation 3)",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "c46ff47c-cafd-4dc6-837a-ee19192e9453",
+"t": "The Album Cover",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "f13ca97d-81e1-4d3d-b549-e8eb8e59f76e",
+"t": "Space II",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "bccd9f97-48b4-4c3e-ae01-b5c453dff185",
+"t": "Elmer Gantry",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "1ec75ae2-38b2-4c1f-9b92-d819811ee6f5",
+"t": "Before These Mighty Skies",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "d0e606e8-fc30-492c-950b-5aa6769fc757",
+"t": "I Missed",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "20cdb834-2c21-41e5-b72f-444dd57704e2",
+"t": "Home (Best of Jeff Burgess)",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "93f486a0-034f-4113-a260-c2647c535e2f",
+"t": "Bop",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "59715b2a-e537-4ecf-99df-265424a7a9e2",
+"t": "1993 (Rarities Compilation 2)",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "b41f6267-c8bf-4d3e-885e-b17884881ad3",
+"t": "Three",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "d0f23dc8-58fe-4f76-bcc2-e24b4344f1bd",
+"t": "Sea of Knives",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "fa46f633-ac69-4bd1-aab5-ad3f532a6d55",
+"t": "Moon Rock is Dead",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "10ff50f6-c933-4b41-bfe8-f5c5e9e29974",
+"t": "Boo Hoo",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "c7c06ccd-5c0c-4933-a936-5a7aeb76021c",
+"t": "jameson",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "0b550954-9569-4619-b5f4-5de690d3a084",
+"t": "dottumblrdotcom",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "0c00cf53-31d9-46e1-815e-7a371634cbdc",
+"t": "The Bad Mares EP",
+"tipo": "EP"
+},
+{
+"a": "2015",
+"rg": "d5e55c88-85b7-4c01-8d96-3646410556e6",
+"t": "Never Be Sober Again",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "ade9a847-b556-4daf-8423-280712d55b5f",
+"t": "Horse Friend",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "87ecca1e-bd6e-4c99-8b10-e696d87af7d6",
+"t": "Do Bat Ponies Have Souls?",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "076fe2db-4f2d-467b-9832-d5ad810cba37",
+"t": "Undefined Blues EP",
+"tipo": "EP"
+},
+{
+"a": "2014",
+"rg": "bbca6298-fd3e-47ad-9e90-956dac7fb168",
+"t": "Undefined Blues EP",
+"tipo": "EP"
+},
+{
+"a": "2014",
+"rg": "9a7c646e-c50e-495d-83f7-0654b1f22e4e",
+"t": "Trot On",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "1bb68298-2460-4aa5-acc5-bbf85b413de1",
+"t": "Touch",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "46d7072d-3d5b-4fd5-8a29-1db1d2b251f9",
+"t": "I'm So Scared",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "24507870-e688-486c-abd2-66dda49d53e0",
+"t": "Eternal",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "2a53ebc3-9946-4796-b75c-c45e47e7f870",
+"t": "Boys [PARENTAL ADVISORY]",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "b741e35b-c2db-4b53-8d64-4161ffe6fb04",
+"t": "Autumn Nights",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "9ca66db7-c520-4e49-a3eb-6a58891928fe",
+"t": "2012",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "692b034e-f34d-43f3-9e08-71afe4de1cae",
+"t": "Lost Songs 2010-2012",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "c02374f9-269f-4587-9691-abbeca54d036",
+"t": "Wish You Were Here EP",
+"tipo": "EP"
+},
+{
+"a": "2012",
+"rg": "2a547119-a019-4a89-8d7b-9fe3467ab992",
+"t": "Born to Trot",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Jeff Burgess",
+"origen": {
+"inicio": "1993",
+"pais": "US",
+"tipo": "Person"
 }
 },
 "0fa35f3b-345b-428b-897f-675142005690": {
@@ -48270,6 +48823,40 @@
 "tipo": "Group"
 }
 },
+"10978e20-b1d2-4617-8219-cbc1c5176f57": {
+"discografia": [
+{
+"a": "2026",
+"rg": "f9753ce3-80ea-414e-9704-1d02e5ab510c",
+"t": "Silver Plate",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "7998a439-ed9e-42e4-989a-1ee92ca1439d",
+"t": "Out of Character",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "cba250f0-fdd5-4c6f-bfd2-6e5c5103df92",
+"t": "Character Building",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "db0fe37c-908d-4861-8780-0641db65e92e",
+"t": "Grow It Out",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Bad Bangs",
+"origen": {
+"pais": "AU",
+"tipo": "Group"
+}
+},
 "109e07ec-fd3f-4a04-8649-08e61954dca2": {
 "discografia": [
 {
@@ -49036,6 +49623,70 @@
 "ciudad": "Halifax",
 "inicio": "1988",
 "pais": "GB",
+"tipo": "Group"
+}
+},
+"10d20df0-dad7-4f6b-8eaa-d5eb33f22c88": {
+"discografia": [
+{
+"a": "2026",
+"rg": "952af10d-2585-4ab7-a099-4b2b36b92ddf",
+"t": "Good Intentions",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "bccbb79d-ba40-466b-a1da-a5343455e212",
+"t": "…And Out Come the Skins",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "10a5f11f-81f3-45e9-9319-f5e7533a58f0",
+"sec": [
+"Live"
+],
+"t": "Live Over Germany",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "9624db88-0d31-49c7-aff0-b4c660a0f685",
+"t": "Bootboys Don't Give A Fuck!",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "8785ca2b-5132-4803-864f-843ab1a9fb3e",
+"t": "Haymaker / Martens Army",
+"tipo": "EP"
+},
+{
+"a": "2019",
+"rg": "2c59f0f9-345b-4aad-9790-223d5fba33c1",
+"sec": [
+"Live"
+],
+"t": "Live And Loud!!",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "9b13a9d8-7120-4887-85b4-c97e6150017c",
+"t": "We Apologize to Nobody",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "082ed871-e48e-4b93-99a7-2dec67478297",
+"t": "We Are Haymaker",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Haymaker",
+"origen": {
+"pais": "CZ",
 "tipo": "Group"
 }
 },
@@ -50094,6 +50745,23 @@
 "tipo": "Group"
 }
 },
+"115c184b-7393-457f-988c-41f1fb8a9f6b": {
+"discografia": [
+{
+"a": "2026",
+"rg": "3e02ac97-49ff-415d-a85e-3221a6cfcd22",
+"t": "Time Machine",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "The Jungle",
+"origen": {
+"inicio": "2019",
+"pais": "CH",
+"tipo": "Group"
+}
+},
 "115d65e4-f975-4009-93f3-481f1c649ad1": {
 "discografia": [
 {
@@ -50630,6 +51298,36 @@
 "inicio": "1991",
 "pais": "US",
 "tipo": "Person"
+}
+},
+"118e38cc-fd59-47c7-960f-5d736e52fe60": {
+"discografia": [
+{
+"a": "2026",
+"rg": "9ada715f-485b-4176-bba4-04f40bcd7bb3",
+"t": "Obverting Polarity",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "53211af0-29f4-467f-92e6-ca02718a646e",
+"t": "Dissolve | Emerge",
+"tipo": "EP"
+},
+{
+"a": "2021",
+"rg": "e9e0b0fd-3959-462b-affa-cba3f68ff66c",
+"t": "Emanating Fulguration",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Sum Lights",
+"origen": {
+"ciudad": "München",
+"inicio": "2018",
+"pais": "DE",
+"tipo": "Group"
 }
 },
 "11aa2592-3de2-470c-84e5-d09476c36c03": {
@@ -51508,6 +52206,28 @@
 "origen": {
 "inicio": "2011",
 "pais": "US",
+"tipo": "Group"
+}
+},
+"11f3861d-f1d4-40f4-8904-32496dbeb580": {
+"discografia": [
+{
+"a": "2026",
+"rg": "bf4243fd-b81b-426c-ad47-772c879818b1",
+"t": "Hymns of Time",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "87b80672-89f4-4aef-9514-4798ba1ef037",
+"t": "Fields of Yore",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Deciduous Forest",
+"origen": {
+"pais": "AU",
 "tipo": "Group"
 }
 },
@@ -55277,6 +55997,770 @@
 "inicio": "2025",
 "pais": "PT",
 "tipo": "Group"
+}
+},
+"13cb0fb4-7f7f-4116-a282-905c675c39ef": {
+"discografia": [
+{
+"rg": "aea3ed3f-520f-4b03-9eb4-b54f658aba4d",
+"t": "Loose Talk / Kissing My Pillow",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "7b606a2d-1b93-4084-8f16-a6bf572e130f",
+"sec": [
+"Compilation"
+],
+"t": "Four Classic Albums Plus",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "b567f84a-b2ec-42a9-974c-e8e79d8c8bd9",
+"sec": [
+"Compilation"
+],
+"t": "Bakersfield Gold: Top 10 Hits 1959–1974",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "5036ab8f-3294-4c81-a3b6-875896126f30",
+"sec": [
+"Compilation"
+],
+"t": "Right After the Dance (The Many Sides of Buck Owens)",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "df9ac067-e47b-4b39-9f60-0b7c5ed8d69d",
+"sec": [
+"Compilation"
+],
+"t": "Buck Owens: Gold Collection",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "29340fc6-425c-420c-bfe5-f07b2f26bb00",
+"sec": [
+"Compilation"
+],
+"t": "All the Best Tracks",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "6b5a40ca-22a6-4f32-959e-8d8dc4889be9",
+"sec": [
+"Compilation"
+],
+"t": "The Complete Capitol Singles: 1971-1975",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "41e11e88-d37b-4d3d-b98c-82a2a3182312",
+"sec": [
+"Compilation"
+],
+"t": "Best Of: The Warner Years",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "df34b219-af12-46eb-b57b-355b421e42c1",
+"sec": [
+"Compilation"
+],
+"t": "The Complete Capitol Singles: 1967-1970",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "c9eed88a-ff8f-4587-94fb-75fa177f6e20",
+"t": "Country Singer’s Prayer",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "5aed3336-9334-4a22-ac45-8afbc78c823c",
+"sec": [
+"Compilation"
+],
+"t": "The Complete Capitol Singles: 1957-1966",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "9d1285dd-1a28-414d-9876-b263309da9e4",
+"sec": [
+"Compilation"
+],
+"t": "Buck ’Em! Volume 2: The Music of Buck Owens (1967–1975)",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "476c7b7f-c8de-4ff0-a86f-d093faa24bc4",
+"sec": [
+"Compilation"
+],
+"t": "Country",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "e20328c5-41be-4f28-81b8-1b7678cb7d0f",
+"sec": [
+"Compilation"
+],
+"t": "Honky Tonk Man: Buck Sings Country Classics",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "78d14788-3cdf-4a8c-8925-9fd65a48dda2",
+"sec": [
+"Compilation"
+],
+"t": "Buck ’Em! The Music of Buck Owens (1955–1967)",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "eb1bea93-bcc3-4197-b907-e9c5e955bc93",
+"sec": [
+"Compilation"
+],
+"t": "Under His Spell",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "9de42d65-a78e-4a55-9816-5145751140d1",
+"sec": [
+"Compilation"
+],
+"t": "The Essential Buck Owens",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "cf7c579e-dc6b-45b4-bf70-03e50a2250f3",
+"sec": [
+"Compilation"
+],
+"t": "Tall Dark Stranger: Recordings 1969-1975",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "0f068128-cf00-417a-a654-3aab53fcf9c2",
+"sec": [
+"Compilation"
+],
+"t": "The Very Best Of Buck Owens & Susan Raye",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "0eb5cc77-f504-4a0e-9147-ee87adcb88da",
+"sec": [
+"Compilation"
+],
+"t": "Songs of Inspiration",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "4e9c6350-4410-47a1-9347-9d6ca6983fb3",
+"sec": [
+"Compilation"
+],
+"t": "Open Up Your Heart: The Buck Owens & The Buckaroos Recordings 1965-1968",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "cfdda177-f0fd-44a9-8eb9-30ca6ebbfbbf",
+"sec": [
+"Compilation"
+],
+"t": "All-Time Greatest Hits",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "5525cc46-cf38-424b-88f5-8b767948855e",
+"sec": [
+"Compilation"
+],
+"t": "Greatest Hits",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "5d22a626-14f3-4b9a-b268-e64858fd17a3",
+"sec": [
+"Compilation"
+],
+"t": "Act Naturally: The Buck Owens Recordings 1953–1964",
+"tipo": "Album"
+},
+{
+"a": "2007",
+"rg": "31e50a08-e98a-4259-b064-fc25303bdfe2",
+"sec": [
+"Compilation"
+],
+"t": "The Warner Bros. Recordings",
+"tipo": "Album"
+},
+{
+"a": "2006",
+"rg": "7f85139d-9254-32de-9d37-56101a85fcb0",
+"sec": [
+"Compilation"
+],
+"t": "Remembering Buck Owens",
+"tipo": "Album"
+},
+{
+"a": "2006",
+"rg": "df050499-b438-4d63-ac41-d2800ee3f88c",
+"sec": [
+"Compilation"
+],
+"t": "Kings of Country",
+"tipo": "Album"
+},
+{
+"a": "2006",
+"rg": "85f68adf-45f2-3faf-b883-05f4b7772356",
+"sec": [
+"Compilation"
+],
+"t": "21 #1 Hits: The Ultimate Collection",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "6f3fabee-21d0-426e-9cad-97253266f99b",
+"sec": [
+"Compilation"
+],
+"t": "Greatest Hits",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "e62c7b5c-a884-3335-aff2-2fc6a5206519",
+"sec": [
+"Compilation"
+],
+"t": "Blue Love",
+"tipo": "Album"
+},
+{
+"a": "2001",
+"rg": "8c46a4f5-af76-3103-aa58-bbed4cb0249e",
+"sec": [
+"Compilation"
+],
+"t": "Young Buck: The Complete Pre-Capitol Recordings",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "56f66afc-07da-4509-ac88-4fd89b90154e",
+"sec": [
+"Compilation"
+],
+"t": "Streets of Bakerfield: 40 Greatest Hits",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "40eec247-13cc-4cb4-9a85-1621856e42d2",
+"sec": [
+"Compilation"
+],
+"t": "Beste (Norske Hits 1959-1969)",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "533f437e-a39a-3fb5-8233-0840f189b2a6",
+"sec": [
+"Compilation"
+],
+"t": "Act Naturally: Greatest Hits, Volume 1",
+"tipo": "Album"
+},
+{
+"a": "1996",
+"rg": "e5f3711f-afc5-451d-9f5e-a4fcbefb9220",
+"sec": [
+"Compilation"
+],
+"t": "Legendary Country Singers: Buck Owens",
+"tipo": "Album"
+},
+{
+"a": "1996",
+"rg": "666e1c71-46b0-35da-94dc-d661359bda46",
+"sec": [
+"Compilation"
+],
+"t": "Half a Buck: Buck Owens’ Greatest Duets",
+"tipo": "Album"
+},
+{
+"a": "1994",
+"rg": "6110b559-f902-48a3-8bf3-c055e650238a",
+"sec": [
+"Compilation"
+],
+"t": "The Very Best of Buck Owens, Volume 2",
+"tipo": "Album"
+},
+{
+"a": "1994",
+"rg": "dd675dcd-ac28-36fc-8de2-7000069e6a9a",
+"sec": [
+"Compilation"
+],
+"t": "The Very Best of Buck Owens, Volume 1",
+"tipo": "Album"
+},
+{
+"a": "1994",
+"rg": "07f75a95-1179-3be9-b6bb-5beb938ae312",
+"sec": [
+"Compilation"
+],
+"t": "The Buck Owens Story, Volume 1: 1956–1964",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "a461b036-dfec-4a62-9b93-6aa2c99d0b07",
+"sec": [
+"Compilation"
+],
+"t": "Stars Over Bakersfield: Their Early Recordings",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "badd58d1-8aef-3e0d-9995-4c44b0667824",
+"sec": [
+"Compilation"
+],
+"t": "All-Time Greatest Hits, Volume 3",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "8285fcc8-0de5-3765-a7a9-29e364128ec1",
+"sec": [
+"Compilation"
+],
+"t": "The Buck Owens Collection (1959-1990)",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "f2ef1279-885f-3ac8-bf2b-350944eb8265",
+"sec": [
+"Compilation"
+],
+"t": "Rhythm & Booze",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "fb8950a1-beb1-3d11-9c2b-f27f27e97e39",
+"sec": [
+"Compilation"
+],
+"t": "All-Time Greatest Hits, Volume 2",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "a6575e94-6cef-3940-bff9-a26db4f9d71c",
+"t": "Kickin’ In",
+"tipo": "Album"
+},
+{
+"a": "1990",
+"rg": "7a0f5bb2-e494-395d-9788-039430afdd55",
+"sec": [
+"Compilation"
+],
+"t": "All-Time Greatest Hits, Volume 1",
+"tipo": "Album"
+},
+{
+"a": "1989",
+"rg": "bda27b3a-497d-36eb-a939-9788f184bad2",
+"t": "Act Naturally",
+"tipo": "Album"
+},
+{
+"a": "1988",
+"rg": "bc24f455-9bd9-3e4f-a6db-f4d3c6f23472",
+"t": "Hot Dog",
+"tipo": "Album"
+},
+{
+"a": "1977",
+"rg": "a5aa3a8f-c482-4e4a-9018-19eae335a5df",
+"t": "Our Old Mansion",
+"tipo": "Album"
+},
+{
+"a": "1976",
+"rg": "956a8bf2-1442-4497-9374-0ffc4e8df910",
+"t": "Buck ’Em",
+"tipo": "Album"
+},
+{
+"a": "1975",
+"rg": "86c08780-a7c9-45b2-974d-57414175e895",
+"t": "41st Street Lonely Hearts’ Club / Weekend Daddy",
+"tipo": "Album"
+},
+{
+"a": "1974",
+"rg": "e8ee56dd-d302-4567-aece-7755a83b8b80",
+"sec": [
+"Compilation"
+],
+"t": "The Best of Buck Owens, Vol. 5",
+"tipo": "Album"
+},
+{
+"a": "1974",
+"rg": "8abee15f-7494-4eeb-8ef3-63d16b7a4853",
+"sec": [
+"Compilation"
+],
+"t": "Dvorana slávy: Country & Western 2",
+"tipo": "Album"
+},
+{
+"a": "1974",
+"rg": "58b05065-b0c4-42f8-afc5-8265a76d0af1",
+"t": "(It’s a) Monsters’ Holiday",
+"tipo": "Album"
+},
+{
+"a": "1973",
+"rg": "d91f3372-11f3-4df9-b4c7-b93dd9a4eabb",
+"t": "The Good Old Days (Are Here Again)",
+"tipo": "Album"
+},
+{
+"a": "1973",
+"rg": "1426313e-731d-48f5-a788-8da2659a551e",
+"t": "In the Palm of Your Hand",
+"tipo": "Album"
+},
+{
+"a": "1973",
+"rg": "f1637f42-351d-47e8-ac32-53e68cf81e50",
+"t": "Arms Full of Empty",
+"tipo": "Album"
+},
+{
+"a": "1973",
+"rg": "cd74df8d-1db9-48b6-9a5a-61f7e9147dcd",
+"t": "Ain’t It Amazing, Gracie",
+"tipo": "Album"
+},
+{
+"a": "1972",
+"rg": "c382870e-fc21-4177-acfb-3905e2c49ed7",
+"t": "Too Old to Cut the Mustard?",
+"tipo": "Album"
+},
+{
+"a": "1971",
+"rg": "a24568e6-378f-4c7e-835c-3466d0361078",
+"t": "Ruby",
+"tipo": "Album"
+},
+{
+"a": "1971",
+"rg": "0eee6330-ccf4-4f61-ac07-f3187684f63a",
+"t": "Music Hall (Country Gold Award album) Buck Owens & Tennessee Ernie Ford",
+"tipo": "Album"
+},
+{
+"a": "1971",
+"rg": "0353e6b1-a44c-454c-9e8a-15902b42d165",
+"t": "Merry Christmas From Buck Owens & Susan Raye",
+"tipo": "Album"
+},
+{
+"a": "1971",
+"rg": "c41aa0c3-b223-4958-bbba-d526d18af402",
+"t": "Bridge Over Troubled Water",
+"tipo": "Album"
+},
+{
+"a": "1970",
+"rg": "81665f16-38ac-4a08-9062-6dff34ced6e8",
+"t": "Your Mother’s Prayer",
+"tipo": "Album"
+},
+{
+"a": "1970",
+"rg": "3bc2fb57-b171-421f-bb50-1261068b6d26",
+"t": "We’re Gonna Get Together",
+"tipo": "Album"
+},
+{
+"a": "1970",
+"rg": "baf217e8-0c13-4605-9571-ace5634e855d",
+"t": "The Kansas City Song",
+"tipo": "Album"
+},
+{
+"a": "1970",
+"rg": "29c954c4-6ff5-4a84-b184-a1bf3d7197b2",
+"t": "The Great White Horse",
+"tipo": "Album"
+},
+{
+"a": "1970",
+"rg": "dac4cd23-e312-4277-811f-6747d8a1a8e0",
+"t": "I Wouldn’t Live in New York City",
+"tipo": "Album"
+},
+{
+"a": "1970",
+"rg": "05cc0d8d-cfe3-4dcc-b3b1-f8bd1e1645e2",
+"t": "Boot Hill",
+"tipo": "Album"
+},
+{
+"a": "1970",
+"rg": "f4ca1e7e-3ddd-4f32-b34f-dd53b2269902",
+"sec": [
+"Compilation"
+],
+"t": "A Merry “Hee Haw” Christmas",
+"tipo": "Album"
+},
+{
+"a": "1969",
+"rg": "749d5dcf-d415-4a00-9903-c26fc6fa0282",
+"t": "Tall Dark Stranger",
+"tipo": "Album"
+},
+{
+"a": "1969",
+"rg": "628920cc-b060-4b94-b19a-c0f54eedf86d",
+"sec": [
+"Compilation"
+],
+"t": "Close-Up Buck Owens",
+"tipo": "Album"
+},
+{
+"a": "1969",
+"rg": "98d7d7b5-25d0-47fc-a77d-9c254139b70d",
+"t": "Anywhere, U.S.A.",
+"tipo": "Album"
+},
+{
+"a": "1968",
+"rg": "8d4c6af4-c22e-4199-802f-faf1282cac28",
+"t": "The Guitar Player",
+"tipo": "Album"
+},
+{
+"a": "1968",
+"rg": "346a450a-aa19-4053-88f3-ca8063708aa2",
+"sec": [
+"Compilation"
+],
+"t": "The Best of Buck Owens, Vol. 2",
+"tipo": "Album"
+},
+{
+"a": "1968",
+"rg": "df548f25-38d0-4eec-a959-47b82315d843",
+"t": "Sweet Rosie Jones",
+"tipo": "Album"
+},
+{
+"a": "1968",
+"rg": "1cd449aa-d360-47bc-9b9d-62a32b3b1ee7",
+"t": "I’ve Got You On My Mind Again",
+"tipo": "Album"
+},
+{
+"a": "1968",
+"rg": "aa4aceba-6905-4a78-a462-0f19a10dcd3a",
+"t": "It Takes People Like You to Make People Like Me",
+"tipo": "Album"
+},
+{
+"a": "1968",
+"rg": "36b2daad-013c-312a-9418-35b7c74ae1c6",
+"t": "Christmas Shopping",
+"tipo": "Album"
+},
+{
+"a": "1967",
+"rg": "2cd3b818-70e3-47d0-80d2-704bdc70c527",
+"t": "Your Tender Loving Care",
+"tipo": "Album"
+},
+{
+"a": "1967",
+"rg": "82c5eec4-3d44-41e5-8cec-06b1a050bf08",
+"t": "America’s Most Wanted Band",
+"tipo": "Album"
+},
+{
+"a": "1966",
+"rg": "21c5fcca-4f13-410f-96f5-2b95187cca35",
+"t": "Roll Out the Red Carpet",
+"tipo": "Album"
+},
+{
+"a": "1966",
+"rg": "7a78debb-aee4-45f3-b1cc-f0db18cf76e0",
+"t": "Open Up Your Heart",
+"tipo": "Album"
+},
+{
+"a": "1966",
+"rg": "213bdcc1-0b13-33fb-9359-1e9a60940b85",
+"t": "Dust on Mother's Bible (Songs of Faith and Religion)",
+"tipo": "Album"
+},
+{
+"a": "1966",
+"rg": "9e2e63ed-9e5a-48ec-8ae0-d2feab295dc6",
+"sec": [
+"Compilation"
+],
+"t": "4 Kings of Country Music",
+"tipo": "Album"
+},
+{
+"a": "1965",
+"rg": "b152f549-01c0-3859-839a-fcac0a691eaa",
+"t": "The Instrumental Hits of Buck Owens and His Buckaroos",
+"tipo": "Album"
+},
+{
+"a": "1965",
+"rg": "6d86b87e-43e5-3631-bb46-84cb65b3f303",
+"t": "I’ve Got a Tiger by the Tail",
+"tipo": "Album"
+},
+{
+"a": "1965",
+"rg": "a84e21cd-c1d5-3c7d-b4de-b88a863d0253",
+"t": "Christmas With Buck Owens and His Buckaroos",
+"tipo": "Album"
+},
+{
+"a": "1965",
+"rg": "5d4ff1c1-85ed-406f-974f-3b2886dc0cd2",
+"sec": [
+"Compilation"
+],
+"t": "Buck Owens & Ferlin Husky & Faron Young",
+"tipo": "Album"
+},
+{
+"a": "1965",
+"rg": "4442ba63-7879-47d9-9ce1-d50914ca1bb8",
+"t": "Before You Go / No One But You",
+"tipo": "Album"
+},
+{
+"a": "1964",
+"rg": "1ecd73be-cb22-3bde-8e48-98977b930323",
+"t": "Together Again / My Heart Skips a Beat",
+"tipo": "Album"
+},
+{
+"a": "1964",
+"rg": "6d897eb7-dd1f-458f-a474-a28f2b99bea2",
+"sec": [
+"Compilation"
+],
+"t": "The Best of Buck Owens",
+"tipo": "Album"
+},
+{
+"a": "1964",
+"rg": "20ba003b-b109-4413-a542-bf8668f9fc50",
+"t": "I Don’t Care",
+"tipo": "Album"
+},
+{
+"a": "1964",
+"rg": "b36f6d02-d871-4434-8797-68031e566a02",
+"t": "Country Hit Maker #1",
+"tipo": "Album"
+},
+{
+"a": "1963",
+"rg": "bffd80d8-0fb4-307d-a0a3-009eef4d59e9",
+"t": "On the Bandstand",
+"tipo": "Album"
+},
+{
+"a": "1963",
+"rg": "542531dc-57c0-4193-be44-22ca6577d6a0",
+"t": "Buck Owens Sings Tommy Collins",
+"tipo": "Album"
+},
+{
+"a": "1962",
+"rg": "a5daad1d-2f04-4e25-9498-52368de4e967",
+"t": "You’re for Me",
+"tipo": "Album"
+},
+{
+"a": "1961",
+"rg": "072234e6-762d-494b-9428-e68e25990d0a",
+"t": "Buck Owens Sings Harlan Howard",
+"tipo": "Album"
+},
+{
+"a": "1961",
+"rg": "462e757b-9100-4c3a-bca6-b7609798546a",
+"t": "Buck Owens",
+"tipo": "Album"
+},
+{
+"a": "1960",
+"rg": "592bd053-4069-43f7-8088-443fe195339f",
+"t": "Buck Owens",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Buck Owens",
+"origen": {
+"ciudad": "Sherman",
+"inicio": "1929",
+"pais": "US",
+"tipo": "Person"
 }
 },
 "13dcd3cb-c623-42d3-8b6e-2c463291f20f": {
@@ -73235,6 +74719,34 @@
 "tipo": "Group"
 }
 },
+"190d3a29-11c7-42ae-8932-2f04097a463c": {
+"discografia": [
+{
+"a": "2027",
+"rg": "3873d284-8ae8-4fb7-a57e-c02d6fa1e8eb",
+"t": "The Lead",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "24a425cc-f9cb-4d13-a76f-8ace5a85c44e",
+"sec": [
+"Soundtrack"
+],
+"t": "Rhythm & Fire",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "ffcf41f2-2d5c-4816-9edb-85d3635ea91f",
+"t": "New Rules",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Kid$tar",
+"origen": {}
+},
 "19168060-73a4-4e6a-b433-b5f44141c2bd": {
 "discografia": [
 {
@@ -84528,6 +86040,70 @@
 "tipo": "Group"
 }
 },
+"1caca3a6-2be4-492c-a911-d5cafd1d3488": {
+"discografia": [
+{
+"a": "2026",
+"rg": "b15d09a8-48a5-4ced-84a0-8a1d96e2ce8f",
+"t": "🏙🏙🏙VORACITY🏙🏙🏙",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "a983f5ae-4d3f-47cb-a5cb-7fcbccc8c638",
+"t": "出発 Nova Renascentia",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "a5933b49-c0de-4425-9c95-4a6cef805fce",
+"t": "is this ai",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "9f0ea40f-807d-48a9-a7fd-541b27aa4c7e",
+"t": "epiphany.ひらめき",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "c19de59a-96f8-4492-b1ec-2814d3783963",
+"t": "Will You Remember Today?",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "262fa505-0043-412a-ae27-1b0bda8de36e",
+"t": "Nightshift Tapes 夜3",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "54e573cd-0ff2-46d8-95dd-1e11be2b89c9",
+"t": "Nightshift Tapes 夜2",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "f02eef36-3eb2-4181-bb3a-8cdccb842d52",
+"t": "Nightshift Tapes 夜1",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "7dc58d1d-a387-4054-b0d7-76c28307ae24",
+"t": "ついに我々は何者でもなくなった",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Cloaked何Wanderer",
+"origen": {
+"inicio": "2025",
+"pais": "CA"
+}
+},
 "1cae5756-dbd5-4df1-ae78-25ca1538d020": {
 "discografia": [
 {
@@ -85572,6 +87148,22 @@
 "tipo": "Group"
 }
 },
+"1cf2ed18-e355-4b5a-98bd-08fccfa9f252": {
+"discografia": [
+{
+"a": "2026",
+"rg": "5c6fdb50-674f-4848-9c89-200bcc1d03d4",
+"t": "In Candlelight",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Witch of Creation",
+"origen": {
+"pais": "US",
+"tipo": "Person"
+}
+},
 "1cf5f079-706d-4b1f-9de9-0bf8e298cc97": {
 "discografia": [
 {
@@ -86244,6 +87836,22 @@
 "nombre": "Leon III",
 "origen": {
 "ciudad": "Houston",
+"pais": "US",
+"tipo": "Group"
+}
+},
+"1d3894d9-f0e7-47bc-8a82-db87b6b67c44": {
+"discografia": [
+{
+"a": "2026",
+"rg": "e8293d72-bf51-43c7-9b0a-73b2c9134076",
+"t": "Quiet Vacation",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "time theft",
+"origen": {
 "pais": "US",
 "tipo": "Group"
 }
@@ -90923,6 +92531,120 @@
 "tipo": "Group"
 }
 },
+"1e4c8490-3347-4f98-abf1-f18c9c1998dc": {
+"discografia": [
+{
+"a": "2026",
+"rg": "59203598-5b1a-4a28-ab07-4688ae4861ed",
+"t": "to build a home",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "0756de54-71c4-445e-a72d-de2854439853",
+"t": "songs about May",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "3931f3a9-93d5-4b23-ac78-35bc6abc3b6b",
+"t": "The Kaizen Path",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "d4d18ea9-71e1-4033-af73-48b65c1ed4d4",
+"t": "Forest of Whispers",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "c4b1faf5-8107-4db0-bd5f-51dc1b689c56",
+"t": "Finding Myself",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "cbbb8a93-6d71-49ed-ae66-2f45cbad1e3b",
+"t": "Timescapes : Brighter Days",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "962468e7-e671-49d9-9664-43d3c9b2de42",
+"t": "Dreamscape",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "b0799ba1-6197-44b0-8597-dd1edc75f590",
+"t": "A World Away",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "22ed57f9-b86b-4a39-a590-e6547613acc5",
+"t": "Timescapes : Longer Nights",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "67d9859f-34f8-4572-9d4a-4255da1b97c7",
+"t": "Ticking Hearts",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "4dc1a04b-57d1-4e4f-a399-525aabafe387",
+"t": "Sleepless",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "5b3eea5f-c471-4791-a8fa-7dca2221e2e1",
+"t": "Nightlife",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "9b80ce8d-b6a2-4ff8-8e27-594a0e4e6488",
+"t": "Living in the Past",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "295f0b92-c095-4634-b5fb-3ddc42cedc5a",
+"t": "Festival of Lights",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "c18018b7-fd4e-4efa-b4b5-a060e3fcaa33",
+"t": "Festival of Colours",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "5c712433-531b-48ac-9ad4-c5d712bb807b",
+"t": "Backyard Saga",
+"tipo": "EP"
+},
+{
+"a": "2021",
+"rg": "3db673d0-f2e0-4804-95cd-e9ec2b13f763",
+"t": "Lullabies for Night Owls",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Prithvi",
+"origen": {
+"ciudad": "Durg",
+"inicio": "2001",
+"pais": "IN",
+"tipo": "Person"
+}
+},
 "1e4e9db7-5068-4a9c-bdd0-5777e47172c8": {
 "discografia": [
 {
@@ -92496,6 +94218,45 @@
 "ciudad": "Oslo",
 "inicio": "2020",
 "pais": "NO",
+"tipo": "Group"
+}
+},
+"1f243628-ea5f-48c7-9ef6-118b713cedd6": {
+"discografia": [
+{
+"a": "2026",
+"rg": "e5714d07-b1f1-481b-b2c5-87a8eb85748a",
+"t": "Forty Miles of Bad Road",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "78659628-dffd-419b-a39d-beea2294f8c5",
+"t": "Be the Consequence",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "e0fd4167-3ceb-4229-917a-46689c48594f",
+"t": "If Ingested, Consult a Mortician",
+"tipo": "EP"
+},
+{
+"a": "2020",
+"rg": "78056342-61ed-4897-81c7-0e35b14922e3",
+"sec": [
+"Demo"
+],
+"t": "Demo 2020",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Extermination Day",
+"origen": {
+"ciudad": "Circle Pines",
+"inicio": "2020",
+"pais": "US",
 "tipo": "Group"
 }
 },
@@ -103146,6 +104907,28 @@
 "tipo": "Group"
 }
 },
+"2270f033-c00b-4c93-8ae7-3eaed48f59ac": {
+"discografia": [
+{
+"a": "2026",
+"rg": "2ef58f88-aab6-49e3-9226-abb19416e9eb",
+"t": "girly hatred for the past future and present",
+"tipo": "EP"
+},
+{
+"a": "2026",
+"rg": "be0ba699-61c8-476e-a1e2-15cefd8d631e",
+"t": "Fair Use Fox",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "DJ MANGLEGIRL",
+"origen": {
+"inicio": "2007",
+"tipo": "Person"
+}
+},
 "22738cd1-509a-42a0-bf6b-b1251a3abc9d": {
 "discografia": [
 {
@@ -105696,6 +107479,52 @@
 "tipo": "Group"
 }
 },
+"233e1021-951d-455d-a85e-3d1cac79850b": {
+"discografia": [
+{
+"a": "2027",
+"rg": "5826033d-3d1a-4ee9-a0e2-5687e8521ee7",
+"t": "Girls Around Midnight",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "17ffe757-9a47-4fbb-9e26-0fe458bd3c88",
+"t": "Punk for Introverts",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "088bb0de-0057-4c5d-bfb6-c611fc224ada",
+"t": "Some are stars",
+"tipo": "EP"
+},
+{
+"a": "2016",
+"rg": "25d69d11-9ecc-474e-98f0-7ef0ed3901e5",
+"t": "Hello we're not enemies",
+"tipo": "EP"
+},
+{
+"a": "2014",
+"rg": "b941cef4-5c6b-4f70-befe-651417ae58df",
+"t": "Best-selling dreams",
+"tipo": "EP"
+},
+{
+"a": "2013",
+"rg": "e53f5957-8a6e-49d9-a29e-684ae8c95053",
+"t": "Crescendo",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Novanta",
+"origen": {
+"pais": "IT",
+"tipo": "Group"
+}
+},
 "233f6da8-ad25-42e1-ad6a-81a3a4bfc194": {
 "discografia": [
 {
@@ -106255,6 +108084,445 @@
 "fecha_discografia": "2026-12-07",
 "nombre": "Curbside",
 "origen": {}
+},
+"23a03e33-a603-404e-bcbf-2c00159d7067": {
+"discografia": [
+{
+"rg": "ce980071-76a2-332c-9394-3253bf75a42c",
+"sec": [
+"Compilation"
+],
+"t": "Anti-Depressivum",
+"tipo": "Album"
+},
+{
+"rg": "3ab05da7-dd0f-3624-9f94-bd5ef08189d1",
+"sec": [
+"Live"
+],
+"t": "2003-12-13: KROQ Almost Acoustic Christmas, Universal Amphitheatre, Los Angeles, CA, USA",
+"tipo": "Album"
+},
+{
+"rg": "70987a7f-6d44-3196-88ea-f35c4cd13e7f",
+"sec": [
+"Live"
+],
+"t": "2001-02-07: Paris, France",
+"tipo": "Album"
+},
+{
+"rg": "f0701878-334b-4c89-8009-856897e1b100",
+"sec": [
+"Live"
+],
+"t": "2001-01-20: Wembley Stadium, London, UK",
+"tipo": "Album"
+},
+{
+"rg": "671be6a7-a44d-37e4-b9d0-b8b300d206af",
+"sec": [
+"Live"
+],
+"t": "2001-01-19: Manchester, UK",
+"tipo": "Album"
+},
+{
+"rg": "b3aa6e18-eed7-3c86-a3f5-043e930217a5",
+"sec": [
+"Live"
+],
+"t": "1999‐07‐23: Woodstock ’99, Rome, NY, USA",
+"tipo": "Album"
+},
+{
+"rg": "2bb33c02-0b38-39bc-a442-2b34f0b6668d",
+"sec": [
+"Live"
+],
+"t": "1999-11-13: London Highbury Garage, London, UK",
+"tipo": "Album"
+},
+{
+"rg": "6a25ccea-8c76-3dac-a7b4-afe0e218b9bb",
+"sec": [
+"Live"
+],
+"t": "1994-12-12: Smash Tour: Fillmore, San Francisco, CA, USA",
+"tipo": "Album"
+},
+{
+"rg": "f6705219-c0cc-3e98-ab83-ab7a064f07d9",
+"sec": [
+"Live"
+],
+"t": "1991-01-19: Pico Riviera, CA, USA",
+"tipo": "Album"
+},
+{
+"a": "2027",
+"rg": "426c4bb6-260f-4473-a160-671e33ade483",
+"sec": [
+"Live"
+],
+"t": "Just the Punk Stuff (Live at the Stone Pony)",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "97b22d80-ef11-4071-8fec-60c2c7d45498",
+"sec": [
+"Compilation"
+],
+"t": "Just the Punk Stuff",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "479c492a-ed0e-43f5-b038-cde9e4b4a9f1",
+"sec": [
+"Compilation"
+],
+"t": "Running & Cycling With the Offspring",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "7bbbe382-e811-4079-a893-3b8042d0de86",
+"sec": [
+"Compilation"
+],
+"t": "Anti-Valentine’s Day with The Offspring",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "bef5c40c-0a59-4737-851f-6ab8a405f91e",
+"sec": [
+"Live"
+],
+"t": "Sucker Punch (Live 1991)",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "fc2feb78-0d32-48fd-84f7-aec0f4c8a16a",
+"sec": [
+"Compilation"
+],
+"t": "SUPERCHARGED: WORLDWIDE IN '25",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "5c7cf7ab-7b2e-449b-8f73-d9ca0df83daf",
+"t": "SUPERCHARGED",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "ecd2b195-065a-434a-9fb4-37995e0da18d",
+"sec": [
+"Live"
+],
+"t": "Raw & Down Under in 1995",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "7cca6785-0680-4f00-abd0-3f32e25428db",
+"sec": [
+"Live"
+],
+"t": "Bad Habit",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "ab061bbe-ca23-4dd2-af54-9acc3d05f323",
+"t": "Let the Bad Times Roll",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "75114b3e-f6d6-4c65-adbe-7ab8ebd9366f",
+"sec": [
+"Live"
+],
+"t": "1997-10-03: Harro East Ballroom, Rochester, NY, USA",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "1a4020e8-981b-4a8c-af8b-33c6004351b9",
+"sec": [
+"Compilation"
+],
+"t": "Punk Down Under",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "3aa5c1dd-75c5-45d1-ae06-4a0451eb9443",
+"sec": [
+"Compilation"
+],
+"t": "Out of Control",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "e548068e-4104-4de6-96ed-3c85d8ca1e45",
+"t": "Summer Nationals",
+"tipo": "EP"
+},
+{
+"a": "2012",
+"rg": "d8d4660c-b1e1-4502-b587-f9275629ec83",
+"t": "Days Go By",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "988316f5-1382-47dc-b217-5d9969d459c1",
+"sec": [
+"Compilation"
+],
+"t": "Happy Hour!",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "7b09b423-ec8e-352e-836f-3798064b13d0",
+"t": "Rise and Fall, Rage and Grace",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "0f78ddf7-a9ef-3116-82d9-e6558ec901b5",
+"sec": [
+"Live"
+],
+"t": "2008-06-06: Rock in Rio, Lisbon, Portugal",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "cf6f334a-1c00-3a56-a973-46a4aa802849",
+"sec": [
+"Compilation"
+],
+"t": "Greatest Hits",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "40736586-9980-4757-aa0d-774be795601b",
+"sec": [
+"Compilation"
+],
+"t": "Rare Bonus Songs",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "489f5920-c4fd-4e00-8d2c-0bd3dae8bdc7",
+"sec": [
+"Live"
+],
+"t": "Live in Bogota",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "2302fb6c-540b-4d16-a82f-e55821a2f23c",
+"t": "Splinter",
+"tipo": "Album"
+},
+{
+"a": "2001",
+"rg": "371935b4-74d5-48b3-9d36-5ad8014ba320",
+"sec": [
+"Compilation"
+],
+"t": "Lost Punk Hits!",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "360965be-84da-3751-935e-8603fcd60049",
+"t": "Conspiracy of One",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "2c945705-9650-3466-abe6-fa0bbf6f6b8a",
+"sec": [
+"Live"
+],
+"t": "Sudamericana",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "2866bca7-5e9d-4f3f-b71c-1ee4cb72a167",
+"sec": [
+"Compilation"
+],
+"t": "Best of The Offspring",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "fb407f86-7aa9-4772-9d55-2a697142bfcd",
+"sec": [
+"Compilation"
+],
+"t": "Americana 2000",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "fb43ac3a-8d28-3686-8653-bbf15a5e4389",
+"t": "Americana",
+"tipo": "Album"
+},
+{
+"a": "1997",
+"rg": "49f60b5d-1338-4d3c-ac4f-c8faa564f0d4",
+"sec": [
+"Compilation",
+"Live"
+],
+"t": "Punk Riot",
+"tipo": "Album"
+},
+{
+"a": "1997",
+"rg": "8ef7ac07-793a-3aab-b14a-45f0c1ec4a2b",
+"t": "Ixnay on the Hombre",
+"tipo": "Album"
+},
+{
+"a": "1997",
+"rg": "d2439373-9264-3db9-bfb4-05fab52e44f8",
+"t": "Club Me",
+"tipo": "EP"
+},
+{
+"a": "1995",
+"rg": "81ed8fee-2d56-4cd6-abb4-f954e701ac16",
+"sec": [
+"Live"
+],
+"t": "Smash It Up",
+"tipo": "Album"
+},
+{
+"a": "1995",
+"rg": "75aea458-3fd4-4ec4-9d62-65fc5e9ab56f",
+"sec": [
+"Live"
+],
+"t": "Punk's Not Dead",
+"tipo": "Album"
+},
+{
+"a": "1995",
+"rg": "b5eb696d-a474-3868-a86b-7ef20988b5a1",
+"sec": [
+"Live"
+],
+"t": "Punk Esteem",
+"tipo": "Album"
+},
+{
+"a": "1995",
+"rg": "56572a18-af80-471d-adc2-5f1e1c95d2e8",
+"sec": [
+"Live"
+],
+"t": "Memphis 1994",
+"tipo": "Album"
+},
+{
+"a": "1995",
+"rg": "cd36ab19-8f3c-3338-aa1e-ee8a4dcbefa9",
+"sec": [
+"Live"
+],
+"t": "Live USA",
+"tipo": "Album"
+},
+{
+"a": "1995",
+"rg": "047c3e6c-108e-4cb8-a65d-c9adcbb2214f",
+"sec": [
+"Live"
+],
+"t": "Glastonbury Festival 1995",
+"tipo": "Album"
+},
+{
+"a": "1994",
+"rg": "464c39db-4f30-44dd-9952-f1534ac4d975",
+"sec": [
+"Live"
+],
+"t": "The Year That Punk Broke",
+"tipo": "Album"
+},
+{
+"a": "1994",
+"rg": "a55a5a03-0c0e-311b-85df-ec52f841715c",
+"t": "Smash",
+"tipo": "Album"
+},
+{
+"a": "1994",
+"rg": "8c589292-711a-40e6-a936-5002cfa52f3a",
+"sec": [
+"Live"
+],
+"t": "Nitro",
+"tipo": "Album"
+},
+{
+"a": "1994",
+"rg": "fc5a7588-468e-3268-99f0-4d7d4276e472",
+"sec": [
+"Live"
+],
+"t": "Come Out and Play: Live USA 1994",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "4ffb0057-6256-33c0-b71e-23b7f8403f12",
+"t": "Ignition",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "f0825101-dd40-307f-996b-0780fd637056",
+"t": "Baghdad",
+"tipo": "EP"
+},
+{
+"a": "1989",
+"rg": "9eb1feb7-393b-34f3-865e-5e3bdaf1186a",
+"t": "The Offspring",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "The Offspring",
+"origen": {
+"ciudad": "Huntington Beach",
+"inicio": "1984",
+"pais": "US",
+"tipo": "Group"
+}
 },
 "23a49cea-e754-4d16-a1b1-e66933559a36": {
 "discografia": [
@@ -112609,6 +114877,60 @@
 "tipo": "Group"
 }
 },
+"25b7b584-d952-4662-a8b9-dd8cdfbfeb64": {
+"discografia": [
+{
+"a": "2026",
+"rg": "132f6b97-eb7b-44d4-9b34-97014e1e9039",
+"t": "Don’t Be Dumb",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "783b2d60-3ddc-4554-9c19-f619145cc08a",
+"sec": [
+"Remix"
+],
+"t": "Energy (Remixes)",
+"tipo": "EP"
+},
+{
+"a": "2018",
+"rg": "a82cafe6-d3df-4d76-be85-60a757ad2687",
+"t": "TESTING",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "10a526a7-9d24-463f-8c0b-16ac98027460",
+"t": "AT.LONG.LAST.A$AP",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "c0eb54b5-757a-452a-a248-d7dbdb39cd18",
+"t": "LONG.LIVE.A$AP",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "1b4d965f-4827-488b-9bd8-2d724e3cf282",
+"sec": [
+"Mixtape/Street"
+],
+"t": "LIVE.LOVE.A$AP",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "A$AP Rocky",
+"origen": {
+"ciudad": "Harlem",
+"inicio": "1988",
+"pais": "US",
+"tipo": "Person"
+}
+},
 "25bd4b5a-f674-4636-86dd-6c629721faf7": {
 "discografia": [
 {
@@ -114192,6 +116514,81 @@
 "inicio": "1991",
 "pais": "US",
 "tipo": "Group"
+}
+},
+"267a9b25-c50b-4f6b-a84d-62a68aab437d": {
+"discografia": [
+{
+"a": "2025",
+"rg": "8122bd49-6feb-46d0-8050-04de28a23cbd",
+"t": "Jordanaland",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "50cb1c91-d019-4151-9aba-87adad0f3c79",
+"sec": [
+"Live"
+],
+"t": "Audiotree Live",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "5dcae68e-8bfc-49c9-815a-06b9f2ddbc49",
+"t": "Lively Premonition",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "49b317a6-d379-4c57-899f-f2b067374e2e",
+"t": "I’m Doing Well, Thanks for Asking",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "06690d32-0ef1-429e-9a7c-65140dec44c6",
+"t": "Face the Wall",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "d1d921a4-58fa-424a-9019-8795dc10d4e9",
+"t": "Summer's Over",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "7394b5bc-4f53-47f9-b1a8-2d6d02fde621",
+"t": "… To You",
+"tipo": "EP"
+},
+{
+"a": "2020",
+"rg": "28a0d6f5-87ba-4257-8e1b-cbd35153a03b",
+"t": "Something to Say to You",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "1f334e57-d10e-4059-af3b-94146ed1264d",
+"t": "Something to Say",
+"tipo": "EP"
+},
+{
+"a": "2020",
+"rg": "1f6e1ea3-efc7-4cd6-844e-f419fe421583",
+"t": "Classical Notions of Happiness",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Jordana",
+"origen": {
+"ciudad": "Washington, D.C.",
+"inicio": "2000",
+"pais": "US",
+"tipo": "Person"
 }
 },
 "26860648-1c93-4849-bc52-a8541ec88219": {
@@ -137587,6 +139984,25 @@
 "pais": "NL",
 "tipo": "Group"
 }
+},
+"2e880c6d-880c-4d61-b63c-b894dd6c1fbf": {
+"discografia": [
+{
+"a": "2026",
+"rg": "4e5b86a5-8dc1-4629-805b-7471fa222859",
+"t": "Le Carnaval Perdu",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "af355951-23e0-40ac-8b55-88084e6c5e0b",
+"t": "Les Mains Tordues",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Elizabeth Vogler",
+"origen": {}
 },
 "2e8ca124-e38a-4dab-93dd-c9f3d415902b": {
 "discografia": [
@@ -177242,6 +179658,94 @@
 "tipo": "Group"
 }
 },
+"3b4a1134-d188-4baa-bf77-afc2d30727e7": {
+"discografia": [
+{
+"a": "2026",
+"rg": "2e051071-e13e-41b7-8bff-672b1a84b5f8",
+"t": "Électron Libre",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "b5ed4611-666c-42c4-a7f3-5193cc0bff6f",
+"t": "Welcome To The Future",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "10a0da59-5930-48db-a4d5-20c5bd696506",
+"t": "Vivre En Harmonie",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "86cba31b-04e8-47c7-aa78-f8e0aac0f8dc",
+"t": "Un Voyage Sans Retour",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "2bbb7bae-da70-462d-b946-a1da66a4508e",
+"t": "Tout Autour De La Terre",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "3e880ee6-1255-4250-b608-e713937f61cf",
+"t": "The Jazzy SQY Club",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "38a5fa9b-6bb5-4d97-85d5-a36862494149",
+"t": "Sérénité",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "778537df-28dd-4159-b7b3-888cf7438198",
+"t": "Sur Les Montagnes D'Himalaya",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "464027e6-66a5-4e52-881f-0c9b1fd55544",
+"t": "Spiritualité",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "3c59da43-a257-497a-8291-3008684a22ee",
+"t": "Space Road",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "2c673a75-a760-4a84-b6b0-64a372a75bc3",
+"t": "Sensation",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "16896b46-c2b6-4ecf-8354-b8ffe1a6118d",
+"t": "Paris Après Minuit",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "32efa564-0898-4358-a525-9ae30084d546",
+"t": "La Magie De La Vie",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Rich'Art",
+"origen": {
+"inicio": "2006",
+"tipo": "Group"
+}
+},
 "3b4c3d65-3c9a-416f-89b6-d71143051dd0": {
 "discografia": [
 {
@@ -191233,6 +193737,118 @@
 "tipo": "Person"
 }
 },
+"41029b23-ece4-4cfe-9e0b-5aab6d1322fc": {
+"discografia": [
+{
+"a": "2026",
+"rg": "f65b5652-1f7c-42e1-96f9-a7bb2826f972",
+"t": "Orion",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "6dc859ef-8463-49bd-9abf-5e7f43f764aa",
+"t": "Automoto Animus",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "faa6e3e9-8112-4b73-a844-30e7db6fddd9",
+"sec": [
+"Compilation"
+],
+"t": "Lysogenic Burnt Offerings",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "d4fb00df-ae92-4c38-968f-35cb86e9aad9",
+"t": "All Is Number",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "cdb63365-7e90-4894-89cb-87280534032a",
+"t": "We Only Have Eyes for You",
+"tipo": "EP"
+},
+{
+"a": "2018",
+"rg": "f21f856b-23ea-4d33-92bb-e3071614b705",
+"t": "Infernal",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "14d495d5-dcee-43ac-a769-66142abd9d1c",
+"sec": [
+"Compilation"
+],
+"t": "Promotional Issue",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "e404a333-aefc-4378-9b8a-9553ef6e676d",
+"t": "Snowtorch",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "e2d50294-7fdb-4258-977f-a69cf22335fd",
+"t": "Number Seven",
+"tipo": "Album"
+},
+{
+"a": "2007",
+"rg": "3efd9d60-f1a4-3ede-a3ac-de17b9aa41c6",
+"t": "Doomsday Afternoon",
+"tipo": "Album"
+},
+{
+"a": "2006",
+"rg": "377ba699-c767-388b-84ad-6ac19b6f878e",
+"t": "The Great Leap",
+"tipo": "Album"
+},
+{
+"a": "2006",
+"rg": "35b54be3-8739-321a-924e-96f1795d698f",
+"t": "313",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "e839aa8a-6e08-312f-b005-a28718989a45",
+"t": "Chupacabras",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "2d09f0c2-d7df-3044-af3c-242332f8e562",
+"t": "Ghost Story",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "a43c2b78-6989-3547-8a89-888aed9eebf1",
+"t": "Fiendish",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "ef64ac86-d810-373a-9f87-dfa731375075",
+"t": "Friction",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Phideaux",
+"origen": {
+"pais": "US",
+"tipo": "Group"
+}
+},
 "41070091-e9f3-4587-91e9-bfa842ce6395": {
 "discografia": [
 {
@@ -194176,6 +196792,60 @@
 "origen": {
 "ciudad": "Manhattan",
 "inicio": "1964",
+"pais": "US",
+"tipo": "Person"
+}
+},
+"42d2d6bd-e942-4e75-a8ca-b54c61be90ba": {
+"discografia": [
+{
+"a": "2026",
+"rg": "782bf146-557b-483f-b3ce-2ab7ba63cd53",
+"t": "Songs of Douglass & Littell",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "1f0743bb-1a35-44fe-a3e8-4cb9d9b255eb",
+"t": "What Keeps You Up At Night",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "2473b0d2-83d4-45ea-8974-23b655af1d27",
+"t": "Dearest Everybody",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "144860a6-de37-4f3e-a8a0-5965e3f819f9",
+"t": "Accidental Experimental",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "8e3c8cdf-48b3-3ffc-a693-2a06e8cb527d",
+"t": "An Invitation",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "3e20f5f2-8499-30c4-9434-bb20b0e4705c",
+"t": "Pot Luck EP",
+"tipo": "EP"
+},
+{
+"a": "2004",
+"rg": "79be991b-e317-3e3b-9f27-eca7a8e3cbb6",
+"t": "All Rise",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Inara George",
+"origen": {
+"ciudad": "Towson",
+"inicio": "1974",
 "pais": "US",
 "tipo": "Person"
 }
@@ -200365,6 +203035,35 @@
 "nombre": "Euphrosyne",
 "origen": {
 "pais": "GR",
+"tipo": "Group"
+}
+},
+"44070b91-71ff-409d-97ce-3bd651de03d8": {
+"discografia": [
+{
+"a": "2026",
+"rg": "4bb80220-98fc-460f-9c05-37b6a04eae33",
+"t": "Smiarotny",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "35c227a9-b808-4312-93ba-fc81c6f74896",
+"t": "Harmidar",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "3471ac9e-0605-4b21-bc24-06ecfe6f8274",
+"t": "Viatry",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Slava Zima",
+"origen": {
+"inicio": "2024",
+"pais": "BY",
 "tipo": "Group"
 }
 },
@@ -207352,6 +210051,312 @@
 "inicio": "1996",
 "pais": "US",
 "tipo": "Person"
+}
+},
+"46e63d3b-d91b-4791-bb73-e9f638a45ea0": {
+"discografia": [
+{
+"rg": "d061504a-bc56-4982-b136-62e8c1828e97",
+"sec": [
+"Live"
+],
+"t": "Live in Wallingford 2004",
+"tipo": "Album"
+},
+{
+"rg": "7f822182-32ec-4e5d-aa2d-60eff98aa63c",
+"sec": [
+"Live"
+],
+"t": "Live in Chicago 2000",
+"tipo": "Album"
+},
+{
+"rg": "ebd64794-8351-4f61-a320-58afda258f48",
+"sec": [
+"Compilation"
+],
+"t": "Do You Wanna Touch Me",
+"tipo": "Album"
+},
+{
+"rg": "983c5b1f-e111-3e3d-979a-95f8d006cfa1",
+"sec": [
+"Live"
+],
+"t": "2004-05-28: Charlotte, NC, USA",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "b7ecfdeb-d416-4c02-b589-8b5916d70026",
+"sec": [
+"Live"
+],
+"t": "The Lost and Found Mike the MICrophone Tapes, Volume 257",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "965a55a6-4af5-4720-a838-e8f292ca4fd6",
+"t": "I Love Rock ’n’ Roll",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "4281d9b5-3fc5-4f00-9810-9924e376a891",
+"sec": [
+"Compilation"
+],
+"t": "Essentials",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "ab057392-87e8-469b-8802-4f5724c9282e",
+"sec": [
+"Live"
+],
+"t": "Live New York 1982",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "b179b84f-438a-429f-83a6-8a5c485e081f",
+"sec": [
+"Live"
+],
+"t": "Listen Up (Live Toronto '82)",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "249ef132-50cb-4c5d-98fa-85d3827b57b9",
+"t": "Mindsets",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "aa797b39-fc40-4a67-946a-3d66fe6e03ba",
+"sec": [
+"Live"
+],
+"t": "Stay With Me (Live New York '80)",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "70b2ba11-2fa1-447f-9c2e-b8e6d3d9fbb6",
+"t": "Changeup",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "a99e8608-f59a-488d-b14a-6ffa7dab494e",
+"sec": [
+"Compilation",
+"Live"
+],
+"t": "I Love Rock 'n Roll Live",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "52dade6f-5a0c-4020-b58c-000e04ffafc1",
+"sec": [
+"Live"
+],
+"t": "The Legendary FM Radio Broadcasts: Malibu Nightclub, Lido Beach NY 1 May 1981",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "b47ed124-2b6a-482a-b0fc-c1557e23a1f2",
+"sec": [
+"Live"
+],
+"t": "Live, New York, 1981",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "8eb339df-3c88-4322-b205-89f49604ae31",
+"sec": [
+"Compilation"
+],
+"t": "Greatest Hits",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "4174bda3-98a6-40d2-b506-fafcb92fd6b0",
+"t": "Unvarnished",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "ccb9de9d-acfd-4445-9f72-cc8867d57140",
+"sec": [
+"Soundtrack"
+],
+"t": "Lone Rider Animated Series",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "b0ca0e6c-10f8-4cad-87df-973a4847ab7a",
+"sec": [
+"Compilation"
+],
+"t": "Greatest Hits",
+"tipo": "Album"
+},
+{
+"a": "2007",
+"rg": "c7ac15d8-ad2e-4e55-9eb1-d01dc166642c",
+"sec": [
+"Live"
+],
+"t": "Ritz Club on New Years Eve",
+"tipo": "Album"
+},
+{
+"a": "2006",
+"rg": "44be22aa-16ae-36ce-b79c-ee4d74ddd01c",
+"t": "Sinner",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "1878ed51-9321-3153-bf4d-4f7b8cd6652e",
+"t": "Naked",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "f8704a2d-a740-47c9-9ba1-a6fd21e5cb16",
+"sec": [
+"Compilation"
+],
+"t": "Real Wild Child: Video Anthology",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "63687c95-76d5-3637-a31f-ebb07eacc416",
+"sec": [
+"Compilation"
+],
+"t": "Jett Rock: Greatest Hits of Joan Jett and the Blackhearts",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "2069b0bc-2309-3e00-998a-f3df404a465d",
+"t": "Unfinished Business",
+"tipo": "EP"
+},
+{
+"a": "1999",
+"rg": "7343b2cd-0317-392e-9e97-518379b455cb",
+"sec": [
+"Compilation"
+],
+"t": "Fetish",
+"tipo": "Album"
+},
+{
+"a": "1997",
+"rg": "c58f4da8-533a-3f10-8db8-de1e7b7b9d7a",
+"sec": [
+"Compilation"
+],
+"t": "Fit to Be Tied: Great Hits by Joan Jett and the Blackhearts",
+"tipo": "Album"
+},
+{
+"a": "1996",
+"rg": "d8257c07-619a-374a-a9e4-75bfcc9f2370",
+"sec": [
+"Compilation"
+],
+"t": "Great Hits",
+"tipo": "Album"
+},
+{
+"a": "1995",
+"rg": "ae8b664d-b8ba-346e-81e1-6ef17fc94742",
+"t": "Cherry Bomb",
+"tipo": "EP"
+},
+{
+"a": "1994",
+"rg": "08cb81ef-1693-325d-bc88-160773f396ae",
+"sec": [
+"Compilation"
+],
+"t": "The Original Hit Collection",
+"tipo": "Album"
+},
+{
+"a": "1994",
+"rg": "2cba2aa5-3e5f-3e4a-99e3-da4090f8ddee",
+"t": "Pure and Simple",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "9a10fc88-b1ef-319f-bec0-cdc5c60d70e7",
+"sec": [
+"Compilation"
+],
+"t": "Flashback",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "be475573-38b7-3c22-be37-27033ff541e1",
+"t": "Notorious",
+"tipo": "Album"
+},
+{
+"a": "1988",
+"rg": "630b03e4-f605-3d17-8490-5be83a0079ab",
+"t": "Up Your Alley",
+"tipo": "Album"
+},
+{
+"a": "1986",
+"rg": "6034e620-58e1-3150-8e06-1931e3dc2449",
+"t": "Good Music",
+"tipo": "Album"
+},
+{
+"a": "1984",
+"rg": "d65c8255-e7ed-4876-991b-e586ceaf1c15",
+"t": "Glorious Results of a Misspent Youth",
+"tipo": "Album"
+},
+{
+"a": "1983",
+"rg": "70ab8e24-a86e-3c10-8919-ac42180b6ae0",
+"t": "Album",
+"tipo": "Album"
+},
+{
+"a": "1981",
+"rg": "5ed75d75-b112-38b9-992b-42f3488d62fb",
+"t": "I Love Rock ’n’ Roll",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Joan Jett & The Blackhearts",
+"origen": {
+"ciudad": "Los Angeles",
+"inicio": "1980",
+"pais": "US",
+"tipo": "Group"
 }
 },
 "46e8a8ee-d2cd-4165-9725-02f72d0027a9": {
@@ -214705,6 +217710,331 @@
 "ciudad": "Stockton",
 "inicio": "1963",
 "pais": "US",
+"tipo": "Person"
+}
+},
+"4a2a0d6b-d871-400b-8d61-bf544854bdf6": {
+"discografia": [
+{
+"a": "2026",
+"rg": "fa888287-cfd8-4ef6-8a78-ad223c719125",
+"t": "Storm Runners",
+"tipo": "EP"
+},
+{
+"a": "2026",
+"rg": "2c97b482-5b49-4ee0-8f1e-c4861af0bc9a",
+"t": "Hypno Trance",
+"tipo": "EP"
+},
+{
+"a": "2026",
+"rg": "d7b1289c-7479-4f80-b2e6-0a20688f5039",
+"t": "Exhale",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "a8a3277c-fe71-49c8-aca8-2c8ec69f02c3",
+"t": "Astro",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "aeb11976-af3f-4955-82bc-8717258a6bce",
+"t": "Morpho",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "6b0bc852-9143-4cac-af94-a64c2c0e85d4",
+"t": "Magda",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "e4dc0ef4-e229-470d-a0f3-c3d2e699c3df",
+"t": "Le Petit",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "327a4bb5-e7c1-47ca-b067-6113bc5a7f8a",
+"t": "Destination Eskimo E.P.",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "eaf0d3f0-60f8-4bd7-a01e-5b9b6f9695e5",
+"t": "Crono",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "02d1e51c-8268-4ca3-a7dc-f7d331429ec0",
+"t": "Afterhouse Series Volume 2",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "bae1798b-fdb5-4017-bbc6-a165a4f3de15",
+"t": "Morning Mist",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "470a2fee-6025-4cb8-803a-1d20a8043a8e",
+"t": "Buchla & Marimba",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "b9033e3a-8ca9-4f6d-b518-cdeb23cc8907",
+"t": "124",
+"tipo": "EP"
+},
+{
+"a": "2020",
+"rg": "188f81e7-9648-4748-bdc6-47879ec0267e",
+"t": "The Tao",
+"tipo": "EP"
+},
+{
+"a": "2020",
+"rg": "e55878e0-f5eb-4665-aa27-d044f6502d76",
+"t": "Quarto Freddo",
+"tipo": "EP"
+},
+{
+"a": "2019",
+"rg": "a6b4a5eb-68ed-42bf-8fc4-4c0b875bd807",
+"t": "Variations",
+"tipo": "EP"
+},
+{
+"a": "2019",
+"rg": "08570b68-846a-4685-a64a-7463d8241325",
+"t": "One Instrument Sessions 05",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "94d637ee-e75f-4982-9995-c7649b09b106",
+"t": "Cavallina EP",
+"tipo": "EP"
+},
+{
+"a": "2019",
+"rg": "69a81b75-9602-47d4-9c7f-bf71bf7f9b7d",
+"t": "12H",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "b663d7d1-2788-43eb-98b2-b5aa3a2a8fdb",
+"t": "Mindless Fullness",
+"tipo": "EP"
+},
+{
+"a": "2018",
+"rg": "a0643f6f-6ed9-47e2-9675-b0df071804fd",
+"sec": [
+"DJ-mix"
+],
+"t": "MQF19",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "64380544-c3a9-4882-b7bf-c0656fb3b695",
+"t": "Filo Loves the Acid",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "a7f80638-fab9-44ed-b549-14c253f61e45",
+"t": "That Fab",
+"tipo": "EP"
+},
+{
+"a": "2016",
+"rg": "9acbc16d-fde0-4670-b229-37101c2bebc0",
+"t": "Squadra Quadra EP",
+"tipo": "EP"
+},
+{
+"a": "2016",
+"rg": "117ca635-df8b-430e-90d7-5025789bca9c",
+"t": "Paramagnetism",
+"tipo": "EP"
+},
+{
+"a": "2016",
+"rg": "28a8cc94-a715-40f0-8d20-ff35a360f092",
+"t": "Cassandra Remixes",
+"tipo": "EP"
+},
+{
+"a": "2015",
+"rg": "5ada3f2b-aaae-4f3e-ba1e-56a1d8ebb1b9",
+"t": "The Loud Silence",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "b6ee5a79-67d8-4277-850e-f4818c54cfd5",
+"t": "Sintetizzatrice",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "d3c8a756-e26d-414e-96ce-4ea2a56ade05",
+"t": "Cassandra",
+"tipo": "EP"
+},
+{
+"a": "2014",
+"rg": "99130841-5c2e-463f-b408-4f90a5d23866",
+"sec": [
+"Compilation"
+],
+"t": "The Aquaplano Sessions",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "db89103a-6379-4b77-b137-cfe5cababda2",
+"t": "Terzo giorno",
+"tipo": "EP"
+},
+{
+"a": "2014",
+"rg": "8a0cecd8-00eb-40ff-9d1b-08f2472fe70d",
+"t": "Acid Test 09",
+"tipo": "EP"
+},
+{
+"a": "2013",
+"rg": "dd98434f-0d59-4dc4-9bb2-2ab6451f5a66",
+"t": "Plays Bee Mask",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "4e27abb5-e475-4872-8302-74c63ee1ccb1",
+"t": "Journey Back To Ithaca",
+"tipo": "EP"
+},
+{
+"a": "2013",
+"rg": "cb0f63b8-5fe7-4c4b-9953-2b0906d379db",
+"t": "200 Ep",
+"tipo": "EP"
+},
+{
+"a": "2012",
+"rg": "c3abf16a-7784-427c-9a4b-f9ac01fb0fe0",
+"t": "Voices From the Lake",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "3cc30d96-48fc-422f-926f-1293671e5477",
+"t": "Silent Drops E.P.",
+"tipo": "EP"
+},
+{
+"a": "2011",
+"rg": "a16cd0b0-5a2f-4be1-99cf-08a064b6859b",
+"sec": [
+"DJ-mix"
+],
+"t": "J",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "dc174d07-71e2-42f7-b722-1156fd6ef2e3",
+"t": "Acid Test 03",
+"tipo": "EP"
+},
+{
+"a": "2010",
+"rg": "9a66d17c-11c3-42d7-9c38-7d560b4777d7",
+"t": "K",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "51e6e6c6-75d7-4580-a964-63643176190e",
+"t": "In Vaders EP",
+"tipo": "EP"
+},
+{
+"a": "2010",
+"rg": "b58d3db2-9792-4da8-beb2-528270ea5fea",
+"t": "Disco Infecta",
+"tipo": "EP"
+},
+{
+"a": "2009",
+"rg": "3e34292c-5042-447e-8ece-96d2f7caaff7",
+"t": "Menta",
+"tipo": "EP"
+},
+{
+"a": "2008",
+"rg": "4a0d1fb7-afd9-457b-adcf-e566f090b77f",
+"t": "Time Out The Gap EP",
+"tipo": "EP"
+},
+{
+"a": "2007",
+"rg": "d7b2e40d-89e7-4530-a02c-848fcf0df463",
+"t": "Excavations E.P.",
+"tipo": "EP"
+},
+{
+"a": "2006",
+"rg": "26e90d7c-32a6-468a-89ad-137c1544fee5",
+"t": "Polarity EP",
+"tipo": "EP"
+},
+{
+"a": "2006",
+"rg": "7dcd49b0-5de6-4540-8384-19232b617bd6",
+"t": "Dimensions E.P.",
+"tipo": "EP"
+},
+{
+"a": "2005",
+"rg": "f7ef3c8b-a5b7-443c-95f8-ce3ff24c955e",
+"t": "Solid / Liquid",
+"tipo": "EP"
+},
+{
+"a": "2005",
+"rg": "8f2d5175-e234-3172-a2ae-40ad2b938602",
+"t": "Skarciofen E.P.",
+"tipo": "EP"
+},
+{
+"a": "2004",
+"rg": "9cee5e0e-2be1-444d-9c5d-4914f6abef40",
+"t": "Minded?",
+"tipo": "EP"
+},
+{
+"a": "2004",
+"rg": "14bf36ed-a855-4a22-8f1c-5c46ebf84034",
+"t": "Chiki Disco EP",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Donato Dozzy",
+"origen": {
+"pais": "IT",
 "tipo": "Person"
 }
 },
@@ -226507,6 +229837,58 @@
 "tipo": "Person"
 }
 },
+"4f09c3f8-6a69-44f3-ba29-3da786f1ff1f": {
+"discografia": [
+{
+"a": "2026",
+"rg": "9aad0ab0-af51-4dd0-a35d-660445bbc726",
+"t": "Songs From The Holler",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "52f2c02f-ff76-4b7c-ad16-3555ed67db4a",
+"t": "Here Comes the Good Part",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "d1ed31f9-6b40-4878-9df3-c8dd279e46c7",
+"t": "Rock n’ roll Sword Fight",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "e13cc606-dcb7-4661-840b-1d650cce367f",
+"t": "23",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "3110aa62-6aee-421f-921b-5b6c5819d876",
+"t": "Pronounced Jah-See",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "49b1ecec-870c-4a3d-afd9-40a7b17ca987",
+"t": "Androgyne",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "082370f3-bf0e-47e7-af35-d43c313313ef",
+"t": "Peacock Fantasies",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Gyasi",
+"origen": {
+"pais": "US",
+"tipo": "Group"
+}
+},
 "4f13e8cb-11aa-4b1a-8bb5-0ad1437dbdee": {
 "discografia": [
 {
@@ -237526,6 +240908,22 @@
 "tipo": "Group"
 }
 },
+"539378d7-2419-45c9-835a-84ac0a814d4f": {
+"discografia": [
+{
+"a": "2026",
+"rg": "9862f4e2-3807-41b9-855d-b9f50117195e",
+"t": "Outpost",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Tarng",
+"origen": {
+"pais": "IN",
+"tipo": "Person"
+}
+},
 "5396d542-5270-4bbf-bd25-4ab0208d0541": {
 "discografia": [
 {
@@ -240600,6 +243998,29 @@
 "tipo": "Group"
 }
 },
+"553add4d-705e-4591-974f-8aff5f186b3f": {
+"discografia": [
+{
+"a": "2026",
+"rg": "f6a84207-4866-4838-9599-01d0f21ab82c",
+"t": "Death in Pink",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "77e19eee-e844-40e8-b7b0-bf1e1fe9c8ac",
+"t": "Same Old Fear",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Secret Meadow",
+"origen": {
+"ciudad": "Jakarta",
+"inicio": "2016",
+"tipo": "Group"
+}
+},
 "555ae771-fd1c-404a-be76-214a899f5107": {
 "discografia": [
 {
@@ -243242,6 +246663,126 @@
 "ciudad": "Somerset",
 "inicio": "1983",
 "pais": "GB",
+"tipo": "Group"
+}
+},
+"563ace2c-6e94-4b64-b544-40099a96b86d": {
+"discografia": [
+{
+"a": "2027",
+"rg": "3c664f11-d85d-4295-81b7-4218195b863c",
+"t": "Nightfall",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "9e765d8e-438c-4ba3-8373-e279bf966043",
+"t": "Plague of Rats",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "87063dd1-30f3-4ad9-bd01-525c5480dede",
+"t": "Wall of Skulls",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "d2593c4f-d3d9-4bbd-bb13-b2372987cae7",
+"t": "Midnight Ghost",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "ae882cc4-cd2f-4a37-a4b9-9d0853e590b1",
+"t": "Scary Creatures",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "6479d4ef-a408-4205-9a22-e725a6cf21d9",
+"t": "Firesoul",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "181626df-652f-452a-8dca-439b4ad80889",
+"t": "On the Spur of the Moment",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "bb1a67c8-da80-4e98-bbe3-fdc2faf0b596",
+"t": "Memorial Roots",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "9f3de1c7-9944-491b-926a-444df44b366f",
+"sec": [
+"Compilation"
+],
+"t": "Just Highs No Lows (12 Years of Persistence)",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "3522337a-f571-3322-8bcb-77478f366c3b",
+"t": "Downburst",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "379bb820-1b2e-3a48-99db-642ef761acc3",
+"t": "Liquid Monster",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "7d0ff980-0047-4cd4-a9b4-db6e87462e38",
+"sec": [
+"Live"
+],
+"t": "Live Suffering",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "82212cf9-16c2-3755-a99e-9b6799b423d5",
+"t": "Soul Temptation",
+"tipo": "Album"
+},
+{
+"a": "2001",
+"rg": "9f5040cc-7356-3463-b38a-e97fb3baa432",
+"t": "Metus Mortis",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "545cc872-6471-3071-a43c-3cb992e87d2b",
+"t": "Ambiguity",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "1bd316a3-94fa-30a3-8e11-0d064a5e7202",
+"t": "Unholy",
+"tipo": "Album"
+},
+{
+"a": "1997",
+"rg": "dd5330b5-505b-3759-be3b-6e6f02730f64",
+"t": "Hungry",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Brainstorm",
+"origen": {
+"ciudad": "Heidenheim an der Brenz",
+"inicio": "1989",
+"pais": "DE",
 "tipo": "Group"
 }
 },
@@ -251667,6 +255208,51 @@
 "tipo": "Group"
 }
 },
+"58c73a06-5d93-439f-9b8c-d9832aec14e8": {
+"discografia": [
+{
+"a": "2026",
+"rg": "901ccf18-cf29-492d-aab5-81132429a2be",
+"t": "A Simple Story of a Great Epic of Grandpa",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "df5e7593-ed79-45bf-846a-95ed56b34386",
+"t": "Musical Book I (Demo)",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "5421a61a-0f41-4cf6-8afa-612f1e88cfcf",
+"t": "Volume 2",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "5b519650-c7b8-4080-850b-900025a03d73",
+"t": "Volume 1",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "7bcdb078-5c39-4a7a-ae12-5c5916803ace",
+"t": "Smoking Pipe With My Dog",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "135351e9-aa0c-4ad9-862c-52c21f3bd4af",
+"t": "Christmas Cottage",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Mr. Hare",
+"origen": {
+"pais": "FR"
+}
+},
 "58c9cedb-39ee-4c96-851d-80b19bd13efc": {
 "discografia": [
 {
@@ -253151,6 +256737,23 @@
 "tipo": "Group"
 }
 },
+"592c6a88-062a-4a2b-93f6-dac35e68d48d": {
+"discografia": [
+{
+"a": "2026",
+"rg": "b73fe7c9-02be-4296-a557-fe2e4de37bf5",
+"t": "Inner Chasm",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Attalû",
+"origen": {
+"inicio": "2026",
+"pais": "PL",
+"tipo": "Group"
+}
+},
 "592da4c4-9618-4a1a-a944-e60c05c39037": {
 "discografia": [
 {
@@ -254491,6 +258094,108 @@
 "ciudad": "Giessen",
 "inicio": "2020",
 "pais": "DE",
+"tipo": "Group"
+}
+},
+"5a0160c9-5713-48db-b2c1-ab152da2a7e6": {
+"discografia": [
+{
+"a": "2026",
+"rg": "c43ce322-806d-4b28-95cf-9d8fcbd96ef9",
+"t": "Retcon",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "2b4eaec7-785f-49d8-8728-091f69938167",
+"t": "Pigeonhole",
+"tipo": "EP"
+},
+{
+"a": "2026",
+"rg": "812de920-4a80-4265-a828-9f0880665841",
+"t": "Pigeonhole",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "0b97151d-9b68-4823-a957-b807658f3487",
+"t": "Decisions",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "0c9e2c3d-d857-48c6-842e-99a6756601d2",
+"sec": [
+"Compilation"
+],
+"t": "Visions & Afterthoughts",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "62d36123-9baa-466a-8ec4-8883f981b5b6",
+"t": "Afterthoughts",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "475a3e7c-a1a6-4278-bf2c-01fe819b8f59",
+"t": "Visions",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "bfef3b5c-e565-4804-b1a0-254ca59297fa",
+"t": "Realign",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "33e3cdfc-03dd-4570-ab9f-34986e03df88",
+"t": "Lost for a While",
+"tipo": "EP"
+},
+{
+"a": "2019",
+"rg": "cdcb24cd-af21-41cb-814b-548c31a36851",
+"t": "Kerosene",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "c427aa19-5c4c-41ee-b7b3-09721779caa5",
+"sec": [
+"Demo"
+],
+"t": "Another Light Demos",
+"tipo": "EP"
+},
+{
+"a": "2017",
+"rg": "bb29223d-af43-4e76-83a8-f284625107b3",
+"t": "Another Light",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "548b7cf0-1628-4468-a74e-47f5d7521102",
+"t": "What Could Go Wrong",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "1366386b-e253-4e4d-8f28-54c8ab96f472",
+"t": "Blood Bagel",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Red Vox",
+"origen": {
+"ciudad": "Staten Island",
+"inicio": "2015",
+"pais": "US",
 "tipo": "Group"
 }
 },
@@ -261092,6 +264797,156 @@
 "nombre": "L.S. Dunes",
 "origen": {
 "pais": "US",
+"tipo": "Group"
+}
+},
+"5bdb38bd-5c5b-4d0f-8901-8bbe1d7062d8": {
+"discografia": [
+{
+"a": "2025",
+"rg": "a37d363a-7869-4bf4-a982-a0c5c00af6d8",
+"t": "Seventeen",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "3b5bbfe9-9503-46e7-b0d2-9b2afbd07e8a",
+"t": "Night Light",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "6a175121-dee8-4ce8-a386-b304b57bf678",
+"t": "As I Try Not to Fall Apart",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "8780619d-344e-4fff-81a2-3716c942d1c8",
+"t": "Unreleased",
+"tipo": "EP"
+},
+{
+"a": "2019",
+"rg": "904bdcdd-6f56-43c5-8344-0d9a1eb2cca4",
+"t": "Five",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "acef138f-47cd-479a-9a94-3ecc112f56f3",
+"t": "Friends",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "808b34de-ae72-4583-830b-3cd446fe8550",
+"t": "White Lies Amazon Artist Lounge",
+"tipo": "EP"
+},
+{
+"a": "2013",
+"rg": "8af6d433-d89d-474b-bde9-ef5dd46e4709",
+"sec": [
+"Remix"
+],
+"t": "There Goes Our Love Again (Remixes)",
+"tipo": "EP"
+},
+{
+"a": "2013",
+"rg": "28bc57f7-ede7-49e0-9ab4-3eab5b3f99f2",
+"t": "Small TV",
+"tipo": "EP"
+},
+{
+"a": "2013",
+"rg": "3960a09d-7d33-46c7-9797-1a920a9b0890",
+"sec": [
+"Live"
+],
+"t": "Live at Hoxton Bar & Kitchen 24.07.13",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "9208305a-4f69-4919-a8fd-ed611ab471f4",
+"sec": [
+"Live"
+],
+"t": "Live at Hoxton Bar & Kitchen 23.07.13",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "25f0939a-e835-4381-b318-f6c8756b229b",
+"t": "Big TV",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "ad1caa4e-9448-4406-98bd-ef72915b2795",
+"sec": [
+"Live"
+],
+"t": "iTunes Festival: London 2011",
+"tipo": "EP"
+},
+{
+"a": "2011",
+"rg": "5c88e996-ef97-4b44-822d-41dc5f1d03eb",
+"t": "Ritual",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "bc3c826f-728e-46d5-aa7f-9b9ae4640ecf",
+"t": "The Remixes",
+"tipo": "EP"
+},
+{
+"a": "2009",
+"rg": "773fee4e-ebcd-3f22-847d-e49b93a41c2e",
+"t": "To Lose My Life…",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "93babd1b-9785-45af-985d-84e5ad22f26f",
+"sec": [
+"Live"
+],
+"t": "Daytrotter Session",
+"tipo": "EP"
+},
+{
+"a": "2008",
+"rg": "915263bc-4d10-3e2f-b828-e5683d9fc655",
+"t": "Unfinished Business E.P.",
+"tipo": "EP"
+},
+{
+"a": "2008",
+"rg": "f3d36c18-3465-3ec8-a3d1-28a93e9bd257",
+"t": "Death E.P.",
+"tipo": "EP"
+},
+{
+"a": "2008",
+"rg": "edbb5cf7-8a3b-47df-afa3-4dd24fa2289b",
+"sec": [
+"Remix"
+],
+"t": "Death (Remixes)",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "White Lies",
+"origen": {
+"ciudad": "Ealing",
+"inicio": "2008",
+"pais": "GB",
 "tipo": "Group"
 }
 },
@@ -287855,6 +291710,33 @@
 "tipo": "Group"
 }
 },
+"65778968-7bda-4a47-85ff-3d0f48594f0e": {
+"discografia": [
+{
+"a": "2026",
+"rg": "ac58d51d-52ab-41a9-9b7d-578f83fa3c9e",
+"t": "GRIEF",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "2c39a699-10a1-40e9-9a1c-02a3e408aab7",
+"t": "Black Birch",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "ca76e8c1-36c1-47e4-a333-e3d31451a2da",
+"t": "Here.",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Black Birch",
+"origen": {
+"pais": "SE"
+}
+},
 "657a85f6-b775-4554-b680-3770d81fc669": {
 "discografia": [
 {
@@ -298896,6 +302778,502 @@
 "tipo": "Person"
 }
 },
+"68481536-19e7-4aa0-a282-9d5d96fb9197": {
+"discografia": [
+{
+"a": "2026",
+"rg": "811cc80b-b2ae-4361-82aa-6e687fdebd73",
+"t": "Anticipation of the Night",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "c7270d14-840d-4f9b-96c3-63be964c8d39",
+"sec": [
+"Live"
+],
+"t": "Resurrection From the End of the Sequence",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "85a6edbc-3614-47e9-88f1-b30b580bc88a",
+"t": "Lauderdale Selecta",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "118773be-2e1b-42e3-adab-85011a70a165",
+"t": "Apophenia",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "c517f575-f7ae-4900-9154-5bc623bd382e",
+"t": "Cryptomnesia",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "3ec6920e-2f20-4352-8de7-4df813e1322b",
+"t": "Castle of Rubble",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "608a3663-601f-4bd1-933e-ab94273a04d7",
+"t": "Mind-Altering Substance",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "af2e64c4-7dd5-434f-8c06-768a3d58b18e",
+"sec": [
+"Compilation"
+],
+"t": "Xerxes",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "25b075a4-e8c6-4457-9db0-d99d8ca33c9a",
+"t": "Divine Brontide",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "6c0fb66c-d8b0-418c-a3b4-3dda33b04df0",
+"t": "一期一会",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "f8c2b9e2-067f-40cb-bea8-2b16c43267e4",
+"t": "Government Alpha / Lackthrow",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "b686e0f2-f31a-40c9-a927-7481af51872c",
+"t": "Angelic Psuedologia",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "c901b218-16f4-47d9-b278-d367bc8a635f",
+"t": "Pathogens",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "a1182908-4ac1-42d0-8e77-be7ae09c471c",
+"t": "Government Alpha / Ogata Tetsuo",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "311d1dc3-6135-4dc9-bc87-d816aafa45a4",
+"t": "Affective Imagery",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "31bff35f-16d0-4581-ae54-700b8f85a7d3",
+"t": "Vandalism",
+"tipo": "EP"
+},
+{
+"a": "2019",
+"rg": "3bca3a7c-3732-46be-8904-b6c4036cdec9",
+"t": "Obscure Pulsation",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "d232dcd1-fec5-4536-9b32-0438d7779ae8",
+"sec": [
+"Live"
+],
+"t": "PBK / Govt Alpha Live at WHFR",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "4379b810-6514-43d4-adac-2c1caeb0ed44",
+"t": "Inhuman Culture of Psychoacoustics",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "c21384f4-c360-43f1-b2a2-8e90d15298d1",
+"t": "Afterlife Is Warped",
+"tipo": "EP"
+},
+{
+"a": "2012",
+"rg": "37e7007f-7268-4dee-95de-e6d8b81af73a",
+"t": "The Oranda Nippon Conspiracy",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "fa8e8b8d-2809-4c1f-bf2f-e84f58a6c428",
+"t": "Phobos & Deimos",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "c6e6166b-0104-43b6-b47a-0e6c58691e2e",
+"t": "Into the Stupor",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "00f2e665-f608-44db-bde0-4668ce9e9a79",
+"t": "RELEASE THE KRAKEN!!",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "fa5e6849-1222-47ee-968f-445515b3ae30",
+"t": "Subtle Drugs",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "19857f2f-f658-4ae5-8315-d5d5b44f8a5d",
+"t": "Gloomy Rust",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "2a0c0a5d-1930-4eac-9375-20d1a2c615e3",
+"sec": [
+"Compilation"
+],
+"t": "記憶の解像度 Resolution of Remembrance 1992–1999",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "d07c8725-3c23-4bd1-949c-dab9a7c17b30",
+"t": "Seventh Continent",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "5e23b611-28a2-499c-b832-27dcbec32a1b",
+"t": "Mu-Shuku-Mono",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "7e1eddd1-3891-4d0a-b6e1-d62714940b2a",
+"t": "Impregnable Storm",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "1c2e9cb7-f409-4756-88fd-b05b5f6ad218",
+"t": "Harsh Purification",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "955bb4e0-5e99-4b1a-8e3f-e0bd32ddc9ea",
+"t": "Countercurrent",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "111cdbd7-251b-3632-a4b0-bd19ca7b78ac",
+"t": "Tune of Oblivion",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "38fe409c-16ca-4317-966f-1f2cbc269686",
+"t": "Quaint Putrid Slag",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "f80c061b-01a3-4a07-ac49-715f73b6ff80",
+"sec": [
+"Compilation"
+],
+"t": "Howling Silence / Methadonprogramm",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "d665fd4b-1eec-41f9-87f2-ac87a1b76da4",
+"t": "Dissonant Dirge",
+"tipo": "Album"
+},
+{
+"a": "2007",
+"rg": "3f62acab-cd19-3f98-8909-39c078303dac",
+"t": "Venomous Cumulus Cloud",
+"tipo": "Album"
+},
+{
+"a": "2007",
+"rg": "f62ad706-5818-375d-92e7-acc0aaea9469",
+"t": "The Day of the Light Crimson",
+"tipo": "EP"
+},
+{
+"a": "2007",
+"rg": "351d64ea-46a0-48a2-b7c7-d771aca2aaf5",
+"t": "Auditory Hallucination Of Drowsy Afternoon",
+"tipo": "Album"
+},
+{
+"a": "2006",
+"rg": "ec9d45d9-dbb1-42bc-b460-2d8ef6562681",
+"t": "Resurrection",
+"tipo": "Album"
+},
+{
+"a": "2006",
+"rg": "321e5201-5199-3676-b2e5-18dfaf34b7f4",
+"t": "Heartstrings",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "bac3fe13-ce3b-4d0b-94b1-6e2c6c2f0cde",
+"t": "Synchronized Sleep",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "3fd262e0-2d04-4e4e-b88a-fa4129654d50",
+"t": "Strange Days 2",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "d30f6aea-b8f7-4d40-a483-70c5e84f05f0",
+"t": "Schwingend / 方尖柱",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "421d34a8-0e31-4c66-86ba-9c892b3406f1",
+"t": "Prospective Massacre",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "1ca1a677-4da8-4ba3-9d0b-c9944a108c56",
+"t": "Planet of Fluctuation: Electro Acoustic Sessions 1997-2003",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "5d25dd85-52b9-4cf6-8a0c-491410146f24",
+"t": "Ignis Fatuus",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "35994d48-7036-478e-8846-8787afb901d8",
+"t": "Das Methadonprogramm",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "665968ef-d8b8-4e0a-a279-3589c813c612",
+"t": "Strange Days",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "bb73e7cd-b86d-4349-8d8a-91e97cfa76a2",
+"t": "Snappish Saurel",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "82fe82ae-5a93-4017-ac61-f52f1816f6cc",
+"t": "Radiation Snowfall",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "757bbf4f-4556-4b17-b7b4-76d961985e1b",
+"t": "Artificial Pomegranate",
+"tipo": "Album"
+},
+{
+"a": "2002",
+"rg": "81bd6e03-3cc6-3491-a17d-501d6fe87a27",
+"sec": [
+"Live"
+],
+"t": "Saturday Night Groove Sessions",
+"tipo": "Album"
+},
+{
+"a": "2002",
+"rg": "b16010c7-5cc7-4933-9662-6912dcd9b41d",
+"t": "Aerial Patrol",
+"tipo": "EP"
+},
+{
+"a": "2001",
+"rg": "92cfccc5-4b97-4dd7-a04c-8c62a41a6c4c",
+"t": "Nauseous Vacuity",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "fba978d4-e614-48f0-8f51-410f10199980",
+"t": "Robo Alpha 2000",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "32d1c469-af88-4b10-8708-9269efd85cd8",
+"t": "Love Will Tear Us Apart",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "343c7aa9-fc1a-3ee7-9e54-85d49d4d4c84",
+"t": "Kurtz: Pharoah's Serpent",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "fa0456fc-7ad8-4ffe-b327-316aa0269ec9",
+"t": "Japanoise Action In Russia",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "f9de1ebd-dd77-43c6-b0ac-747f778af442",
+"t": "Groove Test Frequency",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "de4111b3-d38b-406c-970a-bbd798e6a863",
+"t": "Government Alpha / Prurient",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "a73f407b-634e-45d4-bdb7-6d62d9688c9b",
+"t": "Death Techno 2000",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "f92506d6-32a6-40fd-be2b-f11c93b40473",
+"t": "Cardboard Cutouts",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "f7f7ba7b-19ce-4a7a-9a1e-217fd0925065",
+"t": "The Ultra-Centrifuge / Sounds From the Void",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "3e1f4e9c-62f7-4e92-bcca-8a66f6b4cc7a",
+"t": "The Relic",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "637a4ea5-45a3-3bc3-a8f5-61f833701ddd",
+"t": "Sporadic Spectra",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "6a2cc19d-eda8-4f1a-8cd4-b053014b82c9",
+"t": "Alphaville",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "d2365654-2392-3fb5-87c5-110bd9cf4fde",
+"t": "1969-1999",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "260db9e2-7581-484c-94e8-e01ed9552a07",
+"t": "Snakes and Ladders",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "6aa6b4cc-311f-435f-8b64-b76408305dfd",
+"t": "Pulse",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "5d3e5240-c3c7-4c76-80c5-52d2dbc3dc42",
+"t": "Needle Freak",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "e12fe6d6-b077-4588-be35-dc37ca48e9f6",
+"t": "Ephemeral Warmth",
+"tipo": "Album"
+},
+{
+"a": "1997",
+"rg": "180bf683-358f-4095-8a99-b63421df54e5",
+"t": "The Garden of Eternity",
+"tipo": "Album"
+},
+{
+"a": "1996",
+"rg": "088ffbf0-4b52-4af8-a3e9-0ab54d3b426e",
+"t": "Obliteration",
+"tipo": "Album"
+},
+{
+"a": "1996",
+"rg": "807a67d2-406b-4049-ada2-ed9a6a9469fb",
+"t": "Erratic",
+"tipo": "Album"
+},
+{
+"a": "1996",
+"rg": "32cbb903-fdd3-4448-96e1-9b0e885936b1",
+"t": "Advisability Study",
+"tipo": "Album"
+},
+{
+"a": "1995",
+"rg": "a3923d10-a0d1-4613-8d56-c03f24616278",
+"t": "Funeral Procession",
+"tipo": "Album"
+},
+{
+"a": "1994",
+"rg": "b408f7bc-9964-40f1-aea7-dfd07bae2d41",
+"t": "Doze",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Government Alpha",
+"origen": {
+"pais": "JP",
+"tipo": "Person"
+}
+},
 "684875cb-f334-4979-8043-ee8ec91000b9": {
 "discografia": [
 {
@@ -300865,6 +305243,52 @@
 "inicio": "2019",
 "pais": "US",
 "tipo": "Group"
+}
+},
+"69002da5-2270-4fc8-856c-18681938edc6": {
+"discografia": [
+{
+"a": "2026",
+"rg": "3cef91ab-b70e-4fd8-b1d7-333cfd9268c1",
+"t": "Cosmic Crypt",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Lizzord",
+"origen": {
+"ciudad": "Rheinland-Pfalz",
+"inicio": "2022",
+"pais": "DE",
+"tipo": "Group"
+}
+},
+"69072b3a-07c5-4d79-a0b2-180b2a931260": {
+"discografia": [
+{
+"a": "2026",
+"rg": "54b67be0-38d7-4ebb-892b-82352187654d",
+"t": "hendle",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "0b780306-03cb-46c0-bc44-de3067848abe",
+"t": "So Dangerous",
+"tipo": "EP"
+},
+{
+"a": "2005",
+"rg": "256e56ab-4f17-468a-8356-e760220ab5fc",
+"t": "For The Ladies",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Trials",
+"origen": {
+"pais": "AU",
+"tipo": "Person"
 }
 },
 "69158f97-4c07-4c4e-baf8-4e4ab1ed666e": {
@@ -307430,6 +311854,40 @@
 "inicio": "1984",
 "pais": "CA",
 "tipo": "Person"
+}
+},
+"6ac56032-253b-46f2-bc03-4f2ee5b8c7ee": {
+"discografia": [
+{
+"a": "2026",
+"rg": "b0e214d2-f74a-45f0-986a-79351f459b87",
+"t": "B.B. Brave",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "ff7ba65c-2bbe-4fe0-97ad-2592d4597cfe",
+"t": "Cosmic Creature Capture",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "4d82b7f9-f09d-4f46-9fda-7b560b45a8b8",
+"t": "Silver Ashes Line The Lane",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "fffbc462-1c9e-4bd5-960a-275135e0afe8",
+"t": "Shine On Me",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Honshu Wolves",
+"origen": {
+"pais": "CH",
+"tipo": "Group"
 }
 },
 "6acb932e-840d-47ac-8e0d-725ad8a6e52c": {
@@ -316353,6 +320811,58 @@
 "tipo": "Person"
 }
 },
+"6d442335-091e-4c8b-8684-aeddf9f45fbc": {
+"discografia": [
+{
+"a": "2026",
+"rg": "48131bab-a770-44fc-80f3-4ce6e642d7f3",
+"t": "Hundred Days",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "40092d19-f752-40bf-9cde-ccc5e9fd3f15",
+"t": "computersea.exe",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "29fec4ef-1f8f-4002-b9a8-22d08bf45ebf",
+"t": "Maybe We're Not So Different",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "74a8d7a7-f2a0-47c9-9739-3f65d65e58c1",
+"t": "You'll Be Okay, I Promise",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "b4419b89-1ac2-4ab3-9915-5b9d2004d6b2",
+"t": "Lonely Streets",
+"tipo": "EP"
+},
+{
+"a": "2017",
+"rg": "fff8fdf4-6d2a-4a9a-a2a0-aa970cb47a26",
+"t": "Hold It Together",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "a614a21b-aebb-4510-b822-4d6cc0aa9049",
+"t": "Lonely Streets",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "w u s o 命",
+"origen": {
+"pais": "CA",
+"tipo": "Person"
+}
+},
 "6d48c314-f342-455a-8c1b-84b631747ca5": {
 "discografia": [
 {
@@ -319488,6 +323998,64 @@
 "tipo": "Person"
 }
 },
+"6ea2fc76-e075-40e7-b459-f5cc95dc5062": {
+"discografia": [
+{
+"a": "2027",
+"rg": "0b21efba-3988-4e71-b69f-63ddcb2c5d85",
+"t": "Nightclub & Thrill (Vol.1)",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "5207f7e3-4e1e-44d4-bb6d-096b786ee8ad",
+"t": "Never Quite Right",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "0dc87da7-2528-4c06-9fc3-9c78b8adf8c7",
+"t": "F.Society",
+"tipo": "EP"
+},
+{
+"a": "2018",
+"rg": "b223a060-b1f2-4850-9b50-5d49f2206213",
+"t": "Revolution Dance",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "a38d49b5-fc43-4c37-920c-c68cb7d3d449",
+"t": "Opera of Death",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "733f534c-4df3-4435-91a2-6a0dd605f788",
+"t": "Shrimps 2.0",
+"tipo": "EP"
+},
+{
+"a": "2016",
+"rg": "ae825a63-bc41-4724-a67b-66278f0c33f9",
+"t": "Free Stuff",
+"tipo": "EP"
+},
+{
+"a": "2015",
+"rg": "64e258b2-2f29-45a3-99f4-10fbdd9146c3",
+"t": "Shrimps",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Antibody",
+"origen": {
+"pais": "DE",
+"tipo": "Person"
+}
+},
 "6ea62ebc-6372-4850-bb37-e21f0e7e7f14": {
 "discografia": [
 {
@@ -322476,6 +327044,123 @@
 "tipo": "Group"
 }
 },
+"6fc10cdb-04ce-412c-993f-fea0f4e6b95f": {
+"discografia": [
+{
+"a": "2027",
+"rg": "fee07afa-50ea-4f4a-962b-26766ce54a6d",
+"t": "Darling",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "7b1b6380-d703-459a-b869-9b01007bf194",
+"sec": [
+"Soundtrack"
+],
+"t": "Wicker: Original Motion Picture Soundtrack",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "a2fbd0d4-e608-4834-a42d-8a0d581db7ca",
+"sec": [
+"Soundtrack"
+],
+"t": "Tuesday: Original Soundtrack",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "1f6919c4-7152-4146-86d2-2291cc346318",
+"sec": [
+"Soundtrack"
+],
+"t": "The End We Start From",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "5c34a00b-3636-4c58-bf7e-dd6e6e0017d4",
+"t": "Nuc",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "16f635c1-712a-4408-8cc8-7a36250a6177",
+"t": "Bumps Per Minute: 18 Studies for Dodgems",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "53a48591-25bb-44dd-b7fb-097205bf9cf9",
+"t": "Songs for the M8",
+"tipo": "EP"
+},
+{
+"a": "2019",
+"rg": "28f55bb7-1924-4d33-9e76-c83707905e67",
+"t": "FIBS",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "f806771f-dbec-40a4-80b9-5af785bc4e29",
+"sec": [
+"Live"
+],
+"t": "Five Telegrams (live at BBC Proms)",
+"tipo": "EP"
+},
+{
+"a": "2018",
+"rg": "5d4dd0ee-97dd-41a2-9514-6f002a8d16cc",
+"sec": [
+"Soundtrack"
+],
+"t": "Eighth Grade (Original Motion Picture Soundtrack)",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "d628e082-5846-4c6c-a45a-1302ea3d5350",
+"t": "Anno: Four Seasons",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "e7e92228-f312-456a-810d-7f713135eb1a",
+"t": "Varmints",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "bf81697b-bc6a-445a-b37c-d119faff1ebc",
+"t": "Jet Black Raider",
+"tipo": "EP"
+},
+{
+"a": "2012",
+"rg": "0bd1fe2a-4d7d-4bbe-a831-68c800ffdf35",
+"t": "Black Prince Fury",
+"tipo": "EP"
+},
+{
+"a": "2011",
+"rg": "60cbc291-db58-4ea6-b7b0-0061f71207f0",
+"t": "Acoustic Extracts",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Anna Meredith",
+"origen": {
+"ciudad": "London",
+"inicio": "1978",
+"pais": "GB",
+"tipo": "Person"
+}
+},
 "6fc4883d-5002-4e55-bf4b-77bca6400f72": {
 "discografia": [
 {
@@ -324304,6 +328989,22 @@
 "origen": {
 "pais": "US",
 "tipo": "Person"
+}
+},
+"705b701a-6c7a-40bc-9f6c-41c7d3a8d4f9": {
+"discografia": [
+{
+"a": "2026",
+"rg": "240c6b05-fda5-4283-9732-dd1975ff6254",
+"t": "420,000 BCE (The Final Hour)",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Downstem",
+"origen": {
+"pais": "US",
+"tipo": "Group"
 }
 },
 "7062af1b-b491-40a2-9d82-77dd63a33dcb": {
@@ -326268,6 +330969,34 @@
 "tipo": "Group"
 }
 },
+"71cb9609-4fcb-4da7-aa22-709e0738fb19": {
+"discografia": [
+{
+"a": "2026",
+"rg": "0e0e5505-a2c2-4a0f-b3df-75e24108135d",
+"t": "Elusive Power",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "21c3a372-3907-43e3-a1e2-b947d88c518c",
+"t": "Supra Memoriam",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "c7a9ca20-36c0-4aa8-8c6f-953035c8056a",
+"t": "Overvoltage",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Brooddark",
+"origen": {
+"pais": "BY",
+"tipo": "Person"
+}
+},
 "71d759ae-5666-4519-be5a-0cbd3660c743": {
 "discografia": [
 {
@@ -326840,6 +331569,22 @@
 "ciudad": "Toronto",
 "inicio": "1954",
 "pais": "CA",
+"tipo": "Person"
+}
+},
+"720337c8-7c5d-4478-a3a6-754a15a32c3b": {
+"discografia": [
+{
+"a": "2026",
+"rg": "5a186698-b1bf-42f2-9c07-892a46edef90",
+"t": "Lore",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "IVES",
+"origen": {
+"pais": "US",
 "tipo": "Person"
 }
 },
@@ -342436,6 +347181,206 @@
 "tipo": "Group"
 }
 },
+"76a8c491-722d-4d0d-a14e-3c426f5c79b4": {
+"discografia": [
+{
+"a": "2026",
+"rg": "7ad9eb22-1b49-47fe-8187-9d3d123d6136",
+"t": "Replokalsinspelningar 20",
+"tipo": "EP"
+},
+{
+"a": "2026",
+"rg": "5c2b74cd-d45e-4783-8412-84781cd83cf3",
+"t": "Dundrande delirium, Vol 3",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "581872a0-bf7f-4fe5-a9ef-7a7487969c00",
+"t": "Tidslinjer",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "5e29f59c-6b4c-42e1-ac40-ffd94fb53ac3",
+"t": "Replokalsinspelningar 19",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "daf14ce3-fbf2-4be6-af3f-8f00ca391972",
+"t": "Replokalsinspelningar 18",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "fd857f2d-82dc-4577-bfab-246596e47724",
+"sec": [
+"Live"
+],
+"t": "Live 20231209",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "bff64fc5-a302-4c95-bfcf-729316992aa6",
+"sec": [
+"Compilation"
+],
+"t": "Exposition 2022-2025",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "aa8d39be-6a85-4e30-b891-c0c8ded8c111",
+"t": "Replokalsinspelningar 17",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "6e2d025c-20c0-491b-98a7-872e3558581b",
+"t": "Replokalsinspelningar 16",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "3b5f6b2c-7a5b-4fbb-8542-912927818075",
+"sec": [
+"Live"
+],
+"t": "Live 20241206",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "7412a794-d6a2-4155-80f4-db5b6a425761",
+"sec": [
+"Live"
+],
+"t": "Live 20240413",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "ded128d4-c51d-4df7-8198-0e32b9b7b8c4",
+"sec": [
+"Live"
+],
+"t": "Live 20240127",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "333158dc-76b9-4c6b-9b58-ca30849ccb91",
+"t": "Dundrande delirium, vol 2",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "5fd48bda-b269-48a9-947f-8509e2a7ad81",
+"t": "Replokalsinspelningar 15",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "f5a029d2-a43b-4e0c-9560-e1dbc792252b",
+"t": "Replokalsinspelningar 13",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "377713f5-fd22-46b7-bb45-8f88b1372bf8",
+"t": "Replokalsinspelningar 12",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "4298ed82-13f4-4134-a8f2-32b34e15b1a6",
+"t": "Replokalsinspelningar 11",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "0ed55bb4-66e5-4ec6-aa63-877dcd06b15e",
+"t": "En introduktion",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "9ffa2fdb-2fc2-445a-ae60-073af34401a4",
+"t": "Replokalsinspelningar 9",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "e0402d8c-14ef-4dca-83ec-a4d90d9f85e8",
+"t": "Replokalsinspelningar 8",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "9d9f354a-4723-46f7-8f10-adbe0913e1f7",
+"t": "Replokalsinspelningar 7",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "a878d1a2-5b87-4659-a9fa-c5c680bcd126",
+"t": "Replokalsinspelningar 6",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "5a8d75ca-185a-47a1-b490-518b9b9b7cdb",
+"t": "Replokalsinspelningar 5",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "48f66957-b6b8-42df-82f1-1cf3a8166e82",
+"t": "Replokalsinspelningar 4",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "57c208e0-f0eb-4106-9068-51b6218bc7b8",
+"t": "Replokalsinspelningar 3",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "fe960c2f-0e2d-4cda-9de7-472e27fb63a5",
+"t": "Replokalsinspelningar 2",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "8dca3ed8-dc7e-4486-b115-33cfb6a178b0",
+"t": "Replokalsinspelningar 10",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "24228df4-34b4-46b0-8225-1369718705e5",
+"t": "Replokalsinspelningar 1",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "6f45d5ca-ef24-4ccb-889d-c9f3e292abd1",
+"t": "Dundrande delirium",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "rum 8",
+"origen": {
+"inicio": "2022",
+"pais": "SE",
+"tipo": "Group"
+}
+},
 "76ae9cf3-74a8-42f6-b56b-ab1ddacfab20": {
 "discografia": [
 {
@@ -342838,6 +347783,22 @@
 "inicio": "1978",
 "pais": "GB",
 "tipo": "Group"
+}
+},
+"76b57132-feb6-437b-8e12-85337104d090": {
+"discografia": [
+{
+"a": "2026",
+"rg": "c1d4cd48-aaf9-44db-8d10-0ee2a0a9d11d",
+"t": "longform",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Roxanne Harris",
+"origen": {
+"pais": "US",
+"tipo": "Person"
 }
 },
 "76b59205-930a-4bef-8d42-45feca87e49f": {
@@ -349725,6 +354686,22 @@
 "ciudad": "Esens",
 "inicio": "2005",
 "pais": "DE",
+"tipo": "Group"
+}
+},
+"78e9e054-69a1-4bb8-93e2-ef43d12df2aa": {
+"discografia": [
+{
+"a": "2026",
+"rg": "c5f12d75-d37e-4b7c-97f2-04cde51269e1",
+"t": "Subaltern Obsequy",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "At First Light",
+"origen": {
+"pais": "XW",
 "tipo": "Group"
 }
 },
@@ -362940,6 +367917,28 @@
 "tipo": "Person"
 }
 },
+"7d189720-4db3-48a0-88e2-9a2a7c2763ce": {
+"discografia": [
+{
+"a": "2026",
+"rg": "59ebde31-6e9c-4769-aaf7-2ecbbaf4e1c2",
+"t": "The Boiled Sorceress",
+"tipo": "EP"
+},
+{
+"a": "2026",
+"rg": "4336c831-3dbd-418c-a1eb-14a043c98d5e",
+"t": "Dead Constellations Reflecting in Black Oceans",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Salt Divination",
+"origen": {
+"pais": "US",
+"tipo": "Group"
+}
+},
 "7d209631-ccb8-4a87-8516-64abe4c22dba": {
 "discografia": [
 {
@@ -367117,6 +372116,22 @@
 "tipo": "Person"
 }
 },
+"7e9a8d77-4d24-4ad9-9bad-493bd82940ef": {
+"discografia": [
+{
+"a": "2026",
+"rg": "23fbdfab-06ed-41dd-91e1-9fb79b44b82b",
+"t": "Whose Bourn No Traveler Returns",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Skyrunner 🜚",
+"origen": {
+"pais": "CA",
+"tipo": "Person"
+}
+},
 "7e9bd05a-117f-4cce-87bc-e011527a8b18": {
 "discografia": [
 {
@@ -369831,6 +374846,22 @@
 "tipo": "Group"
 }
 },
+"7f75d884-2c4b-490c-b731-c3547c5ba660": {
+"discografia": [
+{
+"a": "2026",
+"rg": "40b1424e-3cf7-47fe-a947-eb5e9373056e",
+"t": "Floating Bloaters",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Cavity Search",
+"origen": {
+"pais": "US",
+"tipo": "Person"
+}
+},
 "7f76ddd0-fd30-470b-918e-9fd816d98291": {
 "discografia": [
 {
@@ -371461,6 +376492,100 @@
 "nombre": "Randy Lee Riviere",
 "origen": {
 "pais": "US",
+"tipo": "Person"
+}
+},
+"802d5ac3-7b62-473d-a5ca-4e587540b290": {
+"discografia": [
+{
+"a": "2026",
+"rg": "0c284c57-aeeb-4eda-96b0-87ce2f0aa558",
+"t": "FORLORN ANIMA",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "6478ce14-75e5-4608-9bde-d4e140a61698",
+"t": "Deprived of Senses",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "a824a7b7-2c38-4949-975a-df8978feba38",
+"t": "Slipstream Havoc OST",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "f7e103d6-3ab0-4263-b832-06ff4875aac8",
+"t": "Mediatic Void",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "68fcbd9e-b842-4d3a-b84d-6e0c39dddafe",
+"t": "BAXTINOPLES EP",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "af41923d-750c-4c77-be62-30b96ab01c5e",
+"t": "黒体放射",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "ff8ee40e-7bd7-463f-802d-f5968859f734",
+"t": "量子の夢",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "01dd740a-99dd-4801-b4b4-ed726a929ea4",
+"t": "超越時間",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "2da3360d-a62d-4482-9614-03e7b8f1b903",
+"t": "目的論的解釋",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "c69e01f8-a64a-4265-a4ca-ed607c04e967",
+"t": "Scorpio Dreams",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "b8ed0889-cdc9-45df-8c00-26954a0c8901",
+"t": "Grand Torino🏁 (OST by Quantum Dreams)",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "b9dfc515-199d-4fe6-a6a6-3d5beee2d35c",
+"t": "ERA III",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "76becafa-8f94-4080-a1bf-4a03eb6daa45",
+"t": "Badlands FM",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "fbc05e9f-9cc6-4990-8c29-995841e48255",
+"t": "1̶9",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Quantum Dreams",
+"origen": {
+"pais": "DE",
 "tipo": "Person"
 }
 },
@@ -379152,6 +384277,44 @@
 "tipo": "Person"
 }
 },
+"82efd5f0-d661-44ec-8f5a-3121ce6ae7bd": {
+"discografia": [
+{
+"a": "2026",
+"rg": "5a908644-8658-4102-aa99-46dd1f77d384",
+"t": "Symphony of Waste",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "687471df-a071-4aa8-af32-7c3f8406dbf1",
+"sec": [
+"Live"
+],
+"t": "The 750-kilogram snake of destruction fatberg",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "3752b3fc-96a5-4743-a58e-79490fd2e0af",
+"t": "Fatbergs",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "56dbebaf-6e18-43a2-8a4b-0d3df2db2d39",
+"t": "Upcycling",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Rubbish Music",
+"origen": {
+"inicio": "2022",
+"pais": "GB",
+"tipo": "Group"
+}
+},
 "82f65a06-11c8-44aa-b08e-a415cbfdd027": {
 "discografia": [
 {
@@ -381433,6 +386596,41 @@
 "inicio": "1999",
 "pais": "US",
 "tipo": "Person"
+}
+},
+"8376f452-0d9c-4b5f-a7dc-e0cca942bc0f": {
+"discografia": [
+{
+"a": "2026",
+"rg": "8841e43f-aa4b-43e3-804d-2d535ef572ad",
+"t": "(dis)harmony",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "db2a75d4-8af5-4e8f-a019-02bb84fae6e2",
+"t": "Saviour / Enslaver",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "4582425d-0626-4c37-b214-6f28e39cfab6",
+"t": "Cursed With Malevolence",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "51179bfa-efab-48b5-8338-9a06b24b2081",
+"t": "Engineered Frailty",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Deliquesce",
+"origen": {
+"inicio": "2019",
+"pais": "AU",
+"tipo": "Group"
 }
 },
 "8380c489-fae4-4a0c-afa4-7c63bc2d2a82": {
@@ -388074,6 +393272,59 @@
 "fecha_discografia": "2026-12-07",
 "nombre": "Timson AOR",
 "origen": {}
+},
+"863dd609-c532-4663-be8c-c00bd6b2a378": {
+"discografia": [
+{
+"a": "2027",
+"rg": "0ae3acf4-ba02-4ba3-b2fc-2c0061abbdcb",
+"t": "If I'm Alive Now, Then I Was Dead",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "9d2cbf62-522d-4e44-9459-d43c4a9e6093",
+"t": "Piano Versions",
+"tipo": "EP"
+},
+{
+"a": "2020",
+"rg": "f34eee77-2159-4c75-9246-bc5588a3152b",
+"t": "Hot Slick",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "cd7a365f-e737-41b7-b6ae-2e577e02e749",
+"t": "Bad Thing",
+"tipo": "EP"
+},
+{
+"a": "2015",
+"rg": "bc5f7793-4219-48fc-81a4-cd4a9675364e",
+"t": "Wild Nights",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "aabf34c0-ed97-43fa-9894-76f05d8c275d",
+"t": "Girls Like Us",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "040f1729-70dc-4bac-ab95-f981a6afea3c",
+"t": "LuvU4Lyf",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "PINS",
+"origen": {
+"ciudad": "Manchester",
+"pais": "GB",
+"tipo": "Group"
+}
 },
 "864aa861-e22a-4187-8baa-2ef0c215bc0a": {
 "discografia": [
@@ -400473,6 +405724,23 @@
 "tipo": "Person"
 }
 },
+"8a9dbd8b-bfb6-43f8-ac08-e438f8fc45c9": {
+"discografia": [
+{
+"a": "2027",
+"rg": "45f1dbc3-55b8-42ef-9a95-9f5f5ed23f36",
+"t": "Lowave",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Lowave",
+"origen": {
+"inicio": "2004",
+"pais": "IT",
+"tipo": "Group"
+}
+},
 "8aa5b65a-5b3c-4029-92bf-47a544356934": {
 "discografia": [
 {
@@ -403116,6 +408384,642 @@
 "origen": {
 "ciudad": "Glasgow",
 "tipo": "Group"
+}
+},
+"8b7a121c-5b50-4912-ab4c-e49a631a2db0": {
+"discografia": [
+{
+"a": "2026",
+"rg": "1b413258-b6e4-4182-b46a-d8d7a17d70b2",
+"t": "Mount Analogue",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "5036c44e-864b-4b25-9a85-c0995b82507e",
+"t": "Buck Jam Tonic - Tokyo mixed",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "4c10bb69-e87b-44da-a790-b3bb39428fe7",
+"t": "Buck Jam Tonic - NY mixed",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "a24124e2-e8b6-4e82-9dad-96996c5362a2",
+"t": "Sanctum",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "726d6ad2-ccbd-45f1-84e9-9ad1c8f861b2",
+"t": "Memoria",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "aa5ba0c6-5ec7-44d8-b724-1de96f85444c",
+"t": "Breath versus Beats",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "f4ba219e-adb9-42aa-98c3-a1abac62422f",
+"t": "Black Terrain",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "4fe5ae9b-c028-4f44-a8e3-31797c394ed6",
+"t": "The Cleansing",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "85798e12-cdb5-4dd0-93c1-c9bf8e5b2f68",
+"t": "Nammu",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "3e034fdb-3c6e-496d-b59d-c553af787eb3",
+"t": "Sacred Ceremonies",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "fdbfb16f-947e-4db5-a566-d7eadb9d24d8",
+"t": "Incidents",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "85f392d5-5acd-466f-baf3-ebf002fa8fdd",
+"t": "Essay in Light",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "6496c3d0-e3e4-4aaf-8d51-0b4dfe607b82",
+"t": "The Acid Lands",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "77fc7f5e-1107-4b10-bc56-f656b8a6a217",
+"t": "On Common Ground",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "2af94a00-2c68-4c41-a3c1-362b2313ecb7",
+"t": "Kauai - The Arch of Heaven",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "685250fe-b36d-46e5-995d-6668a9e03b95",
+"t": "Against Empire",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "5af2074f-051a-4d17-ae8a-de95d109997c",
+"t": "The Drawing Center",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "c1fbaa50-a994-45eb-813a-742918c9b558",
+"t": "Smoke + Glass",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "418a6f40-78d3-4e2c-b367-44c16526ef44",
+"t": "Realm of Spells",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "e7c5e487-409a-485c-9f1e-bb8cf921963d",
+"t": "Outland 1",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "8457d262-ef1e-45ca-b0ff-ec07a8013050",
+"t": "Myth - Dreams Of The World",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "b0d96abd-bdf0-4d30-a116-03b92813462a",
+"t": "Caravan To The Stars",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "e1122480-8e6b-466c-b272-02f3d100f8d1",
+"t": "Nowstalgia",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "84173b2d-3b66-46bd-bd7f-44e655cd1966",
+"t": "Mudang Rock 巫堂樂",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "8512ea81-a891-4670-a28b-1f6f46dff9a0",
+"t": "Inaugural Sound Clash (For The 2 Americas)",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "96ef0e99-413b-46e6-b75e-f6f58911cc2e",
+"t": "The Stone",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "902faaf0-f04b-417a-9282-9e0687efcca7",
+"t": "Tagnawwit - Holy Black Gnawa Trance",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "d89c63f9-4c4d-40d4-a2ab-542d7fb8ff42",
+"t": "Risurrezione - Dubopera",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "4b536d54-6be6-4225-bf99-f0eb352db7c4",
+"t": "Azonic Halo",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "a58e2027-fe31-4485-99a6-bb6d6239aca0",
+"t": "After Such Knowledge, What Forgiveness?",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "0bb02e7d-5db7-4871-8a0e-dc056fbd9f05",
+"t": "Sopko - Laswell - Pridgen",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "d03d8506-a2eb-4779-afeb-e1b230769edc",
+"t": "In Dub",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "b7192a81-fb7d-4869-9b35-b8643792a9cd",
+"t": "The Process",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "4244b32b-2065-42c5-aef3-bf70802af433",
+"t": "The Dream Membrane",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "ba430d77-2652-4a55-8ac8-7a4b777ed866",
+"t": "Space/Time • Redemption",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "98d43ce7-65bb-4923-90ab-eb3915f1f1f5",
+"t": "Túwaqachi (The Fourth World)",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "c35d8ffa-8c1f-4fa0-8000-95035b9398d1",
+"t": "Means of Deliverance",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "ee7a266f-c50c-4cdc-ba01-bf8221510e8d",
+"t": "Near Nadir",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "80914bbf-0e9b-45f5-bdab-7067d3cfd4d6",
+"t": "Dub of the Passover",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "2e748e9f-8b3c-4b49-a5d7-3dd10429028b",
+"t": "Blixt",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "e3a3ec75-43e8-36fe-9ed7-9a110474f5a6",
+"t": "Invisible Design II",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "1873add3-136d-4195-afe2-063d7148d7a6",
+"t": "No Matter",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "7f426e15-45b4-3a3a-89af-4581b918c1e5",
+"t": "Lodge",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "0e933813-0a65-45bd-a3d1-6add2a20d944",
+"t": "Kasbah Rockers",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "27651ad5-ba9c-4119-a70e-89ef91d8c8a8",
+"t": "In Praise of Shadows",
+"tipo": "Album"
+},
+{
+"a": "2007",
+"rg": "0f3811ac-ebf1-4799-a92b-ad2d248a2e88",
+"sec": [
+"Compilation"
+],
+"t": "Low Life / Last Exit",
+"tipo": "Album"
+},
+{
+"a": "2007",
+"rg": "46b273c0-8cca-40c3-b7f3-7f576a875e57",
+"t": "Live At the Bowery Poetry Project 11/07/04",
+"tipo": "Album"
+},
+{
+"a": "2006",
+"rg": "52bd8c59-756f-3982-a5b4-627197bf5359",
+"t": "Roots Tonic Meets Bill Laswell",
+"tipo": "Album"
+},
+{
+"a": "2006",
+"rg": "21097ae9-32d9-3e45-a192-3b21f7e06c44",
+"t": "Episome",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "49886c57-ff80-3945-a726-1ff172f7df79",
+"t": "The Stone: Issue One",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "c7819f4d-f94a-3f6e-a3b1-029ac43efc96",
+"t": "Version 2 Version: A Dub Transmission",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "b4987010-21a0-3f0a-85bd-b69c493860f2",
+"t": "Massafat",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "53792835-258d-3026-b1cf-cb5f6865619c",
+"t": "Brutal Calling",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "c66673f8-e93e-3c6c-a6bc-8bda732fa18d",
+"t": "Aftermathematics Instrumental: Rhythm and Recurrence",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "73e36b9a-d556-40fb-bc68-91bada794553",
+"t": "A Navel City / No One Is There",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "b228e6e9-70b1-35a4-99b0-f7b26e2236e2",
+"t": "Soup",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "25b67f6c-c895-3869-ba3a-930c075367b7",
+"sec": [
+"Compilation"
+],
+"t": "ROIR Dub Sessions",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "6e8b73b8-5b17-32ef-8e0b-b3b7458bf231",
+"sec": [
+"Compilation"
+],
+"t": "Final Oscillations",
+"tipo": "Album"
+},
+{
+"a": "2002",
+"rg": "204d3729-ff86-3ac9-87a0-119955f9b603",
+"sec": [
+"Compilation"
+],
+"t": "The Evolution of The Dark Side of the Moog",
+"tipo": "Album"
+},
+{
+"a": "2002",
+"rg": "d709e462-5730-36d7-accd-5e0a8ed2135a",
+"t": "Life Space Death",
+"tipo": "Album"
+},
+{
+"a": "2002",
+"rg": "dedd2d83-e416-3628-82ef-ae349c211c5d",
+"t": "Book of Exit: Dub Chamber 4",
+"tipo": "Album"
+},
+{
+"a": "2001",
+"rg": "cd85e549-f283-39e0-83c0-d0a3472fd74b",
+"t": "Radioaxiom: A Dub Transmission",
+"tipo": "Album"
+},
+{
+"a": "2001",
+"rg": "9b6bb62c-3045-3213-990e-014d922b634b",
+"t": "Points of Order",
+"tipo": "Album"
+},
+{
+"a": "2001",
+"rg": "6317f028-00c2-3c0f-9974-ca3657262e45",
+"sec": [
+"Compilation"
+],
+"t": "Filmtracks 2000",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "9a247829-9e0d-43f5-b9bb-bc6999c2d30b",
+"t": "Outland 3",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "058190ee-d270-3eed-8242-334ae77b4960",
+"t": "Lo. Def Pressure",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "9d594148-b626-34f6-bfef-a3d6439a84a1",
+"t": "Dub Chamber 3",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "0f0a70a4-381e-3651-bfe7-2e20b13865c4",
+"t": "Invisible Design",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "201a009a-2072-3734-9f35-85b1d0f2458b",
+"t": "Imaginary Cuba",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "f06248fd-c00d-347a-a686-4850a3488498",
+"t": "Havana Mood",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "ded4f704-7d72-35aa-93ae-dc6e378d4113",
+"t": "Hashisheen: The End of Law",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "d9a8f460-e31b-3b32-9010-b08e0de20112",
+"t": "Charged",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "b183233d-94d4-38f4-b6ed-d574624638a2",
+"t": "The Dark Side of the Moog VII",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "d54c771a-ed76-391e-a7d0-63ed2975460c",
+"t": "Permutation",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "c413198c-3228-3120-83bd-9a029bf3ff70",
+"t": "Oscillations 2",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "821d8d68-5493-32e4-ac87-8823ac5ae99d",
+"t": "Meridiem",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "34a2904f-8a79-393d-8416-cfcc738f876e",
+"t": "Jazzonia",
+"tipo": "Album"
+},
+{
+"a": "1997",
+"rg": "b91d4ef9-dcd8-31f5-b75d-2110e6b4b8e6",
+"t": "The Dark Side of the Moog VI",
+"tipo": "Album"
+},
+{
+"a": "1997",
+"rg": "a64eafa2-7096-3bac-b4ed-37a94adbe064",
+"t": "Sacred System: Chapter Two",
+"tipo": "Album"
+},
+{
+"a": "1997",
+"rg": "324a5c73-fc15-3ca9-a981-ad3074b91725",
+"t": "Dub Meltdown",
+"tipo": "Album"
+},
+{
+"a": "1997",
+"rg": "b077aecf-0994-3504-826d-d8e9030c1039",
+"t": "City of Light",
+"tipo": "Album"
+},
+{
+"a": "1996",
+"rg": "549a85cf-086a-3d50-a92b-5a8fc54ec41e",
+"t": "The Dark Side of the Moog V",
+"tipo": "Album"
+},
+{
+"a": "1996",
+"rg": "4ae0ec42-009c-31c0-a34f-6720f0d18a2d",
+"t": "The Dark Side of the Moog IV",
+"tipo": "Album"
+},
+{
+"a": "1996",
+"rg": "8a5357c7-e0e8-3604-a4be-230a9bfee80c",
+"t": "Sacred System Chapter One: Book of Entrance",
+"tipo": "Album"
+},
+{
+"a": "1996",
+"rg": "0eb2f73c-bf1b-3502-8bc8-d2a35c5be127",
+"t": "Oscillations",
+"tipo": "Album"
+},
+{
+"a": "1996",
+"rg": "849b8163-da3c-33a1-8103-d958c033191a",
+"t": "Interpieces Organization",
+"tipo": "Album"
+},
+{
+"a": "1996",
+"rg": "fb550ff4-f9bd-3c9b-bed1-f0f5ca4a77c8",
+"sec": [
+"Compilation"
+],
+"t": "Ambient Compendium",
+"tipo": "Album"
+},
+{
+"a": "1995",
+"rg": "41777aba-2f0a-3e82-b9ee-90fa7e2c37a2",
+"t": "Web",
+"tipo": "Album"
+},
+{
+"a": "1995",
+"rg": "980d035d-ea85-37b9-baf8-86e54c96a037",
+"t": "Subsonic 2: Bass Terror",
+"tipo": "Album"
+},
+{
+"a": "1995",
+"rg": "77895b91-856f-3ffe-89fb-126faf149c5d",
+"t": "Somnific Flux",
+"tipo": "Album"
+},
+{
+"a": "1995",
+"rg": "69fd08ef-4c3f-3efd-8f83-bb11736747fd",
+"t": "Silent Recoil: Dub System One",
+"tipo": "Album"
+},
+{
+"a": "1994",
+"rg": "a2047004-45de-3389-87f0-074ece9628be",
+"t": "Visitation",
+"tipo": "Album"
+},
+{
+"a": "1994",
+"rg": "fade32e0-84d5-3ec2-86a5-dbee345c830c",
+"t": "Outer Dark",
+"tipo": "Album"
+},
+{
+"a": "1994",
+"rg": "d259ac77-ea19-3af1-91f1-c1f37c9a65ac",
+"t": "Lost in the Translation",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "5d16f471-1c29-3c8e-8f62-10c68f587923",
+"sec": [
+"Compilation"
+],
+"t": "Deconstruction: The Celluloid Recordings",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "8a08c5c9-e532-312b-afd2-5e99ea99b646",
+"t": "Asian Games",
+"tipo": "Album"
+},
+{
+"a": "1988",
+"rg": "5828b843-a054-3f53-a6be-720f07fe7a74",
+"t": "Hear No Evil",
+"tipo": "Album"
+},
+{
+"a": "1987",
+"rg": "c5fc4c9e-f343-3202-8463-f3963679a0ff",
+"t": "Low Life",
+"tipo": "Album"
+},
+{
+"a": "1984",
+"rg": "9f63c114-977d-4f3b-8f98-bd1d336fb866",
+"sec": [
+"Compilation"
+],
+"t": "Bill Laswell Material and Friends",
+"tipo": "Album"
+},
+{
+"a": "1983",
+"rg": "d8f03d5d-b5f3-3cf7-ab17-c08149acc658",
+"t": "Baselines",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Bill Laswell",
+"origen": {
+"ciudad": "Salem",
+"inicio": "1955",
+"pais": "US",
+"tipo": "Person"
 }
 },
 "8b8018cb-6a4e-4695-bc31-0ebee8be41f3": {
@@ -423099,6 +429003,49 @@
 "tipo": "Person"
 }
 },
+"921cf705-79d5-420b-bfc3-1f8d3f05ce00": {
+"discografia": [
+{
+"a": "2026",
+"rg": "c4e5a80e-6a49-4adc-a18a-ef55961663f7",
+"sec": [
+"Live"
+],
+"t": "Live on Tour",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "de5c41cd-6fc7-4270-8c16-4a8f36fd02aa",
+"t": "Like a Damn Dog",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "00e10274-ce28-4603-b745-711eb3cc4ffa",
+"t": "The Living End",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "e961ad3a-41ce-4ffb-b615-e3eabb51b908",
+"t": "Half Way Home",
+"tipo": "EP"
+},
+{
+"a": "2019",
+"rg": "c201d8d5-ebc0-45be-930e-d36b1c09fb77",
+"t": "So You’re Mad About the Cups",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Sarah and the Sundays",
+"origen": {
+"pais": "US",
+"tipo": "Group"
+}
+},
 "921e6603-320c-4dde-8611-3049332d2b61": {
 "discografia": [
 {
@@ -430297,6 +436244,42 @@
 "tipo": "Group"
 }
 },
+"958001d1-8b71-47cd-9df1-6a7c9fff468d": {
+"discografia": [
+{
+"a": "2026",
+"rg": "9d272463-edda-43a5-bcbb-58780f4677dc",
+"t": "When Your Mind Goes",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "f74dae75-9e82-44fd-b28a-b00ab44a252f",
+"t": "Unlawful Assembly",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "d6d58a93-306b-46d1-b1fc-e24d09adce5d",
+"t": "Someone, Sometime, Somewhere",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "249e1e70-e020-4abb-a438-6413060d164c",
+"t": "Living in America",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Imposters",
+"origen": {
+"ciudad": "Mount Pleasant",
+"inicio": "2015",
+"pais": "US",
+"tipo": "Group"
+}
+},
 "9582e62a-8d11-4424-b44c-37d182a45eda": {
 "discografia": [
 {
@@ -432144,6 +438127,196 @@
 "nombre": "Wythersake",
 "origen": {
 "pais": "US"
+}
+},
+"960afc67-9c21-46dd-9c7f-ff2b509e3150": {
+"discografia": [
+{
+"a": "2025",
+"rg": "7755d479-2ccd-4ff7-8835-1de7d0a58a2f",
+"sec": [
+"DJ-mix"
+],
+"t": "XXX for 30",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "9b6f5937-d031-47c9-9767-cfa9d4975f0d",
+"t": "Stardust",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "97f81612-5d23-4954-99a3-5d1bd795a271",
+"t": "SCARING THE HOES: DLC PACK",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "6bb871f4-08ec-4a70-9fb3-c1c2b481e090",
+"t": "SCARING THE HOES",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "6d016b33-9434-4aad-ae31-ec24ad13c845",
+"t": "Quaranta",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "b0f30e65-966b-49be-92e6-547adda88643",
+"t": "uknowhatimsayin¿",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "9f399355-2459-48a0-b836-b15f41b35672",
+"t": "Twitch",
+"tipo": "EP"
+},
+{
+"a": "2018",
+"rg": "89131111-be30-4b8e-9acb-3ae8b888fae2",
+"t": "Friday Night Dance Party",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "88f4f8e5-ee88-4050-84ad-cf73f7c2b19a",
+"t": "Atrocity Exhibition",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "4f5f3096-d4ad-4bde-b99e-7f776788819e",
+"t": "Old",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "699a30a5-5dc8-4de8-944f-473ba741f081",
+"t": "The OD EP",
+"tipo": "EP"
+},
+{
+"a": "2012",
+"rg": "63c5dc77-e5bf-493f-905c-62c02a1b2b47",
+"t": "Blueberry (Remixes)",
+"tipo": "EP"
+},
+{
+"a": "2011",
+"rg": "bb024a53-89a1-4c57-b17c-88f1a127eb32",
+"sec": [
+"Mixtape/Street"
+],
+"t": "XXX",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "29ac4e05-cd11-418b-8dfd-447599c6f76a",
+"t": "Black and Brown!",
+"tipo": "EP"
+},
+{
+"a": "2010",
+"rg": "19b23221-db6c-4d18-a4ff-a525ad687fe9",
+"sec": [
+"Compilation",
+"Mixtape/Street"
+],
+"t": "The Hybrid: Cutting Room Floor",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "18025686-fe67-44f0-bb46-14afe0f60eae",
+"t": "The Hybrid",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "cbc8656f-135d-4fa4-9b3f-9dcb931352ac",
+"sec": [
+"Mixtape/Street"
+],
+"t": "It’s a Art",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "69054bf3-177b-4bc2-8687-6a1b5898dd3f",
+"sec": [
+"Mixtape/Street"
+],
+"t": "Hawaiian Snow",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "76b9f16d-6a42-4985-b69c-eef9b49cfb7f",
+"sec": [
+"Mixtape/Street"
+],
+"t": "Detroit State of Mind 4",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "edff0b0a-ac6f-4247-89c7-6d1958967c4b",
+"sec": [
+"Mixtape/Street"
+],
+"t": "Browntown",
+"tipo": "EP"
+},
+{
+"a": "2009",
+"rg": "c0ccd2a7-44f8-4d7a-a858-e6c9f659cc44",
+"sec": [
+"Mixtape/Street"
+],
+"t": "Detroit State of Mind 3",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "145790b1-f531-49a4-b992-45e94150eaa5",
+"sec": [
+"Mixtape/Street"
+],
+"t": "Hot Soup",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "c120f5a7-069c-4eef-b411-1b4318d05386",
+"sec": [
+"Mixtape/Street"
+],
+"t": "Detroit State of Mind 2",
+"tipo": "Album"
+},
+{
+"a": "2007",
+"rg": "3997b240-b52b-46af-acef-3bad148a8fc2",
+"sec": [
+"Mixtape/Street"
+],
+"t": "Detroit State of Mind",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Danny Brown",
+"origen": {
+"ciudad": "Detroit",
+"inicio": "1981",
+"pais": "US",
+"tipo": "Person"
 }
 },
 "960e1d45-5408-47e6-ac0c-f3e558818e07": {
@@ -455357,6 +461530,65 @@
 "tipo": "Person"
 }
 },
+"9ec6b10a-d844-4f81-9556-6e362ce24d21": {
+"discografia": [
+{
+"a": "2026",
+"rg": "8393e4d2-550f-4ce7-9258-f298facdd50c",
+"t": "Collapsing Empires",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "30fca4d7-34aa-4c03-a838-3cee0f4452bf",
+"t": "All My Friends Are Leaving",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "91d4b499-dbc0-4c27-acef-da9b65bd0f0d",
+"t": "Future of Illusion",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "461c1436-cf93-433a-afc3-4f943f7bdd3b",
+"t": "Auras",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "823be924-4671-42e4-8a51-2c0348d47e2d",
+"t": "DEAFCULT",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "DEAFCULT",
+"origen": {
+"ciudad": "Brisbane",
+"inicio": "2015",
+"pais": "AU",
+"tipo": "Group"
+}
+},
+"9ecb0372-f443-4a1a-ae5e-fe1886750432": {
+"discografia": [
+{
+"a": "2026",
+"rg": "4795f36b-c507-455b-9b9c-21ac8175ed85",
+"t": "Au Bout Du Monde",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Pontrouge",
+"origen": {
+"ciudad": "Waterford",
+"inicio": "1975",
+"tipo": "Person"
+}
+},
 "9ece08c4-048a-4e5f-9c43-9cf16d580db2": {
 "discografia": [
 {
@@ -463610,6 +469842,295 @@
 "nombre": "The Cousins Project",
 "origen": {
 "tipo": "Group"
+}
+},
+"a0e8a1b1-5f8f-475a-a253-17415c17d0ff": {
+"discografia": [
+{
+"rg": "ed4cf5ec-0be9-44a1-ad33-c751fcbb8e1a",
+"sec": [
+"Compilation"
+],
+"t": "i’m so sorry i couldn’t fix or take your pain away",
+"tipo": "Album"
+},
+{
+"rg": "b0c5f001-213d-4af3-91de-03a44bbfbc69",
+"t": "Your Shoes Are Untied",
+"tipo": "EP"
+},
+{
+"rg": "c1904539-d308-4772-9fe6-1dc9eeaef6a1",
+"sec": [
+"Compilation",
+"Remix"
+],
+"t": "Most Dope Scratchbacks",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "6f13b98c-df80-44fc-ac20-f60227669d45",
+"sec": [
+"Live"
+],
+"t": "The Divine Feminine Live",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "5fbe631d-2ed9-46ea-b31f-ef3f6a1d346a",
+"t": "The Divine Feminine (10th Anniversary)",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "771eab0a-6755-4c8c-a0ed-65906dd8519a",
+"sec": [
+"Demo"
+],
+"t": "Maclib (demos)",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "0051f703-0bf2-479c-8757-0e6d48bb2df4",
+"t": "Maclib",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "c69d75b0-a5dc-45c8-96ab-8ce2f3a5bc3a",
+"t": "GO:OD AM (10th Anniversary)",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "2b5d4fad-a70b-4d3f-b70f-34fadb0dedc5",
+"t": "Watching Movies With the Sound Off (10th Anniversary)",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "d53fd7c1-7648-4eb3-9f9d-e2b000c197e9",
+"sec": [
+"Live"
+],
+"t": "NPR Music Tiny Desk Concert",
+"tipo": "EP"
+},
+{
+"a": "2021",
+"rg": "5473ce45-a721-424a-a91e-9dfc2a04c245",
+"sec": [
+"Mixtape/Street"
+],
+"t": "Through My Mystifying Mind",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "1a19e11b-106c-45fc-8452-387216ed18f7",
+"t": "Circles",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "7f67df00-5741-41d0-a791-67089c09bfcb",
+"t": "Balloonerism",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "2b42b94a-24fa-4af8-9a09-07385343c011",
+"sec": [
+"Compilation"
+],
+"t": "Infinity",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "8bddc517-1322-40a9-b33b-c65248b52b54",
+"t": "Swimming",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "be55ffec-5312-4275-ab1f-d6504b19bd61",
+"t": "The Divine Feminine",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "613aa3fc-2e22-4996-b48e-e7cdcfe507a6",
+"t": "GO:OD AM",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "460ba1c5-f8b6-42eb-b477-9b84c9e08db6",
+"sec": [
+"Mixtape/Street"
+],
+"t": "Chill Out",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "46a8dfa0-bb9d-4a62-a0c7-8539c3557f9b",
+"sec": [
+"Mixtape/Street"
+],
+"t": "Faces",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "33fd53a3-8b99-4d94-8d47-3f6f2cc0a881",
+"t": "Attorneys EP",
+"tipo": "EP"
+},
+{
+"a": "2013",
+"rg": "dab91701-347d-43ef-a7d6-8935c8c2e6f7",
+"t": "Watching Movies With the Sound Off",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "ae025704-0135-46aa-a49a-307db4c2416a",
+"sec": [
+"Live"
+],
+"t": "Live from London",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "58c08f66-debf-4974-a989-49aed11941cf",
+"sec": [
+"Live"
+],
+"t": "Live From Space",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "eb4cfa8a-f9d2-445e-9e00-ed4ca0357d6d",
+"sec": [
+"Mixtape/Street"
+],
+"t": "Macadelic",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "5174a5c7-13e5-48b7-8491-fd16558f26ee",
+"sec": [
+"Mixtape/Street"
+],
+"t": "Stockton & Malone",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "abe6d794-4da5-4c6f-aab3-58ddfec29d27",
+"t": "On and On and Beyond",
+"tipo": "EP"
+},
+{
+"a": "2011",
+"rg": "477173a8-f2df-4eba-a5e9-bd0c103e6d0e",
+"sec": [
+"Mixtape/Street"
+],
+"t": "Mac & Yellow",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "914c8223-a365-4ab3-8b2e-9d2b9b92d9c8",
+"sec": [
+"Compilation"
+],
+"t": "I Love Life, Thank You",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "f03de256-a23e-46ae-b575-5a3b5b898a89",
+"t": "Blue Slide Park",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "5e283a0f-4d20-46f7-8661-1d50a77653b1",
+"sec": [
+"Mixtape/Street"
+],
+"t": "Black Friday",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "3d99e9d2-f498-48d8-b406-9290ff20b8bb",
+"t": "Best Day Ever Era",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "5b349aac-8a65-4527-ad19-96e58b6f6714",
+"sec": [
+"Mixtape/Street"
+],
+"t": "Best Day Ever",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "7e13653e-685e-48d3-ab11-c4adfc4db608",
+"sec": [
+"Mixtape/Street"
+],
+"t": "K.I.D.S.",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "c7c83caf-fb03-406c-bd02-c6316015ac03",
+"sec": [
+"Mixtape/Street"
+],
+"t": "The Jukebox: Prelude to Class Clown",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "6783cd41-e6af-4ff5-b339-1367537dd48d",
+"sec": [
+"Mixtape/Street"
+],
+"t": "The High Life",
+"tipo": "Album"
+},
+{
+"a": "2007",
+"rg": "1cff6545-41ed-4d49-8798-1c16b2dcfed5",
+"sec": [
+"Mixtape/Street"
+],
+"t": "But My Mackin’ Ain’t Easy",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Mac Miller",
+"origen": {
+"ciudad": "Pittsburgh",
+"inicio": "1992",
+"pais": "US",
+"tipo": "Person"
 }
 },
 "a0f138cc-928c-4017-825b-c2fe29c07fb3": {
@@ -476834,6 +483355,318 @@
 "tipo": "Person"
 }
 },
+"a5bc5b4e-c839-4d94-84bd-839c0dad27b8": {
+"discografia": [
+{
+"a": "2026",
+"rg": "3e8eef9f-2b4e-405c-b62e-74f6227eb2c5",
+"t": "Winter Boogie",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "74845a57-c31d-4412-b3e9-7bf441c40b0a",
+"t": "Main Lines/1967",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "926739de-2bee-4178-b614-0a993e6d9ead",
+"t": "Free Flow",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "6bf981a7-7483-4925-8a27-9288c25821a1",
+"t": "Kairos",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "fa2e515a-1d35-444e-b8dc-93da1829ebcd",
+"t": "Four Hands Piano Pieces",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "16a5dd61-782e-4a9b-810a-d5e047943130",
+"t": "Versuch der Rekonstruktion einer vergangenen Zeit / II",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "3b885436-4f28-48ce-8dc1-86e3bc277206",
+"t": "Slow Pieces for Aki",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "4af022a6-8856-4bb6-b49a-5e18c69486fe",
+"t": "Liminal Field",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "6302ab10-33dd-493c-bf8f-6d22bd0ed399",
+"sec": [
+"Live"
+],
+"t": "Fifty Years After...",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "5f7d49b4-9dcf-4ac4-8087-253dad9ba771",
+"t": "So Far",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "39ae54bf-66dc-4cdf-ab60-c08fcf29b14f",
+"t": "Live At Café Amores",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "f381f353-ed4d-4493-b270-97021dbdb787",
+"t": "Globe Unity - 50 Years",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "3402f94a-e537-4226-b656-d4d3f3dd5e57",
+"t": "Schraubenlieder",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "edfc0c04-071b-4cba-bd5a-1f14f59495ac",
+"t": "Abstract Window",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "7e19bbcb-496f-4146-9174-9e63ba514910",
+"t": "... Über Ursache und Wirkung der Meinungsverschiedenheiten beim Turmbau zu Babel",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "fd1698ff-e129-457f-ae01-3618bcd282c8",
+"sec": [
+"Live"
+],
+"t": "Live at Spielraum: Trio / Quartet / Sextet",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "f3de511c-c9a6-4f68-9bc1-b0f510467877",
+"t": "So Long, Eric! Homage to Eric Dolphy",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "cbff1bb1-9a71-45a1-8aea-22276b530bf6",
+"sec": [
+"Live"
+],
+"t": "Monk's Mood",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "0c23159d-ec53-4654-b7b3-5eb316b05fb0",
+"sec": [
+"Live"
+],
+"t": "50 Jahre Jazz Fest Berlin",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "d4f1ba2f-66d6-4a28-a5cc-7be52eb6c5cb",
+"t": "Red Dhal Sextet",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "0a0a8b78-e8ef-4dd4-a280-59fe3cd5ca5c",
+"t": "Kitchen Orchestra with Alexander Von Schlippenbach",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "8d28beaa-d345-41d9-a07b-ea384f6ae4a9",
+"t": "Schlippenbach Plays Monk",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "96fef99b-dd45-4e8d-9cd5-23669390c000",
+"t": "Blue Hawk",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "61581dc5-fd59-49eb-90f2-2cd430311654",
+"t": "Fingerprints",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "8403cebc-0574-4290-bd86-10730b0a0715",
+"t": "Iron Wedding",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "b89ec39a-2cbb-4170-bec0-e5ab5e5f0e1a",
+"sec": [
+"Live"
+],
+"t": "Blackheath",
+"tipo": "Album"
+},
+{
+"a": "2007",
+"rg": "935f9229-3bf0-43b2-b29c-2df8b1dc3408",
+"sec": [
+"Live"
+],
+"t": "Free Zone Appleby 2006",
+"tipo": "Album"
+},
+{
+"a": "2007",
+"rg": "5872f821-8cfe-47bb-aaa8-2734393ae44a",
+"t": "Dedalus",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "35053674-dca8-412e-a97a-14826fa683b5",
+"t": "Vesuvius",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "bfc0b6bf-d6ad-4ae1-af30-f1abd40e0ba7",
+"t": "Twelve Tone Tales Vol. 2",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "e740b2aa-7f7f-474d-8f47-cb2c8e91d8b1",
+"t": "Twelve Tone Tales Vol. 1",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "9edb5f3c-a8c0-3b1f-9aac-5e555d75a0ca",
+"t": "Monk’s Casino",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "a23f4a93-b845-4888-9674-e85509292ca6",
+"t": "Lok 03",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "f1460d2b-dd6d-4e11-9621-a9e1ac25b341",
+"sec": [
+"Live"
+],
+"t": "America 2003",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "893c41d3-4a8f-4957-b352-122cc52d52a2",
+"t": "Broomriding",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "b64d0611-bade-4d10-99fd-6694397a7eeb",
+"t": "Digger's Harvest",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "dec71361-3f14-4021-81a2-18548c61f054",
+"t": "Tangens",
+"tipo": "Album"
+},
+{
+"a": "1997",
+"rg": "3ea3737c-5d61-4cca-811b-a5a1554f135c",
+"t": "Schlippenbach Plays Monk",
+"tipo": "Album"
+},
+{
+"a": "1995",
+"rg": "0e4b55a7-45a7-4355-987b-702aa757cb8b",
+"sec": [
+"Live"
+],
+"t": "Piano Duets - Live in Berlin, 93/94",
+"tipo": "Album"
+},
+{
+"a": "1994",
+"rg": "9c201ff5-b15f-4db8-9085-d62fbf0c346a",
+"t": "The Morlocks and Other Pieces",
+"tipo": "Album"
+},
+{
+"a": "1990",
+"rg": "7db7e434-3290-45ae-a8ec-4a3920d31972",
+"t": "Smoke",
+"tipo": "Album"
+},
+{
+"a": "1985",
+"rg": "0599580a-286b-44e4-bb60-34b806e12124",
+"t": "Stranger Than Love",
+"tipo": "Album"
+},
+{
+"a": "1980",
+"rg": "14ac3050-60a6-4a48-b9ee-7d7444803efa",
+"t": "Idylle und Katastrophen",
+"tipo": "Album"
+},
+{
+"a": "1972",
+"rg": "32ee6589-c294-3610-9c3c-c9b027b45e10",
+"t": "The Living Music",
+"tipo": "Album"
+},
+{
+"a": "1972",
+"rg": "3deeba34-6f12-4432-bc7c-122ee8d80d97",
+"t": "Payan",
+"tipo": "Album"
+},
+{
+"a": "1967",
+"rg": "6e5df02d-7792-4e54-a2b1-0df383e41a35",
+"t": "Globe Unity",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Alexander von Schlippenbach",
+"origen": {
+"ciudad": "Berlin",
+"inicio": "1938",
+"pais": "DE",
+"tipo": "Person"
+}
+},
 "a5be1b7c-1eb7-4565-96a3-48d0bfe51a38": {
 "discografia": [
 {
@@ -477796,6 +484629,27 @@
 "tipo": "Group"
 }
 },
+"a619f8fa-e5ec-4f40-b1d4-b609430ae7c9": {
+"discografia": [
+{
+"a": "2026",
+"rg": "d3d771da-ce9f-4b07-adee-d3fb2d998ce3",
+"t": "B o o t i n g . d r e a m O S // b a r d o // f a c t o r y _ r e s e t",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "e475656e-5c88-4414-88eb-354b748dcb4d",
+"t": "Tune out the world",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "ＤｒｉｆｔＷａｖｅ 丂ㄒ卂ㄒ丨匚",
+"origen": {
+"pais": "US"
+}
+},
 "a62e299b-4707-4ff5-ad53-d80b2b03319d": {
 "discografia": [
 {
@@ -477867,6 +484721,315 @@
 "origen": {
 "ciudad": "Chattanooga",
 "inicio": "1993",
+"pais": "US",
+"tipo": "Person"
+}
+},
+"a633ebb5-b81a-400f-b5df-0e625ea81fe9": {
+"discografia": [
+{
+"a": "2026",
+"rg": "451fcfe8-4509-46ac-b3f3-022543fc69b6",
+"t": "The Final Boss",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "b88274ab-2be8-40d8-98fe-ccc7daabd9cd",
+"t": "Otis",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "1287d001-3a88-4ab1-af76-cb1237c01675",
+"t": "You Can’t Kill God With Bullets",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "b6a6fdfd-6614-4168-91dc-c868f1c1f363",
+"t": "Slant Face Killah",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "e7edb961-ba4f-4754-b8a0-13e4f5918326",
+"t": "Chaos Is My Ladder 2",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "cfb9f41e-8c9b-4e75-8f0a-5d7cd4f623cb",
+"sec": [
+"Mixtape/Street"
+],
+"t": "A Night for the Champions",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "0e69c3d1-a228-4a34-922d-c8a1aab18328",
+"t": "WON’T HE DO IT",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "f88db197-6a66-4549-b553-54d2754461a5",
+"t": "The Ghronic: Speshal Machinery",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "c1843b34-e651-4d47-ae94-a28a9fff0982",
+"t": "Speshal Machinery",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "a6ee3afd-df44-4f6c-a9e3-8d8bf2223b5a",
+"t": "Sacred Price (Side B)",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "8867662b-82aa-4172-bfc9-e23dea8d0520",
+"sec": [
+"Remix",
+"Mixtape/Street"
+],
+"t": "Sacred Price (Side A)",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "6b57ec75-91f6-4039-8c10-e01c0780a0d3",
+"t": "Palermo",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "dc4ea7ec-5e36-41a9-8424-674680cfd2ed",
+"t": "Pain Provided Profit",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "0204f27f-05fd-46ad-8398-4fc4cbc3c124",
+"sec": [
+"Mixtape/Street"
+],
+"t": "Hall & Nash 2",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "67934c4f-dbee-418e-9621-c4a90153d963",
+"t": "Conway The Machine Presents: Drumwork The Album",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "d233eef8-f007-4448-ba6c-8b23402540d7",
+"t": "Conductor Machine",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "8e4f03bd-bd07-4699-b9c6-5e52f76265ab",
+"t": "What Has Been Blessed Cannot Be Cursed",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "86cb843c-af67-469a-9020-7ad261006c16",
+"t": "Organized Grime 2",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "0dc60e70-2ab4-49ba-8612-4fc834111fd2",
+"sec": [
+"Mixtape/Street"
+],
+"t": "Greetings Earthlings",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "2d0214f4-1b85-4f28-9639-37056f0a5028",
+"t": "God Don’t Make Mistakes",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "b01af9c8-7828-4f19-a7a2-878d5ad2b35e",
+"t": "The Missing Bricks",
+"tipo": "EP"
+},
+{
+"a": "2021",
+"rg": "60eb8028-8e9e-48c9-b250-df1273aef825",
+"t": "La Maquina",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "82ebe544-4d84-4fda-b33b-0d833476661e",
+"t": "If It Bleeds It Can Be Killed",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "dff3377d-247e-4046-b139-a1dadbaf4308",
+"t": "No One Mourns the Wicked",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "23115243-7ecd-4be7-9a52-8efcc566a81b",
+"t": "LULU",
+"tipo": "EP"
+},
+{
+"a": "2020",
+"rg": "587dc586-4c61-4217-9d2c-782b8453a39c",
+"t": "From King to a GOD",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "80b5401d-f016-46f2-b6fe-fe1a6c8dae9d",
+"t": "Clean the Whole Room Out",
+"tipo": "EP"
+},
+{
+"a": "2019",
+"rg": "60cf0251-757f-4283-9ea8-b75eb0b035af",
+"t": "Look What I Became",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "bd1cb800-fba8-4779-9fb9-e88290c50d5e",
+"sec": [
+"Mixtape/Street"
+],
+"t": "Everybody Is F.O.O.D. 3",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "20d5166d-3faf-4dbb-975b-d7fd913427b1",
+"t": "Organized Grime",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "35dee13f-478a-4ce5-8ff5-47e0f12f1c0a",
+"sec": [
+"Mixtape/Street"
+],
+"t": "Everybody is Food",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "717d51f5-b238-4359-b3fa-9b8a8e0b6070",
+"t": "EIF 2 Eat What U Kill",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "80c164da-a5e5-4a08-864c-3d20333caf11",
+"t": "Death by Misadventure",
+"tipo": "EP"
+},
+{
+"a": "2018",
+"rg": "2a56ece5-9a2d-455a-afdb-4749184e6714",
+"sec": [
+"Mixtape/Street"
+],
+"t": "Blakk Tape",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "a4ec2191-f904-421f-a91d-0b02880b9bf8",
+"sec": [
+"Mixtape/Street"
+],
+"t": "Reject On Steroids",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "1e1bab09-2f65-47c6-8fef-0b53a8886f9a",
+"sec": [
+"Mixtape/Street"
+],
+"t": "More Steroids",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "92ef9449-37c0-4789-bed9-4837fd682680",
+"t": "G.O.A.T.",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "0c8d6e9e-448e-4d69-8466-05f6be3f1e4d",
+"t": "Hell Still on Earth",
+"tipo": "EP"
+},
+{
+"a": "2016",
+"rg": "b99e91ea-4901-487f-a5ee-24aa2ecad208",
+"sec": [
+"Mixtape/Street"
+],
+"t": "Hall & Nash",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "fa657ff6-37ce-44f2-ad80-413ea5a9e1a6",
+"t": "Bullet",
+"tipo": "EP"
+},
+{
+"a": "2016",
+"rg": "c145aee0-2bef-4b09-8fe2-f18f0e09e921",
+"sec": [
+"Compilation"
+],
+"t": "50 Round Drum",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "602a0e41-ac53-412a-bb8d-c94232b72f46",
+"t": "The Devil's Reject",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "9160ac92-6f46-46b5-87e9-f4534e243bb0",
+"t": "Reject 2",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "b9335cbc-6380-43b7-9d61-c3a69e1d4f12",
+"t": "Griselda Ghost",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Conway the Machine",
+"origen": {
+"inicio": "1982",
 "pais": "US",
 "tipo": "Person"
 }
@@ -478519,6 +485682,21 @@
 "inicio": "2023",
 "pais": "GB",
 "tipo": "Group"
+}
+},
+"a678e927-ddc8-425f-ab99-73a0336b71d9": {
+"discografia": [
+{
+"a": "2026",
+"rg": "3b6114cf-a9cf-4ce2-b34b-d6d47ca9c60a",
+"t": "1st",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Merzbow",
+"origen": {
+"tipo": "Person"
 }
 },
 "a67cfd12-4129-4fb6-8772-24ef77a3798f": {
@@ -482150,6 +489328,49 @@
 "tipo": "Group"
 }
 },
+"a7af845b-0f55-4900-b62c-5286e258d13d": {
+"discografia": [
+{
+"a": "2027",
+"rg": "12aeb6b2-1515-460c-a9d8-91ae8a130b27",
+"t": "I Am the Wood I Burn to Warm My Bones",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "5cbcb015-04f2-4c12-80e6-780fab3370e3",
+"t": "Requiem",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "d1fdb85e-8cfa-4231-b125-25863183ca80",
+"sec": [
+"Live"
+],
+"t": "Jadeturm Live Session 2022",
+"tipo": "EP"
+},
+{
+"a": "2020",
+"rg": "7f3a53cf-1bac-4226-9427-5b62998e1a2e",
+"t": "Have Heart, Waste Flesh",
+"tipo": "EP"
+},
+{
+"a": "2018",
+"rg": "48f8ceef-23f3-473d-8540-ea696232cfa1",
+"t": "d.é.o.m.é.",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Laudare",
+"origen": {
+"pais": "DE",
+"tipo": "Group"
+}
+},
 "a7b01341-d18b-43a2-a8f4-534d4d9bce2c": {
 "discografia": [
 {
@@ -485158,6 +492379,186 @@
 "inicio": "1952",
 "pais": "GB",
 "tipo": "Person"
+}
+},
+"a88146b9-5a2e-4865-9d07-96d6b2819878": {
+"discografia": [
+{
+"a": "2026",
+"rg": "a044ee56-f115-4c7c-9594-2bb4993ff9d9",
+"t": "7",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "6a5f87fc-37b6-432f-908d-90c4e58a7c3f",
+"t": "Louhi",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "32816c4f-f66f-4140-a830-0f366071a091",
+"sec": [
+"Live"
+],
+"t": "Live in Birmingham",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "6f7fac88-fa64-41b7-bb2c-85859f3ff779",
+"sec": [
+"Live"
+],
+"t": "Milky Way",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "ec809207-b073-45b7-a5ce-1ec9a92dbe3b",
+"sec": [
+"Live"
+],
+"t": "Circus",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "a14b298a-3179-48db-ab41-e425fd91931c",
+"t": "6 (Instrumentals)",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "5fd80d72-263b-4718-a928-7eaf9c82e4c4",
+"t": "6",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "3fd992c0-5c6e-4137-90f9-4ce167d62ce6",
+"t": "5",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "0ff1ea13-051f-4f4d-af4c-243855a18b01",
+"t": "Zero",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "45ac9b8f-979a-4281-b530-5880dbab31b2",
+"sec": [
+"Live"
+],
+"t": "Chewing Gum",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "7328cef7-8808-4b97-bd68-ac48f5f43a74",
+"t": "Circle",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "379029de-15aa-437e-bda7-05a6d7a1f845",
+"sec": [
+"Live"
+],
+"t": "Överhörn",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "f894946c-793f-47b9-9e18-2c9d58cb6860",
+"t": "6000 km/h",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "6e137719-4fcf-445c-a3d9-e2f0cd361007",
+"t": "The Black Tar Prophecies Vol 5 / Palmu",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "3d5fd04d-6eb7-4c61-97ed-9bb0c301cb6d",
+"t": "Lunar Jetman",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "b177fc02-ce1b-4971-844b-1e64e46b3223",
+"t": "Out of Darkness",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "c645b3fb-9ede-4311-b152-7b7073d169a7",
+"sec": [
+"Live"
+],
+"t": "Horn",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "7a914613-7395-4f14-8aa7-1b35db0500a9",
+"t": "Siluurikaudella",
+"tipo": "Album"
+},
+{
+"a": "2007",
+"rg": "804b2a51-57aa-3575-819a-a21d0e14e566",
+"sec": [
+"Live"
+],
+"t": "Live in Suomi Finland",
+"tipo": "Album"
+},
+{
+"a": "2006",
+"rg": "75fe0a98-37e3-37dc-bf48-7471ffcd64bf",
+"t": "#4",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "7ef68c5c-3b49-3e14-bdb3-2f9994a0d5ca",
+"t": "#3",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "429d9149-3aa6-350f-91cd-f6efa35bbac8",
+"sec": [
+"Live"
+],
+"t": "The Battle of the Axehammer",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "4d0220b3-e5b8-367c-9590-9e870f87cfd4",
+"t": "II",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "dbc9a52f-d965-3555-bb5c-7e12e9c976d8",
+"t": "#1",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Pharaoh Overlord",
+"origen": {
+"ciudad": "Pori",
+"inicio": "2000",
+"pais": "FI",
+"tipo": "Group"
 }
 },
 "a8874f32-9068-476f-ba45-2681e17c53de": {
@@ -506710,6 +514111,46 @@
 "tipo": "Group"
 }
 },
+"b0a1a810-083a-41da-9a91-ac474153bc3f": {
+"discografia": [
+{
+"a": "2026",
+"rg": "b738b48d-f4fc-43d3-8813-cd23d97c8714",
+"t": "MORE HUMAN ERROR CLUB AT KENNY'S HOUSE",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "6e6cb8f4-6e84-4593-9a35-8616de506f27",
+"t": "HUMAN ERROR CLUB AT KENNY’S HOUSE",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "2364ba12-a907-4dd1-91cd-7cf2041be87b",
+"t": "HUMAN ERROR SUB",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "677b8f22-4a6e-476c-8251-b0e100d10343",
+"t": "HUMAN ERROR CLUB DAY",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "68e950a9-cb33-4739-9c39-bc6bb6056198",
+"t": "HUMAN ERROR CLUB",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "HUMAN ERROR CLUB",
+"origen": {
+"pais": "US",
+"tipo": "Group"
+}
+},
 "b0a2210d-fa86-42b9-873b-fb793863efe0": {
 "discografia": [
 {
@@ -518635,6 +526076,39 @@
 "tipo": "Group"
 }
 },
+"b541c9cb-20d9-4fc4-afde-908c3014b763": {
+"discografia": [
+{
+"a": "2026",
+"rg": "8d607f05-506e-4030-b2ef-44a9be46b280",
+"t": "Emotion Engine",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "f2276a9d-457f-4cb4-a810-fd575df431d3",
+"t": "seasonal depression",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "7ded5017-5003-4764-9fe8-e94b119be38b",
+"t": "primetime",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "3227128f-a31b-45d8-b18d-961f8b285234",
+"t": "daytime television",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "videofashion",
+"origen": {
+"pais": "US"
+}
+},
 "b550c259-b545-43f1-b1a0-f2f8d121332a": {
 "discografia": [
 {
@@ -519837,6 +527311,64 @@
 "inicio": "2010",
 "pais": "CA",
 "tipo": "Group"
+}
+},
+"b5a672c6-4cd1-45d1-a36e-aaf8983b183b": {
+"discografia": [
+{
+"a": "2026",
+"rg": "6a233c3a-8ca0-4e3c-9aea-89515a83cd36",
+"t": "Art Block",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "74d7a984-66dc-4e4e-a67e-1acf314b9b05",
+"t": "Nightmare Fuel",
+"tipo": "EP"
+},
+{
+"a": "2021",
+"rg": "6b3aeea6-da8a-4a79-ba44-632e24f5aac6",
+"t": "Null",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "d67a2088-a509-4d62-9782-6ffa099fafb7",
+"t": "Unregimentation",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "4c046ad3-9987-46d7-84bf-b077a5ee5a3c",
+"t": "Mindcraft",
+"tipo": "EP"
+},
+{
+"a": "2013",
+"rg": "24e1a4a0-2c03-4ca5-834a-b11a58de595b",
+"t": "Reclusion",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "33948c29-bd9c-4fc4-afc6-4d3e60cf8ba8",
+"t": "Philosophy of Chaos",
+"tipo": "EP"
+},
+{
+"a": "2009",
+"rg": "f60d1925-c921-4bef-9c4d-3d19bcc873ca",
+"t": "Chaos Data",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Chaos Data",
+"origen": {
+"pais": "UA",
+"tipo": "Person"
 }
 },
 "b5a7304b-0407-43ef-889e-a8bdbf3cfecc": {
@@ -543829,6 +551361,65 @@
 "tipo": "Group"
 }
 },
+"bc8e331b-b164-461a-a9b7-709e3e4615e4": {
+"discografia": [
+{
+"a": "2026",
+"rg": "d50409bf-fcca-4aa8-8322-f61bb824fea8",
+"t": "Sensations",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "cc0a61a8-c029-4726-be3f-0db67a2cc5af",
+"t": "Visions",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "10609c70-a73c-4f5d-a251-a5f3f7faf293",
+"t": "Sunrise and Set",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "470cbf8e-b092-4647-8162-c1584b40e6b6",
+"t": "Peace and Quiet",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "ebbb3e62-afcc-4c86-8c62-514364e5dca0",
+"t": "Peace & Quiet",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "4e5e06df-1d05-43a0-8ecb-ea9b355e30ae",
+"t": "Space and Time",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "bffec826-3eee-4d8f-80a2-a26690840974",
+"t": "The Island",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "81a5de0d-7d05-4005-87a6-f2903373a0ec",
+"t": "Fame and Fortune",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Desmond Cheese",
+"origen": {
+"inicio": "2010",
+"pais": "AU",
+"tipo": "Group"
+}
+},
 "bc9cf7c3-409e-4ba7-9b4c-91b057c62371": {
 "discografia": [
 {
@@ -560962,6 +568553,22 @@
 "tipo": "Group"
 }
 },
+"c25cca96-9dc6-4429-b103-c16e04cf00dc": {
+"discografia": [
+{
+"a": "2026",
+"rg": "e6da206e-fb09-474b-b630-de950d96549b",
+"t": "Anal Chinook",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Anal Chinook",
+"origen": {
+"pais": "CA",
+"tipo": "Group"
+}
+},
 "c26ba79c-dedc-4eae-b42f-1a68ddc3c104": {
 "discografia": [
 {
@@ -567428,6 +575035,34 @@
 "nombre": "Reflection",
 "origen": {
 "pais": "GR",
+"tipo": "Group"
+}
+},
+"c4991229-a4d7-44e0-8344-e9f9cb2cca04": {
+"discografia": [
+{
+"a": "2026",
+"rg": "66e5260a-5852-47aa-adf1-ee6d7a70a6df",
+"t": "Wake Up Terrified",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "73090655-71b6-47ad-b68e-ae6c9aedd2a8",
+"t": "No Fear of Drowning",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "622e22ee-c9a1-4c28-ad52-a460ad7bc54a",
+"t": "Asleep or Insane",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Bakelit",
+"origen": {
+"pais": "SE",
 "tipo": "Group"
 }
 },
@@ -574063,6 +581698,23 @@
 "tipo": "Group"
 }
 },
+"c6a4083c-a6ee-4f4b-9b81-484476ac5377": {
+"discografia": [
+{
+"a": "2026",
+"rg": "728ee2bd-ec91-4ffd-81db-878c30669b84",
+"t": "Singin' With The Sprouts",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "The Sprouts",
+"origen": {
+"inicio": "2022",
+"pais": "AU",
+"tipo": "Group"
+}
+},
 "c6a5a49b-9885-42e6-9fb5-ccaaec05f753": {
 "discografia": [
 {
@@ -575979,6 +583631,40 @@
 "inicio": "1983",
 "pais": "US",
 "tipo": "Person"
+}
+},
+"c772c0d5-421e-4119-8719-66831012c148": {
+"discografia": [
+{
+"a": "2027",
+"rg": "e66b8b6d-8425-4e60-883f-06361369ba11",
+"t": "Greed",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "007e74cf-f04b-4a2c-b80f-dd99fee78d06",
+"t": "Better Days",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "8dbca7c6-8f9a-4a4c-82c7-3e84fe6ee78f",
+"t": "Weaponized Youth, Pt. 1",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "1af32542-7d2e-461a-b86c-4060514d082e",
+"t": "sit on my FAYCE",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "SNAYX",
+"origen": {
+"pais": "GB",
+"tipo": "Group"
 }
 },
 "c775d983-a951-469a-b2bb-b2cb939a2177": {
@@ -587101,6 +594787,618 @@
 "tipo": "Group"
 }
 },
+"cb3b8365-4b2b-41e9-9a01-25beda5137be": {
+"discografia": [
+{
+"a": "2026",
+"rg": "e93f24c2-f95a-4ef0-9aee-b8ac63f72b2b",
+"t": "Rough Melodies for Lady Neverwere",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "12ee7c6d-5106-44bb-87ed-7425b26c6ee6",
+"t": "Nebulae Archipelago",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "ab3845f1-912a-45c1-b072-470e549c8cc9",
+"t": "Memoirs from the Orange Twilight 2006–2008",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "be9779b1-72ea-4feb-85ac-ffa12ec5bd18",
+"t": "Kontynent Mu",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "ba986dfc-5d8c-465b-ab44-82d7ff0cd4e0",
+"t": "Home Recordings, Volume Two",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "0bf43194-7f3c-4e61-8cb6-ecb1f1e33eba",
+"t": "Home Recordings, Volume One",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "34bf3405-d522-4092-bd9a-542edf4e000a",
+"t": "Head",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "090bbe41-78ad-460e-83c1-a4bd7364c9b5",
+"t": "Egoid",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "e026f1eb-4256-4ee7-977d-cf5a77a25ffa",
+"t": "Concrete",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "b16710cb-ed42-42e4-a6ba-ff8da9cebfc2",
+"t": "Anti‐Gravity",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "af7656c5-b697-4924-a302-0bba17162d26",
+"t": "Adam's Themes, Vol.2: Between Jazz and Library",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "86b19705-480d-4069-b819-a147435577b8",
+"t": "Adam's Free Jazz Vol.1: Northern Window, Southern Breath",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "e7ce20ab-5e60-47f1-9571-df8437211b18",
+"t": "Adam Janicki: 2006",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "4165321b-ead2-489d-8f5f-14ea37f28872",
+"t": "Adam Janicki",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "c6970a52-3c9e-4deb-8fd9-c2d336241374",
+"t": "Adam",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "b2f2ce74-7885-4cff-80df-6cbaac6cbb30",
+"t": "Xingyi",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "7c6c6785-1f5f-4870-8959-b47027de70a2",
+"t": "Third Eye Over Poznań",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "09f72556-1c72-4174-bf21-6cbedf4097d2",
+"t": "The Poznań",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "5b3283f3-8e52-44e2-b797-3ea1ca29e322",
+"t": "The Halo and the Hex",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "bf4023c1-cc07-4534-a1dc-33cdda6fef0a",
+"t": "Synthworks",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "9b811351-4210-454f-9c71-310ea0e063a4",
+"t": "Strażnica",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "bf7a3bd4-56d3-47da-807c-649e77a785fb",
+"t": "Red Orb",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "9f147a24-676e-4403-8ae4-fbef90e7366d",
+"t": "Gramzow",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "0849cbcd-54ce-4f91-a13a-8b1f1fbdabd6",
+"t": "Electronic Works 2025",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "e84aee6a-9ad5-4dca-9ae3-dd6f49dd9cfe",
+"t": "Drogi wiatru",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "1ced7b46-e3b5-47b0-a377-d5d46d70b6c5",
+"t": "Dead Futurists",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "7198e2b5-b3d7-48eb-b8bb-e5ce058c66e0",
+"t": "Centres of the Universe",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "9b78c0b9-3698-4eb1-8b3f-828a525a2ed5",
+"t": "Beinahe Fräulein",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "cf438b37-cc31-4a59-a4bc-9363da7d231a",
+"t": "Astronauts",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "6f671c37-b136-4ad0-86be-a4d6a8132061",
+"t": "Anachronistic Futures",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "054c137f-3ecf-4fb9-b5db-61eca8018ff5",
+"t": "2nd",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "9a06981c-d310-4ec5-9d02-30aafe46ed36",
+"t": "Yellow Dimples",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "70283a9c-a72b-46b6-9bc3-ee256d3f3277",
+"t": "Spektrum",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "3857ab8a-919b-4120-aad4-5a164d1ac88d",
+"t": "Rural",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "8ecad69f-2ee4-477f-9463-e40c9f4122e4",
+"t": "Radiant Islands",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "2097a62f-7bd2-4c1c-b249-0d7c01ecce34",
+"t": "New Polish Beat, Vol. 1",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "10673f92-79a5-4c58-b41e-614e2158bc4c",
+"t": "Klanglandschaft‐Fabrik",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "60eeb0b7-7e97-4cf8-bbe4-c94714948b22",
+"t": "Analogue Angels",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "f766bbca-3f51-4ed9-8ed0-4378996263d1",
+"t": "Works for Electric Guitar",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "443f2f3d-0bb9-4dd1-9585-2b832bba7ae2",
+"t": "Via Kosmische Sessions",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "d72f51ef-b4ea-4fe9-8649-bb4ce47a8301",
+"t": "Via Kosmische",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "083b787e-72e8-40bc-9db7-86b34925fe0d",
+"t": "Son of Dorothy and Jarek",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "a61973f5-8302-4b2f-99cb-74583e1e84ec",
+"t": "Radio Oaxaca",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "b749a334-8df9-4395-bfcb-9ff55abe2e9a",
+"t": "Puls",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "d2dc3282-8736-4178-8b00-0e456a2de92c",
+"t": "Pastures",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "2c9dd99f-f7ba-485a-842f-ba059c3da4c8",
+"t": "Kunstkopf Dimensionen",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "39113f59-08a4-4219-ba8c-088d6c23946d",
+"t": "Krautyu!",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "889dc730-c985-40b3-bc9d-56595c264223",
+"t": "I Hear Tikal",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "e500b742-9970-4201-9f27-05838851f709",
+"t": "Esoterica",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "93fc95d8-9f7f-40c5-a5b8-2d91d2a24846",
+"t": "Eimi 2",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "fbfe589d-8872-47aa-8fe3-bdfc5bfc51cf",
+"t": "Double Guru",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "8e58a196-4d9d-41d2-9595-e908dd4f20ce",
+"t": "Directions",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "66dc75ac-33be-41e0-b671-10725159494c",
+"t": "Dawn Illusions",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "94c667dc-3d00-44a6-9837-8046c07d499b",
+"t": "Chemins",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "41e413ad-af56-4f09-9f08-94229a3a7e65",
+"t": "Arkadia",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "b8ea4a4c-adee-4c19-9c40-58055f6bf384",
+"t": "Alp, czyli z ducha gór",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "9823428a-f183-472d-8bfe-0e089b4e3e05",
+"t": "Adam Janicki",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "432000e1-cd97-49f5-a40f-0d98e32c9339",
+"t": "Acid Kiss",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "296c8fa5-3347-4bd2-bf2c-e07865de4fd9",
+"t": "Abyss Realization / Seltsame Antennen",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "72a3eda2-044c-4ca8-899b-0ebde81f5bfd",
+"t": "25 Years of Relative Silence",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "d3836c0d-8478-4d17-b67f-77b19b9025f0",
+"t": "Weltreisender",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "520b9954-8bf4-4832-875b-6398f8faa9d7",
+"t": "Tribalisms",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "2b6bfc56-c3a1-4602-98f0-730c92067f82",
+"t": "Słońce",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "d4b81801-58bd-485f-97d6-9376463b9ff6",
+"t": "Poems From Echo",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "65e29d5d-17e9-4df8-ab11-db9eb0a42a9d",
+"t": "Operation Pacific",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "028e1c21-3b19-471e-8596-026bb86afb9b",
+"t": "Gold",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "03d35833-2a70-4bf7-94be-de2a469da805",
+"t": "Brutalist City",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "7e733824-69fa-4c40-9ff4-f75f2de55316",
+"t": "Aldebaran",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "0872e05f-96f4-4c6a-9f87-e22d8533e37c",
+"t": "Wynalazca wieczności",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "5ad7e719-e582-4ad0-8e50-a9838b315ea0",
+"t": "Troszkę muzyki klasycznej, Jim",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "eed61c78-b6c2-4a75-8972-6723f1e4c376",
+"t": "Is von Atlantis",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "622ec79d-3596-460e-ac96-4d7dafb28a80",
+"t": "Descent of the Ganges",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "75196904-5f2b-4b3a-bf32-c6982238ebe7",
+"t": "AMJ",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "250fbf17-5d16-40ea-a876-418041b82e1a",
+"t": "Solaria",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "0c69c9b0-ee41-48e9-8211-38a61b1087af",
+"t": "Prophets of Outer Space",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "cd5cbb3b-f38b-4c20-86cd-57f67045192e",
+"t": "Kroki",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "c478f7b2-0946-4143-91fb-8f14df598a5c",
+"t": "Eimi",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "1c20bc59-9a99-4516-b4fd-3c3e7c8626c6",
+"t": "Bavarian Gypsy",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "2f91730a-6073-4083-856f-d52fa391df66",
+"t": "93‒105",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "3d541f69-80f6-44e9-a0a7-dd1bffa96e6f",
+"t": "0 Kurier: Secret of the Universe",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "0f0870e6-9be0-45eb-af49-9d4308ac9e9d",
+"t": "Tierkreis lebt und ist gesund",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "fecc198e-7788-4c54-b2c1-f280a3f4aba4",
+"t": "The Tower of Sleep Is Transmitting Again",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "0fb3ed52-a05a-4c0e-8e65-f4cdb16dfa4e",
+"t": "That Red Blaze Is the Morning",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "c033b8c6-10ab-4f39-bf06-fb31e0d9523e",
+"t": "Space Cities in the Stone Age",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "cf811202-c532-43ca-88e8-871b85cf116b",
+"t": "Songs From Red Earth",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "e9ad8ac9-94c2-42d1-8eab-7b20c9f25b64",
+"t": "Skull Dirge",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "392bd123-c06f-4336-ae50-47f676a5af35",
+"t": "Seven Sisters – First Communication",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "1cc5da01-1ef4-446d-9da3-6eb3cd5d46e5",
+"t": "Nothing Short of a Total Love",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "80832b9a-20de-4718-89c1-1f990632c0df",
+"t": "Maya Faya",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "ea43a0a7-0f7a-4ac9-9227-efd849db4e30",
+"t": "Kink Academy of Arts",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "cebe5b9c-ffdf-4554-b118-09cfcc73ef52",
+"t": "Frau Caligari",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "a3870d99-1520-4f52-921c-fb5ae106edad",
+"t": "Cherry Garden of Yuri Morozov",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "1e1ef3eb-c7cd-4de1-bc67-c77faa3eea5f",
+"t": "Casser / 1976",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "3240446f-1d9d-457b-ba23-0ea36041f6f8",
+"t": "The Parisians",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "805bf7f0-d407-4886-a714-b2dc5c7cf501",
+"t": "Paradiseward",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "8b0f1189-337f-4d65-b50a-1340d1032de6",
+"t": "Music for Now or Rather After the End of This World",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "c2d345aa-ef19-4b3b-9d9d-62cf3a4fbd60",
+"t": "Green Architecture",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "b4949248-81f3-48f5-9736-f09567eaf7fa",
+"t": "Eden / Brzask",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "33acb436-c813-4b03-a142-61a905b44084",
+"t": "Dimland",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "bd5869ae-48af-491d-8815-3cae9629ee54",
+"t": "Hall of the Menthol Chill",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Adam Majdecki‐Janicki",
+"origen": {
+"ciudad": "Poznań",
+"inicio": "1985",
+"pais": "PL",
+"tipo": "Person"
+}
+},
 "cb4540df-71cb-4b54-9956-ee9e8bb191fd": {
 "discografia": [
 {
@@ -592719,6 +601017,83 @@
 "tipo": "Group"
 }
 },
+"cd5a1637-d504-45f9-893a-0128b89d14bd": {
+"discografia": [
+{
+"a": "2027",
+"rg": "89be1c45-94bd-47a7-b887-1c02be9289ef",
+"t": "Intriguer/Tenderness",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "c2757bd1-50e8-4c6f-9dcd-4190b18419ff",
+"t": "Covers II",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "da90f92d-c1ce-4187-8a85-923aee2a0c06",
+"t": "A Firmer Hand",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "3d190f93-4b29-4e57-88e6-2e6abcc97061",
+"t": "Angel Numbers",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "298d2ed1-2467-4bf5-b354-8d4436bb3c96",
+"t": "Covers - EP",
+"tipo": "EP"
+},
+{
+"a": "2021",
+"rg": "76cc5c54-dd15-4c2b-a696-f0c27f608f78",
+"t": "Heavy Elevator",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "cb443107-4a37-4587-90e8-b5bebe3ba984",
+"t": "Laziest River",
+"tipo": "EP"
+},
+{
+"a": "2018",
+"rg": "f1c11ca3-73bf-4fdd-b0bd-cdadac8d87cb",
+"t": "From Zero to One",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "a0447d6f-826a-4b4d-8f8d-bdc52cc73534",
+"t": "Mull",
+"tipo": "EP"
+},
+{
+"a": "2014",
+"rg": "d4c77f7c-dbb7-414c-92f1-d44b40d71a68",
+"t": "Aznavour",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "b7b3bc54-4ca0-4df7-8bbd-fd086a6ff493",
+"t": "Moon Out West",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Hamish Hawk",
+"origen": {
+"inicio": "1991",
+"pais": "GB",
+"tipo": "Person"
+}
+},
 "cd5dd8dc-6ab4-4329-a89e-d990b63b6048": {
 "discografia": [
 {
@@ -594062,6 +602437,84 @@
 "ciudad": "Ghent",
 "inicio": "2020",
 "pais": "BE",
+"tipo": "Group"
+}
+},
+"cda335e0-3580-4b0b-8670-74a9c258199c": {
+"discografia": [
+{
+"a": "2026",
+"rg": "31fa4ba2-bee2-4eef-bf96-3656da14ca6c",
+"t": "The Dark And Narrow",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "f6f4022f-6982-4850-97b0-646d92fb27fc",
+"t": "Cannibals of Unaka",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "e671b902-f2d5-44d3-8b2a-6fcbbd2b3669",
+"t": "Prayer Meeting",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "1f0be11c-2a54-4cb7-80b5-4517de7701a9",
+"t": "The Grand Astoria X US Christmas",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "6eca488e-fec7-41a8-9748-df5da7efc010",
+"t": "The Valley Path",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "b441dca0-71c7-4528-a43b-983e50b25a97",
+"t": "Run Thick in the Night",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "5d01fff3-ab07-400d-ba02-31027f5a9c0b",
+"t": "Hawkwind Triad",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "0b056413-1f88-3bed-b17d-abecc54914ae",
+"t": "Eat the Low Dogs",
+"tipo": "Album"
+},
+{
+"a": "2007",
+"rg": "bcb2c2ac-7932-3fdd-b53d-6e349c79790f",
+"t": "U.S. Christmas",
+"tipo": "EP"
+},
+{
+"a": "2006",
+"rg": "ae6c9773-ab95-3228-8fda-4bc81a4786f6",
+"t": "Salt the Wound",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "7c8130a3-85cd-4061-963c-5ab3431d7ffa",
+"t": "Bad Heart Bull",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "U.S. Christmas",
+"origen": {
+"ciudad": "Marion",
+"inicio": "2002",
+"pais": "US",
 "tipo": "Group"
 }
 },
@@ -597284,6 +605737,615 @@
 "inicio": "2018",
 "pais": "FR",
 "tipo": "Group"
+}
+},
+"cefc02ab-5d9b-4e88-b889-7c7d4611e0e5": {
+"discografia": [
+{
+"a": "2026",
+"rg": "86cd1d3d-ec1e-4ae4-812c-e94be3c62763",
+"t": "Something Tells Me",
+"tipo": "EP"
+},
+{
+"a": "2026",
+"rg": "f4da7adc-1c52-4ee5-af95-55a3bfe82259",
+"t": "O k , P l a y a",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "18f1f9c9-35d7-482b-bd95-dd2c7a7fad9a",
+"t": "Lostronica : The Essential District Lost Electronica Tracks",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "63af7f16-73b1-4b66-9a06-41dbf641025a",
+"t": "It's Going Okay",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "e8200903-61ab-45b1-8f4c-6da3de6d4e3d",
+"t": "C l o s e T o T o u c h",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "5f001259-a181-46f7-95d5-93258fcd8616",
+"t": "B e a c h s i d e A c t i o n (Extended Album)",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "8bc2d2f9-a6da-46cc-8edc-edb749262252",
+"t": "B e K i n d R e w i n d",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "7aa60332-d41c-4b78-a107-ee250c123d06",
+"t": "Vintage Hitachi Vibes",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "5635cb8b-044d-4d8c-bf8f-dd541283baf1",
+"t": "Vacay Decay",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "d7a575e1-cfa3-4001-91a2-a799937f599d",
+"t": "V e l v e t V e n t u r e",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "076ff589-9b56-4dfc-b1a9-200a8f79ce1d",
+"t": "To Satisfy",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "85ecdea2-3534-4219-b10a-403ff537eaea",
+"t": "The Record Mishaps Vol.1",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "18b254a1-876d-427b-9b2c-20eb8289e7d2",
+"t": "The Record Mishaps #2",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "14d39592-588c-4c35-92a0-2ffa39805403",
+"t": "The Mismatched Batch of '25",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "61c17eaf-a982-4e80-97c9-3a73febb596a",
+"t": "T h r o t t l e (Extended Album)",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "a1c4ce1c-8e72-4f3e-afcd-a3a82aeebef3",
+"t": "T h r o t t l e (Alternative Version)",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "ac76421e-dd3e-4c3f-b729-2da1f3a6640d",
+"t": "Sounds of the Wicked",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "ae9d3c5e-2592-4441-919e-460cd41208b9",
+"t": "Ridge City Funk",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "7ebaea6a-1a6b-4a06-8d53-4ac3f37894ed",
+"t": "P a l a c e I n t r i g u e",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "10c79ed5-8a9a-4b3e-a86b-c7880cc434b9",
+"t": "On the Tobacco Trail",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "5d4f22e3-7ecf-452c-a5be-174b6594fc20",
+"t": "On My Mind",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "d52f4678-5d0a-43f8-b64d-1afd9aff929f",
+"t": "O u t s i d e L o o k i n g I n",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "5ab13aed-9db2-4673-bc0c-2f14db3177cc",
+"t": "Nostalgia Shopping",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "e02f44c0-a1e0-4473-bf70-737ec667f25d",
+"t": "Night Life: The Complete Collection",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "7456f0d8-301d-4e61-8585-fe498a17fa2e",
+"t": "Missing in Action",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "0d85b3a1-5f91-4e46-9cf1-49fe3c9cafad",
+"t": "MPCwave",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "1e34b607-3107-4c14-8c78-f853062fa495",
+"t": "M i n d s c a p e S u p r e m e",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "570737f2-3be7-41fd-a415-c7820f3c8546",
+"t": "Lofi to Be Inspired By",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "4ede3bfb-5eb4-4301-b350-ade77474413b",
+"t": "Jazz Joints #2",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "54a743fd-5005-4ecb-96ec-47f3fdce9078",
+"t": "It's Going",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "0892f2b3-c995-4cb0-bff9-bba228c9b047",
+"t": "Inter-Continental Spectacle",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "52a7fa58-2cf9-45a5-90b8-a54a8f1d2ea5",
+"t": "I Can Only Imagine",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "239dee8f-bea0-4d85-aca4-fbef27a17359",
+"t": "Huh?",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "23f5db8a-5a16-457c-bde5-c1af0a8808e2",
+"t": "G a m e N i g h t",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "c1416e0b-44ad-4503-9d16-16a93c19e576",
+"t": "Finally Made It (To the Jazz Bar)",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "a34f2041-514e-435d-b25f-c4e44332eb2c",
+"t": "F u l l F l a v o r",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "accd926e-66d8-4dc5-84f8-37f56f5c4f38",
+"t": "F F // F M",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "abc6e1e2-b2b7-4fdf-83d4-a9c6da4bcb06",
+"t": "Everything Looks Okay",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "de7ddb49-cf90-4bff-adf4-9e9dac9ec105",
+"t": "Digging the Classics",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "6904a28a-58d5-4754-9602-0e03d7bcdb05",
+"t": "Dial - Up Trip",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "56760e2f-ab94-4bbc-96f9-e0f5b9196eca",
+"t": "Desktop Wave #3",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "d87bfd3c-b735-44f2-9569-d15d02072e36",
+"t": "Desktop Wave #2",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "89995f5e-a516-482a-92bb-8fbb1bb55709",
+"t": "D e e p S p a c e E x p l o r a t i o n",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "1015f2d8-38c7-4d12-b03f-a9d768bd27cf",
+"t": "D e a d N e t w o r k",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "b40b415f-5298-4e24-9419-280ade6d0379",
+"t": "D e a d N e t w o r k",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "88af0105-763e-45ae-b4a7-c74c6b01f564",
+"t": "D a r k n e s s",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "60a15f8e-10a7-4cf3-a504-6541fbb07a76",
+"t": "Cyber Space Horizons",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "471283ef-b5f0-47f3-816b-4834fe8cde36",
+"t": "Club '85 (Extended Album)",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "f1fe5f42-6e04-4998-b322-e1b65ea3f7bd",
+"t": "Cinematic Angles",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "0639590d-5f67-4e0f-a5e7-c20c3991ae5a",
+"t": "Centre Stage",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "80df1cfb-d564-45b2-81de-d03d32782d11",
+"t": "Cayuga Funk",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "711a1884-cc10-41b8-842a-b0ef36ff740a",
+"t": "C o l d C o p y",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "e61ca2c0-9128-42c4-b9cd-869601d05455",
+"t": "Beats for the Big Smoke",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "04f01c43-609a-49ba-8a95-192430bdb1a6",
+"t": "Beats From DL's Vault (Complete)",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "3587a4f0-b1e7-4e72-b2d3-b67fb0c1582c",
+"t": "B i g B r o t h e r 's E y e",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "d39051a1-9180-4e1c-9519-34dd46a6182f",
+"t": "An Amalgamation of Winterized Beats",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "3b8996d7-5e0f-4e68-b598-4470efff2023",
+"t": "Adverse Effects",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "dcc6e3a4-db7e-496e-8d78-29c90681413f",
+"t": "They Call Me D̶i̶s̶t̶r̶i̶c̶t̶ ̶L̶o̶s̶t̶",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "ef4b5576-7568-419c-933f-f53a9c378359",
+"t": "The Mismatched Batch of '24",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "bec771cd-fd61-4e21-a3ba-a193b863a50c",
+"t": "Tales of the Starving Beat-Maker",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "270ba973-9a8c-4f16-bc69-4d2f75e56ca5",
+"t": "Some Cold Leftovers I Suppose",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "d6cfe4f6-4a20-4b89-a767-9ec6cd2ca847",
+"t": "Signals",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "07abb6a6-2f7e-4c54-9880-6c7313036c0d",
+"t": "Shroom-Fu",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "6d25547a-6d7e-4c56-98ea-cf0e20de6c25",
+"t": "Set tha Mood",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "7a98a213-2703-4384-94a4-b3febae0b57b",
+"t": "R a s t e r L o v e r",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "3eb487e0-89f9-4587-83da-c6cb560988e7",
+"t": "No Foundations",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "a6cc1fc7-bfbf-46c7-97f2-95f367ddbb4a",
+"t": "Night Life: The Afterparty",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "42aaa8d7-217a-45ef-b28a-03f16ace57f4",
+"t": "Night Life Vol 2",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "b2241f4f-4566-4e34-8139-cc2f3e8046fe",
+"t": "Night Life Vol # 1",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "201a3559-12e8-47f9-9a4e-31cf8a2e51fb",
+"t": "Neo-Strata Borough Beats",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "4347f567-b95b-42aa-83b2-d1d5654cfbde",
+"t": "Mixed Mediums Prt.2",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "39758139-2627-4c3e-8716-f698c89e2ff4",
+"t": "Mixed Mediums",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "e7ebda9c-a756-4fdf-aa63-02ae270346a5",
+"t": "Lady Nocturno",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "134ca6bf-1981-424d-b12c-0772d79e8463",
+"t": "Jazz Joints",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "96928637-ddf8-49b6-bc67-2aff7efee55f",
+"t": "It's a Long Shot",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "b62b551a-4cad-4769-8b6b-6256be098427",
+"t": "In Paradise",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "c63339db-6869-4af9-9bc0-ef5286774681",
+"t": "Game Over",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "c2a331b0-1cfb-4fc3-80a6-73b1d8dcd130",
+"t": "Eyez on the Prize (Not Really)",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "9ed1ddf9-24c7-406f-b3c2-01e3f00b3aa7",
+"t": "Dreams I Used to Dream",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "57186ba9-c4a9-4b3d-b020-5bc8394d5aec",
+"t": "Downtown Desperado",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "d6cf0306-8461-4ff4-baa7-f20ad50a1447",
+"t": "Desktop Wave",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "45de4a6e-abd9-41fe-9c96-902f0b756300",
+"t": "Confidential Paramour",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "59029df6-d5fe-49cc-b3e7-52171d6cfe20",
+"t": "Compressed Space Waves",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "135cf0ff-10b2-4b24-9d25-43c202d648ff",
+"t": "Catching Stardust",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "d7a21e52-82fc-47f0-bbb0-798f7d9152d5",
+"t": "Candlelit Beats",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "fb6c1666-2a99-475f-87f2-bb3c1da7cca5",
+"t": "C o m m e r c i a l W a v e ( V o l . 1 )",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "764e5d42-77cf-4b3a-93cc-21835bb58a5b",
+"t": "B r o k e n B o u n d a r i e s",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "c9498b37-e540-47ab-bacc-86556483efc9",
+"t": "B r o k e n B o u n d a r i e s",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "829bb1b4-959d-4f8c-8194-a8866be6f6c8",
+"t": "After Hours Bustle",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "afef20ee-82bd-41b9-9440-81a00bb4f089",
+"t": "randomthings.wav",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "3eb544f8-8907-44a7-b0eb-3f03daab2bea",
+"t": "The Lost Tapes, Vol 1",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "bf992420-5500-4760-bb59-2b811f69d8b6",
+"t": "The Final Stretch",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "5d0bdf92-4165-409f-8bd3-2b921b7750d9",
+"t": "Stay (滞在)",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "210d1e18-668a-4ac3-8007-24282cf6c852",
+"t": "Simmer Down Ride",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "b39f7f14-277b-487c-bcc6-96b1b045ecd2",
+"t": "Runway Dreams",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "860f652a-72b1-4caf-8e59-0b20f1d41f56",
+"t": "Moonlight Vibin'",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "c6f34fcb-159d-4b42-8181-5b5f33f0663a",
+"t": "Life With You",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "cfb84785-812c-47bf-986f-03f3fd1114d2",
+"t": "Desktop Funk",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "f2f61536-1793-4d52-99fe-af58f7bc01d1",
+"t": "Beats From the Afterlife",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "93d44053-ec3b-4e07-98b3-f6288709135e",
+"t": "Beach FM",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "District Lost",
+"origen": {
+"pais": "CA"
 }
 },
 "cf05c982-74dc-470c-b661-f73ca942f753": {
@@ -603187,6 +612249,71 @@
 "ciudad": "Helsinki",
 "inicio": "2008",
 "pais": "FI",
+"tipo": "Group"
+}
+},
+"d0d25805-3446-49eb-bf6b-b4fa821c3a7f": {
+"discografia": [
+{
+"a": "2027",
+"rg": "a3d1c61b-3d79-4875-a403-c1410d71c96a",
+"t": "You Sing Like You're Joking",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "692373da-d76f-41f5-8f68-731fe899cff9",
+"sec": [
+"Live"
+],
+"t": "Live at First Congregational Church",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "756e34cb-a0c3-4214-8cee-ebeaaf457b11",
+"t": "Eye on the Bat",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "c1cb687e-606f-4c91-8418-e7c20bca0087",
+"t": "Black Friday",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "2ee66e19-0b8d-4518-847f-64020ae95274",
+"t": "A Place I'll Always Go",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "b5d18124-bf9c-4669-aa00-f888fa0282c1",
+"t": "Dry Food",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "f2952865-f7f1-46c3-bb2e-7791cd68b705",
+"sec": [
+"Live"
+],
+"t": "Audiotree Live",
+"tipo": "EP"
+},
+{
+"a": "2013",
+"rg": "b10290b0-455b-4b43-b6c3-18f278f1de8e",
+"t": "Bent Nail EP",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Palehound",
+"origen": {
+"inicio": "2014",
+"pais": "US",
 "tipo": "Group"
 }
 },
@@ -609806,6 +618933,142 @@
 "fecha_discografia": "2026-12-08",
 "nombre": "SCHØØL",
 "origen": {}
+},
+"d4337082-87a6-448e-95e2-2e0f4086e07d": {
+"discografia": [
+{
+"a": "2026",
+"rg": "83d764c0-083b-481a-988e-8903fed365e9",
+"t": "The Eclogue",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "bd138116-389c-433c-9204-8224f3d7b545",
+"t": "Haircuts for Knnn, Vol. 2",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "2f9ec020-fbdf-4e88-ae73-68416777014c",
+"t": "Beyond the Last Redoubt, Vol. 2",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "15db2cf8-e5d3-44df-9bd4-d1b08a2eb1d6",
+"t": "Transcursion",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "33e92b4d-28d8-42c6-acf1-5c7a271197c4",
+"t": "The Malygris Suite",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "ef9744e0-7f1e-444b-9d1d-68410da3427a",
+"t": "The Last Feast of Harlequin",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "eebe3225-ef2f-42d2-bde6-364c1c5109a1",
+"t": "The Gargoyles of Vyônes",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "5ba07d8b-5dd9-4921-8307-375c5a26d3b7",
+"t": "Hinterlands",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "a98d234a-dd06-426a-aa4e-43c265adf01c",
+"t": "Haircuts for Knnn, Vol. 1",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "3d304bd4-549f-4d9f-a9fa-5dbe09754caf",
+"t": "المعبود المظلم",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "1b484234-0e74-44ff-9001-436d4e53b434",
+"t": "Year of the Albatross",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "8fcfe5b1-10b3-4be2-8ba6-4ab54ea8e631",
+"t": "The Back of Beyond",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "634eb13e-281a-43b1-98a8-a89eb46cd522",
+"t": "Songs of the Red Nebula",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "81494bde-ede1-463d-b370-5da02d588eaa",
+"t": "Magnumsaken",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "2f92a7ed-a390-417f-9e87-e8b8887a2af0",
+"t": "Beyond the Last Redoubt, Vol. 1",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "c53e70f5-6b39-40f0-ad62-78b22e7d7da1",
+"t": "めまいがするバキューム",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "980210f6-93ec-4310-ab32-7eb923ea16af",
+"t": "إمبراطورية مستحضر الأرواح",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "5344daac-e520-4689-90ec-945e63e70c7f",
+"t": "The White Sybil",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "3e851b73-1cb1-49c3-8b56-bcc8192c3ac7",
+"t": "The Shadow, the Darkness",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "ca8b1154-a76f-4508-970e-cf382cb82cde",
+"t": "Seven Geases",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "84d450d5-fd9f-47d0-bdbe-ba235f2ee57f",
+"t": "Brass Orchids",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Magnum Innominandum",
+"origen": {
+"pais": "US",
+"tipo": "Person"
+}
 },
 "d433884f-7d01-4fb1-843b-5fec8ea3ca1a": {
 "discografia": [
@@ -618519,6 +627782,136 @@
 "inicio": "2005",
 "pais": "US",
 "tipo": "Group"
+}
+},
+"d7f45129-627f-447d-907a-fa4df8c8cfb6": {
+"discografia": [
+{
+"a": "2026",
+"rg": "954ef865-de8a-48bb-ab3e-14877a933fd9",
+"t": "You're Not the Benefactor",
+"tipo": "EP"
+},
+{
+"a": "2026",
+"rg": "e6b2db22-7373-4ed8-a884-c762136a8667",
+"t": "Imposter Syndrome",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "d11642c5-2423-434b-961b-a6278ef00816",
+"t": "8: Compass the Soul",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "94bd7ba0-e034-4f6d-af89-202c2b17d643",
+"t": "⌬",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "7b245894-15c6-4f64-afdf-9d0d81996ae4",
+"t": "Zonked",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "a2d4b8aa-fdc8-487a-9878-3564d7191df2",
+"t": "Whatever Indie Rock Sounded Like Six Years Ago, That's the Kind of Music We Make",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "ddcafbd8-910a-4b83-b662-2455f701cf7b",
+"t": "Psychedelic Subgenre Certification of Analysis",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "efce6bf2-b9f8-4bdc-b845-067f618640b2",
+"t": "Prism Orbit 2021",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "8248063d-f615-4463-a8d0-e5db65f2ac89",
+"t": "Only NPR Horizon Worth Visiting (Inside the Picture of the Dining Room at the Former Sung Hee)",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "7dd34a5d-0885-4169-80cd-d6da54d2e485",
+"t": "Moonlit Ocean Void",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "1639e7eb-0b5c-4baa-ac1e-b2fae6a21557",
+"t": "Atop a Katamari at Hogwarts with F-Zero Racing in the Background",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "fbe49f2a-f3d0-43ea-b05f-a09ac0968dc0",
+"t": "Flight to Desktop",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "7d1b7635-1aa1-41d1-b718-81d07e8273e2",
+"t": "The Bliss of Perpetual Arrival",
+"tipo": "EP"
+},
+{
+"a": "2021",
+"rg": "8555049a-8b8e-4392-a1d4-35d5be9bf200",
+"t": "Goodnight Contemporary",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "bc0201e4-904a-44c8-8c97-ccf089ba2700",
+"t": "No Need to Hide When It's Dark Outside",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "c9d75d53-c792-4958-af94-8a2a58fc8141",
+"t": "Together Again",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "34901091-7413-45b9-a932-4f7a792d86a7",
+"t": "The Only Thing Keeping Me Here",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "85d6b509-4c84-4fe9-be8c-638dc8d0ba88",
+"t": "Paradise Realm",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "5312bcc2-7781-452f-817c-6c39fe4c3b5f",
+"t": "In-Game Event",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "0d4e9db0-bc57-4005-bc18-a82ab8eab717",
+"t": "Soul Orbits Body",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "5-HTP",
+"origen": {
+"pais": "US",
+"tipo": "Person"
 }
 },
 "d7f5305a-15fc-4af4-a61b-f6f45510cc8f": {
@@ -646867,6 +656260,186 @@
 "tipo": "Group"
 }
 },
+"e3492ea0-5997-4241-a7bf-2fd7fb1bfad1": {
+"discografia": [
+{
+"a": "2026",
+"rg": "67881c3a-77c1-4e8a-9759-aa1d771568c3",
+"t": "Zavier",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "f8f20b70-83b0-4498-a51e-1db52d5f0999",
+"sec": [
+"Compilation"
+],
+"t": "Fetty Wap - Like It's 2015 Again",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "25d82397-d00f-4353-927f-d76dbf81b065",
+"t": "King Zoo",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "30c9aa66-073a-461c-873d-4aa718835916",
+"t": "The Butterfly Effect",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "421566f2-e0cd-4960-a4e8-8b60080aac85",
+"sec": [
+"Mixtape/Street"
+],
+"t": "You Know the Vibes",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "ae705799-36c5-4b1b-979b-038c8d0e5672",
+"sec": [
+"Mixtape/Street"
+],
+"t": "Trap & B",
+"tipo": "EP"
+},
+{
+"a": "2020",
+"rg": "90a47744-cb75-4ae3-a28a-f6c80802be5e",
+"sec": [
+"Mixtape/Street"
+],
+"t": "BIG ZOOVIE",
+"tipo": "EP"
+},
+{
+"a": "2019",
+"rg": "27567602-05ce-4abd-921c-fc8ffc4440a6",
+"sec": [
+"Mixtape/Street"
+],
+"t": "FMF IV: The Hidden Chapter",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "cd9ae514-e35f-434e-8e8b-90d1a4e13852",
+"sec": [
+"Mixtape/Street"
+],
+"t": "For My Fans III: The Final Chapter",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "d38975e6-b643-4407-8180-0f55532f9ad3",
+"sec": [
+"Mixtape/Street"
+],
+"t": "Bruce Wayne",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "99d978a1-94bd-44e3-9be1-bc650dffee8f",
+"sec": [
+"Mixtape/Street"
+],
+"t": "Lucky No. 7",
+"tipo": "EP"
+},
+{
+"a": "2017",
+"rg": "bc34c8b8-48e3-442a-a711-3c1d6755802d",
+"sec": [
+"Mixtape/Street"
+],
+"t": "For My Fans, Vol. 1",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "54f23099-e23b-4fd3-832f-efbcfbbf30a4",
+"sec": [
+"Mixtape/Street"
+],
+"t": "For My Fans II",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "6205940e-3056-46e4-8743-388276b4cefe",
+"sec": [
+"Mixtape/Street"
+],
+"t": "Zoovier",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "0752d601-095d-4e86-a9bf-645671e14820",
+"sec": [
+"Mixtape/Street"
+],
+"t": "Money Hoes and Flows",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "5007ceb5-0efd-4352-a96b-9f6450f92378",
+"sec": [
+"Mixtape/Street"
+],
+"t": "Zoo Style",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "7b427f22-c65a-492d-aafd-efc4926b16b3",
+"sec": [
+"Mixtape/Street"
+],
+"t": "Trap Queen",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "6d095f84-f021-468f-b688-d7df15a09265",
+"sec": [
+"Mixtape/Street"
+],
+"t": "For My Fans",
+"tipo": "EP"
+},
+{
+"a": "2015",
+"rg": "b795b26b-5c11-48f9-b82b-8371dd316504",
+"t": "Fetty Wap",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "5c9360d9-ef35-46a5-b6fd-7b6a74ce9e0b",
+"sec": [
+"Mixtape/Street"
+],
+"t": "Coke Zoo",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Fetty Wap",
+"origen": {
+"ciudad": "Paterson",
+"inicio": "1990",
+"pais": "US",
+"tipo": "Person"
+}
+},
 "e352d08a-f918-4af1-b78a-64a111ab2140": {
 "discografia": [
 {
@@ -658578,6 +668151,45 @@
 "tipo": "Group"
 }
 },
+"e7ccc167-f542-44b4-922a-a4e5efeb88e9": {
+"discografia": [
+{
+"a": "2026",
+"rg": "42ee4f7a-a105-457c-a87e-691fec29fc75",
+"t": "Subterranean Winters",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "07176439-f3ac-49aa-a54f-9ffe7a3d162e",
+"t": "開かずの扉",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "64427287-c2f7-40c4-82f3-3d822612a1ba",
+"t": "近寄る",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "24658171-a6e4-4617-a615-b430e12ea3b9",
+"t": "deadwifi_闇 [album_1643]",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "af5badc3-901f-42ac-bcd4-1e5e78cbeab7",
+"t": "アイランド・テープス",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "AM Surveillance あなたの後ろに",
+"origen": {
+"tipo": "Person"
+}
+},
 "e7df158d-1895-400d-919e-dc0a93e13c16": {
 "discografia": [
 {
@@ -659129,6 +668741,83 @@
 "tipo": "Group"
 }
 },
+"e80cbc89-e066-4408-9503-fde20e475d44": {
+"discografia": [
+{
+"a": "2026",
+"rg": "14a44f9a-0948-4927-a337-bb842fffdb21",
+"t": "Encased in Deathlike Layers",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "0ff13dc9-b431-4557-9f6a-7afddd5f7e9a",
+"t": "Spew Forth Odium",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "f8a8d7bf-158f-4619-866f-d05c45e6aeae",
+"t": "The Dismal Circle",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "c50f9b3f-6795-4626-8dec-a4787ed7355b",
+"t": "Abhorrence in Opulence",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "fc1ddd6a-33a3-44d1-acc8-d0ba115ddc68",
+"sec": [
+"Compilation"
+],
+"t": "Effigies of Desolation",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "ecfb2a7c-1264-41cd-b6e7-2d0f5c4ba2df",
+"t": "Immersed",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "7e264b36-7f5e-45b6-82b3-816acc986c3b",
+"t": "Withered Shades",
+"tipo": "Album"
+},
+{
+"a": "2007",
+"rg": "a2ee5dba-14d0-429e-ae0d-33ab603a5d56",
+"t": "Stream of Misery",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "c5664604-c719-405f-87b3-3802a3d5a1f9",
+"t": "Nostrae Mortis Signaculum",
+"tipo": "EP"
+},
+{
+"a": "2002",
+"rg": "f19785e0-757a-46ab-8688-6242204df411",
+"sec": [
+"Demo"
+],
+"t": "Empty, Silent and Cold",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Ophis",
+"origen": {
+"inicio": "2001",
+"pais": "DE",
+"tipo": "Group"
+}
+},
 "e8100706-2aec-4d2e-8a17-06e336217618": {
 "discografia": [
 {
@@ -659471,6 +669160,287 @@
 "nombre": "House Above The Sun",
 "origen": {
 "pais": "GB"
+}
+},
+"e8374874-4178-4869-b92e-fef6bf30dc04": {
+"discografia": [
+{
+"rg": "f13eeddc-cf17-38e2-9e30-105779e1d037",
+"sec": [
+"Live"
+],
+"t": "Live at the Point: 1999-03-24, Atlanta, GA, USA",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "2d60cd2e-b610-4a03-9023-19561b9470d1",
+"t": "New England Forever",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "4b26c471-8850-4302-bfc8-00b4d2fa6272",
+"t": "For the People",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "016535c7-fe06-41ab-836f-fd1796770150",
+"t": "Okemah Rising",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "a2e7b366-0dd3-4d79-887e-cfcbb4d8254e",
+"t": "This Machine Still Kills Fascists",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "bd56bfc5-e48e-4c05-aada-912b37e9e95e",
+"t": "Turn Up That Dial",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "21a937e1-18bc-4d87-9ef3-7b34c9b0cd11",
+"sec": [
+"Live"
+],
+"t": "Live at Artpark Amphitheatre: 2021-08-22, Lewiston, NY",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "5d13800e-4d25-4e16-a64b-85d1dc9befda",
+"sec": [
+"Live"
+],
+"t": "Live at Resurrection Fest 2017",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "01bb8c7c-b698-4e2e-8c5a-d496f430353e",
+"t": "11 Short Stories of Pain & Glory",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "bd59cdcb-fa27-4c35-997f-52d6497d2142",
+"t": "Signed and Sealed in Blood",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "0f9d5872-2169-411c-8753-065de6702b23",
+"t": "Rose Tattoo: For Boston Charity EP",
+"tipo": "EP"
+},
+{
+"a": "2012",
+"rg": "32e36613-340f-431b-a861-3f41ff002072",
+"sec": [
+"Live"
+],
+"t": "Live at Fenway Park",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "38ca8d54-0c05-4b43-94a8-e5e7239f9f9b",
+"sec": [
+"Live"
+],
+"t": "Live at Fenway Park",
+"tipo": "EP"
+},
+{
+"a": "2011",
+"rg": "4cbb8766-3572-4315-95f2-bc71c0944467",
+"t": "Going Out in Style",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "76e5cbcc-3b1a-4009-938a-77bf69809d5b",
+"sec": [
+"Live"
+],
+"t": "Live on Lansdowne, Boston, MA",
+"tipo": "Album"
+},
+{
+"a": "2007",
+"rg": "087098c4-552c-3503-a3fc-874e68e70754",
+"t": "The Meanest of Times",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "ed5d8712-5e99-4185-b91b-5451d1b19f7b",
+"sec": [
+"Live"
+],
+"t": "Which Side Are You On?",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "d9b5becd-b49c-3554-8a06-9e8c6f7d3fbe",
+"t": "The Warrior’s Code",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "35ad94bd-3011-39c6-a97f-b2e64623adc7",
+"sec": [
+"Compilation"
+],
+"t": "The Singles Collection, Volume 2: 1998-2004",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "64e0f01d-5a4e-3ae3-8510-63950a034215",
+"t": "Tessie",
+"tipo": "EP"
+},
+{
+"a": "2004",
+"rg": "50df5dbc-0e9b-43de-9cca-6080b797410a",
+"sec": [
+"Live"
+],
+"t": "On the Road with the Dropkick Murphys",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "40bd83a6-9794-37fc-86be-79c33f6b3011",
+"t": "Blackout",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "c232a750-befa-4fd1-947b-9f70283edf6d",
+"t": "Blackout",
+"tipo": "EP"
+},
+{
+"a": "2002",
+"rg": "60b38c26-03d1-3231-972e-3c277564ce28",
+"sec": [
+"Live"
+],
+"t": "Live on St. Patrick’s Day",
+"tipo": "Album"
+},
+{
+"a": "2002",
+"rg": "da3f2379-0869-3a37-9f29-1f551e9e94a8",
+"t": "Face to Face vs. Dropkick Murphys",
+"tipo": "EP"
+},
+{
+"a": "2001",
+"rg": "7bb40d77-66fe-39d8-907b-2ada524047d4",
+"t": "Sing Loud, Sing Proud!",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "09d6b975-9966-4383-88bc-63a8f5c4fa59",
+"t": "This Is the East Coast! ...Not LA!",
+"tipo": "EP"
+},
+{
+"a": "2000",
+"rg": "dc8e46a8-d406-3511-9da0-9bb0344016c9",
+"sec": [
+"Compilation"
+],
+"t": "The Singles Collection, Volume 1: 1996-1997",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "4b6f7078-6100-32df-b61b-606f4aac41d6",
+"t": "Mob Mentality",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "41aa4c07-1928-3280-bb56-f3e9198bc67e",
+"t": "Unity",
+"tipo": "EP"
+},
+{
+"a": "1999",
+"rg": "c9cb34d6-d10e-3494-b6b7-7fa3de0c64ca",
+"t": "The Gang’s All Here",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "4b7cd21c-51cf-326a-8b7b-1a777b34f3fc",
+"sec": [
+"Compilation"
+],
+"t": "The Early Years",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "a3c0c75f-4f3f-46e7-a891-070d9daef242",
+"t": "German Lager vs. Irish Stout",
+"tipo": "EP"
+},
+{
+"a": "1998",
+"rg": "ba7cef28-e66b-32a0-94c1-6b938b1c3731",
+"t": "Do or Die",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "95d6941c-a14e-3ef6-aa98-52d770bff809",
+"t": "Curse of a Fallen Soul",
+"tipo": "EP"
+},
+{
+"a": "1997",
+"rg": "580367cb-3d60-3fca-b108-8dd0486b62d9",
+"t": "Tattoos and Scally Caps",
+"tipo": "EP"
+},
+{
+"a": "1997",
+"rg": "d53a3262-bd38-3291-bbe1-585fd218ad2c",
+"t": "Split 7 Inch",
+"tipo": "EP"
+},
+{
+"a": "1997",
+"rg": "66f0ec92-ebdd-3c32-b072-7c6f807beb5d",
+"t": "Boys on the Docks",
+"tipo": "EP"
+},
+{
+"a": "1996",
+"rg": "7a94cf3c-4e9b-4d84-9c49-5d99c31df092",
+"t": "Dropkick Murphys / Ducky Boys",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Dropkick Murphys",
+"origen": {
+"ciudad": "Quincy",
+"inicio": "1996",
+"pais": "US",
+"tipo": "Group"
 }
 },
 "e837e395-4c6a-4aac-acec-fee6dc54dc06": {
@@ -662646,6 +672616,40 @@
 "tipo": "Group"
 }
 },
+"e903df20-47a9-40b4-b5f0-4696e580c82e": {
+"discografia": [
+{
+"a": "2026",
+"rg": "15c391fd-7ccd-4253-8d4d-f4a44761a558",
+"t": "Stand Still Like the Hummingbird",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "a0812150-f8c7-4c64-99e3-824a6bb15ee2",
+"t": "Shut Up & Listen",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "13d34e2d-1bbe-400e-a0ab-8f47d736da29",
+"t": "Life Is Infinite",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "33f49e90-2268-4b49-be08-9e085e429f06",
+"t": "Amun-Ra",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Wings of Desire",
+"origen": {
+"pais": "GB",
+"tipo": "Group"
+}
+},
 "e913c999-cee5-4722-867c-0f4b08562e27": {
 "discografia": [
 {
@@ -665154,6 +675158,25 @@
 "pais": "US",
 "tipo": "Person"
 }
+},
+"ea1752c0-d057-4395-bca3-8fa3448d43b4": {
+"discografia": [
+{
+"a": "2027",
+"rg": "6baf04df-45c2-4317-af4c-0492233b00d1",
+"t": "Sinners' Paradise",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "f318091b-0685-46ed-8aef-ec514beba7cc",
+"t": "Dripping Only Black",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Painted Vein",
+"origen": {}
 },
 "ea19687e-8d08-4abe-901e-3135269e4f74": {
 "discografia": [
@@ -668547,6 +678570,85 @@
 "origen": {
 "tipo": "Group"
 }
+},
+"eb52c69a-420f-4856-8835-26231e14ac19": {
+"discografia": [
+{
+"a": "2025",
+"rg": "0d375d39-bf4b-4103-b4cb-68394028c988",
+"t": "When the apple falls II",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "a5164371-f9e5-4405-beec-0c539c4acdab",
+"t": "Tree of life",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "aeaa31aa-0ebd-49a9-baed-dba31bfb98d7",
+"t": "Total retreat of the imperialist",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "1e1028bd-bc14-477f-beea-ca238df53a56",
+"t": "La revancha del tango",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "01776f61-9d71-4722-9fd5-36b1e4450a48",
+"t": "La Patria Nueva",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "1b35055c-a9aa-4c5d-9a96-0a00b7efb072",
+"t": "On The Lion Nest",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "72d34993-cd2c-4388-b0cc-6368b9b9e2c0",
+"t": "Fue Tourmaline",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "7a9dccd0-0d14-40a4-9ffa-1da8ecfe1920",
+"t": "Carne de Cañon",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "97452d1e-4e1a-4332-b0cb-074e57a7948a",
+"t": "All That’s Burnt",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "846ee0c3-5d80-4576-84ad-6a76a5a34287",
+"t": "Triptospain",
+"tipo": "EP"
+},
+{
+"a": "2017",
+"rg": "82ae8517-6439-46ef-ba17-41c1f84ba17f",
+"t": "Solo para Adictos",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "398b7280-c0c9-4441-8baa-c8c40ac2a0bd",
+"t": "The Sound Phenomena EP",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Fuel",
+"origen": {}
 },
 "eb5a67bd-4cba-4ee9-88dc-5b8ce1394347": {
 "discografia": [
@@ -685342,6 +695444,30 @@
 "nombre": "Katzin",
 "origen": {}
 },
+"f0dac710-64ec-4d0a-99a7-4c4a318f91fb": {
+"discografia": [
+{
+"a": "2026",
+"rg": "db8a4c28-4a2b-4261-836c-dda92ea585af",
+"t": "Rebel",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "4ebe5fd5-4261-4f23-ba22-3ce483f91282",
+"t": "Make Acoustic Great Again",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "James Kennedy and The Underdogs",
+"origen": {
+"ciudad": "Newport",
+"inicio": "2023",
+"pais": "GB",
+"tipo": "Group"
+}
+},
 "f0dc3df7-2eae-43f9-8da7-f3c8d157e4f8": {
 "discografia": [
 {
@@ -693611,6 +703737,54 @@
 "tipo": "Group"
 }
 },
+"f3ea24f5-4c32-4b9f-90d2-2711cabb901a": {
+"discografia": [
+{
+"a": "2027",
+"rg": "cdbf119a-564f-4542-a351-4033fc5065b3",
+"t": "Valentina",
+"tipo": "Album"
+},
+{
+"a": "2027",
+"rg": "208e37b9-f2a5-4677-8837-7cdf7dc1b756",
+"t": "FAME",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "472f3832-4434-45a1-a896-7d8e96293eb9",
+"t": "The Lovers Freefall",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "ab5ee164-a942-4a20-85c2-d8a65b059de9",
+"t": "Michael",
+"tipo": "EP"
+},
+{
+"a": "2026",
+"rg": "bc625a52-918c-4632-ae9f-b4bb6a168602",
+"t": "Hello Stranger",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "a03762ef-cce9-4069-a789-9a2f1e679288",
+"t": "What A Bummer",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Cigarette Stereo",
+"origen": {
+"ciudad": "Tennessee",
+"inicio": "2021",
+"pais": "US",
+"tipo": "Group"
+}
+},
 "f3eeb196-1dde-40ac-b0c9-1c9171a1356f": {
 "discografia": [
 {
@@ -693792,6 +703966,136 @@
 "ciudad": "Haugesund",
 "inicio": "1986",
 "pais": "NO",
+"tipo": "Person"
+}
+},
+"f3fc5181-1c0d-4a7a-aa7b-19033c1a9fb3": {
+"discografia": [
+{
+"a": "2026",
+"rg": "f8bb3cb5-648b-4206-a596-5429172b1dbd",
+"t": "Ｓｏｆｔ ｃｏｒｐｏｒａｔｅ １９９９／リザ・ハラユク",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "63179ec8-1715-422b-b563-897783168f3c",
+"t": "黒い涙",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "76b38829-d469-42df-a37c-b6badbe85843",
+"t": "障害者用部屋",
+"tipo": "EP"
+},
+{
+"a": "2026",
+"rg": "3557f92a-fc09-4078-a7a7-83037be4b993",
+"t": "痛みのメカニズム",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "2dc57aa7-8b69-4353-8ebd-6e89fd8fb67d",
+"t": "栄光と流血",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "031dc665-234f-495d-87f7-8060e8855f9d",
+"t": "出発する前に",
+"tipo": "EP"
+},
+{
+"a": "2026",
+"rg": "9b87bd07-68a3-47b5-bbaa-0414a04e4062",
+"t": "ロールプレイ",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "9ec2642a-65ca-4fa2-a6a8-721e1ba4948d",
+"t": "セックステープ",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "0f9249e0-ebf6-4194-9fa6-3c53b54670b9",
+"t": "あの世の光景",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "4f02dfeb-42a0-4c56-b1fa-5312a55fe2a0",
+"t": "هذه ليست حرباً",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "2d612281-c6e5-4ecd-b306-510cb015a391",
+"t": "искаженная правда",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "185a8654-1102-4d19-a089-e04492003618",
+"t": "WARRIORS",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "7596aaa0-95f1-4d50-86eb-66fb9fb34c1e",
+"t": "SINNERS",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "4d091f36-29a0-4327-b70e-389599aa94c2",
+"t": "SIGNALRAVE VAN HOUSE MIX",
+"tipo": "EP"
+},
+{
+"a": "2026",
+"rg": "08bbf99e-7235-4c24-a1b7-db32d8ee0df0",
+"t": "La Passione",
+"tipo": "EP"
+},
+{
+"a": "2026",
+"rg": "568afc53-ca81-451d-9c80-3d1fdf791cc7",
+"t": "Gladiators",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "6478ce14-75e5-4608-9bde-d4e140a61698",
+"t": "Deprived of Senses",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "298ce701-3420-4a1f-b5d2-fc2c6cd055c6",
+"t": "After Hawaii: Van House 島の水 FEST Mix",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "7e9e7526-7f1a-4799-b1ef-c7b9a3c4a28f",
+"t": "DUNGEONS AND DRAGONS",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "f773de70-6a56-42c7-a9e2-603ee878c541",
+"t": "Brutalims",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Van House",
+"origen": {
+"pais": "ES",
 "tipo": "Person"
 }
 },
@@ -695832,6 +706136,41 @@
 "inicio": "1948",
 "pais": "BR",
 "tipo": "Person"
+}
+},
+"f47a42bc-8519-4344-a174-9acf415b7464": {
+"discografia": [
+{
+"a": "2026",
+"rg": "8fcd484d-5e44-4d8b-b16f-aed3eb56d176",
+"t": "Invasive Spectators",
+"tipo": "EP"
+},
+{
+"a": "2026",
+"rg": "c7a48f8b-641d-4cb9-a24f-e2bfe6035772",
+"t": "Hummingbird Heart",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "6ace9675-282f-4290-b750-e9ba7a6fa450",
+"t": "A Fenestrated Fantasy",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "e0341d43-4030-431f-87f9-fdc330efc819",
+"t": "Demo",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "silk",
+"origen": {
+"inicio": "2023",
+"pais": "US",
+"tipo": "Group"
 }
 },
 "f47fc54d-b334-4321-8218-00c5b11d4dd1": {
@@ -698949,6 +709288,42 @@
 "tipo": "Group"
 }
 },
+"f527fa3e-853a-4c1c-af34-df921d7bd324": {
+"discografia": [
+{
+"a": "2027",
+"rg": "d806296b-284f-41e6-a6ed-8396a85413d1",
+"t": "Seeker James & The Family: Life in The House of The Rising Sun",
+"tipo": "Album"
+},
+{
+"a": "2027",
+"rg": "9f7a6dd4-bc63-4adf-9951-26cea8c7a910",
+"t": "Seeker James & The Family Vol. 1",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "fb3fc5b0-7818-427b-8fb7-3f77374928e6",
+"t": "Lo-Fi Friction",
+"tipo": "EP"
+},
+{
+"a": "2026",
+"rg": "2652af33-535b-4858-86ce-640105127523",
+"t": "HOOK SUBVERSION",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Seeker James",
+"origen": {
+"ciudad": "United States",
+"inicio": "1972",
+"pais": "AU",
+"tipo": "Person"
+}
+},
 "f52d9622-2527-4b73-9e40-810f4d05f09b": {
 "discografia": [
 {
@@ -700677,6 +711052,21 @@
 "inicio": "2010",
 "pais": "AU",
 "tipo": "Group"
+}
+},
+"f58495b9-2ac3-4e73-b5f8-50b2872d2d86": {
+"discografia": [
+{
+"a": "2026",
+"rg": "940bfda7-5671-498c-b636-656eb79fa2cd",
+"t": "Thunder Is the Sky Dreaming",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Stella Z",
+"origen": {
+"tipo": "Person"
 }
 },
 "f58e17e6-3c99-4a17-969e-fcbb9ee2720e": {
@@ -710861,6 +721251,41 @@
 "ciudad": "Calgary",
 "inicio": "2003",
 "pais": "CA",
+"tipo": "Person"
+}
+},
+"f9358a01-d807-4193-b74c-caf619b9496a": {
+"discografia": [
+{
+"a": "2026",
+"rg": "c5e8f722-71f8-43af-8830-cb38bda28e7a",
+"t": "Headcase",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "92926601-187f-4b16-b9f4-d8d29fa6dfcb",
+"t": "Ready For Me",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "af0e5455-9c17-4655-883f-b4c24a556cc0",
+"t": "Now You Know",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "cc3958ba-b608-4949-b447-6180398f0b66",
+"t": "White Noise",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-08",
+"nombre": "Madame Mayhem",
+"origen": {
+"inicio": "1989",
+"pais": "US",
 "tipo": "Person"
 }
 },
