@@ -5,19 +5,16 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Evidencia | Peticiones |
 |---|---:|
 | 🟢 navegador | 22 |
-| 🟡 solo datos | 81 |
+| 🟡 solo datos | 82 |
 | 🟠 sin prueba | 0 |
 | ⏳ pendiente del plan | 7 |
-| 🔴 falla | 9 |
+| 🔴 falla | 8 |
 | ⛔ rechazada por una regla tuya | 1 |
 
 ## Peticiones por revisar (naranja y rojo)
 
-- **Q004** (mensaje 1): Etiquetas que no encajan: al LLM una sola vez y guardar la respuesta en mapeo_etiquetas.csv
-  - R10 · mapeo_sin_pendientes: aviso
 - **Q009** (mensaje 1): Datos de cada disco (artista, título, fecha, sello, subgéneros, etiquetas, portada, pistas, tipo, fuentes, reseñas, enlaces); los EP se descartan
   - R26 · resenas_cobertura: fallo
-  - R26 · resenas_por_mes: fallo
 - **Q038** (mensaje 32): No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33)
   - P4 · descartes_con_resenas: aviso
 - **Q043** (mensaje 47): Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa?
@@ -40,7 +37,7 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q001 | 1 | Web de novedades de country/americana/folk y hard rock/AOR, solo discos en inglés | 🟡 solo datos | R1, R2 |
 | Q002 | 1 | Mejor que el mercado frente a AOTY y la prensa: más discos, antes y con el subgénero correcto; si no, decirlo | 🟡 solo datos | R3 |
 | Q003 | 1 | Taxonomía cerrada con alias, varios subgéneros por disco y subgéneros frontera | 🟡 solo datos | R8, M2, M3 |
-| Q004 | 1 | Etiquetas que no encajan: al LLM una sola vez y guardar la respuesta en mapeo_etiquetas.csv | 🔴 falla | R10 |
+| Q004 | 1 | Etiquetas que no encajan: al LLM una sola vez y guardar la respuesta en mapeo_etiquetas.csv | 🟡 solo datos | R10 |
 | Q005 | 1 | Nunca crear subgéneros automáticamente: proponerlos en el informe | 🟡 solo datos | R11 |
 | Q006 | 1 | Fuentes de prensa, listados y sellos concretos, verificadas una a una; descartar las de captcha | 🟡 solo datos | R14, M4, R18 |
 | Q007 | 1 | Enriquecer con Bandcamp y MusicBrainz a 1 petición/4 s y 1/s; ante captcha o bloqueo, parar y avisar | 🟡 solo datos | R17, R18, R19 |

@@ -1,7 +1,7 @@
 {
  "cuenta": {
-  "datos": 81,
-  "fallo": 9,
+  "datos": 82,
+  "fallo": 8,
   "navegador": 22,
   "rechazada": 1,
   "pendiente": 7
@@ -60,9 +60,9 @@
    "requisitos": [
     "R10"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
-    "R10 · mapeo_sin_pendientes: aviso"
+    "R10 · mapeo_sin_pendientes: ok (datos)"
    ]
   },
   {
@@ -138,7 +138,7 @@
    "detalle": [
     "R26 · cobertura_campos: ok (datos)",
     "R26 · resenas_cobertura: fallo",
-    "R26 · resenas_por_mes: fallo",
+    "R26 · resenas_por_mes: ok (datos)",
     "R4 · sin_ep: ok (datos)"
    ]
   },
