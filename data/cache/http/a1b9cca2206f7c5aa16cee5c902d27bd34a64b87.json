@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Love%20On%20The%20Edge%20Of%20Desire%20%5C%28Director%27s%20Cut%5C%29%22%20AND%20artist%3A%22kids%22", "estado": 200, "texto": "{\"created\":\"2026-12-08T14:17:05.582Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

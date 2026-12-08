@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22The%20Dealer%22%20AND%20artist%3A%22The%20Gothic%20Cowboy%20aka%20Melvin%20Litton%20with%20Mando%20Dan%20%5C%26%20Sasha%20Feryok%22", "estado": 200, "texto": "{\"created\":\"2026-12-08T14:04:20.127Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}
