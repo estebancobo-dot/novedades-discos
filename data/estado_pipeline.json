@@ -1,7 +1,7 @@
 {
  "modo": "completa",
  "inicio": "2026-12-08T04:55:34+00:00",
- "terminada": false,
+ "terminada": true,
  "fases": {
   "recoger": {
    "estado": "hecha",
@@ -81,5 +81,6 @@
    "fin": "2026-12-08T08:28:44+00:00",
    "segundos": 0
   }
- }
+ },
+ "fin": "2026-12-08T08:28:45+00:00"
 }
