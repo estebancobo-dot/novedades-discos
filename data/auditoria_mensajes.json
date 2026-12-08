@@ -1,6 +1,6 @@
 {
  "cuenta": {
-  "datos": 75,
+  "datos": 81,
   "fallo": 9,
   "navegador": 22,
   "rechazada": 1,
@@ -137,7 +137,7 @@
    "nivel": "fallo",
    "detalle": [
     "R26 · cobertura_campos: ok (datos)",
-    "R26 · resenas_cobertura: ok (datos)",
+    "R26 · resenas_cobertura: fallo",
     "R26 · resenas_por_mes: fallo",
     "R4 · sin_ep: ok (datos)"
    ]
@@ -1821,6 +1821,84 @@
    "mensaje": 204,
    "tambien": [],
    "pide": "Tidal abre el navegador y no la app (Spotify sí abre la app); en la web Spotify sale destacado y Tidal con lupa (solo búsqueda): arreglarlo; auditar con rigor todo el sistema y algoritmia de carga de datos, fase por fase: qué fases hay, qué estudio del arte, qué herramientas, webs, APIs, frameworks e IAs se usan; y decidir yo cómo seguir sin que el usuario tenga que elegir",
+   "requisitos": [
+    "P9"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P9 · peticiones_registradas: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q115",
+   "mensaje": 205,
+   "tambien": [],
+   "pide": "Por qué las fases son así, qué hacen las apps profesionales, qué frameworks, proyectos de GitHub, persistencia, tolerancia a fallos y modelos se usan; cómo saber cuántos discos se publican en el mundo cada día, cuáles nos aplican y de ahí información normal, críticas e información especialista",
+   "requisitos": [
+    "P9"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P9 · peticiones_registradas: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q116",
+   "mensaje": 206,
+   "tambien": [],
+   "pide": "La aplicación pierde discos (no los encuentra o los categoriza mal) y cada fase no está llevada a su límite; por qué no se usan modelos de IA entrenados, frameworks de Python, proyectos de GitHub, APIs y webs gratuitas, por cada fase; si Wikipedia tiene los discos por mes y año a nivel mundial completos",
+   "requisitos": [
+    "P9"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P9 · peticiones_registradas: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q117",
+   "mensaje": 207,
+   "tambien": [],
+   "pide": "Gestionar el proyecto de forma profesional y autónoma: saber el orden y la lista de tareas encadenadas, tener plan y detalle de bajo nivel, y que los docs se usen y valgan (no se pierdan conversaciones)",
+   "requisitos": [
+    "P9"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P9 · peticiones_registradas: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q118",
+   "mensaje": 210,
+   "tambien": [],
+   "pide": "Revisar una a una las 13 fases con sus mejoras y, por cada fase y etapa, usar todas las opciones (modelos de IA entrenados, frameworks de Python, proyectos de GitHub, APIs y webs gratuitas); actualizar el plan; poder probar Tidal y ver si hay más opciones",
+   "requisitos": [
+    "P9"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P9 · peticiones_registradas: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q119",
+   "mensaje": 212,
+   "tambien": [],
+   "pide": "Si el token de Discogs ya es secreto; catálogo de mejoras posibles por fase (servicios, modelos de IA entrenados, frameworks de Python, proyectos de GitHub, APIs y webs gratuitas) más allá de lo ya visto; si el plan está actualizado",
+   "requisitos": [
+    "P9"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P9 · peticiones_registradas: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q120",
+   "mensaje": 211,
+   "tambien": [],
+   "pide": "Prueba de Tidal con datos reales: el disco salía como inexistente",
    "requisitos": [
     "P9"
    ],
