@@ -29,9 +29,21 @@ def filas(f):
         yield linea.decode("utf-8", "replace").rstrip("\n").split("\t")
 
 
-def leer(tar, desde_anio: int):
-    """tar: tarfile abierto en modo streaming. → dict de tablas ya filtradas."""
+def leer(tars, desde_anio: int):
+    """tars: uno o varios tarfile abiertos en modo streaming (las tablas se reparten entre `mbdump-derived` —meta, etiquetas— y
+    `mbdump` —release_group, tipos, créditos—). → tablas ya filtradas."""
+    if isinstance(tars, tarfile.TarFile):
+        tars = [tars]
     rg, meta, sec, tags, tag_nombre, ac = {}, {}, set(), defaultdict(list), {}, {}
+    for t in tars:
+        tar = t() if callable(t) else t           # se abre justo antes de leerlo: una conexión abierta y parada la corta el servidor
+        _leer_uno(tar, desde_anio, rg, meta, sec, tags, tag_nombre, ac)
+    print(f"  release_group (álbumes) {len(rg)} · meta desde {desde_anio}: {len(meta)} · con tipo secundario {len(sec)} · "
+          f"discos con etiquetas {len(tags)} · etiquetas {len(tag_nombre)} · créditos {len(ac)}", flush=True)
+    return rg, meta, sec, tags, tag_nombre, ac
+
+
+def _leer_uno(tar, desde_anio, rg, meta, sec, tags, tag_nombre, ac):
     for m in tar:
         nombre = m.name.rsplit("/", 1)[-1]
         if nombre not in TABLAS or not m.isfile():
@@ -46,16 +58,15 @@ def leer(tar, desde_anio: int):
                 if len(c) > 4 and c[2].isdigit() and int(c[2]) >= desde_anio:
                     meta[c[0]] = (int(c[2]), int(c[3]) if c[3].isdigit() else 0, int(c[4]) if c[4].isdigit() else 0)
         elif nombre == "release_group_secondary_type_join":     # release_group, secondary_type, created
-            sec = {c[0] for c in filas(f)}
+            sec.update(c[0] for c in filas(f))
         elif nombre == "release_group_tag":      # release_group, tag, count, last_updated
             for c in filas(f):
-                if len(c) > 2 and c[2].lstrip("-").isdigit() and int(c[2]) > 0:
+                if len(c) > 2 and c[2].lstrip("-").isdigit() and int(c[2]) > 0 and (not meta or c[0] in meta):
                     tags[c[0]].append(c[1])
         elif nombre == "tag":                    # id, name, ref_count
-            tag_nombre = {c[0]: c[1] for c in filas(f) if len(c) > 1}
+            tag_nombre.update({c[0]: c[1] for c in filas(f) if len(c) > 1})
         elif nombre == "artist_credit":          # id, name, ...
-            ac = {c[0]: c[1] for c in filas(f) if len(c) > 1}
-    return rg, meta, sec, tags, tag_nombre, ac
+            ac.update({c[0]: c[1] for c in filas(f) if len(c) > 1})
 
 
 def resumen(rg, meta, sec, tags, tag_nombre, ac, es_nuestra) -> dict:
@@ -86,11 +97,11 @@ def main():
     nuestras = lambda e: normalizar(e) in tax.alias or normalizar(e) in tax.genericas
     args = sys.argv[1:]
     if "--archivo" in args:
-        tar = tarfile.open(args[args.index("--archivo") + 1], mode="r|bz2")
+        tar = [tarfile.open(a, mode="r|bz2") for a in args[args.index("--archivo") + 1:] if not a.startswith("--")]
     else:
         ultimo = urllib.request.urlopen(urllib.request.Request(BASE + "LATEST", headers={"User-Agent": UA}), timeout=60).read().decode().strip()
-        resp = urllib.request.urlopen(urllib.request.Request(f"{BASE}{ultimo}/mbdump.tar.bz2", headers={"User-Agent": UA}), timeout=120)
-        tar = tarfile.open(fileobj=resp, mode="r|bz2")
+        abrir = lambda n: tarfile.open(fileobj=urllib.request.urlopen(urllib.request.Request(f"{BASE}{ultimo}/{n}", headers={"User-Agent": UA}), timeout=120), mode="r|bz2")
+        tar = [lambda: abrir("mbdump-derived.tar.bz2"), lambda: abrir("mbdump.tar.bz2")]      # el segundo pesa ~8 GB: va en streaming
     datos = resumen(*leer(tar, desde), nuestras)
     with open(ruta(u.get("salida", "data/universo_mb.json")), "w", encoding="utf-8") as f:
         json.dump(datos, f, ensure_ascii=False, indent=1)

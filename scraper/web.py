@@ -11,6 +11,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import os
+import sys
 import shutil
 import unicodedata
 import re
@@ -142,7 +143,26 @@ def nota_10(texto: str | None) -> float | None:
     return round(int(m.group(1)) / 10, 1) if m else None
 
 
+def regenerar_previa():
+    """Solo la previa y la precarga de index.html, a partir de site/data/discos.json (los datos con los que se publica).
+    Durante una carga larga la rama `datos` puede traer el index.html de otra fase; esto lo deja coherente con los datos
+    sin recalcular nada más (python -m scraper.web --previa; lo usan Pruebas y Publicar)."""
+    base = ruta("site")
+    with open(os.path.join(base, "data/discos.json"), encoding="utf-8") as f:
+        datos = json.load(f)
+    discos = datos["discos"]
+    niveles = interes({d["id"]: d.get("fama") or 0 for d in discos})        # los puntos no van en el índice: se recalculan igual que en main()
+    for d in discos:
+        d["interes"] = niveles[d["id"]]
+        d.setdefault("resenas", [0] * int(d.get("n_resenas") or 0))
+    _precargar_portadas(base, discos, datos["actualizado"])
+    _previa_portada(base, discos, datos["actualizado"], int(((cargar_config().get("web") or {}).get("previa_tarjetas", 6))))
+    print("previa de index.html regenerada con", len(discos), "discos")
+
+
 def main():
+    if "--previa" in sys.argv:
+        return regenerar_previa()
     config = cargar_config()
     tax = cargar_yaml(config["rutas"]["taxonomia"])
     with open(ruta(config["rutas"]["discos"]), encoding="utf-8") as f:
