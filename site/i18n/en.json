@@ -309,5 +309,10 @@
   "semana.nav": "Change week",
   "semana.anterior": "Previous week",
   "semana.siguiente": "Next week",
-  "semana.de": "Week of {fecha}"
+  "semana.de": "Week of {fecha}",
+  "copia.guardar": "Save a copy of My music",
+  "copia.recuperar": "Restore a copy",
+  "copia.guardada": "Copy saved: {discos} albums and {artistas} followed artists.",
+  "copia.recuperada": "Copy restored: {discos} albums and {artistas} followed artists.",
+  "copia.invalida": "That file is not a My music copy."
 }
