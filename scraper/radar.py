@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
 from concurrent.futures import ThreadPoolExecutor
 import os
 import urllib.parse
@@ -214,4 +215,55 @@ def leer_radar_deezer(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente
     with open(p_rd, "w", encoding="utf-8") as f:
         json.dump(rd, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     res.detalle = f"{min(len(nombres), maximo)} artistas consultados y {len(elegidos)} relacionados (vecinos)"
+    return res
+
+
+# ---------------------------------------------------------------- radar ListenBrainz (lanzamientos del mundo)
+LB_FRESCOS = "https://api.listenbrainz.org/1/explore/fresh-releases/"
+RX_GRABACION = re.compile(r"^\d{4}[-\u2010]\d{2}[-\u2010]\d{2}\b")
+
+
+def leer_radar_listenbrainz(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente:
+    """Los lanzamientos de todo el mundo por semana (ListenBrainz «fresh releases», API pública, sin clave), no solo los
+    que nombra alguna reseña o calendario (N0.20). Se queda con los álbumes cuyo propio disco lleva una etiqueta de
+    nuestra taxonomía (`release_tags`) o cuyo artista ya conocemos; el resto del mundo no nos aplica.
+    El 8-dic-2026, en una semana, MusicBrainz tenía 1.318 álbumes; 40 con etiqueta de nuestros géneros y solo 2 estaban en la web."""
+    res = ResultadoFuente(cfg["id"])
+    ids, nombres = artistas_de_interes(config)
+    tax = Taxonomia(cargar_yaml(config["rutas"]["taxonomia"]))
+    lo = desde or hoy - dt.timedelta(days=int(cfg.get("dias_atras", 28)))
+    hi = hoy + dt.timedelta(days=int(cfg.get("dias_adelante", 90)))
+    dias = int(cfg.get("dias_por_peticion", 7))
+    vistos = set()
+    fin = lo + dt.timedelta(days=dias - 1)
+    while True:
+        fin = min(fin, hi)
+        url = f"{LB_FRESCOS}?release_date={fin.isoformat()}&days={dias}&past=true&future={'true' if fin >= hoy else 'false'}&sort=release_date"
+        r = nav.get(url, acepta="application/json")
+        res.paginas += 1
+        if r.estado == 200:
+            for x in (json.loads(r.texto).get("payload") or {}).get("releases", []):
+                if (x.get("release_group_primary_type") or "").lower() != "album" or x.get("release_group_mbid") in vistos:
+                    continue
+                if RX_GRABACION.match(x.get("release_name") or "") or normalizar(x.get("artist_credit_name")) == "various artists":
+                    continue            # grabaciones de conciertos antiguos («1992-03-11: Nassau Coliseum») y recopilatorios
+                aids = set(x.get("artist_mbids") or [])
+                etiquetas = [normalizar(e) for e in x.get("release_tags") or []]
+                if not (aids & ids or normalizar(x.get("artist_credit_name")) in nombres or any(e in tax.alias for e in etiquetas)):
+                    continue
+                try:
+                    f = dt.date.fromisoformat((x.get("release_date") or "")[:10])
+                except ValueError:
+                    continue
+                if not lo <= f <= hi:
+                    continue
+                vistos.add(x.get("release_group_mbid"))
+                res.items.append(Item(fuente=cfg["id"], artista=x.get("artist_credit_name") or "", titulo=x.get("release_name") or "",
+                                      fecha=f, fecha_tipo="lanzamiento", tipo="Album",
+                                      url=f"https://musicbrainz.org/release-group/{x.get('release_group_mbid')}",
+                                      genero=", ".join(x.get("release_tags") or []) or None))
+        if fin >= hi:
+            break
+        fin += dt.timedelta(days=dias)
+    res.detalle = f"{len(res.items)} álbumes de nuestros géneros o artistas entre {lo} y {hi}"
     return res

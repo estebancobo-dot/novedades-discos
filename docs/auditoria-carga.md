@@ -92,5 +92,5 @@ discos sin fecha exacta. Aun así confirma que el sistema parte de las fuentes q
 discos poco conocidos la cobertura es baja.
 
 **De ahí, cuáles nos aplican** (género, idioma inglés, tipo álbum/directo), **la información normal, las críticas y la información especialista**: hoy cada paso
-depende de que alguna fuente nombre el disco. Lo correcto es partir del universo (MusicBrainz/ListenBrainz por día), filtrar con etiquetas del disco y del artista
+depende de que alguna fuente nombre el disco. No hay que rehacer la app: es **una implementación más de la fase `recoger`** (la lista diaria de ListenBrainz, junto a las fuentes actuales) y una comprobación de cobertura. Se filtra con etiquetas del disco y del artista
 (1 consulta/s: ~1.300 álbumes/semana = 22 min), y enriquecer solo los que aplican (N0.20).

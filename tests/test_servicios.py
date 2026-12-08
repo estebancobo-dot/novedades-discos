@@ -349,3 +349,31 @@ def test_radar_acepta_discos_con_etiqueta_de_interes_en_el_propio_disco():
     assert not etiqueta_de_interes({"tags": [{"name": "rock", "count": 1}]}, {"synthwave"})
     assert not etiqueta_de_interes({}, {"synthwave"})
     assert not etiqueta_de_interes({"tags": [{"name": "synthwave"}]}, set())
+
+
+def test_radar_listenbrainz_filtra_por_genero_artista_y_descarta_grabaciones():
+    """N0.20: solo álbumes con etiqueta de nuestros géneros o artista conocido; sin conciertos antiguos ni recopilatorios."""
+    import datetime as dt
+    import json
+    from types import SimpleNamespace
+    from unittest import mock
+
+    from scraper import radar
+    filas = [
+        {"release_group_primary_type": "Album", "release_group_mbid": "1", "artist_credit_name": "Synth Kid", "artist_mbids": [],
+         "release_name": "Neon Drive", "release_date": "2026-11-20", "release_tags": ["synthwave", "electronic"]},
+        {"release_group_primary_type": "Album", "release_group_mbid": "2", "artist_credit_name": "Nadie", "artist_mbids": [],
+         "release_name": "Sin etiqueta", "release_date": "2026-11-20", "release_tags": []},
+        {"release_group_primary_type": "Album", "release_group_mbid": "3", "artist_credit_name": "Grateful Dead", "artist_mbids": ["x"],
+         "release_name": "1992‐03‐11: Nassau Coliseum", "release_date": "2026-11-20", "release_tags": []},
+        {"release_group_primary_type": "Single", "release_group_mbid": "4", "artist_credit_name": "Synth Kid", "artist_mbids": [],
+         "release_name": "Single", "release_date": "2026-11-20", "release_tags": ["synthwave"]},
+        {"release_group_primary_type": "Album", "release_group_mbid": "5", "artist_credit_name": "Various Artists", "artist_mbids": ["x"],
+         "release_name": "Mixtape", "release_date": "2026-11-20", "release_tags": ["synthwave"]},
+    ]
+    nav = SimpleNamespace(get=lambda url, acepta=None: SimpleNamespace(estado=200, texto=json.dumps({"payload": {"releases": filas}})))
+    config = {"rutas": {"taxonomia": "data/taxonomia.yaml"}}
+    with mock.patch.object(radar, "artistas_de_interes", return_value=({"x"}, set())):
+        res = radar.leer_radar_listenbrainz(nav, {"id": "lb", "dias_atras": 7, "dias_adelante": 0, "dias_por_peticion": 7},
+                                            dt.date(2026, 11, 27), None, config)
+    assert [i.titulo for i in res.items] == ["Neon Drive"]
