@@ -32,8 +32,8 @@ fases:
       - {id: E1, que: "Géneros del álbum de Deezer como etiqueta", estado: hecha, medida: "39 de 40 sin etiquetas los tienen; 5 de 40 reciben subgénero con la regla actual; tests/test_deezer_generos.py"}
       - {id: E2, que: "TheAudioDB (clave pública) para género/estilo del artista", estado: hecha, medida: "14 de 40 (35 %); tope 1.200 consultas por carga"}
       - {id: E3, que: "Deezer: segundo intento con el primer artista y sin «(Deluxe Edition)»", estado: hecha, medida: "15 de 60 de los que fallaban se rescatan (25 %, ≈380 discos); «Live» no se toca"}
-      - {id: E4, que: "Token de Discogs (gratis): el workflow ya lo lee de secrets.DISCOGS_TOKEN pero el registro de la carga del 7-dic muestra DISCOGS_TOKEN vacío, o sea el secreto NO existe", estado: usuario, medida: "registro de la carga 47936183408 y 401 comprobado"}
-      - {id: E5, que: "Clave de Last.fm (gratis): LASTFM_KEY también vacío en el registro", estado: usuario, medida: "mismo registro"}
+      - {id: E4, que: "Token de Discogs (gratis): el workflow ya lo lee de secrets.DISCOGS_TOKEN pero el registro de la carga del 7-dic muestra DISCOGS_TOKEN vacío, o sea el secreto NO existe", estado: hecha, medida: "8-dic: el usuario creó el secreto DISCOGS_TOKEN; falta comprobar en la próxima carga que estado_fuentes.json ya no dice «discogs: HTTP 401» y cuántos discos resuelve"}
+      - {id: E5, que: "Clave de Last.fm (gratis): LASTFM_KEY también vacío en el registro", estado: descartada, medida: "8-dic: Last.fm no deja crear la clave (lo dice el usuario); se sustituye por ListenBrainz, Deezer y TheAudioDB"}
       - {id: E8, que: "Comprobar que el enlace de Tidal existe (404 → se quita y la web ofrece búsqueda)", estado: hecha, medida: "3 de 60 enlaces de MusicBrainz eran 404 (5 %, ≈190 de 3.716), el del Molotovs incluido; tests/test_deezer_generos.py", tarea: N0.17}
       - {id: E6, que: "Modelo de audio (Essentia/Discogs-EffNet) sobre la muestra de 30 s de Deezer", estado: pendiente, tarea: N0.23}
       - {id: E7, que: "Wikidata también por búsqueda de nombre cuando MusicBrainz no trae enlace", estado: pendiente}

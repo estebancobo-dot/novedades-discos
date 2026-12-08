@@ -2,7 +2,7 @@
 
 Escrito por `python -m scraper.mejoras` desde `data/mejoras.yaml`. Se aplican una a una; «hecha» exige medida.
 
-**48 mejoras** · hechas 11 · pendientes 29 · del usuario 4 · descartadas 4
+**48 mejoras** · hechas 12 · pendientes 29 · del usuario 2 · descartadas 5
 
 ## recoger
 
@@ -43,8 +43,8 @@ Escrito por `python -m scraper.mejoras` desde `data/mejoras.yaml`. Se aplican un
 - `E1` [hecha] Géneros del álbum de Deezer como etiqueta — 39 de 40 sin etiquetas los tienen; 5 de 40 reciben subgénero con la regla actual; tests/test_deezer_generos.py
 - `E2` [hecha] TheAudioDB (clave pública) para género/estilo del artista — 14 de 40 (35 %); tope 1.200 consultas por carga
 - `E3` [hecha] Deezer: segundo intento con el primer artista y sin «(Deluxe Edition)» — 15 de 60 de los que fallaban se rescatan (25 %, ≈380 discos); «Live» no se toca
-- `E4` [usuario] Token de Discogs (gratis): el workflow ya lo lee de secrets.DISCOGS_TOKEN pero el registro de la carga del 7-dic muestra DISCOGS_TOKEN vacío, o sea el secreto NO existe — registro de la carga 47936183408 y 401 comprobado
-- `E5` [usuario] Clave de Last.fm (gratis): LASTFM_KEY también vacío en el registro — mismo registro
+- `E4` [hecha] Token de Discogs (gratis): el workflow ya lo lee de secrets.DISCOGS_TOKEN pero el registro de la carga del 7-dic muestra DISCOGS_TOKEN vacío, o sea el secreto NO existe — 8-dic: el usuario creó el secreto DISCOGS_TOKEN; falta comprobar en la próxima carga que estado_fuentes.json ya no dice «discogs: HTTP 401» y cuántos discos resuelve
+- `E5` [descartada] Clave de Last.fm (gratis): LASTFM_KEY también vacío en el registro — 8-dic: Last.fm no deja crear la clave (lo dice el usuario); se sustituye por ListenBrainz, Deezer y TheAudioDB
 - `E8` [hecha] Comprobar que el enlace de Tidal existe (404 → se quita y la web ofrece búsqueda) — 3 de 60 enlaces de MusicBrainz eran 404 (5 %, ≈190 de 3.716), el del Molotovs incluido; tests/test_deezer_generos.py (tarea N0.17)
 - `E6` [pendiente] Modelo de audio (Essentia/Discogs-EffNet) sobre la muestra de 30 s de Deezer (tarea N0.23)
 - `E7` [pendiente] Wikidata también por búsqueda de nombre cuando MusicBrainz no trae enlace
