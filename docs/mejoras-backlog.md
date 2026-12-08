@@ -81,7 +81,7 @@ Escrito por `python -m scraper.mejoras` desde `data/mejoras.yaml`. Se aplican un
 
 - `K1` [hecha] Regla de palabras antes de Claude — 88 % / 56 %
 - `K2` [descartada] Embeddings MiniLM y rapidfuzz para etiquetas — 48-65 % y 77 % (con 27 % de cobertura): peores que la regla
-- `K3` [pendiente] Ampliar la muestra revisada de 60 a 300 discos (tarea N0.19)
+- `K3` [pendiente] Ampliar la muestra revisada de 60 a 300 discos — 8-dic: de 60 a 84; de 24 revisados, 16 correctos (67 %), 5 parciales/incorrectos, 3 sin subgénero (tarea N0.19)
 - `K4` [pendiente] Modelo NLI sin ejemplos contra las 479 etiquetas (tarea N0.23)
 - `K5` [pendiente] Lista oficial de géneros de MusicBrainz (~2.000) y estilos de Discogs (400) como diccionario de alias de la taxonomía (tarea N0.23)
 - `K6` [pendiente] Árbol de géneros de Wikidata (subclase de, P279): llevar cualquier etiqueta a un nodo de nuestra taxonomía (tarea N0.10)

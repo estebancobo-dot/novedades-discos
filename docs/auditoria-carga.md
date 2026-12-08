@@ -114,3 +114,6 @@ depende de que alguna fuente nombre el disco. No hay que rehacer la app: es **un
 | Brooklyn Vegan | Feed existe, pero es noticias y conciertos: sin probar para reseñas |
 | Punknews | Sin feed confirmado: pendiente |
 | Sputnikmusic (géneros), Metacritic por género, AOTY por género | Metacritic ya se usa como referencia; AOTY bloquea; Sputnik pendiente de probar |
+
+### Muestra de clasificación ampliada (8-dic, N0.19 paso K3)
+Se revisaron 24 discos más (de 40 al azar; los 16 restantes no pude juzgarlos con seguridad y se dejaron fuera): **16 correctos, 5 parciales o incorrectos, 3 sin subgénero**. Errores típicos: deathcore leído como «metalcore», electrónica como «experimental-rock», álbumes de versiones country sin la familia country, y country/blues rock sin subgénero. Ya están en `data/revision_clasificacion.csv` (84 filas) y los correctos se comprueban cada semana. Objetivo siguiente: 300 filas.
