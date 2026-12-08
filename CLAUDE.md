@@ -7,7 +7,8 @@ corta (límite de tokens, de sesión o semanal).
 
 | Qué | Dónde |
 |---|---|
-| **Relevo de una página (si el contexto se corta)** | `docs/relevo.md` ← **lo más rápido para situarse** |
+| **Siguiente tarea y sus pasos** | `python -m scraper.tareas --siguiente` ← **lo primero** (orden, dependencias y bloqueos en `docs/tareas.md`; índice de docs en `docs/README.md`) |
+| **Relevo de una página (si el contexto se corta)** | `docs/relevo.md` |
 | **Progreso: qué se está haciendo, último paso y el siguiente** | `docs/progreso.md` ← **empieza aquí** |
 | Estado para el usuario: % hecho, en marcha, qué falta y días (se escribe solo) | `docs/estado.md` (pasos en `data/plan_cierre.yaml`) |
 | Plan único (bloques V, W, A–G, con estado y validación) | `docs/plan.md` |
