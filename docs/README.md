@@ -11,7 +11,7 @@ Regla: **se lee al empezar cada sesión solo lo de la columna «Cada sesión»**
 | `progreso.md` | a mano | solo el final | Diario largo (histórico) |
 | `plan.md`, `cierre.md` | a mano | no | Plan por bloques y criterios de cierre |
 | `requisitos.md`, `requisitos-web.md` | a mano | no | Qué debe cumplir los datos y la web (lo comprueba `data/requisitos.yaml`) |
-| `auditoria-carga.md`, `alternativas-por-fase.md`, `casos-de-uso.md` | a mano | al tocar la carga | Fases, medidas, alternativas gratuitas y casos de uso |
+| `mejoras-por-fase.md`, `auditoria-carga.md`, `alternativas-por-fase.md`, `casos-de-uso.md` | a mano | al tocar la carga | Fases, medidas, alternativas gratuitas y casos de uso |
 | `arquitectura.md` | a mano | al tocar ramas/workflows | Dos carriles, workflows |
 | `taxonomia.md`, `taxonomia-propuesta.md`, `fuentes.md` | mixto | al tocar géneros/fuentes | Géneros cerrados y fuentes |
 | `ux.md`, `ux-heuristicas.md`, `ux-navegacion.md` | a mano | solo N9 | Análisis de diseño (se rehace en N9) |

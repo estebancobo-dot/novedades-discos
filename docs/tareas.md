@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**95 tareas** · pendientes 13 · en curso 4 · hechas 78
+**96 tareas** · pendientes 14 · en curso 4 · hechas 78
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -13,19 +13,20 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 2 | N0.16 | Descubrir discos por etiqueta en MusicBrainz (tag:synthwave, retrowave, outrun, darksynth… por año) y compararlos con lo que tenemos: en 2025 MusicBrainz tiene 172 álbumes etiquetados synthwave y la web 80; ampliar sin saltarse límites (1 consulta/s) | en_curso | — | no | esperar la misma carga: el efecto de etiquetas_disco se ve al terminar | después |
 | 3 | N7.1 | Pruebas inestables (X25, X26) más robustas en GitHub: esperas por estado, no por tiempo | en_curso | — | no | se cuenta sola: 10 ejecuciones seguidas de «Pruebas» en verde (empezó de cero el 8-dic 04:36) | **sí** |
 | 4 | N0.19 | Completar la auditoría de la carga (docs/auditoria-carga.md): buscar de forma sistemática fuentes de reseñas y calendarios por género (generales, especializadas, agregadores, APIs) y medir la precisión de cada fase con una muestra revisada | pendiente | — | **sí** |  | después |
-| 5 | N0.21 | Evaluar con medidas las alternativas gratuitas de docs/alternativas-por-fase.md, empezando por tres: volcado de MusicBrainz como universo, embeddings (all-MiniLM-L6-v2) para las etiquetas y rapidfuzz para duplicados; adoptar solo las que mejoren la medida | pendiente | N0.20 | no |  | después |
-| 6 | N0.17 | Enlaces de Tidal: comprobar en el móvil del usuario qué pasa al tocarlo (la búsqueda tidal.com/search?q= es la canónica pero no se pudo abrir desde el servidor) y, si falla, usar el enlace de álbum de la API pública de Tidal o ocultar el botón sin enlace directo | pendiente | — | no | leer condiciones y límites de Odesli (song.link) antes de usarlo | después |
-| 7 | N0.10 | 535 discos «Sin subgénero»: bajar con reglas de la taxonomía (sin crear subgéneros) | pendiente | N0.21 | no | el usuario no pone Claude: se resuelve con la regla de palabras, Wikidata y la alternativa que gane en N0.21 | **sí** |
-| 8 | N0.14 | Revisar la excepción de resenas_por_mes (indiepop y punk/garage de dic-2025) tras la próxima recogida semanal: quitarla si el mes supera el umbral | pendiente | N0.20 | no | depende de que lleguen más reseñas de dic-2025 tras el relleno | después |
-| 9 | N0.7 | Q039/Q069: listas del usuario (yearendlists) tenidas en cuenta, comprobado en la web | pendiente | N0.19 | no | necesita fuentes con listas de fin de año de 2023 y 2024 (hoy 2 listas cada año) | **sí** |
-| 10 | N0.8 | Americana UK y Louder Than War bloqueadas: buscar fuente alternativa legal (sin saltar bloqueos) | pendiente | N0.19 | no | buscar una fuente alternativa legal; no se salta ningún bloqueo | después |
-| 11 | N3.4 | 262 discos sin portada: buscar en Deezer, iTunes y Cover Art Archive (solo fuentes ya permitidas) | pendiente | N0.20 | no | iTunes apagado; 428 sin id de MusicBrainz; mejora con los ids de la fuente nueva | **sí** |
-| 12 | N3.3 | Copiar a `site/img` las ~237 portadas que aún vienen de fuera | pendiente | — | no | decisión del usuario: ¿re-alojar portadas de revistas (263)? Hasta entonces no se hace | **sí** |
-| 13 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | pendiente | N3.3 | no | necesita imágenes más grandes que las de 250 px | después |
-| 14 | N4.12 | Ficha de artista: país, años activos, miembros y estilos con datos de fuentes abiertas (sin copiar biografías) | pendiente | — | **sí** |  | después |
-| 15 | N4.13 | Ficha de disco: duración total, formato y duración por tema con datos abiertos | pendiente | — | **sí** |  | después |
-| 16 | N4.14 | Mejores canciones del año y agregado de todas las listas anuales | pendiente | — | **sí** |  | después |
-| 17 | N9.1 | SEMANA QUE VIENE, con Opus y esfuerzo alto: rehacer desde cero el análisis UX y de diseño pantalla por pantalla (Novedades, Lo mejor, Próximos, Mi música, ficha de disco, artista, Géneros, filtros, buscador) frente a AllMusic, AOTY, RYM, Metacritic, Pitchfork, NMT y a guías de usabilidad web y móvil buscadas y citadas en internet; qué hacen, qué dicen las guías, qué tenemos (captura propia), qué falla y una tarea por hueco. El borrador del 7-dic se descartó (no valía) | en_curso | — | no | semana que viene, con un modelo fuerte (decisión del usuario) | después |
+| 5 | N0.23 | Mejoras por fase: medir uno a uno los candidatos gratuitos de docs/mejoras-por-fase.md (volcado MusicBrainz, modelos de audio, NLI, sentimiento, TheAudioDB/fanart.tv) y adoptar solo lo que supere la medida actual | pendiente | N0.20 | no |  | después |
+| 6 | N0.21 | Evaluar con medidas las alternativas gratuitas de docs/alternativas-por-fase.md, empezando por tres: volcado de MusicBrainz como universo, embeddings (all-MiniLM-L6-v2) para las etiquetas y rapidfuzz para duplicados; adoptar solo las que mejoren la medida | pendiente | N0.20 | no |  | después |
+| 7 | N0.17 | Enlaces de Tidal: comprobar en el móvil del usuario qué pasa al tocarlo (la búsqueda tidal.com/search?q= es la canónica pero no se pudo abrir desde el servidor) y, si falla, usar el enlace de álbum de la API pública de Tidal o ocultar el botón sin enlace directo | pendiente | — | no | Odesli ya no tiene API pública sin clave (401 PUBLIC_API_ACCESS_DEPRECATED, comprobado 8-dic). Sin enlace directo Tidal solo abre la web; falta probar en el móvil del usuario si tidal://search abre la app | después |
+| 8 | N0.10 | 535 discos «Sin subgénero»: bajar con reglas de la taxonomía (sin crear subgéneros) | pendiente | N0.21 | no | el usuario no pone Claude: se resuelve con la regla de palabras, Wikidata y la alternativa que gane en N0.21 | **sí** |
+| 9 | N0.14 | Revisar la excepción de resenas_por_mes (indiepop y punk/garage de dic-2025) tras la próxima recogida semanal: quitarla si el mes supera el umbral | pendiente | N0.20 | no | depende de que lleguen más reseñas de dic-2025 tras el relleno | después |
+| 10 | N0.7 | Q039/Q069: listas del usuario (yearendlists) tenidas en cuenta, comprobado en la web | pendiente | N0.19 | no | necesita fuentes con listas de fin de año de 2023 y 2024 (hoy 2 listas cada año) | **sí** |
+| 11 | N0.8 | Americana UK y Louder Than War bloqueadas: buscar fuente alternativa legal (sin saltar bloqueos) | pendiente | N0.19 | no | buscar una fuente alternativa legal; no se salta ningún bloqueo | después |
+| 12 | N3.4 | 262 discos sin portada: buscar en Deezer, iTunes y Cover Art Archive (solo fuentes ya permitidas) | pendiente | N0.20 | no | iTunes apagado; 428 sin id de MusicBrainz; mejora con los ids de la fuente nueva | **sí** |
+| 13 | N3.3 | Copiar a `site/img` las ~237 portadas que aún vienen de fuera | pendiente | — | no | decisión del usuario: ¿re-alojar portadas de revistas (263)? Hasta entonces no se hace | **sí** |
+| 14 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | pendiente | N3.3 | no | necesita imágenes más grandes que las de 250 px | después |
+| 15 | N4.12 | Ficha de artista: país, años activos, miembros y estilos con datos de fuentes abiertas (sin copiar biografías) | pendiente | — | **sí** |  | después |
+| 16 | N4.13 | Ficha de disco: duración total, formato y duración por tema con datos abiertos | pendiente | — | **sí** |  | después |
+| 17 | N4.14 | Mejores canciones del año y agregado de todas las listas anuales | pendiente | — | **sí** |  | después |
+| 18 | N9.1 | SEMANA QUE VIENE, con Opus y esfuerzo alto: rehacer desde cero el análisis UX y de diseño pantalla por pantalla (Novedades, Lo mejor, Próximos, Mi música, ficha de disco, artista, Géneros, filtros, buscador) frente a AllMusic, AOTY, RYM, Metacritic, Pitchfork, NMT y a guías de usabilidad web y móvil buscadas y citadas en internet; qué hacen, qué dicen las guías, qué tenemos (captura propia), qué falla y una tarea por hueco. El borrador del 7-dic se descartó (no valía) | en_curso | — | no | semana que viene, con un modelo fuerte (decisión del usuario) | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -49,10 +50,20 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 
 **N0.19** — Completar la auditoría de la carga (docs/auditoria-carga.md): buscar de forma sistemática fuentes de reseñas y calendarios por género (generales, especializadas, agregadores, APIs) y medir la precisión de cada fase con una muestra revisada
 
-1. Para cada fase de docs/auditoria-carga.md §5: definir la medida, la muestra y la alternativa a comparar
-2. Empezar por recoger (cobertura: N0.20), clasificar (ampliar data/revision_clasificacion.csv de 60 a 300 discos de todas las familias), enriquecer
-3. Buscar de forma sistemática fuentes de reseñas por género (blues, folk, indie, punk) y probarlas con scraper.probar; las que sirvan van a data/fuentes.yaml
-4. Escribir las medidas en docs/auditoria-carga.md y comprobarlas cada semana
+1. HECHO 8-dic: recoger/enriquecer/clasificar medidos (§7) y géneros de Deezer aprovechados; falta repetir la muestra tras la carga
+2. Para cada fase de docs/auditoria-carga.md §5: definir la medida, la muestra y la alternativa a comparar
+3. Empezar por recoger (cobertura: N0.20), clasificar (ampliar data/revision_clasificacion.csv de 60 a 300 discos de todas las familias), enriquecer
+4. HECHO 1ª pasada 8-dic (folkandtumble añadida, ver auditoria-carga.md); faltan punk (Punknews, Dying Scene ya está), Sputnikmusic y jazz/soul si se amplían géneros
+5. Buscar de forma sistemática fuentes de reseñas por género (blues, folk, indie, punk) y probarlas con scraper.probar; las que sirvan van a data/fuentes.yaml
+6. Escribir las medidas en docs/auditoria-carga.md y comprobarlas cada semana
+
+**N0.23** — Mejoras por fase: medir uno a uno los candidatos gratuitos de docs/mejoras-por-fase.md (volcado MusicBrainz, modelos de audio, NLI, sentimiento, TheAudioDB/fanart.tv) y adoptar solo lo que supere la medida actual
+
+1. a) volcado MusicBrainz: discos por mes frente a nuestros
+2. b) Discogs-EffNet o Essentia sobre 100 previas de Deezer sin etiquetas
+3. c) sentimiento de reseñas frente a notas reales
+4. d) NLI frente a las 479 etiquetas
+5. e) TheAudioDB/fanart.tv para las portadas sin MBID
 
 **N0.21** — Evaluar con medidas las alternativas gratuitas de docs/alternativas-por-fase.md, empezando por tres: volcado de MusicBrainz como universo, embeddings (all-MiniLM-L6-v2) para las etiquetas y rapidfuzz para duplicados; adoptar solo las que mejoren la medida
 
@@ -67,6 +78,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 2. Si valen: módulo que pide el enlace de Tidal a partir del de Spotify/Deezer y lo guarda; priorizar los discos más recientes
 3. Si no valen: botón de Tidal diferenciado, sin simular la app
 4. Prueba web del enlace y confirmación del usuario en su móvil
+5. HECHO 8-dic: página site/prueba-tidal.html con 7 variantes; esperar a que el usuario diga cuáles abren la app
 
 
 # Todas las tareas, por grupo
@@ -251,3 +263,4 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N0.20 | Una implementación más de la fase recoger (no se rehace la app): leer cada día los lanzamientos del mundo (ListenBrainz fresh-releases, gratis) y medir cada semana cuántos álbumes de nuestros géneros están en la web; descubrir con las etiquetas del disco y del artista los que faltan | scraper/radar.py, data/fuentes.yaml, data/config.yaml | comprobación cobertura_universo: ≥ 80 % de los álbumes con etiqueta de nuestros géneros de las últimas 4 semanas están en la web o descartados con motivo | en_curso |
 | N0.21 | Evaluar con medidas las alternativas gratuitas de docs/alternativas-por-fase.md, empezando por tres: volcado de MusicBrainz como universo, embeddings (all-MiniLM-L6-v2) para las etiquetas y rapidfuzz para duplicados; adoptar solo las que mejoren la medida | docs/alternativas-por-fase.md, requirements.txt, scraper/mapear.py | tabla con medida antes/después de cada alternativa en docs/alternativas-por-fase.md; test que falla si baja la precisión de la regla adoptada | pendiente |
 | N0.22 | Gestión del proyecto: dependencias, bloqueos y pasos de bajo nivel por tarea; «siguiente tarea» automática; índice de docs | scraper/tareas.py, data/tareas.yaml, docs/README.md, CLAUDE.md | tests/test_tareas.py (dependencias existen, sin ciclos, orden respeta dependencias) y python -m scraper.tareas --siguiente | hecha |
+| N0.23 | Mejoras por fase: medir uno a uno los candidatos gratuitos de docs/mejoras-por-fase.md (volcado MusicBrainz, modelos de audio, NLI, sentimiento, TheAudioDB/fanart.tv) y adoptar solo lo que supere la medida actual | docs/mejoras-por-fase.md, docs/alternativas-por-fase.md, scraper/enriquecer.py | cada candidato con cifra frente a la medida base en docs/alternativas-por-fase.md; test del que se adopte | pendiente |

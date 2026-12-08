@@ -1261,6 +1261,19 @@ fuentes:
   patrones:
     - '^Album Review:\s*(?P<artista>[^\n]{1,80}?)\s+[–-]\s+(?P<titulo>[^\n]{1,120})$'
 
+- id: folkandtumble
+  nombre: Folk and Tumble – reseñas (folk, americana, blues)
+  web: https://folkandtumble.com
+  familia: todas
+  rol: resena
+  mixta: true
+  lector: rss
+  # robots.txt permite leer (comprobado 8-dic-2026); titulares «Título – Artista»
+  urls: [https://folkandtumble.com/audio-category/album-reviews/feed/]
+  paginacion: {plantilla: "https://folkandtumble.com/audio-category/album-reviews/feed/?paged={n}", desde: 2, hasta: 30}
+  patrones:
+    - '^(?P<titulo>[^\n]{1,120}?)\s+[–-]\s+(?P<artista>[^\n–]{1,80}?)\s*$'
+
 - id: folking
   nombre: Folking.com – reseñas (folk)
   web: https://www.folking.com

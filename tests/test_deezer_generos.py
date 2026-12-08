@@ -1,0 +1,30 @@
+"""N0.19: los géneros de Deezer (39 de 40 discos sin etiquetas los tenían) rescatan discos que antes se descartaban."""
+from collections import Counter
+from scraper.clasificar import Taxonomia, cargar_mapeo, clasificar_disco
+from scraper.config import cargar_config, cargar_yaml, ruta
+
+CFG = cargar_config()
+TAX = Taxonomia(cargar_yaml(CFG["rutas"]["taxonomia"]))
+MAPEO = cargar_mapeo(ruta(CFG["rutas"]["mapeo_etiquetas"]))
+
+
+def clasif(generos):
+    d = {"artista": "x", "titulo": "y", "etiquetas_extra": [{"etiqueta": g, "origen": "deezer"} for g in generos]}
+    return clasificar_disco(d, TAX, MAPEO, Counter(), {})
+
+
+def test_country_de_deezer_suma_familia():
+    assert "country" in clasif(["Country"])["familias_suman"]
+
+
+def test_blues_de_deezer_suma_familia():
+    assert "blues" in clasif(["Rock", "Blues"])["familias_suman"]
+
+
+def test_pop_y_electro_no_entran():
+    r = clasif(["Pop"]); assert not r["subgeneros"] and not r["familias_suman"]
+    r = clasif(["Electro", "Dance"]); assert not r["subgeneros"] and not r["familias_suman"]
+
+
+def test_indie_rock_da_subgenero():
+    assert "indie-rock" in clasif(["Alternative", "Indie Rock/Rock Pop"])["subgeneros"]

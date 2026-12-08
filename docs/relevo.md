@@ -92,3 +92,6 @@ Hecho hoy: N0.4, N0.15, N4.22, N4.7, N4.26, regla de palabras sin IA (mapear), a
 
 ## 8-dic · Gestión del proyecto (N0.22)
 Tareas con `depende`/`bloqueo`/`pasos`; `python -m scraper.tareas --siguiente` da la siguiente lista; `docs/README.md` clasifica los docs. Orden: N0.20, N0.16 (esperan la carga) → N7.1 → N0.19 → N0.21 → N0.17 → resto; N9.1 la semana que viene.
+
+## 8-dic · N0.19 empezada
+Medido (docs/auditoria-carga.md §7): 4.073 descartados sin etiquetas, enriquecimiento resuelve 3,5 %. Cambio: géneros de Deezer como etiqueta (enriquecer.py). Siguiente: tras la carga, mirar `estado_fuentes.json → etiquetas_extra`; luego probar MusicBrainz por artista para radar_deezer y revisar `DISCOGS_TOKEN` (401).

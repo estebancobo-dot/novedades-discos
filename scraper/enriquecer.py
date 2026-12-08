@@ -180,13 +180,15 @@ class Extras:
         if not album_id:
             return {}
         k = f"dza:{album_id}"
-        if k in self.cache:
+        if k in self.cache and "generos" in self.cache[k]:
             return self.cache[k]
         d = self._json("deezer", f"https://api.deezer.com/album/{album_id}")
         if d is None or d.get("error"):
-            return {}
+            return self.cache.get(k, {})
+        generos = [g["name"] for g in (d.get("genres") or {}).get("data", []) if g.get("name")]     # N0.19: 39 de 40 sin etiquetas los tenían
         res = {x: v for x, v in {"sello": (d.get("label") or "").strip() or None, "fecha": d.get("release_date"),
                                   "tipo": d.get("record_type")}.items() if v}
+        res["generos"] = generos
         self.cache[k] = res
         return res
 
@@ -363,6 +365,8 @@ def main():
                 d.setdefault("enlaces", {}).setdefault("apple", it.get("url"))
                 if it.get("genero"):
                     extra.append({"etiqueta": it["genero"], "origen": "itunes"})
+        if cfg.get("deezer", {}).get("generos", True) and (d.get("deezer") or {}).get("id"):
+            extra += [{"etiqueta": g, "origen": "deezer"} for g in ex.deezer_disco(d["deezer"]["id"]).get("generos", [])]
         d["etiquetas_extra"] = extra
         return 1, int(bool(extra and clasificar_disco(d, tax, mapeo, Counter(), {})["subgeneros"]))
 

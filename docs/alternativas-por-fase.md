@@ -38,3 +38,16 @@ en nuestros datos son **1.062 discos de 2025 y 791 de 2026** (≈ 80–130 por m
 1. Clasificación de etiquetas: las 3.021 respuestas de Claude y las 60 revisadas a mano (`data/revision_clasificacion.csv`) como referencia; la alternativa entra si iguala o mejora el 88 % / 56 % de la regla de palabras.
 2. Cobertura: la semana de referencia de ListenBrainz (hoy 2 de 40) y MusicBrainz por etiqueta (hoy 5 de 100 en synthwave).
 3. Identidad/duplicados: pares conocidos de duplicados y de «mismo disco, título distinto».
+
+## Resultados medidos (8-dic) — N0.21
+Prueba con las 479 etiquetas que ya tienen subgénero válido (regla, Wikidata o Claude), 80 % para aprender y 20 % (95) para comprobar:
+
+| Alternativa | Responde | Precisión | Comparada con |
+|---|---:|---:|---|
+| Regla de palabras (ya en uso) | 56 % | 88 % | — |
+| rapidfuzz (parecido de texto ≥ 88) | 27 % (26/95) | 77 % | peor que la regla |
+| Embeddings MiniLM, vecino más cercano, umbral 0,8 | 31 % (29/95) | 65 % | peor |
+| Embeddings MiniLM, umbral 0,9 | 7 % | 86 % | responde casi nada |
+| Embeddings MiniLM, sin umbral | 100 % | 48 % | inservible |
+
+**Decisión: no se adoptan** para clasificar etiquetas; la regla de palabras + Wikidata + los géneros de Deezer rinden más. Sin medir todavía: volcado de MusicBrainz (para cobertura de discos por mes, requiere workflow aparte).
