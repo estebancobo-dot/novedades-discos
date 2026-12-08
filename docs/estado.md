@@ -1,18 +1,18 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-08 15:43 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-08T12:53:30+00:00.
+Escrito solo el 2026-12-08 15:43 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-08T15:43:35+00:00.
 
 > Hay un proceso en marcha: los números de abajo son de la última validación y pueden estar desfasados hasta que termine.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 219 de 233 en verde (**94 %**) · 🟡 aviso 4 · 🔴 fallo 2 · ⚫ sin comprobar 8
-- **Tus peticiones del chat**: 103 de 119 cumplidas (**87 %**); 1 rechazada por una regla tuya
+- **Requisitos**: 220 de 233 en verde (**94 %**) · 🟡 aviso 3 · 🔴 fallo 2 · ⚫ sin comprobar 8
+- **Tus peticiones del chat**: 104 de 119 cumplidas (**87 %**); 1 rechazada por una regla tuya
 - **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 5/5 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36
 
 ## En marcha
 
-- Proceso de datos (incremental), empezado el 2026-12-08 13:01 UTC: fase **—** (11 de 13). Faltan: validar, auditoria.
+- Proceso de datos (incremental), empezado el 2026-12-08 13:01 UTC: fase **—** (12 de 13). Faltan: auditoria.
 
 ## Qué falta para terminar
 
@@ -39,7 +39,6 @@ Un paso está hecho cuando todos sus requisitos están en verde. Los días son e
 
 ## Tus peticiones pendientes
 
-- Q004 (mensaje 1): Etiquetas que no encajan: al LLM una sola vez y guardar la respuesta en mapeo_etiquetas.csv — falta R10
 - Q009 (mensaje 1): Datos de cada disco (artista, título, fecha, sello, subgéneros, etiquetas, portada, pistas, tipo, fuentes, reseñas, enlaces); los EP se descartan — falta R26
 - Q038 (mensaje 32): No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33) — falta P4
 - Q043 (mensaje 47): Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? — falta P4

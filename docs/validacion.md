@@ -9,7 +9,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Capa | 🟢 | 🟡 | 🔴 | ⚪ | ⚫ |
 |---|---:|---:|---:|---:|---:|
 | alcance | 1 | 0 | 0 | 0 | 0 |
-| clasificacion | 6 | 1 | 0 | 0 | 0 |
+| clasificacion | 7 | 0 | 0 | 0 | 0 |
 | datos | 10 | 0 | 2 | 0 | 0 |
 | descubrimiento | 3 | 1 | 0 | 0 | 0 |
 | estudio | 2 | 0 | 0 | 0 | 0 |
@@ -22,67 +22,50 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | validacion | 5 | 0 | 0 | 0 | 0 |
 | web | 151 | 0 | 0 | 0 | 5 |
 
-**Total: 233 requisitos** · cumplen 219 · aviso 4 · no cumplen 2 · sin datos 0 · sin comprobación 8
+**Total: 233 requisitos** · cumplen 220 · aviso 3 · no cumplen 2 · sin datos 0 · sin comprobación 8
 
 ## Cambios bruscos frente a la ejecución anterior
 
-- familia «folk»: 1356 → 2123
-- familia «indiepop»: 1516 → 2722
-- familia «rock»: 1745 → 2308
-- familia «blues»: 798 → 1203
-- familia «synthdark»: 892 → 1475
-- fuente «americanauk»: 39 → 1003
-- fuente «americanahighways»: 32 → 1058
-- fuente «getreadytorock»: 20 → 532
-- fuente «pauseandplay»: 101 → 1281
-- fuente «wikipedia»: 1788 → 3563
-- fuente «sideline»: 68 → 950
-- fuente «angrymetalguy»: 48 → 1179
-- fuente «distortedsound»: 27 → 738
-- fuente «louderthanwar»: 22 → 263
-- fuente «radar_musicbrainz»: 241 → 7681
-- fuente «radar_deezer»: 394 → 11485
-- fuente «beatsperminute»: 41 → 355
-- motivo «fuera de la ventana»: 35 → 6
-- motivo «idioma fra»: 63 → 91
-- motivo «otro género»: 928 → 1364
+- familia «folk»: 1356 → 2190
+- familia «indiepop»: 1516 → 3011
+- familia «rock»: 1745 → 2469
+- familia «hardrock»: 991 → 1326
+- familia «synthdark»: 892 → 1533
+- familia «blues»: 798 → 1229
+- fuente «wikipedia»: 1788 → 3564
+- fuente «radar_musicbrainz»: 241 → 318
+- motivo «idioma fra»: 63 → 93
+- motivo «otro género»: 928 → 1452
+- fuente «whiskeyriff» ha dejado de dar discos (1 → 0)
+- fuente «blabbermouth» ha dejado de dar discos (1 → 0)
 
 ## Comprobaciones que fallan o avisan
 
-- 🔴 **enlace_directo**: enlace directo por servicio — tidal 31.7 % · spotify 36.1 % · apple 41.7 %
-    - tidal 31.7 % (mínimo 35 %)
-    - apple 41.7 % (mínimo 45 %)
-- 🔴 **resenas_cobertura**: 5711 de 12393 discos publicados con reseñas (mínimo 50.0 %) — con_resena_pct 46.1, media_por_disco 2.1, con_3_o_mas 1018, con_agregador_integrado 916
-- 🔴 **resenas_por_mes**: % de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media — blues {'2025-01': 57.1, '2025-02': 45.8, '2025-03': 51.2, '2025-04': 42.3, '2025-05': 34.9, '2025-06': 59.1, '2025-07': 42.1, '2025-08': 70.8, '2025-09': 59.6, '2025-10': 57.6, '2025-11': 55.7, '2025-12': 59.4, '2026-01': 67.9, '2026-02': 64.0, '2026-03': 68.3, '2026-04': 48.1, '2026-05': 64.1, '2026-06': 56.9, '2026-07': 58.2, '2026-08': 53.3, '2026-09': 62.0, '2026-10': 52.4}, country {'2025-01': 85.0, '2025-02': 75.7, '2025-03': 70.8, '2025-04': 73.0, '2025-05': 69.9, '2025-06': 78.8, '2025-07': 69.8, '2025-08': 72.3, '2025-09': 76.3, '2025-10': 75.4, '2025-11': 80.6, '2025-12': 68.6, '2026-01': 63.8, '2026-02': 61.2, '2026-03': 66.3, '2026-04': 58.9, '2026-05': 58.1, '2026-06': 54.5, '2026-07': 64.9, '2026-08': 51.2, '2026-09': 62.1, '2026-10': 58.5}, folk {'2025-01': 69.4, '2025-02': 65.2, '2025-03': 60.2, '2025-04': 67.5, '2025-05': 54.8, '2025-06': 68.0, '2025-07': 62.7, '2025-08': 69.9, '2025-09': 68.0, '2025-10': 62.5, '2025-11': 53.2, '2025-12': 56.7, '2026-01': 48.6, '2026-02': 43.4, '2026-03': 59.8, '2026-04': 49.5, '2026-05': 47.6, '2026-06': 53.3, '2026-07': 48.7, '2026-08': 54.0, '2026-09': 58.7, '2026-10': 52.3}, hardrock {'2025-01': 50.0, '2025-02': 43.6, '2025-03': 50.0, '2025-04': 48.9, '2025-05': 49.1, '2025-06': 61.4, '2025-07': 60.4, '2025-08': 51.2, '2025-09': 53.7, '2025-10': 48.1, '2025-11': 47.8, '2025-12': 36.0, '2026-01': 39.2, '2026-02': 41.9, '2026-03': 55.8, '2026-04': 50.9, '2026-05': 55.2, '2026-06': 65.9, '2026-07': 28.3, '2026-08': 28.6, '2026-09': 30.9, '2026-10': 30.8}, indiepop {'2025-01': 27.0, '2025-02': 43.5, '2025-03': 40.0, '2025-04': 47.1, '2025-05': 39.8, '2025-06': 40.9, '2025-07': 35.4, '2025-08': 43.7, '2025-09': 33.6, '2025-10': 31.8, '2025-11': 27.3, '2025-12': 11.3, '2026-01': 30.1, '2026-02': 34.9, '2026-03': 35.2, '2026-04': 33.1, '2026-05': 36.6, '2026-06': 32.8, '2026-07': 35.2, '2026-08': 29.4, '2026-09': 31.6, '2026-10': 21.7}, metal {'2025-01': 61.9, '2025-02': 57.3, '2025-03': 69.1, '2025-04': 60.7, '2025-05': 61.2, '2025-06': 68.4, '2025-07': 65.9, '2025-08': 63.2, '2025-09': 56.9, '2025-10': 60.5, '2025-11': 61.1, '2025-12': 34.1, '2026-01': 53.7, '2026-02': 63.9, '2026-03': 62.3, '2026-04': 57.1, '2026-05': 63.2, '2026-06': 56.1, '2026-07': 60.0, '2026-08': 61.8, '2026-09': 57.9, '2026-10': 50.3}, punkgarage {'2025-01': 69.7, '2025-02': 46.2, '2025-03': 47.2, '2025-04': 38.6, '2025-05': 57.1, '2025-06': 47.4, '2025-07': 41.7, '2025-08': 47.3, '2025-09': 31.3, '2025-10': 37.7, '2025-11': 41.0, '2025-12': 26.1, '2026-01': 47.2, '2026-02': 45.1, '2026-03': 50.0, '2026-04': 47.1, '2026-05': 46.6, '2026-06': 43.3, '2026-07': 61.1, '2026-08': 40.0, '2026-09': 39.0, '2026-10': 25.8}, rock {'2025-01': 27.4, '2025-02': 36.3, '2025-03': 40.2, '2025-04': 39.0, '2025-05': 35.2, '2025-06': 51.1, '2025-07': 35.6, '2025-08': 50.0, '2025-09': 49.4, '2025-10': 48.1, '2025-11': 36.7, '2025-12': 17.5, '2026-01': 34.1, '2026-02': 33.7, '2026-03': 38.1, '2026-04': 37.6, '2026-05': 38.7, '2026-06': 45.9, '2026-07': 41.3, '2026-08': 36.1, '2026-09': 41.0, '2026-10': 30.1}
-    - rock 2025-12: 17.5 % (media de la familia 38 %)
-- 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 4 ya revisados — 7
+- 🔴 **enlace_directo**: enlace directo por servicio — tidal 31.1 % · spotify 35.3 % · apple 40.8 %
+    - tidal 31.1 % (mínimo 35 %)
+    - apple 40.8 % (mínimo 45 %)
+- 🔴 **resenas_cobertura**: 5726 de 12727 discos publicados con reseñas (mínimo 50.0 %) — con_resena_pct 45.0, media_por_disco 2.1, con_3_o_mas 1025, con_agregador_integrado 918
+- 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 2 ya revisados — 7
     - Tuk Smith & The Restless Hearts – Troubled Paradise: EP (según la fuente)
-    - Parker Barrow – Hold The Mash: EP según MusicBrainz
     - Armand Hammer & The Alchemist – Mercy: clasificación: fuente mixta y ningún subgénero de la taxonom
     - billy woods – Golliwog: clasificación: fuente mixta y ningún subgénero de la taxonom
+    - Wednesday – Bleeds: clasificación: fuente mixta y ningún subgénero de la taxonom
     - Wet Leg – Moisturizer: clasificación: fuente mixta y ningún subgénero de la taxonom
-- 🟡 **titulos_de_noticia**: títulos con palabras de titular (revisar si son discos) — 11
+- 🟡 **titulos_de_noticia**: títulos con palabras de titular (revisar si son discos) — 12
     - Ewah – Houston Nights | The Playlist
     - video forum – digital heaven
     - Lucy Liyou – Every Video Without Your Face, Every Sound Without Your Name
     - Various Artists, Ippei Torii, John Fraser & Vasili Igor – Ena: Dream Bbq (Chapter 1) [Original Video Game Soundtrack]
     - Playlist Influencer – New Scene
-- 🟡 **mapeo_sin_pendientes**: etiquetas pendientes que dejan discos sin subgénero; ids que no existen — pendientes 60, en_discos_sin_subgenero 6, ids_invalidos 0
-    - Wolf Records International GMBH
-    - Woody Mann
-    - Yes Thank You
-    - Yoshino Shigihara
-    - ZYX-Music
 - 🟡 **perdidos_reportados**: 2 de 3 en la web; 1 con causa apuntada — 2
     - Zeitgeist – These Colours: comprobado 2026-12-06: no figura en MusicBrainz ni en Deezer (búsqueda por artista y por título); sin fuente que lo anuncie no se puede añadir
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**120 peticiones** sacadas del chat · cumplidas 103 · pendientes 16 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
+**120 peticiones** sacadas del chat · cumplidas 104 · pendientes 15 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
 
 | Petición | Mensaje | Qué pediste | Estado | Requisitos que faltan |
 |---|---:|---|---|---|
-| Q004 | 1 | Etiquetas que no encajan: al LLM una sola vez y guardar la respuesta en mapeo_etiquetas.csv | 🔴 pendiente | R10 |
 | Q009 | 1 | Datos de cada disco (artista, título, fecha, sello, subgéneros, etiquetas, portada, pistas, tipo, fuentes, res | 🔴 pendiente | R26 |
 | Q038 | 32 | No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33) | 🔴 pendiente | P4 |
 | Q043 | 47 | Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? | 🔴 pendiente | P4 |
@@ -102,6 +85,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q001 | 1 | Web de novedades de country/americana/folk y hard rock/AOR, solo discos en inglés | 🟢 cumplida | — |
 | Q002 | 1 | Mejor que el mercado frente a AOTY y la prensa: más discos, antes y con el subgénero correcto; si no, decirlo | 🟢 cumplida | — |
 | Q003 | 1 | Taxonomía cerrada con alias, varios subgéneros por disco y subgéneros frontera | 🟢 cumplida | — |
+| Q004 | 1 | Etiquetas que no encajan: al LLM una sola vez y guardar la respuesta en mapeo_etiquetas.csv | 🟢 cumplida | — |
 | Q005 | 1 | Nunca crear subgéneros automáticamente: proponerlos en el informe | 🟢 cumplida | — |
 | Q006 | 1 | Fuentes de prensa, listados y sellos concretos, verificadas una a una; descartar las de captcha | 🟢 cumplida | — |
 | Q007 | 1 | Enriquecer con Bandcamp y MusicBrainz a 1 petición/4 s y 1/s; ante captcha o bloqueo, parar y avisar | 🟢 cumplida | — |
@@ -236,7 +220,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R7 | "Lo mejor de cada año" | web | 🟢 cumple |
 | R8 | Taxonomía cerrada del usuario con alias | clasificacion | 🟢 cumple |
 | R9 | Familias "en foco" de agenda-conciertos (rock y metal, punk y garage, indie y pop-rock, bl | clasificacion | 🟢 cumple |
-| R10 | Etiqueta nueva → LLM una sola vez → mapeo_etiquetas.csv | clasificacion | 🟡 aviso |
+| R10 | Etiqueta nueva → LLM una sola vez → mapeo_etiquetas.csv | clasificacion | 🟢 cumple |
 | R11 | Nunca crear subgéneros; proponerlos en el informe | clasificacion | 🟢 cumple |
 | R12 | LLM solo con el plan Pro, sin pagar API | procesos | 🟢 cumple |
 | R13 | Clasificación correcta | clasificacion | 🟢 cumple |
