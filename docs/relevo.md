@@ -98,3 +98,6 @@ Medido (docs/auditoria-carga.md §7): 4.073 descartados sin etiquetas, enriqueci
 
 ## 8-dic · Tidal con datos reales
 Enlace del usuario a «The Molotovs – Wasted on Youth» daba «no existe»: tidal.com/album/ID devuelve 404 (comprobado). Muestra de 60: 57 vivos, 3 muertos (5 %). `enriquecer.tidal_vivo` comprueba y quita los muertos (máx. 1.500 por carga, caché 60/14 días). Efecto real: en la próxima carga.
+
+## 8-dic 08:00 · Pruebas rojas por previa obsoleta
+`datos` queda a medias durante una carga larga: index.html (previa) se actualizó a las 04:55 pero site/data/inicio.json es de las 01:03 → "las primeras 6 tarjetas coinciden" falla (Doomsayer/Entropy, desempate por fama). Arreglo: `python -m scraper.web` tras `superponer` en pruebas.yml (web) y publicar.yml (regenera en 12 s). También test_criticas_bloqueo ya no depende de la rama datos.
