@@ -87,6 +87,13 @@ def artistas_de_interes(config: dict) -> tuple[set[str], set[str]]:
     return ids, nombres
 
 
+def etiqueta_de_interes(rg: dict, etiquetas: set[str]) -> bool:
+    """¿El propio disco (release-group) lleva en MusicBrainz una de las etiquetas de `etiquetas_disco`?
+    Sirve para géneros pequeños (synthwave) cuyos artistas casi nunca tienen etiquetas propias: el 8-dic-2026
+    MusicBrainz tenía 100 álbumes de synthwave de 2025 y solo 5 estaban en la web."""
+    return bool(etiquetas) and any(normalizar(t.get("name")) in etiquetas for t in rg.get("tags") or [] if isinstance(t, dict))
+
+
 def leer_radar(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente:
     res = ResultadoFuente(cfg["id"])
     ids, nombres = artistas_de_interes(config)
@@ -96,6 +103,7 @@ def leer_radar(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente:
     lo = desde or hoy - dt.timedelta(days=30)
     hi = hoy + dt.timedelta(days=int(cfg.get("dias_adelante", 180)))
     tipos = cfg.get("tipos", "primarytype:album")
+    etiquetas_rg = {normalizar(str(e)) for e in cfg.get("etiquetas_disco") or []}
     vistos = set()
     tramos = list(_trozos_mensuales(lo, hi))
     # MusicBrainz tarda segundos en responder: varios tramos a la vez, sin pasar de su ritmo (candado por web)
@@ -109,7 +117,7 @@ def leer_radar(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente:
             credito = rg.get("artist-credit", [])
             aids = {c["artist"]["id"] for c in credito if c.get("artist")}
             nombre = "".join((c.get("name") or "") + (c.get("joinphrase") or "") for c in credito)
-            if not (aids & ids or normalizar(nombre) in nombres):
+            if not (aids & ids or normalizar(nombre) in nombres or etiqueta_de_interes(rg, etiquetas_rg)):
                 continue
             vistos.add(rg["id"])
             fecha = rg.get("first-release-date") or ""

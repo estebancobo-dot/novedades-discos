@@ -33,7 +33,7 @@ def main():
         print(f"== {fid}: {res.estado} {res.detalle} | páginas {res.paginas} | items {len(res.items)}")
         for it in res.items[: int(_opt("--n", 15))]:
             print(f"   {it.fecha} | {it.artista} – {it.titulo} | sello={it.sello} gen={it.genero} "
-                  f"tipo={it.tipo} nota={it.nota} anio={it.anio} pistas={it.pistas} extra={(it.extra or '')[:40]}")
+                  f"tipo={it.tipo} nota={it.nota} anio={it.anio} pistas={it.pistas} puesto={it.puesto} extra={(it.extra or '')[:40]}")
 
 
 def _opt(nombre, defecto):

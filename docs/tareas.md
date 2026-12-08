@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**87 tareas** · pendientes 13 · en curso 3 · hechas 71
+**92 tareas** · pendientes 13 · en curso 2 · hechas 77
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -10,21 +10,20 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | Nº | Tarea | Qué | Estado | Para cerrar |
 |---|---|---|---|---|
 | 1 | N0.14 | Revisar la excepción de resenas_por_mes (indiepop y punk/garage de dic-2025) tras la próxima recogida semanal: quitarla si el mes supera el umbral | pendiente | después |
-| 2 | N0.4 | R13: clasificación correcta con datos suficientes (acuerdo con Wikipedia) | pendiente | **sí** |
-| 3 | N0.10 | 535 discos «Sin subgénero»: bajar con reglas de la taxonomía (sin crear subgéneros) | pendiente | **sí** |
-| 4 | N0.7 | Q039/Q069: listas del usuario (yearendlists) tenidas en cuenta, comprobado en la web | pendiente | **sí** |
-| 5 | N3.3 | Copiar a `site/img` las ~237 portadas que aún vienen de fuera | pendiente | **sí** |
-| 6 | N3.4 | 262 discos sin portada: buscar en Deezer, iTunes y Cover Art Archive (solo fuentes ya permitidas) | pendiente | **sí** |
-| 7 | N7.1 | Pruebas inestables (X25, X26) más robustas en GitHub: esperas por estado, no por tiempo | en_curso | **sí** |
-| 8 | N0.8 | Americana UK y Louder Than War bloqueadas: buscar fuente alternativa legal (sin saltar bloqueos) | pendiente | después |
-| 9 | N4.22 | Marcar `con_puesto: true` en las fuentes de listas anuales que de verdad vienen ordenadas (Top 50, Forty Best, Roots Music Report…) tras comprobar el orden de su página, y relanzar solo esas fuentes | pendiente | después |
-| 10 | N4.7 | Guardar el puesto de cada disco en cada lista anual (hoy sale alfabético) | en_curso | después |
-| 11 | N4.12 | Ficha de artista: país, años activos, miembros y estilos con datos de fuentes abiertas (sin copiar biografías) | pendiente | después |
-| 12 | N4.13 | Ficha de disco: duración total, formato y duración por tema con datos abiertos | pendiente | después |
-| 13 | N4.14 | Mejores canciones del año y agregado de todas las listas anuales | pendiente | después |
-| 14 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | pendiente | después |
-| 15 | N9.1 | SEMANA QUE VIENE, con Opus y esfuerzo alto: rehacer desde cero el análisis UX y de diseño pantalla por pantalla (Novedades, Lo mejor, Próximos, Mi música, ficha de disco, artista, Géneros, filtros, buscador) frente a AllMusic, AOTY, RYM, Metacritic, Pitchfork, NMT y a guías de usabilidad web y móvil buscadas y citadas en internet; qué hacen, qué dicen las guías, qué tenemos (captura propia), qué falla y una tarea por hueco. El borrador del 7-dic se descartó (no valía) | en_curso | después |
-| 16 | N4.26 | Mi música: exportar a un archivo e importar desde él (copia de seguridad de lo seguido y de los estados del disco, que hoy solo viven en este navegador) | pendiente | después |
+| 2 | N0.10 | 535 discos «Sin subgénero»: bajar con reglas de la taxonomía (sin crear subgéneros) | pendiente | **sí** |
+| 3 | N0.7 | Q039/Q069: listas del usuario (yearendlists) tenidas en cuenta, comprobado en la web | pendiente | **sí** |
+| 4 | N3.3 | Copiar a `site/img` las ~237 portadas que aún vienen de fuera | pendiente | **sí** |
+| 5 | N3.4 | 262 discos sin portada: buscar en Deezer, iTunes y Cover Art Archive (solo fuentes ya permitidas) | pendiente | **sí** |
+| 6 | N7.1 | Pruebas inestables (X25, X26) más robustas en GitHub: esperas por estado, no por tiempo | en_curso | **sí** |
+| 7 | N0.8 | Americana UK y Louder Than War bloqueadas: buscar fuente alternativa legal (sin saltar bloqueos) | pendiente | después |
+| 8 | N4.12 | Ficha de artista: país, años activos, miembros y estilos con datos de fuentes abiertas (sin copiar biografías) | pendiente | después |
+| 9 | N4.13 | Ficha de disco: duración total, formato y duración por tema con datos abiertos | pendiente | después |
+| 10 | N4.14 | Mejores canciones del año y agregado de todas las listas anuales | pendiente | después |
+| 11 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | pendiente | después |
+| 12 | N9.1 | SEMANA QUE VIENE, con Opus y esfuerzo alto: rehacer desde cero el análisis UX y de diseño pantalla por pantalla (Novedades, Lo mejor, Próximos, Mi música, ficha de disco, artista, Géneros, filtros, buscador) frente a AllMusic, AOTY, RYM, Metacritic, Pitchfork, NMT y a guías de usabilidad web y móvil buscadas y citadas en internet; qué hacen, qué dicen las guías, qué tenemos (captura propia), qué falla y una tarea por hueco. El borrador del 7-dic se descartó (no valía) | en_curso | después |
+| 13 | N0.16 | Descubrir discos por etiqueta en MusicBrainz (tag:synthwave, retrowave, outrun, darksynth… por año) y compararlos con lo que tenemos: en 2025 MusicBrainz tiene 172 álbumes etiquetados synthwave y la web 80; ampliar sin saltarse límites (1 consulta/s) | pendiente | después |
+| 14 | N0.17 | Enlaces de Tidal: comprobar en el móvil del usuario qué pasa al tocarlo (la búsqueda tidal.com/search?q= es la canónica pero no se pudo abrir desde el servidor) y, si falla, usar el enlace de álbum de la API pública de Tidal o ocultar el botón sin enlace directo | pendiente | después |
+| 15 | N0.19 | Completar la auditoría de la carga (docs/auditoria-carga.md): buscar de forma sistemática fuentes de reseñas y calendarios por género (generales, especializadas, agregadores, APIs) y medir la precisión de cada fase con una muestra revisada | pendiente | después |
 
 # Todas las tareas, por grupo
 
@@ -36,7 +35,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N0.1 | Cuando acabe la carga de 2025: fusionar a main y comprobar la web real | git merge, node tests/e2e/vivo.mjs | vivo.mjs pasa en la URL publicada y muestra X23–X30 | hecha |
 | N0.2 | R6: todo 2026 (ene–dic) presente | data/config.yaml ventana | comprobación ventana_y_meses en verde | hecha |
 | N0.3 | R44: Caitlyn Smith, Zeitgeist y Wycked Angel en la web o con causa apuntada | data/revision_perdidos.csv | comprobación perdidos_reportados en verde | hecha |
-| N0.4 | R13: clasificación correcta con datos suficientes (acuerdo con Wikipedia) | data/referencia_wikipedia.json | comprobación acuerdo_wikipedia con datos y ≥ umbral | pendiente |
+| N0.4 | R13: clasificación correcta con datos suficientes (acuerdo con Wikipedia) | data/referencia_wikipedia.json | comprobación acuerdo_wikipedia con datos y ≥ umbral | hecha |
 | N0.5 | C20 estados de ánimo: quitarlos de la web (el usuario lo pidió, Q058) | site/app.js, site/i18n/*.json | tests/test_descartes_y_animos.py: ningún estado de ánimo en la web | hecha |
 | N0.6 | F5 orden ponderado por nº de reseñas sin prueba en navegador | tests/e2e/web.mjs | prueba web:F5: un disco con 1 reseña no queda por encima de uno con 6 de nota parecida | hecha |
 | N0.7 | Q039/Q069: listas del usuario (yearendlists) tenidas en cuenta, comprobado en la web | tests/e2e/web.mjs | web:X28 ya la cubre; revisar que lista 2019–2024 tiene ≥ 3 listas tras la carga | pendiente |
@@ -94,7 +93,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N4.4 | Discografía: «ocultar singles» — NO APLICA: los datos de MusicBrainz solo traen Álbum y EP (no se piden singles) | scraper/artistas.py | comprobación de datos: ningún tipo «Single» en site/data/artistas; si algún día se piden singles, se añade el interruptor | hecha |
 | N4.5 | Fila de discografía con portada, año, nº de reseñas y nota (como RYM y AOTY) | site/app.js, site/styles.css | prueba X34: cada fila tiene portada o marcador y año; sin desbordes a 360 px (reseñas y nota solo en los discos que tenemos) | hecha |
 | N4.6 | Puesto del año en la ficha («#12 de 2026») calculado con nuestro ranking | scraper/web.py, site/app.js | prueba X35: el puesto de la ficha = posición en «Lo mejor» de ese año | hecha |
-| N4.7 | Guardar el puesto de cada disco en cada lista anual (hoy sale alfabético) | scraper/lectores.py, scraper/web.py, site/data/listas/ | prueba X36: las listas salen en el orden del medio; test de datos: puesto 1..n sin huecos cuando la fuente lo da | en_curso |
+| N4.7 | Guardar el puesto de cada disco en cada lista anual (hoy sale alfabético) | scraper/lectores.py, scraper/web.py, site/data/listas/ | prueba X36: las listas salen en el orden del medio; test de datos: puesto 1..n sin huecos cuando la fuente lo da | hecha |
 | N4.8 | Charts de «Lo mejor» filtrables por género y por semana además de año | site/app.js | prueba X37: filtro de género reduce la lista y todas las filas son de ese género | hecha |
 
 ## N5
@@ -156,10 +155,10 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N4.23 | Pestaña «muy esperados» (próximos lanzamientos más esperados) junto a las listas anuales | site/app.js | prueba web: la pestaña muestra solo discos próximos y cambia la lista | hecha |
 | N4.24 | Ficha de artista: resumen con último disco, mejor valorado, reseñas, discos en listas de fin de año y discografía desde (solo con lo que ya hay, sin tocar la recogida) | site/app.js, site/styles.css, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs | prueba web: la ficha de un artista con notas muestra el resumen con enlaces a sus discos y sin desborde en móvil | hecha |
 | N4.25 | Ficha de artista: selector para ordenar sus discos (más recientes, mejor nota, destacados primero); y prueba de las acciones del usuario (estados del disco, seguir, compartir, calendario) y de que sobreviven a recargar | site/app.js, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs | pruebas web D1 y C6 | hecha |
-| N4.26 | Mi música: exportar a un archivo e importar desde él (copia de seguridad de lo seguido y de los estados del disco, que hoy solo viven en este navegador) | site/app.js, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs | prueba web: exportar descarga un archivo con lo guardado, vaciar el navegador y importar lo recupera igual | pendiente |
+| N4.26 | Mi música: exportar a un archivo e importar desde él (copia de seguridad de lo seguido y de los estados del disco, que hoy solo viven en este navegador) | site/app.js, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs | prueba web: exportar descarga un archivo con lo guardado, vaciar el navegador y importar lo recupera igual | hecha |
 | N4.20 | Monograma (inicial y color por medio) en cada lista anual, sin descargar logos (los logos reales no se tienen) | site/app.js, site/styles.css | prueba web: cada lista muestra su logo sin romper la carga (≤ 2 KB por logo) | hecha |
 | N4.21 | Cifras de la base en la portada (nº de discos, medios, listas) | site/app.js | prueba web: las cifras coinciden con discos.json | hecha |
-| N4.22 | Marcar `con_puesto: true` en las fuentes de listas anuales que de verdad vienen ordenadas (Top 50, Forty Best, Roots Music Report…) tras comprobar el orden de su página, y relanzar solo esas fuentes | data/fuentes.yaml | tests/test_listas_puesto.py + comprobación: en cada fuente con_puesto los puestos son 1..n sin repetidos | pendiente |
+| N4.22 | Marcar `con_puesto: true` en las fuentes de listas anuales que de verdad vienen ordenadas (Top 50, Forty Best, Roots Music Report…) tras comprobar el orden de su página, y relanzar solo esas fuentes | data/fuentes.yaml | tests/test_listas_puesto.py + comprobación: en cada fuente con_puesto los puestos son 1..n sin repetidos | hecha |
 
 ## N0
 
@@ -195,3 +194,13 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
 |---|---|---|---|---|
 | N9.1 | SEMANA QUE VIENE, con Opus y esfuerzo alto: rehacer desde cero el análisis UX y de diseño pantalla por pantalla (Novedades, Lo mejor, Próximos, Mi música, ficha de disco, artista, Géneros, filtros, buscador) frente a AllMusic, AOTY, RYM, Metacritic, Pitchfork, NMT y a guías de usabilidad web y móvil buscadas y citadas en internet; qué hacen, qué dicen las guías, qué tenemos (captura propia), qué falla y una tarea por hueco. El borrador del 7-dic se descartó (no valía) | docs/analisis-ux.md, data/tareas.yaml | docs/analisis-ux.md con una sección por pantalla (referencias, guías citadas, captura nuestra, fallos, tareas) y tests/test_analisis_ux.py: todas las pantallas cubiertas y cada hueco enlazado a una tarea existente | en_curso |
+
+## N0
+
+| Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
+|---|---|---|---|---|
+| N0.15 | Portadas nuevas de Cover Art Archive no se guardaban en datos (git add sin -f: 148 con 404 en la web); arreglado y relanzar recogida | scraper/pipeline.py, tests/test_git_guardar_ignorados.py | tests/test_git_guardar_ignorados.py y la prueba X22 de web.mjs (portadas propias cargan) en verde en GitHub | hecha |
+| N0.16 | Descubrir discos por etiqueta en MusicBrainz (tag:synthwave, retrowave, outrun, darksynth… por año) y compararlos con lo que tenemos: en 2025 MusicBrainz tiene 172 álbumes etiquetados synthwave y la web 80; ampliar sin saltarse límites (1 consulta/s) | scraper/radar.py, data/config.yaml | comprobación cobertura_synthwave: ≥ 80 % de los álbumes con etiqueta synthwave de MusicBrainz del año están en la web (o motivo apuntado) | pendiente |
+| N0.17 | Enlaces de Tidal: comprobar en el móvil del usuario qué pasa al tocarlo (la búsqueda tidal.com/search?q= es la canónica pero no se pudo abrir desde el servidor) y, si falla, usar el enlace de álbum de la API pública de Tidal o ocultar el botón sin enlace directo | site/app.js | prueba web: el enlace de Tidal de la ficha es una dirección que la propia Tidal documenta; y confirmación del usuario en su dispositivo | pendiente |
+| N0.18 | Matriz de casos de clasificación de géneros y subgéneros (lógica de negocio, funcional, nominal, borde, esquina y error): etiqueta vacía, ambigua, en otro idioma, varias familias a la vez, ciclos de Wikidata, alias duplicado entre subgéneros, subgénero sin ningún disco, disco sin etiquetas | tests/test_clasificacion_casos.py, data/taxonomia.yaml | tests/test_clasificacion_casos.py en verde y cada caso con su disco de ejemplo | hecha |
+| N0.19 | Completar la auditoría de la carga (docs/auditoria-carga.md): buscar de forma sistemática fuentes de reseñas y calendarios por género (generales, especializadas, agregadores, APIs) y medir la precisión de cada fase con una muestra revisada | docs/auditoria-carga.md, data/fuentes.yaml | docs/auditoria-carga.md con una tabla por género y su resultado medido; cada fuente nueva probada con scraper.probar | pendiente |
