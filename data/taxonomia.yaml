@@ -16,7 +16,7 @@ reglas:
   apoyo_minimo_relativo: 0.5
   # Puntos de cada etiqueta según de dónde viene (fuente = la web que anuncia o reseña el disco).
   pesos_origen: {fuente: 3, discogs: 3, bandcamp: 2, musicbrainz_top: 2, musicbrainz: 1, descripcion: 2,
-                 categoria: 1, wikidata: 2, lastfm: 2, itunes: 1}
+                 categoria: 1, wikidata: 2, lastfm: 2, itunes: 1, deezer: 2}
   # Un disco es "Destacado" con nota media >= este valor o con 3 reseñas o más.
   destacado_nota: 8.0
   # "Lo mejor del año": cuántas reseñas "imaginarias" con la nota media de todas se suman a cada

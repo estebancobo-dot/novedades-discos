@@ -49,10 +49,11 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 
 **N0.19** — Completar la auditoría de la carga (docs/auditoria-carga.md): buscar de forma sistemática fuentes de reseñas y calendarios por género (generales, especializadas, agregadores, APIs) y medir la precisión de cada fase con una muestra revisada
 
-1. Para cada fase de docs/auditoria-carga.md §5: definir la medida, la muestra y la alternativa a comparar
-2. Empezar por recoger (cobertura: N0.20), clasificar (ampliar data/revision_clasificacion.csv de 60 a 300 discos de todas las familias), enriquecer
-3. Buscar de forma sistemática fuentes de reseñas por género (blues, folk, indie, punk) y probarlas con scraper.probar; las que sirvan van a data/fuentes.yaml
-4. Escribir las medidas en docs/auditoria-carga.md y comprobarlas cada semana
+1. HECHO 8-dic: recoger/enriquecer/clasificar medidos (§7) y géneros de Deezer aprovechados; falta repetir la muestra tras la carga
+2. Para cada fase de docs/auditoria-carga.md §5: definir la medida, la muestra y la alternativa a comparar
+3. Empezar por recoger (cobertura: N0.20), clasificar (ampliar data/revision_clasificacion.csv de 60 a 300 discos de todas las familias), enriquecer
+4. Buscar de forma sistemática fuentes de reseñas por género (blues, folk, indie, punk) y probarlas con scraper.probar; las que sirvan van a data/fuentes.yaml
+5. Escribir las medidas en docs/auditoria-carga.md y comprobarlas cada semana
 
 **N0.21** — Evaluar con medidas las alternativas gratuitas de docs/alternativas-por-fase.md, empezando por tres: volcado de MusicBrainz como universo, embeddings (all-MiniLM-L6-v2) para las etiquetas y rapidfuzz para duplicados; adoptar solo las que mejoren la medida
 
