@@ -1,8 +1,8 @@
 {
  "cuenta": {
   "datos": 69,
-  "fallo": 8,
-  "navegador": 18,
+  "fallo": 13,
+  "navegador": 22,
   "rechazada": 1,
   "pendiente": 7
  },
@@ -517,9 +517,9 @@
     "P9",
     "R37"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "P9 · peticiones_registradas: ok (datos)",
+    "P9 · peticiones_registradas: fallo",
     "R37 · reanudacion: ok (datos)"
    ]
   },
@@ -677,7 +677,7 @@
    ],
    "nivel": "fallo",
    "detalle": [
-    "P9 · peticiones_registradas: ok (datos)",
+    "P9 · peticiones_registradas: fallo",
     "P4 · validacion_automatica: ok (datos)",
     "P4 · descartes_con_resenas: aviso",
     "P4 · descartes_revisados_sin_publicar: ok (datos)",
@@ -692,9 +692,9 @@
    "requisitos": [
     "P9"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "P9 · peticiones_registradas: ok (datos)"
+    "P9 · peticiones_registradas: fallo"
    ]
   },
   {
@@ -706,9 +706,9 @@
     "P9",
     "R37"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "P9 · peticiones_registradas: ok (datos)",
+    "P9 · peticiones_registradas: fallo",
     "R37 · reanudacion: ok (datos)"
    ]
   },
@@ -1174,9 +1174,9 @@
     "P9",
     "R36"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "P9 · peticiones_registradas: ok (datos)",
+    "P9 · peticiones_registradas: fallo",
     "R36 · action_semanal: ok (datos)",
     "R36 · llm_sin_pago: ok (datos)"
    ]
@@ -1218,9 +1218,9 @@
     "P9",
     "P10"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "P9 · peticiones_registradas: ok (datos)",
+    "P9 · peticiones_registradas: fallo",
     "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
@@ -1682,6 +1682,125 @@
    "detalle": [
     "R31 · web_publicada: ok (datos)",
     "N7 · paso del plan todavía sin hacer (data/plan_cierre.yaml)"
+   ]
+  },
+  {
+   "id": "Q104",
+   "mensaje": 168,
+   "tambien": [],
+   "pide": "Dos fallos de scroll: en el detalle de un disco, al pasar a otro el nuevo no empieza arriba sino en el scroll del anterior; y al volver a la lista tras navegar entre discos no vuelve al último disco visto sino al primero. Duda de que se hubiera arreglado antes",
+   "requisitos": [
+    "X53"
+   ],
+   "nivel": "navegador",
+   "detalle": [
+    "X53 · web:X53: pasa en el navegador"
+   ]
+  },
+  {
+   "id": "Q105",
+   "mensaje": 172,
+   "tambien": [],
+   "pide": "Queja: pruebas en local que tardan más de una hora sin acabar; pregunta qué pruebas son, por qué no se hacen en GitHub y por qué tardan tanto; pide que, si son lentas, vayan en otro workflow distinto. Respuesta: las pruebas completas solo van en GitHub (Pruebas dura unos 5 min en paralelo: python y web); en local solo se ejecuta lo mínimo (node --check y una prueba rápida del cambio); regla añadida a CLAUDE.md",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q106",
+   "mensaje": 175,
+   "tambien": [],
+   "pide": "Queja: no se hace lo que se dice; hay decenas de tareas solo de la web que no necesitan la carga y no se están haciendo. Pide trabajo continuo sobre las tareas de la web en el orden del plan, sin esperar a los datos",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q107",
+   "mensaje": 182,
+   "tambien": [],
+   "pide": "Análisis completo y a bajo nivel de cada pantalla de nuestra web frente a las webs de referencia (funciones, estilos, diseño, UX, usabilidad, parámetros) y frente a lo que dicen las guías de usabilidad y UX modernas de internet; empezando por la ficha de disco, que es confusa y poco usable. Pregunta si ya está hecho (no lo está: solo hay comparativa de funciones)",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q108",
+   "mensaje": 188,
+   "tambien": [],
+   "pide": "Seguir en esta sesión con Sonnet y acabar las tareas de la carga y demás; las N9 (análisis UX) para la semana que viene con otro modelo; rehacer N9.1 desde cero porque el borrador de hoy no vale",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q109",
+   "mensaje": 191,
+   "tambien": [],
+   "pide": "N4.1: solo álbum y álbum en directo (sin EP, single ni recopilatorio); pide que se le aclare qué es N4.11",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q110",
+   "mensaje": 197,
+   "tambien": [],
+   "pide": "La ficha de un artista es muy pobre: añadir de forma rápida y sin tocar scrapers lo que se pueda con los datos que ya hay (sin las N9)",
+   "requisitos": [
+    "D1"
+   ],
+   "nivel": "navegador",
+   "detalle": [
+    "D1 · web:D1: pasa en el navegador"
+   ]
+  },
+  {
+   "id": "Q111",
+   "mensaje": 198,
+   "tambien": [],
+   "pide": "Hacer el orden de discos del artista y destacados arriba; y decir qué botones de la web son de acción del usuario (seguir y demás), qué hacen y si se han probado de verdad",
+   "requisitos": [
+    "D1",
+    "C6"
+   ],
+   "nivel": "navegador",
+   "detalle": [
+    "D1 · web:D1: pasa en el navegador",
+    "C6 · web:C6: pasa en el navegador"
+   ]
+  },
+  {
+   "id": "Q112",
+   "mensaje": 199,
+   "tambien": [],
+   "pide": "Apuntar la exportación e importación de Mi música; y esperar ya solo a las tareas de la carga completa para cerrar todas las que queden",
+   "requisitos": [
+    "C6"
+   ],
+   "nivel": "navegador",
+   "detalle": [
+    "C6 · web:C6: pasa en el navegador"
    ]
   }
  ]

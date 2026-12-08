@@ -4,21 +4,28 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 
 | Evidencia | Peticiones |
 |---|---:|
-| 🟢 navegador | 18 |
+| 🟢 navegador | 22 |
 | 🟡 solo datos | 69 |
 | 🟠 sin prueba | 0 |
 | ⏳ pendiente del plan | 7 |
-| 🔴 falla | 8 |
+| 🔴 falla | 13 |
 | ⛔ rechazada por una regla tuya | 1 |
 
 ## Peticiones por revisar (naranja y rojo)
 
 - **Q004** (mensaje 1): Etiquetas que no encajan: al LLM una sola vez y guardar la respuesta en mapeo_etiquetas.csv
   - R10 · mapeo_sin_pendientes: aviso
+- **Q034** (mensaje 25): Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48)
+  - P9 · peticiones_registradas: fallo
 - **Q038** (mensaje 32): No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33)
   - P4 · descartes_con_resenas: aviso
 - **Q043** (mensaje 47): Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa?
+  - P9 · peticiones_registradas: fallo
   - P4 · descartes_con_resenas: aviso
+- **Q044** (mensaje 48): Revisar el chat de arriba a abajo y escribir lo pedido, lo hecho y lo validado
+  - P9 · peticiones_registradas: fallo
+- **Q045** (mensaje 49): Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar lo posible
+  - P9 · peticiones_registradas: fallo
 - **Q046** (mensaje 52): Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53)
   - P4 · descartes_con_resenas: aviso
 - **Q051** (mensaje 57): Saber cómo entran los discos nuevos cada semana y que no se pierden
@@ -29,6 +36,10 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
   - P4 · descartes_con_resenas: aviso
 - **Q061** (mensaje 80): ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensifier (80–82)
   - R44 · perdidos_reportados: aviso
+- **Q071** (mensaje 85): Todo lo del chat grabado en tareas validadas; proceso automático y que no dependa del chat
+  - P9 · peticiones_registradas: fallo
+- **Q074** (mensaje 90): Contestar cada mensaje y tenerlo en cuenta en el plan; terminar sin depender de la sesión (se queda sin tokens)
+  - P9 · peticiones_registradas: fallo
 
 ## Todas las peticiones
 
@@ -67,7 +78,7 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q031 | 16 (+17,26,30,57) | Revisar qué ofrecen AOTY, RYM, Metacritic y AllMusic, de forma automática (también 17, 26, 30 y 57) | 🟡 solo datos | R33, P6 |
 | Q032 | 22 (+23) | Repositorios de GitHub sobre novedades de discos y sus capturas (también el 23) | 🟡 solo datos | R23, P5 |
 | Q033 | 24 | ¿Tidal tiene API gratis? | 🟡 solo datos | M10, R25 |
-| Q034 | 25 (+47,48) | Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48) | 🟡 solo datos | P9, R37 |
+| Q034 | 25 (+47,48) | Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48) | 🔴 falla | P9, R37 |
 | Q035 | 27 | Claves LASTFM_KEY y DISCOGS_TOKEN como secretos, sin que salgan en claro | 🟡 solo datos | R40 |
 | Q036 | 29 | Ser automático y autónomo | 🟡 solo datos | R36 |
 | Q037 | 31 | Lo mejor del año: cómo se hace y qué géneros incluye | 🟡 solo datos | R7, F1, F2, F5 |
@@ -77,8 +88,8 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q041 | 42 | Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker? | 🟡 solo datos | R37, R31, M11 |
 | Q042 | 43 | Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad,  | 🟡 solo datos | R37, R38, R39, R12, R32, P5, R36 |
 | Q043 | 47 | Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? | 🔴 falla | P9, P4, P5 |
-| Q044 | 48 | Revisar el chat de arriba a abajo y escribir lo pedido, lo hecho y lo validado | 🟡 solo datos | P9 |
-| Q045 | 49 | Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar | 🟡 solo datos | P9, R37 |
+| Q044 | 48 | Revisar el chat de arriba a abajo y escribir lo pedido, lo hecho y lo validado | 🔴 falla | P9 |
+| Q045 | 49 | Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar | 🔴 falla | P9, R37 |
 | Q046 | 52 (+53) | Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53) | 🔴 falla | R36, P4 |
 | Q047 | 54 | Aprobar las peticiones de cambio de forma automática | 🟡 solo datos | K1 |
 | Q048 | 55 | Web profesional: carátulas, reseñas integradas, puntuaciones claras y artistas claros | 🟡 solo datos | B1, J1, B4, C4, C5, D1, I3 |
@@ -104,10 +115,10 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q068 | 85 | Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados | 🟡 solo datos | P7, P1, R47 |
 | Q069 | 85 | ¿Se han tenido en cuenta las listas de años que pasé? | 🟡 solo datos | R24, F4 |
 | Q070 | 85 | Cómo se decidieron los géneros y subgéneros | 🟡 solo datos | R46 |
-| Q071 | 85 | Todo lo del chat grabado en tareas validadas; proceso automático y que no dependa del chat | 🟡 solo datos | P9, R36 |
+| Q071 | 85 | Todo lo del chat grabado en tareas validadas; proceso automático y que no dependa del chat | 🔴 falla | P9, R36 |
 | Q072 | 86 | ¿Tiene sentido para discos el árbol de géneros sacado de la agenda de conciertos? Quiero esos géneros o pareci | 🟡 solo datos | R48 |
 | Q073 | 88 | Adelante con la propuesta de géneros tal cual (y de dónde la he sacado) | 🟡 solo datos | R48, R46 |
-| Q074 | 90 | Contestar cada mensaje y tenerlo en cuenta en el plan; terminar sin depender de la sesión (se queda sin tokens | 🟡 solo datos | P9, P10 |
+| Q074 | 90 | Contestar cada mensaje y tenerlo en cuenta en el plan; terminar sin depender de la sesión (se queda sin tokens | 🔴 falla | P9, P10 |
 | Q075 | 91 | Saber el estado de las tareas: hecho, en marcha, pendiente, % acabado y cuántos días faltan | 🟡 solo datos | P11 |
 | Q076 | 92 | Gastar mucho menos cuota (18 % de la semanal desde las 22 h) y no quedarse parado de madrugada | 🟡 solo datos | P10, P11 |
 | Q077 | 93 | Qué hay en la web y qué discos entran este sábado: la recogida programada tiene que funcionar sí o sí | 🟡 solo datos | P8, P2 |
@@ -137,7 +148,16 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q101 | 160 | Queja grave: cerca de 3 semanas sin producto cerrado ni horizonte; duda de que el plan tenga todo y de cómo se | ⏳ pendiente del plan | N7 |
 | Q102 | 161 | Que una subida por mejora de la web no lance todo entero ni espere a la carga de datos (decenas de tareas de l | ⏳ pendiente del plan | R31, N7 |
 | Q103 | 164 | No decir que la web funciona sin revisarla: contar tareas de web frente a backend; arreglar el listado de todo | ⏳ pendiente del plan | R31, N7 |
+| Q104 | 168 | Dos fallos de scroll: en el detalle de un disco, al pasar a otro el nuevo no empieza arriba sino en el scroll  | 🟢 navegador | X53 |
+| Q105 | 172 | Queja: pruebas en local que tardan más de una hora sin acabar; pregunta qué pruebas son, por qué no se hacen e | 🟡 solo datos | P10 |
+| Q106 | 175 | Queja: no se hace lo que se dice; hay decenas de tareas solo de la web que no necesitan la carga y no se están | 🟡 solo datos | P10 |
+| Q107 | 182 | Análisis completo y a bajo nivel de cada pantalla de nuestra web frente a las webs de referencia (funciones, e | 🟡 solo datos | P10 |
+| Q108 | 188 | Seguir en esta sesión con Sonnet y acabar las tareas de la carga y demás; las N9 (análisis UX) para la semana  | 🟡 solo datos | P10 |
+| Q109 | 191 | N4.1: solo álbum y álbum en directo (sin EP, single ni recopilatorio); pide que se le aclare qué es N4.11 | 🟡 solo datos | P10 |
+| Q110 | 197 | La ficha de un artista es muy pobre: añadir de forma rápida y sin tocar scrapers lo que se pueda con los datos | 🟢 navegador | D1 |
+| Q111 | 198 | Hacer el orden de discos del artista y destacados arriba; y decir qué botones de la web son de acción del usua | 🟢 navegador | D1, C6 |
+| Q112 | 199 | Apuntar la exportación e importación de Mi música; y esperar ya solo a las tareas de la carga completa para ce | 🟢 navegador | C6 |
 
-## Mensajes que no piden nada (69)
+## Mensajes que no piden nada (97)
 
-5, 7, 12, 162, 163, 18, 19, 20, 21, 28, 35, 37, 38, 39, 40, 41, 50, 60, 61, 64, 65, 66, 68, 69, 70, 71, 72, 75, 78, 79, 84, 87, 89, 94, 96, 98, 99, 100, 101, 104, 106, 108, 110, 111, 112, 113, 114, 115, 116, 118, 119, 120, 121, 125, 126, 127, 128, 129, 130, 137, 140, 149, 150, 151, 152, 153, 155, 157, 158
+5, 7, 12, 162, 163, 169, 170, 171, 173, 174, 176, 177, 178, 179, 180, 181, 183, 184, 185, 186, 187, 189, 190, 192, 193, 194, 195, 196, 197, 198, 200, 201, 202, 18, 19, 20, 21, 28, 35, 37, 38, 39, 40, 41, 50, 60, 61, 64, 65, 66, 68, 69, 70, 71, 72, 75, 78, 79, 84, 87, 89, 94, 96, 98, 99, 100, 101, 104, 106, 108, 110, 111, 112, 113, 114, 115, 116, 118, 119, 120, 121, 125, 126, 127, 128, 129, 130, 137, 140, 149, 150, 151, 152, 153, 155, 157, 158
