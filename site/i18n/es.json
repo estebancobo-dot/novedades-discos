@@ -309,5 +309,10 @@
   "semana.nav": "Cambiar de semana",
   "semana.anterior": "Semana anterior",
   "semana.siguiente": "Semana siguiente",
-  "semana.de": "Semana del {fecha}"
+  "semana.de": "Semana del {fecha}",
+  "copia.guardar": "Guardar copia de Mi música",
+  "copia.recuperar": "Recuperar copia",
+  "copia.guardada": "Copia guardada: {discos} discos y {artistas} artistas seguidos.",
+  "copia.recuperada": "Copia recuperada: {discos} discos y {artistas} artistas seguidos.",
+  "copia.invalida": "Ese archivo no es una copia de Mi música."
 }

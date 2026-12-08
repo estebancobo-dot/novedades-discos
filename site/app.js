@@ -26,6 +26,33 @@ let MI_LISTA = local.get("milista", {});      // id → copia mínima (por si el
 let MIS_ARTISTAS = null;
 // (también los que sigues, G4)
 const misArtistas = () => MIS_ARTISTAS ??= new Set([...Object.values(MI_LISTA).map(x => norm(x.a)), ...Object.keys(local.get("siguiendo", {}))]);
+// N4.26: copia de seguridad de Mi música (lo que vive solo en este navegador): se guarda en un archivo y se recupera desde él
+const CLAVES_COPIA = ["milista", "siguiendo", "servicio", "idioma", "vista"];
+function copiaGuardar() {
+  const datos = {};
+  for (const k of CLAVES_COPIA) { const v = local.get(k, null); if (v !== null) datos[k] = v; }
+  const blob = new Blob([JSON.stringify({ app: "novedades-discos", version: 1, fecha: new Date().toISOString(), datos }, null, 1)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = `mi-musica-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  $("#copiaEstado").textContent = t("copia.guardada", { discos: Object.keys(datos.milista || {}).length, artistas: Object.keys(datos.siguiendo || {}).length });
+}
+function copiaAplicar(texto) {
+  let o; try { o = JSON.parse(texto); } catch (e) { o = null; }
+  if (!o || o.app !== "novedades-discos" || !o.datos || typeof o.datos !== "object") { $("#copiaEstado").textContent = t("copia.invalida"); return false; }
+  for (const k of CLAVES_COPIA) if (k in o.datos) local.set(k, o.datos[k]);
+  $("#copiaEstado").textContent = t("copia.recuperada", { discos: Object.keys(o.datos.milista || {}).length, artistas: Object.keys(o.datos.siguiendo || {}).length });
+  return true;
+}
+function iniciarCopia() {
+  $("#copiaGuardar").onclick = copiaGuardar;
+  $("#copiaRecuperar").onclick = () => $("#copiaArchivo").click();
+  $("#copiaArchivo").onchange = async e => {
+    const f = e.target.files[0]; e.target.value = "";
+    if (f && copiaAplicar(await f.text())) setTimeout(() => location.reload(), 900);
+  };
+}
+
 // G4: artistas que se siguen (en este navegador): nombre normalizado → nombre
 let SIGUIENDO = local.get("siguiendo", {});
 const sigue = a => !!SIGUIENDO[norm(a)];
@@ -1767,6 +1794,7 @@ function eventos() {
   $("#volver").onclick = () => { if (PASOS > 0) history.back(); else irSeccion("novedades"); };
   $("#btnDest").onclick = () => { estado.destacados = !estado.destacados; estado.tandas = 1; actualizar(); };
 
+  iniciarCopia();
   $("#vRejilla").onclick = () => { VISTA = "rejilla"; local.set("vista", VISTA); actualizar(); };
   $("#vLista").onclick = () => { VISTA = "lista"; local.set("vista", VISTA); actualizar(); };
   $("#vTabla").onclick = () => { VISTA = "tabla"; local.set("vista", VISTA); estado.tandas = 1; actualizar(); };

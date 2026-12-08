@@ -2015,6 +2015,37 @@ for (const ancho of [360, 412, 768, 1280]) {
   comprobar(r.nota === '9,7,5' && r.dest[0] === 'D' && r.fecha === '03,02,01' && r.opciones === 'fecha,nota,destacados' && sel.valor === 'nota' && sel.rej > 0, `ficha de artista (${nombre}): orden de sus discos por fecha, nota y destacados primero (${JSON.stringify({ ...r, ...sel })})`, 'D1');
   await ctx.close();
 }
+// N4.26: Mi música se puede guardar en un archivo y recuperar después de vaciar el navegador
+{
+  const ctx = await navegador.newContext({ viewport: { width: 1000, height: 800 }, acceptDownloads: true, locale: 'es-ES', serviceWorkers: 'block' });
+  const p = await ctx.newPage();
+  await p.goto(BASE, { waitUntil: 'networkidle' });
+  await p.waitForSelector('.tarjeta');
+  await p.evaluate(() => {
+    localStorage.setItem('nd:siguiendo', JSON.stringify({ 'artista de prueba': 'Artista de Prueba' }));
+    localStorage.setItem('nd:milista', JSON.stringify({ 'x-1': { a: 'Artista de Prueba', t: 'Disco' } }));
+    localStorage.setItem('nd:servicio', JSON.stringify('tidal'));
+  });
+  const [descarga] = await Promise.all([p.waitForEvent('download'), p.click('#copiaGuardar')]);
+  const ruta = await descarga.path();
+  const cont = JSON.parse(fs.readFileSync(ruta, 'utf8'));
+  comprobar(cont.app === 'novedades-discos' && cont.datos.siguiendo['artista de prueba'] === 'Artista de Prueba' && cont.datos.milista['x-1'] && cont.datos.servicio === 'tidal',
+    `exportar descarga un archivo con lo guardado (${Object.keys(cont.datos).join(', ')}) y el nombre «${descarga.suggestedFilename()}»`, 'N4.26');
+  await p.evaluate(() => localStorage.clear());
+  await p.reload({ waitUntil: 'networkidle' });
+  await p.waitForSelector('.tarjeta');
+  const vacio = await p.evaluate(() => localStorage.getItem('nd:siguiendo'));
+  await p.setInputFiles('#copiaArchivo', ruta);
+  await p.waitForLoadState('networkidle'); await p.waitForTimeout(1500);
+  await p.waitForSelector('.tarjeta');
+  const rec = await p.evaluate(() => ({ s: JSON.parse(localStorage.getItem('nd:siguiendo') || '{}'), m: JSON.parse(localStorage.getItem('nd:milista') || '{}'), v: JSON.parse(localStorage.getItem('nd:servicio') || '""') }));
+  comprobar(vacio === null && rec.s['artista de prueba'] === 'Artista de Prueba' && rec.m['x-1'] && rec.v === 'tidal', `vaciado el navegador, importar recupera lo seguido, Mi lista y el servicio (vacío antes: ${vacio === null})`, 'N4.26');
+  await p.setInputFiles('#copiaArchivo', { name: 'malo.json', mimeType: 'application/json', buffer: Buffer.from('{"hola":1}') });
+  await p.waitForTimeout(400);
+  const msg = await p.textContent('#copiaEstado');
+  comprobar(/no es una copia/i.test(msg), `un archivo que no es una copia se rechaza con aviso («${msg}»)`, 'N4.26');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta
