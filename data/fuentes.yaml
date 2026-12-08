@@ -788,6 +788,19 @@ fuentes:
   # discos que MusicBrainz etiqueta (en el propio disco) con estos géneros entran aunque su artista no tenga etiquetas (N0.16)
   etiquetas_disco: [synthwave, retrowave, outrun, darksynth, dreamwave, "new retro wave", chillwave, vaporwave]
 
+- id: radar_listenbrainz
+  nombre: Lanzamientos del mundo por semana (ListenBrainz)
+  nombre_web: ListenBrainz
+  web: https://listenbrainz.org
+  familia: todas
+  rol: listado
+  mixta: true
+  lector: radar_listenbrainz
+  fecha_es: lanzamiento
+  dias_atras: 28          # en la completa se amplía con `fechas=` (un mes, un año)
+  dias_adelante: 90
+  dias_por_peticion: 7
+
 - id: radar_deezer
   nombre: Radar de artistas (Deezer)
   nombre_web: Deezer

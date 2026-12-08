@@ -31,6 +31,7 @@ peticiones:
     api.discogs.com: 2.5          # sin clave: máximo 25 peticiones/minuto
     wikidata.org: 2.0             # 27-nov: 429 a 1/s (la conexión de salida se comparte)
     ws.audioscrobbler.com: 1.0
+    api.listenbrainz.org: 1.0
     api.deezer.com: 0.25          # límite publicado: 50 peticiones cada 5 s (aquí, 4 por segundo)
     itunes.apple.com: 4.0         # "unas 20 por minuto"; a 3,1 s respondió 403 (28-nov)
     coverartarchive.org: 1.0
@@ -45,6 +46,7 @@ peticiones:
     - https://api.discogs.com/          # https://www.discogs.com/developers
     - https://ws.audioscrobbler.com/2.0/  # https://www.last.fm/api
     - https://api.deezer.com/           # https://developers.deezer.com/api
+    - https://api.listenbrainz.org/1/explore/   # https://listenbrainz.readthedocs.io/en/latest/users/api/explore.html (fresh-releases)
     - https://itunes.apple.com/search   # API de búsqueda de iTunes (Apple)
   cache_horas: 20                # no repetir la misma petición en este tiempo
   reintentos_503: 5              # MusicBrainz responde 503 cuando está saturado
