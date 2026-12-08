@@ -117,3 +117,11 @@ depende de que alguna fuente nombre el disco. No hay que rehacer la app: es **un
 
 ### Muestra de clasificación ampliada (8-dic, N0.19 paso K3)
 Se revisaron 24 discos más (de 40 al azar; los 16 restantes no pude juzgarlos con seguridad y se dejaron fuera): **16 correctos, 5 parciales o incorrectos, 3 sin subgénero**. Errores típicos: deathcore leído como «metalcore», electrónica como «experimental-rock», álbumes de versiones country sin la familia country, y country/blues rock sin subgénero. Ya están en `data/revision_clasificacion.csv` (84 filas) y los correctos se comprueban cada semana. Objetivo siguiente: 300 filas.
+
+## 8. Carga completa del 8-dic (04:54–08:28 UTC, 13 fases hechas): lo medido
+- **Discos:** 10.185 → **10.638** (+453).
+- **Synthwave:** 166 → **492** (2025: 80 → 318, MusicBrainz tiene 172 álbumes con esa etiqueta; 2026: 174). N0.16 cerrada con esta cifra.
+- **Etiquetas pendientes:** 2.630 → 1.907.
+- **Sin subgénero:** 1.823 (igual: esta carga corrió con el código anterior a Deezer-géneros, TheAudioDB y el rescate de Deezer; falta medirlo en la siguiente).
+- **Discogs:** sigue 401 (el secreto se creó después de arrancar esta carga).
+- **Validación:** el único fallo es `resenas_por_mes` (synthdark 2025-01: 7 %, 6 de 84 discos con reseña): los discos nuevos de synthwave casi no tienen reseñas en nuestras fuentes. Se anota como excepción temporal (config) y hace falta buscar fuentes de reseñas de synthwave (N0.19).
