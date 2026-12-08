@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**88 tareas** · pendientes 10 · en curso 3 · hechas 75
+**91 tareas** · pendientes 13 · en curso 3 · hechas 75
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -22,6 +22,9 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 11 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | pendiente | después |
 | 12 | N9.1 | SEMANA QUE VIENE, con Opus y esfuerzo alto: rehacer desde cero el análisis UX y de diseño pantalla por pantalla (Novedades, Lo mejor, Próximos, Mi música, ficha de disco, artista, Géneros, filtros, buscador) frente a AllMusic, AOTY, RYM, Metacritic, Pitchfork, NMT y a guías de usabilidad web y móvil buscadas y citadas en internet; qué hacen, qué dicen las guías, qué tenemos (captura propia), qué falla y una tarea por hueco. El borrador del 7-dic se descartó (no valía) | en_curso | después |
 | 13 | N4.26 | Mi música: exportar a un archivo e importar desde él (copia de seguridad de lo seguido y de los estados del disco, que hoy solo viven en este navegador) | en_curso | después |
+| 14 | N0.16 | Descubrir discos por etiqueta en MusicBrainz (tag:synthwave, retrowave, outrun, darksynth… por año) y compararlos con lo que tenemos: en 2025 MusicBrainz tiene 172 álbumes etiquetados synthwave y la web 80; ampliar sin saltarse límites (1 consulta/s) | pendiente | después |
+| 15 | N0.17 | Enlaces de Tidal: comprobar en el móvil del usuario qué pasa al tocarlo (la búsqueda tidal.com/search?q= es la canónica pero no se pudo abrir desde el servidor) y, si falla, usar el enlace de álbum de la API pública de Tidal o ocultar el botón sin enlace directo | pendiente | después |
+| 16 | N0.18 | Matriz de casos de clasificación de géneros y subgéneros (lógica de negocio, funcional, nominal, borde, esquina y error): etiqueta vacía, ambigua, en otro idioma, varias familias a la vez, ciclos de Wikidata, alias duplicado entre subgéneros, subgénero sin ningún disco, disco sin etiquetas | pendiente | después |
 
 # Todas las tareas, por grupo
 
@@ -198,3 +201,6 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
 |---|---|---|---|---|
 | N0.15 | Portadas nuevas de Cover Art Archive no se guardaban en datos (git add sin -f: 148 con 404 en la web); arreglado y relanzar recogida | scraper/pipeline.py, tests/test_git_guardar_ignorados.py | tests/test_git_guardar_ignorados.py y la prueba X22 de web.mjs (portadas propias cargan) en verde en GitHub | hecha |
+| N0.16 | Descubrir discos por etiqueta en MusicBrainz (tag:synthwave, retrowave, outrun, darksynth… por año) y compararlos con lo que tenemos: en 2025 MusicBrainz tiene 172 álbumes etiquetados synthwave y la web 80; ampliar sin saltarse límites (1 consulta/s) | scraper/radar.py, data/config.yaml | comprobación cobertura_synthwave: ≥ 80 % de los álbumes con etiqueta synthwave de MusicBrainz del año están en la web (o motivo apuntado) | pendiente |
+| N0.17 | Enlaces de Tidal: comprobar en el móvil del usuario qué pasa al tocarlo (la búsqueda tidal.com/search?q= es la canónica pero no se pudo abrir desde el servidor) y, si falla, usar el enlace de álbum de la API pública de Tidal o ocultar el botón sin enlace directo | site/app.js | prueba web: el enlace de Tidal de la ficha es una dirección que la propia Tidal documenta; y confirmación del usuario en su dispositivo | pendiente |
+| N0.18 | Matriz de casos de clasificación de géneros y subgéneros (lógica de negocio, funcional, nominal, borde, esquina y error): etiqueta vacía, ambigua, en otro idioma, varias familias a la vez, ciclos de Wikidata, alias duplicado entre subgéneros, subgénero sin ningún disco, disco sin etiquetas | tests/test_clasificacion_casos.py, data/taxonomia.yaml | tests/test_clasificacion_casos.py en verde y cada caso con su disco de ejemplo | pendiente |
