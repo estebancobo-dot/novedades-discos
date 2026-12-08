@@ -21,3 +21,12 @@ def test_sin_puesto_alfabetica_y_sin_marca():
 def test_puesto_incompleto_no_se_fia():
     ent = {"1": _e("Zeta", "Z", L=1), "2": {"artista": "Alfa", "titulo": "A", "listas": ["L"]}}
     assert "o" not in listas_por_medio(ent)[0]
+
+
+def test_fuentes_numeradas_leen_el_numero_de_la_pagina():
+    """N4.22: una fuente con `con_puesto: numerado` debe capturar el número (grupo «puesto») en alguno de sus patrones."""
+    from scraper.config import cargar_config, cargar_fuentes
+    fs = [f for f in cargar_fuentes(cargar_config()) if f.get("con_puesto") == "numerado"]
+    assert len(fs) >= 8
+    for f in fs:
+        assert any("(?P<puesto>" in p for p in f.get("patrones") or []), f["id"]

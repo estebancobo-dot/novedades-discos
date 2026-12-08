@@ -39,6 +39,7 @@ class Item:
     extra: str | None = None
     anio: int | None = None
     pistas: int | None = None
+    puesto: int | None = None      # puesto que la página da al disco en su lista anual (N4.22), si lo numera
     mencion: str | None = None     # titular sin artista/título claros: se empareja después
     resenas_extra: list = field(default_factory=list)   # reseñas citadas: [{"medio", "nota"}]
     fecha_publicacion: dt.date | None = None
@@ -135,6 +136,8 @@ def _items_de_texto(texto: str, cfg: dict, fuente: str, hoy: dt.date, fecha_defe
                     setattr(it, k, limpiar(g[k]) if k not in ("url", "portada") else g[k].strip())
             if g.get("anio", "").isdigit():
                 it.anio = int(g["anio"])
+            if g.get("puesto", "").isdigit():
+                it.puesto = int(g["puesto"])
             if rx_resenas:
                 for mr in rx_resenas.finditer(m.group(0)):
                     gr = mr.groupdict()

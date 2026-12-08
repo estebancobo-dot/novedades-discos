@@ -232,7 +232,10 @@ def main():
                 nombre_lista = (it.extra if f.get("lista_por_item") and it.extra else f["nombre"])
                 if nombre_lista not in e["listas"]:
                     e["listas"].append(nombre_lista)
-                    if f.get("con_puesto"):      # la fuente ya viene ordenada de mejor a peor: el puesto es el orden de lectura
+                    if f.get("con_puesto") == "numerado":      # la página numera los discos (aunque sea de mayor a menor): se usa su número
+                        if it.puesto:
+                            e.setdefault("puestos", {})[nombre_lista] = it.puesto
+                    elif f.get("con_puesto"):      # la fuente ya viene ordenada de mejor a peor: el puesto es el orden de lectura
                         clave_c = (str(it.anio), nombre_lista)
                         contador_puestos[clave_c] += 1
                         e.setdefault("puestos", {})[nombre_lista] = contador_puestos[clave_c]

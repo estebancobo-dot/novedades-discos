@@ -952,6 +952,7 @@ fuentes:
   familia: country
   rol: lista_anual
   lector: texto
+  con_puesto: true              # el artículo va del n.º 1 hacia abajo (comprobado: «The Mirror» n.º 1, luego «The Other Best», luego el resto del top 10) (N4.22)
   anio_desde_url: 'albums-of-(\d{4})'
   anio_escrito: "la dirección lleva el día de publicación: para otro año se añade aquí"
   urls: ["https://www.countryuniverse.net/2026/01/31/the-forty-best-country-albums-of-2025/"]
@@ -967,13 +968,14 @@ fuentes:
   familia: hardrock
   rol: lista_anual
   lector: texto
+  con_puesto: numerado          # la página numera de 10 a 1 (N4.22)
   anio_desde_url: 'albums-of-(\d{4})'
   anio_escrito: "la dirección lleva el día de publicación: para otro año se añade aquí"
   urls: ["https://rushonrock.com/2025/12/21/the-best-melodic-rock-albums-of-2025/"]
   texto:
     marcas: {"em, i": "«»", "h2, h3, h4": ["##", ""]}
   patrones:
-    - '^##\s*\d+\.\s*(?P<artista>[^–«\n]+?)\s*–\s*«(?P<titulo>[^»]+)»'
+    - '^##\s*(?P<puesto>\d+)\.\s*(?P<artista>[^–«\n]+?)\s*–\s*«(?P<titulo>[^»]+)»'
 
 - id: louder_mejores
   nombre: Classic Rock (Louder) – 50 best rock albums
@@ -1025,6 +1027,7 @@ fuentes:
   familia: todas
   rol: lista_anual
   lector: texto
+  con_puesto: numerado          # la página numera de 50 a 1: se usa su número (N4.22)
   anio_desde_url: 'albums-of-(\d{4})'
   urls: []
   paginacion:
@@ -1032,7 +1035,8 @@ fuentes:
   texto:
     marcas: {"em, i": "«»", "h2, h3, h4": ["##", ""]}
   patrones:
-    - '^#+\s*(?:\d+\.\s*)?(?P<artista>[^–«#\n]+?)\s*–\s*«(?P<titulo>[^»]+)»'
+    - '^#+\s*(?P<puesto>\d+)\.\s*\n#+\s*(?P<artista>[^–«#\n]+?)\s*–\s*«(?P<titulo>[^»]+)»'
+    - '^#+\s*(?P<puesto>\d+)\.\s*\n#+\s*(?P<artista>[^–«#\n]+?)\s*–\s*(?P<titulo>[^«»#\n]+?)\s*$'
 
 - id: yearendlists
   nombre: Year End Lists – listas de discos del año (Mojo, Uncut, Decibel, AllMusic, Clash…)
@@ -1077,6 +1081,7 @@ fuentes:
   familia: blues
   rol: lista_anual
   lector: texto
+  con_puesto: numerado          # el chart numera cada fila (N4.22)
   anio_desde_url: 'yearly/(\d{4})'
   urls: []
   paginacion:
@@ -1084,7 +1089,7 @@ fuentes:
     anios: {plantilla: "https://www.rootsmusicreport.com/charts/print_chart/album/genre/blues/yearly/{anio}", desde: 2025, hasta: anterior}
   patrones:
     # "1 | Ain't Done with the Blues | Buddy Guy | RCA/Silvertone | Electric Blues" (solo los 50 primeros)
-    - '^(?:[1-9]|[1-4]\d|50)\s*\|\s*(?P<titulo>[^|\n]+?)\s*\|\s*(?P<artista>[^|\n]+?)\s*\|\s*(?P<sello>[^|\n]*?)\s*\|\s*(?P<genero>[^|\n]*?)\s*$'
+    - '^(?P<puesto>[1-9]|[1-4]\d|50)\s*\|\s*(?P<titulo>[^|\n]+?)\s*\|\s*(?P<artista>[^|\n]+?)\s*\|\s*(?P<sello>[^|\n]*?)\s*\|\s*(?P<genero>[^|\n]*?)\s*$'
 
 - id: rmr_country
   nombre: Roots Music Report – Top Country Album Chart del año
@@ -1092,12 +1097,13 @@ fuentes:
   familia: country
   rol: lista_anual
   lector: texto
+  con_puesto: numerado          # el chart numera cada fila (N4.22)
   anio_desde_url: 'yearly/(\d{4})'
   urls: []
   paginacion:
     anios: {plantilla: "https://www.rootsmusicreport.com/charts/print_chart/album/genre/country/yearly/{anio}", desde: 2025, hasta: anterior}
   patrones:
-    - '^(?:[1-9]|[1-4]\d|50)\s*\|\s*(?P<titulo>[^|\n]+?)\s*\|\s*(?P<artista>[^|\n]+?)\s*\|\s*(?P<sello>[^|\n]*?)\s*\|\s*(?P<genero>[^|\n]*?)\s*$'
+    - '^(?P<puesto>[1-9]|[1-4]\d|50)\s*\|\s*(?P<titulo>[^|\n]+?)\s*\|\s*(?P<artista>[^|\n]+?)\s*\|\s*(?P<sello>[^|\n]*?)\s*\|\s*(?P<genero>[^|\n]*?)\s*$'
 
 - id: rmr_folk
   nombre: Roots Music Report – Top Folk Album Chart del año
@@ -1105,12 +1111,13 @@ fuentes:
   familia: folk
   rol: lista_anual
   lector: texto
+  con_puesto: numerado          # el chart numera cada fila (N4.22)
   anio_desde_url: 'yearly/(\d{4})'
   urls: []
   paginacion:
     anios: {plantilla: "https://www.rootsmusicreport.com/charts/print_chart/album/genre/folk/yearly/{anio}", desde: 2025, hasta: anterior}
   patrones:
-    - '^(?:[1-9]|[1-4]\d|50)\s*\|\s*(?P<titulo>[^|\n]+?)\s*\|\s*(?P<artista>[^|\n]+?)\s*\|\s*(?P<sello>[^|\n]*?)\s*\|\s*(?P<genero>[^|\n]*?)\s*$'
+    - '^(?P<puesto>[1-9]|[1-4]\d|50)\s*\|\s*(?P<titulo>[^|\n]+?)\s*\|\s*(?P<artista>[^|\n]+?)\s*\|\s*(?P<sello>[^|\n]*?)\s*\|\s*(?P<genero>[^|\n]*?)\s*$'
 
 - id: rmr_bluegrass
   nombre: Roots Music Report – Top Bluegrass Album Chart del año
@@ -1118,12 +1125,13 @@ fuentes:
   familia: country
   rol: lista_anual
   lector: texto
+  con_puesto: numerado          # el chart numera cada fila (N4.22)
   anio_desde_url: 'yearly/(\d{4})'
   urls: []
   paginacion:
     anios: {plantilla: "https://www.rootsmusicreport.com/charts/print_chart/album/genre/bluegrass/yearly/{anio}", desde: 2025, hasta: anterior}
   patrones:
-    - '^(?:[1-9]|[1-4]\d|50)\s*\|\s*(?P<titulo>[^|\n]+?)\s*\|\s*(?P<artista>[^|\n]+?)\s*\|\s*(?P<sello>[^|\n]*?)\s*\|\s*(?P<genero>[^|\n]*?)\s*$'
+    - '^(?P<puesto>[1-9]|[1-4]\d|50)\s*\|\s*(?P<titulo>[^|\n]+?)\s*\|\s*(?P<artista>[^|\n]+?)\s*\|\s*(?P<sello>[^|\n]*?)\s*\|\s*(?P<genero>[^|\n]*?)\s*$'
 
 - id: rmr_bluesrock
   nombre: Roots Music Report – Top Blues Rock Album Chart del año
@@ -1131,12 +1139,13 @@ fuentes:
   familia: blues
   rol: lista_anual
   lector: texto
+  con_puesto: numerado          # el chart numera cada fila (N4.22)
   anio_desde_url: 'yearly/(\d{4})'
   urls: []
   paginacion:
     anios: {plantilla: "https://www.rootsmusicreport.com/charts/print_chart/album/sub_genre/blues-rock/yearly/{anio}", desde: 2025, hasta: anterior}
   patrones:
-    - '^(?:[1-9]|[1-4]\d|50)\s*\|\s*(?P<titulo>[^|\n]+?)\s*\|\s*(?P<artista>[^|\n]+?)\s*\|\s*(?P<sello>[^|\n]*?)\s*$'   # sin columna de subgénero
+    - '^(?P<puesto>[1-9]|[1-4]\d|50)\s*\|\s*(?P<titulo>[^|\n]+?)\s*\|\s*(?P<artista>[^|\n]+?)\s*\|\s*(?P<sello>[^|\n]*?)\s*$'   # sin columna de subgénero
 
 - id: rushonrock_blues
   nombre: Rush On Rock – The best blues albums
@@ -1144,13 +1153,14 @@ fuentes:
   familia: blues
   rol: lista_anual
   lector: texto
+  con_puesto: numerado          # la página numera de 10 a 1 (N4.22)
   anio_desde_url: 'albums-of-(\d{4})'
   anio_escrito: "la dirección lleva el día de publicación: para otro año se añade aquí"
   urls: ["https://rushonrock.com/2026/01/10/the-best-blues-albums-of-2025/"]
   texto:
     marcas: {"em, i": "«»", "h2, h3, h4": ["##", ""]}
   patrones:
-    - '^##\s*\d+\.\s*(?P<artista>[^–«\n]+?)\s*–\s*«(?P<titulo>[^»]+)»'
+    - '^##\s*(?P<puesto>\d+)\.\s*(?P<artista>[^–«\n]+?)\s*–\s*«(?P<titulo>[^»]+)»'
     - '^\d+\.\s*(?P<artista>[^–«\n]+?)\s*–\s*«(?P<titulo>[^»]+)»'
 
 - id: synthpopfanatic_mejores
@@ -1159,13 +1169,14 @@ fuentes:
   familia: synthdark
   rol: lista_anual
   lector: texto
+  con_puesto: numerado          # la página numera de 25 a 1 (N4.22)
   anio_desde_url: 'albums-of-(\d{4})'
   urls: []
   paginacion:
     anios: {plantilla: "https://www.synthpopfanatic.com/best/the-25-best-synthpop-albums-of-{anio}/", desde: 2025, hasta: actual}
   patrones:
     # puesto, artista y disco en líneas seguidas: "25\nKite\nKite on Ice\n"
-    - '^(?:0?[1-9]|1\d|2[0-5])\n(?P<artista>[^\n]{1,80})\n(?P<titulo>[^\n]{1,100})\n'
+    - '^(?P<puesto>0?[1-9]|1\d|2[0-5])\n(?P<artista>[^\n]{1,80})\n(?P<titulo>[^\n]{1,100})\n'
 
 - id: postpunk_mejores
   nombre: Post-Punk.com – The best of the year
