@@ -27,6 +27,7 @@ fases:
       - {id: E3, que: "Deezer: segundo intento con el primer artista y sin «(Deluxe Edition)»", estado: hecha, medida: "15 de 60 de los que fallaban se rescatan (25 %, ≈380 discos); «Live» no se toca"}
       - {id: E4, que: "Token de Discogs (gratis)", estado: usuario, medida: "sin token 401 comprobado el 8-dic"}
       - {id: E5, que: "Clave de Last.fm (gratis)", estado: usuario}
+      - {id: E8, que: "Comprobar que el enlace de Tidal existe (404 → se quita y la web ofrece búsqueda)", estado: hecha, medida: "3 de 60 enlaces de MusicBrainz eran 404 (5 %, ≈190 de 3.716), el del Molotovs incluido; tests/test_deezer_generos.py", tarea: N0.17}
       - {id: E6, que: "Modelo de audio (Essentia/Discogs-EffNet) sobre la muestra de 30 s de Deezer", estado: pendiente, tarea: N0.23}
       - {id: E7, que: "Wikidata también por búsqueda de nombre cuando MusicBrainz no trae enlace", estado: pendiente}
   criticas:

@@ -42,3 +42,22 @@ def test_artista_principal_y_titulo_base():
     assert artista_principal("Simon & Garfunkel") == "Simon"      # límite conocido: solo se usa como segundo intento
     assert titulo_base("Words Are Dead (Deluxe Edition)") == "Words Are Dead"
     assert titulo_base("Older (Live in Concert)") == "Older (Live in Concert)"
+
+
+def test_tidal_vivo_quita_404_y_cachea():
+    import datetime as dt
+    from collections import Counter
+    from scraper.enriquecer import Extras
+
+    class R:
+        def __init__(s, e): s.estado = e
+
+    class Nav:
+        def __init__(s): s.n = 0
+        def get(s, url, acepta=None): s.n += 1; return R(404 if url.endswith("/1") else 200)
+
+    ex = Extras.__new__(Extras)
+    ex.nav, ex.cfg, ex.cache, ex.consultas, ex.bloqueos = Nav(), {}, {}, Counter(), {}
+    assert ex.tidal_vivo("https://tidal.com/album/1") is False
+    assert ex.tidal_vivo("https://tidal.com/album/2") is True
+    assert ex.tidal_vivo("https://tidal.com/album/1") is False and ex.nav.n == 2      # la segunda vez sale de la caché

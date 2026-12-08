@@ -80,7 +80,8 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 2. Si valen: módulo que pide el enlace de Tidal a partir del de Spotify/Deezer y lo guarda; priorizar los discos más recientes
 3. Si no valen: botón de Tidal diferenciado, sin simular la app
 4. Prueba web del enlace y confirmación del usuario en su móvil
-5. HECHO 8-dic: página site/prueba-tidal.html con 7 variantes; esperar a que el usuario diga cuáles abren la app
+5. HECHO 8-dic: el usuario probó un enlace real y salía «no existe»: 3 de 60 enlaces de MusicBrainz dan 404; enriquecer ahora los comprueba y los quita
+6. HECHO 8-dic: página site/prueba-tidal.html con 7 variantes; esperar a que el usuario diga cuáles abren la app
 
 
 # Todas las tareas, por grupo

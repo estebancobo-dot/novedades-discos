@@ -255,6 +255,31 @@ class Extras:
         self.cache[k] = res
         return res
 
+    # ----------------------------------------------------------------- Tidal
+    def tidal_vivo(self, url: str) -> bool:
+        """¿Existe el disco en Tidal? Una página «Not Found» (404) responde sin sesión. N0.17: 3 de 60 enlaces de MusicBrainz estaban muertos.
+        Si no se puede comprobar (límite por carga o error de red) se deja el enlace."""
+        k = f"tidal:{url}"
+        previo = self.cache.get(k)
+        if previo and previo.get("hasta", "") >= dt.date.today().isoformat():
+            return previo["vivo"]
+        if self.consultas["tidal"] >= int(self.cfg.get("tidal", {}).get("max_por_carga", 1500)) or "tidal" in self.bloqueos:
+            return True
+        try:
+            r = self.nav.get(url, acepta="text/html")
+        except Bloqueado as e:
+            self.bloqueos["tidal"] = str(e)
+            return True
+        except (Prohibido, ConnectionError):
+            return True
+        self.consultas["tidal"] += 1
+        if r.estado not in (200, 404):
+            return True
+        vivo = r.estado == 200
+        dias = 60 if vivo else 14
+        self.cache[k] = {"vivo": vivo, "hasta": (dt.date.today() + dt.timedelta(days=dias)).isoformat()}
+        return vivo
+
     # ----------------------------------------------------------- TheAudioDB
     def theaudiodb(self, artista: str) -> list[str]:
         """Género y estilo del ARTISTA (clave pública de prueba, sin registro). N0.19: 14 de 40 discos sin etiquetas."""
@@ -405,6 +430,9 @@ def main():
                 d.setdefault("enlaces", {}).setdefault("apple", it.get("url"))
                 if it.get("genero"):
                     extra.append({"etiqueta": it["genero"], "origen": "itunes"})
+        u_tidal = (d.get("enlaces") or {}).get("tidal")
+        if u_tidal and cfg.get("tidal", {}).get("comprobar", True) and not ex.tidal_vivo(u_tidal):
+            d["enlaces"].pop("tidal", None)         # disco que Tidal ya no tiene: la web ofrece la búsqueda
         if cfg.get("theaudiodb", {}).get("activo"):
             extra += [{"etiqueta": e, "origen": "theaudiodb"} for e in ex.theaudiodb(d["artista"])]
         if cfg.get("deezer", {}).get("generos", True) and (d.get("deezer") or {}).get("id"):

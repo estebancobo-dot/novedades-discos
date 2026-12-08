@@ -2,7 +2,7 @@
 
 Escrito por `python -m scraper.mejoras` desde `data/mejoras.yaml`. Se aplican una a una; «hecha» exige medida.
 
-**26 mejoras** · hechas 10 · pendientes 12 · del usuario 3 · descartadas 1
+**27 mejoras** · hechas 11 · pendientes 12 · del usuario 3 · descartadas 1
 
 ## recoger
 
@@ -38,6 +38,7 @@ Escrito por `python -m scraper.mejoras` desde `data/mejoras.yaml`. Se aplican un
 - `E3` [hecha] Deezer: segundo intento con el primer artista y sin «(Deluxe Edition)» — 15 de 60 de los que fallaban se rescatan (25 %, ≈380 discos); «Live» no se toca
 - `E4` [usuario] Token de Discogs (gratis) — sin token 401 comprobado el 8-dic
 - `E5` [usuario] Clave de Last.fm (gratis)
+- `E8` [hecha] Comprobar que el enlace de Tidal existe (404 → se quita y la web ofrece búsqueda) — 3 de 60 enlaces de MusicBrainz eran 404 (5 %, ≈190 de 3.716), el del Molotovs incluido; tests/test_deezer_generos.py (tarea N0.17)
 - `E6` [pendiente] Modelo de audio (Essentia/Discogs-EffNet) sobre la muestra de 30 s de Deezer (tarea N0.23)
 - `E7` [pendiente] Wikidata también por búsqueda de nombre cuando MusicBrainz no trae enlace
 
