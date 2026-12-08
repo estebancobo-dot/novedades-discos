@@ -106371,10 +106371,12 @@
   "estado": "publicado",
   "sello": "B O G U S // COLLECTIVE",
   "familias": [
-   "rock"
+   "rock",
+   "synthdark"
   ],
   "subgeneros": [
-   "experimental-rock"
+   "experimental-rock",
+   "synthwave"
   ],
   "etiquetas_originales": [],
   "descripciones": [],
@@ -245713,10 +245715,12 @@
   "estado": "publicado",
   "sello": null,
   "familias": [
-   "indiepop"
+   "indiepop",
+   "synthdark"
   ],
   "subgeneros": [
-   "indie-rock"
+   "indie-rock",
+   "synthwave"
   ],
   "etiquetas_originales": [],
   "descripciones": [],
@@ -258425,12 +258429,10 @@
   "estado": "publicado",
   "sello": "[no label]",
   "familias": [
-   "rock",
    "synthdark"
   ],
   "subgeneros": [
-   "synthwave",
-   "experimental-rock"
+   "synthwave"
   ],
   "etiquetas_originales": [],
   "descripciones": [],
@@ -259683,10 +259685,12 @@
   "estado": "publicado",
   "sello": "Bedlam Tapes",
   "familias": [
-   "rock"
+   "rock",
+   "synthdark"
   ],
   "subgeneros": [
-   "experimental-rock"
+   "experimental-rock",
+   "synthwave"
   ],
   "etiquetas_originales": [],
   "descripciones": [],
@@ -700381,10 +700385,12 @@
   "sello": null,
   "familias": [
    "indiepop",
-   "rock"
+   "rock",
+   "synthdark"
   ],
   "subgeneros": [
    "experimental-rock",
+   "synthwave",
    "indie-rock"
   ],
   "etiquetas_originales": [],
@@ -769434,6 +769440,67 @@
   "subgeneros_frontera": []
  },
  {
+  "id": "mom-and-dads-computer-free-hd-wallpaper",
+  "artista": "Mom and Dad's Computer",
+  "titulo": "Free HD Wallpaper",
+  "fecha": "2025-01-28",
+  "fecha_exacta": true,
+  "fecha_origen": "musicbrainz",
+  "estado": "publicado",
+  "sello": "Mom and Dad's Computer",
+  "familias": [
+   "synthdark"
+  ],
+  "subgeneros": [
+   "synthwave"
+  ],
+  "etiquetas_originales": [],
+  "descripciones": [],
+  "etiquetas_musicbrainz_bandcamp": [
+   "Electronic",
+   "aerowave",
+   "ambient",
+   "computer ambient",
+   "frutiger",
+   "frutiger aero",
+   "frutiger ambient",
+   "signalwave",
+   "vaporwave",
+   "y2kwave",
+   "Oregon"
+  ],
+  "portada": "https://coverartarchive.org/release-group/18733ea2-f054-4edc-a4ee-1da9625d61c0/front-250",
+  "pistas": 17,
+  "tipo": "álbum",
+  "tipo_verificado": true,
+  "idioma": "eng",
+  "fuentes": [
+   {
+    "id": "radar_musicbrainz",
+    "nombre": "Radar de artistas (MusicBrainz)",
+    "rol": "listado",
+    "url": "https://musicbrainz.org/release-group/18733ea2-f054-4edc-a4ee-1da9625d61c0",
+    "fecha": null
+   }
+  ],
+  "resenas": [],
+  "enlaces": {
+   "bandcamp": "https://mdcvapor.bandcamp.com/album/free-hd-wallpaper",
+   "musicbrainz": "https://musicbrainz.org/release-group/18733ea2-f054-4edc-a4ee-1da9625d61c0"
+  },
+  "enlace_artista_bandcamp": "https://mdcvapor.bandcamp.com/",
+  "en_bandcamp": true,
+  "mbid": "18733ea2-f054-4edc-a4ee-1da9625d61c0",
+  "mbid_artistas": [
+   "98f9ded5-f95d-49bb-9735-e0f8bb76d3b9"
+  ],
+  "requiere_subgenero": true,
+  "primera_mencion": null,
+  "detectado": "2026-12-08",
+  "etiquetas_extra": [],
+  "subgeneros_frontera": []
+ },
+ {
   "id": "garret-t-willie-bills-cafe",
   "artista": "Garret T. Willie",
   "titulo": "Bill's Cafe",
@@ -777379,14 +777446,10 @@
   "estado": "publicado",
   "sello": "FOTOSHOPPE CO.",
   "familias": [
-   "indiepop",
-   "rock",
    "synthdark"
   ],
   "subgeneros": [
-   "synthwave",
-   "experimental-rock",
-   "indie-rock"
+   "synthwave"
   ],
   "etiquetas_originales": [],
   "descripciones": [],
@@ -830110,12 +830173,10 @@
   "estado": "publicado",
   "sello": "Majestic Mountain Records",
   "familias": [
-   "hardrock",
-   "rock"
+   "hardrock"
   ],
   "subgeneros": [
-   "stoner-rock",
-   "psychedelic-rock"
+   "stoner-rock"
   ],
   "etiquetas_originales": [],
   "descripciones": [],
@@ -888935,8 +888996,7 @@
   ],
   "subgeneros": [
    "americana",
-   "country-rock",
-   "traditional-country"
+   "country-rock"
   ],
   "etiquetas_originales": [
    "Reviews",
@@ -890374,8 +890434,7 @@
    "metal"
   ],
   "subgeneros": [
-   "black-metal",
-   "death-metal"
+   "black-metal"
   ],
   "etiquetas_originales": [
    "Reviews",
@@ -959785,7 +959844,8 @@
    "folk"
   ],
   "subgeneros": [
-   "contemporary-folk"
+   "contemporary-folk",
+   "indie-folk"
   ],
   "etiquetas_originales": [
    "Album Reviews",
@@ -982930,14 +982990,13 @@
   "sello": "Tiny Ghost Records",
   "familias": [
    "country",
-   "folk",
-   "indiepop"
+   "folk"
   ],
   "subgeneros": [
    "americana",
    "contemporary-folk",
    "country-pop",
-   "indie-rock"
+   "indie-folk"
   ],
   "etiquetas_originales": [
    "Album Reviews",
@@ -983399,8 +983458,7 @@
    "metal"
   ],
   "subgeneros": [
-   "metalcore",
-   "black-metal"
+   "metalcore"
   ],
   "etiquetas_originales": [
    "Reviews",
@@ -990229,6 +990287,128 @@
     "t": "Class System"
    }
   ],
+  "subgeneros_frontera": []
+ },
+ {
+  "id": "underwater-sleep-orchestra-other-sides-of-nowhere",
+  "artista": "Underwater Sleep Orchestra",
+  "titulo": "Other Sides of Nowhere",
+  "fecha": "2025-08-05",
+  "fecha_exacta": true,
+  "fecha_origen": "musicbrainz",
+  "estado": "publicado",
+  "sello": "Cryo Chamber",
+  "familias": [
+   "punkgarage"
+  ],
+  "subgeneros": [
+   "hardcore"
+  ],
+  "etiquetas_originales": [
+   "Reviews",
+   "Underwater Sleep Orchestra"
+  ],
+  "descripciones": [],
+  "etiquetas_musicbrainz_bandcamp": [
+   "Ambient",
+   "VHS",
+   "analog",
+   "atmospheric",
+   "dark ambient",
+   "drone",
+   "field recordings",
+   "gloomcore",
+   "soundscapes",
+   "tape",
+   "tape manipulation",
+   "vhswave",
+   "Oregon"
+  ],
+  "portada": "https://coverartarchive.org/release-group/ef12068f-e271-4248-b96c-db78931316b8/front-250",
+  "pistas": 9,
+  "tipo": "álbum",
+  "tipo_verificado": true,
+  "idioma": "eng",
+  "fuentes": [
+   {
+    "id": "sideline",
+    "nombre": "Side-Line (dark electrónico, EBM, synth, goth)",
+    "rol": "noticia",
+    "url": "https://www.side-line.com/underwater-sleep-orchestra-other-sides-of-nowhere-digital-cd-album-cryo-chamber/",
+    "fecha": "2026-01-07"
+   }
+  ],
+  "resenas": [],
+  "enlaces": {
+   "bandcamp": "https://cryochamber.bandcamp.com/album/other-sides-of-nowhere",
+   "musicbrainz": "https://musicbrainz.org/release-group/ef12068f-e271-4248-b96c-db78931316b8",
+   "deezer": "https://www.deezer.com/album/747834291"
+  },
+  "enlace_artista_bandcamp": null,
+  "en_bandcamp": true,
+  "mbid": "ef12068f-e271-4248-b96c-db78931316b8",
+  "mbid_artistas": [
+   "40ca5a54-f3e0-4227-99ef-ab3dc835d0a4"
+  ],
+  "requiere_subgenero": true,
+  "primera_mencion": "2026-01-07",
+  "detectado": "2026-12-07",
+  "deezer": {
+   "id": 747834291,
+   "pistas": 9,
+   "portada": "https://cdn-images.dzcdn.net/images/cover/2b93f9e951cb0e0038dec91cc5a029a0/250x250-000000-80-0-0.jpg",
+   "portada_grande": "https://cdn-images.dzcdn.net/images/cover/2b93f9e951cb0e0038dec91cc5a029a0/1000x1000-000000-80-0-0.jpg",
+   "tipo": "album",
+   "url": "https://www.deezer.com/album/747834291"
+  },
+  "canciones": [
+   {
+    "i": 3340410501,
+    "s": 325,
+    "t": "The Folding Form"
+   },
+   {
+    "i": 3340410511,
+    "s": 264,
+    "t": "Further Ways to Wander"
+   },
+   {
+    "i": 3340410521,
+    "s": 254,
+    "t": "Night Spirals"
+   },
+   {
+    "i": 3340410531,
+    "s": 226,
+    "t": "Wind Wastes"
+   },
+   {
+    "i": 3340410541,
+    "s": 226,
+    "t": "The Fogbound Self"
+   },
+   {
+    "i": 3340410551,
+    "s": 401,
+    "t": "In Tendrils"
+   },
+   {
+    "i": 3340410561,
+    "s": 301,
+    "t": "The Nowhere"
+   },
+   {
+    "i": 3340410571,
+    "s": 261,
+    "t": "In Known Mists"
+   },
+   {
+    "i": 3340410581,
+    "s": 239,
+    "t": "Home Is Where You Left Your Ghost"
+   }
+  ],
+  "etiquetas_extra": [],
   "subgeneros_frontera": []
  },
  {
@@ -1011039,14 +1011219,15 @@
   "estado": "publicado",
   "sello": "Carpark Records",
   "familias": [
+   "folk",
    "indiepop",
    "rock"
   ],
   "subgeneros": [
+   "contemporary-folk",
    "shoegaze",
    "alternative-rock",
-   "experimental-rock",
-   "indie-rock"
+   "experimental-rock"
   ],
   "etiquetas_originales": [],
   "descripciones": [],
@@ -1053465,8 +1053646,8 @@
    "metal"
   ],
   "subgeneros": [
-   "doom-metal",
-   "contemporary-folk"
+   "contemporary-folk",
+   "doom-metal"
   ],
   "etiquetas_originales": [
    "Reviews",
@@ -1066830,13 +1067011,10 @@
   "estado": "publicado",
   "sello": "My Kingdom Music",
   "familias": [
-   "metal",
-   "rock"
+   "metal"
   ],
   "subgeneros": [
-   "doom-metal",
-   "psychedelic-rock",
-   "symphonic-metal"
+   "doom-metal"
   ],
   "etiquetas_originales": [
    "Reviews",
@@ -1068616,6 +1068794,66 @@
     "t": "Small Mistakes"
    }
   ],
+  "subgeneros_frontera": []
+ },
+ {
+  "id": "golden-astrobe-golden-cities",
+  "artista": "Golden Astrobe",
+  "titulo": "The Golden Cities",
+  "fecha": "2025-02-10",
+  "fecha_exacta": true,
+  "fecha_origen": "musicbrainz",
+  "estado": "publicado",
+  "sello": "Famine Tapes",
+  "familias": [
+   "synthdark"
+  ],
+  "subgeneros": [
+   "synthwave"
+  ],
+  "etiquetas_originales": [],
+  "descripciones": [],
+  "etiquetas_musicbrainz_bandcamp": [
+   "Electronic",
+   "barber beats",
+   "chillout",
+   "downtempo",
+   "lounge",
+   "plunderphonics",
+   "ra lafferty",
+   "slushwave",
+   "vaporwave",
+   "St. Louis"
+  ],
+  "portada": "https://coverartarchive.org/release-group/0fd1d615-d196-4812-865e-78156e82217c/front-250",
+  "pistas": 8,
+  "tipo": "álbum",
+  "tipo_verificado": true,
+  "idioma": "eng",
+  "fuentes": [
+   {
+    "id": "radar_musicbrainz",
+    "nombre": "Radar de artistas (MusicBrainz)",
+    "rol": "listado",
+    "url": "https://musicbrainz.org/release-group/0fd1d615-d196-4812-865e-78156e82217c",
+    "fecha": null
+   }
+  ],
+  "resenas": [],
+  "enlaces": {
+   "bandcamp": "https://faminetapes.bandcamp.com/album/the-golden-cities",
+   "musicbrainz": "https://musicbrainz.org/release-group/0fd1d615-d196-4812-865e-78156e82217c"
+  },
+  "enlace_artista_bandcamp": null,
+  "en_bandcamp": true,
+  "mbid": "0fd1d615-d196-4812-865e-78156e82217c",
+  "mbid_artistas": [
+   "8dacd93b-d593-4703-bc5c-92d0f3483819"
+  ],
+  "requiere_subgenero": true,
+  "primera_mencion": null,
+  "detectado": "2026-12-08",
+  "etiquetas_extra": [],
   "subgeneros_frontera": []
  },
  {
@@ -1082684,8 +1082922,7 @@
   ],
   "subgeneros": [
    "hardcore",
-   "thrash",
-   "death-metal"
+   "thrash"
   ],
   "etiquetas_originales": [
    "Album Reviews",
@@ -1090923,9 +1091160,7 @@
   ],
   "subgeneros": [
    "death-metal",
-   "ebm",
-   "alternative-metal",
-   "metalcore"
+   "ebm"
   ],
   "etiquetas_originales": [
    "ReViews",
@@ -1109410,6 +1109645,149 @@
   "subgeneros_frontera": []
  },
  {
+  "id": "tha-alkaholiks-daaam",
+  "artista": "Tha Alkaholiks",
+  "titulo": "Daaam!",
+  "fecha": "2025-05-02",
+  "fecha_exacta": true,
+  "fecha_origen": "musicbrainz",
+  "estado": "publicado",
+  "sello": "Cleopatra",
+  "familias": [
+   "punkgarage"
+  ],
+  "subgeneros": [
+   "hardcore"
+  ],
+  "etiquetas_originales": [],
+  "descripciones": [],
+  "etiquetas_musicbrainz_bandcamp": [
+   "hip hop",
+   "west coast hip hop",
+   "Hip Hop",
+   "Hip-Hop",
+   "Rap",
+   "Rap & Hip-Hop Underground",
+   "Tha Alkaholiks",
+   "hardcore rap",
+   "west coast hip-hop",
+   "Austin"
+  ],
+  "portada": "https://coverartarchive.org/release-group/433d144e-cb9b-40ba-8f5f-12df6bc5c903/front-250",
+  "pistas": 12,
+  "tipo": "álbum",
+  "tipo_verificado": true,
+  "idioma": "eng",
+  "fuentes": [
+   {
+    "id": "wikipedia",
+    "nombre": "Wikipedia – List of albums",
+    "rol": "listado",
+    "url": "https://en.wikipedia.org/wiki/Lists_of_albums",
+    "fecha": null
+   }
+  ],
+  "resenas": [],
+  "enlaces": {
+   "apple": "https://music.apple.com/us/album/1804998023",
+   "bandcamp": "https://cleopatrarecords.bandcamp.com/album/daaam",
+   "deezer": "https://www.deezer.com/album/734030331",
+   "spotify": "https://open.spotify.com/album/7aiKxNR6vVlZbmpCquxzBy",
+   "tidal": "https://tidal.com/album/426661527",
+   "musicbrainz": "https://musicbrainz.org/release-group/433d144e-cb9b-40ba-8f5f-12df6bc5c903"
+  },
+  "enlace_artista_bandcamp": null,
+  "en_bandcamp": true,
+  "mbid": "433d144e-cb9b-40ba-8f5f-12df6bc5c903",
+  "mbid_artistas": [
+   "06993821-4d81-469e-b258-f64d361c0791"
+  ],
+  "requiere_subgenero": true,
+  "primera_mencion": null,
+  "detectado": "2026-12-07",
+  "deezer": {
+   "id": 734030331,
+   "pistas": 12,
+   "portada": "https://cdn-images.dzcdn.net/images/cover/553c5a12d064b1e59438f97147fb635a/250x250-000000-80-0-0.jpg",
+   "portada_grande": "https://cdn-images.dzcdn.net/images/cover/553c5a12d064b1e59438f97147fb635a/1000x1000-000000-80-0-0.jpg",
+   "tipo": "album",
+   "url": "https://www.deezer.com/album/734030331"
+  },
+  "canciones": [
+   {
+    "i": 3298149671,
+    "s": 281,
+    "t": "Daaam!"
+   },
+   {
+    "i": 3298149681,
+    "s": 203,
+    "t": "Make Room"
+   },
+   {
+    "i": 3298149691,
+    "s": 283,
+    "t": "The Next Level"
+   },
+   {
+    "i": 3298149701,
+    "s": 226,
+    "t": "Da Liks"
+   },
+   {
+    "i": 3298149711,
+    "s": 142,
+    "t": "Hip Hop Drunkies"
+   },
+   {
+    "i": 3298149721,
+    "s": 217,
+    "t": "Only When I'm Drunk"
+   },
+   {
+    "i": 3298149731,
+    "s": 150,
+    "t": "At It Again"
+   },
+   {
+    "i": 3298149741,
+    "s": 212,
+    "t": "Best U Can"
+   },
+   {
+    "i": 3298149751,
+    "s": 163,
+    "t": "Hands 2 The Ceiling"
+   },
+   {
+    "i": 3298149761,
+    "s": 224,
+    "t": "MJ, Pt. 2 (feat. Planet Asia)"
+   },
+   {
+    "i": 3298149771,
+    "s": 194,
+    "t": "Liksmas"
+   },
+   {
+    "i": 3298149781,
+    "s": 220,
+    "t": "Make Room (Rock Version) [Rerecorded]"
+   }
+  ],
+  "etiquetas_extra": [
+   {
+    "etiqueta": "West Coast hip-hop",
+    "origen": "wikidata"
+   },
+   {
+    "etiqueta": "underground hip-hop",
+    "origen": "wikidata"
+   }
+  ],
+  "subgeneros_frontera": []
+ },
+ {
   "id": "suzanne-vega-flying-with-angels",
   "artista": "Suzanne Vega",
   "titulo": "Flying With Angels",
@@ -1113880,6 +1114258,62 @@
    "ADM": "8.0/10",
    "MC": "84/100"
   },
+  "subgeneros_frontera": []
+ },
+ {
+  "id": "james-krivchenia-performing-belief",
+  "artista": "James Krivchenia",
+  "titulo": "Performing Belief",
+  "fecha": "2025-05-02",
+  "fecha_exacta": true,
+  "fecha_origen": "musicbrainz",
+  "estado": "publicado",
+  "sello": "Planet Mu",
+  "familias": [
+   "rock"
+  ],
+  "subgeneros": [
+   "experimental-rock"
+  ],
+  "etiquetas_originales": [],
+  "descripciones": [],
+  "etiquetas_musicbrainz_bandcamp": [
+   "Electronic",
+   "electronica",
+   "field recording",
+   "idm experimental down-tempo",
+   "rhythmic",
+   "Los Angeles"
+  ],
+  "portada": "https://coverartarchive.org/release-group/1972d562-c6d7-45a8-8dce-529c1e876d47/front-250",
+  "pistas": 8,
+  "tipo": "álbum",
+  "tipo_verificado": true,
+  "idioma": "eng",
+  "fuentes": [
+   {
+    "id": "wikipedia",
+    "nombre": "Wikipedia – List of albums",
+    "rol": "listado",
+    "url": "https://en.wikipedia.org/wiki/Lists_of_albums",
+    "fecha": null
+   }
+  ],
+  "resenas": [],
+  "enlaces": {
+   "bandcamp": "https://jameskrivchenia.bandcamp.com/album/performing-belief",
+   "musicbrainz": "https://musicbrainz.org/release-group/1972d562-c6d7-45a8-8dce-529c1e876d47"
+  },
+  "enlace_artista_bandcamp": "https://jameskrivchenia.bandcamp.com/",
+  "en_bandcamp": true,
+  "mbid": "1972d562-c6d7-45a8-8dce-529c1e876d47",
+  "mbid_artistas": [
+   "611cb5a3-42cd-4aef-98e6-5749b88bf63a"
+  ],
+  "requiere_subgenero": true,
+  "primera_mencion": null,
+  "detectado": "2026-12-07",
+  "etiquetas_extra": [],
   "subgeneros_frontera": []
  },
  {
@@ -1133646,9 +1134080,9 @@
   ],
   "subgeneros": [
    "americana",
+   "folk-rock",
    "garage-rock",
-   "alt-country",
-   "contemporary-folk"
+   "alt-country"
   ],
   "etiquetas_originales": [
    "Readers' Pick",
@@ -1169393,9 +1169827,9 @@
    "rock"
   ],
   "subgeneros": [
+   "classic-hard-rock",
    "prog-rock",
-   "classic-rock",
-   "classic-hard-rock"
+   "classic-rock"
   ],
   "etiquetas_originales": [
    "ALBUM REVIEWS",
@@ -1177552,9 +1177986,11 @@
   "estado": "publicado",
   "sello": "Jagjaguwar",
   "familias": [
-   "country"
+   "folk"
   ],
-  "subgeneros": [],
+  "subgeneros": [
+   "contemporary-folk"
+  ],
   "etiquetas_originales": [
    "Albums",
    "lonnie holley"
@@ -1191601,12 +1192037,10 @@
   "estado": "publicado",
   "sello": "Bella Union",
   "familias": [
-   "indiepop",
    "rock"
   ],
   "subgeneros": [
-   "experimental-rock",
-   "indie-pop"
+   "experimental-rock"
   ],
   "etiquetas_originales": [],
   "descripciones": [],
@@ -1226098,10 +1226532,12 @@
   "estado": "publicado",
   "sello": "Sunset Grid",
   "familias": [
-   "rock"
+   "rock",
+   "synthdark"
   ],
   "subgeneros": [
-   "experimental-rock"
+   "experimental-rock",
+   "synthwave"
   ],
   "etiquetas_originales": [],
   "descripciones": [],
@@ -1245617,7 +1246053,8 @@
    "metal"
   ],
   "subgeneros": [
-   "death-metal"
+   "death-metal",
+   "doom-metal"
   ],
   "etiquetas_originales": [
    "Album Reviews",
@@ -1250985,9 +1251422,11 @@
   "estado": "publicado",
   "sello": "Dreamcorp. Records Inc.",
   "familias": [
+   "country",
    "rock"
   ],
   "subgeneros": [
+   "traditional-country",
    "psychedelic-rock"
   ],
   "etiquetas_originales": [],
@@ -1258436,8 +1258875,7 @@
   ],
   "subgeneros": [
    "classic-hard-rock",
-   "doom-metal",
-   "heavy-metal"
+   "doom-metal"
   ],
   "etiquetas_originales": [
    "ALBUM REVIEWS",
@@ -1259618,11 +1260056,9 @@
   "estado": "publicado",
   "sello": "Enterprise Records",
   "familias": [
-   "indiepop",
    "synthdark"
   ],
   "subgeneros": [
-   "indie-rock",
    "synthwave"
   ],
   "etiquetas_originales": [],
@@ -1264403,10 +1264839,12 @@
   "estado": "publicado",
   "sello": "Freshwater Media",
   "familias": [
-   "rock"
+   "rock",
+   "synthdark"
   ],
   "subgeneros": [
-   "experimental-rock"
+   "experimental-rock",
+   "synthwave"
   ],
   "etiquetas_originales": [],
   "descripciones": [],
@@ -1265762,6 +1266200,67 @@
     "t": "Drift (Instrumental)"
    }
   ],
+  "subgeneros_frontera": []
+ },
+ {
+  "id": "false-directions-contents-upon-the-face-of-the-earth",
+  "artista": "False Directions",
+  "titulo": "The Contents Upon the Face of the Earth",
+  "fecha": "2025-01-12",
+  "fecha_exacta": true,
+  "fecha_origen": "musicbrainz",
+  "estado": "publicado",
+  "sello": "DMT Tapes FL",
+  "familias": [
+   "synthdark"
+  ],
+  "subgeneros": [
+   "synthwave"
+  ],
+  "etiquetas_originales": [],
+  "descripciones": [],
+  "etiquetas_musicbrainz_bandcamp": [
+   "Electronic",
+   "broken transmission",
+   "dark jazz",
+   "downtempo",
+   "dreampunk",
+   "future funk",
+   "lo-fi hip hop",
+   "outsider ambient",
+   "slushwave",
+   "vaporwave",
+   "Florida"
+  ],
+  "portada": "https://coverartarchive.org/release-group/129e9fb9-6d09-4004-8b11-ed6f23c83547/front-250",
+  "pistas": 1,
+  "tipo": "álbum",
+  "tipo_verificado": true,
+  "idioma": "eng",
+  "fuentes": [
+   {
+    "id": "radar_musicbrainz",
+    "nombre": "Radar de artistas (MusicBrainz)",
+    "rol": "listado",
+    "url": "https://musicbrainz.org/release-group/129e9fb9-6d09-4004-8b11-ed6f23c83547",
+    "fecha": null
+   }
+  ],
+  "resenas": [],
+  "enlaces": {
+   "bandcamp": "https://dmttapes.bandcamp.com/album/false-directions-and-the-contents-upon-the-face-of-the-earth-0-fl-337",
+   "musicbrainz": "https://musicbrainz.org/release-group/129e9fb9-6d09-4004-8b11-ed6f23c83547"
+  },
+  "enlace_artista_bandcamp": null,
+  "en_bandcamp": true,
+  "mbid": "129e9fb9-6d09-4004-8b11-ed6f23c83547",
+  "mbid_artistas": [
+   "f314cc2a-d4c1-433b-92ca-0eebf0423cce"
+  ],
+  "requiere_subgenero": true,
+  "primera_mencion": null,
+  "detectado": "2026-12-08",
+  "etiquetas_extra": [],
   "subgeneros_frontera": []
  },
  {
@@ -1384068,7 +1384567,8 @@
    "synthdark"
   ],
   "subgeneros": [
-   "ebm"
+   "ebm",
+   "synthwave"
   ],
   "etiquetas_originales": [
    "ReViews",
