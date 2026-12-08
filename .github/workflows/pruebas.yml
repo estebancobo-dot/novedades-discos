@@ -48,7 +48,7 @@ jobs:
         run: |
           git fetch -q origin datos
           python -m scraper.ramas superponer
-          python -m scraper.web      # 8-dic: la previa de index.html puede venir de otra fase de la carga que los datos; se regenera con ellos (12 s)
+          python -m scraper.web --previa      # 8-dic: la previa de index.html puede venir de otra fase de la carga que los datos; se regenera con ellos (1 s)
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
