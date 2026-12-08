@@ -53,3 +53,18 @@ Software: Python 3.12 (requests, BeautifulSoup, lxml, PyYAML, python-dateutil), 
 4. Fuentes de reseñas en blues, folk, indie y punk: una o dos por género (N0.19).
 5. Faltan pruebas de casos borde de clasificación (N0.18).
 6. No se mide la precisión de cada fase con una muestra revisada; solo el acuerdo con Wikipedia (98,3 %) y la presencia de discos famosos (96,8 %) (N0.19).
+
+## 5. Qué significa «hecha» y qué está medido (corrección del 8-dic)
+
+«Hecha» solo dice que la fase terminó sin error; **no** dice que sus resultados sean correctos ni que sea la mejor opción. Lo medido hoy:
+
+| Fase | Medida real | Muestra | Alternativa evaluada |
+|---|---|---|---|
+| clasificar | `data/revision_clasificacion.csv`: 60 discos revisados a mano (muestra pequeña) | 60 de 10.185 | Solo reglas / LLM libre / híbrido (decisión del 27-nov, sin comparar con datos) |
+| mapear (nuevo) | Regla de palabras: 88 % de acierto y 56 % de respuestas frente a las 3.021 respuestas de Claude | 635 etiquetas con subgénero | Claude (el usuario no quiere ponerlo), Wikidata (sigue), regla de palabras (nueva) |
+| criticas | Acuerdo con Wikipedia 98,3 % | 537 discos | — |
+| referencias | Discos conocidos presentes 96,8 % | 501 discos | Solo Metacritic |
+| recoger | Duplicados 0; resto sin medir (precisión de fechas, discos que faltan por género) | — | No se comparó con otras fuentes por género (N0.19) |
+| enriquecer, artistas, portadas, web | Sin medir | — | — |
+
+Pendiente (N0.19): para cada fase, una medida con muestra revisada y la comparación con al menos otra opción.

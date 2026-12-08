@@ -151,10 +151,26 @@ def tiene_palabra_de_genero(etiqueta: str, tax: Taxonomia, extra: list[str]) -> 
                                      "pop", "jazz", "soul", "funk", "tronic", "psych", "goth", "doom", "thrash", "grind"))
 
 
+def por_palabras(etiqueta: str, tax: Taxonomia) -> str | None:
+    """Subgénero cuando la etiqueta contiene, como palabras enteras, un alias único de la taxonomía
+    («Finnish Death Metal» → death-metal; «female fronted punk» → punk). Gana el alias más largo; si
+    dos subgéneros empatan o el alias es ambiguo, no responde. Medida (8-dic-2026) contra las 3.021
+    respuestas que dio Claude: acierta 329, falla 43 (88 %) y responde al 56 %; ver tests/test_mapear_palabras.py."""
+    tk = normalizar(etiqueta).replace("#", " ").split()
+    if not tk or len(tk) > 6:
+        return None
+    for largo in range(len(tk), 0, -1):
+        hallados = {next(iter(tax.alias[a])) for i in range(len(tk) - largo + 1)
+                    for a in [" ".join(tk[i:i + largo])] if a in tax.alias and len(tax.alias[a]) == 1}
+        if hallados:
+            return next(iter(hallados)) if len(hallados) == 1 else None
+    return None
+
+
 def main(args: list[str] | None = None) -> int:
     args = sys.argv[1:] if args is None else args
     config = cargar_config()
-    maximo = int(next((a.split("=", 1)[1] for a in args if a.startswith("--max=")), 400))
+    maximo = int(next((a.split("=", 1)[1] for a in args if a.startswith("--max=")), 1000))
     tax = Taxonomia(cargar_yaml(config["rutas"]["taxonomia"]))
     p = ruta(config["rutas"]["mapeo_etiquetas"])
     mapeo = cargar_mapeo(p)
@@ -174,6 +190,16 @@ def main(args: list[str] | None = None) -> int:
             guardar_mapeo(p, mapeo)
         print(f"Regla sin palabra de género: {len(por_regla)} etiquetas → ninguno")
         pend = [k for k in pend if mapeo[k]["subgenero"] == "pendiente"]
+    # 0b) Alias de la taxonomía como palabras enteras dentro de la etiqueta (sin coste, sin red)
+    por_pal = {k: por_palabras(mapeo[k]["etiqueta"], tax) for k in pend}
+    por_pal = {k: v for k, v in por_pal.items() if v}
+    for k, sub in por_pal.items():
+        mapeo[k].update({"subgenero": sub, "origen": "palabras", "fecha": hoy,
+                         "nota": "alias de la taxonomía dentro de la etiqueta (regla automática)"})
+    if por_pal:
+        guardar_mapeo(p, mapeo)
+    print(f"Regla de palabras: {len(por_pal)} etiquetas → subgénero")
+    pend = [k for k in pend if mapeo[k]["subgenero"] == "pendiente"]
     # 1) LLM (Claude), solo si hay clave: entiende jerga y variantes que Wikidata no tiene
     cfg_llm = (config.get("enriquecimiento") or {}).get("llm") or {}
     if MapeadorLLM.disponible(cfg_llm) and "--sin-llm" not in args:
