@@ -801,9 +801,11 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     // X3: ninguna sección en un desplegable
     const opciones = await p.evaluate(() => [...document.querySelectorAll('#orden option')].map(o => o.value));
     await seccion(p, 'mejor');
+    await p.waitForSelector('.ranking-disco', { timeout: 10000 }).catch(() => {});      // N7.1: se espera al contenido, no se cuenta nada más cambiar
     const enMejor = { ranking: await p.locator('.ranking-disco').count(), activa: await p.getAttribute('#secciones [aria-current="page"]', 'data-destino'),
       fechas: await vis('#rapidos'), titulo: await p.title(), url: p.url() };
     await seccion(p, 'proximos');
+    await p.waitForSelector('.cal-rejilla', { timeout: 10000 }).catch(() => {});
     const enProx = { cal: await p.locator('.cal-rejilla').count(), titulo: await p.title() };
     comprobar(x1.n === 4 && x1.visible && x1.activa === 'novedades' && enMejor.activa === 'mejor', `barra de 4 secciones a la vista, con la activa marcada (${x1.activa} → ${enMejor.activa})`, 'X1');
     comprobar(x2.pct <= 30 && x2.disco <= 40 && x2.encima === 0,

@@ -340,3 +340,12 @@ def test_deezer_vuelve_a_buscar_si_se_busco_antes_de_salir(tmp_path):
     ex.cache[k] = {"_no": (hoy - dt.timedelta(days=2)).isoformat()}
     assert ex.deezer("A", "T", fecha=(hoy - dt.timedelta(days=5)).isoformat()) == {}          # ya había salido: espera
     assert ex.deezer("A", "T", fecha=(hoy - dt.timedelta(days=1)).isoformat()).get("id") == 5   # salió después: se busca
+
+
+def test_radar_acepta_discos_con_etiqueta_de_interes_en_el_propio_disco():
+    """N0.16: un disco etiquetado «synthwave» entra aunque su artista sea desconocido."""
+    from scraper.radar import etiqueta_de_interes
+    assert etiqueta_de_interes({"tags": [{"name": "Synthwave", "count": 2}]}, {"synthwave"})
+    assert not etiqueta_de_interes({"tags": [{"name": "rock", "count": 1}]}, {"synthwave"})
+    assert not etiqueta_de_interes({}, {"synthwave"})
+    assert not etiqueta_de_interes({"tags": [{"name": "synthwave"}]}, set())
