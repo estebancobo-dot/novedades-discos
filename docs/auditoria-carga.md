@@ -125,3 +125,12 @@ Se revisaron 24 discos más (de 40 al azar; los 16 restantes no pude juzgarlos c
 - **Sin subgénero:** 1.823 (igual: esta carga corrió con el código anterior a Deezer-géneros, TheAudioDB y el rescate de Deezer; falta medirlo en la siguiente).
 - **Discogs:** sigue 401 (el secreto se creó después de arrancar esta carga).
 - **Validación:** el único fallo es `resenas_por_mes` (synthdark 2025-01: 7 %, 6 de 84 discos con reseña): los discos nuevos de synthwave casi no tienen reseñas en nuestras fuentes. Se anota como excepción temporal (config) y hace falta buscar fuentes de reseñas de synthwave (N0.19).
+
+### Fuentes de reseñas de synthwave probadas (8-dic, N0.19)
+| Fuente | Resultado |
+|---|---|
+| NewRetroWave (reseñas de álbumes) | Descartada: robots lo permite y el RSS se lee, pero la última reseña es de nov-2024; no aporta nada de 2025-2026 |
+| Vehlinggo / Synthwave.net | Descartada: titulares de noticias sin patrón «artista – título» fiable |
+| Nightride.fm (blog) | Sin RSS (devuelve la web) |
+| AOTY «New Synthwave Albums» | Bloquea (regla del proyecto: no se intenta saltar) |
+Quedan Sideline y ReGen (ya en uso) para la familia synthdark; el hueco de reseñas de synthwave sigue abierto (excepción `synthdark 2025-01`).
