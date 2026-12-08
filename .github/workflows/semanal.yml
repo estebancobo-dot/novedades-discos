@@ -18,6 +18,18 @@ on:
         type: choice
         options: [incremental, completa, publicar]   # «publicar»: ya no hace nada (la publicación vive en publicar.yml); se conserva para no romper versiones antiguas de publicar-rama.yml
         default: incremental
+      fases:
+        description: "Opcional: solo estas fases, separadas por comas (p. ej. mapear,clasificar_2,web). Vacío = todas"
+        type: string
+        default: ""
+      solo:
+        description: "Opcional: solo estas fuentes de la recogida (p. ej. bpm_mejores,rmr_country). Vacío = todas"
+        type: string
+        default: ""
+      fechas:
+        description: "Opcional: tramo de fechas de la recogida AAAA-MM-DD:AAAA-MM-DD (un mes, un año…). Vacío = la ventana normal"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -69,6 +81,9 @@ jobs:
           EVENTO: ${{ github.event_name }}
           CRON: ${{ github.event.schedule }}
           MODO: ${{ inputs.modo }}
+          FASES: ${{ inputs.fases }}
+          SOLO: ${{ inputs.solo }}
+          FECHAS: ${{ inputs.fechas }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -83,6 +98,13 @@ jobs:
           else
             ORDEN="python -m scraper.pipeline --incremental --git"
           fi
+          # casos de uso (todos son la misma tubería con otros parámetros); solo letras, cifras y los signos esperados
+          for v in "$FASES" "$SOLO" "$FECHAS"; do
+            case "$v" in *[!A-Za-z0-9_,:-]*) echo "::error::Parámetro no válido: $v"; exit 2;; esac
+          done
+          [ -n "$FASES" ] && ORDEN="$ORDEN --fases=$FASES"
+          [ -n "$SOLO" ] && ORDEN="$ORDEN --solo=$SOLO"
+          [ -n "$FECHAS" ] && ORDEN="$ORDEN --fechas=$FECHAS"
           $LIMITE $ORDEN || { c=$?; if [ $c -eq 124 ]; then echo "::warning::Parado a los 320 min a propósito: se reanuda en la ejecución diaria."; else exit $c; fi; }
       # ---- Etiquetas que Wikidata no resolvió: Claude Code con el plan Pro (sin API de pago) ----
       # Solo si existe el secreto CLAUDE_CODE_OAUTH_TOKEN (se genera con `claude setup-token`) y

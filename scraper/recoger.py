@@ -146,6 +146,9 @@ def main():
     if anios:                       # años enteros además de los últimos N meses
         desde = min(desde, dt.date(min(anios), 1, 1))
     hasta = restar_meses(hoy, -config["ventana"]["meses_adelante"])
+    fechas = next((a.split("=", 1)[1] for a in args if a.startswith("--fechas=")), None)
+    if fechas:                      # un caso concreto: «2025-12-01:2025-12-31» (un mes), «2026-01-01:2026-12-31» (un año)…
+        desde, hasta = (dt.date.fromisoformat(x) for x in fechas.split(":"))
     margen = dt.timedelta(days=int(reglas.get("margen_dias", 14)))
     incremental = "--incremental" in args and os.path.exists(ruta(config["rutas"]["candidatos"]))
     # --fusionar: lee toda la ventana (no solo las últimas semanas) pero conserva lo recogido antes;
