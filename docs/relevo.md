@@ -82,3 +82,9 @@ Relanzada a las 02:10 con esa memoria: se espera que termine con ~3-4 h más (qu
 - **7-dic 19:40 — decisión del usuario (mensaje 199):** ya solo se espera a la carga `completa` y se cierran las tareas que dependen de ella (N0.14, N0.4, N0.10, N0.7, N4.22, N4.7 y el pie con cifras). Apuntada N4.26 (exportar/importar Mi música). N9 la semana que viene.
 - 2026-12-07 22:50 UTC: la carga 47875607915 se cortó a propósito a los 320 min (fase recoger a medias, sin datos nuevos en datos); relanzada la completa para reanudarla.
 - 2026-12-08 04:20 UTC: N4.22 y N4.7 hechas para 10 listas de 2025 con orden comprobado (BPM, RMR ×5, Synthpop Fanatic, Rush On Rock ×2 → `con_puesto: numerado`, lee el número de la página; Country Universe → `true`). Sin verificar y SIN marcar (no se inventa orden): hh_mejores, scm_*, holler, louder (no numera), grtr, paste, shfl, yearendlists, postpunk (varias secciones numeradas). Datos subidos a `datos` (3cad8194) y publicados.
+
+## PLAN ÚNICO (8-dic 05:00 UTC, decidido por Claude; el usuario no tiene que elegir)
+Orden fijo, sin parar: (1) Pruebas verdes tras el arreglo de X3 (N7.1 empieza de cero) → (2) N0.18 pruebas de casos borde de clasificación →
+(3) N0.16 synthwave: medir faltantes frente a MusicBrainz y ampliar con cuidado (503 → parar) → (4) N0.19 medir cada fase con muestra revisada
+(recoger, clasificar, enriquecer…) → (5) N0.17 Tidal: leer condiciones del servicio de enlaces antes de usarlo. Nunca poner Claude: el usuario no quiere el token.
+Hecho hoy: N0.4, N0.15, N4.22, N4.7, N4.26, regla de palabras sin IA (mapear), auditoría docs/auditoria-carga.md.
