@@ -1,7 +1,7 @@
 {
  "cuenta": {
-  "datos": 69,
-  "fallo": 13,
+  "datos": 75,
+  "fallo": 9,
   "navegador": 22,
   "rechazada": 1,
   "pendiente": 7
@@ -134,11 +134,11 @@
     "R26",
     "R4"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
     "R26 · cobertura_campos: ok (datos)",
     "R26 · resenas_cobertura: ok (datos)",
-    "R26 · resenas_por_mes: ok (datos)",
+    "R26 · resenas_por_mes: fallo",
     "R4 · sin_ep: ok (datos)"
    ]
   },
@@ -517,9 +517,9 @@
     "P9",
     "R37"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
-    "P9 · peticiones_registradas: fallo",
+    "P9 · peticiones_registradas: ok (datos)",
     "R37 · reanudacion: ok (datos)"
    ]
   },
@@ -677,7 +677,7 @@
    ],
    "nivel": "fallo",
    "detalle": [
-    "P9 · peticiones_registradas: fallo",
+    "P9 · peticiones_registradas: ok (datos)",
     "P4 · validacion_automatica: ok (datos)",
     "P4 · descartes_con_resenas: aviso",
     "P4 · descartes_revisados_sin_publicar: ok (datos)",
@@ -692,9 +692,9 @@
    "requisitos": [
     "P9"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
-    "P9 · peticiones_registradas: fallo"
+    "P9 · peticiones_registradas: ok (datos)"
    ]
   },
   {
@@ -706,9 +706,9 @@
     "P9",
     "R37"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
-    "P9 · peticiones_registradas: fallo",
+    "P9 · peticiones_registradas: ok (datos)",
     "R37 · reanudacion: ok (datos)"
    ]
   },
@@ -1174,9 +1174,9 @@
     "P9",
     "R36"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
-    "P9 · peticiones_registradas: fallo",
+    "P9 · peticiones_registradas: ok (datos)",
     "R36 · action_semanal: ok (datos)",
     "R36 · llm_sin_pago: ok (datos)"
    ]
@@ -1218,9 +1218,9 @@
     "P9",
     "P10"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
-    "P9 · peticiones_registradas: fallo",
+    "P9 · peticiones_registradas: ok (datos)",
     "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
@@ -1801,6 +1801,32 @@
    "nivel": "navegador",
    "detalle": [
     "C6 · web:C6: pasa en el navegador"
+   ]
+  },
+  {
+   "id": "Q113",
+   "mensaje": 203,
+   "tambien": [],
+   "pide": "Hacer sin parar y en orden N3.3, N3.4, N4.22, N4.7, N3.5, N4.26; confirmar que yearendlists se recorre por año; listar las páginas de reseñas y buscar todas las posibles (generales, especializadas, agregadores, APIs); revisar si de verdad solo quedan esas tareas (docs, chat, revisión de la web, estado del arte; enlaces de Tidal); fuentes especializadas por género; por qué faltan discos de synthwave/retrowave; de dónde salen y cómo se clasifican géneros y subgéneros con todos los casos",
+   "requisitos": [
+    "P9"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P9 · peticiones_registradas: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q114",
+   "mensaje": 204,
+   "tambien": [],
+   "pide": "Tidal abre el navegador y no la app (Spotify sí abre la app); en la web Spotify sale destacado y Tidal con lupa (solo búsqueda): arreglarlo; auditar con rigor todo el sistema y algoritmia de carga de datos, fase por fase: qué fases hay, qué estudio del arte, qué herramientas, webs, APIs, frameworks e IAs se usan; y decidir yo cómo seguir sin que el usuario tenga que elegir",
+   "requisitos": [
+    "P9"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P9 · peticiones_registradas: ok (datos)"
    ]
   }
  ]
