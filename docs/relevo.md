@@ -95,3 +95,6 @@ Tareas con `depende`/`bloqueo`/`pasos`; `python -m scraper.tareas --siguiente` d
 
 ## 8-dic · N0.19 empezada
 Medido (docs/auditoria-carga.md §7): 4.073 descartados sin etiquetas, enriquecimiento resuelve 3,5 %. Cambio: géneros de Deezer como etiqueta (enriquecer.py). Siguiente: tras la carga, mirar `estado_fuentes.json → etiquetas_extra`; luego probar MusicBrainz por artista para radar_deezer y revisar `DISCOGS_TOKEN` (401).
+
+## 8-dic · Tidal con datos reales
+Enlace del usuario a «The Molotovs – Wasted on Youth» daba «no existe»: tidal.com/album/ID devuelve 404 (comprobado). Muestra de 60: 57 vivos, 3 muertos (5 %). `enriquecer.tidal_vivo` comprueba y quita los muertos (máx. 1.500 por carga, caché 60/14 días). Efecto real: en la próxima carga.
