@@ -25,6 +25,6 @@ def test_resumen_cuenta_albumes_y_etiquetas_nuestras():
         "tag": [["7", "country", "5"], ["8", "polka", "1"]],
         "artist_credit": [["10", "Artista Uno", "1"], ["11", "Artista Dos", "1"]],
     })
-    r = universo.resumen(*universo.leer(t, 2025), lambda e: e == "country")
+    r = universo.resumen(*universo.leer([t], 2025), lambda e: e == "country")
     assert r["meses"]["2026-11"] == {"albumes": 1, "con_etiquetas_nuestras": 1}      # B tiene tipo secundario, C es single, D es de 2020
     assert r["discos"][0]["mbid"] == "gid-a" and r["discos"][0]["artista"] == "Artista Uno" and r["discos"][0]["etiquetas"] == ["country"]
