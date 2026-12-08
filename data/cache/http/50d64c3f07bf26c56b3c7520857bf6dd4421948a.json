@@ -1,0 +1,1 @@
+{"url": "https://www.wikidata.org/w/api.php?format=json&action=wbsearchentities&search=futurefunk&language=en&type=item&limit=7", "estado": 200, "texto": "{\"searchinfo\":{\"search\":\"futurefunk\"},\"search\":[],\"success\":1}"}

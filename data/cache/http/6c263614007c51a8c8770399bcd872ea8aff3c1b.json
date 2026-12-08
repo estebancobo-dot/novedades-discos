@@ -1,0 +1,1 @@
+{"url": "https://www.wikidata.org/w/api.php?format=json&action=wbsearchentities&search=india+electric+co&language=en&type=item&limit=7", "estado": 200, "texto": "{\"searchinfo\":{\"search\":\"india electric co\"},\"search\":[],\"success\":1}"}

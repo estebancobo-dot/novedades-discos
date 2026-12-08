@@ -1,0 +1,1 @@
+{"url": "https://www.wikidata.org/w/api.php?format=json&action=wbsearchentities&search=gothic+jazz&language=en&type=item&limit=7", "estado": 200, "texto": "{\"searchinfo\":{\"search\":\"gothic jazz\"},\"search\":[],\"success\":1}"}
