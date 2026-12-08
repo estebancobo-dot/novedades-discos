@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-07T17:00:19+00:00",
+ "fecha": "2026-12-08T01:04:00+00:00",
  "referencias": {
   "metacritic": {
    "nombre": "Metacritic – All New Music by Release Date",
@@ -328,7 +328,7 @@
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
      "resultado": "descartado",
-     "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía"
+     "motivo": "otro género (según la descripción de la fuente)"
     },
     {
      "artista": "daine",
@@ -920,7 +920,7 @@
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
      "resultado": "descartado",
-     "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía"
+     "motivo": "otro género (según la descripción de la fuente)"
     },
     {
      "artista": "pet shop boys",
