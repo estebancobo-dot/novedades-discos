@@ -771,5 +771,18 @@
  "menciones": {
   "total": 4824,
   "sin_pareja": 3263
+ },
+ "etiquetas_extra": {
+  "discos_sin_subgenero": 6403,
+  "con_subgenero_tras_extra": 963,
+  "consultas": {
+   "deezer": 745,
+   "discogs": 133,
+   "theaudiodb": 1205,
+   "tidal": 84,
+   "wikidata": 4
+  },
+  "bloqueos": {},
+  "lastfm_sin_clave": true
  }
 }

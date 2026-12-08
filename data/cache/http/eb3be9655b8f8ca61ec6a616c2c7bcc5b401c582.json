@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Pete%20Murray%22%20album%3A%22Feeler%20%28Pete%27s%20Version%29%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}
