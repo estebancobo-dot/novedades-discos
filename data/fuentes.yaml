@@ -788,6 +788,19 @@ fuentes:
   # discos que MusicBrainz etiqueta (en el propio disco) con estos géneros entran aunque su artista no tenga etiquetas (N0.16)
   etiquetas_disco: [synthwave, retrowave, outrun, darksynth, dreamwave, "new retro wave", chillwave, vaporwave]
 
+- id: radar_listenbrainz
+  nombre: Lanzamientos del mundo por semana (ListenBrainz)
+  nombre_web: ListenBrainz
+  web: https://listenbrainz.org
+  familia: todas
+  rol: listado
+  mixta: true
+  lector: radar_listenbrainz
+  fecha_es: lanzamiento
+  dias_atras: 28          # en la completa se amplía con `fechas=` (un mes, un año)
+  dias_adelante: 90
+  dias_por_peticion: 7
+
 - id: radar_deezer
   nombre: Radar de artistas (Deezer)
   nombre_web: Deezer
@@ -1247,6 +1260,19 @@ fuentes:
   filtro: '^Album Review'
   patrones:
     - '^Album Review:\s*(?P<artista>[^\n]{1,80}?)\s+[–-]\s+(?P<titulo>[^\n]{1,120})$'
+
+- id: folkandtumble
+  nombre: Folk and Tumble – reseñas (folk, americana, blues)
+  web: https://folkandtumble.com
+  familia: todas
+  rol: resena
+  mixta: true
+  lector: rss
+  # robots.txt permite leer (comprobado 8-dic-2026); titulares «Título – Artista»
+  urls: [https://folkandtumble.com/audio-category/album-reviews/feed/]
+  paginacion: {plantilla: "https://folkandtumble.com/audio-category/album-reviews/feed/?paged={n}", desde: 2, hasta: 30}
+  patrones:
+    - '^(?P<titulo>[^\n]{1,120}?)\s+[–-]\s+(?P<artista>[^\n–]{1,80}?)\s*$'
 
 - id: folking
   nombre: Folking.com – reseñas (folk)

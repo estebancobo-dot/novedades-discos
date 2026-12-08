@@ -22,7 +22,7 @@ from .util import normalizar
 
 # Puntos por origen de la etiqueta: los de data/taxonomia.yaml (reglas.pesos_origen); estos, si faltan.
 PESOS = {"fuente": 3, "bandcamp": 2, "musicbrainz_top": 2, "musicbrainz": 1, "descripcion": 2, "categoria": 1,
-         "discogs": 3, "wikidata": 2, "lastfm": 2, "itunes": 1}
+         "discogs": 3, "wikidata": 2, "lastfm": 2, "itunes": 1, "deezer": 2, "theaudiodb": 1}
 CAMPOS_CSV = ["etiqueta", "subgenero", "origen", "fecha", "veces", "ejemplo", "nota"]
 
 

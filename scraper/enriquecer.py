@@ -24,6 +24,20 @@ from .http import Bloqueado, Navegador, Prohibido, guardar_json
 from .util import normalizar, similitud
 
 
+RX_COLAB = re.compile(r"\s+(?:&|and|vs\.?|feat\.?|ft\.?|with|x|\+|/|special guests?:?)\s+|\s*,\s+", re.I)
+RX_EDICION = re.compile(r"\s*[\(\[][^)\]]*(deluxe|edition|remaster|version|expanded|anniversary|bonus)[^)\]]*[\)\]]", re.I)
+
+
+def artista_principal(a: str) -> str:
+    """«Julien Baker & TORRES» → «Julien Baker» (Deezer lista al primero)."""
+    return RX_COLAB.split(a)[0].strip() or a
+
+
+def titulo_base(t: str) -> str:
+    """Quita «(Deluxe Edition)», «[Remastered]»…; NO quita «Live»: un directo es otro disco."""
+    return RX_EDICION.sub("", t).strip() or t
+
+
 class Extras:
     def __init__(self, nav: Navegador, cfg: dict, ruta_cache: str):
         self.nav, self.cfg, self.ruta = nav, cfg, ruta_cache
@@ -148,6 +162,14 @@ class Extras:
                     mejor, puntos = a, st + sa
             if mejor:
                 break
+        if not mejor:                      # N0.19: colaboraciones y «(Deluxe Edition)»: 15 de 60 de los que fallaban se rescatan
+            art2, tit2 = artista_principal(artista), titulo_base(titulo)
+            if (art2, tit2) != (artista, titulo):
+                d = self._json("deezer", f'https://api.deezer.com/search/album?limit=10&q={urllib.parse.quote(f"artist:{chr(34)}{art2}{chr(34)} album:{chr(34)}{tit2}{chr(34)}")}')
+                for a in (d or {}).get("data", []):
+                    st, sa = similitud(a.get("title"), tit2), similitud((a.get("artist") or {}).get("name"), art2)
+                    if st >= 0.86 and sa >= 0.86 and st + sa > puntos:
+                        mejor, puntos = a, st + sa
         res = {"_no": dt.date.today().isoformat()}
         if mejor:
             res = {"id": mejor["id"], "url": mejor.get("link"), "tipo": mejor.get("record_type"),
@@ -180,13 +202,15 @@ class Extras:
         if not album_id:
             return {}
         k = f"dza:{album_id}"
-        if k in self.cache:
+        if k in self.cache and "generos" in self.cache[k]:
             return self.cache[k]
         d = self._json("deezer", f"https://api.deezer.com/album/{album_id}")
         if d is None or d.get("error"):
-            return {}
+            return self.cache.get(k, {})
+        generos = [g["name"] for g in (d.get("genres") or {}).get("data", []) if g.get("name")]     # N0.19: 39 de 40 sin etiquetas los tenían
         res = {x: v for x, v in {"sello": (d.get("label") or "").strip() or None, "fecha": d.get("release_date"),
                                   "tipo": d.get("record_type")}.items() if v}
+        res["generos"] = generos
         self.cache[k] = res
         return res
 
@@ -228,6 +252,49 @@ class Extras:
                    # J1: la portada de Apple (la de 100 px se puede pedir de otros tamaños cambiando "100x100bb")
                    "portada": arte.replace("100x100bb", "250x250bb") if "100x100bb" in arte else None,
                    "portada_grande": arte.replace("100x100bb", "1000x1000bb") if "100x100bb" in arte else None}
+        self.cache[k] = res
+        return res
+
+    # ----------------------------------------------------------------- Tidal
+    def tidal_vivo(self, url: str) -> bool:
+        """¿Existe el disco en Tidal? Una página «Not Found» (404) responde sin sesión. N0.17: 3 de 60 enlaces de MusicBrainz estaban muertos.
+        Si no se puede comprobar (límite por carga o error de red) se deja el enlace."""
+        k = f"tidal:{url}"
+        previo = self.cache.get(k)
+        if previo and previo.get("hasta", "") >= dt.date.today().isoformat():
+            return previo["vivo"]
+        if self.consultas["tidal"] >= int(self.cfg.get("tidal", {}).get("max_por_carga", 1500)) or "tidal" in self.bloqueos:
+            return True
+        try:
+            r = self.nav.get(url, acepta="text/html")
+        except Bloqueado as e:
+            self.bloqueos["tidal"] = str(e)
+            return True
+        except (Prohibido, ConnectionError):
+            return True
+        self.consultas["tidal"] += 1
+        if r.estado not in (200, 404):
+            return True
+        vivo = r.estado == 200
+        dias = 60 if vivo else 14
+        self.cache[k] = {"vivo": vivo, "hasta": (dt.date.today() + dt.timedelta(days=dias)).isoformat()}
+        return vivo
+
+    # ----------------------------------------------------------- TheAudioDB
+    def theaudiodb(self, artista: str) -> list[str]:
+        """Género y estilo del ARTISTA (clave pública de prueba, sin registro). N0.19: 14 de 40 discos sin etiquetas."""
+        k = f"tadb:{normalizar(artista)}"
+        if k in self.cache:
+            return self.cache[k]
+        if self.consultas["theaudiodb"] >= int(self.cfg.get("theaudiodb", {}).get("max_por_carga", 1200)):
+            return []                      # 1200 × 2,2 s ≈ 45 min por carga; la caché sigue en la siguiente
+        d = self._json("theaudiodb", f"https://www.theaudiodb.com/api/v1/json/123/search.php?s={urllib.parse.quote(artista)}")
+        if d is None:
+            return []
+        a = next(iter((d or {}).get("artists") or []), None)
+        res = []
+        if a and similitud(a.get("strArtist"), artista) >= 0.86:
+            res = list(dict.fromkeys(x for x in (a.get("strGenre"), a.get("strStyle")) if x))
         self.cache[k] = res
         return res
 
@@ -363,6 +430,13 @@ def main():
                 d.setdefault("enlaces", {}).setdefault("apple", it.get("url"))
                 if it.get("genero"):
                     extra.append({"etiqueta": it["genero"], "origen": "itunes"})
+        u_tidal = (d.get("enlaces") or {}).get("tidal")
+        if u_tidal and cfg.get("tidal", {}).get("comprobar", True) and not ex.tidal_vivo(u_tidal):
+            d["enlaces"].pop("tidal", None)         # disco que Tidal ya no tiene: la web ofrece la búsqueda
+        if cfg.get("theaudiodb", {}).get("activo"):
+            extra += [{"etiqueta": e, "origen": "theaudiodb"} for e in ex.theaudiodb(d["artista"])]
+        if cfg.get("deezer", {}).get("generos", True) and (d.get("deezer") or {}).get("id"):
+            extra += [{"etiqueta": g, "origen": "deezer"} for g in ex.deezer_disco(d["deezer"]["id"]).get("generos", [])]
         d["etiquetas_extra"] = extra
         return 1, int(bool(extra and clasificar_disco(d, tax, mapeo, Counter(), {})["subgeneros"]))
 

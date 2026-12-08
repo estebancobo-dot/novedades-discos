@@ -88,3 +88,16 @@ Orden fijo, sin parar: (1) Pruebas verdes tras el arreglo de X3 (N7.1 empieza de
 (3) N0.16 synthwave: medir faltantes frente a MusicBrainz y ampliar con cuidado (503 → parar) → (4) N0.19 medir cada fase con muestra revisada
 (recoger, clasificar, enriquecer…) → (5) N0.17 Tidal: leer condiciones del servicio de enlaces antes de usarlo. Nunca poner Claude: el usuario no quiere el token.
 Hecho hoy: N0.4, N0.15, N4.22, N4.7, N4.26, regla de palabras sin IA (mapear), auditoría docs/auditoria-carga.md.
+- 2026-12-08 04:54 UTC: Pruebas en verde (X3 arreglada) y `main` al día. Lanzada carga completa (semanal.yml, modo completa) para estrenar: regla de palabras en mapear (sin IA) y radar por etiqueta del disco (synthwave…). Al terminar (aviso del bot): mirar cuántos discos synthwave hay (antes 166 en total, 5 de 100 de 2025), cuántas etiquetas pendientes quedan (antes 2.630) y que `validar` salga sin fallos. N0.18 hecha (29 casos). Siguiente: N0.19 (medir fases), N0.17 (Tidal).
+
+## 8-dic · Gestión del proyecto (N0.22)
+Tareas con `depende`/`bloqueo`/`pasos`; `python -m scraper.tareas --siguiente` da la siguiente lista; `docs/README.md` clasifica los docs. Orden: N0.20, N0.16 (esperan la carga) → N7.1 → N0.19 → N0.21 → N0.17 → resto; N9.1 la semana que viene.
+
+## 8-dic · N0.19 empezada
+Medido (docs/auditoria-carga.md §7): 4.073 descartados sin etiquetas, enriquecimiento resuelve 3,5 %. Cambio: géneros de Deezer como etiqueta (enriquecer.py). Siguiente: tras la carga, mirar `estado_fuentes.json → etiquetas_extra`; luego probar MusicBrainz por artista para radar_deezer y revisar `DISCOGS_TOKEN` (401).
+
+## 8-dic · Tidal con datos reales
+Enlace del usuario a «The Molotovs – Wasted on Youth» daba «no existe»: tidal.com/album/ID devuelve 404 (comprobado). Muestra de 60: 57 vivos, 3 muertos (5 %). `enriquecer.tidal_vivo` comprueba y quita los muertos (máx. 1.500 por carga, caché 60/14 días). Efecto real: en la próxima carga.
+
+## 8-dic 08:00 · Pruebas rojas por previa obsoleta
+`datos` queda a medias durante una carga larga: index.html (previa) se actualizó a las 04:55 pero site/data/inicio.json es de las 01:03 → "las primeras 6 tarjetas coinciden" falla (Doomsayer/Entropy, desempate por fama). Arreglo: `python -m scraper.web` tras `superponer` en pruebas.yml (web) y publicar.yml (regenera en 12 s). También test_criticas_bloqueo ya no depende de la rama datos.

@@ -121,7 +121,21 @@ def main(args: list[str] | None = None) -> int:
             return main(args)
         modo = estado["modo"]
     desde = next((a.split("=", 1)[1] for a in args if a.startswith("--desde=")), None)
-    if desde:
+    opcion = lambda n: next((a.split("=", 1)[1] for a in args if a.startswith(f"--{n}=")), None)
+    solo_fases, solo_fuentes, fechas = opcion("fases"), opcion("solo"), opcion("fechas")
+    if solo_fases:
+        # Caso de uso «solo estas fases» (p. ej. --fases=mapear,clasificar_2,web): las demás se dan por hechas
+        pedidas = solo_fases.split(",")
+        nombres = [f[0] for f in FASES]
+        malas = [x for x in pedidas if x not in nombres]
+        if malas:
+            print(f"Fases desconocidas: {', '.join(malas)}. Fases: {', '.join(nombres)}", flush=True)
+            return 2
+        estado = nueva_ejecucion(modo)
+        for n in nombres:
+            if n not in pedidas:
+                estado["fases"][n] = {"estado": "hecha", "nota": "no pedida (--fases)", "fin": ahora()}
+    elif desde:
         nombres = [f[0] for f in FASES]
         if desde not in nombres:
             print(f"Fase desconocida: {desde}. Fases: {', '.join(nombres)}", flush=True)
@@ -129,7 +143,7 @@ def main(args: list[str] | None = None) -> int:
         estado = nueva_ejecucion(modo)
         for n in nombres[:nombres.index(desde)]:
             estado["fases"][n] = {"estado": "hecha", "nota": "dada por hecha (--desde)", "fin": ahora()}
-    elif "--nueva" in args or not ejecucion_vigente(estado, modo, dt.datetime.now(dt.timezone.utc)):
+    elif "--nueva" in args or solo_fuentes or fechas or not ejecucion_vigente(estado, modo, dt.datetime.now(dt.timezone.utc)):
         estado = nueva_ejecucion(modo)
     else:
         hechas = [n for n, v in estado["fases"].items() if v.get("estado") == "hecha"]
@@ -145,6 +159,11 @@ def main(args: list[str] | None = None) -> int:
             # la completa también conserva lo recogido antes (--fusionar): fuentes como Heavy Harmonies solo enseñan lo
             # añadido hace poco y, al releer de cero, los discos de meses atrás desaparecían (153 el 6-dic)
             argv.append("--incremental" if modo == "incremental" else "--fusionar")
+            # casos de uso: unas pocas fuentes y/o un tramo de fechas (un mes, un año, la semana que viene)
+            if solo_fuentes:
+                argv.append(f"--solo={solo_fuentes}")
+            if fechas:
+                argv.append(f"--fechas={fechas}")
         print(f"== {nombre} ({ahora()})", flush=True)
         estado["fases"][nombre] = {"estado": "en_curso", "inicio": ahora()}
         guardar_json(p_estado, estado, ensure_ascii=False, indent=1)

@@ -1,0 +1,101 @@
+"""N0.20/N0.23: el universo de discos del mundo, del volcado completo de MusicBrainz (libre).
+Lee en streaming `mbdump.tar.bz2` (~8 GB; no se guarda en disco), se queda con los álbumes (tipo principal «Album», sin tipo
+secundario) publicados desde `universo.desde`, cuenta por mes y apunta cuáles llevan etiquetas de NUESTROS géneros.
+Escribe data/universo_mb.json, con el que se mide cuántos de esos discos tiene la web (validar: cobertura_universo).
+
+    python -m scraper.universo               # descarga y procesa el último volcado (en GitHub, workflow universo.yml)
+    python -m scraper.universo --archivo X   # procesa un .tar.bz2 local (pruebas)
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import sys
+import tarfile
+import urllib.request
+from collections import Counter, defaultdict
+
+from .clasificar import Taxonomia
+from .config import cargar_config, cargar_yaml, ruta
+from .util import normalizar
+
+BASE = "https://data.metabrainz.org/pub/musicbrainz/data/fullexport/"
+TABLAS = {"release_group", "release_group_meta", "release_group_secondary_type_join", "release_group_tag", "tag", "artist_credit"}
+UA = "novedades-discos/1.0 (proyecto personal sin ánimo de lucro)"
+
+
+def filas(f):
+    for linea in f:
+        yield linea.decode("utf-8", "replace").rstrip("\n").split("\t")
+
+
+def leer(tar, desde_anio: int):
+    """tar: tarfile abierto en modo streaming. → dict de tablas ya filtradas."""
+    rg, meta, sec, tags, tag_nombre, ac = {}, {}, set(), defaultdict(list), {}, {}
+    for m in tar:
+        nombre = m.name.rsplit("/", 1)[-1]
+        if nombre not in TABLAS or not m.isfile():
+            continue
+        f = tar.extractfile(m)
+        if nombre == "release_group":          # id, gid, name, artist_credit, type, comment, edits_pending, last_updated
+            for c in filas(f):
+                if len(c) > 4 and c[4] == "1":          # 1 = Album
+                    rg[c[0]] = (c[1], c[2], c[3])
+        elif nombre == "release_group_meta":     # id, release_count, año, mes, día, rating, rating_count
+            for c in filas(f):
+                if len(c) > 4 and c[2].isdigit() and int(c[2]) >= desde_anio:
+                    meta[c[0]] = (int(c[2]), int(c[3]) if c[3].isdigit() else 0, int(c[4]) if c[4].isdigit() else 0)
+        elif nombre == "release_group_secondary_type_join":     # release_group, secondary_type, created
+            sec = {c[0] for c in filas(f)}
+        elif nombre == "release_group_tag":      # release_group, tag, count, last_updated
+            for c in filas(f):
+                if len(c) > 2 and c[2].lstrip("-").isdigit() and int(c[2]) > 0:
+                    tags[c[0]].append(c[1])
+        elif nombre == "tag":                    # id, name, ref_count
+            tag_nombre = {c[0]: c[1] for c in filas(f) if len(c) > 1}
+        elif nombre == "artist_credit":          # id, name, ...
+            ac = {c[0]: c[1] for c in filas(f) if len(c) > 1}
+    return rg, meta, sec, tags, tag_nombre, ac
+
+
+def resumen(rg, meta, sec, tags, tag_nombre, ac, es_nuestra) -> dict:
+    meses, discos = Counter(), []
+    con = Counter()
+    for i, (gid, titulo, cred) in rg.items():
+        if i not in meta or i in sec:
+            continue
+        a, m, d = meta[i]
+        mes = f"{a}-{m:02d}" if m else f"{a}-00"
+        meses[mes] += 1
+        etq = [tag_nombre[t] for t in tags.get(i, []) if t in tag_nombre]
+        nuestras = [e for e in etq if es_nuestra(e)]
+        if nuestras:
+            con[mes] += 1
+            discos.append({"mbid": gid, "artista": ac.get(cred, ""), "titulo": titulo, "fecha": f"{a}-{m:02d}-{d:02d}" if m and d else mes,
+                           "etiquetas": nuestras[:6]})
+    return {"generado": dt.date.today().isoformat(),
+            "meses": {k: {"albumes": meses[k], "con_etiquetas_nuestras": con[k]} for k in sorted(meses)},
+            "discos": sorted(discos, key=lambda x: x["fecha"])}
+
+
+def main():
+    cfg = cargar_config()
+    u = cfg.get("universo") or {}
+    desde = int(str(u.get("desde", "2025-01-01"))[:4])
+    tax = Taxonomia(cargar_yaml(cfg["rutas"]["taxonomia"]))
+    nuestras = lambda e: normalizar(e) in tax.alias or normalizar(e) in tax.genericas
+    args = sys.argv[1:]
+    if "--archivo" in args:
+        tar = tarfile.open(args[args.index("--archivo") + 1], mode="r|bz2")
+    else:
+        ultimo = urllib.request.urlopen(urllib.request.Request(BASE + "LATEST", headers={"User-Agent": UA}), timeout=60).read().decode().strip()
+        resp = urllib.request.urlopen(urllib.request.Request(f"{BASE}{ultimo}/mbdump.tar.bz2", headers={"User-Agent": UA}), timeout=120)
+        tar = tarfile.open(fileobj=resp, mode="r|bz2")
+    datos = resumen(*leer(tar, desde), nuestras)
+    with open(ruta(u.get("salida", "data/universo_mb.json")), "w", encoding="utf-8") as f:
+        json.dump(datos, f, ensure_ascii=False, indent=1)
+    print(sum(m["albumes"] for m in datos["meses"].values()), "álbumes,", len(datos["discos"]), "con etiquetas de nuestros géneros")
+
+
+if __name__ == "__main__":
+    main()

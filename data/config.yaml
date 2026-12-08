@@ -31,6 +31,9 @@ peticiones:
     api.discogs.com: 2.5          # sin clave: máximo 25 peticiones/minuto
     wikidata.org: 2.0             # 27-nov: 429 a 1/s (la conexión de salida se comparte)
     ws.audioscrobbler.com: 1.0
+    api.listenbrainz.org: 1.0
+    tidal.com: 1.0                # solo comprobar que el disco existe (200/404)
+    www.theaudiodb.com: 2.2       # clave pública gratuita: 30 peticiones/minuto
     api.deezer.com: 0.25          # límite publicado: 50 peticiones cada 5 s (aquí, 4 por segundo)
     itunes.apple.com: 4.0         # "unas 20 por minuto"; a 3,1 s respondió 403 (28-nov)
     coverartarchive.org: 1.0
@@ -44,7 +47,10 @@ peticiones:
     - https://www.wikidata.org/w/api.php
     - https://api.discogs.com/          # https://www.discogs.com/developers
     - https://ws.audioscrobbler.com/2.0/  # https://www.last.fm/api
+    - https://tidal.com/album/                 # comprobación de existencia del enlace (página pública)
+    - https://www.theaudiodb.com/api/v1/json/   # https://www.theaudiodb.com/api_guide.php (clave de prueba 123)
     - https://api.deezer.com/           # https://developers.deezer.com/api
+    - https://api.listenbrainz.org/1/explore/   # https://listenbrainz.readthedocs.io/en/latest/users/api/explore.html (fresh-releases)
     - https://itunes.apple.com/search   # API de búsqueda de iTunes (Apple)
   cache_horas: 20                # no repetir la misma petición en este tiempo
   reintentos_503: 5              # MusicBrainz responde 503 cuando está saturado
@@ -173,6 +179,8 @@ enriquecimiento:
     discogs: {activo: true, variable_token: DISCOGS_TOKEN}   # el token es opcional
     lastfm: {activo: true, variable_clave: LASTFM_KEY}       # sin clave, se omite
     deezer: {activo: true, canciones: true, reintentar_dias: 7, dias_fecha_cercana: 60}     # a todos los discos: enlace, tipo (álbum/EP), reproductor, portada y lista de canciones
+    tidal: {comprobar: true, max_por_carga: 1500}   # N0.17: quita los enlaces a discos que Tidal ya no tiene
+    theaudiodb: {activo: true, max_por_carga: 1200}   # género/estilo del artista (clave pública 123); 8-dic: 14 de 40 discos sin etiquetas
     itunes: {activo: false}    # desactivado: bloqueó (403) dos veces el 28-nov-2026; regla del usuario: ante un bloqueo, no insistir
   # Mapeo de etiquetas con la API de pago de Anthropic: DESACTIVADO (decisión del usuario: sin gasto).
   # El LLM se usa con el plan Pro a través de Claude Code (Action con CLAUDE_CODE_OAUTH_TOKEN, ver
@@ -321,3 +329,8 @@ portadas:                  # copia de las portadas lentas de Cover Art Archive a
   max_por_ejecucion: 600
   intervalo: 3             # segundos entre peticiones (a 1,2 s Cover Art Archive respondió 429 tras 124)
   reintento_dias: 60       # las que no tiene (404) no se vuelven a pedir hasta pasado este tiempo
+
+# N0.20/N0.23: universo de discos del mundo (volcado de MusicBrainz, workflow universo.yml)
+universo:
+  desde: 2025-01-01
+  salida: data/universo_mb.json
