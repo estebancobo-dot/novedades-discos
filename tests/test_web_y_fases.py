@@ -331,6 +331,7 @@ def test_estado_del_proyecto_suma_lo_que_falta():
 
 def test_una_sola_nota_no_sube_por_reseñas_sin_nota():
     """11-dic: 1 nota + 4 reseñas no puede pasar por delante de 11 notas de nota parecida (prueba F5 de la web)."""
+    from scraper.web import puntuacion
     poco = puntuacion([7.0], 0, 4, 5, False, media_global=7.61)
     mucho = puntuacion([6.7] * 11, 0, 11, 5, False, media_global=7.61)
     assert poco < mucho
