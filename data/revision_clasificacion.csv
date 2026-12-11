@@ -83,9 +83,9 @@ doc-watson-doc-watson,Doc Watson,Doc Watson,contemporary-folk|bluegrass,country|
 joshua-ray-walker-tropicana,Joshua Ray Walker,Tropicana,,country,sin_subgenero,"Country/americana; la web no le da subgénero (revisado 8-dic, N0.19)",,,,,
 dudley-taft-fire-horse,Dudley Taft,Fire Horse,,country,sin_subgenero,"Blues rock; la web no le da subgénero (revisado 8-dic, N0.19)",,,,,
 wednesday-13-live-at-poland-rock,Wednesday 13,Live At Pol'and Rock,,metal,sin_subgenero,"Horror punk/shock rock en directo; sin subgénero (revisado 8-dic, N0.19)",,,,,
-erykah-badu-and-the-alchemist-before-the-world-blows,Erykah Badu & The Alchemist,Before the World Blows,soul-blues,blues,incorrecto,neo-soul / hip hop (Erykah Badu y The Alchemist): no es blues,,,,blues,
-stray-kids-karma,Stray Kids,Karma,synth-pop,synthdark,incorrecto,"K-pop (etiquetas: k-pop, electropop, trap): no es synthdark",,,,synthdark,
-ninajirachi-i-love-my-computer,Ninajirachi,I Love My Computer,synth-pop|alternative-rock,rock|synthdark,incorrecto,"EDM / electro house (etiquetas edm, electro house, bubblegum bass): no es rock ni synthdark",,,,synthdark|rock,
+erykah-badu-and-the-alchemist-before-the-world-blows,Erykah Badu & The Alchemist,Before the World Blows,soul-blues,blues,fuera_bien,neo-soul / hip hop (Erykah Badu y The Alchemist): no es blues,,,,,si
+stray-kids-karma,Stray Kids,Karma,synth-pop,synthdark,fuera_bien,"K-pop (etiquetas: k-pop, electropop, trap): no es synthdark",,,,,si
+ninajirachi-i-love-my-computer,Ninajirachi,I Love My Computer,synth-pop|alternative-rock,rock|synthdark,fuera_bien,"EDM / electro house (etiquetas edm, electro house, bubblegum bass): no es rock ni synthdark",,,,,si
 renee-rapp-bite-me,Reneé Rapp,Bite Me,soul-blues|indie-pop,blues|indiepop,incorrecto,pop / R&B de musical: no es blues ni indie-pop,,soul-blues,,blues,
 kiss-kiss-destroys-anaheim-1976,KISS,KISS Destroys Anaheim 1976,classic-rock|pop-rock,indiepop|rock,parcial,classic rock bien; «pop-rock» y la familia indiepop de más (disco en directo de KISS de 1976),classic-rock,pop-rock,,indiepop,
 season-of-melancholy-in-sleep,Season Of Melancholy,In Sleep,symphonic-metal|classic-hard-rock|goth-rock|post-punk,hardrock|metal|punkgarage|synthdark,parcial,"gothic metal bien (symphonic-metal); «classic-hard-rock» y «post-punk» de más: vienen de nombres de grupos parecidos que aparecen como etiquetas (AFI, Dead or Alive)",symphonic-metal,classic-hard-rock|post-punk,,punkgarage,
