@@ -51,7 +51,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 **N0.25** — Errores reales de las cargas largas (registros del 8 y 10-dic, no solo «success»): (1) 18 lotes de ListenBrainz cortados (Errno 104) sin reintento, ~1.800 artistas sin fama/popularidad; (2) whiskeyriff (antes 52 items), glide y blabbermouth devuelven 0 con la web respondiendo 200; (3) pastemagazine con desafío Cloudflare (no se salta) y heavyharmonies prohibido por robots; (4) el paso «Validación automática» termina con exit 1 y marca error en la ejecución aunque el trabajo siga; (5) en la reanudación diaria falla la previa de index.html (3 comprobaciones web)
 
 1. HECHO 11-dic: reintentos de ListenBrainz (3 intentos con espera) y prueba
-2. HECHO 11-dic: el lector RSS apunta HTTP, bytes, entradas y entradas sin patrón cuando una fuente sale vacía (tests/test_fuente_vacia_detalle.py); falta leerlo en la carga del sábado y mirar por qué whiskeyriff/glide/blabbermouth dan 0
+2. HECHO 11-dic: el lector RSS apunta HTTP, bytes, entradas y entradas sin patrón cuando una fuente sale vacía (tests/test_fuente_vacia_detalle.py); HECHO 11-dic: causas medidas con scraper.probar: glide cambió su página (enlaces sin dominio y fecha «11 December 2026»; patrón corregido, de 0 a 88 entradas); whiskeyriff y blabbermouth son noticias sin anuncios de discos en los últimos 20 titulares (no es fallo)
 3. HECHO 11-dic: semanal.yml regenera la previa antes de validar y usa git add -f (sin -f, docs/capturas ignorada hacía fallar el paso con código 1 y la validación web nunca se guardaba)
 4. Repetir la lectura de registros tras la próxima carga (sábado 12-dic 05:23 UTC)
 
