@@ -296,15 +296,18 @@ def leer_rss(nav, cfg, hoy, desde=None) -> ResultadoFuente:
     patrones = _compilar(cfg.get("patrones"))
     filtro, excluir, rx_nota = _rx(cfg.get("filtro")), _rx(cfg.get("excluir")), _rx(cfg.get("nota"))
     vistos = set()
+    diag = {"http": None, "bytes": 0, "entradas": 0, "sin_patron": 0}      # 11-dic: por qué una fuente sale vacía
     for url in _urls(cfg, hoy):
         r = nav.get(url, acepta="application/rss+xml, application/xml, text/xml")
         res.paginas += 1
+        diag["http"], diag["bytes"] = r.estado, len(r.texto or "")
         if r.estado != 200:
             break
         soup = BeautifulSoup(r.texto, "xml")
         entradas = soup.find_all(["item", "entry"])
         if not entradas:
             break
+        diag["entradas"] += len(entradas)
         fechas_pag = [parse_fecha(_txt(e, "pubDate") or _txt(e, "published") or _txt(e, "updated"), hoy)
                       for e in entradas]
         for e in entradas:
@@ -324,6 +327,8 @@ def leer_rss(nav, cfg, hoy, desde=None) -> ResultadoFuente:
             # el extracto (description) es lo que el medio elige mostrar; si no hay, el principio del texto
             extracto = _txt(e, "description") or _txt(e, "summary") or contenido
             extracto = BeautifulSoup(extracto, "lxml").get_text(" ") if "<" in extracto else extracto
+            if not any(pat.search(titulo) for pat in patrones):
+                diag["sin_patron"] += 1
             for pat in patrones:
                 m = pat.search(titulo)
                 if not m:
@@ -354,7 +359,15 @@ def leer_rss(nav, cfg, hoy, desde=None) -> ResultadoFuente:
         if _todo_antiguo(fechas_pag, desde):
             break
     _seguir_detalles(nav, cfg, res, hoy, desde)
+    if not res.items:
+        res.detalle = (res.detalle + " " + detalle_vacia(diag)).strip()
     return res
+
+
+def detalle_vacia(diag: dict) -> str:
+    """Causa de una fuente vacía: la última respuesta HTTP, su tamaño, las entradas leídas y cuántas no encajan con ningún patrón."""
+    return (f"vacía: HTTP {diag['http']}, {diag['bytes']} bytes, {diag['entradas']} entradas, "
+            f"{diag['sin_patron']} sin patrón")
 
 
 def _seguir_detalles(nav, cfg, res: ResultadoFuente, hoy, desde=None):
