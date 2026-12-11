@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**104 tareas** · pendientes 11 · en curso 7 · hechas 86
+**104 tareas** · pendientes 10 · en curso 8 · hechas 86
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -10,7 +10,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | Nº | Tarea | Qué | Estado | Depende de | Listo | Bloqueo / espera | Para cerrar |
 |---|---|---|---|---|---|---|---|
 | 1 | N0.20 | Una implementación más de la fase recoger (no se rehace la app): leer cada día los lanzamientos del mundo (ListenBrainz fresh-releases, gratis) y medir cada semana cuántos álbumes de nuestros géneros están en la web; descubrir con las etiquetas del disco y del artista los que faltan | en_curso | — | no | esperar a que acabe la carga completa (04:54 UTC) y el relleno 2025-2026 de radar_listenbrainz | después |
-| 2 | N7.1 | Pruebas inestables (X25, X26) más robustas en GitHub: esperas por estado, no por tiempo | en_curso | — | no | se cuenta sola: 10 ejecuciones seguidas de «Pruebas» en verde (empezó de cero el 8-dic 04:36) | **sí** |
+| 2 | N7.1 | Pruebas inestables (X25, X26) más robustas en GitHub: esperas por estado, no por tiempo | en_curso | — | no | se cuenta sola: 10 ejecuciones seguidas de «Pruebas» en verde (empezó de cero el 8-dic 04:36; reiniciada el 11-dic 22:40 tras errores míos corregidos: 4 verdes seguidas en la rama — cfa3cbe, 3d3ac33, 9e3f630, 8c4bc9e; faltan 6) | **sí** |
 | 3 | N0.24 | Tras la carga corta del 8-dic la validación de datos da 3 fallos nuevos: discos con reseña 46,1 % (mínimo 50 %: el relleno añadió ~650 discos casi sin reseñas), enlace directo de Tidal 31,7 % (mínimo 35 %: se quitaron enlaces muertos) y Apple 41,7 % (mínimo 45 %); revisar si son discos sin reseña que sobran o falta leer fuentes, y si los umbrales de Tidal/Apple eran fijados con enlaces muertos | pendiente | N0.20 | no | falta ver las cifras en verde en GitHub tras la próxima carga | después |
 | 4 | N0.25 | Errores reales de las cargas largas (registros del 8 y 10-dic, no solo «success»): (1) 18 lotes de ListenBrainz cortados (Errno 104) sin reintento, ~1.800 artistas sin fama/popularidad; (2) whiskeyriff (antes 52 items), glide y blabbermouth devuelven 0 con la web respondiendo 200; (3) pastemagazine con desafío Cloudflare (no se salta) y heavyharmonies prohibido por robots; (4) el paso «Validación automática» termina con exit 1 y marca error en la ejecución aunque el trabajo siga; (5) en la reanudación diaria falla la previa de index.html (3 comprobaciones web) | en_curso | — | **sí** |  | después |
 | 5 | N0.26 | Clasificación: la muestra ampliada (93 con respuesta) da 84,9 % de acierto (mínimo 85 %). Dos causas: (1) pop, K-pop y EDM entran en synthdark, rock o blues por etiquetas como «electropop» o «synth-pop» aunque sus otras etiquetas digan k-pop, edm o r&b; (2) nombres de grupos parecidos usados como etiqueta añaden subgéneros que no son del disco (AFI, Dead or Alive). Arreglar sin crear subgéneros y sin bajar la precisión de la muestra anterior | en_curso | — | **sí** |  | después |
@@ -25,7 +25,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 14 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | pendiente | N3.3 | no | necesita imágenes más grandes que las de 250 px | después |
 | 15 | N4.14 | Mejores canciones del año y agregado de todas las listas anuales | pendiente | — | no | 11-dic, medido: el agregado de listas por año ya existe en «Lo mejor» (discos ordenados por nº de listas + listas completas por medio); lo que falta son las «mejores canciones»: ninguna fuente que leemos las trae (todas las listas son de álbumes). Primero hay que encontrar y probar fuentes de listas de canciones (N0.19) | después |
 | 16 | N9.1 | SEMANA QUE VIENE, con Opus y esfuerzo alto: rehacer desde cero el análisis UX y de diseño pantalla por pantalla (Novedades, Lo mejor, Próximos, Mi música, ficha de disco, artista, Géneros, filtros, buscador) frente a AllMusic, AOTY, RYM, Metacritic, Pitchfork, NMT y a guías de usabilidad web y móvil buscadas y citadas en internet; qué hacen, qué dicen las guías, qué tenemos (captura propia), qué falla y una tarea por hueco. El borrador del 7-dic se descartó (no valía) | en_curso | — | no | semana que viene, con un modelo fuerte (decisión del usuario) | después |
-| 17 | N0.27 | Más reseñas agregadas (petición del 11-dic): buscar fuentes nuevas de reseñas con feed RSS permitido por robots.txt (PopMatters, Exclaim, Clash, DIY, Slant, God Is in the TV, Backseat Mafia, Ghost Cult, Metal Injection, Albumism, Treble, American Songwriter, Tiny Mix Tapes) y medir cuántos discos sin reseña cubren | pendiente | — | **sí** |  | **sí** |
+| 17 | N0.27 | Más reseñas agregadas (petición del 11-dic): buscar fuentes nuevas de reseñas con feed RSS permitido por robots.txt (PopMatters, Exclaim, Clash, DIY, Slant, God Is in the TV, Backseat Mafia, Ghost Cult, Metal Injection, Albumism, Treble, American Songwriter, Tiny Mix Tapes) y medir cuántos discos sin reseña cubren | en_curso | — | **sí** |  | **sí** |
 | 18 | N0.30 | Reseñas C3: búsqueda inversa (wp-json o ?s=) en las revistas conocidas para los 500 discos más famosos sin reseña, a ritmo cortés | en_curso | — | **sí** |  | **sí** |
 
 ## Pasos de bajo nivel de lo abierto
@@ -51,7 +51,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 **N0.25** — Errores reales de las cargas largas (registros del 8 y 10-dic, no solo «success»): (1) 18 lotes de ListenBrainz cortados (Errno 104) sin reintento, ~1.800 artistas sin fama/popularidad; (2) whiskeyriff (antes 52 items), glide y blabbermouth devuelven 0 con la web respondiendo 200; (3) pastemagazine con desafío Cloudflare (no se salta) y heavyharmonies prohibido por robots; (4) el paso «Validación automática» termina con exit 1 y marca error en la ejecución aunque el trabajo siga; (5) en la reanudación diaria falla la previa de index.html (3 comprobaciones web)
 
 1. HECHO 11-dic: reintentos de ListenBrainz (3 intentos con espera) y prueba
-2. HECHO 11-dic: el lector RSS apunta HTTP, bytes, entradas y entradas sin patrón cuando una fuente sale vacía (tests/test_fuente_vacia_detalle.py); falta leerlo en la carga del sábado y mirar por qué whiskeyriff/glide/blabbermouth dan 0
+2. HECHO 11-dic: el lector RSS apunta HTTP, bytes, entradas y entradas sin patrón cuando una fuente sale vacía (tests/test_fuente_vacia_detalle.py); HECHO 11-dic: causas medidas con scraper.probar: glide cambió su página (enlaces sin dominio y fecha «11 December 2026»; patrón corregido, de 0 a 88 entradas); whiskeyriff y blabbermouth son noticias sin anuncios de discos en los últimos 20 titulares (no es fallo)
 3. HECHO 11-dic: semanal.yml regenera la previa antes de validar y usa git add -f (sin -f, docs/capturas ignorada hacía fallar el paso con código 1 y la validación web nunca se guardaba)
 4. Repetir la lectura de registros tras la próxima carga (sábado 12-dic 05:23 UTC)
 
@@ -66,7 +66,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 
 1. HECHO 8-dic: recoger/enriquecer/clasificar medidos (§7) y géneros de Deezer aprovechados; falta repetir la muestra tras la carga
 2. Para cada fase de docs/auditoria-carga.md §5: definir la medida, la muestra y la alternativa a comparar
-3. Empezar por recoger (cobertura: N0.20), clasificar (ampliar data/revision_clasificacion.csv a 300 discos de todas las familias: HECHO 11-dic 84 → 108, faltan unos 190), enriquecer
+3. Empezar por recoger (cobertura: N0.20), clasificar (ampliar data/revision_clasificacion.csv a 300 discos de todas las familias: HECHO 11-dic 84 → 162, faltan unos 140), enriquecer
 4. HECHO 1ª pasada 8-dic (folkandtumble añadida, ver auditoria-carga.md); HECHO 11-dic: Punknews y Sputnikmusic descartadas por sus condiciones de uso (§10); jazz/soul solo si se amplían géneros
 5. Buscar de forma sistemática fuentes de reseñas por género (blues, folk, indie, punk) y probarlas con scraper.probar; las que sirvan van a data/fuentes.yaml
 6. Escribir las medidas en docs/auditoria-carga.md y comprobarlas cada semana
@@ -146,7 +146,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 
 | Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
 |---|---|---|---|---|
-| N0.27 | Más reseñas agregadas (petición del 11-dic): buscar fuentes nuevas de reseñas con feed RSS permitido por robots.txt (PopMatters, Exclaim, Clash, DIY, Slant, God Is in the TV, Backseat Mafia, Ghost Cult, Metal Injection, Albumism, Treble, American Songwriter, Tiny Mix Tapes) y medir cuántos discos sin reseña cubren | data/fuentes.yaml | resenas_cobertura sube y solo_radar_max_pct baja; cada fuente nueva lee 20 o más entradas con patrón de título | pendiente |
+| N0.27 | Más reseñas agregadas (petición del 11-dic): buscar fuentes nuevas de reseñas con feed RSS permitido por robots.txt (PopMatters, Exclaim, Clash, DIY, Slant, God Is in the TV, Backseat Mafia, Ghost Cult, Metal Injection, Albumism, Treble, American Songwriter, Tiny Mix Tapes) y medir cuántos discos sin reseña cubren | data/fuentes.yaml | resenas_cobertura sube y solo_radar_max_pct baja; cada fuente nueva lee 20 o más entradas con patrón de título | en_curso |
 | N0.28 | Reseñas A1+: hallar el artículo de Wikipedia de más discos (por Wikidata/MusicBrainz, no solo por la lista del año) y leer su tabla Album ratings (estudio docs/estado-del-arte/resenas.md) | scraper/criticas_wikipedia.py | discos con tabla de críticas antes y después (medido), sin discos inventados | hecha |
 | N0.29 | Reseñas C2: lector genérico de JSON-LD schema.org Review y medir cuántas de las 80 fuentes lo traen | scraper/lectores.py | prueba con una página real guardada y número de fuentes que lo traen, anotado | hecha |
 | N0.30 | Reseñas C3: búsqueda inversa (wp-json o ?s=) en las revistas conocidas para los 500 discos más famosos sin reseña, a ritmo cortés | scraper/resenas.py | reseñas nuevas encontradas sobre los 500 y respeto de robots.txt (prueba) | en_curso |
