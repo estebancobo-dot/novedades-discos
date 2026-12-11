@@ -322,6 +322,9 @@ def leer_rss(nav, cfg, hoy, desde=None) -> ResultadoFuente:
                 continue
             fecha = parse_fecha(_txt(e, "pubDate") or _txt(e, "published") or _txt(e, "updated"), hoy)
             cats = [limpiar(c.get_text()) for c in e.find_all("category")]
+            req = cfg.get("categorias_requeridas")          # 11-dic: solo entradas de esas secciones (p. ej. «Music Reviews» de PopMatters)
+            if req and not {c.lower() for c in cats if c} & {x.lower() for x in req}:
+                continue
             contenido = _txt(e, "encoded") or _txt(e, "description") or _txt(e, "content") or ""
             texto_cont = BeautifulSoup(contenido, "lxml").get_text(" ") if "<" in contenido else contenido
             # el extracto (description) es lo que el medio elige mostrar; si no hay, el principio del texto
