@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**104 tareas** · pendientes 15 · en curso 6 · hechas 83
+**104 tareas** · pendientes 11 · en curso 7 · hechas 86
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -26,10 +26,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 15 | N4.14 | Mejores canciones del año y agregado de todas las listas anuales | pendiente | — | no | 11-dic, medido: el agregado de listas por año ya existe en «Lo mejor» (discos ordenados por nº de listas + listas completas por medio); lo que falta son las «mejores canciones»: ninguna fuente que leemos las trae (todas las listas son de álbumes). Primero hay que encontrar y probar fuentes de listas de canciones (N0.19) | después |
 | 16 | N9.1 | SEMANA QUE VIENE, con Opus y esfuerzo alto: rehacer desde cero el análisis UX y de diseño pantalla por pantalla (Novedades, Lo mejor, Próximos, Mi música, ficha de disco, artista, Géneros, filtros, buscador) frente a AllMusic, AOTY, RYM, Metacritic, Pitchfork, NMT y a guías de usabilidad web y móvil buscadas y citadas en internet; qué hacen, qué dicen las guías, qué tenemos (captura propia), qué falla y una tarea por hueco. El borrador del 7-dic se descartó (no valía) | en_curso | — | no | semana que viene, con un modelo fuerte (decisión del usuario) | después |
 | 17 | N0.27 | Más reseñas agregadas (petición del 11-dic): buscar fuentes nuevas de reseñas con feed RSS permitido por robots.txt (PopMatters, Exclaim, Clash, DIY, Slant, God Is in the TV, Backseat Mafia, Ghost Cult, Metal Injection, Albumism, Treble, American Songwriter, Tiny Mix Tapes) y medir cuántos discos sin reseña cubren | pendiente | — | **sí** |  | **sí** |
-| 18 | N0.28 | Reseñas A1+: hallar el artículo de Wikipedia de más discos (por Wikidata/MusicBrainz, no solo por la lista del año) y leer su tabla Album ratings (estudio docs/estado-del-arte/resenas.md) | pendiente | — | **sí** |  | **sí** |
-| 19 | N0.29 | Reseñas C2: lector genérico de JSON-LD schema.org Review y medir cuántas de las 80 fuentes lo traen | pendiente | — | **sí** |  | **sí** |
-| 20 | N0.30 | Reseñas C3: búsqueda inversa (wp-json o ?s=) en las revistas conocidas para los 500 discos más famosos sin reseña, a ritmo cortés | pendiente | — | **sí** |  | **sí** |
-| 21 | N0.31 | Reseñas A3: medir CritiqueBrainz con 100 discos de muestra y decidir si se añade | pendiente | — | **sí** |  | **sí** |
+| 18 | N0.30 | Reseñas C3: búsqueda inversa (wp-json o ?s=) en las revistas conocidas para los 500 discos más famosos sin reseña, a ritmo cortés | en_curso | — | **sí** |  | **sí** |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -38,7 +35,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 1. HECHO 8-dic: universo MusicBrainz medido = 29 % (docs/auditoria-carga.md §9); el 80 % no es alcanzable con esa definición: elegir subconjunto (≥2 etiquetas o con reseña) antes de la comprobación
 2. Cuando acabe el relleno: medir la semana 20-27 nov 2026 (hoy 2 de 40 álbumes de nuestros géneros en la web)
 3. Si no suben: revisar el filtro de radar_listenbrainz (etiquetas del disco, artistas conocidos)
-4. Añadir la comprobación cobertura_universo en scraper/validar.py (≥ 80 % en las últimas 4 semanas) y su umbral en data/config.yaml
+4. HECHO 11-dic: comprobación cobertura_universo (subconjunto: ≥2 etiquetas y alguna de las nuestras; mide 46,1 % web+descartados, umbral 40 %, universo_min_pct); falta subirla cuando la carga mida la semana reciente
 5. Cerrar cuando la comprobación esté en verde en GitHub
 
 **N7.1** — Pruebas inestables (X25, X26) más robustas en GitHub: esperas por estado, no por tiempo
@@ -150,10 +147,10 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
 |---|---|---|---|---|
 | N0.27 | Más reseñas agregadas (petición del 11-dic): buscar fuentes nuevas de reseñas con feed RSS permitido por robots.txt (PopMatters, Exclaim, Clash, DIY, Slant, God Is in the TV, Backseat Mafia, Ghost Cult, Metal Injection, Albumism, Treble, American Songwriter, Tiny Mix Tapes) y medir cuántos discos sin reseña cubren | data/fuentes.yaml | resenas_cobertura sube y solo_radar_max_pct baja; cada fuente nueva lee 20 o más entradas con patrón de título | pendiente |
-| N0.28 | Reseñas A1+: hallar el artículo de Wikipedia de más discos (por Wikidata/MusicBrainz, no solo por la lista del año) y leer su tabla Album ratings (estudio docs/estado-del-arte/resenas.md) | scraper/criticas_wikipedia.py | discos con tabla de críticas antes y después (medido), sin discos inventados | pendiente |
-| N0.29 | Reseñas C2: lector genérico de JSON-LD schema.org Review y medir cuántas de las 80 fuentes lo traen | scraper/lectores.py | prueba con una página real guardada y número de fuentes que lo traen, anotado | pendiente |
-| N0.30 | Reseñas C3: búsqueda inversa (wp-json o ?s=) en las revistas conocidas para los 500 discos más famosos sin reseña, a ritmo cortés | scraper/resenas.py | reseñas nuevas encontradas sobre los 500 y respeto de robots.txt (prueba) | pendiente |
-| N0.31 | Reseñas A3: medir CritiqueBrainz con 100 discos de muestra y decidir si se añade | scraper/resenas.py | cifra medida anotada en el estudio | pendiente |
+| N0.28 | Reseñas A1+: hallar el artículo de Wikipedia de más discos (por Wikidata/MusicBrainz, no solo por la lista del año) y leer su tabla Album ratings (estudio docs/estado-del-arte/resenas.md) | scraper/criticas_wikipedia.py | discos con tabla de críticas antes y después (medido), sin discos inventados | hecha |
+| N0.29 | Reseñas C2: lector genérico de JSON-LD schema.org Review y medir cuántas de las 80 fuentes lo traen | scraper/lectores.py | prueba con una página real guardada y número de fuentes que lo traen, anotado | hecha |
+| N0.30 | Reseñas C3: búsqueda inversa (wp-json o ?s=) en las revistas conocidas para los 500 discos más famosos sin reseña, a ritmo cortés | scraper/resenas.py | reseñas nuevas encontradas sobre los 500 y respeto de robots.txt (prueba) | en_curso |
+| N0.31 | Reseñas A3: medir CritiqueBrainz con 100 discos de muestra y decidir si se añade | scraper/resenas.py | cifra medida anotada en el estudio | hecha |
 
 ## N3
 

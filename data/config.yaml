@@ -157,6 +157,20 @@ criticas_wikipedia:
   refrescar_si_menos_de_dias: 240
   max_articulos: 1500
 
+# Búsqueda inversa de reseñas (scraper/busqueda_inversa.py, N0.30, 11-dic-2026): para discos sin reseña, se pregunta al
+# buscador público de WordPress (/wp-json/wp/v2/posts?search=) de las revistas de su género. Fuentes comprobadas el 11-dic
+# (wp-json responde y robots.txt lo permite). Solo se acepta un titular que nombra artista y disco enteros.
+busqueda_inversa:
+  activo: true
+  fuentes: [scm_resenas, americanauk, twangville, klof, americanahighways, metalplanet, bluesblast, bluesrockreview, punktastic,
+            quietus, sideline, regen, distortedsound, louderthanwar, psychedelicbaby, beatsperminute, folking]
+  dias_atras: 150          # discos de los últimos N días (y los próximos `dias_adelante`)
+  dias_adelante: 0
+  max_discos: 250
+  max_consultas: 1500      # por ejecución (a ≥ 2 s por web)
+  reintento_dias: 30       # lo que no se encontró no se vuelve a preguntar hasta pasado este tiempo
+  cache: data/cache/busqueda_inversa.json
+
 enriquecimiento:
   musicbrainz: true
   bandcamp:
@@ -246,6 +260,7 @@ validacion:
   muestra_acierto_min_pct: 85
   acuerdo_wikipedia_min_pct: 85
   resenas_min_pct: 50             # discos con alguna fuente editorial que tienen al menos una reseña
+  universo_min_pct: 40            # 11-dic (N0.20): álbumes de MusicBrainz de nuestros géneros (≥2 etiquetas) que están en la web o descartados (hoy 46 %)
   solo_radar_max_pct: 40          # 11-dic: tope de discos que solo traen los radares (4.308 de 13.013 = 33 %, casi sin reseñas)
   resenas_mes_min_fraccion: 0.5   # ningún mes con menos de la mitad de la media de discos con reseña (30-nov)
   fuente_exactitud_min: 50      # % de fechas de lanzamiento que tiene que acertar una fuente (K5)

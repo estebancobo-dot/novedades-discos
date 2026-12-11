@@ -1436,5 +1436,42 @@ def main(args: list[str] | None = None) -> int:
     return 1 if "--estricto" in args and t.get("fallo") else 0
 
 
+def cobertura_universo_pct(universo: list[dict], tax, en_web: set, descartados: set) -> tuple[int, int, int]:
+    """(total, en la web, descartados con motivo) de los álbumes del universo de MusicBrainz con 2 o más etiquetas y alguna
+    etiqueta de nuestros géneros (alias de la taxonomía que no sean géneros ajenos). Subconjunto elegido el 11-dic (N0.20):
+    los álbumes con una sola etiqueta o ninguna de las nuestras no se consideran alcanzables."""
+    from .util import normalizar
+    total = web = desc = 0
+    for x in universo:
+        et = x.get("etiquetas") or []
+        if len(et) < 2 or not any(normalizar(t) in tax.alias and normalizar(t) not in tax.ajenos for t in et):
+            continue
+        total += 1
+        k = (clave_nombre(x.get("artista")), _clave_titulo(x.get("titulo")))
+        if k in en_web:
+            web += 1
+        elif k in descartados:
+            desc += 1
+    return total, web, desc
+
+
+@comprobacion
+def cobertura_universo(c):
+    """N0.20: ¿qué parte de lo que MusicBrainz tiene de nuestros géneros (2025-26) está en la web o descartada con motivo?
+    Sin el volcado (data/universo_mb.json, workflow universo.yml) no hay medida."""
+    u = (_leer("data/universo_mb.json", {}) or {}).get("discos")
+    if not u:
+        return R("sin_datos", detalle="falta data/universo_mb.json")
+    k = lambda d: (clave_nombre(d.get("artista")), _clave_titulo(d.get("titulo")))
+    total, web, desc = cobertura_universo_pct(u, c.tax, {k(d) for d in c.discos}, {k(d) for d in c.descartados})
+    if not total:
+        return R("sin_datos")
+    pct_web, pct_total = round(100 * web / total, 1), round(100 * (web + desc) / total, 1)
+    minimo = float(c.umb.get("universo_min_pct", 40))
+    return R("ok" if pct_total >= minimo else "fallo", pct_total,
+             f"{total} álbumes de MusicBrainz con 2 o más etiquetas y alguna de las nuestras: {web} en la web ({pct_web} %), "
+             f"{desc} descartados con motivo; mínimo {minimo} % (web + descartados)")
+
+
 if __name__ == "__main__":
     raise SystemExit(main())

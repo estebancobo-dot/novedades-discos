@@ -50,7 +50,7 @@ no he podido verificar `P447` («reviewed by») ni cuántos álbumes de 2025-26 
 (`wdqs`), que tiene límites de tiempo; un volcado JSON es la alternativa. Hipótesis: casi todo lo que Wikidata sabe de notas
 procede ya de la tabla de Wikipedia, así que aportaría poco nuevo. Se descarta como vía propia salvo que la medición diga lo contrario.
 
-**A3. CritiqueBrainz (MetaBrainz) — ○.** Verificado: repositorio de reseñas con licencia Creative Commons (CC BY-SA o CC BY-NC-SA, a elección
+**A3. CritiqueBrainz (MetaBrainz) — ✘ (11-dic: su `robots.txt` prohíbe `/ws` y `/review`; no se usa).** Verificado: repositorio de reseñas con licencia Creative Commons (CC BY-SA o CC BY-NC-SA, a elección
 del autor) sobre datos de MusicBrainz; las reseñas pueden apuntar a un *release group* y tiene servicio web ([blog](https://blog.musicbrainz.org/2014/05/19/announcing-the-beta-launch-of-critiquebrainz),
 [documentación](https://critiquebrainz.readthedocs.io/)). **No he podido verificar** las rutas exactas ni el volumen de reseñas de
 2025-26. Ventaja: ya usamos el mismo identificador (MBID de grupo de lanzamiento) y la licencia es explícita. Riesgo: pocos
