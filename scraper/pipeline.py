@@ -30,6 +30,7 @@ FASES = [
     ("recoger", "scraper.recoger", []),
     ("enriquecer", "scraper.enriquecer", []),
     ("criticas", "scraper.criticas_wikipedia", []),   # tabla de críticas de Wikipedia de los discos conocidos
+    ("busqueda_inversa", "scraper.busqueda_inversa", []),   # N0.30: pregunta a las revistas de su género por los discos sin reseña
     ("clasificar", "scraper.clasificar", []),
     ("mapear", "scraper.mapear", []),
     ("clasificar_2", "scraper.clasificar", []),

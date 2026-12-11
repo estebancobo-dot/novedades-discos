@@ -157,6 +157,20 @@ criticas_wikipedia:
   refrescar_si_menos_de_dias: 240
   max_articulos: 1500
 
+# Búsqueda inversa de reseñas (scraper/busqueda_inversa.py, N0.30, 11-dic-2026): para discos sin reseña, se pregunta al
+# buscador público de WordPress (/wp-json/wp/v2/posts?search=) de las revistas de su género. Fuentes comprobadas el 11-dic
+# (wp-json responde y robots.txt lo permite). Solo se acepta un titular que nombra artista y disco enteros.
+busqueda_inversa:
+  activo: true
+  fuentes: [scm_resenas, americanauk, twangville, klof, americanahighways, metalplanet, bluesblast, bluesrockreview, punktastic,
+            quietus, sideline, regen, distortedsound, louderthanwar, psychedelicbaby, beatsperminute, folking]
+  dias_atras: 150          # discos de los últimos N días (y los próximos `dias_adelante`)
+  dias_adelante: 0
+  max_discos: 250
+  max_consultas: 1500      # por ejecución (a ≥ 2 s por web)
+  reintento_dias: 30       # lo que no se encontró no se vuelve a preguntar hasta pasado este tiempo
+  cache: data/cache/busqueda_inversa.json
+
 enriquecimiento:
   musicbrainz: true
   bandcamp:
