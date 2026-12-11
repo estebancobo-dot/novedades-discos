@@ -17,11 +17,11 @@ reglas:
   # 11-dic (N0.26): géneros ajenos a nuestras familias. Si su peso (por origen de la etiqueta) llega a `ajenos_ratio` veces el
   # del mejor subgénero propio y a `ajenos_min` puntos, el disco se queda sin subgéneros (hip hop con una etiqueta «soul», K-pop
   # con «electropop»). Medido en los 13.013 discos: 198 afectados; sin Robyn ni otros synth-pop con muchas etiquetas de baile.
-  ajenos_ratio: 3
+  ajenos_ratio: 1.5
   ajenos_min: 4
   generos_ajenos: [k-pop, kpop, j-pop, jpop, c-pop, mandopop, edm, trap, trap edm, hip hop, hip-hop, hiphop, hip-hop/rap, rap, pop rap, r&b, rnb,
                    contemporary r&b, neo soul, hyperpop, reggaeton, latin pop, afrobeats, amapiano, house, electro house, bass house, techno,
-                   trance, dubstep, drum and bass, uk garage, dance-pop, bubblegum bass, future bass, boy band, boy group, musical, club]
+                   trance, dubstep, drum and bass, uk garage, dance-pop, bubblegum bass, future bass, boy band, boy group, musical, club, teen pop, bubblegum pop, adult contemporary, adult contemporary music, contemporary pop/rock]
   # Puntos de cada etiqueta según de dónde viene (fuente = la web que anuncia o reseña el disco).
   pesos_origen: {fuente: 3, discogs: 3, bandcamp: 2, musicbrainz_top: 2, musicbrainz: 1, descripcion: 2,
                  categoria: 1, wikidata: 2, lastfm: 2, itunes: 1, deezer: 2, theaudiodb: 1}
