@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import hashlib
 import os
 import sys
 import shutil
@@ -128,6 +129,10 @@ def _portadas(url: str | None, deezer: dict | None) -> tuple[str | None, str | N
     m = re.match(r"(https://f\d\.bcbits\.com/img/[a-z]?\d+)_\d+\.(jpg|png)", url)
     if m:  # Bandcamp: _2 = 350 px, _16 = 700 px
         return f"{m.group(1)}_2.{m.group(2)}", f"{m.group(1)}_16.{m.group(2)}"
+    if url.startswith("http") and not re.match(r"https://(is\d-ssl\.mzstatic\.com|cdn-images\.dzcdn\.net)/", url):
+        n = hashlib.sha1(url.encode()).hexdigest()[:16]                       # portada de revista copiada (scraper/portadas.py)
+        if os.path.exists(ruta(f"site/img/ext/{n}.jpg")):
+            return f"img/ext/{n}.jpg", f"img/ext/{n}.jpg"
     return url, url
 
 

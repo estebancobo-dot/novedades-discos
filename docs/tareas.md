@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**99 tareas** · pendientes 11 · en curso 5 · hechas 83
+**99 tareas** · pendientes 10 · en curso 6 · hechas 83
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -21,7 +21,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 10 | N0.14 | Revisar la excepción de resenas_por_mes (indiepop y punk/garage de dic-2025) tras la próxima recogida semanal: quitarla si el mes supera el umbral | pendiente | N0.20 | no | 11-dic medido tras el relleno: punkgarage 2025-12 ya cumple y se quitó su excepción; quedan indiepop 2025-12 (10,7 % frente a 32 % de media) y synthdark 2025-01 (6,9 % frente a 23 %): faltan fuentes de reseñas de esos meses (N0.19) | después |
 | 11 | N0.7 | Q039/Q069: listas del usuario (yearendlists) tenidas en cuenta, comprobado en la web | pendiente | N0.19 | no | 11-dic: causa medida: yearendlists tiene listas de 2023 y 2024 (el lector lee 156 discos de solo 3 listas), pero el tope de páginas de detalle (400) se agotaba con 2019-2022; subido a 1100. Falta comprobar tras la carga que 2023 y 2024 pasan de 3 listas | **sí** |
 | 12 | N3.4 | 262 discos sin portada: buscar en Deezer, iTunes y Cover Art Archive (solo fuentes ya permitidas) | pendiente | N0.20 | no | 11-dic medido: 700 discos sin portada (435 de 2026, 197 de 2025, 68 de 2027). Los 68 de 2027 y otros 38 con id de Deezer son próximos que Deezer aún no tiene con portada (cover null); TheAudioDB y fanart.tv descartados (2 de 40). Quedan ~600 sin vía abierta salvo la portada de la propia reseña (decisión del usuario, N3.3) y 31 con Bandcamp (og:image) | **sí** |
-| 13 | N3.3 | Copiar a `site/img` las ~237 portadas que aún vienen de fuera | pendiente | — | no | decisión del usuario: ¿re-alojar portadas de revistas (263)? Hasta entonces no se hace | **sí** |
+| 13 | N3.3 | Copiar a `site/img` las ~237 portadas que aún vienen de fuera | en_curso | — | **sí** |  | **sí** |
 | 14 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | pendiente | N3.3 | no | necesita imágenes más grandes que las de 250 px | después |
 | 15 | N4.14 | Mejores canciones del año y agregado de todas las listas anuales | pendiente | — | no | 11-dic, medido: el agregado de listas por año ya existe en «Lo mejor» (discos ordenados por nº de listas + listas completas por medio); lo que falta son las «mejores canciones»: ninguna fuente que leemos las trae (todas las listas son de álbumes). Primero hay que encontrar y probar fuentes de listas de canciones (N0.19) | después |
 | 16 | N9.1 | SEMANA QUE VIENE, con Opus y esfuerzo alto: rehacer desde cero el análisis UX y de diseño pantalla por pantalla (Novedades, Lo mejor, Próximos, Mi música, ficha de disco, artista, Géneros, filtros, buscador) frente a AllMusic, AOTY, RYM, Metacritic, Pitchfork, NMT y a guías de usabilidad web y móvil buscadas y citadas en internet; qué hacen, qué dicen las guías, qué tenemos (captura propia), qué falla y una tarea por hueco. El borrador del 7-dic se descartó (no valía) | en_curso | — | no | semana que viene, con un modelo fuerte (decisión del usuario) | después |
@@ -139,7 +139,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 |---|---|---|---|---|
 | N3.1 | Medir el tiempo de pintar el listado al cambiar filtro, semana o sección (CPU 4× más lenta, red 4G) | tests/e2e/rendimiento.mjs | prueba X54: cambiar de familia, fechas o sección con la CPU 4× más lenta tarda ≤ 800 ms | hecha |
 | N3.2 | Medir el tiempo de la portada de la ficha con 4G (hoy 0,1–0,9 s desde servidor) | tests/e2e/rendimiento.mjs | prueba X55 (4G emulado: de 10,4 s a 0,3 s) y tests/test_fichas_trozos.py | hecha |
-| N3.3 | Copiar a `site/img` las ~237 portadas que aún vienen de fuera | scraper/portadas.py | comprobación portadas_locales ≥ 99 % de los que tienen portada | pendiente |
+| N3.3 | Copiar a `site/img` las ~237 portadas que aún vienen de fuera | scraper/portadas.py | comprobación portadas_locales ≥ 99 % de los que tienen portada | en_curso |
 | N3.4 | 262 discos sin portada: buscar en Deezer, iTunes y Cover Art Archive (solo fuentes ya permitidas) | scraper/portadas.py, data/portadas_sin.json | sin_portada baja; los que quedan tienen causa apuntada | pendiente |
 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | scraper/portadas.py, site/app.js | peso medio de la portada del listado < 12 KB; prueba X22 sigue pasando | pendiente |
 | N3.6 | Precargar la ficha al tocar/pasar sobre una tarjeta | site/app.js | prueba X56: al apoyar el dedo sobre un disco ya se pide su detalle | hecha |
