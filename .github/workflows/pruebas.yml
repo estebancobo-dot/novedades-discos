@@ -48,7 +48,10 @@ jobs:
         run: |
           git fetch -q origin datos
           python -m scraper.ramas superponer
-          python -m scraper.web --previa      # 8-dic: la previa de index.html puede venir de otra fase de la carga que los datos; se regenera con ellos (1 s)
+          # 11-dic: la web se regenera entera con el código de ESTA rama y los datos de la rama datos. Antes solo la previa: los puntos y el
+          # resto de site/data venían calculados con el código de main y una corrección de la rama no se podía probar (círculo: sin prueba
+          # verde no llega a main y sin llegar a main los datos no se recalculan). Los datos están completos desde la carga del 8-dic.
+          python -m scraper.web
       - uses: actions/setup-node@v4
         with:
           node-version: "22"

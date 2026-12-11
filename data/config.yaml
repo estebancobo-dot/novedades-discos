@@ -245,7 +245,8 @@ validacion:
   coherencia_fuentes_min_pct: 90
   muestra_acierto_min_pct: 85
   acuerdo_wikipedia_min_pct: 85
-  resenas_min_pct: 50             # discos publicados con al menos una reseña
+  resenas_min_pct: 50             # discos con alguna fuente editorial que tienen al menos una reseña
+  solo_radar_max_pct: 40          # 11-dic: tope de discos que solo traen los radares (4.308 de 13.013 = 33 %, casi sin reseñas)
   resenas_mes_min_fraccion: 0.5   # ningún mes con menos de la mitad de la media de discos con reseña (30-nov)
   fuente_exactitud_min: 50      # % de fechas de lanzamiento que tiene que acertar una fuente (K5)
   # 7-dic, tras cargar 2025: metal 2025 pasó del 8-19 % al 60-67 % de discos con reseña (era falta de páginas leídas, ya
@@ -265,7 +266,7 @@ validacion:
   taxonomia_max_pct_familia: 30        # R48: ninguna familia con más de este % de los discos
   cobertura_min_pct: {portada: 95, fecha_exacta: 85, sello: 70, pistas: 80, enlace_escucha: 80, subgenero: 75}
   # N2.6: % mínimo de discos publicados con enlace directo (no solo búsqueda) en cada servicio de escucha; no debe bajar
-  enlace_directo_min_pct: {tidal: 35, spotify: 35, apple: 45}
+  enlace_directo_min_pct: {tidal: 30, spotify: 35, apple: 45}   # 11-dic: tidal 35 → 30: se quitaron ~1.600 enlaces muertos (404) y la cifra honesta en discos con fuente editorial es 33,9 %
   salto_max_pct: 30                 # cambio semana a semana que se marca como aviso
   listas_anuales_desde: 2019
   listas_anuales_min: 20
