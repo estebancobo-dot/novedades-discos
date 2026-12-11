@@ -120,3 +120,19 @@ def test_titular_mal_partido_se_une_al_disco_real():
     b = {"artista": "Robin Trower – One Moment In Time", "titulo": "Live In The USA", "fecha": "2026-01-27", "fuentes": [{"id": "b"}]}
     salida, n = unir_duplicados([a, b])
     assert len(salida) == 1 and n == 1 and salida[0]["artista"] == "Robin Trower"
+
+
+def test_portadas_de_revista_se_copian_y_se_reducen():
+    import datetime as dt
+    from io import BytesIO
+    from PIL import Image
+    from scraper.portadas import pendientes_ext, reducir, nombre_ext
+    u = "https://americana-uk.com/wp-content/uploads/x-3000px.jpg"
+    discos = [{"portada": u}, {"portada": "https://coverartarchive.org/release-group/" + "a" * 36 + "/front-250"},
+              {"portada": "https://x.com/y.jpg", "deezer": {"portada": "https://cdn/d.jpg"}}]
+    hoy = dt.date(2026, 12, 11)
+    assert pendientes_ext(discos, set(), {}, hoy, 60) == [u]
+    assert pendientes_ext(discos, {nombre_ext(u)}, {}, hoy, 60) == []
+    assert pendientes_ext(discos, set(), {nombre_ext(u): "2026-12-01"}, hoy, 60) == []
+    b = BytesIO(); Image.new("RGB", (3000, 3000), "red").save(b, "PNG")
+    assert max(Image.open(BytesIO(reducir(b.getvalue()))).size) == 500

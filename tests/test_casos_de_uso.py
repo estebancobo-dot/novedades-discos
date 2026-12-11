@@ -18,3 +18,11 @@ def test_la_accion_ofrece_los_parametros_de_cada_caso():
 def test_recoger_acepta_un_tramo_de_fechas():
     fuente = open("scraper/recoger.py", encoding="utf-8").read()
     assert '"--fechas="' in fuente or "--fechas=" in fuente
+
+
+def test_un_tramo_de_fechas_no_descarta_los_discos_proximos():
+    """8-dic: «--fechas=2025-01-01:2026-12-08» dejó la web sin discos próximos; el tramo solo limita lo que se lee."""
+    import inspect
+    from scraper import recoger
+    src = inspect.getsource(recoger.main)
+    assert "hasta = max(hasta_pedida, hasta)" in src

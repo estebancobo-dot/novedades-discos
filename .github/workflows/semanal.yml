@@ -161,6 +161,7 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.10.2 lighthouse@12.6.1
           npx playwright install --with-deps chromium
+          python -m scraper.web --previa || echo "No se pudo regenerar la previa"      # 11-dic: sin esto la previa de index.html queda obsoleta en las reanudaciones
           CAPTURAS=1 node tests/e2e/web.mjs site || echo "La prueba en navegador tiene fallos (ver docs/validacion.md)"
           # rendimiento en móvil de la web publicada (R39, U10): Lighthouse con el Chromium de Playwright
           CHROME_PATH=$(node -e "console.log(require('playwright').chromium.executablePath())") \
@@ -168,7 +169,7 @@ jobs:
               --chrome-flags="--headless --no-sandbox" --output=json --output-path=/tmp/lighthouse.json \
             && LH="--lighthouse /tmp/lighthouse.json" || echo "Lighthouse no pudo medir la web"
           python -m scraper.validar ${LH:-}
-          git add data/validacion.json data/validacion_web.json data/historial_validacion.json docs/validacion.md docs/capturas data/lighthouse.json
+          git add -f data/validacion.json data/validacion_web.json data/historial_validacion.json docs/validacion.md docs/capturas data/lighthouse.json   # 11-dic: sin -f, docs/capturas (ignorada) hacía fallar el paso con código 1 y no se guardaba nada
           git commit -q -m "Validación automática $(date -u +%F)" || exit 0
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
       - name: Guardar páginas y lecturas para la próxima ejecución

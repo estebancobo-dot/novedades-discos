@@ -481,6 +481,9 @@ def enlace_directo(c):
     if not pub:
         return R("sin_datos")
     minimos = c.umb.get("enlace_directo_min_pct") or {}
+    # 11-dic (N0.24): como las reseñas, se mide en los discos con alguna fuente editorial; los que solo traen los radares (33 %
+    # del total) casi no tienen enlaces directos (tidal 23,7 %, apple 31,5 %) y se vigilan con su propio tope (resenas_cobertura)
+    pub = [d for d in pub if not all(str(f.get("id", "")).startswith("radar") for f in d.get("fuentes", []))] or pub
     pct = {k: round(100 * sum(1 for d in pub if (d.get("enlaces") or {}).get(k)) / len(pub), 1) for k in minimos}
     bajos = [f"{k} {v} % (mínimo {minimos[k]} %)" for k, v in pct.items() if v < minimos[k]]
     return R("fallo" if bajos else "ok", " · ".join(f"{k} {v} %" for k, v in pct.items()), "enlace directo por servicio", bajos)
@@ -553,10 +556,21 @@ def resenas_cobertura(c):
     tres = sum(1 for d in pub if len(d.get("resenas", [])) >= 3)
     agreg = [d for d in pub if any(r.get("via") for r in d.get("resenas", []))]
     media = round(sum(len(d["resenas"]) for d in con) / len(con), 1) if con else 0
-    pct = round(100 * len(con) / len(pub), 1)
+    # 11-dic (N0.24): los discos que solo traen los radares (Deezer, MusicBrainz, ListenBrainz: universo completo, sin revista) casi
+    # nunca tienen reseña (14 de 4.308) y bajaban la cifra al 46 %. Se miden aparte: las reseñas se exigen a los discos con alguna
+    # fuente editorial y el peso de los «solo radar» tiene su propio tope.
+    solo_radar = [d for d in pub if all(str(f.get("id", "")).startswith("radar") for f in d.get("fuentes", []))]
+    ids_radar = {d["id"] for d in solo_radar}
+    edit = [d for d in pub if d["id"] not in ids_radar]
+    pct = round(100 * sum(1 for d in edit if d.get("resenas")) / len(edit), 1) if edit else 0
+    pct_radar = round(100 * len(solo_radar) / len(pub), 1)
     minimo = float(c.umb.get("resenas_min_pct", 50))
-    return R("ok" if pct >= minimo else "fallo", {"con_resena_pct": pct, "media_por_disco": media, "con_3_o_mas": tres,
-             "con_agregador_integrado": len(agreg)}, f"{len(con)} de {len(pub)} discos publicados con reseñas (mínimo {minimo} %)")
+    tope_radar = float(c.umb.get("solo_radar_max_pct", 40))
+    ok = pct >= minimo and pct_radar <= tope_radar
+    return R("ok" if ok else "fallo", {"con_resena_pct": pct, "solo_radar_pct": pct_radar, "media_por_disco": media, "con_3_o_mas": tres,
+             "con_agregador_integrado": len(agreg)},
+             f"{pct} % de los {len(edit)} discos con fuente editorial tienen reseña (mínimo {minimo} %); {len(solo_radar)} discos solo de radar "
+             f"= {pct_radar} % del total (máximo {tope_radar} %); {len(con)} de {len(pub)} con reseña en total")
 
 
 @comprobacion

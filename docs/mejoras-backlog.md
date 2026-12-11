@@ -2,7 +2,7 @@
 
 Escrito por `python -m scraper.mejoras` desde `data/mejoras.yaml`. Se aplican una a una; «hecha» exige medida.
 
-**48 mejoras** · hechas 12 · pendientes 27 · del usuario 2 · descartadas 7
+**49 mejoras** · hechas 14 · pendientes 24 · del usuario 2 · descartadas 9
 
 ## recoger
 
@@ -18,8 +18,9 @@ Escrito por `python -m scraper.mejoras` desde `data/mejoras.yaml`. Se aplican un
 
 - `R1` [hecha] Radar de ListenBrainz (novedades por fecha) — código en main; efecto en la carga de hoy (N0.20)
 - `R2` [hecha] Radar de MusicBrainz por etiquetas del disco (synthwave, retrowave…) — código en main; synthwave 166 → comprobar tras la carga (N0.16)
-- `R3` [pendiente] Volcado completo de MusicBrainz: discos por mes frente a los nuestros — 8-dic: lector scraper/universo.py + workflow universo.yml listos (prueba con paquete inventado); falta ejecutarlo en GitHub (~8 GB) y medir (tarea N0.23)
+- `R3` [hecha] Volcado completo de MusicBrainz: discos por mes frente a los nuestros — 8-dic: universo medido (docs/auditoria-carga.md §9): 7.737 álbumes 2025-26 con etiquetas de nuestros géneros, 2.209 en la web = 29 %; falta decidir el subconjunto para la comprobación (tarea N0.23)
 - `R4` [hecha] Rescatar los descartados sin etiquetas con géneros de Deezer y TheAudioDB (ver enriquecer) — Deezer 39/40 con género; TheAudioDB 14/40 por artista
+- `R13` [hecha] Tramo de fechas (--fechas) ya no descarta los discos posteriores al tramo — 8-dic: el relleno 2025-01-01:2026-12-08 dejó 0 de 198 discos próximos (Próximos vacío en la web); corregido en recoger.py y prueba en tests/test_casos_de_uso.py; los próximos vuelven con la siguiente recogida normal
 - `R5` [hecha] Más fuentes de reseñas por género (blues, folk, punk, indie) — folkandtumble añadida; Punknews y Sputnikmusic pendientes de probar (tarea N0.19)
 - `R6` [descartada] Wikidata SPARQL: álbumes con fecha y género en un rango — 8-dic: solo 104 álbumes en todo noviembre 2026 (81 con género) frente a ≈1.300 por semana en el universo: sirve de complemento, no de fuente
 - `R7` [descartada] Apple Music: feed público de novedades — 8-dic: rss.marketingtools.apple.com responde 502 y el feed antiguo solo trae listas de «más escuchados», no novedades por fecha
@@ -53,7 +54,7 @@ Escrito por `python -m scraper.mejoras` desde `data/mejoras.yaml`. Se aplican un
 - `E11` [pendiente] ListenBrainz: etiquetas/popularidad de grabaciones y artistas (api.listenbrainz.org/1/popularity) (tarea N0.23)
 - `E12` [pendiente] Modelos de audio MAEST / Discogs-EffNet (400 estilos de Discogs) con las muestras de 30 s de Deezer; licencia CC BY-NC-SA 4.0: solo uso no comercial (tarea N0.23)
 - `E13` [usuario] Apple Music API / Spotify Web API (claves gratuitas de desarrollador, las crearía el usuario): géneros y enlaces directos (tarea N0.23)
-- `E14` [pendiente] fanart.tv y TheAudioDB por disco: portadas y fotos de artista (tarea N3.4)
+- `E14` [descartada] fanart.tv y TheAudioDB por disco: portadas y fotos de artista — 11-dic: TheAudioDB (searchalbum por artista y título) devuelve portada para 2 de 40 discos sin portada (5 %); fanart.tv necesita MBID y solo 66 de los 700 sin portada lo tienen
 
 ## criticas
 
@@ -137,7 +138,7 @@ Escrito por `python -m scraper.mejoras` desde `data/mejoras.yaml`. Se aplican un
 **Mejoras**
 
 - `P1` [hecha] Guardar siempre las portadas nuevas (git add -f) — N0.15, 474 portadas
-- `P2` [pendiente] TheAudioDB y fanart.tv como portada de respaldo (tarea N3.4)
+- `P2` [descartada] TheAudioDB y fanart.tv como portada de respaldo — 11-dic: 2 de 40 (5 %) con TheAudioDB; ver E14
 
 ## web
 

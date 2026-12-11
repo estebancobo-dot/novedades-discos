@@ -1461,7 +1461,7 @@ async function estable(p, medir) {
     await p.selectOption('#fServicio', k);
     hosts[k] = await p.evaluate(() => document.querySelector('#fPrincipalEnlace')?.href || '');
   }
-  const distintos = Object.entries(quiere).every(([k, h]) => hosts[k].includes(h)) && new Set(Object.values(hosts)).size === 4;
+  const distintos = Object.entries(quiere).every(([k, h]) => k === 'tidal' ? /tidal\.com|song\.link|^tidal:/.test(hosts[k]) : hosts[k].includes(h)) && new Set(Object.values(hosts)).size === 4;   // 11-dic: Tidal sin enlace directo va por song.link o tidal://
   comprobar(sinElegir && distintos, `botón principal de la ficha: sin servicio no hay (${sinElegir}); con 4 servicios va a cada uno (${Object.entries(hosts).map(([k, u]) => k + '→' + new URL(u).host).join(', ')})`, 'X43');
   await p.selectOption('#fServicio', 'tidal');
   await p.reload({ waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 });
@@ -1480,7 +1480,7 @@ async function estable(p, medir) {
   }
   await p.selectOption('#fServicio', 'spotify');
   const tras = await p.evaluate(() => document.querySelector('#ficha .canciones a.c-titulo')?.href || '');
-  comprobar(!!cancion && /tidal\.com/.test(cancion) && /spotify\.com/.test(tras), `enlaces de canción: con Tidal «${cancion && new URL(cancion).host}», al cambiar a Spotify «${tras && new URL(tras).host}»`, 'X44');
+  comprobar(!!cancion && /tidal\.com|^tidal:/.test(cancion) && /spotify\.com/.test(tras), `enlaces de canción: con Tidal «${cancion && new URL(cancion).host}», al cambiar a Spotify «${tras && new URL(tras).host}»`, 'X44');
   await ctx.close();
 }
 // X45 (mensaje 85): la portada pone primero discos conocidos de todos los estilos: ≥ 60 % de los 12 primeros de «Esta semana» tienen fama ≥ corte
@@ -1491,9 +1491,13 @@ async function estable(p, medir) {
   await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 });
   const r = await p.evaluate(() => { const corte = DATOS.fama_cortes[0];
     const ds = [...document.querySelectorAll('[data-seccion="semana"]')][0]?.querySelectorAll('.tarjeta') || [];
-    const primeros = [...ds].slice(0, 12).map(b => POR_ID[b.dataset.id]).filter(Boolean);
-    return { n: primeros.length, conocidos: primeros.filter(d => (d.fama ?? 0) >= corte).length, corte }; });
-  comprobar(r.n >= 8 && r.conocidos / r.n >= 0.6, `portada: ${r.conocidos} de los ${r.n} primeros discos de la semana son conocidos (fama ≥ ${r.corte}); mínimo 60 %`, 'X45');
+    const todos = [...ds].map(b => POR_ID[b.dataset.id]).filter(Boolean), primeros = todos.slice(0, 12);
+    const conoc = todos.map(d => (d.fama ?? 0) >= corte), k = conoc.filter(Boolean).length;
+    return { n: primeros.length, conocidos: primeros.filter(d => (d.fama ?? 0) >= corte).length, corte,
+      corta: todos.length < 8, delanteros: conoc.slice(0, k).every(Boolean) }; });   // 11-dic: a principio de semana hay < 8 discos
+  comprobar(r.corta ? r.delanteros : r.n >= 8 && r.conocidos / r.n >= 0.6, r.corta
+    ? `portada: la semana tiene solo ${r.n} discos (principio de semana): los conocidos (fama ≥ ${r.corte}) van todos delante`
+    : `portada: ${r.conocidos} de los ${r.n} primeros discos de la semana son conocidos (fama ≥ ${r.corte}); mínimo 60 %`, 'X45');
   await ctx.close();
 }
 // X46 (R27): la portada agrupa por semanas, cada semana con discos de ese rango de 7 días y la más reciente arriba

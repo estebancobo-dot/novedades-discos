@@ -12,8 +12,9 @@ fases:
     mejoras:
       - {id: R1, que: "Radar de ListenBrainz (novedades por fecha)", estado: hecha, medida: "código en main; efecto en la carga de hoy (N0.20)"}
       - {id: R2, que: "Radar de MusicBrainz por etiquetas del disco (synthwave, retrowave…)", estado: hecha, medida: "código en main; synthwave 166 → comprobar tras la carga (N0.16)"}
-      - {id: R3, que: "Volcado completo de MusicBrainz: discos por mes frente a los nuestros", estado: pendiente, tarea: N0.23, medida: "8-dic: lector scraper/universo.py + workflow universo.yml listos (prueba con paquete inventado); falta ejecutarlo en GitHub (~8 GB) y medir"}
+      - {id: R3, que: "Volcado completo de MusicBrainz: discos por mes frente a los nuestros", estado: hecha, tarea: N0.23, medida: "8-dic: universo medido (docs/auditoria-carga.md §9): 7.737 álbumes 2025-26 con etiquetas de nuestros géneros, 2.209 en la web = 29 %; falta decidir el subconjunto para la comprobación"}
       - {id: R4, que: "Rescatar los descartados sin etiquetas con géneros de Deezer y TheAudioDB (ver enriquecer)", estado: hecha, medida: "Deezer 39/40 con género; TheAudioDB 14/40 por artista"}
+      - {id: R13, que: "Tramo de fechas (--fechas) ya no descarta los discos posteriores al tramo", estado: hecha, medida: "8-dic: el relleno 2025-01-01:2026-12-08 dejó 0 de 198 discos próximos (Próximos vacío en la web); corregido en recoger.py y prueba en tests/test_casos_de_uso.py; los próximos vuelven con la siguiente recogida normal"}
       - {id: R5, que: "Más fuentes de reseñas por género (blues, folk, punk, indie)", estado: hecha, medida: "folkandtumble añadida; Punknews y Sputnikmusic pendientes de probar", tarea: N0.19}
       - {id: R6, que: "Wikidata SPARQL: álbumes con fecha y género en un rango", estado: descartada, medida: "8-dic: solo 104 álbumes en todo noviembre 2026 (81 con género) frente a ≈1.300 por semana en el universo: sirve de complemento, no de fuente", fuente: "query.wikidata.org, CC0"}
       - {id: R7, que: "Apple Music: feed público de novedades", estado: descartada, medida: "8-dic: rss.marketingtools.apple.com responde 502 y el feed antiguo solo trae listas de «más escuchados», no novedades por fecha"}
@@ -42,7 +43,7 @@ fases:
       - {id: E11, que: "ListenBrainz: etiquetas/popularidad de grabaciones y artistas (api.listenbrainz.org/1/popularity)", estado: pendiente, tarea: N0.23}
       - {id: E12, que: "Modelos de audio MAEST / Discogs-EffNet (400 estilos de Discogs) con las muestras de 30 s de Deezer; licencia CC BY-NC-SA 4.0: solo uso no comercial", estado: pendiente, tarea: N0.23, fuente: "essentia.upf.edu/models.html; huggingface mtg-upf/discogs-maest-5s-pw-129e"}
       - {id: E13, que: "Apple Music API / Spotify Web API (claves gratuitas de desarrollador, las crearía el usuario): géneros y enlaces directos", estado: usuario, tarea: N0.23}
-      - {id: E14, que: "fanart.tv y TheAudioDB por disco: portadas y fotos de artista", estado: pendiente, tarea: N3.4}
+      - {id: E14, que: "fanart.tv y TheAudioDB por disco: portadas y fotos de artista", estado: descartada, medida: "11-dic: TheAudioDB (searchalbum por artista y título) devuelve portada para 2 de 40 discos sin portada (5 %); fanart.tv necesita MBID y solo 66 de los 700 sin portada lo tienen"}
   criticas:
     limites:
       - "Solo discos con artículo propio en Wikipedia (≈1.062 en 2025, 791 en 2026)"
@@ -87,7 +88,7 @@ fases:
       - "428 discos sin MBID sin portada del Cover Art Archive; iTunes apagado; 263 portadas de revistas sin re-alojar"
     mejoras:
       - {id: P1, que: "Guardar siempre las portadas nuevas (git add -f)", estado: hecha, medida: "N0.15, 474 portadas"}
-      - {id: P2, que: "TheAudioDB y fanart.tv como portada de respaldo", estado: pendiente, tarea: N3.4}
+      - {id: P2, que: "TheAudioDB y fanart.tv como portada de respaldo", estado: descartada, medida: "11-dic: 2 de 40 (5 %) con TheAudioDB; ver E14"}
   web:
     limites: ["Rediseño pendiente (N9)", "Tidal: enlace directo en 36 % de los discos"]
     mejoras:

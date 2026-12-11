@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import hashlib
 import os
 import sys
 import shutil
@@ -128,6 +129,10 @@ def _portadas(url: str | None, deezer: dict | None) -> tuple[str | None, str | N
     m = re.match(r"(https://f\d\.bcbits\.com/img/[a-z]?\d+)_\d+\.(jpg|png)", url)
     if m:  # Bandcamp: _2 = 350 px, _16 = 700 px
         return f"{m.group(1)}_2.{m.group(2)}", f"{m.group(1)}_16.{m.group(2)}"
+    if url.startswith("http") and not re.match(r"https://(is\d-ssl\.mzstatic\.com|cdn-images\.dzcdn\.net)/", url):
+        n = hashlib.sha1(url.encode()).hexdigest()[:16]                       # portada de revista copiada (scraper/portadas.py)
+        if os.path.exists(ruta(f"site/img/ext/{n}.jpg")):
+            return f"img/ext/{n}.jpg", f"img/ext/{n}.jpg"
     return url, url
 
 
@@ -584,7 +589,10 @@ def puntuacion(notas: list[float], n_listas: int, n_resenas: int, n_fuentes: int
     """Puntos para "lo mejor del año": nota media ponderada (bayesiana) + listas de fin de año
     + reseñas y fuentes (con tope) + destacado."""
     ponderada = (sum(notas) + peso_prior * media_global) / (len(notas) + peso_prior) if notas else 0
-    return round(ponderada + 1.5 * n_listas + 0.3 * min(n_resenas, 5) + 0.2 * min(n_fuentes, 5) + (1 if destacado else 0), 2)
+    # 11-dic: con una sola nota (o ninguna) las reseñas sin nota suman como mucho 2: «The Rub» (1 nota y 4 reseñas) pasaba por delante
+    # de «O My Beloved» (11 notas de nota parecida) y rompía la prueba F5
+    tope_resenas = 5 if len(notas) >= 2 else 2
+    return round(ponderada + 1.5 * n_listas + 0.3 * min(n_resenas, tope_resenas) + 0.2 * min(n_fuentes, 5) + (1 if destacado else 0), 2)
 
 
 # Anchos en pantalla de la portada de una tarjeta (la rejilla de styles.css: 2, 3 o 4 columnas y, desde 900 px, de

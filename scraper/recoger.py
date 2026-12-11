@@ -148,7 +148,8 @@ def main():
     hasta = restar_meses(hoy, -config["ventana"]["meses_adelante"])
     fechas = next((a.split("=", 1)[1] for a in args if a.startswith("--fechas=")), None)
     if fechas:                      # un caso concreto: «2025-12-01:2025-12-31» (un mes), «2026-01-01:2026-12-31» (un año)…
-        desde, hasta = (dt.date.fromisoformat(x) for x in fechas.split(":"))
+        desde, hasta_pedida = (dt.date.fromisoformat(x) for x in fechas.split(":"))
+        hasta = max(hasta_pedida, hasta)     # 8-dic: con «…:2026-12-08» se perdieron los 198 discos próximos; el tramo es lo que se LEE, no lo que se descarta
     margen = dt.timedelta(days=int(reglas.get("margen_dias", 14)))
     incremental = "--incremental" in args and os.path.exists(ruta(config["rutas"]["candidatos"]))
     # --fusionar: lee toda la ventana (no solo las últimas semanas) pero conserva lo recogido antes;
