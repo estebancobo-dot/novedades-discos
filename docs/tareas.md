@@ -85,6 +85,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 4. Prueba web del enlace y confirmación del usuario en su móvil
 5. HECHO 8-dic: el usuario probó un enlace real y salía «no existe»: 3 de 60 enlaces de MusicBrainz dan 404; enriquecer ahora los comprueba y los quita
 6. HECHO 8-dic: página site/prueba-tidal.html con 7 variantes; esperar a que el usuario diga cuáles abren la app
+7. HECHO 11-dic: el usuario probó en el móvil: funcionan 1, 2, 3 (enlace directo), 6 (tidal://search) y 7 (song.link); NO funcionan 4 y 5 (tidal.com/search y listen.tidal.com/search). La ficha usa song.link con Deezer si hay id, tidal://search en pantalla táctil y la búsqueda web solo como último recurso (sin verificar)
 
 
 # Todas las tareas, por grupo

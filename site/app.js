@@ -1343,11 +1343,19 @@ const COMPRA = new Set(["bandcamp", "qobuz"]);
 // N6: «Mi servicio de escucha»: se guarda en el navegador; el botón principal de la ficha y los enlaces de canción van a él
 const SERVICIOS_ESC = { spotify: "Spotify", apple: "Apple Music", tidal: "Tidal", deezer: "Deezer", youtube: "YouTube Music", bandcamp: "Bandcamp" };
 let SERVICIO_ESC = local.get("servicio", ""); if (!SERVICIOS_ESC[SERVICIO_ESC]) SERVICIO_ESC = "";
+// 11-dic (N0.17, prueba del usuario en el móvil): tidal.com/search y listen.tidal.com/search NO abren el disco; sí abren el
+// enlace directo, tidal://search/… (app) y song.link con el enlace de Deezer. Sin enlace directo: song.link si hay disco en
+// Deezer (vale en cualquier dispositivo); en pantalla táctil, el esquema de la app; en el resto, la búsqueda web (sin verificar).
+function urlTidalBusqueda(d, q, extra = "") {
+  if (!extra && d.deezer_id) return `https://song.link/https://www.deezer.com/album/${d.deezer_id}`;
+  if (window.matchMedia?.("(pointer: coarse)").matches) return `tidal://search/${q}`;
+  return `https://tidal.com/search?q=${q}`;
+}
 function urlServicio(d, k, extra = "") {
   const directo = !extra && d.enlaces?.[k];
   if (directo) return { url: directo, directo: true };
   const q = enc(`${d.artista} ${extra || d.titulo}`);
-  const url = { spotify: `https://open.spotify.com/search/${q}`, apple: `https://music.apple.com/search?term=${q}`, tidal: `https://tidal.com/search?q=${q}`,
+  const url = { spotify: `https://open.spotify.com/search/${q}`, apple: `https://music.apple.com/search?term=${q}`, tidal: urlTidalBusqueda(d, q, extra),
     deezer: `https://www.deezer.com/search/${q}`, youtube: `https://music.youtube.com/search?q=${q}`, bandcamp: `https://bandcamp.com/search?q=${q}&item_type=${extra ? "t" : "a"}` }[k];
   return { url, directo: false };
 }
@@ -1372,7 +1380,7 @@ function enlacesEscucha(d, para = "escuchar") {
     ["youtube", "YouTube Music", `https://music.youtube.com/search?q=${q}`],
     ["bandcamp", "Bandcamp", `https://bandcamp.com/search?q=${q}&item_type=a`],
     ["apple", "Apple Music", `https://music.apple.com/search?term=${q}`],
-    ["tidal", "Tidal", `https://tidal.com/search?q=${q}`],
+    ["tidal", "Tidal", urlTidalBusqueda(d, q)],
     ["qobuz", "Qobuz", `https://www.qobuz.com/search?q=${q}`],
   ].filter(([k]) => !tiene.has(k) && es(k));
   return directos.map(([k, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${SERVICIOS[k]}</a>`).join("") +

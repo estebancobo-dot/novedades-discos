@@ -1461,7 +1461,7 @@ async function estable(p, medir) {
     await p.selectOption('#fServicio', k);
     hosts[k] = await p.evaluate(() => document.querySelector('#fPrincipalEnlace')?.href || '');
   }
-  const distintos = Object.entries(quiere).every(([k, h]) => hosts[k].includes(h)) && new Set(Object.values(hosts)).size === 4;
+  const distintos = Object.entries(quiere).every(([k, h]) => k === 'tidal' ? /tidal\.com|song\.link|^tidal:/.test(hosts[k]) : hosts[k].includes(h)) &&   // 11-dic: Tidal sin enlace directo va por song.link o tidal:// new Set(Object.values(hosts)).size === 4;
   comprobar(sinElegir && distintos, `botón principal de la ficha: sin servicio no hay (${sinElegir}); con 4 servicios va a cada uno (${Object.entries(hosts).map(([k, u]) => k + '→' + new URL(u).host).join(', ')})`, 'X43');
   await p.selectOption('#fServicio', 'tidal');
   await p.reload({ waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 });
@@ -1480,7 +1480,7 @@ async function estable(p, medir) {
   }
   await p.selectOption('#fServicio', 'spotify');
   const tras = await p.evaluate(() => document.querySelector('#ficha .canciones a.c-titulo')?.href || '');
-  comprobar(!!cancion && /tidal\.com/.test(cancion) && /spotify\.com/.test(tras), `enlaces de canción: con Tidal «${cancion && new URL(cancion).host}», al cambiar a Spotify «${tras && new URL(tras).host}»`, 'X44');
+  comprobar(!!cancion && /tidal\.com|^tidal:/.test(cancion) && /spotify\.com/.test(tras), `enlaces de canción: con Tidal «${cancion && new URL(cancion).host}», al cambiar a Spotify «${tras && new URL(tras).host}»`, 'X44');
   await ctx.close();
 }
 // X45 (mensaje 85): la portada pone primero discos conocidos de todos los estilos: ≥ 60 % de los 12 primeros de «Esta semana» tienen fama ≥ corte
