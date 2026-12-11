@@ -66,7 +66,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 
 1. HECHO 8-dic: recoger/enriquecer/clasificar medidos (§7) y géneros de Deezer aprovechados; falta repetir la muestra tras la carga
 2. Para cada fase de docs/auditoria-carga.md §5: definir la medida, la muestra y la alternativa a comparar
-3. Empezar por recoger (cobertura: N0.20), clasificar (ampliar data/revision_clasificacion.csv a 300 discos de todas las familias: HECHO 11-dic 84 → 108, faltan unos 190), enriquecer
+3. Empezar por recoger (cobertura: N0.20), clasificar (ampliar data/revision_clasificacion.csv a 300 discos de todas las familias: HECHO 11-dic 84 → 162, faltan unos 140), enriquecer
 4. HECHO 1ª pasada 8-dic (folkandtumble añadida, ver auditoria-carga.md); HECHO 11-dic: Punknews y Sputnikmusic descartadas por sus condiciones de uso (§10); jazz/soul solo si se amplían géneros
 5. Buscar de forma sistemática fuentes de reseñas por género (blues, folk, indie, punk) y probarlas con scraper.probar; las que sirvan van a data/fuentes.yaml
 6. Escribir las medidas en docs/auditoria-carga.md y comprobarlas cada semana
