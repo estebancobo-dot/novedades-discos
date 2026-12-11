@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22The%20World%20Will%20Burn%22%20album%3A%22Burn%2C%20Baby%20Burn%21%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

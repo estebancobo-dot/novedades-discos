@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Patrick%20Droney%22%20album%3A%22Made%20You%20Look%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

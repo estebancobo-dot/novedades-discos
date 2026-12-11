@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22R.O.C.K.%20in%20the%20U.S.A%5C%3A%20Classic%20Summer%20Songs%22%20AND%20artist%3A%22John%20Mellencamp%22", "estado": 200, "texto": "{\"created\":\"2026-12-07T02:32:21.795Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

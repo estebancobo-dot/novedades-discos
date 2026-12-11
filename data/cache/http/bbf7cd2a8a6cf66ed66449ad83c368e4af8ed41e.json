@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22American%20Aquarium%22%20album%3A%22Live%20at%20Red%20Rocks%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

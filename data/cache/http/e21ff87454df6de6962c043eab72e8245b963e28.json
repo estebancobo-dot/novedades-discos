@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Airforce%22%20album%3A%22Acts%20of%20Madness%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

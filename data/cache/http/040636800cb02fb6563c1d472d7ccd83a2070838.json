@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Brad%20Wolfe%20%26%20the%20Moon%22%20album%3A%22Loss%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Ghost%20of%20Rock%20and%20Roll%22%20AND%20artist%3A%22Mackenzie%20Roark%20and%20the%20Hotpants%22", "estado": 200, "texto": "{\"created\":\"2026-12-06T22:19:00.789Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

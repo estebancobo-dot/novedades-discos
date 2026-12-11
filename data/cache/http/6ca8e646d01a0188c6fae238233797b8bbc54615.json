@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Rider%22%20AND%20artist%3A%22SDH%20Semiotics%20Department%20of%20Heteronyms%22", "estado": 200, "texto": "{\"created\":\"2026-12-05T18:11:58.131Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Oscar%20Brown%20Jr.%22%20album%3A%22Live%20At%20Berns%201964%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

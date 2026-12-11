@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22%D0%9F%D0%A0%D0%9E%D0%A0%D0%9E%D0%9A%20%D0%98%D0%9B%D0%98%D0%AF%22%20AND%20artist%3A%22Patriarkh%22", "estado": 200, "texto": "{\"created\":\"2026-12-06T23:53:33.255Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Fer%20De%20Lance%22%20album%3A%22Mystika%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Daniel%20Antopolsky%22%20album%3A%22Ballad%20of%20the%20Stable%20Boy%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

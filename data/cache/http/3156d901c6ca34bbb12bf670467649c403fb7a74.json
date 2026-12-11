@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Guy%20Davis%22%20album%3A%2275%20Birthday%20Bash%20%28Live%29%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

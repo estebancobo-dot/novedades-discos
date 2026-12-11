@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22The%20Thinking%20Of%20The%20World%20Began%20Pounding%20In%20Our%20Ears%20The%20Moment%20We%20Hit%20Shore%22%20AND%20artist%3A%22Florian%20T%20M%20Zeisig%22", "estado": 200, "texto": "{\"created\":\"2026-12-06T06:26:26.590Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

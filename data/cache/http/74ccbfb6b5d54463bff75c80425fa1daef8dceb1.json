@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Nameless%20Friends%22%20album%3A%22The%20Quiet%20Part%2C%20Loudly%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

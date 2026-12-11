@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Patrick%20Rondat%22%20album%3A%22Escape%20From%20Shadows%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

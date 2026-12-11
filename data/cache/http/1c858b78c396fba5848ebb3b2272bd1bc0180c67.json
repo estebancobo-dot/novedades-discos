@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22L%C3%A9zard%22%20album%3A%22Que%20se%20passe-t-il%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

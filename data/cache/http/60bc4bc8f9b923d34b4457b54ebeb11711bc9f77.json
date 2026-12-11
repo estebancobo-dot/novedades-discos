@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22John%20Cafferty%20%26%20the%20Beaver%20Brown%20Band%22%20album%3A%22Sound%20of%20Waves%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

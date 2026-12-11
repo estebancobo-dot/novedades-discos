@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22S.C.A.B.%22%20album%3A%22Somebody%20in%20New%20York%20Loves%20You%21%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

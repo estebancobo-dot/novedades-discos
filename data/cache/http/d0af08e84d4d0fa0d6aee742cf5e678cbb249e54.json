@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22John%20Fogerty%22%20album%3A%22Fogerty%27s%20Factory%20%28Expanded%29%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Old%20Nick%22%20album%3A%22October%E2%80%99s%20Magic%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

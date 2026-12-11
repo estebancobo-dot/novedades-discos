@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Thought%20Crimes%20%5C%28Volumes%201%20%5C%26%202%5C%29%22%20AND%20artist%3A%22Jon%20Schaffer%27s%20Sons%20Of%20Liberty%22", "estado": 200, "texto": "{\"created\":\"2026-12-06T06:34:24.036Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

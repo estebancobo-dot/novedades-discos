@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22The%20Captain%E2%80%99s%20Project%22%20album%3A%22Waiting%20For%20the%20Moon%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

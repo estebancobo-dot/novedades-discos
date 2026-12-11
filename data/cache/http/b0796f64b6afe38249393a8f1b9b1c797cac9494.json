@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%221998%20Live%20Hits%22%20AND%20artist%3A%22JIMI%20JAMISON%22", "estado": 200, "texto": "{\"created\":\"2026-12-06T23:38:10.187Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

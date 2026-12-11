@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22SHOUTING%20THE%20ODDS%22%20AND%20artist%3A%22JK%20FLESH%5C/MONRELLA%22", "estado": 200, "texto": "{\"created\":\"2026-12-05T17:56:07.639Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22The%20Wind-up%20Birds%22%20album%3A%22The%20Ghosts%20at%20the%20Show%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

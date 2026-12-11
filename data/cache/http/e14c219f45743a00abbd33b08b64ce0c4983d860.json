@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Heir%22%20AND%20artist%3A%22The%20Gift%20Is%20A%20Curse%22", "estado": 200, "texto": "{\"created\":\"2026-12-07T00:05:50.501Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

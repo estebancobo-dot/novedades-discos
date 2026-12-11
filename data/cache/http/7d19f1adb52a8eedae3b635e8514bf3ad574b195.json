@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Joe%20Louis%20Walker%22%20album%3A%22Cold%20is%20the%20Night%3A%20Reimagined%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

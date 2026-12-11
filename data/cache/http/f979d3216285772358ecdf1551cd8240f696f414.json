@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Michael%20Nau%22%20album%3A%22Wooden%20Bouncy%20Ball%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

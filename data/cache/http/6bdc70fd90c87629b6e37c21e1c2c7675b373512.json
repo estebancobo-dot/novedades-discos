@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Life%2C%20Death%20Dennis%20Hopper%22%20AND%20artist%3A%22The%20Waterboys%22", "estado": 200, "texto": "{\"created\":\"2026-12-06T22:30:51.098Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

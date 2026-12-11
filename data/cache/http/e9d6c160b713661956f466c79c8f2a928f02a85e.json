@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Tas%20Cru%22%20album%3A%22Might%20Give%20Out%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

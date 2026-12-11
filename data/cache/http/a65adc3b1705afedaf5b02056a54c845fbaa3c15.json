@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22True%20North%22%20album%3A%22Either%20Way%2C%20the%20Sun%27s%20Exploding%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

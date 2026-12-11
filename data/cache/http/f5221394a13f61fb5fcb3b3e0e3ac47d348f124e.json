@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Tim%20Gartland%22%20album%3A%22Right%20Amount%20of%20Funky%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22ALEX%22%20album%3A%22NOW%20YOU%20KNOW%20MY%20PAIN%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

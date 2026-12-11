@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Add%20Nothing%22%20album%3A%22Love%20songs%20will%20slowly%20kill%20you%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

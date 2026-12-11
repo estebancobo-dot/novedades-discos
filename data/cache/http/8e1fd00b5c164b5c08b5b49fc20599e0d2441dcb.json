@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Maxime%20Denuc%22%20album%3A%22M%C3%A9t%C3%A9ors%20%28Bande%20Originale%20du%20Film%29%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

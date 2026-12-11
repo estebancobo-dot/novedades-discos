@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Red%20Birds%22%20album%3A%22Things%20We%20Thought%20We%20Were%20Done%20With%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Bucket%22%20album%3A%22R.I.P%20MY%20HEART%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

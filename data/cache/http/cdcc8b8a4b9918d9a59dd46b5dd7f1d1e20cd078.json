@@ -1,0 +1,1 @@
+{"url": "https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=labels&languages=en&ids=Q235858", "estado": 200, "texto": "{\"entities\":{\"Q235858\":{\"type\":\"item\",\"id\":\"Q235858\",\"labels\":{\"en\":{\"language\":\"en\",\"value\":\"traditional folk music\"}}}},\"success\":1}"}

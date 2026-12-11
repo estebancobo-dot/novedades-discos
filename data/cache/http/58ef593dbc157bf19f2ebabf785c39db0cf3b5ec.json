@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Taylor%20McCall%22%20album%3A%22Glory%20To%20Glory%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

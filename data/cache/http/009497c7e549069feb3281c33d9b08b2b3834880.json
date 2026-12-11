@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Jeremy%20Tuplin%22%20album%3A%22Planet%20Heaven%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

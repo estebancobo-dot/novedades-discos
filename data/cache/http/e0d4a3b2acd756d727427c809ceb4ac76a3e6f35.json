@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Radioactive%22%20album%3A%22Truman%20Lake%20Opry%20Swamp%20Stomp%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

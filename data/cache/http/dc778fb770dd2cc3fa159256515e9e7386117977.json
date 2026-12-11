@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Indie%20Anthony%22%20album%3A%22I%20Killed%20Anthony%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

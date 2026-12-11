@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Consecration%20Of%20Nocturnal%20Entities%22%20AND%20artist%3A%22Wampyric%20Rites%22", "estado": 200, "texto": "{\"created\":\"2026-12-06T06:44:34.597Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

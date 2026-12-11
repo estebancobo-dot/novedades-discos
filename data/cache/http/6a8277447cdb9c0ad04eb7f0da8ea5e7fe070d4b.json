@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Addicted%20to%20Violence%22%20AND%20artist%3A%22broadway%22", "estado": 200, "texto": "{\"created\":\"2026-12-07T00:28:53.634Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

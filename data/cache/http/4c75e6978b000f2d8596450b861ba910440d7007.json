@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22lots%20of%20hands%22%20album%3A%22mistake%20%28deluxe%20edition%29%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

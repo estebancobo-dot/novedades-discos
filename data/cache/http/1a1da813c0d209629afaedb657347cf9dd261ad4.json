@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Closed%20Mouth%22%20album%3A%22That%27s%20The%20Way%20It%20Goes%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

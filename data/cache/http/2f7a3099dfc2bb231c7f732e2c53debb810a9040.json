@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22The%20Troggs%22%20album%3A%22Black%20Bottom%20%281982%20Version%29%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

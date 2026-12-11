@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Yonder%20Mountain%20String%20Band%22%20album%3A%22Good%20as%20True%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

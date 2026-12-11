@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22The%20Shadow%20And%20The%20Wind%5C%3A%201973%5C-74%22%20AND%20artist%3A%22URIAH%20HEEP%22", "estado": 200, "texto": "{\"created\":\"2026-12-06T23:38:54.004Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

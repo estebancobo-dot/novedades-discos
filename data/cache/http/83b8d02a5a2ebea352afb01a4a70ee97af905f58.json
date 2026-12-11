@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22I%20Was%20a%20King%22%20album%3A%22Until%20the%20End%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

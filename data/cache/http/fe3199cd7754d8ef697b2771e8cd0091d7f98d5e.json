@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22No%20One%20Gets%20Out%20Alive%20%5C%28Deluxe%5C%29%22%20AND%20artist%3A%22rose%22", "estado": 200, "texto": "{\"created\":\"2026-12-07T02:37:10.026Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

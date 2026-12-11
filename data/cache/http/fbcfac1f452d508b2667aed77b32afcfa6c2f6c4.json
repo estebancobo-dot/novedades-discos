@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Terrace%20Martin%20%26%20Marcus%20Gilmore%22%20album%3A%22PURPOSE%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

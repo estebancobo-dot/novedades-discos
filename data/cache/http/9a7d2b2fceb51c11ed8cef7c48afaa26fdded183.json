@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Kris%20Delmhorst%22%20album%3A%22Ghosts%20in%20the%20Garden%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

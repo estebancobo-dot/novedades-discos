@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Opus%20Noir%20Vol.1%22%20AND%20artist%3A%22Lord%20of%20the%20Lost%22", "estado": 200, "texto": "{\"created\":\"2026-12-07T00:55:53.071Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

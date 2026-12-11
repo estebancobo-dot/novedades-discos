@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Bobby%20Bazini%22%20album%3A%22Seul%20au%20cin%C3%A9ma%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

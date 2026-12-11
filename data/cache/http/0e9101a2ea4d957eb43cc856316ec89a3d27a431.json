@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Dry%20Wedding%22%20album%3A%22The%20Back%20Of%20Beyond%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

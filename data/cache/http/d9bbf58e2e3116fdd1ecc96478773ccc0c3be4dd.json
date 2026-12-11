@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Art%20d%E2%80%99Ecco%22%20album%3A%22Serene%20Demon%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

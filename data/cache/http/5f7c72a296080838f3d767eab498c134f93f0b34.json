@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group?fmt=json&limit=100&offset=0&query=firstreleasedate%3A%5B2027-06-01%20TO%202027-06-04%5D%20AND%20%28primarytype%3Aalbum%29%20AND%20NOT%20firstreleasedate%3A%5B1000-01-01%20TO%202027-05-31%5D", "estado": 200, "texto": "{\"created\":\"2026-12-06T21:58:33.113Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

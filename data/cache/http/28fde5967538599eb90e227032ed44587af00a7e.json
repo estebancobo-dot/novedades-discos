@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Jake%20Blount%20%26%20Friends%22%20album%3A%22Single-Footing%20Horse%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

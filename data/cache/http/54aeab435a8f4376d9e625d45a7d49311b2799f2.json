@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Couple%5C%28t%5C%29s%22%20AND%20artist%3A%22happiers%22", "estado": 200, "texto": "{\"created\":\"2026-12-06T23:24:30.787Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

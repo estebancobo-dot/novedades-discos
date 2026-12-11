@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22e%3Alect%22%20album%3A%22Forgotten%20Future%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

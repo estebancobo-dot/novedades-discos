@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Empty%20Parking%20Lot%22%20album%3A%22silly%20songs%20for%20a%20silly%20girl%20%28the%20final%20version%29%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

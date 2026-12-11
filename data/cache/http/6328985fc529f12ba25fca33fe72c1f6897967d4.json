@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22The%20Wombats%22%20album%3A%22Oh%21%20The%20Ocean%20%28Extended%20Version%29%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

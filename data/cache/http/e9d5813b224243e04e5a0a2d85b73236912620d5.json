@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Banks%20Arcade%22%20album%3A%22SECOND%20PLACE%20SUPERSTAR%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

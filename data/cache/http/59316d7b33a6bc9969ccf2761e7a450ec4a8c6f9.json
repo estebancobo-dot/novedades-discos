@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Christer%20Both%C3%A9n%20/%20Oren%20Ambarchi%20/%20Johan%20Berthling%20/%20Andreas%20Werliin%22%20album%3A%22Serpentine%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

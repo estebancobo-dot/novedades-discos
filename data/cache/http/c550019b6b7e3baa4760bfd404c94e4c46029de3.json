@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Considered%20Dead%20%5C/%20Erosion%20Of%20Sanity%22%20AND%20artist%3A%22GORGUTS%22", "estado": 200, "texto": "{\"created\":\"2026-12-06T23:46:28.898Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

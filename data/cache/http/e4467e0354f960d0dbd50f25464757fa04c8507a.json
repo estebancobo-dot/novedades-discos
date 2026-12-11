@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Asian%20Glow%22%20album%3A%2201101100%2001101001%2001110110%2001100101%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%2220%20Years%20Of%20Finger%20Finger%20Death%20Punch%20%5C-%20Best%20Of%20Volume%202%22%20AND%20artist%3A%22Five%20Finger%20Death%20Punch%22", "estado": 200, "texto": "{\"created\":\"2026-12-07T00:45:23.694Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

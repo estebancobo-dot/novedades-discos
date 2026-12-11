@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Chuck%20Roth%22%20album%3A%22Tomaten%20auf%20den%20Augen%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

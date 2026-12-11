@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Johnny%20Orlando%22%20album%3A%22Songs%20for%20Young%20Lovers%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

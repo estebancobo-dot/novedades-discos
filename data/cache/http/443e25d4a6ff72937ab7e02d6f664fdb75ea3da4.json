@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Between%20The%20Lightning%20and%20The%20Thunder%22%20AND%20artist%3A%22Mighty%20Joe%20Castro%20and%20The%20Gravamen%22", "estado": 200, "texto": "{\"created\":\"2026-12-06T22:17:21.672Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

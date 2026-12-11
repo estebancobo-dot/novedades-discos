@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Heart%20%5C%26%20Horizon%22%20AND%20artist%3A%22sunshapes%22", "estado": 200, "texto": "{\"created\":\"2026-12-06T23:10:18.260Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

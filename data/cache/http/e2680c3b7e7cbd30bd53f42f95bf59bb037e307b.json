@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Graham%20Hunt%22%20album%3A%22Timeless%20World%20Forever%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

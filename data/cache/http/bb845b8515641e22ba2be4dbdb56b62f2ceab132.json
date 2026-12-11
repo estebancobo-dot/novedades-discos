@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Mike%20Tramp%22%20album%3A%22Songs%20of%20While%20Lion%20Vol%203%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

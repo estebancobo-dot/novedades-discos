@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Open%20String%20Department%22%20album%3A%22We%20Can%20Be%20Anyone%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Henri%20Herbert%22%20album%3A%22Get%20It%20While%20It%E2%80%99s%20Hot%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

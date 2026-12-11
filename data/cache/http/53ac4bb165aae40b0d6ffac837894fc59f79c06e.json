@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Teddy%20Long%22%20album%3A%22Head%20For%20the%20Hills%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

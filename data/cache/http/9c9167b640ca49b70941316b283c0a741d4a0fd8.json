@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Jimi%20Jamison%22%20album%3A%221998%20Live%20Hits%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

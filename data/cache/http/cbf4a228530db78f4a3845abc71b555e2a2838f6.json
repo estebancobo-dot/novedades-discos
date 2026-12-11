@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22The%20Bobby%20Parker%20Band%22%20album%3A%22New%20George%E2%80%99s%20San%20Rafael%201993%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

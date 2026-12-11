@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Hoxe%20e%20o%20resto%20do%20mundo%20%5C%28Banda%20Sonora%20Original%5C%29%22%20AND%20artist%3A%22fontan%22", "estado": 200, "texto": "{\"created\":\"2026-12-07T02:36:11.718Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

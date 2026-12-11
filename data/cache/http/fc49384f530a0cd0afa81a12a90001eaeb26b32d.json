@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Ivan%20the%20Tolerable%20%26%20Hawksmoor%22%20album%3A%22Atoms%20in%20the%20Void%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

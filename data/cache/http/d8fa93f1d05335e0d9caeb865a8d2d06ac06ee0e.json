@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Do%20Da%20Doo%22%20AND%20artist%3A%22Plastikman%22", "estado": 200, "texto": "{\"created\":\"2026-12-06T06:33:21.388Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

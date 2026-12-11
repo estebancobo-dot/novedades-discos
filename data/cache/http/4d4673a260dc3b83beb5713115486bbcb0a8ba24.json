@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Phyllomedusa%22%20album%3A%22Wax%20Boy%20in%20a%20Tree%20%28%D0%9B%D1%8F%D0%B3%D1%83%D1%88%D0%BA%D0%B8%20%D0%92%20%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8%29%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

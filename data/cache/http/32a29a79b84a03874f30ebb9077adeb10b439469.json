@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Little%20Grandad%22%20album%3A%22Speak%20Softly%2C%20Son%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

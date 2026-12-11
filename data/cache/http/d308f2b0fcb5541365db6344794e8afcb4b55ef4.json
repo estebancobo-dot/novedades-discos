@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Jackson%20Scribner%22%20album%3A%22Depression%20Kids%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

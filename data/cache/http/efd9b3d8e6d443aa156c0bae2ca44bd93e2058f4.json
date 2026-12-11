@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Running%20Hard%20%E2%80%93%20The%20Albums%201974%5C-76%22%20AND%20artist%3A%22RENAISSANCE%22", "estado": 200, "texto": "{\"created\":\"2026-12-06T23:47:28.317Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22KISS%22%20album%3A%22KISS%20Off%20The%20Soundboard%3A%20Live%20in%20San%20Antonio%20%28December%203%2C%201985%29%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

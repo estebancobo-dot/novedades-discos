@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Greta%20Gaines%22%20album%3A%22Bird%20Before%20Light%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

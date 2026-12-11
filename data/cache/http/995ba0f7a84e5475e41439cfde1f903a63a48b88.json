@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Brigitte%20Fontaine%22%20album%3A%22Pick%20Up%20%3A%20Face%20B%20%28in%C3%A9dits%20%26%20remixes%29%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

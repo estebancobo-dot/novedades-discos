@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22John%20Lees%E2%80%99%20Barclay%20James%20Harvest%22%20album%3A%22Relativity%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

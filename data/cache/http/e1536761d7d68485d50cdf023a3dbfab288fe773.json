@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Hudson%20Mueller%22%20album%3A%22Welcome%20to%20Earth%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

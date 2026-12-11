@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22The%20Pale%20White%22%20album%3A%22The%20Big%20Sad%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

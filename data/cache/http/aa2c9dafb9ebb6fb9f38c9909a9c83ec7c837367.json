@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Mississippi%20MacDonald%22%20album%3A%22Slim%20Pickin%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

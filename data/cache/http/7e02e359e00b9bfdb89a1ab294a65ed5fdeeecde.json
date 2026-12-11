@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Carlos%20Johnson%20and%20Hideaki%20Tanaka%22%20album%3A%22Blues%20%E2%80%93%20It%E2%80%99s%20Powerful%20Stuff%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

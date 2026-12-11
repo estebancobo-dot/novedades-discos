@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Whispers%20Of%20Granite%22%20album%3A%22Liquid%20Stone%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

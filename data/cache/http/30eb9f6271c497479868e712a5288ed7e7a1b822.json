@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Hell%20In%20The%20Club%22%20album%3A%22Joker%20In%20The%20Pack%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

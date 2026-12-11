@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Dead%20Voices%20on%20Air%22%20album%3A%22dadu%3A%20tutu%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

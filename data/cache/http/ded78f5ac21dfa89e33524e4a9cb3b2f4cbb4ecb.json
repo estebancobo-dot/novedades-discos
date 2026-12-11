@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Frank%20Foster%22%20album%3A%22Tuffer%20Than%20The%20Rest%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

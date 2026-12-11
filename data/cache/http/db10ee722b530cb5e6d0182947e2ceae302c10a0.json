@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Mark%20Fry%22%20album%3A%22Not%20On%20The%20Radar%20%28The%20Demos%29%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

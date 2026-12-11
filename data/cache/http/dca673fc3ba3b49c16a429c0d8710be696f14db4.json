@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Drink%20Ring%20Jesus%22%20AND%20artist%3A%22Reissue%5C%3A%20Stephen%20Simmons%22", "estado": 200, "texto": "{\"created\":\"2026-12-06T22:37:26.500Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

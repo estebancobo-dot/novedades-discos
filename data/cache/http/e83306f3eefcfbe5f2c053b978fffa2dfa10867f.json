@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22The%207th%20Guild%22%20album%3A%22Triumviro%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

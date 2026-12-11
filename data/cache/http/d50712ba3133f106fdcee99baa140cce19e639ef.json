@@ -1,0 +1,1 @@
+{"url": "https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=labels&languages=en&ids=Q483352", "estado": 200, "texto": "{\"entities\":{\"Q483352\":{\"type\":\"item\",\"id\":\"Q483352\",\"labels\":{\"en\":{\"language\":\"en\",\"value\":\"thrash metal\"}}}},\"success\":1}"}

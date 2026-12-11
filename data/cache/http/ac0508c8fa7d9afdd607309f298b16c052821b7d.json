@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22It%27s%20A%20Good%20Life%20If%20You%20Don%27t%20Weaken%20%5C%28Original%20Cast%20Recording%5C%29%22%20AND%20artist%3A%22The%20Tragically%20Hip%22", "estado": 200, "texto": "{\"created\":\"2026-12-06T06:05:04.140Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

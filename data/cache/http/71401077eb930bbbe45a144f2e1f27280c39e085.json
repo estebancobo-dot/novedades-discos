@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22John%20Prine%22%20album%3A%22Live%20at%20Old%20Town%20School%20of%20Folk%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22All%20The%20Hits%20Plus%20More%22%20AND%20artist%3A%22Bucks%20Fizz%22", "estado": 200, "texto": "{\"created\":\"2026-12-07T02:17:45.287Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

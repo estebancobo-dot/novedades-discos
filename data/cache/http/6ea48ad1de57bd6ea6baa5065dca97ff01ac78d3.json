@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Leon%20Majcen%22%20album%3A%22Makin%E2%80%99%20a%20Livin%E2%80%99%20%28Not%20A%20Killin%E2%80%99%29%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

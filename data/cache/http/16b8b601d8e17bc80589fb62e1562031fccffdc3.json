@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Ed%20Dupas%22%20album%3A%22Codename%20California%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

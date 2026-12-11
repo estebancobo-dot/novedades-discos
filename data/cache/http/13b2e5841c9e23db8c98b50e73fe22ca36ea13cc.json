@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Ruben%20%E2%80%9CEl%20Gato%20Negro%E2%80%9D%20Ramos%22%20album%3A%22Los%20D%C3%ADas%20de%20Calor%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

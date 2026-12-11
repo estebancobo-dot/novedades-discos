@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Tip%20Jar%22%20album%3A%22Road%20of%20No%20Return%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

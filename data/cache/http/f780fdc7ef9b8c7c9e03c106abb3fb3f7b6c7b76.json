@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Will%20Stratton%22%20album%3A%22Points%20of%20Origin%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

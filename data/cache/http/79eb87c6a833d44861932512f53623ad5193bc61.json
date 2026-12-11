@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Summer%20Dean%22%20album%3A%22A%20Star%20Is%20Born%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

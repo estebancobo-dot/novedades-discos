@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Vincent%20Cross%22%20album%3A%22A%20Place%20Where%20Songs%20Come%20To%20Live%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

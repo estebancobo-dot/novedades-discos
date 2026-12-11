@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Pink%20Floyd%22%20album%3A%22Pink%20Floyd%20at%20Pompeii%20-%20MCMLXXII%20%282025%20Mix%29%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

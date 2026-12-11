@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Yes%22%20album%3A%22Live%20at%20Roosevelt%20Stadium%2C%20Jersey%20City%2C%2017%20June%201976%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

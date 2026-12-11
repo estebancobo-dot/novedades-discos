@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Frog%22%20album%3A%22Kind%20of%20Blah%20%28Kinda%20Bloated%29%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

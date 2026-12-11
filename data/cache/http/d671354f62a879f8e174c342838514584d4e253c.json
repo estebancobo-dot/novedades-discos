@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22My%20Brutal%20Life%20%5C-%20The%20Ambient%20Mixes%22%20AND%20artist%3A%22The%20Black%20Dog%22", "estado": 200, "texto": "{\"created\":\"2026-12-07T02:53:25.737Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

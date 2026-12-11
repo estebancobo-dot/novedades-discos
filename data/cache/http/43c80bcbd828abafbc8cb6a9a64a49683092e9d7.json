@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Colby%20Acuff%22%20album%3A%22Enjoy%20the%20Ride%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Buck%20Owens%20%26%20His%20Buckaroos%22%20album%3A%22Adios%2C%20Farewell%2C%20Goodbye%2C%20Good%20Luck%2C%20So%20Long%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

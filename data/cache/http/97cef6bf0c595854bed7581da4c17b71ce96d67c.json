@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22B%C3%BChlmann%2C%20Roland%22%20album%3A%22Igneus%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

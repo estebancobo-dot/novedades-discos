@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Ariane%20Roy%22%20album%3A%22Dogue%20de%20Luxe%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

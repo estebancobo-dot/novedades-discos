@@ -1,0 +1,1 @@
+{"url": "https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=labels&languages=en&ids=Q4965901", "estado": 200, "texto": "{\"entities\":{\"Q4965901\":{\"type\":\"item\",\"id\":\"Q4965901\",\"labels\":{\"en\":{\"language\":\"en\",\"value\":\"Jersey club\"}}}},\"success\":1}"}

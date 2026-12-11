@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22The%20Tasty%20Kings%22%20album%3A%22The%20Kindness%20of%20Numbers%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

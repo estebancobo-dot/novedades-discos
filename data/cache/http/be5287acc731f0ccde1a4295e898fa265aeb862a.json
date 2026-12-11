@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Todd%20Snider%22%20album%3A%22High%2C%20Lonesome%20And%20Then%20Some%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Christmas%20at%20the%20Chalet%22%20AND%20artist%3A%22Wham%5C%21%22", "estado": 200, "texto": "{\"created\":\"2026-12-06T05:59:10.379Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Super%20Sometimes%22%20album%3A%22From%20Then%20%26%20Now%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

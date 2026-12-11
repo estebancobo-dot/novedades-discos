@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Tartine%20de%20Clous%22%20album%3A%22Compter%20Les%20Dents%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

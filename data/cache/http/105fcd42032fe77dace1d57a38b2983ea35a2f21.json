@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Michael%20Sweet%22%20album%3A%22Moonbeams%20and%20Midnight%20Dreams%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

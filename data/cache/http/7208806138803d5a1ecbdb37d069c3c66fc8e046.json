@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Marla%20Mase%22%20album%3A%22Infinite%20They%20Went%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

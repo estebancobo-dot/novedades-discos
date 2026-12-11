@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Howl%20for%20More%22%20AND%20artist%3A%22Antony%20Hurley%22", "estado": 200, "texto": "{\"created\":\"2026-12-06T22:05:48.843Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

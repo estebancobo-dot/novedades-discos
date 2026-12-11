@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Live%20at%20Bush%20Hall%20%5C%28Acoustic%5C%29%22%20AND%20artist%3A%22Esoterica%22", "estado": 200, "texto": "{\"created\":\"2026-12-06T06:48:02.518Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

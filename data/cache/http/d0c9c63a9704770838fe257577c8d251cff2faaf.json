@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Velours%20Velours%22%20album%3A%22Seul%20%C3%A0%20la%20Salle%20Claude-L%C3%A9veill%C3%A9e%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

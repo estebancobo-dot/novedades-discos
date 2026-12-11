@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22La%20meilleure%20fa%C3%A7on%2C%20c%27est%20par%20accident%22%20AND%20artist%3A%22Hubert%20Lenoir%22", "estado": 200, "texto": "{\"created\":\"2026-12-07T05:18:14.524Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

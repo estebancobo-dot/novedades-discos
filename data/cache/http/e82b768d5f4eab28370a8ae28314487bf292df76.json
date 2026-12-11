@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Chris%20Eckman%22%20album%3A%22The%20Land%20We%20Knew%20the%20Best%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

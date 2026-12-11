@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Songs%20That%20Glow%20in%20the%20Dark%20%5C~%20Johnny%20Hollow%20Essentials%22%20AND%20artist%3A%22hollow%22", "estado": 200, "texto": "{\"created\":\"2026-12-06T06:11:33.293Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

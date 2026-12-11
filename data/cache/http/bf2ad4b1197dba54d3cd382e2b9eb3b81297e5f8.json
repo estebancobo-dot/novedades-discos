@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Helicon%22%20album%3A%22Atmospheric%20Post-Rock%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

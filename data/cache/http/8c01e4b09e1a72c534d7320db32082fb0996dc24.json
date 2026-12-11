@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Shinyribs%22%20album%3A%22Leaving%20Time%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

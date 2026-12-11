@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Sergeant%20Thunderhoof%22%20album%3A%22Hot%20Hits%2C%20Heavy%20Hooves%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

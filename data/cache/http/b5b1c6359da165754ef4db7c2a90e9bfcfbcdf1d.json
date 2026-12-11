@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Rick%20Faris%22%20album%3A%22Life%E2%80%99s%20Parade%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

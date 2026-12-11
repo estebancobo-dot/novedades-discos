@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Lone%20Assembly%22%20album%3A%22Knots%208%20Chains%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

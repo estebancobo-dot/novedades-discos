@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Bad%20Temper%20Joe%22%20album%3A%22The%20Acoustic%20Blues%20Guitar%20Revue%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

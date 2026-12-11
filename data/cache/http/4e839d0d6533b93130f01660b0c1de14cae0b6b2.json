@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Opening%20Wounds%20Of%20The%20Shocking%20Truth%22%20AND%20artist%3A%22Le%C3%A6ther%20Strip%22", "estado": 200, "texto": "{\"created\":\"2026-12-05T18:20:15.132Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

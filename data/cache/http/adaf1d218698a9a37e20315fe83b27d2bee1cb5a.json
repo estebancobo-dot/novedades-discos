@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Obychno%20Odyn%22%20album%3A%22%D0%90%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D1%8F%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

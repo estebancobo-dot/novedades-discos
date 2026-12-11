@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Little%20Feat%22%20album%3A%22Strike%20Up%20the%20Band%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

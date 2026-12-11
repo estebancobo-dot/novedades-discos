@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Jim%20Lauderdale%22%20album%3A%22Country%20Super%20Hits%20Volume%202%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

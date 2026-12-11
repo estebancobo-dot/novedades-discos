@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Carlos%20Ni%C3%B1o%22%20album%3A%22Springrain%20Flight%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

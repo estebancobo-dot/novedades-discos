@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Kid%20Ramos%22%20album%3A%22Strange%20Things%20Happening%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

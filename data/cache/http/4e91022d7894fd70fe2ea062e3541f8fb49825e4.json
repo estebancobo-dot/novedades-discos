@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Now%20and%20Forever%5C%3A%20The%20Ballads%22%20AND%20artist%3A%22Richard%20Marx%22", "estado": 200, "texto": "{\"created\":\"2026-12-06T06:19:32.947Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

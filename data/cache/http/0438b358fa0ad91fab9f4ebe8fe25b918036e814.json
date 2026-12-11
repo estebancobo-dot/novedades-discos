@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Allman%20Brown%22%20album%3A%22Sooner%20Rather%20Than%20Later%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

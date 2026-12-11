@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Ronnie%20D%27Addario%22%20album%3A%22Written%20By%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

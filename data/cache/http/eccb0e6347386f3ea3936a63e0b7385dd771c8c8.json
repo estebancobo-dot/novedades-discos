@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Jule%20Bangers%20%5C%28det%20gr%C3%A5%20album%5C%29%22%20AND%20artist%3A%22Huis%22", "estado": 200, "texto": "{\"created\":\"2026-12-06T06:04:53.948Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

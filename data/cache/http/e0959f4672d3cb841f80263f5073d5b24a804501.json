@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Jah%20Wobble%20%26%20Jon%20Klein%22%20album%3A%22Automated%20Paradise%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

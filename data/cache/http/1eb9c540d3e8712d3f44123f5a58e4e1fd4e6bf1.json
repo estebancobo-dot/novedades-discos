@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Ambush%22%20album%3A%22Evil%20in%20All%20Dimensions%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

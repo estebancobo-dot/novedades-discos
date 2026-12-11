@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22St%C3%A4rker%22%20album%3A%22Spectral%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

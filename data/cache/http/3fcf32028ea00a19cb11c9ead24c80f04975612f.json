@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Regal%20Cheer%22%20album%3A%22Quite%20Good%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

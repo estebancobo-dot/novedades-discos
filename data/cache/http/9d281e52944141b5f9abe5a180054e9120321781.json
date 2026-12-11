@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22La%20Torture%20des%20T%C3%A9n%C3%A8bres%22%20album%3A%22Episode%20VII%20-%20Revenge%20of%20Unfailing%20Valor%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

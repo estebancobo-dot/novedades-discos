@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22jason%20calhoun%20%2B%20foresteppe%22%20album%3A%22a%20four%20part%20cure%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Bj%C3%B8rn%20Riis%22%20album%3A%22Fimbulvinter%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

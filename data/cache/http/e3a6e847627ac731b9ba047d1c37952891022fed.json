@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22%D7%90%D7%9E%D7%A0%D7%99%D7%9D%20%D7%A9%D7%95%D7%A0%D7%99%D7%9D%22%20album%3A%22IMAGINE%20%D7%A4%D7%A1%D7%98%D7%99%D7%92%D7%9C%20-%20%D7%A9%D7%99%D7%A8%D7%99%20%D7%94%D7%AA%D7%97%D7%A8%D7%95%D7%AA%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

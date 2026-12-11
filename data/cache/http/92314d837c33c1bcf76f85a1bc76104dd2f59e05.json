@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Osmium%20Gate%22%20album%3A%22Cannibal%20Universe%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Al%20Basile%22%20album%3A%22Blues%20In%20Hand%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

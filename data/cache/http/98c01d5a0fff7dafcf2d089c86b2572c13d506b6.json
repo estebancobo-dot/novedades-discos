@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Danny%20Malone%22%20album%3A%22Flowers%20Pt.1%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

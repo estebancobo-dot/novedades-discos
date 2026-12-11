@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Mike%20Dangeroux%22%20album%3A%2215%20Shades%20of%20Blue%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

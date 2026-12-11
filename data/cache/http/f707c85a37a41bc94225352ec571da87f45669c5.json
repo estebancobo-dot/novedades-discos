@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22John%20Calvin%22%20album%3A%22Greener%20Fields%20And%20Fairer%20Seas%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

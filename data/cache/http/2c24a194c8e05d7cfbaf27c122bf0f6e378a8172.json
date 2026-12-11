@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Buck%20Jam%20Tonic%20feat.%20John%20Zorn%2C%20Bill%20Laswell%2CTatsuya%20Nakamura%22%20album%3A%22Buck%20Jam%20Tonic%20-%20Tokyo%20mixed%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

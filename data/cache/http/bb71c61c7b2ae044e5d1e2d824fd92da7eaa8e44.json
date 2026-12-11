@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Darrere%20Els%20Horts%20%5C/%20Behind%20The%20Orchard%22%20AND%20artist%3A%22orriols%22", "estado": 200, "texto": "{\"created\":\"2026-12-06T22:27:44.708Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

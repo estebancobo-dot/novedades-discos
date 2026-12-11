@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Jonathan%20Something%22%20album%3A%22One%20More%20Lonesome%20Cowboy%20Song%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

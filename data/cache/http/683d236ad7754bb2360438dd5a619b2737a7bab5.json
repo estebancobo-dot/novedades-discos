@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Doug%20Kolmar%22%20album%3A%22We%E2%80%99ll%20Be%20Fine%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

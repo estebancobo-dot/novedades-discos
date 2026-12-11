@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Foot%20Ox%22%20album%3A%22A%20Lighthouse%20With%20Silver%20Dog%20Eyes%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

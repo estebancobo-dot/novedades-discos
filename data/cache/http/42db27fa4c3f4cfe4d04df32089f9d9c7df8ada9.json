@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Nekya%20%5C-%20The%20Necromantic%20Patterns%22%20AND%20artist%3A%22Acherontas%22", "estado": 200, "texto": "{\"created\":\"2026-12-07T00:15:50.945Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

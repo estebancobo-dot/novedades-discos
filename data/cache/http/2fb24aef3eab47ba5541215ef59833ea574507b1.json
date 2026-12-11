@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22The%20Sherlocks%22%20album%3A%22Everything%20Must%20Make%20Sense%21%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

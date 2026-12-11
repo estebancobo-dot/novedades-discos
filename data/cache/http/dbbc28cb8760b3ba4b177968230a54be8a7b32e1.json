@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22A%20New%20York%20Lie%22%20AND%20artist%3A%22Rene%20Lopez%22", "estado": 200, "texto": "{\"created\":\"2026-12-06T23:08:45.929Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

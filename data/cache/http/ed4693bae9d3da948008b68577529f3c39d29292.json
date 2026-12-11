@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Couple%5C%28t%5C%29s%22%20AND%20artist%3A%22Couldn%E2%80%99t%20Be%20Happiers%22", "estado": 200, "texto": "{\"created\":\"2026-12-06T23:23:50.475Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

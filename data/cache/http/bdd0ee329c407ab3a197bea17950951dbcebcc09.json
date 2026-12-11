@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22why%20does%20pain%20feel%20so%20good%20right%20now%5C%3F%22%20AND%20artist%3A%22Phyllomedusa%22", "estado": 200, "texto": "{\"created\":\"2026-12-07T05:09:09.583Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

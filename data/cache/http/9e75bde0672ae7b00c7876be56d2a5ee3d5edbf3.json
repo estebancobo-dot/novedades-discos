@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Most%20of%20my%20Problems%20are%20all%20in%20my%20Head%22%20AND%20artist%3A%22curious%22", "estado": 200, "texto": "{\"created\":\"2026-12-06T22:04:37.248Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

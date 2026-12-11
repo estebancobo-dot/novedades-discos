@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22mclusky%22%20album%3A%22the%20world%20is%20still%20here%20and%20so%20are%20we%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

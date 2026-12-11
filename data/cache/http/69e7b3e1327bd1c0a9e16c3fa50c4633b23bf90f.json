@@ -1,0 +1,1 @@
+{"url": "https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=labels&languages=en&ids=Q2551540", "estado": 200, "texto": "{\"entities\":{\"Q2551540\":{\"type\":\"item\",\"id\":\"Q2551540\",\"labels\":{\"en\":{\"language\":\"en\",\"value\":\"punk blues\"}}}},\"success\":1}"}

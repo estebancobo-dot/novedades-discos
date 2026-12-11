@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Poor%20Creature%22%20album%3A%22All%20Smiles%20Tonight%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

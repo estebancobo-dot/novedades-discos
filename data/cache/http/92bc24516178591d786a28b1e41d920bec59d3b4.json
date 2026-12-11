@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Asia%22%20album%3A%22Live%20at%20Amagasaki-shi%20Sougou%2C%20Amagasaki%2C%20Japan%2C%2024%20September%201990%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

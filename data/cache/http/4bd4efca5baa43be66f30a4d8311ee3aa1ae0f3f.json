@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Man%20with%20a%20Mission%22%20album%3A%22The%20Circus%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

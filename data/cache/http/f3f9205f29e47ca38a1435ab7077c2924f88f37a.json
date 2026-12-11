@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%2284%20Tigers%22%20album%3A%22Nothing%20Ends%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

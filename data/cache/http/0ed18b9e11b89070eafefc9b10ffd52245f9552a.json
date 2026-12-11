@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Artificial%20Idiot%22%20AND%20artist%3A%22Zombie%E2%80%99ites%22", "estado": 200, "texto": "{\"created\":\"2026-12-06T03:51:09.997Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

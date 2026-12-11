@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Moonshroom%22%20album%3A%22Take%20A%20Trip%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

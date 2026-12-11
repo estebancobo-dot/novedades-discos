@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22ATOMIC%20ROOSTER%22%20album%3A%22Friday%20The%2013th%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

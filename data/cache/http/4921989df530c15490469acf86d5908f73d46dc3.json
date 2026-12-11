@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Happiness%2C%20Delays%20%5C%26%20Drum%20Machines%22%20AND%20artist%3A%22bug%22", "estado": 200, "texto": "{\"created\":\"2026-12-06T06:25:09.578Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

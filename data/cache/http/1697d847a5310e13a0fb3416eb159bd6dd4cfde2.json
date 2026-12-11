@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22John%20Mailander%27s%20Forecast%22%20album%3A%22Let%20The%20World%20In%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

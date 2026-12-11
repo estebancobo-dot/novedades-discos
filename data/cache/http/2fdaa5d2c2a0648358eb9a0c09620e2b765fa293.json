@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22The%20Reds%2C%20Pinks%20%26%20Purples%22%20album%3A%22The%20Past%20Is%20a%20Garden%20I%20Never%20Fed%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

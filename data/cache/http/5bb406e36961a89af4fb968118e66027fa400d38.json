@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Paul%20Weller%20%26%20Band%22%20album%3A%22In%20the%20Shadow%20of%20the%20Sun%20%28Live%20%26%20Very%20Direct%29%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

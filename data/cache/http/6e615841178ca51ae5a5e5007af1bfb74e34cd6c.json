@@ -1,0 +1,1 @@
+{"url": "https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=labels&languages=en&ids=Q1973965", "estado": 200, "texto": "{\"entities\":{\"Q1973965\":{\"type\":\"item\",\"id\":\"Q1973965\",\"labels\":{\"en\":{\"language\":\"en\",\"value\":\"Dutch hip hop\"}}}},\"success\":1}"}

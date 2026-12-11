@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Emma%20Swift%22%20album%3A%22The%20Resurrection%20Game%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

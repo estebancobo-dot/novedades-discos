@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Walt%20Disco%22%20album%3A%22walt%20disco%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

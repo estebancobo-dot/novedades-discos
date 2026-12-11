@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Mike%20Guiney%22%20album%3A%22The%20Grace%20of%20Eloquence%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Bluegrass%20Love%20Songs%2C%20Volume%201%22%20AND%20artist%3A%22Trish%20Plays%20Bass%22", "estado": 200, "texto": "{\"created\":\"2026-12-06T22:42:46.964Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

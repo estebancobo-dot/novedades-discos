@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Main%20Attraction%22%20AND%20artist%3A%22Rosy%20Nolan%22", "estado": 200, "texto": "{\"created\":\"2026-12-06T22:43:19.966Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

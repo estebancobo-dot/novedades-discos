@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Born%20From%20The%20Black%20Cauldron%22%20AND%20artist%3A%22Dead%20Man%E2%80%99s%20Hill%22", "estado": 200, "texto": "{\"created\":\"2026-12-07T01:26:17.540Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

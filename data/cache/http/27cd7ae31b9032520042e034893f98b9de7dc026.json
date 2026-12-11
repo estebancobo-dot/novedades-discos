@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Johnnie%20Johnson%22%20album%3A%22I%27m%20Just%20Johnnie%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Beach%20Weather%22%20album%3A%22Melt%27d%20%28deluxe%29%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}

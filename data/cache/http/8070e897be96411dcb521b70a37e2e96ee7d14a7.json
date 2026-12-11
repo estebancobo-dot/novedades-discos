@@ -1,0 +1,1 @@
+{"url": "https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=8&query=releasegroup%3A%22Do%20You%20Really%20Want%20To%20Chill%5C%3F%22%20AND%20artist%3A%22Culture%20Club%22", "estado": 200, "texto": "{\"created\":\"2026-12-05T18:08:35.910Z\",\"count\":0,\"offset\":0,\"release-groups\":[]}"}

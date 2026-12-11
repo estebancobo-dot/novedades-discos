@@ -1,0 +1,1 @@
+{"url": "https://api.deezer.com/search/album?limit=10&q=artist%3A%22Mary%20Chapin%20Carpenter%2C%20Julie%20Fowlis%2C%20Karine%20Polwart%22%20album%3A%22Looking%20for%20the%20Thread%22", "estado": 200, "texto": "{\"data\":[],\"total\":0}"}
