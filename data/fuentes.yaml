@@ -1070,7 +1070,7 @@ fuentes:
   patrones:
     - '⟦(?P<url>https://www\.yearendlists\.com/(?P<anio>20\d\d)/[^⟧]+)⟧\n##\n\*\*(?P<artista>[^*\n]+)\*\*\n(?P<titulo>[^\n⟦]+)'
   detalle:
-    max: 400
+    max: 1100            # 11-dic: con 400 las listas de 2019-2022 (~100 cada año) agotaban el tope y 2023 y 2024 se quedaban con 2 listas
     heredar_nombre: true
     texto: {enlaces: true}
     patrones:
