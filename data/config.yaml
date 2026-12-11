@@ -253,7 +253,7 @@ validacion:
   # resuelto). Solo queda diciembre de 2025 en indiepop (2 de 25 discos con reseña) y punk/garage (4 de 18): menos de la
   # mitad de esos discos viene de fuentes con reseñas (11 de 25 solo del radar de MusicBrainz). Excepción temporal, con
   # tarea N0.14 para revisarla tras la próxima recogida semanal; se quita cuando el mes supere el umbral.
-  resenas_mes_excepciones: ["indiepop 2025-12", "punkgarage 2025-12", "synthdark 2025-01"]   # 8-dic: synthdark 2025-01 7 % (6 de 84): el radar por etiqueta trajo los discos de synthwave, pero casi ninguna fuente nuestra los reseña; tarea N0.14/N0.19 (buscar fuentes de reseñas de synthwave)
+  resenas_mes_excepciones: ["indiepop 2025-12", "synthdark 2025-01"]   # 11-dic: punkgarage 2025-12 ya cumple (sin excepción); indiepop 2025-12 10,7 % y synthdark 2025-01 6,9 % siguen por debajo   # 8-dic: synthdark 2025-01 7 % (6 de 84): el radar por etiqueta trajo los discos de synthwave, pero casi ninguna fuente nuestra los reseña; tarea N0.14/N0.19 (buscar fuentes de reseñas de synthwave)
   resenas_mes_espera_dias: 30   # las reseñas tardan semanas: un mes se mide cuando han pasado 30 días desde su fin
   resenas_conocidos_min: 3          # discos con nota de Metacritic (Wikipedia): al menos 3 reseñas…
   resenas_conocidos_min_pct: 90     # …en el 90 % de ellos (4-dic)
