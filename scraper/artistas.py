@@ -32,6 +32,21 @@ from .http import Bloqueado, Navegador, Prohibido, guardar_json
 API_MB = "https://musicbrainz.org/ws/2/"
 
 
+
+def _abrir_con_reintentos(req, intentos: int = 3, timeout: int = 40):
+    """11-dic: ListenBrainz cortaba la conexión (Errno 104) en 18 de unos 100 lotes de la carga del 8-dic y no se
+    reintentaba: se perdían ~1.800 artistas. Reintenta con espera creciente (2, 6 s); un 429 espera más."""
+    ultimo = None
+    for n in range(intentos):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.load(r)
+        except Exception as e:
+            ultimo = e
+            if n < intentos - 1:
+                time.sleep(10 if "429" in str(e) else 2 + 4 * n)
+    raise ultimo
+
 def _leer_json(p: str, defecto):
     if os.path.exists(p):
         with open(p, encoding="utf-8") as f:
@@ -115,10 +130,9 @@ def fama_artistas(config: dict, discos: list[dict], nav: Navegador) -> dict:
         req = urllib.request.Request(cfg.get("url_listenbrainz", "https://api.listenbrainz.org/1/popularity/artist"), data=cuerpo,
                                      headers={"Content-Type": "application/json", "User-Agent": config["identificacion"]["user_agent_musicbrainz"]})
         try:
-            with urllib.request.urlopen(req, timeout=40) as r:
-                for x in json.load(r):
-                    if x.get("artist_mbid"):
-                        fama["lb"][x["artist_mbid"]] = x.get("total_user_count") or 0
+            for x in _abrir_con_reintentos(req):
+                if x.get("artist_mbid"):
+                    fama["lb"][x["artist_mbid"]] = x.get("total_user_count") or 0
         except Exception as e:          # no es imprescindible: se avisa y se sigue
             print(f"  fama: lote {j // lote + 1} de ListenBrainz sin respuesta ({e})")
             if "429" in str(e):
@@ -263,13 +277,12 @@ def main(argv: list[str] | None = None) -> int:
             req = urllib.request.Request(url, data=cuerpo, headers={"Content-Type": "application/json",
                                                                     "User-Agent": config["identificacion"]["user_agent_musicbrainz"]})
             try:
-                with urllib.request.urlopen(req, timeout=40) as r:
-                    for x in json.load(r):
-                        if x.get("total_user_count"):
-                            pop[x["release_group_mbid"]] = {"oyentes": x["total_user_count"], "escuchas": x.get("total_listen_count") or 0}
-                            ok += 1
-                        else:
-                            pop.pop(x["release_group_mbid"], None)
+                for x in _abrir_con_reintentos(req):
+                    if x.get("total_user_count"):
+                        pop[x["release_group_mbid"]] = {"oyentes": x["total_user_count"], "escuchas": x.get("total_listen_count") or 0}
+                        ok += 1
+                    else:
+                        pop.pop(x["release_group_mbid"], None)
             except Exception as e:          # no es imprescindible: se avisa y se sigue con el resto
                 print(f"  popularidad: lote {j // lote + 1} sin respuesta ({e})")
                 if "429" in str(e):
