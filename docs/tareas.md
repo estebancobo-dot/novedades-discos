@@ -48,7 +48,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 
 1. HECHO 11-dic: reintentos de ListenBrainz (3 intentos con espera) y prueba
 2. Registrar HTTP y tamaño cuando una fuente sale vacía y mirar por qué whiskeyriff/glide/blabbermouth dan 0
-3. Regenerar la previa (python -m scraper.web --previa) también en semanal.yml antes de validar
+3. HECHO 11-dic: semanal.yml regenera la previa antes de validar y usa git add -f (sin -f, docs/capturas ignorada hacía fallar el paso con código 1 y la validación web nunca se guardaba)
 4. Repetir la lectura de registros tras la próxima carga (sábado 12-dic 05:23 UTC)
 
 **N0.19** — Completar la auditoría de la carga (docs/auditoria-carga.md): buscar de forma sistemática fuentes de reseñas y calendarios por género (generales, especializadas, agregadores, APIs) y medir la precisión de cada fase con una muestra revisada
