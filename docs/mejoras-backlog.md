@@ -2,7 +2,7 @@
 
 Escrito por `python -m scraper.mejoras` desde `data/mejoras.yaml`. Se aplican una a una; «hecha» exige medida.
 
-**49 mejoras** · hechas 14 · pendientes 26 · del usuario 2 · descartadas 7
+**49 mejoras** · hechas 14 · pendientes 24 · del usuario 2 · descartadas 9
 
 ## recoger
 
@@ -54,7 +54,7 @@ Escrito por `python -m scraper.mejoras` desde `data/mejoras.yaml`. Se aplican un
 - `E11` [pendiente] ListenBrainz: etiquetas/popularidad de grabaciones y artistas (api.listenbrainz.org/1/popularity) (tarea N0.23)
 - `E12` [pendiente] Modelos de audio MAEST / Discogs-EffNet (400 estilos de Discogs) con las muestras de 30 s de Deezer; licencia CC BY-NC-SA 4.0: solo uso no comercial (tarea N0.23)
 - `E13` [usuario] Apple Music API / Spotify Web API (claves gratuitas de desarrollador, las crearía el usuario): géneros y enlaces directos (tarea N0.23)
-- `E14` [pendiente] fanart.tv y TheAudioDB por disco: portadas y fotos de artista (tarea N3.4)
+- `E14` [descartada] fanart.tv y TheAudioDB por disco: portadas y fotos de artista — 11-dic: TheAudioDB (searchalbum por artista y título) devuelve portada para 2 de 40 discos sin portada (5 %); fanart.tv necesita MBID y solo 66 de los 700 sin portada lo tienen
 
 ## criticas
 
@@ -138,7 +138,7 @@ Escrito por `python -m scraper.mejoras` desde `data/mejoras.yaml`. Se aplican un
 **Mejoras**
 
 - `P1` [hecha] Guardar siempre las portadas nuevas (git add -f) — N0.15, 474 portadas
-- `P2` [pendiente] TheAudioDB y fanart.tv como portada de respaldo (tarea N3.4)
+- `P2` [descartada] TheAudioDB y fanart.tv como portada de respaldo — 11-dic: 2 de 40 (5 %) con TheAudioDB; ver E14
 
 ## web
 

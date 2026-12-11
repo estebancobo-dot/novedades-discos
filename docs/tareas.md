@@ -81,7 +81,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 4. c) sentimiento de reseñas frente a notas reales
 5. d) NLI frente a las 479 etiquetas
 6. HECHO 8-dic: TheAudioDB integrado para géneros (14/40)
-7. e) TheAudioDB/fanart.tv para las portadas sin MBID
+7. HECHO 11-dic: e) TheAudioDB/fanart.tv para portadas: descartado con medida (TheAudioDB 2 de 40 = 5 %; fanart.tv solo 66 de 700 con MBID), ver E14
 
 **N0.21** — Evaluar con medidas las alternativas gratuitas de docs/alternativas-por-fase.md, empezando por tres: volcado de MusicBrainz como universo, embeddings (all-MiniLM-L6-v2) para las etiquetas y rapidfuzz para duplicados; adoptar solo las que mejoren la medida
 

@@ -43,7 +43,7 @@ fases:
       - {id: E11, que: "ListenBrainz: etiquetas/popularidad de grabaciones y artistas (api.listenbrainz.org/1/popularity)", estado: pendiente, tarea: N0.23}
       - {id: E12, que: "Modelos de audio MAEST / Discogs-EffNet (400 estilos de Discogs) con las muestras de 30 s de Deezer; licencia CC BY-NC-SA 4.0: solo uso no comercial", estado: pendiente, tarea: N0.23, fuente: "essentia.upf.edu/models.html; huggingface mtg-upf/discogs-maest-5s-pw-129e"}
       - {id: E13, que: "Apple Music API / Spotify Web API (claves gratuitas de desarrollador, las crearía el usuario): géneros y enlaces directos", estado: usuario, tarea: N0.23}
-      - {id: E14, que: "fanart.tv y TheAudioDB por disco: portadas y fotos de artista", estado: pendiente, tarea: N3.4}
+      - {id: E14, que: "fanart.tv y TheAudioDB por disco: portadas y fotos de artista", estado: descartada, medida: "11-dic: TheAudioDB (searchalbum por artista y título) devuelve portada para 2 de 40 discos sin portada (5 %); fanart.tv necesita MBID y solo 66 de los 700 sin portada lo tienen"}
   criticas:
     limites:
       - "Solo discos con artículo propio en Wikipedia (≈1.062 en 2025, 791 en 2026)"
@@ -88,7 +88,7 @@ fases:
       - "428 discos sin MBID sin portada del Cover Art Archive; iTunes apagado; 263 portadas de revistas sin re-alojar"
     mejoras:
       - {id: P1, que: "Guardar siempre las portadas nuevas (git add -f)", estado: hecha, medida: "N0.15, 474 portadas"}
-      - {id: P2, que: "TheAudioDB y fanart.tv como portada de respaldo", estado: pendiente, tarea: N3.4}
+      - {id: P2, que: "TheAudioDB y fanart.tv como portada de respaldo", estado: descartada, medida: "11-dic: 2 de 40 (5 %) con TheAudioDB; ver E14"}
   web:
     limites: ["Rediseño pendiente (N9)", "Tidal: enlace directo en 36 % de los discos"]
     mejoras:
