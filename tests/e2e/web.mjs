@@ -1491,9 +1491,13 @@ async function estable(p, medir) {
   await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 });
   const r = await p.evaluate(() => { const corte = DATOS.fama_cortes[0];
     const ds = [...document.querySelectorAll('[data-seccion="semana"]')][0]?.querySelectorAll('.tarjeta') || [];
-    const primeros = [...ds].slice(0, 12).map(b => POR_ID[b.dataset.id]).filter(Boolean);
-    return { n: primeros.length, conocidos: primeros.filter(d => (d.fama ?? 0) >= corte).length, corte }; });
-  comprobar(r.n >= 8 && r.conocidos / r.n >= 0.6, `portada: ${r.conocidos} de los ${r.n} primeros discos de la semana son conocidos (fama ≥ ${r.corte}); mínimo 60 %`, 'X45');
+    const todos = [...ds].map(b => POR_ID[b.dataset.id]).filter(Boolean), primeros = todos.slice(0, 12);
+    const conoc = todos.map(d => (d.fama ?? 0) >= corte), k = conoc.filter(Boolean).length;
+    return { n: primeros.length, conocidos: primeros.filter(d => (d.fama ?? 0) >= corte).length, corte,
+      corta: todos.length < 8, delanteros: conoc.slice(0, k).every(Boolean) }; });   // 11-dic: a principio de semana hay < 8 discos
+  comprobar(r.corta ? r.delanteros : r.n >= 8 && r.conocidos / r.n >= 0.6, r.corta
+    ? `portada: la semana tiene solo ${r.n} discos (principio de semana): los conocidos (fama ≥ ${r.corte}) van todos delante`
+    : `portada: ${r.conocidos} de los ${r.n} primeros discos de la semana son conocidos (fama ≥ ${r.corte}); mínimo 60 %`, 'X45');
   await ctx.close();
 }
 // X46 (R27): la portada agrupa por semanas, cada semana con discos de ese rango de 7 días y la más reciente arriba
