@@ -255,7 +255,7 @@ fuentes:
   texto: {enlaces: true}
   excluir: '(?i)reissue|remaster|anniversary|\b(?:box|vol(?:ume)?\.?)\s*\d|garcialive|dave.s picks|live at|in concert'
   patrones:
-    - '⟦(?P<url>https://glidemagazine\.com/\d+/[^⟧]+-album-review/)⟧(?P<mencion>[^\n⟦]+?)\s*\(ALBUM REVIEW\)\n(?P<fecha>{{MES}} \d{1,2}, \d{4})$'
+    - '⟦(?P<url>https://glidemagazine\.com/\d+/[^⟧]+-album-review/)⟧(?P<mencion>[^\n⟦]+?)\s*\(ALBUM REVIEW\)\n(?P<fecha>(?:{{MES}} \d{1,2}, \d{4}|\d{1,2} {{MES}} \d{4}))$'
 
 - id: americanahighways
   nombre: Americana Highways
