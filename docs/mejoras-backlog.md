@@ -2,7 +2,7 @@
 
 Escrito por `python -m scraper.mejoras` desde `data/mejoras.yaml`. Se aplican una a una; «hecha» exige medida.
 
-**49 mejoras** · hechas 14 · pendientes 24 · del usuario 2 · descartadas 9
+**50 mejoras** · hechas 14 · pendientes 25 · del usuario 2 · descartadas 9
 
 ## recoger
 
@@ -55,6 +55,16 @@ Escrito por `python -m scraper.mejoras` desde `data/mejoras.yaml`. Se aplican un
 - `E12` [pendiente] Modelos de audio MAEST / Discogs-EffNet (400 estilos de Discogs) con las muestras de 30 s de Deezer; licencia CC BY-NC-SA 4.0: solo uso no comercial (tarea N0.23)
 - `E13` [usuario] Apple Music API / Spotify Web API (claves gratuitas de desarrollador, las crearía el usuario): géneros y enlaces directos (tarea N0.23)
 - `E14` [descartada] fanart.tv y TheAudioDB por disco: portadas y fotos de artista — 11-dic: TheAudioDB (searchalbum por artista y título) devuelve portada para 2 de 40 discos sin portada (5 %); fanart.tv necesita MBID y solo 66 de los 700 sin portada lo tienen
+
+## busqueda_inversa
+
+**Límites conocidos**
+
+- Solo 17 revistas con buscador wp-json permitido por robots.txt (medido 11-dic); solo se aceptan titulares con artista y disco enteros; sin nota
+
+**Mejoras**
+
+- `B1` [pendiente] Preguntar a las revistas de su género por los discos sin reseña (tarea N0.30)
 
 ## criticas
 
@@ -133,7 +143,7 @@ Escrito por `python -m scraper.mejoras` desde `data/mejoras.yaml`. Se aplican un
 
 **Límites conocidos**
 
-- 428 discos sin MBID sin portada del Cover Art Archive; iTunes apagado; 263 portadas de revistas sin re-alojar
+- 428 discos sin MBID sin portada del Cover Art Archive; iTunes apagado; portadas de revistas: copia a site/img/ext hecha en código (N3.3), falta la carga
 
 **Mejoras**
 

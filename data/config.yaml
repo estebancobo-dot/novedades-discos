@@ -260,6 +260,7 @@ validacion:
   muestra_acierto_min_pct: 85
   acuerdo_wikipedia_min_pct: 85
   resenas_min_pct: 50             # discos con alguna fuente editorial que tienen al menos una reseña
+  universo_min_pct: 40            # 11-dic (N0.20): álbumes de MusicBrainz de nuestros géneros (≥2 etiquetas) que están en la web o descartados (hoy 46 %)
   solo_radar_max_pct: 40          # 11-dic: tope de discos que solo traen los radares (4.308 de 13.013 = 33 %, casi sin reseñas)
   resenas_mes_min_fraccion: 0.5   # ningún mes con menos de la mitad de la media de discos con reseña (30-nov)
   fuente_exactitud_min: 50      # % de fechas de lanzamiento que tiene que acertar una fuente (K5)

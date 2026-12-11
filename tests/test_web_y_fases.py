@@ -97,7 +97,7 @@ def test_pipeline_reanuda_tras_un_fallo(tmp_path, monkeypatch):
 
     monkeypatch.setattr(pipeline.subprocess, "run", run)
     assert pipeline.main([]) == 1
-    assert llamadas == ["scraper.recoger", "scraper.enriquecer", "scraper.criticas_wikipedia", "scraper.clasificar"]
+    assert llamadas == ["scraper.recoger", "scraper.enriquecer", "scraper.criticas_wikipedia", "scraper.busqueda_inversa", "scraper.clasificar"]
     estado = json.loads(p_estado.read_text())
     assert estado["fases"]["recoger"]["estado"] == "hecha" and estado["fases"]["clasificar"]["estado"] == "fallida"
     # se relanza: no repite recoger ni enriquecer

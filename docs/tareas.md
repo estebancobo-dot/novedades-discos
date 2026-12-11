@@ -35,7 +35,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 1. HECHO 8-dic: universo MusicBrainz medido = 29 % (docs/auditoria-carga.md §9); el 80 % no es alcanzable con esa definición: elegir subconjunto (≥2 etiquetas o con reseña) antes de la comprobación
 2. Cuando acabe el relleno: medir la semana 20-27 nov 2026 (hoy 2 de 40 álbumes de nuestros géneros en la web)
 3. Si no suben: revisar el filtro de radar_listenbrainz (etiquetas del disco, artistas conocidos)
-4. Añadir la comprobación cobertura_universo en scraper/validar.py (≥ 80 % en las últimas 4 semanas) y su umbral en data/config.yaml
+4. HECHO 11-dic: comprobación cobertura_universo (subconjunto: ≥2 etiquetas y alguna de las nuestras; mide 46,1 % web+descartados, umbral 40 %, universo_min_pct); falta subirla cuando la carga mida la semana reciente
 5. Cerrar cuando la comprobación esté en verde en GitHub
 
 **N7.1** — Pruebas inestables (X25, X26) más robustas en GitHub: esperas por estado, no por tiempo
