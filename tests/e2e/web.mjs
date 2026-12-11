@@ -1830,6 +1830,8 @@ for (const ancho of [360, 412, 768, 1280]) {
   await p.evaluate(() => { const t = [...document.querySelectorAll('#contenido .tarjeta')].find(x => x.querySelector('img')); t.click(); });
   await p.waitForSelector('#ficha .f-portada.amplificable', { timeout: 15000 }); await p.waitForTimeout(800);
   await p.evaluate(() => document.querySelector('#ficha .f-portada').click()); await p.waitForTimeout(400);
+  // 11-dic (N7.1): la imagen ampliada puede tardar en tener tamaño (se descarga al abrir); se espera a que lo tenga y no a un tiempo fijo
+  await p.waitForFunction(() => { const i = document.querySelector('#ficha .ampliada img'); return i && i.getBoundingClientRect().width >= 380; }, null, { timeout: 8000 }).catch(() => {});
   const a = await p.evaluate(() => { const v = document.querySelector('#ficha .ampliada'); if (!v) return null; const r = v.getBoundingClientRect(), i = v.querySelector('img').getBoundingClientRect();
     return { cubre: r.width >= innerWidth - 1 && r.height >= innerHeight - 1, ancho: Math.round(i.width), x: !!v.querySelector('.amp-x') }; });
   comprobar(a && a.cubre && a.x && a.ancho >= 380, `tocar la portada la amplía a pantalla completa (${JSON.stringify(a)})`, 'N4.15');
