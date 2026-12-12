@@ -2222,6 +2222,18 @@ for (const esquema of ['light', 'dark']) {
   comprobar(r.n >= 2 && r.bajos === 0 && r.sinMono === 0 && r.desborda <= 0, `N9.26: ${r.n} botones de servicio de la ficha, todos ≥44 px de alto (${r.bajos} más bajos), todos con monograma (${r.sinMono} sin él), sin desborde (${r.desborda})`, 'X69');
   await ctx.close();
 }
+// X70 (N9.27): «Avisar de un error» abre una incidencia de GitHub con el disco escrito
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p, '');
+  const id = await p.evaluate(() => DATOS.discos[0].id);
+  await p.evaluate(i => abrirFicha(i), id); await p.waitForSelector('#ficha a.avisar-error', { timeout: 15000 });
+  const r = await p.evaluate(() => { const a = document.querySelector('#ficha a.avisar-error'); const u = new URL(a.href);
+    return { host: u.host, ruta: u.pathname, titulo: u.searchParams.get('title'), cuerpo: u.searchParams.get('body'), id: document.querySelector('#ficha').dataset.id || document.querySelector('dialog#ficha')?.dataset.id }; });
+  comprobar(r.host === 'github.com' && r.ruta === '/estebancobo-dot/novedades-discos/issues/new' && /Error en:/.test(r.titulo || '') && (r.cuerpo || '').includes('Id: ' + id),
+    `N9.27: «Avisar de un error» abre ${r.host}${r.ruta} con título «${r.titulo}» y el id del disco en el cuerpo`, 'X70');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta

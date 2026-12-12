@@ -251,6 +251,7 @@
   "artista.aviso_dejar": "Ya no sigues a {nombre}",
   "inicio.de_tus_artistas": "De los artistas que sigues",
   "mejores.uno_por_artista": "Un disco por artista",
+  "ficha.avisar_error": "Avisar de un error en esta ficha",
   "ficha.comprar": "Comprar",
   "panel.pais": "País del artista",
   "panel.pais_todos": "Todos los países",

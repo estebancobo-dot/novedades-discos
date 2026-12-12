@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**136 tareas** · pendientes 22 · en curso 24 · hechas 90
+**136 tareas** · pendientes 21 · en curso 25 · hechas 90
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -43,7 +43,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 32 | N9.13 | Capturas «después», re-medida de §1 de docs/analisis-ux.md y envío al usuario como información | pendiente | N9.12 | no |  | después |
 | 33 | N9.25 | Ficha: bloque de datos etiqueta→valor (tipo, fecha, sello, duración, puesto del año) como AllMusic, RYM y New Music Tracker, en lugar de línea de texto + avisos sueltos | en_curso | N9.17 | no |  | después |
 | 34 | N9.26 | Ficha: botones de escucha y compra de igual altura (≥ 44 px) y con monograma de color por servicio (sin logos de marca) | en_curso | N9.25 | no |  | después |
-| 35 | N9.27 | Ficha: botón «Avisar de un error» que abre una incidencia de GitHub con el disco y la fuente ya escritos (sin secretos, sin coste) | pendiente | N9.26 | no |  | después |
+| 35 | N9.27 | Ficha: botón «Avisar de un error» que abre una incidencia de GitHub con el disco y la fuente ya escritos (sin secretos, sin coste) | en_curso | N9.26 | no |  | después |
 | 36 | N9.28 | Ficha: antigüedad relativa en cada reseña («hace 4 d») junto a la fecha | pendiente | N9.27 | no |  | después |
 | 37 | N9.29 | Ficha: canción más popular marcada en la lista de pistas (dato de popularidad por pista de la API de Deezer que ya usamos, sin peticiones extra si viene en la respuesta) | pendiente | N9.28 | no |  | después |
 | 38 | N9.30 | Ficha: nota de usuarios (Discogs y/o MusicBrainz, APIs gratuitas con las claves que ya tenemos) con «según N valoraciones», aparte de la de críticos | pendiente | N9.29 | no |  | después |
@@ -431,7 +431,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.22 | Teclado (APG): Escape cierra ficha y leyenda, el foco vuelve al elemento que las abrió, las pestañas responden a las flechas | tests/e2e/web.mjs, site/app.js | prueba X: tras abrir y cerrar con Escape, document.activeElement es el botón de origen; las flechas cambian de pestaña | pendiente |
 | N9.25 | Ficha: bloque de datos etiqueta→valor (tipo, fecha, sello, duración, puesto del año) como AllMusic, RYM y New Music Tracker, en lugar de línea de texto + avisos sueltos | site/app.js, site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: la ficha tiene una tabla con las filas Tipo, Fecha, Sello, Duración (si hay canciones) y Puesto (si existe) y no desborda a 412 px | en_curso |
 | N9.26 | Ficha: botones de escucha y compra de igual altura (≥ 44 px) y con monograma de color por servicio (sin logos de marca) | site/app.js, site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: en la ficha todos los botones de escucha/compra miden ≥ 44 px de alto a 412 px, tienen monograma y no desbordan | en_curso |
-| N9.27 | Ficha: botón «Avisar de un error» que abre una incidencia de GitHub con el disco y la fuente ya escritos (sin secretos, sin coste) | site/app.js, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: el botón existe y su enlace apunta a github.com/estebancobo-dot/novedades-discos/issues/new con el título y el id del disco | pendiente |
+| N9.27 | Ficha: botón «Avisar de un error» que abre una incidencia de GitHub con el disco y la fuente ya escritos (sin secretos, sin coste) | site/app.js, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: el botón existe y su enlace apunta a github.com/estebancobo-dot/novedades-discos/issues/new con el título y el id del disco | en_curso |
 | N9.28 | Ficha: antigüedad relativa en cada reseña («hace 4 d») junto a la fecha | site/app.js, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: reseñas con fecha muestran «hace N» y la fecha completa sigue disponible | pendiente |
 | N9.29 | Ficha: canción más popular marcada en la lista de pistas (dato de popularidad por pista de la API de Deezer que ya usamos, sin peticiones extra si viene en la respuesta) | scraper/, site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | comprobar primero con la API real que cada pista trae su popularidad; si sí: prueba X con la etiqueta en 1 pista y test de scraper; si no, se cierra con el motivo | pendiente |
 | N9.30 | Ficha: nota de usuarios (Discogs y/o MusicBrainz, APIs gratuitas con las claves que ya tenemos) con «según N valoraciones», aparte de la de críticos | scraper/, site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | comprobar primero qué porcentaje de discos tiene nota de usuarios en esas APIs (medida real); si es útil (≥ 20 %): test de scraper y prueba X; si no, se cierra con el motivo | pendiente |

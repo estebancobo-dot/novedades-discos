@@ -1391,6 +1391,12 @@ function elegirServicio(d, k) {
   const ol = document.querySelector("#ficha .canciones");
   if (ol && d.canciones?.length) ol.outerHTML = htmlCanciones(d.canciones, d).match(/<ol class="canciones">[\s\S]*?<\/ol>/)[0];
 }
+// N9.27: incidencia de GitHub ya escrita (disco, id y fuentes); no lleva datos del usuario
+function urlAvisoError(d) {
+  const fuentes = (d.fuentes || []).map(f => f.nombre || f.fuente || "").filter(Boolean).join(", ");
+  const cuerpo = `Disco: ${d.artista} – ${d.titulo}\nId: ${d.id}\nFecha: ${d.fecha}\nFuentes: ${fuentes || "—"}\n\n¿Qué está mal?\n`;
+  return `https://github.com/estebancobo-dot/novedades-discos/issues/new?title=${enc("Error en: " + d.artista + " – " + d.titulo)}&body=${enc(cuerpo)}`;
+}
 // N9.26: monograma de color (inicial del servicio, tono fijo por nombre); sin logotipos de marca
 function monoServicio(nombre) {
   let h = 0; for (const c of nombre) h = (h * 31 + c.charCodeAt(0)) % 360;
@@ -1608,6 +1614,7 @@ async function abrirFicha(id) {
       ${d.confianza ? `<p class="aviso confianza" data-confianza="${esc(d.confianza)}">${t("ficha.confianza." + d.confianza, { n: d.confianza_n })}</p>` : ""}
       ${d.enlaces?.musicbrainz ? `<p class="aviso"><a href="${esc(d.enlaces.musicbrainz)}" target="_blank" rel="noopener">${t("ficha.musicbrainz")}</a></p>` : ""}
       ${d.idioma ? "" : `<p class="aviso">${t("ficha.idioma_sin_verificar")}</p>`}
+      <p class="aviso"><a class="avisar-error" href="${esc(urlAvisoError(d))}" target="_blank" rel="noopener">${t("ficha.avisar_error")}</a></p>
     </div>`;
   dlg.dataset.id = d.id;              // qué disco muestra la ficha (lo usan las pruebas al saltar de una a otra)
   $(".f-cerrar", dlg).onclick = () => dlg.close();
