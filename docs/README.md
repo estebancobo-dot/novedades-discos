@@ -1,23 +1,20 @@
-# Índice de documentos (qué vale para qué)
+# Índice de documentos
 
-Regla: **se lee al empezar cada sesión solo lo de la columna «Cada sesión»**. El resto se abre cuando la tarea lo pide.
+Hay **7 documentos escritos a mano** y unos pocos que escribe la máquina. Antes de crear otro, añade una sección a uno de estos.
 
-| Documento | Tipo | Cada sesión | Para qué |
-|---|---|---|---|
-| `python -m scraper.tareas --siguiente` | orden | **sí (primero)** | Dice la tarea siguiente y sus pasos de bajo nivel (de `data/tareas.yaml`) |
-| `relevo.md` | a mano | **sí** | Una página: qué pasó y qué sigue |
-| `tareas.md` | generado | consulta | Orden, dependencias, bloqueos y pasos de todo lo abierto |
-| `estado.md`, `validacion.md`, `informe.md`, `auditoria-mensajes.md` | generado (rama `datos`) | consulta | Qué hay hecho y medido; se escriben solos |
-| `progreso.md` | a mano | solo el final | Diario largo (histórico) |
-| `plan.md`, `cierre.md` | a mano | no | Plan por bloques y criterios de cierre |
-| `requisitos.md`, `requisitos-web.md` | a mano | no | Qué debe cumplir los datos y la web (lo comprueba `data/requisitos.yaml`) |
-| `mejoras-backlog.md` (generado), `mejoras-por-fase.md`, `auditoria-carga.md`, `alternativas-por-fase.md`, `casos-de-uso.md` | a mano | al tocar la carga | Fases, medidas, alternativas gratuitas y casos de uso |
-| `arquitectura.md` | a mano | al tocar ramas/workflows | Dos carriles, workflows |
-| `taxonomia.md`, `taxonomia-propuesta.md`, `fuentes.md` | mixto | al tocar géneros/fuentes | Géneros cerrados y fuentes |
-| `ux.md`, `ux-heuristicas.md`, `ux-navegacion.md` | a mano | solo N9 | Análisis de diseño (se rehace en N9) |
-| `estado-del-arte.md`, `estado-del-arte/`, `referencias/`, `capturas/` | referencia | no | Estudios y capturas |
+| Documento | Para qué | Cuándo se lee |
+|---|---|---|
+| `python -m scraper.tareas --siguiente` | La tarea siguiente y sus pasos (de `data/tareas.yaml`) | **al empezar, siempre** |
+| `relevo.md` | Una página: dónde estamos y qué sigue | **al empezar, siempre** |
+| `progreso.md` | Diario (solo se añade al final) + plan y criterios de cierre históricos | solo el final |
+| `requisitos.md` | Qué debe cumplir los datos (1–40) y la web (A–K, P) — lo comprueba `data/requisitos.yaml` | al tocar un requisito |
+| `arquitectura.md` | Dos carriles, workflows, fases de la carga, casos de uso, auditoría de la carga, alternativas y mejoras por fase, análisis de los procesos de datos (N9.81) | al tocar datos o workflows |
+| `web.md` | Todo el análisis de la web: UX, ficha, listado, artista, capturas, guías, decisiones, rendimiento | al tocar la web |
+| `fuentes-y-generos.md` | Fuentes de datos y taxonomía cerrada de géneros | al tocar fuentes o géneros |
+
+**Generados por la máquina (no se editan):** `tareas.md`, `mejoras-backlog.md`, `verificacion.md`, `taxonomia-propuesta.md` (en `main`); `estado.md`, `validacion.md`, `informe.md`, `auditoria-mensajes.md` (rama `datos`). Capturas y estudios de otras webs: `docs/capturas/`, `docs/referencias/`, `docs/estado-del-arte/`.
 
 ## Cómo no se pierde nada
-1. Cada mensaje del usuario → `data/peticiones.yaml` (comprueba P9).
-2. Cada necesidad → tarea en `data/tareas.yaml` con `orden`, `depende`, `bloqueo`, `pasos`, `valida` (comprueba `tests/test_tareas.py`).
-3. Al acabar un paso → `docs/relevo.md` + commit + push. Los avisos del bot en la PR despiertan la sesión.
+1. Cada mensaje del usuario → `data/peticiones.yaml`.
+2. Cada necesidad → tarea en `data/tareas.yaml` (con `orden`, `depende`, `pasos`, `valida`).
+3. Al acabar un paso → `docs/relevo.md` + commit + push.

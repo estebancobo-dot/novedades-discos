@@ -3,7 +3,7 @@
 # aquí los alias de los subgéneros antiguos («antes») y traslada data/mapeo_etiquetas.csv,
 # data/revision_clasificacion.csv, data/fuentes.yaml (familia de cada fuente) y data/listas_anuales.json.
 #
-# Cómo se hizo (docs/taxonomia.md, sección 5):
+# Cómo se hizo (docs/fuentes-y-generos.md, sección 5):
 # - Familias = los géneros que pidió el usuario (mensajes 1 y 14), cortados como se buscan los discos nuevos:
 #   el metal aparte del rock (en la lista anterior, «Rock y metal» tenía el 47 % de los discos) y «Country y
 #   americana» aparte de «Folk y cantautores».
