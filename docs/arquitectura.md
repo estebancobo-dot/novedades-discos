@@ -2250,3 +2250,28 @@ Pasos = un cambio con pruebas. Las identifica la sesión que apunte `data/tareas
 - Tiempo y memoria del volcado `release-group` completo (~2 millones de registros, extrapolado) con `rapidfuzz`: M1 midió 3 millones de comparaciones en 0,38 s (≈ 8 millones/s); sin bloqueo, 22.000 consultas × 2 millones serían ≈ 90 min, por eso E3 exige **bloques** (primera palabra del artista o del título) y medir. Sin medir.
 
 <!-- fin N9.81-E -->
+
+---
+
+## N9.81-F. Auditoría fuente por fuente (las ~81 fuentes de data/fuentes.yaml)
+
+Cada subsección la escribe un solo autor. Por fuente: qué publica y cómo se lee (HTML, RSS, API, sitemap), parser exacto en `scraper/lectores.py`, robots y términos, cuántos items da por carga (medido en `lecturas/` y `estado_fuentes.json`), cuántos acaban en la web, solapes con otras fuentes, fragilidad (qué rompe el parser), cadencia real de publicación frente a cada cuánto se lee, qué se pierde, mejoras (feed/API mejor, sitemap, ETag) y riesgo legal. Cada cifra: «medido» (cómo) o «sin medir».
+
+### F.1 Fuentes 1–26 del listado
+
+(pendiente)
+
+<!-- fin F.1 -->
+
+### F.2 Fuentes 27–52 del listado
+
+(pendiente)
+
+<!-- fin F.2 -->
+
+### F.3 Fuentes 53 hasta el final del listado
+
+(pendiente)
+
+<!-- fin F.3 -->
+
