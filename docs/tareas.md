@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**331 tareas** · pendientes 122 · en curso 94 · hechas 115
+**458 tareas** · pendientes 249 · en curso 94 · hechas 115
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -225,6 +225,133 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 214 | N9.81-D-D.7.5-3 | Clasificar los 148 fallos de Pruebas por causa (código, datos de datos, red). | pendiente | — | **sí** |  | después |
 | 215 | N9.81-D-D.7.6-1 | aviso.yml: pasar head_branch/name/conclusion por env: en vez de interpolarlos en la orden. | en_curso | — | **sí** |  | después |
 | 216 | N9.81-D-D.7.6-2 | aviso.yml: avisar de la diaria solo si no es una ejecución vacía. | pendiente | — | **sí** |  | después |
+| 217 | N9.81-F2-01 | F2-01: Respetar `Crawl-delay` de robots.txt | pendiente | — | **sí** |  | después |
+| 218 | N9.81-F2-02 | F2-02: Quitar los topes que cortan la ventana y parar por fecha | pendiente | — | **sí** |  | después |
+| 219 | N9.81-F3-01 | F3-01: Apagar `folkandtumble` | pendiente | — | **sí** |  | después |
+| 220 | N9.81-F3-02 | F3-02: Estado «caída» para dominio suspendido o redirigido | pendiente | — | **sí** |  | después |
+| 221 | N9.81-F3-03 | F3-03: `yearendlists`: leer por RSS de categoría | pendiente | — | **sí** |  | después |
+| 222 | N9.81-F3-04 | F3-04: `yearendlists`: alerta de caída de items | pendiente | — | **sí** |  | después |
+| 223 | N9.81-F3-09 | F3-09: `folking`: leer por la API REST de WordPress | pendiente | — | **sí** |  | después |
+| 224 | N9.81-F3-16 | F3-16: `countryuniverse_mejores`: leer los 40 | pendiente | — | **sí** |  | después |
+| 225 | N9.81-F3-17 | F3-17: `louder_mejores`: leer los 50 | pendiente | — | **sí** |  | después |
+| 226 | N9.81-F3-32 | F3-32: `radar_deezer`: paginar los artistas con 50 álbumes | pendiente | — | **sí** |  | después |
+| 227 | N9.81-F3-38 | F3-38: `radar_deezer`: decisión sobre el robots `Disallow: /*` | pendiente | — | **sí** |  | después |
+| 228 | N9.81-F1-01 | F1-01: Louder: cortar la paginación cuando la página se repite | pendiente | — | **sí** |  | después |
+| 229 | N9.81-F1-02 | F1-02: Louder: leer la fecha de publicación de cada reseña | pendiente | N9.81-F1-01 | no |  | después |
+| 230 | N9.81-F1-03 | F1-03: Louder: medir la utilidad tras F1-01/F1-02 | pendiente | — | **sí** |  | después |
+| 231 | N9.81-F1-04 | F1-04: Heavy Harmonies: robots.txt ambiguo | pendiente | — | **sí** |  | después |
+| 232 | N9.81-F1-05 | F1-05: Heavy Harmonies: discos que solo vienen de una fuente prohibida | pendiente | — | **sí** |  | después |
+| 233 | N9.81-F1-06 | F1-06: `http.py`: respetar `Crawl-delay` del robots.txt | pendiente | — | **sí** |  | después |
+| 234 | N9.81-F1-07 | F1-07: PopMatters: tratar 406 como bloqueo y corregir la nota del YAML | pendiente | — | **sí** |  | después |
+| 235 | N9.81-F1-08 | F1-08: Glide: guardar qué recibió la Action y averiguar por qué sale vacía | pendiente | — | **sí** |  | después |
+| 236 | N9.81-F1-10 | F1-10: Lector `wp_rest` genérico | pendiente | — | **sí** |  | después |
+| 237 | N9.81-F1-09 | F1-09: Whiskey Riff: leer por REST con fecha y filtro | pendiente | N9.81-F1-10 | no |  | después |
+| 238 | N9.81-F1-11 | F1-11: `scm_resenas` por REST | pendiente | — | **sí** |  | después |
+| 239 | N9.81-F1-12 | F1-12: `scm_noticias` por REST | pendiente | — | **sí** |  | después |
+| 240 | N9.81-F1-13 | F1-13: `americanauk` por REST | pendiente | — | **sí** |  | después |
+| 241 | N9.81-F1-14 | F1-14: `twangville` por REST | pendiente | — | **sí** |  | después |
+| 242 | N9.81-F1-15 | F1-15: `klof` por REST | pendiente | — | **sí** |  | después |
+| 243 | N9.81-F1-16 | F1-16: `americanahighways` por REST | pendiente | — | **sí** |  | después |
+| 244 | N9.81-F1-17 | F1-17: `metalplanet` por REST | pendiente | — | **sí** |  | después |
+| 245 | N9.81-F1-18 | F1-18: `twangville`: `urls` → `/category/reviews/feed/` | pendiente | — | **sí** |  | después |
+| 246 | N9.81-F1-19 | F1-19: `twangville`: añadir `Premiere` al `excluir` | pendiente | — | **sí** |  | después |
+| 247 | N9.81-F1-20 | F1-20: `klof`: `urls` → `/category/albums/feed/` | pendiente | — | **sí** |  | después |
+| 248 | N9.81-F1-21 | F1-21: `americanahighways`: `urls` → `/category/reviews/feed/` | pendiente | — | **sí** |  | después |
+| 249 | N9.81-F1-22 | F1-22: `scm_resenas`: `urls` → `/category/reviews/feed/` | pendiente | — | **sí** |  | después |
+| 250 | N9.81-F1-23 | F1-23: `getreadytorock`: leer la nota abriendo la reseña | pendiente | — | **sí** |  | después |
+| 251 | N9.81-F1-24 | F1-24: `getreadytorock`: probar un feed filtrado | pendiente | — | **sí** |  | después |
+| 252 | N9.81-F1-25 | F1-25: Peticiones condicionales en `http.py` | pendiente | — | **sí** |  | después |
+| 253 | N9.81-F1-26 | F1-26: Angelic Warlord: saltar si no cambió | pendiente | N9.81-F1-25 | no |  | después |
+| 254 | N9.81-F1-27 | F1-27: `scm_radar`: descubrir la URL del año siguiente | pendiente | — | **sí** |  | después |
+| 255 | N9.81-F1-28 | F1-28: `scm_radar`: avisar si falta un marcador `desde`/`hasta` | pendiente | — | **sí** |  | después |
+| 256 | N9.81-F1-29 | F1-29: `scm_radar`: quitar duplicados entre sus 3 páginas | pendiente | — | **sí** |  | después |
+| 257 | N9.81-F1-30 | F1-30: `estado_fuentes`: guardar items únicos y duplicados | pendiente | — | **sí** |  | después |
+| 258 | N9.81-F1-31 | F1-31: Wikipedia: saltar páginas sin cambios con `revid` de la API | pendiente | — | **sí** |  | después |
+| 259 | N9.81-F1-32 | F1-32: Pause & Play: semanas hasta el inicio de la ventana | pendiente | — | **sí** |  | después |
+| 260 | N9.81-F1-33 | F1-33: Loudwire: no releer el calendario del año cerrado en el incremental | pendiente | — | **sí** |  | después |
+| 261 | N9.81-F1-34 | F1-34: Loudwire: decidir sobre la cláusula de términos «(h) automated use … prohibited» | pendiente | — | **sí** |  | después |
+| 262 | N9.81-F1-35 | F1-35: Holler: tratar como obsoleta | pendiente | — | **sí** |  | después |
+| 263 | N9.81-F1-36 | F1-36: Comprobación `frescura_fuente` en `validar` | pendiente | — | **sí** |  | después |
+| 264 | N9.81-F1-37 | F1-37: `estado_fuentes`: distinguir «vacía» de «sin coincidencias» | pendiente | — | **sí** |  | después |
+| 265 | N9.81-F1-38 | F1-38: No Depression: medir y mejorar las 130 menciones sin artista/título | pendiente | — | **sí** |  | después |
+| 266 | N9.81-F1-39 | F1-39: Fireworks: leer números anteriores | pendiente | — | **sí** |  | después |
+| 267 | N9.81-F1-40 | F1-40: MelodicRock: medir si hay archivo paginado | pendiente | — | **sí** |  | después |
+| 268 | N9.81-F1-41 | F1-41: CST: añadir `files/rss/cdreviews.xml` como fuente de reseñas | pendiente | — | **sí** |  | después |
+| 269 | N9.81-F1-42 | F1-42: Muestras guardadas de HTML y prueba de patrón para las fuentes `texto` | pendiente | — | **sí** |  | después |
+| 270 | N9.81-F1-43 | F1-43: Alerta por caída de items respecto a la carga anterior | pendiente | — | **sí** |  | después |
+| 271 | N9.81-F1-44 | F1-44: `americanauk`: abrir solo las reseñas sin nota | pendiente | — | **sí** |  | después |
+| 272 | N9.81-F1-45 | F1-45: Documentar los vetos de IA en `robots.txt` | pendiente | — | **sí** |  | después |
+| 273 | N9.81-F1-46 | F1-46: Guardar los términos de uso de cada fuente | pendiente | — | **sí** |  | después |
+| 274 | N9.81-F1-47 | F1-47: `robots.txt` por fuente en `estado_fuentes` | pendiente | — | **sí** |  | después |
+| 275 | N9.81-F1-48 | F1-48: Revisión trimestral de las apagadas | pendiente | — | **sí** |  | después |
+| 276 | N9.81-F2-03 | F2-03: Lector `wp` (API REST de WordPress) para las fuentes WordPress | pendiente | — | **sí** |  | después |
+| 277 | N9.81-F2-05 | F2-05: Leer las reseñas de The Quietus | pendiente | — | **sí** |  | después |
+| 278 | N9.81-F2-07 | F2-07: Dying Scene: titular actual | pendiente | — | **sí** |  | después |
+| 279 | N9.81-F2-08 | F2-08: Blabbermouth: medir y decidir | pendiente | — | **sí** |  | después |
+| 280 | N9.81-F2-11 | F2-11: Leer las tiendas Shopify por `products.json` | pendiente | — | **sí** |  | después |
+| 281 | N9.81-F2-12 | F2-12: Deduplicar variantes de un mismo disco en el lector | pendiente | — | **sí** |  | después |
+| 282 | N9.81-F2-13 | F2-13: Frontiers y otras tiendas: descartar en origen lo anterior a la ventana | pendiente | N9.81-F2-11 | no |  | después |
+| 283 | N9.81-F2-14 | F2-14: Any Decent Music: fecha | pendiente | — | **sí** |  | después |
+| 284 | N9.81-F2-16 | F2-16: The Line of Best Fit (reseñas): duplicados | pendiente | — | **sí** |  | después |
+| 285 | N9.81-F2-17 | F2-17: The Line of Best Fit (reseñas): artista y título exactos | pendiente | — | **sí** |  | después |
+| 286 | N9.81-F2-20 | F2-20: Angry Metal Guy: nota desde la etiqueta numérica | pendiente | — | **sí** |  | después |
+| 287 | N9.81-F2-21 | F2-21: Revisar los términos de uso de las 27 webs y guardarlo como dato | pendiente | — | **sí** |  | después |
+| 288 | N9.81-F2-22 | F2-22: Contadores de acierto por fuente y alarma | pendiente | — | **sí** |  | después |
+| 289 | N9.81-F2-24 | F2-24: Bandcamp Daily: llegar al inicio de la ventana | pendiente | — | **sí** |  | después |
+| 290 | N9.81-F2-26 | F2-26: Radar Deezer: priorizar artistas por rendimiento | pendiente | — | **sí** |  | después |
+| 291 | N9.81-F2-28 | F2-28: Radar MusicBrainz: descubrir artistas por etiqueta | pendiente | — | **sí** |  | después |
+| 292 | N9.81-F2-29 | F2-29: Comprobar robots.txt cada semana | pendiente | — | **sí** |  | después |
+| 293 | N9.81-F2-30 | F2-30: Alarma de frescura | pendiente | — | **sí** |  | después |
+| 294 | N9.81-F3-05 | F3-05: `yearendlists`: caché permanente de listas cerradas | pendiente | — | **sí** |  | después |
+| 295 | N9.81-F3-06 | F3-06: `yearendlists`: limitar años a la ventana + 1 año de contexto | pendiente | — | **sí** |  | después |
+| 296 | N9.81-F3-10 | F3-10: `folking` y `beatsperminute`: URL final sin `www` | pendiente | — | **sí** |  | después |
+| 297 | N9.81-F3-11 | F3-11: Peticiones condicionales (`ETag`/`If-Modified-Since`) en `http.py` | pendiente | — | **sí** |  | después |
+| 298 | N9.81-F3-12 | F3-12: Cachear los 404 de años aún no publicados | pendiente | — | **sí** |  | después |
+| 299 | N9.81-F3-13 | F3-13: `scm_nominados`: `desde: 2025` | pendiente | — | **sí** |  | después |
+| 300 | N9.81-F3-14 | F3-14: `holler_mejores`: `desde: 2025` | pendiente | — | **sí** |  | después |
+| 301 | N9.81-F3-15 | F3-15: `scm_esenciales`: revisar el año 2020 (94 items) y no pedir 2026 antes del 1-dic | pendiente | — | **sí** |  | después |
+| 302 | N9.81-F3-18 | F3-18: `bpm_mejores`: recuperar los 2 que faltan | pendiente | — | **sí** |  | después |
+| 303 | N9.81-F3-19 | F3-19: Validar el tamaño esperado de cada lista | pendiente | — | **sí** |  | después |
+| 304 | N9.81-F3-20 | F3-20: Descubrir la URL anual por sitemap | pendiente | — | **sí** |  | después |
+| 305 | N9.81-F3-21 | F3-21: `scm_esenciales`, `scm_nominados`, `holler_mejores` y demás con plantilla de año: no pedir el año en curso antes de su mes de publicación | pendiente | — | **sí** |  | después |
+| 306 | N9.81-F3-22 | F3-22: `paste_mejores`: apagar y sonda mensual | pendiente | — | **sí** |  | después |
+| 307 | N9.81-F3-25 | F3-25: `ucr_lanzamientos`: pedir `{año+1}` desde el 1-nov | pendiente | — | **sí** |  | después |
+| 308 | N9.81-F3-26 | F3-26: `ucr_lanzamientos`: no depender de la frase `texto.desde` | pendiente | — | **sí** |  | después |
+| 309 | N9.81-F3-33 | F3-33: `radar_deezer`: paralelizar y bajar el intervalo a lo permitido | pendiente | — | **sí** |  | después |
+| 310 | N9.81-F3-34 | F3-34: `radar_deezer`: no gastar 58 % de las peticiones en vecinos de bajo rendimiento | pendiente | — | **sí** |  | después |
+| 311 | N9.81-F3-35 | F3-35: `radar_deezer`: escalonar el refresco de `relacionados` | pendiente | — | **sí** |  | después |
+| 312 | N9.81-F3-36 | F3-36: `radar_deezer`: homónimos | pendiente | — | **sí** |  | después |
+| 313 | N9.81-F3-39 | F3-39: `radar_musicbrainz`: contar peticiones reales y no solo tramos | pendiente | — | **sí** |  | después |
+| 314 | N9.81-F3-40 | F3-40: `radar_musicbrainz`: volcado JSON de release-group | pendiente | — | **sí** |  | después |
+| 315 | N9.81-F3-41 | F3-41: `radar_musicbrainz`: etiquetas de disco para todos los géneros | pendiente | — | **sí** |  | después |
+| 316 | N9.81-F3-46 | F3-46: Cifras de `docs/arquitectura.md` §8 sin respaldo | pendiente | — | **sí** |  | después |
+| 317 | N9.81-F3-47 | F3-47: Listas anuales: no releer cada día | pendiente | — | **sí** |  | después |
+| 318 | N9.81-F2-04 | F2-04: Peticiones condicionales (`ETag` / `If-Modified-Since`) en `http.py` | pendiente | — | **sí** |  | después |
+| 319 | N9.81-F2-06 | F2-06: «Album of the Week» de The Quietus | pendiente | — | **sí** |  | después |
+| 320 | N9.81-F2-09 | F2-09: Silver Lining: titulares sin comillas | pendiente | — | **sí** |  | después |
+| 321 | N9.81-F2-10 | F2-10: Silver Lining: fecha de salida desde el titular | pendiente | — | **sí** |  | después |
+| 322 | N9.81-F2-15 | F2-15: Any Decent Music: duplicados por URL | pendiente | — | **sí** |  | después |
+| 323 | N9.81-F2-18 | F2-18: The Line of Best Fit (reseñas): parar al llegar a lo ya visto | pendiente | — | **sí** |  | después |
+| 324 | N9.81-F2-19 | F2-19: Stereogum: URL canónica y menciones perdidas | pendiente | — | **sí** |  | después |
+| 325 | N9.81-F2-23 | F2-23: Line of Best Fit calendario: nombre limpio | pendiente | — | **sí** |  | después |
+| 326 | N9.81-F2-25 | F2-25: Radar Deezer: respuestas más pequeñas | pendiente | — | **sí** |  | después |
+| 327 | N9.81-F2-27 | F2-27: Radar ListenBrainz: guardar el embudo | pendiente | — | **sí** |  | después |
+| 328 | N9.81-F2-31 | F2-31: `punkrocktheory`: decidir | pendiente | — | **sí** |  | después |
+| 329 | N9.81-F2-32 | F2-32: Psychedelic Baby: patrón «Ahead of New Album» | pendiente | — | **sí** |  | después |
+| 330 | N9.81-F3-07 | F3-07: `yearendlists`: aprovechar el uuid de `/albums/` | pendiente | — | **sí** |  | después |
+| 331 | N9.81-F3-08 | F3-08: `yearendlists`: usar la señal «número de listas» | pendiente | — | **sí** |  | después |
+| 332 | N9.81-F3-23 | F3-23: `hh_mejores`: quitar 2016–2018 y documentar la decisión | pendiente | — | **sí** |  | después |
+| 333 | N9.81-F3-24 | F3-24: Comprobar la regla de robots con la «token» del producto | pendiente | — | **sí** |  | después |
+| 334 | N9.81-F3-27 | F3-27: `escape`: revisar el patrón y usar `If-Modified-Since` | pendiente | — | **sí** |  | después |
+| 335 | N9.81-F3-28 | F3-28: `burningminds_aor`: medir la página y buscar histórico/RSS | pendiente | — | **sí** |  | después |
+| 336 | N9.81-F3-29 | F3-29: `rmr_*`: probar listas mensuales de `print_chart` | pendiente | — | **sí** |  | después |
+| 337 | N9.81-F3-30 | F3-30: `rmr_bluesrock`: añadir la columna género al patrón | pendiente | — | **sí** |  | después |
+| 338 | N9.81-F3-31 | F3-31: `shfl`, `synthpopfanatic_mejores`, `postpunk_mejores`: tests con muestra guardada | pendiente | — | **sí** |  | después |
+| 339 | N9.81-F3-37 | F3-37: `radar_deezer`: probar `/editorial/{genre}/releases` y `/chart` | pendiente | — | **sí** |  | después |
+| 340 | N9.81-F3-42 | F3-42: Separar el origen real de la etiqueta `radar_musicbrainz` | pendiente | — | **sí** |  | después |
+| 341 | N9.81-F3-43 | F3-43: `radar_listenbrainz`: leer solo las semanas nuevas | pendiente | — | **sí** |  | después |
+| 342 | N9.81-F3-44 | F3-44: `wikipedia`: no pedir las páginas que dan 404 cada vez | pendiente | — | **sí** |  | después |
+| 343 | N9.81-F3-45 | F3-45: `wikipedia`: probar la API de `wikitext` | pendiente | — | **sí** |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -1851,3 +1978,130 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.81-D-D.7.5-3 | Clasificar los 148 fallos de Pruebas por causa (código, datos de datos, red). | .github/workflows/pruebas.yml | Tabla de causas. | pendiente |
 | N9.81-D-D.7.6-1 | aviso.yml: pasar head_branch/name/conclusion por env: en vez de interpolarlos en la orden. | .github/workflows/aviso.yml, tests/test_workflow.py | actionlint/zizmor sin avisos. | en_curso |
 | N9.81-D-D.7.6-2 | aviso.yml: avisar de la diaria solo si no es una ejecución vacía. | .github/workflows/aviso.yml | Menos comentarios en #30. | pendiente |
+| N9.81-F2-01 | F2-01: Respetar `Crawl-delay` de robots.txt | scraper/http.py | prueba con un robots simulado que exige 10 s (el intervalo efectivo es 10), `python -m scraper.validar` comprueba que el intervalo medido en `estado_fuentes` ≥ crawl-delay | pendiente |
+| N9.81-F2-02 | F2-02: Quitar los topes que cortan la ventana y parar por fecha | validar.py | comprobación en `validar.py` «cada fuente RSS paginada llega a una entrada anterior al inicio de la ventana o a una página sin entradas»; resultado: la fecha mínima de cada `lecturas/*.json` ≤ 2025-01-01 | pendiente |
+| N9.81-F3-01 | F3-01: Apagar `folkandtumble` | data/fuentes.yaml | `python -m scraper.validar` sin esa fuente; prueba de que ninguna fuente activa responde 302 a `suspendedpage` | pendiente |
+| N9.81-F3-02 | F3-02: Estado «caída» para dominio suspendido o redirigido | http.py | prueba unitaria con respuesta simulada | pendiente |
+| N9.81-F3-03 | F3-03: `yearendlists`: leer por RSS de categoría | data/fuentes.yaml | items de 2025 y 2026 > 0 en la lectura; test con una muestra del RSS guardada | pendiente |
+| N9.81-F3-04 | F3-04: `yearendlists`: alerta de caída de items | data/fuentes.yaml | prueba con lecturas simuladas | pendiente |
+| N9.81-F3-09 | F3-09: `folking`: leer por la API REST de WordPress | data/fuentes.yaml | items desde 2025-01 > los 36 actuales | pendiente |
+| N9.81-F3-16 | F3-16: `countryuniverse_mejores`: leer los 40 | data/fuentes.yaml | 40 items (el título dice «forty») | pendiente |
+| N9.81-F3-17 | F3-17: `louder_mejores`: leer los 50 | data/fuentes.yaml | 50 items | pendiente |
+| N9.81-F3-32 | F3-32: `radar_deezer`: paginar los artistas con 50 álbumes | data/fuentes.yaml | ningún artista con exactamente 50 items | pendiente |
+| N9.81-F3-38 | F3-38: `radar_deezer`: decisión sobre el robots `Disallow: /*` | data/fuentes.yaml | test de que el host está declarado | pendiente |
+| N9.81-F1-01 | F1-01: Louder: cortar la paginación cuando la página se repite | data/fuentes.yaml | prueba con 3 páginas simuladas (la 3 repetida) y `estado_fuentes.json` con `paginas ≤ 12` para `louder` | pendiente |
+| N9.81-F1-02 | F1-02: Louder: leer la fecha de publicación de cada reseña | data/fuentes.yaml | prueba con la muestra guardada: fechas ≥ 27-jul-2026 y 0 sin fecha | pendiente |
+| N9.81-F1-03 | F1-03: Louder: medir la utilidad tras F1-01/F1-02 | data/fuentes.yaml | cifra guardada en la sección y comprobación `validar` de «fuente sin aporte único en 90 días» | pendiente |
+| N9.81-F1-04 | F1-04: Heavy Harmonies: robots.txt ambiguo | data/fuentes.yaml | prueba con el archivo de muestra de hoy y con una versión sin `Allow` | pendiente |
+| N9.81-F1-05 | F1-05: Heavy Harmonies: discos que solo vienen de una fuente prohibida | data/fuentes.yaml | `validar` falla si hay discos cuyo único origen está `prohibida` | pendiente |
+| N9.81-F1-06 | F1-06: `http.py`: respetar `Crawl-delay` del robots.txt | config.yaml, http.py | prueba con robots de muestra y con `peticiones.intervalos` | pendiente |
+| N9.81-F1-07 | F1-07: PopMatters: tratar 406 como bloqueo y corregir la nota del YAML | data/fuentes.yaml | prueba de `es_bloqueo(406, …)` y estado «bloqueada» en la carga | pendiente |
+| N9.81-F1-08 | F1-08: Glide: guardar qué recibió la Action y averiguar por qué sale vacía | data/fuentes.yaml | `estado_fuentes.detalle` de `glide` no vacío si hay 0 items | pendiente |
+| N9.81-F1-10 | F1-10: Lector `wp_rest` genérico | lectores.py | prueba con respuesta guardada y paridad con el lector RSS sobre 100 titulares | pendiente |
+| N9.81-F1-09 | F1-09: Whiskey Riff: leer por REST con fecha y filtro | data/fuentes.yaml | items con fecha < 15-mar-2026 > 0 y peticiones ≤ 60 (cálculo: 14,7 entradas/día × 711 días de ventana ≈ 10.450 entradas ⇒ ≈ 105 peticiones sin `search`; con `search=album` bastantes menos, sin medir) | pendiente |
+| N9.81-F1-11 | F1-11: `scm_resenas` por REST | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
+| N9.81-F1-12 | F1-12: `scm_noticias` por REST | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
+| N9.81-F1-13 | F1-13: `americanauk` por REST | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
+| N9.81-F1-14 | F1-14: `twangville` por REST | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
+| N9.81-F1-15 | F1-15: `klof` por REST | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
+| N9.81-F1-16 | F1-16: `americanahighways` por REST | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
+| N9.81-F1-17 | F1-17: `metalplanet` por REST | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
+| N9.81-F1-18 | F1-18: `twangville`: `urls` → `/category/reviews/feed/` | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
+| N9.81-F1-19 | F1-19: `twangville`: añadir `Premiere` al `excluir` | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
+| N9.81-F1-20 | F1-20: `klof`: `urls` → `/category/albums/feed/` | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
+| N9.81-F1-21 | F1-21: `americanahighways`: `urls` → `/category/reviews/feed/` | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
+| N9.81-F1-22 | F1-22: `scm_resenas`: `urls` → `/category/reviews/feed/` | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
+| N9.81-F1-23 | F1-23: `getreadytorock`: leer la nota abriendo la reseña | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
+| N9.81-F1-24 | F1-24: `getreadytorock`: probar un feed filtrado | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
+| N9.81-F1-25 | F1-25: Peticiones condicionales en `http.py` | http.py | prueba con servidor simulado que da 304 y registro de «304» en `estado_fuentes` | pendiente |
+| N9.81-F1-26 | F1-26: Angelic Warlord: saltar si no cambió | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
+| N9.81-F1-27 | F1-27: `scm_radar`: descubrir la URL del año siguiente | data/fuentes.yaml | prueba con año simulado; aviso en `validar` si falta la URL del año en curso | pendiente |
+| N9.81-F1-28 | F1-28: `scm_radar`: avisar si falta un marcador `desde`/`hasta` | data/fuentes.yaml | prueba con página sin marcador: estado «aviso». 1 paso (aplicable a `pauseandplay`, `heavyharmonies`) | pendiente |
+| N9.81-F1-29 | F1-29: `scm_radar`: quitar duplicados entre sus 3 páginas | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
+| N9.81-F1-30 | F1-30: `estado_fuentes`: guardar items únicos y duplicados | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
+| N9.81-F1-31 | F1-31: Wikipedia: saltar páginas sin cambios con `revid` de la API | data/fuentes.yaml | prueba con mismo `revid` = 0 descargas | pendiente |
+| N9.81-F1-32 | F1-32: Pause & Play: semanas hasta el inicio de la ventana | data/fuentes.yaml | fecha mínima ≤ ventana o motivo documentado | pendiente |
+| N9.81-F1-33 | F1-33: Loudwire: no releer el calendario del año cerrado en el incremental | data/fuentes.yaml | incremental con 2 páginas y mismos discos | pendiente |
+| N9.81-F1-34 | F1-34: Loudwire: decidir sobre la cláusula de términos «(h) automated use … prohibited» | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
+| N9.81-F1-35 | F1-35: Holler: tratar como obsoleta | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
+| N9.81-F1-36 | F1-36: Comprobación `frescura_fuente` en `validar` | data/fuentes.yaml | falla con holler hoy | pendiente |
+| N9.81-F1-37 | F1-37: `estado_fuentes`: distinguir «vacía» de «sin coincidencias» | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
+| N9.81-F1-38 | F1-38: No Depression: medir y mejorar las 130 menciones sin artista/título | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
+| N9.81-F1-39 | F1-39: Fireworks: leer números anteriores | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
+| N9.81-F1-40 | F1-40: MelodicRock: medir si hay archivo paginado | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
+| N9.81-F1-41 | F1-41: CST: añadir `files/rss/cdreviews.xml` como fuente de reseñas | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
+| N9.81-F1-42 | F1-42: Muestras guardadas de HTML y prueba de patrón para las fuentes `texto` | data/fuentes.yaml | el parser frente a cambios de la web (hoy solo se ve en la carga) | pendiente |
+| N9.81-F1-43 | F1-43: Alerta por caída de items respecto a la carga anterior | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
+| N9.81-F1-44 | F1-44: `americanauk`: abrir solo las reseñas sin nota | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
+| N9.81-F1-45 | F1-45: Documentar los vetos de IA en `robots.txt` | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
+| N9.81-F1-46 | F1-46: Guardar los términos de uso de cada fuente | data/revision_terminos.csv | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
+| N9.81-F1-47 | F1-47: `robots.txt` por fuente en `estado_fuentes` | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
+| N9.81-F1-48 | F1-48: Revisión trimestral de las apagadas | data/fuentes.yaml | la comprobación falla si una apagada por robots pasa a permitir | pendiente |
+| N9.81-F2-03 | F2-03: Lector `wp` (API REST de WordPress) para las fuentes WordPress | data/fuentes.yaml | el lector `wp` y el RSS sobre las mismas fechas dan el mismo conjunto de títulos (test con respuestas guardadas) y el nº de peticiones baja un 80 % | pendiente |
+| N9.81-F2-05 | F2-05: Leer las reseñas de The Quietus | data/fuentes.yaml | lector real sobre la página guardada da ≥ 10 items con artista y título correctos, 0 en «Books»/«Live Reviews»; los items sin datos no crecen | pendiente |
+| N9.81-F2-07 | F2-07: Dying Scene: titular actual | data/fuentes.yaml | sobre las 3 páginas guardadas el patrón da 2 items y 0 falsos (los «DS Show Review»/«Book Club» no entran) | pendiente |
+| N9.81-F2-08 | F2-08: Blabbermouth: medir y decidir | fuentes.yaml | informe con las 20 muestras y la decisión en `fuentes.yaml` | pendiente |
+| N9.81-F2-11 | F2-11: Leer las tiendas Shopify por `products.json` | data/fuentes.yaml | mismos discos distintos que hoy (21/11/30) más fecha en todos; sin merchandising | pendiente |
+| N9.81-F2-12 | F2-12: Deduplicar variantes de un mismo disco en el lector | data/fuentes.yaml | 64→21, 30→11, 49→30 | pendiente |
+| N9.81-F2-13 | F2-13: Frontiers y otras tiendas: descartar en origen lo anterior a la ventana | data/fuentes.yaml | descartes «no es nuevo» de `frontiers` ≤ 3 en la siguiente carga | pendiente |
+| N9.81-F2-14 | F2-14: Any Decent Music: fecha | data/fuentes.yaml | ≥ 90 % con fecha | pendiente |
+| N9.81-F2-16 | F2-16: The Line of Best Fit (reseñas): duplicados | data/fuentes.yaml | 537 items | pendiente |
+| N9.81-F2-17 | F2-17: The Line of Best Fit (reseñas): artista y título exactos | data/fuentes.yaml | ≥ 80 % de las 537 como candidato con artista, título y fecha | pendiente |
+| N9.81-F2-20 | F2-20: Angry Metal Guy: nota desde la etiqueta numérica | data/fuentes.yaml | ≥ 1.050 de 1.107 reseñas de AMG con nota; prueba con 5 casos reales | pendiente |
+| N9.81-F2-21 | F2-21: Revisar los términos de uso de las 27 webs y guardarlo como dato | data/revision_terminos.csv, validar.py | comprobación en `validar.py` que falla si falta una fuente | pendiente |
+| N9.81-F2-22 | F2-22: Contadores de acierto por fuente y alarma | validar.py | comprobación nueva en `docs/validacion.md`; con las páginas guardadas hoy debe señalar a esas 4 | pendiente |
+| N9.81-F2-24 | F2-24: Bandcamp Daily: llegar al inicio de la ventana | data/fuentes.yaml | fecha mínima de `lecturas/bandcampdaily.json` ≤ 2025-01-15; la carga larga se hace una sola vez y luego es incremental | pendiente |
+| N9.81-F2-26 | F2-26: Radar Deezer: priorizar artistas por rendimiento | data/fuentes.yaml | peticiones por carga −50 % sin perder discos (comparación con una carga completa) | pendiente |
+| N9.81-F2-28 | F2-28: Radar MusicBrainz: descubrir artistas por etiqueta | data/fuentes.yaml | informe de la medición y, si procede, aumento de discos nuevos con 0 falsos de otro género | pendiente |
+| N9.81-F2-29 | F2-29: Comprobar robots.txt cada semana | validar.py | informe en `docs/validacion.md`, falla si alguna URL queda prohibida | pendiente |
+| N9.81-F2-30 | F2-30: Alarma de frescura | data/fuentes.yaml | la alarma salta hoy para `regen`, `dyingscene` y `silverlining` | pendiente |
+| N9.81-F3-05 | F3-05: `yearendlists`: caché permanente de listas cerradas | data/fuentes.yaml | segunda lectura sin peticiones a esas URLs | pendiente |
+| N9.81-F3-06 | F3-06: `yearendlists`: limitar años a la ventana + 1 año de contexto | data/fuentes.yaml | `listas_anuales.json` conserva los años históricos que ya tenga (no borra) | pendiente |
+| N9.81-F3-10 | F3-10: `folking` y `beatsperminute`: URL final sin `www` | data/fuentes.yaml | `estado_fuentes` sin redirecciones | pendiente |
+| N9.81-F3-11 | F3-11: Peticiones condicionales (`ETag`/`If-Modified-Since`) en `http.py` | http.py | test con servidor simulado | pendiente |
+| N9.81-F3-12 | F3-12: Cachear los 404 de años aún no publicados | data/fuentes.yaml | segunda lectura sin repetirlas | pendiente |
+| N9.81-F3-13 | F3-13: `scm_nominados`: `desde: 2025` | data/fuentes.yaml | 0 404 en `detalle` | pendiente |
+| N9.81-F3-14 | F3-14: `holler_mejores`: `desde: 2025` | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
+| N9.81-F3-15 | F3-15: `scm_esenciales`: revisar el año 2020 (94 items) y no pedir 2026 antes del 1-dic | data/fuentes.yaml | máximo 25 items por año en `validar` o se justifica | pendiente |
+| N9.81-F3-18 | F3-18: `bpm_mejores`: recuperar los 2 que faltan | data/fuentes.yaml | 50 items | pendiente |
+| N9.81-F3-19 | F3-19: Validar el tamaño esperado de cada lista | fuentes.yaml | `validar` | pendiente |
+| N9.81-F3-20 | F3-20: Descubrir la URL anual por sitemap | data/fuentes.yaml | encuentra la entrada de 2025 sin URL escrita | pendiente |
+| N9.81-F3-21 | F3-21: `scm_esenciales`, `scm_nominados`, `holler_mejores` y demás con plantilla de año: no pedir el año en curso antes de su mes de publicación | data/fuentes.yaml | sin 404 del año en curso | pendiente |
+| N9.81-F3-22 | F3-22: `paste_mejores`: apagar y sonda mensual | data/fuentes.yaml | `validar` sin «bloqueada» permanente | pendiente |
+| N9.81-F3-25 | F3-25: `ucr_lanzamientos`: pedir `{año+1}` desde el 1-nov | data/fuentes.yaml | aparecen items de enero del año siguiente cuando exista la página | pendiente |
+| N9.81-F3-26 | F3-26: `ucr_lanzamientos`: no depender de la frase `texto.desde` | data/fuentes.yaml | prueba con la página sin la frase | pendiente |
+| N9.81-F3-33 | F3-33: `radar_deezer`: paralelizar y bajar el intervalo a lo permitido | data/fuentes.yaml | tiempo medido de la lectura, 0 respuestas 429 | pendiente |
+| N9.81-F3-34 | F3-34: `radar_deezer`: no gastar 58 % de las peticiones en vecinos de bajo rendimiento | data/fuentes.yaml | mismo número de discos nuevos con menos peticiones | pendiente |
+| N9.81-F3-35 | F3-35: `radar_deezer`: escalonar el refresco de `relacionados` | data/fuentes.yaml | ninguna ejecución renueva más del 15 % | pendiente |
+| N9.81-F3-36 | F3-36: `radar_deezer`: homónimos | data/fuentes.yaml | baja del 14 % medido | pendiente |
+| N9.81-F3-39 | F3-39: `radar_musicbrainz`: contar peticiones reales y no solo tramos | data/fuentes.yaml | `estado_fuentes` con cifra real | pendiente |
+| N9.81-F3-40 | F3-40: `radar_musicbrainz`: volcado JSON de release-group | data/fuentes.yaml | mismos discos o más con 0 llamadas | pendiente |
+| N9.81-F3-41 | F3-41: `radar_musicbrainz`: etiquetas de disco para todos los géneros | data/fuentes.yaml | discos nuevos medidos en una semana | pendiente |
+| N9.81-F3-46 | F3-46: Cifras de `docs/arquitectura.md` §8 sin respaldo | data/fuentes.yaml | un fichero por carga | pendiente |
+| N9.81-F3-47 | F3-47: Listas anuales: no releer cada día | data/fuentes.yaml | segunda ejecución del día no pide esas páginas | pendiente |
+| N9.81-F2-04 | F2-04: Peticiones condicionales (`ETag` / `If-Modified-Since`) en `http.py` | http.py | prueba con servidor simulado que responde 304; contador de «304» en `estado_pipeline.json` | pendiente |
+| N9.81-F2-06 | F2-06: «Album of the Week» de The Quietus | data/fuentes.yaml | test con 3 titulares reales guardados | pendiente |
+| N9.81-F2-09 | F2-09: Silver Lining: titulares sin comillas | data/fuentes.yaml | sobre los 54 titulares guardados da ≥ 14 de 17 correctos y 0 falsos positivos | pendiente |
+| N9.81-F2-10 | F2-10: Silver Lining: fecha de salida desde el titular | data/fuentes.yaml | `exactitud` de `silverlining` ≥ 0,5 en la siguiente carga | pendiente |
+| N9.81-F2-15 | F2-15: Any Decent Music: duplicados por URL | data/fuentes.yaml | 16 items | pendiente |
+| N9.81-F2-18 | F2-18: The Line of Best Fit (reseñas): parar al llegar a lo ya visto | data/fuentes.yaml | peticiones medidas por carga ≤ 3 en una semana normal | pendiente |
+| N9.81-F2-19 | F2-19: Stereogum: URL canónica y menciones perdidas | data/fuentes.yaml | sin redirecciones en el registro de peticiones; lista de los 8 con su causa | pendiente |
+| N9.81-F2-23 | F2-23: Line of Best Fit calendario: nombre limpio | data/fuentes.yaml | 0 items con `[` en `artista` en `lecturas/lineofbestfit.json` | pendiente |
+| N9.81-F2-25 | F2-25: Radar Deezer: respuestas más pequeñas | data/fuentes.yaml | mismos items que con `limit=50` en esos 30 artistas | pendiente |
+| N9.81-F2-27 | F2-27: Radar ListenBrainz: guardar el embudo | data/fuentes.yaml | campo presente y gráfica en `docs/informe.md` | pendiente |
+| N9.81-F2-31 | F2-31: `punkrocktheory`: decidir | fuentes.yaml | test que exige `nota` en toda fuente con `activa: false` | pendiente |
+| N9.81-F2-32 | F2-32: Psychedelic Baby: patrón «Ahead of New Album» | data/fuentes.yaml | test con 3 titulares reales (2 positivos, 1 negativo) | pendiente |
+| N9.81-F3-07 | F3-07: `yearendlists`: aprovechar el uuid de `/albums/` | data/fuentes.yaml | porcentaje de aciertos medido y guardado en un test | pendiente |
+| N9.81-F3-08 | F3-08: `yearendlists`: usar la señal «número de listas» | data/fuentes.yaml | `validar` comprueba que se rellena | pendiente |
+| N9.81-F3-23 | F3-23: `hh_mejores`: quitar 2016–2018 y documentar la decisión | data/fuentes.yaml | sin «prohibida» por años que ni dan datos | pendiente |
+| N9.81-F3-24 | F3-24: Comprobar la regla de robots con la «token» del producto | data/fuentes.yaml | informe de qué webs cambian de estado, sin cambiarlas | pendiente |
+| N9.81-F3-27 | F3-27: `escape`: revisar el patrón y usar `If-Modified-Since` | data/fuentes.yaml | items recuperables medidos (1 de ~36 «COMING» hoy) | pendiente |
+| N9.81-F3-28 | F3-28: `burningminds_aor`: medir la página y buscar histórico/RSS | data/fuentes.yaml | items por carga > 4 o justificación | pendiente |
+| N9.81-F3-29 | F3-29: `rmr_*`: probar listas mensuales de `print_chart` | data/fuentes.yaml | una muestra guardada y un `lector` nuevo si compensa | pendiente |
+| N9.81-F3-30 | F3-30: `rmr_bluesrock`: añadir la columna género al patrón | data/fuentes.yaml | `genero` relleno | pendiente |
+| N9.81-F3-31 | F3-31: `shfl`, `synthpopfanatic_mejores`, `postpunk_mejores`: tests con muestra guardada | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
+| N9.81-F3-37 | F3-37: `radar_deezer`: probar `/editorial/{genre}/releases` y `/chart` | data/fuentes.yaml | muestra guardada y discos nuevos medidos | pendiente |
+| N9.81-F3-42 | F3-42: Separar el origen real de la etiqueta `radar_musicbrainz` | data/fuentes.yaml | `solo` por fuente coherente con las lecturas | pendiente |
+| N9.81-F3-43 | F3-43: `radar_listenbrainz`: leer solo las semanas nuevas | data/fuentes.yaml | la segunda lectura pide 2–3 semanas, no 16 | pendiente |
+| N9.81-F3-44 | F3-44: `wikipedia`: no pedir las páginas que dan 404 cada vez | data/fuentes.yaml | 0 404 | pendiente |
+| N9.81-F3-45 | F3-45: `wikipedia`: probar la API de `wikitext` | data/fuentes.yaml | mismo número de discos | pendiente |
