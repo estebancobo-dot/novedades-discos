@@ -1224,7 +1224,7 @@ for (const ancho of [360, 412, 768, 1280]) {
     // en pantalla: con un disco de otro año en la fecha de hoy, «Lo mejor» enseña la sección
     DATOS.discos.push(falso('prueba-f8', (Number(HOY.slice(0, 4)) - 1) + HOY.slice(4)));
     estado.orden = 'mejor'; if (!estado.anio) estado.anio = anioPorDefecto(); pintar();
-    const seccion = document.querySelector('[data-seccion="tal-dia"] h2')?.innerText || '';
+    const seccion = document.querySelector('[data-seccion="tal-dia"] h2')?.textContent || '';
     DATOS.discos.pop();
     return { hay, nadie, seccion };
   });
