@@ -1,6 +1,6 @@
 # Qué comprobar tú mismo
 
-Comprobado contra **la web publicada**. ✓ = el cambio está ahí; ✗ = todavía no; ? = no se pudo comprobar.
+Comprobado contra **la rama (site/ local)**. ✓ = el cambio está ahí; ✗ = todavía no; ? = no se pudo comprobar.
 
 | Tarea | Estado | Qué ver |
 |---|---|---|
@@ -56,7 +56,7 @@ Comprobado contra **la web publicada**. ✓ = el cambio está ahí; ✗ = todav�
 | N9.88 | ✓ | Artista con 100 discos: aviso del tope de MusicBrainz (A12) |
 | N9.88 | ✓ | Escritorio: página del artista a 1040 px con cabecera en dos columnas (A13) |
 | N9.88 | ✓ | Un solo aviso para lectores de pantalla en lugar de todo main (A16) |
-| N9.94 | ✓ | Recarga: la previa de la página se ve con sus portadas desde el primer momento (no discos grises con el icono de imagen rota) |
+| N9.94 | ✗ | Recarga: la previa de la página se ve con sus portadas desde el primer momento (no discos grises con el icono de imagen rota) |
 | N9.94 | ✓ | Las portadas de Deezer se piden en webp (la mitad de bytes) |
 | N9.94 | ✓ | Ir a una ficha o a un artista y volver «Atrás» no recrea las imágenes de la lista |
 | N9.94 | ✓ | La portada de la ficha es la misma que ya se ve en la lista |
@@ -76,4 +76,4 @@ Comprobado contra **la web publicada**. ✓ = el cambio está ahí; ✗ = todav�
 | N9.34 | ✓ | Artista: ningún control táctil menor de 24 px |
 | N9.46 | ✓ | Recargar una ficha: «Cargando…» y no el listado inicial |
 | N9.73 | ✓ | Recarga sin saltos de maqueta (CLS 0) |
-| N9.24 | ✗ | Campos y selectores con borde visible (3:1) y filtros sin foco escapando |
+| N9.24 | ✓ | Campos y selectores con borde visible (3:1) y filtros sin foco escapando |
