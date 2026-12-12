@@ -1,15 +1,15 @@
 {
- "fecha": "2026-12-08T15:43:35+00:00",
+ "fecha": "2026-12-12T20:17:01+00:00",
  "capas": {
   "alcance": {
    "ok": 1
   },
   "clasificacion": {
-   "ok": 7
+   "ok": 6,
+   "fallo": 1
   },
   "datos": {
-   "ok": 10,
-   "fallo": 2
+   "ok": 12
   },
   "descubrimiento": {
    "ok": 3,
@@ -29,7 +29,8 @@
   },
   "procesos": {
    "ok": 19,
-   "aviso": 1
+   "aviso": 1,
+   "fallo": 3
   },
   "publicacion": {
    "ok": 1
@@ -42,8 +43,10 @@
    "ok": 5
   },
   "web": {
-   "ok": 151,
-   "sin_comprobar": 5
+   "ok": 148,
+   "fallo": 1,
+   "sin_comprobar": 69,
+   "aviso": 2
   }
  },
  "requisitos": {
@@ -154,7 +157,7 @@
    ]
   },
   "R13": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "clasificacion",
    "texto": "Clasificación correcta",
    "comprobaciones": [
@@ -260,7 +263,7 @@
    ]
   },
   "R26": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "datos",
    "texto": "Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces",
    "comprobaciones": [
@@ -619,7 +622,7 @@
    ]
   },
   "C1": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "web",
    "texto": "Página propia que se puede compartir (hoy es una ventana con #id)",
    "comprobaciones": [
@@ -1209,7 +1212,7 @@
    ]
   },
   "L3": {
-   "estado": "ok",
+   "estado": "aviso",
    "capa": "web",
    "texto": "Textos en archivos por idioma (site/i18n/es.json, en.json)",
    "comprobaciones": [
@@ -1227,7 +1230,7 @@
    ]
   },
   "L5": {
-   "estado": "ok",
+   "estado": "aviso",
    "capa": "web",
    "texto": "Todos los textos existen en los dos idiomas y no queda texto sin traducir",
    "comprobaciones": [
@@ -1449,7 +1452,7 @@
   "R46": {
    "estado": "ok",
    "capa": "datos",
-   "texto": "Decisiones de géneros y subgéneros explicadas (de dónde sale cada familia y cada regla) en docs/taxonomia.md",
+   "texto": "Decisiones de géneros y subgéneros explicadas (de dónde sale cada familia y cada regla) en docs/fuentes-y-generos.md",
    "comprobaciones": [
     "doc_taxonomia"
    ]
@@ -1486,6 +1489,30 @@
     "taxonomia_util"
    ]
   },
+  "P12": {
+   "estado": "fallo",
+   "capa": "procesos",
+   "texto": "Los ficheros de datos no se acercan al límite de GitHub: aviso al 70 % de 50 MiB y fallo al 95 % (candidatos.json estaba al 99,85 %)",
+   "comprobaciones": [
+    "tamano_ficheros"
+   ]
+  },
+  "P13": {
+   "estado": "fallo",
+   "capa": "procesos",
+   "texto": "Las cachés de páginas y lecturas no están en git (127.000 ficheros): viajan en la caché de Actions como un solo fichero comprimido",
+   "comprobaciones": [
+    "cache_fuera_de_git"
+   ]
+  },
+  "P14": {
+   "estado": "ok",
+   "capa": "procesos",
+   "texto": "El estado de la carga es verdadero: una parada por tiempo queda como «parcial» (código 75, aviso visible) y una ejecución a medias se ve en la validación",
+   "comprobaciones": [
+    "ejecucion_sin_parar"
+   ]
+  },
   "P8": {
    "estado": "ok",
    "capa": "procesos",
@@ -1495,7 +1522,7 @@
    ]
   },
   "P9": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "procesos",
    "texto": "Todas las peticiones del chat apuntadas con sus requisitos; su estado se calcula solo (data/peticiones.yaml)",
    "comprobaciones": [
@@ -1850,7 +1877,7 @@
    ]
   },
   "X50": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "datos",
    "texto": "El porcentaje de discos con enlace directo (no solo búsqueda) en Tidal, Spotify y Apple Music no baja de lo que hay hoy (35 %, 35 % y 45 %)",
    "comprobaciones": [
@@ -1919,6 +1946,518 @@
    "texto": "Con una semana elegida hay flechas para ir a la semana anterior y a la siguiente (la siguiente se desactiva en la semana actual)",
    "comprobaciones": [
     "web:X57"
+   ]
+  },
+  "X58": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Los títulos de las tarjetas y del ranking se leen enteros hasta en 2 líneas (no se cortan en una) y todas las tarjetas de una fila tienen la misma altura",
+   "comprobaciones": [
+    "web:X58"
+   ]
+  },
+  "X63": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Ningún control visible mide menos de 24 px (WCAG 2.5.8; los enlaces dentro de un texto están exentos) y «Ver todo» y las casillas tienen zona de toque de 44 px",
+   "comprobaciones": [
+    "web:X63"
+   ]
+  },
+  "X59": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "En móvil las pestañas de familia avisan con un degradado de que hay más, «Géneros» se alcanza deslizando y la pestaña activa siempre se ve",
+   "comprobaciones": [
+    "web:X59"
+   ]
+  },
+  "X60": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Al buscar no hay fechas rápidas (se busca en todos los años) y una búsqueda sin resultados dice qué se buscó y ofrece un botón que quita los filtros",
+   "comprobaciones": [
+    "web:X60"
+   ]
+  },
+  "X61": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Mi música vacío tiene un botón «Ver novedades» dentro del contenido que lleva a Novedades",
+   "comprobaciones": [
+    "web:X61"
+   ]
+  },
+  "X62": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "La ficha de un disco sin reseñas muestra la sección compacta (no un título grande), deja 16 px tras la descripción del subgénero y los botones anterior/siguiente no tienen borde doble",
+   "comprobaciones": [
+    "web:X62"
+   ]
+  },
+  "X64": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "En Filtros las fechas están en una sola sección (un título de fechas con «Año y mes» dentro) y «Año y mes» plegado no deja hueco",
+   "comprobaciones": [
+    "web:X64"
+   ]
+  },
+  "X65": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "El número de cada día del calendario va sobre fondo opaco con contraste ≥ 4,5 : 1 en claro y oscuro",
+   "comprobaciones": [
+    "web:X65"
+   ]
+  },
+  "X66": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Géneros tiene saltos a cada familia y la barra inferior no marca ningún destino mientras se está en esa pantalla",
+   "comprobaciones": [
+    "web:X66"
+   ]
+  },
+  "X67": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "La ficha del artista no repite el mismo disco en dos estadísticas ni repite etiquetas",
+   "comprobaciones": [
+    "web:X67"
+   ]
+  },
+  "X68": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "La ficha del disco tiene un bloque de datos etiqueta→valor (tipo, fecha, sello y, si hay canciones, duración) que no desborda y deja los botones de guardar a la vista en la primera pantalla",
+   "comprobaciones": [
+    "web:X68"
+   ]
+  },
+  "X69": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Los botones de escuchar y comprar de la ficha miden al menos 44 px de alto y llevan un monograma de color con la inicial del servicio",
+   "comprobaciones": [
+    "web:X69"
+   ]
+  },
+  "X70": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "La ficha del disco tiene un enlace «Avisar de un error» que abre una incidencia de GitHub con el título y el id del disco ya escritos",
+   "comprobaciones": [
+    "web:X70"
+   ]
+  },
+  "X71": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Cada reseña con fecha muestra la antigüedad relativa («hace N d») junto a la fecha completa",
+   "comprobaciones": [
+    "web:X71"
+   ]
+  },
+  "X72": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "En la lista de canciones de la ficha se marca como «Más escuchada» solo la canción con más popularidad en Deezer, y ninguna si no hay ese dato",
+   "comprobaciones": [
+    "web:X72"
+   ]
+  },
+  "X73": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "La página del artista muestra sus artistas parecidos (solo los que también están en la web) con su fuente, y cada uno se puede abrir",
+   "comprobaciones": [
+    "web:X73"
+   ]
+  },
+  "X74": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Las reseñas que AnyDecentMusic marca como «Print edition only» llevan la etiqueta «solo edición impresa» y esa marca no queda pegada a la frase",
+   "comprobaciones": [
+    "web:X74"
+   ]
+  },
+  "X75": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "En las listas de la ficha («Parecidos», «Más de este artista») la fecha de cada fila ocupa una sola línea",
+   "comprobaciones": [
+    "web:X75"
+   ]
+  },
+  "X76": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "El filtro de tipo de la discografía del artista enseña cuántos discos hay de cada tipo",
+   "comprobaciones": [
+    "web:X76"
+   ]
+  },
+  "X77": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "La página del artista tiene el botón «Compartir» y el enlace «Avisar de un error» (incidencia de GitHub con el nombre del artista ya escrito)",
+   "comprobaciones": [
+    "web:X77"
+   ]
+  },
+  "X78": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Los botones y enlaces de la página del artista miden al menos 24 × 24 px (WCAG 2.5.8)",
+   "comprobaciones": [
+    "web:X78"
+   ]
+  },
+  "X79": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "La tabla de lanzamientos en móvil no tiene filas altísimas: cada celda cabe en una línea (con «…» si es larga) y ninguna columna queda estrecha",
+   "comprobaciones": [
+    "web:X79"
+   ]
+  },
+  "X80": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "La cabecera del artista muestra cuántos seguidores tiene en Deezer cuando hay dato",
+   "comprobaciones": [
+    "web:X80"
+   ]
+  },
+  "X81": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "La página del artista tiene un botón que carga el reproductor de Deezer con sus canciones más populares (solo al pulsar)",
+   "comprobaciones": [
+    "web:X81"
+   ]
+  },
+  "X82": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Si el artista tiene más de 12 discos, la discografía tiene un buscador por título que filtra y conserva el foco",
+   "comprobaciones": [
+    "web:X82"
+   ]
+  },
+  "X84": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "La cabecera del artista muestra su foto de Deezer, con texto alternativo y enlace a su página de Deezer como crédito, solo si hay artista de Deezer",
+   "comprobaciones": [
+    "web:X84"
+   ]
+  },
+  "X85": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "La ficha del disco usa letra legible en móvil (datos 16 px, botones 15 px, reseñas 15 px, nada por debajo de 13 px) y no parte el nombre del medio de las reseñas letra a letra",
+   "comprobaciones": [
+    "web:X85"
+   ]
+  },
+  "X86": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "La página del artista no tiene texto por debajo de 13 px, no repite el nombre del artista en cada tarjeta y el enlace «Avisar de un error» está en su propia línea sin mayúsculas",
+   "comprobaciones": [
+    "web:X86"
+   ]
+  },
+  "X87": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Al recargar una dirección de ficha o de artista no se ve primero el listado inicial: se ve «Cargando…» hasta que llegan los datos",
+   "comprobaciones": [
+    "web:X87"
+   ]
+  },
+  "X88": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Ningún texto visible baja de 13 px en las tarjetas, la lista, la tabla, Lo mejor, Próximos, Mi música y Géneros, ni en móvil ni en escritorio",
+   "comprobaciones": [
+    "web:X88"
+   ]
+  },
+  "X89": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "En la tabla y en la ficha ningún botón ni selector mide menos de 24 px de alto y los enlaces de la tabla muestran un anillo de foco al usar el teclado",
+   "comprobaciones": [
+    "web:X89"
+   ]
+  },
+  "X90": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Las tarjetas marcan los discos destacados, la línea de género no se corta con puntos suspensivos y el nº de reseñas se ve también cuando hay nota",
+   "comprobaciones": [
+    "web:X90"
+   ]
+  },
+  "X91": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "El listado se puede ordenar por «Más escuchados» (de más a menos fama) y por artista de la A a la Z",
+   "comprobaciones": [
+    "web:X91"
+   ]
+  },
+  "X92": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "En la tabla ordenada por fecha lo ya publicado va primero y lo anunciado va después",
+   "comprobaciones": [
+    "web:X92"
+   ]
+  },
+  "X93": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "«Destacados» es un botón a la vista junto a los periodos y las etiquetas de periodo son iguales en la barra y en el panel de filtros",
+   "comprobaciones": [
+    "web:X93"
+   ]
+  },
+  "X94": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "En móvil la tabla enseña entero el título del disco, sin desplazarse a los lados",
+   "comprobaciones": [
+    "web:X94"
+   ]
+  },
+  "X95": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Si no llegan los datos, la web dice qué pasa sin números técnicos y ofrece «Reintentar», que vuelve a cargar",
+   "comprobaciones": [
+    "web:X95"
+   ]
+  },
+  "X96": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "En la ficha «Escuchar» y «Comprar» van antes de «Qué dice la crítica» y a menos de dos pantallas de la cabecera",
+   "comprobaciones": [
+    "web:X96"
+   ]
+  },
+  "X97": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "La antigüedad de las reseñas dice «hace 1 mes», «hace 2 meses», «hace 1 año», sin errores de singular y plural",
+   "comprobaciones": [
+    "web:X97"
+   ]
+  },
+  "X98": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Con más de 6 listas de fin de año la ficha enseña 5 y un botón «Ver las N listas» muestra el resto",
+   "comprobaciones": [
+    "web:X98"
+   ]
+  },
+  "X99": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Los títulos de sección de la ficha tienen el mismo nivel, hay separación antes de la crítica, el selector de servicio tiene estilo y el aviso de fecha se entiende",
+   "comprobaciones": [
+    "web:X99"
+   ]
+  },
+  "X100": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "La portada no salta al llegar los datos: el desplazamiento de diseño (CLS) de la carga es menor de 0,06 en móvil y de 0,03 en escritorio (antes 0,075 y 0,037)",
+   "comprobaciones": [
+    "web:X100"
+   ]
+  },
+  "X101": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Abrir una ficha no descarga el año entero antes de pintarla: el archivo del año se pide después de llegar el detalle",
+   "comprobaciones": [
+    "web:X101"
+   ]
+  },
+  "X102": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "La carga de la portada respeta el presupuesto de data/presupuesto_rendimiento.yaml (peso y número de peticiones)",
+   "comprobaciones": [
+    "web:X102"
+   ]
+  },
+  "X103": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Con conexión lenta (3G o ahorro de datos) abrir una ficha no descarga el año entero y la ficha sale igual",
+   "comprobaciones": [
+    "web:X103"
+   ]
+  },
+  "X104": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "El puesto del año de la ficha viene en el detalle del disco, coincide con el calculado con el año entero y abrir la ficha no pide el archivo del año",
+   "comprobaciones": [
+    "web:X104"
+   ]
+  },
+  "X120": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "En escritorio (1280 px) los 4 destinos están en la misma fila que la marca y el buscador (fila de 80 px como mucho, sin segunda barra); en el móvil la barra de destinos sigue fija abajo",
+   "comprobaciones": [
+    "web:X120"
+   ]
+  },
+  "X121": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Teclado (APG): Escape cierra la ficha y la leyenda y el foco vuelve al elemento que las abrió; las pestañas de familia cambian con las flechas y el foco se queda en la activa",
+   "comprobaciones": [
+    "web:X121"
+   ]
+  },
+  "X122": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Filtro «Reseñado por» en Filtros: el índice lleva el medio de cada reseña (solo medios con muchos discos, sube menos de 60 KB comprimido), el filtro deja solo discos reseñados por ese medio y se guarda en la dirección",
+   "comprobaciones": [
+    "web:X122"
+   ]
+  },
+  "X123": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "A1 y A16: el foco no cae en el cuerpo al filtrar la discografía (vuelve al chip o al selector pulsado) ni al entrar en la página del artista (va al nombre), y <main> deja de ser aria-live: un solo aviso para lectores de pantalla",
+   "comprobaciones": [
+    "web:X123"
+   ]
+  },
+  "X124": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "A2 y A3: los chips de tipo llevan aria-pressed, una búsqueda sin resultados en la discografía lo dice y ofrece quitar filtros, un artista que no existe tiene mensaje propio (sin hablar de filtros) y un artista sin ficha de MusicBrainz lo explica",
+   "comprobaciones": [
+    "web:X124"
+   ]
+  },
+  "X125": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "A4, A7 y A8: la página del artista tiene un solo h1 con el nombre (la marca y la barra dejan de contar como encabezado), ningún disco sale a la vez como tarjeta y como fila de la discografía y los controles de orden tienen nombres distintos",
+   "comprobaciones": [
+    "web:X125"
+   ]
+  },
+  "X126": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "A5 y A6: sin controles táctiles menores de 24 px, selectores de 36 px o más, filas de discografía y enlaces de la cabecera de 44 px o más, y cabecera móvil de 480 px como mucho sin «Primer disco conocido»",
+   "comprobaciones": [
+    "web:X126"
+   ]
+  },
+  "X127": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "A9, A10 y A12: foto y fans por cada artista con el mismo nombre, enlaces externos (MusicBrainz por MBID; Bandcamp solo si el dato existe) con rel=noopener y aviso del tope de 100 discos de MusicBrainz con enlace al resto",
+   "comprobaciones": [
+    "web:X127"
+   ]
+  },
+  "X128": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "A11: tipo, orden y búsqueda de la discografía van en la dirección (dtipo, dorden, dq), sin «desde=» vacío, y la recarga los conserva",
+   "comprobaciones": [
+    "web:X128"
+   ]
+  },
+  "X129": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "A13 y A14: en escritorio el contenido del artista mide 1040 px como mucho con la cabecera en dos columnas; el presupuesto del artista (1,2 MB y LCP 2,5 s en la publicada) está escrito y rendimiento.cjs lo mide",
+   "comprobaciones": [
+    "web:X129"
+   ]
+  },
+  "X130": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "A15: contraste real (axe-core, color-contrast) sin fallos en la página del artista, con y sin homónimos, en móvil y escritorio",
+   "comprobaciones": [
+    "web:X130"
+   ]
+  },
+  "X131": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "F1: la previa de index.html (y su precarga) solo lleva direcciones de imagen válidas (nada de «dz:» ni «caa:») y sus portadas se ven pintadas, no «imagen rota», mientras llegan los datos; la medida de fluidez lo comprueba también en la web publicada (--url)",
+   "comprobaciones": [
+    "web:X131"
+   ]
+  },
+  "X132": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "F2: tests/e2e/fluidez.cjs mide por fotograma destellos A→B→A, imágenes recreadas, saltos de maqueta, portadas visibles pintadas a 250 ms / 1 s / 3 s tras un scroll rápido y LoAF; los límites están en data/presupuesto_rendimiento.yaml (fluidez_*) y corre en Pruebas",
+   "comprobaciones": [
+    "web:X132"
+   ]
+  },
+  "X133": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "F3: inicio.json se precarga en <head> y no espera a las portadas; las portadas de la previa van en webp; la primera tarjeta de la previa y la del listado real están a la misma altura (salto ≤ 4 px)",
+   "comprobaciones": [
+    "web:X133"
+   ]
+  },
+  "X134": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "F4: abrir y cerrar una ficha, o ir a un artista y volver con «Atrás», conserva las mismas imágenes de las tarjetas (no se recrean)",
+   "comprobaciones": [
+    "web:X134"
+   ]
+  },
+  "X135": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "F5: la portada de la ficha usa la misma dirección que ya se ve en el listado (sin otra petición) y sale pintada en el primer fotograma",
+   "comprobaciones": [
+    "web:X135"
+   ]
+  },
+  "X136": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "F6: las portadas fuera de la pantalla no llevan «src» (las pide un cargador con IntersectionObserver y espera); un scroll rápido no las pide todas, las que se quedan a la vista se pintan y las de Deezer se piden en webp",
+   "comprobaciones": [
+    "web:X136"
+   ]
+  },
+  "X137": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "F7 y F8: el cambio de pantalla es un fundido (View Transitions) si el navegador lo soporta y sigue funcionando si no; el service worker sirve el cascarón de lo guardado y actualiza detrás, con app.js y styles.css versionados por contenido en index.html",
+   "comprobaciones": [
+    "web:X137"
    ]
   }
  },
@@ -2071,34 +2610,29 @@
    ]
   },
   "muestra_de_referencia": {
-   "estado": "ok",
-   "valor": 89.9,
-   "detalle": "62 de 69 discos de referencia exactamente bien; mínimo 85.0 %",
+   "estado": "fallo",
+   "valor": 78.2,
+   "detalle": "115 de 147 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: le falta synthwave; falta la familia synthdark",
-    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
+    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
     "Art d’Ecco – Scheele's Green: le falta glam-sleaze",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
     "Kahil El’Zabar – Sketches For Trane: debía quedar fuera",
-    "Hildur Guðnadóttir; Deutsches Symphonie-Orchester Berlin, Robert Ames – This Will Be Us: debía quedar fuera"
+    "Hildur Guðnadóttir; Deutsches Symphonie-Orchester Berlin, Robert Ames – This Will Be Us: debía quedar fuera",
+    "Erykah Badu & The Alchemist – Before the World Blows: debía quedar fuera",
+    "Stray Kids – Karma: debía quedar fuera",
+    "Ninajirachi – I Love My Computer: debía quedar fuera"
    ]
   },
   "acuerdo_wikipedia": {
    "estado": "ok",
-   "valor": 97.8,
-   "detalle": "529 de 541 discos con la familia que indica Wikipedia; mínimo 85.0 %",
+   "valor": 98.9,
+   "detalle": "188 de 190 discos con la familia que indica Wikipedia; mínimo 85.0 %",
    "ejemplos": [
-    "Sharon Van Etten & The Attachment Theory – Sharon Van Etten & The Attachment Theory: Wikipedia «Rock», aquí ['country', 'folk']",
-    "Split Dogs – Here To Destroy: Wikipedia «Rock», aquí ['punkgarage']",
-    "Lael Neale – Altogether Stranger: Wikipedia «Rock», aquí ['folk']",
-    "Lido Pimienta – La Belleza: Wikipedia «R&B», aquí ['rock']",
-    "Cwfen – Sorrows: Wikipedia «Post-punk», aquí ['metal']",
-    "The Gregg Allman Band – One Night in DC, May 15, 1984: Wikipedia «Rock», aquí ['blues', 'hardrock']",
-    "We Are Scientists – Qualifying Miles: Wikipedia «Rock», aquí ['indiepop', 'punkgarage']",
-    "Pile – Sunshine and Balance Beams: Wikipedia «Rock», aquí ['punkgarage']",
-    "Bryan Adams – Roll with the Punches: Wikipedia «Rock», aquí ['indiepop']",
-    "This Is Lorelei – Holo Boy: Wikipedia «Rock», aquí ['indiepop']"
+    "The Damned – Not Like Everybody Else: Wikipedia «Rock», aquí ['punkgarage', 'synthdark']",
+    "The Gregg Allman Band – Great as Ever: Live in Philadelphia 86: Wikipedia «Rock», aquí ['blues', 'hardrock']"
    ]
   },
   "fuentes_estado": {
@@ -2148,6 +2682,31 @@
    "detalle": "Bandcamp ≥ 4 s, MusicBrainz ≥ 1 s",
    "ejemplos": []
   },
+  "tamano_ficheros": {
+   "estado": "fallo",
+   "valor": 99.8,
+   "detalle": "el fichero más grande ocupa el 100 % de 50 MiB (aviso 70 %, fallo 95 %)",
+   "ejemplos": [
+    "data/candidatos.json: 49.9 MiB (100 % del aviso de GitHub)",
+    "data/discos.json: 40.0 MiB (80 % del aviso de GitHub)"
+   ]
+  },
+  "cache_fuera_de_git": {
+   "estado": "fallo",
+   "valor": 127351,
+   "detalle": "ficheros de caché versionados en git (deben ser 0; el siguiente guardado de la carga los saca con `git rm --cached`)",
+   "ejemplos": [
+    "data/cache/http/00002603469319840039ebcc99533d3c6a87a1a7.json",
+    "data/cache/http/0000ac8bb92b81361e91fd4f706cc677f3d72538.json",
+    "data/cache/http/0000f63e48e3ebfd9ed32b3736a2b79de34713c6.json"
+   ]
+  },
+  "ejecucion_sin_parar": {
+   "estado": "ok",
+   "valor": "terminada",
+   "detalle": "la última ejecución terminó",
+   "ejemplos": []
+  },
   "robots_activo": {
    "estado": "ok",
    "valor": null,
@@ -2166,7 +2725,7 @@
   },
   "configuracion_valida": {
    "estado": "ok",
-   "valor": 80,
+   "valor": 81,
    "detalle": "fuentes configuradas",
    "ejemplos": []
   },
@@ -2215,30 +2774,27 @@
   "cobertura_campos": {
    "estado": "ok",
    "valor": {
-    "portada": 95.4,
+    "portada": 95.3,
     "fecha_exacta": 94.4,
-    "sello": 92.0,
-    "pistas": 93.5,
+    "sello": 91.9,
+    "pistas": 93.4,
     "subgenero": 89.3,
     "enlace_escucha": 92.4
    },
-   "detalle": "12727 discos ya publicados",
+   "detalle": "12755 discos ya publicados",
    "ejemplos": []
   },
   "cobertura_portadas": {
    "estado": "ok",
-   "valor": 95.4,
+   "valor": 95.3,
    "detalle": "mínimo 95 %",
    "ejemplos": []
   },
   "enlace_directo": {
-   "estado": "fallo",
-   "valor": "tidal 31.1 % · spotify 35.3 % · apple 40.8 %",
+   "estado": "ok",
+   "valor": "tidal 34.5 % · spotify 38.4 % · apple 45.3 %",
    "detalle": "enlace directo por servicio",
-   "ejemplos": [
-    "tidal 31.1 % (mínimo 35 %)",
-    "apple 40.8 % (mínimo 45 %)"
-   ]
+   "ejemplos": []
   },
   "fuente_por_disco": {
    "estado": "ok",
@@ -2274,14 +2830,15 @@
    ]
   },
   "resenas_cobertura": {
-   "estado": "fallo",
+   "estado": "ok",
    "valor": {
-    "con_resena_pct": 45.0,
+    "con_resena_pct": 67.1,
+    "solo_radar_pct": 33.3,
     "media_por_disco": 2.1,
     "con_3_o_mas": 1025,
     "con_agregador_integrado": 918
    },
-   "detalle": "5726 de 12727 discos publicados con reseñas (mínimo 50.0 %)",
+   "detalle": "67.1 % de los 8513 discos con fuente editorial tienen reseña (mínimo 50.0 %); 4242 discos solo de radar = 33.3 % del total (máximo 40.0 %); 5729 de 12755 con reseña en total",
    "ejemplos": []
   },
   "reseñas_con_frase": {
@@ -2311,16 +2868,16 @@
   "rendimiento_movil": {
    "estado": "ok",
    "valor": 98,
-   "detalle": "Lighthouse móvil 98 (mínimo 90) · 2026-12-04 · LCP 2.1 s · bloqueo 110 ms · 2019 elementos",
+   "detalle": "Lighthouse móvil 98 (mínimo 90) · 2026-12-12 · LCP 2.3 s · bloqueo 10 ms · 3092 elementos",
    "ejemplos": [
-    "fecha: 2026-12-04",
+    "fecha: 2026-12-12",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 2.1 s",
-    "tbt: 110 ms",
-    "cls: 0.034",
-    "fcp: 0.8 s",
-    "elementos: 2019",
-    "peso: Total size was 1,358 KiB"
+    "lcp: 2.3 s",
+    "tbt: 10 ms",
+    "cls: 0",
+    "fcp: 1.2 s",
+    "elementos: 3092",
+    "peso: Total size was 1,500 KiB"
    ]
   },
   "web_publicada": {
@@ -2346,13 +2903,13 @@
   },
   "capturas_al_dia": {
    "estado": "ok",
-   "valor": 0.1,
+   "valor": 0.0,
    "detalle": "días desde las capturas más antiguas (máximo 8)",
    "ejemplos": []
   },
   "fases_definidas": {
    "estado": "ok",
-   "valor": 12,
+   "valor": 20,
    "detalle": "fases con su lista de requisitos",
    "ejemplos": []
   },
@@ -2376,7 +2933,7 @@
   },
   "pruebas_existentes": {
    "estado": "ok",
-   "valor": 261,
+   "valor": 359,
    "detalle": "pruebas unitarias y de extremo a extremo",
    "ejemplos": []
   },
@@ -2394,21 +2951,36 @@
   },
   "estudio_repetible": {
    "estado": "ok",
-   "valor": 10,
+   "valor": 14,
    "detalle": "días desde el último estudio (máximo 120)",
    "ejemplos": []
   },
   "idiomas_completos": {
-   "estado": "ok",
-   "valor": 283,
-   "detalle": "textos en es, en completos y con los mismos huecos",
-   "ejemplos": []
+   "estado": "aviso",
+   "valor": 337,
+   "detalle": "textos en es, en completos y con los mismos huecos; 3 sin usar",
+   "ejemplos": [
+    "artista.etiqueta",
+    "ficha.oyentes",
+    "ficha.puesto"
+   ]
   },
   "paginas_de_disco": {
-   "estado": "ok",
-   "valor": 13013,
-   "detalle": "páginas de disco de 13013 (faltan 0, sin vista previa 0, sobran 0)",
-   "ejemplos": []
+   "estado": "fallo",
+   "valor": 9338,
+   "detalle": "páginas de disco de 13013 (faltan 3675, sin vista previa 0, sobran 56)",
+   "ejemplos": [
+    "big-thief-horsepower",
+    "legion-of-the-damned-defiant-resurrection",
+    "oh-sleeper-back-to-the-wild",
+    "wolves-at-the-gate-borderland",
+    "ider-looking-gorgeous-expecting-everything",
+    "ider-late-to-the-world",
+    "hamish-hawk-intriguer-tenderness",
+    "defecto-72-minutes",
+    "cloudy-june-berlin-melancholia",
+    "point-north-monument"
+   ]
   },
   "resumen_corto": {
    "estado": "ok",
@@ -2671,7 +3243,7 @@
   },
   "validacion_automatica": {
    "estado": "ok",
-   "valor": 76,
+   "valor": 81,
    "detalle": "comprobaciones automáticas en scraper/validar.py",
    "ejemplos": []
   },
@@ -2690,15 +3262,17 @@
    ]
   },
   "peticiones_registradas": {
-   "estado": "ok",
-   "valor": 120,
-   "detalle": "120 peticiones de 215 mensajes; todas con requisito",
-   "ejemplos": []
+   "estado": "fallo",
+   "valor": 160,
+   "detalle": "160 peticiones de 306 mensajes; todas con requisito",
+   "ejemplos": [
+    "mensaje 303 sin apuntar"
+   ]
   },
   "datos_al_dia": {
    "estado": "ok",
-   "valor": 0,
-   "detalle": "última recogida de todas las fuentes el 2026-12-08 (hace 0 días; máximo 8)",
+   "valor": 4,
+   "detalle": "última recogida de todas las fuentes el 2026-12-08 (hace 4 días; máximo 8)",
    "ejemplos": []
   },
   "doc_taxonomia": {
@@ -2716,7 +3290,7 @@
   "famosos_presentes": {
    "estado": "ok",
    "valor": 97.2,
-   "detalle": "488 de 502 discos conocidos de nuestros géneros están en la web (mínimo 95.0 %); 24 apartados por las reglas (EP, reedición, otro idioma…)",
+   "detalle": "489 de 503 discos conocidos de nuestros géneros están en la web (mínimo 95.0 %); 24 apartados por las reglas (EP, reedición, otro idioma…)",
    "ejemplos": [
     "Mac Miller – Balloonerism (Neo soul, jazz, experimental): descartado, no es nuevo: MusicBrainz lo fecha el 2020",
     "Neil Young – Oceanside Countryside (Country): descartado, no es nuevo: MusicBrainz lo fecha el 2024-09-06",
@@ -2745,18 +3319,18 @@
   "respuesta_m7": {
    "estado": "ok",
    "valor": 7,
-   "detalle": "M7: respuesta documentada en docs/fuentes.md",
+   "detalle": "M7: respuesta documentada en docs/fuentes-y-generos.md",
    "ejemplos": []
   },
   "respuesta_m8": {
    "estado": "ok",
    "valor": 7,
-   "detalle": "M8: respuesta documentada en docs/fuentes.md, docs/requisitos.md",
+   "detalle": "M8: respuesta documentada en docs/fuentes-y-generos.md, docs/requisitos.md",
    "ejemplos": []
   },
   "plan_y_commits_de_fase": {
    "estado": "ok",
-   "valor": 181,
+   "valor": 186,
    "detalle": "plan escrito y un commit por fase",
    "ejemplos": []
   },
@@ -2777,7 +3351,7 @@
   "fama_cobertura": {
    "estado": "ok",
    "valor": 96.6,
-   "detalle": "12299 de 12727 discos con alguna medida de fama (mínimo 95.0 %)",
+   "detalle": "12315 de 12755 discos con alguna medida de fama (mínimo 95.0 %)",
    "ejemplos": [
     "Cigarette Stereo – Hello Stranger",
     "The Flaming Lips – The Teadrop Throbs",
@@ -2786,9 +3360,9 @@
     "Stone – FALLING.....Stone",
     "Ariana Grande – Wicked: For Good – The Soundtrack",
     "Ariana Grande – Wicked: The Soundtrack (Commentary)",
+    "Void Sector Zero – Dead Space Enigma",
     "Starset – Revelations",
-    "Adam Majdecki‐Janicki – Schematy: Music for Tapes and Synthesizer",
-    "2 Chainz – Life Is Beautiful (Chopped Not Slopped)"
+    "Adam Majdecki‐Janicki – Schematy: Music for Tapes and Synthesizer"
    ]
   },
   "taxonomia_util": {
@@ -2811,6 +3385,29 @@
    "valor": 0,
    "detalle": "docs/estado.md con lo hecho, lo que está en marcha y lo que falta",
    "ejemplos": []
+  },
+  "cobertura_universo": {
+   "estado": "ok",
+   "valor": 46.1,
+   "detalle": "4445 álbumes de MusicBrainz con 2 o más etiquetas y alguna de las nuestras: 1473 en la web (33.1 %), 576 descartados con motivo; mínimo 40.0 % (web + descartados)",
+   "ejemplos": []
+  },
+  "duplicados_parecidos": {
+   "estado": "ok",
+   "valor": 20,
+   "detalle": "20 pares sospechosos (aviso a partir de 30)",
+   "ejemplos": [
+    "Hurray for the Riff Raff: «Utopian Impulse» ~ «Utopia Impulse» (97)",
+    "Gillian Welch & David Rawlings: «Boots No. 3: The Hickory Show» ~ «Boots 3: The Hickory Show» (94)",
+    "The Flaming Lips: «The Teardrop Throbs» ~ «The Teadrop Throbs» (97)",
+    "John Zorn: «John Medeski Trio The Bagatelles, Vol. 8» ~ «The Bagatelles Vol. 8 - John Medeskli Trio» (93)",
+    "known artiste: «𝗢𝗠𝗡𝗜 𝗗𝗘𝗖𝗢𝗗𝗘» ~ «𝗢𝗠𝗡𝗜 𝗘𝗡𝗖𝗢𝗗𝗘» (91)",
+    "Anthrax: «Cursum perficio» ~ «Cursom Perficio» (93)",
+    "Janiva Magness: «Truth In The Room - The Clearmountain Sessions» ~ «Truth In The Room - The Clearmountain Sessions (Live)» (95)",
+    "Electric Callboy: «Tanzneid» ~ «Tanzeid» (93)",
+    "The Plot In You: «The Volumes Series» ~ «The Volume Series» (96)",
+    "Grateful Dead: «Fillmore Auditorium, San Francisco, CA (7/3/66)» ~ «Fillmore Auditorium, San Francisco, CA (7/3/66) (Live)» (95)"
+   ]
   }
  },
  "fases": {
@@ -2822,9 +3419,13 @@
   },
   "W2": {
    "total": 20,
-   "ok": 20,
-   "faltan": [],
-   "lista": true
+   "ok": 17,
+   "faltan": [
+    "C1",
+    "L3",
+    "L5"
+   ],
+   "lista": false
   },
   "W3": {
    "total": 3,
@@ -2885,19 +3486,139 @@
    "ok": 36,
    "faltan": [],
    "lista": true
+  },
+  "W13": {
+   "total": 10,
+   "ok": 0,
+   "faltan": [
+    "X58",
+    "X59",
+    "X60",
+    "X61",
+    "X62",
+    "X63",
+    "X64",
+    "X65",
+    "X66",
+    "X67"
+   ],
+   "lista": false
+  },
+  "W14": {
+   "total": 19,
+   "ok": 0,
+   "faltan": [
+    "X68",
+    "X69",
+    "X70",
+    "X71",
+    "X72",
+    "X73",
+    "X74",
+    "X75",
+    "X76",
+    "X77",
+    "X78",
+    "X79",
+    "X80",
+    "X81",
+    "X82",
+    "X84",
+    "X85",
+    "X86",
+    "X87"
+   ],
+   "lista": false
+  },
+  "W15": {
+   "total": 8,
+   "ok": 0,
+   "faltan": [
+    "X88",
+    "X89",
+    "X90",
+    "X91",
+    "X92",
+    "X93",
+    "X94",
+    "X95"
+   ],
+   "lista": false
+  },
+  "W17": {
+   "total": 5,
+   "ok": 0,
+   "faltan": [
+    "X100",
+    "X101",
+    "X102",
+    "X103",
+    "X104"
+   ],
+   "lista": false
+  },
+  "W16": {
+   "total": 4,
+   "ok": 0,
+   "faltan": [
+    "X96",
+    "X97",
+    "X98",
+    "X99"
+   ],
+   "lista": false
+  },
+  "W19": {
+   "total": 8,
+   "ok": 0,
+   "faltan": [
+    "X123",
+    "X124",
+    "X125",
+    "X126",
+    "X127",
+    "X128",
+    "X129",
+    "X130"
+   ],
+   "lista": false
+  },
+  "W20": {
+   "total": 7,
+   "ok": 0,
+   "faltan": [
+    "X131",
+    "X132",
+    "X133",
+    "X134",
+    "X135",
+    "X136",
+    "X137"
+   ],
+   "lista": false
+  },
+  "W18": {
+   "total": 3,
+   "ok": 0,
+   "faltan": [
+    "X120",
+    "X121",
+    "X122"
+   ],
+   "lista": false
   }
  },
  "totales": {
-  "ok": 220,
-  "aviso": 3,
-  "fallo": 2,
-  "sin_comprobar": 8
+  "ok": 218,
+  "aviso": 5,
+  "fallo": 5,
+  "sin_comprobar": 72
  },
  "peticiones": {
-  "total": 120,
-  "cumplida": 104,
-  "pendiente": 15,
+  "total": 160,
+  "cumplida": 128,
   "rechazada": 1,
+  "pendiente": 31,
   "lista": [
    {
     "id": "Q001",
@@ -2959,10 +3680,8 @@
     "id": "Q009",
     "mensaje": 1,
     "pide": "Datos de cada disco (artista, título, fecha, sello, subgéneros, etiquetas, portada, pistas, tipo, fuentes, reseñas, enlaces); los EP se descartan",
-    "estado": "pendiente",
-    "faltan": [
-     "R26"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q010",
@@ -3137,8 +3856,10 @@
     "id": "Q034",
     "mensaje": 25,
     "pide": "Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48)",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "P9"
+    ]
    },
    {
     "id": "Q035",
@@ -3204,6 +3925,7 @@
     "pide": "Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa?",
     "estado": "pendiente",
     "faltan": [
+     "P9",
      "P4"
     ]
    },
@@ -3211,15 +3933,19 @@
     "id": "Q044",
     "mensaje": 48,
     "pide": "Revisar el chat de arriba a abajo y escribir lo pedido, lo hecho y lo validado",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "P9"
+    ]
    },
    {
     "id": "Q045",
     "mensaje": 49,
     "pide": "Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar lo posible",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "P9"
+    ]
    },
    {
     "id": "Q046",
@@ -3273,7 +3999,8 @@
     "pide": "Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas)",
     "estado": "pendiente",
     "faltan": [
-     "P4"
+     "P4",
+     "R13"
     ]
    },
    {
@@ -3289,8 +4016,11 @@
     "id": "Q054",
     "mensaje": 62,
     "pide": "Web en inglés y español con selector (y el 63: cambiar el título)",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "L3",
+     "L5"
+    ]
    },
    {
     "id": "Q055",
@@ -3317,8 +4047,10 @@
     "id": "Q058",
     "mensaje": 76,
     "pide": "Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20)",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "R13"
+    ]
    },
    {
     "id": "Q059",
@@ -3410,8 +4142,10 @@
     "id": "Q071",
     "mensaje": 85,
     "pide": "Todo lo del chat grabado en tareas validadas; proceso automático y que no dependa del chat",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "P9"
+    ]
    },
    {
     "id": "Q072",
@@ -3431,8 +4165,10 @@
     "id": "Q074",
     "mensaje": 90,
     "pide": "Contestar cada mensaje y tenerlo en cuenta en el plan; terminar sin depender de la sesión (se queda sin tokens)",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "P9"
+    ]
    },
    {
     "id": "Q075",
@@ -3724,72 +4460,359 @@
     "id": "Q113",
     "mensaje": 203,
     "pide": "Hacer sin parar y en orden N3.3, N3.4, N4.22, N4.7, N3.5, N4.26; confirmar que yearendlists se recorre por año; listar las páginas de reseñas y buscar todas las posibles (generales, especializadas, agregadores, APIs); revisar si de verdad solo quedan esas tareas (docs, chat, revisión de la web, estado del arte; enlaces de Tidal); fuentes especializadas por género; por qué faltan discos de synthwave/retrowave; de dónde salen y cómo se clasifican géneros y subgéneros con todos los casos",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "P9"
+    ]
    },
    {
     "id": "Q114",
     "mensaje": 204,
     "pide": "Tidal abre el navegador y no la app (Spotify sí abre la app); en la web Spotify sale destacado y Tidal con lupa (solo búsqueda): arreglarlo; auditar con rigor todo el sistema y algoritmia de carga de datos, fase por fase: qué fases hay, qué estudio del arte, qué herramientas, webs, APIs, frameworks e IAs se usan; y decidir yo cómo seguir sin que el usuario tenga que elegir",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "P9"
+    ]
    },
    {
     "id": "Q115",
     "mensaje": 205,
     "pide": "Por qué las fases son así, qué hacen las apps profesionales, qué frameworks, proyectos de GitHub, persistencia, tolerancia a fallos y modelos se usan; cómo saber cuántos discos se publican en el mundo cada día, cuáles nos aplican y de ahí información normal, críticas e información especialista",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "P9"
+    ]
    },
    {
     "id": "Q116",
     "mensaje": 206,
     "pide": "La aplicación pierde discos (no los encuentra o los categoriza mal) y cada fase no está llevada a su límite; por qué no se usan modelos de IA entrenados, frameworks de Python, proyectos de GitHub, APIs y webs gratuitas, por cada fase; si Wikipedia tiene los discos por mes y año a nivel mundial completos",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "P9"
+    ]
    },
    {
     "id": "Q117",
     "mensaje": 207,
     "pide": "Gestionar el proyecto de forma profesional y autónoma: saber el orden y la lista de tareas encadenadas, tener plan y detalle de bajo nivel, y que los docs se usen y valgan (no se pierdan conversaciones)",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "P9"
+    ]
    },
    {
     "id": "Q118",
     "mensaje": 210,
     "pide": "Revisar una a una las 13 fases con sus mejoras y, por cada fase y etapa, usar todas las opciones (modelos de IA entrenados, frameworks de Python, proyectos de GitHub, APIs y webs gratuitas); actualizar el plan; poder probar Tidal y ver si hay más opciones",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "P9"
+    ]
    },
    {
     "id": "Q119",
     "mensaje": 212,
     "pide": "Si el token de Discogs ya es secreto; catálogo de mejoras posibles por fase (servicios, modelos de IA entrenados, frameworks de Python, proyectos de GitHub, APIs y webs gratuitas) más allá de lo ya visto; si el plan está actualizado",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "P9"
+    ]
    },
    {
     "id": "Q120",
     "mensaje": 211,
     "pide": "Prueba de Tidal con datos reales: el disco salía como inexistente",
+    "estado": "pendiente",
+    "faltan": [
+     "P9"
+    ]
+   },
+   {
+    "id": "Q121",
+    "mensaje": 218,
+    "pide": "Analizar todos los registros de las capturas de datos de las cargas largas: había muchos errores en el último día",
+    "estado": "pendiente",
+    "faltan": [
+     "P9"
+    ]
+   },
+   {
+    "id": "Q122",
+    "mensaje": 221,
+    "pide": "Resultado de la prueba de Tidal en el móvil: funcionan todos menos 4 y 5 (búsquedas web de tidal.com); usar los que funcionan",
+    "estado": "pendiente",
+    "faltan": [
+     "P9"
+    ]
+   },
+   {
+    "id": "Q123",
+    "mensaje": 232,
+    "pide": "Empezar por las N9: análisis a bajo nivel y detallado, estudio del arte online y de las capturas frente a nuestra web, 100 % detallado en cada parte de la app; definir todas las tareas a bajo nivel con validación y planificación; luego implementarlas; seguir con Sonnet",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q124",
+    "mensaje": 233,
+    "pide": "Pregunta si se ha hecho lo pedido: webs online, todos sus pantallazos, cada parte de la web, qué se cambia y si se implementó antes de acabar el análisis; exige revisión al detalle y no inventar",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q125",
+    "mensaje": 234,
+    "pide": "Rehacer la revisión de verdad (capturas del usuario, webs online, cada parte de la web, guías leídas enteras) sin engañar y haciendo caso a cada mensaje; queja de que se ignoran sus mensajes",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q126",
+    "mensaje": 235,
+    "pide": "Pregunta si las webs online del estado del arte (Metacritic, NMT, ADM, Pitchfork, Bandcamp Daily, Musicboard, ListenBrainz y demás) se han revisado una a una y en detalle",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q127",
+    "mensaje": 236,
+    "pide": "Pregunta si estoy haciendo algo y si sé qué hacer (tras decir que seguía con las webs online sin avanzar)",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q128",
+    "mensaje": 241,
+    "pide": "Implementar paso a paso y terminar la ficha de disco al 100 % primero; revisar si los descartes tienen sentido y se pueden hacer; sacar los datos que faltan si la función tiene sentido",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q129",
+    "mensaje": 242,
+    "pide": "DISCOGS_TOKEN ya existe (reabrir la nota de usuarios de Discogs); ¿está completa la ficha del disco?; ¿qué sigue, detalle del artista o listado general?",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q130",
+    "mensaje": 243,
+    "pide": "Lanzar la carga completa en la rama (lanzada con la Action semanal, modo completa); seguir con el detalle del artista; ¿está publicada la ficha del álbum? (respuesta: N9.25–N9.29 están en main y en la web; N9.30–N9.32 aún no)",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q131",
+    "mensaje": 245,
+    "pide": "Hacer las ideas del artista que yo había descartado (foto y biografía, seguidores, «ocultar singles», buscador en la discografía, carrusel, pestañas, reproductor, «Appears on»): se hacen las que se pueden con datos reales y se miden las demás",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q132",
+    "mensaje": 246,
+    "pide": "Añadir toda la información (que lo dicho esté de verdad en la web, no solo el código) y no quiere singles (se retiran)",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q133",
+    "mensaje": 247,
+    "pide": "La ficha del álbum publicada se ve horrible (estilos, fuentes, todo pequeño); no he aplicado el estado del arte; Tidal no funciona / no tiene los enlaces: revisar la ficha publicada con capturas reales y corregir",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q134",
+    "mensaje": 250,
+    "pide": "Revisar la página del artista abriéndola de verdad (capturas, letra, espacios) y corregir; y una forma de que el usuario pueda comprobar por sí mismo que cada cambio dicho está hecho y publicado",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q135",
+    "mensaje": 251,
+    "pide": "Revisar completamente lo del álbum y del artista para ver si queda algo pendiente o algún hueco frente a los 3 estados del arte; y decir qué workflows hay lanzados y cuánto les queda",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q136",
+    "mensaje": 252,
+    "pide": "Al recargar la página estando en una ficha o en un artista se ve el listado inicial; la carga y la navegación son raras: arreglar",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q137",
+    "mensaje": 254,
+    "pide": "Analizar todo a fondo antes de implementar nada más: todas las pantallas con capturas reales y medidas, frente a los 3 estados del arte, y luego las tareas",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q138",
+    "mensaje": 256,
+    "pide": "Hacer el análisis a tres niveles (funcional, visual, datos/opciones) de todas las pantallas del estado del arte frente a la web, incluidos álbum y artista, y luego implementar en orden; preguntó si lo mismo se hizo ya para álbum y artista o me lo inventé",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q139",
+    "mensaje": 257,
+    "pide": "Los «tres niveles» los inventé yo, no son lo que pidió: comparar solo lo que aplique entre webs online, capturas y estándares frente a nuestra web; acabar PRIMERO el análisis completo del listado y la definición de tareas, revisando uno a uno todo, al 100 % y a bajo nivel",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q140",
+    "mensaje": 259,
+    "pide": "Acabar el análisis completo del listado (con todos los ángulos que apliquen: rendimiento, navegación, estados, textos, confianza) y decir qué análisis queda de todo y qué tareas han salido",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q141",
+    "mensaje": 260,
+    "pide": "Implementar TODAS las tareas del listado y subirlas de golpe en una sola subida, no de una en una",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q142",
+    "mensaje": 262,
+    "pide": "Ficha del álbum: rehacer el análisis en todos los ángulos frente a los 3 estados del arte y nuestra web, revisar lo que falta y los huecos, y hacer todas las tareas seguidas en el mismo commit y la misma ejecución de pruebas",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q143",
+    "mensaje": 263,
+    "pide": "Pruebas lentas: medir cuánto tardan los workflows de pruebas, qué pruebas gastan más y por qué, y acelerarlas (python en paralelo, varios procesos…)",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q144",
+    "mensaje": 265,
+    "pide": "Rendimiento de carga y navegación muy malo (recarga con parpadeo, listados y fichas lentos, la web parece de los 80): explicar cómo se carga, pagina y navega, revisarlo en todos los ángulos frente a UX modernas, estándares y frameworks, y decir con honestidad si la ficha y el listado están completos y cómo se validó cada cosa",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q145",
+    "mensaje": 266,
+    "pide": "Hacer en paralelo las tres cosas del mensaje 265 (rendimiento, ficha del álbum y listado); decir si hay detalle de bajo nivel y si los estudios están al 100 %",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q146",
+    "mensaje": 270,
+    "pide": "No lanzar workflows por apuntar una tarea o un mensaje; agrupar el trabajo en un solo commit; que nada se olvide entre sesiones, chats y cortes de tokens",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q147",
+    "mensaje": 274,
+    "pide": "Hacer N9.80 bien y sin chapuzas; arreglar todo solo, sin pedirle modelo de móvil, navegador ni pantalla lenta (medir y decidir por mi cuenta)",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q148",
+    "mensaje": 278,
+    "pide": "Revisar a fondo todos los procesos de datos (workflow, fases, servicios externos, fechas y rangos, tiempos) y rediseñar para que un cambio no obligue a repasarlo todo; decir qué queda pendiente y abierto de listado, ficha, rendimiento, paginación y navegación; y empezar el análisis completo de la ficha de artista frente a las webs, capturas y estándares",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q149",
+    "mensaje": 281,
+    "pide": "Además de lo escrito, hacer yo el análisis de lo que hoy se espera de una arquitectura de datos de este tipo y todo lo que conlleva (qué hay que tener en cuenta), no solo revisar lo que hay",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q150",
+    "mensaje": 287,
+    "pide": "Ordenar el trabajo en 3 puntos (1 pendientes de listado, ficha de álbum, rendimiento, navegación y usabilidad; 2 detalle de artista con todos los niveles frente a los 3 estados del arte; 3 recogida y actualización de datos) y, de 1 y 2, dar el esfuerzo de cerrarlos al 100 %, lo que implica y cómo validarlo; sin cambiar nada todavía",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q151",
+    "mensaje": 292,
+    "pide": "Tener un solo documento o como mucho 5–10 (había 41) y no uno por petición; fundirlos en 8 (7 a mano + los generados), enlazarlos desde un índice y no crear más",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q152",
+    "mensaje": 293,
+    "pide": "Hacer en paralelo: (1) lo pendiente solo de web del punto 1; (2) análisis completo del detalle de artista y sus tareas solo de web; (3) arquitectura general de los datos y cada fase por separado, a bajo nivel; (4) ir corrigiendo los documentos a la vez; y decir si tiene sentido",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q153",
+    "mensaje": 296,
+    "pide": "Decisiones de N9.90: sí al contacto en el User-Agent (enlace del repositorio) y sí a la API de Wikipedia; TheAudioDB como está o se quita si no aporta",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q154",
+    "mensaje": 297,
+    "pide": "El usuario no aprueba nada técnico: lo decide Claude a partir del análisis completo de datos (todos los niveles, capas, parámetros y comparativas) y lo ejecuta de forma autónoma",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q155",
+    "mensaje": 298,
+    "pide": "Saber qué hay publicado en main de la web y si rendimiento, velocidad, usabilidad y navegación están publicados; quejas: parpadeo en recarga y navegación, y portadas/álbumes que tardan en cargar al avanzar rápido en los listados",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q156",
+    "mensaje": 300,
+    "pide": "La página de artista falta datos (ejemplo: Pretenders) y verlo le causa mucho estrés: arreglarlo y no hacérselo comprobar a él",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q157",
+    "mensaje": 302,
+    "pide": "No lanzar cargas de datos sin pedirlo (se canceló la #49001606569); decir qué fases de datos se van a cambiar y con qué tareas, y si la web está cerrada y solo quedan los datos",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q158",
+    "mensaje": 304,
+    "pide": "Cerrar la web sin depender de los datos; el análisis de datos es pobre y debe dar decenas de tareas y miles de cambios (una tarea por cada cambio real, no 7 agrupadas); usar agentes en paralelo",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q159",
+    "mensaje": 305,
+    "pide": "Organizar el análisis y las tareas por capas: globales (técnica, infraestructura, pipelines, configuración) y por fase (lógica de negocio y niveles técnicos propios)",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q160",
+    "mensaje": 306,
+    "pide": "Las tareas pueden ir juntas o separadas dentro de una fase de implementación (no todo blanco o negro); no crear documentos nuevos que no se usen: actualizar y leer los anteriores",
     "estado": "cumplida",
     "faltan": []
    }
   ]
  },
- "avisos_historial": [
-  "familia «folk»: 1356 → 2190",
-  "familia «indiepop»: 1516 → 3011",
-  "familia «rock»: 1745 → 2469",
-  "familia «hardrock»: 991 → 1326",
-  "familia «synthdark»: 892 → 1533",
-  "familia «blues»: 798 → 1229",
-  "fuente «wikipedia»: 1788 → 3564",
-  "fuente «radar_musicbrainz»: 241 → 318",
-  "motivo «idioma fra»: 63 → 93",
-  "motivo «otro género»: 928 → 1452",
-  "fuente «whiskeyriff» ha dejado de dar discos (1 → 0)",
-  "fuente «blabbermouth» ha dejado de dar discos (1 → 0)"
- ]
+ "avisos_historial": []
 }
