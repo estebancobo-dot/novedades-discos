@@ -6,6 +6,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import random
 import threading
 import time
 import urllib.robotparser
@@ -57,6 +58,7 @@ class Navegador:
         self.cache_seg = float(p.get("cache_horas", 20)) * 3600
         self.reintentos_503 = int(p.get("reintentos_503", 5))
         self.reintentos_429 = int(p.get("reintentos_429", 2))
+        self.reintentos_5xx = int(p.get("reintentos_5xx", 3))      # 500/502/503/504 en cualquier web (MusicBrainz usa reintentos_503)
         # N9.84/A21: reintentos y esperas de red (data/config.yaml → peticiones)
         self.reintentos_red = int(p.get("reintentos_red", 2))
         self.espera_red = float(p.get("espera_red_seg", 5))
@@ -83,10 +85,12 @@ class Navegador:
         return h[4:] if h.startswith("www.") else h
 
     def _intervalo(self, host: str) -> float:
+        """Intervalo de la web; si varias claves valen (labs.api.x.org y api.x.org), gana la más específica."""
+        mejor = None
         for k, v in self.intervalos.items():
-            if host == k or host.endswith("." + k):
-                return v
-        return self.intervalo_def
+            if (host == k or host.endswith("." + k)) and (mejor is None or len(k) > len(mejor)):
+                mejor = k
+        return self.intervalos[mejor] if mejor else self.intervalo_def
 
     def _esperar(self, host: str) -> None:
         """Respeta el intervalo entre el inicio de dos peticiones a la misma web,
@@ -125,7 +129,22 @@ class Navegador:
         return (self._ahora() - f).total_seconds() < self.cache_seg
 
     def _ua(self, url: str) -> str:
-        return self.ua_mb if "musicbrainz.org" in url else self.ua
+        """MusicBrainz, ListenBrainz y los volcados de MetaBrainz piden identificarse con el agente del proyecto."""
+        return self.ua_mb if any(h in url for h in ("musicbrainz.org", "listenbrainz.org", "metabrainz.org")) else self.ua
+
+    def _retroceso(self, base: float, intento: int, retry_after: float = 0.0) -> float:
+        """Espera exponencial con algo de azar (evita que varios hilos reintenten a la vez); respeta `Retry-After`."""
+        if retry_after:
+            return min(retry_after, self.retry_after_max)
+        return min(base * (2 ** (intento - 1)) * (1 + random.random() * 0.25), self.retry_after_max)
+
+    def _limite_servidor(self, cabeceras) -> None:
+        """ListenBrainz y otros avisan en cabeceras cuando se acaba el cupo: se espera a que se renueve."""
+        try:
+            if str(cabeceras.get("X-RateLimit-Remaining", "1")) == "0":
+                time.sleep(min(float(cabeceras.get("X-RateLimit-Reset-In", 0)), self.retry_after_max))
+        except (ValueError, TypeError, AttributeError):
+            pass
 
     # ---------------------------------------------------------------- robots
     def _permitido(self, url: str) -> bool:
@@ -162,6 +181,78 @@ class Navegador:
             return f"HTTP {estado}"
         return None
 
+    def _pedir(self, metodo: str, url: str, host: str, acepta: str | None = None, cuerpo=None, flujo: bool = False):
+        """Una petición con ritmo por web, reintentos con retroceso (red, 5xx, 429) y sin saltarse bloqueos."""
+        cab = {"User-Agent": self._ua(url), "Accept-Language": "en-US,en;q=0.8"}
+        if acepta:
+            cab["Accept"] = acepta
+        if cuerpo is not None:
+            cab["Content-Type"] = "application/json"
+        intento = 0
+        while True:
+            self._esperar(host)
+            self.peticiones += 1
+            try:
+                if metodo == "POST":
+                    r = self.sesion.post(url, data=json.dumps(cuerpo).encode(), headers=cab, timeout=self.timeout)
+                elif flujo:
+                    r = self.sesion.get(url, headers=cab, timeout=self.timeout, stream=True)
+                else:
+                    r = self.sesion.get(url, headers=cab, timeout=self.timeout)
+            except requests.RequestException as e:
+                if intento < self.reintentos_red:
+                    intento += 1
+                    time.sleep(self._retroceso(self.espera_red, intento))
+                    continue
+                raise ConnectionError(f"{host}: {type(e).__name__}") from e
+            if r.status_code in (500, 502, 503, 504):
+                tope = self.reintentos_503 if "musicbrainz.org" in host else self.reintentos_5xx
+                if intento < tope:
+                    intento += 1
+                    time.sleep(self._retroceso(self.espera_503, intento, self._segundos_retry_after(r.headers.get("Retry-After"))))
+                    continue
+            # 429 = "vas demasiado rápido": se espera lo que pida la web y se reintenta (dos veces).
+            # Si sigue, se trata como bloqueo y se deja la web.
+            if r.status_code == 429 and intento < self.reintentos_429:
+                intento += 1
+                time.sleep(min(self._segundos_retry_after(r.headers.get("Retry-After")), self.retry_after_max) or self.espera_429 * intento)
+                continue
+            self._limite_servidor(r.headers)
+            return r
+
+    def post_json(self, url: str, cuerpo, acepta: str | None = "application/json") -> Respuesta:
+        """POST con cuerpo JSON (ListenBrainz): mismo ritmo, robots y detección de bloqueo que `get`; sin caché."""
+        host = self._host(url)
+        if host in self.hosts_bloqueados:
+            raise Bloqueado(self.hosts_bloqueados[host])
+        if not self._permitido(url):
+            raise Prohibido(f"robots.txt de {host} no permite {url}")
+        r = self._pedir("POST", url, host, acepta, cuerpo=cuerpo)
+        motivo = self.es_bloqueo(r.status_code, r.text, r.headers)
+        if motivo and r.status_code != 404:
+            self.hosts_bloqueados[host] = f"{host}: {motivo}"
+            raise Bloqueado(self.hosts_bloqueados[host])
+        return Respuesta(url, r.status_code, r.text)
+
+    def flujo(self, url: str):
+        """Descarga grande en streaming (volcados de MusicBrainz): devuelve la respuesta abierta (`.raw` para leer por trozos).
+        Mismo ritmo, robots y señales de bloqueo (estado y cabeceras; no se lee el cuerpo). Quien la use debe cerrarla."""
+        host = self._host(url)
+        if host in self.hosts_bloqueados:
+            raise Bloqueado(self.hosts_bloqueados[host])
+        if not self._permitido(url):
+            raise Prohibido(f"robots.txt de {host} no permite {url}")
+        r = self._pedir("GET", url, host, flujo=True)
+        motivo = self.es_bloqueo(r.status_code, "", r.headers)
+        if motivo:
+            r.close()
+            self.hosts_bloqueados[host] = f"{host}: {motivo}"
+            raise Bloqueado(self.hosts_bloqueados[host])
+        if r.status_code != 200:
+            r.close()
+            raise ConnectionError(f"{host}: HTTP {r.status_code}")
+        return r
+
     def get(self, url: str, usar_cache: bool = True, acepta: str | None = None) -> Respuesta:
         host = self._host(url)
         if host in self.hosts_bloqueados:
@@ -181,32 +272,7 @@ class Navegador:
             # caducada o dañada: se vuelve a pedir y se sobrescribe (no se borra: otros módulos leen la copia sin mirar su edad)
         if not self._permitido(url):
             raise Prohibido(f"robots.txt de {host} no permite {url}")
-        cab = {"User-Agent": self._ua(url), "Accept-Language": "en-US,en;q=0.8"}
-        if acepta:
-            cab["Accept"] = acepta
-        intento = 0
-        while True:
-            self._esperar(host)
-            self.peticiones += 1
-            try:
-                r = self.sesion.get(url, headers=cab, timeout=self.timeout)
-            except requests.RequestException as e:
-                if intento < self.reintentos_red:
-                    intento += 1
-                    time.sleep(self.espera_red * intento)
-                    continue
-                raise ConnectionError(f"{host}: {type(e).__name__}") from e
-            if r.status_code == 503 and "musicbrainz.org" in host and intento < self.reintentos_503:
-                intento += 1
-                time.sleep(self.espera_503 * intento)
-                continue
-            # 429 = "vas demasiado rápido": se espera lo que pida la web y se reintenta (dos veces).
-            # Si sigue, se trata como bloqueo y se deja la web.
-            if r.status_code == 429 and intento < self.reintentos_429:
-                intento += 1
-                time.sleep(min(self._segundos_retry_after(r.headers.get("Retry-After")), self.retry_after_max) or self.espera_429 * intento)
-                continue
-            break
+        r = self._pedir("GET", url, host, acepta)
         r.encoding = r.encoding if r.encoding and r.encoding.lower() != "iso-8859-1" else (r.apparent_encoding or "utf-8")
         texto = r.text
         motivo = self.es_bloqueo(r.status_code, texto, r.headers)

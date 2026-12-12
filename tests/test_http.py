@@ -22,7 +22,7 @@ class SesionFalsa:
         self.respuestas = list(respuestas)
         self.llamadas = 0
 
-    def get(self, url, headers=None, timeout=None):
+    def get(self, url, headers=None, timeout=None, stream=False):
         self.llamadas += 1
         return self.respuestas.pop(0)
 
@@ -122,3 +122,70 @@ def test_pagina_de_verificacion_en_cache_no_se_reutiliza(nav):
         _j.dump({"url": url, "estado": 200, "texto": "<p>Please wait while your request is being verified...</p>"}, f)
     nav.sesion = SesionFalsa([RespuestaFalsa(200, "contenido bueno")])
     assert nav.get(url).texto == "contenido bueno" and nav.sesion.llamadas == 1
+
+
+# ---- N9.81-A8 / E5: una sola capa HTTP -------------------------------------------------------------------------
+
+class SesionMixta(SesionFalsa):
+    def post(self, url, data=None, headers=None, timeout=None):
+        self.llamadas += 1
+        self.ultimo_post = (url, data, headers)
+        return self.respuestas.pop(0)
+
+
+def test_5xx_de_cualquier_web_se_reintenta_con_retroceso(nav):
+    esperas = []
+    time.sleep = lambda s: esperas.append(s)
+    nav.sesion = SesionFalsa([RespuestaFalsa(500), RespuestaFalsa(502), RespuestaFalsa(504), RespuestaFalsa(200, "ok")])
+    assert nav.get("https://web.example/x").texto == "ok"
+    assert len(esperas) == 3 and esperas[0] < esperas[1] < esperas[2]       # exponencial (con algo de azar, nunca baja)
+
+
+def test_5xx_persistente_devuelve_el_estado_y_no_se_guarda(nav):
+    nav.sesion = SesionFalsa([RespuestaFalsa(503)] * 4)
+    assert nav.get("https://web.example/x").estado == 503 and nav.sesion.llamadas == 4     # 1 + 3 reintentos
+    assert not os.listdir(nav.dir_cache)
+
+
+def test_post_json_usa_ritmo_bloqueo_y_agente_de_musicbrainz(nav):
+    nav.sesion = SesionMixta([RespuestaFalsa(200, "[1]"), RespuestaFalsa(403, "no")])
+    r = nav.post_json("https://api.listenbrainz.org/1/popularity/artist", {"artist_mbids": ["a"]})
+    assert r.estado == 200 and json.loads(nav.sesion.ultimo_post[1]) == {"artist_mbids": ["a"]}
+    assert nav.sesion.ultimo_post[2]["User-Agent"] == nav.ua_mb and nav.sesion.ultimo_post[2]["Content-Type"] == "application/json"
+    with pytest.raises(Bloqueado):
+        nav.post_json("https://api.listenbrainz.org/1/popularity/artist", {})
+    with pytest.raises(Bloqueado):
+        nav.post_json("https://api.listenbrainz.org/1/popularity/artist", {})
+    assert nav.sesion.llamadas == 2
+
+
+def test_cupo_agotado_espera_lo_que_diga_la_cabecera(nav):
+    esperas = []
+    time.sleep = lambda s: esperas.append(s)
+    nav.sesion = SesionFalsa([RespuestaFalsa(200, "{}", {"X-RateLimit-Remaining": "0", "X-RateLimit-Reset-In": "7"})])
+    nav.get("https://web.example/c")
+    assert 7.0 in esperas
+
+
+def test_intervalo_gana_la_clave_mas_especifica(nav):
+    nav.intervalos = {"api.listenbrainz.org": 1.0, "labs.api.listenbrainz.org": 0.6}
+    assert nav._intervalo("labs.api.listenbrainz.org") == 0.6 and nav._intervalo("api.listenbrainz.org") == 1.0
+
+
+def test_flujo_para_ante_bloqueo_y_error(nav):
+    class R(RespuestaFalsa):
+        raw = object()
+        def close(self): pass
+    nav.sesion = SesionFalsa([R(200), R(404), R(403)])
+    assert nav.flujo("https://data.example/f.tar").raw is R.raw
+    with pytest.raises(ConnectionError):
+        nav.flujo("https://data.example/g.tar")
+    with pytest.raises(Bloqueado):
+        nav.flujo("https://data.example/h.tar")
+
+
+def test_ningun_modulo_usa_urllib_directo():
+    """A8: toda petición pasa por Navegador (portadas.py lo migra otro agente; se excluye hasta entonces)."""
+    import glob
+    malos = [f for f in glob.glob("scraper/*.py") if f not in ("scraper/portadas.py",) and "urlopen" in open(f, encoding="utf-8").read()]
+    assert malos == []
