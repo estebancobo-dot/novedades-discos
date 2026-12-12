@@ -83,6 +83,14 @@ def rutas_fuera_de_git(config: dict | None = None) -> list[str]:
     return [r for r in (_rel(rutas.get(k) or FUERA_DE_GIT.get(k, "")) for k in claves) if r]
 
 
+NO_CRITICAS = ["informe", "referencias", "auditoria"]
+
+
+def fases_no_criticas(config: dict | None = None) -> list[str]:
+    """D.1.1/D.6.2: fases cuyo fallo no detiene la ejecución (data/config.yaml → persistencia.fases_no_criticas)."""
+    return list(_pers(config).get("fases_no_criticas", NO_CRITICAS))
+
+
 def rutas_de_git(config: dict | None = None) -> list[str]:
     return list(_pers(config).get("git_rutas") or GIT_RUTAS)
 
@@ -391,6 +399,17 @@ def _main(args: list[str]) -> int:
             pass
         if r == codigo_parcial(config) or (_PARANDO.is_set() and r != 0):
             return _cerrar_parcial(p_estado, estado, config, git, nombre, "tiempo" if _PARANDO.is_set() else "parcial")
+        if r != 0 and nombre in fases_no_criticas(config):
+            # D.1.1/D.6.2: informe, referencias y auditoría son de control: si fallan, se apunta el aviso y la ejecución sigue
+            # (antes un fallo de `informe` impedía `validar`, `auditoria` y el aviso). No se reintentan en la reanudación.
+            fase.update({"estado": "hecha", "aviso": f"fase no crítica: falló (código {r})", "codigo": r})
+            estado.setdefault("avisos", []).append(f"{nombre}: falló (código {r}); no es crítica y la ejecución siguió")
+            print(f"!! La fase {nombre} ha fallado (código {r}) pero no es crítica: sigo.", flush=True)
+            _guardar(p_estado, estado)
+            escribir_estado()
+            if git:
+                git_guardar(f"Datos ({modo}): fase {nombre} fallida (no crítica)", config=config)
+            continue
         if r != 0:
             fase["estado"] = "fallida"
             fase["codigo"] = r

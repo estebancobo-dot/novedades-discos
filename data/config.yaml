@@ -17,6 +17,10 @@ recogida:
   # Dispersión fija por disco (A10/R3): cada «no encontrado» caduca a los 10 + (0..N) días según su clave, para que los de un mismo
   # día no vuelvan todos a la vez (≈ 7.000 búsquedas = 2-4 h de espera). 0 = sin dispersión.
   dispersion_reintento_musicbrainz: 10
+  # A22: una fuente que da menos de esta fracción de la media de sus últimas lecturas se avisa como posible caída/cambio de formato.
+  caida_fuente: {lecturas_historial: 4, fraccion_minima: 0.5, minimo_media: 10}
+  # A18: si tantas fuentes quedan «caídas» (red sin respuesta) la recogida termina PARCIAL (código 75) tras escribir lo leído.
+  fuentes_caidas_para_parcial: 3
   # Lo leído de cada fuente se guarda al momento; si la recogida se corta y se relanza
   # antes de N horas, esas fuentes no se vuelven a leer (0 = no reutilizar nunca).
   horas_validez_lecturas: 30
@@ -25,8 +29,8 @@ identificacion:
   # Cómo se presenta el robot a las webs. Sin datos personales: el contacto es la dirección pública del
   # repositorio, NUNCA un correo (decisión del usuario, N9.84/A15). MusicBrainz y Wikimedia piden un contacto.
   contacto_url: "https://github.com/estebancobo-dot/novedades-discos"
-  user_agent: "Mozilla/5.0 (compatible; music-release-tracker/0.1; +https://github.com/estebancobo-dot/novedades-discos)"
-  user_agent_musicbrainz: "music-release-tracker/0.1 ( https://github.com/estebancobo-dot/novedades-discos )"
+  user_agent: "Mozilla/5.0 (compatible; music-release-tracker-bot/0.1; +https://github.com/estebancobo-dot/novedades-discos)"
+  user_agent_musicbrainz: "music-release-tracker-bot/0.1 ( https://github.com/estebancobo-dot/novedades-discos )"
 
 peticiones:
   intervalo_por_defecto: 2.0     # segundos entre peticiones a una misma web
@@ -40,6 +44,8 @@ peticiones:
     wikidata.org: 2.0             # 27-nov: 429 a 1/s (la conexión de salida se comparte)
     ws.audioscrobbler.com: 1.0
     api.listenbrainz.org: 1.0
+    labs.api.listenbrainz.org: 1.0   # parecidos de artistas (misma política que la API)
+    data.metabrainz.org: 2.0         # volcados (descarga única en streaming)
     tidal.com: 1.0                # solo comprobar que el disco existe (200/404)
     www.theaudiodb.com: 2.2       # clave pública gratuita: 30 peticiones/minuto
     api.deezer.com: 0.25          # límite publicado: 50 peticiones cada 5 s (aquí, 4 por segundo)
@@ -59,6 +65,9 @@ peticiones:
     - https://www.theaudiodb.com/api/v1/json/   # https://www.theaudiodb.com/api_guide.php (clave de prueba 123)
     - https://api.deezer.com/           # https://developers.deezer.com/api
     - https://en.wikipedia.org/w/api.php   # https://www.mediawiki.org/wiki/API:Etiquette (lectura en serie, maxlag, User-Agent con contacto)
+    - https://api.listenbrainz.org/1/popularity/   # https://listenbrainz.readthedocs.io/en/latest/users/api/popularity.html (POST en lotes, sin clave)
+    - https://labs.api.listenbrainz.org/similar-artists/   # artistas parecidos (ListenBrainz Labs)
+    - https://data.metabrainz.org/pub/musicbrainz/data/fullexport/   # volcados oficiales de MusicBrainz (universo.py)
     - https://api.listenbrainz.org/1/explore/   # https://listenbrainz.readthedocs.io/en/latest/users/api/explore.html (fresh-releases)
     - https://itunes.apple.com/search   # API de búsqueda de iTunes (Apple)
   cache_horas: 20                # no repetir la misma petición en este tiempo
@@ -103,6 +112,9 @@ bloqueo:
     cf-mitigated: challenge
 
 reglas:
+  # T-M1 (N9.81-C): raíces de género que la regla «sin palabra de género» (scraper/mapear.py) no conocía y daban «ninguno» por error
+  # (jerga o variantes de escritura). Se suman a `palabras_de_genero` de data/taxonomia.yaml; son palabras, no subgéneros.
+  palabras_de_genero_extra: [dsbm, jangly, kosmiche, countrypolitan, bro-country, cowpunk, nu-gaze, blackgaze, deathrock, darkwave, coldwave, chillwave]
   # Alias de la taxonomía que, solos, NO bastan para decir que un disco es de nuestros géneros: «R&B» es el alias de
   # «Soul-blues y R&B» (Blues), pero el R&B actual (Drake, Ariana Grande, Chris Brown…) no es blues (5-dic, K2).
   alias_ambiguos: [r and b, rhythm and blues]
@@ -201,6 +213,8 @@ busqueda_inversa:
   reintento_error_dias: 1  # un fallo pasajero (red, 5xx) se reintenta pronto, no a los 30 días (I3)
   sin_buscador_dias: 90    # una web sin buscador de WordPress (404 / no JSON) se deja este tiempo (I3)
   guardar_cada: 100        # punto de control de la caché cada N consultas (I4)
+  coincide_titulo_min_letras: 3        # I5: un título más corto («Up», «Go») no basta para fiarse del titular
+  coincide_fecha_tolerancia_dias: 120  # I5: la reseña debe caer a ± estos días de la fecha del disco (si se conocen las dos)
   cache: data/cache/busqueda_inversa.json
 
 enriquecimiento:
@@ -296,6 +310,7 @@ persistencia:
   git_rutas: [data, docs, site/data, site/rss, site/cal, site/img, site/index.html]   # index.html: la previa de la portada depende de los datos
   git_reintentos: 4              # subidas a `datos`; esperas 2, 4, 8, 16 s…
   caducidad_ejecucion_dias: 3    # una ejecución a medias más antigua no se reanuda
+  fases_no_criticas: [informe, referencias, auditoria]   # D.1.1/D.6.2: si fallan se apunta el aviso y la ejecución sigue
   codigo_parcial: 75             # código de salida del pipeline cuando se para por tiempo (EX_TEMPFAIL): no es éxito ni fallo
   punto_control:
     cada_minutos: 30             # subida periódica de las cachés pequeñas mientras una fase sigue en marcha

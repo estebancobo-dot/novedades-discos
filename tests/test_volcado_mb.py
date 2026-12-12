@@ -32,3 +32,19 @@ def test_un_trozo_cortado_no_falla(tmp_path):
     corto.write_bytes(p.read_bytes()[: p.stat().st_size // 3])
     leidos = list(lineas_volcado(str(corto), trozo=4096))
     assert 0 < len(leidos) < 3000 and leidos[0]["id"] == "id0"
+
+
+def test_indice_reducido_se_guarda_se_carga_y_empareja_sin_api(tmp_path):
+    from scraper.musicbrainz import MusicBrainz
+    from scraper.volcado_mb import buscar_local, cargar_indice, guardar_indice
+    p, filas = _volcado(tmp_path, 20)
+    idx = indexar(lineas_volcado(str(p), trozo=64))
+    ruta = tmp_path / "indice.jsonl.gz"
+    assert guardar_indice(idx, str(ruta)) == 20 and not (tmp_path / "indice.jsonl.gz.tmp").exists()
+    idx2 = cargar_indice(str(ruta))
+    mb = MusicBrainz.__new__(MusicBrainz)
+    mb.umbral = 0.86
+    r = buscar_local(idx2, "Artista 7", "Disco 7", mb._elegir)
+    assert r["rg"] == "id7" and r["tipo"] == "Album" and r["primera_fecha"] == "2026" and r["puntuacion"] > 0.9
+    # sin pareja exacta no hay respuesta (se iría a la API): el índice nunca dice «no encontrado»
+    assert buscar_local(idx2, "Nadie", "Nada", mb._elegir) is None

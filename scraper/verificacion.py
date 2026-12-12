@@ -1,12 +1,15 @@
 """N9.43: ¿está de verdad en la web publicada lo que digo que está hecho? Lee data/verificacion.yaml, mira cada «marca»
 en los archivos de la web en vivo y escribe docs/verificacion.md. Uso: python -m scraper.verificacion [--local]"""
 import sys
-import urllib.request
 from pathlib import Path
 
 import yaml
 
+from .config import cargar_config
+from .http import Navegador
+
 RAIZ = Path(__file__).resolve().parent.parent
+_nav = None
 URL = "https://estebancobo-dot.github.io/novedades-discos/"
 
 
@@ -17,9 +20,13 @@ def cargar() -> list[dict]:
 def texto(archivo: str, local: bool) -> str:
     if local:
         return (RAIZ / "site" / archivo).read_text(encoding="utf-8")
-    req = urllib.request.Request(URL + archivo, headers={"User-Agent": "novedades-discos/verificacion"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read().decode("utf-8")
+    global _nav
+    if _nav is None:                       # N9.81-A8: por la capa común (ritmo, robots, reintentos); sin caché: se mira la web de ahora
+        _nav = Navegador(cargar_config(), str(RAIZ))
+    r = _nav.get(URL + archivo, usar_cache=False)
+    if r.estado != 200:
+        raise ConnectionError(f"HTTP {r.estado}")
+    return r.texto
 
 
 def comprobar(local: bool = False) -> list[dict]:

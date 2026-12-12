@@ -12,16 +12,15 @@ import datetime as dt
 import json
 import sys
 import tarfile
-import urllib.request
 from collections import Counter, defaultdict
 
 from .clasificar import Taxonomia
-from .config import cargar_config, cargar_yaml, ruta
+from .config import RAIZ, cargar_config, cargar_yaml, ruta
+from .http import Navegador
 from .util import normalizar
 
 BASE = "https://data.metabrainz.org/pub/musicbrainz/data/fullexport/"
 TABLAS = {"release_group", "release_group_meta", "release_group_secondary_type_join", "release_group_tag", "tag", "artist_credit"}
-UA = "novedades-discos/1.0 (proyecto personal sin ánimo de lucro)"
 
 
 def filas(f):
@@ -99,8 +98,9 @@ def main():
     if "--archivo" in args:
         tar = [tarfile.open(a, mode="r|bz2") for a in args[args.index("--archivo") + 1:] if not a.startswith("--")]
     else:
-        ultimo = urllib.request.urlopen(urllib.request.Request(BASE + "LATEST", headers={"User-Agent": UA}), timeout=60).read().decode().strip()
-        abrir = lambda n: tarfile.open(fileobj=urllib.request.urlopen(urllib.request.Request(f"{BASE}{ultimo}/{n}", headers={"User-Agent": UA}), timeout=120), mode="r|bz2")
+        nav = Navegador(cfg, RAIZ)         # N9.81-A8: una sola capa HTTP (ritmo, robots, bloqueo, reintentos)
+        ultimo = nav.get(BASE + "LATEST", usar_cache=False).texto.strip()
+        abrir = lambda n: tarfile.open(fileobj=nav.flujo(f"{BASE}{ultimo}/{n}").raw, mode="r|bz2")
         tar = [lambda: abrir("mbdump-derived.tar.bz2"), lambda: abrir("mbdump.tar.bz2")]      # el segundo pesa ~8 GB: va en streaming
     datos = resumen(*leer(tar, desde), nuestras)
     with open(ruta(u.get("salida", "data/universo_mb.json")), "w", encoding="utf-8") as f:
