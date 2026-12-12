@@ -1,5 +1,13 @@
 # Análisis UX y de diseño, pantalla por pantalla (N9.1, 12-dic-2026)
 
+> **AVISO (12-dic, corregido a petición del usuario): esta primera versión es INCOMPLETA y se está rehaciendo.**
+> No se abrieron las 105 capturas que hizo el usuario (`docs/referencias/`), no se volvió a visitar ninguna web de
+> referencia (lo de Metacritic, NMT, ADM, etc. sale del resumen del 28-nov), las guías se citaron por el resumen de
+> una búsqueda (ninguna página leída entera), no se midieron estilos ni parámetros (tipografía, color, tamaños,
+> espacios) y faltan partes de nuestra web. Lo único firme: las capturas y medidas de nuestra web de §1 y los
+> huecos que salen de ellas. Rehacer = tareas N9.14 a N9.17 en `data/tareas.yaml`. Los cambios de código N9.2-N9.11
+> están **hechos solo en local, sin validar en GitHub**.
+
 Sustituye al borrador del 7-dic (descartado). Hecho con Sonnet, a petición del usuario («seguimos con Sonnet,
 pero hazlo bien»). Método repetible: capturas nuevas con `node` + Playwright (móvil 412 × 923, escritorio
 1280 × 900, datos reales de `site/data`), medidas con JavaScript en la propia página (tamaño de los controles,
@@ -11,7 +19,7 @@ posición del primer contenido, nº de controles visibles) y comparación con la
 | Tipo | Fuente | Cómo se usó |
 |---|---|---|
 | Referencia vista **en directo** | Metacritic, AnyDecentMusic?, New Music Tracker, Pitchfork, Bandcamp Daily, Musicboard, ListenBrainz | Capturas del 28-nov en `docs/estado-del-arte/*/` (móvil y escritorio) y su estructura (`NN.json`) |
-| Referencia **no visible** | Album of the Year, Rate Your Music, AllMusic | Bloquean a navegadores automáticos (Cloudflare). **No se salta.** Solo se cita lo que cuentan sobre sí mismas, su registro de cambios y los programas abiertos que las leen (ver `docs/estado-del-arte/README.md`). Todo lo que se diga de ellas aquí va marcado «(indirecto)» |
+| Referencia **no abierta por el navegador** | Album of the Year, Rate Your Music, AllMusic | Bloquean a navegadores automáticos (Cloudflare; no se salta). **ERROR de la primera versión:** el usuario aportó 105 capturas suyas (`docs/referencias/`: AllMusic 17, AOTY 34, RYM 54) y no se abrieron; todo lo marcado «(indirecto)» debe sustituirse por lo visto en ellas (N9.14) |
 | Guías de usabilidad | NN/g, Baymard, W3C (WCAG 2.2, WAI-ARIA), Apple HIG, Material | Búsquedas del 12-dic. Cada guía se cita con lo que **se pudo leer**; lo que la búsqueda no confirmó se dice. Las páginas de pago de Baymard solo se vieron en resumen |
 | Nuestra web | `site/` con datos reales | Capturas nuevas en `docs/capturas/n9/` (`NN-pantalla-movil.jpg` y `-escritorio.jpg`; esa carpeta no se sube a git, se regenera con `python3 -m http.server -d site 8765` y `node tests/e2e/capturas_n9.cjs`) y las medidas en `medidas-movil.json` |
 
@@ -238,28 +246,27 @@ Cada una está también en `data/tareas.yaml` con `pasos`, `cambios`, `valida` y
 
 ## 5. Lo que este análisis no cubre (dicho claro)
 
-- No se vio la interfaz real de AOTY, RYM ni AllMusic (bloqueo, respetado). Si el usuario quiere ese cotejo,
-  hacen falta capturas hechas por una persona desde su móvil (lista en `docs/ux.md` §5).
+- Falta usar las 105 capturas del usuario de AOTY, RYM y AllMusic (N9.14).
 - No se hicieron pruebas con personas: las decisiones salen de guías, referencias y medidas.
 - Algunas guías no se pudieron leer completas (Baymard de pago; APG sin reglas de foco): están marcadas arriba.
 
-## 6. Resultado de la implementación (12-dic, N9.13)
+## 6. Cambios de código hechos (12-dic) — solo en local, SIN validar en GitHub y sobre un análisis incompleto
 
 Cada cambio lleva su prueba en `tests/e2e/web.mjs` (X58–X67, fase W13) y se comprobó en local con un navegador
 real antes de subir; las pruebas completas corren en GitHub (Pruebas). Estado por tarea:
 
 | Tarea | Estado | Qué cambió | Medida antes → después (móvil 412 px) |
 |---|---|---|---|
-| N9.2 | hecha | Títulos de tarjeta y de ranking hasta en 2 líneas, altura reservada | títulos cortados en 1 línea → enteros en ≤ 2 líneas; misma altura en la fila (X58) |
-| N9.7 | hecha | «Ver todo», casillas y ⓘ con zona de toque ≥ 24/44 px sin mover nada | controles < 24 px: Novedades 12 → 4, Lo mejor 5 → 4, Filtros 68 → 4; los 4 que quedan son enlaces del pie dentro de un texto (exentos en WCAG 2.5.8) (X63) |
-| N9.3 | hecha | Degradado en los bordes de las pestañas y pestaña activa siempre visible | «Géneros» alcanzable, aviso de que hay más (X59) |
-| N9.4 | hecha | Al buscar se ocultan las fechas rápidas; el vacío dice qué se buscó y trae botón «Quitar filtros» | chip «Reciente» marcado al buscar → oculto (X60) |
-| N9.5 | hecha | Mi música vacío con botón «Ver novedades» | texto sin salida → botón que lleva a Novedades (X61) |
-| N9.6 | hecha | Sin reseñas: sección compacta; 20 px de aire tras la descripción; anterior/siguiente sin borde doble | título de 22 px → etiqueta de 13 px (X62). FIC-2 y FIC-5 quedan como observados |
-| N9.8 | hecha | «Año y mes» dentro de la sección Fechas (un solo título) | 2 secciones de fechas → 1, sin hueco (X64) |
-| N9.9 | hecha | Número del día en pastilla opaca | contraste ≥ 14 : 1 en claro y oscuro (X65) |
-| N9.10 | hecha | Saltos a cada familia en Géneros y barra inferior sin destino activo | 0 saltos → 9; 1 destino activo → 0 (X66) |
-| N9.11 | hecha | «Último disco y mejor valorado» en una sola casilla; «Primer disco conocido» | dos casillas con el mismo disco → una (X67) |
+| N9.2 | código hecho, sin validar | Títulos de tarjeta y de ranking hasta en 2 líneas, altura reservada | títulos cortados en 1 línea → enteros en ≤ 2 líneas; misma altura en la fila (X58) |
+| N9.7 | código hecho, sin validar | «Ver todo», casillas y ⓘ con zona de toque ≥ 24/44 px sin mover nada | controles < 24 px: Novedades 12 → 4, Lo mejor 5 → 4, Filtros 68 → 4; los 4 que quedan son enlaces del pie dentro de un texto (exentos en WCAG 2.5.8) (X63) |
+| N9.3 | código hecho, sin validar | Degradado en los bordes de las pestañas y pestaña activa siempre visible | «Géneros» alcanzable, aviso de que hay más (X59) |
+| N9.4 | código hecho, sin validar | Al buscar se ocultan las fechas rápidas; el vacío dice qué se buscó y trae botón «Quitar filtros» | chip «Reciente» marcado al buscar → oculto (X60) |
+| N9.5 | código hecho, sin validar | Mi música vacío con botón «Ver novedades» | texto sin salida → botón que lleva a Novedades (X61) |
+| N9.6 | código hecho, sin validar | Sin reseñas: sección compacta; 20 px de aire tras la descripción; anterior/siguiente sin borde doble | título de 22 px → etiqueta de 13 px (X62). FIC-2 y FIC-5 quedan como observados |
+| N9.8 | código hecho, sin validar | «Año y mes» dentro de la sección Fechas (un solo título) | 2 secciones de fechas → 1, sin hueco (X64) |
+| N9.9 | código hecho, sin validar | Número del día en pastilla opaca | contraste ≥ 14 : 1 en claro y oscuro (X65) |
+| N9.10 | código hecho, sin validar | Saltos a cada familia en Géneros y barra inferior sin destino activo | 0 saltos → 9; 1 destino activo → 0 (X66) |
+| N9.11 | código hecho, sin validar | «Último disco y mejor valorado» en una sola casilla; «Primer disco conocido» | dos casillas con el mismo disco → una (X67) |
 | N9.12 | pendiente | — | Una sola barra en escritorio: se deja, es de baja prioridad y toca la cabecera fija (riesgo de romper el desplazamiento) |
 
 Lo que sigue sin cumplirse a 24 px: los enlaces del pie (inline, exentos) y los títulos de canción de la ficha
