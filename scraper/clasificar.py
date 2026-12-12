@@ -11,24 +11,34 @@ from __future__ import annotations
 
 import csv
 import datetime as dt
+import hashlib
 import json
 import os
 import re
+import sys
 from collections import Counter, defaultdict
 
 from .config import cargar_config, cargar_yaml, ruta
+from .http import guardar_json
 from .consolidar import ampliaciones, motivo_no_nuevo, unir_duplicados
 from .util import normalizar
 
 # Puntos por origen de la etiqueta: los de data/taxonomia.yaml (reglas.pesos_origen); estos, si faltan.
 PESOS = {"fuente": 3, "bandcamp": 2, "musicbrainz_top": 2, "musicbrainz": 1, "descripcion": 2, "categoria": 1,
          "discogs": 3, "wikidata": 2, "lastfm": 2, "itunes": 1, "deezer": 2, "theaudiodb": 1}
+# T-C5: por defecto; se cambian en data/taxonomia.yaml → reglas (etiqueta_largo_max, separadores_etiqueta, desempate)
+LARGO_MAX_ETIQUETA = 40
+SEPARADORES_ETIQUETA = r"\s*(?:,|;|/| and | & |\+)\s*"
 CAMPOS_CSV = ["etiqueta", "subgenero", "origen", "fecha", "veces", "ejemplo", "nota"]
 
 
 class Taxonomia:
     def __init__(self, datos: dict):
         self.reglas = datos.get("reglas", {})
+        self.datos = datos
+        self.largo_max = int(self.reglas.get("etiqueta_largo_max", LARGO_MAX_ETIQUETA))
+        self.rx_troceo = re.compile(self.reglas.get("separadores_etiqueta") or SEPARADORES_ETIQUETA)
+        self.desempate = self.reglas.get("desempate", "alfabetico")       # alfabetico | orden_taxonomia
         self.pesos = {**PESOS, **(self.reglas.get("pesos_origen") or {})}
         self.sub: dict[str, dict] = {}
         self.alias: dict[str, set[str]] = defaultdict(set)
@@ -53,8 +63,8 @@ class Taxonomia:
         self.rx_texto = re.compile(r"\b(" + "|".join(re.escape(a) for a in largos) + r")\b") if largos else None
 
 
-def _trocear(etiqueta: str) -> list[str]:
-    partes = re.split(r"\s*(?:,|;|/| and | & |\+)\s*", etiqueta)
+def _trocear(etiqueta: str, rx=None) -> list[str]:
+    partes = (rx or re.compile(SEPARADORES_ETIQUETA)).split(etiqueta)
     return [etiqueta] + [p for p in partes if p and p != etiqueta]
 
 
@@ -114,7 +124,7 @@ def clasificar_disco(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter
     for etiqueta, origen in etiquetas_de(d, tax):
         reconocida = False
         entera = normalizar(etiqueta)
-        trozos = [etiqueta] if _conocida_entera(entera, tax, mapeo) else _trocear(etiqueta)
+        trozos = [etiqueta] if _conocida_entera(entera, tax, mapeo) else _trocear(etiqueta, tax.rx_troceo)
         for trozo in trozos:
             n = normalizar(trozo)
             if not n or n in tax.ignorar:
@@ -138,7 +148,7 @@ def clasificar_disco(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter
             n = normalizar(etiqueta)
             if tax.rx_ignorar and tax.rx_ignorar.search(etiqueta):
                 continue
-            if n and len(n) <= 40:
+            if n and len(n) <= tax.largo_max:
                 desconocidas[n] += 1
                 ejemplo.setdefault(n, (etiqueta, f"{d['artista']} – {d['titulo']}"))
     if tax.rx_texto:
@@ -156,7 +166,9 @@ def clasificar_disco(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter
     # Un subgénero secundario necesita al menos esta parte del apoyo del principal: una etiqueta suelta
     # de MusicBrainz ("classic rock" en un disco de black metal) no basta (reglas.apoyo_minimo_relativo).
     tope = max(puntos.values(), default=0) * float(tax.reglas.get("apoyo_minimo_relativo", 0))
-    orden = [s for s, _ in sorted(puntos.items(), key=lambda kv: (-kv[1], kv[0]))]
+    pos = {sid: i for i, sid in enumerate(tax.sub)}
+    desempate = (lambda s: pos.get(s, 0)) if tax.desempate == "orden_taxonomia" else (lambda s: s)
+    orden = [s for s, _ in sorted(puntos.items(), key=lambda kv: (-kv[1], desempate(kv[0])))]
     subs = [s for s in orden if puntos[s] >= tope][:maxs]
     # si solo quedan subgéneros frontera (que no bastan para entrar), se conserva el mejor de los demás: en un
     # disco de power metal, "heavy metal" dice a qué familia pertenece aunque tenga menos apoyo (Temperance, 29-nov)
@@ -189,13 +201,70 @@ def descarta_tipo_deezer(d: dict, min_resenas_album: int = 2) -> bool:
     return tipo in ("ep", "single") and not d.get("tipo_verificado") and n_resenas < min_resenas_album
 
 
+def _leer_json_o(p: str, defecto):
+    try:
+        with open(p, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return defecto
+
+
+def _sha(*partes) -> str:
+    h = hashlib.sha1()
+    for p in partes:
+        h.update(p if isinstance(p, bytes) else str(p).encode("utf-8"))
+        h.update(b"\0")
+    return h.hexdigest()[:12]
+
+
+def version_reglas(tax_datos: dict, mapeo: dict, reglas_config: dict | None = None) -> str:
+    """T-C4: huella de todo lo que decide una clasificación (taxonomía + mapeo de etiquetas resuelto + reglas de config).
+    Cambiar un alias, un peso o una fila del mapeo cambia la huella; el orden de las claves y las cifras de «veces» no."""
+    fijo = {e: m.get("subgenero", "") for e, m in sorted(mapeo.items()) if m.get("subgenero") not in ("pendiente", "", None)}
+    return _sha(json.dumps(tax_datos, sort_keys=True, default=str, ensure_ascii=False),
+                json.dumps(fijo, sort_keys=True, ensure_ascii=False), json.dumps(reglas_config or {}, sort_keys=True, default=str))
+
+
+def _bytes(p: str) -> bytes:
+    try:
+        with open(p, "rb") as f:
+            return f.read()
+    except OSError:
+        return b""
+
+
+def _huella_entradas(config: dict, rutas: dict, version: str, ventana) -> str:
+    """T-D2: huella de lo que lee `clasificar` (reglas + entradas). Si no cambia, repetir la pasada da lo mismo."""
+    try:
+        desc = [x for x in json.loads(_bytes(ruta(rutas["descartados"])) or b"[]") if not x["motivo"].startswith(("clasificación:", "no es un disco"))]       # lo que la propia clasificación añade no cuenta
+    except (ValueError, KeyError, TypeError):
+        desc = None
+    return _sha(version, _bytes(ruta(rutas["candidatos"])), json.dumps(desc, sort_keys=True, ensure_ascii=False), _bytes(ruta(rutas["fuentes"])),
+                _bytes(ruta("data/revision_descartes.csv")), json.dumps(config.get("consolidacion") or {}, sort_keys=True, default=str),
+                json.dumps(ventana))
+
+
 def main():
     config = cargar_config()
     rutas = config["rutas"]
-    tax = Taxonomia(cargar_yaml(rutas["taxonomia"]))
+    tax_datos = cargar_yaml(rutas["taxonomia"])
+    tax = Taxonomia(tax_datos)
     fuentes = {f["id"]: f for f in cargar_yaml(rutas["fuentes"])["fuentes"]}
     p_mapeo = ruta(rutas["mapeo_etiquetas"])
     mapeo = cargar_mapeo(p_mapeo)
+    # T-C4 / T-D2: huella de las reglas y de las entradas; si nada cambió desde la última pasada (p. ej. clasificar_2 tras un mapear
+    # sin etiquetas nuevas), no se repite: ahorra el tiempo y el commit. `--forzar` la repite siempre.
+    estado_p = ruta(rutas["estado_fuentes"])
+    estado_prev = _leer_json_o(estado_p, {})
+    ventana = estado_prev.get("ventana") or ["", "9999"]
+    version = version_reglas(tax_datos, mapeo, config.get("reglas"))
+    huella = _huella_entradas(config, rutas, version, ventana)
+    prev_c = estado_prev.get("clasificacion") or {}
+    p_discos = ruta(rutas["discos"])
+    if "--forzar" not in sys.argv[1:] and prev_c.get("huella") == huella and os.path.exists(p_discos):
+        print(f"Clasificación sin cambios (reglas {version}): no se repite. (--forzar para repetirla)")
+        return
+    discos_prev = _leer_json_o(p_discos, []) if prev_c.get("candidatos") == _sha(_bytes(ruta(rutas["candidatos"]))) else None
     with open(ruta(rutas["candidatos"]), encoding="utf-8") as f:
         discos = json.load(f)
     with open(ruta(rutas["descartados"]), encoding="utf-8") as f:
@@ -221,8 +290,6 @@ def main():
     print(f"Consolidación: {uniones} duplicados unidos · {sum(1 for x in descartados if 'disco nuevo' in x['motivo'] or 'recopilatorio' in x['motivo'] or 'ampliada' in x['motivo'])} no son discos nuevos")
 
     # Corte exacto de la ventana (por si la recogida se hizo con otra configuración).
-    estado_p = ruta(rutas["estado_fuentes"])
-    ventana = (json.load(open(estado_p, encoding="utf-8")).get("ventana") if os.path.exists(estado_p) else None) or ["", "9999"]
     # nombres de artistas y sellos del propio conjunto: como etiqueta no dicen nada del género
     for d in discos:
         tax.ignorar.add(normalizar(d.get("artista")))
@@ -293,6 +360,7 @@ def main():
                                 "etiquetas": (d.get("etiquetas_originales", []) + d.get("etiquetas_musicbrainz_bandcamp", []))[:10]})
             continue
         d["subgeneros"] = subs
+        d["version_reglas"] = version
         d["familias"] = sorted(familias)
         d["subgeneros_frontera"] = [s for s in subs if tax.sub[s]["frontera"]]
         quedan.append(d)
@@ -309,6 +377,19 @@ def main():
         json.dump(quedan, f, ensure_ascii=False, indent=1)
     with open(ruta(rutas["descartados"]), "w", encoding="utf-8") as f:
         json.dump(sorted(descartados, key=lambda x: x["motivo"]), f, ensure_ascii=False, indent=1)
+    # T-D1: cuántos discos cambian de subgénero en la segunda pasada sobre los mismos candidatos (¿sirve clasificar_2?)
+    cambian = None
+    if isinstance(discos_prev, list):
+        antes = {(normalizar(x.get("artista")), normalizar(x.get("titulo"))): x.get("subgeneros") for x in discos_prev}
+        cambian = sum(1 for x in quedan if (normalizar(x["artista"]), normalizar(x["titulo"])) in antes
+                      and antes[(normalizar(x["artista"]), normalizar(x["titulo"]))] != x["subgeneros"])
+    estado_nuevo = _leer_json_o(estado_p, {})
+    estado_nuevo["clasificacion"] = {"version_reglas": version, "huella": huella, "candidatos": _sha(_bytes(ruta(rutas["candidatos"]))),
+                                     "fecha": hoy, "discos": len(quedan), "cambian_subgenero_segunda_pasada": cambian,
+                                     "etiquetas_pendientes": sum(1 for v in mapeo.values() if v["subgenero"] == "pendiente")}
+    guardar_json(estado_p, estado_nuevo, ensure_ascii=False, indent=1)
+    if cambian is not None:
+        print(f"Segunda pasada: {cambian} discos cambian de subgénero")
     pend = sum(1 for v in mapeo.values() if v["subgenero"] == "pendiente")
     con = sum(1 for d in quedan if d["subgeneros"])
     print(f"Discos: {len(quedan)} · con subgénero: {con} · etiquetas pendientes de mapear: {pend}")

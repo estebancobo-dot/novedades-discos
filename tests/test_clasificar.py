@@ -169,3 +169,92 @@ def test_familia_de_la_fuente_solo_sin_subgeneros_claros_de_otra():
     assert "country" in familias_de(["southern-rock"], {"country"}, tax)       # solo frontera: cuenta la fuente
     assert familias_de([], {"country"}, tax) == {"country"}                      # sin subgéneros: la de la fuente
     assert familias_de(["americana"], {"country"}, tax) == {"country"}
+
+
+# ---- N9.81-C: T-C4 (huella de reglas), T-C5 (parámetros fuera del código), T-D1/T-D2 (segunda pasada) ----------------------
+
+def _tax_min(**reglas):
+    from scraper.clasificar import Taxonomia
+    return Taxonomia({"reglas": reglas, "familias": {"rock": {"genericas": ["rock"], "grupos": {"g": {
+        "a-sub": {"alias": ["alpha"]}, "b-sub": {"alias": ["beta"]}}}}}})
+
+
+def test_version_reglas_cambia_con_un_alias_o_una_fila_del_mapeo_y_no_con_veces():
+    from scraper.clasificar import version_reglas
+    base = {"familias": {"x": {"grupos": {"g": {"s": {"alias": ["uno"]}}}}}}
+    otro = {"familias": {"x": {"grupos": {"g": {"s": {"alias": ["uno", "dos"]}}}}}}
+    m = {"foo": {"subgenero": "s", "veces": 1}, "bar": {"subgenero": "pendiente", "veces": 3}}
+    v = version_reglas(base, m)
+    assert version_reglas(otro, m) != v
+    assert version_reglas(base, {**m, "baz": {"subgenero": "s"}}) != v
+    assert version_reglas(base, {"foo": {"subgenero": "s", "veces": 99}, "bar": {"subgenero": "pendiente"}}) == v     # veces y pendientes no cuentan
+
+
+def test_largo_maximo_y_separadores_son_configurables():
+    from scraper.clasificar import _trocear
+    t = _tax_min(etiqueta_largo_max=5, separadores_etiqueta=r"\s*\|\s*")
+    assert t.largo_max == 5 and _trocear("a | b", t.rx_troceo) == ["a | b", "a", "b"]
+    assert _trocear("a, b") == ["a, b", "a", "b"]                       # por defecto, como antes
+    assert _tax_min().largo_max == 40
+
+
+def test_desempate_configurable():
+    from scraper.clasificar import clasificar_disco
+    from collections import Counter
+    d = {"artista": "X", "titulo": "Y", "etiquetas_originales": ["alpha", "beta"]}
+    r1 = clasificar_disco(d, _tax_min(max_subgeneros=1), {}, Counter(), {})
+    r2 = clasificar_disco(d, _tax_min(max_subgeneros=1, desempate="orden_taxonomia"), {}, Counter(), {})
+    assert r1["subgeneros"] == ["a-sub"] == r2["subgeneros"]
+    d2 = {"artista": "X", "titulo": "Y", "etiquetas_originales": ["beta", "alpha"]}
+    t = _tax_min(max_subgeneros=1, desempate="orden_taxonomia")
+    t.sub = {"b-sub": t.sub["b-sub"], "a-sub": t.sub["a-sub"]}           # orden de la taxonomía distinto del alfabético
+    assert clasificar_disco(d2, t, {}, Counter(), {})["subgeneros"] == ["b-sub"]
+
+
+def test_cambiar_un_peso_cambia_el_resultado():
+    from scraper.clasificar import clasificar_disco
+    from collections import Counter
+    d = {"artista": "X", "titulo": "Y", "etiquetas_originales": ["alpha"], "etiquetas_extra": [{"etiqueta": "beta", "origen": "lastfm"}]}
+    assert clasificar_disco(d, _tax_min(max_subgeneros=1, apoyo_minimo_relativo=0.9), {}, Counter(), {})["subgeneros"] == ["a-sub"]       # fuente 3 > lastfm 2
+    t = _tax_min(max_subgeneros=1, apoyo_minimo_relativo=0.9, pesos_origen={"fuente": 1, "lastfm": 5})
+    assert clasificar_disco(d, t, {}, Counter(), {})["subgeneros"] == ["b-sub"]
+
+
+def test_segunda_pasada_sin_cambios_se_salta_y_cuenta_los_que_cambian(tmp_path, monkeypatch):
+    """T-D2: con las mismas reglas y entradas no se repite; T-D1: si cambia el mapeo, cuenta cuántos discos cambian de subgénero."""
+    import json, shutil
+    from scraper import clasificar as C
+    cfg = C.cargar_config()
+    R = dict(cfg["rutas"])
+    for k in ("candidatos", "descartados", "discos", "estado_fuentes", "mapeo_etiquetas"):
+        R[k] = str(tmp_path / (k + (".csv" if k == "mapeo_etiquetas" else ".json")))
+    cfg["rutas"] = R
+    tax = tmp_path / "tax.yaml"
+    tax.write_text("familias:\n  rock:\n    genericas: [rock]\n    grupos:\n      g:\n        a-sub: {alias: [alpha]}\n        b-sub: {alias: [beta]}\n", encoding="utf-8")
+    R["taxonomia"] = str(tax)
+    cand = [{"artista": "Ana", "titulo": "Uno", "fecha": "2026-01-02", "fuentes": [{"id": "f"}], "etiquetas_originales": ["alpha", "mystery"]}]
+    (tmp_path / "candidatos.json").write_text(json.dumps(cand), encoding="utf-8")
+    R["candidatos"] = str(tmp_path / "candidatos.json")
+    (tmp_path / "descartados.json").write_text("[]", encoding="utf-8")
+    (tmp_path / "estado_fuentes.json").write_text(json.dumps({"ventana": ["2026-01-01", "2026-12-31"]}), encoding="utf-8")
+    fuentes = tmp_path / "fuentes.yaml"
+    fuentes.write_text("fuentes:\n- {id: f, familia: rock}\n", encoding="utf-8")
+    R["fuentes"] = str(fuentes)
+    monkeypatch.setattr(C, "cargar_config", lambda: cfg)
+    monkeypatch.setattr(C, "ruta", lambda r: r if r.startswith("/") else str(tmp_path / "x" / r))
+    monkeypatch.setattr(C, "cargar_yaml", lambda r: __import__("yaml").safe_load(open(r, encoding="utf-8")))
+    monkeypatch.setattr(C.sys, "argv", ["clasificar"])
+    C.main()
+    est = json.loads((tmp_path / "estado_fuentes.json").read_text(encoding="utf-8"))["clasificacion"]
+    d1 = json.loads((tmp_path / "discos.json").read_text(encoding="utf-8"))
+    assert d1[0]["version_reglas"] == est["version_reglas"] and est["cambian_subgenero_segunda_pasada"] is None
+    (tmp_path / "discos.json").write_text("[]", encoding="utf-8")         # si se repitiera, volvería a escribirlo
+    C.main()
+    assert (tmp_path / "discos.json").read_text(encoding="utf-8") == "[]"           # se saltó
+    # mapear resuelve «mystery» → beta: reglas nuevas, misma lista de candidatos → se repite y cuenta cuántos cambian
+    (tmp_path / "discos.json").write_text(json.dumps(d1), encoding="utf-8")
+    m = tmp_path / "mapeo_etiquetas.csv"
+    m.write_text(m.read_text(encoding="utf-8").replace("pendiente", "b-sub"), encoding="utf-8")
+    C.main()
+    est2 = json.loads((tmp_path / "estado_fuentes.json").read_text(encoding="utf-8"))["clasificacion"]
+    assert est2["version_reglas"] != est["version_reglas"] and est2["cambian_subgenero_segunda_pasada"] == 1

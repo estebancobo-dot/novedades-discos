@@ -95,6 +95,9 @@ bloqueo:
     cf-mitigated: challenge
 
 reglas:
+  # T-M1 (N9.81-C): raíces de género que la regla «sin palabra de género» (scraper/mapear.py) no conocía y daban «ninguno» por error
+  # (jerga o variantes de escritura). Se suman a `palabras_de_genero` de data/taxonomia.yaml; son palabras, no subgéneros.
+  palabras_de_genero_extra: [dsbm, jangly, kosmiche, countrypolitan, bro-country, cowpunk, nu-gaze, blackgaze, deathrock, darkwave, coldwave, chillwave]
   # Alias de la taxonomía que, solos, NO bastan para decir que un disco es de nuestros géneros: «R&B» es el alias de
   # «Soul-blues y R&B» (Blues), pero el R&B actual (Drake, Ariana Grande, Chris Brown…) no es blues (5-dic, K2).
   alias_ambiguos: [r and b, rhythm and blues]
