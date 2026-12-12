@@ -54,3 +54,11 @@ cambios:
   - {tarea: N9.88, ver: "Artista con 100 discos: aviso del tope de MusicBrainz (A12)", archivo: app.js, marca: "d-tope"}
   - {tarea: N9.88, ver: "Escritorio: página del artista a 1040 px con cabecera en dos columnas (A13)", archivo: styles.css, marca: "pagina-artista"}
   - {tarea: N9.88, ver: "Un solo aviso para lectores de pantalla en lugar de todo main (A16)", archivo: index.html, marca: "id=\"vivo\""}
+  - {tarea: N9.94, ver: "Recarga: la previa de la página se ve con sus portadas desde el primer momento (no discos grises con el icono de imagen rota)", archivo: index.html, marca: "rel=\"preload\" href=\"data/inicio.json\""}
+  - {tarea: N9.94, ver: "Las portadas de Deezer se piden en webp (la mitad de bytes)", archivo: app.js, marca: ".replace(/\\.jpg$/, \".webp\")"}
+  - {tarea: N9.94, ver: "Ir a una ficha o a un artista y volver «Atrás» no recrea las imágenes de la lista", archivo: app.js, marca: "PISCINA_IMG"}
+  - {tarea: N9.94, ver: "La portada de la ficha es la misma que ya se ve en la lista", archivo: app.js, marca: "portadaMediana"}
+  - {tarea: N9.94, ver: "Scroll rápido: solo se piden las portadas que se quedan a la vista", archivo: app.js, marca: "OBSERVADOR_PORTADAS"}
+  - {tarea: N9.94, ver: "Cambio de pantalla con fundido corto (View Transitions)", archivo: app.js, marca: "conTransicion"}
+  - {tarea: N9.94, ver: "Recarga con la caché caducada: la página sale de lo guardado y se actualiza detrás", archivo: sw.js, marca: "N9.74/N9.94"}
+

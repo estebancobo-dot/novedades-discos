@@ -15,3 +15,5 @@
 **No hacer**: lanzar cargas largas sin avisar; crear documentos nuevos (regla 12); dar una tarea por hecha sin Pruebas en verde y comprobación en la web publicada.
 
 **Siguiente**: `python -m scraper.tareas --siguiente`. Seis agentes dejaron (13-dic) el análisis de datos (arquitectura.md §N9.81-A..D) y del artista (web.md); sus tareas están agrupadas en N9.84–N9.90. Nada de código de datos se toca sin aprobación del usuario (N9.90 recoge las decisiones).
+
+**N9.94 (fluidez de la web)**: F1–F8 hechas en código (`docs/web.md` §N9.91 (e)); medida `tests/e2e/fluidez.cjs`, presupuesto `fluidez_*`, requisitos X131–X137 (fase W20). Falta: Pruebas en verde, medir la web publicada con `node tests/e2e/fluidez.cjs site --url <web> --real` y `python -m scraper.verificacion`; solo entonces pasa a `hecha`.

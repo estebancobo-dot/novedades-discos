@@ -63,13 +63,20 @@ function alternarSeguir(a) {
 const botonSeguir = (a, id = "") => `<button class="b-seguir"${id ? ` id="${id}"` : ""} data-seguir="${esc(a)}" aria-pressed="${sigue(a)}">${t(sigue(a) ? "artista.siguiendo" : "artista.seguir")}</button>`;
 // D1: la página del artista (todos sus discos, sin límite de fechas)
 let FOCO_NOMBRE = false;
+// N9.94 (F7): el cambio de pantalla (sección, artista, «atrás») es un fundido de 140 ms en lugar de un corte; sin navegador compatible, con «menos movimiento» o
+// bajo automatización (donde el repintado asíncrono estorba a las pruebas; una prueba concreta lo activa con window.__VT) se hace al instante, como siempre.
+function conTransicion(fn) {
+  const ok = document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches && (!navigator.webdriver || window.__VT);
+  if (!ok) { fn(); return; }
+  try { document.startViewTransition(fn); } catch (e) { fn(); }
+}
 function irArtista(nombre) {
   nuevoPaso();
   Object.assign(estado, { familia: "todas", subs: new Set(), desde: "", hasta: "", q: "", sello: "", milista: false, destacados: false,
     orden: "fecha", tandas: 1, artista: nombre, notaMin: 0, conResenas: false, misArtistas: false,
     discoTipo: "todos", discoOrden: "nuevo", discoQ: "", discografiaEntera: "" });
   FOCO_NOMBRE = true;           // N9.88 (A1): al entrar, el foco va al nombre del artista
-  actualizar(); window.scrollTo({ top: 0 });
+  conTransicion(() => { actualizar(); window.scrollTo({ top: 0 }); });
 }
 // ------------------------------------------------------------ W9: secciones y páginas (docs/ux-navegacion.md)
 // Novedades · Lo mejor · Próximos · Mi música, en una barra siempre a la vista (X1); cada cambio de sección o de
@@ -86,7 +93,7 @@ function irSeccion(s) {
   else if (s === "proximos") estado.orden = "calendario";
   else if (estado.orden === "mejor" || estado.orden === "calendario") estado.orden = "fecha";
   if (s === "novedades" && !estado.desde) estado.desde = restarMeses(HOY, 5);
-  actualizar(); window.scrollTo({ top: 0 });
+  conTransicion(() => { actualizar(); window.scrollTo({ top: 0 }); });
 }
 function pintarSecciones() {
   const s = seccionActual();
@@ -239,15 +246,31 @@ function portadaHTML(d, grande = false, tamanos = TAMANOS) {
   const alt = d.portada_alt ? ` data-alt="${esc(d.portada_alt)}"` : "";
   const juego = grande ? null : srcsetPortada(url);
   const srcset = juego ? ` srcset="${esc(juego)}" sizes="${tamanos}"` : "";
-  const carga = grande || PRIORITARIAS > 0 ? (grande || PRIORITARIAS--, ' loading="eager" fetchpriority="high"') : ' loading="lazy"';   // la de la ficha nunca es perezosa: es lo primero que se mira
+  const prioritaria = grande || PRIORITARIAS > 0;
+  if (!grande && PRIORITARIAS > 0) PRIORITARIAS--;
+  const carga = prioritaria ? ' loading="eager" fetchpriority="high"' : "";   // la de la ficha nunca es perezosa: es lo primero que se mira
   if (grande && url && d.portada && url !== d.portada) {
-    // ficha: la portada pequeña (ya descargada en el listado) sale al instante y la grande aparece encima al llegar;
-    // la grande se pide a 600 px (en el móvil 1000 px eran el doble de peso sin diferencia visible)
+    // ficha (N9.94, F5): la portada «base» es EXACTAMENTE la que ya se ve en el listado (misma dirección, ya en la caché: sale pintada en el primer
+    // fotograma); la grande (600 px) se pide detrás y entra con un fundido cuando está descodificada, no por franjas
     const g = url.replace("/1000x1000-", "/600x600-");
-    return `${vacia}<img class="base" src="${esc(d.portada)}" alt="" decoding="async"><img class="grande" src="${esc(g)}"${alt} alt="" decoding="async" fetchpriority="high" onload="this.classList.add('lista')" onerror="portadaFallida(this)">`;
+    const lista = document.querySelector(`#contenido [data-id="${CSS.escape(d.id)}"] .portada img`);
+    const base = lista && lista.complete && lista.naturalWidth > 0 && lista.currentSrc ? lista.currentSrc : portadaMediana(d.portada);
+    return `${vacia}<img class="base" src="${esc(base)}" alt="" decoding="${base === lista?.currentSrc ? "sync" : "async"}"><img class="grande" src="${esc(g)}"${alt} alt="" decoding="async" fetchpriority="high" onload="portadaLista(this)" onerror="portadaFallida(this)">`;
   }
-  return url ? `${vacia}<img src="${esc(url)}"${srcset}${alt} alt=""${carga} decoding="async" onerror="portadaFallida(this)">` : vacia;
+  if (!url) return vacia;
+  // N9.94 (F6): las portadas que no están en la primera pantalla no llevan «src»: las pide el cargador (más abajo) solo si se quedan a la vista
+  if (!prioritaria) return `${vacia}<img data-src="${esc(url)}"${juego ? ` data-srcset="${esc(juego)}" sizes="${tamanos}"` : ""}${alt} alt="" decoding="async" onerror="portadaFallida(this)">`;
+  return `${vacia}<img src="${esc(url)}"${srcset}${alt} alt=""${carga} decoding="async" onerror="portadaFallida(this)">`;
 }
+// la versión mediana (≥ 350 px) del juego de imágenes de una portada: la que se usa cuando no hay otra ya descargada
+function portadaMediana(url) {
+  const juego = srcsetPortada(url); if (!juego) return url;
+  const c = juego.split(", ").map(x => { const [u, w] = x.split(" "); return [u, parseInt(w)]; }).sort((a, b) => a[1] - b[1]);
+  return (c.find(x => x[1] >= 350) || c[c.length - 1])[0];
+}
+// la portada grande de la ficha entra cuando está descodificada (sin pintarse por franjas)
+function portadaLista(img) { img.decode().then(() => img.classList.add("lista"), () => img.classList.add("lista")); }
+window.portadaLista = portadaLista;
 // Portada abreviada en el índice ("caa:<id>", "dz:<id>"): debe coincidir con compactar_portada() de scraper/web.py.
 function expandirPortada(u) {
   if (!u) return u;
@@ -260,7 +283,7 @@ function expandirPortada(u) {
 function srcsetPortada(url) {
   if (!url) return null;
   if (url.includes("coverartarchive.org") && url.endsWith("front-250")) return `${url} 250w, ${url.slice(0, -3)}500 500w`;
-  if (url.includes("dzcdn.net") && url.includes("/250x250-")) return [250, 350, 500].map(n => `${url.replace("/250x250-", `/${n}x${n}-`)} ${n}w`).join(", ");
+  if (url.includes("dzcdn.net") && url.includes("/250x250-")) return [250, 350, 500].map(n => `${url.replace("/250x250-", `/${n}x${n}-`).replace(/\.jpg$/, ".webp")} ${n}w`).join(", ");   // N9.94 (F6): webp, −46 % de bytes
   if (url.includes("mzstatic.com") && url.includes("/250x250bb")) return [250, 350, 500].map(n => `${url.replace("/250x250bb", `/${n}x${n}bb`)} ${n}w`).join(", ");
   if (/bcbits\.com\/img\/.*_2\.(jpg|png)$/.test(url)) return `${url} 350w, ${url.replace(/_2\.(jpg|png)$/, "_16.$1")} 700w`;
   return null;
@@ -268,6 +291,11 @@ function srcsetPortada(url) {
 // Transforma "viejo" en "nuevo" conservando los nodos que coinciden (U10): la portada que ya venía escrita en la
 // página sigue siendo la misma imagen y no se vuelve a pintar ni a descargar.
 function fusionar(viejo, nuevo) {
+  // N9.94 (F6): una imagen de la previa que ya lleva su «src» y que la pantalla final deja para el cargador (data-src igual) se queda tal cual: no vuelve a gris
+  if (viejo.tagName === "IMG" && nuevo.dataset?.src && viejo.getAttribute("src") === nuevo.dataset.src) {
+    for (const a of ["onerror", "data-alt", "sizes"]) if (nuevo.hasAttribute(a) && !viejo.hasAttribute(a)) viejo.setAttribute(a, nuevo.getAttribute(a));
+    viejo.removeAttribute("loading"); return;
+  }
   // (data-previa se queda: marca las que venían en la página)
   for (const a of [...viejo.attributes]) if (!nuevo.hasAttribute(a.name) && a.name !== "data-previa") viejo.removeAttribute(a.name);
   for (const a of nuevo.attributes) if (viejo.getAttribute(a.name) !== a.value) viejo.setAttribute(a.name, a.value);
@@ -287,12 +315,81 @@ function fusionar(viejo, nuevo) {
   for (const c of v.slice(n.length)) c.remove();
 }
 
-// portada que no carga: se prueba la alternativa (Deezer) y, si tampoco, queda el fondo con el nombre
+// portada que no carga: primero la versión jpg (si falló la webp), luego la alternativa (Deezer) y, si tampoco, queda el fondo con el nombre
 function portadaFallida(img) {
+  const actual = img.currentSrc || img.src || "";
+  if (/\/\d+x\d+-000000-80-0-0\.webp$/.test(actual) && !img.dataset.jpg) {       // N9.94: la webp no está: la jpg de siempre
+    img.dataset.jpg = "1"; img.removeAttribute("srcset"); img.src = actual.replace(/\/\d+x\d+-000000-80-0-0\.webp$/, "/250x250-000000-80-0-0.jpg"); return;
+  }
   const alt = img.dataset.alt;
   if (alt && img.src !== alt) { img.removeAttribute("data-alt"); img.removeAttribute("srcset"); img.src = alt; } else img.remove();
 }
 window.portadaFallida = portadaFallida;
+
+// ------------------------------------------------------------ N9.94 (F6): cargador de portadas
+// Antes cada portada era «loading=lazy» del navegador: al lanzar el dedo se pedían todas las que se pasaban a toda velocidad (el 83–87 % acababa fuera de
+// pantalla) y las que se quedaban a la vista hacían cola detrás. Ahora la imagen no lleva «src» (solo «data-src»): se pide cuando lleva ESPERA_PORTADA ms
+// dentro de una banda del 40 % de la pantalla alrededor de lo visible (lo que se pasa de largo no se pide) y, si sale de la banda a medio bajar, se cancela.
+const ESPERA_PORTADA = 150;
+const ESPERANDO = new Map();        // img → temporizador
+function pedirPortada(im) {
+  if (!im.isConnected || im.dataset.src === undefined) return;
+  const r = im.getBoundingClientRect();
+  im.fetchPriority = r.bottom > 0 && r.top < innerHeight ? "high" : "auto";           // lo que ya se ve, primero
+  if (im.dataset.srcset) im.srcset = im.dataset.srcset;
+  im.src = im.dataset.src;
+  im.dataset.cargando = "1";
+  im.addEventListener("load", () => { delete im.dataset.cargando; delete im.dataset.src; delete im.dataset.srcset; OBSERVADOR_PORTADAS?.unobserve(im); }, { once: true });
+}
+function soltarPortada(im) {        // salió de la banda a medio bajar: se cancela (quitar src aborta la petición)
+  if (im.dataset.cargando && !im.complete) { delete im.dataset.cargando; im.removeAttribute("srcset"); im.removeAttribute("src"); }
+}
+const OBSERVADOR_PORTADAS = "IntersectionObserver" in window ? new IntersectionObserver(es => {
+  for (const e of es) {
+    const im = e.target;
+    if (e.isIntersecting) { if (im.dataset.src !== undefined && !ESPERANDO.has(im) && !(im.dataset.cargando)) ESPERANDO.set(im, setTimeout(() => { ESPERANDO.delete(im); pedirPortada(im); }, ESPERA_PORTADA)); }
+    else { clearTimeout(ESPERANDO.get(im)); ESPERANDO.delete(im); soltarPortada(im); }
+  }
+}, { rootMargin: "40% 0px" }) : null;
+function registrarPortadas(raiz) {
+  const ims = raiz.matches?.("img[data-src]") ? [raiz] : raiz.querySelectorAll ? raiz.querySelectorAll("img[data-src]") : [];
+  for (const im of ims) { if (OBSERVADOR_PORTADAS) OBSERVADOR_PORTADAS.observe(im); else pedirPortada(im); }
+}
+new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) registrarPortadas(n); }).observe(document.body, { childList: true, subtree: true });
+
+// ------------------------------------------------------------ N9.94 (F4): DOM estable entre pantallas
+// Cada pantalla se hace con «main.innerHTML = …»: antes quitaba las ~150 imágenes ya descargadas y creaba otras 150 (al volver de una ficha o de un artista).
+// Ahora las imágenes de las tarjetas que siguen (mismo disco y misma portada) se REUTILIZAN: se guardan al quitar la pantalla vieja y se colocan en la nueva.
+const PISCINA_IMG = new Map();      // «id|portada» → [<img> ya creadas] (las más recientes; tope para no crecer sin fin)
+const claveImg = im => { const c = im.closest("[data-id]"); const u = im.dataset.src ?? im.dataset.srcOriginal ?? im.getAttribute("src"); return c && u ? `${c.dataset.id}|${u}` : null; };
+function guardarImagenes(main) {
+  for (const im of main.querySelectorAll("[data-id] img")) {
+    if (!im.dataset.srcOriginal) im.dataset.srcOriginal = im.dataset.src ?? im.getAttribute("src") ?? "";
+    const k = claveImg(im); if (!k || (im.complete && im.getAttribute("src") && !im.naturalWidth)) continue;     // las rotas no se guardan
+    const l = PISCINA_IMG.get(k) || []; l.push(im); PISCINA_IMG.delete(k); PISCINA_IMG.set(k, l);      // (un disco puede salir en varias secciones: una imagen por sitio)
+  }
+  for (let n = [...PISCINA_IMG.values()].reduce((a, l) => a + l.length, 0); n > 400; n--) { const [k, l] = PISCINA_IMG.entries().next().value; l.shift(); if (!l.length) PISCINA_IMG.delete(k); }
+}
+function plantilla(html) {       // el HTML ya hecho nodos, con las imágenes de la piscina en lugar de las nuevas
+  const tpl = document.createElement("template"); tpl.innerHTML = html;
+  for (const nueva of tpl.content.querySelectorAll("[data-id] img")) {
+    const origen = nueva.dataset.src ?? nueva.getAttribute("src") ?? "";
+    const c = nueva.closest("[data-id]"), k = `${c.dataset.id}|${origen}`, l = PISCINA_IMG.get(k), vieja = l?.shift();
+    if (!vieja) continue;
+    if (!l.length) PISCINA_IMG.delete(k);
+    vieja.dataset.srcOriginal = origen;
+    for (const a of ["sizes", "alt", "onerror", "data-alt"]) if (nueva.hasAttribute(a)) vieja.setAttribute(a, nueva.getAttribute(a)); else vieja.removeAttribute(a);
+    nueva.replaceWith(vieja);
+  }
+  return tpl.content;
+}
+function ponerHTML(main, html) { guardarImagenes(main); main.replaceChildren(plantilla(html)); }
+// lo que se añade al final de una pantalla (el resto de la portada, tras las primeras tarjetas) reutiliza igual las imágenes
+function anadirHTML(main, html) { main.append(plantilla(html)); }
+{       // todas las pantallas escriben «main.innerHTML = …»: pasan por ponerHTML (sin tocar los ~15 sitios que lo hacen)
+  const main = $("#contenido"), desc = Object.getOwnPropertyDescriptor(Element.prototype, "innerHTML");
+  Object.defineProperty(main, "innerHTML", { configurable: true, get() { return desc.get.call(this); }, set(v) { ponerHTML(this, String(v)); } });
+}
 function toast(texto) {
   const t = $("#toast"); t.textContent = texto; t.hidden = false;
   clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 2200);
@@ -753,7 +850,7 @@ function pintar() {
     } else main.innerHTML = html.slice(0, corte);
     pintarMeses();
     if (resto) {       // así el navegador enseña antes lo primero y no se bloquea pintando toda la portada de golpe
-      setTimeout(() => { if (turno !== TURNO_PINTADO) return; main.insertAdjacentHTML("beforeend", resto); conectarMas(); }, 0);
+      setTimeout(() => { if (turno !== TURNO_PINTADO) return; anadirHTML(main, resto); conectarMas(); }, 0);
       return;
     }
   }
@@ -1660,6 +1757,8 @@ function htmlRelacionados(d) {
 }
 
 let FOCO_ORIGEN = false;
+let FIRMA_AL_ABRIR = "";
+const firmaLista = () => [urlEstado(), Object.keys(MI_LISTA).join(), Object.keys(SIGUIENDO).join(), DATOS?.discos.length, LANG, VISTA].join("|");
 async function abrirFicha(id) {
   if (!POR_ID[id]) await cargarCompleto();
   const d = POR_ID[id]; if (!d) return;
@@ -1686,7 +1785,7 @@ async function abrirFicha(id) {
     <div class="f-puesto" hidden></div></dl>`;
   const dlg = $("#ficha");
   // U8: al abrir desde un listado, se puede pasar al disco anterior o siguiente de lo que se ve, sin cerrar la ficha
-  if (!dlg.open) LISTA_AL_ABRIR = urlEstado();
+  if (!dlg.open) { LISTA_AL_ABRIR = urlEstado(); FIRMA_AL_ABRIR = firmaLista(); }
   if (!dlg.open) NAV_FICHA = [...new Set([...document.querySelectorAll("#contenido [data-id]")].map(x => x.dataset.id))];
   const pos = NAV_FICHA.indexOf(d.id);
   // W9 (X4): el disco es una página: barra superior con «←», el título y anterior / siguiente
@@ -1808,7 +1907,8 @@ async function abrirFicha(id) {
   dlg.onclose = () => {
     if (FICHA_EN_HISTORIAL) { FICHA_EN_HISTORIAL = false; if (location.hash.includes("disco=")) history.back(); }
     else if (location.hash) history.replaceState(null, "", location.pathname + location.search);
-    pintar();
+    // N9.94 (F4): si desde la ficha no cambió nada de lo que enseña la lista (ni Mi lista, ni a quién sigues, ni la dirección) no se repinta: «Atrás» deja la lista tal cual
+    if (!(FIRMA_AL_ABRIR && FIRMA_AL_ABRIR === firmaLista() && $("#contenido .tarjeta, #contenido [data-id]"))) pintar();
     // N8.5: la lista vuelve al ÚLTIMO disco visto (el navegador devolvía el foco, y con él la pantalla, al primero que se abrió;
     // y «atrás» restaura el scroll de antes de abrir): se recoloca ya y otra vez cuando el navegador ha terminado
     const vistoId = FICHA_ABIERTA;
@@ -2024,13 +2124,9 @@ function eventos() {
 
 // ------------------------------------------------------------ inicio
 // U10: primero el índice de inicio (lo que enseña la portada); el completo, después y solo cuando hace falta.
-// El de inicio se pide cuando ya han llegado las primeras portadas escritas en la página (o al cabo de 1,2 s): en una
-// red lenta lo primero que se ve no comparte la conexión con los datos.
-const primerasPortadas = Promise.race([new Promise(r => setTimeout(r, 600)),
-  Promise.all([...document.querySelectorAll('.previa img[fetchpriority="high"]')].map(i => i.complete ? null
-    : new Promise(r => { i.addEventListener("load", r, { once: true }); i.addEventListener("error", r, { once: true }); })))]);
+// N9.94 (F3): se pide ya (index.html lo precarga en <head>): antes esperaba hasta 600 ms a las primeras portadas y la cadena HTML → app.js → datos iba en serie.
 const IDIOMA_LISTO = cargarIdioma(idiomaInicial()).then(() => aplicarTextos());   // los textos fijos ya en su idioma, sin esperar a los datos
-Promise.all([primerasPortadas.then(() => fetch("data/inicio.json"))
+Promise.all([fetch("data/inicio.json")
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), IDIOMA_LISTO])
   .then(([datos]) => {
     DATOS = datos;
@@ -2078,7 +2174,7 @@ Promise.all([primerasPortadas.then(() => fetch("data/inicio.json"))
       if ($("#ficha").open && !location.hash.includes("disco=")) { FICHA_EN_HISTORIAL = false; $("#ficha").close(); return; }
       // X6: «Atrás» vuelve a la sección o página anterior (y reabre la ficha si se venía de ella)
       PASOS = Math.max(0, (e.state && e.state.app) || 0);
-      leerURL(); $("#q").value = estado.q; actualizar();
+      leerURL(); $("#q").value = estado.q; conTransicion(actualizar);
       const h = location.hash.match(/disco=([^&]+)/);
       if (h && !$("#ficha").open) { FICHA_EN_HISTORIAL = true; abrirFicha(decodeURIComponent(h[1])); }
     });
