@@ -35,3 +35,10 @@ Comprobado contra **la web publicada**. ✓ = el cambio está ahí; ✗ = todav�
 | N9.64 | ✓ | Ficha: títulos de sección al mismo nivel |
 | N9.65 | ✓ | Ficha: listas de fin de año plegadas con «Ver las N listas» |
 | N9.67 | ✓ | Ficha: selector «Mi servicio de escucha» con estilo |
+| N9.51 | ✓ | Controles de la ficha de al menos 24 px de alto |
+| N9.59 | ✓ | Tabla en móvil: título del disco visible entero |
+| N9.66 | ✓ | Ficha: separación de 30 px antes de «Qué dice la crítica» |
+| N9.68 | ✓ | Aviso de fecha: «Fecha confirmada por una sola fuente» |
+| N9.74 | ✓ | Textos e iconos al instante desde lo guardado |
+| N9.77 | ✓ | Detalle del disco pedido al acercar o tocar la tarjeta |
+| N9.76 | ✓ | Semanas lejanas sin pintar hasta acercarse |
