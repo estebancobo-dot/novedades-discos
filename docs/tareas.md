@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**458 tareas** · pendientes 248 · en curso 71 · hechas 139
+**458 tareas** · pendientes 245 · en curso 74 · hechas 139
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -201,9 +201,9 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 190 | N9.81-D-D.7.5-3 | Clasificar los 148 fallos de Pruebas por causa (código, datos de datos, red). | pendiente | — | **sí** |  | después |
 | 191 | N9.81-D-D.7.6-1 | aviso.yml: pasar head_branch/name/conclusion por env: en vez de interpolarlos en la orden. | en_curso | — | **sí** |  | después |
 | 192 | N9.81-D-D.7.6-2 | aviso.yml: avisar de la diaria solo si no es una ejecución vacía. | pendiente | — | **sí** |  | después |
-| 193 | N9.81-F2-01 | F2-01: Respetar `Crawl-delay` de robots.txt | pendiente | — | **sí** |  | después |
+| 193 | N9.81-F2-01 | F2-01: Respetar `Crawl-delay` de robots.txt | en_curso | — | **sí** |  | después |
 | 194 | N9.81-F2-02 | F2-02: Quitar los topes que cortan la ventana y parar por fecha | pendiente | — | **sí** |  | después |
-| 195 | N9.81-F3-01 | F3-01: Apagar `folkandtumble` | pendiente | — | **sí** |  | después |
+| 195 | N9.81-F3-01 | F3-01: Apagar `folkandtumble` | en_curso | — | **sí** |  | después |
 | 196 | N9.81-F3-02 | F3-02: Estado «caída» para dominio suspendido o redirigido | pendiente | — | **sí** |  | después |
 | 197 | N9.81-F3-03 | F3-03: `yearendlists`: leer por RSS de categoría | pendiente | — | **sí** |  | después |
 | 198 | N9.81-F3-04 | F3-04: `yearendlists`: alerta de caída de items | pendiente | — | **sí** |  | después |
@@ -212,7 +212,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 201 | N9.81-F3-17 | F3-17: `louder_mejores`: leer los 50 | pendiente | — | **sí** |  | después |
 | 202 | N9.81-F3-32 | F3-32: `radar_deezer`: paginar los artistas con 50 álbumes | pendiente | — | **sí** |  | después |
 | 203 | N9.81-F3-38 | F3-38: `radar_deezer`: decisión sobre el robots `Disallow: /*` | pendiente | — | **sí** |  | después |
-| 204 | N9.81-F1-01 | F1-01: Louder: cortar la paginación cuando la página se repite | pendiente | — | **sí** |  | después |
+| 204 | N9.81-F1-01 | F1-01: Louder: cortar la paginación cuando la página se repite | en_curso | — | **sí** |  | después |
 | 205 | N9.81-F1-02 | F1-02: Louder: leer la fecha de publicación de cada reseña | pendiente | N9.81-F1-01 | no |  | después |
 | 206 | N9.81-F1-03 | F1-03: Louder: medir la utilidad tras F1-01/F1-02 | pendiente | — | **sí** |  | después |
 | 207 | N9.81-F1-04 | F1-04: Heavy Harmonies: robots.txt ambiguo | pendiente | — | **sí** |  | después |
@@ -1884,9 +1884,9 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.81-D-D.7.5-3 | Clasificar los 148 fallos de Pruebas por causa (código, datos de datos, red). | .github/workflows/pruebas.yml | Tabla de causas. | pendiente |
 | N9.81-D-D.7.6-1 | aviso.yml: pasar head_branch/name/conclusion por env: en vez de interpolarlos en la orden. | .github/workflows/aviso.yml, tests/test_workflow.py | actionlint/zizmor sin avisos. | en_curso |
 | N9.81-D-D.7.6-2 | aviso.yml: avisar de la diaria solo si no es una ejecución vacía. | .github/workflows/aviso.yml | Menos comentarios en #30. | pendiente |
-| N9.81-F2-01 | F2-01: Respetar `Crawl-delay` de robots.txt | scraper/http.py | prueba con un robots simulado que exige 10 s (el intervalo efectivo es 10), `python -m scraper.validar` comprueba que el intervalo medido en `estado_fuentes` ≥ crawl-delay | pendiente |
+| N9.81-F2-01 | F2-01: Respetar `Crawl-delay` de robots.txt | scraper/http.py | prueba con un robots simulado que exige 10 s (el intervalo efectivo es 10), `python -m scraper.validar` comprueba que el intervalo medido en `estado_fuentes` ≥ crawl-delay | en_curso |
 | N9.81-F2-02 | F2-02: Quitar los topes que cortan la ventana y parar por fecha | validar.py | comprobación en `validar.py` «cada fuente RSS paginada llega a una entrada anterior al inicio de la ventana o a una página sin entradas»; resultado: la fecha mínima de cada `lecturas/*.json` ≤ 2025-01-01 | pendiente |
-| N9.81-F3-01 | F3-01: Apagar `folkandtumble` | data/fuentes.yaml | `python -m scraper.validar` sin esa fuente; prueba de que ninguna fuente activa responde 302 a `suspendedpage` | pendiente |
+| N9.81-F3-01 | F3-01: Apagar `folkandtumble` | data/fuentes.yaml | `python -m scraper.validar` sin esa fuente; prueba de que ninguna fuente activa responde 302 a `suspendedpage` | en_curso |
 | N9.81-F3-02 | F3-02: Estado «caída» para dominio suspendido o redirigido | http.py | prueba unitaria con respuesta simulada | pendiente |
 | N9.81-F3-03 | F3-03: `yearendlists`: leer por RSS de categoría | data/fuentes.yaml | items de 2025 y 2026 > 0 en la lectura; test con una muestra del RSS guardada | pendiente |
 | N9.81-F3-04 | F3-04: `yearendlists`: alerta de caída de items | data/fuentes.yaml | prueba con lecturas simuladas | pendiente |
@@ -1895,7 +1895,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.81-F3-17 | F3-17: `louder_mejores`: leer los 50 | data/fuentes.yaml | 50 items | pendiente |
 | N9.81-F3-32 | F3-32: `radar_deezer`: paginar los artistas con 50 álbumes | data/fuentes.yaml | ningún artista con exactamente 50 items | pendiente |
 | N9.81-F3-38 | F3-38: `radar_deezer`: decisión sobre el robots `Disallow: /*` | data/fuentes.yaml | test de que el host está declarado | pendiente |
-| N9.81-F1-01 | F1-01: Louder: cortar la paginación cuando la página se repite | data/fuentes.yaml | prueba con 3 páginas simuladas (la 3 repetida) y `estado_fuentes.json` con `paginas ≤ 12` para `louder` | pendiente |
+| N9.81-F1-01 | F1-01: Louder: cortar la paginación cuando la página se repite | data/fuentes.yaml | prueba con 3 páginas simuladas (la 3 repetida) y `estado_fuentes.json` con `paginas ≤ 12` para `louder` | en_curso |
 | N9.81-F1-02 | F1-02: Louder: leer la fecha de publicación de cada reseña | data/fuentes.yaml | prueba con la muestra guardada: fechas ≥ 27-jul-2026 y 0 sin fecha | pendiente |
 | N9.81-F1-03 | F1-03: Louder: medir la utilidad tras F1-01/F1-02 | data/fuentes.yaml | cifra guardada en la sección y comprobación `validar` de «fuente sin aporte único en 90 días» | pendiente |
 | N9.81-F1-04 | F1-04: Heavy Harmonies: robots.txt ambiguo | data/fuentes.yaml | prueba con el archivo de muestra de hoy y con una versión sin `Allow` | pendiente |
