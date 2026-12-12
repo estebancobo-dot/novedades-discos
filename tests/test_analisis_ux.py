@@ -68,3 +68,12 @@ def test_cada_web_online_tiene_su_ficha_con_sus_capturas():
         assert f"{c}/" in CAPS, f"la web «{c}» no aparece en docs/analisis-ux-capturas.md"
         n = len(list((RAIZ / "docs/estado-del-arte" / c).glob("*.jpg")))
         assert n >= 2, c
+
+
+def test_las_guias_tienen_estado_de_lectura_y_lo_no_leido_no_se_cita_como_regla():
+    g = (RAIZ / "docs/analisis-ux-guias.md").read_text(encoding="utf-8")
+    filas = [l for l in g.splitlines() if re.match(r"^\| G\d", l)]
+    assert len(filas) >= 10
+    for l in filas:
+        assert re.search(r"\*\*(completa|parcial)\*\*", l), f"sin estado de lectura: {l[:60]}"
+    assert "No leído" in g and "Apple HIG" in g and "Material Design 3" in g
