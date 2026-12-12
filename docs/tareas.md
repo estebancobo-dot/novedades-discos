@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**128 tareas** · pendientes 17 · en curso 22 · hechas 89
+**129 tareas** · pendientes 17 · en curso 22 · hechas 90
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -46,7 +46,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 35 | N9.18 | Tabla en móvil: la columna del sello queda de 1 carácter y el texto se parte letra a letra; cabecera cortada (medido en docs/analisis-ux-nuestra-web.md) | pendiente | N9.17 | no | esperar a que el usuario vea el análisis (docs/analisis-ux-decisiones.md) | después |
 | 36 | N9.19 | Ficha, «Parecidos»: la fecha se parte en 2 líneas en unas filas y en otras no | pendiente | N9.17 | no | esperar a que el usuario vea el análisis | después |
 | 37 | N9.20 | Artista: filtro de la discografía por tipo (álbum, EP, directo…) y contador, como New Music Tracker | pendiente | N9.17 | no | esperar a que el usuario vea el análisis; comprobar antes los datos de tipo | después |
-| 38 | N9.21 | Ficha: desglose de reseñas positivas, mixtas y negativas con barra (como Metacritic); solo si guardamos la nota de cada reseña | pendiente | N9.17 | no | esperar a que el usuario vea el análisis | después |
+| 38 | N9.25 | Ficha: bloque de datos etiqueta→valor (tipo, fecha, sello, duración, puesto del año) como AllMusic, RYM y New Music Tracker, en lugar de línea de texto + avisos sueltos | pendiente | N9.23 | no | esperar a que el usuario vea el análisis | después |
 | 39 | N9.22 | Teclado (APG): Escape cierra ficha y leyenda, el foco vuelve al elemento que las abrió, las pestañas responden a las flechas | pendiente | N9.17 | no | esperar a que el usuario vea el análisis | después |
 
 ## Pasos de bajo nivel de lo abierto
@@ -180,10 +180,10 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 1. Comprobar que el tipo del disco llega a site/data
 2. Implementar el filtro y la prueba
 
-**N9.21** — Ficha: desglose de reseñas positivas, mixtas y negativas con barra (como Metacritic); solo si guardamos la nota de cada reseña
+**N9.25** — Ficha: bloque de datos etiqueta→valor (tipo, fecha, sello, duración, puesto del año) como AllMusic, RYM y New Music Tracker, en lugar de línea de texto + avisos sueltos
 
-1. Contar cuántos discos tienen notas por reseña
-2. Decidir con el usuario
+1. Diseño sin cambiar la cabecera
+2. Implementar y probar
 
 **N9.22** — Teclado (APG): Escape cierra ficha y leyenda, el foco vuelve al elemento que las abrió, las pestañas responden a las flechas
 
@@ -396,8 +396,9 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.18 | Tabla en móvil: la columna del sello queda de 1 carácter y el texto se parte letra a letra; cabecera cortada (medido en docs/analisis-ux-nuestra-web.md) | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: a 412 px ninguna celda de la tabla se parte por letras y la página no desborda | pendiente |
 | N9.19 | Ficha, «Parecidos»: la fecha se parte en 2 líneas en unas filas y en otras no | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: la fecha de cada fila de «Parecidos» ocupa una sola línea a 412 px | pendiente |
 | N9.20 | Artista: filtro de la discografía por tipo (álbum, EP, directo…) y contador, como New Music Tracker | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: en la página de artista el filtro de tipo cambia los discos mostrados y el contador | pendiente |
-| N9.21 | Ficha: desglose de reseñas positivas, mixtas y negativas con barra (como Metacritic); solo si guardamos la nota de cada reseña | site/app.js, tests/e2e/web.mjs | se comprueba primero con los datos si existe la nota por reseña; si no existe, la tarea se descarta con su motivo | pendiente |
+| N9.21 | Ficha: desglose de reseñas positivas, mixtas y negativas con barra (como Metacritic) | site/app.js | prueba web: ficha: barra de reseñas y filtro de reseñas (ya en web.mjs) | hecha |
 | N9.22 | Teclado (APG): Escape cierra ficha y leyenda, el foco vuelve al elemento que las abrió, las pestañas responden a las flechas | tests/e2e/web.mjs, site/app.js | prueba X: tras abrir y cerrar con Escape, document.activeElement es el botón de origen; las flechas cambian de pestaña | pendiente |
+| N9.25 | Ficha: bloque de datos etiqueta→valor (tipo, fecha, sello, duración, puesto del año) como AllMusic, RYM y New Music Tracker, en lugar de línea de texto + avisos sueltos | site/app.js, site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: la ficha tiene una tabla con las filas Tipo, Fecha, Sello, Duración (si hay canciones) y Puesto (si existe) y no desborda a 412 px | pendiente |
 
 ## N0
 

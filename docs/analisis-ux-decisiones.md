@@ -22,6 +22,10 @@ Estado técnico: las Pruebas completas de GitHub están **en verde** en fb8e8a8,
 
 Resultado: **ninguno se rehace**. Tres tienen respaldo alto o medio-alto, tres medio, cuatro solo observación propia (se dice claro).
 
+## B0. Corrección importante (12-dic)
+
+**N9.21 (desglose de reseñas positivas/mixtas/negativas) ya existe** en la ficha: `htmlNotaGrande` pinta la palabra de la nota («Muy favorable»), «según N reseñas» y la barra verde/amarilla/roja con porcentajes, y `htmlCritica` filtra por positivas/mixtas/negativas (comprobado en el código y con pruebas en `web.mjs`). Mi propuesta se basó en una captura de ficha sin reseñas. Queda cerrada como ya hecha. Es el motivo de la sección E: **cada idea se contrasta con el código antes de decidir**.
+
 ## B. Lo nuevo que salió de la medición (propuesta, sin implementar)
 
 | Id | Qué | Evidencia | Validación propuesta |
@@ -49,3 +53,39 @@ Una de estas respuestas:
 1. **«Adelante con N9.18 y N9.19»** (defectos medidos, bajo riesgo).
 2. Añadir también N9.20 y/o N9.22.
 3. Cambiar la lista (quitar o pedir otra cosa).
+
+## E. Ficha de disco: cada idea de las capturas → decisión (N9.23, contrastada con el código)
+
+Columnas: **Ya** = lo que `site/app.js` hace hoy (verificado leyendo `abrirFicha`, `htmlCritica`, `htmlNotaGrande`, `htmlCanciones`, `htmlRelacionados`, `enlacesEscucha`).
+
+| # | Idea (de dónde) | Ya | Decisión | Motivo |
+|---|---|---|---|---|
+| 1 | Nota agregada con palabra, «según N reseñas», barra y desglose (Metacritic, AOTY) | **sí** | ya lo tenemos | — |
+| 2 | Filtrar reseñas por positivas/mixtas/negativas (Metacritic) | **sí** | ya lo tenemos | — |
+| 3 | Caja de color con la nota de cada reseña (AOTY, ADM) | **sí** | ya lo tenemos | La barra bajo la cifra de AOTY no añade información |
+| 4 | Nota de usuarios, «tu nota», estrellas, contadores sociales (AllMusic, AOTY, RYM) | no | **descartar** | No hay datos de usuarios y no inventamos; no somos una red social |
+| 5 | Reseña completa dentro de la ficha (AllMusic, RYM) | no | **descartar** | Derechos de autor: mostramos extracto y enlace a la fuente |
+| 6 | Pestañas o acordeones dentro de la ficha (AOTY, AllMusic, RYM) | no (columna única, 2516 px en móvil) | **a decidir contigo** | Tres webs la dividen; la nuestra es larga. Es decisión de producto: plegar «Ver la nota en», «Aparece en» y «Comprar» ahorraría mucho scroll, pero esconde enlaces |
+| 7 | Bloque de datos etiqueta→valor: tipo, fecha, sello, duración, puesto del año (AllMusic, RYM, NMT, AOTY «Details») | parcial (línea de texto + aviso de duración + puesto aparte) | **adoptar → N9.25** | Lo hacen 4 de 4 referencias; los datos ya existen; riesgo bajo |
+| 8 | Botones de servicio grandes y de igual altura (AOTY 3 botones ~45 px, RYM cuadrados ~95 px, NMT) | parcial (enlaces de texto; búsquedas con borde discontinuo y lupa) | **a comprobar (N9.24)** | Primero medir la altura de nuestros botones de escucha; si < 44 px, igualar |
+| 9 | Logos de marca de cada servicio (RYM, AllMusic) | no | **descartar** | Uso de marcas sin licencia; el nombre en texto basta |
+| 10 | Servicio sin enlace directo atenuado (NMT) | **sí** (discontinuo + lupa + nota «la lupa indica una búsqueda») | ya lo tenemos | — |
+| 11 | Pistas: duración total, numeración, enlace por pista | **sí** (total «N canciones, X min», `<ol>`, enlace a Deezer o servicio elegido) | ya lo tenemos | — |
+| 12 | Pistas destacadas / nota por pista / «POPULAR» (AllMusic, AOTY, NMT) | no (solo título y duración) | **a comprobar** | Haría falta un dato por pista (popularidad); comprobar si la API que ya usamos lo da sin más peticiones por disco |
+| 13 | Zebra en la lista de pistas (RYM) | no | **descartar** | Solo estilo; sin evidencia de mejora |
+| 14 | Antigüedad relativa de la reseña, «4d» (AOTY) | no (fecha larga) | **descartar** | La fecha completa es más exacta para discos nuevos |
+| 15 | «Solo edición impresa» (ADM, AOTY) | no | **descartar** | No tenemos ese dato por reseña; no se inventa |
+| 16 | Anterior/siguiente con miniatura (RYM) | flechas ‹ › | **descartar** | Ya hay navegación; la miniatura añade peso |
+| 17 | Portada ampliada (AOTY) | **sí** | ya lo tenemos | — |
+| 18 | Etiquetas como chips que filtran (AOTY, NMT) | **sí** (subgéneros y etiquetas enlazadas) | ya lo tenemos | — |
+| 19 | Artistas parecidos en círculos (AOTY) | no (discos parecidos) | **a comprobar** | Requiere un dato de artistas parecidos; no lo tenemos |
+| 20 | Listas en las que aparece el disco (RYM) | **sí** («Aparece en» + listas de fin de año) | ya lo tenemos | — |
+| 21 | Enviar corrección o enlace (AllMusic, AOTY) | no | **a decidir contigo** | Posible botón «Avisar de un error» que abre una incidencia en GitHub con el disco; no cuesta dinero, pero añade un camino de entrada |
+| 22 | Estado vacío explicado (Metacritic «tbd»; NN/g) | **sí** («Sin reseñas encontradas todavía») | ya lo tenemos | — |
+| 23 | Reproductor integrado (AllMusic, ListenBrainz) | **sí** («Escuchar aquí» con Deezer) | ya lo tenemos | — |
+| 24 | Compartir, migas, guardar/escuchado/favorito (NMT, RYM, AllMusic) | **sí** | ya lo tenemos | Acciones visibles en la primera pantalla (a ~626 px de 923) |
+| 25 | Boletín por correo (AllMusic) | no | **descartar** | Tenemos RSS y calendario |
+| 26 | Paginación de reseñas e «incluir todos los idiomas» (RYM) | no («Ver las N reseñas» plegado) | **descartar** | Todos los discos son en inglés por regla; pocas reseñas por disco |
+
+**Resultado de la ficha:** 12 ya lo tenemos, 9 descartar (con motivo), 1 adoptar (N9.25), 3 a comprobar, 2 a decidir contigo (6 y 21).
+Pendiente de la misma forma: Novedades, Lo mejor, Próximos, Mi música, Artista, Buscador, Filtros, Géneros, Cabecera y Leyenda.
