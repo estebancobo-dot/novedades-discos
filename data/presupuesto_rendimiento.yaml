@@ -1,0 +1,4 @@
+# N9.78: límites de la carga de la portada; los comprueba tests/e2e/web.mjs (X102). Se miden sin comprimir contra el servidor de la prueba.
+# Subirlos exige una razón escrita aquí; bajarlos, cuando una mejora lo permita.
+carga_kb_max: 3500        # medido 13-dic: 2.760 KB sin comprimir (inicio.json 1,4 MB + previa + código + textos); margen del 25 %
+carga_peticiones_max: 24      # medido 13-dic: 16 peticiones

@@ -1224,7 +1224,7 @@ for (const ancho of [360, 412, 768, 1280]) {
     // en pantalla: con un disco de otro año en la fecha de hoy, «Lo mejor» enseña la sección
     DATOS.discos.push(falso('prueba-f8', (Number(HOY.slice(0, 4)) - 1) + HOY.slice(4)));
     estado.orden = 'mejor'; if (!estado.anio) estado.anio = anioPorDefecto(); pintar();
-    const seccion = document.querySelector('[data-seccion="tal-dia"] h2')?.innerText || '';
+    const seccion = document.querySelector('[data-seccion="tal-dia"] h2')?.textContent || '';
     DATOS.discos.pop();
     return { hay, nadie, seccion };
   });
@@ -2576,6 +2576,16 @@ for (const [ancho, tope] of [[412, 0.06], [1280, 0.03]]) {
   await p.click('.tarjeta'); await p.waitForSelector('#ficha[open] .f-cuerpo', { timeout: 30000 }); await p.waitForTimeout(1500);
   const iD = orden.indexOf('detalle'), iA = orden.indexOf('anio');
   comprobar(iD >= 0 && (iA === -1 || iD < iA), `N9.75: al abrir una ficha el detalle se pide antes que el año (orden: ${orden.join(' → ') || 'sin peticiones'})`, 'X101');
+  await ctx.close();
+}
+// X102 (N9.78): presupuesto de la carga de la portada (data/presupuesto_rendimiento.yaml): peso y nº de peticiones hasta ver los datos
+{
+  const pres = Object.fromEntries(fs.readFileSync(path.join(RAIZ, '../data/presupuesto_rendimiento.yaml'), 'utf8').split('\n').map(l => l.match(/^(\w+):\s*(\d+)/)).filter(Boolean).map(m => [m[1], +m[2]]));
+  const ctx = await ctxN9(412); const p = await ctx.newPage(); const c = await ctx.newCDPSession(p); let bytes = 0, n = 0;
+  await c.send('Network.enable'); c.on('Network.loadingFinished', e => { bytes += e.encodedDataLength; n++; });
+  await listoN9(p); await p.waitForTimeout(800);
+  const kb = Math.round(bytes / 1024);
+  comprobar(kb <= pres.carga_kb_max && n <= pres.carga_peticiones_max, `N9.78: la carga de la portada pesa ${kb} KB en ${n} peticiones (tope ${pres.carga_kb_max} KB y ${pres.carga_peticiones_max} peticiones)`, 'X102');
   await ctx.close();
 }
 }

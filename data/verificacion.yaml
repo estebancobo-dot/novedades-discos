@@ -33,3 +33,11 @@ cambios:
   - {tarea: N9.64, ver: "Ficha: títulos de sección al mismo nivel", archivo: app.js, marca: "aria-level"}
   - {tarea: N9.65, ver: "Ficha: listas de fin de año plegadas con «Ver las N listas»", archivo: app.js, marca: "verListas"}
   - {tarea: N9.67, ver: "Ficha: selector «Mi servicio de escucha» con estilo", archivo: styles.css, marca: "#fServicio"}
+  - {tarea: N9.51, ver: "Controles de la ficha de al menos 24 px de alto", archivo: styles.css, marca: "#ficha a { display: inline-block; min-height: 24px"}
+  - {tarea: N9.59, ver: "Tabla en móvil: título del disco visible entero", archivo: styles.css, marca: ".tabla-discos td { max-width: 112px"}
+  - {tarea: N9.66, ver: "Ficha: separación de 30 px antes de «Qué dice la crítica»", archivo: styles.css, marca: "#ficha .f-cuerpo .f-seccion { margin-top: 30px"}
+  - {tarea: N9.68, ver: "Aviso de fecha: «Fecha confirmada por una sola fuente»", archivo: i18n/es.json, marca: "Fecha confirmada por una sola fuente"}
+  - {tarea: N9.74, ver: "Textos e iconos al instante desde lo guardado", archivo: sw.js, marca: "stale-while-revalidate"}
+  - {tarea: N9.77, ver: "Detalle del disco pedido al acercar o tocar la tarjeta", archivo: app.js, marca: "N9.77"}
+  - {tarea: N9.76, ver: "Semanas lejanas sin pintar hasta acercarse", archivo: styles.css, marca: "content-visibility: auto"}
+

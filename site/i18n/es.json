@@ -171,6 +171,7 @@
   "ficha.f_pos": "Positivas ({n})",
   "ficha.f_mix": "Mixtas ({n})",
   "ficha.f_neg": "Negativas ({n})",
+  "ficha.f_sin": "Sin nota ({n})",
   "tarjeta.interes": "Interés: {n} de 5",
   "inicio.ver_todo": "Ver todo ›",
   "inicio.a_seguir": "Discos a seguir",

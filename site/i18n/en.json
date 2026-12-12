@@ -171,6 +171,7 @@
   "ficha.f_pos": "Positive ({n})",
   "ficha.f_mix": "Mixed ({n})",
   "ficha.f_neg": "Negative ({n})",
+  "ficha.f_sin": "No score ({n})",
   "tarjeta.interes": "Interest: {n} of 5",
   "inicio.ver_todo": "See all ›",
   "inicio.a_seguir": "Albums to watch",
