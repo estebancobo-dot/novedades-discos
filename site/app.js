@@ -1500,7 +1500,7 @@ function htmlCritica(d) {
   return `${filtro}<ol class="resenas">${lista.map((r, i) => `<li class="resena-tarjeta" data-clase="${clase(r.n)}"${plegar && i >= vis ? " data-plegada hidden" : ""}>
       ${r.n != null ? `<span class="nota-caja ${claseNota(r.n)}">${nota1(r.n)}</span>` : '<span class="nota-caja sin">—</span>'}
       <div class="r-cuerpo"><p class="r-cab"><span class="medio">${esc(r.nombre)}</span>${r.autor ? `<span class="r-autor">${esc(r.autor)}</span>` : ""}${r.fecha ? `<span class="r-fecha" title="${esc(fechaLarga(r.fecha))}">${fechaLarga(r.fecha)}${haceCuanto(r.fecha) ? ` · <span class="r-hace">${haceCuanto(r.fecha)}</span>` : ""}</span>` : ""}</p>
-        ${r.frase ? `<p class="frase">${esc(r.frase)}</p>` : ""}
+        ${r.frase ? `<p class="frase">${esc(r.frase.replace(SOLO_IMPRESA, "").trim())}${SOLO_IMPRESA.test(r.frase) ? ` <span class="solo-impresa" title="${esc(t("ficha.solo_impresa_tip"))}">${t("ficha.solo_impresa")}</span>` : ""}</p>` : ""}
         <a href="${esc(r.url || buscar(r))}" target="_blank" rel="noopener">${r.url ? t("ficha.leer_resena") : t("ficha.buscar_resena")} ${ICO_ENLACE}</a></div>
     </li>`).join("")}</ol>${plegar ? `<button class="mas" id="verResenas">${t("ficha.ver_todas_resenas", { n: lista.length })}</button>` : ""}`;
 }
@@ -1524,6 +1524,8 @@ function htmlNotaGrande(d) {
 let LISTA_AL_ABRIR = "", FICHA_ABIERTA = null, FICHA_EN_HISTORIAL = false, NAV_FICHA = [];
 // Canciones con su duración (C10, como New Music Tracker), y el total.
 const duracion = s => s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "";
+// N9.32: AnyDecentMusic marca con «Print edition only» las críticas que solo salen en la edición impresa (no hay texto en la web del medio)
+const SOLO_IMPRESA = /\s*Print edition only\.?\s*$/i;
 function htmlCanciones(cs, d) {
   const total = cs.reduce((a, c) => a + (c.s || 0), 0);
   // cada canción enlaza a su página en Deezer (enlace fijo, del mismo disco de Deezer)

@@ -132,6 +132,8 @@ class Extras:
             if d is None:
                 return []
             self.cache[k] = list(dict.fromkeys((d.get("styles") or []) + (d.get("genres") or [])))
+            r = (d.get("community") or {}).get("rating") or {}      # N9.30: nota de usuarios de Discogs, en la misma respuesta (sin pedidos extra)
+            self.cache[f"dgr:{tipo}:{ident}"] = {"v": r.get("average"), "n": r.get("count")} if r.get("count") else {}
         return self.cache[k]
 
     # ---------------------------------------------------------------- Deezer
