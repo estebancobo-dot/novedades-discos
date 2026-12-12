@@ -153,3 +153,31 @@ Revisado con las capturas reales de la web, el código y las pruebas. **No es «
 | 9 | Tidal: el usuario dice que no funciona | Sin ejemplo concreto; medidas: 8 de 12 fichas con enlace directo, 4 con song.link | N0.17 |
 | 10 | Metacritic y Musicboard | Devuelven una página de seguridad; no se salta | — |
 | 11 | Resto de pantallas | Novedades, Lo mejor, Próximos, Mi música, Buscador, Filtros, Géneros, Cabecera y Leyenda sin decidir | N9.23 |
+
+## H. Listado principal (Novedades, vistas tarjetas, lista y tabla): cada idea → decisión (N9.23, contrastada con el código)
+
+Contrastado con `pintar`, `tarjeta`, `pintarTabla`, `semanaNav`, `puntosInteres`, `filaCita` de `site/app.js` y con los datos (13.013 discos: 12.614 álbumes y 399 en directo; 1.588 «destacados»). **Las capturas nuestras de este listado todavía no se han revisado una a una con medidas de letra y espacios (N9.48): esto es la decisión sobre las ideas, no el visto bueno visual.**
+
+| # | Idea (de dónde) | Ya | Decisión | Motivo |
+|---|---|---|---|---|
+| 1 | Cambiar de semana con anterior/siguiente (AllMusic «<» y selector, NMT «This week») | **sí** (‹ Semana del… ›, desactivadas en los extremos) | ya lo tenemos | El selector con lista de 5 semanas de AllMusic no aporta sobre las flechas |
+| 2 | Agrupar por día (ListenBrainz) | no (por semana) | **descartar** | NMT, AllMusic y AOTY agrupan por semana; la fecha va en cada tarjeta |
+| 3 | Título de la tarjeta entero, en 2 líneas (NMT, Metacritic) | **sí** (N9.2) | ya lo tenemos | — |
+| 4 | Nota en un cuadro de color sobre la portada (Metacritic, ADM, AOTY) | **sí** (`cajaNota`) | ya lo tenemos | — |
+| 5 | Insignia «Editors' Choice» sobre la portada (AllMusic) | no en la tarjeta (solo existe la sección «Destacados» y el filtro) | **adoptar → N9.47** | 1.588 discos son «destacados» (12 %); una marca pequeña los distingue sin entrar en la ficha |
+| 6 | Cita breve de la crítica con su firma (AllMusic) | **sí** («Discos a seguir», `filaCita`) | ya lo tenemos | — |
+| 7 | Sello en la tarjeta (AllMusic) | no (sí en lista y tabla) | **descartar** | Espacio de la tarjeta a 2 columnas; el sello está en la ficha, la lista y la tabla |
+| 8 | Contador de lanzamientos (NMT «9954 releases») | **sí** («N discos» en cada bloque y en la tabla) | ya lo tenemos | — |
+| 9 | Filtro de texto rápido sobre la lista (NMT) | **sí** (buscador de la cabecera + panel de filtros) | ya lo tenemos | — |
+| 10 | «Under the radar» (AOTY) | **sí** (con el mismo nombre) | ya lo tenemos | — |
+| 11 | «Highly anticipated» / próximos (AOTY) | **sí** («Próximos lanzamientos», «Ver los N próximos») | ya lo tenemos | — |
+| 12 | «Browse by» década, año, mes, semana (AOTY) | **sí** (fechas rápidas, filtro de año, calendario) | ya lo tenemos | — |
+| 13 | «Popular now» (AOTY) | **sí, sin etiqueta** (dentro de cada semana se ordena por fama) | ya lo tenemos | No se enseña el criterio; se explica en la leyenda |
+| 14 | Rejilla solo de portadas (AOTY listas) | no | **descartar** | Sin texto no se puede decidir qué abrir |
+| 15 | Rejilla de 2 columnas en móvil (NMT, AOTY, AllMusic) | **sí** | ya lo tenemos | — |
+| 16 | Doble nota crítica / usuarios (AOTY) | no | **descartar** | No hay nota de usuarios (N9.30 mide Discogs) |
+| 17 | Fila de 7 iconos de servicio en cada tarjeta (RYM charts) | no | **descartar** | Recargaría la tarjeta; los servicios están en la ficha con botones grandes |
+| 18 | Píldoras de tipo: álbum, EP, directo… (ListenBrainz, Pitchfork) | solo marca «Directo» en la portada | **descartar** | 12.614 de 13.013 son álbumes y 399 directos: un filtro casi no filtra |
+| 19 | Conmutador cuadrícula / lista / tabla (AllMusic tabla, RYM tabla) | **sí** | ya lo tenemos | La tabla en móvil se arregló en N9.18 |
+| 20 | Estado «sin resultados» explicado (NN/g) | **sí** («Sin resultados» con sugerencias) | ya lo tenemos | — |
+| 21 | Carga: no enseñar lo que no es (NN/g, medida propia del 13-dic) | **corregido** (N9.46: «Cargando…» en vez del listado inicial al recargar un artista o ficha) | ya lo tenemos | El índice de 5 MB sigue siendo lento en red lenta |

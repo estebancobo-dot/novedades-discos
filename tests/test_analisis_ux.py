@@ -105,9 +105,21 @@ def test_el_artista_tiene_una_decision_por_idea():
 
 def test_los_huecos_tienen_tarea_y_existen():
     d = (RAIZ / "docs/analisis-ux-decisiones.md").read_text(encoding="utf-8")
-    sec = d.split("## G.")[1]
+    sec = d.split("## G.")[1].split("## H.")[0]
     filas = [l for l in sec.splitlines() if re.match(r"^\| \d+ \|", l)]
     assert len(filas) >= 11
+    ids = {x["id"] for x in tareas.cargar()[0]}
+    for n in set(re.findall(r"N\d+\.\d+", sec)):
+        assert n in ids, n
+
+
+def test_el_listado_tiene_una_decision_por_idea():
+    d = (RAIZ / "docs/analisis-ux-decisiones.md").read_text(encoding="utf-8")
+    sec = d.split("## H. Listado principal")[1]
+    filas = [l for l in sec.splitlines() if re.match(r"^\| \d+ \|", l)]
+    assert len(filas) >= 21
+    for l in filas:
+        assert re.search(r"ya lo tenemos|descartar|adoptar|a comprobar|a decidir contigo", l), l[:60]
     ids = {x["id"] for x in tareas.cargar()[0]}
     for n in set(re.findall(r"N\d+\.\d+", sec)):
         assert n in ids, n
