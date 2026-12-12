@@ -2273,6 +2273,15 @@ for (const esquema of ['light', 'dark']) {
   comprobar(r.n === 2 && r.fuente && r.desborda <= 0, `N9.31: la página del artista muestra ${r.n} artistas parecidos con su fuente (ListenBrainz), sin desborde (${r.desborda})`, 'X73');
   await ctx.close();
 }
+// X74 (N9.32): reseñas «Print edition only» (AnyDecentMusic) con etiqueta propia y sin ese texto pegado a la frase
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p, '');
+  const r = await p.evaluate(() => { const f = x => SOLO_IMPRESA.test(x), q = x => x.replace(SOLO_IMPRESA, '').trim();
+    return { a: f('Fans will lean in. Print edition only'), b: f('Plain text without it'), c: q('Fans will lean in. Print edition only'), d: q('Plain text without it') }; });
+  comprobar(r.a && !r.b && r.c === 'Fans will lean in.' && r.d === 'Plain text without it', `N9.32: «Print edition only» se detecta y se quita de la frase (${r.c})`, 'X74');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta

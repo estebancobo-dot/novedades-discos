@@ -260,6 +260,8 @@
   "ficha.popular_tip": "Based on plays on Deezer",
   "artista.parecidos": "Similar artists",
   "artista.parecidos_fuente": "Based on ListenBrainz listening data",
+  "ficha.solo_impresa": "print edition only",
+  "ficha.solo_impresa_tip": "The outlet only runs it in print, per AnyDecentMusic",
   "ficha.comprar": "Buy",
   "panel.pais": "Artist's country",
   "panel.pais_todos": "All countries",

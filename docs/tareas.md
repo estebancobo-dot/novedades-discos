@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**136 tareas** · pendientes 17 · en curso 28 · hechas 91
+**136 tareas** · pendientes 16 · en curso 29 · hechas 91
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -47,7 +47,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 36 | N9.28 | Ficha: antigüedad relativa en cada reseña («hace 4 d») junto a la fecha | en_curso | N9.27 | no |  | después |
 | 37 | N9.29 | Ficha: canción más popular marcada en la lista de pistas (dato de popularidad por pista de la API de Deezer que ya usamos, sin peticiones extra si viene en la respuesta) | en_curso | N9.28 | no |  | después |
 | 38 | N9.31 | Ficha: artistas parecidos (ListenBrainz, API gratuita que ya usamos para fama), con su fuente | en_curso | N9.30 | **sí** |  | después |
-| 39 | N9.32 | Ficha: marca «solo edición impresa» en reseñas cuando la fuente (AnyDecentMusic) la indica | pendiente | N9.31 | no |  | después |
+| 39 | N9.32 | Ficha: marca «solo edición impresa» en reseñas cuando la fuente (AnyDecentMusic) la indica | en_curso | N9.31 | no |  | después |
 | 40 | N9.23 | Convertir en DECISIÓN cada idea de las 120 capturas (columna «Lo nuestro» de docs/analisis-ux-capturas.md): por pantalla y empezando por la ficha de disco, marcar «ya lo tenemos», «adoptar», «descartar» (con el motivo) o «a comprobar»; hoy las ideas están anotadas pero sin decidir | en_curso | N9.17 | no |  | después |
 | 41 | N9.24 | Medir contraste (WCAG 1.4.3 y 1.4.11) y foco de teclado visible (2.4.7, 2.4.11) en las 12 pantallas medidas, claro y oscuro | pendiente | N9.17 | no |  | después |
 | 42 | N9.18 | Tabla en móvil: la columna del sello queda de 1 carácter y el texto se parte letra a letra; cabecera cortada (medido en docs/analisis-ux-nuestra-web.md) | pendiente | N9.17 | no | esperar a que el usuario vea el análisis (docs/analisis-ux-decisiones.md) | después |
@@ -429,7 +429,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.29 | Ficha: canción más popular marcada en la lista de pistas (dato de popularidad por pista de la API de Deezer que ya usamos, sin peticiones extra si viene en la respuesta) | scraper/, site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | comprobar primero con la API real que cada pista trae su popularidad; si sí: prueba X con la etiqueta en 1 pista y test de scraper; si no, se cierra con el motivo | en_curso |
 | N9.30 | Ficha: nota de usuarios (Discogs y/o MusicBrainz, APIs gratuitas con las claves que ya tenemos) con «según N valoraciones», aparte de la de críticos | scraper/, site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | comprobar primero qué porcentaje de discos tiene nota de usuarios en esas APIs (medida real); si es útil (≥ 20 %): test de scraper y prueba X; si no, se cierra con el motivo | hecha |
 | N9.31 | Ficha: artistas parecidos (ListenBrainz, API gratuita que ya usamos para fama), con su fuente | scraper/, site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | comprobar primero la cobertura y el límite de uso del servicio; si sirve: test de scraper y prueba X; si no, cierre con motivo | en_curso |
-| N9.32 | Ficha: marca «solo edición impresa» en reseñas cuando la fuente (AnyDecentMusic) la indica | scraper/, site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | comprobar que el lector ya recibe ese texto de la fuente; si sí: test y prueba X; si no, cierre con motivo | pendiente |
+| N9.32 | Ficha: marca «solo edición impresa» en reseñas cuando la fuente (AnyDecentMusic) la indica | scraper/, site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | comprobar que el lector ya recibe ese texto de la fuente; si sí: test y prueba X; si no, cierre con motivo | en_curso |
 
 ## N0
 

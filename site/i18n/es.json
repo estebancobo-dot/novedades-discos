@@ -260,6 +260,8 @@
   "ficha.popular_tip": "Según el número de escuchas en Deezer",
   "artista.parecidos": "Artistas parecidos",
   "artista.parecidos_fuente": "Según las escuchas de usuarios de ListenBrainz",
+  "ficha.solo_impresa": "solo edición impresa",
+  "ficha.solo_impresa_tip": "El medio solo la publica en su edición impresa, según AnyDecentMusic",
   "ficha.comprar": "Comprar",
   "panel.pais": "País del artista",
   "panel.pais_todos": "Todos los países",
