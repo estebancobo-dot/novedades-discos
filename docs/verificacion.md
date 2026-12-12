@@ -63,3 +63,17 @@ Comprobado contra **la web publicada**. ✓ = el cambio está ahí; ✗ = todav�
 | N9.94 | ✓ | Scroll rápido: solo se piden las portadas que se quedan a la vista |
 | N9.94 | ✓ | Cambio de pantalla con fundido corto (View Transitions) |
 | N9.94 | ✓ | Recarga con la caché caducada: la página sale de lo guardado y se actualiza detrás |
+| N9.2 | ✓ | Títulos de tarjeta hasta en 2 líneas (no «A Great Big Holiday J…») |
+| N9.3 | ✓ | Pestañas de familia: degradado al borde y la activa siempre a la vista |
+| N9.4 | ✓ | Buscar algo que no existe: botón «Quitar filtros» dentro del aviso |
+| N9.5 | ✓ | Mi música vacío: botón «Ver novedades» |
+| N9.6 | ✓ | Ficha sin reseñas: etiqueta pequeña en vez de título grande |
+| N9.7 | ✓ | Zonas de toque de al menos 44 px sin cambiar el aspecto |
+| N9.8 | ✓ | Filtros: una sola sección «Fechas» |
+| N9.9 | ✓ | Próximos: número del día en pastilla opaca sobre la portada |
+| N9.10 | ✓ | Géneros: fila de saltos entre familias |
+| N9.11 | ✓ | Artista: estadísticas sin duplicados |
+| N9.34 | ✓ | Artista: ningún control táctil menor de 24 px |
+| N9.46 | ✓ | Recargar una ficha: «Cargando…» y no el listado inicial |
+| N9.73 | ✓ | Recarga sin saltos de maqueta (CLS 0) |
+| N9.24 | ✗ | Campos y selectores con borde visible (3:1) y filtros sin foco escapando |

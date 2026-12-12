@@ -73,6 +73,8 @@ class Navegador:
         self._candados: dict[str, threading.Lock] = {}
         self._candado_global = threading.Lock()
         self.hosts_bloqueados: dict[str, str] = {}
+        self.crawl_delay: dict[str, float] = {}   # segundos que pide robots.txt (F2-01)
+        self.crawl_delay_maximo = float(p.get("crawl_delay_maximo", 30))
         self._robots: dict[str, urllib.robotparser.RobotFileParser | None] = {}
         self.sesion = requests.Session()
         self.peticiones = 0
@@ -83,10 +85,12 @@ class Navegador:
         return h[4:] if h.startswith("www.") else h
 
     def _intervalo(self, host: str) -> float:
+        base = self.intervalo_def
         for k, v in self.intervalos.items():
             if host == k or host.endswith("." + k):
-                return v
-        return self.intervalo_def
+                base = v
+                break
+        return max(base, self.crawl_delay.get(host, 0.0))
 
     def _esperar(self, host: str) -> None:
         """Respeta el intervalo entre el inicio de dos peticiones a la misma web,
@@ -141,6 +145,9 @@ class Navegador:
                 if r.status_code == 200 and "<html" not in r.text[:500].lower():
                     rp.parse(r.text.splitlines())
                     self._robots[base] = rp
+                    cd = rp.crawl_delay(self._ua(url))
+                    if cd:
+                        self.crawl_delay[self._host(url)] = min(float(cd), self.crawl_delay_maximo)
                 else:
                     self._robots[base] = None
             except requests.RequestException:
