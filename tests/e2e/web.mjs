@@ -2494,12 +2494,13 @@ for (const ancho of [412, 1280]) {
 {
   const ctx = await ctxN9(412); const p = await ctx.newPage();
   await ctx.route('**/data/inicio.json', r => r.abort());
+  const trazas = []; p.on('console', m => trazas.push('c:' + m.text().slice(0, 80))); p.on('pageerror', e => trazas.push('e:' + String(e).slice(0, 100))); p.on('requestfailed', q => trazas.push('f:' + q.url().slice(-40)));
   await p.goto(BASE, { waitUntil: 'domcontentloaded' }); await p.waitForSelector('#estado #reintentar', { timeout: 90000 }).catch(() => {});
-  const r = await p.evaluate(() => ({ txt: document.querySelector('#estado')?.innerText || '', btn: !!document.querySelector('#estado #reintentar') }));
+  const r = await p.evaluate(() => ({ txt: document.querySelector('#estado')?.innerText || '', btn: !!document.querySelector('#estado #reintentar'), previa: !!document.querySelector('.previa'), estadoHtml: (document.querySelector('#estado')?.outerHTML || '').slice(0, 160), disp: getComputedStyle(document.querySelector('#estado')).display }));
   await ctx.unroute('**/data/inicio.json');
   await p.click('#estado #reintentar').catch(() => {}); await p.waitForSelector('.tarjeta', { timeout: 30000 }).catch(() => {});
   const cargo = await p.evaluate(() => document.querySelectorAll('.tarjeta').length > 0);
-  comprobar(r.btn && !/\d{3}|TypeError|Failed/.test(r.txt) && cargo, `N9.61: sin datos sale «${r.txt.replace(/\s+/g, ' ').slice(0, 90)}» con botón (${r.btn}) y al reintentar carga el listado (${cargo})`, 'X95');
+  comprobar(r.btn && !/\d{3}|TypeError|Failed/.test(r.txt) && cargo, `N9.61: sin datos sale «${r.txt.replace(/\s+/g, ' ').slice(0, 90)}» con botón (${r.btn}) y al reintentar carga el listado (${cargo}); previa ${r.previa}, display ${r.disp}, html ${r.estadoHtml}, trazas ${trazas.slice(0, 8).join(' ; ')}`, 'X95');
   await ctx.close();
 }
 await navegador.close();
