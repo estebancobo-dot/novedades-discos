@@ -84,6 +84,19 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 
 ## Pasos de bajo nivel de lo abierto
 
+**N9.81** — Revisión completa de los procesos de datos: workflows (semanal, universo, publicar, publicar-rama), fases (recoger → … → auditoría), servicios externos (MusicBrainz, Deezer, Discogs, Wikidata, ListenBrainz, Last.fm, iTunes, TheAudioDB, Cover Art Archive, revistas), ventana de fechas y rangos, caché y tiempos reales por fase; buscar qué se repite sin necesidad (una carga completa de 5 h con 21.839 consultas a MusicBrainz) y rediseñar para que un cambio de código o de formato de datos se regenere en minutos con la fase web sin repasar todas las fuentes
+
+1. Medir cada fase con contadores separados de llamadas reales y caché (instrumentar scraper/pipeline.py y scraper/http.py y guardar tiempos en data/estado_pipeline.json)
+2. recoger (lectores de fuentes: 30 fuentes, 63 min; RSS/HTML/API; reglas de descarte; fechas; reanudación) en docs/pipeline/recoger.md con la plantilla: negocio, entradas y salidas, servicios y límites, algoritmo, concurrencia, caché e idempotencia, escenarios nominal / borde / error, rendimiento medido, tolerancia a fallos, configuración, librerías y alternativas, estado del arte, mejoras
+3. recoger · emparejado de menciones (15 min de cálculo sin llamadas): medir y proponer
+4. enriquecer (Deezer, TheAudioDB, Discogs, Wikidata, Last.fm, Tidal; 45 min por esperas en un solo hilo; ¿hace falta TheAudioDB?)
+5. criticas, busqueda_inversa, clasificar, mapear (LLM del plan Pro vs reglas vs modelos locales), artistas (MusicBrainz, ListenBrainz, Deezer), informe, portadas, web, referencias, validar, auditoria: una ficha por fase con la misma plantilla
+6. universo y radar (MusicBrainz y ListenBrainz): cobertura, ritmo y límites
+7. Infraestructura: capa HTTP (asíncrona, token bucket por servidor, peticiones condicionales, reintentos con retroceso), persistencia (git frente a SQLite o Parquet con DuckDB, caché comprimida), planificación y colas (grupos de concurrencia, fase web aparte, reanudación), volcados masivos (MusicBrainz JSON dumps) y observabilidad
+8. Escenarios transversales: sin red, 429/503, captcha (parar y avisar), cambio de formato de una fuente, corte a mitad, dos escritores en la rama datos, secretos ausentes, cuotas
+9. Estado del arte: por cada servicio, qué ofrece hoy (lotes, volcados, webhooks, feeds) y qué usamos; por cada librería, alternativas (httpx, aiohttp, selectolax, polars/duckdb, prefect/dagster frente a Actions)
+10. Propuesta final: arquitectura objetivo, migración por pasos que no rompa lo publicado, una tarea por mejora con su medida y orden
+
 **N0.20** — Una implementación más de la fase recoger (no se rehace la app): leer cada día los lanzamientos del mundo (ListenBrainz fresh-releases, gratis) y medir cada semana cuántos álbumes de nuestros géneros están en la web; descubrir con las etiquetas del disco y del artista los que faltan
 
 1. HECHO 8-dic: universo MusicBrainz medido = 29 % (docs/auditoria-carga.md §9); el 80 % no es alcanzable con esa definición: elegir subconjunto (≥2 etiquetas o con reseña) antes de la comprobación
