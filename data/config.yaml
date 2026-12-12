@@ -196,6 +196,8 @@ busqueda_inversa:
   reintento_error_dias: 1  # un fallo pasajero (red, 5xx) se reintenta pronto, no a los 30 días (I3)
   sin_buscador_dias: 90    # una web sin buscador de WordPress (404 / no JSON) se deja este tiempo (I3)
   guardar_cada: 100        # punto de control de la caché cada N consultas (I4)
+  coincide_titulo_min_letras: 3        # I5: un título más corto («Up», «Go») no basta para fiarse del titular
+  coincide_fecha_tolerancia_dias: 120  # I5: la reseña debe caer a ± estos días de la fecha del disco (si se conocen las dos)
   cache: data/cache/busqueda_inversa.json
 
 enriquecimiento:
