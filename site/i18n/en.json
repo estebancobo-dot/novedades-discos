@@ -21,7 +21,7 @@
   "vista.rejilla": "Grid",
   "vista.lista": "List",
   "estado.cargando": "Loading albums…",
-  "estado.error": "Couldn't load the data ({error}).",
+  "estado.error": "Couldn't load the data. Check your connection and try again.",
   "estado.lista_vacia": "You haven't saved any albums yet. Open one and tap Listen later, Listened or Favorite.",
   "estado.ver_novedades": "See new releases",
   "estado.nada_para": "Nothing found for “{q}”.",
@@ -346,5 +346,9 @@
   "copia.recuperar": "Restore a copy",
   "copia.guardada": "Copy saved: {discos} albums and {artistas} followed artists.",
   "copia.recuperada": "Copy restored: {discos} albums and {artistas} followed artists.",
-  "copia.invalida": "That file is not a My music copy."
+  "copia.invalida": "That file is not a My music copy.",
+  "orden.fama": "Most listened",
+  "orden.artista": "Artist (A–Z)",
+  "tarjeta.destacado": "Featured",
+  "estado.reintentar": "Try again"
 }

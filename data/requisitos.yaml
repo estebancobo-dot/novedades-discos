@@ -23,6 +23,7 @@ fases:
   W12: [X20, P7, X21, X22, X23, X24, X25, X26, X27, X28, X29, X30, X31, X32, X34, X35, X38, X39, X40, X41, X42, X43, X44, X45, X46, X47, X48, X49, X51, X52, X53, X54, X55, X56, X37, X57]      # quejas del 5-dic y 6-dic: idioma, portadas, «Limpiar», ficha rápida
   W13: [X58, X59, X60, X61, X62, X63, X64, X65, X66, X67]      # análisis UX N9 (docs/analisis-ux.md, 12-dic): los huecos de cada pantalla, uno a uno
   W14: [X68, X69, X70, X71, X72, X73, X74, X75, X76, X77, X78, X79, X80, X81, X82, X84, X85, X86, X87]      # ficha de disco al 100 % (N9.25–N9.32, docs/analisis-ux-decisiones.md §E)
+  W15: [X88, X89, X90, X91, X92, X93, X94, X95]      # listado principal completo (N9.47, N9.50–N9.61, docs/analisis-ux-listado.md)
 requisitos:
 - id: R1
   texto: Web de novedades de country/americana/folk y hard rock/AOR
@@ -1616,3 +1617,51 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X87
+- id: X88
+  texto: 'Ningún texto visible baja de 13 px en las tarjetas, la lista, la tabla, Lo mejor, Próximos, Mi música y Géneros, ni en móvil ni en escritorio'
+  origen: data/tareas.yaml (N9.50), análisis del listado (mensajes 257 y 260)
+  capa: web
+  comprobaciones:
+  - web:X88
+- id: X89
+  texto: 'En la tabla y en la ficha ningún botón ni selector mide menos de 24 px de alto y los enlaces de la tabla muestran un anillo de foco al usar el teclado'
+  origen: data/tareas.yaml (N9.51, N9.52), análisis del listado (mensajes 257 y 260)
+  capa: web
+  comprobaciones:
+  - web:X89
+- id: X90
+  texto: 'Las tarjetas marcan los discos destacados, la línea de género no se corta con puntos suspensivos y el nº de reseñas se ve también cuando hay nota'
+  origen: data/tareas.yaml (N9.47, N9.57), análisis del listado (mensajes 257 y 260)
+  capa: web
+  comprobaciones:
+  - web:X90
+- id: X91
+  texto: 'El listado se puede ordenar por «Más escuchados» (de más a menos fama) y por artista de la A a la Z'
+  origen: data/tareas.yaml (N9.54), análisis del listado (mensajes 257 y 260)
+  capa: web
+  comprobaciones:
+  - web:X91
+- id: X92
+  texto: 'En la tabla ordenada por fecha lo ya publicado va primero y lo anunciado va después'
+  origen: data/tareas.yaml (N9.56), análisis del listado (mensajes 257 y 260)
+  capa: web
+  comprobaciones:
+  - web:X92
+- id: X93
+  texto: '«Destacados» es un botón a la vista junto a los periodos y las etiquetas de periodo son iguales en la barra y en el panel de filtros'
+  origen: data/tareas.yaml (N9.58, N9.60), análisis del listado (mensajes 257 y 260)
+  capa: web
+  comprobaciones:
+  - web:X93
+- id: X94
+  texto: 'En móvil la tabla enseña entero el título del disco, sin desplazarse a los lados'
+  origen: data/tareas.yaml (N9.59), análisis del listado (mensajes 257 y 260)
+  capa: web
+  comprobaciones:
+  - web:X94
+- id: X95
+  texto: 'Si no llegan los datos, la web dice qué pasa sin números técnicos y ofrece «Reintentar», que vuelve a cargar'
+  origen: data/tareas.yaml (N9.61), análisis del listado (mensajes 257 y 260)
+  capa: web
+  comprobaciones:
+  - web:X95

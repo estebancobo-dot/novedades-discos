@@ -19,3 +19,8 @@ cambios:
   - {tarea: N9.39, ver: "Página de artista: foto redonda de Deezer", archivo: app.js, marca: "a-foto"}
   - {tarea: N9.41, ver: "Ficha: letra de 16 px y nombres de medio enteros (DIY, Exclaim!, The Guardian)", archivo: styles.css, marca: "queja del usuario sobre la ficha publicada"}
   - {tarea: N9.42, ver: "Página de artista: sin textos diminutos, «Avisar de un error en este artista» en su línea", archivo: styles.css, marca: "N9.42"}
+  - {tarea: N9.47, ver: "Tarjetas: insignia «Destacado» sobre la portada", archivo: app.js, marca: "t-dest"}
+  - {tarea: N9.50, ver: "Listado: letra mínima de 13 px en todas las pantallas", archivo: styles.css, marca: "N9.50–N9.61 (listado"}
+  - {tarea: N9.54, ver: "Orden «Más escuchados» y «Artista (A–Z)»", archivo: index.html, marca: "orden.fama"}
+  - {tarea: N9.58, ver: "Botón «Destacados» a la vista junto a los periodos", archivo: app.js, marca: "data-dest-barra"}
+  - {tarea: N9.61, ver: "Error de carga con botón «Reintentar»", archivo: app.js, marca: "reintentar"}

@@ -21,7 +21,7 @@ NN/g (estado vacío, carga). Decisión: **ya** / **adoptar → tarea** / **desca
 | 9 | Sello en la tarjeta | AllMusic | no (sí en lista y tabla) | descartar: no cabe a 2 columnas |
 | 10 | Tipo (LP/EP/directo) | AOTY, NMT | solo «Directo» | descartar: 12.614 de 13.013 son álbumes |
 | 11 | Orden | AOTY: Release / Critic / User / Popularity | Más recientes, Mejor valorados, Más reseñados | **adoptar → N9.54** (Más escuchados: `fama` en 12.683 de 13.013; Artista A–Z) |
-| 12 | Filtro por medio/crítico | AOTY | no | **medir → N9.55** |
+| 12 | Filtro por medio/crítico | AOTY | no | medido (N9.55): 46 fuentes con reseña, 13 con ≥ 200 discos → **adoptar → N9.62** (necesita el dato en el índice) |
 | 13 | Etiquetas de periodo coherentes | — | la barra dice «Semana», «Año»; el panel «Esta semana», «Este año», «90 días», «Próximos» | **adoptar → N9.60** |
 | 14 | Tabla en móvil | AllMusic/RYM (tabla simple) | a 412 px el **título del disco queda cortado a la derecha** («End Of T», «Ears as ar»): Fecha, Artista y Sello ocupan el ancho | **adoptar → N9.59** |
 | 15 | Fechas futuras arriba | — | «Más recientes» empieza en febrero de 2027 (258 discos con fecha futura) | **adoptar → N9.56** |
@@ -49,5 +49,5 @@ NN/g (estado vacío, carga). Decisión: **ya** / **adoptar → tarea** / **desca
 
 ## Tareas nuevas de este análisis
 
-N9.57 (meta de la tarjeta sin cortar + nº de reseñas), N9.58 («Destacados» a la vista), N9.59 (tabla móvil con el título visible),
+N9.62 (filtro por medio, tras medirlo en N9.55), N9.57 (meta de la tarjeta sin cortar + nº de reseñas), N9.58 («Destacados» a la vista), N9.59 (tabla móvil con el título visible),
 N9.60 (etiquetas de periodo iguales), N9.61 (error de carga con «Reintentar»). Ya existentes: N9.47, N9.50, N9.51, N9.52, N9.54, N9.55, N9.56.
