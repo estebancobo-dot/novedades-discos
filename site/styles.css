@@ -861,3 +861,25 @@ dialog#ficha .f-barra .f-nav button { border-radius: 0; width: 48px; }
 .artista-cab { position: relative; }
 .a-foto { float: right; margin: 0 0 8px 12px; line-height: 0; }
 .a-foto img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; background: var(--linea); display: block; }
+
+/* 13-dic (queja del usuario sobre la ficha publicada): tamaños de letra de la ficha a la medida de las referencias
+   (New Music Tracker 16 px, Pitchfork 17 px, Bandcamp Daily 16 px) y reseñas que no parten el nombre del medio */
+#ficha { font-size: 16px; line-height: 1.5; }
+#ficha .f-datos dt { font-size: 13px; }
+#ficha .f-datos dd { font-size: 16px; }
+#ficha .enlaces a { font-size: 15.5px; }
+#ficha .aviso, #ficha .nota-busqueda { font-size: 13.5px; }
+#ficha .resena-tarjeta .frase { font-size: 15.5px; line-height: 1.5; }
+#ficha .resena-tarjeta a { font-size: 15px; }
+#ficha .r-fecha, #ficha .r-autor { font-size: 13.5px; }
+#ficha .r-cab { flex-wrap: wrap; row-gap: 2px; }
+#ficha .r-cab .medio { font-size: 16px; overflow-wrap: normal; word-break: normal; flex: none; max-width: 100%; }
+#ficha .r-autor { flex: 1 1 4ch; }
+#ficha .canciones li { font-size: 15.5px; }
+#ficha .c-dur { font-size: 14px; }
+#ficha .etiquetas span, #ficha .etiqueta-enlace, #ficha .chips button { font-size: 14.5px; }
+#ficha .sub-desc { font-size: 14.5px; }
+#ficha .f-lista li { font-size: 15.5px; }
+#ficha .btn-pill, #ficha .f-acciones button { font-size: 15px; }
+#ficha .leyenda-barra, #ficha .leyenda-barra span { font-size: 14px; }
+#ficha .m-fecha, #ficha .logo-serv { font-size: 13px; }

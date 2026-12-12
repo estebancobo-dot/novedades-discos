@@ -2367,6 +2367,21 @@ for (const esquema of ['light', 'dark']) {
   comprobar(/api\.deezer\.com\/artist\/27\/image/.test(r.src || '') && (r.alt || '').length > 5 && /deezer\.com\/artist\/27/.test(r.href || '') && r.desborda <= 0, `N9.39: foto del artista con texto alternativo «${r.alt}» y enlace a ${r.href}, sin desborde (${r.desborda})`, 'X84');
   await ctx.close();
 }
+// X85 (queja 13-dic): la ficha publicada tenía letra pequeña y nombres de medio partidos letra a letra
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p, '');
+  const id = await p.evaluate(() => (DATOS.discos.find(d => d.n_resenas >= 3) || DATOS.discos[0]).id);
+  await p.evaluate(i => abrirFicha(i), id); await p.waitForSelector('#ficha .resena-tarjeta', { timeout: 15000 }); await p.waitForTimeout(800);
+  const r = await p.evaluate(() => { const f = document.querySelector('#ficha');
+    const pequenos = [...f.querySelectorAll('*')].filter(e => e.offsetParent && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 13)
+      .map(e => e.tagName + '.' + (e.className + '').split(' ')[0] + ':' + getComputedStyle(e).fontSize);
+    const px = s => { const e = f.querySelector(s); return e ? parseFloat(getComputedStyle(e).fontSize) : 0; };
+    const partidos = [...f.querySelectorAll('.r-cab .medio')].filter(e => e.getBoundingClientRect().height > parseFloat(getComputedStyle(e).lineHeight || 24) * 1.6).map(e => e.textContent);
+    return { pequenos, dd: px('.f-datos dd'), boton: px('.enlaces a'), frase: px('.resena-tarjeta .frase'), partidos, n: f.querySelectorAll('.r-cab .medio').length }; });
+  comprobar(r.pequenos.length === 0 && r.dd >= 16 && r.boton >= 15 && r.frase >= 15 && r.partidos.length === 0 && r.n >= 1, `ficha legible: datos ${r.dd} px, botones ${r.boton} px, reseñas ${r.frase} px, textos < 13 px: ${r.pequenos.join(', ') || 'ninguno'}, nombres de medio partidos: ${r.partidos.join(', ') || 'ninguno'} (de ${r.n})`, 'X85');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta
