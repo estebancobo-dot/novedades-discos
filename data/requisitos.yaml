@@ -27,6 +27,7 @@ fases:
   W17: [X100, X101, X102, X103, X104]      # rendimiento de carga (N9.73, N9.75, docs/web.md)
   W16: [X96, X97, X98, X99]      # ficha del álbum completa (N9.63–N9.69, docs/web.md)
   W19: [X123, X124, X125, X126, X127, X128, X129, X130]      # página del artista, solo web (N9.88, A1–A16 de docs/web.md)
+  W20: [X131, X132, X133, X134, X135, X136, X137]      # fluidez de la web (N9.94, F1–F8 de docs/web.md «Fluidez y arquitectura de la web»)
   W18: [X120, X121, X122]      # cabecera en una fila, teclado y filtro «Reseñado por» (N9.12, N9.22, N9.62, docs/web.md)
 requisitos:
 - id: R1
@@ -1807,3 +1808,45 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X130
+- id: X131
+  texto: 'F1: la previa de index.html (y su precarga) solo lleva direcciones de imagen válidas (nada de «dz:» ni «caa:») y sus portadas se ven pintadas, no «imagen rota», mientras llegan los datos; la medida de fluidez lo comprueba también en la web publicada (--url)'
+  origen: data/tareas.yaml (N9.94), docs/web.md
+  capa: web
+  comprobaciones:
+  - web:X131
+- id: X132
+  texto: 'F2: tests/e2e/fluidez.cjs mide por fotograma destellos A→B→A, imágenes recreadas, saltos de maqueta, portadas visibles pintadas a 250 ms / 1 s / 3 s tras un scroll rápido y LoAF; los límites están en data/presupuesto_rendimiento.yaml (fluidez_*) y corre en Pruebas'
+  origen: data/tareas.yaml (N9.94), docs/web.md
+  capa: web
+  comprobaciones:
+  - web:X132
+- id: X133
+  texto: 'F3: inicio.json se precarga en <head> y no espera a las portadas; las portadas de la previa van en webp; la primera tarjeta de la previa y la del listado real están a la misma altura (salto ≤ 4 px)'
+  origen: data/tareas.yaml (N9.94), docs/web.md
+  capa: web
+  comprobaciones:
+  - web:X133
+- id: X134
+  texto: 'F4: abrir y cerrar una ficha, o ir a un artista y volver con «Atrás», conserva las mismas imágenes de las tarjetas (no se recrean)'
+  origen: data/tareas.yaml (N9.94), docs/web.md
+  capa: web
+  comprobaciones:
+  - web:X134
+- id: X135
+  texto: 'F5: la portada de la ficha usa la misma dirección que ya se ve en el listado (sin otra petición) y sale pintada en el primer fotograma'
+  origen: data/tareas.yaml (N9.94), docs/web.md
+  capa: web
+  comprobaciones:
+  - web:X135
+- id: X136
+  texto: 'F6: las portadas fuera de la pantalla no llevan «src» (las pide un cargador con IntersectionObserver y espera); un scroll rápido no las pide todas, las que se quedan a la vista se pintan y las de Deezer se piden en webp'
+  origen: data/tareas.yaml (N9.94), docs/web.md
+  capa: web
+  comprobaciones:
+  - web:X136
+- id: X137
+  texto: 'F7 y F8: el cambio de pantalla es un fundido (View Transitions) si el navegador lo soporta y sigue funcionando si no; el service worker sirve el cascarón de lo guardado y actualiza detrás, con app.js y styles.css versionados por contenido en index.html'
+  origen: data/tareas.yaml (N9.94), docs/web.md
+  capa: web
+  comprobaciones:
+  - web:X137

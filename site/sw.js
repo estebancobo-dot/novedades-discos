@@ -1,6 +1,8 @@
-// Funciona sin conexión: todo se pide primero a la red (así se ven siempre las
-// novedades y los cambios de la web) y, si no hay red, se usa lo último guardado.
-const VERSION = "v12";
+// Funciona sin conexión. Los datos se piden primero a la red (así se ven siempre las novedades) y, si no hay red, se usa lo último guardado.
+// N9.94 (F8): el «cascarón» (página, código, estilos, textos, iconos) se sirve al instante de lo guardado y se actualiza detrás (stale-while-revalidate):
+// pasados los 10 min de caché de GitHub Pages la recarga ya no espera una ida y vuelta por archivo. index.html lleva app.js?v=<hash> y styles.css?v=<hash>
+// (scraper/web.py), así que una página guardada pide siempre los archivos con los que se publicó: nunca se mezclan versiones.
+const VERSION = "v13";
 const CARCASA = ["./", "index.html", "app.js", "styles.css", "manifest.webmanifest", "icono-192.png", "icono-512.png", "i18n/es.json", "i18n/en.json"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CARCASA)).then(() => self.skipWaiting()));
@@ -12,11 +14,14 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
-  // N9.74 (stale-while-revalidate): textos, iconos y manifiesto casi no cambian: se sirven al instante de lo guardado y se actualizan detrás
-  if (/\/(i18n\/[a-z]+\.json|icono-\d+\.png|manifest\.webmanifest)$/.test(url.pathname)) {
-    e.respondWith(caches.open(VERSION).then(c => c.match(e.request).then(guardado => {
-      const red = fetch(e.request).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; });
-      return guardado || red;
+  // N9.74/N9.94: el cascarón se sirve de lo guardado y se actualiza detrás. La página («./» o index.html) se busca sin la cadena de consulta (?lang=…, ?artista=…).
+  const cascaron = /\/(i18n\/[a-z]+\.json|icono-\d+\.png|manifest\.webmanifest|app\.js|styles\.css)$/.test(url.pathname) || /\/(index\.html)?$/.test(url.pathname) && !/\/d\/|\/artista\//.test(url.pathname);
+  if (cascaron) {
+    const clave = /\/(index\.html)?$/.test(url.pathname) ? new Request(url.origin + url.pathname) : e.request;
+    e.respondWith(caches.open(VERSION).then(c => c.match(clave).then(guardado => {
+      const red = fetch(e.request).then(r => { if (r.ok && !r.redirected) c.put(clave, r.clone()); return r; });
+      if (guardado) { e.waitUntil(red.catch(() => {})); return guardado; }
+      return red.catch(() => c.match(clave));
     })));
     return;
   }

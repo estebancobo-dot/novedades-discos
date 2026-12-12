@@ -148,6 +148,18 @@ def nota_10(texto: str | None) -> float | None:
     return round(int(m.group(1)) / 10, 1) if m else None
 
 
+def expandir_portada(u: str | None) -> str | None:
+    """Lo contrario de compactar_portada(): "dz:<id>" / "caa:<id>" → dirección completa. Debe coincidir con expandirPortada() de site/app.js.
+    N9.94 (F1): discos.json lleva las portadas abreviadas y la previa de index.html las escribía tal cual (src="dz:…", que ningún navegador entiende)."""
+    if not u:
+        return u
+    if u.startswith("caa:"):
+        return f"https://coverartarchive.org/release-group/{u[4:]}/front-250"
+    if u.startswith("dz:"):
+        return f"https://cdn-images.dzcdn.net/images/cover/{u[3:]}/250x250-000000-80-0-0.jpg"
+    return u
+
+
 def regenerar_previa():
     """Solo la previa y la precarga de index.html, a partir de site/data/discos.json (los datos con los que se publica).
     Durante una carga larga la rama `datos` puede traer el index.html de otra fase; esto lo deja coherente con los datos
@@ -160,8 +172,12 @@ def regenerar_previa():
     for d in discos:
         d["interes"] = niveles[d["id"]]
         d.setdefault("resenas", [0] * int(d.get("n_resenas") or 0))
+        for k in ("portada", "portada_alt"):        # N9.94 (F1): discos.json las lleva abreviadas; la previa necesita direcciones completas
+            if d.get(k):
+                d[k] = expandir_portada(d[k])
     _precargar_portadas(base, discos, datos["actualizado"])
     _previa_portada(base, discos, datos["actualizado"], int(((cargar_config().get("web") or {}).get("previa_tarjetas", 6))))
+    _versionar_shell(base)
     print("previa de index.html regenerada con", len(discos), "discos")
 
 
@@ -359,6 +375,7 @@ def main():
     _precargar_portadas(base, salida, actualizado)
     _idiomas_en_html(base, idiomas, (config.get("web") or {}).get("idioma_por_defecto") or idiomas[0])
     _previa_portada(base, salida, actualizado, int(cfg_web.get("previa_tarjetas", 6)))
+    _versionar_shell(base)
     _rss(base, salida, familias, nombres_sub, actualizado)
     _ics(base, salida, familias, actualizado)
     n_pag = _paginas_disco(base, salida, idiomas[0])
@@ -665,7 +682,8 @@ def srcset_portada(url: str | None) -> str | None:
     if "coverartarchive.org" in url and url.endswith("front-250"):
         return f"{url} 250w, {url[:-3]}500 500w"
     if "dzcdn.net" in url and "/250x250-" in url:
-        return ", ".join(f"{url.replace('/250x250-', f'/{n}x{n}-')} {n}w" for n in (250, 350, 500))
+        # N9.94 (F6): en webp (el mismo servidor la sirve cambiando la extensión): −41 a −46 % de bytes con la misma imagen
+        return ", ".join(f"{url.replace('/250x250-', f'/{n}x{n}-').removesuffix('.jpg')}.webp {n}w" for n in (250, 350, 500))
     if "mzstatic.com" in url and "/250x250bb" in url:
         return ", ".join(f"{url.replace('/250x250bb', f'/{n}x{n}bb')} {n}w" for n in (250, 350, 500))
     m = re.search(r"(bcbits\.com/img/.*)_2\.(jpg|png)$", url)
@@ -706,6 +724,27 @@ def _idiomas_en_html(base: str, idiomas: list[str], defecto: str) -> None:
             f.write(nuevo)
 
 
+def _versionar_shell(base: str) -> None:
+    """N9.94 (F8): app.js y styles.css llevan en index.html su versión por contenido (app.js?v=<hash>). GitHub Pages no deja cambiar cabeceras;
+    así el service worker puede servir index.html «de lo guardado y actualizar detrás» sin que una página vieja pida un app.js nuevo:
+    cada index.html pide exactamente los archivos con los que se publicó."""
+    import hashlib
+    p = os.path.join(base, "index.html")
+    if not os.path.exists(p):
+        return
+    with open(p, encoding="utf-8") as f:
+        html = f.read()
+    nuevo = html
+    for nombre, patron in (("app.js", r'(<script src=")app\.js(?:\?v=[0-9a-f]+)?(")'), ("styles.css", r'(<link rel="stylesheet" href=")styles\.css(?:\?v=[0-9a-f]+)?(")')):
+        f = os.path.join(base, nombre)
+        if os.path.exists(f):
+            h = hashlib.sha1(open(f, "rb").read()).hexdigest()[:8]
+            nuevo = re.sub(patron, lambda m: f"{m.group(1)}{nombre}?v={h}{m.group(2)}", nuevo)
+    if nuevo != html:
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(nuevo)
+
+
 _RX_LIGERA = re.compile(r"^img/|dzcdn\.net|coverartarchive\.org|bcbits\.com|mzstatic\.com")
 
 
@@ -741,10 +780,13 @@ def _previa_portada(base: str, discos: list[dict], hoy: str, n: int = 6) -> None
         if d.get("nota") is not None:
             clase = "verde" if d["nota"] >= 8 else "amarillo" if d["nota"] >= 6 else "rojo"
             nota = f'<span class="nota-caja {clase}">{str(d["nota"]).replace(".", ",")}</span>'
+        # N9.94 (F4): la tarjeta de la previa mide lo mismo que la final (con la línea de estilos si el disco los tiene): al llegar los datos nada se mueve
+        estilo = '<div class="t-estilo">&nbsp;</div>' if d.get("subgeneros") else ""
         tarjetas.append(f'<button class="tarjeta" data-id="{escape(d["id"])}" tabindex="-1"><div class="t-img"><div class="portada"><div class="vacia" aria-hidden="true"></div>{img}</div>'
                         f'{nota}</div><div class="t-texto"><div class="t-titulo">{escape(d["titulo"])}</div>'
-                        f'<div class="t-artista">{escape(d["artista"])}</div><div class="t-meta">&nbsp;</div></div></button>')
-    previa = (f'<section class="semana previa" aria-hidden="true"><h2><span>&nbsp;</span></h2><p class="sub-semana">&nbsp;</p>'
+                        f'<div class="t-artista">{escape(d["artista"])}</div><div class="t-meta">&nbsp;</div>{estilo}</div></button>')
+    previa = (f'<section class="semana previa" aria-hidden="true"><h2><span>&nbsp;</span></h2><p class="sub-semana"><span class="fantasma">Semana del 30 de noviembre de 2026 · 158 discos</span> '
+              f'<button class="abre-leyenda fantasma" tabindex="-1">¿Qué significan las marcas?</button></p>'
               f'<div class="rejilla">{"".join(tarjetas)}</div></section>') if tarjetas else ""
     with open(p, encoding="utf-8") as f:
         html = f.read()

@@ -1290,3 +1290,247 @@ Dependen de datos o del generador (no solo de la web):
 **Lo que no se pudo medir.** Las webs en vivo de AllMusic, AOTY, RYM, Metacritic y Musicboard (bloqueo, no se salta); Pitchfork, AnyDecentMusic y Bandcamp en vivo (sin ficha de artista comparable; solo lo ya descrito); lector de pantalla real (solo árbol de DOM y roles); INP y red lenta del artista (N9.71 ya midió 808 ms y 55 KB navegando desde dentro de la app; aquí solo la carga directa); contraste con axe (ver A15); LCP con la foto de Deezer en red real (la foto se cargó en 4 de 8 casos con CDN accesible desde el entorno).
 
 <!-- fin N9.82 -->
+
+
+# Fluidez y arquitectura de la web: análisis desde cero (N9.91, 13-dic-2026)
+
+Queja del usuario (la ve en su móvil con 5G y WiFi): la web «no es fluida»; parpadea al recargar y al navegar, y en los listados las portadas tardan si se avanza rápido.
+Esta sección **corrige y sustituye** lo dicho en «Rendimiento de carga y navegación (N9.71)» donde no coincide con lo medido hoy. Cada cifra lleva **medido** (con cómo) o **sin medir**.
+
+## 0. Resumen en diez líneas
+
+1. **La previa de `index.html` publicada está rota** (hallazgo principal, medido): sus portadas y su precarga llevan `src="dz:<id>"`, una dirección compacta que ningún navegador entiende. Por eso, en cada carga y recarga se ven seis discos grises con el icono de «imagen rota» hasta que llegan los datos (1,9–2,4 s en 4G), y la precarga de las dos primeras portadas **nunca se hace**. Causa: `python -m scraper.web --previa` (lo ejecutan `publicar.yml` y `semanal.yml`) lee `site/data/discos.json`, que lleva las portadas compactadas, y escribe esas direcciones tal cual en `index.html` (`scraper/web.py`, `regenerar_previa`).
+2. **El parpadeo de la recarga y de «Atrás» no lo ve el CLS** (0,037–0,056): lo causan (a) esa previa rota que se vuelve a pintar y (b) que cada pantalla se rehace con `innerHTML`; cada vez que se vuelve a la lista con «Atrás» se **crean 151 imágenes nuevas** (y al ir a un artista se quitan las 151 anteriores; medido), que se decodifican de una en una.
+3. **Con scroll rápido** (8 deslizamientos de 1.000 px en 0,9 s) **las 6 portadas que quedan a la vista siguen sin pintar a los 250 ms en todos los perfiles**, y en 3G-rápida siguen sin pintar a los 6 s (medido). Chrome pide **todas** las portadas por las que pasas (36–46 peticiones, 2,2–2,6 MB) y el **83–87 % acaba fuera de pantalla**; las visibles hacen cola detrás.
+4. La ficha pide al abrir **otra** portada (la de 250 px) en lugar de reutilizar la de 500 px que ya bajó el listado, así que sale un disco gris y la imagen entra pintándose de arriba abajo (medido en fotogramas).
+5. El JavaScript no es el cuello de botella: construir la lista y filtrar 7.125 discos cuesta 26–53 ms con la CPU ×4 y el filtro ≈ 0 ms (medido). Un Web Worker o un framework no arreglan nada de esto.
+6. Lo que sí pesa antes del primer pintado real: la cadena HTML → `app.js` → `inicio.json` (412 KB comprimidos) en serie; con 3G-rápida el listado real tarda 5,8 s (medido).
+7. Cinco arreglos pequeños y sin dependencias cubren casi todo: previa válida, cargador de portadas propio, primera pantalla completa en el HTML, DOM estable entre pantallas y portada de ficha reutilizada (sección 7).
+8. Con **solo** arreglar la previa (probado en el navegador sobre la web publicada), el LCP baja de 2,74 s a 0,58 s en 4G y de 8,06 s a 1,98 s en 3G-rápida (medido, una ejecución cada uno).
+9. Hace falta una **medida automática de fluidez por fotogramas** que hoy no existe (`rendimiento.cjs` mide tiempos, no destellos): se diseña en la sección 8 con los fotogramas que ya se graban en Chromium sin vídeo.
+10. No encajan con este sitio: frameworks de DOM virtual, Astro/Qwik, speculation rules (no hay navegación entre páginas), Web Workers y virtualización completa (sección 6).
+
+## 1. Cómo se midió y qué límites tiene
+
+- Web **publicada** (`https://estebancobo-dot.github.io/novedades-discos/`, commit de `main` del 12-dic y datos del 11-dic) con Playwright y Chromium 158 en modo móvil: 412 px de ancho, densidad de píxeles 2,625, toque táctil. Sin Chrome real de móvil (ver sección 9).
+- Perfiles: **libre** (sin limitar), **4G** (CPU ×4, 9 Mbit/s, 170 ms) y **3G-rápida** (CPU ×4, 1,6 Mbit/s, 150 ms). El mismo estrangulamiento de red que `rendimiento.cjs` (4G) y el «Slow 4G» de Lighthouse (3G-rápida).
+- Fotogramas: `Page.startScreencast` de Chromium (un JPEG cada vez que cambia la pantalla, con su marca de tiempo) y comparación en Python (PIL/numpy) a 103×215 px. Un «destello» es un fotograma que cambia más del 8 % de los píxeles respecto al anterior y cuyo siguiente vuelve a parecerse al anterior (A→B→A). Ordené por marca de tiempo.
+- Dentro de la página: `PerformanceObserver` de LCP, CLS, long tasks, **Long Animation Frames**, Event Timing (clics de ≥ 16 ms, lo que alimenta INP) y un `MutationObserver` que cuenta imágenes quitadas y añadidas; un bucle con `requestAnimationFrame` anota tarjetas, portadas visibles y portadas visibles sin pintar.
+- Cada celda de la tabla es **una ejecución** (el ruido entre ejecuciones es de ±10–15 % en tiempos de red, sin medir con más repeticiones). Los scripts usados (`medir.cjs`, `d2.cjs`, `proto.cjs`, `analiza.py`, `hoja.py`) y las hojas de fotogramas están en `docs/capturas/n9.91/` (carpeta ignorada por git: se reescriben desde la descripción de la sección 8).
+- Importante: la red de pruebas pasa por un proxy que fuerza HTTP/1.1 (6 conexiones por servidor); en un móvil real con HTTP/2 las descargas se reparten el ancho de banda y las portadas visibles tardarían **más**, no menos, detrás de las de relleno.
+
+## 2. Correcciones a N9.71–N9.78
+
+| Lo que decía N9.71–N9.78 | Lo medido hoy | Efecto en las tareas |
+|---|---|---|
+| «CLS 0,075 es el parpadeo que ves» | CLS 0,037 (4G, 3G) y 0,056 (4G, español). El parpadeo real **no cuenta en el CLS**: son imágenes que se rehacen y una previa rota | N9.73 «CLS = 0» no basta: el criterio debe ser por fotogramas (sección 8) |
+| «La previa se tira y se pintan 7 + 158 tarjetas» | Cierto (6 → 7 → 158 en 80–250 ms, medido con el bucle de `requestAnimationFrame`); pero la previa **ni siquiera tiene portadas válidas** | N9.73 debe empezar por arreglar la previa |
+| «La espera de 600 ms retrasa `inicio.json`» | `inicio.json` empieza a los 632 ms (4G), justo cuando termina `app.js` (532 ms) + ejecución; la espera de 600 ms se resuelve al instante porque las imágenes rotas disparan `error`. El retraso real es la **cadena en serie** HTML → `app.js` → `inicio.json` | Precargar `inicio.json` en `<head>` (medido: listo 1.937 → 1.663 ms en 4G, −14 %, una ejecución) |
+| «Recarga con caché: 13 peticiones y 0 KB = todas revalidan» | Son **aciertos de la caché HTTP** (`fromDiskCache`, cabecera de GitHub Pages `cache-control: max-age=600`), no revalidaciones. Pasados 10 min sí revalidan (sin medir) | N9.74 «recarga ≤ 0,3 s» ya se cumple dentro de esos 10 min (LCP 0,27–0,44 s medido); falta medir la recarga pasados los 10 min |
+| «Service worker red primero: no acelera nada» | Sigue siendo cierto para `index.html`, `app.js`, `styles.css` y datos; solo textos (`i18n`), iconos y manifiesto van ya con «stale-while-revalidate» (`sw.js` v11) | Sin cambios |
+| «Frameworks: sin decidir» | Decidido: **no** (sección 6) | Cerrar la duda en N9.71 |
+| N9.75 «el primer toque descarga el año (722 KB)» | Hoy solo con conexión rápida y 1,5 s después (código leído); no se midió el efecto con scroll en 3G | Sin cambios |
+| «Ficha: la portada pequeña (ya bajada en el listado) sale al instante» (comentario de `portadaHTML`) | **No es cierto**: el listado baja la versión de 500 px (por `srcset`) y la ficha pide la de 250 px: otra petición | Tarea F5 (sección 8) |
+
+## 3. Medidas
+
+### 3.1 Carga en frío, recarga y navegación (medido, perfiles de la sección 1)
+
+| Perfil | FCP | LCP | CLS | TBT | LoAF máx. | KB | Peticiones | Listado real (158 tarjetas) |
+|---|---|---|---|---|---|---|---|---|
+| Libre, carga en frío | 124 ms | 328 ms | 0 | 0 | 62 ms | 1.961 | 16 | 0,29 s |
+| 4G, carga en frío (navegador en inglés) | 636 ms | **3.020 ms** | 0,037 | 372 ms | 301 ms | 1.762 | 13 | 2,55 s |
+| 4G, carga en frío (navegador en español) | 700 ms | **2.432 ms** | 0,056 | 164 ms | — | 1.762 | 13 | 2,08 s |
+| 3G-rápida, carga en frío | 680 ms | **8.224 ms** | 0,037 | 256 ms | 438 ms | 926 | 13 | 5,80 s |
+| Recarga (todos los perfiles, caché de 10 min) | 144–172 ms | 272–436 ms | 0 | 42–64 ms | 104 ms | 0 | 13–16 | 0,25–0,45 s |
+
+Navegación Inicio → ficha → atrás → ficha → artista → atrás (4G y 3G-rápida):
+- Clics medidos con Event Timing: 64–192 ms cada uno (el de 192 ms es el segundo abrir ficha). Está en la zona «buena» de INP (≤ 200 ms) **con la CPU ×4**.
+- Long Animation Frames: 105–206 ms por acción (de ellos 55–100 ms bloqueantes); TBT de las cuatro acciones: 435–497 ms.
+- **«Atrás» rehace la lista**: 7 tarjetas y luego 158; al volver de la ficha se **quitan 151 imágenes y se crean 151**, al ir al artista se quitan otras 151 y al volver de él se crean 151 (medido con `MutationObserver`).
+- Sin limitar la CPU se ve el destello: al volver del artista a la lista, 27 % de los píxeles cambian de golpe dos veces (cubiertas → discos grises → cubiertas), 2 destellos A→B→A (hoja `h_libre_aba.png`). Con CPU ×4 no se detectó A→B→A pero la lista se redibuja igual (50–150 ms de LoAF).
+
+### 3.2 Lo que se ve fotograma a fotograma en la carga (hojas `hoja_g4_frio.png`, `h_es_frio.png`, `hoja_g4_rec.png`)
+
+1. 0–0,7 s: pantalla en blanco (el index.html y el CSS llegan antes que nada).
+2. 0,7–2,0 s (4G, español): cabecera y barra de navegación; **hueco en blanco** donde irán las familias y las fechas; debajo, seis discos grises **con el icono de imagen rota** (`src="dz:…"`, sin petición). Esto es la «previa».
+3. ≈ 2,0 s: llegan los datos y **todo se mueve 19 px hacia abajo** (aparecen familias, fechas, subtítulo y «¿Qué significan las marcas?»); la previa se transforma en 7 y luego en 158 tarjetas.
+4. 2,2–2,5 s: las portadas entran **de una en una y pintándose de arriba abajo** (JPEG progresivo, `decoding="async"`).
+5. En la **recarga**, el primer fotograma es la página anterior completa; ≈ 150 ms después sale la previa gris (47 % de los píxeles cambian) y ≈ 270 ms más tarde vuelven las portadas: **recargar = ver las portadas, perderlas y recuperarlas**.
+
+### 3.3 Portadas y scroll rápido (medido con `d2.cjs`: 8 × `wheel` de 1.000 px cada 110 ms, desde la parte alta de la lista ya cargada)
+
+| Perfil | Visibles sin pintar a 250 ms / 1 s / 3 s / 6 s | Desde que entran hasta que acaban de bajar | Peticiones de portada | MB | Fuera de pantalla al final |
+|---|---|---|---|---|---|
+| Libre | 6 de 6 / 0 / 0 / 0 | 670–794 ms (se pidieron 350–450 ms **antes** de entrar) | 46 | 2,6 | 40 (87 %) |
+| 4G | 6 de 6 / 0 / 0 / 0 | 587–995 ms | 36 | 2,2 | 30 (83 %) |
+| 3G-rápida | 6 de 6 / 6 / 6 / **6** | sin terminar a los 6 s: 19 peticiones aún en vuelo | 35 | 1,1 | 17 + 19 sin terminar |
+
+Con un deslizamiento humano más lento (400 px cada 350 ms, 8 pasos, medido en libre y 4G): 0 portadas sin pintar a 250 ms; se piden 1.050–1.750 ms antes de entrar. **El problema solo aparece al «lanzar» el dedo**, justo lo que el usuario dice.
+
+Por qué (código leído y medido): las portadas de la lista son `loading="lazy"` nativo. Chrome empieza a bajar cada una cuando está a 1.250 px (4G) o 2.500 px (conexiones lentas) de la pantalla —cifras de la documentación de Chrome, sin medir aquí— y **no cancela** las que ya empezó. Al lanzar el dedo se disparan decenas de peticiones de portadas por las que se pasa en 100 ms; las que se quedan a la vista hacen cola detrás de ellas.
+
+### 3.4 Tamaño de lo que se pide (medido con `curl` y con las peticiones de Chromium)
+
+- Los 3.734 discos de `inicio.json`: portada en Deezer 2.948 (79 %), propia `img/caa/*.jpg` 396 (11 %; ≈ 36 KB cada una, en GitHub Pages con `max-age=600`), sin portada 297 (8 %), otras 90 (2 %).
+- Deezer, mismo disco: 250 px 24,4 KB; 350 px 39,1 KB; 500 px 67,9 KB; 1000 px 188 KB. **El mismo servidor sirve `.webp` cambiando la extensión**: 250 px 14,3 KB (−41 %), 350 px 22,4 KB (−43 %), **500 px 37,0 KB (−46 %)**; AVIF responde 403. Anchos pequeños: 120 px 7,8 KB (jpg) / 4,9 KB (webp). Cabeceras: `cache-control: public, max-age=12960000` (150 días), `access-control-allow-origin: *`, HTTP/2 (curl).
+- En pantalla una tarjeta mide 184–189 px CSS; con densidad 2,625 hacen falta 497 px físicos: el `srcset` elige 500 px (medido: `naturalWidth` 189 = 500/2,65). **Pedir 500×500 para 184 px es correcto para un móvil de 2–3× y no es el fallo**; la ganancia está en el formato (webp −46 %) y en no pedir lo que no se ve. Con 350 px webp (22 KB, −67 % frente al jpg de 500) se ve algo más blando en 3×: **sin medir** la calidad.
+- `index.html` publicado: 17,6 KB, 5,4 KB comprimido; `app.js` 48 KB; `styles.css` 16 KB; `inicio.json` 412 KB comprimidos / 1,4 MB (GitHub Pages solo ofrece gzip).
+- HTTP/2: GitHub Pages y Deezer responden con HTTP/2 (curl). HTTP/3: ninguno lo anuncia (`alt-svc` ausente en curl). Dentro de Chromium el proxy lo baja a HTTP/1.1, **sin medir** en Chrome real.
+
+### 3.5 Coste de JavaScript (medido, CPU ×4, `pintar()` llamado 5 veces)
+
+| Qué | Tiempo |
+|---|---|
+| Filtrar + construir el HTML y pintar las primeras 7 tarjetas (con 3.734 o 7.125 discos) | 26–53 ms |
+| Maquetar tras pintar | 1–11 ms |
+| `actualizar()` de «Todas» (158 tarjetas) | 23 ms + 3 ms |
+| Filtrar 7.125 discos con `pasa()` | ≈ 0 ms (redondeado) |
+| El resto de la lista (145 tarjetas con `insertAdjacentHTML` en el `setTimeout` siguiente) | no medido por separado: LoAF de 150–300 ms con CPU ×4 en esos instantes |
+
+## 4. Cómo está hecha hoy y qué causa cada síntoma
+
+Leído en `site/app.js`, `site/index.html`, `site/sw.js`, `site/styles.css` y `scraper/web.py`.
+
+| Pieza | Cómo funciona | Síntoma que produce | Evidencia |
+|---|---|---|---|
+| Carga inicial | HTML → CSS + `app.js` (a la vez) → `app.js` pide `i18n` e `inicio.json` → pinta. Sin `preload` de datos | Listado real tarde: 2,1–2,5 s en 4G, 5,8 s en 3G | 3.1, 3.2 |
+| Previa estática (`<!-- previa:inicio -->`) | 6 tarjetas escritas por `scraper.web` con portada por `<img src>` + `preload` | **Discos grises con icono roto y precarga inútil**: LCP de 2,4–3,0 s (4G) y 8,2 s (3G); en la recarga, portadas → grises → portadas | 0 y 3.2; el prototipo con la previa válida baja el LCP a 0,58 s / 1,98 s |
+| Previa ≠ pantalla final | La previa lleva `<h2>&nbsp;</h2>` y no lleva familias, fechas ni subtítulo | Salto de 19 px y CLS 0,037–0,056 | 3.2 |
+| Pintado en dos tiempos | `pintar()` pinta 7 tarjetas, y en `setTimeout(0)` el resto | 6 → 7 → 158 tarjetas: «cambio brusco» | bucle `rAF`, 3.1 |
+| Pantallas | Cada vista (Novedades, Mejor, Próximos, Artista, Mi música, filtros) se hace con `main.innerHTML = html` en `pintar*()` | **151 imágenes quitadas y 151 creadas** al volver con «Atrás» de una ficha (y otras 151 al volver del artista); destello al volver | 3.1 |
+| Ficha | `<dialog>` modal que se rellena con `innerHTML`; la portada «base» es la de 250 px, la grande la de 600 px; la grande entra con `opacity .25s` cuando carga | Disco gris al abrir; portada que se pinta por franjas | hoja `h_g3_ficha.png` |
+| Cabecera | Se esconde con `transform .22s` al bajar y reaparece al subir | Se ve deslizar al cambiar de página; no mueve el contenido | hoja `h_g3_art.png` |
+| Portadas de lista | `loading="lazy"` nativo + `decoding="async"` + `srcset` 250/350/500 (4 primeras `eager`+`fetchpriority="high"`) | Con scroll rápido, 6 de 6 sin pintar a 250 ms; 83–87 % de lo pedido no se ve | 3.3 |
+| Datos | `inicio.json` 1,4 MB con 3.734 discos; el año (722 KB) tras el primer gesto si hay buena conexión | Peso inicial alto en 3G; compite con las portadas de la previa cuando esta funcione | 3.1, ver prototipo `previa` (la lista real pasa de 5,6 s a 7,4 s en 3G porque las portadas de 500 px compiten con el JSON) |
+| Caché | GitHub Pages: `max-age=600` para todo; `sw.js` «red primero» salvo textos e iconos | Recarga dentro de 10 min: instantánea; pasados 10 min: 1 ida y vuelta por archivo (sin medir) | cabeceras `curl`, 3.1 |
+| Preload de la previa | `<link rel="preload" as="image" href="dz:…">` | No hace nada | HTML publicado |
+| Mejoras ya hechas (se mantienen) | `content-visibility:auto` desde la 3.ª sección; reservas de altura en tarjeta; `fusionar()` reaprovecha nodos de la previa | — | `styles.css` 936–939; `app.js` `fusionar` |
+
+**Una anomalía de proceso:** `site/index.html` en `main` sí lleva URLs completas con `srcset`; la que se publica la regenera `--previa` desde `discos.json` (compactado) y la estropea. Ninguna prueba ni comprobación mira que la previa publicada cargue sus imágenes.
+
+## 5. Comparación con lo que hacen las webs fluidas
+
+Coste de todo lo siguiente: 0 €. «Ganancia» = medida si hay prototipo; si no, **sin medir** y solo estimada.
+
+| Técnica | Encaja con sitio estático sin build y 13.000 discos | Riesgo | Ganancia |
+|---|---|---|---|
+| **View Transitions same-document** (`document.startViewTransition`) | **Sí**: la web es una sola página; envolver el repintado de ficha/sección/artista en la transición da un fundido sin destello. Soporte: Chrome/Edge, Safari 18+, Firefox reciente (sin medir en el móvil del usuario) | Bajo con `if (document.startViewTransition)` y `prefers-reduced-motion`; con un DOM estable (F4) | Elimina la sensación de «corte». Estimada; sin medir |
+| View Transitions entre documentos (MPA) | No: no hay navegación entre páginas (las `d/<id>.html` solo sirven para compartir) | — | — |
+| **Speculation rules** / prerender | No: no hay página siguiente; ficha y artista son la misma página | Prerenderizar páginas `d/…` sería trabajo tirado | Ninguna |
+| Virtualización de lista | Parcial: **ya** hay `content-visibility:auto` desde la 3.ª sección. Una virtualización por JS exige filas de altura fija y complica el foco, el lector de pantalla y «Atrás» | Alto | Con 158 tarjetas el DOM es de 3.271 elementos (medido): no es el cuello de botella. Con miles de tarjetas **sin medir** |
+| **Esqueletos que respetan la maqueta** | **Sí, y es lo que debería ser la previa** (misma cabecera, familias, fechas y tarjetas con altura real) | Nulo | Quita el salto de 19 px y el CLS 0,037–0,056 (estimado) |
+| **Blur-up / LQIP / ThumbHash / color dominante** | Sí, como fase 2: 3 bytes de color dominante por disco son 11 KB en `inicio.json` (3.734 discos); ThumbHash ≈ 25 bytes = 93 KB sin comprimir. Calcularlos exige bajar las 13.000 portadas pequeñas en el proceso de datos (no se mide) | Medio (tiempo de la Action; Deezer limita) | Una portada que no ha llegado deja de ser un disco gris: **sin medir**; no resuelve el retraso, solo lo disimula |
+| **`fetchpriority` / `preload`** | **Sí**: `fetchpriority="high"` ya está en las 4 primeras y en las dos precargas, que hoy **no funcionan por la previa rota**. Falta precargar `inicio.json` | Nulo | Medido: precargar `inicio.json` y `en.json`: listado real −0,27 s (4G) y −0,55 s (3G), una ejecución |
+| **CDN de imágenes / redimensionado** | **Sí**: Deezer ya redimensiona por la dirección y admite `.webp` (medido). Coverart de MusicBrainz admite `front-250`/`-500`. Las 396 propias (`img/caa/*.jpg`, 36 KB) se pueden pasar a webp de 250 px en el proceso de datos | Bajo (formato no documentado de Deezer; hay que validar con una prueba que la dirección `.webp` responde 200) | Medido: **−46 %** de bytes por portada con 500 px webp; −67 % con 350 px webp |
+| AVIF | No en Deezer (403, medido) | — | — |
+| **App shell + streaming** | Sí en versión mínima: el HTML ya es el «shell»; ponerle dentro **la primera pantalla completa** y un JSON pequeño | Bajo | Estimada: listado real en ≈ 1 s en 4G (hoy 2,1–2,5 s); sin medir |
+| Islas / Astro / Qwik (resumabilidad) | No: exigen build y reescribir. El TBT real es de 164–372 ms con CPU ×4: Qwik no ganaría lo bastante | Muy alto | Pequeña |
+| **Frameworks con DOM diffing** (Preact + htm, lit-html, Svelte) frente a `innerHTML` | Resolverían «151 imágenes recreadas por «Atrás»», pero **ya existe `fusionar()`** (la «morph» de la previa, ≈ 30 líneas). Generalizarla por `data-id` da lo mismo sin una dependencia nueva ni reescribir 2.000 líneas | Reescribir `app.js` = riesgo alto; vendorizar Preact (≈ 4 KB) es viable pero solo si falla `fusionar()` | Igual que la propia `fusionar()`; sin medir |
+| **Web Workers** para filtrar | No: filtrar 7.125 discos ≈ 0 ms (medido); lo caro es maquetar y decodificar | Medio (copiar datos) | Ninguna |
+| **IntersectionObserver con margen** (cargador de portadas propio) | **Sí, es la pieza que falta**: pide solo lo que se queda a la vista (espera de 120–150 ms) | Medio: hay que cuidar el foco, `onerror` y el modo sin JS (la previa lleva `src` real) | Medido con prototipo: peticiones de portada 35 → 13 (−63 %), MB 2,2 → 0,95 (−57 %); con webp, 0,76 MB (−66 %), en 4G |
+| **bfcache** | Probablemente elegible: no hay `unload`/`beforeunload` (buscado en `app.js` e `index.html`) ni `Cache-Control: no-store`. Playwright lo desactiva: **no se puede medir** aquí | Bajo | Volver a la web desde otra aplicación sería instantáneo; sin medir |
+
+## 6. Qué prototipos se midieron (web publicada, index.html sustituido en el navegador, una ejecución cada celda)
+
+| Variante | 4G: LCP | 4G: listado real | 4G: portadas / MB tras scroll rápido | 3G: LCP | 3G: listado real | 3G: portadas / MB |
+|---|---|---|---|---|---|---|
+| Publicada hoy | 2.736 ms | 2,36 s | 35 / 2,2 | 8.060 ms | 5,59 s | 35 / 0,6 (sin terminar) |
+| Previa con URLs válidas | **576 ms** | 1,94 s | 35 / 2,2 | **1.980 ms** | 7,39 s | 35 / 1,2 |
+| + cargador con espera de 150 ms | 584 ms | 1,97 s | **13 / 0,95** | 1.884 ms | 7,29 s | **13 / 0,4** |
+| + `.webp` | 564 ms | 1,84 s | 13 / **0,76** | 1.984 ms | 7,49 s | 13 / 0,58 |
+| Previa válida + precarga de `inicio.json` y `en.json` | 688 ms | **1,66 s** | 35 / 2,2 | 2.324 ms | **6,84 s** | 35 / 0,45 |
+
+Lecturas honestas:
+- Arreglar la previa mejora mucho el LCP pero **en 3G-rápida empeora el listado real** (5,6 → 7,4 s) porque las portadas de 500 px compiten con `inicio.json` por 1,6 Mbit/s. Por eso hace falta **también** que la previa pida portadas pequeñas (250 px webp: 14 KB cada una) y que la primera pantalla no dependa de un JSON de 412 KB (F3).
+- El cargador con espera reduce bytes y peticiones pero **no acelera lo visible en 4G**: a 500 ms siguen 5 de 5 sin pintar. Lo que lo acelera es que cada portada pese menos (webp 350 px) y que lo no visto no ocupe la cola. En 3G-rápida, 6 portadas de 68 KB son 408 KB = 2 s de línea; con webp 350 px serían 134 KB = 0,7 s (cálculo, sin medir).
+- Una sola ejecución por celda: el ruido puede mover cada cifra de red ±10–15 %.
+
+## 7. Conclusiones
+
+### (a) Causa raíz de cada síntoma
+
+| Síntoma que ve el usuario | Causa raíz | Prueba |
+|---|---|---|
+| Parpadeo en la **recarga** | La previa estática lleva portadas `dz:` rotas: la página vieja se sustituye por discos grises y 1,5–2 s después vuelven las portadas; además el repintado en dos tiempos (6 → 7 → 158) y el salto de 19 px | 3.2, hoja `hoja_g4_rec.png` |
+| Parpadeo en la **navegación** («Atrás», ficha, artista) | `innerHTML` rehace cada pantalla: 151 imágenes quitadas y creadas cada vez que se sale de la lista y se vuelve; la ficha abre con una portada distinta de la ya descargada | 3.1, hojas `h_libre_aba.png` y `h_g3_ficha.png` |
+| Portadas que **tardan al avanzar rápido** | `loading="lazy"` nativo: pide todo lo que pasa cerca, no cancela, y las visibles hacen cola; cada portada pesa 68 KB (jpg 500 px) | 3.3, 3.4, prototipo |
+| «No es fluida» en general | Suma de lo anterior más tareas largas de 100–300 ms al pintar listas (CPU ×4) y una cadena de carga en serie | 3.1, 3.5 |
+| Carga lenta en 3G/móvil flojo | `inicio.json` de 412 KB bloquea el primer pintado real; la previa no ayuda mientras esté rota | 3.1, 3.2 |
+
+El rendimiento de JavaScript **no** es la causa raíz: construir y filtrar cuesta decenas de milisegundos.
+
+### (b) Diseño objetivo (pequeño, sin build ni dependencias)
+
+1. **Previa = primera pantalla de verdad.** `scraper.web` escribe en `index.html` la cabecera, las familias, las fechas y **las 8–12 primeras tarjetas con su texto, nota y portada real** (webp 250 px, `srcset`, `fetchpriority` alto en las 4 primeras), con las mismas medidas que el listado final. `regenerar_previa()` expande `dz:`/`caa:` igual que `expandirPortada()` de `app.js`, y una prueba falla si `index.html` contiene `src="dz:` o `href="dz:`.
+2. **Un JSON pequeño para la primera pantalla** (`primera.json`, ≤ 15 KB comprimidos: la semana y los bloques de «Inicio»), con `<link rel="preload" as="fetch">` en `<head>`; el resto (`inicio.json`) baja después, con prioridad baja, y sin repintar lo ya visible.
+3. **Un solo pintado y DOM estable.** `app.js` «adopta» el HTML que ya hay (es lo que ya hace `fusionar()` con la previa) y generaliza esa fusión a **todas** las pantallas, por `data-id`: una tarjeta que sigue en la lista conserva su `<img>`. «Atrás» no recrea imágenes; si hace falta, la pantalla anterior se guarda oculta (`hidden`) y se vuelve a mostrar con su scroll.
+4. **Cargador de portadas propio** (`IntersectionObserver` con margen de una pantalla y espera de 120–150 ms): fuera de la pantalla no hay `src` (se guarda en `data-src`); lo visible se pide con `fetchpriority="high"`, se `decode()`a y entra con un fundido de 120 ms sobre el color de fondo (o, en la fase 2, el color dominante). Deezer en **webp** de 350 px (`srcset` 250/350/500 con `.webp`) y, si una prueba lo confirma, el resto de fuentes sin cambios. Sin JS, la previa lleva `src` real.
+5. **Ficha:** la portada «base» usa **la misma URL que el listado** (ya en la caché del navegador); la grande entra cuando está decodificada, no por franjas.
+6. **Transiciones:** `document.startViewTransition` alrededor del repintado de sección, ficha y artista (fundido ≤ 150 ms; sin él si `prefers-reduced-motion` o el navegador no lo soporta).
+7. **Caché del shell:** «stale-while-revalidate» en `sw.js` para `index.html`, `app.js`, `styles.css` y primera pantalla (versión por contenido, ya que GitHub Pages no deja cambiar cabeceras).
+
+Lo que **no** se propone: frameworks, Astro/Qwik, Web Workers, virtualización completa, speculation rules.
+
+### (c) Tareas propuestas
+
+Se numeran F1–F9 porque `data/tareas.yaml` es de otra mano; al apuntarlas pasan a N9.92 en adelante. Todas se validan con **F2** (la medida de fluidez) y con las pruebas de `web.mjs`.
+
+| Id | Qué | Por qué | Cómo se valida (medida automática) | Esfuerzo | Depende de |
+|---|---|---|---|---|---|
+| **F1** | Arreglar `regenerar_previa()` para que escriba URLs completas y `srcset` (y la precarga) y que una prueba rechace `dz:`/`caa:` en `index.html`; añadir a `scraper.verificacion` la comprobación en la **web publicada** | Es la causa del parpadeo de la recarga y del LCP de 2,4–8,2 s; el arreglo mide 2,7 → 0,58 s en 4G | Prueba Python (`dz:` no aparece); en F2: LCP ≤ 1,0 s en 4G; previa con 0 imágenes rotas | 1 paso | — |
+| **F2** | `tests/e2e/fluidez.cjs`: medida por fotogramas (ver abajo) y presupuesto en `data/presupuesto_rendimiento.yaml` | Hoy no hay forma de ver el parpadeo ni las portadas tardías; CLS = 0 no lo capta | Se ejecuta en Pruebas y falla si se supera el presupuesto | 2 pasos | — (hacerla primero: da el «antes») |
+| **F3** | Previa con portadas pequeñas (webp 250 px) y `primera.json` + `preload` de datos | 3G: el listado real empeora si la previa pide 500 px; cadena en serie | F2: listado real ≤ 1,5 s en 4G y ≤ 4 s en 3G-rápida; KB iniciales ≤ 200 | 2 pasos | F1, F2 |
+| **F4** | `fusionar()` generalizada por `data-id` a todas las pantallas; «Atrás» sin recrear imágenes; un solo pintado | 151 imágenes recreadas cada vez que se vuelve a la lista; 6 → 7 → 158 | F2: imágenes recreadas por transición = 0; destellos A→B→A = 0; saltos de la primera tarjeta ≤ 4 px entre previa y final; LoAF ≤ 100 ms | 3 pasos | F2 |
+| **F5** | Ficha: portada base igual a la del listado y entrada decodificada | Disco gris y pintado por franjas | F2: primer fotograma tras el toque con la portada ya pintada ≤ 100 ms (portada en caché) | 1 paso | F2 |
+| **F6** | Cargador de portadas con `IntersectionObserver`, espera y webp 350 px para Deezer (con prueba de que `.webp` responde 200) | Con scroll rápido 6 de 6 sin pintar a 250 ms y 83–87 % de peticiones perdidas | F2: tras 8 deslizamientos de 1.000 px, ≥ 90 % de portadas visibles pintadas a 1 s en 4G y 100 % a 3 s; ≤ 1 MB descargado en el scroll | 2 pasos | F2 (F3 ayuda) |
+| **F7** | View Transitions same-document para sección, ficha y artista | Cortes bruscos al navegar | F2: sin destellos y fotogramas sin huecos > 100 ms en la transición | 1 paso | F4 |
+| **F8** | «Stale-while-revalidate» del shell en `sw.js` y versión por contenido | Pasados 10 min de caché, 1 ida y vuelta por archivo en cada recarga | Recarga con caché caducada (simulada) ≤ 0,5 s hasta el primer pintado en 4G | 1 paso | F1 |
+| **F9** | (Fase 2, solo si F6 no basta) color dominante por disco en el proceso de datos | Que lo no llegado no sea un disco gris | F2: portadas pintadas con color antes de la imagen, sin saltos | 2 pasos | F6 |
+
+**Relación con las tareas abiertas:** N9.73 (un solo pintado) = F1 + F3 + F4; N9.77 (precarga y transición) = F5 + F7; N9.76 (pintar por trozos) queda cubierta por F4 si el LoAF baja de 100 ms; N9.78 (presupuesto en CI) se amplía con F2 (una sola medida, no dos).
+
+**Diseño de la medida de fluidez por fotogramas (F2)**, sin vídeo ni dependencias nuevas (Chromium de Playwright, `Page.startScreencast` y comparar píxeles en Node con `pngjs` o en la propia página con `canvas`):
+1. Escenarios (móvil 412 px, 2,625, CPU ×4, 4G): carga en frío; recarga; Inicio → ficha → atrás → artista → atrás; scroll rápido (8 × 1.000 px en 0,9 s).
+2. **Destellos**: fotogramas A→B→A con más del 8 % de píxeles distintos. Presupuesto: 0.
+3. **Saltos de maqueta**: desplazamiento vertical de la primera tarjeta entre el primer y el último fotograma de la carga (≤ 4 px) y CLS ≤ 0,01.
+4. **Imágenes recreadas** por acción (`MutationObserver`): 0 en «Atrás» y en cambios de filtro.
+5. **Pasos de pintado** de `#contenido` (cambios de nº de tarjetas): ≤ 2 entre el primer pintado y el listado real.
+6. **Cobertura de portadas** tras el scroll rápido: % de portadas visibles ya pintadas a 250 ms, 1 s y 3 s; KB y peticiones de portada.
+7. **LoAF máximo por acción** ≤ 100 ms; clics > 200 ms = 0 (Event Timing).
+8. Mediana de 3 ejecuciones; presupuestos relativos al estado actual (los de hoy están en la sección 3) con CPU ×4 para que la variación entre máquinas pese menos. Los fotogramas se guardan como artefactos de la Action, no en git.
+
+### (d) Qué no se pudo medir
+
+- **El móvil real del usuario** (Chrome/Safari reales, GPU, decodificación de imágenes, 5G): todo es Chromium simulado en un servidor. No se pide nada al usuario.
+- **HTTP/2 y HTTP/3 dentro del navegador**: el proxy de la sandbox los baja a HTTP/1.1; solo se midió con `curl` que GitHub Pages y Deezer responden con HTTP/2. Con HTTP/2 real, las portadas de relleno compartirían el ancho de banda con las visibles (la cola sería peor, no mejor).
+- **bfcache** (Playwright lo desactiva) y **View Transitions** (el soporte real en el móvil del usuario y su efecto sobre los fotogramas): sin medir.
+- **Recarga con la caché de 10 minutos caducada**: no se pudo simular sin servidor propio; la estimación (1 ida y vuelta por archivo, 170–300 ms) es un cálculo.
+- **Calidad visual** de las portadas en webp 350 px frente al jpg de 500 px en pantallas 3×.
+- **Navegador en inglés**: con idioma distinto del español se oculta la cabecera hasta bajar `en.json` (hasta 2,5 s): lo medido en inglés (LCP 3,02 s) lo incluye; qué idioma usa el móvil del usuario es **sin medir**.
+- **Variación entre ejecuciones**: una sola ejecución por celda (el ruido de red puede ser ±10–15 %); los prototipos de la sección 6 deben repetirse al implementar cada tarea.
+- **DOM con miles de tarjetas** (páginas de «Cargar más» llevadas al límite) y consumo de memoria: sin medir.
+
+### (e) Estado de la implementación (N9.94, 13-dic)
+
+Estado de cada tarea: **hecha en código** = escrita, medida en local y con prueba automática (X131–X137, fase W20); **pendiente de comprobar en la web publicada** = falta Pruebas en verde en GitHub y repetir `node tests/e2e/fluidez.cjs site --url <web> --real` + `python -m scraper.verificacion`. Ninguna se da por `hecha` hasta entonces.
+
+| Tarea | Estado | Qué se hizo (archivo) | Medido antes → después (móvil 412 px, CPU ×4, 4G; `tests/e2e/fluidez.cjs`, mediana de 3, portadas simuladas con red de 9 Mbit/s) |
+|---|---|---|---|
+| F1 | hecha en código; pendiente de comprobar en la web publicada | `expandir_portada()` en `scraper/web.py`: `regenerar_previa()` escribe direcciones completas; prueba Python (`test_la_previa_de_index_no_lleva_direcciones_abreviadas`), X131 y `fluidez_previa_invalida_max` (también contra la web publicada con `--url`) | direcciones no válidas en la previa 6 → 0; portadas «imagen rota» a la vista 4 → 0; CLS 0,061 → 0 |
+| F2 | hecha en código | `tests/e2e/fluidez.cjs` (muestreo por fotograma en la página + MutationObserver + LoAF + Event Timing; sin vídeo ni dependencias), presupuesto `fluidez_*` en `data/presupuesto_rendimiento.yaml`, paso en `pruebas.yml`. Falla con el código anterior (6 límites rotos) y pasa con el nuevo | — |
+| F3 | hecha en código (sin `primera.json`, ver abajo) | `<link rel="preload" href="data/inicio.json">` y precarga del idioma en `index.html`; `app.js` ya no espera a las portadas; previa en webp con la misma altura que el listado (línea de estilos y subtítulo de relleno invisible, mismo margen) | salto de la primera tarjeta 38 px → 0; pantalla lista 1.323 → 1.158 ms |
+| F4 | hecha en código | `ponerHTML()`/`anadirHTML()` y la piscina de imágenes (`PISCINA_IMG`) en `app.js`: toda pantalla escrita con `main.innerHTML` reutiliza la `<img>` de cada disco (clave id + portada); al cerrar la ficha no se repinta si no cambió nada | imágenes recreadas al cerrar la ficha 154 → 0, al volver de un artista 151 → 0 |
+| F5 | hecha en código | la portada «base» de la ficha es la `currentSrc` de la tarjeta (misma petición, `decoding="sync"`); la grande entra tras `decode()` | portada de la ficha pintada tras el toque 276 → 169 ms; fotogramas con disco gris 7 → 0 |
+| F6 | hecha en código | cargador con `IntersectionObserver` (banda del 40 % de pantalla, espera de 150 ms, cancela al salir), `data-src`; Deezer en webp 250/350/500 con vuelta a jpg si falla (`portadaFallida`) | scroll rápido: 48 → 23 portadas y 3.088 → 792 KB (−74 %); pintadas a 250 ms 33 → 67 %, a 1 s y 3 s 100 % (con Deezer real y red real: 83 % a 1 s, 100 % a 3 s) |
+| F7 | hecha en código; sin medir en el móvil del usuario | `conTransicion()` (sección, artista y «Atrás») con `document.startViewTransition`, fundido de 140 ms; sin soporte, con «menos movimiento» o bajo automatización se hace al instante (X137 prueba las dos vías) | sin medir (la medida automática no ve el fundido) |
+| F8 | hecha en código | `sw.js` v13: «stale-while-revalidate» para `index.html`, `app.js`, `styles.css`, textos e iconos; `scraper.web` (`_versionar_shell`) escribe `app.js?v=<hash>` y `styles.css?v=<hash>` en `index.html` para no mezclar versiones | la recarga con caché caducada no se pudo simular (sin medir) |
+| F9 | no se hace | tras F6 las portadas visibles se pintan al 100 % a 1 s en la medida estable | — |
+
+Decisiones y límites (honestos):
+- **`primera.json` no se hace**: la previa escrita en el propio HTML ya es la primera pantalla y llega antes que cualquier JSON; un fichero aparte añadiría una petición y duplicaría la lógica de `pintar()`. Se precarga `inicio.json` en `<head>` (medido en N9.91: −14 %).
+- **webp de 500 px en lugar de 350 px** como mayor tamaño del juego de imágenes: pesa 37 KB (el jpg de 350 px pesaba 39 KB) y no baja la nitidez en pantallas 3×; el de 350 px queda como paso intermedio.
+- La medida usa portadas simuladas: es estable, pero un LCP con la red real no sale de ahí (con `--real` en el proxy de la sandbox salió 1,9 s en 4G; el objetivo «LCP ≤ 1 s» queda **sin comprobar** hasta medir la web publicada).
+- El cargador espera 150 ms: tras parar el scroll, las portadas llegan ~0,3 s después (antes llegaban todas, pero tarde y con cola); es el precio de no pedir las que se pasan de largo.
+
+<!-- fin N9.91 -->

@@ -744,7 +744,7 @@ dialog.leyenda .interes i { width: 8px; height: 8px; }
 .activos { padding: 4px 0 8px; }
 .marca { gap: 10px; }
 .familias { margin-bottom: 6px; }
-#contenido > .semana:first-child { margin-top: 10px; margin-bottom: 10px; }      /* lo que se ve primero sube lo que la cabecera ganó en aire */
+#contenido > .semana:first-child, #contenido > .semana.previa { margin-top: 10px; margin-bottom: 10px; }      /* lo que se ve primero sube lo que la cabecera ganó en aire */
 /* N2.11: al tocar un disco no sale el destello azul del navegador (ni el aro azul de enfoque al abrir la ficha con el dedo) */
 html { -webkit-tap-highlight-color: transparent; }
 button, a, .tarjeta, dialog { -webkit-tap-highlight-color: transparent; }
@@ -995,3 +995,8 @@ section.semana:nth-of-type(n+3), .bloque:nth-of-type(n+3) { content-visibility: 
 @media (max-width: 559px) { .a-izq > .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; } .a-izq > .chips .chip { flex: none; } }
 /* A15 (axe real): el contador del chip activo con opacidad .7 no llegaba a 4,5:1 sobre el color de acento */
 .chip.activo .d-cuenta, .chip[aria-pressed="true"] .d-cuenta { opacity: 1; }
+
+/* N9.94 (F4/F7): la previa escrita en la página ocupa lo mismo que la pantalla final (texto de relleno invisible) y el cambio de pantalla es un fundido corto */
+.previa .fantasma { visibility: hidden; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .14s; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }

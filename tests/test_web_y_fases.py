@@ -2,6 +2,7 @@
 import datetime as dt
 import json
 import os
+import re
 
 import pytest
 
@@ -207,7 +208,7 @@ def test_srcset_portada_coincide_con_la_web():
     assert srcset_portada("https://coverartarchive.org/release-group/x/front-250") == \
         "https://coverartarchive.org/release-group/x/front-250 250w, https://coverartarchive.org/release-group/x/front-500 500w"
     dz = srcset_portada("https://cdn-images.dzcdn.net/images/cover/a/250x250-000000-80-0-0.jpg")
-    assert dz.endswith("/500x500-000000-80-0-0.jpg 500w") and "/350x350-000000-80-0-0.jpg 350w" in dz
+    assert dz.endswith("/500x500-000000-80-0-0.webp 500w") and "/350x350-000000-80-0-0.webp 350w" in dz      # N9.94: webp (−46 % de bytes)
     assert srcset_portada("https://f4.bcbits.com/img/a123_2.jpg") == \
         "https://f4.bcbits.com/img/a123_2.jpg 350w, https://f4.bcbits.com/img/a123_16.jpg 700w"
     apple = srcset_portada("https://is1-ssl.mzstatic.com/image/thumb/a/b.jpg/250x250bb.jpg")
@@ -328,3 +329,42 @@ def test_una_sola_nota_no_sube_por_reseñas_sin_nota():
     poco = puntuacion([7.0], 0, 4, 5, False, media_global=7.61)
     mucho = puntuacion([6.7] * 11, 0, 11, 5, False, media_global=7.61)
     assert poco < mucho
+
+
+def test_la_previa_de_index_no_lleva_direcciones_abreviadas(tmp_path, monkeypatch):
+    """N9.94 (F1): discos.json lleva las portadas abreviadas ("dz:<id>", "caa:<id>"); la previa y la precarga de index.html las escribían tal cual
+    (src="dz:…", que ningún navegador entiende: discos grises con el icono de imagen rota y precarga inútil). Tienen que salir con la dirección completa."""
+    import json
+    from scraper import web
+    (tmp_path / "site/data").mkdir(parents=True)
+    (tmp_path / "site/index.html").write_text("<html><!-- precarga:inicio --><!-- precarga:fin --><body><!-- previa:inicio --><!-- previa:fin --></body></html>", encoding="utf-8")
+    dz, caa = "a" * 32, "12345678-1234-1234-1234-123456789abc"
+    discos = [{"id": f"d{i}", "titulo": f"T{i}", "artista": f"A{i}", "fecha": "2026-12-08", "fama": 50 - i, "portada": p, "subgeneros": ["x"], "nota": None}
+              for i, p in enumerate([f"dz:{dz}", f"caa:{caa}", "img/caa/propia.jpg", "https://otra.web/x.jpg"])]
+    (tmp_path / "site/data/discos.json").write_text(json.dumps({"actualizado": "2026-12-12", "discos": discos}), encoding="utf-8")
+    monkeypatch.setattr(web, "ruta", lambda r: str(tmp_path / r))
+    web.regenerar_previa()
+    html = (tmp_path / "site/index.html").read_text(encoding="utf-8")
+    assert "dz:" not in html.replace("dzcdn", "") and 'src="caa:' not in html and 'href="caa:' not in html and 'href="dz:' not in html
+    assert f"https://cdn-images.dzcdn.net/images/cover/{dz}/250x250-000000-80-0-0.jpg" in html
+    assert f"https://coverartarchive.org/release-group/{caa}/front-250" in html
+    assert f"/{dz}/350x350-000000-80-0-0.webp 350w" in html           # el juego de imágenes en webp, también en la precarga
+    for m in re.finditer(r'<(?:img|link)[^>]*?\b(?:src|href)="([^"]*)"', html):
+        assert re.match(r"(https?://|img/|\./|/)", m.group(1)), m.group(1)
+    assert 'class="t-estilo"' in html and "fantasma" in html          # F4: la previa mide lo mismo que la pantalla final
+
+
+def test_versionar_shell_pone_el_hash_de_app_y_estilos(tmp_path):
+    """N9.94 (F8): index.html pide app.js?v=<hash> y styles.css?v=<hash> (el service worker puede servir la página guardada sin mezclar versiones)."""
+    from scraper import web
+    (tmp_path / "app.js").write_text("a", encoding="utf-8")
+    (tmp_path / "styles.css").write_text("b", encoding="utf-8")
+    (tmp_path / "index.html").write_text('<link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>', encoding="utf-8")
+    web._versionar_shell(str(tmp_path))
+    h = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert re.search(r'href="styles\.css\?v=[0-9a-f]{8}"', h) and re.search(r'src="app\.js\?v=[0-9a-f]{8}"', h)
+    web._versionar_shell(str(tmp_path))                                  # repetirlo no cambia nada
+    assert (tmp_path / "index.html").read_text(encoding="utf-8") == h
+    (tmp_path / "app.js").write_text("otro", encoding="utf-8")
+    web._versionar_shell(str(tmp_path))
+    assert (tmp_path / "index.html").read_text(encoding="utf-8") != h and h.count("?v=") == 2
