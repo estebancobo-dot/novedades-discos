@@ -212,7 +212,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/cache-datos"
           rutas=$(ls -d data/cache/http data/cache/lecturas 2>/dev/null || true)
           if [ -z "$rutas" ]; then echo "Sin páginas ni lecturas que guardar"; exit 0; fi
-          tar -I 'zstd -T0 -3' -cf "$RUNNER_TEMP/cache-datos/cache.tar.zst" $rutas
+          # código 1 de tar = «un fichero cambió mientras se leía» (un proceso cancelado aún escribía): el paquete vale; otros códigos, fallo
+          tar -I 'zstd -T0 -3' -cf "$RUNNER_TEMP/cache-datos/cache.tar.zst" $rutas || { c=$?; [ "$c" -eq 1 ] || exit "$c"; echo "::warning title=Caché empaquetada con cambios::un fichero cambió mientras se empaquetaba"; }
           echo "empaquetada=si" >> "$GITHUB_OUTPUT"
           ls -lh "$RUNNER_TEMP/cache-datos/cache.tar.zst"
       - name: Guardar páginas y lecturas para la próxima ejecución
