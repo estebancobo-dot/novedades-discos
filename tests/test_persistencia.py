@@ -416,6 +416,7 @@ def test_el_user_agent_lleva_la_url_publica_como_contacto_y_nunca_un_correo():
         assert url in ident[k], f"{k} debe llevar el contacto"
         assert "@" not in ident[k], f"{k}: nunca un correo (decisión del usuario)"
         assert "generic research client" not in ident[k]
+        assert "bot" in ident[k].lower(), f"{k}: lleva la palabra «bot» (R8: se identifica como robot, política de Wikimedia/MusicBrainz)"
 
 
 # ----------------------------------------------------------------------------------------------- tamaño de ficheros (A12) y comprobaciones nuevas

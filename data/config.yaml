@@ -17,6 +17,10 @@ recogida:
   # Dispersión fija por disco (A10/R3): cada «no encontrado» caduca a los 10 + (0..N) días según su clave, para que los de un mismo
   # día no vuelvan todos a la vez (≈ 7.000 búsquedas = 2-4 h de espera). 0 = sin dispersión.
   dispersion_reintento_musicbrainz: 10
+  # A22: una fuente que da menos de esta fracción de la media de sus últimas lecturas se avisa como posible caída/cambio de formato.
+  caida_fuente: {lecturas_historial: 4, fraccion_minima: 0.5, minimo_media: 10}
+  # A18: si tantas fuentes quedan «caídas» (red sin respuesta) la recogida termina PARCIAL (código 75) tras escribir lo leído.
+  fuentes_caidas_para_parcial: 3
   # Lo leído de cada fuente se guarda al momento; si la recogida se corta y se relanza
   # antes de N horas, esas fuentes no se vuelven a leer (0 = no reutilizar nunca).
   horas_validez_lecturas: 30
@@ -25,8 +29,8 @@ identificacion:
   # Cómo se presenta el robot a las webs. Sin datos personales: el contacto es la dirección pública del
   # repositorio, NUNCA un correo (decisión del usuario, N9.84/A15). MusicBrainz y Wikimedia piden un contacto.
   contacto_url: "https://github.com/estebancobo-dot/novedades-discos"
-  user_agent: "Mozilla/5.0 (compatible; music-release-tracker/0.1; +https://github.com/estebancobo-dot/novedades-discos)"
-  user_agent_musicbrainz: "music-release-tracker/0.1 ( https://github.com/estebancobo-dot/novedades-discos )"
+  user_agent: "Mozilla/5.0 (compatible; music-release-tracker-bot/0.1; +https://github.com/estebancobo-dot/novedades-discos)"
+  user_agent_musicbrainz: "music-release-tracker-bot/0.1 ( https://github.com/estebancobo-dot/novedades-discos )"
 
 peticiones:
   intervalo_por_defecto: 2.0     # segundos entre peticiones a una misma web
@@ -296,6 +300,7 @@ persistencia:
   git_rutas: [data, docs, site/data, site/rss, site/cal, site/img, site/index.html]   # index.html: la previa de la portada depende de los datos
   git_reintentos: 4              # subidas a `datos`; esperas 2, 4, 8, 16 s…
   caducidad_ejecucion_dias: 3    # una ejecución a medias más antigua no se reanuda
+  fases_no_criticas: [informe, referencias, auditoria]   # D.1.1/D.6.2: si fallan se apunta el aviso y la ejecución sigue
   codigo_parcial: 75             # código de salida del pipeline cuando se para por tiempo (EX_TEMPFAIL): no es éxito ni fallo
   punto_control:
     cada_minutos: 30             # subida periódica de las cachés pequeñas mientras una fase sigue en marcha

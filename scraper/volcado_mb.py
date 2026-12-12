@@ -6,8 +6,11 @@ libre y trae una línea JSON por release-group. Aquí solo se lee (en streaming,
 la tarea precisa está en docs/arquitectura.md (N9.85). Se puede probar con un trozo: `curl -r 0-25000000 … -o parte.xz`."""
 from __future__ import annotations
 
+import gzip
 import json
 import lzma
+import os
+import sys
 from collections import defaultdict
 from collections.abc import Iterator
 
@@ -53,3 +56,68 @@ def indexar(rgs) -> dict[tuple[str, str], list[dict]]:
             "primary-type": r.get("primary-type"), "secondary-types": r.get("secondary-types", []),
             "first-release-date": r.get("first-release-date")})
     return idx
+
+
+# ---------------------------------------------------------------- índice reducido (A6/R5): guardar, cargar y emparejar
+def guardar_indice(idx: dict, ruta: str) -> int:
+    """Escribe el índice reducido como JSONL.gz (una línea por release-group; solo lo que usa `MusicBrainz._elegir`), de forma atómica."""
+    os.makedirs(os.path.dirname(ruta) or ".", exist_ok=True)
+    tmp = ruta + ".tmp"
+    n = 0
+    with gzip.open(tmp, "wt", encoding="utf-8") as f:
+        for filas in idx.values():
+            for r in filas:
+                f.write(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + "\n")
+                n += 1
+    os.replace(tmp, ruta)
+    return n
+
+
+def cargar_indice(ruta: str) -> dict[tuple[str, str], list[dict]]:
+    with gzip.open(ruta, "rt", encoding="utf-8") as f:
+        return indexar(json.loads(linea) for linea in f if linea.strip())
+
+
+def buscar_local(idx: dict, artista: str, titulo: str, elegir) -> dict | None:
+    """Empareja un (artista, título) con el índice local sin llamar a la API: candidatos con título y artista normalizados exactos y
+    `elegir` (el `MusicBrainz._elegir` de siempre, para que la regla de decisión sea la misma). Devuelve el mismo diccionario que
+    `MusicBrainz._buscar`, o None si no hay pareja exacta (entonces se llama a la API: el índice nunca da un «no encontrado»)."""
+    grupos = idx.get((normalizar(titulo), normalizar(artista)), [])
+    if not grupos:
+        return None
+    mejor, puntos = elegir(grupos, artista, titulo)
+    if not mejor:
+        return None
+    return {"rg": mejor["id"], "titulo": mejor.get("title"), "artista": nombre_credito(mejor),
+            "artistas_id": [a["artist"]["id"] for a in mejor.get("artist-credit", []) if a.get("artist")],
+            "tipo": mejor.get("primary-type"), "tipos_secundarios": mejor.get("secondary-types", []),
+            "primera_fecha": mejor.get("first-release-date"), "puntuacion": round(puntos, 3)}
+
+
+def main(args: list[str]) -> int:
+    """reducir <release-group.tar.xz> <indice.jsonl.gz>   ·   medir <indice.jsonl.gz> <data/cache/musicbrainz.json>
+    (medir: de las parejas ya conocidas por la API, cuántas da el índice y con el mismo MBID; no llama a la red)."""
+    if len(args) == 3 and args[0] == "reducir":
+        print(f"{guardar_indice(indexar(lineas_volcado(args[1])), args[2])} release-groups guardados en {args[2]}")
+        return 0
+    if len(args) == 3 and args[0] == "medir":
+        from .musicbrainz import MusicBrainz
+        idx, cache = cargar_indice(args[1]), json.load(open(args[2], encoding="utf-8"))
+        mb = MusicBrainz.__new__(MusicBrainz)
+        mb.umbral = 0.86
+        conocidos = [(k, v) for k, v in cache.items() if k.startswith("rg:") and v.get("rg")]
+        iguales = sin_pareja = 0
+        for k, v in conocidos:
+            a, t = k[3:].split("|", 1)
+            r = buscar_local(idx, a, t, mb._elegir)
+            sin_pareja += r is None
+            iguales += bool(r and r["rg"] == v["rg"])
+        n = len(conocidos) or 1
+        print(f"{len(conocidos)} conocidos · en local {n - sin_pareja} ({100 * (n - sin_pareja) / n:.1f} %) · mismo MBID {iguales} ({100 * iguales / max(n - sin_pareja, 1):.1f} % de los resueltos)")
+        return 0
+    print(main.__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
