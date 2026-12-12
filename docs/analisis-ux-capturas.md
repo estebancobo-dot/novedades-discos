@@ -87,3 +87,9 @@ Hasta que no esté marcada «revisada» la captura, no cuenta en `tests/test_ana
 | rym/lote1_16 | Artista → discografía por tipo | Secciones «Album · Showing 11 of 16 · show all», «Live Album», «EP», «Single»; tabla con cabeceras «Title / Release Date · Ratings/Rev. · Avg.»; miniatura 116 px CSS, título azul (negrita = más valorados), año, nº valoraciones/reseñas apilados y media «3.60» azul grande; botón ▾ por fila para más acciones | Discografía sin miniatura+nota+recuento en columnas alineadas; «mostrar 11 de 16» con enlace «show all» = misma idea que nuestro «Ver todo» |
 | rym/lote1_17 | Artista → Live / EP / Single | Botones anchos «Show all 36 Live Albums», «Show all 16 Albums»; etiquetas [archival], [live] tras el título; «-» cuando no hay reseñas | Etiquetas de tipo tras el título (nosotros las ponemos en chip aparte) |
 | rym/lote1_18 | Artista → singles y EPs | Más filas del mismo formato; subtítulo con año • artistas colaboradores («Peter Gabriel & Kate Bu…»); «Show all 109 Singles» | Ídem |
+| rym/lote1_19 | Artista → videos y «Appears on» | Secciones «Music video (3 de 37)» y «Appears On (11 de 90)»; en «Appears on» cada fila añade año • tipo • artista principal; notas medias en azul (gris cuando hay una sola valoración) | Ídem lote1_16; sin colaboraciones |
+| rym/lote1_20 | Artista → recopilatorios | «Compilation», «V/A Compilation (2 de 170)», «Bootleg / Unauthorized (2 de 127)»; portada que no carga muestra el texto alternativo («Enable image in display settings») | Tipos que no entran en nuestro alcance (solo discos nuevos en inglés) |
+| rym/lote2_01 | Artista → discografía (repetida) | Idéntica a lote1_16 (misma posición de scroll) | — |
+| rym/lote2_02 | Artista → Live/EP (repetida) | Idéntica a lote1_17 | — |
+| rym/lote2_03 | Artista → EP/Single (repetida) | Idéntica a lote1_18 | — |
+| rym/lote2_04 | Artista → videos/«Appears on» (repetida) | Idéntica a lote1_19 | — |
