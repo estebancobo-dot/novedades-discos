@@ -922,3 +922,9 @@ html.sin-previa #contenido:has(.previa) #estado { display: block; }
 small { font-size: 13px; }
 .tabla-discos .abre-ficha { min-width: 24px; }
 .lista .t-dest { line-height: 1.2; }
+
+/* N9.63–N9.69 (ficha, 13-dic): separación de secciones, selector de servicio con estilo, listas plegadas */
+#ficha .f-cuerpo .f-seccion { margin-top: 30px; }
+#ficha .f-cuerpo .descs, #ficha .f-cuerpo .chips + p { margin-bottom: 4px; }
+#ficha #fServicio { min-height: 40px; border: 1px solid var(--linea); border-radius: 10px; background: var(--superficie); color: var(--tinta); padding: 6px 12px; font: inherit; margin-left: 6px; }
+#ficha #verListas { margin-top: 8px; }

@@ -24,3 +24,5 @@ cambios:
   - {tarea: N9.54, ver: "Orden «Más escuchados» y «Artista (A–Z)»", archivo: index.html, marca: "orden.fama"}
   - {tarea: N9.58, ver: "Botón «Destacados» a la vista junto a los periodos", archivo: app.js, marca: "data-dest-barra"}
   - {tarea: N9.61, ver: "Error de carga con botón «Reintentar»", archivo: app.js, marca: "reintentar"}
+  - {tarea: N9.63, ver: "Ficha: «Escuchar» y «Comprar» antes de «Qué dice la crítica»", archivo: app.js, marca: "ficha.ver_todas_listas"}
+  - {tarea: N9.69, ver: "Reseñas: «hace 1 mes» en singular", archivo: app.js, marca: "hace.mes"}

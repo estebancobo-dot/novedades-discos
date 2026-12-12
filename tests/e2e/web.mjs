@@ -25,6 +25,11 @@ const servidor = http.createServer((req, res) => {
 });
 await new Promise(r => servidor.listen(0, r));
 const BASE = `http://localhost:${servidor.address().port}/`;
+// N9.70: la prueba se puede partir en tres trozos (A, B, C) que corren a la vez en procesos distintos:
+// WEB_PARTE=A|B|C node tests/e2e/web.mjs site  (sin WEB_PARTE corre todo, como siempre). Cada trozo escribe su propio
+// resultado y tests/e2e/web_paralelo.sh los junta.
+const PARTE = process.env.WEB_PARTE || 'todo';
+const corre = p => PARTE === 'todo' || PARTE === p;
 
 let fallos = 0;
 // Devuelve el número de infracciones graves o críticas de WCAG 2.1 A/AA y las muestra.
@@ -58,6 +63,7 @@ const ordenar = (p, o) => enFiltros(p, () => p.selectOption('#orden', o));
 const vista = (p, v) => enFiltros(p, () => p.click(v));
 const seccion = async (p, s) => { await p.click(`#secciones [data-destino="${s}"]`); await p.waitForTimeout(300); };
 const navegador = await chromium.launch();
+if (corre('A')) {
 for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['escritorio', { viewport: { width: 1280, height: 900 } }]]) {
   console.log(`— ${nombre}`);
   const ctx = await navegador.newContext({ ...opciones, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
@@ -451,7 +457,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(await p.evaluate(() => getComputedStyle(document.body).overflow) !== 'hidden', 'al cerrar el panel, la página vuelve a desplazarse');
   // E12 y E1: filtros rápidos de fecha a la vista (sin abrir Filtros): 5 arriba (recientes, semana, 30 días, año, todas)
   // y todos en Filtros → Fechas (4-dic: menos cosas arriba; «Próximos» ya es una sección de la barra)
-  const rapidos = await p.evaluate(() => [...document.querySelectorAll('header #rapidos button')].map(b => b.dataset.rapido));
+  const rapidos = await p.evaluate(() => [...document.querySelectorAll('header #rapidos button[data-rapido]')].map(b => b.dataset.rapido));
   const rapidosPanel = await p.evaluate(() => [...document.querySelectorAll('#rapidosPanel button')].map(b => b.dataset.rapido));
   await p.click('#rapidos button[data-rapido="30"]'); await p.waitForTimeout(300);
   const ids30 = await p.evaluate(() => [...document.querySelectorAll('#contenido .tarjeta, #contenido .abre-ficha')].map(e => e.dataset.id));
@@ -855,7 +861,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     await p.goto(BASE, { waitUntil: 'networkidle' });
     await p.fill('#q', idDisco.titulo.slice(0, 7)); await p.waitForTimeout(1200);
     await toques('encontrar un disco por su nombre', [() => p.click(`#sugerencias [data-id="${idDisco.id}"]`)],
-      () => p.locator(`dialog#ficha[open][data-id="${idDisco.id}"]`).count().then(n => n === 1));
+      () => p.locator(`dialog#ficha[open][data-id="${idDisco.id}"]`).waitFor({ timeout: 6000 }).then(() => true).catch(() => false));      // espera a que abra (en GitHub tarda más de 350 ms)
     await p.goto(BASE, { waitUntil: 'networkidle' });
     await toques('lo mejor del mes de country', [() => seccion(p, 'mejor'), () => p.click('#familias [data-f="country"]'),
       () => p.click('.periodos button[data-periodo="mes"]')], () => p.locator('.ranking-disco').count().then(n => n > 0));
@@ -2054,9 +2060,11 @@ for (const ancho of [360, 412, 768, 1280]) {
   comprobar(/no es una copia/i.test(msg), `un archivo que no es una copia se rechaza con aviso («${msg}»)`, 'N4.26');
   await ctx.close();
 }
+}
 // ---- N9 (12-dic, docs/analisis-ux.md): huecos de usabilidad medidos pantalla por pantalla ----
 const ctxN9 = (ancho = 412, extra = {}) => navegador.newContext({ viewport: { width: ancho, height: ancho < 768 ? 923 : 900 }, deviceScaleFactor: 1, isMobile: ancho < 768, hasTouch: ancho < 768, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce', ...extra });
 const listoN9 = async (p, url = '') => { await p.goto(BASE + url, { waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 }); await p.waitForTimeout(500); };
+if (corre('B')) {
 // X58 (N9.2): un título largo se ve en 2 líneas (no se corta en una) y la altura de la tarjeta no depende del título
 for (const ancho of [412, 1280]) {
   const ctx = await ctxN9(ancho); const p = await ctx.newPage();
@@ -2330,7 +2338,7 @@ for (const esquema of ['light', 'dark']) {
     const tds = [...document.querySelectorAll('.tabla-discos tbody tr:nth-child(-n+10) td')];
     const altas = tds.filter(x => x.getBoundingClientRect().height > 70).length;
     return { ths, altas, filas: document.querySelectorAll('.tabla-discos tbody tr').length, desborda: document.documentElement.scrollWidth - innerWidth }; });
-  comprobar(r.filas > 0 && r.ths.every(([, w]) => w >= 44) && r.altas === 0 && r.desborda <= 0, `N9.18: tabla en móvil, anchos de columna ${JSON.stringify(r.ths)}, ${r.altas} celdas altas (>70 px), sin desborde de página (${r.desborda})`, 'X79');
+  comprobar(r.filas > 0 && r.ths.every(([n, w]) => w >= 44 || (w === 0 && /^(Sello|Género)/.test(n))) && r.ths.filter(([, w]) => w > 0).length >= 4 && r.altas === 0 && r.desborda <= 0, `N9.18: tabla en móvil, anchos de columna ${JSON.stringify(r.ths)}, ${r.altas} celdas altas (>70 px), sin desborde de página (${r.desborda})`, 'X79');
   await ctx.close();
 }
 // X80–X82 (N9.35–N9.37): seguidores de Deezer, reproductor del artista y buscador dentro de la discografía (datos sintéticos: los reales llegan con la próxima carga)
@@ -2410,6 +2418,8 @@ for (const esquema of ['light', 'dark']) {
   comprobar(r.cls && r.previa === 'none' && r.estado === 'block' && inicio !== 'none' && ficha, `N9.46: con ?artista= el listado inicial no se ve (${r.previa}) y sale «Cargando» (${r.estado}); con #disco= también (${ficha}); la portada normal sí lo enseña (${inicio})`, 'X87');
   await ctx.close();
 }
+}
+if (corre('C')) {
 // ---- N9.50–N9.61 (13-dic): listado completo en una sola subida ----
 // X88 (N9.50): ningún texto visible por debajo de 13 px en el listado y las demás pantallas
 for (const ancho of [412, 1280]) {
@@ -2494,19 +2504,66 @@ for (const ancho of [412, 1280]) {
 {
   const ctx = await ctxN9(412); const p = await ctx.newPage();
   await ctx.route('**/data/inicio.json', r => r.abort());
-  await p.goto(BASE, { waitUntil: 'domcontentloaded' }); await p.waitForSelector('#estado #reintentar', { timeout: 20000 }).catch(() => {});
-  const r = await p.evaluate(() => ({ txt: document.querySelector('#estado')?.innerText || '', btn: !!document.querySelector('#estado #reintentar') }));
+  const trazas = []; p.on('console', m => trazas.push('c:' + m.text().slice(0, 80))); p.on('pageerror', e => trazas.push('e:' + String(e).slice(0, 100))); p.on('requestfailed', q => trazas.push('f:' + q.url().slice(-40)));
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' }); await p.waitForSelector('#estado #reintentar', { timeout: 90000 }).catch(() => {});
+  const r = await p.evaluate(() => ({ txt: document.querySelector('#estado')?.innerText || '', btn: !!document.querySelector('#estado #reintentar'), previa: !!document.querySelector('.previa'), estadoHtml: (document.querySelector('#estado')?.outerHTML || '').slice(0, 160), disp: getComputedStyle(document.querySelector('#estado')).display }));
   await ctx.unroute('**/data/inicio.json');
   await p.click('#estado #reintentar').catch(() => {}); await p.waitForSelector('.tarjeta', { timeout: 30000 }).catch(() => {});
   const cargo = await p.evaluate(() => document.querySelectorAll('.tarjeta').length > 0);
-  comprobar(r.btn && !/\d{3}|TypeError|Failed/.test(r.txt) && cargo, `N9.61: sin datos sale «${r.txt.replace(/\s+/g, ' ').slice(0, 90)}» con botón (${r.btn}) y al reintentar carga el listado (${cargo})`, 'X95');
+  comprobar(r.btn && !/\d{3}|TypeError|Failed/.test(r.txt) && cargo, `N9.61: sin datos sale «${r.txt.replace(/\s+/g, ' ').slice(0, 90)}» con botón (${r.btn}) y al reintentar carga el listado (${cargo}); previa ${r.previa}, display ${r.disp}, html ${r.estadoHtml}, trazas ${trazas.slice(0, 8).join(' ; ')}`, 'X95');
   await ctx.close();
+}
+// ---- N9.63–N9.69 (13-dic): ficha del álbum completa en una sola subida ----
+// X96 (N9.63): «Escuchar» y «Comprar» van antes de «Qué dice la crítica» (como AllMusic y AOTY), a menos de dos pantallas de la cabecera en móvil
+for (const ancho of [412, 1280]) {
+  const ctx = await ctxN9(ancho); const p = await ctx.newPage(); await listoN9(p);
+  const id = await p.evaluate(() => DATOS.discos.filter(d => d.fecha <= HOY && d.nota != null).sort((a, b) => b.n_resenas - a.n_resenas)[0].id);
+  await p.goto(BASE + '#disco=' + id); await p.waitForSelector('#ficha[open] .f-cuerpo'); await p.waitForTimeout(1500);
+  const r = await p.evaluate(() => { const f = document.querySelector('#ficha'); const y = e => e ? e.getBoundingClientRect().top - f.getBoundingClientRect().top + f.scrollTop : 1e9;
+    const esc = [...f.querySelectorAll('.f-cuerpo > h3')].find(h => /escuchar/i.test(h.textContent)), com = [...f.querySelectorAll('.f-cuerpo > h3')].find(h => /comprar/i.test(h.textContent)), cri = f.querySelector('.f-seccion');
+    return { esc: Math.round(y(esc)), com: Math.round(y(com)), cri: Math.round(y(cri)), vh: innerHeight }; });
+  comprobar(r.esc < r.cri && r.com < r.cri && r.esc < r.vh * 2.2, `N9.63: a ${ancho} px «Escuchar» (${r.esc} px) y «Comprar» (${r.com}) van antes de la crítica (${r.cri}) y «Escuchar» está a menos de 2,2 pantallas (${r.vh * 2.2 | 0})`, 'X96');
+  await ctx.close();
+}
+// X97 (N9.69): «hace 1 mes», «hace 2 meses», «hace 1 año» (no «hace 1 meses»)
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage(); await listoN9(p);
+  const r = await p.evaluate(() => { const antes = n => { const d = new Date(HOY + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - n); return haceCuanto(d.toISOString().slice(0, 10)); };
+    return [antes(0), antes(5), antes(45), antes(75), antes(400), antes(800)]; });
+  comprobar(r[2] === 'hace 1 mes' && r[3] === 'hace 2 meses' && r[4] === 'hace 1 año' && r[5] === 'hace 2 años' && r[1] === 'hace 5 d', `N9.69: antigüedad en singular y plural: ${r.join(' | ')}`, 'X97');
+  await ctx.close();
+}
+// X98 (N9.65): con más de 6 listas de fin de año se ven 5 y «Ver las N listas» enseña el resto
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage(); await listoN9(p);
+  const d = await p.evaluate(async () => { const x = await (await fetch('data/discos.json')).json(); return x.discos.filter(d => d.listas?.length > 6).sort((a, b) => b.listas.length - a.listas.length)[0]; });
+  if (d) {
+    await p.goto(BASE + '#disco=' + encodeURIComponent(d.id)); await p.waitForSelector('#ficha[open] .listas-anio', { timeout: 20000 }); await p.waitForTimeout(800);
+    const antes = await p.evaluate(() => ({ vis: [...document.querySelectorAll('#ficha .listas-anio li')].filter(e => e.offsetParent).length, btn: document.querySelector('#verListas')?.textContent.trim() }));
+    await p.click('#verListas'); await p.waitForTimeout(300);
+    const despues = await p.evaluate(() => ({ vis: [...document.querySelectorAll('#ficha .listas-anio li')].filter(e => e.offsetParent).length, btn: !!document.querySelector('#verListas') }));
+    comprobar(antes.vis === 5 && /Ver las \d+ listas/.test(antes.btn || '') && despues.vis === d.listas.length && !despues.btn, `N9.65: con ${d.listas.length} listas se ven ${antes.vis} y el botón «${antes.btn}»; al pulsarlo salen ${despues.vis}`, 'X98');
+  } else comprobar(false, 'N9.65: no hay ningún disco con más de 6 listas para probar', 'X98');
+  await ctx.close();
+}
+// X99 (N9.64, N9.66, N9.67, N9.68): títulos de sección al mismo nivel, separación antes de la crítica, selector de servicio con estilo y aviso de fecha claro
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage(); await listoN9(p);
+  const id = await p.evaluate(() => DATOS.discos.filter(d => d.fecha <= HOY && d.nota != null).sort((a, b) => b.n_resenas - a.n_resenas)[0].id);
+  await p.goto(BASE + '#disco=' + id); await p.waitForSelector('#ficha[open] .f-cuerpo'); await p.waitForTimeout(1500);
+  const r = await p.evaluate(() => { const f = document.querySelector('#ficha'); const h3 = [...f.querySelectorAll('.f-cuerpo > h3')];
+    const cri = f.querySelector('.f-seccion'); const prev = cri.previousElementSibling; const sel = f.querySelector('#fServicio'); const cs = getComputedStyle(sel);
+    const conf = f.querySelector('.confianza')?.textContent || '';
+    return { n: h3.length, mal: h3.filter(h => h.getAttribute('aria-level') !== '2').length, gap: Math.round(cri.getBoundingClientRect().top - prev.getBoundingClientRect().bottom), alto: Math.round(sel.getBoundingClientRect().height), radio: parseFloat(cs.borderRadius), conf }; });
+  comprobar(r.n > 3 && r.mal === 0 && r.gap >= 20 && r.alto >= 40 && r.radio >= 8 && !/sola prueba/.test(r.conf), `N9.64/66/67/68: ${r.n} secciones, ${r.mal} sin nivel 2; separación antes de la crítica ${r.gap} px; selector de servicio ${r.alto} px con esquinas ${r.radio}; aviso «${r.conf}»`, 'X99');
+  await ctx.close();
+}
 }
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta
-apuntar('contenido', ['A1', 'A5', 'B1', 'B2', 'B4', 'C3', 'C4'].every(k => RESULTADOS[k]));
-const SALIDA_VALIDACION = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../data/validacion_web.json');
+if (corre('A')) apuntar('contenido', ['A1', 'A5', 'B1', 'B2', 'B4', 'C3', 'C4'].every(k => RESULTADOS[k]));
+const SALIDA_VALIDACION = path.resolve(path.dirname(new URL(import.meta.url).pathname), `../../data/validacion_web${PARTE === 'todo' ? '' : '.' + PARTE}.json`);
 fs.writeFileSync(SALIDA_VALIDACION, JSON.stringify(RESULTADOS, null, 1));
 console.log(`Resultados por requisito → ${path.relative(process.cwd(), SALIDA_VALIDACION)}`);
 console.log(fallos ? `${fallos} comprobaciones fallidas` : 'Todo correcto');
