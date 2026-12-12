@@ -120,3 +120,44 @@ def test_titular_mal_partido_se_une_al_disco_real():
     b = {"artista": "Robin Trower – One Moment In Time", "titulo": "Live In The USA", "fecha": "2026-01-27", "fuentes": [{"id": "b"}]}
     salida, n = unir_duplicados([a, b])
     assert len(salida) == 1 and n == 1 and salida[0]["artista"] == "Robin Trower"
+
+
+def test_portadas_de_revista_se_copian_y_se_reducen():
+    import datetime as dt
+    from io import BytesIO
+    from PIL import Image
+    from scraper.portadas import pendientes_ext, reducir, nombre_ext
+    u = "https://americana-uk.com/wp-content/uploads/x-3000px.jpg"
+    discos = [{"portada": u}, {"portada": "https://coverartarchive.org/release-group/" + "a" * 36 + "/front-250"},
+              {"portada": "https://x.com/y.jpg", "deezer": {"portada": "https://cdn/d.jpg"}}]
+    hoy = dt.date(2026, 12, 11)
+    assert pendientes_ext(discos, set(), {}, hoy, 60) == [u]
+    assert pendientes_ext(discos, {nombre_ext(u)}, {}, hoy, 60) == []
+    assert pendientes_ext(discos, set(), {nombre_ext(u): "2026-12-01"}, hoy, 60) == []
+    b = BytesIO(); Image.new("RGB", (3000, 3000), "red").save(b, "PNG")
+    assert max(Image.open(BytesIO(reducir(b.getvalue()))).size) == 500
+
+
+def test_cobertura_universo_cuenta_solo_albumes_alcanzables():
+    from scraper.validar import cobertura_universo_pct
+    from scraper.clasificar import Taxonomia
+    from scraper.config import cargar_yaml
+    from scraper.validar import _clave_titulo
+    from scraper.util import clave_nombre
+    tax = Taxonomia(cargar_yaml("data/taxonomia.yaml"))
+    u = [{"artista": "A", "titulo": "Uno", "etiquetas": ["punk", "rock"]},      # alcanzable, en la web
+         {"artista": "B", "titulo": "Dos", "etiquetas": ["punk", "rock"]},      # alcanzable, descartado
+         {"artista": "C", "titulo": "Tres", "etiquetas": ["punk", "rock"]},     # alcanzable, falta
+         {"artista": "D", "titulo": "Cuatro", "etiquetas": ["punk"]},           # una sola etiqueta: no cuenta
+         {"artista": "E", "titulo": "Cinco", "etiquetas": ["k-pop", "trap"]}]   # géneros ajenos: no cuenta
+    k = lambda a, t: (clave_nombre(a), _clave_titulo(t))
+    assert cobertura_universo_pct(u, tax, {k("A", "Uno")}, {k("B", "Dos")}) == (3, 1, 1)
+
+
+def test_titulos_casi_iguales_no_une_volumenes():
+    from scraper.validar import titulos_casi_iguales
+    d = [{"artista": "A", "titulo": "Pocketry, Vol. 3"}, {"artista": "A", "titulo": "Pocketry, Vol. 4"},
+         {"artista": "B", "titulo": "Cursum perficio"}, {"artista": "B", "titulo": "Cursom Perficio"},
+         {"artista": "C", "titulo": "Otra cosa"}, {"artista": "D", "titulo": "Cursum perficio"}]
+    p = titulos_casi_iguales(d)
+    assert len(p) == 1 and p[0][0]["artista"] == "B"

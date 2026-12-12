@@ -8,11 +8,12 @@ import datetime as dt
 import json
 import os
 import re
+import threading
 import urllib.parse
 from collections import Counter
 
 from .http import Bloqueado, Navegador, guardar_json
-from .util import normalizar, similitud
+from .util import dias_escalonados, normalizar, similitud
 
 API = "https://musicbrainz.org/ws/2/"
 
@@ -28,13 +29,18 @@ def _mismo_apellido_e_inicial(a: str, b: str) -> bool:
 
 
 class MusicBrainz:
-    def __init__(self, nav: Navegador, ruta_cache: str, umbral: float = 0.86, dias_reintento: int = 10):
+    def __init__(self, nav: Navegador, ruta_cache: str, umbral: float = 0.86, dias_reintento: int = 10,
+                 dispersion_dias: int = 0):
         self.dias_reintento = dias_reintento
+        self.dispersion_dias = dispersion_dias          # caducidad de «no encontrado» = dias_reintento + 0..dispersion (fija por disco)
         self.nav = nav
         self.ruta = ruta_cache
         self.umbral = umbral
         self.cache = {}
-        self.consultas = 0
+        self.consultas = 0          # peticiones que llegaron a la capa HTTP (con caché incluida)
+        self.llamadas_reales = 0    # las que salieron a la red (R10: contadores honestos)
+        self.desde_cache = 0        # las que se contestaron con la caché HTTP
+        self._candado = threading.Lock()
         self.bloqueado = None
         if os.path.exists(ruta_cache):
             with open(ruta_cache, encoding="utf-8") as f:
@@ -59,7 +65,12 @@ class MusicBrainz:
             return None
         except ConnectionError:
             return None
-        self.consultas += 1
+        with self._candado:
+            self.consultas += 1
+            if r.desde_cache:
+                self.desde_cache += 1
+            else:
+                self.llamadas_reales += 1
         if r.estado != 200:
             return None
         try:
@@ -75,7 +86,7 @@ class MusicBrainz:
         res = self.cache.get(k)
         if res is not None and "no_encontrado" in res:
             dias = (dt.date.today() - dt.date.fromisoformat(res["no_encontrado"])).days
-            if dias >= self.dias_reintento:
+            if dias >= dias_escalonados(self.dias_reintento, self.dispersion_dias, k):
                 res = None
         if res is None:
             res = self._buscar(artista, titulo)
@@ -204,3 +215,14 @@ def _servicio(url: str) -> str:
         if nombre in h:
             return nombre
     return h.replace("www.", "")
+
+
+def artistas_conocidos(cache: dict) -> dict[str, list[str]]:
+    """Nombre normalizado de artista → sus ids de MusicBrainz, sacados de los discos que SÍ se encontraron.
+    Solo vale el nombre que apunta a un único artista (con homónimos distintos no se adivina)."""
+    por_nombre: dict[str, set[tuple[str, ...]]] = {}
+    for k, v in cache.items():
+        if k.startswith("rg:") and v.get("rg") and v.get("artista") and v.get("artistas_id"):
+            por_nombre.setdefault(normalizar(v["artista"]), set()).add(tuple(v["artistas_id"]))
+    return {n: list(ids.pop()) for n, ids in por_nombre.items() if n and len(ids) == 1}
+

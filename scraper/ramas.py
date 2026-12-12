@@ -69,11 +69,12 @@ def sincronizar(raiz: str, patrones: list[str], base: str = "origin/main") -> di
     return {"ok": ok, "traidos": len(traer), "quitados": len(quitar), "commit": hay}
 
 
-def superponer(raiz: str, patrones: list[str], origen: str = "origin/datos") -> dict:
+def superponer(raiz: str, patrones: list[str], origen: str = "origin/datos", excluir: tuple[str, ...] = ()) -> dict:
     """En la copia de main que se va a publicar: los datos generados salen de `datos` (los de main, si hay, quedan
     sustituidos). No hace commit: solo prepara la carpeta que se publica."""
     en_origen = [r for r in (_git("ls-tree", "-r", "--name-only", origen, raiz=raiz) or "").split("\n") if r]
-    generados = [r for r in en_origen if es_generado(r, patrones)]
+    # `excluir`: prefijos que no hacen falta (en las pruebas, `data/cache/http/` son 127.000 de 147.000 ficheros y nadie los lee)
+    generados = [r for r in en_origen if es_generado(r, patrones) and not r.startswith(excluir)]
     ok = _pathspec(raiz, origen, generados, solo_carpeta=True)
     return {"ok": ok, "ficheros": len(generados), "index": _regiones_de_index(raiz, origen)}
 
@@ -124,7 +125,11 @@ def problemas_de_datos(rutas: list[str] | None) -> list[str]:
 
 def main() -> int:
     if len(sys.argv) > 1 and sys.argv[1] in ("sincronizar", "superponer"):
-        r = (sincronizar if sys.argv[1] == "sincronizar" else superponer)(RAIZ, patrones_generados())
+        if sys.argv[1] == "superponer":
+            excluir = tuple(a.split("=", 1)[1] for a in sys.argv[2:] if a.startswith("--excluir="))
+            r = superponer(RAIZ, patrones_generados(), excluir=excluir)
+        else:
+            r = sincronizar(RAIZ, patrones_generados())
         print(sys.argv[1], r)
         return 0 if r["ok"] else 1
     p = problemas_de_datos(ficheros_de_datos())

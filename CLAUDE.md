@@ -11,9 +11,8 @@ corta (límite de tokens, de sesión o semanal).
 | **Relevo de una página (si el contexto se corta)** | `docs/relevo.md` |
 | **Progreso: qué se está haciendo, último paso y el siguiente** | `docs/progreso.md` ← **empieza aquí** |
 | Estado para el usuario: % hecho, en marcha, qué falta y días (se escribe solo) | `docs/estado.md` (pasos en `data/plan_cierre.yaml`) |
-| Plan único (bloques V, W, A–G, con estado y validación) | `docs/plan.md` |
-| Requisitos de la web y de los procesos (IDs A–K, P) | `docs/requisitos-web.md` |
-| Requisitos de datos y fuentes (1–40) | `docs/requisitos.md` |
+| Plan, requisitos, arquitectura, web, fuentes | `docs/README.md` (7 documentos; no crear más: añadir sección a uno) |
+| Requisitos de la web y de los procesos (IDs A–K, P) y de datos y fuentes (1–40) | `docs/requisitos.md` |
 | Requisitos en formato que lee la validación automática | `data/requisitos.yaml` |
 | Validación automática (resultado de la última ejecución) | `docs/validacion.md`, `data/validacion.json` |
 | Estudio del estado del arte (repetible) | `docs/estado-del-arte/README.md`, `estudio/` |
@@ -57,6 +56,19 @@ corta (límite de tokens, de sesión o semanal).
    Si se agota el límite de 5 horas, la sesión no sigue sola: decirlo al usuario antes de que pase.
 
 10. **Las pruebas completas se ejecutan en GitHub, no en la sesión** (7-dic-2026, mensaje 172): `Pruebas` (python y navegador, en paralelo, unos 5 min) corre al subir la rama y la puerta de `publicar-rama.yml` protege `main`. En la sesión solo: `node --check`, una prueba rápida del cambio concreto (un bloque, no `web.mjs` entero) y `python -m scraper.tareas`/`validar` si hace falta. Nunca repetir la prueba completa en local ni esperarla; se sube y se mira el resultado en GitHub.
+
+11. **Apuntar no lanza pruebas** (13-dic-2026, mensaje 270): apuntar un mensaje en `data/peticiones.yaml`, una tarea en `data/tareas.yaml` o un texto en `docs/`
+    no gasta workflows: `pruebas.yml` ignora los envíos que solo tocan `docs/**`, `*.md` y esos dos ficheros (`paths-ignore`; lo comprueba
+    `tests/test_workflow.py`). Por eso: (a) apunta el mensaje y la tarea **antes de empezar** y súbelos con el primer cambio de código real, o
+    solos si no hay código (corre `python -m scraper.tareas` y `python -m scraper.auditoria` antes); (b) no hagas un commit por cada apunte ni por cada
+    paso pequeño: agrupa el trabajo de un mismo tema en **un solo commit** (el usuario lo pide: «no lo hagas a cachos»); (c) un envío que mezcla código y
+    documentos sí lanza pruebas. Para no olvidar nada entre sesiones: lo pendiente está en `data/tareas.yaml` (`python -m scraper.tareas --siguiente`),
+    lo pedido en `data/peticiones.yaml` y lo hecho en `docs/progreso.md`; una tarea solo pasa a `hecha` con Pruebas en verde **y** comprobada en la web
+    publicada (`python -m scraper.verificacion`).
+
+12. **Un documento por tema, no uno por petición** (13-dic-2026, mensaje 291): hay 7 documentos a mano (`docs/README.md`). Un análisis nuevo es una
+    sección de `web.md`, `arquitectura.md`, `requisitos.md` o `fuentes-y-generos.md`; nunca un fichero nuevo en `docs/`. Antes de analizar algo, leer la sección que ya existe
+    y corregirla en lugar de escribir otra (lo comprueba `tests/test_docs.py`).
 
 ## Reglas del usuario (obligatorias)
 

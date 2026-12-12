@@ -381,6 +381,62 @@ def ritmo_peticiones(c):
 
 
 @comprobacion
+def tamano_ficheros(c):
+    """N9.84/A12: ningún fichero de datos se acerca al aviso de GitHub (50 MiB; bloqueo a 100 MiB): aviso al 70 %, fallo al 95 %."""
+    u = {"limite_mib": 50, "aviso_pct": 70, "fallo_pct": 95, **(c.umb.get("tamano_ficheros") or {})}
+    limite = float(u["limite_mib"]) * 1024 * 1024
+    grandes = []
+    for base in ("data", "site/data", "docs"):
+        for dirpath, dirs, ficheros in os.walk(ruta(base)):
+            dirs[:] = [d for d in dirs if d not in ("cache", "node_modules", ".git")]      # las cachés no van a git
+            for f in ficheros:
+                p = os.path.join(dirpath, f)
+                try:
+                    grandes.append((os.path.getsize(p), os.path.relpath(p, RAIZ)))
+                except OSError:
+                    pass
+    grandes.sort(reverse=True)
+    if not grandes:
+        return R("sin_datos", None, "sin ficheros de datos que medir")
+    peor = grandes[0][0] / limite * 100
+    ej = [f"{n}: {t / 1024 / 1024:.1f} MiB ({t / limite * 100:.0f} % del aviso de GitHub)" for t, n in grandes[:5]
+          if t / limite * 100 >= float(u["aviso_pct"])]
+    estado = "fallo" if peor >= float(u["fallo_pct"]) else "aviso" if peor >= float(u["aviso_pct"]) else "ok"
+    return R(estado, round(peor, 1), f"el fichero más grande ocupa el {peor:.0f} % de {u['limite_mib']} MiB (aviso {u['aviso_pct']} %, fallo {u['fallo_pct']} %)", ej)
+
+
+@comprobacion
+def cache_fuera_de_git(c):
+    """N9.84/A1: las cachés de páginas y lecturas (127.000 ficheros) no están en git: viajan en la caché de Actions como un solo fichero."""
+    from .pipeline import rutas_fuera_de_git
+    fuera = rutas_fuera_de_git(c.config)
+    obligadas = {"data/cache/http", "data/cache/lecturas"}
+    if not obligadas <= set(fuera):
+        return R("fallo", fuera, "persistencia.fuera_de_git debe incluir cache_http y cache_lecturas")
+    try:
+        r = subprocess.run(["git", "ls-files", "--", *fuera], cwd=RAIZ, capture_output=True, text=True, timeout=120)
+    except (OSError, subprocess.SubprocessError):
+        return R("sin_datos", None, "git no disponible")
+    if r.returncode != 0:
+        return R("sin_datos", None, "no es un repositorio git")
+    n = len([x for x in r.stdout.split("\n") if x])
+    return R("ok" if n == 0 else "fallo", n, "ficheros de caché versionados en git (deben ser 0; el siguiente guardado de la carga los saca con `git rm --cached`)", r.stdout.split("\n")[:3] if n else [])
+
+
+@comprobacion
+def ejecucion_sin_parar(c):
+    """N9.84/A4: una carga parada por tiempo (estado `parcial`) o fallida se ve en la validación y no se deja caducar sin continuar."""
+    e = _leer(c.rutas.get("estado_pipeline", "data/estado_pipeline.json"), None)
+    if not e:
+        return R("sin_datos", None, "todavía no hay ninguna ejecución registrada")
+    malas = [f"{k}: {v.get('estado')}" for k, v in (e.get("fases") or {}).items() if v.get("estado") in ("fallida", "parcial", "en_curso")]
+    if e.get("terminada"):
+        return R("ok", "terminada", "la última ejecución terminó")
+    return R("aviso", "parcial" if e.get("parcial") else "a medias",
+             f"la ejecución del {str(e.get('inicio'))[:16]} sigue a medias ({e.get('motivo_parcial') or 'sin terminar'}); la diaria la continúa", malas)
+
+
+@comprobacion
 def robots_activo(c):
     return R("ok" if c.config["peticiones"].get("respetar_robots_txt", True) else "fallo")
 
@@ -481,6 +537,9 @@ def enlace_directo(c):
     if not pub:
         return R("sin_datos")
     minimos = c.umb.get("enlace_directo_min_pct") or {}
+    # 11-dic (N0.24): como las reseñas, se mide en los discos con alguna fuente editorial; los que solo traen los radares (33 %
+    # del total) casi no tienen enlaces directos (tidal 23,7 %, apple 31,5 %) y se vigilan con su propio tope (resenas_cobertura)
+    pub = [d for d in pub if not all(str(f.get("id", "")).startswith("radar") for f in d.get("fuentes", []))] or pub
     pct = {k: round(100 * sum(1 for d in pub if (d.get("enlaces") or {}).get(k)) / len(pub), 1) for k in minimos}
     bajos = [f"{k} {v} % (mínimo {minimos[k]} %)" for k, v in pct.items() if v < minimos[k]]
     return R("fallo" if bajos else "ok", " · ".join(f"{k} {v} %" for k, v in pct.items()), "enlace directo por servicio", bajos)
@@ -553,10 +612,21 @@ def resenas_cobertura(c):
     tres = sum(1 for d in pub if len(d.get("resenas", [])) >= 3)
     agreg = [d for d in pub if any(r.get("via") for r in d.get("resenas", []))]
     media = round(sum(len(d["resenas"]) for d in con) / len(con), 1) if con else 0
-    pct = round(100 * len(con) / len(pub), 1)
+    # 11-dic (N0.24): los discos que solo traen los radares (Deezer, MusicBrainz, ListenBrainz: universo completo, sin revista) casi
+    # nunca tienen reseña (14 de 4.308) y bajaban la cifra al 46 %. Se miden aparte: las reseñas se exigen a los discos con alguna
+    # fuente editorial y el peso de los «solo radar» tiene su propio tope.
+    solo_radar = [d for d in pub if all(str(f.get("id", "")).startswith("radar") for f in d.get("fuentes", []))]
+    ids_radar = {d["id"] for d in solo_radar}
+    edit = [d for d in pub if d["id"] not in ids_radar]
+    pct = round(100 * sum(1 for d in edit if d.get("resenas")) / len(edit), 1) if edit else 0
+    pct_radar = round(100 * len(solo_radar) / len(pub), 1)
     minimo = float(c.umb.get("resenas_min_pct", 50))
-    return R("ok" if pct >= minimo else "fallo", {"con_resena_pct": pct, "media_por_disco": media, "con_3_o_mas": tres,
-             "con_agregador_integrado": len(agreg)}, f"{len(con)} de {len(pub)} discos publicados con reseñas (mínimo {minimo} %)")
+    tope_radar = float(c.umb.get("solo_radar_max_pct", 40))
+    ok = pct >= minimo and pct_radar <= tope_radar
+    return R("ok" if ok else "fallo", {"con_resena_pct": pct, "solo_radar_pct": pct_radar, "media_por_disco": media, "con_3_o_mas": tres,
+             "con_agregador_integrado": len(agreg)},
+             f"{pct} % de los {len(edit)} discos con fuente editorial tienen reseña (mínimo {minimo} %); {len(solo_radar)} discos solo de radar "
+             f"= {pct_radar} % del total (máximo {tope_radar} %); {len(con)} de {len(pub)} con reseña en total")
 
 
 @comprobacion
@@ -1017,10 +1087,10 @@ def datos_al_dia(c):
 
 @comprobacion
 def doc_taxonomia(c):
-    """docs/taxonomia.md explica de dónde sale cada familia de géneros y las reglas (y nombra todas las familias)."""
-    texto = _leer("docs/taxonomia.md", "") or ""
+    """docs/fuentes-y-generos.md explica de dónde sale cada familia de géneros y las reglas (y nombra todas las familias)."""
+    texto = _leer("docs/fuentes-y-generos.md", "") or ""
     if not texto:
-        return R("fallo", None, "falta docs/taxonomia.md")
+        return R("fallo", None, "falta docs/fuentes-y-generos.md")
     faltan = [v["nombre"] for v in c.tax_datos["familias"].values() if v["nombre"] not in texto]
     return R("fallo" if faltan else "ok", len(c.tax_datos["familias"]) - len(faltan), "familias explicadas", faltan)
 
@@ -1420,6 +1490,76 @@ def main(args: list[str] | None = None) -> int:
             print(f"  {ICONO[r['estado']]} {i} {r['texto'][:80]}")
         return 0 if v["lista"] else 1
     return 1 if "--estricto" in args and t.get("fallo") else 0
+
+
+def cobertura_universo_pct(universo: list[dict], tax, en_web: set, descartados: set) -> tuple[int, int, int]:
+    """(total, en la web, descartados con motivo) de los álbumes del universo de MusicBrainz con 2 o más etiquetas y alguna
+    etiqueta de nuestros géneros (alias de la taxonomía que no sean géneros ajenos). Subconjunto elegido el 11-dic (N0.20):
+    los álbumes con una sola etiqueta o ninguna de las nuestras no se consideran alcanzables."""
+    from .util import normalizar
+    total = web = desc = 0
+    for x in universo:
+        et = x.get("etiquetas") or []
+        if len(et) < 2 or not any(normalizar(t) in tax.alias and normalizar(t) not in tax.ajenos for t in et):
+            continue
+        total += 1
+        k = (clave_nombre(x.get("artista")), _clave_titulo(x.get("titulo")))
+        if k in en_web:
+            web += 1
+        elif k in descartados:
+            desc += 1
+    return total, web, desc
+
+
+@comprobacion
+def cobertura_universo(c):
+    """N0.20: ¿qué parte de lo que MusicBrainz tiene de nuestros géneros (2025-26) está en la web o descartada con motivo?
+    Sin el volcado (data/universo_mb.json, workflow universo.yml) no hay medida."""
+    u = (_leer("data/universo_mb.json", {}) or {}).get("discos")
+    if not u:
+        return R("sin_datos", detalle="falta data/universo_mb.json")
+    k = lambda d: (clave_nombre(d.get("artista")), _clave_titulo(d.get("titulo")))
+    total, web, desc = cobertura_universo_pct(u, c.tax, {k(d) for d in c.discos}, {k(d) for d in c.descartados})
+    if not total:
+        return R("sin_datos")
+    pct_web, pct_total = round(100 * web / total, 1), round(100 * (web + desc) / total, 1)
+    minimo = float(c.umb.get("universo_min_pct", 40))
+    return R("ok" if pct_total >= minimo else "fallo", pct_total,
+             f"{total} álbumes de MusicBrainz con 2 o más etiquetas y alguna de las nuestras: {web} en la web ({pct_web} %), "
+             f"{desc} descartados con motivo; mínimo {minimo} % (web + descartados)")
+
+
+def titulos_casi_iguales(discos: list[dict], minimo: int = 88) -> list[tuple[dict, dict, int]]:
+    """Pares del mismo artista con títulos casi iguales (rapidfuzz ≥ `minimo`) y los mismos números o cifras romanas
+    («Vol. 3» ≠ «Vol. 4»). Medido el 12-dic (N0.21): 20 pares en 12.840 discos y unos 15 eran el mismo disco con una errata o un
+    sufijo «(Live)»; solo se avisa, no se unen solos (un «Vol. 3» y un «Vol. 4» no son duplicados)."""
+    import re
+    from collections import defaultdict
+    from rapidfuzz import fuzz
+    from .util import normalizar
+    por = defaultdict(list)
+    for d in discos:
+        por[normalizar(d["artista"])].append((d, normalizar(d["titulo"])))
+    cifras = lambda t: set(re.findall(r"\b(?:\d+|[ivxlc]+)\b", t))
+    out = []
+    for lista in por.values():
+        for i in range(len(lista)):
+            for j in range(i + 1, len(lista)):
+                (a, ta), (b, tb) = lista[i], lista[j]
+                if ta != tb and cifras(ta) == cifras(tb):
+                    r = fuzz.token_sort_ratio(ta, tb)
+                    if r >= minimo:
+                        out.append((a, b, round(r)))
+    return out
+
+
+@comprobacion
+def duplicados_parecidos(c):
+    """N0.21: discos del mismo artista con títulos casi iguales (errata, «(Live)», «No. 3»/«3»): posibles duplicados sin unir."""
+    pares = titulos_casi_iguales(c.discos, int(c.umb.get("duplicados_parecidos_min", 88)))
+    ejemplos = [f"{a['artista']}: «{a['titulo']}» ~ «{b['titulo']}» ({r})" for a, b, r in pares]
+    maximo = int(c.umb.get("duplicados_parecidos_max", 30))
+    return R("ok" if len(pares) <= maximo else "aviso", len(pares), f"{len(pares)} pares sospechosos (aviso a partir de {maximo})", ejemplos)
 
 
 if __name__ == "__main__":

@@ -34,6 +34,8 @@ class Taxonomia:
         self.alias: dict[str, set[str]] = defaultdict(set)
         self.genericas: dict[str, str] = {}
         self.ignorar = {normalizar(str(x)) for x in datos.get("ignorar", [])}
+        # 11-dic (N0.26): géneros de fuera de nuestro alcance (k-pop, edm, trap, hip hop, r&b…): si pesan mucho más que lo nuestro, el disco no entra
+        self.ajenos = {normalizar(str(x)) for x in self.reglas.get("generos_ajenos", [])}
         self.rx_ignorar = re.compile(datos["ignorar_regex"]) if datos.get("ignorar_regex") else None
         for fam, fd in datos["familias"].items():
             for g in fd.get("genericas", []):
@@ -144,6 +146,12 @@ def clasificar_disco(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter
             for m in set(tax.rx_texto.findall(normalizar(texto))):
                 for s in tax.alias[m]:
                     puntos[s] += tax.pesos["descripcion"]
+    # N0.26: un disco cuyas etiquetas son sobre todo de géneros ajenos (Stray Kids: k-pop, trap, pop rap… y un «electropop» que cae en
+    # synth-pop) no es nuestro por esa sola etiqueta. Se compara el peso de lo ajeno con el del mejor subgénero propio.
+    ajeno = sum(tax.pesos.get(o, 1) for e, o in etiquetas_de(d, tax) if normalizar(e) in tax.ajenos)
+    if puntos and ajeno >= max(int(tax.reglas.get("ajenos_min", 4)), float(tax.reglas.get("ajenos_ratio", 3)) * max(puntos.values())):
+        return {"subgeneros": [], "familias_genericas": sorted(familias_gen), "familias_suman": [], "puntos": dict(puntos),
+                "ajenos": ajeno}
     maxs = int(tax.reglas.get("max_subgeneros", 4))
     # Un subgénero secundario necesita al menos esta parte del apoyo del principal: una etiqueta suelta
     # de MusicBrainz ("classic rock" en un disco de black metal) no basta (reglas.apoyo_minimo_relativo).

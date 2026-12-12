@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import hashlib
 import os
 import sys
 import shutil
@@ -38,7 +39,7 @@ def trozo_ficha(id_: str) -> int:
 
 # Campos que solo usa la ficha: van en site/data/fichas/AAAA-MM-NN.json, no en el índice.
 CAMPOS_FICHA = ("confianza", "confianza_n", "portada_grande", "pistas", "idioma", "deezer_id", "dicen", "resenas", "fuentes", "enlaces", "etiquetas",
-                "canciones", "oyentes")
+                "canciones", "oyentes", "puesto_anio")
 
 
 ROLES_CON_FECHA_DE_LANZAMIENTO = ("listado", "sello")    # una reseña o una noticia dan la fecha en que se publicó, no la del disco
@@ -128,6 +129,10 @@ def _portadas(url: str | None, deezer: dict | None) -> tuple[str | None, str | N
     m = re.match(r"(https://f\d\.bcbits\.com/img/[a-z]?\d+)_\d+\.(jpg|png)", url)
     if m:  # Bandcamp: _2 = 350 px, _16 = 700 px
         return f"{m.group(1)}_2.{m.group(2)}", f"{m.group(1)}_16.{m.group(2)}"
+    if url.startswith("http") and not re.match(r"https://(is\d-ssl\.mzstatic\.com|cdn-images\.dzcdn\.net)/", url):
+        n = hashlib.sha1(url.encode()).hexdigest()[:16]                       # portada de revista copiada (scraper/portadas.py)
+        if os.path.exists(ruta(f"site/img/ext/{n}.jpg")):
+            return f"img/ext/{n}.jpg", f"img/ext/{n}.jpg"
     return url, url
 
 
@@ -210,6 +215,8 @@ def main():
     popularidad = json.load(open(p_pop, encoding="utf-8")) if os.path.exists(p_pop) else {}
     p_fama = ruta(config["rutas"].get("fama_artistas", "data/fama_artistas.json"))
     fama_art = json.load(open(p_fama, encoding="utf-8")) if os.path.exists(p_fama) else {}
+    p_par = ruta(config["rutas"].get("parecidos_artistas", "data/parecidos_artistas.json"))
+    parecidos = json.load(open(p_par, encoding="utf-8")) if os.path.exists(p_par) else {}     # N9.31
     senales = {}            # señales de fama de cada disco (se convierten en la fama 0–100 al final)
     principal = lambda d: (d.get("mbid_artistas") or [None])[0]
     salida = []
@@ -281,12 +288,14 @@ def main():
             c = cita(d, int(cfg_web.get("cita_max", 200)))
             if c:
                 d["cita"] = c
+    puestos_del_anio(salida, int(((cfg_web.get("ranking_max") or {}).get("anio")) or 100))
+    medios = medios_filtro(discos, salida, cfg_fuentes, int((cfg_web.get("filtro_medios") or {}).get("minimo_discos", 200)))     # N9.62
     for d in salida:
         det = {k: d[k] for k in CAMPOS_FICHA if d.get(k) not in (None, [], {})}
         fichas.setdefault(f'{d["fecha"][:7]}-{trozo_ficha(d["id"]):02d}', {})[d["id"]] = det
         # los puntos (interes) no van en el índice: la web los calcula con la fama y los cortes de cada nivel
         indice.append(compactar({**{k: v for k, v in d.items() if k not in CAMPOS_FICHA and k != "interes"}, "n_resenas": len(d["resenas"])}))
-    _paginas_artista(base, discos, salida, artistas)
+    _paginas_artista(base, discos, salida, artistas, parecidos, fama_art)
     dir_fichas = os.path.join(base, "data/fichas")
     if os.path.isdir(dir_fichas):
         shutil.rmtree(dir_fichas)
@@ -317,7 +326,8 @@ def main():
                    "ponderacion": {"media": round(media_global, 2), "peso": peso_prior},
                    "imprescindible": cfg_web.get("imprescindible") or {"nota": 8.0, "resenas": 3},
                    "under_radar": cfg_web.get("under_radar") or {"resenas": 2, "fama_max": 31, "max": 8},
-                   "ranking_max": cfg_web.get("ranking_max") or {"anio": 100, "mes": 50, "semana": 20},
+                   **({"medios": medios} if medios else {}),
+                   "ranking_max": cfg_web.get("ranking_max") or {"anio": 100, "mes": 50, "semana": 20}, "puesto_en_detalle": True,
                    "resenas_visibles": int(cfg_web.get("resenas_visibles", 6)),
                    "fama_cortes": cortes_fama(famas, niveles),
                    "discos": indice}, f,
@@ -362,9 +372,11 @@ DEFECTOS_INDICE = {"fecha_exacta": True, "destacado": False, "tipo": "álbum", "
                    "portada_alt": None, "cita": None, "sello": None, "pais": None}
 
 
-def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas: dict) -> None:
+def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas: dict, parecidos: dict | None = None, fama_art: dict | None = None) -> None:
     """D1–D3 (W7): site/data/artistas/<clave>.json con el origen y la discografía de cada artista. Varios artistas
     con el mismo nombre (homónimos) van por separado, cada uno con sus discos (por su identificador de MusicBrainz)."""
+    parecidos = parecidos or {}
+    fama_art = fama_art or {}
     carpeta = os.path.join(base, "data/artistas")
     if os.path.isdir(carpeta):
         shutil.rmtree(carpeta)
@@ -382,9 +394,59 @@ def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas
                                          "discografia": [{**x, **({"id": nuestros[x["rg"]]} if x.get("rg") in nuestros else {})}
                                                          for x in artistas[m].get("discografia") or []]})
         a["discos"].append(d["id"])
+        # N9.35: artista y seguidores en Deezer (datos de fama_artistas.json, sin peticiones nuevas)
+        dz = (fama_art.get("dz_disco") or {}).get(str((d.get("deezer") or {}).get("id")))
+        fans = ((fama_art.get("dz") or {}).get(str(dz)) or {}).get("fans") or 0
+        if dz and fans >= (a.get("dz") or {}).get("fans", 0):
+            a["dz"] = {"id": dz, "fans": fans}
+    clave_de = {m: k for k, g in grupos.items() for m in g["artistas"]}
     for k, g in grupos.items():
+        # N9.31: solo los parecidos que también están en la web (así cada uno se puede abrir)
+        par = []
+        for m in g["artistas"]:
+            for x in (parecidos.get(m) or {}).get("p", []):
+                kk = clave_de.get(x["m"])
+                if kk and kk != k and all(y["k"] != kk for y in par):
+                    par.append({"k": kk, "n": grupos[kk]["nombre"]})
         with open(os.path.join(carpeta, f"{k}.json"), "w", encoding="utf-8") as f:
-            json.dump({"nombre": g["nombre"], "artistas": list(g["artistas"].values())}, f, ensure_ascii=False, separators=(",", ":"))
+            json.dump({"nombre": g["nombre"], "artistas": list(g["artistas"].values()), **({"parecidos": par[:6]} if par else {})},
+                      f, ensure_ascii=False, separators=(",", ":"))
+
+
+def medios_filtro(discos: list[dict], salida: list[dict], cfg_fuentes: dict, minimo: int) -> list[dict]:
+    """N9.62: los medios que reseñaron al menos `minimo` discos (data/config.yaml → web.filtro_medios.minimo_discos) para el filtro «Reseñado por».
+    Devuelve [{"id", "n", "d"}] (más discos primero) y pone en cada disco de `salida` «medios»: los números de esa lista, que van en el índice."""
+    por_medio: dict[str, set] = {}
+    for d in discos:
+        for r in d.get("resenas", []):
+            if r.get("fuente"):
+                por_medio.setdefault(r["fuente"], set()).add(d["id"])
+    elegidos = sorted((m for m, ids in por_medio.items() if len(ids) >= minimo), key=lambda m: (-len(por_medio[m]), m))
+    nombres = {}
+    for d in discos:
+        for r in d.get("resenas", []):
+            if r.get("fuente") in elegidos and r["fuente"] not in nombres:
+                nombres[r["fuente"]] = nombre_publico(r["nombre"], cfg_fuentes.get(r["fuente"]))
+    posicion = {m: i for i, m in enumerate(elegidos)}
+    por_id = {d["id"]: sorted(posicion[r["fuente"]] for r in d.get("resenas", []) if r.get("fuente") in posicion) for d in discos}
+    for x in salida:
+        if por_id.get(x["id"]):
+            x["medios"] = sorted(set(por_id[x["id"]]))
+    return [{"id": m, "n": nombres[m], "d": len(por_medio[m])} for m in elegidos]
+
+
+def puestos_del_anio(discos: list[dict], maximo: int) -> None:
+    """«n.º X de AAAA» de cada disco (N9.80): puesto por puntos y, a igual puntuación, el más reciente primero; solo los `maximo`
+    primeros de cada año. Va en el detalle del disco: así la ficha no baja el archivo del año entero (722 KB) para calcularlo.
+    Debe coincidir con puestoAnio() de site/app.js (que lo calcula con el año cargado si el detalle no lo trae)."""
+    por_anio: dict[str, list[dict]] = {}
+    for d in discos:
+        por_anio.setdefault(d["fecha"][:4], []).append(d)
+    for ds in por_anio.values():
+        orden = sorted(sorted(ds, key=lambda x: x["fecha"], reverse=True), key=lambda x: -(x.get("puntos") or 0))
+        for i, x in enumerate(orden[:maximo]):
+            if (x.get("puntos") or 0) > 0:
+                x["puesto_anio"] = i + 1
 
 
 def compactar_portada(url: str | None) -> str | None:
@@ -584,7 +646,10 @@ def puntuacion(notas: list[float], n_listas: int, n_resenas: int, n_fuentes: int
     """Puntos para "lo mejor del año": nota media ponderada (bayesiana) + listas de fin de año
     + reseñas y fuentes (con tope) + destacado."""
     ponderada = (sum(notas) + peso_prior * media_global) / (len(notas) + peso_prior) if notas else 0
-    return round(ponderada + 1.5 * n_listas + 0.3 * min(n_resenas, 5) + 0.2 * min(n_fuentes, 5) + (1 if destacado else 0), 2)
+    # 11-dic: con una sola nota (o ninguna) las reseñas sin nota suman como mucho 2: «The Rub» (1 nota y 4 reseñas) pasaba por delante
+    # de «O My Beloved» (11 notas de nota parecida) y rompía la prueba F5
+    tope_resenas = 5 if len(notas) >= 2 else 2
+    return round(ponderada + 1.5 * n_listas + 0.3 * min(n_resenas, tope_resenas) + 0.2 * min(n_fuentes, 5) + (1 if destacado else 0), 2)
 
 
 # Anchos en pantalla de la portada de una tarjeta (la rejilla de styles.css: 2, 3 o 4 columnas y, desde 900 px, de

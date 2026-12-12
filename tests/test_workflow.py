@@ -11,13 +11,66 @@ def test_la_recogida_se_para_sola_antes_del_limite_del_trabajo():
     txt = open(os.path.join(RAIZ, ".github/workflows/semanal.yml"), encoding="utf-8").read()
     wf = yaml.safe_load(txt)
     limite_trabajo = wf["jobs"]["datos"]["timeout-minutes"]
-    m = re.search(r"timeout -s TERM (\d+)m", txt)
+    m = re.search(r"timeout (?:--preserve-status )?-s TERM (\d+)m", txt)
     assert m, "el paso de la recogida debe usar timeout"
     assert int(m.group(1)) < limite_trabajo - 10
     assert "-eq 124" in txt                      # el paro a propósito no es un fallo
     # y la memoria de páginas se guarda siempre, también si algo falla
     guardar = [p for p in wf["jobs"]["datos"]["steps"] if str(p.get("uses", "")).startswith("actions/cache/save")]
-    assert guardar and guardar[0].get("if") == "always()"
+    assert guardar and str(guardar[0].get("if")).startswith("always()")
+
+
+def _pasos():
+    return _wf("semanal.yml")["jobs"]["datos"]["steps"]
+
+
+def test_la_parada_por_tiempo_no_es_un_exito_silencioso():
+    """N9.84/A4: el paso distingue 0 (ok), 75/124/143 (parcial, con aviso y resumen visibles) y otro (fallo, el paso falla)."""
+    paso = next(p for p in _pasos() if p.get("id") == "fases")
+    run = paso["run"]
+    assert "--preserve-status" in run and "-eq 75" in run and "-eq 124" in run
+    assert "::warning title=Carga PARCIAL" in run and "GITHUB_STEP_SUMMARY" in run
+    assert "resultado=ok" in run and "resultado=parcial" in run and "resultado=fallo" in run
+    assert re.search(r"resultado=fallo.*\n\s*exit \$c", run), "un fallo de verdad hace fallar el paso"
+    resumen = next(p for p in _pasos() if str(p.get("name", "")).startswith("Resumen"))["run"]
+    assert "PARCIAL" in resumen
+
+
+def test_la_validacion_tras_la_parada_sube_y_si_no_puede_falla_a_la_vista():
+    """D.0.3: tras una parada a los 320 min quedan ficheros sin guardar; `git pull --rebase` sin autostash fallaba 3 veces y todo salía en verde."""
+    val = next(p for p in _pasos() if str(p.get("name", "")).startswith("Validación automática"))
+    assert "--autostash" in val["run"] and "exit 1" in val["run"] and "::error" in val["run"]
+    assert "steps.fases.outputs.resultado" in val["if"] and "'parcial'" in val["if"], "se valida tras terminar o parar a propósito, no tras un fallo temprano"
+
+
+def test_la_cache_de_actions_es_un_solo_fichero_y_se_comprueba_que_se_guardo():
+    """N9.84/A1: con 127.000 ficheros `actions/cache/save` reventaba («Maximum call stack size exceeded») y salía en verde."""
+    pasos = _pasos()
+    for p in pasos:
+        if str(p.get("uses", "")).startswith(("actions/cache/save", "actions/cache/restore")):
+            ruta = str(p["with"]["path"])
+            assert ruta.strip().endswith(".tar.zst") and "\n" not in ruta.strip(), "una sola ruta: el fichero comprimido, no carpetas con miles de ficheros"
+    texto = open(os.path.join(RAIZ, ".github/workflows/semanal.yml"), encoding="utf-8").read()
+    assert "tar -I 'zstd -T0 -3' -cf" in texto and "tar -I zstd -xf" in texto
+    ultimo = pasos[-1]
+    assert "Comprobar que la caché se guardó" in ultimo["name"] and "actions/caches?key=" in ultimo["run"] and "exit 1" in ultimo["run"]
+    assert pasos.index(ultimo) > next(i for i, p in enumerate(pasos) if str(p.get("uses", "")).startswith("actions/cache/save"))
+
+
+def test_publicar_regenera_la_web_entera_sin_esperar_a_la_carga():
+    """N9.84/A19: scraper.web completo (7,5 s) en publicar.yml, que tiene su propia cola; antes solo la previa."""
+    txt = open(os.path.join(RAIZ, ".github/workflows/publicar.yml"), encoding="utf-8").read()
+    sin_comentarios = "\n".join(l.split("#")[0] for l in txt.splitlines())
+    assert re.search(r"python -m scraper\.web\s*$", sin_comentarios, re.M) and "--previa" not in sin_comentarios
+    assert txt.index("scraper.ramas superponer") < txt.index("python -m scraper.web") < txt.index("upload-pages-artifact")
+
+
+def test_aviso_no_interpola_el_evento_dentro_de_la_orden_y_dice_si_es_parcial():
+    """N9.84/A14+A16."""
+    txt = open(os.path.join(RAIZ, ".github/workflows/aviso.yml"), encoding="utf-8").read()
+    run = "\n".join(p["run"] for p in _wf("aviso.yml")["jobs"]["avisar"]["steps"] if "run" in p)
+    assert "${{" not in run, "los valores del evento van por env:, no dentro del script"
+    assert "CARGA PARCIAL" in txt and "Pasos que fallaron" in txt
 
 
 # ---- N1.4–N1.6 (7-dic-2026): publicar la web no espera a las cargas de datos ----
@@ -78,6 +131,26 @@ def test_las_pruebas_ponen_encima_los_datos_de_datos_antes_de_probar():
     """N1.3/N1.8: el código no guarda datos generados, así que cada sitio que prueba los trae de la rama `datos`."""
     for wf in ("pruebas.yml", "publicar-rama.yml"):
         txt = open(os.path.join(RAIZ, ".github/workflows", wf), encoding="utf-8").read()
-        assert "scraper.ramas superponer" in txt and "git fetch -q origin datos" in txt, wf
+        assert "scraper.ramas superponer" in txt and re.search(r"git fetch -q( --depth=1)? origin datos", txt), wf
     pr = open(os.path.join(RAIZ, ".github/workflows/pruebas.yml"), encoding="utf-8").read()
     assert "branches-ignore: [datos]" in pr, "las cargas suben fase a fase a `datos`: no se prueban"
+
+
+def test_apuntar_peticiones_o_tareas_no_lanza_las_pruebas():
+    """13-dic: un envío que solo toca documentación, peticiones o tareas no gasta pruebas; si lleva código, sí corren."""
+    wf = yaml.safe_load(open(os.path.join(RAIZ, ".github/workflows/pruebas.yml"), encoding="utf-8").read())
+    ign = wf[True]["push"]["paths-ignore"]          # `on:` lo lee YAML como True
+    assert {"docs/**", "data/peticiones.yaml", "data/tareas.yaml"} <= set(ign)
+    assert not any(x.startswith(("scraper", "site", "tests", ".github")) for x in ign), "el código nunca se ignora"
+
+
+def test_ningun_setup_python_con_cache_pip_sin_cache_dependency_path():
+    """N9.84/A17: sin `cache-dependency-path` el glob recorre todo el repositorio y revienta con «Maximum call stack size exceeded»
+    (#94 y #95 fallaron enteras en 1 s). Si alguien lo reintroduce, esta prueba falla en `Pruebas`."""
+    for nombre in sorted(os.listdir(os.path.join(RAIZ, ".github/workflows"))):
+        if not nombre.endswith(".yml"):
+            continue
+        for job in (_wf(nombre).get("jobs") or {}).values():
+            for paso in job.get("steps") or []:
+                if str(paso.get("uses", "")).startswith("actions/setup-python") and (paso.get("with") or {}).get("cache"):
+                    assert (paso["with"]).get("cache-dependency-path"), f"{nombre}: setup-python con cache sin cache-dependency-path"

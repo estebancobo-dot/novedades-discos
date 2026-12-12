@@ -138,6 +138,20 @@ fuentes:
   paginacion: {plantilla: "https://www.whiskeyriff.com/feed/?paged={n}", desde: 2, hasta: 400}
   patrones: *noticias
 
+- id: popmatters
+  nombre: PopMatters – reseñas de discos
+  web: https://www.popmatters.com
+  activa: true                  # 11-dic (N0.27): robots.txt permite el feed; ≈200 entradas, 80 de «Music Reviews» en 2 meses
+  familia: todas
+  rol: resena
+  lector: rss
+  urls: [https://www.popmatters.com/feed]
+  paginacion: {plantilla: "https://www.popmatters.com/feed?paged={n}", desde: 2, hasta: 40}
+  categorias_requeridas: ["Music Reviews"]
+  excluir: '(?i)\bbest\b|\branking|\btop \d+|festival|live review|tour|\bEP\b'
+  patrones:
+    - '^(?P<mencion>.+)$'
+
 - id: americanauk
   nombre: Americana UK
   web: https://americana-uk.com
@@ -255,7 +269,7 @@ fuentes:
   texto: {enlaces: true}
   excluir: '(?i)reissue|remaster|anniversary|\b(?:box|vol(?:ume)?\.?)\s*\d|garcialive|dave.s picks|live at|in concert'
   patrones:
-    - '⟦(?P<url>https://glidemagazine\.com/\d+/[^⟧]+-album-review/)⟧(?P<mencion>[^\n⟦]+?)\s*\(ALBUM REVIEW\)\n(?P<fecha>{{MES}} \d{1,2}, \d{4})$'
+    - '⟦(?P<url>https://glidemagazine\.com/\d+/[^⟧]+-album-review/)⟧(?P<mencion>[^\n⟦]+?)\s*\(ALBUM REVIEW\)\n(?P<fecha>(?:{{MES}} \d{1,2}, \d{4}|\d{1,2} {{MES}} \d{4}))$'
 
 - id: americanahighways
   nombre: Americana Highways
@@ -1070,7 +1084,7 @@ fuentes:
   patrones:
     - '⟦(?P<url>https://www\.yearendlists\.com/(?P<anio>20\d\d)/[^⟧]+)⟧\n##\n\*\*(?P<artista>[^*\n]+)\*\*\n(?P<titulo>[^\n⟦]+)'
   detalle:
-    max: 400
+    max: 1100            # 11-dic: con 400 las listas de 2019-2022 (~100 cada año) agotaban el tope y 2023 y 2024 se quedaban con 2 listas
     heredar_nombre: true
     texto: {enlaces: true}
     patrones:

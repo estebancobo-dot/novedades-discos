@@ -1,0 +1,170 @@
+{
+ "movil_medio": {
+  "carga_en_frio": {
+   "ms": 2392,
+   "fcp": 904,
+   "lcp": 2656,
+   "tareas_largas_ms": 170,
+   "cls": 0.075,
+   "peticiones": 13,
+   "kb": 1505
+  },
+  "primer_scroll": {
+   "ms": 2515,
+   "fcp": 904,
+   "lcp": 2656,
+   "tareas_largas_ms": 237,
+   "cls": 0.075,
+   "peticiones": 15,
+   "kb": 423
+  },
+  "abrir_ficha": {
+   "ms": 385,
+   "fcp": 904,
+   "lcp": 2656,
+   "tareas_largas_ms": 398,
+   "cls": 0.075,
+   "peticiones": 3,
+   "kb": 85
+  },
+  "abrir_artista": {
+   "ms": 2641,
+   "fcp": 904,
+   "lcp": 2656,
+   "tareas_largas_ms": 461,
+   "cls": 0.075,
+   "peticiones": 8,
+   "kb": 66
+  },
+  "recarga_en_caliente": {
+   "ms": 428,
+   "fcp": 208,
+   "lcp": 452,
+   "tareas_largas_ms": 47,
+   "cls": 0,
+   "peticiones": 13,
+   "kb": 0
+  },
+  "cambiar_filtro": {
+   "ms": 1796,
+   "fcp": 208,
+   "lcp": 452,
+   "tareas_largas_ms": 148,
+   "cls": 0,
+   "peticiones": 2,
+   "kb": 0
+  }
+ },
+ "movil_lento": {
+  "carga_en_frio": {
+   "ms": 6114,
+   "fcp": 936,
+   "lcp": 7292,
+   "tareas_largas_ms": 244,
+   "cls": 0.075,
+   "peticiones": 10,
+   "kb": 617
+  },
+  "primer_scroll": {
+   "ms": 2528,
+   "fcp": 936,
+   "lcp": 7292,
+   "tareas_largas_ms": 412,
+   "cls": 0.075,
+   "peticiones": 23,
+   "kb": 532
+  },
+  "abrir_ficha": {
+   "ms": 466,
+   "fcp": 936,
+   "lcp": 7292,
+   "tareas_largas_ms": 631,
+   "cls": 0.075,
+   "peticiones": 5,
+   "kb": 932
+  },
+  "abrir_artista": {
+   "ms": 2688,
+   "fcp": 936,
+   "lcp": 7292,
+   "tareas_largas_ms": 808,
+   "cls": 0.075,
+   "peticiones": 7,
+   "kb": 55
+  },
+  "recarga_en_caliente": {
+   "ms": 617,
+   "fcp": 188,
+   "lcp": 768,
+   "tareas_largas_ms": 139,
+   "cls": 0,
+   "peticiones": 19,
+   "kb": 0
+  },
+  "cambiar_filtro": {
+   "ms": 1884,
+   "fcp": 188,
+   "lcp": 768,
+   "tareas_largas_ms": 332,
+   "cls": 0,
+   "peticiones": 2,
+   "kb": 0
+  }
+ },
+ "escritorio": {
+  "carga_en_frio": {
+   "ms": 203,
+   "fcp": 100,
+   "lcp": 272,
+   "tareas_largas_ms": 0,
+   "cls": 0.037,
+   "peticiones": 32,
+   "kb": 2050
+  },
+  "primer_scroll": {
+   "ms": 2517,
+   "fcp": 100,
+   "lcp": 272,
+   "tareas_largas_ms": 0,
+   "cls": 0.037,
+   "peticiones": 38,
+   "kb": 702
+  },
+  "abrir_ficha": {
+   "ms": 105,
+   "fcp": 100,
+   "lcp": 272,
+   "tareas_largas_ms": 0,
+   "cls": 0.037,
+   "peticiones": 7,
+   "kb": 96
+  },
+  "abrir_artista": {
+   "ms": 2532,
+   "fcp": 100,
+   "lcp": 272,
+   "tareas_largas_ms": 0,
+   "cls": 0.037,
+   "peticiones": 7,
+   "kb": 55
+  },
+  "recarga_en_caliente": {
+   "ms": 148,
+   "fcp": 72,
+   "lcp": 180,
+   "tareas_largas_ms": 0,
+   "cls": 0.038,
+   "peticiones": 32,
+   "kb": 0
+  },
+  "cambiar_filtro": {
+   "ms": 1560,
+   "fcp": 72,
+   "lcp": 180,
+   "tareas_largas_ms": 0,
+   "cls": 0.038,
+   "peticiones": 2,
+   "kb": 0
+  }
+ }
+}

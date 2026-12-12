@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="styles.css">
 <!-- X15: si el idioma de quien entra no es el de los textos escritos en esta página (es), se ocultan la cabecera y la barra
      hasta tener sus textos en su idioma (app.js quita la clase en aplicarTextos): así no se ve español y luego inglés -->
+<script>/* N9.46: si la dirección ya apunta a una ficha, un artista o un filtro, no se enseña el listado inicial precargado mientras llegan los datos */(function(){var q=new URLSearchParams(location.search);q.delete("lang");if(String(q).length||/disco=/.test(location.hash))document.documentElement.classList.add("sin-previa")})()</script>
 <script>(function(){try{var d=document.documentElement,L=(d.dataset.idiomas||"es").split(/\s+/),p=new URLSearchParams(location.search).get("lang"),g=null,l=null;try{g=JSON.parse(localStorage.getItem("nd:idioma"))}catch(e){}if(L.indexOf(p)>=0)l=p;else if(L.indexOf(g)>=0)l=g;else{var n=navigator.languages||[navigator.language||""];for(var i=0;i<n.length&&!l;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(L.indexOf(c)>=0)l=c}}if(!l)l=L.indexOf(d.dataset.defecto)>=0?d.dataset.defecto:L[0];if(l!==L[0]){d.classList.add("espera-idioma");setTimeout(function(){d.classList.remove("espera-idioma")},2500)}}catch(e){}})()</script>
 </head>
 <body>
@@ -43,14 +44,16 @@
   <!-- W9: en el artista (y otras páginas), una barra con «←» y el título en lugar de familias y fechas -->
   <div class="pagina-barra" id="paginaBarra" hidden>
     <button class="volver" id="volver" aria-label="Atrás" data-i18n-attr="aria-label=nav.atras"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <h2 class="pagina-titulo" id="tituloPagina"></h2>
+    <p class="pagina-titulo" id="tituloPagina" aria-hidden="true"></p>
   </div>
   <nav class="familias" id="familias" role="tablist" aria-label="Familia de géneros" data-i18n-attr="aria-label=cab.familias"></nav>
   <div class="rapidos" id="rapidos" role="group" aria-label="Fechas" data-i18n-attr="aria-label=panel.fechas"></div>
   <div class="activos" id="activos" role="group" aria-label="Filtros activos" data-i18n-attr="aria-label=filtros.activos" hidden></div>
 </header>
+<script>/* N9.12: en pantallas anchas los destinos van en la fila de la cabecera desde el primer pintado (app.js lo mantiene al cambiar el ancho) */if(matchMedia("(min-width:900px)").matches)document.querySelector(".cab-fila .marca").after(document.getElementById("secciones"))</script>
 
-<main id="contenido" aria-live="polite">
+<p id="vivo" class="solo-lectores" role="status" aria-live="polite" aria-atomic="true"></p>
+<main id="contenido">
   <p class="estado" id="estado" data-i18n="estado.cargando">Cargando discos…</p>
   <!-- previa:inicio --><section class="semana previa" aria-hidden="true"><h2><span>&nbsp;</span></h2><p class="sub-semana">&nbsp;</p><div class="rejilla"><button class="tarjeta" data-id="bryan-adams-great-big-holiday-jam-26" tabindex="-1"><div class="t-img"><div class="portada"><div class="vacia" aria-hidden="true"></div><img src="https://cdn-images.dzcdn.net/images/cover/1c2ebbceed45bb4f191b9603519ba0a3/250x250-000000-80-0-0.jpg" srcset="https://cdn-images.dzcdn.net/images/cover/1c2ebbceed45bb4f191b9603519ba0a3/250x250-000000-80-0-0.jpg 250w, https://cdn-images.dzcdn.net/images/cover/1c2ebbceed45bb4f191b9603519ba0a3/350x350-000000-80-0-0.jpg 350w, https://cdn-images.dzcdn.net/images/cover/1c2ebbceed45bb4f191b9603519ba0a3/500x500-000000-80-0-0.jpg 500w" sizes="(min-width: 900px) 240px, (min-width: 820px) 23vw, (min-width: 560px) 31vw, 46vw" alt="" loading="eager" fetchpriority="high" decoding="async" data-previa="1"></div></div><div class="t-texto"><div class="t-titulo">A Great Big Holiday Jam '26</div><div class="t-artista">Bryan Adams</div><div class="t-meta">&nbsp;</div></div></button><button class="tarjeta" data-id="bill-baker-such-etc-and-what" tabindex="-1"><div class="t-img"><div class="portada"><div class="vacia" aria-hidden="true"></div><img src="https://cdn-images.dzcdn.net/images/cover/7978ea1aa3b77b0ccf9454457b592447/250x250-000000-80-0-0.jpg" srcset="https://cdn-images.dzcdn.net/images/cover/7978ea1aa3b77b0ccf9454457b592447/250x250-000000-80-0-0.jpg 250w, https://cdn-images.dzcdn.net/images/cover/7978ea1aa3b77b0ccf9454457b592447/350x350-000000-80-0-0.jpg 350w, https://cdn-images.dzcdn.net/images/cover/7978ea1aa3b77b0ccf9454457b592447/500x500-000000-80-0-0.jpg 500w" sizes="(min-width: 900px) 240px, (min-width: 820px) 23vw, (min-width: 560px) 31vw, 46vw" alt="" loading="eager" fetchpriority="high" decoding="async" data-previa="1"></div></div><div class="t-texto"><div class="t-titulo">Such etc. &amp; WHAT</div><div class="t-artista">Bill Baker</div><div class="t-meta">&nbsp;</div></div></button><button class="tarjeta" data-id="doug-schmude-delta-blues-and-vacuum-tubes" tabindex="-1"><div class="t-img"><div class="portada"><div class="vacia" aria-hidden="true"></div><img src="https://cdn-images.dzcdn.net/images/cover/4b891504a999652e912753e2d4c091cc/250x250-000000-80-0-0.jpg" srcset="https://cdn-images.dzcdn.net/images/cover/4b891504a999652e912753e2d4c091cc/250x250-000000-80-0-0.jpg 250w, https://cdn-images.dzcdn.net/images/cover/4b891504a999652e912753e2d4c091cc/350x350-000000-80-0-0.jpg 350w, https://cdn-images.dzcdn.net/images/cover/4b891504a999652e912753e2d4c091cc/500x500-000000-80-0-0.jpg 500w" sizes="(min-width: 900px) 240px, (min-width: 820px) 23vw, (min-width: 560px) 31vw, 46vw" alt="" loading="eager" fetchpriority="high" decoding="async" data-previa="1"></div></div><div class="t-texto"><div class="t-titulo">Delta Blues &amp; Vacuum Tubes</div><div class="t-artista">Doug Schmude</div><div class="t-meta">&nbsp;</div></div></button><button class="tarjeta" data-id="kipper-marinelli-project-precious-times" tabindex="-1"><div class="t-img"><div class="portada"><div class="vacia" aria-hidden="true"></div><img src="https://cdn-images.dzcdn.net/images/cover/9bde77ac86ea13bbada51d83744f5ff4/250x250-000000-80-0-0.jpg" srcset="https://cdn-images.dzcdn.net/images/cover/9bde77ac86ea13bbada51d83744f5ff4/250x250-000000-80-0-0.jpg 250w, https://cdn-images.dzcdn.net/images/cover/9bde77ac86ea13bbada51d83744f5ff4/350x350-000000-80-0-0.jpg 350w, https://cdn-images.dzcdn.net/images/cover/9bde77ac86ea13bbada51d83744f5ff4/500x500-000000-80-0-0.jpg 500w" sizes="(min-width: 900px) 240px, (min-width: 820px) 23vw, (min-width: 560px) 31vw, 46vw" alt="" loading="eager" fetchpriority="high" decoding="async" data-previa="1"></div></div><div class="t-texto"><div class="t-titulo">Precious Times</div><div class="t-artista">The Kipper/Marinelli Project</div><div class="t-meta">&nbsp;</div></div></button><button class="tarjeta" data-id="neon-macaw-letters-to-nora" tabindex="-1"><div class="t-img"><div class="portada"><div class="vacia" aria-hidden="true"></div><img src="https://americana-uk.com/wp-content/uploads/Letters-To-Nora-cover-800x800.png" alt="" loading="lazy" decoding="async" data-previa="1"></div><span class="nota-caja rojo">3,0</span></div><div class="t-texto"><div class="t-titulo">Letters to Nora</div><div class="t-artista">Neon Macaw</div><div class="t-meta">&nbsp;</div></div></button><button class="tarjeta" data-id="umbra-conscientia-shine-of-thagirion" tabindex="-1"><div class="t-img"><div class="portada"><div class="vacia" aria-hidden="true"></div><img src="https://www.angrymetalguy.com/wp-content/uploads/2026/12/Umbra-Conscientia-The-Shine-of-Thagirion-01-350x350.jpg" alt="" loading="lazy" decoding="async" data-previa="1"></div></div><div class="t-texto"><div class="t-titulo">The Shine of Thagirion</div><div class="t-artista">Umbra Conscientia</div><div class="t-meta">&nbsp;</div></div></button></div></section><!-- previa:fin -->
 </main>
@@ -69,6 +72,8 @@
         <option value="fecha" data-i18n="orden.fecha">Más recientes</option>
         <option value="nota" data-i18n="orden.nota">Mejor valorados</option>
         <option value="resenas" data-i18n="orden.resenas">Más reseñados</option>
+        <option value="fama" data-i18n="orden.fama">Más escuchados</option>
+        <option value="artista" data-i18n="orden.artista">Artista (A–Z)</option>
         </select>
         <button class="chip" id="btnDest" aria-pressed="false" data-i18n="cab.destacados">Destacados</button>
       </div>
@@ -80,14 +85,12 @@
     </div>
     </section>
     <section>
-      <details class="meses-plegados" id="mesesPlegados">
-        <summary><h3 data-i18n="panel.anio_mes">Año y mes</h3></summary>
-        <nav class="meses" id="meses" aria-label="Año y mes" data-i18n-attr="aria-label=panel.anio_mes"></nav>
-      </details>
-    </section>
-    <section>
       <h3 data-i18n="panel.fechas">Fechas</h3>
       <div class="chips" id="rapidosPanel" role="group" aria-label="Periodo" data-i18n-attr="aria-label=panel.periodo"></div>
+      <details class="meses-plegados" id="mesesPlegados">
+        <summary><span data-i18n="panel.anio_mes">Año y mes</span></summary>
+        <nav class="meses" id="meses" aria-label="Año y mes" data-i18n-attr="aria-label=panel.anio_mes"></nav>
+      </details>
       <div class="fechas">
         <label><span data-i18n="panel.desde">Desde</span> <input type="date" id="fDesde"></label>
         <label><span data-i18n="panel.hasta">Hasta</span> <input type="date" id="fHasta"></label>
@@ -111,6 +114,10 @@
     <section>
       <h3><label for="fPais" data-i18n="panel.pais">País del artista</label></h3>
       <select id="fPais"></select>
+    </section>
+    <section>
+      <h3><label for="fMedio" data-i18n="panel.medio">Reseñado por</label></h3>
+      <select id="fMedio"></select>
     </section>
     <section>
       <h3 data-i18n="panel.subgeneros">Subgéneros</h3>

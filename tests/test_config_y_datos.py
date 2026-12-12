@@ -107,10 +107,11 @@ def test_formato_de_los_datos_publicados(rel):
     discos = d["discos"] if isinstance(d, dict) else d
     tax = Taxonomia(TAX)
     ids = set()
+    validador = jsonschema.validators.validator_for(DISCO_ESQUEMA)(DISCO_ESQUEMA)   # N9.70: compilado una vez (validate() lo revisaba por disco: 60 s)
     for x in discos:
         if rel.startswith("site"):
             x = dict(x, fuentes=x.get("fuentes") or x.get("aparece") or [{}])
-        jsonschema.validate(x, DISCO_ESQUEMA)
+        validador.validate(x)
         assert x["id"] not in ids, f"id repetido: {x['id']}"
         ids.add(x["id"])
         assert all(s in tax.sub for s in x["subgeneros"]), x["id"]

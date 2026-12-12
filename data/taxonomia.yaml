@@ -1,5 +1,5 @@
 # Taxonomía cerrada, pensada para discos nuevos (aprobada por el usuario el 5-dic-2026; antes se usaba la lista
-# importada de agenda-conciertos). De dónde sale y por qué: docs/taxonomia.md. Un disco puede tener varios subgéneros.
+# importada de agenda-conciertos). De dónde sale y por qué: docs/fuentes-y-generos.md. Un disco puede tener varios subgéneros.
 # - alias: variantes de escritura de las etiquetas de origen (MusicBrainz, Bandcamp,
 #   prensa…). Se comparan sin mayúsculas, acentos ni signos.
 # - antes: subgéneros de la lista anterior que este junta (sus alias están aquí; no se pierde ninguno).
@@ -14,6 +14,14 @@ reglas:
   # etiqueta suelta de MusicBrainz ("classic rock" en un disco de black metal) no basta. Medido con la muestra
   # de referencia (data/revision_clasificacion.csv): de 37 a 41 de 45 bien, sin estropear ninguno.
   apoyo_minimo_relativo: 0.5
+  # 11-dic (N0.26): géneros ajenos a nuestras familias. Si su peso (por origen de la etiqueta) llega a `ajenos_ratio` veces el
+  # del mejor subgénero propio y a `ajenos_min` puntos, el disco se queda sin subgéneros (hip hop con una etiqueta «soul», K-pop
+  # con «electropop»). Medido en los 13.013 discos: 198 afectados; sin Robyn ni otros synth-pop con muchas etiquetas de baile.
+  ajenos_ratio: 1.5
+  ajenos_min: 4
+  generos_ajenos: [k-pop, kpop, j-pop, jpop, c-pop, mandopop, edm, trap, trap edm, hip hop, hip-hop, hiphop, hip-hop/rap, rap, pop rap, r&b, rnb,
+                   contemporary r&b, neo soul, hyperpop, reggaeton, latin pop, afrobeats, amapiano, house, electro house, bass house, techno,
+                   trance, dubstep, drum and bass, uk garage, dance-pop, bubblegum bass, future bass, boy band, boy group, musical, club, teen pop, bubblegum pop, adult contemporary, adult contemporary music, contemporary pop/rock]
   # Puntos de cada etiqueta según de dónde viene (fuente = la web que anuncia o reseña el disco).
   pesos_origen: {fuente: 3, discogs: 3, bandcamp: 2, musicbrainz_top: 2, musicbrainz: 1, descripcion: 2,
                  categoria: 1, wikidata: 2, lastfm: 2, itunes: 1, deezer: 2, theaudiodb: 1}

@@ -4,10 +4,10 @@
 respuestas:
   R25: {docs: [docs/requisitos.md], contiene: ["Spotify", "Tidal", "no se usa"]}
   M10: {docs: [docs/requisitos.md], contiene: ["¿Tidal tiene API gratis?", "No se ha podido confirmar"]}
-  M7: {docs: [docs/fuentes.md], contiene: ["albumoftheyearapi", "album-of-the-year-analysis", "allmusic", "Radares de Spotify", "robbyrussell", "PaulMcInnis", "MusicRel"]}
-  M8: {docs: [docs/fuentes.md, docs/requisitos.md], contiene: ["Wikipedia", "Wikidata", "Discogs", "MusicBrainz", "Last.fm", "ReccoBeats", "Wikimedia Commons"]}
+  M7: {docs: [docs/fuentes-y-generos.md], contiene: ["albumoftheyearapi", "album-of-the-year-analysis", "allmusic", "Radares de Spotify", "robbyrussell", "PaulMcInnis", "MusicRel"]}
+  M8: {docs: [docs/fuentes-y-generos.md, docs/requisitos.md], contiene: ["Wikipedia", "Wikidata", "Discogs", "MusicBrainz", "Last.fm", "ReccoBeats", "Wikimedia Commons"]}
 # Plan corto antes de programar y un commit por fase (R34): el plan existe y la historia tiene commits de fase.
-plan: {doc: docs/plan.md, contiene: ["Cómo encajan"], commits_de_fase_min: 5}
+plan: {doc: docs/progreso.md, contiene: ["Cómo encajan"], commits_de_fase_min: 5}
 # Lo que se escribe para el usuario (estado, validación en lenguaje llano) no lleva jerga (M5).
 sin_jerga:
   docs: [docs/estado.md]

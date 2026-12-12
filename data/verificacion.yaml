@@ -1,0 +1,56 @@
+# N9.43: cómo comprobar cada cambio por ti mismo. «marca» es un texto que tiene que estar en el archivo publicado
+# (site/<archivo>) cuando el cambio está en la web en vivo. `python -m scraper.verificacion` lo comprueba contra la web
+# publicada (no contra la rama) y escribe docs/verificacion.md.
+cambios:
+  - {tarea: N9.25, ver: "Abre cualquier disco: bloque de datos Tipo / Fecha / Sello / Duración / Oyentes bajo la nota", archivo: app.js, marca: "f-datos"}
+  - {tarea: N9.26, ver: "En la ficha, botones de escuchar y comprar altos, con un círculo de color con la inicial", archivo: app.js, marca: "monoServicio"}
+  - {tarea: N9.27, ver: "Al final de la ficha: «Avisar de un error en esta ficha»", archivo: app.js, marca: "urlAvisoError"}
+  - {tarea: N9.28, ver: "En «Qué dice la crítica», cada fecha lleva «hace N d / meses»", archivo: app.js, marca: "haceCuanto"}
+  - {tarea: N9.29, ver: "En la lista de canciones, una lleva la etiqueta «Más escuchada» (cuando haya datos de Deezer)", archivo: app.js, marca: "c-popular"}
+  - {tarea: N9.31, ver: "En la página de un artista: «Artistas parecidos» (cuando haya datos de ListenBrainz)", archivo: app.js, marca: "a-parecidos"}
+  - {tarea: N9.32, ver: "Reseñas de AnyDecentMusic con «solo edición impresa»", archivo: app.js, marca: "SOLO_IMPRESA"}
+  - {tarea: N9.19, ver: "En «Parecidos» de la ficha, cada fecha en una sola línea", archivo: styles.css, marca: "N9.19"}
+  - {tarea: N9.20, ver: "En la discografía del artista, cada tipo con su contador", archivo: app.js, marca: "d-cuenta"}
+  - {tarea: N9.18, ver: "Vista Tabla en el móvil: filas de una línea", archivo: styles.css, marca: "N9.18"}
+  - {tarea: N9.33, ver: "Página de artista: botón «Compartir»", archivo: app.js, marca: "aCompartir"}
+  - {tarea: N9.35, ver: "Página de artista: «N fans en Deezer»", archivo: app.js, marca: "a-fans"}
+  - {tarea: N9.36, ver: "Página de artista: «Escuchar sus canciones más populares»", archivo: app.js, marca: "aEscuchar"}
+  - {tarea: N9.37, ver: "Artista con más de 12 discos: cuadro «Buscar en su discografía»", archivo: app.js, marca: "data-disco-q"}
+  - {tarea: N9.39, ver: "Página de artista: foto redonda de Deezer", archivo: app.js, marca: "a-foto"}
+  - {tarea: N9.41, ver: "Ficha: letra de 16 px y nombres de medio enteros (DIY, Exclaim!, The Guardian)", archivo: styles.css, marca: "queja del usuario sobre la ficha publicada"}
+  - {tarea: N9.42, ver: "Página de artista: sin textos diminutos, «Avisar de un error en este artista» en su línea", archivo: styles.css, marca: "N9.42"}
+  - {tarea: N9.47, ver: "Tarjetas: insignia «Destacado» sobre la portada", archivo: app.js, marca: "t-dest"}
+  - {tarea: N9.50, ver: "Listado: letra mínima de 13 px en todas las pantallas", archivo: styles.css, marca: "N9.50–N9.61 (listado"}
+  - {tarea: N9.54, ver: "Orden «Más escuchados» y «Artista (A–Z)»", archivo: index.html, marca: "orden.fama"}
+  - {tarea: N9.58, ver: "Botón «Destacados» a la vista junto a los periodos", archivo: app.js, marca: "data-dest-barra"}
+  - {tarea: N9.61, ver: "Error de carga con botón «Reintentar»", archivo: app.js, marca: "reintentar"}
+  - {tarea: N9.63, ver: "Ficha: «Escuchar» y «Comprar» antes de «Qué dice la crítica»", archivo: app.js, marca: "ficha.ver_todas_listas"}
+  - {tarea: N9.69, ver: "Reseñas: «hace 1 mes» en singular", archivo: app.js, marca: "hace.mes"}
+  - {tarea: N9.52, ver: "Foco de teclado visible en los enlaces de filtro y en «abrir ficha»", archivo: styles.css, marca: ".enlace-filtro:focus-visible"}
+  - {tarea: N9.56, ver: "Orden «Más recientes»: los anunciados (fecha futura) van aparte, no arriba", archivo: app.js, marca: "(a.fecha > HOY) - (b.fecha > HOY)"}
+  - {tarea: N9.57, ver: "Tarjeta: el género en su propia línea, sin «…»", archivo: app.js, marca: "t-estilo"}
+  - {tarea: N9.60, ver: "Mismas etiquetas de periodo en la barra y en el panel", archivo: app.js, marca: "chip(true)"}
+  - {tarea: N9.64, ver: "Ficha: títulos de sección al mismo nivel", archivo: app.js, marca: "aria-level"}
+  - {tarea: N9.65, ver: "Ficha: listas de fin de año plegadas con «Ver las N listas»", archivo: app.js, marca: "verListas"}
+  - {tarea: N9.67, ver: "Ficha: selector «Mi servicio de escucha» con estilo", archivo: styles.css, marca: "#fServicio"}
+  - {tarea: N9.51, ver: "Controles de la ficha de al menos 24 px de alto", archivo: styles.css, marca: "#ficha a { display: inline-block; min-height: 24px"}
+  - {tarea: N9.59, ver: "Tabla en móvil: título del disco visible entero", archivo: styles.css, marca: ".tabla-discos td { max-width: 112px"}
+  - {tarea: N9.66, ver: "Ficha: separación de 30 px antes de «Qué dice la crítica»", archivo: styles.css, marca: "#ficha .f-cuerpo .f-seccion { margin-top: 30px"}
+  - {tarea: N9.68, ver: "Aviso de fecha: «Fecha confirmada por una sola fuente»", archivo: i18n/es.json, marca: "Fecha confirmada por una sola fuente"}
+  - {tarea: N9.74, ver: "Textos e iconos al instante desde lo guardado", archivo: sw.js, marca: "stale-while-revalidate"}
+  - {tarea: N9.77, ver: "Detalle del disco pedido al acercar o tocar la tarjeta", archivo: app.js, marca: "N9.77"}
+  - {tarea: N9.76, ver: "Semanas lejanas sin pintar hasta acercarse", archivo: styles.css, marca: "content-visibility: auto"}
+  - {tarea: N9.75, ver: "La ficha no baja el año con conexión lenta", archivo: app.js, marca: "conexionRapida"}
+  - {tarea: N9.80, ver: "El año entero solo se baja al llegar a «Parecidos»", archivo: app.js, marca: "pintarRelacionados"}
+  - {tarea: N9.12, ver: "Escritorio: los 4 destinos en la misma fila que la marca y el buscador", archivo: app.js, marca: "colocarSecciones"}
+  - {tarea: N9.22, ver: "Teclado: las flechas cambian de pestaña y Escape devuelve el foco", archivo: app.js, marca: "N9.22 (APG)"}
+  - {tarea: N9.62, ver: "Filtros: «Reseñado por» (medio)", archivo: app.js, marca: "pintarMedios"}
+  - {tarea: N9.88, ver: "Artista: el foco no se pierde al filtrar la discografía (A1)", archivo: app.js, marca: "conFoco"}
+  - {tarea: N9.88, ver: "Artista que no existe: mensaje propio, no el de filtros (A3)", archivo: app.js, marca: "artista-no-encontrado"}
+  - {tarea: N9.88, ver: "Artista: un solo nombre grande como título de la página (A4)", archivo: app.js, marca: "a-nombre\" tabindex"}
+  - {tarea: N9.88, ver: "Artista: «En Cara A» y discografía sin discos repetidos (A7)", archivo: app.js, marca: "artista.n_cara_a"}
+  - {tarea: N9.88, ver: "Artista: enlace a MusicBrainz junto a «Compartir» (A10)", archivo: app.js, marca: "data-enlace=\"musicbrainz\""}
+  - {tarea: N9.88, ver: "Artista: la dirección guarda tipo, orden y búsqueda de la discografía (A11)", archivo: app.js, marca: "dtipo"}
+  - {tarea: N9.88, ver: "Artista con 100 discos: aviso del tope de MusicBrainz (A12)", archivo: app.js, marca: "d-tope"}
+  - {tarea: N9.88, ver: "Escritorio: página del artista a 1040 px con cabecera en dos columnas (A13)", archivo: styles.css, marca: "pagina-artista"}
+  - {tarea: N9.88, ver: "Un solo aviso para lectores de pantalla en lugar de todo main (A16)", archivo: index.html, marca: "id=\"vivo\""}

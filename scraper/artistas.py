@@ -32,6 +32,21 @@ from .http import Bloqueado, Navegador, Prohibido, guardar_json
 API_MB = "https://musicbrainz.org/ws/2/"
 
 
+
+def _abrir_con_reintentos(req, intentos: int = 3, timeout: int = 40):
+    """11-dic: ListenBrainz cortaba la conexión (Errno 104) en 18 de unos 100 lotes de la carga del 8-dic y no se
+    reintentaba: se perdían ~1.800 artistas. Reintenta con espera creciente (2, 6 s); un 429 espera más."""
+    ultimo = None
+    for n in range(intentos):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.load(r)
+        except Exception as e:
+            ultimo = e
+            if n < intentos - 1:
+                time.sleep(10 if "429" in str(e) else 2 + 4 * n)
+    raise ultimo
+
 def _leer_json(p: str, defecto):
     if os.path.exists(p):
         with open(p, encoding="utf-8") as f:
@@ -59,7 +74,9 @@ def origen(info: dict) -> dict:
     pais = info.get("country") or (codigos[0] if codigos else None)
     ciudad = inicio.get("name") if inicio.get("name") and inicio.get("name") != area.get("name") else None
     anio = ((info.get("life-span") or {}).get("begin") or "")[:4] or None
-    return {k: v for k, v in {"ciudad": ciudad, "pais": pais, "tipo": info.get("type"), "inicio": anio}.items() if v}
+    wd = next((((r.get("url") or {}).get("resource") or "").rsplit("/", 1)[-1] for r in info.get("relations") or []
+               if r.get("type") == "wikidata"), None)          # N9.40: enlace a Wikidata (para la biografía de Wikipedia, sin buscar por nombre)
+    return {k: v for k, v in {"ciudad": ciudad, "pais": pais, "tipo": info.get("type"), "inicio": anio, "wikidata": wd}.items() if v}
 
 
 def discografia(grupos: list[dict], tipos: list[str]) -> list[dict]:
@@ -115,10 +132,9 @@ def fama_artistas(config: dict, discos: list[dict], nav: Navegador) -> dict:
         req = urllib.request.Request(cfg.get("url_listenbrainz", "https://api.listenbrainz.org/1/popularity/artist"), data=cuerpo,
                                      headers={"Content-Type": "application/json", "User-Agent": config["identificacion"]["user_agent_musicbrainz"]})
         try:
-            with urllib.request.urlopen(req, timeout=40) as r:
-                for x in json.load(r):
-                    if x.get("artist_mbid"):
-                        fama["lb"][x["artist_mbid"]] = x.get("total_user_count") or 0
+            for x in _abrir_con_reintentos(req):
+                if x.get("artist_mbid"):
+                    fama["lb"][x["artist_mbid"]] = x.get("total_user_count") or 0
         except Exception as e:          # no es imprescindible: se avisa y se sigue
             print(f"  fama: lote {j // lote + 1} de ListenBrainz sin respuesta ({e})")
             if "429" in str(e):
@@ -176,6 +192,40 @@ def fama_artistas(config: dict, discos: list[dict], nav: Navegador) -> dict:
     return fama
 
 
+def parecidos_artistas(config: dict, discos: list[dict]) -> dict:
+    """N9.31: artistas parecidos de cada artista (ListenBrainz «similar-artists», API gratuita sin clave) →
+    data/parecidos_artistas.json {mbid: {"f": fecha, "p": [{"m": mbid, "n": nombre}]}}. Cada ejecución consulta como mucho
+    `maximo` artistas (los sin dato o con el dato más viejo) y para ante un 429; la siguiente sigue por donde se quedó."""
+    cfg = (config.get("artistas") or {}).get("parecidos") or {}
+    p = ruta(config["rutas"].get("parecidos_artistas", "data/parecidos_artistas.json"))
+    datos = _leer_json(p, {})
+    if not cfg.get("activo", True):
+        return datos
+    hoy = dt.date.today()
+    limite = (hoy - dt.timedelta(days=int(cfg.get("refrescar_dias", 90)))).isoformat()
+    mbids = sorted({m for d in discos for m in (d.get("mbid_artistas") or [])[:1]})
+    pendientes = sorted((m for m in mbids if m not in datos or datos[m].get("f", "") < limite), key=lambda m: datos.get(m, {}).get("f", ""))
+    url = cfg.get("url", "https://labs.api.listenbrainz.org/similar-artists/json")
+    hechos = 0
+    for m in pendientes[:int(cfg.get("maximo", 600))]:
+        req = urllib.request.Request(f"{url}?artist_mbids={m}&algorithm={cfg['algoritmo']}",
+                                     headers={"User-Agent": config["identificacion"]["user_agent_musicbrainz"]})
+        try:
+            r = _abrir_con_reintentos(req)
+        except Exception as e:
+            print(f"  parecidos: sin respuesta ({e})")
+            if "429" in str(e):
+                break
+            continue
+        datos[m] = {"f": hoy.isoformat(), "p": [{"m": x["artist_mbid"], "n": x["name"]} for x in (r or [])[:int(cfg.get("guardar", 12))]
+                                                 if x.get("artist_mbid") and x.get("name")]}
+        hechos += 1
+        time.sleep(float(cfg.get("pausa", 0.6)))
+    guardar_json(p, datos, ensure_ascii=False, indent=0, sort_keys=True)
+    print(f"parecidos: {hechos} artistas consultados ahora · {sum(1 for v in datos.values() if v.get('p'))} con parecidos de {len(mbids)}")
+    return datos
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = argv or []
     config = cargar_config()
@@ -190,6 +240,7 @@ def main(argv: list[str] | None = None) -> int:
     nav = Navegador(config, RAIZ)
     if "--solo-fama" in argv:
         fama_artistas(config, discos, nav)
+        parecidos_artistas(config, discos)
         return 0
     p_cache = ruta(R.get("cache_artistas", "data/cache/artistas.json"))
     cache = _leer_json(p_cache, {})
@@ -223,11 +274,11 @@ def main(argv: list[str] | None = None) -> int:
 
     for i, m in enumerate(sorted(mbids, key=lambda x: -mbids[x])):
         e = cache.get(m) or {}
-        if "origen" not in e:
+        if "origen" not in e or not e.get("wd_visto"):
             url = f"{API_MB}artist/{m}?inc=genres+tags+url-rels&fmt=json"
             info = _cache_http(nav, url) or pedir(url)
             if info:
-                e["nombre"], e["origen"] = info.get("name"), origen(info)
+                e["nombre"], e["origen"], e["wd_visto"] = info.get("name"), origen(info), True
         viejo = not e.get("fecha_discografia") or (hoy - dt.date.fromisoformat(e["fecha_discografia"])).days > refrescar
         if viejo:
             d = pedir(f"{API_MB}release-group?artist={m}&limit=100&fmt=json")
@@ -263,13 +314,12 @@ def main(argv: list[str] | None = None) -> int:
             req = urllib.request.Request(url, data=cuerpo, headers={"Content-Type": "application/json",
                                                                     "User-Agent": config["identificacion"]["user_agent_musicbrainz"]})
             try:
-                with urllib.request.urlopen(req, timeout=40) as r:
-                    for x in json.load(r):
-                        if x.get("total_user_count"):
-                            pop[x["release_group_mbid"]] = {"oyentes": x["total_user_count"], "escuchas": x.get("total_listen_count") or 0}
-                            ok += 1
-                        else:
-                            pop.pop(x["release_group_mbid"], None)
+                for x in _abrir_con_reintentos(req):
+                    if x.get("total_user_count"):
+                        pop[x["release_group_mbid"]] = {"oyentes": x["total_user_count"], "escuchas": x.get("total_listen_count") or 0}
+                        ok += 1
+                    else:
+                        pop.pop(x["release_group_mbid"], None)
             except Exception as e:          # no es imprescindible: se avisa y se sigue con el resto
                 print(f"  popularidad: lote {j // lote + 1} sin respuesta ({e})")
                 if "429" in str(e):

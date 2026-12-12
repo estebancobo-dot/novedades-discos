@@ -1,0 +1,49 @@
+# Qué comprobar tú mismo
+
+Comprobado contra **la web publicada**. ✓ = el cambio está ahí; ✗ = todavía no; ? = no se pudo comprobar.
+
+| Tarea | Estado | Qué ver |
+|---|---|---|
+| N9.25 | ✓ | Abre cualquier disco: bloque de datos Tipo / Fecha / Sello / Duración / Oyentes bajo la nota |
+| N9.26 | ✓ | En la ficha, botones de escuchar y comprar altos, con un círculo de color con la inicial |
+| N9.27 | ✓ | Al final de la ficha: «Avisar de un error en esta ficha» |
+| N9.28 | ✓ | En «Qué dice la crítica», cada fecha lleva «hace N d / meses» |
+| N9.29 | ✓ | En la lista de canciones, una lleva la etiqueta «Más escuchada» (cuando haya datos de Deezer) |
+| N9.31 | ✓ | En la página de un artista: «Artistas parecidos» (cuando haya datos de ListenBrainz) |
+| N9.32 | ✓ | Reseñas de AnyDecentMusic con «solo edición impresa» |
+| N9.19 | ✓ | En «Parecidos» de la ficha, cada fecha en una sola línea |
+| N9.20 | ✓ | En la discografía del artista, cada tipo con su contador |
+| N9.18 | ✓ | Vista Tabla en el móvil: filas de una línea |
+| N9.33 | ✓ | Página de artista: botón «Compartir» |
+| N9.35 | ✓ | Página de artista: «N fans en Deezer» |
+| N9.36 | ✓ | Página de artista: «Escuchar sus canciones más populares» |
+| N9.37 | ✓ | Artista con más de 12 discos: cuadro «Buscar en su discografía» |
+| N9.39 | ✓ | Página de artista: foto redonda de Deezer |
+| N9.41 | ✓ | Ficha: letra de 16 px y nombres de medio enteros (DIY, Exclaim!, The Guardian) |
+| N9.42 | ✓ | Página de artista: sin textos diminutos, «Avisar de un error en este artista» en su línea |
+| N9.47 | ✓ | Tarjetas: insignia «Destacado» sobre la portada |
+| N9.50 | ✓ | Listado: letra mínima de 13 px en todas las pantallas |
+| N9.54 | ✓ | Orden «Más escuchados» y «Artista (A–Z)» |
+| N9.58 | ✓ | Botón «Destacados» a la vista junto a los periodos |
+| N9.61 | ✓ | Error de carga con botón «Reintentar» |
+| N9.63 | ✓ | Ficha: «Escuchar» y «Comprar» antes de «Qué dice la crítica» |
+| N9.69 | ✓ | Reseñas: «hace 1 mes» en singular |
+| N9.52 | ✓ | Foco de teclado visible en los enlaces de filtro y en «abrir ficha» |
+| N9.56 | ✓ | Orden «Más recientes»: los anunciados (fecha futura) van aparte, no arriba |
+| N9.57 | ✓ | Tarjeta: el género en su propia línea, sin «…» |
+| N9.60 | ✓ | Mismas etiquetas de periodo en la barra y en el panel |
+| N9.64 | ✓ | Ficha: títulos de sección al mismo nivel |
+| N9.65 | ✓ | Ficha: listas de fin de año plegadas con «Ver las N listas» |
+| N9.67 | ✓ | Ficha: selector «Mi servicio de escucha» con estilo |
+| N9.51 | ✓ | Controles de la ficha de al menos 24 px de alto |
+| N9.59 | ✓ | Tabla en móvil: título del disco visible entero |
+| N9.66 | ✓ | Ficha: separación de 30 px antes de «Qué dice la crítica» |
+| N9.68 | ✓ | Aviso de fecha: «Fecha confirmada por una sola fuente» |
+| N9.74 | ✓ | Textos e iconos al instante desde lo guardado |
+| N9.77 | ✓ | Detalle del disco pedido al acercar o tocar la tarjeta |
+| N9.76 | ✓ | Semanas lejanas sin pintar hasta acercarse |
+| N9.75 | ✓ | La ficha no baja el año con conexión lenta |
+| N9.80 | ✓ | El año entero solo se baja al llegar a «Parecidos» |
+| N9.12 | ✗ | Escritorio: los 4 destinos en la misma fila que la marca y el buscador |
+| N9.22 | ✗ | Teclado: las flechas cambian de pestaña y Escape devuelve el foco |
+| N9.62 | ✗ | Filtros: «Reseñado por» (medio) |

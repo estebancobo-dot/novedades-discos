@@ -1,0 +1,177 @@
+"""Búsqueda inversa de reseñas (N0.30, 11-dic-2026):  python -m scraper.busqueda_inversa
+
+El flujo normal va de la revista al disco (se lee el feed y se busca el disco). Este va al revés: para un disco que
+aún no tiene reseña, se pregunta al buscador de cada revista conocida de su género si lo reseñó
+(`/wp-json/wp/v2/posts?search=…`, la interfaz pública de lectura de WordPress). Solo se aceptan resultados cuyo título
+contiene el artista y el título del disco enteros. Respeta robots.txt y el ritmo por web de `scraper.http.Navegador`
+(si una web lo prohíbe, se anota y no se vuelve a pedir). Caché de lo ya preguntado en `busqueda_inversa.cache`.
+Todo configurable en data/config.yaml → busqueda_inversa. Sin datos inventados: la reseña es el enlace y el titular
+tal cual; la nota no se rellena."""
+from __future__ import annotations
+
+import datetime as dt
+import html
+import json
+import os
+import re
+import urllib.parse
+
+from .config import RAIZ, cargar_config, cargar_yaml, ruta
+from .http import Bloqueado, Navegador, Prohibido, guardar_json
+from .util import normalizar
+
+
+def coincide(titular: str, artista: str, titulo: str) -> bool:
+    """El titular de la reseña nombra al artista y al disco enteros (comparación normalizada, por palabras)."""
+    t = f" {normalizar(titular)} "
+    a, d = normalizar(artista), normalizar(titulo)
+    return bool(a and d) and f" {a} " in t and f" {d} " in t
+
+
+class SinBuscador(Exception):
+    """La web no ofrece el buscador de WordPress (404 o una página que no es JSON): no es un fallo pasajero."""
+
+
+def vale(f: dict, d: dict) -> bool:
+    """La revista sirve para el disco: su familia es una de las del disco, o es `todas` (vale para cualquiera, I1)."""
+    fam = f.get("familia")
+    return fam == "todas" or fam in (d.get("familias") or [])
+
+
+def _dias(fecha: str | None, hoy: dt.date) -> int | None:
+    try:
+        return (hoy - dt.date.fromisoformat(fecha)).days
+    except (TypeError, ValueError):
+        return None
+
+
+def pendiente(cache: dict, d: dict, f: dict, hoy: dt.date, reintento: int, reintento_error: int = 1, sin_buscador: int = 90) -> bool:
+    """¿Hay que preguntar a esta revista por este disco? No si ya está hallada (se repone sin preguntar), ni si se
+    preguntó hace menos de `reintento` días (un error de red pasajero, solo `reintento_error`; web sin buscador, `sin_buscador`)."""
+    visto = cache.get(f"{d['id']}|{f['id']}")
+    sb = _dias((cache.get(f"_sin_buscador|{f['id']}") or {}).get("fecha"), hoy)
+    if sb is not None and sb < sin_buscador:
+        return False
+    if not visto:
+        return True
+    if visto.get("url"):
+        return False
+    dias = _dias(visto.get("fecha"), hoy)
+    if dias is None:
+        return True
+    return dias >= (reintento_error if visto.get("error") else reintento)
+
+
+def elegir_discos(discos: list[dict], hoy: dt.date, dias_atras: int, dias_adelante: int, maximo: int, fuentes,
+                  cache: dict | None = None, reintento: int = 30, reintento_error: int = 1, sin_buscador: int = 90) -> list[dict]:
+    """Discos sin reseña con alguna revista que les valga, en la ventana de fechas; antes los que más fuentes mencionan.
+    Con `cache`, los `maximo` discos son los que aún tienen preguntas pendientes (I2): lo ya preguntado no ocupa plaza.
+    `fuentes` es la lista de revistas (dicts); por compatibilidad se acepta un conjunto de familias."""
+    if not isinstance(fuentes, list):
+        fuentes = [{"id": f"_{x}", "familia": x} for x in fuentes]
+    out = []
+    for d in discos:
+        if d.get("resenas") or not any(vale(f, d) for f in fuentes):
+            continue
+        dias = _dias(d.get("fecha"), hoy)
+        if dias is None or not (-dias_atras <= -dias <= dias_adelante):
+            continue
+        out.append(d)
+    out.sort(key=lambda d: (-len(d.get("fuentes") or []), d.get("fecha") or ""))
+    if cache is not None:
+        out = [d for d in out if any(vale(f, d) and pendiente(cache, d, f, hoy, reintento, reintento_error, sin_buscador) for f in fuentes)]
+    return out[:maximo]
+
+
+def buscar(nav, host: str, artista: str, titulo: str) -> list[dict]:
+    q = urllib.parse.quote(f"{artista} {titulo}")
+    r = nav.get(f"{host}/wp-json/wp/v2/posts?search={q}&per_page=5&_fields=link,title,date")
+    if r.estado >= 500 or r.estado == 408:
+        raise ConnectionError(f"http {r.estado}")          # pasajero: se reintenta pronto
+    if r.estado != 200 or not r.texto.lstrip().startswith("["):
+        raise SinBuscador(f"http {r.estado}")
+    return [{"url": p["link"], "titular": html.unescape(re.sub(r"<[^>]+>", "", (p.get("title") or {}).get("rendered", ""))),
+             "fecha": (p.get("date") or "")[:10] or None} for p in json.loads(r.texto)]
+
+
+def _poner(d: dict, f: dict, url: str, fecha: str | None) -> int:
+    if any(r.get("url") == url for r in d.get("resenas") or []):
+        return 0
+    d.setdefault("resenas", []).append({"fuente": f["id"], "nombre": f["nombre"], "url": url, "nota": None,
+                                        "fecha": fecha, "via": "busqueda_inversa"})
+    return 1
+
+
+def main() -> int:
+    config = cargar_config()
+    cfg = config.get("busqueda_inversa") or {}
+    if not cfg.get("activo", True):
+        print("búsqueda inversa: desactivada")
+        return 0
+    R = config["rutas"]
+    hoy = dt.date.today()
+    fuentes = [f for f in cargar_yaml("data/fuentes.yaml")["fuentes"]
+               if f["id"] in (cfg.get("fuentes") or []) and f.get("activa", f.get("activo")) is not False]
+    p_cand = ruta(R["candidatos"])
+    cand = json.load(open(p_cand, encoding="utf-8"))
+    discos = cand["discos"] if isinstance(cand, dict) else cand
+    p_cache = ruta(cfg.get("cache", "data/cache/busqueda_inversa.json"))
+    cache = json.load(open(p_cache, encoding="utf-8")) if os.path.exists(p_cache) else {}
+    reintento = int(cfg.get("reintento_dias", 30))
+    r_error = int(cfg.get("reintento_error_dias", 1))
+    sin_busc = int(cfg.get("sin_buscador_dias", 90))
+    ventana = (int(cfg.get("dias_atras", 150)), int(cfg.get("dias_adelante", 0)))
+    # los discos con preguntas pendientes se eligen ANTES de reponer (después ya tendrían reseña); lo ya preguntado no ocupa plaza
+    elegidos = elegir_discos(discos, hoy, *ventana, int(cfg.get("max_discos", 250)), fuentes, cache, reintento, r_error, sin_busc)
+    # se reponen TODAS las reseñas ya halladas (recoger las reconstruye cada vez; no cuentan como consulta ni tope)
+    nuevas = 0
+    for d in elegir_discos(discos, hoy, *ventana, len(discos), fuentes):
+        for f in fuentes:
+            visto = cache.get(f"{d['id']}|{f['id']}")
+            if vale(f, d) and visto and visto.get("url"):
+                nuevas += _poner(d, f, visto["url"], visto.get("fecha_resena"))
+    nav = Navegador(config, RAIZ)
+    prohibidos: set[str] = set()
+    consultas = errores = 0
+    maximo = int(cfg.get("max_consultas", 1500))
+    cada = int(cfg.get("guardar_cada", 100))
+    for d in elegidos:
+        for f in fuentes:
+            if consultas >= maximo:
+                break
+            if not vale(f, d) or f["id"] in prohibidos or not pendiente(cache, d, f, hoy, reintento, r_error, sin_busc):
+                continue
+            clave = f"{d['id']}|{f['id']}"
+            host = re.match(r"https?://[^/]+", f["web"]).group(0)
+            consultas += 1
+            try:
+                res = buscar(nav, host, d["artista"], d["titulo"])
+            except (Prohibido, Bloqueado):
+                prohibidos.add(f["id"])
+                print(f"  {f['id']}: no se pregunta más (robots o bloqueo)")
+                continue
+            except SinBuscador:                              # la web no tiene buscador: se anota la web, no cada disco
+                cache[f"_sin_buscador|{f['id']}"] = {"fecha": hoy.isoformat()}
+                prohibidos.add(f["id"])
+                print(f"  {f['id']}: sin buscador de WordPress, se deja {sin_busc} días")
+                continue
+            except Exception:                                # red o 5xx: se reintenta mañana, no en 30 días
+                cache[clave] = {"fecha": hoy.isoformat(), "url": None, "error": True}
+                errores += 1
+                continue
+            hallada = next((x for x in res if coincide(x["titular"], d["artista"], d["titulo"])), None)
+            cache[clave] = {"fecha": hoy.isoformat(), "url": hallada["url"] if hallada else None,
+                            "fecha_resena": hallada["fecha"] if hallada else None}
+            if hallada:
+                nuevas += _poner(d, f, hallada["url"], hallada["fecha"])
+            if cada and consultas % cada == 0:
+                guardar_json(p_cache, cache, ensure_ascii=False, indent=0, sort_keys=True)
+    guardar_json(p_cache, cache, ensure_ascii=False, indent=0, sort_keys=True)
+    if nuevas:
+        guardar_json(p_cand, cand, ensure_ascii=False)
+    print(f"búsqueda inversa: {len(elegidos)} discos sin reseña, {consultas} consultas ({errores} con error pasajero), {nuevas} reseñas nuevas")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

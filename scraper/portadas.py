@@ -8,6 +8,7 @@ Cover Art Archive no tiene (404) se apuntan en data/portadas_sin.json y no se pi
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import json
 import os
 import re
@@ -35,6 +36,74 @@ def pendientes(discos: list[dict], existentes: set[str], sin: dict, hoy: dt.date
             continue
         ids.append(m.group(1))
     return ids
+
+
+HOST_PROPIO = re.compile(r"^https://(coverartarchive\.org|cdn-images\.dzcdn\.net|f\d\.bcbits\.com|is\d-ssl\.mzstatic\.com)/")
+CARPETA_EXT = "site/img/ext"
+
+
+def nombre_ext(url: str) -> str:
+    """Nombre estable del fichero de una portada de revista: hash de su dirección."""
+    return hashlib.sha1(url.encode()).hexdigest()[:16]
+
+
+def pendientes_ext(discos: list[dict], existentes: set[str], sin: dict, hoy: dt.date, reintento_dias: int) -> list[str]:
+    """Direcciones de portadas de revistas (ni Deezer, ni CAA, ni Bandcamp) que aún no están copiadas."""
+    urls = []
+    for d in discos:
+        u = d.get("portada") or ""
+        if (d.get("deezer") or {}).get("portada") or not u.startswith("http") or HOST_PROPIO.match(u):
+            continue
+        n = nombre_ext(u)
+        if n in existentes or u in urls:
+            continue
+        ultimo = sin.get(n)
+        if ultimo and (hoy - dt.date.fromisoformat(ultimo)).days < reintento_dias:
+            continue
+        urls.append(u)
+    return urls
+
+
+def reducir(datos: bytes, lado: int = 500) -> bytes:
+    """Imagen reducida a `lado` px como máximo y guardada como JPEG (las de revista llegan a 3000 px)."""
+    from io import BytesIO
+    from PIL import Image
+    im = Image.open(BytesIO(datos)).convert("RGB")
+    im.thumbnail((lado, lado))
+    out = BytesIO()
+    im.save(out, "JPEG", quality=82, optimize=True)
+    return out.getvalue()
+
+
+def copiar_ext(discos, cfg, hoy) -> int:
+    pc = cfg.get("portadas") or {}
+    os.makedirs(ruta(CARPETA_EXT), exist_ok=True)
+    existentes = {f[:-4] for f in os.listdir(ruta(CARPETA_EXT)) if f.endswith(".jpg")}
+    p_sin = ruta("data/portadas_ext_sin.json")
+    sin = json.load(open(p_sin, encoding="utf-8")) if os.path.exists(p_sin) else {}
+    cola = pendientes_ext(discos, existentes, sin, hoy, int(pc.get("reintento_dias", 60)))[: int(pc.get("max_ext_por_ejecucion", 400))]
+    print(f"Portadas de revistas: {len(existentes)} copiadas, {len(cola)} por copiar")
+    ua = (cfg.get("peticiones") or {}).get("user_agent") or "music-release-tracker/0.1 ( generic research client )"
+    bajadas = 0
+    for u in cola:
+        n = nombre_ext(u)
+        try:
+            r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": ua}), timeout=30)
+            datos = reducir(r.read(8_000_000))
+            with open(ruta(f"{CARPETA_EXT}/{n}.jpg"), "wb") as f:
+                f.write(datos)
+            bajadas += 1
+        except urllib.error.HTTPError as e:
+            if e.code in (404, 410, 400):
+                sin[n] = hoy.isoformat()
+            elif e.code in (403, 429, 503):
+                sin[n] = hoy.isoformat()                      # ese sitio no la da: no se insiste (ni se salta nada)
+        except Exception:
+            sin[n] = hoy.isoformat()
+        time.sleep(float(pc.get("intervalo", 1.2)))
+    with open(p_sin, "w", encoding="utf-8") as f:
+        json.dump(dict(sorted(sin.items())), f, indent=0)
+    return bajadas
 
 
 def main() -> int:
@@ -72,6 +141,7 @@ def main() -> int:
     with open(p_sin, "w", encoding="utf-8") as f:
         json.dump(dict(sorted(sin.items())), f, indent=0)
     print(f"Portadas copiadas ahora: {bajadas}")
+    print(f"Portadas de revistas copiadas ahora: {copiar_ext(discos, cfg, hoy)}")
     return 0
 
 

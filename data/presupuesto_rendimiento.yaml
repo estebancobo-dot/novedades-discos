@@ -1,0 +1,9 @@
+# N9.78: límites de la carga de la portada; los comprueba tests/e2e/web.mjs (X102). Se miden sin comprimir contra el servidor de la prueba.
+# Subirlos exige una razón escrita aquí; bajarlos, cuando una mejora lo permita.
+carga_kb_max: 3500        # medido 13-dic: 2.760 KB sin comprimir (inicio.json 1,4 MB + previa + código + textos); margen del 25 %
+carga_peticiones_max: 24      # medido 13-dic: 16 peticiones
+# N9.88 (A14): abrir directamente ?artista= en la web PUBLICADA (tests/e2e/rendimiento.cjs, caso «artista_directo», perfil móvil medio).
+# Medido 13-dic en la publicada (Deerhoof): 1,9 MB por la red, 11 peticiones, 1,7 s (inicio.json + dos años de discos). El presupuesto
+# se cumplirá cuando la página del artista no pida el índice entero (B2 de docs/web.md: depende del generador); hasta entonces se mide y no se exige.
+artista_kb_max: 1229          # 1,2 MB por la red (comprimido)
+artista_lcp_ms_max: 2500      # LCP «Bueno» de Core Web Vitals
