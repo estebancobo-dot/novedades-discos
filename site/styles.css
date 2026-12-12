@@ -895,3 +895,7 @@ dialog#ficha .f-barra .f-nav button { border-radius: 0; width: 48px; }
 [data-seccion="artista-discos"] .t-artista, [data-seccion="artista-proximos"] .t-artista { display: none; }
 [data-seccion="artista-discos"] .tarjeta .t-titulo, [data-seccion="artista-proximos"] .tarjeta .t-titulo { min-height: 0; }
 .artista-cab .aviso { font-size: 13px; }
+
+/* N9.46: al recargar una ficha o un artista no se ve primero el listado inicial: se enseña «Cargando…» */
+html.sin-previa .previa { display: none !important; }
+html.sin-previa #contenido:has(.previa) #estado { display: block; }
