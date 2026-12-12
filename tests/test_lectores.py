@@ -105,3 +105,16 @@ def test_urls_por_anios_hasta_actual_y_anterior(hoy):
     assert _urls(base, hoy) == ["https://x.example/2024", "https://x.example/2025"]
     base["paginacion"]["anios"].update({"hasta": 2024, "paginas": 2, "plantilla_pagina": "https://x.example/{anio}/p{n}"})
     assert _urls(base, hoy) == ["https://x.example/2024", "https://x.example/2024/p2"]
+
+
+def test_texto_paginado_para_si_la_pagina_se_repite(nav_falso, hoy):
+    """F1-01 (Louder): si la página 3 repite la 2, no se piden las 400."""
+    lectores.MACROS.update({"ART": r"(?P<artista>[^–«\n]+?)"})
+    cfg = {"id": "rep", "nombre": "R", "lector": "texto", "rol": "listado", "familia": "country",
+           "urls": ["https://x.example/p1"], "fecha_es": "lanzamiento",
+           "paginacion": {"plantilla": "https://x.example/p{n}", "desde": 2, "hasta": 50},
+           "texto": {"marcas": {"em": "«»"}},
+           "patrones": [r"^{{ART}}\\s+–\\s+«(?P<titulo>[^»]+)»"]}
+    nav = nav_falso({"https://x.example/p1": PAGINA, "https://x.example/p2": PAGINA, "https://x.example/p3": PAGINA})
+    res = leer_fuente(nav, cfg, hoy)
+    assert res.paginas <= 3

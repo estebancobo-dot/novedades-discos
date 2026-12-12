@@ -1,0 +1,671 @@
+{
+ "fecha": "2026-12-13",
+ "criterios": {
+  "1.4.3": "contraste de texto ≥ 4,5:1 (axe-core, regla color-contrast)",
+  "1.4.11": "borde de campos de texto, fechas y selectores ≥ 3:1 frente al fondo (cálculo propio; las casillas nativas se excluyen)",
+  "2.4.7": "contorno visible al tabular (24 pulsaciones de Tab por pantalla, modo claro)",
+  "2.4.11": "el control enfocado no queda tapado por la cabecera, la barra inferior, una lista o un velo",
+  "2.5.8": "controles ≥ 24 px",
+  "1.4.4": "letra ≥ 13 px"
+ },
+ "herramienta": "tests/e2e/auditoria_visual.cjs (15 pantallas × móvil 412 / escritorio 1280 × claro / oscuro; datos reales)",
+ "antes": {
+  "fuente": "web publicada https://estebancobo-dot.github.io/novedades-discos/ el 13-dic, antes de los arreglos",
+  "totales": {
+   "campos_borde_bajo_3": 72,
+   "foco_sin_contorno": 10,
+   "foco_tapado": 20,
+   "texto_bajo_4_5_axe": 0,
+   "controles_menores_24": 0,
+   "letra_menor_13": 0
+  }
+ },
+ "despues": {
+  "fuente": "sitio local con los arreglos de N9.24 (se repite sobre la publicada tras el despliegue)",
+  "totales": {
+   "campos_borde_bajo_3": 0,
+   "foco_sin_contorno": 0,
+   "foco_tapado": 0,
+   "texto_bajo_4_5_axe": 0,
+   "controles_menores_24": 0,
+   "letra_menor_13": 0
+  }
+ },
+ "excluidos": [
+  "input.fDesde / input.fHasta: la 4.ª parada del Tab es el botón nativo del calendario, que dibuja su propio foco (comprobado: :focus-visible es falso ahí)",
+  "button.tarjeta: el contorno está en su hijo .portada (medido en el hijo)",
+  "texto «sr» (solo para lectores de pantalla)"
+ ],
+ "pantallas": {
+  "novedades-tarjetas": {
+   "movil-light": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": 24,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "escritorio-light": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": 24,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "movil-dark": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": null,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "escritorio-dark": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": null,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   }
+  },
+  "novedades-lista": {
+   "movil-light": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": 24,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "escritorio-light": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": 24,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "movil-dark": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": null,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "escritorio-dark": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": null,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   }
+  },
+  "novedades-tabla": {
+   "movil-light": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": 24,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "escritorio-light": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": 24,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "movil-dark": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": null,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "escritorio-dark": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": null,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   }
+  },
+  "lo-mejor": {
+   "movil-light": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": 24,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "escritorio-light": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": 24,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "movil-dark": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": null,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "escritorio-dark": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": null,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   }
+  },
+  "proximos-calendario": {
+   "movil-light": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": 24,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "escritorio-light": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": 24,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "movil-dark": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": null,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "escritorio-dark": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": null,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   }
+  },
+  "proximos-esperados": {
+   "movil-light": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": 24,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "escritorio-light": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": 24,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "movil-dark": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": null,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "escritorio-dark": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": null,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   }
+  },
+  "mi-musica": {
+   "movil-light": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": 24,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "escritorio-light": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": 24,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "movil-dark": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": null,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "escritorio-dark": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": null,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   }
+  },
+  "artista": {
+   "movil-light": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": 24,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "escritorio-light": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": 24,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "movil-dark": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": null,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "escritorio-dark": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": null,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   }
+  },
+  "buscador-sugerencias": {
+   "movil-light": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": 24,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "escritorio-light": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": 24,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "movil-dark": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": null,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "escritorio-dark": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": null,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   }
+  },
+  "buscador-sin-resultados": {
+   "movil-light": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": 24,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "escritorio-light": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": 24,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "movil-dark": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": null,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "escritorio-dark": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": null,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   }
+  },
+  "filtros": {
+   "movil-light": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": 24,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "escritorio-light": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": 24,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "movil-dark": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": null,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "escritorio-dark": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": null,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   }
+  },
+  "generos": {
+   "movil-light": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": 24,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "escritorio-light": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": 24,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "movil-dark": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": null,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "escritorio-dark": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": null,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   }
+  },
+  "leyenda": {
+   "movil-light": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": 12,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "escritorio-light": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": 12,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "movil-dark": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": null,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "escritorio-dark": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": null,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   }
+  },
+  "ficha": {
+   "movil-light": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": 24,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "escritorio-light": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": 24,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "movil-dark": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": null,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "escritorio-dark": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": null,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   }
+  },
+  "pie": {
+   "movil-light": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": 24,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "escritorio-light": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": 24,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "movil-dark": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": null,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   },
+   "escritorio-dark": {
+    "texto_bajo_4_5_axe": 0,
+    "campos_borde_bajo_3": 0,
+    "campos_borde_ejemplos": [],
+    "controles_menores_24": 0,
+    "letra_menor_13": 0,
+    "foco_paradas": null,
+    "foco_sin_contorno": [],
+    "foco_tapado": null
+   }
+  }
+ }
+}

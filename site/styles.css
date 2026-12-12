@@ -127,7 +127,7 @@ button, input { font: inherit; color: inherit; }
 
 /* ---------- semanas y cuadrícula ---------- */
 main { padding: 0 var(--gutter) 40px; max-width: 1280px; margin: 0 auto; }
-.estado { color: var(--tinta-suave); text-align: center; padding: 40px 0; }
+.estado { color: var(--tinta-suave); text-align: center; padding: 40px 0; margin: 0; }   /* margin 0: el margen de 15 px de <p> se colapsaba hacia fuera de main y desplazaba todo al llegar los datos (CLS) */
 .semana { margin-top: 22px; }
 .semana h2 {
   font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--tinta-suave);
@@ -982,7 +982,7 @@ section.semana:nth-of-type(n+3), .bloque:nth-of-type(n+3) { content-visibility: 
 .d-tope a { display: inline-flex; align-items: center; min-height: 24px; }
 /* A13: escritorio: contenido del artista a un ancho de lectura y cabecera en dos columnas */
 @media (min-width: 900px) {
-  main.pagina-artista { max-width: 1040px; }
+  main.pagina-artista, html.carga-artista main { max-width: 1040px; }
   .artista-cab { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 32px; align-items: start; }
   .artista-cab .a-der .a-resumen { margin-top: 4px; }
   .artista-cab .a-der { min-width: 0; }
@@ -1000,3 +1000,20 @@ section.semana:nth-of-type(n+3), .bloque:nth-of-type(n+3) { content-visibility: 
 .previa .fantasma { visibility: hidden; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .14s; }
 @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+
+/* N9.24 (WCAG 1.4.11, 13-dic): el borde de los campos de texto, fechas y selectores se distingue del fondo con ≥ 3:1 (antes 1,2–1,6:1, medido con tests/e2e/auditoria_visual.cjs en la web publicada) */
+:root { --borde-campo: #857a6d; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --borde-campo: #7b6e63; } }
+:root[data-theme="dark"] { --borde-campo: #7b6e63; }
+input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]), select:not([hidden]), textarea,
+.busca-sub input, .fila-ordenar select, .d-orden select, #ficha #fServicio, .panel input[type="date"], .panel #fSello, #fPais, #idioma, .idioma select { border-color: var(--borde-campo); }
+
+/* N9.53 (buscador, 13-dic): en escritorio la lista de sugerencias mide como un cuadro de búsqueda (520 px, pegada a la derecha) y no 1.250 px, donde el tipo y el nº de discos quedaban a 1.000 px de distancia */
+@media (min-width: 900px) { .sugerencias { left: auto; right: 0; width: min(520px, 100%); } }
+
+/* N9.24/N9.88 (CLS de ?artista= directo, 13-dic): la página del artista no lleva pestañas de familia ni atajos de fecha; se ocultan desde el primer pintado (clase puesta en index.html) para que la cabecera no encoja 52 px al llegar los datos (CLS 0,106 en escritorio) */
+html.carga-artista #familias, html.carga-artista #rapidos { display: none; }
+html.carga-artista .pagina-barra[hidden] { display: flex !important; visibility: hidden; min-height: 54px; }       /* su sitio, reservado hasta que llega el artista */
+
+/* N9.24 (WCAG 2.4.7): las fechas Desde/Hasta del panel de filtros muestran el contorno al tabular (su regla de caja pisaba el contorno general) */
+.panel input[type="date"]:focus-visible, #fSello:focus-visible, #fPais:focus-visible, #idioma:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
