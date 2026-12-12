@@ -116,7 +116,7 @@ tarea y cómo se valida). Un hueco sin tarea no existe: todos tienen la suya (§
   - **FIC-1** Sin reseñas la sección ocupa un título grande y debajo «No reviews found yet» (en la captura:
     «What the critics say» pegado a la descripción del subgénero, sin aire). El título grande para decir «nada» es
     ruido; una referencia como ADM simplemente no muestra la sección. → **N9.6**. Valida X62.
-  - **FIC-2** Los botones de acción pasan a **dos filas**: «Compartir» queda solo en la segunda. → N9.6.
+  - **FIC-2 (observado, sin tarea)** En móvil «Compartir» queda solo en una segunda fila. Al comprobarlo con la ficha de escritorio se ve que es un reparto primarias (guardar) / secundarias (compartir): con los textos en español no caben 4 botones en 380 px sin recortar el texto. Se deja.
   - **FIC-3** El control anterior/siguiente se dibuja como una píldora con un círculo superpuesto (borde doble)
     que parece un defecto. → N9.6.
   - **FIC-4** Enlaces del artista/sello dentro de la ficha de 18-19 px de alto (G3). → N9.7.
@@ -205,7 +205,7 @@ tamaño táctil), después pantallas concretas, por último lo opcional.
 | 3 | N9.3 Pestañas de familia | NOV-2, GEN-2 | medio | scroll horizontal en iOS |
 | 4 | N9.4 Búsqueda y vacío | NOV-3, BUS-1, BUS-2 | medio | no romper X-pruebas de búsqueda existentes |
 | 5 | N9.5 Mi música vacío | MIA-1, MIA-2 | bajo | — |
-| 6 | N9.6 Ficha | FIC-1, FIC-2, FIC-3, FIC-5 | medio | la ficha tiene muchas pruebas (X-ficha) |
+| 6 | N9.6 Ficha | FIC-1, FIC-3, FIC-5 | medio | la ficha tiene muchas pruebas (X-ficha) |
 | 7 | N9.8 Filtros: fechas | FIL-1 | medio | muchas pruebas de fechas |
 | 8 | N9.9 Calendario | PRO-1 | bajo | — |
 | 9 | N9.10 Géneros: saltos | GEN-1 | bajo | — |
@@ -227,7 +227,7 @@ Cada una está también en `data/tareas.yaml` con `pasos`, `cambios`, `valida` y
 | **N9.3** | `site/styles.css`: degradado en el borde derecho de `#familias` mientras haya más pestañas; `site/app.js`: al pintar, `scrollIntoView({inline:'center'})` de la pestaña activa; asegurar que «Géneros» es alcanzable | X59: a 412 px, tras deslizar `#familias` a la derecha, «Géneros» está dentro de la pantalla y la pestaña activa siempre es visible |
 | **N9.4** | `site/app.js`: con `estado.q` ocultar `#rapidos` y mostrar «Buscando en todos los años»; vacío con texto «Nada para «x»», botón «Quitar filtros» dentro del área y, si hay parecidos, la lista «¿Quisiste decir…?»; `site/i18n/*.json` | X60: con búsqueda no hay chips de fechas visibles y no hay ninguno marcado; con una búsqueda sin resultados hay un botón dentro de `#contenido` que restablece y devuelve discos |
 | **N9.5** | `site/app.js`: estado vacío de Mi música con botón «Ver novedades» (va a la sección Novedades) y ocultar familias y Filtros en esa vista mientras esté vacía | X61: en `?milista=1` vacío hay un botón dentro de `#contenido` que lleva a Novedades |
-| **N9.6** | `site/app.js` y `styles.css`: sin reseñas, una línea gris «Aún sin reseñas» en lugar de título grande; margen superior ≥ 16 px entre descripción del subgénero y la sección siguiente; acciones en una sola fila (Compartir como icono); control anterior/siguiente con un solo borde | X62: en una ficha sin reseñas no hay `h3` de reseñas vacío; las 4 acciones tienen el mismo `top`; el margen entre bloques ≥ 16 px |
+| **N9.6** | `site/app.js` y `styles.css`: sin reseñas, una línea gris «Aún sin reseñas» en lugar de título grande; margen superior ≥ 16 px entre descripción del subgénero y la sección siguiente; acciones en una sola fila (); control anterior/siguiente con un solo borde | X62: en una ficha sin reseñas no hay `h3` de reseñas vacío; el margen tras la descripción ≥ 16 px; los dos botones anterior/siguiente sin radio de círculo |
 | **N9.7** | `site/styles.css`: área de toque mínima 44 px (padding o `::after`) para «Ver todo», enlaces del pie, casillas y enlaces de la ficha y la estadística del artista, sin cambiar su aspecto; comprobar que el foco no queda tapado por la barra inferior | X63: en Novedades, Lo mejor, Filtros y ficha, **0** controles visibles con ancho o alto < 24 px y «Ver todo», pie y casillas ≥ 44 px de alto |
 | **N9.8** | `site/index.html` y `app.js`: una sola sección «Fechas» con chips de periodo y, plegado, «Elegir mes» y Desde/Hasta; quitar el hueco de «Año y mes» | X64: el panel tiene una sola cabecera de fechas; ninguna sección colapsada deja más de 8 px de hueco |
 | **N9.9** | `site/styles.css`: el número del día dentro de una pastilla con fondo (contraste ≥ 4,5 : 1 con el texto) | X65: cada celda con portada tiene el número con fondo opaco ≥ 80 % y contraste calculado ≥ 4,5 |

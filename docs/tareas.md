@@ -29,7 +29,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 18 | N9.3 | Pestañas de familia: indicio de que se desliza, pestaña activa siempre visible y «Géneros» alcanzable en móvil | pendiente | N9.7 | no |  | después |
 | 19 | N9.4 | Búsqueda: sin chips de fechas ni «Reciente» marcado al buscar, y estado vacío con salida (botón Quitar filtros dentro, qué se buscó, parecidos) | pendiente | N9.3 | no |  | después |
 | 20 | N9.5 | Mi música vacío: botón «Ver novedades» y sin controles que no sirven | pendiente | N9.4 | no |  | después |
-| 21 | N9.6 | Ficha: sin reseñas una línea gris en vez de título grande, aire entre bloques, 4 acciones en una fila y control anterior/siguiente con un solo borde | pendiente | N9.5 | no |  | después |
+| 21 | N9.6 | Ficha: sin reseñas sección compacta en vez de título grande, aire tras la descripción del subgénero y control anterior/siguiente con un solo borde | pendiente | N9.5 | no |  | después |
 | 22 | N9.8 | Filtros: una sola sección «Fechas» (chips, y plegados «Elegir mes» y Desde/Hasta) y sin hueco vacío en «Año y mes» | pendiente | N9.6 | no |  | después |
 | 23 | N9.9 | Calendario de Próximos: número del día legible sobre la portada (pastilla con fondo, contraste ≥ 4,5) | pendiente | N9.8 | no |  | después |
 | 24 | N9.10 | Géneros: fila pegajosa para saltar entre familias y barra inferior sin destino activo | pendiente | N9.9 | no |  | después |
@@ -106,13 +106,12 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 2. Ocultar familias y Filtros mientras Mi música esté vacía
 3. Añadir X61 a web.mjs y a requisitos (W13)
 
-**N9.6** — Ficha: sin reseñas una línea gris en vez de título grande, aire entre bloques, 4 acciones en una fila y control anterior/siguiente con un solo borde
+**N9.6** — Ficha: sin reseñas sección compacta en vez de título grande, aire tras la descripción del subgénero y control anterior/siguiente con un solo borde
 
 1. Sección de reseñas vacía = una línea «Aún sin reseñas»
 2. Margen superior ≥ 16 px tras la descripción del subgénero
-3. Compartir como icono para que quepan 4 acciones
-4. Arreglar el borde doble de anterior/siguiente
-5. Añadir X62 a web.mjs y a requisitos (W13)
+3. Arreglar el borde doble de anterior/siguiente
+4. Añadir X62 a web.mjs y a requisitos (W13)
 
 **N9.8** — Filtros: una sola sección «Fechas» (chips, y plegados «Elegir mes» y Desde/Hasta) y sin hueco vacío en «Año y mes»
 
@@ -339,7 +338,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.3 | Pestañas de familia: indicio de que se desliza, pestaña activa siempre visible y «Géneros» alcanzable en móvil | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X59: a 412 px, tras deslizar #familias a la derecha «Géneros» está en pantalla y la pestaña activa es visible | pendiente |
 | N9.4 | Búsqueda: sin chips de fechas ni «Reciente» marcado al buscar, y estado vacío con salida (botón Quitar filtros dentro, qué se buscó, parecidos) | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X60: con q no hay chips de fechas marcados; una búsqueda sin resultados muestra en #contenido un botón que restablece y devuelve discos | pendiente |
 | N9.5 | Mi música vacío: botón «Ver novedades» y sin controles que no sirven | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X61: en ?milista=1 vacío hay un botón dentro de #contenido que lleva a Novedades | pendiente |
-| N9.6 | Ficha: sin reseñas una línea gris en vez de título grande, aire entre bloques, 4 acciones en una fila y control anterior/siguiente con un solo borde | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X62: ficha sin reseñas sin h3 vacío; las 4 acciones con el mismo top; margen entre bloques ≥ 16 px | pendiente |
+| N9.6 | Ficha: sin reseñas sección compacta en vez de título grande, aire tras la descripción del subgénero y control anterior/siguiente con un solo borde | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X62: ficha sin reseñas con sección compacta (≤ 14 px), ≥ 16 px de aire tras la descripción y anterior/siguiente sin círculo | pendiente |
 | N9.8 | Filtros: una sola sección «Fechas» (chips, y plegados «Elegir mes» y Desde/Hasta) y sin hueco vacío en «Año y mes» | site/index.html, tests/e2e/web.mjs, data/requisitos.yaml | X64: el panel tiene una sola cabecera de fechas y ninguna sección plegada deja más de 8 px de hueco | pendiente |
 | N9.9 | Calendario de Próximos: número del día legible sobre la portada (pastilla con fondo, contraste ≥ 4,5) | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | X65: cada celda con portada tiene el número con fondo opaco ≥ 80 % y contraste ≥ 4,5 | pendiente |
 | N9.10 | Géneros: fila pegajosa para saltar entre familias y barra inferior sin destino activo | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X66: tocar una familia desplaza hasta su bloque; ningún destino de la barra inferior activo en Géneros | pendiente |

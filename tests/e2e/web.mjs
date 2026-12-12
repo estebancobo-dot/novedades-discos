@@ -2124,6 +2124,25 @@ for (const ancho of [412, 1280]) {
   comprobar(hay && !dest.url.includes('milista') && dest.tarjetas > 0, `N9.5: Mi música vacío tiene botón «Ver novedades» (${hay}) y lleva a Novedades (${dest.tarjetas} discos, sección ${dest.activa})`, 'X61');
   await ctx.close();
 }
+// X62 (N9.6): ficha de un disco sin reseñas: sección compacta (no un título grande), 16 px de aire tras la descripción del subgénero y anterior/siguiente con un solo borde
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p);
+  const id = await p.evaluate(() => { const d = DATOS.discos.find(x => !x.n_resenas && x.subgeneros.length && x.fecha >= '2026-01-01'); return d?.id; });
+  await p.evaluate(i => { location.hash = 'disco=' + i; }, id);
+  await p.waitForSelector('#ficha[open] .f-cuerpo', { timeout: 15000 }); await p.waitForTimeout(500);
+  const r = await p.evaluate(() => {
+    const h = document.querySelector('#ficha .f-seccion'), desc = [...document.querySelectorAll('#ficha .sub-desc')].pop();
+    const nav = [];
+    return { vacia: h?.classList.contains('vacia'), fs: h ? parseFloat(getComputedStyle(h).fontSize) : 99,
+      aire: desc && h ? Math.round(h.getBoundingClientRect().top - desc.getBoundingClientRect().bottom) : -1, nav };
+  });
+  await p.keyboard.press('Escape'); await p.evaluate(() => { history.replaceState(null, '', location.pathname); });
+  await listoN9(p); await p.locator('.tarjeta').first().click(); await p.waitForSelector('#ficha[open] .f-nav button'); await p.waitForTimeout(300);
+  r.nav = await p.evaluate(() => [...document.querySelectorAll('#ficha .f-nav button')].map(b => getComputedStyle(b).borderRadius));
+  comprobar(r.vacia && r.fs <= 14 && r.aire >= 16 && r.nav.length === 2 && r.nav.every(b => b === '0px'), `N9.6: sin reseñas la sección es compacta (${r.fs}px), ${r.aire}px de aire tras la descripción y botones anterior/siguiente sin círculo (${r.nav})`, 'X62');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta

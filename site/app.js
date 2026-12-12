@@ -1576,7 +1576,7 @@ async function abrirFicha(id) {
     <div class="f-cuerpo">
       <div class="chips">${subs || `<span class="aviso">${t("ficha.sin_subgenero")}</span>`}</div>${descs}
       ${d.dicen?.length ? `<h3>${t("ficha.resumen")}</h3><ul class="dicen">${d.dicen.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
-      <h2 class="f-seccion">${t("ficha.critica")}</h2>
+      <h2 class="f-seccion${d.resenas.length ? "" : " vacia"}">${t("ficha.critica")}</h2>
       ${htmlCritica(d)}
       ${d.listas?.length ? `<h3>${t("ficha.listas")}</h3><ul class="f-lista listas-anio">${d.listas.map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}
       ${d.canciones?.length ? htmlCanciones(d.canciones, d) : ""}

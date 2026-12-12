@@ -811,3 +811,10 @@ label.con-resenas { display: flex; align-items: center; gap: 8px; min-height: 44
 .vacio-caja p { margin: 0; }
 .vacio-nota { color: var(--tinta-suave); font-size: 13px; }
 .vacio-salida { min-height: 44px; padding: 0 18px; font-weight: 600; color: var(--acento); }
+
+/* N9.6: sin reseñas la sección es una etiqueta pequeña con su aviso (no un título grande para decir «nada») y con aire respecto a la descripción del subgénero */
+.f-seccion.vacia { font-family: inherit; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--tinta-suave); margin: 20px 0 4px; }
+.f-seccion.vacia + .aviso { margin-top: 0; }
+.sub-desc:last-of-type { margin-bottom: 16px; }
+/* anterior / siguiente: un solo borde (antes cada botón era un círculo dentro de una píldora) */
+dialog#ficha .f-barra .f-nav button { border-radius: 0; width: 48px; }
