@@ -74,7 +74,7 @@ jobs:
         if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
       # ---- La web PUBLICADA funciona (navegador real, español e inglés): si no, la ejecución sale en rojo ----
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: {node-version: 22}
       - name: Comprobar la web publicada
         run: |
