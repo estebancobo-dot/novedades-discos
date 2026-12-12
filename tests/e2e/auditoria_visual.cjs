@@ -64,7 +64,7 @@ const fs = require('fs');
       'pie': async () => { await ir(''); await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(500); },
     };
     for (const [pn, f] of Object.entries(pantallas)) {
-      try { await f(); const a = await p.evaluate(auditar); a.foco = esquema === 'light' ? await foco(p) : undefined; a.errores = errs.slice(-2);
+      try { await p.goto(base); await p.evaluate(() => localStorage.clear()); await f(); const a = await p.evaluate(auditar); a.foco = esquema === 'light' ? await foco(p) : undefined; a.errores = errs.slice(-2);
         (res[pn] = res[pn] || {})[dn + '-' + esquema] = a;
         if (esquema === 'light') await p.screenshot({ path: `${out}${pn}-${dn}.png` });
       } catch (e) { (res[pn] = res[pn] || {})[dn + '-' + esquema] = { error: String(e).slice(0, 120) }; }
