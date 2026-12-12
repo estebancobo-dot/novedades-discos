@@ -327,6 +327,8 @@ web:
   under_radar: {resenas: 2, fama_max: 31, max: 8}
   # Cuántos discos enseña cada ranking de "Lo mejor"
   ranking_max: {anio: 100, mes: 50, semana: 20}
+  # N9.62: filtro «Reseñado por»: solo los medios que reseñaron al menos este número de discos
+  filtro_medios: {minimo_discos: 200}
   # Ficha: reseñas que se ven antes de «Ver las N reseñas» (U5)
   resenas_visibles: 6
   cita_max: 200

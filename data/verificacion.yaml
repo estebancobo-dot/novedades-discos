@@ -42,3 +42,6 @@ cambios:
   - {tarea: N9.76, ver: "Semanas lejanas sin pintar hasta acercarse", archivo: styles.css, marca: "content-visibility: auto"}
   - {tarea: N9.75, ver: "La ficha no baja el año con conexión lenta", archivo: app.js, marca: "conexionRapida"}
   - {tarea: N9.80, ver: "El año entero solo se baja al llegar a «Parecidos»", archivo: app.js, marca: "pintarRelacionados"}
+  - {tarea: N9.12, ver: "Escritorio: los 4 destinos en la misma fila que la marca y el buscador", archivo: app.js, marca: "colocarSecciones"}
+  - {tarea: N9.22, ver: "Teclado: las flechas cambian de pestaña y Escape devuelve el foco", archivo: app.js, marca: "N9.22 (APG)"}
+  - {tarea: N9.62, ver: "Filtros: «Reseñado por» (medio)", archivo: app.js, marca: "pintarMedios"}

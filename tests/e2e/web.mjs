@@ -4,6 +4,7 @@
 // cambia de vista y orden, y que los estados vacíos y los enlaces básicos funcionan.
 import http from 'node:http';
 import fs from 'node:fs';
+import zlib from 'node:zlib';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 
@@ -2611,6 +2612,60 @@ for (const [ancho, tope] of [[412, 0.06], [1280, 0.03]]) {
     const orden = DATOS.discos.filter(x => x.fecha.startsWith(a)).sort((x, y) => y.puntos - x.puntos || y.fecha.localeCompare(x.fecha));
     return { detalle, calculado: orden.findIndex(x => x.id === i) + 1, texto: document.querySelector('#ficha .f-puesto')?.textContent || '' }; }, id);
   comprobar(antes === 0 && r.detalle === r.calculado && r.detalle >= 1 && new RegExp('\\b' + r.detalle + '\\b').test(r.texto), `N9.80: el puesto del año viene en el detalle (${r.detalle}) igual que calculado con el año (${r.calculado}), sin pedir el año al abrir (${antes} peticiones); texto «${r.texto.replace(/\s+/g, ' ')}»`, 'X104');
+  await ctx.close();
+}
+}
+// N9.12 / N9.22 / N9.62 (línea A, 13-dic): cabecera en una fila, teclado (APG) y filtro «Reseñado por»
+if (corre('C')) {
+// X120 (N9.12): a 1280 px los 4 destinos van en la misma fila que la marca y el buscador (una sola barra); en el móvil siguen abajo, fijos
+{
+  const ctx = await ctxN9(1280); const p = await ctx.newPage(); await listoN9(p);
+  const r = await p.evaluate(() => { const fila = document.querySelector('.cab-fila'), nav = document.querySelector('#secciones'); const bs = [...nav.querySelectorAll('button')].filter(b => b.offsetParent);
+    const rn = nav.getBoundingClientRect(), rf = fila.getBoundingClientRect(), rm = document.querySelector('.marca').getBoundingClientRect(), rq = document.querySelector('#q').getBoundingClientRect();
+    return { dentro: nav.parentNode === fila, n: bs.length, alto: Math.round(rf.height), mismaFila: rn.top >= rf.top - 1 && rn.bottom <= rf.bottom + 1 && rn.left >= rm.right - 1 && rn.right <= rq.left + 1,
+      sinDesborde: document.documentElement.scrollWidth <= innerWidth, cab: Math.round(document.querySelector('.cab').getBoundingClientRect().height) }; });
+  comprobar(r.dentro && r.n === 4 && r.mismaFila && r.alto <= 80 && r.sinDesborde, `N9.12: a 1280 px los 4 destinos (${r.n}) están en la fila de la marca y el buscador (fila de ${r.alto} px ≤ 80; cabecera entera ${r.cab} px) sin desborde`, 'X120');
+  await p.setViewportSize({ width: 412, height: 923 }); await p.waitForTimeout(300);
+  const m = await p.evaluate(() => { const nav = document.querySelector('#secciones'); const r = nav.getBoundingClientRect(); return { fijo: getComputedStyle(nav).position === 'fixed', abajo: Math.abs(r.bottom - innerHeight) <= 1, fuera: nav.parentNode === document.body }; });
+  comprobar(m.fijo && m.abajo && m.fuera, `N9.12: al estrecharse a 412 px la barra de destinos vuelve abajo (fija ${m.fijo}, abajo ${m.abajo}, fuera de la cabecera ${m.fuera})`, 'X120');
+  await ctx.close();
+}
+// X121 (N9.22): Escape cierra la ficha y la leyenda y el foco vuelve a lo que las abrió; las pestañas de familia responden a las flechas
+{
+  const ctx = await ctxN9(1280); const p = await ctx.newPage(); await listoN9(p);
+  await p.focus('.tarjeta'); const idT = await p.evaluate(() => document.activeElement.dataset.id);
+  await p.keyboard.press('Enter'); await p.waitForSelector('#ficha[open] .f-cuerpo', { timeout: 30000 });
+  await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+  const f = await p.evaluate(() => ({ abierta: document.querySelector('#ficha').open, id: document.activeElement?.dataset?.id || document.activeElement?.tagName }));
+  comprobar(!f.abierta && f.id === idT, `N9.22: Escape cierra la ficha (abierta ${f.abierta}) y el foco vuelve a la tarjeta que la abrió (${f.id} = ${idT})`, 'X121');
+  const hayLey = await p.evaluate(() => !!document.querySelector('.abre-leyenda'));
+  if (hayLey) {
+    await p.focus('.abre-leyenda'); await p.keyboard.press('Enter'); await p.waitForTimeout(200);
+    const abre = await p.evaluate(() => document.querySelector('#leyenda').open);
+    await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+    const l = await p.evaluate(() => ({ abierta: document.querySelector('#leyenda').open, clase: document.activeElement?.className }));
+    comprobar(abre && !l.abierta && /abre-leyenda/.test(l.clase), `N9.22: Escape cierra la leyenda y el foco vuelve a su botón (${l.clase})`, 'X121');
+  }
+  await p.evaluate(() => document.querySelector('#familias [role="tab"]').focus());
+  const antes = await p.evaluate(() => document.querySelector('#familias [aria-selected="true"]')?.dataset.f);
+  await p.keyboard.press('ArrowRight'); await p.waitForTimeout(400);
+  const t1 = await p.evaluate(() => ({ sel: document.querySelector('#familias [aria-selected="true"]')?.dataset.f, foco: document.activeElement?.closest('#familias') ? document.activeElement.dataset.f : null }));
+  await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(400);
+  const t2 = await p.evaluate(() => document.querySelector('#familias [aria-selected="true"]')?.dataset.f);
+  comprobar(t1.sel && t1.sel !== antes && t1.foco === t1.sel && t2 === antes, `N9.22: las flechas cambian de pestaña de familia (${antes} → ${t1.sel} → ${t2}) y el foco se queda en la activa (${t1.foco})`, 'X121');
+  await ctx.close();
+}
+// X122 (N9.62): filtro «Reseñado por»: el índice lleva los medios, el filtro deja solo discos reseñados por ese medio y el índice pesa < 60 KB más
+{
+  const ctx = await ctxN9(412); const p = await ctx.newPage(); await listoN9(p, '?desde=2000-01-01');
+  const r = await p.evaluate(() => ({ medios: (DATOS.medios || []).length, conMedios: DATOS.discos.filter(d => d.medios?.length).length, json: JSON.stringify(DATOS.discos.map(d => d.medios || 0)) }));
+  const kb = Math.round(zlib.gzipSync(r.json).length / 1024 * 10) / 10;
+  comprobar(r.medios >= 1 && r.conMedios > 0 && kb < 60, `N9.62: el índice lleva ${r.medios} medios en ${r.conMedios} discos y el campo pesa ${kb} KB comprimido (< 60)`, 'X122');
+  await p.click('#abrirFiltros'); await p.waitForTimeout(200);
+  const op = await p.evaluate(() => [...document.querySelectorAll('#fMedio option')].map(o => o.value).filter(Boolean)[0]);
+  await p.selectOption('#fMedio', op); await p.waitForTimeout(300); await p.click('#cerrarFiltros'); await p.waitForTimeout(300);
+  const f = await p.evaluate(m => { const i = DATOS.medios.findIndex(x => x.id === m); const vis = DATOS.discos.filter(d => pasa(d)); return { n: vis.length, todos: vis.every(d => (d.medios || []).includes(i)), etiqueta: [...document.querySelectorAll('#activos .chip')].some(c => /Reseñado por/.test(c.textContent)), url: location.search }; }, op);
+  comprobar(op && f.n > 0 && f.todos && f.etiqueta && /medio=/.test(f.url), `N9.62: con el medio «${op}» quedan ${f.n} discos y todos lo llevan; sale la etiqueta y la dirección guarda el filtro (${f.url})`, 'X122');
   await ctx.close();
 }
 }
