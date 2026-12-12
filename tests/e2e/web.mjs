@@ -855,7 +855,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     await p.goto(BASE, { waitUntil: 'networkidle' });
     await p.fill('#q', idDisco.titulo.slice(0, 7)); await p.waitForTimeout(1200);
     await toques('encontrar un disco por su nombre', [() => p.click(`#sugerencias [data-id="${idDisco.id}"]`)],
-      () => p.locator(`dialog#ficha[open][data-id="${idDisco.id}"]`).count().then(n => n === 1));
+      () => p.locator(`dialog#ficha[open][data-id="${idDisco.id}"]`).waitFor({ timeout: 6000 }).then(() => true).catch(() => false));      // espera a que abra (en GitHub tarda más de 350 ms)
     await p.goto(BASE, { waitUntil: 'networkidle' });
     await toques('lo mejor del mes de country', [() => seccion(p, 'mejor'), () => p.click('#familias [data-f="country"]'),
       () => p.click('.periodos button[data-periodo="mes"]')], () => p.locator('.ranking-disco').count().then(n => n > 0));
