@@ -381,6 +381,17 @@ function pintarFamilias() {
     if (estado.familia !== "todas") estado.subs = new Set([...estado.subs].filter(s => s === SIN_SUB || SUB[s]?.familias?.includes(estado.familia)));
     estado.tandas = 1; actualizar();
   };
+  // N9.3: la pestaña activa siempre se ve y un degradado avisa de que hay más a los lados (Géneros es la última)
+  const avisar = () => {
+    const mas = [nav.scrollLeft > 4 ? "izq" : "", nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 4 ? "der" : ""].filter(Boolean).join(" ");
+    if (nav.dataset.mas !== mas) nav.dataset.mas = mas;
+  };
+  const activa = nav.querySelector('[aria-selected="true"]');
+  if (activa && nav.scrollWidth > nav.clientWidth) {
+    const a = activa.getBoundingClientRect(), n = nav.getBoundingClientRect();
+    if (a.left < n.left || a.right > n.right) nav.scrollLeft += (a.left + a.width / 2) - (n.left + n.width / 2);
+  }
+  nav.onscroll = avisar; avisar();
 }
 
 // Nota en cuadro de color, como Metacritic: verde ≥ 8, amarillo 6–7,9, rojo < 6.
@@ -475,7 +486,7 @@ function rangosRapidos() {
 const RAPIDOS_ARRIBA = ["recientes", "semana", "30", "anio", "todo"];
 function pintarRapidos() {
   // W9: las fechas rápidas, solo en Novedades (en Lo mejor, Próximos, Mi música y el artista no hacen nada)
-  $("#rapidos").hidden = seccionActual() !== "novedades" || !!estado.artista || estado.generos;
+  $("#rapidos").hidden = seccionActual() !== "novedades" || !!estado.artista || estado.generos || !!estado.q;      // N9.4: al buscar se mira en todos los años, los chips de fechas engañan
   // arriba, nombres cortos (X27: así caben enteros en una fila en el móvil); en Filtros, los largos
   const chip = corto => ([k, d, h]) => `<button class="chip chip-sm" data-rapido="${k}"
     aria-pressed="${estado.desde === d && estado.hasta === h}">${t(corto && ["semana", "anio", "todo"].includes(k) ? "rapidoc." + k : "rapido." + k)}</button>`;
@@ -536,7 +547,12 @@ function pintar() {
   if (!lista.length && !(info && info.tipo === "listas")) {
     // una búsqueda sin resultados (p. ej. con una errata: «Intesifier»): los artistas y discos de nombre más parecido
     const parecidos = estado.q && !estado.milista ? parecidosA(estado.q) : [];
-    main.innerHTML = `<p class="estado">${estado.milista ? t("estado.lista_vacia") : t("estado.sin_resultados")}</p>`
+    // N9.4: el vacío ofrece una salida dentro del propio contenido (nada de texto seco): ver novedades o quitar filtros
+    const salida = estado.milista && !Object.keys(MI_LISTA).length
+      ? `<button class="chip vacio-salida" data-vacio-salida="novedades">${t("estado.ver_novedades")}</button>`
+      : `<button class="chip vacio-salida" data-vacio-salida="limpiar">${t("filtros.quitar_todo")}</button>`;
+    main.innerHTML = `<div class="estado vacio-caja"><p>${estado.milista ? t("estado.lista_vacia") : estado.q ? t("estado.nada_para", { q: estado.q }) : t("estado.sin_resultados")}</p>`
+      + (estado.q && !estado.milista ? `<p class="vacio-nota">${t("busqueda.todos_los_anios")}</p>` : "") + salida + `</div>`
       + (parecidos.length ? `<section class="bloque" data-seccion="quisiste"><h2><span>${t("busqueda.quisiste")}</span></h2><ul class="quisiste">${parecidos.map(x =>
         x.d ? `<li><button class="abre-ficha fila" data-id="${esc(x.d.id)}"><span class="s-tipo">${t("sug.disco")}</span> <b>${esc(x.d.titulo)}</b> <span>${esc(x.d.artista)}</span></button></li>`
             : `<li><button class="enlace-filtro" data-ir-artista="${esc(x.a)}"><span class="s-tipo">${t("sug.artista")}</span> <b>${esc(x.a)}</b></button></li>`).join("")}</ul></section>` : "");
@@ -1798,6 +1814,10 @@ function eventos() {
     const q = e.target.closest("[data-buscar]"); if (q) { estado.q = q.dataset.buscar; $("#q").value = estado.q; estado.orden = "fecha"; estado.desde = ""; estado.hasta = ""; estado.tandas = 1; actualizar(); }
   });
   $("#contenido").addEventListener("change", e => { if (e.target.id === "anio") { estado.anio = e.target.value; actualizar(); } });
+  $("#contenido").addEventListener("click", e => {       // N9.4: salida del estado vacío
+    const b = e.target.closest("[data-vacio-salida]"); if (!b) return;
+    if (b.dataset.vacioSalida === "novedades") irSeccion("novedades"); else $("#limpiar").click();
+  });
   $("#secciones").onclick = e => { const b = e.target.closest("[data-destino]"); if (b) irSeccion(b.dataset.destino); };
   $("#volver").onclick = () => { if (PASOS > 0) history.back(); else irSeccion("novedades"); };
   $("#btnDest").onclick = () => { estado.destacados = !estado.destacados; estado.tandas = 1; actualizar(); };

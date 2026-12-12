@@ -2089,6 +2089,41 @@ for (const ancho of [412, 1280]) {
   comprobar(a.peq.length === 0 && b.peq.length === 0 && c.peq.length === 0 && a.alto44 + b.alto44 + c.alto44 === 0, `N9.7: 0 controles < 24 px en Novedades (${a.peq}), Lo mejor (${b.peq}) y Filtros (${c.peq}); «Ver todo» y casillas ≥ 44 px (${a.alto44 + b.alto44 + c.alto44} fallan)`, 'X63');
   await ctx.close();
 }
+// X59 (N9.3): en móvil las pestañas de familia avisan de que hay más (degradado) y «Géneros», la última, se alcanza deslizando; la pestaña activa siempre se ve
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p);
+  const ini = await p.evaluate(() => { const n = document.querySelector('#familias'); return { mas: n.dataset.mas || '', desborda: n.scrollWidth > n.clientWidth }; });
+  await p.evaluate(() => { const n = document.querySelector('#familias'); n.scrollLeft = n.scrollWidth; });
+  await p.waitForTimeout(300);
+  const fin = await p.evaluate(() => { const n = document.querySelector('#familias'), g = n.querySelector('.f-generos').getBoundingClientRect(), r = n.getBoundingClientRect(); return { mas: n.dataset.mas || '', generos: g.left >= r.left - 1 && g.right <= r.right + 1 }; });
+  await p.click('#familias .f-generos'); await p.waitForTimeout(400);
+  const act = await p.evaluate(() => { const n = document.querySelector('#familias'), a = n.querySelector('[aria-selected="true"]').getBoundingClientRect(), r = n.getBoundingClientRect(); return a.left >= r.left - 1 && a.right <= r.right + 1; });
+  comprobar(ini.desborda && ini.mas.includes('der') && fin.generos && !fin.mas.includes('der') && act, `N9.3: degradado a la derecha al inicio («${ini.mas}»), «Géneros» visible al deslizar (${fin.generos}), sin degradado al final («${fin.mas}»), pestaña activa visible (${act})`, 'X59');
+  await ctx.close();
+}
+// X60 (N9.4): al buscar no hay chips de fechas (se busca en todos los años) y una búsqueda sin resultados ofrece, dentro del contenido, un botón que quita los filtros
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p, '?q=deerhoof');
+  const conBusqueda = await p.evaluate(() => ({ ocultos: document.querySelector('#rapidos').hidden, marcados: document.querySelectorAll('#rapidos [aria-pressed="true"]:not([hidden])').length && !document.querySelector('#rapidos').hidden, tarjetas: document.querySelectorAll('.tarjeta').length }));
+  await listoN9(p, '?q=zzzzqqq');
+  const vacio = await p.evaluate(() => ({ boton: !!document.querySelector('#contenido [data-vacio-salida="limpiar"]'), texto: document.querySelector('#contenido .vacio-caja')?.innerText || '' }));
+  await p.click('#contenido [data-vacio-salida="limpiar"]'); await p.waitForTimeout(500);
+  const tras = await p.evaluate(() => ({ q: document.querySelector('#q').value, tarjetas: document.querySelectorAll('.tarjeta').length }));
+  comprobar(conBusqueda.ocultos && !conBusqueda.marcados && conBusqueda.tarjetas > 0 && vacio.boton && /zzzzqqq/.test(vacio.texto) && tras.q === '' && tras.tarjetas > 0, `N9.4: al buscar las fechas rápidas se ocultan (${conBusqueda.ocultos}); sin resultados hay botón y dice qué se buscó («${vacio.texto.split('\n')[0]}»); al pulsarlo vuelven ${tras.tarjetas} discos`, 'X60');
+  await ctx.close();
+}
+// X61 (N9.5): Mi música vacío lleva a Novedades con un botón dentro del contenido
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p, '?milista=1');
+  const hay = await p.evaluate(() => !!document.querySelector('#contenido [data-vacio-salida="novedades"]'));
+  if (hay) { await p.click('#contenido [data-vacio-salida="novedades"]'); await p.waitForTimeout(500); }
+  const dest = await p.evaluate(() => ({ url: location.search, tarjetas: document.querySelectorAll('.tarjeta').length, activa: document.querySelector('#secciones [aria-current="page"], #secciones [aria-selected="true"], #secciones .activa')?.dataset.destino }));
+  comprobar(hay && !dest.url.includes('milista') && dest.tarjetas > 0, `N9.5: Mi música vacío tiene botón «Ver novedades» (${hay}) y lleva a Novedades (${dest.tarjetas} discos, sección ${dest.activa})`, 'X61');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta

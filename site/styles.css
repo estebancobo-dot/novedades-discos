@@ -800,3 +800,14 @@ dialog#ficha .ampliada .amp-x { position: absolute; top: 8px; right: 8px; width:
 input[type="checkbox"] { width: 24px; height: 24px; accent-color: var(--acento); flex: none; }
 label.con-resenas { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
 .info { min-width: 34px; min-height: 34px; display: inline-grid; place-items: center; }      /* N9.7: ⓘ de cada subgénero (era 17×19) */
+
+/* N9.3: degradado en el borde de las pestañas de familia cuando hay más fuera de la pantalla */
+.familias[data-mas~="der"] { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
+.familias[data-mas~="izq"] { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent); }
+.familias[data-mas~="izq"][data-mas~="der"] { -webkit-mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
+
+/* N9.4: estado vacío con salida */
+.vacio-caja { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding-top: 40px; }
+.vacio-caja p { margin: 0; }
+.vacio-nota { color: var(--tinta-suave); font-size: 13px; }
+.vacio-salida { min-height: 44px; padding: 0 18px; font-weight: 600; color: var(--acento); }
