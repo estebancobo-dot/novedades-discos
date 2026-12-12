@@ -2,6 +2,7 @@
 detección de verificaciones anti-bots (que nunca se intentan saltar)."""
 from __future__ import annotations
 
+import datetime as dt
 import hashlib
 import json
 import os
@@ -56,6 +57,12 @@ class Navegador:
         self.cache_seg = float(p.get("cache_horas", 20)) * 3600
         self.reintentos_503 = int(p.get("reintentos_503", 5))
         self.reintentos_429 = int(p.get("reintentos_429", 2))
+        # N9.84/A21: reintentos y esperas de red (data/config.yaml → peticiones)
+        self.reintentos_red = int(p.get("reintentos_red", 2))
+        self.espera_red = float(p.get("espera_red_seg", 5))
+        self.espera_503 = float(p.get("espera_503_seg", 3))
+        self.espera_429 = float(p.get("espera_429_seg", 20))
+        self.retry_after_max = float(p.get("retry_after_max_seg", 120))
         b = config["bloqueo"]
         self.bloq_estados = set(b.get("estados", []))
         self.bloq_textos = [t.lower() for t in b.get("textos", [])]
@@ -102,6 +109,21 @@ class Navegador:
     def _ruta_cache(self, url: str) -> str:
         return os.path.join(self.dir_cache, hashlib.sha1(url.encode()).hexdigest() + ".json")
 
+    @staticmethod
+    def _ahora() -> dt.datetime:
+        return dt.datetime.now(dt.timezone.utc)
+
+    def _vigente(self, d: dict) -> bool:
+        """N9.84/A2: la edad de una página sale de la fecha escrita DENTRO del registro, no del `mtime` del fichero
+        (un `git checkout` o una restauración de caché ponen «ahora» a todos los ficheros). Sin fecha → caducada."""
+        try:
+            f = dt.datetime.fromisoformat(d["fecha"])
+        except (KeyError, ValueError, TypeError):
+            return False
+        if f.tzinfo is None:
+            f = f.replace(tzinfo=dt.timezone.utc)
+        return (self._ahora() - f).total_seconds() < self.cache_seg
+
     def _ua(self, url: str) -> str:
         return self.ua_mb if "musicbrainz.org" in url else self.ua
 
@@ -145,16 +167,18 @@ class Navegador:
         if host in self.hosts_bloqueados:
             raise Bloqueado(self.hosts_bloqueados[host])
         ruta = self._ruta_cache(url)
-        if usar_cache and os.path.exists(ruta) and time.time() - os.path.getmtime(ruta) < self.cache_seg:
+        if usar_cache and os.path.exists(ruta):
             try:
                 with open(ruta, encoding="utf-8") as f:
                     d = json.load(f)
             except (ValueError, OSError):
                 d = None                       # copia dañada: se vuelve a pedir
-            # una página de verificación guardada antes de conocer la señal nunca se reutiliza
-            if d is not None and not self.es_bloqueo(d["estado"], d["texto"], {}):
-                return Respuesta(d["url"], d["estado"], d["texto"], True)
-            os.remove(ruta)
+            if d is not None and self._vigente(d):
+                # una página de verificación guardada antes de conocer la señal nunca se reutiliza
+                if not self.es_bloqueo(d["estado"], d["texto"], {}):
+                    return Respuesta(d["url"], d["estado"], d["texto"], True)
+                os.remove(ruta)
+            # caducada o dañada: se vuelve a pedir y se sobrescribe (no se borra: otros módulos leen la copia sin mirar su edad)
         if not self._permitido(url):
             raise Prohibido(f"robots.txt de {host} no permite {url}")
         cab = {"User-Agent": self._ua(url), "Accept-Language": "en-US,en;q=0.8"}
@@ -167,20 +191,20 @@ class Navegador:
             try:
                 r = self.sesion.get(url, headers=cab, timeout=self.timeout)
             except requests.RequestException as e:
-                if intento < 2:
+                if intento < self.reintentos_red:
                     intento += 1
-                    time.sleep(5 * intento)
+                    time.sleep(self.espera_red * intento)
                     continue
                 raise ConnectionError(f"{host}: {type(e).__name__}") from e
             if r.status_code == 503 and "musicbrainz.org" in host and intento < self.reintentos_503:
                 intento += 1
-                time.sleep(3 * intento)
+                time.sleep(self.espera_503 * intento)
                 continue
             # 429 = "vas demasiado rápido": se espera lo que pida la web y se reintenta (dos veces).
             # Si sigue, se trata como bloqueo y se deja la web.
             if r.status_code == 429 and intento < self.reintentos_429:
                 intento += 1
-                time.sleep(min(self._segundos_retry_after(r.headers.get("Retry-After")), 120) or 20 * intento)
+                time.sleep(min(self._segundos_retry_after(r.headers.get("Retry-After")), self.retry_after_max) or self.espera_429 * intento)
                 continue
             break
         r.encoding = r.encoding if r.encoding and r.encoding.lower() != "iso-8859-1" else (r.apparent_encoding or "utf-8")
@@ -191,5 +215,5 @@ class Navegador:
             raise Bloqueado(self.hosts_bloqueados[host])
         resp = Respuesta(r.url, r.status_code, texto)
         if r.status_code == 200:
-            guardar_json(ruta, {"url": r.url, "estado": r.status_code, "texto": texto})
+            guardar_json(ruta, {"url": r.url, "estado": r.status_code, "fecha": self._ahora().isoformat(timespec="seconds"), "texto": texto})
         return resp

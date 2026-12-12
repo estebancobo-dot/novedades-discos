@@ -273,13 +273,16 @@
   "artista.avisar_error": "Report an error on this artist",
   "ficha.comprar": "Buy",
   "panel.pais": "Artist's country",
+  "panel.medio": "Reviewed by",
+  "panel.medio_todos": "All outlets",
+  "filtros.medio": "Reviewed by {n}",
   "panel.pais_todos": "All countries",
   "artista.de": "from {lugar}",
   "artista.formado": "formed in {anio}",
   "artista.res.ultimo": "Latest album",
   "artista.res.mejor": "Best rated",
   "artista.res.resenas": "Reviews",
-  "artista.res.listas": "Albums on year-end lists",
+  "artista.res.listas": "On year-end lists",
   "artista.res.desde": "First known album",
   "artista.res.ultimo_mejor": "Latest and best rated",
   "artista.res.nota": "Score {n} · {r} reviews",
@@ -354,5 +357,19 @@
   "estado.reintentar": "Try again",
   "hace.mes": "1 month ago",
   "hace.anio": "1 year ago",
-  "ficha.ver_todas_listas": "See all {n} lists"
+  "ficha.ver_todas_listas": "See all {n} lists",
+  "artista.no_encontrado": "We have no records by “{nombre}”. It may be spelled differently or outside the styles we follow.",
+  "artista.sin_mbid": "No discography: this artist is not identified in MusicBrainz, so we only show the records we have in Cara A.",
+  "artista.n_cara_a": {
+    "one": "{n} record in Cara A",
+    "other": "{n} records in Cara A"
+  },
+  "artista.en_mb": "MusicBrainz",
+  "artista.en_bc": "Bandcamp",
+  "artista.tipo_disco": "Record type",
+  "artista.disco_nada": "No record matches “{q}”.",
+  "artista.tope_mb": "Showing the first {n}: MusicBrainz returns no more per artist.",
+  "artista.tope_ver": "See the rest on MusicBrainz",
+  "dorden.discografia": "Discography order",
+  "dorden.cara_a": "Order of the Cara A records"
 }

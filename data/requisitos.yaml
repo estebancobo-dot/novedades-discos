@@ -26,6 +26,8 @@ fases:
   W15: [X88, X89, X90, X91, X92, X93, X94, X95]      # listado principal completo (N9.47, N9.50–N9.61, docs/web.md)
   W17: [X100, X101, X102, X103, X104]      # rendimiento de carga (N9.73, N9.75, docs/web.md)
   W16: [X96, X97, X98, X99]      # ficha del álbum completa (N9.63–N9.69, docs/web.md)
+  W19: [X123, X124, X125, X126, X127, X128, X129, X130]      # página del artista, solo web (N9.88, A1–A16 de docs/web.md)
+  W18: [X120, X121, X122]      # cabecera en una fila, teclado y filtro «Reseñado por» (N9.12, N9.22, N9.62, docs/web.md)
 requisitos:
 - id: R1
   texto: Web de novedades de country/americana/folk y hard rock/AOR
@@ -1115,6 +1117,24 @@ requisitos:
   capa: datos
   comprobaciones:
   - taxonomia_util
+- id: P12
+  texto: 'Los ficheros de datos no se acercan al límite de GitHub: aviso al 70 % de 50 MiB y fallo al 95 % (candidatos.json estaba al 99,85 %)'
+  origen: data/tareas.yaml (N9.84, A12), docs/arquitectura.md (N9.81-A hallazgo 7)
+  capa: procesos
+  comprobaciones:
+  - tamano_ficheros
+- id: P13
+  texto: 'Las cachés de páginas y lecturas no están en git (127.000 ficheros): viajan en la caché de Actions como un solo fichero comprimido'
+  origen: data/tareas.yaml (N9.84, A1), docs/arquitectura.md (N9.81-A hallazgos 1 y 2)
+  capa: procesos
+  comprobaciones:
+  - cache_fuera_de_git
+- id: P14
+  texto: 'El estado de la carga es verdadero: una parada por tiempo queda como «parcial» (código 75, aviso visible) y una ejecución a medias se ve en la validación'
+  origen: data/tareas.yaml (N9.84, A4), docs/arquitectura.md (N9.81-A criterios 1 y 2)
+  capa: procesos
+  comprobaciones:
+  - ejecucion_sin_parar
 - id: P8
   texto: 'Los discos de cada semana entran solos y a tiempo (la última recogida tiene ≤ 8 días)'
   origen: data/peticiones.yaml (Q067, Q014)
@@ -1721,3 +1741,69 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X104
+- id: X120
+  texto: 'En escritorio (1280 px) los 4 destinos están en la misma fila que la marca y el buscador (fila de 80 px como mucho, sin segunda barra); en el móvil la barra de destinos sigue fija abajo'
+  origen: data/tareas.yaml (N9.12), docs/web.md
+  capa: web
+  comprobaciones:
+  - web:X120
+- id: X121
+  texto: 'Teclado (APG): Escape cierra la ficha y la leyenda y el foco vuelve al elemento que las abrió; las pestañas de familia cambian con las flechas y el foco se queda en la activa'
+  origen: data/tareas.yaml (N9.22), docs/web.md
+  capa: web
+  comprobaciones:
+  - web:X121
+- id: X122
+  texto: 'Filtro «Reseñado por» en Filtros: el índice lleva el medio de cada reseña (solo medios con muchos discos, sube menos de 60 KB comprimido), el filtro deja solo discos reseñados por ese medio y se guarda en la dirección'
+  origen: data/tareas.yaml (N9.62), docs/web.md
+  capa: web
+  comprobaciones:
+  - web:X122
+- id: X123
+  texto: 'A1 y A16: el foco no cae en el cuerpo al filtrar la discografía (vuelve al chip o al selector pulsado) ni al entrar en la página del artista (va al nombre), y <main> deja de ser aria-live: un solo aviso para lectores de pantalla'
+  origen: data/tareas.yaml (N9.88), docs/web.md
+  capa: web
+  comprobaciones:
+  - web:X123
+- id: X124
+  texto: 'A2 y A3: los chips de tipo llevan aria-pressed, una búsqueda sin resultados en la discografía lo dice y ofrece quitar filtros, un artista que no existe tiene mensaje propio (sin hablar de filtros) y un artista sin ficha de MusicBrainz lo explica'
+  origen: data/tareas.yaml (N9.88), docs/web.md
+  capa: web
+  comprobaciones:
+  - web:X124
+- id: X125
+  texto: 'A4, A7 y A8: la página del artista tiene un solo h1 con el nombre (la marca y la barra dejan de contar como encabezado), ningún disco sale a la vez como tarjeta y como fila de la discografía y los controles de orden tienen nombres distintos'
+  origen: data/tareas.yaml (N9.88), docs/web.md
+  capa: web
+  comprobaciones:
+  - web:X125
+- id: X126
+  texto: 'A5 y A6: sin controles táctiles menores de 24 px, selectores de 36 px o más, filas de discografía y enlaces de la cabecera de 44 px o más, y cabecera móvil de 480 px como mucho sin «Primer disco conocido»'
+  origen: data/tareas.yaml (N9.88), docs/web.md
+  capa: web
+  comprobaciones:
+  - web:X126
+- id: X127
+  texto: 'A9, A10 y A12: foto y fans por cada artista con el mismo nombre, enlaces externos (MusicBrainz por MBID; Bandcamp solo si el dato existe) con rel=noopener y aviso del tope de 100 discos de MusicBrainz con enlace al resto'
+  origen: data/tareas.yaml (N9.88), docs/web.md
+  capa: web
+  comprobaciones:
+  - web:X127
+- id: X128
+  texto: 'A11: tipo, orden y búsqueda de la discografía van en la dirección (dtipo, dorden, dq), sin «desde=» vacío, y la recarga los conserva'
+  origen: data/tareas.yaml (N9.88), docs/web.md
+  capa: web
+  comprobaciones:
+  - web:X128
+- id: X129
+  texto: 'A13 y A14: en escritorio el contenido del artista mide 1040 px como mucho con la cabecera en dos columnas; el presupuesto del artista (1,2 MB y LCP 2,5 s en la publicada) está escrito y rendimiento.cjs lo mide'
+  origen: data/tareas.yaml (N9.88), docs/web.md
+  capa: web
+  comprobaciones:
+  - web:X129
+- id: X130
+  texto: 'A15: contraste real (axe-core, color-contrast) sin fallos en la página del artista, con y sin homónimos, en móvil y escritorio'
+  origen: data/tareas.yaml (N9.88), docs/web.md
+  capa: web
+  comprobaciones:
+  - web:X130

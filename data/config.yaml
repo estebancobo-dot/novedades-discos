@@ -14,14 +14,19 @@ recogida:
   descubrir_en_listas_anuales: true   # las listas de fin de año del año en curso también aportan discos
   # MusicBrainz: si un disco no aparece, se vuelve a buscar pasados N días.
   dias_reintento_musicbrainz: 10
+  # Dispersión fija por disco (A10/R3): cada «no encontrado» caduca a los 10 + (0..N) días según su clave, para que los de un mismo
+  # día no vuelvan todos a la vez (≈ 7.000 búsquedas = 2-4 h de espera). 0 = sin dispersión.
+  dispersion_reintento_musicbrainz: 10
   # Lo leído de cada fuente se guarda al momento; si la recogida se corta y se relanza
   # antes de N horas, esas fuentes no se vuelven a leer (0 = no reutilizar nunca).
   horas_validez_lecturas: 30
 
 identificacion:
-  # Cómo se presenta el robot a las webs. Sin datos personales.
-  user_agent: "Mozilla/5.0 (compatible; music-release-tracker/0.1)"
-  user_agent_musicbrainz: "music-release-tracker/0.1 ( generic research client )"
+  # Cómo se presenta el robot a las webs. Sin datos personales: el contacto es la dirección pública del
+  # repositorio, NUNCA un correo (decisión del usuario, N9.84/A15). MusicBrainz y Wikimedia piden un contacto.
+  contacto_url: "https://github.com/estebancobo-dot/novedades-discos"
+  user_agent: "Mozilla/5.0 (compatible; music-release-tracker/0.1; +https://github.com/estebancobo-dot/novedades-discos)"
+  user_agent_musicbrainz: "music-release-tracker/0.1 ( https://github.com/estebancobo-dot/novedades-discos )"
 
 peticiones:
   intervalo_por_defecto: 2.0     # segundos entre peticiones a una misma web
@@ -50,10 +55,17 @@ peticiones:
     - https://tidal.com/album/                 # comprobación de existencia del enlace (página pública)
     - https://www.theaudiodb.com/api/v1/json/   # https://www.theaudiodb.com/api_guide.php (clave de prueba 123)
     - https://api.deezer.com/           # https://developers.deezer.com/api
+    - https://en.wikipedia.org/w/api.php   # https://www.mediawiki.org/wiki/API:Etiquette (lectura en serie, maxlag, User-Agent con contacto)
     - https://api.listenbrainz.org/1/explore/   # https://listenbrainz.readthedocs.io/en/latest/users/api/explore.html (fresh-releases)
     - https://itunes.apple.com/search   # API de búsqueda de iTunes (Apple)
   cache_horas: 20                # no repetir la misma petición en este tiempo
   reintentos_503: 5              # MusicBrainz responde 503 cuando está saturado
+  # N9.84/A21: reintentos y esperas de scraper/http.py (antes escritos en el código)
+  reintentos_red: 2              # fallos de conexión por URL antes de rendirse
+  espera_red_seg: 5              # espera tras un fallo de conexión (se multiplica por el nº de intento)
+  espera_503_seg: 3              # idem tras un 503 de MusicBrainz
+  espera_429_seg: 20             # idem tras un 429 sin Retry-After
+  retry_after_max_seg: 120       # tope de la espera que pida una web con Retry-After
   # MusicBrainz tarda ~3-4 s en responder. Con 4 consultas en paralelo se aprovecha esa
   # espera sin pasar nunca del intervalo de arriba (1 petición cada 1,1 s).
   hilos_musicbrainz: 4
@@ -154,8 +166,12 @@ criticas_wikipedia:
   articulo: "https://en.wikipedia.org/wiki/{titulo}?action=raw"
   plantillas: ["Album ratings", "Music ratings"]
   refrescar_dias: 14
+  dispersion_dias: 7                  # C1: cada artículo se refresca a los 14 + (0..7) días según su título (no todos el mismo día)
   refrescar_si_menos_de_dias: 240
   max_articulos: 1500
+  # C3: lectura por lotes con la API documentada de MediaWiki (hasta 50 títulos por petición; decisión del usuario 13-dic, mensaje 296).
+  # `{titulos}` = títulos separados por «|». Si el lote falla, el artículo se lee uno a uno como antes.
+  api: {activo: true, lote: 20, url: "https://en.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&redirects=1&format=json&formatversion=2&maxlag=5&titles={titulos}"}
 
 # Búsqueda inversa de reseñas (scraper/busqueda_inversa.py, N0.30, 11-dic-2026): para discos sin reseña, se pregunta al
 # buscador público de WordPress (/wp-json/wp/v2/posts?search=) de las revistas de su género. Fuentes comprobadas el 11-dic
@@ -169,6 +185,9 @@ busqueda_inversa:
   max_discos: 250
   max_consultas: 1500      # por ejecución (a ≥ 2 s por web)
   reintento_dias: 30       # lo que no se encontró no se vuelve a preguntar hasta pasado este tiempo
+  reintento_error_dias: 1  # un fallo pasajero (red, 5xx) se reintenta pronto, no a los 30 días (I3)
+  sin_buscador_dias: 90    # una web sin buscador de WordPress (404 / no JSON) se deja este tiempo (I3)
+  guardar_cada: 100        # punto de control de la caché cada N consultas (I4)
   cache: data/cache/busqueda_inversa.json
 
 enriquecimiento:
@@ -222,6 +241,7 @@ rutas:
   cache_etiquetas_extra: data/cache/etiquetas_extra.json
   listas_anuales: data/listas_anuales.json   # listas de fin de año (lo mejor de cada año)
   estado_pipeline: data/estado_pipeline.json # fases hechas de la última ejecución (para reanudar)
+  estado_pipeline_manual: data/estado_pipeline_manual.json   # N9.84/A4: ejecuciones con --fases/--desde/--solo/--fechas (no pisan la anterior)
   cache_artistas: data/cache/artistas.json   # origen y discografía de cada artista (MusicBrainz)
   cache_criticas_wikipedia: data/cache/criticas_wikipedia.json  # tabla de críticas de cada artículo de Wikipedia
   referencia_wikipedia: data/referencia_wikipedia.json   # discos conocidos (con artículo) de las listas de Wikipedia (R43)
@@ -248,8 +268,25 @@ artistas:
   fama: {activo: true, lote: 100, pausa: 1.5, url_listenbrainz: "https://api.listenbrainz.org/1/popularity/artist",
          refrescar_dias: 90, max_consultas_deezer: 4000}
 
+# N9.84 (A1, A3, A4, A21): qué va a git, puntos de control y reanudación del orquestador (scraper/pipeline.py)
+persistencia:
+  # Claves de `rutas` que NO se guardan en git (son cachés y viajan en la caché de Actions como un solo fichero comprimido).
+  # git_guardar las excluye al añadir y, si ya estaban versionadas, las saca con `git rm --cached` en el siguiente guardado.
+  fuera_de_git: [cache_http, cache_lecturas]
+  git_rutas: [data, docs, site/data, site/rss, site/cal, site/img, site/index.html]   # index.html: la previa de la portada depende de los datos
+  git_reintentos: 4              # subidas a `datos`; esperas 2, 4, 8, 16 s…
+  caducidad_ejecucion_dias: 3    # una ejecución a medias más antigua no se reanuda
+  codigo_parcial: 75             # código de salida del pipeline cuando se para por tiempo (EX_TEMPFAIL): no es éxito ni fallo
+  punto_control:
+    cada_minutos: 30             # subida periódica de las cachés pequeñas mientras una fase sigue en marcha
+    caches: [cache_musicbrainz, cache_etiquetas_extra, cache_bandcamp]   # claves de `rutas`
+    espera_parada_seg: 90        # tras TERM, lo que se espera a que la fase vacíe sus cachés antes de matarla
+    vaciado_seg: 20              # lo que tarda como máximo cada fase en vaciar sus cachés al recibir TERM
+
 # Validación automática de todas las capas (scraper/validar.py). Umbrales de cada comprobación.
 validacion:
+  # N9.84/A12: un fichero de git pesa como mucho `limite_mib` (aviso de GitHub a 50 MiB, bloqueo a 100 MiB)
+  tamano_ficheros: {limite_mib: 50, aviso_pct: 70, fallo_pct: 95}
   # Con la taxonomía de 9 familias (5-dic), una fuente de una familia también reseña estas otras (R13, coherencia con las fuentes)
   # N0.12: Get Ready to Rock y Louder (rock) reseñan también blues y folk; KLOF y Americana UK (americana) reseñan indie y rock experimental. Revisado a mano sobre una muestra: la clasificación es correcta.
   familias_afines: {country: [folk, blues, rock, indiepop], hardrock: [metal, rock, blues, folk], metal: [hardrock]}
@@ -327,6 +364,8 @@ web:
   under_radar: {resenas: 2, fama_max: 31, max: 8}
   # Cuántos discos enseña cada ranking de "Lo mejor"
   ranking_max: {anio: 100, mes: 50, semana: 20}
+  # N9.62: filtro «Reseñado por»: solo los medios que reseñaron al menos este número de discos
+  filtro_medios: {minimo_discos: 200}
   # Ficha: reseñas que se ven antes de «Ver las N reseñas» (U5)
   resenas_visibles: 6
   cita_max: 200
