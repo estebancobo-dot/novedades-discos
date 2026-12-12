@@ -778,7 +778,6 @@ function lineaOrigen(a) {
 }
 function tipoDisco(x) {
   const sec = x.sec || [];
-  if (x.tipo === "Single") return "Single";
   return sec.includes("Live") ? t("tipo.directo") : sec.includes("Compilation") ? t("tipo.recopilatorio")
     : x.tipo === "EP" ? "EP" : sec.length ? esc(sec[0]) : t("ficha.album");
 }
@@ -786,10 +785,9 @@ function tipoDisco(x) {
 // con «Live», «Compilation»… como secundarios; por eso no hay filtro de singles.
 function claseDisco(x) {
   const sec = x.sec || [];
-  if (x.tipo === "Single") return "single";           // N9.38: los singles no entran en «Todos»
   return sec.includes("Live") ? "directo" : sec.includes("Compilation") ? "recopilatorio" : x.tipo === "EP" ? "ep" : sec.length ? "otro" : "album";
 }
-const TIPOS_DISCO = ["todos", "album", "ep", "single", "directo", "recopilatorio"];
+const TIPOS_DISCO = ["todos", "album", "ep", "directo", "recopilatorio"];
 function ordenarDiscografia(ds, orden) {
   const nota = x => { const d = x.id ? POR_ID[x.id] : null; return d && d.nota != null ? d.nota : -1; };
   const anio = x => parseInt(x.a, 10) || 0;
@@ -807,11 +805,11 @@ function htmlDiscografia(a, id) {
   const tipo = TIPOS_DISCO.includes(estado.discoTipo) ? estado.discoTipo : "todos", orden = estado.discoOrden || "nuevo";
   const hay = new Set(todos.map(claseDisco));
   const q = norm(estado.discoQ || "");           // N9.37: buscador dentro de la discografía (solo si hay más de 12 discos)
-  const ds = ordenarDiscografia((tipo === "todos" ? todos.filter(x => claseDisco(x) !== "single") : todos.filter(x => claseDisco(x) === tipo)).filter(x => !q || norm(x.t).includes(q)), orden);
+  const ds = ordenarDiscografia((tipo === "todos" ? todos : todos.filter(x => claseDisco(x) === tipo)).filter(x => !q || norm(x.t).includes(q)), orden);
   const n = estado.discografiaEntera === id ? ds.length : 12;
   const controles = hay.size > 1 || todos.length > 1 ? `<div class="d-controles">
     <div class="chips">${TIPOS_DISCO.filter(k => k === "todos" || hay.has(k)).map(k =>
-      `<button class="chip chip-sm${k === tipo ? " activo" : ""}" data-disco-tipo="${k}">${t("dtipo." + k)} <span class="d-cuenta">${k === "todos" ? todos.filter(x => claseDisco(x) !== "single").length : todos.filter(x => claseDisco(x) === k).length}</span></button>`).join("")}</div>
+      `<button class="chip chip-sm${k === tipo ? " activo" : ""}" data-disco-tipo="${k}">${t("dtipo." + k)} <span class="d-cuenta">${k === "todos" ? todos.length : todos.filter(x => claseDisco(x) === k).length}</span></button>`).join("")}</div>
     ${todos.length > 12 ? `<input type="search" class="d-buscar" data-disco-q placeholder="${esc(t("artista.buscar_disco"))}" aria-label="${esc(t("artista.buscar_disco"))}" value="${esc(estado.discoQ || "")}">` : ""}
     <label class="d-orden">${t("dorden.etiqueta")} <select data-disco-orden>${["nuevo", "antiguo", "nota", "popular"].map(k =>
       `<option value="${k}"${k === orden ? " selected" : ""}>${t("dorden." + k)}</option>`).join("")}</select></label></div>` : "";

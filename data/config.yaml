@@ -235,14 +235,14 @@ rutas:
 # de cada disco en ListenBrainz (en lotes, sin clave).
 artistas:
   activo: true
-  tipos_discografia: [Album, EP, Single]      # N9.38: + Single (la web los saca de «Todos» y los pone en su propio filtro); tipo principal en MusicBrainz; directos y recopilatorios van marcados aparte
+  tipos_discografia: [Album, EP]      # el usuario no quiere singles (13-dic, mensaje 246); tipo principal en MusicBrainz; directos y recopilatorios van marcados aparte
   refrescar_discografia_dias: 60
   max_consultas: 4000                 # por ejecución; la siguiente sigue por donde se quedó
   popularidad: {activo: true, lote: 100, pausa: 1.5, url: "https://api.listenbrainz.org/1/popularity/release-group"}
   # Fama del artista (4-dic): oyentes en ListenBrainz y seguidores en Deezer (gratis, sin clave). La web ordena
   # cada semana por fama (web.fama) para que los discos conocidos salgan primero.
   # N9.31: artistas parecidos (ListenBrainz «similar-artists», sin clave; medido 13-dic: 20 de 30 artistas con resultado)
-  parecidos: {activo: true, maximo: 600, pausa: 0.6, refrescar_dias: 90, guardar: 12,
+  parecidos: {activo: true, maximo: 9000, pausa: 0.6, refrescar_dias: 90, guardar: 12,
               url: "https://labs.api.listenbrainz.org/similar-artists/json",
               algoritmo: "session_based_days_9000_session_300_contribution_5_threshold_15_limit_50_skip_30"}
   fama: {activo: true, lote: 100, pausa: 1.5, url_listenbrainz: "https://api.listenbrainz.org/1/popularity/artist",

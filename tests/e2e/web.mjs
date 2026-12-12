@@ -2354,23 +2354,6 @@ for (const esquema of ['light', 'dark']) {
   comprobar(r.filas === 1 && r.foco && r.n === '1', `N9.37: el buscador de la discografía filtra 14 discos a ${r.filas} («zeta»), contador ${r.n}, el cuadro conserva el foco`, 'X82');
   await ctx.close();
 }
-// X83 (N9.38): los singles no entran en «Todos» y tienen su propio filtro con contador
-{
-  const ctx = await ctxN9(); const p = await ctx.newPage();
-  await listoN9(p, '');
-  const r = await p.evaluate(async () => {
-    const nombre = DATOS.discos[0].artista; estado.discoTipo = 'todos';
-    ARTISTAS.set(claveArtista(nombre), { nombre, artistas: [{ mbid: 'm', discos: [], discografia: [
-      { a: '2020', t: 'A', tipo: 'Album' }, { a: '2021', t: 'S1', tipo: 'Single' }, { a: '2022', t: 'S2', tipo: 'Single' }, { a: '2023', t: 'S3', tipo: 'Single' }] }] });
-    irArtista(nombre); await new Promise(r => setTimeout(r, 800));
-    const filas = () => [...document.querySelectorAll('.discografia li .d-titulo, .discografia li .abre-ficha')].map(x => x.textContent);
-    const antes = filas(); const chip = [...document.querySelectorAll('[data-disco-tipo]')].map(b => [b.dataset.discoTipo, b.querySelector('.d-cuenta')?.textContent]);
-    document.querySelector('[data-disco-tipo="single"]')?.click(); await new Promise(r => setTimeout(r, 500));
-    estado.discoTipo = 'todos';
-    return { antes, chip: Object.fromEntries(chip), despues: filas() }; });
-  comprobar(r.antes.join() === 'A' && r.chip.todos === '1' && r.chip.single === '3' && r.despues.length === 3, `N9.38: «Todos» no enseña singles (${r.antes.join()}), el filtro «Singles» cuenta ${r.chip.single} y muestra ${r.despues.length}`, 'X83');
-  await ctx.close();
-}
 // X84 (N9.39): foto del artista de Deezer en la cabecera, con crédito (enlace a Deezer)
 {
   const ctx = await ctxN9(); const p = await ctx.newPage();
