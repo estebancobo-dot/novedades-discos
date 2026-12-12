@@ -1,74 +1,11 @@
 {
  "modo": "incremental",
- "inicio": "2026-12-11T21:19:58+00:00",
- "terminada": true,
+ "inicio": "2026-12-12T20:55:35+00:00",
+ "terminada": false,
  "fases": {
   "recoger": {
-   "estado": "hecha",
-   "nota": "no pedida (--fases)",
-   "fin": "2026-12-11T21:19:58+00:00"
-  },
-  "enriquecer": {
-   "estado": "hecha",
-   "nota": "no pedida (--fases)",
-   "fin": "2026-12-11T21:19:58+00:00"
-  },
-  "criticas": {
-   "estado": "hecha",
-   "nota": "no pedida (--fases)",
-   "fin": "2026-12-11T21:19:58+00:00"
-  },
-  "clasificar": {
-   "estado": "hecha",
-   "nota": "no pedida (--fases)",
-   "fin": "2026-12-11T21:19:58+00:00"
-  },
-  "mapear": {
-   "estado": "hecha",
-   "nota": "no pedida (--fases)",
-   "fin": "2026-12-11T21:19:58+00:00"
-  },
-  "clasificar_2": {
-   "estado": "hecha",
-   "nota": "no pedida (--fases)",
-   "fin": "2026-12-11T21:19:58+00:00"
-  },
-  "artistas": {
-   "estado": "hecha",
-   "nota": "no pedida (--fases)",
-   "fin": "2026-12-11T21:19:58+00:00"
-  },
-  "informe": {
-   "estado": "hecha",
-   "nota": "no pedida (--fases)",
-   "fin": "2026-12-11T21:19:58+00:00"
-  },
-  "portadas": {
-   "estado": "hecha",
-   "nota": "no pedida (--fases)",
-   "fin": "2026-12-11T21:19:58+00:00"
-  },
-  "referencias": {
-   "estado": "hecha",
-   "nota": "no pedida (--fases)",
-   "fin": "2026-12-11T21:19:58+00:00"
-  },
-  "validar": {
-   "estado": "hecha",
-   "nota": "no pedida (--fases)",
-   "fin": "2026-12-11T21:19:58+00:00"
-  },
-  "auditoria": {
-   "estado": "hecha",
-   "nota": "no pedida (--fases)",
-   "fin": "2026-12-11T21:19:58+00:00"
-  },
-  "web": {
-   "estado": "hecha",
-   "inicio": "2026-12-11T21:19:58+00:00",
-   "fin": "2026-12-11T21:20:04+00:00",
-   "segundos": 6
+   "estado": "en_curso",
+   "inicio": "2026-12-12T20:55:35+00:00"
   }
- },
- "fin": "2026-12-11T21:22:14+00:00"
+ }
 }
