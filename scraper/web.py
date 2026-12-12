@@ -39,7 +39,7 @@ def trozo_ficha(id_: str) -> int:
 
 # Campos que solo usa la ficha: van en site/data/fichas/AAAA-MM-NN.json, no en el índice.
 CAMPOS_FICHA = ("confianza", "confianza_n", "portada_grande", "pistas", "idioma", "deezer_id", "dicen", "resenas", "fuentes", "enlaces", "etiquetas",
-                "canciones", "oyentes")
+                "canciones", "oyentes", "puesto_anio")
 
 
 ROLES_CON_FECHA_DE_LANZAMIENTO = ("listado", "sello")    # una reseña o una noticia dan la fecha en que se publicó, no la del disco
@@ -288,6 +288,7 @@ def main():
             c = cita(d, int(cfg_web.get("cita_max", 200)))
             if c:
                 d["cita"] = c
+    puestos_del_anio(salida, int(((cfg_web.get("ranking_max") or {}).get("anio")) or 100))
     for d in salida:
         det = {k: d[k] for k in CAMPOS_FICHA if d.get(k) not in (None, [], {})}
         fichas.setdefault(f'{d["fecha"][:7]}-{trozo_ficha(d["id"]):02d}', {})[d["id"]] = det
@@ -324,7 +325,7 @@ def main():
                    "ponderacion": {"media": round(media_global, 2), "peso": peso_prior},
                    "imprescindible": cfg_web.get("imprescindible") or {"nota": 8.0, "resenas": 3},
                    "under_radar": cfg_web.get("under_radar") or {"resenas": 2, "fama_max": 31, "max": 8},
-                   "ranking_max": cfg_web.get("ranking_max") or {"anio": 100, "mes": 50, "semana": 20},
+                   "ranking_max": cfg_web.get("ranking_max") or {"anio": 100, "mes": 50, "semana": 20}, "puesto_en_detalle": True,
                    "resenas_visibles": int(cfg_web.get("resenas_visibles", 6)),
                    "fama_cortes": cortes_fama(famas, niveles),
                    "discos": indice}, f,
@@ -408,6 +409,20 @@ def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas
         with open(os.path.join(carpeta, f"{k}.json"), "w", encoding="utf-8") as f:
             json.dump({"nombre": g["nombre"], "artistas": list(g["artistas"].values()), **({"parecidos": par[:6]} if par else {})},
                       f, ensure_ascii=False, separators=(",", ":"))
+
+
+def puestos_del_anio(discos: list[dict], maximo: int) -> None:
+    """«n.º X de AAAA» de cada disco (N9.80): puesto por puntos y, a igual puntuación, el más reciente primero; solo los `maximo`
+    primeros de cada año. Va en el detalle del disco: así la ficha no baja el archivo del año entero (722 KB) para calcularlo.
+    Debe coincidir con puestoAnio() de site/app.js (que lo calcula con el año cargado si el detalle no lo trae)."""
+    por_anio: dict[str, list[dict]] = {}
+    for d in discos:
+        por_anio.setdefault(d["fecha"][:4], []).append(d)
+    for ds in por_anio.values():
+        orden = sorted(sorted(ds, key=lambda x: x["fecha"], reverse=True), key=lambda x: -(x.get("puntos") or 0))
+        for i, x in enumerate(orden[:maximo]):
+            if (x.get("puntos") or 0) > 0:
+                x["puesto_anio"] = i + 1
 
 
 def compactar_portada(url: str | None) -> str | None:
