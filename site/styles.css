@@ -851,3 +851,5 @@ dialog#ficha .f-barra .f-nav button { border-radius: 0; width: 48px; }
 .f-lista li > .aviso { white-space: nowrap; flex: none; }
 /* N9.20: contador de cada tipo en el filtro de la discografía */
 .chip .d-cuenta { opacity: .7; font-variant-numeric: tabular-nums; margin-left: 2px; }
+/* N9.34: título de disco de la discografía del artista con zona táctil ≥ 24 px de alto */
+.discografia .enlace-filtro { min-height: 24px; display: inline-flex; align-items: center; }

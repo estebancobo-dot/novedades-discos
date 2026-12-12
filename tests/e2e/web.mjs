@@ -2306,6 +2306,21 @@ for (const esquema of ['light', 'dark']) {
   comprobar(m.todos === 4 && m.album === 2 && m.ep === 1 && m.directo === 1, `N9.20: el filtro de tipo enseña el contador de cada tipo (${JSON.stringify(m)})`, 'X76');
   await ctx.close();
 }
+// X77 (N9.33): la página del artista se puede compartir y tiene «Avisar de un error»; X78 (N9.34): controles táctiles ≥ 24 px
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p, '');
+  const r = await p.evaluate(async () => {
+    const nombre = DATOS.discos[0].artista; irArtista(nombre); await new Promise(r => setTimeout(r, 1200));
+    const av = document.querySelector('.artista-cab a.avisar-error'); const u = av ? new URL(av.href) : null;
+    const pequenos = [...document.querySelectorAll('main button, main a, main select, main input, footer a, .pie a, header button, header a')].filter(x => x.offsetParent)
+      .map(x => [x, x.getBoundingClientRect()]).filter(([x, q]) => (q.height < 23.5 || q.width < 23.5) && getComputedStyle(x).display !== 'inline')
+      .map(([x, q]) => `${x.tagName}.${(x.className + '').split(' ')[0]}:${Math.round(q.width)}x${Math.round(q.height)}`);
+    return { comp: !!document.querySelector('#aCompartir'), host: u?.host, ruta: u?.pathname, titulo: u?.searchParams.get('title'), pequenos, desborda: document.documentElement.scrollWidth - innerWidth }; });
+  comprobar(r.comp && r.host === 'github.com' && /Error en el artista/.test(r.titulo || '') && r.desborda <= 0, `N9.33: la página del artista tiene «Compartir» y «Avisar de un error» (${r.host}), sin desborde (${r.desborda})`, 'X77');
+  comprobar(r.pequenos.length === 0, `N9.34: controles táctiles de la página del artista ≥ 24 px (menores: ${r.pequenos.join(', ') || 'ninguno'})`, 'X78');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta

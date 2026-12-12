@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**136 tareas** · pendientes 14 · en curso 28 · hechas 94
+**138 tareas** · pendientes 14 · en curso 30 · hechas 94
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -51,6 +51,8 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 40 | N9.20 | Artista: filtro de la discografía por tipo (álbum, EP, directo…) y contador, como New Music Tracker | en_curso | N9.17 | no |  | después |
 | 41 | N9.22 | Teclado (APG): Escape cierra ficha y leyenda, el foco vuelve al elemento que las abrió, las pestañas responden a las flechas | pendiente | N9.17 | no | esperar a que el usuario vea el análisis | después |
 | 42 | N9.30 | Ficha: nota de usuarios (Discogs y/o MusicBrainz, APIs gratuitas con las claves que ya tenemos) con «según N valoraciones», aparte de la de críticos | en_curso | N9.29 | no |  | después |
+| 43 | N9.33 | Artista: botones «Compartir» y «Avisar de un error» (decisiones 18 y 19 de docs/analisis-ux-decisiones.md §F) | en_curso | N9.20 | no |  | después |
+| 44 | N9.34 | Artista: todos los controles táctiles de la página ≥ 24 px (WCAG 2.5.8); medidos 6 menores (enlaces del pie 15 px, chips «ver ficha» 22 px) | en_curso | N9.33 | no |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -176,9 +178,10 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 
 **N9.23** — Convertir en DECISIÓN cada idea de las 120 capturas (columna «Lo nuestro» de docs/analisis-ux-capturas.md): por pantalla y empezando por la ficha de disco, marcar «ya lo tenemos», «adoptar», «descartar» (con el motivo) o «a comprobar»; hoy las ideas están anotadas pero sin decidir
 
-1. Ficha de disco: todas las ideas de AllMusic, AOTY, RYM, NMT, Metacritic
-2. Novedades, Lo mejor, Próximos, Mi música, Artista, Buscador, Filtros, Géneros, Cabecera, Leyenda
-3. Enseñar al usuario la lista de decisiones
+1. HECHO 12-dic: ficha de disco (26 decisiones, §E)
+2. HECHO 13-dic: artista (20 decisiones, §F; tareas N9.33 y N9.34)
+3. Novedades, Lo mejor, Próximos, Mi música, Buscador, Filtros, Géneros, Cabecera, Leyenda
+4. Enseñar al usuario la lista de decisiones
 
 **N9.18** — Tabla en móvil: la columna del sello queda de 1 carácter y el texto se parte letra a letra; cabecera cortada (medido en docs/analisis-ux-nuestra-web.md)
 
@@ -407,6 +410,8 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.17 | Ampliar el análisis con lo de N9.14-N9.16 (por pantalla, empezando por la ficha de disco: funciones, estilos, parámetros), reabrir o confirmar cada cambio ya hecho (N9.2-N9.11), definir las tareas nuevas y ENSEÑAR el análisis al usuario antes de implementar más | docs/analisis-ux.md, tests/test_analisis_ux.py | análisis entregado al usuario; cada cambio N9.2-N9.11 marcado como confirmado o rehecho con su razón | en_curso |
 | N9.12 | Escritorio: los 4 destinos en la misma fila que la marca y el buscador (hoy dos barras apiladas, 48 px más) | site/index.html, tests/e2e/web.mjs, data/requisitos.yaml | X68: a 1280 px la cabecera mide ≤ 80 px y siguen los 4 destinos | pendiente |
 | N9.13 | Capturas «después», re-medida de §1 de docs/analisis-ux.md y envío al usuario como información | docs/analisis-ux.md, docs/capturas/n9/ | Controles < 24 px = 0, títulos en 2 líneas y capturas en docs/capturas/n9/ (despues-*) | pendiente |
+| N9.33 | Artista: botones «Compartir» y «Avisar de un error» (decisiones 18 y 19 de docs/analisis-ux-decisiones.md §F) | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | prueba X77: la página del artista tiene Compartir y el enlace a github.com/…/issues/new con el nombre | en_curso |
+| N9.34 | Artista: todos los controles táctiles de la página ≥ 24 px (WCAG 2.5.8); medidos 6 menores (enlaces del pie 15 px, chips «ver ficha» 22 px) | site/styles.css, site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | prueba X78: ningún control de la página del artista mide menos de 24 px | en_curso |
 | N9.23 | Convertir en DECISIÓN cada idea de las 120 capturas (columna «Lo nuestro» de docs/analisis-ux-capturas.md): por pantalla y empezando por la ficha de disco, marcar «ya lo tenemos», «adoptar», «descartar» (con el motivo) o «a comprobar»; hoy las ideas están anotadas pero sin decidir | docs/analisis-ux-decisiones.md, tests/test_analisis_ux.py | tests/test_analisis_ux.py: cada fila de docs/analisis-ux-capturas.md con idea tiene una decisión en docs/analisis-ux-decisiones.md (o una pantalla agrupa varias con motivo) | en_curso |
 | N9.24 | Medir contraste (WCAG 1.4.3 y 1.4.11) y foco de teclado visible (2.4.7, 2.4.11) en las 12 pantallas medidas, claro y oscuro | tests/e2e/capturas_n9b.cjs, docs/analisis-ux-nuestra-web.md | docs/analisis-ux-nuestra-web.md trae por pantalla el nº de pares de color bajo 4,5:1 (texto) y 3:1 (controles) y si el foco se ve; el script lo regenera | pendiente |
 | N9.18 | Tabla en móvil: la columna del sello queda de 1 carácter y el texto se parte letra a letra; cabecera cortada (medido en docs/analisis-ux-nuestra-web.md) | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: a 412 px ninguna celda de la tabla se parte por letras y la página no desborda | pendiente |

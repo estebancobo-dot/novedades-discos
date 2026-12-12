@@ -870,7 +870,9 @@ function pintarArtista(lista, main) {
       <p class="aviso">${t("artista.parecidos_fuente")}</p></div>` : ""}
     ${ds.length >= 3 ? `<label class="d-orden a-orden">${t("dorden.etiqueta")} <select data-artista-orden>${["fecha", "nota", "destacados"].map(k =>
       `<option value="${k}"${k === (estado.artistaOrden || "fecha") ? " selected" : ""}>${t("aorden." + k)}</option>`).join("")}</select></label>` : ""}
-    <div class="a-acciones">${botonSeguir(nombre, "seguirArtista")}</div></section>`;
+    <div class="a-acciones">${botonSeguir(nombre, "seguirArtista")}
+      <button class="b-seguir b-compartir" id="aCompartir">${t("ficha.compartir")}</button>
+      <a class="aviso avisar-error" href="${esc(urlAvisoArtista(nombre))}" target="_blank" rel="noopener">${t("ficha.avisar_error")}</a></div></section>`;
   const bloque = (titulo, lista2, clave) => {
     const prox = lista2.filter(d => d.fecha > HOY), publ = lista2.filter(d => d.fecha <= HOY);
     let h = "";
@@ -895,6 +897,7 @@ function pintarArtista(lista, main) {
     if (homonimos.length === 1) html += htmlDiscografia(homonimos[0], homonimos[0].mbid);
   }
   main.innerHTML = html; pintarMeses();
+  $("#aCompartir", main).onclick = () => compartir(nombre, nombre, location.origin + location.pathname + "?artista=" + enc(nombre));   // N9.33
   main.querySelectorAll("[data-ir-artista]").forEach(b => { b.onclick = () => { irArtista(b.dataset.irArtista); window.scrollTo({ top: 0 }); }; });
   main.querySelectorAll("[data-artista-orden]").forEach(x => { x.onchange = () => { estado.artistaOrden = x.value; pintar(); }; });
   main.querySelectorAll(".artista-cab [data-filtro-sub]").forEach(b => { b.onclick = () => {
@@ -1406,6 +1409,10 @@ function urlAvisoError(d) {
   const fuentes = (d.fuentes || []).map(f => f.nombre || f.fuente || "").filter(Boolean).join(", ");
   const cuerpo = `Disco: ${d.artista} – ${d.titulo}\nId: ${d.id}\nFecha: ${d.fecha}\nFuentes: ${fuentes || "—"}\n\n¿Qué está mal?\n`;
   return `https://github.com/estebancobo-dot/novedades-discos/issues/new?title=${enc("Error en: " + d.artista + " – " + d.titulo)}&body=${enc(cuerpo)}`;
+}
+// N9.33: lo mismo que urlAvisoError, para la página del artista
+function urlAvisoArtista(nombre) {
+  return `https://github.com/estebancobo-dot/novedades-discos/issues/new?title=${enc("Error en el artista: " + nombre)}&body=${enc("Artista: " + nombre + "\n\n¿Qué está mal?\n")}`;
 }
 // N9.26: monograma de color (inicial del servicio, tono fijo por nombre); sin logotipos de marca
 function monoServicio(nombre) {
