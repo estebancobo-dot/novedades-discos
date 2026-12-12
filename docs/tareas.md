@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**458 tareas** · pendientes 249 · en curso 94 · hechas 115
+**458 tareas** · pendientes 248 · en curso 71 · hechas 139
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -13,345 +13,321 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 2 | N9.82 | Ficha de artista: análisis completo, elemento a elemento y a bajo nivel, frente a AllMusic, AOTY, RYM, New Music Tracker y Metacritic (capturas del usuario en docs/referencias y webs en vivo) y a los estándares (WCAG 2.2, APG, NN/g, Baymard, Core Web Vitals): funcional, visual, datos, estados, accesibilidad, rendimiento, navegación, i18n | pendiente | N9.81 | no |  | después |
 | 3 | N9.83 | Cierre real de listado, ficha del álbum, rendimiento, paginación y navegación: repasar cada tarea abierta (N9.71–N9.80, N9.62, N9.22, N9.24, N9.53…), dejar lista de gaps con motivo y cerrar solo lo que esté en main, con Pruebas en verde y comprobado en la web publicada | pendiente | — | **sí** |  | después |
 | 4 | N9.79 | Apuntar no lanza workflows: pruebas.yml ignora los envíos que solo tocan docs, peticiones o tareas; la regla y el modo de no olvidar nada entre sesiones quedan en CLAUDE.md (punto 11) | en_curso | — | **sí** |  | después |
-| 5 | N9.71 | Rendimiento de carga y navegación (recarga con parpadeo, listados, fichas y artistas lentos): medir en móvil medio (CPU×4, 4G) y escritorio la carga en frío y en caliente, la recarga, el primer scroll, abrir ficha, abrir artista y volver; analizar cómo se carga (previa estática → inicio.json → segundo pintado → anio/*.json de 722 KB al primer toque), cómo se pagina (tandas de 30 sin virtualizar, se repinta todo al cambiar), la caché (service worker «red primero» y no-cache en inicio.json) y compararlo con Core Web Vitals (LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1), con UX modernas (esqueletos, precarga al acercarse, view transitions, stale-while-revalidate, content-visibility) y con frameworks modernos (decidir con medidas si compensa alguno o basta con arreglar lo propio); salen tareas con presupuesto medido | en_curso | — | **sí** |  | después |
-| 6 | N9.72 | Validar la ficha del álbum y el listado en la web en vivo con el navegador (no solo marcas en el código): recorrer cada elemento de docs/web.md y docs/web.md en móvil y escritorio, claro y oscuro, comparar con las capturas del usuario y dejar por elemento: igual, mejor, peor o falta; cerrar N9.51, N9.59, N9.66 y N9.68 con marca comprobable | en_curso | N9.71 | no |  | después |
-| 7 | N9.73 | Recarga sin parpadeo: un solo pintado (sin previa que se tira ni segundo repintado) y sin la espera de 600 ms antes de pedir inicio.json | en_curso | N9.71 | no |  | después |
-| 8 | N9.74 | Service worker «stale-while-revalidate» para código, textos y datos, e inicio.json sin no-cache (con ETag) | en_curso | N9.71 | no |  | después |
-| 9 | N9.75 | No bajar el año entero al primer toque ni al abrir una ficha: la ficha pide solo lo suyo | en_curso | N9.71 | no |  | después |
-| 10 | N9.80 | Ficha: llevar el «puesto del año» dentro del detalle del disco (scraper/web.py) para no descargar el año entero (722 KB) al abrir cualquier ficha | en_curso | N9.75 | no |  | después |
-| 11 | N9.76 | Pintar listas por trozos y content-visibility: ninguna tarea larga de más de 100 ms al abrir ficha, artista o cambiar filtro | en_curso | N9.71 | no |  | después |
-| 12 | N9.77 | Precargar ficha y artista al acercarse (hover/touchstart) y transición suave de vistas | en_curso | N9.71 | no |  | después |
-| 13 | N9.78 | Presupuesto de rendimiento en CI: Pruebas falla si LCP, CLS o KB pasan el límite | en_curso | N9.71 | no |  | después |
-| 14 | N0.20 | Una implementación más de la fase recoger (no se rehace la app): leer cada día los lanzamientos del mundo (ListenBrainz fresh-releases, gratis) y medir cada semana cuántos álbumes de nuestros géneros están en la web; descubrir con las etiquetas del disco y del artista los que faltan | en_curso | — | no | esperar a que acabe la carga completa (04:54 UTC) y el relleno 2025-2026 de radar_listenbrainz | después |
-| 15 | N0.24 | Tras la carga corta del 8-dic la validación de datos da 3 fallos nuevos: discos con reseña 46,1 % (mínimo 50 %: el relleno añadió ~650 discos casi sin reseñas), enlace directo de Tidal 31,7 % (mínimo 35 %: se quitaron enlaces muertos) y Apple 41,7 % (mínimo 45 %); revisar si son discos sin reseña que sobran o falta leer fuentes, y si los umbrales de Tidal/Apple eran fijados con enlaces muertos | pendiente | N0.20 | no | falta ver las cifras en verde en GitHub tras la próxima carga | después |
-| 16 | N0.25 | Errores reales de las cargas largas (registros del 8 y 10-dic, no solo «success»): (1) 18 lotes de ListenBrainz cortados (Errno 104) sin reintento, ~1.800 artistas sin fama/popularidad; (2) whiskeyriff (antes 52 items), glide y blabbermouth devuelven 0 con la web respondiendo 200; (3) pastemagazine con desafío Cloudflare (no se salta) y heavyharmonies prohibido por robots; (4) el paso «Validación automática» termina con exit 1 y marca error en la ejecución aunque el trabajo siga; (5) en la reanudación diaria falla la previa de index.html (3 comprobaciones web) | en_curso | — | **sí** |  | después |
-| 17 | N0.26 | Clasificación: la muestra ampliada (93 con respuesta) da 84,9 % de acierto (mínimo 85 %). Dos causas: (1) pop, K-pop y EDM entran en synthdark, rock o blues por etiquetas como «electropop» o «synth-pop» aunque sus otras etiquetas digan k-pop, edm o r&b; (2) nombres de grupos parecidos usados como etiqueta añaden subgéneros que no son del disco (AFI, Dead or Alive). Arreglar sin crear subgéneros y sin bajar la precisión de la muestra anterior | en_curso | — | **sí** |  | después |
-| 18 | N0.19 | Completar la auditoría de la carga (docs/arquitectura.md): buscar de forma sistemática fuentes de reseñas y calendarios por género (generales, especializadas, agregadores, APIs) y medir la precisión de cada fase con una muestra revisada | pendiente | — | **sí** |  | después |
-| 19 | N0.10 | 535 discos «Sin subgénero»: bajar con reglas de la taxonomía (sin crear subgéneros) | pendiente | — | no | 11-dic medido: 1.393 de 12.911 discos sin subgénero (era 1.823); 900 son de country con fuente especializada y sin etiquetas. N0.21 ya midió las alternativas (ninguna supera la regla de palabras); bajan con más consultas por carga (Discogs, TheAudioDB, Deezer: 693 resueltos en la última) y con la regla de ajenos. Se cierra cuando la comprobación cobertura_subgenero lo diga tras la carga del sábado | **sí** |
-| 20 | N0.14 | Revisar la excepción de resenas_por_mes (indiepop y punk/garage de dic-2025) tras la próxima recogida semanal: quitarla si el mes supera el umbral | pendiente | N0.20 | no | 11-dic medido tras el relleno: punkgarage 2025-12 ya cumple y se quitó su excepción; quedan indiepop 2025-12 (10,7 % frente a 32 % de media) y synthdark 2025-01 (6,9 % frente a 23 %): faltan fuentes de reseñas de esos meses (N0.19) | después |
-| 21 | N0.7 | Q039/Q069: listas del usuario (yearendlists) tenidas en cuenta, comprobado en la web | pendiente | N0.19 | no | 11-dic: causa medida: yearendlists tiene listas de 2023 y 2024 (el lector lee 156 discos de solo 3 listas), pero el tope de páginas de detalle (400) se agotaba con 2019-2022; subido a 1100. Falta comprobar tras la carga que 2023 y 2024 pasan de 3 listas | **sí** |
-| 22 | N3.4 | 262 discos sin portada: buscar en Deezer, iTunes y Cover Art Archive (solo fuentes ya permitidas) | pendiente | N0.20 | no | 11-dic medido: 700 discos sin portada (435 de 2026, 197 de 2025, 68 de 2027). Los 68 de 2027 y otros 38 con id de Deezer son próximos que Deezer aún no tiene con portada (cover null); TheAudioDB y fanart.tv descartados (2 de 40). Quedan ~600 sin vía abierta salvo la portada de la propia reseña (decisión del usuario, N3.3) y 31 con Bandcamp (og:image) | **sí** |
-| 23 | N3.3 | Copiar a `site/img` las ~237 portadas que aún vienen de fuera | en_curso | — | **sí** |  | **sí** |
-| 24 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | pendiente | N3.3 | no | necesita imágenes más grandes que las de 250 px | después |
-| 25 | N4.14 | Mejores canciones del año y agregado de todas las listas anuales | pendiente | — | no | 11-dic, medido: el agregado de listas por año ya existe en «Lo mejor» (discos ordenados por nº de listas + listas completas por medio); lo que falta son las «mejores canciones»: ninguna fuente que leemos las trae (todas las listas son de álbumes). Primero hay que encontrar y probar fuentes de listas de canciones (N0.19) | después |
-| 26 | N0.27 | Más reseñas agregadas (petición del 11-dic): buscar fuentes nuevas de reseñas con feed RSS permitido por robots.txt (PopMatters, Exclaim, Clash, DIY, Slant, God Is in the TV, Backseat Mafia, Ghost Cult, Metal Injection, Albumism, Treble, American Songwriter, Tiny Mix Tapes) y medir cuántos discos sin reseña cubren | en_curso | — | **sí** |  | **sí** |
-| 27 | N0.30 | Reseñas C3: búsqueda inversa (wp-json o ?s=) en las revistas conocidas para los 500 discos más famosos sin reseña, a ritmo cortés | en_curso | — | **sí** |  | **sí** |
-| 28 | N0.32 | Resto del backlog de mejoras por fase (data/mejoras.yaml, las que siguen «pendiente»: volcados de Discogs, ListenBrainz, Wikidata P444, trafilatura, lista de géneros de MusicBrainz y estilos de Discogs como alias, detección de idioma, validación de esquemas): medir de una en una y adoptar solo lo que supere la medida actual | pendiente | — | **sí** |  | después |
-| 29 | N9.1 | Análisis UX y de diseño pantalla por pantalla: la primera versión (12-dic) fue INCOMPLETA (no se abrieron las 105 capturas del usuario ni las webs online, guías solo por resumen de búsqueda, no cubría estilos ni parámetros, faltaban partes de nuestra web). Se rehace con N9.14-N9.16 | en_curso | — | **sí** |  | después |
-| 30 | N9.14 | Revisar una a una las 105 capturas del usuario (docs/referencias: AllMusic 17, AOTY 34, RYM 54) y las capturas de Metacritic, NMT, ADM, Pitchfork, Bandcamp Daily, Musicboard y ListenBrainz: por cada una, qué pantalla es, funciones, estilo (tipografía, color, tamaños, espacios) y parámetros, y la pantalla nuestra equivalente | en_curso | N9.1 | no |  | después |
-| 31 | N9.15 | Capturar y medir TODAS las partes de nuestra web (sugerencias del buscador, vistas lista y tabla, ficha completa con reseñas y parecidos, discografía del artista, Mi música con discos, leyenda, pie, oscuro, inglés, página de sello, suscripción) con estilos medidos (tipografía, colores, tamaños, espacios) | en_curso | N9.14 | no |  | después |
-| 32 | N9.16 | Leer ENTERAS las guías citadas (NN/g, Baymard, W3C WCAG 2.2 y APG, Apple HIG, Material 3) y extraer reglas concretas con su enlace; quitar o marcar lo no leído | en_curso | N9.15 | no |  | después |
-| 33 | N9.17 | Ampliar el análisis con lo de N9.14-N9.16 (por pantalla, empezando por la ficha de disco: funciones, estilos, parámetros), reabrir o confirmar cada cambio ya hecho (N9.2-N9.11), definir las tareas nuevas y ENSEÑAR el análisis al usuario antes de implementar más | en_curso | N9.16 | no |  | después |
-| 34 | N9.2 | Títulos de tarjeta a 2 líneas (hoy se cortan en una: «A Great Big Holiday J…») en Novedades, Lo mejor y Artista | en_curso | — | **sí** |  | después |
-| 35 | N9.7 | Tamaño táctil: área de toque ≥ 44 px en «Ver todo», pie, casillas y enlaces de ficha y artista, sin cambiar su aspecto (WCAG 2.5.8) | en_curso | N9.2 | no |  | después |
-| 36 | N9.3 | Pestañas de familia: indicio de que se desliza, pestaña activa siempre visible y «Géneros» alcanzable en móvil | en_curso | N9.7 | no |  | después |
-| 37 | N9.4 | Búsqueda: sin chips de fechas ni «Reciente» marcado al buscar, y estado vacío con salida (botón Quitar filtros dentro, qué se buscó, parecidos) | en_curso | N9.3 | no |  | después |
-| 38 | N9.5 | Mi música vacío: botón «Ver novedades» y sin controles que no sirven | en_curso | N9.4 | no |  | después |
-| 39 | N9.6 | Ficha: sin reseñas sección compacta en vez de título grande, aire tras la descripción del subgénero y control anterior/siguiente con un solo borde | en_curso | N9.5 | no |  | después |
-| 40 | N9.8 | Filtros: una sola sección «Fechas» (chips, y plegados «Elegir mes» y Desde/Hasta) y sin hueco vacío en «Año y mes» | en_curso | N9.6 | no |  | después |
-| 41 | N9.9 | Calendario de Próximos: número del día legible sobre la portada (pastilla con fondo, contraste ≥ 4,5) | en_curso | N9.8 | no |  | después |
-| 42 | N9.10 | Géneros: fila de saltos entre familias y barra inferior sin destino activo | en_curso | N9.9 | no |  | después |
-| 43 | N9.11 | Artista: estadísticas sin duplicados (Mejor valorado solo si es otro disco) y cifras etiquetadas («En nuestra base» / «Discografía conocida») | en_curso | N9.10 | no |  | después |
-| 44 | N9.12 | Escritorio: los 4 destinos en la misma fila que la marca y el buscador (hoy dos barras apiladas, 48 px más) | en_curso | N9.11 | no |  | después |
-| 45 | N9.13 | Capturas «después», re-medida de §1 de docs/web.md y envío al usuario como información | pendiente | N9.12 | no |  | después |
-| 46 | N9.29 | Ficha: canción más popular marcada en la lista de pistas (dato de popularidad por pista de la API de Deezer que ya usamos, sin peticiones extra si viene en la respuesta) | en_curso | N9.28 | **sí** |  | después |
-| 47 | N9.31 | Ficha: artistas parecidos (ListenBrainz, API gratuita que ya usamos para fama), con su fuente | en_curso | N9.29 | no |  | después |
-| 48 | N9.32 | Ficha: marca «solo edición impresa» en reseñas cuando la fuente (AnyDecentMusic) la indica | en_curso | N9.31 | no |  | después |
-| 49 | N9.23 | Convertir en DECISIÓN cada idea de las 120 capturas (columna «Lo nuestro» de docs/web.md): por pantalla y empezando por la ficha de disco, marcar «ya lo tenemos», «adoptar», «descartar» (con el motivo) o «a comprobar»; hoy las ideas están anotadas pero sin decidir | en_curso | N9.17 | no |  | después |
-| 50 | N9.53 | Análisis completo, elemento a elemento, de CADA pantalla frente a lo que aplique de AllMusic, AOTY, RYM, New Music Tracker y estándares: listado primero, luego ficha, artista y el resto; cada hueco con decisión, tarea y validación (mensajes 256 y 257) | en_curso | N9.23 | no |  | después |
-| 51 | N9.59 | Tabla en móvil: el título del disco visible entero (hoy queda cortado a la derecha a 412 px): artista bajo el título o columnas secundarias ocultas | en_curso | N9.58 | **sí** |  | después |
-| 52 | N9.24 | Medir contraste (WCAG 1.4.3 y 1.4.11) y foco de teclado visible (2.4.7, 2.4.11) en las 12 pantallas medidas, claro y oscuro | pendiente | N9.17 | no |  | después |
-| 53 | N9.22 | Teclado (APG): Escape cierra ficha y leyenda, el foco vuelve al elemento que las abrió, las pestañas responden a las flechas | en_curso | N9.17 | no | esperar a que el usuario vea el análisis | después |
-| 54 | N9.30 | Ficha: nota de usuarios (Discogs y/o MusicBrainz, APIs gratuitas con las claves que ya tenemos) con «según N valoraciones», aparte de la de críticos | en_curso | N9.29 | no |  | después |
-| 55 | N9.33 | Artista: botones «Compartir» y «Avisar de un error» (decisiones 18 y 19 de docs/web.md §F) | en_curso | N9.20 | **sí** |  | después |
-| 56 | N9.34 | Artista: todos los controles táctiles de la página ≥ 24 px (WCAG 2.5.8); medidos 6 menores (enlaces del pie 15 px, chips «ver ficha» 22 px) | en_curso | N9.33 | no |  | después |
-| 57 | N9.35 | Artista: seguidores en Deezer en la cabecera (dato que ya guardamos en fama_artistas.json; antes descartado por «no hay datos») | en_curso | N9.34 | no |  | después |
-| 58 | N9.36 | Artista: botón que carga el reproductor de Deezer con sus canciones más populares (antes descartado) | en_curso | N9.34 | no |  | después |
-| 59 | N9.37 | Artista: buscador por título dentro de la discografía cuando hay más de 12 discos (antes descartado) | en_curso | N9.34 | no |  | después |
-| 60 | N9.39 | Artista: foto del artista de Deezer (https://api.deezer.com/artist/<id>/image, sin guardar nada) con enlace a su página de Deezer como crédito | en_curso | N9.38 | **sí** |  | después |
-| 61 | N9.40 | Artista: biografía (Wikipedia) y «Appears on»/colaboraciones: medir antes si hay un camino fiable | en_curso | N9.39 | no |  | después |
-| 62 | N9.41 | Ficha publicada: letra pequeña y nombres de medio partidos letra a letra (visto en captura real de la web publicada, 13-dic); tamaños según las referencias; revisar Tidal | en_curso | N9.34 | no |  | después |
-| 63 | N9.42 | Artista: abrir la página de verdad (móvil y escritorio, datos reales), medir letra, espacios y desbordes y corregir lo que salga; comparar con las capturas de AllMusic, AOTY, RYM y NMT lado a lado | en_curso | N9.41 | no |  | después |
-| 64 | N9.43 | Comprobación para el usuario: cada cambio que se dice hecho tiene en docs/verificacion.md qué abrir, qué ver, la prueba que lo comprueba y si ya está publicado en main y en la web (comprobado contra la web en vivo, no contra mi rama) | en_curso | N9.42 | no |  | después |
-| 65 | N9.44 | Huecos de ficha y artista frente a las referencias (docs/web.md §G): comparar lado a lado con capturas, revisar escritorio de la ficha y cerrar cada hueco | en_curso | N9.43 | no |  | después |
-| 66 | N9.46 | Recargar una ficha o un artista enseñaba antes el listado inicial (precargado) hasta que llegaban los datos: medido con red lenta, 12 s con el listado inicial y luego el artista; ahora «Cargando…». Revisar además la navegación (atrás, cerrar ficha) | en_curso | N9.45 | **sí** |  | después |
-| 67 | N9.48 | Listado principal: abrirlo de verdad (móvil y escritorio, datos reales, vistas tarjetas, lista y tabla), medir letra, espacios, contraste y desbordes, y corregir lo que salga (lo que faltó en ficha y artista) | pendiente | N9.47 | **sí** |  | después |
-| 68 | N9.49 | Auditoría visual de TODAS las pantallas (móvil y escritorio, claro y oscuro) con datos reales: letra, palabras partidas, controles pequeños, contraste, foco de teclado, nombres accesibles; resultado por pantalla en docs/web.md | en_curso | N9.48 | no |  | después |
-| 69 | N9.51 | Controles ≥ 24 px de alto (botón de la tabla abre-ficha 22 px; en la ficha enlace-filtro 20-23 px, select 19 px y un enlace de 23 px) | en_curso | N9.50 | **sí** |  | después |
-| 70 | N9.62 | Listado: filtro por medio que reseñó el disco (12 medios con ≥ 200 discos: Angry Metal Guy, Americana Highways, Americana UK, Distorted Sound…), como el filtro por crítico de AOTY | en_curso | N9.61 | **sí** |  | después |
-| 71 | N9.66 | Ficha: separación antes de «Qué dice la crítica» | en_curso | N9.61 | **sí** |  | después |
-| 72 | N9.68 | Ficha: aviso de fecha «una sola prueba» → «confirmada por una sola fuente» | en_curso | N9.61 | **sí** |  | después |
-| 73 | N9.88 | Artista, solo web: aplicar las tareas A1–A16 de docs/web.md «Detalle de artista: análisis completo» (el foco cae en BODY al filtrar; artista inexistente muestra el mensaje de filtros; nombre duplicado y sin h1; discos nuestros dos veces; Bandcamp existe y no se muestra; contraste a confirmar con axe). Las B1–B5 dependen de datos o generador | en_curso | N9.82 | no |  | después |
-| 74 | N9.89 | Web (línea A): cerrar N9.12, N9.22, N9.62 (ya en código, pruebas X120–X122) con Pruebas en verde y comprobación en la web publicada; N9.13/N9.24/N9.48/N9.49 sin escribir documentos nuevos (resultados en docs/web.md o en data/*.json); subir la versión de caché de sw.js cuando cambie index.html | pendiente | N9.83 | no |  | después |
-| 75 | N9.90 | Decisiones del usuario (no actuar sin su respuesta): contacto en el User-Agent (MusicBrainz, ListenBrainz y Wikimedia lo piden); clave de producción de TheAudioDB (la «123» de prueba); API de Wikipedia frente a leer sus páginas (robots) | en_curso | N9.81 | no |  | después |
-| 76 | N9.92 | Artistas sin ficha: el 26,3 % de los discos (3.426 de 13.013) no tienen artista de MusicBrainz porque su disco no se encontró, aunque el artista sí se conoce por otro disco (Pretenders: «Outlaw» no sale, «Alone» sí). Ya vinculados por nombre único desde los discos que sí se encontraron (994 recuperables medidos); falta una carga real y, después, atacar los 2.400 restantes (búsqueda por artista, volcado MusicBrainz N9.85) | en_curso | N9.81 | no |  | después |
-| 77 | N9.94 | Fluidez de la web (parpadeo en recarga y navegación, portadas tardías al hacer scroll): causas medidas en docs/web.md §N9.91. La previa publicada de index.html está rota (portadas y precarga con src="dz:<id>", viene de scraper.web --previa leyendo discos.json compactado): arreglarla baja el LCP de 2,74 a 0,58 s en 4G; pantallas rehechas con innerHTML (151 imágenes nuevas al volver con «Atrás»); loading=lazy pide todas las portadas por las que pasas (83–87 % acaban fuera de pantalla). Tareas F1–F9 de §N9.91: previa válida y su prueba en la web publicada, medida de fluidez por fotogramas en CI, primera pantalla ligera, DOM estable entre pantallas, portada de la ficha igual a la del listado, cargador de portadas con IntersectionObserver y webp de 350 px, View Transitions, SWR del shell | en_curso | N9.88 | no |  | después |
-| 78 | N9.81-A1 | Sacar data/cache/http y data/cache/lecturas de git (git rm --cached en datos; git_guardar sin -f para esas rutas) y guardar la caché de Actions como un solo fichero tar.zst por ejecución. Estado (N9.84): implementado; falta confirmarlo en una carga real. | en_curso | — | **sí** |  | después |
-| 79 | N9.81-A2 | Caché HTTP con fecha interna: la caducidad sale de la fecha escrita dentro del registro y no del mtime del fichero; opcional un SQLite por servicio. Estado (N9.84): implementada la fecha interna en Navegador._vigente; SQLite no. | en_curso | N9.81-A1 | no |  | después |
-| 80 | N9.81-A3 | Manejador de TERM + punto de control: al recibir TERM cada fase vacía sus cachés, pipeline sube un commit de punto de control (musicbrainz.json, etiquetas_extra.json) y marca la fase en_curso; subida periódica cada ~30 min. Estado: hecho salvo registrar vaciadores en recoger/musicbrainz. | en_curso | — | **sí** |  | después |
-| 81 | N9.81-A4 | Estado verdadero: estado en_curso en git al empezar cada fase; --fases/--desde/--solo/--fechas no pisan una ejecución pendiente (data/estado_pipeline_manual.json); salida 75 y estado parcial por tiempo; el workflow lo muestra como aviso. timeout --preserve-status. Estado: hecho. | en_curso | — | **sí** |  | después |
-| 82 | N9.81-B-R1 | Menciones emparejadas con textos normalizados una vez e índice por palabra (antes O(M·N), 10-15 min de cálculo sin llamadas; medido 0,1 s). | en_curso | — | **sí** |  | después |
-| 83 | N9.81-B-R2 | _escribir de recoger y la escritura de enriquecer usan guardar_json (atómico) para que un SIGTERM no deje candidatos.json truncado (G4, 52 MB). | en_curso | — | **sí** |  | después |
-| 84 | N9.81-B-R3 | Reintentos de «no encontrado» de MusicBrainz escalonados: caducidad = dias + hash(clave) % dias, para evitar la oleada de ~7.000 búsquedas en una semana (2-4 h). | en_curso | — | **sí** |  | después |
-| 85 | N9.81-B-C1 | Caducidad de la caché de críticas de Wikipedia con reparto: refrescar_dias + hash(artículo) % 7, para evitar la oleada de ~1.400 lecturas cada 14 días. | en_curso | — | **sí** |  | después |
-| 86 | N9.81-B-I1 | Las fuentes con familia 'todas' valen para cualquier disco en la búsqueda inversa (G1: cinco revistas muertas y blues sin cobertura). | en_curso | — | **sí** |  | después |
-| 87 | N9.81-B-I2 | Excluir de la elección lo ya preguntado en los últimos reintento_dias y reponer lo hallado antes del tope de consultas (G2: estancamiento en los mismos 250 discos). | en_curso | — | **sí** |  | después |
-| 88 | N9.81-B-I3 | Distinguir error (red, 5xx) de «no hay»: error se reintenta a 1 día y un 404 de wp-json marca la web como «sin buscador» 90 días (G3). | en_curso | — | **sí** |  | después |
-| 89 | N9.81-C-T-C1 | Un fallo por disco no debe parar la fase: try/except por disco que lo aparta con motivo «clasificación: registro dañado». | pendiente | — | **sí** |  | después |
-| 90 | N9.81-C-T-A2 | Llamar a `parecidos_artistas` desde `main()` (o fase propia) con su tope `maximo: 9000`. | pendiente | — | **sí** |  | después |
-| 91 | N9.81-C-T-A6 | Usar `Navegador` (o un envoltorio común) también para ListenBrainz y Deezer-fama: robots.txt, bloqueo→parar, X-RateLimit-Reset-In. | pendiente | — | **sí** |  | después |
-| 92 | N9.81-C-T-A7 | Que un bloqueo deje la fase en estado «aviso/fallida» en `estado_pipeline.json` y en `docs/estado.md`. | pendiente | — | **sí** |  | después |
-| 93 | N9.81-D-D.2.1 | Revistas: copiar_ext debe parar ante bloqueo (403/429/503 detiene ese host), respetar robots.txt (pasar por scraper/http.py) y no apuntar fallos de red como «sin». | pendiente | — | **sí** |  | después |
-| 94 | N9.81-D-D.3.1 | Publicar sin repetir la recogida: publicar.yml ejecuta scraper.web completo tras superponer, en lugar de --previa. | en_curso | — | **sí** |  | después |
-| 95 | N9.81-D-D.5.2 | El paso de validación no puede dar verde si no subió: pull --rebase --autostash y exit 1 si fallan los intentos. | en_curso | — | **sí** |  | después |
-| 96 | N9.81-D-D.7.1-1 | Arreglar el guardado de la caché: un único .tar.zst de data/cache/http y data/cache/lecturas; comprobar «Cache saved». | en_curso | — | **sí** |  | después |
-| 97 | N9.81-D-D.7.1-3 | Parada a los 320 min con guardado: SIGTERM en el pipeline y subida de lo hecho de la fase en curso, resultado «parcial». | en_curso | — | **sí** |  | después |
-| 98 | N9.81-D-D.7.1-4 | Validación y guardado sin árbol sucio, y que el paso falle si no se sube. | en_curso | — | **sí** |  | después |
-| 99 | N9.81-D-D.7.3-1 | publicar.yml: regenerar la web con scraper.web (igual que D.3.1). | en_curso | N9.81-D-D.3.1 | no |  | después |
-| 100 | N9.81-A5 | Reloj fiable: cron cada 6 h con comprobación barata ('nada que hacer' en < 1 min) y autorrelanzado (gh workflow run) cuando una ejecución acaba en parcial. | pendiente | N9.81-A4 | no |  | después |
-| 101 | N9.81-A8 | Una sola capa HTTP: artistas.py, portadas.py, universo.py y verificacion.py pasan por Navegador (robots, bloqueo, candado, métricas); 5xx con retroceso exponencial y aleatoriedad en todos. | pendiente | — | **sí** |  | después |
-| 102 | N9.81-A7 | Métricas de carga: contador por servicio de llamadas reales, aciertos de caché y errores en Navegador y en los caminos que lo saltan; data/metricas_carga.json con histórico por ejecución y tabla en el resumen; validar avisa si cae el % de caché o sube el nº de llamadas. | pendiente | N9.81-A8 | no |  | después |
-| 103 | N9.81-A10 | Escalonar los reintentos de 'no encontrado': a dias_reintento_musicbrainz se suma una dispersión fija por clave (0..dispersion días). Estado: implementado (util.dias_escalonados, dispersion_reintento_musicbrainz: 10). | en_curso | — | **sí** |  | después |
-| 104 | N9.81-A12 | candidatos.json en trozos (JSONL.gz por mes) y comprobación tamano_ficheros en validar (aviso 70 % de 50 MiB, fallo 95 %). Estado: la comprobación está hecha; falta partir candidatos.json. | pendiente | — | **sí** |  | después |
-| 105 | N9.81-A16 | Avisos que se ven: aviso.yml y el resumen distinguen 'parcial', 'caché no guardada' y 'fuente que pasa a bloqueada'; el aviso incluye el motivo. Estado: parcial y pasos fallidos hechos; falta 'fuente que pasa a bloqueada'. | en_curso | N9.81-A4 | no |  | después |
-| 106 | N9.81-A17 | Pruebas de fallo: TERM a mitad de fase, red caída (con cortacircuitos), dos escritores en datos, y análisis estático de workflows (actionlint) en Pruebas; no lanzar la validación de 6-8 min con if: always() tras un fallo temprano. Estado: TERM, dos escritores y glob de setup-python hechos; falta red caída y actionlint. | en_curso | N9.81-A3 | no |  | después |
-| 107 | N9.81-A19 | Regenerar la web sin esperar a la carga: publicar.yml ejecuta scraper.web completo (6-15 s) en vez de solo --previa. Estado: hecho. | en_curso | — | **sí** |  | después |
-| 108 | N9.81-E1 | Caché condicional en Navegador: guardar etag/last_modified en el registro HTTP (con la fecha interna de A2), reenviar If-None-Match/If-Modified-Since cuando caduca la caché, tratar 304 como renovación; contadores '304' en las métricas (A7). | pendiente | N9.81-A2, N9.81-A7 | no |  | después |
-| 109 | N9.81-E5 | Retroceso exponencial con aleatoriedad en http.py para 5xx y errores de red (hoy solo 503 de MusicBrainz y 429), sin dependencia nueva. | pendiente | N9.81-A8 | no |  | después |
-| 110 | N9.81-E11 | Prueba 'cortar en cada punto': para cada fase, matar el proceso en 3 puntos y comprobar que la reanudación da el mismo resultado. | pendiente | N9.81-A3 | no |  | después |
-| 111 | N9.81-B-R4 | Punto de control dentro de la fase: subir musicbrainz.json y cachés pequeñas a git al parar o periódicamente y marcar como parcial (no success) si se paró dentro de una fase (B.0-5, parada de 320 min). | en_curso | — | **sí** |  | después |
-| 112 | N9.81-B-R5 | Identificación local con el volcado de release-group de MusicBrainz y API solo para lo que falte y para completar (2-4 h de espera por oleada pasan a minutos). | pendiente | — | **sí** |  | después |
-| 113 | N9.81-B-R6 | radar_deezer con hilos propios (4) o más ritmo hasta el límite de Deezer, tras verificar su cuota (G8: camino crítico de 43-63 min, 78 % de las páginas leídas). | pendiente | — | **sí** |  | después |
-| 114 | N9.81-B-R8 | User-Agent con la URL pública del proyecto y la palabra «bot» (política de MusicBrainz, ListenBrainz y Wikimedia; G6). | en_curso | — | **sí** |  | después |
-| 115 | N9.81-B-R10 | Contadores honestos: llamadas_reales frente a desde_cache por servidor en estado_fuentes.json (B.0-2: hoy los contadores cuentan también lo que sale de la caché HTTP). | en_curso | — | **sí** |  | después |
-| 116 | N9.81-B-E1 | Contadores llamadas_reales/cache por servicio en enriquecer, que validar lee y exige. | en_curso | — | **sí** |  | después |
-| 117 | N9.81-B-E5 | enriquecer atómico y con punto de control en git cada N discos (G4, parada de 320 min). | en_curso | — | **sí** |  | después |
-| 118 | N9.81-B-C3 | Leer los artículos de Wikipedia por lotes con action=query (declarado en apis_documentadas): 1.400 lecturas pasan a ~70 y menos riesgo de bloqueo. | en_curso | — | **sí** |  | después |
-| 119 | N9.81-B-I4 | Punto de control de la caché cada 100 consultas e hilos por servidor distinto en la búsqueda inversa (hoy bucle secuencial). | pendiente | — | **sí** |  | después |
-| 120 | N9.81-B-I6 | Medir una ejecución real (tiempo, consultas, aciertos por revista) y apuntarlo en estado_fuentes.json para que validar lo lea. | pendiente | — | **sí** |  | después |
-| 121 | N9.81-C-T-C3 | Ampliar la muestra de referencia a 300 filas estratificadas por subgénero (≥ 5 por subgénero) y publicar acierto por familia. | pendiente | — | **sí** |  | después |
-| 122 | N9.81-C-T-C4 | Guardar `version_reglas` (hash de taxonomía + mapeo + config de reglas) en data/estado_fuentes.json y en cada disco. | pendiente | — | **sí** |  | después |
-| 123 | N9.81-C-T-C5 | Sacar PESOS, el tope 40, el troceo (_trocear) y el desempate a data/taxonomia.yaml → reglas (regla «todo configurable»). | pendiente | — | **sí** |  | después |
-| 124 | N9.81-C-T-M1 | Auditar la regla «sin palabra de género»: pasar las 8.527 etiquetas `regla` por la regla de palabras y por Wikidata (o Claude), listar discrepancias y añadir al vocabulario las raíces que falten (dsbm, jangly, kosmiche, countrypolitan…). | pendiente | — | **sí** |  | después |
-| 125 | N9.81-C-T-M2 | Conjunto de referencia fijo de 300 etiquetas (revisadas por Claude, en CSV) para medir regla de palabras, Wikidata y alternativas sin sesgo. | pendiente | — | **sí** |  | después |
-| 126 | N9.81-C-T-D1 | Registrar en `estado_pipeline.json` cuántos discos cambian de subgénero entre `clasificar` y `clasificar_2` y cuántas etiquetas resolvió `mapear`. | pendiente | — | **sí** |  | después |
-| 127 | N9.81-C-T-A1 | Escalonar la recarga forzada por `wd_visto`: limitarla a ≈ 1.000 fichas por ejecución (los de más discos primero), sin bloquear la discografía ni la popularidad. | pendiente | — | **sí** |  | después |
-| 128 | N9.81-C-T-A3 | Guardar fallos de ficha (`origen: {}` + `fecha` de intento) con reintento a 30 días. | pendiente | — | **sí** |  | después |
-| 129 | N9.81-C-T-A4 | Escalonar caducidades: `refrescar_discografia_dias` + desplazamiento por MBID (hash 0–14 días). | pendiente | — | **sí** |  | después |
-| 130 | N9.81-C-T-A5 | Caducidad y reutilización para popularidad y fama de ListenBrainz (guardar fecha; pedir solo nuevos o > 14 días). | pendiente | — | **sí** |  | después |
-| 131 | N9.81-C-T-A11 | Prueba de `artistas.main()` con red simulada (nominal, bloqueo, 429, corte a mitad, reanudación). | pendiente | — | **sí** |  | después |
-| 132 | N9.81-D-D.1.1 | Informe no crítico: que un fallo de informe no pare la tubería (se anota «fallida · no crítica») y la web se siga generando. | pendiente | — | **sí** |  | después |
-| 133 | N9.81-D-D.1.2 | Protección «cero datos»: informe, portadas, web y referencias salen con error claro si discos.json no existe o tiene 0 discos (y web si cae más de un 30 % respecto al historial). | pendiente | — | **sí** |  | después |
-| 134 | N9.81-D-D.1.3 | Escritura atómica (.tmp + os.replace) de los ficheros de salida de informe, web, referencias, validar y auditoria con la función común http.guardar_json / un guardar_texto. | pendiente | — | **sí** |  | después |
-| 135 | N9.81-D-D.2.2 | Escritura atómica y comprobación de imagen en portadas (.tmp + os.replace, abrir con Pillow antes de guardar) y puntos de control de portadas_sin.json / portadas_ext_sin.json cada 50 portadas. | pendiente | — | **sí** |  | después |
-| 136 | N9.81-D-D.3.2 | Dejar de guardar en datos lo que se regenera (site/d, site/data/{anio,fichas,artistas}, rss, cal, discos.json): quitarlo de GIT_RUTAS/datos_de_la_rama y generarlo en publicar/pruebas. | pendiente | N9.81-D-D.3.1 | no |  | después |
-| 137 | N9.81-D-D.3.6 | Avisos en lugar de silencio: fallo si faltan artistas.json, popularidad.json, fama_artistas.json o los marcadores de index.html (salvo modo --previa). | pendiente | N9.81-D-D.1.2 | no |  | después |
-| 138 | N9.81-D-D.4.1 | Referencias: exigir un mínimo de elementos y capturar errores de red (si lee < N, estado «aviso»; ConnectionError → «error» sin tumbar la fase). | pendiente | — | **sí** |  | después |
-| 139 | N9.81-D-D.5.1 | Orden correcto: navegador antes de validar y auditoria, o ejecutar auditoria al final del paso de validación y subir docs/auditoria-mensajes.md. | pendiente | — | **sí** |  | después |
-| 140 | N9.81-D-D.5.4 | No repetir el navegador si los datos no cambiaron: hash de site/data/*.json+index.html guardado en data/; las diarias vacías pasan de 8 a ~2 min. | pendiente | — | **sí** |  | después |
-| 141 | N9.81-D-D.5.5 | Esquema de discos.json (jsonschema) como comprobación P0 de validar con mínimos (≥ N discos, claves obligatorias). | pendiente | — | **sí** |  | después |
-| 142 | N9.81-D-D.6.1 | Auditoría: rutas por config.yaml y tolerancia a ficheros ausentes (validacion_web.json ausente = {}). | pendiente | — | **sí** |  | después |
-| 143 | N9.81-D-D.6.2 | Auditoria como fase no crítica y ejecutada al final del paso de validación. | pendiente | N9.81-D-D.1.1, N9.81-D-D.5.1 | no |  | después |
-| 144 | N9.81-D-D.7.1-2 | Caché entre ramas: guardar con clave de main o usar un release como almacén para que una completa desde claude/… restaure la última. | pendiente | N9.81-D-D.7.1-1 | no |  | después |
-| 145 | N9.81-D-D.7.1-5 | Minutos: ejecutar el navegador solo si cambian los datos y no hacer la «diaria vacía» si no hay estado a medias; ahorro ≈ 7 min × 30 días. | pendiente | N9.81-D-D.5.4 | no |  | después |
-| 146 | N9.81-D-D.7.1-8 | Histórico de tiempos por fase en data/historial_fases.json que no pise estado_pipeline.json. | pendiente | — | **sí** |  | después |
-| 147 | N9.81-D-D.7.5-1 | pruebas.yml: concurrency group pruebas-${{ github.ref }} con cancel-in-progress: true. | pendiente | — | **sí** |  | después |
-| 148 | N9.81-D-D.7.5-2 | publicar-rama.yml reutiliza el resultado del navegador de Pruebas (artefacto validacion_web.json) y solo corre validar --puerta; ahorro ~5 min. | pendiente | N9.81-D-D.7.5-1 | no |  | después |
-| 149 | N9.81-A11 | Separar recoger en leer e interpretar y poner versión de esquema en candidatos/discos. | pendiente | N9.81-A1 | no |  | después |
-| 150 | N9.81-A6 | Volcado de MusicBrainz release-group como índice local para el emparejado de recoger (workflow volcados.yml, cola propia, resultado como asset de Release); la API solo para lo no resuelto. | pendiente | N9.81-A1, N9.81-A11 | no |  | después |
-| 151 | N9.81-E2 | Contratos de datos: un esquema jsonschema por fichero de salida (candidatos, discos, artistas, lecturas) con campo version_esquema; cada fase valida lo que escribe y falla en origen. Añadir a A.5 el principio 6: 'cada frontera bronce/plata/oro tiene esquema'. | pendiente | N9.81-A11 | no |  | después |
-| 152 | N9.81-E3 | Emparejador con rapidfuzz.process.cdist en bloques (primera palabra del artista o título) para el índice local del volcado (A6) y para 'menciones emparejadas' (B.0-3); medir con los 22.268 casos reales. | pendiente | N9.81-A6 | no |  | después |
-| 153 | N9.81-A9 | Solapar fases por servidor (cubo de fichas por host, hilos con límite por host; E4 sustituye asyncio por hilos) una vez hechos A6 y A8. Estimado 10-20 % tras el volcado; hoy sin medir. | pendiente | N9.81-A6, N9.81-A7, N9.81-A8 | no |  | después |
-| 154 | N9.81-A13 | Prototipo de DuckDB como derivado para validar y analizar (no como fuente) y decisión escrita con medidas de consulta. | pendiente | N9.81-A12 | no |  | después |
-| 155 | N9.81-A14 | Seguridad de workflows: permisos mínimos por trabajo (quitar pages/id-token de semanal), acciones fijadas por SHA, valores de workflow_run por env en aviso.yml, y limitar Write de Claude a una ruta. Estado: aviso.yml ya pasa el evento por env. | pendiente | — | **sí** |  | después |
-| 156 | N9.81-A15 | User-Agent con contacto (URL pública del repositorio, nunca un correo) para MusicBrainz y Wikimedia. Estado: hecho (data/config.yaml -> identificacion). | en_curso | — | **sí** |  | después |
-| 157 | N9.81-A18 | Cortacircuitos de red por servidor: tras N ConnectionError seguidos, el servidor se da por caído toda la ejecución. | pendiente | N9.81-A4, N9.81-A8 | no |  | después |
-| 158 | N9.81-A20 | Medir el volcado de Discogs masters (609 MB gz) como fuente de estilos para los discos sin subgénero. | pendiente | N9.81-A6 | no |  | después |
-| 159 | N9.81-A21 | Constantes a data/config.yaml (reintentos y esperas de http.py, CADUCIDAD_DIAS, reintentos de git) y prueba que busca URLs de API en el código. Estado: constantes de http.py y pipeline.py hechas; las direcciones de API de otros módulos siguen en su código. | en_curso | — | **sí** |  | después |
-| 160 | N9.81-A22 | Detectar caída de una fuente: items frente a la media de las últimas 4 lecturas, y avisar. | pendiente | N9.81-A7 | no |  | después |
-| 161 | N9.81-E3b | Informe de falsos negativos de los 7.027 'no encontrado' de MusicBrainz con model2vec (segunda opinión, solo informe, nunca decide). | pendiente | N9.81-A6 | no |  | después |
-| 162 | N9.81-E4 | Cubo de fichas por servidor con hilos (no asyncio): sustituye la formulación de A9 por 'hilos con límite por host; fases de servidores distintos se solapan'. Anotar en A.4.2 que httpx/aiohttp se midieron y no aportan. | pendiente | N9.81-A8, N9.81-A9 | no |  | después |
-| 163 | N9.81-E6 | zstd en los ficheros de A1 y medir tamaño y tiempo frente a gzip con la caché real de 349 MB. | pendiente | N9.81-A1 | no |  | después |
-| 164 | N9.81-E7 | Medir trafilatura con 20 reseñas reales (de criticas_wikipedia y de la búsqueda inversa) frente a selectores. | pendiente | — | **sí** |  | después |
-| 165 | N9.81-E8 | Feeds de revistas con ETag (Pitchfork feed-album-reviews, Consequence) en data/fuentes.yaml; antes leer su robots.txt y términos (sin comprobar). | pendiente | N9.81-E1 | no |  | después |
-| 166 | N9.81-E9 | uv pip compile con sumas de comprobación y ruff en Pruebas (opcional). | pendiente | — | **sí** |  | después |
-| 167 | N9.81-E10 | Prueba de dlt 1.33.0 en una sola fuente (p. ej. radar_deezer, 78 % de las páginas, G8 de B): medir si su estado incremental evita releer y dónde guarda su estado. | pendiente | N9.81-A1 | no |  | después |
-| 168 | N9.81-E12 | Medida de escala: ejecutar recoger/clasificar/web con 5x los discos (datos sintéticos) y registrar tiempo y memoria; aviso si una fase crece más que lineal. | pendiente | N9.81-A7 | no |  | después |
-| 169 | N9.81-E13 | Corregir D.1 ('util.similitud usa rapidfuzz'): util.py usa difflib. Hecho en la propia sección E. | en_curso | — | **sí** |  | después |
-| 170 | N9.81-B-R7 | Conservar lo ya leído cuando una fuente se bloquea a mitad de lectura y marcarla parcial en lugar de descartar los items (G5). | pendiente | — | **sí** |  | después |
-| 171 | N9.81-B-R9 | robots.txt: guardarlo en disco con caducidad de 24 h y tratar 5xx/401/403 del propio robots.txt como «no leer» (G7, falla abierto). | pendiente | — | **sí** |  | después |
-| 172 | N9.81-B-R11 | No guardar en data/cache/http las URLs de musicbrainz.org/ws/2/ porque musicbrainz.json ya es la caché (G9: dos copias de lo mismo, menos ficheros en git). | pendiente | — | **sí** |  | después |
-| 173 | N9.81-B-R12 | Mover a config.yaml lo que está escrito en el código: pesos de _elegir, límites de página, reintentos de red (regla «todo configurable»). | pendiente | — | **sí** |  | después |
-| 174 | N9.81-B-E2 | TheAudioDB solo a los artistas que MusicBrainz y Deezer no resolvieron y reparto equitativo del tope por carga (orden por última consulta), en vez de consumirlo siempre los primeros discos (44 min, 72 % de respuestas vacías). | pendiente | — | **sí** |  | después |
-| 175 | N9.81-B-E3 | Wikidata por lotes: wbgetentities con hasta 50 ids por llamada en vez de 13 llamadas por artista. | pendiente | — | **sí** |  | después |
-| 176 | N9.81-B-E4 | Decidir y anotar si la clave pública 123 de TheAudioDB puede usarse en una web pública (leer sus términos) o sustituirla. | pendiente | — | **sí** |  | después |
-| 177 | N9.81-B-E6 | Aviso si un servicio devuelve vacío en más de X % de una carga (formato cambiado): hoy {}/[] sin aviso. | pendiente | — | **sí** |  | después |
-| 178 | N9.81-B-E7 | El 404 de Discogs también se guarda ([] con caducidad) para no repetirse cada día. | pendiente | — | **sí** |  | después |
-| 179 | N9.81-B-C2 | Prueba de plantilla mal formada ({{Album ratings sin cerrar, <ref> sin cierre): _balanceado devuelve el final del texto sin avisar. | pendiente | — | **sí** |  | después |
-| 180 | N9.81-B-C4 | Medir los discos conocidos con artículo en Wikipedia que no entran por la lista del año (título distinto) y dar la cifra en docs/validacion.md. | pendiente | — | **sí** |  | después |
-| 181 | N9.81-B-I5 | Mínimo de longitud o de palabras del título en coincide y comprobación de la fecha de la reseña (± 120 días del disco) para evitar falsos positivos con títulos de una palabra. | pendiente | — | **sí** |  | después |
-| 182 | N9.81-C-T-C2 | Medir cuántos de los 1.391 discos sin subgénero tienen etiquetas finas no mapeadas (etiquetas desconocidas por frecuencia) y cuántos son country/blues genéricos. Objetivo: bajar 10,7 % a < 8 %. | pendiente | — | **sí** |  | después |
-| 183 | N9.81-C-T-C6 | Medir si el tope `max_subgeneros: 4` recorta (770 discos lo alcanzan, 5,9 %): comparar con tope 6 sobre la muestra. | pendiente | N9.81-C-T-C3 | no |  | después |
-| 184 | N9.81-C-T-M3 | Reintento escalonado de los «ninguno» de origen `wikidata` (no `regla`) a los 180 días y con tope por ejecución. | pendiente | — | **sí** |  | después |
-| 185 | N9.81-C-T-M4 | Corregir el mensaje «LLM: sin clave» (distinguir apagado de sin clave) y documentar que Claude entra por el workflow. | pendiente | — | **sí** |  | después |
-| 186 | N9.81-C-T-M5 | Meter `etiquetas_llm exportar/aplicar` como fase opcional del orquestador, con su estado. | pendiente | — | **sí** |  | después |
-| 187 | N9.81-C-T-M6 | Medir cuánto aporta Wikidata (163 útiles de 1.267) frente a su coste (~6–10 s por etiqueta) y decidir si se mantiene. | pendiente | N9.81-C-T-M2 | no |  | después |
-| 188 | N9.81-C-T-D2 | Saltar `clasificar_2` si el hash del mapeo no cambió (ahorra 16 s y un commit). | pendiente | N9.81-C-T-D1 | no |  | después |
-| 189 | N9.81-C-T-A8 | Paginar release-groups (`offset`) cuando haya ≥ 100 y medir cuántos artistas se truncan. | pendiente | — | **sí** |  | después |
-| 190 | N9.81-C-T-A9 | Probar el volcado `artist.tar.xz` de MusicBrainz: tiempo de descarga/filtrado en Action y % de los 8.118 artistas que resuelve. | pendiente | — | **sí** |  | después |
-| 191 | N9.81-C-T-A10 | Ejecutar ListenBrainz, Deezer y MusicBrainz en paralelo (3 hilos, uno por host). | pendiente | N9.81-C-T-A6 | no |  | después |
-| 192 | N9.81-D-D.1.4 | Textos fijos del informe a datos: ventana (5 meses) desde config.yaml, estado de Album of the Year desde estado_fuentes y eliminar el aviso obsoleto «primera carga». | pendiente | — | **sí** |  | después |
-| 193 | N9.81-D-D.2.3 | Reducir las portadas CAA >100 KB con reducir() y guardar WebP opcional; medir MB de site/img/caa antes y después (esperable -20 % de 46 MB). | pendiente | N9.81-D-D.2.2 | no |  | después |
-| 194 | N9.81-D-D.2.4 | Primera ejecución de ext controlada: lanzar --fases=portadas una vez y medir tiempo y bloqueos (235 pendientes, ~26 min estimados). | pendiente | N9.81-D-D.2.1 | no |  | después |
-| 195 | N9.81-D-D.2.5 | Tiempos por servicio: registrar peticiones reales y espera por host de la fase portadas en el estado del pipeline. | pendiente | — | **sí** |  | después |
-| 196 | N9.81-D-D.3.3 | ICS estables: DTSTAMP = actualizado a las 00:00Z en vez de la hora actual. | pendiente | — | **sí** |  | después |
-| 197 | N9.81-D-D.3.4 | Escritura atómica por directorio de web: generar en site/.nuevo y renombrar al terminar. | pendiente | N9.81-D-D.1.3 | no |  | después |
-| 198 | N9.81-D-D.3.5 | Dejar de generar site/data/discos.json (la web ya no lo pide) o convertirlo en fichero de prueba (tests/ y validar lo leen): 5 MB menos por despliegue. | pendiente | N9.81-D-D.3.2 | no |  | después |
-| 199 | N9.81-D-D.3.7 | Medir la cobertura de pruebas de web.py (pytest --cov=scraper.web) y completar los casos esquina. | pendiente | — | **sí** |  | después |
-| 200 | N9.81-D-D.4.2 | Segunda referencia independiente (ListenBrainz fresh-releases) para reducir la dependencia de Metacritic. | pendiente | N9.81-D-D.4.1 | no |  | después |
-| 201 | N9.81-D-D.4.3 | current-year de Metacritic → ventana de fechas de config.yaml (leer también el año anterior hasta mediados de año). | pendiente | — | **sí** |  | después |
-| 202 | N9.81-D-D.4.4 | Reglas fijas de referencias (rx_extra, umbral 0,9, [:4] géneros, [:8] etiquetas) a config.yaml. | pendiente | — | **sí** |  | después |
-| 203 | N9.81-D-D.5.3 | Partes del navegador en paralelo en semanal.yml (web_paralelo.sh) y registrar el tiempo de A, B y C. | pendiente | — | **sí** |  | después |
-| 204 | N9.81-D-D.5.6 | Dividir validar.py por capas sin cambiar resultados (hay COMPROBACIONES por decorador). | pendiente | — | **sí** |  | después |
-| 205 | N9.81-D-D.6.3 | Leer plan_cierre.yaml una sola vez en auditoria. | pendiente | — | **sí** |  | después |
-| 206 | N9.81-D-D.7.1-6 | Permisos mínimos: quitar pages e id-token de semanal.yml. | pendiente | — | **sí** |  | después |
-| 207 | N9.81-D-D.7.1-7 | queue: max y/o grupo de concurrencia distinto para la fase web, para que no se cancelen peticiones en espera. | pendiente | — | **sí** |  | después |
-| 208 | N9.81-D-D.7.2-1 | universo.yml: cambiar a release-group.tar.xz/JSON, tiempo < 8 min con la misma cobertura. | pendiente | — | **sí** |  | después |
-| 209 | N9.81-D-D.7.2-2 | universo.yml: observar la primera ejecución por schedule y registrar la causa de la fallida del 8-dic. | pendiente | — | **sí** |  | después |
-| 210 | N9.81-D-D.7.3-2 | publicar.yml: usar superponer --excluir=data/cache/http/ para no descargar 127.000 ficheros. | en_curso | — | **sí** |  | después |
-| 211 | N9.81-D-D.7.3-3 | publicar.yml: prueba en vivo antes de publicar a todos (despliegue previo) y revertir si falla. | pendiente | — | **sí** |  | después |
-| 212 | N9.81-D-D.7.4-1 | publicar-rama.yml: comprobar que no se ejecuta para envíos solo de documentos. | pendiente | — | **sí** |  | después |
-| 213 | N9.81-D-D.7.4-2 | publicar-rama.yml: registrar y clasificar la causa de las 20 ejecuciones fallidas. | pendiente | — | **sí** |  | después |
-| 214 | N9.81-D-D.7.5-3 | Clasificar los 148 fallos de Pruebas por causa (código, datos de datos, red). | pendiente | — | **sí** |  | después |
-| 215 | N9.81-D-D.7.6-1 | aviso.yml: pasar head_branch/name/conclusion por env: en vez de interpolarlos en la orden. | en_curso | — | **sí** |  | después |
-| 216 | N9.81-D-D.7.6-2 | aviso.yml: avisar de la diaria solo si no es una ejecución vacía. | pendiente | — | **sí** |  | después |
-| 217 | N9.81-F2-01 | F2-01: Respetar `Crawl-delay` de robots.txt | pendiente | — | **sí** |  | después |
-| 218 | N9.81-F2-02 | F2-02: Quitar los topes que cortan la ventana y parar por fecha | pendiente | — | **sí** |  | después |
-| 219 | N9.81-F3-01 | F3-01: Apagar `folkandtumble` | pendiente | — | **sí** |  | después |
-| 220 | N9.81-F3-02 | F3-02: Estado «caída» para dominio suspendido o redirigido | pendiente | — | **sí** |  | después |
-| 221 | N9.81-F3-03 | F3-03: `yearendlists`: leer por RSS de categoría | pendiente | — | **sí** |  | después |
-| 222 | N9.81-F3-04 | F3-04: `yearendlists`: alerta de caída de items | pendiente | — | **sí** |  | después |
-| 223 | N9.81-F3-09 | F3-09: `folking`: leer por la API REST de WordPress | pendiente | — | **sí** |  | después |
-| 224 | N9.81-F3-16 | F3-16: `countryuniverse_mejores`: leer los 40 | pendiente | — | **sí** |  | después |
-| 225 | N9.81-F3-17 | F3-17: `louder_mejores`: leer los 50 | pendiente | — | **sí** |  | después |
-| 226 | N9.81-F3-32 | F3-32: `radar_deezer`: paginar los artistas con 50 álbumes | pendiente | — | **sí** |  | después |
-| 227 | N9.81-F3-38 | F3-38: `radar_deezer`: decisión sobre el robots `Disallow: /*` | pendiente | — | **sí** |  | después |
-| 228 | N9.81-F1-01 | F1-01: Louder: cortar la paginación cuando la página se repite | pendiente | — | **sí** |  | después |
-| 229 | N9.81-F1-02 | F1-02: Louder: leer la fecha de publicación de cada reseña | pendiente | N9.81-F1-01 | no |  | después |
-| 230 | N9.81-F1-03 | F1-03: Louder: medir la utilidad tras F1-01/F1-02 | pendiente | — | **sí** |  | después |
-| 231 | N9.81-F1-04 | F1-04: Heavy Harmonies: robots.txt ambiguo | pendiente | — | **sí** |  | después |
-| 232 | N9.81-F1-05 | F1-05: Heavy Harmonies: discos que solo vienen de una fuente prohibida | pendiente | — | **sí** |  | después |
-| 233 | N9.81-F1-06 | F1-06: `http.py`: respetar `Crawl-delay` del robots.txt | pendiente | — | **sí** |  | después |
-| 234 | N9.81-F1-07 | F1-07: PopMatters: tratar 406 como bloqueo y corregir la nota del YAML | pendiente | — | **sí** |  | después |
-| 235 | N9.81-F1-08 | F1-08: Glide: guardar qué recibió la Action y averiguar por qué sale vacía | pendiente | — | **sí** |  | después |
-| 236 | N9.81-F1-10 | F1-10: Lector `wp_rest` genérico | pendiente | — | **sí** |  | después |
-| 237 | N9.81-F1-09 | F1-09: Whiskey Riff: leer por REST con fecha y filtro | pendiente | N9.81-F1-10 | no |  | después |
-| 238 | N9.81-F1-11 | F1-11: `scm_resenas` por REST | pendiente | — | **sí** |  | después |
-| 239 | N9.81-F1-12 | F1-12: `scm_noticias` por REST | pendiente | — | **sí** |  | después |
-| 240 | N9.81-F1-13 | F1-13: `americanauk` por REST | pendiente | — | **sí** |  | después |
-| 241 | N9.81-F1-14 | F1-14: `twangville` por REST | pendiente | — | **sí** |  | después |
-| 242 | N9.81-F1-15 | F1-15: `klof` por REST | pendiente | — | **sí** |  | después |
-| 243 | N9.81-F1-16 | F1-16: `americanahighways` por REST | pendiente | — | **sí** |  | después |
-| 244 | N9.81-F1-17 | F1-17: `metalplanet` por REST | pendiente | — | **sí** |  | después |
-| 245 | N9.81-F1-18 | F1-18: `twangville`: `urls` → `/category/reviews/feed/` | pendiente | — | **sí** |  | después |
-| 246 | N9.81-F1-19 | F1-19: `twangville`: añadir `Premiere` al `excluir` | pendiente | — | **sí** |  | después |
-| 247 | N9.81-F1-20 | F1-20: `klof`: `urls` → `/category/albums/feed/` | pendiente | — | **sí** |  | después |
-| 248 | N9.81-F1-21 | F1-21: `americanahighways`: `urls` → `/category/reviews/feed/` | pendiente | — | **sí** |  | después |
-| 249 | N9.81-F1-22 | F1-22: `scm_resenas`: `urls` → `/category/reviews/feed/` | pendiente | — | **sí** |  | después |
-| 250 | N9.81-F1-23 | F1-23: `getreadytorock`: leer la nota abriendo la reseña | pendiente | — | **sí** |  | después |
-| 251 | N9.81-F1-24 | F1-24: `getreadytorock`: probar un feed filtrado | pendiente | — | **sí** |  | después |
-| 252 | N9.81-F1-25 | F1-25: Peticiones condicionales en `http.py` | pendiente | — | **sí** |  | después |
-| 253 | N9.81-F1-26 | F1-26: Angelic Warlord: saltar si no cambió | pendiente | N9.81-F1-25 | no |  | después |
-| 254 | N9.81-F1-27 | F1-27: `scm_radar`: descubrir la URL del año siguiente | pendiente | — | **sí** |  | después |
-| 255 | N9.81-F1-28 | F1-28: `scm_radar`: avisar si falta un marcador `desde`/`hasta` | pendiente | — | **sí** |  | después |
-| 256 | N9.81-F1-29 | F1-29: `scm_radar`: quitar duplicados entre sus 3 páginas | pendiente | — | **sí** |  | después |
-| 257 | N9.81-F1-30 | F1-30: `estado_fuentes`: guardar items únicos y duplicados | pendiente | — | **sí** |  | después |
-| 258 | N9.81-F1-31 | F1-31: Wikipedia: saltar páginas sin cambios con `revid` de la API | pendiente | — | **sí** |  | después |
-| 259 | N9.81-F1-32 | F1-32: Pause & Play: semanas hasta el inicio de la ventana | pendiente | — | **sí** |  | después |
-| 260 | N9.81-F1-33 | F1-33: Loudwire: no releer el calendario del año cerrado en el incremental | pendiente | — | **sí** |  | después |
-| 261 | N9.81-F1-34 | F1-34: Loudwire: decidir sobre la cláusula de términos «(h) automated use … prohibited» | pendiente | — | **sí** |  | después |
-| 262 | N9.81-F1-35 | F1-35: Holler: tratar como obsoleta | pendiente | — | **sí** |  | después |
-| 263 | N9.81-F1-36 | F1-36: Comprobación `frescura_fuente` en `validar` | pendiente | — | **sí** |  | después |
-| 264 | N9.81-F1-37 | F1-37: `estado_fuentes`: distinguir «vacía» de «sin coincidencias» | pendiente | — | **sí** |  | después |
-| 265 | N9.81-F1-38 | F1-38: No Depression: medir y mejorar las 130 menciones sin artista/título | pendiente | — | **sí** |  | después |
-| 266 | N9.81-F1-39 | F1-39: Fireworks: leer números anteriores | pendiente | — | **sí** |  | después |
-| 267 | N9.81-F1-40 | F1-40: MelodicRock: medir si hay archivo paginado | pendiente | — | **sí** |  | después |
-| 268 | N9.81-F1-41 | F1-41: CST: añadir `files/rss/cdreviews.xml` como fuente de reseñas | pendiente | — | **sí** |  | después |
-| 269 | N9.81-F1-42 | F1-42: Muestras guardadas de HTML y prueba de patrón para las fuentes `texto` | pendiente | — | **sí** |  | después |
-| 270 | N9.81-F1-43 | F1-43: Alerta por caída de items respecto a la carga anterior | pendiente | — | **sí** |  | después |
-| 271 | N9.81-F1-44 | F1-44: `americanauk`: abrir solo las reseñas sin nota | pendiente | — | **sí** |  | después |
-| 272 | N9.81-F1-45 | F1-45: Documentar los vetos de IA en `robots.txt` | pendiente | — | **sí** |  | después |
-| 273 | N9.81-F1-46 | F1-46: Guardar los términos de uso de cada fuente | pendiente | — | **sí** |  | después |
-| 274 | N9.81-F1-47 | F1-47: `robots.txt` por fuente en `estado_fuentes` | pendiente | — | **sí** |  | después |
-| 275 | N9.81-F1-48 | F1-48: Revisión trimestral de las apagadas | pendiente | — | **sí** |  | después |
-| 276 | N9.81-F2-03 | F2-03: Lector `wp` (API REST de WordPress) para las fuentes WordPress | pendiente | — | **sí** |  | después |
-| 277 | N9.81-F2-05 | F2-05: Leer las reseñas de The Quietus | pendiente | — | **sí** |  | después |
-| 278 | N9.81-F2-07 | F2-07: Dying Scene: titular actual | pendiente | — | **sí** |  | después |
-| 279 | N9.81-F2-08 | F2-08: Blabbermouth: medir y decidir | pendiente | — | **sí** |  | después |
-| 280 | N9.81-F2-11 | F2-11: Leer las tiendas Shopify por `products.json` | pendiente | — | **sí** |  | después |
-| 281 | N9.81-F2-12 | F2-12: Deduplicar variantes de un mismo disco en el lector | pendiente | — | **sí** |  | después |
-| 282 | N9.81-F2-13 | F2-13: Frontiers y otras tiendas: descartar en origen lo anterior a la ventana | pendiente | N9.81-F2-11 | no |  | después |
-| 283 | N9.81-F2-14 | F2-14: Any Decent Music: fecha | pendiente | — | **sí** |  | después |
-| 284 | N9.81-F2-16 | F2-16: The Line of Best Fit (reseñas): duplicados | pendiente | — | **sí** |  | después |
-| 285 | N9.81-F2-17 | F2-17: The Line of Best Fit (reseñas): artista y título exactos | pendiente | — | **sí** |  | después |
-| 286 | N9.81-F2-20 | F2-20: Angry Metal Guy: nota desde la etiqueta numérica | pendiente | — | **sí** |  | después |
-| 287 | N9.81-F2-21 | F2-21: Revisar los términos de uso de las 27 webs y guardarlo como dato | pendiente | — | **sí** |  | después |
-| 288 | N9.81-F2-22 | F2-22: Contadores de acierto por fuente y alarma | pendiente | — | **sí** |  | después |
-| 289 | N9.81-F2-24 | F2-24: Bandcamp Daily: llegar al inicio de la ventana | pendiente | — | **sí** |  | después |
-| 290 | N9.81-F2-26 | F2-26: Radar Deezer: priorizar artistas por rendimiento | pendiente | — | **sí** |  | después |
-| 291 | N9.81-F2-28 | F2-28: Radar MusicBrainz: descubrir artistas por etiqueta | pendiente | — | **sí** |  | después |
-| 292 | N9.81-F2-29 | F2-29: Comprobar robots.txt cada semana | pendiente | — | **sí** |  | después |
-| 293 | N9.81-F2-30 | F2-30: Alarma de frescura | pendiente | — | **sí** |  | después |
-| 294 | N9.81-F3-05 | F3-05: `yearendlists`: caché permanente de listas cerradas | pendiente | — | **sí** |  | después |
-| 295 | N9.81-F3-06 | F3-06: `yearendlists`: limitar años a la ventana + 1 año de contexto | pendiente | — | **sí** |  | después |
-| 296 | N9.81-F3-10 | F3-10: `folking` y `beatsperminute`: URL final sin `www` | pendiente | — | **sí** |  | después |
-| 297 | N9.81-F3-11 | F3-11: Peticiones condicionales (`ETag`/`If-Modified-Since`) en `http.py` | pendiente | — | **sí** |  | después |
-| 298 | N9.81-F3-12 | F3-12: Cachear los 404 de años aún no publicados | pendiente | — | **sí** |  | después |
-| 299 | N9.81-F3-13 | F3-13: `scm_nominados`: `desde: 2025` | pendiente | — | **sí** |  | después |
-| 300 | N9.81-F3-14 | F3-14: `holler_mejores`: `desde: 2025` | pendiente | — | **sí** |  | después |
-| 301 | N9.81-F3-15 | F3-15: `scm_esenciales`: revisar el año 2020 (94 items) y no pedir 2026 antes del 1-dic | pendiente | — | **sí** |  | después |
-| 302 | N9.81-F3-18 | F3-18: `bpm_mejores`: recuperar los 2 que faltan | pendiente | — | **sí** |  | después |
-| 303 | N9.81-F3-19 | F3-19: Validar el tamaño esperado de cada lista | pendiente | — | **sí** |  | después |
-| 304 | N9.81-F3-20 | F3-20: Descubrir la URL anual por sitemap | pendiente | — | **sí** |  | después |
-| 305 | N9.81-F3-21 | F3-21: `scm_esenciales`, `scm_nominados`, `holler_mejores` y demás con plantilla de año: no pedir el año en curso antes de su mes de publicación | pendiente | — | **sí** |  | después |
-| 306 | N9.81-F3-22 | F3-22: `paste_mejores`: apagar y sonda mensual | pendiente | — | **sí** |  | después |
-| 307 | N9.81-F3-25 | F3-25: `ucr_lanzamientos`: pedir `{año+1}` desde el 1-nov | pendiente | — | **sí** |  | después |
-| 308 | N9.81-F3-26 | F3-26: `ucr_lanzamientos`: no depender de la frase `texto.desde` | pendiente | — | **sí** |  | después |
-| 309 | N9.81-F3-33 | F3-33: `radar_deezer`: paralelizar y bajar el intervalo a lo permitido | pendiente | — | **sí** |  | después |
-| 310 | N9.81-F3-34 | F3-34: `radar_deezer`: no gastar 58 % de las peticiones en vecinos de bajo rendimiento | pendiente | — | **sí** |  | después |
-| 311 | N9.81-F3-35 | F3-35: `radar_deezer`: escalonar el refresco de `relacionados` | pendiente | — | **sí** |  | después |
-| 312 | N9.81-F3-36 | F3-36: `radar_deezer`: homónimos | pendiente | — | **sí** |  | después |
-| 313 | N9.81-F3-39 | F3-39: `radar_musicbrainz`: contar peticiones reales y no solo tramos | pendiente | — | **sí** |  | después |
-| 314 | N9.81-F3-40 | F3-40: `radar_musicbrainz`: volcado JSON de release-group | pendiente | — | **sí** |  | después |
-| 315 | N9.81-F3-41 | F3-41: `radar_musicbrainz`: etiquetas de disco para todos los géneros | pendiente | — | **sí** |  | después |
-| 316 | N9.81-F3-46 | F3-46: Cifras de `docs/arquitectura.md` §8 sin respaldo | pendiente | — | **sí** |  | después |
-| 317 | N9.81-F3-47 | F3-47: Listas anuales: no releer cada día | pendiente | — | **sí** |  | después |
-| 318 | N9.81-F2-04 | F2-04: Peticiones condicionales (`ETag` / `If-Modified-Since`) en `http.py` | pendiente | — | **sí** |  | después |
-| 319 | N9.81-F2-06 | F2-06: «Album of the Week» de The Quietus | pendiente | — | **sí** |  | después |
-| 320 | N9.81-F2-09 | F2-09: Silver Lining: titulares sin comillas | pendiente | — | **sí** |  | después |
-| 321 | N9.81-F2-10 | F2-10: Silver Lining: fecha de salida desde el titular | pendiente | — | **sí** |  | después |
-| 322 | N9.81-F2-15 | F2-15: Any Decent Music: duplicados por URL | pendiente | — | **sí** |  | después |
-| 323 | N9.81-F2-18 | F2-18: The Line of Best Fit (reseñas): parar al llegar a lo ya visto | pendiente | — | **sí** |  | después |
-| 324 | N9.81-F2-19 | F2-19: Stereogum: URL canónica y menciones perdidas | pendiente | — | **sí** |  | después |
-| 325 | N9.81-F2-23 | F2-23: Line of Best Fit calendario: nombre limpio | pendiente | — | **sí** |  | después |
-| 326 | N9.81-F2-25 | F2-25: Radar Deezer: respuestas más pequeñas | pendiente | — | **sí** |  | después |
-| 327 | N9.81-F2-27 | F2-27: Radar ListenBrainz: guardar el embudo | pendiente | — | **sí** |  | después |
-| 328 | N9.81-F2-31 | F2-31: `punkrocktheory`: decidir | pendiente | — | **sí** |  | después |
-| 329 | N9.81-F2-32 | F2-32: Psychedelic Baby: patrón «Ahead of New Album» | pendiente | — | **sí** |  | después |
-| 330 | N9.81-F3-07 | F3-07: `yearendlists`: aprovechar el uuid de `/albums/` | pendiente | — | **sí** |  | después |
-| 331 | N9.81-F3-08 | F3-08: `yearendlists`: usar la señal «número de listas» | pendiente | — | **sí** |  | después |
-| 332 | N9.81-F3-23 | F3-23: `hh_mejores`: quitar 2016–2018 y documentar la decisión | pendiente | — | **sí** |  | después |
-| 333 | N9.81-F3-24 | F3-24: Comprobar la regla de robots con la «token» del producto | pendiente | — | **sí** |  | después |
-| 334 | N9.81-F3-27 | F3-27: `escape`: revisar el patrón y usar `If-Modified-Since` | pendiente | — | **sí** |  | después |
-| 335 | N9.81-F3-28 | F3-28: `burningminds_aor`: medir la página y buscar histórico/RSS | pendiente | — | **sí** |  | después |
-| 336 | N9.81-F3-29 | F3-29: `rmr_*`: probar listas mensuales de `print_chart` | pendiente | — | **sí** |  | después |
-| 337 | N9.81-F3-30 | F3-30: `rmr_bluesrock`: añadir la columna género al patrón | pendiente | — | **sí** |  | después |
-| 338 | N9.81-F3-31 | F3-31: `shfl`, `synthpopfanatic_mejores`, `postpunk_mejores`: tests con muestra guardada | pendiente | — | **sí** |  | después |
-| 339 | N9.81-F3-37 | F3-37: `radar_deezer`: probar `/editorial/{genre}/releases` y `/chart` | pendiente | — | **sí** |  | después |
-| 340 | N9.81-F3-42 | F3-42: Separar el origen real de la etiqueta `radar_musicbrainz` | pendiente | — | **sí** |  | después |
-| 341 | N9.81-F3-43 | F3-43: `radar_listenbrainz`: leer solo las semanas nuevas | pendiente | — | **sí** |  | después |
-| 342 | N9.81-F3-44 | F3-44: `wikipedia`: no pedir las páginas que dan 404 cada vez | pendiente | — | **sí** |  | después |
-| 343 | N9.81-F3-45 | F3-45: `wikipedia`: probar la API de `wikitext` | pendiente | — | **sí** |  | después |
+| 5 | N9.73 | Recarga sin parpadeo: un solo pintado (sin previa que se tira ni segundo repintado) y sin la espera de 600 ms antes de pedir inicio.json | en_curso | N9.71 | **sí** |  | después |
+| 6 | N9.74 | Service worker «stale-while-revalidate» para código, textos y datos, e inicio.json sin no-cache (con ETag) | en_curso | N9.71 | **sí** |  | después |
+| 7 | N9.75 | No bajar el año entero al primer toque ni al abrir una ficha: la ficha pide solo lo suyo | en_curso | N9.71 | **sí** |  | después |
+| 8 | N9.80 | Ficha: llevar el «puesto del año» dentro del detalle del disco (scraper/web.py) para no descargar el año entero (722 KB) al abrir cualquier ficha | en_curso | N9.75 | no |  | después |
+| 9 | N9.76 | Pintar listas por trozos y content-visibility: ninguna tarea larga de más de 100 ms al abrir ficha, artista o cambiar filtro | en_curso | N9.71 | **sí** |  | después |
+| 10 | N9.77 | Precargar ficha y artista al acercarse (hover/touchstart) y transición suave de vistas | en_curso | N9.71 | **sí** |  | después |
+| 11 | N0.20 | Una implementación más de la fase recoger (no se rehace la app): leer cada día los lanzamientos del mundo (ListenBrainz fresh-releases, gratis) y medir cada semana cuántos álbumes de nuestros géneros están en la web; descubrir con las etiquetas del disco y del artista los que faltan | en_curso | — | no | esperar a que acabe la carga completa (04:54 UTC) y el relleno 2025-2026 de radar_listenbrainz | después |
+| 12 | N0.24 | Tras la carga corta del 8-dic la validación de datos da 3 fallos nuevos: discos con reseña 46,1 % (mínimo 50 %: el relleno añadió ~650 discos casi sin reseñas), enlace directo de Tidal 31,7 % (mínimo 35 %: se quitaron enlaces muertos) y Apple 41,7 % (mínimo 45 %); revisar si son discos sin reseña que sobran o falta leer fuentes, y si los umbrales de Tidal/Apple eran fijados con enlaces muertos | pendiente | N0.20 | no | falta ver las cifras en verde en GitHub tras la próxima carga | después |
+| 13 | N0.25 | Errores reales de las cargas largas (registros del 8 y 10-dic, no solo «success»): (1) 18 lotes de ListenBrainz cortados (Errno 104) sin reintento, ~1.800 artistas sin fama/popularidad; (2) whiskeyriff (antes 52 items), glide y blabbermouth devuelven 0 con la web respondiendo 200; (3) pastemagazine con desafío Cloudflare (no se salta) y heavyharmonies prohibido por robots; (4) el paso «Validación automática» termina con exit 1 y marca error en la ejecución aunque el trabajo siga; (5) en la reanudación diaria falla la previa de index.html (3 comprobaciones web) | en_curso | — | **sí** |  | después |
+| 14 | N0.26 | Clasificación: la muestra ampliada (93 con respuesta) da 84,9 % de acierto (mínimo 85 %). Dos causas: (1) pop, K-pop y EDM entran en synthdark, rock o blues por etiquetas como «electropop» o «synth-pop» aunque sus otras etiquetas digan k-pop, edm o r&b; (2) nombres de grupos parecidos usados como etiqueta añaden subgéneros que no son del disco (AFI, Dead or Alive). Arreglar sin crear subgéneros y sin bajar la precisión de la muestra anterior | en_curso | — | **sí** |  | después |
+| 15 | N0.19 | Completar la auditoría de la carga (docs/arquitectura.md): buscar de forma sistemática fuentes de reseñas y calendarios por género (generales, especializadas, agregadores, APIs) y medir la precisión de cada fase con una muestra revisada | pendiente | — | **sí** |  | después |
+| 16 | N0.10 | 535 discos «Sin subgénero»: bajar con reglas de la taxonomía (sin crear subgéneros) | pendiente | — | no | 11-dic medido: 1.393 de 12.911 discos sin subgénero (era 1.823); 900 son de country con fuente especializada y sin etiquetas. N0.21 ya midió las alternativas (ninguna supera la regla de palabras); bajan con más consultas por carga (Discogs, TheAudioDB, Deezer: 693 resueltos en la última) y con la regla de ajenos. Se cierra cuando la comprobación cobertura_subgenero lo diga tras la carga del sábado | **sí** |
+| 17 | N0.14 | Revisar la excepción de resenas_por_mes (indiepop y punk/garage de dic-2025) tras la próxima recogida semanal: quitarla si el mes supera el umbral | pendiente | N0.20 | no | 11-dic medido tras el relleno: punkgarage 2025-12 ya cumple y se quitó su excepción; quedan indiepop 2025-12 (10,7 % frente a 32 % de media) y synthdark 2025-01 (6,9 % frente a 23 %): faltan fuentes de reseñas de esos meses (N0.19) | después |
+| 18 | N0.7 | Q039/Q069: listas del usuario (yearendlists) tenidas en cuenta, comprobado en la web | pendiente | N0.19 | no | 11-dic: causa medida: yearendlists tiene listas de 2023 y 2024 (el lector lee 156 discos de solo 3 listas), pero el tope de páginas de detalle (400) se agotaba con 2019-2022; subido a 1100. Falta comprobar tras la carga que 2023 y 2024 pasan de 3 listas | **sí** |
+| 19 | N3.4 | 262 discos sin portada: buscar en Deezer, iTunes y Cover Art Archive (solo fuentes ya permitidas) | pendiente | N0.20 | no | 11-dic medido: 700 discos sin portada (435 de 2026, 197 de 2025, 68 de 2027). Los 68 de 2027 y otros 38 con id de Deezer son próximos que Deezer aún no tiene con portada (cover null); TheAudioDB y fanart.tv descartados (2 de 40). Quedan ~600 sin vía abierta salvo la portada de la propia reseña (decisión del usuario, N3.3) y 31 con Bandcamp (og:image) | **sí** |
+| 20 | N3.3 | Copiar a `site/img` las ~237 portadas que aún vienen de fuera | en_curso | — | **sí** |  | **sí** |
+| 21 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | pendiente | N3.3 | no | necesita imágenes más grandes que las de 250 px | después |
+| 22 | N4.14 | Mejores canciones del año y agregado de todas las listas anuales | pendiente | — | no | 11-dic, medido: el agregado de listas por año ya existe en «Lo mejor» (discos ordenados por nº de listas + listas completas por medio); lo que falta son las «mejores canciones»: ninguna fuente que leemos las trae (todas las listas son de álbumes). Primero hay que encontrar y probar fuentes de listas de canciones (N0.19) | después |
+| 23 | N0.27 | Más reseñas agregadas (petición del 11-dic): buscar fuentes nuevas de reseñas con feed RSS permitido por robots.txt (PopMatters, Exclaim, Clash, DIY, Slant, God Is in the TV, Backseat Mafia, Ghost Cult, Metal Injection, Albumism, Treble, American Songwriter, Tiny Mix Tapes) y medir cuántos discos sin reseña cubren | en_curso | — | **sí** |  | **sí** |
+| 24 | N0.30 | Reseñas C3: búsqueda inversa (wp-json o ?s=) en las revistas conocidas para los 500 discos más famosos sin reseña, a ritmo cortés | en_curso | — | **sí** |  | **sí** |
+| 25 | N0.32 | Resto del backlog de mejoras por fase (data/mejoras.yaml, las que siguen «pendiente»: volcados de Discogs, ListenBrainz, Wikidata P444, trafilatura, lista de géneros de MusicBrainz y estilos de Discogs como alias, detección de idioma, validación de esquemas): medir de una en una y adoptar solo lo que supere la medida actual | pendiente | — | **sí** |  | después |
+| 26 | N9.1 | Análisis UX y de diseño pantalla por pantalla: la primera versión (12-dic) fue INCOMPLETA (no se abrieron las 105 capturas del usuario ni las webs online, guías solo por resumen de búsqueda, no cubría estilos ni parámetros, faltaban partes de nuestra web). Se rehace con N9.14-N9.16 | en_curso | — | **sí** |  | después |
+| 27 | N9.14 | Revisar una a una las 105 capturas del usuario (docs/referencias: AllMusic 17, AOTY 34, RYM 54) y las capturas de Metacritic, NMT, ADM, Pitchfork, Bandcamp Daily, Musicboard y ListenBrainz: por cada una, qué pantalla es, funciones, estilo (tipografía, color, tamaños, espacios) y parámetros, y la pantalla nuestra equivalente | en_curso | N9.1 | no |  | después |
+| 28 | N9.15 | Capturar y medir TODAS las partes de nuestra web (sugerencias del buscador, vistas lista y tabla, ficha completa con reseñas y parecidos, discografía del artista, Mi música con discos, leyenda, pie, oscuro, inglés, página de sello, suscripción) con estilos medidos (tipografía, colores, tamaños, espacios) | en_curso | N9.14 | no |  | después |
+| 29 | N9.16 | Leer ENTERAS las guías citadas (NN/g, Baymard, W3C WCAG 2.2 y APG, Apple HIG, Material 3) y extraer reglas concretas con su enlace; quitar o marcar lo no leído | en_curso | N9.15 | no |  | después |
+| 30 | N9.17 | Ampliar el análisis con lo de N9.14-N9.16 (por pantalla, empezando por la ficha de disco: funciones, estilos, parámetros), reabrir o confirmar cada cambio ya hecho (N9.2-N9.11), definir las tareas nuevas y ENSEÑAR el análisis al usuario antes de implementar más | en_curso | N9.16 | no |  | después |
+| 31 | N9.13 | Capturas «después», re-medida de §1 de docs/web.md y envío al usuario como información | pendiente | N9.12 | **sí** |  | después |
+| 32 | N9.29 | Ficha: canción más popular marcada en la lista de pistas (dato de popularidad por pista de la API de Deezer que ya usamos, sin peticiones extra si viene en la respuesta) | en_curso | N9.28 | **sí** |  | después |
+| 33 | N9.31 | Ficha: artistas parecidos (ListenBrainz, API gratuita que ya usamos para fama), con su fuente | en_curso | N9.29 | no |  | después |
+| 34 | N9.32 | Ficha: marca «solo edición impresa» en reseñas cuando la fuente (AnyDecentMusic) la indica | en_curso | N9.31 | no |  | después |
+| 35 | N9.23 | Convertir en DECISIÓN cada idea de las 120 capturas (columna «Lo nuestro» de docs/web.md): por pantalla y empezando por la ficha de disco, marcar «ya lo tenemos», «adoptar», «descartar» (con el motivo) o «a comprobar»; hoy las ideas están anotadas pero sin decidir | en_curso | N9.17 | no |  | después |
+| 36 | N9.53 | Análisis completo, elemento a elemento, de CADA pantalla frente a lo que aplique de AllMusic, AOTY, RYM, New Music Tracker y estándares: listado primero, luego ficha, artista y el resto; cada hueco con decisión, tarea y validación (mensajes 256 y 257) | en_curso | N9.23 | no |  | después |
+| 37 | N9.24 | Medir contraste (WCAG 1.4.3 y 1.4.11) y foco de teclado visible (2.4.7, 2.4.11) en las 12 pantallas medidas, claro y oscuro | pendiente | N9.17 | no |  | después |
+| 38 | N9.30 | Ficha: nota de usuarios (Discogs y/o MusicBrainz, APIs gratuitas con las claves que ya tenemos) con «según N valoraciones», aparte de la de críticos | en_curso | N9.29 | no |  | después |
+| 39 | N9.33 | Artista: botones «Compartir» y «Avisar de un error» (decisiones 18 y 19 de docs/web.md §F) | en_curso | N9.20 | **sí** |  | después |
+| 40 | N9.35 | Artista: seguidores en Deezer en la cabecera (dato que ya guardamos en fama_artistas.json; antes descartado por «no hay datos») | en_curso | N9.34 | **sí** |  | después |
+| 41 | N9.36 | Artista: botón que carga el reproductor de Deezer con sus canciones más populares (antes descartado) | en_curso | N9.34 | **sí** |  | después |
+| 42 | N9.37 | Artista: buscador por título dentro de la discografía cuando hay más de 12 discos (antes descartado) | en_curso | N9.34 | **sí** |  | después |
+| 43 | N9.39 | Artista: foto del artista de Deezer (https://api.deezer.com/artist/<id>/image, sin guardar nada) con enlace a su página de Deezer como crédito | en_curso | N9.38 | **sí** |  | después |
+| 44 | N9.40 | Artista: biografía (Wikipedia) y «Appears on»/colaboraciones: medir antes si hay un camino fiable | en_curso | N9.39 | no |  | después |
+| 45 | N9.41 | Ficha publicada: letra pequeña y nombres de medio partidos letra a letra (visto en captura real de la web publicada, 13-dic); tamaños según las referencias; revisar Tidal | en_curso | N9.34 | **sí** |  | después |
+| 46 | N9.42 | Artista: abrir la página de verdad (móvil y escritorio, datos reales), medir letra, espacios y desbordes y corregir lo que salga; comparar con las capturas de AllMusic, AOTY, RYM y NMT lado a lado | en_curso | N9.41 | no |  | después |
+| 47 | N9.43 | Comprobación para el usuario: cada cambio que se dice hecho tiene en docs/verificacion.md qué abrir, qué ver, la prueba que lo comprueba y si ya está publicado en main y en la web (comprobado contra la web en vivo, no contra mi rama) | en_curso | N9.42 | no |  | después |
+| 48 | N9.44 | Huecos de ficha y artista frente a las referencias (docs/web.md §G): comparar lado a lado con capturas, revisar escritorio de la ficha y cerrar cada hueco | en_curso | N9.43 | no |  | después |
+| 49 | N9.62 | Listado: filtro por medio que reseñó el disco (12 medios con ≥ 200 discos: Angry Metal Guy, Americana Highways, Americana UK, Distorted Sound…), como el filtro por crítico de AOTY | en_curso | N9.61 | **sí** |  | después |
+| 50 | N9.88 | Artista, solo web: aplicar las tareas A1–A16 de docs/web.md «Detalle de artista: análisis completo» (el foco cae en BODY al filtrar; artista inexistente muestra el mensaje de filtros; nombre duplicado y sin h1; discos nuestros dos veces; Bandcamp existe y no se muestra; contraste a confirmar con axe). Las B1–B5 dependen de datos o generador | en_curso | N9.82 | no |  | después |
+| 51 | N9.89 | Web (línea A): cerrar N9.12, N9.22, N9.62 (ya en código, pruebas X120–X122) con Pruebas en verde y comprobación en la web publicada; N9.13/N9.24/N9.48/N9.49 sin escribir documentos nuevos (resultados en docs/web.md o en data/*.json); subir la versión de caché de sw.js cuando cambie index.html | pendiente | N9.83 | no |  | después |
+| 52 | N9.90 | Decisiones del usuario (no actuar sin su respuesta): contacto en el User-Agent (MusicBrainz, ListenBrainz y Wikimedia lo piden); clave de producción de TheAudioDB (la «123» de prueba); API de Wikipedia frente a leer sus páginas (robots) | en_curso | N9.81 | no |  | después |
+| 53 | N9.92 | Artistas sin ficha: el 26,3 % de los discos (3.426 de 13.013) no tienen artista de MusicBrainz porque su disco no se encontró, aunque el artista sí se conoce por otro disco (Pretenders: «Outlaw» no sale, «Alone» sí). Ya vinculados por nombre único desde los discos que sí se encontraron (994 recuperables medidos); falta una carga real y, después, atacar los 2.400 restantes (búsqueda por artista, volcado MusicBrainz N9.85) | en_curso | N9.81 | no |  | después |
+| 54 | N9.81-A1 | Sacar data/cache/http y data/cache/lecturas de git (git rm --cached en datos; git_guardar sin -f para esas rutas) y guardar la caché de Actions como un solo fichero tar.zst por ejecución. Estado (N9.84): implementado; falta confirmarlo en una carga real. | en_curso | — | **sí** |  | después |
+| 55 | N9.81-A2 | Caché HTTP con fecha interna: la caducidad sale de la fecha escrita dentro del registro y no del mtime del fichero; opcional un SQLite por servicio. Estado (N9.84): implementada la fecha interna en Navegador._vigente; SQLite no. | en_curso | N9.81-A1 | no |  | después |
+| 56 | N9.81-A3 | Manejador de TERM + punto de control: al recibir TERM cada fase vacía sus cachés, pipeline sube un commit de punto de control (musicbrainz.json, etiquetas_extra.json) y marca la fase en_curso; subida periódica cada ~30 min. Estado: hecho salvo registrar vaciadores en recoger/musicbrainz. | en_curso | — | **sí** |  | después |
+| 57 | N9.81-A4 | Estado verdadero: estado en_curso en git al empezar cada fase; --fases/--desde/--solo/--fechas no pisan una ejecución pendiente (data/estado_pipeline_manual.json); salida 75 y estado parcial por tiempo; el workflow lo muestra como aviso. timeout --preserve-status. Estado: hecho. | en_curso | — | **sí** |  | después |
+| 58 | N9.81-B-R1 | Menciones emparejadas con textos normalizados una vez e índice por palabra (antes O(M·N), 10-15 min de cálculo sin llamadas; medido 0,1 s). | en_curso | — | **sí** |  | después |
+| 59 | N9.81-B-R2 | _escribir de recoger y la escritura de enriquecer usan guardar_json (atómico) para que un SIGTERM no deje candidatos.json truncado (G4, 52 MB). | en_curso | — | **sí** |  | después |
+| 60 | N9.81-B-R3 | Reintentos de «no encontrado» de MusicBrainz escalonados: caducidad = dias + hash(clave) % dias, para evitar la oleada de ~7.000 búsquedas en una semana (2-4 h). | en_curso | — | **sí** |  | después |
+| 61 | N9.81-B-C1 | Caducidad de la caché de críticas de Wikipedia con reparto: refrescar_dias + hash(artículo) % 7, para evitar la oleada de ~1.400 lecturas cada 14 días. | en_curso | — | **sí** |  | después |
+| 62 | N9.81-B-I1 | Las fuentes con familia 'todas' valen para cualquier disco en la búsqueda inversa (G1: cinco revistas muertas y blues sin cobertura). | en_curso | — | **sí** |  | después |
+| 63 | N9.81-B-I2 | Excluir de la elección lo ya preguntado en los últimos reintento_dias y reponer lo hallado antes del tope de consultas (G2: estancamiento en los mismos 250 discos). | en_curso | — | **sí** |  | después |
+| 64 | N9.81-B-I3 | Distinguir error (red, 5xx) de «no hay»: error se reintenta a 1 día y un 404 de wp-json marca la web como «sin buscador» 90 días (G3). | en_curso | — | **sí** |  | después |
+| 65 | N9.81-C-T-C1 | Un fallo por disco no debe parar la fase: try/except por disco que lo aparta con motivo «clasificación: registro dañado». | pendiente | — | **sí** |  | después |
+| 66 | N9.81-C-T-A2 | Llamar a `parecidos_artistas` desde `main()` (o fase propia) con su tope `maximo: 9000`. | pendiente | — | **sí** |  | después |
+| 67 | N9.81-C-T-A6 | Usar `Navegador` (o un envoltorio común) también para ListenBrainz y Deezer-fama: robots.txt, bloqueo→parar, X-RateLimit-Reset-In. | pendiente | — | **sí** |  | después |
+| 68 | N9.81-C-T-A7 | Que un bloqueo deje la fase en estado «aviso/fallida» en `estado_pipeline.json` y en `docs/estado.md`. | pendiente | — | **sí** |  | después |
+| 69 | N9.81-D-D.2.1 | Revistas: copiar_ext debe parar ante bloqueo (403/429/503 detiene ese host), respetar robots.txt (pasar por scraper/http.py) y no apuntar fallos de red como «sin». | pendiente | — | **sí** |  | después |
+| 70 | N9.81-D-D.3.1 | Publicar sin repetir la recogida: publicar.yml ejecuta scraper.web completo tras superponer, en lugar de --previa. | en_curso | — | **sí** |  | después |
+| 71 | N9.81-D-D.5.2 | El paso de validación no puede dar verde si no subió: pull --rebase --autostash y exit 1 si fallan los intentos. | en_curso | — | **sí** |  | después |
+| 72 | N9.81-D-D.7.1-1 | Arreglar el guardado de la caché: un único .tar.zst de data/cache/http y data/cache/lecturas; comprobar «Cache saved». | en_curso | — | **sí** |  | después |
+| 73 | N9.81-D-D.7.1-3 | Parada a los 320 min con guardado: SIGTERM en el pipeline y subida de lo hecho de la fase en curso, resultado «parcial». | en_curso | — | **sí** |  | después |
+| 74 | N9.81-D-D.7.1-4 | Validación y guardado sin árbol sucio, y que el paso falle si no se sube. | en_curso | — | **sí** |  | después |
+| 75 | N9.81-D-D.7.3-1 | publicar.yml: regenerar la web con scraper.web (igual que D.3.1). | en_curso | N9.81-D-D.3.1 | no |  | después |
+| 76 | N9.81-A5 | Reloj fiable: cron cada 6 h con comprobación barata ('nada que hacer' en < 1 min) y autorrelanzado (gh workflow run) cuando una ejecución acaba en parcial. | pendiente | N9.81-A4 | no |  | después |
+| 77 | N9.81-A8 | Una sola capa HTTP: artistas.py, portadas.py, universo.py y verificacion.py pasan por Navegador (robots, bloqueo, candado, métricas); 5xx con retroceso exponencial y aleatoriedad en todos. | pendiente | — | **sí** |  | después |
+| 78 | N9.81-A7 | Métricas de carga: contador por servicio de llamadas reales, aciertos de caché y errores en Navegador y en los caminos que lo saltan; data/metricas_carga.json con histórico por ejecución y tabla en el resumen; validar avisa si cae el % de caché o sube el nº de llamadas. | pendiente | N9.81-A8 | no |  | después |
+| 79 | N9.81-A10 | Escalonar los reintentos de 'no encontrado': a dias_reintento_musicbrainz se suma una dispersión fija por clave (0..dispersion días). Estado: implementado (util.dias_escalonados, dispersion_reintento_musicbrainz: 10). | en_curso | — | **sí** |  | después |
+| 80 | N9.81-A12 | candidatos.json en trozos (JSONL.gz por mes) y comprobación tamano_ficheros en validar (aviso 70 % de 50 MiB, fallo 95 %). Estado: la comprobación está hecha; falta partir candidatos.json. | pendiente | — | **sí** |  | después |
+| 81 | N9.81-A16 | Avisos que se ven: aviso.yml y el resumen distinguen 'parcial', 'caché no guardada' y 'fuente que pasa a bloqueada'; el aviso incluye el motivo. Estado: parcial y pasos fallidos hechos; falta 'fuente que pasa a bloqueada'. | en_curso | N9.81-A4 | no |  | después |
+| 82 | N9.81-A17 | Pruebas de fallo: TERM a mitad de fase, red caída (con cortacircuitos), dos escritores en datos, y análisis estático de workflows (actionlint) en Pruebas; no lanzar la validación de 6-8 min con if: always() tras un fallo temprano. Estado: TERM, dos escritores y glob de setup-python hechos; falta red caída y actionlint. | en_curso | N9.81-A3 | no |  | después |
+| 83 | N9.81-A19 | Regenerar la web sin esperar a la carga: publicar.yml ejecuta scraper.web completo (6-15 s) en vez de solo --previa. Estado: hecho. | en_curso | — | **sí** |  | después |
+| 84 | N9.81-E1 | Caché condicional en Navegador: guardar etag/last_modified en el registro HTTP (con la fecha interna de A2), reenviar If-None-Match/If-Modified-Since cuando caduca la caché, tratar 304 como renovación; contadores '304' en las métricas (A7). | pendiente | N9.81-A2, N9.81-A7 | no |  | después |
+| 85 | N9.81-E5 | Retroceso exponencial con aleatoriedad en http.py para 5xx y errores de red (hoy solo 503 de MusicBrainz y 429), sin dependencia nueva. | pendiente | N9.81-A8 | no |  | después |
+| 86 | N9.81-E11 | Prueba 'cortar en cada punto': para cada fase, matar el proceso en 3 puntos y comprobar que la reanudación da el mismo resultado. | pendiente | N9.81-A3 | no |  | después |
+| 87 | N9.81-B-R4 | Punto de control dentro de la fase: subir musicbrainz.json y cachés pequeñas a git al parar o periódicamente y marcar como parcial (no success) si se paró dentro de una fase (B.0-5, parada de 320 min). | en_curso | — | **sí** |  | después |
+| 88 | N9.81-B-R5 | Identificación local con el volcado de release-group de MusicBrainz y API solo para lo que falte y para completar (2-4 h de espera por oleada pasan a minutos). | pendiente | — | **sí** |  | después |
+| 89 | N9.81-B-R6 | radar_deezer con hilos propios (4) o más ritmo hasta el límite de Deezer, tras verificar su cuota (G8: camino crítico de 43-63 min, 78 % de las páginas leídas). | pendiente | — | **sí** |  | después |
+| 90 | N9.81-B-R8 | User-Agent con la URL pública del proyecto y la palabra «bot» (política de MusicBrainz, ListenBrainz y Wikimedia; G6). | en_curso | — | **sí** |  | después |
+| 91 | N9.81-B-R10 | Contadores honestos: llamadas_reales frente a desde_cache por servidor en estado_fuentes.json (B.0-2: hoy los contadores cuentan también lo que sale de la caché HTTP). | en_curso | — | **sí** |  | después |
+| 92 | N9.81-B-E1 | Contadores llamadas_reales/cache por servicio en enriquecer, que validar lee y exige. | en_curso | — | **sí** |  | después |
+| 93 | N9.81-B-E5 | enriquecer atómico y con punto de control en git cada N discos (G4, parada de 320 min). | en_curso | — | **sí** |  | después |
+| 94 | N9.81-B-C3 | Leer los artículos de Wikipedia por lotes con action=query (declarado en apis_documentadas): 1.400 lecturas pasan a ~70 y menos riesgo de bloqueo. | en_curso | — | **sí** |  | después |
+| 95 | N9.81-B-I4 | Punto de control de la caché cada 100 consultas e hilos por servidor distinto en la búsqueda inversa (hoy bucle secuencial). | pendiente | — | **sí** |  | después |
+| 96 | N9.81-B-I6 | Medir una ejecución real (tiempo, consultas, aciertos por revista) y apuntarlo en estado_fuentes.json para que validar lo lea. | pendiente | — | **sí** |  | después |
+| 97 | N9.81-C-T-C3 | Ampliar la muestra de referencia a 300 filas estratificadas por subgénero (≥ 5 por subgénero) y publicar acierto por familia. | pendiente | — | **sí** |  | después |
+| 98 | N9.81-C-T-C4 | Guardar `version_reglas` (hash de taxonomía + mapeo + config de reglas) en data/estado_fuentes.json y en cada disco. | pendiente | — | **sí** |  | después |
+| 99 | N9.81-C-T-C5 | Sacar PESOS, el tope 40, el troceo (_trocear) y el desempate a data/taxonomia.yaml → reglas (regla «todo configurable»). | pendiente | — | **sí** |  | después |
+| 100 | N9.81-C-T-M1 | Auditar la regla «sin palabra de género»: pasar las 8.527 etiquetas `regla` por la regla de palabras y por Wikidata (o Claude), listar discrepancias y añadir al vocabulario las raíces que falten (dsbm, jangly, kosmiche, countrypolitan…). | pendiente | — | **sí** |  | después |
+| 101 | N9.81-C-T-M2 | Conjunto de referencia fijo de 300 etiquetas (revisadas por Claude, en CSV) para medir regla de palabras, Wikidata y alternativas sin sesgo. | pendiente | — | **sí** |  | después |
+| 102 | N9.81-C-T-D1 | Registrar en `estado_pipeline.json` cuántos discos cambian de subgénero entre `clasificar` y `clasificar_2` y cuántas etiquetas resolvió `mapear`. | pendiente | — | **sí** |  | después |
+| 103 | N9.81-C-T-A1 | Escalonar la recarga forzada por `wd_visto`: limitarla a ≈ 1.000 fichas por ejecución (los de más discos primero), sin bloquear la discografía ni la popularidad. | pendiente | — | **sí** |  | después |
+| 104 | N9.81-C-T-A3 | Guardar fallos de ficha (`origen: {}` + `fecha` de intento) con reintento a 30 días. | pendiente | — | **sí** |  | después |
+| 105 | N9.81-C-T-A4 | Escalonar caducidades: `refrescar_discografia_dias` + desplazamiento por MBID (hash 0–14 días). | pendiente | — | **sí** |  | después |
+| 106 | N9.81-C-T-A5 | Caducidad y reutilización para popularidad y fama de ListenBrainz (guardar fecha; pedir solo nuevos o > 14 días). | pendiente | — | **sí** |  | después |
+| 107 | N9.81-C-T-A11 | Prueba de `artistas.main()` con red simulada (nominal, bloqueo, 429, corte a mitad, reanudación). | pendiente | — | **sí** |  | después |
+| 108 | N9.81-D-D.1.1 | Informe no crítico: que un fallo de informe no pare la tubería (se anota «fallida · no crítica») y la web se siga generando. | pendiente | — | **sí** |  | después |
+| 109 | N9.81-D-D.1.2 | Protección «cero datos»: informe, portadas, web y referencias salen con error claro si discos.json no existe o tiene 0 discos (y web si cae más de un 30 % respecto al historial). | pendiente | — | **sí** |  | después |
+| 110 | N9.81-D-D.1.3 | Escritura atómica (.tmp + os.replace) de los ficheros de salida de informe, web, referencias, validar y auditoria con la función común http.guardar_json / un guardar_texto. | pendiente | — | **sí** |  | después |
+| 111 | N9.81-D-D.2.2 | Escritura atómica y comprobación de imagen en portadas (.tmp + os.replace, abrir con Pillow antes de guardar) y puntos de control de portadas_sin.json / portadas_ext_sin.json cada 50 portadas. | pendiente | — | **sí** |  | después |
+| 112 | N9.81-D-D.3.2 | Dejar de guardar en datos lo que se regenera (site/d, site/data/{anio,fichas,artistas}, rss, cal, discos.json): quitarlo de GIT_RUTAS/datos_de_la_rama y generarlo en publicar/pruebas. | pendiente | N9.81-D-D.3.1 | no |  | después |
+| 113 | N9.81-D-D.3.6 | Avisos en lugar de silencio: fallo si faltan artistas.json, popularidad.json, fama_artistas.json o los marcadores de index.html (salvo modo --previa). | pendiente | N9.81-D-D.1.2 | no |  | después |
+| 114 | N9.81-D-D.4.1 | Referencias: exigir un mínimo de elementos y capturar errores de red (si lee < N, estado «aviso»; ConnectionError → «error» sin tumbar la fase). | pendiente | — | **sí** |  | después |
+| 115 | N9.81-D-D.5.1 | Orden correcto: navegador antes de validar y auditoria, o ejecutar auditoria al final del paso de validación y subir docs/auditoria-mensajes.md. | pendiente | — | **sí** |  | después |
+| 116 | N9.81-D-D.5.4 | No repetir el navegador si los datos no cambiaron: hash de site/data/*.json+index.html guardado en data/; las diarias vacías pasan de 8 a ~2 min. | pendiente | — | **sí** |  | después |
+| 117 | N9.81-D-D.5.5 | Esquema de discos.json (jsonschema) como comprobación P0 de validar con mínimos (≥ N discos, claves obligatorias). | pendiente | — | **sí** |  | después |
+| 118 | N9.81-D-D.6.1 | Auditoría: rutas por config.yaml y tolerancia a ficheros ausentes (validacion_web.json ausente = {}). | pendiente | — | **sí** |  | después |
+| 119 | N9.81-D-D.6.2 | Auditoria como fase no crítica y ejecutada al final del paso de validación. | pendiente | N9.81-D-D.1.1, N9.81-D-D.5.1 | no |  | después |
+| 120 | N9.81-D-D.7.1-2 | Caché entre ramas: guardar con clave de main o usar un release como almacén para que una completa desde claude/… restaure la última. | pendiente | N9.81-D-D.7.1-1 | no |  | después |
+| 121 | N9.81-D-D.7.1-5 | Minutos: ejecutar el navegador solo si cambian los datos y no hacer la «diaria vacía» si no hay estado a medias; ahorro ≈ 7 min × 30 días. | pendiente | N9.81-D-D.5.4 | no |  | después |
+| 122 | N9.81-D-D.7.1-8 | Histórico de tiempos por fase en data/historial_fases.json que no pise estado_pipeline.json. | pendiente | — | **sí** |  | después |
+| 123 | N9.81-D-D.7.5-1 | pruebas.yml: concurrency group pruebas-${{ github.ref }} con cancel-in-progress: true. | pendiente | — | **sí** |  | después |
+| 124 | N9.81-D-D.7.5-2 | publicar-rama.yml reutiliza el resultado del navegador de Pruebas (artefacto validacion_web.json) y solo corre validar --puerta; ahorro ~5 min. | pendiente | N9.81-D-D.7.5-1 | no |  | después |
+| 125 | N9.81-A11 | Separar recoger en leer e interpretar y poner versión de esquema en candidatos/discos. | pendiente | N9.81-A1 | no |  | después |
+| 126 | N9.81-A6 | Volcado de MusicBrainz release-group como índice local para el emparejado de recoger (workflow volcados.yml, cola propia, resultado como asset de Release); la API solo para lo no resuelto. | pendiente | N9.81-A1, N9.81-A11 | no |  | después |
+| 127 | N9.81-E2 | Contratos de datos: un esquema jsonschema por fichero de salida (candidatos, discos, artistas, lecturas) con campo version_esquema; cada fase valida lo que escribe y falla en origen. Añadir a A.5 el principio 6: 'cada frontera bronce/plata/oro tiene esquema'. | pendiente | N9.81-A11 | no |  | después |
+| 128 | N9.81-E3 | Emparejador con rapidfuzz.process.cdist en bloques (primera palabra del artista o título) para el índice local del volcado (A6) y para 'menciones emparejadas' (B.0-3); medir con los 22.268 casos reales. | pendiente | N9.81-A6 | no |  | después |
+| 129 | N9.81-A9 | Solapar fases por servidor (cubo de fichas por host, hilos con límite por host; E4 sustituye asyncio por hilos) una vez hechos A6 y A8. Estimado 10-20 % tras el volcado; hoy sin medir. | pendiente | N9.81-A6, N9.81-A7, N9.81-A8 | no |  | después |
+| 130 | N9.81-A13 | Prototipo de DuckDB como derivado para validar y analizar (no como fuente) y decisión escrita con medidas de consulta. | pendiente | N9.81-A12 | no |  | después |
+| 131 | N9.81-A14 | Seguridad de workflows: permisos mínimos por trabajo (quitar pages/id-token de semanal), acciones fijadas por SHA, valores de workflow_run por env en aviso.yml, y limitar Write de Claude a una ruta. Estado: aviso.yml ya pasa el evento por env. | pendiente | — | **sí** |  | después |
+| 132 | N9.81-A15 | User-Agent con contacto (URL pública del repositorio, nunca un correo) para MusicBrainz y Wikimedia. Estado: hecho (data/config.yaml -> identificacion). | en_curso | — | **sí** |  | después |
+| 133 | N9.81-A18 | Cortacircuitos de red por servidor: tras N ConnectionError seguidos, el servidor se da por caído toda la ejecución. | pendiente | N9.81-A4, N9.81-A8 | no |  | después |
+| 134 | N9.81-A20 | Medir el volcado de Discogs masters (609 MB gz) como fuente de estilos para los discos sin subgénero. | pendiente | N9.81-A6 | no |  | después |
+| 135 | N9.81-A21 | Constantes a data/config.yaml (reintentos y esperas de http.py, CADUCIDAD_DIAS, reintentos de git) y prueba que busca URLs de API en el código. Estado: constantes de http.py y pipeline.py hechas; las direcciones de API de otros módulos siguen en su código. | en_curso | — | **sí** |  | después |
+| 136 | N9.81-A22 | Detectar caída de una fuente: items frente a la media de las últimas 4 lecturas, y avisar. | pendiente | N9.81-A7 | no |  | después |
+| 137 | N9.81-E3b | Informe de falsos negativos de los 7.027 'no encontrado' de MusicBrainz con model2vec (segunda opinión, solo informe, nunca decide). | pendiente | N9.81-A6 | no |  | después |
+| 138 | N9.81-E4 | Cubo de fichas por servidor con hilos (no asyncio): sustituye la formulación de A9 por 'hilos con límite por host; fases de servidores distintos se solapan'. Anotar en A.4.2 que httpx/aiohttp se midieron y no aportan. | pendiente | N9.81-A8, N9.81-A9 | no |  | después |
+| 139 | N9.81-E6 | zstd en los ficheros de A1 y medir tamaño y tiempo frente a gzip con la caché real de 349 MB. | pendiente | N9.81-A1 | no |  | después |
+| 140 | N9.81-E7 | Medir trafilatura con 20 reseñas reales (de criticas_wikipedia y de la búsqueda inversa) frente a selectores. | pendiente | — | **sí** |  | después |
+| 141 | N9.81-E8 | Feeds de revistas con ETag (Pitchfork feed-album-reviews, Consequence) en data/fuentes.yaml; antes leer su robots.txt y términos (sin comprobar). | pendiente | N9.81-E1 | no |  | después |
+| 142 | N9.81-E9 | uv pip compile con sumas de comprobación y ruff en Pruebas (opcional). | pendiente | — | **sí** |  | después |
+| 143 | N9.81-E10 | Prueba de dlt 1.33.0 en una sola fuente (p. ej. radar_deezer, 78 % de las páginas, G8 de B): medir si su estado incremental evita releer y dónde guarda su estado. | pendiente | N9.81-A1 | no |  | después |
+| 144 | N9.81-E12 | Medida de escala: ejecutar recoger/clasificar/web con 5x los discos (datos sintéticos) y registrar tiempo y memoria; aviso si una fase crece más que lineal. | pendiente | N9.81-A7 | no |  | después |
+| 145 | N9.81-E13 | Corregir D.1 ('util.similitud usa rapidfuzz'): util.py usa difflib. Hecho en la propia sección E. | en_curso | — | **sí** |  | después |
+| 146 | N9.81-B-R7 | Conservar lo ya leído cuando una fuente se bloquea a mitad de lectura y marcarla parcial en lugar de descartar los items (G5). | pendiente | — | **sí** |  | después |
+| 147 | N9.81-B-R9 | robots.txt: guardarlo en disco con caducidad de 24 h y tratar 5xx/401/403 del propio robots.txt como «no leer» (G7, falla abierto). | pendiente | — | **sí** |  | después |
+| 148 | N9.81-B-R11 | No guardar en data/cache/http las URLs de musicbrainz.org/ws/2/ porque musicbrainz.json ya es la caché (G9: dos copias de lo mismo, menos ficheros en git). | pendiente | — | **sí** |  | después |
+| 149 | N9.81-B-R12 | Mover a config.yaml lo que está escrito en el código: pesos de _elegir, límites de página, reintentos de red (regla «todo configurable»). | pendiente | — | **sí** |  | después |
+| 150 | N9.81-B-E2 | TheAudioDB solo a los artistas que MusicBrainz y Deezer no resolvieron y reparto equitativo del tope por carga (orden por última consulta), en vez de consumirlo siempre los primeros discos (44 min, 72 % de respuestas vacías). | pendiente | — | **sí** |  | después |
+| 151 | N9.81-B-E3 | Wikidata por lotes: wbgetentities con hasta 50 ids por llamada en vez de 13 llamadas por artista. | pendiente | — | **sí** |  | después |
+| 152 | N9.81-B-E4 | Decidir y anotar si la clave pública 123 de TheAudioDB puede usarse en una web pública (leer sus términos) o sustituirla. | pendiente | — | **sí** |  | después |
+| 153 | N9.81-B-E6 | Aviso si un servicio devuelve vacío en más de X % de una carga (formato cambiado): hoy {}/[] sin aviso. | pendiente | — | **sí** |  | después |
+| 154 | N9.81-B-E7 | El 404 de Discogs también se guarda ([] con caducidad) para no repetirse cada día. | pendiente | — | **sí** |  | después |
+| 155 | N9.81-B-C2 | Prueba de plantilla mal formada ({{Album ratings sin cerrar, <ref> sin cierre): _balanceado devuelve el final del texto sin avisar. | pendiente | — | **sí** |  | después |
+| 156 | N9.81-B-C4 | Medir los discos conocidos con artículo en Wikipedia que no entran por la lista del año (título distinto) y dar la cifra en docs/validacion.md. | pendiente | — | **sí** |  | después |
+| 157 | N9.81-B-I5 | Mínimo de longitud o de palabras del título en coincide y comprobación de la fecha de la reseña (± 120 días del disco) para evitar falsos positivos con títulos de una palabra. | pendiente | — | **sí** |  | después |
+| 158 | N9.81-C-T-C2 | Medir cuántos de los 1.391 discos sin subgénero tienen etiquetas finas no mapeadas (etiquetas desconocidas por frecuencia) y cuántos son country/blues genéricos. Objetivo: bajar 10,7 % a < 8 %. | pendiente | — | **sí** |  | después |
+| 159 | N9.81-C-T-C6 | Medir si el tope `max_subgeneros: 4` recorta (770 discos lo alcanzan, 5,9 %): comparar con tope 6 sobre la muestra. | pendiente | N9.81-C-T-C3 | no |  | después |
+| 160 | N9.81-C-T-M3 | Reintento escalonado de los «ninguno» de origen `wikidata` (no `regla`) a los 180 días y con tope por ejecución. | pendiente | — | **sí** |  | después |
+| 161 | N9.81-C-T-M4 | Corregir el mensaje «LLM: sin clave» (distinguir apagado de sin clave) y documentar que Claude entra por el workflow. | pendiente | — | **sí** |  | después |
+| 162 | N9.81-C-T-M5 | Meter `etiquetas_llm exportar/aplicar` como fase opcional del orquestador, con su estado. | pendiente | — | **sí** |  | después |
+| 163 | N9.81-C-T-M6 | Medir cuánto aporta Wikidata (163 útiles de 1.267) frente a su coste (~6–10 s por etiqueta) y decidir si se mantiene. | pendiente | N9.81-C-T-M2 | no |  | después |
+| 164 | N9.81-C-T-D2 | Saltar `clasificar_2` si el hash del mapeo no cambió (ahorra 16 s y un commit). | pendiente | N9.81-C-T-D1 | no |  | después |
+| 165 | N9.81-C-T-A8 | Paginar release-groups (`offset`) cuando haya ≥ 100 y medir cuántos artistas se truncan. | pendiente | — | **sí** |  | después |
+| 166 | N9.81-C-T-A9 | Probar el volcado `artist.tar.xz` de MusicBrainz: tiempo de descarga/filtrado en Action y % de los 8.118 artistas que resuelve. | pendiente | — | **sí** |  | después |
+| 167 | N9.81-C-T-A10 | Ejecutar ListenBrainz, Deezer y MusicBrainz en paralelo (3 hilos, uno por host). | pendiente | N9.81-C-T-A6 | no |  | después |
+| 168 | N9.81-D-D.1.4 | Textos fijos del informe a datos: ventana (5 meses) desde config.yaml, estado de Album of the Year desde estado_fuentes y eliminar el aviso obsoleto «primera carga». | pendiente | — | **sí** |  | después |
+| 169 | N9.81-D-D.2.3 | Reducir las portadas CAA >100 KB con reducir() y guardar WebP opcional; medir MB de site/img/caa antes y después (esperable -20 % de 46 MB). | pendiente | N9.81-D-D.2.2 | no |  | después |
+| 170 | N9.81-D-D.2.4 | Primera ejecución de ext controlada: lanzar --fases=portadas una vez y medir tiempo y bloqueos (235 pendientes, ~26 min estimados). | pendiente | N9.81-D-D.2.1 | no |  | después |
+| 171 | N9.81-D-D.2.5 | Tiempos por servicio: registrar peticiones reales y espera por host de la fase portadas en el estado del pipeline. | pendiente | — | **sí** |  | después |
+| 172 | N9.81-D-D.3.3 | ICS estables: DTSTAMP = actualizado a las 00:00Z en vez de la hora actual. | pendiente | — | **sí** |  | después |
+| 173 | N9.81-D-D.3.4 | Escritura atómica por directorio de web: generar en site/.nuevo y renombrar al terminar. | pendiente | N9.81-D-D.1.3 | no |  | después |
+| 174 | N9.81-D-D.3.5 | Dejar de generar site/data/discos.json (la web ya no lo pide) o convertirlo en fichero de prueba (tests/ y validar lo leen): 5 MB menos por despliegue. | pendiente | N9.81-D-D.3.2 | no |  | después |
+| 175 | N9.81-D-D.3.7 | Medir la cobertura de pruebas de web.py (pytest --cov=scraper.web) y completar los casos esquina. | pendiente | — | **sí** |  | después |
+| 176 | N9.81-D-D.4.2 | Segunda referencia independiente (ListenBrainz fresh-releases) para reducir la dependencia de Metacritic. | pendiente | N9.81-D-D.4.1 | no |  | después |
+| 177 | N9.81-D-D.4.3 | current-year de Metacritic → ventana de fechas de config.yaml (leer también el año anterior hasta mediados de año). | pendiente | — | **sí** |  | después |
+| 178 | N9.81-D-D.4.4 | Reglas fijas de referencias (rx_extra, umbral 0,9, [:4] géneros, [:8] etiquetas) a config.yaml. | pendiente | — | **sí** |  | después |
+| 179 | N9.81-D-D.5.3 | Partes del navegador en paralelo en semanal.yml (web_paralelo.sh) y registrar el tiempo de A, B y C. | pendiente | — | **sí** |  | después |
+| 180 | N9.81-D-D.5.6 | Dividir validar.py por capas sin cambiar resultados (hay COMPROBACIONES por decorador). | pendiente | — | **sí** |  | después |
+| 181 | N9.81-D-D.6.3 | Leer plan_cierre.yaml una sola vez en auditoria. | pendiente | — | **sí** |  | después |
+| 182 | N9.81-D-D.7.1-6 | Permisos mínimos: quitar pages e id-token de semanal.yml. | pendiente | — | **sí** |  | después |
+| 183 | N9.81-D-D.7.1-7 | queue: max y/o grupo de concurrencia distinto para la fase web, para que no se cancelen peticiones en espera. | pendiente | — | **sí** |  | después |
+| 184 | N9.81-D-D.7.2-1 | universo.yml: cambiar a release-group.tar.xz/JSON, tiempo < 8 min con la misma cobertura. | pendiente | — | **sí** |  | después |
+| 185 | N9.81-D-D.7.2-2 | universo.yml: observar la primera ejecución por schedule y registrar la causa de la fallida del 8-dic. | pendiente | — | **sí** |  | después |
+| 186 | N9.81-D-D.7.3-2 | publicar.yml: usar superponer --excluir=data/cache/http/ para no descargar 127.000 ficheros. | en_curso | — | **sí** |  | después |
+| 187 | N9.81-D-D.7.3-3 | publicar.yml: prueba en vivo antes de publicar a todos (despliegue previo) y revertir si falla. | pendiente | — | **sí** |  | después |
+| 188 | N9.81-D-D.7.4-1 | publicar-rama.yml: comprobar que no se ejecuta para envíos solo de documentos. | pendiente | — | **sí** |  | después |
+| 189 | N9.81-D-D.7.4-2 | publicar-rama.yml: registrar y clasificar la causa de las 20 ejecuciones fallidas. | pendiente | — | **sí** |  | después |
+| 190 | N9.81-D-D.7.5-3 | Clasificar los 148 fallos de Pruebas por causa (código, datos de datos, red). | pendiente | — | **sí** |  | después |
+| 191 | N9.81-D-D.7.6-1 | aviso.yml: pasar head_branch/name/conclusion por env: en vez de interpolarlos en la orden. | en_curso | — | **sí** |  | después |
+| 192 | N9.81-D-D.7.6-2 | aviso.yml: avisar de la diaria solo si no es una ejecución vacía. | pendiente | — | **sí** |  | después |
+| 193 | N9.81-F2-01 | F2-01: Respetar `Crawl-delay` de robots.txt | pendiente | — | **sí** |  | después |
+| 194 | N9.81-F2-02 | F2-02: Quitar los topes que cortan la ventana y parar por fecha | pendiente | — | **sí** |  | después |
+| 195 | N9.81-F3-01 | F3-01: Apagar `folkandtumble` | pendiente | — | **sí** |  | después |
+| 196 | N9.81-F3-02 | F3-02: Estado «caída» para dominio suspendido o redirigido | pendiente | — | **sí** |  | después |
+| 197 | N9.81-F3-03 | F3-03: `yearendlists`: leer por RSS de categoría | pendiente | — | **sí** |  | después |
+| 198 | N9.81-F3-04 | F3-04: `yearendlists`: alerta de caída de items | pendiente | — | **sí** |  | después |
+| 199 | N9.81-F3-09 | F3-09: `folking`: leer por la API REST de WordPress | pendiente | — | **sí** |  | después |
+| 200 | N9.81-F3-16 | F3-16: `countryuniverse_mejores`: leer los 40 | pendiente | — | **sí** |  | después |
+| 201 | N9.81-F3-17 | F3-17: `louder_mejores`: leer los 50 | pendiente | — | **sí** |  | después |
+| 202 | N9.81-F3-32 | F3-32: `radar_deezer`: paginar los artistas con 50 álbumes | pendiente | — | **sí** |  | después |
+| 203 | N9.81-F3-38 | F3-38: `radar_deezer`: decisión sobre el robots `Disallow: /*` | pendiente | — | **sí** |  | después |
+| 204 | N9.81-F1-01 | F1-01: Louder: cortar la paginación cuando la página se repite | pendiente | — | **sí** |  | después |
+| 205 | N9.81-F1-02 | F1-02: Louder: leer la fecha de publicación de cada reseña | pendiente | N9.81-F1-01 | no |  | después |
+| 206 | N9.81-F1-03 | F1-03: Louder: medir la utilidad tras F1-01/F1-02 | pendiente | — | **sí** |  | después |
+| 207 | N9.81-F1-04 | F1-04: Heavy Harmonies: robots.txt ambiguo | pendiente | — | **sí** |  | después |
+| 208 | N9.81-F1-05 | F1-05: Heavy Harmonies: discos que solo vienen de una fuente prohibida | pendiente | — | **sí** |  | después |
+| 209 | N9.81-F1-06 | F1-06: `http.py`: respetar `Crawl-delay` del robots.txt | pendiente | — | **sí** |  | después |
+| 210 | N9.81-F1-07 | F1-07: PopMatters: tratar 406 como bloqueo y corregir la nota del YAML | pendiente | — | **sí** |  | después |
+| 211 | N9.81-F1-08 | F1-08: Glide: guardar qué recibió la Action y averiguar por qué sale vacía | pendiente | — | **sí** |  | después |
+| 212 | N9.81-F1-10 | F1-10: Lector `wp_rest` genérico | pendiente | — | **sí** |  | después |
+| 213 | N9.81-F1-09 | F1-09: Whiskey Riff: leer por REST con fecha y filtro | pendiente | N9.81-F1-10 | no |  | después |
+| 214 | N9.81-F1-11 | F1-11: `scm_resenas` por REST | pendiente | — | **sí** |  | después |
+| 215 | N9.81-F1-12 | F1-12: `scm_noticias` por REST | pendiente | — | **sí** |  | después |
+| 216 | N9.81-F1-13 | F1-13: `americanauk` por REST | pendiente | — | **sí** |  | después |
+| 217 | N9.81-F1-14 | F1-14: `twangville` por REST | pendiente | — | **sí** |  | después |
+| 218 | N9.81-F1-15 | F1-15: `klof` por REST | pendiente | — | **sí** |  | después |
+| 219 | N9.81-F1-16 | F1-16: `americanahighways` por REST | pendiente | — | **sí** |  | después |
+| 220 | N9.81-F1-17 | F1-17: `metalplanet` por REST | pendiente | — | **sí** |  | después |
+| 221 | N9.81-F1-18 | F1-18: `twangville`: `urls` → `/category/reviews/feed/` | pendiente | — | **sí** |  | después |
+| 222 | N9.81-F1-19 | F1-19: `twangville`: añadir `Premiere` al `excluir` | pendiente | — | **sí** |  | después |
+| 223 | N9.81-F1-20 | F1-20: `klof`: `urls` → `/category/albums/feed/` | pendiente | — | **sí** |  | después |
+| 224 | N9.81-F1-21 | F1-21: `americanahighways`: `urls` → `/category/reviews/feed/` | pendiente | — | **sí** |  | después |
+| 225 | N9.81-F1-22 | F1-22: `scm_resenas`: `urls` → `/category/reviews/feed/` | pendiente | — | **sí** |  | después |
+| 226 | N9.81-F1-23 | F1-23: `getreadytorock`: leer la nota abriendo la reseña | pendiente | — | **sí** |  | después |
+| 227 | N9.81-F1-24 | F1-24: `getreadytorock`: probar un feed filtrado | pendiente | — | **sí** |  | después |
+| 228 | N9.81-F1-25 | F1-25: Peticiones condicionales en `http.py` | pendiente | — | **sí** |  | después |
+| 229 | N9.81-F1-26 | F1-26: Angelic Warlord: saltar si no cambió | pendiente | N9.81-F1-25 | no |  | después |
+| 230 | N9.81-F1-27 | F1-27: `scm_radar`: descubrir la URL del año siguiente | pendiente | — | **sí** |  | después |
+| 231 | N9.81-F1-28 | F1-28: `scm_radar`: avisar si falta un marcador `desde`/`hasta` | pendiente | — | **sí** |  | después |
+| 232 | N9.81-F1-29 | F1-29: `scm_radar`: quitar duplicados entre sus 3 páginas | pendiente | — | **sí** |  | después |
+| 233 | N9.81-F1-30 | F1-30: `estado_fuentes`: guardar items únicos y duplicados | pendiente | — | **sí** |  | después |
+| 234 | N9.81-F1-31 | F1-31: Wikipedia: saltar páginas sin cambios con `revid` de la API | pendiente | — | **sí** |  | después |
+| 235 | N9.81-F1-32 | F1-32: Pause & Play: semanas hasta el inicio de la ventana | pendiente | — | **sí** |  | después |
+| 236 | N9.81-F1-33 | F1-33: Loudwire: no releer el calendario del año cerrado en el incremental | pendiente | — | **sí** |  | después |
+| 237 | N9.81-F1-34 | F1-34: Loudwire: decidir sobre la cláusula de términos «(h) automated use … prohibited» | pendiente | — | **sí** |  | después |
+| 238 | N9.81-F1-35 | F1-35: Holler: tratar como obsoleta | pendiente | — | **sí** |  | después |
+| 239 | N9.81-F1-36 | F1-36: Comprobación `frescura_fuente` en `validar` | pendiente | — | **sí** |  | después |
+| 240 | N9.81-F1-37 | F1-37: `estado_fuentes`: distinguir «vacía» de «sin coincidencias» | pendiente | — | **sí** |  | después |
+| 241 | N9.81-F1-38 | F1-38: No Depression: medir y mejorar las 130 menciones sin artista/título | pendiente | — | **sí** |  | después |
+| 242 | N9.81-F1-39 | F1-39: Fireworks: leer números anteriores | pendiente | — | **sí** |  | después |
+| 243 | N9.81-F1-40 | F1-40: MelodicRock: medir si hay archivo paginado | pendiente | — | **sí** |  | después |
+| 244 | N9.81-F1-41 | F1-41: CST: añadir `files/rss/cdreviews.xml` como fuente de reseñas | pendiente | — | **sí** |  | después |
+| 245 | N9.81-F1-42 | F1-42: Muestras guardadas de HTML y prueba de patrón para las fuentes `texto` | pendiente | — | **sí** |  | después |
+| 246 | N9.81-F1-43 | F1-43: Alerta por caída de items respecto a la carga anterior | pendiente | — | **sí** |  | después |
+| 247 | N9.81-F1-44 | F1-44: `americanauk`: abrir solo las reseñas sin nota | pendiente | — | **sí** |  | después |
+| 248 | N9.81-F1-45 | F1-45: Documentar los vetos de IA en `robots.txt` | pendiente | — | **sí** |  | después |
+| 249 | N9.81-F1-46 | F1-46: Guardar los términos de uso de cada fuente | pendiente | — | **sí** |  | después |
+| 250 | N9.81-F1-47 | F1-47: `robots.txt` por fuente en `estado_fuentes` | pendiente | — | **sí** |  | después |
+| 251 | N9.81-F1-48 | F1-48: Revisión trimestral de las apagadas | pendiente | — | **sí** |  | después |
+| 252 | N9.81-F2-03 | F2-03: Lector `wp` (API REST de WordPress) para las fuentes WordPress | pendiente | — | **sí** |  | después |
+| 253 | N9.81-F2-05 | F2-05: Leer las reseñas de The Quietus | pendiente | — | **sí** |  | después |
+| 254 | N9.81-F2-07 | F2-07: Dying Scene: titular actual | pendiente | — | **sí** |  | después |
+| 255 | N9.81-F2-08 | F2-08: Blabbermouth: medir y decidir | pendiente | — | **sí** |  | después |
+| 256 | N9.81-F2-11 | F2-11: Leer las tiendas Shopify por `products.json` | pendiente | — | **sí** |  | después |
+| 257 | N9.81-F2-12 | F2-12: Deduplicar variantes de un mismo disco en el lector | pendiente | — | **sí** |  | después |
+| 258 | N9.81-F2-13 | F2-13: Frontiers y otras tiendas: descartar en origen lo anterior a la ventana | pendiente | N9.81-F2-11 | no |  | después |
+| 259 | N9.81-F2-14 | F2-14: Any Decent Music: fecha | pendiente | — | **sí** |  | después |
+| 260 | N9.81-F2-16 | F2-16: The Line of Best Fit (reseñas): duplicados | pendiente | — | **sí** |  | después |
+| 261 | N9.81-F2-17 | F2-17: The Line of Best Fit (reseñas): artista y título exactos | pendiente | — | **sí** |  | después |
+| 262 | N9.81-F2-20 | F2-20: Angry Metal Guy: nota desde la etiqueta numérica | pendiente | — | **sí** |  | después |
+| 263 | N9.81-F2-21 | F2-21: Revisar los términos de uso de las 27 webs y guardarlo como dato | pendiente | — | **sí** |  | después |
+| 264 | N9.81-F2-22 | F2-22: Contadores de acierto por fuente y alarma | pendiente | — | **sí** |  | después |
+| 265 | N9.81-F2-24 | F2-24: Bandcamp Daily: llegar al inicio de la ventana | pendiente | — | **sí** |  | después |
+| 266 | N9.81-F2-26 | F2-26: Radar Deezer: priorizar artistas por rendimiento | pendiente | — | **sí** |  | después |
+| 267 | N9.81-F2-28 | F2-28: Radar MusicBrainz: descubrir artistas por etiqueta | pendiente | — | **sí** |  | después |
+| 268 | N9.81-F2-29 | F2-29: Comprobar robots.txt cada semana | pendiente | — | **sí** |  | después |
+| 269 | N9.81-F2-30 | F2-30: Alarma de frescura | pendiente | — | **sí** |  | después |
+| 270 | N9.81-F3-05 | F3-05: `yearendlists`: caché permanente de listas cerradas | pendiente | — | **sí** |  | después |
+| 271 | N9.81-F3-06 | F3-06: `yearendlists`: limitar años a la ventana + 1 año de contexto | pendiente | — | **sí** |  | después |
+| 272 | N9.81-F3-10 | F3-10: `folking` y `beatsperminute`: URL final sin `www` | pendiente | — | **sí** |  | después |
+| 273 | N9.81-F3-11 | F3-11: Peticiones condicionales (`ETag`/`If-Modified-Since`) en `http.py` | pendiente | — | **sí** |  | después |
+| 274 | N9.81-F3-12 | F3-12: Cachear los 404 de años aún no publicados | pendiente | — | **sí** |  | después |
+| 275 | N9.81-F3-13 | F3-13: `scm_nominados`: `desde: 2025` | pendiente | — | **sí** |  | después |
+| 276 | N9.81-F3-14 | F3-14: `holler_mejores`: `desde: 2025` | pendiente | — | **sí** |  | después |
+| 277 | N9.81-F3-15 | F3-15: `scm_esenciales`: revisar el año 2020 (94 items) y no pedir 2026 antes del 1-dic | pendiente | — | **sí** |  | después |
+| 278 | N9.81-F3-18 | F3-18: `bpm_mejores`: recuperar los 2 que faltan | pendiente | — | **sí** |  | después |
+| 279 | N9.81-F3-19 | F3-19: Validar el tamaño esperado de cada lista | pendiente | — | **sí** |  | después |
+| 280 | N9.81-F3-20 | F3-20: Descubrir la URL anual por sitemap | pendiente | — | **sí** |  | después |
+| 281 | N9.81-F3-21 | F3-21: `scm_esenciales`, `scm_nominados`, `holler_mejores` y demás con plantilla de año: no pedir el año en curso antes de su mes de publicación | pendiente | — | **sí** |  | después |
+| 282 | N9.81-F3-22 | F3-22: `paste_mejores`: apagar y sonda mensual | pendiente | — | **sí** |  | después |
+| 283 | N9.81-F3-25 | F3-25: `ucr_lanzamientos`: pedir `{año+1}` desde el 1-nov | pendiente | — | **sí** |  | después |
+| 284 | N9.81-F3-26 | F3-26: `ucr_lanzamientos`: no depender de la frase `texto.desde` | pendiente | — | **sí** |  | después |
+| 285 | N9.81-F3-33 | F3-33: `radar_deezer`: paralelizar y bajar el intervalo a lo permitido | pendiente | — | **sí** |  | después |
+| 286 | N9.81-F3-34 | F3-34: `radar_deezer`: no gastar 58 % de las peticiones en vecinos de bajo rendimiento | pendiente | — | **sí** |  | después |
+| 287 | N9.81-F3-35 | F3-35: `radar_deezer`: escalonar el refresco de `relacionados` | pendiente | — | **sí** |  | después |
+| 288 | N9.81-F3-36 | F3-36: `radar_deezer`: homónimos | pendiente | — | **sí** |  | después |
+| 289 | N9.81-F3-39 | F3-39: `radar_musicbrainz`: contar peticiones reales y no solo tramos | pendiente | — | **sí** |  | después |
+| 290 | N9.81-F3-40 | F3-40: `radar_musicbrainz`: volcado JSON de release-group | pendiente | — | **sí** |  | después |
+| 291 | N9.81-F3-41 | F3-41: `radar_musicbrainz`: etiquetas de disco para todos los géneros | pendiente | — | **sí** |  | después |
+| 292 | N9.81-F3-46 | F3-46: Cifras de `docs/arquitectura.md` §8 sin respaldo | pendiente | — | **sí** |  | después |
+| 293 | N9.81-F3-47 | F3-47: Listas anuales: no releer cada día | pendiente | — | **sí** |  | después |
+| 294 | N9.81-F2-04 | F2-04: Peticiones condicionales (`ETag` / `If-Modified-Since`) en `http.py` | pendiente | — | **sí** |  | después |
+| 295 | N9.81-F2-06 | F2-06: «Album of the Week» de The Quietus | pendiente | — | **sí** |  | después |
+| 296 | N9.81-F2-09 | F2-09: Silver Lining: titulares sin comillas | pendiente | — | **sí** |  | después |
+| 297 | N9.81-F2-10 | F2-10: Silver Lining: fecha de salida desde el titular | pendiente | — | **sí** |  | después |
+| 298 | N9.81-F2-15 | F2-15: Any Decent Music: duplicados por URL | pendiente | — | **sí** |  | después |
+| 299 | N9.81-F2-18 | F2-18: The Line of Best Fit (reseñas): parar al llegar a lo ya visto | pendiente | — | **sí** |  | después |
+| 300 | N9.81-F2-19 | F2-19: Stereogum: URL canónica y menciones perdidas | pendiente | — | **sí** |  | después |
+| 301 | N9.81-F2-23 | F2-23: Line of Best Fit calendario: nombre limpio | pendiente | — | **sí** |  | después |
+| 302 | N9.81-F2-25 | F2-25: Radar Deezer: respuestas más pequeñas | pendiente | — | **sí** |  | después |
+| 303 | N9.81-F2-27 | F2-27: Radar ListenBrainz: guardar el embudo | pendiente | — | **sí** |  | después |
+| 304 | N9.81-F2-31 | F2-31: `punkrocktheory`: decidir | pendiente | — | **sí** |  | después |
+| 305 | N9.81-F2-32 | F2-32: Psychedelic Baby: patrón «Ahead of New Album» | pendiente | — | **sí** |  | después |
+| 306 | N9.81-F3-07 | F3-07: `yearendlists`: aprovechar el uuid de `/albums/` | pendiente | — | **sí** |  | después |
+| 307 | N9.81-F3-08 | F3-08: `yearendlists`: usar la señal «número de listas» | pendiente | — | **sí** |  | después |
+| 308 | N9.81-F3-23 | F3-23: `hh_mejores`: quitar 2016–2018 y documentar la decisión | pendiente | — | **sí** |  | después |
+| 309 | N9.81-F3-24 | F3-24: Comprobar la regla de robots con la «token» del producto | pendiente | — | **sí** |  | después |
+| 310 | N9.81-F3-27 | F3-27: `escape`: revisar el patrón y usar `If-Modified-Since` | pendiente | — | **sí** |  | después |
+| 311 | N9.81-F3-28 | F3-28: `burningminds_aor`: medir la página y buscar histórico/RSS | pendiente | — | **sí** |  | después |
+| 312 | N9.81-F3-29 | F3-29: `rmr_*`: probar listas mensuales de `print_chart` | pendiente | — | **sí** |  | después |
+| 313 | N9.81-F3-30 | F3-30: `rmr_bluesrock`: añadir la columna género al patrón | pendiente | — | **sí** |  | después |
+| 314 | N9.81-F3-31 | F3-31: `shfl`, `synthpopfanatic_mejores`, `postpunk_mejores`: tests con muestra guardada | pendiente | — | **sí** |  | después |
+| 315 | N9.81-F3-37 | F3-37: `radar_deezer`: probar `/editorial/{genre}/releases` y `/chart` | pendiente | — | **sí** |  | después |
+| 316 | N9.81-F3-42 | F3-42: Separar el origen real de la etiqueta `radar_musicbrainz` | pendiente | — | **sí** |  | después |
+| 317 | N9.81-F3-43 | F3-43: `radar_listenbrainz`: leer solo las semanas nuevas | pendiente | — | **sí** |  | después |
+| 318 | N9.81-F3-44 | F3-44: `wikipedia`: no pedir las páginas que dan 404 cada vez | pendiente | — | **sí** |  | después |
+| 319 | N9.81-F3-45 | F3-45: `wikipedia`: probar la API de `wikitext` | pendiente | — | **sí** |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -407,72 +383,6 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 5. Buscar de forma sistemática fuentes de reseñas por género (blues, folk, indie, punk) y probarlas con scraper.probar; las que sirvan van a data/fuentes.yaml
 6. Escribir las medidas en docs/arquitectura.md y comprobarlas cada semana
 
-**N9.2** — Títulos de tarjeta a 2 líneas (hoy se cortan en una: «A Great Big Holiday J…») en Novedades, Lo mejor y Artista
-
-1. En .tarjeta .titulo y la fila del ranking quitar nowrap/ellipsis y usar -webkit-line-clamp: 2
-2. Reservar la altura de 2 líneas para que la cuadrícula no baile
-3. Añadir X58 a tests/e2e/web.mjs y a data/requisitos.yaml (fase W13)
-
-**N9.7** — Tamaño táctil: área de toque ≥ 44 px en «Ver todo», pie, casillas y enlaces de ficha y artista, sin cambiar su aspecto (WCAG 2.5.8)
-
-1. Padding o ::after en .ver-todo, enlaces del pie, casillas y .enlace-filtro
-2. Comprobar que el foco no queda tapado por la barra inferior (Tab hasta el último control)
-3. Añadir X63 a web.mjs y a requisitos (W13)
-
-**N9.3** — Pestañas de familia: indicio de que se desliza, pestaña activa siempre visible y «Géneros» alcanzable en móvil
-
-1. Degradado en el borde derecho de #familias mientras haya más pestañas
-2. scrollIntoView inline center de la pestaña activa al pintar
-3. Añadir X59 a web.mjs y a requisitos (W13)
-
-**N9.4** — Búsqueda: sin chips de fechas ni «Reciente» marcado al buscar, y estado vacío con salida (botón Quitar filtros dentro, qué se buscó, parecidos)
-
-1. Con estado.q ocultar #rapidos y mostrar «Buscando en todos los años»
-2. Estado vacío con texto, botón Quitar filtros y lista de parecidos
-3. Textos en site/i18n/es.json y en.json
-4. Añadir X60 a web.mjs y a requisitos (W13)
-
-**N9.5** — Mi música vacío: botón «Ver novedades» y sin controles que no sirven
-
-1. Botón en el estado vacío que activa la sección Novedades
-2. Ocultar familias y Filtros mientras Mi música esté vacía
-3. Añadir X61 a web.mjs y a requisitos (W13)
-
-**N9.6** — Ficha: sin reseñas sección compacta en vez de título grande, aire tras la descripción del subgénero y control anterior/siguiente con un solo borde
-
-1. Sección de reseñas vacía = una línea «Aún sin reseñas»
-2. Margen superior ≥ 16 px tras la descripción del subgénero
-3. Arreglar el borde doble de anterior/siguiente
-4. Añadir X62 a web.mjs y a requisitos (W13)
-
-**N9.8** — Filtros: una sola sección «Fechas» (chips, y plegados «Elegir mes» y Desde/Hasta) y sin hueco vacío en «Año y mes»
-
-1. Unir Fechas y Año y mes en un bloque
-2. Quitar el hueco de la sección plegada
-3. Añadir X64 a web.mjs y a requisitos (W13)
-
-**N9.9** — Calendario de Próximos: número del día legible sobre la portada (pastilla con fondo, contraste ≥ 4,5)
-
-1. Pastilla con fondo en el número del día
-2. Añadir X65 a web.mjs y a requisitos (W13)
-
-**N9.10** — Géneros: fila de saltos entre familias y barra inferior sin destino activo
-
-1. Fila de saltos en pintarGeneros
-2. Quitar el estado activo de la barra inferior en Géneros
-3. Añadir X66 a web.mjs y a requisitos (W13)
-
-**N9.11** — Artista: estadísticas sin duplicados (Mejor valorado solo si es otro disco) y cifras etiquetadas («En nuestra base» / «Discografía conocida»)
-
-1. Ocultar «Mejor valorado» cuando coincide con el último
-2. Etiquetar las dos cifras
-3. Añadir X67 a web.mjs y a requisitos (W13)
-
-**N9.12** — Escritorio: los 4 destinos en la misma fila que la marca y el buscador (hoy dos barras apiladas, 48 px más)
-
-1. Mover #secciones junto a la marca en ≥ 900 px
-2. Añadir X68 a web.mjs y a requisitos (W13)
-
 **N9.13** — Capturas «después», re-medida de §1 de docs/web.md y envío al usuario como información
 
 1. Repetir las capturas y medidas
@@ -507,10 +417,6 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 4. Lo mejor, Próximos, Mi música
 5. Buscador, Filtros, Géneros, Cabecera, Leyenda
 6. Enseñar al usuario
-
-**N9.22** — Teclado (APG): Escape cierra ficha y leyenda, el foco vuelve al elemento que las abrió, las pestañas responden a las flechas
-
-1. Escribir la prueba; si falla, arreglar el código
 
 **N9.30** — Ficha: nota de usuarios (Discogs y/o MusicBrainz, APIs gratuitas con las claves que ya tenemos) con «según N valoraciones», aparte de la de críticos
 
@@ -1557,9 +1463,9 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.75 | No bajar el año entero al primer toque ni al abrir una ficha: la ficha pide solo lo suyo | site/app.js, site/sw.js, scraper/web.py, tests/e2e/web.mjs, data/requisitos.yaml | rendimiento.cjs: primer scroll ≤ 100 KB y abrir ficha ≤ 100 KB en móvil lento | en_curso |
 | N9.76 | Pintar listas por trozos y content-visibility: ninguna tarea larga de más de 100 ms al abrir ficha, artista o cambiar filtro | site/app.js, site/sw.js, scraper/web.py, tests/e2e/web.mjs, data/requisitos.yaml | rendimiento.cjs: tareas largas ≤ 100 ms por acción en móvil lento | en_curso |
 | N9.77 | Precargar ficha y artista al acercarse (hover/touchstart) y transición suave de vistas | site/app.js, site/sw.js, scraper/web.py, tests/e2e/web.mjs, data/requisitos.yaml | rendimiento.cjs: abrir ficha tras hover ≤ 150 ms medidos sin esperas | en_curso |
-| N9.78 | Presupuesto de rendimiento en CI: Pruebas falla si LCP, CLS o KB pasan el límite | site/app.js, site/sw.js, scraper/web.py, tests/e2e/web.mjs, data/requisitos.yaml | Pruebas ejecuta rendimiento.cjs en local y compara con data/presupuesto_rendimiento.yaml | en_curso |
-| N9.71 | Rendimiento de carga y navegación (recarga con parpadeo, listados, fichas y artistas lentos): medir en móvil medio (CPU×4, 4G) y escritorio la carga en frío y en caliente, la recarga, el primer scroll, abrir ficha, abrir artista y volver; analizar cómo se carga (previa estática → inicio.json → segundo pintado → anio/*.json de 722 KB al primer toque), cómo se pagina (tandas de 30 sin virtualizar, se repinta todo al cambiar), la caché (service worker «red primero» y no-cache en inicio.json) y compararlo con Core Web Vitals (LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1), con UX modernas (esqueletos, precarga al acercarse, view transitions, stale-while-revalidate, content-visibility) y con frameworks modernos (decidir con medidas si compensa alguno o basta con arreglar lo propio); salen tareas con presupuesto medido | docs/web.md, data/tareas.yaml | docs/web.md con medidas (LCP, CLS, INP, tareas largas, KB, peticiones) por pantalla y perfil, comparativa con estándares y alternativas, y las tareas resultantes en data/tareas.yaml; se repite con tests/e2e/rendimiento.cjs | en_curso |
-| N9.72 | Validar la ficha del álbum y el listado en la web en vivo con el navegador (no solo marcas en el código): recorrer cada elemento de docs/web.md y docs/web.md en móvil y escritorio, claro y oscuro, comparar con las capturas del usuario y dejar por elemento: igual, mejor, peor o falta; cerrar N9.51, N9.59, N9.66 y N9.68 con marca comprobable | docs/web.md, docs/web.md, data/verificacion.yaml | las dos tablas de análisis llevan una columna «visto en vivo» con fecha y resultado por elemento, y scraper.verificacion da ✓ a N9.51, N9.59, N9.66 y N9.68 | en_curso |
+| N9.78 | Presupuesto de rendimiento en CI: Pruebas falla si LCP, CLS o KB pasan el límite | site/app.js, site/sw.js, scraper/web.py, tests/e2e/web.mjs, data/requisitos.yaml | Pruebas ejecuta rendimiento.cjs en local y compara con data/presupuesto_rendimiento.yaml | hecha |
+| N9.71 | Rendimiento de carga y navegación (recarga con parpadeo, listados, fichas y artistas lentos): medir en móvil medio (CPU×4, 4G) y escritorio la carga en frío y en caliente, la recarga, el primer scroll, abrir ficha, abrir artista y volver; analizar cómo se carga (previa estática → inicio.json → segundo pintado → anio/*.json de 722 KB al primer toque), cómo se pagina (tandas de 30 sin virtualizar, se repinta todo al cambiar), la caché (service worker «red primero» y no-cache en inicio.json) y compararlo con Core Web Vitals (LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1), con UX modernas (esqueletos, precarga al acercarse, view transitions, stale-while-revalidate, content-visibility) y con frameworks modernos (decidir con medidas si compensa alguno o basta con arreglar lo propio); salen tareas con presupuesto medido | docs/web.md, data/tareas.yaml | docs/web.md con medidas (LCP, CLS, INP, tareas largas, KB, peticiones) por pantalla y perfil, comparativa con estándares y alternativas, y las tareas resultantes en data/tareas.yaml; se repite con tests/e2e/rendimiento.cjs | hecha |
+| N9.72 | Validar la ficha del álbum y el listado en la web en vivo con el navegador (no solo marcas en el código): recorrer cada elemento de docs/web.md y docs/web.md en móvil y escritorio, claro y oscuro, comparar con las capturas del usuario y dejar por elemento: igual, mejor, peor o falta; cerrar N9.51, N9.59, N9.66 y N9.68 con marca comprobable | docs/web.md, docs/web.md, data/verificacion.yaml | las dos tablas de análisis llevan una columna «visto en vivo» con fecha y resultado por elemento, y scraper.verificacion da ✓ a N9.51, N9.59, N9.66 y N9.68 | hecha |
 | N9.70 | Acelerar las pruebas: medido en GitHub, Pruebas python ≈ 7,5 min (datos 253 s + pytest 173 s) y Pruebas web ≈ 14 min (datos 323 s + navegador en serie 508 s); publicar-rama repite todo. Causas: se baja todo el historial de la rama datos y se copian 147.000 ficheros (127.000 son la caché HTTP que nadie lee), pytest en un solo proceso y la prueba del navegador en un solo proceso | scraper/ramas.py, .github/workflows/pruebas.yml, .github/workflows/publicar-rama.yml, tests/e2e/web.mjs, tests/e2e/web_paralelo.sh, requirements-dev.txt | duraciones de los jobs python y web de Pruebas en GitHub antes (7,5 y 14 min) y después, con las pruebas en verde | hecha |
 
 ## N0
@@ -1744,24 +1650,24 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
 |---|---|---|---|---|
 | N9.1 | Análisis UX y de diseño pantalla por pantalla: la primera versión (12-dic) fue INCOMPLETA (no se abrieron las 105 capturas del usuario ni las webs online, guías solo por resumen de búsqueda, no cubría estilos ni parámetros, faltaban partes de nuestra web). Se rehace con N9.14-N9.16 | docs/web.md, tests/test_analisis_ux.py | docs/web.md con una sección por pantalla que cite lo visto en cada captura del usuario y de cada web, estilos y parámetros medidos, guías leídas enteras y una tarea por hueco; tests/test_analisis_ux.py | en_curso |
-| N9.2 | Títulos de tarjeta a 2 líneas (hoy se cortan en una: «A Great Big Holiday J…») en Novedades, Lo mejor y Artista | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | X58: un título largo se ve en 2 líneas y un título corto no cambia la altura de la fila (móvil y escritorio) | en_curso |
-| N9.7 | Tamaño táctil: área de toque ≥ 44 px en «Ver todo», pie, casillas y enlaces de ficha y artista, sin cambiar su aspecto (WCAG 2.5.8) | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | X63: 0 controles visibles < 24 px en Novedades, Lo mejor, Filtros y ficha; «Ver todo», pie y casillas ≥ 44 px de alto | en_curso |
-| N9.3 | Pestañas de familia: indicio de que se desliza, pestaña activa siempre visible y «Géneros» alcanzable en móvil | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X59: a 412 px, tras deslizar #familias a la derecha «Géneros» está en pantalla y la pestaña activa es visible | en_curso |
-| N9.4 | Búsqueda: sin chips de fechas ni «Reciente» marcado al buscar, y estado vacío con salida (botón Quitar filtros dentro, qué se buscó, parecidos) | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X60: con q no hay chips de fechas marcados; una búsqueda sin resultados muestra en #contenido un botón que restablece y devuelve discos | en_curso |
-| N9.5 | Mi música vacío: botón «Ver novedades» y sin controles que no sirven | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X61: en ?milista=1 vacío hay un botón dentro de #contenido que lleva a Novedades | en_curso |
-| N9.6 | Ficha: sin reseñas sección compacta en vez de título grande, aire tras la descripción del subgénero y control anterior/siguiente con un solo borde | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X62: ficha sin reseñas con sección compacta (≤ 14 px), ≥ 16 px de aire tras la descripción y anterior/siguiente sin círculo | en_curso |
-| N9.8 | Filtros: una sola sección «Fechas» (chips, y plegados «Elegir mes» y Desde/Hasta) y sin hueco vacío en «Año y mes» | site/index.html, tests/e2e/web.mjs, data/requisitos.yaml | X64: el panel tiene una sola cabecera de fechas y ninguna sección plegada deja más de 8 px de hueco | en_curso |
-| N9.9 | Calendario de Próximos: número del día legible sobre la portada (pastilla con fondo, contraste ≥ 4,5) | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | X65: cada celda con portada tiene el número con fondo opaco ≥ 80 % y contraste ≥ 4,5 | en_curso |
-| N9.10 | Géneros: fila de saltos entre familias y barra inferior sin destino activo | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X66: tocar una familia desplaza hasta su bloque; ningún destino de la barra inferior activo en Géneros | en_curso |
-| N9.11 | Artista: estadísticas sin duplicados (Mejor valorado solo si es otro disco) y cifras etiquetadas («En nuestra base» / «Discografía conocida») | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X67: no hay dos estadísticas que apunten al mismo disco y las dos cifras llevan etiqueta distinta | en_curso |
+| N9.2 | Títulos de tarjeta a 2 líneas (hoy se cortan en una: «A Great Big Holiday J…») en Novedades, Lo mejor y Artista | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | X58: un título largo se ve en 2 líneas y un título corto no cambia la altura de la fila (móvil y escritorio) | hecha |
+| N9.7 | Tamaño táctil: área de toque ≥ 44 px en «Ver todo», pie, casillas y enlaces de ficha y artista, sin cambiar su aspecto (WCAG 2.5.8) | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | X63: 0 controles visibles < 24 px en Novedades, Lo mejor, Filtros y ficha; «Ver todo», pie y casillas ≥ 44 px de alto | hecha |
+| N9.3 | Pestañas de familia: indicio de que se desliza, pestaña activa siempre visible y «Géneros» alcanzable en móvil | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X59: a 412 px, tras deslizar #familias a la derecha «Géneros» está en pantalla y la pestaña activa es visible | hecha |
+| N9.4 | Búsqueda: sin chips de fechas ni «Reciente» marcado al buscar, y estado vacío con salida (botón Quitar filtros dentro, qué se buscó, parecidos) | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X60: con q no hay chips de fechas marcados; una búsqueda sin resultados muestra en #contenido un botón que restablece y devuelve discos | hecha |
+| N9.5 | Mi música vacío: botón «Ver novedades» y sin controles que no sirven | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X61: en ?milista=1 vacío hay un botón dentro de #contenido que lleva a Novedades | hecha |
+| N9.6 | Ficha: sin reseñas sección compacta en vez de título grande, aire tras la descripción del subgénero y control anterior/siguiente con un solo borde | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X62: ficha sin reseñas con sección compacta (≤ 14 px), ≥ 16 px de aire tras la descripción y anterior/siguiente sin círculo | hecha |
+| N9.8 | Filtros: una sola sección «Fechas» (chips, y plegados «Elegir mes» y Desde/Hasta) y sin hueco vacío en «Año y mes» | site/index.html, tests/e2e/web.mjs, data/requisitos.yaml | X64: el panel tiene una sola cabecera de fechas y ninguna sección plegada deja más de 8 px de hueco | hecha |
+| N9.9 | Calendario de Próximos: número del día legible sobre la portada (pastilla con fondo, contraste ≥ 4,5) | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | X65: cada celda con portada tiene el número con fondo opaco ≥ 80 % y contraste ≥ 4,5 | hecha |
+| N9.10 | Géneros: fila de saltos entre familias y barra inferior sin destino activo | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X66: tocar una familia desplaza hasta su bloque; ningún destino de la barra inferior activo en Géneros | hecha |
+| N9.11 | Artista: estadísticas sin duplicados (Mejor valorado solo si es otro disco) y cifras etiquetadas («En nuestra base» / «Discografía conocida») | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X67: no hay dos estadísticas que apunten al mismo disco y las dos cifras llevan etiqueta distinta | hecha |
 | N9.14 | Revisar una a una las 105 capturas del usuario (docs/referencias: AllMusic 17, AOTY 34, RYM 54) y las capturas de Metacritic, NMT, ADM, Pitchfork, Bandcamp Daily, Musicboard y ListenBrainz: por cada una, qué pantalla es, funciones, estilo (tipografía, color, tamaños, espacios) y parámetros, y la pantalla nuestra equivalente | docs/web.md, tests/test_analisis_ux.py | en docs/web.md hay una fila por cada una de las 105 capturas (lo comprueba tests/test_analisis_ux.py contra data/comparativa_referencias.csv) y una ficha por web de referencia | en_curso |
 | N9.15 | Capturar y medir TODAS las partes de nuestra web (sugerencias del buscador, vistas lista y tabla, ficha completa con reseñas y parecidos, discografía del artista, Mi música con discos, leyenda, pie, oscuro, inglés, página de sello, suscripción) con estilos medidos (tipografía, colores, tamaños, espacios) | tests/e2e/capturas_n9.cjs, tests/test_analisis_ux.py | cada parte de la web tiene captura y medidas en docs/web.md; el script las regenera | en_curso |
 | N9.16 | Leer ENTERAS las guías citadas (NN/g, Baymard, W3C WCAG 2.2 y APG, Apple HIG, Material 3) y extraer reglas concretas con su enlace; quitar o marcar lo no leído | docs/web.md, tests/test_analisis_ux.py | cada guía citada tiene la regla copiada en sus palabras y la fecha en que se leyó; ninguna cita sin leer | en_curso |
 | N9.17 | Ampliar el análisis con lo de N9.14-N9.16 (por pantalla, empezando por la ficha de disco: funciones, estilos, parámetros), reabrir o confirmar cada cambio ya hecho (N9.2-N9.11), definir las tareas nuevas y ENSEÑAR el análisis al usuario antes de implementar más | docs/web.md, tests/test_analisis_ux.py | análisis entregado al usuario; cada cambio N9.2-N9.11 marcado como confirmado o rehecho con su razón | en_curso |
-| N9.12 | Escritorio: los 4 destinos en la misma fila que la marca y el buscador (hoy dos barras apiladas, 48 px más) | site/index.html, tests/e2e/web.mjs, data/requisitos.yaml | X68: a 1280 px la cabecera mide ≤ 80 px y siguen los 4 destinos | en_curso |
+| N9.12 | Escritorio: los 4 destinos en la misma fila que la marca y el buscador (hoy dos barras apiladas, 48 px más) | site/index.html, tests/e2e/web.mjs, data/requisitos.yaml | X68: a 1280 px la cabecera mide ≤ 80 px y siguen los 4 destinos | hecha |
 | N9.13 | Capturas «después», re-medida de §1 de docs/web.md y envío al usuario como información | docs/web.md, docs/capturas/n9/ | Controles < 24 px = 0, títulos en 2 líneas y capturas en docs/capturas/n9/ (despues-*) | pendiente |
 | N9.33 | Artista: botones «Compartir» y «Avisar de un error» (decisiones 18 y 19 de docs/web.md §F) | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | prueba X77: la página del artista tiene Compartir y el enlace a github.com/…/issues/new con el nombre | en_curso |
-| N9.34 | Artista: todos los controles táctiles de la página ≥ 24 px (WCAG 2.5.8); medidos 6 menores (enlaces del pie 15 px, chips «ver ficha» 22 px) | site/styles.css, site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | prueba X78: ningún control de la página del artista mide menos de 24 px | en_curso |
+| N9.34 | Artista: todos los controles táctiles de la página ≥ 24 px (WCAG 2.5.8); medidos 6 menores (enlaces del pie 15 px, chips «ver ficha» 22 px) | site/styles.css, site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | prueba X78: ningún control de la página del artista mide menos de 24 px | hecha |
 | N9.35 | Artista: seguidores en Deezer en la cabecera (dato que ya guardamos en fama_artistas.json; antes descartado por «no hay datos») | scraper/web.py, site/app.js, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X80 con datos sintéticos en local y en GitHub; los datos reales de seguidores llegan con la próxima carga | en_curso |
 | N9.36 | Artista: botón que carga el reproductor de Deezer con sus canciones más populares (antes descartado) | scraper/web.py, site/app.js, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X81 con datos sintéticos en local y en GitHub; los datos reales de seguidores llegan con la próxima carga | en_curso |
 | N9.37 | Artista: buscador por título dentro de la discografía cuando hay más de 12 discos (antes descartado) | scraper/web.py, site/app.js, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X82 con datos sintéticos en local y en GitHub; los datos reales de seguidores llegan con la próxima carga | en_curso |
@@ -1773,12 +1679,12 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.43 | Comprobación para el usuario: cada cambio que se dice hecho tiene en docs/verificacion.md qué abrir, qué ver, la prueba que lo comprueba y si ya está publicado en main y en la web (comprobado contra la web en vivo, no contra mi rama) | scraper/verificacion.py, docs/verificacion.md, tests/test_verificacion.py | tests/test_verificacion.py: cada cambio de data/verificacion.yaml tiene su marca en site/ y su tarea existe; python -m scraper.verificacion lo comprueba contra la web en vivo | en_curso |
 | N9.44 | Huecos de ficha y artista frente a las referencias (docs/web.md §G): comparar lado a lado con capturas, revisar escritorio de la ficha y cerrar cada hueco | docs/web.md | cada fila de §G tiene tarea y estado; capturas nuestras junto a las de referencia | en_curso |
 | N9.45 | Ficha: decidir pestañas o acordeones (AOTY, AllMusic, RYM) midiendo el alto de la ficha en móvil con la letra nueva | docs/web.md | alto medido de la ficha a 412 px y decisión con motivo; si se adopta, prueba web | hecha |
-| N9.46 | Recargar una ficha o un artista enseñaba antes el listado inicial (precargado) hasta que llegaban los datos: medido con red lenta, 12 s con el listado inicial y luego el artista; ahora «Cargando…». Revisar además la navegación (atrás, cerrar ficha) | site/index.html, site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X87; capturas de la línea de tiempo de la recarga con red lenta antes y después | en_curso |
+| N9.46 | Recargar una ficha o un artista enseñaba antes el listado inicial (precargado) hasta que llegaban los datos: medido con red lenta, 12 s con el listado inicial y luego el artista; ahora «Cargando…». Revisar además la navegación (atrás, cerrar ficha) | site/index.html, site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X87; capturas de la línea de tiempo de la recarga con red lenta antes y después | hecha |
 | N9.47 | Tarjetas del listado: insignia pequeña para los discos «destacados» (como «Editors' Choice» de AllMusic; 1.588 de 13.013) | site/app.js, site/styles.css, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba web: las tarjetas de discos destacados llevan la marca con texto accesible y las demás no; capturas del listado antes/después | hecha |
-| N9.48 | Listado principal: abrirlo de verdad (móvil y escritorio, datos reales, vistas tarjetas, lista y tabla), medir letra, espacios, contraste y desbordes, y corregir lo que salga (lo que faltó en ficha y artista) | site/styles.css, site/app.js, tests/e2e/web.mjs | prueba web de letra mínima y textos partidos en el listado; capturas antes y después | pendiente |
-| N9.49 | Auditoría visual de TODAS las pantallas (móvil y escritorio, claro y oscuro) con datos reales: letra, palabras partidas, controles pequeños, contraste, foco de teclado, nombres accesibles; resultado por pantalla en docs/web.md | tests/e2e/auditoria_visual.cjs, docs/web.md | auditoria.json con las 15 pantallas × 4 modos y un documento con los defectos y su tarea; sin implementar hasta que el análisis esté completo (petición del usuario, mensaje 254) | en_curso |
+| N9.48 | Listado principal: abrirlo de verdad (móvil y escritorio, datos reales, vistas tarjetas, lista y tabla), medir letra, espacios, contraste y desbordes, y corregir lo que salga (lo que faltó en ficha y artista) | site/styles.css, site/app.js, tests/e2e/web.mjs | prueba web de letra mínima y textos partidos en el listado; capturas antes y después | hecha |
+| N9.49 | Auditoría visual de TODAS las pantallas (móvil y escritorio, claro y oscuro) con datos reales: letra, palabras partidas, controles pequeños, contraste, foco de teclado, nombres accesibles; resultado por pantalla en docs/web.md | tests/e2e/auditoria_visual.cjs, docs/web.md | auditoria.json con las 15 pantallas × 4 modos y un documento con los defectos y su tarea; sin implementar hasta que el análisis esté completo (petición del usuario, mensaje 254) | hecha |
 | N9.50 | Letra mínima 13 px en todas las pantallas (barra inferior, chips de periodo, r-meta, «N reseñas», tipo en el buscador, contador de la barra, pie, descripciones y h4 de Géneros), medida en la revisión visual | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: en Novedades, Lo mejor, Próximos, Mi música, Buscador y Géneros ningún texto visible baja de 13 px a 412 px | hecha |
-| N9.51 | Controles ≥ 24 px de alto (botón de la tabla abre-ficha 22 px; en la ficha enlace-filtro 20-23 px, select 19 px y un enlace de 23 px) | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: en tabla y ficha ningún control visible mide menos de 24 px de alto (móvil y escritorio) | en_curso |
+| N9.51 | Controles ≥ 24 px de alto (botón de la tabla abre-ficha 22 px; en la ficha enlace-filtro 20-23 px, select 19 px y un enlace de 23 px) | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: en tabla y ficha ningún control visible mide menos de 24 px de alto (móvil y escritorio) | hecha |
 | N9.52 | Foco de teclado visible en enlace-filtro y abre-ficha (hoy solo cambia el color) | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: al enfocar con Tab un enlace-filtro y un abre-ficha tienen outline visible de al menos 2 px | hecha |
 | N9.23 | Convertir en DECISIÓN cada idea de las 120 capturas (columna «Lo nuestro» de docs/web.md): por pantalla y empezando por la ficha de disco, marcar «ya lo tenemos», «adoptar», «descartar» (con el motivo) o «a comprobar»; hoy las ideas están anotadas pero sin decidir | docs/web.md, tests/test_analisis_ux.py | tests/test_analisis_ux.py: cada fila de docs/web.md con idea tiene una decisión en docs/web.md (o una pantalla agrupa varias con motivo) | en_curso |
 | N9.53 | Análisis completo, elemento a elemento, de CADA pantalla frente a lo que aplique de AllMusic, AOTY, RYM, New Music Tracker y estándares: listado primero, luego ficha, artista y el resto; cada hueco con decisión, tarea y validación (mensajes 256 y 257) | docs/web.md, tests/test_analisis_ux.py, data/tareas.yaml | docs/web.md con cada elemento y su decisión; cada «→ Nxx» existe en tareas.yaml | en_curso |
@@ -1787,7 +1693,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.56 | Listado orden «Más recientes»: lo ya publicado primero y los anunciados (fecha futura) aparte, no arriba de la tabla/lista | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: con orden Más recientes el primer disco no tiene fecha futura; los anunciados salen en Próximos | hecha |
 | N9.57 | Tarjeta y lista: la línea de género no se corta con «…» (género en su línea, hasta 2 líneas) y el nº de reseñas se ve también cuando hay nota | site/app.js, site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: a 412 px y 1280 px ningún .t-meta tiene texto cortado por ellipsis (scrollWidth ≤ clientWidth) y una tarjeta con nota muestra «N reseñas» | hecha |
 | N9.58 | «Destacados» como botón visible junto a los periodos (como «Editors' Choice» de AllMusic), no solo dentro del panel de Filtros | site/app.js, site/index.html, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: el botón existe fuera del panel, aria-pressed cambia y el listado queda con solo destacados | hecha |
-| N9.59 | Tabla en móvil: el título del disco visible entero (hoy queda cortado a la derecha a 412 px): artista bajo el título o columnas secundarias ocultas | site/app.js, site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: a 412 px la columna Disco está entera dentro de la pantalla sin desplazar horizontalmente | en_curso |
+| N9.59 | Tabla en móvil: el título del disco visible entero (hoy queda cortado a la derecha a 412 px): artista bajo el título o columnas secundarias ocultas | site/app.js, site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: a 412 px la columna Disco está entera dentro de la pantalla sin desplazar horizontalmente | hecha |
 | N9.60 | Etiquetas de periodo iguales en la barra y en el panel (Semana/Esta semana, Año/Este año) | site/app.js, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs | prueba X: cada chip de la barra tiene el mismo texto que su equivalente en el panel | hecha |
 | N9.61 | Error de carga de datos: mensaje claro (sin número técnico) y botón «Reintentar» | site/app.js, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: con data/inicio.json bloqueado aparece el mensaje y el botón; al quitar el bloqueo y pulsar, carga el listado | hecha |
 | N9.62 | Listado: filtro por medio que reseñó el disco (12 medios con ≥ 200 discos: Angry Metal Guy, Americana Highways, Americana UK, Distorted Sound…), como el filtro por crítico de AOTY | scraper/web.py, site/app.js, site/index.html, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: el índice de inicio lleva el medio de cada reseña, el filtro del panel deja solo discos reseñados por ese medio y el peso comprimido del índice sube menos de 60 KB | en_curso |
@@ -1795,15 +1701,15 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.63 | Ficha: «Escuchar» y «Comprar» antes de «Qué dice la crítica» (como AllMusic y AOTY); antes quedaban a unas 3,8 pantallas | site/app.js, site/styles.css, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X96 de web.mjs (docs/web.md) | hecha |
 | N9.64 | Ficha: títulos de sección al mismo nivel (aria-level 2) | site/app.js, site/styles.css, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X99 de web.mjs (docs/web.md) | hecha |
 | N9.65 | Ficha: listas de fin de año plegadas (5 + «Ver las N listas») | site/app.js, site/styles.css, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X98 de web.mjs (docs/web.md) | hecha |
-| N9.66 | Ficha: separación antes de «Qué dice la crítica» | site/app.js, site/styles.css, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X99 de web.mjs (docs/web.md) | en_curso |
+| N9.66 | Ficha: separación antes de «Qué dice la crítica» | site/app.js, site/styles.css, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X99 de web.mjs (docs/web.md) | hecha |
 | N9.67 | Ficha: selector «Mi servicio de escucha» con estilo (40 px, esquinas redondeadas) | site/app.js, site/styles.css, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X99 de web.mjs (docs/web.md) | hecha |
-| N9.68 | Ficha: aviso de fecha «una sola prueba» → «confirmada por una sola fuente» | site/app.js, site/styles.css, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X99 de web.mjs (docs/web.md) | en_curso |
+| N9.68 | Ficha: aviso de fecha «una sola prueba» → «confirmada por una sola fuente» | site/app.js, site/styles.css, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X99 de web.mjs (docs/web.md) | hecha |
 | N9.24 | Medir contraste (WCAG 1.4.3 y 1.4.11) y foco de teclado visible (2.4.7, 2.4.11) en las 12 pantallas medidas, claro y oscuro | tests/e2e/capturas_n9b.cjs, docs/web.md | docs/web.md trae por pantalla el nº de pares de color bajo 4,5:1 (texto) y 3:1 (controles) y si el foco se ve; el script lo regenera | pendiente |
 | N9.18 | Tabla en móvil: la columna del sello queda de 1 carácter y el texto se parte letra a letra; cabecera cortada (medido en docs/web.md) | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: a 412 px ninguna celda de la tabla se parte por letras y la página no desborda | hecha |
 | N9.19 | Ficha, «Parecidos»: la fecha se parte en 2 líneas en unas filas y en otras no | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: la fecha de cada fila de «Parecidos» ocupa una sola línea a 412 px | hecha |
 | N9.20 | Artista: filtro de la discografía por tipo (álbum, EP, directo…) y contador, como New Music Tracker | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: en la página de artista el filtro de tipo cambia los discos mostrados y el contador | hecha |
 | N9.21 | Ficha: desglose de reseñas positivas, mixtas y negativas con barra (como Metacritic) | site/app.js | prueba web: ficha: barra de reseñas y filtro de reseñas (ya en web.mjs) | hecha |
-| N9.22 | Teclado (APG): Escape cierra ficha y leyenda, el foco vuelve al elemento que las abrió, las pestañas responden a las flechas | tests/e2e/web.mjs, site/app.js | prueba X: tras abrir y cerrar con Escape, document.activeElement es el botón de origen; las flechas cambian de pestaña | en_curso |
+| N9.22 | Teclado (APG): Escape cierra ficha y leyenda, el foco vuelve al elemento que las abrió, las pestañas responden a las flechas | tests/e2e/web.mjs, site/app.js | prueba X: tras abrir y cerrar con Escape, document.activeElement es el botón de origen; las flechas cambian de pestaña | hecha |
 | N9.25 | Ficha: bloque de datos etiqueta→valor (tipo, fecha, sello, duración, puesto del año) como AllMusic, RYM y New Music Tracker, en lugar de línea de texto + avisos sueltos | site/app.js, site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: la ficha tiene una tabla con las filas Tipo, Fecha, Sello, Duración (si hay canciones) y Puesto (si existe) y no desborda a 412 px | hecha |
 | N9.26 | Ficha: botones de escucha y compra de igual altura (≥ 44 px) y con monograma de color por servicio (sin logos de marca) | site/app.js, site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: en la ficha todos los botones de escucha/compra miden ≥ 44 px de alto a 412 px, tienen monograma y no desbordan | hecha |
 | N9.27 | Ficha: botón «Avisar de un error» que abre una incidencia de GitHub con el disco y la fuente ya escritos (sin secretos, sin coste) | site/app.js, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: el botón existe y su enlace apunta a github.com/estebancobo-dot/novedades-discos/issues/new con el título y el id del disco | hecha |
@@ -1838,7 +1744,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.89 | Web (línea A): cerrar N9.12, N9.22, N9.62 (ya en código, pruebas X120–X122) con Pruebas en verde y comprobación en la web publicada; N9.13/N9.24/N9.48/N9.49 sin escribir documentos nuevos (resultados en docs/web.md o en data/*.json); subir la versión de caché de sw.js cuando cambie index.html | site/sw.js, tests/e2e/capturas_n9b.cjs, data/verificacion.yaml | python -m scraper.verificacion con las marcas de N9.12/22/62 en verde en la web publicada; JSON de contraste y foco por pantalla en data/ | pendiente |
 | N9.90 | Decisiones del usuario (no actuar sin su respuesta): contacto en el User-Agent (MusicBrainz, ListenBrainz y Wikimedia lo piden); clave de producción de TheAudioDB (la «123» de prueba); API de Wikipedia frente a leer sus páginas (robots) | data/config.yaml | respuesta del usuario registrada en data/respuestas.yaml | en_curso |
 | N9.92 | Artistas sin ficha: el 26,3 % de los discos (3.426 de 13.013) no tienen artista de MusicBrainz porque su disco no se encontró, aunque el artista sí se conoce por otro disco (Pretenders: «Outlaw» no sale, «Alone» sí). Ya vinculados por nombre único desde los discos que sí se encontraron (994 recuperables medidos); falta una carga real y, después, atacar los 2.400 restantes (búsqueda por artista, volcado MusicBrainz N9.85) | scraper/musicbrainz.py, scraper/enriquecer.py, tests/test_artistas_conocidos.py | tras la próxima carga, discos sin mbid_artistas ≤ 18 % (hoy 26,3 %) y la web publicada muestra origen y discografía de Pretenders; comprobación en validar del % de discos sin artista | en_curso |
-| N9.94 | Fluidez de la web (parpadeo en recarga y navegación, portadas tardías al hacer scroll): causas medidas en docs/web.md §N9.91. La previa publicada de index.html está rota (portadas y precarga con src="dz:<id>", viene de scraper.web --previa leyendo discos.json compactado): arreglarla baja el LCP de 2,74 a 0,58 s en 4G; pantallas rehechas con innerHTML (151 imágenes nuevas al volver con «Atrás»); loading=lazy pide todas las portadas por las que pasas (83–87 % acaban fuera de pantalla). Tareas F1–F9 de §N9.91: previa válida y su prueba en la web publicada, medida de fluidez por fotogramas en CI, primera pantalla ligera, DOM estable entre pantallas, portada de la ficha igual a la del listado, cargador de portadas con IntersectionObserver y webp de 350 px, View Transitions, SWR del shell | scraper/web.py, site/app.js, site/styles.css, site/sw.js, tests/e2e/web.mjs | medida por fotogramas automática (sin destellos A→B→A, sin imágenes recreadas, portadas visibles pintadas a los 250 ms) en CI y repetida en la web publicada; LCP en 4G ≤ 1 s medido | en_curso |
+| N9.94 | Fluidez de la web (parpadeo en recarga y navegación, portadas tardías al hacer scroll): causas medidas en docs/web.md §N9.91. La previa publicada de index.html está rota (portadas y precarga con src="dz:<id>", viene de scraper.web --previa leyendo discos.json compactado): arreglarla baja el LCP de 2,74 a 0,58 s en 4G; pantallas rehechas con innerHTML (151 imágenes nuevas al volver con «Atrás»); loading=lazy pide todas las portadas por las que pasas (83–87 % acaban fuera de pantalla). Tareas F1–F9 de §N9.91: previa válida y su prueba en la web publicada, medida de fluidez por fotogramas en CI, primera pantalla ligera, DOM estable entre pantallas, portada de la ficha igual a la del listado, cargador de portadas con IntersectionObserver y webp de 350 px, View Transitions, SWR del shell | scraper/web.py, site/app.js, site/styles.css, site/sw.js, tests/e2e/web.mjs | medida por fotogramas automática (sin destellos A→B→A, sin imágenes recreadas, portadas visibles pintadas a los 250 ms) en CI y repetida en la web publicada; LCP en 4G ≤ 1 s medido | hecha |
 | N9.81-A1 | Sacar data/cache/http y data/cache/lecturas de git (git rm --cached en datos; git_guardar sin -f para esas rutas) y guardar la caché de Actions como un solo fichero tar.zst por ejecución. Estado (N9.84): implementado; falta confirmarlo en una carga real. | scraper/pipeline.py, scraper/validar.py, data/config.yaml, .github/workflows/semanal.yml, tests/test_persistencia.py, tests/test_workflow.py | Prueba: git ls-files data/cache/http vacío en datos; paso del workflow que consulta la API actions/caches?key= y falla si no se guardó; validar: cache_fuera_de_git (P13). | en_curso |
 | N9.81-A2 | Caché HTTP con fecha interna: la caducidad sale de la fecha escrita dentro del registro y no del mtime del fichero; opcional un SQLite por servicio. Estado (N9.84): implementada la fecha interna en Navegador._vigente; SQLite no. | scraper/http.py, tests/test_persistencia.py, tests/test_http.py | Prueba: un fichero con mtime nuevo y fecha interna vieja se vuelve a pedir; medir % de aciertos de caché en la siguiente carga. | en_curso |
 | N9.81-A3 | Manejador de TERM + punto de control: al recibir TERM cada fase vacía sus cachés, pipeline sube un commit de punto de control (musicbrainz.json, etiquetas_extra.json) y marca la fase en_curso; subida periódica cada ~30 min. Estado: hecho salvo registrar vaciadores en recoger/musicbrainz. | scraper/punto_control.py, scraper/pipeline.py, scraper/musicbrainz.py, scraper/enriquecer.py, scraper/recoger.py, data/config.yaml, tests/test_persistencia.py | Prueba con SIGTERM a un proceso de prueba; en la siguiente completa, parar a los 20 min y comprobar que la reanudación no repite las consultas. | en_curso |
