@@ -1978,6 +1978,7 @@ Promise.all([primerasPortadas.then(() => fetch("data/inicio.json", { cache: "no-
     });
   })
   .catch(err => { const es = $("#estado"); es.hidden = false;
+    es.removeAttribute("data-i18n");      // si no, aplicarTextos() lo vuelve a poner en «Cargando discos…» cuando llega el idioma
     document.querySelectorAll(".previa").forEach(e => e.remove());      // N9.61: con la previa estática delante el aviso quedaba oculto (#contenido:has(.previa) #estado)
     es.innerHTML = `${esc(TEXTOS["estado.error"] ? t("estado.error", { error: err.message }) : "No se pudieron cargar los datos.")} <button class="chip reintentar" id="reintentar">${esc(TEXTOS["estado.reintentar"] ? t("estado.reintentar") : "Reintentar")}</button>`;
     $("#reintentar").onclick = () => location.reload(); });
