@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**147 tareas** · pendientes 13 · en curso 39 · hechas 95
+**149 tareas** · pendientes 14 · en curso 40 · hechas 95
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -61,6 +61,8 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 50 | N9.41 | Ficha publicada: letra pequeña y nombres de medio partidos letra a letra (visto en captura real de la web publicada, 13-dic); tamaños según las referencias; revisar Tidal | en_curso | N9.34 | no |  | después |
 | 51 | N9.42 | Artista: abrir la página de verdad (móvil y escritorio, datos reales), medir letra, espacios y desbordes y corregir lo que salga; comparar con las capturas de AllMusic, AOTY, RYM y NMT lado a lado | en_curso | N9.41 | no |  | después |
 | 52 | N9.43 | Comprobación para el usuario: cada cambio que se dice hecho tiene en docs/verificacion.md qué abrir, qué ver, la prueba que lo comprueba y si ya está publicado en main y en la web (comprobado contra la web en vivo, no contra mi rama) | en_curso | N9.42 | no |  | después |
+| 53 | N9.44 | Huecos de ficha y artista frente a las referencias (docs/analisis-ux-decisiones.md §G): comparar lado a lado con capturas, revisar escritorio de la ficha y cerrar cada hueco | en_curso | N9.43 | no |  | después |
+| 54 | N9.45 | Ficha: decidir pestañas o acordeones (AOTY, AllMusic, RYM) midiendo el alto de la ficha en móvil con la letra nueva | pendiente | N9.44 | no |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -429,6 +431,8 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.41 | Ficha publicada: letra pequeña y nombres de medio partidos letra a letra (visto en captura real de la web publicada, 13-dic); tamaños según las referencias; revisar Tidal | site/styles.css, site/app.js, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X85 (letra ≥ 13 px en toda la ficha, datos 16, botones 15, reseñas 15, medios sin partir) y capturas de la ficha publicada antes y después | en_curso |
 | N9.42 | Artista: abrir la página de verdad (móvil y escritorio, datos reales), medir letra, espacios y desbordes y corregir lo que salga; comparar con las capturas de AllMusic, AOTY, RYM y NMT lado a lado | site/styles.css, site/app.js, tests/e2e/web.mjs, docs/analisis-ux-decisiones.md | prueba web: letra mínima y sin textos partidos en la página del artista; capturas antes/después guardadas | en_curso |
 | N9.43 | Comprobación para el usuario: cada cambio que se dice hecho tiene en docs/verificacion.md qué abrir, qué ver, la prueba que lo comprueba y si ya está publicado en main y en la web (comprobado contra la web en vivo, no contra mi rama) | scraper/verificacion.py, docs/verificacion.md, tests/test_verificacion.py | tests/test_verificacion.py: cada cambio de data/verificacion.yaml tiene su marca en site/ y su tarea existe; python -m scraper.verificacion lo comprueba contra la web en vivo | en_curso |
+| N9.44 | Huecos de ficha y artista frente a las referencias (docs/analisis-ux-decisiones.md §G): comparar lado a lado con capturas, revisar escritorio de la ficha y cerrar cada hueco | docs/analisis-ux-decisiones.md | cada fila de §G tiene tarea y estado; capturas nuestras junto a las de referencia | en_curso |
+| N9.45 | Ficha: decidir pestañas o acordeones (AOTY, AllMusic, RYM) midiendo el alto de la ficha en móvil con la letra nueva | docs/analisis-ux-decisiones.md | alto medido de la ficha a 412 px y decisión con motivo; si se adopta, prueba web | pendiente |
 | N9.23 | Convertir en DECISIÓN cada idea de las 120 capturas (columna «Lo nuestro» de docs/analisis-ux-capturas.md): por pantalla y empezando por la ficha de disco, marcar «ya lo tenemos», «adoptar», «descartar» (con el motivo) o «a comprobar»; hoy las ideas están anotadas pero sin decidir | docs/analisis-ux-decisiones.md, tests/test_analisis_ux.py | tests/test_analisis_ux.py: cada fila de docs/analisis-ux-capturas.md con idea tiene una decisión en docs/analisis-ux-decisiones.md (o una pantalla agrupa varias con motivo) | en_curso |
 | N9.24 | Medir contraste (WCAG 1.4.3 y 1.4.11) y foco de teclado visible (2.4.7, 2.4.11) en las 12 pantallas medidas, claro y oscuro | tests/e2e/capturas_n9b.cjs, docs/analisis-ux-nuestra-web.md | docs/analisis-ux-nuestra-web.md trae por pantalla el nº de pares de color bajo 4,5:1 (texto) y 3:1 (controles) y si el foco se ve; el script lo regenera | pendiente |
 | N9.18 | Tabla en móvil: la columna del sello queda de 1 carácter y el texto se parte letra a letra; cabecera cortada (medido en docs/analisis-ux-nuestra-web.md) | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: a 412 px ninguna celda de la tabla se parte por letras y la página no desborda | en_curso |
