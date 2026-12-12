@@ -50,7 +50,7 @@ jobs:
       # 7-dic (N1.2): las cargas de datos trabajan SOLO en la rama `datos` (con el código de main) y solo suben a `datos`.
       # Así un cambio de la web en main no choca con una carga larga, ni espera a que acabe. La web se publica
       # con el código de main y los datos de `datos` (publicar.yml).
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: datos
           fetch-depth: 0
