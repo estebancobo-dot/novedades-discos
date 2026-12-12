@@ -2054,6 +2054,41 @@ for (const ancho of [360, 412, 768, 1280]) {
   comprobar(/no es una copia/i.test(msg), `un archivo que no es una copia se rechaza con aviso («${msg}»)`, 'N4.26');
   await ctx.close();
 }
+// ---- N9 (12-dic, docs/analisis-ux.md): huecos de usabilidad medidos pantalla por pantalla ----
+const ctxN9 = (ancho = 412, extra = {}) => navegador.newContext({ viewport: { width: ancho, height: ancho < 768 ? 923 : 900 }, deviceScaleFactor: 1, isMobile: ancho < 768, hasTouch: ancho < 768, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce', ...extra });
+const listoN9 = async (p, url = '') => { await p.goto(BASE + url, { waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 }); await p.waitForTimeout(500); };
+// X58 (N9.2): un título largo se ve en 2 líneas (no se corta en una) y la altura de la tarjeta no depende del título
+for (const ancho of [412, 1280]) {
+  const ctx = await ctxN9(ancho); const p = await ctx.newPage();
+  await listoN9(p, '?desde=2000-01-01');
+  const r = await p.evaluate(() => {
+    const ts = [...document.querySelectorAll('.tarjeta .t-titulo')].filter(e => e.offsetParent);
+    const lh = e => parseFloat(getComputedStyle(e).lineHeight) || parseFloat(getComputedStyle(e).fontSize) * 1.2;
+    const largos = ts.filter(e => e.textContent.length > 40).slice(0, 5);
+    const lineas = e => Math.round(e.getBoundingClientRect().height / lh(e));
+    const alturas = new Set(ts.slice(0, 12).map(e => Math.round(e.getBoundingClientRect().height)));
+    return { n: ts.length, largos: largos.length, dos: largos.every(e => lineas(e) === 2), mas: ts.every(e => lineas(e) <= 2), alturas: [...alturas] };
+  });
+  comprobar(r.n > 0 && r.mas && (r.largos === 0 || r.dos) && r.alturas.length === 1, `N9.2 (${ancho} px): títulos largos en 2 líneas (${r.largos} largos), ninguno en más de 2 y misma altura en todas las tarjetas (${r.alturas})`, 'X58');
+  await ctx.close();
+}
+// X63 (N9.7): ningún control visible por debajo de 24 px (WCAG 2.5.8; los enlaces dentro de un texto están exentos) y «Ver todo» y casillas con zona de 44 px
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  const medir = () => p.evaluate(() => {
+    const vis = e => e.offsetParent && e.getBoundingClientRect().width > 0 && getComputedStyle(e).visibility !== 'hidden';
+    const enTexto = e => e.tagName === 'A' && e.closest('p, li, .pie');
+    const cs = [...document.querySelectorAll('button, input:not([type=hidden]), select, summary, [role=tab], a[href]')].filter(e => vis(e) && !enTexto(e) && !e.closest('[hidden], dialog:not([open])'));
+    const peq = cs.filter(e => { const r = e.getBoundingClientRect(); return r.width < 24 || r.height < 24; }).map(e => `${e.className || e.tagName}:${Math.round(e.getBoundingClientRect().width)}x${Math.round(e.getBoundingClientRect().height)}`);
+    const alto44 = [...document.querySelectorAll('.ver-todo, label.con-resenas')].filter(vis).filter(e => e.getBoundingClientRect().height < 43).length;
+    return { total: cs.length, peq: peq.slice(0, 6), alto44 };
+  });
+  await listoN9(p); const a = await medir();
+  await listoN9(p, '?orden=mejor'); const b = await medir();
+  await listoN9(p); await p.click('#abrirFiltros'); await p.waitForTimeout(400); const c = await medir();
+  comprobar(a.peq.length === 0 && b.peq.length === 0 && c.peq.length === 0 && a.alto44 + b.alto44 + c.alto44 === 0, `N9.7: 0 controles < 24 px en Novedades (${a.peq}), Lo mejor (${b.peq}) y Filtros (${c.peq}); «Ver todo» y casillas ≥ 44 px (${a.alto44 + b.alto44 + c.alto44} fallan)`, 'X63');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta
