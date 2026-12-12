@@ -1615,7 +1615,7 @@ coherencia con fuentes especializadas O(N·f); **duplicados**: agrupa por artist
 
 **Configuración / lo escrito en el código.** Texto fijo que debería salir de datos: «Ventana … (5 meses atrás)» (cifra de `config.yaml → ventana`), la frase «Frente a Album of the Year: No se puede hacer» (estado de una fuente que está en `estado_fuentes`), el aviso «en esta primera carga no sé cuándo anunció cada web…» (obsoleto: ya existe `detectado`), `MESES` en español, los límites `[:10]`, `[:12]`, `[:15]`, `[-6:]`, `[:4]` y el umbral de similitud 0,75. Ningún dato de negocio, pero sí frases que envejecen.
 
-**Librerías y alternativas.** Solo la biblioteca estándar y `util.similitud` (rapidfuzz). Alternativa: generarlo como JSON y pintarlo con una plantilla; no compensa.
+**Librerías y alternativas.** Solo la biblioteca estándar y `util.similitud` (**corregido el 12-dic en N9.81-E: usa `difflib`, no rapidfuzz**). Alternativa: generarlo como JSON y pintarlo con una plantilla; no compensa.
 
 **Estado del arte.** Los equivalentes (Great Expectations, dbt docs, Soda) generan «informes de calidad de datos» con umbrales y tendencias; aquí `validar` + `historial_validacion.json` ya hace lo medible. El informe hoy mezcla narrativa y métricas: lo medible duplica lo de `validar` (acuerdo de subgénero, coherencia, duplicados).
 
@@ -1944,3 +1944,309 @@ Total propuestas: 49 puntos agrupados en las 6 fases y 6 workflows (detalle en c
 
 <!-- fin N9.81-D -->
 
+## N9.81-E. Alternativas ampliadas por fase y para la arquitectura global
+
+Escrito el 12-dic-2026 a petición del usuario («¿se han mirado de verdad otros frameworks, librerías, modelos, servicios, lotes, caché, multihilo…?»). Las secciones A–D citaban muchas alternativas en una línea; aquí cada una se **verifica** (versión, fecha y licencia salen de la API JSON de PyPI consultada hoy; compatibilidad = `requires_python` publicado, probado en Python 3.13 del entorno, **no** en el 3.12 de las Actions: sin verificar en 3.12) y, donde se podía, se **mide en local**. Reglas aplicadas: coste 0, ≤ 1 petición/s a MusicBrainz, robots.txt, y parar si hay bloqueo (Wikipedia contestó 429 al ritmo normal desde esta IP compartida: se dejó de pedirle). No se instaló nada en el repositorio (entorno virtual temporal). **Estrellas y actividad en GitHub: sin verificar** (la API de GitHub no está disponible en esta sesión); «actividad» = fecha de la última versión en PyPI. Corrección a A–D: la sección D.1 dice que `util.similitud` usa rapidfuzz; **es falso**: usa `difflib.SequenceMatcher` (`scraper/util.py:73`); `rapidfuzz` está en `requirements.txt` pero solo lo usa `validar.py`. Corregido en D.1.
+
+### E.1 Lo que se midió hoy (todo reproducible; scripts en el scratchpad de la sesión, no en el repositorio)
+
+| # | Qué | Cómo | Resultado |
+|---|---|---|---|
+| M1 | **Emparejar «artista–título» con MusicBrainz**: 200 pares reales (100 con la entrada distinta del nombre de MusicBrainz, 100 al azar) buscados entre 14.791 discos de `data/cache/musicbrainz.json` (rama `datos`) | La «verdad» es el `rg` que ya devolvió la API; **ojo: la elige nuestro propio emparejador, así que mide acuerdo con él, no verdad externa** | Ver tabla E.1.1 |
+| M2 | **Caché condicional (ETag / If-None-Match)** con 20 URLs reales de las fuentes RSS del proyecto (`savingcountrymusic.com/feed/?paged=2..11` y `whiskeyriff.com/feed/?paged=2..11`), 1 petición cada 2 s | Dos pasadas: la segunda con `If-None-Match` | **20/20 con ETag y Last-Modified; la segunda pasada: 20 × 304 y 0 KB** frente a 2.437 KB de la primera. El tiempo no baja (el límite por servidor manda), baja el ancho de banda, la carga del servidor y el análisis del XML |
+| M2b | Lo mismo con Wikipedia REST (`/api/rest_v1/page/html/…`, 20 páginas) | idem | Solo 7/20 se descargaron (el resto, **429**); esas 7 dieron 304. No concluyente: Wikipedia limita esta IP compartida |
+| M2c | `requests-cache` 1.3.3 (SQLite) y a mano, 20 JSON de PyPI | idem | A mano: 20 × 304, 0 KB (frente a 43 MB). `requests-cache` con `cache_control=True`: la 2.ª pasada salió de la caché en 0,05 s por el `Cache-Control` del servidor |
+| M3 | **httpx / aiohttp / hilos** contra un servidor local simulado (aiohttp, 50 ms de latencia, 20 KB por respuesta, 200 peticiones) | `127.0.0.1`, sin proxy | Ver tabla E.1.2 |
+| M4 | **Extraer texto de páginas**: `trafilatura` 2.4.0 y `readability-lxml` 0.9 frente a `html_a_texto` propio, sobre 30 páginas HTML de la caché HTTP de `datos` (muestra de 797 ficheros; las 30 son Bandcamp, listas de fin de año y Tidal; **solo 1–2 son reseñas**) | Se cuenta si el resultado no está vacío y si conserva el título (`h1`) de la página | Ver tabla E.1.3 |
+| M5 | **Clasificar géneros con embeddings estáticos** (`model2vec` 0.12.1, modelo `potion-base-8M`, 8 M parámetros, CPU) sobre la muestra revisada `data/revision_clasificacion.csv` (97 discos con etiquetas y subgénero esperado), 54 subgéneros de la taxonomía (sin alias) | Subgénero con mayor suma de similitudes de las etiquetas | **62/97** aciertan en el primer puesto; la regla actual acierta **95/97** con «al menos un subgénero esperado» (**medida no idéntica**: la regla puede dar hasta 4; aun así la diferencia es grande) |
+| M6 | **Validar el esquema**: `jsonschema` 4.26.0 (ya en `requirements-dev.txt`) y `pandera` 0.36.0 sobre las 13.013 filas de `discos.json` | Esquema de 6 campos | jsonschema **0,35 s**, 0 inválidas; pandera **0,12 s** (con pandas), todo correcto |
+| M7 | **Leer los JSON grandes**: `json` / `orjson` 3.13.0 / DuckDB 2.0.1 (`read_json_auto`) | `discos.json` 40 MB, `candidatos.json` 49 MB | json 0,40 / 0,55 s; **orjson 0,21 / 0,26 s**; DuckDB 1,01 / 1,22 s (sin ganancia: A.4.4 ya concluía que no hace falta) |
+| M8 | **Mismo resultado con `rapidfuzz` que con `difflib` en el umbral 0,86?** | 3.000 pares de títulos con las mismas dos primeras letras | 0 decisiones distintas; diferencia máxima del valor 0,26 (los algoritmos no son idénticos). Prueba **pobre** (casi todos los pares son muy distintos): hay que repetirla con los 22.268 casos reales antes de cambiar |
+
+**E.1.1 Emparejar (M1).** 200 consultas contra 14.791 candidatos.
+
+| Método | Versión · fecha · licencia | Acierta | Tiempo (200 consultas) | Lectura |
+|---|---|:-:|---|---|
+| `difflib.SequenceMatcher` (**actual**, `util.similitud`), fuerza bruta con filtro de título | biblioteca estándar | 197/200 (difíciles 97/100) | **42,1 s** | referencia |
+| `rapidfuzz` `process.cdist` (ratio, 0,6 título + 0,4 artista, igual que `_elegir`) | 3.14.7 · 1-dic-2026 · MIT | 197/200 (97/100) | **0,38 s** (≈ 110 × menos) | mismo acuerdo, mismo criterio: **adoptar** para el índice local |
+| `rapidfuzz` `token_set_ratio` sobre «artista título» | idem | 190/200 (96/100) | 1,1 s | peor: ignora el orden |
+| `rapidfuzz` `WRatio` sobre «artista título» | idem | 167/200 (67/100) | 3,0 s | **descartar** (se pasa de permisivo) |
+| `recordlinkage` Jaro-Winkler, índice completo | 0.16 · **jul-2023** · BSD-3 | 195/200 (95/100) | 12,8 s | proyecto sin versión nueva en 3,4 años; descartar |
+| `model2vec` potion-base-8M, coseno sobre «artista título» | 0.12.1 · dic-2026 · MIT; modelo de Hugging Face (alcanzable desde aquí) | 192/200 (92/100) | 0,16 s + 2,3 s de cargar el modelo | bueno sin reglas; sirve como **segunda opinión** para los «no encontrado», no para decidir; sin medir su tasa de falsos positivos |
+| `splink` (Fellegi-Sunter, DuckDB), EM sin supervisión, bloqueo por 3 letras del título y artista exacto, **sin afinar** | 5.0.0 · 28-sep-2026 · MIT; 2,1 MB | 173/200 (77/100) | 1,0 s | su fuerte es enlazar millones de registros sin referencia; aquí hay una referencia y reglas finas (apellido+inicial); descartar, o probar con etiquetas |
+| `dedupe` | 3.0.3 · **ago-2024** · MIT | sin medir | — | requiere entrenar con ejemplos etiquetados; sin versión en 2,3 años; descartar |
+
+**E.1.2 Hilos frente a asíncrono (M3).** 200 peticiones, 50 ms cada una.
+
+| Variante | Tiempo | Peticiones/s |
+|---|---|---|
+| `requests` secuencial | 10,39 s | 19 |
+| `requests` + 4 hilos | 2,69 s | 74 |
+| `requests` + 16 hilos | 0,70 s | 285 |
+| `httpx` 0.29.0 async, 4 / 16 conexiones | 2,71 / 0,71 s | 74 / 281 |
+| `aiohttp` 3.14.5 async, 4 / 16 | 2,59 / 0,69 s | 77 / 289 |
+| **`requests` + 4 hilos + candado que duerme 50 ms (como `http.py`)** | **10,25 s** | **20** |
+| `httpx` async + cubo a 20/s | 10,02 s | 20 |
+
+Conclusión **medida**: con la misma concurrencia, hilos y asíncrono dan lo mismo (±3 %); y en cuanto hay un límite de ritmo por servidor (siempre en nuestro caso: MusicBrainz 1/s, Bandcamp 1/4 s) **el límite manda y la tecnología no importa**. Pasar a `asyncio` no acelera nada por sí mismo. Lo que sí mejora es repartir el límite **entre servidores** (que un candado por servidor no bloquee a los demás), y eso se logra igual con hilos (ya se hace con `hilos_fuentes`).
+
+**E.1.3 Extraer texto (M4).** 30 páginas.
+
+| Extractor | Tiempo | No vacías | Texto mediano | Conservan el título |
+|---|---|---|---|---|
+| `html_a_texto` propio (cuerpo entero) | 0,72 s | 26/30 | 5.075 car. | 26/30 |
+| `trafilatura` 2.4.0 (`favor_recall`) | 0,78 s | 26/30 | 2.846 | 21/30 |
+| `trafilatura` por defecto | 1,06 s | 26/30 | 1.756 | 19/30 |
+| `readability-lxml` 0.9 | 0,88 s | 17/30 | 427 | 8/30 |
+
+Muestra **mala** para juzgar reseñas (casi no hay reseñas); aun así `trafilatura` quita cosas que nuestros lectores necesitan (títulos, tablas) y los lectores del proyecto ya usan **selectores CSS por fuente** (`data/fuentes.yaml`), que son más precisos que un extractor general para páginas conocidas. Queda como opción solo para la **frase de reseñas de fuentes nuevas sin selector** (sin medir con reseñas reales).
+
+### E.2 Arquitectura global: alternativas, por tema
+
+Criterios: **coste 0** · **complejidad** (pasos) · **riesgo** · **ganancia** (medida = M# de E.1; estimada = razonada; sin medir) · **decisión**. Versiones: PyPI, 12-dic-2026.
+
+#### E.2.1 Orquestación, planificación y CI
+
+| Alternativa | Dato verificado | Coste 0 y compatibilidad | Ganancia | Decisión |
+|---|---|---|---|---|
+| **GitHub Actions + `needs:` + autorrelanzado** (A.4.6, A5) | Ya en uso; límite de 6 h por trabajo y cron sin hora garantizada (medido en A.0-4) | sí | resuelve el reloj y la reanudación | **adoptar** (A5; ya decidido) |
+| **Prefect** 3.9.8 (10-dic-2026, Apache-2.0, Python ≥ 3.11, rueda 6,9 MB) | Reintentos, caché de tareas, interfaz; la nube gratuita es un servicio externo con cuenta | sí, solo ejecutado en local; **la interfaz y el estado persistente piden servidor** | No resuelve que el ejecutor de Actions sea efímero. Sin medir | descartar (igual que A.4.6) |
+| **Dagster** 1.13.33 (10-dic-2026, Apache-2.0, ≥ 3.11, 2 MB + dependencias) | Activos con versión y «backfills»; ver su servidor `dagster-webserver` | sí en local | Ideal para bronce/plata/oro, pero mismo problema del ejecutor efímero | descartar ahora; **revisar si se sale de Actions** |
+| **Kestra** | Orquestador en Java con servidor propio; en PyPI `kestra` 2.1.0 es solo el cliente (12 KB). Detalles del servidor: **sin verificar** | requiere servidor | — | descartar |
+| **dlt** 1.33.0 (2-dic-2026, Apache-2.0, ≥ 3.10, 1,6 MB) | Carga incremental con estado (`dlt.sources.incremental`), esquema inferido y versionado, destinos DuckDB/Parquet/filesystem | sí | Daría estado incremental y esquema «de serie» a los lectores REST; pero el estado se guarda en su propia carpeta/destino y habría que persistirla (misma pregunta que hoy). Sin medir | **probar en una sola fuente** (E10); no migrar el pipeline |
+| **Snakemake** 9.27.2 (15-nov-2026, MIT, ≥ 3.11) | Grafo de ficheros, reproceso parcial; admite disparadores por contenido | sí | Duplica A11 (versión de esquema) con otra herramienta | descartar |
+| **DVC** 3.67.1 (31-mar-2026, Apache-2.0) | Datos versionados fuera de git con almacén remoto; necesita un remoto (S3, etc.) | **no** sin un almacén gratuito aparte; GitHub Releases no es un remoto DVC | — | descartar: las Releases (A.4.5) cubren el caso sin dependencia |
+| **Make / just** | Orden de comandos; `just` se instala aparte (sin verificar versión) | sí | Ya hay `pipeline.py` | descartar |
+| `actionlint` (paquete `actionlint-py` 1.7.12.25, sep-2026) | Análisis estático de los YAML | sí | evita fallos como el de `setup-python` + glob (A17) | **adoptar** (A17 ya lo prevé) |
+
+#### E.2.2 Persistencia y caché
+
+| Alternativa | Dato verificado | Coste 0 | Ganancia | Decisión |
+|---|---|:-:|---|---|
+| JSON en git `datos` para datos finales (A.4.4) | 346 MB; `json` 0,40 s, `orjson` 0,21 s (M7) | sí | suficiente | **mantener**; `orjson` 3.13.0 (MPL-2.0 AND Apache-2.0/MIT, 133 KB) es un cambio de 1 línea con ≈ 2 × en lectura: ganancia de ~0,2 s por fichero (**no justifica una dependencia** por sí sola; sí si `validar`/`web` leen muchos) |
+| Parquet + DuckDB 2.0.1 como derivado | 7,3 × menos que JSON (A.4.4), lectura 1,0–1,2 s (M7) | sí (21 MB de rueda) | análisis; no tamaño | **probar** solo para `validar` (A13) |
+| SQLite por servicio para la caché HTTP | `requests-cache` 1.3.3 (3-jul-2026, BSD-2, 69 KB) guarda en SQLite y respeta `Cache-Control`/ETag | sí | Sustituye 127.000 ficheros por 6–8 ficheros y guarda la fecha dentro (A2) | **probar** como implementación de A2; ojo: `Navegador` ya tiene robots, candado y bloqueo propios, y `requests-cache` solo aportaría la parte de almacenamiento y validadores. Alternativa: 60 líneas propias sobre `sqlite3` (biblioteca estándar, 0 dependencias). **Preferir la propia**: la librería no sabe de «Bloqueado» ni de caducidad por servicio |
+| `hishel` 2.1.0 (5-dic-2026) | Caché HTTP para `httpx`/`requests`, cumple RFC 9111; **licencia no figura en PyPI** (sin verificar) | sí | Igual que arriba, pero atado a httpx | descartar |
+| Release de GitHub (`gh release upload --clobber`) / caché de Actions (A.4.5) | Ver A.4.5 | sí | decidido en A1/A3 | **adoptar** (ya decidido) |
+| Almacén de Hugging Face (`huggingface-hub` 2.7.0, `datasets` 5.2.0) | Repositorios de datos gratuitos con LFS; **límites de tamaño y términos: sin verificar** | sí, con cuenta y token propio | Alternativa a las Releases (2 GB por fichero) si se queda corto | **no ahora** (otra cuenta externa) |
+| Compresión **Zstandard** (`zstandard` 0.26.0 o `pyzstd` 0.20.1, BSD-3, ≥ 3.11) para las cachés guardadas | `tar.zst` ya previsto en A1 | sí | Parquet+zstd dio 7,3 × (A.4.4); sin medir `zstd` sobre las páginas | **adoptar** en A1 (sin medir ganancia exacta) |
+
+#### E.2.3 Capa HTTP, concurrencia y descargas masivas
+
+| Alternativa | Dato verificado | Coste 0 y compatibilidad | Ganancia | Decisión |
+|---|---|---|---|---|
+| **Caché condicional a mano** en `Navegador` (guardar `ETag`/`Last-Modified` con el registro; reenviar `If-None-Match`/`If-Modified-Since`; 304 = renovar fecha) | **M2: 20/20 URLs de nuestras fuentes RSS dan 304 y 0 KB** | sí; 30 líneas; encaja con A2 (fecha interna) | −100 % de bytes y de análisis en lo no modificado; el tiempo sigue limitado por el ritmo. Wikipedia REST también da ETag (M2b) | **adoptar** (E1) |
+| `requests-cache` 1.3.3 / `hishel` 2.1.0 | M2c | sí | ver E.2.2 | probar solo el almacenamiento; preferir implementación propia |
+| `httpx` 0.29.0 (BSD-3, 71 KB, HTTP/2 opcional) | M3: igual que hilos | sí | HTTP/2 no aporta con un servidor y 1 petición cada 1–4 s; sin medir con servidores reales | **descartar** como cambio de diseño |
+| `aiohttp` 3.14.5 (1,3 MB) | M3: igual que hilos | sí | idem | descartar |
+| **Scrapy** 2.20.0 (6-nov-2026, BSD-3, ≥ 3.11) | `AUTOTHROTTLE`, `HTTPCACHE`, reintentos, `robots.txt`, `DOWNLOAD_DELAY` por dominio | sí; marco entero (Twisted) | Reescribir los 30+ lectores YAML y el candado de `http.py` por un marco que ya hace lo mismo; sin medir | **descartar** (no hay ganancia sobre M3; coste de reescritura alto) |
+| **Crawlee for Python** 1.11.6 (11-dic-2026, Apache-2.0, ≥ 3.10) | Cola de peticiones persistente, reintentos, sesiones; orientado a navegadores y a Apify | sí | Su cola persistente resolvería «reanudable» dentro de una fuente, pero estado propio | descartar; **leer su cola como idea** para E4 |
+| `feedparser` 6.0.14 (30-jul-2026, BSD-2, ≥ 3.10) | Parser RSS/Atom tolerante | sí | Nuestro lector `rss` ya funciona sobre 3+ feeds; `feedparser` da `etag`/`modified` en su API, pero ya se hace a mano | **opcional**: no hay medida que lo pida |
+| `tenacity` 9.2.1 (7-oct-2026, Apache-2.0) / `aiolimiter` 1.3.0 / `pyrate-limiter` 4.6.0 | Reintentos con retroceso / cubo de fichas | sí | `http.py` ya tiene candado y `Retry-After`; falta retroceso exponencial en 5xx (A8) | **adoptar la idea** (retroceso con aleatoriedad); implementarla en `http.py` sin dependencia |
+| **Volcados masivos** (A.4.1) | MusicBrainz JSON 1 GB (`release-group`); Discogs `masters` 609 MB; **Wikidata `latest-all.json.bz2` 104.284.183.510 bytes ≈ 97 GB (medido hoy con HEAD, Last-Modified 8-dic)**; `enwiki-latest-pages-articles.xml.bz2` 26.008.885.529 bytes ≈ 24 GB; ListenBrainz: dos completos al mes y los incrementales (la documentación se contradice sobre la frecuencia, **sin verificar**); Common Crawl: gratis por HTTP en `data.commoncrawl.org` y por índice, **cientos de TB**, sin límites publicados (su guía pide leer desde AWS us-east-1) | sí | Solo MusicBrainz y Discogs caben en una Action; Wikidata y Wikipedia completos **no** (97 y 24 GB) | MusicBrainz **adoptar** (A6); Discogs probar (A20); Wikipedia/Wikidata/Common Crawl **descartar** (tamaño) |
+| Alimentadores por servicio (RSS/Atom de revistas, mapas de sitio, feeds de Bandcamp) | Medido hoy: `pitchfork.com/feed/feed-album-reviews/rss` 200, 21.895 bytes; `consequence.net/feed/` con ETag y Last-Modified; `stereogum.com/feed/` responde 308; **robots.txt y términos de cada uno: sin comprobar** | sí | Reseñas recientes baratas, con 304; pero solo lo reciente | **probar** (E8): añadir feeds a `fuentes.yaml` es solo configuración |
+
+#### E.2.4 Observabilidad, configuración y calidad de datos
+
+| Alternativa | Dato verificado | Coste 0 | Ganancia | Decisión |
+|---|---|:-:|---|---|
+| Métricas propias en JSON (A7) | — | sí | decidido | **adoptar** |
+| `jsonschema` 4.26.0 (ene-2026, MIT, 88 KB) **ya en `requirements-dev.txt`, sin usar** | M6: 13.013 filas en 0,35 s | sí | Esquemas por fichero de salida con versión (A11): un cambio de formato falla en la fase que lo produce, no 3 fases después | **adoptar** (E2) |
+| `pandera` 0.36.0 (10-nov-2026, MIT, 590 KB) | M6: 0,12 s, pero exige pandas (~15 MB más) | sí | Más cómodo para comprobaciones estadísticas (rangos, únicos); duplica `validar.py` | probar solo si se acepta pandas; si no, descartar |
+| `great-expectations` 1.25.0 (12-nov-2026, Apache-2.0, 5,6 MB + muchas dependencias) | Expectativas + informe HTML | sí | Pesado para 15 comprobaciones; `validar.py` ya las cubre | descartar |
+| `pydantic` 2.14.4 (MIT) | Modelos tipados y validación al leer | sí | Frontera tipada por fase; migración larga | descartar ahora |
+| `ruff` 0.17.7 / `uv` 0.13.15 (12-dic-2026, MIT/Apache) | Formateo y análisis; `uv pip compile` genera un bloqueo con sumas de comprobación | sí | Reproducibilidad (hoy versiones fijas a mano + Dependabot): ganancia pequeña | opcional (E9) |
+| Configuración en `data/*.yaml` (hoy) | `data/config.yaml` 25 KB | sí | ya cumple; faltan A21 y las URLs de API en el código | **mantener** y terminar A21 |
+
+### E.3 Por fase (14): alternativas comparadas
+
+La columna «Decisión» usa: **adoptar** (hay medida o decisión previa), **probar** (hay indicio, falta medir), **descartar** (con motivo). Las cifras de A–D se citan sin repetir su medición.
+
+#### E.3.1 `recoger`
+
+| Alternativa | Dato | Ganancia | Decisión |
+|---|---|---|---|
+| Emparejado local con el volcado `release-group` + `rapidfuzz.process.cdist` (en bloques por primera letra para no pasar de la memoria) | M1: 197/200 como `difflib` (la referencia), 0,38 s frente a 42 s en 200 consultas; MB `release-group.tar.xz` ≈ 1 GB (A.4.1) | La fase de 250 min en MusicBrainz → decenas de minutos (estimado, A6); el emparejador es 110 × más rápido en cálculo | **adoptar** (A6 con `rapidfuzz`, no `difflib`) |
+| Segunda opinión con embeddings (`model2vec`) para los 7.027 «no encontrado» | M1: 92/100 en los difíciles, 0,16 s por 200 | Detectar falsos negativos (hipótesis de A.7: ¿cuántos de los 32 % lo son?); **sin medir** sobre los «no encontrado» (no tienen verdad) | **probar** en E3 como informe, no como decisor |
+| `splink` 5.0.0 / `recordlinkage` 0.16 / `dedupe` 3.0.3 | M1: 173 / 195 / sin medir | Peor o igual, más dependencias (2 MB + DuckDB) | **descartar** (`dedupe` y `recordlinkage` sin versión desde 2024 y 2023) |
+| Scrapy 2.20.0 / Crawlee 1.11.6 para leer las ~72 fuentes | M3: sin ganancia con límite por servidor | Reescritura de lectores | **descartar** |
+| `feedparser` 6.0.14 para los lectores `rss` | Ya funciona; M2: ETag en las dos fuentes RSS reales | Marginal | opcional |
+| Caché condicional (ETag) en lecturas de fuentes | M2: 20/20 × 304 | Ahorra ancho de banda y análisis de las 3 semanas releídas (`dias_relectura_incremental: 21`) | **adoptar** (E1) |
+| Escalonar reintentos y radar_deezer en paralelo | A10 y G8 de B | Ya propuestas | ya decidido |
+| Fuente masiva abierta: Discogs `masters` (609 MB), ListenBrainz `fresh-releases` | A.4.1 | Más cobertura, no más velocidad | A20 / mantener |
+
+#### E.3.2 `enriquecer`
+
+| Alternativa | Dato | Ganancia | Decisión |
+|---|---|---|---|
+| Pedir a TheAudioDB solo a quien no tiene etiquetas (B.2) | 1.205 llamadas a 2,2 s = 44 min (§5 bis); 72 % vacías (B.2) | −40 min (estimado) | **adoptar** (ya propuesto en B) |
+| Lotes de ListenBrainz (`/1/popularity/*`) | Ya adoptado | — | mantener |
+| Volcado de MusicBrainz `artist` (2 GB) para etiquetas y enlaces | A.4.1; B.2 | evita llamadas por artista; sin medir descarga + filtro | **probar** (junto con A6) |
+| Última.fm (`pylast` 7.3.0, nov-2026, Apache-2.0): **requiere clave gratuita; condiciones de uso y límite: sin verificar** | Etiquetas sociales útiles para subgéneros | Aporta señal; riesgo de términos | **probar** solo tras leer sus términos; el usuario debe aprobar cualquier clave (regla de secretos) |
+| Cola con prioridades por servidor (cubo de fichas con hilos) | M3 | Reparte el límite entre servidores; la tecnología da igual | **adoptar** la idea con hilos (E4) |
+| `httpx`/asyncio | M3 | 0 | descartar |
+
+#### E.3.3 `criticas` (Wikipedia)
+
+| Alternativa | Dato | Ganancia | Decisión |
+|---|---|---|---|
+| Parser propio de plantillas | Hoy | — | mantener |
+| `mwparserfromhell` 0.7.3 (9-dic-2026, MIT, ≥ 3.11) | Parser de wikitexto de la comunidad de Wikipedia | Más robusto ante plantillas anidadas; sin medir sobre los 1.400 artículos | **probar** con 30 artículos de `criticas_wikipedia.json` |
+| API de varios títulos por llamada (hasta 50, **sin verificar hoy**) | `/w/api.php` bajo `Disallow` en robots (B.3) | 1.400 lecturas → ~30 | **decisión del usuario** (política); no se prueba hoy: Wikipedia ya devolvió 429 a esta IP (M2b) |
+| Volcado de Wikipedia (24 GB) / Wikidata (97 GB) | Medido hoy (HEAD) | No cabe en una Action | **descartar** |
+| Caché condicional | Wikipedia REST da ETag (M2b, 7 páginas) | 304 sin cuerpo | **adoptar** con E1 |
+| Escalonar la caducidad (B.0-4) | — | evita la ola del 18–21 dic | ya propuesto |
+
+#### E.3.4 `busqueda_inversa`
+
+| Alternativa | Dato | Ganancia | Decisión |
+|---|---|---|---|
+| RSS de búsqueda `?s=…&feed=rss2` de WordPress | B.4 (a); `feedparser` | Más estable que la REST; sin medir cobertura | **probar** |
+| `trafilatura` 2.4.0 para extraer la frase de la reseña hallada | M4: pierde el título en 30 % de las páginas y no hay muestra de reseñas | Solo para fuentes sin selector | **probar** con 20 reseñas reales (E7) |
+| Feeds de revistas con ETag (Pitchfork, Consequence: M2/E.2.3) | Medido hoy | Reseñas nuevas sin buscar disco a disco | **probar** (E8) |
+| Common Crawl (índice + WARC) | Gratis, TB; sin límites publicados | «demasiado pesado» (B.4) | **descartar** |
+| Buscadores web | B.4: términos y coste | — | **descartar** (regla de no gastar) |
+
+#### E.3.5 `clasificar` y `clasificar_2`
+
+| Alternativa | Dato | Ganancia | Decisión |
+|---|---|---|---|
+| Regla de palabras + Wikidata (**actual**) | 88 % precisión, 56 % cobertura (A.4.7) | referencia | mantener |
+| Embeddings estáticos `model2vec` (8 M) | M5: 62/97 en primer puesto frente a 95/97 de la regla (no idéntico) | peor | **descartar** como clasificador; **probar** como sugeridor de alias para la taxonomía propuesta |
+| MiniLM / NLI DeBERTa / Essentia + Discogs-EffNet | 48–65 %, 33–57 %, 35–59 % (A.4.7); Essentia en PyPI: `essentia-tensorflow` **AGPL-3.0**, rueda de 167 MB | peor, más pesado | **descartar** (confirmado) |
+| Regresión logística sobre etiquetas con las 11.622 clasificaciones (C) | Sin medir | Posible para los 953 country sin subgénero | **probar** (T-C2) |
+| `clasificar_2` fundida en `mapear` (C) | 16 s y un commit | trivial | ya propuesto |
+| LLM del plan Pro para dudosos | Regla del usuario: solo ese LLM | Calidad; coste de cuota | mantener solo con token (ya) |
+
+#### E.3.6 `mapear`
+
+| Alternativa | Dato | Ganancia | Decisión |
+|---|---|---|---|
+| Wikidata `wbsearchentities` por etiqueta (**actual**) | 163 de 1.267 resueltas (13 %) | referencia | mantener |
+| **SPARQL con `VALUES`** (cientos de etiquetas por consulta) | C; sin medir en esta sesión | De miles de llamadas a decenas | **probar** (T de C; no repetido aquí) |
+| Géneros de MusicBrainz (lista con «subgénero de») y estilos de Discogs `masters` | A20 | Vocabulario ~500 estilos, sin red por etiqueta | **probar** |
+| Embeddings (`model2vec`) para proponer **alias** (no para decidir) | M5 | Reduce trabajo humano de revisión | **probar** (E3b) |
+| `rapidfuzz` sobre la lista curada | 77 % precisión, 27 % respuesta (N0.21) | bajo | descartar |
+
+#### E.3.7 `artistas`
+
+| Alternativa | Dato | Ganancia | Decisión |
+|---|---|---|---|
+| Volcado `artist` de MusicBrainz (≈ 2 GB) | A.4.1; C | Quita ~2,5 h de MusicBrainz de la recarga forzada | **adoptar** (junto con A6; reutiliza la descarga) |
+| `musicbrainzngs` 0.7.1 | **última versión ene-2020** | — | **descartar** (abandonada) |
+| ListenBrainz por lotes | Ya adoptado | — | mantener |
+| Deezer por lotes | No hay endpoint de lotes **verificado**; 0,25 s/petición | — | sin cambio |
+| Wikidata dump / SPARQL de enlaces | 97 GB / SPARQL por lotes | SPARQL sí posible, dump no | **probar** SPARQL; dump descartado |
+| Última.fm (`pylast`) | términos sin verificar | Señal de popularidad | **probar** solo con aprobación |
+
+#### E.3.8 `informe`
+
+| Alternativa | Dato | Decisión |
+|---|---|---|
+| Biblioteca estándar y `difflib` (corregido en D.1) | 4 s; D.1 | **mantener**; cambio a `rapidfuzz` solo si se mide con los 22.268 casos (M8) |
+| Plantillas Jinja2 | D.1: no compensa | descartar |
+| DuckDB (consultas sobre `discos.json`) | M7: 1 s de carga | descartar (los 4 s no lo piden) |
+
+#### E.3.9 `portadas`
+
+| Alternativa | Dato | Ganancia | Decisión |
+|---|---|---|---|
+| Cover Art Archive vía redirección (**actual**; medido hoy: `coverartarchive.org/release-group/…` responde 307 hacia el almacén) | D.2 | — | mantener |
+| WebP/AVIF con Pillow 13.0.0 | D.2: 30–40 % menos (**estimado**) | Menos peso en Pages | **probar** (1 paso) |
+| Caché condicional de la imagen | Las portadas son inmutables por URL; ETag no aporta | — | no hace falta |
+| CDN externo | Incumple «solo GitHub» (D.2) | — | descartar |
+| Modelo de visión para elegir portada | Sin medir; no hay necesidad | — | descartar |
+
+#### E.3.10 `web`
+
+| Alternativa | Dato | Ganancia | Decisión |
+|---|---|---|---|
+| Generador propio (**actual**, 8 s) | D.3 | — | mantener |
+| Jinja2 / Eleventy / Astro | D.3: no compensa con 8 s | — | descartar |
+| Un fichero SQLite/Parquet servido a DuckDB-WASM o `sql.js` | D.3; sin medir | Menos trozos (867); reescribir `app.js` | **descartar ahora** |
+| No escribir lo que no cambia (hash) | D.3 | Menos diferencias en git | **adoptar** (ya propuesto) |
+| `orjson` para volcar JSON | M7: 2 × en lectura | ~0,2 s | opcional |
+
+#### E.3.11 `referencias`
+
+| Alternativa | Dato | Decisión |
+|---|---|---|
+| Lista propia de referencia (Wikipedia/MusicBrainz/ListenBrainz) | D.4 | mantener |
+| ListenBrainz `fresh-releases` como segunda referencia | Medido en A.4.1 (200 con `release_group_mbid`) | **adoptar** si D.4 lo pide |
+| Feeds de revistas (Pitchfork/Consequence) como señal | Medido hoy: Pitchfork 200 (21,9 KB), Consequence con ETag | **probar** |
+| Scrapy/Crawlee | Sin ganancia (M3) | descartar |
+| Servicios que bloquean (AOTY, RYM, AllMusic) | D.4: bloquean | **no usar** |
+
+#### E.3.12 `validar`
+
+| Alternativa | Dato | Ganancia | Decisión |
+|---|---|---|---|
+| `validar.py` propio (1.510 líneas) | D.5 | — | mantener |
+| `jsonschema` 4.26.0 | M6: 0,35 s en 13.013 filas | Un esquema por fichero, versión del esquema, fallo en origen | **adoptar** (E2) |
+| `pandera` 0.36.0 | M6: 0,12 s; añade pandas | cómodo, duplica | probar solo si se acepta pandas |
+| Great Expectations 1.25.0 | 5,6 MB + dependencias | pesado | descartar |
+| Playwright `--shard`, `actionlint` | D.5, A17 | tiempo de pruebas | **adoptar** `actionlint`; shard ya medido en D |
+
+#### E.3.13 `auditoria`
+
+| Alternativa | Dato | Decisión |
+|---|---|---|
+| Matriz requisito→prueba propia | D.6 | mantener |
+| Informe con `pytest --cov` (ya en `requirements-dev.txt`) | `pytest-cov` 7.1.0 | **probar**: unir cobertura de código a la matriz (sin medir) |
+| Great Expectations / Soda | duplican | descartar |
+
+#### E.3.14 Arquitectura de `pipeline` y workflows (global; ver E.2.1–E.2.4)
+
+Resumen: **ninguna herramienta externa de orquestación aporta lo que falta** (el problema es el ejecutor efímero y el estado, no el grafo). Lo que sí aporta valor es: caché condicional (M2), emparejado con `rapidfuzz` sobre volcado (M1), esquemas con `jsonschema` (M6), `actionlint`, y un cubo de fichas por servidor **con hilos** (M3).
+
+### E.4 Veredicto: ¿es la arquitectura (actual + objetivo A.5) moderna, extensible, escalable, configurable y reanudable?
+
+| Propiedad | Actual | Objetivo A.5 | Lo que falta |
+|---|---|---|---|
+| **Moderna** | Parcial. Piezas actuales (Python 3.12, versiones fijas, Dependabot, pruebas en paralelo, Pages) son estándar; pero HTTP sin caché condicional ni retroceso, JSON sin esquema declarado y estado entre ejecuciones en git | Sí en lo grueso (volcados, bronce/plata/oro, Releases, métricas) | Caché condicional (E1), esquemas por fichero (E2), `actionlint` (A17). **No** hace falta migrar a asyncio, Scrapy, un orquestador ni DuckDB (medido o razonado arriba) |
+| **Extensible** | Sí para fuentes: 72 lectores declarados en `data/fuentes.yaml` (`texto`, `rss`, `sonda`, radares). No para fases: `FASES` es una lista en código, cada fase conoce ficheros concretos | Mejora con A11 (leer/interpretar) | Un **contrato de fase** (entradas, salidas, versión de esquema) para añadir una fase sin tocar `pipeline.py`; sin él, cada fase nueva repite el patrón de estado |
+| **Escalable** | Hasta 13.013 discos y 72 fuentes sí; el límite es por servidor (M3), no de CPU. `candidatos.json` a 99,85 % del aviso de 50 MiB; 127.000 ficheros en git (A1) | Sí con volcados y trozos mensuales (A6, A12) | Una **segunda medida de escala**: simular 5 × los discos (3 años de ventana) y ver tiempo y tamaño de cada fase (sin medir). El emparejado a 14.791 candidatos ya es lineal y rápido (M1) |
+| **Configurable** | Casi: `data/*.yaml`, hilos, intervalos, ventana. Quedan constantes y URLs de API en el código (A21 parcial) | Igual | Terminar A21; prueba que busque URLs en el código |
+| **Reanudable** | A3, A4 hechos y probados con TERM, pero **sin carga real** (N9.84); `recoger` y MusicBrainz sin punto de control interno hasta que se registre su vaciador | Sí con A3 completo, estado `en_curso`, Releases | (1) Punto de control dentro de `recoger`; (2) la caché condicional hace que reintentar una lectura cueste 0 KB; (3) idempotencia **probada** fase a fase con una prueba «cortar en cada punto y reanudar» (hoy solo TERM a mitad de fase) |
+
+Conclusión honesta: **la arquitectura objetivo A.5 es la adecuada para este tamaño**; lo que añade esta sección no la cambia en lo grueso: afina la capa HTTP (validadores condicionales), fija el motor de emparejado (`rapidfuzz` en bloques) y añade contratos de datos. Tres alternativas que parecían «modernas» salen **peor o igual en la medida** (asyncio/httpx, `splink`/embeddings para decidir, `trafilatura` para sustituir selectores) y se descartan con cifras.
+
+### E.5 Tareas propuestas
+
+Pasos = un cambio con pruebas. Las identifica la sesión que apunte `data/tareas.yaml` (no se tocan aquí).
+
+**I. Cambian el diseño objetivo A.5**
+
+| ID | Qué | Por qué (medido) | Cómo se valida | Pasos | Depende de |
+|---|---|---|---|---|---|
+| E2 | **Contratos de datos**: un esquema `jsonschema` por fichero de salida (`candidatos`, `discos`, `artistas`, lecturas) con campo `version_esquema`; cada fase valida lo que escribe y falla en origen. Añadir a A.5 un principio 6: «cada frontera bronce/plata/oro tiene esquema» | `jsonschema` ya está en `requirements-dev.txt` sin uso; M6: 0,35 s para 13.013 filas | Prueba: un campo mal formado detiene la fase que lo escribe; `validar` ya no tiene que descubrirlo; cambiar el esquema sube la versión | 4 | A11 (se hace a la vez) |
+| E4 | **Cubo de fichas por servidor con hilos** (no `asyncio`): sustituye la formulación de A9 («`asyncio` o hilos con semáforo global») por «hilos con límite por host; fases de servidores distintos se solapan». Anotar en A.4.2 que `httpx`/`aiohttp` se midieron y no aportan | M3: hilos = asíncrono (±3 %); con límite por servidor, 20 peticiones/s en ambos | Prueba: dos servidores simulados con ritmos distintos; el total es el del más lento y ninguno baja de su intervalo (`test_http`) | 4 | A8 |
+
+**II. No cambian el diseño (refinan tareas existentes o son independientes)**
+
+| ID | Qué | Por qué | Cómo se valida | Pasos | Depende de |
+|---|---|---|---|---|---|
+| E1 | **Caché condicional en `Navegador`**: guardar `etag`/`last_modified` en el registro HTTP (con la fecha interna de A2), reenviar `If-None-Match`/`If-Modified-Since` cuando caduca la caché, tratar 304 como renovación; contadores «304» en las métricas (A7) | M2: 20/20 fuentes reales → 304 y 0 KB (frente a 2.437 KB); Wikipedia REST también da ETag (M2b) | Prueba con servidor local que devuelve 304; en la siguiente completa, % de 304 en las fuentes con ETag | 3 | A2 |
+| E3 | **Emparejador con `rapidfuzz.process.cdist` en bloques** para el índice local del volcado (en A6) y para «menciones emparejadas» (B.0-3); medir con los 22.268 casos, no 3.000 | M1: 197/200 con 0,38 s frente a 42 s; M8 pobre | Muestra de 500 candidatos: ≥ 98 % de acuerdo con la API (la condición de A6) **y** mismas decisiones que `difflib` en los 22.268 casos reales (la tarea falla si > 0,5 % cambian) | 3 | A6 |
+| E3b | **Informe de falsos negativos** de los 7.027 «no encontrado» con `model2vec` (segunda opinión, solo informe, nunca decide) | M1: 92/100 en los difíciles; la hipótesis de A.7 sigue sin medirse | Un fichero con los pares dudosos y una revisión de 50 por Claude guardada como referencia | 2 | A6 |
+| E5 | **Retroceso exponencial con aleatoriedad** en `http.py` para 5xx y de red (hoy solo 503 de MusicBrainz y 429), sin dependencia nueva | A.1.7-8 y criterio 4 | Pruebas con 500/502/503 simulados | 1 | A8 |
+| E6 | **`zstd` en los ficheros de A1** y medir tamaño y tiempo frente a gzip con la caché real de 349 MB | A.4.4: 7,3 × con zstd en Parquet; sin medir en páginas | Tabla de tamaños y tiempos en el resumen de la carga | 1 | A1 |
+| E7 | **Medir `trafilatura` con 20 reseñas reales** (de `criticas_wikipedia` y de la búsqueda inversa) frente a selectores | M4 inconcluyente por muestra | Resultado guardado en `docs/arquitectura.md`; solo se adopta si recupera ≥ 90 % de las frases | 1 | — |
+| E8 | **Feeds de revistas con ETag** (Pitchfork `feed-album-reviews`, Consequence) en `data/fuentes.yaml`; antes, leer su `robots.txt` y términos (**sin comprobar**) | M2 y comprobación de hoy | Fuente nueva con `activa: true` solo si el rastreo de prueba da ≥ 1 disco nuevo y 0 bloqueos | 2 | E1 |
+| E9 | `uv pip compile` con sumas de comprobación y `ruff` en `Pruebas` (opcional) | Reproducibilidad | `Pruebas` falla si cambia una versión sin actualizar el bloqueo | 2 | — |
+| E10 | **Prueba de `dlt` 1.33.0 en una sola fuente** (p. ej. `radar_deezer`, 78 % de las páginas, G8 de B): medir si su estado incremental evita releer y dónde guarda su estado | Idea de ingesta incremental estándar; sin medir | Misma salida que el lector actual y menos peticiones en la 2.ª pasada | 3 | A1 |
+| E11 | **Prueba «cortar en cada punto»**: para cada fase, matar el proceso en 3 puntos y comprobar que la reanudación da el mismo resultado | E.4 «reanudable»: solo se probó TERM a mitad de fase | Prueba parametrizada sobre datos de ejemplo | 4 | A3 |
+| E12 | **Medida de escala**: ejecutar `recoger`/`clasificar`/`web` con 5 × los discos (datos sintéticos) y registrar tiempo y memoria | E.4 «escalable»: sin medir | Tabla en el resumen de métricas; aviso si una fase crece más que lineal | 2 | A7 |
+| E13 | Corregir D.1 («`util.similitud` usa rapidfuzz») — **hecho en esta sección** | `util.py:73` usa `difflib` | — | 0 | — |
+
+### E.6 Lo que queda sin verificar
+
+- Estrellas, issues y actividad de los repositorios de GitHub (API no disponible en la sesión): solo hay fechas de versión de PyPI.
+- Compatibilidad real con Python 3.12 de las Actions (probado en 3.13); `requires_python` de todas las candidatas admite 3.12.
+- Límites de Hugging Face, Last.fm (`pylast`), términos de Discogs/ListenBrainz, `robots.txt` de Pitchfork y Consequence, y límites actuales de Actions (A.1.6 sigue «sin verificar hoy»; la página de uso de GitHub solo confirma que es gratis en repositorios públicos).
+- M1 usa como «verdad» al propio emparejador; falta una muestra de 100 pares revisados a mano (E3).
+- M4: no hay reseñas en la muestra de 30 páginas; M5 compara dos medidas distintas (primer puesto frente a «alguno esperado»).
+- Wikipedia (429) y Common Crawl (índice) no se midieron con carga: sin medir su caché condicional ni su acceso real.
+- Tiempo y memoria del volcado `release-group` completo (~2 millones de registros, extrapolado) con `rapidfuzz`: M1 midió 3 millones de comparaciones en 0,38 s (≈ 8 millones/s); sin bloqueo, 22.000 consultas × 2 millones serían ≈ 90 min, por eso E3 exige **bloques** (primera palabra del artista o del título) y medir. Sin medir.
+
+<!-- fin N9.81-E -->
