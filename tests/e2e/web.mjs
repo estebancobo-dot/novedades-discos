@@ -2321,6 +2321,18 @@ for (const esquema of ['light', 'dark']) {
   comprobar(r.pequenos.length === 0, `N9.34: controles táctiles de la página del artista ≥ 24 px (menores: ${r.pequenos.join(', ') || 'ninguno'})`, 'X78');
   await ctx.close();
 }
+// X79 (N9.18): la tabla de lanzamientos en móvil: ninguna columna queda estrecha y las palabras no se parten letra a letra
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p, '');
+  await p.evaluate(() => { VISTA = 'tabla'; estado.tandas = 1; actualizar(); }); await p.waitForTimeout(800);
+  const r = await p.evaluate(() => { const ths = [...document.querySelectorAll('.tabla-discos th')].map(x => [x.textContent.trim(), Math.round(x.getBoundingClientRect().width)]);
+    const tds = [...document.querySelectorAll('.tabla-discos tbody tr:nth-child(-n+10) td')];
+    const altas = tds.filter(x => x.getBoundingClientRect().height > 70).length;
+    return { ths, altas, filas: document.querySelectorAll('.tabla-discos tbody tr').length, desborda: document.documentElement.scrollWidth - innerWidth }; });
+  comprobar(r.filas > 0 && r.ths.every(([, w]) => w >= 44) && r.altas === 0 && r.desborda <= 0, `N9.18: tabla en móvil, anchos de columna ${JSON.stringify(r.ths)}, ${r.altas} celdas altas (>70 px), sin desborde de página (${r.desborda})`, 'X79');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta
