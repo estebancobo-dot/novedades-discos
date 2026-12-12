@@ -3,8 +3,8 @@
 #   nombre        → función de scraper/validar.py (sobre los datos, la configuración o el repositorio)
 #   web:NOMBRE    → comprobación de la prueba en navegador (tests/e2e/web.mjs) con ese nombre
 #   []            → todavía sin comprobación automática: sale como "sin comprobar", nunca como hecho
-# Origen del texto: docs/requisitos.md (R1–R40, M1–M11) y docs/requisitos-web.md (A–K, P).
-# Fases de la web (docs/requisitos-web.md, "Plan, en orden"). Una fase se publica en main SOLO si todos sus
+# Origen del texto: docs/requisitos.md (R1–R40, M1–M11) y docs/requisitos.md (A–K, P).
+# Fases de la web (docs/requisitos.md, "Plan, en orden"). Una fase se publica en main SOLO si todos sus
 # requisitos cumplen: python -m scraper.validar --fase W2 (sale con error si alguno no cumple). Lo valora la
 # validación automática, no el usuario (pedido por el usuario el 29-nov-2026).
 fases:
@@ -17,15 +17,15 @@ fases:
   W7: [D2, D3, E4, C9, F6, F8, J4, J5, J6]          # C20 fuera (usuario, 29-nov): sin datos gratuitos fiables
   # usabilidad y velocidad (revisión del 29-nov) y requisitos que no tenían fase
   W8: [U1, U2, U3, U4, U5, U6, U7, U8, U9, U10, R39, B6, E5, E10, I5, I6, E11, E12]
-  W9: [X1, X2, X3, X4, X5, X6, X7, X8, X9]          # navegación y usabilidad (docs/ux-navegacion.md, 4-dic)
+  W9: [X1, X2, X3, X4, X5, X6, X7, X8, X9]          # navegación y usabilidad (docs/web.md, 4-dic)
   W10: [X10, X11, X12, X13, X14, R42, C21]          # móvil Android y discos conocidos primero (peticiones del 4-dic)
   W11: [X15, X16, X17, X18, X19]
   W12: [X20, P7, X21, X22, X23, X24, X25, X26, X27, X28, X29, X30, X31, X32, X34, X35, X38, X39, X40, X41, X42, X43, X44, X45, X46, X47, X48, X49, X51, X52, X53, X54, X55, X56, X37, X57]      # quejas del 5-dic y 6-dic: idioma, portadas, «Limpiar», ficha rápida
-  W13: [X58, X59, X60, X61, X62, X63, X64, X65, X66, X67]      # análisis UX N9 (docs/analisis-ux.md, 12-dic): los huecos de cada pantalla, uno a uno
-  W14: [X68, X69, X70, X71, X72, X73, X74, X75, X76, X77, X78, X79, X80, X81, X82, X84, X85, X86, X87]      # ficha de disco al 100 % (N9.25–N9.32, docs/analisis-ux-decisiones.md §E)
-  W15: [X88, X89, X90, X91, X92, X93, X94, X95]      # listado principal completo (N9.47, N9.50–N9.61, docs/analisis-ux-listado.md)
-  W17: [X100, X101, X102, X103, X104]      # rendimiento de carga (N9.73, N9.75, docs/analisis-rendimiento.md)
-  W16: [X96, X97, X98, X99]      # ficha del álbum completa (N9.63–N9.69, docs/analisis-ux-ficha.md)
+  W13: [X58, X59, X60, X61, X62, X63, X64, X65, X66, X67]      # análisis UX N9 (docs/web.md, 12-dic): los huecos de cada pantalla, uno a uno
+  W14: [X68, X69, X70, X71, X72, X73, X74, X75, X76, X77, X78, X79, X80, X81, X82, X84, X85, X86, X87]      # ficha de disco al 100 % (N9.25–N9.32, docs/web.md §E)
+  W15: [X88, X89, X90, X91, X92, X93, X94, X95]      # listado principal completo (N9.47, N9.50–N9.61, docs/web.md)
+  W17: [X100, X101, X102, X103, X104]      # rendimiento de carga (N9.73, N9.75, docs/web.md)
+  W16: [X96, X97, X98, X99]      # ficha del álbum completa (N9.63–N9.69, docs/web.md)
 requisitos:
 - id: R1
   texto: Web de novedades de country/americana/folk y hard rock/AOR
@@ -352,473 +352,473 @@ requisitos:
   - estudio_repetible
 - id: A1
   texto: Abrir en "Esta semana" (de viernes a jueves) con discos ya publicados
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:A1
 - id: A2
   texto: 'Secciones: Esta semana · Destacados (mejor nota / más reseñas) · Recientes · Próximos'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:A2
 - id: A3
   texto: Cada sección con "ver todo ›"
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:A3
 - id: A4
   texto: Próximos lanzamientos aparte, en lista compacta por fecha (sin cuadros grandes)
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:A4
 - id: A5
   texto: 'Sin cuadros de colores con el nombre: si no hay portada, un marcador neutro discreto'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:A5
 - id: A6
   texto: 'Cabecera limpia: nombre, buscar, menú; la fila de meses dentro de Filtros'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:A6
 - id: A7
   texto: '"Semana del 27 de noviembre · 137 discos" visible'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:A7
 - id: A8
   texto: 'Identidad propia: nombre, logo y estilo que no recuerden a la web de conciertos'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:A8
 - id: A9
   texto: '"Mejores notas recientes": lista corta con nota, artista y medio'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:A9
 - id: A10
   texto: '"Discos a seguir": portada + una frase de una reseña con su nota y medio'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:A10
 - id: A11
   texto: Sin publicidad ni rastreo
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - sin_rastreo
 - id: B1
   texto: Portada real, cuadrada, protagonista
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:B1
 - id: B2
   texto: Título del disco (letra con remate) y artista debajo, sin repetir el nombre
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:B2
 - id: B3
   texto: Fecha · estilo en una línea
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:B3
 - id: B4
   texto: 'Nota visible tipo Metacritic: cuadro de color (verde ≥ 8, amarillo 6–7,9, rojo < 6) + nº de reseñas'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:B4
 - id: B5
   texto: Indicador de interés (nº de reseñas/fuentes) en puntos, como la popularidad de NMT
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:B5
 - id: B6
   texto: Marca de tipo cuando no es estudio (Directo, Recopilatorio)
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:B6
 - id: B7
   texto: Guardar con un toque
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:mi_lista
 - id: C1
   texto: 'Página propia que se puede compartir (hoy es una ventana con #id)'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - paginas_de_disco
   - web:C1
 - id: C2
   texto: 'Migas: Artista / Disco'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:C2
 - id: C3
   texto: 'Cabecera: portada + título grande + "de Artista" enlazado + tipo · fecha · sello'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:C3
 - id: C4
   texto: Nota media grande + "según N reseñas"
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:C4
 - id: C5
   texto: '"Qué dice la crítica": medio, nota, fecha, primera frase, "leer reseña"'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:C5
 - id: C6
   texto: 'Acciones: Escuchar luego · Escuchado · Favorito'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:C6
 - id: C7
   texto: Géneros y estilos como etiquetas que filtran
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:C7
 - id: C8
   texto: Escuchar en Qobuz, TIDAL, Apple Music, Spotify, Deezer, Bandcamp, YouTube
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:escuchar
 - id: C9
   texto: Comprar en Bandcamp / Qobuz
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:C9
 - id: C10
   texto: Lista de canciones con duración
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:C10
 - id: C11
   texto: '"Más de este artista" con portadas'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:C11
 - id: C12
   texto: Parecidos
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:parecidos
 - id: C13
   texto: En qué listas de fin de año aparece
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:C13
 - id: C14
   texto: Dónde lo vimos (fuentes) y enlace a MusicBrainz
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:fuentes
 - id: C15
   texto: 'Nota con palabra: "Muy favorable / Favorable / Dividida / Desfavorable" + "según N reseñas"'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:C15
 - id: C16
   texto: Barra de reseñas positivas / mixtas / negativas con su número
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:C16
 - id: C17
   texto: 'Filtrar las reseñas: todas, positivas, mixtas, negativas'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:C17
 - id: C18
   texto: 'Cada reseña como tarjeta: fecha, nota en cuadro de color, medio, frase, "reseña completa ↗"'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:C18
 - id: C19
   texto: Resumen del disco en 1–2 frases
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - resumen_corto
   - web:C19
 - id: C20
   texto: Estados de ánimo y temas
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:C20
   descartado: 'El usuario lo saca de W7 (29-nov): solo el 1,4 % de los discos trae etiquetas de ánimo en las fuentes gratuitas'
 - id: D1
   texto: Página del artista con sus discos
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:D1
 - id: D2
   texto: Origen ("de Nashville, EE. UU.")
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:D2
 - id: D3
   texto: 'Discografía: álbumes, EP, directos'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:D3
 - id: D4
   texto: Seguir al artista → sus novedades arriba en la portada
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:D4
 - id: E1
   texto: 'Periodo: esta semana · 30 días · año a un toque; 90 días y este mes en Filtros → Fechas (4-dic, Q064: menos cosas arriba)'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:E1
 - id: E2
   texto: Familia (chips) y subgénero dentro
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:filtros
 - id: E3
   texto: 'Orden: más nuevos · mejor nota · más reseñados'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:orden
 - id: E4
   texto: País del artista
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:E4
 - id: E5
   texto: '"Solo mis artistas"'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:E5
 - id: E6
   texto: Contador de resultados y "cargar más"
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:filtros
 - id: E7
   texto: Búsqueda por artista, disco o sello
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:busqueda
 - id: E8
   texto: Vista de galería y de lista compacta
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:vistas
 - id: E9
   texto: Tabla de todos los lanzamientos, ordenable por artista, disco, sello, género y nota
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:E9
 - id: E10
   texto: Agrupar por día con una línea de tiempo para saltar de fecha
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:E10
 - id: F1
   texto: 'Lo mejor del año: lista numerada con portada, nota, nº de reseñas'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:F1
 - id: F2
   texto: Por familia
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:mejores
 - id: F3
   texto: Lo mejor del mes y de la semana
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:F3
 - id: F4
   texto: Listas de fin de año de la prensa (2019–2025)
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - listas_anuales
   - web:X28
 - id: F5
   texto: Orden ponderado por nº de reseñas (que un disco con 1 reseña no gane)
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - ranking_ponderado
 - id: F6
   texto: Opción "un disco por artista" en los rankings
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:F6
 - id: F7
   texto: '"Imprescindibles" del mes (los de mejor nota con un mínimo de reseñas)'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:F7
 - id: F8
   texto: '"Tal día como hoy": discos que cumplen años'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:F8
 - id: G1
   texto: Escuchar luego
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:mi_lista
 - id: G2
   texto: Escuchados
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:C6
 - id: G3
   texto: Favoritos
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:C6
 - id: G4
   texto: Seguir artistas
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:G4
 - id: G5
   texto: RSS y calendario
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - rss_y_calendarios
 - id: I1
   texto: Títulos con letra con remate; datos con letra sin remate
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:I1
 - id: I2
   texto: Paleta sobria con un color de acento
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:I2
 - id: I3
   texto: 'Jerarquía y espacios: una cosa importante por bloque'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:I3
 - id: I4
   texto: Iconos propios, sin emojis
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:I4
 - id: I5
   texto: 'Escritorio: rejilla de 4–6 columnas; página del disco en dos columnas'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:I5
 - id: I6
   texto: Modo oscuro
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:modo_oscuro
 - id: J1
   texto: Portadas en el 95 % de los publicados (hoy 79 %)
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: datos
   comprobaciones:
   - cobertura_portadas
 - id: J2
   texto: Primera frase de cada reseña
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: datos
   comprobaciones:
   - reseñas_con_frase
 - id: J3
   texto: Lista de canciones
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: datos
   comprobaciones:
   - canciones
 - id: J4
   texto: Origen del artista
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: datos
   comprobaciones:
   - origen_artistas
 - id: J5
   texto: Popularidad
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: datos
   comprobaciones:
   - popularidad_discos
 - id: J6
   texto: Discografía del artista
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: datos
   comprobaciones:
   - discografia_artistas
 - id: K1
   texto: 'Capturas de cada pantalla en móvil y escritorio en cada ejecución; cada fase se publica solo si cumple todos sus requisitos (lo valora la validación, no el usuario)'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: validacion
   comprobaciones:
   - capturas_al_dia
@@ -826,49 +826,49 @@ requisitos:
 - id: K2
   texto: 'Pruebas automáticas de contenido: portada en la primera pantalla, título y artista visibles, nota visible si existe, sin cuadros de
     color'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: validacion
   comprobaciones:
   - web:contenido
 - id: K3
   texto: Comparación lado a lado con NMT en las mismas pantallas
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: validacion
   comprobaciones:
   - estudio_repetible
 - id: K4
   texto: Accesibilidad WCAG 2.1 AA
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: validacion
   comprobaciones:
   - web:accesibilidad
 - id: K5
   texto: Rendimiento móvil ≥ 90
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: validacion
   comprobaciones:
   - rendimiento_movil
 - id: P1
   texto: Cargar un año entero (p. ej. 2025) cambiando solo la configuración
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: procesos
   comprobaciones:
   - anios_por_plantilla
 - id: P2
   texto: Recogida semanal automática
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: procesos
   comprobaciones:
   - action_semanal
 - id: P3
   texto: Auditoría "¿perdemos discos?" cada semana
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: procesos
   comprobaciones:
   - descubrimiento_referencias
 - id: P4
   texto: Validación automática del procesamiento
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: procesos
   comprobaciones:
   - validacion_automatica
@@ -876,51 +876,51 @@ requisitos:
   - descartes_revisados_sin_publicar
 - id: P5
   texto: Estudio del estado del arte repetible
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: procesos
   comprobaciones:
   - estudio_repetible
 - id: P7
   texto: Cada disco con sus pruebas por fuente (quién lo anunció, cuándo, con qué fecha) y una confianza
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: procesos
   comprobaciones:
   - pruebas_por_fuente
 - id: P6
   texto: Webs que bloquean (AOTY, RYM, AllMusic)
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: procesos
   comprobaciones:
   - bloqueos_respetados
 - id: L1
   texto: Web en español e inglés, con selector ES / EN en la cabecera
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:L1
 - id: L2
   texto: Idioma inicial el del móvil; se recuerda la elección; enlace con ?lang=en
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:L2
 - id: L3
   texto: Textos en archivos por idioma (site/i18n/es.json, en.json)
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - idiomas_completos
   - web:L3
 - id: L4
   texto: Familias y grupos con nombre en los dos idiomas; fechas y números según el idioma
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - taxonomia_traducida
   - web:L4
 - id: L5
   texto: Todos los textos existen en los dos idiomas y no queda texto sin traducir
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - idiomas_completos
@@ -928,134 +928,134 @@ requisitos:
   - web:L5
 - id: L6
   texto: 'Nombre propio: Cara A (Side A) y logo de etiqueta de disco'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:L6
 - id: U1
   texto: 'El botón «atrás» del móvil cierra la ficha (no sale de la web)'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:U1
 - id: U2
   texto: 'Filtros activos a la vista, como etiquetas con × encima de los resultados'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:U2
 - id: U3
   texto: 'Filtro de nota mínima y «solo con reseñas»'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:U3
 - id: U4
   texto: 'Buscador de subgéneros dentro del panel de filtros'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:U4
 - id: U5
   texto: 'Reseñas largas plegadas: las 6 primeras y «ver todas»'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:U5
 - id: U6
   texto: 'Carga ligera: índice de datos por partes y la portada sin pintar cientos de tarjetas de golpe'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:U6
 - id: U7
   texto: 'El reproductor de Deezer se carga solo al pulsar «Escuchar»'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:U7
 - id: U8
   texto: 'Pasar al disco anterior o siguiente desde la ficha'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:U8
 - id: U9
   texto: 'Buscador con sugerencias de artistas y discos'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:U9
 - id: U10
   texto: 'Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - rendimiento_movil
   - web:U10
 - id: E11
   texto: 'Todos los años y meses con discos en los filtros, agrupados por año y con su número de discos'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:E11
 - id: E12
   texto: 'Filtros rápidos de fecha: 5 a la vista (recientes, esta semana, 30 días, este año, todas) y todos en Filtros → Fechas; «Próximos» es su sección (4-dic, Q064)'
-  origen: docs/requisitos-web.md
+  origen: docs/requisitos.md
   capa: web
   comprobaciones:
   - web:E12
 - id: X1
   texto: 'Barra de secciones (Novedades, Lo mejor, Próximos, Mi música) siempre visible en móvil, con la activa marcada'
-  origen: docs/ux-navegacion.md
+  origen: docs/web.md
   capa: web
   comprobaciones:
   - web:X1
 - id: X2
   texto: 'El contenido empieza pronto: a ≤ 30 % del alto de pantalla (el primer disco a ≤ 40 %) y sin controles de orden ni de vista encima'
-  origen: docs/ux-navegacion.md
+  origen: docs/web.md
   capa: web
   comprobaciones:
   - web:X2
 - id: X3
   texto: 'Ninguna sección dentro de un desplegable: Lo mejor, Próximos y Mi música se abren desde la barra'
-  origen: docs/ux-navegacion.md
+  origen: docs/web.md
   capa: web
   comprobaciones:
   - web:X3
 - id: X4
   texto: 'Artista y disco son páginas: barra superior con «←» y título, sin controles de lista'
-  origen: docs/ux-navegacion.md
+  origen: docs/web.md
   capa: web
   comprobaciones:
   - web:X4
 - id: X5
   texto: 'Filtros ordenados por uso (empiezan por Ordenar) y meses plegados'
-  origen: docs/ux-navegacion.md
+  origen: docs/web.md
   capa: web
   comprobaciones:
   - web:X5
 - id: X6
   texto: '«Atrás» vuelve a la pantalla anterior paso a paso (sección → artista → disco)'
-  origen: docs/ux-navegacion.md
+  origen: docs/web.md
   capa: web
   comprobaciones:
   - web:X6
 - id: X7
   texto: 'Objetivos táctiles de la barra y la cabecera de al menos 44 × 44 px'
-  origen: docs/ux-navegacion.md
+  origen: docs/web.md
   capa: web
   comprobaciones:
   - web:X7
 - id: X8
   texto: 'Cada sección y página con dirección y título propios'
-  origen: docs/ux-navegacion.md
+  origen: docs/web.md
   capa: web
   comprobaciones:
   - web:X8
 - id: X9
   texto: 'Tareas típicas en ≤ 3 toques (6 tareas automatizadas)'
-  origen: docs/ux-navegacion.md
+  origen: docs/web.md
   capa: web
   comprobaciones:
   - web:X9
@@ -1086,7 +1086,7 @@ requisitos:
   comprobaciones:
   - resenas_discos_conocidos
 - id: R46
-  texto: 'Decisiones de géneros y subgéneros explicadas (de dónde sale cada familia y cada regla) en docs/taxonomia.md'
+  texto: 'Decisiones de géneros y subgéneros explicadas (de dónde sale cada familia y cada regla) en docs/fuentes-y-generos.md'
   origen: data/peticiones.yaml (Q070, Q027)
   capa: datos
   comprobaciones:
@@ -1447,103 +1447,103 @@ requisitos:
   - web:X57
 - id: X58
   texto: 'Los títulos de las tarjetas y del ranking se leen enteros hasta en 2 líneas (no se cortan en una) y todas las tarjetas de una fila tienen la misma altura'
-  origen: data/tareas.yaml (N9.2), docs/analisis-ux.md
+  origen: data/tareas.yaml (N9.2), docs/web.md
   capa: web
   comprobaciones:
   - web:X58
 - id: X63
   texto: 'Ningún control visible mide menos de 24 px (WCAG 2.5.8; los enlaces dentro de un texto están exentos) y «Ver todo» y las casillas tienen zona de toque de 44 px'
-  origen: data/tareas.yaml (N9.7), docs/analisis-ux.md
+  origen: data/tareas.yaml (N9.7), docs/web.md
   capa: web
   comprobaciones:
   - web:X63
 - id: X59
   texto: 'En móvil las pestañas de familia avisan con un degradado de que hay más, «Géneros» se alcanza deslizando y la pestaña activa siempre se ve'
-  origen: data/tareas.yaml (N9.3), docs/analisis-ux.md
+  origen: data/tareas.yaml (N9.3), docs/web.md
   capa: web
   comprobaciones:
   - web:X59
 - id: X60
   texto: 'Al buscar no hay fechas rápidas (se busca en todos los años) y una búsqueda sin resultados dice qué se buscó y ofrece un botón que quita los filtros'
-  origen: data/tareas.yaml (N9.4), docs/analisis-ux.md
+  origen: data/tareas.yaml (N9.4), docs/web.md
   capa: web
   comprobaciones:
   - web:X60
 - id: X61
   texto: 'Mi música vacío tiene un botón «Ver novedades» dentro del contenido que lleva a Novedades'
-  origen: data/tareas.yaml (N9.5), docs/analisis-ux.md
+  origen: data/tareas.yaml (N9.5), docs/web.md
   capa: web
   comprobaciones:
   - web:X61
 - id: X62
   texto: 'La ficha de un disco sin reseñas muestra la sección compacta (no un título grande), deja 16 px tras la descripción del subgénero y los botones anterior/siguiente no tienen borde doble'
-  origen: data/tareas.yaml (N9.6), docs/analisis-ux.md
+  origen: data/tareas.yaml (N9.6), docs/web.md
   capa: web
   comprobaciones:
   - web:X62
 - id: X64
   texto: 'En Filtros las fechas están en una sola sección (un título de fechas con «Año y mes» dentro) y «Año y mes» plegado no deja hueco'
-  origen: data/tareas.yaml (N9.8), docs/analisis-ux.md
+  origen: data/tareas.yaml (N9.8), docs/web.md
   capa: web
   comprobaciones:
   - web:X64
 - id: X65
   texto: 'El número de cada día del calendario va sobre fondo opaco con contraste ≥ 4,5 : 1 en claro y oscuro'
-  origen: data/tareas.yaml (N9.9), docs/analisis-ux.md
+  origen: data/tareas.yaml (N9.9), docs/web.md
   capa: web
   comprobaciones:
   - web:X65
 - id: X66
   texto: 'Géneros tiene saltos a cada familia y la barra inferior no marca ningún destino mientras se está en esa pantalla'
-  origen: data/tareas.yaml (N9.10), docs/analisis-ux.md
+  origen: data/tareas.yaml (N9.10), docs/web.md
   capa: web
   comprobaciones:
   - web:X66
 - id: X67
   texto: 'La ficha del artista no repite el mismo disco en dos estadísticas ni repite etiquetas'
-  origen: data/tareas.yaml (N9.11), docs/analisis-ux.md
+  origen: data/tareas.yaml (N9.11), docs/web.md
   capa: web
   comprobaciones:
   - web:X67
 - id: X68
   texto: 'La ficha del disco tiene un bloque de datos etiqueta→valor (tipo, fecha, sello y, si hay canciones, duración) que no desborda y deja los botones de guardar a la vista en la primera pantalla'
-  origen: data/tareas.yaml (N9.25), docs/analisis-ux-decisiones.md §E
+  origen: data/tareas.yaml (N9.25), docs/web.md §E
   capa: web
   comprobaciones:
   - web:X68
 - id: X69
   texto: 'Los botones de escuchar y comprar de la ficha miden al menos 44 px de alto y llevan un monograma de color con la inicial del servicio'
-  origen: data/tareas.yaml (N9.26), docs/analisis-ux-decisiones.md §E
+  origen: data/tareas.yaml (N9.26), docs/web.md §E
   capa: web
   comprobaciones:
   - web:X69
 - id: X70
   texto: 'La ficha del disco tiene un enlace «Avisar de un error» que abre una incidencia de GitHub con el título y el id del disco ya escritos'
-  origen: data/tareas.yaml (N9.27), docs/analisis-ux-decisiones.md §E
+  origen: data/tareas.yaml (N9.27), docs/web.md §E
   capa: web
   comprobaciones:
   - web:X70
 - id: X71
   texto: 'Cada reseña con fecha muestra la antigüedad relativa («hace N d») junto a la fecha completa'
-  origen: data/tareas.yaml (N9.28), docs/analisis-ux-decisiones.md §E
+  origen: data/tareas.yaml (N9.28), docs/web.md §E
   capa: web
   comprobaciones:
   - web:X71
 - id: X72
   texto: 'En la lista de canciones de la ficha se marca como «Más escuchada» solo la canción con más popularidad en Deezer, y ninguna si no hay ese dato'
-  origen: data/tareas.yaml (N9.29), docs/analisis-ux-decisiones.md §E
+  origen: data/tareas.yaml (N9.29), docs/web.md §E
   capa: web
   comprobaciones:
   - web:X72
 - id: X73
   texto: 'La página del artista muestra sus artistas parecidos (solo los que también están en la web) con su fuente, y cada uno se puede abrir'
-  origen: data/tareas.yaml (N9.31), docs/analisis-ux-decisiones.md §E
+  origen: data/tareas.yaml (N9.31), docs/web.md §E
   capa: web
   comprobaciones:
   - web:X73
 - id: X74
   texto: 'Las reseñas que AnyDecentMusic marca como «Print edition only» llevan la etiqueta «solo edición impresa» y esa marca no queda pegada a la frase'
-  origen: data/tareas.yaml (N9.32), docs/analisis-ux-decisiones.md §E
+  origen: data/tareas.yaml (N9.32), docs/web.md §E
   capa: web
   comprobaciones:
   - web:X74
@@ -1561,13 +1561,13 @@ requisitos:
   - web:X76
 - id: X77
   texto: 'La página del artista tiene el botón «Compartir» y el enlace «Avisar de un error» (incidencia de GitHub con el nombre del artista ya escrito)'
-  origen: data/tareas.yaml (N9.33), docs/analisis-ux-decisiones.md §F
+  origen: data/tareas.yaml (N9.33), docs/web.md §F
   capa: web
   comprobaciones:
   - web:X77
 - id: X78
   texto: 'Los botones y enlaces de la página del artista miden al menos 24 × 24 px (WCAG 2.5.8)'
-  origen: data/tareas.yaml (N9.34), docs/analisis-ux-decisiones.md §F
+  origen: data/tareas.yaml (N9.34), docs/web.md §F
   capa: web
   comprobaciones:
   - web:X78
@@ -1579,19 +1579,19 @@ requisitos:
   - web:X79
 - id: X80
   texto: 'La cabecera del artista muestra cuántos seguidores tiene en Deezer cuando hay dato'
-  origen: data/tareas.yaml (N9.35), docs/analisis-ux-decisiones.md §F
+  origen: data/tareas.yaml (N9.35), docs/web.md §F
   capa: web
   comprobaciones:
   - web:X80
 - id: X81
   texto: 'La página del artista tiene un botón que carga el reproductor de Deezer con sus canciones más populares (solo al pulsar)'
-  origen: data/tareas.yaml (N9.36), docs/analisis-ux-decisiones.md §F
+  origen: data/tareas.yaml (N9.36), docs/web.md §F
   capa: web
   comprobaciones:
   - web:X81
 - id: X82
   texto: 'Si el artista tiene más de 12 discos, la discografía tiene un buscador por título que filtra y conserva el foco'
-  origen: data/tareas.yaml (N9.37), docs/analisis-ux-decisiones.md §F
+  origen: data/tareas.yaml (N9.37), docs/web.md §F
   capa: web
   comprobaciones:
   - web:X82
@@ -1693,31 +1693,31 @@ requisitos:
   - web:X99
 - id: X100
   texto: 'La portada no salta al llegar los datos: el desplazamiento de diseño (CLS) de la carga es menor de 0,06 en móvil y de 0,03 en escritorio (antes 0,075 y 0,037)'
-  origen: data/tareas.yaml (N9.73), docs/analisis-rendimiento.md (mensaje 265)
+  origen: data/tareas.yaml (N9.73), docs/web.md (mensaje 265)
   capa: web
   comprobaciones:
   - web:X100
 - id: X101
   texto: 'Abrir una ficha no descarga el año entero antes de pintarla: el archivo del año se pide después de llegar el detalle'
-  origen: data/tareas.yaml (N9.75), docs/analisis-rendimiento.md (mensaje 265)
+  origen: data/tareas.yaml (N9.75), docs/web.md (mensaje 265)
   capa: web
   comprobaciones:
   - web:X101
 - id: X102
   texto: 'La carga de la portada respeta el presupuesto de data/presupuesto_rendimiento.yaml (peso y número de peticiones)'
-  origen: data/tareas.yaml (N9.78), docs/analisis-rendimiento.md (mensaje 265)
+  origen: data/tareas.yaml (N9.78), docs/web.md (mensaje 265)
   capa: web
   comprobaciones:
   - web:X102
 - id: X103
   texto: 'Con conexión lenta (3G o ahorro de datos) abrir una ficha no descarga el año entero y la ficha sale igual'
-  origen: data/tareas.yaml (N9.75), docs/analisis-rendimiento.md (mensaje 272)
+  origen: data/tareas.yaml (N9.75), docs/web.md (mensaje 272)
   capa: web
   comprobaciones:
   - web:X103
 - id: X104
   texto: 'El puesto del año de la ficha viene en el detalle del disco, coincide con el calculado con el año entero y abrir la ficha no pide el archivo del año'
-  origen: data/tareas.yaml (N9.80), docs/analisis-rendimiento.md (mensaje 274)
+  origen: data/tareas.yaml (N9.80), docs/web.md (mensaje 274)
   capa: web
   comprobaciones:
   - web:X104
