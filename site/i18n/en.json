@@ -258,6 +258,8 @@
   "hace.anios": "{n} years ago",
   "ficha.popular": "Most played",
   "ficha.popular_tip": "Based on plays on Deezer",
+  "artista.parecidos": "Similar artists",
+  "artista.parecidos_fuente": "Based on ListenBrainz listening data",
   "ficha.comprar": "Buy",
   "panel.pais": "Artist's country",
   "panel.pais_todos": "All countries",

@@ -258,6 +258,8 @@
   "hace.anios": "hace {n} años",
   "ficha.popular": "Más escuchada",
   "ficha.popular_tip": "Según el número de escuchas en Deezer",
+  "artista.parecidos": "Artistas parecidos",
+  "artista.parecidos_fuente": "Según las escuchas de usuarios de ListenBrainz",
   "ficha.comprar": "Comprar",
   "panel.pais": "País del artista",
   "panel.pais_todos": "Todos los países",

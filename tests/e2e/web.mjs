@@ -2259,6 +2259,20 @@ for (const esquema of ['light', 'dark']) {
   comprobar(r.marcadas === 1 && r.cual === 'B' && r.sinDato === 0, `N9.29: se marca 1 sola canción como «Más escuchada» (${r.cual}) y ninguna si no hay dato de Deezer (${r.sinDato})`, 'X72');
   await ctx.close();
 }
+// X73 (N9.31): artistas parecidos en la ficha del artista (con datos sintéticos: los reales llegan con la próxima carga)
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p, '');
+  const r = await p.evaluate(async () => {
+    const nombre = DATOS.discos[0].artista;
+    ARTISTAS.set(claveArtista(nombre), { nombre, artistas: [], parecidos: [{ k: 'otro-uno', n: 'Otro Uno' }, { k: 'otro-dos', n: 'Otro Dos' }] });
+    irArtista(nombre); await new Promise(r => setTimeout(r, 800));
+    const c = document.querySelector('.a-parecidos');
+    return { n: c ? c.querySelectorAll('button[data-ir-artista]').length : 0, fuente: c ? /ListenBrainz/.test(c.textContent) : false,
+      desborda: document.documentElement.scrollWidth - innerWidth }; });
+  comprobar(r.n === 2 && r.fuente && r.desborda <= 0, `N9.31: la página del artista muestra ${r.n} artistas parecidos con su fuente (ListenBrainz), sin desborde (${r.desborda})`, 'X73');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta

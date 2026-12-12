@@ -190,6 +190,40 @@ def fama_artistas(config: dict, discos: list[dict], nav: Navegador) -> dict:
     return fama
 
 
+def parecidos_artistas(config: dict, discos: list[dict]) -> dict:
+    """N9.31: artistas parecidos de cada artista (ListenBrainz «similar-artists», API gratuita sin clave) →
+    data/parecidos_artistas.json {mbid: {"f": fecha, "p": [{"m": mbid, "n": nombre}]}}. Cada ejecución consulta como mucho
+    `maximo` artistas (los sin dato o con el dato más viejo) y para ante un 429; la siguiente sigue por donde se quedó."""
+    cfg = (config.get("artistas") or {}).get("parecidos") or {}
+    p = ruta(config["rutas"].get("parecidos_artistas", "data/parecidos_artistas.json"))
+    datos = _leer_json(p, {})
+    if not cfg.get("activo", True):
+        return datos
+    hoy = dt.date.today()
+    limite = (hoy - dt.timedelta(days=int(cfg.get("refrescar_dias", 90)))).isoformat()
+    mbids = sorted({m for d in discos for m in (d.get("mbid_artistas") or [])[:1]})
+    pendientes = sorted((m for m in mbids if m not in datos or datos[m].get("f", "") < limite), key=lambda m: datos.get(m, {}).get("f", ""))
+    url = cfg.get("url", "https://labs.api.listenbrainz.org/similar-artists/json")
+    hechos = 0
+    for m in pendientes[:int(cfg.get("maximo", 600))]:
+        req = urllib.request.Request(f"{url}?artist_mbids={m}&algorithm={cfg['algoritmo']}",
+                                     headers={"User-Agent": config["identificacion"]["user_agent_musicbrainz"]})
+        try:
+            r = _abrir_con_reintentos(req)
+        except Exception as e:
+            print(f"  parecidos: sin respuesta ({e})")
+            if "429" in str(e):
+                break
+            continue
+        datos[m] = {"f": hoy.isoformat(), "p": [{"m": x["artist_mbid"], "n": x["name"]} for x in (r or [])[:int(cfg.get("guardar", 12))]
+                                                 if x.get("artist_mbid") and x.get("name")]}
+        hechos += 1
+        time.sleep(float(cfg.get("pausa", 0.6)))
+    guardar_json(p, datos, ensure_ascii=False, indent=0, sort_keys=True)
+    print(f"parecidos: {hechos} artistas consultados ahora · {sum(1 for v in datos.values() if v.get('p'))} con parecidos de {len(mbids)}")
+    return datos
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = argv or []
     config = cargar_config()
@@ -204,6 +238,7 @@ def main(argv: list[str] | None = None) -> int:
     nav = Navegador(config, RAIZ)
     if "--solo-fama" in argv:
         fama_artistas(config, discos, nav)
+        parecidos_artistas(config, discos)
         return 0
     p_cache = ruta(R.get("cache_artistas", "data/cache/artistas.json"))
     cache = _leer_json(p_cache, {})
