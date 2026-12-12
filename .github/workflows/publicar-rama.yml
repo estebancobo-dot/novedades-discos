@@ -48,6 +48,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+          cache-dependency-path: requirements.txt   # sin esto el glob recorre todo el repo (miles de archivos de datos) y falla con «Maximum call stack size exceeded»
       - name: "Unir main en la rama (los datos generados los gana la rama; un conflicto en código para y lo resuelve una sesión)"
         if: steps.previo.outputs.listo == 'si'
         run: |
