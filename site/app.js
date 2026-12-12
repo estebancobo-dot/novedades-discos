@@ -1360,6 +1360,8 @@ function cargarAnios(anios) {
 }
 const cargarCompleto = () => COMPLETO ? Promise.resolve() : cargarAnios(todosLosAnios());
 // lo reciente: este año y los siguientes (próximos); lo que suele hacer falta al empezar a usar la página
+// N9.75: con conexión lenta (3G o menos) o ahorro de datos no se bajan años enteros (722 KB) «por si acaso»: se pide solo lo que lo visible necesita
+const conexionRapida = () => { const c = navigator.connection; return !c || (!c.saveData && !/^(slow-2g|2g|3g)$/.test(c.effectiveType || "")); };
 const cargarRecientes = () => cargarAnios(todosLosAnios().filter(a => a >= HOY.slice(0, 4)));
 // años que necesita lo que se ve (además del índice de inicio)
 function aniosNecesarios() {
@@ -1582,7 +1584,8 @@ async function abrirFicha(id) {
   const d = POR_ID[id]; if (!d) return;
   FICHA_ABIERTA = id;
   await (d._detalle || cargarDetalle(d));          // N3.2: la ficha sale con su detalle; el índice del año (0,5 MB) solo completa «Parecidos» y «Más del artista»
-  const completo = cargarRecientes();              // N9.75: el año se pide DESPUÉS del detalle (antes competía con él y en móvil lento la ficha tardaba más)
+  // N9.75: el año se pide DESPUÉS del detalle y solo con buena conexión; sin él, «Parecidos» y «Más del artista» salen con lo que ya hay en el índice de inicio
+  const completo = conexionRapida() ? cargarRecientes() : Promise.resolve();
   const subs = d.subgeneros.map(s => `<button class="chip" data-filtro-sub="${esc(s)}" title="${esc(t("ficha.ver_sub", { nombre: nombreSub(s) }))}">${esc(nombreSub(s))}</button>`).join(" ");
   const descs = d.subgeneros.filter(s => tx(SUB[s], "descripcion")).map(s => `<p class="sub-desc"><b>${esc(nombreSub(s))}:</b> ${esc(tx(SUB[s], "descripcion"))}</p>`).join("");
   const fuentes = d.fuentes.map(f => `<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nombre)}</a>
@@ -1687,7 +1690,7 @@ async function abrirFicha(id) {
   const ponerPuesto = () => { const n = puestoAnio(d), p = $(".f-puesto", dlg); if (!n || !p || FICHA_ABIERTA !== d.id) return; const a = d.fecha.slice(0, 4);
     p.innerHTML = `<dt>${t("ficha.dato.puesto")}</dt><dd><button class="enlace-filtro" data-puesto-anio="${esc(a)}">${t("ficha.puesto_dd", { n, anio: a })}</button></dd>`; p.hidden = false;
     p.querySelector("button").onclick = () => { estado.anio = a; irSeccion("mejor"); }; };
-  ponerPuesto(); if (!puestoAnio(d)) cargarAnios([d.fecha.slice(0, 4)]).then(ponerPuesto);
+  ponerPuesto(); if (!puestoAnio(d) && conexionRapida()) cargarAnios([d.fecha.slice(0, 4)]).then(ponerPuesto);
   if (d.sello) $("#fichaSello", dlg).onclick = () => filtrarPor("sello", d.sello);
   dlg.querySelectorAll("[data-abrir]").forEach(b => { b.onclick = () => abrirFicha(b.dataset.abrir); });
   dlg.querySelectorAll(".f-cuerpo > h3").forEach(h => h.setAttribute("aria-level", "2"));      // N9.64: «Escuchar», «Canciones»… son secciones del mismo nivel que «Qué dice la crítica»
@@ -1959,7 +1962,7 @@ Promise.all([primerasPortadas.then(() => fetch("data/inicio.json"))
     // el completo se pide en cuanto se usa la página (bajar, tocar, teclado); quien solo mira la portada no lo descarga
     const USO = ["scroll", "pointerdown", "keydown", "touchstart"];
     // N9.75: con conexión lenta o ahorro de datos no se baja el año (722 KB) por tocar la pantalla: se pide cuando lo necesita lo que se hace
-    const conex = navigator.connection, rapida = !conex || (!conex.saveData && !/^(slow-2g|2g|3g)$/.test(conex.effectiveType || ""));
+    const rapida = conexionRapida();
     const alUsar = () => { for (const ev of USO) removeEventListener(ev, alUsar, true); if (rapida) setTimeout(cargarRecientes, 1500); };
     for (const ev of USO) addEventListener(ev, alUsar, { capture: true, passive: true });
     const m = location.hash.match(/disco=([^&]+)/);

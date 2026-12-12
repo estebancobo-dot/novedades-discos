@@ -7,6 +7,9 @@ name: Pruebas
 on:
   push:             # (no en `datos`: cada fase de una carga sube allí y no hay código que probar)
     branches-ignore: [datos]
+    # 13-dic: apuntar un mensaje, una tarea o un texto no cambia código: no se lanzan pruebas (solo se saltan si TODOS los ficheros del envío están aquí;
+    # si el envío lleva también código, corren). `python -m scraper.tareas` y la auditoría se ejecutan en local antes de subir.
+    paths-ignore: ['docs/**', '*.md', 'data/peticiones.yaml', 'data/tareas.yaml']
     # cubre también las ramas con PR; el «pull_request» extra salía en rojo sin ejecutar nada cuando el PR automático se fusiona al instante
   workflow_dispatch:
 

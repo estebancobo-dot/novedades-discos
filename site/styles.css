@@ -934,3 +934,6 @@ small { font-size: 13px; }
 
 /* N9.76: las semanas de más abajo no se miden ni se pintan hasta acercarse (menos trabajo al abrir y al cambiar de filtro) */
 section.semana:nth-of-type(n+3), .bloque:nth-of-type(n+3) { content-visibility: auto; contain-intrinsic-size: auto 700px; }
+
+/* N9.76: reseñas de la 4.ª en adelante y discografía larga: se miden al acercarse (la ficha y el artista pintan menos de golpe) */
+#ficha .resenas > li:nth-child(n+4), .discografia li:nth-child(n+13) { content-visibility: auto; contain-intrinsic-size: auto 120px; }
