@@ -1511,4 +1511,26 @@ Se numeran F1–F9 porque `data/tareas.yaml` es de otra mano; al apuntarlas pasa
 - **Variación entre ejecuciones**: una sola ejecución por celda (el ruido de red puede ser ±10–15 %); los prototipos de la sección 6 deben repetirse al implementar cada tarea.
 - **DOM con miles de tarjetas** (páginas de «Cargar más» llevadas al límite) y consumo de memoria: sin medir.
 
+### (e) Estado de la implementación (N9.94, 13-dic)
+
+Estado de cada tarea: **hecha en código** = escrita, medida en local y con prueba automática (X131–X137, fase W20); **pendiente de comprobar en la web publicada** = falta Pruebas en verde en GitHub y repetir `node tests/e2e/fluidez.cjs site --url <web> --real` + `python -m scraper.verificacion`. Ninguna se da por `hecha` hasta entonces.
+
+| Tarea | Estado | Qué se hizo (archivo) | Medido antes → después (móvil 412 px, CPU ×4, 4G; `tests/e2e/fluidez.cjs`, mediana de 3, portadas simuladas con red de 9 Mbit/s) |
+|---|---|---|---|
+| F1 | hecha en código; pendiente de comprobar en la web publicada | `expandir_portada()` en `scraper/web.py`: `regenerar_previa()` escribe direcciones completas; prueba Python (`test_la_previa_de_index_no_lleva_direcciones_abreviadas`), X131 y `fluidez_previa_invalida_max` (también contra la web publicada con `--url`) | direcciones no válidas en la previa 6 → 0; portadas «imagen rota» a la vista 4 → 0; CLS 0,061 → 0 |
+| F2 | hecha en código | `tests/e2e/fluidez.cjs` (muestreo por fotograma en la página + MutationObserver + LoAF + Event Timing; sin vídeo ni dependencias), presupuesto `fluidez_*` en `data/presupuesto_rendimiento.yaml`, paso en `pruebas.yml`. Falla con el código anterior (6 límites rotos) y pasa con el nuevo | — |
+| F3 | hecha en código (sin `primera.json`, ver abajo) | `<link rel="preload" href="data/inicio.json">` y precarga del idioma en `index.html`; `app.js` ya no espera a las portadas; previa en webp con la misma altura que el listado (línea de estilos y subtítulo de relleno invisible, mismo margen) | salto de la primera tarjeta 38 px → 0; pantalla lista 1.323 → 1.158 ms |
+| F4 | hecha en código | `ponerHTML()`/`anadirHTML()` y la piscina de imágenes (`PISCINA_IMG`) en `app.js`: toda pantalla escrita con `main.innerHTML` reutiliza la `<img>` de cada disco (clave id + portada); al cerrar la ficha no se repinta si no cambió nada | imágenes recreadas al cerrar la ficha 154 → 0, al volver de un artista 151 → 0 |
+| F5 | hecha en código | la portada «base» de la ficha es la `currentSrc` de la tarjeta (misma petición, `decoding="sync"`); la grande entra tras `decode()` | portada de la ficha pintada tras el toque 276 → 169 ms; fotogramas con disco gris 7 → 0 |
+| F6 | hecha en código | cargador con `IntersectionObserver` (banda del 40 % de pantalla, espera de 150 ms, cancela al salir), `data-src`; Deezer en webp 250/350/500 con vuelta a jpg si falla (`portadaFallida`) | scroll rápido: 48 → 23 portadas y 3.088 → 792 KB (−74 %); pintadas a 250 ms 33 → 67 %, a 1 s y 3 s 100 % (con Deezer real y red real: 83 % a 1 s, 100 % a 3 s) |
+| F7 | hecha en código; sin medir en el móvil del usuario | `conTransicion()` (sección, artista y «Atrás») con `document.startViewTransition`, fundido de 140 ms; sin soporte, con «menos movimiento» o bajo automatización se hace al instante (X137 prueba las dos vías) | sin medir (la medida automática no ve el fundido) |
+| F8 | hecha en código | `sw.js` v13: «stale-while-revalidate» para `index.html`, `app.js`, `styles.css`, textos e iconos; `scraper.web` (`_versionar_shell`) escribe `app.js?v=<hash>` y `styles.css?v=<hash>` en `index.html` para no mezclar versiones | la recarga con caché caducada no se pudo simular (sin medir) |
+| F9 | no se hace | tras F6 las portadas visibles se pintan al 100 % a 1 s en la medida estable | — |
+
+Decisiones y límites (honestos):
+- **`primera.json` no se hace**: la previa escrita en el propio HTML ya es la primera pantalla y llega antes que cualquier JSON; un fichero aparte añadiría una petición y duplicaría la lógica de `pintar()`. Se precarga `inicio.json` en `<head>` (medido en N9.91: −14 %).
+- **webp de 500 px en lugar de 350 px** como mayor tamaño del juego de imágenes: pesa 37 KB (el jpg de 350 px pesaba 39 KB) y no baja la nitidez en pantallas 3×; el de 350 px queda como paso intermedio.
+- La medida usa portadas simuladas: es estable, pero un LCP con la red real no sale de ahí (con `--real` en el proxy de la sandbox salió 1,9 s en 4G; el objetivo «LCP ≤ 1 s» queda **sin comprobar** hasta medir la web publicada).
+- El cargador espera 150 ms: tras parar el scroll, las portadas llegan ~0,3 s después (antes llegaban todas, pero tarde y con cola); es el precio de no pedir las que se pasan de largo.
+
 <!-- fin N9.91 -->

@@ -7,3 +7,23 @@ carga_peticiones_max: 24      # medido 13-dic: 16 peticiones
 # se cumplirá cuando la página del artista no pida el índice entero (B2 de docs/web.md: depende del generador); hasta entonces se mide y no se exige.
 artista_kb_max: 1229          # 1,2 MB por la red (comprimido)
 artista_lcp_ms_max: 2500      # LCP «Bueno» de Core Web Vitals
+
+# N9.94 (F2): fluidez de la web por fotogramas (tests/e2e/fluidez.cjs; móvil 412 px, CPU ×4, 4G, portadas simuladas con red de 9 Mbit/s). Los contadores (rotas, destellos,
+# recreadas, saltos) son exactos; los tiempos llevan margen para que no dependan de la máquina. Antes de N9.94 (medido 13-dic): previa rota con 4 portadas «imagen rota» a la vista,
+# 154 imágenes recreadas al cerrar la ficha y 151 al volver de un artista, salto de 38 px de la primera tarjeta, CLS 0,061, scroll rápido: 48 portadas y 3.088 KB (33 % pintadas a 250 ms).
+fluidez_rotas_max: 0                 # portadas rotas a la vista (el icono de «imagen rota»)
+fluidez_destellos_max: 0             # destellos A→B→A (portadas pintadas que desaparecen y vuelven sin scroll)
+fluidez_recreadas_nav_max: 0         # imágenes recreadas al abrir y cerrar la ficha y al volver de un artista
+fluidez_recreadas_carga_max: 2       # imágenes recreadas en la carga (medido 1: un disco que sale en dos secciones)
+fluidez_previa_invalida_max: 0       # direcciones de imagen no válidas en la previa de index.html (dz:, caa:…); también se comprueba en la web publicada con --url
+fluidez_salto_px_max: 4              # salto de la primera tarjeta entre la previa y el listado real (medido 0)
+fluidez_cls_milli_max: 10            # CLS × 1000 (medido 0)
+fluidez_lcp_ms_max: 1500             # LCP de la carga en frío, 4G y CPU ×4 (medido 550 con el servidor local)
+fluidez_pasos_pintado_max: 3         # cambios del nº de tarjetas hasta el listado real (6 → 7 → 158 = 2)
+fluidez_scroll_250_pct_min: 15       # % de portadas visibles pintadas a 250 ms de un scroll rápido (8 × 1.000 px en 0,9 s); medido 67 (antes 33)
+fluidez_scroll_1s_pct_min: 90        # … a 1 s
+fluidez_scroll_3s_pct_min: 100       # … a 3 s
+fluidez_scroll_kb_max: 1100          # KB de portadas bajadas durante ese scroll (medido 792; antes 3.088)
+fluidez_loaf_ms_max: 300             # Long Animation Frame máximo por acción (cerrar ficha, abrir artista, volver; medido 70–130)
+fluidez_ficha_portada_ms_max: 400    # tras tocar una tarjeta, la portada de la ficha está pintada (medido 140–190; antes 276)
+fluidez_evento_ms_max: 200           # el clic más lento (Event Timing; «bueno» de INP)

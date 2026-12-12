@@ -2791,6 +2791,113 @@ if (corre('C') && arch88.length) {
     comprobar(tot === 0, `N9.88 (A15): contraste (axe) en ${nombres.join(' y ')} a ${ancho} px: ${tot} fallos${det.length ? ' (' + det.join('; ') + ')' : ''}`, 'X130');
     await ctx.close(); }
 }
+// ---- N9.94 (13-dic): fluidez de la web, F1–F8 (docs/web.md «Fluidez y arquitectura de la web»). La medida por fotogramas completa es tests/e2e/fluidez.cjs (se ejecuta aparte en Pruebas).
+// Las portadas externas se sustituyen por un PNG pequeño (la prueba no depende de internet) y se cuentan las peticiones.
+if (corre('C')) {
+  const PNG9 = (() => { const tz = (t, d) => { const x = Buffer.concat([Buffer.from(t), d]), l = Buffer.alloc(4), c = Buffer.alloc(4); l.writeUInt32BE(d.length); c.writeUInt32BE(zlib.crc32(x) >>> 0); return Buffer.concat([l, x, c]); };
+    const h = Buffer.alloc(13); h.writeUInt32BE(8, 0); h.writeUInt32BE(8, 4); h[8] = 8; const f = Buffer.concat(Array.from({ length: 8 }, () => Buffer.concat([Buffer.from([0]), Buffer.alloc(8, 90)])));
+    return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), tz('IHDR', h), tz('IDAT', zlib.deflateSync(f)), tz('IEND', Buffer.alloc(0))]); })();
+  const ctxF = async (extra = {}, retraso = 0) => {
+    const ctx = await ctxN9(412, extra), reqs = [];
+    await ctx.route(u => !/^http:\/\/localhost/.test(u.href), r => { if (r.request().resourceType() !== 'image') return r.abort(); reqs.push(r.request().url()); r.fulfill({ status: 200, contentType: 'image/png', body: PNG9 }).catch(() => {}); });
+    if (retraso) await ctx.route('**/data/inicio.json', async r => { await new Promise(x => setTimeout(x, retraso)); r.continue(); });
+    return { ctx, reqs };
+  };
+  const ARCH = (f) => fs.readFileSync(path.join(RAIZ, f), 'utf8');
+  const indexHtml = ARCH('index.html'), appJs = ARCH('app.js'), swJs = ARCH('sw.js');
+  const raizRepo = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
+  // X131 (F1): la previa de index.html solo lleva direcciones de imagen válidas, y sus portadas se ven (no «imagen rota») mientras llegan los datos
+  {
+    const previa = (indexHtml.match(/<!-- previa:inicio -->[\s\S]*?<!-- previa:fin -->/) || [''])[0] + (indexHtml.match(/<!-- precarga:inicio -->[\s\S]*?<!-- precarga:fin -->/) || [''])[0];
+    const urls = [...previa.matchAll(/\b(?:src|href)="([^"]*)"/g)].map(m => m[1]);
+    const malas = urls.filter(u => !/^(https?:\/\/|img\/|\.\/|\/)/.test(u));
+    const { ctx } = await ctxF({}, 1800); const p = await ctx.newPage();
+    await p.goto(BASE, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(900);
+    const v = await p.evaluate(() => { const ims = [...document.querySelectorAll('.previa img[src]')].filter(i => i.getBoundingClientRect().top < innerHeight); return { n: ims.length, rotas: ims.filter(i => i.complete && !i.naturalWidth).length, pintadas: ims.filter(i => i.complete && i.naturalWidth > 0).length }; });
+    comprobar(urls.length > 0 && malas.length === 0 && !/(src|href)="(dz|caa):/.test(indexHtml) && v.n >= 2 && v.rotas === 0 && v.pintadas >= 2,
+      `N9.94 (F1): la previa de index.html tiene ${urls.length} direcciones, ${malas.length} no válidas (${malas.slice(0, 2).join(' ')}); a los 0,9 s se ven ${v.pintadas} portadas pintadas y ${v.rotas} rotas`, 'X131');
+    await ctx.close();
+  }
+  // X132 (F2): la medida de fluidez existe, mide lo prometido, tiene presupuesto escrito y corre en Pruebas
+  {
+    const fl = ARCH('../tests/e2e/fluidez.cjs'), pres = fs.readFileSync(path.join(raizRepo, 'data/presupuesto_rendimiento.yaml'), 'utf8'), wf = fs.readFileSync(path.join(raizRepo, '.github/workflows/pruebas.yml'), 'utf8');
+    const claves = ['rotas', 'destellos', 'recreadas_nav', 'recreadas_carga', 'previa_invalida', 'salto_px', 'cls_milli', 'lcp_ms', 'pasos_pintado', 'scroll_250_pct_min', 'scroll_1s_pct_min', 'scroll_3s_pct_min', 'scroll_kb', 'loaf_ms', 'ficha_portada_ms', 'evento_ms'];
+    const faltan = claves.filter(k => !new RegExp(`^fluidez_${k}\\w*:\\s*\\d+`, 'm').test(pres));
+    comprobar(faltan.length === 0 && /long-animation-frame/.test(fl) && /MutationObserver/.test(fl) && /destellos/.test(fl) && /scroll_rapido/.test(fl) && /fluidez\.cjs/.test(wf),
+      `N9.94 (F2): fluidez.cjs mide destellos, imágenes recreadas, saltos, cobertura tras el scroll rápido y LoAF; presupuesto escrito (faltan: ${faltan.join(', ') || 'ninguno'}) y corre en Pruebas`, 'X132');
+  }
+  // X133 (F3): precarga de los datos en <head>, sin esperar a las portadas, portadas de la previa en webp y la previa mide lo mismo que el listado real
+  {
+    const { ctx } = await ctxF({}, 1500); const p = await ctx.newPage();
+    await p.goto(BASE, { waitUntil: 'domcontentloaded' }); await p.waitForSelector('.previa .tarjeta', { timeout: 10000 }); await p.waitForTimeout(400);
+    const a = await p.evaluate(() => Math.round(document.querySelector('.previa .tarjeta').getBoundingClientRect().top + scrollY));
+    await listoN9(p); await p.waitForTimeout(300);
+    const b = await p.evaluate(() => Math.round(document.querySelector('#contenido .tarjeta').getBoundingClientRect().top + scrollY));
+    const webp = /srcset="[^"]*\.webp 250w/.test(indexHtml);
+    comprobar(/<link rel="preload" href="data\/inicio\.json" as="fetch"/.test(indexHtml) && !/primerasPortadas/.test(appJs) && webp && Math.abs(a - b) <= 4,
+      `N9.94 (F3): inicio.json precargado en <head> (${/rel="preload" href="data\/inicio\.json"/.test(indexHtml)}), sin esperar a las portadas (${!/primerasPortadas/.test(appJs)}), previa en webp (${webp}); la primera tarjeta está a ${a} px en la previa y a ${b} px en el listado (salto ${Math.abs(a - b)} px, máx. 4)`, 'X133');
+    await ctx.close();
+  }
+  // X134 (F4): abrir y cerrar la ficha, o ir a un artista y volver, NO recrea las imágenes de las tarjetas (los mismos nodos <img>)
+  {
+    const { ctx } = await ctxF(); const p = await ctx.newPage(); await listoN9(p); await p.waitForTimeout(800);
+    const marcar = () => p.evaluate(() => { const ims = [...document.querySelectorAll('#contenido .tarjeta img')]; ims.slice(0, 30).forEach(i => { i.__m = 1; }); return ims.slice(0, 30).length; });
+    const quedan = () => p.evaluate(() => [...document.querySelectorAll('#contenido .tarjeta img')].filter(i => i.__m).length);
+    const n = await marcar();
+    const id = await p.evaluate(() => document.querySelector('#contenido .tarjeta[data-id]').dataset.id);
+    await p.evaluate(i => abrirFicha(i), id); await p.waitForSelector('#ficha[open] .f-cuerpo', { timeout: 30000 });
+    await p.click('#ficha .f-cerrar'); await p.waitForFunction(() => !document.querySelector('#ficha[open]')); await p.waitForTimeout(900);
+    const trasFicha = await quedan();
+    const art = await p.evaluate(i => POR_ID[i].artista, id);
+    await p.evaluate(a => irArtista(a), art); await p.waitForSelector('.artista-cab', { timeout: 30000 }); await p.waitForTimeout(500);
+    await p.evaluate(() => history.back()); await p.waitForFunction(() => document.querySelectorAll('#contenido .tarjeta').length > 30 && !document.querySelector('.artista-cab')); await p.waitForTimeout(900);
+    const trasArtista = await quedan();
+    comprobar(n >= 20 && trasFicha === n && trasArtista >= n - 1, `N9.94 (F4): de ${n} imágenes de tarjeta marcadas siguen siendo las mismas ${trasFicha} tras abrir y cerrar la ficha y ${trasArtista} tras ir a un artista y volver`, 'X134');
+    await ctx.close();
+  }
+  // X135 (F5): la portada de la ficha es la misma dirección que ya se ve en el listado (sin pedir otra) y sale pintada en el primer fotograma
+  {
+    const { ctx, reqs } = await ctxF(); const p = await ctx.newPage(); await listoN9(p); await p.waitForTimeout(800);
+    const d = await p.evaluate(() => { const c = [...document.querySelectorAll('#contenido .tarjeta[data-portada]')].find(x => { const i = x.querySelector('img'); return i && i.complete && i.naturalWidth > 0 && /dzcdn/.test(i.currentSrc); }); return c ? { id: c.dataset.id, url: c.querySelector('img').currentSrc, jpg: POR_ID[c.dataset.id].portada } : null; });
+    let ok = false, txt = 'sin tarjeta de Deezer pintada';
+    if (d) {
+      reqs.length = 0; await p.evaluate(i => abrirFicha(i), d.id); await p.waitForSelector('#ficha[open] .f-portada img.base', { timeout: 30000 }); await p.waitForTimeout(700);
+      const f = await p.evaluate(() => { const b = document.querySelector('#ficha .f-portada img.base'); return { src: b.getAttribute('src'), pintada: b.complete && b.naturalWidth > 0, dec: b.getAttribute('decoding') }; });
+      ok = f.src === d.url && f.pintada && !reqs.includes(d.jpg) && !reqs.includes(d.url); txt = `la base de la ficha ${f.src === d.url ? 'es' : 'NO es'} la del listado, pintada ${f.pintada}, peticiones repetidas ${reqs.filter(u => u === d.jpg || u === d.url).length}`;
+    }
+    comprobar(ok, `N9.94 (F5): ${txt}`, 'X135');
+    await ctx.close();
+  }
+  // X136 (F6): cargador de portadas: fuera de la banda no hay «src»; un scroll rápido no las pide todas y las que se quedan a la vista se pintan; webp en las de Deezer
+  {
+    const { ctx, reqs } = await ctxF(); const p = await ctx.newPage(); await listoN9(p, ''); await p.waitForTimeout(1200);
+    const ini = await p.evaluate(() => ({ diferidas: document.querySelectorAll('#contenido img[data-src]').length, conSrc: document.querySelectorAll('#contenido .tarjeta img[src]').length, tarjetas: document.querySelectorAll('#contenido .tarjeta').length }));
+    reqs.length = 0; await p.evaluate(() => scrollTo(0, 0)); await p.mouse.move(200, 400);
+    for (let i = 0; i < 8; i++) { await p.mouse.wheel(0, 1000); await p.waitForTimeout(110); }
+    await p.waitForTimeout(3000);
+    const fin = await p.evaluate(() => { let vis = 0, pint = 0; for (const c of document.querySelectorAll('#contenido .tarjeta[data-portada]')) { const r = c.getBoundingClientRect(); if (r.height < 20 || r.bottom < 0 || r.top > innerHeight) continue; vis++; const i = c.querySelector('img'); if (i && i.complete && i.naturalWidth > 0) pint++; } return { vis, pint }; });
+    const dz = reqs.filter(u => /dzcdn/.test(u));
+    comprobar(ini.diferidas >= 20 && ini.conSrc <= 40 && fin.vis > 0 && fin.pint === fin.vis && reqs.length <= 40 && (!dz.length || dz.every(u => /\.webp$/.test(u))) && /OBSERVADOR_PORTADAS/.test(appJs),
+      `N9.94 (F6): ${ini.diferidas} portadas sin pedir de ${ini.tarjetas} tarjetas y ${ini.conSrc} con src; tras un scroll rápido se pidieron ${reqs.length} (máx. 40; sin el cargador eran 48), ${fin.pint} de ${fin.vis} visibles pintadas a los 3 s, Deezer en webp (${dz.length} peticiones)`, 'X136');
+    await ctx.close();
+  }
+  // X137 (F7 y F8): fundido entre pantallas si el navegador lo soporta (y sigue funcionando si no); service worker con «stale-while-revalidate» del cascarón y versión por contenido
+  {
+    const { ctx } = await ctxF({ reducedMotion: 'no-preference' }); const p = await ctx.newPage();
+    await p.addInitScript(() => { window.__VT = true; window.__nVT = 0; if (document.startViewTransition) { const o = document.startViewTransition.bind(document); document.startViewTransition = cb => { window.__nVT++; return o(cb); }; } });
+    await listoN9(p); await p.click('#secMejor'); await p.waitForFunction(() => /orden=mejor|anio=/.test(location.search) || document.querySelector('#contenido [data-seccion="ranking"], #contenido .ranking, #contenido [data-seccion]:not([data-seccion="semana"])'), null, { timeout: 15000 }).catch(() => {});
+    await p.waitForTimeout(600);
+    const a = await p.evaluate(() => ({ n: window.__nVT, sop: !!document.startViewTransition, orden: estado.orden }));
+    await ctx.close();
+    const { ctx: c2 } = await ctxF({ reducedMotion: 'no-preference' }); const p2 = await c2.newPage();
+    await p2.addInitScript(() => { window.__VT = true; Object.defineProperty(document, 'startViewTransition', { value: undefined, configurable: true }); });
+    await listoN9(p2); await p2.click('#secMejor'); await p2.waitForTimeout(500);
+    const b = await p2.evaluate(() => estado.orden); await c2.close();
+    comprobar(a.orden === 'mejor' && (!a.sop || a.n >= 1) && b === 'mejor', `N9.94 (F7): al cambiar de sección con View Transitions (${a.sop ? 'soportadas' : 'no soportadas aquí'}) se usó ${a.n} vez/veces y sin ellas la sección cambia igual (${b})`, 'X137');
+    comprobar(/const VERSION = "v(1[3-9]|[2-9]\d)"/.test(swJs) && /app\\\.js\|styles\\\.css/.test(swJs) && /stale-while-revalidate/.test(swJs) && /<script src="app\.js\?v=[0-9a-f]{8}"/.test(indexHtml) && /href="styles\.css\?v=[0-9a-f]{8}"/.test(indexHtml),
+      'N9.94 (F8): sw.js (v13 o más) sirve el cascarón de lo guardado y actualiza detrás, e index.html pide app.js?v=<hash> y styles.css?v=<hash>', 'X137');
+  }
+}
 }
 await navegador.close();
 servidor.close();

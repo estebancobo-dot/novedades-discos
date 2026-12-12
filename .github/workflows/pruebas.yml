@@ -66,3 +66,12 @@ jobs:
           npx playwright install --with-deps chromium
       - name: La web en móvil y escritorio
         run: tests/e2e/web_paralelo.sh site
+      - name: Fluidez de la web (N9.94, F2; presupuesto en data/presupuesto_rendimiento.yaml)
+        run: node tests/e2e/fluidez.cjs site --veces 3 --json /tmp/fluidez.json
+      - name: Fluidez (medidas)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fluidez
+          path: /tmp/fluidez.json
+          if-no-files-found: ignore
