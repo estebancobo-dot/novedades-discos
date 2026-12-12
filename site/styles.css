@@ -818,3 +818,15 @@ label.con-resenas { display: flex; align-items: center; gap: 8px; min-height: 44
 .sub-desc:last-of-type { margin-bottom: 16px; }
 /* anterior / siguiente: un solo borde (antes cada botón era un círculo dentro de una píldora) */
 dialog#ficha .f-barra .f-nav button { border-radius: 0; width: 48px; }
+
+/* N9.8: «Año y mes» dentro de Fechas: un título, sin sección vacía aparte */
+.meses-plegados summary { font-size: 13px; font-weight: 600; color: var(--acento); min-height: 44px; }
+.meses-plegados summary::after { content: "▾"; margin-left: 4px; }
+.meses-plegados[open] summary::after { content: "▴"; }
+
+/* N9.9: el número del día sobre la portada va en una pastilla opaca (se leía mal sobre portadas claras o con dibujo) */
+.cal-dia .n { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 6px; background: var(--superficie); color: var(--tinta); top: 4px; left: 4px; line-height: 1; }
+
+/* N9.10: saltos entre familias en la pantalla de Géneros */
+.g-saltos { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+.fam-titulo { scroll-margin-top: 130px; }

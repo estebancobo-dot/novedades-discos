@@ -32,7 +32,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 21 | N9.6 | Ficha: sin reseñas sección compacta en vez de título grande, aire tras la descripción del subgénero y control anterior/siguiente con un solo borde | pendiente | N9.5 | no |  | después |
 | 22 | N9.8 | Filtros: una sola sección «Fechas» (chips, y plegados «Elegir mes» y Desde/Hasta) y sin hueco vacío en «Año y mes» | pendiente | N9.6 | no |  | después |
 | 23 | N9.9 | Calendario de Próximos: número del día legible sobre la portada (pastilla con fondo, contraste ≥ 4,5) | pendiente | N9.8 | no |  | después |
-| 24 | N9.10 | Géneros: fila pegajosa para saltar entre familias y barra inferior sin destino activo | pendiente | N9.9 | no |  | después |
+| 24 | N9.10 | Géneros: fila de saltos entre familias y barra inferior sin destino activo | pendiente | N9.9 | no |  | después |
 | 25 | N9.11 | Artista: estadísticas sin duplicados (Mejor valorado solo si es otro disco) y cifras etiquetadas («En nuestra base» / «Discografía conocida») | pendiente | N9.10 | no |  | después |
 | 26 | N9.12 | Escritorio: los 4 destinos en la misma fila que la marca y el buscador (hoy dos barras apiladas, 48 px más) | pendiente | N9.11 | no |  | después |
 | 27 | N9.13 | Capturas «después», re-medida de §1 de docs/analisis-ux.md y envío al usuario como información | pendiente | N9.12 | no |  | después |
@@ -124,9 +124,9 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 1. Pastilla con fondo en el número del día
 2. Añadir X65 a web.mjs y a requisitos (W13)
 
-**N9.10** — Géneros: fila pegajosa para saltar entre familias y barra inferior sin destino activo
+**N9.10** — Géneros: fila de saltos entre familias y barra inferior sin destino activo
 
-1. Fila de saltos pegajosa en pintarGeneros
+1. Fila de saltos en pintarGeneros
 2. Quitar el estado activo de la barra inferior en Géneros
 3. Añadir X66 a web.mjs y a requisitos (W13)
 
@@ -341,7 +341,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.6 | Ficha: sin reseñas sección compacta en vez de título grande, aire tras la descripción del subgénero y control anterior/siguiente con un solo borde | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X62: ficha sin reseñas con sección compacta (≤ 14 px), ≥ 16 px de aire tras la descripción y anterior/siguiente sin círculo | pendiente |
 | N9.8 | Filtros: una sola sección «Fechas» (chips, y plegados «Elegir mes» y Desde/Hasta) y sin hueco vacío en «Año y mes» | site/index.html, tests/e2e/web.mjs, data/requisitos.yaml | X64: el panel tiene una sola cabecera de fechas y ninguna sección plegada deja más de 8 px de hueco | pendiente |
 | N9.9 | Calendario de Próximos: número del día legible sobre la portada (pastilla con fondo, contraste ≥ 4,5) | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | X65: cada celda con portada tiene el número con fondo opaco ≥ 80 % y contraste ≥ 4,5 | pendiente |
-| N9.10 | Géneros: fila pegajosa para saltar entre familias y barra inferior sin destino activo | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X66: tocar una familia desplaza hasta su bloque; ningún destino de la barra inferior activo en Géneros | pendiente |
+| N9.10 | Géneros: fila de saltos entre familias y barra inferior sin destino activo | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X66: tocar una familia desplaza hasta su bloque; ningún destino de la barra inferior activo en Géneros | pendiente |
 | N9.11 | Artista: estadísticas sin duplicados (Mejor valorado solo si es otro disco) y cifras etiquetadas («En nuestra base» / «Discografía conocida») | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X67: no hay dos estadísticas que apunten al mismo disco y las dos cifras llevan etiqueta distinta | pendiente |
 | N9.12 | Escritorio: los 4 destinos en la misma fila que la marca y el buscador (hoy dos barras apiladas, 48 px más) | site/index.html, tests/e2e/web.mjs, data/requisitos.yaml | X68: a 1280 px la cabecera mide ≤ 80 px y siguen los 4 destinos | pendiente |
 | N9.13 | Capturas «después», re-medida de §1 de docs/analisis-ux.md y envío al usuario como información | docs/analisis-ux.md, docs/capturas/n9/ | Controles < 24 px = 0, títulos en 2 líneas y capturas en docs/capturas/n9/ (despues-*) | pendiente |

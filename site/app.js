@@ -88,7 +88,7 @@ function irSeccion(s) {
 function pintarSecciones() {
   const s = seccionActual();
   document.querySelectorAll("#secciones [data-destino]").forEach(b => {
-    if (b.dataset.destino === s && !estado.artista) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+    if (b.dataset.destino === s && !estado.artista && !estado.generos) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
   // el artista es una página: barra con «←» y su nombre en lugar de familias, fechas y filtros aplicados (X4)
   const pagina = !!estado.artista;
   $("#paginaBarra").hidden = !pagina;
@@ -514,9 +514,10 @@ function pintarGeneros() {
   for (const d of DATOS.discos) { for (const s of d.subgeneros) cuenta[s] = (cuenta[s] || 0) + 1; if (!d.subgeneros.length) cuenta[SIN_SUB] = (cuenta[SIN_SUB] || 0) + 1; }
   const fila = (id, nombre, desc) => `<button class="genero" data-sub="${id}" data-n="${cuenta[id] || 0}"><span class="g-nombre">${esc(nombre)}</span>
     <span class="g-n">${FMT.num.format(cuenta[id] || 0)}</span>${desc ? `<span class="g-desc">${esc(desc)}</span>` : ""}</button>`;
-  let html = `<section class="semana" data-seccion="generos"><h2><span>${esc(t("generos.titulo"))}</span><span>${t("discos.n", { n: DATOS.discos.length })}</span></h2><p class="g-intro">${esc(t("generos.intro"))}</p>`;
+  let html = `<section class="semana" data-seccion="generos"><h2><span>${esc(t("generos.titulo"))}</span><span>${t("discos.n", { n: DATOS.discos.length })}</span></h2><p class="g-intro">${esc(t("generos.intro"))}</p>
+    <nav class="g-saltos" aria-label="${esc(t("generos.saltos"))}">${Object.entries(DATOS.familias).map(([fk, fam]) => `<button class="chip chip-sm" data-salto="${fk}">${esc(tx(fam, "corto") || tx(fam, "nombre"))}</button>`).join("")}</nav>`;      // N9.10: saltar a cada familia
   for (const [fk, fam] of Object.entries(DATOS.familias)) {
-    html += `<h3 class="fam-titulo fam-${fk}">${esc(tx(fam, "nombre"))}</h3>`;
+    html += `<h3 class="fam-titulo fam-${fk}" id="fam-${fk}">${esc(tx(fam, "nombre"))}</h3>`;
     for (const g of fam.grupos) {
       if (g.otras) continue;
       html += `<div class="grupo"><h4>${esc(tx(g, "nombre"))}</h4><div class="generos">${g.subs.map(s => fila(s.id, tx(s, "nombre"), tx(s, "descripcion"))).join("")}</div></div>`;
@@ -527,6 +528,8 @@ function pintarGeneros() {
   main.classList.remove("lista", "tabla");
   main.innerHTML = html;
   main.onclick = e => {
+    const salto = e.target.closest("[data-salto]");
+    if (salto) { document.getElementById("fam-" + salto.dataset.salto)?.scrollIntoView({ behavior: "auto", block: "start" }); return; }
     const b = e.target.closest(".genero"); if (!b) return;
     nuevoPaso();
     Object.assign(estado, { generos: false, familia: "todas", subs: new Set([b.dataset.sub]), desde: "", hasta: "", q: "", sello: "", notaMin: 0,
@@ -829,8 +832,10 @@ function resumenArtista(ds, homonimos) {
   const desde = anios.length ? Math.min(...anios) : null;
   const casilla = (k, v) => `<div><dt>${t("artista.res." + k)}</dt><dd>${v}</dd></div>`;
   const abre = d => `<button class="enlace-filtro abre-ficha" data-id="${esc(d.id)}">${esc(d.titulo)}</button>`;
-  const c = [ultimo && casilla("ultimo", `${abre(ultimo)}<small>${fechaLarga(ultimo.fecha, ultimo.fecha_exacta)}</small>`),
-    mejor && casilla("mejor", `${abre(mejor)}<small>${t("artista.res.nota", { n: nota1(mejor.nota), r: mejor.n_notas || 0 })}</small>`),
+  const mismo = ultimo && mejor && ultimo.id === mejor.id;      // N9.11: si el último es también el mejor, una sola casilla (antes salía dos veces)
+  const c = [mismo ? casilla("ultimo_mejor", `${abre(ultimo)}<small>${fechaLarga(ultimo.fecha, ultimo.fecha_exacta)} · ${t("artista.res.nota", { n: nota1(mejor.nota), r: mejor.n_notas || 0 })}</small>`)
+    : ultimo && casilla("ultimo", `${abre(ultimo)}<small>${fechaLarga(ultimo.fecha, ultimo.fecha_exacta)}</small>`),
+    !mismo && mejor && casilla("mejor", `${abre(mejor)}<small>${t("artista.res.nota", { n: nota1(mejor.nota), r: mejor.n_notas || 0 })}</small>`),
     resenas && casilla("resenas", FMT.num.format(resenas)), enListas && casilla("listas", FMT.num.format(enListas)),
     desde && casilla("desde", String(desde))].filter(Boolean);
   return c.length ? `<dl class="a-resumen">${c.join("")}</dl>` : "";
