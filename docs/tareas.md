@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**105 tareas** · pendientes 9 · en curso 8 · hechas 88
+**117 tareas** · pendientes 21 · en curso 6 · hechas 90
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -10,22 +10,32 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | Nº | Tarea | Qué | Estado | Depende de | Listo | Bloqueo / espera | Para cerrar |
 |---|---|---|---|---|---|---|---|
 | 1 | N0.20 | Una implementación más de la fase recoger (no se rehace la app): leer cada día los lanzamientos del mundo (ListenBrainz fresh-releases, gratis) y medir cada semana cuántos álbumes de nuestros géneros están en la web; descubrir con las etiquetas del disco y del artista los que faltan | en_curso | — | no | esperar a que acabe la carga completa (04:54 UTC) y el relleno 2025-2026 de radar_listenbrainz | después |
-| 2 | N7.1 | Pruebas inestables (X25, X26) más robustas en GitHub: esperas por estado, no por tiempo | en_curso | — | no | se cuenta sola: 10 ejecuciones seguidas de «Pruebas» en verde (empezó de cero el 8-dic 04:36; reiniciada el 11-dic 22:40 tras errores míos corregidos: 7 verdes seguidas en la rama hasta 91bdafb (cfa3cbe … 91bdafb); faltan 3) | **sí** |
-| 3 | N0.24 | Tras la carga corta del 8-dic la validación de datos da 3 fallos nuevos: discos con reseña 46,1 % (mínimo 50 %: el relleno añadió ~650 discos casi sin reseñas), enlace directo de Tidal 31,7 % (mínimo 35 %: se quitaron enlaces muertos) y Apple 41,7 % (mínimo 45 %); revisar si son discos sin reseña que sobran o falta leer fuentes, y si los umbrales de Tidal/Apple eran fijados con enlaces muertos | pendiente | N0.20 | no | falta ver las cifras en verde en GitHub tras la próxima carga | después |
-| 4 | N0.25 | Errores reales de las cargas largas (registros del 8 y 10-dic, no solo «success»): (1) 18 lotes de ListenBrainz cortados (Errno 104) sin reintento, ~1.800 artistas sin fama/popularidad; (2) whiskeyriff (antes 52 items), glide y blabbermouth devuelven 0 con la web respondiendo 200; (3) pastemagazine con desafío Cloudflare (no se salta) y heavyharmonies prohibido por robots; (4) el paso «Validación automática» termina con exit 1 y marca error en la ejecución aunque el trabajo siga; (5) en la reanudación diaria falla la previa de index.html (3 comprobaciones web) | en_curso | — | **sí** |  | después |
-| 5 | N0.26 | Clasificación: la muestra ampliada (93 con respuesta) da 84,9 % de acierto (mínimo 85 %). Dos causas: (1) pop, K-pop y EDM entran en synthdark, rock o blues por etiquetas como «electropop» o «synth-pop» aunque sus otras etiquetas digan k-pop, edm o r&b; (2) nombres de grupos parecidos usados como etiqueta añaden subgéneros que no son del disco (AFI, Dead or Alive). Arreglar sin crear subgéneros y sin bajar la precisión de la muestra anterior | en_curso | — | **sí** |  | después |
-| 6 | N0.19 | Completar la auditoría de la carga (docs/auditoria-carga.md): buscar de forma sistemática fuentes de reseñas y calendarios por género (generales, especializadas, agregadores, APIs) y medir la precisión de cada fase con una muestra revisada | pendiente | — | **sí** |  | después |
-| 7 | N0.10 | 535 discos «Sin subgénero»: bajar con reglas de la taxonomía (sin crear subgéneros) | pendiente | — | no | 11-dic medido: 1.393 de 12.911 discos sin subgénero (era 1.823); 900 son de country con fuente especializada y sin etiquetas. N0.21 ya midió las alternativas (ninguna supera la regla de palabras); bajan con más consultas por carga (Discogs, TheAudioDB, Deezer: 693 resueltos en la última) y con la regla de ajenos. Se cierra cuando la comprobación cobertura_subgenero lo diga tras la carga del sábado | **sí** |
-| 8 | N0.14 | Revisar la excepción de resenas_por_mes (indiepop y punk/garage de dic-2025) tras la próxima recogida semanal: quitarla si el mes supera el umbral | pendiente | N0.20 | no | 11-dic medido tras el relleno: punkgarage 2025-12 ya cumple y se quitó su excepción; quedan indiepop 2025-12 (10,7 % frente a 32 % de media) y synthdark 2025-01 (6,9 % frente a 23 %): faltan fuentes de reseñas de esos meses (N0.19) | después |
-| 9 | N0.7 | Q039/Q069: listas del usuario (yearendlists) tenidas en cuenta, comprobado en la web | pendiente | N0.19 | no | 11-dic: causa medida: yearendlists tiene listas de 2023 y 2024 (el lector lee 156 discos de solo 3 listas), pero el tope de páginas de detalle (400) se agotaba con 2019-2022; subido a 1100. Falta comprobar tras la carga que 2023 y 2024 pasan de 3 listas | **sí** |
-| 10 | N3.4 | 262 discos sin portada: buscar en Deezer, iTunes y Cover Art Archive (solo fuentes ya permitidas) | pendiente | N0.20 | no | 11-dic medido: 700 discos sin portada (435 de 2026, 197 de 2025, 68 de 2027). Los 68 de 2027 y otros 38 con id de Deezer son próximos que Deezer aún no tiene con portada (cover null); TheAudioDB y fanart.tv descartados (2 de 40). Quedan ~600 sin vía abierta salvo la portada de la propia reseña (decisión del usuario, N3.3) y 31 con Bandcamp (og:image) | **sí** |
-| 11 | N3.3 | Copiar a `site/img` las ~237 portadas que aún vienen de fuera | en_curso | — | **sí** |  | **sí** |
-| 12 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | pendiente | N3.3 | no | necesita imágenes más grandes que las de 250 px | después |
-| 13 | N4.14 | Mejores canciones del año y agregado de todas las listas anuales | pendiente | — | no | 11-dic, medido: el agregado de listas por año ya existe en «Lo mejor» (discos ordenados por nº de listas + listas completas por medio); lo que falta son las «mejores canciones»: ninguna fuente que leemos las trae (todas las listas son de álbumes). Primero hay que encontrar y probar fuentes de listas de canciones (N0.19) | después |
-| 14 | N9.1 | SEMANA QUE VIENE, con Opus y esfuerzo alto: rehacer desde cero el análisis UX y de diseño pantalla por pantalla (Novedades, Lo mejor, Próximos, Mi música, ficha de disco, artista, Géneros, filtros, buscador) frente a AllMusic, AOTY, RYM, Metacritic, Pitchfork, NMT y a guías de usabilidad web y móvil buscadas y citadas en internet; qué hacen, qué dicen las guías, qué tenemos (captura propia), qué falla y una tarea por hueco. El borrador del 7-dic se descartó (no valía) | en_curso | — | no | semana que viene, con un modelo fuerte (decisión del usuario) | después |
-| 15 | N0.27 | Más reseñas agregadas (petición del 11-dic): buscar fuentes nuevas de reseñas con feed RSS permitido por robots.txt (PopMatters, Exclaim, Clash, DIY, Slant, God Is in the TV, Backseat Mafia, Ghost Cult, Metal Injection, Albumism, Treble, American Songwriter, Tiny Mix Tapes) y medir cuántos discos sin reseña cubren | en_curso | — | **sí** |  | **sí** |
-| 16 | N0.30 | Reseñas C3: búsqueda inversa (wp-json o ?s=) en las revistas conocidas para los 500 discos más famosos sin reseña, a ritmo cortés | en_curso | — | **sí** |  | **sí** |
-| 17 | N0.32 | Resto del backlog de mejoras por fase (data/mejoras.yaml, las que siguen «pendiente»: volcados de Discogs, ListenBrainz, Wikidata P444, trafilatura, lista de géneros de MusicBrainz y estilos de Discogs como alias, detección de idioma, validación de esquemas): medir de una en una y adoptar solo lo que supere la medida actual | pendiente | — | **sí** |  | después |
+| 2 | N0.24 | Tras la carga corta del 8-dic la validación de datos da 3 fallos nuevos: discos con reseña 46,1 % (mínimo 50 %: el relleno añadió ~650 discos casi sin reseñas), enlace directo de Tidal 31,7 % (mínimo 35 %: se quitaron enlaces muertos) y Apple 41,7 % (mínimo 45 %); revisar si son discos sin reseña que sobran o falta leer fuentes, y si los umbrales de Tidal/Apple eran fijados con enlaces muertos | pendiente | N0.20 | no | falta ver las cifras en verde en GitHub tras la próxima carga | después |
+| 3 | N0.25 | Errores reales de las cargas largas (registros del 8 y 10-dic, no solo «success»): (1) 18 lotes de ListenBrainz cortados (Errno 104) sin reintento, ~1.800 artistas sin fama/popularidad; (2) whiskeyriff (antes 52 items), glide y blabbermouth devuelven 0 con la web respondiendo 200; (3) pastemagazine con desafío Cloudflare (no se salta) y heavyharmonies prohibido por robots; (4) el paso «Validación automática» termina con exit 1 y marca error en la ejecución aunque el trabajo siga; (5) en la reanudación diaria falla la previa de index.html (3 comprobaciones web) | en_curso | — | **sí** |  | después |
+| 4 | N0.26 | Clasificación: la muestra ampliada (93 con respuesta) da 84,9 % de acierto (mínimo 85 %). Dos causas: (1) pop, K-pop y EDM entran en synthdark, rock o blues por etiquetas como «electropop» o «synth-pop» aunque sus otras etiquetas digan k-pop, edm o r&b; (2) nombres de grupos parecidos usados como etiqueta añaden subgéneros que no son del disco (AFI, Dead or Alive). Arreglar sin crear subgéneros y sin bajar la precisión de la muestra anterior | en_curso | — | **sí** |  | después |
+| 5 | N0.19 | Completar la auditoría de la carga (docs/auditoria-carga.md): buscar de forma sistemática fuentes de reseñas y calendarios por género (generales, especializadas, agregadores, APIs) y medir la precisión de cada fase con una muestra revisada | pendiente | — | **sí** |  | después |
+| 6 | N0.10 | 535 discos «Sin subgénero»: bajar con reglas de la taxonomía (sin crear subgéneros) | pendiente | — | no | 11-dic medido: 1.393 de 12.911 discos sin subgénero (era 1.823); 900 son de country con fuente especializada y sin etiquetas. N0.21 ya midió las alternativas (ninguna supera la regla de palabras); bajan con más consultas por carga (Discogs, TheAudioDB, Deezer: 693 resueltos en la última) y con la regla de ajenos. Se cierra cuando la comprobación cobertura_subgenero lo diga tras la carga del sábado | **sí** |
+| 7 | N0.14 | Revisar la excepción de resenas_por_mes (indiepop y punk/garage de dic-2025) tras la próxima recogida semanal: quitarla si el mes supera el umbral | pendiente | N0.20 | no | 11-dic medido tras el relleno: punkgarage 2025-12 ya cumple y se quitó su excepción; quedan indiepop 2025-12 (10,7 % frente a 32 % de media) y synthdark 2025-01 (6,9 % frente a 23 %): faltan fuentes de reseñas de esos meses (N0.19) | después |
+| 8 | N0.7 | Q039/Q069: listas del usuario (yearendlists) tenidas en cuenta, comprobado en la web | pendiente | N0.19 | no | 11-dic: causa medida: yearendlists tiene listas de 2023 y 2024 (el lector lee 156 discos de solo 3 listas), pero el tope de páginas de detalle (400) se agotaba con 2019-2022; subido a 1100. Falta comprobar tras la carga que 2023 y 2024 pasan de 3 listas | **sí** |
+| 9 | N3.4 | 262 discos sin portada: buscar en Deezer, iTunes y Cover Art Archive (solo fuentes ya permitidas) | pendiente | N0.20 | no | 11-dic medido: 700 discos sin portada (435 de 2026, 197 de 2025, 68 de 2027). Los 68 de 2027 y otros 38 con id de Deezer son próximos que Deezer aún no tiene con portada (cover null); TheAudioDB y fanart.tv descartados (2 de 40). Quedan ~600 sin vía abierta salvo la portada de la propia reseña (decisión del usuario, N3.3) y 31 con Bandcamp (og:image) | **sí** |
+| 10 | N3.3 | Copiar a `site/img` las ~237 portadas que aún vienen de fuera | en_curso | — | **sí** |  | **sí** |
+| 11 | N3.5 | Miniaturas WebP de 2 tamaños (160 y 600 px) en vez de JPEG original | pendiente | N3.3 | no | necesita imágenes más grandes que las de 250 px | después |
+| 12 | N4.14 | Mejores canciones del año y agregado de todas las listas anuales | pendiente | — | no | 11-dic, medido: el agregado de listas por año ya existe en «Lo mejor» (discos ordenados por nº de listas + listas completas por medio); lo que falta son las «mejores canciones»: ninguna fuente que leemos las trae (todas las listas son de álbumes). Primero hay que encontrar y probar fuentes de listas de canciones (N0.19) | después |
+| 13 | N0.27 | Más reseñas agregadas (petición del 11-dic): buscar fuentes nuevas de reseñas con feed RSS permitido por robots.txt (PopMatters, Exclaim, Clash, DIY, Slant, God Is in the TV, Backseat Mafia, Ghost Cult, Metal Injection, Albumism, Treble, American Songwriter, Tiny Mix Tapes) y medir cuántos discos sin reseña cubren | en_curso | — | **sí** |  | **sí** |
+| 14 | N0.30 | Reseñas C3: búsqueda inversa (wp-json o ?s=) en las revistas conocidas para los 500 discos más famosos sin reseña, a ritmo cortés | en_curso | — | **sí** |  | **sí** |
+| 15 | N0.32 | Resto del backlog de mejoras por fase (data/mejoras.yaml, las que siguen «pendiente»: volcados de Discogs, ListenBrainz, Wikidata P444, trafilatura, lista de géneros de MusicBrainz y estilos de Discogs como alias, detección de idioma, validación de esquemas): medir de una en una y adoptar solo lo que supere la medida actual | pendiente | — | **sí** |  | después |
+| 16 | N9.2 | Títulos de tarjeta a 2 líneas (hoy se cortan en una: «A Great Big Holiday J…») en Novedades, Lo mejor y Artista | pendiente | — | **sí** |  | después |
+| 17 | N9.7 | Tamaño táctil: área de toque ≥ 44 px en «Ver todo», pie, casillas y enlaces de ficha y artista, sin cambiar su aspecto (WCAG 2.5.8) | pendiente | N9.2 | no |  | después |
+| 18 | N9.3 | Pestañas de familia: indicio de que se desliza, pestaña activa siempre visible y «Géneros» alcanzable en móvil | pendiente | N9.7 | no |  | después |
+| 19 | N9.4 | Búsqueda: sin chips de fechas ni «Reciente» marcado al buscar, y estado vacío con salida (botón Quitar filtros dentro, qué se buscó, parecidos) | pendiente | N9.3 | no |  | después |
+| 20 | N9.5 | Mi música vacío: botón «Ver novedades» y sin controles que no sirven | pendiente | N9.4 | no |  | después |
+| 21 | N9.6 | Ficha: sin reseñas una línea gris en vez de título grande, aire entre bloques, 4 acciones en una fila y control anterior/siguiente con un solo borde | pendiente | N9.5 | no |  | después |
+| 22 | N9.8 | Filtros: una sola sección «Fechas» (chips, y plegados «Elegir mes» y Desde/Hasta) y sin hueco vacío en «Año y mes» | pendiente | N9.6 | no |  | después |
+| 23 | N9.9 | Calendario de Próximos: número del día legible sobre la portada (pastilla con fondo, contraste ≥ 4,5) | pendiente | N9.8 | no |  | después |
+| 24 | N9.10 | Géneros: fila pegajosa para saltar entre familias y barra inferior sin destino activo | pendiente | N9.9 | no |  | después |
+| 25 | N9.11 | Artista: estadísticas sin duplicados (Mejor valorado solo si es otro disco) y cifras etiquetadas («En nuestra base» / «Discografía conocida») | pendiente | N9.10 | no |  | después |
+| 26 | N9.12 | Escritorio: los 4 destinos en la misma fila que la marca y el buscador (hoy dos barras apiladas, 48 px más) | pendiente | N9.11 | no |  | después |
+| 27 | N9.13 | Capturas «después», re-medida de §1 de docs/analisis-ux.md y envío al usuario como información | pendiente | N9.12 | no |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -36,11 +46,6 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 3. Si no suben: revisar el filtro de radar_listenbrainz (etiquetas del disco, artistas conocidos)
 4. HECHO 11-dic: comprobación cobertura_universo (subconjunto: ≥2 etiquetas y alguna de las nuestras; mide 46,1 % web+descartados, umbral 40 %, universo_min_pct); falta subirla cuando la carga mida la semana reciente
 5. Cerrar cuando la comprobación esté en verde en GitHub
-
-**N7.1** — Pruebas inestables (X25, X26) más robustas en GitHub: esperas por estado, no por tiempo
-
-1. Mirar cada aviso del bot: si falla, arreglar la espera por estado de la prueba que falló (no por tiempo)
-2. Cerrar cuando haya 10 verdes seguidas: gh api …/pruebas.yml/runs
 
 **N0.24** — Tras la carga corta del 8-dic la validación de datos da 3 fallos nuevos: discos con reseña 46,1 % (mínimo 50 %: el relleno añadió ~650 discos casi sin reseñas), enlace directo de Tidal 31,7 % (mínimo 35 %: se quitaron enlaces muertos) y Apple 41,7 % (mínimo 45 %); revisar si son discos sin reseña que sobran o falta leer fuentes, y si los umbrales de Tidal/Apple eran fijados con enlaces muertos
 
@@ -69,6 +74,79 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 4. HECHO 1ª pasada 8-dic (folkandtumble añadida, ver auditoria-carga.md); HECHO 11-dic: Punknews y Sputnikmusic descartadas por sus condiciones de uso (§10); jazz/soul solo si se amplían géneros
 5. Buscar de forma sistemática fuentes de reseñas por género (blues, folk, indie, punk) y probarlas con scraper.probar; las que sirvan van a data/fuentes.yaml
 6. Escribir las medidas en docs/auditoria-carga.md y comprobarlas cada semana
+
+**N9.2** — Títulos de tarjeta a 2 líneas (hoy se cortan en una: «A Great Big Holiday J…») en Novedades, Lo mejor y Artista
+
+1. En .tarjeta .titulo y la fila del ranking quitar nowrap/ellipsis y usar -webkit-line-clamp: 2
+2. Reservar la altura de 2 líneas para que la cuadrícula no baile
+3. Añadir X58 a tests/e2e/web.mjs y a data/requisitos.yaml (fase W13)
+
+**N9.7** — Tamaño táctil: área de toque ≥ 44 px en «Ver todo», pie, casillas y enlaces de ficha y artista, sin cambiar su aspecto (WCAG 2.5.8)
+
+1. Padding o ::after en .ver-todo, enlaces del pie, casillas y .enlace-filtro
+2. Comprobar que el foco no queda tapado por la barra inferior (Tab hasta el último control)
+3. Añadir X63 a web.mjs y a requisitos (W13)
+
+**N9.3** — Pestañas de familia: indicio de que se desliza, pestaña activa siempre visible y «Géneros» alcanzable en móvil
+
+1. Degradado en el borde derecho de #familias mientras haya más pestañas
+2. scrollIntoView inline center de la pestaña activa al pintar
+3. Añadir X59 a web.mjs y a requisitos (W13)
+
+**N9.4** — Búsqueda: sin chips de fechas ni «Reciente» marcado al buscar, y estado vacío con salida (botón Quitar filtros dentro, qué se buscó, parecidos)
+
+1. Con estado.q ocultar #rapidos y mostrar «Buscando en todos los años»
+2. Estado vacío con texto, botón Quitar filtros y lista de parecidos
+3. Textos en site/i18n/es.json y en.json
+4. Añadir X60 a web.mjs y a requisitos (W13)
+
+**N9.5** — Mi música vacío: botón «Ver novedades» y sin controles que no sirven
+
+1. Botón en el estado vacío que activa la sección Novedades
+2. Ocultar familias y Filtros mientras Mi música esté vacía
+3. Añadir X61 a web.mjs y a requisitos (W13)
+
+**N9.6** — Ficha: sin reseñas una línea gris en vez de título grande, aire entre bloques, 4 acciones en una fila y control anterior/siguiente con un solo borde
+
+1. Sección de reseñas vacía = una línea «Aún sin reseñas»
+2. Margen superior ≥ 16 px tras la descripción del subgénero
+3. Compartir como icono para que quepan 4 acciones
+4. Arreglar el borde doble de anterior/siguiente
+5. Añadir X62 a web.mjs y a requisitos (W13)
+
+**N9.8** — Filtros: una sola sección «Fechas» (chips, y plegados «Elegir mes» y Desde/Hasta) y sin hueco vacío en «Año y mes»
+
+1. Unir Fechas y Año y mes en un bloque
+2. Quitar el hueco de la sección plegada
+3. Añadir X64 a web.mjs y a requisitos (W13)
+
+**N9.9** — Calendario de Próximos: número del día legible sobre la portada (pastilla con fondo, contraste ≥ 4,5)
+
+1. Pastilla con fondo en el número del día
+2. Añadir X65 a web.mjs y a requisitos (W13)
+
+**N9.10** — Géneros: fila pegajosa para saltar entre familias y barra inferior sin destino activo
+
+1. Fila de saltos pegajosa en pintarGeneros
+2. Quitar el estado activo de la barra inferior en Géneros
+3. Añadir X66 a web.mjs y a requisitos (W13)
+
+**N9.11** — Artista: estadísticas sin duplicados (Mejor valorado solo si es otro disco) y cifras etiquetadas («En nuestra base» / «Discografía conocida»)
+
+1. Ocultar «Mejor valorado» cuando coincide con el último
+2. Etiquetar las dos cifras
+3. Añadir X67 a web.mjs y a requisitos (W13)
+
+**N9.12** — Escritorio: los 4 destinos en la misma fila que la marca y el buscador (hoy dos barras apiladas, 48 px más)
+
+1. Mover #secciones junto a la marca en ≥ 900 px
+2. Añadir X68 a web.mjs y a requisitos (W13)
+
+**N9.13** — Capturas «después», re-medida de §1 de docs/analisis-ux.md y envío al usuario como información
+
+1. Repetir las capturas y medidas
+2. Actualizar el documento con los números nuevos
+3. Enviar las capturas al usuario
 
 
 # Todas las tareas, por grupo
@@ -179,7 +257,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 
 | Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
 |---|---|---|---|---|
-| N7.1 | Pruebas inestables (X25, X26) más robustas en GitHub: esperas por estado, no por tiempo | tests/e2e/web.mjs | 10 ejecuciones seguidas en la Action sin fallo | en_curso |
+| N7.1 | Pruebas inestables (X25, X26) más robustas en GitHub: esperas por estado, no por tiempo | tests/e2e/web.mjs | 10 ejecuciones seguidas en la Action sin fallo | hecha |
 | N7.2 | Antes de cada push: pytest y pruebas locales obligatorias (hook propio), para no subir pruebas rotas | .claude/settings.json o scripts/subir.sh | tests/test_subir.py: scripts/subir.sh falla si pytest falla y no hace push | hecha |
 | N7.3 | Cada mensaje nuevo del usuario crea su petición y sus tareas aquí (no solo en el chat) | CLAUDE.md, scraper/tareas.py | comprobación peticiones_registradas (P9) y tareas_con_valida | hecha |
 | N7.4 | La carga larga se para sola a los 320 min para que se guarde la memoria de páginas (6-dic: cortada a 340 min sin guardar, se perdieron 5 h 40) | .github/workflows/semanal.yml | tests/test_workflow.py: el paso de la recogida usa timeout 320m y acepta el código 124; el límite del trabajo es mayor | hecha |
@@ -255,7 +333,19 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 
 | Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
 |---|---|---|---|---|
-| N9.1 | SEMANA QUE VIENE, con Opus y esfuerzo alto: rehacer desde cero el análisis UX y de diseño pantalla por pantalla (Novedades, Lo mejor, Próximos, Mi música, ficha de disco, artista, Géneros, filtros, buscador) frente a AllMusic, AOTY, RYM, Metacritic, Pitchfork, NMT y a guías de usabilidad web y móvil buscadas y citadas en internet; qué hacen, qué dicen las guías, qué tenemos (captura propia), qué falla y una tarea por hueco. El borrador del 7-dic se descartó (no valía) | docs/analisis-ux.md, data/tareas.yaml | docs/analisis-ux.md con una sección por pantalla (referencias, guías citadas, captura nuestra, fallos, tareas) y tests/test_analisis_ux.py: todas las pantallas cubiertas y cada hueco enlazado a una tarea existente | en_curso |
+| N9.1 | Rehacer el análisis UX y de diseño pantalla por pantalla frente a las referencias y a guías citadas (hecho con Sonnet, a petición del usuario) | docs/analisis-ux.md, tests/test_analisis_ux.py, data/tareas.yaml, docs/capturas/n9/ | docs/analisis-ux.md con una sección por pantalla (referencias, guías citadas, captura nuestra, fallos, tareas) y tests/test_analisis_ux.py: todas las pantallas cubiertas y cada hueco enlazado a una tarea existente | hecha |
+| N9.2 | Títulos de tarjeta a 2 líneas (hoy se cortan en una: «A Great Big Holiday J…») en Novedades, Lo mejor y Artista | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | X58: un título largo se ve en 2 líneas y un título corto no cambia la altura de la fila (móvil y escritorio) | pendiente |
+| N9.7 | Tamaño táctil: área de toque ≥ 44 px en «Ver todo», pie, casillas y enlaces de ficha y artista, sin cambiar su aspecto (WCAG 2.5.8) | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | X63: 0 controles visibles < 24 px en Novedades, Lo mejor, Filtros y ficha; «Ver todo», pie y casillas ≥ 44 px de alto | pendiente |
+| N9.3 | Pestañas de familia: indicio de que se desliza, pestaña activa siempre visible y «Géneros» alcanzable en móvil | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X59: a 412 px, tras deslizar #familias a la derecha «Géneros» está en pantalla y la pestaña activa es visible | pendiente |
+| N9.4 | Búsqueda: sin chips de fechas ni «Reciente» marcado al buscar, y estado vacío con salida (botón Quitar filtros dentro, qué se buscó, parecidos) | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X60: con q no hay chips de fechas marcados; una búsqueda sin resultados muestra en #contenido un botón que restablece y devuelve discos | pendiente |
+| N9.5 | Mi música vacío: botón «Ver novedades» y sin controles que no sirven | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X61: en ?milista=1 vacío hay un botón dentro de #contenido que lleva a Novedades | pendiente |
+| N9.6 | Ficha: sin reseñas una línea gris en vez de título grande, aire entre bloques, 4 acciones en una fila y control anterior/siguiente con un solo borde | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X62: ficha sin reseñas sin h3 vacío; las 4 acciones con el mismo top; margen entre bloques ≥ 16 px | pendiente |
+| N9.8 | Filtros: una sola sección «Fechas» (chips, y plegados «Elegir mes» y Desde/Hasta) y sin hueco vacío en «Año y mes» | site/index.html, tests/e2e/web.mjs, data/requisitos.yaml | X64: el panel tiene una sola cabecera de fechas y ninguna sección plegada deja más de 8 px de hueco | pendiente |
+| N9.9 | Calendario de Próximos: número del día legible sobre la portada (pastilla con fondo, contraste ≥ 4,5) | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | X65: cada celda con portada tiene el número con fondo opaco ≥ 80 % y contraste ≥ 4,5 | pendiente |
+| N9.10 | Géneros: fila pegajosa para saltar entre familias y barra inferior sin destino activo | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X66: tocar una familia desplaza hasta su bloque; ningún destino de la barra inferior activo en Géneros | pendiente |
+| N9.11 | Artista: estadísticas sin duplicados (Mejor valorado solo si es otro disco) y cifras etiquetadas («En nuestra base» / «Discografía conocida») | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X67: no hay dos estadísticas que apunten al mismo disco y las dos cifras llevan etiqueta distinta | pendiente |
+| N9.12 | Escritorio: los 4 destinos en la misma fila que la marca y el buscador (hoy dos barras apiladas, 48 px más) | site/index.html, tests/e2e/web.mjs, data/requisitos.yaml | X68: a 1280 px la cabecera mide ≤ 80 px y siguen los 4 destinos | pendiente |
+| N9.13 | Capturas «después», re-medida de §1 de docs/analisis-ux.md y envío al usuario como información | docs/analisis-ux.md, docs/capturas/n9/ | Controles < 24 px = 0, títulos en 2 líneas y capturas en docs/capturas/n9/ (despues-*) | pendiente |
 
 ## N0
 

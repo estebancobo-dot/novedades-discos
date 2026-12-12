@@ -21,6 +21,7 @@ fases:
   W10: [X10, X11, X12, X13, X14, R42, C21]          # móvil Android y discos conocidos primero (peticiones del 4-dic)
   W11: [X15, X16, X17, X18, X19]
   W12: [X20, P7, X21, X22, X23, X24, X25, X26, X27, X28, X29, X30, X31, X32, X34, X35, X38, X39, X40, X41, X42, X43, X44, X45, X46, X47, X48, X49, X51, X52, X53, X54, X55, X56, X37, X57]      # quejas del 5-dic y 6-dic: idioma, portadas, «Limpiar», ficha rápida
+  W13: [X58, X59, X60, X61, X63]      # análisis UX N9 (docs/analisis-ux.md, 12-dic): los huecos de cada pantalla, uno a uno
 requisitos:
 - id: R1
   texto: Web de novedades de country/americana/folk y hard rock/AOR
@@ -1440,3 +1441,33 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X57
+- id: X58
+  texto: 'Los títulos de las tarjetas y del ranking se leen enteros hasta en 2 líneas (no se cortan en una) y todas las tarjetas de una fila tienen la misma altura'
+  origen: data/tareas.yaml (N9.2), docs/analisis-ux.md
+  capa: web
+  comprobaciones:
+  - web:X58
+- id: X63
+  texto: 'Ningún control visible mide menos de 24 px (WCAG 2.5.8; los enlaces dentro de un texto están exentos) y «Ver todo» y las casillas tienen zona de toque de 44 px'
+  origen: data/tareas.yaml (N9.7), docs/analisis-ux.md
+  capa: web
+  comprobaciones:
+  - web:X63
+- id: X59
+  texto: 'En móvil las pestañas de familia avisan con un degradado de que hay más, «Géneros» se alcanza deslizando y la pestaña activa siempre se ve'
+  origen: data/tareas.yaml (N9.3), docs/analisis-ux.md
+  capa: web
+  comprobaciones:
+  - web:X59
+- id: X60
+  texto: 'Al buscar no hay fechas rápidas (se busca en todos los años) y una búsqueda sin resultados dice qué se buscó y ofrece un botón que quita los filtros'
+  origen: data/tareas.yaml (N9.4), docs/analisis-ux.md
+  capa: web
+  comprobaciones:
+  - web:X60
+- id: X61
+  texto: 'Mi música vacío tiene un botón «Ver novedades» dentro del contenido que lleva a Novedades'
+  origen: data/tareas.yaml (N9.5), docs/analisis-ux.md
+  capa: web
+  comprobaciones:
+  - web:X61

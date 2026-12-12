@@ -2054,6 +2054,76 @@ for (const ancho of [360, 412, 768, 1280]) {
   comprobar(/no es una copia/i.test(msg), `un archivo que no es una copia se rechaza con aviso («${msg}»)`, 'N4.26');
   await ctx.close();
 }
+// ---- N9 (12-dic, docs/analisis-ux.md): huecos de usabilidad medidos pantalla por pantalla ----
+const ctxN9 = (ancho = 412, extra = {}) => navegador.newContext({ viewport: { width: ancho, height: ancho < 768 ? 923 : 900 }, deviceScaleFactor: 1, isMobile: ancho < 768, hasTouch: ancho < 768, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce', ...extra });
+const listoN9 = async (p, url = '') => { await p.goto(BASE + url, { waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 }); await p.waitForTimeout(500); };
+// X58 (N9.2): un título largo se ve en 2 líneas (no se corta en una) y la altura de la tarjeta no depende del título
+for (const ancho of [412, 1280]) {
+  const ctx = await ctxN9(ancho); const p = await ctx.newPage();
+  await listoN9(p, '?desde=2000-01-01');
+  const r = await p.evaluate(() => {
+    const ts = [...document.querySelectorAll('.tarjeta .t-titulo')].filter(e => e.offsetParent);
+    const lh = e => parseFloat(getComputedStyle(e).lineHeight) || parseFloat(getComputedStyle(e).fontSize) * 1.2;
+    const largos = ts.filter(e => e.textContent.length > 40).slice(0, 5);
+    const lineas = e => Math.round(e.getBoundingClientRect().height / lh(e));
+    const alturas = new Set(ts.slice(0, 12).map(e => Math.round(e.getBoundingClientRect().height)));
+    return { n: ts.length, largos: largos.length, dos: largos.every(e => lineas(e) === 2), mas: ts.every(e => lineas(e) <= 2), alturas: [...alturas] };
+  });
+  comprobar(r.n > 0 && r.mas && (r.largos === 0 || r.dos) && r.alturas.length === 1, `N9.2 (${ancho} px): títulos largos en 2 líneas (${r.largos} largos), ninguno en más de 2 y misma altura en todas las tarjetas (${r.alturas})`, 'X58');
+  await ctx.close();
+}
+// X63 (N9.7): ningún control visible por debajo de 24 px (WCAG 2.5.8; los enlaces dentro de un texto están exentos) y «Ver todo» y casillas con zona de 44 px
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  const medir = () => p.evaluate(() => {
+    const vis = e => e.offsetParent && e.getBoundingClientRect().width > 0 && getComputedStyle(e).visibility !== 'hidden';
+    const enTexto = e => e.tagName === 'A' && e.closest('p, li, .pie');
+    const cs = [...document.querySelectorAll('button, input:not([type=hidden]), select, summary, [role=tab], a[href]')].filter(e => vis(e) && !enTexto(e) && !e.closest('[hidden], dialog:not([open])'));
+    const peq = cs.filter(e => { const r = e.getBoundingClientRect(); return r.width < 24 || r.height < 24; }).map(e => `${e.className || e.tagName}:${Math.round(e.getBoundingClientRect().width)}x${Math.round(e.getBoundingClientRect().height)}`);
+    const alto44 = [...document.querySelectorAll('.ver-todo, label.con-resenas')].filter(vis).filter(e => e.getBoundingClientRect().height < 43).length;
+    return { total: cs.length, peq: peq.slice(0, 6), alto44 };
+  });
+  await listoN9(p); const a = await medir();
+  await listoN9(p, '?orden=mejor'); const b = await medir();
+  await listoN9(p); await p.click('#abrirFiltros'); await p.waitForTimeout(400); const c = await medir();
+  comprobar(a.peq.length === 0 && b.peq.length === 0 && c.peq.length === 0 && a.alto44 + b.alto44 + c.alto44 === 0, `N9.7: 0 controles < 24 px en Novedades (${a.peq}), Lo mejor (${b.peq}) y Filtros (${c.peq}); «Ver todo» y casillas ≥ 44 px (${a.alto44 + b.alto44 + c.alto44} fallan)`, 'X63');
+  await ctx.close();
+}
+// X59 (N9.3): en móvil las pestañas de familia avisan de que hay más (degradado) y «Géneros», la última, se alcanza deslizando; la pestaña activa siempre se ve
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p);
+  const ini = await p.evaluate(() => { const n = document.querySelector('#familias'); return { mas: n.dataset.mas || '', desborda: n.scrollWidth > n.clientWidth }; });
+  await p.evaluate(() => { const n = document.querySelector('#familias'); n.scrollLeft = n.scrollWidth; });
+  await p.waitForTimeout(300);
+  const fin = await p.evaluate(() => { const n = document.querySelector('#familias'), g = n.querySelector('.f-generos').getBoundingClientRect(), r = n.getBoundingClientRect(); return { mas: n.dataset.mas || '', generos: g.left >= r.left - 1 && g.right <= r.right + 1 }; });
+  await p.click('#familias .f-generos'); await p.waitForTimeout(400);
+  const act = await p.evaluate(() => { const n = document.querySelector('#familias'), a = n.querySelector('[aria-selected="true"]').getBoundingClientRect(), r = n.getBoundingClientRect(); return a.left >= r.left - 1 && a.right <= r.right + 1; });
+  comprobar(ini.desborda && ini.mas.includes('der') && fin.generos && !fin.mas.includes('der') && act, `N9.3: degradado a la derecha al inicio («${ini.mas}»), «Géneros» visible al deslizar (${fin.generos}), sin degradado al final («${fin.mas}»), pestaña activa visible (${act})`, 'X59');
+  await ctx.close();
+}
+// X60 (N9.4): al buscar no hay chips de fechas (se busca en todos los años) y una búsqueda sin resultados ofrece, dentro del contenido, un botón que quita los filtros
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p, '?q=deerhoof');
+  const conBusqueda = await p.evaluate(() => ({ ocultos: document.querySelector('#rapidos').hidden, marcados: document.querySelectorAll('#rapidos [aria-pressed="true"]:not([hidden])').length && !document.querySelector('#rapidos').hidden, tarjetas: document.querySelectorAll('.tarjeta').length }));
+  await listoN9(p, '?q=zzzzqqq');
+  const vacio = await p.evaluate(() => ({ boton: !!document.querySelector('#contenido [data-vacio-salida="limpiar"]'), texto: document.querySelector('#contenido .vacio-caja')?.innerText || '' }));
+  await p.click('#contenido [data-vacio-salida="limpiar"]'); await p.waitForTimeout(500);
+  const tras = await p.evaluate(() => ({ q: document.querySelector('#q').value, tarjetas: document.querySelectorAll('.tarjeta').length }));
+  comprobar(conBusqueda.ocultos && !conBusqueda.marcados && conBusqueda.tarjetas > 0 && vacio.boton && /zzzzqqq/.test(vacio.texto) && tras.q === '' && tras.tarjetas > 0, `N9.4: al buscar las fechas rápidas se ocultan (${conBusqueda.ocultos}); sin resultados hay botón y dice qué se buscó («${vacio.texto.split('\n')[0]}»); al pulsarlo vuelven ${tras.tarjetas} discos`, 'X60');
+  await ctx.close();
+}
+// X61 (N9.5): Mi música vacío lleva a Novedades con un botón dentro del contenido
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p, '?milista=1');
+  const hay = await p.evaluate(() => !!document.querySelector('#contenido [data-vacio-salida="novedades"]'));
+  if (hay) { await p.click('#contenido [data-vacio-salida="novedades"]'); await p.waitForTimeout(500); }
+  const dest = await p.evaluate(() => ({ url: location.search, tarjetas: document.querySelectorAll('.tarjeta').length, activa: document.querySelector('#secciones [aria-current="page"], #secciones [aria-selected="true"], #secciones .activa')?.dataset.destino }));
+  comprobar(hay && !dest.url.includes('milista') && dest.tarjetas > 0, `N9.5: Mi música vacío tiene botón «Ver novedades» (${hay}) y lleva a Novedades (${dest.tarjetas} discos, sección ${dest.activa})`, 'X61');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta

@@ -787,3 +787,27 @@ dialog#ficha .ampliada .amp-x { position: absolute; top: 8px; right: 8px; width:
 .mi-copia { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .85rem; }
 .mi-copia button { font: inherit; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--borde, #ccc); background: transparent; color: inherit; cursor: pointer; }
 .mi-copia button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* N9.2: el título de la tarjeta y del ranking se lee entero, hasta en 2 líneas (en vez de cortarse en una) */
+.tarjeta .t-titulo, .r-titulo {
+  white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; text-overflow: ellipsis; overflow-wrap: anywhere;
+}
+.tarjeta .t-titulo { min-height: 2.4em; }      /* altura de 2 líneas reservada: la fila no baila entre títulos cortos y largos */
+
+/* N9.7: zonas de toque de al menos 44 px sin cambiar el aspecto ni empujar nada (WCAG 2.5.8: mínimo 24 px) */
+.ver-todo { padding: 15px 8px; margin: -15px -8px -15px 2px; display: inline-block; }
+input[type="checkbox"] { width: 24px; height: 24px; accent-color: var(--acento); flex: none; }
+label.con-resenas { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.info { min-width: 34px; min-height: 34px; display: inline-grid; place-items: center; }      /* N9.7: ⓘ de cada subgénero (era 17×19) */
+
+/* N9.3: degradado en el borde de las pestañas de familia cuando hay más fuera de la pantalla */
+.familias[data-mas~="der"] { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
+.familias[data-mas~="izq"] { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent); }
+.familias[data-mas~="izq"][data-mas~="der"] { -webkit-mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
+
+/* N9.4: estado vacío con salida */
+.vacio-caja { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding-top: 40px; }
+.vacio-caja p { margin: 0; }
+.vacio-nota { color: var(--tinta-suave); font-size: 13px; }
+.vacio-salida { min-height: 44px; padding: 0 18px; font-weight: 600; color: var(--acento); }
