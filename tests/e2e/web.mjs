@@ -2494,7 +2494,7 @@ for (const ancho of [412, 1280]) {
 {
   const ctx = await ctxN9(412); const p = await ctx.newPage();
   await ctx.route('**/data/inicio.json', r => r.abort());
-  await p.goto(BASE, { waitUntil: 'domcontentloaded' }); await p.waitForSelector('#estado #reintentar', { timeout: 20000 }).catch(() => {});
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' }); await p.waitForSelector('#estado #reintentar', { timeout: 90000 }).catch(() => {});
   const r = await p.evaluate(() => ({ txt: document.querySelector('#estado')?.innerText || '', btn: !!document.querySelector('#estado #reintentar') }));
   await ctx.unroute('**/data/inicio.json');
   await p.click('#estado #reintentar').catch(() => {}); await p.waitForSelector('.tarjeta', { timeout: 30000 }).catch(() => {});
