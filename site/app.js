@@ -1578,12 +1578,11 @@ function htmlRelacionados(d) {
 }
 
 async function abrirFicha(id) {
-  // parecidos y "más del artista" necesitan el índice completo: se pide a la vez que el detalle del disco
-  const completo = cargarRecientes();
   if (!POR_ID[id]) await cargarCompleto();
   const d = POR_ID[id]; if (!d) return;
   FICHA_ABIERTA = id;
   await (d._detalle || cargarDetalle(d));          // N3.2: la ficha sale con su detalle; el índice del año (0,5 MB) solo completa «Parecidos» y «Más del artista»
+  const completo = cargarRecientes();              // N9.75: el año se pide DESPUÉS del detalle (antes competía con él y en móvil lento la ficha tardaba más)
   const subs = d.subgeneros.map(s => `<button class="chip" data-filtro-sub="${esc(s)}" title="${esc(t("ficha.ver_sub", { nombre: nombreSub(s) }))}">${esc(nombreSub(s))}</button>`).join(" ");
   const descs = d.subgeneros.filter(s => tx(SUB[s], "descripcion")).map(s => `<p class="sub-desc"><b>${esc(nombreSub(s))}:</b> ${esc(tx(SUB[s], "descripcion"))}</p>`).join("");
   const fuentes = d.fuentes.map(f => `<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nombre)}</a>
@@ -1955,7 +1954,9 @@ Promise.all([primerasPortadas.then(() => fetch("data/inicio.json", { cache: "no-
     eventos(); actualizar();
     // el completo se pide en cuanto se usa la página (bajar, tocar, teclado); quien solo mira la portada no lo descarga
     const USO = ["scroll", "pointerdown", "keydown", "touchstart"];
-    const alUsar = () => { for (const ev of USO) removeEventListener(ev, alUsar, true); cargarRecientes(); };
+    // N9.75: con conexión lenta o ahorro de datos no se baja el año (722 KB) por tocar la pantalla: se pide cuando lo necesita lo que se hace
+    const conex = navigator.connection, rapida = !conex || (!conex.saveData && !/^(slow-2g|2g|3g)$/.test(conex.effectiveType || ""));
+    const alUsar = () => { for (const ev of USO) removeEventListener(ev, alUsar, true); if (rapida) setTimeout(cargarRecientes, 1500); };
     for (const ev of USO) addEventListener(ev, alUsar, { capture: true, passive: true });
     const m = location.hash.match(/disco=([^&]+)/);
     if (m) {            // enlace a un disco: debajo queda la portada, para que "atrás" cierre la ficha y no la web

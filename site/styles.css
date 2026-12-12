@@ -365,7 +365,7 @@ button.cal-dia { cursor: pointer; }
 .etiquetas span { font-size: 13px; border: 1px solid var(--linea); border-radius: 999px; padding: 2px 9px; color: var(--tinta-suave); }
 /* Reservar el sitio de las pestañas y del índice de meses antes de que lleguen los datos:
    si no, el contenido salta hacia abajo al cargar (CLS medido con Lighthouse: 0,87). */
-.familias:empty { min-height: 43px; }
+.familias:empty { min-height: 41px; }   /* N9.73: igual que con los botones (40,75), para que al llegar los datos nada se mueva */
 .meses:empty { display: flex; visibility: hidden; min-height: 33px; }
 /* mientras cargan los datos, el contenido ocupa la pantalla: el pie no aparece arriba para luego saltar */
 main#contenido { min-height: 100vh; }
@@ -928,3 +928,6 @@ small { font-size: 13px; }
 #ficha .f-cuerpo .descs, #ficha .f-cuerpo .chips + p { margin-bottom: 4px; }
 #ficha #fServicio { min-height: 40px; border: 1px solid var(--linea); border-radius: 10px; background: var(--superficie); color: var(--tinta); padding: 6px 12px; font: inherit; margin-left: 6px; }
 #ficha #verListas { margin-top: 8px; }
+
+/* N9.73: los atajos de fecha ocupan su sitio antes de llegar los datos (antes 10 px → 44 px y toda la portada se movía: CLS 0,075) */
+.rapidos:empty { min-height: 44px; }
