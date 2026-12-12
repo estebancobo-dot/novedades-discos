@@ -34,7 +34,8 @@ _RX_NOMBRE = re.compile(r"""name\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s/>]+))""", re
 
 # ------------------------------------------------------------------ texto de Wikipedia
 def _balanceado(texto: str, inicio: int) -> int:
-    """Posición justo después del «}}» que cierra la plantilla que empieza en `inicio` («{{»)."""
+    """Posición justo después del «}}» que cierra la plantilla que empieza en `inicio` («{{»); -1 si nunca se cierra (C2: antes
+    devolvía el final del texto y la plantilla se tragaba el resto del artículo, mezclando discos)."""
     prof, i = 0, inicio
     while i < len(texto) - 1:
         par = texto[i:i + 2]
@@ -49,7 +50,7 @@ def _balanceado(texto: str, inicio: int) -> int:
                 return i
             continue
         i += 1
-    return len(texto)
+    return -1
 
 
 def plantilla(texto: str, nombres: list[str]) -> str | None:
@@ -59,7 +60,7 @@ def plantilla(texto: str, nombres: list[str]) -> str | None:
     if not m:
         return None
     fin = _balanceado(texto, m.start())
-    return texto[m.end():fin - 2]
+    return None if fin < 0 else texto[m.end():fin - 2]
 
 
 def _partir(cuerpo: str) -> list[str]:

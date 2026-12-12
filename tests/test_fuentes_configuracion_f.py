@@ -32,5 +32,5 @@ def test_twangville_excluye_premiere():
 def test_folking_y_bpm_sin_www():
     f = _fuentes()
     for i in ("folking", "beatsperminute"):                             # F3-10
-        todo = f[i]["urls"] + [f[i]["paginacion"]["plantilla"]]
+        todo = f[i]["urls"] + ([f[i]["paginacion"]["plantilla"]] if f[i].get("paginacion") else [])
         assert all("://www." not in u for u in todo), i

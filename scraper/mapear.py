@@ -151,6 +151,13 @@ def tiene_palabra_de_genero(etiqueta: str, tax: Taxonomia, extra: list[str]) -> 
                                      "pop", "jazz", "soul", "funk", "tronic", "psych", "goth", "doom", "thrash", "grind"))
 
 
+def auditar_regla_ninguno(mapeo: dict, tax: Taxonomia, extra: list[str]) -> list[str]:
+    """T-M1: etiquetas que la regla «sin palabra de género» dejó en «ninguno» (origen `regla`) y que hoy SÍ llevan una palabra de género
+    (porque el vocabulario creció) o que la regla de palabras resuelve: son los falsos «ninguno» que se pierden en silencio."""
+    return sorted(k for k, v in mapeo.items() if v.get("origen") == "regla" and v.get("subgenero") == "ninguno"
+                  and (tiene_palabra_de_genero(v["etiqueta"], tax, extra) or por_palabras(v["etiqueta"], tax)))
+
+
 def por_palabras(etiqueta: str, tax: Taxonomia) -> str | None:
     """Subgénero cuando la etiqueta contiene, como palabras enteras, un alias único de la taxonomía
     («Finnish Death Metal» → death-metal; «female fronted punk» → punk). Gana el alias más largo; si
@@ -197,8 +204,16 @@ def main(args: list[str] | None = None) -> int:
     # 0) Regla sin coste: sin ninguna palabra de género → "ninguno" (nombres, títulos, sellos, lugares).
     #    Revisada a mano en una muestra (28-nov-2026): 3202 de 3776 etiquetas, sin errores en la muestra.
     reglas = cargar_yaml(config["rutas"]["taxonomia"]).get("reglas") or {}
+    extra = [str(x) for x in reglas.get("palabras_de_genero", [])] + [str(x) for x in (config.get("reglas") or {}).get("palabras_de_genero_extra", [])]
+    if "--auditar" in args:      # T-M1: devuelve a «pendiente» los falsos «ninguno» (solo lecturas; no llama a ningún servicio)
+        malos = auditar_regla_ninguno(mapeo, tax, extra)
+        for k in malos:
+            mapeo[k].update({"subgenero": "pendiente", "origen": "", "nota": "auditoría: la regla «sin palabra de género» se equivocó"})
+        if malos:
+            guardar_mapeo(p, mapeo)
+        print(f"Auditoría de la regla «sin palabra de género»: {len(malos)} falsos «ninguno» devueltos a pendiente: {', '.join(malos[:20])}")
+        return 0
     if reglas.get("ninguno_sin_palabra_de_genero", True):
-        extra = [str(x) for x in reglas.get("palabras_de_genero", [])]
         por_regla = [k for k in pend if not tiene_palabra_de_genero(mapeo[k]["etiqueta"], tax, extra)]
         for k in por_regla:
             mapeo[k].update({"subgenero": "ninguno", "origen": "regla", "fecha": hoy,
