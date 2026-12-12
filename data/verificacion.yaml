@@ -41,3 +41,4 @@ cambios:
   - {tarea: N9.77, ver: "Detalle del disco pedido al acercar o tocar la tarjeta", archivo: app.js, marca: "N9.77"}
   - {tarea: N9.76, ver: "Semanas lejanas sin pintar hasta acercarse", archivo: styles.css, marca: "content-visibility: auto"}
   - {tarea: N9.75, ver: "La ficha no baja el año con conexión lenta", archivo: app.js, marca: "conexionRapida"}
+  - {tarea: N9.80, ver: "El año entero solo se baja al llegar a «Parecidos»", archivo: app.js, marca: "pintarRelacionados"}

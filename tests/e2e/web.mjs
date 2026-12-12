@@ -2599,6 +2599,20 @@ for (const [ancho, tope] of [[412, 0.06], [1280, 0.03]]) {
   comprobar(anios.length === 0 && hay, `N9.75: con 3G abrir una ficha no pide el año (${anios.length} peticiones al año) y la ficha sale igual`, 'X103');
   await ctx.close();
 }
+// X104 (N9.80): el «n.º X de AAAA» llega en el detalle del disco (sin bajar el año) y coincide con el que sale de calcularlo con el año entero
+{
+  const ctx = await ctxN9(412); const p = await ctx.newPage(); const anios = [];
+  p.on('request', r => { if (/data\/anio\/\d{4}\.json/.test(r.url())) anios.push(r.url()); });
+  await listoN9(p); anios.length = 0;
+  const id = await p.evaluate(() => { const a = HOY.slice(0, 4); return DATOS.discos.filter(d => d.fecha.startsWith(a) && d.puntos > 0).sort((x, y) => y.puntos - x.puntos || y.fecha.localeCompare(x.fecha))[0].id; });
+  await p.evaluate(i => abrirFicha(i), id); await p.waitForSelector('#ficha[open] .f-cuerpo', { timeout: 30000 }); await p.waitForTimeout(600);
+  const antes = anios.length;
+  const r = await p.evaluate(async i => { const d = POR_ID[i], a = d.fecha.slice(0, 4); const detalle = d.puesto_anio; await cargarAnios([a]);
+    const orden = DATOS.discos.filter(x => x.fecha.startsWith(a)).sort((x, y) => y.puntos - x.puntos || y.fecha.localeCompare(x.fecha));
+    return { detalle, calculado: orden.findIndex(x => x.id === i) + 1, texto: document.querySelector('#ficha .f-puesto')?.textContent || '' }; }, id);
+  comprobar(antes === 0 && r.detalle === r.calculado && r.detalle >= 1 && new RegExp('\\b' + r.detalle + '\\b').test(r.texto), `N9.80: el puesto del año viene en el detalle (${r.detalle}) igual que calculado con el año (${r.calculado}), sin pedir el año al abrir (${antes} peticiones); texto «${r.texto.replace(/\s+/g, ' ')}»`, 'X104');
+  await ctx.close();
+}
 }
 await navegador.close();
 servidor.close();

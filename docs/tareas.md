@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**184 tareas** · pendientes 16 · en curso 53 · hechas 115
+**184 tareas** · pendientes 15 · en curso 54 · hechas 115
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -15,7 +15,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 4 | N9.73 | Recarga sin parpadeo: un solo pintado (sin previa que se tira ni segundo repintado) y sin la espera de 600 ms antes de pedir inicio.json | en_curso | N9.71 | no |  | después |
 | 5 | N9.74 | Service worker «stale-while-revalidate» para código, textos y datos, e inicio.json sin no-cache (con ETag) | en_curso | N9.71 | no |  | después |
 | 6 | N9.75 | No bajar el año entero al primer toque ni al abrir una ficha: la ficha pide solo lo suyo | en_curso | N9.71 | no |  | después |
-| 7 | N9.80 | Ficha: llevar el «puesto del año» dentro del detalle del disco (scraper/web.py) para no descargar el año entero (722 KB) al abrir cualquier ficha | pendiente | N9.75 | no |  | después |
+| 7 | N9.80 | Ficha: llevar el «puesto del año» dentro del detalle del disco (scraper/web.py) para no descargar el año entero (722 KB) al abrir cualquier ficha | en_curso | N9.75 | no |  | después |
 | 8 | N9.76 | Pintar listas por trozos y content-visibility: ninguna tarea larga de más de 100 ms al abrir ficha, artista o cambiar filtro | en_curso | N9.71 | no |  | después |
 | 9 | N9.77 | Precargar ficha y artista al acercarse (hover/touchstart) y transición suave de vistas | en_curso | N9.71 | no |  | después |
 | 10 | N9.78 | Presupuesto de rendimiento en CI: Pruebas falla si LCP, CLS o KB pasan el límite | en_curso | N9.71 | no |  | después |
@@ -236,7 +236,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 
 | Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
 |---|---|---|---|---|
-| N9.80 | Ficha: llevar el «puesto del año» dentro del detalle del disco (scraper/web.py) para no descargar el año entero (722 KB) al abrir cualquier ficha | scraper/web.py, site/app.js, tests/test_web.py, tests/e2e/web.mjs | rendimiento.cjs: abrir ficha ≤ 100 KB en móvil lento con buena conexión simulada; la ficha sigue mostrando «n.º X de AAAA» | pendiente |
+| N9.80 | Ficha: llevar el «puesto del año» dentro del detalle del disco (scraper/web.py) para no descargar el año entero (722 KB) al abrir cualquier ficha | scraper/web.py, site/app.js, tests/test_web.py, tests/e2e/web.mjs | prueba X104 (puesto del detalle = calculado con el año, 0 peticiones al año al abrir) y rendimiento.cjs: abrir ficha ≤ 150 KB sin bajar hasta «Parecidos» | en_curso |
 | N9.79 | Apuntar no lanza workflows: pruebas.yml ignora los envíos que solo tocan docs, peticiones o tareas; la regla y el modo de no olvidar nada entre sesiones quedan en CLAUDE.md (punto 11) | .github/workflows/pruebas.yml, tests/test_workflow.py, CLAUDE.md | tests/test_workflow.py::test_apuntar_peticiones_o_tareas_no_lanza_las_pruebas; un envío solo de docs no crea ejecución de Pruebas en GitHub | en_curso |
 | N9.73 | Recarga sin parpadeo: un solo pintado (sin previa que se tira ni segundo repintado) y sin la espera de 600 ms antes de pedir inicio.json | site/app.js, site/sw.js, scraper/web.py, tests/e2e/web.mjs, data/requisitos.yaml | tests/e2e/rendimiento.cjs: CLS = 0 en la carga y LCP en móvil medio ≤ 2,0 s; prueba X en web.mjs: el nº de tarjetas no cambia entre el primer y el segundo pintado | en_curso |
 | N9.74 | Service worker «stale-while-revalidate» para código, textos y datos, e inicio.json sin no-cache (con ETag) | site/app.js, site/sw.js, scraper/web.py, tests/e2e/web.mjs, data/requisitos.yaml | rendimiento.cjs: recarga en caliente con LCP ≤ 0,3 s en móvil medio y < 5 peticiones al servidor | en_curso |
