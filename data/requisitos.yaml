@@ -28,6 +28,7 @@ fases:
   W16: [X96, X97, X98, X99]      # ficha del álbum completa (N9.63–N9.69, docs/web.md)
   W19: [X123, X124, X125, X126, X127, X128, X129, X130]      # página del artista, solo web (N9.88, A1–A16 de docs/web.md)
   W20: [X131, X132, X133, X134, X135, X136, X137]      # fluidez de la web (N9.94, F1–F8 de docs/web.md «Fluidez y arquitectura de la web»)
+  W21: [X138, X139]      # contraste de bordes de campos y foco del panel (N9.24, WCAG 1.4.11 y 2.4.11)
   W18: [X120, X121, X122]      # cabecera en una fila, teclado y filtro «Reseñado por» (N9.12, N9.22, N9.62, docs/web.md)
 requisitos:
 - id: R1
@@ -1851,3 +1852,15 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X137
+- id: X138
+  texto: 'N9.24: el borde de los campos de texto, fechas y selectores se distingue del fondo con al menos 3:1 en claro y oscuro (WCAG 1.4.11); con el panel de filtros abierto el foco queda dentro y lo de detrás no se puede tabular, al cerrarlo vuelve al botón, y Tab cierra la lista de sugerencias (WCAG 2.4.11)'
+  origen: data/tareas.yaml (N9.24), docs/web.md «Contraste y foco»
+  capa: web
+  comprobaciones:
+  - web:X138
+- id: X139
+  texto: 'N9.88: abrir directamente la página de un artista en escritorio no mueve la maqueta (CLS ≤ 0,02; antes 0,106): sin pestañas de familia, con la barra de página y el ancho de 1040 px reservados desde el primer pintado'
+  origen: data/tareas.yaml (N9.88), docs/web.md «Rendimiento» (artista_directo)
+  capa: web
+  comprobaciones:
+  - web:X139

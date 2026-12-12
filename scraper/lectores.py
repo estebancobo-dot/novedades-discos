@@ -244,6 +244,7 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
     desde_txt, hasta_txt = tcfg.pop("desde", None), tcfg.pop("hasta", None)
     por_fechas = bool((cfg.get("paginacion") or {}).get("fechas"))
     rx_fpag = _rx(cfg.get("fecha_pagina"))
+    vistas: set = set()          # F1-01: si una página repite entera lo ya leído, la paginación se acabó
     for url in _urls(cfg, hoy, desde):
         try:
             r = nav.get(url)
@@ -278,6 +279,12 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
             it.fecha_tipo = cfg.get("fecha_es", "lanzamiento")
             if it.fecha_tipo == "publicacion":
                 it.fecha_publicacion = it.fecha
+        claves = {(i.artista, i.titulo) for i in nuevos}
+        repetida = bool(claves) and claves <= vistas and bool(cfg.get("paginacion")) and not por_fechas
+        vistas |= claves
+        if repetida:
+            res.detalle += f" {url} → página repetida: fin de la paginación;"
+            break
         res.items.extend(nuevos)
         por_anios = bool((cfg.get("paginacion") or {}).get("anios"))
         if cfg.get("paginacion") and not por_fechas and not por_anios and (not nuevos or _todo_antiguo([i.fecha for i in nuevos], desde)):

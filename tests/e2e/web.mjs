@@ -2897,6 +2897,40 @@ if (corre('C')) {
     comprobar(/const VERSION = "v(1[3-9]|[2-9]\d)"/.test(swJs) && /app\\\.js\|styles\\\.css/.test(swJs) && /stale-while-revalidate/.test(swJs) && /<script src="app\.js\?v=[0-9a-f]{8}"/.test(indexHtml) && /href="styles\.css\?v=[0-9a-f]{8}"/.test(indexHtml),
       'N9.94 (F8): sw.js (v13 o más) sirve el cascarón de lo guardado y actualiza detrás, e index.html pide app.js?v=<hash> y styles.css?v=<hash>', 'X137');
   }
+  // X138 (N9.24): borde de campos ≥ 3:1 (WCAG 1.4.11), claro y oscuro; panel de filtros: lo de detrás no recibe el foco y al cerrar vuelve al botón; Tab cierra las sugerencias
+  {
+    const lum = c => { const [r, g, b] = c.match(/[\d.]+/g).map(Number).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+    const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+    const peor = {};
+    for (const esquema of ['light', 'dark']) {
+      const ctx = await ctxN9(412, { colorScheme: esquema }); const p = await ctx.newPage(); await listoN9(p);
+      const m = await p.evaluate(() => [...document.querySelectorAll('#q, #orden, #anio')].filter(e => e.offsetParent).map(e => { const k = getComputedStyle(e); return [e.id, k.borderTopColor, getComputedStyle(document.body).backgroundColor]; }));
+      peor[esquema] = Math.min(...m.map(([, b, f]) => cr(b, f)), 99); peor[esquema + 'n'] = m.length;
+      if (esquema === 'light') {
+        await p.click('#abrirFiltros'); await p.waitForTimeout(300);
+        const dentro = await p.evaluate(() => { const e = document.activeElement; return !!e && !!e.closest('#panel'); });
+        const inertDetras = await p.evaluate(() => document.querySelector('#contenido').inert && document.querySelector('header.cab').inert);
+        await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+        const vuelve = await p.evaluate(() => document.activeElement && document.activeElement.id === 'abrirFiltros' && !document.querySelector('#contenido').inert);
+        await p.focus('#q'); await p.keyboard.type('wil'); await p.waitForTimeout(700);
+        const abiertas = await p.evaluate(() => !document.querySelector('#sugerencias').hidden); await p.keyboard.press('Tab'); await p.waitForTimeout(100);
+        const cerradas = await p.evaluate(() => document.querySelector('#sugerencias').hidden);
+        comprobar(dentro && inertDetras && vuelve && (!abiertas || cerradas), `N9.24 (2.4.11): al abrir los filtros el foco está dentro (${dentro}), lo de detrás es inert (${inertDetras}), al cerrar vuelve al botón (${vuelve}) y Tab cierra las sugerencias (${abiertas ? cerradas : 'sin sugerencias aquí'})`, 'X138');
+      }
+      await ctx.close();
+    }
+    comprobar(peor.light >= 3 && peor.dark >= 3 && peor.lightn > 0, `N9.24 (1.4.11): borde de los campos ≥ 3:1 sobre el fondo, peor caso claro ${peor.light.toFixed(2)} y oscuro ${peor.dark.toFixed(2)}`, 'X138');
+    // X139 (N9.88): abrir ?artista= directo en escritorio no mueve la maqueta (antes CLS 0,106: la cabecera encogía 52 px y la columna pasaba de 1280 a 1040 px)
+    {
+      const ctx = await ctxN9(1280); const p = await ctx.newPage();
+      await p.addInitScript(() => { window.__cls = 0; new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); });
+      const q0 = await ctx.newPage(); await listoN9(q0); const nombre = await q0.evaluate(() => DATOS.discos.find(d => d.artista && !/[,&]/.test(d.artista)).artista); await q0.close();
+      await p.goto(BASE + '?artista=' + encodeURIComponent(nombre), { waitUntil: 'domcontentloaded' });
+      await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && document.querySelector('#contenido .a-nombre'), null, { timeout: 30000 }); await p.waitForTimeout(800);
+      const cls = await p.evaluate(() => window.__cls); await ctx.close();
+      comprobar(cls <= 0.02, `N9.88: abrir ?artista=${nombre} en escritorio mueve la maqueta ${cls.toFixed(3)} (máx. 0,02; antes 0,106)`, 'X139');
+    }
+  }
 }
 }
 await navegador.close();

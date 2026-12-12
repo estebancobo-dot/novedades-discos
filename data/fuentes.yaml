@@ -1282,6 +1282,7 @@ fuentes:
   rol: resena
   mixta: true
   lector: rss
+  activa: false                 # dominio suspendido (302 a página de cuenta suspendida, 12-dic-2026; F3-01)
   # robots.txt permite leer (comprobado 8-dic-2026); titulares «Título – Artista»
   urls: [https://folkandtumble.com/audio-category/album-reviews/feed/]
   paginacion: {plantilla: "https://folkandtumble.com/audio-category/album-reviews/feed/?paged={n}", desde: 2, hasta: 30}
