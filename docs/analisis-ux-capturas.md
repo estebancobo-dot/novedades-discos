@@ -93,3 +93,9 @@ Hasta que no esté marcada «revisada» la captura, no cuenta en `tests/test_ana
 | rym/lote2_02 | Artista → Live/EP (repetida) | Idéntica a lote1_17 | — |
 | rym/lote2_03 | Artista → EP/Single (repetida) | Idéntica a lote1_18 | — |
 | rym/lote2_04 | Artista → videos/«Appears on» (repetida) | Idéntica a lote1_19 | — |
+| rym/lote2_05 | Artista → recopilatorios (repetida) | Idéntica a lote1_20 | — |
+| rym/lote2_06 | «All Genres» (/genres/) | Título enorme + botón azul de compartir; cada género es una tarjeta redondeada (radio ~20 px CSS, fondo azul oscuro) con portada apilada (3 cartas) a la izquierda, nombre del género en azul grande, descripción de 3–5 líneas y botón ancho «Show 6 subgenres» (Ambient, Blues 20…) | Nuestra pantalla Géneros agrupa por familia con chips; no tiene descripción corta por género ni «cuántos subgéneros» (nuestra taxonomía es cerrada y plana) |
+| rym/lote2_07 | Géneros (sigue) | Classical Music («Show 219 subgenres»), Country (29), Dance; todas con descripción de una frase; botón de ~55 px CSS de alto | Idea útil: frase breve que explique cada familia |
+| rym/lote2_08 | Géneros (sigue) | Dance 345, Easy Listening 7, Electronic 422 | Ídem |
+| rym/lote2_09 | Géneros (sigue) | Experimental 37, Folk 472; la barra de scroll lateral muestra página muy larga (~5 pantallas para 8 géneros) | Nuestra pantalla Géneros ya tiene saltos por familia (N9.10) |
+| rym/lote2_10 | Géneros (sigue) | Hip Hop 107, Industrial/Noise | Ídem |
