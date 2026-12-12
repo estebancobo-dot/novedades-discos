@@ -1,0 +1,1175 @@
+# Análisis UX y de diseño, pantalla por pantalla (N9.1, 12-dic-2026)
+
+> **AVISO (12-dic, corregido a petición del usuario): esta primera versión es INCOMPLETA y se está rehaciendo.**
+> No se abrieron las 105 capturas que hizo el usuario (`docs/referencias/`), no se volvió a visitar ninguna web de
+> referencia (lo de Metacritic, NMT, ADM, etc. sale del resumen del 28-nov), las guías se citaron por el resumen de
+> una búsqueda (ninguna página leída entera), no se midieron estilos ni parámetros (tipografía, color, tamaños,
+> espacios) y faltan partes de nuestra web. Lo único firme: las capturas y medidas de nuestra web de §1 y los
+> huecos que salen de ellas. Rehacer = tareas N9.14 a N9.17 en `data/tareas.yaml`. Los cambios de código N9.2-N9.11
+> están **hechos solo en local, sin validar en GitHub**.
+
+Sustituye al borrador del 7-dic (descartado). Hecho con Sonnet, a petición del usuario («seguimos con Sonnet,
+pero hazlo bien»). Método repetible: capturas nuevas con `node` + Playwright (móvil 412 × 923, escritorio
+1280 × 900, datos reales de `site/data`), medidas con JavaScript en la propia página (tamaño de los controles,
+posición del primer contenido, nº de controles visibles) y comparación con las referencias de
+`docs/estado-del-arte/` y con guías publicadas.
+
+## 0. Qué fuentes se usan y qué se pudo comprobar (honestidad)
+
+| Tipo | Fuente | Cómo se usó |
+|---|---|---|
+| Referencia vista **en directo** | Metacritic, AnyDecentMusic?, New Music Tracker, Pitchfork, Bandcamp Daily, Musicboard, ListenBrainz | Capturas del 28-nov en `docs/estado-del-arte/*/` (móvil y escritorio) y su estructura (`NN.json`) |
+| Referencia **no abierta por el navegador** | Album of the Year, Rate Your Music, AllMusic | Bloquean a navegadores automáticos (Cloudflare; no se salta). **ERROR de la primera versión:** el usuario aportó 105 capturas suyas (`docs/referencias/`: AllMusic 17, AOTY 34, RYM 54) y no se abrieron; todo lo marcado «(indirecto)» debe sustituirse por lo visto en ellas (N9.14) |
+| Guías de usabilidad | NN/g, Baymard, W3C (WCAG 2.2, WAI-ARIA), Apple HIG, Material | Búsquedas del 12-dic. Cada guía se cita con lo que **se pudo leer**; lo que la búsqueda no confirmó se dice. Las páginas de pago de Baymard solo se vieron en resumen |
+| Nuestra web | `site/` con datos reales | Capturas nuevas en `docs/capturas/n9/` (`NN-pantalla-movil.jpg` y `-escritorio.jpg`; esa carpeta no se sube a git, se regenera con `python3 -m http.server -d site 8765` y `node tests/e2e/capturas_n9.cjs`) y las medidas en `medidas-movil.json` |
+
+### Guías usadas (con su enlace y lo que dicen)
+
+| Id | Guía | Qué dice (lo confirmado) |
+|---|---|---|
+| G1 | [NN/g, *Applying filters*](https://www.nngroup.com/articles/applying-filters/) | En móvil, filtrado **por lotes** con botón «Aplicar»: las cargas son lentas y se evitan combinaciones sin resultados |
+| G2 | [Baymard, filtros aplicados](https://baymard.com/blog/how-to-design-applied-filters) y [UI de filtros](https://baymard.com/learn/ecommerce-filter-ui) | Mostrar los filtros aplicados como etiquetas que se quitan, encima de los resultados; el botón de filtros siempre a mano; botón de resultados fijo; al volver con «Atrás» los filtros siguen |
+| G3 | [W3C, WCAG 2.2 — 2.5.8 Tamaño del objetivo (mínimo)](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/) | Objetivos táctiles ≥ 24 × 24 px CSS (nivel AA, con excepciones por separación); se recomienda 44 × 44 (AAA) |
+| G4 | WCAG 2.2 — 2.4.11 Foco no oculto | Un elemento con foco no puede quedar tapado por cabeceras fijas, banners o capas |
+| G5 | [NN/g, *Empty state interface design*](https://nngroup.com/articles/empty-state-interface-design) | El estado vacío debe dar ayuda contextual: instrucciones breves y explícitas o un enlace directo a los pasos para llenarlo |
+| G6 | [Baymard, autocompletado](https://baymard.com/guidelines/363-displaying-autocomplete-suggestions) (resumen público) | Las sugerencias son «esenciales»; solo el 19 % de las webs acierta todos los detalles. No se pudo leer el texto completo |
+| G7 | NN/g, patrones de navegación móvil y Apple HIG / Material (ya citados en `docs/ux-navegacion.md`) | Barra inferior con 3-5 destinos, navegación no escondida. La búsqueda confirmó 44 pt (iOS) y 48 dp (Android) solo en fuentes secundarias, no en Apple |
+| G8 | W3C, WAI-ARIA APG: diálogo modal, pestañas, combobox | Diálogo con `role=dialog`, `aria-modal` y nombre; combobox con `aria-controls`; la búsqueda **no** devolvió la regla de devolver el foco ni las teclas de las pestañas: están sin confirmar en este estudio |
+
+## 1. Medidas de nuestra web (móvil 412 px, datos reales)
+
+| Pantalla | Controles visibles en la 1ª pantalla | Controles < 24 px | Controles 24–44 px | Primer contenido (px desde arriba) |
+|---|---|---|---|---|
+| Novedades | 31 | 12 (7 × «Ver todo ›» 57×15, pie 15 px) | 37 | 164 |
+| Lo mejor | 30 | 5 (casilla 13×13, pie) | 27 | 120 |
+| Próximos | 39 | — | — | 172 |
+| Ficha | 45 | 33 (incluye los de la lista de detrás) | 57 | — |
+| Filtros | 26 | 68 contando la página de detrás | 152 | — |
+
+Lo que ya está bien (se mantiene): una sola `h1`; nada se desborda en horizontal (`scrollWidth` = 412); barra
+inferior de 4 destinos; ficha como página con flecha atrás; filtros por lotes con botón «Ver N discos» fijo
+(G1, G2); etiquetas de filtros activos que se quitan (G2); calendario con contador por día; géneros con
+descripción y recuento.
+
+## 2. Pantalla por pantalla
+
+Formato: **Referencias** (qué hacen) · **Guías** · **Nuestra captura** · **Lo que falla** (con id de hueco, su
+tarea y cómo se valida). Un hueco sin tarea no existe: todos tienen la suya (§4).
+
+### 2.1 Novedades (portada por semanas) — capturas `1-novedades-*`
+
+- **Referencias.** New Music Tracker: semanas de viernes a jueves con «Esta semana / Destacados / Populares»,
+  tarjeta con portada, **título completo con remate**, artista, fecha · género. Metacritic y AnyDecentMusic: la
+  nota en un cuadro de color sobre la tarjeta. ListenBrainz: agrupado por día con línea de tiempo. AOTY
+  (indirecto): novedades por semana y por fecha.
+- **Guías.** G2 (filtros aplicados visibles), G7 (navegación visible).
+- **Lo nuestro.** Marca + buscador + Filtros; pestañas de familia; fechas rápidas; bloque «Esta semana»; barra
+  inferior. Primer disco a 164 px.
+- **Huecos.**
+  - **NOV-1** Los títulos de la tarjeta se cortan en **una** línea («A Great Big Holiday J…», «Delta Blues &
+    Vacuum…»): en NMT y en Metacritic el título se lee entero. → **N9.2**. Valida X58.
+  - **NOV-2** Las pestañas de familia se cortan en el borde y la décima, **«Géneros», no se ve** en móvil: la
+    única entrada a la lista de subgéneros está escondida; sin indicio de que se desliza. → **N9.3**. Valida X59.
+  - **NOV-3** Con una búsqueda activa sigue marcado «Reciente» aunque la búsqueda mira todos los años (ver 2.7).
+    → **N9.4**.
+  - **NOV-4** «Ver todo ›» mide 57 × 15 px (G3: mínimo 24). → **N9.7**.
+  - **NOV-5 (observado, sin tarea)** Los cinco puntos de cada tarjeta se parecen a un indicador de página; ya
+    están explicados en el enlace «¿Qué significan las marcas?». Se deja: el usuario pidió ese enlace.
+
+### 2.2 Lo mejor — capturas `2-lo-mejor-*`
+
+- **Referencias.** Metacritic: orden por Metascore, fecha o nota de usuarios, filtro por año. AOTY (indirecto):
+  rankings ponderados por nº de reseñas, por género, con mínimo de reseñas y periodo. Pitchfork: «Best New
+  Albums» aparte.
+- **Lo nuestro.** Año + periodo (Año/Mes/Semana) + «Un disco por artista»; ranking con nota en cuadro de color,
+  «MUST-HEAR», nº de reseñas y de listas. Es la pantalla más cercana a las referencias.
+- **Huecos.**
+  - **LOM-1** El título del disco vuelve a cortarse («you seem pretty sad for a …»). → N9.2.
+  - **LOM-2** Casilla «Un disco por artista» de 13 × 13 px. → N9.7.
+  - **LOM-3 (observado)** El párrafo de cómo se ordena ocupa 4 líneas antes del primer disco; se acepta porque es
+    la transparencia que se pidió («decir cómo se calcula»).
+
+### 2.3 Próximos — capturas `3-proximos-*`
+
+- **Referencias.** AOTY (indirecto): «Upcoming» por fecha. ListenBrainz: línea de tiempo por día. Freshwax
+  (GitHub): calendario `.ics`.
+- **Lo nuestro.** Calendario del mes con portada y contador por día + «Más esperados»; al tocar un día salen sus discos.
+- **Huecos.**
+  - **PRO-1** El número del día va **encima de la portada sin fondo**: el 1, el 7 y el 16 se leen mal sobre
+    imágenes claras o con dibujo (WCAG 1.4.11, contraste de componentes). → **N9.9**. Valida X65.
+  - **PRO-2 (observado)** Media pantalla queda vacía bajo el calendario hasta tocar un día. Se acepta: la
+    indicación «Toca un día» está; abrir de oficio el día de hoy se valora en N9.9 como opción.
+
+### 2.4 Mi música — capturas `4-mi-musica-*`
+
+- **Referencias.** NMT: «Escuchar luego / Escuchado / Favorito» en la ficha. AOTY (indirecto): «Spin list».
+  Musicboard: biblioteca personal con cuenta.
+- **Guías.** G5 (estado vacío con enlace directo a los pasos).
+- **Lo nuestro.** Vacío: una frase centrada y 700 px de fondo en blanco, con las pestañas de familia y el
+  botón Filtros (que no sirven aquí).
+- **Huecos.**
+  - **MIA-1** El estado vacío no tiene botón: dice qué hacer pero no lleva a ningún sitio (G5). → **N9.5**. Valida X61.
+  - **MIA-2** Se muestran controles sin efecto (fechas rápidas ya ocultas; familias y Filtros siguen). → N9.5.
+
+### 2.5 Ficha de disco — capturas `9-ficha-*`
+
+- **Referencias.** Metacritic: nota grande + barra positivas/mixtas/negativas, reseñas como tarjetas con extracto.
+  ADM: nota en cuadro negro y todas las reseñas con «Read review». NMT: migas, Escuchar luego/Escuchado/Favorito,
+  pistas con duración, «Más de este artista». AOTY (indirecto): discos parecidos, listas de fin de año.
+- **Guías.** G4 (foco no tapado), G8 (diálogo: nombre, foco), G5.
+- **Lo nuestro.** Barra con flecha atrás, título y flechas anterior/siguiente; portada grande; migas; fecha ·
+  sello; botones Escuchar luego / Escuchado / Favorito / Compartir; subgénero con descripción; reseñas; pistas;
+  Escuchar; Comprar; Parecidos. Tiene casi todo lo de NMT y Metacritic.
+- **Huecos.**
+  - **FIC-1** Sin reseñas la sección ocupa un título grande y debajo «No reviews found yet» (en la captura:
+    «What the critics say» pegado a la descripción del subgénero, sin aire). El título grande para decir «nada» es
+    ruido; una referencia como ADM simplemente no muestra la sección. → **N9.6**. Valida X62.
+  - **FIC-2 (observado, sin tarea)** En móvil «Compartir» queda solo en una segunda fila. Al comprobarlo con la ficha de escritorio se ve que es un reparto primarias (guardar) / secundarias (compartir): con los textos en español no caben 4 botones en 380 px sin recortar el texto. Se deja.
+  - **FIC-3** El control anterior/siguiente se dibuja como una píldora con un círculo superpuesto (borde doble)
+    que parece un defecto. → N9.6.
+  - **FIC-4** Enlaces del artista/sello dentro de la ficha de 18-19 px de alto (G3). → N9.7.
+  - **FIC-5 (observado)** En escritorio la portada queda pegada al borde izquierdo de la ventana mientras el
+    texto tiene margen. Se mira en N9.6 con el resto del espaciado.
+
+### 2.6 Artista — capturas `6-artista-*`
+
+- **Referencias.** NMT: origen, seguir, discografía por tipo. RYM (indirecto): discografía con nota y nº de
+  valoraciones. AllMusic (indirecto): discografía con valoraciones.
+- **Lo nuestro.** Página con flecha atrás, nombre, origen, resumen, estilos, estadísticas, «Seguir», álbumes y
+  discografía.
+- **Huecos.**
+  - **ART-1** Estadísticas redundantes o confusas: «Último disco» y «Mejor valorado» son el mismo (Dandelion);
+    «1 álbum» arriba y «Discografía desde 2023» + 3 en discografía debajo: dos cifras que parecen contradecirse
+    (una cuenta lo que tenemos como novedad; la otra la discografía conocida). → **N9.11**. Valida X67.
+  - **ART-2** Los botones de estilo (chips) miden 34 px de alto y el enlace «Dandelion» de la estadística 22 px. → N9.7.
+
+### 2.7 Buscador y sugerencias — capturas `7-busqueda-*`, `7b-busqueda-escribiendo-movil`, `8-sin-resultados-*`
+
+- **Referencias.** NMT, AOTY (indirecto): buscador con sugerencias de artistas y discos.
+- **Guías.** G6 (sugerencias agrupadas y tipificadas), G5 (sin resultados con salida), G8 (combobox).
+- **Lo nuestro.** Combobox con sugerencias «ARTISTA · Deerhoof · 2 álbumes»; resultados en todos los años;
+  «¿Quisiste decir…?» cuando hay parecidos.
+- **Huecos.**
+  - **BUS-1** Con búsqueda activa el chip **«Reciente» sigue marcado** y las fechas rápidas visibles: parece que
+    se busca solo en lo reciente cuando en realidad se busca en todos los años (`app.js` línea 1319). → **N9.4**. Valida X60.
+  - **BUS-2** «No albums match these filters.» es un texto seco: sin botón para quitar filtros dentro del área
+    vacía (el botón está arriba, fuera de la vista de lectura), sin decir qué se buscó ni sugerir nada (G5). → N9.4.
+
+### 2.8 Filtros — capturas `10-filtros-*`
+
+- **Referencias.** NMT: género y estilo, orden, periodo, país, álbumes/EP. RYM (indirecto): género, descriptores,
+  país, idioma, sello. Bandcamp Discover: combinar etiquetas.
+- **Guías.** G1 (por lotes con botón), G2 (aplicados como etiquetas, botón fijo).
+- **Lo nuestro.** Hoja inferior con Ordenar, Ver como, Año y mes (plegado), Fechas (chips + Desde/Hasta), Nota,
+  Solo con reseñas, Solo de mis artistas, Sello, País, Subgéneros, Suscribirse, Idioma y botones Limpiar / Ver N discos.
+- **Huecos.**
+  - **FIL-1** Las fechas salen tres veces dentro del panel (chips de periodo, «Año y mes», Desde/Hasta) y
+    «Año y mes» plegado deja un hueco con un triángulo. → **N9.8**. Valida X64.
+  - **FIL-2** Casillas y chips de 13-34 px (G3). → N9.7.
+  - **FIL-3 (observado)** El botón «Filtros» de la cabecera no muestra cuántos filtros hay activos cuando el único
+    es el periodo por defecto; es coherente con G2 porque las etiquetas aparecen debajo. Se deja.
+
+### 2.9 Géneros — capturas `5-generos-*`
+
+- **Referencias.** RYM (indirecto): árbol de géneros con descripción; ninguna otra referencia lo tiene (ventaja nuestra).
+- **Lo nuestro.** Lista agrupada por familia con descripción y recuento; al tocar un subgénero se ve su lista.
+- **Huecos.**
+  - **GEN-1** Son ~40 filas largas sin forma de saltar entre familias y la pantalla marca «Novedades» como
+    destino activo en la barra inferior. → **N9.10**. Valida X66.
+  - **GEN-2** Es la entrada escondida de NOV-2. → N9.3.
+
+### 2.10 Cabecera, barra inferior y navegación — capturas `1-novedades-*`
+
+- **Referencias.** Pitchfork, Metacritic y NMT: barra superior única en escritorio. G7: barra inferior en móvil.
+- **Lo nuestro.** Móvil: marca + buscador + Filtros y barra inferior de 4 destinos. Escritorio: una barra con los
+  4 destinos **encima** de otra con la marca y el buscador.
+- **Huecos.**
+  - **CAB-1** En escritorio dos barras apiladas gastan 48 px antes del contenido; las referencias usan una.
+    → **N9.12** (prioridad baja). Valida X68.
+
+### 2.11 Leyenda, pie, idioma y copia — capturas de `index.html`
+
+- **Lo nuestro.** Leyenda «¿Qué significan las marcas?»; pie con Informe/Fuentes/RSS y copia de seguridad de Mi música.
+- **Huecos.**
+  - **PIE-1** Los enlaces del pie miden 15 px de alto (G3). → N9.7.
+
+### 2.12 Accesibilidad transversal
+
+- Ya se prueba con axe (WCAG 2.1 A/AA, impacto grave y crítico) en `tests/e2e/web.mjs` y no hay fallos.
+- **A11Y-1** WCAG 2.2 añadió 2.5.8 (tamaño) y 2.4.11 (foco no oculto), que **axe no detecta bien** (lo dice la
+  propia búsqueda: requieren revisión manual). Se añade una comprobación propia de 2.5.8 (N9.7); el foco bajo la
+  barra inferior se comprueba en N9.7 con Tab hasta el último control visible. La regla de devolver el foco al
+  cerrar el diálogo no se pudo confirmar en las guías: ya la cubre la prueba existente de la ficha.
+
+## 3. Orden y planificación
+
+Criterio: primero lo que afecta a todas las pantallas y a lo que el usuario ve a la primera (tarjetas, pestañas,
+tamaño táctil), después pantallas concretas, por último lo opcional.
+
+| Orden | Tarea | Hueco(s) | Esfuerzo | Riesgo |
+|---|---|---|---|---|
+| 1 | N9.2 Títulos de tarjeta a 2 líneas | NOV-1, LOM-1 | bajo (CSS) | tarjetas más altas: se comprueba que no se rompe la cuadrícula |
+| 2 | N9.7 Tamaño táctil | NOV-4, LOM-2, FIC-4, ART-2, FIL-2, PIE-1 | medio (CSS, área de toque ampliada sin cambiar el aspecto) | desplazar maquetación: captura antes/después |
+| 3 | N9.3 Pestañas de familia | NOV-2, GEN-2 | medio | scroll horizontal en iOS |
+| 4 | N9.4 Búsqueda y vacío | NOV-3, BUS-1, BUS-2 | medio | no romper X-pruebas de búsqueda existentes |
+| 5 | N9.5 Mi música vacío | MIA-1, MIA-2 | bajo | — |
+| 6 | N9.6 Ficha | FIC-1, FIC-3, FIC-5 | medio | la ficha tiene muchas pruebas (X-ficha) |
+| 7 | N9.8 Filtros: fechas | FIL-1 | medio | muchas pruebas de fechas |
+| 8 | N9.9 Calendario | PRO-1 | bajo | — |
+| 9 | N9.10 Géneros: saltos | GEN-1 | bajo | — |
+| 10 | N9.11 Artista: estadísticas | ART-1 | bajo | — |
+| 11 | N9.12 Escritorio: una sola barra | CAB-1 | medio | baja prioridad |
+| 12 | N9.13 Capturas «después» y re-medida | todas | bajo | — |
+
+Cada tarea nueva trae su requisito (`data/requisitos.yaml`, fase **W13**: X58–X68) y su prueba en
+`tests/e2e/web.mjs`; **se publica en `main` solo si `python -m scraper.validar --fase W13` cumple** (regla del
+proyecto: los valora Claude contra los requisitos). Las pruebas completas corren en GitHub, no en la sesión.
+
+## 4. Tareas (bajo nivel)
+
+Cada una está también en `data/tareas.yaml` con `pasos`, `cambios`, `valida` y `depende`.
+
+| Tarea | Pasos de bajo nivel | Validación (medible) |
+|---|---|---|
+| **N9.2** | `site/styles.css`: en `.tarjeta .titulo` y en la fila del ranking, quitar `white-space: nowrap; text-overflow: ellipsis` y usar `-webkit-line-clamp: 2` con `overflow: hidden`; reservar la altura de 2 líneas para que la cuadrícula no baile | X58: en móvil y escritorio, un disco con título largo se ve en 2 líneas (`scrollHeight` ≤ 2 líneas de `line-height`) y un título corto no cambia la altura de la fila |
+| **N9.3** | `site/styles.css`: degradado en el borde derecho de `#familias` mientras haya más pestañas; `site/app.js`: al pintar, `scrollIntoView({inline:'center'})` de la pestaña activa; asegurar que «Géneros» es alcanzable | X59: a 412 px, tras deslizar `#familias` a la derecha, «Géneros» está dentro de la pantalla y la pestaña activa siempre es visible |
+| **N9.4** | `site/app.js`: con `estado.q` ocultar `#rapidos` y mostrar «Buscando en todos los años»; vacío con texto «Nada para «x»», botón «Quitar filtros» dentro del área y, si hay parecidos, la lista «¿Quisiste decir…?»; `site/i18n/*.json` | X60: con búsqueda no hay chips de fechas visibles y no hay ninguno marcado; con una búsqueda sin resultados hay un botón dentro de `#contenido` que restablece y devuelve discos |
+| **N9.5** | `site/app.js`: estado vacío de Mi música con botón «Ver novedades» (va a la sección Novedades) y ocultar familias y Filtros en esa vista mientras esté vacía | X61: en `?milista=1` vacío hay un botón dentro de `#contenido` que lleva a Novedades |
+| **N9.6** | `site/app.js` y `styles.css`: sin reseñas, una línea gris «Aún sin reseñas» en lugar de título grande; margen superior ≥ 16 px entre descripción del subgénero y la sección siguiente; acciones en una sola fila (); control anterior/siguiente con un solo borde | X62: en una ficha sin reseñas no hay `h3` de reseñas vacío; el margen tras la descripción ≥ 16 px; los dos botones anterior/siguiente sin radio de círculo |
+| **N9.7** | `site/styles.css`: área de toque mínima 44 px (padding o `::after`) para «Ver todo», enlaces del pie, casillas y enlaces de la ficha y la estadística del artista, sin cambiar su aspecto; comprobar que el foco no queda tapado por la barra inferior | X63: en Novedades, Lo mejor, Filtros y ficha, **0** controles visibles con ancho o alto < 24 px y «Ver todo», pie y casillas ≥ 44 px de alto |
+| **N9.8** | `site/index.html` y `app.js`: una sola sección «Fechas» con chips de periodo y, plegado, «Elegir mes» y Desde/Hasta; quitar el hueco de «Año y mes» | X64: el panel tiene una sola cabecera de fechas; ninguna sección colapsada deja más de 8 px de hueco |
+| **N9.9** | `site/styles.css`: el número del día dentro de una pastilla con fondo (contraste ≥ 4,5 : 1 con el texto) | X65: cada celda con portada tiene el número con fondo opaco ≥ 80 % y contraste calculado ≥ 4,5 |
+| **N9.10** | `site/app.js`: fila pegajosa con las familias de la pantalla de Géneros que salta a cada bloque; barra inferior sin destino activo en Géneros | X66: tocar una familia desplaza hasta su bloque; ningún destino de la barra inferior está activo en Géneros |
+| **N9.11** | `site/app.js`: mostrar «Mejor valorado» solo si es distinto del último; etiquetar «En nuestra base: N álbumes» y «Discografía conocida: M» | X67: no hay dos estadísticas que apunten al mismo disco, y las dos cifras llevan etiqueta distinta |
+| **N9.12** | `site/index.html`/`styles.css`: en ≥ 900 px los 4 destinos van en la misma fila que la marca y el buscador | X68: a 1280 px la altura de la cabecera ≤ 80 px y siguen los 4 destinos |
+| **N9.13** | Repetir `docs/capturas/n9/` («despues-*»), medidas y comparar con §1; actualizar este documento con los números nuevos | Controles < 24 px = 0; títulos en 2 líneas; capturas enviadas al usuario como información |
+
+## 5. Lo que este análisis no cubre (dicho claro)
+
+- Falta usar las 105 capturas del usuario de AOTY, RYM y AllMusic (N9.14).
+- No se hicieron pruebas con personas: las decisiones salen de guías, referencias y medidas.
+- Algunas guías no se pudieron leer completas (Baymard de pago; APG sin reglas de foco): están marcadas arriba.
+
+## 6. Cambios de código hechos (12-dic) — solo en local, SIN validar en GitHub y sobre un análisis incompleto
+
+Cada cambio lleva su prueba en `tests/e2e/web.mjs` (X58–X67, fase W13) y se comprobó en local con un navegador
+real antes de subir; las pruebas completas corren en GitHub (Pruebas). Estado por tarea:
+
+| Tarea | Estado | Qué cambió | Medida antes → después (móvil 412 px) |
+|---|---|---|---|
+| N9.2 | código hecho, sin validar | Títulos de tarjeta y de ranking hasta en 2 líneas, altura reservada | títulos cortados en 1 línea → enteros en ≤ 2 líneas; misma altura en la fila (X58) |
+| N9.7 | código hecho, sin validar | «Ver todo», casillas y ⓘ con zona de toque ≥ 24/44 px sin mover nada | controles < 24 px: Novedades 12 → 4, Lo mejor 5 → 4, Filtros 68 → 4; los 4 que quedan son enlaces del pie dentro de un texto (exentos en WCAG 2.5.8) (X63) |
+| N9.3 | código hecho, sin validar | Degradado en los bordes de las pestañas y pestaña activa siempre visible | «Géneros» alcanzable, aviso de que hay más (X59) |
+| N9.4 | código hecho, sin validar | Al buscar se ocultan las fechas rápidas; el vacío dice qué se buscó y trae botón «Quitar filtros» | chip «Reciente» marcado al buscar → oculto (X60) |
+| N9.5 | código hecho, sin validar | Mi música vacío con botón «Ver novedades» | texto sin salida → botón que lleva a Novedades (X61) |
+| N9.6 | código hecho, sin validar | Sin reseñas: sección compacta; 20 px de aire tras la descripción; anterior/siguiente sin borde doble | título de 22 px → etiqueta de 13 px (X62). FIC-2 y FIC-5 quedan como observados |
+| N9.8 | código hecho, sin validar | «Año y mes» dentro de la sección Fechas (un solo título) | 2 secciones de fechas → 1, sin hueco (X64) |
+| N9.9 | código hecho, sin validar | Número del día en pastilla opaca | contraste ≥ 14 : 1 en claro y oscuro (X65) |
+| N9.10 | código hecho, sin validar | Saltos a cada familia en Géneros y barra inferior sin destino activo | 0 saltos → 9; 1 destino activo → 0 (X66) |
+| N9.11 | código hecho, sin validar | «Último disco y mejor valorado» en una sola casilla; «Primer disco conocido» | dos casillas con el mismo disco → una (X67) |
+| N9.12 | pendiente | — | Una sola barra en escritorio: se deja, es de baja prioridad y toca la cabecera fija (riesgo de romper el desplazamiento) |
+
+Lo que sigue sin cumplirse a 24 px: los enlaces del pie (inline, exentos) y los títulos de canción de la ficha
+(17 px de alto, pero separados 29 px: cumplen la excepción de separación de WCAG 2.5.8).
+
+
+---
+
+<!-- fundido desde docs/analisis-ux-decisiones.md el 13-dic-2026 -->
+## Decisiones: qué se mantiene y qué se propone (N9.17, 12-dic-2026)
+
+**Esto es para que lo revises tú. No se implementa nada nuevo hasta que lo veas.**
+Se apoya en tres documentos: `docs/analisis-ux-capturas.md` (105 capturas tuyas + 15 webs online, una a una, con estilos medidos), `docs/analisis-ux-nuestra-web.md` (12 partes de nuestra web medidas) y `docs/analisis-ux-guias.md` (11 guías leídas, con lo que **no** se pudo leer).
+
+### A. Los diez cambios ya hechos (N9.2–N9.11): confirmar o rehacer
+
+Estado técnico: las Pruebas completas de GitHub están **en verde** en fb8e8a8, d364a7f y a48d80b. Esto es otra cosa: si el cambio tiene respaldo en lo estudiado.
+
+| Cambio | Respaldo encontrado | Confianza | Decisión |
+|---|---|---|---|
+| **N9.2** Títulos de tarjeta a 2 líneas | Pitchfork no corta títulos (hasta 5 líneas) y genera huecos desiguales; NMT los corta a 1 línea con «…». Nuestro límite de 2 líneas con altura reservada evita los huecos | media | **Mantener** |
+| **N9.3** Pestañas con difuminado y activa visible | Baymard: en móvil, recortar o difuminar el último elemento para indicar que hay más (guía parcial); NMT deja el último chip cortado como pista | media | **Mantener** |
+| **N9.4** Búsqueda: vacío con salida y sin fechas rápidas | NN/g (completa): un vacío debe explicar el estado y dar camino directo a la tarea | alta | **Mantener** |
+| **N9.5** Mi música vacío con botón «Ver novedades» | NN/g (completa): vacío como camino directo | alta | **Mantener** |
+| **N9.6** Ficha: sin reseñas compacta, aire, control sin doble borde | Metacritic explica el vacío («tbd, tras 4 notas»); el resto es observación nuestra, sin guía que lo respalde | baja | **Mantener** (cambio pequeño y reversible); no se cuenta como «validado por estudio» |
+| **N9.7** Zona de toque ≥ 44 px sin cambiar el aspecto | WCAG 2.5.8 (completa) pide 24 px y cumple por excepciones: **medido hoy con un cálculo aproximado propio (`tests/e2e/tamano_objetivo_ficha.cjs`), dentro de la ficha 0 controles fallan el criterio de espaciado** y los menores de 24 px son enlaces en línea o están separados. 44 px es nivel AAA (2.5.5); el 44 de Apple no se pudo confirmar (solo lo cita Baymard) | media | **Mantener**; no es obligatorio, es mejora |
+| **N9.8** Filtros: una sola sección «Fechas» | Solo observación nuestra | baja | **Mantener** |
+| **N9.9** Calendario: número del día en pastilla opaca | WCAG 1.4.3 (completa): 4,5:1; medido ≥ 14:1 en claro y oscuro. ListenBrainz es el contraejemplo (etiquetas solapadas ilegibles) | alta | **Mantener** |
+| **N9.10** Géneros: saltos entre familias; barra inferior sin destino activo | Solo observación nuestra (y RYM tiene un índice de géneros) | baja | **Mantener** |
+| **N9.11** Artista: casilla fusionada «Último disco y mejor valorado» | NMT muestra contador de lanzamientos y evita duplicados; resto, observación nuestra. La prueba de GitHub falló una vez por esto y se corrigió | media | **Mantener** |
+
+Resultado: **ninguno se rehace**. Tres tienen respaldo alto o medio-alto, tres medio, cuatro solo observación propia (se dice claro).
+
+### B0. Corrección importante (12-dic)
+
+**N9.21 (desglose de reseñas positivas/mixtas/negativas) ya existe** en la ficha: `htmlNotaGrande` pinta la palabra de la nota («Muy favorable»), «según N reseñas» y la barra verde/amarilla/roja con porcentajes, y `htmlCritica` filtra por positivas/mixtas/negativas (comprobado en el código y con pruebas en `web.mjs`). Mi propuesta se basó en una captura de ficha sin reseñas. Queda cerrada como ya hecha. Es el motivo de la sección E: **cada idea se contrasta con el código antes de decidir**.
+
+### B. Lo nuevo que salió de la medición (propuesta, sin implementar)
+
+| Id | Qué | Evidencia | Validación propuesta |
+|---|---|---|---|
+| N9.18 | **Tabla en móvil**: la columna del sello queda de 1 carácter y el texto se parte letra a letra; cabecera cortada | Captura `02-vista-tabla-movil` (medido, 412 px) | X: a 412 px ninguna celda de la tabla tiene menos de 4 caracteres de ancho útil ni se parte por letras; sin desborde de la página |
+| N9.19 | **Ficha, «Parecidos»**: la fecha se parte en 2 líneas en unas filas y en otras no | Captura `03-ficha-abajo-movil` | X: la fecha de cada fila de «Parecidos» ocupa una línea |
+| N9.20 | **Discografía del artista con filtro por tipo** (álbum/EP/directo…) y contador | NMT ficha de artista (captura y móvil); tenemos el tipo en los datos del artista (`primary-type` de MusicBrainz) | X: en la página de artista hay filtro por tipo y el contador cambia; a comprobar antes que los datos de tipo llegan a la web |
+| N9.21 | **Desglose de reseñas** positivas/mixtas/negativas con barra y etiqueta («Generally Favorable») | Metacritic ficha móvil | **Antes hay que comprobar** si guardamos la nota de cada reseña; si no, no se hace |
+| N9.22 | **Teclado**: Escape cierra ficha y leyenda, el foco vuelve a quien abrió, las pestañas responden a flechas | APG diálogo modal y pestañas (completas) | Prueba en `web.mjs`: tras abrir y cerrar con Escape, `document.activeElement` es el botón de origen; flechas cambian de pestaña. Hoy solo hay 1 uso de ArrowLeft y no se comprueba el foco |
+
+No propuestos (a propósito): copiar banners, vídeos, publicidad o el diseño de ninguna web; reorganizar la ficha (NMT pone las acciones bajo la carátula; tú no lo has pedido y la evidencia es de una sola web).
+
+### C. Lo que sigue sin saberse
+
+- Apple HIG y Material 3: no se pudieron leer; 44 pt y 48 dp **sin confirmar** en la fuente.
+- Baymard sobre autocompletado: de pago, sin consejos leídos.
+- Metacritic y Musicboard bloquean con pantalla de seguridad (no se evita); AnyDecentMusic y ListenBrainz sin medir en vivo.
+- `metacritic/01-movil.jpg` sin abrir.
+- Contraste y foco de teclado de nuestras pantallas: sin medir salvo el calendario.
+- Mi música con discos solo se probó con datos de prueba (6 guardados).
+
+### D. Qué necesito de ti
+
+Una de estas respuestas:
+1. **«Adelante con N9.18 y N9.19»** (defectos medidos, bajo riesgo).
+2. Añadir también N9.20 y/o N9.22.
+3. Cambiar la lista (quitar o pedir otra cosa).
+
+### E. Ficha de disco: cada idea de las capturas → decisión (N9.23, contrastada con el código)
+
+Columnas: **Ya** = lo que `site/app.js` hace hoy (verificado leyendo `abrirFicha`, `htmlCritica`, `htmlNotaGrande`, `htmlCanciones`, `htmlRelacionados`, `enlacesEscucha`).
+
+| # | Idea (de dónde) | Ya | Decisión | Motivo |
+|---|---|---|---|---|
+| 1 | Nota agregada con palabra, «según N reseñas», barra y desglose (Metacritic, AOTY) | **sí** | ya lo tenemos | — |
+| 2 | Filtrar reseñas por positivas/mixtas/negativas (Metacritic) | **sí** | ya lo tenemos | — |
+| 3 | Caja de color con la nota de cada reseña (AOTY, ADM) | **sí** | ya lo tenemos | La barra bajo la cifra de AOTY no añade información |
+| 4 | Nota de usuarios, «tu nota», estrellas, contadores sociales (AllMusic, AOTY, RYM) | no | **descartar** | No hay datos de usuarios y no inventamos; no somos una red social |
+| 5 | Reseña completa dentro de la ficha (AllMusic, RYM) | no | **descartar** | Derechos de autor: mostramos extracto y enlace a la fuente |
+| 6 | Pestañas o acordeones dentro de la ficha (AOTY, AllMusic, RYM) | no (columna única, 2516 px en móvil) | **a decidir contigo** | Tres webs la dividen; la nuestra es larga. Es decisión de producto: plegar «Ver la nota en», «Aparece en» y «Comprar» ahorraría mucho scroll, pero esconde enlaces |
+| 7 | Bloque de datos etiqueta→valor: tipo, fecha, sello, duración, puesto del año (AllMusic, RYM, NMT, AOTY «Details») | parcial (línea de texto + aviso de duración + puesto aparte) | **adoptar → N9.25** | Lo hacen 4 de 4 referencias; los datos ya existen; riesgo bajo |
+| 8 | Botones de servicio grandes y de igual altura (AOTY 3 botones ~45 px, RYM cuadrados ~95 px, NMT) | no | **adoptar → N9.26** | Medidos a 33 px; ahora ≥ 44 px con monograma de color |
+| 9 | Logos de marca de cada servicio (RYM, AllMusic) | no | **descartar** | Uso de marcas sin licencia; el nombre en texto basta |
+| 10 | Servicio sin enlace directo atenuado (NMT) | **sí** (discontinuo + lupa + nota «la lupa indica una búsqueda») | ya lo tenemos | — |
+| 11 | Pistas: duración total, numeración, enlace por pista | **sí** (total «N canciones, X min», `<ol>`, enlace a Deezer o servicio elegido) | ya lo tenemos | — |
+| 12 | Pistas destacadas / nota por pista / «POPULAR» (AllMusic, AOTY, NMT) | no | **adoptar → N9.29** | Deezer da el `rank` de cada pista en la petición que ya hacemos; sale cuando la carga lo guarde |
+| 13 | Zebra en la lista de pistas (RYM) | no | **descartar** | Solo estilo; sin evidencia de mejora |
+| 14 | Antigüedad relativa de la reseña, «4d» (AOTY) | no | **adoptar → N9.28** | Se añade «hace N d» sin quitar la fecha completa |
+| 15 | «Solo edición impresa» (ADM, AOTY) | no | **adoptar → N9.32** | El texto ya llegaba en 16 de 191 reseñas de AnyDecentMusic |
+| 16 | Anterior/siguiente con miniatura (RYM) | flechas ‹ › | **descartar** | Ya hay navegación; la miniatura añade peso |
+| 17 | Portada ampliada (AOTY) | **sí** | ya lo tenemos | — |
+| 18 | Etiquetas como chips que filtran (AOTY, NMT) | **sí** (subgéneros y etiquetas enlazadas) | ya lo tenemos | — |
+| 19 | Artistas parecidos en círculos (AOTY) | no | **adoptar → N9.31** | ListenBrainz «similar-artists»; 20 de 30 artistas con resultado; van en la página del artista |
+| 20 | Listas en las que aparece el disco (RYM) | **sí** («Aparece en» + listas de fin de año) | ya lo tenemos | — |
+| 21 | Enviar corrección o enlace (AllMusic, AOTY) | no | **adoptar → N9.27** | Botón «Avisar de un error» que abre una incidencia de GitHub con el disco ya escrito |
+| 22 | Estado vacío explicado (Metacritic «tbd»; NN/g) | **sí** («Sin reseñas encontradas todavía») | ya lo tenemos | — |
+| 23 | Reproductor integrado (AllMusic, ListenBrainz) | **sí** («Escuchar aquí» con Deezer) | ya lo tenemos | — |
+| 24 | Compartir, migas, guardar/escuchado/favorito (NMT, RYM, AllMusic) | **sí** | ya lo tenemos | Acciones visibles en la primera pantalla (a ~626 px de 923) |
+| 25 | Boletín por correo (AllMusic) | no | **descartar** | Tenemos RSS y calendario |
+| 26 | Paginación de reseñas e «incluir todos los idiomas» (RYM) | no («Ver las N reseñas» plegado) | **descartar** | Todos los discos son en inglés por regla; pocas reseñas por disco |
+
+**Resultado de la ficha:** 12 ya lo tenemos, 9 descartar (con motivo), 1 adoptar (N9.25), 3 a comprobar, 2 a decidir contigo (6 y 21).
+Pendiente de la misma forma: Novedades, Lo mejor, Próximos, Mi música, Artista, Buscador, Filtros, Géneros, Cabecera y Leyenda.
+
+#### E2. Descartes reconsiderados (a petición del usuario, mensaje 241)
+
+Criterio: si la función tiene sentido y el dato se puede sacar con APIs gratuitas y sin saltarse límites, se hace; antes de construir se **mide** con la fuente real y, si no sirve, se cierra con el motivo.
+
+| Idea | Antes | Ahora | Tarea |
+|---|---|---|---|
+| Nota de usuarios | descartar (no hay datos) | **se intenta**: Discogs y MusicBrainz tienen valoraciones públicas; se mide la cobertura primero | N9.30 |
+| Pista popular | a comprobar | **se intenta**: comprobar si Deezer da la popularidad de cada pista en la respuesta que ya pedimos | N9.29 |
+| Artistas parecidos | a comprobar | **se intenta** con ListenBrainz (ya lo usamos para la fama) | N9.31 |
+| Solo edición impresa | descartar (no hay dato) | **se intenta**: AnyDecentMusic lo escribe en su lista; comprobar que el lector lo recibe | N9.32 |
+| Antigüedad relativa | descartar | **se hace** (barato, sin datos nuevos) | N9.28 |
+| Botones de servicio grandes | a comprobar | **se hace**: igual altura ≥ 44 px y monograma de color, **sin logos de marca** (licencia) | N9.26 |
+| Avisar de un error | a decidir | **se hace**: botón que abre una incidencia de GitHub con el disco ya escrito | N9.27 |
+| Bloque de datos etiqueta→valor | adoptar | **se hace primero** | N9.25 |
+| Pestañas/acordeones en la ficha | a decidir | **no por ahora**: esconder enlaces no tiene evidencia clara de mejora; se revisa cuando la ficha esté completa | — |
+| Reseña completa, logos de marca, boletín, paginación, zebra, miniatura anterior/siguiente | descartar | **siguen descartadas**: derechos, licencia o sin beneficio | — |
+
+Orden de la ficha: N9.25 → N9.26 → N9.27 → N9.28 → N9.29 → N9.30 → N9.31 → N9.32. Cada una con su prueba, subida y resultado de GitHub antes de pasar a la siguiente.
+
+### F. Artista: cada idea de las capturas → decisión (N9.23, contrastada con el código)
+
+Columna **Ya** = lo que `site/app.js` hace hoy (leído en `pintarArtista`, `htmlDiscografia`, `lineaOrigen`, `resumenArtista`). Datos medidos el 13-dic en `data/artistas.json`: 8.118 artistas, mediana 6 discos en la discografía, el 10 % pasa de 26, el máximo es 100.
+
+| # | Idea (de dónde) | Ya | Decisión | Motivo |
+|---|---|---|---|---|
+| 1 | Origen y año de formación en la cabecera (AllMusic «Active/Born», AOTY «Details», RYM «Born») | **sí** (`lineaOrigen`) | ya lo tenemos | Miembros y «artistas relacionados» no vienen en los datos que pedimos a MusicBrainz |
+| 2 | Botón «Seguir» (AllMusic, AOTY, RYM) | **sí** (`botonSeguir`) | ya lo tenemos | Sin contador de seguidores: no somos red social |
+| 3 | Nota agregada del artista (AOTY «Critic score · based on N reviews») | **sí** (media de los discos, «nota media») | ya lo tenemos | — |
+| 4 | Foto del artista y biografía (AllMusic, AOTY, RYM) | no | **foto: adoptar → N9.39** · **biografía: a comprobar → N9.40** | 13-dic, a petición del usuario (mensaje 245): la foto sale de Deezer (`/artist/<id>/image`, 15 de 15 artistas medidos la tienen) con enlace a Deezer como crédito, sin guardar nada. La biografía por nombre solo existe en 2 de 20 artistas y puede confundir homónimos: antes de usarla se mide el camino fiable (enlace de Wikidata de MusicBrainz) |
+| 5 | Seguidores (AOTY, RYM) y valoraciones de usuarios | no | **seguidores: adoptar → N9.35** · **valoraciones: ver N9.30** | Los seguidores de Deezer ya los guardamos (`fama_artistas.json`, 9.182 artistas); las valoraciones de usuarios dependen de la nota de Discogs (N9.30) |
+| 6 | Filtro de la discografía por tipo, con contador por tipo (AOTY «Type», RYM secciones, NMT) | **sí** (chips) + contador (N9.20) | ya lo tenemos | — |
+| 7 | Orden de la discografía (AOTY «Release ⌄», AllMusic selector) | **sí** (nuevo, antiguo, nota, popular) | ya lo tenemos | — |
+| 8 | «Ocultar singles» (AOTY) | no | **adoptar → N9.38** | Se piden también los singles a MusicBrainz (0–41 por artista); «Todos» los deja fuera y tienen su propio filtro |
+| 9 | «Mostrar 11 de 16 · ver todo» (RYM) | **sí** (12 y «Ver los N») | ya lo tenemos | — |
+| 10 | Buscador dentro de la discografía (RYM «filter discography») | no | **adoptar → N9.37** | Solo aparece con más de 12 discos (el 10 % de los artistas pasa de 26) |
+| 11 | Miniatura, nota y número de reseñas alineados por fila (RYM tabla) | **sí** (portada, año, reseñas, listas, tipo, nota) | ya lo tenemos | — |
+| 12 | Etiqueta de tipo tras el título (RYM «[live]») | **sí** (`d-tipo`) | ya lo tenemos | — |
+| 13 | Artistas parecidos en círculos (AOTY) | **sí desde N9.31** (chips con nombre, solo los que están en la web) | ya lo tenemos | Sin fotos (descartada la idea 4) |
+| 14 | Carrusel «más discos» (AOTY) | no | **descartar** | Es la propia discografía, que ya está en la misma página |
+| 15 | Pestañas con contador / acordeones (RYM, AllMusic) | no (página corta, 3 bloques) | **descartar** | Mediana 6 discos: no hace falta plegar nada |
+| 16 | Reproductor del artista (AllMusic «Top tracks» de Spotify) | no | **adoptar → N9.36** | Widget de Deezer del artista, que solo se carga al pulsar (como el del disco) |
+| 17 | «Appears on» y colaboraciones (RYM) | no | **a comprobar → N9.40** | MusicBrainz no lo trae en las peticiones que hacemos; se mide el coste antes de decidir |
+| 18 | «Submit corrections» (AllMusic) | **solo en la ficha de disco** (N9.27) | **adoptar → N9.33** | Mismo botón, mismo coste (incidencia de GitHub) |
+| 19 | Compartir el artista (RYM «Share this») | no, pero la página del artista ya tiene dirección propia (`?artista=`) | **adoptar → N9.33** | Se reutiliza `compartir()` de la ficha |
+| 20 | Controles táctiles de la página del artista ≥ 24 px (WCAG 2.5.8) | 6 controles < 24 px medidos (pie 15 px, chips «ver ficha» 22 px) | **adoptar → N9.34** | Es medida nuestra, no de una web |
+
+### G. Huecos que quedan (revisión del 13-dic, ficha y artista) — N9.44
+
+Revisado con las capturas reales de la web, el código y las pruebas. **No es «todo hecho»**: esto es lo que falta.
+
+| # | Hueco | Qué falta | Tarea |
+|---|---|---|---|
+| 1 | Datos reales de N9.29, N9.31, N9.35 (fans), N9.39 (foto) | Llegan con la carga completa en marcha y la publicación posterior; se comprueba con `python -m scraper.verificacion` | N9.29, N9.31, N9.35, N9.39 |
+| 2 | Nota de usuarios de Discogs | Se guarda con la carga; falta medir cobertura y, si ≥ 20 %, mostrarla | N9.30 |
+| 3 | Biografía y «Appears on» | Medir el camino por Wikidata y el coste de «Appears on» | N9.40 |
+| 4 | Contraste y foco de teclado (WCAG 1.4.3, 2.4.7) | Contraste medido hoy en ficha y artista, claro y oscuro: fallaba el monograma de los servicios (3,6–4,1; corregido). Foco de teclado y orden de tabulación **sin medir** | N9.24 |
+| 5 | Teclado según APG (ficha como diálogo, filtros) | Sin pruebas | N9.22 |
+| 6 | Pestañas o acordeones en la ficha | **Sin decidir**: la ficha es larga en móvil y con la letra mayor lo es más | N9.45 |
+| 7 | Comparación lado a lado con capturas de las referencias | Solo hecha a mano para la ficha publicada y el artista; falta una captura nuestra junto a cada referencia | N9.44 |
+| 8 | Escritorio de la ficha (1280 px) | Sin revisar tras subir la letra | N9.44 |
+| 9 | Tidal: el usuario dice que no funciona | Sin ejemplo concreto; medidas: 8 de 12 fichas con enlace directo, 4 con song.link | N0.17 |
+| 10 | Metacritic y Musicboard | Devuelven una página de seguridad; no se salta | — |
+| 11 | Resto de pantallas | Novedades, Lo mejor, Próximos, Mi música, Buscador, Filtros, Géneros, Cabecera y Leyenda sin decidir | N9.23 |
+
+### H. Listado principal (Novedades, vistas tarjetas, lista y tabla): cada idea → decisión (N9.23, contrastada con el código)
+
+Contrastado con `pintar`, `tarjeta`, `pintarTabla`, `semanaNav`, `puntosInteres`, `filaCita` de `site/app.js` y con los datos (13.013 discos: 12.614 álbumes y 399 en directo; 1.588 «destacados»). **Las capturas nuestras de este listado todavía no se han revisado una a una con medidas de letra y espacios (N9.48): esto es la decisión sobre las ideas, no el visto bueno visual.**
+
+| # | Idea (de dónde) | Ya | Decisión | Motivo |
+|---|---|---|---|---|
+| 1 | Cambiar de semana con anterior/siguiente (AllMusic «<» y selector, NMT «This week») | **sí** (‹ Semana del… ›, desactivadas en los extremos) | ya lo tenemos | El selector con lista de 5 semanas de AllMusic no aporta sobre las flechas |
+| 2 | Agrupar por día (ListenBrainz) | no (por semana) | **descartar** | NMT, AllMusic y AOTY agrupan por semana; la fecha va en cada tarjeta |
+| 3 | Título de la tarjeta entero, en 2 líneas (NMT, Metacritic) | **sí** (N9.2) | ya lo tenemos | — |
+| 4 | Nota en un cuadro de color sobre la portada (Metacritic, ADM, AOTY) | **sí** (`cajaNota`) | ya lo tenemos | — |
+| 5 | Insignia «Editors' Choice» sobre la portada (AllMusic) | no en la tarjeta (solo existe la sección «Destacados» y el filtro) | **adoptar → N9.47** | 1.588 discos son «destacados» (12 %); una marca pequeña los distingue sin entrar en la ficha |
+| 6 | Cita breve de la crítica con su firma (AllMusic) | **sí** («Discos a seguir», `filaCita`) | ya lo tenemos | — |
+| 7 | Sello en la tarjeta (AllMusic) | no (sí en lista y tabla) | **descartar** | Espacio de la tarjeta a 2 columnas; el sello está en la ficha, la lista y la tabla |
+| 8 | Contador de lanzamientos (NMT «9954 releases») | **sí** («N discos» en cada bloque y en la tabla) | ya lo tenemos | — |
+| 9 | Filtro de texto rápido sobre la lista (NMT) | **sí** (buscador de la cabecera + panel de filtros) | ya lo tenemos | — |
+| 10 | «Under the radar» (AOTY) | **sí** (con el mismo nombre) | ya lo tenemos | — |
+| 11 | «Highly anticipated» / próximos (AOTY) | **sí** («Próximos lanzamientos», «Ver los N próximos») | ya lo tenemos | — |
+| 12 | «Browse by» década, año, mes, semana (AOTY) | **sí** (fechas rápidas, filtro de año, calendario) | ya lo tenemos | — |
+| 13 | «Popular now» (AOTY) | **sí, sin etiqueta** (dentro de cada semana se ordena por fama) | ya lo tenemos | No se enseña el criterio; se explica en la leyenda |
+| 14 | Rejilla solo de portadas (AOTY listas) | no | **descartar** | Sin texto no se puede decidir qué abrir |
+| 15 | Rejilla de 2 columnas en móvil (NMT, AOTY, AllMusic) | **sí** | ya lo tenemos | — |
+| 16 | Doble nota crítica / usuarios (AOTY) | no | **descartar** | No hay nota de usuarios (N9.30 mide Discogs) |
+| 17 | Fila de 7 iconos de servicio en cada tarjeta (RYM charts) | no | **descartar** | Recargaría la tarjeta; los servicios están en la ficha con botones grandes |
+| 18 | Píldoras de tipo: álbum, EP, directo… (ListenBrainz, Pitchfork) | solo marca «Directo» en la portada | **descartar** | 12.614 de 13.013 son álbumes y 399 directos: un filtro casi no filtra |
+| 19 | Conmutador cuadrícula / lista / tabla (AllMusic tabla, RYM tabla) | **sí** | ya lo tenemos | La tabla en móvil se arregló en N9.18 |
+| 20 | Estado «sin resultados» explicado (NN/g) | **sí** («Sin resultados» con sugerencias) | ya lo tenemos | — |
+| 21 | Carga: no enseñar lo que no es (NN/g, medida propia del 13-dic) | **corregido** (N9.46: «Cargando…» en vez del listado inicial al recargar un artista o ficha) | ya lo tenemos | El índice de 5 MB sigue siendo lento en red lenta |
+
+---
+
+<!-- fundido desde docs/analisis-ux-capturas.md el 13-dic-2026 -->
+## Revisión captura a captura de las capturas del usuario (N9.14)
+
+> **Corrección 12-dic (N9.23):** la columna «Lo nuestro» se escribió mirando capturas de nuestra web; al contrastarla con el código de la ficha (`site/app.js`) 7 filas estaban mal (duración total, «según N reseñas», barra positivas/mixtas/negativas, puesto del año, pistas enlazadas, anterior/siguiente). Están corregidas. **Las filas de las demás pantallas aún no se han contrastado con el código**; se hace pantalla a pantalla en N9.23.
+
+
+Se han abierto una a una (12-dic-2026). Móvil Android, 1080 × 2424 px (≈ 360 px CSS de ancho a escala 3). Cada fila: qué se ve,
+funciones, estilo (lo que se aprecia a ojo en la captura; no hay medidas exactas) y qué tenemos nosotros.
+Hasta que no esté marcada «revisada» la captura, no cuenta en `tests/test_analisis_ux.py`.
+
+### AllMusic
+
+| Captura | Pantalla | Qué se ve (funciones y estilo) | Lo nuestro |
+|---|---|---|---|
+| allmusic/19006ef6 | Artista (SOAK) → Discografía | Dos selectores nativos a ancho completo («Main Albums», «Year (Oldest to Newest)»). Filas con miniatura cuadrada (~54 px CSS), año, título en azul con icono de reseña, sello y 5 estrellas cian con medias. Fila con fondo azul claro = «album pick» y leyenda «blue highlight denotes album pick». Debajo, acordeones azules a todo ancho (Songs, Credits, Related, Moods and Themes) | Discografía con portada, año, nº de reseñas y nota (N4.5), filtro por tipo en chips y orden. Sin marca de «disco recomendado» en la discografía; sin créditos ni «estados de ánimo» |
+| allmusic/1f36b230 | Nuevos lanzamientos | «Featured New Releases for December 4, 2026» con selector de semana (hoja nativa con 5 semanas + «All New Releases»); dos botones oscuros anchos «Editors' Choice» y «All New Releases» | Flechas de semana anterior/siguiente (N4.10); no hay lista de semanas para saltar directo ni botón «solo destacados de la crítica» |
+| allmusic/3072cb3c | Nuevos lanzamientos (tarjetas) | Rejilla de 2 columnas: portada grande, insignia «Editors' Choice» (icono + texto, abajo a la izquierda sobre la portada), artista en texto normal, título en azul y negrita, sello, género («Pop/Rock»), 5 estrellas cian y **reseña corta de 8 líneas firmada** («— Fred Thomas») con interlineado muy amplio | Tarjeta sin texto de reseña, con puntos, subgénero y nº de reseñas; «MUST-HEAR» solo en Lo mejor |
+| allmusic/36234a9e | Artista (SOAK) → cabecera | Foto a todo ancho con crédito, nombre + «(followed by 28 users)», botón naranja «Follow Artist +», biografía de 2 líneas + «Read Full Biography», filas «Active 2010s - 2020s» y «Born May 2, 1996 in Derry, Northern Ireland» | Origen, año de formación y «Seguir»; sin foto ni biografía (decisión: no se copian textos); no mostramos nº de seguidores |
+| allmusic/37a78ec7 | Artista → escuchar | Botón azul «Set Your Streaming Service» + «Suggest Streaming Links»; «STREAM OR BUY:» con logos de Amazon y Apple Music; «Album Highlights» con 3 portadas y «See Full Discography» | «Mi servicio» y botón principal de escucha en la ficha del disco; en el artista no hay escucha |
+| allmusic/4112dc46 | Artista → discografía, selector de tipo abierto | Hoja nativa con «Main Albums / Singles & EPs / All» | Chips de tipo en la discografía |
+| allmusic/5c5765fe | Artista → final de página | «See Full Discography»; seis acordeones azules a ancho completo y alto ~45 px CSS (Biography, Discography, Songs, Credits, Related, Moods and Themes) con chevron; «Submit Corrections» | Ficha de artista en una sola página larga, sin acordeones; no hay «enviar corrección» |
+| allmusic/66315629 | Ficha de disco → datos | Tabla etiqueta/valor a dos columnas: Release Date, Duration (41:15), Genre (Pop/Rock, enlace), Styles (4 estilos, enlaces azules); «Set Your Streaming Service» + «Suggest Streaming Links»; «STREAM OR BUY» Amazon / Apple Music; acordeón «Review by AllMusic» | Fecha y sello junto al título; subgéneros como chips con descripción; duración total sí («N canciones, X min» bajo las pistas), pero fuera de una tabla de datos; escucha/compra en botones propios |
+| allmusic/74d268d8 | Ficha de disco → cabecera | Portada a ancho completo (~330 px CSS), título blanco + artista en azul, dos botones naranjas «Add to Custom List» / «Add to Collection», filas «AllMusic Rating» (estrellas cian), «User Rating (7)» (estrellas rojas) y «Your Rating» (estrellas vacías, para puntuar) | Portada grande, acciones Escuchar luego/Escuchado/Favorito; **nota en cuadro de color 0-10** con palabra («Muy favorable») y «según N reseñas», no estrellas; no hay nota de usuarios ni «tu nota» (no hay datos de usuarios) |
+| allmusic/79788500 | Ficha → reseña abierta | «Highway to Hell Review by Fred Thomas» (autor enlazado), texto largo a ~18 px con interlineado ~2, nombres de artistas enlazados dentro del texto | Mostramos solo extracto y enlace a la reseña original (no se copian textos completos) |
+| allmusic/9609eb67 | Nuevos lanzamientos (clásica) | Misma tarjeta que 3072cb3c: insignia «Editors' Choice», artista (a veces varias líneas), título azul, sello, género, estrellas, reseña breve con firma; abajo botón azul «<» (semana anterior) + selector «Week of Dec 04, 2026» | Flechas de semana (N4.10); no hay selector de semana |
+| allmusic/9668b14d | Ficha de disco → final | Siete acordeones azules (Review, User Reviews, Track List, Credits, Additional Releases, Similar Albums, Moods and Themes) + «Submit Corrections» + formulario de boletín semanal «SIGN UP FOR OUR WEEKLY NEW RELEASES NEWSLETTER» | Ficha en una sola página larga con secciones abiertas (reseñas, pistas, escuchar, comprar, parecidos); sin acordeones, sin boletín (tenemos RSS) |
+| allmusic/a91895c8 | Nuevos lanzamientos → cabecera | Cabecera negra: logo, menú hamburguesa y buscador a ancho completo (sin icono, solo borde); gran hueco de anuncio; tres botones apilados a ancho completo: «Featured New Releases» (activo, azul), «Editors' Choice», «All New Releases» (grises) = 3 vistas del mismo listado; título «Featured New Releases for December 4, 2026» con selector de semana | Buscador en cabecera; 4 destinos en barra inferior; sin vistas «solo destacados»/«todo» separadas (tenemos el chip Destacados en Filtros) |
+| allmusic/d4f69106 | Artista → datos y reproductor | Filas Active / Born / Genre / Styles (enlaces); botón verde «Listen on Spotify» y reproductor embebido de Spotify («Top tracks», Seguir, lista con duración) | Reproductor de Deezer en la ficha del disco (30 s); no en el artista |
+| allmusic/e76a6283 | Ficha de disco → final (idéntica a 9668b14d) | Misma pantalla que 9668b14d (7 acordeones + boletín) | (duplicada: no aporta nada nuevo) |
+| allmusic/f966d00c | Nuevos lanzamientos, semana anterior | Tarjeta de clásica con 4 estrellas y reseña corta; abajo «<» azul, selector «Week of Nov 27, 2026» y «>» azul (flechas cuadradas 105 px = ~35 px CSS) | Flechas de semana propias (N4.10) |
+| allmusic/fd1bbf0c | Ficha de disco → lista de pistas | Filas de 45 px CSS con corazón gris (favorita de pista), nº, título azul, artista, duración alineada a la derecha; las pistas destacadas («picks») con fondo azul claro | Lista de pistas con nº, título y duración; sin pistas destacadas ni favorito por pista |
+
+### Album of the Year (AOTY) — oscuro, móvil Android
+
+| Captura | Pantalla | Qué se ve (funciones y estilo) | Lo nuestro |
+|---|---|---|---|
+| aoty/06f95bdc | Ficha de disco → resumen | Pestañas horizontales con scroll (OVERVIEW, USER REVIEWS, LISTS, COMMENTS (20), DIS…) en mayúsculas con espaciado de letra; artista (gris) y título (negrita) centrados; portada centrada ~180 px CSS; tarjeta con **CRITIC SCORE 74 «Based on 4 reviews»** y **USER SCORE 76 «Based on 88 ratings»**, cada nota en cifra grande con barra de color (verde) debajo; fila de iconos con contadores (estrella 0, corazón 17, auriculares 104, colección 116, listas 56); bloque DETAILS con «SUBMIT CORRECTION» y la fecha como enlace | Ficha con nota agregada en cuadro de color, «según N reseñas» y barra positivas/mixtas/negativas con filtro (comprobado en el código); **no hay nota de usuarios, ni contadores sociales, ni pestañas dentro de la ficha** (todo en una página larga) |
+| aoty/0f16a133 | Portada → final | Fila de lanzamientos con tipo bajo cada uno (LP, Compilation, Mixtape, Demo); «VIEW MORE» (botón píldora con borde); «USERS' BEST SONGS OF 2026» (miniatura 44 px CSS, canción, artista, nota verde 96 a la derecha); «BEST ALBUMS OF 2026» con lista de medios (Pitchfork, Needle Drop, AllMusic, NME, Rolling Stone, Guardian) con su logotipo y nombre en mayúsculas | «Lo mejor» con ranking y listas de fin de año por medio dentro de la ficha; no hay entrada directa «mejores del año según cada medio» |
+| aoty/1749f6b6 | Portada → medios y géneros | Mismos medios; «POPULAR GENRES» (Rock, Pop, Indie Rock, Metal, Alternative Rock, Singer-Songwriter) como lista de filas con línea fina y alto ~35 px CSS; pie con botón verde «SEPTEMBER PLAYLIST» y «GO AD-FREE», y enlaces ALBUMS (Highest Rated, Must Hear Albums, Year End Lists…) / ARTISTS | Pantalla de Géneros propia con ~40 filas y descripción; sin «géneros populares» en la portada |
+| aoty/244315cd | Portada (inicio) | Cabecera: logo «AOTY» grande, «SIGN IN», hamburguesa; bloque «AOTY 2026» (resalte morado) con 4 accesos CRITICS / USERS / SONGS / LISTS con icono; «NEW RELEASES» con selector «ALBUMS ⟳» y «VIEW ALL»; tarjetas en 2 columnas: portada ~160 px CSS, artista (gris) y título (negrita), debajo **dos notas**: «84 critic score (13)» y «81 user score (4,594)» con barra de color (verde/amarillo) | Tarjeta con portada, título, artista, fecha, subgénero y nº de reseñas; la nota solo como cuadro sobre la portada si existe; sin nota de usuarios |
+| aoty/270d22b1 | Ficha → portada ampliada | Ventana «Cover Art» con icono, botón ✕ redondo y la portada a ancho completo (~320 px CSS) | Portada ampliada al tocar (N4.15) |
+| aoty/451f0d3a | Listas → «Recent best music» | Rejilla de 3 columnas de portadas sin texto; pie con enlaces | No hay rejilla solo de portadas |
+| aoty/4637edd9 | Ficha → portada ampliada (idéntica a 270d22b1) | Misma ventana «Cover Art» con ✕ (otra captura de la misma pantalla) | Ídem |
+| aoty/58fefe50 | Listas de fin de año | Lista larga de filas de texto («The Sunday Times' 20 Best Albums of 2026», «Slate's…», «Pitchfork's 30 Best Pop Albums…», PopMatters por género…), cada una con línea fina y alto ~35 px CSS; banda turquesa «Become a Subscriber» | Cada disco enseña en qué listas de fin de año aparece (texto); **no hay pantalla navegable de listas por medio** |
+| aoty/5a4c2331 | Ficha → relacionados | «RELATED MEDIA» (fuente en naranja, titular, fecha) con «SUBMIT A LINK»; «SIMILAR ARTISTS» en círculos (~90 px CSS) con scroll horizontal; «TAGS» como chips gris oscuro + «Add Tag»; pie con enlaces ALBUMS / ARTISTS / GENRE / MORE (On This Day, Newsworthy, User Updates) | «Discos parecidos» en la ficha; etiquetas como enlaces; sin artistas parecidos, sin etiquetas editables |
+| aoty/6829740b | Portada → «Under the radar» y «On this day» | «UNDER THE RADAR» (carrusel horizontal de portadas con artista/título), un candado en un disco bloqueado (solo suscriptores); «ON THIS DAY»: «15 YEARS AGO» con portada grande centrada, artista, título y notas critic/user con barras | Bloque «Under the radar» propio (discos con pocas reseñas); no hay «tal día como hoy» |
+| aoty/6d3e0eb6 | Artista → discos | Botón «+ FILTER» y orden «Release ⌄» (menú: Release, Critic Score, User Score, Popularity); secciones Albums / EPs; rejilla de 3 columnas con portada, título, año y las dos notas (critic/user con nº) | Discografía en lista (no rejilla) con orden por fecha/nota/destacados |
+| aoty/7414e142 | Portada → «Newsworthy» | Lista de noticias: miniatura 66 px CSS, fuente en naranja, titular, corazones y comentarios; «VIEW MORE»; «BROWSE BY» | No agregamos noticias (decisión del proyecto: solo discos) |
+| aoty/82a5874d | Ficha → detalles, enlaces y reseñas | Caja «DETAILS» (fecha, formato LP, sello, géneros principal y secundarios como enlaces subrayados, «FULL CREDITS»); 3 botones iguales Amazon / Music / Spotify (~45 px CSS alto); barra «SIGN IN TO RATE AND REVIEW»; «CRITIC REVIEWS» con selector «Highest Rated ⌄»; cada reseña: nota grande (80) con barra verde bajo la cifra, logo del medio, nombre, autor, frase de resumen, «Full Review · 4d» | Reseñas con nota y enlace, pero sin barra de color bajo la nota ni antigüedad relativa; botones de compra como texto |
+| aoty/8476c92a | Listas «All time» | Lista de enlaces con viñeta cuadrada (Apple Music 100 best, NME 500, Paste, Pitchfork, Rolling Stone 500…) bajo encabezado «ALL TIME LISTS» | No tenemos listas históricas por medio |
+| aoty/8913f68d | Ficha → pistas y listas de usuarios | «TRACK LIST»: nº, título, duración gris y nota por tema en verde a la derecha (79, 82…); «Total Length: 30 minutes»; «USER LISTS» con avatar redondo, título y autor; «VIEW ALL» | Pistas sin nota por tema ni duración total |
+| aoty/9b075dd1 | Listas misceláneas | Otra lista larga de enlaces (Complex, Consequence, NPR 150 Greatest Albums Made By Women, Paste 250, Pitchfork Top 100 of the 1980s, Guardian 100 best 21st century…), «RECENTLY ADDED LISTS» + «SUBMIT LIST» | Ídem |
+| aoty/9ba6ed0d | Página de artista (cabecera) | Barra de URL de Brave visible; nombre centrado; foto circular ~550 px; tarjeta «CRITIC SCORE 74 · Based on 34 reviews» y «USER SCORE 78 · Based on 1,653 ratings» con barras; botón «FOLLOW» claro + «39 Followers»; «DETAILS»: formado, disuelto, país con bandera, miembros | Resumen de artista sin notas agregadas; no seguir |
+| aoty/9d3dff6e | Artista → discografía | «+ FILTER», «Hide Singles», orden «Release ⌄»; sección «All»; rejilla 3 columnas con portada, título (truncado con …), año • tipo (LP/Single/Live/Compilation) y hasta 2 notas con barra amarilla/verde y nº de votos | Discografía en lista; tenemos filtro por tipo pero no «ocultar singles» como interruptor |
+| aoty/9d8b872e | Ficha → reseñas de críticos y de usuarios | Cada reseña de crítico: nota grande con barra verde, logo cuadrado, medio en negrita, extracto, «Full Review · 2d» (o «Print Only» con icono si es de papel y «1mo»); menú «···» por reseña; «POPULAR USER REVIEWS» con avatar, nombre, nota pequeña con barra, texto, corazones, comentarios y antigüedad | Reseñas sin barra de nota ni marca «solo en papel» |
+| aoty/a39562fc | Menú móvil (hamburguesa abierto) | Buscador redondeado «search albums, artists, genres etc.» + botón ✕ cuadrado; menú vertical a pantalla completa: Best Albums, Discover, New Releases, Lists, Genres, News, Community, Sign In; filas ~64 px CSS con línea fina, letras espaciadas; iconos de redes al pie | Nuestra navegación es una barra inferior de 5 pestañas (siempre visible), no un menú a pantalla completa |
+| aoty/a5bcb94e | Ficha (cabecera) | Logo «AOTY», «SIGN IN», hamburguesa; caja «AOTY 2026» con CRITICS/USERS/SONGS/LISTS; pestañas OVERVIEW / USER REVIEWS / LISTS / COMMENTS (20) / DIS…; artista (gris) y título (negrita) centrados; portada ~270 px CSS; tarjeta de notas (critic 74 «Based on 4 reviews», user 76 «Based on 88 ratings») | Ficha sin pestañas: una sola columna larga; sí mostramos «según N reseñas» junto a la nota agregada y el desglose positivas/mixtas/negativas |
+| aoty/ab63f7c9 | Listas de fin de año | Pestañas «CRITIC LISTS / USER LISTS»; botón destacado «2026 CRITIC LIST AGGREGATE»; orden «A → Z»; «Featured Lists» en 2 columnas con logo redondo y nombre del medio (AP, BBC 6, Bleep, Complex, Consequence, Crack…) | Sin vista de listas por medio |
+| aoty/b30ae5d5 | Artista → filtro abierto (panel lateral) | Botón «— FILTER» abre panel a la izquierda (~40 % ancho) con «Type / Clear» y opciones con contador (All 18, Featured [azul = activo], Compilation 3, EP 1, Live 2, LP 6, Single 6) y «Credits»; las portadas pasan a 2 columnas a la derecha y se cortan por el borde (el contenido desborda en móvil); «+ ADD A RELEASE» | Nuestros filtros por tipo no llevan contador por opción; el panel de AOTY en móvil desborda (mal ejemplo) |
+| aoty/b824f822 | Artista → más y parecidos | «MORE ALBUMS · FULL DISCOGRAPHY» carrusel de portadas (con estrella en el destacado), barra de progreso gris; «YOU MAY ALSO LIKE · VIEW ALL» (artista gris + título negrita, truncados con …); «TAGS» chips (alternative rock, blues rock, jazz rock); «CONTRIBUTIONS BY» usuarios; pie con botón verde Spotify «SEPTEMBER PLAYLIST» y «GO AD-FREE» | Ficha de artista sin carrusel de «más discos», sin etiquetas; sin créditos de contribución (no aplica) |
+| aoty/beeef588 | Artista → detalles | Misma página de artista más abajo: «DETAILS» con formado/disuelto/país con bandera/miembros/artistas relacionados «+2 more…»/géneros/web, todo con enlaces subrayados y etiqueta gris «/ formed»; texto ~25 px CSS; luego «+ FILTER», «Release ⌄» y «Albums» | Nuestro resumen de artista tiene menos campos (sin miembros ni relacionados) |
+| aoty/bf04ed37 | Lista (rejilla de 2 columnas, móvil) | Portadas grandes a 2 columnas (~240 px CSS), artista en gris y título en negrita truncado con «…», hasta 2 notas por disco (critic/user con barra verde y nº de votos entre paréntesis) | Nuestras tarjetas muestran más datos pero con portada más pequeña |
+| aoty/cba0c419 | Portada → «Popular user reviews» | Tarjeta por reseña: portada cuadrada ~125 px CSS a la izquierda, artista (gris) y título (negrita), avatar redondo, usuario, nota con barra (verde 100 / roja 35), texto largo con «… read more», corazones y comentarios; «VIEW MORE» | Reseñas de usuarios no existen en nuestra app (solo críticos) |
+| aoty/cf045efe | Portada → fin de reseñas y pie | Reseñas con «read more», fecha relativa (2d, 7h); botón de contorno «MORE POPULAR REVIEWS»; caja marrón «Purchasing Cocoon from Amazon helps support Album of the Year. Or consider a donation?» con enlaces subrayados en verde; banda «Become a Subscriber» | Financiación explicada en una caja con tono distinto; nosotros solo tenemos «Acerca de» |
+| aoty/d832e772 | Portada → «Browse by» y «Highly anticipated» | «BROWSE BY» 4 píldoras iguales (Decade, Year, Month, Week; ~48 px CSS alto); «HIGHLY ANTICIPATED ALBUMS · VIEW ALL» en 2 columnas: portada, artista gris, título negrita, fecha de salida («Jan 8», «TBA»), nota si hay y contadores de comentarios/listas; portada vacía con icono de disco cuando falta | Portada hueca: icono; navegación por año/mes con chips; no tenemos «muy esperados» |
+| aoty/da7fe674 | Ficha → cabecera con «MORE» | Pestañas, artista/título centrados, portada, tarjeta de notas con «MORE ⌄» para ampliar (distribución de votos), caja DETAILS | Nuestra ficha muestra todo seguido sin plegar |
+| aoty/e44011a4 | Portada → «Popular now» | Filas de 2 columnas con miniatura 78 px CSS, artista gris, título negrita truncado, nota con barra; «POPULAR NOW» con conmutador «ALBUMS ⟳» y «VIEW MORE»; carrusel de portadas grandes con barra de progreso; botón de contorno «VIEW MORE» centrado | Nuestro carrusel/lista no tiene barra de progreso ni conmutador álbumes/artistas |
+| aoty/eb880022 | Listas → medios destacados | «2026 Featured Lists»: rejilla de 2 columnas con logo redondo ~80 px CSS + nombre del medio (AP, BBC Radio 6, Bleep, Complex, Consequence, Crack, Dazed, Decibel, Exclaim!, Glide, Gorilla vs. Bear, Harper's, Mojo, Mondo Sonoro, Paste, Pitchfork, Rolling Stone…); bloque «ADVERTISEMENT / Hide Ads» intercalado | Mostramos los medios como texto sin logo |
+| aoty/f6274b71 | Listas → «Other 2026 Lists» | Igual: logo + nombre con variantes («Pitchfork (Pop)», «PopMatters (Emo)», «Consequence (Metal & Hard Rock)»); botón «2025 ›» con borde blanco para año anterior | Ídem; navegación a año anterior con botón |
+| aoty/fdc0848b | Artista → discos (otra posición) | «+ FILTER», «Release ⌄»; «Albums» 3 columnas: portada, título, año; dos filas: «74 critic score (4)» y «76 user score (88)» con barras verde/amarilla; estrella en portada destacada (Cure for Pain, rincón naranja); «ADVERTISEMENT»; «EPs» | Duplica 6d3e0eb6 |
+
+### RYM (Rate Your Music) — 54 capturas del usuario (`docs/referencias/rym/`)
+
+| Captura | Pantalla | Qué se ve (funciones, estilo) | Lo nuestro |
+|---|---|---|---|
+| rym/lote1_01 | Portada (móvil) | Barra azul oscura: logo, «RYM», buscador redondeado, «sign in»; segunda fila con 4 pestañas iguales (New Music, Genres, Charts, Lists) separadas por líneas; iconos de redes; bienvenida con cifras de la base (1.978.144 artistas, 7.659.492 lanzamientos, 183 M valoraciones…); bloque destacado «Sonemic Selects» con portada; «Featured reviews [+all reviews]» | Cabecera sin cifras de la base; pestañas inferiores en vez de superiores |
+| rym/lote1_02 | Portada → «Featured reviews» | Tarjeta de disco: portada a ancho completo (~950 px), pestaña «Review» arriba a la derecha, título en azul claro con (año), artista en azul negrita, «3.60 from 542 ratings», «Genres» (principales en blanco, secundarios en gris), «Descriptors» como lista de palabras separadas por comas | La nota agregada va con nº de valoraciones y géneros; no hay «descriptores» (adjetivos) |
+| rym/lote1_03 | Portada → otra tarjeta destacada | Igual (Thy Catafalque, 3.70 from 767 ratings): géneros y descriptores | Ídem |
+| rym/lote1_04 | Portada → «1980s Album Anniversary» | Bloque de aniversario con título en cursiva y barra lateral gris, mismo formato de tarjeta (Timely!!, 3.92 from 10,851 ratings, City Pop, Disco) | No tenemos aniversarios |
+| rym/lote1_05 | «Latest reviews» (/latest) | Barra superior compacta en modo escritorio (letra ~11 px CSS: new music, genres, charts, lists); miga «Home › Latest Reviews»; «Next 15 >>»; día «December 06»; cada reseña: portada 80 px CSS, título cursiva azul, artista azul negrita, fecha, «Rated: ★★★★★», texto completo de la reseña, «Reviewed by X at 02:24 PM», «Track ratings · show» | Reseñas nuestras son extractos con enlace; RYM muestra texto íntegro de usuarios |
+| rym/lote1_06 | «Latest reviews» (sigue) | Reseñas en coreano con enlace de imagen roto («Various Artists - 아악!» como texto alternativo, sin portada); estrellas medias; el texto sin truncar hace la página muy larga | Mostrar bien una portada que falla: nosotros tenemos hueco con icono (ver d832e772 de AOTY, mismo caso) |
+| rym/lote1_07 | «Latest reviews» (sigue) | Más reseñas, varias de un mismo disco con portada rota; reseña corta con título en negrita; «Reviewed by X at hora» | Ídem lote1_06 |
+| rym/lote1_08 | Ficha (cabecera) | Título grande «o\i», «By Peter Gabriel» (azul), id «[Album16842407]»; barra fina multicolor bajo el título; portada a ancho completo (~1070 px); fila de 6 iconos de servicios (Apple Music, Bandcamp, Spotify, Tidal, Deezer, Qobuz) en cuadrados redondeados de ~95 px; tabla Type/Released | Nuestros enlaces de escucha/compra son texto, sin iconos de servicio ni cuadrados táctiles grandes |
+| rym/lote1_09 | Ficha → datos | Tabla de 2 columnas (etiqueta gris a la izquierda, valor a la derecha): Type, Released (año en azul = enlace), Recorded, RYM Rating «3.60 / 5.0 from 542 ratings», Ranked «#69 for 2026», Genres (principal negrita azul, secundarios más ligeros), Descriptors, Language; «Track listing · Show track credits»; pistas con numeración 1.1, 1.2… y duración | «Puesto del año» ya existe en la ficha (se rellena al cargar el año); idioma no se muestra (todos son en inglés por regla); pistas numeradas, sin numeración por disco |
+| rym/lote1_10 | Ficha → pistas | Filas alternando dos tonos de azul, número en negrita gris, título azul (enlace) y duración gris; la duración baja a segunda línea si el título es largo; discos 1 y 2 («Bright-Side Mix» / «Dark-Side Mix») | Filas sin zebra; **sí** enlazamos cada pista (a Deezer o al servicio elegido) |
+| rym/lote1_11 | Ficha → valorar y reseñas | «Previous / Next» con miniaturas (i/o ← → I Don't Remember); «Rate/Catalog»: 5 estrellas + «---», botones Catalog, Set listening, Tags, Review, Track ratings (~88 px de alto CSS); acordeones «Issues ▸», «Credits ▸»; «9 Reviews», casilla «Include all languages», paginación «Page 1 2 >>»; cabecera de reseña: avatar, usuario azul, fecha, 5 estrellas | Nuestra ficha tiene anterior/siguiente con flechas ‹ › (sin miniatura), ni casilla de idioma ni paginación de reseñas |
+| rym/lote1_12 | Ficha → reseña larga | Texto íntegro del usuario (13 líneas, ~25 px CSS por línea), sin «leer más»; «Published» y «[Rating306589363]» | Nosotros truncamos y enlazamos fuente |
+| rym/lote1_13 | Ficha → catálogo de valoraciones | «Catalog»: 3 pestañas segmentadas (Ratings 542 / Cataloged 406 / Track ratings 77); paginación «Page 1 2 3 .. 7 .. 11 … >>» con saltos; filas de ~66 px CSS: fecha, avatar, usuario azul, estrellas (media estrella incluida); al pie «122 Lists» (listas en las que aparece el disco) | No mostramos quién lo valora ni listas; la paginación con saltos no aplica |
+| rym/lote1_14 | Artista (cabecera) | Nombre enorme (~45 px CSS), id «[Artist557]», foto a ancho completo y sangrado, «Born / Currently» en azul | Artista sin foto: sólo texto y resumen |
+| rym/lote1_15 | Artista → datos y pestañas | Campos Born, Currently, Member of, Notes, Also Known As, Genres (todos enlaces azules); «Share this» (botón con icono) y «Follow · 24,411 followers»; pestañas «Discography 862 / Credits 461 / Filmography 19» con contador y subrayado de la activa; campo «filter discography» con lupa | Nuestro buscador de discos del artista no existe (sólo orden y tipo); pestañas con contador: patrón útil |
+| rym/lote1_16 | Artista → discografía por tipo | Secciones «Album · Showing 11 of 16 · show all», «Live Album», «EP», «Single»; tabla con cabeceras «Title / Release Date · Ratings/Rev. · Avg.»; miniatura 116 px CSS, título azul (negrita = más valorados), año, nº valoraciones/reseñas apilados y media «3.60» azul grande; botón ▾ por fila para más acciones | Discografía sin miniatura+nota+recuento en columnas alineadas; «mostrar 11 de 16» con enlace «show all» = misma idea que nuestro «Ver todo» |
+| rym/lote1_17 | Artista → Live / EP / Single | Botones anchos «Show all 36 Live Albums», «Show all 16 Albums»; etiquetas [archival], [live] tras el título; «-» cuando no hay reseñas | Etiquetas de tipo tras el título (nosotros las ponemos en chip aparte) |
+| rym/lote1_18 | Artista → singles y EPs | Más filas del mismo formato; subtítulo con año • artistas colaboradores («Peter Gabriel & Kate Bu…»); «Show all 109 Singles» | Ídem |
+| rym/lote1_19 | Artista → videos y «Appears on» | Secciones «Music video (3 de 37)» y «Appears On (11 de 90)»; en «Appears on» cada fila añade año • tipo • artista principal; notas medias en azul (gris cuando hay una sola valoración) | Ídem lote1_16; sin colaboraciones |
+| rym/lote1_20 | Artista → recopilatorios | «Compilation», «V/A Compilation (2 de 170)», «Bootleg / Unauthorized (2 de 127)»; portada que no carga muestra el texto alternativo («Enable image in display settings») | Tipos que no entran en nuestro alcance (solo discos nuevos en inglés) |
+| rym/lote2_01 | Artista → discografía (repetida) | Idéntica a lote1_16 (misma posición de scroll) | — |
+| rym/lote2_02 | Artista → Live/EP (repetida) | Idéntica a lote1_17 | — |
+| rym/lote2_03 | Artista → EP/Single (repetida) | Idéntica a lote1_18 | — |
+| rym/lote2_04 | Artista → videos/«Appears on» (repetida) | Idéntica a lote1_19 | — |
+| rym/lote2_05 | Artista → recopilatorios (repetida) | Idéntica a lote1_20 | — |
+| rym/lote2_06 | «All Genres» (/genres/) | Título enorme + botón azul de compartir; cada género es una tarjeta redondeada (radio ~20 px CSS, fondo azul oscuro) con portada apilada (3 cartas) a la izquierda, nombre del género en azul grande, descripción de 3–5 líneas y botón ancho «Show 6 subgenres» (Ambient, Blues 20…) | Nuestra pantalla Géneros agrupa por familia con chips; no tiene descripción corta por género ni «cuántos subgéneros» (nuestra taxonomía es cerrada y plana) |
+| rym/lote2_07 | Géneros (sigue) | Classical Music («Show 219 subgenres»), Country (29), Dance; todas con descripción de una frase; botón de ~55 px CSS de alto | Idea útil: frase breve que explique cada familia |
+| rym/lote2_08 | Géneros (sigue) | Dance 345, Easy Listening 7, Electronic 422 | Ídem |
+| rym/lote2_09 | Géneros (sigue) | Experimental 37, Folk 472; la barra de scroll lateral muestra página muy larga (~5 pantallas para 8 géneros) | Nuestra pantalla Géneros ya tiene saltos por familia (N9.10) |
+| rym/lote2_10 | Géneros (sigue) | Hip Hop 107, Industrial/Noise | Ídem |
+| rym/lote2_11 | Géneros (sigue) | Jazz (52 subgéneros) y Metal (75) con su descripción; misma tarjeta; barra de URL de Brave visible | Ídem lote2_06 |
+| rym/lote2_12 | Géneros (sigue) | Pop (168), Psychedelia (27), Punk/Post-Punk/Hardcore (84); título largo en dos líneas | Ídem |
+| rym/lote2_13 | Géneros (sigue) | R&B/Soul/Funk (44), Reggae/Ska/Dancehall (30), Regional Music; descripciones de hasta 8 líneas (~60 px CSS por línea) | Texto largo en columna estrecha (portada ocupa 1/3): ilegible en móvil pequeño |
+| rym/lote2_14 | Géneros → «Uncategorized» | Subgéneros sueltos sin familia (Ambient Pop, ASMR, Audio Documentary) en tarjetas sin portada, texto algo más pequeño; botón «Show 1 subgenre» | No aplica: nuestra taxonomía es cerrada |
+| rym/lote2_15 | Géneros (sigue) | Rock (278), Scenes & Movements (320, sin descripción), Singer-Songwriter (19) | Ídem |
+| rym/lote2_16 | Géneros → «Uncategorized» (sigue) | Beatboxing, Bugle Call, Children's Music; tarjetas de altura variable con mucho hueco bajo el texto | Ídem |
+| rym/lote2_17 | Géneros → «Uncategorized» | Comedy (12), Concert Band, Dark Cabaret, Darkwave (3): tarjetas sin portada, botón solo si hay subgéneros | Ídem lote2_14 |
+| rym/lote2_18 | Géneros (con panel flotante del sistema) | Field Recording (8), Gospel (9), Hanmai; sobre la pantalla aparece una barra flotante de Android (grabación/notificaciones) que tapa el borde derecho: no es de RYM | Sin información de la web (captura estropeada por la barra del sistema) |
+| rym/lote2_19 | Géneros (sigue) | Hauntology, Hymn (6), Jingles | Ídem lote2_14 |
+| rym/lote2_20 | Géneros (sigue) | Krautrock (1), Mantra (2), March (4) | Ídem |
+| rym/lote3_01 | Géneros (repetida) | Idéntica a lote2_15 (Rock, Scenes & Movements, Singer-Songwriter) | — |
+| rym/lote3_02 | Géneros (repetida) | Idéntica a lote2_14 (Spoken Word, Uncategorized) | — |
+| rym/lote3_03 | Géneros → Uncategorized (repetida) | Idéntica a lote2_16 | — |
+| rym/lote3_04 | Géneros → Uncategorized (repetida) | Idéntica a lote2_17 | — |
+| rym/lote3_05 | Géneros (repetida, con barra flotante) | Idéntica a lote2_18 | — |
+| rym/lote3_06 | Géneros (repetida) | Idéntica a lote2_20 | — |
+| rym/lote3_07 | Géneros → Uncategorized | Marching Band (7), Mashup, Mechanical Music, Novelty, Parlour Music: tarjetas de ~210–230 px CSS de alto con mucho hueco | Ídem |
+| rym/lote3_08 | Géneros (repetida) | Idéntica a lote2_19 | — |
+| rym/lote3_09 | Charts (/charts/) | Pestañas de nivel 1 (New Music, Genres, Charts, Lists) y de nivel 2 con subrayado (Current chart / Add filters / Saved charts / Soundtracks…, desborda a la derecha); selector de tipo en píldoras (Albums activo en azul, Songs, Films, Games) + botón compartir; «Top albums of 2026»; píldoras de periodo (All time, 2026, 2025, 2024…, desborda); iconos de 4 vistas de lista (filas, mixta, miniaturas, rejilla); conmutador «Weekly: 1 Dec / Daily: 4 Dec»; ⚙ ajustes y paginación «⏮ 1 2 … 26 Next ⏭» con la activa en círculo azul; tarjeta #1: portada ~630 px CSS, título, artista azul, fecha, rango «1» a la derecha | Nuestro conmutador lista/tabla/tarjetas es similar; no hay vista diaria/semanal ni rangos; desbordes horizontales con cortes bruscos (ver N9.3 de pestañas) |
+| rym/lote3_10 | Charts → tarjetas | Cada tarjeta: portada, título, artista, fecha completa, géneros (principales en negrita), fila de 7 iconos de servicio (Apple, Bandcamp, Spotify, SoundCloud, Tidal, Deezer, Qobuz; ~70 px CSS cada uno), y barra inferior con ★ «3.80 / 21k» y nº de reseñas «273» | Nuestras tarjetas muestran nota y reseñas; los iconos de servicio permiten escuchar con un toque (hoy solo enlaces de texto) |
+| rym/lote3_11 | Charts → tarjetas (sigue) | Neurosis #4 (3.78/12k, 128 reseñas); géneros «Atmospheric Sludge Metal» (azul negrita) y «Post-Rock, Doom Metal» (azul normal); icono de YouTube añadido | Ídem |
+| rym/lote3_12 | Listas (/lists/) | Título centrado «Lists»; pestañas «Featured / Popular / By category / Recently updated / Search Lists» en dos filas con subrayado en la activa; portada de lista con avatar superpuesto; título azul de ~45 px CSS, autor, «85 items», fecha, descripción larga | No tenemos listas de usuarios |
+| rym/lote3_13 | Listas (sigue) | Descripción recortada con degradado y botón ancho «Expand description»; imagen de lista rota (texto alternativo «List image» y «profile image for itskeit» solapando la fecha): fallo visible | Ejemplo a evitar: imagen rota solapa el texto |
+| rym/lote3_14 | Listas populares (/lists/popular/) | Misma estructura; cabecera con conexión «H+» (red lenta); «Recommended Classical Music Recordings» 3360 items | — |
+
+---
+
+### Webs online (capturas propias de `docs/estado-del-arte/`, 12-dic-2026) — revisión una a una
+
+> Estas capturas se hicieron el 28-nov para estudiar fuentes de reseñas, no usabilidad. Aquí se miran para UX. **Pendiente en todas:** medir estilos reales (tipografía, colores, tamaños) volviendo a abrir la web.
+
+| Captura | Pantalla | Qué se ve (funciones/estilo) | Lo nuestro |
+|---|---|---|---|
+| metacritic/01 y 02 escritorio | Listado «Best Games of All Time» | **Captura inválida para música**: la URL de álbumes redirigió a la página de *videojuegos* (14.476 resultados). Sirve solo como patrón de listado: filtros a la izquierda (año único/rango, plataformas con casillas y «Show More», géneros), pestañas Games/Movies/TV/Music, orden y «50 por página» en desplegables; tarjetas con carátula, título numerado, fecha·clasificación, resumen de 2 líneas cortado con «…», cuadrado verde con nota «Metascore». Anuncios grandes arriba y en medio del listado. | Nuestros filtros están en una hoja/píldoras, no en columna lateral; en móvil es lo correcto. Idea: resumen de 2 líneas en tarjeta (ya hecho el título a 2 líneas, N9.2). |
+| metacritic/04 móvil | Ficha de álbum (U2, Carnaval de Luz) | Cabecera con carátula grande a ancho completo, franja verde con año·sello, título 28 px+ y «By U2», fecha. **Metascore**: cuadrado verde con 76, etiqueta «Generally Favorable», «Based on 17 Critic Reviews» (enlace subrayado), **barra tricolor** (verde/amarillo/rojo) con proporción de positivas/mixtas/negativas; «User Score» = «tbd, available after 4 ratings» (estado vacío explicado). Resumen, géneros como etiquetas, artista y sello. «Critic Reviews»: contadores 76 % Positive (13) / 18 % Mixed (3) / 6 % Negative (1); pestañas All/Positive/Mixed; cada reseña = fecha, nota en cuadrado de color, medio, extracto y «FULL REVIEW ↗». Aviso amarillo «Metacritic Music is under construction» (descartable con ✕). | Nuestra ficha ya muestra media y nº de reseñas; **nos falta** el desglose positivas/mixtas/negativas con barra y el texto de la banda («Generally Favorable»). Candidata nueva: N9.x «desglose de reseñas». Estado vacío explicado («tbd, tras 4 notas»): buen patrón. |
+| anydecentmusic/01 escritorio | Portada y gráfico «The Chart: top rated new albums» | Cabecera con lema («We review the reviews. You get the final word.»), explicación de cómo funciona en 4 líneas, selectores «Source list» y «Specialist genres», buscador, alta por correo. Gráfico: fila destacada en color sólido con nota grande (8.7) y resto en gris con nota 8.4, 8.2…; carátula, artista (serif rojo), título en negrita, descripción 2–3 líneas y «Added: fecha». Fila amarilla con «NEW». Columnas laterales: «Highest recent ratings» (nota + artista + medio), «Albums to watch» con cita de crítica, «Latest reviews». Mucha publicidad/donaciones; denso, 3 columnas. | La **explicación de cómo se calcula la nota** va arriba, visible: nosotros la tenemos en la leyenda. Patrón útil: descripción de una línea («Debut album from the Vancouver noise rock band…») = nuestro resumen del artista. Densidad excesiva: no copiar. |
+| anydecentmusic/02 escritorio | Ficha de álbum con lista de reseñas | Carátula, artista, título, descripción, **cuadro negro 7.0 «ADM RATING»**, sello, fecha UK/US; «Listen to it at Spotify», enlaces relacionados (iconos), «Share». Lista de reseñas ordenada por «most recent»: **nota | medio** en serif rojo, extracto, «Read Review»; «Print edition only» cuando no hay web. A la derecha: Amazon/iTunes y «Watch it» (vídeo: «Couldn't load plugin» — **fallo visible**), «All-time top 10». | Lista de reseñas con nota y medio por fila = lo que enseñamos; «Print edition only» es un detalle honesto que podríamos usar donde no hay enlace. Evitar el bloque roto de vídeo: nosotros no incrustamos. |
+| pitchfork/02 escritorio | Reseña de álbum | Barra negra con menú (News, Reviews, Best New Music, Features, Lists, Columns, Video), logo centrado, «Subscribe» rojo. Título muy grande en cursiva serif, artista, año; **nota 7.8 en círculo grueso** a la izquierda; «Reader score: No score yet, be the first to add» (otro estado vacío). Etiquetas sello/fecha, autor y fecha de reseña, texto serif en columna estrecha (~540 px, línea larga cómoda), botón guardar (marcador) fijo a la izquierda, banner de oferta sticky sobre el contenido. | La columna de lectura estrecha es la referencia de ancho de línea. Botón guardar flotante = nuestro «Guardar» en ficha. No copiar banner sticky. |
+| nmt/02 escritorio | «New Releases» | Menú Discover/Picks/Featured, buscador grande, «Sign in/Sign up». Título serif; filtro de texto; **«9954 releases»** (contador); chips de género (All Genres activo en negro, Rock, Electronic…) con 2 filas; desplegables **Newest / 90 days / Anywhere / Albums & EPs / More**. Parrilla 5 columnas de carátulas cuadradas; debajo título, artista (subrayado, enlace), **fecha · género** y **puntos de popularidad** (●●●●○). | Es lo más parecido a nuestra portada. Nuestras píldoras ya cubren géneros; **la «popularidad» en puntos** y el **contador de resultados** son patrones a valorar. Títulos cortados con «…» en una línea (nosotros: 2 líneas). |
+| nmt/04 escritorio | Ficha de disco (Vault 6) | Migas «6LACK / Vault 6». Carátula grande 400 px con sombra; tres botones **Listen Later / Listened / Pick** con icono. Tipo·fecha·sello en mayúsculas pequeñas, título muy grande serif, «by 6LACK» + botón «Follow». Tabla de datos con filas separadas por línea: **Genre** (chips), **Style**, **Popularity**, **Listen on** (Qobuz, TIDAL, Apple Music en gris = no disponible, «More ⌄»), **Buy on**. «Tracks» con nº, título, duración y etiqueta «POPULAR» en la canción; «5 tracks, 14 min 22 sec»; enlace «MusicBrainz ↗». «More by 6LACK ›» como carrusel de 6 carátulas con título, tipo·año. | Muy relevante para nuestra ficha: **tabla etiqueta→valor** limpia, servicios como botones con el no disponible **atenuado** (nosotros: texto con nota), migas, lista de temas con duración, y «Más de este artista». Nosotros ya enlazamos servicios; el atenuado de «sin enlace directo» es mejor que ocultar. |
+| musicboard/01 escritorio | Portada (modo oscuro) | Fondo casi negro, titular 3 líneas grande, CTA azul «Join Musicboard for free!», carátulas flotantes inclinadas de adorno. «Popular This Week»: carrusel de 7 carátulas con título cortado «…» y artista. «Musicboard lets you…»: 6 tarjetas con icono en círculo + una frase. «Trending Reviews»: tarjeta con avatar, nombre, tipo (Artist/Album), título, texto cortado con **«Read more…»** botón ancho, autor con insignia PRO ✓, corazones y comentarios con contadores. «Trending Lists»: mosaico de 6 carátulas + título + descripción + ♥ 29 · 💬 8. **Banner de cookies que tapa el carrusel** (Decline/Accept del mismo peso visual). | Comparación de **modo oscuro**: fondo #0d1117-like, tarjetas ligeramente más claras, texto secundario gris: el nuestro debe medirse igual (pendiente N9.15). «Read more…» como botón de ancho completo = patrón para nuestros resúmenes largos. Nosotros no tenemos banner de cookies (no usamos). |
+| bandcamp_daily/01 escritorio | «Best of 2025» (lista de listas) | Cabecera: logo, «Bandcamp Daily», menú lists·features·album of the day·view all. Título centrado grande, subtítulo, «1 to 18 of 18». **Diálogo de privacidad modal** sobre la página con «Accept all» (negro) y «Accept necessary only» (borde): ambos mismo tamaño (patrón correcto). Parrilla de 3 columnas de tarjetas con ilustración pixelada por género, etiqueta «BEST OF 2025 · fecha» pequeña en gris y título negro 18 px. Pie oscuro con radio y 3 miniaturas. | Equivale a nuestras «listas de fin de año»: nosotros usamos monograma de color por medio; ellos una ilustración por género. Etiqueta pequeña de tipo·fecha sobre el título = jerarquía simple que ya usamos. |
+| listenbrainz/01 escritorio | «Fresh Releases» | Barra lateral izquierda fija (Feed, Dashboard, Explore, buscar), migas «Explore > Fresh Releases». Pastillas All / For You; **Sort by** + **Direction** + botón RSS. Aviso azul doble («estadísticas inestables», «oleada de importaciones de Last.FM») con ✕. **Panel derecho oscuro «Filter»**: Range (Semana), interruptores Past/Future, **Types** con 10 interruptores (Album, Compilation, Single, EP, Live, Soundtrack, DJ-mix, Demo, Mixtape/Street, Remix, Audio drama). Parrilla de tarjetas con carátula cuadrada (marcador de reloj de arena mientras carga), etiqueta de tipo + fecha **en una banda azul oscura sobre la carátula**, título en azul negrita, artista. Separadores por día («Dec 4») y **línea de tiempo** horizontal con marcas por día. Reproductor fijo inferior; el reproductor ampliado aparece capturado a media pantalla (ruido de la captura). | Muy relevante: filtro por **tipo de publicación** con interruptores (nosotros: píldoras) y **agrupación por día con línea de tiempo** (nuestro calendario). Los marcadores de carga (reloj de arena) los tenemos como esqueletos. Los avisos de estado con ✕ son útiles; el nuestro «datos de hace X» es equivalente. |
+| nmt/05 escritorio | Ficha de artista (6LACK) | Avatar circular grande 190 px con sombra, nombre en serif 56 px, bandera + «Person from Baltimore», botón «Follow» morado. «Discography» con contador **«14 releases»**, línea fina bajo el título; chips **All / Albums / EPs** y dos interruptores Live / Compilations; parrilla 5 columnas con carátula, título (cortado «…»), «Tipo · año»; insignia «REMIX» sobre la carátula. | Nuestra ficha de artista debería poder **filtrar la discografía por tipo** (álbum/EP/…) y mostrar el contador; ahora ordena por fecha/nota/destacados. Insignia sobre la carátula = patrón para «Remix/Live/Reedición». |
+| nmt/01 escritorio | Portada | «This week ›» con un disco destacado grande (carátula 220 px con sombra, etiqueta POPULAR, título serif 34 px, artista subrayado, «EP · Hip Hop · Latin», botones **Listen on Qobuz** (morado, primario) y **+ Listen Later** (contorno)) y 4 más pequeños al lado; «Week of November 27» + botón «More». Bloque oscuro redondeado «Featured ›» («Hand-picked new music. No algorithms.») con nota del editor y 4 carátulas. «Popular ›» y «Recent ›»: filas de 6 carátulas con título, artista, fecha·género. Pie mínimo (About, Privacy, ©). Cada título de sección es un enlace con «›». | Buen patrón de **portada con jerarquía**: 1 destacado + resto, un botón primario de escucha en el destacado. Nuestro «destacados» y «lo más esperado» cumplen el papel. El «›» indica que el título lleva a la lista completa: ya lo hacemos con «ver todo». |
+| nmt/03 escritorio | «Featured Releases» | Lema «Hand-picked new music. No algorithms. No ads.»; destacado con carátula 290 px, etiqueta FEATURED, título, artista, fecha larga, **chips de género** (Rock, Alternative Rock, Garage Rock…) y texto del editor en gris. Parrilla de 5 columnas por mes (carátula, título cortado «…», artista, «Oct 2026 · Folk, World & Country»). | La **nota del editor** de una línea sobre el disco destacado es lo que hace único el bloque; nosotros usamos el resumen automático. Chips de subgénero en ficha = nuestro género/subgénero. |
+| pitchfork/01 escritorio | Listado «Albums» | Cabecera negra, título «Albums» centrado enorme; **píldoras de sección** (Albums activo en negro, Best New Albums, Best New Reissues, 8.0+ Reviews, Sunday Reviews, Tracks). Banda de suscripción. Parrilla de 3 columnas (de 5 posibles): carátula cuadrada 230 px, **género en mayúsculas pequeñas**, título en cursiva serif bold 22 px (hasta 4 líneas, sin cortar), artista, autor + fecha, separador fino. Etiqueta roja «BEST NEW ALBUM». Columna derecha vacía de anuncio. | Los títulos **no se cortan**: la tarjeta crece (nosotros: máx. 2 líneas, N9.2). Filtros-píldora con la activa en negro = nuestro patrón. Género sobre el título como etiqueta mínima. |
+
+#### Capturas móviles de las webs online (12-dic)
+
+| Captura | Pantalla | Qué se ve (funciones/estilo) | Lo nuestro |
+|---|---|---|---|
+| nmt/04 móvil (422 px) | Ficha de disco | Cabecera compacta: ☰, logo, lupa, «Sign up». Migas. **Carátula a ancho completo** (390 px), debajo **3 botones en fila de igual ancho** (Listen Later / Listened / Pick, ~125×70 px con icono arriba y texto debajo, muy fáciles de tocar). Título 36 px serif, «by artista» + Follow. Tabla etiqueta→valor en una columna: Genre/Style en chips, Popularity en puntos, **Listen on** con botones y «More ⌄» que ajusta en 2 líneas; el servicio sin disco queda **atenuado con borde punteado**. Lista de temas con duración a la derecha; el título largo salta a 2 líneas (no se corta), «POPULAR» en el tema. «More by …» en **2 columnas** con título cortado a 1 línea. Pie en una fila. | Misma estructura que debemos tener en móvil. Diferencia clave: ellos ponen **las acciones (guardar/escuchado) justo bajo la carátula**; nosotros las tenemos tras el resumen. Anotado para N9.17 (orden de la ficha). |
+| pitchfork/02 móvil (335 px) | Reseña | Menú ☰ + logo + «Subscribe» rojo + lupa. Título centrado en cursiva serif 28 px a 4 líneas, artista, año, carátula pequeña a la izquierda con la **nota 7.8 en círculo** a la derecha, «Reader score: no score yet» con círculo vacío. Etiquetas sello/fecha centradas, botón «SAVE THIS STORY» en píldora, bloque negro «Trending now» y un vídeo entre la cabecera y el texto (empuja el texto abajo ~1200 px). Texto serif 17 px, línea de ~35 caracteres. Banner sticky de oferta sobre la carátula (tapa contenido). | Muestra lo que **no** hacer: publicidad/vídeo antes del contenido y banner que tapa la carátula. La nota en círculo junto a la carátula es un buen patrón de cabecera de ficha. |
+| musicboard/01 móvil (335 px) | Portada | Cabecera con avatar, lupa, ☰, «Log In» y «Sign Up» azul. Titular 4 líneas centrado, descripción, botones de tiendas (App Store/Google Play) **tapados a medias por el banner de cookies** fijo (Decline/Accept iguales). «Popular This Week» en parrilla de 3 columnas (se ven 6). Seis tarjetas «Musicboard lets you…» **apiladas en una columna** (muy largas: 180 px cada una con icono y una frase). «Trending Reviews»: avatar, nombre, título, texto cortado con «Read more…» ancho completo; reseña con ★ en amarillo; ♥ y 💬 con contadores. | Banner de cookies que tapa contenido útil: nosotros no tenemos. Tarjetas verticales largas para frases cortas = desperdicio de pantalla; evitar. |
+| nmt/02 móvil (335 px) | «New Releases» | Parrilla de **2 columnas** de carátulas (~150 px) con título a 1 línea (cortado «…»), artista subrayado, fecha·género y puntos de popularidad; chips de género en **una fila con scroll horizontal** (el último, «Pop», queda cortado = pista de que hay más); desplegables Newest/90 days/Anywhere/Albums & EPs/More en 2 filas; contador «9954 releases». | Mismo patrón que nuestras píldoras con desplazamiento (N9.3 añadió difuminado en los bordes; ellos solo cortan el último chip, que también funciona como pista). 2 columnas en móvil = lo que ya usamos. |
+| listenbrainz/01 móvil (335 px) | «Fresh Releases» | Cabecera con ☰ en recuadro y logo; migas; All/For You; Sort by/Direction en 2 desplegables nativos + RSS. **Dos avisos azules enormes** (≈120 px cada uno) con ✕ ocupan casi una pantalla antes de ver un disco. Lista en **1 columna con carátula de 140 px a la izquierda y 60 % de la pantalla vacío a la derecha** (mal uso del ancho). Reproductor a pantalla completa abierto sobre la lista (ruido de la captura). Botón de ajustes flotante (⚙) fijo abajo a la derecha. Línea de tiempo con etiquetas **solapadas** («30 Today» ilegible). | Ejemplos de lo que evitar: avisos que desplazan el contenido, columna con medio ancho vacío y etiquetas de la línea de tiempo solapadas. Nuestro calendario móvil debe medirse contra esto (N9.15). |
+| anydecentmusic/02 móvil (335 px) | Ficha de álbum | **No es responsive**: es la página de escritorio reducida; la columna central de reseñas queda cortada por la derecha (texto desbordado, «Read R…») y se necesita scroll horizontal. Fuente serif pequeña (~12 px), tipografía de cabecera enorme que ocupa 200 px. Barra lateral «Highest recent ratings» se apila antes que el contenido. | Contra-ejemplo claro: **desborde horizontal en móvil**. Nuestra prueba «desborde 0» existe justo para esto. Sin lección positiva de diseño móvil. |
+| bandcamp_daily/01 móvil (335 px) | «Best of 2025» | Cabecera mínima (logo «bc», Sign up, Log in). **Diálogo de cookies modal** casi a ancho completo con «Accept all» (negro) y «Accept necessary only» (borde): botones de ~40 px de alto, iguales. Lista en **1 columna**: ilustración a ancho completo (~300×180), etiqueta «BEST OF 2025 · fecha» 11 px gris, título 18 px negrita que salta a 2 líneas sin cortar. Separación vertical ~35 px entre tarjetas. | Una columna con imagen grande funciona para pocas tarjetas (18); para cientos de discos NO sirve (por eso nuestras 2 columnas). Títulos a 2 líneas sin cortar = coherente con N9.2. |
+| nmt/05 móvil (424 px) | Ficha de artista | Avatar redondo 170 px, nombre 40 px serif, bandera + «Person from Baltimore», botón «Follow». «Discography» + contador «14 releases» a la derecha; chips All/Albums/EPs y 2 interruptores (Live, Compilations) en una fila. Parrilla de **2 columnas**; título 1 línea cortada «…», «Tipo · año»; insignia REMIX sobre carátula. | Confirma que el filtro de tipo de la discografía cabe en móvil en 2 filas. |
+| metacritic/02 móvil (335 px) | Listado (otra vez de videojuegos) | Cabecera negra con ☰, logo, lupa y «Register» amarillo. Título, pestañas Games/Movies/TV Shows/Music (la activa subrayada, scroll). **Los filtros quedan tras un botón «Filters»** y el orden en un desplegable; «50 per page». Tarjetas de **1 columna**: carátula pequeña 65 px a la izquierda, título numerado negrita, fecha·clasificación 12 px, resumen cortado a 2 líneas con «…», cuadrado verde con la nota + «Metascore». **Anuncios de ~250 px de alto** intercalados cada 4 tarjetas (grandes huecos grises). | Nuestro botón «Filtros» + hoja es lo mismo. Densidad: ellos 4 tarjetas por pantalla; nosotros 2 columnas de carátula = más discos por pantalla. Nota en cuadrado de color + etiqueta = nuestra nota con color. |
+| nmt/01 móvil (335 px) | Portada | «This week ›» con el destacado a **ancho 220 px**, POPULAR, título 34 px, artista, «EP · Hip Hop · Latin» y botones «Listen on Qobuz» (morado) + «+ Listen Later» en la misma fila; debajo 4 discos en **lista** (carátula 90 px + etiqueta, título, artista, género). Bloque oscuro «Featured ›» con nota del editor y mini-parrilla 2×2. «Popular ›» y «Recent ›» en 2 columnas. | Cambio de patrón por tamaño: 1 destacado + lista compacta, luego parrillas. Es una jerarquía clara que nosotros no tenemos en móvil (portada = lista única por fecha). Idea para N9.17. |
+| nmt/03 móvil (335 px) | «Featured Releases» | Destacado con carátula a ancho completo, chips de género (2 filas), nota del editor; parrilla de 2 columnas con «Oct 2026 · Folk, World & Cou…» cortado en 1 línea. | Género cortado «…» en la línea de metadatos: pérdida de información; el nuestro se parte en 2 líneas. |
+| pitchfork/01 móvil (335 px) | Listado «Albums» | Píldoras de sección con scroll horizontal (la 3.ª cortada «BEST NE…»); banda de suscripción de ~90 px; parrilla de **2 columnas** (en escritorio 3): carátula, género en mayúsculas 11 px (puede ocupar 2 líneas: «ELECTRONIC / EXPERIMENTAL»), título cursiva bold que **no se corta** (hasta 5 líneas), artista, autor, fecha. Alturas desiguales entre las dos columnas (huecos blancos). | Confirma: las tarjetas altas desiguales dejan huecos; nuestra alineación a 2 líneas máx. evita esos huecos. |
+| anydecentmusic/01 móvil (335 px) | Portada y gráfico | Igual que la ADM de ficha: página de escritorio **sin adaptar**; el gráfico queda cortado a la derecha (títulos y notas ilegibles), cabeceras enormes. Colores de fila (rojo = mejor, amarillo = «NEW», gris = resto) se entienden aun cortados. | Contra-ejemplo (desborde). Sí aprovechable: color de fila para «nuevo» y para «mejor». |
+
+> Estado de las capturas móviles: abiertas 14 de 15. **No abierta:** `metacritic/01-movil.jpg` (por tamaño de fichero es casi idéntica a la 02, también de videojuegos; no lo doy por revisado).
+
+#### Estilos medidos en las webs online (12-dic-2026, una carga por página y tamaño, robots.txt respetado)
+
+Medido con el navegador (valores calculados, escritorio 1280 px y móvil 412 px). Son los **primeros elementos que cumplen el selector**, no una auditoría completa: sirven como orden de magnitud.
+
+| Web | Página | Tipografía cuerpo | Título h1 (esc → móvil) | Fondo / texto | Controles más pequeños (alto) | Desborde horizontal |
+|---|---|---|---|---|---|---|
+| New Music Tracker | Ficha (Vault 6) | DM Sans 16 px | Fraunces 60 → 36 px, peso 400 | fondo crema oklch(.955 .009 80), texto casi negro oklch(.145 .015 285) | 36 px (botones icono móvil 36×36) | 0 |
+| New Music Tracker | Listado «recent» | DM Sans 16 px | Fraunces 30 px | igual | 30 px (chips) | 0 |
+| Pitchfork | Listado y reseña | PT Serif 17 px (cuerpo) | FeatureFlatDisplay 48 → 28–32 px, peso 700 | fondo transparente sobre blanco, texto negro puro | 16–24 px (enlaces de texto) | 0 |
+| Bandcamp Daily | Best of 2025 | Helvetica Neue 16 px | Agipo 32 → 30 px, peso 700 | blanco / negro puro | 28 px | 0 |
+| Metacritic | Ficha de álbum | **no medible** | — | — | — | — |
+| Musicboard | Portada | **no medible** | — | — | — | — |
+| AnyDecentMusic | — | **no medible**: la conexión se cortó (no es de la web: el túnel del servidor cerró) | — | — | — | — |
+| ListenBrainz | — | no medido: la dirección responde con redirección y no se siguió | — | — | — | — |
+
+**Bloqueos (regla del usuario: parar y avisar, no saltar):** Metacritic y Musicboard devuelven una **pantalla de seguridad** («This website uses a security service…») en lugar de la página. No se ha intentado evitarla. Sus estilos solo se conocen por las capturas del 28-nov.
+
+Lectura para nuestra web (a validar en N9.15 con nuestras propias medidas):
+- Las tres webs medidas usan **cuerpo de 16–17 px**, títulos serif o display de **28–36 px en móvil** y **48–60 px en escritorio**; nuestro texto base se medirá contra esto.
+- Controles táctiles: NMT mide **36 px** como mínimo en móvil (por encima de los 24 px de WCAG 2.5.8 pero por debajo de los 44 px de Apple); Pitchfork tiene enlaces de **16 px** de alto (por debajo de 24 px, con la excepción de WCAG de enlaces en línea de texto). Referencia: nosotros fijamos mínimo 34 px en N9.7.
+- Ninguna de las tres desborda en horizontal; ADM sí lo hace en móvil (visto en captura).
+
+---
+
+<!-- fundido desde docs/analisis-ux-guias.md el 13-dic-2026 -->
+## Guías de usabilidad y accesibilidad — lo leído de verdad (N9.16, 12-dic-2026)
+
+Cada guía lleva su estado: **completa** (texto entero devuelto), **parcial** (parte resumida por la herramienta, no literal) o **no obtenida**. Las reglas están escritas con mis palabras. Lo que no se pudo leer **no se cita como regla** (ver «No leído»).
+
+| Id | Guía | Estado | Reglas concretas |
+|---|---|---|---|
+| G3 | [W3C WCAG 2.2 — 2.5.8 Tamaño del objetivo (mínimo), AA](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) | **completa** | Un objetivo de puntero debe contener un cuadrado de **24×24 px CSS**. Cinco excepciones: **espaciado** (si mide menos, un círculo de 24 px centrado en él no puede tocar otro objetivo ni el círculo de otro pequeño: 20×20 con 4 px de hueco pasa; 20×20 pegados no), **equivalente** (otro control de la misma página cumple), **en línea** (enlaces dentro de una frase o limitados por el interlineado), **control del navegador** (no modificado) y **esencial**. Lo oculto tras un diálogo/desplegable no se mide mientras está tapado. Recomienda 44×44 (criterio 2.5.5, AAA) para lo importante. |
+| G4 | [W3C WCAG 2.2 — 2.4.11 Foco no oculto (mínimo), AA](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html) | **completa** | Al recibir foco de teclado, un componente no puede quedar **entero** tapado por contenido del autor (cabeceras o pies fijos, banners). Taparlo en parte se admite en AA. Un diálogo modal que toma el foco cumple. Técnica: `scroll-padding` (C43). Fallo típico F110: cabecera/pie fijo que tapa el elemento enfocado. |
+| G9 | [W3C WCAG 2.2 — 1.4.3 Contraste (mínimo), AA](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) | **completa** | Texto normal **4,5:1**; texto grande (≥ 18 pt ≈ 24 px, o ≥ 14 pt negrita ≈ 18,5 px) **3:1**. No se redondea (4,499 no cumple). Exentos: texto incidental, logotipos y componentes inactivos. El texto de marcador (placeholder) sí cuenta. |
+| G10 | [W3C WCAG 2.2 — 1.4.11 Contraste no textual, AA](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) | **parcial** (se leyeron 39.925 de 61.515 caracteres; el resto, solo un resumen de la herramienta) | **3:1** frente al color adyacente para lo necesario para identificar un componente y sus estados y para gráficos imprescindibles; el indicador de foco también. Exentos: inactivos, estilo de foco por defecto del navegador, logotipos, presentación esencial. |
+| G8a | [W3C APG — Diálogo modal](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) | **completa** | Al abrir: el foco pasa a un elemento dentro. **Tab/Shift+Tab circulan dentro** sin salir. **Escape cierra**. Al cerrar, el foco **vuelve al elemento que lo abrió** (salvo que ya no exista). Roles: `role="dialog"`, `aria-modal="true"`, nombre con `aria-labelledby` (título visible) o `aria-label`; recomienda un botón visible para cerrar. |
+| G8b | [W3C APG — Pestañas](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) | **completa** | `role="tablist"` / `tab` / `tabpanel`; la activa `aria-selected="true"`; cada pestaña `aria-controls` su panel y el panel `aria-labelledby` su pestaña. Teclado: **flechas izquierda/derecha** mueven entre pestañas con vuelta al principio/final; Inicio/Fin opcionales; Tab sale de la lista hacia el panel; activar con Espacio/Intro si no se activa al enfocar (recomienda activar al enfocar si el panel carga sin retraso). |
+| G1 | [NN/g — *User Intent Affects Filter Design* (2016)](https://www.nngroup.com/articles/applying-filters/) | **completa** | Filtrado **interactivo** (aplicar al instante) para quien explora; **por lotes** (botón «Aplicar») para quien ya sabe qué criterios quiere o si el sitio es lento. «Ante la duda, por lotes», sobre todo en **móvil** (cuatro cargas por cuatro filtros elevan demasiado el coste). Si es interactivo: actualizar tras 1–2 s sin actividad; resultados < 1 s; **atenuar** la zona de resultados con indicador de progreso (evita parpadeo); **no volver arriba** mientras la persona sigue en los filtros. |
+| G5 | [NN/g — *Designing Empty States in Complex Applications* (2021)](https://www.nngroup.com/articles/empty-state-interface-design/) | **completa** | Nunca dejar un vacío sin explicar (genera duda: ¿cargando?, ¿error?, ¿filtros mal?). Mensaje de **estado del sistema** cuando acaba de procesar («no hay registros para el rango elegido»); **no** mostrar «sin registros» mientras aún carga. Usar el vacío como **ayuda contextual** y como **camino directo** a la tarea (botón o enlace al paso, no solo texto). |
+| G7a | [NN/g — *Basic Patterns for Mobile Navigation* (2015)](https://www.nngroup.com/articles/mobile-navigation-patterns/) | **completa** | La barra de pestañas fija sirve para **pocas opciones (hasta ~5)** si se quiere un tamaño táctil cómodo; con iconos **con etiqueta**. El menú «hamburguesa» es lo menos descubrible: solo para sitios de mucho contenido, y debe haber otras vías. Evitar menús que solo se muestran con un gesto desde el borde. |
+| G2a | [Baymard — *What Is an Ecommerce Filter?* (abr-2026)](https://baymard.com/learn/ecommerce-filter-ui) | **completa** | Varias opciones por filtro (casillas; AND entre tipos y OR dentro de un tipo); **contadores** junto a cada opción; en móvil, cajón/hoja de filtros, disparador fijo «Filtrar y ordenar» y botón «Mostrar X resultados» con contador; filtros aplicados visibles como etiquetas que se quitan; **conservar filtros al volver («Atrás»)**, mejor en la URL; «Borrar todo» y reinicio por grupo; priorizar 5–10 atributos. Cita 44×44 pt de Apple HIG **como dato secundario**. |
+| G2b | [Baymard — *Display Applied Filters in an Overview* (may-2026)](https://baymard.com/blog/how-to-design-applied-filters) | **parcial** (39.937 de 57.169 caracteres literales; el resto, resumen) | Mostrar un resumen de filtros aplicados en escritorio y móvil (28 % de los sitios no lo hace). En móvil: lista **con desplazamiento horizontal**, recortando o difuminando el último para que se vea que hay más; no mostrar solo «4 filtros»; mostrar el tipo («Ancho: 90 cm») solo si la opción es ambigua. |
+
+### No leído (no se usa como regla)
+
+| Guía | Motivo |
+|---|---|
+| Apple HIG (botones, accesibilidad) | La página es de carga por JavaScript: la herramienta solo devolvió el título. **El mínimo de 44 pt no está confirmado en Apple**; solo aparece citado por Baymard (G2a). |
+| Material Design 3 (estructura, estados) | Igual: solo el título. **Los 48 dp no están confirmados en Material.** |
+| Baymard, autocompletado (guía 363) | Acceso de pago: solo se vio la ficha (importancia «esencial», aplica a escritorio, móvil y app; problema: sugerencias lentas o inesperadas). **Sin consejos ni cifras.** |
+| WAI-ARIA APG, patrón *combobox* (autocompletado) | No se pidió en esta tanda. Pendiente. |
+
+### Para qué sirve esto en N9.17
+
+- Contra **G3**: nuestros 25 controles < 24 px en la ficha móvil (migas, sello, títulos de «Parecidos») solo se salvan por «en línea» si están dentro de una frase; los de «Parecidos» y migas son enlaces solos: **a valorar**.
+- Contra **G10/G9**: contraste aún sin medir en nuestra web (pendiente N9.15).
+- Contra **G8a/G8b**: comprobar en `web.mjs` que Escape cierra la ficha/leyenda, que el foco vuelve al elemento que abrió y que las pestañas se mueven con flechas.
+- Contra **G1/G2**: nuestro panel de filtros ya es por lotes con «Aplicar» y etiquetas de filtros aplicados; falta el contador en el botón de resultados (a comprobar).
+
+---
+
+<!-- fundido desde docs/analisis-ux-ficha.md el 13-dic-2026 -->
+## Ficha del álbum frente a las referencias — análisis completo (N9.53, 13-dic-2026)
+
+Solo se compara lo que aplica. Fuentes: capturas del usuario de AllMusic (`74d268d8` cabecera y valoraciones, `66315629` datos y «Stream or buy»,
+`9668b14d` acordeones, `fd1bbf0c` pistas, `79788500` reseña), AOTY (`82a5874d` detalles, enlaces y reseñas críticas, `9d8b872e` reseñas, `8913f68d` pistas con nota,
+`5a4c2331` medios relacionados y parecidos, `06f95bdc` pestañas) y New Music Tracker; NUESTRA web real abierta con el disco con más reseñas
+(Dopamine Chamber, 36 reseñas, 82 listas) en móvil 412 px y escritorio 1280 px (capturas en `/tmp/fi`, no se suben), el código de `abrirFicha` y las pruebas X68–X87.
+
+### Qué hay en la ficha, de arriba abajo, frente a las referencias
+
+| # | Elemento | Referencias | Nuestra web (visto) | Decisión |
+|---|---|---|---|---|
+| 1 | Cabecera: portada, título, artista, «Seguir» | AllMusic (portada a ancho, título, artista), AOTY | portada a ancho (móvil) o a la izquierda (escritorio), migas, título, artista con «Seguir» | ya |
+| 2 | Nota grande con palabra y barra de positivas/mixtas/negativas | AOTY barra de color con nota; AllMusic estrellas; Metacritic | cuadro 8,1 «Muy favorable según 36 reseñas» + barra + porcentajes | ya |
+| 3 | Nota de usuarios | AllMusic «User Rating (7)», AOTY «user score» | no hay | pendiente de dato: N9.30 (Discogs, tras la carga); no se inventa |
+| 4 | Datos etiqueta → valor (fecha, duración, género, estilos, sello, formato) | AllMusic tabla, AOTY «Details» | cuadrícula Tipo, Fecha, Sello, Duración, Oyentes, Puesto del año | ya (N9.25) |
+| 5 | Créditos completos, momentos y temas | AllMusic «Credits», «Moods and Themes» | no | descartar: sin dato fiable y gratuito |
+| 6 | Acciones: guardar, escuchado, favorito, compartir | AllMusic «Add to Collection», AOTY «Sign in to rate» | 4 botones; «Añadir al calendario» si es próximo | ya |
+| 7 | **Dónde están Escuchar y Comprar** | AllMusic y AOTY: justo debajo de los datos, antes de las reseñas | estaban DESPUÉS de crítica, listas y canciones: en el disco medido a ~3.500 px (3,8 pantallas) | **adoptar → N9.63** (hecho: ahora a 1.172 px en móvil) |
+| 8 | Selector «Mi servicio de escucha» | AllMusic «Set your streaming service» (botón con estilo) | `select` nativo sin estilo (borde negro, 19 px) | **adoptar → N9.67** |
+| 9 | Subgéneros y descripción | AllMusic «Styles» enlazados, AOTY géneros | chips + descripciones | ya |
+| 10 | Reseñas de críticos: nota, medio, extracto, enlace, antigüedad | AOTY «Full Review · 4d», «Print Only» | tarjeta con nota, medio, extracto, «Leer la reseña», fecha y «hace N»; filtro todas/positivas/mixtas/negativas; plegado a 6 + «Ver las N» | ya; **error «hace 1 meses» → N9.69** |
+| 11 | Título «Qué dice la crítica» | — | pegado a la descripción de arriba (sin margen) y con estilo distinto a los demás títulos | **adoptar → N9.66** (separación 30 px) |
+| 12 | Listas de fin de año | AOTY «Lists» (enlace), AllMusic no | lista completa: en el disco medido 82 filas seguidas (una pantalla y media) | **adoptar → N9.65** (5 y «Ver las 82 listas») |
+| 13 | Pistas con duración, más escuchada, total | AllMusic y AOTY pistas, AOTY nota por pista | lista con duración y total; «Más escuchada» (N9.29, necesita la carga) | ya; nota por pista descartada (no hay dato) |
+| 14 | Parecidos / discos relacionados | AOTY «Similar artists», AllMusic «Similar albums» | «Parecidos» con fecha | ya |
+| 15 | Medios relacionados y «ver la nota en» | AOTY «Related media» | «Ver la nota en», «Aparece en» con fuentes y fechas | ya |
+| 16 | Corregir errores | AOTY «Submit correction» | «Avisar de un error en esta ficha» (incidencia GitHub) al final | ya (N9.27) |
+| 17 | Pestañas o acordeones | AOTY pestañas, AllMusic 7 acordeones | una sola columna; alto medido tras los cambios: 4.887 px en móvil (caso extremo con 36 reseñas y 82 listas; antes 5.178) | **descartar pestañas (N9.45)**: ya se pliegan reseñas y listas y lo importante sube arriba; las pestañas esconderían las reseñas |
+
+### Los demás ángulos
+
+| Ángulo | Medido o comprobado | Decisión |
+|---|---|---|
+| Visual | letra ≥ 13 px (N9.41/N9.50); botones ≥ 44 px; contraste 4,5:1 en claro y oscuro | ya |
+| Visual: jerarquía de títulos | «Qué dice la crítica» en serif 22 px y el resto en mayúsculas pequeñas | se deja (la crítica es la sección principal); solo se arregla la separación (N9.66) |
+| Responsive | escritorio 1280 px: dos columnas (portada + datos) y cuerpo a ancho completo; móvil una columna | ya |
+| Accesibilidad: títulos | las secciones eran `h3` bajo un solo `h2` («crítica») | **adoptar → N9.64** (todas a nivel 2) |
+| Accesibilidad: teclado | cierre con Escape, retorno del foco, flechas: sin prueba | N9.22 (pendiente, ya en la lista) |
+| Estados | sin reseñas: «Sin reseñas encontradas todavía»; sin duración: la fila no sale; sin portada: marcador | ya |
+| Textos | «Fecha con una sola prueba» no se entendía | **adoptar → N9.68** («Fecha confirmada por una sola fuente») |
+| Navegación | `#disco=` compartible, «atrás» cierra la ficha, anterior/siguiente | ya |
+| Rendimiento | datos por mes cargados al abrir; la ficha pinta antes de llegar el año | ya |
+| Confianza | fuentes, fechas, aviso de error, fecha con su nivel de confianza | ya |
+| Tidal | 8 de 12 fichas con enlace directo, 4 por song.link; el usuario dice que no funciona | N0.17 (necesito un disco concreto) |
+| Datos pendientes de la carga | rank por pista (N9.29), parecidos (N9.31), fans (N9.35), foto (N9.39), nota de Discogs (N9.30), Wikidata (N9.40) | se comprueban tras la carga |
+
+### Tareas de este análisis
+
+N9.69 (singular de «hace 1 mes»), N9.63 (Escuchar y Comprar antes de la crítica), N9.64 (títulos al mismo nivel), N9.65 (listas plegadas),
+N9.66 (separación antes de la crítica), N9.67 (selector de servicio con estilo), N9.68 (texto del aviso de fecha). Cierre de N9.45 (sin pestañas).
+Pruebas X96–X99 (fase W16).
+
+---
+
+<!-- fundido desde docs/analisis-ux-listado.md el 13-dic-2026 -->
+## Listado principal (Novedades) frente a las referencias — análisis completo (N9.53, 13-dic-2026)
+
+Solo se compara lo que aplica. Fuentes abiertas una a una: capturas del usuario de AllMusic (`1f36b230` selector de semana, `3072cb3c`
+y `f966d00c` tarjetas), AOTY (`244315cd` «New releases», `0f16a133`, `6829740b`), New Music Tracker (captura en directo
+`estado-del-arte/nmt/01-movil.jpg`), y NUESTRA web real (30 capturas de `docs/capturas/n9c/` + `auditoria.json`), el código
+(`tarjeta`, `pintarTabla`, `index.html`) y los datos (13.013 discos). Estándares aplicados: WCAG 2.2 (letra, 1.4.3, 2.4.7, 2.5.8),
+NN/g (estado vacío, carga). Decisión: **ya** / **adoptar → tarea** / **descartar (motivo)**.
+
+### Cada elemento del listado, uno a uno
+
+| # | Elemento | Referencias | Nuestra web (visto en captura/código) | Decisión |
+|---|---|---|---|---|
+| 1 | Selector de semana | AllMusic: lista de 5 semanas + «All New Releases»; NMT: «Week of Nov 27» | ‹ Semana del 7 dic › con flechas y contador «7 discos» | ya |
+| 2 | **Alternar «solo destacados»** a la vista | AllMusic: botón «Editors' Choice» junto a «All New Releases» | el botón «Destacados» está **dentro del panel de Filtros → Ordenar**, no a la vista | **adoptar → N9.58** |
+| 3 | Insignia de destacado sobre la portada | AllMusic: «Editors' Choice» (icono + texto) | no hay | **adoptar → N9.47** |
+| 4 | Línea de metadatos de la tarjeta | AllMusic: sello y género en líneas propias, completas; NMT: «EP · Hip Hop · Latin» completa | **se corta con «…»**: «Pop-rock y pow…», «Cantautores · 1 r…», «Country tradicio…» (capturas móvil y escritorio) | **adoptar → N9.57** |
+| 5 | Nº de valoraciones junto a la nota | AOTY: «84 critic score (13)» | caja de nota; el nº solo en un `title` (invisible en móvil); «N reseñas» solo si no hay nota | **adoptar → N9.57** |
+| 6 | Nota de usuarios | AOTY: segunda barra «user score» | no existe | descartar: sin dato (N9.30 mide Discogs; se reabre si ≥ 20 %) |
+| 7 | Extracto de la reseña en cada tarjeta | AllMusic | solo en «Discos a seguir» | descartar: alargaría cada tarjeta de 2 columnas (14.203 px ya); el extracto está en la ficha |
+| 8 | Acción rápida sobre la tarjeta («Listen later», NMT) | NMT solo en el disco principal; AllMusic/AOTY no la tienen | la tarjeta es un solo botón; guardar se hace en la ficha | descartar: un botón dentro de otro botón rompe el teclado y el lector de pantalla |
+| 9 | Sello en la tarjeta | AllMusic | no (sí en lista y tabla) | descartar: no cabe a 2 columnas |
+| 10 | Tipo (LP/EP/directo) | AOTY, NMT | solo «Directo» | descartar: 12.614 de 13.013 son álbumes |
+| 11 | Orden | AOTY: Release / Critic / User / Popularity | Más recientes, Mejor valorados, Más reseñados | **adoptar → N9.54** (Más escuchados: `fama` en 12.683 de 13.013; Artista A–Z) |
+| 12 | Filtro por medio/crítico | AOTY | no | medido (N9.55): 46 fuentes con reseña, 13 con ≥ 200 discos → **adoptar → N9.62** (necesita el dato en el índice) |
+| 13 | Etiquetas de periodo coherentes | — | la barra dice «Semana», «Año»; el panel «Esta semana», «Este año», «90 días», «Próximos» | **adoptar → N9.60** |
+| 14 | Tabla en móvil | AllMusic/RYM (tabla simple) | a 412 px el **título del disco queda cortado a la derecha** («End Of T», «Ears as ar»): Fecha, Artista y Sello ocupan el ancho | **adoptar → N9.59** |
+| 15 | Fechas futuras arriba | — | «Más recientes» empieza en febrero de 2027 (258 discos con fecha futura) | **adoptar → N9.56** |
+| 16 | Letra y controles | WCAG 2.2 | 11–12,5 px; botones de tabla 22 px; enlaces de la tabla sin anillo de foco | N9.50, N9.51, N9.52 |
+| 17 | Contador y «Ver N discos» | NMT «N releases» | «Ver 3497 discos» en el panel y «N discos» en cada bloque | ya |
+| 18 | Chips de filtros activos, estado vacío con sugerencias, vista guardada, filtros por sello/país/nota/subgénero | AOTY (filtro), NN/g | existen y se vieron en el panel | ya |
+| 19 | Rejilla de 2 columnas móvil / 6 escritorio, «Ver más» | AllMusic, NMT, AOTY | sí | ya |
+| 20 | Cabecera, familias, barra inferior | AOTY menú, AllMusic cabecera | sí; contraste correcto (5,38:1) | ya |
+| 21 | Pie con fuentes, informe, copia de «Mi música» | — | sí | ya |
+| 22 | Carga al recargar un artista o ficha | NN/g | «Cargando…» en vez del listado inicial (N9.46) | ya (en curso hasta ver Pruebas en verde) |
+| 23 | Fechas del panel en formato del dispositivo | — | «mm/dd/yyyy» sale del navegador de la prueba, no de la web | descartar (no es defecto nuestro) |
+
+### Ángulos que faltaban (medidos con la web real, 13-dic)
+
+| # | Ángulo | Qué se midió | Resultado | Decisión |
+|---|---|---|---|---|
+| 24 | Rendimiento | La portada NO carga el `discos.json` de 5 MB: usa `data/inicio.json` (1,4 MB, **407 KB comprimido**) y el resto por año/artista/mes a demanda | Corrijo lo que dije antes («índice de 5 MB lento»): el peso de inicio es razonable | ya |
+| 25 | Navegación: dirección | Cada filtro cambia la URL (`?familia=folk&desde=…&hasta=…`), la ficha añade `#disco=…` | compartible y recargable | ya |
+| 26 | Navegación: «atrás» | Con una ficha abierta, «atrás» la cierra y deja el listado con sus filtros | correcto | ya |
+| 27 | Navegación: recargar con filtro | Mantiene familia y periodo | correcto | ya |
+| 28 | Estado vacío | «Nada para «zzzz». Se busca en todos los años… · Quitar filtros» | correcto (NN/g) | ya |
+| 29 | Estado de error de carga | Texto «No se pudieron cargar los datos (404).» sin botón para reintentar; el número técnico no dice nada al usuario | **adoptar → N9.61** |
+| 30 | Textos | Etiquetas de periodo distintas entre barra y panel (fila 13) | N9.60 |
+| 31 | Confianza | Pie con nº de discos, fecha de actualización, fuentes, informe y RSS; aviso de error en ficha y artista, no en el listado | ya (el listado no tiene fichas que corregir) |
+
+### Tareas nuevas de este análisis
+
+N9.62 (filtro por medio, tras medirlo en N9.55), N9.57 (meta de la tarjeta sin cortar + nº de reseñas), N9.58 («Destacados» a la vista), N9.59 (tabla móvil con el título visible),
+N9.60 (etiquetas de periodo iguales), N9.61 (error de carga con «Reintentar»). Ya existentes: N9.47, N9.50, N9.51, N9.52, N9.54, N9.55, N9.56.
+
+---
+
+<!-- fundido desde docs/analisis-ux-nuestra-web.md el 13-dic-2026 -->
+## Nuestra web, parte por parte — capturas y medidas (N9.15, 12-dic-2026)
+
+Medido con `tests/e2e/capturas_n9b.cjs` (Playwright, datos reales, móvil 412 px ×2 y escritorio 1280 px). Las capturas se guardan en `docs/capturas/n9b/` (no se suben a git) y las medidas en `docs/capturas/n9b/medidas.json`. Complementa `tests/e2e/capturas_n9.cjs` (portada, Lo mejor, Próximos, Mi música, Géneros, artista, búsqueda, ficha, filtros). **Esto es medición y observación: aún no hay decisiones de cambio (eso es N9.17).**
+
+| Parte | Medido | Observación (de la captura abierta) |
+|---|---|---|
+| Sugerencias del buscador (`#sugerencias`) | 8 filas, **44 px** de alto cada una, letra 15 px, ancho = el de la pantalla menos márgenes (380 px móvil) | Etiqueta ARTISTA/DISCO a la izquierda, nombre en negrita, nº de discos o artista a la derecha. Títulos largos se cortan con «…». Cumple 44 px. |
+| Vista lista | filas de **99 px**, 185 filas pintadas, desborde 0 | — |
+| Vista tabla | filas de **34 px**, 201 filas, desborde 0 | **Defecto visible en móvil**: la 4.ª columna (sello) queda de ~1 carácter de ancho y el texto se parte letra a letra («N / G», «R / P»), y la cabecera «S…» está cortada; las filas crecen hasta 4 líneas. En escritorio no ocurre. |
+| Ficha, secciones de abajo | 8 secciones: Qué dice la crítica, Canciones, Escuchar, Comprar, Parecidos, Más de este artista, Ver la nota en, Aparece en; alto 2516 px móvil / 2026 px escritorio | «Parecidos»: la fecha («4 dic 2026») se parte en dos líneas en unas filas y en otras no, y queda desalineada. Los servicios sin enlace directo se muestran con borde discontinuo y lupa (ya como en NMT). «Más de este artista» pone una sola carátula pequeña con mucho blanco al lado. |
+| Ficha, controles | 189 controles; **25 menores de 24 px en móvil** (28 en escritorio): enlaces de texto (migas 82×19, sello 97×18, títulos de «Parecidos» 17 px de alto) | Los enlaces en línea de texto tienen excepción en WCAG 2.5.8; los de «Parecidos» y migas son enlaces solos, no en párrafo. A valorar en N9.17. |
+| Artista | 30 controles, 6 menores de 24 px (enlaces del pie 15 px, chips «ver ficha» de 22 px de alto); sin desborde | Resumen fusionado «Último disco y mejor valorado» (N9.11) en 2 líneas de etiqueta. Portada sin imagen: marcador gris con icono. |
+| Mi música (con 6 guardados con estado) | 28 controles, 4 menores de 24 px (pie); sin desborde | Orden: «De tus artistas» (4) → «Para escuchar» → favoritos → escuchados. Insignia con el contador (6) sobre el icono del menú. |
+| Leyenda (diálogo) | alto 477 px móvil / 456 px escritorio; título 18 px | Hoja inferior con muestras de color (8,5 / 7,0 / 5,0), puntos de fama, «Destacados» y «DIRECTO»; cada una con 1–2 líneas. Se abre desde «¿Qué significan las marcas?» de la portada. |
+| Pie | texto 12 px (`rgb(107,97,88)` sobre el fondo crema), enlaces 12 px de alto 15 px; botón «Guardar copia» 13,6 px, 206×34 px | Enlaces de pie por debajo de 24 px. |
+| Modo oscuro (según sistema) | fondo `rgb(20,17,15)`, texto `rgb(241,235,228)`, 15 px | La ficha oscura mantiene jerarquía (título serif, acciones en píldoras con borde); carátula a ancho completo ocupa ~465 px antes de las acciones. |
+| Inglés (`?lang=en`) | 143 controles, 4 menores de 24 px, sin desborde | Navegación y calendario traducidos («Side A», «Calendar / Most anticipated»). |
+| Sello (`?sello=Nettwerk Music Group`) | 62 controles, 4 menores de 24 px | — |
+| Suscripción (panel de Filtros) | 2 enlaces de **33 px** de alto («RSS · all new releases», «Upcoming · all new releases») | Por debajo de 44 px, por encima de 24 px. |
+| Calendario con día elegido | 32 celdas; **51×51 px** móvil / 175×175 px escritorio; día activo marcado con borde; sin desborde | Las celdas con disco muestran la carátula difuminada y el contador en círculo; la cabecera del día elegido sale debajo («DEC 12, 2026 · 1»). |
+
+**Errores de JavaScript durante el recorrido:** ninguno (móvil y escritorio).
+
+**Limitaciones:** las medidas son de una carga con los datos de hoy; no se midió contraste (WCAG 1.4.3) ni foco de teclado en estas pantallas, y la primera comprobación de «Mi música» salió incompleta por mi propio dato de prueba (guardados sin estado) y se repitió con estados. Los números de los controles < 24/44 px cuentan botones, enlaces, entradas y resúmenes visibles, incluidos enlaces dentro de texto.
+
+---
+
+<!-- fundido desde docs/analisis-ux-revision-visual.md el 13-dic-2026 -->
+## Revisión visual de TODAS las pantallas (N9.49, 13-dic-2026)
+
+Cómo se hizo: `tests/e2e/auditoria_visual.cjs` abre la web real (datos reales, sin caché) en 15 pantallas ×
+móvil (412 px) y escritorio (1280 px) × claro y oscuro, y mide letra, palabras partidas, controles pequeños,
+contraste, nombres accesibles, imágenes sin texto alternativo, desbordes y foco de teclado (24 pulsaciones de
+Tab, solo en claro). Las 30 capturas y `auditoria.json` quedan en `docs/capturas/n9c/` (no se suben a git a propósito).
+Pantallas: Novedades (tarjetas, lista, tabla), Lo mejor, Próximos (calendario, esperados), Mi música, Artista,
+Buscador (sugerencias, sin resultados), Filtros, Géneros, Leyenda, Ficha, Pie.
+
+### Lo que NO es un defecto (falso positivo de la herramienta, comprobado)
+
+| Aviso de la herramienta | Por qué no es real |
+|---|---|
+| Contraste 1,20 en «Cara A», «Todo», «Buscar» (`span.sr`), título del artista, barra de la ficha | Elementos con fondo transparente o texto solo para lectores de pantalla: la herramienta cogió el fondo equivocado. Color real del texto y fondo medido a mano. |
+| Contraste 3,46 en las familias («Country · Americana»…) | Color `--tinta-suave` #6b6158 sobre #f6f1ea = **5,38:1** (cumple 4,5). La herramienta midió en plena transición. |
+| Contraste en oscuro: 0 fallos | Correcto. |
+| `button.tarjeta` «sin foco» | El anillo de foco está en la portada (`.tarjeta:focus-visible .portada`, styles.css:143) y se ve en la captura del artista (tarjeta con borde marrón). Se mide mal por mirar el botón y no su hijo. |
+| Sin nombre accesible / sin alt / desbordes horizontales | 0 en todas las pantallas. Bien. |
+
+### Defectos reales (cada uno con su tarea)
+
+| # | Defecto medido | Dónde | Tarea |
+|---|---|---|---|
+| 1 | Letra de 11–12,5 px: etiquetas de la barra inferior (12), chips «Recientes/Semana» (12,5), `r-meta` (12), «N reseñas» (11), `s-tipo` (11), contador de la barra (11), pie (12), descripciones de género (12,5), `h4` de Géneros (12) | casi todas | N9.50 |
+| 2 | Botones de la tabla `abre-ficha` de 22 px de alto (100 por pantalla); en la ficha `enlace-filtro` de 20–23 px, un `select` de 113×19 y un enlace de 52×23 | Tabla, Ficha | N9.51 |
+| 3 | `enlace-filtro` (géneros, etiquetas en la ficha y el artista) solo cambia de color al enfocarlo: sin anillo visible | Ficha, Artista | N9.52 |
+| 4 | Controles por debajo de 44 px (recomendado, no obligatorio): 37 en Novedades, 126 en tabla, 208 en el panel de filtros | varias | N9.51 (solo los que son botones principales; en tabla se mantiene 24) |
+| 5 | La herramienta da falsos positivos de contraste y foco (ver arriba): el medidor tiene que ignorar `sr-only`, fondos transparentes y medir el foco en el hijo | `auditoria_visual.cjs` | N9.24 |
+| 6 | Página de Novedades en tarjetas: 14.203 px de alto en móvil (22.170 con pie) sin salto al principio visible aquí; la carga de index (5 MB) sigue lenta | Novedades | N9.46 (en curso) |
+| 7 | En la tabla, la columna «Nota» sale vacía en filas sin nota y la columna «Fecha» muestra 2027 con el filtro «Recientes» | Tabla | N9.48 (revisar con datos) |
+| 8 | Artista en oscuro: el script falló una vez (`DATOS` nulo) | herramienta | N9.24 |
+
+### Lo que sí está bien (medido)
+
+Sin texto partido en ninguna pantalla (salvo `sr-only`), sin desbordes, sin imágenes sin alt, sin controles sin
+nombre, contraste correcto en oscuro, ficha y artista con letra ≥ 13 px tras N9.41/N9.42.
+
+### Siguiente
+
+Con este análisis cerrado (sin implementar nada más hasta que el usuario lo vea, petición del mensaje 254), el
+orden de implementación es: N9.50 → N9.51 → N9.52 → N9.24 → N9.47 → N9.48 → N9.22; cada una con prueba,
+Pruebas en verde en GitHub y comprobación contra la web publicada (`python -m scraper.verificacion`).
+
+---
+
+<!-- fundido desde docs/analisis-rendimiento.md el 13-dic-2026 -->
+## Rendimiento de carga y navegación — análisis (N9.71, 13-dic-2026)
+
+Medido en la web publicada con `tests/e2e/rendimiento.cjs` (Chromium; «móvil medio» = CPU ×4 y 4G de 9 Mbit/170 ms; «móvil lento» = CPU ×6 y 1,6 Mbit/300 ms).
+Datos en `docs/rendimiento-medidas-13dic.json`. Las medidas son de un servidor de GitHub hacia un Chromium simulado: **no son las de un móvil real**; sirven para comparar antes y después.
+Las columnas de «scroll», «artista» y «filtro» llevan esperas fijas de 1,2–2,5 s dentro: de ellas solo valen los KB, las peticiones y las tareas largas.
+
+### Cómo se carga hoy (leído en `site/app.js`, `site/sw.js`, `site/index.html`)
+
+1. `index.html` trae una **previa estática** (las primeras tarjetas escritas a mano por `scraper.web`).
+2. `app.js` espera hasta **600 ms** a que lleguen las primeras portadas y entonces pide `data/inicio.json` (1,4 MB, 407 KB comprimido) con `cache: "no-cache"` (siempre revalida con el servidor).
+3. Al llegar, quita la previa y pinta **7 tarjetas** y poco después **otras 158** (dos pintados seguidos → el «parpadeo»).
+4. Al primer toque, scroll o tecla se pide `data/anio/2026.json` (**722 KB comprimido**, prioridad baja) y la lista se repinta.
+5. Paginación: «tandas» de 30 discos (o una semana) con un botón; todo el DOM sigue ahí, sin virtualizar; cada cambio de filtro repinta la lista entera con `innerHTML`.
+6. Ficha: pide `data/fichas/<mes>.json` (21 KB de media) y el año; artista: `data/artistas/<clave>.json` (1 KB de media). La ficha pinta antes de llegar el año.
+7. Service worker `sw.js`: **red primero** para todo; la caché solo sirve sin conexión. No acelera nada.
+
+### Resultados
+
+| Perfil | Acción | LCP | CLS | Tareas largas | Peso |
+|---|---|---|---|---|---|
+| Móvil medio | carga en frío | 2,66 s (límite bueno 2,5 s) | 0,075 | 170 ms | 1.505 KB, 13 peticiones |
+| Móvil medio | recarga con caché | 0,45 s | 0 | 47 ms | 0 KB (pero 13 peticiones) |
+| Móvil medio | primer scroll | — | — | 237 ms | **423 KB** |
+| Móvil medio | abrir ficha | — | — | 398 ms | 85 KB |
+| Móvil lento | carga en frío | **7,3 s** | 0,075 | 244 ms | 617 KB |
+| Móvil lento | primer scroll | — | — | 412 ms | **532 KB** |
+| Móvil lento | abrir ficha | — | — | 631 ms | **932 KB** |
+| Móvil lento | abrir artista | — | — | 808 ms | 55 KB |
+| Escritorio | carga en frío | 0,27 s | 0,037 | 0 | 2.050 KB |
+
+### Lo que dice cada medida frente a los estándares (web.dev / Core Web Vitals)
+
+- **LCP**: en móvil medio roza el límite (2,5 s) y en móvil lento lo cuadruplica. Causas: la espera de 600 ms, el índice de 1,4 MB que se descarga y analiza antes de pintar nada real, y la previa que se tira.
+- **CLS 0,075**: bajo el límite (0,1) pero es el parpadeo que ves: la previa se sustituye por las tarjetas reales dos veces.
+- **Tareas largas** (> 50 ms) suben a 400–800 ms al abrir ficha y artista en móvil: el JavaScript bloquea el hilo (INP se resentiría). Se pinta con `innerHTML` y cadenas enormes.
+- **Peso oculto tras el primer toque**: 423–700 KB que el usuario no pidió y que compiten con lo que sí pidió.
+- **Ficha en móvil lento: 932 KB**: abrir una ficha puede descargar el año entero.
+- **Caché**: 13 peticiones en recarga con 0 KB = todas revalidan; con el service worker «red primero» no hay recarga instantánea.
+
+### Alternativas a evaluar (lo que falta del estudio)
+
+Sin medir todavía; cada una pasa a tarea solo si la medida lo justifica:
+- Esqueleto con las mismas medidas que la tarjeta real y **un único pintado** (sin previa que se tira).
+- Service worker **stale-while-revalidate** para `app.js`, `styles.css`, `i18n` y los datos: pinta con lo guardado y actualiza detrás.
+- `inicio.json` dividido (primera pantalla pequeña + resto) y sin `no-cache` (con ETag basta).
+- Pedir la ficha/artista **al acercarse** (hover/touchstart) y la API View Transitions para que abrir/cerrar no parpadee.
+- `content-visibility: auto` y listas virtualizadas en lugar de crecer el DOM; pintar por trozos con `requestIdleCallback` para no bloquear.
+- Frameworks (Preact, Lit, htmx…): **sin decidir**. El problema medido es de carga y de pintado, no de falta de framework; reescribir 154 KB de `app.js` es caro. Se evalúa tras los arreglos propios con la misma batería de medidas.
+
+### Tareas que salen
+
+N9.73 un solo pintado sin parpadeo y sin la espera de 600 ms · N9.74 service worker stale-while-revalidate y `inicio.json` sin `no-cache` · N9.75 no descargar el año al primer toque y mover la ficha a datos por disco · N9.76 pintar por trozos / `content-visibility` (tareas largas < 100 ms) · N9.77 precarga de ficha y artista al acercarse y transición de vistas · N9.78 presupuesto de rendimiento en CI (LCP, CLS, KB) con `rendimiento.cjs`.
+
+---
+
+<!-- fundido desde docs/ux.md el 13-dic-2026 -->
+## UX: cómo es la web y cómo se compara
+
+Estudio del 22-nov-2026. Las capturas del nicho se hicieron en un iPhone 13 simulado.
+
+**Cómo se analizaron Album of the Year, Rate Your Music, Metacritic y AllMusic:** no se pueden abrir
+de forma automática, porque piden la verificación anti-bots de Cloudflare, y las copias del Internet
+Archive se descartaron por la misma razón. Sus funciones salen de lo que publican sobre sí mismas:
+el registro de cambios de AOTY (citado en búsquedas), los artículos de Wikipedia sobre RYM,
+Metacritic y AllMusic, y reseñas o fichas en directorios. **Falta ver su interfaz real.** Para
+completarlo, lo mejor son capturas hechas desde un móvil por una persona (ver el final).
+
+### 1. Cómo es nuestra web hoy
+
+| Pantalla | Qué hace | Por qué |
+|---|---|---|
+| Cabecera fija | Marca, buscador (artista, disco o sello), botón **Filtros** con contador y pestañas de familia | Lo que más se usa, siempre a mano con el pulgar |
+| Portada | Bloque **Próximamente** arriba; debajo, una **semana por bloque**, la más reciente primero. Cuadrícula de 2 columnas en móvil y hasta 6 en pantalla grande | Es lo que pediste. La portada del disco es lo que se reconoce de un vistazo |
+| Tarjeta | Portada (o un degradado con el nombre si no la hay), artista, título, subgéneros y "N reseñas" | Lo justo para decidir si abrir la ficha |
+| Ficha | Hoja que sube desde abajo en móvil (ventana centrada en ordenador). Portada grande, fecha, sello, pistas, subgéneros, **Reseñado en** (con nota), **Aparece en** (las fuentes) y botones para escuchar | Toda la información sin salir de la lista |
+| Filtros | Hoja inferior en móvil y panel lateral en ordenador: fechas (por defecto 5 meses), sello y subgéneros en "chips" agrupados, **con el número de discos de cada uno** y botón "Ver N discos" | Se ve el efecto antes de aplicar y nunca se llega a cero resultados sin saberlo |
+| Enlaces | Filtros y ficha abierta quedan en la dirección (`?familia=country&sub=honky-tonk#disco=…`) | Se puede compartir o guardar una búsqueda |
+| Otros | Modo oscuro automático, carga diferida de portadas y "Ver semanas anteriores" | Rápida en móvil |
+
+### 2. Estado del arte
+
+#### a) Grandes agregadores (generalistas)
+
+| Web | Lo mejor | Lo peor (para este uso) |
+|---|---|---|
+| **Album of the Year** (verificado solo por su registro de cambios) | Nota de crítica y de usuarios con número de reseñas; listas "para escuchar"; filtros de artistas seguidos, escuchado/no escuchado; navegación por década, año, mes y semana | Todos los géneros mezclados; nicho (AOR, red dirt) muy poco cubierto; requiere cuenta para lo personal; bloquea a robots |
+| **Rate Your Music** (verificado solo por búsquedas) | Árbol de géneros enorme y "descriptores"; listas filtrables por género, año, país e idioma | Página de novedades históricamente limitada; muy densa, pensada para usuarios registrados |
+| **Metacritic** (verificado solo por búsquedas) | Metascore claro; orden por fecha, nota de crítica o de usuarios | Solo discos con muchas reseñas: el nicho casi no aparece; sin subgéneros |
+| **AllMusic New Releases** | Selección semanal editada con resumen de cada disco | 10-30 discos por semana; bloquea a robots |
+| **Bandcamp Discover** | Combinar varias etiquetas, filtrar por formato y lugar, modo oscuro, reproductor integrado | Solo lo que está en Bandcamp; sin fechas de salida ni reseñas externas |
+| **MusicButler / Muspy** | Avisos (correo o RSS) cuando sacan disco los artistas que sigues | Solo artistas que ya conoces; no descubre nada nuevo |
+
+**Qué copiar de cada una:**
+- **Metacritic:** junto a la nota, un **extracto de cada reseña** con enlace. Aquí se puede mostrar la primera frase que da el feed de cada reseña.
+- **Rate Your Music:** una **taxonomía explicada**: cada género tiene descripción y fuentes. Aquí, una frase por subgénero (qué es westcoast frente a AOR, por ejemplo) al tocar el chip.
+- **AllMusic:** el **"Editor's Choice"**. Aquí se marcarían como *Destacado* los discos que la prensa especializada pone entre sus favoritos (la selección principal del Release Radar, las notas de 8/10 o más).
+- **Album of the Year:** la **lista para escuchar** (*Spin List*), el filtro de **artistas seguidos** y la navegación por **mes y semana**. Equivalen aquí a "Mi lista", al radar de mis artistas y al índice de meses.
+
+#### b) El nicho (las webs que usamos como fuente)
+
+| Web | Lo mejor | Lo peor |
+|---|---|---|
+| **Saving Country Music, Release Radar** | Selección experta, con anticipación, y comentario de cada disco | Un artículo larguísimo de texto, sin portadas ni filtros, con anuncios emergentes |
+| **Pause & Play** | Lista semanal muy completa, con sello y descripción | Tabla de texto de todos los géneros; el aviso de afiliados ocupa la primera pantalla |
+| **Wikipedia, List of 2026 albums** | La lista más completa del año, con género y sello | Tablas de escritorio, ilegibles en móvil |
+| **Heavy Harmonies** | Base de datos de AOR y hard rock imbatible | Diseño de 2002, sin adaptación a móvil, con anuncios |
+| **Loudwire, calendario** | Calendario anual completo | Texto plano, mucho metal y un anuncio que tapa la primera pantalla |
+| **Bandcamp Daily, Essential Releases** | Portadas, reproductor y texto editorial | Generalista; aviso de cookies sobre el contenido |
+
+#### c) Tu agenda de conciertos (referencia de estilo)
+Tiene cosas que esta web todavía no tiene: **"Mis conciertos" guardados en el móvil**, **compartir**,
+**calendario `.ics`** por concierto, **suscripción a un calendario por género**, **funciona como app**
+(*service worker*) y avisos breves.
+
+### 3. Comparación
+
+#### Lo que mejoramos
+- **Un solo sitio para dos nichos** que hoy están repartidos entre más de 30 webs, con duplicados eliminados.
+- **Subgéneros finos** (AOR, westcoast, red dirt, honky-tonk…) con filtro y recuento. Ningún agregador los tiene y ninguna web del nicho filtra.
+- **Portadas y móvil primero**, frente a listas de texto pensadas para escritorio.
+- **Sin anuncios ni ventanas emergentes.**
+- **Transparencia:** cada disco dice en qué webs aparece y dónde se ha reseñado.
+- **Antes:** sección "Próximamente" con lo ya anunciado.
+- **Filtros compartibles** por enlace.
+
+#### Lo que está igual
+- Agrupación por semana o fecha (AOTY, Pause & Play, Loudwire).
+- Enlaces para escuchar (Bandcamp, Spotify, Apple…).
+- Modo oscuro (Bandcamp).
+
+#### Lo que empeoramos (hoy)
+- **No hay nota agregada fiable:** solo algunos discos tienen nota (Saving Country Music, Americana UK…), frente al Metascore o la nota de AOTY.
+- **No hay votos de usuarios ni comunidad** (AOTY, Rate Your Music).
+- **No se puede escuchar dentro de la web** (Bandcamp Daily sí).
+- **No hay lista personal, avisos ni calendario** (MusicButler, AOTY y tu propia agenda sí).
+- **Solo cuadrícula:** falta una vista de lista compacta para repasar muchos discos rápido (Rate Your Music, Wikipedia).
+- **Solo se puede ordenar por fecha:** falta "mejor valorados" o "más reseñados".
+- **No se puede instalar como app ni usar sin conexión** (tu agenda sí).
+
+### 4. Mejoras propuestas
+
+**Ahora (dentro de la fase 5, unas 3 horas):**
+1. **Mi lista:** guardar discos en el móvil, sin cuentas, como "Mis conciertos".
+2. **Escuchar en la ficha:** reproductor de Bandcamp o de Spotify incrustado cuando haya enlace. Spotify sin Premium reproduce fragmentos.
+3. **Nota media** en la tarjeta cuando haya notas, y **orden**: recientes, mejor valorados, más reseñados.
+4. **Vista de lista** compacta, con un interruptor cuadrícula/lista.
+5. **Compartir** un disco o una búsqueda (menú nativo del móvil).
+6. **Calendario** de "Próximamente": `.ics` por disco y suscripción por familia.
+7. **RSS** por familia y subgénero, generado cada semana.
+8. **Instalable como app** y con caché sin conexión (*service worker*), como tu agenda.
+9. **Saltar a un mes** con un índice de meses.
+10. **Destacados** (al estilo "Editor's Choice") y **descripción de cada subgénero** al tocar su chip.
+12. **Escuchar sin cuentas:** reproductor de **Deezer** incrustado (fragmentos de 30 s, gratis) y enlaces a Apple Music y Deezer. Los enlaces directos van en botón sólido y las búsquedas (Spotify, YouTube Music, Bandcamp) en botón punteado, como en roberto-cabal/new-albums.
+13. **"Ver nota en AOTY / Metacritic / RYM":** enlaces de búsqueda que abre la persona en su navegador. Esta web no lee esas páginas.
+11. **Extracto de la reseña** junto a la nota, cuando el feed lo dé.
+
+**Más adelante (hechas el 22-nov):**
+- ✅ Radar de **mis artistas**: en "Mi lista" aparece "De tus artistas" con los otros discos de los artistas que has guardado (los nuevos anuncios llegan con la recogida semanal, que incluye el radar de MusicBrainz).
+- ✅ Vista **"Lo mejor del año"** (punto 2 del plan).
+- ✅ Por artista y por sello: en la ficha, el artista y el sello se pueden tocar y muestran todos sus discos; la ficha lista también "Del mismo artista".
+
+**Ajustes tras probar con datos reales (22-nov):** la cabecera se esconde al bajar y vuelve al subir en el móvil; la barra de orden cabe en una línea; la vista de lista ocupa todo el ancho (dos columnas en escritorio); si una portada no carga se prueba la de Deezer; los subgéneros sin discos se atenúan; nombres de subgéneros homogéneos.
+
+### 5. Para completar el estudio (opcional)
+
+Capturas desde tu móvil, navegando con normalidad:
+1. **Album of the Year:** la página de novedades (*New Releases*), la de próximos (*Upcoming*) y la ficha de un disco.
+2. **Rate Your Music:** *New Music* y el panel de filtros de *Charts*.
+3. **Metacritic:** la lista de discos nuevos y la ficha de un disco.
+4. **AllMusic:** *New Releases*.
+
+---
+
+<!-- fundido desde docs/ux-heuristicas.md el 13-dic-2026 -->
+## Las 10 heurísticas de usabilidad de Nielsen, aplicadas a Cara A
+
+Fuente: Jakob Nielsen, «10 Usability Heuristics for User Interface Design» (NN/g). Cada cambio de la web se revisa
+con esta lista; lo que se puede medir tiene su comprobación automática (requisitos X1–X9 de W9, `docs/ux-navegacion.md`).
+
+| # | Heurística | En Cara A | Comprobación |
+|---|---|---|---|
+| 1 | Visibilidad del estado del sistema | sección activa marcada en la barra; filtros aplicados a la vista; «Cargando…» y número de resultados | X1, U2 |
+| 2 | Relación con el mundo real | nombres de las secciones como los usa la gente (Novedades, Lo mejor, Próximos, Mi música); fechas y notas en su idioma | L1–L6 |
+| 3 | Control y libertad | «Atrás» vuelve paso a paso; cada filtro se quita con su ×; «Quitar todo» | X6, U1, U2 |
+| 4 | Consistencia y estándares | barra inferior de 4 secciones (Material 3, Apple); páginas con «←» y título; nada de navegación en desplegables | X1, X3, X4 |
+| 5 | Prevención de errores | buscador tolerante a erratas («¿Buscabas…?»); el botón de filtros dice cuántos discos saldrán | U9 |
+| 6 | Reconocer mejor que recordar | sugerencias al escribir; secciones siempre visibles; filtros aplicados a la vista | X1, U9 |
+| 7 | Flexibilidad y eficiencia | atajos de fecha a la vista; teclado (flechas en la ficha, Esc); enlaces propios de cada vista | E12, U8, X8 |
+| 8 | Diseño estético y minimalista | solo los controles de la pantalla en la que se está; el contenido empieza arriba | X2, X4 |
+| 9 | Ayudar a reconocer y salir de errores | búsqueda sin resultados: propone parecidos y deja quitar filtros | U9 |
+| 10 | Ayuda y documentación | ⓘ en cada subgénero; explicación del orden de «Lo mejor» | C6, F1 |
+
+---
+
+<!-- fundido desde docs/ux-navegacion.md el 13-dic-2026 -->
+## Navegación y usabilidad: estudio, problemas y diseño nuevo (W9, 4-dic-2026)
+
+### Por qué este estudio
+
+El usuario (4-dic): «la navegación y usabilidad es muy rara y mal hecha… ¿has hecho un estudio o cómo has validado
+todo?». Respuesta honesta: el estudio de `docs/estado-del-arte/` y `docs/ux.md` fue de **funciones** (qué enseña cada
+web) y la validación, **funcional** (cada función hace lo que dice), de **accesibilidad** (axe) y de **velocidad**
+(Lighthouse). Nada de eso mide si la navegación es clara. Las funciones se fueron añadiendo una a una (W1–W8) y el
+resultado no tiene un modelo de navegación.
+
+### 1. Problemas medidos (iPhone 13, 390 × 664, capturas en `docs/capturas/ux/`)
+
+| # | Problema | Medida |
+|---|---|---|
+| P1 | Demasiados controles antes del contenido: marca, Mi lista, Filtros, idioma, buscador, familias, fechas rápidas, orden, Destacados y 3 vistas | 27 controles y 5 filas; el primer disco empieza a 295 px de 664 (44 % de la pantalla) |
+| P2 | Navegación principal escondida en un desplegable de orden: «Lo mejor del año» y «Calendario» son opciones de «Más recientes» | 2 secciones dentro de un `<select>` |
+| P3 | En «Lo mejor» siguen las fechas rápidas, el orden, Destacados y las vistas, que no hacen nada ahí | 12 controles sin efecto |
+| P4 | El artista es un estado de filtro («× Ella Langley», «× Todas las fechas», «Quitar todo», orden y vistas), no una página | sin título de página ni botón Atrás |
+| P5 | El disco es una ventana encima de la lista, con la cabecera de la web asomando detrás | — |
+| P6 | Filtros: empieza por 30 botones de meses; las fechas salen tres veces (fechas rápidas, meses y casillas) | — |
+| P7 | «Mi lista» es un icono con un número; no hay secciones claras (Novedades, Lo mejor, Próximos, lo mío) | — |
+| P8 | El idioma ocupa sitio fijo en la cabecera aunque se cambia una vez | — |
+
+### 2. Estado del arte de la navegación (fuentes)
+
+- **Barra de navegación inferior en móvil**, de 3 a 5 destinos del mismo nivel, siempre visible: Material 3 / Android
+  ([patrones de navegación](https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-and-nav-patterns),
+  [barra de navegación](https://developer.android.com/develop/ui/compose/components/navigation-bar)) y Apple
+  ([tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars.md): «para moverse entre las secciones
+  de la app, no para acciones»). Más de 5, los objetivos quedan demasiado juntos
+  ([Smashing](https://smashingmagazine.com/2019/08/bottom-navigation-pattern-mobile-web-pages)).
+- **No esconder la navegación**: esconder la navegación principal casi reduce a la mitad que se encuentre; no poner
+  la navegación global en desplegables ([NN/g, menús desplegables](https://www.nngroup.com/articles/drop-down-menus/),
+  [NN/g, hamburguesa](https://www.nngroup.com/articles/find-navigation-mobile-even-hamburger/),
+  [NN/g, patrones móviles](https://www.nngroup.com/articles/mobile-navigation-patterns/)).
+- **Bajar de nivel = página nueva con «Atrás» arriba** (barra de navegación de la jerarquía,
+  [Apple](https://developer-mdn.apple.com/design/human-interface-guidelines/components/navigation-and-search/navigation-bars));
+  las ventanas modales son para avisos o tareas breves, no para contenido que se consulta
+  ([NN/g, diálogos](https://nngroup.com/articles/modal-nonmodal-dialog/),
+  [Smashing, modal o página](https://smashingmagazine.com/2026/03/modal-separate-page-ux-decision-tree)).
+- **Filtros**: un botón «Filtrar y ordenar» que abre una hoja inferior o a pantalla completa, y los filtros
+  aplicados a la vista como etiquetas que se quitan ([Baymard, filtros aplicados](https://baymard.com/blog/how-to-design-applied-filters),
+  [Baymard, filtros](https://baymard.com/learn/ecommerce-filter-ui)).
+- **Apps de música**: Spotify pasó a 3 pestañas (Inicio, Buscar, Biblioteca) y puso lo nuevo en Inicio
+  ([MacStories](https://www.macstories.net/ios/spotify-brings-back-the-tab-bar-on-ios/),
+  [TechCrunch](https://techcrunch.com/?p=1734533)); Apple Music, «Escuchar ahora» primero
+  ([9to5Mac](https://9to5mac.com/2020/07/26/spotify-vs-apple-music-on-ios-14/)).
+
+### 3. Diseño nuevo
+
+**Cuatro secciones** en una barra inferior (móvil) o en la cabecera (escritorio):
+**Novedades** (la portada por semanas) · **Lo mejor** (rankings) · **Próximos** (calendario) · **Mi música** (Mi lista
+y artistas que sigues).
+
+**Cabecera compacta**: marca, buscador y botón «Filtros (N)». Debajo, las familias. Solo en Novedades, las fechas
+rápidas (las pidió el usuario a la vista, E12). Los filtros aplicados, solo si hay alguno.
+
+**Todo lo demás, en la hoja de Filtros**, en orden de uso: Ordenar (más recientes, mejor nota, más reseñas,
+destacados), Ver como (cuadrícula, lista, tabla), Cuándo (los meses, plegados), Subgéneros (con buscador), Nota,
+Sello, País, Mis artistas, Suscribirse e Idioma.
+
+**Artista y disco son páginas**: barra superior con «←» y el nombre; sin controles de lista. El disco ocupa toda la
+pantalla en el móvil (sin la web asomando detrás); «Atrás» del móvil vuelve a donde se estaba.
+
+### 4. Requisitos (W9) y cómo se comprueban solos
+
+| ID | Requisito | Comprobación automática (prueba en navegador, iPhone 13) |
+|---|---|---|
+| X1 | Barra de secciones (4) siempre visible en móvil, con la activa marcada | `nav.secciones` con 4 destinos, `aria-current` en el activo, visible en todas las pantallas |
+| X2 | El contenido empieza pronto | el contenido de Novedades empieza a ≤ 30 % del alto de pantalla y el primer disco a ≤ 40 %; ningún control de orden ni de vista encima |
+| X3 | Ninguna sección dentro de un desplegable | «Lo mejor», «Próximos» y «Mi música» se abren desde la barra; el orden no tiene esas opciones |
+| X4 | Artista y disco son páginas | barra superior con «←» y título; sin fechas rápidas, orden, vistas ni filtros aplicados |
+| X5 | Filtros ordenados por uso, meses plegados | la hoja empieza por Ordenar; los meses dentro de un desplegable cerrado |
+| X6 | «Atrás» vuelve a la pantalla anterior | sección → artista → disco y atrás, atrás: se vuelve paso a paso |
+| X7 | Objetivos táctiles grandes | botones de la barra y de la cabecera ≥ 44 × 44 px |
+| X8 | Cada sección y página con dirección y título propios | `document.title` y la dirección cambian al cambiar de sección o página |
+| X9 | Tareas típicas en pocos pasos | 6 tareas automatizadas (encontrar un disco, lo mejor del mes de country, próximos de hard rock, artista desde un disco y volver, guardar y verlo en Mi música, filtrar por subgénero), cada una en ≤ 3 toques |
+
+Además, cada cambio de la web se valora con las 10 heurísticas de usabilidad de Nielsen (lista en
+`docs/ux-heuristicas.md`) y se envían capturas al usuario como información.
+
+### 5. W10 (4-dic-2026): lo que faltaba en Android
+
+El usuario (Pixel 9): «¿cómo se vuelve al inicio?, ¿cómo se limpian los filtros?, ¿qué significan las etiquetas y los
+iconos?, hay discos al azar y faltan los importantes». La revisión de W9 se hizo solo en tamaño iPhone y con medidas
+propias, no con personas.
+
+| ID | Requisito | Comprobación automática (Pixel 9, 412 × 923) |
+|---|---|---|
+| X10 | El logo lleva al inicio | desde «Lo mejor» con un filtro, tocar el logo deja Novedades, sin filtros y arriba |
+| X11 | «Quitar filtros» a la vista | con un solo filtro, el botón está entero en pantalla y lo quita todo |
+| X12 | Leyenda de las marcas | «¿Qué significan las marcas?» abre la explicación de nota, puntos, Destacado, Directo y Mi lista (sin errores de accesibilidad) |
+| X13 | Probado en Android | sin desplazamiento lateral, barra de secciones abajo, primer disco a ≤ 40 % del alto |
+| X14 | Encabezado de la semana veraz | «Esta semana» solo si es la de hoy; con el reloj dos semanas después dice «Semana del …» |
+| R42 | Los conocidos primero | puntos de más a menos; los de 1–2 puntos plegados tras un botón que los despliega |
