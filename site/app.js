@@ -804,11 +804,13 @@ function htmlDiscografia(a, id) {
   if (!todos.length) return "";
   const tipo = TIPOS_DISCO.includes(estado.discoTipo) ? estado.discoTipo : "todos", orden = estado.discoOrden || "nuevo";
   const hay = new Set(todos.map(claseDisco));
-  const ds = ordenarDiscografia(tipo === "todos" ? todos : todos.filter(x => claseDisco(x) === tipo), orden);
+  const q = norm(estado.discoQ || "");           // N9.37: buscador dentro de la discografía (solo si hay más de 12 discos)
+  const ds = ordenarDiscografia((tipo === "todos" ? todos : todos.filter(x => claseDisco(x) === tipo)).filter(x => !q || norm(x.t).includes(q)), orden);
   const n = estado.discografiaEntera === id ? ds.length : 12;
   const controles = hay.size > 1 || todos.length > 1 ? `<div class="d-controles">
     <div class="chips">${TIPOS_DISCO.filter(k => k === "todos" || hay.has(k)).map(k =>
-      `<button class="chip chip-sm${k === tipo ? " activo" : ""}" data-disco-tipo="${k}">${t("dtipo." + k)}</button>`).join("")}</div>
+      `<button class="chip chip-sm${k === tipo ? " activo" : ""}" data-disco-tipo="${k}">${t("dtipo." + k)} <span class="d-cuenta">${k === "todos" ? todos.length : todos.filter(x => claseDisco(x) === k).length}</span></button>`).join("")}</div>
+    ${todos.length > 12 ? `<input type="search" class="d-buscar" data-disco-q placeholder="${esc(t("artista.buscar_disco"))}" aria-label="${esc(t("artista.buscar_disco"))}" value="${esc(estado.discoQ || "")}">` : ""}
     <label class="d-orden">${t("dorden.etiqueta")} <select data-disco-orden>${["nuevo", "antiguo", "nota", "popular"].map(k =>
       `<option value="${k}"${k === orden ? " selected" : ""}>${t("dorden." + k)}</option>`).join("")}</select></label></div>` : "";
   return `<section class="bloque" data-seccion="discografia"><h2><span>${t("artista.discografia")}</span><span data-disco-n>${ds.length}</span></h2>
@@ -860,9 +862,11 @@ function pintarArtista(lista, main) {
   const subs = Object.keys(cuenta).sort((a, b) => cuenta[b] - cuenta[a]).slice(0, 5);
   const notas = ds.filter(d => d.nota != null), media = notas.length ? notas.reduce((x, d) => x + d.nota, 0) / notas.length : null;
   const sellos = [...new Set(ds.map(d => d.sello).filter(Boolean))].slice(0, 3);
-  let html = `<section class="artista-cab" data-seccion="artista"><p class="aviso">${t("artista.etiqueta")}</p><h2 class="a-nombre">${esc(nombre)}</h2>
+  const dzA = homonimos.length === 1 ? homonimos[0].dz : null;       // N9.35: artista de Deezer (seguidores y reproductor)
+  let html = `<section class="artista-cab" data-seccion="artista">${dzA ? `<a class="a-foto" href="https://www.deezer.com/artist/${enc(dzA.id)}" target="_blank" rel="noopener" title="${esc(t("artista.foto_tip"))}"><img src="https://api.deezer.com/artist/${enc(dzA.id)}/image?size=medium" alt="${esc(t("artista.foto_alt", { nombre }))}" width="96" height="96" loading="lazy" referrerpolicy="no-referrer"></a>` : ""}
+    <p class="aviso">${t("artista.etiqueta")}</p><h2 class="a-nombre">${esc(nombre)}</h2>
     ${homonimos.length === 1 ? lineaOrigen(homonimos[0]) : homonimos.length > 1 ? `<p class="a-origen">${t("artista.homonimos", { n: homonimos.length })}</p>` : ""}
-    <p class="a-datos">${t("discos.n", { n: ds.length })}${media != null ? ` · ${t("artista.nota_media", { n: nota1(media) })}` : ""}${sellos.length ? ` · ${esc(sellos.join(", "))}` : ""}</p>
+    <p class="a-datos">${t("discos.n", { n: ds.length })}${media != null ? ` · ${t("artista.nota_media", { n: nota1(media) })}` : ""}${sellos.length ? ` · ${esc(sellos.join(", "))}` : ""}${dzA && dzA.fans > 0 ? ` · <span class="a-fans" title="${esc(t("artista.fans_tip"))}">${t("artista.fans", { n: FMT.num.format(dzA.fans) })}</span>` : ""}</p>
     ${subs.length ? `<div class="chips">${subs.map(s => `<button class="chip chip-sm" data-filtro-sub="${esc(s)}">${esc(nombreSub(s))}</button>`).join("")}</div>` : ""}
     ${resumenArtista(ds, homonimos)}
     ${info && !(info instanceof Promise) && info.parecidos?.length ? `<div class="a-parecidos" data-seccion="a-parecidos"><p class="aviso">${t("artista.parecidos")}</p>
@@ -870,7 +874,10 @@ function pintarArtista(lista, main) {
       <p class="aviso">${t("artista.parecidos_fuente")}</p></div>` : ""}
     ${ds.length >= 3 ? `<label class="d-orden a-orden">${t("dorden.etiqueta")} <select data-artista-orden>${["fecha", "nota", "destacados"].map(k =>
       `<option value="${k}"${k === (estado.artistaOrden || "fecha") ? " selected" : ""}>${t("aorden." + k)}</option>`).join("")}</select></label>` : ""}
-    <div class="a-acciones">${botonSeguir(nombre, "seguirArtista")}</div></section>`;
+    <div class="a-acciones">${botonSeguir(nombre, "seguirArtista")}
+      <button class="b-seguir b-compartir" id="aCompartir">${t("ficha.compartir")}</button>
+      <a class="avisar-error" href="${esc(urlAvisoArtista(nombre))}" target="_blank" rel="noopener">${t("artista.avisar_error")}</a></div>
+    ${dzA ? `<div class="reproductor"><button class="b-escuchar" id="aEscuchar">${t("artista.escuchar_aqui")}</button></div>` : ""}</section>`;
   const bloque = (titulo, lista2, clave) => {
     const prox = lista2.filter(d => d.fecha > HOY), publ = lista2.filter(d => d.fecha <= HOY);
     let h = "";
@@ -895,11 +902,16 @@ function pintarArtista(lista, main) {
     if (homonimos.length === 1) html += htmlDiscografia(homonimos[0], homonimos[0].mbid);
   }
   main.innerHTML = html; pintarMeses();
+  const aEsc = $("#aEscuchar", main);       // N9.36: reproductor de Deezer con las canciones más escuchadas del artista (se carga al pulsar)
+  if (aEsc) aEsc.onclick = () => { aEsc.outerHTML = `<iframe title="${esc(t("artista.reproductor"))}" src="https://widget.deezer.com/widget/auto/artist/${enc(dzA.id)}/top_tracks" allow="encrypted-media; clipboard-write"></iframe>`; };
+  $("#aCompartir", main).onclick = () => compartir(nombre, nombre, location.origin + location.pathname + "?artista=" + enc(nombre));   // N9.33
   main.querySelectorAll("[data-ir-artista]").forEach(b => { b.onclick = () => { irArtista(b.dataset.irArtista); window.scrollTo({ top: 0 }); }; });
   main.querySelectorAll("[data-artista-orden]").forEach(x => { x.onchange = () => { estado.artistaOrden = x.value; pintar(); }; });
   main.querySelectorAll(".artista-cab [data-filtro-sub]").forEach(b => { b.onclick = () => {
     Object.assign(estado, { artista: "", subs: new Set([b.dataset.filtroSub]), desde: "", tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); }; });
   main.querySelectorAll("[data-disco-tipo]").forEach(b => { b.onclick = () => { estado.discoTipo = b.dataset.discoTipo; pintar(); }; });
+  main.querySelectorAll("[data-disco-q]").forEach(i => { i.oninput = () => { estado.discoQ = i.value; pintar();
+    const n = main.querySelector("[data-disco-q]"); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }; });
   main.querySelectorAll("[data-disco-orden]").forEach(s => { s.onchange = () => { estado.discoOrden = s.value; pintar(); }; });
   main.querySelectorAll("[data-discografia]").forEach(b => { b.onclick = () => { estado.discografiaEntera = b.dataset.discografia; pintar(); }; });
 }
@@ -956,9 +968,9 @@ function pintarTabla(lista, main) {
   const vis = orden.slice(0, estado.tandas * 100);
   const cab = COLUMNAS.map(([c]) => `<th scope="col" aria-sort="${c === campo ? (dir === "asc" ? "ascending" : "descending") : "none"}">
       <button data-col="${c}">${t("tabla." + c)}${c === campo ? (dir === "asc" ? " ▲" : " ▼") : ""}</button></th>`).join("");
-  const filas = vis.map(d => `<tr><td class="t-fecha">${d.fecha.startsWith(HOY.slice(0, 4)) ? fechaCorta(d.fecha) : fechaLarga(d.fecha)}</td><td>${esc(d.artista)}</td>
-      <td><button class="abre-ficha enlace-filtro" data-id="${esc(d.id)}">${esc(d.titulo)}</button></td>
-      <td>${esc(d.sello || "")}</td><td>${esc(d.subgeneros.length ? nombreSub(d.subgeneros[0]) : "")}</td>
+  const filas = vis.map(d => `<tr><td class="t-fecha">${d.fecha.startsWith(HOY.slice(0, 4)) ? fechaCorta(d.fecha) : fechaLarga(d.fecha)}</td><td title="${esc(d.artista)}">${esc(d.artista)}</td>
+      <td><button class="abre-ficha enlace-filtro" data-id="${esc(d.id)}" title="${esc(d.titulo)}">${esc(d.titulo)}</button></td>
+      <td title="${esc(d.sello || "")}">${esc(d.sello || "")}</td><td>${esc(d.subgeneros.length ? nombreSub(d.subgeneros[0]) : "")}</td>
       <td>${cajaNota(d)}</td></tr>`).join("");
   main.innerHTML = `<section class="semana" data-seccion="tabla"><h2><span>${t("vista.tabla")}</span><span>${t("discos.n", { n: orden.length })}</span></h2>
     <div class="tabla-caja"><table class="tabla-discos"><thead><tr>${cab}</tr></thead><tbody>${filas}</tbody></table></div>
@@ -1407,6 +1419,10 @@ function urlAvisoError(d) {
   const cuerpo = `Disco: ${d.artista} – ${d.titulo}\nId: ${d.id}\nFecha: ${d.fecha}\nFuentes: ${fuentes || "—"}\n\n¿Qué está mal?\n`;
   return `https://github.com/estebancobo-dot/novedades-discos/issues/new?title=${enc("Error en: " + d.artista + " – " + d.titulo)}&body=${enc(cuerpo)}`;
 }
+// N9.33: lo mismo que urlAvisoError, para la página del artista
+function urlAvisoArtista(nombre) {
+  return `https://github.com/estebancobo-dot/novedades-discos/issues/new?title=${enc("Error en el artista: " + nombre)}&body=${enc("Artista: " + nombre + "\n\n¿Qué está mal?\n")}`;
+}
 // N9.26: monograma de color (inicial del servicio, tono fijo por nombre); sin logotipos de marca
 function monoServicio(nombre) {
   let h = 0; for (const c of nombre) h = (h * 31 + c.charCodeAt(0)) % 360;
@@ -1579,7 +1595,7 @@ async function abrirFicha(id) {
   const datos = `<dl class="f-datos">${fila("tipo", tipo)}${fila("fecha", fechaLarga(d.fecha, d.fecha_exacta) + (proximo ? ` · ${t("ficha.proximamente")}` : ""))}
     ${fila("sello", d.sello ? `<button class="enlace-filtro" id="fichaSello" title="${t("ficha.ver_sello")}">${esc(d.sello)}</button>` : "")}
     ${fila("duracion", d.canciones?.length && totalSeg ? t("ficha.duracion", { n: d.canciones.length, min: Math.max(1, Math.round(totalSeg / 60)) }) : "")}
-    ${fila("oyentes", d.oyentes ? `<span class="oyentes" title="${t("ficha.oyentes_fuente")}">${t("ficha.oyentes", { n: d.oyentes })}</span>` : "")}
+    ${fila("oyentes", d.oyentes ? `<span class="oyentes" title="${t("ficha.oyentes_fuente")}">${t("ficha.oyentes_dd", { n: FMT.num.format(d.oyentes) })}</span>` : "")}
     <div class="f-puesto" hidden></div></dl>`;
   const dlg = $("#ficha");
   // U8: al abrir desde un listado, se puede pasar al disco anterior o siguiente de lo que se ve, sin cerrar la ficha

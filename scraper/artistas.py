@@ -74,7 +74,9 @@ def origen(info: dict) -> dict:
     pais = info.get("country") or (codigos[0] if codigos else None)
     ciudad = inicio.get("name") if inicio.get("name") and inicio.get("name") != area.get("name") else None
     anio = ((info.get("life-span") or {}).get("begin") or "")[:4] or None
-    return {k: v for k, v in {"ciudad": ciudad, "pais": pais, "tipo": info.get("type"), "inicio": anio}.items() if v}
+    wd = next((((r.get("url") or {}).get("resource") or "").rsplit("/", 1)[-1] for r in info.get("relations") or []
+               if r.get("type") == "wikidata"), None)          # N9.40: enlace a Wikidata (para la biografía de Wikipedia, sin buscar por nombre)
+    return {k: v for k, v in {"ciudad": ciudad, "pais": pais, "tipo": info.get("type"), "inicio": anio, "wikidata": wd}.items() if v}
 
 
 def discografia(grupos: list[dict], tipos: list[str]) -> list[dict]:
@@ -272,11 +274,11 @@ def main(argv: list[str] | None = None) -> int:
 
     for i, m in enumerate(sorted(mbids, key=lambda x: -mbids[x])):
         e = cache.get(m) or {}
-        if "origen" not in e:
+        if "origen" not in e or not e.get("wd_visto"):
             url = f"{API_MB}artist/{m}?inc=genres+tags+url-rels&fmt=json"
             info = _cache_http(nav, url) or pedir(url)
             if info:
-                e["nombre"], e["origen"] = info.get("name"), origen(info)
+                e["nombre"], e["origen"], e["wd_visto"] = info.get("name"), origen(info), True
         viejo = not e.get("fecha_discografia") or (hoy - dt.date.fromisoformat(e["fecha_discografia"])).days > refrescar
         if viejo:
             d = pedir(f"{API_MB}release-group?artist={m}&limit=100&fmt=json")

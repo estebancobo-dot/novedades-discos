@@ -2282,6 +2282,121 @@ for (const esquema of ['light', 'dark']) {
   comprobar(r.a && !r.b && r.c === 'Fans will lean in.' && r.d === 'Plain text without it', `N9.32: «Print edition only» se detecta y se quita de la frase (${r.c})`, 'X74');
   await ctx.close();
 }
+// X75 (N9.19): fechas de «Parecidos» en una sola línea; X76 (N9.20): el filtro de tipo de la discografía enseña cuántos discos hay de cada tipo
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p, '');
+  const r = await p.evaluate(async () => {
+    const d = DATOS.discos.find(x => x.subgeneros.length && DATOS.discos.filter(y => y.subgeneros.some(s => x.subgeneros.includes(s))).length > 8) || DATOS.discos[0];
+    abrirFicha(d.id); await new Promise(r => setTimeout(r, 1800));
+    const f = [...document.querySelectorAll('#ficha .f-lista li > .aviso')];
+    const lineas = x => { const g = document.createRange(); g.selectNodeContents(x); return new Set([...g.getClientRects()].map(q => Math.round(q.top))).size; };   // líneas reales del texto (la caja puede estirarse por la fila)
+    const mal = f.filter(x => lineas(x) > 1);
+    return { n: f.length, partidas: mal.length, cuales: mal.map(x => x.textContent.trim().slice(0, 50) + '|' + Math.round(x.getBoundingClientRect().height) + '|' + getComputedStyle(x).lineHeight + '|' + x.parentElement.className), desborda: document.documentElement.scrollWidth - innerWidth }; });
+  comprobar(r.n >= 1 && r.partidas === 0 && r.desborda <= 0, `N9.19: ${r.n} fechas de las listas de la ficha, ${r.partidas} partidas en 2 líneas ${JSON.stringify(r.cuales)}, sin desborde (${r.desborda})`, 'X75');
+  const q = await p.evaluate(async () => {
+    document.querySelector('#ficha')?.close?.();
+    const nombre = DATOS.discos[0].artista;
+    ARTISTAS.set(claveArtista(nombre), { nombre, artistas: [{ mbid: 'm', discos: [], discografia: [
+      { a: '2020', t: 'A', tipo: 'Album' }, { a: '2021', t: 'B', tipo: 'Album' }, { a: '2022', t: 'C', tipo: 'EP' }, { a: '2023', t: 'D', tipo: 'Album', sec: ['Live'] }] }] });
+    irArtista(nombre); await new Promise(r => setTimeout(r, 800));
+    const chips = [...document.querySelectorAll('[data-disco-tipo]')].map(b => [b.dataset.discoTipo, +b.querySelector('.d-cuenta')?.textContent]);
+    return chips; });
+  const m = Object.fromEntries(q);
+  comprobar(m.todos === 4 && m.album === 2 && m.ep === 1 && m.directo === 1, `N9.20: el filtro de tipo enseña el contador de cada tipo (${JSON.stringify(m)})`, 'X76');
+  await ctx.close();
+}
+// X77 (N9.33): la página del artista se puede compartir y tiene «Avisar de un error»; X78 (N9.34): controles táctiles ≥ 24 px
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p, '');
+  const r = await p.evaluate(async () => {
+    const nombre = DATOS.discos[0].artista; irArtista(nombre); await new Promise(r => setTimeout(r, 1200));
+    const av = document.querySelector('.artista-cab a.avisar-error'); const u = av ? new URL(av.href) : null;
+    const pequenos = [...document.querySelectorAll('main button, main a, main select, main input, footer a, .pie a, header button, header a')].filter(x => x.offsetParent)
+      .map(x => [x, x.getBoundingClientRect()]).filter(([x, q]) => (q.height < 23.5 || q.width < 23.5) && getComputedStyle(x).display !== 'inline')
+      .map(([x, q]) => `${x.tagName}.${(x.className + '').split(' ')[0]}:${Math.round(q.width)}x${Math.round(q.height)}`);
+    return { comp: !!document.querySelector('#aCompartir'), host: u?.host, ruta: u?.pathname, titulo: u?.searchParams.get('title'), pequenos, desborda: document.documentElement.scrollWidth - innerWidth }; });
+  comprobar(r.comp && r.host === 'github.com' && /Error en el artista/.test(r.titulo || '') && r.desborda <= 0, `N9.33: la página del artista tiene «Compartir» y «Avisar de un error» (${r.host}), sin desborde (${r.desborda})`, 'X77');
+  comprobar(r.pequenos.length === 0, `N9.34: controles táctiles de la página del artista ≥ 24 px (menores: ${r.pequenos.join(', ') || 'ninguno'})`, 'X78');
+  await ctx.close();
+}
+// X79 (N9.18): la tabla de lanzamientos en móvil: ninguna columna queda estrecha y las palabras no se parten letra a letra
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p, '');
+  await p.evaluate(() => { VISTA = 'tabla'; estado.tandas = 1; actualizar(); }); await p.waitForTimeout(800);
+  const r = await p.evaluate(() => { const ths = [...document.querySelectorAll('.tabla-discos th')].map(x => [x.textContent.trim(), Math.round(x.getBoundingClientRect().width)]);
+    const tds = [...document.querySelectorAll('.tabla-discos tbody tr:nth-child(-n+10) td')];
+    const altas = tds.filter(x => x.getBoundingClientRect().height > 70).length;
+    return { ths, altas, filas: document.querySelectorAll('.tabla-discos tbody tr').length, desborda: document.documentElement.scrollWidth - innerWidth }; });
+  comprobar(r.filas > 0 && r.ths.every(([, w]) => w >= 44) && r.altas === 0 && r.desborda <= 0, `N9.18: tabla en móvil, anchos de columna ${JSON.stringify(r.ths)}, ${r.altas} celdas altas (>70 px), sin desborde de página (${r.desborda})`, 'X79');
+  await ctx.close();
+}
+// X80–X82 (N9.35–N9.37): seguidores de Deezer, reproductor del artista y buscador dentro de la discografía (datos sintéticos: los reales llegan con la próxima carga)
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p, '');
+  const r = await p.evaluate(async () => {
+    const nombre = DATOS.discos[0].artista;
+    const disc = Array.from({ length: 14 }, (_, i) => ({ a: String(2000 + i), t: i === 5 ? 'Zeta Especial' : 'Disco ' + i, tipo: 'Album' }));
+    ARTISTAS.set(claveArtista(nombre), { nombre, artistas: [{ mbid: 'm', discos: [], dz: { id: 27, fans: 1234567 }, discografia: disc }] });
+    irArtista(nombre); await new Promise(r => setTimeout(r, 900));
+    const fans = document.querySelector('.a-fans')?.textContent || '';
+    document.querySelector('#aEscuchar')?.click();
+    const marco = document.querySelector('.artista-cab iframe')?.src || '';
+    const inp = document.querySelector('[data-disco-q]'); inp.value = 'zeta'; inp.dispatchEvent(new Event('input', { bubbles: true }));
+    await new Promise(r => setTimeout(r, 400));
+    return { fans, marco, filas: document.querySelectorAll('.discografia li').length, foco: document.activeElement?.hasAttribute('data-disco-q'), n: document.querySelector('[data-disco-n]')?.textContent };
+  });
+  comprobar(/1[.,\s]?234[.,\s]?567/.test(r.fans) && /Deezer/.test(r.fans), `N9.35: la cabecera del artista dice «${r.fans}»`, 'X80');
+  comprobar(/widget\.deezer\.com\/widget\/auto\/artist\/27\/top_tracks/.test(r.marco), `N9.36: el botón carga el reproductor de Deezer del artista (${r.marco})`, 'X81');
+  comprobar(r.filas === 1 && r.foco && r.n === '1', `N9.37: el buscador de la discografía filtra 14 discos a ${r.filas} («zeta»), contador ${r.n}, el cuadro conserva el foco`, 'X82');
+  await ctx.close();
+}
+// X84 (N9.39): foto del artista de Deezer en la cabecera, con crédito (enlace a Deezer)
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p, '');
+  const r = await p.evaluate(async () => {
+    const nombre = DATOS.discos[0].artista;
+    ARTISTAS.set(claveArtista(nombre), { nombre, artistas: [{ mbid: 'm', discos: [], dz: { id: 27, fans: 5 }, discografia: [] }] });
+    irArtista(nombre); await new Promise(r => setTimeout(r, 800));
+    const i = document.querySelector('.artista-cab .a-foto img'), a = document.querySelector('.artista-cab a.a-foto');
+    return { src: i?.src, alt: i?.alt, href: a?.href, desborda: document.documentElement.scrollWidth - innerWidth }; });
+  comprobar(/api\.deezer\.com\/artist\/27\/image/.test(r.src || '') && (r.alt || '').length > 5 && /deezer\.com\/artist\/27/.test(r.href || '') && r.desborda <= 0, `N9.39: foto del artista con texto alternativo «${r.alt}» y enlace a ${r.href}, sin desborde (${r.desborda})`, 'X84');
+  await ctx.close();
+}
+// X85 (queja 13-dic): la ficha publicada tenía letra pequeña y nombres de medio partidos letra a letra
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p, '');
+  const id = await p.evaluate(() => (DATOS.discos.find(d => d.n_resenas >= 3) || DATOS.discos[0]).id);
+  await p.evaluate(i => abrirFicha(i), id); await p.waitForSelector('#ficha .resena-tarjeta', { timeout: 15000 }); await p.waitForTimeout(800);
+  const r = await p.evaluate(() => { const f = document.querySelector('#ficha');
+    const pequenos = [...f.querySelectorAll('*')].filter(e => e.offsetParent && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 13)
+      .map(e => e.tagName + '.' + (e.className + '').split(' ')[0] + ':' + getComputedStyle(e).fontSize);
+    const px = s => { const e = f.querySelector(s); return e ? parseFloat(getComputedStyle(e).fontSize) : 0; };
+    const partidos = [...f.querySelectorAll('.r-cab .medio')].filter(e => e.getBoundingClientRect().height > parseFloat(getComputedStyle(e).lineHeight || 24) * 1.6).map(e => e.textContent);
+    return { pequenos, dd: px('.f-datos dd'), boton: px('.enlaces a'), frase: px('.resena-tarjeta .frase'), partidos, n: f.querySelectorAll('.r-cab .medio').length }; });
+  comprobar(r.pequenos.length === 0 && r.dd >= 16 && r.boton >= 15 && r.frase >= 15 && r.partidos.length === 0 && r.n >= 1, `ficha legible: datos ${r.dd} px, botones ${r.boton} px, reseñas ${r.frase} px, textos < 13 px: ${r.pequenos.join(', ') || 'ninguno'}, nombres de medio partidos: ${r.partidos.join(', ') || 'ninguno'} (de ${r.n})`, 'X85');
+  await ctx.close();
+}
+// X86 (N9.42): página del artista con letra legible, sin textos partidos y sin repetir el artista en cada tarjeta
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p, '');
+  const r = await p.evaluate(async () => {
+    const c = {}; DATOS.discos.forEach(d => c[d.artista] = (c[d.artista] || 0) + 1);
+    const nombre = Object.entries(c).filter(([n, k]) => k >= 3).sort((a, b) => b[1] - a[1])[0][0];
+    irArtista(nombre); await new Promise(r => setTimeout(r, 1500));
+    const els = [...document.querySelectorAll('main *')].filter(e => e.offsetParent && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()));
+    const peq = [...new Set(els.filter(e => parseFloat(getComputedStyle(e).fontSize) < 13).map(e => e.tagName + '.' + (e.className + '').split(' ')[0] + ':' + getComputedStyle(e).fontSize))];
+    const av = document.querySelector('.artista-cab .avisar-error');
+    return { peq, artistasRepetidos: [...document.querySelectorAll('.tarjeta .t-artista')].filter(e => e.offsetParent).length, avisoMayus: av ? getComputedStyle(av).textTransform : 'x', avisoTxt: av?.textContent, desborda: document.documentElement.scrollWidth - innerWidth }; });
+  comprobar(r.peq.length === 0 && r.artistasRepetidos === 0 && r.avisoMayus === 'none' && !/ficha/.test(r.avisoTxt || '') && r.desborda <= 0, `N9.42: página del artista: textos < 13 px: ${r.peq.join(', ') || 'ninguno'}; artista repetido en ${r.artistasRepetidos} tarjetas; enlace de error «${r.avisoTxt}» (${r.avisoMayus}); desborde ${r.desborda}`, 'X86');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta

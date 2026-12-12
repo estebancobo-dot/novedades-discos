@@ -108,3 +108,30 @@ Criterio: si la función tiene sentido y el dato se puede sacar con APIs gratuit
 | Reseña completa, logos de marca, boletín, paginación, zebra, miniatura anterior/siguiente | descartar | **siguen descartadas**: derechos, licencia o sin beneficio | — |
 
 Orden de la ficha: N9.25 → N9.26 → N9.27 → N9.28 → N9.29 → N9.30 → N9.31 → N9.32. Cada una con su prueba, subida y resultado de GitHub antes de pasar a la siguiente.
+
+## F. Artista: cada idea de las capturas → decisión (N9.23, contrastada con el código)
+
+Columna **Ya** = lo que `site/app.js` hace hoy (leído en `pintarArtista`, `htmlDiscografia`, `lineaOrigen`, `resumenArtista`). Datos medidos el 13-dic en `data/artistas.json`: 8.118 artistas, mediana 6 discos en la discografía, el 10 % pasa de 26, el máximo es 100.
+
+| # | Idea (de dónde) | Ya | Decisión | Motivo |
+|---|---|---|---|---|
+| 1 | Origen y año de formación en la cabecera (AllMusic «Active/Born», AOTY «Details», RYM «Born») | **sí** (`lineaOrigen`) | ya lo tenemos | Miembros y «artistas relacionados» no vienen en los datos que pedimos a MusicBrainz |
+| 2 | Botón «Seguir» (AllMusic, AOTY, RYM) | **sí** (`botonSeguir`) | ya lo tenemos | Sin contador de seguidores: no somos red social |
+| 3 | Nota agregada del artista (AOTY «Critic score · based on N reviews») | **sí** (media de los discos, «nota media») | ya lo tenemos | — |
+| 4 | Foto del artista y biografía (AllMusic, AOTY, RYM) | no | **foto: adoptar → N9.39** · **biografía: a comprobar → N9.40** | 13-dic, a petición del usuario (mensaje 245): la foto sale de Deezer (`/artist/<id>/image`, 15 de 15 artistas medidos la tienen) con enlace a Deezer como crédito, sin guardar nada. La biografía por nombre solo existe en 2 de 20 artistas y puede confundir homónimos: antes de usarla se mide el camino fiable (enlace de Wikidata de MusicBrainz) |
+| 5 | Seguidores (AOTY, RYM) y valoraciones de usuarios | no | **seguidores: adoptar → N9.35** · **valoraciones: ver N9.30** | Los seguidores de Deezer ya los guardamos (`fama_artistas.json`, 9.182 artistas); las valoraciones de usuarios dependen de la nota de Discogs (N9.30) |
+| 6 | Filtro de la discografía por tipo, con contador por tipo (AOTY «Type», RYM secciones, NMT) | **sí** (chips) + contador (N9.20) | ya lo tenemos | — |
+| 7 | Orden de la discografía (AOTY «Release ⌄», AllMusic selector) | **sí** (nuevo, antiguo, nota, popular) | ya lo tenemos | — |
+| 8 | «Ocultar singles» (AOTY) | no | **adoptar → N9.38** | Se piden también los singles a MusicBrainz (0–41 por artista); «Todos» los deja fuera y tienen su propio filtro |
+| 9 | «Mostrar 11 de 16 · ver todo» (RYM) | **sí** (12 y «Ver los N») | ya lo tenemos | — |
+| 10 | Buscador dentro de la discografía (RYM «filter discography») | no | **adoptar → N9.37** | Solo aparece con más de 12 discos (el 10 % de los artistas pasa de 26) |
+| 11 | Miniatura, nota y número de reseñas alineados por fila (RYM tabla) | **sí** (portada, año, reseñas, listas, tipo, nota) | ya lo tenemos | — |
+| 12 | Etiqueta de tipo tras el título (RYM «[live]») | **sí** (`d-tipo`) | ya lo tenemos | — |
+| 13 | Artistas parecidos en círculos (AOTY) | **sí desde N9.31** (chips con nombre, solo los que están en la web) | ya lo tenemos | Sin fotos (descartada la idea 4) |
+| 14 | Carrusel «más discos» (AOTY) | no | **descartar** | Es la propia discografía, que ya está en la misma página |
+| 15 | Pestañas con contador / acordeones (RYM, AllMusic) | no (página corta, 3 bloques) | **descartar** | Mediana 6 discos: no hace falta plegar nada |
+| 16 | Reproductor del artista (AllMusic «Top tracks» de Spotify) | no | **adoptar → N9.36** | Widget de Deezer del artista, que solo se carga al pulsar (como el del disco) |
+| 17 | «Appears on» y colaboraciones (RYM) | no | **a comprobar → N9.40** | MusicBrainz no lo trae en las peticiones que hacemos; se mide el coste antes de decidir |
+| 18 | «Submit corrections» (AllMusic) | **solo en la ficha de disco** (N9.27) | **adoptar → N9.33** | Mismo botón, mismo coste (incidencia de GitHub) |
+| 19 | Compartir el artista (RYM «Share this») | no, pero la página del artista ya tiene dirección propia (`?artista=`) | **adoptar → N9.33** | Se reutiliza `compartir()` de la ficha |
+| 20 | Controles táctiles de la página del artista ≥ 24 px (WCAG 2.5.8) | 6 controles < 24 px medidos (pie 15 px, chips «ver ficha» 22 px) | **adoptar → N9.34** | Es medida nuestra, no de una web |

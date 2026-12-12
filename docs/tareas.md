@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**136 tareas** · pendientes 16 · en curso 26 · hechas 94
+**147 tareas** · pendientes 13 · en curso 39 · hechas 95
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -46,11 +46,21 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 35 | N9.32 | Ficha: marca «solo edición impresa» en reseñas cuando la fuente (AnyDecentMusic) la indica | en_curso | N9.31 | no |  | después |
 | 36 | N9.23 | Convertir en DECISIÓN cada idea de las 120 capturas (columna «Lo nuestro» de docs/analisis-ux-capturas.md): por pantalla y empezando por la ficha de disco, marcar «ya lo tenemos», «adoptar», «descartar» (con el motivo) o «a comprobar»; hoy las ideas están anotadas pero sin decidir | en_curso | N9.17 | no |  | después |
 | 37 | N9.24 | Medir contraste (WCAG 1.4.3 y 1.4.11) y foco de teclado visible (2.4.7, 2.4.11) en las 12 pantallas medidas, claro y oscuro | pendiente | N9.17 | no |  | después |
-| 38 | N9.18 | Tabla en móvil: la columna del sello queda de 1 carácter y el texto se parte letra a letra; cabecera cortada (medido en docs/analisis-ux-nuestra-web.md) | pendiente | N9.17 | no | esperar a que el usuario vea el análisis (docs/analisis-ux-decisiones.md) | después |
-| 39 | N9.19 | Ficha, «Parecidos»: la fecha se parte en 2 líneas en unas filas y en otras no | pendiente | N9.17 | no | esperar a que el usuario vea el análisis | después |
-| 40 | N9.20 | Artista: filtro de la discografía por tipo (álbum, EP, directo…) y contador, como New Music Tracker | pendiente | N9.17 | no | esperar a que el usuario vea el análisis; comprobar antes los datos de tipo | después |
+| 38 | N9.18 | Tabla en móvil: la columna del sello queda de 1 carácter y el texto se parte letra a letra; cabecera cortada (medido en docs/analisis-ux-nuestra-web.md) | en_curso | N9.17 | no |  | después |
+| 39 | N9.19 | Ficha, «Parecidos»: la fecha se parte en 2 líneas en unas filas y en otras no | en_curso | N9.17 | no |  | después |
+| 40 | N9.20 | Artista: filtro de la discografía por tipo (álbum, EP, directo…) y contador, como New Music Tracker | en_curso | N9.17 | no |  | después |
 | 41 | N9.22 | Teclado (APG): Escape cierra ficha y leyenda, el foco vuelve al elemento que las abrió, las pestañas responden a las flechas | pendiente | N9.17 | no | esperar a que el usuario vea el análisis | después |
 | 42 | N9.30 | Ficha: nota de usuarios (Discogs y/o MusicBrainz, APIs gratuitas con las claves que ya tenemos) con «según N valoraciones», aparte de la de críticos | en_curso | N9.29 | no |  | después |
+| 43 | N9.33 | Artista: botones «Compartir» y «Avisar de un error» (decisiones 18 y 19 de docs/analisis-ux-decisiones.md §F) | en_curso | N9.20 | no |  | después |
+| 44 | N9.34 | Artista: todos los controles táctiles de la página ≥ 24 px (WCAG 2.5.8); medidos 6 menores (enlaces del pie 15 px, chips «ver ficha» 22 px) | en_curso | N9.33 | no |  | después |
+| 45 | N9.35 | Artista: seguidores en Deezer en la cabecera (dato que ya guardamos en fama_artistas.json; antes descartado por «no hay datos») | en_curso | N9.34 | no |  | después |
+| 46 | N9.36 | Artista: botón que carga el reproductor de Deezer con sus canciones más populares (antes descartado) | en_curso | N9.34 | no |  | después |
+| 47 | N9.37 | Artista: buscador por título dentro de la discografía cuando hay más de 12 discos (antes descartado) | en_curso | N9.34 | no |  | después |
+| 48 | N9.39 | Artista: foto del artista de Deezer (https://api.deezer.com/artist/<id>/image, sin guardar nada) con enlace a su página de Deezer como crédito | en_curso | N9.38 | **sí** |  | después |
+| 49 | N9.40 | Artista: biografía (Wikipedia) y «Appears on»/colaboraciones: medir antes si hay un camino fiable | en_curso | N9.39 | no |  | después |
+| 50 | N9.41 | Ficha publicada: letra pequeña y nombres de medio partidos letra a letra (visto en captura real de la web publicada, 13-dic); tamaños según las referencias; revisar Tidal | en_curso | N9.34 | no |  | después |
+| 51 | N9.42 | Artista: abrir la página de verdad (móvil y escritorio, datos reales), medir letra, espacios y desbordes y corregir lo que salga; comparar con las capturas de AllMusic, AOTY, RYM y NMT lado a lado | en_curso | N9.41 | no |  | después |
+| 52 | N9.43 | Comprobación para el usuario: cada cambio que se dice hecho tiene en docs/verificacion.md qué abrir, qué ver, la prueba que lo comprueba y si ya está publicado en main y en la web (comprobado contra la web en vivo, no contra mi rama) | en_curso | N9.42 | no |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -176,9 +186,10 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 
 **N9.23** — Convertir en DECISIÓN cada idea de las 120 capturas (columna «Lo nuestro» de docs/analisis-ux-capturas.md): por pantalla y empezando por la ficha de disco, marcar «ya lo tenemos», «adoptar», «descartar» (con el motivo) o «a comprobar»; hoy las ideas están anotadas pero sin decidir
 
-1. Ficha de disco: todas las ideas de AllMusic, AOTY, RYM, NMT, Metacritic
-2. Novedades, Lo mejor, Próximos, Mi música, Artista, Buscador, Filtros, Géneros, Cabecera, Leyenda
-3. Enseñar al usuario la lista de decisiones
+1. HECHO 12-dic: ficha de disco (26 decisiones, §E)
+2. HECHO 13-dic: artista (20 decisiones, §F; tareas N9.33 a N9.40; 6 descartes se reabrieron a petición del usuario)
+3. Novedades, Lo mejor, Próximos, Mi música, Buscador, Filtros, Géneros, Cabecera, Leyenda
+4. Enseñar al usuario la lista de decisiones
 
 **N9.18** — Tabla en móvil: la columna del sello queda de 1 carácter y el texto se parte letra a letra; cabecera cortada (medido en docs/analisis-ux-nuestra-web.md)
 
@@ -407,11 +418,22 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.17 | Ampliar el análisis con lo de N9.14-N9.16 (por pantalla, empezando por la ficha de disco: funciones, estilos, parámetros), reabrir o confirmar cada cambio ya hecho (N9.2-N9.11), definir las tareas nuevas y ENSEÑAR el análisis al usuario antes de implementar más | docs/analisis-ux.md, tests/test_analisis_ux.py | análisis entregado al usuario; cada cambio N9.2-N9.11 marcado como confirmado o rehecho con su razón | en_curso |
 | N9.12 | Escritorio: los 4 destinos en la misma fila que la marca y el buscador (hoy dos barras apiladas, 48 px más) | site/index.html, tests/e2e/web.mjs, data/requisitos.yaml | X68: a 1280 px la cabecera mide ≤ 80 px y siguen los 4 destinos | pendiente |
 | N9.13 | Capturas «después», re-medida de §1 de docs/analisis-ux.md y envío al usuario como información | docs/analisis-ux.md, docs/capturas/n9/ | Controles < 24 px = 0, títulos en 2 líneas y capturas en docs/capturas/n9/ (despues-*) | pendiente |
+| N9.33 | Artista: botones «Compartir» y «Avisar de un error» (decisiones 18 y 19 de docs/analisis-ux-decisiones.md §F) | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | prueba X77: la página del artista tiene Compartir y el enlace a github.com/…/issues/new con el nombre | en_curso |
+| N9.34 | Artista: todos los controles táctiles de la página ≥ 24 px (WCAG 2.5.8); medidos 6 menores (enlaces del pie 15 px, chips «ver ficha» 22 px) | site/styles.css, site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | prueba X78: ningún control de la página del artista mide menos de 24 px | en_curso |
+| N9.35 | Artista: seguidores en Deezer en la cabecera (dato que ya guardamos en fama_artistas.json; antes descartado por «no hay datos») | scraper/web.py, site/app.js, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X80 con datos sintéticos en local y en GitHub; los datos reales de seguidores llegan con la próxima carga | en_curso |
+| N9.36 | Artista: botón que carga el reproductor de Deezer con sus canciones más populares (antes descartado) | scraper/web.py, site/app.js, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X81 con datos sintéticos en local y en GitHub; los datos reales de seguidores llegan con la próxima carga | en_curso |
+| N9.37 | Artista: buscador por título dentro de la discografía cuando hay más de 12 discos (antes descartado) | scraper/web.py, site/app.js, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X82 con datos sintéticos en local y en GitHub; los datos reales de seguidores llegan con la próxima carga | en_curso |
+| N9.38 | Artista: singles de MusicBrainz en la discografía con su propio filtro (antes descartado: «ocultar singles»); «Todos» los deja fuera | data/config.yaml, scraper/artistas.py, site/app.js, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | retirada: sin singles en la configuración ni en la web | hecha |
+| N9.39 | Artista: foto del artista de Deezer (https://api.deezer.com/artist/<id>/image, sin guardar nada) con enlace a su página de Deezer como crédito | site/app.js, site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X84: la cabecera del artista con id de Deezer carga una imagen, con texto alternativo y enlace al artista en Deezer; sin ella la cabecera no cambia | en_curso |
+| N9.40 | Artista: biografía (Wikipedia) y «Appears on»/colaboraciones: medir antes si hay un camino fiable | docs/analisis-ux-decisiones.md | medida apuntada: cobertura de Wikipedia por MusicBrainz→Wikidata (no por nombre) y coste de pedir «Appears on» a MusicBrainz; si sirve, tarea nueva; si no, se cierra con el motivo | en_curso |
+| N9.41 | Ficha publicada: letra pequeña y nombres de medio partidos letra a letra (visto en captura real de la web publicada, 13-dic); tamaños según las referencias; revisar Tidal | site/styles.css, site/app.js, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X85 (letra ≥ 13 px en toda la ficha, datos 16, botones 15, reseñas 15, medios sin partir) y capturas de la ficha publicada antes y después | en_curso |
+| N9.42 | Artista: abrir la página de verdad (móvil y escritorio, datos reales), medir letra, espacios y desbordes y corregir lo que salga; comparar con las capturas de AllMusic, AOTY, RYM y NMT lado a lado | site/styles.css, site/app.js, tests/e2e/web.mjs, docs/analisis-ux-decisiones.md | prueba web: letra mínima y sin textos partidos en la página del artista; capturas antes/después guardadas | en_curso |
+| N9.43 | Comprobación para el usuario: cada cambio que se dice hecho tiene en docs/verificacion.md qué abrir, qué ver, la prueba que lo comprueba y si ya está publicado en main y en la web (comprobado contra la web en vivo, no contra mi rama) | scraper/verificacion.py, docs/verificacion.md, tests/test_verificacion.py | tests/test_verificacion.py: cada cambio de data/verificacion.yaml tiene su marca en site/ y su tarea existe; python -m scraper.verificacion lo comprueba contra la web en vivo | en_curso |
 | N9.23 | Convertir en DECISIÓN cada idea de las 120 capturas (columna «Lo nuestro» de docs/analisis-ux-capturas.md): por pantalla y empezando por la ficha de disco, marcar «ya lo tenemos», «adoptar», «descartar» (con el motivo) o «a comprobar»; hoy las ideas están anotadas pero sin decidir | docs/analisis-ux-decisiones.md, tests/test_analisis_ux.py | tests/test_analisis_ux.py: cada fila de docs/analisis-ux-capturas.md con idea tiene una decisión en docs/analisis-ux-decisiones.md (o una pantalla agrupa varias con motivo) | en_curso |
 | N9.24 | Medir contraste (WCAG 1.4.3 y 1.4.11) y foco de teclado visible (2.4.7, 2.4.11) en las 12 pantallas medidas, claro y oscuro | tests/e2e/capturas_n9b.cjs, docs/analisis-ux-nuestra-web.md | docs/analisis-ux-nuestra-web.md trae por pantalla el nº de pares de color bajo 4,5:1 (texto) y 3:1 (controles) y si el foco se ve; el script lo regenera | pendiente |
-| N9.18 | Tabla en móvil: la columna del sello queda de 1 carácter y el texto se parte letra a letra; cabecera cortada (medido en docs/analisis-ux-nuestra-web.md) | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: a 412 px ninguna celda de la tabla se parte por letras y la página no desborda | pendiente |
-| N9.19 | Ficha, «Parecidos»: la fecha se parte en 2 líneas en unas filas y en otras no | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: la fecha de cada fila de «Parecidos» ocupa una sola línea a 412 px | pendiente |
-| N9.20 | Artista: filtro de la discografía por tipo (álbum, EP, directo…) y contador, como New Music Tracker | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: en la página de artista el filtro de tipo cambia los discos mostrados y el contador | pendiente |
+| N9.18 | Tabla en móvil: la columna del sello queda de 1 carácter y el texto se parte letra a letra; cabecera cortada (medido en docs/analisis-ux-nuestra-web.md) | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: a 412 px ninguna celda de la tabla se parte por letras y la página no desborda | en_curso |
+| N9.19 | Ficha, «Parecidos»: la fecha se parte en 2 líneas en unas filas y en otras no | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: la fecha de cada fila de «Parecidos» ocupa una sola línea a 412 px | en_curso |
+| N9.20 | Artista: filtro de la discografía por tipo (álbum, EP, directo…) y contador, como New Music Tracker | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: en la página de artista el filtro de tipo cambia los discos mostrados y el contador | en_curso |
 | N9.21 | Ficha: desglose de reseñas positivas, mixtas y negativas con barra (como Metacritic) | site/app.js | prueba web: ficha: barra de reseñas y filtro de reseñas (ya en web.mjs) | hecha |
 | N9.22 | Teclado (APG): Escape cierra ficha y leyenda, el foco vuelve al elemento que las abrió, las pestañas responden a las flechas | tests/e2e/web.mjs, site/app.js | prueba X: tras abrir y cerrar con Escape, document.activeElement es el botón de origen; las flechas cambian de pestaña | pendiente |
 | N9.25 | Ficha: bloque de datos etiqueta→valor (tipo, fecha, sello, duración, puesto del año) como AllMusic, RYM y New Music Tracker, en lugar de línea de texto + avisos sueltos | site/app.js, site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: la ficha tiene una tabla con las filas Tipo, Fecha, Sello, Duración (si hay canciones) y Puesto (si existe) y no desborda a 412 px | hecha |
