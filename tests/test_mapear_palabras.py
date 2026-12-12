@@ -31,3 +31,16 @@ def test_precision_frente_a_lo_que_clasifico_claude():
     acierto = sum(1 for a, b in resp if a in b) / len(resp)
     assert acierto >= 0.85, f"precisión {acierto:.0%}"
     assert len(resp) / len(ref) >= 0.4, "responde a menos del 40 %"
+
+
+def test_ninguno_de_wikidata_se_reabre_escalonado():
+    import datetime as dt
+    from scraper.mapear import reabrir_ninguno_wikidata
+    hoy = dt.date(2026, 12, 20)
+    m = {"a": {"subgenero": "ninguno", "origen": "wikidata", "fecha": "2026-01-01"},
+         "b": {"subgenero": "ninguno", "origen": "regla", "fecha": "2026-01-01"},
+         "c": {"subgenero": "ninguno", "origen": "wikidata", "fecha": "2026-12-01"},
+         "d": {"subgenero": "ninguno", "origen": "wikidata", "fecha": "2026-02-01"}}
+    assert reabrir_ninguno_wikidata(m, {"reintento_ninguno_maximo": 1}, hoy) == 1
+    assert m["a"]["subgenero"] == "pendiente" and m["d"]["subgenero"] == "ninguno"      # la más vieja primero
+    assert m["b"]["subgenero"] == "ninguno" and m["c"]["subgenero"] == "ninguno"

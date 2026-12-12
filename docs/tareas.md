@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**458 tareas** · pendientes 245 · en curso 74 · hechas 139
+**458 tareas** · pendientes 219 · en curso 100 · hechas 139
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -77,23 +77,23 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 66 | N9.81-C-T-A2 | Llamar a `parecidos_artistas` desde `main()` (o fase propia) con su tope `maximo: 9000`. | pendiente | — | **sí** |  | después |
 | 67 | N9.81-C-T-A6 | Usar `Navegador` (o un envoltorio común) también para ListenBrainz y Deezer-fama: robots.txt, bloqueo→parar, X-RateLimit-Reset-In. | pendiente | — | **sí** |  | después |
 | 68 | N9.81-C-T-A7 | Que un bloqueo deje la fase en estado «aviso/fallida» en `estado_pipeline.json` y en `docs/estado.md`. | pendiente | — | **sí** |  | después |
-| 69 | N9.81-D-D.2.1 | Revistas: copiar_ext debe parar ante bloqueo (403/429/503 detiene ese host), respetar robots.txt (pasar por scraper/http.py) y no apuntar fallos de red como «sin». | pendiente | — | **sí** |  | después |
+| 69 | N9.81-D-D.2.1 | Revistas: copiar_ext debe parar ante bloqueo (403/429/503 detiene ese host), respetar robots.txt (pasar por scraper/http.py) y no apuntar fallos de red como «sin». | en_curso | — | **sí** |  | después |
 | 70 | N9.81-D-D.3.1 | Publicar sin repetir la recogida: publicar.yml ejecuta scraper.web completo tras superponer, en lugar de --previa. | en_curso | — | **sí** |  | después |
 | 71 | N9.81-D-D.5.2 | El paso de validación no puede dar verde si no subió: pull --rebase --autostash y exit 1 si fallan los intentos. | en_curso | — | **sí** |  | después |
 | 72 | N9.81-D-D.7.1-1 | Arreglar el guardado de la caché: un único .tar.zst de data/cache/http y data/cache/lecturas; comprobar «Cache saved». | en_curso | — | **sí** |  | después |
 | 73 | N9.81-D-D.7.1-3 | Parada a los 320 min con guardado: SIGTERM en el pipeline y subida de lo hecho de la fase en curso, resultado «parcial». | en_curso | — | **sí** |  | después |
 | 74 | N9.81-D-D.7.1-4 | Validación y guardado sin árbol sucio, y que el paso falle si no se sube. | en_curso | — | **sí** |  | después |
 | 75 | N9.81-D-D.7.3-1 | publicar.yml: regenerar la web con scraper.web (igual que D.3.1). | en_curso | N9.81-D-D.3.1 | no |  | después |
-| 76 | N9.81-A5 | Reloj fiable: cron cada 6 h con comprobación barata ('nada que hacer' en < 1 min) y autorrelanzado (gh workflow run) cuando una ejecución acaba en parcial. | pendiente | N9.81-A4 | no |  | después |
+| 76 | N9.81-A5 | Reloj fiable: cron cada 6 h con comprobación barata ('nada que hacer' en < 1 min) y autorrelanzado (gh workflow run) cuando una ejecución acaba en parcial. | en_curso | N9.81-A4 | no |  | después |
 | 77 | N9.81-A8 | Una sola capa HTTP: artistas.py, portadas.py, universo.py y verificacion.py pasan por Navegador (robots, bloqueo, candado, métricas); 5xx con retroceso exponencial y aleatoriedad en todos. | pendiente | — | **sí** |  | después |
-| 78 | N9.81-A7 | Métricas de carga: contador por servicio de llamadas reales, aciertos de caché y errores en Navegador y en los caminos que lo saltan; data/metricas_carga.json con histórico por ejecución y tabla en el resumen; validar avisa si cae el % de caché o sube el nº de llamadas. | pendiente | N9.81-A8 | no |  | después |
+| 78 | N9.81-A7 | Métricas de carga: contador por servicio de llamadas reales, aciertos de caché y errores en Navegador y en los caminos que lo saltan; data/metricas_carga.json con histórico por ejecución y tabla en el resumen; validar avisa si cae el % de caché o sube el nº de llamadas. | en_curso | N9.81-A8 | no |  | después |
 | 79 | N9.81-A10 | Escalonar los reintentos de 'no encontrado': a dias_reintento_musicbrainz se suma una dispersión fija por clave (0..dispersion días). Estado: implementado (util.dias_escalonados, dispersion_reintento_musicbrainz: 10). | en_curso | — | **sí** |  | después |
 | 80 | N9.81-A12 | candidatos.json en trozos (JSONL.gz por mes) y comprobación tamano_ficheros en validar (aviso 70 % de 50 MiB, fallo 95 %). Estado: la comprobación está hecha; falta partir candidatos.json. | pendiente | — | **sí** |  | después |
 | 81 | N9.81-A16 | Avisos que se ven: aviso.yml y el resumen distinguen 'parcial', 'caché no guardada' y 'fuente que pasa a bloqueada'; el aviso incluye el motivo. Estado: parcial y pasos fallidos hechos; falta 'fuente que pasa a bloqueada'. | en_curso | N9.81-A4 | no |  | después |
 | 82 | N9.81-A17 | Pruebas de fallo: TERM a mitad de fase, red caída (con cortacircuitos), dos escritores en datos, y análisis estático de workflows (actionlint) en Pruebas; no lanzar la validación de 6-8 min con if: always() tras un fallo temprano. Estado: TERM, dos escritores y glob de setup-python hechos; falta red caída y actionlint. | en_curso | N9.81-A3 | no |  | después |
 | 83 | N9.81-A19 | Regenerar la web sin esperar a la carga: publicar.yml ejecuta scraper.web completo (6-15 s) en vez de solo --previa. Estado: hecho. | en_curso | — | **sí** |  | después |
-| 84 | N9.81-E1 | Caché condicional en Navegador: guardar etag/last_modified en el registro HTTP (con la fecha interna de A2), reenviar If-None-Match/If-Modified-Since cuando caduca la caché, tratar 304 como renovación; contadores '304' en las métricas (A7). | pendiente | N9.81-A2, N9.81-A7 | no |  | después |
-| 85 | N9.81-E5 | Retroceso exponencial con aleatoriedad en http.py para 5xx y errores de red (hoy solo 503 de MusicBrainz y 429), sin dependencia nueva. | pendiente | N9.81-A8 | no |  | después |
+| 84 | N9.81-E1 | Caché condicional en Navegador: guardar etag/last_modified en el registro HTTP (con la fecha interna de A2), reenviar If-None-Match/If-Modified-Since cuando caduca la caché, tratar 304 como renovación; contadores '304' en las métricas (A7). | en_curso | N9.81-A2, N9.81-A7 | no |  | después |
+| 85 | N9.81-E5 | Retroceso exponencial con aleatoriedad en http.py para 5xx y errores de red (hoy solo 503 de MusicBrainz y 429), sin dependencia nueva. | en_curso | N9.81-A8 | no |  | después |
 | 86 | N9.81-E11 | Prueba 'cortar en cada punto': para cada fase, matar el proceso en 3 puntos y comprobar que la reanudación da el mismo resultado. | pendiente | N9.81-A3 | no |  | después |
 | 87 | N9.81-B-R4 | Punto de control dentro de la fase: subir musicbrainz.json y cachés pequeñas a git al parar o periódicamente y marcar como parcial (no success) si se paró dentro de una fase (B.0-5, parada de 320 min). | en_curso | — | **sí** |  | después |
 | 88 | N9.81-B-R5 | Identificación local con el volcado de release-group de MusicBrainz y API solo para lo que falte y para completar (2-4 h de espera por oleada pasan a minutos). | pendiente | — | **sí** |  | después |
@@ -119,7 +119,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 108 | N9.81-D-D.1.1 | Informe no crítico: que un fallo de informe no pare la tubería (se anota «fallida · no crítica») y la web se siga generando. | pendiente | — | **sí** |  | después |
 | 109 | N9.81-D-D.1.2 | Protección «cero datos»: informe, portadas, web y referencias salen con error claro si discos.json no existe o tiene 0 discos (y web si cae más de un 30 % respecto al historial). | pendiente | — | **sí** |  | después |
 | 110 | N9.81-D-D.1.3 | Escritura atómica (.tmp + os.replace) de los ficheros de salida de informe, web, referencias, validar y auditoria con la función común http.guardar_json / un guardar_texto. | pendiente | — | **sí** |  | después |
-| 111 | N9.81-D-D.2.2 | Escritura atómica y comprobación de imagen en portadas (.tmp + os.replace, abrir con Pillow antes de guardar) y puntos de control de portadas_sin.json / portadas_ext_sin.json cada 50 portadas. | pendiente | — | **sí** |  | después |
+| 111 | N9.81-D-D.2.2 | Escritura atómica y comprobación de imagen en portadas (.tmp + os.replace, abrir con Pillow antes de guardar) y puntos de control de portadas_sin.json / portadas_ext_sin.json cada 50 portadas. | en_curso | — | **sí** |  | después |
 | 112 | N9.81-D-D.3.2 | Dejar de guardar en datos lo que se regenera (site/d, site/data/{anio,fichas,artistas}, rss, cal, discos.json): quitarlo de GIT_RUTAS/datos_de_la_rama y generarlo en publicar/pruebas. | pendiente | N9.81-D-D.3.1 | no |  | después |
 | 113 | N9.81-D-D.3.6 | Avisos en lugar de silencio: fallo si faltan artistas.json, popularidad.json, fama_artistas.json o los marcadores de index.html (salvo modo --previa). | pendiente | N9.81-D-D.1.2 | no |  | después |
 | 114 | N9.81-D-D.4.1 | Referencias: exigir un mínimo de elementos y capturar errores de red (si lee < N, estado «aviso»; ConnectionError → «error» sin tumbar la fase). | pendiente | — | **sí** |  | después |
@@ -136,17 +136,17 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 125 | N9.81-A11 | Separar recoger en leer e interpretar y poner versión de esquema en candidatos/discos. | pendiente | N9.81-A1 | no |  | después |
 | 126 | N9.81-A6 | Volcado de MusicBrainz release-group como índice local para el emparejado de recoger (workflow volcados.yml, cola propia, resultado como asset de Release); la API solo para lo no resuelto. | pendiente | N9.81-A1, N9.81-A11 | no |  | después |
 | 127 | N9.81-E2 | Contratos de datos: un esquema jsonschema por fichero de salida (candidatos, discos, artistas, lecturas) con campo version_esquema; cada fase valida lo que escribe y falla en origen. Añadir a A.5 el principio 6: 'cada frontera bronce/plata/oro tiene esquema'. | pendiente | N9.81-A11 | no |  | después |
-| 128 | N9.81-E3 | Emparejador con rapidfuzz.process.cdist en bloques (primera palabra del artista o título) para el índice local del volcado (A6) y para 'menciones emparejadas' (B.0-3); medir con los 22.268 casos reales. | pendiente | N9.81-A6 | no |  | después |
+| 128 | N9.81-E3 | Emparejador con rapidfuzz.process.cdist en bloques (primera palabra del artista o título) para el índice local del volcado (A6) y para 'menciones emparejadas' (B.0-3); medir con los 22.268 casos reales. | en_curso | N9.81-A6 | no |  | después |
 | 129 | N9.81-A9 | Solapar fases por servidor (cubo de fichas por host, hilos con límite por host; E4 sustituye asyncio por hilos) una vez hechos A6 y A8. Estimado 10-20 % tras el volcado; hoy sin medir. | pendiente | N9.81-A6, N9.81-A7, N9.81-A8 | no |  | después |
 | 130 | N9.81-A13 | Prototipo de DuckDB como derivado para validar y analizar (no como fuente) y decisión escrita con medidas de consulta. | pendiente | N9.81-A12 | no |  | después |
-| 131 | N9.81-A14 | Seguridad de workflows: permisos mínimos por trabajo (quitar pages/id-token de semanal), acciones fijadas por SHA, valores de workflow_run por env en aviso.yml, y limitar Write de Claude a una ruta. Estado: aviso.yml ya pasa el evento por env. | pendiente | — | **sí** |  | después |
+| 131 | N9.81-A14 | Seguridad de workflows: permisos mínimos por trabajo (quitar pages/id-token de semanal), acciones fijadas por SHA, valores de workflow_run por env en aviso.yml, y limitar Write de Claude a una ruta. Estado: aviso.yml ya pasa el evento por env. | en_curso | — | **sí** |  | después |
 | 132 | N9.81-A15 | User-Agent con contacto (URL pública del repositorio, nunca un correo) para MusicBrainz y Wikimedia. Estado: hecho (data/config.yaml -> identificacion). | en_curso | — | **sí** |  | después |
 | 133 | N9.81-A18 | Cortacircuitos de red por servidor: tras N ConnectionError seguidos, el servidor se da por caído toda la ejecución. | pendiente | N9.81-A4, N9.81-A8 | no |  | después |
 | 134 | N9.81-A20 | Medir el volcado de Discogs masters (609 MB gz) como fuente de estilos para los discos sin subgénero. | pendiente | N9.81-A6 | no |  | después |
 | 135 | N9.81-A21 | Constantes a data/config.yaml (reintentos y esperas de http.py, CADUCIDAD_DIAS, reintentos de git) y prueba que busca URLs de API en el código. Estado: constantes de http.py y pipeline.py hechas; las direcciones de API de otros módulos siguen en su código. | en_curso | — | **sí** |  | después |
 | 136 | N9.81-A22 | Detectar caída de una fuente: items frente a la media de las últimas 4 lecturas, y avisar. | pendiente | N9.81-A7 | no |  | después |
 | 137 | N9.81-E3b | Informe de falsos negativos de los 7.027 'no encontrado' de MusicBrainz con model2vec (segunda opinión, solo informe, nunca decide). | pendiente | N9.81-A6 | no |  | después |
-| 138 | N9.81-E4 | Cubo de fichas por servidor con hilos (no asyncio): sustituye la formulación de A9 por 'hilos con límite por host; fases de servidores distintos se solapan'. Anotar en A.4.2 que httpx/aiohttp se midieron y no aportan. | pendiente | N9.81-A8, N9.81-A9 | no |  | después |
+| 138 | N9.81-E4 | Cubo de fichas por servidor con hilos (no asyncio): sustituye la formulación de A9 por 'hilos con límite por host; fases de servidores distintos se solapan'. Anotar en A.4.2 que httpx/aiohttp se midieron y no aportan. | en_curso | N9.81-A8, N9.81-A9 | no |  | después |
 | 139 | N9.81-E6 | zstd en los ficheros de A1 y medir tamaño y tiempo frente a gzip con la caché real de 349 MB. | pendiente | N9.81-A1 | no |  | después |
 | 140 | N9.81-E7 | Medir trafilatura con 20 reseñas reales (de criticas_wikipedia y de la búsqueda inversa) frente a selectores. | pendiente | — | **sí** |  | después |
 | 141 | N9.81-E8 | Feeds de revistas con ETag (Pitchfork feed-album-reviews, Consequence) en data/fuentes.yaml; antes leer su robots.txt y términos (sin comprobar). | pendiente | N9.81-E1 | no |  | después |
@@ -202,9 +202,9 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 191 | N9.81-D-D.7.6-1 | aviso.yml: pasar head_branch/name/conclusion por env: en vez de interpolarlos en la orden. | en_curso | — | **sí** |  | después |
 | 192 | N9.81-D-D.7.6-2 | aviso.yml: avisar de la diaria solo si no es una ejecución vacía. | pendiente | — | **sí** |  | después |
 | 193 | N9.81-F2-01 | F2-01: Respetar `Crawl-delay` de robots.txt | en_curso | — | **sí** |  | después |
-| 194 | N9.81-F2-02 | F2-02: Quitar los topes que cortan la ventana y parar por fecha | pendiente | — | **sí** |  | después |
+| 194 | N9.81-F2-02 | F2-02: Quitar los topes que cortan la ventana y parar por fecha | en_curso | — | **sí** |  | después |
 | 195 | N9.81-F3-01 | F3-01: Apagar `folkandtumble` | en_curso | — | **sí** |  | después |
-| 196 | N9.81-F3-02 | F3-02: Estado «caída» para dominio suspendido o redirigido | pendiente | — | **sí** |  | después |
+| 196 | N9.81-F3-02 | F3-02: Estado «caída» para dominio suspendido o redirigido | en_curso | — | **sí** |  | después |
 | 197 | N9.81-F3-03 | F3-03: `yearendlists`: leer por RSS de categoría | pendiente | — | **sí** |  | después |
 | 198 | N9.81-F3-04 | F3-04: `yearendlists`: alerta de caída de items | pendiente | — | **sí** |  | después |
 | 199 | N9.81-F3-09 | F3-09: `folking`: leer por la API REST de WordPress | pendiente | — | **sí** |  | después |
@@ -213,14 +213,14 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 202 | N9.81-F3-32 | F3-32: `radar_deezer`: paginar los artistas con 50 álbumes | pendiente | — | **sí** |  | después |
 | 203 | N9.81-F3-38 | F3-38: `radar_deezer`: decisión sobre el robots `Disallow: /*` | pendiente | — | **sí** |  | después |
 | 204 | N9.81-F1-01 | F1-01: Louder: cortar la paginación cuando la página se repite | en_curso | — | **sí** |  | después |
-| 205 | N9.81-F1-02 | F1-02: Louder: leer la fecha de publicación de cada reseña | pendiente | N9.81-F1-01 | no |  | después |
+| 205 | N9.81-F1-02 | F1-02: Louder: leer la fecha de publicación de cada reseña | en_curso | N9.81-F1-01 | no |  | después |
 | 206 | N9.81-F1-03 | F1-03: Louder: medir la utilidad tras F1-01/F1-02 | pendiente | — | **sí** |  | después |
 | 207 | N9.81-F1-04 | F1-04: Heavy Harmonies: robots.txt ambiguo | pendiente | — | **sí** |  | después |
 | 208 | N9.81-F1-05 | F1-05: Heavy Harmonies: discos que solo vienen de una fuente prohibida | pendiente | — | **sí** |  | después |
 | 209 | N9.81-F1-06 | F1-06: `http.py`: respetar `Crawl-delay` del robots.txt | pendiente | — | **sí** |  | después |
-| 210 | N9.81-F1-07 | F1-07: PopMatters: tratar 406 como bloqueo y corregir la nota del YAML | pendiente | — | **sí** |  | después |
+| 210 | N9.81-F1-07 | F1-07: PopMatters: tratar 406 como bloqueo y corregir la nota del YAML | en_curso | — | **sí** |  | después |
 | 211 | N9.81-F1-08 | F1-08: Glide: guardar qué recibió la Action y averiguar por qué sale vacía | pendiente | — | **sí** |  | después |
-| 212 | N9.81-F1-10 | F1-10: Lector `wp_rest` genérico | pendiente | — | **sí** |  | después |
+| 212 | N9.81-F1-10 | F1-10: Lector `wp_rest` genérico | en_curso | — | **sí** |  | después |
 | 213 | N9.81-F1-09 | F1-09: Whiskey Riff: leer por REST con fecha y filtro | pendiente | N9.81-F1-10 | no |  | después |
 | 214 | N9.81-F1-11 | F1-11: `scm_resenas` por REST | pendiente | — | **sí** |  | después |
 | 215 | N9.81-F1-12 | F1-12: `scm_noticias` por REST | pendiente | — | **sí** |  | después |
@@ -230,13 +230,13 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 219 | N9.81-F1-16 | F1-16: `americanahighways` por REST | pendiente | — | **sí** |  | después |
 | 220 | N9.81-F1-17 | F1-17: `metalplanet` por REST | pendiente | — | **sí** |  | después |
 | 221 | N9.81-F1-18 | F1-18: `twangville`: `urls` → `/category/reviews/feed/` | pendiente | — | **sí** |  | después |
-| 222 | N9.81-F1-19 | F1-19: `twangville`: añadir `Premiere` al `excluir` | pendiente | — | **sí** |  | después |
+| 222 | N9.81-F1-19 | F1-19: `twangville`: añadir `Premiere` al `excluir` | en_curso | — | **sí** |  | después |
 | 223 | N9.81-F1-20 | F1-20: `klof`: `urls` → `/category/albums/feed/` | pendiente | — | **sí** |  | después |
 | 224 | N9.81-F1-21 | F1-21: `americanahighways`: `urls` → `/category/reviews/feed/` | pendiente | — | **sí** |  | después |
 | 225 | N9.81-F1-22 | F1-22: `scm_resenas`: `urls` → `/category/reviews/feed/` | pendiente | — | **sí** |  | después |
 | 226 | N9.81-F1-23 | F1-23: `getreadytorock`: leer la nota abriendo la reseña | pendiente | — | **sí** |  | después |
 | 227 | N9.81-F1-24 | F1-24: `getreadytorock`: probar un feed filtrado | pendiente | — | **sí** |  | después |
-| 228 | N9.81-F1-25 | F1-25: Peticiones condicionales en `http.py` | pendiente | — | **sí** |  | después |
+| 228 | N9.81-F1-25 | F1-25: Peticiones condicionales en `http.py` | en_curso | — | **sí** |  | después |
 | 229 | N9.81-F1-26 | F1-26: Angelic Warlord: saltar si no cambió | pendiente | N9.81-F1-25 | no |  | después |
 | 230 | N9.81-F1-27 | F1-27: `scm_radar`: descubrir la URL del año siguiente | pendiente | — | **sí** |  | después |
 | 231 | N9.81-F1-28 | F1-28: `scm_radar`: avisar si falta un marcador `desde`/`hasta` | pendiente | — | **sí** |  | después |
@@ -260,7 +260,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 249 | N9.81-F1-46 | F1-46: Guardar los términos de uso de cada fuente | pendiente | — | **sí** |  | después |
 | 250 | N9.81-F1-47 | F1-47: `robots.txt` por fuente en `estado_fuentes` | pendiente | — | **sí** |  | después |
 | 251 | N9.81-F1-48 | F1-48: Revisión trimestral de las apagadas | pendiente | — | **sí** |  | después |
-| 252 | N9.81-F2-03 | F2-03: Lector `wp` (API REST de WordPress) para las fuentes WordPress | pendiente | — | **sí** |  | después |
+| 252 | N9.81-F2-03 | F2-03: Lector `wp` (API REST de WordPress) para las fuentes WordPress | en_curso | — | **sí** |  | después |
 | 253 | N9.81-F2-05 | F2-05: Leer las reseñas de The Quietus | pendiente | — | **sí** |  | después |
 | 254 | N9.81-F2-07 | F2-07: Dying Scene: titular actual | pendiente | — | **sí** |  | después |
 | 255 | N9.81-F2-08 | F2-08: Blabbermouth: medir y decidir | pendiente | — | **sí** |  | después |
@@ -280,17 +280,17 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 269 | N9.81-F2-30 | F2-30: Alarma de frescura | pendiente | — | **sí** |  | después |
 | 270 | N9.81-F3-05 | F3-05: `yearendlists`: caché permanente de listas cerradas | pendiente | — | **sí** |  | después |
 | 271 | N9.81-F3-06 | F3-06: `yearendlists`: limitar años a la ventana + 1 año de contexto | pendiente | — | **sí** |  | después |
-| 272 | N9.81-F3-10 | F3-10: `folking` y `beatsperminute`: URL final sin `www` | pendiente | — | **sí** |  | después |
-| 273 | N9.81-F3-11 | F3-11: Peticiones condicionales (`ETag`/`If-Modified-Since`) en `http.py` | pendiente | — | **sí** |  | después |
-| 274 | N9.81-F3-12 | F3-12: Cachear los 404 de años aún no publicados | pendiente | — | **sí** |  | después |
-| 275 | N9.81-F3-13 | F3-13: `scm_nominados`: `desde: 2025` | pendiente | — | **sí** |  | después |
-| 276 | N9.81-F3-14 | F3-14: `holler_mejores`: `desde: 2025` | pendiente | — | **sí** |  | después |
+| 272 | N9.81-F3-10 | F3-10: `folking` y `beatsperminute`: URL final sin `www` | en_curso | — | **sí** |  | después |
+| 273 | N9.81-F3-11 | F3-11: Peticiones condicionales (`ETag`/`If-Modified-Since`) en `http.py` | en_curso | — | **sí** |  | después |
+| 274 | N9.81-F3-12 | F3-12: Cachear los 404 de años aún no publicados | en_curso | — | **sí** |  | después |
+| 275 | N9.81-F3-13 | F3-13: `scm_nominados`: `desde: 2025` | en_curso | — | **sí** |  | después |
+| 276 | N9.81-F3-14 | F3-14: `holler_mejores`: `desde: 2025` | en_curso | — | **sí** |  | después |
 | 277 | N9.81-F3-15 | F3-15: `scm_esenciales`: revisar el año 2020 (94 items) y no pedir 2026 antes del 1-dic | pendiente | — | **sí** |  | después |
 | 278 | N9.81-F3-18 | F3-18: `bpm_mejores`: recuperar los 2 que faltan | pendiente | — | **sí** |  | después |
 | 279 | N9.81-F3-19 | F3-19: Validar el tamaño esperado de cada lista | pendiente | — | **sí** |  | después |
 | 280 | N9.81-F3-20 | F3-20: Descubrir la URL anual por sitemap | pendiente | — | **sí** |  | después |
 | 281 | N9.81-F3-21 | F3-21: `scm_esenciales`, `scm_nominados`, `holler_mejores` y demás con plantilla de año: no pedir el año en curso antes de su mes de publicación | pendiente | — | **sí** |  | después |
-| 282 | N9.81-F3-22 | F3-22: `paste_mejores`: apagar y sonda mensual | pendiente | — | **sí** |  | después |
+| 282 | N9.81-F3-22 | F3-22: `paste_mejores`: apagar y sonda mensual | en_curso | — | **sí** |  | después |
 | 283 | N9.81-F3-25 | F3-25: `ucr_lanzamientos`: pedir `{año+1}` desde el 1-nov | pendiente | — | **sí** |  | después |
 | 284 | N9.81-F3-26 | F3-26: `ucr_lanzamientos`: no depender de la frase `texto.desde` | pendiente | — | **sí** |  | después |
 | 285 | N9.81-F3-33 | F3-33: `radar_deezer`: paralelizar y bajar el intervalo a lo permitido | pendiente | — | **sí** |  | después |
@@ -302,7 +302,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 291 | N9.81-F3-41 | F3-41: `radar_musicbrainz`: etiquetas de disco para todos los géneros | pendiente | — | **sí** |  | después |
 | 292 | N9.81-F3-46 | F3-46: Cifras de `docs/arquitectura.md` §8 sin respaldo | pendiente | — | **sí** |  | después |
 | 293 | N9.81-F3-47 | F3-47: Listas anuales: no releer cada día | pendiente | — | **sí** |  | después |
-| 294 | N9.81-F2-04 | F2-04: Peticiones condicionales (`ETag` / `If-Modified-Since`) en `http.py` | pendiente | — | **sí** |  | después |
+| 294 | N9.81-F2-04 | F2-04: Peticiones condicionales (`ETag` / `If-Modified-Since`) en `http.py` | en_curso | — | **sí** |  | después |
 | 295 | N9.81-F2-06 | F2-06: «Album of the Week» de The Quietus | pendiente | — | **sí** |  | después |
 | 296 | N9.81-F2-09 | F2-09: Silver Lining: titulares sin comillas | pendiente | — | **sí** |  | después |
 | 297 | N9.81-F2-10 | F2-10: Silver Lining: fecha de salida desde el titular | pendiente | — | **sí** |  | después |
@@ -316,7 +316,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 305 | N9.81-F2-32 | F2-32: Psychedelic Baby: patrón «Ahead of New Album» | pendiente | — | **sí** |  | después |
 | 306 | N9.81-F3-07 | F3-07: `yearendlists`: aprovechar el uuid de `/albums/` | pendiente | — | **sí** |  | después |
 | 307 | N9.81-F3-08 | F3-08: `yearendlists`: usar la señal «número de listas» | pendiente | — | **sí** |  | después |
-| 308 | N9.81-F3-23 | F3-23: `hh_mejores`: quitar 2016–2018 y documentar la decisión | pendiente | — | **sí** |  | después |
+| 308 | N9.81-F3-23 | F3-23: `hh_mejores`: quitar 2016–2018 y documentar la decisión | en_curso | — | **sí** |  | después |
 | 309 | N9.81-F3-24 | F3-24: Comprobar la regla de robots con la «token» del producto | pendiente | — | **sí** |  | después |
 | 310 | N9.81-F3-27 | F3-27: `escape`: revisar el patrón y usar `If-Modified-Since` | pendiente | — | **sí** |  | después |
 | 311 | N9.81-F3-28 | F3-28: `burningminds_aor`: medir la página y buscar histórico/RSS | pendiente | — | **sí** |  | después |
@@ -326,7 +326,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 315 | N9.81-F3-37 | F3-37: `radar_deezer`: probar `/editorial/{genre}/releases` y `/chart` | pendiente | — | **sí** |  | después |
 | 316 | N9.81-F3-42 | F3-42: Separar el origen real de la etiqueta `radar_musicbrainz` | pendiente | — | **sí** |  | después |
 | 317 | N9.81-F3-43 | F3-43: `radar_listenbrainz`: leer solo las semanas nuevas | pendiente | — | **sí** |  | después |
-| 318 | N9.81-F3-44 | F3-44: `wikipedia`: no pedir las páginas que dan 404 cada vez | pendiente | — | **sí** |  | después |
+| 318 | N9.81-F3-44 | F3-44: `wikipedia`: no pedir las páginas que dan 404 cada vez | en_curso | — | **sí** |  | después |
 | 319 | N9.81-F3-45 | F3-45: `wikipedia`: probar la API de `wikitext` | pendiente | — | **sí** |  | después |
 
 ## Pasos de bajo nivel de lo abierto
@@ -1760,23 +1760,23 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.81-C-T-A2 | Llamar a `parecidos_artistas` desde `main()` (o fase propia) con su tope `maximo: 9000`. | scraper/artistas.py, tests/test_parecidos_artistas.py | data/parecidos_artistas.json con ≥ 60 % de artistas; prueba de `main` que la llama. | pendiente |
 | N9.81-C-T-A6 | Usar `Navegador` (o un envoltorio común) también para ListenBrainz y Deezer-fama: robots.txt, bloqueo→parar, X-RateLimit-Reset-In. | scraper/artistas.py, scraper/http.py, tests/test_http.py | Prueba con 429/403 simulados que marca la fase. | pendiente |
 | N9.81-C-T-A7 | Que un bloqueo deje la fase en estado «aviso/fallida» en `estado_pipeline.json` y en `docs/estado.md`. | scraper/artistas.py, scraper/pipeline.py, scraper/estado.py, tests/test_web_y_fases.py | Prueba con `Bloqueado`. | pendiente |
-| N9.81-D-D.2.1 | Revistas: copiar_ext debe parar ante bloqueo (403/429/503 detiene ese host), respetar robots.txt (pasar por scraper/http.py) y no apuntar fallos de red como «sin». | scraper/portadas.py, scraper/http.py, tests/test_http.py, tests/test_servicios.py | Prueba con servidor falso que devuelve 403 y comprueba que no se piden más portadas de ese host; un fallo de red no escribe en portadas_ext_sin.json. | pendiente |
+| N9.81-D-D.2.1 | Revistas: copiar_ext debe parar ante bloqueo (403/429/503 detiene ese host), respetar robots.txt (pasar por scraper/http.py) y no apuntar fallos de red como «sin». | scraper/portadas.py, scraper/http.py, tests/test_http.py, tests/test_servicios.py | Prueba con servidor falso que devuelve 403 y comprueba que no se piden más portadas de ese host; un fallo de red no escribe en portadas_ext_sin.json. | en_curso |
 | N9.81-D-D.3.1 | Publicar sin repetir la recogida: publicar.yml ejecuta scraper.web completo tras superponer, en lugar de --previa. | .github/workflows/publicar.yml, scraper/web.py, tests/test_workflow.py | Comparar el sitio generado con el de datos (md5) y la comprobación web_publicada; tests/test_workflow.py comprueba que publicar.yml llama a scraper.web sin --previa. | en_curso |
 | N9.81-D-D.5.2 | El paso de validación no puede dar verde si no subió: pull --rebase --autostash y exit 1 si fallan los intentos. | .github/workflows/semanal.yml, tests/test_workflow.py | Prueba de workflow que exige `--autostash` y `exit 1` si subido != 1. | en_curso |
 | N9.81-D-D.7.1-1 | Arreglar el guardado de la caché: un único .tar.zst de data/cache/http y data/cache/lecturas; comprobar «Cache saved». | .github/workflows/semanal.yml, scraper/pipeline.py, tests/test_workflow.py | Paso «Comprobar que la caché se guardó» y que la ejecución siguiente restaura lo anterior. | en_curso |
 | N9.81-D-D.7.1-3 | Parada a los 320 min con guardado: SIGTERM en el pipeline y subida de lo hecho de la fase en curso, resultado «parcial». | scraper/pipeline.py, scraper/punto_control.py, .github/workflows/semanal.yml, tests/test_persistencia.py | tests/test_persistencia.py cubre SIGTERM → estado parcial, código 75. | en_curso |
 | N9.81-D-D.7.1-4 | Validación y guardado sin árbol sucio, y que el paso falle si no se sube. | .github/workflows/semanal.yml | Misma que D.5.2. | en_curso |
 | N9.81-D-D.7.3-1 | publicar.yml: regenerar la web con scraper.web (igual que D.3.1). | .github/workflows/publicar.yml | Igual que D.3.1. | en_curso |
-| N9.81-A5 | Reloj fiable: cron cada 6 h con comprobación barata ('nada que hacer' en < 1 min) y autorrelanzado (gh workflow run) cuando una ejecución acaba en parcial. | .github/workflows/semanal.yml, scraper/pipeline.py, tests/test_workflow.py, data/config.yaml | Medir en 2 semanas: retraso máximo entre 'hay algo pendiente' y la reanudación (hoy 11-17 h) < 1 h. | pendiente |
+| N9.81-A5 | Reloj fiable: cron cada 6 h con comprobación barata ('nada que hacer' en < 1 min) y autorrelanzado (gh workflow run) cuando una ejecución acaba en parcial. | .github/workflows/semanal.yml, scraper/pipeline.py, tests/test_workflow.py, data/config.yaml | Medir en 2 semanas: retraso máximo entre 'hay algo pendiente' y la reanudación (hoy 11-17 h) < 1 h. | en_curso |
 | N9.81-A8 | Una sola capa HTTP: artistas.py, portadas.py, universo.py y verificacion.py pasan por Navegador (robots, bloqueo, candado, métricas); 5xx con retroceso exponencial y aleatoriedad en todos. | scraper/artistas.py, scraper/portadas.py, scraper/universo.py, scraper/verificacion.py, scraper/http.py, tests/test_http.py, tests/test_listenbrainz_reintentos.py | grep urlopen scraper/*.py vacío (prueba); pruebas de 429/503 también en los módulos migrados. | pendiente |
-| N9.81-A7 | Métricas de carga: contador por servicio de llamadas reales, aciertos de caché y errores en Navegador y en los caminos que lo saltan; data/metricas_carga.json con histórico por ejecución y tabla en el resumen; validar avisa si cae el % de caché o sube el nº de llamadas. | scraper/http.py, scraper/enriquecer.py, scraper/musicbrainz.py, scraper/pipeline.py, scraper/validar.py, .github/workflows/semanal.yml, data/config.yaml | Prueba: la suma de llamadas por servicio coincide con el contador global; aviso con datos de ejemplo. | pendiente |
+| N9.81-A7 | Métricas de carga: contador por servicio de llamadas reales, aciertos de caché y errores en Navegador y en los caminos que lo saltan; data/metricas_carga.json con histórico por ejecución y tabla en el resumen; validar avisa si cae el % de caché o sube el nº de llamadas. | scraper/http.py, scraper/enriquecer.py, scraper/musicbrainz.py, scraper/pipeline.py, scraper/validar.py, .github/workflows/semanal.yml, data/config.yaml | Prueba: la suma de llamadas por servicio coincide con el contador global; aviso con datos de ejemplo. | en_curso |
 | N9.81-A10 | Escalonar los reintentos de 'no encontrado': a dias_reintento_musicbrainz se suma una dispersión fija por clave (0..dispersion días). Estado: implementado (util.dias_escalonados, dispersion_reintento_musicbrainz: 10). | scraper/util.py, scraper/musicbrainz.py, scraper/recoger.py, data/config.yaml, tests/test_escalonado_y_contadores.py | Prueba: la distribución de caducidades de 1.000 claves no concentra más del 20 % en un día. | en_curso |
 | N9.81-A12 | candidatos.json en trozos (JSONL.gz por mes) y comprobación tamano_ficheros en validar (aviso 70 % de 50 MiB, fallo 95 %). Estado: la comprobación está hecha; falta partir candidatos.json. | scraper/recoger.py, scraper/validar.py, data/config.yaml, scraper/web.py, tests/test_persistencia.py, tests/test_fichas_trozos.py | Prueba de validar; en datos: ningún fichero > 40 MiB. | pendiente |
 | N9.81-A16 | Avisos que se ven: aviso.yml y el resumen distinguen 'parcial', 'caché no guardada' y 'fuente que pasa a bloqueada'; el aviso incluye el motivo. Estado: parcial y pasos fallidos hechos; falta 'fuente que pasa a bloqueada'. | .github/workflows/aviso.yml, .github/workflows/semanal.yml, scraper/pipeline.py, tests/test_workflow.py | Simulacro con un registro de ejemplo (prueba del texto del aviso). | en_curso |
 | N9.81-A17 | Pruebas de fallo: TERM a mitad de fase, red caída (con cortacircuitos), dos escritores en datos, y análisis estático de workflows (actionlint) en Pruebas; no lanzar la validación de 6-8 min con if: always() tras un fallo temprano. Estado: TERM, dos escritores y glob de setup-python hechos; falta red caída y actionlint. | .github/workflows/pruebas.yml, .github/workflows/semanal.yml, tests/test_persistencia.py, tests/test_workflow.py, tests/test_http.py | Pruebas falla si se reintroduce un glob sin cache-dependency-path. | en_curso |
 | N9.81-A19 | Regenerar la web sin esperar a la carga: publicar.yml ejecuta scraper.web completo (6-15 s) en vez de solo --previa. Estado: hecho. | .github/workflows/publicar.yml, .github/workflows/pruebas.yml, tests/test_workflow.py | Un cambio en el generador llega a Pages en < 10 min con una carga en curso. | en_curso |
-| N9.81-E1 | Caché condicional en Navegador: guardar etag/last_modified en el registro HTTP (con la fecha interna de A2), reenviar If-None-Match/If-Modified-Since cuando caduca la caché, tratar 304 como renovación; contadores '304' en las métricas (A7). | scraper/http.py, tests/test_http.py, tests/test_persistencia.py | Prueba con servidor local que devuelve 304; en la siguiente completa, % de 304 en las fuentes con ETag. | pendiente |
-| N9.81-E5 | Retroceso exponencial con aleatoriedad en http.py para 5xx y errores de red (hoy solo 503 de MusicBrainz y 429), sin dependencia nueva. | scraper/http.py, data/config.yaml, tests/test_http.py, tests/test_persistencia.py | Pruebas con 500/502/503 simulados. | pendiente |
+| N9.81-E1 | Caché condicional en Navegador: guardar etag/last_modified en el registro HTTP (con la fecha interna de A2), reenviar If-None-Match/If-Modified-Since cuando caduca la caché, tratar 304 como renovación; contadores '304' en las métricas (A7). | scraper/http.py, tests/test_http.py, tests/test_persistencia.py | Prueba con servidor local que devuelve 304; en la siguiente completa, % de 304 en las fuentes con ETag. | en_curso |
+| N9.81-E5 | Retroceso exponencial con aleatoriedad en http.py para 5xx y errores de red (hoy solo 503 de MusicBrainz y 429), sin dependencia nueva. | scraper/http.py, data/config.yaml, tests/test_http.py, tests/test_persistencia.py | Pruebas con 500/502/503 simulados. | en_curso |
 | N9.81-E11 | Prueba 'cortar en cada punto': para cada fase, matar el proceso en 3 puntos y comprobar que la reanudación da el mismo resultado. | tests/test_persistencia.py, scraper/pipeline.py, scraper/punto_control.py, tests/test_extremo_a_extremo.py | Prueba parametrizada sobre datos de ejemplo. | pendiente |
 | N9.81-B-R4 | Punto de control dentro de la fase: subir musicbrainz.json y cachés pequeñas a git al parar o periódicamente y marcar como parcial (no success) si se paró dentro de una fase (B.0-5, parada de 320 min). | scraper/pipeline.py, scraper/punto_control.py, data/config.yaml, tests/test_persistencia.py | Prueba de pipeline con SIGTERM simulado: la siguiente ejecución continúa en la misma fase (test_sigterm_a_mitad_de_fase_vacia_las_caches_y_sale_con_75, test_parada_por_tiempo_deja_estado_parcial...). | en_curso |
 | N9.81-B-R5 | Identificación local con el volcado de release-group de MusicBrainz y API solo para lo que falte y para completar (2-4 h de espera por oleada pasan a minutos). | scraper/volcado_mb.py, scraper/musicbrainz.py, scraper/recoger.py, .github/workflows/volcados.yml, data/config.yaml, tests/test_volcado_mb.py | Medir en Actions: pares resueltos en local frente a API y exactitud >= 98 % contra los 15.231 ya encontrados y sobre 500 candidatos. | pendiente |
@@ -1802,7 +1802,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.81-D-D.1.1 | Informe no crítico: que un fallo de informe no pare la tubería (se anota «fallida · no crítica») y la web se siga generando. | scraper/pipeline.py, tests/test_web_y_fases.py, data/config.yaml | Prueba que fuerza el fallo de informe y comprueba que la fase web se ejecuta y el estado queda «fallida · no crítica». | pendiente |
 | N9.81-D-D.1.2 | Protección «cero datos»: informe, portadas, web y referencias salen con error claro si discos.json no existe o tiene 0 discos (y web si cae más de un 30 % respecto al historial). | scraper/informe.py, scraper/portadas.py, scraper/web.py, scraper/referencias.py, scraper/util.py, tests/test_web_y_fases.py, data/config.yaml | Prueba con discos.json ausente, vacío y con caída >30 %: cada fase sale con código distinto de 0 y mensaje claro. | pendiente |
 | N9.81-D-D.1.3 | Escritura atómica (.tmp + os.replace) de los ficheros de salida de informe, web, referencias, validar y auditoria con la función común http.guardar_json / un guardar_texto. | scraper/http.py, scraper/informe.py, scraper/web.py, scraper/referencias.py, scraper/validar.py, scraper/auditoria.py, tests/test_http.py | Prueba que simula muerte a mitad de escritura y comprueba que el fichero anterior queda intacto. | pendiente |
-| N9.81-D-D.2.2 | Escritura atómica y comprobación de imagen en portadas (.tmp + os.replace, abrir con Pillow antes de guardar) y puntos de control de portadas_sin.json / portadas_ext_sin.json cada 50 portadas. | scraper/portadas.py, scraper/http.py, tests/test_http.py | Prueba de muerte a mitad: no queda JPG truncado y los «sin» se conservan hasta el último punto de control. | pendiente |
+| N9.81-D-D.2.2 | Escritura atómica y comprobación de imagen en portadas (.tmp + os.replace, abrir con Pillow antes de guardar) y puntos de control de portadas_sin.json / portadas_ext_sin.json cada 50 portadas. | scraper/portadas.py, scraper/http.py, tests/test_http.py | Prueba de muerte a mitad: no queda JPG truncado y los «sin» se conservan hasta el último punto de control. | en_curso |
 | N9.81-D-D.3.2 | Dejar de guardar en datos lo que se regenera (site/d, site/data/{anio,fichas,artistas}, rss, cal, discos.json): quitarlo de GIT_RUTAS/datos_de_la_rama y generarlo en publicar/pruebas. | scraper/pipeline.py, scraper/ramas.py, data/config.yaml, .github/workflows/publicar.yml, .github/workflows/pruebas.yml, tests/test_separacion_codigo_datos.py, tests/test_ramas.py | Medir tamaño del repositorio y tiempo de git_guardar; tests/test_separacion_codigo_datos.py y test_ramas.py actualizados. | pendiente |
 | N9.81-D-D.3.6 | Avisos en lugar de silencio: fallo si faltan artistas.json, popularidad.json, fama_artistas.json o los marcadores de index.html (salvo modo --previa). | scraper/web.py, tests/test_web_y_fases.py | Prueba con cada fichero ausente: web sale con error (excepto en --previa). | pendiente |
 | N9.81-D-D.4.1 | Referencias: exigir un mínimo de elementos y capturar errores de red (si lee < N, estado «aviso»; ConnectionError → «error» sin tumbar la fase). | scraper/referencias.py, data/config.yaml, tests/test_comparativa_referencias.py | Prueba con respuesta vacía y con red caída: la fase termina y deja estado «aviso»/«error». | pendiente |
@@ -1819,17 +1819,17 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.81-A11 | Separar recoger en leer e interpretar y poner versión de esquema en candidatos/discos. | scraper/recoger.py, scraper/lectores.py, scraper/pipeline.py, data/config.yaml, tests/test_extremo_a_extremo.py, tests/test_config_y_datos.py | Prueba: cambiar una regla y reinterpretar sin red da el mismo resultado que la completa. | pendiente |
 | N9.81-A6 | Volcado de MusicBrainz release-group como índice local para el emparejado de recoger (workflow volcados.yml, cola propia, resultado como asset de Release); la API solo para lo no resuelto. | scraper/volcado_mb.py, scraper/musicbrainz.py, scraper/recoger.py, data/config.yaml, tests/test_volcado_mb.py, .github/workflows/universo.yml | Muestra de 500 candidatos: coincidencia de MBID índice vs API >= 98 %; tiempo de recoger en una completa; llamadas a MusicBrainz por carga. | pendiente |
 | N9.81-E2 | Contratos de datos: un esquema jsonschema por fichero de salida (candidatos, discos, artistas, lecturas) con campo version_esquema; cada fase valida lo que escribe y falla en origen. Añadir a A.5 el principio 6: 'cada frontera bronce/plata/oro tiene esquema'. | tests/test_config_y_datos.py, scraper/recoger.py, scraper/enriquecer.py, scraper/clasificar.py, scraper/artistas.py, scraper/validar.py, requirements.txt, docs/arquitectura.md | Prueba: un campo mal formado detiene la fase que lo escribe; validar ya no tiene que descubrirlo; cambiar el esquema sube la versión. | pendiente |
-| N9.81-E3 | Emparejador con rapidfuzz.process.cdist en bloques (primera palabra del artista o título) para el índice local del volcado (A6) y para 'menciones emparejadas' (B.0-3); medir con los 22.268 casos reales. | scraper/util.py, scraper/volcado_mb.py, scraper/musicbrainz.py, scraper/recoger.py, requirements.txt, tests/test_util.py, tests/test_volcado_mb.py | Muestra de 500 candidatos: >= 98 % de acuerdo con la API (condición de A6) y mismas decisiones que difflib en los 22.268 casos reales (falla si > 0,5 % cambian). | pendiente |
+| N9.81-E3 | Emparejador con rapidfuzz.process.cdist en bloques (primera palabra del artista o título) para el índice local del volcado (A6) y para 'menciones emparejadas' (B.0-3); medir con los 22.268 casos reales. | scraper/util.py, scraper/volcado_mb.py, scraper/musicbrainz.py, scraper/recoger.py, requirements.txt, tests/test_util.py, tests/test_volcado_mb.py | Muestra de 500 candidatos: >= 98 % de acuerdo con la API (condición de A6) y mismas decisiones que difflib en los 22.268 casos reales (falla si > 0,5 % cambian). | en_curso |
 | N9.81-A9 | Solapar fases por servidor (cubo de fichas por host, hilos con límite por host; E4 sustituye asyncio por hilos) una vez hechos A6 y A8. Estimado 10-20 % tras el volcado; hoy sin medir. | scraper/pipeline.py, scraper/http.py, tests/test_http.py, tests/test_persistencia.py | Tiempo de la completa antes/después con las métricas de A7; test_http de ritmo sigue en verde. | pendiente |
 | N9.81-A13 | Prototipo de DuckDB como derivado para validar y analizar (no como fuente) y decisión escrita con medidas de consulta. | scraper/validar.py, requirements-dev.txt, docs/arquitectura.md | Medidas de 3 consultas de validar en JSON vs DuckDB. | pendiente |
-| N9.81-A14 | Seguridad de workflows: permisos mínimos por trabajo (quitar pages/id-token de semanal), acciones fijadas por SHA, valores de workflow_run por env en aviso.yml, y limitar Write de Claude a una ruta. Estado: aviso.yml ya pasa el evento por env. | .github/workflows/semanal.yml, .github/workflows/aviso.yml, .github/workflows/pruebas.yml, .github/workflows/publicar.yml, .github/workflows/publicar-rama.yml, .github/workflows/universo.yml, tests/test_workflow.py, .github/dependabot.yml | test_workflow.py recorre los YAML: sin ${{ github.event.* }} dentro de run:, sin permisos no usados. | pendiente |
+| N9.81-A14 | Seguridad de workflows: permisos mínimos por trabajo (quitar pages/id-token de semanal), acciones fijadas por SHA, valores de workflow_run por env en aviso.yml, y limitar Write de Claude a una ruta. Estado: aviso.yml ya pasa el evento por env. | .github/workflows/semanal.yml, .github/workflows/aviso.yml, .github/workflows/pruebas.yml, .github/workflows/publicar.yml, .github/workflows/publicar-rama.yml, .github/workflows/universo.yml, tests/test_workflow.py, .github/dependabot.yml | test_workflow.py recorre los YAML: sin ${{ github.event.* }} dentro de run:, sin permisos no usados. | en_curso |
 | N9.81-A15 | User-Agent con contacto (URL pública del repositorio, nunca un correo) para MusicBrainz y Wikimedia. Estado: hecho (data/config.yaml -> identificacion). | data/config.yaml, scraper/http.py, tests/test_persistencia.py | Prueba sobre la configuración. | en_curso |
 | N9.81-A18 | Cortacircuitos de red por servidor: tras N ConnectionError seguidos, el servidor se da por caído toda la ejecución. | scraper/http.py, scraper/pipeline.py, data/config.yaml, tests/test_http.py | Prueba con un servidor simulado que no responde: la fase termina parcial en < 2 min. | pendiente |
 | N9.81-A20 | Medir el volcado de Discogs masters (609 MB gz) como fuente de estilos para los discos sin subgénero. | scraper/enriquecer.py, scraper/volcado_mb.py, data/revision_clasificacion.csv, docs/arquitectura.md | Cobertura y precisión frente a las 479 etiquetas con subgénero y la muestra revisada (regla: debe superar 88 % / 56 %). | pendiente |
 | N9.81-A21 | Constantes a data/config.yaml (reintentos y esperas de http.py, CADUCIDAD_DIAS, reintentos de git) y prueba que busca URLs de API en el código. Estado: constantes de http.py y pipeline.py hechas; las direcciones de API de otros módulos siguen en su código. | data/config.yaml, scraper/http.py, scraper/pipeline.py, scraper/musicbrainz.py, scraper/artistas.py, scraper/enriquecer.py, tests/test_persistencia.py | La prueba de búsqueda automática pasa. | en_curso |
 | N9.81-A22 | Detectar caída de una fuente: items frente a la media de las últimas 4 lecturas, y avisar. | scraper/recoger.py, scraper/validar.py, data/estado_fuentes.json, data/config.yaml, scraper/lectores.py | Prueba con lecturas de ejemplo. | pendiente |
 | N9.81-E3b | Informe de falsos negativos de los 7.027 'no encontrado' de MusicBrainz con model2vec (segunda opinión, solo informe, nunca decide). | scraper/musicbrainz.py, scraper/validar.py, data/revision_perdidos.csv, docs/arquitectura.md | Un fichero con los pares dudosos y una revisión de 50 por Claude guardada como referencia. | pendiente |
-| N9.81-E4 | Cubo de fichas por servidor con hilos (no asyncio): sustituye la formulación de A9 por 'hilos con límite por host; fases de servidores distintos se solapan'. Anotar en A.4.2 que httpx/aiohttp se midieron y no aportan. | scraper/http.py, scraper/pipeline.py, tests/test_http.py, docs/arquitectura.md | Prueba: dos servidores simulados con ritmos distintos; el total es el del más lento y ninguno baja de su intervalo (test_http). | pendiente |
+| N9.81-E4 | Cubo de fichas por servidor con hilos (no asyncio): sustituye la formulación de A9 por 'hilos con límite por host; fases de servidores distintos se solapan'. Anotar en A.4.2 que httpx/aiohttp se midieron y no aportan. | scraper/http.py, scraper/pipeline.py, tests/test_http.py, docs/arquitectura.md | Prueba: dos servidores simulados con ritmos distintos; el total es el del más lento y ninguno baja de su intervalo (test_http). | en_curso |
 | N9.81-E6 | zstd en los ficheros de A1 y medir tamaño y tiempo frente a gzip con la caché real de 349 MB. | .github/workflows/semanal.yml, tests/test_workflow.py | Tabla de tamaños y tiempos en el resumen de la carga. | pendiente |
 | N9.81-E7 | Medir trafilatura con 20 reseñas reales (de criticas_wikipedia y de la búsqueda inversa) frente a selectores. | scraper/resenas.py, scraper/html_texto.py, scraper/busqueda_inversa.py, docs/arquitectura.md | Resultado guardado en docs/arquitectura.md; solo se adopta si recupera >= 90 % de las frases. | pendiente |
 | N9.81-E8 | Feeds de revistas con ETag (Pitchfork feed-album-reviews, Consequence) en data/fuentes.yaml; antes leer su robots.txt y términos (sin comprobar). | data/fuentes.yaml, data/fuentes_candidatas.yaml, scraper/lectores.py, scraper/http.py | Fuente nueva con activa: true solo si el rastreo de prueba da >= 1 disco nuevo y 0 bloqueos. | pendiente |
@@ -1885,9 +1885,9 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.81-D-D.7.6-1 | aviso.yml: pasar head_branch/name/conclusion por env: en vez de interpolarlos en la orden. | .github/workflows/aviso.yml, tests/test_workflow.py | actionlint/zizmor sin avisos. | en_curso |
 | N9.81-D-D.7.6-2 | aviso.yml: avisar de la diaria solo si no es una ejecución vacía. | .github/workflows/aviso.yml | Menos comentarios en #30. | pendiente |
 | N9.81-F2-01 | F2-01: Respetar `Crawl-delay` de robots.txt | scraper/http.py | prueba con un robots simulado que exige 10 s (el intervalo efectivo es 10), `python -m scraper.validar` comprueba que el intervalo medido en `estado_fuentes` ≥ crawl-delay | en_curso |
-| N9.81-F2-02 | F2-02: Quitar los topes que cortan la ventana y parar por fecha | validar.py | comprobación en `validar.py` «cada fuente RSS paginada llega a una entrada anterior al inicio de la ventana o a una página sin entradas»; resultado: la fecha mínima de cada `lecturas/*.json` ≤ 2025-01-01 | pendiente |
+| N9.81-F2-02 | F2-02: Quitar los topes que cortan la ventana y parar por fecha | validar.py | comprobación en `validar.py` «cada fuente RSS paginada llega a una entrada anterior al inicio de la ventana o a una página sin entradas»; resultado: la fecha mínima de cada `lecturas/*.json` ≤ 2025-01-01 | en_curso |
 | N9.81-F3-01 | F3-01: Apagar `folkandtumble` | data/fuentes.yaml | `python -m scraper.validar` sin esa fuente; prueba de que ninguna fuente activa responde 302 a `suspendedpage` | en_curso |
-| N9.81-F3-02 | F3-02: Estado «caída» para dominio suspendido o redirigido | http.py | prueba unitaria con respuesta simulada | pendiente |
+| N9.81-F3-02 | F3-02: Estado «caída» para dominio suspendido o redirigido | http.py | prueba unitaria con respuesta simulada | en_curso |
 | N9.81-F3-03 | F3-03: `yearendlists`: leer por RSS de categoría | data/fuentes.yaml | items de 2025 y 2026 > 0 en la lectura; test con una muestra del RSS guardada | pendiente |
 | N9.81-F3-04 | F3-04: `yearendlists`: alerta de caída de items | data/fuentes.yaml | prueba con lecturas simuladas | pendiente |
 | N9.81-F3-09 | F3-09: `folking`: leer por la API REST de WordPress | data/fuentes.yaml | items desde 2025-01 > los 36 actuales | pendiente |
@@ -1896,14 +1896,14 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.81-F3-32 | F3-32: `radar_deezer`: paginar los artistas con 50 álbumes | data/fuentes.yaml | ningún artista con exactamente 50 items | pendiente |
 | N9.81-F3-38 | F3-38: `radar_deezer`: decisión sobre el robots `Disallow: /*` | data/fuentes.yaml | test de que el host está declarado | pendiente |
 | N9.81-F1-01 | F1-01: Louder: cortar la paginación cuando la página se repite | data/fuentes.yaml | prueba con 3 páginas simuladas (la 3 repetida) y `estado_fuentes.json` con `paginas ≤ 12` para `louder` | en_curso |
-| N9.81-F1-02 | F1-02: Louder: leer la fecha de publicación de cada reseña | data/fuentes.yaml | prueba con la muestra guardada: fechas ≥ 27-jul-2026 y 0 sin fecha | pendiente |
+| N9.81-F1-02 | F1-02: Louder: leer la fecha de publicación de cada reseña | data/fuentes.yaml | prueba con la muestra guardada: fechas ≥ 27-jul-2026 y 0 sin fecha | en_curso |
 | N9.81-F1-03 | F1-03: Louder: medir la utilidad tras F1-01/F1-02 | data/fuentes.yaml | cifra guardada en la sección y comprobación `validar` de «fuente sin aporte único en 90 días» | pendiente |
 | N9.81-F1-04 | F1-04: Heavy Harmonies: robots.txt ambiguo | data/fuentes.yaml | prueba con el archivo de muestra de hoy y con una versión sin `Allow` | pendiente |
 | N9.81-F1-05 | F1-05: Heavy Harmonies: discos que solo vienen de una fuente prohibida | data/fuentes.yaml | `validar` falla si hay discos cuyo único origen está `prohibida` | pendiente |
 | N9.81-F1-06 | F1-06: `http.py`: respetar `Crawl-delay` del robots.txt | config.yaml, http.py | prueba con robots de muestra y con `peticiones.intervalos` | pendiente |
-| N9.81-F1-07 | F1-07: PopMatters: tratar 406 como bloqueo y corregir la nota del YAML | data/fuentes.yaml | prueba de `es_bloqueo(406, …)` y estado «bloqueada» en la carga | pendiente |
+| N9.81-F1-07 | F1-07: PopMatters: tratar 406 como bloqueo y corregir la nota del YAML | data/fuentes.yaml | prueba de `es_bloqueo(406, …)` y estado «bloqueada» en la carga | en_curso |
 | N9.81-F1-08 | F1-08: Glide: guardar qué recibió la Action y averiguar por qué sale vacía | data/fuentes.yaml | `estado_fuentes.detalle` de `glide` no vacío si hay 0 items | pendiente |
-| N9.81-F1-10 | F1-10: Lector `wp_rest` genérico | lectores.py | prueba con respuesta guardada y paridad con el lector RSS sobre 100 titulares | pendiente |
+| N9.81-F1-10 | F1-10: Lector `wp_rest` genérico | lectores.py | prueba con respuesta guardada y paridad con el lector RSS sobre 100 titulares | en_curso |
 | N9.81-F1-09 | F1-09: Whiskey Riff: leer por REST con fecha y filtro | data/fuentes.yaml | items con fecha < 15-mar-2026 > 0 y peticiones ≤ 60 (cálculo: 14,7 entradas/día × 711 días de ventana ≈ 10.450 entradas ⇒ ≈ 105 peticiones sin `search`; con `search=album` bastantes menos, sin medir) | pendiente |
 | N9.81-F1-11 | F1-11: `scm_resenas` por REST | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
 | N9.81-F1-12 | F1-12: `scm_noticias` por REST | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
@@ -1913,13 +1913,13 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.81-F1-16 | F1-16: `americanahighways` por REST | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
 | N9.81-F1-17 | F1-17: `metalplanet` por REST | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
 | N9.81-F1-18 | F1-18: `twangville`: `urls` → `/category/reviews/feed/` | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
-| N9.81-F1-19 | F1-19: `twangville`: añadir `Premiere` al `excluir` | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
+| N9.81-F1-19 | F1-19: `twangville`: añadir `Premiere` al `excluir` | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | en_curso |
 | N9.81-F1-20 | F1-20: `klof`: `urls` → `/category/albums/feed/` | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
 | N9.81-F1-21 | F1-21: `americanahighways`: `urls` → `/category/reviews/feed/` | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
 | N9.81-F1-22 | F1-22: `scm_resenas`: `urls` → `/category/reviews/feed/` | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
 | N9.81-F1-23 | F1-23: `getreadytorock`: leer la nota abriendo la reseña | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
 | N9.81-F1-24 | F1-24: `getreadytorock`: probar un feed filtrado | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
-| N9.81-F1-25 | F1-25: Peticiones condicionales en `http.py` | http.py | prueba con servidor simulado que da 304 y registro de «304» en `estado_fuentes` | pendiente |
+| N9.81-F1-25 | F1-25: Peticiones condicionales en `http.py` | http.py | prueba con servidor simulado que da 304 y registro de «304» en `estado_fuentes` | en_curso |
 | N9.81-F1-26 | F1-26: Angelic Warlord: saltar si no cambió | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
 | N9.81-F1-27 | F1-27: `scm_radar`: descubrir la URL del año siguiente | data/fuentes.yaml | prueba con año simulado; aviso en `validar` si falta la URL del año en curso | pendiente |
 | N9.81-F1-28 | F1-28: `scm_radar`: avisar si falta un marcador `desde`/`hasta` | data/fuentes.yaml | prueba con página sin marcador: estado «aviso». 1 paso (aplicable a `pauseandplay`, `heavyharmonies`) | pendiente |
@@ -1943,7 +1943,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.81-F1-46 | F1-46: Guardar los términos de uso de cada fuente | data/revision_terminos.csv | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
 | N9.81-F1-47 | F1-47: `robots.txt` por fuente en `estado_fuentes` | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
 | N9.81-F1-48 | F1-48: Revisión trimestral de las apagadas | data/fuentes.yaml | la comprobación falla si una apagada por robots pasa a permitir | pendiente |
-| N9.81-F2-03 | F2-03: Lector `wp` (API REST de WordPress) para las fuentes WordPress | data/fuentes.yaml | el lector `wp` y el RSS sobre las mismas fechas dan el mismo conjunto de títulos (test con respuestas guardadas) y el nº de peticiones baja un 80 % | pendiente |
+| N9.81-F2-03 | F2-03: Lector `wp` (API REST de WordPress) para las fuentes WordPress | data/fuentes.yaml | el lector `wp` y el RSS sobre las mismas fechas dan el mismo conjunto de títulos (test con respuestas guardadas) y el nº de peticiones baja un 80 % | en_curso |
 | N9.81-F2-05 | F2-05: Leer las reseñas de The Quietus | data/fuentes.yaml | lector real sobre la página guardada da ≥ 10 items con artista y título correctos, 0 en «Books»/«Live Reviews»; los items sin datos no crecen | pendiente |
 | N9.81-F2-07 | F2-07: Dying Scene: titular actual | data/fuentes.yaml | sobre las 3 páginas guardadas el patrón da 2 items y 0 falsos (los «DS Show Review»/«Book Club» no entran) | pendiente |
 | N9.81-F2-08 | F2-08: Blabbermouth: medir y decidir | fuentes.yaml | informe con las 20 muestras y la decisión en `fuentes.yaml` | pendiente |
@@ -1963,17 +1963,17 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.81-F2-30 | F2-30: Alarma de frescura | data/fuentes.yaml | la alarma salta hoy para `regen`, `dyingscene` y `silverlining` | pendiente |
 | N9.81-F3-05 | F3-05: `yearendlists`: caché permanente de listas cerradas | data/fuentes.yaml | segunda lectura sin peticiones a esas URLs | pendiente |
 | N9.81-F3-06 | F3-06: `yearendlists`: limitar años a la ventana + 1 año de contexto | data/fuentes.yaml | `listas_anuales.json` conserva los años históricos que ya tenga (no borra) | pendiente |
-| N9.81-F3-10 | F3-10: `folking` y `beatsperminute`: URL final sin `www` | data/fuentes.yaml | `estado_fuentes` sin redirecciones | pendiente |
-| N9.81-F3-11 | F3-11: Peticiones condicionales (`ETag`/`If-Modified-Since`) en `http.py` | http.py | test con servidor simulado | pendiente |
-| N9.81-F3-12 | F3-12: Cachear los 404 de años aún no publicados | data/fuentes.yaml | segunda lectura sin repetirlas | pendiente |
-| N9.81-F3-13 | F3-13: `scm_nominados`: `desde: 2025` | data/fuentes.yaml | 0 404 en `detalle` | pendiente |
-| N9.81-F3-14 | F3-14: `holler_mejores`: `desde: 2025` | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | pendiente |
+| N9.81-F3-10 | F3-10: `folking` y `beatsperminute`: URL final sin `www` | data/fuentes.yaml | `estado_fuentes` sin redirecciones | en_curso |
+| N9.81-F3-11 | F3-11: Peticiones condicionales (`ETag`/`If-Modified-Since`) en `http.py` | http.py | test con servidor simulado | en_curso |
+| N9.81-F3-12 | F3-12: Cachear los 404 de años aún no publicados | data/fuentes.yaml | segunda lectura sin repetirlas | en_curso |
+| N9.81-F3-13 | F3-13: `scm_nominados`: `desde: 2025` | data/fuentes.yaml | 0 404 en `detalle` | en_curso |
+| N9.81-F3-14 | F3-14: `holler_mejores`: `desde: 2025` | data/fuentes.yaml | Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada | en_curso |
 | N9.81-F3-15 | F3-15: `scm_esenciales`: revisar el año 2020 (94 items) y no pedir 2026 antes del 1-dic | data/fuentes.yaml | máximo 25 items por año en `validar` o se justifica | pendiente |
 | N9.81-F3-18 | F3-18: `bpm_mejores`: recuperar los 2 que faltan | data/fuentes.yaml | 50 items | pendiente |
 | N9.81-F3-19 | F3-19: Validar el tamaño esperado de cada lista | fuentes.yaml | `validar` | pendiente |
 | N9.81-F3-20 | F3-20: Descubrir la URL anual por sitemap | data/fuentes.yaml | encuentra la entrada de 2025 sin URL escrita | pendiente |
 | N9.81-F3-21 | F3-21: `scm_esenciales`, `scm_nominados`, `holler_mejores` y demás con plantilla de año: no pedir el año en curso antes de su mes de publicación | data/fuentes.yaml | sin 404 del año en curso | pendiente |
-| N9.81-F3-22 | F3-22: `paste_mejores`: apagar y sonda mensual | data/fuentes.yaml | `validar` sin «bloqueada» permanente | pendiente |
+| N9.81-F3-22 | F3-22: `paste_mejores`: apagar y sonda mensual | data/fuentes.yaml | `validar` sin «bloqueada» permanente | en_curso |
 | N9.81-F3-25 | F3-25: `ucr_lanzamientos`: pedir `{año+1}` desde el 1-nov | data/fuentes.yaml | aparecen items de enero del año siguiente cuando exista la página | pendiente |
 | N9.81-F3-26 | F3-26: `ucr_lanzamientos`: no depender de la frase `texto.desde` | data/fuentes.yaml | prueba con la página sin la frase | pendiente |
 | N9.81-F3-33 | F3-33: `radar_deezer`: paralelizar y bajar el intervalo a lo permitido | data/fuentes.yaml | tiempo medido de la lectura, 0 respuestas 429 | pendiente |
@@ -1985,7 +1985,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.81-F3-41 | F3-41: `radar_musicbrainz`: etiquetas de disco para todos los géneros | data/fuentes.yaml | discos nuevos medidos en una semana | pendiente |
 | N9.81-F3-46 | F3-46: Cifras de `docs/arquitectura.md` §8 sin respaldo | data/fuentes.yaml | un fichero por carga | pendiente |
 | N9.81-F3-47 | F3-47: Listas anuales: no releer cada día | data/fuentes.yaml | segunda ejecución del día no pide esas páginas | pendiente |
-| N9.81-F2-04 | F2-04: Peticiones condicionales (`ETag` / `If-Modified-Since`) en `http.py` | http.py | prueba con servidor simulado que responde 304; contador de «304» en `estado_pipeline.json` | pendiente |
+| N9.81-F2-04 | F2-04: Peticiones condicionales (`ETag` / `If-Modified-Since`) en `http.py` | http.py | prueba con servidor simulado que responde 304; contador de «304» en `estado_pipeline.json` | en_curso |
 | N9.81-F2-06 | F2-06: «Album of the Week» de The Quietus | data/fuentes.yaml | test con 3 titulares reales guardados | pendiente |
 | N9.81-F2-09 | F2-09: Silver Lining: titulares sin comillas | data/fuentes.yaml | sobre los 54 titulares guardados da ≥ 14 de 17 correctos y 0 falsos positivos | pendiente |
 | N9.81-F2-10 | F2-10: Silver Lining: fecha de salida desde el titular | data/fuentes.yaml | `exactitud` de `silverlining` ≥ 0,5 en la siguiente carga | pendiente |
@@ -1999,7 +1999,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.81-F2-32 | F2-32: Psychedelic Baby: patrón «Ahead of New Album» | data/fuentes.yaml | test con 3 titulares reales (2 positivos, 1 negativo) | pendiente |
 | N9.81-F3-07 | F3-07: `yearendlists`: aprovechar el uuid de `/albums/` | data/fuentes.yaml | porcentaje de aciertos medido y guardado en un test | pendiente |
 | N9.81-F3-08 | F3-08: `yearendlists`: usar la señal «número de listas» | data/fuentes.yaml | `validar` comprueba que se rellena | pendiente |
-| N9.81-F3-23 | F3-23: `hh_mejores`: quitar 2016–2018 y documentar la decisión | data/fuentes.yaml | sin «prohibida» por años que ni dan datos | pendiente |
+| N9.81-F3-23 | F3-23: `hh_mejores`: quitar 2016–2018 y documentar la decisión | data/fuentes.yaml | sin «prohibida» por años que ni dan datos | en_curso |
 | N9.81-F3-24 | F3-24: Comprobar la regla de robots con la «token» del producto | data/fuentes.yaml | informe de qué webs cambian de estado, sin cambiarlas | pendiente |
 | N9.81-F3-27 | F3-27: `escape`: revisar el patrón y usar `If-Modified-Since` | data/fuentes.yaml | items recuperables medidos (1 de ~36 «COMING» hoy) | pendiente |
 | N9.81-F3-28 | F3-28: `burningminds_aor`: medir la página y buscar histórico/RSS | data/fuentes.yaml | items por carga > 4 o justificación | pendiente |
@@ -2009,5 +2009,5 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.81-F3-37 | F3-37: `radar_deezer`: probar `/editorial/{genre}/releases` y `/chart` | data/fuentes.yaml | muestra guardada y discos nuevos medidos | pendiente |
 | N9.81-F3-42 | F3-42: Separar el origen real de la etiqueta `radar_musicbrainz` | data/fuentes.yaml | `solo` por fuente coherente con las lecturas | pendiente |
 | N9.81-F3-43 | F3-43: `radar_listenbrainz`: leer solo las semanas nuevas | data/fuentes.yaml | la segunda lectura pide 2–3 semanas, no 16 | pendiente |
-| N9.81-F3-44 | F3-44: `wikipedia`: no pedir las páginas que dan 404 cada vez | data/fuentes.yaml | 0 404 | pendiente |
+| N9.81-F3-44 | F3-44: `wikipedia`: no pedir las páginas que dan 404 cada vez | data/fuentes.yaml | 0 404 | en_curso |
 | N9.81-F3-45 | F3-45: `wikipedia`: probar la API de `wikitext` | data/fuentes.yaml | mismo número de discos | pendiente |

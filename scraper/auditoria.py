@@ -15,6 +15,8 @@ from pathlib import Path
 
 import yaml
 
+from .informe import escribir_atomico
+
 RAIZ = Path(__file__).resolve().parent.parent
 
 
@@ -30,6 +32,11 @@ def pendientes_del_plan():
     """Requisitos de pasos del plan que aún no tienen su comprobación (se hacen con el paso)."""
     pasos = yaml.safe_load((RAIZ / "data/plan_cierre.yaml").read_text(encoding="utf-8"))["pasos"]
     return {r for p in pasos for r in p.get("requisitos", [])}
+
+
+def _definidas():
+    from . import validar
+    return validar.COMPROBACIONES
 
 
 def evidencia_requisito(r, val, web):
@@ -52,7 +59,9 @@ def evidencia_requisito(r, val, web):
                 hay_nav = True; det.append(f"{c}: pasa en el navegador")
         else:
             e = (val["comprobaciones"].get(c) or {}).get("estado")
-            if e is None:
+            if e is None and c in _definidas():
+                det.append(f"{c}: comprobación nueva; saldrá en la próxima validación")
+            elif e is None:
                 nivel = "sin_prueba"; det.append(f"{c}: no existe en la última validación")
             elif e != "ok":
                 nivel = "fallo"; det.append(f"{c}: {e}")
@@ -114,8 +123,9 @@ def escribir(filas, pet):
         L.append(f"| {f['id']} | {m} | {f['pide'][:110].replace('|', '/')} | {ETIQ.get(f['nivel'], '⛔')} | {', '.join(f['requisitos'])} |")
     sin = pet.get("mensajes_sin_peticion") or []
     L += ["", f"## Mensajes que no piden nada ({len(sin)})", "", ", ".join(map(str, sin)), ""]
-    (RAIZ / "docs/auditoria-mensajes.md").write_text("\n".join(L), encoding="utf-8")
-    (RAIZ / "data/auditoria_mensajes.json").write_text(json.dumps({"cuenta": cuenta, "peticiones": filas}, ensure_ascii=False, indent=1), encoding="utf-8")
+    escribir_atomico(str(RAIZ / "docs/auditoria-mensajes.md"), "\n".join(L))
+    escribir_atomico(str(RAIZ / "data/auditoria_mensajes.json"),
+                     json.dumps({"cuenta": cuenta, "peticiones": filas}, ensure_ascii=False, indent=1))
     return cuenta
 
 

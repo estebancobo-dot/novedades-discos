@@ -80,3 +80,17 @@ def test_parse_fecha_29_febrero_sin_anio_no_rompe():
 ])
 def test_restar_meses(d, n, esperado):
     assert restar_meses(d, n) == esperado
+
+
+def test_similitud_con_rapidfuzz_y_con_difflib_decide_igual(monkeypatch):
+    """E3: rapidfuzz y el respaldo difflib dan las mismas decisiones en los umbrales que usa el código (0,85–0,9)."""
+    from scraper import util
+    pares = [("Long Way Home", "Long Way Home (Deluxe)"), ("Wildflowers", "Wildflower"), ("Nebraska", "Nebraska"),
+             ("Blue", "Red"), ("Harvest Moon", "Harvest"), ("The Wall", "Wall")]
+    con = [util.similitud(a, b) for a, b in pares]
+    monkeypatch.setattr(util, "_fuzz", None)
+    sin = [util.similitud(a, b) for a, b in pares]
+    for x, y in zip(con, sin):
+        assert abs(x - y) < 0.1
+        for umbral in (0.85, 0.86, 0.9):
+            assert (x >= umbral) == (y >= umbral)

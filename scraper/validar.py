@@ -437,6 +437,80 @@ def ejecucion_sin_parar(c):
 
 
 @comprobacion
+def portadas_respetan_bloqueo(c):
+    """Las portadas (Cover Art Archive y revistas) van despacio y paran ante 403/429/503 (D.2.1)."""
+    iv = float((c.config.get("portadas") or {}).get("intervalo", 0))
+    codigo = open(ruta("scraper/portadas.py"), encoding="utf-8").read()
+    para = codigo.count("(403, 429, 503)") >= 2 and "parados" in codigo
+    ok = iv >= 1.0 and para
+    return R("ok" if ok else "fallo", {"intervalo": iv, "para_ante_bloqueo": para},
+             "portadas.intervalo ≥ 1 s y las dos copias paran ante 403/429/503")
+
+
+@comprobacion
+def fuente_con_aporte_unico(c):
+    """Una fuente activa que en los últimos N días no aporta ningún disco que no tenga otra fuente es candidata a apagarse (D.5)."""
+    dias = int(c.umb.get("aporte_unico_dias", 90))
+    desde = (c.hoy - dt.timedelta(days=dias)).isoformat()
+    total, unicos = Counter(), Counter()
+    for d in c.discos:
+        if d.get("fecha", "") < desde:
+            continue
+        ids = {x["id"] for x in d.get("fuentes", [])}
+        for i in ids:
+            total[i] += 1
+            if len(ids) == 1:
+                unicos[i] += 1
+    if not total:
+        return R("sin_datos")
+    activas = [i for i, f in c.fuentes.items() if f.get("activa", True) and f.get("rol") != "lista_anual"]
+    sin = [f"{i}: {total[i]} discos, 0 únicos" for i in activas if total[i] and not unicos[i]]
+    return R("aviso" if sin else "ok", {i: [total[i], unicos[i]] for i in activas if total[i]},
+             f"fuentes sin aporte único en los últimos {dias} días (discos con fecha desde {desde})", sin)
+
+
+@comprobacion
+def intervalo_y_crawl_delay(c):
+    """El intervalo efectivo por web es ≥ el Crawl-delay conocido de su robots.txt (http.py lo lee y lo limita a `crawl_delay_maximo`)."""
+    p = c.config["peticiones"]
+    conocidos = p.get("crawl_delay_conocido") or {}
+    tope = float(p.get("crawl_delay_maximo", 30))
+    base = float(p.get("intervalo_por_defecto", 2))
+    iv = p.get("intervalos") or {}
+    mal = []
+    for host, cd in conocidos.items():
+        efectivo = max(float(iv.get(host, base)), min(float(cd), tope))
+        if efectivo < float(cd):
+            mal.append(f"{host}: intervalo efectivo {efectivo} s < Crawl-delay {cd} s (crawl_delay_maximo {tope})")
+    return R("fallo" if mal else "ok", conocidos, "intervalo efectivo ≥ Crawl-delay de robots.txt", mal)
+
+
+@comprobacion
+def lectura_llega_al_inicio_de_ventana(c):
+    """La fecha más antigua que aporta cada fuente de listados/reseñas no debe quedar por detrás del inicio de ventana
+    sin explicación: si la lectura no llega hasta ahí, faltan discos del principio."""
+    ventana = c.estado_fuentes.get("ventana") or []
+    if not ventana or not c.discos:
+        return R("sin_datos")
+    margen = int(c.config.get("recogida", {}).get("margen_dias_ventana", 45))
+    limite = (dt.date.fromisoformat(ventana[0]) + dt.timedelta(days=margen)).isoformat()
+    minimas = {}
+    for d in c.discos:
+        for x in d.get("fuentes", []):
+            f = x.get("fecha")
+            if f and (x["id"] not in minimas or f < minimas[x["id"]]):
+                minimas[x["id"]] = f
+    cortas = []
+    for i, fe in c.fuentes.items():
+        if not fe.get("activa", True) or fe.get("rol") not in ("listado", "resena") or fe.get("lector") == "sonda":
+            continue
+        m = minimas.get(i)
+        if m and m > limite:
+            cortas.append(f"{i}: su fecha más antigua es {m}, inicio de ventana {ventana[0]}")
+    return R("aviso" if cortas else "ok", len(cortas), f"fuentes cuya lectura no llega a {limite}", cortas)
+
+
+@comprobacion
 def robots_activo(c):
     return R("ok" if c.config["peticiones"].get("respetar_robots_txt", True) else "fallo")
 

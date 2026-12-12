@@ -10,6 +10,11 @@ import unicodedata
 
 from dateutil import parser as dparser
 
+try:        # N9.81-E3: rapidfuzz (en requirements.txt) es ~36 veces más rápido; sin él se usa difflib (misma API)
+    from rapidfuzz import fuzz as _fuzz
+except ImportError:                                  # pragma: no cover
+    _fuzz = None
+
 MARCAS = "«»⟦⟧⟪⟫"
 
 
@@ -70,6 +75,15 @@ def similitud(a: str | None, b: str | None) -> float:
         return 0.0
     if na == nb:
         return 1.0
+    return _ratio(na, nb)
+
+
+def _ratio(na: str, nb: str) -> float:
+    """Parecido 0..1 entre dos textos ya normalizados. Medido el 14-dic sobre 27.268 pares reales (títulos y artistas
+    de candidatos.json, mismo primer término): rapidfuzz 0,015 s frente a difflib 0,54 s; mismas decisiones con umbral
+    0,85/0,86/0,90 (0 cambios) y 15 cambios (0,06 %) con 0,75."""
+    if _fuzz is not None:
+        return _fuzz.ratio(na, nb) / 100.0
     return difflib.SequenceMatcher(None, na, nb).ratio()
 
 

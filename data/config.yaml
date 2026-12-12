@@ -30,6 +30,8 @@ identificacion:
 
 peticiones:
   intervalo_por_defecto: 2.0     # segundos entre peticiones a una misma web
+  crawl_delay_conocido:         # Crawl-delay medido en robots.txt (lo comprueba validar: intervalo_y_crawl_delay)
+    www.whiskeyriff.com: 10
   crawl_delay_maximo: 30        # tope en segundos al Crawl-delay que pide robots.txt (se respeta siempre hasta este tope)
   intervalos:                    # excepciones por web
     musicbrainz.org: 1.1
@@ -67,6 +69,16 @@ peticiones:
   espera_503_seg: 3              # idem tras un 503 de MusicBrainz
   espera_429_seg: 20             # idem tras un 429 sin Retry-After
   retry_after_max_seg: 120       # tope de la espera que pida una web con Retry-After
+  # N9.81-E5: retroceso exponencial (espera × 2^(intento-1)) con un añadido aleatorio, para 5xx y fallos de red
+  reintentos_5xx: 2              # 500/502/503/504 de cualquier web (MusicBrainz usa reintentos_503)
+  espera_max_seg: 120            # tope de una espera con retroceso
+  retroceso_aleatorio: 0.25      # hasta un 25 % más de espera al azar (evita que todos los hilos reintenten a la vez)
+  # N9.81-F3-12/F3-44: los 404 (p. ej. la lista de un año aún sin publicar) se recuerdan este tiempo
+  cache_404_horas: 20
+  # N9.81-F3-02: dominio suspendido o redirigido a otro dominio = fuente caída (error), nunca datos
+  caida_patrones_url: ["suspendedpage.cgi", "/cgi-sys/"]
+  caida_redireccion_otro_dominio: true
+  redireccion_otro_dominio_permitida: [coverartarchive.org, archive.org]
   # MusicBrainz tarda ~3-4 s en responder. Con 4 consultas en paralelo se aprovecha esa
   # espera sin pasar nunca del intervalo de arriba (1 petición cada 1,1 s).
   hilos_musicbrainz: 4
@@ -77,7 +89,7 @@ peticiones:
 # Señales de verificación anti-bots o bloqueo. Si aparecen, se deja la web
 # y se apunta en el informe. Nunca se intentan saltar.
 bloqueo:
-  estados: [401, 403, 429]
+  estados: [401, 403, 406, 429]       # 406: PopMatters «Not Acceptable» ante clientes automáticos (F1-07): se deja la web
   textos:
     - "<title>Just a moment..."
     - "<title>Client Challenge"
@@ -259,6 +271,10 @@ artistas:
   tipos_discografia: [Album, EP]      # el usuario no quiere singles (13-dic, mensaje 246); tipo principal en MusicBrainz; directos y recopilatorios van marcados aparte
   refrescar_discografia_dias: 60
   max_consultas: 4000                 # por ejecución; la siguiente sigue por donde se quedó
+  wd_max_por_ejecucion: 1000          # T-A1: fichas recargadas solo por faltar wd_visto (las de más discos primero)
+  reparto_caducidad_dias: 14          # T-A4: desplazamiento estable por artista para no caducar todo a la vez
+  reintento_fallo_dias: 30            # T-A3: una ficha que falló no se repite antes
+  max_paginas_discografia: 5          # T-A8: páginas de 100 release-groups por artista
   popularidad: {activo: true, lote: 100, pausa: 1.5, url: "https://api.listenbrainz.org/1/popularity/release-group"}
   # Fama del artista (4-dic): oyentes en ListenBrainz y seguidores en Deezer (gratis, sin clave). La web ordena
   # cada semana por fama (web.fama) para que los discos conocidos salgan primero.
@@ -267,7 +283,10 @@ artistas:
               url: "https://labs.api.listenbrainz.org/similar-artists/json",
               algoritmo: "session_based_days_9000_session_300_contribution_5_threshold_15_limit_50_skip_30"}
   fama: {activo: true, lote: 100, pausa: 1.5, url_listenbrainz: "https://api.listenbrainz.org/1/popularity/artist",
-         refrescar_dias: 90, max_consultas_deezer: 4000}
+         refrescar_dias: 90, refrescar_lb_dias: 14, max_consultas_deezer: 4000}
+
+# T-M3 (scraper/mapear.py): una respuesta negativa de Wikidata se reintenta pasado este tiempo, con tope por ejecución
+mapear: {reintento_ninguno_wikidata_dias: 180, reintento_ninguno_maximo: 200}
 
 # N9.84 (A1, A3, A4, A21): qué va a git, puntos de control y reanudación del orquestador (scraper/pipeline.py)
 persistencia:
@@ -338,6 +357,7 @@ validacion:
       url: "https://www.metacritic.com/browse/music/all/all/current-year/new/"
       pagina: "?page={n}"
       paginas: 3
+      minimo_items: 50          # menos = el formato de la página cambió (no se da por «sin perdidos»)
       enlace: '/music/(?P<titulo>[^/"?#]+)/(?P<artista>[^/"?#]+)/'
   perdidos_max_pct: 10            # de los discos de nuestros géneros que tiene la referencia
   origen_min_pct: 80              # J4: discos (con artista en MusicBrainz) con el país del artista

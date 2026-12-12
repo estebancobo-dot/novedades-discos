@@ -13,6 +13,8 @@ import os
 import re
 from collections import Counter
 
+import requests
+
 from .clasificar import Taxonomia, cargar_mapeo
 from .config import RAIZ, cargar_config, cargar_yaml, ruta
 from .http import Bloqueado, Navegador, Prohibido, guardar_json
@@ -46,6 +48,8 @@ def leer_referencia(nav: Navegador, ref: dict) -> tuple[list[dict], str]:
         url = ref["url"] + (ref.get("pagina", "").format(n=n) if n > 1 else "")
         try:
             r = nav.get(url)
+        except requests.RequestException as e:
+            return items, f"error de red en la página {n}: {type(e).__name__}"
         except Bloqueado as e:
             return items, f"bloqueada: {e}"
         except Prohibido as e:
@@ -58,7 +62,13 @@ def leer_referencia(nav: Navegador, ref: dict) -> tuple[list[dict], str]:
                 vistos.add(k)
                 items.append({"artista": m.group("artista").replace("-", " "), "titulo": m.group("titulo").replace("-", " "),
                               "clave": list(k), "url": url})
+    minimo = int(ref.get("minimo_items", 0))
+    if len(items) < minimo:
+        return items, f"aviso: solo {len(items)} discos (mínimo {minimo}); ¿cambió el formato de la página?"
     return items, "ok"
+
+
+from .informe import exigir_discos
 
 
 def main() -> int:
@@ -80,6 +90,7 @@ def main() -> int:
         return bool(top) and (nuestra(top[0]) or sum(map(nuestra, top)) * 2 >= len(top))
 
     discos = json.load(open(ruta(config["rutas"]["discos"]), encoding="utf-8"))
+    exigir_discos(discos, "referencias")
     descartados = json.load(open(ruta(config["rutas"]["descartados"]), encoding="utf-8"))
     en_web = {(clave(d["artista"]), clave(d["titulo"])): d["id"] for d in discos}
     descarte = {(clave(d["artista"]), clave(d["titulo"])): d["motivo"] for d in descartados}
