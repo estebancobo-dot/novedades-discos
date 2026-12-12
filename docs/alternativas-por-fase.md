@@ -84,6 +84,22 @@ uno de los subgéneros de la taxonomía; 479 etiquetas con subgénero válido, c
 
 **Decisión: no se adopta.** Con cualquier umbral la precisión es muy inferior a la de la regla de palabras.
 
+### Audio: Essentia + Discogs-EffNet (N0.23 b)
+Modelo «Genre Discogs400» (400 estilos de Discogs) sobre 30 s de la segunda canción de cada disco (previa de Deezer), con 99 discos de la
+muestra de referencia con Deezer; los estilos se pasan a nuestros subgéneros con los alias de la taxonomía:
+
+| Medida | Resultado |
+|---|---|
+| Algún estilo del top-5 coincide con un subgénero esperado | 62 de 99 (63 %) |
+| Solo el estilo principal | responde 87 % · acierta 35 % |
+| Estilo principal con seguridad ≥ 0,3 | responde 41 % · acierta 56 % |
+| Estilo principal con seguridad ≥ 0,4 | responde 29 % · acierta 59 % |
+| *Regla de palabras (en uso)* | *56 % · 88 %* |
+
+Coste: 1,5 s por disco y ≈ 600 MB de instalación (TensorFlow). **Decisión: no se adopta.** Licencia de los modelos CC BY-NC-SA 4.0
+(solo uso no comercial). Reconocidos con una mezcla de familias (Kreator → heavy/death metal, no thrash; Ruthie Foster → pop rock), no
+mejora a las etiquetas.
+
 ### Títulos parecidos para detectar duplicados (N0.21, rapidfuzz)
 En los 12.840 discos, pares del mismo artista con títulos casi iguales (≥ 88): 153; casi todos son «Vol. 3» frente a «Vol. 4» (volúmenes
 distintos). Exigiendo además los mismos números o cifras romanas quedan 20 pares; unos 15 eran el mismo disco (erratas como
