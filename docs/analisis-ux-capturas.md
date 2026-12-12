@@ -105,3 +105,9 @@ Hasta que no esté marcada «revisada» la captura, no cuenta en `tests/test_ana
 | rym/lote2_14 | Géneros → «Uncategorized» | Subgéneros sueltos sin familia (Ambient Pop, ASMR, Audio Documentary) en tarjetas sin portada, texto algo más pequeño; botón «Show 1 subgenre» | No aplica: nuestra taxonomía es cerrada |
 | rym/lote2_15 | Géneros (sigue) | Rock (278), Scenes & Movements (320, sin descripción), Singer-Songwriter (19) | Ídem |
 | rym/lote2_16 | Géneros → «Uncategorized» (sigue) | Beatboxing, Bugle Call, Children's Music; tarjetas de altura variable con mucho hueco bajo el texto | Ídem |
+| rym/lote2_17 | Géneros → «Uncategorized» | Comedy (12), Concert Band, Dark Cabaret, Darkwave (3): tarjetas sin portada, botón solo si hay subgéneros | Ídem lote2_14 |
+| rym/lote2_18 | Géneros (con panel flotante del sistema) | Field Recording (8), Gospel (9), Hanmai; sobre la pantalla aparece una barra flotante de Android (grabación/notificaciones) que tapa el borde derecho: no es de RYM | Sin información de la web (captura estropeada por la barra del sistema) |
+| rym/lote2_19 | Géneros (sigue) | Hauntology, Hymn (6), Jingles | Ídem lote2_14 |
+| rym/lote2_20 | Géneros (sigue) | Krautrock (1), Mantra (2), March (4) | Ídem |
+| rym/lote3_01 | Géneros (repetida) | Idéntica a lote2_15 (Rock, Scenes & Movements, Singer-Songwriter) | — |
+| rym/lote3_02 | Géneros (repetida) | Idéntica a lote2_14 (Spoken Word, Uncategorized) | — |
