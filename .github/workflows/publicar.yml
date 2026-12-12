@@ -45,7 +45,7 @@ jobs:
           python -m scraper.ramas superponer
           python -m scraper.web --previa      # 8-dic: la previa de index.html puede venir de otra fase de la carga que los datos; se regenera con ellos (1 s)
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
       # GitHub a veces tarda en listar el paquete recién subido y la publicación falla con "No artifacts
