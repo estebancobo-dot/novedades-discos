@@ -3166,3 +3166,39 @@ Los identificadores son provisionales (`N9.81-F3-nn`). Prioridad: P0 = pérdida 
 
 <!-- fin F.3 -->
 
+
+## N9.81-G Capas y lotes de implementación (13-dic-2026)
+
+Las tareas se mantienen **sueltas** en `data/tareas.yaml` (cada una con `capa`, `fase`, `prioridad`, `valida`); se **implementan por lotes**: lo que toca el mismo código o la misma carga va en un solo commit y un solo workflow. Capas: *transversal* (transporte, persistencia, orquestación, configuración, CI), *fase* (lógica de negocio de cada fase), *salida* (informe/web), *calidad* (validación y auditoría). Tabla de tareas abiertas `N9.81-*` por capa y fase (generada con los datos de `tareas.yaml`; las 127 de fuentes F1–F3 cuentan como capa *fase* de `recoger`):
+
+| Fase | transversal | fase | salida | calidad | Total |
+|---|---|---|---|---|---|
+| todas | 47 | 0 | 0 | 0 | 47 |
+| recoger | 0 | 150 | 0 | 0 | 150 |
+| enriquecer | 0 | 8 | 0 | 0 | 8 |
+| criticas | 0 | 5 | 0 | 0 | 5 |
+| busqueda_inversa | 0 | 6 | 0 | 0 | 6 |
+| clasificar | 0 | 8 | 0 | 0 | 8 |
+| mapear | 0 | 6 | 0 | 0 | 6 |
+| artistas | 0 | 12 | 0 | 0 | 12 |
+| informe | 0 | 0 | 4 | 0 | 4 |
+| portadas | 0 | 0 | 5 | 0 | 5 |
+| web | 0 | 0 | 5 | 0 | 5 |
+| referencias | 0 | 0 | 4 | 0 | 4 |
+| validar | 0 | 0 | 0 | 3 | 3 |
+| auditoria | 0 | 0 | 0 | 3 | 3 |
+| **Total** | 47 | 195 | 18 | 6 | 266 |
+
+Lotes (en este orden; dentro de cada lote, el orden de `tareas.yaml`; un lote se cierra con Pruebas en verde y, si toca datos, **una sola carga** avisada al usuario):
+
+- **L1 · Transversal P0 (orquestación, persistencia, transporte, robots)** (10): A1, A2, A3, A4, D-D.3.1, D-D.5.2, D-D.7.1-1, D-D.7.1-3, D-D.7.1-4, D-D.7.3-1
+- **L2 · Transversal P1–P2 (CI, métricas, configuración, caché)** (37): A5, A7, A16, A17, A19, E1, E5, E11, D-D.3.2, D-D.5.1, D-D.5.4, D-D.7.1-2, D-D.7.1-5, D-D.7.1-8, D-D.7.5-1, D-D.7.5-2, A9, A14, A15, A18, A21, E4, E6, E9, E13, D-D.5.3, D-D.7.1-6, D-D.7.1-7, D-D.7.2-1, D-D.7.2-2, D-D.7.3-2, D-D.7.3-3, D-D.7.4-1, D-D.7.4-2, D-D.7.5-3, D-D.7.6-1, D-D.7.6-2
+- **L · Fase recoger** (150): B-R1, B-R2, B-R3, A10, A12, B-R4, B-R5, B-R6, B-R8, B-R10, A11, A6, E2, E3, A22, E3b, E8, E10, E12, B-R7, B-R9, B-R11, B-R12, F2-01, F2-02, F3-01, F3-02, F3-03, F3-04, F3-09, F3-16, F3-17, F3-32, F3-38, F1-01, F1-02, F1-03, F1-04, F1-05, F1-06, F1-07, F1-08, F1-10, F1-09, F1-11, F1-12, F1-13, F1-14, F1-15, F1-16, F1-17, F1-18, F1-19, F1-20, F1-21, F1-22, F1-23, F1-24, F1-25, F1-26, F1-27, F1-28, F1-29, F1-30, F1-31, F1-32, F1-33, F1-34, F1-35, F1-36, F1-37, F1-38, F1-39, F1-40, F1-41, F1-42, F1-43, F1-44, F1-45, F1-46, F1-47, F1-48, F2-03, F2-05, F2-07, F2-08, F2-11, F2-12, F2-13, F2-14, F2-16, F2-17, F2-20, F2-21, F2-22, F2-24, F2-26, F2-28, F2-29, F2-30, F3-05, F3-06, F3-10, F3-11, F3-12, F3-13, F3-14, F3-15, F3-18, F3-19, F3-20, F3-21, F3-22, F3-25, F3-26, F3-33, F3-34, F3-35, F3-36, F3-39, F3-40, F3-41, F3-46, F3-47, F2-04, F2-06, F2-09, F2-10, F2-15, F2-18, F2-19, F2-23, F2-25, F2-27, F2-31, F2-32, F3-07, F3-08, F3-23, F3-24, F3-27, F3-28, F3-29, F3-30, F3-31, F3-37, F3-42, F3-43, F3-44, F3-45
+- **L · Fase enriquecer** (8): B-E1, B-E5, A20, B-E2, B-E3, B-E4, B-E6, B-E7
+- **L · Fase criticas** (5): B-C1, B-C3, E7, B-C2, B-C4
+- **L · Fase busqueda_inversa** (6): B-I1, B-I2, B-I3, B-I4, B-I6, B-I5
+- **L · Fase clasificar** (8): C-T-C1, C-T-C3, C-T-C4, C-T-C5, C-T-D1, C-T-C2, C-T-C6, C-T-D2
+- **L · Fase mapear** (6): C-T-M1, C-T-M2, C-T-M3, C-T-M4, C-T-M5, C-T-M6
+- **L · Fase artistas** (12): C-T-A2, C-T-A6, C-T-A7, A8, C-T-A1, C-T-A3, C-T-A4, C-T-A5, C-T-A11, C-T-A8, C-T-A9, C-T-A10
+- **L · Salida (informe, portadas, web, referencias)** (18): D-D.2.1, D-D.1.1, D-D.1.2, D-D.1.3, D-D.2.2, D-D.3.6, D-D.4.1, D-D.1.4, D-D.2.3, D-D.2.4, D-D.2.5, D-D.3.3, D-D.3.4, D-D.3.5, D-D.3.7, D-D.4.2, D-D.4.3, D-D.4.4
+- **L · Calidad (validar, auditoría)** (6): D-D.5.5, D-D.6.1, D-D.6.2, A13, D-D.5.6, D-D.6.3
