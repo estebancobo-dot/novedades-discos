@@ -507,7 +507,22 @@ def lectura_llega_al_inicio_de_ventana(c):
         m = minimas.get(i)
         if m and m > limite:
             cortas.append(f"{i}: su fecha más antigua es {m}, inicio de ventana {ventana[0]}")
-    return R("aviso" if cortas else "ok", len(cortas), f"fuentes cuya lectura no llega a {limite}", cortas)
+    # F2-02: lo que dice la propia lectura (recoger guarda `fin` y `fecha_min` por fuente en estado_fuentes.json): una fuente paginada
+    # que se paró por tope de páginas o por error y cuya fecha más antigua queda por detrás de donde empezó a leerse no cubre la ventana.
+    cortas += lecturas_que_no_llegan(c.estado_fuentes.get("fuentes") or {}, c.fuentes)
+    return R("aviso" if cortas else "ok", len(cortas), f"fuentes cuya lectura no llega a {limite} (o a su inicio de lectura)", cortas)
+
+
+def lecturas_que_no_llegan(estado_fuentes: dict, fuentes: dict) -> list[str]:
+    """Fuentes cuya lectura terminó por `tope` o `error_http` sin alcanzar la fecha de inicio de lectura (F2-02)."""
+    mal = []
+    for i, e in estado_fuentes.items():
+        if (fuentes.get(i) or {}).get("activa", True) is False or e.get("estado") not in ("ok", None):
+            continue
+        fin, fmin, desde = e.get("fin"), e.get("fecha_min"), e.get("lectura_desde")
+        if fin in ("tope", "error_http") and desde and not (fmin and fmin <= desde):
+            mal.append(f"{i}: la lectura paró por «{fin}» con fecha más antigua {fmin or 'ninguna'}; debía llegar a {desde}")
+    return mal
 
 
 @comprobacion
