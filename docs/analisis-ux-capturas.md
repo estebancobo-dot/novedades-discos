@@ -99,3 +99,9 @@ Hasta que no esté marcada «revisada» la captura, no cuenta en `tests/test_ana
 | rym/lote2_08 | Géneros (sigue) | Dance 345, Easy Listening 7, Electronic 422 | Ídem |
 | rym/lote2_09 | Géneros (sigue) | Experimental 37, Folk 472; la barra de scroll lateral muestra página muy larga (~5 pantallas para 8 géneros) | Nuestra pantalla Géneros ya tiene saltos por familia (N9.10) |
 | rym/lote2_10 | Géneros (sigue) | Hip Hop 107, Industrial/Noise | Ídem |
+| rym/lote2_11 | Géneros (sigue) | Jazz (52 subgéneros) y Metal (75) con su descripción; misma tarjeta; barra de URL de Brave visible | Ídem lote2_06 |
+| rym/lote2_12 | Géneros (sigue) | Pop (168), Psychedelia (27), Punk/Post-Punk/Hardcore (84); título largo en dos líneas | Ídem |
+| rym/lote2_13 | Géneros (sigue) | R&B/Soul/Funk (44), Reggae/Ska/Dancehall (30), Regional Music; descripciones de hasta 8 líneas (~60 px CSS por línea) | Texto largo en columna estrecha (portada ocupa 1/3): ilegible en móvil pequeño |
+| rym/lote2_14 | Géneros → «Uncategorized» | Subgéneros sueltos sin familia (Ambient Pop, ASMR, Audio Documentary) en tarjetas sin portada, texto algo más pequeño; botón «Show 1 subgenre» | No aplica: nuestra taxonomía es cerrada |
+| rym/lote2_15 | Géneros (sigue) | Rock (278), Scenes & Movements (320, sin descripción), Singer-Songwriter (19) | Ídem |
+| rym/lote2_16 | Géneros → «Uncategorized» (sigue) | Beatboxing, Bugle Call, Children's Music; tarjetas de altura variable con mucho hueco bajo el texto | Ídem |
