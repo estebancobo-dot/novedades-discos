@@ -15,6 +15,8 @@ from pathlib import Path
 
 import yaml
 
+from .informe import escribir_atomico
+
 RAIZ = Path(__file__).resolve().parent.parent
 
 
@@ -114,8 +116,9 @@ def escribir(filas, pet):
         L.append(f"| {f['id']} | {m} | {f['pide'][:110].replace('|', '/')} | {ETIQ.get(f['nivel'], '⛔')} | {', '.join(f['requisitos'])} |")
     sin = pet.get("mensajes_sin_peticion") or []
     L += ["", f"## Mensajes que no piden nada ({len(sin)})", "", ", ".join(map(str, sin)), ""]
-    (RAIZ / "docs/auditoria-mensajes.md").write_text("\n".join(L), encoding="utf-8")
-    (RAIZ / "data/auditoria_mensajes.json").write_text(json.dumps({"cuenta": cuenta, "peticiones": filas}, ensure_ascii=False, indent=1), encoding="utf-8")
+    escribir_atomico(str(RAIZ / "docs/auditoria-mensajes.md"), "\n".join(L))
+    escribir_atomico(str(RAIZ / "data/auditoria_mensajes.json"),
+                     json.dumps({"cuenta": cuenta, "peticiones": filas}, ensure_ascii=False, indent=1))
     return cuenta
 
 

@@ -61,6 +61,9 @@ def leer_referencia(nav: Navegador, ref: dict) -> tuple[list[dict], str]:
     return items, "ok"
 
 
+from .informe import exigir_discos
+
+
 def main() -> int:
     config = cargar_config()
     refs = (config.get("validacion") or {}).get("referencias") or []
@@ -80,6 +83,7 @@ def main() -> int:
         return bool(top) and (nuestra(top[0]) or sum(map(nuestra, top)) * 2 >= len(top))
 
     discos = json.load(open(ruta(config["rutas"]["discos"]), encoding="utf-8"))
+    exigir_discos(discos, "referencias")
     descartados = json.load(open(ruta(config["rutas"]["descartados"]), encoding="utf-8"))
     en_web = {(clave(d["artista"]), clave(d["titulo"])): d["id"] for d in discos}
     descarte = {(clave(d["artista"]), clave(d["titulo"])): d["motivo"] for d in descartados}
