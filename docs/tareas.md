@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**152 tareas** · pendientes 16 · en curso 41 · hechas 95
+**153 tareas** · pendientes 16 · en curso 42 · hechas 95
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -66,6 +66,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 55 | N9.46 | Recargar una ficha o un artista enseñaba antes el listado inicial (precargado) hasta que llegaban los datos: medido con red lenta, 12 s con el listado inicial y luego el artista; ahora «Cargando…». Revisar además la navegación (atrás, cerrar ficha) | en_curso | N9.45 | no |  | después |
 | 56 | N9.47 | Tarjetas del listado: insignia pequeña para los discos «destacados» (como «Editors' Choice» de AllMusic; 1.588 de 13.013) | pendiente | N9.46 | no |  | después |
 | 57 | N9.48 | Listado principal: abrirlo de verdad (móvil y escritorio, datos reales, vistas tarjetas, lista y tabla), medir letra, espacios, contraste y desbordes, y corregir lo que salga (lo que faltó en ficha y artista) | pendiente | N9.47 | no |  | después |
+| 58 | N9.49 | Auditoría visual de TODAS las pantallas (móvil y escritorio, claro y oscuro) con datos reales: letra, palabras partidas, controles pequeños, contraste, foco de teclado, nombres accesibles; resultado por pantalla en docs/analisis-ux-revision-visual.md | en_curso | N9.48 | no |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -440,6 +441,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.46 | Recargar una ficha o un artista enseñaba antes el listado inicial (precargado) hasta que llegaban los datos: medido con red lenta, 12 s con el listado inicial y luego el artista; ahora «Cargando…». Revisar además la navegación (atrás, cerrar ficha) | site/index.html, site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X87; capturas de la línea de tiempo de la recarga con red lenta antes y después | en_curso |
 | N9.47 | Tarjetas del listado: insignia pequeña para los discos «destacados» (como «Editors' Choice» de AllMusic; 1.588 de 13.013) | site/app.js, site/styles.css, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba web: las tarjetas de discos destacados llevan la marca con texto accesible y las demás no; capturas del listado antes/después | pendiente |
 | N9.48 | Listado principal: abrirlo de verdad (móvil y escritorio, datos reales, vistas tarjetas, lista y tabla), medir letra, espacios, contraste y desbordes, y corregir lo que salga (lo que faltó en ficha y artista) | site/styles.css, site/app.js, tests/e2e/web.mjs | prueba web de letra mínima y textos partidos en el listado; capturas antes y después | pendiente |
+| N9.49 | Auditoría visual de TODAS las pantallas (móvil y escritorio, claro y oscuro) con datos reales: letra, palabras partidas, controles pequeños, contraste, foco de teclado, nombres accesibles; resultado por pantalla en docs/analisis-ux-revision-visual.md | tests/e2e/auditoria_visual.cjs, docs/analisis-ux-revision-visual.md | auditoria.json con las 15 pantallas × 4 modos y un documento con los defectos y su tarea; sin implementar hasta que el análisis esté completo (petición del usuario, mensaje 254) | en_curso |
 | N9.23 | Convertir en DECISIÓN cada idea de las 120 capturas (columna «Lo nuestro» de docs/analisis-ux-capturas.md): por pantalla y empezando por la ficha de disco, marcar «ya lo tenemos», «adoptar», «descartar» (con el motivo) o «a comprobar»; hoy las ideas están anotadas pero sin decidir | docs/analisis-ux-decisiones.md, tests/test_analisis_ux.py | tests/test_analisis_ux.py: cada fila de docs/analisis-ux-capturas.md con idea tiene una decisión en docs/analisis-ux-decisiones.md (o una pantalla agrupa varias con motivo) | en_curso |
 | N9.24 | Medir contraste (WCAG 1.4.3 y 1.4.11) y foco de teclado visible (2.4.7, 2.4.11) en las 12 pantallas medidas, claro y oscuro | tests/e2e/capturas_n9b.cjs, docs/analisis-ux-nuestra-web.md | docs/analisis-ux-nuestra-web.md trae por pantalla el nº de pares de color bajo 4,5:1 (texto) y 3:1 (controles) y si el foco se ve; el script lo regenera | pendiente |
 | N9.18 | Tabla en móvil: la columna del sello queda de 1 carácter y el texto se parte letra a letra; cabecera cortada (medido en docs/analisis-ux-nuestra-web.md) | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: a 412 px ninguna celda de la tabla se parte por letras y la página no desborda | en_curso |
