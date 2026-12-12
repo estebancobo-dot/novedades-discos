@@ -14,6 +14,9 @@ recogida:
   descubrir_en_listas_anuales: true   # las listas de fin de año del año en curso también aportan discos
   # MusicBrainz: si un disco no aparece, se vuelve a buscar pasados N días.
   dias_reintento_musicbrainz: 10
+  # Dispersión fija por disco (A10/R3): cada «no encontrado» caduca a los 10 + (0..N) días según su clave, para que los de un mismo
+  # día no vuelvan todos a la vez (≈ 7.000 búsquedas = 2-4 h de espera). 0 = sin dispersión.
+  dispersion_reintento_musicbrainz: 10
   # Lo leído de cada fuente se guarda al momento; si la recogida se corta y se relanza
   # antes de N horas, esas fuentes no se vuelven a leer (0 = no reutilizar nunca).
   horas_validez_lecturas: 30
@@ -50,6 +53,7 @@ peticiones:
     - https://tidal.com/album/                 # comprobación de existencia del enlace (página pública)
     - https://www.theaudiodb.com/api/v1/json/   # https://www.theaudiodb.com/api_guide.php (clave de prueba 123)
     - https://api.deezer.com/           # https://developers.deezer.com/api
+    - https://en.wikipedia.org/w/api.php   # https://www.mediawiki.org/wiki/API:Etiquette (lectura en serie, maxlag, User-Agent con contacto)
     - https://api.listenbrainz.org/1/explore/   # https://listenbrainz.readthedocs.io/en/latest/users/api/explore.html (fresh-releases)
     - https://itunes.apple.com/search   # API de búsqueda de iTunes (Apple)
   cache_horas: 20                # no repetir la misma petición en este tiempo
@@ -154,8 +158,12 @@ criticas_wikipedia:
   articulo: "https://en.wikipedia.org/wiki/{titulo}?action=raw"
   plantillas: ["Album ratings", "Music ratings"]
   refrescar_dias: 14
+  dispersion_dias: 7                  # C1: cada artículo se refresca a los 14 + (0..7) días según su título (no todos el mismo día)
   refrescar_si_menos_de_dias: 240
   max_articulos: 1500
+  # C3: lectura por lotes con la API documentada de MediaWiki (hasta 50 títulos por petición; decisión del usuario 13-dic, mensaje 296).
+  # `{titulos}` = títulos separados por «|». Si el lote falla, el artículo se lee uno a uno como antes.
+  api: {activo: true, lote: 20, url: "https://en.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&redirects=1&format=json&formatversion=2&maxlag=5&titles={titulos}"}
 
 # Búsqueda inversa de reseñas (scraper/busqueda_inversa.py, N0.30, 11-dic-2026): para discos sin reseña, se pregunta al
 # buscador público de WordPress (/wp-json/wp/v2/posts?search=) de las revistas de su género. Fuentes comprobadas el 11-dic
@@ -169,6 +177,9 @@ busqueda_inversa:
   max_discos: 250
   max_consultas: 1500      # por ejecución (a ≥ 2 s por web)
   reintento_dias: 30       # lo que no se encontró no se vuelve a preguntar hasta pasado este tiempo
+  reintento_error_dias: 1  # un fallo pasajero (red, 5xx) se reintenta pronto, no a los 30 días (I3)
+  sin_buscador_dias: 90    # una web sin buscador de WordPress (404 / no JSON) se deja este tiempo (I3)
+  guardar_cada: 100        # punto de control de la caché cada N consultas (I4)
   cache: data/cache/busqueda_inversa.json
 
 enriquecimiento:

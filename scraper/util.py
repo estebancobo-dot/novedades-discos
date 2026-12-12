@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import datetime as dt
 import difflib
+import hashlib
 import html
 import re
 import unicodedata
@@ -48,6 +49,15 @@ def normalizar(s: str | None) -> str:
     s = re.sub(r"[^a-z0-9]+", " ", s)
     s = re.sub(r"^(the|a|an) ", "", s.strip())
     return re.sub(r"\s+", " ", s).strip()
+
+
+def dias_escalonados(base: int, dispersion: int, clave_: str) -> int:
+    """Caducidad `base` + una dispersión FIJA por clave (0..`dispersion` días, hash estable: no cambia entre ejecuciones ni
+    máquinas). Así lo que se guardó el mismo día no caduca todo a la vez (A10/R3/C1). Con dispersion 0 devuelve `base`."""
+    if dispersion <= 0:
+        return base
+    h = int.from_bytes(hashlib.md5(clave_.encode("utf-8")).digest()[:4], "big")
+    return base + h % (dispersion + 1)
 
 
 def clave(artista: str | None, titulo: str | None) -> str:
