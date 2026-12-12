@@ -21,7 +21,7 @@
   "vista.rejilla": "Cuadrícula",
   "vista.lista": "Lista",
   "estado.cargando": "Cargando discos…",
-  "estado.error": "No se pudieron cargar los datos ({error}).",
+  "estado.error": "No se pudieron cargar los datos. Revisa la conexión e inténtalo otra vez.",
   "estado.lista_vacia": "Aún no has guardado discos. Abre uno y pulsa Escuchar luego, Escuchado o Favorito.",
   "estado.ver_novedades": "Ver novedades",
   "estado.nada_para": "Nada para «{q}».",
@@ -346,5 +346,9 @@
   "copia.recuperar": "Recuperar copia",
   "copia.guardada": "Copia guardada: {discos} discos y {artistas} artistas seguidos.",
   "copia.recuperada": "Copia recuperada: {discos} discos y {artistas} artistas seguidos.",
-  "copia.invalida": "Ese archivo no es una copia de Mi música."
+  "copia.invalida": "Ese archivo no es una copia de Mi música.",
+  "orden.fama": "Más escuchados",
+  "orden.artista": "Artista (A–Z)",
+  "tarjeta.destacado": "Destacado",
+  "estado.reintentar": "Reintentar"
 }

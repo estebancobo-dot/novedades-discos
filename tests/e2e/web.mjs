@@ -2410,6 +2410,98 @@ for (const esquema of ['light', 'dark']) {
   comprobar(r.cls && r.previa === 'none' && r.estado === 'block' && inicio !== 'none' && ficha, `N9.46: con ?artista= el listado inicial no se ve (${r.previa}) y sale «Cargando» (${r.estado}); con #disco= también (${ficha}); la portada normal sí lo enseña (${inicio})`, 'X87');
   await ctx.close();
 }
+// ---- N9.50–N9.61 (13-dic): listado completo en una sola subida ----
+// X88 (N9.50): ningún texto visible por debajo de 13 px en el listado y las demás pantallas
+for (const ancho of [412, 1280]) {
+  const ctx = await ctxN9(ancho); const p = await ctx.newPage(); const malas = [];
+  for (const [nombre, url, antes] of [['tarjetas', ''], ['lista', '', 'lista'], ['tabla', '', 'tabla'], ['lo mejor', '?orden=mejor'], ['próximos', '?orden=calendario'], ['mi música', '?milista=1'], ['géneros', '?generos=1']]) {
+    await listoN9(p, url);
+    if (antes) { await p.evaluate(a => document.querySelector(a === 'lista' ? '#vLista' : '#vTabla').click(), antes); await p.waitForTimeout(500); }
+    const peq = await p.evaluate(() => [...new Set([...document.querySelectorAll('body *')].filter(e => e.offsetParent && !e.closest('.sr, [hidden], .previa') && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 13).map(e => e.tagName.toLowerCase() + '.' + (e.className + '').split(' ')[0] + ':' + getComputedStyle(e).fontSize))]);
+    if (peq.length) malas.push(`${nombre}: ${peq.slice(0, 4).join(', ')}`);
+  }
+  comprobar(malas.length === 0, `N9.50: ningún texto < 13 px en tarjetas, lista, tabla, Lo mejor, Próximos, Mi música y Géneros a ${ancho} px (${malas.join(' | ') || 'ninguno'})`, 'X88');
+  await ctx.close();
+}
+// X89 (N9.51 y N9.52): en la tabla ningún botón/selector mide menos de 24 px y los enlaces de la tabla muestran anillo de foco con Tab
+{
+  const ctx = await ctxN9(412); const p = await ctx.newPage();
+  await listoN9(p); await p.evaluate(() => document.querySelector('#vTabla').click()); await p.waitForTimeout(500);
+  const chicos = await p.evaluate(() => [...document.querySelectorAll('main button, main select')].filter(e => e.offsetParent).map(e => [e, e.getBoundingClientRect()]).filter(([, r]) => r.height < 24).length);
+  await p.focus('.tabla-discos .abre-ficha'); await p.keyboard.press('Tab'); await p.keyboard.press('Shift+Tab');
+  const foco = await p.evaluate(() => { const e = document.activeElement; const c = getComputedStyle(e); return { ok: e.matches('.abre-ficha'), ancho: parseFloat(c.outlineWidth), estilo: c.outlineStyle }; });
+  const p2 = await ctx.newPage(); await listoN9(p2, '#disco=' + (await p.evaluate(() => document.querySelector('.abre-ficha').dataset.id))); await p2.waitForSelector('#ficha[open]'); await p2.waitForTimeout(800);
+  const chicosFicha = await p2.evaluate(() => [...document.querySelectorAll('#ficha button, #ficha select')].filter(e => e.offsetParent).filter(e => e.getBoundingClientRect().height < 24).map(e => e.tagName + '.' + e.className.split(' ')[0] + ':' + Math.round(e.getBoundingClientRect().height)));
+  comprobar(chicos === 0 && chicosFicha.length === 0 && foco.ok && foco.ancho >= 2 && foco.estilo !== 'none', `N9.51/N9.52: controles < 24 px en tabla ${chicos} y ficha ${chicosFicha.join(',') || 0}; foco del enlace de la tabla: ${foco.ancho} px ${foco.estilo}`, 'X89');
+  await ctx.close();
+}
+// X90 (N9.47 y N9.57): la tarjeta marca los destacados y la línea de género no se corta; el nº de reseñas se ve también con nota
+for (const ancho of [412, 1280]) {
+  const ctx = await ctxN9(ancho); const p = await ctx.newPage(); await listoN9(p, '?desde=&hasta=');
+  const r = await p.evaluate(() => { const ts = [...document.querySelectorAll('.tarjeta')].filter(e => e.offsetParent).slice(0, 80);
+    const dest = ts.filter(t => t.querySelector('.t-dest')).map(t => DATOS_ID(t)); function DATOS_ID(t) { return POR_ID[t.dataset.id]?.destacado; }
+    const mal = ts.filter(t => POR_ID[t.dataset.id]?.destacado !== !!t.querySelector('.t-dest')).length;
+    const cortes = ts.flatMap(t => [...t.querySelectorAll('.t-meta, .t-estilo')]).filter(e => e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1).map(e => e.textContent.trim().slice(0, 30));
+    const conNota = ts.filter(t => POR_ID[t.dataset.id]?.nota != null && POR_ID[t.dataset.id]?.n_resenas); const nota = conNota.filter(t => /rese/i.test(t.querySelector('.t-meta').textContent)).length;
+    return { n: ts.length, dest: dest.length, mal, cortes, conNota: conNota.length, nota }; });
+  await listoN9(p, '?dest=1&desde=&hasta=');
+  const d1 = await p.evaluate(() => { const ts = [...document.querySelectorAll('.tarjeta')].slice(0, 30); return { n: ts.length, con: ts.filter(t => t.querySelector('.t-dest')).length, nombre: ts[0]?.querySelector('.t-dest')?.getAttribute('aria-label') }; });
+  r.d1 = d1;
+  comprobar(r.n > 10 && r.mal === 0 && r.cortes.length === 0 && r.nota === r.conNota && r.d1.n > 0 && r.d1.con === r.d1.n && !!r.d1.nombre,
+    `N9.47/N9.57: a ${ancho} px de ${r.n} tarjetas, ${r.dest} destacadas con insignia y ${r.mal} sin coincidir; con «solo destacados» ${r.d1.con} de ${r.d1.n} llevan la marca «${r.d1.nombre}»; textos cortados: ${r.cortes.slice(0, 3).join(' | ') || 'ninguno'}; con nota y reseñas muestran el nº: ${r.nota}/${r.conNota}`, 'X90');
+  await ctx.close();
+}
+// X91 (N9.54): orden «Más escuchados» y «Artista A–Z»
+{
+  const ctx = await ctxN9(412); const p = await ctx.newPage();
+  await listoN9(p, '?orden=fama&desde=&hasta=');
+  const f = await p.evaluate(() => { const ids = [...document.querySelectorAll('.tarjeta')].slice(0, 12).map(t => POR_ID[t.dataset.id].fama || 0); return { ids, desc: ids.every((x, i) => !i || ids[i - 1] >= x), max: Math.max(...DATOS.discos.map(d => d.fama || 0)) }; });
+  await listoN9(p, '?orden=artista&desde=&hasta=');
+  const a = await p.evaluate(() => { const n = [...document.querySelectorAll('.tarjeta')].slice(0, 12).map(t => norm(POR_ID[t.dataset.id].artista)); return { n, ok: n.every((x, i) => !i || n[i - 1].localeCompare(x) <= 0) }; });
+  const opc = await p.evaluate(() => [...document.querySelectorAll('#orden option')].map(o => o.value));
+  comprobar(f.desc && f.ids[0] === f.max && a.ok && opc.includes('fama') && opc.includes('artista'), `N9.54: «Más escuchados» empieza por la fama máxima (${f.ids[0]} de ${f.max}) y baja; «Artista A–Z» ordena (${a.ok}); opciones ${opc.join(',')}`, 'X91');
+  await ctx.close();
+}
+// X92 (N9.56): en la tabla por fecha lo ya publicado va primero y lo anunciado, al final
+{
+  const ctx = await ctxN9(1280); const p = await ctx.newPage();
+  await listoN9(p, '?desde=&hasta='); await p.evaluate(() => document.querySelector('#vTabla').click()); await p.waitForTimeout(600);
+  const r = await p.evaluate(() => { const hoy = HOY; const ids = [...document.querySelectorAll('.tabla-discos .abre-ficha')].map(b => POR_ID[b.dataset.id].fecha);
+    const primerFut = ids.findIndex(f => f > hoy); return { primera: ids[0], primerFut, n: ids.length, tras: primerFut < 0 || ids.slice(primerFut).every(f => f > hoy) }; });
+  comprobar(r.primera <= (await p.evaluate(() => HOY)) && r.tras, `N9.56: la tabla por fecha empieza por lo publicado (${r.primera}) y lo anunciado va después (primer anunciado en la fila ${r.primerFut} de ${r.n})`, 'X92');
+  await ctx.close();
+}
+// X93 (N9.58 y N9.60): «Destacados» a la vista y etiquetas de periodo iguales en la barra y el panel
+{
+  const ctx = await ctxN9(412); const p = await ctx.newPage(); await listoN9(p);
+  const antes = await p.evaluate(() => document.querySelectorAll('.tarjeta').length);
+  const vis = await p.evaluate(() => { const b = document.querySelector('#rapidos [data-dest-barra]'); return !!b && !!b.offsetParent && !b.closest('#panel'); });
+  await p.click('#rapidos [data-dest-barra]'); await p.waitForTimeout(600);
+  const r = await p.evaluate(() => ({ url: location.search, pres: document.querySelector('#rapidos [data-dest-barra]').getAttribute('aria-pressed'), todos: [...document.querySelectorAll('.tarjeta')].every(t => POR_ID[t.dataset.id].destacado), n: document.querySelectorAll('.tarjeta').length }));
+  const dif = await p.evaluate(() => [...document.querySelectorAll('#rapidos [data-rapido]')].filter(b => { const e = document.querySelector(`#rapidosPanel [data-rapido="${b.dataset.rapido}"]`); return !e || e.textContent.trim() !== b.textContent.trim(); }).map(b => b.dataset.rapido));
+  comprobar(vis && /dest=1/.test(r.url) && r.pres === 'true' && r.todos && r.n > 0 && dif.length === 0, `N9.58/N9.60: botón «Destacados» a la vista (${vis}) deja solo destacados (${r.n} de ${antes}, aria-pressed ${r.pres}); etiquetas distintas entre barra y panel: ${dif.join(',') || 'ninguna'}`, 'X93');
+  await ctx.close();
+}
+// X94 (N9.59): tabla en móvil con el título del disco entero dentro de la pantalla, sin desplazar a los lados
+{
+  const ctx = await ctxN9(412); const p = await ctx.newPage(); await listoN9(p); await p.evaluate(() => document.querySelector('#vTabla').click()); await p.waitForTimeout(600);
+  const r = await p.evaluate(() => { const td = [...document.querySelectorAll('.tabla-discos tbody tr:first-child td')].filter(e => e.offsetParent); const disco = document.querySelector('.tabla-discos tbody tr .abre-ficha').closest('td').getBoundingClientRect();
+    return { cols: td.length, derecha: Math.round(disco.right), ancho: innerWidth, desborda: document.documentElement.scrollWidth - innerWidth, caja: (() => { const c = document.querySelector('.tabla-caja'); return c.scrollWidth - c.clientWidth; })() }; });
+  comprobar(r.derecha <= r.ancho && r.desborda <= 0 && r.caja <= 1, `N9.59: a 412 px la columna Disco acaba en ${r.derecha} (pantalla ${r.ancho}), sin desplazamiento horizontal (${r.caja}) con ${r.cols} columnas visibles`, 'X94');
+  await ctx.close();
+}
+// X95 (N9.61): si no llegan los datos, mensaje claro con «Reintentar» que vuelve a cargar
+{
+  const ctx = await ctxN9(412); const p = await ctx.newPage();
+  await ctx.route('**/data/inicio.json', r => r.abort());
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' }); await p.waitForSelector('#estado #reintentar', { timeout: 20000 }).catch(() => {});
+  const r = await p.evaluate(() => ({ txt: document.querySelector('#estado')?.innerText || '', btn: !!document.querySelector('#estado #reintentar') }));
+  await ctx.unroute('**/data/inicio.json');
+  await p.click('#estado #reintentar').catch(() => {}); await p.waitForSelector('.tarjeta', { timeout: 30000 }).catch(() => {});
+  const cargo = await p.evaluate(() => document.querySelectorAll('.tarjeta').length > 0);
+  comprobar(r.btn && !/\d{3}|TypeError|Failed/.test(r.txt) && cargo, `N9.61: sin datos sale «${r.txt.replace(/\s+/g, ' ').slice(0, 90)}» con botón (${r.btn}) y al reintentar carga el listado (${cargo})`, 'X95');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta
