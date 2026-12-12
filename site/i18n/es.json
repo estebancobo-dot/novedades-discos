@@ -148,7 +148,7 @@
   "ficha.ver_nota_en": "Ver la nota en",
   "ficha.fecha_distinta": "otra fecha",
   "ficha.confianza.alta": "Fecha fiable: {n} pruebas coinciden.",
-  "ficha.confianza.media": "Fecha con una sola prueba.",
+  "ficha.confianza.media": "Fecha confirmada por una sola fuente.",
   "ficha.confianza.baja": "Fecha sin confirmar por ninguna fuente.",
   "hoy.titulo": "Tal día como hoy",
   "resultados.titulo": "Resultados",
@@ -350,5 +350,8 @@
   "orden.fama": "Más escuchados",
   "orden.artista": "Artista (A–Z)",
   "tarjeta.destacado": "Destacado",
-  "estado.reintentar": "Reintentar"
+  "estado.reintentar": "Reintentar",
+  "hace.mes": "hace 1 mes",
+  "hace.anio": "hace 1 año",
+  "ficha.ver_todas_listas": "Ver las {n} listas"
 }

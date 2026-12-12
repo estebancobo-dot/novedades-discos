@@ -2503,6 +2503,51 @@ for (const ancho of [412, 1280]) {
   comprobar(r.btn && !/\d{3}|TypeError|Failed/.test(r.txt) && cargo, `N9.61: sin datos sale «${r.txt.replace(/\s+/g, ' ').slice(0, 90)}» con botón (${r.btn}) y al reintentar carga el listado (${cargo}); previa ${r.previa}, display ${r.disp}, html ${r.estadoHtml}, trazas ${trazas.slice(0, 8).join(' ; ')}`, 'X95');
   await ctx.close();
 }
+// ---- N9.63–N9.69 (13-dic): ficha del álbum completa en una sola subida ----
+// X96 (N9.63): «Escuchar» y «Comprar» van antes de «Qué dice la crítica» (como AllMusic y AOTY), a menos de dos pantallas de la cabecera en móvil
+for (const ancho of [412, 1280]) {
+  const ctx = await ctxN9(ancho); const p = await ctx.newPage(); await listoN9(p);
+  const id = await p.evaluate(() => DATOS.discos.filter(d => d.fecha <= HOY && d.nota != null).sort((a, b) => b.n_resenas - a.n_resenas)[0].id);
+  await p.goto(BASE + '#disco=' + id); await p.waitForSelector('#ficha[open] .f-cuerpo'); await p.waitForTimeout(1500);
+  const r = await p.evaluate(() => { const f = document.querySelector('#ficha'); const y = e => e ? e.getBoundingClientRect().top - f.getBoundingClientRect().top + f.scrollTop : 1e9;
+    const esc = [...f.querySelectorAll('.f-cuerpo > h3')].find(h => /escuchar/i.test(h.textContent)), com = [...f.querySelectorAll('.f-cuerpo > h3')].find(h => /comprar/i.test(h.textContent)), cri = f.querySelector('.f-seccion');
+    return { esc: Math.round(y(esc)), com: Math.round(y(com)), cri: Math.round(y(cri)), vh: innerHeight }; });
+  comprobar(r.esc < r.cri && r.com < r.cri && r.esc < r.vh * 2.2, `N9.63: a ${ancho} px «Escuchar» (${r.esc} px) y «Comprar» (${r.com}) van antes de la crítica (${r.cri}) y «Escuchar» está a menos de 2,2 pantallas (${r.vh * 2.2 | 0})`, 'X96');
+  await ctx.close();
+}
+// X97 (N9.69): «hace 1 mes», «hace 2 meses», «hace 1 año» (no «hace 1 meses»)
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage(); await listoN9(p);
+  const r = await p.evaluate(() => { const antes = n => { const d = new Date(HOY + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - n); return haceCuanto(d.toISOString().slice(0, 10)); };
+    return [antes(0), antes(5), antes(45), antes(75), antes(400), antes(800)]; });
+  comprobar(r[2] === 'hace 1 mes' && r[3] === 'hace 2 meses' && r[4] === 'hace 1 año' && r[5] === 'hace 2 años' && r[1] === 'hace 5 d', `N9.69: antigüedad en singular y plural: ${r.join(' | ')}`, 'X97');
+  await ctx.close();
+}
+// X98 (N9.65): con más de 6 listas de fin de año se ven 5 y «Ver las N listas» enseña el resto
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage(); await listoN9(p);
+  const d = await p.evaluate(async () => { const x = await (await fetch('data/discos.json')).json(); return x.discos.filter(d => d.listas?.length > 6).sort((a, b) => b.listas.length - a.listas.length)[0]; });
+  if (d) {
+    await p.goto(BASE + '#disco=' + encodeURIComponent(d.id)); await p.waitForSelector('#ficha[open] .listas-anio', { timeout: 20000 }); await p.waitForTimeout(800);
+    const antes = await p.evaluate(() => ({ vis: [...document.querySelectorAll('#ficha .listas-anio li')].filter(e => e.offsetParent).length, btn: document.querySelector('#verListas')?.textContent.trim() }));
+    await p.click('#verListas'); await p.waitForTimeout(300);
+    const despues = await p.evaluate(() => ({ vis: [...document.querySelectorAll('#ficha .listas-anio li')].filter(e => e.offsetParent).length, btn: !!document.querySelector('#verListas') }));
+    comprobar(antes.vis === 5 && /Ver las \d+ listas/.test(antes.btn || '') && despues.vis === d.listas.length && !despues.btn, `N9.65: con ${d.listas.length} listas se ven ${antes.vis} y el botón «${antes.btn}»; al pulsarlo salen ${despues.vis}`, 'X98');
+  } else comprobar(false, 'N9.65: no hay ningún disco con más de 6 listas para probar', 'X98');
+  await ctx.close();
+}
+// X99 (N9.64, N9.66, N9.67, N9.68): títulos de sección al mismo nivel, separación antes de la crítica, selector de servicio con estilo y aviso de fecha claro
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage(); await listoN9(p);
+  const id = await p.evaluate(() => DATOS.discos.filter(d => d.fecha <= HOY && d.nota != null).sort((a, b) => b.n_resenas - a.n_resenas)[0].id);
+  await p.goto(BASE + '#disco=' + id); await p.waitForSelector('#ficha[open] .f-cuerpo'); await p.waitForTimeout(1500);
+  const r = await p.evaluate(() => { const f = document.querySelector('#ficha'); const h3 = [...f.querySelectorAll('.f-cuerpo > h3')];
+    const cri = f.querySelector('.f-seccion'); const prev = cri.previousElementSibling; const sel = f.querySelector('#fServicio'); const cs = getComputedStyle(sel);
+    const conf = f.querySelector('.confianza')?.textContent || '';
+    return { n: h3.length, mal: h3.filter(h => h.getAttribute('aria-level') !== '2').length, gap: Math.round(cri.getBoundingClientRect().top - prev.getBoundingClientRect().bottom), alto: Math.round(sel.getBoundingClientRect().height), radio: parseFloat(cs.borderRadius), conf }; });
+  comprobar(r.n > 3 && r.mal === 0 && r.gap >= 20 && r.alto >= 40 && r.radio >= 8 && !/sola prueba/.test(r.conf), `N9.64/66/67/68: ${r.n} secciones, ${r.mal} sin nivel 2; separación antes de la crítica ${r.gap} px; selector de servicio ${r.alto} px con esquinas ${r.radio}; aviso «${r.conf}»`, 'X99');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta

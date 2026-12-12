@@ -148,7 +148,7 @@
   "ficha.ver_nota_en": "See the score on",
   "ficha.fecha_distinta": "different date",
   "ficha.confianza.alta": "Reliable date: {n} sources agree.",
-  "ficha.confianza.media": "Date backed by a single source.",
+  "ficha.confianza.media": "Date confirmed by a single source.",
   "ficha.confianza.baja": "Date not confirmed by any source.",
   "hoy.titulo": "On this day",
   "resultados.titulo": "Results",
@@ -350,5 +350,8 @@
   "orden.fama": "Most listened",
   "orden.artista": "Artist (A–Z)",
   "tarjeta.destacado": "Featured",
-  "estado.reintentar": "Try again"
+  "estado.reintentar": "Try again",
+  "hace.mes": "1 month ago",
+  "hace.anio": "1 year ago",
+  "ficha.ver_todas_listas": "See all {n} lists"
 }

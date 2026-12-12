@@ -199,7 +199,7 @@ function fechaLarga(iso, exacta = true) {
 function haceCuanto(iso) {
   const dias = Math.round((comoFecha(HOY) - comoFecha(iso)) / 864e5);
   if (!(dias >= 0)) return "";
-  return dias < 1 ? t("hace.hoy") : dias < 31 ? t("hace.dias", { n: dias }) : dias < 365 ? t("hace.meses", { n: Math.floor(dias / 30) }) : t("hace.anios", { n: Math.floor(dias / 365) });
+  return dias < 1 ? t("hace.hoy") : dias < 31 ? t("hace.dias", { n: dias }) : dias < 365 ? t(dias < 60 ? "hace.mes" : "hace.meses", { n: Math.floor(dias / 30) }) : t(dias < 730 ? "hace.anio" : "hace.anios", { n: Math.floor(dias / 365) });
 }
 function lunes(iso) {
   const d = new Date(iso + "T12:00:00Z");
@@ -1631,16 +1631,17 @@ async function abrirFicha(id) {
     <div class="f-cuerpo">
       <div class="chips">${subs || `<span class="aviso">${t("ficha.sin_subgenero")}</span>`}</div>${descs}
       ${d.dicen?.length ? `<h3>${t("ficha.resumen")}</h3><ul class="dicen">${d.dicen.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
-      <h2 class="f-seccion${d.resenas.length ? "" : " vacia"}">${t("ficha.critica")}</h2>
-      ${htmlCritica(d)}
-      ${d.listas?.length ? `<h3>${t("ficha.listas")}</h3><ul class="f-lista listas-anio">${d.listas.map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}
-      ${d.canciones?.length ? htmlCanciones(d.canciones, d) : ""}
       <h3>${t("ficha.escuchar")}</h3>
       <div class="mi-servicio"><label>${t("ficha.mi_servicio")} <select id="fServicio"><option value="">${t("ficha.sin_servicio")}</option>${Object.entries(SERVICIOS_ESC).map(([k, n]) => `<option value="${k}"${k === SERVICIO_ESC ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label></div>
       <div id="fPrincipal">${htmlPrincipal(d)}</div>
       ${d.deezer_id ? `<div class="reproductor"><button class="b-escuchar" id="fEscuchar">${t("ficha.escuchar_aqui")}</button></div>` : ""}
       <div class="enlaces" style="margin-top:8px">${enlacesEscucha(d)}</div>
       <h3>${t("ficha.comprar")}</h3><div class="enlaces">${enlacesEscucha(d, "comprar")}</div>
+      <h2 class="f-seccion${d.resenas.length ? "" : " vacia"}">${t("ficha.critica")}</h2>
+      ${htmlCritica(d)}
+      ${d.listas?.length ? `<h3>${t("ficha.listas")}</h3><ul class="f-lista listas-anio">${d.listas.map((l, i) => `<li${i >= 5 && d.listas.length > 6 ? " data-plegada-lista hidden" : ""}>${esc(l)}</li>`).join("")}</ul>${d.listas.length > 6 ? `<button class="mas" id="verListas">${t("ficha.ver_todas_listas", { n: d.listas.length })}</button>` : ""}` : ""}
+      ${d.canciones?.length ? htmlCanciones(d.canciones, d) : ""}
+      
       ${d.etiquetas?.length ? `<h3>${t("ficha.etiquetas")}</h3><p class="etiquetas">${d.etiquetas.map(e => { const sb = ALIAS_SUB[claveEtiqueta(e)];
         return sb ? `<button class="etiqueta-enlace" data-filtro-sub="${esc(sb)}" title="${esc(t("ficha.ver_sub", { nombre: nombreSub(sb) }))}">${esc(e)}</button>` : `<span>${esc(e)}</span>`; }).join("")}</p>` : ""}
       <div id="fRelacionados">${htmlRelacionados(d)}</div>
@@ -1690,6 +1691,9 @@ async function abrirFicha(id) {
   ponerPuesto(); if (!puestoAnio(d)) cargarAnios([d.fecha.slice(0, 4)]).then(ponerPuesto);
   if (d.sello) $("#fichaSello", dlg).onclick = () => filtrarPor("sello", d.sello);
   dlg.querySelectorAll("[data-abrir]").forEach(b => { b.onclick = () => abrirFicha(b.dataset.abrir); });
+  dlg.querySelectorAll(".f-cuerpo > h3").forEach(h => h.setAttribute("aria-level", "2"));      // N9.64: «Escuchar», «Canciones»… son secciones del mismo nivel que «Qué dice la crítica»
+  const verListas = $("#verListas", dlg);
+  if (verListas) verListas.onclick = () => { dlg.querySelectorAll("[data-plegada-lista]").forEach(li => { li.hidden = false; li.removeAttribute("data-plegada-lista"); }); verListas.remove(); };
   // U5: «Ver las N reseñas»
   const verResenas = $("#verResenas", dlg);
   if (verResenas) verResenas.onclick = () => { dlg.querySelectorAll("[data-plegada]").forEach(li => { li.hidden = false; li.removeAttribute("data-plegada"); }); verResenas.remove(); };

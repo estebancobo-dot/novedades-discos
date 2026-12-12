@@ -24,6 +24,7 @@ fases:
   W13: [X58, X59, X60, X61, X62, X63, X64, X65, X66, X67]      # análisis UX N9 (docs/analisis-ux.md, 12-dic): los huecos de cada pantalla, uno a uno
   W14: [X68, X69, X70, X71, X72, X73, X74, X75, X76, X77, X78, X79, X80, X81, X82, X84, X85, X86, X87]      # ficha de disco al 100 % (N9.25–N9.32, docs/analisis-ux-decisiones.md §E)
   W15: [X88, X89, X90, X91, X92, X93, X94, X95]      # listado principal completo (N9.47, N9.50–N9.61, docs/analisis-ux-listado.md)
+  W16: [X96, X97, X98, X99]      # ficha del álbum completa (N9.63–N9.69, docs/analisis-ux-ficha.md)
 requisitos:
 - id: R1
   texto: Web de novedades de country/americana/folk y hard rock/AOR
@@ -1665,3 +1666,27 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X95
+- id: X96
+  texto: 'En la ficha «Escuchar» y «Comprar» van antes de «Qué dice la crítica» y a menos de dos pantallas de la cabecera'
+  origen: data/tareas.yaml (N9.63), análisis de la ficha (mensaje 262)
+  capa: web
+  comprobaciones:
+  - web:X96
+- id: X97
+  texto: 'La antigüedad de las reseñas dice «hace 1 mes», «hace 2 meses», «hace 1 año», sin errores de singular y plural'
+  origen: data/tareas.yaml (N9.69), análisis de la ficha (mensaje 262)
+  capa: web
+  comprobaciones:
+  - web:X97
+- id: X98
+  texto: 'Con más de 6 listas de fin de año la ficha enseña 5 y un botón «Ver las N listas» muestra el resto'
+  origen: data/tareas.yaml (N9.65), análisis de la ficha (mensaje 262)
+  capa: web
+  comprobaciones:
+  - web:X98
+- id: X99
+  texto: 'Los títulos de sección de la ficha tienen el mismo nivel, hay separación antes de la crítica, el selector de servicio tiene estilo y el aviso de fecha se entiende'
+  origen: data/tareas.yaml (N9.64, N9.66, N9.67, N9.68), análisis de la ficha (mensaje 262)
+  capa: web
+  comprobaciones:
+  - web:X99

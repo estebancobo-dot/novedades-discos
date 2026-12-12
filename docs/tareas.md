@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**166 tareas** · pendientes 16 · en curso 54 · hechas 96
+**173 tareas** · pendientes 15 · en curso 61 · hechas 97
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -70,15 +70,21 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 59 | N9.42 | Artista: abrir la página de verdad (móvil y escritorio, datos reales), medir letra, espacios y desbordes y corregir lo que salga; comparar con las capturas de AllMusic, AOTY, RYM y NMT lado a lado | en_curso | N9.41 | no |  | después |
 | 60 | N9.43 | Comprobación para el usuario: cada cambio que se dice hecho tiene en docs/verificacion.md qué abrir, qué ver, la prueba que lo comprueba y si ya está publicado en main y en la web (comprobado contra la web en vivo, no contra mi rama) | en_curso | N9.42 | no |  | después |
 | 61 | N9.44 | Huecos de ficha y artista frente a las referencias (docs/analisis-ux-decisiones.md §G): comparar lado a lado con capturas, revisar escritorio de la ficha y cerrar cada hueco | en_curso | N9.43 | no |  | después |
-| 62 | N9.45 | Ficha: decidir pestañas o acordeones (AOTY, AllMusic, RYM) midiendo el alto de la ficha en móvil con la letra nueva | pendiente | N9.44 | no |  | después |
-| 63 | N9.46 | Recargar una ficha o un artista enseñaba antes el listado inicial (precargado) hasta que llegaban los datos: medido con red lenta, 12 s con el listado inicial y luego el artista; ahora «Cargando…». Revisar además la navegación (atrás, cerrar ficha) | en_curso | N9.45 | no |  | después |
-| 64 | N9.47 | Tarjetas del listado: insignia pequeña para los discos «destacados» (como «Editors' Choice» de AllMusic; 1.588 de 13.013) | en_curso | N9.46 | no |  | después |
-| 65 | N9.48 | Listado principal: abrirlo de verdad (móvil y escritorio, datos reales, vistas tarjetas, lista y tabla), medir letra, espacios, contraste y desbordes, y corregir lo que salga (lo que faltó en ficha y artista) | pendiente | N9.47 | no |  | después |
-| 66 | N9.49 | Auditoría visual de TODAS las pantallas (móvil y escritorio, claro y oscuro) con datos reales: letra, palabras partidas, controles pequeños, contraste, foco de teclado, nombres accesibles; resultado por pantalla en docs/analisis-ux-revision-visual.md | en_curso | N9.48 | no |  | después |
-| 67 | N9.50 | Letra mínima 13 px en todas las pantallas (barra inferior, chips de periodo, r-meta, «N reseñas», tipo en el buscador, contador de la barra, pie, descripciones y h4 de Géneros), medida en la revisión visual | en_curso | N9.49 | no |  | después |
-| 68 | N9.51 | Controles ≥ 24 px de alto (botón de la tabla abre-ficha 22 px; en la ficha enlace-filtro 20-23 px, select 19 px y un enlace de 23 px) | en_curso | N9.50 | no |  | después |
-| 69 | N9.52 | Foco de teclado visible en enlace-filtro y abre-ficha (hoy solo cambia el color) | en_curso | N9.51 | no |  | después |
-| 70 | N9.62 | Listado: filtro por medio que reseñó el disco (12 medios con ≥ 200 discos: Angry Metal Guy, Americana Highways, Americana UK, Distorted Sound…), como el filtro por crítico de AOTY | pendiente | N9.61 | no |  | después |
+| 62 | N9.46 | Recargar una ficha o un artista enseñaba antes el listado inicial (precargado) hasta que llegaban los datos: medido con red lenta, 12 s con el listado inicial y luego el artista; ahora «Cargando…». Revisar además la navegación (atrás, cerrar ficha) | en_curso | N9.45 | **sí** |  | después |
+| 63 | N9.47 | Tarjetas del listado: insignia pequeña para los discos «destacados» (como «Editors' Choice» de AllMusic; 1.588 de 13.013) | en_curso | N9.46 | no |  | después |
+| 64 | N9.48 | Listado principal: abrirlo de verdad (móvil y escritorio, datos reales, vistas tarjetas, lista y tabla), medir letra, espacios, contraste y desbordes, y corregir lo que salga (lo que faltó en ficha y artista) | pendiente | N9.47 | no |  | después |
+| 65 | N9.49 | Auditoría visual de TODAS las pantallas (móvil y escritorio, claro y oscuro) con datos reales: letra, palabras partidas, controles pequeños, contraste, foco de teclado, nombres accesibles; resultado por pantalla en docs/analisis-ux-revision-visual.md | en_curso | N9.48 | no |  | después |
+| 66 | N9.50 | Letra mínima 13 px en todas las pantallas (barra inferior, chips de periodo, r-meta, «N reseñas», tipo en el buscador, contador de la barra, pie, descripciones y h4 de Géneros), medida en la revisión visual | en_curso | N9.49 | no |  | después |
+| 67 | N9.51 | Controles ≥ 24 px de alto (botón de la tabla abre-ficha 22 px; en la ficha enlace-filtro 20-23 px, select 19 px y un enlace de 23 px) | en_curso | N9.50 | no |  | después |
+| 68 | N9.52 | Foco de teclado visible en enlace-filtro y abre-ficha (hoy solo cambia el color) | en_curso | N9.51 | no |  | después |
+| 69 | N9.62 | Listado: filtro por medio que reseñó el disco (12 medios con ≥ 200 discos: Angry Metal Guy, Americana Highways, Americana UK, Distorted Sound…), como el filtro por crítico de AOTY | pendiente | N9.61 | no |  | después |
+| 70 | N9.69 | Ficha: «hace 1 meses» → singular correcto (hace 1 mes, hace 1 año) | en_curso | N9.61 | no |  | después |
+| 71 | N9.63 | Ficha: «Escuchar» y «Comprar» antes de «Qué dice la crítica» (como AllMusic y AOTY); antes quedaban a unas 3,8 pantallas | en_curso | N9.61 | no |  | después |
+| 72 | N9.64 | Ficha: títulos de sección al mismo nivel (aria-level 2) | en_curso | N9.61 | no |  | después |
+| 73 | N9.65 | Ficha: listas de fin de año plegadas (5 + «Ver las N listas») | en_curso | N9.61 | no |  | después |
+| 74 | N9.66 | Ficha: separación antes de «Qué dice la crítica» | en_curso | N9.61 | no |  | después |
+| 75 | N9.67 | Ficha: selector «Mi servicio de escucha» con estilo (40 px, esquinas redondeadas) | en_curso | N9.61 | no |  | después |
+| 76 | N9.68 | Ficha: aviso de fecha «una sola prueba» → «confirmada por una sola fuente» | en_curso | N9.61 | no |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -213,7 +219,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 **N9.53** — Análisis completo, elemento a elemento, de CADA pantalla frente a lo que aplique de AllMusic, AOTY, RYM, New Music Tracker y estándares: listado primero, luego ficha, artista y el resto; cada hueco con decisión, tarea y validación (mensajes 256 y 257)
 
 1. HECHO 13-dic: listado (31 elementos con rendimiento, navegación, estados, textos y confianza)
-2. Ficha
+2. HECHO 13-dic: ficha del álbum (17 elementos y 10 ángulos, docs/analisis-ux-ficha.md)
 3. Artista
 4. Lo mejor, Próximos, Mi música
 5. Buscador, Filtros, Géneros, Cabecera, Leyenda
@@ -458,7 +464,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.42 | Artista: abrir la página de verdad (móvil y escritorio, datos reales), medir letra, espacios y desbordes y corregir lo que salga; comparar con las capturas de AllMusic, AOTY, RYM y NMT lado a lado | site/styles.css, site/app.js, tests/e2e/web.mjs, docs/analisis-ux-decisiones.md | prueba web: letra mínima y sin textos partidos en la página del artista; capturas antes/después guardadas | en_curso |
 | N9.43 | Comprobación para el usuario: cada cambio que se dice hecho tiene en docs/verificacion.md qué abrir, qué ver, la prueba que lo comprueba y si ya está publicado en main y en la web (comprobado contra la web en vivo, no contra mi rama) | scraper/verificacion.py, docs/verificacion.md, tests/test_verificacion.py | tests/test_verificacion.py: cada cambio de data/verificacion.yaml tiene su marca en site/ y su tarea existe; python -m scraper.verificacion lo comprueba contra la web en vivo | en_curso |
 | N9.44 | Huecos de ficha y artista frente a las referencias (docs/analisis-ux-decisiones.md §G): comparar lado a lado con capturas, revisar escritorio de la ficha y cerrar cada hueco | docs/analisis-ux-decisiones.md | cada fila de §G tiene tarea y estado; capturas nuestras junto a las de referencia | en_curso |
-| N9.45 | Ficha: decidir pestañas o acordeones (AOTY, AllMusic, RYM) midiendo el alto de la ficha en móvil con la letra nueva | docs/analisis-ux-decisiones.md | alto medido de la ficha a 412 px y decisión con motivo; si se adopta, prueba web | pendiente |
+| N9.45 | Ficha: decidir pestañas o acordeones (AOTY, AllMusic, RYM) midiendo el alto de la ficha en móvil con la letra nueva | docs/analisis-ux-decisiones.md | alto medido de la ficha a 412 px y decisión con motivo; si se adopta, prueba web | hecha |
 | N9.46 | Recargar una ficha o un artista enseñaba antes el listado inicial (precargado) hasta que llegaban los datos: medido con red lenta, 12 s con el listado inicial y luego el artista; ahora «Cargando…». Revisar además la navegación (atrás, cerrar ficha) | site/index.html, site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X87; capturas de la línea de tiempo de la recarga con red lenta antes y después | en_curso |
 | N9.47 | Tarjetas del listado: insignia pequeña para los discos «destacados» (como «Editors' Choice» de AllMusic; 1.588 de 13.013) | site/app.js, site/styles.css, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba web: las tarjetas de discos destacados llevan la marca con texto accesible y las demás no; capturas del listado antes/después | en_curso |
 | N9.48 | Listado principal: abrirlo de verdad (móvil y escritorio, datos reales, vistas tarjetas, lista y tabla), medir letra, espacios, contraste y desbordes, y corregir lo que salga (lo que faltó en ficha y artista) | site/styles.css, site/app.js, tests/e2e/web.mjs | prueba web de letra mínima y textos partidos en el listado; capturas antes y después | pendiente |
@@ -477,6 +483,13 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.60 | Etiquetas de periodo iguales en la barra y en el panel (Semana/Esta semana, Año/Este año) | site/app.js, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs | prueba X: cada chip de la barra tiene el mismo texto que su equivalente en el panel | en_curso |
 | N9.61 | Error de carga de datos: mensaje claro (sin número técnico) y botón «Reintentar» | site/app.js, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: con data/inicio.json bloqueado aparece el mensaje y el botón; al quitar el bloqueo y pulsar, carga el listado | en_curso |
 | N9.62 | Listado: filtro por medio que reseñó el disco (12 medios con ≥ 200 discos: Angry Metal Guy, Americana Highways, Americana UK, Distorted Sound…), como el filtro por crítico de AOTY | scraper/web.py, site/app.js, site/index.html, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: el índice de inicio lleva el medio de cada reseña, el filtro del panel deja solo discos reseñados por ese medio y el peso comprimido del índice sube menos de 60 KB | pendiente |
+| N9.69 | Ficha: «hace 1 meses» → singular correcto (hace 1 mes, hace 1 año) | site/app.js, site/styles.css, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X97 de web.mjs (docs/analisis-ux-ficha.md) | en_curso |
+| N9.63 | Ficha: «Escuchar» y «Comprar» antes de «Qué dice la crítica» (como AllMusic y AOTY); antes quedaban a unas 3,8 pantallas | site/app.js, site/styles.css, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X96 de web.mjs (docs/analisis-ux-ficha.md) | en_curso |
+| N9.64 | Ficha: títulos de sección al mismo nivel (aria-level 2) | site/app.js, site/styles.css, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X99 de web.mjs (docs/analisis-ux-ficha.md) | en_curso |
+| N9.65 | Ficha: listas de fin de año plegadas (5 + «Ver las N listas») | site/app.js, site/styles.css, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X98 de web.mjs (docs/analisis-ux-ficha.md) | en_curso |
+| N9.66 | Ficha: separación antes de «Qué dice la crítica» | site/app.js, site/styles.css, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X99 de web.mjs (docs/analisis-ux-ficha.md) | en_curso |
+| N9.67 | Ficha: selector «Mi servicio de escucha» con estilo (40 px, esquinas redondeadas) | site/app.js, site/styles.css, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X99 de web.mjs (docs/analisis-ux-ficha.md) | en_curso |
+| N9.68 | Ficha: aviso de fecha «una sola prueba» → «confirmada por una sola fuente» | site/app.js, site/styles.css, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X99 de web.mjs (docs/analisis-ux-ficha.md) | en_curso |
 | N9.24 | Medir contraste (WCAG 1.4.3 y 1.4.11) y foco de teclado visible (2.4.7, 2.4.11) en las 12 pantallas medidas, claro y oscuro | tests/e2e/capturas_n9b.cjs, docs/analisis-ux-nuestra-web.md | docs/analisis-ux-nuestra-web.md trae por pantalla el nº de pares de color bajo 4,5:1 (texto) y 3:1 (controles) y si el foco se ve; el script lo regenera | pendiente |
 | N9.18 | Tabla en móvil: la columna del sello queda de 1 carácter y el texto se parte letra a letra; cabecera cortada (medido en docs/analisis-ux-nuestra-web.md) | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: a 412 px ninguna celda de la tabla se parte por letras y la página no desborda | en_curso |
 | N9.19 | Ficha, «Parecidos»: la fecha se parte en 2 líneas en unas filas y en otras no | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: la fecha de cada fila de «Parecidos» ocupa una sola línea a 412 px | en_curso |
