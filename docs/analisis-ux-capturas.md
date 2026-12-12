@@ -166,3 +166,25 @@ Hasta que no esté marcada «revisada» la captura, no cuenta en `tests/test_ana
 | anydecentmusic/01 móvil (335 px) | Portada y gráfico | Igual que la ADM de ficha: página de escritorio **sin adaptar**; el gráfico queda cortado a la derecha (títulos y notas ilegibles), cabeceras enormes. Colores de fila (rojo = mejor, amarillo = «NEW», gris = resto) se entienden aun cortados. | Contra-ejemplo (desborde). Sí aprovechable: color de fila para «nuevo» y para «mejor». |
 
 > Estado de las capturas móviles: abiertas 14 de 15. **No abierta:** `metacritic/01-movil.jpg` (por tamaño de fichero es casi idéntica a la 02, también de videojuegos; no lo doy por revisado).
+
+### Estilos medidos en las webs online (12-dic-2026, una carga por página y tamaño, robots.txt respetado)
+
+Medido con el navegador (valores calculados, escritorio 1280 px y móvil 412 px). Son los **primeros elementos que cumplen el selector**, no una auditoría completa: sirven como orden de magnitud.
+
+| Web | Página | Tipografía cuerpo | Título h1 (esc → móvil) | Fondo / texto | Controles más pequeños (alto) | Desborde horizontal |
+|---|---|---|---|---|---|---|
+| New Music Tracker | Ficha (Vault 6) | DM Sans 16 px | Fraunces 60 → 36 px, peso 400 | fondo crema oklch(.955 .009 80), texto casi negro oklch(.145 .015 285) | 36 px (botones icono móvil 36×36) | 0 |
+| New Music Tracker | Listado «recent» | DM Sans 16 px | Fraunces 30 px | igual | 30 px (chips) | 0 |
+| Pitchfork | Listado y reseña | PT Serif 17 px (cuerpo) | FeatureFlatDisplay 48 → 28–32 px, peso 700 | fondo transparente sobre blanco, texto negro puro | 16–24 px (enlaces de texto) | 0 |
+| Bandcamp Daily | Best of 2025 | Helvetica Neue 16 px | Agipo 32 → 30 px, peso 700 | blanco / negro puro | 28 px | 0 |
+| Metacritic | Ficha de álbum | **no medible** | — | — | — | — |
+| Musicboard | Portada | **no medible** | — | — | — | — |
+| AnyDecentMusic | — | **no medible**: la conexión se cortó (no es de la web: el túnel del servidor cerró) | — | — | — | — |
+| ListenBrainz | — | no medido: la dirección responde con redirección y no se siguió | — | — | — | — |
+
+**Bloqueos (regla del usuario: parar y avisar, no saltar):** Metacritic y Musicboard devuelven una **pantalla de seguridad** («This website uses a security service…») en lugar de la página. No se ha intentado evitarla. Sus estilos solo se conocen por las capturas del 28-nov.
+
+Lectura para nuestra web (a validar en N9.15 con nuestras propias medidas):
+- Las tres webs medidas usan **cuerpo de 16–17 px**, títulos serif o display de **28–36 px en móvil** y **48–60 px en escritorio**; nuestro texto base se medirá contra esto.
+- Controles táctiles: NMT mide **36 px** como mínimo en móvil (por encima de los 24 px de WCAG 2.5.8 pero por debajo de los 44 px de Apple); Pitchfork tiene enlaces de **16 px** de alto (por debajo de 24 px, con la excepción de WCAG de enlaces en línea de texto). Referencia: nosotros fijamos mínimo 34 px en N9.7.
+- Ninguna de las tres desborda en horizontal; ADM sí lo hace en móvil (visto en captura).
