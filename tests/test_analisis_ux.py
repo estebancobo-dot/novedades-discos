@@ -39,3 +39,32 @@ def test_las_tareas_del_plan_existen_y_tienen_validacion():
         x = t[f"N9.{n}"]
         assert x.get("valida") and x.get("pasos"), x["id"]
     assert "capturas" in DOC and "AOTY" in DOC
+
+
+# N9.14: una fila por cada captura del usuario y por cada captura de las webs online
+CAPS = (Path(__file__).resolve().parents[1] / "docs/analisis-ux-capturas.md").read_text(encoding="utf-8")
+RAIZ = Path(__file__).resolve().parents[1]
+
+
+def _filas():
+    return {m.group(1).strip() for m in re.finditer(r"^\| ([a-z_]+/[^ |]+?)(?: [^|]*)? \|", CAPS, re.M)}
+
+
+def test_cada_captura_del_usuario_tiene_su_fila():
+    import csv
+    with open(RAIZ / "data/comparativa_referencias.csv", encoding="utf-8") as f:
+        capturas = [r["captura"] for r in csv.DictReader(f)]
+    assert len(capturas) >= 105
+    texto = CAPS
+    faltan = [c for c in capturas if f"| {c.rsplit('.', 1)[0]} |" not in texto
+              and f"| {c.split('-image')[0]} |" not in texto and f"| {c.rsplit('.', 1)[0]}" not in texto]
+    assert not faltan, f"capturas sin fila en docs/analisis-ux-capturas.md: {faltan[:5]}"
+
+
+def test_cada_web_online_tiene_su_ficha_con_sus_capturas():
+    carpetas = sorted(p.name for p in (RAIZ / "docs/estado-del-arte").iterdir() if p.is_dir())
+    assert len(carpetas) >= 7
+    for c in carpetas:
+        assert f"{c}/" in CAPS, f"la web «{c}» no aparece en docs/analisis-ux-capturas.md"
+        n = len(list((RAIZ / "docs/estado-del-arte" / c).glob("*.jpg")))
+        assert n >= 2, c
