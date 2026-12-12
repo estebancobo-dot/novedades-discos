@@ -29,6 +29,7 @@ fases:
   W19: [X123, X124, X125, X126, X127, X128, X129, X130]      # página del artista, solo web (N9.88, A1–A16 de docs/web.md)
   W20: [X131, X132, X133, X134, X135, X136, X137]      # fluidez de la web (N9.94, F1–F8 de docs/web.md «Fluidez y arquitectura de la web»)
   W21: [X138, X139]      # contraste de bordes de campos y foco del panel (N9.24, WCAG 1.4.11 y 2.4.11)
+  W22: [X140]      # artista directo ligero y página estática por artista (N9.95, B1 y B2 de docs/web.md «Detalle de artista»)
   W18: [X120, X121, X122]      # cabecera en una fila, teclado y filtro «Reseñado por» (N9.12, N9.22, N9.62, docs/web.md)
 requisitos:
 - id: R1
@@ -1865,6 +1866,12 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X139
+- id: X140
+  texto: 'N9.95 (B1 y B2): abrir directamente ?artista= pide solo base.json y el fichero del artista (que lleva sus discos), sin inicio.json ni los años de discos; al salir del artista se baja el inicio y se pinta el listado; cada artista tiene una página estática a/<clave>.html con título, og:title, descripción y la lista de sus discos'
+  origen: docs/web.md «Detalle de artista» (B1, B2), docs/arquitectura.md (N9.81-D, D.3)
+  capa: web
+  comprobaciones:
+  - web:X140
 - id: P15
   texto: 'Cada fuente activa aporta algo propio (discos que ninguna otra tiene) y su lectura llega al inicio de la ventana; si no, se avisa para decidir si se apaga o se amplía'
   origen: data/tareas.yaml (N9.87), docs/arquitectura.md (N9.81-D, D.5)

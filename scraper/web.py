@@ -17,6 +17,7 @@ import shutil
 import unicodedata
 import re
 from email.utils import format_datetime
+from urllib.parse import quote
 from xml.sax.saxutils import escape
 
 from .clasificar import Taxonomia, cargar_mapeo
@@ -311,7 +312,7 @@ def main():
         fichas.setdefault(f'{d["fecha"][:7]}-{trozo_ficha(d["id"]):02d}', {})[d["id"]] = det
         # los puntos (interes) no van en el índice: la web los calcula con la fama y los cortes de cada nivel
         indice.append(compactar({**{k: v for k, v in d.items() if k not in CAMPOS_FICHA and k != "interes"}, "n_resenas": len(d["resenas"])}))
-    _paginas_artista(base, discos, salida, artistas, parecidos, fama_art)
+    _paginas_artista(base, discos, salida, artistas, parecidos, fama_art, indice)
     dir_fichas = os.path.join(base, "data/fichas")
     if os.path.isdir(dir_fichas):
         shutil.rmtree(dir_fichas)
@@ -372,6 +373,9 @@ def main():
               "discos": [x for x in completo["discos"] if x["fecha"] >= desde_inicio]}
     with open(os.path.join(base, "data/inicio.json"), "w", encoding="utf-8") as f:
         json.dump(inicio, f, ensure_ascii=False, separators=(",", ":"))
+    # N9.95 (B2): lo mismo sin discos (7 KB comprimidos): con él y el fichero del artista se abre `?artista=` sin bajar `inicio.json` (400 KB)
+    with open(os.path.join(base, "data/base.json"), "w", encoding="utf-8") as f:
+        json.dump({k: v for k, v in inicio.items() if k != "discos"}, f, ensure_ascii=False, separators=(",", ":"))
     _precargar_portadas(base, salida, actualizado)
     _idiomas_en_html(base, idiomas, (config.get("web") or {}).get("idioma_por_defecto") or idiomas[0])
     _previa_portada(base, salida, actualizado, int(cfg_web.get("previa_tarjetas", 6)))
@@ -389,9 +393,14 @@ DEFECTOS_INDICE = {"fecha_exacta": True, "destacado": False, "tipo": "álbum", "
                    "portada_alt": None, "cita": None, "sello": None, "pais": None}
 
 
-def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas: dict, parecidos: dict | None = None, fama_art: dict | None = None) -> None:
+def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas: dict, parecidos: dict | None = None, fama_art: dict | None = None,
+                     indice: list[dict] | None = None) -> None:
     """D1–D3 (W7): site/data/artistas/<clave>.json con el origen y la discografía de cada artista. Varios artistas
-    con el mismo nombre (homónimos) van por separado, cada uno con sus discos (por su identificador de MusicBrainz)."""
+    con el mismo nombre (homónimos) van por separado, cada uno con sus discos (por su identificador de MusicBrainz).
+    N9.95 (B2): con `indice` (los registros ligeros que lleva `data/anio/AAAA.json`), cada fichero lleva además `d`: los discos de Cara A de ese
+    nombre, en el mismo formato. Así `?artista=` se abre con este solo fichero (sin `inicio.json` ni los años enteros de discos). También se
+    escribe para los artistas sin ficha de MusicBrainz (`artistas: []`): para la web tienen discos aunque no tengan origen ni discografía.
+    N9.95 (B1): además, una página estática `a/<clave>.html` por artista (título, `og:*` y `canonical`; ver `_paginas_artista_html`)."""
     parecidos = parecidos or {}
     fama_art = fama_art or {}
     carpeta = os.path.join(base, "data/artistas")
@@ -417,6 +426,13 @@ def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas
         if dz and fans >= (a.get("dz") or {}).get("fans", 0):
             a["dz"] = {"id": dz, "fans": fans}
     clave_de = {m: k for k, g in grupos.items() for m in g["artistas"]}
+    por_clave: dict[str, list[dict]] = {}
+    for x in indice or []:
+        k = clave_archivo(x["artista"])
+        if k:
+            por_clave.setdefault(k, []).append(x)
+    for k, xs in por_clave.items():                 # artistas sin ficha de MusicBrainz: solo con sus discos
+        grupos.setdefault(k, {"nombre": xs[0]["artista"], "artistas": {}})
     for k, g in grupos.items():
         # N9.31: solo los parecidos que también están en la web (así cada uno se puede abrir)
         par = []
@@ -426,8 +442,53 @@ def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas
                 if kk and kk != k and all(y["k"] != kk for y in par):
                     par.append({"k": kk, "n": grupos[kk]["nombre"]})
         with open(os.path.join(carpeta, f"{k}.json"), "w", encoding="utf-8") as f:
-            json.dump({"nombre": g["nombre"], "artistas": list(g["artistas"].values()), **({"parecidos": par[:6]} if par else {})},
+            json.dump({"nombre": g["nombre"], "artistas": list(g["artistas"].values()), **({"parecidos": par[:6]} if par else {}),
+                       **({"d": sorted(por_clave[k], key=lambda x: (x["fecha"], x["id"]), reverse=True)} if k in por_clave else {})},
                       f, ensure_ascii=False, separators=(",", ":"))
+    if indice is not None:
+        _paginas_artista_html(base, grupos, por_clave)
+
+
+def _paginas_artista_html(base: str, grupos: dict, por_clave: dict, maximo_lista: int = 40, idioma: str | None = None) -> int:
+    """N9.95 (B1): una página estática por artista, `site/a/<clave>.html`, como las de disco (`d/<id>.html`) pero indexable: lleva título, `og:*`,
+    `canonical` (con URL_WEB) y la lista de sus discos en el propio HTML; el navegador pasa a `?artista=<nombre>` con JavaScript (sin `meta refresh`,
+    para que quien rastrea la página vea su contenido). Devuelve cuántas escribió."""
+    carpeta = os.path.join(base, "a")
+    if os.path.isdir(carpeta):
+        shutil.rmtree(carpeta)
+    os.makedirs(carpeta)
+    q = {chr(34): "&quot;"}
+    n = 0
+    for k, g in grupos.items():
+        xs = sorted(por_clave.get(k) or [], key=lambda x: (x["fecha"], x["id"]), reverse=True)
+        if not xs:
+            continue
+        nombre = g["nombre"]
+        desc = f"{nombre}: {len(xs)} disco{'s' if len(xs) != 1 else ''} en Cara A. " + " · ".join(f"{x['titulo']} ({x['fecha'][:4]})" for x in xs[:5])
+        img = next((expandir_portada(x.get("portada_grande") or x.get("portada")) for x in xs if x.get("portada") or x.get("portada_grande")), None)
+        meta = ['<meta property="og:type" content="music.musician">',
+                f'<meta property="og:title" content="{escape(nombre, q)} · Cara A">',
+                f'<meta property="og:description" content="{escape(desc, q)}">',
+                f'<meta name="description" content="{escape(desc, q)}">',
+                '<meta property="og:site_name" content="Cara A">']
+        if img and not img.startswith("http") and URL_WEB:
+            img = URL_WEB + img                      # copia propia (img/caa/…): og:image necesita la dirección completa
+        if img and img.startswith("http"):
+            meta += [f'<meta property="og:image" content="{escape(img, q)}">', '<meta name="twitter:card" content="summary">']
+        if URL_WEB:
+            meta += [f'<link rel="canonical" href="{escape(URL_WEB)}a/{k}.html">', f'<meta property="og:url" content="{escape(URL_WEB)}a/{k}.html">']
+        destino = "../?artista=" + quote(nombre, safe="")
+        lista = "".join(f'<li><a href="../d/{x["id"]}.html">{escape(x["titulo"])}</a> ({x["fecha"][:4]})</li>' for x in xs[:maximo_lista])
+        html_a = (f'<!doctype html><html lang="{idioma or "es"}"><head><meta charset="utf-8">'
+                  f'<meta name="viewport" content="width=device-width, initial-scale=1">'
+                  f'<title>{escape(nombre)} · Cara A</title>{"".join(meta)}'
+                  f'<script>var p=new URLSearchParams(location.search);p.set("artista",{json.dumps(nombre, ensure_ascii=False).replace("<", chr(92) + "u003c")});location.replace("../?"+p)</script>'
+                  f'</head><body><h1>{escape(nombre)}</h1><p>{escape(desc)}</p><ul>{lista}</ul>'
+                  f'<p><a href="{destino}">{escape(nombre)} · Cara A</a></p></body></html>')
+        with open(os.path.join(carpeta, f"{k}.html"), "w", encoding="utf-8") as f:
+            f.write(html_a)
+        n += 1
+    return n
 
 
 def medios_filtro(discos: list[dict], salida: list[dict], cfg_fuentes: dict, minimo: int) -> list[dict]:

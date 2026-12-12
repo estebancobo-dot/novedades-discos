@@ -240,6 +240,8 @@ function color(texto) {
 }
 // Anchos en pantalla de la portada de una tarjeta (rejilla de styles.css). Debe coincidir con scraper/web.py.
 const TAMANOS = "(min-width: 900px) 240px, (min-width: 820px) 23vw, (min-width: 560px) 31vw, 46vw";
+// N9.95: la portada grande de la ficha (600 px) en webp cuando el servicio la sirve (Deezer: 47 KB frente a 86 KB en jpg, medido); si falla, vuelve a la jpg (portadaFallida)
+const urlGrande = u => (u || "").replace("/1000x1000-", "/600x600-").replace(/(dzcdn\.net\/.*\/600x600-[^/]*)\.jpg$/, "$1.webp");
 function portadaHTML(d, grande = false, tamanos = TAMANOS) {
   const vacia = `<div class="vacia" aria-hidden="true"></div>`;     // sin portada: marcador neutro, sin texto
   const url = grande ? (d.portada_grande || d.portada) : d.portada;
@@ -252,7 +254,7 @@ function portadaHTML(d, grande = false, tamanos = TAMANOS) {
   if (grande && url && d.portada && url !== d.portada) {
     // ficha (N9.94, F5): la portada «base» es EXACTAMENTE la que ya se ve en el listado (misma dirección, ya en la caché: sale pintada en el primer
     // fotograma); la grande (600 px) se pide detrás y entra con un fundido cuando está descodificada, no por franjas
-    const g = url.replace("/1000x1000-", "/600x600-");
+    const g = urlGrande(url);
     const lista = document.querySelector(`#contenido [data-id="${CSS.escape(d.id)}"] .portada img`);
     const base = lista && lista.complete && lista.naturalWidth > 0 && lista.currentSrc ? lista.currentSrc : portadaMediana(d.portada);
     return `${vacia}<img class="base" src="${esc(base)}" alt="" decoding="${base === lista?.currentSrc ? "sync" : "async"}"><img class="grande" src="${esc(g)}"${alt} alt="" decoding="async" fetchpriority="high" onload="portadaLista(this)" onerror="portadaFallida(this)">`;
@@ -318,8 +320,9 @@ function fusionar(viejo, nuevo) {
 // portada que no carga: primero la versión jpg (si falló la webp), luego la alternativa (Deezer) y, si tampoco, queda el fondo con el nombre
 function portadaFallida(img) {
   const actual = img.currentSrc || img.src || "";
-  if (/\/\d+x\d+-000000-80-0-0\.webp$/.test(actual) && !img.dataset.jpg) {       // N9.94: la webp no está: la jpg de siempre
-    img.dataset.jpg = "1"; img.removeAttribute("srcset"); img.src = actual.replace(/\/\d+x\d+-000000-80-0-0\.webp$/, "/250x250-000000-80-0-0.jpg"); return;
+  if (/\/\d+x\d+-000000-80-0-0\.webp$/.test(actual) && !img.dataset.jpg) {       // N9.94: la webp no está: la jpg de siempre (la grande de la ficha, a su tamaño)
+    img.dataset.jpg = "1"; img.removeAttribute("srcset");
+    img.src = img.classList.contains("grande") ? actual.replace(/\.webp$/, ".jpg") : actual.replace(/\/\d+x\d+-000000-80-0-0\.webp$/, "/250x250-000000-80-0-0.jpg"); return;
   }
   const alt = img.dataset.alt;
   if (alt && img.src !== alt) { img.removeAttribute("data-alt"); img.removeAttribute("srcset"); img.src = alt; } else img.remove();
@@ -1532,10 +1535,11 @@ function cargarAnios(anios) {
       for (const d of x.discos) if (!POR_ID[d.id]) { POR_ID[d.id] = d; DATOS.discos.push(d); }   // se conservan los ya cargados
       ANIOS.set(a, true);
       COMPLETO = todosLosAnios().every(anioCargado);
+      if (COMPLETO) INICIO_PENDIENTE = false;          // los años ya traen todos los discos del índice de inicio
     }).catch(() => { ANIOS.delete(a); FALLO_COMPLETO = true; }));         // sin él, se sigue con lo que hay
   return Promise.all(faltan.map(a => ANIOS.get(a)));
 }
-const cargarCompleto = () => COMPLETO ? Promise.resolve() : cargarAnios(todosLosAnios());
+const cargarCompleto = () => COMPLETO ? Promise.resolve() : Promise.all([cargarInicio(), cargarAnios(todosLosAnios())]);
 // lo reciente: este año y los siguientes (próximos); lo que suele hacer falta al empezar a usar la página
 // N9.75: con conexión lenta (3G o menos) o ahorro de datos no se bajan años enteros (722 KB) «por si acaso»: se pide solo lo que lo visible necesita
 const conexionRapida = () => { const c = navigator.connection; return !c || (!c.saveData && !/^(slow-2g|2g|3g)$/.test(c.effectiveType || "")); };
@@ -1549,15 +1553,43 @@ function aniosNecesarios() {
   const desde = (estado.desde || "0000").slice(0, 4), hasta = (estado.hasta || "9999").slice(0, 4);
   return todos.filter(a => a >= desde && a <= hasta);
 }
+// N9.95 (B2): un artista se abre con su propio fichero (data/artistas/<clave>.json lleva `d`, sus discos en el formato del índice): ni el índice de
+// inicio ni los años enteros de discos. `inicio.json` se pide después (INICIO_PENDIENTE), solo cuando se sale de la página del artista.
+const ARTISTA_PROBADO = new Set(), ARTISTA_LISTO = new Set();
+let INICIO_PENDIENTE = false, INICIO_PROMESA = null;
+const artistaLocal = () => !!estado.artista && ARTISTA_LISTO.has(claveArtista(estado.artista));
+function mezclarDiscos(ds) {
+  const nuevos = ds.filter(d => !POR_ID[d.id]); normalizar(nuevos);
+  for (const d of nuevos) { POR_ID[d.id] = d; DATOS.discos.push(d); }
+}
+function cargarInicio() {
+  if (!INICIO_PENDIENTE) return Promise.resolve();
+  INICIO_PROMESA ??= fetch("data/inicio.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(x => { mezclarDiscos(x.discos); INICIO_PENDIENTE = false; })
+    .catch(() => { INICIO_PENDIENTE = false; FALLO_COMPLETO = true; });         // sin él, se sigue con lo que hay
+  return INICIO_PROMESA;
+}
+function cargarDiscosArtista(nombre) {
+  const k = claveArtista(nombre);
+  return datosArtista(nombre).then(info => { ARTISTA_PROBADO.add(k); if (info && info.d) { mezclarDiscos(info.d); ARTISTA_LISTO.add(k); } });
+}
 function necesitaCompleto() {
+  if (artistaLocal()) return false;
+  if (INICIO_PENDIENTE) return true;
   return !COMPLETO && !FALLO_COMPLETO && aniosNecesarios().some(a => !anioCargado(a));
 }
 
 function actualizar() {
+  if (estado.artista && !COMPLETO && !ARTISTA_PROBADO.has(claveArtista(estado.artista))) {          // N9.95 (B2): solo el fichero del artista
+    escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); contarFiltros();
+    const main = $("#contenido"); main.setAttribute("aria-busy", "true");
+    cargarDiscosArtista(estado.artista).then(() => { main.removeAttribute("aria-busy"); actualizar(); });
+    return;
+  }
   if (necesitaCompleto()) {          // lo pedido está fuera del índice de inicio: se pinta cuando llega el completo (U10)
     escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); contarFiltros();
     const main = $("#contenido"); main.setAttribute("aria-busy", "true");
-    cargarAnios(aniosNecesarios()).then(() => { main.removeAttribute("aria-busy"); actualizar(); });
+    Promise.all([cargarInicio(), cargarAnios(aniosNecesarios())]).then(() => { main.removeAttribute("aria-busy"); actualizar(); });
     return;
   }
   escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); pintar(); contarFiltros();
@@ -1901,7 +1933,7 @@ async function abrirFicha(id) {
     if (otro) abrirFicha(otro).then(() => { const b = $(boton, dlg); (b && !b.disabled ? b : $(".f-nav button:not(:disabled)", dlg))?.focus(); }); };
   // N3.8: los vecinos (anterior y siguiente) se preparan ya: su detalle y su portada grande, para que pasar de uno a otro sea inmediato
   if (pos >= 0) setTimeout(() => { for (const i of [pos + 1, pos - 1, pos + 2]) { const v = POR_ID[NAV_FICHA[i]]; if (!v) continue;
-    (v._detalle || cargarDetalle(v)).catch?.(() => {}); const u = (v.portada_grande || v.portada || "").replace("/1000x1000-", "/600x600-"); if (u) new Image().src = u; } }, 250);
+    (v._detalle || cargarDetalle(v)).catch?.(() => {}); const u = urlGrande(v.portada_grande); if (u) new Image().src = u; } }, 250);
   if (pos >= 0) { $("#fAnterior", dlg).onclick = () => ir(-1, "#fAnterior"); $("#fSiguiente", dlg).onclick = () => ir(1, "#fSiguiente"); }
   // U1: la ficha deja un paso en el historial: "atrás" (el botón del móvil) la cierra sin salir de la web
   dlg.onclose = () => {
@@ -1951,7 +1983,7 @@ function ampliarPortada(dlg, d) {
 function eventos() {
   // N3.6: al apoyar el dedo (o pasar el ratón) sobre un disco ya se piden su detalle y su portada grande, antes de abrirlo
   const precargarFicha = e => { const b = e.target.closest?.("[data-id]"); const d = b && POR_ID[b.dataset.id]; if (!d || d._precargado) return; d._precargado = true;
-    if (!d._detalle) cargarDetalle(d).catch(() => {}); const u = (d.portada_grande || "").replace("/1000x1000-", "/600x600-"); if (u) new Image().src = u; };
+    if (!d._detalle) cargarDetalle(d).catch(() => {}); const u = urlGrande(d.portada_grande); if (u) new Image().src = u; };
   $("#contenido").addEventListener("pointerdown", precargarFicha, { passive: true });
   $("#contenido").addEventListener("mouseover", precargarFicha, { passive: true });
   $("#contenido").addEventListener("click", e => {
@@ -1996,7 +2028,9 @@ function eventos() {
   const detras = () => [...document.body.children].filter(n => n !== panel && !/^(SCRIPT|DIALOG)$/.test(n.tagName) && !n.contains(panel));
   const abrir = () => { panel.hidden = false; document.documentElement.classList.add("con-panel");
     detras().forEach(n => n.inert = true);
-    $("#abrirFiltros").setAttribute("aria-expanded", "true"); pintarPanel(); $("#cerrarFiltros").focus({ preventScroll: true });
+    $("#abrirFiltros").setAttribute("aria-expanded", "true"); pintarPanel();
+    if (INICIO_PENDIENTE) cargarInicio().then(() => { if (!$("#panel").hidden) pintarPanel(); });      // N9.95: las cuentas del panel necesitan el inicio
+    $("#cerrarFiltros").focus({ preventScroll: true });
   };
   const cerrar = () => { const abierto = !panel.hidden; panel.hidden = true; document.documentElement.classList.remove("con-panel");
     detras().forEach(n => n.inert = false);
@@ -2131,8 +2165,16 @@ function eventos() {
 // U10: primero el índice de inicio (lo que enseña la portada); el completo, después y solo cuando hace falta.
 // N9.94 (F3): se pide ya (index.html lo precarga en <head>): antes esperaba hasta 600 ms a las primeras portadas y la cadena HTML → app.js → datos iba en serie.
 const IDIOMA_LISTO = cargarIdioma(idiomaInicial()).then(() => aplicarTextos());   // los textos fijos ya en su idioma, sin esperar a los datos
-Promise.all([fetch("data/inicio.json")
-  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), IDIOMA_LISTO])
+// N9.95 (B2): con `?artista=` (y sin ficha en la dirección) se piden solo base.json (el inicio sin discos, 7 KB) y el fichero del artista (que lleva sus discos);
+// si alguno falta (publicación antigua, artista sin fichero) se vuelve al camino de siempre: inicio.json.
+const pedirJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+const ARTISTA_DIRECTO = new URLSearchParams(location.search).get("artista") && !/disco=/.test(location.hash) ? new URLSearchParams(location.search).get("artista") : "";
+const ARRANQUE = (ARTISTA_DIRECTO ? Promise.all([pedirJSON("data/base.json"), datosArtista(ARTISTA_DIRECTO)]).then(([base, art]) => {
+  if (!art || !art.d) throw new Error("sin discos en el fichero del artista");
+  INICIO_PENDIENTE = true; const k = claveArtista(ARTISTA_DIRECTO); ARTISTA_PROBADO.add(k); ARTISTA_LISTO.add(k);
+  return { ...base, discos: art.d };
+}).catch(() => { INICIO_PENDIENTE = false; ARTISTA_PROBADO.clear(); ARTISTA_LISTO.clear(); return pedirJSON("data/inicio.json"); }) : pedirJSON("data/inicio.json"));
+Promise.all([ARRANQUE, IDIOMA_LISTO])
   .then(([datos]) => {
     DATOS = datos;
     HOY = datos.actualizado;
@@ -2168,8 +2210,9 @@ Promise.all([fetch("data/inicio.json")
     const USO = ["scroll", "pointerdown", "keydown", "touchstart"];
     // N9.75: con conexión lenta o ahorro de datos no se baja el año (722 KB) por tocar la pantalla: se pide cuando lo necesita lo que se hace
     const rapida = conexionRapida();
-    const alUsar = () => { for (const ev of USO) removeEventListener(ev, alUsar, true); if (rapida) setTimeout(cargarRecientes, 1500); };
+    const alUsar = () => { for (const ev of USO) removeEventListener(ev, alUsar, true); if (rapida && !estado.artista) setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 0)))(cargarRecientes, { timeout: 8000 }), 1500); };      // N9.95: en un hueco, no en pleno gesto
     for (const ev of USO) addEventListener(ev, alUsar, { capture: true, passive: true });
+    if (INICIO_PENDIENTE && conexionRapida()) setTimeout(() => { if (INICIO_PENDIENTE) cargarInicio(); }, 10000);      // N9.95: el inicio, ya a mano por si se sale del artista
     const m = location.hash.match(/disco=([^&]+)/);
     if (m) {            // enlace a un disco: debajo queda la portada, para que "atrás" cierre la ficha y no la web
       history.replaceState(null, "", location.pathname + location.search);
