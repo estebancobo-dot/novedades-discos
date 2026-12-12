@@ -394,7 +394,7 @@ def test_las_esperas_y_reintentos_de_red_salen_de_la_configuracion(tmp_path, mon
     n.sesion = Caida()
     with pytest.raises(ConnectionError):
         n.get("https://web.example/caida")
-    assert Caida.llamadas == 2 and esperas == [7.0]
+    assert Caida.llamadas == 2 and len(esperas) == 1 and 7.0 <= esperas[0] <= 7.0 * 1.25 + 1e-9   # E5: con aleatoriedad
 
 
 def test_la_configuracion_trae_todas_las_constantes_de_http_y_pipeline():
