@@ -51,3 +51,46 @@ Prueba con las 479 etiquetas que ya tienen subgénero válido (regla, Wikidata o
 | Embeddings MiniLM, sin umbral | 100 % | 48 % | inservible |
 
 **Decisión: no se adoptan** para clasificar etiquetas; la regla de palabras + Wikidata + los géneros de Deezer rinden más. Sin medir todavía: volcado de MusicBrainz (para cobertura de discos por mes, requiere workflow aparte).
+
+## Resultados medidos (12-dic) — N0.21 y N0.23
+
+Todo con modelos gratuitos y de código abierto, ejecutados en la sesión (CPU) y sin gastar nada.
+
+### Sentimiento de la reseña frente a su nota real (N0.23 c)
+Modelo DistilBERT-SST2 (ONNX cuantizado, Xenova/distilbert-base-uncased-finetuned-sst-2-english) sobre el titular o extracto de
+2.985 reseñas con nota (convertida a escala de 10):
+
+| Medida | Resultado |
+|---|---|
+| Correlación (Spearman) entre probabilidad positiva y nota | 0,23 |
+| AUC notas ≥ 8 frente a ≤ 6 | 0,70 |
+| Acierto positiva/no (nota ≥ 7) | 72,6 % (decir siempre «positiva» acierta el 79,4 %) |
+| Probabilidad media por nota | 3→0,41 · 5→0,47 · 7→0,75 · 9→0,82 |
+
+**Decisión: no se adopta.** Sube con la nota pero débilmente, y es peor que no hacer nada en acierto. Los titulares y extractos casi
+nunca dicen la valoración; ponerle nota a una reseña sin nota con esto sería inventar un dato.
+
+### NLI (inferencia de lenguaje) frente a las etiquetas ya clasificadas (N0.23 d)
+Modelo DeBERTa-v3-xsmall NLI (ONNX cuantizado, Xenova/nli-deberta-v3-xsmall): para cada etiqueta, «This music is <subgénero>.» con cada
+uno de los subgéneros de la taxonomía; 479 etiquetas con subgénero válido, como referencia las ya clasificadas:
+
+| Umbral de seguridad | Responde | Precisión |
+|---|---:|---:|
+| ninguno | 100 % | 33 % |
+| 0,5 | 61 % | 47 % |
+| 0,7 | 46 % | 50 % |
+| 0,9 | 11 % | 57 % |
+| *Regla de palabras (en uso)* | *56 %* | *88 %* |
+
+**Decisión: no se adopta.** Con cualquier umbral la precisión es muy inferior a la de la regla de palabras.
+
+### Títulos parecidos para detectar duplicados (N0.21, rapidfuzz)
+En los 12.840 discos, pares del mismo artista con títulos casi iguales (≥ 88): 153; casi todos son «Vol. 3» frente a «Vol. 4» (volúmenes
+distintos). Exigiendo además los mismos números o cifras romanas quedan 20 pares; unos 15 eran el mismo disco (erratas como
+«Cursum perficio»/«Cursom Perficio», «Tanzneid»/«Tanzeid», sufijo «(Live)») y 5 no (versión nueva, «Tokyo»/«NY»).
+
+**Decisión: se adopta solo como aviso** (`duplicados_parecidos` en `validar.py`, límite 30 pares): no se unen solos porque ≈ 25 % de los pares
+no lo son. Detectado, no corregido: 15 discos duplicados de 12.840 (0,1 %).
+
+### Volcado de MusicBrainz como universo (N0.21 / N0.23 a)
+Hecho el 8-dic (§ N0.20): universo medido en `data/universo_mb.json`; comprobación `cobertura_universo` activa (46,1 % con 2 o más etiquetas y alguna de las nuestras).
