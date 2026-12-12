@@ -16,8 +16,12 @@ on:
       modo:
         description: "incremental (últimas semanas) o completa (toda la ventana)"
         type: choice
-        options: [incremental, completa, publicar]   # «publicar»: ya no hace nada (la publicación vive en publicar.yml); se conserva para no romper versiones antiguas de publicar-rama.yml
+        options: [incremental, completa, publicar, reanudar]   # «publicar»: ya no hace nada (la publicación vive en publicar.yml); se conserva para no romper versiones antiguas de publicar-rama.yml
         default: incremental
+      intento:
+        description: "Interno (A5): nº de autorrelanzados seguidos tras una parada parcial; no tocar"
+        type: string
+        default: "0"
       fases:
         description: "Opcional: solo estas fases, separadas por comas (p. ej. mapear,clasificar_2,web). Vacío = todas"
         type: string
@@ -33,8 +37,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
   actions: write                # para pedir la publicación de la web (publicar.yml) al terminar en main
 
 concurrency:
@@ -104,7 +106,7 @@ jobs:
           # y se perdieron 5 h 40 min de trabajo.)
           # --preserve-status: si el pipeline para ordenadamente (código 75), el paso ve ese 75 y no un 124 genérico.
           LIMITE="timeout --preserve-status -s TERM 320m"
-          if [ "$EVENTO" = "schedule" ] && [ "$CRON" = "47 4 * * *" ]; then
+          if [ "$MODO" = "reanudar" ] || { [ "$EVENTO" = "schedule" ] && [ "$CRON" = "47 4 * * *" ]; }; then
             ORDEN="python -m scraper.pipeline --solo-reanudar --git"
           elif [ "$MODO" = "completa" ]; then
             ORDEN="python -m scraper.pipeline --git"
@@ -140,7 +142,7 @@ jobs:
       # código las valida contra la taxonomía antes de aplicarlas.
       - name: ¿Hay etiquetas pendientes para Claude?
         id: pendientes
-        if: github.event.schedule != '47 4 * * *' && steps.fases.outputs.resultado == 'ok'     # solo en la semanal o a mano, no en la reanudación diaria, y solo si la carga terminó
+        if: github.event.schedule != '47 4 * * *' && inputs.modo != 'reanudar' && steps.fases.outputs.resultado == 'ok'     # solo en la semanal o a mano, no en la reanudación diaria, y solo si la carga terminó
         env:
           TOKEN_CLAUDE: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
@@ -212,7 +214,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/cache-datos"
           rutas=$(ls -d data/cache/http data/cache/lecturas 2>/dev/null || true)
           if [ -z "$rutas" ]; then echo "Sin páginas ni lecturas que guardar"; exit 0; fi
-          tar -I 'zstd -T0 -3' -cf "$RUNNER_TEMP/cache-datos/cache.tar.zst" $rutas
+          # código 1 de tar = «un fichero cambió mientras se leía» (un proceso cancelado aún escribía): el paquete vale; otros códigos, fallo
+          tar -I 'zstd -T0 -3' -cf "$RUNNER_TEMP/cache-datos/cache.tar.zst" $rutas || { c=$?; [ "$c" -eq 1 ] || exit "$c"; echo "::warning title=Caché empaquetada con cambios::un fichero cambió mientras se empaquetaba"; }
           echo "empaquetada=si" >> "$GITHUB_OUTPUT"
           ls -lh "$RUNNER_TEMP/cache-datos/cache.tar.zst"
       - name: Guardar páginas y lecturas para la próxima ejecución
@@ -222,6 +225,23 @@ jobs:
         with:
           path: ${{ runner.temp }}/cache-datos/cache.tar.zst
           key: cache-datos-${{ github.run_id }}
+      # A5: tras una parada parcial no se espera al cron diario (retrasos de 11-17 h): se pide otra ejecución que reanude.
+      # Tope de 4 seguidas para que una fase que no avanza no encadene ejecuciones sin fin.
+      - name: Relanzar para reanudar (parada parcial)
+        if: always() && steps.fases.outputs.resultado == 'parcial'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INTENTO: ${{ inputs.intento }}
+          REPO: ${{ github.repository }}
+        run: |
+          n=${INTENTO:-0}
+          case "$n" in ''|*[!0-9]*) n=0;; esac
+          if [ "$n" -ge 4 ]; then
+            echo "::warning title=Sin más relanzados::Ya van 4 reanudaciones seguidas: lo sigue la ejecución diaria."
+            exit 0
+          fi
+          gh workflow run semanal.yml --repo "$REPO" --ref main -f modo=reanudar -f intento=$((n + 1)) \
+            || echo "::warning title=No se pudo relanzar::La ejecución diaria reanudará."
       - name: Resumen (fases y estado de cada fuente)
         if: always()
         run: |

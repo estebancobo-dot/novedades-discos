@@ -83,6 +83,14 @@ def rutas_fuera_de_git(config: dict | None = None) -> list[str]:
     return [r for r in (_rel(rutas.get(k) or FUERA_DE_GIT.get(k, "")) for k in claves) if r]
 
 
+NO_CRITICAS = ["informe", "referencias", "auditoria"]
+
+
+def fases_no_criticas(config: dict | None = None) -> list[str]:
+    """D.1.1/D.6.2: fases cuyo fallo no detiene la ejecución (data/config.yaml → persistencia.fases_no_criticas)."""
+    return list(_pers(config).get("fases_no_criticas", NO_CRITICAS))
+
+
 def rutas_de_git(config: dict | None = None) -> list[str]:
     return list(_pers(config).get("git_rutas") or GIT_RUTAS)
 
@@ -220,6 +228,36 @@ def _correr(argv: list[str], espera_parada: float = 90) -> int:
         _hijo = None
 
 
+def contar_ficheros_nuevos(carpeta: str, desde: float) -> int:
+    """A7: páginas/lecturas escritas en la caché desde `desde` (cada fichero nuevo es una llamada real; lo ya guardado no cuenta)."""
+    n = 0
+    for _raiz, _dirs, ficheros in os.walk(carpeta):
+        for f in ficheros:
+            try:
+                if os.stat(os.path.join(_raiz, f)).st_mtime >= desde:
+                    n += 1
+            except OSError:
+                pass
+    return n
+
+
+def registrar_metricas(estado: dict, config: dict | None = None, maximo: int = 52) -> dict:
+    """A7: añade esta ejecución al histórico data/metricas_carga.json (segundos y llamadas reales por fase). Devuelve el registro."""
+    config = config if config is not None else cargar_config()
+    fases = {n: {"segundos": v.get("segundos", 0), "llamadas_nuevas": v.get("cache_nuevos", 0), "estado": v.get("estado")}
+             for n, v in (estado.get("fases") or {}).items() if v.get("segundos") is not None}
+    reg = {"inicio": estado.get("inicio"), "fin": ahora(), "modo": estado.get("modo"), "terminada": bool(estado.get("terminada")),
+           "segundos": sum(f["segundos"] for f in fases.values()), "llamadas_nuevas": sum(f["llamadas_nuevas"] for f in fases.values()),
+           "fases": fases}
+    p = ruta((config.get("rutas") or {}).get("metricas_carga", "data/metricas_carga.json"))
+    hist = cargar_estado(p)
+    hist = hist if isinstance(hist, dict) and isinstance(hist.get("ejecuciones"), list) else {"ejecuciones": []}
+    hist["ejecuciones"] = [e for e in hist["ejecuciones"] if e.get("inicio") != reg["inicio"]] + [reg]
+    hist["ejecuciones"] = hist["ejecuciones"][-maximo:]
+    guardar_json(p, hist, ensure_ascii=False, indent=1)
+    return reg
+
+
 def escribir_estado() -> None:
     """docs/estado.md al día (qué está hecho, en marcha y pendiente) sin que el usuario tenga que preguntar."""
     from .estado import escribir_sin_fallar
@@ -355,8 +393,23 @@ def _main(args: list[str]) -> int:
             r = _correr(argv, espera_parada)
         fase = estado["fases"][nombre]
         fase.update({"fin": ahora(), "segundos": round(time.time() - t0)})
+        try:
+            fase["cache_nuevos"] = sum(contar_ficheros_nuevos(os.path.join(RAIZ, r), t0) for r in rutas_fuera_de_git(config))
+        except Exception:                                   # noqa: BLE001 — una métrica nunca para la carga
+            pass
         if r == codigo_parcial(config) or (_PARANDO.is_set() and r != 0):
             return _cerrar_parcial(p_estado, estado, config, git, nombre, "tiempo" if _PARANDO.is_set() else "parcial")
+        if r != 0 and nombre in fases_no_criticas(config):
+            # D.1.1/D.6.2: informe, referencias y auditoría son de control: si fallan, se apunta el aviso y la ejecución sigue
+            # (antes un fallo de `informe` impedía `validar`, `auditoria` y el aviso). No se reintentan en la reanudación.
+            fase.update({"estado": "hecha", "aviso": f"fase no crítica: falló (código {r})", "codigo": r})
+            estado.setdefault("avisos", []).append(f"{nombre}: falló (código {r}); no es crítica y la ejecución siguió")
+            print(f"!! La fase {nombre} ha fallado (código {r}) pero no es crítica: sigo.", flush=True)
+            _guardar(p_estado, estado)
+            escribir_estado()
+            if git:
+                git_guardar(f"Datos ({modo}): fase {nombre} fallida (no crítica)", config=config)
+            continue
         if r != 0:
             fase["estado"] = "fallida"
             fase["codigo"] = r
@@ -377,6 +430,10 @@ def _main(args: list[str]) -> int:
     estado["fin"] = ahora()
     estado.pop("parcial", None)
     _guardar(p_estado, estado)
+    try:
+        registrar_metricas(estado, config)
+    except Exception as e:                                  # noqa: BLE001
+        print(f"(métricas no guardadas: {type(e).__name__}: {e})", flush=True)
     escribir_estado()
     if git:
         git_guardar(f"Datos ({modo}): ejecución terminada", config=config)

@@ -174,6 +174,20 @@ def por_palabras(etiqueta: str, tax: Taxonomia) -> str | None:
     return None
 
 
+def reabrir_ninguno_wikidata(mapeo: dict, cfg: dict, hoy: dt.date) -> int:
+    """T-M3: una respuesta negativa de Wikidata no es definitiva: pasados `reintento_ninguno_wikidata_dias` vuelve a
+    «pendiente», como mucho `reintento_ninguno_maximo` por ejecución (las más viejas primero). Las de origen «regla» no."""
+    dias, tope = int(cfg.get("reintento_ninguno_wikidata_dias", 180)), int(cfg.get("reintento_ninguno_maximo", 200))
+    if dias <= 0 or tope <= 0:
+        return 0
+    limite = (hoy - dt.timedelta(days=dias)).isoformat()
+    viejas = sorted((k for k, v in mapeo.items() if v["subgenero"] == "ninguno" and v.get("origen") == "wikidata"
+                     and v.get("fecha") and v["fecha"] < limite), key=lambda k: mapeo[k]["fecha"])[:tope]
+    for k in viejas:
+        mapeo[k]["subgenero"] = "pendiente"
+    return len(viejas)
+
+
 def main(args: list[str] | None = None) -> int:
     args = sys.argv[1:] if args is None else args
     config = cargar_config()
@@ -181,9 +195,12 @@ def main(args: list[str] | None = None) -> int:
     tax = Taxonomia(cargar_yaml(config["rutas"]["taxonomia"]))
     p = ruta(config["rutas"]["mapeo_etiquetas"])
     mapeo = cargar_mapeo(p)
+    hoy = dt.date.today().isoformat()
+    reabiertas = reabrir_ninguno_wikidata(mapeo, (config.get("mapear") or {}), dt.date.today())
+    if reabiertas:
+        print(f"Reintento escalonado: {reabiertas} «ninguno» de Wikidata con respuesta vieja vuelven a pendiente")
     pend = sorted((k for k, v in mapeo.items() if v["subgenero"] == "pendiente"),
                   key=lambda k: -int(mapeo[k].get("veces") or 0))[:maximo]
-    hoy = dt.date.today().isoformat()
     # 0) Regla sin coste: sin ninguna palabra de género → "ninguno" (nombres, títulos, sellos, lugares).
     #    Revisada a mano en una muestra (28-nov-2026): 3202 de 3776 etiquetas, sin errores en la muestra.
     reglas = cargar_yaml(config["rutas"]["taxonomia"]).get("reglas") or {}
@@ -229,7 +246,8 @@ def main(args: list[str] | None = None) -> int:
         print(f"LLM ({llm.modelo}): {len(respuestas)} etiquetas · {llm.uso}" + (f" · error: {llm.error}" if llm.error else ""))
         pend = [k for k in pend if mapeo[k]["subgenero"] == "pendiente"]
     else:
-        print("LLM: sin clave configurada; se usa solo Wikidata")
+        print("LLM: apagado en la configuración o sin clave (Claude entra por el workflow); se usa solo Wikidata"
+              if not (cfg_llm.get("activo", True)) else "LLM: sin clave configurada (Claude entra por el workflow); se usa solo Wikidata")
     # 2) Wikidata para lo que quede
     wd = Wikidata(Navegador(config, RAIZ))
     hechas = sin_respuesta = con_sub = 0

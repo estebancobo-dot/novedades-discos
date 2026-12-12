@@ -258,3 +258,21 @@ def test_segunda_pasada_sin_cambios_se_salta_y_cuenta_los_que_cambian(tmp_path, 
     C.main()
     est2 = json.loads((tmp_path / "estado_fuentes.json").read_text(encoding="utf-8"))["clasificacion"]
     assert est2["version_reglas"] != est["version_reglas"] and est2["cambian_subgenero_segunda_pasada"] == 1
+
+def test_disco_danado_no_para_la_fase(tmp_path, monkeypatch):
+    """T-C1: un registro roto se aparta con su motivo y los demás siguen."""
+    import json
+    import shutil
+    from scraper import clasificar as c
+    cfg = c.cargar_config()
+    for k in ("candidatos", "descartados", "discos", "mapeo_etiquetas", "estado_fuentes"):
+        cfg["rutas"][k] = str(tmp_path / (k + ".json" if k != "mapeo_etiquetas" else "mapeo.yaml"))
+    monkeypatch.setattr(c, "cargar_config", lambda: cfg)
+    monkeypatch.setattr(c, "ruta", lambda r: r if str(r).startswith("/") else __import__("os").path.join(str(__import__("scraper.config", fromlist=["RAIZ"]).RAIZ), r))
+    base = {"artista": "A", "titulo": "T", "fecha": "2026-01-01", "fuentes": [{"id": "x"}]}
+    malo = dict(base, artista="B", deezer=5)
+    (tmp_path / "candidatos.json").write_text(json.dumps([base, malo]))
+    (tmp_path / "descartados.json").write_text("[]")
+    c.main()
+    desc = json.load(open(tmp_path / "descartados.json"))
+    assert any(x["motivo"] == "clasificación: registro dañado" for x in desc)

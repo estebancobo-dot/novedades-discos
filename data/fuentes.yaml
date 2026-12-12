@@ -85,11 +85,10 @@ fuentes:
   web: https://savingcountrymusic.com
   familia: country
   rol: resena
-  lector: rss
-  urls: [https://savingcountrymusic.com/feed/]
-  # 30-nov: hasta el principio de la ventana (se para sola al llegar a lo anterior); antes 25 páginas
-  # solo llegaban a unos meses atrás y faltaban reseñas de enero–junio (p. ej. Ella Langley – Dandelion)
-  paginacion: {plantilla: "https://savingcountrymusic.com/feed/?paged={n}", desde: 2, hasta: 400}
+  lector: wp_rest
+  urls: [https://savingcountrymusic.com/wp-json/wp/v2/posts]
+  # 12-dic: REST de WordPress en lugar de feed/?paged=N (comprobado en vivo: JSON 200, robots.txt lo permite, `after=2025-01-01` filtra la ventana)
+  wp_rest: {per_page: 100, max_paginas: 60, despues: "2025-01-01"}      # F1-11: 1.254 entradas desde 2025 ≈ 13 peticiones
   filtro: '^Album Review'
   patrones:
     - '^Album Review\s*[–-]\s*(?P<artista>.+?)\s*[–-]\s*{{T}}'
@@ -103,9 +102,10 @@ fuentes:
   web: https://savingcountrymusic.com
   familia: country
   rol: noticia
-  lector: rss
-  urls: [https://savingcountrymusic.com/feed/]
-  paginacion: {plantilla: "https://savingcountrymusic.com/feed/?paged={n}", desde: 2, hasta: 25}
+  lector: wp_rest
+  urls: [https://savingcountrymusic.com/wp-json/wp/v2/posts]
+  # 12-dic: REST de WordPress en lugar de feed/?paged=N (comprobado en vivo: JSON 200, robots.txt lo permite, `after=2025-01-01` filtra la ventana)
+  wp_rest: {per_page: 100, max_paginas: 60, despues: "2025-01-01"}      # F1-12
   excluir: '^Album Review'
   patrones: *noticias
 
@@ -131,17 +131,18 @@ fuentes:
   web: https://www.whiskeyriff.com
   familia: country
   rol: noticia
-  lector: rss
-  urls: [https://www.whiskeyriff.com/feed/]
-  # 30-nov: hasta el principio de la ventana (se para sola al llegar a lo anterior); antes 40 páginas
-  # solo llegaban a unos meses atrás y faltaban reseñas de enero–junio (p. ej. Ella Langley – Dandelion)
-  paginacion: {plantilla: "https://www.whiskeyriff.com/feed/?paged={n}", desde: 2, hasta: 400}
+  lector: wp_rest
+  urls: [https://www.whiskeyriff.com/wp-json/wp/v2/posts]
+  # 12-dic: REST de WordPress en lugar de feed/?paged=N (comprobado en vivo: JSON 200, robots.txt lo permite, `after=2025-01-01` filtra la ventana)
+  # F1-09: 12.029 entradas desde 2025 (121 peticiones sin filtro); con `buscar: album` salen 4.319 (≈ 44 peticiones, medido en vivo).
+  # Crawl-delay 10 s en su robots.txt (data/config.yaml). Limitación: solo entradas que contienen «album» en título o texto.
+  wp_rest: {per_page: 100, max_paginas: 60, buscar: album, despues: "2025-01-01"}
   patrones: *noticias
 
 - id: popmatters
   nombre: PopMatters – reseñas de discos
   web: https://www.popmatters.com
-  activa: true                  # 11-dic (N0.27): robots.txt permite el feed; ≈200 entradas, 80 de «Music Reviews» en 2 meses
+  activa: true                  # 11-dic (N0.27) la activó; 12-dic F1-07: su servidor (ModSecurity) responde 406 incluso a /robots.txt, así que no consta que el robots permita el feed; si la carga sale «bloqueada», apagarla (sin saltar el bloqueo)
   familia: todas
   rol: resena
   lector: rss
@@ -176,12 +177,11 @@ fuentes:
   web: https://twangville.com
   familia: country
   rol: resena
-  lector: rss
-  urls: [https://twangville.com/feed/]
-  # 30-nov: hasta el principio de la ventana (se para sola al llegar a lo anterior); antes 20 páginas
-  # solo llegaban a unos meses atrás y faltaban reseñas de enero–junio (p. ej. Ella Langley – Dandelion)
-  paginacion: {plantilla: "https://twangville.com/feed/?paged={n}", desde: 2, hasta: 400}
-  excluir: '(?i)^(Monday Morning Video|Now & Then|Videos?\b|Playlist|Podcast)'
+  lector: wp_rest
+  urls: [https://twangville.com/wp-json/wp/v2/posts]
+  # 12-dic: REST de WordPress en lugar de feed/?paged=N (comprobado en vivo: JSON 200, robots.txt lo permite, `after=2025-01-01` filtra la ventana)
+  wp_rest: {per_page: 100, max_paginas: 60, despues: "2025-01-01"}      # F1-14: 538 entradas desde 2025 ≈ 6 peticiones
+  excluir: '(?i)^(Monday Morning Video|Now & Then|Videos?\b|Playlist|Podcast)|\bPremiere\b'   # 12-dic F1-19: 41 de 284 items eran «a Premiere from X»
   patrones:
     - '^(?:Readers[’'']\s*Pick:\s*)?(?P<artista>[^–:\n]+?)\s+–\s+(?P<titulo>[^–\n]+)$'
 
@@ -245,11 +245,10 @@ fuentes:
   familia: country
   familia_sin_subgenero: country   # 6-dic: reseña Americana y country; sin etiqueta de género ajena, el disco entra en su familia (Diana Darby – Otterson)
   rol: resena
-  lector: rss
-  urls: [https://klofmag.com/feed/]
-  # 30-nov: hasta el principio de la ventana (se para sola al llegar a lo anterior); antes 30 páginas
-  # solo llegaban a unos meses atrás y faltaban reseñas de enero–junio (p. ej. Ella Langley – Dandelion)
-  paginacion: {plantilla: "https://klofmag.com/feed/?paged={n}", desde: 2, hasta: 400}
+  lector: wp_rest
+  urls: [https://klofmag.com/wp-json/wp/v2/posts]
+  # 12-dic: REST de WordPress en lugar de feed/?paged=N (comprobado en vivo: JSON 200, robots.txt lo permite, `after=2025-01-01` filtra la ventana)
+  wp_rest: {per_page: 100, max_paginas: 60, despues: "2025-01-01"}      # F1-15: 1.658 entradas desde 2025 ≈ 17 peticiones
   excluir: '(?i)(interview|^KLOF No|premiere|\blive at\b|session|playlist|in conversation|reissue|re-?release|remaster|anniversary)'
   patrones:
     - '^(?P<artista>[^–:\n“"‘]+?)\s+–\s+(?P<titulo>[^–\n]+)$'
@@ -398,11 +397,10 @@ fuentes:
   familia: hardrock
   rol: resena
   mixta: true
-  lector: rss
-  urls: [https://metalplanetmusic.com/feed/]
-  # 30-nov: hasta el principio de la ventana (se para sola al llegar a lo anterior); antes 60 páginas
-  # solo llegaban a unos meses atrás y faltaban reseñas de enero–junio (p. ej. Ella Langley – Dandelion)
-  paginacion: {plantilla: "https://metalplanetmusic.com/feed/?paged={n}", desde: 2, hasta: 400}
+  lector: wp_rest
+  urls: [https://metalplanetmusic.com/wp-json/wp/v2/posts]
+  # 12-dic: REST de WordPress en lugar de feed/?paged=N (comprobado en vivo: JSON 200, robots.txt lo permite, `after=2025-01-01` filtra la ventana)
+  wp_rest: {per_page: 100, max_paginas: 60, despues: "2025-01-01"}      # F1-17: 2.276 entradas desde 2025 ≈ 23 peticiones
   filtro: '(?i)^(album|ep) review'
   patrones:
     - '(?i)^(?P<tipo>Album|EP) Review\s*:\s*(?P<artista>.+?)\s+[–:-]\s+(?:{{T}}|(?P<titulo_5>[^(\n]+?))\s*(?:\((?P<extra>[^)]*)\))?\s*$'
@@ -430,6 +428,7 @@ fuentes:
   mixta: true
   lector: texto
   fecha_es: publicacion
+  fecha_por_enlace: true        # F1-02 (12-dic): cada reseña lleva <time datetime> junto a su enlace (comprobado en vivo)
   urls: [https://www.loudersound.com/reviews]
   # 30-nov: hasta el principio de la ventana (se para sola al llegar a lo anterior); antes 12 páginas
   # solo llegaban a unos meses atrás y faltaban reseñas de enero–junio (p. ej. Ella Langley – Dandelion)
@@ -922,7 +921,7 @@ fuentes:
   anio_desde_url: '/(\d{4})best\.cgi'
   urls: []
   paginacion:
-    anios: {plantilla: "https://heavyharmonies.com/cgi-bin/{anio}best.cgi", desde: 2016, hasta: actual}
+    anios: {plantilla: "https://heavyharmonies.com/cgi-bin/{anio}best.cgi", desde: 2019, hasta: actual}   # 12-dic F3-23: 2016–2018 tienen otro formato y no dan items
   texto:
     marcas: {"b, strong": ["**", "**"]}
   patrones:
@@ -953,7 +952,7 @@ fuentes:
   anio_desde_url: '(\d{4})'
   urls: []
   paginacion:
-    anios: {plantilla: "https://savingcountrymusic.com/{anio}-saving-country-music-album-of-the-year-nominees/", desde: 2020, hasta: actual}
+    anios: {plantilla: "https://savingcountrymusic.com/{anio}-saving-country-music-album-of-the-year-nominees/", desde: 2025, hasta: actual}   # 12-dic F3-13: 2020–2024 dan 404 en cada carga (no existe esa URL antes de 2025)
   texto:
     selector: article
     marcas: {"em, i": "«»", "strong, b": ["**", "**"]}
@@ -969,7 +968,7 @@ fuentes:
   anio_desde_url: 'albums-(\d{4})'
   urls: []
   paginacion:
-    anios: {plantilla: "https://holler.country/lists/essentials/best-country-music-albums-{anio}/", desde: 2024, hasta: actual}
+    anios: {plantilla: "https://holler.country/lists/essentials/best-country-music-albums-{anio}/", desde: 2025, hasta: actual}   # 12-dic F3-14: 2024 da 404 en cada carga
   texto:
     marcas: {"h2, h3, h4": ["##", ""]}
   patrones:
@@ -1038,6 +1037,7 @@ fuentes:
 - id: paste_mejores
   nombre: Paste – The 50 best albums
   web: https://www.pastemagazine.com
+  activa: false                 # 12-dic F3-22: Cloudflare (cf-mitigated: challenge) da bloqueo en cada carga; no se intenta saltar. Su robots.txt prohíbe además anthropic-ai/GPTBot. Sonda mensual pendiente
   familia: todas
   rol: lista_anual
   lector: texto
@@ -1269,8 +1269,8 @@ fuentes:
   mixta: true          # indie de todo tipo: solo suma reseñas a discos ya conocidos o con subgénero propio
   lector: rss
   # robots.txt permite leer; sin verificación anti-bots (comprobado 6-dic-2026)
-  urls: [https://www.beatsperminute.com/feed/]
-  paginacion: {plantilla: "https://www.beatsperminute.com/feed/?paged={n}", desde: 2, hasta: 40}
+  urls: [https://beatsperminute.com/feed/]   # 12-dic F3-10: sin www (comprobado 200 sin redirección)
+  paginacion: {plantilla: "https://beatsperminute.com/feed/?paged={n}", desde: 2, hasta: 40}
   filtro: '^Album Review'
   patrones:
     - '^Album Review:\s*(?P<artista>[^\n]{1,80}?)\s+[–-]\s+(?P<titulo>[^\n]{1,120})$'
@@ -1282,6 +1282,7 @@ fuentes:
   rol: resena
   mixta: true
   lector: rss
+  activa: false                 # dominio suspendido (302 a página de cuenta suspendida, 12-dic-2026; F3-01)
   # robots.txt permite leer (comprobado 8-dic-2026); titulares «Título – Artista»
   urls: [https://folkandtumble.com/audio-category/album-reviews/feed/]
   paginacion: {plantilla: "https://folkandtumble.com/audio-category/album-reviews/feed/?paged={n}", desde: 2, hasta: 30}
@@ -1294,9 +1295,10 @@ fuentes:
   familia: folk
   rol: resena
   mixta: true
-  lector: rss
+  lector: wp_rest
   # robots.txt permite leer (comprobado 6-dic-2026); titulares «ARTISTA – Título (referencia)»
-  urls: [https://www.folking.com/feed/]
-  paginacion: {plantilla: "https://www.folking.com/feed/?paged={n}", desde: 2, hasta: 40}
+  urls: [https://folking.com/wp-json/wp/v2/posts]          # 12-dic F3-10: URL final sin www (con www era un 301)
+  # 12-dic: REST de WordPress en lugar de feed/?paged=N (comprobado en vivo: JSON 200, robots.txt lo permite, `after=2025-01-01` filtra la ventana)
+  wp_rest: {per_page: 100, max_paginas: 60, despues: "2025-01-01"}      # F3-09: 523 entradas desde 2025 ≈ 6 peticiones (antes 40 páginas de feed = 36 items)
   patrones:
     - '^(?P<artista>[^\n–]{1,80}?)\s+[–-]\s+(?P<titulo>[^\n(]{1,120}?)\s*(?:\([^)]*\))?\s*$'

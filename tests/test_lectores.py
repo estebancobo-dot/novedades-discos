@@ -105,3 +105,86 @@ def test_urls_por_anios_hasta_actual_y_anterior(hoy):
     assert _urls(base, hoy) == ["https://x.example/2024", "https://x.example/2025"]
     base["paginacion"]["anios"].update({"hasta": 2024, "paginas": 2, "plantilla_pagina": "https://x.example/{anio}/p{n}"})
     assert _urls(base, hoy) == ["https://x.example/2024", "https://x.example/2024/p2"]
+
+
+def test_texto_paginado_para_si_la_pagina_se_repite(nav_falso, hoy):
+    """F1-01 (Louder): si la página 3 repite la 2, no se piden las 400."""
+    lectores.MACROS.update({"ART": r"(?P<artista>[^–«\n]+?)"})
+    cfg = {"id": "rep", "nombre": "R", "lector": "texto", "rol": "listado", "familia": "country",
+           "urls": ["https://x.example/p1"], "fecha_es": "lanzamiento",
+           "paginacion": {"plantilla": "https://x.example/p{n}", "desde": 2, "hasta": 50},
+           "texto": {"marcas": {"em": "«»"}},
+           "patrones": [r"^{{ART}}\\s+–\\s+«(?P<titulo>[^»]+)»"]}
+    nav = nav_falso({"https://x.example/p1": PAGINA, "https://x.example/p2": PAGINA, "https://x.example/p3": PAGINA})
+    res = leer_fuente(nav, cfg, hoy)
+    assert res.paginas <= 3
+
+
+# ---------------------------------------------------------------------------------------- wp_rest (F1-10 / F2-03)
+import json as _json
+
+
+def _post(i, titulo, fecha):
+    return {"id": i, "date": f"{fecha}T10:00:00", "link": f"https://x.example/p{i}",
+            "title": {"rendered": titulo.replace("&", "&amp;")}, "excerpt": {"rendered": "<p>Rating: 8/10.</p>"}, "categories": [3]}
+
+
+def _cfg_rest(**w):
+    c = cfg_rss(lector="wp_rest", urls=["https://x.example/wp-json/wp/v2/posts"])
+    c["wp_rest"] = w
+    return c
+
+
+def test_wp_rest_da_los_mismos_titulos_que_el_rss(nav_falso, hoy):
+    nav = nav_falso({"https://x.example/feed": RSS})
+    por_rss = {(i.artista, i.titulo) for i in leer_fuente(nav, cfg_rss(), hoy).items}
+    posts = [_post(1, "Margo Price – Hard Headed Woman | Album Review", "2026-11-20"),
+             _post(2, "Some Band – Old Record (Reissue) | Album Review", "2026-11-19"),
+             _post(3, "Interview with a producer", "2026-11-18"),
+             _post(4, "Margo Price – Hard Headed Woman | Album Review", "2026-11-20")]
+    posts[3]["link"] = posts[0]["link"]                                       # mismo enlace = duplicado
+    url = "https://x.example/wp-json/wp/v2/posts?per_page=100&_fields=id,date,title,link,excerpt,categories&page=1"
+    res = leer_fuente(nav_falso({url: _json.dumps(posts)}), _cfg_rest(), hoy)
+    assert {(i.artista, i.titulo) for i in res.items} == por_rss and len(res.items) == 2
+    assert res.items[0].fecha == dt.date(2026, 11, 20) and res.items[0].fecha_tipo == "publicacion"
+    assert res.fin == "sin_entradas" and res.paginas == 1                       # menos de 100 = última página
+
+
+def test_wp_rest_pagina_filtra_por_fecha_y_para_al_llegar_a_lo_antiguo(nav_falso, hoy):
+    base = "https://x.example/wp-json/wp/v2/posts?per_page=2&_fields=id,date,title,link,excerpt,categories&categories=3,5&search=album&after=2026-06-01T00:00:00&page="
+    p1 = [_post(1, "A – Uno | Album Review", "2026-11-20"), _post(2, "B – Dos | Album Review", "2026-11-19")]
+    p2 = [_post(3, "C – Tres | Album Review", "2026-03-01"), _post(4, "D – Cuatro | Album Review", "2026-02-01")]
+    nav = nav_falso({base + "1": _json.dumps(p1), base + "2": _json.dumps(p2), base + "3": _json.dumps(p1)})
+    res = leer_fuente(nav, _cfg_rest(per_page=2, categorias=[3, 5], buscar="album"), hoy, desde=dt.date(2026, 6, 1))
+    assert nav.pedidas == [base + "1", base + "2"]                              # la página 2 ya es toda anterior a la ventana
+    assert res.fin == "fecha" and res.fecha_min == dt.date(2026, 2, 1)
+    assert [i.artista for i in res.items] == ["A", "B", "C", "D"]
+
+
+def test_wp_rest_pagina_pasada_la_ultima_o_error_no_rompe(nav_falso, hoy):
+    base = "https://x.example/wp-json/wp/v2/posts?per_page=1&_fields=id,date,title,link,excerpt,categories&page="
+    p1 = [_post(1, "A – Uno | Album Review", "2026-11-20")]
+    res = leer_fuente(nav_falso({base + "1": _json.dumps(p1), base + "2": (400, "{}")}), _cfg_rest(per_page=1), hoy)
+    assert res.fin == "sin_entradas" and len(res.items) == 1
+    res = leer_fuente(nav_falso({base + "1": "<html>no json</html>"}), _cfg_rest(per_page=1), hoy)
+    assert res.estado == "vacia" and res.fin == "error_http"
+
+
+def test_rss_anota_como_termino_la_lectura(nav_falso, hoy):
+    """F2-02: `fin` y `fecha_min` dicen si la paginación llegó a lo anterior a la ventana (lo comprueba `validar`)."""
+    nav = nav_falso({"https://x.example/feed": RSS, "https://x.example/feed?p=2": RSS_VIEJO})
+    cfg = cfg_rss(paginacion={"plantilla": "https://x.example/feed?p={n}", "desde": 2, "hasta": 3})
+    res = leer_fuente(nav, cfg, hoy, desde=dt.date(2026, 6, 1))
+    assert res.fin == "fecha" and res.fecha_min == dt.date(2026, 1, 5)
+    res = leer_fuente(nav_falso({"https://x.example/feed": RSS}), cfg_rss(), hoy)
+    assert res.fin == "tope"                                                   # se acabaron las páginas configuradas sin llegar a la fecha
+
+
+def test_texto_fecha_de_publicacion_junto_a_cada_enlace(nav_falso, hoy):
+    """F1-02 (Louder): la fecha sale del <time datetime> de la tarjeta de cada reseña."""
+    from scraper.lectores import Item, _fechas_por_enlace
+    html_ = ('<div><article><time datetime="2026-09-02T08:00:00Z">2 Sep</time><a href="/uno">Uno</a></article>'
+             '<article><a href="/dos">Dos</a><span><time datetime="2026-08-01">1 Aug</time></span></article></div>')
+    its = [Item("l", "A", "Uno", url="https://x.example/uno"), Item("l", "B", "Dos", url="/dos"), Item("l", "C", "Tres", url="https://x.example/tres")]
+    _fechas_por_enlace(html_, "https://x.example/lista", its)
+    assert its[0].fecha == dt.date(2026, 9, 2) and its[1].fecha == dt.date(2026, 8, 1) and its[2].fecha is None

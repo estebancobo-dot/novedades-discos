@@ -45,3 +45,15 @@ def test_audit_regla_ninguno_encuentra_falsos_ninguno_y_las_raices_nuevas_ya_cue
              "faceless burial": {"etiqueta": "Faceless Burial", "subgenero": "ninguno", "origen": "regla"},
              "finnish death metal": {"etiqueta": "Finnish Death Metal", "subgenero": "ninguno", "origen": "llm"}}
     assert auditar_regla_ninguno(mapeo, TAX, extra) == ["dsbm"]          # el de origen llm no es de la regla
+
+def test_ninguno_de_wikidata_se_reabre_escalonado():
+    import datetime as dt
+    from scraper.mapear import reabrir_ninguno_wikidata
+    hoy = dt.date(2026, 12, 20)
+    m = {"a": {"subgenero": "ninguno", "origen": "wikidata", "fecha": "2026-01-01"},
+         "b": {"subgenero": "ninguno", "origen": "regla", "fecha": "2026-01-01"},
+         "c": {"subgenero": "ninguno", "origen": "wikidata", "fecha": "2026-12-01"},
+         "d": {"subgenero": "ninguno", "origen": "wikidata", "fecha": "2026-02-01"}}
+    assert reabrir_ninguno_wikidata(m, {"reintento_ninguno_maximo": 1}, hoy) == 1
+    assert m["a"]["subgenero"] == "pendiente" and m["d"]["subgenero"] == "ninguno"      # la más vieja primero
+    assert m["b"]["subgenero"] == "ninguno" and m["c"]["subgenero"] == "ninguno"

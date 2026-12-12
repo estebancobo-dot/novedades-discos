@@ -103,16 +103,16 @@ def test_reanudacion_no_repite_lo_ya_pedido(entorno):
 
 def test_bloqueo_de_musicbrainz_para_ese_servidor_pero_no_los_demas(entorno, capsys):
     entorno.f = lambda m, u, c: R(403, {"x": 1}) if "musicbrainz.org/ws" in u else red_normal(m, u, c)
-    assert A.main([]) == 0
-    assert "BLOQUEO en MusicBrainz" in capsys.readouterr().out
+    assert A.main([]) == 1                      # T-A7: un bloqueo deja la fase con aviso
+    assert "por bloqueo (T-A7) en MusicBrainz" in capsys.readouterr().out
     assert [u for m, u in entorno.sesiones[0].llamadas if "musicbrainz.org/ws" in u] == [next(u for m, u in entorno.sesiones[0].llamadas if "musicbrainz.org/ws" in u)]   # una sola, no insiste
     assert leer(entorno, "pop.json")["rg1"]["oyentes"] == 7
 
 
 def test_429_persistente_de_listenbrainz_se_avisa_y_no_se_insiste(entorno, capsys):
     entorno.f = lambda m, u, c: R(429) if "listenbrainz.org" in u else red_normal(m, u, c)
-    A.main([])
-    assert "BLOQUEO en ListenBrainz" in capsys.readouterr().out
+    assert A.main([]) == 1
+    assert "en ListenBrainz" in capsys.readouterr().out
     assert len([1 for m, u in entorno.sesiones[0].llamadas if "listenbrainz.org" in u]) == 3       # 1 + 2 reintentos, y para
     assert MBID in leer(entorno, "artistas.json")                                                  # lo de MusicBrainz sí se guardó
 
