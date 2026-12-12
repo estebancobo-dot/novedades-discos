@@ -111,3 +111,9 @@ Hasta que no esté marcada «revisada» la captura, no cuenta en `tests/test_ana
 | rym/lote2_20 | Géneros (sigue) | Krautrock (1), Mantra (2), March (4) | Ídem |
 | rym/lote3_01 | Géneros (repetida) | Idéntica a lote2_15 (Rock, Scenes & Movements, Singer-Songwriter) | — |
 | rym/lote3_02 | Géneros (repetida) | Idéntica a lote2_14 (Spoken Word, Uncategorized) | — |
+| rym/lote3_03 | Géneros → Uncategorized (repetida) | Idéntica a lote2_16 | — |
+| rym/lote3_04 | Géneros → Uncategorized (repetida) | Idéntica a lote2_17 | — |
+| rym/lote3_05 | Géneros (repetida, con barra flotante) | Idéntica a lote2_18 | — |
+| rym/lote3_06 | Géneros (repetida) | Idéntica a lote2_20 | — |
+| rym/lote3_07 | Géneros → Uncategorized | Marching Band (7), Mashup, Mechanical Music, Novelty, Parlour Music: tarjetas de ~210–230 px CSS de alto con mucho hueco | Ídem |
+| rym/lote3_08 | Géneros (repetida) | Idéntica a lote2_19 | — |
