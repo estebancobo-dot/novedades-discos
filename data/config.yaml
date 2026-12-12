@@ -30,6 +30,8 @@ identificacion:
 
 peticiones:
   intervalo_por_defecto: 2.0     # segundos entre peticiones a una misma web
+  crawl_delay_conocido:         # Crawl-delay medido en robots.txt (lo comprueba validar: intervalo_y_crawl_delay)
+    www.whiskeyriff.com: 10
   crawl_delay_maximo: 30        # tope en segundos al Crawl-delay que pide robots.txt (se respeta siempre hasta este tope)
   intervalos:                    # excepciones por web
     musicbrainz.org: 1.1

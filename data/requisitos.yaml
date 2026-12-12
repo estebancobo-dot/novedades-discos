@@ -145,6 +145,7 @@ requisitos:
   capa: fuentes
   comprobaciones:
   - ritmo_peticiones
+  - intervalo_y_crawl_delay
 - id: R18
   texto: 'Captcha o bloqueo: no saltarlo, avisar'
   origen: docs/requisitos.md
@@ -1864,3 +1865,10 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X139
+- id: P15
+  texto: 'Cada fuente activa aporta algo propio (discos que ninguna otra tiene) y su lectura llega al inicio de la ventana; si no, se avisa para decidir si se apaga o se amplía'
+  origen: data/tareas.yaml (N9.87), docs/arquitectura.md (N9.81-D, D.5)
+  capa: fuentes
+  comprobaciones:
+  - fuente_con_aporte_unico
+  - lectura_llega_al_inicio_de_ventana
