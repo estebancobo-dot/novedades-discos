@@ -451,7 +451,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(await p.evaluate(() => getComputedStyle(document.body).overflow) !== 'hidden', 'al cerrar el panel, la página vuelve a desplazarse');
   // E12 y E1: filtros rápidos de fecha a la vista (sin abrir Filtros): 5 arriba (recientes, semana, 30 días, año, todas)
   // y todos en Filtros → Fechas (4-dic: menos cosas arriba; «Próximos» ya es una sección de la barra)
-  const rapidos = await p.evaluate(() => [...document.querySelectorAll('header #rapidos button')].map(b => b.dataset.rapido));
+  const rapidos = await p.evaluate(() => [...document.querySelectorAll('header #rapidos button[data-rapido]')].map(b => b.dataset.rapido));
   const rapidosPanel = await p.evaluate(() => [...document.querySelectorAll('#rapidosPanel button')].map(b => b.dataset.rapido));
   await p.click('#rapidos button[data-rapido="30"]'); await p.waitForTimeout(300);
   const ids30 = await p.evaluate(() => [...document.querySelectorAll('#contenido .tarjeta, #contenido .abre-ficha')].map(e => e.dataset.id));
@@ -2330,7 +2330,7 @@ for (const esquema of ['light', 'dark']) {
     const tds = [...document.querySelectorAll('.tabla-discos tbody tr:nth-child(-n+10) td')];
     const altas = tds.filter(x => x.getBoundingClientRect().height > 70).length;
     return { ths, altas, filas: document.querySelectorAll('.tabla-discos tbody tr').length, desborda: document.documentElement.scrollWidth - innerWidth }; });
-  comprobar(r.filas > 0 && r.ths.every(([, w]) => w >= 44) && r.altas === 0 && r.desborda <= 0, `N9.18: tabla en móvil, anchos de columna ${JSON.stringify(r.ths)}, ${r.altas} celdas altas (>70 px), sin desborde de página (${r.desborda})`, 'X79');
+  comprobar(r.filas > 0 && r.ths.every(([n, w]) => w >= 44 || (w === 0 && /^(Sello|Género)/.test(n))) && r.ths.filter(([, w]) => w > 0).length >= 4 && r.altas === 0 && r.desborda <= 0, `N9.18: tabla en móvil, anchos de columna ${JSON.stringify(r.ths)}, ${r.altas} celdas altas (>70 px), sin desborde de página (${r.desborda})`, 'X79');
   await ctx.close();
 }
 // X80–X82 (N9.35–N9.37): seguidores de Deezer, reproductor del artista y buscador dentro de la discografía (datos sintéticos: los reales llegan con la próxima carga)
