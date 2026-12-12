@@ -14,6 +14,7 @@ import os
 import re
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 from .config import cargar_config, ruta
@@ -75,6 +76,29 @@ def reducir(datos: bytes, lado: int = 500) -> bytes:
     return out.getvalue()
 
 
+def preparar_caa(datos: bytes, max_bytes: int = 100_000) -> bytes:
+    """Comprueba que la imagen se abre y, si pesa más de `max_bytes` (JPEG con mucho EXIF), la reduce y recomprime."""
+    from io import BytesIO
+    from PIL import Image
+    Image.open(BytesIO(datos)).verify()                       # lanza si está corrupta
+    if len(datos) <= max_bytes:
+        return datos
+    menor = reducir(datos, 250)
+    return menor if len(menor) < len(datos) else datos
+
+
+def guardar_sin(ruta_sin: str, sin: dict) -> None:
+    guardar_atomico(ruta_sin, json.dumps(dict(sorted(sin.items())), indent=0).encode())
+
+
+def guardar_atomico(destino: str, datos: bytes) -> None:
+    """Escribe en un fichero temporal y lo renombra: una muerte a mitad no deja una imagen truncada."""
+    tmp = destino + ".tmp"
+    with open(tmp, "wb") as f:
+        f.write(datos)
+    os.replace(tmp, destino)
+
+
 def copiar_ext(discos, cfg, hoy) -> int:
     pc = cfg.get("portadas") or {}
     os.makedirs(ruta(CARPETA_EXT), exist_ok=True)
@@ -85,24 +109,31 @@ def copiar_ext(discos, cfg, hoy) -> int:
     print(f"Portadas de revistas: {len(existentes)} copiadas, {len(cola)} por copiar")
     ua = (cfg.get("peticiones") or {}).get("user_agent") or "music-release-tracker/0.1 ( generic research client )"
     bajadas = 0
+    parados: set[str] = set()                                 # sitios que han bloqueado: no se les pide más en esta ejecución
     for u in cola:
+        host = urllib.parse.urlparse(u).netloc
+        if host in parados:
+            continue
         n = nombre_ext(u)
         try:
             r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": ua}), timeout=30)
             datos = reducir(r.read(8_000_000))
-            with open(ruta(f"{CARPETA_EXT}/{n}.jpg"), "wb") as f:
-                f.write(datos)
+            guardar_atomico(ruta(f"{CARPETA_EXT}/{n}.jpg"), datos)
             bajadas += 1
+            if bajadas % 50 == 0:
+                guardar_sin(p_sin, sin)
         except urllib.error.HTTPError as e:
             if e.code in (404, 410, 400):
                 sin[n] = hoy.isoformat()
             elif e.code in (403, 429, 503):
-                sin[n] = hoy.isoformat()                      # ese sitio no la da: no se insiste (ni se salta nada)
+                print(f"{host} responde {e.code}: se para con ese sitio (no se apunta; se sigue en la próxima ejecución)")
+                parados.add(host)
+        except (urllib.error.URLError, TimeoutError, OSError):
+            pass                                              # fallo de red pasajero: no se bloquea la portada
         except Exception:
-            sin[n] = hoy.isoformat()
+            sin[n] = hoy.isoformat()                          # imagen corrupta o ilegible
         time.sleep(float(pc.get("intervalo", 1.2)))
-    with open(p_sin, "w", encoding="utf-8") as f:
-        json.dump(dict(sorted(sin.items())), f, indent=0)
+    guardar_sin(p_sin, sin)
     return bajadas
 
 
@@ -126,20 +157,20 @@ def main() -> int:
             datos = r.read()
             if r.headers.get_content_type() not in ("image/jpeg", "image/png") or len(datos) < 500:
                 raise ValueError("no es una imagen")
-            with open(ruta(f"{CARPETA}/{mbid}.jpg"), "wb") as f:
-                f.write(datos)
+            guardar_atomico(ruta(f"{CARPETA}/{mbid}.jpg"), preparar_caa(datos, int(pc.get("caa_max_bytes", 100_000))))
             bajadas += 1
+            if bajadas % 50 == 0:
+                guardar_sin(p_sin, sin)
         except urllib.error.HTTPError as e:
             if e.code in (404, 400):
                 sin[mbid] = hoy.isoformat()
             elif e.code in (403, 429, 503):
                 print(f"Cover Art Archive responde {e.code}: se para (se sigue en la próxima ejecución)")
                 break
-        except (urllib.error.URLError, ValueError, TimeoutError):
+        except (urllib.error.URLError, ValueError, TimeoutError, OSError):
             pass
         time.sleep(float(pc.get("intervalo", 1.2)))
-    with open(p_sin, "w", encoding="utf-8") as f:
-        json.dump(dict(sorted(sin.items())), f, indent=0)
+    guardar_sin(p_sin, sin)
     print(f"Portadas copiadas ahora: {bajadas}")
     print(f"Portadas de revistas copiadas ahora: {copiar_ext(discos, cfg, hoy)}")
     return 0

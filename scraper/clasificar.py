@@ -243,25 +243,25 @@ def main():
         with open(p_rev, encoding="utf-8", newline="") as f:
             revisados = {(normalizar(r["artista"]), normalizar(r["titulo"])): r["motivo_real"]
                          for r in csv.DictReader(f) if r.get("veredicto") == "descarte correcto"}
-    for d in discos:
+    def procesar(d):
         rev = revisados.get((normalizar(d["artista"]), normalizar(d["titulo"])))
         if rev:
             descartados.append({"artista": d["artista"], "titulo": d["titulo"], "fuentes": [x["id"] for x in d["fuentes"]],
                                 "motivo": f"clasificación: revisado a mano, {rev}", "fecha": d["fecha"]})
-            continue
+            return
         if not (ventana[0] <= d["fecha"] <= ventana[1]):
             descartados.append({"artista": d["artista"], "titulo": d["titulo"], "fuentes": [x["id"] for x in d["fuentes"]],
                                 "motivo": f"clasificación: fuera de la ventana {ventana[0]} – {ventana[1]} ({d['fecha']})",
                                 "fecha": d["fecha"]})
-            continue
+            return
         if rx_no_disco and rx_no_disco.search(f"{d['artista']} – {d['titulo']}"):     # también se mira en la recogida
             descartados.append({"artista": d["artista"], "titulo": d["titulo"], "fuentes": [x["id"] for x in d["fuentes"]],
                                 "motivo": "no es un disco: titular de noticia (estreno, fichaje, anuncio)", "fecha": d["fecha"]})
-            continue
+            return
         if rx_generico and rx_generico.match(d["artista"]):      # también se mira en la recogida
             descartados.append({"artista": d["artista"], "titulo": d["titulo"], "fuentes": [x["id"] for x in d["fuentes"]],
                                 "motivo": f"no es un disco de un artista: recopilatorio de varios («{d['artista']}»)", "fecha": d["fecha"]})
-            continue
+            return
         r = clasificar_disco(d, tax, mapeo, desconocidas, ejemplo)
         subs = r["subgeneros"]
         fam_fuentes = {fuentes[x["id"]].get("familia") for x in d["fuentes"]
@@ -291,11 +291,18 @@ def main():
             descartados.append({"artista": d["artista"], "titulo": d["titulo"], "motivo": motivo,
                                 "fuentes": [x["id"] for x in d["fuentes"]], "fecha": d["fecha"],
                                 "etiquetas": (d.get("etiquetas_originales", []) + d.get("etiquetas_musicbrainz_bandcamp", []))[:10]})
-            continue
+            return
         d["subgeneros"] = subs
         d["familias"] = sorted(familias)
         d["subgeneros_frontera"] = [s for s in subs if tax.sub[s]["frontera"]]
         quedan.append(d)
+    for d in discos:
+        try:
+            procesar(d)
+        except Exception as e:          # T-C1: un disco dañado no para la fase; se aparta con su motivo
+            descartados.append({"artista": str(d.get("artista")), "titulo": str(d.get("titulo")), "motivo": "clasificación: registro dañado",
+                                "fuentes": [x.get("id") for x in d.get("fuentes") or [] if isinstance(x, dict)], "fecha": str(d.get("fecha") or ""),
+                                "error": f"{type(e).__name__}: {e}"})
 
     hoy = dt.date.today().isoformat()
     for n, veces in desconocidas.items():

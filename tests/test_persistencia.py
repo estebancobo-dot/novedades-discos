@@ -482,3 +482,29 @@ def test_los_modulos_de_infraestructura_no_llevan_direcciones_de_servicios_escri
     for f in ("http.py", "pipeline.py", "punto_control.py"):
         codigo = [l for l in open(os.path.join(RAIZ, "scraper", f), encoding="utf-8").read().splitlines() if not l.strip().startswith("#")]
         assert not [l for l in codigo if "http://" in l or "https://" in l], f
+
+
+def test_a7_metricas_de_carga_guardan_historico_y_cuentan_ficheros_nuevos(tmp_path, monkeypatch):
+    """N9.81-A7: cada ejecución terminada añade segundos y llamadas nuevas por fase a metricas_carga.json (últimas N)."""
+    import time as _t
+    from scraper import pipeline
+    cache = tmp_path / "cache"
+    cache.mkdir()
+    (cache / "viejo").write_text("x")
+    os.utime(cache / "viejo", (1, 1))
+    t0 = _t.time() - 5
+    (cache / "nuevo1").write_text("x")
+    (cache / "nuevo2").write_text("x")
+    assert pipeline.contar_ficheros_nuevos(str(cache), t0) == 2
+    destino = tmp_path / "m.json"
+    cfg = {"rutas": {"metricas_carga": str(destino)}}
+    est = {"inicio": "2026-12-12T00:00:00+00:00", "modo": "completa", "terminada": True,
+           "fases": {"recoger": {"segundos": 60, "cache_nuevos": 10, "estado": "hecha"}, "web": {"segundos": 5, "estado": "hecha"}}}
+    r = pipeline.registrar_metricas(est, cfg, maximo=2)
+    assert r["segundos"] == 65 and r["llamadas_nuevas"] == 10
+    pipeline.registrar_metricas(est, cfg, maximo=2)          # la misma ejecución no se duplica
+    est2 = dict(est, inicio="2026-12-13T00:00:00+00:00")
+    pipeline.registrar_metricas(est2, cfg, maximo=2)
+    pipeline.registrar_metricas(dict(est, inicio="2026-12-14T00:00:00+00:00"), cfg, maximo=2)
+    ej = json.load(open(destino))["ejecuciones"]
+    assert len(ej) == 2 and ej[-1]["inicio"].startswith("2026-12-14")
