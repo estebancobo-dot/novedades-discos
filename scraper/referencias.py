@@ -62,6 +62,9 @@ def leer_referencia(nav: Navegador, ref: dict) -> tuple[list[dict], str]:
                 vistos.add(k)
                 items.append({"artista": m.group("artista").replace("-", " "), "titulo": m.group("titulo").replace("-", " "),
                               "clave": list(k), "url": url})
+    minimo = int(ref.get("minimo_items", 0))
+    if len(items) < minimo:
+        return items, f"aviso: solo {len(items)} discos (mínimo {minimo}); ¿cambió el formato de la página?"
     return items, "ok"
 
 
