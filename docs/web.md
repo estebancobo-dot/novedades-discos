@@ -1178,9 +1178,116 @@ propias, no con personas.
 
 # Detalle de artista: análisis completo (N9.82, 13-dic-2026)
 
-Una sola mano escribe esta sección.
+**Cómo se midió (13-dic).** «Medido» = Playwright/Chromium contra `site/` servido en local con los datos reales de la rama `datos` y `python -m scraper.web` (8.240 ficheros `site/data/artistas/*.json`), en móvil 412 px (táctil, escala 2,6) y escritorio 1280 px, 8 casos: típico (Deerhoof, 48 discos), 100 discos y 2 homónimos (Merzbow), 2 homónimos (Worm), un solo disco (Spooky Eyes), sin MBID (ZZ Top), con acentos (Låpsley), nombre que no existe y muchos discos nuestros (undersaken, 99). Capturas en el scratchpad de la sesión y `docs/capturas/` (no se suben). «Código» = leído en `site/app.js` (`pintarArtista`, `htmlDiscografia`, `resumenArtista`, `lineaOrigen`). «Capturas de referencia» = `docs/referencias/allmusic|aoty|rym` y `docs/estado-del-arte/nmt|pitchfork|…`, ya descritas en este documento (secciones F, G y «Revisión captura a captura»); aquí solo se citan. Webs en vivo: **no se abrió ninguna** (AllMusic, AOTY, RYM, Metacritic y Musicboard bloquean; no se salta). Pitchfork, AnyDecentMusic, Metacritic y Bandcamp no tienen ficha de artista comparable con discografía y nota (Pitchfork y Metacritic solo listan reseñas del artista; Bandcamp es la tienda del artista, con foto, texto y discos): se comparan por lo ya descrito, **sin medir en vivo**. Lo ya decidido sobre artista está en N9.11, N9.20–N9.23, N9.33–N9.46 (secciones 2.6, F y G); no se repite: solo se corrige o se añade lo medido hoy.
 
-(pendiente)
+## 1. Lo que hay hoy (medido)
+
+| Medida | Móvil 412 px | Escritorio 1280 px |
+|---|---|---|
+| Alto de la cabecera (nombre → botón «Escuchar») | 663 px con foto (Deerhoof, el 72 % de la pantalla de 915); 410 px sin foto | 414 px |
+| Alto de página | 1.342 (nombre que no existe) – 2.634 (típico) – 6.076 (Merzbow) – 7.332 px (undersaken) | 1.156 – 2.092 – 3.624 – 3.686 px |
+| Letra mínima del contenido | 13 px (0 textos por debajo) | igual |
+| Desborde horizontal | ninguno en los 8 casos; a 206 px de ancho (reflujo 400 %) tampoco (WCAG 1.4.10) | ninguno |
+| Controles táctiles | 10–51 por página; **1 enlace de título < 24 px** en 7 de 8 casos (22 px de alto; WCAG 2.5.8 mínimo 24); **6–17 < 44 px** (recomendación 44) | igual (más enlaces de 22 px) |
+| Foco de teclado | contorno visible 2 px en los 14 primeros tabuladores (WCAG 2.4.7 cumple); orden lógico: barra, atrás, estilos, discos, Seguir | igual |
+| CLS / LCP | CLS 0–0,049 (Bueno ≤ 0,1); LCP 344–1.108 ms en local | CLS 0,036; LCP 236–984 ms |
+| Peticiones al abrir `?artista=` directo, local | 12–37; 6,6–10,5 MB sin comprimir (incluye `discos.json` de 5 MB) | 12–52 |
+| Igual, **web publicada** (Deerhoof, móvil) | 11 peticiones, 1,9 MB por la red, 1,7 s: `inicio.json` 402 KB + `2025.json` 630 KB + `2026.json` 713 KB (gzip). El fichero del artista pesa 0,9 KB de mediana | — |
+| Título de pestaña | «Deerhoof · Cara A» | igual |
+| `h1` | 1 en toda la página (sin comprobar si es la marca); el nombre del artista es `h2` y sale **dos veces** (barra superior y cabecera) | igual |
+| Meta para compartir | `<meta description>` sí; `og:title`, `canonical` **no** para el artista (las fichas de disco sí: `d/<id>.html`) | igual |
+| Idioma | inglés correcto en los textos medidos (`?lang=en`: «from San Francisco, United States · formed in 1994», «12,111 fans on Deezer»); `lang` y título bien | igual |
+
+## 2. Tabla de elementos frente al estado del arte
+
+Veredictos: **igual** (cubierto como la referencia), **mejor** (por encima), **peor** (existe pero con defecto medido), **falta** (la referencia lo tiene, nosotros no), **descartar** (motivo).
+
+| # | Elemento | Referencias (captura) | Nuestra web (evidencia) | Veredicto |
+|---|---|---|---|---|
+| 1 | Cabecera: nombre, tipo, origen, formación | AllMusic `36234a9e` (Active / Born), AOTY Details, RYM (Born), NMT `nmt/05` (bandera, «Person from Baltimore») | «de San Francisco, Estados Unidos · formado en 1994» (medido; `ciudad` en 4.086 y `pais` en 7.400 de 8.118 artistas de `data/artistas.json`; `inicio` solo en 5.153) | igual (sin bandera; AllMusic/NMT sí) |
+| 2 | Foto del artista | AllMusic foto a todo ancho, NMT avatar redondo 170–190 px, AOTY, RYM | 96 px redonda a la derecha, de Deezer; **medida con datos reales: 7.383 de 8.306 artistas (89 %) la traen** tras `scraper.web`, pero la web **publicada aún no** (sus JSON no llevan `dz`: medido). Sin foto con homónimos (Merzbow, Worm: el código solo la pinta si hay un artista, `dzA`) | peor (foto pequeña; homónimos sin ella aunque el dato ya está por artista) |
+| 3 | Cabecera en móvil | AllMusic: foto + 2 líneas de texto + seguir en ~1 pantalla | 663 px con foto: nombre, origen, datos, estilos y **5 casillas de resumen** antes de los discos; la 5.ª («Primer disco conocido») repite lo que la discografía enseña debajo | peor |
+| 4 | Nombre dos veces | AllMusic/NMT: una vez | Barra «‹ Deerhoof» + «Deerhoof» grande a 28 px (captura típico móvil/escritorio); además `h2` dos veces y ningún `h1` de página | peor (WCAG 1.3.1/2.4.6) |
+| 5 | Seguidores / fans | AllMusic «followed by 28 users», AOTY, RYM | «12.111 fans en Deezer» en la línea de datos, con ayuda; sin red social propia | igual |
+| 6 | Seguir | AllMusic «Follow Artist +», NMT «Follow» | «Seguir» + «Compartir» + «Avisar de un error»; el seguir alimenta «Solo de mis artistas» y la portada | mejor (la referencia sigue sin efecto fuera de su cuenta) |
+| 7 | Biografía | AllMusic, AOTY, RYM | No existe. Ninguna fuente gratuita fiable por MBID medida (N9.40: Wikidata sin medir aún) | falta, depende de datos (N9.40) |
+| 8 | Nota del artista | AOTY «Critic score · N reviews» | «nota media 7,4» = media de nuestros discos; «Mejor valorado … Nota 7,4 · 6 reseñas» | igual |
+| 9 | Resumen en casillas | AOTY/RYM: pocos datos clave | Último / mejor valorado / reseñas / listas / primer disco, con N9.11 (casilla fusionada). Dos números de «discos» siguen a la vista: «2 discos» (cabecera) y «Discografía 48» | peor leve (el «2 discos» no dice que son los de Cara A) |
+| 10 | Discos nuestros (tarjetas) y discografía | AllMusic/RYM: **una sola lista** con nota y reseñas | Los discos que tenemos salen **dos veces**: en tarjetas «Discos» y, con punto y nota, en «Discografía» (captura típico móvil: Divine Schism y Noble and Godlike aparecen en ambas) | peor (redundante; la cabecera de «Discos» no dice «en Cara A») |
+| 11 | Discografía: filas | RYM tabla con portada, año, nº valoraciones, nota; AllMusic `19006ef6` portada, año, título, sello, estrellas | Portada (vacía si no es nuestro: círculo gris), año, título, reseñas, listas, tipo, nota 0–10 | igual (sin sello ni nº de pistas: no hay dato por disco ajeno) |
+| 12 | Filtro por tipo con contador | AOTY Type, AllMusic selector `4112dc46`, NMT chips | Chips con contador («Álbumes 22 · EP 14 · Directos 8»); los chips **no marcan estado accesible** (`aria-pressed` = null, medido) | peor leve (APG botón de alternancia) |
+| 13 | Orden | AOTY (Release, Critic, User, Popularity), AllMusic | Orden de discografía (4 criterios) **y** otro «Orden» (3 criterios) para las tarjetas, ambos con el mismo rótulo «Orden» (código) | peor (dos controles con el mismo nombre) |
+| 14 | Buscar en la discografía | RYM «filter discography» | Cuadro nativo solo con > 12 discos (N9.37); sin resultados deja la lista **vacía y muda** (medido: texto vacío; la región `aria-live` es todo `main`) | peor (sin estado vacío) |
+| 15 | Ocultar singles / singles | AOTY | No hay: los datos solo traen Álbum (74.300) y EP (20.316) (medido en `artistas.json`); N9.38 pide los singles | falta, depende de datos (N9.38) |
+| 16 | «Mostrar 12 · ver todos» | RYM | «Ver la discografía entera (48)»; con 100 discos pinta 101 filas de golpe (15.594 px de alto en Merzbow) | igual |
+| 17 | Artistas parecidos | AOTY círculos, AllMusic Related, NMT | El código está (N9.31) pero **0 de 8.306 artistas** lo traen hoy (falta `data/parecidos_artistas.json`) | falta, depende de datos (N9.31) |
+| 18 | Escuchar | AllMusic «Stream or buy», NMT/RYM iconos | Botón «Escuchar sus canciones más populares» a ancho completo que carga el reproductor de Deezer al pulsar (solo si hay `dz`); sin enlaces a MusicBrainz ni a Bandcamp del artista, aunque `discos.json` guarda `enlace_artista_bandcamp` (4.818 de 10.741 artistas) y el MBID existe | peor (falta enlaces externos) |
+| 19 | Corregir | AllMusic «Submit Corrections» | «Avisar de un error en este artista» (N9.33), enlace de texto de 15 px de alto en la cuenta del pie | igual (zona táctil pequeña, ver 24) |
+| 20 | Compartir / dirección | RYM Share, NMT | `?artista=Nombre` y botón «Compartir». El tipo, el orden y la búsqueda **no** van en la dirección (medido: tras filtrar «Directos» la URL es `?desde=&artista=Deerhoof`, con `desde=` vacío sobrante) | peor leve |
+| 21 | Entrada y salida | — | Desde la ficha del disco → artista → «atrás» vuelve a Novedades (medido); la recarga conserva el artista; el foco tras entrar queda en `BODY` (no se mueve al nombre) | peor leve |
+| 22 | Foco al filtrar | APG: no perder el foco al actualizar | Al pulsar un chip, `pintar()` rehace toda la lista y el foco cae en `BODY` (medido). Con el buscador se devuelve el foco, con los chips y selectores no | peor (WCAG 2.4.3) |
+| 23 | Estados: artista sin datos | AllMusic/AOTY: «no encontrado» | Nombre que no existe → «No albums match these filters. Clear filters» (medido): mensaje de filtros, no de artista | peor |
+| 24 | Estados: artista sin MBID | — | ZZ Top (3 discos): cabecera con «3 discos · sello» y tarjetas; **sin origen ni discografía y sin explicarlo** (medido; el 26 % de los discos, 3.426 de 13.013, no tiene `mbid_artistas`, y 2.419 de 10.741 nombres no tienen fichero de artista) | peor (silencio) |
+| 25 | Estados: un solo disco / muchos / homónimos | — | Un disco: sin controles (bien, medido). 99–100 discos: buscador y orden aparecen (bien). Homónimos: «2 artistas con este nombre», cada uno con su origen y discos (bien); sin foto ni fans (ver 2) | igual |
+| 26 | Estados: cargando / error de red | — | «Cargando…» hasta tener la ficha (N9.46); si falla el fichero del artista, la página sigue con los discos nuestros (código: `.catch(() => null)`); sin mensaje | igual |
+| 27 | Nombres raros | — | Acentos (Låpsley), apóstrofos tipográficos, «&» y «,»: bien (medido, Låpsley: foto, 8 discos). **436 ficheros** de artista son colaboraciones tratadas como un artista («Elton John & Brandi Carlile», con 100 discos de discografía; medido): el filtro por nombre no las une con cada integrante | peor, depende de datos (separar artistas) |
+| 28 | Límite de discografía | NMT «14 releases» | MusicBrainz se corta a 100 (máximo medido: 100); Merzbow muestra «100» sin avisar de que hay más | peor leve |
+| 29 | Acordeones / pestañas | AllMusic 6, RYM pestañas | Una página; decidido descartar (F-15: mediana 6 discos). La medida confirma que no hace falta salvo con ≥ 40 discos (7.332 px) | descartar |
+| 30 | «Appears on», créditos, filmografía, reseñas del artista | RYM, AllMusic | Sin dato en ninguna fuente gratuita medida (MusicBrainz sin relaciones en nuestras peticiones) | falta, depende de datos (N9.40) |
+| 31 | Seguidores/valoraciones de usuarios propias, «Your rating» | AllMusic, RYM, AOTY | No somos red social; sin cuentas | descartar |
+| 32 | Accesibilidad general | WCAG 2.2 AA, APG | Letra ≥ 13 px, contorno de foco, reflujo y tabulación bien (medidos). Contraste: mi script marcó «★ Destacado» y «Directo» a 1,12:1, casi seguro **falso positivo** (insignias sobre la portada, fondo no calculable) — **sin confirmar**; N9.24 ya cubre el contraste. Región `aria-live` = todo `main` (anuncia toda la página al repintar) | peor leve |
+| 33 | SEO / compartir | AllMusic/AOTY/RYM: páginas de artista indexables | Solo la aplicación con `?artista=`; título bien, sin `og:*`, sin `canonical`, sin página estática (las fichas de disco sí tienen `d/<id>.html`) | falta |
+| 34 | Rendimiento al abrir el enlace de un artista | Core Web Vitals: LCP ≤ 2,5 s | CLS y LCP bien (medidos). Peso: 1,9 MB por la red para ver una página que usa 1 KB propio, por pedir `inicio.json` + dos años de `discos` | peor |
+
+## 3. Datos: qué hay y qué no existe
+
+Medido en `data/artistas.json` (8.118 artistas), `site/data/artistas/` (8.240 ficheros, 8.306 artistas, 64 nombres con homónimos), `data/fama_artistas.json` (`dz` 9.182, `dz_disco` 10.748, `lb` 8.149) y `data/discos.json` (13.013 discos, 10.741 nombres de artista).
+
+| Campo | Cobertura medida | Uso hoy |
+|---|---|---|
+| Origen: país / ciudad / tipo (persona, grupo) / año de formación | 7.400 / 4.086 / 7.712 / 5.153 de 8.118 | cabecera |
+| Discografía (título, año, tipo, secundarios `sec`) | 94.616 filas; 8.109 artistas; mediana 6, máximo 100 | lista |
+| Seguidores y foto (Deezer) | 7.383 artistas tras la generación local (89 %); la web publicada aún no los lleva | cabecera, reproductor |
+| Oyentes ListenBrainz (`lb`) | 8.149 artistas | solo dentro de los puntos de fama; **no se muestran** |
+| Enlace de artista en Bandcamp | 4.818 de 10.741 nombres | **no se muestra** |
+| MBID (enlace a MusicBrainz) | 9.587 de 13.013 discos | **no se muestra el enlace** |
+| Parecidos | 0 | pendiente (N9.31) |
+| Biografía, miembros, «Appears on», créditos, singles, sello por disco ajeno, nota de usuarios por disco ajeno, bandera | no existe en ninguna fuente gratuita medida o no se ha pedido | no se inventan |
+
+## 4. Tareas propuestas SOLO WEB
+
+Sin datos nuevos (cada una con prueba en `site/` + requisito en `data/requisitos.yaml`; esfuerzo en pasos de una sesión):
+
+| # | Qué | Por qué | Cómo se valida | Esfuerzo |
+|---|---|---|---|---|
+| A1 | Devolver el foco tras repintar la discografía (chips, orden, «Ver la discografía entera») al control pulsado; mover el foco al nombre del artista al entrar | Medido: foco → `BODY` al filtrar (WCAG 2.4.3; APG) | prueba Playwright: tras clic en chip, `document.activeElement` es el chip | 1 **Estado (13-dic): hecha en código (X123); pendiente de comprobar en la web publicada.** |
+| A2 | `aria-pressed` en los chips de tipo y estado vacío con aviso («Ninguno coincide con "zzzz"», con botón para limpiar) y anuncio `role="status"` | Medido: chips sin estado, lista vacía muda | `axe` sin errores + prueba del texto vacío | 1 **Estado (13-dic): hecha en código (X124); pendiente de comprobar en la web publicada.** |
+| A3 | Estado «artista no encontrado» propio (nombre que no existe) y nota para artista sin MBID («Sin discografía: no lo tenemos identificado en MusicBrainz») | Medido: mensaje de filtros engañoso; ZZ Top mudo | prueba con `?artista=Zzzz` y `?artista=ZZ Top` | 1 **Estado (13-dic): hecha en código (X124); pendiente de comprobar en la web publicada.** |
+| A4 | Un solo nombre visible: dejar la barra solo con «‹ Atrás» o con el nombre pequeño y hacer del nombre grande el `h1` de la página | Medido: nombre dos veces, sin `h1` del artista (WCAG 1.3.1, 2.4.6) | prueba: 1 `h1` con el nombre en `?artista=` | 1 **Estado (13-dic): hecha en código (X125); pendiente de comprobar en la web publicada.** |
+| A5 | Zonas táctiles: toda la fila de discografía como enlace (≥ 44 px) y el «Avisar de un error» como botón de 44 px | Medido: enlaces de 22 px de alto, 6–17 controles < 44 px | prueba de tamaños (ninguno < 24 px; filas ≥ 44) | 1 **Estado (13-dic): hecha en código (X126); pendiente de comprobar en la web publicada.** |
+| A6 | Cabecera móvil más corta: casillas del resumen en dos columnas compactas y quitar «Primer disco conocido» (ya sale en la lista ordenada «Más antiguo»); rotular «2 discos en Cara A» | Medido: 663 px (72 % de pantalla); dos cifras de discos | prueba: cabecera ≤ 480 px en móvil con foto; X67 sigue verde | 1 **Estado (13-dic): hecha en código (X126): cabecera móvil 663 → 475 px; pendiente de comprobar en la web publicada.** |
+| A7 | Unificar «Discos» (tarjetas) y «Discografía»: renombrar «Discos» a «En Cara A» y quitar del listado inferior las filas ya mostradas arriba, o dejar solo la lista con portada | Medido: cada disco nuestro sale dos veces; AllMusic/RYM usan una lista | captura antes/después + prueba: ningún id repetido | 2 **Estado (13-dic): hecha en código (X125): el disco nuestro sale como tarjeta o como fila, no en las dos; pendiente de comprobar en la web publicada.** |
+| A8 | Un solo control «Orden» claro: renombrar el de las tarjetas («Orden de los discos de Cara A») y asociarlo a su sección | Medido: dos «Orden» iguales | prueba de etiquetas distintas | 1 **Estado (13-dic): hecha en código (X125); pendiente de comprobar en la web publicada.** |
+| A9 | Foto y fans también con homónimos (cada artista con su `dz`, que ya viene por artista) | Medido: Merzbow y Worm sin foto aunque el dato existe | prueba con `?artista=Worm`: foto en cada bloque | 1 **Estado (13-dic): hecha en código (X127); pendiente de comprobar en la web publicada.** |
+| A10 | Enlaces externos del artista: MusicBrainz (por `mbid`) y Bandcamp (cuando exista) junto a «Compartir» | Dato ya guardado; AllMusic/RYM enlazan fuentes; sin esto no se puede comprobar el dato | prueba: enlace con `rel=noopener` y destino correcto | 1 **Estado (13-dic): MusicBrainz hecha en código (X127); Bandcamp solo sale cuando el dato llegue a site/data/artistas (hoy no está); pendiente de comprobar en la web publicada.** |
+| A11 | Tipo, orden y búsqueda de la discografía en la dirección (`?dtipo=&dorden=&dq=`), sin el `desde=` vacío | Medido: URL ensucia y el filtro no se comparte ni sobrevive a la recarga | prueba de recarga con filtro | 1 **Estado (13-dic): hecha en código (X128); pendiente de comprobar en la web publicada.** |
+| A12 | Aviso «Mostrando 100: MusicBrainz limita; ver el resto» con enlace a MusicBrainz | Medido: tope de 100 sin avisar | prueba con Merzbow | 1 **Estado (13-dic): hecha en código (X127); pendiente de comprobar en la web publicada.** |
+| A13 | Escritorio: ancho máximo del contenido y cabecera a dos columnas (foto y datos a un lado, resumen a otro), nota y año cerca del título | Medido en captura: contenido a 1.248 px de ancho; discografía a todo el ancho **sin medir** | capturas 1280 px + requisitos de la fase W | 2 **Estado (13-dic): hecha en código (X129); pendiente de comprobar en la web publicada.** |
+| A14 | Presupuesto de rendimiento del artista: LCP ≤ 2,5 s y ≤ 1,2 MB en la publicada al abrir `?artista=` | Medido: 1,9 MB | `rendimiento.cjs` con caso de artista | 1 **Estado (13-dic): presupuesto escrito y medida añadida (X129); se cumplirá con B2; pendiente de comprobar en la web publicada.** |
+| A15 | Verificar el contraste de «★ Destacado» y «Directo» sobre la portada con axe real (no mi cálculo) | Posible falso positivo 1,12:1, sin confirmar | axe-core sobre `?artista=Deerhoof` y `?artista=Merzbow` | 1 **Estado (13-dic): hecha (X130): axe sin fallos; el 1,12:1 era falso positivo, el fallo real era el contador del chip activo (arreglado); pendiente de comprobar en la web publicada.** |
+| A16 | `region aria-live` solo en el contador de resultados, no en todo `main` | Cada repintado anuncia la página entera | prueba de DOM: `main` sin `aria-live` | 1 **Estado (13-dic): hecha en código (X123); pendiente de comprobar en la web publicada.** |
+
+Dependen de datos o del generador (no solo de la web):
+
+| # | Qué | Depende de | Cómo se valida | Esfuerzo |
+|---|---|---|---|---|
+| B1 | Página estática por artista `a/<clave>.html` con título, `og:*` y `canonical`, como las fichas de disco | `scraper/web.py` (generador), 8.240 ficheros pequeños | `og:title` y `canonical` presentes; prueba en `tests/` | 2 |
+| B2 | Abrir un artista directo sin pedir `inicio.json` ni dos años de discos: un fichero por artista con sus discos nuestros (los `discos` ya están en `site/data/artistas/<clave>.json` solo como ids) | `scraper/web.py` | publicada: ≤ 150 KB al abrir `?artista=` | 3 |
+| B3 | Separar colaboraciones («A & B») en artistas, para que «Elton John» reúna sus discos | Datos de MusicBrainz por MBID (436 ficheros afectados) | prueba con 3 casos de colaboración | 3 |
+| B4 | Mostrar parecidos, foto y fans en la publicada | N9.31, N9.35 y N9.39 (publicación con datos) | `python -m scraper.verificacion` | ya apuntadas |
+| B5 | Biografía y singles | N9.40 y N9.38 | ya apuntadas | ya apuntadas |
+
+**Lo que no se pudo medir.** Las webs en vivo de AllMusic, AOTY, RYM, Metacritic y Musicboard (bloqueo, no se salta); Pitchfork, AnyDecentMusic y Bandcamp en vivo (sin ficha de artista comparable; solo lo ya descrito); lector de pantalla real (solo árbol de DOM y roles); INP y red lenta del artista (N9.71 ya midió 808 ms y 55 KB navegando desde dentro de la app; aquí solo la carga directa); contraste con axe (ver A15); LCP con la foto de Deezer en red real (la foto se cargó en 4 de 8 casos con CDN accesible desde el entorno).
 
 <!-- fin N9.82 -->
 

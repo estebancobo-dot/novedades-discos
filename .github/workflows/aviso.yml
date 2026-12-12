@@ -23,8 +23,28 @@ jobs:
       github.event.workflow_run.name == 'Actualización de datos y web'
       || github.event.workflow_run.conclusion == 'failure'
     steps:
+      # N9.84/A14+A16: los valores del evento se pasan por `env` (no se interpolan dentro de la orden: un nombre de rama con comillas no puede inyectar
+      # nada) y el aviso dice POR QUÉ: carga parcial (parada por tiempo), pasos que fallaron (p. ej. la caché no se guardó).
       - name: Comentar en #30
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NOMBRE: ${{ github.event.workflow_run.name }}
+          RAMA: ${{ github.event.workflow_run.head_branch }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          URL: ${{ github.event.workflow_run.html_url }}
+          ID: ${{ github.event.workflow_run.id }}
+          REPO: ${{ github.repository }}
         run: |
-          gh api repos/${{ github.repository }}/issues/30/comments -f body="Aviso automático: «${{ github.event.workflow_run.name }}» en \`${{ github.event.workflow_run.head_branch }}\` terminó con **${{ github.event.workflow_run.conclusion }}** (${{ github.event.workflow_run.html_url }})."
+          extra=""
+          fallidos=$(gh api "repos/$REPO/actions/runs/$ID/jobs" --jq '[.jobs[].steps[] | select(.conclusion=="failure") | .name] | join("; ")' 2>/dev/null || true)
+          [ -n "$fallidos" ] && extra="$extra Pasos que fallaron: $fallidos."
+          if [ "$NOMBRE" = "Actualización de datos y web" ]; then
+            est=$(gh api "repos/$REPO/contents/data/estado_pipeline.json?ref=datos" --jq .content 2>/dev/null | base64 -d 2>/dev/null || echo '{}')
+            if [ "$(echo "$est" | jq -r '.parcial // false')" = "true" ]; then
+              pend=$(echo "$est" | jq -r '[.fases | to_entries[] | select(.value.estado != "hecha") | .key] | join(", ")')
+              extra="$extra **CARGA PARCIAL** ($(echo "$est" | jq -r '.motivo_parcial // "sin motivo"')): no está completa; fases pendientes: $pend. La ejecución diaria continúa."
+            elif [ "$(echo "$est" | jq -r '.terminada // false')" != "true" ] && [ "$(echo "$est" | jq -r '.modo // empty')" != "" ]; then
+              extra="$extra La ejecución sigue a medias (no terminada)."
+            fi
+          fi
+          gh api "repos/$REPO/issues/30/comments" -f body="Aviso automático: «$NOMBRE» en \`$RAMA\` terminó con **$CONCLUSION** ($URL).$extra"

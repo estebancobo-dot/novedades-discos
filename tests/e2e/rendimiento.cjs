@@ -31,6 +31,10 @@ const listo = p => p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS
     await medir(p, c, 'recarga_en_caliente', async () => { await p.reload({ waitUntil: 'commit' }); await listo(p); });
     await medir(p, c, 'cambiar_filtro', async () => { await p.click('#rapidos [data-rapido], .cab [data-rapido]').catch(() => {}); await p.waitForTimeout(1500); });
     await ctx.close();
+    // N9.88 (A14): abrir directamente la dirección de un artista (tercer argumento: nombre, por defecto Deerhoof); presupuesto en data/presupuesto_rendimiento.yaml
+    ({ ctx, p, c } = await abre()); await frena(c);
+    await medir(p, c, 'artista_directo', async () => { await p.goto(URL.replace(/\/?$/, '/') + '?artista=' + encodeURIComponent(process.argv[4] || 'Deerhoof'), { waitUntil: 'commit' }); await p.waitForSelector('.artista-cab', { timeout: 120000 }); });
+    await ctx.close();
   }
   await b.close();
   const txt = JSON.stringify(R, null, 1); if (SALIDA) fs.writeFileSync(SALIDA, txt); console.log(txt);

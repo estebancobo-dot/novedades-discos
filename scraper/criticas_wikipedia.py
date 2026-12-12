@@ -26,7 +26,7 @@ import urllib.parse
 from .config import RAIZ, cargar_config, ruta
 from .http import Bloqueado, Navegador, Prohibido, guardar_json
 from .resenas import fusionar_resenas
-from .util import clave_nombre, normalizar, parse_fecha
+from .util import clave_nombre, dias_escalonados, normalizar, parse_fecha
 
 _RX_REF = re.compile(r"<ref\b([^>]*?)/>|<ref\b([^>]*)>(.*?)</ref>", re.S | re.I)
 _RX_NOMBRE = re.compile(r"""name\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s/>]+))""", re.I)
@@ -244,6 +244,43 @@ def guardar_referencia(config: dict, articulos: dict[str, str]) -> None:
                  {"fecha": dt.date.today().isoformat(), "discos": discos}, ensure_ascii=False, indent=0)
 
 
+# ------------------------------------------------------------------ lectura por lotes (C3, decisión del usuario 13-dic)
+def textos_de_lote(respuesta: str, pedidos: list[str]) -> dict[str, str]:
+    """Texto wiki de cada título pedido a partir de una respuesta de `action=query&prop=revisions` (con `redirects=1`,
+    `formatversion=2`). Solo devuelve los que existen; sigue las normalizaciones y redirecciones de la API. Una respuesta
+    con `error` (p. ej. `maxlag`) o que no es JSON da {} y el llamador lee esos artículos de uno en uno."""
+    try:
+        d = json.loads(respuesta)
+    except ValueError:
+        return {}
+    q = d.get("query") or {}
+    if d.get("error") or not q:
+        return {}
+    destino = {}
+    for pagina in q.get("pages") or []:
+        try:
+            destino[pagina["title"]] = pagina["revisions"][0]["slots"]["main"]["content"]
+        except (KeyError, IndexError, TypeError):
+            continue
+    salto = {}
+    for x in (q.get("normalized") or []) + (q.get("redirects") or []):
+        salto[x["from"]] = x["to"]
+    out = {}
+    for t in pedidos:
+        t2 = t
+        for _ in range(4):
+            if t2 in salto:
+                t2 = salto[t2]
+        if t2 in destino:
+            out[t] = destino[t2]
+    return out
+
+
+def lotes(titulos: list[str], n: int):
+    for i in range(0, len(titulos), n):
+        yield titulos[i:i + n]
+
+
 # ------------------------------------------------------------------ proceso
 def main(argv: list[str] | None = None) -> int:
     config = cargar_config()
@@ -300,9 +337,43 @@ def main(argv: list[str] | None = None) -> int:
     p_cache = ruta(R.get("cache_criticas_wikipedia", "data/cache/criticas_wikipedia.json"))
     cache = json.load(open(p_cache, encoding="utf-8")) if os.path.exists(p_cache) else {}
     refrescar = int(cfg.get("refrescar_dias", 14))
+    dispersion = int(cfg.get("dispersion_dias", 0))      # C1: cada artículo caduca a refrescar_dias + 0..dispersion (fijo por artículo)
     recientes = int(cfg.get("refrescar_si_menos_de_dias", 240))
     maximo = int(cfg.get("max_articulos", 1500))
     leidos = con_tabla = nuevas = 0
+    # C3: los artículos que toca leer se piden por lotes a la API de Wikipedia (documentada para programas; decisión del usuario
+    # 13-dic) en vez de uno a uno: ≈1.400 lecturas a 2 s pasan a ≈70 peticiones. Lo que el lote no trae, se lee como antes.
+    api = cfg.get("api") or {}
+    por_lote: dict[str, str] = {}
+    if api.get("activo") and api.get("url"):
+        toca, vistos = [], set()
+        for d in discos:
+            art = articulos.get(clave_disco(d.get("artista", ""), d.get("titulo", "")))
+            if not art or art in vistos:
+                continue
+            e = cache.get(art)
+            try:
+                edad = (hoy - dt.date.fromisoformat(d["fecha"])).days
+            except (KeyError, TypeError, ValueError):
+                edad = 0
+            if not e or ((hoy - dt.date.fromisoformat(e["fecha"])).days > dias_escalonados(refrescar, dispersion, art) and edad < recientes):
+                vistos.add(art)
+                toca.append(art)
+        for grupo in lotes(toca[:maximo], int(api.get("lote", 20))):
+            if bloqueo:
+                break
+            url = api["url"].format(titulos=urllib.parse.quote("|".join(t.replace(" ", "_") for t in grupo), safe="_(),'!-."))
+            try:
+                r = nav.get(url)
+            except (Bloqueado, Prohibido) as e:
+                bloqueo.append(str(e))
+                print(f"!! críticas de Wikipedia (API): {e}. No se le pide nada más a Wikipedia en esta ejecución.", flush=True)
+                break
+            except ConnectionError:
+                continue
+            if r.estado == 200:
+                por_lote.update(textos_de_lote(r.texto, grupo))
+        print(f"  API de Wikipedia: {len(por_lote)} de {len(toca[:maximo])} artículos por lotes", flush=True)
     for d in discos:
         art = articulos.get(clave_disco(d.get("artista", ""), d.get("titulo", "")))
         if not art:
@@ -312,9 +383,9 @@ def main(argv: list[str] | None = None) -> int:
             edad_disco = (hoy - dt.date.fromisoformat(d["fecha"])).days
         except (KeyError, TypeError, ValueError):
             edad_disco = 0
-        viejo = not e or ((hoy - dt.date.fromisoformat(e["fecha"])).days > refrescar and edad_disco < recientes)
+        viejo = not e or ((hoy - dt.date.fromisoformat(e["fecha"])).days > dias_escalonados(refrescar, dispersion, art) and edad_disco < recientes)
         if viejo and leidos < maximo:
-            texto = leer(art)
+            texto = por_lote.pop(art) if art in por_lote else leer(art)
             leidos += 1
             if texto is not None:
                 lista, agregadas = criticas(texto, nombres)

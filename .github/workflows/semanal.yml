@@ -66,15 +66,26 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch -q origin main
           python -m scraper.ramas sincronizar
-      - name: Recuperar páginas y lecturas guardadas de la ejecución anterior
+      # N9.84/A1: la caché de Actions es UN SOLO fichero comprimido (antes, 127.000 ficheros: la acción revienta la pila con
+      # «Maximum call stack size exceeded», avisa y sale en verde; no se guardaba desde el 11-dic). Las páginas y lecturas ya
+      # no van a git (scraper.pipeline.git_guardar las excluye), así que esta caché es lo único que las conserva.
+      - name: Recuperar páginas y lecturas guardadas de la ejecución anterior (un solo fichero)
+        id: cache_restaurar
         uses: actions/cache/restore@v4
         with:
-          path: |
-            data/cache/http
-            data/cache/lecturas
-          key: lecturas-${{ github.run_id }}
-          restore-keys: lecturas-
+          path: ${{ runner.temp }}/cache-datos/cache.tar.zst
+          key: cache-datos-${{ github.run_id }}
+          restore-keys: cache-datos-
+      - name: Descomprimir la caché
+        run: |
+          f="$RUNNER_TEMP/cache-datos/cache.tar.zst"
+          if [ -f "$f" ]; then
+            tar -I zstd -xf "$f" && echo "Caché restaurada: $(du -sh data/cache | cut -f1) ($(find data/cache -type f | wc -l) ficheros)"
+          else
+            echo "::warning title=Caché fría::No hay caché de ejecuciones anteriores: se vuelven a descargar las páginas y lecturas (más lento, no se pierde nada)."
+          fi
       - name: Fases (recoger → enriquecer → clasificar → mapear → informe → web)
+        id: fases
         env:
           LASTFM_KEY: ${{ secrets.LASTFM_KEY }}
           DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
@@ -91,7 +102,8 @@ jobs:
           # El proceso se para solo a los 320 min (antes del límite de 340): así el paso termina con normalidad, se guarda la
           # memoria de páginas leídas y la ejecución diaria reanuda. (6-dic: GitHub lo cortó a mitad, la memoria no se guardó
           # y se perdieron 5 h 40 min de trabajo.)
-          LIMITE="timeout -s TERM 320m"
+          # --preserve-status: si el pipeline para ordenadamente (código 75), el paso ve ese 75 y no un 124 genérico.
+          LIMITE="timeout --preserve-status -s TERM 320m"
           if [ "$EVENTO" = "schedule" ] && [ "$CRON" = "47 4 * * *" ]; then
             ORDEN="python -m scraper.pipeline --solo-reanudar --git"
           elif [ "$MODO" = "completa" ]; then
@@ -106,14 +118,29 @@ jobs:
           [ -n "$FASES" ] && ORDEN="$ORDEN --fases=$FASES"
           [ -n "$SOLO" ] && ORDEN="$ORDEN --solo=$SOLO"
           [ -n "$FECHAS" ] && ORDEN="$ORDEN --fechas=$FECHAS"
-          $LIMITE $ORDEN || { c=$?; if [ $c -eq 124 ]; then echo "::warning::Parado a los 320 min a propósito: se reanuda en la ejecución diaria."; else exit $c; fi; }
+          set +e
+          $LIMITE $ORDEN
+          c=$?
+          set -e
+          # N9.84/A4: tres resultados distintos, ninguno «silencioso». 0 = terminó; 75 (o 124/143 si la fase no pudo parar bien) = parada
+          # PARCIAL por tiempo (aviso visible, el estado queda `parcial` en `datos` y la diaria continúa); otro = fallo (el paso falla).
+          if [ $c -eq 0 ]; then
+            echo "resultado=ok" >> "$GITHUB_OUTPUT"
+          elif [ $c -eq 75 ] || [ $c -eq 124 ] || [ $c -eq 143 ]; then
+            echo "resultado=parcial" >> "$GITHUB_OUTPUT"
+            echo "::warning title=Carga PARCIAL (código $c)::Parada a los 320 min a propósito: el estado queda «parcial» en la rama datos y la ejecución diaria continúa por la fase pendiente. No es un éxito completo."
+            { echo "### ⚠️ Carga PARCIAL (código de salida $c)"; echo; echo "Se paró por tiempo antes del límite de GitHub. Las cachés pequeñas y el estado se subieron como punto de control; la ejecución diaria sigue desde la fase pendiente."; echo; } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "resultado=fallo" >> "$GITHUB_OUTPUT"
+            exit $c
+          fi
       # ---- Etiquetas que Wikidata no resolvió: Claude Code con el plan Pro (sin API de pago) ----
       # Solo si existe el secreto CLAUDE_CODE_OAUTH_TOKEN (se genera con `claude setup-token`) y
       # quedan etiquetas pendientes. Claude solo lee la lista y escribe un JSON de respuestas; el
       # código las valida contra la taxonomía antes de aplicarlas.
       - name: ¿Hay etiquetas pendientes para Claude?
         id: pendientes
-        if: github.event.schedule != '47 4 * * *'     # solo en la semanal o a mano, no en la reanudación diaria
+        if: github.event.schedule != '47 4 * * *' && steps.fases.outputs.resultado == 'ok'     # solo en la semanal o a mano, no en la reanudación diaria, y solo si la carga terminó
         env:
           TOKEN_CLAUDE: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
@@ -151,11 +178,12 @@ jobs:
           python -m scraper.etiquetas_llm aplicar
           python -m scraper.pipeline --desde=clasificar_2 --git
       # ---- Validación automática de todas las capas (scraper/validar.py + prueba en navegador) ----
+      # N9.84/A17: la validación (6-8 min) solo corre si la carga terminó o paró a propósito; tras un fallo temprano no tiene nada que validar
       - uses: actions/setup-node@v4
-        if: always()
+        if: always() && (steps.fases.outputs.resultado == 'ok' || steps.fases.outputs.resultado == 'parcial')
         with: {node-version: 22}
       - name: Validación automática (prueba en navegador + comprobaciones de cada capa)
-        if: always()
+        if: always() && (steps.fases.outputs.resultado == 'ok' || steps.fases.outputs.resultado == 'parcial')
         continue-on-error: true            # un fallo de validación se ve en rojo en el resumen; no borra los datos
         env:
           URL_WEB: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
@@ -172,15 +200,28 @@ jobs:
           python -m scraper.validar ${LH:-}
           git add -f data/validacion.json data/validacion_web.json data/historial_validacion.json docs/validacion.md docs/capturas data/lighthouse.json   # 11-dic: sin -f, docs/capturas (ignorada) hacía fallar el paso con código 1 y no se guardaba nada
           git commit -q -m "Validación automática $(date -u +%F)" || exit 0
-          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
-      - name: Guardar páginas y lecturas para la próxima ejecución
+          # D.0.3: tras una parada a los 320 min quedan ficheros a medias sin guardar y `git pull --rebase` fallaba tres veces con
+          # «You have unstaged changes»: no se subía nada y la ejecución salía en verde. Con --autostash sí sube, y si no puede, falla a la vista.
+          subido=0
+          for i in 1 2 3 4; do git pull --rebase --autostash -q && git push -q && { subido=1; break; }; sleep 5; done
+          if [ "$subido" != 1 ]; then echo "::error title=Validación sin subir::No se pudo subir la validación a la rama datos tras 4 intentos"; exit 1; fi
+      - name: Empaquetar páginas y lecturas (un solo fichero)
+        id: cache_empaquetar
         if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/cache-datos"
+          rutas=$(ls -d data/cache/http data/cache/lecturas 2>/dev/null || true)
+          if [ -z "$rutas" ]; then echo "Sin páginas ni lecturas que guardar"; exit 0; fi
+          tar -I 'zstd -T0 -3' -cf "$RUNNER_TEMP/cache-datos/cache.tar.zst" $rutas
+          echo "empaquetada=si" >> "$GITHUB_OUTPUT"
+          ls -lh "$RUNNER_TEMP/cache-datos/cache.tar.zst"
+      - name: Guardar páginas y lecturas para la próxima ejecución
+        id: cache_guardar
+        if: always() && steps.cache_empaquetar.outputs.empaquetada == 'si'
         uses: actions/cache/save@v4
         with:
-          path: |
-            data/cache/http
-            data/cache/lecturas
-          key: lecturas-${{ github.run_id }}
+          path: ${{ runner.temp }}/cache-datos/cache.tar.zst
+          key: cache-datos-${{ github.run_id }}
       - name: Resumen (fases y estado de cada fuente)
         if: always()
         run: |
@@ -201,7 +242,7 @@ jobs:
               print("\nDetalle: docs/validacion.md\n")
           if os.path.exists("data/estado_pipeline.json"):
               p = json.load(open("data/estado_pipeline.json"))
-              print(f"### Ejecución {p.get('modo')} del {p.get('inicio')} — {'terminada' if p.get('terminada') else 'a medias'}\n")
+              print(f"### Ejecución {p.get('modo')} del {p.get('inicio')} — {'terminada' if p.get('terminada') else ('PARCIAL, parada por tiempo (continúa la diaria)' if p.get('parcial') else 'a medias')}\n")
               print("| Fase | Estado | Segundos |\n|---|---|---:|")
               for k, v in p.get("fases", {}).items():
                   print(f"| {k} | {v.get('estado')} | {v.get('segundos', '')} |")
@@ -222,3 +263,18 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/publicar.yml/dispatches" -f ref=main
+      # N9.84/A1: `actions/cache/save` ha salido en verde con «Cache save failed» (11-dic). Aquí se comprueba de verdad que la
+      # clave existe en el repositorio; si no, el paso FALLA a la vista (el resto de la ejecución ya está hecho y subido).
+      - name: Comprobar que la caché se guardó
+        if: always() && steps.cache_empaquetar.outputs.empaquetada == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in 1 2 3 4; do
+            n=$(gh api "repos/${{ github.repository }}/actions/caches?key=cache-datos-${{ github.run_id }}" --jq '.total_count' || echo 0)
+            if [ "${n:-0}" -ge 1 ]; then echo "Caché guardada: cache-datos-${{ github.run_id }}"; exit 0; fi
+            sleep 10
+          done
+          echo "::error title=Caché NO guardada::La clave cache-datos-${{ github.run_id }} no existe tras guardar: la próxima carga empezará en frío (páginas y lecturas)."
+          echo "### 🔴 La caché de páginas y lecturas NO se guardó" >> "$GITHUB_STEP_SUMMARY"
+          exit 1

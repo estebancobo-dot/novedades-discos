@@ -17,7 +17,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def _sembrar(cache_dir, url, texto):
     os.makedirs(cache_dir, exist_ok=True)
     with open(os.path.join(cache_dir, hashlib.sha1(url.encode()).hexdigest() + ".json"), "w", encoding="utf-8") as f:
-        json.dump({"url": url, "estado": 200, "texto": texto}, f)
+        json.dump({"url": url, "estado": 200, "fecha": dt.datetime.now(dt.timezone.utc).isoformat(), "texto": texto}, f)   # N9.84/A2: la edad sale de la fecha interna
 
 
 def _rss_fecha(d):

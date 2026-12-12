@@ -42,3 +42,15 @@ cambios:
   - {tarea: N9.76, ver: "Semanas lejanas sin pintar hasta acercarse", archivo: styles.css, marca: "content-visibility: auto"}
   - {tarea: N9.75, ver: "La ficha no baja el año con conexión lenta", archivo: app.js, marca: "conexionRapida"}
   - {tarea: N9.80, ver: "El año entero solo se baja al llegar a «Parecidos»", archivo: app.js, marca: "pintarRelacionados"}
+  - {tarea: N9.12, ver: "Escritorio: los 4 destinos en la misma fila que la marca y el buscador", archivo: app.js, marca: "colocarSecciones"}
+  - {tarea: N9.22, ver: "Teclado: las flechas cambian de pestaña y Escape devuelve el foco", archivo: app.js, marca: "N9.22 (APG)"}
+  - {tarea: N9.62, ver: "Filtros: «Reseñado por» (medio)", archivo: app.js, marca: "pintarMedios"}
+  - {tarea: N9.88, ver: "Artista: el foco no se pierde al filtrar la discografía (A1)", archivo: app.js, marca: "conFoco"}
+  - {tarea: N9.88, ver: "Artista que no existe: mensaje propio, no el de filtros (A3)", archivo: app.js, marca: "artista-no-encontrado"}
+  - {tarea: N9.88, ver: "Artista: un solo nombre grande como título de la página (A4)", archivo: app.js, marca: "a-nombre\" tabindex"}
+  - {tarea: N9.88, ver: "Artista: «En Cara A» y discografía sin discos repetidos (A7)", archivo: app.js, marca: "artista.n_cara_a"}
+  - {tarea: N9.88, ver: "Artista: enlace a MusicBrainz junto a «Compartir» (A10)", archivo: app.js, marca: "data-enlace=\"musicbrainz\""}
+  - {tarea: N9.88, ver: "Artista: la dirección guarda tipo, orden y búsqueda de la discografía (A11)", archivo: app.js, marca: "dtipo"}
+  - {tarea: N9.88, ver: "Artista con 100 discos: aviso del tope de MusicBrainz (A12)", archivo: app.js, marca: "d-tope"}
+  - {tarea: N9.88, ver: "Escritorio: página del artista a 1040 px con cabecera en dos columnas (A13)", archivo: styles.css, marca: "pagina-artista"}
+  - {tarea: N9.88, ver: "Un solo aviso para lectores de pantalla en lugar de todo main (A16)", archivo: index.html, marca: "id=\"vivo\""}

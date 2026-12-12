@@ -11,14 +11,21 @@ de red), al relanzar este mismo comando se sigue por la primera fase que no term
   --solo-reanudar  si no hay una ejecución a medias, no hace nada (para un aviso diario)
   --desde=FASE   empieza una ejecución nueva por esa fase (las anteriores se dan por hechas)
 
-El estado está en data/estado_pipeline.json."""
+El estado está en data/estado_pipeline.json. Las ejecuciones manuales (--fases, --desde, --solo, --fechas) escriben el suyo en
+data/estado_pipeline_manual.json: nunca pisan una ejecución completa a medias (N9.84/A4).
+
+Códigos de salida: 0 terminado · 1 una fase falló · 2 parámetro no válido · 75 PARADA PARCIAL (por tiempo: TERM de `timeout`);
+el estado queda `parcial` y la ejecución diaria continúa. Cada fase se lanza con scraper.punto_control (vacía sus cachés al recibir
+TERM) y, con --git, las cachés pequeñas se suben cada 30 min y al parar (A3)."""
 from __future__ import annotations
 
 import datetime as dt
 import json
 import os
+import signal
 import subprocess
 import sys
+import threading
 import time
 
 from .config import RAIZ, cargar_config, ruta
@@ -42,8 +49,50 @@ FASES = [
     ("validar", "scraper.validar", []),     # comprobación automática de todas las capas (docs/validacion.md)
     ("auditoria", "scraper.auditoria", []),  # N2.7: cruza cada petición con su prueba (docs/auditoria-mensajes.md)
 ]
+# Valores por defecto; los reales salen de data/config.yaml → persistencia (N9.84/A21)
 CADUCIDAD_DIAS = 3          # una ejecución a medias más antigua no se reanuda: se empieza otra
 GIT_RUTAS = ["data", "docs", "site/data", "site/rss", "site/cal", "site/img", "site/index.html"]   # index.html: la previa de la portada depende de los datos
+CODIGO_PARCIAL = 75
+FUERA_DE_GIT = {"cache_http": "data/cache/http", "cache_lecturas": "data/cache/lecturas"}
+
+_CANDADO_GIT = threading.Lock()      # el hilo de subida periódica y el hilo principal no usan git a la vez
+_PARANDO = threading.Event()         # ha llegado SIGTERM (la parada por tiempo)
+_hijo: subprocess.Popen | None = None
+_t_term: float | None = None
+
+
+def _pers(config: dict | None = None) -> dict:
+    return ((config if config is not None else cargar_config()).get("persistencia") or {})
+
+
+def codigo_parcial(config: dict | None = None) -> int:
+    return int(_pers(config).get("codigo_parcial", CODIGO_PARCIAL))
+
+
+def _rel(p: str) -> str | None:
+    """Ruta relativa a la raíz del repositorio (None si queda fuera de ella)."""
+    r = os.path.relpath(p, RAIZ) if os.path.isabs(p) else p
+    return None if r.startswith("..") else r.replace(os.sep, "/").rstrip("/")
+
+
+def rutas_fuera_de_git(config: dict | None = None) -> list[str]:
+    """A1: cachés que no van a git (viajan en la caché de Actions): 127.000 páginas rompían el checkout y la propia caché."""
+    config = config if config is not None else cargar_config()
+    claves = _pers(config).get("fuera_de_git") or list(FUERA_DE_GIT)
+    rutas = config.get("rutas") or {}
+    return [r for r in (_rel(rutas.get(k) or FUERA_DE_GIT.get(k, "")) for k in claves) if r]
+
+
+def rutas_de_git(config: dict | None = None) -> list[str]:
+    return list(_pers(config).get("git_rutas") or GIT_RUTAS)
+
+
+def rutas_punto_control(config: dict | None = None) -> list[str]:
+    """Cachés pequeñas que se suben en cada punto de control (MusicBrainz 24 MB, etiquetas extra 16 MB…)."""
+    config = config if config is not None else cargar_config()
+    claves = (_pers(config).get("punto_control") or {}).get("caches") or []
+    rutas = config.get("rutas") or {}
+    return [r for r in (_rel(rutas[k]) for k in claves if rutas.get(k)) if r]
 
 
 def ahora() -> str:
@@ -60,7 +109,7 @@ def cargar_estado(p: str) -> dict | None:
         return None
 
 
-def ejecucion_vigente(estado: dict | None, modo: str, hoy: dt.datetime) -> bool:
+def ejecucion_vigente(estado: dict | None, modo: str, hoy: dt.datetime, dias: int | None = None) -> bool:
     """¿Hay una ejecución a medias del mismo modo y reciente que se pueda continuar?"""
     if not estado or estado.get("modo") != modo or estado.get("terminada"):
         return False
@@ -68,7 +117,7 @@ def ejecucion_vigente(estado: dict | None, modo: str, hoy: dt.datetime) -> bool:
         inicio = dt.datetime.fromisoformat(estado["inicio"])
     except (KeyError, ValueError):
         return False
-    return hoy - inicio < dt.timedelta(days=CADUCIDAD_DIAS)
+    return hoy - inicio < dt.timedelta(days=CADUCIDAD_DIAS if dias is None else dias)
 
 
 def nueva_ejecucion(modo: str) -> dict:
@@ -79,20 +128,96 @@ def pendientes(estado: dict) -> list[tuple[str, str, list[str]]]:
     return [f for f in FASES if estado["fases"].get(f[0], {}).get("estado") != "hecha"]
 
 
-def git_guardar(mensaje: str) -> None:
-    """Guarda y sube los datos. Si el remoto tiene commits nuevos, los integra y reintenta."""
-    subprocess.run(["git", "add", "-A", "-f", *GIT_RUTAS], cwd=RAIZ, check=False)
-    if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=RAIZ).returncode == 0:
-        return
-    subprocess.run(["git", "commit", "-q", "-m", mensaje], cwd=RAIZ, check=True)
-    for intento in range(4):
-        if subprocess.run(["git", "push", "-q"], cwd=RAIZ).returncode == 0:
+def git_guardar(mensaje: str, rutas: list[str] | None = None, config: dict | None = None) -> None:
+    """Guarda y sube los datos. Si el remoto tiene commits nuevos, los integra y reintenta.
+
+    A1 (N9.84): las cachés de páginas y lecturas NO se añaden (el `-f` fuerza lo ignorado, pero con esas rutas excluidas) y,
+    si una rama las tenía ya versionadas, se sacan del índice con `git rm --cached` (los ficheros siguen en disco)."""
+    config = config if config is not None else cargar_config()
+    fuera = rutas_fuera_de_git(config)
+    base = [r for r in (rutas or rutas_de_git(config)) if os.path.exists(os.path.join(RAIZ, r))]
+    with _CANDADO_GIT:
+        if base:
+            subprocess.run(["git", "add", "-A", "-f", "--", *base, *[f":(exclude){r}" for r in fuera]], cwd=RAIZ, check=False)
+        if fuera and rutas is None:
+            subprocess.run(["git", "rm", "-r", "--cached", "-q", "--ignore-unmatch", "--", *fuera], cwd=RAIZ, check=False)
+        if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=RAIZ).returncode == 0:
             return
-        subprocess.run(["git", "pull", "-q", "--no-rebase", "--no-edit"], cwd=RAIZ, check=False)
-        from .unir_main import resolver_union_en_curso      # conflictos en datos generados: gana lo recogido aquí
-        resolver_union_en_curso()
-        time.sleep(2 ** (intento + 1))
-    raise RuntimeError("no se pudo subir a git tras 4 intentos")
+        subprocess.run(["git", "commit", "-q", "-m", mensaje], cwd=RAIZ, check=True)
+        reintentos = int(_pers(config).get("git_reintentos", 4))
+        for intento in range(reintentos):
+            if subprocess.run(["git", "push", "-q"], cwd=RAIZ).returncode == 0:
+                return
+            subprocess.run(["git", "pull", "-q", "--no-rebase", "--no-edit"], cwd=RAIZ, check=False)
+            from .unir_main import resolver_union_en_curso      # conflictos en datos generados: gana lo recogido aquí
+            resolver_union_en_curso()
+            time.sleep(2 ** (intento + 1))
+        raise RuntimeError(f"no se pudo subir a git tras {reintentos} intentos")
+
+
+def punto_de_control(mensaje: str, p_estado: str, config: dict | None = None) -> bool:
+    """A3: commit ligero con el estado de la ejecución y las cachés pequeñas. Nunca para el trabajo: devuelve False si falla."""
+    config = config if config is not None else cargar_config()
+    rutas = [r for r in [_rel(p_estado), "docs/estado.md", *rutas_punto_control(config)] if r]
+    try:
+        git_guardar(mensaje, rutas=rutas, config=config)
+        return True
+    except Exception as e:                       # noqa: BLE001
+        print(f"(punto de control no subido: {type(e).__name__}: {e})", flush=True)
+        return False
+
+
+class SubidaPeriodica:
+    """A3: mientras una fase sigue en marcha, sube las cachés pequeñas cada N minutos (una carga que muere de golpe pierde como mucho ese rato)."""
+
+    def __init__(self, cada_seg: float, accion):
+        self._fin, self._accion, self._cada = threading.Event(), accion, cada_seg
+        self._hilo = threading.Thread(target=self._bucle, daemon=True)
+
+    def _bucle(self) -> None:
+        while not self._fin.wait(self._cada):
+            try:
+                self._accion()
+            except Exception as e:               # noqa: BLE001
+                print(f"(subida periódica fallida: {type(e).__name__}: {e})", flush=True)
+
+    def __enter__(self):
+        if self._cada > 0:
+            self._hilo.start()
+        return self
+
+    def __exit__(self, *a):
+        self._fin.set()
+        if self._hilo.is_alive():
+            self._hilo.join(120)
+
+
+def _al_recibir_term(signum, frame) -> None:
+    """Parada por tiempo: se avisa a la fase en marcha (vaciará sus cachés) y no se arrancan más fases."""
+    global _t_term
+    _PARANDO.set()
+    _t_term = _t_term or time.time()
+    h = _hijo
+    if h is not None and h.poll() is None:
+        try:
+            h.send_signal(signal.SIGTERM)
+        except OSError:
+            pass
+
+
+def _correr(argv: list[str], espera_parada: float = 90) -> int:
+    """Ejecuta una fase como proceso aparte. Tras SIGTERM le da `espera_parada` s para vaciar sus cachés y luego la mata."""
+    global _hijo
+    _hijo = subprocess.Popen(argv, cwd=RAIZ)
+    try:
+        while True:
+            try:
+                return _hijo.wait(timeout=1)
+            except subprocess.TimeoutExpired:
+                if _t_term and time.time() - _t_term > espera_parada:
+                    _hijo.kill()
+    finally:
+        _hijo = None
 
 
 def escribir_estado() -> None:
@@ -101,29 +226,69 @@ def escribir_estado() -> None:
     escribir_sin_fallar()
 
 
+def _guardar(p_estado: str, estado: dict) -> None:
+    guardar_json(p_estado, estado, ensure_ascii=False, indent=1)
+
+
+def _cerrar_parcial(p_estado: str, estado: dict, config: dict, git: bool, nombre: str | None, motivo: str) -> int:
+    """A4: parada por tiempo (o parada parcial de una fase). El estado queda `parcial` (no `terminada`), se sube con las cachés
+    pequeñas y el código de salida es el de «parcial» para que el workflow no lo muestre como un éxito silencioso."""
+    if nombre:
+        estado["fases"].setdefault(nombre, {}).update({"estado": "parcial", "fin": ahora()})
+    estado.update({"parcial": True, "motivo_parcial": motivo, "parada": ahora(), "terminada": False})
+    _guardar(p_estado, estado)
+    escribir_estado()
+    if git:
+        punto_de_control(f"Datos ({estado.get('modo')}): punto de control, parada parcial en {nombre or 'entre fases'}", p_estado, config)
+    print(f"!! PARADA PARCIAL ({motivo}) en {nombre or 'entre fases'}: la ejecución diaria continuará desde aquí.", flush=True)
+    return codigo_parcial(config)
+
+
 def main(args: list[str] | None = None) -> int:
     args = sys.argv[1:] if args is None else args
+    anterior = None
+    if threading.current_thread() is threading.main_thread():
+        anterior = signal.signal(signal.SIGTERM, _al_recibir_term)
+    _PARANDO.clear()
+    try:
+        return _main(args)
+    finally:
+        if anterior is not None:
+            signal.signal(signal.SIGTERM, anterior)
+
+
+def _main(args: list[str]) -> int:
+    global _t_term
+    _t_term = None
     modo = "incremental" if "--incremental" in args else "completa"
     config = cargar_config()
-    p_estado = ruta(config["rutas"].get("estado_pipeline", "data/estado_pipeline.json"))
+    rutas = config["rutas"]
+    p_estado = ruta(rutas.get("estado_pipeline", "data/estado_pipeline.json"))
+    p_principal = p_estado
     estado = cargar_estado(p_estado)
+    dias = int(_pers(config).get("caducidad_ejecucion_dias", CADUCIDAD_DIAS))
+    utc = lambda: dt.datetime.now(dt.timezone.utc)
     if "--solo-reanudar" in args:
-        if not estado or estado.get("terminada") or not ejecucion_vigente(estado, estado.get("modo"), dt.datetime.now(dt.timezone.utc)):
+        if not estado or estado.get("terminada") or not ejecucion_vigente(estado, estado.get("modo"), utc(), dias):
             # 5-dic: GitHub no lanzó la recogida del sábado. Si la última recogida completa tiene más de una semana,
             # la revisión diaria hace la semanal (incremental) en vez de no hacer nada.
-            p_fu = ruta(config["rutas"].get("estado_fuentes", "data/estado_fuentes.json"))
+            p_fu = ruta(rutas.get("estado_fuentes", "data/estado_fuentes.json"))
             fecha = (json.load(open(p_fu, encoding="utf-8")).get("fecha") if os.path.exists(p_fu) else None) or "2000-01-01"
-            dias = (dt.date.today() - dt.date.fromisoformat(fecha[:10])).days
-            if dias <= int((config.get("validacion") or {}).get("datos_max_dias", 8)) - 1:
+            dias_sin = (dt.date.today() - dt.date.fromisoformat(fecha[:10])).days
+            if dias_sin <= int((config.get("validacion") or {}).get("datos_max_dias", 8)) - 1:
                 print("No hay ninguna ejecución a medias: nada que reanudar.", flush=True)
                 return 0
-            print(f"La última recogida es de hace {dias} días (¿no se lanzó la del sábado?): hago la semanal.", flush=True)
+            print(f"La última recogida es de hace {dias_sin} días (¿no se lanzó la del sábado?): hago la semanal.", flush=True)
             args = [a for a in args if a != "--solo-reanudar"] + ["--incremental", "--nueva"]
-            return main(args)
+            return _main(args)
         modo = estado["modo"]
     desde = next((a.split("=", 1)[1] for a in args if a.startswith("--desde=")), None)
     opcion = lambda n: next((a.split("=", 1)[1] for a in args if a.startswith(f"--{n}=")), None)
     solo_fases, solo_fuentes, fechas = opcion("fases"), opcion("solo"), opcion("fechas")
+    # A4: una ejecución «a la carta» (--fases/--desde/--solo/--fechas) lleva su propio estado y no pisa el de la carga completa a medias
+    manual = bool(solo_fases or desde or solo_fuentes or fechas)
+    if manual:
+        p_estado = ruta(rutas.get("estado_pipeline_manual", "data/estado_pipeline_manual.json"))
     if solo_fases:
         # Caso de uso «solo estas fases» (p. ej. --fases=mapear,clasificar_2,web): las demás se dan por hechas
         pedidas = solo_fases.split(",")
@@ -144,18 +309,31 @@ def main(args: list[str] | None = None) -> int:
         estado = nueva_ejecucion(modo)
         for n in nombres[:nombres.index(desde)]:
             estado["fases"][n] = {"estado": "hecha", "nota": "dada por hecha (--desde)", "fin": ahora()}
-    elif "--nueva" in args or solo_fuentes or fechas or not ejecucion_vigente(estado, modo, dt.datetime.now(dt.timezone.utc)):
+    elif manual:
+        estado = nueva_ejecucion(modo)                      # --solo / --fechas sueltos: toda la tubería, pero con estado propio
+    elif "--nueva" in args or not ejecucion_vigente(estado, modo, utc(), dias):
         estado = nueva_ejecucion(modo)
     else:
         hechas = [n for n, v in estado["fases"].items() if v.get("estado") == "hecha"]
         print(f"Se reanuda la ejecución del {estado['inicio']} (hechas: {', '.join(hechas) or 'ninguna'})", flush=True)
-    guardar_json(p_estado, estado, ensure_ascii=False, indent=1)
+        estado.pop("parcial", None)
+        estado.pop("motivo_parcial", None)
+    if manual:
+        estado["manual"] = True
+        print(f"Ejecución a la carta: su estado va a {os.path.basename(p_estado)} (el de {os.path.basename(p_principal)} no se toca).", flush=True)
+    _guardar(p_estado, estado)
+    git = "--git" in args
+    pc = _pers(config).get("punto_control") or {}
+    espera_parada = float(pc.get("espera_parada_seg", 90))
+    cada = float(pc.get("cada_minutos", 30)) * 60 if git else 0
 
     for nombre, modulo, extra in pendientes(estado):
+        if _PARANDO.is_set():
+            return _cerrar_parcial(p_estado, estado, config, git, None, "tiempo")
         if not os.path.exists(os.path.join(RAIZ, *modulo.split(".")) + ".py"):
             estado["fases"][nombre] = {"estado": "hecha", "nota": "módulo no disponible", "fin": ahora()}
             continue
-        argv = [sys.executable, "-u", "-m", modulo, *extra]
+        argv = [sys.executable, "-u", "-m", "scraper.punto_control", modulo, *extra]
         if nombre == "recoger":
             # la completa también conserva lo recogido antes (--fusionar): fuentes como Heavy Harmonies solo enseñan lo
             # añadido hace poco y, al releer de cero, los discos de meses atrás desaparecían (153 el 6-dic)
@@ -167,30 +345,41 @@ def main(args: list[str] | None = None) -> int:
                 argv.append(f"--fechas={fechas}")
         print(f"== {nombre} ({ahora()})", flush=True)
         estado["fases"][nombre] = {"estado": "en_curso", "inicio": ahora()}
-        guardar_json(p_estado, estado, ensure_ascii=False, indent=1)
+        _guardar(p_estado, estado)
         escribir_estado()
+        if git:
+            # A4: el estado `en_curso` llega a git ANTES de empezar la fase (si la carga muere, la diaria sabe dónde estaba)
+            punto_de_control(f"Datos ({modo}): empieza la fase {nombre}", p_estado, config)
         t0 = time.time()
-        r = subprocess.run(argv, cwd=RAIZ)
+        with SubidaPeriodica(cada, lambda: punto_de_control(f"Datos ({modo}): punto de control en la fase {nombre}", p_estado, config)):
+            r = _correr(argv, espera_parada)
         fase = estado["fases"][nombre]
         fase.update({"fin": ahora(), "segundos": round(time.time() - t0)})
-        if r.returncode != 0:
+        if r == codigo_parcial(config) or (_PARANDO.is_set() and r != 0):
+            return _cerrar_parcial(p_estado, estado, config, git, nombre, "tiempo" if _PARANDO.is_set() else "parcial")
+        if r != 0:
             fase["estado"] = "fallida"
-            fase["codigo"] = r.returncode
-            guardar_json(p_estado, estado, ensure_ascii=False, indent=1)
+            fase["codigo"] = r
+            _guardar(p_estado, estado)
             escribir_estado()
-            print(f"!! La fase {nombre} ha fallado (código {r.returncode}). Al relanzar se seguirá desde aquí.", flush=True)
+            if git:
+                punto_de_control(f"Datos ({modo}): la fase {nombre} ha fallado (código {r})", p_estado, config)
+            print(f"!! La fase {nombre} ha fallado (código {r}). Al relanzar se seguirá desde aquí.", flush=True)
             return 1
         fase["estado"] = "hecha"
-        guardar_json(p_estado, estado, ensure_ascii=False, indent=1)
+        _guardar(p_estado, estado)
         escribir_estado()
-        if "--git" in args:
-            git_guardar(f"Datos ({modo}): fase {nombre}")
+        if git:
+            git_guardar(f"Datos ({modo}): fase {nombre}", config=config)
+    if _PARANDO.is_set():                                   # TERM durante la última fase, ya terminada
+        return _cerrar_parcial(p_estado, estado, config, git, None, "tiempo")
     estado["terminada"] = True
     estado["fin"] = ahora()
-    guardar_json(p_estado, estado, ensure_ascii=False, indent=1)
+    estado.pop("parcial", None)
+    _guardar(p_estado, estado)
     escribir_estado()
-    if "--git" in args:
-        git_guardar(f"Datos ({modo}): ejecución terminada")
+    if git:
+        git_guardar(f"Datos ({modo}): ejecución terminada", config=config)
     print("== Terminado", flush=True)
     return 0
 

@@ -289,6 +289,7 @@ def main():
             if c:
                 d["cita"] = c
     puestos_del_anio(salida, int(((cfg_web.get("ranking_max") or {}).get("anio")) or 100))
+    medios = medios_filtro(discos, salida, cfg_fuentes, int((cfg_web.get("filtro_medios") or {}).get("minimo_discos", 200)))     # N9.62
     for d in salida:
         det = {k: d[k] for k in CAMPOS_FICHA if d.get(k) not in (None, [], {})}
         fichas.setdefault(f'{d["fecha"][:7]}-{trozo_ficha(d["id"]):02d}', {})[d["id"]] = det
@@ -325,6 +326,7 @@ def main():
                    "ponderacion": {"media": round(media_global, 2), "peso": peso_prior},
                    "imprescindible": cfg_web.get("imprescindible") or {"nota": 8.0, "resenas": 3},
                    "under_radar": cfg_web.get("under_radar") or {"resenas": 2, "fama_max": 31, "max": 8},
+                   **({"medios": medios} if medios else {}),
                    "ranking_max": cfg_web.get("ranking_max") or {"anio": 100, "mes": 50, "semana": 20}, "puesto_en_detalle": True,
                    "resenas_visibles": int(cfg_web.get("resenas_visibles", 6)),
                    "fama_cortes": cortes_fama(famas, niveles),
@@ -409,6 +411,28 @@ def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas
         with open(os.path.join(carpeta, f"{k}.json"), "w", encoding="utf-8") as f:
             json.dump({"nombre": g["nombre"], "artistas": list(g["artistas"].values()), **({"parecidos": par[:6]} if par else {})},
                       f, ensure_ascii=False, separators=(",", ":"))
+
+
+def medios_filtro(discos: list[dict], salida: list[dict], cfg_fuentes: dict, minimo: int) -> list[dict]:
+    """N9.62: los medios que reseñaron al menos `minimo` discos (data/config.yaml → web.filtro_medios.minimo_discos) para el filtro «Reseñado por».
+    Devuelve [{"id", "n", "d"}] (más discos primero) y pone en cada disco de `salida` «medios»: los números de esa lista, que van en el índice."""
+    por_medio: dict[str, set] = {}
+    for d in discos:
+        for r in d.get("resenas", []):
+            if r.get("fuente"):
+                por_medio.setdefault(r["fuente"], set()).add(d["id"])
+    elegidos = sorted((m for m, ids in por_medio.items() if len(ids) >= minimo), key=lambda m: (-len(por_medio[m]), m))
+    nombres = {}
+    for d in discos:
+        for r in d.get("resenas", []):
+            if r.get("fuente") in elegidos and r["fuente"] not in nombres:
+                nombres[r["fuente"]] = nombre_publico(r["nombre"], cfg_fuentes.get(r["fuente"]))
+    posicion = {m: i for i, m in enumerate(elegidos)}
+    por_id = {d["id"]: sorted(posicion[r["fuente"]] for r in d.get("resenas", []) if r.get("fuente") in posicion) for d in discos}
+    for x in salida:
+        if por_id.get(x["id"]):
+            x["medios"] = sorted(set(por_id[x["id"]]))
+    return [{"id": m, "n": nombres[m], "d": len(por_medio[m])} for m in elegidos]
 
 
 def puestos_del_anio(discos: list[dict], maximo: int) -> None:
