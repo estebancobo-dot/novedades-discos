@@ -81,3 +81,11 @@ def test_las_pruebas_ponen_encima_los_datos_de_datos_antes_de_probar():
         assert "scraper.ramas superponer" in txt and re.search(r"git fetch -q( --depth=1)? origin datos", txt), wf
     pr = open(os.path.join(RAIZ, ".github/workflows/pruebas.yml"), encoding="utf-8").read()
     assert "branches-ignore: [datos]" in pr, "las cargas suben fase a fase a `datos`: no se prueban"
+
+
+def test_apuntar_peticiones_o_tareas_no_lanza_las_pruebas():
+    """13-dic: un envío que solo toca documentación, peticiones o tareas no gasta pruebas; si lleva código, sí corren."""
+    wf = yaml.safe_load(open(os.path.join(RAIZ, ".github/workflows/pruebas.yml"), encoding="utf-8").read())
+    ign = wf[True]["push"]["paths-ignore"]          # `on:` lo lee YAML como True
+    assert {"docs/**", "data/peticiones.yaml", "data/tareas.yaml"} <= set(ign)
+    assert not any(x.startswith(("scraper", "site", "tests", ".github")) for x in ign), "el código nunca se ignora"

@@ -58,6 +58,15 @@ corta (límite de tokens, de sesión o semanal).
 
 10. **Las pruebas completas se ejecutan en GitHub, no en la sesión** (7-dic-2026, mensaje 172): `Pruebas` (python y navegador, en paralelo, unos 5 min) corre al subir la rama y la puerta de `publicar-rama.yml` protege `main`. En la sesión solo: `node --check`, una prueba rápida del cambio concreto (un bloque, no `web.mjs` entero) y `python -m scraper.tareas`/`validar` si hace falta. Nunca repetir la prueba completa en local ni esperarla; se sube y se mira el resultado en GitHub.
 
+11. **Apuntar no lanza pruebas** (13-dic-2026, mensaje 270): apuntar un mensaje en `data/peticiones.yaml`, una tarea en `data/tareas.yaml` o un texto en `docs/`
+    no gasta workflows: `pruebas.yml` ignora los envíos que solo tocan `docs/**`, `*.md` y esos dos ficheros (`paths-ignore`; lo comprueba
+    `tests/test_workflow.py`). Por eso: (a) apunta el mensaje y la tarea **antes de empezar** y súbelos con el primer cambio de código real, o
+    solos si no hay código (corre `python -m scraper.tareas` y `python -m scraper.auditoria` antes); (b) no hagas un commit por cada apunte ni por cada
+    paso pequeño: agrupa el trabajo de un mismo tema en **un solo commit** (el usuario lo pide: «no lo hagas a cachos»); (c) un envío que mezcla código y
+    documentos sí lanza pruebas. Para no olvidar nada entre sesiones: lo pendiente está en `data/tareas.yaml` (`python -m scraper.tareas --siguiente`),
+    lo pedido en `data/peticiones.yaml` y lo hecho en `docs/progreso.md`; una tarea solo pasa a `hecha` con Pruebas en verde **y** comprobada en la web
+    publicada (`python -m scraper.verificacion`).
+
 ## Reglas del usuario (obligatorias)
 
 - Si aparece un captcha o un bloqueo: **parar y avisar. No intentar saltárselo** (tampoco desde otras
