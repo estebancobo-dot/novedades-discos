@@ -2578,6 +2578,16 @@ for (const [ancho, tope] of [[412, 0.06], [1280, 0.03]]) {
   comprobar(iD >= 0 && (iA === -1 || iD < iA), `N9.75: al abrir una ficha el detalle se pide antes que el año (orden: ${orden.join(' → ') || 'sin peticiones'})`, 'X101');
   await ctx.close();
 }
+// X102 (N9.78): presupuesto de la carga de la portada (data/presupuesto_rendimiento.yaml): peso y nº de peticiones hasta ver los datos
+{
+  const pres = Object.fromEntries(fs.readFileSync(path.join(RAIZ, '../data/presupuesto_rendimiento.yaml'), 'utf8').split('\n').map(l => l.match(/^(\w+):\s*(\d+)/)).filter(Boolean).map(m => [m[1], +m[2]]));
+  const ctx = await ctxN9(412); const p = await ctx.newPage(); const c = await ctx.newCDPSession(p); let bytes = 0, n = 0;
+  await c.send('Network.enable'); c.on('Network.loadingFinished', e => { bytes += e.encodedDataLength; n++; });
+  await listoN9(p); await p.waitForTimeout(800);
+  const kb = Math.round(bytes / 1024);
+  comprobar(kb <= pres.carga_kb_max && n <= pres.carga_peticiones_max, `N9.78: la carga de la portada pesa ${kb} KB en ${n} peticiones (tope ${pres.carga_kb_max} KB y ${pres.carga_peticiones_max} peticiones)`, 'X102');
+  await ctx.close();
+}
 }
 await navegador.close();
 servidor.close();

@@ -139,7 +139,7 @@ main { padding: 0 var(--gutter) 40px; max-width: 1280px; margin: 0 auto; }
 @media (min-width: 820px) { .rejilla { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .rejilla { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 
-.tarjeta { all: unset; cursor: pointer; display: block; min-width: 0; }
+.tarjeta { all: unset; cursor: pointer; display: block; min-width: 0; align-self: start; }   /* N9.72: un botón centra su contenido en vertical: con filas de distinta altura las portadas bajaban unos px */
 .tarjeta:focus-visible .portada { outline: 3px solid var(--acento); outline-offset: 2px; }
 .portada {
   aspect-ratio: 1; border-radius: var(--radio); overflow: hidden; background: var(--linea); box-shadow: var(--sombra);
@@ -460,7 +460,7 @@ main#contenido { min-height: 100vh; }
 .f-acciones button .ico { margin-right: 4px; }
 @media (min-width: 760px) {
   dialog#ficha { width: min(920px, 96vw); }
-  .f-cab { display: grid; grid-template-columns: 320px 1fr; align-items: start; }
+  .f-cab { display: grid; grid-template-columns: 360px 1fr; align-items: start; }   /* N9.72: 360 (antes 320) para que quede menos hueco bajo la portada */
   .f-cab .f-portada { aspect-ratio: 1; max-height: none; }
   .f-id { padding: 22px 26px 8px; }
   .f-titulo { font-size: 36px; }
@@ -931,3 +931,6 @@ small { font-size: 13px; }
 
 /* N9.73: los atajos de fecha ocupan su sitio antes de llegar los datos (antes 10 px → 44 px y toda la portada se movía: CLS 0,075) */
 .rapidos:empty { min-height: 44px; }
+
+/* N9.76: las semanas de más abajo no se miden ni se pintan hasta acercarse (menos trabajo al abrir y al cambiar de filtro) */
+section.semana:nth-of-type(n+3), .bloque:nth-of-type(n+3) { content-visibility: auto; contain-intrinsic-size: auto 700px; }

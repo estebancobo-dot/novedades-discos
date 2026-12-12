@@ -1349,7 +1349,7 @@ const todosLosAnios = () => Object.keys(DATOS.anios || {}).sort();
 const anioCargado = a => ANIOS.get(a) === true;
 function cargarAnios(anios) {
   const faltan = anios.filter(a => !anioCargado(a));
-  for (const a of faltan) if (!ANIOS.has(a)) ANIOS.set(a, fetch(`data/anio/${a}.json`, { cache: "no-cache", priority: "low" })
+  for (const a of faltan) if (!ANIOS.has(a)) ANIOS.set(a, fetch(`data/anio/${a}.json`, { priority: "low" })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(x => {
       normalizar(x.discos);
       for (const d of x.discos) if (!POR_ID[d.id]) { POR_ID[d.id] = d; DATOS.discos.push(d); }   // se conservan los ya cargados
@@ -1513,7 +1513,7 @@ function htmlCritica(d) {
   const cuenta = c => lista.filter(r => clase(r.n) === c).length;
   const filtro = lista.filter(r => r.n != null).length >= 3 ? `<div class="filtro-resenas" role="group" aria-label="${t("ficha.filtrar_resenas")}">
       <button data-clase="todas" aria-pressed="true">${t("ficha.f_todas", { n: lista.length })}</button>
-      ${["pos", "mix", "neg"].map(c => `<button data-clase="${c}" aria-pressed="false"${cuenta(c) ? "" : " disabled"}>${t("ficha.f_" + c, { n: cuenta(c) })}</button>`).join("")}
+      ${["pos", "mix", "neg", "sin"].filter(c => c !== "sin" || cuenta("sin")).map(c => `<button data-clase="${c}" aria-pressed="false"${cuenta(c) ? "" : " disabled"}>${t("ficha.f_" + c, { n: cuenta(c) })}</button>`).join("")}
     </div>` : "";
   const buscar = r => `https://duckduckgo.com/?q=${enc(`${d.artista} ${d.titulo} ${r.nombre} review`)}`;
   // U5: con muchas reseñas se ven las primeras (data/config.yaml → web.resenas_visibles) y «Ver las N reseñas»
@@ -1923,7 +1923,7 @@ const primerasPortadas = Promise.race([new Promise(r => setTimeout(r, 600)),
   Promise.all([...document.querySelectorAll('.previa img[fetchpriority="high"]')].map(i => i.complete ? null
     : new Promise(r => { i.addEventListener("load", r, { once: true }); i.addEventListener("error", r, { once: true }); })))]);
 const IDIOMA_LISTO = cargarIdioma(idiomaInicial()).then(() => aplicarTextos());   // los textos fijos ya en su idioma, sin esperar a los datos
-Promise.all([primerasPortadas.then(() => fetch("data/inicio.json", { cache: "no-cache" }))
+Promise.all([primerasPortadas.then(() => fetch("data/inicio.json"))
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), IDIOMA_LISTO])
   .then(([datos]) => {
     DATOS = datos;
@@ -1946,6 +1946,10 @@ Promise.all([primerasPortadas.then(() => fetch("data/inicio.json", { cache: "no-
       const sellos = [...new Set(DATOS.discos.map(d => d.sello).filter(Boolean))].sort((a, b) => a.localeCompare(b));
       $("#sellos").innerHTML = sellos.map(s => `<option value="${esc(s)}">`).join("");
     });
+    // N9.77: al acercar el ratón o tocar una tarjeta se pide ya el detalle de ese disco: al abrir la ficha ya está
+    const precarga = e => { const b = e.target.closest?.(".tarjeta[data-id], .abre-ficha[data-id]"); const d = b && POR_ID[b.dataset.id]; if (d && !d._detalle && !d._pre) { d._pre = true; cargarDetalle(d); } };
+    $("#contenido").addEventListener("pointerover", precarga, { passive: true });
+    $("#contenido").addEventListener("touchstart", precarga, { passive: true });
     aplicarTextos();
 
     leerURL();
