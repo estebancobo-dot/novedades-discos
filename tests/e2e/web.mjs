@@ -2382,6 +2382,21 @@ for (const esquema of ['light', 'dark']) {
   comprobar(r.pequenos.length === 0 && r.dd >= 16 && r.boton >= 15 && r.frase >= 15 && r.partidos.length === 0 && r.n >= 1, `ficha legible: datos ${r.dd} px, botones ${r.boton} px, reseñas ${r.frase} px, textos < 13 px: ${r.pequenos.join(', ') || 'ninguno'}, nombres de medio partidos: ${r.partidos.join(', ') || 'ninguno'} (de ${r.n})`, 'X85');
   await ctx.close();
 }
+// X86 (N9.42): página del artista con letra legible, sin textos partidos y sin repetir el artista en cada tarjeta
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p, '');
+  const r = await p.evaluate(async () => {
+    const c = {}; DATOS.discos.forEach(d => c[d.artista] = (c[d.artista] || 0) + 1);
+    const nombre = Object.entries(c).filter(([n, k]) => k >= 3).sort((a, b) => b[1] - a[1])[0][0];
+    irArtista(nombre); await new Promise(r => setTimeout(r, 1500));
+    const els = [...document.querySelectorAll('main *')].filter(e => e.offsetParent && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()));
+    const peq = [...new Set(els.filter(e => parseFloat(getComputedStyle(e).fontSize) < 13).map(e => e.tagName + '.' + (e.className + '').split(' ')[0] + ':' + getComputedStyle(e).fontSize))];
+    const av = document.querySelector('.artista-cab .avisar-error');
+    return { peq, artistasRepetidos: [...document.querySelectorAll('.tarjeta .t-artista')].filter(e => e.offsetParent).length, avisoMayus: av ? getComputedStyle(av).textTransform : 'x', avisoTxt: av?.textContent, desborda: document.documentElement.scrollWidth - innerWidth }; });
+  comprobar(r.peq.length === 0 && r.artistasRepetidos === 0 && r.avisoMayus === 'none' && !/ficha/.test(r.avisoTxt || '') && r.desborda <= 0, `N9.42: página del artista: textos < 13 px: ${r.peq.join(', ') || 'ninguno'}; artista repetido en ${r.artistasRepetidos} tarjetas; enlace de error «${r.avisoTxt}» (${r.avisoMayus}); desborde ${r.desborda}`, 'X86');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta

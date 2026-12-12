@@ -269,6 +269,7 @@
   "artista.buscar_disco": "Buscar en su discografía",
   "artista.foto_alt": "Foto de {nombre}",
   "artista.foto_tip": "Foto y página del artista en Deezer",
+  "artista.avisar_error": "Avisar de un error en este artista",
   "ficha.comprar": "Comprar",
   "panel.pais": "País del artista",
   "panel.pais_todos": "Todos los países",

@@ -883,3 +883,15 @@ dialog#ficha .f-barra .f-nav button { border-radius: 0; width: 48px; }
 #ficha .btn-pill, #ficha .f-acciones button { font-size: 15px; }
 #ficha .leyenda-barra, #ficha .leyenda-barra span { font-size: 14px; }
 #ficha .m-fecha, #ficha .logo-serv { font-size: 13px; }
+
+/* N9.42: página del artista revisada con capturas reales (13-dic): letra mínima de 13 px, enlace de error en su sitio y sin repetir el artista en cada tarjeta */
+.t-meta { font-size: 13.5px; }
+.aviso { font-size: 13.5px; }
+.t-tipo { font-size: 13px; }
+.a-resumen dt { font-size: 13px; }
+.a-resumen dd small, .artista-cab small { font-size: 13px; }
+.a-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.a-acciones .avisar-error { flex-basis: 100%; font-size: 14px; color: var(--tinta-suave); text-transform: none; letter-spacing: 0; min-height: 24px; display: inline-flex; align-items: center; }
+[data-seccion="artista-discos"] .t-artista, [data-seccion="artista-proximos"] .t-artista { display: none; }
+[data-seccion="artista-discos"] .tarjeta .t-titulo, [data-seccion="artista-proximos"] .tarjeta .t-titulo { min-height: 0; }
+.artista-cab .aviso { font-size: 13px; }

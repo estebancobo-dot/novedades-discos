@@ -1,0 +1,21 @@
+# N9.43: cómo comprobar cada cambio por ti mismo. «marca» es un texto que tiene que estar en el archivo publicado
+# (site/<archivo>) cuando el cambio está en la web en vivo. `python -m scraper.verificacion` lo comprueba contra la web
+# publicada (no contra la rama) y escribe docs/verificacion.md.
+cambios:
+  - {tarea: N9.25, ver: "Abre cualquier disco: bloque de datos Tipo / Fecha / Sello / Duración / Oyentes bajo la nota", archivo: app.js, marca: "f-datos"}
+  - {tarea: N9.26, ver: "En la ficha, botones de escuchar y comprar altos, con un círculo de color con la inicial", archivo: app.js, marca: "monoServicio"}
+  - {tarea: N9.27, ver: "Al final de la ficha: «Avisar de un error en esta ficha»", archivo: app.js, marca: "urlAvisoError"}
+  - {tarea: N9.28, ver: "En «Qué dice la crítica», cada fecha lleva «hace N d / meses»", archivo: app.js, marca: "haceCuanto"}
+  - {tarea: N9.29, ver: "En la lista de canciones, una lleva la etiqueta «Más escuchada» (cuando haya datos de Deezer)", archivo: app.js, marca: "c-popular"}
+  - {tarea: N9.31, ver: "En la página de un artista: «Artistas parecidos» (cuando haya datos de ListenBrainz)", archivo: app.js, marca: "a-parecidos"}
+  - {tarea: N9.32, ver: "Reseñas de AnyDecentMusic con «solo edición impresa»", archivo: app.js, marca: "SOLO_IMPRESA"}
+  - {tarea: N9.19, ver: "En «Parecidos» de la ficha, cada fecha en una sola línea", archivo: styles.css, marca: "N9.19"}
+  - {tarea: N9.20, ver: "En la discografía del artista, cada tipo con su contador", archivo: app.js, marca: "d-cuenta"}
+  - {tarea: N9.18, ver: "Vista Tabla en el móvil: filas de una línea", archivo: styles.css, marca: "N9.18"}
+  - {tarea: N9.33, ver: "Página de artista: botón «Compartir»", archivo: app.js, marca: "aCompartir"}
+  - {tarea: N9.35, ver: "Página de artista: «N fans en Deezer»", archivo: app.js, marca: "a-fans"}
+  - {tarea: N9.36, ver: "Página de artista: «Escuchar sus canciones más populares»", archivo: app.js, marca: "aEscuchar"}
+  - {tarea: N9.37, ver: "Artista con más de 12 discos: cuadro «Buscar en su discografía»", archivo: app.js, marca: "data-disco-q"}
+  - {tarea: N9.39, ver: "Página de artista: foto redonda de Deezer", archivo: app.js, marca: "a-foto"}
+  - {tarea: N9.41, ver: "Ficha: letra de 16 px y nombres de medio enteros (DIY, Exclaim!, The Guardian)", archivo: styles.css, marca: "queja del usuario sobre la ficha publicada"}
+  - {tarea: N9.42, ver: "Página de artista: sin textos diminutos, «Avisar de un error en este artista» en su línea", archivo: styles.css, marca: "N9.42"}
