@@ -1,5 +1,5 @@
 # Taxonomía cerrada, pensada para discos nuevos (aprobada por el usuario el 5-dic-2026; antes se usaba la lista
-# importada de agenda-conciertos). De dónde sale y por qué: docs/taxonomia.md. Un disco puede tener varios subgéneros.
+# importada de agenda-conciertos). De dónde sale y por qué: docs/fuentes-y-generos.md. Un disco puede tener varios subgéneros.
 # - alias: variantes de escritura de las etiquetas de origen (MusicBrainz, Bandcamp,
 #   prensa…). Se comparan sin mayúsculas, acentos ni signos.
 # - antes: subgéneros de la lista anterior que este junta (sus alias están aquí; no se pierde ninguno).
