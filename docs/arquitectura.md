@@ -2257,9 +2257,340 @@ Pasos = un cambio con pruebas. Las identifica la sesión que apunte `data/tareas
 
 Cada subsección la escribe un solo autor. Por fuente: qué publica y cómo se lee (HTML, RSS, API, sitemap), parser exacto en `scraper/lectores.py`, robots y términos, cuántos items da por carga (medido en `lecturas/` y `estado_fuentes.json`), cuántos acaban en la web, solapes con otras fuentes, fragilidad (qué rompe el parser), cadencia real de publicación frente a cada cuánto se lee, qué se pierde, mejoras (feed/API mejor, sitemap, ETag) y riesgo legal. Cada cifra: «medido» (cómo) o «sin medir».
 
-### F.1 Fuentes 1–26 del listado
+### F.1 Fuentes 1–27 del listado
 
-(pendiente)
+Auditoría hecha el 12-dic-2026 sobre las 27 primeras entradas de `fuentes:` en `data/fuentes.yaml` (orden del fichero). **Cómo se midió** (todo repetible):
+(a) *carga completa del 6-dic* = `data/cache/lecturas/<id>.json` (campos `items`, `paginas`, `leida`); (b) *incremental del 8-dic* = `data/estado_fuentes.json` (`paginas`, `items`); (c) *discos* = `data/discos.json` (13.013 discos: 12.728 publicados y 285 próximamente) cruzando por `fuentes[].id`; «únicos» = discos cuya lista de fuentes tiene solo esa fuente; (d) *en vivo* = una petición puntual el 12-dic con el User-Agent del proyecto (`identificacion.user_agent`), separadas ≥ 3 s, aplicando los patrones reales de `scraper/lectores.py`; (e) `robots.txt` leído una vez por web. Ninguna petición a Bandcamp ni a MusicBrainz. PopMatters devolvió 406 al pedir `robots.txt` (ver ficha 6): se paró ahí y no se probó nada más en ese sitio. «Sin medir» = no se pudo medir sin lanzar una carga o sin saltarse un límite.
+
+**Hallazgos graves de este tramo** (detalle en cada ficha y tarea):
+1. **Louder (25) lee 400 páginas por carga y 391 son la misma página repetida.** Medido: `/reviews/page/9` es la última (sin «next»); de la 10 en adelante la web devuelve la página 1 (1,38 MB cada una). Los 4.000 items de la lectura son **90 menciones distintas** (392 copias de cada una). Coste: ≈ 391 peticiones inútiles ≈ 540 MB por carga y por incremental, y la fuente da 24 discos, 0 únicos. Además no tiene fecha (4.000 sin fecha), por eso el corte por antigüedad nunca actúa.
+2. **Whiskey Riff (5) se queda a 400 páginas y solo llega al 15-mar-2026** (medido: la página 400 del feed acaba el 15-mar-2026 y la 401 existe): faltan 14,5 meses de la ventana (desde 1-ene-2025). Su `robots.txt` pide `Crawl-delay: 10` y `scraper/http.py` no lo lee (medido con `grep`): se le pide cada 2 s.
+3. **Heavy Harmonies (16) está «prohibida» desde el 7-dic pero conserva 96 discos (85 únicos).** Hoy su `robots.txt` (medido) tiene dos grupos `*` contradictorios (uno con `Allow: /` de Cloudflare, otro antiguo con `Disallow: /`); con el lector estándar de Python sale «permitido» hoy y la Action dijo «no permite» el 7-dic.
+4. **PopMatters (6) está activada pero su servidor (ModSecurity) responde 406 incluso a `/robots.txt`**; el comentario del YAML dice «robots.txt permite el feed». No aparece en `estado_fuentes.json` ni en `lecturas/` (nunca se ha leído en la Action). 406 no está en `bloqueo.estados`.
+5. **Glide (14) sale «vacía» en la Action (7-dic, 0 items, 0 discos en toda la historia) pero hoy en local sus patrones casan 42 titulares** en la primera página. Causa sin explicar: hace falta guardar qué recibió la Action.
+6. **Holler (4) está parada desde el 11-nov-2025** (medido: la página solo enlaza 3 «First Listen»: uno del 28-oct y dos del 11-nov-2025): lo único que da son 12 discos de otoño de 2025.
+7. **Twangville (8): 41 de 284 items (14 %) son falsos** («a Premiere from X» como título); 0 llegan a `discos.json` (medido), pero gastan emparejado con MusicBrainz.
+
+#### Fichas
+
+**1. `scm_radar` — Saving Country Music, Release Radar** (listado, `texto`, `fecha_es: lanzamiento`)
+- *Qué publica y cadencia:* tres artículos fijos de «discos más esperados» (2026 entero, 2.ª mitad, tramo final), cada uno editado en el sitio durante meses. Medido: `Last-Modified` de los dos últimos = 12-dic-2026 17:55 (se editan casi a diario); fechas de salida de 14-sep-2025 a 18-dic-2026 en la lectura (100 fechas distintas).
+- *Cómo se lee:* HTML; `lectores.leer_texto` → `html_a_texto` con `selector: article`, marcas `em,i→«»` y `strong,b→**`; recorta entre «OTHER ANTICIPATED/CONFIRMED RELEASES» y «THE RUMOR MILL» (`recortar`); fecha por `cabecera_fecha` (`**Month d**`), año de la fecha de publicación de la página (`anio_desde_publicacion` → `fecha_de_pagina`); un patrón `artista – «título» (EP)? (fecha|género)`. Direcciones escritas a mano por año/semestre (`anio_escrito`).
+- *Robots/términos:* `robots.txt` solo veta `/wp-admin/`; ofrece `sitemap.xml` y `sitemap.rss`. Términos: sin medir (no se hallaron por las rutas estándar).
+- *Items y discos:* completa 716 items (3 páginas; en vivo 235+282+202 = 719); incremental 716 (3 páginas). 476 discos en `discos.json`, 144 únicos, 28 próximamente, 201 con fecha tomada de esta fuente. Duplicados dentro de la lectura: 134 de 716 (18,7 %, medido por artista+título).
+- *Solapes:* con `radar_deezer` 224 discos, `radar_musicbrainz` 204, `americanauk` 113 (medido).
+- *Fragilidad:* (i) si cambian los marcadores «OTHER ANTICIPATED…»/«THE RUMOR MILL», `recortar` no corta nada y el patrón se aplica a todo el artículo sin aviso (hoy los tres marcadores están: comprobado en vivo); (ii) solo existen las 3 URL de 2026: en enero hay que añadir las de 2027 a mano o la fuente deja de dar próximos; (iii) depende de `<article>`, `<strong>` y `<em>`; (iv) el patrón exige `–` o `-` y `«título»` en cursiva.
+- *Relectura frente a publicación:* se relee cada semana (incremental fuerza las 3 páginas porque no tiene paginación por fecha); la página cambia a diario pero lo que cambia por semana son pocas líneas. Cabe `If-Modified-Since` (la página manda `Last-Modified`).
+- *Qué se pierde:* líneas del artículo anteriores a «OTHER ANTICIPATED» (los destacados de cabecera) quedan fuera por diseño; no se lee el género salvo el paréntesis `(género)`; sin sello.
+- *Mejoras:* F1-25, F1-27, F1-28, F1-29.
+
+**2. `scm_resenas` — Saving Country Music, reseñas** (resena, `rss`)
+- *Cadencia:* feed único del sitio con 38 entradas por página (medido; mezcla noticias, reseñas y «Random Notes»); reseñas de disco: 0,5 por semana en 2026 (medido: 25 en 365 días en la lectura, 6 en los últimos 90).
+- *Lectura:* `lectores.leer_rss` sobre `https://savingcountrymusic.com/feed/?paged={n}` (n 2…400; para al llegar a lo anterior a `desde`); `filtro: ^Album Review`; patrón `^Album Review – (artista) – “título”`; abre la página de cada reseña (`detalle.max: 80`, `selector: article`, campo `nota` por `\d{1,2}(\.\d)?/10`).
+- *Robots:* igual que la 1. WordPress REST abierto (medido: `/wp-json/wp/v2/posts` responde 200 y 10.161 entradas totales); hay también `…/category/reviews/feed/` (38 entradas, de 25-sep a 11-dic-2026).
+- *Items y discos:* completa 35 páginas → 47 items (3,5 % de las 1.330 entradas leídas; cálculo 35×38); incremental 2 páginas → 4. 40 discos, 9 únicos, 0 próximos. `nota` en 44 de 47 items (medido).
+- *Solapes:* `radar_deezer` 22, `radar_musicbrainz` 17, `wikipedia` 9.
+- *Fragilidad:* el titular debe empezar por «Album Review –»; si el medio cambia a «Review:» el filtro descarta todo sin error (la fuente saldría «vacía»). La nota depende de «X/10» en el cuerpo.
+- *Relectura:* 35 páginas por carga completa para 47 reseñas; la categoría `reviews` (feed) cubre el mismo periodo en menos páginas (F1-22) y la REST con `after=` y `per_page=100` en ≈ 14 peticiones (cálculo 1.330 entradas ÷ 100; F1-11).
+- *Se pierde:* reseñas anteriores a 15-nov-2024 (no hace falta); nada dentro de la ventana según la lectura (llega a 2024-11-15).
+- *Mejoras:* F1-10, F1-11, F1-22, F1-25.
+
+**3. `scm_noticias` — Saving Country Music, noticias** (noticia, `rss`)
+- *Lectura:* mismo feed que la 2 (la caché HTTP de 20 h evita pedirlo dos veces); `excluir: ^Album Review`; `patrones_noticias` («X announces new album “Y”»…). 25 páginas (`hasta: 25`).
+- *Items y discos:* completa 25 páginas → 26 items; incremental 2 páginas → 1. 26 discos, 4 únicos, 1 próximamente. Fecha de publicación de 27-jul-2025 a 20-nov-2026; 0,4 por semana.
+- *Solapes:* `radar_deezer` 20, `radar_musicbrainz` 12, `scm_radar` 11.
+- *Fragilidad:* depende de que el titular lleve verbo de la lista `VERBO` y comillas curvas/rectas; un anuncio titulado «…new LP out Feb. 5» sin comillas no entra.
+- *Se pierde:* anuncios sin título entre comillas; tope de 25 páginas (≈ 950 entradas, cálculo 25×38): la fecha más antigua con item es 27-jul-2025 y la ventana pide desde 1-ene-2025; hasta dónde llega la página 25 está sin medir.
+- *Mejoras:* F1-12, F1-22, F1-25.
+
+**4. `holler` — Holler, First Listen** (resena, `texto`, `fecha_es: publicacion`)
+- *Qué publica:* una columna semanal «First Listen» (los discos de la semana). **Parada**: medido en vivo que la portada solo enlaza 3 artículos (28-oct y dos del 11-nov-2025); lo más reciente es del 11-nov-2025.
+- *Lectura:* `leer_texto` sobre `/` y `/reviews/album-review` con `texto.enlaces: true`; el patrón solo recoge los enlaces `first-listen…`; luego `detalle` (max 20) abre cada uno con `selector: "h2, h3"` y el patrón `^artista - título$` saca varios discos por artículo.
+- *Robots/términos:* `Allow: /`, veta `/search*`; ofrece `sitemap_index.xml` y `feed/rss.xml` (medido: 200, 20 entradas de noticias, no de First Listen). Términos en `/terms` (200; sin menciones a robots/scraping en la muestra).
+- *Items y discos:* completa 2 páginas → 12 items; incremental 12. 12 discos, 1 único, 0 próximos. Todas las fechas son de 2025.
+- *Fragilidad:* depende de los `h2/h3` del artículo y del texto «artista - título» con guion; títulos en minúscula («ace», medido) no se normalizan.
+- *Relectura/pérdida:* se relee cada semana una página que no cambia desde hace 13 meses.
+- *Mejoras:* F1-35, F1-36.
+
+**5. `whiskeyriff` — Whiskey Riff** (noticia, `rss`)
+- *Cadencia:* feed de 10 entradas por página (medido), de ≈ 15 al día (cálculo: 400 páginas llegan de 12-dic-2026 a 15-mar-2026, 272 días → 4.000/272 ≈ 14,7); solo 1,3 % son anuncios de disco con título entre comillas (52/4.000).
+- *Lectura:* `leer_rss` sobre `https://www.whiskeyriff.com/feed/?paged={n}` hasta 400; `patrones_noticias`.
+- *Robots:* `User-agent: *` con **`Crawl-delay: 10`** (medido) y vetos nominales a `anthropic-ai`, `Claude-Web`, `GPTBot`, `CCbot`, etc. (nuestro UA no es ninguno de ellos). `scraper/http.py` no lee `crawl-delay` (grep sin resultados): se pide cada 2 s. Ofrece `news-sitemap.xml`. WP REST abierto (medido: 200, 31.582 entradas).
+- *Items y discos:* completa 400 páginas → 52 items; incremental 30 páginas → 0 items (estado «vacia»). 45 discos, 12 únicos, 2 próximos. Fechas: 11-mar-2026 a 16-nov-2026; 0,4/semana.
+- *Fragilidad:* el estado «vacía» del incremental es legítimo (21 días sin anuncio con comillas), pero la web de estado lo muestra como fallo. Si el titular cambia de «X Announces New Album, “Y”» a otra forma, pasa lo mismo.
+- *Se pierde:* **todo lo anterior al 15-mar-2026** (tope de 400 páginas: la ventana empieza 1-ene-2025); 400 peticiones × 2 s ≥ 13 min por carga completa; a 10 s serían 67 min.
+- *Mejoras:* F1-06, F1-09, F1-10, F1-37, F1-45.
+
+**6. `popmatters` — PopMatters, reseñas** (resena, `rss`, familia `todas`; activada el 11-dic)
+- *Qué publica:* reseñas de todos los géneros; según el comentario del YAML ≈ 80 «Music Reviews» en 2 meses (no verificado ahora).
+- *Lectura prevista:* `leer_rss` sobre `/feed?paged={n}` (n hasta 40) con `categorias_requeridas: ["Music Reviews"]`, `excluir` de listas/EP/festivales y `patrones: ^(?P<mencion>.+)$` (todo el titular como mención).
+- *Robots:* **medido: `GET /robots.txt` devuelve 406 «Not Acceptable … blocked by Mod Security»**, tanto con el UA del proyecto como con el UA completo de `config.yaml`. Es una señal de bloqueo. Por la regla del usuario se paró ahí: no se probó el feed ni otro UA.
+- *Items y discos:* sin lectura en `data/cache/lecturas/` ni en `estado_fuentes.json` (activada después de la última carga); 0 discos.
+- *Fragilidad:* en `http._permitido` un `robots.txt` que no da 200 (o que parece HTML) se trata como «sin robots = permitido»; 406 no está en `bloqueo.estados` [401, 403, 429], así que el 406 saldría como error genérico en lugar de «bloqueada» y la nota del YAML («robots.txt permite el feed») es falsa hoy.
+- *Mejoras:* F1-07.
+
+**7. `americanauk` — Americana UK** (resena, `rss`, `portada_rss: cuadrada`)
+- *Cadencia:* 9,6 reseñas por semana (medido: 500 en 365 días), 11,7 en los últimos 90 días; feed de la categoría `album-reviews` (10 por página; en vivo 10 entradas del 8 al 11-dic, 8 casan).
+- *Lectura:* `leer_rss` con `…/category/reviews/album-reviews/feed?paged={n}`; patrón `^artista “título”$`; `detalle.max: 400` abre cada reseña para la `nota`; `portada_rss: cuadrada` coge la primera imagen cuadrada del contenido.
+- *Robots:* sin veto relevante (3 KB; bots de SEO). ETag débil y `Last-Modified` en el feed (medido). REST abierto (19.252 entradas).
+- *Items y discos:* completa 104 páginas → 994 items; incremental 4 páginas → 39. **927 discos, 310 únicos** (segunda mayor aportación única de las 27, tras `americanahighways`), 0 próximos, 56 con fecha de esta fuente. Portada 925/994, nota 399/994 (medido).
+- *Solapes:* `radar_deezer` 404, `radar_musicbrainz` 334, `americanahighways` 224.
+- *Fragilidad:* el patrón exige comillas en el título; `detalle.max: 400` deja **sin nota 595 reseñas** (994 − 399; abre solo las 400 primeras del orden de lectura: las más recientes) y cada carga completa hace 400 peticiones más.
+- *Relectura:* semanal y suficiente (9,6/semana, el incremental lee 4 páginas = 40 entradas, 21 días). Sin conditional GET.
+- *Mejoras:* F1-13, F1-25, F1-44.
+
+**8. `twangville` — Twangville** (resena, `rss`)
+- *Cadencia:* 2,7 por semana (141 en 365 días, medido); feed de 10 por página; en vivo 10 entradas de 29-nov a 10-dic, 3 casan.
+- *Lectura:* `leer_rss`, `excluir` `^(Monday Morning Video|Now & Then|Videos?|Playlist|Podcast)`, patrón `^(Readers’ Pick: )?artista – título$` (sin comillas).
+- *Robots:* 5,8 KB, sin veto de nuestro UA; `Last-Modified` en el feed; sin ETag. REST abierto (5.070 entradas). Hay `…/category/reviews/feed/` (200, 10 entradas, 1-nov a 2-dic).
+- *Items y discos:* completa 67 páginas → 284 items; incremental 3 → 9. 215 discos, 34 únicos, 0 próximos. **41 de 284 items (14 %) son falsos** (medido por palabras): «Mine to Love – a Premiere from Ever More Nest», «Prinz Grizzley Premiere – …»; ninguno llegó a `discos.json` (medido: 0 títulos con «premiere»).
+- *Solapes:* `radar_deezer` 116, `americanahighways` 107, `radar_musicbrainz` 102.
+- *Fragilidad:* el patrón sin comillas acepta cualquier «A – B» (estrenos, entrevistas, vídeos); `excluir` no incluye «Premiere». Cualquier sección nueva con guion se cuela.
+- *Mejoras:* F1-14, F1-18, F1-19.
+
+**9. `countryuniverse` — Country Universe** (apagada, `activa: false`; 0 discos en 5 meses el 22-nov)
+- Robots (medido): solo veta `/wp-admin/`, `/wp-includes/` y bots de SEO. Sin lectura ni items. No se midió el feed hoy (apagada): sin medir. Mejora: F1-48.
+
+**10. `cst` — Country Standard Time, CD releases** (listado, `texto`, `fecha_es: lanzamiento`)
+- *Qué publica:* una sola página `cdreleases.asp` (IIS/ASP) con los próximos CD por fecha; se va vaciando a medida que pasan las fechas (en vivo 19 items, 13-oct-2026 a 12-mar-2027; la lectura del 6-dic tenía 25).
+- *Lectura:* `leer_texto`, marcas `span.italic→«»`, `cabecera_fecha` = línea con «Month d, yyyy» (viene de un `<h2>`), patrón `artista – «título» (sello) – extra`.
+- *Robots:* veta `/files/` pero **permite `/files/rss/`** (medido), donde hay `news.xml` y `cdreviews.xml` (200, 20 reseñas, 7-dic-2026). Sin `ETag` ni `Last-Modified` (`Cache-Control: private`).
+- *Items y discos:* completa 1 página → 25; incremental 25. 17 discos, 4 únicos, 2 próximos, 4 con fecha de esta fuente.
+- *Solapes:* `radar_deezer` 11, `wikipedia` 7, `radar_musicbrainz` 7.
+- *Fragilidad:* depende de las clases CSS `bold`/`italic` (`span.italic`), de `<h2>` para la fecha y del guion `–` (`&ndash;`) entre artista y título.
+- *Se pierde:* el sello y el texto promocional van a `sello`/`extra`; los discos sin fecha concreta («2027») no entran; las reseñas de `cdreviews.xml` no se leen.
+- *Mejoras:* F1-41, F1-42, F1-43.
+
+**11. `nodepression` — No Depression** (resena, `texto`, `fecha_es: publicacion`)
+- *Cadencia:* 2,7 reseñas por semana (142 en 365 días). Su RSS solo trae 15 entradas (medido: 15, de 9-nov a 11-dic; `/rss/2/` da 404), por eso se lee la etiqueta HTML `…/tag/album-reviews/page/{n}/` (24 páginas).
+- *Lectura:* `leer_texto` con `enlaces: true`; dos patrones sobre «⟦url⟧ ALBUM REVIEW: Artista’s “Título”…» y fecha `d Mon yyyy`; el segundo deja la cadena entera como `mencion`.
+- *Robots:* veta rutas de Ghost (`/ghost/`, `/members/…`), no la etiqueta. ETag en la página.
+- *Items y discos:* completa 24 páginas → 142 items, **130 son solo «mención»** (sin artista/título separados; solo 12 con ambos); 97 discos (68 % de los items), 3 únicos, 7 con fecha de esta fuente.
+- *Solapes:* `radar_deezer` 74, `radar_musicbrainz` 68, `scm_radar` 54.
+- *Fragilidad:* el primer patrón exige `Artista’s “Título”`; casi todo cae en el segundo (mención) y el emparejado depende de MusicBrainz (sin medir cuántas menciones no emparejan). La lista depende de los textos «ALBUM REVIEW:» y de la forma de fecha.
+- *Mejoras:* F1-25, F1-36, F1-38.
+
+**12. `bluegrasstoday` — Bluegrass Today** (apagada: 0 discos en 5 meses)
+- Robots (medido): `Content-Signal: search=yes, ai-input=no, ai-train=no`, veta `ClaudeBot`, `GPTBot`, etc.; el UA del proyecto no es ninguno. Sin lectura. Mejora: F1-45, F1-48.
+
+**13. `klof` — KLOF Mag (antes Folk Radio UK)** (resena, `rss`, `familia_sin_subgenero: country`)
+- *Cadencia:* 4,8 por semana en la lectura (251 en 365 días); en vivo 14 entradas de 3 a 12-dic, 7 casan.
+- *Lectura:* `leer_rss` sobre `https://klofmag.com/feed/?paged={n}`; `excluir` largo (interview, premiere, reissue, live at…); dos patrones: `artista – título` y el de noticias.
+- *Robots:* 788 B, solo rutas internas y bots de SEO. `Last-Modified` en el feed. REST abierto (17.073 entradas). `…/category/albums/feed/` existe (200, 14 entradas, 24-nov a 11-dic).
+- *Items y discos:* completa 120 páginas → 542 items; incremental 4 → 17. 440 discos, 127 únicos, 3 próximos, 11 con fecha de esta fuente; **sin portada 45**.
+- *Solapes:* `radar_deezer` 256, `radar_musicbrainz` 210, `wikipedia` 93.
+- *Fragilidad:* el primer patrón acepta cualquier «A – B» (medido: 15 de 542 items parecen directos/sesiones/singles: «new single ‘Cafe in the Valley…’», «Spontaneous Music Live»).
+- *Relectura:* 120 páginas por carga; el feed de la categoría `albums` reduce las páginas leídas (F1-20) y la REST con `after` aún más (F1-15).
+- *Mejoras:* F1-15, F1-20, F1-25.
+
+**14. `glide` — Glide Magazine** (resena, `texto`, `fecha_es: publicacion`)
+- *Lectura:* `leer_texto` sobre `/category/reviews/albumreviews/page/{n}/` (hasta 60) con `enlaces: true`; patrón `⟦url …-album-review/⟧mención (ALBUM REVIEW)\nfecha`.
+- *Robots/términos:* 5,5 KB, sin veto de nuestro UA. Alojado en Netlify (ETag con sufijo `-ssl`). Sin feed útil (según el YAML el RSS solo trae 10 entradas; `…/category/reviews/albumreviews/feed/` da 404, medido).
+- *Items y discos:* **la Action del 7-dic leyó 1 página y 0 items («vacía», detalle vacío); 0 discos en `discos.json`.** En vivo hoy (local, 12-dic) la página 1 da 42 items con fecha (15-oct a 4-dic-2026). Lo que recibió la Action no está guardado.
+- *Fragilidad:* hipótesis sin medir: la Action recibió otra página (Netlify/Cloudflare sirve HTML distinto a algunas IP) o el formato cambió y volvió; `leer_texto` no deja diagnóstico como el de `detalle_vacia` de RSS.
+- *Mejoras:* F1-08, F1-25, F1-37.
+
+**15. `americanahighways` — Americana Highways** (resena, `rss`, `portada_rss: titulo`)
+- *Cadencia:* 10,2 reseñas por semana (533 en 365 días); en vivo 12 entradas de 7 a 10-dic (5 casan; el resto vídeos, listas).
+- *Lectura:* `leer_rss` sobre `/feed/?paged={n}` (hasta 400), `filtro ^REVIEW:`, patrón `^REVIEW: artista “título”$`.
+- *Robots:* sin veto; sitemaps y `news-sitemap.xml`. `ETag` y `Last-Modified` (medido). REST abierto (9.729 entradas). `…/category/reviews/feed/` existe (200, 12 entradas, 29-nov a 10-dic).
+- *Items y discos:* completa **191 páginas** → 1.059 items; incremental 7 → 35. **957 discos, 408 únicos (la primera aportación única de las 27)**, 57 con fecha de esta fuente; sin portada 76; portada del RSS 323/1.059.
+- *Solapes:* `radar_deezer` 304, `radar_musicbrainz` 229, `americanauk` 224.
+- *Fragilidad:* el patrón exige el prefijo `REVIEW:` y comillas; un titular con subtítulo largo («REVIEW: Coming Home Without Going Back: Adeem the Artist’s “Christians for Goliath”») funciona porque el artista es lazy; si el medio cambia el prefijo, vacía.
+- *Se pierde:* 5 de 12 entradas casan; 191 páginas por carga completa (1.910 entradas) para 1.059 reseñas (55 %): la categoría `reviews` es casi todo reseña.
+- *Mejoras:* F1-16, F1-21, F1-25.
+
+**16. `heavyharmonies` — Heavy Harmonies, New Additions** (listado, `texto`, `fecha_es: alta`)
+- *Lectura:* `cgi-bin/newcds.cgi`, `texto.desde: "Date Added"`, patrón `artista | ⟦…glamcd.cgi⟧título | fecha`; `detalle.max: 500` abre cada ficha (año, sello, nº de pistas).
+- *Robots:* 8,6 KB. **Medido hoy**: primer bloque `User-agent: *` con `Allow: /` (Cloudflare managed); más abajo un bloque antiguo `User-agent: *` + `Oracle Ultra Search` con `Disallow: /`, y al final otro `User-agent: * Disallow:` vacío; `urllib.robotparser` (que usa el primer grupo `*`) da «permitido» hoy; la Action el 7-dic dio «robots.txt de heavyharmonies.com no permite /cgi-bin/newcds.cgi». El archivo cambia o es ambiguo; el criterio RFC 9309 (juntar los grupos y ganar la regla más específica) no está aplicado de forma explícita.
+- *Items y discos:* completa y incremental: 0 páginas, 0 items («prohibida»). Pero **96 discos en `discos.json`, 85 únicos, todos detectados en 2026-11** (de una carga anterior); 4 con fecha de esta fuente; 30 sin portada.
+- *Solapes:* `radar_musicbrainz` 8, `radar_deezer` 2, `radar_listenbrainz` 2 (el 88 % no está en otra fuente).
+- *Fragilidad:* la lectura depende del CGI y de que `Date Added` exista; el permiso depende de un archivo que oscila.
+- *Mejoras:* F1-04, F1-05, F1-46.
+
+**17. `melodicrock` — MelodicRock.com** (resena, `rss`)
+- *Lectura:* `leer_rss` sobre `rss.xml` (sin paginación); patrón `^artista - título (Album Review)$`.
+- *Robots:* `/robots.txt` da 404 (sin restricciones). `ETag` y `Last-Modified`; `Cache-Control: max-age=86400`. Feed fijo de 10 entradas.
+- *Cadencia:* en vivo 10 entradas de 9-abr a 9-dic-2026 (≈ 1 por mes); 6 casan.
+- *Items y discos:* completa 1 página → 7 items (abr–jun); incremental 7. 7 discos, 1 único, 0 próximos.
+- *Fragilidad:* el sufijo «(Album Review)» exacto; el feed solo guarda 10 entradas: si el sitio sube la frecuencia, se pierde lo que no cabe entre dos lecturas (hoy 8 meses de margen).
+- *Se pierde:* sin medir si el sitio tiene archivo paginado o sitemap.
+- *Mejoras:* F1-25, F1-40.
+
+**18. `fireworks` — Fireworks Magazine, número actual** (resena, `texto`)
+- *Lectura:* `/albumreviewsnew` (Wix, 1,1 MB por petición, medido), patrón de 4–5 líneas + «Read Review»; `detalle.max: 40` abre cada reseña para «Release Date».
+- *Robots:* 200; permite todo salvo `*?lightbox=` (medido); sitemap de 2 KB (200).
+- *Items y discos:* 9 items (completa e incremental), fechas 10-jul a 6-nov-2026. 8 discos, 1 único, 0 próximos. Cadencia de números de la revista: sin medir.
+- *Fragilidad:* depende de que cada reseña tenga el bloque de líneas «artista\ntítulo\nextra\ngénero\nRead Review»; si Wix cambia a `<div>` con otro orden, vacía. Solo el número actual: al salir el siguiente, las reseñas anteriores se pierden si no se leyeron.
+- *Mejoras:* F1-25, F1-39.
+
+**19. `angelicwarlord` — Angelic Warlord, Release Dates** (listado, `texto`, `mixta`)
+- *Lectura:* una página estática (`releasedates.html`, Apache, 76 KB); marcas `em,i→«»`; patrón `artista (- NEW)? | «título» (extra) | fecha`.
+- *Robots:* `/robots.txt` 404 (sin restricciones). **`Last-Modified: 23-nov-2026`** (medido) → la página no ha cambiado en 19 días y se relee cada semana.
+- *Items y discos:* 183 items (completa e incremental), fechas de 15-ene-2025 a 22-ene-2027 (103 distintas); 6 en el futuro. 23 discos, 10 únicos, 0 próximos, 9 con fecha de esta fuente; duplicados en la lectura 28 de 183 (15 %).
+- *Fragilidad:* el patrón exige las barras `|` y `«título»` en cursiva; si el autor pasa a otra estructura, vacía.
+- *Mejoras:* F1-25, F1-26.
+
+**20. `getreadytorock` — Get Ready to ROCK!** (resena, `rss`, `portada_rss: titulo`)
+- *Cadencia:* 5,7 reseñas por semana (294 en 365 días); en vivo 5 entradas de 8 a 10-dic, 2 casan.
+- *Lectura:* `leer_rss` sobre `/blog/feed/?paged={n}`; `filtro ^album review`; patrón `album review : artista – título (extra)`; `nota` por `X/10` o `X/5` en el contenido.
+- *Robots:* `Disallow:` vacío (todo permitido). `ETag` (con `-gzip`) y `Last-Modified`. **REST da 404** (medido) y la categoría `/blog/category/album-reviews/feed/` también.
+- *Items y discos:* completa 178 páginas → 531 items; incremental 8 → 24. 407 discos, 108 únicos, 1 próximo, 32 con fecha de esta fuente. **Nota en 0 de 531 items** (el feed solo trae el extracto: `cont_completo` falso en vivo), aunque `nota:` está configurada; portada 237.
+- *Solapes:* `radar_deezer` 206, `loudwire` 121 (medido).
+- *Fragilidad:* el prefijo «Album review :» con espacio antes de los dos puntos; sufijo `(…)` opcional.
+- *Se pierde:* la nota; solo 3 de cada 10 entradas del feed son reseñas de disco (531 items / 178 páginas × 10 ≈ 30 %).
+- *Mejoras:* F1-23, F1-24, F1-25.
+
+**21. `loudwire` — Loudwire, Hard Rock + Metal Release Calendar** (listado, `texto`, `mixta`, `familia_sin_subgenero: metal`)
+- *Lectura:* un artículo por año (`…/{anio}-hard-rock-metal-album-release-calendar/`, de la ventana al año siguiente); marcas `em,i→«»`, `strong,b→**`; `cabecera_fecha` `**Month d, yyyy**`; patrón `artista - «título» extra (sello)`.
+- *Robots:* veta `/rest/*`, `/search/`, etc.; no el calendario. **Términos (`/terms/`, medido): «(h) Any automated use of the system, such as using scripts, is prohibited»** (dentro de las reglas de uso de la cuenta de usuario; ambiguo para lectura de páginas públicas).
+- *Items y discos:* completa 3 páginas → 2.094 items (2025: 1.065 en vivo; 2026; 2027 da 404 = «aún no publicado»); incremental 2.096. **1.602 discos, 202 únicos, 23 próximos, 195 con fecha de esta fuente**; sin portada 79. 102 fechas distintas (casi un viernes por semana). Fechas hasta 25-dic-2026.
+- *Solapes:* `radar_deezer` 1.123, `radar_musicbrainz` 981, `wikipedia` 476.
+- *Fragilidad:* el patrón de la dirección anual cambia con el año; si el nombre cambia («2027-hard-rock-metal-…») la fuente pierde ese año con un 404 sin aviso; depende de `strong` para la fecha y de `em` para el título. Sin `ETag`; `Cache-Control: max-age=300`.
+- *Relectura:* cada semana se relee el calendario de 2025 (632 KB, 1.065 items), cerrado desde hace un año.
+- *Mejoras:* F1-33, F1-34, F1-42.
+
+**22. `sleazeroxx` — Sleaze Roxx** (apagada: robots)
+- Medido: `User-agent: * Disallow: /` (solo Googlebot y otros nominales tienen permiso). Correcto mantenerla apagada. Mejora: F1-48.
+
+**23. `metalplanet` — Metal Planet Music** (resena, `rss`, `mixta`)
+- *Cadencia:* 2,3 por semana (118 en 365 días); en vivo 10 entradas de 8 a 12-dic, **0 casan** (el filtro `^(album|ep) review` es estricto; las 10 son noticias/conciertos).
+- *Lectura:* `leer_rss` sobre `/feed/?paged={n}` (hasta 400), patrón `(Album|EP) Review : artista – título (extra)`, `nota` `X/10` (el feed trae el contenido completo).
+- *Robots:* 121 B (solo `wp-admin`), `ETag`/`Last-Modified`, REST abierto (3.174 entradas).
+- *Items y discos:* completa **228 páginas → 253 items (11 % de las ≈ 2.280 entradas leídas, cálculo)**; incremental 10 → 11. 197 discos, 16 únicos, 1 próximo, 10 con fecha propia. **Nota en 50 de 253 items** (20 %).
+- *Solapes:* `radar_deezer` 144, `loudwire` 127, `wikipedia` 110.
+- *Fragilidad:* depende del prefijo «Album Review:»; los demás (`Reviews`) no entran. El feed no ofrece categoría «Reviews» propia (categorías vistas: `News`, `Gigs`, `Up & Coming`).
+- *Mejoras:* F1-17, F1-25.
+
+**24. `rockandbluesmuse` — Rock & Blues Muse** (apagada: robots)
+- Medido: `User-agent: * Disallow: /` (y `Crawl-delay: 10`; solo bots nominales permitidos). Correcto apagada. Mejora: F1-48.
+
+**25. `louder` — Louder (Classic Rock / Prog), reseñas** (resena, `texto`, `fecha_es: publicacion`, `mixta`)
+- *Lectura:* `/reviews/page/{n}` (n 2…400), `texto.marcas: {".article-name": «»}`, patrón `«(?P<mencion>[^»]{8,})»` (el titular es la mención, p. ej. «Trouble rope in Rick Rubin for cult favourite fourth album»; no hay artista/título).
+- *Robots:* 1,5 KB sin veto de `/reviews/`; veta `*/comments/*`, `*sortBy=*`, etc. y bots de IA nominales. `feeds/articletype/reviews` (medido) existe pero **devuelve un RSS válido con 0 entradas**.
+- ***Defecto medido:*** páginas 1–9 distintas (la 9 no tiene «next», llega al 27-jul-2026); **de la 10 a la 400 la web devuelve la página 1** (1.382.213 bytes idénticos, `rel=next` a la 2). 4.000 items = 90 menciones distintas × ≈ 44 copias (la más repetida, 392). Ninguno tiene fecha (4.000 sin fecha), así que `_todo_antiguo` no corta y `leer_texto` solo corta si la página no da items (siempre da).
+- *Items y discos:* completa 400 páginas → 4.000 items; incremental 400 → 4.000 (el 80 % de las páginas de todo este tramo en un incremental: 400 de 498). **24 discos, 0 únicos**, 1 próximo, 5 con fecha de esta fuente (0,6 % de los 4.000).
+- *Solapes:* `radar_deezer` 19, `wikipedia` 16, `loudwire` 12.
+- *Fragilidad:* depende de la clase `.article-name`; mención sin artista ni título: el emparejado depende de MusicBrainz.
+- *Se pierde:* lo anterior al 27-jul-2026 (no hay más páginas) y el 2025 entero.
+- *Mejoras:* F1-01, F1-02, F1-03, F1-30.
+
+**26. `pauseandplay` — Pause & Play, On the CD Front** (listado, `texto`, `mixta`)
+- *Qué publica:* una página por semana (viernes) «New Releases (CDs + Vinyl)». Dirección `new-releases-{mes}-{d}-{año}`.
+- *Lectura:* `leer_texto` con `paginacion.fechas` (`dia_semana: 4`, `semanas: 56`), `fecha_pagina` por «New Music Friday: Mon d, yyyy», `texto.desde/hasta` entre «New Releases (CDs + Vinyl)» y «Reissues (CDs + Vinyl)»; patrón `artista | “título” (extra) | sello`.
+- *Robots:* veta `/feed/` (**no usar su RSS**), `/wp-admin/`, `/trackback/`; permite las páginas semanales; sitemap 906 B.
+- *Items y discos:* completa 57 páginas → 1.281 items; incremental 4 → 101. 846 discos, 55 únicos, 0 próximos, 79 con fecha de esta fuente. **33 fechas distintas para 56 semanas pedidas** y la más antigua es 7-nov-2025: la ventana pide desde el 1-ene-2025 y se leen semanas desde 7-nov-2025; 23 semanas sin items (causa sin medir: 404 o patrón).
+- *Solapes:* `radar_deezer` 649, `radar_musicbrainz` 559, `wikipedia` 394.
+- *Fragilidad:* depende de los textos «New Releases (CDs + Vinyl)» y «Reissues (CDs + Vinyl)»; si se renombran, el recorte falla y se lee todo (incluye reediciones). Una semana nueva sin página (404) se salta sin error.
+- *Mejoras:* F1-32, F1-42.
+
+**27. `wikipedia` — Wikipedia, List of albums** (listado, `texto`, `mixta`)
+- *Qué publica:* «List of {año} albums» (una página o dos mitades), editada por voluntarios continuamente (`Last-Modified: 12-dic-2026 15:39`).
+- *Lectura:* `leer_texto`, `paginacion.anios` (3 plantillas × años de la ventana a +1: 9 URL, las que no existen dan 404 sin error), `texto.selector: .mw-parser-output`, `quitar: sup.reference, .reflist, .navbox, .mw-editsection`, `marcas i→«»`, `cabecera_fecha` «Month d |»; patrón de tabla `fecha | artista | «título» | género | sello`. La fecha sin año se toma de la URL (`anio_desde_url`).
+- *Robots/términos:* 28 KB, permite `/wiki/`; el proyecto usa su UA con contacto (política de la API de Wikimedia). Pide 3,5 MB por página 2025 (medido, 3.489.698 bytes descomprimidos).
+- *Items y discos:* completa 6 páginas → 1.793 items (cache 6-dic); incremental 8-dic 9 páginas → **3.564 items** (tras el arreglo del 7-dic que lee también 2025 y 2027). **2.399 discos (18 % del total), 169 únicos, 138 próximos (48 % de los 285 próximos), 161 con fecha de esta fuente**.
+- *Solapes:* `radar_deezer` 1.813, `radar_musicbrainz` 1.531, `loudwire` 476.
+- *Fragilidad:* depende del orden de columnas de la tabla (cualquier editor puede insertar una columna); los títulos entre `«»` vienen de `<i>`; un álbum sin cursiva no entra.
+- *Relectura:* cada semana se descargan ≈ 15–20 MB de HTML para detectar cambios que suelen ser decenas de filas. La API de Wikimedia (`api.php`, ya en `apis_documentadas`) da la versión (`revid`/`touched`) por página sin descargar el contenido.
+- *Mejoras:* F1-25, F1-31, F1-42.
+
+#### Tabla resumen
+
+| # | Fuente | Items (completa 6-dic / incr. 8-dic) | Discos en `discos.json` (únicos) | Riesgo | Acción principal |
+|---|---|---|---|---|---|
+| 1 | scm_radar | 716 / 716 | 476 (144) | medio: URL por año a mano, marcadores | F1-27, F1-28, F1-29 |
+| 2 | scm_resenas | 47 / 4 | 40 (9) | bajo | F1-11, F1-22 |
+| 3 | scm_noticias | 26 / 1 | 26 (4) | bajo | F1-12 |
+| 4 | holler | 12 / 12 | 12 (1) | alto: parada desde nov-2025 | F1-35 |
+| 5 | whiskeyriff | 52 / 0 | 45 (12) | alto: tope 400 págs, crawl-delay | F1-06, F1-09 |
+| 6 | popmatters | sin lectura | 0 | alto: 406 (bloqueo) | F1-07 |
+| 7 | americanauk | 994 / 39 | 927 (310) | bajo; 595 sin nota | F1-13, F1-44 |
+| 8 | twangville | 284 / 9 | 215 (34) | medio: 14 % falsos | F1-14, F1-18, F1-19 |
+| 9 | countryuniverse | apagada | 0 | n/a | F1-48 |
+| 10 | cst | 25 / 25 | 17 (4) | medio: clases CSS | F1-41, F1-42 |
+| 11 | nodepression | 142 / 12 | 97 (3) | medio: 130/142 solo mención | F1-38 |
+| 12 | bluegrasstoday | apagada | 0 | n/a | F1-48 |
+| 13 | klof | 542 / 17 | 440 (127) | bajo | F1-15, F1-20 |
+| 14 | glide | 0 / 0 | 0 | alto: vacía en la Action | F1-08 |
+| 15 | americanahighways | 1.059 / 35 | 957 (408) | bajo; 191 págs/carga | F1-16, F1-21 |
+| 16 | heavyharmonies | 0 / 0 (prohibida) | 96 (85) | alto: robots ambiguo | F1-04, F1-05 |
+| 17 | melodicrock | 7 / 7 | 7 (1) | bajo | F1-40 |
+| 18 | fireworks | 9 / 9 | 8 (1) | medio: solo el número actual | F1-39 |
+| 19 | angelicwarlord | 183 / 183 | 23 (10) | bajo | F1-26 |
+| 20 | getreadytorock | 531 / 24 | 407 (108) | bajo; sin nota | F1-23, F1-24 |
+| 21 | loudwire | 2.094 / 2.096 | 1.602 (202) | medio: cláusula de términos | F1-33, F1-34 |
+| 22 | sleazeroxx | apagada (robots) | 0 | n/a | F1-48 |
+| 23 | metalplanet | 253 / 11 | 197 (16) | bajo; 228 págs/carga | F1-17 |
+| 24 | rockandbluesmuse | apagada (robots) | 0 | n/a | F1-48 |
+| 25 | louder | 4.000 / 4.000 (90 únicas) | 24 (0) | muy alto: 391 de 400 págs repetidas | F1-01, F1-02, F1-03 |
+| 26 | pauseandplay | 1.281 / 101 | 846 (55) | medio: 56 semanas no llegan a ene-2025 | F1-32 |
+| 27 | wikipedia | 1.793 / 3.564 | 2.399 (169) | medio: tabla editable | F1-31 |
+
+Páginas leídas: 1.848 en la carga completa del 6-dic y 498 en el incremental del 8-dic para estas 22 fuentes con lectura (medido sumando `paginas`); Louder aporta 400 y Whiskey Riff 400 de las 1.848.
+
+#### Tareas propuestas
+
+Esfuerzo en pasos (un paso = un cambio con pruebas). Identificadores `F1-nn` provisionales; ninguna está en `data/tareas.yaml` (la auditoría no la toca).
+
+**Graves**
+- **F1-01 Louder: cortar la paginación cuando la página se repite.** *Por qué:* 391 de 400 peticiones devuelven la página 1 (≈ 540 MB por carga y por incremental). *Cómo:* en `leer_texto`, si el conjunto de `mencion`/url de una página ya se vio entero, parar; o seguir `rel="next"` y fijar `hasta` (9). *Valida:* prueba con 3 páginas simuladas (la 3 repetida) y `estado_fuentes.json` con `paginas ≤ 12` para `louder`. *Esfuerzo:* 1 paso.
+- **F1-02 Louder: leer la fecha de publicación de cada reseña.** *Por qué:* 4.000 items sin fecha impiden `desde` y `fecha_publicacion`. *Cómo:* `time[datetime]` junto a `.article-name` en el conversor de texto (o patrón con `datetime`). *Valida:* prueba con la muestra guardada: fechas ≥ 27-jul-2026 y 0 sin fecha. *Esfuerzo:* 1 paso (depende de F1-01).
+- **F1-03 Louder: medir la utilidad tras F1-01/F1-02.** *Por qué:* 24 discos, 0 únicos, 90 reseñas distintas. *Cómo:* contar cuántas de las 90 menciones emparejan y cuántos discos sin otra fuente; decidir mantener o apagar. *Valida:* cifra guardada en la sección y comprobación `validar` de «fuente sin aporte único en 90 días». *Esfuerzo:* 1 paso.
+- **F1-04 Heavy Harmonies: robots.txt ambiguo.** *Por qué:* grupos `*` contradictorios; Python da «permitido», la Action «no permite». *Cómo:* guardar en `estado_fuentes` el grupo y la regla que decidió y el hash del `robots.txt` recibido; aplicar RFC 9309 (unir grupos, gana la regla más específica; empate = `Allow`); mientras haya contradicción, no leer (decisión de prudencia). *Valida:* prueba con el archivo de muestra de hoy y con una versión sin `Allow`. *Esfuerzo:* 2 pasos.
+- **F1-05 Heavy Harmonies: discos que solo vienen de una fuente prohibida.** *Por qué:* 96 discos (85 únicos) siguen en la web con origen vetado. *Cómo:* decidir (y documentar en `fuentes-y-generos.md`) si se retiran o se conservan hasta salir de la ventana; añadir comprobación en `validar`. *Valida:* `validar` falla si hay discos cuyo único origen está `prohibida`. *Esfuerzo:* 1 paso.
+- **F1-06 `http.py`: respetar `Crawl-delay` del robots.txt.** *Por qué:* Whiskey Riff pide 10 s y se le pide cada 2 s. *Cómo:* `rp.crawl_delay(ua)` como suelo del intervalo por host (con tope en `config.yaml`). *Valida:* prueba con robots de muestra y con `peticiones.intervalos`. *Esfuerzo:* 1 paso.
+- **F1-07 PopMatters: tratar 406 como bloqueo y corregir la nota del YAML.** *Por qué:* `/robots.txt` da 406 ModSecurity; `bloqueo.estados` no lo incluye. *Cómo:* añadir 406 a `bloqueo.estados` y que `_permitido` marque bloqueo cuando `robots.txt` da 406/403; si la próxima carga sale bloqueada, apagar la fuente con el motivo (sin intentar otro UA ni salto). *Valida:* prueba de `es_bloqueo(406, …)` y estado «bloqueada» en la carga. *Esfuerzo:* 1 paso.
+- **F1-08 Glide: guardar qué recibió la Action y averiguar por qué sale vacía.** *Por qué:* 0 items el 7-dic y 0 discos nunca; en local da 42. *Cómo:* añadir a `leer_texto` un diagnóstico como `detalle_vacia` (HTTP, bytes, nº de enlaces, primeros 200 caracteres); relanzar solo esta fuente con la Action y comparar. *Valida:* `estado_fuentes.detalle` de `glide` no vacío si hay 0 items. *Esfuerzo:* 2 pasos.
+- **F1-09 Whiskey Riff: leer por REST con fecha y filtro.** *Por qué:* el feed llega solo a 15-mar-2026 (faltan 14,5 meses) con 400 peticiones. *Cómo:* `/wp-json/wp/v2/posts?after=2025-01-01T00:00:00&per_page=100&search=album&_fields=id,date,title,link` (con `Crawl-delay` 10); ver F1-10. *Valida:* items con fecha < 15-mar-2026 > 0 y peticiones ≤ 60 (cálculo: 14,7 entradas/día × 711 días de ventana ≈ 10.450 entradas ⇒ ≈ 105 peticiones sin `search`; con `search=album` bastantes menos, sin medir). *Esfuerzo:* 2 pasos (depende de F1-10 y F1-06).
+
+**Lector REST de WordPress (7 sitios con REST abierto, medido)**
+- **F1-10 Lector `wp_rest` genérico.** *Qué:* nuevo lector en `lectores.py` que pide `posts?after=<desde>&per_page=100&page=n&_fields=id,date,title,link,excerpt,categories` y cabeceras `X-WP-TotalPages`; mismos patrones y filtros que `rss`. *Por qué:* 10 entradas por página en RSS frente a 100 y `after` (medido en vivo: 264 B para 2 entradas). *Valida:* prueba con respuesta guardada y paridad con el lector RSS sobre 100 titulares. *Esfuerzo:* 3 pasos.
+- **F1-11 `scm_resenas` por REST** (35 páginas → ≈ 14 peticiones, cálculo). 1 paso; valida que los 47 items siguen y las notas (`detalle`) no cambian.
+- **F1-12 `scm_noticias` por REST** (25 → ≈ 10, cálculo). 1 paso.
+- **F1-13 `americanauk` por REST** (104 → ≈ 11, cálculo 104×10÷100). 1 paso.
+- **F1-14 `twangville` por REST** (67 → ≈ 7). 1 paso.
+- **F1-15 `klof` por REST** (120 → ≈ 17, cálculo 120×14÷100). 1 paso.
+- **F1-16 `americanahighways` por REST** (191 → ≈ 20). 1 paso.
+- **F1-17 `metalplanet` por REST** (228 → ≈ 23; con `search=review` menos). 1 paso. Todas validan igual: ≥ el 95 % de los items previos y menos peticiones en `estado_fuentes`.
+
+**Alternativa solo de YAML (feed de categoría, medido 200 en vivo)**
+- **F1-18 `twangville`: `urls` → `/category/reviews/feed/`.** Quita vídeos y entrevistas. 1 paso; valida que items falsos bajen y los 215 discos no pierdan.
+- **F1-19 `twangville`: añadir `Premiere` al `excluir`** (41 de 284 items falsos). 1 paso; valida 0 items con «Premiere» en título.
+- **F1-20 `klof`: `urls` → `/category/albums/feed/`.** 1 paso.
+- **F1-21 `americanahighways`: `urls` → `/category/reviews/feed/`.** 1 paso.
+- **F1-22 `scm_resenas`: `urls` → `/category/reviews/feed/`** (38 entradas por página). 1 paso.
+- **F1-23 `getreadytorock`: leer la nota abriendo la reseña** (0 de 531 hoy). `detalle` con `max` y `solo_si`; valida nota > 40 % de los items recientes. 1 paso.
+- **F1-24 `getreadytorock`: probar un feed filtrado** (`/blog/?s=album+review&feed=rss2` o la etiqueta «ALBUM REVIEWS») porque REST y categoría dan 404. 1 paso exploratorio (puede acabar en «no hay»).
+
+**Transversales de lectura**
+- **F1-25 Peticiones condicionales en `http.py`.** Guardar `ETag`/`Last-Modified` y pedir `If-None-Match`/`If-Modified-Since`; 304 = usar la caché. Sirve a: `scm_radar`, `angelicwarlord`, `wikipedia`, `fireworks`, `glide`, `nodepression`, `melodicrock` y la página 1 de todos los feeds (medido que mandan una de las dos cabeceras). Valida: prueba con servidor simulado que da 304 y registro de «304» en `estado_fuentes`. 2 pasos.
+- **F1-26 Angelic Warlord: saltar si no cambió** (`Last-Modified 23-nov`, 19 días sin cambios). Depende de F1-25; valida «0 bytes» en incrementales sin cambio. 1 paso.
+- **F1-27 `scm_radar`: descubrir la URL del año siguiente.** Hoy las 3 URL son de 2026; en enero hará falta una nueva. *Cómo:* buscar por REST/sitemap «release radar … 2027» y añadirlas a `urls`. *Valida:* prueba con año simulado; aviso en `validar` si falta la URL del año en curso. 2 pasos.
+- **F1-28 `scm_radar`: avisar si falta un marcador `desde`/`hasta`.** Hoy `recortar` lee todo sin avisar. *Valida:* prueba con página sin marcador: estado «aviso». 1 paso (aplicable a `pauseandplay`, `heavyharmonies`).
+- **F1-29 `scm_radar`: quitar duplicados entre sus 3 páginas** (134 de 716, 18,7 %). 1 paso; valida items únicos = discos.
+- **F1-30 `estado_fuentes`: guardar items únicos y duplicados.** Louder muestra 4.000 «items» siendo 90. 1 paso; valida `items_unicos ≤ items`.
+- **F1-31 Wikipedia: saltar páginas sin cambios con `revid` de la API.** `api.php?action=query&prop=info&titles=…` (≤ 1 consulta con 9 títulos). Ahorro: ≈ 15–20 MB por semana. *Valida:* prueba con mismo `revid` = 0 descargas. 2 pasos.
+- **F1-32 Pause & Play: semanas hasta el inicio de la ventana.** `semanas: 56` no llega a 1-ene-2025 (la más antigua es 7-nov-2025) y 23 semanas dan 0 items. *Cómo:* calcular `semanas` desde `desde`; medir cuántas semanas dan 404. *Valida:* fecha mínima ≤ ventana o motivo documentado. 2 pasos.
+- **F1-33 Loudwire: no releer el calendario del año cerrado en el incremental.** 2025 (632 KB, 1.065 items) cerrado. *Valida:* incremental con 2 páginas y mismos discos. 1 paso.
+- **F1-34 Loudwire: decidir sobre la cláusula de términos «(h) automated use … prohibited».** Registrar la decisión y, si se mantiene, la frecuencia (3 páginas/semana). 1 paso (documento).
+
+**Salud de fuentes**
+- **F1-35 Holler: tratar como obsoleta** (último First Listen 11-nov-2025). *Cómo:* mantener lectura mínima pero marcar «obsoleta» y excluirla de la lectura semanal si no hay novedades en 90 días. 1 paso.
+- **F1-36 Comprobación `frescura_fuente` en `validar`:** fecha más reciente de cada fuente frente a su cadencia (holler: 13 meses; melodicrock: 0 en 90 días con 1/mes). *Valida:* falla con holler hoy. 2 pasos.
+- **F1-37 `estado_fuentes`: distinguir «vacía» de «sin coincidencias».** Whiskey Riff incremental lee 30 páginas y marca «vacía». *Cómo:* nuevo estado `sin_novedades` si hay entradas leídas y ninguna casa. 1 paso.
+- **F1-38 No Depression: medir y mejorar las 130 menciones sin artista/título.** Primero contar cuántas emparejan en MusicBrainz; luego abrir la reseña (`detalle`) o ajustar el patrón `Artista’s “Título”`. 2 pasos.
+- **F1-39 Fireworks: leer números anteriores.** Medir si el sitio tiene archivo (sitemap de 2 KB) y leerlo. 2 pasos.
+- **F1-40 MelodicRock: medir si hay archivo paginado.** El feed da 10 entradas fijas (8 meses). 1 paso.
+- **F1-41 CST: añadir `files/rss/cdreviews.xml` como fuente de reseñas** (robots lo permite explícitamente; 20 reseñas, 7-dic). Fuente nueva `cst_resenas`; valida patrón «Artista: Título» con 20/20. 2 pasos.
+- **F1-42 Muestras guardadas de HTML y prueba de patrón para las fuentes `texto`** (`scm_radar`, `cst`, `angelicwarlord`, `loudwire`, `pauseandplay`, `wikipedia`, `nodepression`, `holler`, `fireworks`, `glide`): una prueba por fuente con su patrón y número mínimo de items. Valida el parser frente a cambios de la web (hoy solo se ve en la carga). 3 pasos.
+- **F1-43 Alerta por caída de items respecto a la carga anterior** (p. ej. −50 %); CST bajó de 25 a 19 por caducidad normal (umbral por fuente en el YAML). 1 paso.
+- **F1-44 `americanauk`: abrir solo las reseñas sin nota** (595 de 994 sin nota; hoy se abren las 400 primeras). 1 paso; valida nota ≥ 70 %.
+
+**Legal y apagadas**
+- **F1-45 Documentar los vetos de IA en `robots.txt`** (Whiskey Riff nombra `anthropic-ai`/`Claude-Web`; Bluegrass Today `ClaudeBot`; Heavy Harmonies señal `ai-train=no`): nuestro UA es otro y el uso no es entrenamiento; registrar la decisión en `fuentes-y-generos.md`. 1 paso.
+- **F1-46 Guardar los términos de uso de cada fuente.** Medido solo para Holler (`/terms`), Loudwire (`/terms/`) y Wikimedia; el resto (≈ 18 fuentes) sin medir. *Cómo:* `data/revision_terminos.csv` (fuente, URL, fecha, cláusula) y comprobación semanal de que la URL sigue. 2 pasos.
+- **F1-47 `robots.txt` por fuente en `estado_fuentes`** (hash y fecha de lectura, grupo aplicado) para ver cambios entre cargas. 1 paso.
+- **F1-48 Revisión trimestral de las apagadas** (9, 12, 22, 24): robots y feed con una petición cada una. *Valida:* la comprobación falla si una apagada por robots pasa a permitir. 1 paso.
 
 <!-- fin F.1 -->
 
