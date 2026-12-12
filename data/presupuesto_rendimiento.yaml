@@ -7,6 +7,10 @@ carga_peticiones_max: 24      # medido 13-dic: 16 peticiones
 # se cumplirá cuando la página del artista no pida el índice entero (B2 de docs/web.md: depende del generador); hasta entonces se mide y no se exige.
 artista_kb_max: 1229          # 1,2 MB por la red (comprimido)
 artista_lcp_ms_max: 2500      # LCP «Bueno» de Core Web Vitals
+# N9.95 (B2): con base.json + el fichero del artista (que lleva sus discos), abrir ?artista= pasó de 1.911 KB a 214 KB (local, gzip; móvil y escritorio).
+# De esos 214 KB, ~85 son las portadas de la previa de la portada (index.html las pide aunque se abra un artista) y ~40 las del propio artista.
+# El objetivo de B2 (≤ 150 KB) NO se alcanza todavía; este es el límite con margen sobre lo medido. Lo mide tests/e2e/rendimiento.cjs (caso artista_directo, aviso al final).
+artista_directo_kb_max: 260
 
 # N9.94 (F2): fluidez de la web por fotogramas (tests/e2e/fluidez.cjs; móvil 412 px, CPU ×4, 4G, portadas simuladas con red de 9 Mbit/s). Los contadores (rotas, destellos,
 # recreadas, saltos) son exactos; los tiempos llevan margen para que no dependan de la máquina. Antes de N9.94 (medido 13-dic): previa rota con 4 portadas «imagen rota» a la vista,

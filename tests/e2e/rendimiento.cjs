@@ -38,4 +38,7 @@ const listo = p => p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS
   }
   await b.close();
   const txt = JSON.stringify(R, null, 1); if (SALIDA) fs.writeFileSync(SALIDA, txt); console.log(txt);
+  // N9.95 (B2): aviso (no falla) si abrir ?artista= pesa más que artista_directo_kb_max de data/presupuesto_rendimiento.yaml
+  try { const m = fs.readFileSync(require('path').join(__dirname, '../../data/presupuesto_rendimiento.yaml'), 'utf8').match(/^artista_directo_kb_max:\s*(\d+)/m);
+    for (const [nom, v] of Object.entries(R)) if (m && v.artista_directo && v.artista_directo.kb > +m[1]) console.error(`PRESUPUESTO: artista_directo ${nom} ${v.artista_directo.kb} KB > ${m[1]} KB`); } catch (e) {}
 })();

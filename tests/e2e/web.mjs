@@ -2834,8 +2834,8 @@ if (corre('C')) {
     await listoN9(p); await p.waitForTimeout(300);
     const b = await p.evaluate(() => Math.round(document.querySelector('#contenido .tarjeta').getBoundingClientRect().top + scrollY));
     const webp = /srcset="[^"]*\.webp 250w/.test(indexHtml);
-    comprobar(/<link rel="preload" href="data\/inicio\.json" as="fetch"/.test(indexHtml) && !/primerasPortadas/.test(appJs) && webp && Math.abs(a - b) <= 4,
-      `N9.94 (F3): inicio.json precargado en <head> (${/rel="preload" href="data\/inicio\.json"/.test(indexHtml)}), sin esperar a las portadas (${!/primerasPortadas/.test(appJs)}), previa en webp (${webp}); la primera tarjeta está a ${a} px en la previa y a ${b} px en el listado (salto ${Math.abs(a - b)} px, máx. 4)`, 'X133');
+    comprobar(/<link rel="preload" href="data\/inicio\.json" as="fetch"|\["data\/inicio\.json"\][^<]*l\.rel="preload"/.test(indexHtml) && !/primerasPortadas/.test(appJs) && webp && Math.abs(a - b) <= 4,
+      `N9.94 (F3): inicio.json precargado en <head> (${/\["data\/inicio\.json"\][^<]*l\.rel="preload"/.test(indexHtml)}), sin esperar a las portadas (${!/primerasPortadas/.test(appJs)}), previa en webp (${webp}); la primera tarjeta está a ${a} px en la previa y a ${b} px en el listado (salto ${Math.abs(a - b)} px, máx. 4)`, 'X133');
     await ctx.close();
   }
   // X134 (F4): abrir y cerrar la ficha, o ir a un artista y volver, NO recrea las imágenes de las tarjetas (los mismos nodos <img>)
@@ -2929,6 +2929,26 @@ if (corre('C')) {
       await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && document.querySelector('#contenido .a-nombre'), null, { timeout: 30000 }); await p.waitForTimeout(800);
       const cls = await p.evaluate(() => window.__cls); await ctx.close();
       comprobar(cls <= 0.02, `N9.88: abrir ?artista=${nombre} en escritorio mueve la maqueta ${cls.toFixed(3)} (máx. 0,02; antes 0,106)`, 'X139');
+    }
+    // X140 (N9.95, B2 y B1): ?artista= directo se abre con base.json y el fichero del artista (sin inicio.json ni los años de discos), «Atrás» al inicio sigue funcionando,
+    // y cada artista tiene su página estática a/<clave>.html con título, og:* y la lista de sus discos
+    {
+      const ctx = await ctxN9(412); const q0 = await ctx.newPage(); await listoN9(q0);
+      const nombre = await q0.evaluate(() => DATOS.discos.find(d => d.artista && !/[,&]/.test(d.artista)).artista); await q0.close();
+      const p = await ctx.newPage(); const pedidos = []; p.on('request', r => { const m = r.url().match(/\/data\/(.*)$/); if (m) pedidos.push(m[1]); });
+      await p.goto(BASE + '?artista=' + encodeURIComponent(nombre), { waitUntil: 'domcontentloaded' });
+      await p.waitForSelector('#contenido .a-nombre', { timeout: 30000 }); await p.waitForTimeout(800);
+      const antes = [...pedidos], nDisc = await p.evaluate(() => DATOS.discos.length);
+      const ligero = antes.some(x => x === 'base.json') && antes.some(x => /^artistas\/.+\.json$/.test(x)) && !antes.some(x => x === 'inicio.json' || /^anio\//.test(x));
+      comprobar(ligero && nDisc < 200, `N9.95 (B2): ?artista=${nombre} pide solo ${antes.join(', ')} y trae ${nDisc} discos (sin inicio.json ni años)`, 'X140');
+      await p.click('#volver'); await p.waitForFunction(() => document.querySelectorAll('.tarjeta').length > 20, null, { timeout: 30000 });
+      comprobar(pedidos.includes('inicio.json'), `N9.95 (B2): al salir del artista se pide inicio.json (${pedidos.includes('inicio.json')}) y se pinta el listado`, 'X140');
+      const k = nombre.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      const html = fs.existsSync(path.join(RAIZ, 'a', k + '.html')) ? fs.readFileSync(path.join(RAIZ, 'a', k + '.html'), 'utf8') : '';
+      const ficha = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/artistas', k + '.json'), 'utf8'));
+      comprobar(/<title>[^<]+ · Cara A<\/title>/.test(html) && /property="og:title"/.test(html) && /name="description"/.test(html) && html.includes('location.replace') && html.includes('<li><a href="../d/') && Array.isArray(ficha.d) && ficha.d.length > 0,
+        `N9.95 (B1): a/${k}.html tiene título, og:title, descripción, la lista de discos y el paso a la web (${html.length} bytes); el fichero del artista lleva ${ficha.d?.length} discos`, 'X140');
+      await ctx.close();
     }
   }
 }
