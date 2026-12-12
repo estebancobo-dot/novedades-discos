@@ -86,17 +86,18 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 
 **N9.81** — Revisión completa de los procesos de datos: workflows (semanal, universo, publicar, publicar-rama), fases (recoger → … → auditoría), servicios externos (MusicBrainz, Deezer, Discogs, Wikidata, ListenBrainz, Last.fm, iTunes, TheAudioDB, Cover Art Archive, revistas), ventana de fechas y rangos, caché y tiempos reales por fase; buscar qué se repite sin necesidad (una carga completa de 5 h con 21.839 consultas a MusicBrainz) y rediseñar para que un cambio de código o de formato de datos se regenere en minutos con la fase web sin repasar todas las fuentes
 
-1. HECHO 12-dic: descubierto que una carga completa parada a los 320 min no guarda nada (docs/pipeline-datos.md §4.6): diseñar puntos de control dentro de las fases largas y que una parada no se marque como éxito
-2. Medir cada fase con contadores separados de llamadas reales y caché (instrumentar scraper/pipeline.py y scraper/http.py y guardar tiempos en data/estado_pipeline.json)
-3. recoger (lectores de fuentes: 30 fuentes, 63 min; RSS/HTML/API; reglas de descarte; fechas; reanudación) en docs/pipeline/recoger.md con la plantilla: negocio, entradas y salidas, servicios y límites, algoritmo, concurrencia, caché e idempotencia, escenarios nominal / borde / error, rendimiento medido, tolerancia a fallos, configuración, librerías y alternativas, estado del arte, mejoras
-4. recoger · emparejado de menciones (15 min de cálculo sin llamadas): medir y proponer
-5. enriquecer (Deezer, TheAudioDB, Discogs, Wikidata, Last.fm, Tidal; 45 min por esperas en un solo hilo; ¿hace falta TheAudioDB?)
-6. criticas, busqueda_inversa, clasificar, mapear (LLM del plan Pro vs reglas vs modelos locales), artistas (MusicBrainz, ListenBrainz, Deezer), informe, portadas, web, referencias, validar, auditoria: una ficha por fase con la misma plantilla
-7. universo y radar (MusicBrainz y ListenBrainz): cobertura, ritmo y límites
-8. Infraestructura: capa HTTP (asíncrona, token bucket por servidor, peticiones condicionales, reintentos con retroceso), persistencia (git frente a SQLite o Parquet con DuckDB, caché comprimida), planificación y colas (grupos de concurrencia, fase web aparte, reanudación), volcados masivos (MusicBrainz JSON dumps) y observabilidad
-9. Escenarios transversales: sin red, 429/503, captcha (parar y avisar), cambio de formato de una fuente, corte a mitad, dos escritores en la rama datos, secretos ausentes, cuotas
-10. Estado del arte: por cada servicio, qué ofrece hoy (lotes, volcados, webhooks, feeds) y qué usamos; por cada librería, alternativas (httpx, aiohttp, selectolax, polars/duckdb, prefect/dagster frente a Actions)
-11. Propuesta final: arquitectura objetivo, migración por pasos que no rompa lo publicado, una tarea por mejora con su medida y orden
+1. Análisis de «qué se espera hoy de una arquitectura de datos así» (lista de criterios: idempotencia, puntos de control, observabilidad, linaje, calidad de datos, límites de servicios, seguridad, coste, pruebas, evolución del esquema, recuperación, escalado) puntuando lo que hay y lo que falta, en docs/pipeline-datos.md §7 (mensaje 281)
+2. HECHO 12-dic: descubierto que una carga completa parada a los 320 min no guarda nada (docs/pipeline-datos.md §4.6): diseñar puntos de control dentro de las fases largas y que una parada no se marque como éxito
+3. Medir cada fase con contadores separados de llamadas reales y caché (instrumentar scraper/pipeline.py y scraper/http.py y guardar tiempos en data/estado_pipeline.json)
+4. recoger (lectores de fuentes: 30 fuentes, 63 min; RSS/HTML/API; reglas de descarte; fechas; reanudación) en docs/pipeline/recoger.md con la plantilla: negocio, entradas y salidas, servicios y límites, algoritmo, concurrencia, caché e idempotencia, escenarios nominal / borde / error, rendimiento medido, tolerancia a fallos, configuración, librerías y alternativas, estado del arte, mejoras
+5. recoger · emparejado de menciones (15 min de cálculo sin llamadas): medir y proponer
+6. enriquecer (Deezer, TheAudioDB, Discogs, Wikidata, Last.fm, Tidal; 45 min por esperas en un solo hilo; ¿hace falta TheAudioDB?)
+7. criticas, busqueda_inversa, clasificar, mapear (LLM del plan Pro vs reglas vs modelos locales), artistas (MusicBrainz, ListenBrainz, Deezer), informe, portadas, web, referencias, validar, auditoria: una ficha por fase con la misma plantilla
+8. universo y radar (MusicBrainz y ListenBrainz): cobertura, ritmo y límites
+9. Infraestructura: capa HTTP (asíncrona, token bucket por servidor, peticiones condicionales, reintentos con retroceso), persistencia (git frente a SQLite o Parquet con DuckDB, caché comprimida), planificación y colas (grupos de concurrencia, fase web aparte, reanudación), volcados masivos (MusicBrainz JSON dumps) y observabilidad
+10. Escenarios transversales: sin red, 429/503, captcha (parar y avisar), cambio de formato de una fuente, corte a mitad, dos escritores en la rama datos, secretos ausentes, cuotas
+11. Estado del arte: por cada servicio, qué ofrece hoy (lotes, volcados, webhooks, feeds) y qué usamos; por cada librería, alternativas (httpx, aiohttp, selectolax, polars/duckdb, prefect/dagster frente a Actions)
+12. Propuesta final: arquitectura objetivo, migración por pasos que no rompa lo publicado, una tarea por mejora con su medida y orden
 
 **N0.20** — Una implementación más de la fase recoger (no se rehace la app): leer cada día los lanzamientos del mundo (ListenBrainz fresh-releases, gratis) y medir cada semana cuántos álbumes de nuestros géneros están en la web; descubrir con las etiquetas del disco y del artista los que faltan
 
