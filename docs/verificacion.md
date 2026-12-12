@@ -42,3 +42,8 @@ Comprobado contra **la web publicada**. ✓ = el cambio está ahí; ✗ = todav�
 | N9.74 | ✓ | Textos e iconos al instante desde lo guardado |
 | N9.77 | ✓ | Detalle del disco pedido al acercar o tocar la tarjeta |
 | N9.76 | ✓ | Semanas lejanas sin pintar hasta acercarse |
+| N9.75 | ✓ | La ficha no baja el año con conexión lenta |
+| N9.80 | ✓ | El año entero solo se baja al llegar a «Parecidos» |
+| N9.12 | ✗ | Escritorio: los 4 destinos en la misma fila que la marca y el buscador |
+| N9.22 | ✗ | Teclado: las flechas cambian de pestaña y Escape devuelve el foco |
+| N9.62 | ✗ | Filtros: «Reseñado por» (medio) |

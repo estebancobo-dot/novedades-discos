@@ -1117,6 +1117,24 @@ requisitos:
   capa: datos
   comprobaciones:
   - taxonomia_util
+- id: P12
+  texto: 'Los ficheros de datos no se acercan al límite de GitHub: aviso al 70 % de 50 MiB y fallo al 95 % (candidatos.json estaba al 99,85 %)'
+  origen: data/tareas.yaml (N9.84, A12), docs/arquitectura.md (N9.81-A hallazgo 7)
+  capa: procesos
+  comprobaciones:
+  - tamano_ficheros
+- id: P13
+  texto: 'Las cachés de páginas y lecturas no están en git (127.000 ficheros): viajan en la caché de Actions como un solo fichero comprimido'
+  origen: data/tareas.yaml (N9.84, A1), docs/arquitectura.md (N9.81-A hallazgos 1 y 2)
+  capa: procesos
+  comprobaciones:
+  - cache_fuera_de_git
+- id: P14
+  texto: 'El estado de la carga es verdadero: una parada por tiempo queda como «parcial» (código 75, aviso visible) y una ejecución a medias se ve en la validación'
+  origen: data/tareas.yaml (N9.84, A4), docs/arquitectura.md (N9.81-A criterios 1 y 2)
+  capa: procesos
+  comprobaciones:
+  - ejecucion_sin_parar
 - id: P8
   texto: 'Los discos de cada semana entran solos y a tiempo (la última recogida tiene ≤ 8 días)'
   origen: data/peticiones.yaml (Q067, Q014)

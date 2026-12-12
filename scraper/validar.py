@@ -381,6 +381,62 @@ def ritmo_peticiones(c):
 
 
 @comprobacion
+def tamano_ficheros(c):
+    """N9.84/A12: ningún fichero de datos se acerca al aviso de GitHub (50 MiB; bloqueo a 100 MiB): aviso al 70 %, fallo al 95 %."""
+    u = {"limite_mib": 50, "aviso_pct": 70, "fallo_pct": 95, **(c.umb.get("tamano_ficheros") or {})}
+    limite = float(u["limite_mib"]) * 1024 * 1024
+    grandes = []
+    for base in ("data", "site/data", "docs"):
+        for dirpath, dirs, ficheros in os.walk(ruta(base)):
+            dirs[:] = [d for d in dirs if d not in ("cache", "node_modules", ".git")]      # las cachés no van a git
+            for f in ficheros:
+                p = os.path.join(dirpath, f)
+                try:
+                    grandes.append((os.path.getsize(p), os.path.relpath(p, RAIZ)))
+                except OSError:
+                    pass
+    grandes.sort(reverse=True)
+    if not grandes:
+        return R("sin_datos", None, "sin ficheros de datos que medir")
+    peor = grandes[0][0] / limite * 100
+    ej = [f"{n}: {t / 1024 / 1024:.1f} MiB ({t / limite * 100:.0f} % del aviso de GitHub)" for t, n in grandes[:5]
+          if t / limite * 100 >= float(u["aviso_pct"])]
+    estado = "fallo" if peor >= float(u["fallo_pct"]) else "aviso" if peor >= float(u["aviso_pct"]) else "ok"
+    return R(estado, round(peor, 1), f"el fichero más grande ocupa el {peor:.0f} % de {u['limite_mib']} MiB (aviso {u['aviso_pct']} %, fallo {u['fallo_pct']} %)", ej)
+
+
+@comprobacion
+def cache_fuera_de_git(c):
+    """N9.84/A1: las cachés de páginas y lecturas (127.000 ficheros) no están en git: viajan en la caché de Actions como un solo fichero."""
+    from .pipeline import rutas_fuera_de_git
+    fuera = rutas_fuera_de_git(c.config)
+    obligadas = {"data/cache/http", "data/cache/lecturas"}
+    if not obligadas <= set(fuera):
+        return R("fallo", fuera, "persistencia.fuera_de_git debe incluir cache_http y cache_lecturas")
+    try:
+        r = subprocess.run(["git", "ls-files", "--", *fuera], cwd=RAIZ, capture_output=True, text=True, timeout=120)
+    except (OSError, subprocess.SubprocessError):
+        return R("sin_datos", None, "git no disponible")
+    if r.returncode != 0:
+        return R("sin_datos", None, "no es un repositorio git")
+    n = len([x for x in r.stdout.split("\n") if x])
+    return R("ok" if n == 0 else "fallo", n, "ficheros de caché versionados en git (deben ser 0; el siguiente guardado de la carga los saca con `git rm --cached`)", r.stdout.split("\n")[:3] if n else [])
+
+
+@comprobacion
+def ejecucion_sin_parar(c):
+    """N9.84/A4: una carga parada por tiempo (estado `parcial`) o fallida se ve en la validación y no se deja caducar sin continuar."""
+    e = _leer(c.rutas.get("estado_pipeline", "data/estado_pipeline.json"), None)
+    if not e:
+        return R("sin_datos", None, "todavía no hay ninguna ejecución registrada")
+    malas = [f"{k}: {v.get('estado')}" for k, v in (e.get("fases") or {}).items() if v.get("estado") in ("fallida", "parcial", "en_curso")]
+    if e.get("terminada"):
+        return R("ok", "terminada", "la última ejecución terminó")
+    return R("aviso", "parcial" if e.get("parcial") else "a medias",
+             f"la ejecución del {str(e.get('inicio'))[:16]} sigue a medias ({e.get('motivo_parcial') or 'sin terminar'}); la diaria la continúa", malas)
+
+
+@comprobacion
 def robots_activo(c):
     return R("ok" if c.config["peticiones"].get("respetar_robots_txt", True) else "fallo")
 
