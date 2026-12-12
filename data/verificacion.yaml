@@ -40,4 +40,4 @@ cambios:
   - {tarea: N9.74, ver: "Textos e iconos al instante desde lo guardado", archivo: sw.js, marca: "stale-while-revalidate"}
   - {tarea: N9.77, ver: "Detalle del disco pedido al acercar o tocar la tarjeta", archivo: app.js, marca: "N9.77"}
   - {tarea: N9.76, ver: "Semanas lejanas sin pintar hasta acercarse", archivo: styles.css, marca: "content-visibility: auto"}
-
+  - {tarea: N9.75, ver: "La ficha no baja el año con conexión lenta", archivo: app.js, marca: "conexionRapida"}
