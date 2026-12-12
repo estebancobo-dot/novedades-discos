@@ -846,3 +846,8 @@ dialog#ficha .f-barra .f-nav button { border-radius: 0; width: 48px; }
 
 /* N9.32 */
 .frase .solo-impresa { font-size: 11.5px; font-style: normal; padding: 1px 8px; border: 1px solid var(--linea); border-radius: 999px; color: var(--tinta-suave); white-space: nowrap; }
+
+/* N9.19: la fecha de «Parecidos» y de «Más de este artista» no se parte en dos líneas */
+.f-lista li > .aviso { white-space: nowrap; flex: none; }
+/* N9.20: contador de cada tipo en el filtro de la discografía */
+.chip .d-cuenta { opacity: .7; font-variant-numeric: tabular-nums; margin-left: 2px; }

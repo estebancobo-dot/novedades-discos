@@ -2282,6 +2282,30 @@ for (const esquema of ['light', 'dark']) {
   comprobar(r.a && !r.b && r.c === 'Fans will lean in.' && r.d === 'Plain text without it', `N9.32: «Print edition only» se detecta y se quita de la frase (${r.c})`, 'X74');
   await ctx.close();
 }
+// X75 (N9.19): fechas de «Parecidos» en una sola línea; X76 (N9.20): el filtro de tipo de la discografía enseña cuántos discos hay de cada tipo
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p, '');
+  const r = await p.evaluate(async () => {
+    const d = DATOS.discos.find(x => x.subgeneros.length && DATOS.discos.filter(y => y.subgeneros.some(s => x.subgeneros.includes(s))).length > 8) || DATOS.discos[0];
+    abrirFicha(d.id); await new Promise(r => setTimeout(r, 1800));
+    const f = [...document.querySelectorAll('#ficha .f-lista li > .aviso')];
+    const lineas = x => { const g = document.createRange(); g.selectNodeContents(x); return new Set([...g.getClientRects()].map(q => Math.round(q.top))).size; };   // líneas reales del texto (la caja puede estirarse por la fila)
+    const mal = f.filter(x => lineas(x) > 1);
+    return { n: f.length, partidas: mal.length, cuales: mal.map(x => x.textContent.trim().slice(0, 50) + '|' + Math.round(x.getBoundingClientRect().height) + '|' + getComputedStyle(x).lineHeight + '|' + x.parentElement.className), desborda: document.documentElement.scrollWidth - innerWidth }; });
+  comprobar(r.n >= 1 && r.partidas === 0 && r.desborda <= 0, `N9.19: ${r.n} fechas de las listas de la ficha, ${r.partidas} partidas en 2 líneas ${JSON.stringify(r.cuales)}, sin desborde (${r.desborda})`, 'X75');
+  const q = await p.evaluate(async () => {
+    document.querySelector('#ficha')?.close?.();
+    const nombre = DATOS.discos[0].artista;
+    ARTISTAS.set(claveArtista(nombre), { nombre, artistas: [{ mbid: 'm', discos: [], discografia: [
+      { a: '2020', t: 'A', tipo: 'Album' }, { a: '2021', t: 'B', tipo: 'Album' }, { a: '2022', t: 'C', tipo: 'EP' }, { a: '2023', t: 'D', tipo: 'Album', sec: ['Live'] }] }] });
+    irArtista(nombre); await new Promise(r => setTimeout(r, 800));
+    const chips = [...document.querySelectorAll('[data-disco-tipo]')].map(b => [b.dataset.discoTipo, +b.querySelector('.d-cuenta')?.textContent]);
+    return chips; });
+  const m = Object.fromEntries(q);
+  comprobar(m.todos === 4 && m.album === 2 && m.ep === 1 && m.directo === 1, `N9.20: el filtro de tipo enseña el contador de cada tipo (${JSON.stringify(m)})`, 'X76');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta

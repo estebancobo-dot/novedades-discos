@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**136 tareas** · pendientes 16 · en curso 26 · hechas 94
+**136 tareas** · pendientes 14 · en curso 28 · hechas 94
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -47,8 +47,8 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 36 | N9.23 | Convertir en DECISIÓN cada idea de las 120 capturas (columna «Lo nuestro» de docs/analisis-ux-capturas.md): por pantalla y empezando por la ficha de disco, marcar «ya lo tenemos», «adoptar», «descartar» (con el motivo) o «a comprobar»; hoy las ideas están anotadas pero sin decidir | en_curso | N9.17 | no |  | después |
 | 37 | N9.24 | Medir contraste (WCAG 1.4.3 y 1.4.11) y foco de teclado visible (2.4.7, 2.4.11) en las 12 pantallas medidas, claro y oscuro | pendiente | N9.17 | no |  | después |
 | 38 | N9.18 | Tabla en móvil: la columna del sello queda de 1 carácter y el texto se parte letra a letra; cabecera cortada (medido en docs/analisis-ux-nuestra-web.md) | pendiente | N9.17 | no | esperar a que el usuario vea el análisis (docs/analisis-ux-decisiones.md) | después |
-| 39 | N9.19 | Ficha, «Parecidos»: la fecha se parte en 2 líneas en unas filas y en otras no | pendiente | N9.17 | no | esperar a que el usuario vea el análisis | después |
-| 40 | N9.20 | Artista: filtro de la discografía por tipo (álbum, EP, directo…) y contador, como New Music Tracker | pendiente | N9.17 | no | esperar a que el usuario vea el análisis; comprobar antes los datos de tipo | después |
+| 39 | N9.19 | Ficha, «Parecidos»: la fecha se parte en 2 líneas en unas filas y en otras no | en_curso | N9.17 | no |  | después |
+| 40 | N9.20 | Artista: filtro de la discografía por tipo (álbum, EP, directo…) y contador, como New Music Tracker | en_curso | N9.17 | no |  | después |
 | 41 | N9.22 | Teclado (APG): Escape cierra ficha y leyenda, el foco vuelve al elemento que las abrió, las pestañas responden a las flechas | pendiente | N9.17 | no | esperar a que el usuario vea el análisis | después |
 | 42 | N9.30 | Ficha: nota de usuarios (Discogs y/o MusicBrainz, APIs gratuitas con las claves que ya tenemos) con «según N valoraciones», aparte de la de críticos | en_curso | N9.29 | no |  | después |
 
@@ -410,8 +410,8 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.23 | Convertir en DECISIÓN cada idea de las 120 capturas (columna «Lo nuestro» de docs/analisis-ux-capturas.md): por pantalla y empezando por la ficha de disco, marcar «ya lo tenemos», «adoptar», «descartar» (con el motivo) o «a comprobar»; hoy las ideas están anotadas pero sin decidir | docs/analisis-ux-decisiones.md, tests/test_analisis_ux.py | tests/test_analisis_ux.py: cada fila de docs/analisis-ux-capturas.md con idea tiene una decisión en docs/analisis-ux-decisiones.md (o una pantalla agrupa varias con motivo) | en_curso |
 | N9.24 | Medir contraste (WCAG 1.4.3 y 1.4.11) y foco de teclado visible (2.4.7, 2.4.11) en las 12 pantallas medidas, claro y oscuro | tests/e2e/capturas_n9b.cjs, docs/analisis-ux-nuestra-web.md | docs/analisis-ux-nuestra-web.md trae por pantalla el nº de pares de color bajo 4,5:1 (texto) y 3:1 (controles) y si el foco se ve; el script lo regenera | pendiente |
 | N9.18 | Tabla en móvil: la columna del sello queda de 1 carácter y el texto se parte letra a letra; cabecera cortada (medido en docs/analisis-ux-nuestra-web.md) | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: a 412 px ninguna celda de la tabla se parte por letras y la página no desborda | pendiente |
-| N9.19 | Ficha, «Parecidos»: la fecha se parte en 2 líneas en unas filas y en otras no | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: la fecha de cada fila de «Parecidos» ocupa una sola línea a 412 px | pendiente |
-| N9.20 | Artista: filtro de la discografía por tipo (álbum, EP, directo…) y contador, como New Music Tracker | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: en la página de artista el filtro de tipo cambia los discos mostrados y el contador | pendiente |
+| N9.19 | Ficha, «Parecidos»: la fecha se parte en 2 líneas en unas filas y en otras no | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: la fecha de cada fila de «Parecidos» ocupa una sola línea a 412 px | en_curso |
+| N9.20 | Artista: filtro de la discografía por tipo (álbum, EP, directo…) y contador, como New Music Tracker | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: en la página de artista el filtro de tipo cambia los discos mostrados y el contador | en_curso |
 | N9.21 | Ficha: desglose de reseñas positivas, mixtas y negativas con barra (como Metacritic) | site/app.js | prueba web: ficha: barra de reseñas y filtro de reseñas (ya en web.mjs) | hecha |
 | N9.22 | Teclado (APG): Escape cierra ficha y leyenda, el foco vuelve al elemento que las abrió, las pestañas responden a las flechas | tests/e2e/web.mjs, site/app.js | prueba X: tras abrir y cerrar con Escape, document.activeElement es el botón de origen; las flechas cambian de pestaña | pendiente |
 | N9.25 | Ficha: bloque de datos etiqueta→valor (tipo, fecha, sello, duración, puesto del año) como AllMusic, RYM y New Music Tracker, en lugar de línea de texto + avisos sueltos | site/app.js, site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: la ficha tiene una tabla con las filas Tipo, Fecha, Sello, Duración (si hay canciones) y Puesto (si existe) y no desborda a 412 px | hecha |
