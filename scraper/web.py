@@ -293,7 +293,7 @@ def main():
         fichas.setdefault(f'{d["fecha"][:7]}-{trozo_ficha(d["id"]):02d}', {})[d["id"]] = det
         # los puntos (interes) no van en el índice: la web los calcula con la fama y los cortes de cada nivel
         indice.append(compactar({**{k: v for k, v in d.items() if k not in CAMPOS_FICHA and k != "interes"}, "n_resenas": len(d["resenas"])}))
-    _paginas_artista(base, discos, salida, artistas, parecidos)
+    _paginas_artista(base, discos, salida, artistas, parecidos, fama_art)
     dir_fichas = os.path.join(base, "data/fichas")
     if os.path.isdir(dir_fichas):
         shutil.rmtree(dir_fichas)
@@ -369,10 +369,11 @@ DEFECTOS_INDICE = {"fecha_exacta": True, "destacado": False, "tipo": "álbum", "
                    "portada_alt": None, "cita": None, "sello": None, "pais": None}
 
 
-def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas: dict, parecidos: dict | None = None) -> None:
+def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas: dict, parecidos: dict | None = None, fama_art: dict | None = None) -> None:
     """D1–D3 (W7): site/data/artistas/<clave>.json con el origen y la discografía de cada artista. Varios artistas
     con el mismo nombre (homónimos) van por separado, cada uno con sus discos (por su identificador de MusicBrainz)."""
     parecidos = parecidos or {}
+    fama_art = fama_art or {}
     carpeta = os.path.join(base, "data/artistas")
     if os.path.isdir(carpeta):
         shutil.rmtree(carpeta)
@@ -390,6 +391,11 @@ def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas
                                          "discografia": [{**x, **({"id": nuestros[x["rg"]]} if x.get("rg") in nuestros else {})}
                                                          for x in artistas[m].get("discografia") or []]})
         a["discos"].append(d["id"])
+        # N9.35: artista y seguidores en Deezer (datos de fama_artistas.json, sin peticiones nuevas)
+        dz = (fama_art.get("dz_disco") or {}).get(str((d.get("deezer") or {}).get("id")))
+        fans = ((fama_art.get("dz") or {}).get(str(dz)) or {}).get("fans") or 0
+        if dz and fans >= (a.get("dz") or {}).get("fans", 0):
+            a["dz"] = {"id": dz, "fans": fans}
     clave_de = {m: k for k, g in grupos.items() for m in g["artistas"]}
     for k, g in grupos.items():
         # N9.31: solo los parecidos que también están en la web (así cada uno se puede abrir)

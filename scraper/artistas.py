@@ -278,11 +278,13 @@ def main(argv: list[str] | None = None) -> int:
             if info:
                 e["nombre"], e["origen"] = info.get("name"), origen(info)
         viejo = not e.get("fecha_discografia") or (hoy - dt.date.fromisoformat(e["fecha_discografia"])).days > refrescar
+        viejo = viejo or e.get("tipos_discografia") != "|".join(tipos)         # N9.38: si cambian los tipos pedidos, se vuelve a leer
         if viejo:
             d = pedir(f"{API_MB}release-group?artist={m}&limit=100&fmt=json")
             if d is not None:
                 e["discografia"] = discografia(d.get("release-groups") or [], tipos)
                 e["fecha_discografia"] = hoy.isoformat()
+                e["tipos_discografia"] = "|".join(tipos)
         if e:
             cache[m] = e
         if i % 100 == 0:

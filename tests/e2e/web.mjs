@@ -2333,6 +2333,57 @@ for (const esquema of ['light', 'dark']) {
   comprobar(r.filas > 0 && r.ths.every(([, w]) => w >= 44) && r.altas === 0 && r.desborda <= 0, `N9.18: tabla en móvil, anchos de columna ${JSON.stringify(r.ths)}, ${r.altas} celdas altas (>70 px), sin desborde de página (${r.desborda})`, 'X79');
   await ctx.close();
 }
+// X80–X82 (N9.35–N9.37): seguidores de Deezer, reproductor del artista y buscador dentro de la discografía (datos sintéticos: los reales llegan con la próxima carga)
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p, '');
+  const r = await p.evaluate(async () => {
+    const nombre = DATOS.discos[0].artista;
+    const disc = Array.from({ length: 14 }, (_, i) => ({ a: String(2000 + i), t: i === 5 ? 'Zeta Especial' : 'Disco ' + i, tipo: 'Album' }));
+    ARTISTAS.set(claveArtista(nombre), { nombre, artistas: [{ mbid: 'm', discos: [], dz: { id: 27, fans: 1234567 }, discografia: disc }] });
+    irArtista(nombre); await new Promise(r => setTimeout(r, 900));
+    const fans = document.querySelector('.a-fans')?.textContent || '';
+    document.querySelector('#aEscuchar')?.click();
+    const marco = document.querySelector('.artista-cab iframe')?.src || '';
+    const inp = document.querySelector('[data-disco-q]'); inp.value = 'zeta'; inp.dispatchEvent(new Event('input', { bubbles: true }));
+    await new Promise(r => setTimeout(r, 400));
+    return { fans, marco, filas: document.querySelectorAll('.discografia li').length, foco: document.activeElement?.hasAttribute('data-disco-q'), n: document.querySelector('[data-disco-n]')?.textContent };
+  });
+  comprobar(/1[.,\s]?234[.,\s]?567/.test(r.fans) && /Deezer/.test(r.fans), `N9.35: la cabecera del artista dice «${r.fans}»`, 'X80');
+  comprobar(/widget\.deezer\.com\/widget\/auto\/artist\/27\/top_tracks/.test(r.marco), `N9.36: el botón carga el reproductor de Deezer del artista (${r.marco})`, 'X81');
+  comprobar(r.filas === 1 && r.foco && r.n === '1', `N9.37: el buscador de la discografía filtra 14 discos a ${r.filas} («zeta»), contador ${r.n}, el cuadro conserva el foco`, 'X82');
+  await ctx.close();
+}
+// X83 (N9.38): los singles no entran en «Todos» y tienen su propio filtro con contador
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p, '');
+  const r = await p.evaluate(async () => {
+    const nombre = DATOS.discos[0].artista; estado.discoTipo = 'todos';
+    ARTISTAS.set(claveArtista(nombre), { nombre, artistas: [{ mbid: 'm', discos: [], discografia: [
+      { a: '2020', t: 'A', tipo: 'Album' }, { a: '2021', t: 'S1', tipo: 'Single' }, { a: '2022', t: 'S2', tipo: 'Single' }, { a: '2023', t: 'S3', tipo: 'Single' }] }] });
+    irArtista(nombre); await new Promise(r => setTimeout(r, 800));
+    const filas = () => [...document.querySelectorAll('.discografia li .d-titulo, .discografia li .abre-ficha')].map(x => x.textContent);
+    const antes = filas(); const chip = [...document.querySelectorAll('[data-disco-tipo]')].map(b => [b.dataset.discoTipo, b.querySelector('.d-cuenta')?.textContent]);
+    document.querySelector('[data-disco-tipo="single"]')?.click(); await new Promise(r => setTimeout(r, 500));
+    estado.discoTipo = 'todos';
+    return { antes, chip: Object.fromEntries(chip), despues: filas() }; });
+  comprobar(r.antes.join() === 'A' && r.chip.todos === '1' && r.chip.single === '3' && r.despues.length === 3, `N9.38: «Todos» no enseña singles (${r.antes.join()}), el filtro «Singles» cuenta ${r.chip.single} y muestra ${r.despues.length}`, 'X83');
+  await ctx.close();
+}
+// X84 (N9.39): foto del artista de Deezer en la cabecera, con crédito (enlace a Deezer)
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p, '');
+  const r = await p.evaluate(async () => {
+    const nombre = DATOS.discos[0].artista;
+    ARTISTAS.set(claveArtista(nombre), { nombre, artistas: [{ mbid: 'm', discos: [], dz: { id: 27, fans: 5 }, discografia: [] }] });
+    irArtista(nombre); await new Promise(r => setTimeout(r, 800));
+    const i = document.querySelector('.artista-cab .a-foto img'), a = document.querySelector('.artista-cab a.a-foto');
+    return { src: i?.src, alt: i?.alt, href: a?.href, desborda: document.documentElement.scrollWidth - innerWidth }; });
+  comprobar(/api\.deezer\.com\/artist\/27\/image/.test(r.src || '') && (r.alt || '').length > 5 && /deezer\.com\/artist\/27/.test(r.href || '') && r.desborda <= 0, `N9.39: foto del artista con texto alternativo «${r.alt}» y enlace a ${r.href}, sin desborde (${r.desborda})`, 'X84');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta

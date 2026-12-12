@@ -856,3 +856,8 @@ dialog#ficha .f-barra .f-nav button { border-radius: 0; width: 48px; }
 /* N9.18: en la tabla cada celda cabe en una línea (con «…» si es larga) para que las filas no se disparen en móvil */
 .tabla-discos td { white-space: nowrap; max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
 .tabla-discos td .enlace-filtro { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* N9.39: foto del artista (Deezer) */
+.artista-cab { position: relative; }
+.a-foto { float: right; margin: 0 0 8px 12px; line-height: 0; }
+.a-foto img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; background: var(--linea); display: block; }

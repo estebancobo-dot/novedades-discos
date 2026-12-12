@@ -22,7 +22,7 @@ fases:
   W11: [X15, X16, X17, X18, X19]
   W12: [X20, P7, X21, X22, X23, X24, X25, X26, X27, X28, X29, X30, X31, X32, X34, X35, X38, X39, X40, X41, X42, X43, X44, X45, X46, X47, X48, X49, X51, X52, X53, X54, X55, X56, X37, X57]      # quejas del 5-dic y 6-dic: idioma, portadas, «Limpiar», ficha rápida
   W13: [X58, X59, X60, X61, X62, X63, X64, X65, X66, X67]      # análisis UX N9 (docs/analisis-ux.md, 12-dic): los huecos de cada pantalla, uno a uno
-  W14: [X68, X69, X70, X71, X72, X73, X74, X75, X76, X77, X78, X79]      # ficha de disco al 100 % (N9.25–N9.32, docs/analisis-ux-decisiones.md §E)
+  W14: [X68, X69, X70, X71, X72, X73, X74, X75, X76, X77, X78, X79, X80, X81, X82, X83, X84]      # ficha de disco al 100 % (N9.25–N9.32, docs/analisis-ux-decisiones.md §E)
 requisitos:
 - id: R1
   texto: Web de novedades de country/americana/folk y hard rock/AOR
@@ -1574,3 +1574,33 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X79
+- id: X80
+  texto: 'La cabecera del artista muestra cuántos seguidores tiene en Deezer cuando hay dato'
+  origen: data/tareas.yaml (N9.35), docs/analisis-ux-decisiones.md §F
+  capa: web
+  comprobaciones:
+  - web:X80
+- id: X81
+  texto: 'La página del artista tiene un botón que carga el reproductor de Deezer con sus canciones más populares (solo al pulsar)'
+  origen: data/tareas.yaml (N9.36), docs/analisis-ux-decisiones.md §F
+  capa: web
+  comprobaciones:
+  - web:X81
+- id: X82
+  texto: 'Si el artista tiene más de 12 discos, la discografía tiene un buscador por título que filtra y conserva el foco'
+  origen: data/tareas.yaml (N9.37), docs/analisis-ux-decisiones.md §F
+  capa: web
+  comprobaciones:
+  - web:X82
+- id: X83
+  texto: 'En la discografía del artista los singles no entran en «Todos» y tienen su propio filtro con contador'
+  origen: data/tareas.yaml (N9.38)
+  capa: web
+  comprobaciones:
+  - web:X83
+- id: X84
+  texto: 'La cabecera del artista muestra su foto de Deezer, con texto alternativo y enlace a su página de Deezer como crédito, solo si hay artista de Deezer'
+  origen: data/tareas.yaml (N9.39)
+  capa: web
+  comprobaciones:
+  - web:X84

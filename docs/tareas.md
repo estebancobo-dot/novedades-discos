@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**138 tareas** · pendientes 13 · en curso 31 · hechas 94
+**144 tareas** · pendientes 14 · en curso 36 · hechas 94
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -53,6 +53,12 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 42 | N9.30 | Ficha: nota de usuarios (Discogs y/o MusicBrainz, APIs gratuitas con las claves que ya tenemos) con «según N valoraciones», aparte de la de críticos | en_curso | N9.29 | no |  | después |
 | 43 | N9.33 | Artista: botones «Compartir» y «Avisar de un error» (decisiones 18 y 19 de docs/analisis-ux-decisiones.md §F) | en_curso | N9.20 | no |  | después |
 | 44 | N9.34 | Artista: todos los controles táctiles de la página ≥ 24 px (WCAG 2.5.8); medidos 6 menores (enlaces del pie 15 px, chips «ver ficha» 22 px) | en_curso | N9.33 | no |  | después |
+| 45 | N9.35 | Artista: seguidores en Deezer en la cabecera (dato que ya guardamos en fama_artistas.json; antes descartado por «no hay datos») | en_curso | N9.34 | no |  | después |
+| 46 | N9.36 | Artista: botón que carga el reproductor de Deezer con sus canciones más populares (antes descartado) | en_curso | N9.34 | no |  | después |
+| 47 | N9.37 | Artista: buscador por título dentro de la discografía cuando hay más de 12 discos (antes descartado) | en_curso | N9.34 | no |  | después |
+| 48 | N9.38 | Artista: singles de MusicBrainz en la discografía con su propio filtro (antes descartado: «ocultar singles»); «Todos» los deja fuera | en_curso | N9.37 | no |  | después |
+| 49 | N9.39 | Artista: foto del artista de Deezer (https://api.deezer.com/artist/<id>/image, sin guardar nada) con enlace a su página de Deezer como crédito | en_curso | N9.38 | no |  | después |
+| 50 | N9.40 | Artista: biografía (Wikipedia) y «Appears on»/colaboraciones: medir antes si hay un camino fiable | pendiente | N9.39 | no |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -179,7 +185,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 **N9.23** — Convertir en DECISIÓN cada idea de las 120 capturas (columna «Lo nuestro» de docs/analisis-ux-capturas.md): por pantalla y empezando por la ficha de disco, marcar «ya lo tenemos», «adoptar», «descartar» (con el motivo) o «a comprobar»; hoy las ideas están anotadas pero sin decidir
 
 1. HECHO 12-dic: ficha de disco (26 decisiones, §E)
-2. HECHO 13-dic: artista (20 decisiones, §F; tareas N9.33 y N9.34)
+2. HECHO 13-dic: artista (20 decisiones, §F; tareas N9.33 a N9.40; 6 descartes se reabrieron a petición del usuario)
 3. Novedades, Lo mejor, Próximos, Mi música, Buscador, Filtros, Géneros, Cabecera, Leyenda
 4. Enseñar al usuario la lista de decisiones
 
@@ -412,6 +418,12 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.13 | Capturas «después», re-medida de §1 de docs/analisis-ux.md y envío al usuario como información | docs/analisis-ux.md, docs/capturas/n9/ | Controles < 24 px = 0, títulos en 2 líneas y capturas en docs/capturas/n9/ (despues-*) | pendiente |
 | N9.33 | Artista: botones «Compartir» y «Avisar de un error» (decisiones 18 y 19 de docs/analisis-ux-decisiones.md §F) | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | prueba X77: la página del artista tiene Compartir y el enlace a github.com/…/issues/new con el nombre | en_curso |
 | N9.34 | Artista: todos los controles táctiles de la página ≥ 24 px (WCAG 2.5.8); medidos 6 menores (enlaces del pie 15 px, chips «ver ficha» 22 px) | site/styles.css, site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | prueba X78: ningún control de la página del artista mide menos de 24 px | en_curso |
+| N9.35 | Artista: seguidores en Deezer en la cabecera (dato que ya guardamos en fama_artistas.json; antes descartado por «no hay datos») | scraper/web.py, site/app.js, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X80 con datos sintéticos en local y en GitHub; los datos reales de seguidores llegan con la próxima carga | en_curso |
+| N9.36 | Artista: botón que carga el reproductor de Deezer con sus canciones más populares (antes descartado) | scraper/web.py, site/app.js, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X81 con datos sintéticos en local y en GitHub; los datos reales de seguidores llegan con la próxima carga | en_curso |
+| N9.37 | Artista: buscador por título dentro de la discografía cuando hay más de 12 discos (antes descartado) | scraper/web.py, site/app.js, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X82 con datos sintéticos en local y en GitHub; los datos reales de seguidores llegan con la próxima carga | en_curso |
+| N9.38 | Artista: singles de MusicBrainz en la discografía con su propio filtro (antes descartado: «ocultar singles»); «Todos» los deja fuera | data/config.yaml, scraper/artistas.py, site/app.js, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X83 (singles fuera de «Todos», filtro con contador); tras la próxima carga, artistas.json con discos tipo Single | en_curso |
+| N9.39 | Artista: foto del artista de Deezer (https://api.deezer.com/artist/<id>/image, sin guardar nada) con enlace a su página de Deezer como crédito | site/app.js, site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X84: la cabecera del artista con id de Deezer carga una imagen, con texto alternativo y enlace al artista en Deezer; sin ella la cabecera no cambia | en_curso |
+| N9.40 | Artista: biografía (Wikipedia) y «Appears on»/colaboraciones: medir antes si hay un camino fiable | docs/analisis-ux-decisiones.md | medida apuntada: cobertura de Wikipedia por MusicBrainz→Wikidata (no por nombre) y coste de pedir «Appears on» a MusicBrainz; si sirve, tarea nueva; si no, se cierra con el motivo | pendiente |
 | N9.23 | Convertir en DECISIÓN cada idea de las 120 capturas (columna «Lo nuestro» de docs/analisis-ux-capturas.md): por pantalla y empezando por la ficha de disco, marcar «ya lo tenemos», «adoptar», «descartar» (con el motivo) o «a comprobar»; hoy las ideas están anotadas pero sin decidir | docs/analisis-ux-decisiones.md, tests/test_analisis_ux.py | tests/test_analisis_ux.py: cada fila de docs/analisis-ux-capturas.md con idea tiene una decisión en docs/analisis-ux-decisiones.md (o una pantalla agrupa varias con motivo) | en_curso |
 | N9.24 | Medir contraste (WCAG 1.4.3 y 1.4.11) y foco de teclado visible (2.4.7, 2.4.11) en las 12 pantallas medidas, claro y oscuro | tests/e2e/capturas_n9b.cjs, docs/analisis-ux-nuestra-web.md | docs/analisis-ux-nuestra-web.md trae por pantalla el nº de pares de color bajo 4,5:1 (texto) y 3:1 (controles) y si el foco se ve; el script lo regenera | pendiente |
 | N9.18 | Tabla en móvil: la columna del sello queda de 1 carácter y el texto se parte letra a letra; cabecera cortada (medido en docs/analisis-ux-nuestra-web.md) | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: a 412 px ninguna celda de la tabla se parte por letras y la página no desborda | en_curso |
