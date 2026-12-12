@@ -944,3 +944,54 @@ section.semana:nth-of-type(n+3), .bloque:nth-of-type(n+3) { content-visibility: 
   .cab-fila > .secciones { border-bottom: 0; background: none; justify-content: flex-start; gap: 4px; flex: none; }
   .cab-fila > .secciones button { min-height: 44px; padding: 0 12px; }
 }
+
+/* N9.88 (A1–A16, docs/web.md «Detalle de artista»): página del artista revisada con medidas en móvil 412 y escritorio 1280 */
+.solo-lectores { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.a-nombre:focus { outline: none; }
+.a-nombre:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; border-radius: 4px; }
+.vacio-caja .a-nombre { font-size: 24px; margin: 4px 0 8px; }
+/* A6: cabecera más corta en el móvil (resumen en dos columnas compactas) */
+.a-resumen { gap: 6px 14px; margin: 8px 0 4px; padding: 8px 0; }
+.a-resumen dd { font-size: 14.5px; margin-top: 0; }
+.a-resumen .enlace-filtro, .artista-cab .enlace-filtro { min-height: 28px; display: inline-flex; align-items: center; text-align: left; }
+.a-datos { margin: 0 0 6px; }
+.a-acciones { margin-top: 6px; }
+/* A10 + A5: enlaces externos y «Avisar de un error» en una fila, con zona táctil de 44 px */
+.a-enlaces { display: flex; flex-wrap: wrap; gap: 0 14px; margin: 2px 0 0; }
+.a-enlaces a { min-height: 44px; display: inline-flex; align-items: center; font-size: 14.5px; color: var(--tinta-suave); text-transform: none; letter-spacing: 0; flex-basis: auto; }
+.a-enlaces a.a-enl { color: var(--acento); font-weight: 600; }
+.a-sin-mb { margin: 0 0 12px; }
+/* A7 + A5: la fila de la discografía es un solo enlace (≥ 44 px): el título se estira sobre toda la fila */
+.discografia li { position: relative; min-height: 56px; }
+.discografia li.nuestro .enlace-filtro::after { content: ""; position: absolute; inset: 0; }
+.discografia li.nuestro:has(.enlace-filtro:focus-visible) { outline: 2px solid var(--acento); outline-offset: -2px; border-radius: 6px; }
+.discografia li.nuestro .enlace-filtro:focus-visible { outline: none; }
+.discografia li.nuestro { cursor: pointer; }
+.discografia .enlace-filtro { min-height: 44px; }
+.discografia .d-titulo { min-height: 24px; display: inline-flex; align-items: center; }
+/* A2: sin resultados dentro de la discografía */
+.vacio-disco { margin: 6px 0 10px; color: var(--tinta-suave); }
+.vacio-disco .chip { margin-left: 6px; min-height: 36px; }
+/* A8: los dos «Orden» tienen nombre propio y zona táctil de 36 px */
+.d-orden select { min-height: 36px; }
+.a-orden { margin: 0 0 8px; }
+/* A9: homónimos con su foto */
+.homonimo .a-foto img { width: 72px; height: 72px; }
+.homonimo .a-datos { margin: 0 0 6px; }
+.d-tope { margin: 6px 0 0; }
+.d-tope a { display: inline-flex; align-items: center; min-height: 24px; }
+/* A13: escritorio: contenido del artista a un ancho de lectura y cabecera en dos columnas */
+@media (min-width: 900px) {
+  main.pagina-artista { max-width: 1040px; }
+  .artista-cab { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 32px; align-items: start; }
+  .artista-cab .a-der .a-resumen { margin-top: 4px; }
+  .artista-cab .a-der { min-width: 0; }
+}
+@media (max-width: 559px) {
+  .a-sello { display: none; }      /* A6: el sello no cabe en la cabecera del móvil (sale en cada ficha de disco) */
+  .artista-cab .b-escuchar { padding-block: 8px; min-height: 44px; }
+  .artista-cab .reproductor { margin: 6px 0 0; }
+}
+@media (max-width: 559px) { .a-izq > .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; } .a-izq > .chips .chip { flex: none; } }
+/* A15 (axe real): el contador del chip activo con opacidad .7 no llegaba a 4,5:1 sobre el color de acento */
+.chip.activo .d-cuenta, .chip[aria-pressed="true"] .d-cuenta { opacity: 1; }

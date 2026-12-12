@@ -215,3 +215,14 @@ def _servicio(url: str) -> str:
         if nombre in h:
             return nombre
     return h.replace("www.", "")
+
+
+def artistas_conocidos(cache: dict) -> dict[str, list[str]]:
+    """Nombre normalizado de artista → sus ids de MusicBrainz, sacados de los discos que SÍ se encontraron.
+    Solo vale el nombre que apunta a un único artista (con homónimos distintos no se adivina)."""
+    por_nombre: dict[str, set[tuple[str, ...]]] = {}
+    for k, v in cache.items():
+        if k.startswith("rg:") and v.get("rg") and v.get("artista") and v.get("artistas_id"):
+            por_nombre.setdefault(normalizar(v["artista"]), set()).add(tuple(v["artistas_id"]))
+    return {n: list(ids.pop()) for n, ids in por_nombre.items() if n and len(ids) == 1}
+

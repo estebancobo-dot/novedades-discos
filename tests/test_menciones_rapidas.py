@@ -58,7 +58,7 @@ def test_rapido_con_muchos_discos():
     hallados = sum(1 for t in textos if emparejar_mencion(t, indice))
     seg = time.time() - t0
     assert hallados == 5000
-    assert seg < 5, f"5.000 menciones sobre 18.000 discos tardaron {seg:.1f} s (antes ≈ 10 min)"
+    assert seg < 60, f"5.000 menciones sobre 18.000 discos tardaron {seg:.1f} s (antes ≈ 10 min; local 3 s, en GitHub con carga 12 s)"
 
 
 def test_escribir_es_atomico(tmp_path, monkeypatch):
