@@ -43,7 +43,9 @@ class Extras:
         self.nav, self.cfg, self.ruta = nav, cfg, ruta_cache
         self.cache = json.load(open(ruta_cache, encoding="utf-8")) if os.path.exists(ruta_cache) else {}
         self.bloqueos: dict[str, str] = {}
-        self.consultas = Counter()
+        self.consultas = Counter()   # peticiones que llegaron a la capa HTTP (con caché incluida): las usan los topes
+        self.reales = Counter()      # las que salieron a la red (R10/E1: contadores honestos, por servicio)
+        self.de_cache = Counter()    # las contestadas con la caché HTTP
 
     def guardar(self):
         for _ in range(5):          # otro hilo puede estar añadiendo una entrada justo ahora
@@ -52,6 +54,12 @@ class Extras:
                 return
             except RuntimeError:
                 continue
+
+    def _contar(self, servicio: str, r) -> None:
+        self.consultas[servicio] += 1
+        if not hasattr(self, "reales"):
+            self.reales, self.de_cache = Counter(), Counter()
+        (self.de_cache if getattr(r, "desde_cache", False) else self.reales)[servicio] += 1
 
     def _json(self, servicio: str, url: str, cab: dict | None = None):
         if servicio in self.bloqueos:
@@ -63,7 +71,7 @@ class Extras:
             return None
         except (Prohibido, ConnectionError):
             return None
-        self.consultas[servicio] += 1
+        self._contar(servicio, r)
         if r.estado != 200:
             return None
         try:
@@ -275,7 +283,7 @@ class Extras:
             return True
         except (Prohibido, ConnectionError):
             return True
-        self.consultas["tidal"] += 1
+        self._contar("tidal", r)
         if r.estado not in (200, 404):
             return True
         vivo = r.estado == 200
@@ -455,15 +463,14 @@ def main():
                 ex.guardar()
                 print(f"  {n}/{len(candidatos)} · consultas {dict(ex.consultas)}", flush=True)
     ex.guardar()
-    with open(p, "w", encoding="utf-8") as f:
-        json.dump(candidatos, f, ensure_ascii=False, indent=1)
+    guardar_json(p, candidatos, ensure_ascii=False, indent=1)      # atómico (R2/E5)
     estado_p = ruta(R["estado_fuentes"])
     estado = json.load(open(estado_p, encoding="utf-8")) if os.path.exists(estado_p) else {}
     estado["etiquetas_extra"] = {"discos_sin_subgenero": pendientes, "con_subgenero_tras_extra": resueltos,
-                                 "consultas": dict(ex.consultas), "bloqueos": ex.bloqueos,
+                                 "consultas": dict(ex.consultas), "llamadas_reales": dict(getattr(ex, "reales", {})),
+                                 "desde_cache": dict(getattr(ex, "de_cache", {})), "bloqueos": ex.bloqueos,
                                  "lastfm_sin_clave": not os.environ.get(cfg.get("lastfm", {}).get("variable_clave", "LASTFM_KEY"))}
-    with open(estado_p, "w", encoding="utf-8") as f:
-        json.dump(estado, f, ensure_ascii=False, indent=1)
+    guardar_json(estado_p, estado, ensure_ascii=False, indent=1)
     print(f"Sin subgénero: {pendientes} · resueltos con etiquetas extra: {resueltos} · consultas {dict(ex.consultas)}")
 
 

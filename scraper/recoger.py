@@ -304,7 +304,8 @@ def main():
     # ---------------------------------------------------- 3. enriquecer
     umbral = float(reglas.get("similitud_minima", 0.86))
     mb = MusicBrainz(nav, ruta(config["rutas"]["cache_musicbrainz"]), umbral,
-                     int(rec.get("dias_reintento_musicbrainz", 10))) if config["enriquecimiento"].get("musicbrainz") and "--sin-mb" not in args else None
+                     int(rec.get("dias_reintento_musicbrainz", 10)),
+                     int(rec.get("dispersion_reintento_musicbrainz", 0))) if config["enriquecimiento"].get("musicbrainz") and "--sin-mb" not in args else None
     bc_cfg = config["enriquecimiento"].get("bandcamp") or {}
     bc = Bandcamp(nav, ruta(config["rutas"]["cache_bandcamp"]), int(bc_cfg.get("max_paginas_por_ejecucion", 500)), umbral) \
         if bc_cfg.get("activo") and "--sin-bandcamp" not in args else None
@@ -422,18 +423,10 @@ def main():
         bc.guardar()
 
     # ------------------------------------------- 5. menciones (titulares)
-    indice = defaultdict(list)
-    for s in salida:
-        indice[normalizar(s["artista"]).split(" ")[0]].append(s)
+    indice = indexar_discos(salida)                      # textos normalizados UNA vez (R1: 15 min → < 1 s)
     sin_pareja = 0
     for it in menciones:
-        t = f" {normalizar(it.mencion)} "
-        encontrado = None
-        for s in (x for lista in indice.values() for x in lista):
-            na, nt = normalizar(s["artista"]), normalizar(s["titulo"])
-            if len(na) >= 3 and len(nt) >= 3 and f" {na} " in t and f" {nt} " in t:
-                encontrado = s
-                break
+        encontrado = emparejar_mencion(it.mencion, indice)
         if encontrado:
             _anadir_fuente(encontrado, it, por_id)
         else:
@@ -463,7 +456,8 @@ def main():
         if en:
             s_["listas_anuales"] = en["listas"]
     salida.sort(key=lambda s: (s["fecha"], s["artista"].lower()), reverse=True)
-    estado["musicbrainz"] = {"consultas": mb.consultas if mb else 0, "bloqueado": mb.bloqueado if mb else None}
+    estado["musicbrainz"] = {"consultas": mb.consultas if mb else 0, "llamadas_reales": mb.llamadas_reales if mb else 0,
+                             "desde_cache": mb.desde_cache if mb else 0, "bloqueado": mb.bloqueado if mb else None}
     estado["bandcamp"] = {"paginas": bc.abiertas if bc else 0, "bloqueado": bc.bloqueado if bc else None}
     estado["peticiones"] = nav.peticiones
     estado["hosts_bloqueados"] = nav.hosts_bloqueados
@@ -652,10 +646,35 @@ def _disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc):
     return disco
 
 
+def indexar_discos(discos: list[dict]) -> dict[str, list[tuple]]:
+    """Índice por primera palabra del artista normalizado: {palabra: [(artista, título, disco, posición)]}.
+    Se normaliza cada disco una sola vez (antes, dos `normalizar` por disco y por mención: 1,3 millones de llamadas)."""
+    indice: dict[str, list[tuple]] = defaultdict(list)
+    for pos, d in enumerate(discos):
+        na, nt = normalizar(d["artista"]), normalizar(d["titulo"])
+        if len(na) >= 3 and len(nt) >= 3:
+            indice[na.split(" ")[0]].append((na, nt, d, pos))
+    return indice
+
+
+def emparejar_mencion(texto: str | None, indice: dict[str, list[tuple]]) -> dict | None:
+    """Disco cuyo artista y título normalizados aparecen enteros (como palabras) en el titular. Si encajan varios,
+    el de nombre más largo (el más específico) y, a igualdad, el primero de la lista."""
+    t = f" {normalizar(texto)} "
+    mejor = None
+    for palabra in set(t.split()):
+        for na, nt, d, pos in indice.get(palabra, ()):
+            if f" {na} " in t and f" {nt} " in t:
+                clave = (-(len(na) + len(nt)), pos)
+                if mejor is None or clave < mejor[0]:
+                    mejor = (clave, d)
+    return mejor[1] if mejor else None
+
+
 def _escribir(p, datos):
+    """Escritura atómica (R2): se escribe a un fichero temporal y se renombra; un corte no deja el JSON truncado."""
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    with open(p, "w", encoding="utf-8") as f:
-        json.dump(datos, f, ensure_ascii=False, indent=1, default=_iso)
+    guardar_json(p, datos, ensure_ascii=False, indent=1, default=_iso)
 
 
 if __name__ == "__main__":

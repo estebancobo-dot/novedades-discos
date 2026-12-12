@@ -50,6 +50,7 @@
   <div class="rapidos" id="rapidos" role="group" aria-label="Fechas" data-i18n-attr="aria-label=panel.fechas"></div>
   <div class="activos" id="activos" role="group" aria-label="Filtros activos" data-i18n-attr="aria-label=filtros.activos" hidden></div>
 </header>
+<script>/* N9.12: en pantallas anchas los destinos van en la fila de la cabecera desde el primer pintado (app.js lo mantiene al cambiar el ancho) */if(matchMedia("(min-width:900px)").matches)document.querySelector(".cab-fila .marca").after(document.getElementById("secciones"))</script>
 
 <main id="contenido" aria-live="polite">
   <p class="estado" id="estado" data-i18n="estado.cargando">Cargando discos…</p>
@@ -112,6 +113,10 @@
     <section>
       <h3><label for="fPais" data-i18n="panel.pais">País del artista</label></h3>
       <select id="fPais"></select>
+    </section>
+    <section>
+      <h3><label for="fMedio" data-i18n="panel.medio">Reseñado por</label></h3>
+      <select id="fMedio"></select>
     </section>
     <section>
       <h3 data-i18n="panel.subgeneros">Subgéneros</h3>

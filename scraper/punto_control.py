@@ -1,0 +1,84 @@
+"""Parada ordenada de una fase (N9.84/A3): una fase se lanza con  python -m scraper.punto_control <módulo> [args…]
+
+Hace lo mismo que `python -m <módulo>`, pero con un manejador de SIGTERM (la señal con la que `timeout` para la
+carga a los 320 min). Al recibirla:
+  1. llama a las funciones que la fase registró con `registrar(...)` para vaciar a disco sus cachés pequeñas
+     (MusicBrainz, etiquetas extra…), con un tope de tiempo (`persistencia.punto_control.vaciado_seg`);
+  2. sale con el código `persistencia.codigo_parcial` (75), que el orquestador entiende como «parada por tiempo, no es un fallo».
+Sin este manejador la fase moría sin vaciar nada (#96, 7-dic: 5,3 h de trabajo perdidas).
+
+Una fase que guarde cachés en memoria solo tiene que hacer, una vez:
+    from scraper.punto_control import registrar
+    registrar(lambda: guardar_json(ruta, cache))"""
+from __future__ import annotations
+
+import os
+import runpy
+import signal
+import sys
+import threading
+
+CODIGO_PARCIAL_DEFECTO = 75          # EX_TEMPFAIL; el valor real sale de data/config.yaml → persistencia.codigo_parcial
+_vaciadores: list = []
+
+
+def registrar(funcion) -> None:
+    """La fase dice qué hay que vaciar a disco si la paran a mitad."""
+    _vaciadores.append(funcion)
+
+
+def vaciar_todo(tope_seg: float) -> int:
+    """Ejecuta los vaciadores en un hilo con tope de tiempo (si la señal llegó con un candado cogido, no se cuelga).
+    Devuelve cuántos terminaron."""
+    hechos = []
+
+    def tarea():
+        for f in list(_vaciadores):
+            try:
+                f()
+                hechos.append(f)
+            except Exception as e:                      # noqa: BLE001  (parar bien importa más que un vaciado fallido)
+                print(f"(punto de control: un vaciado falló: {type(e).__name__}: {e})", flush=True)
+
+    hilo = threading.Thread(target=tarea, daemon=True)
+    hilo.start()
+    hilo.join(tope_seg)
+    return len(hechos)
+
+
+def _config_parada() -> tuple[int, float]:
+    try:
+        from .config import cargar_config
+        p = (cargar_config().get("persistencia") or {})
+        return int(p.get("codigo_parcial", CODIGO_PARCIAL_DEFECTO)), float((p.get("punto_control") or {}).get("vaciado_seg", 20))
+    except Exception:                                    # noqa: BLE001
+        return CODIGO_PARCIAL_DEFECTO, 20.0
+
+
+def instalar_manejador() -> None:
+    codigo, tope = _config_parada()
+
+    def al_recibir_term(signum, frame):
+        print(f"== SIGTERM: vacío las cachés de la fase y paro (código {codigo})", flush=True)
+        n = vaciar_todo(tope)
+        print(f"== {n} de {len(_vaciadores)} vaciados hechos", flush=True)
+        sys.stdout.flush()
+        os._exit(codigo)                                 # no espera a hilos ni a `finally`: ya se vació lo registrado
+
+    signal.signal(signal.SIGTERM, al_recibir_term)
+
+
+def ejecutar(modulo: str, args: list[str]) -> None:
+    instalar_manejador()
+    sys.argv = [modulo.replace(".", "/") + ".py", *args]
+    runpy.run_module(modulo, run_name="__main__", alter_sys=True)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print("uso: python -m scraper.punto_control <módulo> [args…]")
+        sys.exit(2)
+    # Con `python -m` este fichero es `__main__`; las fases hacen `from scraper.punto_control import registrar` y obtendrían OTRA copia
+    # de la lista de vaciadores. Se ejecuta siempre la copia importada con su nombre real.
+    from scraper import punto_control as _pc
+    _pc.ejecutar(sys.argv[1], sys.argv[2:])

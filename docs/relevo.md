@@ -14,4 +14,4 @@
 
 **No hacer**: lanzar cargas largas sin avisar; crear documentos nuevos (regla 12); dar una tarea por hecha sin Pruebas en verde y comprobación en la web publicada.
 
-**Siguiente**: `python -m scraper.tareas --siguiente`. Pendiente de respuesta del usuario: documento de esfuerzo de los frentes 1 y 2 (dentro de `web.md`, no un fichero nuevo).
+**Siguiente**: `python -m scraper.tareas --siguiente`. Seis agentes dejaron (13-dic) el análisis de datos (arquitectura.md §N9.81-A..D) y del artista (web.md); sus tareas están agrupadas en N9.84–N9.90. Nada de código de datos se toca sin aprobación del usuario (N9.90 recoge las decisiones).

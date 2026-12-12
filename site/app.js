@@ -14,7 +14,7 @@ const SIN_SUB = "_sin";
 
 let DATOS = null, ALIAS_SUB = {}, SUB = {}, HOY = "", POR_ID = {}, FAMA_CORTES = [];
 const estado = { familia: "todas", subs: new Set(), desde: "", hasta: "", sello: "", q: "",
-  orden: "fecha", destacados: false, milista: false, tandas: 1, anio: "", notaMin: 0, conResenas: false, misArtistas: false, artista: "", unoPorArtista: false, pais: "" };
+  orden: "fecha", destacados: false, milista: false, tandas: 1, anio: "", notaMin: 0, conResenas: false, misArtistas: false, artista: "", unoPorArtista: false, pais: "", medio: "" };
 
 // ------------------------------------------------------------ almacenamiento local (sin cuentas)
 const local = {
@@ -101,6 +101,7 @@ function pintarSecciones() {
 }
 
 // E4 / D2: nombre del país en el idioma de la web (código ISO de MusicBrainz)
+const idxMedio = id => (DATOS.medios || []).findIndex(m => m.id === id);
 function nombrePais(c) {
   const k = "pais." + c; if (TEXTOS[k]) return TEXTOS[k];            // códigos que no son un país (XW = mundial, XE = Europa)
   try { return new Intl.DisplayNames([LANG], { type: "region" }).of(c) || c; } catch (e) { return c; }
@@ -113,6 +114,15 @@ function pintarPaises() {
   $("#fPais").closest("section").hidden = !paises.length && !estado.pais;        // sin datos de país, sin filtro
   $("#fPais").innerHTML = `<option value="">${t("panel.pais_todos")}</option>` + paises.map(([c, n]) =>
     `<option value="${c}"${c === estado.pais ? " selected" : ""}>${esc(n)} (${FMT.num.format(cuenta[c])})</option>`).join("");
+}
+// N9.62: filtro «Reseñado por» (los medios con más reseñas; la lista viene en DATOS.medios y cada disco lleva los números de los suyos)
+function pintarMedios() {
+  const cuenta = {};
+  for (const d of DATOS.discos) if (d.medios && pasa(d, "medio")) for (const i of d.medios) cuenta[i] = (cuenta[i] || 0) + 1;
+  const ms = (DATOS.medios || []).map((m, i) => [m, i]);
+  $("#fMedio").closest("section").hidden = !ms.length;
+  $("#fMedio").innerHTML = `<option value="">${t("panel.medio_todos")}</option>` + ms.map(([m, i]) =>
+    `<option value="${m.id}"${m.id === estado.medio ? " selected" : ""}>${esc(m.n)} (${FMT.num.format(cuenta[i] || 0)})</option>`).join("");
 }
 // C6: cada disco guardado tiene sus estados: escuchar luego, escuchado, favorito (como New Music Tracker)
 const ESTADOS = ["luego", "fav", "escuchado"];
@@ -304,6 +314,7 @@ function leerURL() {
   estado.misArtistas = p.get("mis") === "1";
   estado.artista = p.get("artista") || "";
   estado.pais = p.get("pais") || "";
+  estado.medio = p.get("medio") || "";
   if (estado.artista) estado.desde = p.get("desde") || "";       // la página del artista no tiene fechas
   estado.anio = p.get("anio") || "";
   estado.periodo = ["mes", "semana"].includes(p.get("periodo")) ? p.get("periodo") : "anio";
@@ -328,6 +339,7 @@ function urlEstado() {
   if (estado.misArtistas) p.set("mis", "1");
   if (estado.artista) p.set("artista", estado.artista);
   if (estado.pais) p.set("pais", estado.pais);
+  if (estado.medio) p.set("medio", estado.medio);
   if (estado.orden === "mejor" && estado.anio) p.set("anio", estado.anio);
   if (estado.orden === "mejor" && estado.periodo !== "anio") p.set("periodo", estado.periodo);
   if (estado.orden === "mejor" && estado.periodo === "mes" && estado.mesRanking) p.set("mes", estado.mesRanking);
@@ -354,6 +366,7 @@ function pasaSinFechas(d, ignorar = "", conFechas = false) {
   if (estado.conResenas && !d.n_resenas) return false;
   if (estado.misArtistas && !misArtistas().has(norm(d.artista))) return false;        // E5
   if (estado.pais && ignorar !== "pais" && d.pais !== estado.pais) return false;        // E4
+  if (estado.medio && ignorar !== "medio" && !(d.medios || []).includes(idxMedio(estado.medio))) return false;        // N9.62
   if (estado.familia !== "todas" && !d.familias.includes(estado.familia)) return false;
   if (ignorar !== "subs" && estado.subs.size) {
     const ok = d.subgeneros.some(s => estado.subs.has(s)) || (estado.subs.has(SIN_SUB) && !d.subgeneros.length);
@@ -1277,7 +1290,7 @@ function pintarPanel() {
   document.querySelectorAll("#notaMin button").forEach(b => b.setAttribute("aria-pressed", (+b.dataset.nmin || 0) === estado.notaMin));
   $("#conResenas").checked = estado.conResenas;
   $("#misArtistas").checked = estado.misArtistas;
-  pintarPaises();
+  pintarPaises(); pintarMedios();
   const nRes = DATOS.discos.filter(d => pasa(d)).length;
   $("#aplicar").innerHTML = esc(t("panel.ver", { n: nRes })).replace(FMT.num.format(nRes), m => `<span id="numResultados">${m}</span>`);
   // suscripciones: la familia elegida (o todo) y, si hay un solo subgénero, el suyo
@@ -1294,13 +1307,13 @@ function pintarPanel() {
 // ¿Hay algo que acote lo que se ve (búsqueda, familia, subgénero, sello, nota, país…)? Entonces se enseña una lista plana
 function hayBusqueda() {
   return !!(estado.q || estado.familia !== "todas" || estado.subs.size || estado.sello || estado.notaMin || estado.conResenas
-    || estado.misArtistas || estado.pais || estado.destacados
+    || estado.misArtistas || estado.pais || estado.medio || estado.destacados
     || estado.hasta || estado.desde !== restarMeses(HOY, 5));      // X23: también un rango de fechas («Este año», «Todas las fechas»)
 }
 
 function contarFiltros() {
   const n = estado.subs.size + (estado.sello ? 1 : 0) + (estado.hasta ? 1 : 0) + (estado.desde !== restarMeses(HOY, 5) ? 1 : 0)
-    + (estado.notaMin ? 1 : 0) + (estado.conResenas ? 1 : 0) + (estado.misArtistas ? 1 : 0) + (estado.pais ? 1 : 0);
+    + (estado.notaMin ? 1 : 0) + (estado.conResenas ? 1 : 0) + (estado.misArtistas ? 1 : 0) + (estado.pais ? 1 : 0) + (estado.medio ? 1 : 0);
   const el = $("#numFiltros"); el.hidden = !n; el.textContent = n;
   const nl = Object.keys(MI_LISTA).length; $("#numLista").textContent = nl || ""; $("#numLista").hidden = !nl;
   $("#btnDest").setAttribute("aria-pressed", estado.destacados);
@@ -1323,6 +1336,7 @@ function pintarActivos() {
   if (estado.conResenas) etiqueta("conResenas", t("panel.con_resenas"));
   if (estado.misArtistas) etiqueta("misArtistas", t("panel.mis_artistas"));
   if (estado.pais) etiqueta("pais", nombrePais(estado.pais));
+  if (estado.medio) etiqueta("medio", t("filtros.medio", { n: (DATOS.medios || []).find(m => m.id === estado.medio)?.n || estado.medio }));
   if (estado.destacados) etiqueta("destacados", t("cab.destacados"));
   const rapido = rangosRapidos().find(([, d, h]) => estado.desde === d && estado.hasta === h);
   if (!rapido) etiqueta("fechas", `${estado.desde ? fechaLarga(estado.desde) : "…"} – ${estado.hasta ? fechaLarga(estado.hasta) : "…"}`);
@@ -1581,9 +1595,11 @@ function htmlRelacionados(d) {
 `;
 }
 
+let FOCO_ORIGEN = false;
 async function abrirFicha(id) {
   if (!POR_ID[id]) await cargarCompleto();
   const d = POR_ID[id]; if (!d) return;
+  if (!$("#ficha").open) FOCO_ORIGEN = !!document.activeElement?.closest?.("[data-id]");          // N9.22: si la ficha se abrió desde una tarjeta o fila, al cerrarla el foco vuelve a ella
   FICHA_ABIERTA = id;
   await (d._detalle || cargarDetalle(d));          // N3.2: la ficha sale con su detalle; el índice del año (0,5 MB) solo completa «Parecidos» y «Más del artista»
   const subs = d.subgeneros.map(s => `<button class="chip" data-filtro-sub="${esc(s)}" title="${esc(t("ficha.ver_sub", { nombre: nombreSub(s) }))}">${esc(nombreSub(s))}</button>`).join(" ");
@@ -1739,6 +1755,10 @@ async function abrirFicha(id) {
       const c = [...document.querySelectorAll("#contenido [data-id]")].find(x => x.dataset.id === vistoId);
       if (c) c.scrollIntoView({ block: "center" }); };
     alUltimo(); for (const ms of [60, 250]) setTimeout(alUltimo, ms);
+    if (FOCO_ORIGEN) { FOCO_ORIGEN = false;          // N9.22: el foco vuelve a la tarjeta o fila que abrió la ficha (el listado se repinta al cerrar, el navegador no sabe a cuál)
+      const enfocar = () => { if ($("#ficha").open) return; const c = [...document.querySelectorAll("#contenido [data-id]")].find(x => x.dataset.id === vistoId);
+        if (c && (!document.activeElement || document.activeElement === document.body)) c.focus({ preventScroll: true }); };
+      enfocar(); for (const ms of [0, 60, 250]) setTimeout(enfocar, ms); }
   };
   dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
   if (!dlg.open) dlg.showModal();
@@ -1846,7 +1866,7 @@ function eventos() {
   $("#fHasta").onchange = e => { estado.hasta = e.target.value; actualizar(); };
   $("#fSello").onchange = e => { estado.sello = e.target.value.trim(); actualizar(); };
   $("#limpiar").onclick = () => { estado.subs.clear(); estado.sello = ""; estado.hasta = ""; estado.desde = restarMeses(HOY, 5);
-    estado.notaMin = 0; estado.conResenas = false; estado.misArtistas = false; estado.pais = "";
+    estado.notaMin = 0; estado.conResenas = false; estado.misArtistas = false; estado.pais = ""; estado.medio = "";
     estado.orden = "fecha"; estado.destacados = false; estado.tandas = 1;
     // «Limpiar» deja la página como al entrar: también la búsqueda, el género de arriba y el artista (antes seguían puestos)
     estado.q = ""; $("#q").value = ""; estado.familia = "todas"; estado.artista = ""; actualizar(); };
@@ -1856,6 +1876,7 @@ function eventos() {
   $("#conResenas").onchange = e => { estado.conResenas = e.target.checked; estado.tandas = 1; actualizar(); };
   $("#misArtistas").onchange = e => { estado.misArtistas = e.target.checked; estado.tandas = 1; actualizar(); };
   $("#fPais").onchange = e => { estado.pais = e.target.value; estado.tandas = 1; actualizar(); };
+  $("#fMedio").onchange = e => { estado.medio = e.target.value; estado.tandas = 1; actualizar(); };
   // U2: quitar un filtro activo desde su etiqueta
   $("#activos").onclick = e => {
     const m = e.target.closest("button[data-miga]");
@@ -1865,11 +1886,11 @@ function eventos() {
     if (tipo === "sub") estado.subs.delete(valor);
     else if (tipo === "fechas") { estado.desde = restarMeses(HOY, 5); estado.hasta = ""; }
     else if (tipo === "todo") Object.assign(estado, { familia: "todas", subs: new Set(), sello: "", q: "", destacados: false,
-      notaMin: 0, conResenas: false, misArtistas: false, pais: "", desde: restarMeses(HOY, 5), hasta: "" });
+      notaMin: 0, conResenas: false, misArtistas: false, pais: "", medio: "", desde: restarMeses(HOY, 5), hasta: "" });
     else if (tipo === "q") { estado.q = ""; $("#q").value = ""; }
     else if (tipo === "artista") { estado.artista = ""; estado.desde = restarMeses(HOY, 5); }
     else if (tipo === "familia") estado.familia = "todas";
-    else estado[tipo] = tipo === "notaMin" ? 0 : tipo === "sello" || tipo === "pais" ? "" : false;
+    else estado[tipo] = tipo === "notaMin" ? 0 : tipo === "sello" || tipo === "pais" || tipo === "medio" ? "" : false;
     estado.tandas = 1; actualizar();
   };
   $("#orden").onchange = e => { estado.orden = e.target.value; estado.tandas = 1; actualizar(); };
@@ -1883,6 +1904,21 @@ function eventos() {
   $("#contenido").addEventListener("click", e => {       // N9.4: salida del estado vacío
     const b = e.target.closest("[data-vacio-salida]"); if (!b) return;
     if (b.dataset.vacioSalida === "novedades") irSeccion("novedades"); else $("#limpiar").click();
+  });
+  // N9.12: en escritorio (≥ 900 px) los 4 destinos van en la misma fila que la marca y el buscador (una sola barra); en móvil siguen abajo
+  const mq900 = matchMedia("(min-width: 900px)"), navSec = $("#secciones");
+  const colocarSecciones = () => { if (mq900.matches) { if (navSec.parentNode !== $(".cab-fila")) $(".marca").after(navSec); }
+    else if (navSec.parentNode !== document.body) document.body.prepend(navSec); };
+  colocarSecciones(); mq900.addEventListener("change", colocarSecciones);
+  // N9.22 (APG): las pestañas responden a las flechas (y Inicio/Fin); el foco se queda en la pestaña activada aunque se repinte
+  document.addEventListener("keydown", e => {
+    const tab = e.target.closest?.('[role="tab"]'); if (!tab || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const lista = tab.closest('[role="tablist"]'); if (!lista) return;
+    const tabs = [...lista.querySelectorAll('[role="tab"]')].filter(x => x.offsetParent); const i = tabs.indexOf(tab);
+    const j = e.key === "ArrowRight" ? (i + 1) % tabs.length : e.key === "ArrowLeft" ? (i - 1 + tabs.length) % tabs.length : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : -1;
+    if (j < 0) return; e.preventDefault(); const sel = lista.id ? "#" + lista.id : null, destino = tabs[j]; destino.focus(); destino.click();
+    setTimeout(() => { const l2 = (sel && document.querySelector(sel)) || document.querySelector('[role="tablist"]:has([aria-selected="true"]:focus)') || lista;
+      const t2 = [...l2.querySelectorAll('[role="tab"]')].filter(x => x.offsetParent)[j]; if (t2 && document.activeElement !== t2) t2.focus(); }, 0);
   });
   $("#secciones").onclick = e => { const b = e.target.closest("[data-destino]"); if (b) irSeccion(b.dataset.destino); };
   $("#volver").onclick = () => { if (PASOS > 0) history.back(); else irSeccion("novedades"); };

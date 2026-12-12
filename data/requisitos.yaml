@@ -26,6 +26,7 @@ fases:
   W15: [X88, X89, X90, X91, X92, X93, X94, X95]      # listado principal completo (N9.47, N9.50–N9.61, docs/web.md)
   W17: [X100, X101, X102, X103, X104]      # rendimiento de carga (N9.73, N9.75, docs/web.md)
   W16: [X96, X97, X98, X99]      # ficha del álbum completa (N9.63–N9.69, docs/web.md)
+  W18: [X120, X121, X122]      # cabecera en una fila, teclado y filtro «Reseñado por» (N9.12, N9.22, N9.62, docs/web.md)
 requisitos:
 - id: R1
   texto: Web de novedades de country/americana/folk y hard rock/AOR
@@ -1115,6 +1116,24 @@ requisitos:
   capa: datos
   comprobaciones:
   - taxonomia_util
+- id: P12
+  texto: 'Los ficheros de datos no se acercan al límite de GitHub: aviso al 70 % de 50 MiB y fallo al 95 % (candidatos.json estaba al 99,85 %)'
+  origen: data/tareas.yaml (N9.84, A12), docs/arquitectura.md (N9.81-A hallazgo 7)
+  capa: procesos
+  comprobaciones:
+  - tamano_ficheros
+- id: P13
+  texto: 'Las cachés de páginas y lecturas no están en git (127.000 ficheros): viajan en la caché de Actions como un solo fichero comprimido'
+  origen: data/tareas.yaml (N9.84, A1), docs/arquitectura.md (N9.81-A hallazgos 1 y 2)
+  capa: procesos
+  comprobaciones:
+  - cache_fuera_de_git
+- id: P14
+  texto: 'El estado de la carga es verdadero: una parada por tiempo queda como «parcial» (código 75, aviso visible) y una ejecución a medias se ve en la validación'
+  origen: data/tareas.yaml (N9.84, A4), docs/arquitectura.md (N9.81-A criterios 1 y 2)
+  capa: procesos
+  comprobaciones:
+  - ejecucion_sin_parar
 - id: P8
   texto: 'Los discos de cada semana entran solos y a tiempo (la última recogida tiene ≤ 8 días)'
   origen: data/peticiones.yaml (Q067, Q014)
@@ -1721,3 +1740,21 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X104
+- id: X120
+  texto: 'En escritorio (1280 px) los 4 destinos están en la misma fila que la marca y el buscador (fila de 80 px como mucho, sin segunda barra); en el móvil la barra de destinos sigue fija abajo'
+  origen: data/tareas.yaml (N9.12), docs/web.md
+  capa: web
+  comprobaciones:
+  - web:X120
+- id: X121
+  texto: 'Teclado (APG): Escape cierra la ficha y la leyenda y el foco vuelve al elemento que las abrió; las pestañas de familia cambian con las flechas y el foco se queda en la activa'
+  origen: data/tareas.yaml (N9.22), docs/web.md
+  capa: web
+  comprobaciones:
+  - web:X121
+- id: X122
+  texto: 'Filtro «Reseñado por» en Filtros: el índice lleva el medio de cada reseña (solo medios con muchos discos, sube menos de 60 KB comprimido), el filtro deja solo discos reseñados por ese medio y se guarda en la dirección'
+  origen: data/tareas.yaml (N9.62), docs/web.md
+  capa: web
+  comprobaciones:
+  - web:X122
