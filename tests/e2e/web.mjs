@@ -1525,7 +1525,7 @@ async function estable(p, medir) {
   await p.evaluate(i => abrirFicha(i), id); await p.waitForSelector('#ficha .f-titulo', { timeout: 15000 });
   const f = await p.evaluate(i => { const d = POR_ID[i], q = s => document.querySelector('#ficha ' + s);
     return { portada: !!q('.f-portada img'), artista: q('#fichaArtista')?.textContent === d.artista, titulo: q('.f-titulo')?.textContent === d.titulo,
-      fecha: (q('.f-meta')?.textContent || '').length > 8, sello: q('#fichaSello')?.textContent === d.sello,
+      fecha: (q('.f-datos')?.textContent || '').length > 8, sello: q('#fichaSello')?.textContent === d.sello,
       subs: document.querySelectorAll('#ficha .f-cuerpo .chips .chip').length === d.subgeneros.length,
       nota: !!q('.nota-grande'), resenas: document.querySelectorAll('#ficha .f-cuerpo .f-seccion').length >= 1 && !!q('.f-cuerpo li, .f-cuerpo .resena'),
       enlaces: document.querySelectorAll('#ficha .enlaces a').length > 0 }; }, id);
@@ -2193,6 +2193,21 @@ for (const esquema of ['light', 'dark']) {
     return { ids, et, desde: et.some(e => /primer disco|first known/i.test(e)) || !document.querySelector('.a-resumen dt:last-child') };
   });
   comprobar(new Set(r.ids).size === r.ids.length && new Set(r.et).size === r.et.length, `N9.11: estadísticas del artista sin repetir disco (${r.ids.length} enlaces) ni etiqueta (${r.et.join(' | ')})`, 'X67');
+  await ctx.close();
+}
+// X68 (N9.25): bloque de datos etiqueta→valor en la ficha
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p, '');
+  const id = await p.evaluate(() => (DATOS.discos.find(d => d.sello && d.portada && d.n_resenas >= 1) || DATOS.discos[0]).id);
+  await p.evaluate(i => abrirFicha(i), id); await p.waitForSelector('#ficha .f-datos', { timeout: 15000 }); await p.waitForTimeout(600);
+  const r = await p.evaluate(() => { const f = document.querySelector('#ficha'), dl = f.querySelector('.f-datos');
+    const et = [...dl.querySelectorAll('dt')].filter(x => x.offsetParent).map(x => x.textContent.trim());
+    const g = f.querySelector('#fGuardar')?.getBoundingClientRect();
+    return { et, ancho: Math.round(dl.getBoundingClientRect().width), desborda: document.documentElement.scrollWidth - innerWidth, dlDesborda: dl.scrollWidth - dl.clientWidth,
+      guardarY: g ? Math.round(g.bottom) : null, alto: innerHeight, sinMetaVieja: !f.querySelector('.f-meta'), sello: !!dl.querySelector('#fichaSello') }; });
+  comprobar(r.et.length >= 3 && r.et.some(e => /tipo|type/i.test(e)) && r.et.some(e => /fecha|released/i.test(e)) && r.desborda <= 0 && r.dlDesborda <= 0 && r.guardarY !== null && r.guardarY <= r.alto && r.sinMetaVieja,
+    `N9.25: ficha con datos etiqueta→valor (${r.et.join(', ')}), sin desborde (${r.desborda}) y «Guardar» visible en la 1.ª pantalla (borde inferior a ${r.guardarY} de ${r.alto})`, 'X68');
   await ctx.close();
 }
 await navegador.close();
