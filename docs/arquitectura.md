@@ -2594,15 +2594,575 @@ Esfuerzo en pasos (un paso = un cambio con pruebas). Identificadores `F1-nn` pro
 
 <!-- fin F.1 -->
 
-### F.2 Fuentes 27–52 del listado
+### F.2 Fuentes 28–54 del listado
 
-(pendiente)
+Tramo: las posiciones 28 a 54 de la lista `fuentes:` de `data/fuentes.yaml` (27 fuentes, en el orden del fichero): 3 calendarios y 2 listas de críticas leídas como texto, 15 canales RSS de revistas, 3 radares por API, 3 tiendas de sellos, 1 RSS de sello y 1 fuente apagada. Medido el 12-dic-2026. Los datos de «cuántos discos acaban en la web» no cuentan cuántos discos hay que **lo merecen**, solo cuántos pasaron los filtros (`data/discos.json`: 13.013 discos).
+
+**Cómo se ha medido (las cifras de abajo dicen cuál usan).**
+- **M-cache**: `data/cache/lecturas/<id>.json` (lo último que guardó la carga; fechas de lectura 6, 7 y 8-dic). Es acumulado: conserva lo leído dentro de la ventana 2025-01-01 → 2027-06-08.
+- **M-estado**: `data/estado_fuentes.json` (8-dic). Su «items» es lo que dio la **última lectura**, que casi siempre es incremental (solo los últimos 21 días, `dias_relectura_incremental`), por eso es mucho menor que M-cache.
+- **M-discos**: cruce por `fuentes[].id` en `data/discos.json`, `data/candidatos.json` (17.908) y `data/descartados.json` (10.242, con motivo). «Único» = disco cuya única fuente es esa.
+- **M-vivo**: el 12-dic ejecuté el lector real (`scraper/lectores.py`) sobre la primera página de cada fuente (con un navegador simulado, ≥ 3 s entre peticiones a cada web; en Bandcamp, 5 s). Para las que usan `{{ART}}`/`{{T}}`/`{{VERBO}}` cargué antes las macros (sin ellas el resultado salía falso; lo detecté y repetí).
+- **M-robots**: `GET /robots.txt` de cada web el 12-dic, analizado con `urllib.robotparser` y el user-agent de `data/config.yaml`. **Términos de uso: no leídos en ninguna fuente de este tramo** (solo robots.txt); se anota en la tarea F2-21.
+
+**Comunes a todas las fuentes de este tramo (no se repite en cada ficha).**
+- Lectura: `scraper/http.py` `Navegador.get()`: una petición cada 2 s por web (`peticiones.intervalo_por_defecto`), 1,1 s MusicBrainz, 1,0 s `api.listenbrainz.org`, 0,25 s `api.deezer.com`, 4 s todo `bandcamp.com` (incluye `daily.bandcamp.com`). Caché en disco de 20 h (`cache_horas`). Reintentos: 2 de red, 2 tras 429, 5 tras 503 de MusicBrainz. Captcha o bloqueo (`es_bloqueo`) → el host se marca bloqueado y se deja. **No hay `ETag`, `If-None-Match` ni `If-Modified-Since`** (comprobado en `http.py`: solo guarda `url/estado/fecha/texto`) y **no se lee `Crawl-delay`** de robots.txt (`grep crawl` en `scraper/` no da nada).
+- Cadencia de lectura: `semanal.yml` corre los sábados 05:23 UTC y cada día 04:47 UTC solo para reanudar lo que quedó a medias. Es decir, **cada fuente se lee una vez por semana**; con ventana incremental de 21 días, cada entrada de un RSS se relee unas 3 veces antes de salir de la ventana.
+- Lector RSS `leer_rss` (`lectores.py` líneas 294-368): pide la URL y luego `?paged=N` hasta `paginacion.hasta`; en cada `<item>/<entry>` aplica `filtro` y `excluir` sobre el título, `categorias_requeridas` (no lo usa ninguna de estas), y la lista `patrones` (regex sobre el título, macros `{{ART}} {{T}} {{VERBO}}`); el primer patrón que acierta crea el `Item`. Para en cuanto una página entera es anterior a `desde` (`_todo_antiguo`). Lector de texto `leer_texto` (241-287): `html_a_texto` + regex multilínea (`patrones`) y `cabecera_fecha`.
+- Después de leer, `data/candidatos.json` → clasificación → `discos.json`. Motivo de descarte dominante en casi todas las revistas generalistas: «clasificación: fuente mixta y ningún subgénero» (el disco existe pero no cae en la taxonomía cerrada); es el filtro de género, no un fallo del lector.
+
+#### Calendarios y críticas leídas como texto
+
+**28. `pitchfork_proximos` — Pitchfork, guía de próximos discos** (`https://pitchfork.com/news/new-album-releases/`).
+- Publica: un artículo único que se actualiza a mano con los discos de las próximas semanas, agrupados por día. Cadencia de edición: sin medir.
+- Lectura: `leer_texto`, `lector: texto`, marcas `em,i → «»` y `h2,h3,h4 → ##`; `cabecera_fecha` = `^##\s*(MES d[, aaaa])$`; patrón `^(artista):\s*«(titulo)»\s*(?:\[(sello)\])?`. `fecha_es: lanzamiento`.
+- Robots (M-robots): `User-agent: *` con `Disallow: /*?` (consultas con `?` prohibidas; nuestra URL no lleva `?`), permite `*rss?`; publica 8 sitemaps y `https://pitchfork.com/feed/rss`. Sin crawl-delay.
+- Items: M-cache 48 (M-vivo 43 hoy; 41 en M-estado), 1 petición por carga. 100 % con sello (48/48). M-discos: 45 candidatos, **33 discos, 2 únicos, 14 descartados** (12 por «fuente mixta y ningún subgénero»).
+- Solapes: `radar_listenbrainz` 25, `radar_musicbrainz` 24, `wikipedia` 23 de los 33.
+- Fragilidad: depende de que el título siga como `<h2>Fecha` y la línea como `Artista: <i>Título</i> [Sello]`; si Pitchfork cambia a otra maqueta o mete un `?` en la URL, 0 items y estado «vacia» (se vería). Hay un único patrón, sin alternativa. Sin medir con qué frecuencia cambia su formato.
+- Relectura/publicación: 1 lectura/semana de una página que se edita; coste ínfimo. Qué se pierde: nada conocido; M-vivo incluye entradas que no son álbumes («PB Band Live 25 at Power Station», «Steloken/Circulation» como álbum de dos artistas) que la clasificación filtra después.
+- Mejoras: ninguna de transporte (1 petición). Ver F2-22 (contador de aciertos).
+
+**29. `lineofbestfit` — The Line of Best Fit, calendario de lanzamientos** (`/album-release-schedule`).
+- Publica: calendario por días, ~70 discos (futuros hasta abril de 2027). Cadencia: sin medir.
+- Lectura: `leer_texto`; `cabecera_fecha` = `^##\s*d MES aaaa`; patrón `^(artista) – «(titulo)» (?:EP)?$`. 1 petición.
+- Robots: `User-agent: *` solo prohíbe `/cpresources/ /vendor/ /.env /cache/`; sitemap `sitemaps-2-sitemap.xml`. Sin crawl-delay. Su RSS `/feed` existe pero solo trae noticias (10 `<item>`, M-vivo), no el calendario.
+- Items: M-cache 71 (M-vivo 80; M-estado 71). Sello 0/71. M-discos: 62 candidatos, **39 discos, 2 únicos, 32 descartados** (21 mixta sin subgénero, 5 «EP (según la fuente)», 2 «SINGLE según Deezer»).
+- Solapes: `radar_musicbrainz` 32, `wikipedia` 26, `radar_listenbrainz` 25.
+- Fragilidad: el patrón exige exactamente « – « » »; M-vivo muestra «Robbie Bennett [The War on Drugs]» como artista (el corchete es el grupo de procedencia y ensucia el nombre → peor emparejado con MusicBrainz). Cambios de maqueta del `<h2>` rompen todo.
+- Qué se pierde: los EP (se marcan con `EP` y se descartan, correcto) y el nombre limpio de artista.
+- Mejoras: F2-23 (limpiar `[...]` del artista).
+
+**30. `anydecentmusic` — Any Decent Music, agregador de crítica** (`http://www.anydecentmusic.com/`, `/chart/JustOut.aspx`, `/chart/Unlisted.aspx`; solo `http`, por `https` no responde: curl devuelve código 000).
+- Publica: tabla de notas de críticos por disco (`(8/10 - musicOMH)`). Cadencia: sin medir.
+- Lectura: `leer_texto` con `texto.enlaces: true`; patrón `^⟦url …/review/\d+/…⟧artista⟦…⟧titulo\n…extra`; `resenas_en_texto` extrae `(nota/10 - medio)` → `resenas_extra`. 3 páginas.
+- Robots: solo prohíbe `/aspnet_client/ /bin/ /config/ /data/ /umbraco*/ /usercontrols/ /xslt/`. Sin crawl-delay.
+- Items: M-cache 48 items de **16 reseñas distintas** (cada una sale 3 veces: una por página; 32 duplicados), M-vivo 16 en la portada. **Fecha: 0/48** (la página no la trae en la lista). M-discos: 15 candidatos, **15 discos, 0 únicos** (todos los que tiene están en otras fuentes: `pauseandplay` 14, `wikipedia` 14, `yearendlists` 13), 1 descartado por «sin fecha conocida».
+- Fragilidad: depende del orden de enlaces `⟦…⟧` dentro de cada bloque (`html_a_texto` con `enlaces`); ASP.NET antiguo, estable pero un cambio de maqueta deja 0. 
+- Qué se pierde: la fecha (el disco tarda en tenerla hasta que otra fuente la da); notas de varios medios ya están (`resenas_extra`).
+- Relectura/publicación: 3 páginas por semana, con 16 discos distintos: demasiado ruido. Mejoras: F2-14 (fecha), F2-15 (duplicados por URL).
+
+**31. `bandcampdaily` — Bandcamp Daily, Essential Releases** (`https://daily.bandcamp.com/essential-releases`).
+- Publica: una edición «Essential Releases» por semana (día sin verificar) con ≈ 6 discos con texto de crítico (179 items / 30 ediciones, calculado). Cadencia medida (M-cache): 10-25 items por mes.
+- Lectura: `leer_texto` sobre el índice (patrón de URL de edición) + `detalle` (`_seguir_detalles`, **máx. 30 ediciones**, 1 petición cada una; patrón `^artista\n⟦url…/album/…⟧titulo`). Fecha = publicación de la edición.
+- Robots: `User-agent: *` prohíbe `/tools /checkout /api/ /search`…; no prohíbe `/essential-releases`. Sitemap `https://daily.bandcamp.com/sitemap.xml`. Bandcamp: ≤ 1 petición/4 s ya aplicado (host `bandcamp.com`).
+- Items: M-cache 179 (M-estado 179), 1 página de índice + hasta 30 de detalle = 31 peticiones × 4 s ≈ 2 min. Fechas entre 2026-03-13 y 2026-11-20. M-discos: 132 candidatos, **91 discos (91 con reseña), 5 únicos, 88 descartados** (39 mixta sin subgénero, 9 «EP según MusicBrainz», 5 «otro género»).
+- Solapes: `radar_musicbrainz` 72, `radar_deezer` 68, `yearendlists` 32.
+- Fragilidad: M-vivo con el lector sin `detalle` da 0 (el patrón del índice solo extrae URLs): depende de que el detalle de cada edición conserve `artista\n⟦enlace de álbum⟧título`. Un cambio en la maqueta de la edición deja 0 items y estado «vacia».
+- Qué se pierde: **la ventana empieza el 2025-01-01 pero los items empiezan el 2026-03-13** (el tope `max: 30` ediciones solo llega a marzo de 2026): ≈ 14 meses de ediciones pasadas no leídas (extrapolado de 16-25 items/mes: ~250-300 items; sin medir cuántos serían de nuestros géneros). 
+- Mejoras: F2-24 (usar el sitemap para llegar al inicio de la ventana).
+
+**32. `stereogum_aotw` — Stereogum, Album of the Week** (RSS de la categoría, `https://www.stereogum.com/category/reviews/album-of-the-week/feed/`).
+- Publica: 1 disco por semana (M-cache: 4-5 por mes). Cadencia coherente con la carga semanal.
+- Lectura: `leer_rss`; `filtro` `^Album Of The Week`, patrón `^Album Of The Week:\s*(?P<mencion>.+)$` → solo **mención** («Roc Marciano Mount Marci II»: artista y título sin separador), que se resuelve después buscando en MusicBrainz.
+- Robots: `www.stereogum.com/robots.txt` responde 301 a `stereogum.com`; el robots final es `User-agent: *` / `Disallow:` vacío (todo permitido). `https://www.stereogum.com/feed/` (la raíz) responde 308 al dominio sin www; si el feed de categoría que usamos también redirige: sin medir (`requests` lo sigue sin avisar).
+- Items: M-cache 40 (40/40 menciones; fechas 2026-03-03 → 2026-12-01), M-estado 40. M-discos: 32 candidatos, **32 discos, 0 únicos, 0 descartados**; los 8 restantes no llegan a candidato (causa sin medir).
+- Solapes: `radar_deezer` 25, `yearendlists` 24, `wikipedia` 21.
+- Fragilidad: depende de que el título siga empezando por «Album Of The Week:»; no hay separador artista/título (el emparejado lo adivina). 
+- Mejoras: F2-19 (URL canónica, si se confirma la redirección; investigar por qué 8 de 40 no llegan a candidato).
+
+#### Revistas (RSS y HTML)
+
+**33. `bluesblast` — Blues Blast Magazine** (`/feed/`, `?paged=2..40`).
+- Publica: ~20 reseñas por mes (M-cache: 21, 23, 19, 22, 22, 8 de junio a noviembre; diciembre 4 en 12 días), con título fijo «Artista – Título | Album Review».
+- Lectura: `leer_rss`; `filtro` `\|\s*Album Review`; patrón `^(artista) [–-] (titulo)\s*\|\s*Album Review$`; `portada_rss: cuadrada`; `familia_sin_subgenero: blues`.
+- Robots: solo `Disallow: /wp-admin/` (+ uploads wpforms). Sin crawl-delay. API de WordPress abierta: `/wp-json/wp/v2/posts` responde 200 con JSON (M-vivo).
+- Items: M-cache 294, **40 páginas** (el tope), de **2025-08-30** a 2026-12-05; M-estado 15 (2 páginas, incremental). M-discos: 293 candidatos, **284 discos (284 reseñas), 145 únicos**, 14 descartados (3 «EP según Deezer», 2 «no es nuevo», 2 «recopilatorio»).
+- Solapes: `americanahighways` 83, `radar_deezer` 67, `bluesrockreview` 42.
+- Fragilidad: patrón rígido (si el título deja de acabar en «| Album Review» se pierde todo, y el `filtro` lo esconde sin dejar rastro: ni cuenta como «sin_patron»). M-vivo: 8 items de 10 entradas.
+- **Qué se pierde**: la ventana empieza el 2025-01-01 y el primer item es del 2025-08-30: `hasta: 40` corta ≈ 8 meses (comprobado: `?paged=41` responde 200 con entradas del 19-25-ago-2025, es decir sigue habiendo). Extrapolado a ~20 reseñas/mes: ~160 reseñas de blues sin leer (sin medir exactamente). Es la fuente con más únicos relativos (145 de 284).
+- Mejoras: F2-02 (subir tope y parar por fecha), F2-03 (REST con `after=` y `per_page=100`: 40 peticiones → ~4).
+
+**34. `bluesrockreview` — Blues Rock Review** (`/feed`, `?paged=2..400`).
+- Publica: ~8-13 reseñas por mes (M-cache 7, 10, 8, 8, 10, 13; diciembre 0).
+- Lectura: `leer_rss`; patrones `^(artista):\s*(titulo)\s+Review$`, `^(mencion)\s+Review$`, y uno de noticias `{{ART}} {{VERBO}} … album`.
+- Robots: `User-agent: *` prohíbe `/wp-admin/` y `/xmlrpc.php`; sitemap `https://www.bluesrockreview.com/sitemap.xml`. Sin crawl-delay. REST de WordPress abierta (M-vivo, 200).
+- Items: M-cache 204 (11 menciones sin separador), **112 páginas leídas de 400 permitidas** (llega a 2024-12-12, antes del inicio de ventana: bien). M-estado 11. M-discos: 189 candidatos, **181 discos, 39 únicos**, 9 descartados.
+- Solapes: `radar_deezer` 110, `radar_musicbrainz` 65, `bluesblast` 42.
+- Fragilidad: patrón de reseña estricto; el feed mezcla noticias, entrevistas, conciertos: **112 peticiones para 204 items** (≈ 1,8 items por página). M-vivo: 1 item de la primera página.
+- Mejoras: F2-03 (REST con filtro de categoría reduce 112 peticiones a ~3), F2-04 (ETag).
+
+**35. `dyingscene` — Dying Scene (punk)** (`/feed/`, `?paged=2..30`).
+- Publica: muchos formatos («DS Show Review», «DS Premiere», «DS Book Club», «Cleaning Out The Inbox»…); reseñas de álbum **muy escasas**: en las 3 primeras páginas del feed (30 entradas, M-vivo, 12-dic) hay 2 títulos de reseña de álbum (≈ 6 semanas de feed) y solo uno con el formato que reconocemos.
+- Lectura: `leer_rss`; único patrón `^Dying Scene Album Review:\s*(artista)\s+[–-]\s+{{T}}`.
+- Robots: el fichero solo nombra `facebookexternalhit`, `Twitterbot`, `Googlebot` con `Disallow:` vacío; para el resto no hay regla → permitido. Sin crawl-delay. REST abierta (200).
+- Items: M-cache **2** (30 páginas leídas, 30 peticiones × 2 s para 2 items), M-estado 1. M-discos: 1 candidato, **1 disco, 0 únicos, 1 descartado** («SINGLE según MusicBrainz»). M-vivo primera página: 10 entradas, 0 reconocidas.
+- Fragilidad: **ya cambió**: el medio pasó a «DS Album Review: The Brickbats Are Back To Let The Good Times Rot» (sin separador artista/título; título de la entrada = frase libre) y solo conserva el prefijo antiguo «Dying Scene Album Review: Pulley – “Rise of the Underdog”» de forma esporádica. El patrón actual solo acierta el segundo.
+- Qué se pierde: las reseñas «DS Album Review» (2 en unas 6 semanas en las 3 páginas medidas). Existe un feed de categoría (`/category/reviews/feed/`, 200) que mezcla «Show Review» y «Book Club», o sea, no filtra.
+- Mejoras: F2-07 (patrón «DS Album Review: <mención>»), F2-02, F2-22 (alarma de ratio).
+
+**36. `punktastic` — Punktastic (punk, emo, hardcore)** (`/feed/`, `?paged=2..60`).
+- Publica: ~6-14 reseñas/mes (M-cache 11, 6, 13, 14, 7, 9).
+- Lectura: `leer_rss`; `excluir` `(?i)^live:|@|\b(interview|announce|tour|festival|premiere|video)\b`; patrón `^(artista)\s*[–-]\s*[‘'"“](titulo)[’'"”]\s*$`; `familia: punkgarage`.
+- Robots: `User-agent: *` solo `/wp-admin/`; sitemap `wp-sitemap.xml`. Sin crawl-delay. La REST de WordPress responde `[]` (cerrada o sin posts públicos): no es una alternativa aquí (M-vivo).
+- Items: M-cache 205, **43 páginas de 60 permitidas** (llega a 2024-11-25: bien), M-estado 13. M-discos: 170 candidatos, **143 discos, 3 únicos, 46 descartados** (19 «EP según MusicBrainz», 7 «EP según Deezer», 16 mixta sin subgénero).
+- Solapes: `radar_deezer` 126, `radar_musicbrainz` 101, `distortedsound` 94.
+- Fragilidad: el patrón no distingue álbum, EP y sencillo (los 26 EP descartados llegan hasta MusicBrainz/Deezer: gasto de consultas). Si cambian las comillas tipográficas por otro carácter, 0 items.
+- Mejoras: F2-04 y F2-22. Los 26 EP y sencillos se descartan tarde (tras consultar MusicBrainz o Deezer); sin tarea propia porque el titular no distingue el tipo.
+
+**37. `tlobf` — The Line of Best Fit, reseñas (indie)** (`/albums`, `?page=2..20`).
+- Publica: reseñas de álbum; el índice no trae fecha y la cadencia queda sin medir.
+- Lectura: `leer_texto`, `texto.selector: a[href*='/albums/']`, `enlaces: true`; patrón `⟦url …/albums/<slug>⟧(mencion 12-200 car.)` → **solo menciones** («Robbie Bennett trades precision for play on Circulation»): el titular, sin separar artista y título.
+- Robots: igual que `lineofbestfit` (solo `/cpresources/ /vendor/ /.env /cache/`). Sin crawl-delay.
+- Items: M-cache 774 (**537 URLs distintas: 237 duplicados**), **0 con fecha**, 774/774 menciones; M-estado 774 (siempre lee las 20 páginas: 20 peticiones). M-discos: 282 candidatos, **264 discos (264 reseñas), 0 únicos**, 15 descartados. Es decir, **sólo ~53 % de las 537 reseñas distintas (282/537) se convierte en candidato**; lo demás son menciones que el emparejado no resuelve (causa sin medir).
+- Solapes: `radar_deezer` 217, `wikipedia` 210, `radar_musicbrainz` 147.
+- Fragilidad: el titular es prosa libre; cualquier cambio de redacción lo rompe sin que el patrón falle. Sin fecha → el lector no sabe cuándo parar y siempre lee las 20 páginas.
+- Mejoras: F2-16 (deduplicar por URL), F2-17 (leer cada página nueva para sacar artista/título/fecha exactos), F2-18 (parar al llegar a páginas ya vistas).
+
+**38. `quietus` — The Quietus** (`/feed/`, `?paged=2..30`).
+- Publica: 32 entradas por página del feed (M-vivo): reseñas de disco como «Tom Mudd – Cord Collisions» (categoría `Reviews`), «Album of the Week» («Fixer Uppers Music: Worst Man in America by Slayyyter»), noticias, listas, libros, conciertos.
+- Lectura: `leer_rss`; `excluir` `reissue|anniversary|interview|festival|live album`; **solo patrones de noticia** («X announce/share … album, ‘Título’»). No lee ni las reseñas ni «Album of the Week».
+- Robots: `User-agent: *`, `Content-Signal: search=yes, ai-train=no, use=reference`, `Allow: /`; bloquea por nombre a GPTBot, CCBot, ClaudeBot, anthropic-ai, etc. (nuestro user-agent es otro, pero la señal «ai-train=no» obliga a usar sus titulares solo como referencia, sin entrenar modelos: es lo que hacemos). Sin crawl-delay.
+- Items: M-cache 62 (30 páginas × 32 = 960 entradas, **6,5 %**), de 2026-03-26 a 2026-12-02; M-estado 3. M-vivo página 1: 32 entradas, solo 1 reconocida («Divide And Dissolve Details New Classical Album, ‘For When I Forget To Breathe’»). M-discos: 53 candidatos, **45 discos, 3 únicos**, 11 descartados.
+- Solapes: `wikipedia` 36, `radar_musicbrainz` 32, `radar_deezer` 28.
+- Fragilidad: patrones de titular de noticia en inglés; la sección con más valor (13 de 32 entradas de la primera página son `Reviews`) no se lee.
+- Qué se pierde: las reseñas (`category = Reviews`, formato «Artista – Título»; el feed trae la categoría) y el «Album of the Week»: ≈ 40 % de la primera página, medido en esa sola página. Además `hasta: 30` solo llega a **2026-03-18** (comprobado: `?paged=31` responde 200 con entradas de marzo 2026): ≈ 15 meses de la ventana sin leer.
+- Mejoras: F2-05, F2-06, F2-02.
+
+**39. `sideline` — Side-Line (dark electrónico, EBM, synth, goth)** (`/feed/`, `?paged=2..75`).
+- Publica: 40-86 items por mes (M-cache 59, 66, 42, 50, 86, 80), de 953 items 570 son `Reviews` y 383 `News`.
+- Lectura: `leer_rss`; `excluir` (reissue, single, EP, interview, tour…); primer patrón `^(artista) – (titulo) \((tipo … Album …) – (sello)\)$` (titular de reseña con sello), más 3 patrones de noticia. Clasificación: `familia: synthdark`.
+- Robots: `User-agent: *` prohíbe `/wp-admin/ /?s= /search/`; sitemap `sitemap_index.xml`. Sin crawl-delay. REST abierta (200).
+- Items: M-cache 953 (sello en 570), **75 páginas** (el tope, llega a 2024-12-06: bien), M-estado 68. M-vivo página 1: 10 items. M-discos: **708 candidatos, 380 discos, 55 únicos, 472 descartados** (310 «fuente mixta y ningún subgénero», 46 «no es nuevo: MusicBrainz lo fecha…», 20 «otro género»). Solo 380 de 708 candidatos (54 %) son discos; el recuento de descartados (472) incluye también lo que no llegó a candidato. Es la fuente con más descarte de las revistas.
+- Solapes: `radar_musicbrainz` 266, `radar_deezer` 230, `regen` 63.
+- Fragilidad: patrón principal sensible a «(Album – Sello)» exacto; cualquier cambio de plantilla de titular vuelve a los 3 patrones de noticia (menos fiables).
+- Mejoras: F2-03 (REST con `after=` para la carga completa), F2-22.
+
+**40. `regen` — ReGen Magazine, reseñas** (`/category/reviews/feed/`, `?paged=2..40`).
+- Publica: en lotes. M-cache: `fecha_publicacion` es la misma para decenas de reseñas (2026-10-31: 48; 2026-08: 43; 2026-06: 27) y solo hay lotes en jun, ago y oct 2026 (antes salía todos los meses). **Sin lote nuevo desde el 31-oct (6 semanas)**; M-vivo: la primera entrada del feed sigue siendo la misma que M-cache (lanzamiento 2026-10-23).
+- Lectura: `leer_rss`; patrón `^ReView:\s*(artista)\s+[–-]\s+(titulo)$`; `campos_contenido` saca género, sello y fecha de lanzamiento del cuerpo (`Category: … Label: … Release Date: aaaa-mm-dd`); `frase_quitar`, `portada_rss: titulo`.
+- Robots: `User-agent: *` con `Allow: /`, `Content-Signal: ai-train=no`, **Crawl-delay: 1** (cumplido con 2 s); bloquea a bots de entrenamiento por nombre.
+- Items: M-cache 397 (sello 373; género 396; fecha de lanzamiento tomada del cuerpo en 374), **40 páginas** (llega a 2024-11-04: bien), M-estado 10. M-discos: 282 candidatos, **263 discos (263 reseñas), 78 únicos, 123 descartados** (60 «EP (según la fuente)», 10 «otro género», 7 mixta sin subgénero).
+- Solapes: `radar_deezer` 145, `radar_musicbrainz` 136, `sideline` 63.
+- Fragilidad: el cuerpo debe mantener «Category: … Label: … Release Date:». Si el texto cambia, se pierden fecha, género y sello a la vez (el item se conserva con `pubDate`, que aquí es la fecha del lote y no la de la reseña).
+- Qué se pierde: nada visible; la caída de reseñas (de enero a junio ≈ 20 por mes de lanzamiento, de julio a octubre 12, 15, 7 y 5; causa sin medir) y las 6 semanas sin lote no lanzan ninguna alerta.
+- Mejoras: F2-30 (alarma de frescura).
+
+**41. `angrymetalguy` — Angry Metal Guy, reseñas** (`/feed/`, `?paged=2..140`).
+- Publica: 47-56 reseñas por mes (constante, medido en M-cache). Es la fuente con más discos de mi tramo.
+- Lectura: `leer_rss`; `excluir` de secciones que no son reseña; patrón `^(artista)\s+[–-]\s+(titulo)\s+Review$`; `nota`: `Rating:\s*(\d(?:\.\d)?\s*/\s*5)` sobre el cuerpo; `portada_rss: cuadrada`.
+- Robots: `User-agent: *` con `Allow: /`, `ai-train=no`, **Crawl-delay: 2** (cumplido con 2 s, sin margen); bloquea a ClaudeBot, GPTBot, etc. por nombre.
+- Items: M-cache 1.177 (portada 1.125), **139 páginas de 140** (llega a 2024-12-10; **sin margen**: si publicara un 1 % más de entradas el tope cortaría antes de la ventana), M-estado 50. M-discos: 1.112 candidatos, **1.107 discos (1.107 reseñas), 90 únicos**, 50 descartados (13 idioma fra/nor…, 6 «no es nuevo»).
+- Solapes: `radar_deezer` 830, `radar_musicbrainz` 794, `loudwire` 401.
+- Fragilidad: patrón «… Review» estable. **Nota mal leída**: 440 de 1.177 items traen `nota` (37 %); en los otros 737 la puntuación no sale en el cuerpo pero **sí viene como etiqueta** del feed (726 de esos 737 llevan una categoría «3.0», «3.5»…, M-cache). En `discos.json` solo 411 de 1.107 reseñas de AMG tienen nota.
+- Qué se pierde: ≈ 700 notas de reseña (las etiquetas ya están guardadas en `etiquetas`).
+- Mejoras: F2-20 (nota desde la etiqueta numérica), F2-02 (margen del tope), F2-03.
+
+**42. `distortedsound` — Distorted Sound** (`/category/reviews/feed/`, `?paged=2..110`).
+- Publica: 21-39 reseñas/mes (M-cache).
+- Lectura: `leer_rss`; patrón `^ALBUM REVIEW:\s*(titulo)\s+[–-]\s+(artista)$` (título primero); `nota`: `Rating:\s*(\d{1,2}(?:\.\d)?\s*/\s*10)`.
+- Robots: `Disallow: /wp-admin/` (+ un json de plugin); sitemap `sitemap_index.xml`. Sin crawl-delay. REST abierta (200).
+- Items: M-cache 738 (nota 724: 98 %), 102 páginas de 110 (llega a 2024-12-10: bien), M-estado 27. M-discos: 713 candidatos, **702 discos (690 con nota), 24 únicos**, 17 descartados (4 idioma deu, 3 «no es nuevo», 2 «Compilation»).
+- Solapes: `radar_deezer` 548, `radar_musicbrainz` 478, `loudwire` 383.
+- Fragilidad: «Artista» y «Título» separados por «–» o «-» y títulos con guiones (p. ej. «Mother - Father») pueden partirse mal (sin medir cuántos).
+- Mejoras: F2-03 (REST), F2-04.
+
+**43. `blabbermouth` — Blabbermouth (noticias de metal y hard rock)** (`/feed`, sin paginación).
+- Publica: 30 titulares por carga del feed (M-vivo), la mayoría entrevistas, giras, noticias de personas y conciertos; los de disco no suelen decir el título («DARK FUNERAL Completes Recording Eighth Studio Album»).
+- Lectura: `leer_rss`; `excluir` amplio; patrones de «To Release/Will Release/Sets» y de «share … from upcoming album» con `{{T}}` (título entre comillas).
+- Robots: `https://blabbermouth.net/robots.txt` responde **302 a un fichero en `cloudfront.net`** (mi petición sin seguir redirecciones recibió un HTML con `meta refresh`; el `Navegador` usa `requests`, que sigue el 302; el contenido del robots final: sin medir). El feed responde 200 con `Last-Modified` y `cache-control: private, max-age=1800`.
+- Items: M-cache 1, **M-estado 0 (estado «vacia»)**; M-vivo: 30 entradas, 21 sin patrón y 9 excluidas por filtro → 0. M-discos: 4 candidatos, **2 discos, 0 únicos**, 2 descartados.
+- Fragilidad: estructural, no de selector: el titular rara vez contiene el título del álbum.
+- Qué se pierde: nada recuperable con el feed; sí con el cuerpo de cada noticia (sin medir si el texto trae el título entre comillas).
+- Mejoras: F2-08 (medir y decidir: leer el cuerpo o apagar la fuente).
+
+**44. `louderthanwar` — Louder Than War (punk, post-punk, indie)** (`/feed/`, `?paged=2..110`).
+- Publica: 22-29 reseñas/mes (M-cache), más noticias y directos.
+- Lectura: `leer_rss`; `excluir` (reissue, live review, single review, EP review…); patrón de reseña `^(artista):\s*(titulo)\s+[–-]\s+album review` + 3 de noticia.
+- Robots: `User-agent: *`: `Disallow: /wp-admin/`, `Allow: /wp-admin/admin-ajax.php` y **`Crawl-delay: 10`** (M-robots). **Incumplido hoy**: 110 páginas a 2 s en vez de 10 s (a 10 s serían 18 min en lugar de 3,7 min). Es la regla del usuario («respetar robots.txt»).
+- Items: M-cache 263 (de 2026-02-21 a 2026-12-03), **110 páginas = el tope**; comprobado `?paged=111` responde 200 con entradas del 21-22-feb-2026, o sea que **el tope corta unos 13 meses de la ventana** (extrapolado ≈ 25 reseñas/mes: ~330, sin medir). M-estado 17. M-discos: 249 candidatos, **168 discos, 38 únicos, 91 descartados** (79 mixta sin subgénero).
+- Solapes: `radar_deezer` 97, `radar_musicbrainz` 95, `yearendlists` 60.
+- Fragilidad: 263 items en 110 páginas (2,4 por página); un cambio de título de reseña («Album Review:» por «Review:») deja 0 reseñas y quedan solo noticias.
+- Mejoras: F2-01 (crawl-delay), F2-02, F2-03.
+
+**45. `psychedelicbaby` — Psychedelic Baby Magazine (psicodelia, garage, prog)** (`/feed`, `?paged=2..90`).
+- Publica: ~3-10 items por mes con título de disco; la mayoría de entradas son entrevistas, anuncios de canciones y vídeos.
+- Lectura: `leer_rss`; `excluir` (…single, EP, compilation, interview); 3 patrones de noticia («X shares ‘Y’ from forthcoming album ‘Z’»). No hay patrón de reseña.
+- Robots: `User-agent: *` / **`Crawl-Delay: 20`** (M-robots). **Incumplido**: 90 páginas a 2 s (3 min); a 20 s serían 30 min.
+- Items: M-cache 82 (de 2025-09-24 a 2026-11-30), 90 páginas = el tope (`?paged=91` responde 200 con entradas del 23-25-sep-2025: se pierden ≈ 8 meses de la ventana), M-estado 2. M-vivo: 10 entradas, 3 excluidas, 1 reconocida. M-discos: 78 candidatos, **49 discos, 18 únicos, 33 descartados** (29 mixta sin subgénero).
+- Solapes: `radar_musicbrainz` 29, `radar_deezer` 24, `wikipedia` 2 (es la fuente con menos solapes de mi tramo: 18 de 49 son únicos).
+- Fragilidad: no se reconocen «Head Wound Shares ‘Wallah’ Video Ahead of New Album ‘The Sound’» ni «BÖ.SENBERG … Announces New Album and 2027 Tour» (esta no trae título, no recuperable). El patrón 3 exige `from … album ‘T’`.
+- Mejoras: F2-01, F2-02, F2-32 (patrón «Ahead of New Album ‘T’»).
+
+**46. `punkrocktheory` — Punk Rock Theory (noticias)** (`/feed`, `?paged=2..60`). **Apagada** (`activa: false`).
+- No se lee: sin entrada en `data/cache/lecturas/`, ni en M-estado, 0 discos. El motivo del apagado no está escrito en `fuentes.yaml` ni en `docs/` (comprobado con `grep`).
+- Robots: `User-agent: *` solo `/wp-admin/` y un json de plugin; sitemap `sitemap_index.xml`. Sin crawl-delay.
+- M-vivo (lector real, solo para medir): 10 entradas en la primera página, 8 sin patrón, 0 items (casi todo «shares … new single»); la fuente no aportaría álbumes con este patrón.
+- Mejoras: F2-31 (documentar el motivo y decidir quitarla o activarla con otro patrón).
+
+#### Radares (APIs, `scraper/radar.py`)
+
+**47. `radar_musicbrainz` — Radar de artistas (MusicBrainz)** (`https://musicbrainz.org/ws/2/release-group`).
+- Publica: lanzamientos con fecha (`firstreleasedate`) de todos los álbumes del mundo; actualización continua.
+- Lectura: `leer_radar` (`radar.py` 106-135): consulta Lucene `firstreleasedate:[lo TO hi] AND primarytype:album AND NOT firstreleasedate:[1000-01-01 TO lo-1]`, por **meses**, partidos a la mitad si pasan de 500 (tope de MusicBrainz) y paginados de 100 en 100; 4 hilos con candado por web (1,1 s). Solo se queda con álbumes cuyo artista está en la lista de «artistas de interés» (8.943 por id y 10.129 por nombre, M-estado) o cuyo disco lleva una etiqueta de `etiquetas_disco` (8 de synthwave). `hi = hoy + 180 días`.
+- Robots/términos: la API `ws/2/` figura en `peticiones.apis_documentadas` (se exime del robots.txt por ser API pública documentada: 1 petición/s, user-agent con contacto). Se cumple 1,1 s.
+- Items: M-cache 3.200 (fechas 2024-12-18 → 2027-04-09), M-estado **318 en la última lectura**, 31 peticiones. M-discos: 7.242 candidatos, **6.453 discos, 940 únicos**, 1.868 descartados (721 mixta sin subgénero, 678 «no es un disco de un artista: recopilatorio…», 44 idioma fra).
+- Solapes: `radar_deezer` 4.489, `wikipedia` 1.530, `loudwire` 980.
+- Fragilidad: sintaxis de consulta Lucene, versión `ws/2` estable. El filtro depende de que el artista ya esté en `data/cache/musicbrainz.json` con etiquetas de nuestra taxonomía: **no descubre artistas nuevos** de nuestros géneros (solo las 8 etiquetas de synthwave lo hacen).
+- Qué se pierde: álbumes de artistas todavía desconocidos para nosotros (el 8-dic MusicBrainz tenía 100 álbumes de synthwave de 2025 y solo 5 en la web, según el comentario de `radar.py`). Cuántos más en los demás géneros: sin medir.
+- Mejoras: F2-28 (medir y, si compensa, consultar también `tag:` por género de la taxonomía).
+
+**48. `radar_listenbrainz` — Lanzamientos del mundo por semana (ListenBrainz)** (`https://api.listenbrainz.org/1/explore/fresh-releases/`).
+- Publica: lanzamientos de la semana (`days=7`), con `release_tags`. 
+- Lectura: `leer_radar_listenbrainz` (`radar.py` 226-269): 1 petición por semana desde `hoy-28` hasta `hoy+90` (16 peticiones); solo álbumes, sin recopilatorios ni «aaaa-mm-dd: concierto»; se queda con los que tienen etiqueta de la taxonomía o artista conocido.
+- Robots/términos: `https://api.listenbrainz.org/1/explore/` figura en `apis_documentadas` (API pública documentada, sin clave); intervalo 1 s.
+- Items: M-cache 469 (2026-11-17 → 2027-03-05), M-estado 469, 16 peticiones. M-vivo: **la semana del 5-dic trae 2.285 lanzamientos, 909 álbumes, y solo 77 álbumes (8,5 %) con alguna `release_tags`**; cada petición pesa ≈ 1 MB. M-discos: 390 candidatos, **374 discos, 71 únicos**, 94 descartados (20 «Compilation», 12 mixta, 9 «otro género»).
+- Solapes: `radar_musicbrainz` 267, `radar_deezer` 153, `wikipedia` 111.
+- Fragilidad: depende de que ListenBrainz etiquete; un disco sin etiqueta y de artista no conocido nunca entra.
+- Qué se pierde: lo no etiquetado de artistas desconocidos (hasta 91 % de los álbumes de la semana medida carecen de etiqueta); no se guarda cuántos álbumes se miraron y cuántos se descartaron, así que la pérdida no se puede seguir en el tiempo.
+- Mejoras: F2-27 (guardar el embudo semanal).
+
+**49. `radar_deezer` — Radar de artistas (Deezer)** (`https://api.deezer.com/artist/<id>/albums?limit=50`, `/search/artist`, `/artist/<id>/related`).
+- Publica: discografía al día de cada artista (campo `release_date`, `record_type`).
+- Lectura: `leer_radar_deezer` (`radar.py` 137-224): para cada uno de hasta **6.000 artistas de interés** busca su id (una vez; caché `data/cache/radar_deezer.json`: 7.620 búsquedas, 6.546 con id único), pide sus álbumes (`limit=50`, una página), guarda los de tipo `album` con fecha entre `hoy-45` y `hoy+180`; además pide los «relacionados» (`related`, refresco cada 30 días, 6.549 guardados) y lee los álbumes de los vecinos con ≥ 2 coincidencias (hasta 6.000).
+- Robots/términos: `https://api.deezer.com/` en `apis_documentadas` (límite publicado: 50 peticiones cada 5 s; aquí 4/s).
+- Items: M-cache 10.767 (2024-12-18 → 2027-05-14; portada 10.676), **M-estado 355 items en la última lectura con 12.968 peticiones**. M-discos: 10.717 candidatos, **8.050 discos, 2.108 únicos** (la fuente que más únicos aporta), 4.565 descartados (1.846 mixta sin subgénero, 491 «no es nuevo», 483 «reedición o formato especial»). Tiempo calculado: 12.968 × 0,25 s ≈ 54 min como mínimo.
+- Solapes: `radar_musicbrainz` 4.489, `wikipedia` 1.807, `loudwire` 1.121.
+- Fragilidad: emparejado por nombre exacto normalizado (homónimos se descartan: de 7.620 búsquedas guardadas, 1.074 no dieron un id único (calculado: 7.620 − 6.546)); sin cambio de formato conocido. Medido en 1 artista (Willie Nelson, 141 álbumes en total): la respuesta de `albums?limit=50` viene de **más nuevo a más antiguo**, así que los 50 primeros bastan para fechas recientes; en otros artistas sin medir.
+- Relectura/publicación: ≈ 13.000 peticiones para 355 items útiles (0,03 por petición), cada semana, para artistas cuya discografía casi nunca cambia.
+- Mejoras: F2-25 (pedir menos por respuesta), F2-26 (priorizar artistas por rendimiento).
+
+#### Sellos y tiendas de sellos
+
+**50. `newwest` — New West Records, Recent Releases** (Shopify: `/collections/recent-releases`, `/collections/new-from-new-west`).
+- Publica: tienda del sello; cada disco aparece varias veces (vinilo, CD, firmado, «Year's End Exclusive»).
+- Lectura: `leer_texto`, `texto.enlaces: true`; patrón `^(artista) - (titulo)\s*(?:\[(extra)\]?)?$`; `excluir` de merchandising (koozie, sticker, tote, hat, poster…); `fecha_es: ninguna`.
+- Robots: `User-agent: *` con las rutas de Shopify (`/admin /cart /checkout /orders /account …`); colecciones y `products.json` no están prohibidas (M-vivo: 200). Sin crawl-delay.
+- Items: M-cache 64 en 1 sola URL, **43 duplicados (21 discos distintos)**, **sin fecha 64/64**, M-estado 64. M-discos: 9 candidatos, **9 discos, 0 únicos**, 12 descartados (6 «no es nuevo» y 6 «sin fecha conocida»).
+- Solapes: `radar_deezer` 8, `radar_musicbrainz` 6, `scm_radar` 5.
+- Fragilidad: el patrón depende del título del producto «Artista - Título [formato]»; si el sello cambia la tienda de plantilla, 0. `/products.json` da, por cada producto: `published_at`, `created_at`, `product_type` (Vinyl/CD), `tags`, `vendor`, imágenes (M-vivo, 3 productos).
+- Mejoras: F2-11 (leer `products.json`), F2-12 (deduplicar variantes).
+
+**51. `ohboy` — Oh Boy Records, New Releases** (`/collections/new-releases-from-oh-boy-records`).
+- Publica: tienda Shopify (~11 discos; resto, formatos).
+- Lectura: `leer_texto`, patrón `^(artista) - (titulo) - (extra)$`; `intercambiable: true`; `fecha_es: ninguna`.
+- Robots: igual que `newwest` (plantilla Shopify); `products.json` responde 200 (M-vivo: `published_at`, `product_type`).
+- Items: M-cache 30 con **19 duplicados (11 discos distintos)**, sin fecha 30/30, M-estado 30. M-discos: 7 candidatos, **6 discos, 1 único**, 4 descartados (2 «no es nuevo», 1 «reedición o formato especial»).
+- Solapes: `radar_musicbrainz` 4, `radar_deezer` 3, `scm_radar` 3.
+- Fragilidad: M-vivo muestra «Arlo McKinley - Untitled - CD (Pre-Order)» con título «Untitled» (el patrón no sabe sacar «(Pre-Order)» del formato).
+- Mejoras: F2-11, F2-12.
+
+**52. `frontiers` — Frontiers Music, New Releases** (`https://frontiers-us.shop/collections/new-releases`, `?page=2..6`).
+- Publica: tienda Shopify del sello (rock melódico/AOR, hard rock). La colección «New Releases» **incluye discos de hace años** (W.E.T. «Apex», `published_at` 2025-01-31).
+- Lectura: `leer_texto`; patrón `^⟦…/products/…⟧(artista) - (titulo) - (extra)$`; se leen hasta la página 6, para en cuanto una página no da items (M-estado: 2 páginas).
+- Robots: Shopify estándar, sin crawl-delay; `products.json` 200 (M-vivo).
+- Items: M-cache 49 con **19 duplicados (30 distintos)**, sin fecha 49/49, M-estado 49. M-discos: 4 candidatos, **4 discos, 0 únicos**, **26 descartados (22 «no es nuevo: MusicBrainz lo fecha en 2…», 3 «sin fecha conocida»)**: el 87 % (26 de 30) se tira tras consultar MusicBrainz.
+- Solapes: `loudwire` 4, `getreadytorock` 3, `radar_musicbrainz` 3.
+- Fragilidad: igual que las otras tiendas; la fecha de publicación del producto (`published_at`) existe en el JSON y se ignora.
+- Mejoras: F2-11, F2-12, F2-13 (descartar en origen lo anterior a la ventana usando `published_at`).
+
+**53. `roar` — ROAR / Reigning Phoenix Music, Releases** (`https://www.reigningphoenixmusic.com/releases`).
+- Publica: discografía completa del sello (no solo novedades): 64 items con fechas de 2024-02-23 a 2026-10-30.
+- Lectura: `leer_texto`, marcas `strong,b → **`; patrón `^\*\*(artista)\*\*\n(titulo)\n\((dd/mm/aaaa)\)`; `fecha_es: lanzamiento`.
+- Robots: `https://www.reigningphoenixmusic.com/robots.txt` responde **404** (equivale a «todo permitido»). Sin crawl-delay.
+- Items: M-cache 64 (M-vivo 64; M-estado 64), 1 petición. M-discos: 25 candidatos, **24 discos, 0 únicos**, 39 descartados (9 «fuera de la ventana», 4 «EP (según la fuente)», el resto sin medir por motivo). Es decir, 61 % (39 de 64) de descarte.
+- Solapes: `loudwire` 23, `radar_deezer` 15, `radar_musicbrainz` 14.
+- Fragilidad: patrón multilínea con `**…**` seguido de salto de línea, el título y `(dd/mm/aaaa)`. Un cambio de maquetación deja 0 (se vería como «vacia»).
+- Mejoras: ninguna de transporte; ver F2-22.
+
+**54. `silverlining` — Silver Lining Music, noticias** (`https://silverliningmusic.co.uk/blogs/news-stories.rss`).
+- Publica: notas de prensa del sello (Shopify): 54 entradas en el feed (M-vivo), de las que 17 hablan de un álbum nuevo.
+- Lectura: `leer_rss`; 4 patrones de noticia que exigen el título **entre comillas** («X announce new album ‘Y’»).
+- Robots: `User-Agent: *` con **`Crawl-delay: 10`** y rutas Shopify (`/api/cart/ /purchases/ …`). Con 1 sola petición por carga no se llega a notar, pero si se añadieran páginas se incumpliría.
+- Items: M-cache 7, M-estado 7, M-vivo 7 de 54 (13 %). M-discos: 7 candidatos, **5 discos, 0 únicos**, 2 descartados. `data/confianza_fuentes.json`: 5 con fecha, **0 coinciden** con otras fuentes (exactitud 0,0): la `fecha` es la de la nota de prensa, no la de salida.
+- Solapes: `radar_musicbrainz` 5, `radar_deezer` 4, `loudwire` 4.
+- Fragilidad: 10 de los 17 titulares de álbum no llevan comillas («SAXON RETURN WITH 25TH STUDIO ALBUM  GODS OF THUNDER  ARRIVING JANUARY 22», «Michael Monroe Announces New Studio Album Outerstellar»): se pierden por el patrón, y varios sí traen la fecha de salida en el propio titular.
+- Mejoras: F2-09 (patrones sin comillas), F2-10 (fecha de salida desde el titular).
+
+#### Tabla resumen del tramo
+
+Items = M-cache (acumulado) / M-estado (última lectura). «Únicos» = discos cuya única fuente es esa (M-discos). Riesgo: A alto (pierde datos hoy o infringe una regla), M medio, B bajo.
+
+| Nº | Fuente | Items cache / estado | Discos en la web | Únicos | Riesgo | Acción principal |
+|---|---|---|---|---|---|---|
+| 28 | pitchfork_proximos | 48 / 41 | 33 | 2 | B | contador de aciertos (F2-22) |
+| 29 | lineofbestfit | 71 / 71 | 39 | 2 | B | limpiar `[...]` (F2-23) |
+| 30 | anydecentmusic | 48 / 48 (16 reales) | 15 | 0 | M | duplicados y fecha (F2-14, F2-15) |
+| 31 | bandcampdaily | 179 / 179 | 91 | 5 | M | sitemap para toda la ventana (F2-24) |
+| 32 | stereogum_aotw | 40 / 40 | 32 | 0 | B | URL canónica (F2-19) |
+| 33 | bluesblast | 294 / 15 | 284 | 145 | A | tope 40 págs. pierde 8 meses (F2-02, F2-03) |
+| 34 | bluesrockreview | 204 / 11 | 181 | 39 | M | 112 peticiones para 204 items (F2-03) |
+| 35 | dyingscene | 2 / 1 | 1 | 0 | A | cambió el titular (F2-07) |
+| 36 | punktastic | 205 / 13 | 143 | 3 | B | ETag (F2-04) |
+| 37 | tlobf | 774 / 774 (537 reales) | 264 | 0 | M | duplicados, detalle, parada (F2-16, F2-17, F2-18) |
+| 38 | quietus | 62 / 3 | 45 | 3 | A | no lee reseñas ni tope (F2-05, F2-06, F2-02) |
+| 39 | sideline | 953 / 68 | 380 | 55 | M | REST con fecha (F2-03) |
+| 40 | regen | 397 / 10 | 263 | 78 | M | alarma de frescura (F2-30) |
+| 41 | angrymetalguy | 1.177 / 50 | 1.107 | 90 | A | 700 notas perdidas (F2-20) |
+| 42 | distortedsound | 738 / 27 | 702 | 24 | B | REST (F2-03) |
+| 43 | blabbermouth | 1 / 0 | 2 | 0 | M | medir cuerpo o apagar (F2-08) |
+| 44 | louderthanwar | 263 / 17 | 168 | 38 | A | Crawl-delay 10 incumplido y tope (F2-01, F2-02) |
+| 45 | psychedelicbaby | 82 / 2 | 49 | 18 | A | Crawl-delay 20 incumplido y tope (F2-01, F2-02, F2-32) |
+| 46 | punkrocktheory | sin lectura | 0 | 0 | B | documentar o quitar (F2-31) |
+| 47 | radar_musicbrainz | 3.200 / 318 | 6.453 | 940 | M | no descubre artistas nuevos (F2-28) |
+| 48 | radar_listenbrainz | 469 / 469 | 374 | 71 | M | seguir el embudo (F2-27) |
+| 49 | radar_deezer | 10.767 / 355 | 8.050 | 2.108 | M | 12.968 peticiones por 355 items (F2-25, F2-26) |
+| 50 | newwest | 64 / 64 (21 reales) | 9 | 0 | M | `products.json` y duplicados (F2-11, F2-12) |
+| 51 | ohboy | 30 / 30 (11 reales) | 6 | 1 | B | idem (F2-11, F2-12) |
+| 52 | frontiers | 49 / 49 (30 reales) | 4 | 0 | M | 85 % descarte por antiguo (F2-13) |
+| 53 | roar | 64 / 64 | 24 | 0 | B | contador (F2-22) |
+| 54 | silverlining | 7 / 7 | 5 | 0 | M | patrones y fecha (F2-09, F2-10) |
+
+Transversal a las 27: **ninguna avisa si baja su tasa de aciertos** (quietus lee 1 de 32 entradas, dyingscene 0 de 10, blabbermouth 0 de 30 y todas figuran «ok»/«vacia» sin más), y **ninguna usa peticiones condicionales**.
+
+### Tareas propuestas (F.2)
+
+Prioridad: P0 = infringe una regla del usuario o pierde datos hoy; P1 = fiabilidad o tiempo; P2 = mejora. Esfuerzo en pasos (un paso = un cambio con pruebas). Los identificadores `F2-nn` son provisionales; ninguna tarea está en `data/tareas.yaml`.
+
+**F2-01 · P0 · Respetar `Crawl-delay` de robots.txt.** Qué: en `scraper/http.py`, `_permitido` ya analiza robots con `RobotFileParser`; guardar `rp.crawl_delay(ua)` y usar `max(intervalo, crawl_delay)` en `_esperar` para esa web. Por qué: hoy se pide a 2 s a `louderthanwar.com` (pide 10 s, 110 páginas), `psychedelicbaby` (20 s, 90 páginas) y `silverliningmusic.co.uk` (10 s), contra la regla «respetar robots.txt». Cómo se valida: prueba con un robots simulado que exige 10 s (el intervalo efectivo es 10), `python -m scraper.validar` comprueba que el intervalo medido en `estado_fuentes` ≥ crawl-delay. Esfuerzo: 2 pasos. Consecuencia: la carga de esas dos fuentes pasa de 3-4 min a 18-30 min si no se hace F2-02/F2-03 con menos páginas.
+
+**F2-02 · P0 · Quitar los topes que cortan la ventana y parar por fecha.** Qué: poner `hasta` suficiente y que la carga completa pare solo cuando la última página es anterior a `ventana.desde` (hoy sí para por fecha si se le pasa `desde`; el tope manda antes en `bluesblast` 40, `quietus` 30, `louderthanwar` 110, `psychedelicbaby` 90, `dyingscene` 30; `angrymetalguy` 139 de 140 casi lo alcanza). Por qué: M-cache muestra primeros items en 2025-08-30, 2026-03-26, 2026-02-21, 2025-09-24 y 2026-09-07, y `?paged=N+1` sigue dando entradas dentro de la ventana (comprobado en 4). Valida: comprobación en `validar.py` «cada fuente RSS paginada llega a una entrada anterior al inicio de la ventana o a una página sin entradas»; resultado: la fecha mínima de cada `lecturas/*.json` ≤ 2025-01-01. Esfuerzo: 2 pasos (cambio de topes + comprobación); combinar con F2-01.
+
+**F2-03 · P1 · Lector `wp` (API REST de WordPress) para las fuentes WordPress.** Qué: nuevo lector que pida `/wp-json/wp/v2/posts?after=<fecha>&per_page=100&categories=<id>&_fields=id,date,link,title,excerpt,categories` en vez de `feed/?paged=N`. Por qué: M-vivo 12-dic: REST responde 200 en bluesblast, bluesrockreview, sideline, angrymetalguy, distortedsound, regen, dyingscene, quietus y psychedelicbaby (punktastic devuelve `[]`; louderthanwar no probada); 100 por página y filtro por fecha y categoría cambian, por ejemplo, 112 peticiones en bluesrockreview, 75 en sideline, 140 en AMG a unas decenas (extrapolado, sin medir). Antes: leer su robots (`/wp-json` no está prohibido en las que probé; verificarlo por fuente en el paso 1). Valida: el lector `wp` y el RSS sobre las mismas fechas dan el mismo conjunto de títulos (test con respuestas guardadas) y el nº de peticiones baja un 80 %. Esfuerzo: 4 pasos (lector, prueba comparada, migrar 2 fuentes, migrar el resto).
+
+**F2-04 · P2 · Peticiones condicionales (`ETag` / `If-Modified-Since`) en `http.py`.** Qué: guardar `etag` y `last-modified` con cada respuesta y mandarlos al volver a pedir; con 304 se reutiliza el texto guardado. Por qué: los feeds de louderthanwar y angrymetalguy los envían (M-vivo) y no se usan; ganancia real solo en las reanudaciones del día y en feeds sin cambios (en la carga semanal casi siempre hay cambios: **ganancia esperada baja, sin medir**). Valida: prueba con servidor simulado que responde 304; contador de «304» en `estado_pipeline.json`. Esfuerzo: 3 pasos.
+
+**F2-05 · P1 · Leer las reseñas de The Quietus.** Qué: añadir a `quietus` un patrón `^(artista)\s+[–-]\s+(titulo)$` con `categorias_requeridas: [Reviews]` (el soporte ya existe en `leer_rss`). Por qué: 13 de 32 entradas de la primera página son reseñas y hoy se leen 0 (M-vivo). Valida: lector real sobre la página guardada da ≥ 10 items con artista y título correctos, 0 en «Books»/«Live Reviews»; los items sin datos no crecen. Esfuerzo: 1 paso.
+
+**F2-06 · P2 · «Album of the Week» de The Quietus.** Qué: patrón `^(sello)[: ]…: (titulo) by (artista)$` con `categorias_requeridas: [Album of the Week]`. Por qué: el titular «Fixer Uppers Music: Worst Man in America by Slayyyter» no trae separador común. Valida: test con 3 titulares reales guardados. Esfuerzo: 1 paso.
+
+**F2-07 · P1 · Dying Scene: titular actual.** Qué: añadir `^DS Album Review:\s*(?P<mencion>.+)$` y conservar el patrón antiguo; apuntar la categoría `reviews` si el feed `…/category/reviews/feed/` baja el número de páginas. Por qué: hoy 0 de 10 entradas reconocidas, 2 items en 30 páginas. Valida: sobre las 3 páginas guardadas el patrón da 2 items y 0 falsos (los «DS Show Review»/«Book Club» no entran). Esfuerzo: 2 pasos.
+
+**F2-08 · P1 · Blabbermouth: medir y decidir.** Qué: medir en 20 noticias de álbum si el cuerpo del artículo (o la `description` del feed) trae el título entre comillas; si ≥ 50 % sí, leerlo con `detalle`; si no, apagar la fuente (`activa: false`) y quitarla del estado esperado. Por qué: 1 item en M-cache, 0 en la última lectura, 2 discos. Valida: informe con las 20 muestras y la decisión en `fuentes.yaml`. Esfuerzo: 2 pasos.
+
+**F2-09 · P2 · Silver Lining: titulares sin comillas.** Qué: patrones para «ANNOUNCE NEW STUDIO ALBUM <TÍTULO> (OUT|ARRIVING|…)» y «New Album ‘T’ Out Now». Por qué: 10 de los 17 titulares de álbum de la página medida no se reconocen. Valida: sobre los 54 titulares guardados da ≥ 14 de 17 correctos y 0 falsos positivos. Esfuerzo: 2 pasos. Riesgo de falsos positivos con títulos en mayúsculas; por eso la prueba lleva casos negativos.
+
+**F2-10 · P2 · Silver Lining: fecha de salida desde el titular.** Qué: `campos_contenido`/regex que lea «ARRIVING MARCH 19», «OUT ON SEPTEMBER 18», «Out January 16» como `fecha` de lanzamiento. Por qué: `confianza_fuentes.json` da 0 coincidencias de 5; la fecha actual es la de la nota. Valida: `exactitud` de `silverlining` ≥ 0,5 en la siguiente carga. Esfuerzo: 1 paso.
+
+**F2-11 · P1 · Leer las tiendas Shopify por `products.json`.** Qué: lector `shopify` que pida `/collections/<c>/products.json?limit=250&page=N` en `newwest`, `ohboy` y `frontiers`, agrupe por título limpio y use `published_at`, `product_type` y `tags`. Por qué: el HTML da 64/30/49 items sin fecha y con duplicados; el JSON trae fecha de publicación y formato (M-vivo, 3 productos por tienda). Valida: mismos discos distintos que hoy (21/11/30) más fecha en todos; sin merchandising. Esfuerzo: 3 pasos.
+
+**F2-12 · P1 · Deduplicar variantes de un mismo disco en el lector.** Qué: en `leer_texto`, unir items con el mismo (artista, título normalizado sin «[SIGNED …]», «- CD», «- LP», «(Pre-Order)»). Por qué: 43 de 64, 19 de 30 y 19 de 49 son variantes (M-cache). Valida: 64→21, 30→11, 49→30. Esfuerzo: 1 paso.
+
+**F2-13 · P1 · Frontiers y otras tiendas: descartar en origen lo anterior a la ventana.** Qué: con `published_at` (de F2-11) o `created_at`, no emitir items cuyo producto es anterior a la ventana. Por qué: 22 de 26 descartes de Frontiers son «no es nuevo: MusicBrainz lo fecha en 2…» (consulta a MusicBrainz tirada). Valida: descartes «no es nuevo» de `frontiers` ≤ 3 en la siguiente carga. Esfuerzo: 1 paso (depende de F2-11).
+
+**F2-14 · P1 · Any Decent Music: fecha.** Qué: medir si la página de cada reseña trae fecha; si sí, leerla con `detalle`; si no, usar la fecha en que se vio por primera vez. Por qué: 0 de 48 items con fecha; 1 descartado por «sin fecha conocida». Valida: ≥ 90 % con fecha. Esfuerzo: 2 pasos.
+
+**F2-15 · P2 · Any Decent Music: duplicados por URL.** Qué: deduplicar por URL de reseña dentro del lector. Por qué: 48 items para 16 reseñas (cada una sale en las 3 páginas). Valida: 16 items. Esfuerzo: 1 paso.
+
+**F2-16 · P1 · The Line of Best Fit (reseñas): duplicados.** Qué: deduplicar por URL en `leer_texto` (el mismo mecanismo que F2-15). Por qué: 774 items para 537 URLs distintas. Valida: 537 items. Esfuerzo: 1 paso (puede compartir código con F2-15).
+
+**F2-17 · P1 · The Line of Best Fit (reseñas): artista y título exactos.** Qué: para las URLs nuevas, leer la página (`og:title` o `<h1>`) y extraer artista, título y fecha (`detalle`). Por qué: 774/774 menciones sin fecha; solo 282 de 537 llegan a candidatos. Primero medir en 30 páginas cuántas traen los tres datos. Valida: ≥ 80 % de las 537 como candidato con artista, título y fecha. Esfuerzo: 3 pasos (medida, lector, prueba). Coste de red: 537 peticiones la primera vez a 2 s ≈ 18 min; luego solo las nuevas.
+
+**F2-18 · P2 · The Line of Best Fit (reseñas): parar al llegar a lo ya visto.** Qué: en cargas incrementales, cortar la paginación al encontrar una página cuyas URLs ya están todas en `lecturas/tlobf.json`. Por qué: siempre lee las 20 páginas (sin fecha, `_todo_antiguo` no puede decidir). Valida: peticiones medidas por carga ≤ 3 en una semana normal. Esfuerzo: 1 paso.
+
+**F2-19 · P2 · Stereogum: URL canónica y menciones perdidas.** Qué: cambiar `www.stereogum.com` por `stereogum.com` en `urls` (ahorra una redirección 308 por petición) y averiguar por qué 8 de 40 menciones no llegan a candidato. Por qué: M-vivo (308/301) y 32 de 40. Valida: sin redirecciones en el registro de peticiones; lista de los 8 con su causa. Esfuerzo: 2 pasos.
+
+**F2-20 · P1 · Angry Metal Guy: nota desde la etiqueta numérica.** Qué: si `nota` queda vacía, tomar la categoría con forma `^\d(\.\d)?$` (y `3.0?` limpiando el `?`) como `nota` «x/5». Por qué: 726 de 737 items sin nota llevan esa etiqueta (M-cache); en `discos.json` solo 411 de 1.107 reseñas con nota. Valida: ≥ 1.050 de 1.107 reseñas de AMG con nota; prueba con 5 casos reales. Esfuerzo: 1 paso.
+
+**F2-21 · P1 · Revisar los términos de uso de las 27 webs y guardarlo como dato.** Qué: leer las condiciones de uso de cada web del tramo (hoy solo se ha mirado robots.txt), guardar el resultado en `data/revision_terminos.csv` (fuente, fecha, conclusión: permitido / solo referencia / prohibido) y comprobar cada semana que existe una fila por fuente activa. Por qué: regla del usuario «respetar robots.txt y términos»; Quietus, ReGen y Angry Metal Guy ya declaran `ai-train=no`. Valida: comprobación en `validar.py` que falla si falta una fuente. Esfuerzo: 2 pasos.
+
+**F2-22 · P1 · Contadores de acierto por fuente y alarma.** Qué: en `leer_rss` y `leer_texto` guardar siempre `entradas`, `excluidas`, `sin_patron` e `items` en `estado_fuentes.json` (hoy el diagnóstico `diag` solo se escribe si la fuente sale vacía) y avisar en `validar.py` si el acierto cae por debajo de la mitad de su mediana. Por qué: quietus acierta 1 de 32, dyingscene 0 de 10, blabbermouth 0 de 30 y psychedelicbaby 1 de 10, y todas pasan por «ok»; el `filtro` de bluesblast descarta sin rastro. Valida: comprobación nueva en `docs/validacion.md`; con las páginas guardadas hoy debe señalar a esas 4. Esfuerzo: 3 pasos.
+
+**F2-23 · P2 · Line of Best Fit calendario: nombre limpio.** Qué: quitar `[...]` del artista y guardar su contenido como `grupo`/mención. Por qué: «Robbie Bennett [The War on Drugs]» ensucia el emparejado. Valida: 0 items con `[` en `artista` en `lecturas/lineofbestfit.json`. Esfuerzo: 1 paso.
+
+**F2-24 · P1 · Bandcamp Daily: llegar al inicio de la ventana.** Qué: sustituir `detalle.max: 30` por la lista de ediciones de `https://daily.bandcamp.com/sitemap.xml` (o de la paginación del índice) hasta `ventana.desde`, a 1 petición/4 s. Por qué: los items empiezan el 2026-03-13 y la ventana, el 2025-01-01. Valida: fecha mínima de `lecturas/bandcampdaily.json` ≤ 2025-01-15; la carga larga se hace una sola vez y luego es incremental. Esfuerzo: 2 pasos. Coste: ~60 ediciones × 4 s ≈ 4 min.
+
+**F2-25 · P2 · Radar Deezer: respuestas más pequeñas.** Qué: probar `albums?limit=10` en lugar de 50 (los álbumes vienen del más nuevo al más antiguo en el artista medido). Por qué: se descartan todos los que están fuera de `hoy-45…hoy+180`. Primero comprobar el orden en 30 artistas. Valida: mismos items que con `limit=50` en esos 30 artistas. Esfuerzo: 2 pasos.
+
+**F2-26 · P1 · Radar Deezer: priorizar artistas por rendimiento.** Qué: guardar por artista cuántas veces dio un álbum dentro de la ventana y visitar cada semana solo a los que lo dieron en los últimos 12 meses o a los nuevos; el resto cada 4 semanas. Por qué: 12.968 peticiones por 355 items. Medir primero cuántos de los 6.546 artistas han dado alguna novedad en 12 meses. Valida: peticiones por carga −50 % sin perder discos (comparación con una carga completa). Esfuerzo: 3 pasos.
+
+**F2-27 · P2 · Radar ListenBrainz: guardar el embudo.** Qué: en `res.detalle`/`estado_fuentes` guardar, por semana, total, álbumes, con etiqueta y aceptados. Por qué: medido a mano una semana (2.285 / 909 / 77); sin serie no se ve si la pérdida crece. Valida: campo presente y gráfica en `docs/informe.md`. Esfuerzo: 1 paso.
+
+**F2-28 · P1 · Radar MusicBrainz: descubrir artistas por etiqueta.** Qué: medir, para 3 meses, cuántos release-groups con `tag:` de nuestra taxonomía no están en la web; si ≥ 100, añadir consulta por etiqueta (respetando 1,1 s). Por qué: hoy solo entran artistas ya conocidos. Valida: informe de la medición y, si procede, aumento de discos nuevos con 0 falsos de otro género. Esfuerzo: 3 pasos.
+
+**F2-29 · P1 · Comprobar robots.txt cada semana.** Qué: comprobación en `validar.py`: para cada fuente activa, descargar robots.txt, y exigir que la URL esté permitida y que el intervalo ≥ crawl-delay; registrar la fecha de la comprobación (los términos de uso van en F2-21). Por qué: no hay forma automática de enterarse de un cambio (quietus ya añadió `ai-train=no`). Valida: informe en `docs/validacion.md`, falla si alguna URL queda prohibida. Esfuerzo: 3 pasos.
+
+**F2-30 · P1 · Alarma de frescura.** Qué: por fuente, comparar la fecha del último item con la mediana de su intervalo; avisar si pasa 3 veces ese intervalo. Por qué: `regen` lleva 5 semanas sin entradas (último lote 31-oct), nadie lo ve. Valida: la alarma salta hoy para `regen`, `dyingscene` y `silverlining`. Esfuerzo: 2 pasos.
+
+**F2-31 · P2 · `punkrocktheory`: decidir.** Qué: dejar escrito el motivo en `fuentes.yaml` (o borrarla). Por qué: apagada sin motivo y M-vivo da 0 álbumes (8 de 10 titulares son sencillos). Valida: test que exige `nota` en toda fuente con `activa: false`. Esfuerzo: 1 paso.
+
+**F2-32 · P2 · Psychedelic Baby: patrón «Ahead of New Album».** Qué: añadir «… Video Ahead of New Album ‘T’» y «… Ahead of Forthcoming LP ‘T’». Por qué: 1 caso real no reconocido en 10 entradas. Valida: test con 3 titulares reales (2 positivos, 1 negativo). Esfuerzo: 1 paso.
 
 <!-- fin F.2 -->
 
-### F.3 Fuentes 53 hasta el final del listado
+### F.3 Fuentes 55–81 del listado (y los servicios que más items dan: yearendlists, Deezer, MusicBrainz, ListenBrainz, Wikipedia)
 
-(pendiente)
+Auditado el 12-dic-2026 por una sola sesión. **Cómo se midió (todo lo de abajo sale de aquí):**
+«lect.» = `data/cache/lecturas/<id>.json` (lecturas guardadas del 6 al 8-dic; la recogida completa) · «estado» = `data/estado_fuentes.json` (8-dic, incremental) ·
+«disc.» = `data/discos.json` (13.013 discos), contando cuántos llevan la fuente en `fuentes[].id`; «solo» = discos cuya **única** fuente es esa ·
+«vivo» = una petición puntual el 12-dic con el User-Agent del proyecto y ≥3 s entre peticiones a la misma web (nada de captchas ni bloqueos saltados) ·
+«código» = leído en `scraper/lectores.py`, `scraper/radar.py`, `scraper/http.py`. Lo que no se pudo medir lo dice «sin medir».
+Peticiones vivas que **fallaron desde esta sesión** (proxy del entorno, no necesariamente la web): `burningmindsgroup.com` (13 s y corte), `countryuniverse.net` (corte del túnel). Por eso esas dos fichas se apoyan solo en lo guardado.
+
+**Un lector para casi todo.** Las 20 fuentes de lista anual, `ucr`, `burningminds`, `escape` y `yearendlists` pasan por `leer_texto` (`lectores.py:241`): baja cada URL de `_urls` (`:192`; con `paginacion.anios` genera una URL por año de `desde` a `hasta`), convierte el HTML en texto con marcas (`html_a_texto`, selector CSS + marcas `**`, `«»`, `##`) y aplica los regex de `patrones` línea a línea (`_items_de_texto`, `:98`). El año sale de la URL (`anio_desde_url`). Las tres reseñas RSS usan `leer_rss` (`:294`): `filtro` y `patrones` sobre el `<title>`. `bandcamp` usa `leer_sonda` (`:501`). Efecto común: **un cambio de maquetación que alter el texto (un `<h2>` que pasa a `<h3>`, un `<strong>` que desaparece, un guion largo por uno corto) no da error: da 0 items o items de menos, y `estado` sigue en «ok»** (medido: `countryuniverse_mejores` 10 de 40 y `louder_mejores` 34 de 50 con estado ok). Ninguna fuente de este tramo envía `If-None-Match`/`If-Modified-Since` (`http.py` no los usa; caché de disco de 20 h por URL solo para respuestas 200, así que **cada 404 se vuelve a pedir en cada ejecución**: 36 peticiones 404 por lectura en este tramo, 24 de ellas de `yearendlists`; medido contando «HTTP 404» en `detalle`).
+**Cadencia de relectura.** Recogida semanal (sábado 05:23 UTC, `semanal.yml`) y reanudación diaria (04:47 UTC); `recoger` guarda cada lectura 30 h (`horas_validez_lecturas`) y la clave incluye el tramo `lectura_desde` (hoy − 21 días en incremental), de modo que **cambia cada día y las listas anuales, que se publican una vez al año, se releen en cada ejecución** (sin medir cuántas peticiones reales: la caché HTTP de 20 h absorbe parte).
+
+#### Listas de fin de año (rol `lista_anual`; publican 1 vez al año, entre diciembre y febrero)
+
+**55 · `escape` (Escape Music – News, rol sello, hardrock).** *Publica:* novedades de un sello AOR/rock melódico; la página `news.htm` es una página única y antigua (302 KB, `Last-Modified` 9-dic y `ETag`; vivo), con cabeceras «COMING 19th FEBRUARY». *Lectura:* HTML, `leer_texto`, una URL, patrón `^COMING <fecha>\n<artista>\n-?<título>$`. *robots:* `/robots.txt` da 404 (sin reglas). *Items:* 1 por lectura (lect.; estado 1), 1 disco en web, 1 solo (disc.). *Solapes:* no medido, pero Burning Minds/Art of Melody y UCR cubren el mismo nicho. *Fragilidad:* alta; el patrón exige fecha, artista y título en tres líneas consecutivas y la página mezcla «COMING IN JUNE», «COMING 25th SEPTEMBER» sin año y párrafos de texto libre; vivo: ~36 apariciones de «COMING» y solo 1 acaba como item (el resto son fechas sin año de años pasados o sin título en la línea siguiente; no se midió cuántas son recuperables). *Se pierde:* los anuncios sin año y los «IN JUNE». *Mejora:* mirar si la web tiene feed o `/new.htm` por disco; mientras, usar `If-Modified-Since` (la web lo ofrece) para leerla solo cuando cambie; 1 item por semana no justifica más.
+
+**56 · `hh_mejores` (Heavy Harmonies – Best CDs).** *Publica:* lista anual de discos de hard rock/AOR, un `.cgi` por año (`/cgi-bin/{año}best.cgi`). *Lectura:* HTML, `anios` 2016–actual, patrón `**Artista – Título.**` (negrita). *robots:* **desde la Action da «prohibida»** (lect. 7-dic: «no permite …/2016best.cgi», 0 páginas, 0 items). Vivo desde esta sesión el `robots.txt` (200) permite todo a `*` y prohíbe a ClaudeBot, GPTBot, anthropic-ai y a una lista larga de agentes antiguos, entre ellos `Mozilla`; el proyecto se identifica como «Mozilla/5.0 (compatible; music-release-tracker…)», y `urllib.robotparser` en local dice *permitido* para ese texto con el archivo de hoy. Que desde la Action diga «prohibida» y desde aquí «permitido» sugiere reglas distintas según la IP (hipótesis, sin demostrar); no se prueba más ni se intenta saltar. *Items:* 0; 0 discos. *Fragilidad:* aunque se abriera, `fuentes-y-generos.md` ya dice que 2016–2018 tienen otro formato (desde 2016 se pediría 3 años que dan 0). *Mejora:* ninguna técnica; es una decisión: dejarla `prohibida` (se respeta) y quitar de `desde` 2016–2018.
+
+**57 · `scm_esenciales` (Saving Country Music – Essential Albums).** *Publica:* «Essential Albums» de country, una entrada por año a final de año (la de 2026 todavía da 404 el 8-dic). *Lectura:* HTML WordPress, `anios` 2020–actual, selector `article`, patrón `^**(MOST ESSENTIAL –)?Artista – «Título»**`. *robots:* permite todo salvo `/wp-admin/`; sitemap en `/sitemap.xml` y `/sitemap.rss` (vivo). *Items:* 170 (lect.): 2020→94, 2021→13, 2022→8, 2023→16, 2024→19, 2025→20; 7 páginas, 1 de ellas 404 (2026). *Web:* 17 discos, 0 solos. *Solapes:* alto con `scm_nominados` y con `scm_radar`/`scm_resenas` (mismo medio). *Fragilidad:* la lista de 2020 da 94 items contra 8–20 de los demás años: otro formato (sin medir si son «menciones»); el patrón depende de `«»` (cursiva) y `**` (negrita) con el guion largo `–`; si el medio pasa a guion corto o a `<h3>`, 0 items. *Se pierde:* los años 2021–2022 con solo 13 y 8 (una lista «Essential» de 8 es sospechosa; sin medir). *Relectura:* 1 vez al año de publicación, se lee cada ejecución. *Mejora:* usar `/sitemap.xml` para descubrir la dirección del año en vez de la plantilla fija; no pedir la URL del año en curso antes del 1-dic.
+
+**58 · `scm_nominados` (SCM – Album of the Year nominees).** *Publica:* nominados al «álbum del año» (un artículo por año, finales de año). *Lectura:* igual que la anterior, patrón `^**Artista – «Título»**` sin el prefijo. *Items:* 36 (lect.): 2025→15, 2026→21; **5 de las 7 URLs (2020–2024) dan 404 en cada ejecución** (la dirección con ese patrón no existe antes de 2025; sin medir si hay otra). *Web:* 34 discos, 2 solos. *Fragilidad:* la de 2026 ya está publicada y leída (21), mientras `scm_esenciales` 2026 aún no: señal de que los nominados salen antes. *Mejora:* `desde: 2025` (quita 5 peticiones inútiles por ejecución) o descubrir URLs por sitemap.
+
+**59 · `holler_mejores` (Holler – Best Country Music Albums).** *Publica:* lista anual de country (`/lists/essentials/best-country-music-albums-{año}/`). *Lectura:* HTML, patrón sobre `<h2-h4>` convertido a `##`: `^#+ (n.)? Artista - Título$`. *robots:* `Allow: /`, `Disallow: /search*`; sitemap y RSS en `/feed/rss.xml` (vivo). *Items:* 25 (lect.), solo 2025; 2024 y 2026 dan 404. *Web:* 25 discos (todos), 1 solo. *Fragilidad:* media; el título del encabezado debe llevar `-` o `–` entre artista y título; un álbum con guion en el título parte mal (sin medir cuántos). *Mejora:* `desde: 2025`; el RSS de la web sirve para saber cuándo sale la edición 2026.
+
+**60 · `countryuniverse_mejores` (Country Universe – The Forty Best Country Albums).** *Publica:* 40 mejores discos de country, una entrada al año (31-ene-2026 para los de 2025), **URL fija escrita a mano** (`anio_escrito`). *Lectura:* HTML, selector `article`, patrón `^**Artista**\n«Título»`. *robots:* permite todo salvo `/wp-admin/`, `/wp-includes/`. *Items:* **10 de 40** (lect.), 8 en web, 0 solos. *Fragilidad:* **perdemos 30 de los 40 con estado «ok»**; causa sin diagnosticar (la petición viva falló desde esta sesión): probablemente solo los diez primeros llevan el formato `**Artista**\n«Título»` y el resto otra marca. *Mejora:* diagnosticar con la página guardada; descubrir la URL de cada año con el sitemap de WordPress en vez de editarla a mano.
+
+**61 · `rushonrock_mejores` (Rush On Rock – best melodic rock albums).** *Publica:* lista anual (21-dic-2025 para 2025), URL fija a mano. *Lectura:* patrón `^## n. Artista – «Título»`, con `puesto`. *robots:* permite todo salvo `/wp-admin/`. *Items:* 10 (lect.), 10 en web, 0 solos. *Fragilidad:* el medio titula «the best melodic rock albums»: no sabemos si son 10 o más; sin medir. *Mejora:* igual que 60 (sitemap).
+
+**62 · `louder_mejores` (Classic Rock/Louder – 50 best rock albums).** *Publica:* 50 mejores discos de rock del año, una página por año (`classic-rock-50-best-albums-{año}`; 2026 aún 404). *Lectura:* patrón `^**Artista - Título (Sello)**`. *robots:* permite casi todo (`Disallow` de rutas técnicas). *Items:* **34 de 50** (lect.; 2 páginas, 1 de ellas 404), 32 en web, 0 solos. *Fragilidad:* faltan 16 con estado ok: el patrón no admite títulos con paréntesis (`[^*\n(]`) ni guiones largos ni sello vacío (sin medir cuáles). *Mejora:* reescribir con regex tolerante y medir contra el número 50.
+
+**63 · `grtr_mejores` (Get Ready to ROCK! – Reviewer Selections).** *Publica:* selecciones de los reseñadores, una entrada de blog por año (`?p=105829`, número de entrada, **URL fija**). *Lectura:* patrón con mayúsculas: `^Reseñador: **ARTISTA Título**`. *robots:* `Disallow:` vacío; sitemap en `/blog/sitemap.xml` (vivo). *Items:* 5 (lect.), 5 en web, 0 solos. *Fragilidad:* muy alta; depende de que el nombre del artista esté en MAYÚSCULAS y el título en minúsculas. *Mejora:* descubrir la entrada del año por sitemap; probar un patrón menos rígido.
+
+**64 · `paste_mejores` (Paste – The 50 best albums).** *Estado:* **bloqueada** (`cf-mitigated: challenge`, Cloudflare; lect. 7-dic, 0 items). Su `robots.txt` además prohíbe `anthropic-ai`, `GPTBot` y `ChatGPT-User`. Regla del proyecto: parar y no saltarlo. *Efecto:* una petición por ejecución que acaba en bloqueo y marca el host `hosts_bloqueados`. *Mejora:* apagar (`activa: false`, con el motivo) y comprobar una vez al mes con una sonda; así no consume la ejecución ni ensucia `validar`.
+
+**65 · `bpm_mejores` (Beats Per Minute – Top 50 albums).** *Publica:* top 50 del año (2026 aún 404). *Lectura:* dos patrones sobre encabezados `## n.` + `## Artista – «Título»`, con `puesto`. *robots:* permite todo salvo `/wp-admin/`, `/wp-includes/`, plugins. *Items:* 48 de 50 (lect.), 40 en web, 0 solos. *Fragilidad:* 2 de 50 no se leen (sin diagnosticar). *Mejora:* medir cuáles y ajustar el segundo patrón.
+
+**66 · `yearendlists` (Year End Lists – agregador de listas de discos del año: Mojo, Uncut, Decibel, AllMusic, Clash…).** Ficha profunda más abajo («Servicios no listados como fuente… yearendlists»).
+
+**67 · `shfl` (Shfl – selección de músicos y críticos).** *Publica:* discos elegidos por músicos y críticos, página `/year/{año}`. *Lectura:* HTML con enlaces, patrón `⟦…/album/…⟧Título\nArtista`. *robots:* permite `/`; prohíbe `/list/`, `/lists/`, `/best-of`, `/search`; las rutas `/year/` y `/album/` no están prohibidas. *Items:* 40 (lect.): 20 de 2025 y 20 de 2026; 32 en web, 0 solos. *Fragilidad:* media (depende de que cada álbum sea un enlace `/album/`). *Cadencia:* es una selección, se actualiza a lo largo del año (sin medir cuándo). *Mejora:* `sitemap.xml` (lo anuncia el robots) para ver fechas de cambio y no releer si no cambió.
+
+**68–72 · `rmr_blues`, `rmr_country`, `rmr_folk`, `rmr_bluegrass`, `rmr_bluesrock` (Roots Music Report – Top Album Chart del año).** *Publican:* ranking anual de 50 discos por género a partir de las listas de las radios que informan; `hasta: anterior` = solo años cerrados (hoy 2025; 2026 en enero). *Lectura:* página `print_chart/.../yearly/{año}` convertida a celdas `|`, patrón `puesto | título | artista | sello | género`. *robots:* `/charts/` permitido expresamente («we allow /articles/, /bands/, /charts/»). *Items (lect.):* 50 cada una; *web:* blues 35, country 23, folk 17, bluegrass 22, blues-rock 23 discos; *solos:* 0, 0, 0, 1, 3. *Solapes:* `rmr_bluegrass` y `rmr_country` marcadas ambas «country» comparten discos; `rmr_blues` y `rmr_bluesrock` también (sin medir el cruce). *Fragilidad:* media; la última columna `género` falta en `rmr_bluesrock` (el patrón es distinto). *Pierde:* un ranking de año cerrado llega 1 vez al año, **no sirve como detector de novedades**; las listas semanales/mensuales del mismo sitio (`/charts/` está permitido) no se han probado (sin medir si existen con esa ruta). *Mejora:* probar las listas mensuales de `print_chart` como señal de lanzamientos recientes.
+
+**73 · `rushonrock_blues` (Rush On Rock – best blues albums).** Igual que 61: URL fija (10-ene-2026), 10 items (lect.), 6 en web, 2 solos; dos patrones (con y sin `##`). Mismas mejoras.
+
+**74 · `synthpopfanatic_mejores` (Synthpop Fanatic – 25 best synthpop albums).** *Publica:* top 25 anual (enero). *Lectura:* patrón multilínea `^NN\nArtista\nTítulo\n`. *robots:* `Disallow:` vacío; sitemap `sitemap_index.xml`. *Items:* 25 de 25 (lect.), 22 en web, 1 solo; 2026 da 404. *Fragilidad:* media-alta: depende de que cada ficha sea tres líneas seguidas sin línea intermedia (un «Label:» entre medias rompe todo).
+
+**75 · `postpunk_mejores` (Post-Punk.com – The best of the year).** *Publica:* lista anual (enero). *Lectura:* patrón `^\d{1,2}\. Artista – Título$`. *robots:* `Disallow:` vacío; sitemap `sitemap_index.xml`. *Items:* 35 (lect.), 24 en web, 0 solos; 2026 da 404. *Fragilidad:* el patrón admite hasta dos cifras; si la lista pasa a 3 cifras o cambia de guion, se pierde sin aviso.
+
+**76 · `bandcamp` (sonda, rol `sonda`).** *Qué hace:* una petición sin caché a `newwestrecords.bandcamp.com/music`; devuelve 0 items a propósito, solo guarda «responde HTTP 200» (estado ok, lect. 6-dic). *Coste:* 1 petición cada ejecución. Sirve para que `validar` avise cuando Bandcamp bloquee. Sin medir hoy (regla: ≤1 petición cada 4 s).
+
+#### Listados y reseñas
+
+**77 · `ucr_lanzamientos` (Ultimate Classic Rock – New Music Releases, calendario anual).** *Publica:* **una sola página por año** con el calendario completo de lanzamientos de rock y metal (662 KB; `dateModified` 7-dic; vivo). *Lectura:* HTML, recorta desde «Who's Releasing New Rock Records», `cabecera_fecha` = «Jan 2» etc., patrón `Artista, Título (extra)`; `excluir` quita libros, DVD, reediciones, box. *robots:* permite casi todo; **`Crawl-delay` solo para WOXABot**; sitemap oficial. *Items:* 686 (lect.): 658 pares únicos, fechas 2-ene a 18-dic-2026. *Web:* 280 discos, **145 solos** (la mayor aportación única del tramo de listados). *Solapes:* con Wikipedia, MusicBrainz y Deezer; 135 ya están en otras. *Fragilidad:* media; `texto.desde` es el literal «Who's Releasing New Rock Records»: si cambia el entradilla, se lee la página desde el principio (más basura) o no se lee nada; `fecha` sin año se completa con `anio_desde_url`. *Relectura:* cada cuánto cambia: sin medir (solo se sabe que se modificó el 7-dic); se lee en cada ejecución diaria. *Se pierde:* el año 2027 no se pide hasta que exista (`hasta: actual`); en diciembre ya anuncian lanzamientos de enero y no se leen. *Mejora:* pedir también `{año+1}` si la fecha es ≥ 1-nov; `If-Modified-Since`/`ETag` (no devuelve cabecera `ETag` en vivo: la comprobación sería por `dateModified` del JSON-LD).
+
+**78 · `burningminds_aor` (Burning Minds / Art of Melody Music – lanzamientos).** *Publica:* ficha de lanzamientos de su sello (AOR/melodic rock/westcoast): «Artista - Título\nRelease date: dd-mm-aaaa». *Lectura:* HTML, `dia_primero: true`, una URL. *robots:* `/robots.txt` devuelve una página HTML (no hay reglas; el lector lo trata como sin restricciones). *Items:* 4 (lect.; fechas 30-ene-2026 a 22-ene-2027), 4 en web, 3 solos. *Fragilidad:* vivo no medible hoy (la conexión falló); lo guardado dice que la página enseña pocos discos. *Mejora:* mirar si hay lista histórica o RSS; con 4 items por carga, relectura semanal basta.
+
+**79 · `beatsperminute` (BPM – reseñas, RSS).** *Publica:* ~30 entradas cada 6 semanas en el feed (vivo: 30 `<item>` entre 20-oct y 4-dic); solo «Album Review: …» interesan (355 de unas 900 entradas leídas (30 páginas × 30, estimado)). *Lectura:* RSS `…/feed/?paged=2…40`; filtro `^Album Review`; patrón `Artista – Título`; se corta cuando la página entera es anterior a `desde`. *robots:* permite todo salvo admin/plugins. *Items:* 355 (lect., 30 páginas, desde 15-oct-2024) / 41 (estado, incremental). *Web:* 251 discos, 13 solos. *Fragilidad:* alta en el patrón (títulos con «Various Artists» o con «&» / paréntesis, p. ej. «Original Motion Picture Score» se incluye; no se filtran bandas sonoras). **`www.beatsperminute.com` responde 301 a `beatsperminute.com`**: cada una de las ~30 páginas son 2 peticiones y dos «hosts» distintos para el candado. *Soporte HTTP:* `ETag` y `Last-Modified` (vivo), sin usar. *Mejora:* URL final sin `www`; condicional por `If-None-Match`; probar el feed por categoría de reseñas (`/category/reviews/feed/`; sin probar).
+
+**80 · `folkandtumble` (Folk and Tumble – reseñas folk/americana/blues, RSS).** **Hallazgo: el dominio está suspendido hoy.** Vivo 12-dic: `GET /robots.txt` y el feed devuelven `302 → /cgi-sys/suspendedpage.cgi` (página de cuenta suspendida de cPanel). La lectura del 8-dic (18 items, 2026-09-09 a 2026-12-08) **está en la caché y por eso sigue figurando «ok»**; estado 18 items (lect.), 15 discos en web, 2 solos. *Efecto:* la fuente dejará de aportar y el sistema no se entera hasta que caduquen las lecturas guardadas. *Mejora:* apagar la fuente y detectar una redirección a `suspendedpage` o a otro dominio como estado «caída».
+
+**81 · `folking` (Folking.com – reseñas folk, RSS).** *Publica:* ~1 reseña cada 2–3 días. **Su feed solo trae 1 entrada por página** (vivo: `/feed/` 1 `<item>`, fecha 9-dic; `?paged=2` otra, 7-dic), así que 40 páginas = 40 peticiones = 40 entradas, 36 de ellas reseñas (lect.: 36 items, desde 6-oct-2026 solamente; la ventana pide desde 2025-01). *robots:* permite todo salvo `wp-admin` y rutas de calendario. `www.folking.com` responde 301 a `folking.com`. *Web:* 21 discos, 5 solos. *Se pierde:* todo lo anterior al 6-oct-2026 (el RSS no llega). *Mejora medida:* **la API REST de WordPress responde** (`/wp-json/wp/v2/posts?per_page=100`, vivo: 100 entradas en 1 petición, desde 6-jul-2026): 1 petición en lugar de 40 y más historia (`?page=2…` para atrás; `?after=` para incremental).
+
+### Servicios más grandes (los que dan más items): ficha profunda
+
+**Aviso de cifras.** `docs/arquitectura.md` §8 dice 77.563 items, de ellos 32.797 de `yearendlists`, 11.001 de `radar_deezer` y 8.364 de `radar_musicbrainz` (carga #96, que **no está en la rama `datos`**). Las lecturas guardadas que sí pude medir suman **50.249 items** (6–8 dic): `yearendlists` 14.213, `radar_deezer` 10.767, `radar_musicbrainz` 3.200, `wikipedia` 1.793, `radar_listenbrainz` 469. La diferencia de `yearendlists` (18.584 items = 57 %) tiene explicación medible, más abajo; la de los radares (sin medir) es otra carga con otra ventana.
+
+**`radar_deezer` (fuente 49; 10.767 items → 10.666 pares únicos → 8.050 discos en web, 2.108 solos).**
+- *Qué publica:* discografía de cada artista (`/artist/{id}/albums?limit=50`), por artista conocido y por «vecinos» (artistas relacionados que salen en ≥2 de los nuestros).
+- *Cómo se lee:* `leer_radar_deezer` (`radar.py`), API JSON pública sin clave; identifica el artista por nombre normalizado (`/search/artist?limit=5`, solo si hay un único candidato exacto), guarda `ids` y `relacionados` en `data/cache/radar_deezer.json` (7.620 nombres, 6.546 con id: **1.074 sin id por homónimos, 14 %**), y se queda con `record_type == album` en la ventana.
+- *robots:* `api.deezer.com/robots.txt` = `Disallow: /*` (solo permite `/robots.txt` y `/status.txt`); el proyecto la trata como API documentada (`apis_documentadas`, `developers.deezer.com`). Es un **riesgo de términos a decidir**, no técnico: la regla del usuario es «respetar robots.txt»; hoy se salta por la excepción de APIs.
+- *Carga:* 10.348 peticiones por lectura (lect., `paginas`): 4.428 artistas propios + 6.000 vecinos (tope `vecinos.max: 6000` alcanzado: es el techo). Latencia medida vivo: **0,28–0,34 s por petición**; con el candado de 0,25 s entre inicios, **una fuente en serie rinde ~3,4 peticiones/s → ~50 min** (10.348 × 0,3 s) en una lectura que ocupa un solo hilo (de los 6 de `hilos_fuentes`). *¿Por qué en serie?* porque todo está dentro de **una sola fuente**: `hilos_fuentes` reparte *fuentes distintas*, no peticiones dentro de una (`recoger.py:194`), y `leer_radar_deezer` hace un `for` normal; en MusicBrainz sí se paraleliza dentro de la fuente (`hilos: 4` en `leer_radar`). Como el candado impone 0,25 s por host, paralelizar con 4 hilos solo ahorraría la latencia (~15 %, 50→43 min); **para ganar de verdad hay que bajar el intervalo**: el límite publicado es 50 peticiones/5 s (10/s), el proyecto usa 4/s; a 0,12 s con 4 hilos serían ~21 min (sin medir en vivo con carga).
+- *Rendimiento por petición (medido cruzando con `discos.json` por artista+título normalizados):* artistas propios 9.172 items → 6.211 en web (1.568 solos); **vecinos 1.595 items (1.014 artistas) → solo 155 en web (88 solos) con 6.000 peticiones = 58 % del gasto de la fuente**. Cada disco que solo aporta un vecino cuesta ~68 peticiones (6.000 / 88), frente a ~0,7 por disco en web de un artista propio (4.428 / 6.211); nombres de interés tomados del estado de hoy, por lo que es aproximado.
+- *Se pierde:* `limit=50` sin paginar: 2 artistas tienen exactamente 50 items en la lectura (`Felt`, `Phyllomedusa`) y 3 ≥ 40: **hay artistas truncados** (sin medir cuántos más con >50 álbumes: Deezer no ordena por fecha; vivo: el artista de prueba con id 27 devolvió 38 álbumes en orden no cronológico). Las lecturas con 50 items se deberían repetir con `index=50`. Los 1.074 homónimos sin id no se resuelven. `tipo` solo «album»: EP y sencillos se ignoran por diseño.
+- *Relectura:* `relacionados` se refresca cada 30 días, pero todos se rellenaron entre el 4 y el 8-dic (2.782 el 4-dic, 2.170 el 7-dic…): **vuelven a caducar en oleada** el 3–7 de enero (4.428 peticiones extra de golpe).
+- *Solapes:* con MusicBrainz y ListenBrainz en discos de artistas conocidos (5.520 discos de la web tienen 1 sola fuente; 2.108 de ellos son de Deezer).
+- *Mejoras:* paginar artistas con 50; paralelizar (bajar el intervalo a lo permitido); `/editorial/{genre}/releases` y `/chart` de Deezer como lista general (sin probar); no pedir vecinos si ya hay discos por artista; escalonar el refresco de `relacionados`.
+
+**`radar_musicbrainz` (fuente 47; 3.200 items → 3.196 pares → 6.453 discos con la etiqueta en `fuentes`; 940 solos).**
+- *Qué es:* lanzamientos de `release-group` con `firstreleasedate` en la ventana (consulta Lucene `firstreleasedate:[a TO b] AND primarytype:album`), troceados por meses y partidos por la mitad si superan el tope de 500.
+- *Lectura:* `leer_radar` (`radar.py`), API JSON; filtro: artista con id/nombre de géneros nuestros o `etiquetas_disco` (synthwave…); 4 hilos pero el candado de MusicBrainz (1,1 s) lo limita.
+- *Carga:* 31 tramos mensuales (lect.), ~3.200 items y «4.608 artistas por id y 4.900 por nombre»; estado: 502 consultas MusicBrainz de todo el sistema en la lectura incremental. Peticiones reales del radar: sin medir (`paginas` cuenta tramos, no peticiones).
+- *Aviso de medición:* 6.453 discos llevan `radar_musicbrainz` pero solo 2.495 tienen su `mbid` entre los 3.200 items guardados: los otros 3.958 la llevan por otra carga u otra vía (sin diagnosticar), así que los «940 solos» no son una medida limpia del aporte.
+- *Pierde:* el filtro por artista conocido deja fuera artistas nuevos sin etiquetas (documentado en el docstring: de 100 álbumes de synthwave solo 5 estaban); la mejora ya aplicada `etiquetas_disco` solo cubre synthwave. *Mejora:* el volcado JSON de `release-group` (propuesto en §8) en vez de 31+ consultas con tope de 500; filtro por etiqueta del disco para todos los géneros de la taxonomía, no solo los 8 de synthwave.
+
+**`radar_listenbrainz` (fuente 48; 469 items → 468 pares → 374 discos, 71 solos).**
+- *Qué es:* `GET api.listenbrainz.org/1/explore/fresh-releases/?release_date=…&days=7&past=true&future=…&sort=release_date`, una petición por semana de `-28` a `+90` días: 16 peticiones. `robots.txt` = 410 (sin reglas); es API documentada. Límite medido vivo: 30 peticiones por ventana (`x-ratelimit-limit: 30`); el proyecto usa 1 s entre peticiones.
+- *Medido vivo:* una semana trae **1.189 lanzamientos (515 KB, 2 s)**; con `days=90` una sola respuesta trae 38.720 (16,7 MB, 2,4 s) — o sea que el filtro (`release_tags`/artistas conocidos) se hace en el cliente: de unos 19.000 lanzamientos de 16 semanas (estimado: 1.189 × 16) se guardan 469 (≈2,5 %). `cache-control: s-maxage=300`.
+- *Se pierde:* lo que no lleva etiqueta de género de nuestra taxonomía en `release_tags` y cuyo artista no conocemos. *Mejora:* ninguna para el filtrado en origen (la API no filtra por etiqueta); sí leer menos: `days=7` de las semanas ya leídas no cambia mucho; 16 MB por lectura es el coste.
+
+**`wikipedia` (fuente 27; 1.793 items → 1.792 pares → 2.399 discos, 169 solos).**
+- *Qué publica:* las páginas «List of {año} albums» (por año o por mitades); `leer_texto`, selector `.mw-parser-output`, `cabecera_fecha` por mes, patrón `Artista | «Título» | Género | Sello`. *robots:* la API `w/api.php` está en `apis_documentadas`; las páginas HTML no; las lee con el candado por defecto (2 s).
+- *Items:* 6 páginas (lect.): las páginas 2025 y 2027 en dos mitades dan 404 (el año 2025 es de una sola página). *Web:* 2.399 discos llevan la etiqueta (más que items: llegan de cargas previas con más años). *Fragilidad:* alta; la tabla depende de columnas fijas; si Wikipedia reordena columnas o añade «Notas», 0 items. Wikipedia ofrece `action=parse&prop=wikitext` y `ETag`: sin probar. Tiene otra ficha en F.2; aquí solo las cifras medidas.
+
+**`yearendlists` (fuente 66; 14.213 items → 4.315 pares únicos → 572 discos en web, 20 solos).**
+- *Qué publica:* agregador con ~400 listas de «mejores discos» de medios (Mojo, Uncut, Decibel, AllMusic, Clash, Aquarium Drunkard…); cada lista tiene su propia ficha con enlaces `/artists/<slug>-<uuid>` y `/albums/<slug>-<uuid>`.
+- *Cómo se lee:* `leer_texto` + `detalle` (`lista_por_item`): índice por año `category/{año}-albums` (+ `/page/n` hasta 8), 64 peticiones; después abre **cada lista** (tope `max: 1100`) y saca `artista`/`título` por los enlaces de la ficha. *robots:* `Disallow: /search`; nada contra el resto. *Tiempo:* si se abrieran 400 listas a 2 s, ~13 min solo de listas ya cerradas.
+- *Reparto:* 400 listas distintas, 35,5 items por lista de media (máx. 213: «Aquarium Drunkard: 2022 Year in Review»). **Los 14.213 items son solo de los años 2019–2022** (3.102, 3.875, 3.824, 3.412). **No hay ni una lista de 2023, 2024, 2025 ni 2026** en la lectura guardada, aunque el índice de esos años tiene 2–6 páginas (detalle: solo 404 a partir de las páginas 3–8). Los 572 discos de la web con esta fuente son **todos de 2026**: llegan de una carga anterior (#96, 32.797 items) y se mantienen por fusión; la lectura actual ya no los refresca. Pares repetidos: 1.110 aparecen en ≥3 listas (Fiona Apple *Fetch the Bolt Cutters* 77 listas); es información útil («coincidencia de críticos») y barata.
+- *¿Por qué 14.213 items para 4.315 discos?* Cada lista cuenta por separado (`lista_por_item`): el mismo disco sale tantas veces como listas lo incluyan (media 3,3 por par). No es duplicado, es señal; pero todo lo leído es de listas de 2019–2022, fuera de la ventana (2025–2027).
+- *Fragilidad (vivo, 12-dic):* **las páginas HTML `category/{año}-albums` y `/page/n` devuelven hoy una página idéntica para cualquier año** (28 listas de 2026 de cine, series y libros; ninguna de álbumes; con y sin el User-Agent del proyecto). El lector ya no encuentra tarjetas de álbumes: es la explicación más probable de las listas 2023–2026 perdidas, aunque el 6-dic había páginas 2019–2022 válidas (sin diagnosticar cuándo cambió). En cambio **sí funcionan el RSS por categoría** `category/{año}-albums.rss` (50 items, `ETag` débil, vivo, fechas desde 17-dic-2025 hasta 17-jul-2026 para 2025) **y la ficha de lista** (`/2025/robert-christgau-dean-s-list-2025`: 66 enlaces `/albums/`, formato igual al esperado por el patrón de `detalle`).
+- *Dato nuevo:* cada álbum de la ficha va como `/albums/<slug>-<uuid>`; el uuid podría ser el id de MusicBrainz del álbum (mis dos consultas a MusicBrainz dieron 404 como `release-group` y 503 de saturación para `release`; sin confirmar). Si lo fuera, ahorraría la búsqueda del disco en MusicBrainz.
+
+**Servicios con robots y términos (resumen):** Deezer `Disallow: /*` (riesgo); MusicBrainz API documentada (≤1 petición/s, UA con contacto); ListenBrainz sin robots (410), límite 30 por ventana; Wikipedia HTML con candado de 2 s; yearendlists `Disallow: /search`.
+
+### Tabla resumen de F.3
+
+| Fuente | Items (lect.) | Discos en web / solos | Riesgo | Acción principal |
+|---|---:|---:|---|---|
+| escape | 1 | 1 / 1 | Alto (patrón rígido) | revisar patrón; `If-Modified-Since` |
+| hh_mejores | 0 | 0 / 0 | Prohibida por robots en la Action | dejarla; quitar 2016–2018 |
+| scm_esenciales | 170 | 17 / 0 | Medio (2020 = 94 items) | revisar 2020; sitemap |
+| scm_nominados | 36 | 34 / 2 | Bajo; 5 404 por carga | `desde: 2025` |
+| holler_mejores | 25 | 25 / 1 | Bajo; 2 404 | `desde: 2025` |
+| countryuniverse_mejores | 10 | 8 / 0 | **Alto: 10 de 40** | diagnosticar; sitemap |
+| rushonrock_mejores | 10 | 10 / 0 | Medio (URL a mano) | sitemap |
+| louder_mejores | 34 | 32 / 0 | **Alto: 34 de 50** | regex tolerante |
+| grtr_mejores | 5 | 5 / 0 | Alto (URL a mano + mayúsculas) | sitemap |
+| paste_mejores | 0 | 0 / 0 | Bloqueada (Cloudflare) | apagar + sonda mensual |
+| bpm_mejores | 48 | 40 / 0 | Bajo (48 de 50) | medir 2 que faltan |
+| yearendlists | 14.213 | 572 / 20 | **Alto: sin listas 2023–2026; HTML índice roto hoy** | pasar a RSS por categoría |
+| shfl | 40 | 32 / 0 | Medio | sitemap |
+| rmr ×5 | 250 | 120 / 4 | Bajo (anual, no novedades) | probar listas mensuales |
+| rushonrock_blues | 10 | 6 / 2 | Medio (URL a mano) | sitemap |
+| synthpopfanatic_mejores | 25 | 22 / 1 | Medio | `desde` correcto |
+| postpunk_mejores | 35 | 24 / 0 | Medio | revisar patrón |
+| bandcamp (sonda) | 0 | 0 / 0 | n/a | mantener |
+| ucr_lanzamientos | 686 | 280 / 145 | Medio (`texto.desde`) | pedir año+1 en nov-dic |
+| burningminds_aor | 4 | 4 / 3 | Medio (sin medir hoy) | revisar página |
+| beatsperminute | 355 | 251 / 13 | Medio; 301 www | URL final; ETag |
+| folkandtumble | 18 | 15 / 2 | **Dominio suspendido** | apagar; detectar «caída» |
+| folking | 36 | 21 / 5 | **Alto: 1 entrada por página** | API REST de WordPress |
+| radar_deezer | 10.767 | 8.050 / 2.108 | Medio (robots `Disallow: /*`; truncado a 50) | paralelizar + paginar |
+| radar_musicbrainz | 3.200 | 6.453* / 940* | Medio (tope 500) | volcado JSON |
+| radar_listenbrainz | 469 | 374 / 71 | Bajo | ninguna |
+| wikipedia | 1.793 | 2.399 / 169 | Medio (columnas fijas) | probar `wikitext` |
+
+\* La etiqueta de MusicBrainz también viene de cargas anteriores (ver ficha).
+
+### Tareas propuestas F.3 (una por cambio; esfuerzo en pasos = cambios con pruebas)
+
+Los identificadores son provisionales (`N9.81-F3-nn`). Prioridad: P0 = pérdida de datos hoy; P1 = fiabilidad o tiempo; P2 = mejora.
+
+1. **F3-01 (P0) Apagar `folkandtumble`.** Qué: `activa: false` con el motivo (dominio suspendido, 12-dic). Por qué: sigue «ok» con la lectura guardada y dejará de aportar sin avisar. Validación: `python -m scraper.validar` sin esa fuente; prueba de que ninguna fuente activa responde 302 a `suspendedpage`. Esfuerzo: 1 paso.
+2. **F3-02 (P0) Estado «caída» para dominio suspendido o redirigido.** Qué: en `http.py`/`leer_fuente`, tratar un 3xx hacia `cgi-sys/suspendedpage.cgi` u otro dominio como `error`, y no reutilizar la lectura guardada cuando una fuente que antes daba items ahora está caída. Validación: prueba unitaria con respuesta simulada. Esfuerzo: 2 pasos.
+3. **F3-03 (P0) `yearendlists`: leer por RSS de categoría.** Qué: sustituir las 64 páginas HTML por `category/{año}-albums.rss` (50 items, `ETag`) y abrir solo las fichas de lista nuevas. Por qué: el HTML índice devuelve hoy una página genérica de cine y no hay listas de 2023–2026 en la lectura. Validación: items de 2025 y 2026 > 0 en la lectura; test con una muestra del RSS guardada. Esfuerzo: 3 pasos.
+4. **F3-04 (P0) `yearendlists`: alerta de caída de items.** Qué: `validar` compara items con la lectura anterior y avisa si bajan >30 % o si faltan años de la ventana. Por qué: se perdió el 57 % sin ningún aviso. Validación: prueba con lecturas simuladas. Esfuerzo: 2 pasos.
+5. **F3-05 (P1) `yearendlists`: caché permanente de listas cerradas.** Qué: guardar la lista de un año pasado una vez y no volver a abrirla (400 peticiones de ~2 s evitadas por lectura). Validación: segunda lectura sin peticiones a esas URLs. Esfuerzo: 2 pasos.
+6. **F3-06 (P1) `yearendlists`: limitar años a la ventana + 1 año de contexto.** Qué: `desde: ventana` en vez de 2019 (82 % de los items son de 2019–2022, fuera de ventana). Por qué: tiempo; valor para «Lo mejor del año» por decidir. Validación: `listas_anuales.json` conserva los años históricos que ya tenga (no borra). Esfuerzo: 1 paso.
+7. **F3-07 (P2) `yearendlists`: aprovechar el uuid de `/albums/`.** Qué: guardar `/albums/<slug>-<uuid>` como candidato de `mbid` tras comprobar con una muestra de 20 si es id de MusicBrainz. Por qué: ahorra búsquedas de MusicBrainz. Validación: porcentaje de aciertos medido y guardado en un test. Esfuerzo: 2 pasos.
+8. **F3-08 (P2) `yearendlists`: usar la señal «número de listas».** Qué: guardar el nº de listas por disco (1.110 pares en ≥3 listas) como campo de popularidad. Validación: `validar` comprueba que se rellena. Esfuerzo: 2 pasos.
+9. **F3-09 (P0) `folking`: leer por la API REST de WordPress.** Qué: `/wp-json/wp/v2/posts?per_page=100&after=<fecha>` en lugar de 40 páginas de RSS de 1 entrada. Por qué: 1 petición contra 40; hoy solo llega al 6-oct-2026 y la ventana pide desde 2025. Validación: items desde 2025-01 > los 36 actuales. Esfuerzo: 3 pasos (lector JSON genérico para WordPress, que también sirve a otras revistas).
+10. **F3-10 (P1) `folking` y `beatsperminute`: URL final sin `www`.** Qué: cambiar a `folking.com` y `beatsperminute.com` (301 hoy). Por qué: cada página son 2 peticiones y 2 candados. Validación: `estado_fuentes` sin redirecciones. Esfuerzo: 1 paso cada una (2 en total).
+11. **F3-11 (P1) Peticiones condicionales (`ETag`/`If-Modified-Since`) en `http.py`.** Qué: guardar `ETag`/`Last-Modified` por URL y enviar `If-None-Match`; si es 304 reutilizar. Por qué: ninguna fuente lo usa; `beatsperminute`, `escape`, `yearendlists.rss` y `folking` lo ofrecen (vivo). Validación: test con servidor simulado. Esfuerzo: 3 pasos.
+12. **F3-12 (P1) Cachear los 404 de años aún no publicados.** Qué: guardar el 404 de una URL de año 7 días. Por qué: 36 peticiones 404 por lectura en este tramo. Validación: segunda lectura sin repetirlas. Esfuerzo: 1 paso.
+13. **F3-13 (P1) `scm_nominados`: `desde: 2025`.** Qué: quitar 2020–2024 (404). Validación: 0 404 en `detalle`. Esfuerzo: 1 paso.
+14. **F3-14 (P1) `holler_mejores`: `desde: 2025`.** Mismo cambio; 2 peticiones 404 menos. Esfuerzo: 1 paso.
+15. **F3-15 (P1) `scm_esenciales`: revisar el año 2020 (94 items) y no pedir 2026 antes del 1-dic.** Validación: máximo 25 items por año en `validar` o se justifica. Esfuerzo: 2 pasos.
+16. **F3-16 (P0) `countryuniverse_mejores`: leer los 40.** Qué: diagnosticar con la página guardada por qué solo salen 10 y ajustar el patrón. Validación: 40 items (el título dice «forty»). Esfuerzo: 2 pasos.
+17. **F3-17 (P0) `louder_mejores`: leer los 50.** Qué: regex tolerante (paréntesis, guiones largos). Validación: 50 items. Esfuerzo: 2 pasos.
+18. **F3-18 (P1) `bpm_mejores`: recuperar los 2 que faltan.** Validación: 50 items. Esfuerzo: 1 paso.
+19. **F3-19 (P1) Validar el tamaño esperado de cada lista.** Qué: campo `esperados:` (50, 40, 25…) en `fuentes.yaml` y comprobación de que se leen ≥90 %. Por qué: estado «ok» con 20 % de los items. Validación: `validar`. Esfuerzo: 2 pasos.
+20. **F3-20 (P1) Descubrir la URL anual por sitemap** en `countryuniverse_mejores`, `rushonrock_mejores`, `rushonrock_blues` y `grtr_mejores` (hoy a mano cada año). Qué: opción `descubrir: {sitemap, patron}` en `_urls`. Validación: encuentra la entrada de 2025 sin URL escrita. Esfuerzo: 3 pasos.
+21. **F3-21 (P1) `scm_esenciales`, `scm_nominados`, `holler_mejores` y demás con plantilla de año: no pedir el año en curso antes de su mes de publicación.** Qué: `desde_mes` en `paginacion.anios`. Validación: sin 404 del año en curso. Esfuerzo: 1 paso.
+22. **F3-22 (P1) `paste_mejores`: apagar y sonda mensual.** Qué: `activa: false` con motivo y una sonda mensual sin saltarse el bloqueo. Validación: `validar` sin «bloqueada» permanente. Esfuerzo: 1 paso.
+23. **F3-23 (P2) `hh_mejores`: quitar 2016–2018 y documentar la decisión.** Validación: sin «prohibida» por años que ni dan datos. Esfuerzo: 1 paso.
+24. **F3-24 (P2) Comprobar la regla de robots con la «token» del producto.** Qué: probar si `user-agent` «Mozilla/…» contra reglas heredadas (`User-agent: Mozilla`) causa los «prohibida»; decisión del usuario sobre si afinar la comprobación. Validación: informe de qué webs cambian de estado, sin cambiarlas. Esfuerzo: 1 paso (informe) + decisión.
+25. **F3-25 (P1) `ucr_lanzamientos`: pedir `{año+1}` desde el 1-nov.** Validación: aparecen items de enero del año siguiente cuando exista la página. Esfuerzo: 1 paso.
+26. **F3-26 (P1) `ucr_lanzamientos`: no depender de la frase `texto.desde`.** Qué: cortar por la primera cabecera de mes si la frase no está; avisar. Validación: prueba con la página sin la frase. Esfuerzo: 1 paso.
+27. **F3-27 (P2) `escape`: revisar el patrón y usar `If-Modified-Since`.** Validación: items recuperables medidos (1 de ~36 «COMING» hoy). Esfuerzo: 2 pasos.
+28. **F3-28 (P2) `burningminds_aor`: medir la página y buscar histórico/RSS.** Validación: items por carga > 4 o justificación. Esfuerzo: 1 paso (cuando la conexión funcione).
+29. **F3-29 (P2) `rmr_*`: probar listas mensuales de `print_chart`.** Qué: ver si existen y sirven de señal de lanzamientos recientes. Validación: una muestra guardada y un `lector` nuevo si compensa. Esfuerzo: 2 pasos.
+30. **F3-30 (P2) `rmr_bluesrock`: añadir la columna género al patrón.** Validación: `genero` relleno. Esfuerzo: 1 paso.
+31. **F3-31 (P2) `shfl`, `synthpopfanatic_mejores`, `postpunk_mejores`: tests con muestra guardada.** Una muestra de la página por fuente en `tests/` y prueba de que el patrón saca N items (detecta el cambio de maquetación antes que la recogida). Esfuerzo: 3 pasos (uno por fuente).
+32. **F3-32 (P0) `radar_deezer`: paginar los artistas con 50 álbumes.** Qué: si `len(data) == 50`, pedir `index=50…`. Validación: ningún artista con exactamente 50 items. Esfuerzo: 2 pasos.
+33. **F3-33 (P1) `radar_deezer`: paralelizar y bajar el intervalo a lo permitido.** Qué: pool de 4 hilos dentro de la fuente e intervalo 0,12 s (límite 50/5 s). Por qué: ~50 min en serie. Validación: tiempo medido de la lectura, 0 respuestas 429. Esfuerzo: 3 pasos.
+34. **F3-34 (P1) `radar_deezer`: no gastar 58 % de las peticiones en vecinos de bajo rendimiento.** Qué: pedir vecinos con ≥3 coincidencias primero y cortar cuando el rendimiento baje; medir cuántos de los 155 vecinos útiles tienen ≥3. Validación: mismo número de discos nuevos con menos peticiones. Esfuerzo: 2 pasos.
+35. **F3-35 (P1) `radar_deezer`: escalonar el refresco de `relacionados`.** Qué: caducidad con dispersión (como la de MusicBrainz) para que no vuelvan a caducar 4.428 a la vez. Validación: ninguna ejecución renueva más del 15 %. Esfuerzo: 1 paso.
+36. **F3-36 (P1) `radar_deezer`: homónimos.** Qué: resolver los 1.074 artistas sin id con el id de MusicBrainz/Deezer cruzado por un álbum en común. Validación: baja del 14 % medido. Esfuerzo: 2 pasos.
+37. **F3-37 (P2) `radar_deezer`: probar `/editorial/{genre}/releases` y `/chart`.** Qué: lista general de novedades por género como alternativa barata. Validación: muestra guardada y discos nuevos medidos. Esfuerzo: 1 paso.
+38. **F3-38 (P0) `radar_deezer`: decisión sobre el robots `Disallow: /*`.** Qué: documentar la excepción de APIs en `docs/fuentes-y-generos.md` con la ruta de términos de Deezer, y dejar a `validar` una comprobación de que sigue en `apis_documentadas`. Por qué: la regla del usuario dice respetar `robots.txt`. Validación: test de que el host está declarado. Esfuerzo: 1 paso.
+39. **F3-39 (P1) `radar_musicbrainz`: contar peticiones reales y no solo tramos.** Qué: sumar las peticiones de `_paginas` en `res.paginas`. Validación: `estado_fuentes` con cifra real. Esfuerzo: 1 paso.
+40. **F3-40 (P1) `radar_musicbrainz`: volcado JSON de release-group.** Qué: leer el volcado en lugar de 31+ consultas con tope de 500 (propuesto en §8). Validación: mismos discos o más con 0 llamadas. Esfuerzo: 4 pasos.
+41. **F3-41 (P1) `radar_musicbrainz`: etiquetas de disco para todos los géneros.** Qué: ampliar `etiquetas_disco` más allá de synthwave con los alias de la taxonomía. Validación: discos nuevos medidos en una semana. Esfuerzo: 2 pasos.
+42. **F3-42 (P2) Separar el origen real de la etiqueta `radar_musicbrainz`.** Qué: no marcar con esa fuente los discos que solo se enlazan a MusicBrainz por el emparejado (3.958 sin el item en la lectura). Validación: `solo` por fuente coherente con las lecturas. Esfuerzo: 2 pasos.
+43. **F3-43 (P2) `radar_listenbrainz`: leer solo las semanas nuevas.** Qué: cachear la respuesta de semanas cerradas (`s-maxage` 300; 515 KB por semana). Validación: la segunda lectura pide 2–3 semanas, no 16. Esfuerzo: 1 paso.
+44. **F3-44 (P2) `wikipedia`: no pedir las páginas que dan 404 cada vez** (mitades de 2025 y 2027). Validación: 0 404. Esfuerzo: 1 paso.
+45. **F3-45 (P2) `wikipedia`: probar la API de `wikitext`** como alternativa estable a las columnas de la tabla HTML. Validación: mismo número de discos. Esfuerzo: 2 pasos.
+46. **F3-46 (P1) Cifras de `docs/arquitectura.md` §8 sin respaldo.** Qué: guardar en `datos` el registro de items por fuente de cada carga completa (77.563, 32.797…), hoy no recuperable. Validación: un fichero por carga. Esfuerzo: 1 paso.
+47. **F3-47 (P1) Listas anuales: no releer cada día** lo que se publica una vez al año. Qué: la clave de lectura de `lista_anual` no debe incluir `lectura_desde`; validez 30 días. Validación: segunda ejecución del día no pide esas páginas. Esfuerzo: 1 paso.
 
 <!-- fin F.3 -->
 
