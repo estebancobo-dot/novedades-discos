@@ -89,3 +89,22 @@ Columnas: **Ya** = lo que `site/app.js` hace hoy (verificado leyendo `abrirFicha
 
 **Resultado de la ficha:** 12 ya lo tenemos, 9 descartar (con motivo), 1 adoptar (N9.25), 3 a comprobar, 2 a decidir contigo (6 y 21).
 Pendiente de la misma forma: Novedades, Lo mejor, Próximos, Mi música, Artista, Buscador, Filtros, Géneros, Cabecera y Leyenda.
+
+### E2. Descartes reconsiderados (a petición del usuario, mensaje 241)
+
+Criterio: si la función tiene sentido y el dato se puede sacar con APIs gratuitas y sin saltarse límites, se hace; antes de construir se **mide** con la fuente real y, si no sirve, se cierra con el motivo.
+
+| Idea | Antes | Ahora | Tarea |
+|---|---|---|---|
+| Nota de usuarios | descartar (no hay datos) | **se intenta**: Discogs y MusicBrainz tienen valoraciones públicas; se mide la cobertura primero | N9.30 |
+| Pista popular | a comprobar | **se intenta**: comprobar si Deezer da la popularidad de cada pista en la respuesta que ya pedimos | N9.29 |
+| Artistas parecidos | a comprobar | **se intenta** con ListenBrainz (ya lo usamos para la fama) | N9.31 |
+| Solo edición impresa | descartar (no hay dato) | **se intenta**: AnyDecentMusic lo escribe en su lista; comprobar que el lector lo recibe | N9.32 |
+| Antigüedad relativa | descartar | **se hace** (barato, sin datos nuevos) | N9.28 |
+| Botones de servicio grandes | a comprobar | **se hace**: igual altura ≥ 44 px y monograma de color, **sin logos de marca** (licencia) | N9.26 |
+| Avisar de un error | a decidir | **se hace**: botón que abre una incidencia de GitHub con el disco ya escrito | N9.27 |
+| Bloque de datos etiqueta→valor | adoptar | **se hace primero** | N9.25 |
+| Pestañas/acordeones en la ficha | a decidir | **no por ahora**: esconder enlaces no tiene evidencia clara de mejora; se revisa cuando la ficha esté completa | — |
+| Reseña completa, logos de marca, boletín, paginación, zebra, miniatura anterior/siguiente | descartar | **siguen descartadas**: derechos, licencia o sin beneficio | — |
+
+Orden de la ficha: N9.25 → N9.26 → N9.27 → N9.28 → N9.29 → N9.30 → N9.31 → N9.32. Cada una con su prueba, subida y resultado de GitHub antes de pasar a la siguiente.
