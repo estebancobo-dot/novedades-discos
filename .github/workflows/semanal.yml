@@ -179,7 +179,7 @@ jobs:
           python -m scraper.pipeline --desde=clasificar_2 --git
       # ---- Validación automática de todas las capas (scraper/validar.py + prueba en navegador) ----
       # N9.84/A17: la validación (6-8 min) solo corre si la carga terminó o paró a propósito; tras un fallo temprano no tiene nada que validar
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: always() && (steps.fases.outputs.resultado == 'ok' || steps.fases.outputs.resultado == 'parcial')
         with: {node-version: 22}
       - name: Validación automática (prueba en navegador + comprobaciones de cada capa)

@@ -58,7 +58,7 @@ jobs:
           python -m scraper.unir_main
           git fetch -q --depth=1 origin datos
           python -m scraper.ramas superponer --excluir=data/cache/http/        # N1.3: el código no guarda datos; la prueba usa los de la rama `datos`
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: steps.previo.outputs.listo == 'si'
         with: {node-version: "22"}
       - name: Prueba en navegador y puerta de validación
