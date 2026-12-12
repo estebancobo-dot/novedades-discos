@@ -1173,3 +1173,14 @@ propias, no con personas.
 | X13 | Probado en Android | sin desplazamiento lateral, barra de secciones abajo, primer disco a ≤ 40 % del alto |
 | X14 | Encabezado de la semana veraz | «Esta semana» solo si es la de hoy; con el reloj dos semanas después dice «Semana del …» |
 | R42 | Los conocidos primero | puntos de más a menos; los de 1–2 puntos plegados tras un botón que los despliega |
+
+---
+
+# Detalle de artista: análisis completo (N9.82, 13-dic-2026)
+
+Una sola mano escribe esta sección.
+
+(pendiente)
+
+<!-- fin N9.82 -->
+

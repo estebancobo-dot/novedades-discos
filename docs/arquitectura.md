@@ -785,3 +785,34 @@ sus filtros exactos de RYM y AllMusic. Con el navegador del usuario se completar
 2. Búsqueda por palabras en cualquier orden.
 3. Portadas nítidas en pantallas de alta densidad (`srcset`).
 4. Pendiente de datos completos: medir aciertos de clasificación y de unión de duplicados, cobertura por campo, Lighthouse.
+
+---
+
+# Análisis de los procesos de datos (N9.81, desde cero, 13-dic-2026)
+
+Cada sección la escribe un solo autor; no se edita la de otro. Plantilla por fase: negocio · entradas/salidas · servicios y límites · algoritmo · concurrencia · caché/idempotencia/reanudación · escenarios (nominal, borde, esquina, error) · rendimiento medido · tolerancia a fallos · configuración · librerías y alternativas · estado del arte · mejoras propuestas. Toda cifra lleva «medido» (cómo) o «sin medir».
+
+## N9.81-A. Arquitectura general y transversales
+
+(pendiente)
+
+<!-- fin N9.81-A -->
+
+## N9.81-B. Fases recoger, enriquecer, criticas y busqueda_inversa
+
+(pendiente)
+
+<!-- fin N9.81-B -->
+
+## N9.81-C. Fases clasificar, mapear, clasificar_2 y artistas
+
+(pendiente)
+
+<!-- fin N9.81-C -->
+
+## N9.81-D. Fases informe, portadas, web, referencias, validar y auditoria + workflows
+
+(pendiente)
+
+<!-- fin N9.81-D -->
+
