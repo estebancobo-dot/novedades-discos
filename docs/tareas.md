@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**117 tareas** · pendientes 21 · en curso 6 · hechas 90
+**121 tareas** · pendientes 15 · en curso 17 · hechas 89
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -24,18 +24,23 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 13 | N0.27 | Más reseñas agregadas (petición del 11-dic): buscar fuentes nuevas de reseñas con feed RSS permitido por robots.txt (PopMatters, Exclaim, Clash, DIY, Slant, God Is in the TV, Backseat Mafia, Ghost Cult, Metal Injection, Albumism, Treble, American Songwriter, Tiny Mix Tapes) y medir cuántos discos sin reseña cubren | en_curso | — | **sí** |  | **sí** |
 | 14 | N0.30 | Reseñas C3: búsqueda inversa (wp-json o ?s=) en las revistas conocidas para los 500 discos más famosos sin reseña, a ritmo cortés | en_curso | — | **sí** |  | **sí** |
 | 15 | N0.32 | Resto del backlog de mejoras por fase (data/mejoras.yaml, las que siguen «pendiente»: volcados de Discogs, ListenBrainz, Wikidata P444, trafilatura, lista de géneros de MusicBrainz y estilos de Discogs como alias, detección de idioma, validación de esquemas): medir de una en una y adoptar solo lo que supere la medida actual | pendiente | — | **sí** |  | después |
-| 16 | N9.2 | Títulos de tarjeta a 2 líneas (hoy se cortan en una: «A Great Big Holiday J…») en Novedades, Lo mejor y Artista | pendiente | — | **sí** |  | después |
-| 17 | N9.7 | Tamaño táctil: área de toque ≥ 44 px en «Ver todo», pie, casillas y enlaces de ficha y artista, sin cambiar su aspecto (WCAG 2.5.8) | pendiente | N9.2 | no |  | después |
-| 18 | N9.3 | Pestañas de familia: indicio de que se desliza, pestaña activa siempre visible y «Géneros» alcanzable en móvil | pendiente | N9.7 | no |  | después |
-| 19 | N9.4 | Búsqueda: sin chips de fechas ni «Reciente» marcado al buscar, y estado vacío con salida (botón Quitar filtros dentro, qué se buscó, parecidos) | pendiente | N9.3 | no |  | después |
-| 20 | N9.5 | Mi música vacío: botón «Ver novedades» y sin controles que no sirven | pendiente | N9.4 | no |  | después |
-| 21 | N9.6 | Ficha: sin reseñas una línea gris en vez de título grande, aire entre bloques, 4 acciones en una fila y control anterior/siguiente con un solo borde | pendiente | N9.5 | no |  | después |
-| 22 | N9.8 | Filtros: una sola sección «Fechas» (chips, y plegados «Elegir mes» y Desde/Hasta) y sin hueco vacío en «Año y mes» | pendiente | N9.6 | no |  | después |
-| 23 | N9.9 | Calendario de Próximos: número del día legible sobre la portada (pastilla con fondo, contraste ≥ 4,5) | pendiente | N9.8 | no |  | después |
-| 24 | N9.10 | Géneros: fila pegajosa para saltar entre familias y barra inferior sin destino activo | pendiente | N9.9 | no |  | después |
-| 25 | N9.11 | Artista: estadísticas sin duplicados (Mejor valorado solo si es otro disco) y cifras etiquetadas («En nuestra base» / «Discografía conocida») | pendiente | N9.10 | no |  | después |
-| 26 | N9.12 | Escritorio: los 4 destinos en la misma fila que la marca y el buscador (hoy dos barras apiladas, 48 px más) | pendiente | N9.11 | no |  | después |
-| 27 | N9.13 | Capturas «después», re-medida de §1 de docs/analisis-ux.md y envío al usuario como información | pendiente | N9.12 | no |  | después |
+| 16 | N9.1 | Análisis UX y de diseño pantalla por pantalla: la primera versión (12-dic) fue INCOMPLETA (no se abrieron las 105 capturas del usuario ni las webs online, guías solo por resumen de búsqueda, no cubría estilos ni parámetros, faltaban partes de nuestra web). Se rehace con N9.14-N9.16 | en_curso | — | **sí** |  | después |
+| 17 | N9.14 | Revisar una a una las 105 capturas del usuario (docs/referencias: AllMusic 17, AOTY 34, RYM 54) y las capturas de Metacritic, NMT, ADM, Pitchfork, Bandcamp Daily, Musicboard y ListenBrainz: por cada una, qué pantalla es, funciones, estilo (tipografía, color, tamaños, espacios) y parámetros, y la pantalla nuestra equivalente | pendiente | N9.1 | no |  | después |
+| 18 | N9.15 | Capturar y medir TODAS las partes de nuestra web (sugerencias del buscador, vistas lista y tabla, ficha completa con reseñas y parecidos, discografía del artista, Mi música con discos, leyenda, pie, oscuro, inglés, página de sello, suscripción) con estilos medidos (tipografía, colores, tamaños, espacios) | pendiente | N9.14 | no |  | después |
+| 19 | N9.16 | Leer ENTERAS las guías citadas (NN/g, Baymard, W3C WCAG 2.2 y APG, Apple HIG, Material 3) y extraer reglas concretas con su enlace; quitar o marcar lo no leído | pendiente | N9.15 | no |  | después |
+| 20 | N9.17 | Ampliar el análisis con lo de N9.14-N9.16 (por pantalla, empezando por la ficha de disco: funciones, estilos, parámetros), reabrir o confirmar cada cambio ya hecho (N9.2-N9.11), definir las tareas nuevas y ENSEÑAR el análisis al usuario antes de implementar más | pendiente | N9.16 | no |  | después |
+| 21 | N9.2 | Títulos de tarjeta a 2 líneas (hoy se cortan en una: «A Great Big Holiday J…») en Novedades, Lo mejor y Artista | en_curso | — | **sí** |  | después |
+| 22 | N9.7 | Tamaño táctil: área de toque ≥ 44 px en «Ver todo», pie, casillas y enlaces de ficha y artista, sin cambiar su aspecto (WCAG 2.5.8) | en_curso | N9.2 | no |  | después |
+| 23 | N9.3 | Pestañas de familia: indicio de que se desliza, pestaña activa siempre visible y «Géneros» alcanzable en móvil | en_curso | N9.7 | no |  | después |
+| 24 | N9.4 | Búsqueda: sin chips de fechas ni «Reciente» marcado al buscar, y estado vacío con salida (botón Quitar filtros dentro, qué se buscó, parecidos) | en_curso | N9.3 | no |  | después |
+| 25 | N9.5 | Mi música vacío: botón «Ver novedades» y sin controles que no sirven | en_curso | N9.4 | no |  | después |
+| 26 | N9.6 | Ficha: sin reseñas sección compacta en vez de título grande, aire tras la descripción del subgénero y control anterior/siguiente con un solo borde | en_curso | N9.5 | no |  | después |
+| 27 | N9.8 | Filtros: una sola sección «Fechas» (chips, y plegados «Elegir mes» y Desde/Hasta) y sin hueco vacío en «Año y mes» | en_curso | N9.6 | no |  | después |
+| 28 | N9.9 | Calendario de Próximos: número del día legible sobre la portada (pastilla con fondo, contraste ≥ 4,5) | en_curso | N9.8 | no |  | después |
+| 29 | N9.10 | Géneros: fila de saltos entre familias y barra inferior sin destino activo | en_curso | N9.9 | no |  | después |
+| 30 | N9.11 | Artista: estadísticas sin duplicados (Mejor valorado solo si es otro disco) y cifras etiquetadas («En nuestra base» / «Discografía conocida») | en_curso | N9.10 | no |  | después |
+| 31 | N9.12 | Escritorio: los 4 destinos en la misma fila que la marca y el buscador (hoy dos barras apiladas, 48 px más) | pendiente | N9.11 | no |  | después |
+| 32 | N9.13 | Capturas «después», re-medida de §1 de docs/analisis-ux.md y envío al usuario como información | pendiente | N9.12 | no |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -106,13 +111,12 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 2. Ocultar familias y Filtros mientras Mi música esté vacía
 3. Añadir X61 a web.mjs y a requisitos (W13)
 
-**N9.6** — Ficha: sin reseñas una línea gris en vez de título grande, aire entre bloques, 4 acciones en una fila y control anterior/siguiente con un solo borde
+**N9.6** — Ficha: sin reseñas sección compacta en vez de título grande, aire tras la descripción del subgénero y control anterior/siguiente con un solo borde
 
 1. Sección de reseñas vacía = una línea «Aún sin reseñas»
 2. Margen superior ≥ 16 px tras la descripción del subgénero
-3. Compartir como icono para que quepan 4 acciones
-4. Arreglar el borde doble de anterior/siguiente
-5. Añadir X62 a web.mjs y a requisitos (W13)
+3. Arreglar el borde doble de anterior/siguiente
+4. Añadir X62 a web.mjs y a requisitos (W13)
 
 **N9.8** — Filtros: una sola sección «Fechas» (chips, y plegados «Elegir mes» y Desde/Hasta) y sin hueco vacío en «Año y mes»
 
@@ -125,9 +129,9 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 1. Pastilla con fondo en el número del día
 2. Añadir X65 a web.mjs y a requisitos (W13)
 
-**N9.10** — Géneros: fila pegajosa para saltar entre familias y barra inferior sin destino activo
+**N9.10** — Géneros: fila de saltos entre familias y barra inferior sin destino activo
 
-1. Fila de saltos pegajosa en pintarGeneros
+1. Fila de saltos en pintarGeneros
 2. Quitar el estado activo de la barra inferior en Géneros
 3. Añadir X66 a web.mjs y a requisitos (W13)
 
@@ -333,17 +337,21 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 
 | Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
 |---|---|---|---|---|
-| N9.1 | Rehacer el análisis UX y de diseño pantalla por pantalla frente a las referencias y a guías citadas (hecho con Sonnet, a petición del usuario) | docs/analisis-ux.md, tests/test_analisis_ux.py, data/tareas.yaml, docs/capturas/n9/ | docs/analisis-ux.md con una sección por pantalla (referencias, guías citadas, captura nuestra, fallos, tareas) y tests/test_analisis_ux.py: todas las pantallas cubiertas y cada hueco enlazado a una tarea existente | hecha |
-| N9.2 | Títulos de tarjeta a 2 líneas (hoy se cortan en una: «A Great Big Holiday J…») en Novedades, Lo mejor y Artista | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | X58: un título largo se ve en 2 líneas y un título corto no cambia la altura de la fila (móvil y escritorio) | pendiente |
-| N9.7 | Tamaño táctil: área de toque ≥ 44 px en «Ver todo», pie, casillas y enlaces de ficha y artista, sin cambiar su aspecto (WCAG 2.5.8) | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | X63: 0 controles visibles < 24 px en Novedades, Lo mejor, Filtros y ficha; «Ver todo», pie y casillas ≥ 44 px de alto | pendiente |
-| N9.3 | Pestañas de familia: indicio de que se desliza, pestaña activa siempre visible y «Géneros» alcanzable en móvil | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X59: a 412 px, tras deslizar #familias a la derecha «Géneros» está en pantalla y la pestaña activa es visible | pendiente |
-| N9.4 | Búsqueda: sin chips de fechas ni «Reciente» marcado al buscar, y estado vacío con salida (botón Quitar filtros dentro, qué se buscó, parecidos) | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X60: con q no hay chips de fechas marcados; una búsqueda sin resultados muestra en #contenido un botón que restablece y devuelve discos | pendiente |
-| N9.5 | Mi música vacío: botón «Ver novedades» y sin controles que no sirven | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X61: en ?milista=1 vacío hay un botón dentro de #contenido que lleva a Novedades | pendiente |
-| N9.6 | Ficha: sin reseñas una línea gris en vez de título grande, aire entre bloques, 4 acciones en una fila y control anterior/siguiente con un solo borde | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X62: ficha sin reseñas sin h3 vacío; las 4 acciones con el mismo top; margen entre bloques ≥ 16 px | pendiente |
-| N9.8 | Filtros: una sola sección «Fechas» (chips, y plegados «Elegir mes» y Desde/Hasta) y sin hueco vacío en «Año y mes» | site/index.html, tests/e2e/web.mjs, data/requisitos.yaml | X64: el panel tiene una sola cabecera de fechas y ninguna sección plegada deja más de 8 px de hueco | pendiente |
-| N9.9 | Calendario de Próximos: número del día legible sobre la portada (pastilla con fondo, contraste ≥ 4,5) | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | X65: cada celda con portada tiene el número con fondo opaco ≥ 80 % y contraste ≥ 4,5 | pendiente |
-| N9.10 | Géneros: fila pegajosa para saltar entre familias y barra inferior sin destino activo | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X66: tocar una familia desplaza hasta su bloque; ningún destino de la barra inferior activo en Géneros | pendiente |
-| N9.11 | Artista: estadísticas sin duplicados (Mejor valorado solo si es otro disco) y cifras etiquetadas («En nuestra base» / «Discografía conocida») | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X67: no hay dos estadísticas que apunten al mismo disco y las dos cifras llevan etiqueta distinta | pendiente |
+| N9.1 | Análisis UX y de diseño pantalla por pantalla: la primera versión (12-dic) fue INCOMPLETA (no se abrieron las 105 capturas del usuario ni las webs online, guías solo por resumen de búsqueda, no cubría estilos ni parámetros, faltaban partes de nuestra web). Se rehace con N9.14-N9.16 | docs/analisis-ux.md, tests/test_analisis_ux.py | docs/analisis-ux.md con una sección por pantalla que cite lo visto en cada captura del usuario y de cada web, estilos y parámetros medidos, guías leídas enteras y una tarea por hueco; tests/test_analisis_ux.py | en_curso |
+| N9.2 | Títulos de tarjeta a 2 líneas (hoy se cortan en una: «A Great Big Holiday J…») en Novedades, Lo mejor y Artista | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | X58: un título largo se ve en 2 líneas y un título corto no cambia la altura de la fila (móvil y escritorio) | en_curso |
+| N9.7 | Tamaño táctil: área de toque ≥ 44 px en «Ver todo», pie, casillas y enlaces de ficha y artista, sin cambiar su aspecto (WCAG 2.5.8) | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | X63: 0 controles visibles < 24 px en Novedades, Lo mejor, Filtros y ficha; «Ver todo», pie y casillas ≥ 44 px de alto | en_curso |
+| N9.3 | Pestañas de familia: indicio de que se desliza, pestaña activa siempre visible y «Géneros» alcanzable en móvil | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X59: a 412 px, tras deslizar #familias a la derecha «Géneros» está en pantalla y la pestaña activa es visible | en_curso |
+| N9.4 | Búsqueda: sin chips de fechas ni «Reciente» marcado al buscar, y estado vacío con salida (botón Quitar filtros dentro, qué se buscó, parecidos) | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X60: con q no hay chips de fechas marcados; una búsqueda sin resultados muestra en #contenido un botón que restablece y devuelve discos | en_curso |
+| N9.5 | Mi música vacío: botón «Ver novedades» y sin controles que no sirven | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X61: en ?milista=1 vacío hay un botón dentro de #contenido que lleva a Novedades | en_curso |
+| N9.6 | Ficha: sin reseñas sección compacta en vez de título grande, aire tras la descripción del subgénero y control anterior/siguiente con un solo borde | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X62: ficha sin reseñas con sección compacta (≤ 14 px), ≥ 16 px de aire tras la descripción y anterior/siguiente sin círculo | en_curso |
+| N9.8 | Filtros: una sola sección «Fechas» (chips, y plegados «Elegir mes» y Desde/Hasta) y sin hueco vacío en «Año y mes» | site/index.html, tests/e2e/web.mjs, data/requisitos.yaml | X64: el panel tiene una sola cabecera de fechas y ninguna sección plegada deja más de 8 px de hueco | en_curso |
+| N9.9 | Calendario de Próximos: número del día legible sobre la portada (pastilla con fondo, contraste ≥ 4,5) | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | X65: cada celda con portada tiene el número con fondo opaco ≥ 80 % y contraste ≥ 4,5 | en_curso |
+| N9.10 | Géneros: fila de saltos entre familias y barra inferior sin destino activo | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X66: tocar una familia desplaza hasta su bloque; ningún destino de la barra inferior activo en Géneros | en_curso |
+| N9.11 | Artista: estadísticas sin duplicados (Mejor valorado solo si es otro disco) y cifras etiquetadas («En nuestra base» / «Discografía conocida») | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X67: no hay dos estadísticas que apunten al mismo disco y las dos cifras llevan etiqueta distinta | en_curso |
+| N9.14 | Revisar una a una las 105 capturas del usuario (docs/referencias: AllMusic 17, AOTY 34, RYM 54) y las capturas de Metacritic, NMT, ADM, Pitchfork, Bandcamp Daily, Musicboard y ListenBrainz: por cada una, qué pantalla es, funciones, estilo (tipografía, color, tamaños, espacios) y parámetros, y la pantalla nuestra equivalente | docs/analisis-ux.md, tests/test_analisis_ux.py | en docs/analisis-ux.md hay una fila por cada una de las 105 capturas (lo comprueba tests/test_analisis_ux.py contra data/comparativa_referencias.csv) y una ficha por web de referencia | pendiente |
+| N9.15 | Capturar y medir TODAS las partes de nuestra web (sugerencias del buscador, vistas lista y tabla, ficha completa con reseñas y parecidos, discografía del artista, Mi música con discos, leyenda, pie, oscuro, inglés, página de sello, suscripción) con estilos medidos (tipografía, colores, tamaños, espacios) | tests/e2e/capturas_n9.cjs, tests/test_analisis_ux.py | cada parte de la web tiene captura y medidas en docs/analisis-ux.md; el script las regenera | pendiente |
+| N9.16 | Leer ENTERAS las guías citadas (NN/g, Baymard, W3C WCAG 2.2 y APG, Apple HIG, Material 3) y extraer reglas concretas con su enlace; quitar o marcar lo no leído | docs/analisis-ux.md, tests/test_analisis_ux.py | cada guía citada tiene la regla copiada en sus palabras y la fecha en que se leyó; ninguna cita sin leer | pendiente |
+| N9.17 | Ampliar el análisis con lo de N9.14-N9.16 (por pantalla, empezando por la ficha de disco: funciones, estilos, parámetros), reabrir o confirmar cada cambio ya hecho (N9.2-N9.11), definir las tareas nuevas y ENSEÑAR el análisis al usuario antes de implementar más | docs/analisis-ux.md, tests/test_analisis_ux.py | análisis entregado al usuario; cada cambio N9.2-N9.11 marcado como confirmado o rehecho con su razón | pendiente |
 | N9.12 | Escritorio: los 4 destinos en la misma fila que la marca y el buscador (hoy dos barras apiladas, 48 px más) | site/index.html, tests/e2e/web.mjs, data/requisitos.yaml | X68: a 1280 px la cabecera mide ≤ 80 px y siguen los 4 destinos | pendiente |
 | N9.13 | Capturas «después», re-medida de §1 de docs/analisis-ux.md y envío al usuario como información | docs/analisis-ux.md, docs/capturas/n9/ | Controles < 24 px = 0, títulos en 2 líneas y capturas en docs/capturas/n9/ (despues-*) | pendiente |
 

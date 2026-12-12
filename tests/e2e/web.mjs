@@ -2124,6 +2124,77 @@ for (const ancho of [412, 1280]) {
   comprobar(hay && !dest.url.includes('milista') && dest.tarjetas > 0, `N9.5: Mi música vacío tiene botón «Ver novedades» (${hay}) y lleva a Novedades (${dest.tarjetas} discos, sección ${dest.activa})`, 'X61');
   await ctx.close();
 }
+// X62 (N9.6): ficha de un disco sin reseñas: sección compacta (no un título grande), 16 px de aire tras la descripción del subgénero y anterior/siguiente con un solo borde
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p);
+  const id = await p.evaluate(() => { const d = DATOS.discos.find(x => !x.n_resenas && x.subgeneros.length && x.fecha >= '2026-01-01'); return d?.id; });
+  await p.evaluate(i => { location.hash = 'disco=' + i; }, id);
+  await p.waitForSelector('#ficha[open] .f-cuerpo', { timeout: 15000 }); await p.waitForTimeout(500);
+  const r = await p.evaluate(() => {
+    const h = document.querySelector('#ficha .f-seccion'), desc = [...document.querySelectorAll('#ficha .sub-desc')].pop();
+    const nav = [];
+    return { vacia: h?.classList.contains('vacia'), fs: h ? parseFloat(getComputedStyle(h).fontSize) : 99,
+      aire: desc && h ? Math.round(h.getBoundingClientRect().top - desc.getBoundingClientRect().bottom) : -1, nav };
+  });
+  await p.keyboard.press('Escape'); await p.evaluate(() => { history.replaceState(null, '', location.pathname); });
+  await listoN9(p); await p.locator('.tarjeta').first().click(); await p.waitForSelector('#ficha[open] .f-nav button'); await p.waitForTimeout(300);
+  r.nav = await p.evaluate(() => [...document.querySelectorAll('#ficha .f-nav button')].map(b => getComputedStyle(b).borderRadius));
+  comprobar(r.vacia && r.fs <= 14 && r.aire >= 16 && r.nav.length === 2 && r.nav.every(b => b === '0px'), `N9.6: sin reseñas la sección es compacta (${r.fs}px), ${r.aire}px de aire tras la descripción y botones anterior/siguiente sin círculo (${r.nav})`, 'X62');
+  await ctx.close();
+}
+// X64 (N9.8): en Filtros las fechas están en una sola sección (un solo título de fechas, con «Año y mes» dentro) y «Año y mes» plegado no deja hueco
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p); await p.click('#abrirFiltros'); await p.waitForTimeout(400);
+  const r = await p.evaluate(() => {
+    const panel = document.querySelector('#panel');
+    const titulos = [...panel.querySelectorAll('h3')].filter(h => /fechas|año|month|dates|year/i.test(h.textContent));
+    const det = document.querySelector('#mesesPlegados'), sec = det.closest('section');
+    const nav = det.querySelector('.meses').getBoundingClientRect().height;
+    const sum = det.querySelector('summary').getBoundingClientRect();
+    return { titulos: titulos.length, dentro: !!sec.querySelector('#rapidosPanel') && !!sec.querySelector('#fDesde'), plegado: !det.open, hueco: Math.round(det.getBoundingClientRect().height - sum.height), nav };
+  });
+  comprobar(r.titulos === 1 && r.dentro && r.plegado && r.hueco <= 8, `N9.8: ${r.titulos} título de fechas, «Año y mes» dentro de la misma sección (${r.dentro}), plegado (${r.plegado}) y ${r.hueco}px de hueco`, 'X64');
+  await ctx.close();
+}
+// X65 (N9.9): el número de cada día del calendario va sobre fondo opaco con contraste ≥ 4,5 : 1 (claro y oscuro)
+for (const esquema of ['light', 'dark']) {
+  const ctx = await ctxN9(412, { colorScheme: esquema }); const p = await ctx.newPage();
+  await listoN9(p, '?orden=calendario'); await p.waitForSelector('.cal-dia .n');
+  const r = await p.evaluate(() => {
+    const rgb = c => { const m = c.match(/[\d.]+/g).map(Number); return { r: m[0], g: m[1], b: m[2], a: m[3] ?? 1 }; };
+    const lum = ({ r, g, b }) => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); };
+    const celdas = [...document.querySelectorAll('button.cal-dia .n')];
+    const peor = celdas.map(n => { const cs = getComputedStyle(n), f = rgb(cs.backgroundColor), t = rgb(cs.color); const [a, b] = [lum(f), lum(t)].sort((x, y) => y - x); return { op: f.a, c: (a + .05) / (b + .05) }; });
+    return { n: celdas.length, opaco: peor.every(x => x.op >= .8), minC: Math.min(...peor.map(x => x.c)) };
+  });
+  comprobar(r.n > 0 && r.opaco && r.minC >= 4.5, `N9.9 (${esquema}): ${r.n} días con número sobre fondo opaco y contraste mínimo ${r.minC.toFixed(1)}`, 'X65');
+  await ctx.close();
+}
+// X66 (N9.10): Géneros tiene saltos a cada familia y la barra inferior no marca ningún destino
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p, '?generos=1'); await p.waitForSelector('.g-saltos button');
+  const act = await p.evaluate(() => document.querySelectorAll('#secciones [aria-current="page"]').length);
+  const botones = await p.locator('.g-saltos button').count();
+  const ultimo = p.locator('.g-saltos button').last(), fk = await ultimo.getAttribute('data-salto');
+  await ultimo.click(); await p.waitForTimeout(400);
+  const top = await p.evaluate(f => Math.round(document.getElementById('fam-' + f).getBoundingClientRect().top), fk);
+  comprobar(act === 0 && botones >= 3 && top >= 0 && top < 300, `N9.10: ${botones} saltos de familia, ${act} destinos activos en la barra, y «${fk}» queda a ${top}px del borde tras saltar`, 'X66');
+  await ctx.close();
+}
+// X67 (N9.11): la ficha del artista no repite el mismo disco en dos estadísticas y las etiquetas no se repiten
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p, '?artista=Ella%20Langley'); await p.waitForSelector('.a-resumen');
+  const r = await p.evaluate(() => {
+    const ids = [...document.querySelectorAll('.a-resumen .abre-ficha')].map(b => b.dataset.id), et = [...document.querySelectorAll('.a-resumen dt')].map(x => x.textContent.trim());
+    return { ids, et, desde: et.some(e => /primer disco|first known/i.test(e)) || !document.querySelector('.a-resumen dt:last-child') };
+  });
+  comprobar(new Set(r.ids).size === r.ids.length && new Set(r.et).size === r.et.length, `N9.11: estadísticas del artista sin repetir disco (${r.ids.length} enlaces) ni etiqueta (${r.et.join(' | ')})`, 'X67');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta
