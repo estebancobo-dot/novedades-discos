@@ -44,6 +44,22 @@ Comprobado contra **la web publicada**. ✓ = el cambio está ahí; ✗ = todav�
 | N9.76 | ✓ | Semanas lejanas sin pintar hasta acercarse |
 | N9.75 | ✓ | La ficha no baja el año con conexión lenta |
 | N9.80 | ✓ | El año entero solo se baja al llegar a «Parecidos» |
-| N9.12 | ✗ | Escritorio: los 4 destinos en la misma fila que la marca y el buscador |
-| N9.22 | ✗ | Teclado: las flechas cambian de pestaña y Escape devuelve el foco |
-| N9.62 | ✗ | Filtros: «Reseñado por» (medio) |
+| N9.12 | ✓ | Escritorio: los 4 destinos en la misma fila que la marca y el buscador |
+| N9.22 | ✓ | Teclado: las flechas cambian de pestaña y Escape devuelve el foco |
+| N9.62 | ✓ | Filtros: «Reseñado por» (medio) |
+| N9.88 | ✓ | Artista: el foco no se pierde al filtrar la discografía (A1) |
+| N9.88 | ✓ | Artista que no existe: mensaje propio, no el de filtros (A3) |
+| N9.88 | ✓ | Artista: un solo nombre grande como título de la página (A4) |
+| N9.88 | ✓ | Artista: «En Cara A» y discografía sin discos repetidos (A7) |
+| N9.88 | ✓ | Artista: enlace a MusicBrainz junto a «Compartir» (A10) |
+| N9.88 | ✓ | Artista: la dirección guarda tipo, orden y búsqueda de la discografía (A11) |
+| N9.88 | ✓ | Artista con 100 discos: aviso del tope de MusicBrainz (A12) |
+| N9.88 | ✓ | Escritorio: página del artista a 1040 px con cabecera en dos columnas (A13) |
+| N9.88 | ✓ | Un solo aviso para lectores de pantalla en lugar de todo main (A16) |
+| N9.94 | ✓ | Recarga: la previa de la página se ve con sus portadas desde el primer momento (no discos grises con el icono de imagen rota) |
+| N9.94 | ✓ | Las portadas de Deezer se piden en webp (la mitad de bytes) |
+| N9.94 | ✓ | Ir a una ficha o a un artista y volver «Atrás» no recrea las imágenes de la lista |
+| N9.94 | ✓ | La portada de la ficha es la misma que ya se ve en la lista |
+| N9.94 | ✓ | Scroll rápido: solo se piden las portadas que se quedan a la vista |
+| N9.94 | ✓ | Cambio de pantalla con fundido corto (View Transitions) |
+| N9.94 | ✓ | Recarga con la caché caducada: la página sale de lo guardado y se actualiza detrás |
