@@ -2210,6 +2210,69 @@ for (const esquema of ['light', 'dark']) {
     `N9.25: ficha con datos etiqueta→valor (${r.et.join(', ')}), sin desborde (${r.desborda}) y «Guardar» visible en la 1.ª pantalla (borde inferior a ${r.guardarY} de ${r.alto})`, 'X68');
   await ctx.close();
 }
+// X69 (N9.26): botones de escucha/compra de la ficha con zona táctil ≥44 px y monograma
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p, '');
+  const id = await p.evaluate(() => (DATOS.discos.find(d => d.sello && d.portada && d.n_resenas >= 1) || DATOS.discos[0]).id);
+  await p.evaluate(i => abrirFicha(i), id); await p.waitForSelector('#ficha .enlaces a', { timeout: 15000 }); await p.waitForTimeout(600);
+  const r = await p.evaluate(() => { const a = [...document.querySelectorAll('#ficha .enlaces a')];
+    return { n: a.length, bajos: a.filter(x => x.getBoundingClientRect().height < 43.5).length, sinMono: a.filter(x => !x.querySelector('.logo-serv')).length,
+      desborda: document.documentElement.scrollWidth - innerWidth }; });
+  comprobar(r.n >= 2 && r.bajos === 0 && r.sinMono === 0 && r.desborda <= 0, `N9.26: ${r.n} botones de servicio de la ficha, todos ≥44 px de alto (${r.bajos} más bajos), todos con monograma (${r.sinMono} sin él), sin desborde (${r.desborda})`, 'X69');
+  await ctx.close();
+}
+// X70 (N9.27): «Avisar de un error» abre una incidencia de GitHub con el disco escrito
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p, '');
+  const id = await p.evaluate(() => DATOS.discos[0].id);
+  await p.evaluate(i => abrirFicha(i), id); await p.waitForSelector('#ficha a.avisar-error', { timeout: 15000 });
+  const r = await p.evaluate(() => { const a = document.querySelector('#ficha a.avisar-error'); const u = new URL(a.href);
+    return { host: u.host, ruta: u.pathname, titulo: u.searchParams.get('title'), cuerpo: u.searchParams.get('body'), id: document.querySelector('#ficha').dataset.id || document.querySelector('dialog#ficha')?.dataset.id }; });
+  comprobar(r.host === 'github.com' && r.ruta === '/estebancobo-dot/novedades-discos/issues/new' && /Error en:/.test(r.titulo || '') && (r.cuerpo || '').includes('Id: ' + id),
+    `N9.27: «Avisar de un error» abre ${r.host}${r.ruta} con título «${r.titulo}» y el id del disco en el cuerpo`, 'X70');
+  await ctx.close();
+}
+// X71 (N9.28): antigüedad relativa en las reseñas, con la fecha completa disponible
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p, '');
+  const id = await p.evaluate(() => (DATOS.discos.find(d => d.n_resenas >= 3) || DATOS.discos[0]).id);
+  await p.evaluate(i => abrirFicha(i), id); await p.waitForTimeout(1500);
+  const r = await p.evaluate(() => { const f = [...document.querySelectorAll('#ficha .r-fecha')];
+    return { n: f.length, con: f.filter(x => x.querySelector('.r-hace') && /^(hoy|hace \d+ (d|meses|años))$/.test(x.querySelector('.r-hace').textContent.trim()) && x.title.length > 5).length,
+      desborda: document.documentElement.scrollWidth - innerWidth }; });
+  comprobar(r.n >= 1 && r.con === r.n && r.desborda <= 0, `N9.28: ${r.con} de ${r.n} reseñas con fecha muestran «hace N» y la fecha completa (sin desborde ${r.desborda})`, 'X71');
+  await ctx.close();
+}
+// X72 (N9.29): la canción con más «rank» de Deezer se marca como «Más escuchada» (con datos sintéticos: los reales llegan con la próxima carga)
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p, '');
+  const r = await p.evaluate(() => {
+    const con = document.createElement('div');
+    con.innerHTML = htmlCanciones([{ t: 'A', s: 100, i: 1, r: 10 }, { t: 'B', s: 100, i: 2, r: 900 }, { t: 'C', s: 100, i: 3, r: 50 }, { t: 'D', s: 100, i: 4, r: 20 }], null);
+    const sin = document.createElement('div');
+    sin.innerHTML = htmlCanciones([{ t: 'A', s: 100, i: 1, r: null }, { t: 'B', s: 100, i: 2, r: null }, { t: 'C', s: 100, i: 3 }, { t: 'D', s: 100, i: 4 }], null);
+    return { marcadas: con.querySelectorAll('.c-popular').length, cual: con.querySelector('.c-top .c-titulo')?.textContent, sinDato: sin.querySelectorAll('.c-popular').length }; });
+  comprobar(r.marcadas === 1 && r.cual === 'B' && r.sinDato === 0, `N9.29: se marca 1 sola canción como «Más escuchada» (${r.cual}) y ninguna si no hay dato de Deezer (${r.sinDato})`, 'X72');
+  await ctx.close();
+}
+// X73 (N9.31): artistas parecidos en la ficha del artista (con datos sintéticos: los reales llegan con la próxima carga)
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p, '');
+  const r = await p.evaluate(async () => {
+    const nombre = DATOS.discos[0].artista;
+    ARTISTAS.set(claveArtista(nombre), { nombre, artistas: [], parecidos: [{ k: 'otro-uno', n: 'Otro Uno' }, { k: 'otro-dos', n: 'Otro Dos' }] });
+    irArtista(nombre); await new Promise(r => setTimeout(r, 800));
+    const c = document.querySelector('.a-parecidos');
+    return { n: c ? c.querySelectorAll('button[data-ir-artista]').length : 0, fuente: c ? /ListenBrainz/.test(c.textContent) : false,
+      desborda: document.documentElement.scrollWidth - innerWidth }; });
+  comprobar(r.n === 2 && r.fuente && r.desborda <= 0, `N9.31: la página del artista muestra ${r.n} artistas parecidos con su fuente (ListenBrainz), sin desborde (${r.desborda})`, 'X73');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta

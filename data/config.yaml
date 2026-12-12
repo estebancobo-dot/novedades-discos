@@ -227,6 +227,7 @@ rutas:
   referencia_wikipedia: data/referencia_wikipedia.json   # discos conocidos (con artículo) de las listas de Wikipedia (R43)
   artistas: data/artistas.json               # lo que usa la web (por identificador de MusicBrainz)
   popularidad: data/popularidad.json         # oyentes de cada disco (ListenBrainz)
+  parecidos_artistas: data/parecidos_artistas.json   # artistas parecidos (ListenBrainz)
   fama_artistas: data/fama_artistas.json     # oyentes (ListenBrainz) y seguidores (Deezer) de cada artista
   cache_radar_deezer: data/cache/radar_deezer.json  # número de Deezer de cada artista y sus relacionados (radar)
 
@@ -240,6 +241,10 @@ artistas:
   popularidad: {activo: true, lote: 100, pausa: 1.5, url: "https://api.listenbrainz.org/1/popularity/release-group"}
   # Fama del artista (4-dic): oyentes en ListenBrainz y seguidores en Deezer (gratis, sin clave). La web ordena
   # cada semana por fama (web.fama) para que los discos conocidos salgan primero.
+  # N9.31: artistas parecidos (ListenBrainz «similar-artists», sin clave; medido 13-dic: 20 de 30 artistas con resultado)
+  parecidos: {activo: true, maximo: 600, pausa: 0.6, refrescar_dias: 90, guardar: 12,
+              url: "https://labs.api.listenbrainz.org/similar-artists/json",
+              algoritmo: "session_based_days_9000_session_300_contribution_5_threshold_15_limit_50_skip_30"}
   fama: {activo: true, lote: 100, pausa: 1.5, url_listenbrainz: "https://api.listenbrainz.org/1/popularity/artist",
          refrescar_dias: 90, max_consultas_deezer: 4000}
 

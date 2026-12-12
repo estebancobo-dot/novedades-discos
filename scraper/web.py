@@ -215,6 +215,8 @@ def main():
     popularidad = json.load(open(p_pop, encoding="utf-8")) if os.path.exists(p_pop) else {}
     p_fama = ruta(config["rutas"].get("fama_artistas", "data/fama_artistas.json"))
     fama_art = json.load(open(p_fama, encoding="utf-8")) if os.path.exists(p_fama) else {}
+    p_par = ruta(config["rutas"].get("parecidos_artistas", "data/parecidos_artistas.json"))
+    parecidos = json.load(open(p_par, encoding="utf-8")) if os.path.exists(p_par) else {}     # N9.31
     senales = {}            # señales de fama de cada disco (se convierten en la fama 0–100 al final)
     principal = lambda d: (d.get("mbid_artistas") or [None])[0]
     salida = []
@@ -291,7 +293,7 @@ def main():
         fichas.setdefault(f'{d["fecha"][:7]}-{trozo_ficha(d["id"]):02d}', {})[d["id"]] = det
         # los puntos (interes) no van en el índice: la web los calcula con la fama y los cortes de cada nivel
         indice.append(compactar({**{k: v for k, v in d.items() if k not in CAMPOS_FICHA and k != "interes"}, "n_resenas": len(d["resenas"])}))
-    _paginas_artista(base, discos, salida, artistas)
+    _paginas_artista(base, discos, salida, artistas, parecidos)
     dir_fichas = os.path.join(base, "data/fichas")
     if os.path.isdir(dir_fichas):
         shutil.rmtree(dir_fichas)
@@ -367,9 +369,10 @@ DEFECTOS_INDICE = {"fecha_exacta": True, "destacado": False, "tipo": "álbum", "
                    "portada_alt": None, "cita": None, "sello": None, "pais": None}
 
 
-def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas: dict) -> None:
+def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas: dict, parecidos: dict | None = None) -> None:
     """D1–D3 (W7): site/data/artistas/<clave>.json con el origen y la discografía de cada artista. Varios artistas
     con el mismo nombre (homónimos) van por separado, cada uno con sus discos (por su identificador de MusicBrainz)."""
+    parecidos = parecidos or {}
     carpeta = os.path.join(base, "data/artistas")
     if os.path.isdir(carpeta):
         shutil.rmtree(carpeta)
@@ -387,9 +390,18 @@ def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas
                                          "discografia": [{**x, **({"id": nuestros[x["rg"]]} if x.get("rg") in nuestros else {})}
                                                          for x in artistas[m].get("discografia") or []]})
         a["discos"].append(d["id"])
+    clave_de = {m: k for k, g in grupos.items() for m in g["artistas"]}
     for k, g in grupos.items():
+        # N9.31: solo los parecidos que también están en la web (así cada uno se puede abrir)
+        par = []
+        for m in g["artistas"]:
+            for x in (parecidos.get(m) or {}).get("p", []):
+                kk = clave_de.get(x["m"])
+                if kk and kk != k and all(y["k"] != kk for y in par):
+                    par.append({"k": kk, "n": grupos[kk]["nombre"]})
         with open(os.path.join(carpeta, f"{k}.json"), "w", encoding="utf-8") as f:
-            json.dump({"nombre": g["nombre"], "artistas": list(g["artistas"].values())}, f, ensure_ascii=False, separators=(",", ":"))
+            json.dump({"nombre": g["nombre"], "artistas": list(g["artistas"].values()), **({"parecidos": par[:6]} if par else {})},
+                      f, ensure_ascii=False, separators=(",", ":"))
 
 
 def compactar_portada(url: str | None) -> str | None:

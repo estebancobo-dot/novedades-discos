@@ -180,18 +180,19 @@ class Extras:
 
     def canciones_deezer(self, album_id) -> list[dict]:
         """Lista de canciones del disco en Deezer (API pública, sin clave): [{"t": título, "s": segundos, "i": id de
-        la canción en Deezer (para su enlace, deezer.com/track/<i>)}]. Las guardadas sin "i" (antes del 29-nov) se
+        la canción en Deezer (para su enlace, deezer.com/track/<i>), "r": «rank» de Deezer (popularidad de la canción,
+        N9.29; None si no lo trae)}]. Las guardadas sin "i" (antes del 29-nov) se
         completan con la respuesta ya guardada de Deezer, sin volver a pedirla si está."""
         if not album_id:
             return []
         k = f"dzc:{album_id}"
-        if k in self.cache and all("i" in c for c in self.cache[k]):
+        if k in self.cache and all("i" in c and "r" in c for c in self.cache[k]):
             return self.cache[k]
         url = f"https://api.deezer.com/album/{album_id}/tracks?limit=100"
         d = self._guardada(url) or self._json("deezer", url)
         if d is None:
             return self.cache.get(k, [])
-        res = [{"t": x.get("title_short") or x.get("title"), "s": x.get("duration"), "i": x.get("id")}
+        res = [{"t": x.get("title_short") or x.get("title"), "s": x.get("duration"), "i": x.get("id"), "r": x.get("rank")}
                for x in sorted(d.get("data", []), key=lambda x: (x.get("disk_number") or 1, x.get("track_position") or 0))
                if x.get("title")]
         self.cache[k] = res
@@ -397,7 +398,7 @@ def main():
                     d["portada"] = dz["portada"]
                 if not d.get("pistas") and dz.get("pistas"):
                     d["pistas"] = dz["pistas"]
-                if usar_canciones and (not d.get("canciones") or not all("i" in c for c in d["canciones"])):   # W6/J3 (+ enlace)
+                if usar_canciones and (not d.get("canciones") or not all("i" in c and "r" in c for c in d["canciones"])):   # W6/J3 (+ enlace)
                     d["canciones"] = ex.canciones_deezer(dz.get("id"))
                 completar_con_deezer(d, ex, cfg.get("deezer", {}))
         r = clasificar_disco(d, tax, mapeo, Counter(), {})
