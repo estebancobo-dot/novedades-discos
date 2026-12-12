@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**194 tareas** · pendientes 21 · en curso 58 · hechas 115
+**194 tareas** · pendientes 20 · en curso 59 · hechas 115
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -87,7 +87,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 76 | N9.87 | Datos, informe/portadas/web/validar y workflows: portadas de revistas sin parar ante 403/429 ni robots; cron diario con 11–17 h de retraso; publicar.yml podría ejecutar scraper.web completo (7,5 s) sin pasar por la cola de datos; la validación del navegador son ≈5 min y no validar.py; site/data/discos.json (5 MB) ya no lo pide la web. Tareas de docs/arquitectura.md §N9.81-D (resumen por prioridad en D.10) | pendiente | N9.84 | no |  | después |
 | 77 | N9.88 | Artista, solo web: aplicar las tareas A1–A16 de docs/web.md «Detalle de artista: análisis completo» (el foco cae en BODY al filtrar; artista inexistente muestra el mensaje de filtros; nombre duplicado y sin h1; discos nuestros dos veces; Bandcamp existe y no se muestra; contraste a confirmar con axe). Las B1–B5 dependen de datos o generador | pendiente | N9.82 | no |  | después |
 | 78 | N9.89 | Web (línea A): cerrar N9.12, N9.22, N9.62 (ya en código, pruebas X120–X122) con Pruebas en verde y comprobación en la web publicada; N9.13/N9.24/N9.48/N9.49 sin escribir documentos nuevos (resultados en docs/web.md o en data/*.json); subir la versión de caché de sw.js cuando cambie index.html | pendiente | N9.83 | no |  | después |
-| 79 | N9.90 | Decisiones del usuario (no actuar sin su respuesta): contacto en el User-Agent (MusicBrainz, ListenBrainz y Wikimedia lo piden); clave de producción de TheAudioDB (la «123» de prueba); API de Wikipedia frente a leer sus páginas (robots) | pendiente | N9.81 | no |  | después |
+| 79 | N9.90 | Decisiones del usuario (no actuar sin su respuesta): contacto en el User-Agent (MusicBrainz, ListenBrainz y Wikimedia lo piden); clave de producción de TheAudioDB (la «123» de prueba); API de Wikipedia frente a leer sus páginas (robots) | en_curso | N9.81 | no |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -555,4 +555,4 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.87 | Datos, informe/portadas/web/validar y workflows: portadas de revistas sin parar ante 403/429 ni robots; cron diario con 11–17 h de retraso; publicar.yml podría ejecutar scraper.web completo (7,5 s) sin pasar por la cola de datos; la validación del navegador son ≈5 min y no validar.py; site/data/discos.json (5 MB) ya no lo pide la web. Tareas de docs/arquitectura.md §N9.81-D (resumen por prioridad en D.10) | scraper/portadas.py, .github/workflows/publicar.yml, .github/workflows/semanal.yml | publicar de solo la web tarda < 3 min medido en Actions; portadas se detiene con 403 en una prueba | pendiente |
 | N9.88 | Artista, solo web: aplicar las tareas A1–A16 de docs/web.md «Detalle de artista: análisis completo» (el foco cae en BODY al filtrar; artista inexistente muestra el mensaje de filtros; nombre duplicado y sin h1; discos nuestros dos veces; Bandcamp existe y no se muestra; contraste a confirmar con axe). Las B1–B5 dependen de datos o generador | site/app.js, site/styles.css, tests/e2e/web.mjs | requisitos nuevos en data/requisitos.yaml (fase W19) con medida antes/después en móvil y escritorio y marcas en data/verificacion.yaml | pendiente |
 | N9.89 | Web (línea A): cerrar N9.12, N9.22, N9.62 (ya en código, pruebas X120–X122) con Pruebas en verde y comprobación en la web publicada; N9.13/N9.24/N9.48/N9.49 sin escribir documentos nuevos (resultados en docs/web.md o en data/*.json); subir la versión de caché de sw.js cuando cambie index.html | site/sw.js, tests/e2e/capturas_n9b.cjs, data/verificacion.yaml | python -m scraper.verificacion con las marcas de N9.12/22/62 en verde en la web publicada; JSON de contraste y foco por pantalla en data/ | pendiente |
-| N9.90 | Decisiones del usuario (no actuar sin su respuesta): contacto en el User-Agent (MusicBrainz, ListenBrainz y Wikimedia lo piden); clave de producción de TheAudioDB (la «123» de prueba); API de Wikipedia frente a leer sus páginas (robots) | data/config.yaml | respuesta del usuario registrada en data/respuestas.yaml | pendiente |
+| N9.90 | Decisiones del usuario (no actuar sin su respuesta): contacto en el User-Agent (MusicBrainz, ListenBrainz y Wikimedia lo piden); clave de producción de TheAudioDB (la «123» de prueba); API de Wikipedia frente a leer sus páginas (robots) | data/config.yaml | respuesta del usuario registrada en data/respuestas.yaml | en_curso |
