@@ -1962,7 +1962,7 @@ for (const ancho of [360, 412, 768, 1280]) {
   await p.evaluate(n => irArtista(n), nombre); await p.waitForSelector('.a-resumen', { timeout: 15000 });
   const r = await p.evaluate(() => ({ casillas: [...document.querySelectorAll('.a-resumen dt')].map(e => e.textContent.trim()), enlaces: document.querySelectorAll('.a-resumen .abre-ficha').length,
     desborda: document.documentElement.scrollWidth - innerWidth }));
-  comprobar(r.casillas.length >= 2 && r.casillas.includes('Último disco') && r.casillas.includes('Mejor valorado') && r.enlaces >= 2 && r.desborda <= 0, `ficha de artista (${nombre}): resumen con ${r.casillas.join(', ')} y enlaces a sus discos (desborde ${r.desborda})`, 'D1');
+  comprobar(r.casillas.length >= 2 && r.casillas.some(c => c.startsWith('Último disco')) && r.casillas.some(c => /mejor valorado/i.test(c)) && r.enlaces >= 1 && r.desborda <= 0, `ficha de artista (${nombre}): resumen con ${r.casillas.join(', ')} y enlaces a sus discos (desborde ${r.desborda})`, 'D1');
   await ctx.close();
 }
 // Acciones del usuario (se guardan solo en este navegador): seguir, estados del disco, compartir, calendario, servicio preferido; todo sobrevive a recargar

@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**121 tareas** · pendientes 15 · en curso 17 · hechas 89
+**126 tareas** · pendientes 16 · en curso 21 · hechas 89
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -25,10 +25,10 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 14 | N0.30 | Reseñas C3: búsqueda inversa (wp-json o ?s=) en las revistas conocidas para los 500 discos más famosos sin reseña, a ritmo cortés | en_curso | — | **sí** |  | **sí** |
 | 15 | N0.32 | Resto del backlog de mejoras por fase (data/mejoras.yaml, las que siguen «pendiente»: volcados de Discogs, ListenBrainz, Wikidata P444, trafilatura, lista de géneros de MusicBrainz y estilos de Discogs como alias, detección de idioma, validación de esquemas): medir de una en una y adoptar solo lo que supere la medida actual | pendiente | — | **sí** |  | después |
 | 16 | N9.1 | Análisis UX y de diseño pantalla por pantalla: la primera versión (12-dic) fue INCOMPLETA (no se abrieron las 105 capturas del usuario ni las webs online, guías solo por resumen de búsqueda, no cubría estilos ni parámetros, faltaban partes de nuestra web). Se rehace con N9.14-N9.16 | en_curso | — | **sí** |  | después |
-| 17 | N9.14 | Revisar una a una las 105 capturas del usuario (docs/referencias: AllMusic 17, AOTY 34, RYM 54) y las capturas de Metacritic, NMT, ADM, Pitchfork, Bandcamp Daily, Musicboard y ListenBrainz: por cada una, qué pantalla es, funciones, estilo (tipografía, color, tamaños, espacios) y parámetros, y la pantalla nuestra equivalente | pendiente | N9.1 | no |  | después |
-| 18 | N9.15 | Capturar y medir TODAS las partes de nuestra web (sugerencias del buscador, vistas lista y tabla, ficha completa con reseñas y parecidos, discografía del artista, Mi música con discos, leyenda, pie, oscuro, inglés, página de sello, suscripción) con estilos medidos (tipografía, colores, tamaños, espacios) | pendiente | N9.14 | no |  | después |
-| 19 | N9.16 | Leer ENTERAS las guías citadas (NN/g, Baymard, W3C WCAG 2.2 y APG, Apple HIG, Material 3) y extraer reglas concretas con su enlace; quitar o marcar lo no leído | pendiente | N9.15 | no |  | después |
-| 20 | N9.17 | Ampliar el análisis con lo de N9.14-N9.16 (por pantalla, empezando por la ficha de disco: funciones, estilos, parámetros), reabrir o confirmar cada cambio ya hecho (N9.2-N9.11), definir las tareas nuevas y ENSEÑAR el análisis al usuario antes de implementar más | pendiente | N9.16 | no |  | después |
+| 17 | N9.14 | Revisar una a una las 105 capturas del usuario (docs/referencias: AllMusic 17, AOTY 34, RYM 54) y las capturas de Metacritic, NMT, ADM, Pitchfork, Bandcamp Daily, Musicboard y ListenBrainz: por cada una, qué pantalla es, funciones, estilo (tipografía, color, tamaños, espacios) y parámetros, y la pantalla nuestra equivalente | en_curso | N9.1 | no |  | después |
+| 18 | N9.15 | Capturar y medir TODAS las partes de nuestra web (sugerencias del buscador, vistas lista y tabla, ficha completa con reseñas y parecidos, discografía del artista, Mi música con discos, leyenda, pie, oscuro, inglés, página de sello, suscripción) con estilos medidos (tipografía, colores, tamaños, espacios) | en_curso | N9.14 | no |  | después |
+| 19 | N9.16 | Leer ENTERAS las guías citadas (NN/g, Baymard, W3C WCAG 2.2 y APG, Apple HIG, Material 3) y extraer reglas concretas con su enlace; quitar o marcar lo no leído | en_curso | N9.15 | no |  | después |
+| 20 | N9.17 | Ampliar el análisis con lo de N9.14-N9.16 (por pantalla, empezando por la ficha de disco: funciones, estilos, parámetros), reabrir o confirmar cada cambio ya hecho (N9.2-N9.11), definir las tareas nuevas y ENSEÑAR el análisis al usuario antes de implementar más | en_curso | N9.16 | no |  | después |
 | 21 | N9.2 | Títulos de tarjeta a 2 líneas (hoy se cortan en una: «A Great Big Holiday J…») en Novedades, Lo mejor y Artista | en_curso | — | **sí** |  | después |
 | 22 | N9.7 | Tamaño táctil: área de toque ≥ 44 px en «Ver todo», pie, casillas y enlaces de ficha y artista, sin cambiar su aspecto (WCAG 2.5.8) | en_curso | N9.2 | no |  | después |
 | 23 | N9.3 | Pestañas de familia: indicio de que se desliza, pestaña activa siempre visible y «Géneros» alcanzable en móvil | en_curso | N9.7 | no |  | después |
@@ -41,6 +41,11 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 30 | N9.11 | Artista: estadísticas sin duplicados (Mejor valorado solo si es otro disco) y cifras etiquetadas («En nuestra base» / «Discografía conocida») | en_curso | N9.10 | no |  | después |
 | 31 | N9.12 | Escritorio: los 4 destinos en la misma fila que la marca y el buscador (hoy dos barras apiladas, 48 px más) | pendiente | N9.11 | no |  | después |
 | 32 | N9.13 | Capturas «después», re-medida de §1 de docs/analisis-ux.md y envío al usuario como información | pendiente | N9.12 | no |  | después |
+| 33 | N9.18 | Tabla en móvil: la columna del sello queda de 1 carácter y el texto se parte letra a letra; cabecera cortada (medido en docs/analisis-ux-nuestra-web.md) | pendiente | N9.17 | no | esperar a que el usuario vea el análisis (docs/analisis-ux-decisiones.md) | después |
+| 34 | N9.19 | Ficha, «Parecidos»: la fecha se parte en 2 líneas en unas filas y en otras no | pendiente | N9.17 | no | esperar a que el usuario vea el análisis | después |
+| 35 | N9.20 | Artista: filtro de la discografía por tipo (álbum, EP, directo…) y contador, como New Music Tracker | pendiente | N9.17 | no | esperar a que el usuario vea el análisis; comprobar antes los datos de tipo | después |
+| 36 | N9.21 | Ficha: desglose de reseñas positivas, mixtas y negativas con barra (como Metacritic); solo si guardamos la nota de cada reseña | pendiente | N9.17 | no | esperar a que el usuario vea el análisis | después |
+| 37 | N9.22 | Teclado (APG): Escape cierra ficha y leyenda, el foco vuelve al elemento que las abrió, las pestañas responden a las flechas | pendiente | N9.17 | no | esperar a que el usuario vea el análisis | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -151,6 +156,30 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 1. Repetir las capturas y medidas
 2. Actualizar el documento con los números nuevos
 3. Enviar las capturas al usuario
+
+**N9.18** — Tabla en móvil: la columna del sello queda de 1 carácter y el texto se parte letra a letra; cabecera cortada (medido en docs/analisis-ux-nuestra-web.md)
+
+1. Decidir con el usuario: ocultar columna o desplazamiento horizontal de la tabla
+2. Implementar y añadir la prueba a web.mjs y a requisitos (W13)
+
+**N9.19** — Ficha, «Parecidos»: la fecha se parte en 2 líneas en unas filas y en otras no
+
+1. Fecha sin salto de línea y alineada
+2. Añadir la prueba
+
+**N9.20** — Artista: filtro de la discografía por tipo (álbum, EP, directo…) y contador, como New Music Tracker
+
+1. Comprobar que el tipo del disco llega a site/data
+2. Implementar el filtro y la prueba
+
+**N9.21** — Ficha: desglose de reseñas positivas, mixtas y negativas con barra (como Metacritic); solo si guardamos la nota de cada reseña
+
+1. Contar cuántos discos tienen notas por reseña
+2. Decidir con el usuario
+
+**N9.22** — Teclado (APG): Escape cierra ficha y leyenda, el foco vuelve al elemento que las abrió, las pestañas responden a las flechas
+
+1. Escribir la prueba; si falla, arreglar el código
 
 
 # Todas las tareas, por grupo
@@ -348,12 +377,17 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.9 | Calendario de Próximos: número del día legible sobre la portada (pastilla con fondo, contraste ≥ 4,5) | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | X65: cada celda con portada tiene el número con fondo opaco ≥ 80 % y contraste ≥ 4,5 | en_curso |
 | N9.10 | Géneros: fila de saltos entre familias y barra inferior sin destino activo | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X66: tocar una familia desplaza hasta su bloque; ningún destino de la barra inferior activo en Géneros | en_curso |
 | N9.11 | Artista: estadísticas sin duplicados (Mejor valorado solo si es otro disco) y cifras etiquetadas («En nuestra base» / «Discografía conocida») | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | X67: no hay dos estadísticas que apunten al mismo disco y las dos cifras llevan etiqueta distinta | en_curso |
-| N9.14 | Revisar una a una las 105 capturas del usuario (docs/referencias: AllMusic 17, AOTY 34, RYM 54) y las capturas de Metacritic, NMT, ADM, Pitchfork, Bandcamp Daily, Musicboard y ListenBrainz: por cada una, qué pantalla es, funciones, estilo (tipografía, color, tamaños, espacios) y parámetros, y la pantalla nuestra equivalente | docs/analisis-ux.md, tests/test_analisis_ux.py | en docs/analisis-ux.md hay una fila por cada una de las 105 capturas (lo comprueba tests/test_analisis_ux.py contra data/comparativa_referencias.csv) y una ficha por web de referencia | pendiente |
-| N9.15 | Capturar y medir TODAS las partes de nuestra web (sugerencias del buscador, vistas lista y tabla, ficha completa con reseñas y parecidos, discografía del artista, Mi música con discos, leyenda, pie, oscuro, inglés, página de sello, suscripción) con estilos medidos (tipografía, colores, tamaños, espacios) | tests/e2e/capturas_n9.cjs, tests/test_analisis_ux.py | cada parte de la web tiene captura y medidas en docs/analisis-ux.md; el script las regenera | pendiente |
-| N9.16 | Leer ENTERAS las guías citadas (NN/g, Baymard, W3C WCAG 2.2 y APG, Apple HIG, Material 3) y extraer reglas concretas con su enlace; quitar o marcar lo no leído | docs/analisis-ux.md, tests/test_analisis_ux.py | cada guía citada tiene la regla copiada en sus palabras y la fecha en que se leyó; ninguna cita sin leer | pendiente |
-| N9.17 | Ampliar el análisis con lo de N9.14-N9.16 (por pantalla, empezando por la ficha de disco: funciones, estilos, parámetros), reabrir o confirmar cada cambio ya hecho (N9.2-N9.11), definir las tareas nuevas y ENSEÑAR el análisis al usuario antes de implementar más | docs/analisis-ux.md, tests/test_analisis_ux.py | análisis entregado al usuario; cada cambio N9.2-N9.11 marcado como confirmado o rehecho con su razón | pendiente |
+| N9.14 | Revisar una a una las 105 capturas del usuario (docs/referencias: AllMusic 17, AOTY 34, RYM 54) y las capturas de Metacritic, NMT, ADM, Pitchfork, Bandcamp Daily, Musicboard y ListenBrainz: por cada una, qué pantalla es, funciones, estilo (tipografía, color, tamaños, espacios) y parámetros, y la pantalla nuestra equivalente | docs/analisis-ux.md, tests/test_analisis_ux.py | en docs/analisis-ux.md hay una fila por cada una de las 105 capturas (lo comprueba tests/test_analisis_ux.py contra data/comparativa_referencias.csv) y una ficha por web de referencia | en_curso |
+| N9.15 | Capturar y medir TODAS las partes de nuestra web (sugerencias del buscador, vistas lista y tabla, ficha completa con reseñas y parecidos, discografía del artista, Mi música con discos, leyenda, pie, oscuro, inglés, página de sello, suscripción) con estilos medidos (tipografía, colores, tamaños, espacios) | tests/e2e/capturas_n9.cjs, tests/test_analisis_ux.py | cada parte de la web tiene captura y medidas en docs/analisis-ux.md; el script las regenera | en_curso |
+| N9.16 | Leer ENTERAS las guías citadas (NN/g, Baymard, W3C WCAG 2.2 y APG, Apple HIG, Material 3) y extraer reglas concretas con su enlace; quitar o marcar lo no leído | docs/analisis-ux.md, tests/test_analisis_ux.py | cada guía citada tiene la regla copiada en sus palabras y la fecha en que se leyó; ninguna cita sin leer | en_curso |
+| N9.17 | Ampliar el análisis con lo de N9.14-N9.16 (por pantalla, empezando por la ficha de disco: funciones, estilos, parámetros), reabrir o confirmar cada cambio ya hecho (N9.2-N9.11), definir las tareas nuevas y ENSEÑAR el análisis al usuario antes de implementar más | docs/analisis-ux.md, tests/test_analisis_ux.py | análisis entregado al usuario; cada cambio N9.2-N9.11 marcado como confirmado o rehecho con su razón | en_curso |
 | N9.12 | Escritorio: los 4 destinos en la misma fila que la marca y el buscador (hoy dos barras apiladas, 48 px más) | site/index.html, tests/e2e/web.mjs, data/requisitos.yaml | X68: a 1280 px la cabecera mide ≤ 80 px y siguen los 4 destinos | pendiente |
 | N9.13 | Capturas «después», re-medida de §1 de docs/analisis-ux.md y envío al usuario como información | docs/analisis-ux.md, docs/capturas/n9/ | Controles < 24 px = 0, títulos en 2 líneas y capturas en docs/capturas/n9/ (despues-*) | pendiente |
+| N9.18 | Tabla en móvil: la columna del sello queda de 1 carácter y el texto se parte letra a letra; cabecera cortada (medido en docs/analisis-ux-nuestra-web.md) | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: a 412 px ninguna celda de la tabla se parte por letras y la página no desborda | pendiente |
+| N9.19 | Ficha, «Parecidos»: la fecha se parte en 2 líneas en unas filas y en otras no | site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: la fecha de cada fila de «Parecidos» ocupa una sola línea a 412 px | pendiente |
+| N9.20 | Artista: filtro de la discografía por tipo (álbum, EP, directo…) y contador, como New Music Tracker | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: en la página de artista el filtro de tipo cambia los discos mostrados y el contador | pendiente |
+| N9.21 | Ficha: desglose de reseñas positivas, mixtas y negativas con barra (como Metacritic); solo si guardamos la nota de cada reseña | site/app.js, tests/e2e/web.mjs | se comprueba primero con los datos si existe la nota por reseña; si no existe, la tarea se descarta con su motivo | pendiente |
+| N9.22 | Teclado (APG): Escape cierra ficha y leyenda, el foco vuelve al elemento que las abrió, las pestañas responden a las flechas | tests/e2e/web.mjs, site/app.js | prueba X: tras abrir y cerrar con Escape, document.activeElement es el botón de origen; las flechas cambian de pestaña | pendiente |
 
 ## N0
 
