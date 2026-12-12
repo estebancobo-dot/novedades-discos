@@ -152,3 +152,12 @@ def test_cobertura_universo_cuenta_solo_albumes_alcanzables():
          {"artista": "E", "titulo": "Cinco", "etiquetas": ["k-pop", "trap"]}]   # géneros ajenos: no cuenta
     k = lambda a, t: (clave_nombre(a), _clave_titulo(t))
     assert cobertura_universo_pct(u, tax, {k("A", "Uno")}, {k("B", "Dos")}) == (3, 1, 1)
+
+
+def test_titulos_casi_iguales_no_une_volumenes():
+    from scraper.validar import titulos_casi_iguales
+    d = [{"artista": "A", "titulo": "Pocketry, Vol. 3"}, {"artista": "A", "titulo": "Pocketry, Vol. 4"},
+         {"artista": "B", "titulo": "Cursum perficio"}, {"artista": "B", "titulo": "Cursom Perficio"},
+         {"artista": "C", "titulo": "Otra cosa"}, {"artista": "D", "titulo": "Cursum perficio"}]
+    p = titulos_casi_iguales(d)
+    assert len(p) == 1 and p[0][0]["artista"] == "B"

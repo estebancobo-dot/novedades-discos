@@ -1473,5 +1473,38 @@ def cobertura_universo(c):
              f"{desc} descartados con motivo; mínimo {minimo} % (web + descartados)")
 
 
+def titulos_casi_iguales(discos: list[dict], minimo: int = 88) -> list[tuple[dict, dict, int]]:
+    """Pares del mismo artista con títulos casi iguales (rapidfuzz ≥ `minimo`) y los mismos números o cifras romanas
+    («Vol. 3» ≠ «Vol. 4»). Medido el 12-dic (N0.21): 20 pares en 12.840 discos y unos 15 eran el mismo disco con una errata o un
+    sufijo «(Live)»; solo se avisa, no se unen solos (un «Vol. 3» y un «Vol. 4» no son duplicados)."""
+    import re
+    from collections import defaultdict
+    from rapidfuzz import fuzz
+    from .util import normalizar
+    por = defaultdict(list)
+    for d in discos:
+        por[normalizar(d["artista"])].append((d, normalizar(d["titulo"])))
+    cifras = lambda t: set(re.findall(r"\b(?:\d+|[ivxlc]+)\b", t))
+    out = []
+    for lista in por.values():
+        for i in range(len(lista)):
+            for j in range(i + 1, len(lista)):
+                (a, ta), (b, tb) = lista[i], lista[j]
+                if ta != tb and cifras(ta) == cifras(tb):
+                    r = fuzz.token_sort_ratio(ta, tb)
+                    if r >= minimo:
+                        out.append((a, b, round(r)))
+    return out
+
+
+@comprobacion
+def duplicados_parecidos(c):
+    """N0.21: discos del mismo artista con títulos casi iguales (errata, «(Live)», «No. 3»/«3»): posibles duplicados sin unir."""
+    pares = titulos_casi_iguales(c.discos, int(c.umb.get("duplicados_parecidos_min", 88)))
+    ejemplos = [f"{a['artista']}: «{a['titulo']}» ~ «{b['titulo']}» ({r})" for a, b, r in pares]
+    maximo = int(c.umb.get("duplicados_parecidos_max", 30))
+    return R("ok" if len(pares) <= maximo else "aviso", len(pares), f"{len(pares)} pares sospechosos (aviso a partir de {maximo})", ejemplos)
+
+
 if __name__ == "__main__":
     raise SystemExit(main())
