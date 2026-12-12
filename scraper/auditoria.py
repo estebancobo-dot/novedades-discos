@@ -34,6 +34,11 @@ def pendientes_del_plan():
     return {r for p in pasos for r in p.get("requisitos", [])}
 
 
+def _definidas():
+    from . import validar
+    return validar.COMPROBACIONES
+
+
 def evidencia_requisito(r, val, web):
     """Devuelve (nivel, [detalles]) de un requisito."""
     comp = r.get("comprobaciones") or []
@@ -54,7 +59,9 @@ def evidencia_requisito(r, val, web):
                 hay_nav = True; det.append(f"{c}: pasa en el navegador")
         else:
             e = (val["comprobaciones"].get(c) or {}).get("estado")
-            if e is None:
+            if e is None and c in _definidas():
+                det.append(f"{c}: comprobación nueva; saldrá en la próxima validación")
+            elif e is None:
                 nivel = "sin_prueba"; det.append(f"{c}: no existe en la última validación")
             elif e != "ok":
                 nivel = "fallo"; det.append(f"{c}: {e}")
