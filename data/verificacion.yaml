@@ -26,3 +26,10 @@ cambios:
   - {tarea: N9.61, ver: "Error de carga con botón «Reintentar»", archivo: app.js, marca: "reintentar"}
   - {tarea: N9.63, ver: "Ficha: «Escuchar» y «Comprar» antes de «Qué dice la crítica»", archivo: app.js, marca: "ficha.ver_todas_listas"}
   - {tarea: N9.69, ver: "Reseñas: «hace 1 mes» en singular", archivo: app.js, marca: "hace.mes"}
+  - {tarea: N9.52, ver: "Foco de teclado visible en los enlaces de filtro y en «abrir ficha»", archivo: styles.css, marca: ".enlace-filtro:focus-visible"}
+  - {tarea: N9.56, ver: "Orden «Más recientes»: los anunciados (fecha futura) van aparte, no arriba", archivo: app.js, marca: "(a.fecha > HOY) - (b.fecha > HOY)"}
+  - {tarea: N9.57, ver: "Tarjeta: el género en su propia línea, sin «…»", archivo: app.js, marca: "t-estilo"}
+  - {tarea: N9.60, ver: "Mismas etiquetas de periodo en la barra y en el panel", archivo: app.js, marca: "chip(true)"}
+  - {tarea: N9.64, ver: "Ficha: títulos de sección al mismo nivel", archivo: app.js, marca: "aria-level"}
+  - {tarea: N9.65, ver: "Ficha: listas de fin de año plegadas con «Ver las N listas»", archivo: app.js, marca: "verListas"}
+  - {tarea: N9.67, ver: "Ficha: selector «Mi servicio de escucha» con estilo", archivo: styles.css, marca: "#fServicio"}
