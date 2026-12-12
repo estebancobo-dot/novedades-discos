@@ -242,3 +242,25 @@ Cada una está también en `data/tareas.yaml` con `pasos`, `cambios`, `valida` y
   hacen falta capturas hechas por una persona desde su móvil (lista en `docs/ux.md` §5).
 - No se hicieron pruebas con personas: las decisiones salen de guías, referencias y medidas.
 - Algunas guías no se pudieron leer completas (Baymard de pago; APG sin reglas de foco): están marcadas arriba.
+
+## 6. Resultado de la implementación (12-dic, N9.13)
+
+Cada cambio lleva su prueba en `tests/e2e/web.mjs` (X58–X67, fase W13) y se comprobó en local con un navegador
+real antes de subir; las pruebas completas corren en GitHub (Pruebas). Estado por tarea:
+
+| Tarea | Estado | Qué cambió | Medida antes → después (móvil 412 px) |
+|---|---|---|---|
+| N9.2 | hecha | Títulos de tarjeta y de ranking hasta en 2 líneas, altura reservada | títulos cortados en 1 línea → enteros en ≤ 2 líneas; misma altura en la fila (X58) |
+| N9.7 | hecha | «Ver todo», casillas y ⓘ con zona de toque ≥ 24/44 px sin mover nada | controles < 24 px: Novedades 12 → 4, Lo mejor 5 → 4, Filtros 68 → 4; los 4 que quedan son enlaces del pie dentro de un texto (exentos en WCAG 2.5.8) (X63) |
+| N9.3 | hecha | Degradado en los bordes de las pestañas y pestaña activa siempre visible | «Géneros» alcanzable, aviso de que hay más (X59) |
+| N9.4 | hecha | Al buscar se ocultan las fechas rápidas; el vacío dice qué se buscó y trae botón «Quitar filtros» | chip «Reciente» marcado al buscar → oculto (X60) |
+| N9.5 | hecha | Mi música vacío con botón «Ver novedades» | texto sin salida → botón que lleva a Novedades (X61) |
+| N9.6 | hecha | Sin reseñas: sección compacta; 20 px de aire tras la descripción; anterior/siguiente sin borde doble | título de 22 px → etiqueta de 13 px (X62). FIC-2 y FIC-5 quedan como observados |
+| N9.8 | hecha | «Año y mes» dentro de la sección Fechas (un solo título) | 2 secciones de fechas → 1, sin hueco (X64) |
+| N9.9 | hecha | Número del día en pastilla opaca | contraste ≥ 14 : 1 en claro y oscuro (X65) |
+| N9.10 | hecha | Saltos a cada familia en Géneros y barra inferior sin destino activo | 0 saltos → 9; 1 destino activo → 0 (X66) |
+| N9.11 | hecha | «Último disco y mejor valorado» en una sola casilla; «Primer disco conocido» | dos casillas con el mismo disco → una (X67) |
+| N9.12 | pendiente | — | Una sola barra en escritorio: se deja, es de baja prioridad y toca la cabecera fija (riesgo de romper el desplazamiento) |
+
+Lo que sigue sin cumplirse a 24 px: los enlaces del pie (inline, exentos) y los títulos de canción de la ficha
+(17 px de alto, pero separados 29 px: cumplen la excepción de separación de WCAG 2.5.8).
