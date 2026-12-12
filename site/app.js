@@ -1391,6 +1391,11 @@ function elegirServicio(d, k) {
   const ol = document.querySelector("#ficha .canciones");
   if (ol && d.canciones?.length) ol.outerHTML = htmlCanciones(d.canciones, d).match(/<ol class="canciones">[\s\S]*?<\/ol>/)[0];
 }
+// N9.26: monograma de color (inicial del servicio, tono fijo por nombre); sin logotipos de marca
+function monoServicio(nombre) {
+  let h = 0; for (const c of nombre) h = (h * 31 + c.charCodeAt(0)) % 360;
+  return `<span class="logo-serv" style="--h:${h}" aria-hidden="true">${esc(nombre.trim()[0].toUpperCase())}</span>`;
+}
 function enlacesEscucha(d, para = "escuchar") {
   const q = enc(`${d.artista} ${d.titulo}`);
   const es = k => (para === "comprar") === COMPRA.has(k);
@@ -1404,8 +1409,8 @@ function enlacesEscucha(d, para = "escuchar") {
     ["tidal", "Tidal", urlTidalBusqueda(d, q)],
     ["qobuz", "Qobuz", `https://www.qobuz.com/search?q=${q}`],
   ].filter(([k]) => !tiene.has(k) && es(k));
-  return directos.map(([k, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${SERVICIOS[k]}</a>`).join("") +
-    busquedas.map(([, n, u]) => `<a class="busqueda" href="${u}" target="_blank" rel="noopener" title="${t("comun.busqueda")}">${n} ${ICO_BUSCAR}</a>`).join("") +
+  return directos.map(([k, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${monoServicio(SERVICIOS[k])}${SERVICIOS[k]}</a>`).join("") +
+    busquedas.map(([, n, u]) => `<a class="busqueda" href="${u}" target="_blank" rel="noopener" title="${t("comun.busqueda")}">${monoServicio(n)}${n} ${ICO_BUSCAR}</a>`).join("") +
     (busquedas.length ? `<p class="aviso nota-busqueda">${t("ficha.nota_busqueda")}</p>` : "");   // X26: se dice qué botones son solo búsquedas
 }
 
@@ -1543,9 +1548,9 @@ async function abrirFicha(id) {
   const fuentes = d.fuentes.map(f => `<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nombre)}</a>
       <span class="aviso">${f.fecha ? fechaLarga(f.fecha) : ""}${f.coincide === false ? " · " + t("ficha.fecha_distinta") : ""}</span></li>`).join("");
   const q = enc(`${d.artista} ${d.titulo}`);
-  const otras = `<a class="busqueda" href="https://www.albumoftheyear.org/search/albums/?q=${q}" target="_blank" rel="noopener">Album of the Year</a>
-    <a class="busqueda" href="https://www.metacritic.com/search/${enc(d.titulo)}/" target="_blank" rel="noopener">Metacritic</a>
-    <a class="busqueda" href="https://rateyourmusic.com/search?searchterm=${q}&searchtype=l" target="_blank" rel="noopener">Rate Your Music</a>`;
+  const otras = `<a class="busqueda" href="https://www.albumoftheyear.org/search/albums/?q=${q}" target="_blank" rel="noopener">${monoServicio("Album of the Year")}Album of the Year</a>
+    <a class="busqueda" href="https://www.metacritic.com/search/${enc(d.titulo)}/" target="_blank" rel="noopener">${monoServicio("Metacritic")}Metacritic</a>
+    <a class="busqueda" href="https://rateyourmusic.com/search?searchterm=${q}&searchtype=l" target="_blank" rel="noopener">${monoServicio("Rate Your Music")}Rate Your Music</a>`;
   const proximo = d.fecha > HOY;
   const tipo = !d.tipo || d.tipo === "álbum" ? t("ficha.album") : TEXTOS["ficha.tipo." + d.tipo] ? t("ficha.tipo." + d.tipo) : esc(d.tipo);
   // N9.25: datos etiqueta → valor (como AllMusic, RYM y New Music Tracker); el puesto del año se rellena al llegar (ponerPuesto)

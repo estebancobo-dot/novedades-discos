@@ -2210,6 +2210,18 @@ for (const esquema of ['light', 'dark']) {
     `N9.25: ficha con datos etiqueta→valor (${r.et.join(', ')}), sin desborde (${r.desborda}) y «Guardar» visible en la 1.ª pantalla (borde inferior a ${r.guardarY} de ${r.alto})`, 'X68');
   await ctx.close();
 }
+// X69 (N9.26): botones de escucha/compra de la ficha con zona táctil ≥44 px y monograma
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p, '');
+  const id = await p.evaluate(() => (DATOS.discos.find(d => d.sello && d.portada && d.n_resenas >= 1) || DATOS.discos[0]).id);
+  await p.evaluate(i => abrirFicha(i), id); await p.waitForSelector('#ficha .enlaces a', { timeout: 15000 }); await p.waitForTimeout(600);
+  const r = await p.evaluate(() => { const a = [...document.querySelectorAll('#ficha .enlaces a')];
+    return { n: a.length, bajos: a.filter(x => x.getBoundingClientRect().height < 43.5).length, sinMono: a.filter(x => !x.querySelector('.logo-serv')).length,
+      desborda: document.documentElement.scrollWidth - innerWidth }; });
+  comprobar(r.n >= 2 && r.bajos === 0 && r.sinMono === 0 && r.desborda <= 0, `N9.26: ${r.n} botones de servicio de la ficha, todos ≥44 px de alto (${r.bajos} más bajos), todos con monograma (${r.sinMono} sin él), sin desborde (${r.desborda})`, 'X69');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta

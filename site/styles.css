@@ -835,3 +835,8 @@ dialog#ficha .f-barra .f-nav button { border-radius: 0; width: 48px; }
 /* N9.10: saltos entre familias en la pantalla de Géneros */
 .g-saltos { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
 .fam-titulo { scroll-margin-top: 130px; }
+
+/* N9.26: botones de escucha/compra de la ficha con zona táctil ≥44 px y monograma de color */
+#ficha .enlaces a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; }
+.logo-serv { width: 24px; height: 24px; border-radius: 50%; display: inline-grid; place-items: center; flex: none;
+  font-size: 12px; font-weight: 700; color: #fff; background: hsl(var(--h) 45% 38%); }
