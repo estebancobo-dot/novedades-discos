@@ -85,17 +85,13 @@ def test_pipeline_reanuda_tras_un_fallo(tmp_path, monkeypatch):
     monkeypatch.setattr(pipeline.os.path, "exists", lambda p: True if p.endswith(".py") else os.path.isfile(p))
     llamadas = []
 
-    class R:
-        def __init__(self, c):
-            self.returncode = c
-
     fallar = {"clasificar"}
 
-    def run(argv, cwd=None, **k):
-        llamadas.append(argv[3])
-        return R(1 if argv[3] == "scraper.clasificar" and "clasificar" in fallar else 0)
+    def run(argv, espera=90):
+        llamadas.append(argv[4])                     # python -u -m scraper.punto_control <módulo>
+        return 1 if argv[4] == "scraper.clasificar" and "clasificar" in fallar else 0
 
-    monkeypatch.setattr(pipeline.subprocess, "run", run)
+    monkeypatch.setattr(pipeline, "_correr", run)
     assert pipeline.main([]) == 1
     assert llamadas == ["scraper.recoger", "scraper.enriquecer", "scraper.criticas_wikipedia", "scraper.busqueda_inversa", "scraper.clasificar"]
     estado = json.loads(p_estado.read_text())
@@ -184,7 +180,7 @@ def test_pipeline_solo_reanudar_sin_nada_pendiente(tmp_path, monkeypatch):
     p_fu.write_text(json.dumps({"fecha": dt.date.today().isoformat()}))
     monkeypatch.setattr(pipeline, "cargar_config", lambda: {"rutas": {"estado_pipeline": str(p_estado), "estado_fuentes": str(p_fu)}})
     monkeypatch.setattr(pipeline, "ruta", lambda r: r)
-    monkeypatch.setattr(pipeline.subprocess, "run", lambda *a, **k: (_ for _ in ()).throw(AssertionError("no debía ejecutar")))
+    monkeypatch.setattr(pipeline, "_correr", lambda *a, **k: (_ for _ in ()).throw(AssertionError("no debía ejecutar")))
     assert pipeline.main(["--solo-reanudar"]) == 0
     p_estado.write_text(json.dumps({"modo": "completa", "inicio": "2020-01-01T00:00:00+00:00", "fases": {}}))
     assert pipeline.main(["--solo-reanudar"]) == 0        # caducada: tampoco
@@ -196,15 +192,12 @@ def test_pipeline_solo_reanudar_sin_nada_pendiente(tmp_path, monkeypatch):
 
 def test_pipeline_desde_una_fase(tmp_path, monkeypatch):
     p_estado = tmp_path / "estado.json"
-    monkeypatch.setattr(pipeline, "cargar_config", lambda: {"rutas": {"estado_pipeline": str(p_estado)}})
+    monkeypatch.setattr(pipeline, "cargar_config", lambda: {"rutas": {"estado_pipeline": str(p_estado), "estado_pipeline_manual": str(tmp_path / "manual.json")}})
     monkeypatch.setattr(pipeline, "ruta", lambda r: r)
     monkeypatch.setattr(pipeline.os.path, "exists", lambda p: True if p.endswith(".py") else os.path.isfile(p))
     llamadas = []
 
-    class R:
-        returncode = 0
-
-    monkeypatch.setattr(pipeline.subprocess, "run", lambda argv, **k: llamadas.append(argv[3]) or R())
+    monkeypatch.setattr(pipeline, "_correr", lambda argv, *a, **k: llamadas.append(argv[4]) or 0)
     assert pipeline.main(["--desde=enriquecer"]) == 0
     assert llamadas[0] == "scraper.enriquecer" and "scraper.recoger" not in llamadas
     assert pipeline.main(["--desde=no-existe"]) == 2
