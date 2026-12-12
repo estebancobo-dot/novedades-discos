@@ -67,20 +67,20 @@ Columnas: **Ya** = lo que `site/app.js` hace hoy (verificado leyendo `abrirFicha
 | 5 | Reseña completa dentro de la ficha (AllMusic, RYM) | no | **descartar** | Derechos de autor: mostramos extracto y enlace a la fuente |
 | 6 | Pestañas o acordeones dentro de la ficha (AOTY, AllMusic, RYM) | no (columna única, 2516 px en móvil) | **a decidir contigo** | Tres webs la dividen; la nuestra es larga. Es decisión de producto: plegar «Ver la nota en», «Aparece en» y «Comprar» ahorraría mucho scroll, pero esconde enlaces |
 | 7 | Bloque de datos etiqueta→valor: tipo, fecha, sello, duración, puesto del año (AllMusic, RYM, NMT, AOTY «Details») | parcial (línea de texto + aviso de duración + puesto aparte) | **adoptar → N9.25** | Lo hacen 4 de 4 referencias; los datos ya existen; riesgo bajo |
-| 8 | Botones de servicio grandes y de igual altura (AOTY 3 botones ~45 px, RYM cuadrados ~95 px, NMT) | parcial (enlaces de texto; búsquedas con borde discontinuo y lupa) | **a comprobar (N9.24)** | Primero medir la altura de nuestros botones de escucha; si < 44 px, igualar |
+| 8 | Botones de servicio grandes y de igual altura (AOTY 3 botones ~45 px, RYM cuadrados ~95 px, NMT) | no | **adoptar → N9.26** | Medidos a 33 px; ahora ≥ 44 px con monograma de color |
 | 9 | Logos de marca de cada servicio (RYM, AllMusic) | no | **descartar** | Uso de marcas sin licencia; el nombre en texto basta |
 | 10 | Servicio sin enlace directo atenuado (NMT) | **sí** (discontinuo + lupa + nota «la lupa indica una búsqueda») | ya lo tenemos | — |
 | 11 | Pistas: duración total, numeración, enlace por pista | **sí** (total «N canciones, X min», `<ol>`, enlace a Deezer o servicio elegido) | ya lo tenemos | — |
-| 12 | Pistas destacadas / nota por pista / «POPULAR» (AllMusic, AOTY, NMT) | no (solo título y duración) | **a comprobar** | Haría falta un dato por pista (popularidad); comprobar si la API que ya usamos lo da sin más peticiones por disco |
+| 12 | Pistas destacadas / nota por pista / «POPULAR» (AllMusic, AOTY, NMT) | no | **adoptar → N9.29** | Deezer da el `rank` de cada pista en la petición que ya hacemos; sale cuando la carga lo guarde |
 | 13 | Zebra en la lista de pistas (RYM) | no | **descartar** | Solo estilo; sin evidencia de mejora |
-| 14 | Antigüedad relativa de la reseña, «4d» (AOTY) | no (fecha larga) | **descartar** | La fecha completa es más exacta para discos nuevos |
-| 15 | «Solo edición impresa» (ADM, AOTY) | no | **descartar** | No tenemos ese dato por reseña; no se inventa |
+| 14 | Antigüedad relativa de la reseña, «4d» (AOTY) | no | **adoptar → N9.28** | Se añade «hace N d» sin quitar la fecha completa |
+| 15 | «Solo edición impresa» (ADM, AOTY) | no | **adoptar → N9.32** | El texto ya llegaba en 16 de 191 reseñas de AnyDecentMusic |
 | 16 | Anterior/siguiente con miniatura (RYM) | flechas ‹ › | **descartar** | Ya hay navegación; la miniatura añade peso |
 | 17 | Portada ampliada (AOTY) | **sí** | ya lo tenemos | — |
 | 18 | Etiquetas como chips que filtran (AOTY, NMT) | **sí** (subgéneros y etiquetas enlazadas) | ya lo tenemos | — |
-| 19 | Artistas parecidos en círculos (AOTY) | no (discos parecidos) | **a comprobar** | Requiere un dato de artistas parecidos; no lo tenemos |
+| 19 | Artistas parecidos en círculos (AOTY) | no | **adoptar → N9.31** | ListenBrainz «similar-artists»; 20 de 30 artistas con resultado; van en la página del artista |
 | 20 | Listas en las que aparece el disco (RYM) | **sí** («Aparece en» + listas de fin de año) | ya lo tenemos | — |
-| 21 | Enviar corrección o enlace (AllMusic, AOTY) | no | **a decidir contigo** | Posible botón «Avisar de un error» que abre una incidencia en GitHub con el disco; no cuesta dinero, pero añade un camino de entrada |
+| 21 | Enviar corrección o enlace (AllMusic, AOTY) | no | **adoptar → N9.27** | Botón «Avisar de un error» que abre una incidencia de GitHub con el disco ya escrito |
 | 22 | Estado vacío explicado (Metacritic «tbd»; NN/g) | **sí** («Sin reseñas encontradas todavía») | ya lo tenemos | — |
 | 23 | Reproductor integrado (AllMusic, ListenBrainz) | **sí** («Escuchar aquí» con Deezer) | ya lo tenemos | — |
 | 24 | Compartir, migas, guardar/escuchado/favorito (NMT, RYM, AllMusic) | **sí** | ya lo tenemos | Acciones visibles en la primera pantalla (a ~626 px de 923) |
@@ -135,3 +135,21 @@ Columna **Ya** = lo que `site/app.js` hace hoy (leído en `pintarArtista`, `html
 | 18 | «Submit corrections» (AllMusic) | **solo en la ficha de disco** (N9.27) | **adoptar → N9.33** | Mismo botón, mismo coste (incidencia de GitHub) |
 | 19 | Compartir el artista (RYM «Share this») | no, pero la página del artista ya tiene dirección propia (`?artista=`) | **adoptar → N9.33** | Se reutiliza `compartir()` de la ficha |
 | 20 | Controles táctiles de la página del artista ≥ 24 px (WCAG 2.5.8) | 6 controles < 24 px medidos (pie 15 px, chips «ver ficha» 22 px) | **adoptar → N9.34** | Es medida nuestra, no de una web |
+
+## G. Huecos que quedan (revisión del 13-dic, ficha y artista) — N9.44
+
+Revisado con las capturas reales de la web, el código y las pruebas. **No es «todo hecho»**: esto es lo que falta.
+
+| # | Hueco | Qué falta | Tarea |
+|---|---|---|---|
+| 1 | Datos reales de N9.29, N9.31, N9.35 (fans), N9.39 (foto) | Llegan con la carga completa en marcha y la publicación posterior; se comprueba con `python -m scraper.verificacion` | N9.29, N9.31, N9.35, N9.39 |
+| 2 | Nota de usuarios de Discogs | Se guarda con la carga; falta medir cobertura y, si ≥ 20 %, mostrarla | N9.30 |
+| 3 | Biografía y «Appears on» | Medir el camino por Wikidata y el coste de «Appears on» | N9.40 |
+| 4 | Contraste y foco de teclado (WCAG 1.4.3, 2.4.7) | Contraste medido hoy en ficha y artista, claro y oscuro: fallaba el monograma de los servicios (3,6–4,1; corregido). Foco de teclado y orden de tabulación **sin medir** | N9.24 |
+| 5 | Teclado según APG (ficha como diálogo, filtros) | Sin pruebas | N9.22 |
+| 6 | Pestañas o acordeones en la ficha | **Sin decidir**: la ficha es larga en móvil y con la letra mayor lo es más | N9.45 |
+| 7 | Comparación lado a lado con capturas de las referencias | Solo hecha a mano para la ficha publicada y el artista; falta una captura nuestra junto a cada referencia | N9.44 |
+| 8 | Escritorio de la ficha (1280 px) | Sin revisar tras subir la letra | N9.44 |
+| 9 | Tidal: el usuario dice que no funciona | Sin ejemplo concreto; medidas: 8 de 12 fichas con enlace directo, 4 con song.link | N0.17 |
+| 10 | Metacritic y Musicboard | Devuelven una página de seguridad; no se salta | — |
+| 11 | Resto de pantallas | Novedades, Lo mejor, Próximos, Mi música, Buscador, Filtros, Géneros, Cabecera y Leyenda sin decidir | N9.23 |

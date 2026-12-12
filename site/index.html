@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="styles.css">
 <!-- X15: si el idioma de quien entra no es el de los textos escritos en esta página (es), se ocultan la cabecera y la barra
      hasta tener sus textos en su idioma (app.js quita la clase en aplicarTextos): así no se ve español y luego inglés -->
+<script>/* N9.46: si la dirección ya apunta a una ficha, un artista o un filtro, no se enseña el listado inicial precargado mientras llegan los datos */(function(){var q=new URLSearchParams(location.search);q.delete("lang");if(String(q).length||/disco=/.test(location.hash))document.documentElement.classList.add("sin-previa")})()</script>
 <script>(function(){try{var d=document.documentElement,L=(d.dataset.idiomas||"es").split(/\s+/),p=new URLSearchParams(location.search).get("lang"),g=null,l=null;try{g=JSON.parse(localStorage.getItem("nd:idioma"))}catch(e){}if(L.indexOf(p)>=0)l=p;else if(L.indexOf(g)>=0)l=g;else{var n=navigator.languages||[navigator.language||""];for(var i=0;i<n.length&&!l;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(L.indexOf(c)>=0)l=c}}if(!l)l=L.indexOf(d.dataset.defecto)>=0?d.dataset.defecto:L[0];if(l!==L[0]){d.classList.add("espera-idioma");setTimeout(function(){d.classList.remove("espera-idioma")},2500)}}catch(e){}})()</script>
 </head>
 <body>

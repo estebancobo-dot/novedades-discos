@@ -2397,6 +2397,19 @@ for (const esquema of ['light', 'dark']) {
   comprobar(r.peq.length === 0 && r.artistasRepetidos === 0 && r.avisoMayus === 'none' && !/ficha/.test(r.avisoTxt || '') && r.desborda <= 0, `N9.42: página del artista: textos < 13 px: ${r.peq.join(', ') || 'ninguno'}; artista repetido en ${r.artistasRepetidos} tarjetas; enlace de error «${r.avisoTxt}» (${r.avisoMayus}); desborde ${r.desborda}`, 'X86');
   await ctx.close();
 }
+// X87 (N9.46): al abrir una dirección de artista o de ficha no se ve el listado inicial precargado, sino «Cargando…»
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await p.goto(BASE + '?artista=Prueba', { waitUntil: 'domcontentloaded' });
+  const r = await p.evaluate(() => { const pv = document.querySelector('.previa'), es = document.querySelector('#estado');
+    return { previa: pv ? getComputedStyle(pv).display : 'no hay', estado: es ? getComputedStyle(es).display : 'no hay', cls: document.documentElement.classList.contains('sin-previa') }; });
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+  const inicio = await p.evaluate(() => { const pv = document.querySelector('.previa'); return pv ? getComputedStyle(pv).display : 'no hay'; });
+  const p2 = await ctx.newPage(); await p2.goto(BASE + '#disco=x-y', { waitUntil: 'domcontentloaded' });
+  const ficha = await p2.evaluate(() => document.documentElement.classList.contains('sin-previa'));
+  comprobar(r.cls && r.previa === 'none' && r.estado === 'block' && inicio !== 'none' && ficha, `N9.46: con ?artista= el listado inicial no se ve (${r.previa}) y sale «Cargando» (${r.estado}); con #disco= también (${ficha}); la portada normal sí lo enseña (${inicio})`, 'X87');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta
