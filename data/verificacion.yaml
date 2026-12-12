@@ -62,3 +62,18 @@ cambios:
   - {tarea: N9.94, ver: "Cambio de pantalla con fundido corto (View Transitions)", archivo: app.js, marca: "conTransicion"}
   - {tarea: N9.94, ver: "Recarga con la caché caducada: la página sale de lo guardado y se actualiza detrás", archivo: sw.js, marca: "N9.74/N9.94"}
 
+  # 13-dic (N9.83): marcas de lo que ya estaba en la web y no tenía su comprobación en vivo
+  - {tarea: N9.2, ver: "Títulos de tarjeta hasta en 2 líneas (no «A Great Big Holiday J…»)", archivo: styles.css, marca: "N9.2: el título de la tarjeta"}
+  - {tarea: N9.3, ver: "Pestañas de familia: degradado al borde y la activa siempre a la vista", archivo: styles.css, marca: "N9.3: degradado en el borde"}
+  - {tarea: N9.4, ver: "Buscar algo que no existe: botón «Quitar filtros» dentro del aviso", archivo: styles.css, marca: "N9.4: estado vacío con salida"}
+  - {tarea: N9.5, ver: "Mi música vacío: botón «Ver novedades»", archivo: app.js, marca: "data-vacio-salida"}
+  - {tarea: N9.6, ver: "Ficha sin reseñas: etiqueta pequeña en vez de título grande", archivo: styles.css, marca: "N9.6: sin reseñas la sección"}
+  - {tarea: N9.7, ver: "Zonas de toque de al menos 44 px sin cambiar el aspecto", archivo: styles.css, marca: "N9.7: zonas de toque"}
+  - {tarea: N9.8, ver: "Filtros: una sola sección «Fechas»", archivo: styles.css, marca: "N9.8: «Año y mes»"}
+  - {tarea: N9.9, ver: "Próximos: número del día en pastilla opaca sobre la portada", archivo: styles.css, marca: "N9.9: el número del día"}
+  - {tarea: N9.10, ver: "Géneros: fila de saltos entre familias", archivo: styles.css, marca: "N9.10: saltos entre familias"}
+  - {tarea: N9.11, ver: "Artista: estadísticas sin duplicados", archivo: app.js, marca: "N9.11: si el último es también el mejor"}
+  - {tarea: N9.34, ver: "Artista: ningún control táctil menor de 24 px", archivo: styles.css, marca: "N9.34: título de disco"}
+  - {tarea: N9.46, ver: "Recargar una ficha: «Cargando…» y no el listado inicial", archivo: index.html, marca: "N9.46: si la dirección ya apunta"}
+  - {tarea: N9.73, ver: "Recarga sin saltos de maqueta (CLS 0)", archivo: styles.css, marca: "N9.73: los atajos de fecha"}
+  - {tarea: N9.24, ver: "Campos y selectores con borde visible (3:1) y filtros sin foco escapando", archivo: styles.css, marca: "--borde-campo"}

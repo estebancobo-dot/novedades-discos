@@ -154,3 +154,27 @@ def test_ningun_setup_python_con_cache_pip_sin_cache_dependency_path():
             for paso in job.get("steps") or []:
                 if str(paso.get("uses", "")).startswith("actions/setup-python") and (paso.get("with") or {}).get("cache"):
                     assert (paso["with"]).get("cache-dependency-path"), f"{nombre}: setup-python con cache sin cache-dependency-path"
+
+
+def test_a14_permisos_minimos_y_sin_evento_dentro_de_run():
+    """N9.81-A14: `semanal` ya no pide pages/id-token (publica `publicar.yml`) y ningún `run:` interpola `github.event.*` (se pasa por `env`)."""
+    perm = _wf("semanal.yml")["permissions"]
+    assert "pages" not in perm and "id-token" not in perm
+    for nombre in sorted(os.listdir(os.path.join(RAIZ, ".github/workflows"))):
+        if not nombre.endswith(".yml"):
+            continue
+        for job in (_wf(nombre).get("jobs") or {}).values():
+            for paso in job.get("steps") or []:
+                assert "${{ github.event." not in str(paso.get("run", "")), f"{nombre}: github.event dentro de run:"
+                assert "${{ inputs." not in str(paso.get("run", "")), f"{nombre}: inputs dentro de run:"
+
+
+def test_a5_parada_parcial_relanza_con_tope():
+    """N9.81-A5: tras una parada parcial se pide otra ejecución `reanudar` (sin esperar al cron), con tope de 4 seguidas."""
+    wf = _wf("semanal.yml")
+    assert "reanudar" in wf[True]["workflow_dispatch"]["inputs"]["modo"]["options"]
+    paso = next(p for p in _pasos() if str(p.get("name", "")).startswith("Relanzar"))
+    assert "parcial" in paso["if"] and "-ge 4" in paso["run"] and "modo=reanudar" in paso["run"]
+    assert "${{" not in paso["run"], "valores por env"
+    fases = next(p for p in _pasos() if p.get("id") == "fases")["run"]
+    assert '"$MODO" = "reanudar"' in fases and "--solo-reanudar" in fases

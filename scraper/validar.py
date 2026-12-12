@@ -437,6 +437,17 @@ def ejecucion_sin_parar(c):
 
 
 @comprobacion
+def portadas_respetan_bloqueo(c):
+    """Las portadas (Cover Art Archive y revistas) van despacio y paran ante 403/429/503 (D.2.1)."""
+    iv = float((c.config.get("portadas") or {}).get("intervalo", 0))
+    codigo = open(ruta("scraper/portadas.py"), encoding="utf-8").read()
+    para = codigo.count("(403, 429, 503)") >= 2 and "parados" in codigo
+    ok = iv >= 1.0 and para
+    return R("ok" if ok else "fallo", {"intervalo": iv, "para_ante_bloqueo": para},
+             "portadas.intervalo ≥ 1 s y las dos copias paran ante 403/429/503")
+
+
+@comprobacion
 def robots_activo(c):
     return R("ok" if c.config["peticiones"].get("respetar_robots_txt", True) else "fallo")
 

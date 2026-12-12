@@ -677,7 +677,7 @@ function pintar() {
   const main = $("#contenido");
   main.classList.toggle("lista", VISTA === "lista");
   main.classList.toggle("tabla", VISTA === "tabla");
-  main.classList.toggle("pagina-artista", !!estado.artista);
+  main.classList.toggle("pagina-artista", !!estado.artista); document.documentElement.classList.remove("carga-artista");   // N9.88: desde aquí lo mantiene la clase de main
   anunciar(t("discos.n", { n: lista.length }));
   const info = estado.orden === "mejor" ? DATOS.mejores?.[estado.anio] : null;
   if (!lista.length && estado.artista) {        // N9.88 (A3): un artista que no existe no es «filtros sin resultados»
@@ -1973,6 +1973,7 @@ function eventos() {
   });
   $("#q").addEventListener("keydown", e => {
     const ul = $("#sugerencias"), ops = [...ul.querySelectorAll("[role=option]")];
+    if (e.key === "Tab") { cerrarSugerencias(); return; }   // N9.24 (WCAG 2.4.11): la lista no tapa lo que recibe el foco al tabular
     if (ul.hidden || !ops.length) return;
     const i = ops.findIndex(o => o.getAttribute("aria-selected") === "true");
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
@@ -1991,11 +1992,15 @@ function eventos() {
   const panel = $("#panel");
   // con el panel abierto la página de detrás no se desplaza (en el móvil, deslizar dentro del panel
   // movía la lista de fondo y el panel se descolocaba respecto al dedo)
+  // N9.24 (WCAG 2.4.11 y APG): con el panel abierto lo de detrás no recibe el foco (inert) y al cerrar el foco vuelve al botón que lo abrió
+  const detras = () => [...document.body.children].filter(n => n !== panel && !/^(SCRIPT|DIALOG)$/.test(n.tagName) && !n.contains(panel));
   const abrir = () => { panel.hidden = false; document.documentElement.classList.add("con-panel");
-    $("#abrirFiltros").setAttribute("aria-expanded", "true"); pintarPanel();
+    detras().forEach(n => n.inert = true);
+    $("#abrirFiltros").setAttribute("aria-expanded", "true"); pintarPanel(); $("#cerrarFiltros").focus({ preventScroll: true });
   };
-  const cerrar = () => { panel.hidden = true; document.documentElement.classList.remove("con-panel");
-    $("#abrirFiltros").setAttribute("aria-expanded", "false"); };
+  const cerrar = () => { const abierto = !panel.hidden; panel.hidden = true; document.documentElement.classList.remove("con-panel");
+    detras().forEach(n => n.inert = false);
+    $("#abrirFiltros").setAttribute("aria-expanded", "false"); if (abierto && !$("#abrirFiltros").hidden) $("#abrirFiltros").focus({ preventScroll: true }); };
   $("#abrirFiltros").onclick = abrir;
   $("#cerrarFiltros").onclick = cerrar;
   $("#aplicar").onclick = cerrar;
