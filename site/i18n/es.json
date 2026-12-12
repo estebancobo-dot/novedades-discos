@@ -256,6 +256,8 @@
   "hace.dias": "hace {n} d",
   "hace.meses": "hace {n} meses",
   "hace.anios": "hace {n} años",
+  "ficha.popular": "Más escuchada",
+  "ficha.popular_tip": "Según el número de escuchas en Deezer",
   "ficha.comprar": "Comprar",
   "panel.pais": "País del artista",
   "panel.pais_todos": "Todos los países",

@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**136 tareas** · pendientes 20 · en curso 26 · hechas 90
+**136 tareas** · pendientes 19 · en curso 27 · hechas 90
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -45,7 +45,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 34 | N9.26 | Ficha: botones de escucha y compra de igual altura (≥ 44 px) y con monograma de color por servicio (sin logos de marca) | en_curso | N9.25 | no |  | después |
 | 35 | N9.27 | Ficha: botón «Avisar de un error» que abre una incidencia de GitHub con el disco y la fuente ya escritos (sin secretos, sin coste) | en_curso | N9.26 | no |  | después |
 | 36 | N9.28 | Ficha: antigüedad relativa en cada reseña («hace 4 d») junto a la fecha | en_curso | N9.27 | no |  | después |
-| 37 | N9.29 | Ficha: canción más popular marcada en la lista de pistas (dato de popularidad por pista de la API de Deezer que ya usamos, sin peticiones extra si viene en la respuesta) | pendiente | N9.28 | no |  | después |
+| 37 | N9.29 | Ficha: canción más popular marcada en la lista de pistas (dato de popularidad por pista de la API de Deezer que ya usamos, sin peticiones extra si viene en la respuesta) | en_curso | N9.28 | no |  | después |
 | 38 | N9.30 | Ficha: nota de usuarios (Discogs y/o MusicBrainz, APIs gratuitas con las claves que ya tenemos) con «según N valoraciones», aparte de la de críticos | pendiente | N9.29 | no |  | después |
 | 39 | N9.31 | Ficha: artistas parecidos (ListenBrainz, API gratuita que ya usamos para fama), con su fuente | pendiente | N9.30 | no |  | después |
 | 40 | N9.32 | Ficha: marca «solo edición impresa» en reseñas cuando la fuente (AnyDecentMusic) la indica | pendiente | N9.31 | no |  | después |
@@ -179,9 +179,9 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 
 **N9.29** — Ficha: canción más popular marcada en la lista de pistas (dato de popularidad por pista de la API de Deezer que ya usamos, sin peticiones extra si viene en la respuesta)
 
-1. Comprobar la respuesta real de Deezer
-2. Guardar el dato
-3. Mostrarlo y probar
+1. HECHO 13-dic: comprobada la API real: /album/302127/tracks trae «rank» por pista (934309, 765541…); es la misma petición que ya hacemos
+2. HECHO 13-dic: el campo r se guarda con cada canción (test_servicios); las canciones sin r se vuelven a leer en la próxima carga
+3. HECHO 13-dic: la lista marca «Más escuchada» (solo con ≥ 4 canciones con dato); prueba X72 con datos sintéticos
 
 **N9.30** — Ficha: nota de usuarios (Discogs y/o MusicBrainz, APIs gratuitas con las claves que ya tenemos) con «según N valoraciones», aparte de la de críticos
 
@@ -433,7 +433,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.26 | Ficha: botones de escucha y compra de igual altura (≥ 44 px) y con monograma de color por servicio (sin logos de marca) | site/app.js, site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: en la ficha todos los botones de escucha/compra miden ≥ 44 px de alto a 412 px, tienen monograma y no desbordan | en_curso |
 | N9.27 | Ficha: botón «Avisar de un error» que abre una incidencia de GitHub con el disco y la fuente ya escritos (sin secretos, sin coste) | site/app.js, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: el botón existe y su enlace apunta a github.com/estebancobo-dot/novedades-discos/issues/new con el título y el id del disco | en_curso |
 | N9.28 | Ficha: antigüedad relativa en cada reseña («hace 4 d») junto a la fecha | site/app.js, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: reseñas con fecha muestran «hace N» y la fecha completa sigue disponible | en_curso |
-| N9.29 | Ficha: canción más popular marcada en la lista de pistas (dato de popularidad por pista de la API de Deezer que ya usamos, sin peticiones extra si viene en la respuesta) | scraper/, site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | comprobar primero con la API real que cada pista trae su popularidad; si sí: prueba X con la etiqueta en 1 pista y test de scraper; si no, se cierra con el motivo | pendiente |
+| N9.29 | Ficha: canción más popular marcada en la lista de pistas (dato de popularidad por pista de la API de Deezer que ya usamos, sin peticiones extra si viene en la respuesta) | scraper/, site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | comprobar primero con la API real que cada pista trae su popularidad; si sí: prueba X con la etiqueta en 1 pista y test de scraper; si no, se cierra con el motivo | en_curso |
 | N9.30 | Ficha: nota de usuarios (Discogs y/o MusicBrainz, APIs gratuitas con las claves que ya tenemos) con «según N valoraciones», aparte de la de críticos | scraper/, site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | comprobar primero qué porcentaje de discos tiene nota de usuarios en esas APIs (medida real); si es útil (≥ 20 %): test de scraper y prueba X; si no, se cierra con el motivo | pendiente |
 | N9.31 | Ficha: artistas parecidos (ListenBrainz, API gratuita que ya usamos para fama), con su fuente | scraper/, site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | comprobar primero la cobertura y el límite de uso del servicio; si sirve: test de scraper y prueba X; si no, cierre con motivo | pendiente |
 | N9.32 | Ficha: marca «solo edición impresa» en reseñas cuando la fuente (AnyDecentMusic) la indica | scraper/, site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | comprobar que el lector ya recibe ese texto de la fuente; si sí: test y prueba X; si no, cierre con motivo | pendiente |

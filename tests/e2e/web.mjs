@@ -2246,6 +2246,19 @@ for (const esquema of ['light', 'dark']) {
   comprobar(r.n >= 1 && r.con === r.n && r.desborda <= 0, `N9.28: ${r.con} de ${r.n} reseñas con fecha muestran «hace N» y la fecha completa (sin desborde ${r.desborda})`, 'X71');
   await ctx.close();
 }
+// X72 (N9.29): la canción con más «rank» de Deezer se marca como «Más escuchada» (con datos sintéticos: los reales llegan con la próxima carga)
+{
+  const ctx = await ctxN9(); const p = await ctx.newPage();
+  await listoN9(p, '');
+  const r = await p.evaluate(() => {
+    const con = document.createElement('div');
+    con.innerHTML = htmlCanciones([{ t: 'A', s: 100, i: 1, r: 10 }, { t: 'B', s: 100, i: 2, r: 900 }, { t: 'C', s: 100, i: 3, r: 50 }, { t: 'D', s: 100, i: 4, r: 20 }], null);
+    const sin = document.createElement('div');
+    sin.innerHTML = htmlCanciones([{ t: 'A', s: 100, i: 1, r: null }, { t: 'B', s: 100, i: 2, r: null }, { t: 'C', s: 100, i: 3 }, { t: 'D', s: 100, i: 4 }], null);
+    return { marcadas: con.querySelectorAll('.c-popular').length, cual: con.querySelector('.c-top .c-titulo')?.textContent, sinDato: sin.querySelectorAll('.c-popular').length }; });
+  comprobar(r.marcadas === 1 && r.cual === 'B' && r.sinDato === 0, `N9.29: se marca 1 sola canción como «Más escuchada» (${r.cual}) y ninguna si no hay dato de Deezer (${r.sinDato})`, 'X72');
+  await ctx.close();
+}
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta

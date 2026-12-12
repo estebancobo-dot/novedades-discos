@@ -256,6 +256,8 @@
   "hace.dias": "{n} d ago",
   "hace.meses": "{n} months ago",
   "hace.anios": "{n} years ago",
+  "ficha.popular": "Most played",
+  "ficha.popular_tip": "Based on plays on Deezer",
   "ficha.comprar": "Buy",
   "panel.pais": "Artist's country",
   "panel.pais_todos": "All countries",
