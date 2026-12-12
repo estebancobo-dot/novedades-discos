@@ -21,6 +21,7 @@ from .clasificar import Taxonomia, cargar_mapeo, clasificar_disco
 from .config import RAIZ, cargar_config, cargar_yaml, ruta
 from .resenas import fusionar_resenas, leer_agregador
 from .http import Bloqueado, Navegador, Prohibido, guardar_json
+from .musicbrainz import artistas_conocidos
 from .util import normalizar, similitud
 
 
@@ -384,6 +385,7 @@ def main():
     with open(p, encoding="utf-8") as f:
         candidatos = json.load(f)
     artistas_de = {v["rg"]: v.get("artistas_id", []) for k, v in mb.items() if k.startswith("rg:") and v.get("rg")}
+    por_nombre = artistas_conocidos(mb)         # artista ya identificado por otros discos suyos (Pretenders: «Outlaw» no sale, «Alone» sí)
     agregadores = [(a, re.compile(a["url"])) for a in config["enriquecimiento"].get("resenas_agregadores") or []]
     usar_deezer = cfg.get("deezer", {}).get("activo")
     usar_canciones = usar_deezer and cfg.get("deezer", {}).get("canciones", True)
@@ -392,6 +394,8 @@ def main():
 
     def procesar(d) -> tuple[int, int]:
         """→ (1 si estaba sin subgénero, 1 si las etiquetas extra se lo dieron)."""
+        if not d.get("mbid_artistas") and por_nombre.get(normalizar(d.get("artista"))):
+            d["mbid_artistas"] = list(por_nombre[normalizar(d["artista"])])      # el disco no se encontró, el artista sí
         for ag, rx in agregadores:               # a todos: reseñas completas del agregador de crítica
             url = next((u for u in [r.get("url") for r in d.get("resenas", [])] + [f.get("url") for f in d.get("fuentes", [])]
                         if u and rx.search(u)), None)
