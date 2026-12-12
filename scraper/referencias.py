@@ -13,6 +13,8 @@ import os
 import re
 from collections import Counter
 
+import requests
+
 from .clasificar import Taxonomia, cargar_mapeo
 from .config import RAIZ, cargar_config, cargar_yaml, ruta
 from .http import Bloqueado, Navegador, Prohibido, guardar_json
@@ -46,6 +48,8 @@ def leer_referencia(nav: Navegador, ref: dict) -> tuple[list[dict], str]:
         url = ref["url"] + (ref.get("pagina", "").format(n=n) if n > 1 else "")
         try:
             r = nav.get(url)
+        except requests.RequestException as e:
+            return items, f"error de red en la página {n}: {type(e).__name__}"
         except Bloqueado as e:
             return items, f"bloqueada: {e}"
         except Prohibido as e:

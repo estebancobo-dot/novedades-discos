@@ -347,6 +347,7 @@ validacion:
       url: "https://www.metacritic.com/browse/music/all/all/current-year/new/"
       pagina: "?page={n}"
       paginas: 3
+      minimo_items: 50          # menos = el formato de la página cambió (no se da por «sin perdidos»)
       enlace: '/music/(?P<titulo>[^/"?#]+)/(?P<artista>[^/"?#]+)/'
   perdidos_max_pct: 10            # de los discos de nuestros géneros que tiene la referencia
   origen_min_pct: 80              # J4: discos (con artista en MusicBrainz) con el país del artista

@@ -45,3 +45,17 @@ def test_guardar_atomico(tmp_path):
     d = str(tmp_path / "a.jpg")
     portadas.guardar_atomico(d, b"abc")
     assert open(d, "rb").read() == b"abc" and not (tmp_path / "a.jpg.tmp").exists()
+
+
+def test_preparar_caa_reduce_las_pesadas():
+    from io import BytesIO
+    import os
+    from PIL import Image
+    im = Image.frombytes("RGB", (600, 600), os.urandom(600 * 600 * 3))
+    b = BytesIO(); im.save(b, "JPEG", quality=95)
+    grande = b.getvalue()
+    assert len(grande) > 100_000
+    assert len(portadas.preparar_caa(grande)) < len(grande)
+    import pytest
+    with pytest.raises(Exception):
+        portadas.preparar_caa(b"x" * 600)
