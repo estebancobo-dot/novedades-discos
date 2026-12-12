@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**136 tareas** · pendientes 24 · en curso 22 · hechas 90
+**136 tareas** · pendientes 23 · en curso 23 · hechas 90
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -41,7 +41,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 30 | N9.11 | Artista: estadísticas sin duplicados (Mejor valorado solo si es otro disco) y cifras etiquetadas («En nuestra base» / «Discografía conocida») | en_curso | N9.10 | no |  | después |
 | 31 | N9.12 | Escritorio: los 4 destinos en la misma fila que la marca y el buscador (hoy dos barras apiladas, 48 px más) | pendiente | N9.11 | no |  | después |
 | 32 | N9.13 | Capturas «después», re-medida de §1 de docs/analisis-ux.md y envío al usuario como información | pendiente | N9.12 | no |  | después |
-| 33 | N9.25 | Ficha: bloque de datos etiqueta→valor (tipo, fecha, sello, duración, puesto del año) como AllMusic, RYM y New Music Tracker, en lugar de línea de texto + avisos sueltos | pendiente | N9.17 | no |  | después |
+| 33 | N9.25 | Ficha: bloque de datos etiqueta→valor (tipo, fecha, sello, duración, puesto del año) como AllMusic, RYM y New Music Tracker, en lugar de línea de texto + avisos sueltos | en_curso | N9.17 | no |  | después |
 | 34 | N9.26 | Ficha: botones de escucha y compra de igual altura (≥ 44 px) y con monograma de color por servicio (sin logos de marca) | pendiente | N9.25 | no |  | después |
 | 35 | N9.27 | Ficha: botón «Avisar de un error» que abre una incidencia de GitHub con el disco y la fuente ya escritos (sin secretos, sin coste) | pendiente | N9.26 | no |  | después |
 | 36 | N9.28 | Ficha: antigüedad relativa en cada reseña («hace 4 d») junto a la fecha | pendiente | N9.27 | no |  | después |
@@ -429,7 +429,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.20 | Artista: filtro de la discografía por tipo (álbum, EP, directo…) y contador, como New Music Tracker | site/app.js, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: en la página de artista el filtro de tipo cambia los discos mostrados y el contador | pendiente |
 | N9.21 | Ficha: desglose de reseñas positivas, mixtas y negativas con barra (como Metacritic) | site/app.js | prueba web: ficha: barra de reseñas y filtro de reseñas (ya en web.mjs) | hecha |
 | N9.22 | Teclado (APG): Escape cierra ficha y leyenda, el foco vuelve al elemento que las abrió, las pestañas responden a las flechas | tests/e2e/web.mjs, site/app.js | prueba X: tras abrir y cerrar con Escape, document.activeElement es el botón de origen; las flechas cambian de pestaña | pendiente |
-| N9.25 | Ficha: bloque de datos etiqueta→valor (tipo, fecha, sello, duración, puesto del año) como AllMusic, RYM y New Music Tracker, en lugar de línea de texto + avisos sueltos | site/app.js, site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: la ficha tiene una tabla con las filas Tipo, Fecha, Sello, Duración (si hay canciones) y Puesto (si existe) y no desborda a 412 px | pendiente |
+| N9.25 | Ficha: bloque de datos etiqueta→valor (tipo, fecha, sello, duración, puesto del año) como AllMusic, RYM y New Music Tracker, en lugar de línea de texto + avisos sueltos | site/app.js, site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: la ficha tiene una tabla con las filas Tipo, Fecha, Sello, Duración (si hay canciones) y Puesto (si existe) y no desborda a 412 px | en_curso |
 | N9.26 | Ficha: botones de escucha y compra de igual altura (≥ 44 px) y con monograma de color por servicio (sin logos de marca) | site/app.js, site/styles.css, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: en la ficha todos los botones de escucha/compra miden ≥ 44 px de alto a 412 px, tienen monograma y no desbordan | pendiente |
 | N9.27 | Ficha: botón «Avisar de un error» que abre una incidencia de GitHub con el disco y la fuente ya escritos (sin secretos, sin coste) | site/app.js, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: el botón existe y su enlace apunta a github.com/estebancobo-dot/novedades-discos/issues/new con el título y el id del disco | pendiente |
 | N9.28 | Ficha: antigüedad relativa en cada reseña («hace 4 d») junto a la fecha | site/app.js, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | prueba X: reseñas con fecha muestran «hace N» y la fecha completa sigue disponible | pendiente |

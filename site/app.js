@@ -1548,9 +1548,14 @@ async function abrirFicha(id) {
     <a class="busqueda" href="https://rateyourmusic.com/search?searchterm=${q}&searchtype=l" target="_blank" rel="noopener">Rate Your Music</a>`;
   const proximo = d.fecha > HOY;
   const tipo = !d.tipo || d.tipo === "álbum" ? t("ficha.album") : TEXTOS["ficha.tipo." + d.tipo] ? t("ficha.tipo." + d.tipo) : esc(d.tipo);
-  const meta = [tipo, fechaLarga(d.fecha, d.fecha_exacta) + (proximo ? ` · ${t("ficha.proximamente")}` : ""),
-    d.sello ? `<button class="enlace-filtro" id="fichaSello" title="${t("ficha.ver_sello")}">${esc(d.sello)}</button>` : "",
-    d.oyentes ? `<span class="oyentes" title="${t("ficha.oyentes_fuente")}">${t("ficha.oyentes", { n: d.oyentes })}</span>` : ""].filter(Boolean).join(" · ");
+  // N9.25: datos etiqueta → valor (como AllMusic, RYM y New Music Tracker); el puesto del año se rellena al llegar (ponerPuesto)
+  const fila = (k, v) => v ? `<div><dt>${t("ficha.dato." + k)}</dt><dd>${v}</dd></div>` : "";
+  const totalSeg = (d.canciones || []).reduce((a, c) => a + (c.s || 0), 0);
+  const datos = `<dl class="f-datos">${fila("tipo", tipo)}${fila("fecha", fechaLarga(d.fecha, d.fecha_exacta) + (proximo ? ` · ${t("ficha.proximamente")}` : ""))}
+    ${fila("sello", d.sello ? `<button class="enlace-filtro" id="fichaSello" title="${t("ficha.ver_sello")}">${esc(d.sello)}</button>` : "")}
+    ${fila("duracion", d.canciones?.length && totalSeg ? t("ficha.duracion", { n: d.canciones.length, min: Math.max(1, Math.round(totalSeg / 60)) }) : "")}
+    ${fila("oyentes", d.oyentes ? `<span class="oyentes" title="${t("ficha.oyentes_fuente")}">${t("ficha.oyentes", { n: d.oyentes })}</span>` : "")}
+    <div class="f-puesto" hidden></div></dl>`;
   const dlg = $("#ficha");
   // U8: al abrir desde un listado, se puede pasar al disco anterior o siguiente de lo que se ve, sin cerrar la ficha
   if (!dlg.open) LISTA_AL_ABRIR = urlEstado();
@@ -1566,11 +1571,10 @@ async function abrirFicha(id) {
       <div class="f-portada${d.portada ? "" : " sin"}">${portadaHTML(d, true)}</div>
       <div class="f-id">
         <nav class="migas" aria-label="${t("ficha.migas")}"><button class="enlace-filtro" data-migas-artista>${esc(d.artista)}</button><span aria-hidden="true">/</span><span>${esc(d.titulo)}</span></nav>
-        <p class="f-meta">${meta}</p>
-        <p class="f-puesto" hidden></p>
         <h1 id="fichaTitulo" class="f-titulo">${esc(d.titulo)}</h1>
         <p class="de-artista">${t("ficha.de")} <button class="enlace-filtro" id="fichaArtista" title="${t("ficha.ver_artista")}">${esc(d.artista)}</button> ${botonSeguir(d.artista, "fSeguir")}</p>
         ${htmlNotaGrande(d)}
+        ${datos}
         <div class="f-acciones">
           ${botonEstado(d, "luego", "fGuardar")}${botonEstado(d, "escuchado", "fEscuchado")}${botonEstado(d, "fav", "fFavorito")}
           <button id="fCompartir">${t("ficha.compartir")}</button>
@@ -1634,8 +1638,8 @@ async function abrirFicha(id) {
   $("[data-migas-artista]", dlg).onclick = () => filtrarPor("artista", d.artista);
   // el puesto del año se añade en cuanto está cargado el año (sin hacer esperar a la ficha)
   const ponerPuesto = () => { const n = puestoAnio(d), p = $(".f-puesto", dlg); if (!n || !p || FICHA_ABIERTA !== d.id) return; const a = d.fecha.slice(0, 4);
-    p.innerHTML = `<button class="enlace-filtro" data-puesto-anio="${esc(a)}">${t("ficha.puesto", { n, anio: a })}</button>`; p.hidden = false;
-    p.firstChild.onclick = () => { estado.anio = a; irSeccion("mejor"); }; };
+    p.innerHTML = `<dt>${t("ficha.dato.puesto")}</dt><dd><button class="enlace-filtro" data-puesto-anio="${esc(a)}">${t("ficha.puesto_dd", { n, anio: a })}</button></dd>`; p.hidden = false;
+    p.querySelector("button").onclick = () => { estado.anio = a; irSeccion("mejor"); }; };
   ponerPuesto(); if (!puestoAnio(d)) cargarAnios([d.fecha.slice(0, 4)]).then(ponerPuesto);
   if (d.sello) $("#fichaSello", dlg).onclick = () => filtrarPor("sello", d.sello);
   dlg.querySelectorAll("[data-abrir]").forEach(b => { b.onclick = () => abrirFicha(b.dataset.abrir); });

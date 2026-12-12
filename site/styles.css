@@ -720,7 +720,12 @@ dialog.leyenda .interes i { width: 8px; height: 8px; }
 .discografia .d-listas { display: block; color: var(--tinta-suave); font-size: 12px; }
 .discografia .d-nota { justify-self: end; }
 
-.f-puesto { margin: 2px 0 6px; font-size: 14px; font-weight: 600; }
+.f-datos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; margin: 4px 0 14px; padding: 10px 0; border-block: 1px solid var(--linea, rgba(0,0,0,.12)); }
+.f-datos > div { min-width: 0; }
+.f-datos dt { font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--tinta-suave); margin: 0 0 1px; }
+.f-datos dd { margin: 0; font-size: 14.5px; overflow-wrap: anywhere; }
+.f-datos .f-puesto[hidden] { display: none; }
+@media (min-width: 700px) { .f-datos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* N5.1: pantalla de géneros */
 .f-generos { margin-left: 4px; }
