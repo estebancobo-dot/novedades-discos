@@ -25,6 +25,11 @@ const servidor = http.createServer((req, res) => {
 });
 await new Promise(r => servidor.listen(0, r));
 const BASE = `http://localhost:${servidor.address().port}/`;
+// N9.70: la prueba se puede partir en tres trozos (A, B, C) que corren a la vez en procesos distintos:
+// WEB_PARTE=A|B|C node tests/e2e/web.mjs site  (sin WEB_PARTE corre todo, como siempre). Cada trozo escribe su propio
+// resultado y tests/e2e/web_paralelo.sh los junta.
+const PARTE = process.env.WEB_PARTE || 'todo';
+const corre = p => PARTE === 'todo' || PARTE === p;
 
 let fallos = 0;
 // Devuelve el número de infracciones graves o críticas de WCAG 2.1 A/AA y las muestra.
@@ -58,6 +63,7 @@ const ordenar = (p, o) => enFiltros(p, () => p.selectOption('#orden', o));
 const vista = (p, v) => enFiltros(p, () => p.click(v));
 const seccion = async (p, s) => { await p.click(`#secciones [data-destino="${s}"]`); await p.waitForTimeout(300); };
 const navegador = await chromium.launch();
+if (corre('A')) {
 for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['escritorio', { viewport: { width: 1280, height: 900 } }]]) {
   console.log(`— ${nombre}`);
   const ctx = await navegador.newContext({ ...opciones, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
@@ -2054,9 +2060,11 @@ for (const ancho of [360, 412, 768, 1280]) {
   comprobar(/no es una copia/i.test(msg), `un archivo que no es una copia se rechaza con aviso («${msg}»)`, 'N4.26');
   await ctx.close();
 }
+}
 // ---- N9 (12-dic, docs/analisis-ux.md): huecos de usabilidad medidos pantalla por pantalla ----
 const ctxN9 = (ancho = 412, extra = {}) => navegador.newContext({ viewport: { width: ancho, height: ancho < 768 ? 923 : 900 }, deviceScaleFactor: 1, isMobile: ancho < 768, hasTouch: ancho < 768, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce', ...extra });
 const listoN9 = async (p, url = '') => { await p.goto(BASE + url, { waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 }); await p.waitForTimeout(500); };
+if (corre('B')) {
 // X58 (N9.2): un título largo se ve en 2 líneas (no se corta en una) y la altura de la tarjeta no depende del título
 for (const ancho of [412, 1280]) {
   const ctx = await ctxN9(ancho); const p = await ctx.newPage();
@@ -2410,6 +2418,8 @@ for (const esquema of ['light', 'dark']) {
   comprobar(r.cls && r.previa === 'none' && r.estado === 'block' && inicio !== 'none' && ficha, `N9.46: con ?artista= el listado inicial no se ve (${r.previa}) y sale «Cargando» (${r.estado}); con #disco= también (${ficha}); la portada normal sí lo enseña (${inicio})`, 'X87');
   await ctx.close();
 }
+}
+if (corre('C')) {
 // ---- N9.50–N9.61 (13-dic): listado completo en una sola subida ----
 // X88 (N9.50): ningún texto visible por debajo de 13 px en el listado y las demás pantallas
 for (const ancho of [412, 1280]) {
@@ -2548,11 +2558,12 @@ for (const ancho of [412, 1280]) {
   comprobar(r.n > 3 && r.mal === 0 && r.gap >= 20 && r.alto >= 40 && r.radio >= 8 && !/sola prueba/.test(r.conf), `N9.64/66/67/68: ${r.n} secciones, ${r.mal} sin nivel 2; separación antes de la crítica ${r.gap} px; selector de servicio ${r.alto} px con esquinas ${r.radio}; aviso «${r.conf}»`, 'X99');
   await ctx.close();
 }
+}
 await navegador.close();
 servidor.close();
 // K2: pruebas de contenido de la portada y la tarjeta
-apuntar('contenido', ['A1', 'A5', 'B1', 'B2', 'B4', 'C3', 'C4'].every(k => RESULTADOS[k]));
-const SALIDA_VALIDACION = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../data/validacion_web.json');
+if (corre('A')) apuntar('contenido', ['A1', 'A5', 'B1', 'B2', 'B4', 'C3', 'C4'].every(k => RESULTADOS[k]));
+const SALIDA_VALIDACION = path.resolve(path.dirname(new URL(import.meta.url).pathname), `../../data/validacion_web${PARTE === 'todo' ? '' : '.' + PARTE}.json`);
 fs.writeFileSync(SALIDA_VALIDACION, JSON.stringify(RESULTADOS, null, 1));
 console.log(`Resultados por requisito → ${path.relative(process.cwd(), SALIDA_VALIDACION)}`);
 console.log(fallos ? `${fallos} comprobaciones fallidas` : 'Todo correcto');
