@@ -1321,7 +1321,7 @@ async function estable(p, medir) {
     const ctx = await navegador.newContext({ viewport: { width: ancho, height: 800 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: loc, serviceWorkers: 'block', reducedMotion: 'reduce' });
     const p = await ctx.newPage();
     await p.goto(BASE, { waitUntil: 'domcontentloaded' });
-    await p.waitForSelector('.tarjeta'); await p.waitForTimeout(500);
+    await p.waitForSelector('.tarjeta'); await p.waitForSelector('.cab [data-rapido]', { state: 'visible', timeout: 30000 }); await p.waitForTimeout(500);
     const r = await p.evaluate(() => { const c = [...document.querySelectorAll('.cab [data-rapido]')].filter(e => e.offsetParent); const pr = c[0].parentElement.getBoundingClientRect();
       return { n: c.length, cortados: c.filter(e => e.getBoundingClientRect().right > pr.right + 1 || e.getBoundingClientRect().left < pr.left - 1).map(e => e.textContent.trim()) }; });
     comprobar(r.n >= 4 && r.cortados.length === 0, `a ${ancho} px (${loc}) los ${r.n} filtros rápidos de fecha se ven enteros (cortados: ${r.cortados.join(', ') || 'ninguno'})`, 'X27');
