@@ -1,0 +1,41 @@
+"""N9.1: el análisis UX cubre todas las pantallas y cada hueco apunta a una tarea que existe."""
+import re
+from pathlib import Path
+
+from scraper import tareas
+
+DOC = (Path(__file__).resolve().parents[1] / "docs/analisis-ux.md").read_text(encoding="utf-8")
+PANTALLAS = ["Novedades", "Lo mejor", "Próximos", "Mi música", "Ficha de disco", "Artista",
+             "Buscador", "Filtros", "Géneros", "Cabecera", "Leyenda", "Accesibilidad"]
+
+
+def test_hay_una_seccion_por_pantalla():
+    titulos = [t for t in re.findall(r"^### 2\.\d+ (.+)$", DOC, re.M)]
+    for p in PANTALLAS:
+        assert any(p.lower() in t.lower() for t in titulos), f"falta la sección de «{p}»"
+
+
+def test_cada_pantalla_tiene_referencias_guias_y_huecos():
+    for t in re.split(r"^### 2\.\d+ ", DOC, flags=re.M)[1:]:
+        cuerpo = t.split("\n## ")[0]
+        assert "Huecos" in cuerpo or "A11Y-1" in cuerpo, t.splitlines()[0]
+
+
+def test_cada_hueco_enlaza_con_una_tarea_existente():
+    ids = {x["id"] for x in tareas.cargar()[0]}
+    huecos = re.findall(r"\*\*([A-Z]{3}-\d)\*\*([^\n]*(?:\n(?!  - \*\*|### |## )[^\n]*)*)", DOC)
+    assert len(huecos) >= 15
+    for hid, texto in huecos:
+        if "observado" in texto.lower():
+            continue
+        refs = set(re.findall(r"N9\.\d+", texto))
+        assert refs, f"{hid} no enlaza con ninguna tarea"
+        assert refs <= ids, f"{hid} cita una tarea que no existe: {refs - ids}"
+
+
+def test_las_tareas_del_plan_existen_y_tienen_validacion():
+    t = {x["id"]: x for x in tareas.cargar()[0]}
+    for n in range(2, 14):
+        x = t[f"N9.{n}"]
+        assert x.get("valida") and x.get("pasos"), x["id"]
+    assert "capturas" in DOC and "AOTY" in DOC
