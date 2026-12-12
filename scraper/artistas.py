@@ -91,6 +91,18 @@ def discografia(grupos: list[dict], tipos: list[str]) -> list[dict]:
     return sorted(res, key=lambda x: (x.get("a") or "9999", x.get("t") or ""), reverse=True)
 
 
+def desplazamiento(clave: str, dias: int) -> int:
+    """T-A4: desplazamiento estable (0..dias-1) por clave, para que las caducidades no caigan todas la misma semana."""
+    return int(hashlib.md5(clave.encode()).hexdigest(), 16) % max(1, dias)
+
+
+def caducado(fecha: str | None, dias: int, clave: str, hoy: dt.date, reparto: int = 0) -> bool:
+    """¿Hay que volver a pedir? Sin fecha, sí; si no, pasados `dias` + un desplazamiento estable de 0..reparto-1 días."""
+    if not fecha:
+        return True
+    return (hoy - dt.date.fromisoformat(fecha)).days > dias + (desplazamiento(clave, reparto) if reparto else 0)
+
+
 def principal(d: dict) -> str | None:
     ids = d.get("mbid_artistas") or []
     return ids[0] if ids else None
@@ -126,21 +138,25 @@ def fama_artistas(config: dict, discos: list[dict], nav: Navegador) -> dict:
     hoy = dt.date.today()
     # 1. ListenBrainz: oyentes de cada artista, en lotes (sin clave)
     mbids = sorted({m for d in discos for m in (d.get("mbid_artistas") or [])[:1]})
+    fama.setdefault("lb_fecha", {})
+    dias_lb = int(cfg.get("refrescar_lb_dias", 14))               # T-A5: pedir solo nuevos o con dato de más de N días
+    mbids_pedir = [m for m in mbids if caducado(fama["lb_fecha"].get(m), dias_lb, m, hoy, dias_lb)]
     lote, pausa = int(cfg.get("lote", 100)), float(cfg.get("pausa", 1.5))
-    for j in range(0, len(mbids), lote):
-        cuerpo = json.dumps({"artist_mbids": mbids[j:j + lote]}).encode()
+    for j in range(0, len(mbids_pedir), lote):
+        cuerpo = json.dumps({"artist_mbids": mbids_pedir[j:j + lote]}).encode()
         req = urllib.request.Request(cfg.get("url_listenbrainz", "https://api.listenbrainz.org/1/popularity/artist"), data=cuerpo,
                                      headers={"Content-Type": "application/json", "User-Agent": config["identificacion"]["user_agent_musicbrainz"]})
         try:
             for x in _abrir_con_reintentos(req):
                 if x.get("artist_mbid"):
                     fama["lb"][x["artist_mbid"]] = x.get("total_user_count") or 0
+                    fama["lb_fecha"][x["artist_mbid"]] = hoy.isoformat()
         except Exception as e:          # no es imprescindible: se avisa y se sigue
             print(f"  fama: lote {j // lote + 1} de ListenBrainz sin respuesta ({e})")
             if "429" in str(e):
                 time.sleep(10)
         time.sleep(pausa)
-    print(f"fama: {sum(1 for m in mbids if fama['lb'].get(m))} artistas con oyentes en ListenBrainz (de {len(mbids)})")
+    print(f"fama: {sum(1 for m in mbids if fama['lb'].get(m))} artistas con oyentes en ListenBrainz (de {len(mbids)}; {len(mbids_pedir)} pedidos)")
     # 2. Deezer: el número del artista sale de las canciones del disco (ya guardadas) y sus seguidores, de su ficha
     refrescar, maximo = int(cfg.get("refrescar_dias", 90)), int(cfg.get("max_consultas_deezer", 4000))
     consultas = 0
@@ -272,19 +288,47 @@ def main(argv: list[str] | None = None) -> int:
         except ValueError:
             return None
 
+    reparto = int(cfg.get("reparto_caducidad_dias", 14))            # T-A4
+    wd_tope = int(cfg.get("wd_max_por_ejecucion", 1000))            # T-A1: recarga escalonada por wd_visto
+    reintento_fallo = int(cfg.get("reintento_fallo_dias", 30))      # T-A3
+    pagina = 100
+    max_paginas = int(cfg.get("max_paginas_discografia", 5))        # T-A8
+    wd_recargas = 0
     for i, m in enumerate(sorted(mbids, key=lambda x: -mbids[x])):
         e = cache.get(m) or {}
-        if "origen" not in e or not e.get("wd_visto"):
+        falta_origen = "origen" not in e
+        falta_wd = not falta_origen and not e.get("wd_visto")
+        if falta_wd and wd_recargas >= wd_tope:
+            falta_wd = False
+        fallo_reciente = e.get("fallo") and not caducado(e["fallo"], reintento_fallo, m, hoy)
+        if (falta_origen or falta_wd) and not fallo_reciente:
             url = f"{API_MB}artist/{m}?inc=genres+tags+url-rels&fmt=json"
+            if falta_wd:
+                wd_recargas += 1
             info = _cache_http(nav, url) or pedir(url)
             if info:
                 e["nombre"], e["origen"], e["wd_visto"] = info.get("name"), origen(info), True
-        viejo = not e.get("fecha_discografia") or (hoy - dt.date.fromisoformat(e["fecha_discografia"])).days > refrescar
-        if viejo:
-            d = pedir(f"{API_MB}release-group?artist={m}&limit=100&fmt=json")
-            if d is not None:
-                e["discografia"] = discografia(d.get("release-groups") or [], tipos)
+                e.pop("fallo", None)
+            elif not bloqueo and consultas < maximo:
+                e["fallo"] = hoy.isoformat()                         # T-A3: no repetir cada día un 404
+        if caducado(e.get("fecha_discografia"), refrescar, m, hoy, reparto):
+            grupos, total, off, completo = [], None, 0, True
+            for _ in range(max_paginas):
+                sufijo = f"&offset={off}" if off else ""          # la primera página conserva su URL (caché ya hecha)
+                d = pedir(f"{API_MB}release-group?artist={m}&limit={pagina}{sufijo}&fmt=json")
+                if d is None:
+                    completo = False
+                    break
+                grupos += d.get("release-groups") or []
+                total = d.get("release-group-count") or len(grupos)
+                off += pagina
+                if off >= total:
+                    break
+            if completo and total is not None:
+                e["discografia"] = discografia(grupos, tipos)
                 e["fecha_discografia"] = hoy.isoformat()
+                if total > len(grupos):
+                    e["truncada"] = True
         if e:
             cache[m] = e
         if i % 100 == 0:
@@ -329,6 +373,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"popularidad: {ok} discos con oyentes en ListenBrainz (de {len(rgs)} con identificador)")
     if not bloqueo:
         fama_artistas(config, discos, nav)
+        parecidos_artistas(config, discos)          # T-A2: N9.31, antes nunca se llamaba desde la fase
+    if bloqueo:
+        print("artistas: FASE CON AVISO por bloqueo (T-A7)")
+        return 1
     return 0
 
 
