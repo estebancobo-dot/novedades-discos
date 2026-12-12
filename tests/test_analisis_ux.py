@@ -4,7 +4,18 @@ from pathlib import Path
 
 from scraper import tareas
 
-DOC = (Path(__file__).resolve().parents[1] / "docs/analisis-ux.md").read_text(encoding="utf-8")
+WEB = (Path(__file__).resolve().parents[1] / "docs/web.md").read_text(encoding="utf-8")
+
+
+def parte(origen: str | None) -> str:
+    """docs/web.md reúne varios análisis; cada uno empieza con «fundido desde docs/<origen>.md». None = el análisis principal."""
+    trozos = re.split(r"<!-- fundido desde docs/([\w-]+)\.md[^>]*-->", WEB)
+    if origen is None:
+        return trozos[0]
+    return trozos[trozos.index(origen) + 1]
+
+
+DOC = parte(None)
 PANTALLAS = ["Novedades", "Lo mejor", "Próximos", "Mi música", "Ficha de disco", "Artista",
              "Buscador", "Filtros", "Géneros", "Cabecera", "Leyenda", "Accesibilidad"]
 
@@ -42,7 +53,7 @@ def test_las_tareas_del_plan_existen_y_tienen_validacion():
 
 
 # N9.14: una fila por cada captura del usuario y por cada captura de las webs online
-CAPS = (Path(__file__).resolve().parents[1] / "docs/analisis-ux-capturas.md").read_text(encoding="utf-8")
+CAPS = parte("analisis-ux-capturas")
 RAIZ = Path(__file__).resolve().parents[1]
 
 
@@ -58,20 +69,20 @@ def test_cada_captura_del_usuario_tiene_su_fila():
     texto = CAPS
     faltan = [c for c in capturas if f"| {c.rsplit('.', 1)[0]} |" not in texto
               and f"| {c.split('-image')[0]} |" not in texto and f"| {c.rsplit('.', 1)[0]}" not in texto]
-    assert not faltan, f"capturas sin fila en docs/analisis-ux-capturas.md: {faltan[:5]}"
+    assert not faltan, f"capturas sin fila en docs/web.md (parte de capturas): {faltan[:5]}"
 
 
 def test_cada_web_online_tiene_su_ficha_con_sus_capturas():
     carpetas = sorted(p.name for p in (RAIZ / "docs/estado-del-arte").iterdir() if p.is_dir())
     assert len(carpetas) >= 7
     for c in carpetas:
-        assert f"{c}/" in CAPS, f"la web «{c}» no aparece en docs/analisis-ux-capturas.md"
+        assert f"{c}/" in CAPS, f"la web «{c}» no aparece en docs/web.md"
         n = len(list((RAIZ / "docs/estado-del-arte" / c).glob("*.jpg")))
         assert n >= 2, c
 
 
 def test_las_guias_tienen_estado_de_lectura_y_lo_no_leido_no_se_cita_como_regla():
-    g = (RAIZ / "docs/analisis-ux-guias.md").read_text(encoding="utf-8")
+    g = parte("analisis-ux-guias")
     filas = [l for l in g.splitlines() if re.match(r"^\| G\d", l)]
     assert len(filas) >= 10
     for l in filas:
@@ -80,7 +91,7 @@ def test_las_guias_tienen_estado_de_lectura_y_lo_no_leido_no_se_cita_como_regla(
 
 
 def test_la_ficha_tiene_una_decision_por_idea():
-    d = (RAIZ / "docs/analisis-ux-decisiones.md").read_text(encoding="utf-8")
+    d = parte("analisis-ux-decisiones")
     sec = d.split("## E. Ficha de disco")[1].split("## G.")[0]
     filas = [l for l in sec.splitlines() if re.match(r"^\| \d+ \|", l)]
     assert len(filas) >= 26
@@ -92,7 +103,7 @@ def test_la_ficha_tiene_una_decision_por_idea():
 
 
 def test_el_artista_tiene_una_decision_por_idea():
-    d = (RAIZ / "docs/analisis-ux-decisiones.md").read_text(encoding="utf-8")
+    d = parte("analisis-ux-decisiones")
     sec = d.split("## F. Artista")[1].split("## G.")[0]
     filas = [l for l in sec.splitlines() if re.match(r"^\| \d+ \|", l)]
     assert len(filas) >= 20
@@ -104,7 +115,7 @@ def test_el_artista_tiene_una_decision_por_idea():
 
 
 def test_los_huecos_tienen_tarea_y_existen():
-    d = (RAIZ / "docs/analisis-ux-decisiones.md").read_text(encoding="utf-8")
+    d = parte("analisis-ux-decisiones")
     sec = d.split("## G.")[1].split("## H.")[0]
     filas = [l for l in sec.splitlines() if re.match(r"^\| \d+ \|", l)]
     assert len(filas) >= 11
@@ -114,7 +125,7 @@ def test_los_huecos_tienen_tarea_y_existen():
 
 
 def test_el_listado_tiene_una_decision_por_idea():
-    d = (RAIZ / "docs/analisis-ux-decisiones.md").read_text(encoding="utf-8")
+    d = parte("analisis-ux-decisiones")
     sec = d.split("## H. Listado principal")[1]
     filas = [l for l in sec.splitlines() if re.match(r"^\| \d+ \|", l)]
     assert len(filas) >= 21

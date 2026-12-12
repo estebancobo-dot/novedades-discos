@@ -1031,10 +1031,10 @@ def datos_al_dia(c):
 
 @comprobacion
 def doc_taxonomia(c):
-    """docs/taxonomia.md explica de dónde sale cada familia de géneros y las reglas (y nombra todas las familias)."""
-    texto = _leer("docs/taxonomia.md", "") or ""
+    """docs/fuentes-y-generos.md explica de dónde sale cada familia de géneros y las reglas (y nombra todas las familias)."""
+    texto = _leer("docs/fuentes-y-generos.md", "") or ""
     if not texto:
-        return R("fallo", None, "falta docs/taxonomia.md")
+        return R("fallo", None, "falta docs/fuentes-y-generos.md")
     faltan = [v["nombre"] for v in c.tax_datos["familias"].values() if v["nombre"] not in texto]
     return R("fallo" if faltan else "ok", len(c.tax_datos["familias"]) - len(faltan), "familias explicadas", faltan)
 

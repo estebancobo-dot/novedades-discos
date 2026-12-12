@@ -53,7 +53,7 @@ const comprobar = (ok, texto, clave) => {
   console.log(`${ok ? '✓' : '✗'} ${texto}`); if (!ok) fallos++;
   apuntar(clave || CLAVES.find(([r]) => r.test(texto))?.[1], ok);
 };
-// Criterios de aceptación del diseño nuevo (docs/requisitos-web.md): se apuntan pero no rompen la prueba
+// Criterios de aceptación del diseño nuevo (docs/requisitos.md): se apuntan pero no rompen la prueba
 // mientras la fase W correspondiente no esté hecha.
 const aceptacion = (ok, texto, clave) => { console.log(`${ok ? '✓' : '○'} [${clave}] ${texto}`); apuntar(clave, ok); };
 
@@ -792,7 +792,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     return { n: as.length, unicos: new Set(as).size }; });
   comprobar(uno.n > 0 && uno.n === uno.unicos && p.url().includes('uno=1'), `"Lo mejor" con un disco por artista (${uno.n} discos, ${uno.unicos} artistas)`, 'F6');
   await p.locator('#unoPorArtista').uncheck().catch(() => {});
-  // ---- W9: navegación (docs/ux-navegacion.md). En el móvil: barra de secciones, cabecera compacta, páginas con «←»
+  // ---- W9: navegación (docs/web.md). En el móvil: barra de secciones, cabecera compacta, páginas con «←»
   if (nombre === 'móvil') {
     await p.goto(BASE, { waitUntil: 'networkidle' });
     const vis = sel => p.evaluate(s => { const e = document.querySelector(s); if (!e) return false; const r = e.getBoundingClientRect();
@@ -2061,7 +2061,7 @@ for (const ancho of [360, 412, 768, 1280]) {
   await ctx.close();
 }
 }
-// ---- N9 (12-dic, docs/analisis-ux.md): huecos de usabilidad medidos pantalla por pantalla ----
+// ---- N9 (12-dic, docs/web.md): huecos de usabilidad medidos pantalla por pantalla ----
 const ctxN9 = (ancho = 412, extra = {}) => navegador.newContext({ viewport: { width: ancho, height: ancho < 768 ? 923 : 900 }, deviceScaleFactor: 1, isMobile: ancho < 768, hasTouch: ancho < 768, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce', ...extra });
 const listoN9 = async (p, url = '') => { await p.goto(BASE + url, { waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 }); await p.waitForTimeout(500); };
 if (corre('B')) {
