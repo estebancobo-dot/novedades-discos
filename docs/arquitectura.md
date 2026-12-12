@@ -794,25 +794,1142 @@ Cada sección la escribe un solo autor; no se edita la de otro. Plantilla por fa
 
 ## N9.81-A. Arquitectura general y transversales
 
-(pendiente)
+Escrito el 12-dic-2026 leyendo el código real (`scraper/pipeline.py`, `http.py`, `ramas.py`, `config.py`, `recoger.py`, `musicbrainz.py`, los 6 workflows) y midiendo con la API de GitHub (`gh api`, ejecuciones y registros de #81, #89, #93–#96), con la rama `datos` descargada (`git ls-tree -l origin/datos`) y con descargas puntuales de los volcados (una sola petición por servicio, 20 MB como máximo). Cada cifra dice **medido** (cómo) o **sin medir**. Lo que corrige al primer pase está en A.1.7.
+
+### A.0 Resumen: lo grave, por orden
+
+| # | Hallazgo | Evidencia (medido) | Efecto | Tarea |
+|---|---|---|---|---|
+| 1 | **La caché de Actions no se guarda desde el 11-dic**: `actions/cache/save` falla con «Maximum call stack size exceeded» (el mismo fallo que ya rompió `setup-python`) y el paso sale en verde (solo avisa) | Registros #93 y #96: «Cache save failed». #89 (8-dic) sí guardó. #93 y #96 restauraron `lecturas-47827807825`, que es de #81 (7-dic) | Cada carga larga empieza con páginas de hace 5 días y lo que descarga se pierde al acabar el trabajo | A1 |
+| 2 | **127.276 páginas HTTP y 25 MB de lecturas están dentro de git, en `datos`** (3,31 GB sin comprimir, el 90 % de los 3,68 GB de la rama), aunque la documentación y `.gitignore` dicen que no: `git_guardar` usa `git add -A -f data` y fuerza lo ignorado | `git ls-tree -r -l origin/datos`: 147.784 ficheros, 127.276 en `data/cache/http` | Es la causa de (1) (demasiados ficheros para el glob de la acción), de 745 commits pesados y de un checkout de ~50 s; los datos reales son 346 MB | A1, A2 |
+| 3 | **Una parada a los 320 min pierde todo el trabajo de la fase en curso y GitHub la marca «success»** | #96: 5 h 20 min, MusicBrainz 20.900/21.839, nada guardado; `musicbrainz.json` solo se escribe en el disco del ejecutor (cada 50 discos) y no está en la caché de Actions ni en git hasta que acaba la fase | 5,3 h de cuota de tiempo y ~8.400 llamadas a MusicBrainz perdidas | A3, A4 |
+| 4 | **El reloj de GitHub no es fiable**: la «diaria» de las 04:47 UTC arranca entre 11 h y 17 h tarde y la del sábado 12-dic (05:23) no se ha lanzado | API de ejecuciones `event=schedule`: creadas 07-dic 16:19, 08-dic 15:57, 09-dic 18:27, 10-dic 20:15, 11-dic 21:26 UTC; ninguna el 12-dic hasta las 15:45 | «Reanudar cada día» se convierte en «cuando GitHub quiera» | A5 |
+| 5 | **Dos ejecuciones seguidas fallaron enteras en 1 s** (#94, #95) por `setup-python` + 147.000 ficheros; la validación (`if: always()`) siguió y subió resultados de unos datos que no se habían tocado | Registros: paso `setup-python` en rojo, resto omitido, validación de 5 min en verde. Arreglado a las 09:33 del 12-dic solo para `pip` (commit `fa25e919f`), no para la caché de datos | Ocho horas sin recoger y sin aviso claro | A1, A17 |
+| 6 | **La caché HTTP caduca por la fecha del fichero (`mtime`), y `git checkout` pone «ahora» a todos** | `http.py`: `time.time() - os.path.getmtime(ruta) < cache_seg`; el JSON guardado no lleva fecha (`{url, estado, texto}`) | Las páginas que están en git pero no en la caché de Actions parecen recién descargadas (20 h) tras cada checkout: una recogida semanal puede leer páginas antiguas como nuevas. Riesgo **comprobado en el código; efecto sin medir** | A2 |
+| 7 | `data/candidatos.json` pesa 52.349.304 bytes: **el 99,85 % del aviso de GitHub (50 MiB = 52.428.800)**; el bloqueo es a 100 MiB | `git ls-tree -l` | La próxima completa (21.839 candidatos frente a 17.908) lo supera; hoy solo avisaría, pero a este ritmo llega al bloqueo | A12 |
+| 8 | MusicBrainz es el 80 % del tiempo de la completa: ~8.400 llamadas, 250 min, con una **oleada** de «no encontrado» que caducan todas el mismo día | #96 y §8 del primer pase | Existe el volcado `release-group` (1 GB comprimido, dos veces por semana): ~6–8 min de descarga y lectura estimados | A6, A10 |
+
+### A.1 Mapa completo
+
+#### A.1.1 Workflows (`.github/workflows/`)
+
+| Workflow | Disparo | Cola (`concurrency`) | Permisos del token | Tiempo máx. | Qué escribe | Medido (API de ejecuciones, 12-dic) |
+|---|---|---|---|---|---|---|
+| `semanal.yml` «Actualización de datos y web» | cron `23 5 * * 6` (sábado) y `47 4 * * *` (diaria), o a mano (`modo`, `fases`, `solo`, `fechas`) | `datos`, sin cancelar | `contents`, `pages`, `id-token`, `actions`: write | 340 min (el proceso se para a los 320) | Rama `datos`: datos, estado, validación | 97 ejecuciones en 15 días: 60 success, 30 cancelled, 6 failure, 1 skipped; mediana 14 min, máx. 346; 6.044 min en total |
+| `universo.yml` | día 8 de cada mes 03:17, o a mano | `universo` (propia) | `contents: write` | 150 min | `data/universo_mb.json` en `datos` (checkout de `datos` y empuje con `pull --rebase`, 4 intentos) | 3 ejecuciones: 2 success, 1 failure; mediana 15 min (lee 8 GB del volcado completo en streaming) |
+| `publicar.yml` | cambios en `site/**` de main, a mano, y la piden `semanal` y `publicar-rama` | `publicar` (propia) | `contents: read`, `pages`, `id-token` | sin límite propio (defecto 360) | Pages (no escribe en git) | 79 ejecuciones: 78 success; mediana 3,2 min, máx. 6; 259 min |
+| `publicar-rama.yml` | al acabar `Pruebas` en una rama `claude/**` | `publicar-rama` | `contents`, `pull-requests`, `actions`: write | 30 min | Fusiona la rama en main (servidor de GitHub) y pide `publicar.yml` | 300 consultadas: 153 success, 83 skipped, 50 cancelled, 13 failure, 1 startup_failure; 823 min |
+| `pruebas.yml` | cada `push` salvo `datos` y salvo envíos solo de `docs/**`, `*.md`, `peticiones.yaml`, `tareas.yaml` | ninguna | `contents: read` | 15 min por trabajo (2 trabajos) | nada | 300 consultadas (~6,5 días): 207 success, **84 failure (28 %)**, 7 cancelled; mediana 6,8 min; 2.275 min |
+| `aviso.yml` | `workflow_run` de semanal, publicar-rama y pruebas | ninguna | `pull-requests`, `issues`: write | defecto | Un comentario en la PR #30 para despertar a la sesión | 300 consultadas: 229 skipped, 71 success; 74 min |
+
+Consumo medido de minutos: ≈ 9.500 min en la ventana consultada (semanal 15 días, el resto ~6,5 días por el tope de 300 ejecuciones), unos **800 min/día**. Con el repositorio **público** (medido: `private: false`) los ejecutores estándar no cuentan, según la documentación de GitHub (sin verificar hoy); si fuera privado, el plan gratuito da 2.000 min/mes y esto los gastaría en ~2,5 días.
+
+#### A.1.2 `pipeline.py`: orden, estado, reanudación
+
+- **14 fases** (`FASES`), una detrás de otra, cada una un **proceso aparte** (`python -m scraper.X`): `recoger` → `enriquecer` → `criticas` → `busqueda_inversa` → `clasificar` → `mapear` → `clasificar_2` → `artistas` → `informe` → `portadas` → `web` → `referencias` → `validar` → `auditoria`. Orden fijo en el código (la lista de fases no está en `data/`).
+- **Estado** (`data/estado_pipeline.json`): por fase `en_curso` / `hecha` / `fallida` con inicio, fin y segundos; `terminada` y `modo` de toda la ejecución. Se escribe con `guardar_json` (atómico: temporal + `os.replace`) en cada cambio, **pero solo llega a git cuando acaba una fase** (`git_guardar`). Lo que se ve en `datos` es siempre el estado al cerrar la última fase terminada, nunca un `en_curso`.
+- **Reanudación**: `ejecucion_vigente` exige mismo modo, `terminada = false` y menos de **3 días** (`CADUCIDAD_DIAS`, constante en el código). `--solo-reanudar` (la diaria) sin nada vigente mira `estado_fuentes.json`: si la última recogida tiene más de `datos_max_dias − 1 = 7` días lanza una semanal nueva; si no, «nada que reanudar» y sale con 0.
+- **Defecto de diseño comprobado**: `--fases=…`, `--desde=…`, `--solo=…` y `--fechas=…` hacen `estado = nueva_ejecucion(modo)` y marcan «hecha (no pedida)» las demás. Una ejecución manual de solo `web` (como #93) **sobrescribe** el estado de una completa a medias y escribe `terminada: true` (así está hoy en `datos`: `inicio` 11-dic 21:19, 13 fases «no pedida» y `terminada: true`).
+- **`git_guardar`**: `git add -A -f data docs site/data site/rss site/cal site/img site/index.html`, commit, `git push`; si falla, `git pull --no-rebase`, resolver a favor de lo propio los conflictos de datos generados (`unir_main.resolver_union_en_curso`) y reintentar con esperas de 2, 4, 8 y 16 s (30 s en total); al cuarto fallo lanza `RuntimeError` y la ejecución muere con esa fase **hecha en local y sin subir**.
+- **Parada propia**: `timeout -s TERM 320m` en el paso (el grupo de procesos recibe TERM). No hay manejador de señal en ningún módulo (`grep signal scraper/*.py` vacío): la fase muere sin vaciar nada; el paso termina con 124 y el workflow lo convierte en aviso y sigue con éxito.
+- **Escrituras de caché dentro de las fases**: `musicbrainz.json` (24 MB) se reescribe entero cada 50 candidatos (`recoger.py`, línea 361); `etiquetas_extra.json`, `bandcamp.json` análogo. Todo eso queda en el disco del ejecutor.
+
+#### A.1.3 Ramas y sincronización
+
+| Rama | Contenido | Quién escribe | Cómo se mueve |
+|---|---|---|---|
+| `main` | código, configuración, web (`site/app.js`…), documentos a mano (62 MB, 335 ficheros: medido) | la sesión, vía rama de trabajo | `publicar-rama.yml` fusiona la rama cuando `Pruebas` y `validar --puerta` pasan |
+| `claude/discografia-…` | trabajo en curso | la sesión (`scripts/subir.sh`) | a `main` por PR automática |
+| `datos` | datos generados + estado + validación + (por error de diseño) cachés HTTP (3,68 GB sin comprimir, 745 commits: medido con `gh api …commits?sha=datos&per_page=1`, cabecera `Link`) | `semanal.yml` (cada fase), validación (`if: always()`), `universo.yml` | **de main a datos**: `ramas sincronizar` (trae todo lo que no es dato generado ni `.github/*` ni `.gitignore`); **de datos a main/pruebas/publicar**: `ramas superponer` (solo en la carpeta, sin commit; `--excluir=data/cache/http/` en pruebas) |
+
+La lista de qué es «dato generado» es una sola (`publicacion.datos_de_la_rama`, 16 patrones) y la comprueba `tests/test_separacion_codigo_datos.py`. `site/index.html` es mixto: sus regiones `previa` y `precarga` se toman de `datos` (`_regiones_de_index`).
+
+#### A.1.4 Concurrencia entre ejecuciones
+
+| Quién | Grupo | Qué pasa con una segunda ejecución |
+|---|---|---|
+| `semanal` (todas las variantes: sábado, diaria, manual) | `datos` | GitHub guarda **una** ejecución pendiente; si llega otra, **cancela la pendiente** (por eso 30 de 97 salen «cancelled»; parte son cancelaciones manuales: sin separar). La que está en curso no se cancela |
+| `universo` | `universo` | Independiente de `datos`: **dos escritores sobre la rama `datos`** sin exclusión común. Mitigado con `pull --rebase` y 4 intentos; nunca ha coincidido con una carga larga (sin medir si el reintento lo cubre: el fichero que toca es distinto, `universo_mb.json`) |
+| validación dentro de `semanal` | el mismo `datos` | Hace `git pull --rebase && git push` 3 veces |
+| `publicar`, `publicar-rama` | uno cada uno | Se encolan sin cancelar |
+| Regenerar la web con datos nuevos | `datos` | **Espera a una carga entera** (hasta 5,5 h), aunque la fase `web` dura 6–15 s (medido: #93 6 s; #89 15 s) |
+
+Caché de Actions: **está acotada por rama**. #89 (en `main`) guardó `lecturas-48041991064`; #93 y #96 (en la rama de trabajo) restauraron la clave de #81 (rama de trabajo, 7-dic) y no vieron la de #89. Una misma carga lanzada desde `main` o desde la rama usa cachés distintas.
+
+#### A.1.5 Tres capas de caché (y por qué no encajan)
+
+| Capa | Dónde vive | Caduca por | Persistencia real hoy |
+|---|---|---|---|
+| Páginas HTTP (`data/cache/http/`, 127.276 ficheros, mediana 4,5 KB, p95 101 KB, máx. 3,7 MB) | disco del ejecutor; **git (`datos`)**; caché de Actions (349 MB comprimidos al restaurar #96) | `mtime` del fichero, 20 h (`cache_horas`) | git sí (forzado); Actions **rota desde el 11-dic** |
+| Lecturas por fuente (`data/cache/lecturas/`, 75 ficheros, 25 MB) | ídem | fecha **interna** `leida` + `huella` (definición de la fuente + `VERSION_LECTURA`), 30 h | igual que arriba; **este diseño es el bueno** (no depende de `mtime` y se invalida solo si cambia la definición) |
+| Consultas a servicios (`musicbrainz.json` 23,9 MB, `etiquetas_extra.json` 15,7 MB, `artistas.json` 12,4 MB, `bandcamp.json`, `radar_deezer.json`…) | git (`datos`), una vez por fase | caducidad por entrada (`_no`, `no_encontrado`: 7, 10, 60 días) | solo al acabar la fase |
+
+#### A.1.6 Límites de GitHub frente a lo medido
+
+| Límite (documentación de GitHub, **sin verificar hoy**) | Valor | Nuestro valor |
+|---|---|---|
+| Duración de un trabajo | 6 h | 328 min en #96 (320 + validación); margen 12 min |
+| Caché de Actions por repositorio | 10 GB; se borra lo no usado en 7 días; **acotada por rama** | 349 MB por clave (medido); rota |
+| Fichero en git | aviso 50 MiB, bloqueo 100 MiB | `candidatos.json` 49,93 MiB (medido) |
+| Tamaño recomendado del repositorio | < 1–5 GB | API `size` = 638.349 KB (≈ 623 MiB; puede ir retrasado); copia superficial de `datos` empaquetada en local = 1,16 GiB (medido) |
+| Pages | sitio ≤ 1 GB, ~100 GB de transferencia al mes | `site/` 105 MB (medido en `datos`) |
+| Ejecuciones simultáneas (plan gratuito) | 20 trabajos | 2–3 (medido por la cola) |
+| Cron | sin garantía de hora; se desactiva tras 60 días sin actividad | retrasos de 11–17 h (medido); actividad diaria |
+| `GITHUB_TOKEN` | 1.000 peticiones a la API por hora y repositorio | sin medir (solo `gh api` de unas pocas llamadas por ejecución) |
+
+#### A.1.7 Correcciones al primer pase
+
+1. «Páginas descargadas: **No (caché de la Action)**» (§3, `CLAUDE.md`): **falso**. Están en git: 127.276 ficheros / 3,31 GB sin comprimir en `datos` (medido).
+2. «El historial de `datos` pesa ~1,2 GB»: 1,16 GiB es el empaquetado local de una copia superficial (un solo commit), no el historial. GitHub declara 623 MiB para todo el repositorio con 745 commits de `datos` (la diferencia se explica por los deltas del servidor; ambas cifras medidas).
+3. «`hilos_enriquecer` por defecto 1»: la configuración real es **6** (`data/config.yaml`, `peticiones.hilos_enriquecer: 6`), como `hilos_fuentes: 6` y `hilos_musicbrainz: 4`. El enriquecimiento de #89 (45 min) se midió con 1.
+4. «Solo sobreviven las páginas y lecturas (caché de Actions)»: desde el 11-dic **ni eso** (hallazgo 1).
+5. Propuesta (3) del §8 «guardar la caché de MusicBrainz cada N discos»: **ya se hace** (cada 50, `recoger.py:361`), pero en el disco del ejecutor. Lo que falta es sacarla de él (A3).
+6. «La diaria dice “nada que reanudar”»: solo si la última recogida tiene ≤ 7 días; si no, lanza una semanal nueva. Y reanuda con normalidad si **al menos una fase** se llegó a subir (el estado solo llega a git al cerrar una fase). El fallo del #96 se debe a que `recoger` es la primera fase.
+7. `universo.yml` (por leer en el primer pase): leído arriba; usa `urllib` directo (`universo.py`), sin pasar por `Navegador`.
+8. Ritmo «centralizado en `http.py`»: **no del todo**. `artistas.py` (ListenBrainz, `urllib.request.urlopen`, pausas propias con `time.sleep`) y `portadas.py` (Cover Art Archive, `urlopen`, `intervalo` propio) y `universo.py`/`verificacion.py` saltan `Navegador`: sin robots, sin detección de bloqueo y sin el candado por servidor.
+
+### A.2 Los 15 criterios de §7, puntuados uno a uno (0 = no existe, 5 = estado del arte para este tamaño)
+
+| # | Criterio | Nota | Evidencia | Qué falta |
+|---|---|:-:|---|---|
+| 1 | Idempotencia y reanudación dentro de cada fase | **1** | Entre fases: bien (`estado_pipeline.json`, 3 días). Dentro: solo las lecturas por fuente (fecha interna) sobreviven; `musicbrainz.json` no sale del ejecutor; sin manejador de TERM; `--fases` sobrescribe el estado | A3, A4 |
+| 2 | Estado de la ejecución visible y fiable | **1** | #96 «success» con la fase a medias; estado en git solo al cerrar fase; `terminada: true` tras una ejecución parcial; `Cache save failed` es solo un aviso | A4, A16 |
+| 3 | Observabilidad | **2** | Hay: segundos por fase (`estado_pipeline.json`, se pierde en la ejecución siguiente), resumen en `GITHUB_STEP_SUMMARY`, estado por fuente, `aviso.yml`, `historial_validacion.json`. No hay: llamadas reales/caché/errores por servicio (`Navegador.peticiones` es un solo contador; `musicbrainz.consultas` otro; el resto nada), historial de tiempos, alertas de «caché rota» | A7 |
+| 4 | Límites y cortesía con cada servicio | **3** | Intervalo por servicio en `data/config.yaml` (MusicBrainz 1,1 s, Bandcamp 4 s, Discogs 2,5 s, Wikidata 2 s, TheAudioDB 2,2 s, Deezer 0,25 s…), candado por servidor, `robots.txt` salvo APIs documentadas, 429 con `Retry-After` (máx. 120 s, 2 reintentos) y luego «bloqueo» de la web **para toda la ejecución**, detección de captcha por texto/cabecera/estado y parada sin reintentar, 503 de MusicBrainz con 5 reintentos. Fallos: cabecera `User-Agent` genérica «Mozilla/5.0 (compatible; …)» sin contacto y la de MusicBrainz «generic research client» sin contacto (las políticas de MusicBrainz y Wikimedia piden un contacto: de documentación, sin verificar hoy); tres caminos que saltan `Navegador`; 5xx de otras webs sin reintento; sin tope de presupuesto por servicio común (solo `max_por_carga` en algunos) | A8, A15 |
+| 5 | Rendimiento | **2** | 6 hilos para fuentes, 4 para MusicBrainz, 6 para enriquecer; pero fases en serie, sin volcados (66 min leyendo fuentes + 250 min de MusicBrainz en #96), sin `ETag`/`If-Modified-Since`, sin HTTP/2, caché HTTP que no se guarda. La velocidad de cada servicio es el techo: MusicBrainz rindió 0,65 llamadas/s en la última hora de #96 (1.128 llamadas en 29 min) | A6, A9 |
+| 6 | Calidad de datos | **3** | `validar.py` (96 funciones), `data/requisitos.yaml` (233 requisitos según el primer pase), muestra de referencia a mano (108 discos, 84,9 %), acuerdo con Wikipedia (98,3 %), cobertura por campo, fuentes «vacía/bloqueada», `duplicados_parecidos`; `jsonschema` solo en una prueba. Fallos: la validación corre **después** de subir los datos (no frena nada), sin esquema versionado de cada JSON, sin detección de «una fuente cae a la mitad de items» (solo vacía/ok) | A22 |
+| 7 | Linaje y procedencia | **3** | `fuentes[]`, `resenas` (medio, nota, enlace), `fecha_origen`, `sello_origen`, `portada_origen`, `primera_mencion`, `detectado`, `unidos` (campos presentes en los 13.013 discos: medido leyendo `discos.json`). Falta: fecha de lectura y versión de las reglas por campo; enlace a la lectura bruta | A11 |
+| 8 | Evolución del esquema y reproceso | **2** | Las lecturas por fuente separan algo («bruto» de la fuente → `Item`) y su `huella` las invalida al cambiar la definición; pero `recoger` (662 líneas) hace en un solo proceso leer + emparejar con MusicBrainz + reglas + fusionar, y `candidatos.json` es un monolito de 52 MB sin versión de esquema | A11 |
+| 9 | Planificación y concurrencia entre ejecuciones | **2** | Cuatro grupos sensatos (`datos`, `publicar`, `publicar-rama`, `universo`) y separación en dos carriles (bien). Fallos: cron que se retrasa 11–17 h, una cola `datos` que bloquea 5 h incluso la fase de 6 s, `universo` y `semanal` escriben ambos en `datos`, cachés por rama, 30 % de ejecuciones canceladas | A5, A19 |
+| 10 | Persistencia y almacenamiento | **1** | Los datos reales (346 MB sin comprimir, ~150 MB de JSON útil) caben bien en git; lo que lo rompe es meter la caché: 127.276 ficheros, 3,31 GB, 745 commits, `candidatos.json` al borde de 50 MiB, checkout de 47–52 s (medido en #94/#95/#96, `fetch-depth: 0`). Medido: `discos.json` 41,0 MB → Parquet+zstd 5,6 MB (7,3×), pero gzip ya da 6,8 MB: Parquet **no** reduce más que lo que git ya empaqueta | A1, A2, A12 |
+| 11 | Seguridad y secretos | **3** | Secretos solo como secretos del repositorio (`LASTFM_KEY` vacío, `DISCOGS_TOKEN` presente y enmascarado `***`, `CLAUDE_CODE_OAUTH_TOKEN` ausente: medido en el registro de #96); sin claves en código (`os.environ` en 4 sitios, nombres en la configuración). Fallos: `semanal.yml` pide `pages` e `id-token: write` que ya no usa; acciones fijadas por etiqueta (`@v4`), no por SHA; `aviso.yml` interpola `workflow_run.head_branch` y `.name` dentro de un `run:` (inyección posible con un nombre de rama como `a$(…)`: exige poder crear ramas, es decir, el propietario o Dependabot); con el token de Claude activo, `claude-code-action` recibiría etiquetas leídas de la web (entrada no fiable) con permiso `Write` sin ruta limitada (mitigado: la respuesta se valida contra la taxonomía, pero el fichero escrito podría ser otro y `git add -A data` lo subiría) | A14 |
+| 12 | Coste | **4** | 0 €: ejecutores estándar de repositorio público, sin APIs de pago (`enriquecimiento.llm.activo: false`), TheAudioDB con clave pública. ~800 min/día de Actions (medido). Riesgo: la ventaja desaparece si el repositorio pasa a privado (2.000 min/mes gratis) | A9 (reducir minutos) |
+| 13 | Pruebas y entornos | **3** | 338 pruebas recogidas (`pytest --collect-only`), `test_http.py` (429, 503, bloqueo, caché, ritmo con hilos, escritura atómica), `test_workflow.py` (9 guardas: parada a 320 min, colas, ramas), extremo a extremo con datos de ejemplo, `NOVEDADES_RAIZ`. Fallos: **ninguna prueba vio** los dos fallos de producción de esta semana (setup-python con muchos ficheros, caché que no se guarda); sin prueba de TERM a mitad de fase, de red caída ni de dos escritores; 28 % de las ejecuciones de `Pruebas` en rojo (84/300) | A17 |
+| 14 | Operación | **2** | `docs/relevo.md`, `progreso.md`, `estado.md` (escrito solo), §4 «Tolerancia a fallos» (qué hace el sistema, no qué hace una persona), `aviso.yml`. No hay un «si pasa X, haz Y» único; los fallos silenciosos (caché, parada parcial «success») se ven leyendo registros de 170 KB | A4, A16 |
+| 15 | Configurabilidad | **3** | Fuentes, ritmos, ventana, reglas, taxonomía, patrones de ramas, límites de validación en `data/*.yaml`. En código: lista y orden de fases, `CADUCIDAD_DIAS = 3`, `GIT_RUTAS`, reintentos de red `intento < 2` y esperas de 5/3/20 s en `http.py`, reintentos de git (4, `2**n`), URLs de API (`musicbrainz.py`, `mapear.py`, `radar.py`, `universo.py`, `verificacion.py`), 340/320 min en el workflow. Sin comprobación automática de «datos en el código» más allá de revisión | A21 |
+
+**Media: 2,3 sobre 5.** Lo que sube la nota (coste, calidad, pruebas, separación en dos carriles) es lo que ya estaba pensado; lo que la baja (1, 2, 10) son fallos de **fiabilidad del traspaso entre ejecuciones**, no de la lógica de negocio.
+
+### A.3 Escenarios transversales: qué pasa hoy y qué debería pasar
+
+| Escenario | Hoy (comprobado en código o registros) | Debería |
+|---|---|---|
+| **Sin red** | `requests` falla: 2 reintentos (5 s y 10 s) tras un `timeout` de 30 s → hasta ~105 s por URL y `ConnectionError`; `MusicBrainz._json` lo traga y devuelve `None` (no guarda: bien). **Sin cortacircuitos**: con 21.839 candidatos serían días de espera hasta el límite de 320 min; luego success | Tras N fallos de red seguidos a un servidor, darlo por caído durante la ejecución (como `Bloqueado`) y terminar la fase como «parcial» (A18, A4) |
+| **429 / 503** | 429: espera `Retry-After` (tope 120 s) o 20·n s, 2 reintentos; si sigue, `es_bloqueo` (429 está en `bloqueo.estados`) y **la web queda bloqueada hasta el final de la ejecución**. 503: solo MusicBrainz (5 reintentos, 3·n s); en otras webs el 503 se devuelve sin cachear y cada módulo decide | Retroceso exponencial con aleatoriedad para 5xx en todos los servicios; 429 tratado como espera, no como captcha, salvo que la respuesta tenga marcas de verificación (A8) |
+| **Captcha / bloqueo** | `Bloqueado`: no se reintenta, no se salta, se anota la web en `estado_fuentes.json`, en el informe y en el resumen de la Action (sección «Fuentes con problemas»). Cumple la regla del usuario. Aviso activo: solo el resumen y `validar`; el workflow termina en verde | Igual, más un aviso visible (comentario en #30 o PR) cuando una fuente que antes iba pasa a bloqueada (A16) |
+| **Cambio de formato de una fuente** | La fuente sale «vacía» (0 items) y se anota; `validar` mira `fuentes_ok_min_pct: 90` y exactitud de fechas. No se detecta «bajó de 400 a 12 items» | Comparar con la media de las últimas lecturas y avisar por caída mayor del 70 % (A22) |
+| **Corte a mitad de fase** | TERM a los 320 min: se pierden las consultas de la fase (`musicbrainz.json` solo en disco), el estado `en_curso` no se sube, el workflow sale en verde, la diaria dice «nada que reanudar» (si la última recogida tiene ≤ 7 días) | Manejador de TERM que vacía cachés y sube un punto de control; salida con código propio (parcial) y estado `en_curso` en git; la diaria continúa (A3, A4) |
+| **Secretos ausentes** | `LASTFM_KEY` vacío: Last.fm omitido; `CLAUDE_CODE_OAUTH_TOKEN` ausente: el paso lo dice y sale 0; `DISCOGS_TOKEN` presente. Bien: degradación sin error | Aviso único en el resumen «secretos opcionales sin configurar: X, Y» (A7) |
+| **Dos ejecuciones a la vez** | Misma cola `datos`: una espera, y de las que esperan solo vive la última. `universo` no comparte cola. Dos `git push` simultáneos: reintento con `pull --no-rebase` y «gana lo propio» en datos generados (bien para JSON generados; peligroso si dos cargas distintas recogen cosas distintas: gana la última en acabar) | Mantener, y que una ejecución parcial nunca sobrescriba el estado de otra pendiente (A4) |
+| **Rama `datos` grande** | Ya ocurrió: `setup-python` y `cache/save` revientan por la pila con 147.000 ficheros; checkout de ~50 s; `candidatos.json` a 0,15 % del aviso de 50 MiB | Sacar la caché de git (A1); tamaño máximo por fichero comprobado en `validar` (A12) |
+| **Caducidad de cachés** | HTTP 20 h por `mtime` (se reinicia con cada checkout), lecturas 30 h por fecha interna (bien), MusicBrainz «no encontrado» 10 días **a todos a la vez**, Deezer 7 d, discografías 60 d, críticas 14 d | Caducidad por fecha dentro del fichero y escalonada con una dispersión por clave (A2, A10) |
+| **Reloj y zonas horarias** | `pipeline.ahora()` usa UTC; las cachés usan `dt.date.today()` (hora local del ejecutor = UTC en GitHub; en una sesión local puede ser otra, ±1 día en caducidades de 7–10 días, sin importancia). El cron es UTC y no admite zona; llega 11–17 h tarde | Usar UTC en todo (`dt.datetime.now(dt.timezone.utc).date()`); la planificación no debe depender de la hora exacta (A5) |
+| **GitHub caído** | `checkout` falla: ejecución en rojo, sin reintento. `git push` en `git_guardar`: 30 s de reintentos y se pierde la fase. `deploy-pages` tiene un segundo intento (`publicar.yml`). `aviso.yml` tampoco puede avisar | Reintentos con retroceso de la subida (varios minutos) y, si falla, dejar el trabajo en la caché/artefacto de la ejecución para recuperarlo (A3) |
+| **Límite de minutos** | Repositorio público: sin gasto; trabajo de 340 min con parada propia a 320 (margen de 12 min para validación + subida). Si la validación se alarga, GitHub corta y se pierde el guardado final de la caché | Reducir el tiempo de la completa con volcados (A6) y no depender de la validación de 6–8 min dentro del mismo trabajo (A17) |
+| **Fallo de una fase** | `fallida`; las siguientes no corren; la diaria continúa desde esa fase. Bien. Salvo que la fase sea la primera y el estado no se haya subido | A4 |
+
+### A.4 Alternativas de arquitectura, comparadas
+
+Criterios: **coste 0** (sí/no), **complejidad** (pasos de trabajo y piezas nuevas), **riesgo**, **ganancia** (medida o estimada).
+
+#### A.4.1 Volcados masivos en lugar de llamadas una a una
+
+Verificado hoy con peticiones puntuales (listados y 20 MB de un fichero):
+
+| Fuente | Dato | Licencia | Medido hoy | Uso propuesto |
+|---|---|---|---|---|
+| MusicBrainz `json-dumps/20261209-001001/` (dos veces por semana) | `release-group.tar.xz` **1 GB**, `artist.tar.xz` 2 GB, `release.tar.xz` 23 GB, `label` 174 MB, `work` 654 MB | CC0 (datos centrales) | De los primeros 20 MB: 42.621 registros, **6,35 KB cada uno** descomprimido (ratio 13,5×, ≈ 13,5 GB en total ⇒ unos 2 millones de registros: extrapolado), campos `title`, `artist-credit`, `first-release-date`, `primary-type`, `secondary-types`, `genres`, `tags`, `relations`, `rating`; lectura en Python 16.600 registros/s; descarga a 6,6 MB/s desde este entorno ⇒ **~6–8 min** de descarga + lectura (estimado) | Índice local artista+título → MBID/tipo/etiquetas; la API solo para lo que no esté o para pistas e idioma (están en `release`, 23 GB: no se baja) |
+| MusicBrainz `fullexport/LATEST` = 20261210-162346 | Tablas SQL (`mbdump*.tar.bz2`, alguna de decenas de GB) | CC0 | Lo usa ya `universo.py` en streaming: **15 min de mediana** (3 ejecuciones) para ~8 GB en Actions | Prueba de que un volcado de ese tamaño cabe en un trabajo; no hace falta más para nuestro caso |
+| ListenBrainz `fresh-releases` (API, ya usada) y volcados `listenbrainz/fullexport|incremental` | JSON por día; el incremental se publica a diario | libre | `fresh-releases` responde 200 con `release_group_mbid` y fecha; volcado incremental del 12-dic presente | Mantener API; volcados de escuchas solo si se quiere popularidad propia (sin medir) |
+| Discogs `data.discogs.com/data/2026/discogs_20261201_*.xml.gz` | mensual: `masters` **609 MB**, `artists` 480 MB, `labels` 88 MB, `releases` **10,6 GB** | CC0 | Listado y tamaños medidos hoy; **sin descargar** | `masters` (equivalente a release-group, con géneros y *estilos* de ~500 valores) para los discos sin subgénero; es XML grande: lectura en streaming (`iterparse`), sin medir |
+
+Comparación:
+
+| Opción | Coste 0 | Complejidad | Riesgo | Ganancia |
+|---|:-:|---|---|---|
+| Seguir con la API de MusicBrainz | sí | ninguna | oleadas de 250 min; 1 llamada/s para siempre | — |
+| **Volcado `release-group` + API para lo que falte** | sí | media (6–8 pasos): workflow aparte con su propia cola, índice normalizado (artista, título) en un fichero comprimido, emparejado local con la misma similitud (0,86) | falsos negativos si el nombre del artista difiere (hoy el 32 % de las búsquedas son «no encontrado»: **sin medir qué parte son falsos**) | La completa deja de ser de 5 h: sobre las 8.409 llamadas de #96 (≈ 250 min), solo irían a la API las que el índice no resuelva (**estimado**: decenas de minutos; sin medir) |
+| Volcado completo (SQL) en base local | sí | alta | 8 GB y esquema complejo | excesiva |
+| Solo ListenBrainz `fresh-releases` | sí | baja | cubre lo nuevo, no lo viejo | ya adoptado en parte |
+
+#### A.4.2 Cómo hacer cosas a la vez sin romper los límites
+
+El techo es **por servidor**, no por proceso (hallazgo 3 del primer pase). Medido en #96: leer fuentes 66 min (la más lenta, `radar_musicbrainz`, termina a las 10:41, 67 min después del inicio), emparejar con MusicBrainz ≥ 252 min.
+
+| Opción | Coste 0 | Complejidad | Riesgo | Ganancia |
+|---|:-:|---|---|---|
+| Hilos como hoy (candado por servidor que duerme) | sí | ninguna | funciona (`test_http`: nunca bajo el intervalo) | ya aprovechado; las fases no se solapan |
+| `asyncio` + `httpx` con **cubo de fichas por servidor** y varias fases a la vez | sí | alta (reescribir `http.py` y los módulos que lo llaman; antes, A8) | carreras en ficheros compartidos (`musicbrainz.json`), orden de fases | **Modesta**: enriquecer pasa de «suma de servidores» a «el más lento» (TheAudioDB, ~44 min de 45) y `recoger`/`artistas` se solapan con otros servidores. El grueso (MusicBrainz) sigue limitado a 1/s: sin volcado, la ganancia total es del orden del 10–20 % (estimado, sin medir) |
+| Dos trabajos de Actions en paralelo, cada uno con sus servidores | sí | media (el estado y la rama `datos` los comparten) | dos escritores, resoluciones de conflictos | misma ganancia que lo anterior, peor control |
+
+Conclusión: **primero volcados (quita el cuello), después centralizar HTTP (A8), y solo si sigue habiendo horas, solapar fases**.
+
+#### A.4.3 Separar «descargar bruto» de «interpretar»
+
+Hoy `recoger` mezcla descarga y reglas. La forma habitual (bronce → plata → oro) aquí sería: bronce = lecturas por fuente y respuestas de los servicios tal cual (ya existen como `lecturas/` y la caché HTTP); plata = candidatos interpretados (`candidatos.json`); oro = `discos.json` y `site/`. **Ganancia**: cambiar una regla (EP, reedición, idioma) o un lector solo reinterpreta, en minutos y sin red; hoy cambiar `VERSION_LECTURA` invalida las lecturas y obliga a releer fuentes (66 min + el emparejado). Coste 0; complejidad media (5 pasos: dividir `recoger` en `leer` e `interpretar`, versión de esquema en cada JSON); riesgo bajo si se hace con las pruebas de extremo a extremo actuales.
+
+#### A.4.4 Persistencia: git + JSON, SQLite, Parquet + DuckDB
+
+Medido hoy (DuckDB 2.0.1, `read_json_auto`): `discos.json` 13.013 filas, JSON 40.973 KB → Parquet zstd **5.608 KB** (7,3×), gzip 6.761 KB; `candidatos.json` 17.908 filas, 51.122 KB → 6.817 KB (7,5×), gzip 8.424 KB; carga de cada JSON en DuckDB ~1 s.
+
+| Opción | Coste 0 | Complejidad | Riesgo | Ganancia |
+|---|:-:|---|---|---|
+| **JSON en git (hoy) para los datos finales** | sí | ninguna | ficheros grandes (52 MB), conflictos al unir | suficiente: son 346 MB sin comprimir en total; el problema es lo que NO son datos finales (cachés) |
+| SQLite versionado | sí | media | binario: git no calcula bien los deltas; cada commit = fichero entero | consultas e integridad; peor historial |
+| Parquet/DuckDB como **derivado** (análisis y validación) | sí | baja-media | un formato más | consultas sobre 13.000 filas sin cargar JSON enteros; **tamaño: no mejora lo que ya logra gzip/git (6–7×)** |
+| Parquet/DuckDB como **fuente de verdad** | sí | alta | cambia todo el código | no justificado por ninguna medida |
+| JSONL por mes comprimido (`candidatos/2026-12.jsonl.gz`) | sí | baja (2 pasos) | — | evita el límite de 50 MiB y reduce los diffs de git |
+
+Decisión: **JSON en git para los datos finales, partido en trozos antes de pasar de 50 MiB (A12); fuera de git todo lo que sea caché; DuckDB/Parquet solo si aparece una consulta que lo pida** (no hay ninguna medida que lo justifique hoy).
+
+#### A.4.5 Dónde guardar las cachés (en lugar de git)
+
+| Opción | Coste 0 | Complejidad | Riesgo | Observaciones |
+|---|:-:|---|---|---|
+| Git `datos` (hoy) | sí | — | 3,3 GB, 127.000 ficheros, rompe acciones | **descartar** |
+| Caché de Actions (hoy, rota) | sí | baja | acotada por rama, 10 GB, se borra a los 7 días sin uso, y falla con > ~120.000 ficheros | válida si se guarda **un solo fichero comprimido** por servicio y se usa siempre la misma rama de ejecución |
+| **Assets de una Release** (`gh release upload --clobber`) | sí | media (token `contents: write`, que ya existe) | límite de 2 GB por fichero; versión única por etiqueta | no depende de la rama ni de los 7 días; descarga con `gh release download`; sin medir tiempos |
+| Artefactos de ejecución | sí | baja | retención de 90 días, hay que localizar la ejecución anterior | útil para guardar el punto de control de una ejecución parcial, no como almacén |
+| Git LFS | no (1 GB gratis) | — | — | insuficiente |
+| SQLite como caché HTTP (un fichero por servicio) | sí | media | un fichero grande por servicio | evita los 127.000 ficheros y permite guardar la fecha dentro; combinable con cualquiera de las anteriores |
+
+#### A.4.6 Orquestadores
+
+| Opción | Coste 0 | Complejidad | Riesgo | Ganancia | Veredicto |
+|---|:-:|---|---|---|---|
+| Orquestador propio (hoy: `pipeline.py`, 199 líneas) | sí | — | los defectos de A.0 | entiende el repositorio | **mantener y arreglar** |
+| Airflow | solo con servidor propio | alta | necesita un proceso permanente y base de datos | planificador y reintentos | **no**: no hay dónde alojarlo gratis |
+| Prefect / Dagster | tiers gratuitos con cuenta externa, o ejecución local | media-alta (decoradores, dependencia pesada) | cuenta de terceros, límites del plan que cambian | reintentos por tarea, caché de resultados, interfaz | **no ahora**: el problema no es el orquestador sino que el ejecutor es efímero y el estado entre ejecuciones se traspasa mal; ellos tampoco lo resuelven sin su servicio |
+| Snakemake / Make / just | sí | media | reglas por `mtime`: el mismo defecto que A.0-6 tras un checkout (Snakemake admite disparadores por contenido) | grafo de dependencias con reproceso parcial | **no**: duplicaría lo que A.4.3 resuelve con versiones de esquema |
+| GitHub Actions con trabajos encadenados (`needs:`) y `workflow_dispatch` a sí mismo | sí | baja | mantenimiento de YAML | reanudación inmediata y fases en trabajos distintos | **sí, para A5** (autorrelanzado cuando queda algo a medias) |
+
+#### A.4.7 Modelos de IA gratuitos
+
+Ya medidos en N0.21/N0.23 y descartados: embeddings MiniLM (48–65 % de precisión), NLI DeBERTa (33–57 %), sentimiento DistilBERT (0,23 de correlación), audio Essentia/Discogs-EffNet (licencia no comercial, 600 MB, 35–59 %). La regla de palabras + Wikidata (88 % de precisión, 56 % de cobertura) sigue ganando. Los LLM con capa gratuita de terceros no se han probado ni se proponen: la regla del usuario fija el LLM al del plan Pro, y exigirían una cuenta y condiciones que cambian (**sin verificar hoy**). Sin tareas nuevas aquí; el único candidato con datos nuevos sería usar los *estilos* de Discogs `masters` como señal (A20).
+
+### A.5 Arquitectura objetivo
+
+```
+ disparo (cron cada 6 h + autorrelanzado si queda algo a medias)       volcados.yml (2 veces por semana, cola propia)
+        │                                                              MusicBrainz release-group, Discogs masters
+        ▼                                                                       │  índice comprimido → Release «indices»
+ semanal.yml (un solo trabajo, ramas fijas: datos)                              │
+   restaura: cachés (un fichero por servicio, Release) + índices ◄──────────────┘
+   fases → proceso con manejador de TERM → punto de control cada ~30 min (cachés a la Release)
+   estado.json en git al EMPEZAR cada fase y al cerrarla; ejecución «parcial» con código propio
+   métricas: llamadas por servicio / caché / errores / segundos → data/metricas_carga.json (histórico)
+        │
+        ▼
+ bronce: lecturas + respuestas (fuera de git)  →  plata: candidatos por mes (JSONL.gz, con versión de esquema)
+        →  oro: discos.json + site/ (git `datos`, ≈ 350 MB sin comprimir, sin cachés)
+        │
+        ▼
+ publicar.yml: código de main + datos de `datos` + `scraper.web` completo (6–15 s), cola propia
+```
+
+Principios: (1) git guarda **datos finales**, no cachés; (2) el estado de una ejecución parcial llega a git **antes** de empezar la fase y nunca se sobrescribe por una ejecución manual parcial; (3) todo servicio externo pasa por una sola capa (límites, robots, bloqueo, métricas); (4) lo lento se resuelve con volcados, lo rápido con la API; (5) cada decisión se puede reproducir sin red (versión de esquema + bruto guardado).
+
+### A.6 Tareas propuestas
+
+Esfuerzo en pasos (un paso = un cambio con pruebas); prioridad P0 = pérdida de datos o trabajo hoy, P1 = fiabilidad/tiempo, P2 = mejora. Los identificadores son provisionales (`N9.81-A#`): el orden de ejecución es el de la tabla.
+
+| ID | Prio | Qué | Por qué (medido) | Cómo se valida | Pasos | Depende de |
+|---|:-:|---|---|---|:-:|---|
+| A1 | P0 | **Sacar `data/cache/http` y `lecturas` de git** (`git rm --cached` en `datos`, `git_guardar` sin `-f` para esas rutas) y guardar la caché de Actions como **un solo fichero comprimido** (tar.zst) por ejecución, con la misma rama de ejecución | Hallazgos 1, 2 y 5: 127.276 ficheros en git, `Cache save failed` | Prueba: `git ls-files data/cache/http` vacío en `datos`; paso del workflow que falla si la caché no se guarda (comprobar «Cache saved» en el resultado de `actions/cache/save`); `validar`: `cache_actions_ok` | 3 | — |
+| A2 | P0 | **Caché HTTP con fecha interna** (la fecha de descarga dentro del registro) y caducidad por ella, no por `mtime`; opcional: un fichero SQLite por servicio | Hallazgo 6 (riesgo en el código) | Prueba: un fichero con `mtime` nuevo y fecha interna vieja se vuelve a pedir; medir % de aciertos de caché en la siguiente carga | 3 | A1 |
+| A3 | P0 | **Manejador de TERM + punto de control**: al recibir TERM cada fase vacía sus cachés, `pipeline` sube un commit «punto de control» (solo cachés pequeñas: `musicbrainz.json` 24 MB, `etiquetas_extra.json` 16 MB) y marca la fase `en_curso`; además, subida de esas cachés cada ~30 min | Hallazgo 3: #96 perdió 5,3 h | Prueba con `SIGTERM` a un proceso de prueba; en la siguiente completa, parar a los 20 min y comprobar que la reanudación no repite las consultas | 4 | — |
+| A4 | P0 | **Estado verdadero**: estado `en_curso` en git al empezar cada fase; `--fases/--desde/--solo/--fechas` no pisan una ejecución pendiente (fichero de estado aparte o fusión); salida con código propio (75) y estado `parcial` cuando se para por tiempo; el workflow lo muestra como aviso visible y no «success» silencioso | Criterios 1 y 2; #93 pisó el estado | Pruebas de `pipeline`: parcial → diaria reanuda; manual no pisa; `test_workflow.py`: el paso distingue 0/75/otro | 3 | — |
+| A5 | P1 | **Reloj fiable**: cron cada 6 h con comprobación barata («nada que hacer» en < 1 min) y **autorrelanzado** (`gh workflow run`) cuando una ejecución acaba en `parcial` | Hallazgo 4: retrasos de 11–17 h y sábado perdido | Medir en 2 semanas: retraso máximo entre «hay algo pendiente» y la reanudación (hoy 11–17 h) < 1 h | 2 | A4 |
+| A6 | P1 | **Volcado de MusicBrainz `release-group` como índice local** para el emparejado (`workflow volcados.yml`, cola propia, resultado como asset de Release) y la API solo para lo no resuelto | Hallazgo 8: ~8.400 llamadas, 250 min; volcado estimado en 6–8 min | Muestra de 500 candidatos: coincidencia de MBID índice vs API ≥ 98 %; tiempo de `recoger` en una completa; llamadas a MusicBrainz por carga | 8 | A1, A11 |
+| A7 | P1 | **Métricas de carga**: contador por servicio de llamadas reales, aciertos de caché y errores en `Navegador` y en los tres caminos que lo saltan; `data/metricas_carga.json` con histórico por ejecución y tabla en el resumen; `validar` avisa si cae el % de caché o sube el nº de llamadas | Criterio 3: hoy no se sabe cuántas llamadas hace cada fase | Prueba: la suma de llamadas por servicio coincide con el contador global; aviso con datos de ejemplo | 3 | A8 |
+| A8 | P1 | **Una sola capa HTTP**: `artistas.py`, `portadas.py`, `universo.py` y `verificacion.py` pasan por `Navegador` (robots, bloqueo, candado, métricas); 5xx con retroceso exponencial y aleatoriedad en todos | A.1.7-8; criterio 4 | `grep urlopen scraper/*.py` vacío (prueba); pruebas de 429/503 también en los módulos migrados | 4 | — |
+| A9 | P2 | **Solapar fases por servidor** (cubo de fichas por host, `asyncio` o hilos con semáforo global) una vez hechos A6 y A8 | Estimado 10–20 % tras volcado; hoy sin medir | Tiempo de la completa antes/después con las métricas de A7; `test_http` de ritmo sigue en verde | 6 | A6, A7, A8 |
+| A10 | P1 | **Escalonar los reintentos de «no encontrado»**: a `dias_reintento_musicbrainz` se suma una dispersión fija por clave (0–`dispersion` días) | §8: 3.190 caducan juntas en pocos días | Prueba: la distribución de caducidades de 1.000 claves no concentra más del 20 % en un día | 1 | — |
+| A11 | P2 | **Separar `recoger` en `leer` e `interpretar`** y poner versión de esquema en `candidatos`/`discos` | Criterios 7 y 8 | Prueba: cambiar una regla y reinterpretar sin red da el mismo resultado que la completa | 5 | A1 |
+| A12 | P1 | **`candidatos.json` en trozos** (JSONL.gz por mes) y comprobación `tamano_ficheros` en `validar` (aviso al 70 % de 50 MiB, fallo al 95 %) | Hallazgo 7: 99,85 % del aviso | Prueba de `validar`; en `datos`: ningún fichero > 40 MiB | 2 | — |
+| A13 | P2 | **Prototipo de DuckDB como derivado** para validar y analizar (no como fuente) y decisión escrita con medidas de consulta | A.4.4: el tamaño no mejora; la consulta sí podría | Medidas de 3 consultas de `validar` en JSON vs DuckDB | 2 | A12 |
+| A14 | P2 | **Seguridad de workflows**: permisos mínimos por trabajo (quitar `pages`/`id-token` de `semanal`), acciones fijadas por SHA, valores de `workflow_run` pasados por `env` en `aviso.yml`, y limitar `Write` de Claude a una ruta | Criterio 11 | `test_workflow.py` recorre los YAML: sin `${{ github.event.* }}` dentro de `run:`, sin permisos no usados | 2 | — |
+| A15 | P2 | **User-Agent con contacto** (la URL pública del repositorio) para MusicBrainz y Wikimedia | Criterio 4 | Prueba sobre la configuración | 1 | — |
+| A16 | P1 | **Avisos que se ven**: `aviso.yml` y el resumen distinguen «parcial», «caché no guardada», «fuente que pasa a bloqueada»; el aviso incluye el motivo | Criterios 2 y 14 | Simulacro con un registro de ejemplo (prueba del texto del aviso) | 2 | A4 |
+| A17 | P1 | **Pruebas de fallo**: TERM a mitad de fase, red caída (con cortacircuitos), dos escritores en `datos`, y análisis estático de los workflows (`actionlint`) en `Pruebas`; **no** lanzar la validación de 6–8 min con `if: always()` tras un fallo temprano | Criterio 13: dos fallos de producción no vistos | `Pruebas` falla si se reintroduce un glob sin `cache-dependency-path` | 3 | A3 |
+| A18 | P2 | **Cortacircuitos de red** por servidor (tras N `ConnectionError` seguidos, caído toda la ejecución) | A.3 «Sin red» | Prueba con un servidor simulado que no responde: la fase termina `parcial` en < 2 min | 2 | A4, A8 |
+| A19 | P1 | **Regenerar la web sin esperar a la carga**: `publicar.yml` ejecuta `scraper.web` completo (6–15 s medido) en vez de solo `--previa` | A.1.4: la fase `web` espera hasta 5,5 h en la cola `datos` | Un cambio en el generador llega a Pages en < 10 min con una carga en curso | 2 | — |
+| A20 | P2 | **Medir el volcado de Discogs `masters`** (609 MB gz) como fuente de estilos para los discos sin subgénero | A.4.1; 1.824 discos sin subgénero (primer pase) | Cobertura y precisión frente a las 479 etiquetas con subgénero y la muestra revisada (regla: debe superar 88 % / 56 %) | 5 | A6 |
+| A21 | P2 | **Constantes a `data/config.yaml`** (reintentos y esperas de `http.py`, `CADUCIDAD_DIAS`, reintentos de git) y prueba que busca URLs de API en el código | Criterio 15 | La prueba de búsqueda automática pasa | 2 | — |
+| A22 | P2 | **Detectar caída de una fuente** (items frente a la media de las últimas 4 lecturas) y avisar | A.3 «Cambio de formato» | Prueba con lecturas de ejemplo | 2 | A7 |
+
+Orden recomendado: A1 → A4 → A3 → A2 → A19 → A12 → A5 → A8 → A7 → A10 → A16 → A17 → A6 → resto. Las cuatro primeras (A1, A4, A3, A2) quitan los fallos que hoy pierden trabajo; A6 es la que cambia el tiempo de la completa.
+
+### A.7 Lo que queda sin medir
+
+- Tiempo real de `git add -A -f` sobre 147.000 ficheros en cada cierre de fase y su parte en el tiempo de las fases cortas (sin medir).
+- Cuántas de las 7.027 búsquedas «no encontrado» de MusicBrainz son errores de emparejado y cuántas discos que no están (requiere A6).
+- Tiempo y memoria de leer el volcado `release-group` entero en Actions (medido solo con 20 MB: 16.600 registros/s; el total y el nº de registros son extrapolados).
+- Descarga y lectura de Discogs `masters`; coincidencia con nuestros discos.
+- Efecto real del `mtime` en la caché HTTP (hallazgo 6): habría que comparar páginas servidas desde caché con la web real en una recogida semanal.
+- Qué parte de las 30 ejecuciones «cancelled» son cancelaciones manuales y cuáles sustituciones de la cola.
+- Si la caché de Actions dejó de guardar exactamente entre #89 (8-dic) y #93 (11-dic): no se puede acotar sin los registros de #90–#92 (solo se vio que «guardó» en 1 s o 8 s).
+- Si `universo.yml` y `semanal.yml` han chocado alguna vez al empujar a `datos`.
+- Consumo de la cuota de la API de GitHub (`GITHUB_TOKEN`) y límites actuales de cada documentación (marcados «sin verificar hoy»).
+- Historial real de `datos` por commit (la copia es superficial; el recuento de 745 commits sí está medido).
 
 <!-- fin N9.81-A -->
 
 ## N9.81-B. Fases recoger, enriquecer, criticas y busqueda_inversa
 
-(pendiente)
+Autor: línea D, 12-dic-2026. Método: leído el código entero de `scraper/recoger.py`, `lectores.py`, `musicbrainz.py`, `radar.py`, `bandcamp.py`, `enriquecer.py`, `resenas.py`,
+`criticas_wikipedia.py`, `busqueda_inversa.py`, `http.py`, `pipeline.py` y `data/config.yaml`; medido con los datos de la rama `datos` (carga del 8-dic, #89) y con
+`cProfile`; servicios comprobados hoy con su documentación (lo que no se pudo abrir va marcado «no verificado hoy»). Cada cifra: **medido** (cómo) o **sin medir**.
+
+### B.0 Correcciones al primer pase y hallazgos que cruzan las cuatro fases
+
+**Correcciones (con evidencia):**
+1. «Un solo hilo en enriquecer» (§5 bis): el código tiene 1 por defecto, pero `data/config.yaml → peticiones.hilos_enriquecer` vale **6** (y `hilos_fuentes: 6`, `hilos_musicbrainz: 4`). El cuello de botella de TheAudioDB no es el hilo sino el intervalo de 2,2 s por servidor (30/min, su límite): más hilos no lo acortan. (Medido: lectura de config.)
+2. «Consultas a MusicBrainz = 502 llamadas reales» (§5 bis) **no es fiable**: `MusicBrainz.consultas` y `Extras.consultas[...]` se suman también cuando la respuesta sale de la caché HTTP de 20 h (`Navegador.get` devuelve `desde_cache=True` y el contador no lo mira). Las llamadas reales solo las cuenta `nav.peticiones` (global, 15.044 en #89; sin separar por servidor, y no cuenta la lectura de `robots.txt`). Los números «745 Deezer, 1.205 TheAudioDB…» son «peticiones que llegaron a la capa HTTP», no llamadas a la red. (Medido: lectura de `http.py`, `musicbrainz.py`, `enriquecer.py`.)
+3. «Menciones emparejadas tarda 15 min por O(n²)»: **confirmado y localizado** (B.1.4): el índice por primera palabra del artista se construye y **no se usa**; cada mención recorre los 17.908 discos normalizando dos textos por disco. Medido con `cProfile`: 98 % del tiempo está en `util.normalizar` (1.345.304 llamadas para solo 60 menciones). Una versión con textos normalizados una vez y un índice por palabra tarda **0,1 s** para las 4.955 menciones (frente a 10–12 min) y da las mismas parejas en la muestra de 400 comprobada (236 = 236).
+4. «Caduca todo a la vez» (§8): no solo MusicBrainz. Las críticas de Wikipedia también: 872 artículos leídos el 7-dic y 525 el 4-dic (medido en `criticas_wikipedia.json`) con `refrescar_dias: 14` ⇒ otra oleada de ~1.400 lecturas a 2 s (≈ 45 min) el 18–21 dic.
+5. La «reanudación» tras la parada de 320 min depende de la caché HTTP (`cache_horas: 20`), pero la ejecución diaria es 24 h después (04:47 UTC): lo pedido a MusicBrainz a las ~06:30 ya ha caducado (≈ 22 h). Es inferencia sobre `http.py` y `semanal.yml` (la #97 lo confirmará); `musicbrainz.json` no entra en la caché de Actions (solo `data/cache/http` y `data/cache/lecturas`), así que una parada a mitad de la fase pierde también esas búsquedas.
+
+**Hallazgos graves nuevos (comprobados en el código y en los datos):**
+- **G1. Cinco de las 17 revistas de la búsqueda inversa nunca se consultan.** `busqueda_inversa.py` exige `f["familia"] in d["familias"]`, pero `bluesblast`, `bluesrockreview`, `quietus`, `louderthanwar` y `psychedelicbaby` tienen `familia: todas` y `recoger` quita `todas` de las familias de cada disco (0 de 17.908 discos la llevan). Consecuencia: **los 915 discos de blues no tienen ninguna revista en la búsqueda inversa** (las dos revistas de blues son justo dos de las cinco). Medido (script sobre `candidatos.json` y `fuentes.yaml`).
+- **G2. La búsqueda inversa se estanca en los mismos 250 discos.** `elegir_discos` toma los 250 primeros por nº de fuentes **antes** de mirar la caché; lo ya preguntado y no encontrado ocupa su plaza 30 días (`reintento_dias`), así que los siguientes discos no se llegan a preguntar. Hoy hay **1.441 elegibles** y solo 250 entran; los 250 primeros suponen 544 consultas de las 2.893 que harían falta (medido con la función real sobre los datos). Además `if consultas >= maximo: break` va antes de reponer lo ya hallado: al llegar al tope, los discos que quedan **pierden** su reseña ya encontrada (recoger reconstruye las reseñas cada vez). Con 544 consultas no se alcanza el tope de 1.500, pero G1 corregido lo acerca.
+- **G3. Un error pasajero cuesta 30 días.** En la búsqueda inversa cualquier excepción (incluido un corte de red) se guarda como `{"url": None, "error": True}` con fecha de hoy y no se reintenta hasta `reintento_dias`; y las webs que no son WordPress (404) se vuelven a preguntar cada 30 días disco por disco. Falta distinguir «no hay reseña» de «no se pudo preguntar».
+- **G4. Escritura no atómica de las salidas principales.** `recoger._escribir` (`candidatos.json`, `descartados.json`, `estado_fuentes.json`, `listas_anuales.json`) y `enriquecer.main` (`candidatos.json`, `estado_fuentes.json`) usan `open(...,"w")`; solo las cachés y `criticas`/`busqueda_inversa` usan `guardar_json` (atómico). Un corte (la parada de 320 min usa SIGTERM) durante esos 52 MB deja el JSON truncado y todas las fases siguientes fallan. Medido: `candidatos.json` 52,3 MB.
+- **G5. Si una fuente se bloquea a mitad de lectura, se pierde lo ya leído de esa fuente.** `leer_fuente` sustituye el resultado por `ResultadoFuente(..., "bloqueada")` sin items (lo leído antes se descarta). Es seguro respecto a la regla (parar y avisar) pero tira trabajo y datos; podría conservar lo leído y marcar «parcial».
+- **G6. Identificación ante los servicios.** `User-Agent` de MusicBrainz = `music-release-tracker/0.1 ( generic research client )` y el de las webs `Mozilla/5.0 (compatible; music-release-tracker/0.1)`: sin contacto. MusicBrainz, ListenBrainz y la política de la Fundación Wikimedia (hoy) exigen un User-Agent **con datos de contacto** (correo o URL) y avisan de que pueden bloquear sin aviso; Wikimedia además recomienda la palabra «bot». La regla del usuario prohíbe datos personales: sirve la URL pública del proyecto (no es dato personal). Necesita OK del usuario antes de cambiarlo.
+- **G7. `robots.txt` falla abierto.** `_permitido` trata cualquier respuesta distinta de 200, un error de red o una página HTML como «todo permitido» y no guarda el `robots.txt` en disco (se vuelve a pedir en cada ejecución por dominio). Un 5xx o un 403 del propio `robots.txt` deberían tratarse como «no leer» (criterio de RFC 9309 para 5xx). Sin medir cuántas webs lo sufren.
+- **G8. La lectura de fuentes tiene un camino crítico de un solo hilo: `radar_deezer`.** 10.348 de las 13.265 páginas guardadas en `data/cache/lecturas` (78 %) son del radar de Deezer (1 petición por artista, todas en serie dentro de una fuente) y suponen casi todo el «63 min de leer fuentes» de #89. Los otros 6 hilos de `hilos_fuentes` terminan antes y esperan. (Medido: suma de `paginas` por fuente.)
+- **G9. Dos copias de lo mismo en MusicBrainz.** Cada respuesta de `musicbrainz.org` se guarda dos veces: `data/cache/musicbrainz.json` (24 MB, 22.268 búsquedas y 11.503 artistas) y un fichero por URL en `data/cache/http` (el primer pase cuenta 127.357 ficheros HTTP en `datos`). La caché de MusicBrainz sola ya evita la llamada; la HTTP añade peso a git sin ganancia para esas URLs. (Medido en la caché JSON; el recuento de ficheros HTTP viene del primer pase y no se ha repetido: `--excluir=data/cache/http/`.)
+
+Radiografía de `data/cache/musicbrainz.json` (medido, 12-dic): 22.268 búsquedas (`rg:`): 15.231 encontradas (68 %), 7.027 «no encontrado» (32 %) y 10 vacías; 11.503 artistas (`art:`); 1.118 discos encontrados **sin completar** (sin `release`: sellos/idioma/pistas/enlaces; son los de fuente mixta, se completan solo si pasan el filtro de género) y 1.541 completados **sin idioma**. Edades de los «no encontrado»: 159 de 4 d, 3.190 de 5 d, 654 de 6 d, 353 de 7 d, 574 de 8 d y 2.097 de 13 d. Con `dias_reintento_musicbrainz: 10`, **2.097 ya están caducados y los otros 4.930 caducan entre el 14 y el 20-dic**: ≈ 7.000 búsquedas (1 llamada, 2 si el artista tiene 2 palabras o más) ≈ 7.000–12.000 llamadas ≥ 1,1 s ⇒ **2,1 a 3,7 h** de pura espera en la próxima recogida completa (estimación sobre datos medidos; sin medir en ejecución).
+
+---
+
+### B.1 Fase `recoger` (`scraper.recoger`, 662 líneas + `lectores.py` + `radar.py` + `musicbrainz.py` + `bandcamp.py`)
+
+**Negocio.** Es la entrada de todo: decide **qué discos existen para la web**. Cubre las decisiones de producto «solo discos en inglés, de las familias elegidas, álbumes (no EP ni reediciones), dentro de la ventana» y «cada disco enlaza a todas las fuentes que lo mencionan». Todo lo que no entra aquí no aparece nunca (hecho medido el 8-dic: ~15-20 % de los descartados por «fuente mixta y sin subgénero» eran de nuestros géneros).
+
+**Entradas.** `data/fuentes.yaml` (81 entradas; 75 en `estado_fuentes.json`, 72 activas), `data/config.yaml` (`ventana`, `recogida`, `reglas`, `peticiones`, `enriquecimiento`), `data/taxonomia.yaml`, `data/mapeo_etiquetas.csv`, `data/candidatos.json` y `data/discos.json` anteriores (`previos`: se conservan `subgeneros` y `detectado`), `data/descartados.json` y `data/listas_anuales.json` anteriores (fusión), `data/cache/{musicbrainz,bandcamp,radar_deezer}.json`, `data/cache/lecturas/<fuente>.json`, `data/cache/http/*.json`, `data/estado_fuentes.json` anterior (para el reintento de fuentes que dan 0).
+**Salidas.** `data/candidatos.json` (lista de discos: `id, artista, titulo, fecha, fecha_exacta, fecha_origen, estado, sello, familias, subgeneros, etiquetas_originales, descripciones, etiquetas_musicbrainz_bandcamp, portada, pistas, tipo, tipo_verificado, idioma, fuentes[], resenas[], enlaces{}, mbid, mbid_artistas, requiere_subgenero, primera_mencion, detectado`), `data/descartados.json` (`artista, titulo, motivo, fuentes, fecha, familia`), `data/estado_fuentes.json` (por fuente: estado `ok|vacia|bloqueada|prohibida|error`, detalle, páginas, items; más `musicbrainz`, `bandcamp`, `peticiones`, `hosts_bloqueados`, `menciones`), `data/listas_anuales.json`, y las cachés. Medido (8-dic): 75 fuentes (69 ok, 3 vacías: `whiskeyriff`, `glide`, `blabbermouth`; 2 prohibidas por robots: `heavyharmonies`, `hh_mejores`; 1 bloqueada: `paste_mejores`, `cf-mitigated: challenge`); 50.249 items en las lecturas guardadas; 17.908 candidatos; 4.955 menciones; 15.044 peticiones HTTP.
+
+**Servicios externos y límites vigentes** (comprobado hoy en su documentación salvo donde se dice):
+| Servicio | Uso en la fase | Límite documentado | Configurado | Nota |
+|---|---|---|---|---|
+| MusicBrainz API | búsqueda de release-group (hasta 2 por disco), `release?release-group=` (sellos, idioma, enlaces), `artist/` (géneros, enlaces), radar por fechas | 1 petición/s de media por IP; 503 al pasarse; User-Agent con contacto obligatorio (conocimiento de su política; la página de límites devolvió 503 hoy: **no verificado hoy**) | 1,1 s por servidor, 5 reintentos en 503 | G6: User-Agent sin contacto |
+| Volcados de MusicBrainz | no se usan | existen en `data.metabrainz.org/pub/musicbrainz/data/json-dumps/`; el último directorio hoy es `20261209-001001` (**verificado hoy**); tamaños de `release-group` y `artist` (~1 y ~2 GB) vienen del primer pase, no verificados hoy | — | ver «Alternativas» |
+| Deezer API | radar por artista (`search/artist`, `artist/{id}/albums`, `/related`) | su página de guías no publica cuota (la cifra «50 por 5 s» del config no se pudo verificar hoy); prohíbe guardar audio, no metadatos | 0,25 s (4/s) | solo se guardan enlaces, portadas y metadatos |
+| ListenBrainz | radar `fresh-releases` por semana | **verificado hoy:** «nunca más de una llamada por segundo» por aplicación, cabeceras `X-RateLimit-*`, 429 al pasarse, User-Agent con contacto | 1,0 s | exacto en el límite; sin margen |
+| Bandcamp | páginas de disco ya conocidas (JSON-LD) | **robots.txt verificado hoy:** prohíbe `/search`, `/api/`, `/stream`, `/tools`…; sin `crawl-delay` para `*` | 4,0 s, tope 600 páginas/ejecución | se cumple: nunca se busca |
+| Wikipedia (`en.wikipedia.org`) | fuente `wikipedia` (listas de álbumes del año) | robots.txt **verificado hoy:** `Disallow: /w/` y `/wiki/Special:`; no hay regla para `/wiki/Título?action=raw`; sin `crawl-delay`; política de User-Agent con contacto | 2,0 s | G6 |
+| ~72 fuentes de reseñas, calendarios, listas | RSS o HTML | cada una su `robots.txt`; el código lo consulta por dominio y respeta `Disallow` (G7: falla abierto) | 2,0 s por defecto, 4 s Bandcamp | `heavyharmonies` lo prohíbe: no se lee; AOTY, AllMusic, RYM, Paste, Under the Radar: bloquean, no se intenta saltar |
+
+**Algoritmo paso a paso** (`recoger.main`):
+1. **Ventana** (O(1)): `desde = min(hoy − meses_atras, 1-ene del menor de anios_completos)` = 2025-01-01; `hasta = hoy + 6 meses`; en incremental `lectura_desde = hoy − 21 días`; si no, `desde − margen_dias`.
+2. **Leer fuentes** (`ThreadPoolExecutor(hilos_fuentes=6)`; coste = Σ páginas × intervalo de su servidor, repartido entre hilos): por fuente, `_huella(cfg, lectura_desde, VERSION_LECTURA)`; si `data/cache/lecturas/<id>.json` tiene la misma huella, estado `ok` y menos de 30 h, se reutiliza; si no, `leer_fuente` (lectores `texto`, `rss`, `sonda`, `radar_musicbrainz`, `radar_deezer`, `radar_listenbrainz`) y se guarda **al momento** (atómico). Un fallo inesperado se convierte en estado `error` sin tumbar la recogida. Después, una sola pasada de **reintento** para las fuentes que salen `vacia`/`error` cuando la recogida anterior tenía items (no reintenta `bloqueada`, bien).
+3. **Limpiar y agrupar** (O(items)): listas de fin de año → `listas_anuales`; titulares sin disco (`mencion`) aparte; reglas de `config.reglas` por regex (`no_es_disco`, `artista_generico`, `titulo_homonimo`, `pistas_en_texto`); agrupa por `clave(artista, titulo)` = `normalizar(a)|normalizar(t)` (dos `normalizar` por item). Marca `ep_fuente`, `reedicion_fuente`, fechas de lanzamiento/publicación y descarta ya por motivo de fuente.
+4. **MusicBrainz** (`enriquecer_mb`, `ThreadPoolExecutor(hilos_musicbrainz=4)`, pero el candado por servidor lo deja en 1 petición cada 1,1 s): para fuentes solo «mixtas» se filtra antes por la descripción (`descripcion_ajena`); luego `buscar()` → caché `rg:<artista>|<título>` (si es «no_encontrado», solo se reintenta a los 10 días) o `_buscar`: una consulta Lucene `releasegroup:"…" AND artist:"…"` (limit 8) y, si no hay pareja y el artista tiene 2+ palabras, una segunda por título y apellido; elección `_elegir` con `similitud` (difflib) ≥ 0,86 en título y artista, `p = 0,6·t + 0,4·a` + bonus por tipo; `intercambiable` repite con artista/título invertidos. `completar()` añade una llamada más (`release?...limit=50`) para sellos, pistas, idioma, enlaces y portada, **solo** si el disco no es de fuente mixta o pasa el filtro de género por las etiquetas del artista (llamada `artist/` extra, hasta 2 por disco, sin caducidad). Guarda `musicbrainz.json` cada 50 discos. Coste por disco sin caché: 1 a 4 llamadas ⇒ ≈ 1,1–4,4 s de espera.
+5. **Reglas finales** (O(candidatos)): fecha (MusicBrainz exacta > fuente > MusicBrainz aproximada > reseña), descarta por ventana, «no es nuevo» (MusicBrainz lo fecha antes de `desde`), EP/single, tipos secundarios excluidos, EP probable por pistas (≤ 6), idioma ≠ `eng` (si `idioma_desconocido: descartar`), y `_disco()` construye el registro (nombre a mostrar sin MAYÚSCULAS, sello, enlaces, Bandcamp si hay enlace: máx. 600 páginas, 4 s cada una).
+6. **Menciones** (titulares sin artista/título claros): para cada una busca un disco cuyo artista y título normalizados aparecen enteros en el titular. **O(M·N)** con M = 4.955 menciones y N = 17.908 discos y 2 `normalizar` por par: ver B.1.4.
+7. **Fusión** (`--incremental` o `--fusionar`): `_fusionar` conserva los discos anteriores aún en ventana y suma sus fuentes y reseñas; `fusionar_descartados` conserva los descartes de fuentes no releídas; `listas_anuales` se suman. Escribe `candidatos.json`, `descartados.json`, `estado_fuentes.json`.
+
+**B.1.4 Por qué «Menciones emparejadas» tarda ~15 min sin llamadas (medido).** Script de medición de una sola vez, no guardado en el repositorio (`cProfile` sobre `data/candidatos.json` + menciones de `data/cache/lecturas/*.json`): 60 menciones = 7,7 s sin `cProfile` (30,2 s con él); 400 menciones = 58,5 s ⇒ **4.955 menciones ≈ 10,6–12,1 min** (en el registro de #89, con 4.824 menciones y un corredor más lento: 15 min). El generador `(x for lista in indice.values() for x in lista)` recorre todos los discos; `indice` (por primera palabra del artista) se construye en la línea anterior y no se usa. Para cada par se llama a `normalizar` dos veces: 1.345.304 llamadas en 60 menciones, 28,7 s de los 30,2 s (95 %) dentro de `normalizar` (`limpiar`, `sin_acentos`, 6 `re.sub`). Solución medida: normalizar cada disco **una vez** y buscar por palabras del titular: **0,10 s** para todas las menciones (×6.000), mismas parejas en la muestra de 400 (236 de 400). Matiz: el código actual devuelve el *primer* disco que encaja; con el índice puede ser otro si hay dos discos que encajan (raro; conviene elegir el de nombre más largo). Con los datos de hoy la versión rápida empareja 2.129 de 4.955 (en #89: 1.561 de 4.824; las menciones y los candidatos no son los mismos; la versión antigua completa no se ejecutó entera, solo 400).
+
+**Concurrencia.** Tres capas: hilos de fuentes (6), hilos de MusicBrainz (4) y los hilos del radar de MusicBrainz (`hilos: 4` dentro del lector). El candado por servidor de `Navegador._esperar` serializa el **inicio** de las peticiones al mismo servidor (correcto y comprobado por `tests/test_http.py::test_ritmo_con_hilos_nunca_baja_del_intervalo`); los hilos solo ocultan latencia. Las fases no se solapan entre sí aunque usen servidores distintos. `Navegador.peticiones += 1` y `hosts_bloqueados` no están protegidos por candado (carreras pequeñas: contadores aproximados, sin riesgo para datos).
+
+**Caché, idempotencia y reanudación.** Cuatro niveles: HTTP por URL (20 h, solo respuestas 200, se descarta una página de verificación guardada), lecturas por fuente (30 h, con huella de la definición y de `VERSION_LECTURA`: cambiar un lector invalida solo si se sube el número), `musicbrainz.json` (encontrados sin caducidad; no encontrados 10 d; artistas sin caducidad) y `bandcamp.json`. Idempotente: relanzar con las mismas cachés da el mismo resultado; `--incremental` + `_fusionar` hace que releer no pierda discos. Reanudación: dentro de la fase solo valen las lecturas (se guardan al momento) y `musicbrainz.json` (cada 50 discos); **ni una ni otra suben a git hasta el final de la fase** (`git_guardar`) y la caché de Actions solo guarda `http` y `lecturas` (hallazgo 5 de B.0). El **estado por registro** no existe: no hay cola de reintentos por disco.
+
+**Escenarios** (✔ comprobado en código o prueba existente; ✘ hueco):
+- Nominal ✔ `tests/test_extremo_a_extremo.py::test_cadena_completa`; relanzar reutiliza lo leído ✔ `test_relanzar_reutiliza_lo_leido`.
+- Fuente caída / error de red: `ConnectionError` por página se anota y se sigue (texto) o cae a estado `error` (rss); ✔ reintento si antes tenía items. ✘ (G5) lo leído antes del fallo se pierde.
+- Captcha o bloqueo (`403/401/429`, cabecera `cf-mitigated`, títulos «Just a moment…», sgcaptcha): la web se marca en `hosts_bloqueados` y no se vuelve a pedir en la ejecución; queda en `estado_fuentes.json` y se arrastra a las lecturas parciales ✔ `tests/test_http.py` (4 pruebas). No hay aviso activo fuera de `validar` (sin medir si el aviso llega al usuario).
+- 429: espera `Retry-After` (≤ 120 s) y reintenta 2 veces; luego se trata como bloqueo ✔.
+- 503 de MusicBrainz: 5 reintentos con espera 3·n s ✔; después `_json` devuelve `None`, la búsqueda **no se guarda** (bien) y el disco queda sin identificar en esa ejecución.
+- Formato cambiado: la fuente sale `vacia` con diagnóstico (`vacía: HTTP 200, N bytes, N entradas, K sin patrón`) ✔ `tests/test_fuente_vacia_detalle.py`; `validar` lo señala. Sin medir cuántas fuentes tienen patrón roto sin dar 0 items (cambio parcial no se detecta).
+- Sin red: todas las fuentes `error`; con caché de 30 h vuelve lo guardado. El reintento solo salta si antes tenía items.
+- Esquina: fecha sin año (`parse_fecha` elige el año más cercano a hoy), fecha MusicBrainz parcial (`2026` → aproximada), disco homónimo con fecha antigua (regla de «debut homónimo»), artista en MAYÚSCULAS, colaboraciones («&», «feat.»: sin separar en la búsqueda de MusicBrainz, solo en Deezer).
+- Fecha futura: se acepta hasta `hasta` (6 meses) ✔.
+- Corte a mitad: ver G4 y reanudación.
+
+**Rendimiento medido** (registro de #89, 8-dic; los de #96 son del primer pase): leer fuentes **63 min** (15.044 peticiones; 78 % de las páginas son `radar_deezer`, G8); MusicBrainz 14 min con la caché casi llena y **250 min en #96** con 8.409 llamadas (oleada de «no encontrado» caducados); menciones 15 min. `musicbrainz.json`: cargar 0,36 s, guardar 0,17 s (24 MB) ⇒ el punto de control cada 50 discos cuesta ≈ 75 s en toda una carga de 21.839 discos: **no es un cuello de botella** y se puede adelantar a cada 25 sin coste apreciable. Total aportado por cada espera en #89: lectura 63 + MB 14 + menciones 15 = 92 min de los ~162 de la carga.
+
+**Tolerancia a fallos.** Buena a nivel de fuente (aislada, reintentada una vez, con diagnóstico), floja a nivel de fase (G4, G5, parada de 320 min sin punto de control en git) y de identidad (G6, G7). No hay alerta activa si una fuente que daba items pasa a 0 y el reintento también falla más allá del estado en `docs/validacion.md`.
+
+**Configuración y lo que está en el código.** Todo lo de ritmo, ventana, reglas y fuentes está en `data/config.yaml`/`fuentes.yaml` ✔. Escrito en el código y no debería: `NUMEROS` (palabras → números), el umbral 0,6/0,4 de `_elegir` y los bonus por tipo (0,02 / 0,01), `TOPE = 500` y `POR_PAGINA = 100` del radar (límites de MusicBrainz), `limit=8`/`limit=50` en las consultas, `limit=50` de Deezer (los discos de un artista con más de 50 álbumes se cortan), `CADUCIDAD_DIAS = 3` del orquestador, el nº de reintentos de red (2) y su espera (5·n s), `120` s máximo de `Retry-After`, la lista de servicios de `_servicio()` y el tamaño de `frase` (60/280). Sin medir cuántas decisiones cambian si se mueven.
+
+**Librerías y alternativas.**
+- **Menciones:** índice por palabras (medido: 0,1 s) o `pyahocorasick`/regex alternada; sin dependencia nueva alcanza el diccionario por palabra.
+- **Identificación en MusicBrainz:** (a) volcado JSON de `release-group` (el último de hoy es de 9-dic): emparejar en local los ~22.000 pares con `normalizar` y el mismo `_elegir`, y llamar a la API solo para los que no estén y para `completar` (el volcado de release-group no trae sellos ni idioma: eso sigue siendo `release?release-group=`). Ganancia estimada: las ~7.000 búsquedas de «no encontrado» caducadas y las ~8.000 nuevas por candidato dejan de usar la API (≈ 2–4 h → minutos), a cambio de bajar y descomprimir ~1 GB (tamaño no verificado hoy) en Actions; (b) servidor de búsqueda local `musicbrainz-docker`: exacto pero pesa decenas de GB: descartado; (c) `musicbrainzngs`: no ayuda al límite de 1/s. Sin medir la parte de los «no encontrados» que sí existen en MusicBrainz (hipótesis abierta en §8).
+- **HTTP:** `requests` síncrono + candado por servidor; `httpx`/`aiohttp` con asyncio y cubo de fichas por servidor permitirían solapar servidores distintos (ahora, `radar_deezer` espera aunque MusicBrainz esté libre) sin cambiar los intervalos; ganancia posible: el camino crítico pasa de la suma al mayor (63 → ~43 min si Deezer se pasa a 4 hilos reales; **sin medir** el aumento real). Peticiones condicionales (`ETag`/`If-Modified-Since`): en RSS de WordPress reducirían bytes, no peticiones: sin medir.
+- **Lectores:** `feedparser` para RSS (hoy `BeautifulSoup(…, "xml")`); no cambia peticiones. `selectolax`/`lxml` en vez de `html_a_texto` + regex: solo velocidad de cálculo (sin medir; el cálculo de lectura es pequeño frente a la espera).
+- **Dedupe de nombres:** `rapidfuzz` en lugar de `difflib.SequenceMatcher` en `similitud` (10–100× más rápido, sin medir aquí): hoy `similitud` aparece solo ~8 veces por búsqueda; no es cuello de botella.
+
+**Estado del arte.** MusicBrainz Picard, beets y Lidarr usan el servicio web con 1 petición/s y caché local; Lidarr/Headphones usan además una réplica propia (`LidarrAPI.Metadata`) para no depender del límite. Para «novedades por fecha» la técnica del radar (`firstreleasedate:[a TO b]`, troceando) es la misma que usa la integración de Home Assistant citada en `radar.py`. El enfoque «volcado + actualización por API» (réplica ligera) es el habitual cuando hay decenas de miles de consultas.
+
+**Mejoras propuestas / Tareas propuestas (recoger).**
+| # | Qué | Por qué | Cómo se valida | Pasos | Dependencias |
+|---|---|---|---|---:|---|
+| R1 | Menciones con textos normalizados una vez e índice por palabra | 10–15 min de cálculo sin llamadas; medido 0,1 s | prueba nueva: mismas parejas que la función antigua en una muestra de 400; `recoger` completa baja ≥ 10 min | 1 | ninguna |
+| R2 | `_escribir` y `enriquecer` escriben con `guardar_json` (atómico) | G4: un SIGTERM puede dejar `candidatos.json` truncado | prueba que corta la escritura y comprueba que queda el fichero anterior (como `test_guardar_json_es_atomico`) | 1 | ninguna |
+| R3 | Reintentos de «no encontrado» escalonados: caducidad = `dias + hash(clave) % dias` y re-encolar solo los de fecha reciente | oleada de ~7.000 búsquedas en una semana (2–4 h) | simulación: reparto de caducidades a lo largo de 10 días ≤ 800/día; test sobre `buscar()` | 1 | ninguna |
+| R4 | Punto de control dentro de la fase: subir `musicbrainz.json` y `lecturas` con `git_guardar` o `cache/save` al parar (y aviso en rojo, no «success», si se paró dentro de una fase) | el hallazgo 6 del primer pase y B.0-5 | prueba de `pipeline` con un `SIGTERM` simulado: la siguiente ejecución continúa en la misma fase | 2 | tarea de la sección A (estado de ejecución) |
+| R5 | Identificación local con el volcado de `release-group` y la API solo para lo que falte | 2–4 h → minutos por oleada | medir en Actions: nº de pares resueltos en local frente a API y exactitud contra los 15.231 ya encontrados | 4 | R3 (medir antes); espacio y tiempo de descarga |
+| R6 | `radar_deezer` con hilos propios (4) y/o aumentar el ritmo hasta el límite de Deezer, tras verificar la cuota | G8: camino crítico de 43–63 min | medir tiempo de la fuente antes/después en el registro de la Action; sin 429 | 2 | verificar cuota de Deezer en `developers.deezer.com` |
+| R7 | Conservar lo leído cuando una fuente se bloquea a mitad (estado `parcial`) | G5 | prueba con servidor simulado que da 403 en la página 3 | 1 | ninguna |
+| R8 | `User-Agent` con la URL pública del proyecto y la palabra «bot» (si el usuario lo acepta) | G6: política de MusicBrainz, ListenBrainz y Wikimedia | prueba de configuración: UA contiene una URL; `validar` lo comprueba | 1 | **OK del usuario** |
+| R9 | `robots.txt`: guardar en disco con caducidad de 24 h y tratar 5xx/401/403 como «no leer» | G7 | prueba con `robots.txt` simulado 503 y 403 | 1 | ninguna |
+| R10 | Contadores honestos: `llamadas_reales` frente a `desde_cache` por servidor, en `estado_fuentes.json` | B.0-2: hoy no se distingue | `validar` lee el contador; prueba con caché simulada | 1 | ninguna |
+| R11 | Quitar la doble caché de MusicBrainz: no guardar en `cache/http` las URLs de `musicbrainz.org/ws/2/` | G9: menos ficheros en git | prueba: tras `buscar()` no hay fichero HTTP nuevo | 1 | R5 opcional |
+| R12 | Mover a `config.yaml` lo que está en el código (pesos de `_elegir`, límites de página, reintentos de red) | regla «todo configurable» | prueba que lee los valores de config | 1 | ninguna |
+
+---
+
+### B.2 Fase `enriquecer` (`scraper.enriquecer`, 471 líneas + `resenas.py`)
+
+**Negocio.** Completa cada candidato con lo que hace falta para mostrarlo y clasificarlo: **enlace, tipo, portada, pistas y reproductor de 30 s** (Deezer, a todos), **reseñas completas de agregadores** (AnyDecentMusic), **sello y fecha exacta** (ficha de Deezer), **comprobación de que el enlace de Tidal sigue vivo**, y, **solo a los que siguen sin subgénero útil**, **etiquetas extra** (Wikidata, Discogs, Last.fm, TheAudioDB, géneros de Deezer, iTunes apagado) para que `clasificar` pueda darles subgénero. Decisión de producto: el 37 % de los discos tenía enlace directo de Tidal, la portada es obligatoria en la ficha, y «sin subgénero» no se muestra en las listas por género.
+
+**Entradas.** `data/candidatos.json` (52 MB), `data/cache/musicbrainz.json` (artistas y enlaces), `data/cache/etiquetas_extra.json` (16 MB: `dz:` 18.016, `dzc:` 13.556, `dza:` 7.209, `tadb:` 3.501, `dga:` 1.402, `dg:` 1.191, `it:` 952, `tidal:` 825, `wd:` 777, `wdl:` 245; medido), `data/taxonomia.yaml`, `data/mapeo_etiquetas.csv`, `data/fuentes.yaml` (roles), `config.enriquecimiento` y los secretos opcionales `DISCOGS_TOKEN` y `LASTFM_KEY`.
+**Salidas.** `candidatos.json` reescrito con `deezer{}`, `canciones[]`, `enlaces.{deezer,tidal,apple}`, `portada` (+ `portada_origen`), `pistas`, `sello` (+ `sello_origen`), `fecha`/`fecha_exacta`/`fecha_origen`, `resenas` fusionadas, `etiquetas_extra[{etiqueta, origen}]`; `estado_fuentes.json → etiquetas_extra{discos_sin_subgenero, con_subgenero_tras_extra, consultas, bloqueos, lastfm_sin_clave}`; la caché `etiquetas_extra.json`.
+
+**Servicios y límites.**
+| Servicio | Llamadas por disco | Límite documentado | Configurado | Observaciones |
+|---|---|---|---|---|
+| Deezer | `search/album` (1–3), `album/{id}/tracks`, `album/{id}` | cuota no publicada en su página de guías (no verificado hoy); 4/s configurado | 0,25 s | encontrado = para siempre; no encontrado = 7 d o al llegar la fecha de salida |
+| TheAudioDB | `search.php?s=` por artista | **verificado hoy:** gratis 30/min (429 si se pasa, espera 1 min), premium 8 USD/mes; la página **no dice** si la clave de prueba `123` vale para una web pública | 2,2 s (27/min), tope 1.200/carga | el tope se alcanzó en #89 (1.205): quedan artistas sin consultar |
+| Discogs | `releases/{id}` o `masters/{id}` o `artists/{id}/releases` | 25/min sin token, 60/min con token, User-Agent obligatorio (resultado de búsqueda; su página oficial devolvió 403 hoy: no verificado en origen) | 2,5 s | `401` medido el 8-dic sin token |
+| Wikidata | `Special:EntityData/Q.json` + 1 llamada `wbgetentities` por etiqueta de género (hasta 12) | etiqueta de MediaWiki: en serie, sin límite duro, `maxlag`, backoff exponencial, User-Agent con contacto (**verificado hoy**) | 2,0 s (429 a 1/s medido el 27-nov) | 13 llamadas por artista cuando podrían ser 2 |
+| Tidal | `GET /album/{id}` (200/404) | sin API; página pública | 1,0 s, tope 1.500/carga, vivo 60 d, muerto 14 d | solo existencia |
+| iTunes | `search?entity=album` | ~20/min; 403 dos veces el 28-nov | **apagado** | regla del usuario: no insistir |
+| Last.fm | `album.gettoptags` y `artist.gettoptags` | 5 llamadas/s por clave según su política (no verificado hoy) | 1,0 s | sin clave: se omite (`lastfm_sin_clave: true`) |
+| AnyDecentMusic | página `review/<id>` por disco con enlace | `robots.txt` por dominio (según `http.py`) | 2,0 s | lectura HTML con selectores de config |
+| Páginas de reseñas | `portada_de_resena`: la portada `og:image` de la reseña | `robots.txt` de cada medio | 2,0 s | solo si el archivo lleva el título o «cover» |
+
+**Algoritmo** (`procesar(d)` por disco, `ThreadPoolExecutor(hilos_enriquecer=6)`):
+1. Agregadores: busca una URL de la reseña o fuente que cumpla `resenas_agregadores[].url` y fusiona sus reseñas (`fusionar_resenas`).
+2. Deezer (a todos): `ex.deezer(artista, título, fecha)`: clave `dz:<artista>|<título>`; si hay entrada válida, cero llamadas; si no, búsqueda exacta y libre (`similitud ≥ 0,86` en título y artista), luego colaboraciones y «(Deluxe Edition)» (`artista_principal`, `titulo_base`); guarda `portada`, `pistas` y las canciones (`dzc:`: título, duración, id, rango) y `completar_con_deezer` (sello y fecha cercana ≤ 60 d de la de la reseña).
+3. `clasificar_disco` con lo que hay; si ya tiene subgénero útil (no frontera) y `todos` no está activo, termina (17.908 − 6.403 sin subgénero = 11.505 ya clasifican y no piden etiquetas extra; derivado de `estado_fuentes.json`).
+4. Solo para los sin subgénero: Wikidata del artista (enlace de MusicBrainz), Discogs (enlace del disco o del artista), Last.fm, portada de la reseña si falta portada, iTunes (apagado), Tidal vivo, TheAudioDB, géneros del álbum en Deezer. El resultado va en `etiquetas_extra` y se vuelve a clasificar para contar los «resueltos».
+5. Cada 100 discos: `ex.guardar()` y una línea de progreso; al final se escribe `candidatos.json` y `estado_fuentes.json`.
+
+**Complejidad.** O(N) discos × (llamadas por servicio con caché); la CPU de esta fase es pequeña (cargar 52 MB de JSON + dos `clasificar_disco` por disco, sin medir por separado); el tiempo es de espera. Cota inferior de espera por servicio = nº de consultas nuevas × intervalo: TheAudioDB 1.200 × 2,2 s = **44 min**; Wikidata 13 llamadas por artista × 2 s = 26 s por artista nuevo; Discogs 133 × 2,5 s = 5,5 min; Deezer 745 × 0,25 s = 3 min; Tidal 84 × 1 s. En #89 la fase tardó **45 min**: TheAudioDB explica 44 (medido: suma de consultas del registro y de `estado_fuentes.json`).
+
+**Medidas del estado actual** (`estado_fuentes.json` de `datos`, 8-dic): 6.403 discos sin subgénero útil; **963 resueltos** con etiquetas extra (15 %; antes 279); consultas {deezer 745, discogs 133, theaudiodb 1.205, tidal 84, wikidata 4}; sin bloqueos; `lastfm_sin_clave: true`. TheAudioDB: de 3.501 artistas guardados, **994 tienen género o estilo (28 %)** y 2.507 devuelven vacío (72 %). Deezer: 18.016 búsquedas guardadas, 13.789 encontradas (77 %) y 4.227 no encontradas (23 %). Wikidata: 777 artistas y 245 etiquetas guardadas.
+
+**Concurrencia.** 6 hilos por disco; cada servicio con su candado, así que mientras un hilo espera a TheAudioDB otros avanzan con Deezer (el diseño es correcto). Límites del diseño: `Extras.consultas` (Counter) se actualiza sin candado y se usa para topes (1.200/1.500): pueden pasarse en algunas unidades; `self.cache` se modifica desde 6 hilos (seguro bajo el GIL; `guardar()` reintenta si cambia de tamaño durante `dict(self.cache)`). El orden de discos es el del fichero: los topes por carga (TheAudioDB, Tidal) los consumen siempre los **primeros** discos de la lista (los más recientes), no un reparto.
+
+**Caché, idempotencia, reanudación.** Cada servicio con su clave en `etiquetas_extra.json`; `recoger` rehace `candidatos.json` sin estos campos y `enriquecer` los reconstruye desde la caché (idempotente, barato). Si se corta, la caché se guarda cada 100 discos en disco, pero **no sube a git hasta acabar la fase**. Los «no» se guardan sin caducidad en TheAudioDB, Wikidata y Discogs (`[]`), con 7 días en Deezer, y con 14/60 días en Tidal. Un fallo de red devuelve `None` y no guarda (bien); un 404 de Discogs (`d is None`) tampoco, así que se vuelve a pedir en cada ejecución.
+
+**Escenarios.** Nominal ✔ (`test_cadena_completa`, `tests/test_deezer_generos.py`, `tests/test_discogs_nota_usuarios.py`, `tests/test_origen_wikidata.py`, `tests/test_resenas.py`). Bloqueo de un servicio: `bloqueos[servicio]` y no se vuelve a pedir en la ejecución ✔; sin prueba específica de enriquecer. Servicio caído: `_json` devuelve `None`, el disco queda sin ese dato y se reintenta mañana (salvo Deezer: `return {}` sin guardar, correcto). Sin clave de Last.fm / Discogs: se omite ✔. Tope de TheAudioDB: `return []` **sin guardar** ✔ (continúa en la siguiente carga). Sin red: nada nuevo, todo de caché. Formato cambiado en Deezer o TheAudioDB: sin prueba (devuelve `{}`/`[]` sin aviso; no hay contador de «respuestas sin el campo esperado»). Esquina: título con «(Deluxe Edition)», «&» y «feat.» ✔ (`titulo_base`, `artista_principal`); «Various Artists» no se trata; discos con más de 100 canciones se cortan (`limit=100`).
+
+**Rendimiento y tolerancia.** 45 min en #89 (ver arriba): dominado por el tope de TheAudioDB. Tolerancia: buena frente a servicios caídos (no se guarda lo que falla), mala frente a corte (G4: `candidatos.json` no atómico) y sin alertas si un servicio empieza a responder vacío.
+
+**Configuración y lo que está en el código.** En config: activación, topes (`theaudiodb.max_por_carga`, `tidal.max_por_carga`), reintento de Deezer, tokens. En el código: umbral 0,86 de similitud en cuatro sitios, `limit=10/100`, clave pública `123` de TheAudioDB dentro de la URL, `12` géneros de Wikidata, `count >= 10` de Last.fm, 60/14 días de Tidal, `RX_COLAB` y `RX_EDICION`.
+
+**Alternativas.**
+- **TheAudioDB:** pedir solo a quien aún no tiene etiquetas y priorizar por antigüedad/popularidad en vez de por el orden del fichero; el 72 % de respuestas vacías sugiere una prueba previa barata (MusicBrainz ya trae géneros del artista para 11.503 artistas: cruzar antes de llamar). La clave `123` es de prueba: su uso en producción no está confirmado (**no verificado**); la alternativa gratuita es **no depender** de ella (ListenBrainz `popularity`/tags, MusicBrainz tags del release-group en el volcado).
+- **Wikidata:** `wbgetentities&ids=Q1|Q2|…&props=labels|claims` (hasta 50 por llamada, según la documentación de la API) cambia 13 llamadas por 1–2; o consulta SPARQL en lote (un `VALUES` con todos los artistas pendientes). Ganancia estimada ×6–×13 por artista; sin medir (solo 4 consultas en #89, porque casi todos están en caché).
+- **Deezer:** nada que ganar en velocidad; sí en cobertura: 23 % de «no encontrado» (hipótesis: discos que Deezer no tiene o con título distinto).
+- **Last.fm / Discogs:** necesitan clave; el usuario no quiere gasto, las claves son gratuitas pero personales: no pedir en el chat (regla de secretos).
+- **Asincronía:** `asyncio` + cubo de fichas por servidor (p. ej. `aiolimiter`) saca la espera del hilo; con 6 hilos la fase ya está limitada por el intervalo del servidor más lento, así que la ganancia sería sobre todo en simplificar, no en tiempo.
+
+**Estado del arte.** Los clientes de etiquetas (beets `lastgenre`, Lidarr) toman el género de Last.fm/MusicBrainz y lo mapean con un árbol cerrado de géneros: es lo que hace aquí `clasificar`. ListenBrainz ofrece etiquetas y popularidad por lotes (ya usado en `artistas`).
+
+**Tareas propuestas (enriquecer).**
+| # | Qué | Por qué | Cómo se valida | Pasos | Dependencias |
+|---|---|---|---|---:|---|
+| E1 | Contadores `llamadas_reales`/`cache` por servicio | B.0-2 | `validar` lee `estado_fuentes.json` y exige ambos | 1 | R10 |
+| E2 | TheAudioDB solo a los que MusicBrainz/Deezer no resolvieron y reparto equitativo del tope (orden por fecha de última consulta) | 44 min y tope agotado; 72 % vacíos | `con_subgenero_tras_extra` no baja y los minutos de TheAudioDB bajan a la mitad; prueba de reparto | 2 | ninguna |
+| E3 | Wikidata por lotes (`wbgetentities` con hasta 50 ids) | 13 llamadas por artista | prueba con respuesta simulada de lote; mismas etiquetas que antes | 1 | ninguna |
+| E4 | Prueba con TheAudioDB confirmando si la clave `123` puede usarse para una web pública (leer sus términos con calma) o dejarla fuera | G6 / términos | decisión anotada en `docs/arquitectura.md` | 1 | **OK del usuario** si se sustituye |
+| E5 | `enriquecer` atómico y con punto de control en git cada N discos | G4, parada de 320 min | R2 + R4 | 1 | R2, R4 |
+| E6 | Aviso si un servicio devuelve vacío en > X % de una carga (formato cambiado) | no hay detección | prueba con respuesta simulada vacía | 1 | E1 |
+| E7 | 404 de Discogs también se guarda (`[]` con caducidad) | se repite cada día | prueba | 1 | ninguna |
+
+---
+
+### B.3 Fase `criticas` (`scraper.criticas_wikipedia`, 348 líneas)
+
+**Negocio.** Da una reseña profesional a discos famosos que ninguna de las revistas leídas reseñó (caso Ella Langley – *Dandelion*): la tabla «Album ratings» del artículo de Wikipedia con medio, nota y cita. Decisión de producto: «ningún disco conocido sin crítica» y, a la vez, **referencia independiente** para medir pérdidas (`data/referencia_wikipedia.json`, comprobación `famosos_presentes`).
+
+**Entradas.** `data/candidatos.json`, las listas «List of AAAA albums» (por año: `List_of_{anio}_albums` y sus dos mitades) y el texto de cada artículo (`https://en.wikipedia.org/wiki/<Título>?action=raw`), `data/cache/lecturas/wikipedia.json` (para la referencia), `data/cache/criticas_wikipedia.json`, `config.criticas_wikipedia`.
+**Salidas.** `candidatos.json` con `wikipedia` (título del artículo), `notas_agregadas{MC, ADM, AOTY}` y reseñas con `fuente: wikipedia:<medio>` (medio, nota, url, frase solo si el titular dice algo más que artista y título, fecha, autor); `data/cache/criticas_wikipedia.json` (1.467 artículos, 1,3 MB); `data/referencia_wikipedia.json`.
+
+**Servicios y límites.** Solo Wikipedia en inglés. `robots.txt` **verificado hoy:** `Disallow: /w/` y `/wiki/Special:`; la ruta `/wiki/Título?action=raw` no está prohibida; sin `crawl-delay`. La guía de MediaWiki (hoy): sin límite duro de lectura, pero en serie, con `maxlag`, backoff exponencial y User-Agent con contacto (G6). Configurado: 2,0 s por servidor (la regla por defecto), 1.500 artículos como máximo por carga, 3 redirecciones. No se usa la API (`/w/api.php`, bajo `/w/`), ni los volcados (decenas de GB).
+
+**Algoritmo.**
+1. Para cada año presente en los discos (2025, 2026, 2027) y cada plantilla de lista: `leer()` (nav con caché de 20 h, redirecciones `#REDIRECT`, bloqueo → parar y avisar) y `articulos_de_lista` (filas de tabla con regex; O(texto)), que da `{clave(artista|título): artículo}`: ~9 lecturas, 1.467 artículos.
+2. `guardar_referencia`: escribe los discos con artículo y si son «nuestros» (alias de la taxonomía).
+3. Para cada candidato con artículo: `viejo = no en caché o (edad de la caché > 14 d y disco con < 240 d)`; si `viejo` y `leidos < 1500`: leer el artículo, `criticas()` (parser propio de plantillas y `<ref>`: `_balanceado`, `_partir`, `limpiar_wiki`, `nota()` para `{{Rating|4.5|5}}` y `{{Rating-10|8}}`), guardar. Cada 50 lecturas, se guarda la caché (atómico). Se fusionan las reseñas al disco (`fusionar_resenas`).
+4. Guarda caché y `candidatos.json` (atómico).
+Complejidad: O(candidatos + Σ tamaño de artículos leídos); el parser es lineal por plantilla (`_balanceado` recorre caracteres en Python). Sin medir el tiempo de CPU (el registro dice 41 s en total para 1.943 discos, casi todo caché).
+
+**Medido.** 1.467 artículos en caché, 1.003 con tabla de críticas (68 %); `candidatos.json`: 1.020 discos con `wikipedia`. Fechas de lectura: 872 el 7-dic, 525 el 4-dic, 59 y 7 (B.0-4: nueva oleada de ≈ 1.400 lecturas a 2 s ≈ 47 min). Acuerdo con Wikipedia 98,3 % (muestra de 537; medida del primer pase).
+
+**Concurrencia.** Ninguna: bucle secuencial a 2 s por lectura (si la caché se vacía: 1.467 × 2 s = 49 min). Wikipedia permite lectura en serie sin límite duro; con ≥ 2 hilos habría que respetar `maxlag` y 429.
+**Caché, idempotencia, reanudación.** Idempotente (misma caché → misma salida), se guarda cada 50 artículos y al final; no hay caducidad para artículos sin tabla (se refrescan con la misma regla de 14 días y 240 días). Un disco sin artículo enlazado en las listas **nunca** se busca (decisión de diseño: «sin búsquedas a ciegas»); sin medir cuántos discos conocidos tienen artículo pero no están en la lista por título distinto.
+
+**Escenarios.** Nominal ✔ (`test_fuentes_wikipedia.py`, `test_cadena_completa`); bloqueo ✔ `tests/test_criticas_bloqueo.py` (el bloqueo no rompe la fase y avisa); lista que no existe (404): se salta ✔; redirección ✔; artículo sin tabla: caché vacía; plantilla con formato nuevo (`{{Music ratings}}`) ✔ en config; plantilla mal formada o `{{` sin cerrar: `_balanceado` devuelve el final del texto (no falla, puede mezclar parámetros: sin prueba); sin red: usa la caché y deja pasar; nota con formato libre (`B+`, `7.5/10`) ✔ se deja tal cual (máx. 20 caracteres). Esquina: dos discos con el mismo artículo (reediciones) comparten reseñas; mayúsculas, «&»/«and»/«the» ✔ (`clave_nombre`).
+
+**Rendimiento y tolerancia.** Rápido en estado estable; riesgo único: la oleada de 14 días. Falla seguro (no rompe el pipeline); la información queda en la caché.
+
+**Configuración / código.** Config ✔ (`listas`, `articulo`, `plantillas`, `refrescar_dias`, `refrescar_si_menos_de_dias`, `max_articulos`). Código: `cite web|news|magazine|journal|AV media`, `mc|adm|aoty`, `rev\d+`, el máximo de 3 redirecciones y los 20 caracteres de la nota.
+
+**Alternativas.** (a) `mwparserfromhell` en lugar del parser propio (más robusto, dependencia nueva; sin medir); (b) la API `action=query&prop=revisions&titles=A|B|…&rvprop=content` o la REST de Wikipedia, que agrupan varios artículos por llamada (la documentación de MediaWiki da hasta 50 títulos por consulta; **sin verificar hoy**) y bajarían 1.400 lecturas a ~30; pero `/w/api.php` está bajo `Disallow: /w/` en `robots.txt`: la propia guía de MediaWiki indica la API para bots, y el proyecto ya tiene el mecanismo `apis_documentadas`, pero **es una decisión de política que corresponde al usuario**; (c) escalonar las caducidades (R3 análogo). (d) Wikidata como segunda fuente de notas (no tiene notas de crítica). **Estado del arte:** el patrón «lista del año → artículo → plantilla» es el que usa DBpedia/Wikipedia infobox extraction; los agregadores (Metacritic, AnyDecentMusic) no tienen API pública.
+
+**Tareas propuestas (criticas).**
+| # | Qué | Por qué | Cómo se valida | Pasos | Dependencias |
+|---|---|---|---|---:|---|
+| C1 | Caducidad de la caché con reparto: `refrescar_dias + hash(artículo) % 7` | oleada de ~1.400 lecturas cada 14 días | simulación: ≤ 250 lecturas/día; prueba | 1 | ninguna |
+| C2 | Prueba de plantilla mal formada (`{{Album ratings` sin cerrar, `<ref>` sin cierre) | `_balanceado` devuelve el final del texto sin avisar | prueba que comprueba que no mezcla discos y que no cuelga | 1 | ninguna |
+| C3 | Decidir y, si se acepta, usar `action=query` por lotes (declarándolo en `apis_documentadas`) | 1.400 lecturas → ~30 y menos riesgo de bloqueo | medir tiempos de la fase antes/después; mismas críticas en una muestra de 200 artículos | 3 | **OK del usuario** (robots) y R8 |
+| C4 | Medir los discos conocidos con artículo que no entran por la lista (título distinto) | cobertura sin medir | cifra en `docs/validacion.md` | 2 | ninguna |
+
+---
+
+### B.4 Fase `busqueda_inversa` (`scraper.busqueda_inversa`, 124 líneas; N0.30, 11-dic)
+
+**Negocio.** Cubre los discos que **ninguna revista nombró en su feed** pero que sí reseñó: se pregunta al buscador público de WordPress de cada revista de su familia (`/wp-json/wp/v2/posts?search=`). Hoy 11.602 de los 17.908 candidatos no tienen reseña (65 %; medido).
+
+**Entradas.** `candidatos.json`, `data/fuentes.yaml` (las 17 fuentes de `busqueda_inversa.fuentes`), `data/cache/busqueda_inversa.json` (no existe en `datos` del 8-dic: la fase es posterior; sin medir ninguna ejecución real), `config.busqueda_inversa`.
+**Salidas.** Reseñas con `via: busqueda_inversa`, sin nota; la caché `{disco|fuente: {fecha, url, fecha_resena | error}}`.
+
+**Servicios y límites.** Las propias revistas (WordPress REST de lectura, `GET`), cada una con su `robots.txt` (el código lo consulta: la fase marca la fuente como «prohibida» y no vuelve a preguntar en esa ejecución) y su intervalo por servidor (2 s por defecto). No hay documentación común: depende de cada web; la regla de captcha/bloqueo se cumple vía `Navegador` (`Bloqueado` ⇒ no se pregunta más a esa web).
+
+**Algoritmo.** (1) `elegir_discos`: sin reseña, de las familias de las fuentes, fecha entre −150 y 0 días, ordenados por nº de fuentes y fecha, primeros 250. (2) Para cada disco y cada fuente de **su** familia: si la caché tiene URL → se repone; si se preguntó hace < 30 d → se salta; si no, `buscar` (1 petición, `per_page=5`) y `coincide`: el titular normalizado contiene artista y título enteros como palabras. (3) Guarda la caché y los candidatos (atómico) al final. Complejidad O(discos × fuentes de su familia) peticiones; hasta 1.500 por ejecución.
+
+**Medido.** Elegibles hoy: **1.441**; con el tope entran 250 (544 consultas; ≈ 18 min a 2 s si fueran todas a una web, repartidas son menos); para los 1.441 harían falta 2.893 consultas (≈ 1,6 h de espera mínima sumando todas las webs a 2 s). Fuentes de la familia `todas`: 5 de 17 (G1). La fase **no tiene concurrencia**: el bucle es secuencial aunque las webs sean distintas (sin medir el efecto: ≤ 2 s × consultas).
+
+**Caché, idempotencia, reanudación.** Idempotente; la caché se guarda **solo al final** (sin punto de control): una parada pierde lo preguntado. Reponer la reseña hallada en cada ejecución es necesario porque `recoger` reconstruye `resenas`; pero el tope de consultas impide reponer lo ya hallado (G2).
+
+**Escenarios.** Nominal ✔ `tests/test_busqueda_inversa.py` (3 pruebas: coincidencia, elección, `_poner`). Web que no es WordPress / bloquea `wp-json` (404, HTML): `ValueError` → error guardado 30 días (G3). Robots prohíbe: `Prohibido` ⇒ fuente fuera por la ejecución ✔. Captcha/bloqueo: `Bloqueado` ⇒ fuente fuera ✔ (regla cumplida). Titular que cita el disco de otro artista o una crítica doble («X and Y»): `coincide` exige artista y título completos; títulos de una palabra («Home») dan falsos positivos posibles (sin medir; no hay umbral mínimo de longitud). Disco con título entre comillas o con «(Deluxe)»: `normalizar` quita calificadores del título, no del titular. Fecha de reseña anterior a la salida del disco: no se comprueba. Sin red: todo `error` ⇒ **30 días de caché de error para todo** (G3).
+
+**Rendimiento y tolerancia.** Sin medir (no hay ejecución real en `datos`). Falla seguro (reseñas añadidas, nada se pierde), pero hoy está **cojo por G1 y G2**: cinco revistas sin consultar y la ventana atascada en los mismos 250.
+
+**Configuración / código.** Config ✔ (`fuentes`, `dias_atras`, `max_discos`, `max_consultas`, `reintento_dias`, `cache`). Código: `per_page=5`, el campo `familia` como único vínculo (G1), `[:10]` para fechas, la ruta `/wp-json/wp/v2/posts`, y que `main` abra `data/fuentes.yaml` con ruta relativa fija (no usa `ruta()`).
+
+**Alternativas.** (a) RSS de búsqueda `?s=…&feed=rss2` (disponible en WordPress y más estable que la REST cuando la desactivan; sin medir cobertura); (b) preguntar primero al buscador de Bing/Google: **no** (términos, coste); (c) Common Crawl/GDELT: volcados abiertos, demasiado pesados para esta necesidad; (d) Metacritic/AnyDecentMusic como agregadores ya cubren los discos famosos. **Estado del arte:** la «búsqueda inversa» es el patrón de los metabuscadores de reseñas (AnyDecentMusic) pero sin coste: coincidencia de titulares.
+
+**Tareas propuestas (busqueda_inversa).**
+| # | Qué | Por qué | Cómo se valida | Pasos | Dependencias |
+|---|---|---|---|---:|---|
+| I1 | Fuentes con `familia: todas` valen para cualquier disco | G1: cinco revistas muertas; blues sin cobertura | prueba: un disco `blues` consulta `bluesblast`; consultas esperadas en `elegir_discos` | 1 | ninguna |
+| I2 | Excluir de la elección lo ya preguntado en los últimos `reintento_dias` y reponer lo hallado **antes** del tope | G2: estancamiento y reseñas repuestas perdidas | prueba con caché simulada: la 2.ª ejecución elige discos distintos; reponer no cuenta como consulta | 1 | I1 |
+| I3 | Distinguir error (red, HTTP 5xx) de «no hay»: error ⇒ reintento a 1 día; 404 de `wp-json` ⇒ marcar la web como «sin buscador» 90 días | G3 | prueba con respuestas simuladas | 1 | ninguna |
+| I4 | Punto de control: guardar la caché cada 100 consultas y hilos por servidor distinto | sin reanudación y secuencial | prueba de corte; tiempo medido en una ejecución real | 2 | ninguna |
+| I5 | Mínimo de longitud o de palabras del título en `coincide` y comprobación de fecha de la reseña (± 120 d del disco) | falsos positivos con títulos de una palabra | muestra revisada de 50 aciertos guardada como dato (`revision_*.csv`) | 2 | I2 |
+| I6 | Medir una ejecución real (tiempo, consultas, aciertos por revista) y apuntarlo en `estado_fuentes.json` | no hay datos | `validar` lee el resumen | 1 | R10 |
+
+---
+
+### B.5 Resumen de tareas propuestas de la línea D
+
+R1–R12, E1–E7, C1–C4 e I1–I6 = **29 tareas** (se detallan arriba; ninguna escrita en `data/tareas.yaml`, que no se toca desde esta línea). Orden recomendado por valor y coste: I1, I2, R1, R2 (un paso cada una, arreglan fallos reales), R3 y C1 (evitan las dos oleadas de diciembre: **antes del 14-dic**), R10/E1 (contadores honestos, base para medir el resto), R4, R6 y R5 (rendimiento), y las que necesitan decisión del usuario (R8, E4, C3).
+
+**Lo que quedó sin medir y por qué:** tiempo real de `busqueda_inversa` (no hay ejecución en `datos`); llamadas reales frente a caché por servidor (no se registran); nº de ficheros de `data/cache/http` (excluido de la superposición por tamaño; cifra del primer pase); aciertos reales de MusicBrainz sobre el volcado (no descargado); cuota de Deezer y límites de Last.fm (la documentación no los publica o no abrió hoy); límites de MusicBrainz y Discogs en origen (503/403 hoy; se cita lo conocido y una búsqueda secundaria); tamaños de los volcados (el índice de hoy no los lista).
 
 <!-- fin N9.81-B -->
 
 ## N9.81-C. Fases clasificar, mapear, clasificar_2 y artistas
 
-(pendiente)
+Medido el 12-dic-2026 (línea E) con los datos reales de la rama `datos` (commit `a3a009948`, carga incremental del 11-dic) y leyendo `scraper/clasificar.py`, `mapear.py`, `etiquetas_llm.py`, `artistas.py`, `pipeline.py`, `http.py`. No existe `scraper/taxonomia.py`: la clase `Taxonomia` vive en `clasificar.py`. Sin tocar código ni lanzar nada: lo «medido» son cálculos locales sobre los ficheros, sin red.
+
+**Correcciones al primer pase (arriba en este documento):**
+1. «Etiquetas pendientes 2.630 / ~1.824 discos sin subgénero por falta de token» **ya no vale**: `data/mapeo_etiquetas.csv` tiene **12.978 etiquetas y 0 pendientes** (medido: 12.158 «ninguno», 820 con subgénero). Las 3.021 respuestas de Claude (origen `llm`) están dentro; el paso de Claude del plan Pro ya no hace falta mientras no entren etiquetas nuevas.
+2. Los tiempos de `mapear` se contradicen (4,6 min en §5 bis, 19 min en la tabla de auditoría): son cargas distintas (sin medir cuál es la normal; hoy, con 0 pendientes, sería segundos).
+3. Las cifras «regla de palabras 88 % de acierto / 56 % de respuestas» **no se reproducen hoy** (medido: 71,7 % de acierto y 11,6 % de respuesta sobre las 3.021 respuestas `llm`). Causa: sesgo de selección. La regla ya se aplicó antes a las etiquetas fáciles (151 con origen `palabras`) y las que quedan con origen `llm` son justo las que la regla no sabía. Hace falta un conjunto de referencia fijo de etiquetas, no «lo que contestó Claude» (ver T-C3).
+4. La carga de datos publicada está **desfasada respecto al código**: reclasificar los 13.013 discos de `discos.json` con el código y el mapeo actuales (en memoria, 1,6 s) cambia el subgénero de **227 (1,7 %)**, por ejemplo Sugababes, Slayyyter, Ariana Grande (antes `synth-pop`/`soul-blues`, ahora sin subgénero por la regla de géneros ajenos N0.26) y cambios de orden. `clasificar` recalcula todo desde `candidatos.json` en cada ejecución, así que se corrige solo en la siguiente carga; pero no hay marca de versión de reglas en cada disco para saber cuáles están al día.
+
+### Fase `clasificar` (y `clasificar_2`, que es el mismo módulo)
+
+**Negocio.** Convierte las etiquetas sueltas de cada disco (de la prensa, de MusicBrainz/Bandcamp, de Deezer, Discogs, TheAudioDB, Wikidata, descripciones) en 0–4 subgéneros de la taxonomía cerrada (54 subgéneros, 9 familias, 329 alias, 52 palabras ignoradas) y en familias; además decide qué discos **entran** en la web y cuáles se apartan con motivo. Es la fase que define el producto: sin subgénero y sin familia, el disco no se publica.
+
+**Entradas y salidas.**
+- Entradas: `data/candidatos.json` (campos usados: `artista`, `titulo`, `fecha`, `sello`, `etiquetas_originales`, `etiquetas_musicbrainz_bandcamp`, `etiquetas_extra[{etiqueta,origen}]`, `descripciones`, `fuentes[].id`, `resenas`, `deezer.tipo`, `tipo_verificado`, `requiere_subgenero`); `data/taxonomia.yaml`; `data/mapeo_etiquetas.csv`; `data/fuentes.yaml` (familia de cada fuente, `mixta`, `familia_sin_subgenero`); `data/config.yaml → consolidacion, reglas`; `data/estado_fuentes.json → ventana`; `data/revision_descartes.csv`; `data/descartados.json` (conserva los motivos que no empiezan por «clasificación:»).
+- Salidas: `data/discos.json` (añade `subgeneros`, `familias`, `subgeneros_frontera`), `data/descartados.json` (cada descarte con `motivo`), `data/mapeo_etiquetas.csv` (etiquetas desconocidas como `pendiente`, y `veces`).
+
+**Servicios externos.** Ninguno: es cálculo local (sin red, sin límites). Es la única de las cuatro fases sin dependencias externas.
+
+**Algoritmo (leído en `clasificar.py`).**
+1. `unir_duplicados` y `ampliaciones` (`consolidar.py`) unen repetidos y apartan «deluxe», recopilatorios, bandas sonoras, etc. (210 + 85 + 113 … descartes; en total 10.242 descartados en la rama de datos, 3.532 por «fuente mixta y ningún subgénero»).
+2. Añade como «ignoradas» los nombres de artista y sello del conjunto (no dicen el género).
+3. Por disco, en orden: revisado a mano → fuera de ventana → «no es un disco» (regex) → artista genérico (regex) → `clasificar_disco`.
+4. `clasificar_disco`: junta `(etiqueta, origen)` (máx. 8 de MusicBrainz; las 3 primeras con más peso); si la etiqueta entera ya es conocida no se trocea, si no se trocea por `, ; / and & +`. Cada trozo suma puntos (`pesos_origen`: fuente 3, discogs 3, bandcamp/deezer/wikidata/lastfm/descripcion/musicbrainz_top 2, musicbrainz/theaudiodb/itunes/categoria 1) a cada subgénero que sea su alias o su mapeo; las genéricas («country», «blues», «rock») solo marcan familia. Los alias de 2+ palabras se buscan también dentro de las descripciones. Lo que no se reconoce (≤ 40 caracteres) se cuenta como desconocida.
+5. Regla de géneros ajenos (N0.26): si el peso de etiquetas ajenas (k-pop, trap, hip hop…) ≥ max(4, 1,5 × mejor subgénero propio) el disco queda sin subgénero.
+6. Se conservan los subgéneros con ≥ 50 % del apoyo del principal (`apoyo_minimo_relativo`), máximo 4; si todos son «frontera» se añade el mejor no frontera.
+7. Familias = las de los subgéneros claros; la de la fuente especializada solo si no hay subgénero claro (decisión 29-nov). Si la fuente es mixta (`requiere_subgenero`) exige subgénero, o «country/blues» explícito con peso, o la familia por defecto de la fuente si no hay ninguna etiqueta de género de servicios.
+8. Descarte por Deezer «EP/single» si menos de 2 medios lo reseñan como álbum.
+9. Escribe el mapeo (etiquetas nuevas «pendiente»), `discos.json` y `descartados.json`.
+
+Complejidad: O(D·E) con D discos y E etiquetas por disco (~15); búsquedas en diccionarios O(1); el regex de alias en texto es una alternancia grande por descripción. `unir_duplicados` es de otro autor (ver sección B). **Medido:** reclasificar 13.013 discos en memoria = 1,6 s. En Action, 9–17 s por fase (medido en §5 bis, 17 s / 16 s).
+
+**Concurrencia.** Ninguna (un hilo; no hace falta: 1,6 s de cálculo puro).
+
+**Caché, idempotencia y reanudación.** Es **idempotente y sin estado propio**: se recalcula todo desde `candidatos.json` en cada ejecución, y el resultado solo depende de entradas + taxonomía + mapeo. Medido: dos pasadas dan lo mismo salvo cambios de código (ver corrección 4). Reanudación: el orquestador la marca `hecha` al terminar; si se corta, se repite entera (segundos). `descartados.json` se reescribe quitando los «clasificación:» anteriores, así que no se acumulan. Riesgo: el CSV del mapeo y `discos.json` se escriben en pasos distintos (el CSV con renombrado atómico); un corte entre ambos deja mapeo nuevo y discos viejos, que la siguiente ejecución corrige.
+
+**Escenarios (comprobados en código o pruebas: `tests/test_clasificar.py` 16 pruebas, `test_clasificacion_casos.py` (29 casos borde), `test_deezer_generos.py`, `test_consolidar.py` 14).**
+- Nominal: etiquetas con alias → subgéneros ordenados por puntos. Medido: 89,3 % de discos con subgénero (11.622 de 13.013); 6.062 con 1, 3.498 con 2, 1.292 con 3, 770 con 4 (techo alcanzado en 5,9 %: puede estar recortando, sin medir).
+- Borde: etiqueta compuesta («Folk, World, & Country» entera conocida: no se trocea); empate de puntos: orden por id (determinista); fecha en el límite de la ventana.
+- Esquina: etiqueta ambigua (alias que apunta a dos subgéneros): suma a ambos; la regla de palabras de `mapear` sí rechaza la ambigüedad, pero aquí no hay desempate por contexto. Disco sin ninguna etiqueta: 117 de los 1.391 sin subgénero; con familia por defecto de la fuente si es especializada.
+- Error: mapeo con id inexistente → se ignora en silencio (`if s in tax.sub`); la comprobación `mapeo_sin_pendientes` lo detecta (0 hoy). Taxonomía mal formada: excepción y fase `fallida`. Fichero `candidatos.json` ausente: excepción, fase fallida.
+- Taxonomía cerrada: nunca se crea un subgénero; los 54 están en uso. `taxonomia_valida` lo comprueba cada semana.
+- LLM sin clave / sin red: no aplica a esta fase.
+
+**Calidad medida.**
+- Muestra revisada a mano (`data/revision_clasificacion.csv`): 162 filas, de las que **147 tienen respuesta esperada**: correcto 107 (72,8 %), parcial 19, incorrecto 7, fuera_mal 7 (debía entrar y no entró), sin_subgénero 2, fuera_bien 5. La comprobación semanal `muestra_de_referencia` mide 62 de 69 «exactamente bien» (**89,9 %**, mínimo 85 %): usa solo las filas con campos `esperado`/`no_esperado`, las otras 78 cuentan solo como histórico. Dos cifras distintas para el mismo conjunto: conviene publicar ambas.
+- Errores típicos documentados: deathcore leído como metalcore, electrónica como experimental-rock, versiones country sin familia, `post-hardcore|post-rock` sobrantes (The Notwist).
+- `acuerdo_wikipedia` y `coherencia_fuentes` se calculan semanalmente (no recalculadas aquí).
+- Precisión/cobertura por subgénero: **sin medir** (la muestra, 147 filas para 54 subgéneros, no da potencia; ~3 discos por subgénero).
+- Cobertura: 1.391 discos sin subgénero (10,7 %), repartidos en familias por la fuente: country 953, blues 276, metal 127, hardrock 96, synthdark 2. O sea, **el 90 % de los «sin subgénero» son discos de fuentes de country y blues**, donde la etiqueta genérica «country» basta para la familia pero no para un subgénero.
+- Descartes dudosos: `descartes_con_resenas` avisa de 7 con ≥ 2 reseñas; `revision_perdidos.csv`/`revision_descartes.csv` guardan lo ya revisado. Se estimó (§7, 8-dic) que 15–20 % de los 4.073 descartes «sin etiquetas» eran pérdidas reales (muestra de 45, estimación débil).
+
+**Rendimiento.** 9–17 s en Action (medido, §5 bis); 1,6 s de núcleo en local (medido hoy). No es cuello de botella.
+
+**Tolerancia a fallos.** Sin red no hay nada que falle. Un registro mal formado (p. ej. disco sin `fecha`) lanza `KeyError` y detiene toda la fase (no hay `try` por disco): un único disco malo bloquea la web. Sin medir con qué frecuencia ocurre; hoy no ocurre.
+
+**Configuración y lo que está en el código.** Configurado: pesos, `max_subgeneros`, `apoyo_minimo_relativo`, `ajenos_*`, regex de no-disco, consolidación, `familia_de_la_fuente`. **Escrito en el código y no debería:** la tabla `PESOS` por defecto (duplica `pesos_origen`), el límite `len(n) <= 40` para etiquetas desconocidas, el patrón de troceo `, ; / and & +`, el umbral `puntos >= tope` y el orden de desempate; `max_etiquetas_musicbrainz` sí es de config. Los umbrales de la muestra (85 %) están en `validacion`.
+
+**Librerías y alternativas.** Medidas ya (docs §N0.21/N0.23, sobre las 479 etiquetas con subgénero válido, no sobre discos): rapidfuzz 77 % de precisión / 27 % de respuesta, MiniLM 65 % / 31 %, NLI DeBERTa 50 % / 46 % (umbral 0,7), Essentia+Discogs-EffNet 56 % / 41 % sobre audio (licencia CC BY-NC-SA: no sirve). Sin medir: **estilos de Discogs** como vocabulario (≈ 500 estilos, volcado mensual CC0; 2.248 etiquetas de Discogs ya entran, 3,5 % del total de etiquetas por disco), la lista oficial de géneros de MusicBrainz (con relaciones «subgénero de»), y un clasificador supervisado por disco (regresión logística sobre las etiquetas, entrenado con las 11.622 clasificaciones existentes y evaluado en la muestra de 147). Estimación: el supervisado no mejora las reglas en lo que ya cubren, pero sí podría decidir el subgénero de los 953 discos country sin subgénero **si** hay etiquetas finas (sin medir cuántos las tienen: ver T-C2).
+
+**Estado del arte.** Clasificación multietiqueta de género con taxonomías jerárquicas: lo habitual es combinar etiquetas sociales (Last.fm, MusicBrainz) con un modelo de texto o audio; el audio (Discogs-EffNet, MTG) es el que mejor generaliza pero ronda 55–60 % de acierto con 400 estilos (medido aquí: 63 % en top-5). Para listas cerradas y pocas etiquetas, las reglas con alias curados siguen siendo la línea base más difícil de batir (conclusión coherente con las medidas propias).
+
+**Mejoras propuestas.** Marca de versión de reglas en cada disco; aislar errores por disco; sacar constantes a config; medir por subgénero; aprovechar descriptores de Discogs; evaluar los 1.391 sin subgénero por familia.
+
+**Tareas propuestas — `clasificar`.**
+| Id | Qué | Por qué | Cómo se valida | Esfuerzo | Depende |
+|---|---|---|---|---|---|
+| T-C1 | Un fallo por disco no debe parar la fase: `try/except` por disco que lo aparta con motivo «clasificación: registro dañado» | un disco malo hoy bloquea la web entera (sin medir frecuencia) | prueba con un disco sin `fecha` en `test_clasificar.py`; `validar` cuenta esos descartes | 1 | — |
+| T-C2 | Medir cuántos de los 1.391 discos sin subgénero tienen etiquetas finas no mapeadas (listar etiquetas desconocidas por frecuencia entre ellos) y cuántos son country/blues genéricos | el 90 % de los sin subgénero son country y blues: decidir si falta alias o falta dato | informe en `data/` con tabla; objetivo: bajar 10,7 % → < 8 % | 2 | — |
+| T-C3 | Ampliar la muestra de referencia a 300 filas **estratificadas por subgénero** (≥ 5 por subgénero) y publicar acierto por familia | 147 filas no miden 54 subgéneros; objetivo ya apuntado en §7 | comprobación `muestra_de_referencia` con desglose por familia | 3 (revisión humana por Claude, guardada en CSV) | — |
+| T-C4 | Guardar `version_reglas` (hash de taxonomía + mapeo + config reglas) en `data/estado_fuentes.json` y en cada disco | 227 discos (1,7 %) están clasificados con reglas viejas y no hay forma de saberlo | prueba: cambiar un alias cambia el hash; `validar` avisa si hay discos con hash viejo | 1 | — |
+| T-C5 | Sacar `PESOS`, `40`, el troceo y el desempate a `data/taxonomia.yaml → reglas` | regla «todo configurable» | prueba que cambiar un peso cambia el resultado | 1 | — |
+| T-C6 | Medir si el tope `max_subgeneros: 4` recorta (770 discos lo alcanzan) | 5,9 % en el techo | comparar con tope 6 sobre la muestra; si no cambia el acierto, nada | 1 | T-C3 |
+
+### Fase `mapear`
+
+**Negocio.** Resuelve **una sola vez** cada etiqueta desconocida y la guarda en el mapeo (subgénero/«ninguno»), para que `clasificar_2` la use. Evita llamar a un servicio por disco y evita crear subgéneros.
+
+**Entradas y salidas.** Entrada: `data/mapeo_etiquetas.csv` (columnas `etiqueta, subgenero, origen, fecha, veces, ejemplo, nota`; solo filas `pendiente`), `data/taxonomia.yaml` (alias, `reglas.palabras_de_genero`, `ninguno_sin_palabra_de_genero`), `config.enriquecimiento.llm`. Salida: el mismo CSV (con renombrado atómico; se guarda tras cada paso y cada 50 etiquetas de Wikidata). Origen por fila hoy (medido): `regla` 8.527, `llm` 3.021, `wikidata` 1.267, `palabras` 151, `taxonomia` 12. Fuera de la fase, `scraper/etiquetas_llm.py` (`exportar`/`aplicar`) lee/escribe `data/etiquetas_pendientes.json` y `data/respuestas_llm.json`.
+
+**Servicios externos y límites.**
+- **Wikidata** (`wbsearchentities` + `wbgetentities`, hasta 50 ids por lote): intervalo configurado 2,0 s por petición (`peticiones.intervalos.wikidata.org`). Documentación vigente (WDQS, verificada hoy): 5 consultas paralelas por IP, 60 s de proceso por minuto, 429 con `Retry-After`, `User-Agent` descriptivo obligatorio; el servicio v1 sigue hasta junio de 2027 y puede degradarse desde febrero de 2027 (no afecta a la API `w/api.php`, que es la que usa el código, pero conviene vigilar). El código envía el UA `music-release-tracker/0.1 (compatible…)`: genérico; Wikimedia pide contacto, **sin verificar** si basta.
+- **Claude del plan Pro** (`claude-code-action` con `CLAUDE_CODE_OAUTH_TOKEN`): solo en el workflow, no en este módulo. Límites del plan: ventana de 5 h y cuota semanal compartida (sin cifra oficial fija; sin verificar hoy). `mapear.py` solo conoce la vía de **API de pago** (`MapeadorLLM`, `activo: false`): imprime «LLM: sin clave configurada» aunque lo que ocurre es que está apagada por decisión (mensaje engañoso).
+- Modelos gratuitos locales (NLI, embeddings): medidos y descartados (ver `clasificar`).
+- MusicBrainz, Deezer, ListenBrainz: no se usan aquí.
+
+**Algoritmo.** Para cada etiqueta `pendiente` (máx. 1.000 por ejecución, por `veces` descendente):
+1. Regla «sin palabra de género» (`tiene_palabra_de_genero`): si no contiene ninguna palabra del vocabulario de alias/genéricas/`palabras_de_genero` ni raíces pegadas (`core`, `wave`, `gaze`…) → «ninguno» (nombre, lugar, sello). Es la que más resuelve (8.527).
+2. Regla de palabras (`por_palabras`): ventana deslizante de n-gramas (largo máx. 6) contra alias únicos; gana el más largo; empate o alias ambiguo → no responde.
+3. LLM por API (apagado).
+4. Wikidata: busca, filtra elementos cuyo nombre/alias coincide exactamente, comprueba que sea género musical (`P31` = Q188451 o Q105540327, o descripción con «genre»+«music/rock/metal/folk»), sube por `P279` hasta 3 niveles buscando un alias de la taxonomía. «Ninguno» con la cadena en la nota para poder proponer subgéneros.
+Complejidad: reglas O(P·L²) con L ≤ 6; Wikidata O(P·(1 + niveles)) peticiones, ≈ 3–5 por etiqueta a 2 s = **~6–10 s por etiqueta** (estimado de la configuración; sin medir en Action).
+
+**Concurrencia.** Ninguna (secuencial, un `Navegador` con el intervalo de 2 s por host). Wikidata permite 5 en paralelo, pero el ritmo propio es más prudente; no compensa paralelizar porque hoy hay 0 pendientes.
+
+**Caché, idempotencia, reanudación.** El CSV es la caché permanente: una etiqueta resuelta no vuelve a consultarse (excepto que se borre la fila). Respuestas HTTP de Wikidata se guardan en `data/cache/http` 20 h. Si Wikidata no responde, la etiqueta sigue `pendiente` y se reintenta en la siguiente ejecución; tras 5 fallos seguidos sin ningún éxito la fase se corta sin error. Guarda cada 50, así que un corte pierde ≤ 50. Limitación: **una respuesta de Wikidata «ninguno» es definitiva**; si Wikidata cambia (alguien añade el elemento), la etiqueta nunca se reintenta. 1.267 filas de Wikidata: 1.104 «ninguno» (87 %) y solo 163 con subgénero; de las notas, 734 «Wikidata no tiene un elemento con ese nombre». O sea, **Wikidata aporta poco**: 163 etiquetas útiles frente a 494 de Claude y 151 de la regla de palabras.
+
+**Escenarios (pruebas: `test_mapear_palabras.py` 2, `test_etiquetas_llm.py` 6, `test_llm.py`, `test_web_y_fases.py` para «Wikidata sin respuesta» y ciclos).**
+- Nominal: «blackgaze» → black-metal|shoegaze por Wikidata. Borde: etiqueta de más de 6 palabras → la regla no responde; ciclos de `P279` (`vistos`). Esquina: etiqueta ambigua (alias con 2 subgéneros) → la regla de palabras no responde, Wikidata puede dar varios `a|b`. Error: Wikidata 429/timeout → `None` → sigue pendiente; JSON mal formado → `None`.
+- Taxonomía cerrada: Wikidata solo apunta a ids existentes (sale de `tax.alias`); `etiquetas_llm.aplicar` rechaza cualquier id inventado y solo toca filas aún `pendiente` (probado), y limita a 3 subgéneros por etiqueta.
+- LLM sin clave: la rama se omite; en el workflow, sin `CLAUDE_CODE_OAUTH_TOKEN` el paso «¿Hay etiquetas pendientes?» termina con n=0. Respuesta mal formada del LLM: `aplicar` imprime «formato inválido» y devuelve 1 sin aplicar nada (el paso es `continue-on-error`). Sin red: ver arriba.
+- **Hallazgo:** la regla «sin palabra de género» tiene falsos «ninguno»: de las 1.829 etiquetas con origen `llm` que no tenían palabra de género, Claude asignó subgénero a 31 (**1,7 %**, medido; p. ej. `dsbm`, `jangly`, `kosmiche`, `countrypolitan`, `Canterbury Scene`). Como la regla corre antes y es definitiva, esas etiquetas se pierden sin que nadie las vea. En las 8.527 etiquetas `regla` serían ≈ 145 (extrapolación, sin medir).
+
+**Calidad medida.** Regla de palabras: 71,7 % de acierto, 11,6 % de respuesta contra las respuestas `llm` (sesgo de selección: ver corrección 3); sobre las 151 que sí aplicó, acierto **sin medir** (no hay referencia independiente). Wikidata: sin referencia independiente. Claude: 3.021 respuestas, sin auditoría humana registrada. `mapeo_sin_pendientes` (ids válidos y pendientes) está en verde.
+
+**Rendimiento.** 4,6 min o 19 min (dos cargas distintas en la documentación; con 0 pendientes hoy, ≈ segundos). Medido: sin tiempos de la última ejecución (`estado_pipeline.json` solo guarda la fase `web` de la ejecución parcial del 11-dic).
+
+**Tolerancia a fallos.** Fallo de Wikidata → pendiente; fallo del LLM de pago → `llm.error` y se sigue con Wikidata; escritura atómica del CSV. Fallo no cubierto: `etiquetas_llm.aplicar` se ejecuta fuera de `pipeline.py` y fuera de `estado_pipeline.json`, así que si se corta entre `aplicar` y `--desde=clasificar_2` el estado no lo registra (la diaria reanudaría desde el estado anterior; las respuestas ya están en el CSV, sin pérdida).
+
+**Configuración y código.** Configurable: `palabras_de_genero`, `ninguno_sin_palabra_de_genero`, `llm.*`. **En el código:** `GENERO_MUSICAL` (ids Q188451/Q105540327), `PROFUNDIDAD = 3`, el límite de 6 palabras, el vocabulario de exclusión (`the, and, new, music…`), las raíces pegadas (`core, wave, gaze…`), la regla `5 fallos y 0 éxitos`, 1.000 por defecto, 50 por lote, `limit: 7` en la búsqueda. El prompt de Claude está **en el workflow**, no en `data/`.
+
+**Librerías y alternativas.** Wikidata por SPARQL (una consulta con `VALUES` resolvería cientos de etiquetas a la vez; `wbsearchentities` hace 1–5 peticiones por etiqueta), Discogs styles, MusicBrainz genres (las etiquetas de MB con su relación «subgénero»), Last.fm `tag.getInfo` (clave gratis, sin usar). Medido y descartado: embeddings y NLI (arriba). Ganancia estimada de Discogs/MB genres: sin medir; como Wikidata solo resolvió 163 de 1.267 (13 %), una lista curada local de géneros con sus padres podría igualarlo sin red, pero no hay prueba.
+
+**Estado del arte.** Normalización de etiquetas sociales a una ontología (Last.fm → géneros) se hace con coincidencia de cadenas, embeddings o enlazado a bases de conocimiento (Wikidata/DBpedia); con vocabulario cerrado y pocas etiquetas, la coincidencia curada más un LLM ocasional con salida restringida a la lista (como aquí) es el estándar práctico; el enlazado a Wikidata rinde poco en jerga de escena.
+
+**Mejoras propuestas.** Auditar los 31 falsos «ninguno»; reintentos escalonados de los «ninguno» de Wikidata (p. ej. a los 180 días); incorporar `etiquetas_llm` al orquestador; sacar constantes y el prompt a `data/`.
+
+**Tareas propuestas — `mapear`.**
+| Id | Qué | Por qué | Cómo se valida | Esfuerzo | Depende |
+|---|---|---|---|---|---|
+| T-M1 | Auditar la regla «sin palabra de género»: pasar las 8.527 etiquetas `regla` por la regla de palabras y por Wikidata (solo lecturas, 2 s) o por Claude y listar discrepancias; añadir al vocabulario las raíces que falten (`dsbm`, `jangly`, `kosmiche`, `countrypolitan`…) | 1,7 % de falsos «ninguno» medido; se pierden en silencio | prueba que las 31 etiquetas conocidas ya no caen en «ninguno» | 2 | — |
+| T-M2 | Conjunto de referencia fijo de etiquetas (300, revisadas por Claude y guardadas en CSV) para medir regla de palabras, Wikidata y alternativas sin sesgo | las cifras 88/56 no se reproducen (71,7/11,6) | comprobación semanal `mapeo_referencia` en `validar.py` | 2 | — |
+| T-M3 | Reintento escalonado de los «ninguno» de origen `wikidata` (no `regla`) a los 180 días y con tope por ejecución | una respuesta negativa es definitiva hoy | prueba con fecha vieja; contador en la salida | 1 | — |
+| T-M4 | Corregir el mensaje «LLM: sin clave» (distinguir apagado de sin clave) y documentar que Claude entra por el workflow | mensaje engañoso | prueba de texto | 1 | — |
+| T-M5 | Meter `etiquetas_llm exportar/aplicar` como fase opcional del orquestador, con su estado | hoy queda fuera de `estado_pipeline.json` | prueba de `--fases=` | 2 | — |
+| T-M6 | Medir cuánto aporta Wikidata (163 útiles de 1.267) frente a su coste y decidir si se mantiene | ~6–10 s por etiqueta por 13 % de utilidad | informe de coste/beneficio | 1 | T-M2 |
+
+### Fase `clasificar_2`
+
+**Negocio.** Vuelve a ejecutar `clasificar` para que las etiquetas que `mapear` acaba de resolver cuenten en los discos. Sin ella, cada etiqueta nueva tardaría una semana en reflejarse.
+
+**Entradas y salidas.** Las mismas que `clasificar` (módulo idéntico: `("clasificar_2", "scraper.clasificar", [])`); lee el mapeo ya actualizado y reescribe `discos.json`, `descartados.json` y el mapeo (las desconocidas nuevas quedan `pendiente` para la **siguiente** ejecución). Servicios externos: ninguno.
+
+**Algoritmo, complejidad y concurrencia:** idénticos a `clasificar` (1,6 s de núcleo; 16 s en Action, medido). **Idempotencia:** total; si el mapeo no cambió, el resultado es byte a byte el de `clasificar` (no comprobado byte a byte; sí por diseño: función pura de las entradas). **Reanudación:** como cualquier fase, se repite entera si falla; el workflow la usa de punto de entrada (`--desde=clasificar_2`) tras aplicar las respuestas de Claude.
+
+**Escenarios.** Nominal: etiqueta resuelta por Wikidata pasa a contar. Borde: si `mapear` no resolvió nada, el trabajo es redundante (gasto de 16 s, no de red). Error: si `mapear` falla, el orquestador se para antes (la fase no se ejecuta con datos a medias). Esquina: etiquetas que `clasificar_2` descubre como desconocidas **no se mapean en esa misma carga**; solo en la siguiente (retraso de una semana; medido hoy: 39 etiquetas desconocidas, p. ej. `girl group`, `sacred bones`, al reclasificar; no son pendientes todavía).
+
+**Calidad medida.** Igual que `clasificar`; el efecto propio de la segunda pasada (discos que ganan subgénero por lo que mapeó `mapear`) **sin medir**: el orquestador no guarda el antes/después. Con 0 pendientes en el CSV el efecto esperado hoy es ≈ 0.
+
+**Rendimiento.** 16 s (medido, §5 bis). **Tolerancia a fallos y configuración:** las de `clasificar`. **Librerías/alternativas:** sustituirla por una sola pasada que llame a `mapear` en memoria (función `resolver` sobre las desconocidas y reclasificar en el mismo proceso) ahorraría una lectura/escritura de 13.000 discos y un commit de la fase en la Action; ganancia ≈ 16 s y un commit (estimada). **Estado del arte:** no aplica.
+
+**Mejoras propuestas.** Medir el efecto real y, si es ≈ 0 en carga normal, ejecutarla solo cuando `mapear` haya cambiado el CSV (comparar hash del mapeo antes/después y saltar con «sin cambios»).
+
+**Tareas propuestas — `clasificar_2`.**
+| Id | Qué | Por qué | Cómo se valida | Esfuerzo | Depende |
+|---|---|---|---|---|---|
+| T-D1 | Registrar en `estado_pipeline.json` cuántos discos cambian de subgénero entre `clasificar` y `clasificar_2` y cuántas etiquetas resolvió `mapear` | no se sabe si la segunda pasada sirve | número visible en `docs/estado.md` tras una carga | 1 | — |
+| T-D2 | Saltar `clasificar_2` si el hash del mapeo no cambió | ahorra 16 s y un commit | prueba con mapeo igual (nota «sin cambios») | 1 | T-D1 |
+
+### Fase `artistas`
+
+**Negocio.** Para cada artista principal de los discos publicados guarda **origen** (ciudad, país, tipo, año de inicio, enlace a Wikidata), **discografía** (álbumes y EP de MusicBrainz), **popularidad del disco** (oyentes y escuchas, ListenBrainz) y **fama del artista** (oyentes en ListenBrainz y seguidores en Deezer), con la que la web ordena los discos conocidos primero. Alimenta la ficha de artista y el orden por fama.
+
+**Entradas y salidas.**
+- Entradas: `data/discos.json` (campos `mbid_artistas[0]`, `mbid`, `deezer.id`, `artista`), `data/cache/artistas.json` (caché), `data/cache/http` (si está), `data/fama_artistas.json`, `data/popularidad.json`.
+- Salidas: `data/cache/artistas.json` (`{mbid: {nombre, origen{ciudad,pais,tipo,inicio,wikidata}, wd_visto, discografia[{t,a,tipo,sec,rg}], fecha_discografia}}`, 12,1 MB); `data/artistas.json` (solo los de los discos actuales, 12,1 MB); `data/popularidad.json` (`{mbid_disco: {oyentes, escuchas}}`, 7.463); `data/fama_artistas.json` (`{lb:{mbid:oyentes}, dz:{id:{fans,fecha}}, dz_disco:{id_album:id_artista}}`, 8.149 / 9.182 / 10.748 entradas). `parecidos_artistas.json` **no se produce** en la carga (ver hallazgo).
+
+**Servicios externos y límites.**
+- **MusicBrainz** `artist/{mbid}?inc=genres+tags+url-rels` y `release-group?artist=…&limit=100`: 1 petición/s de media y `User-Agent` identificable (regla del proyecto y del servicio; la página de límites no respondió hoy, **sin verificar** la redacción actual); el código usa 1,1 s y reintenta 503 hasta 5 veces. Limitación real: `limit=100` **sin paginar** → artistas con más de 100 release-groups quedan con la discografía truncada (sin medir cuántos).
+- **ListenBrainz** (`/1/popularity/artist`, `/1/popularity/release-group`, `labs…/similar-artists`): documentación vigente (verificada hoy): **una llamada por segundo**, cabeceras `X-RateLimit-*` (`Reset-In` recomendado), 429 si se excede, límites mayores con token de usuario; el máximo de MBIDs por POST depende de `MAX_ITEMS_PER_GET` y **no está documentado** (el código usa lotes de 100, que funcionan). Las respuestas incluyen `null` para los sin datos.
+- **Deezer** `album/{id}/tracks` y `artist/{id}`: ritmo configurado 0,25 s; su cuota oficial no figura en la página que probé (**sin verificar**; otras fuentes citan 50 consultas por 5 s).
+- Wikidata, Claude, modelos locales: no se usan aquí (el enlace `wikidata` del artista se guarda para la biografía de Wikipedia, N9.40).
+
+**Algoritmo (`artistas.py`).**
+1. Lee los discos; cuenta artistas por número de discos (8.118 artistas en 9.587 discos con `mbid_artistas`, de 13.013).
+2. Para cada MBID, de más a menos discos: si falta `origen` o `wd_visto`, pide la ficha (primero la caché HTTP sin mirar edad, si no, la API); si la discografía no existe o tiene más de 60 días, pide los release-groups. Corta al llegar a `max_consultas` (4.000) o ante un bloqueo (`Bloqueado` → parar y avisar). Guarda cada 100 artistas y al final.
+3. Popularidad: POST en lotes de 100 de **todos** los `mbid` de disco, pausa 1,5 s; borra del fichero los que ahora no tienen oyentes.
+4. Fama: ListenBrainz en lotes de 100 (todos los artistas, cada vez), Deezer: id del artista a partir de las canciones del disco (`album/{id}/tracks`) y ficha `artist/{id}`; refresco a 90 días, tope 4.000 por ejecución, guarda cada 200.
+Complejidad: O(A) peticiones a MusicBrainz (hasta 2 por artista), O(D/100) a ListenBrainz, O(D + A) a Deezer; el tiempo es el de las esperas: 8.118 × 2 × 1,1 s ≈ **4,9 h** si hubiera que pedirlo todo, 4.000 consultas ≈ 73 min por ejecución.
+
+**Concurrencia.** Ninguna: todo en un hilo (`hilos_musicbrainz: 4` existe para `recoger`, no para esta fase). Las esperas de ListenBrainz y Deezer se suman a las de MusicBrainz. Ganancia posible: lanzar MusicBrainz, ListenBrainz y Deezer en 3 hilos (hosts distintos con límites independientes) bajaría el total al del más lento (**estimado**, sin medir).
+
+**Caché, idempotencia, reanudación.** Idempotente: salvo caducidades, una segunda pasada no hace peticiones (el origen se guarda con `wd_visto` y la discografía con fecha). Reanudación **por contenido**: lo hecho tiene entrada en `cache/artistas.json`, así que la siguiente ejecución sigue por los artistas aún sin datos, ordenados siempre igual; el tope de 4.000 se gasta solo en lo pendiente. Medido: caché con 8.162 entradas (44 artistas ya no están en los discos), discografía consultada en 8.109, **fechas de discografía en 6 días distintos (29-nov a 8-dic)**: todo caducará a la vez entre el 28-ene y el 6-feb-2027 (ráfaga de ≈ 8.100 consultas = 2 ejecuciones; sin escalonar). Popularidad y fama de ListenBrainz **no tienen caché ni caducidad**: se piden las 9.587 + 8.118 cada ejecución (≈ 96 + 82 llamadas × 1,5 s ≈ **4,5 min** por ejecución, estimado). Deezer de fama sí caduca a 90 días (fechas 4–8 dic: caducan 4-mar-2027).
+
+**Hallazgos graves (medidos).**
+1. **`wd_visto` = falso en las 8.162 entradas** (y `wikidata` ausente en todas): el código actual (N9.40) exige `wd_visto` y pide otra vez la ficha de **todos** los artistas. En la próxima carga se gastan ≈ 8.118 consultas a MusicBrainz (≈ 2 ejecuciones de tope 4.000, ≈ 2,5 h solo de fichas) además de las discografías. El enlace a Wikidata (para biografías) llegará solo cuando termine esa recarga. Si la caché HTTP de la Action contiene aún la ficha con la URL anterior no sirve (la URL cambió a `…inc=genres+tags+url-rels`).
+2. **`parecidos_artistas` (N9.31) solo se ejecuta con `--solo-fama`**; el orquestador llama a `artistas` sin argumentos, así que `data/parecidos_artistas.json` no existe en `datos` y la web no tiene «artistas parecidos». `scraper/web.py` lo lee solo si existe (no falla).
+3. **Fallos de ficha no se recuerdan:** si MusicBrainz devuelve 404/500 para un artista (MBID fusionado), `e` queda vacío, no se guarda nada y se reintenta (2 consultas) en cada ejecución para siempre. Hoy no hay ninguno (todos los artistas de los discos están en la caché), pero el riesgo es una fuga de cuota a largo plazo.
+4. `limit=100` sin paginar: discografías truncadas en artistas prolíficos (sin medir cuántos).
+5. ListenBrainz y Deezer-fama se llaman con `urllib` directo, **fuera de `Navegador`**: sin `robots.txt`, sin detección de bloqueo/captcha y sin el intervalo común; el 429 de ListenBrainz solo duerme 10 s y sigue con el siguiente lote.
+
+**Escenarios.**
+- Nominal: artista con MBID → origen, país, discografía (medido: país en 7.400 de 8.118 artistas = 91,2 %; ciudad en 4.086 = 50,3 %; discografía 8.109 = 99,9 %, de ellas 9 vacías).
+- Borde: artista sin MBID (3.426 discos sin `mbid_artistas`, 26 %): no se pone nada (regla del proyecto: no inventar). Esquina: dos artistas con el mismo nombre → no se mezclan porque todo va por MBID; Deezer: varios artistas en las canciones → se elige el más repetido y parecido al nombre (`artista_deezer`, 0,85). Error: sin red → `ConnectionError` → se guarda lo ya pedido y la fase termina con éxito (la cobertura baja; la comprobación `origen_artistas` ≥ 80 % lo vigila); bloqueo (captcha, 403) → se para, se imprime el aviso, **pero la fase termina con código 0**: no queda estado «fallida» ni aviso distinto del texto del registro. Lote de ListenBrainz sin respuesta → reintento 3 veces (2 s, 6 s), si no se salta el lote.
+- Taxonomía, LLM: no aplican.
+- Pruebas existentes: `test_parecidos_artistas.py`; para el resto de la fase, **no hay prueba directa de `main()`** (se cubre con `test_web_y_fases.py` solo la orquestación): sin verificar a fondo.
+
+**Calidad medida.** `origen_artistas` 91,5 % (≥ 80 %), `discografia_artistas` 100 %, `popularidad_discos` 77,4 % (≥ 5 %), `fama_cobertura` 96,6 % (12.299 de 12.727, ≥ 95 %: margen de solo 1,6 puntos). Precisión del país/ciudad: **sin medir** contra una referencia independiente (se confía en MusicBrainz). 220 artistas con MBID sin oyentes en ListenBrainz.
+
+**Rendimiento.** 12 min en la carga completa del 8-dic y 28 min en otra (dos cargas distintas, medido en docs); con la recarga forzada por `wd_visto` será mucho más (≈ 2,5–5 h repartidas en 2 ejecuciones, estimado). `estado_pipeline.json` solo guarda segundos por fase; no separa ni las llamadas ni la caché (§6 punto 1).
+
+**Tolerancia a fallos.** Escrituras atómicas (`guardar_json`); guardado cada 100 artistas (un corte pierde ≤ 100 fichas); un fallo de red no rompe nada; MusicBrainz 503 con 5 reintentos; bloqueo → parar. Fuga: el bloqueo no marca la fase como fallida y el corte a 320 min de la Action puede llegar en mitad del bucle (se pierden ≤ 100 artistas).
+
+**Configuración y código.** En `data/config.yaml → artistas`: `max_consultas`, `refrescar_discografia_dias`, `tipos_discografia`, `popularidad.*`, `fama.*`, `parecidos.*`. **En el código:** `API_MB`, `limit=100`, reintentos (3) y esperas (2/6/10 s) de `_abrir_con_reintentos`, umbral 0,85 de nombre de artista en Deezer, `i % 100`, `consultas % 200`, URLs de Deezer.
+
+**Librerías y alternativas.**
+- **Volcado de MusicBrainz** (`artist.tar.xz` ≈ 2 GB, JSON, dos veces por semana): origen, tipo, inicio, enlaces a Wikidata de los 8.118 artistas sin una sola petición; coste: descarga y filtrado en Action (sin medir). Es la alternativa más rentable a la recarga forzada del hallazgo 1 (~2,5 h de MusicBrainz).
+- **Wikidata por SPARQL** (lotes de cientos de MBIDs `P434` → país, fecha de formación, miembros): cubre ficha de artista sin tocar MusicBrainz; límite WDQS 5 paralelas y 60 s/min (verificado hoy).
+- **ListenBrainz** ya en uso; **Last.fm** (`artist.getInfo`, clave gratuita) para oyentes y artistas parecidos; **TheAudioDB** para biografía/género del artista (ya integrado en `enriquecer`).
+- Reducir llamadas: pedir release-groups con `inc=` y filtrar por `type` en la propia consulta (`type=album|ep`) ahorra tamaño, no peticiones.
+
+**Estado del arte.** Los catálogos abiertos (MusicBrainz, Wikidata, Discogs) se explotan hoy por volcados periódicos y APIs solo para lo nuevo; la popularidad abierta es ListenBrainz (no hay equivalente a Spotify gratuito). Es el patrón que propone el primer pase de este documento (§ volcado MB).
+
+**Mejoras propuestas.** Ver tareas.
+
+**Tareas propuestas — `artistas`.**
+| Id | Qué | Por qué | Cómo se valida | Esfuerzo | Depende |
+|---|---|---|---|---|---|
+| T-A1 | Escalonar la recarga forzada por `wd_visto`: limitarla a ≈ 1.000 fichas por ejecución (los de más discos primero), sin bloquear la discografía ni la popularidad | evitar 8.118 consultas de golpe en la próxima carga | recuento de consultas de la fase ≤ tope; `wikidata` presente en ≥ 90 % de artistas con enlace | 2 | — |
+| T-A2 | Llamar a `parecidos_artistas` desde `main()` (o fase propia) con su tope `maximo: 9000` | N9.31: el fichero no existe en `datos` | `data/parecidos_artistas.json` con ≥ 60 % de artistas; prueba de `main` que la llama | 1 | — |
+| T-A3 | Guardar fallos de ficha (`origen: {}` + `fecha` de intento) con reintento a 30 días | evitar fuga de cuota | prueba con 404 simulado: no se repite en la segunda pasada | 1 | — |
+| T-A4 | Escalonar caducidades: `refrescar_discografia_dias` + desplazamiento por MBID (hash 0–14 días) | todo caduca del 28-ene al 6-feb (≈ 8.100 consultas) | histograma de `fecha_discografia`: ninguna semana > 15 % | 1 | — |
+| T-A5 | Caducidad y reutilización para popularidad y fama de ListenBrainz (guardar fecha; pedir solo nuevos o > 14 días) | ≈ 4,5 min y ≈ 180 llamadas inútiles por ejecución | número de llamadas en el registro | 1 | — |
+| T-A6 | Usar `Navegador` (o un envoltorio común) también para ListenBrainz y Deezer-fama: `robots.txt`, bloqueo→parar, `X-RateLimit-Reset-In` | regla del usuario de parar ante bloqueo; hoy es `urllib` directo | prueba con 429/403 simulados que marca la fase | 2 | — |
+| T-A7 | Que un bloqueo deje la fase en estado «aviso/fallida» en `estado_pipeline.json` y en `docs/estado.md` | hoy sale con 0 | prueba con `Bloqueado` | 1 | — |
+| T-A8 | Paginar release-groups (`offset`) cuando haya ≥ 100 y medir cuántos artistas se truncan | datos truncados, sin medir | recuento antes/después | 1 | — |
+| T-A9 | Probar el volcado `artist.tar.xz` de MusicBrainz: tiempo de descarga/filtrado en Action y % de los 8.118 artistas que resuelve | quitar ≈ 2,5–5 h de MusicBrainz por recarga | comparar origen del volcado con `artistas.json` (≥ 99 % coincidencia de país) | 3 | — |
+| T-A10 | Ejecutar ListenBrainz, Deezer y MusicBrainz en paralelo (3 hilos, uno por host) | el tiempo pasa de la suma al máximo (estimado) | tiempo de la fase en `estado_pipeline.json` antes/después | 2 | T-A6 |
+| T-A11 | Prueba de `artistas.main()` con red simulada (nominal, bloqueo, 429, corte a mitad, reanudación) | no hay prueba directa | `pytest tests/test_artistas.py` | 2 | — |
+
+### Resumen de esta sección (línea E)
+Lo que **no se pudo medir** y por qué: tiempos y llamadas por fase de la última carga (`estado_pipeline.json` solo guarda la ejecución parcial del 11-dic), precisión por subgénero (muestra pequeña), calidad de país/ciudad (sin referencia independiente), límites oficiales de Deezer y la redacción actual de los de MusicBrainz (la página no respondió), límites del plan Pro (no hay cifra pública verificable desde aquí), efecto de la segunda pasada de clasificar. **25 tareas propuestas** (T-C1…T-C6, T-M1…T-M6, T-D1…T-D2, T-A1…T-A11), en las tablas de cada fase.
 
 <!-- fin N9.81-C -->
 
 ## N9.81-D. Fases informe, portadas, web, referencias, validar y auditoria + workflows
 
-(pendiente)
+Autor: línea F (14-dic-2026). Todo lo de abajo sale de leer `scraper/{pipeline,informe,portadas,web,referencias,validar,auditoria}.py`, los seis workflows, las
+ejecuciones reales de GitHub (`gh api …/actions/runs`, registros de #89, #93, #94, #95, #96, #97) y de ejecutar el código real en local sobre los datos de la rama `datos`
+(4 núcleos, Python 3.13; `python -m scraper.ramas superponer --excluir=data/cache/http/`). «Medido» = con esas fuentes; «sin medir» = no se pudo.
+
+### D.0 Hallazgos graves de esta parte (ordenados por gravedad)
+
+1. **La caché de páginas y lecturas ya no se guarda** (medido, registro de #96): el paso `actions/cache/save` acaba con `Maximum call stack size exceeded` → «Cache save failed»
+   y el paso sigue en verde. Última vez que guardó: #92 (10-dic, 370 MB). Causa probable (sin confirmar): `data/cache/http` tiene ~127.000 ficheros y la librería de
+   GitHub revienta la pila al listarlos (es el mismo error que ya tumbó `setup-python` en #94 y #95, arreglado con `cache-dependency-path`). Consecuencia: la relanzada #97
+   que «aprovecha la caché» no tiene nada nuevo que aprovechar.
+2. **La caché de Actions está acotada por rama** (medido: #96 restauró `lecturas-47827807825`, la #81 del 7-dic, y no la #92 más reciente de `main`). GitHub busca primero en la
+   rama que lanza la ejecución y luego en la predeterminada; las cargas lanzadas desde `claude/…` solo ven cachés de esa rama. Cada rama arranca «en frío» y las cachés caducan a los 7 días.
+3. **Una parada a los 320 min deja el paso de validación sin guardar nada** (medido en #96): el árbol de trabajo queda con ficheros modificados de la fase cortada y
+   `git pull --rebase` falla 3 veces con «You have unstaged changes»; el `for` termina con éxito, así que **ni la validación ni nada se sube y todo sale verde**. Se suma al hallazgo 6 de §4 de arriba.
+4. **El `estado_pipeline.json` se pisa**: una ejecución con `--fases=web` (como #93) crea un estado nuevo con las demás fases «hecha · no pedida» y **borra los tiempos de la última carga completa** (el fichero actual solo conserva `web: 6 s`). No hay histórico de tiempos por fase (solo el registro de GitHub, que caduca).
+5. **Las fases `validar` y `auditoria` del pipeline usan resultados del navegador viejos**: la prueba en navegador (`web.mjs`) se ejecuta *después* del pipeline, en el paso «Validación automática». Dentro del pipeline `validar` lee `data/validacion_web.json` de la ejecución anterior; luego el paso final vuelve a ejecutar `validar` pero **no** `auditoria`, y no sube `docs/auditoria-mensajes.md`.
+6. **El paso de validación estuvo roto del 8 al 11-dic sin que nadie lo viese** (medido en el registro de #89): `git add` sin `-f` sobre `docs/capturas` (ignorada) acabó con código 1; como el paso es `continue-on-error`, la ejecución salió verde y la validación no se guardó. Corregido el 11-dic (`abad38751`).
+7. **Programación `schedule` con retrasos de 11–17 h** (medido: el cron de las 04:47 UTC arrancó a las 15:57, 18:27, 20:15 y 21:26 los días 8–11). «Reanudar cada día» no es «cada 24 h exactas»; además cada día vacío cuesta 8 min de Actions (6 min son el navegador sobre datos que no han cambiado).
+8. **La web (`scraper.web`, 7,5 s) no se puede publicar sola**: `publicar.yml` solo regenera la previa (`--previa`); para que un cambio de `web.py` llegue al sitio hay que pasar por la cola `datos` (`semanal.yml --fases=web`: ≥ 9 min con el navegador, ~2 min de commit a git y bloqueada si hay una carga larga). Ver §D.3 y §D.9.
+9. `scraper.portadas` (copia de portadas de revistas) **no respeta la regla de parar ante un bloqueo** (403/429/503: marca la portada y sigue con la siguiente) y no consulta `robots.txt` ni usa la capa común `scraper/http.py`. Nunca se ha ejecutado en Actions todavía (no existe `site/img/ext`, 235 pendientes).
+10. `site/data/discos.json` (5,0 MB; 1,36 MB comprimido) **ya no lo pide la web** (`site/app.js` solo lo nombra en un comentario); lo usan las pruebas y `validar`. Se genera, se sube a `datos` y se publica en cada carga.
+
+### D.1 Fase `informe` (`scraper/informe.py`, 291 líneas)
+
+**Negocio.** Escribe `docs/informe.md`: resumen de cobertura, comparación con el «mercado» (cuántos discos de la web salen en cada fuente por mes), antelación, acierto del subgénero,
+calidad de datos, duplicados sin unir, muestra revisada a mano, discos por familia, estado de fuentes, descartes y etiquetas pendientes. Lo lee una persona y `validar` (`informe_secciones`).
+
+**Entradas/salidas.** Lee `discos.json` (42 MB), `descartados.json`, `estado_fuentes.json`, `mapeo_etiquetas.csv`, `taxonomia.yaml`, `fuentes.yaml`, `revision_clasificacion.csv`. Escribe solo `docs/informe.md`. Sin red, sin servicios externos.
+
+**Algoritmo.** Una pasada por `discos` para cada tabla: contadores por familia y fuente O(N·F); por mes/familia/fuente O(N·f); acuerdo de subgénero con alias de la taxonomía O(N·e);
+coherencia con fuentes especializadas O(N·f); **duplicados**: agrupa por artista normalizado y compara títulos de dos en dos con `similitud` → O(Σ kₐ²) por artista (k = discos del artista; el peor caso real es un artista con decenas de discos; en total <1 s); el resto es formateo. Memoria: 379 MB (medido), dominada por cargar `discos.json`.
+
+**Concurrencia / caché / reanudación.** Secuencial. Idempotente (sobrescribe) pero **no atómico**: se abre el fichero y se escribe de golpe; una muerte a mitad deja un informe truncado. No hay caché ni reanudación (no hace falta: 2 s).
+
+**Escenarios (leyendo el código).**
+- Nominal: 1,9 s (medido en local; 2–4 s en Actions, medido en #89).
+- Borde: sin `revision_clasificacion.csv` o sin mapeo → omite la sección (comprobado en el código: `os.path.exists`).
+- **Fase anterior incompleta o fichero ausente**: `_leer` devuelve `[]`/`{}` y el informe se escribe **vacío y con éxito** (0 discos, «—» en los porcentajes). No hay protección contra «cero discos». Es la forma de que un `recoger` roto pase desapercibido aquí.
+- Fichero corrupto (JSON truncado): `json.load` lanza `ValueError` → fase `fallida` (código 1) y el pipeline para; correcto.
+- Disco sin las claves `familias`, `resenas`, `fuentes` o `subgeneros` → `KeyError` (se usan con `d["…"]` en lugar de `.get`); no pasa hoy porque `consolidar` las escribe siempre, pero no hay prueba de esquema aquí.
+- Sin red: no usa red.
+
+**Rendimiento.** 1,9 s y 379 MB en local; 2–4 s en Actions (#89). No es cuello de botella.
+
+**Tolerancia a fallos.** Si falla, el pipeline marca `fallida`, y como `informe` va antes de `portadas` y `web`, **un fallo del informe (un adorno) impide publicar la web** hasta que se arregle o se relance con `--fases`. Debería ser una fase «no crítica».
+
+**Configuración / lo escrito en el código.** Texto fijo que debería salir de datos: «Ventana … (5 meses atrás)» (cifra de `config.yaml → ventana`), la frase «Frente a Album of the Year: No se puede hacer» (estado de una fuente que está en `estado_fuentes`), el aviso «en esta primera carga no sé cuándo anunció cada web…» (obsoleto: ya existe `detectado`), `MESES` en español, los límites `[:10]`, `[:12]`, `[:15]`, `[-6:]`, `[:4]` y el umbral de similitud 0,75. Ningún dato de negocio, pero sí frases que envejecen.
+
+**Librerías y alternativas.** Solo la biblioteca estándar y `util.similitud` (rapidfuzz). Alternativa: generarlo como JSON y pintarlo con una plantilla; no compensa.
+
+**Estado del arte.** Los equivalentes (Great Expectations, dbt docs, Soda) generan «informes de calidad de datos» con umbrales y tendencias; aquí `validar` + `historial_validacion.json` ya hace lo medible. El informe hoy mezcla narrativa y métricas: lo medible duplica lo de `validar` (acuerdo de subgénero, coherencia, duplicados).
+
+**Tareas propuestas.**
+1. *Informe no crítico*: que un fallo de `informe` no pare la tubería (se anota «fallida · no crítica») → una prueba que fuerza el fallo y comprueba que `web` se ejecuta; 1 paso; sin dependencias.
+2. *Protección «cero datos»*: `informe`, `portadas`, `web` y `referencias` salen con error claro si `discos.json` no existe o tiene 0 discos (y `web` si cae >30 % respecto al `historial`) → prueba con fichero vacío/ausente; 1 paso.
+3. *Escritura atómica* de los ficheros de salida (escribir a `.tmp` y `os.replace`) en `informe`, `web`, `referencias`, `validar`, `auditoria` con una función común en `http.guardar_json` ya existente → prueba que simula muerte a mitad; 1 paso.
+4. *Textos fijos del informe a datos* (ventana, AOTY, aviso de primera carga) → `test_docs`/prueba de que el informe no contiene «primera carga»; 1 paso.
+
+### D.2 Fase `portadas` (`scraper/portadas.py`, 149 líneas)
+
+**Negocio.** La web enseña la portada de Deezer si el disco la tiene (10.613 de 13.013, medido). Para el resto, Cover Art Archive (CAA) encadena redirecciones (coverartarchive → archive.org → servidor) y tarda 1–2 s; esta fase **copia la miniatura de 250 px a `site/img/caa/<mbid>.jpg`** para que la sirva GitHub Pages en un paso (mejor LCP). Desde N3.3 también copia a `site/img/ext/<sha1[:16]>.jpg` las portadas de revistas (hosts que no son Deezer, CAA, Bandcamp ni Apple), reducidas a 500 px.
+
+**Entradas/salidas.** Entra `discos.json` (campo `portada`, `deezer.portada`), `data/portadas_sin.json` y `data/portadas_ext_sin.json` (404/bloqueadas con fecha), `config.yaml → portadas` (`max_por_ejecucion: 600`, `intervalo: 3`, `reintento_dias: 60`; `max_ext_por_ejecucion` 400 por defecto en el código, **no está en `config.yaml`**). Sale: JPG en `site/img/caa` y `site/img/ext`, y los dos JSON de «sin». Estado medido: 1.349 copias CAA (46,1 MB; media 34 KB), 3 pendientes, 0 en «sin», **0 copias de revistas y 235 pendientes**, 700 discos sin portada, 318 con portada de revista, 30 Bandcamp, 3 Apple.
+
+**Servicios y límites (verificado el 14-dic en la documentación de MusicBrainz).**
+- *Cover Art Archive*: «no hay reglas de límite de peticiones» en este momento, pero varios endpoints documentan 503 para quien se pasa; las miniaturas existen en 250, 500 y 1200 px; las peticiones devuelven 307 a archive.org y la miniatura inexistente da 404 tras la redirección. La documentación no exige `User-Agent`, pero MusicBrainz sí lo pide en su API. El config recuerda que a 1,2 s respondió 429 tras 124 peticiones; por eso `intervalo: 3`.
+- *Deezer, iTunes*: aquí **no se llaman**; las portadas de Deezer van por URL directa del CDN (`cdn-images.dzcdn.net`) y las de Apple (`mzstatic.com`) también. Su documentación pública de API no pude leerla (la página de Deezer exige iniciar sesión): el límite publicado de 50 peticiones/5 s sigue «sin verificar hoy».
+- *Revistas*: cada sitio es distinto; no hay límite conocido y no se lee `robots.txt` (ver abajo).
+
+**Algoritmo.** (1) `pendientes`: recorre los discos en orden, descarta los que tienen portada Deezer, extrae el MBID con `RX_CAA`, quita los ya copiados (conjunto de nombres de fichero), repetidos en la misma cola (`m.group(1) in ids`: **lista, O(n²)** en el peor caso; con ≤ 600 es despreciable) y los de «sin» recientes; corta a `max_por_ejecucion`. (2) Bucle secuencial: `urllib.request.urlopen(.../front-250, timeout 30)`, comprueba tipo `image/jpeg|png` y ≥ 500 bytes, escribe el fichero y duerme `intervalo`. 404/400 → «sin» (60 días); 403/429/503 → **para** (`break`) sin apuntar; error de red → sigue. (3) Igual para revistas con `reducir()` (Pillow: `thumbnail(500)`, JPEG calidad 82), pero aquí 403/429/503 y **cualquier excepción** se apuntan como «sin» y **el bucle sigue**. (4) Escribe los JSON de «sin».
+Complejidad O(N + C) con C ≤ 600 + 400 peticiones secuenciales; tiempo dominado por la espera: 600 × (3 s + latencia).
+
+**Concurrencia.** Ninguna (un hilo; ritmo fijo). Los límites de `scraper/http.py` (candado por servidor) **no se aplican** porque usa `urllib` propio: si otra fase llamase a `coverartarchive.org` a la vez no habría coordinación (hoy no se solapan).
+
+**Caché / idempotencia / reanudación.** Idempotente por nombre de fichero (si existe, no se vuelve a pedir). Sin punto de control: los JSON de «sin» se escriben **solo al final**; si la fase muere (límite de 320 min), se pierde lo apuntado y se repiten los 404. Los JPG sí quedan, pero **la escritura no es atómica** y `existentes` solo mira el nombre: un fichero truncado por una muerte a mitad se daría por bueno para siempre. Cada ejecución solo copia hasta el tope; el resto, a la siguiente.
+
+**Escenarios.**
+- Nominal: «Portadas: 1278 copiadas, 74 por copiar» → 71 copiadas en **5 min 45 s** (medido en #89, con `intervalo` 1,2 s ⇒ ~4,9 s por portada ⇒ ~3,7 s de latencia real de la cadena de redirecciones). Con `intervalo: 3` se estima ~6,7 s por portada (sin medir).
+- Borde: 404 de CAA → «sin»; MBID repetido → una sola petición.
+- Esquina: `deezer.portada` presente → no se copia aunque CAA la tenga; `portada` vacía → ignorada; fecha mal escrita en «sin» → `ValueError` y se cae toda la fase (sin protección).
+- Error: CAA 503/429 → `break` sin apuntar nada (correcto, regla del usuario). Revistas: 403/429/503 → se apunta y **se sigue pidiendo al mismo sitio** (incumple «parar y avisar»; hasta 400 peticiones por ejecución a un host que ya bloqueó). Cualquier excepción (también un fallo de red pasajero o una imagen corrupta) bloquea esa portada **60 días**.
+- Sin red: todas las peticiones fallan; CAA no apunta nada; revistas apunta **las 400** como «sin» y las bloquea 60 días por un fallo que era de la red.
+- Fichero corrupto (`portadas_sin.json` truncado): `json.load` lanza y la fase falla.
+- Fase anterior incompleta: si `discos.json` es parcial, copia menos; no daña.
+- Contenido: el mayor fichero CAA pesa 2,8 MB (medido): los 20 más grandes suman 11,5 MB = **25 % de los 46 MB** con el 1,5 % de los ficheros (son JPEG con mucho EXIF); la rama `datos` guarda cada uno en git para siempre. Las de CAA no pasan por `reducir()`.
+
+**Rendimiento.** Fase de 6 min en #89 (medido en el registro: 15:36:55 → 15:42:44), casi todo esperas. Pendiente estable de 3 + 235 portadas (medido): la primera ejecución con `ext` tardará del orden de 235 × 6,7 s ≈ 26 min (estimación, sin medir).
+
+**Tolerancia a fallos.** CAA bien (para ante 429/503). Revistas mal (ver arriba). Sin alerta si la cobertura baja. No hay validación de que el JPG se pueda abrir.
+
+**Librerías y alternativas.** `urllib` (alternativa: la capa `scraper/http.py` con `robots.txt`, candado por servidor y caché), Pillow 13.0.0. Alternativas gratuitas: pedir `front-250` por la API `…/release/{mbid}/` en lote no existe; servir la imagen desde `https://archive.org` directamente sin copiar (el problema es la latencia); generar WebP/AVIF con Pillow (30–40 % menos), `srcset` ya existe para CAA 250/500. Servir las portadas desde un CDN gratuito de imágenes (Cloudflare) no cabe en la regla «solo GitHub».
+
+**Estado del arte.** Agregadores (Metacritic, AOTY, RYM) alojan sus propias portadas con varias resoluciones y las precalientan; lo habitual es copiar y normalizar a 2–3 tamaños WebP al ingerir, que es lo que se hace aquí a medias.
+
+**Configuración / código.** Sin dato escrito en el código salvo: `500` px, calidad `82`, el límite de 8 MB de lectura, los códigos HTTP y `HOST_PROPIO` (lista de CDNs) y la carpeta; `max_ext_por_ejecucion` falta en `config.yaml`.
+
+**Tareas propuestas.**
+1. *Revistas: parar ante bloqueo y respetar robots* — pasar `copiar_ext` por `scraper/http.py` (o replicar `Bloqueado/Prohibido`): 403/429/503 detiene ese host en la ejecución; los fallos de red no se apuntan como «sin» → prueba con servidor falso que devuelve 403 y comprueba que no se piden más; 2 pasos; sin dependencias.
+2. *Escritura atómica y comprobación de imagen* (`.tmp` + `os.replace`, abrir con Pillow antes de guardar) y puntos de control de los JSON de «sin» cada 50 portadas → prueba de muerte a mitad; 1 paso.
+3. *Reducir las portadas CAA >100 KB* con `reducir()` y guardar WebP opcional → medir MB de `site/img/caa` antes/después (esperable −20 % de los 46 MB); 1 paso. Depende de 2.
+4. *Primera ejecución de `ext` controlada*: lanzar `--fases=portadas` una vez y medir tiempo y bloqueos (registro) → 1 paso (cuando las pruebas de 1 estén).
+5. *Tiempos por servicio*: registrar peticiones reales y espera por host de esta fase en `estado_pipeline.json` (ver D.9) → 1 paso.
+
+### D.3 Fase `web` (`scraper/web.py`, 817 líneas)
+
+**Negocio.** Convierte `data/discos.json` y la taxonomía en todo lo que lee la web estática: índice por año, índice de inicio, fichas, páginas de artista, listas, RSS, calendarios, páginas compartibles y la previa de `index.html`.
+
+**Entradas.** `discos.json`, `taxonomia.yaml`, `fuentes.yaml`, `mapeo_etiquetas.csv`, `listas_anuales.json`, `artistas.json` (12,3 MB), `popularidad.json`, `fama_artistas.json`, `parecidos_artistas.json`, `estado_fuentes.json` (de ahí sale «hoy» = `actualizado`, **no la fecha real**: hoy `2026-12-08`), `config.yaml → web`, y `site/index.html`, `site/img/caa`, `site/img/ext` (para decidir copias propias).
+
+**Salidas (medido, tras ejecutarla en local, 13.013 discos).**
+
+| Salida | Ficheros | Tamaño | Notas |
+|---|---:|---:|---|
+| `site/data/discos.json` (índice completo) | 1 | 5,0 MB (1,36 MB gz) | 384 B por disco; **ya no lo pide la web** |
+| `site/data/inicio.json` | 1 | 1,45 MB (405 KB gz) | 3.734 discos (desde `2026-06-24`) + total, años, meses |
+| `site/data/anio/AAAA.json` | 3 | 2,31 + 2,59 + 0,08 MB (gz 633 / 716 KB) | 2025: 5.888, 2026: 6.907, 2027: 218 discos |
+| `site/data/fichas/AAAA-MM-NN.json` | 867 | 19,5 MB (media 22,5 KB, máx. 68 KB; 18 KB gz el mayor) | 32 trozos por mes con hash FNV-1a; la nota del comentario «~10 KB» está desfasada |
+| `site/data/artistas/<clave>.json` | 8.240 | 12,7 MB (media 1,5 KB) | por artista; homónimos en un mismo fichero |
+| `site/d/<id>.html` | 13.013 | 13,2 MB (media 1 KB) | redirección con etiquetas OG |
+| `site/rss/*.xml`, `site/cal/*.ics` | 173 + 12 | 3,7 MB + 0,2 MB | uno por familia y subgénero |
+| `site/data/mejores`, `listas` | 7 + 8 | 0,6 + 0,8 MB | |
+| Sitio completo publicado | 23.684 | **108,6 MB** | límite de GitHub Pages: 1 GB |
+
+**Puesto del año** (`puestos_del_anio`, N9.80): para cada año ordena por (−puntos, fecha descendente) y guarda `puesto_anio` solo para los 100 primeros con puntos > 0 (`web.ranking_max.anio`); va en la ficha (no en el índice), así abrir un disco no baja el archivo del año (633–716 KB gz). O(N log N).
+
+**Algoritmo.** 1) Carga de todo (≈1,2 s). 2) Árbol de taxonomía en memoria (`familias`, `prestados`). 3) Un bucle sobre los discos (O(N·r), r = reseñas) que calcula: nota media por reseña (`nota_10`), nota ponderada bayesiana (`media_global`, `peso_prior`), `destacado`, `puntos`, señales de fama, etiquetas visibles, portadas (`_portadas` comprueba con `os.path.exists` si existe la copia propia: **2 llamadas al sistema por disco**, 26.000 en total) y arma el registro. 4) `compartir_fama_artista` O(N) y `fama` (posición por `bisect` en listas ordenadas, O(N log N)); `interes` por quintiles; `cortes_fama`. 5) Reparto en índice/ficha (`CAMPOS_FICHA`), `compactar` (portada abreviada `caa:`/`dz:` y sin valores por defecto), `puestos_del_anio`. 6) `_paginas_artista`: agrupa por clave de nombre; **`setdefault` construye la discografía del artista en cada disco aunque el artista ya exista** (trabajo de más proporcional a discos×discografía; despreciable hoy). 7) Escribe fichas, mejores, listas, `discos.json`, **vuelve a leer ese mismo fichero** para trocearlo en `anio/` e `inicio.json`. 8) `_precargar_portadas`, `_idiomas_en_html`, `_previa_portada` reescriben trozos de `index.html` con expresiones regulares; `_rss`, `_ics`, `_paginas_disco`. Complejidad total O(N log N); memoria 382 MB.
+
+**Concurrencia.** Ninguna. Tampoco hace falta: **7,5 s medidos en local** (15 s en Actions, #89) frente a 2 min 10 s que cuesta después subir sus ficheros a git (ver D.9).
+
+**Caché / idempotencia / reanudación.** Reconstruye todo desde cero y **borra y rehace** `fichas/`, `anio/`, `artistas/`, `d/` (`shutil.rmtree`). Idempotente: dos ejecuciones seguidas dan los mismos bytes **salvo los 12 `.ics`** (medido con md5 de 22.335 ficheros: `DTSTAMP` lleva la hora actual, así que cada carga cambia 12 ficheros aunque no haya datos nuevos). **No es atómica**: un corte entre `rmtree` y la última escritura deja la web sin fichas o sin artistas; si lo cortado fuese `publicar.yml`, el sitio se publicaría roto (el despliegue parte de lo que haya en `datos`, que solo se sube al terminar la fase, así que el riesgo real está en el árbol de trabajo, no en lo publicado). Sin reanudación.
+
+**Escenarios.**
+- Nominal: 13.013 discos, 23.684 ficheros, 7,5 s (medido).
+- Borde: años con <20 discos pasan a «Lo mejor» por listas; una fecha de 2027 tiene su propio `anio`.
+- Esquina: `descripciones` vacías, `resenas` sin nota, portada ausente (`None`), artista sin MBID (no tiene página), dos artistas con la misma clave (homónimos); `confianza_fecha` y `puntuacion` con listas vacías → todos con valor por defecto, comprobado en pruebas (`tests/test_web*.py`, no releídas una a una: sin medir su cobertura).
+- Error: JSON corrupto → `ValueError` y fase `fallida`. `artistas.json`, `popularidad.json`, `fama_artistas.json` **ausentes se tratan como `{}` sin aviso**: la web se genera con fama 0 y sin país/discografía y la fase da éxito (la comprobación `fama_cobertura`, `origen_artistas` de `validar` lo detectaría después).
+- Sin red: no la usa.
+- Fase anterior incompleta (p. ej. `artistas` parada): se publica lo que haya; el campo `actualizado` toma la fecha de `estado_fuentes.json`, que solo la escribe `recoger`.
+- **`site/index.html` no existe o le faltan los marcadores `<!-- previa:inicio -->`**: las funciones de previa **salen sin hacer nada y sin avisar**.
+
+**Rendimiento.** 7,5 s y 382 MB (medido). Lo caro no es generar, es **guardarlo**: ~24.000 ficheros por fase en un repositorio de 1,2 GB (hallazgo de §4.2), y 108,6 MB que viajan en cada despliegue de Pages.
+
+**Tolerancia a fallos.** Un fallo detiene el pipeline (la fase es crítica, correcto). No hay validación de salida dentro de la fase (la hace `validar`/navegador después). La fase `web` se puede relanzar sola con `--fases=web` (así se hizo en #93), pero ver D.0.4 y D.0.8.
+
+**Configuración / código.** En `config.yaml`: `web.*`, `ranking_max`, `previa_tarjetas`, `inicio_meses`, `citas_dias`. Escrito en el código: `TROZOS_FICHA = 32`, tope de 150 entradas de «Lo mejor» por listas, `20` discos mínimos para un año «con datos», tamaños de `srcset` (250/350/500, 350/700), el `sizes` de la rejilla, `max 10` etiquetas, `len(n)>30`, `"https://f\d.bcbits.com"` y las listas de hosts, y el código de FNV-1a duplicado en `app.js` (deben coincidir: hay prueba).
+
+**Librerías y alternativas.** Biblioteca estándar. Alternativas: plantillas Jinja2 para el HTML (hoy cadenas f), generar en **un solo fichero SQLite/Parquet** y servirlo con `sql.js`/DuckDB-WASM (descarga de un fichero único por consulta en lugar de 867 trozos; requiere reescribir `app.js`), o un generador estático (Eleventy, Astro) que ya implementan «build incremental» por contenido; no compensa con 8 s de build. Lo valioso: **no escribir lo que no cambia** (comparar hash antes de escribir) para que git guarde solo diferencias, y **dejar de versionar los 24.000 ficheros derivados** (regenerarlos en `publicar.yml`).
+
+**Estado del arte.** Los sitios estáticos de datos (p. ej. Datasette Lite, Observable Framework) publican el dato en un formato columnar y generan páginas al construir; GitHub Pages admite hasta 1 GB y 10 min de despliegue. Con 108 MB y 7,5 s, la arquitectura actual está bien dimensionada para la web; el coste está en git y en el acoplamiento con la cola de datos.
+
+**Tareas propuestas.**
+1. *Publicar sin repetir la recogida*: en `publicar.yml`, tras `superponer`, ejecutar `python -m scraper.web` completo (en lugar de `--previa`); la prueba `pruebas.yml → web` ya lo hace y funciona. Se valida comparando el sitio generado con el de `datos` (md5) y con la comprobación `web_publicada`; 1 paso; riesgo: los datos de `datos` deben ser coherentes (hoy lo son); depende de nada.
+2. *Dejar de guardar en `datos` lo que se regenera* (`site/d`, `site/data/{anio,fichas,artistas}`, `rss`, `cal`, `discos.json`): quitar de `datos_de_la_rama`/`GIT_RUTAS` y generarlos en publicar/pruebas → mide el tamaño del repositorio y el tiempo de `git_guardar` (hoy 2 min 10 s para la fase `web`); 3 pasos; depende de 1.
+3. *ICS estables*: `DTSTAMP` = `actualizado` a las 00:00Z en lugar de «ahora» → md5 idéntico en dos ejecuciones; 1 paso.
+4. *Escritura atómica por directorio* (generar en `site/.nuevo` y renombrar) → prueba de corte; 1 paso.
+5. *Dejar de generar `site/data/discos.json`* o convertirlo en un fichero de prueba (`tests/` y `validar` lo leen): 5 MB menos por despliegue y por commit; 2 pasos.
+6. *Avisos en lugar de silencio* cuando faltan `artistas/popularidad/fama` o los marcadores de `index.html` (fallo si faltan y el modo no es `--previa`) → 1 paso; ligado a la tarea 2 de D.1.
+7. *Medir la cobertura de pruebas de `web.py`* (`pytest --cov=scraper.web`) y completar esquina → 1 paso.
+
+### D.4 Fase `referencias` (`scraper/referencias.py`, 116 líneas)
+
+**Negocio.** «¿Perdemos discos?»: lee la lista de novedades de una referencia independiente (hoy **solo Metacritic**, 3 páginas de «current-year/new») y, para cada disco, decide si está en la web, es reedición/caja, lo vimos y descartamos (y por qué), es de otro género o es **perdido**. Alimenta `validar` (`perdidos_reportados`, `famosos_presentes`).
+
+**Entradas/salidas.** `config.yaml → validacion.referencias`, `discos.json`, `descartados.json`, `mapeo_etiquetas.csv`, taxonomía, `data/cache/musicbrainz.json`. Escribe `data/referencias.json` y actualiza la caché de MusicBrainz. Resultado medido (8-dic): 151 discos → 113 en la web, 23 descartados, 7 no nuevos, 3 perdidos, 4 sin género, 1 fuera de género.
+
+**Servicios y límites.** *Metacritic* (HTML; 3 peticiones, vía `Navegador` que respeta `robots.txt`, intervalo por servidor y bloqueos → «parar y avisar»); *MusicBrainz* (hasta 2 llamadas por disco no encontrado: disco y artista; 1,1 s entre llamadas, caché propia con caducidad). **No usa Wikipedia** (el enunciado de esta línea la daba por posible; no es así). No se ha verificado hoy `robots.txt` de Metacritic (sin medir).
+
+**Algoritmo.** Para cada página: expresión regular `ref.enlace` sobre el HTML, claves normalizadas `clave_nombre`; cada elemento se clasifica por orden: `en_web` (diccionario por clave, O(1)) → reedición/caja (regex de config + regex fija `rx_extra` + `motivo_no_nuevo`) → `descartado` (diccionario) → consulta MusicBrainz: `buscar(completar=False)`, si no hay artista `buscar_artista`, y géneros del artista (`generos` o `etiquetas`); decide `de_las_nuestras` mirando el primer género o ≥ mitad de los cuatro primeros. Complejidad O(R) con R ≈ 150 y como mucho 3 llamadas por elemento.
+
+**Concurrencia / caché / reanudación.** Secuencial. Caché de MusicBrainz con `mb.guardar()` después de cada referencia; no hay caché de la lista (la capa HTTP guarda la página 20 h). Idempotente (sobrescribe el JSON; **no atómico** salvo que `guardar_json` lo sea: **sin comprobar**).
+
+**Escenarios.**
+- Nominal: 16 s (medido en #89: 15:42:59 → 15:43:15).
+- Borde: la página 2 o 3 devuelve ≠ 200 → devuelve los items ya leídos con el estado «HTTP n en la página k» (parcial pero no falla).
+- Esquina: Metacritic cambia el formato de enlace → 0 items y estado «ok»: **el resultado es «sin discos perdidos» y sale verde** (la comprobación debería exigir ≥ N items). Año nuevo: `current-year` cambia solo el 1-ene y deja en 0 los discos del año anterior que sí cuentan en nuestra ventana.
+- Error: bloqueo/captcha → `Bloqueado`, estado «bloqueada», se escribe el JSON con 0 items y se sigue (cumple la regla). Un `KeyError` en un config mal escrito sí tumba la fase.
+- Sin red: `leer_referencia` captura solo `Bloqueado`/`Prohibido`; un error de conexión de `requests` **se propaga y la fase falla** (comprobado en el código: no hay `except` para `ConnectionError`; **sin probar**).
+- Fase anterior incompleta: si `clasificar`/`mapear` no corrió, `nuestra()` solo usa alias y genéricas → más «fuera_de_genero» falsos; si `discos.json` es parcial, aparecen falsos «perdidos».
+
+**Rendimiento.** 16 s (medido, #89); casi toda la espera son las 3 páginas y las llamadas a MusicBrainz no cacheadas.
+
+**Tolerancia a fallos.** Fase de control: si falla, **impide `validar`, `auditoria` y el aviso**. Debería ser no crítica (misma tarea que D.1.1).
+
+**Configuración / código.** `rx_extra` (`box set|super deluxe|…`) y los umbrales 0,9 de similitud, `[:4]` géneros, `[:8]` etiquetas están en el código y deberían ir a `config.yaml` (el resto de reglas ya está).
+
+**Librerías y alternativas.** `requests` vía `Navegador`. Alternativas gratuitas para una segunda referencia independiente: listas de novedades de **ListenBrainz** (`/1/explore/fresh-releases`) y **MusicBrainz** (ya cubierta por `radar_musicbrainz`), Bandcamp Daily/Pitchfork (HTML), AOTY/RYM/AllMusic **bloquean** (no usar). Verificar términos de uso de cada una antes de adoptarlas.
+
+**Estado del arte.** Medir «recall» frente a una fuente de verdad externa es la práctica estándar en agregadores; una sola referencia con 151 discos da un intervalo de confianza amplio (±8 puntos con 3 perdidos de ~130 relevantes; cálculo propio, sin medir con más datos).
+
+**Tareas propuestas.**
+1. *Exigir un mínimo de elementos y capturar errores de red* (si leyó < N, estado «aviso»; `ConnectionError` → estado «error» sin tumbar la fase) → prueba con respuesta vacía y con red caída; 1 paso.
+2. *Segunda referencia independiente* (ListenBrainz `fresh-releases`, ya usado en `radar`): reduce la dependencia de Metacritic → comprobación `perdidos_reportados` con 2 fuentes; 2 pasos; depende de 1.
+3. *`current-year` → ventana de fechas de `config.yaml`* (leer también el año anterior hasta mediados de año) → prueba con fecha simulada del 3-ene; 1 paso.
+4. *Reglas fijas de `rx_extra` a configuración*; 1 paso (trivial).
+
+### D.5 Fase `validar` (`scraper/validar.py`, 1.510 líneas)
+
+**Negocio.** Comprueba cada requisito de `data/requisitos.yaml` (233+ con 78 comprobaciones de código y resultados de la prueba en navegador), escribe `data/validacion.json`, `docs/validacion.md`, `data/historial_validacion.json` y `docs/estado.md`; sirve de **puerta de publicación** (`--puerta`, `--fase W2`) y avisa de saltos bruscos frente a la ejecución anterior.
+
+**Aclaración importante sobre «los ~6 min».** **`validar.py` no tarda 6 min: tarda 5,7 s** (medido en local: contexto 1,2 s + 78 comprobaciones 5,0 s; 23 s en Actions, #89). Lo que tarda ~6 min es el **paso «Validación automática» de `semanal.yml`**, que incluye (medido en #89): `npm install` 8 s, `playwright install --with-deps chromium` ~0,5 min, **`web.mjs` ≈ 4 min 54 s**, Lighthouse ~34 s y `validar` ~0,5 min. La mayor parte es el navegador, no la validación de datos.
+
+**Entradas/salidas.** Todos los `data/*.json`, `site/data/discos.json`, `data/validacion_web.json` (resultado del navegador), `peticiones.yaml`, `tareas.yaml`, `docs/*`. Salidas: los 3 ficheros + `estado.md`. Código de salida: 0 siempre salvo `--puerta`/`--fase` (1) y `--estricto`.
+
+**Algoritmo.** `Contexto` carga una vez los datos principales (1,2 s; 393 MB). `ejecutar()` llama una a una a las 78 funciones decoradas con `@comprobacion` (cada una captura sus excepciones y las convierte en «fallo»: una rota no tumba las demás); luego, por requisito, toma el **peor** estado de sus comprobaciones (`ORDEN`), agrupa por capa y por fase (`fases:` de `requisitos.yaml`) y calcula el estado de cada petición. `historial` compara cifras por familia/fuente/motivo con la última ejecución **del mismo modo** (umbral `salto_max_pct: 30`, solo si el valor anterior ≥ 20) y guarda las últimas 104. `puerta` exige que cumplan todas las fases de `publicacion.fases` (W1–W12) salvo `aceptados` (vacío hoy). Complejidad: lineal por comprobación; las más lentas: `duplicados_parecidos` 0,79 s, `famosos_presentes` 0,56 s, `cobertura_universo` 0,46 s (medido). Nada es cuadrático de forma relevante.
+
+**¿Se puede paralelizar?** La parte Python **no hace falta** (5 s). La del navegador **sí**: `web.mjs` ya admite `WEB_PARTE=A|B|C` y `tests/e2e/web_paralelo.sh` lo lanza en 3 procesos; **`semanal.yml` no lo usa** (ejecuta `web.mjs` entero, una sola vez, en serie). En Pruebas la versión paralela tarda 4 min 47 s (medido: `La web en móvil y escritorio` 15:32:14 → 15:37:01), frente a 4 min 54 s en serie en #89: **la ganancia medida es prácticamente nula**, por lo que o las tres partes están muy desiguales o el cuello es la carga de datos (sin medir por parte; hace falta registrar el tiempo de A, B y C).
+
+**Concurrencia / caché / reanudación.** Sin concurrencia. Idempotente. **No atómico** (se escribe `validacion.json`, luego `validacion.md`, luego `estado.md`). Sin reanudación (no la necesita).
+
+**Escenarios.**
+- Nominal: 219 ok, 5 aviso, 1 fallo, 54 sin comprobar (medido hoy en local, sin `validacion_web.json` de esta carga).
+- Borde: sin `validacion_web.json` (primera vez) → `sin_datos`; con fichero pero sin la clave → `sin_comprobar`.
+- Esquina: una comprobación que lanza → «fallo» con el texto del error; un requisito sin comprobaciones → `sin_comprobar`.
+- Error: `requisitos.yaml` o `config.yaml` corrupto → la fase falla (no hay `try`). Datos ausentes → muchas comprobaciones salen «sin_datos» y la **puerta puede abrirse si esas fases no figuran en `publicacion.fases`** (sin comprobar caso a caso).
+- Sin red: no usa red.
+- Fase anterior incompleta: refleja los fallos (es su función); **pero el navegador que lee es el de la ejecución anterior** (D.0.5).
+
+**Rendimiento.** Python 5,7 s (medido). Todo el paso 5,1–6,2 min (medido en #89, #93, #96). Coste en Actions: ~6 min × cada ejecución diaria aunque no haya cambios (8,0–8,6 min por día vacío, medido en #90–#92).
+
+**Tolerancia a fallos.** El paso está en `continue-on-error: true` y todos los comandos con `|| echo`: **cualquier fallo se vuelve verde**, incluidos los dos mortales de D.0 (3 y 6). El resumen de la ejecución sí lista los 🔴.
+
+**Configuración / código.** Umbrales en `config.yaml → validacion`; en el código quedan números sueltos (`[:10]` ejemplos, `104` entradas de historial, `>= 20`, 30 %). El módulo mezcla 78 comprobaciones de dominios distintos en un solo fichero de 1.510 líneas.
+
+**Librerías y alternativas.** PyYAML y `json`; `jsonschema` está en `requirements-dev.txt` pero **no se usa** para validar el esquema de `discos.json`. Alternativas: Great Expectations / Pandera (esquemas y expectativas declarativas), Soda Core; para la web, Playwright test runner con `--shard=1/3` (reparte pruebas entre procesos o máquinas sin script propio) y Lighthouse CI.
+
+**Estado del arte.** «Validar el dato antes de publicarlo» (contratos de datos, data tests de dbt) con umbrales y tendencias; aquí existe, con la ventaja de que cada requisito del usuario está enlazado a su prueba. Falta una **validación de esquema** estricta (tipos y claves obligatorias) como primera barrera, que habría detectado antes los casos de «cero datos».
+
+**Tareas propuestas.**
+1. *Orden correcto*: mover la prueba en navegador antes de `validar` y `auditoria`, o ejecutar `auditoria` también al final del paso y subir `docs/auditoria-mensajes.md` → comprobar que `auditoria` refleja el resultado de la misma ejecución; 1 paso.
+2. *El paso de validación no puede dar verde si no subió*: usar `git stash`/`git add -A && git commit` sobre un árbol limpio (o `git pull --rebase --autostash`) y `exit 1` si los 3 intentos fallan → prueba simulando un árbol sucio; 1 paso. Soluciona D.0.3.
+3. *Partes del navegador en paralelo en `semanal.yml`* y registrar tiempo de A, B y C → medir la reducción (objetivo < 3 min); 1 paso.
+4. *No repetir el navegador si los datos no cambiaron* (hash de `site/data/*.json`+`index.html` guardado en `data/`): las ejecuciones diarias vacías pasan de 8 a ~2 min → medir minutos mensuales; 1 paso.
+5. *Esquema de `discos.json`* (jsonschema, ya instalado) como comprobación P0 con mínimos (≥ N discos, claves obligatorias) → prueba con fichero vacío; 1 paso.
+6. *Dividir `validar.py`* por capas (sin cambiar resultados; hay `COMPROBACIONES` por decorador) → misma salida md5 antes/después; 2 pasos (bajo valor, al final).
+
+### D.6 Fase `auditoria` (`scraper/auditoria.py`, 125 líneas)
+
+**Negocio.** Cruza cada petición del usuario (`peticiones.yaml`) con sus requisitos y con la evidencia real: «navegador» (pasa una prueba en navegador), «datos», «sin prueba», «fallo», «pendiente del plan», «rechazada». Escribe `docs/auditoria-mensajes.md` y `data/auditoria_mensajes.json`. Alimenta la comprobación `peticiones_registradas` (P9).
+
+**Entradas/salidas.** `peticiones.yaml`, `requisitos.yaml`, `plan_cierre.yaml`, `validacion.json`, `validacion_web.json`. **No usa `scraper.config`**: las rutas están escritas en el código (`RAIZ / "data/…"`); lee `validacion_web.json` con `json.loads` directo (si falta, **`FileNotFoundError` y la fase falla**).
+
+**Algoritmo.** Para cada petición y cada requisito, `evidencia_requisito` recorre sus comprobaciones y toma el peor nivel (`ORDEN`). **`pendientes_del_plan()` relee y parsea `plan_cierre.yaml` por cada requisito sin comprobaciones** (O(P·R) lecturas de disco; hoy despreciable). Complejidad O(P·R·c). Escribe el md y el json no atómicamente.
+
+**Concurrencia / caché / reanudación.** Ninguna; idempotente.
+
+**Escenarios.** Nominal 0,4 s (medido). Falta `validacion.json` o `validacion_web.json` (primera ejecución, o una `--fases=auditoria` suelta): **la fase falla** y, al ser la última, deja la ejecución en «fallida» aunque todo lo demás esté bien. Petición con un requisito inexistente → «sin_prueba» (no cae). `requisitos` vacío → nivel «sin_prueba». Es una fase de documentación: **si falla no debería marcar la carga como fallida**. `tests/test_*` y `pruebas.yml` la ejecutan antes de las pruebas (`python -m scraper.auditoria > /dev/null`).
+
+**Rendimiento.** 0,4 s local; 5 s en #89 (incluye arranque).
+
+**Configuración / código.** Rutas y la lista de niveles (`ORDEN`, `ETIQ`) fijas en el código; el mensaje «lo ha dicho el usuario» está bien.
+
+**Alternativas / estado del arte.** Es una «matriz de trazabilidad requisito→prueba» (como en ISO 26262/DO-178): lo habitual es generarla en CI y fallar si hay requisitos sin prueba; aquí informa pero no bloquea (la puerta usa `validar`, no la auditoría).
+
+**Tareas propuestas.**
+1. *Rutas por `config.yaml` y tolerancia a ficheros ausentes* (tratar `validacion_web.json` ausente como `{}`) → prueba sin el fichero; 1 paso.
+2. *Fase no crítica* (misma que D.1.1) y ejecutar al final del paso de validación (D.5.1); 1 paso.
+3. *Leer `plan_cierre.yaml` una sola vez*; 1 paso (trivial).
+
+### D.7 Workflows
+
+**D.7.1 `semanal.yml` — «Actualización de datos y web» (224 líneas)**
+
+- *Negocio.* La carga de datos: recoger → … → auditoria, validación en navegador y publicación. Una sola tarea (`datos`) con 14 pasos.
+- *Disparadores.* `schedule` 04:47 UTC diario (reanudar) y sábados 05:23 UTC (semanal incremental); `workflow_dispatch` con `modo` (incremental · completa · publicar), `fases`, `solo`, `fechas`. Los parámetros se validan con un `case` (solo letras, cifras y `_,:-`). **Nota**: la hora del cron real no se respeta (11–17 h de retraso medido en 4 de 4 ejecuciones del 8 al 11-dic).
+- *Permisos.* `contents: write, pages: write, id-token: write, actions: write` (los dos primeros ya no hacen falta: la semanal no despliega; `actions: write` sirve para lanzar `publicar.yml`). Principio de mínimos privilegios: sobrantes `pages` e `id-token`.
+- *Concurrencia.* Grupo `datos`, `cancel-in-progress: false`. **GitHub guarda como mucho UNA ejecución en espera por grupo y cancela las anteriores en espera** (documentación actual de GitHub, verificada el 14-dic; opción `queue: max` hasta 100). Medido: **30 de 97 ejecuciones acabaron «cancelled»** (29 `workflow_dispatch` + 1 `schedule`), muchas por esto o por cancelaciones manuales; tiempo perdido por cancelaciones: sin medir con exactitud.
+- *Tiempos.* `timeout-minutes: 340` (máximo de GitHub 360); el paso de fases lleva `timeout -s TERM 320m` (código 124 → aviso, no error). Medido: #96 duró 327,9 min (320,0 de fases + 6,2 de validación + 1,3 de preparación).
+- *Preparación (medido #96).* `checkout` (`ref: datos`, `fetch-depth: 0`, historial de 1,2 GB) **47 s**; `pip` 7 s; sincronizar código 2 s; restaurar caché 27 s (365 MB).
+- *Cachés.* `lecturas-${run_id}` con `data/cache/http` (127.000 ficheros) y `data/cache/lecturas`; `restore-keys: lecturas-`. Ver D.0.1 y D.0.2. Tamaño medido 349–371 MB. Caduca a los 7 días y el límite por repositorio es de 10 GB (no se pudo leer el uso real: el proxy rechaza `/actions/cache/usage`).
+- *Qué sube y dónde.* `pipeline --git` hace `git add -A -f data docs site/data site/rss site/cal site/img site/index.html` y `push` a **`datos`** al acabar **cada fase** (4 reintentos con `pull --no-rebase` y resolución de uniones). El paso de validación sube 6 ficheros y `docs/capturas` con `-f`. **No sube nunca a `main`.**
+- *Si falla / se cancela.* Un fallo de fase: el pipeline devuelve 1, el paso falla, pero `Validación`, `Guardar caché` y `Resumen` llevan `if: always()`. **Una cancelación manual (como #97) mata el trabajo: los pasos con `always()` no llegaron a ejecutarse** (medido: `Validación` y `Guardar caché` con `started_at` nulo), así que se pierden la caché y la validación. Un `timeout` de GitHub a los 340 min sería igual (sin medir). La parada a los 320 min: ver D.0.3 y el hallazgo 6 de §4 (la fase cortada no guarda nada y el estado queda «en_curso»).
+- *`Pedir la publicación`* se ejecuta con `if: success()` también tras una parada parcial, y dispara `publicar.yml` sobre `main` (inofensivo: publica lo ya guardado).
+- *Claude (plan Pro).* Pasos condicionados a `CLAUDE_CODE_OAUTH_TOKEN`; hoy sin token (saltados en #89 y #96).
+- *Minutos.* Suma medida de las 97 ejecuciones (`updated_at − run_started_at`): **4.253 min** (≈71 h) en 15 días; repositorio público (`private: false`): minutos gratuitos. Diaria vacía: 8,0–8,6 min (medido).
+- *¿Se puede publicar la fase `web` sin repetir la recogida?* **Sí, técnicamente ya se hace**: `modo=incremental`/`fases=web` ejecuta solo `web` en 2,3 min (#93, medido) y luego 6 min de navegador; pero **cuesta el viaje completo** (checkout 47 s + validación 6 min + commit 2 min 10 s) y **espera en la cola `datos`** si hay una carga larga. La salida buena es D.3.1: `publicar.yml` regenera la web con `scraper.web` (7,5 s).
+- *Librerías y alternativas.* `actions/cache@v4`, `anthropics/claude-code-action@v1`; no hay `fail-fast`/matriz. Alternativas: caché por **artefacto de release** (`gh release upload`, sin límite de 10 GB ni de ramas) o `actions/upload-artifact` entre trabajos; dividir el trabajo en **varios jobs** (recoger | enriquecer… | web+validar) con `needs`, guardando el estado intermedio como artefacto; `queue: max` en `concurrency`.
+- *Tareas propuestas.*
+  1. *Arreglar el guardado de la caché*: comprimir antes (`tar` con un único `.tar.zst` de `data/cache/http` y cachear ese fichero) o dividir en trozos y pasar al fichero único → comprobar «Cache saved» y que #N+1 restaura lo de #N; 1 paso. **Prioritaria.**
+  2. *Cache entre ramas*: guardar siempre con clave de `main` (lanzar la carga desde `main`/`datos`, no desde `claude/…`) o usar el release como almacén → medir que una completa desde `claude/…` restaura la última; 1 paso (depende de 1).
+  3. *Parada a los 320 min con guardado*: tratar SIGTERM en el pipeline (`signal.signal`) y subir lo hecho de la fase en curso (`git_guardar`), resultado «parcial» (no «success»); 3 pasos (necesita el punto de control de cada fase, línea B/C).
+  4. *Validación y guardado sin árbol sucio* (D.5.2) y que el paso falle si no se sube.
+  5. *Minutos*: ejecutar el navegador solo si cambian los datos (D.5.4) y no hacer la «diaria vacía» si no hay estado a medias (solo un `curl` al cron, o un `if` con `git diff` previo) → ahorro esperado ≈ 7 min × 30 días; 1 paso.
+  6. *Permisos mínimos*: quitar `pages` e `id-token` de `semanal.yml`; 1 paso (trivial).
+  7. *`queue: max`* y/o nombre de grupo distinto para la fase `web` (N9.81-A decide) → no se cancelan peticiones en espera; 1 paso.
+  8. *Histórico de tiempos por fase* en `data/historial_fases.json` que no pise `estado_pipeline.json` (D.0.4); 1 paso.
+
+**D.7.2 `universo.yml` — «Universo de discos» (43 líneas)**
+
+- *Negocio.* Cuenta cuántos álbumes se publican en el mundo cada mes y cuáles llevan etiquetas de nuestros géneros (`data/universo_mb.json`, 1,6 MB), para medir cobertura (`cobertura_universo`).
+- *Disparador.* `schedule` día 8 de cada mes 03:17 UTC y a mano. **Nunca ha corrido por `schedule`** (solo las 3 manuales del 8-dic; el cron cayó en el 8-dic y era el mismo día).
+- *Permisos / concurrencia.* `contents: write`; grupo propio `universo` (no bloquea la carga). Timeout 150 min.
+- *Tiempos medidos.* Leer el volcado: 13 min 44 s (#1) y 21 min 47 s (#3); `Guardar en datos` 43–46 s. Una de las tres falló a los 1,4 min (sin causa visible en el registro del paso; sin determinar).
+- *Qué sube.* Solo `data/universo_mb.json` a `datos` (checkout de `main`, `git checkout -B datos origin/datos` con historial completo, 4 reintentos con `pull --rebase`). Si se cancela, no guarda nada (no hace falta: no hay estado). Conflicto con `semanal.yml`: ambos empujan a `datos`; el reintento `pull --rebase` lo resuelve si tocan ficheros distintos (sí).
+- *Servicio.* `data.metabrainz.org` (volcado completo, ~8 GB bzip2 en streaming, un hilo). El volcado se publica dos veces por semana; el día 8 siempre hay uno nuevo.
+- *Alternativas.* El volcado JSON de `release-group` (~1 GB) sería ~8 veces menor y se podría reutilizar para el emparejado de `recoger` (N9.81-B); `bz2` en un hilo es el cuello (sin medir con `pbzip2`/`lbzip2`, que paralelizan).
+- *Tareas propuestas.* (1) Cambiar a `release-group.tar.xz`/JSON (si N9.81-B lo adopta, compartir la descarga) → tiempo < 8 min y cobertura igual; 2 pasos. (2) Primera ejecución por `schedule` observada y registro de fallos (la fallida del 8-dic) → 1 paso.
+
+**D.7.3 `publicar.yml` — «Publicar la web» (82 líneas)**
+
+- *Negocio.* Despliega en GitHub Pages: código de `main` + datos de `datos` encima (`scraper.ramas superponer`) + previa regenerada (`scraper.web --previa`).
+- *Disparadores.* `push` a `main` con cambios en `site/**`, `workflow_dispatch` (lo llaman `semanal.yml` y `publicar-rama.yml`). Permisos `contents: read, pages: write, id-token: write, actions: read`. Concurrencia: grupo `publicar`, sin cancelar.
+- *Tiempos.* 79 ejecuciones, mediana **3,2 min**, máximo 6,5 min (medido, `updated_at − run_started_at`); 77 con éxito, 1 en curso, **0 fallos**. Total 259 min.
+- *Pasos y duración.* checkout con `fetch-depth: 0` de `main` (historial de código), `pip install`, `fetch datos`, `superponer` (5,9 s con la caché HTTP excluida; **sin `--excluir`, trae la caché HTTP también**: comprobar), `--previa`, subida del paquete, espera a que aparezca (hasta 2 min), despliegue con **un segundo intento** si falla, 30 s de espera y prueba en vivo (`vivo.mjs`, Playwright, es y en).
+- *Qué sube.* Nada a git; solo el paquete de Pages (**108,6 MB**, 23.684 ficheros; límite 1 GB).
+- *Si falla / se cancela.* El sitio sigue siendo el anterior (despliegue atómico de Pages). Si la prueba en vivo falla, la ejecución sale roja, pero **el sitio ya está publicado** (la prueba es posterior al despliegue): no hay «revertir».
+- *Idempotencia.* Se puede relanzar siempre. Dos publicaciones simultáneas se encolan (grupo).
+- *¿Publicar la fase `web` sin la recogida?* Aquí es donde cabe: cambiar `--previa` por `python -m scraper.web` (D.3.1). Hay un matiz: `web.py` usa `estado_fuentes.json` para la fecha «hoy» (la de la última recogida), por lo que el sitio no cambiaría de día sin recogida; es el comportamiento actual.
+- *Tareas propuestas.* (1) D.3.1. (2) Subir `superponer --excluir=data/cache/http/` también aquí si hoy no lo lleva (ahorra descargar 127.000 ficheros): medir segundos del paso; 1 paso. (3) Prueba en vivo **antes** de «publicar a todos» (entorno de previsualización o despliegue a una URL previa) y revertir si falla; 3 pasos, bajo valor con 0 fallos medidos.
+
+**D.7.4 `publicar-rama.yml` — «Publicar la rama de trabajo» (96 líneas)**
+
+- *Negocio.* Tras un `Pruebas` en verde en una rama `claude/**`, une `main` (solo en la copia de prueba), pasa la prueba en navegador y la puerta de validación y, si cumple, abre PR, fusiona en el servidor y pide la publicación.
+- *Disparadores.* `workflow_run` de «Pruebas» (rama `claude/**`) y `workflow_dispatch`. Permisos `contents: write, pull-requests: write, actions: write`. Concurrencia `publicar-rama`, sin cancelar. Timeout 30 min.
+- *Medido (322 ejecuciones del 5 al 12-dic).* 166 con éxito, **83 saltadas** (Pruebas en rojo o nada que fusionar), **50 canceladas** (la cola de un solo hueco pendiente: cada envío nuevo cancela el pendiente anterior; correcto en este caso), 20 fallidas, 1 `startup_failure`. Mediana 4,0 min, máx 11,2; total 767 min.
+- *Pasos.* `unir_main` (resuelve conflictos de datos a favor de la rama; un conflicto de código para), `superponer --excluir=data/cache/http/`, `web_paralelo.sh` (3 procesos; fallos del navegador **no paran** el paso; decide `validar --puerta`), fusión por API con 8 reintentos y, si no hay PR, `merges`.
+- *Qué sube.* A `main` por fusión de servidor; **nada a la rama de trabajo ni a `datos`**.
+- *Si falla.* No toca `main`. Un fallo a mitad entre «fusionar» y «pedir publicación» deja `main` actualizado sin publicar hasta el siguiente envío (la publicación también se dispara con `push` a `site/**`).
+- *Riesgos.* La puerta confía en `validacion_web.json` generada en este mismo paso, por lo que aquí el orden **sí** es correcto (navegador → validar). La condición «fusionar si hay commits por delante» fusiona también cambios solo de documentos (por eso `main` se publica con cada apunte; consume 4 min cada vez).
+- *Tareas propuestas.* (1) Comprobar que `publicar-rama` no se ejecuta para envíos solo-documentos (`paths-ignore` en `pruebas.yml` ya evita `Pruebas`, así que `workflow_run` no se dispara: verificado en el código, **sin medir** en ejecuciones). (2) Registrar la causa de las 20 fallidas (sin clasificar en esta pasada) → 1 paso.
+
+**D.7.5 `pruebas.yml` — «Pruebas» (68 líneas)**
+
+- *Negocio.* En cada envío (menos `datos` y solo-documentos): trabajo `python` (pytest en paralelo con cobertura mínima 70 %) y trabajo `web` (web regenerada con el código de la rama y navegador en 3 procesos).
+- *Medido (644 ejecuciones).* 432 `push` con éxito, 148 con fallo (**23 %**), 7 canceladas; `pull_request` 48 éxitos y 6 fallos (de cuando existía ese disparador). Mediana de la ejecución completa 3,3 min; trabajo `python` ≈ 2 min (de ellos «Datos reales» 68 s + pytest 38 s; pip 9 s); trabajo `web` ≈ 6,5 min (pip 7 s, datos 78 s incluida `scraper.web`, Playwright 23 s, navegador 4 min 47 s). Total 2.910 min en 15 días; ejecutados en paralelo, los **minutos facturables son la suma de ambos trabajos** (≈ 8,5 min por envío).
+- *Permisos.* `contents: read`. Sin concurrencia definida: **dos envíos seguidos ejecutan dos veces todo** (7 canceladas hacen pensar que alguien cancela a mano; añadir `concurrency` con `cancel-in-progress: true` por rama ahorraría minutos; sin medir cuánto).
+- *Caché.* Solo `pip`. `superponer` trae `datos` con `--depth=1` (N9.70).
+- *Si falla.* Impide `publicar-rama`. `aviso.yml` avisa solo de fallos.
+- *Alternativas.* `playwright test --shard`, `pytest-xdist` (ya), `actions/cache` de los navegadores de Playwright (~23 s hoy), reutilizar `site` ya generado entre `publicar-rama` y `pruebas`: **`publicar-rama` repite el navegador entero** (~5 min) justo después de que `Pruebas` lo pasó (con los mismos datos y la misma rama): minutos duplicados (≈ 5 min por publicación; 166 publicaciones ⇒ ≈ 14 h; sin medir exactamente).
+- *Tareas propuestas.* (1) `concurrency: group: pruebas-${{ github.ref }}, cancel-in-progress: true` → medir minutos semanales; 1 paso. (2) `publicar-rama` reutiliza el resultado de `Pruebas` para el navegador y solo corre `validar --puerta` (necesita el `validacion_web.json` como artefacto de `Pruebas`) → ahorro ~5 min por fusión; 2 pasos. (3) Clasificar los 148 fallos por causa (código, datos de `datos`, red) → 1 paso.
+
+**D.7.6 `aviso.yml` — «Aviso de ejecuciones terminadas» (30 líneas)**
+
+- *Negocio.* Comenta en la PR #30 para despertar a la sesión cuando termina la carga, o cuando fallan Pruebas o la publicación de rama.
+- *Disparador.* `workflow_run` de tres workflows (completed). Permisos `pull-requests: write, issues: write, contents: read`. Sin concurrencia ni timeout (por defecto 360 min; el trabajo dura segundos).
+- *Medido.* 647 ejecuciones: 519 «skipped» (la condición `if` las salta) y 128 comentarios; medio minuto de media (≈ 72 min en total, casi todo de los 128 reales: 5,9 min el máximo — una espera de la API).
+- *Comportamiento.* Interpolar `${{ github.event.workflow_run.head_branch }}` **dentro de una orden de shell** es una vía de inyección si un nombre de rama contuviese comillas o backticks (la rama la crea quien tenga acceso de escritura; riesgo bajo, pero la práctica recomendada por GitHub es pasar el valor por `env:`). Además, **«Actualización de datos y web» avisa siempre**, también en las 8 min diarias vacías (ruido).
+- *Tareas propuestas.* (1) Pasar `head_branch`/`name`/`conclusion` por `env:` en vez de interpolarlos → `actionlint`/`zizmor` sin avisos; 1 paso. (2) Avisar de la diaria solo si no es una ejecución vacía (leer `data/estado_pipeline.json` o usar el código de salida 78/«neutral») → menos comentarios; 1 paso.
+
+### D.8 Servicios externos de esta parte
+
+| Servicio | Quién lo usa | Límite verificado/medido | Estado |
+|---|---|---|---|
+| Cover Art Archive / archive.org | `portadas` | «sin reglas de límite» pero 503 documentado; 429 medido a 1,2 s (config); redirección 307 | Respetado (`break` ante 403/429/503 en CAA) |
+| Sitios de revistas | `portadas` (ext) | Desconocido, sin `robots.txt` | **Incumple «parar ante bloqueo»**; sin ejecutar aún |
+| Metacritic | `referencias` | Vía `Navegador` (robots.txt, ritmo por host) | Funciona (151 discos) |
+| MusicBrainz | `referencias` | 1,1 s entre llamadas | Con caché |
+| GitHub Actions / Pages | workflows | Trabajo máx. 360 min; 1 trabajo en espera por grupo; Pages 1 GB; caché 10 GB y 7 días; repositorio público = minutos gratuitos | Cuota de caché no legible desde la sesión |
+| data.metabrainz.org | `universo` | Volcado completo ~8 GB | Funciona (15–22 min) |
+| Deezer | `web` (solo enlaza URLs del CDN) | Límite de 50/5 s **sin verificar hoy** | — |
+
+### D.9 Rendimiento y tiempos de esta parte (resumen)
+
+| Fase / paso | Tiempo | Cómo se midió |
+|---|---:|---|
+| informe | 1,9 s (Actions 2–4 s) | local y #89 |
+| portadas | 5,8 min por 71 copias (1,2 s de intervalo) | registro #89; hoy `intervalo: 3` ⇒ sin medir |
+| web (generar) | 7,5 s local · 15 s Actions | local y #89 |
+| web (subir a git: `git add -A -f` + commit + push de ~24.000 ficheros) | **≈ 2 min 10 s** | `estado_pipeline.json`: fin de la fase `web` 21:20:04 → fin de ejecución 21:22:14 (#93); no se separó el `git add` del `push` |
+| referencias | 16 s | #89 |
+| validar (Python) | 5,7 s local · 23 s Actions | local y #89 |
+| auditoria | 0,4 s local · 5 s Actions | local y #89 |
+| navegador de validación (`web.mjs` en serie) | 4 min 54 s | #89 |
+| paso «Validación automática» completo | 5,1–6,2 min | #89, #93, #96 |
+| Pruebas (python + web) | ≈ 2 + 6,5 min | #1 de la lista de ejecuciones |
+| Preparación de `semanal.yml` (checkout 47 s, pip 7 s, caché 27 s) | ≈ 1,5 min | #96 |
+
+Lo que **no** se pudo medir y por qué: llamadas reales por servicio y caché de `portadas`/`referencias` (el registro no las separa); tiempo del `git add` frente al `push`; el tiempo de cada parte A/B/C del navegador; el uso real de la caché de Actions (el proxy de la sesión rechaza `/actions/cache`); `referencias` y `portadas` contra la red (no se lanzaron: no corresponden y respetan límites de terceros); los registros de #89 son de hace 4 días y la mayoría de las ejecuciones anteriores ya no tienen registro.
+
+### D.10 Resumen de tareas propuestas (para `data/tareas.yaml`; las crea quien tenga la lista, no esta sección)
+
+Prioridad alta: **D.7.1-1** (guardar la caché), **D.5.2/D.7.1-4** (validación no puede ocultar que no subió), **D.3.1** (publicar la web con `scraper.web` en `publicar.yml`), **D.2.1** (revistas: parar ante bloqueo), **D.7.1-3** (parada a 320 min con guardado, ligada a línea B/C).
+Prioridad media: D.1.1/D.6.2 (fases no críticas), D.1.2 (protección «cero datos»), D.1.3 (escrituras atómicas), D.3.2 (no versionar lo regenerable), D.5.1 (orden navegador→validar→auditoría), D.5.4/D.7.1-5 (no repetir el navegador si no hay cambios), D.7.1-8 (histórico de tiempos), D.7.5-1/2 (concurrencia de Pruebas y navegador duplicado en `publicar-rama`), D.7.1-2 (caché entre ramas).
+Prioridad baja: ICS estables (D.3.3), `discos.json` (D.3.5), reducción de portadas (D.2.3), `aviso.yml` por `env:` (D.7.6-1), permisos mínimos (D.7.1-6), `validar.py` por capas (D.5.6), segunda referencia (D.4.2).
+Total propuestas: 49 puntos agrupados en las 6 fases y 6 workflows (detalle en cada subsección).
 
 <!-- fin N9.81-D -->
 
