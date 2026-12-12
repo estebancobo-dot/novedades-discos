@@ -26,6 +26,7 @@ fases:
   W15: [X88, X89, X90, X91, X92, X93, X94, X95]      # listado principal completo (N9.47, N9.50–N9.61, docs/web.md)
   W17: [X100, X101, X102, X103, X104]      # rendimiento de carga (N9.73, N9.75, docs/web.md)
   W16: [X96, X97, X98, X99]      # ficha del álbum completa (N9.63–N9.69, docs/web.md)
+  W19: [X123, X124, X125, X126, X127, X128, X129, X130]      # página del artista, solo web (N9.88, A1–A16 de docs/web.md)
   W18: [X120, X121, X122]      # cabecera en una fila, teclado y filtro «Reseñado por» (N9.12, N9.22, N9.62, docs/web.md)
 requisitos:
 - id: R1
@@ -1740,3 +1741,51 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X122
+- id: X123
+  texto: 'A1 y A16: el foco no cae en el cuerpo al filtrar la discografía (vuelve al chip o al selector pulsado) ni al entrar en la página del artista (va al nombre), y <main> deja de ser aria-live: un solo aviso para lectores de pantalla'
+  origen: data/tareas.yaml (N9.88), docs/web.md
+  capa: web
+  comprobaciones:
+  - web:X123
+- id: X124
+  texto: 'A2 y A3: los chips de tipo llevan aria-pressed, una búsqueda sin resultados en la discografía lo dice y ofrece quitar filtros, un artista que no existe tiene mensaje propio (sin hablar de filtros) y un artista sin ficha de MusicBrainz lo explica'
+  origen: data/tareas.yaml (N9.88), docs/web.md
+  capa: web
+  comprobaciones:
+  - web:X124
+- id: X125
+  texto: 'A4, A7 y A8: la página del artista tiene un solo h1 con el nombre (la marca y la barra dejan de contar como encabezado), ningún disco sale a la vez como tarjeta y como fila de la discografía y los controles de orden tienen nombres distintos'
+  origen: data/tareas.yaml (N9.88), docs/web.md
+  capa: web
+  comprobaciones:
+  - web:X125
+- id: X126
+  texto: 'A5 y A6: sin controles táctiles menores de 24 px, selectores de 36 px o más, filas de discografía y enlaces de la cabecera de 44 px o más, y cabecera móvil de 480 px como mucho sin «Primer disco conocido»'
+  origen: data/tareas.yaml (N9.88), docs/web.md
+  capa: web
+  comprobaciones:
+  - web:X126
+- id: X127
+  texto: 'A9, A10 y A12: foto y fans por cada artista con el mismo nombre, enlaces externos (MusicBrainz por MBID; Bandcamp solo si el dato existe) con rel=noopener y aviso del tope de 100 discos de MusicBrainz con enlace al resto'
+  origen: data/tareas.yaml (N9.88), docs/web.md
+  capa: web
+  comprobaciones:
+  - web:X127
+- id: X128
+  texto: 'A11: tipo, orden y búsqueda de la discografía van en la dirección (dtipo, dorden, dq), sin «desde=» vacío, y la recarga los conserva'
+  origen: data/tareas.yaml (N9.88), docs/web.md
+  capa: web
+  comprobaciones:
+  - web:X128
+- id: X129
+  texto: 'A13 y A14: en escritorio el contenido del artista mide 1040 px como mucho con la cabecera en dos columnas; el presupuesto del artista (1,2 MB y LCP 2,5 s en la publicada) está escrito y rendimiento.cjs lo mide'
+  origen: data/tareas.yaml (N9.88), docs/web.md
+  capa: web
+  comprobaciones:
+  - web:X129
+- id: X130
+  texto: 'A15: contraste real (axe-core, color-contrast) sin fallos en la página del artista, con y sin homónimos, en móvil y escritorio'
+  origen: data/tareas.yaml (N9.88), docs/web.md
+  capa: web
+  comprobaciones:
+  - web:X130

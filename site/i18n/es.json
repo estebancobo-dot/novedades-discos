@@ -282,7 +282,7 @@
   "artista.res.ultimo": "Último disco",
   "artista.res.mejor": "Mejor valorado",
   "artista.res.resenas": "Reseñas",
-  "artista.res.listas": "Discos en listas de fin de año",
+  "artista.res.listas": "En listas del año",
   "artista.res.desde": "Primer disco conocido",
   "artista.res.ultimo_mejor": "Último disco y mejor valorado",
   "artista.res.nota": "Nota {n} · {r} reseñas",
@@ -357,5 +357,19 @@
   "estado.reintentar": "Reintentar",
   "hace.mes": "hace 1 mes",
   "hace.anio": "hace 1 año",
-  "ficha.ver_todas_listas": "Ver las {n} listas"
+  "ficha.ver_todas_listas": "Ver las {n} listas",
+  "artista.no_encontrado": "No tenemos ningún disco de «{nombre}». Puede estar escrito de otra forma o no ser de los estilos que seguimos.",
+  "artista.sin_mbid": "Sin discografía: este artista no está identificado en MusicBrainz, así que solo mostramos los discos que tenemos en Cara A.",
+  "artista.n_cara_a": {
+    "one": "{n} disco en Cara A",
+    "other": "{n} discos en Cara A"
+  },
+  "artista.en_mb": "MusicBrainz",
+  "artista.en_bc": "Bandcamp",
+  "artista.tipo_disco": "Tipo de disco",
+  "artista.disco_nada": "Ningún disco coincide con «{q}».",
+  "artista.tope_mb": "Mostramos los {n} primeros: MusicBrainz no entrega más por artista.",
+  "artista.tope_ver": "Ver el resto en MusicBrainz",
+  "dorden.discografia": "Orden de la discografía",
+  "dorden.cara_a": "Orden de los discos de Cara A"
 }

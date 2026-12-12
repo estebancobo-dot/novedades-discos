@@ -614,7 +614,8 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     await p.click('dialog#ficha #fichaArtista'); await p.waitForTimeout(300);
     await p.locator('.artista-cab .a-nombre').waitFor({ timeout: 8000 }).catch(() => {});
     const pag = { nombre: await p.locator('.artista-cab .a-nombre').innerText().catch(() => ''),
-      tarjetas: await p.locator('#contenido .tarjeta').count(), url: p.url().includes('artista=') };
+      tarjetas: await p.evaluate(() => new Set([...document.querySelectorAll('#contenido .tarjeta[data-id], #contenido .discografia li[data-id]')].map(x => x.dataset.id)).size), url:     // N9.88 (A7): un disco nuestro sale como tarjeta o como fila de la discografía, no en las dos
+       p.url().includes('artista=') };
     comprobar(pag.nombre === art.artista && pag.tarjetas === art.n && pag.url && enFicha === 1,
       `página del artista: ${art.artista} con sus ${pag.tarjetas} discos (de ${art.n}), con enlace propio`, 'D1');
     await p.click('#seguirArtista'); await p.waitForTimeout(200);
@@ -2667,6 +2668,128 @@ if (corre('C')) {
   const f = await p.evaluate(m => { const i = DATOS.medios.findIndex(x => x.id === m); const vis = DATOS.discos.filter(d => pasa(d)); return { n: vis.length, todos: vis.every(d => (d.medios || []).includes(i)), etiqueta: [...document.querySelectorAll('#activos .chip')].some(c => /Reseñado por/.test(c.textContent)), url: location.search }; }, op);
   comprobar(op && f.n > 0 && f.todos && f.etiqueta && /medio=/.test(f.url), `N9.62: con el medio «${op}» quedan ${f.n} discos y todos lo llevan; sale la etiqueta y la dirección guarda el filtro (${f.url})`, 'X122');
   await ctx.close();
+}
+// ---- N9.88 (A1–A16, docs/web.md «Detalle de artista»): página del artista revisada con medidas
+const dirArt88 = path.join(RAIZ, 'data/artistas');
+const arch88 = fs.existsSync(dirArt88) ? fs.readdirSync(dirArt88).map(f => JSON.parse(fs.readFileSync(path.join(dirArt88, f), 'utf8'))) : [];
+const art88 = arch88.find(x => x.artistas.length === 1 && x.artistas[0].dz && x.artistas[0].discografia.length >= 13 && new Set(x.artistas[0].discografia.map(d => d.tipo)).size >= 2 && x.artistas[0].discografia.some(d => d.id))
+  || arch88.find(x => x.artistas.length === 1 && x.artistas[0].discografia.length >= 13 && x.artistas[0].discografia.some(d => d.id));
+const listoArt = async (p, nombre, extra = '') => { await listoN9(p, '?artista=' + encodeURIComponent(nombre) + extra); await p.waitForSelector('.artista-cab', { timeout: 20000 }); await p.waitForTimeout(500); };
+// X123 (A1, A16): el foco no cae en BODY al filtrar ni al entrar; <main> ya no es aria-live y hay un solo aviso para lectores
+if (corre('C') && art88) {
+  const ctx = await ctxN9(412); const p = await ctx.newPage(); await listoArt(p, art88.nombre);
+  const live = await p.evaluate(() => ({ main: document.querySelector('main').hasAttribute('aria-live'), vivo: document.querySelector('#vivo')?.getAttribute('aria-live'), texto: document.querySelector('#vivo')?.textContent || '' }));
+  comprobar(!live.main && live.vivo === 'polite' && live.texto.length > 0, `N9.88 (A16): <main> sin aria-live (${live.main}); un solo aviso «${live.texto}» (${live.vivo})`, 'X123');
+  const tipos = await p.evaluate(() => [...document.querySelectorAll('[data-disco-tipo]')].map(b => b.dataset.discoTipo));
+  const t2 = tipos.find(k => k !== 'todos');
+  await p.focus(`[data-disco-tipo="${t2}"]`); await p.keyboard.press('Enter'); await p.waitForTimeout(300);
+  const f1 = await p.evaluate(() => ({ foco: document.activeElement?.dataset?.discoTipo || document.activeElement?.tagName, url: location.search }));
+  await p.focus('[data-disco-orden]'); await p.selectOption('[data-disco-orden]', 'antiguo'); await p.waitForTimeout(300);
+  const f2 = await p.evaluate(() => document.activeElement?.hasAttribute('data-disco-orden'));
+  comprobar(f1.foco === t2 && f2, `N9.88 (A1): tras filtrar por «${t2}» el foco sigue en el chip (${f1.foco}) y tras ordenar en el selector (${f2})`, 'X123');
+  await p.evaluate(() => irSeccion('novedades')); await p.waitForTimeout(300);
+  await p.evaluate(n => irArtista(n), art88.nombre); await p.waitForSelector('.artista-cab', { timeout: 20000 }); await p.waitForTimeout(600);
+  const f3 = await p.evaluate(() => document.activeElement?.className || document.activeElement?.tagName);
+  comprobar(/a-nombre/.test(f3), `N9.88 (A1): al entrar en el artista el foco va al nombre (${f3})`, 'X123');
+  await ctx.close();
+} else if (corre('C')) comprobar(false, 'N9.88: sin artistas con discografía en los datos de la prueba', 'X123');
+// X124 (A2, A3): chips con estado, vacío propio en la discografía, artista que no existe y artista sin MusicBrainz con su explicación
+if (corre('C') && art88) {
+  const ctx = await ctxN9(412); const p = await ctx.newPage(); await listoArt(p, art88.nombre, '&dq=zzqqxx');
+  const r = await p.evaluate(() => ({ pres: [...document.querySelectorAll('[data-disco-tipo]')].map(b => b.getAttribute('aria-pressed')), vacio: document.querySelector('.vacio-disco')?.textContent.trim() || '', filas: document.querySelectorAll('.discografia li').length, limpiar: !!document.querySelector('[data-disco-limpiar]') }));
+  comprobar(r.pres.length >= 2 && r.pres.every(v => v === 'true' || v === 'false') && r.pres.filter(v => v === 'true').length === 1, `N9.88 (A2): los chips de tipo llevan aria-pressed (${r.pres.join(',')})`, 'X124');
+  comprobar(/zzqqxx/.test(r.vacio) && r.filas === 0 && r.limpiar, `N9.88 (A2): una búsqueda sin resultados dice «${r.vacio}» y ofrece quitar filtros`, 'X124');
+  await p.click('[data-disco-limpiar]'); await p.waitForTimeout(300);
+  const r2 = await p.evaluate(() => ({ filas: document.querySelectorAll('.discografia li').length, q: new URLSearchParams(location.search).get('dq') }));
+  comprobar(r2.filas > 0 && !r2.q, `N9.88 (A2): «Quitar filtros» devuelve la lista (${r2.filas} filas) y limpia la dirección`, 'X124');
+  await listoArt(p, 'Zzzz Nadie Existe').catch(() => {});
+  await p.waitForSelector('[data-seccion="artista-no-encontrado"]', { timeout: 20000 }).catch(() => {});
+  const n = await p.evaluate(() => ({ caja: document.querySelector('[data-seccion="artista-no-encontrado"]')?.innerText || '', h1: document.querySelector('main h1')?.textContent || '' }));
+  comprobar(/Zzzz Nadie Existe/.test(n.caja) && !/filtros/i.test(n.caja) && /ning/i.test(n.caja) && n.h1 === 'Zzzz Nadie Existe', `N9.88 (A3): artista inexistente → «${n.caja.replace(/\s+/g, ' ').slice(0, 90)}» (sin hablar de filtros)`, 'X124');
+  await listoN9(p, ''); const sin = await p.evaluate(async () => { for (const d of DATOS.discos.slice(0, 600)) { if ((await datosArtista(d.artista)) === null) return d.artista; } return null; });
+  if (sin) { await listoArt(p, sin); const m = await p.evaluate(() => document.querySelector('.a-sin-mb')?.textContent || ''); comprobar(/MusicBrainz/.test(m), `N9.88 (A3): «${sin}» no tiene ficha de artista y la página lo explica («${m.slice(0, 60)}…»)`, 'X124'); }
+  else comprobar(true, 'N9.88 (A3): en los datos de la prueba todos los artistas tienen ficha (sin caso de «sin MusicBrainz»)', 'X124');
+  await ctx.close();
+}
+// X125 (A4, A7, A8): un solo h1 con el nombre, ningún disco repetido entre tarjetas y discografía y dos «Orden» con nombres distintos
+if (corre('C') && art88) {
+  const ctx = await ctxN9(412); const p = await ctx.newPage(); await listoArt(p, art88.nombre);
+  const r = await p.evaluate(() => { const h1 = [...document.querySelectorAll('body > header h1, main h1')].filter(h => getComputedStyle(h).display !== 'none' && h.getAttribute('role') !== 'presentation' && h.closest('[role=presentation]') === null);
+    const ids = [...document.querySelectorAll('main .tarjeta[data-id], main .discografia li[data-id]')].map(x => x.dataset.id);
+    const ordenes = [...document.querySelectorAll('main .d-orden')].map(l => l.firstChild.textContent.trim());
+    return { h1: h1.map(h => h.textContent.trim()), barra: document.querySelector('#tituloPagina')?.getAttribute('aria-hidden'), repetidos: ids.length - new Set(ids).size, ordenes }; });
+  comprobar(r.h1.length === 1 && r.h1[0] === art88.nombre && r.barra === 'true', `N9.88 (A4): un solo h1 con el nombre (${r.h1.join(' | ')}); el nombre de la barra va oculto a lectores (${r.barra})`, 'X125');
+  comprobar(r.repetidos === 0, `N9.88 (A7): ningún disco aparece dos veces entre tarjetas y discografía (repetidos ${r.repetidos})`, 'X125');
+  comprobar(new Set(r.ordenes).size === r.ordenes.length && r.ordenes.length >= 1, `N9.88 (A8): los controles de orden tienen nombres distintos (${r.ordenes.join(' | ')})`, 'X125');
+  await ctx.close();
+}
+// X126 (A5, A6): zonas táctiles (filas de la discografía ≥ 44 px, enlaces del pie de la cabecera ≥ 44 px, nada < 24, selectores ≥ 36) y cabecera móvil ≤ 480 px
+if (corre('C') && art88) {
+  const ctx = await ctxN9(412); const p = await ctx.newPage(); await listoArt(p, art88.nombre);
+  const r = await p.evaluate(() => { const q = s => [...document.querySelectorAll(s)].filter(x => x.offsetParent).map(x => x.getBoundingClientRect());
+    const peq = [...document.querySelectorAll('main button, main a, main select, main input, header button, header a')].filter(x => x.offsetParent && getComputedStyle(x).display !== 'inline')
+      .map(x => [x, x.getBoundingClientRect()]).filter(([x, b]) => b.height < 23.5 || b.width < 23.5).map(([x, b]) => `${x.tagName}.${(x.className + '').split(' ')[0]}:${Math.round(b.width)}x${Math.round(b.height)}`);
+    const sel = q('main select').map(b => Math.round(b.height)), filas = q('.discografia li.nuestro').map(b => Math.round(b.height)), enl = q('.a-enlaces a').map(b => Math.round(b.height));
+    const cab = document.querySelector('.artista-cab').getBoundingClientRect();
+    return { peq, sel, filas, enl, cab: Math.round(cab.height), desborda: document.documentElement.scrollWidth - innerWidth, firstCell: document.querySelector('.a-resumen dt')?.textContent, listasTxt: [...document.querySelectorAll('.a-resumen dt')].map(e => e.textContent.trim()) }; });
+  comprobar(r.peq.length === 0 && r.sel.every(h => h >= 36) && r.filas.every(h => h >= 44) && r.enl.every(h => h >= 44) && r.desborda <= 0, `N9.88 (A5): sin controles < 24 px (${r.peq.join(', ') || 'ninguno'}); selectores ${r.sel.join('/')} px ≥ 36; filas nuestras ${r.filas.join('/')} px y enlaces ${r.enl.join('/')} px ≥ 44; desborde ${r.desborda}`, 'X126');
+  comprobar(r.cab <= 480 && !r.listasTxt.some(e => /primer disco/i.test(e)), `N9.88 (A6): la cabecera móvil mide ${r.cab} px (≤ 480) y ya no trae «Primer disco conocido» (${r.listasTxt.join(', ')})`, 'X126');
+  await ctx.close();
+}
+// X127 (A9, A10, A12): foto y fans con homónimos, enlaces externos con rel=noopener y aviso del tope de 100 de MusicBrainz
+if (corre('C') && arch88.length) {
+  const ctx = await ctxN9(412); const p = await ctx.newPage();
+  const hom = arch88.find(x => x.artistas.length > 1 && x.artistas.filter(a => a.dz).length >= 2);
+  if (hom) { await listoArt(p, hom.nombre); await p.waitForSelector('.homonimo', { timeout: 15000 });
+    const r = await p.evaluate(() => [...document.querySelectorAll('.homonimo[data-seccion=homonimo]')].map(h => !!h.querySelector('.a-foto')));
+    const esp = hom.artistas.map(a => !!a.dz);
+    comprobar(r.length === esp.length && r.every((v, i) => v === esp[i]), `N9.88 (A9): «${hom.nombre}»: cada artista con foto si tiene dato (${r.join(',')} = ${esp.join(',')})`, 'X127');
+  } else comprobar(true, 'N9.88 (A9): sin homónimos con foto en los datos de la prueba (nada que medir)', 'X127');
+  const conMb = arch88.find(x => x.artistas.length === 1 && x.artistas[0].mbid);
+  if (conMb) { await listoArt(p, conMb.nombre);
+    const e = await p.evaluate(() => [...document.querySelectorAll('.a-enl')].map(a => ({ k: a.dataset.enlace, href: a.href, rel: a.rel, t: a.target })));
+    const mb = e.find(x => x.k === 'musicbrainz');
+    comprobar(mb && mb.href === `https://musicbrainz.org/artist/${conMb.artistas[0].mbid}` && /noopener/.test(mb.rel) && mb.t === '_blank' && e.every(x => /noopener/.test(x.rel)), `N9.88 (A10): enlace a MusicBrainz con el MBID del artista y rel=noopener (${e.map(x => x.k).join(',')}${conMb.artistas[0].bandcamp ? '' : '; Bandcamp solo si el dato existe'})`, 'X127'); }
+  const conBc = arch88.find(x => x.artistas.length === 1 && /^https:\/\/[^/]*bandcamp\.com/.test(x.artistas[0].bandcamp || ''));
+  if (conBc) { await listoArt(p, conBc.nombre); const bc = await p.evaluate(() => document.querySelector('.a-enl[data-enlace=bandcamp]')?.href || ''); comprobar(bc === conBc.artistas[0].bandcamp, `N9.88 (A10): con dato de Bandcamp sale su enlace (${bc})`, 'X127'); }
+  const tope = arch88.find(x => x.artistas.length === 1 && x.artistas[0].discografia.length >= 100 && x.artistas[0].mbid);
+  if (tope) { await listoArt(p, tope.nombre); const t = await p.evaluate(() => ({ txt: document.querySelector('.d-tope')?.textContent || '', href: document.querySelector('.d-tope a')?.href || '' }));
+    comprobar(/100/.test(t.txt) && /musicbrainz\.org\/artist\//.test(t.href), `N9.88 (A12): con 100 discos avisa del tope («${t.txt.trim().slice(0, 60)}…») y enlaza a MusicBrainz`, 'X127'); }
+  else comprobar(true, 'N9.88 (A12): ningún artista de la prueba llega a 100 discos (nada que medir)', 'X127');
+  await ctx.close();
+}
+// X128 (A11): tipo, orden y búsqueda de la discografía en la dirección, sin «desde=» vacío, y la recarga los conserva
+if (corre('C') && art88) {
+  const ctx = await ctxN9(412); const p = await ctx.newPage(); await listoArt(p, art88.nombre);
+  const t2 = await p.evaluate(() => [...document.querySelectorAll('[data-disco-tipo]')].map(b => b.dataset.discoTipo).find(k => k !== 'todos'));
+  await p.click(`[data-disco-tipo="${t2}"]`); await p.selectOption('[data-disco-orden]', 'antiguo'); await p.waitForTimeout(300);
+  const u = await p.evaluate(() => location.search);
+  comprobar(u.includes('dtipo=' + t2) && u.includes('dorden=antiguo') && !/desde=(&|$)/.test(u), `N9.88 (A11): la dirección guarda tipo y orden y no lleva «desde=» vacío (${u})`, 'X128');
+  await p.reload({ waitUntil: 'domcontentloaded' }); await p.waitForSelector('.discografia li', { timeout: 20000 }); await p.waitForTimeout(500);
+  const r = await p.evaluate(() => ({ clases: [...new Set([...document.querySelectorAll('.discografia li')].map(l => l.dataset.clase))], orden: document.querySelector('[data-disco-orden]').value, pres: document.querySelector('[data-disco-tipo][aria-pressed=true]')?.dataset.discoTipo }));
+  comprobar(r.clases.length === 1 && r.clases[0] === t2 && r.orden === 'antiguo' && r.pres === t2, `N9.88 (A11): tras recargar siguen el tipo «${r.pres}» y el orden «${r.orden}»`, 'X128');
+  await ctx.close();
+}
+// X129 (A13): en escritorio el contenido del artista tiene ancho de lectura y la cabecera va en dos columnas
+if (corre('C') && art88) {
+  const ctx = await ctxN9(1280); const p = await ctx.newPage(); await listoArt(p, art88.nombre);
+  const r = await p.evaluate(() => { const m = document.querySelector('main').getBoundingClientRect(), i = document.querySelector('.a-izq').getBoundingClientRect(), d = document.querySelector('.a-der').getBoundingClientRect(), c = document.querySelector('.artista-cab').getBoundingClientRect();
+    return { ancho: Math.round(m.width), dosCol: d.left >= i.right - 1 && Math.abs(d.top - i.top) < 40, cab: Math.round(c.height), desborda: document.documentElement.scrollWidth - innerWidth }; });
+  comprobar(r.ancho <= 1040 + 1 && r.dosCol && r.desborda <= 0, `N9.88 (A13): a 1280 px el contenido mide ${r.ancho} px (≤ 1040), cabecera en dos columnas (${r.dosCol}) de ${r.cab} px, sin desborde`, 'X129');
+  const presup = fs.readFileSync(path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../data/presupuesto_rendimiento.yaml'), 'utf8');
+  const rend = fs.readFileSync(path.resolve(path.dirname(new URL(import.meta.url).pathname), 'rendimiento.cjs'), 'utf8');
+  comprobar(/artista_kb_max:\s*1229/.test(presup) && /artista_lcp_ms_max:\s*2500/.test(presup) && /artista_directo/.test(rend), 'N9.88 (A14): el presupuesto del artista (≤ 1,2 MB y LCP ≤ 2,5 s) está en data/presupuesto_rendimiento.yaml y rendimiento.cjs mide «artista_directo»', 'X129');
+  await ctx.close();
+}
+// X130 (A15): contraste real (axe-core) en la página del artista, con «★ Destacado» y «Directo» a la vista, en móvil y escritorio
+if (corre('C') && arch88.length) {
+  const nombres = [art88?.nombre, arch88.find(x => x.artistas.length > 1)?.nombre].filter(Boolean);
+  for (const ancho of [412, 1280]) { const ctx = await ctxN9(ancho); const p = await ctx.newPage(); let tot = 0, det = [];
+    for (const n of nombres) { await listoArt(p, n); await p.addScriptTag({ path: AXE });
+      const v = await p.evaluate(() => axe.run(document, { runOnly: ['color-contrast'] }).then(r => r.violations.flatMap(x => x.nodes.map(nd => nd.target.join(' ')))));
+      tot += v.length; det.push(...v.slice(0, 2)); }
+    comprobar(tot === 0, `N9.88 (A15): contraste (axe) en ${nombres.join(' y ')} a ${ancho} px: ${tot} fallos${det.length ? ' (' + det.join('; ') + ')' : ''}`, 'X130');
+    await ctx.close(); }
 }
 }
 await navegador.close();
