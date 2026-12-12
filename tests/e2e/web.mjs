@@ -2558,6 +2558,26 @@ for (const ancho of [412, 1280]) {
   comprobar(r.n > 3 && r.mal === 0 && r.gap >= 20 && r.alto >= 40 && r.radio >= 8 && !/sola prueba/.test(r.conf), `N9.64/66/67/68: ${r.n} secciones, ${r.mal} sin nivel 2; separación antes de la crítica ${r.gap} px; selector de servicio ${r.alto} px con esquinas ${r.radio}; aviso «${r.conf}»`, 'X99');
   await ctx.close();
 }
+// ---- N9.73 / N9.75 (13-dic): rendimiento de carga ----
+// X100 (N9.73): la portada no se mueve al llegar los datos (CLS de la carga)
+for (const [ancho, tope] of [[412, 0.06], [1280, 0.03]]) {
+  const ctx = await ctxN9(ancho); const p = await ctx.newPage();
+  await p.addInitScript(() => { window.__cls = 0; new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) __cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); });
+  await listoN9(p); await p.waitForTimeout(1500);
+  const cls = await p.evaluate(() => __cls);
+  comprobar(cls < tope, `N9.73: a ${ancho} px el desplazamiento de diseño al cargar es ${cls.toFixed(3)} (tope ${tope})`, 'X100');
+  await ctx.close();
+}
+// X101 (N9.75): el año entero se pide después de que llegue el detalle de la ficha, no a la vez
+{
+  const ctx = await ctxN9(412); const p = await ctx.newPage(); const orden = [];
+  p.on('request', r => { const u = r.url(); if (/data\/anio\/\d{4}\.json/.test(u)) orden.push('anio'); if (/data\/fichas\//.test(u)) orden.push('detalle'); });
+  await listoN9(p); orden.length = 0;
+  await p.click('.tarjeta'); await p.waitForSelector('#ficha[open] .f-cuerpo', { timeout: 30000 }); await p.waitForTimeout(1500);
+  const iD = orden.indexOf('detalle'), iA = orden.indexOf('anio');
+  comprobar(iD >= 0 && (iA === -1 || iD < iA), `N9.75: al abrir una ficha el detalle se pide antes que el año (orden: ${orden.join(' → ') || 'sin peticiones'})`, 'X101');
+  await ctx.close();
+}
 }
 await navegador.close();
 servidor.close();

@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**182 tareas** · pendientes 22 · en curso 45 · hechas 115
+**182 tareas** · pendientes 20 · en curso 47 · hechas 115
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -11,9 +11,9 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 |---|---|---|---|---|---|---|---|
 | 1 | N9.71 | Rendimiento de carga y navegación (recarga con parpadeo, listados, fichas y artistas lentos): medir en móvil medio (CPU×4, 4G) y escritorio la carga en frío y en caliente, la recarga, el primer scroll, abrir ficha, abrir artista y volver; analizar cómo se carga (previa estática → inicio.json → segundo pintado → anio/*.json de 722 KB al primer toque), cómo se pagina (tandas de 30 sin virtualizar, se repinta todo al cambiar), la caché (service worker «red primero» y no-cache en inicio.json) y compararlo con Core Web Vitals (LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1), con UX modernas (esqueletos, precarga al acercarse, view transitions, stale-while-revalidate, content-visibility) y con frameworks modernos (decidir con medidas si compensa alguno o basta con arreglar lo propio); salen tareas con presupuesto medido | en_curso | — | **sí** |  | después |
 | 2 | N9.72 | Validar la ficha del álbum y el listado en la web en vivo con el navegador (no solo marcas en el código): recorrer cada elemento de docs/analisis-ux-ficha.md y docs/analisis-ux-listado.md en móvil y escritorio, claro y oscuro, comparar con las capturas del usuario y dejar por elemento: igual, mejor, peor o falta; cerrar N9.51, N9.59, N9.66 y N9.68 con marca comprobable | pendiente | N9.71 | no |  | después |
-| 3 | N9.73 | Recarga sin parpadeo: un solo pintado (sin previa que se tira ni segundo repintado) y sin la espera de 600 ms antes de pedir inicio.json | pendiente | N9.71 | no |  | después |
+| 3 | N9.73 | Recarga sin parpadeo: un solo pintado (sin previa que se tira ni segundo repintado) y sin la espera de 600 ms antes de pedir inicio.json | en_curso | N9.71 | no |  | después |
 | 4 | N9.74 | Service worker «stale-while-revalidate» para código, textos y datos, e inicio.json sin no-cache (con ETag) | pendiente | N9.71 | no |  | después |
-| 5 | N9.75 | No bajar el año entero al primer toque ni al abrir una ficha: la ficha pide solo lo suyo | pendiente | N9.71 | no |  | después |
+| 5 | N9.75 | No bajar el año entero al primer toque ni al abrir una ficha: la ficha pide solo lo suyo | en_curso | N9.71 | no |  | después |
 | 6 | N9.76 | Pintar listas por trozos y content-visibility: ninguna tarea larga de más de 100 ms al abrir ficha, artista o cambiar filtro | pendiente | N9.71 | no |  | después |
 | 7 | N9.77 | Precargar ficha y artista al acercarse (hover/touchstart) y transición suave de vistas | pendiente | N9.71 | no |  | después |
 | 8 | N9.78 | Presupuesto de rendimiento en CI: Pruebas falla si LCP, CLS o KB pasan el límite | pendiente | N9.71 | no |  | después |
@@ -234,9 +234,9 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 
 | Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |
 |---|---|---|---|---|
-| N9.73 | Recarga sin parpadeo: un solo pintado (sin previa que se tira ni segundo repintado) y sin la espera de 600 ms antes de pedir inicio.json | site/app.js, site/sw.js, scraper/web.py, tests/e2e/web.mjs, data/requisitos.yaml | tests/e2e/rendimiento.cjs: CLS = 0 en la carga y LCP en móvil medio ≤ 2,0 s; prueba X en web.mjs: el nº de tarjetas no cambia entre el primer y el segundo pintado | pendiente |
+| N9.73 | Recarga sin parpadeo: un solo pintado (sin previa que se tira ni segundo repintado) y sin la espera de 600 ms antes de pedir inicio.json | site/app.js, site/sw.js, scraper/web.py, tests/e2e/web.mjs, data/requisitos.yaml | tests/e2e/rendimiento.cjs: CLS = 0 en la carga y LCP en móvil medio ≤ 2,0 s; prueba X en web.mjs: el nº de tarjetas no cambia entre el primer y el segundo pintado | en_curso |
 | N9.74 | Service worker «stale-while-revalidate» para código, textos y datos, e inicio.json sin no-cache (con ETag) | site/app.js, site/sw.js, scraper/web.py, tests/e2e/web.mjs, data/requisitos.yaml | rendimiento.cjs: recarga en caliente con LCP ≤ 0,3 s en móvil medio y < 5 peticiones al servidor | pendiente |
-| N9.75 | No bajar el año entero al primer toque ni al abrir una ficha: la ficha pide solo lo suyo | site/app.js, site/sw.js, scraper/web.py, tests/e2e/web.mjs, data/requisitos.yaml | rendimiento.cjs: primer scroll ≤ 100 KB y abrir ficha ≤ 100 KB en móvil lento | pendiente |
+| N9.75 | No bajar el año entero al primer toque ni al abrir una ficha: la ficha pide solo lo suyo | site/app.js, site/sw.js, scraper/web.py, tests/e2e/web.mjs, data/requisitos.yaml | rendimiento.cjs: primer scroll ≤ 100 KB y abrir ficha ≤ 100 KB en móvil lento | en_curso |
 | N9.76 | Pintar listas por trozos y content-visibility: ninguna tarea larga de más de 100 ms al abrir ficha, artista o cambiar filtro | site/app.js, site/sw.js, scraper/web.py, tests/e2e/web.mjs, data/requisitos.yaml | rendimiento.cjs: tareas largas ≤ 100 ms por acción en móvil lento | pendiente |
 | N9.77 | Precargar ficha y artista al acercarse (hover/touchstart) y transición suave de vistas | site/app.js, site/sw.js, scraper/web.py, tests/e2e/web.mjs, data/requisitos.yaml | rendimiento.cjs: abrir ficha tras hover ≤ 150 ms medidos sin esperas | pendiente |
 | N9.78 | Presupuesto de rendimiento en CI: Pruebas falla si LCP, CLS o KB pasan el límite | site/app.js, site/sw.js, scraper/web.py, tests/e2e/web.mjs, data/requisitos.yaml | Pruebas ejecuta rendimiento.cjs en local y compara con data/presupuesto_rendimiento.yaml | pendiente |
