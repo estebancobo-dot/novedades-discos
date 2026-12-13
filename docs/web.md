@@ -806,6 +806,19 @@ NN/g (estado vacío, carga). Decisión: **ya** / **adoptar → tarea** / **desca
 N9.62 (filtro por medio, tras medirlo en N9.55), N9.57 (meta de la tarjeta sin cortar + nº de reseñas), N9.58 («Destacados» a la vista), N9.59 (tabla móvil con el título visible),
 N9.60 (etiquetas de periodo iguales), N9.61 (error de carga con «Reintentar»). Ya existentes: N9.47, N9.50, N9.51, N9.52, N9.54, N9.55, N9.56.
 
+### Listado y ficha, matriz frente a las referencias (13-dic-2026, comprobada leyendo `site/app.js`, no la documentación)
+
+Motivo: el usuario dijo que listado y ficha seguían pobres frente a AllMusic, AOTY, RYM y NMT. Se recorrió elemento a elemento (62) y se contrastó con el código. **Corrección:** este documento decía que el sello ya salía en la lista; no era cierto (solo en la tabla). Capturas antes/después en `docs/capturas/antes-*` y `despues-*` (no se suben).
+
+| Estado | N | Elementos |
+|---|---|---|
+| Ya estaba (verificado en código) | 39 | Tarjeta: portada, título en 2 líneas, artista, nota en caja de color, nº de reseñas, 2 subgéneros, fecha, puntos de interés, «Destacado», marca de directo, marca «en mi lista». Listado: agrupación por semana/mes/día, filtros (familia, periodo, destacados, subgénero, sello, país, nota, medio), chips activos, estado vacío con salida, vistas rejilla/lista/tabla persistentes, contador, «Ver más», tabla ordenable, foco y contraste. Ficha: portada ampliable, migas, seguir, nota grande con barra, datos, acciones, descripción de subgénero, resumen, escuchar/comprar con servicio elegido, reproductor, reseñas por medio con filtro y plegado, listas plegadas, pistas con duración y «más escuchada», etiquetas, más del artista, enlaces a otras notas, fuentes y confianza, avisar de un error, anterior/siguiente |
+| **Faltaba y se hizo hoy** | 11 | N9.101 lista: sello y país (AllMusic) y frase de la mejor reseña con medio y nota (AllMusic, AOTY); lista: miniatura alineada arriba y sin hueco de 2 líneas de título; tabla: columnas Reseñas y País, ordenables (RYM, AllMusic). N9.102: «Ordenar» a la vista sobre los resultados (AOTY), sincronizado con el panel y la URL. N9.103 ficha: insignia «Destacado» (Editors' Choice), atajo «En N listas» (AOTY «Lists»), frase de la mejor reseña junto a la nota, fila «País», miniaturas de portada en «Parecidos» (AOTY/AllMusic «Similar») |
+| Falta el dato → propuesta de datos | 4 | Nota de usuarios (N9.30, Discogs: ya apuntada), créditos completos (MusicBrainz «relations», gratuito, no apuntada), nota por pista (no hay fuente gratuita), nota de usuarios en la tarjeta (depende de N9.30) |
+| Descartado con motivo | 8 | Tipo EP/LP (el 97 % son álbumes), guardar desde la tarjeta (botón dentro de botón rompe teclado y lector), extracto en la cuadrícula (alarga 2 columnas), compartir y enlaces de escucha en la tarjeta (recargan), «moods y temas» (sin dato fiable), pestañas (N9.45), reseña completa (derechos de autor) |
+
+Pruebas: X150–X153 (fase W24, `tests/e2e/web.mjs`). Rendimiento: `fluidez.cjs` local antes y después sin cambio (LCP 544–588 frente a 568–616 ms, ruido entre ejecuciones; la rejilla por defecto no cambia, el selector de orden solo se pinta en resultados y las frases solo en la lista).
+
 ---
 
 <!-- fundido desde docs/analisis-ux-nuestra-web.md el 13-dic-2026 -->
@@ -1431,7 +1444,40 @@ Dependen de datos o del generador (no solo de la web):
 
 **Lo que no se pudo medir.** Las webs en vivo de AllMusic, AOTY, RYM, Metacritic y Musicboard (bloqueo, no se salta); Pitchfork, AnyDecentMusic y Bandcamp en vivo (sin ficha de artista comparable; solo lo ya descrito); lector de pantalla real (solo árbol de DOM y roles); INP y red lenta del artista (N9.71 ya midió 808 ms y 55 KB navegando desde dentro de la app; aquí solo la carga directa); contraste con axe (ver A15); LCP con la foto de Deezer en red real (la foto se cargó en 4 de 8 casos con CDN accesible desde el entorno).
 
-## 5. Datos de artista que consume la web (N9.100, 13-dic-2026) — estado: HECHO en los datos (`scraper/artistas.py`), falta que `web.py` los copie y la web los pinte
+## 5. Página del artista frente a AllMusic, RYM, AOTY, Bandcamp, MusicBrainz y Last.fm: matriz y lo hecho (N9.99, 13-dic-2026)
+
+Medido con los datos reales (`site/data/artistas/*.json`, 10.642 ficheros) en móvil 412 y escritorio 1280; capturas antes/después en `docs/capturas/artista/` (no se suben). Webs en vivo: no abiertas (bloquean; no se salta); la columna de referencias sale de las capturas y de lo ya descrito arriba. Corrige y completa las secciones 2 y 3.
+
+| Elemento | AllMusic | RYM | AOTY | Bandcamp | MusicBrainz | Last.fm | Cara A ahora (dato) |
+|---|---|---|---|---|---|---|---|
+| Foto | sí | sí | sí | sí | no | sí | Deezer (89 %); **nuevo:** monograma si no hay o no carga |
+| Biografía | sí | sí | sí | texto del artista | anotación | sí | **falta** (no hay dato) |
+| Origen | sí | sí | sí | ciudad | área | sí | país/ciudad (7.572 / 4.202 de 8.306); **nuevo:** el lugar enlaza al mapa; si no hay, lo dice |
+| Años activos | «Active» | sí | sí | — | inicio y fin | sí | **nuevo:** formado (grupo) / nacimiento (persona) y «discografía conocida 1995–2026 · N»; fin: **falta** |
+| Géneros | sí | sí | sí | etiquetas | etiquetas | etiquetas | estilos de nuestra taxonomía (de sus discos en Cara A) |
+| Discografía por tipo/año | sí | sí | sí | sí | sí | sí | chips por tipo, orden, buscador, nota; **nuevo:** línea de tiempo por año y títulos ajenos con enlace a su ficha de MusicBrainz |
+| Notas por disco | estrellas | nota | nota | — | — | — | nota y reseñas de los discos que tenemos |
+| Próximos | — | — | sí | sí | — | — | sección «Próximos» + **nuevo:** casilla «Próximo disco» en el resumen |
+| Parecidos | sí | sí | sí | — | — | sí | código listo; **sin dato** (0 artistas) |
+| Fans / oyentes | seguidores | seguidores | seguidores | seguidores | — | oyentes | fans de Deezer (7.383); oyentes ListenBrainz guardados pero no volcados |
+| Enlaces | — | — | — | — | — | — | MusicBrainz, Bandcamp (cuando llegue el dato), Deezer, **nuevo:** búsquedas en AllMusic, RYM, AOTY y Last.fm (las abre la persona) |
+| Miembros / colaboraciones | sí | sí | — | — | sí | — | **falta** (no hay dato) |
+| Mapa | — | — | — | — | — | — | solo enlace de búsqueda (sin coordenadas; no se inventa un mapa) |
+| Estadísticas | — | sí | sí | — | — | sí | nota media, reseñas, listas, lanzamientos por año |
+
+**Estados (sin vacíos ni roturas).** Antes de llegar la ficha: relleno donde irá el origen (sin saltos). Sin origen ni año: lo dice. Sin ficha en MusicBrainz (p. ej. Pretenders): lo explica, enlaza a buscarlo y enseña sus discos con monograma. Fichero que no llega por falta de red: aviso propio con «Reintentar» (antes decía «sin MusicBrainz», falso). Ya no queda un « ·» colgando en el móvil cuando se oculta el sello. Requisitos X250–X253 (fase W25); prueba en `tests/e2e/web.mjs`. Rendimiento medido (artista directo, gzip, 5 pasadas): 123 → 126 KB, LCP 332 → 340 ms móvil, cabecera móvil 475 px sin cambio.
+
+**Tareas de datos (no se pueden hacer solo con la web).**
+- `fin` (año de disolución o muerte) y `genero` de MusicBrainz por artista → «años activos» completos y estilos propios del artista.
+- `miembros: [{n, mbid, inicio, fin}]` y `colaboraciones: [{n, mbid}]` por artista (relaciones de MusicBrainz) → bloques «Miembros» y «También en».
+- `bio` (de Wikidata/Wikipedia por MBID, con enlace de crédito) → biografía.
+- `lb` (oyentes ListenBrainz) y `bandcamp` volcados a `site/data/artistas/<clave>.json`.
+- Conciliar nombres: «Pretenders» no tiene MBID aunque existe «The Pretenders» (el 26 % de los discos no tiene `mbid_artistas`).
+- `parecidos` (N9.31) y un índice de artistas `artistas/indice.json` [{n, k, d (discos en Cara A), p (país), fans}] por letra para un listado A–Z (hoy el único listado de artistas es el buscador y «Mi música»).
+
+**No hecho.** Bandera del país (no se pinta bien en Windows), listado A–Z de artistas (sin índice de datos), miembros, biografía, mapa con coordenadas.
+
+## 6. Datos de artista que consume la web (N9.100, 13-dic-2026) — estado: HECHO en los datos (`scraper/artistas.py`), falta que `web.py` los copie y la web los pinte
 
 Todo sale de **la misma ficha de MusicBrainz** (una petición por artista, ahora con `inc=genres+tags+url-rels+artist-rels`; las fichas viejas se recargan escalonadas, 1.000 por ejecución, `wd_visto` = 2) y de APIs oficiales por lotes. Los campos nuevos van **dentro de `origen`** de `data/artistas.json[mbid]`, así `web.py` (que ya hace `{"mbid": m, **origen}`) los copia a `site/data/artistas/<clave>.json` sin tocar nada. Lo que la fuente no sabe, no se pone.
 
