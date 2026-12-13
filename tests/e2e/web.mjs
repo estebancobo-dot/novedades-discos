@@ -2065,7 +2065,10 @@ for (const ancho of [360, 412, 768, 1280]) {
 }
 }
 // ---- N9 (12-dic, docs/web.md): huecos de usabilidad medidos pantalla por pantalla ----
-const ctxN9 = (ancho = 412, extra = {}) => navegador.newContext({ viewport: { width: ancho, height: ancho < 768 ? 923 : 900 }, deviceScaleFactor: 1, isMobile: ancho < 768, hasTouch: ancho < 768, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce', ...extra });
+// Las fotos de Deezer no se piden a internet: sin red (CI) o con red lenta, el onerror de la foto (N9.99) la cambiaba por el monograma y las pruebas de N9.39, N9.88 (A9) y N9.99 fallaban según el momento.
+const PNG_1 = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
+const ctxN9 = async (ancho = 412, extra = {}) => { const c = await navegador.newContext({ viewport: { width: ancho, height: ancho < 768 ? 923 : 900 }, deviceScaleFactor: 1, isMobile: ancho < 768, hasTouch: ancho < 768, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce', ...extra });
+  await c.route(u => /^https:\/\/api\.deezer\.com\/artist\/[^/]+\/image/.test(u.href), r => r.fulfill({ status: 200, contentType: 'image/png', body: PNG_1 })); return c; };
 const listoN9 = async (p, url = '') => { await p.goto(BASE + url, { waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 }); await p.waitForTimeout(500); };
 if (corre('B')) {
 // X58 (N9.2): un título largo se ve en 2 líneas (no se corta en una) y la altura de la tarjeta no depende del título
@@ -3128,6 +3131,53 @@ if (corre('C')) {
     }
   }
 }
+}
+// X270 (N9.102-4.3, W3): las pantallas no se destruyen al cambiar de sección ni al volver con «Atrás»: volver a la lista no crea nodos ni imágenes nuevos, conserva el scroll y no rehace el HTML
+if (corre('B')) {
+  const ctx = await ctxN9(412); const p = await ctx.newPage(); await listoN9(p, '');
+  await p.waitForSelector('#contenido .tarjeta'); await p.waitForTimeout(1500);
+  const base = await p.evaluate(async () => {
+    scrollTo(0, 2600); await new Promise(r => setTimeout(r, 800));
+    window.__n = { nodos: 0, imgs: 0 };
+    for (const e of document.querySelectorAll('#contenido *')) e.__viejo = 1;      // lo que ya existe: si vuelve a colgarse no cuenta como nuevo
+    new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) for (const e of [n, ...n.querySelectorAll('*')]) if (!e.__viejo) { window.__n.nodos++; if (e.tagName === 'IMG') window.__n.imgs++; } }).observe(document.querySelector('#contenido'), { childList: true, subtree: true });
+    const t0 = document.querySelector('#contenido .tarjeta'); window.__t0 = t0; window.__html = 0;
+    const d = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML'); const main = document.querySelector('#contenido');
+    const set = Object.getOwnPropertyDescriptor(main, 'innerHTML')?.set; if (set) Object.defineProperty(main, 'innerHTML', { configurable: true, get() { return d.get.call(this); }, set(v) { window.__html++; set.call(this, v); } });
+    return { y: Math.round(scrollY), tarjetas: document.querySelectorAll('#contenido .tarjeta').length, imgs: document.querySelectorAll('#contenido img').length };
+  });
+  const nombre = await p.evaluate(() => DATOS.discos[0].artista);
+  await p.evaluate(n => { window.__n = { nodos: 0, imgs: 0 }; irArtista(n); }, nombre); await p.waitForSelector('.artista-cab', { timeout: 20000 }); await p.waitForTimeout(800);
+  await p.evaluate(() => { for (const e of document.querySelectorAll('#contenido *')) e.__viejo = 1; });
+  await p.evaluate(() => { window.__n = { nodos: 0, imgs: 0 }; window.__html = 0; history.back(); });
+  await p.waitForFunction(() => !document.querySelector('.artista-cab') && document.querySelector('#contenido .tarjeta'), null, { timeout: 15000 }); await p.waitForTimeout(600);
+  const r = await p.evaluate(() => ({ y: Math.round(scrollY), tarjetas: document.querySelectorAll('#contenido .tarjeta').length, imgs: document.querySelectorAll('#contenido img').length, mismo: document.querySelector('#contenido .tarjeta') === window.__t0, nodos: window.__n.nodos, nuevasImgs: window.__n.imgs, html: window.__html }));
+  comprobar(r.mismo && r.imgs === base.imgs && r.tarjetas === base.tarjetas && r.imgs > 0, `N9.102-4.3: volver de un artista a Novedades deja las mismas ${r.tarjetas} tarjetas y ${r.imgs} imágenes, y la primera tarjeta es el mismo nodo (${r.mismo})`, 'X270');
+  comprobar(r.nodos === 0 && r.nuevasImgs === 0 && r.html === 0, `N9.102-4.3: al volver no se crea ningún nodo nuevo (${r.nodos}; imágenes nuevas ${r.nuevasImgs}) ni se rehace HTML con innerHTML (${r.html} veces)`, 'X270');
+  comprobar(Math.abs(r.y - base.y) <= 8, `N9.102-4.3: el scroll se conserva (${base.y} px antes, ${r.y} px después)`, 'X270');
+  // cambiar de sección (Lo mejor → Novedades) también conserva la lista
+  const s = await p.evaluate(async () => { const t0 = document.querySelector('#contenido .tarjeta'); irSeccion('mejor'); await new Promise(r => setTimeout(r, 1200)); const en = !!document.querySelector('#contenido [data-seccion=ranking], #contenido .semana');
+    irSeccion('novedades'); await new Promise(r => setTimeout(r, 800)); return { mejor: en, mismo: document.querySelector('#contenido .tarjeta') === t0, y: Math.round(scrollY) }; });
+  comprobar(s.mejor, 'N9.102-4.3: Lo mejor se pinta', 'X270');
+  comprobar(s.mismo, `N9.102-4.3: volver de Lo mejor a Novedades usa los mismos nodos de tarjeta (${s.mismo})`, 'X270');
+  // lo que cambia con la lista guardada no se enseña vieja: seguir a un artista (se guarda en el navegador) invalida la pantalla guardada y se rehace
+  const v = await p.evaluate(async n => { const t0 = document.querySelector('#contenido .tarjeta'); irArtista(n); await new Promise(r => setTimeout(r, 1800)); document.querySelector('.artista-cab [data-seguir]').click();
+    history.back(); await new Promise(r => setTimeout(r, 2500)); return { rehecha: document.querySelector('#contenido .tarjeta') !== t0, hay: document.querySelectorAll('#contenido .tarjeta').length > 0 }; }, nombre);
+  comprobar(v.rehecha && v.hay, `N9.102-4.3: si cambió lo guardado mientras se estaba fuera (seguir a «${nombre}»), la lista se rehace en vez de enseñar la vieja`, 'X270');
+  await ctx.close();
+}
+// X271 (N9.102-4.2, W2): hosts de portada cerrados; X272 (N9.102-4.1, W1): el presupuesto está escrito y lo mide fluidez.cjs
+if (corre('B')) {
+  const ctx = await ctxN9(412); const p = await ctx.newPage(); await listoN9(p, '');
+  const r = await p.evaluate(() => { const ds = [{ id: 'a', portada: 'https://americana-uk.com/wp-content/uploads/x-800x800.png', portada_alt: 'caa:00000000-0000-0000-0000-000000000000', fecha: '2026-01-01', subgeneros: [] },
+      { id: 'b', portada: 'https://americana-uk.com/x.png', portada_alt: null, fecha: '2026-01-01', subgeneros: [] }, { id: 'c', portada: 'dz:abc', fecha: '2026-01-01', subgeneros: [] }, { id: 'd', portada: 'img/ext/0123456789abcdef.jpg', fecha: '2026-01-01', subgeneros: [] }];
+    normalizar(ds); return { a: ds[0].portada, aAlt: ds[0].portada_alt, b: ds[1].portada, c: ds[2].portada, d: ds[3].portada, html: portadaHTML(ds[1]), hosts: DATOS.hosts_imagen || null,
+      externas: [...new Set(DATOS.discos.flatMap(x => [x.portada, x.portada_alt]).filter(u => /^https?:/.test(u || '')).map(u => new URL(u).hostname))] }; });
+  comprobar(/coverartarchive\.org/.test(r.a || '') && r.aAlt === null && r.b === null && /dzcdn\.net/.test(r.c) && r.d === 'img/ext/0123456789abcdef.jpg' && !/americana/.test(r.html), `N9.102-4.2: una portada de revista sin copia no se pide (${r.b}); si hay alternativa permitida, pasa a principal (${(r.a || '').slice(0, 40)}); las copias propias valen (${r.d})`, 'X271');
+  comprobar(Array.isArray(r.hosts) && r.hosts.length >= 3 && r.externas.every(h => r.hosts.some(x => x.startsWith('.') ? h.endsWith(x) : h === x)), `N9.102-4.2: todas las portadas externas de los datos son de hosts permitidos (${r.externas.join(', ')}; lista ${r.hosts})`, 'X271');
+  const presup = fs.readFileSync(path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../data/presupuesto_rendimiento.yaml'), 'utf8'), flu = fs.readFileSync(path.resolve(path.dirname(new URL(import.meta.url).pathname), 'fluidez.cjs'), 'utf8');
+  comprobar(['primera_pantalla_kb_max', 'nodos_3_scrolls_max', 'imagen_kb_max: 120', 'hosts_imagen_max', 'buscador_ms_max: 200'].every(k => presup.includes('fluidez_' + k)) && /E\.buscador/.test(flu) && /E\.dom/.test(flu), 'N9.102-4.1: el presupuesto (primera pantalla, nodos, imagen ≤ 120 KB, hosts, buscador ≤ 200 ms) está en data/presupuesto_rendimiento.yaml y fluidez.cjs lo mide', 'X272');
+  await ctx.close();
 }
 await navegador.close();
 servidor.close();
