@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**594 tareas** · pendientes 338 · en curso 117 · hechas 139
+**609 tareas** · pendientes 353 · en curso 117 · hechas 139
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -464,6 +464,21 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 453 | N9.103-7.11 | Escribir las 82 pruebas web: que faltan o retirar el requisito con motivo. | pendiente | — | **sí** |  | después |
 | 454 | N9.103-7.12 | Prueba de recorrido de la orquestación (reanudar, parcial, no crítica, --desde, fase repetida, SIGTERM/SIGKILL). | pendiente | — | **sí** |  | después |
 | 455 | N9.103-7.13 | Dividir semanal.yml en carga.yml y humo.yml y dar margen a la completa. | pendiente | — | **sí** |  | después |
+| 456 | N9.103-4.1 | Quitar el alias «R&B» de soul-blues (sostiene 478 de 519 discos; saldrían ~284 de la web). | pendiente | — | **sí** |  | después |
+| 457 | N9.103-4.2 | Muestra ciega de 330 filas estratificadas (≥6 por subgénero, ≥40 «fuera», columna conjunto calibración/prueba). | pendiente | — | **sí** |  | después |
+| 458 | N9.103-4.3 | Métricas por subgénero y familia (precisión, recuerdo, intervalo) con desaparecidos aparte. | pendiente | N9.103-4.2 | no |  | después |
+| 459 | N9.103-4.4 | Acuerdo entre fuentes por web, fiabilidad por fuente concreta y etiquetas_de con fuente_id. | pendiente | — | **sí** |  | después |
+| 460 | N9.103-4.5 | Revisar los 9 alias dudosos con 10 discos cada uno (data/revision_alias.csv). | pendiente | — | **sí** |  | después |
+| 461 | N9.103-4.6 | Alias con calificador o marca «amplio» en la taxonomía, sin crear subgéneros. | pendiente | — | **sí** |  | después |
+| 462 | N9.103-4.7 | Mapeo: no guardar las 8.527 decisiones de regla; calcular la regla al momento. | pendiente | — | **sí** |  | después |
+| 463 | N9.103-4.8 | data/propuestas_subgenero.yaml generado con recuentos (nunca crea subgéneros). | pendiente | — | **sí** |  | después |
+| 464 | N9.103-4.9 | Historial por pasada (version_reglas, acierto, cambios) y medir si clasificar_2 cambia algo. | pendiente | — | **sí** |  | después |
+| 465 | N9.103-4.10 | Descarte sin_datos distinto de «no es nuestro», con reintento al llegar etiquetas (2.790 casos). | pendiente | — | **sí** |  | después |
+| 466 | N9.103-4.11 | Señal de alcance para el pop de listas generalistas. | pendiente | N9.103-4.2 | no |  | después |
+| 467 | N9.103-4.12 | Quitar el paso LLM de pago de mapear; mover _subgeneros_actuales y metricas a validar; borrar llm.py y migrar_taxonomia.py (sustituye N9.102-2.12). | pendiente | — | **sí** |  | después |
+| 468 | N9.103-4.13 | Capas interpretar/decidir/aplicar sin cambiar la salida. | pendiente | — | **sí** |  | después |
+| 469 | N9.103-4.14 | Modelo «evidencias» con validación cruzada (sustituye N9.102-2.6). | pendiente | N9.103-4.2 | no |  | después |
+| 470 | N9.103-4.15 | Medir el LLM contra un humano con 200 de las 3.021 respuestas revisadas. | pendiente | — | **sí** |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -2283,3 +2298,18 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.103-7.11 | Escribir las 82 pruebas web: que faltan o retirar el requisito con motivo. | tests/e2e/web.mjs, data/requisitos.yaml | Sin comprobación baja de 89 a 7. | pendiente |
 | N9.103-7.12 | Prueba de recorrido de la orquestación (reanudar, parcial, no crítica, --desde, fase repetida, SIGTERM/SIGKILL). | tests/test_pipeline_recorrido.py | Las 5 rutas pasan con 3 fases falsas. | pendiente |
 | N9.103-7.13 | Dividir semanal.yml en carga.yml y humo.yml y dar margen a la completa. | .github/workflows/semanal.yml | La completa acaba con ≥30 min de margen o se parte en dos encadenadas. | pendiente |
+| N9.103-4.1 | Quitar el alias «R&B» de soul-blues (sostiene 478 de 519 discos; saldrían ~284 de la web). | data/clasificacion.yaml, data/taxonomia.yaml | La muestra no baja de 116/147 y se informa de los discos que salen. | pendiente |
+| N9.103-4.2 | Muestra ciega de 330 filas estratificadas (≥6 por subgénero, ≥40 «fuera», columna conjunto calibración/prueba). | data/revision_clasificacion.csv, scraper/validar.py | validar falla si un subgénero tiene <6 filas. | pendiente |
+| N9.103-4.3 | Métricas por subgénero y familia (precisión, recuerdo, intervalo) con desaparecidos aparte. | scraper/validar.py | validacion.json trae la tabla. | pendiente |
+| N9.103-4.4 | Acuerdo entre fuentes por web, fiabilidad por fuente concreta y etiquetas_de con fuente_id. | data/fuentes.yaml, scraper/clasificar.py | Con todo a 3 la salida es igual; aviso si desvío >0,15. | pendiente |
+| N9.103-4.5 | Revisar los 9 alias dudosos con 10 discos cada uno (data/revision_alias.csv). | data/revision_alias.csv, scraper/validar.py | Aviso semanal si un alias <70 % de acierto. | pendiente |
+| N9.103-4.6 | Alias con calificador o marca «amplio» en la taxonomía, sin crear subgéneros. | data/taxonomia.yaml, scraper/clasificar.py | Prueba de caso y test_taxonomia verdes. | pendiente |
+| N9.103-4.7 | Mapeo: no guardar las 8.527 decisiones de regla; calcular la regla al momento. | scraper/mapear.py, data/mapeo_etiquetas.csv | Mismas decisiones en 13.013 discos y 0 de los 16 falsos «ninguno». | pendiente |
+| N9.103-4.8 | data/propuestas_subgenero.yaml generado con recuentos (nunca crea subgéneros). | scraper/mapear.py | La lista existe y la taxonomía no cambia. | pendiente |
+| N9.103-4.9 | Historial por pasada (version_reglas, acierto, cambios) y medir si clasificar_2 cambia algo. | scraper/clasificar.py, scraper/estado.py | Bloque clasificacion en estado_fuentes.json. | pendiente |
+| N9.103-4.10 | Descarte sin_datos distinto de «no es nuestro», con reintento al llegar etiquetas (2.790 casos). | scraper/clasificar.py, scraper/recoger.py | Recuento por motivo y reintento probado. | pendiente |
+| N9.103-4.11 | Señal de alcance para el pop de listas generalistas. | scraper/clasificar.py | De 7 «debía fuera» a ≤2 en la muestra ciega sin perder aciertos. | pendiente |
+| N9.103-4.12 | Quitar el paso LLM de pago de mapear; mover _subgeneros_actuales y metricas a validar; borrar llm.py y migrar_taxonomia.py (sustituye N9.102-2.12). | scraper/mapear.py, scraper/validar.py, scraper/llm.py | Pytest verde en GitHub. | pendiente |
+| N9.103-4.13 | Capas interpretar/decidir/aplicar sin cambiar la salida. | scraper/clasificar.py | Hash idéntico de subgeneros y familias en 13.013 discos. | pendiente |
+| N9.103-4.14 | Modelo «evidencias» con validación cruzada (sustituye N9.102-2.6). | scraper/clasificar.py | Solo se activa si gana ≥3 puntos en la prueba ciega. | pendiente |
+| N9.103-4.15 | Medir el LLM contra un humano con 200 de las 3.021 respuestas revisadas. | data/revision_llm.csv, scraper/validar.py | La confianza del LLM sale de esa revisión. | pendiente |
