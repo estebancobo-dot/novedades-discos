@@ -572,6 +572,201 @@ def lecturas_que_no_llegan(estado_fuentes: dict, fuentes: dict) -> list[str]:
     return mal
 
 
+# ---------------------------------------------------------------- salud de las fuentes (N9.81-F, 13-dic-2026)
+def _mediana(xs):
+    xs = sorted(xs)
+    n = len(xs)
+    return None if not n else (xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2)
+
+
+def fuentes_sin_frescura(discos: list, fuentes: dict, hoy: dt.date, minimo_dias: int = 30, factor: float = 3.0,
+                         fallo_dias: int = 180) -> tuple[list[str], list[str]]:
+    """F1-36 / F2-30: por fuente activa, la fecha de su último item frente a su cadencia (mediana de los huecos entre fechas
+    distintas). Aviso si lleva más de `max(minimo_dias, factor × mediana)` sin nada (o `frescura_dias` de la propia fuente);
+    fallo si lleva además más de `fallo_dias`: una fuente parada tanto tiempo está obsoleta (holler: 13 meses) y se apaga."""
+    fechas = defaultdict(set)
+    for d in discos:
+        for x in d.get("fuentes", []):
+            f = x.get("fecha")
+            if f and f <= hoy.isoformat():            # los calendarios de próximos traen fechas futuras: no son «frescura»
+                fechas[x["id"]].add(f)
+    avisos, fallos = [], []
+    for i, fe in fuentes.items():
+        if fe.get("activa", True) is False or fe.get("rol") not in ("listado", "resena", "noticia", "sello") or fe.get("lector") == "sonda":
+            continue
+        fs = sorted(dt.date.fromisoformat(f) for f in fechas.get(i, ()))
+        if len(fs) < 4:
+            continue
+        mediana = _mediana([(b - a).days for a, b in zip(fs, fs[1:])]) or 1
+        umbral = float(fe.get("frescura_dias") or max(minimo_dias, factor * mediana))
+        parada = (hoy - fs[-1]).days
+        if parada > umbral:
+            msg = f"{i}: último item {fs[-1]} ({parada} días; su cadencia es de {mediana:.0f} días y el umbral {umbral:.0f})"
+            (fallos if parada > max(umbral, fallo_dias) else avisos).append(msg)
+    return avisos, fallos
+
+
+@comprobacion
+def frescura_fuente(c):
+    """F1-36 / F2-30: alarma de frescura por fuente (ver `fuentes_sin_frescura`)."""
+    if not c.discos:
+        return R("sin_datos")
+    u = c.umb.get("frescura_fuente") or {}
+    avisos, fallos = fuentes_sin_frescura(c.discos, c.fuentes, c.hoy, int(u.get("minimo_dias", 30)), float(u.get("factor", 3)),
+                                          int(u.get("fallo_dias", 180)))
+    return R("fallo" if fallos else "aviso" if avisos else "ok", len(avisos) + len(fallos),
+             "fuentes activas que llevan mucho más de su cadencia sin aportar nada (fallo: obsoletas, más de 180 días)", fallos + avisos)
+
+
+def caidas_de_items(estado_fuentes: dict, fuentes: dict, fraccion: float = 0.5, minimo_media: float = 10) -> list[str]:
+    """F1-43 / F3-04: fuentes cuya última lectura da menos de `fraccion` de su media anterior (mismo modo: completa/incremental)
+    o que `recoger` ya marcó con `aviso_caida`. `historial_items` = [[modo, items], …]; el último es el de esta carga."""
+    mal = []
+    for i, e in estado_fuentes.items():
+        if (fuentes.get(i) or {}).get("activa", True) is False:
+            continue
+        fr = float((fuentes.get(i) or {}).get("caida_fraccion", fraccion))
+        h = [x for x in (e.get("historial_items") or []) if isinstance(x, (list, tuple)) and len(x) == 2]
+        if e.get("aviso_caida"):
+            mal.append(f"{i}: {e['aviso_caida']}")
+        elif len(h) >= 2:
+            modo, ahora = h[-1]
+            previas = [int(n) for m, n in h[:-1] if m == modo]
+            if previas and sum(previas) / len(previas) >= minimo_media and int(ahora) < fr * sum(previas) / len(previas):
+                mal.append(f"{i}: {ahora} items frente a una media de {sum(previas) / len(previas):.0f} en las lecturas anteriores ({modo})")
+    return mal
+
+
+@comprobacion
+def caida_de_items(c):
+    """F1-43 / F3-04: aviso si una fuente da muchos menos items que en sus cargas anteriores (¿caída o cambio de formato?)."""
+    est = c.estado_fuentes.get("fuentes") or {}
+    if not est:
+        return R("sin_datos")
+    u = c.umb.get("caida_de_items") or {}
+    mal = caidas_de_items(est, c.fuentes, float(u.get("fraccion", 0.5)), float(u.get("minimo_media", 10)))
+    return R("aviso" if mal else "ok", len(mal), "fuentes que dan menos de la mitad de su media de items", mal)
+
+
+def aciertos_bajos(estado_fuentes: dict, fuentes: dict, minimo: float = 0.10, entradas_minimas: int = 10) -> list[str]:
+    """F2-22: fuentes de feed o de páginas donde casi ninguna entrada leída se convierte en item (quietus 1 de 32, dyingscene 0 de 10,
+    blabbermouth 0 de 30). Necesita `leidas` por fuente en estado_fuentes.json (`ResultadoFuente.leidas`). `acierto_minimo` de la
+    fuente cambia el umbral (0 = esta fuente es así por diseño: noticias con pocos anuncios de discos)."""
+    mal = []
+    for i, e in estado_fuentes.items():
+        fe = fuentes.get(i) or {}
+        if fe.get("activa", True) is False or fe.get("rol") in ("lista_anual", "listado") or fe.get("lector") in ("sonda",):
+            continue
+        leidas = e.get("leidas")
+        if not leidas or leidas < entradas_minimas:
+            continue
+        piso = float(fe.get("acierto_minimo", minimo))
+        acierto = (e.get("items") or 0) / leidas
+        if acierto <= piso:
+            mal.append(f"{i}: {e.get('items', 0)} items de {leidas} entradas leídas ({acierto:.0%}; mínimo {piso:.0%})")
+    return mal
+
+
+@comprobacion
+def acierto_por_fuente(c):
+    """F2-22: contador de acierto (items / entradas leídas) por fuente y alarma si es casi nulo."""
+    est = c.estado_fuentes.get("fuentes") or {}
+    con = [e for e in est.values() if e.get("leidas")]
+    if not con:
+        return R("sin_datos", None, "estado_fuentes.json todavía no trae `leidas` por fuente (la próxima carga lo guarda)")
+    u = c.umb.get("acierto_por_fuente") or {}
+    mal = aciertos_bajos(est, c.fuentes, float(u.get("minimo", 0.10)), int(u.get("entradas_minimas", 10)))
+    return R("aviso" if mal else "ok", len(mal), "fuentes con acierto casi nulo (items / entradas leídas)", mal)
+
+
+@comprobacion
+def estado_sin_novedades_o_aviso(c):
+    """F1-28 / F1-37: fuentes cuya última lectura quedó en `aviso` (falta un marcador de recorte) o `sin_novedades` (leyó entradas y
+    ninguna encajó con los patrones: formato cambiado o fuente sin anuncios), con el detalle."""
+    est = c.estado_fuentes.get("fuentes") or {}
+    if not est:
+        return R("sin_datos")
+    mal = [f"{k}: {v.get('estado')} {str(v.get('detalle', ''))[:90]}" for k, v in est.items()
+           if v.get("estado") in ("aviso", "sin_novedades") and (c.fuentes.get(k) or {}).get("activa", True) is not False]
+    return R("aviso" if mal else "ok", len(mal), "fuentes en estado «aviso» o «sin_novedades»", mal)
+
+
+def sin_url_del_anio(fuentes: dict, hoy: dt.date) -> list[str]:
+    """F1-27: fuentes con direcciones del año escritas a mano (`anio_escrito`) que no tienen ninguna del año en curso."""
+    mal = []
+    for i, f in fuentes.items():
+        if f.get("activa", True) is False or not f.get("anio_escrito"):
+            continue
+        urls = " ".join(f.get("urls") or [])
+        if str(hoy.year) not in urls:
+            mal.append(f"{i}: ninguna dirección de {hoy.year} en `urls` (añadir la del año nuevo; su nombre no sigue un patrón)")
+    return mal
+
+
+@comprobacion
+def url_del_anio_en_curso(c):
+    """F1-27: ninguna fuente de artículos «del año» se queda sin la dirección del año en curso (scm_radar en enero)."""
+    mal = sin_url_del_anio(c.fuentes, c.hoy)
+    return R("aviso" if mal else "ok", len(mal), "fuentes de artículos anuales sin la dirección del año en curso", mal)
+
+
+def terminos_que_faltan(fuentes: dict, filas: list[dict]) -> list[str]:
+    """F2-21 / F1-46: fuentes activas con web propia sin fila en data/revision_terminos.csv (la revisión de términos de uso es un dato)."""
+    revisadas = {f.strip() for fila in filas for f in str(fila.get("fuentes", "")).split(" ") if f.strip()}
+    return [i for i, f in fuentes.items() if f.get("activa", True) is not False
+            and f.get("lector") not in ("radar_musicbrainz", "radar_listenbrainz", "radar_deezer", "sonda") and i not in revisadas]
+
+
+@comprobacion
+def terminos_de_uso_revisados(c):
+    """F2-21 / F1-46: toda fuente activa figura en `data/revision_terminos.csv` (dirección de los términos, fecha de revisión,
+    conclusión y cláusula). Fallo si falta alguna; aviso si la revisión más antigua tiene más de `terminos_dias` (180)."""
+    p = ruta("data/revision_terminos.csv")
+    if not os.path.exists(p):
+        return R("fallo", None, "falta data/revision_terminos.csv")
+    import csv
+    with open(p, encoding="utf-8", newline="") as f:
+        filas = list(csv.DictReader(f))
+    faltan = terminos_que_faltan(c.fuentes, filas)
+    if faltan:
+        return R("fallo", len(faltan), "fuentes activas sin fila en data/revision_terminos.csv", faltan)
+    limite = (c.hoy - dt.timedelta(days=int(c.umb.get("terminos_dias", 180)))).isoformat()
+    viejas = [f"{x['web']}: revisada el {x['fecha']}" for x in filas if x.get("fecha", "") < limite]
+    conclusiones = {x.get("conclusion") for x in filas}
+    malas = [x["web"] for x in filas if x.get("conclusion") not in ("permitido", "solo_referencia", "sin_clausula", "no_encontrados", "sin_acceso", "prohibido")]
+    if malas:
+        return R("fallo", len(malas), "conclusión desconocida en revision_terminos.csv", malas)
+    prohibidas = [x["web"] for x in filas if x.get("conclusion") == "prohibido" and any(i in c.fuentes and c.fuentes[i].get("activa", True) is not False
+                                                                                    for i in str(x.get("fuentes", "")).split())]
+    if prohibidas:
+        return R("fallo", len(prohibidas), "fuentes activas cuyos términos prohíben la lectura automática", prohibidas)
+    return R("aviso" if viejas else "ok", len(filas), f"webs con términos revisados ({', '.join(sorted(c for c in conclusiones if c))})", viejas)
+
+
+@comprobacion
+def robots_por_fuente(c):
+    """F2-29 / F1-47: ninguna fuente activa queda en `prohibida` por su robots.txt, y las apagadas por robots llevan la fecha de su última
+    revisión (`revision_robots`, trimestral: F1-48). Si estado_fuentes trae `robots` por web (hash, fecha, crawl-delay) se enseña."""
+    est = c.estado_fuentes.get("fuentes") or {}
+    prohibidas = [f"{k}: {v.get('detalle', '')[:90]}" for k, v in est.items()
+                  if v.get("estado") == "prohibida" and (c.fuentes.get(k) or {}).get("activa", True) is not False]
+    if prohibidas:
+        return R("fallo", len(prohibidas), "fuentes activas cuya URL el robots.txt no permite (apagarlas con nota)", prohibidas)
+    limite = (c.hoy - dt.timedelta(days=int(c.umb.get("revision_robots_dias", 92)))).isoformat()
+    sin_revisar = []
+    for i, f in c.fuentes.items():
+        if f.get("activa", True) is False and f.get("apagada_por") == "robots":
+            r = str(f.get("revision_robots") or "")
+            if r < limite:
+                sin_revisar.append(f"{i}: apagada por robots.txt, última revisión {r or 'nunca'}")
+    robots = c.estado_fuentes.get("robots") or {}
+    ahora_permiten = [f"{h}: su robots.txt ya permite leer" for h, v in robots.items()
+                      if v.get("apagada_por_robots") and v.get("estado") == 200 and not v.get("veta")]
+    if ahora_permiten:
+        return R("fallo", len(ahora_permiten), "fuentes apagadas por robots.txt que ahora lo permiten (revisar y volver a encender)", ahora_permiten)
+    return R("aviso" if sin_revisar else "ok", len(robots), "webs con robots.txt registrado en la última carga; apagadas por robots revisadas cada trimestre", sin_revisar)
+
+
 @comprobacion
 def robots_activo(c):
     return R("ok" if c.config["peticiones"].get("respetar_robots_txt", True) else "fallo")
