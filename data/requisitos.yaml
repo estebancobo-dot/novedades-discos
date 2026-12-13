@@ -32,6 +32,7 @@ fases:
   W22: [X140]      # artista directo ligero y página estática por artista (N9.95, B1 y B2 de docs/web.md «Detalle de artista»)
   W23: [X141, X142, X143]      # artista directo sin previa ni listado entero, sitemap y compartir estático, contador «Filtros · N» (N9.96–N9.98)
   W25: [X250, X251, X252, X253]      # página del artista frente a AllMusic/RYM/AOTY con datos existentes y estados claros (N9.99, docs/web.md «Detalle de artista» §5)
+  W26: [X270, X271, X272]      # auditoría N9.102-4 (W1 presupuesto y buscador, W2 hosts de imagen cerrados, W3 vistas que no se destruyen; docs/web.md «N9.102-4»)
   W24: [X150, X151, X152, X153]      # listado y ficha frente a AllMusic, AOTY y RYM (N9.101–N9.103, docs/web.md «Listado y ficha, matriz frente a las referencias»)
   W18: [X120, X121, X122]      # cabecera en una fila, teclado y filtro «Reseñado por» (N9.12, N9.22, N9.62, docs/web.md)
 requisitos:
@@ -1917,6 +1918,24 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X253
+- id: X270
+  texto: 'N9.102-4.3 (W3): al pasar de la lista a un artista o a otra sección y volver (con «Atrás» o con la barra), la pantalla anterior no se destruye: vuelve con los mismos nodos e imágenes (0 nodos nuevos, 0 imágenes nuevas, sin rehacer HTML con innerHTML) y en el mismo punto de desplazamiento; si cambió lo guardado mientras se estaba fuera (seguir a un artista), se rehace en vez de enseñar la vieja'
+  origen: docs/web.md «N9.102-4» §3.1 y §4
+  capa: web
+  comprobaciones:
+  - web:X270
+- id: X271
+  texto: 'N9.102-4.2 (W2): las portadas solo salen de una lista cerrada de hosts (data/presupuesto_rendimiento.yaml → imagen_hosts) o de copias propias reducidas; una portada de revista sin copia (americana-uk.com pesó 836 KB) no se pide y el disco sale con el marcador neutro; una portada alternativa permitida pasa a principal'
+  origen: docs/web.md «N9.102-4» §3.4 y §5 (Próximos)
+  capa: web
+  comprobaciones:
+  - web:X271
+- id: X272
+  texto: 'N9.102-4.1 (W1): el presupuesto de rendimiento (primera pantalla, elementos del documento tras 3 desplazamientos, imagen más pesada ≤ 120 KB, hosts de imagen, buscador con resultados ≤ 200 ms) está en data/presupuesto_rendimiento.yaml y lo mide tests/e2e/fluidez.cjs, que falla si se empeora'
+  origen: docs/web.md «N9.102-4» §4 «Rendimiento como puerta» y §5 (Buscador)
+  capa: web
+  comprobaciones:
+  - web:X272
 - id: X150
   texto: 'N9.101: la vista de lista añade a cada tarjeta el sello, el país y la frase de la mejor reseña con su medio (la cuadrícula no cambia), sin desborde y con letra ≥ 13 px'
   origen: 'docs/web.md «Listado y ficha, matriz frente a las referencias»'

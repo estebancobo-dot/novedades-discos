@@ -165,6 +165,26 @@ def etiquetas_visibles(d: dict, tax_obj, mapeo: dict, maximo: int = 10) -> list[
     return out     # p. ej. https://usuario.github.io/novedades-discos/
 
 
+def hosts_imagen() -> list[str]:
+    """N9.102-4.2 (W2): hosts de los que se aceptan portadas (data/presupuesto_rendimiento.yaml → imagen_hosts). Una entrada con «.» delante vale para todo el dominio.
+    Sin fichero o sin la clave no se cierra nada (carpetas de prueba)."""
+    try:
+        return [str(h).lower() for h in (cargar_yaml("data/presupuesto_rendimiento.yaml") or {}).get("imagen_hosts") or []]
+    except OSError:
+        return []
+
+
+def portada_permitida(url: str | None, hosts: list[str] | None = None) -> str | None:
+    """La dirección si se puede enseñar tal cual: una copia propia (img/…), una abreviada (dz:, caa:) o de un host de la lista cerrada; si no, None."""
+    if not url:
+        return None
+    hosts = hosts_imagen() if hosts is None else hosts
+    if not hosts or not re.match(r"https?://", url):
+        return url
+    h = (re.match(r"https?://([^/:?#]+)", url) or [None, ""])[1].lower()
+    return url if any(h.endswith(x) if x.startswith(".") else h == x for x in hosts) else None
+
+
 def _portadas(url: str | None, deezer: dict | None) -> tuple[str | None, str | None]:
     # Deezer primero si la tiene: su CDN la sirve en un paso; Cover Art Archive encadena redirecciones
     # (coverartarchive → archive.org → servidor), lo que retrasa la primera imagen (medido con Lighthouse).
@@ -315,10 +335,15 @@ def main():
     senales = {}            # señales de fama de cada disco (se convierten en la fama 0–100 al final)
     principal = lambda d: (d.get("mbid_artistas") or [None])[0]
     salida = []
+    hosts_img = hosts_imagen()
     ids_fuentes: set = set()       # N4.21: cuántas fuentes distintas aparecen en los discos (cifra del pie de la web)
     for d in discos:
         ids_fuentes.update(x["id"] for x in d.get("fuentes", []))
         peq, gra = _portadas(d.get("portada"), d.get("deezer"))
+        peq, gra = portada_permitida(peq, hosts_img), portada_permitida(gra, hosts_img)       # N9.102-4.2: host cerrado (o copia propia); si no, sin portada
+        alt = [u for u in (portada_permitida(x, hosts_img) for x in (d.get("portada"), (d.get("deezer") or {}).get("portada"))) if u and u != peq]
+        if not peq and alt:                       # la principal no es de un host permitido: la alternativa (p. ej. Deezer) pasa a principal
+            peq, gra, alt = alt[0], gra or alt[0], alt[1:]
         notas = [n for n in (nota_10(r.get("nota")) for r in d.get("resenas", [])) if n is not None]
         media = round(sum(notas) / len(notas), 1) if notas else None
         en_listas = d.get("listas_anuales", [])
@@ -334,7 +359,7 @@ def main():
             "sello": d.get("sello"), "familias": d.get("familias", []), "subgeneros": d.get("subgeneros", []),
             "portada": peq, "portada_grande": gra,
             # si la portada principal no carga (p. ej. Cover Art Archive sin imagen), la de Deezer
-            "portada_alt": next((u for u in (d.get("portada"), (d.get("deezer") or {}).get("portada")) if u and u != peq), None),
+            "portada_alt": alt[0] if alt else None,
             "pistas": d.get("pistas"), "tipo": d.get("tipo"),
             "pais": ((artistas.get(principal(d)) or {}).get("origen") or {}).get("pais"),        # E4
             "oyentes": (popularidad.get(d.get("mbid")) or {}).get("oyentes"),                    # J5
@@ -422,6 +447,7 @@ def main():
                    **({"medios": medios} if medios else {}),
                    "ranking_max": cfg_web.get("ranking_max") or {"anio": 100, "mes": 50, "semana": 20}, "puesto_en_detalle": True,
                    "resenas_visibles": int(cfg_web.get("resenas_visibles", 6)),
+                   **({"hosts_imagen": hosts_img} if hosts_img else {}),          # N9.102-4.2: la web también cierra los hosts de portada
                    "fama_cortes": cortes_fama(famas, niveles),
                    "discos": indice}, f,
                   ensure_ascii=False, separators=(",", ":"))
