@@ -1,4 +1,4 @@
-# Validación automática · 2026-12-12
+# Validación automática · 2026-12-13
 
 Generado por `python -m scraper.validar` (cada semana en la Action). Cada requisito de `data/requisitos.yaml` se comprueba solo, con los datos; nada se revisa a mano.
 
@@ -16,29 +16,32 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | fuentes | 17 | 0 | 0 | 0 | 0 |
 | informe | 1 | 0 | 0 | 0 | 0 |
 | proceso | 0 | 0 | 0 | 0 | 3 |
-| procesos | 19 | 1 | 3 | 0 | 0 |
+| procesos | 19 | 2 | 2 | 0 | 0 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 3 | 1 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
 | web | 148 | 2 | 1 | 0 | 69 |
 
-**Total: 300 requisitos** · cumplen 218 · aviso 5 · no cumplen 5 · sin datos 0 · sin comprobación 72
+**Total: 300 requisitos** · cumplen 218 · aviso 6 · no cumplen 4 · sin datos 0 · sin comprobación 72
+
+## Cambios bruscos frente a la ejecución anterior
+
+- fuente «americanahighways»: 35 → 21
+- fuente «yearendlists»: 14213 → 32895
+- motivo «clasificación»: 4340 → 1
+- fuente «folkandtumble» ha dejado de dar discos (18 → 0)
 
 ## Comprobaciones que fallan o avisan
 
 - 🔴 **muestra_de_referencia**: 115 de 147 discos de referencia exactamente bien; mínimo 85.0 % — 78.2
     - Onasander & RNGMNN – Illumination Phases: le falta synthwave; falta la familia synthdark
-    - The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore
+    - The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock
     - Art d’Ecco – Scheele's Green: le falta glam-sleaze
     - Linda Perry – Let It Die Here: sobra classic-rock
     - MY PET ROCKET – Last of the Analogue Superheroes: sobra punk
-- 🔴 **tamano_ficheros**: el fichero más grande ocupa el 100 % de 50 MiB (aviso 70 %, fallo 95 %) — 99.8
-    - data/candidatos.json: 49.9 MiB (100 % del aviso de GitHub)
+- 🔴 **tamano_ficheros**: el fichero más grande ocupa el 111 % de 50 MiB (aviso 70 %, fallo 95 %) — 110.7
+    - data/candidatos.json: 55.3 MiB (111 % del aviso de GitHub)
     - data/discos.json: 40.0 MiB (80 % del aviso de GitHub)
-- 🔴 **cache_fuera_de_git**: ficheros de caché versionados en git (deben ser 0; el siguiente guardado de la carga los saca con `git rm --cached`) — 127351
-    - data/cache/http/00002603469319840039ebcc99533d3c6a87a1a7.json
-    - data/cache/http/0000ac8bb92b81361e91fd4f706cc677f3d72538.json
-    - data/cache/http/0000f63e48e3ebfd9ed32b3736a2b79de34713c6.json
 - 🔴 **paginas_de_disco**: páginas de disco de 13013 (faltan 3675, sin vista previa 0, sobran 56) — 9338
     - big-thief-horsepower
     - legion-of-the-damned-defiant-resurrection
@@ -47,18 +50,18 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
     - ider-looking-gorgeous-expecting-everything
 - 🔴 **peticiones_registradas**: 160 peticiones de 306 mensajes; todas con requisito — 160
     - mensaje 303 sin apuntar
-- 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 2 ya revisados — 7
+- 🔴 **cobertura_universo**: 4445 álbumes de MusicBrainz con 2 o más etiquetas y alguna de las nuestras: 1473 en la web (33.1 %), 151 descartados con motivo; mínimo 40.0 % (web + descartados) — 36.5
+- 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 1 ya revisados — 2
     - Tuk Smith & The Restless Hearts – Troubled Paradise: EP (según la fuente)
-    - Armand Hammer & The Alchemist – Mercy: clasificación: fuente mixta y ningún subgénero de la taxonom
-    - billy woods – Golliwog: clasificación: fuente mixta y ningún subgénero de la taxonom
-    - Wednesday – Bleeds: clasificación: fuente mixta y ningún subgénero de la taxonom
-    - Wet Leg – Moisturizer: clasificación: fuente mixta y ningún subgénero de la taxonom
+    - Scaler – Endlessly: otro género (según MusicBrainz: electronic, electronic)
 - 🟡 **titulos_de_noticia**: títulos con palabras de titular (revisar si son discos) — 12
     - Ewah – Houston Nights | The Playlist
     - video forum – digital heaven
     - Lucy Liyou – Every Video Without Your Face, Every Sound Without Your Name
     - Various Artists, Ippei Torii, John Fraser & Vasili Igor – Ena: Dream Bbq (Chapter 1) [Original Video Game Soundtrack]
     - Playlist Influencer – New Scene
+- 🟡 **ejecucion_sin_parar**: la ejecución del 2026-12-12T20:55 sigue a medias (tiempo); la diaria la continúa — parcial
+    - busqueda_inversa: parcial
 - 🟡 **idiomas_completos**: textos en es, en completos y con los mismos huecos; 3 sin usar — 337
     - artista.etiqueta
     - ficha.oyentes
@@ -442,8 +445,8 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | P11 | Saber en todo momento, sin preguntar a la sesión, qué % está hecho, qué está en marcha, qu | procesos | 🟢 cumple |
 | R48 | Géneros pensados para discos nuevos, no copiados de la agenda de conciertos: cada subgéner | datos | 🟢 cumple |
 | P12 | Los ficheros de datos no se acercan al límite de GitHub: aviso al 70 % de 50 MiB y fallo a | procesos | 🔴 no cumple |
-| P13 | Las cachés de páginas y lecturas no están en git (127.000 ficheros): viajan en la caché de | procesos | 🔴 no cumple |
-| P14 | El estado de la carga es verdadero: una parada por tiempo queda como «parcial» (código 75, | procesos | 🟢 cumple |
+| P13 | Las cachés de páginas y lecturas no están en git (127.000 ficheros): viajan en la caché de | procesos | 🟢 cumple |
+| P14 | El estado de la carga es verdadero: una parada por tiempo queda como «parcial» (código 75, | procesos | 🟡 aviso |
 | P8 | Los discos de cada semana entran solos y a tiempo (la última recogida tiene ≤ 8 días) | procesos | 🟢 cumple |
 | P9 | Todas las peticiones del chat apuntadas con sus requisitos; su estado se calcula solo (dat | procesos | 🔴 no cumple |
 | C21 | Cada canción de la ficha enlaza a su página (Deezer) | web | 🟢 cumple |

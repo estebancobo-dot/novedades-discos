@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-12T20:17:01+00:00",
+ "fecha": "2026-12-13T02:22:33+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -29,8 +29,8 @@
   },
   "procesos": {
    "ok": 19,
-   "aviso": 1,
-   "fallo": 3
+   "aviso": 2,
+   "fallo": 2
   },
   "publicacion": {
    "ok": 1
@@ -1498,7 +1498,7 @@
    ]
   },
   "P13": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "procesos",
    "texto": "Las cachés de páginas y lecturas no están en git (127.000 ficheros): viajan en la caché de Actions como un solo fichero comprimido",
    "comprobaciones": [
@@ -1506,7 +1506,7 @@
    ]
   },
   "P14": {
-   "estado": "ok",
+   "estado": "aviso",
    "capa": "procesos",
    "texto": "El estado de la carga es verdadero: una parada por tiempo queda como «parcial» (código 75, aviso visible) y una ejecución a medias se ve en la validación",
    "comprobaciones": [
@@ -2492,15 +2492,10 @@
   },
   "descartes_con_resenas": {
    "estado": "aviso",
-   "valor": 7,
-   "detalle": "descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 2 ya revisados",
+   "valor": 2,
+   "detalle": "descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 1 ya revisados",
    "ejemplos": [
     "Tuk Smith & The Restless Hearts – Troubled Paradise: EP (según la fuente)",
-    "Armand Hammer & The Alchemist – Mercy: clasificación: fuente mixta y ningún subgénero de la taxonom",
-    "billy woods – Golliwog: clasificación: fuente mixta y ningún subgénero de la taxonom",
-    "Wednesday – Bleeds: clasificación: fuente mixta y ningún subgénero de la taxonom",
-    "Wet Leg – Moisturizer: clasificación: fuente mixta y ningún subgénero de la taxonom",
-    "Viagra Boys – Viagr Aboys: clasificación: fuente mixta y ningún subgénero de la taxonom",
     "Scaler – Endlessly: otro género (según MusicBrainz: electronic, electronic)"
    ]
   },
@@ -2567,7 +2562,7 @@
     "2027-05": 1,
     "2027-06": 3
    },
-   "detalle": "ventana ['2025-01-01', '2027-06-08']; mínimo 30 por mes",
+   "detalle": "ventana ['2025-01-01', '2027-06-12']; mínimo 30 por mes",
    "ejemplos": []
   },
   "taxonomia_valida": {
@@ -2615,7 +2610,7 @@
    "detalle": "115 de 147 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: le falta synthwave; falta la familia synthdark",
-    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
+    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
     "Art d’Ecco – Scheele's Green: le falta glam-sleaze",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -2628,24 +2623,32 @@
   },
   "acuerdo_wikipedia": {
    "estado": "ok",
-   "valor": 98.9,
-   "detalle": "188 de 190 discos con la familia que indica Wikipedia; mínimo 85.0 %",
+   "valor": 97.6,
+   "detalle": "532 de 545 discos con la familia que indica Wikipedia; mínimo 85.0 %",
    "ejemplos": [
-    "The Damned – Not Like Everybody Else: Wikipedia «Rock», aquí ['punkgarage', 'synthdark']",
-    "The Gregg Allman Band – Great as Ever: Live in Philadelphia 86: Wikipedia «Rock», aquí ['blues', 'hardrock']"
+    "Sharon Van Etten & The Attachment Theory – Sharon Van Etten & The Attachment Theory: Wikipedia «Rock», aquí ['country', 'folk']",
+    "Split Dogs – Here To Destroy: Wikipedia «Rock», aquí ['punkgarage']",
+    "Lael Neale – Altogether Stranger: Wikipedia «Rock», aquí ['folk']",
+    "Lido Pimienta – La Belleza: Wikipedia «R&B», aquí ['rock']",
+    "Cwfen – Sorrows: Wikipedia «Post-punk», aquí ['metal']",
+    "The Gregg Allman Band – One Night in DC, May 15, 1984: Wikipedia «Rock», aquí ['blues', 'hardrock']",
+    "We Are Scientists – Qualifying Miles: Wikipedia «Rock», aquí ['indiepop', 'punkgarage']",
+    "Pile – Sunshine and Balance Beams: Wikipedia «Rock», aquí ['punkgarage']",
+    "Bryan Adams – Roll with the Punches: Wikipedia «Rock», aquí ['indiepop']",
+    "This Is Lorelei – Holo Boy: Wikipedia «Rock», aquí ['indiepop']"
    ]
   },
   "fuentes_estado": {
    "estado": "ok",
-   "valor": 92.0,
-   "detalle": "69 de 75 fuentes leídas bien",
+   "valor": 92.1,
+   "detalle": "70 de 76 fuentes leídas bien",
    "ejemplos": [
-    "Whiskey Riff: vacia ",
-    "Glide Magazine: vacia ",
+    "Whiskey Riff: vacia vacía: HTTP 200, 163784 bytes, 270 entradas, 270 sin patrón",
     "Heavy Harmonies – New Additions: prohibida robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/n",
-    "Blabbermouth – noticias (metal y hard rock): vacia ",
+    "Blabbermouth – noticias (metal y hard rock): vacia vacía: HTTP 200, 36012 bytes, 30 entradas, 23 sin patrón",
     "Heavy Harmonies – Best CDs of the year: prohibida robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/2",
-    "Paste – The 50 best albums: bloqueada pastemagazine.com: cabecera cf-mitigated: challenge"
+    "Paste – The 50 best albums: bloqueada pastemagazine.com: cabecera cf-mitigated: challenge",
+    "Folk and Tumble – reseñas (folk, americana, blues): vacia vacía: HTTP 200, 7628 bytes, 0 entradas, 0 sin patrón"
    ]
   },
   "fuentes_por_familia": {
@@ -2684,28 +2687,26 @@
   },
   "tamano_ficheros": {
    "estado": "fallo",
-   "valor": 99.8,
-   "detalle": "el fichero más grande ocupa el 100 % de 50 MiB (aviso 70 %, fallo 95 %)",
+   "valor": 110.7,
+   "detalle": "el fichero más grande ocupa el 111 % de 50 MiB (aviso 70 %, fallo 95 %)",
    "ejemplos": [
-    "data/candidatos.json: 49.9 MiB (100 % del aviso de GitHub)",
+    "data/candidatos.json: 55.3 MiB (111 % del aviso de GitHub)",
     "data/discos.json: 40.0 MiB (80 % del aviso de GitHub)"
    ]
   },
   "cache_fuera_de_git": {
-   "estado": "fallo",
-   "valor": 127351,
+   "estado": "ok",
+   "valor": 0,
    "detalle": "ficheros de caché versionados en git (deben ser 0; el siguiente guardado de la carga los saca con `git rm --cached`)",
-   "ejemplos": [
-    "data/cache/http/00002603469319840039ebcc99533d3c6a87a1a7.json",
-    "data/cache/http/0000ac8bb92b81361e91fd4f706cc677f3d72538.json",
-    "data/cache/http/0000f63e48e3ebfd9ed32b3736a2b79de34713c6.json"
-   ]
+   "ejemplos": []
   },
   "ejecucion_sin_parar": {
-   "estado": "ok",
-   "valor": "terminada",
-   "detalle": "la última ejecución terminó",
-   "ejemplos": []
+   "estado": "aviso",
+   "valor": "parcial",
+   "detalle": "la ejecución del 2026-12-12T20:55 sigue a medias (tiempo); la diaria la continúa",
+   "ejemplos": [
+    "busqueda_inversa: parcial"
+   ]
   },
   "robots_activo": {
    "estado": "ok",
@@ -2731,7 +2732,7 @@
   },
   "fuente_wikipedia": {
    "estado": "ok",
-   "valor": 3564,
+   "valor": 3590,
    "detalle": "https://en.wikipedia.org/wiki/List_of_2025_albums_(January%E2%80%93June) → HTTP 404; https://en.wikipedia.org/wiki/List_of_2025_albums_(July%E2%80%93December) → HTTP 404; https://en.wikipedia.org/wiki/List_of_2027_albums_(January%E2%80%93June) → HTTP 404; https://en.wikipedia.org/wiki/List_of_2027_albums_(July%E2%80%93December) → HTTP 404;",
    "ejemplos": []
   },
@@ -2750,11 +2751,11 @@
     "2019": 1042,
     "2020": 1393,
     "2021": 1298,
-    "2022": 1240,
-    "2023": 149,
-    "2024": 78,
-    "2025": 1941,
-    "2026": 845
+    "2022": 1491,
+    "2023": 1601,
+    "2024": 1590,
+    "2025": 1944,
+    "2026": 1143
    },
    "detalle": "discos en listas de fin de año por año (mínimo 20)",
    "ejemplos": []
@@ -2868,16 +2869,16 @@
   "rendimiento_movil": {
    "estado": "ok",
    "valor": 98,
-   "detalle": "Lighthouse móvil 98 (mínimo 90) · 2026-12-12 · LCP 2.3 s · bloqueo 10 ms · 3092 elementos",
+   "detalle": "Lighthouse móvil 98 (mínimo 90) · 2026-12-13 · LCP 2.3 s · bloqueo 10 ms · 3092 elementos",
    "ejemplos": [
-    "fecha: 2026-12-12",
+    "fecha: 2026-12-13",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
     "lcp: 2.3 s",
     "tbt: 10 ms",
     "cls: 0",
-    "fcp: 1.2 s",
+    "fcp: 1.1 s",
     "elementos: 3092",
-    "peso: Total size was 1,500 KiB"
+    "peso: Total size was 1,503 KiB"
    ]
   },
   "web_publicada": {
@@ -3271,8 +3272,8 @@
   },
   "datos_al_dia": {
    "estado": "ok",
-   "valor": 4,
-   "detalle": "última recogida de todas las fuentes el 2026-12-08 (hace 4 días; máximo 8)",
+   "valor": 1,
+   "detalle": "última recogida de todas las fuentes el 2026-12-12 (hace 1 días; máximo 8)",
    "ejemplos": []
   },
   "doc_taxonomia": {
@@ -3290,7 +3291,7 @@
   "famosos_presentes": {
    "estado": "ok",
    "valor": 97.2,
-   "detalle": "489 de 503 discos conocidos de nuestros géneros están en la web (mínimo 95.0 %); 24 apartados por las reglas (EP, reedición, otro idioma…)",
+   "detalle": "493 de 507 discos conocidos de nuestros géneros están en la web (mínimo 95.0 %); 24 apartados por las reglas (EP, reedición, otro idioma…)",
    "ejemplos": [
     "Mac Miller – Balloonerism (Neo soul, jazz, experimental): descartado, no es nuevo: MusicBrainz lo fecha el 2020",
     "Neil Young – Oceanside Countryside (Country): descartado, no es nuevo: MusicBrainz lo fecha el 2024-09-06",
@@ -3330,7 +3331,7 @@
   },
   "plan_y_commits_de_fase": {
    "estado": "ok",
-   "valor": 186,
+   "valor": 200,
    "detalle": "plan escrito y un commit por fase",
    "ejemplos": []
   },
@@ -3387,9 +3388,9 @@
    "ejemplos": []
   },
   "cobertura_universo": {
-   "estado": "ok",
-   "valor": 46.1,
-   "detalle": "4445 álbumes de MusicBrainz con 2 o más etiquetas y alguna de las nuestras: 1473 en la web (33.1 %), 576 descartados con motivo; mínimo 40.0 % (web + descartados)",
+   "estado": "fallo",
+   "valor": 36.5,
+   "detalle": "4445 álbumes de MusicBrainz con 2 o más etiquetas y alguna de las nuestras: 1473 en la web (33.1 %), 151 descartados con motivo; mínimo 40.0 % (web + descartados)",
    "ejemplos": []
   },
   "duplicados_parecidos": {
@@ -3610,8 +3611,8 @@
  },
  "totales": {
   "ok": 218,
-  "aviso": 5,
-  "fallo": 5,
+  "aviso": 6,
+  "fallo": 4,
   "sin_comprobar": 72
  },
  "peticiones": {
@@ -4814,5 +4815,10 @@
    }
   ]
  },
- "avisos_historial": []
+ "avisos_historial": [
+  "fuente «americanahighways»: 35 → 21",
+  "fuente «yearendlists»: 14213 → 32895",
+  "motivo «clasificación»: 4340 → 1",
+  "fuente «folkandtumble» ha dejado de dar discos (18 → 0)"
+ ]
 }
