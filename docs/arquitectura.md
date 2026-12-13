@@ -4112,3 +4112,154 @@ Los 8 trabajos (`ficha_mb`, `discografia_mb`, `wikidata`, `bio_wikipedia`, `deez
 | N9.103-5.12 | Medidas por trabajo (peticiones, segundos, caché, errores) en `metrica` y en `docs/estado.md` | `artistas.py`, `estado.py` | cada trabajo aparece con segundos y llamadas tras una carga |
 | N9.103-5.13 | Exportación de artistas desde el almacén y borrado de los 7 JSON y del código muerto | `exportar/artistas.py`, `web.py` | `site/data/artistas/*` idéntico; `test_separacion_codigo_datos` en verde |
 | N9.103-5.14 | Comprobación de calidad por campo en `validar` (cobertura, caducado, discrepancia) y procedencia visible | `validar.py`, `requisitos.yaml`, app | falla si un campo supera su caducidad en > 10 % |
+
+## N9.103-6 Auditoría y rediseño: informe, portadas, web y referencias (13-dic-2026)
+
+Alcance: `scraper/informe.py` (324 líneas), `portadas.py` (248), `web.py` (1061), `referencias.py` (181) y lo que la web consume (`site/data`, `site/d`, `site/a`, `rss`, `cal`, `sitemap`). Leído entero, línea a línea. Medido con los datos reales de la rama `datos` (13.013 discos, carga del 8-dic para la web; `data/discos.json` 42 MB). **Límite honesto:** el sistema me denegó ejecutar `python -m scraper.web` en local (escribe en `site/`), así que **no he cronometrado la generación**; el único tiempo que consta es el del comentario de `publicar.yml` («7,5 s» para regenerar toda la web). Los tamaños son de los ficheros que ya estaban en `datos` (que son anteriores a N9.95: no traen `a/`, `base.json`, `sitemap.xml`; esos los crea la publicación).
+
+### 1. Qué hace cada fase y quién la usa
+
+| Fase | Lee | Escribe | La lee alguien en producción |
+|---|---|---|---|
+| `informe` | discos, descartados, estado_fuentes, taxonomía, mapeo, `revision_clasificacion.csv` | `docs/informe.md` (26 KB, 6 secciones) | Nadie en la web. `validar.informe_secciones` solo comprueba que existan 2 títulos. Lo lee el usuario (poco). |
+| `portadas` | discos, `portadas_sin.json` | `site/img/caa/*.jpg` (1.349), `site/img/ext/` (**no existe**), `portadas_sin.json` | La web (copias propias de CAA) |
+| `web` | discos, taxonomía, fuentes, mapeo, listas_anuales, artistas, popularidad, fama_artistas, parecidos, config | todo `site/` salvo app.js/styles/sw; además `data/confianza_fuentes.json` y `site/data/generado.json` | Sí, es la salida |
+| `referencias` | discos, descartados, config, MusicBrainz (red, 1 consulta por disco desconocido) | `data/referencias.json` | `validar.descubrimiento_referencias` |
+
+### 2. Función a función
+
+| Módulo | Función | Qué hace | Quién la llama | Veredicto |
+|---|---|---|---|---|
+| informe | `main` (todo en una función de ~270 líneas) | Resumen, comparación con fuentes, calidad, subgéneros, fuentes, descartes, etiquetas | pipeline | **Reescribir** como consulta sobre el almacén; ver §6 |
+| informe | `exigir_discos`, `escribir_atomico`, `pct`, `_leer` | utilidades | `referencias` importa `exigir_discos` de informe (acoplamiento raro) | Mover a `util` |
+| informe | sección «Frente a Album of the Year» | Texto fijo según estado de la fuente (Cloudflare) | — | **Borrar**: es una frase, no una medida |
+| informe | «Posibles duplicados» | Comparación por artista, O(n²) dentro del artista | solo informe | Mover a la consolidación (es una comprobación de datos) |
+| informe | tabla por mes y familia («¿mejor que el mercado?») | Web frente a mejor fuente sola; «Web» es la unión, así que **siempre ≥ cualquier fuente**: la cifra no demuestra nada | solo informe | Reescribir: cobertura *independiente* (referencias) |
+| portadas | `pendientes`, `pendientes_ext` | Qué portadas faltan | `main`, `copiar_ext` | Mantener (lógica sobre una tabla `portada`) |
+| portadas | `reducir`, `preparar_caa`, `preparar_retina`, `reducir_existentes` | Recompresión | `main` | `preparar_retina` **muerto** (retina=false por defecto, 0 ficheros `@2x`); `reducir_existentes` recorre la carpeta cada ejecución: borrar tras una pasada |
+| portadas | `copiar_ext` | Copia portadas de revistas (americana-uk…) | `main` | **Nunca ha producido nada** (no existe `site/img/ext`); ver §4 |
+| portadas | `main` | Baja CAA a 1 por 1,2 s, máx. 600 por ejecución | pipeline (tope 180 s por fase) | Reescribir: 600 × 1,2 s = 12 min > 180 s; en una ejecución caben ~150 |
+| web | `main` | Construye todo: portadas, notas, fama, índice, fichas, años, artistas, RSS, ICS, páginas `d/` y `a/`, sitemap | pipeline, publicar, pruebas | **Partir** en módulos: modelo → vistas → exportadores |
+| web | `_carpeta_nueva`/`_intercambiar_carpetas` + globales `_ATOMICO`, `_PENDIENTES`, `_SIN_LANZAMIENTO` | Escritura atómica de carpetas | main | Mantener la idea, quitar el estado global (clase `Salida`) |
+| web | `confianza_fecha`, `exactitud_fuentes`, `es_destacado`, `puntuacion`, `fama`, `interes`, `cortes_fama`, `cita`, `resumen`, `listas_por_medio`, `medios_filtro`, `puestos_del_anio`, `etiquetas_visibles` | **Lógica de negocio** (qué es «destacado», cuánta fama) metida en el exportador | main | **Mover a una capa de «vistas»** (SQL o módulo `metricas`), el exportador solo serializa |
+| web | `trozo_ficha`, `clave_archivo`, `clave_respaldo`, `expandir_portada`, `srcset_portada`, `_orden_semana`, `puestos_del_anio`, `TAMANOS_TARJETA` | **Gemelas de funciones de `app.js`** (7 pares) «debe coincidir con…» | main, previa | Mantener, pero con vectores de prueba compartidos (§6, W6.4) |
+| web | `_portadas`, `portada_permitida`, `compactar_portada`, `hosts_imagen` | Elegir portada; cierre de hosts; abreviar | main, previa | Reescribir: una sola función que lee la tabla de portadas |
+| web | `_paginas_artista` | 1 JSON por artista (+ `d` con sus discos) y `a/<clave>.html` | main | Mantener, hacer incremental |
+| web | `_paginas_disco` | 13.013 HTML de redirección | main | **Reescribir** (hay un fallo, §3) |
+| web | `_rss`, `_ics`, `escribir_sitemap`, `marcar_modo` | Salidas pequeñas | main | Mantener (con arreglos §3) |
+| web | `_precargar_portadas`, `_previa_portada`, `_versionar_shell`, `_idiomas_en_html`, `regenerar_previa` | **Edita `index.html` con expresiones regulares** (previa y precarga) | main, `--previa`, publicar | Mantener de momento; es lo más frágil: sustituir por plantilla (§6) |
+| web | `exigir_entradas` | Falla si faltan artistas/popularidad/fama | main | Mantener |
+| referencias | `leer_referencia`, `leer_listenbrainz`, `urls_base` | Lee Metacritic (regex sobre HTML) y ListenBrainz | main | Mantener; la regex es la parte frágil (`minimo_items` ya avisa) |
+| referencias | `main` | Para cada disco ajeno desconocido pide a MusicBrainz sus géneros | pipeline | Mantener, pasar a la caché del almacén |
+| referencias | `buscar_artista` | Búsqueda de artista por nombre | main | Mantener |
+
+### 3. Hechos medidos y fallos hallados
+
+**Qué sale y cuánto pesa** (bytes sin comprimir / comprimidos con gzip nivel 6; GitHub Pages sirve gzip):
+
+| Salida | Ficheros | Bruto | gzip | Quién lo pide |
+|---|---:|---:|---:|---|
+| `site/d/<id>.html` | 9.394 (los datos de la rama son viejos; hoy 13.013) | 9,5 MB (~1 KB c/u) | 4,4 MB | Solo robots y quien comparte un enlace |
+| `data/fichas/AAAA-MM-NN.json` | 867 | 19,5 MB | 5,6 MB | Al abrir una ficha (~10 KB) |
+| `data/anio/AAAA.json` | 3 | 5,0 MB | 1,4 MB | La web, en segundo plano |
+| `data/discos.json` (índice completo) | 1 | 5,0 MB | 1,4 MB | **Nadie en producción**: `app.js` no lo pide (solo lo nombra un comentario); lo leen `validar`, pruebas y `--previa` |
+| `data/inicio.json` | 1 | 1,4 MB | 0,4 MB | Arranque |
+| `data/artistas/*.json` | 8.240 de 10.741 artistas | 12,5 MB (mediana 869 B, máx. 21 KB) | 6,0 MB | Al abrir un artista |
+| `data/listas`, `data/mejores` | 8 + 7 | 1,4 MB | 0,26 MB | Al abrir «Lo mejor» |
+| `rss/*.xml` | 173 (1 todo + 9 familias + ~163 subgéneros) | 3,9 MB | 0,8 MB | Casi nadie fuera de la primera de la lista |
+| `cal/*.ics` | 12 | 0,18 MB | 0,04 MB | Suscripciones |
+| `img/caa/*.jpg` | 1.349 | 46 MB (34 KB de media) | sin ganancia | Tarjetas |
+
+Total de `site/`: ~158 MB en disco, **~24.000 ficheros pequeños** (13.013 `d/` + 10.741 `a/` + 8.240 `artistas/` + fichas…), que es lo que hace lenta la subida del paquete de Pages (tar), no el peso.
+
+**Dónde está el peso del índice (4,9 MB):** portada 0,63 MB, **`portada_alt` 0,58 MB (12 %)**, id 0,49, subgéneros 0,49, título 0,38, familias 0,34. **De las fichas (19,5 MB):** canciones 5,8 MB (30 %), fuentes 3,7, **enlaces 3,5**, reseñas 2,9, **`portada_grande` 1,5 MB (derivable del campo `portada` con la regla de `srcset_portada`: no hace falta guardarla)**, etiquetas 0,56.
+
+**Redundancias:** (a) el mismo registro del disco vive en `discos.json`, `anio/AAAA.json`, `inicio.json` y, con N9.95, dentro de cada `artistas/<k>.json` (`d`) : cuatro copias; (b) `portada_grande` y `portada_alt` se calculan, no se guardan; (c) 163 RSS de subgénero repiten items de la familia.
+
+**Portadas (13.013 discos):**
+
+| Origen final | Discos | % |
+|---|---:|---:|
+| Deezer (CDN, enlace directo) | 10.695 | 82,2 |
+| Cover Art Archive, copia propia | 1.346 | 10,3 |
+| Bandcamp / Apple | 33 | 0,3 |
+| CAA sin copia | 3 | 0,02 |
+| **Con portada** | **12.077** | **92,8** |
+| Sin portada (nadie la tiene) | 700 | 5,4 |
+| **Bloqueadas por el cierre de hosts** (revistas: americana-uk 75, bluesblast 49, getreadytorock 32, americanahighways 31, klof 23, angrymetalguy 17, otras 9) | 236 | 1,8 |
+
+Hallazgos: (1) las 236 revistas bloqueadas **se perderían para siempre**: `copiar_ext` las rescataría, pero no se ha ejecutado nunca (no hay `data/portadas_ext_sin.json` ni `site/img/ext`); además solo se copian si la fase `portadas` termina, y su tope es 180 s. (2) **El 82 % de las portadas depende de Deezer** sin copia ni plan B: si cambian la URL o bloquean el acceso desde navegadores, la web pierde el 82 % de las imágenes. (3) `portadas_sin.json` está vacío (`{}`): nunca se ha registrado una portada inexistente, lo que cuadra con que `portada` de CAA solo se pone si MusicBrainz ya confirmó imagen; se puede quitar esa maquinaria o conservarla como red. (4) No se guardan ancho y alto de ninguna portada: el hueco de la tarjeta se reserva por CSS, no por dato.
+
+**Fallos reales (a corregir):**
+- `_paginas_disco`: `og:image` lleva la portada *relativa* (`img/caa/x.jpg`) en un HTML que está en `d/`: **rota para el 10 % de los discos** (1.346 con copia propia) y nunca lleva `URL_WEB`. En `a/` sí se antepone. Además las páginas `d/` no llevan `canonical` y usan `meta refresh` + JS: para buscadores son páginas casi vacías (13.013 páginas de ~1 KB sin contenido), y **no están en el sitemap** (solo la portada y `a/`).
+- RSS: `<img src="img/caa/…">` relativo dentro de un lector externo: imagen rota en las mismas 1.346 entradas. Sin `atom:link rel=self` ni `enclosure`, `language` fijo `es`.
+- `web.main` escribe `site/data/discos.json` y **lo vuelve a leer** de disco (5 MB) para trocearlo.
+- `confianza_fuentes.json` (en `data/`) se escribe desde la fase web: una salida de datos metida en un exportador.
+- `informe`: `from .util import normalizar` repetido; la tabla «Web vs fuente» no puede perder nunca (es la unión); la comparación con AOTY es texto fijo; secciones nunca leídas.
+- `referencias`: la lectura guardada (`data/referencias.json`) es del **8-dic y solo trae Metacritic** (151 discos: 113 en la web, 3 perdidos, 23 descartados con motivo, 7 no son novedad, 1 otro género, 4 sin género); aunque `config.yaml` ya declara ListenBrainz, no consta que se haya ejecutado. La base comparable real es **116 discos** (113 + 3): 97,4 % cubierto. Es una muestra pequeña; el límite `perdidos_max_pct: 10` con 116 discos tiene un margen de ±3 puntos. Consulta a MusicBrainz a ~3,6 s por disco: con 240 s de tope, ~65 discos por ejecución; el resto queda «sin_comprobar».
+
+### 4. Brechas frente a los requisitos
+
+| Requisito | Estado |
+|---|---|
+| Portada para el disco (W: tarjeta con imagen) | 92,8 %; 7,2 % sin imagen (5,4 % inevitable, 1,8 % recuperable con `copiar_ext`) |
+| Rendimiento (`presupuesto_rendimiento.yaml`: hosts cerrados) | Cumplido por cierre de hosts, a costa de perder 236 portadas que no se han copiado |
+| Compartir un disco (og) | Roto en el 10 % (imagen relativa) |
+| SEO / páginas indexables | `a/` sí; `d/` no (redirección sin contenido ni canonical ni sitemap) |
+| Suscripciones RSS/ICS | Existen; imágenes relativas rotas; 163 RSS que casi nadie usa |
+| «¿Perdemos discos?» (P/D.4) | Una referencia real (Metacritic, 116 comparables) |
+| Informe útil para el usuario | 26 KB de tablas que ninguna salida lee; no hay un «qué cambió desde la semana pasada» |
+
+### 5. Frente a un generador de sitios estáticos profesional
+
+| Práctica | Hoy | Falta |
+|---|---|---|
+| Un modelo de datos y varias exportaciones | Cada exportación recalcula lo suyo dentro de `main` (fama, destacado, citas, puestos) | Capa «vistas» única; los exportadores solo serializan |
+| Versión de esquema en cada fichero | Ninguna (`puesto_en_detalle: true` es un parche) | `esquema: N` en cada JSON; la web lo comprueba y avisa |
+| Salida incremental/caché de contenido | Se borra y reescribe todo (24.000 ficheros) | Manifiesto con hash por fichero: no escribir lo que no cambió; permite medir qué cambia cada día |
+| Imágenes responsivas | srcset por reglas de URL (Deezer, CAA, Bandcamp, Apple); local sin srcset | Tabla de portadas con tamaños; local 250/500 en webp |
+| Plantillas | HTML por f-strings y parches con regex a `index.html` | Plantillas (Jinja o `string.Template`) con zonas fijas |
+| Paridad Python/JS | 7 funciones gemelas con comentario «debe coincidir» | Fichero de vectores `tests/vectores_web.json` que leen las dos pruebas (Python y Node) |
+| Enlace permanente y SEO | `d/` sin canonical ni sitemap | Página `d/` con contenido real (título, autor, fecha, nota, 3 reseñas) y canonical |
+| Presupuesto de tamaño | Hay para rendimiento, no para la salida | Tope de bytes por clase de fichero, que falle la generación |
+
+### 6. Rediseño y orden de migración (coherente con el almacén SQLite de N9.102-3)
+
+Principio: el almacén es la verdad; **web = una exportación** que lee vistas y escribe ficheros con esquema versionado. El informe es otra exportación (a Markdown) de las mismas vistas.
+
+1. **Tabla `portada`** en el almacén: `(disco, origen, url, copia_local, bytes, ancho, alto, estado, comprobada)`. `web._portadas`, `portada_permitida`, `portadas.pendientes*` pasan a leer/escribir ahí. `portada_alt` y `portada_grande` se derivan al exportar (se quitan de índice y fichas).
+2. **Vistas SQL** (`v_indice`, `v_ficha`, `v_artista`, `v_fama`, `v_destacado`): la lógica de `fama`, `puntuacion`, `es_destacado`, `cita`, `puestos_del_anio` pasa de `web.py` a `scraper/metricas.py` (puro, probado) que las vistas alimentan.
+3. **Exportadores pequeños** en `scraper/exportar/`: `indice.py`, `fichas.py`, `artistas.py`, `paginas.py`, `feeds.py` (RSS+ICS), `sitemap.py`; `web.main` queda como orquestador de ~30 líneas y una clase `Salida` (sin globales) que escribe en `.nuevo/` y cambia al final, y un `manifiesto.json` con sha de cada fichero.
+4. **Páginas `d/` reales**: contenido en el HTML (artista, título, fecha, sello, nota, reseñas con enlace, portada), `canonical`, `og:image` absoluta, entrada en el sitemap (que parte en `sitemap-d.xml` + `sitemap-a.xml` y un índice).
+5. **Quitar lo que nadie pide**: `data/discos.json` no se despliega (las pruebas y `validar` lo leen de `datos` o de una opción `--completo`); RSS por subgénero → solo `todo`, familia y los 20 subgéneros con más discos (el resto se genera bajo demanda si el usuario lo pide); `d` dentro de `artistas/<k>.json` se mantiene (evita bajar `inicio.json`) pero sin repetir los campos derivados.
+6. **Portadas**: la fase `portadas` pasa a trabajar por lotes con tope de tiempo real (no de cantidad) y reanuda; `copiar_ext` se ejecuta una vez a mano (236 portadas, ~5 min) y se registra su resultado; opcional, decisión del usuario: espejo de Deezer solo de los discos de las últimas 6 semanas (~600 imágenes de 12 KB), con el enlace directo como respaldo.
+7. **Informe**: dejar 4 secciones leídas por alguien (resumen y cobertura, cambios desde la semana pasada, descartes por motivo, etiquetas pendientes). El resto vive ya en `validacion.md` y `estado.md`; «¿mejor que el mercado?» se sustituye por la tasa de pérdidas de `referencias` (cobertura independiente).
+8. **Referencias**: una tabla `referencia(fuente, artista, titulo, resultado, motivo, generos, comprobada)` con caché de MusicBrainz del almacén; leer ambas referencias (Metacritic y ListenBrainz) y aumentar la base comparable, que hoy son 116 discos.
+
+### 7. Tareas nuevas
+
+| Id | Qué | Cambios | Valida |
+|---|---|---|---|
+| N9.103-6.1 | Arreglar `og:image` relativa en `d/` y RSS | `_paginas_disco` y `_rss` anteponen `URL_WEB` (o `../`) a `img/…`; añadir `canonical` a `d/` | Prueba: ningún `og:image` ni `<img>` de RSS que no empiece por `http`; lo mide `validar` sobre `site/` |
+| N9.103-6.2 | Ejecutar `copiar_ext` y cerrar las 236 portadas de revistas | Una pasada con tope de tiempo, `portadas_ext_sin.json`; el informe cuenta «sin portada recuperable» | `% con portada` ≥ 94,5 en `validacion.md` (hoy 92,8) |
+| N9.103-6.3 | Fase `portadas` con tope de tiempo y reanudación | Cortar por segundos (config), no por cantidad; borrar `preparar_retina` y `reducir_existentes` tras una pasada | Prueba: con 10 s de tope no pasa de 10 s y deja el resto pendiente |
+| N9.103-6.4 | Tabla `portada` en el almacén (con ancho/alto/bytes) | Migrar `portadas_sin.json`; `web._portadas` lee de ahí | Prueba: mismos 12.077 discos con portada antes y después |
+| N9.103-6.5 | Dejar de guardar `portada_alt`/`portada_grande`; derivarlas | Quitar del índice y fichas; la web las calcula (ya tiene `srcsetPortada`) | Índice −12 %; prueba e2e de portada de respaldo sigue en verde |
+| N9.103-6.6 | No desplegar `data/discos.json` | Sacarlo de `site/` (queda en `datos`); `validar` y pruebas leen otro origen | `site/` −5 MB; `web.mjs` en verde |
+| N9.103-6.7 | Páginas `d/` con contenido y en el sitemap | Plantilla con artista, título, fecha, sello, nota y reseñas; `sitemap-d.xml` | Prueba: cada `d/` tiene `<h1>`, canonical y está en el sitemap |
+| N9.103-6.8 | Vectores compartidos Python/JS | `tests/vectores_web.json` con casos de `trozo_ficha`, `clave_archivo`, `clave_respaldo`, `expandir_portada`, `srcset_portada`, orden de la semana; los leen `pytest` y `node` | Falla si una de las dos implementaciones se aparta |
+| N9.103-6.9 | Partir `web.main` y sacar las métricas | `scraper/metricas.py` (fama, destacado, puntuación, cita, puestos) y exportadores; clase `Salida` sin globales | Salida **idéntica byte a byte** (comparar sha de todos los ficheros antes y después) |
+| N9.103-6.10 | `esquema` en cada JSON y manifiesto de salida | `{"esquema": 1}` y `site/data/manifiesto.json` (sha, tamaño); presupuesto de bytes por clase | La generación falla si un tipo de fichero pasa su presupuesto |
+| N9.103-6.11 | RSS reducido y correcto | Solo `todo`, familias y subgéneros grandes; `atom:link self`; fecha de construcción real | `site/rss` ≤ 40 ficheros; validador de RSS en prueba |
+| N9.103-6.12 | Informe a 4 secciones leídas, desde el almacén | Quitar AOTY, tabla «Web vs fuente» y duplicados (van a consolidación); añadir «cambios desde la semana pasada» | `informe.md` ≤ 8 KB; `validar.informe_secciones` comprueba las 4 |
+| N9.103-6.13 | Referencias: leer las dos fuentes y subir la base | Ejecutar ListenBrainz y Metacritic; caché de MusicBrainz del almacén; tabla `referencia` | `validacion.md` muestra ≥ 300 discos comparables y su tasa de pérdidas |
+| N9.103-6.14 | Decisión del usuario: espejo de portadas de Deezer | Solo discos de las últimas 6 semanas, webp 250 px, con enlace directo de respaldo | Medir cuántas portadas se ven si Deezer falla (prueba con ese host bloqueado) |
+
+Orden: 6.1 (arreglo hoy, 1 paso) → 6.2 → 6.6 → 6.5 → 6.3 → 6.8 → 6.9 → 6.4 → 6.7 → 6.10 → 6.11 → 6.12 → 6.13 → 6.14. Los tres primeros no tocan el almacén y se pueden hacer ya; 6.9 es el único de riesgo (se protege con la comparación byte a byte).
+
+### 8. Riesgos y lo que no sé
+
+- No he medido el tiempo de generación ni de `portadas` (el entorno denegó ejecutar `web.py`); la cifra «7,5 s» es la del flujo de publicación. 6.9 debe empezar midiéndolo con `cProfile`.
+- Los ficheros de `datos` son de antes de N9.95: el recuento de `a/` (10.741 páginas) es el esperado por la lógica, no una medida.
+- Quitar `data/discos.json` del despliegue (6.6) exige comprobar que `tests/e2e/web.mjs` (que lo pide en el navegador) lo lea de otro sitio; por eso va después de 6.1 y 6.2.
+- El espejo de Deezer (6.14) puede chocar con sus condiciones de uso; no lo propongo como hecho, es una decisión que toca al usuario.
