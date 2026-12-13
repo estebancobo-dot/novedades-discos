@@ -488,7 +488,7 @@ humo:
   ventana_dias: 14                 # recoger lee solo los últimos N días (más un mes por delante)
   max_minutos: 25                  # si la ejecución entera pasa de aquí, falla
   max_segundos_fase: {recoger: 600, enriquecer: 420, artistas: 300, portadas: 180, referencias: 180, default: 240}   # una fase que pasa de aquí se para (TERM) y cuenta como fallo
-  fuentes: [melodicrock, holler, klof, wikipedia, radar_deezer, radar_listenbrainz, radar_musicbrainz, bandcamp]   # una de cada lector: rss, texto (2: revista y lista), wp_rest, radar_*, sonda
+  fuentes: [melodicrock, glide, klof, wikipedia, radar_deezer, radar_listenbrainz, radar_musicbrainz, bandcamp]   # una de cada lector: rss, texto (2: revista y lista), wp_rest, radar_*, sonda
   minimo_fuentes_ok: 5             # de las anteriores, al menos estas deben quedar «ok» (una web caída un día no debe tumbar la prueba de arquitectura)
   minimos: {candidatos: 5, discos: 1}   # lo que deben haber producido recoger y clasificar
   limpiar: [candidatos, discos, descartados, estado_fuentes, estado_pipeline, estado_pipeline_manual]   # claves de `rutas`: salidas anteriores que se quitan para empezar de cero
