@@ -3773,6 +3773,238 @@ Cada paso se puede subir solo y deja el sistema funcionando (los JSON se siguen 
 - Dejar de versionar los datos quita el historial «¿qué cambió ayer?». Se compensa con la tabla `metrica` y con `data/historial_validacion.json` (que sí se queda como texto pequeño en `datos`).
 - Es un cambio grande: por eso la doble escritura hasta M7 y los pasos pequeños; no se mezcla con cambios de lógica de otras capas.
 
+## N9.103-7 Auditoría y rediseño: validación, orquestación, workflows y pruebas (13-dic-2026)
+
+Sustituye y corrige las secciones **N9.81-H2** (prueba de humo; solo contaba lo que hace, no sus fallos de diseño) y **N9.81-H** (dónde se va el tiempo) en lo que toca a orquestación; N9.102-3 §4 ya reparte el trabajo de `validar` en un paquete (P11) pero no mide qué comprueba cada cosa. Aquí sí. Alcance leído línea a línea: `scraper/validar.py` (1.899 líneas, no 1.704: crece cada día), `auditoria.py` (161), `pipeline.py` (514), `punto_control.py` (138), `ramas.py` (145), `humo.py` (421), `tareas.py` (81), `verificacion.py` (58), `mejoras.py` (47), los 7 workflows (703 líneas), `data/requisitos.yaml` (1.976 líneas, 318 requisitos) y las 87 ficheros de `tests/` (588 pruebas). Medido con los datos reales de la rama `datos` y con `gh api` (solo lectura).
+
+### 1. Lo que hay de verdad en la validación (medido hoy)
+
+**Cifras.** Ejecutando `validar.ejecutar()` con el código de la rama y los datos de `datos` (5,9 s en total; el resto de los 6-8 min del paso de GitHub es navegador y Lighthouse):
+
+| Estado | Requisitos (318) | Comprobaciones de datos (95 funciones registradas) |
+|---|---:|---:|
+| 🟢 cumple | 215 (67,6 %) | 74 |
+| 🟡 aviso | 7 | 10 |
+| 🔴 no cumple | 7 | 8 |
+| ⚪ sin datos | 0 | 3 |
+| ⚫ sin comprobación | **89** (28,0 %) | — |
+
+- **Los 89 ⚫ no son «cosas por medir al azar»**: son **82 requisitos web** cuya prueba `web:Xnn` está escrita en `data/requisitos.yaml` pero **no existe en `tests/e2e/web.mjs`** (224 referencias `web:` en el YAML; la prueba produce 143 resultados y todos son `true`/`false`; faltan 82 nombres: C20, X58-X104, X120-X143, X150-X153, X250-X253, X270-X272) **más 7 requisitos N1-N7 sin ninguna comprobación** (lista vacía). Es decir: son requisitos **aprobados antes de tener la prueba** (las fases W13-W26, 81 requisitos, tienen 0 de 81 en verde). El «⚫» es en realidad una cola de pruebas por escribir, y hoy **ninguna puerta la mira**: `publicacion.fases` solo cubre W1-W12 y `aceptados: []`.
+- **La copia que hay en `datos` está atrasada**: `data/validacion.json` de `datos` (07:50 UTC de hoy) tiene 307 requisitos y 78 ⚫; el YAML de la rama ya tiene 318. Esto es normal (la validación corre al final de la carga) pero significa que `docs/validacion.md` de `datos` miente en 11 requisitos hasta la siguiente carga. `auditoria` y `estado.md` leen ese fichero atrasado.
+- **La puerta está cerrada hoy**: W2 no cumple (C1 «páginas de disco» 9.338 de 13.013, L3 y L5 idiomas) y W8 tampoco (R39 y U10: Lighthouse 87 < 90). Con `aceptados: []`, `publicar-rama.yml` no fusionaría nada a `main` con los datos actuales. Los fallos de código/datos y los de rendimiento web bloquean la misma puerta sin distinguirse.
+- **Fallos reales de hoy (8 comprobaciones)**: `muestra_de_referencia` 78,2 % (mínimo 85), `disco_solo_de_fuente_prohibida` 85 discos (!), `terminos_de_uso_revisados` (falta `data/revision_terminos.csv`), `robots_por_fuente` 2 fuentes, `rendimiento_movil` 87, `paginas_de_disco` (faltan 3.675), `peticiones_registradas` (164 peticiones de 332 mensajes: hay mensajes sin apuntar), `cobertura_universo` 33,1 % frente a 40 (36,5 % con descartados).
+- **Dos fallos son invisibles para la puerta y para el recuento por requisito**: `disco_solo_de_fuente_prohibida` (85 discos sin otra fuente que una web que prohíbe su lectura: es un problema legal de las reglas del usuario) y `cobertura_universo` están registradas pero **no las usa ningún requisito**. Igual `reglas_y_cache_al_dia`, `duplicados`, `duplicados_parecidos` y `fuente_apagada_con_nota` (6 de 95). Solo salen en la lista de «comprobaciones que fallan». El semáforo por capa dice «procesos: 1 fallo» y no lo cuenta.
+- `tamano_ficheros` avisa al 92,5 % de 50 MiB (fallo al 95 %): un fichero está a 2,5 puntos de romper la subida a git (ya lo cubre N9.102-1h).
+
+**Qué mide cada una (tras leer las 95 funciones).** Clasificación propia, no automática:
+
+| Tipo | Nº aprox. | Ejemplos | Veredicto |
+|---|---:|---|---|
+| Mide un dato de verdad (cuenta discos, cruza con referencias, mira ficheros publicados) | ~55 | `familias_presentes`, `solo_ingles`, `duplicados`, `muestra_de_referencia`, `cobertura_campos`, `paginas_de_disco`, `descubrimiento_referencias`, `famosos_presentes`, `resenas_por_mes`, `tamano_ficheros` | Mantener; mover a consultas del almacén (P11) |
+| Mide el estado operativo de la carga (frescura, caídas de items, robots) | ~20 | `frescura_fuente`, `caida_de_items`, `lectura_llega_al_inicio_de_ventana`, `ritmo_peticiones`, `robots_por_fuente`, `datos_al_dia`, `ejecucion_sin_parar` | Mantener, pero son **alertas**, no requisitos: deben avisar a #30 sin esperar a una carga |
+| **Falsa seguridad**: comprueba que existe un fichero, una palabra o una clave de configuración | ~20 | ver tabla siguiente | Borrar o sustituir por una prueba que ejecute lo que dice proteger |
+
+**Falsas seguridades concretas** (cada una está en verde y no demuestra lo que dice su requisito):
+
+| Comprobación | Línea | Qué hace de verdad | Por qué es falsa |
+|---|---:|---|---|
+| `validacion_automatica` | 1355 | `return R("ok", len(COMPROBACIONES))` | Siempre verde, por construcción: «la validación existe» porque se está ejecutando |
+| `pruebas_existentes` | 1088 | Cuenta `def test_` ≥ 100 | 588 pruebas; no dice si pasan ni qué protegen |
+| `action_semanal` | 1074 | Regex sobre el texto de `semanal.yml` (`* * 6`) | Mira el cron, no que se ejecute: el sábado 12-dic empezó a las 20:08 en vez de a las 05:23 (ver §3) |
+| `reanudacion` | 1081 | Comprueba que existen 2 claves de config y 2 ficheros | No reanuda nada; no hay prueba de corte-y-reanudar (es P8) |
+| `fases_definidas` | 1057 | Los ids de `fases:` existen en el YAML | Es coherencia interna del YAML, no una propiedad del sistema; mejor como prueba unitaria |
+| `llm_sin_pago` | 1068 | `llm.activo` es falso en config | Valor de config, no gasto real (nada impide otro código con API de pago); aceptable pero débil |
+| `informe_secciones`, `doc_taxonomia`, `doc_proceso_datos`, `estado_al_dia` | 1116, 1422, 1432, 1638 | Buscan frases en un .md | Un doc puede decir la frase y estar equivocado; ya lo vigila `tests/test_docs.py` |
+| `configuracion_valida`, `fuente_wikipedia`, `radares_activos`, `robots_activo`, `bloqueos_respetados` | 784-780 | Claves de config o estado de 1-2 fuentes | `bloqueos_respetados` es «ok» si hay lista de textos de bloqueo: no mide que se respeten |
+| `plan_y_commits_de_fase` | 1519 | Cuenta commits cuyo mensaje contiene «fase» | Proxy histórico de R34; con 5 commits cumple para siempre |
+| `trabajo_largo_en_github` | 1612 | Mira texto de dos workflows | P10 pide que lo largo no dependa de la sesión; esto no lo comprueba (hoy el 8 % de las cargas falla y las relanza una sesión) |
+| `peticiones_registradas` | 1391 | Cada mensaje del chat tiene petición | Es proceso humano; sirve, pero **hoy falla** (164/332) y bloquea P9 |
+
+Efecto: de los 215 requisitos 🟢, **unos 30 están en verde por una de estas** (los requisitos de proceso P/K/M/N). El «67,6 % cumple» sobrestima ~10 puntos. Los requisitos **duplicados**: 3 comprobaciones sirven a 4 requisitos cada una (`taxonomia_valida`, `fuentes_estado`, `estudio_repetible`) y un requisito agrupa 9; 288 de 318 requisitos tienen exactamente una comprobación (la relación es casi 1:1, así que **el YAML repite el código**: hay 95 funciones y 318 filas).
+
+**Defectos del motor (`ejecutar`, `estado_peticiones`, `historial`, `puerta`):**
+1. `ejecutar` abre `data/requisitos.yaml` dos veces y no valida su forma (un `comprobaciones:` mal escrito sale como ⚫, no como error).
+2. Un resultado `web:` que no sea booleano cuenta como «ok» (`"ok" if v else "fallo"`) mientras `auditoria.evidencia_requisito` sí acepta `{"ok": …}`: dos reglas distintas para el mismo fichero.
+3. Todos los requisitos pesan igual: un fallo de Lighthouse (87 frente a 90) y una fuente prohibida (85 discos) son «un 🔴». Falta **severidad** (bloqueante / vigilar / informativo) y **dueño** (qué fase lo produce).
+4. `historial` compara solo recuentos por familia, fuente y motivo (≥ 20 y > 30 %); no guarda el resultado de cada comprobación en el tiempo, así que no sabe si un 🔴 es nuevo o lleva 20 días. Hoy hay 29 avisos de salto en `avisos_historial` (p. ej. `whiskeyriff 52 → 0`, `americanauk 1003 → 38`): señal de **cambio de modo** (humo/incremental), no de avería, y nadie distingue.
+5. Una comprobación rota se convierte en «fallo» con el texto del error (bien), pero también una **dependencia ausente** (`git`, un `.csv`) se mezcla con un fallo de calidad.
+6. `validar` escribe tres sitios (JSON, `docs/validacion.md`, `estado.md`) y `auditoria` recalcula el mismo cruce petición→requisito con otros niveles: dos fuentes de verdad del estado de una petición (`estado_peticiones` frente a `auditoria.auditar`).
+
+### 2. Tabla función a función (todo lo ejecutable del bloque)
+
+«Quién la llama» está comprobado con `grep`. «Corre» = se ejecuta en cada carga.
+
+| Módulo | Función / grupo | Qué hace | Quién la llama | Lee → escribe | Veredicto |
+|---|---|---|---|---|---|
+| `validar` | `ejecutar` | Corre las 95 funciones y agrega por requisito/capa/fase | `main`, tests | `data/*.json`, `requisitos.yaml` → dict | Reescribir: leer YAML una vez, validar su forma, severidad |
+| `validar` | 91+4 `@comprobacion` | Ver §1 | `ejecutar` | datos, config, ficheros, git | ~55 mantener, ~20 pasar a alertas, ~20 borrar/sustituir |
+| `validar` | `estado_peticiones` | Estado de cada petición por sus requisitos | `ejecutar` | `peticiones.yaml` | Fusionar con `auditoria` (una sola) |
+| `validar` | `historial` | Foto + saltos vs. ejecución anterior del mismo modo | `main` | `historial_validacion.json` (104 entradas) | Reescribir: guardar estado por comprobación |
+| `validar` | `escribir_md` | `docs/validacion.md` | `main` | → md | Mantener (en `datos`); es lo que lee el usuario |
+| `validar` | `puerta` / `--fase` | Fases `publicacion.fases` con todos sus requisitos 🟢 | `publicar-rama.yml`, a mano | `validacion.json` | Mantener; añadir severidad y W13+ |
+| `validar` | `resumir_lighthouse` | Resume el informe | `main --lighthouse` | → `data/lighthouse.json` | Mantener |
+| `validar` | `cobertura_universo_pct`, `titulos_casi_iguales`, `_mediana` y otros 20 ayudantes | Cálculo | comprobaciones | — | Mantener; irán a consultas |
+| `auditoria` | `auditar`, `evidencia_requisito` | Petición → nivel (navegador/datos/sin_prueba/fallo/pendiente) | fase `auditoria`, tests | `peticiones`, `requisitos`, `validacion*.json` → `auditoria_mensajes.json/.md` | Fusionar con `estado_peticiones` y eliminar `pendientes_del_plan` (estado global `_PLAN` por módulo) |
+| `pipeline` | `FASES` (14) | Lista lineal sin entradas/salidas declaradas | `_main`, `mejoras`, `humo` | — | Reescribir como grafo con contratos (§5) |
+| `pipeline` | `_main` (~190 líneas) | Estado, reanudación, bucle de fases, TERM, git | CLI | `estado_pipeline*.json`, git | Reescribir partiendo en `plan()` y `ejecutar_fase()` |
+| `pipeline` | `git_guardar`, `punto_de_control`, `SubidaPeriodica` | Commit+push tras cada fase y cada 30 min | `_main`, `_cerrar_parcial` | git | Borrar con P7 (almacén en Releases) |
+| `pipeline` | `registrar_metricas`, `sumar_servicios`, `contar_ficheros_nuevos` | Histórico de tiempos y llamadas | fin de `_main` | → `metricas_carga.json` | Mantener; es la observabilidad que falta |
+| `pipeline` | `_cerrar_parcial`, `_correr`, `_al_recibir_term` | Parada por tiempo (código 75) | `_main` | estado | Mantener (bien pensado); probar con SIGKILL |
+| `pipeline` | `ejecucion_vigente`, `--solo-reanudar` | Reanudación hasta 3 días; la diaria hace la semanal si hay >7 días sin datos | workflow | estado | Mantener la idea; ver §3 sobre el reloj de GitHub |
+| `punto_control` | `ejecutar`, `instalar_manejador`, `vaciar_todo`, `instalar_metricas` | Lanza la fase con SIGTERM→vaciar→75, cuenta peticiones de `Navegador` (monkeypatch de `__init__`) | `pipeline`, `humo` | memoria → disco | Reducir: con el almacén basta «SIGTERM → cerrar → 75»; las métricas deben salir de `http.py` por un API, no por monkeypatch |
+| `punto_control` | `preparar_copia` | Checkpoint WAL antes de commit | `punto_de_control` | `novedades.db` | Mantener hasta P7 |
+| `ramas` | `sincronizar`, `superponer`, `_regiones_de_index` | Código de main → `datos`; datos → copia de main | 4 workflows | git | Borrar con P10 (rama datos sin código); `index.html` mezclado código/datos es la causa del parche de regiones |
+| `humo` | `ejecutar` (130 líneas) | **Segundo orquestador**: repite el bucle de `_main` | `pipeline --humo` | config → resumen | Reescribir: llamar a `ejecutar_fase()` común |
+| `humo` | `Superposicion` | **Reescribe `data/config.yaml` y `fuentes.yaml` en disco** y los restaura (copias `.humo_original_*`) | `ejecutar` | config | Borrar: sustituir por `NOVEDADES_CONFIG_EXTRA=<yaml>` que lee `cargar_config()` |
+| `humo` | `guardar_en_rama` (push forzado a `datos-humo`) | Publica el resultado | `ejecutar` | git | Cambiar a artefacto del workflow (no necesita rama) |
+| `humo` | `comprobar_salidas`, `avisos_de_ritmo`, `tabla`, `markdown` | Contratos mínimos y resumen | `ejecutar` | — | Mantener; son el germen de `contratos.yaml` |
+| `tareas` | `problemas`, `listas`, `siguiente`, `escribir` | Valida `tareas.yaml`, orden y dependencias | CLI, `tests/test_tareas.py` | → `docs/tareas.md` | Mantener; añadir comprobación de que `valida` cita una prueba existente |
+| `verificacion` | `comprobar` | ¿Está en la web publicada la «marca» de cada cambio? | CLI | web viva → `docs/verificacion.md` | Mantener; incluir en la puerta de «hecha» (hoy es manual) |
+| `mejoras` | `problemas`, `escribir` | Valida `data/mejoras.yaml` → backlog | CLI, tests | → `docs/mejoras-backlog.md` | **Borrar**: duplica `tareas.yaml` (N9.102-P12 ya lo propone); un tercer sitio de pendientes |
+
+**Código sin dueño detectado:** `NO_CRITICAS` y `CODIGO_PARCIAL` repetidos como valores por defecto en `pipeline.py` y `punto_control.py` (dos constantes del 75); `FUERA_DE_GIT` duplica `config.persistencia.fuera_de_git`; `humo` y `pipeline` repiten el bucle. La regla «todo configurable, sin datos en el código» se cumple a medias: el 75, las 14 fases, los 3 días de caducidad y las rutas de git están también en Python.
+
+### 3. Orquestación y workflows: qué pasa de verdad
+
+**Reanudación, puntos de control y salidas.**
+
+- Una fase está «hecha» si su estado lo dice; **no hay huella de entradas**. Si cambia el código de `clasificar` y se relanza la ejecución a medias de hace 2 días, no se repite lo ya «hecho». Solo `--desde=` (que crea un estado nuevo) lo evita; el humo y el resto lo hacen a mano.
+- Tras un fallo de fase crítica el estado queda `fallida`; cada reanudación diaria **repite esa fase durante 3 días** (caducidad) sin contador de intentos ni espera creciente; si el fallo es determinista se gastan 3 ejecuciones.
+- Un módulo ausente se marca `hecha` con una nota (`módulo no disponible`): un `scraper/portadas.py` borrado por error pasaría en verde.
+- `validar` es una fase **crítica** pero devuelve 0 aunque haya fallos (solo `--estricto` falla): la validación nunca para nada. Bien en la carga, pero entonces el «código de salida 1 = fase falló» no avisa de que la validación se rompió con una excepción en vez de resultados.
+- **Códigos**: 0 / 1 / 2 / 75; el shell añade 124 y 143 como «parcial». Coherente. La orden de `workflow` sale con el código de la última fase, no con «qué pasó» (parcial se ve como aviso amarillo, fallo como rojo).
+- **Commits**: `git_guardar` al empezar y acabar cada fase y cada 30 min (`punto_de_control`): ≈ 30-45 commits de datos por carga completa. Es la causa de que `datos` tenga 20.519 ficheros y de las 4 reintentos de `push`; lo resuelve P7 (almacén como un solo fichero en Releases).
+- **Solapamiento posible de fases**: ninguno dentro de una carga (secuencial: 100 % de la ruta crítica es la suma de las 14 fases). Entre workflows sí hay: `universo.yml` (grupo `universo`) y `semanal.yml` (grupo `datos`) **escriben ambos en la rama `datos`** sin exclusión mutua; solo el reintento `pull --no-rebase` + `resolver_union_en_curso` evita perder datos.
+
+**Los 7 workflows** (repositorio público: los minutos no cuestan dinero; el límite relevante es el de 6 h por trabajo y la concurrencia):
+
+| Workflow | Disparo | Cola (`concurrency`) | Permisos | Tope | Ejecuciones reales (muestra) | Observación |
+|---|---|---|---|---|---|---|
+| `semanal.yml` (datos y humo) | cron sáb 05:23 y diario 04:47; manual | `datos` (humo: `humo`), sin cancelar | contents+actions: write | 340 min (paso 320) | **100 desde el 29-nov: 64 ok, 8 fallo, 32 cancelada**; las completas duran 326-329 min (a 11-14 min del tope); 413 min una (sin explicar: ¿reintento?); incrementales 4-10 min | Un solo fichero de 370 líneas con dos trabajos; 3 fallos seguidos hoy (12:55-14:11) en la rama de trabajo |
+| `publicar.yml` | `push` a main con `site/**`; manual | `publicar` | pages: write, contents: read | — | 4 de 4 ok, mediana 2,3 min | Bien |
+| `publicar-rama.yml` | `workflow_run` de `Pruebas` | `publicar-rama` | contents+actions: write | 30 min | 22: 6 ok, 12 omitidas, 4 canceladas; mediana 5,7 min | Repite la prueba en navegador que ya hizo `Pruebas` |
+| `pruebas.yml` | push a cualquier rama (salvo docs) | `pruebas-<ref>`, cancela la anterior | contents: read | 15 min | 18: 6 ok, 4 fallo, 8 canceladas; mediana 6,7 min | Dos trabajos en paralelo; el de navegador baja los datos |
+| `universo.yml` | cron día 8 de cada mes; manual | `universo` | contents: write | 150 min | 3 ejecuciones en total (08-dic: 2 ok, 1 fallo) | Escribe en `datos` sin la cola `datos` |
+| `volcados.yml` | cron domingo 06:41; manual | `volcados` | contents: read | 90 min | **0 ejecuciones desde que existe** | El índice de MusicBrainz (A6) **nunca se ha construido en GitHub**; `restore-keys: volcado-mb-` no encuentra nada y A6 no ha medido nada |
+| `aviso.yml` | `workflow_run` de todos | — | contents: read | — | 50: 12 ok, **38 omitidas (76 %)** | Ruido: cada envío dispara otra ejecución para no hacer nada |
+
+**Hallazgos de GitHub medidos (no teoría):**
+1. **Los cron llegan tarde 10-16 h**: el diario nominal de 04:47 empezó a las 20:53, 20:08, 21:26, 20:15, 18:27, 15:57 y 16:19 UTC; la semanal del sábado 12-dic, a las 20:08 en vez de las 05:23. `action_semanal` mira el texto del cron y no el hecho. El parche A5 (autorrelanzado, tope 4) compensa solo la parada parcial, no un cron que no llega.
+2. **No hay vigilante independiente.** Si no se lanza ninguna ejecución, nadie lo ve: `datos_al_dia` está dentro de la validación, que va dentro de la misma Action. El aviso (#30) solo salta con una ejecución terminada.
+3. **El 32 % de las ejecuciones de `semanal` acaban canceladas.** Con `cancel-in-progress: false` y un solo hueco pendiente por cola, GitHub **sustituye** (cancela) el pendiente anterior cuando entra otro: lanzar dos cargas seguidas pierde la primera sin avisar. Hoy hay que mirar la lista a mano.
+4. **La rama `main` es la que vale para los cron y la relanzada** (`--ref main`): una carga lanzada desde la rama de trabajo se relanza con el workflow de `main`, que puede ser otro código. Es la causa probable de parte de los fallos de hoy (humo se verifica con SHA exacto; la carga completa no).
+5. `Pruebas` y `publicar-rama` ejecutan `web_paralelo.sh` dos veces por cada envío fusionable (≈ 7 + 6 min); la segunda es redundante si el SHA es el mismo.
+6. La validación y la caché se hacen después de las 320 min de carga: una completa deja ≈ 20 min, y un fallo del paso de la caché (documentado: «Cache save failed» en verde) ya cuesta toda la carga siguiente.
+
+### 4. Brechas frente a los requisitos P y K y frente a un sistema profesional
+
+| Requisito / práctica | Estado hoy | Brecha |
+|---|---|---|
+| P1-P8 (procesos reanudables, sin pérdidas) | Reanudar y parada parcial sí; **no hay prueba de corte** | P8 (tests de corte en cada fase) es la única prueba que demostraría P-reanudación |
+| P9 (todo mensaje apuntado) | 🔴 hoy: 164 de 332 | Los mensajes sin apuntar no se pueden apuntar solos; una regla «el hook de sesión lo apunta» o se baja la exigencia |
+| P10 (lo largo en GitHub) | Se lanza con `gh`, pero los reintentos y la vigilancia dependen de una sesión | Vigilante + relanzado sin sesión |
+| P11 (`estado.md` solo) | Se escribe al final de la carga y tras cada fase | Bien; depende de datos atrasados (§1) |
+| K5 (rendimiento) | Lighthouse 87 con LCP 4,1 s, 3.525 elementos; lo mide el domingo la carga | Debe medirse **en cada cambio de la web** (hoy solo en la carga), no en el paso largo |
+| Orquestador con DAG | Lista lineal; sin declaración de entradas/salidas | Contratos (`data/contratos.yaml`, P2) y huella por fase |
+| Idempotencia | Por cachés y fusión; no verificada | Prueba «dos veces = una» sobre muestra (hash del almacén) |
+| Observabilidad | `metricas_carga.json` (histórico de 52), tabla del humo, #30 | Panel único: tiempo por fase en el tiempo, % de caché, tasa de fallo de cada fuente |
+| Alertas | Solo al terminar una ejecución | Vigilante diario independiente (`datos` obsoleto > 8 días, ejecución parada, caché no guardada, 🔴 nuevo) |
+| Contratos de datos | `humo.comprobar_salidas` (5 líneas) y la validación al final | Contrato por fase al entrar y salir; una fase que incumple **para** la carga (hoy solo se ve en `validar`, horas después) |
+| Entornos | Una sola rama `datos` productiva; humo en `datos-humo` | Entorno de pruebas = base de muestra versionada (P9) |
+| Humo/regresión | Humo: 14 fases en < 25 min, pero con su propio bucle | Humo debe ser el mismo orquestador con otra configuración |
+| Coste cero | Cumple (público; minutos gratis; LLM solo con token del plan) | Riesgo: `semanal` a 326 min usa casi todo el tope de 6 h de un solo trabajo; si crece, parar sin paralelizar |
+
+### 5. Qué protegen de verdad las pruebas
+
+588 pruebas en 87 ficheros (`pytest` en GitHub, 6,7 min). Por la mención de nombre en `tests/`: **70 de las 91 comprobaciones de `validar` no aparecen ni una vez** (77 %); `tests/test_validar.py` tiene 15 pruebas y `test_validar_fuentes.py` otras 11. O sea, la validación **se prueba en producción con datos reales**, no con casos conocidos: un error en una comprobación (por ejemplo `puerta` al ignorar `aceptados`) lo descubre una fusión que no ocurre. Tampoco hay prueba del bucle `_main` (reanudar, parcial, no crítica, `--desde`): lo tocan `test_persistencia` (28), `test_workflow` (22, miran el texto del YAML) y `test_humo` (13); el recorrido «matar → reanudar» no existe (P8). `tests/e2e/web.mjs` (3.190 líneas, 143 resultados) no cubre 82 `web:` que el YAML da por escritos. Las pruebas protegen bien: `http`, `clasificar`, `candidatos_io`, `almacen`, la separación código/datos. Protegen mal: orquestación, validación y los flujos de GitHub (solo verificables ejecutándolos).
+
+### 6. Rediseño
+
+**R1. Una sola definición de requisito ejecutable.** En vez de 318 filas que apuntan a 95 funciones, **una función = una regla con id, severidad, fase dueña y texto**, registrada con un decorador `@regla(id="R13", severidad="bloquea", fase="clasificar", capa=…)`; el YAML solo guarda texto, origen y fase W. `validar` falla si un id del YAML no tiene regla o si una regla no tiene id (hoy se descubre por ⚫). La lista de ⚫ pasa a ser «pruebas por escribir» con dueño, y la puerta decide por severidad:
+
+| Severidad | Significado | Efecto |
+|---|---|---|
+| `bloquea` | Rompe una promesa al usuario o a una regla suya (`solo_ingles`, fuente prohibida, secretos) | Cierra la puerta |
+| `vigila` | Calidad medida (Lighthouse, muestra 85 %) | Aviso en #30, no cierra; cierra si empeora respecto al histórico |
+| `info` | Contexto | Solo en el informe |
+
+**R2. Estado por comprobación en el tiempo** (tabla `validacion(fecha, modo, id, estado, valor)` en el almacén): permite «nuevo desde ayer», tendencia y que `auditoria` y `estado_peticiones` sean **una consulta** en vez de dos módulos.
+
+**R3. Un solo ejecutor de fases** (`ejecutar_fase(nombre, argv, topes, entorno)` en `pipeline.py`) usado por la carga, el humo y las pruebas. El humo pasa a ser una carga con `NOVEDADES_CONFIG_EXTRA` (sin tocar `config.yaml` en disco) y con el resumen en un artefacto, no una rama.
+
+**R4. Grafo de fases con contratos.** Cada fase declara qué consume y produce y **una huella** de las entradas; «hecha» solo vale si la huella no cambió. Una fase que incumple su contrato de salida (por ejemplo `recoger` < 5 candidatos, `clasificar` con 0 discos) **para** la carga. Intentos con contador y espera creciente.
+
+**R5. Vigilante.** `vigilante.yml` diario y barato (solo lectura de `datos`), independiente: abre/actualiza un único aviso si hay datos de más de 8 días, estado `a medias` de más de 12 h, caché de Actions sin guardar, volcado sin construir > 14 días o 🔴 nuevo. Mismo canal (#30).
+
+**R6. CI sin repeticiones.** `Pruebas` es la única que ejecuta el navegador; `publicar-rama` la reutiliza si el SHA coincide (artefacto o `check-runs`), `publicar.yml` conserva la comprobación de la web viva. `aviso.yml` pasa a un paso final de cada workflow (sin ejecución propia que se omite el 76 % de las veces). `semanal.yml` se divide en `carga.yml` (solo cron/dispatch) y `humo.yml`.
+
+**Diagrama del sistema (14 fases) con contratos.** Entradas y salidas actuales (medidas en N9.102-1…3) y las que habría con el almacén:
+
+```
+fuentes.yaml, config.yaml, cachés HTTP (Actions)
+   │
+ 1 recoger ──► candidatos (jsonl.gz por mes) ·· estado_fuentes · cache_mb      [cuello: red, horas; N9.81-H]
+   │  contrato: ≥ 1 candidato por fuente activa o fuente marcada caída
+ 2 enriquecer ─► candidatos+etiquetas (Discogs, MusicBrainz, Deezer)             [cuello: MB 1 petición/s]
+ 3 criticas ──► reseñas (Wikipedia)      ┐  independientes entre sí → posible solape (sin escritura común)
+ 4 busqueda_inversa ─► reseñas (revistas)┘
+ 5 clasificar ─► discos.json, descartados.json (con evidencia y motivo)
+ 6 mapear ──► mapeo_etiquetas.csv (etiquetas nuevas)
+ 7 clasificar_2 ─► discos.json (con el mapeo nuevo)           ← 5 y 7 son la misma fase dos veces
+ 8 artistas ──► artistas.json, popularidad, discografía (MB, ListenBrainz)       [cuello: MB]
+ 9 informe ──► docs/informe.md                         (no crítica)
+10 portadas ─► site/img (CAA)                           (lenta)
+11 web ──────► site/data, site/d, site/a, rss, cal      [~19.000 ficheros derivados; N9.102-P6]
+12 referencias ─► comparativa (¿perdemos discos?)        (no crítica)
+13 validar ──► validacion.json, docs/validacion.md, estado.md     [lee todo; 5,9 s + navegador 6-8 min]
+14 auditoria ─► auditoria_mensajes.json                 (no crítica)
+   │
+   ▼   (workflows separados) Pruebas → publicar-rama (puerta) → main → publicar.yml → Pages
+```
+
+**Cuellos de botella (por orden de coste):** (1) `recoger` + `enriquecer` ≈ 70-80 % de las ~5,4 h de una carga completa (red a ritmos fijos: MB 1,1 s, Bandcamp 4 s); (2) el hecho de que `completa` y `diaria` caben en un solo trabajo de 340 min a 11-14 min del tope; (3) `web` + git de ~19.000 ficheros por fase; (4) 6-8 min de navegador en `validar` (solo una vez, en la carga) y otros 13 min en cada envío fusionable; (5) los cron con 10-16 h de retraso, que pone el techo real de frescura en «un día sin garantías».
+
+**Orden de implementación recomendado de N9.101/N9.102/N9.103** (cada paso deja el sistema usable; entre paréntesis lo que lo desbloquea):
+
+| Paso | Qué | Por qué en este punto |
+|---|---|---|
+| 0 | **N9.103-7.1** (vigilante) y **7.2** (volcados: primera ejecución real) | Barato, sin riesgo; hoy no se sabe si la carga llega a ejecutarse ni si A6 funciona |
+| 1 | **N9.103-7.3** (limpiar validación: falsas seguridades, pruebas de las 6 sueltas) y **7.4** (reglas con id) | Antes de migrar datos, que la medida sea honesta: si no, no se ve si P4 «sale igual» |
+| 2 | **N9.102-1a** (métricas reales) y **N9.103-7.5** (ejecutor único y config por entorno) | Base común del humo y de la carga; sin esto P7/P8 se prueban dos veces |
+| 3 | **N9.102-P1 → P2** (medir y crear `almacen.py` + `contratos.yaml`) + **N9.103-7.6** (huella por fase) | El contrato y la huella nacen juntos |
+| 4 | **N9.102-P3, 1c, 1d** (cachés al almacén) | Mayor ganancia: 127.357 ficheros → 1 |
+| 5 | **N9.102-P4 → 1f → 2.3** (candidatos y discos a tablas; criticas solo insertan) | Con esto 3 y 4 pueden solaparse (**N9.103-7.7**) |
+| 6 | **N9.102-P5, 2.1, 2.2, 2.4-2.8, 4.1-4.2, 1e, 1g, 1h, 1i** (en paralelo por carril: clasificación, web, fuentes) | Independientes entre sí |
+| 7 | **N9.102-P6** (web desde el almacén) → **P7** (orquestador) → **P8** (corte y reanudar) | P8 es la prueba que valida el resto |
+| 8 | **N9.102-P9, P10, P11, P12** + **N9.103-7.8-7.10** (CI sin repeticiones, borrar `ramas`, `humo` y `mejoras`, validar en paquete) | Limpieza; solo con P8 en verde |
+| 9 | **N9.101** (cerrar: «git no contiene datos de trabajo») | Es el resultado, no un paso |
+| ⚫ | **N9.103-7.11** (escribir las 82 pruebas `web:`) corre en paralelo con el carril web; **N9.102-4.x** las necesita para no regresar | |
+
+### 7. Tareas nuevas (para `data/tareas.yaml`; no las he añadido)
+
+| Id | Qué | Cambios | Valida |
+|---|---|---|---|
+| N9.103-7.1 | Vigilante diario independiente (datos obsoletos, ejecución a medias, caché sin guardar, volcado sin construir, 🔴 nuevo) | `.github/workflows/vigilante.yml`, `scraper/vigilante.py`, `tests/test_vigilante.py` | Prueba con 3 estados simulados; el aviso aparece en #30 con un `datos` forzado a 9 días |
+| N9.103-7.2 | Primera ejecución real de `volcados.yml` y medida de A6 (% de discos resueltos en local) | `.github/workflows/volcados.yml`, `docs/arquitectura.md` | `gh run list` muestra ≥ 1 ejecución ok; `estado_fuentes.json → musicbrainz.desde_volcado` > 0 |
+| N9.103-7.3 | Quitar las ~20 falsas seguridades de `validar` o sustituirlas por pruebas que ejecuten lo que dicen; dar requisito a las 6 comprobaciones sueltas | `scraper/validar.py`, `data/requisitos.yaml`, `tests/test_validar.py` | Ninguna comprobación devuelve «ok» constante; `disco_solo_de_fuente_prohibida` y `cobertura_universo` cuentan en la capa; el total 🟢 baja de forma explicada |
+| N9.103-7.4 | Regla ejecutable única con id, severidad y fase dueña; la puerta decide por severidad; W13+ entran con severidad `vigila` | `scraper/validar.py`, `data/requisitos.yaml`, `data/config.yaml` | Un id sin regla (o una regla sin id) falla en `pytest`; `--puerta` ignora `vigila` y para con `bloquea`; ⚫ pasa a «pruebas por escribir» con dueño |
+| N9.103-7.5 | Un solo `ejecutar_fase` para carga, humo y pruebas; `NOVEDADES_CONFIG_EXTRA` en lugar de reescribir `config.yaml`; resumen del humo como artefacto | `scraper/pipeline.py`, `scraper/humo.py`, `scraper/config.py` | `test_humo` y una prueba nueva «misma orden con y sin humo recorre las mismas fases»; el humo no deja `.humo_original_*` |
+| N9.103-7.6 | Huella de entradas por fase en el estado y contrato de salida que para la carga; intentos con espera y tope | `scraper/pipeline.py`, `data/contratos.yaml` | Cambiar el código de `clasificar` y reanudar repite solo `clasificar` y las siguientes; 3 fallos seguidos no repiten la fase 3 días |
+| N9.103-7.7 | Solapar `criticas` y `busqueda_inversa` (sin ficheros comunes) tras P4 | `scraper/pipeline.py` | Tiempo de la carga baja en lo medido por `metricas_carga.json`; hash del almacén igual |
+| N9.103-7.8 | CI sin repeticiones: `publicar-rama` reutiliza el resultado de `Pruebas` si el SHA coincide; `aviso.yml` se integra en cada workflow | `.github/workflows/publicar-rama.yml`, `aviso.yml` | `gh run list`: ya no hay ejecuciones omitidas de `aviso`; el tiempo de fusión baja ≥ 5 min |
+| N9.103-7.9 | Cola y rama coherentes: la relanzada usa la rama de origen; `universo.yml` usa la cola `datos`; aviso si una ejecución pendiente se sustituyó | `.github/workflows/semanal.yml`, `universo.yml` | Prueba de texto en `test_workflow.py` y una ejecución real por rama |
+| N9.103-7.10 | Borrar `mejoras.py` y `data/mejoras.yaml` (ya cubiertos por `tareas`); `verificacion` entra en la puerta de «hecha»; `auditoria` y `estado_peticiones` en una sola | `scraper/mejoras.py`, `scraper/auditoria.py`, `scraper/validar.py`, `tests/` | `pytest` verde; una sola cifra de peticiones cumplidas |
+| N9.103-7.11 | Escribir las 82 pruebas `web:` que faltan (o retirar el requisito con motivo), empezando por W13-W16 | `tests/e2e/web.mjs`, `data/requisitos.yaml` | `validacion_web.json` tiene los 224 nombres; ⚫ baja de 89 a 7 |
+| N9.103-7.12 | Prueba de recorrido de la orquestación con base de muestra: reanudar, parcial, no crítica, `--desde`, fase fallida repetida | `tests/test_pipeline_recorrido.py` | Las 5 rutas con SIGTERM y SIGKILL (solapa con P8; se hace antes con un `FASES` falso de 3 fases) |
+| N9.103-7.13 | Dividir `semanal.yml`: `carga.yml` y `humo.yml`; margen de la completa (326 de 340 min) con corte por fases y vuelta a lanzar | `.github/workflows/` | La completa termina con ≥ 30 min de margen o se parte en dos ejecuciones encadenadas sin pérdida |
+
+### 8. Riesgos honestos
+
+- La medida de ejecuciones es una muestra (100 de `semanal` desde el 29-nov y ~100 del resto de hoy); no hay histórico más largo y la API de cachés no está permitida desde esta sesión (HTTP 403), así que no he podido medir el tamaño real de la caché de Actions.
+- Los 413 min de una ejecución de `semanal` superan el tope del trabajo (340): no lo he explicado; puede ser un reintento o una espera de cola contada como tiempo.
+- La clasificación «~55 / ~20 / ~20» de las comprobaciones es mía, a mano, tras leerlas; no es una medida automática. La cifra de «≈ 30 requisitos 🟢 por falsa seguridad» sale de contar los requisitos que dependen solo de esas funciones (estimación).
+- El humo cumple su función hoy; lo que propongo no lo arregla, lo simplifica. Tocar `pipeline.py` es de alto riesgo (es lo que corre 5 h): por eso los pasos 7.5 y 7.12 van **antes** de P7.
+
 ## N9.103-2 Enriquecer y emparejado con MusicBrainz (13-dic-2026)
 
 Segunda revisión a fondo (corrige y profundiza `N9.102-1` §2-§4 y `N9.102-2` punto 11). Leídos línea a línea `enriquecer.py` (576), `musicbrainz.py` (350), `volcado_mb.py` (276), `cache_almacen.py` (122), `bandcamp.py` (109) y, de `recoger.py`, el bloque 3 «enriquecer» (líneas 355-430) y `_indice_local`/`_args_bandcamp`; también `referencias.py` (usa `MusicBrainz`). Datos reales: rama `datos` superpuesta (`musicbrainz.json` 38.291 entradas, `etiquetas_extra.json` 54.385, `bandcamp.json` 6.030, `discos.json` 13.013, `estado_fuentes.json` del 12-dic). **`data/metricas_carga.json` no existe en `datos`** (nunca se ha subido): no hay tiempos por servicio medidos; los que cito vienen de §5 bis/§8 y del contador de `estado_fuentes.json`. Lo no medido va como «por medir».
