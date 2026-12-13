@@ -33,3 +33,18 @@ def test_lectura_llega_a_ventana():
     largo = [{"fecha": "2026-12-01", "fuentes": [{"id": "a", "fecha": "2026-01-10"}]}]
     assert validar.COMPROBACIONES["lectura_llega_al_inicio_de_ventana"](_c(corto, f, cfg))["estado"] == "aviso"
     assert validar.COMPROBACIONES["lectura_llega_al_inicio_de_ventana"](_c(largo, f, cfg))["estado"] == "ok"
+
+
+def test_reglas_y_cache_al_dia(monkeypatch):
+    """N9.99: aviso con discos de versión de reglas vieja; ok con la actual."""
+    from scraper import clasificar
+    monkeypatch.setattr(clasificar, "version_reglas", lambda *a, **k: "actual123456")
+    monkeypatch.setattr(validar, "_leer", lambda rel, defecto=None: {"modo": "diaria", "contadores": {"x.com": {"red": 90, "cache": 10}}})
+    base = dict(tax_datos={}, mapeo={}, rutas={}, umb={})
+    c = _c([{"artista": "A", "titulo": "T", "version_reglas": "vieja0000000"}], {})
+    c.__dict__.update(base)
+    r = validar.COMPROBACIONES["reglas_y_cache_al_dia"](c)
+    assert r["estado"] == "aviso" and "reglas de otra versión" in r["detalle"] and "10.0 % " in r["detalle"]
+    c = _c([{"artista": "A", "titulo": "T", "version_reglas": "actual123456"}], {})
+    c.__dict__.update(base, umb={"reglas_y_cache_al_dia": {"cache_minimo_pct": 5}})
+    assert validar.COMPROBACIONES["reglas_y_cache_al_dia"](c)["estado"] == "ok"

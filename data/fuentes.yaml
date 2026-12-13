@@ -160,11 +160,9 @@ fuentes:
   familia_sin_subgenero: country   # 6-dic: reseña Americana y country; sin etiqueta de género ajena, el disco entra en su familia (Diana Darby – Otterson)
   rol: resena
   portada_rss: cuadrada     # la primera imagen cuadrada de la entrada es la carátula (comprobado 29-nov)
-  lector: rss
-  urls: [https://americana-uk.com/category/reviews/album-reviews/feed]
-  # 30-nov: hasta el principio de la ventana (se para sola al llegar a lo anterior); antes 40 páginas
-  # solo llegaban a unos meses atrás y faltaban reseñas de enero–junio (p. ej. Ella Langley – Dandelion)
-  paginacion: {plantilla: "https://americana-uk.com/category/reviews/album-reviews/feed?paged={n}", desde: 2, hasta: 400}
+  lector: wp_rest   # N9.95 (13-dic): API REST, 100 entradas por petición; categoría por nombre; verificado con 1 petición
+  urls: [https://americana-uk.com/wp-json/wp/v2/posts]
+  wp_rest: {per_page: 100, max_paginas: 20, categorias_nombre: [Album Reviews], imagen_destacada: true}
   patrones:
     - '^(?P<artista>[^“"‘\n]+?)\s+{{T}}\s*$'
   detalle:                      # la nota (X/10) solo está en la página de la reseña
@@ -277,11 +275,9 @@ fuentes:
   familia: country
   rol: resena
   portada_rss: titulo      # la imagen de la entrada, solo si su archivo lleva el título del disco o "cover" (29-nov)
-  lector: rss
-  urls: [https://americanahighways.org/feed/]
-  # 30-nov: hasta el principio de la ventana (se para sola al llegar a lo anterior); antes 40 páginas
-  # solo llegaban a unos meses atrás y faltaban reseñas de enero–junio (p. ej. Ella Langley – Dandelion)
-  paginacion: {plantilla: "https://americanahighways.org/feed/?paged={n}", desde: 2, hasta: 400}
+  lector: wp_rest   # N9.95 (13-dic): API REST, 100 entradas por petición; verificado con 1 petición
+  urls: [https://americanahighways.org/wp-json/wp/v2/posts]
+  wp_rest: {per_page: 100, max_paginas: 40, categorias_nombre: [Reviews], imagen_destacada: true}
   filtro: '^REVIEW:'
   patrones:
     - '^REVIEW:\s*(?P<artista>[^“"‘\n]+?)\s+{{T}}\s*$'
