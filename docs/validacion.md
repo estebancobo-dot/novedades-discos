@@ -13,42 +13,79 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | datos | 12 | 0 | 0 | 0 | 0 |
 | descubrimiento | 3 | 1 | 0 | 0 | 0 |
 | estudio | 2 | 0 | 0 | 0 | 0 |
-| fuentes | 17 | 0 | 0 | 0 | 0 |
+| fuentes | 17 | 1 | 0 | 0 | 0 |
 | informe | 1 | 0 | 0 | 0 | 0 |
 | proceso | 0 | 0 | 0 | 0 | 3 |
 | procesos | 19 | 2 | 2 | 0 | 0 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 3 | 1 | 0 | 0 | 0 |
-| validacion | 5 | 0 | 0 | 0 | 0 |
-| web | 148 | 2 | 1 | 0 | 69 |
+| validacion | 4 | 0 | 1 | 0 | 0 |
+| web | 146 | 2 | 3 | 0 | 75 |
 
-**Total: 300 requisitos** · cumplen 218 · aviso 6 · no cumplen 4 · sin datos 0 · sin comprobación 72
+**Total: 307 requisitos** · cumplen 215 · aviso 7 · no cumplen 7 · sin datos 0 · sin comprobación 78
 
 ## Cambios bruscos frente a la ejecución anterior
 
-- fuente «americanahighways»: 35 → 21
+- fuente «scm_resenas»: 47 → 5
+- fuente «scm_noticias»: 26 → 1
+- fuente «whiskeyriff»: 52 → 0
+- fuente «americanauk»: 1003 → 38
+- fuente «twangville»: 284 → 10
+- fuente «nodepression»: 142 → 12
+- fuente «klof»: 542 → 20
+- fuente «americanahighways»: 1058 → 21
+- fuente «getreadytorock»: 532 → 24
+- fuente «metalplanet»: 253 → 9
+- fuente «pauseandplay»: 1281 → 71
+- fuente «bluesblast»: 295 → 15
+- fuente «bluesrockreview»: 204 → 9
+- fuente «punktastic»: 205 → 7
+- fuente «quietus»: 62 → 3
+- fuente «sideline»: 950 → 64
+- fuente «regen»: 397 → 10
+- fuente «angrymetalguy»: 1179 → 45
+- fuente «distortedsound»: 738 → 28
+- fuente «louderthanwar»: 263 → 18
+- fuente «psychedelicbaby»: 82 → 2
+- fuente «radar_musicbrainz»: 7681 → 356
+- fuente «radar_deezer»: 11485 → 348
 - fuente «yearendlists»: 14213 → 32895
-- motivo «clasificación»: 4340 → 1
-- fuente «folkandtumble» ha dejado de dar discos (18 → 0)
+- fuente «beatsperminute»: 355 → 41
+- fuente «folking»: 35 → 11
+- motivo «clasificación»: 5450 → 1
+- fuente «whiskeyriff» ha dejado de dar discos (52 → 0)
+- fuente «blabbermouth» ha dejado de dar discos (1 → 0)
 
 ## Comprobaciones que fallan o avisan
 
 - 🔴 **muestra_de_referencia**: 115 de 147 discos de referencia exactamente bien; mínimo 85.0 % — 78.2
     - Onasander & RNGMNN – Illumination Phases: le falta synthwave; falta la familia synthdark
-    - The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock
+    - The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore
     - Art d’Ecco – Scheele's Green: le falta glam-sleaze
     - Linda Perry – Let It Die Here: sobra classic-rock
     - MY PET ROCKET – Last of the Analogue Superheroes: sobra punk
 - 🔴 **tamano_ficheros**: el fichero más grande ocupa el 111 % de 50 MiB (aviso 70 %, fallo 95 %) — 110.7
     - data/candidatos.json: 55.3 MiB (111 % del aviso de GitHub)
     - data/discos.json: 40.0 MiB (80 % del aviso de GitHub)
+- 🔴 **disco_solo_de_fuente_prohibida**: discos cuyo único origen es una fuente prohibida por su robots.txt — 85
+    - Zebra – V (heavyharmonies)
+    - Hydra – DeHydration (heavyharmonies)
+    - Shogun Mojo – Shogun Mojo (heavyharmonies)
+    - Mystery – Out For Blood (heavyharmonies)
+    - Boguslaw Balcerak's Crylord – Birds of Steel (heavyharmonies)
+- 🔴 **rendimiento_movil**: Lighthouse móvil 87 (mínimo 90) · 2026-12-13 · LCP 4.1 s · bloqueo 10 ms · 3525 elementos — 87
+    - fecha: 2026-12-13
+    - url: https://estebancobo-dot.github.io/novedades-discos/
+    - lcp: 4.1 s
+    - tbt: 10 ms
+    - cls: 0.007
 - 🔴 **paginas_de_disco**: páginas de disco de 13013 (faltan 3675, sin vista previa 0, sobran 56) — 9338
     - big-thief-horsepower
     - legion-of-the-damned-defiant-resurrection
     - oh-sleeper-back-to-the-wild
     - wolves-at-the-gate-borderland
     - ider-looking-gorgeous-expecting-everything
-- 🔴 **peticiones_registradas**: 160 peticiones de 306 mensajes; todas con requisito — 160
+- 🔴 **peticiones_registradas**: 160 peticiones de 314 mensajes; todas con requisito — 160
     - mensaje 303 sin apuntar
 - 🔴 **cobertura_universo**: 4445 álbumes de MusicBrainz con 2 o más etiquetas y alguna de las nuestras: 1473 en la web (33.1 %), 151 descartados con motivo; mínimo 40.0 % (web + descartados) — 36.5
 - 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 1 ya revisados — 2
@@ -60,8 +97,20 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
     - Lucy Liyou – Every Video Without Your Face, Every Sound Without Your Name
     - Various Artists, Ippei Torii, John Fraser & Vasili Igor – Ena: Dream Bbq (Chapter 1) [Original Video Game Soundtrack]
     - Playlist Influencer – New Scene
-- 🟡 **ejecucion_sin_parar**: la ejecución del 2026-12-12T20:55 sigue a medias (tiempo); la diaria la continúa — parcial
-    - busqueda_inversa: parcial
+- 🟡 **ejecucion_sin_parar**: la ejecución del 2026-12-13T02:23 sigue a medias (tiempo); la diaria la continúa — parcial
+    - recoger: parcial
+- 🟡 **fuente_con_aporte_unico**: fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-14) — scm_radar [160, 63], scm_resenas [3, 1], scm_noticias [4, 1], whiskeyriff [12, 1], americanauk [116, 39], twangville [25, 2], cst [17, 4], nodepression [23, 2]
+    - fireworks: 2 discos, 0 únicos
+    - louder: 15 discos, 0 únicos
+    - anydecentmusic: 14 discos, 0 únicos
+    - stereogum_aotw: 11 discos, 0 únicos
+    - tlobf: 32 discos, 0 únicos
+- 🟡 **lectura_llega_al_inicio_de_ventana**: fuentes cuya lectura no llega a 2025-02-15 (o a su inicio de lectura) — 11
+    - holler: su fecha más antigua es 2025-10-28, inicio de ventana 2025-01-01
+    - nodepression: su fecha más antigua es 2026-01-15, inicio de ventana 2025-01-01
+    - heavyharmonies: su fecha más antigua es 2026-07-27, inicio de ventana 2025-01-01
+    - melodicrock: su fecha más antigua es 2026-04-01, inicio de ventana 2025-01-01
+    - bandcampdaily: su fecha más antigua es 2026-03-13, inicio de ventana 2025-01-01
 - 🟡 **idiomas_completos**: textos en es, en completos y con los mismos huecos; 3 sin usar — 337
     - artista.etiqueta
     - ficha.oyentes
@@ -71,12 +120,13 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**160 peticiones** sacadas del chat · cumplidas 128 · pendientes 31 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
+**160 peticiones** sacadas del chat · cumplidas 125 · pendientes 34 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
 
 | Petición | Mensaje | Qué pediste | Estado | Requisitos que faltan |
 |---|---:|---|---|---|
 | Q034 | 25 | Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48) | 🔴 pendiente | P9 |
 | Q038 | 32 | No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33) | 🔴 pendiente | P4 |
+| Q042 | 43 | Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad,  | 🔴 pendiente | R39 |
 | Q043 | 47 | Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? | 🔴 pendiente | P9, P4 |
 | Q044 | 48 | Revisar el chat de arriba a abajo y escribir lo pedido, lo hecho y lo validado | 🔴 pendiente | P9 |
 | Q045 | 49 | Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar | 🔴 pendiente | P9 |
@@ -85,10 +135,12 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q052 | 57 | Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) | 🔴 pendiente | P4, R13 |
 | Q053 | 59 | Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada | 🔴 pendiente | P4 |
 | Q054 | 62 | Web en inglés y español con selector (y el 63: cambiar el título) | 🔴 pendiente | L3, L5 |
+| Q056 | 73 | Mejoras de usabilidad en todas las secciones (listados, velocidad, filtros, detalles) y todos los requisitos e | 🔴 pendiente | U10 |
 | Q058 | 76 | Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) | 🔴 pendiente | R13 |
 | Q061 | 80 | ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensi | 🔴 pendiente | R44 |
 | Q071 | 85 | Todo lo del chat grabado en tareas validadas; proceso automático y que no dependa del chat | 🔴 pendiente | P9 |
 | Q074 | 90 | Contestar cada mensaje y tenerlo en cuenta en el plan; terminar sin depender de la sesión (se queda sin tokens | 🔴 pendiente | P9 |
+| Q082 | 109 | Revisar la web de arriba a abajo en detalle: carga en español y pasa a inglés, márgenes mal entre widgets, por | 🔴 pendiente | U10 |
 | Q095 | 143 | ¿Está todo apuntado de verdad en el plan y la agenda? (con capturas: la carga de 2025 a medias y el uso del pl | 🔴 pendiente | N1, N2, N3, N4, N5, N6 |
 | Q096 | 144 | Que el relevo entre sesiones funcione (no quiere cambiar de sesión) y que haya un plan detallado a bajo nivel  | 🔴 pendiente | N7 |
 | Q099 | 156 | Cuánto queda de 2025 (gestión asíncrona sola, sin que él vigile); comparar una por una las capturas de AllMusi | 🔴 pendiente | N4, N7 |
@@ -145,13 +197,11 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q039 | 34 | Listas de fin de año de yearendlists.com (AllMusic y todas las de discos) | 🟢 cumplida | — |
 | Q040 | 36 | ¿Aportan Musicboard, MusicTaste y The Shfl? | 🟢 cumplida | — |
 | Q041 | 42 | Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker? | 🟢 cumplida | — |
-| Q042 | 43 | Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad,  | 🟢 cumplida | — |
 | Q047 | 54 | Aprobar las peticiones de cambio de forma automática | 🟢 cumplida | — |
 | Q048 | 55 | Web profesional: carátulas, reseñas integradas, puntuaciones claras y artistas claros | 🟢 cumplida | — |
 | Q049 | 56 | Revisar a fondo New Music Tracker | 🟢 cumplida | — |
 | Q050 | 57 | Poder cargar el año 2025 en el futuro | 🟢 cumplida | — |
 | Q055 | 67 | Lo valoras tú contra los requisitos, no yo | 🟢 cumplida | — |
-| Q056 | 73 | Mejoras de usabilidad en todas las secciones (listados, velocidad, filtros, detalles) y todos los requisitos e | 🟢 cumplida | — |
 | Q057 | 74 | Todos los años y meses en los filtros y filtros rápidos de fechas | 🟢 cumplida | — |
 | Q059 | 76 | Enlace a Tidal (¿fijo o búsqueda?) | 🟢 cumplida | — |
 | Q060 | 77 | Enlace de cada canción | 🟢 cumplida | — |
@@ -173,7 +223,6 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q079 | 97 | ¿Todo es automático y tú no haces nada? Gastar pocos tokens pero acabar todas las tareas pendientes del plan;  | 🟢 cumplida | — |
 | Q080 | 102 | Que decida yo la arquitectura y el orden: sin ruido, sin gastar tokens, automático y asíncrono (fusión automát | 🟢 cumplida | — |
 | Q081 | 107 | Seguir todo de forma automática sin consultarle, salvo lo que se salga de lo planeado | 🟢 cumplida | — |
-| Q082 | 109 | Revisar la web de arriba a abajo en detalle: carga en español y pasa a inglés, márgenes mal entre widgets, por | 🟢 cumplida | — |
 | Q083 | 117 | Hacer de forma continuada todas las tareas posibles hasta acabar el plan, validado al 100 % y automático (sin  | 🟢 cumplida | — |
 | Q084 | 122 | Análisis honesto y completo (qué queda del plan; usabilidad y funcional; cada pantalla revisada; carga lenta;  | 🟢 cumplida | — |
 | Q085 | 123 | La foto del detalle de un disco tarda ~2 s con 5G/wifi y los listados tardan; comprobar que «Limpiar filtros»  | 🟢 cumplida | — |
@@ -249,7 +298,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W5 | 🟢 5 de 5 | — |
 | W6 | 🟢 5 de 5 | — |
 | W7 | 🟢 9 de 9 | — |
-| W8 | 🟢 18 de 18 | — |
+| W8 | 16 de 18 | U10, R39 |
 | W9 | 🟢 9 de 9 | — |
 | W10 | 🟢 7 de 7 | — |
 | W11 | 🟢 5 de 5 | — |
@@ -261,6 +310,9 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W16 | 0 de 4 | X96, X97, X98, X99 |
 | W19 | 0 de 8 | X123, X124, X125, X126, X127, X128, X129, X130 |
 | W20 | 0 de 7 | X131, X132, X133, X134, X135, X136, X137 |
+| W21 | 0 de 2 | X138, X139 |
+| W22 | 0 de 1 | X140 |
+| W23 | 0 de 3 | X141, X142, X143 |
 | W18 | 0 de 3 | X120, X121, X122 |
 
 ## Todos los requisitos
@@ -306,7 +358,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R36 | Todo automático, sin sesión ni gasto | procesos | 🟢 cumple |
 | R37 | Persistencia, tolerancia a fallos, reanudar | procesos | 🟢 cumple |
 | R38 | Escenarios nominales, de borde, esquina y error | procesos | 🟢 cumple |
-| R39 | Rendimiento | web | 🟢 cumple |
+| R39 | Rendimiento | web | 🔴 no cumple |
 | R40 | Secretos fuera del chat y del código | procesos | 🟢 cumple |
 | M1 | El informe debe dar: discos por familia y subgénero, % con subgénero, % en Bandcamp, disco | informe | 🟢 cumple |
 | M2 | Subgéneros "frontera" (country-blues, southern-gospel, heartland-rock; melodic-metal, powe | clasificacion | 🟢 cumple |
@@ -400,7 +452,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | K2 | Pruebas automáticas de contenido: portada en la primera pantalla, título y artista visible | validacion | 🟢 cumple |
 | K3 | Comparación lado a lado con NMT en las mismas pantallas | validacion | 🟢 cumple |
 | K4 | Accesibilidad WCAG 2.1 AA | validacion | 🟢 cumple |
-| K5 | Rendimiento móvil ≥ 90 | validacion | 🟢 cumple |
+| K5 | Rendimiento móvil ≥ 90 | validacion | 🔴 no cumple |
 | P1 | Cargar un año entero (p. ej. 2025) cambiando solo la configuración | procesos | 🟢 cumple |
 | P2 | Recogida semanal automática | procesos | 🟢 cumple |
 | P3 | Auditoría "¿perdemos discos?" cada semana | procesos | 🟢 cumple |
@@ -423,7 +475,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | U7 | El reproductor de Deezer se carga solo al pulsar «Escuchar» | web | 🟢 cumple |
 | U8 | Pasar al disco anterior o siguiente desde la ficha | web | 🟢 cumple |
 | U9 | Buscador con sugerencias de artistas y discos | web | 🟢 cumple |
-| U10 | Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente | web | 🟢 cumple |
+| U10 | Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente | web | 🔴 no cumple |
 | E11 | Todos los años y meses con discos en los filtros, agrupados por año y con su número de dis | web | 🟢 cumple |
 | E12 | Filtros rápidos de fecha: 5 a la vista (recientes, esta semana, 30 días, este año, todas)  | web | 🟢 cumple |
 | X1 | Barra de secciones (Novedades, Lo mejor, Próximos, Mi música) siempre visible en móvil, co | web | 🟢 cumple |
@@ -567,3 +619,10 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X135 | F5: la portada de la ficha usa la misma dirección que ya se ve en el listado (sin otra pet | web | ⚫ sin comprobación automática |
 | X136 | F6: las portadas fuera de la pantalla no llevan «src» (las pide un cargador con Intersecti | web | ⚫ sin comprobación automática |
 | X137 | F7 y F8: el cambio de pantalla es un fundido (View Transitions) si el navegador lo soporta | web | ⚫ sin comprobación automática |
+| X138 | N9.24: el borde de los campos de texto, fechas y selectores se distingue del fondo con al  | web | ⚫ sin comprobación automática |
+| X139 | N9.88: abrir directamente la página de un artista en escritorio no mueve la maqueta (CLS ≤ | web | ⚫ sin comprobación automática |
+| X140 | N9.95 (B1 y B2): abrir directamente ?artista= pide solo base.json y el fichero del artista | web | ⚫ sin comprobación automática |
+| X141 | N9.96: abrir ?artista= no baja las portadas de la previa de index.html (viven en un templa | web | ⚫ sin comprobación automática |
+| X142 | N9.97: sitemap.xml lista todas las páginas estáticas a/<clave>.html de artista (y robots.t | web | ⚫ sin comprobación automática |
+| X143 | N9.98: con filtros activos el botón de filtros dice «Filtros · N» (N = filtros activos) y  | web | ⚫ sin comprobación automática |
+| P15 | Cada fuente activa aporta algo propio (discos que ninguna otra tiene) y su lectura llega a | fuentes | 🟡 aviso |

@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-13T02:22:33+00:00",
+ "fecha": "2026-12-13T07:50:35+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -19,7 +19,8 @@
    "ok": 2
   },
   "fuentes": {
-   "ok": 17
+   "ok": 17,
+   "aviso": 1
   },
   "informe": {
    "ok": 1
@@ -40,12 +41,13 @@
    "aviso": 1
   },
   "validacion": {
-   "ok": 5
+   "ok": 4,
+   "fallo": 1
   },
   "web": {
-   "ok": 148,
-   "fallo": 1,
-   "sin_comprobar": 69,
+   "ok": 146,
+   "fallo": 3,
+   "sin_comprobar": 75,
    "aviso": 2
   }
  },
@@ -195,7 +197,8 @@
    "capa": "fuentes",
    "texto": "Bandcamp ≤ 1 petición / 4 s; MusicBrainz ≤ 1 / s",
    "comprobaciones": [
-    "ritmo_peticiones"
+    "ritmo_peticiones",
+    "intervalo_y_crawl_delay"
    ]
   },
   "R18": {
@@ -203,7 +206,8 @@
    "capa": "fuentes",
    "texto": "Captcha o bloqueo: no saltarlo, avisar",
    "comprobaciones": [
-    "bloqueos_respetados"
+    "bloqueos_respetados",
+    "portadas_respetan_bloqueo"
    ]
   },
   "R19": {
@@ -374,7 +378,7 @@
    ]
   },
   "R39": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "web",
    "texto": "Rendimiento",
    "comprobaciones": [
@@ -1130,7 +1134,7 @@
    ]
   },
   "K5": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "validacion",
    "texto": "Rendimiento móvil ≥ 90",
    "comprobaciones": [
@@ -1320,7 +1324,7 @@
    ]
   },
   "U10": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "web",
    "texto": "Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente",
    "comprobaciones": [
@@ -2459,6 +2463,63 @@
    "comprobaciones": [
     "web:X137"
    ]
+  },
+  "X138": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "N9.24: el borde de los campos de texto, fechas y selectores se distingue del fondo con al menos 3:1 en claro y oscuro (WCAG 1.4.11); con el panel de filtros abierto el foco queda dentro y lo de detrás no se puede tabular, al cerrarlo vuelve al botón, y Tab cierra la lista de sugerencias (WCAG 2.4.11)",
+   "comprobaciones": [
+    "web:X138"
+   ]
+  },
+  "X139": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "N9.88: abrir directamente la página de un artista en escritorio no mueve la maqueta (CLS ≤ 0,02; antes 0,106): sin pestañas de familia, con la barra de página y el ancho de 1040 px reservados desde el primer pintado",
+   "comprobaciones": [
+    "web:X139"
+   ]
+  },
+  "X140": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "N9.95 (B1 y B2): abrir directamente ?artista= pide solo base.json y el fichero del artista (que lleva sus discos), sin inicio.json ni los años de discos; al salir del artista se baja el inicio y se pinta el listado; cada artista tiene una página estática a/<clave>.html con título, og:title, descripción y la lista de sus discos",
+   "comprobaciones": [
+    "web:X140"
+   ]
+  },
+  "X141": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "N9.96: abrir ?artista= no baja las portadas de la previa de index.html (viven en un template que solo se abre sin artista, filtro ni ficha) y, si el artista no existe, no baja inicio.json ni los años de discos (artista directo ≤ 150 KB, inexistente ≤ 260 KB)",
+   "comprobaciones": [
+    "web:X141"
+   ]
+  },
+  "X142": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "N9.97: sitemap.xml lista todas las páginas estáticas a/<clave>.html de artista (y robots.txt lo señala) y «Compartir» en la página de un artista comparte esa dirección estática",
+   "comprobaciones": [
+    "web:X142"
+   ]
+  },
+  "X143": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "N9.98: con filtros activos el botón de filtros dice «Filtros · N» (N = filtros activos) y mide al menos 24 px de alto; sin filtros dice solo «Filtros»",
+   "comprobaciones": [
+    "web:X143"
+   ]
+  },
+  "P15": {
+   "estado": "aviso",
+   "capa": "fuentes",
+   "texto": "Cada fuente activa aporta algo propio (discos que ninguna otra tiene) y su lectura llega al inicio de la ventana; si no, se avisa para decidir si se apaga o se amplía",
+   "comprobaciones": [
+    "fuente_con_aporte_unico",
+    "lectura_llega_al_inicio_de_ventana"
+   ]
   }
  },
  "comprobaciones": {
@@ -2610,7 +2671,7 @@
    "detalle": "115 de 147 discos de referencia exactamente bien; mínimo 85.0 %",
    "ejemplos": [
     "Onasander & RNGMNN – Illumination Phases: le falta synthwave; falta la familia synthdark",
-    "The Notwist – News from Planet Zombie: sobra post-hardcore|post-rock",
+    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
     "Art d’Ecco – Scheele's Green: le falta glam-sleaze",
     "Linda Perry – Let It Die Here: sobra classic-rock",
     "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
@@ -2694,6 +2755,35 @@
     "data/discos.json: 40.0 MiB (80 % del aviso de GitHub)"
    ]
   },
+  "disco_solo_de_fuente_prohibida": {
+   "estado": "fallo",
+   "valor": 85,
+   "detalle": "discos cuyo único origen es una fuente prohibida por su robots.txt",
+   "ejemplos": [
+    "Zebra – V (heavyharmonies)",
+    "Hydra – DeHydration (heavyharmonies)",
+    "Shogun Mojo – Shogun Mojo (heavyharmonies)",
+    "Mystery – Out For Blood (heavyharmonies)",
+    "Boguslaw Balcerak's Crylord – Birds of Steel (heavyharmonies)",
+    "Mason – Edge of Destruction (heavyharmonies)",
+    "Girlschool – Nothin’ To Lose In Reading 1981 (heavyharmonies)",
+    "Girlschool – Live From the Camden Palace (heavyharmonies)",
+    "Bob Catley – Far Away... Live in Concert (heavyharmonies)",
+    "Darrel Treece Birch’s Atlantea – Truthsayer (heavyharmonies)"
+   ]
+  },
+  "fuente_apagada_con_nota": {
+   "estado": "ok",
+   "valor": 0,
+   "detalle": "fuentes apagadas sin `nota` con el motivo",
+   "ejemplos": []
+  },
+  "reglas_y_cache_al_dia": {
+   "estado": "sin_datos",
+   "valor": null,
+   "detalle": "ningún disco con version_reglas ni contadores de caché todavía",
+   "ejemplos": []
+  },
   "cache_fuera_de_git": {
    "estado": "ok",
    "valor": 0,
@@ -2703,9 +2793,253 @@
   "ejecucion_sin_parar": {
    "estado": "aviso",
    "valor": "parcial",
-   "detalle": "la ejecución del 2026-12-12T20:55 sigue a medias (tiempo); la diaria la continúa",
+   "detalle": "la ejecución del 2026-12-13T02:23 sigue a medias (tiempo); la diaria la continúa",
    "ejemplos": [
-    "busqueda_inversa: parcial"
+    "recoger: parcial"
+   ]
+  },
+  "portadas_respetan_bloqueo": {
+   "estado": "ok",
+   "valor": {
+    "intervalo": 3.0,
+    "para_ante_bloqueo": true
+   },
+   "detalle": "portadas.intervalo ≥ 1 s y las dos copias paran ante 403/429/503",
+   "ejemplos": []
+  },
+  "fuente_con_aporte_unico": {
+   "estado": "aviso",
+   "valor": {
+    "scm_radar": [
+     160,
+     63
+    ],
+    "scm_resenas": [
+     3,
+     1
+    ],
+    "scm_noticias": [
+     4,
+     1
+    ],
+    "whiskeyriff": [
+     12,
+     1
+    ],
+    "americanauk": [
+     116,
+     39
+    ],
+    "twangville": [
+     25,
+     2
+    ],
+    "cst": [
+     17,
+     4
+    ],
+    "nodepression": [
+     23,
+     2
+    ],
+    "klof": [
+     47,
+     15
+    ],
+    "americanahighways": [
+     137,
+     64
+    ],
+    "heavyharmonies": [
+     61,
+     53
+    ],
+    "fireworks": [
+     2,
+     0
+    ],
+    "angelicwarlord": [
+     6,
+     2
+    ],
+    "getreadytorock": [
+     61,
+     16
+    ],
+    "loudwire": [
+     232,
+     29
+    ],
+    "metalplanet": [
+     25,
+     4
+    ],
+    "louder": [
+     15,
+     0
+    ],
+    "pauseandplay": [
+     261,
+     14
+    ],
+    "wikipedia": [
+     521,
+     43
+    ],
+    "pitchfork_proximos": [
+     33,
+     2
+    ],
+    "lineofbestfit": [
+     39,
+     2
+    ],
+    "anydecentmusic": [
+     14,
+     0
+    ],
+    "bandcampdaily": [
+     18,
+     2
+    ],
+    "stereogum_aotw": [
+     11,
+     0
+    ],
+    "bluesblast": [
+     35,
+     23
+    ],
+    "bluesrockreview": [
+     23,
+     4
+    ],
+    "punktastic": [
+     13,
+     1
+    ],
+    "tlobf": [
+     32,
+     0
+    ],
+    "quietus": [
+     21,
+     1
+    ],
+    "sideline": [
+     69,
+     13
+    ],
+    "regen": [
+     5,
+     2
+    ],
+    "angrymetalguy": [
+     132,
+     8
+    ],
+    "distortedsound": [
+     74,
+     1
+    ],
+    "blabbermouth": [
+     2,
+     0
+    ],
+    "louderthanwar": [
+     49,
+     12
+    ],
+    "psychedelicbaby": [
+     20,
+     6
+    ],
+    "radar_musicbrainz": [
+     1100,
+     67
+    ],
+    "radar_listenbrainz": [
+     374,
+     71
+    ],
+    "radar_deezer": [
+     1267,
+     311
+    ],
+    "newwest": [
+     4,
+     0
+    ],
+    "ohboy": [
+     1,
+     0
+    ],
+    "roar": [
+     2,
+     0
+    ],
+    "silverlining": [
+     3,
+     0
+    ],
+    "escape": [
+     1,
+     1
+    ],
+    "ucr_lanzamientos": [
+     103,
+     44
+    ],
+    "burningminds_aor": [
+     1,
+     1
+    ],
+    "beatsperminute": [
+     24,
+     1
+    ],
+    "folking": [
+     21,
+     5
+    ]
+   },
+   "detalle": "fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-14)",
+   "ejemplos": [
+    "fireworks: 2 discos, 0 únicos",
+    "louder: 15 discos, 0 únicos",
+    "anydecentmusic: 14 discos, 0 únicos",
+    "stereogum_aotw: 11 discos, 0 únicos",
+    "tlobf: 32 discos, 0 únicos",
+    "blabbermouth: 2 discos, 0 únicos",
+    "newwest: 4 discos, 0 únicos",
+    "ohboy: 1 discos, 0 únicos",
+    "roar: 2 discos, 0 únicos",
+    "silverlining: 3 discos, 0 únicos"
+   ]
+  },
+  "intervalo_y_crawl_delay": {
+   "estado": "ok",
+   "valor": {
+    "www.whiskeyriff.com": 10
+   },
+   "detalle": "intervalo efectivo ≥ Crawl-delay de robots.txt",
+   "ejemplos": []
+  },
+  "lectura_llega_al_inicio_de_ventana": {
+   "estado": "aviso",
+   "valor": 11,
+   "detalle": "fuentes cuya lectura no llega a 2025-02-15 (o a su inicio de lectura)",
+   "ejemplos": [
+    "holler: su fecha más antigua es 2025-10-28, inicio de ventana 2025-01-01",
+    "nodepression: su fecha más antigua es 2026-01-15, inicio de ventana 2025-01-01",
+    "heavyharmonies: su fecha más antigua es 2026-07-27, inicio de ventana 2025-01-01",
+    "melodicrock: su fecha más antigua es 2026-04-01, inicio de ventana 2025-01-01",
+    "bandcampdaily: su fecha más antigua es 2026-03-13, inicio de ventana 2025-01-01",
+    "stereogum_aotw: su fecha más antigua es 2026-03-10, inicio de ventana 2025-01-01",
+    "bluesblast: su fecha más antigua es 2025-08-30, inicio de ventana 2025-01-01",
+    "dyingscene: su fecha más antigua es 2026-09-07, inicio de ventana 2025-01-01",
+    "regen: su fecha más antigua es 2025-07-31, inicio de ventana 2025-01-01",
+    "louderthanwar: su fecha más antigua es 2026-02-21, inicio de ventana 2025-01-01"
    ]
   },
   "robots_activo": {
@@ -2867,18 +3201,18 @@
    "ejemplos": []
   },
   "rendimiento_movil": {
-   "estado": "ok",
-   "valor": 98,
-   "detalle": "Lighthouse móvil 98 (mínimo 90) · 2026-12-13 · LCP 2.3 s · bloqueo 10 ms · 3092 elementos",
+   "estado": "fallo",
+   "valor": 87,
+   "detalle": "Lighthouse móvil 87 (mínimo 90) · 2026-12-13 · LCP 4.1 s · bloqueo 10 ms · 3525 elementos",
    "ejemplos": [
     "fecha: 2026-12-13",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 2.3 s",
+    "lcp: 4.1 s",
     "tbt: 10 ms",
-    "cls: 0",
+    "cls: 0.007",
     "fcp: 1.1 s",
-    "elementos: 3092",
-    "peso: Total size was 1,503 KiB"
+    "elementos: 3525",
+    "peso: Total size was 635 KiB"
    ]
   },
   "web_publicada": {
@@ -2910,7 +3244,7 @@
   },
   "fases_definidas": {
    "estado": "ok",
-   "valor": 20,
+   "valor": 23,
    "detalle": "fases con su lista de requisitos",
    "ejemplos": []
   },
@@ -2934,7 +3268,7 @@
   },
   "pruebas_existentes": {
    "estado": "ok",
-   "valor": 359,
+   "valor": 454,
    "detalle": "pruebas unitarias y de extremo a extremo",
    "ejemplos": []
   },
@@ -2952,7 +3286,7 @@
   },
   "estudio_repetible": {
    "estado": "ok",
-   "valor": 14,
+   "valor": 15,
    "detalle": "días desde el último estudio (máximo 120)",
    "ejemplos": []
   },
@@ -3244,7 +3578,7 @@
   },
   "validacion_automatica": {
    "estado": "ok",
-   "valor": 81,
+   "valor": 88,
    "detalle": "comprobaciones automáticas en scraper/validar.py",
    "ejemplos": []
   },
@@ -3265,7 +3599,7 @@
   "peticiones_registradas": {
    "estado": "fallo",
    "valor": 160,
-   "detalle": "160 peticiones de 306 mensajes; todas con requisito",
+   "detalle": "160 peticiones de 314 mensajes; todas con requisito",
    "ejemplos": [
     "mensaje 303 sin apuntar"
    ]
@@ -3331,7 +3665,7 @@
   },
   "plan_y_commits_de_fase": {
    "estado": "ok",
-   "valor": 200,
+   "valor": 209,
    "detalle": "plan escrito y un commit por fase",
    "ejemplos": []
   },
@@ -3460,9 +3794,12 @@
   },
   "W8": {
    "total": 18,
-   "ok": 18,
-   "faltan": [],
-   "lista": true
+   "ok": 16,
+   "faltan": [
+    "U10",
+    "R39"
+   ],
+   "lista": false
   },
   "W9": {
    "total": 9,
@@ -3598,6 +3935,33 @@
    ],
    "lista": false
   },
+  "W21": {
+   "total": 2,
+   "ok": 0,
+   "faltan": [
+    "X138",
+    "X139"
+   ],
+   "lista": false
+  },
+  "W22": {
+   "total": 1,
+   "ok": 0,
+   "faltan": [
+    "X140"
+   ],
+   "lista": false
+  },
+  "W23": {
+   "total": 3,
+   "ok": 0,
+   "faltan": [
+    "X141",
+    "X142",
+    "X143"
+   ],
+   "lista": false
+  },
   "W18": {
    "total": 3,
    "ok": 0,
@@ -3610,16 +3974,16 @@
   }
  },
  "totales": {
-  "ok": 218,
-  "aviso": 6,
-  "fallo": 4,
-  "sin_comprobar": 72
+  "ok": 215,
+  "aviso": 7,
+  "fallo": 7,
+  "sin_comprobar": 78
  },
  "peticiones": {
   "total": 160,
-  "cumplida": 128,
+  "cumplida": 125,
   "rechazada": 1,
-  "pendiente": 31,
+  "pendiente": 34,
   "lista": [
    {
     "id": "Q001",
@@ -3917,8 +4281,10 @@
     "id": "Q042",
     "mensaje": 43,
     "pide": "Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad, IA, UX y estado del arte, todo automático sin gastar",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "R39"
+    ]
    },
    {
     "id": "Q043",
@@ -4034,8 +4400,10 @@
     "id": "Q056",
     "mensaje": 73,
     "pide": "Mejoras de usabilidad en todas las secciones (listados, velocidad, filtros, detalles) y todos los requisitos en la web",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "U10"
+    ]
    },
    {
     "id": "Q057",
@@ -4224,8 +4592,10 @@
     "id": "Q082",
     "mensaje": 109,
     "pide": "Revisar la web de arriba a abajo en detalle: carga en español y pasa a inglés, márgenes mal entre widgets, portadas lentas, filtros que no funcionan",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "U10"
+    ]
    },
    {
     "id": "Q083",
@@ -4816,9 +5186,34 @@
   ]
  },
  "avisos_historial": [
-  "fuente «americanahighways»: 35 → 21",
+  "fuente «scm_resenas»: 47 → 5",
+  "fuente «scm_noticias»: 26 → 1",
+  "fuente «whiskeyriff»: 52 → 0",
+  "fuente «americanauk»: 1003 → 38",
+  "fuente «twangville»: 284 → 10",
+  "fuente «nodepression»: 142 → 12",
+  "fuente «klof»: 542 → 20",
+  "fuente «americanahighways»: 1058 → 21",
+  "fuente «getreadytorock»: 532 → 24",
+  "fuente «metalplanet»: 253 → 9",
+  "fuente «pauseandplay»: 1281 → 71",
+  "fuente «bluesblast»: 295 → 15",
+  "fuente «bluesrockreview»: 204 → 9",
+  "fuente «punktastic»: 205 → 7",
+  "fuente «quietus»: 62 → 3",
+  "fuente «sideline»: 950 → 64",
+  "fuente «regen»: 397 → 10",
+  "fuente «angrymetalguy»: 1179 → 45",
+  "fuente «distortedsound»: 738 → 28",
+  "fuente «louderthanwar»: 263 → 18",
+  "fuente «psychedelicbaby»: 82 → 2",
+  "fuente «radar_musicbrainz»: 7681 → 356",
+  "fuente «radar_deezer»: 11485 → 348",
   "fuente «yearendlists»: 14213 → 32895",
-  "motivo «clasificación»: 4340 → 1",
-  "fuente «folkandtumble» ha dejado de dar discos (18 → 0)"
+  "fuente «beatsperminute»: 355 → 41",
+  "fuente «folking»: 35 → 11",
+  "motivo «clasificación»: 5450 → 1",
+  "fuente «whiskeyriff» ha dejado de dar discos (52 → 0)",
+  "fuente «blabbermouth» ha dejado de dar discos (1 → 0)"
  ]
 }
