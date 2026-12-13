@@ -1,18 +1,18 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-13 07:43 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-13T02:22:33+00:00.
+Escrito solo el 2026-12-13 07:51 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-13T07:50:35+00:00.
 
 > Hay un proceso en marcha: los números de abajo son de la última validación y pueden estar desfasados hasta que termine.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 218 de 300 en verde (**73 %**) · 🟡 aviso 6 · 🔴 fallo 4 · ⚫ sin comprobar 72
-- **Tus peticiones del chat**: 128 de 159 cumplidas (**81 %**); 1 rechazada por una regla tuya
-- **Fases de la web**: W1 20/20 · W2 17/20 · W3 3/3 · W4 2/2 · W5 5/5 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 0/10 · W14 0/19 · W15 0/8 · W16 0/4 · W17 0/5 · W18 0/3 · W19 0/8 · W20 0/7
+- **Requisitos**: 215 de 307 en verde (**70 %**) · 🟡 aviso 7 · 🔴 fallo 7 · ⚫ sin comprobar 78
+- **Tus peticiones del chat**: 125 de 159 cumplidas (**79 %**); 1 rechazada por una regla tuya
+- **Fases de la web**: W1 20/20 · W2 17/20 · W3 3/3 · W4 2/2 · W5 5/5 · W6 5/5 · W7 9/9 · W8 16/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 0/10 · W14 0/19 · W15 0/8 · W16 0/4 · W17 0/5 · W18 0/3 · W19 0/8 · W20 0/7 · W21 0/2 · W22 0/1 · W23 0/3
 
 ## En marcha
 
-- Proceso de datos (completa), empezado el 2026-12-13 02:23 UTC: fase **—** (0 de 14). Faltan: recoger, enriquecer, criticas, busqueda_inversa, clasificar, mapear, clasificar_2, artistas, informe, portadas, web, referencias, validar, auditoria.
+- Proceso de datos (completa), empezado el 2026-12-13 02:23 UTC: fase **recoger** (1 de 14). Faltan: enriquecer, criticas, busqueda_inversa, clasificar, mapear, clasificar_2, artistas, informe, portadas, web, referencias, validar, auditoria.
 
 ## Qué falta para terminar
 
@@ -41,6 +41,7 @@ Un paso está hecho cuando todos sus requisitos están en verde. Los días son e
 
 - Q034 (mensaje 25): Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48) — falta P9
 - Q038 (mensaje 32): No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33) — falta P4
+- Q042 (mensaje 43): Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad, IA, UX y estado del arte, todo automático sin gastar — falta R39
 - Q043 (mensaje 47): Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? — falta P9, P4
 - Q044 (mensaje 48): Revisar el chat de arriba a abajo y escribir lo pedido, lo hecho y lo validado — falta P9
 - Q045 (mensaje 49): Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar lo posible — falta P9
@@ -49,10 +50,12 @@ Un paso está hecho cuando todos sus requisitos están en verde. Los días son e
 - Q052 (mensaje 57): Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) — falta P4, R13
 - Q053 (mensaje 59): Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada — falta P4
 - Q054 (mensaje 62): Web en inglés y español con selector (y el 63: cambiar el título) — falta L3, L5
+- Q056 (mensaje 73): Mejoras de usabilidad en todas las secciones (listados, velocidad, filtros, detalles) y todos los requisitos en la web — falta U10
 - Q058 (mensaje 76): Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) — falta R13
 - Q061 (mensaje 80): ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensifier (80–82) — falta R44
 - Q071 (mensaje 85): Todo lo del chat grabado en tareas validadas; proceso automático y que no dependa del chat — falta P9
 - Q074 (mensaje 90): Contestar cada mensaje y tenerlo en cuenta en el plan; terminar sin depender de la sesión (se queda sin tokens) — falta P9
+- Q082 (mensaje 109): Revisar la web de arriba a abajo en detalle: carga en español y pasa a inglés, márgenes mal entre widgets, portadas lentas, filtros que no funcionan — falta U10
 - Q095 (mensaje 143): ¿Está todo apuntado de verdad en el plan y la agenda? (con capturas: la carga de 2025 a medias y el uso del plan al 75 % semanal y 68 % de contexto) — falta N1, N2, N3, N4, N5, N6
 - Q096 (mensaje 144): Que el relevo entre sesiones funcione (no quiere cambiar de sesión) y que haya un plan detallado a bajo nivel de todas las tareas pendientes, con cómo validar cada una automáticamente — falta N7
 - Q099 (mensaje 156): Cuánto queda de 2025 (gestión asíncrona sola, sin que él vigile); comparar una por una las capturas de AllMusic, AOTY y RYM con nuestra web a bajo nivel; y por qué N0 y N1 no se hacen ya — falta N4, N7

@@ -4,14 +4,9 @@
  "terminada": false,
  "fases": {
   "recoger": {
-   "estado": "parcial",
-   "inicio": "2026-12-13T02:23:52+00:00",
-   "fin": "2026-12-13T07:43:53+00:00",
-   "segundos": 19199,
-   "cache_nuevos": 9358
+   "estado": "en_curso",
+   "inicio": "2026-12-13T07:51:55+00:00"
   }
  },
- "parcial": true,
- "motivo_parcial": "tiempo",
  "parada": "2026-12-13T07:43:53+00:00"
 }
