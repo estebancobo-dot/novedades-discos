@@ -3956,3 +3956,159 @@ Resultado de B sobre los 13.013 discos finales: **4.021 con `etiquetas_extra`** 
 - Si el índice del volcado se ha usado alguna vez en producción: ninguna entrada de `musicbrainz.json` lo registra. Puede ser que las cargas largas aún no lo hayan tenido; el paso 6 lo decide.
 - Si `wdp:` y `creditos` faltan por caché antigua (rama `datos` por detrás del código) o por fallo: la próxima carga lo dirá.
 - Cuántos discos pierden etiquetas entre cargas (hallazgo 5): es razonado del código, no medido.
+
+
+## N9.103-5 Auditoría y rediseño: fase artistas (13-dic-2026)
+
+Corrige y profundiza lo escrito en «Fase `artistas`» (N9.81-C, ya desfasada: la mayoría de sus hallazgos T-A1…T-A8 están ya en el código) y en N9.102-3 (que solo trata los ficheros). Alcance: `scraper/artistas.py` (650 líneas, leído entero), lo que lo alimenta (`recoger`/`musicbrainz.artista`, `enriquecer` TheAudioDB/Wikidata, `discos.json`) y lo que lo consume (`web._paginas_artista`, `senales_fama`, `site/app.js`, `validar`). Medido el 13-dic-2026 sobre la rama `datos` superpuesta (`scraper.ramas superponer`: 20.132 ficheros) y sobre el código de `main`. **Sin medir:** tiempos reales de la fase (`estado_pipeline.json` solo conserva la carga en curso: `recoger` «en_curso», sin una sola fase terminada) y precisión de país/ciudad frente a una referencia independiente.
+
+### 1. Hallazgo principal: el código va por delante de los datos y de la web
+
+| Pieza | Código de `main` | Datos en `datos` (13-dic) | Web (`app.js`) |
+|---|---|---|---|
+| Origen: país / ciudad / tipo / inicio | sí | 7.400 / 4.086 / 7.712 / 5.153 de 8.118 (91,2 / 50,3 / 95,0 / 63,5 %) | se pinta |
+| `fin`, `disuelto`, `genero`, `miembros`, `miembro_de`, `colaboraciones` (N9.100) | sí | **0 de 8.118** (`wd_visto` vacío en las 8.162 entradas: la recarga escalonada aún no ha empezado) | **no se pinta nada** (solo aparece `a.fin` una vez, línea 1669) |
+| `wikidata` + biografía (`bio`, `bio_url`) | sí | **0**; `data/cache/bio_artistas.json` no existe | no se pinta |
+| `lb`, `bandcamp`, `alias` en la ficha | sí | **0** (`artistas.json` sigue con 4 claves: `nombre`, `origen`, `discografia`, `fecha_discografia`) | `bandcamp` se pinta si llega; `lb` y `alias` no |
+| `data/artistas_indice.json`, `data/parecidos_artistas.json` | sí | **no existen** (0 artistas con parecidos) | `parecidos` listo, sin dato |
+| Discografía paginada (hasta 500) | sí | 62 artistas con exactamente 100 filas (cortados por la versión vieja); `truncada` = 0; no se rehará hasta que caduquen (28-ene-2027) | aviso «tope 100» |
+
+Es decir: se ha escrito mucho código de datos (N9.100) que **todavía no produjo un solo dato** y que la web **todavía no sabe mostrar** (miembros, biografía, género, fin, oyentes, alias). Cualquier rediseño debe cerrar el circuito completo (dato → almacén → exportación → pantalla → prueba) por campo, no ampliar más la recogida.
+
+### 2. Tabla función a función (`scraper/artistas.py`)
+
+| Función | Qué hace | Quién la llama | Producción | Lee / escribe | Veredicto |
+|---|---|---|---|---|---|
+| `_json_lb` | POST/GET de ListenBrainz por `Navegador` | `_popularidad`, `_fama_lb`, `parecidos_artistas` | sí | red | mantener (pasa a cliente común) |
+| `_leer_json`, `_cache_http` | leer JSON / respuesta HTTP guardada | todas | sí | ficheros / almacén | `_leer_json` borrar (almacén); `_cache_http` mantener |
+| `_anio`, `generos_de`, `relaciones`, `origen` | convertir la ficha cruda de MusicBrainz en campos | `_discografias` | sí | ficha cruda (no se guarda) | reescribir: se guarda la ficha cruda reducida y estas funciones corren sobre ella (hoy, cambiar una regla obliga a **volver a pedir 8.118 fichas**) |
+| `discografia` | filtra release-groups a Album/EP | `_discografias` | sí | — | reescribir: guardar **todos** los tipos (singles incluidos, N9.38) y filtrar al exportar |
+| `desplazamiento`, `caducado` | caducidad con reparto estable | `_discografias`, `_fama_lb`, `biografias` | sí | — | mantener (generalizar a caducidad por campo) |
+| `principal` | `mbid_artistas[0]` | varias | sí | — | **borrar**: pierde el 2.º artista (418 discos con >1 MBID); sustituir por tabla `disco_artista` |
+| `artista_deezer` | elige el artista de Deezer entre las canciones | `_fama_dz` | sí | — | mantener, con umbral en config y guardando la decisión (ver §5) |
+| `_guardar_fama` | escribe `fama_artistas.json` | `_fama_dz`, `main`, `fama_artistas` | sí | JSON | borrar (almacén) |
+| `_fama_lb` | oyentes por artista, lotes de 100, caducidad 14 d | `main` | sí | `fama.lb`, `lb_fecha` | mantener lógica, mover a almacén |
+| `_fama_dz` | id de artista Deezer desde `album/{id}/tracks` y seguidores de `artist/{id}`, caducidad 90 d | `main` | sí | `dz_disco`, `dz` | reescribir: clave por artista, no por disco |
+| `fama_artistas` | versión «solo fama» de lo anterior | solo `main --solo-fama` y pruebas | **no** en la carga | — | **borrar** (duplica `main`) |
+| `parecidos_artistas` | similares de ListenBrainz labs, tope 9.000 | `main` y `--solo-fama` | sí, pero sin dato en `datos` | `parecidos_artistas.json` | mantener; comprobar por qué no hay fichero |
+| `_discografias` | bucle principal MusicBrainz (ficha + discografía), tope 4.000 | `main` | sí | `cache/artistas.json` | reescribir (dos trabajos distintos en un bucle, con la ficha duplicada de `recoger`) |
+| `_taxonomia` | carga la taxonomía | `_discografias` | sí | yaml | mantener |
+| `_recortar`, `biografias` | Wikidata → Wikipedia por lotes | `main` | sí, sin efecto aún | `bio_artistas.json` | mantener (API por lotes bien hecha) pero ampliar a Wikidata completo (§6) |
+| `conciliar_nombres` | alias: discos sin MBID cuyo nombre coincide con un artista conocido | `componer_salida` | sí | — | mantener como **regla de identidad** con confianza, no como campo suelto |
+| `bandcamp_de` | enlace Bandcamp por artista | `componer_salida` | sí | `discos.json` | mantener |
+| `indice_artistas`, `componer_salida` | escriben `artistas.json` y `artistas_indice.json` | `main` | sí | caches → JSON | reescribir: la exportación vive en `exportar/`, no en la fase |
+| `_popularidad` | oyentes/escuchas de cada disco, **todos** los 9.587 `mbid` cada vez, sin fecha | `main` | sí | `popularidad.json` | reescribir: caducidad y distinguir «sin dato» de «no preguntado» |
+| `main` | tres hilos (MB, LB, Deezer), `finally` guarda | pipeline | sí | todo | reescribir como orquestador de trabajos independientes |
+
+Código muerto o a medias: `fama_artistas()`; `web.CAMPOS_ARTISTA_OPCIONALES` busca `fin/genero/miembros/colaboraciones/bio` en el nivel raíz de la ficha, donde nunca están (viven dentro de `origen`; llegan por el `**origen`), así que esa lista no hace nada. Tests: 410 líneas en 5 ficheros (`test_artistas*.py`, `test_parecidos_artistas.py`); `test_artistas_fase.py` cubre `main`, el bloqueo y la reanudación.
+
+### 3. Datos reales: qué hay por artista y de dónde viene
+
+Universo: 13.013 discos; 9.587 con MBID de artista (73,7 %); **8.118 artistas con MBID**; 10.741 nombres distintos, de ellos 2.920 sin MBID (3.426 discos, 26,3 %). 47 nombres con más de un MBID (homónimos, bien separados por clave+MBID); 418 discos con más de un artista en MusicBrainz (solo se usa el primero); 758 nombres compuestos («A & B», «A, B», «A feat. B») tratados como un artista.
+
+| Campo | Fuente | Cobertura medida (de 8.118) | Caducidad hoy | Se usa en la web |
+|---|---|---|---|---|
+| nombre | MusicBrainz | 8.118 | nunca | sí (clave por nombre del disco, no por este) |
+| país | MusicBrainz `country`/`area` | 7.400 (91,2 %); sin país 718 | nunca | sí |
+| ciudad | `begin-area` | 4.086 (50,3 %) | nunca | sí, con enlace al mapa |
+| tipo (grupo/persona) | MusicBrainz | 7.712 (95,0 %); sin tipo 407 | nunca | sí |
+| año de inicio | `life-span` | 5.153 (63,5 %) | nunca | sí |
+| fin, género, miembros, colaboraciones, wikidata | MusicBrainz (N9.100) | 0 (por recoger) | `wd_visto` | **no** |
+| biografía | Wikidata → Wikipedia | 0 (por recoger) | 180 d / 30 d | **no** |
+| discografía (Álbum, EP) | MusicBrainz `release-group` | 8.118 con fecha; 8.109 con filas, 9 vacías; 95.076 filas; mediana 6, máximo 100 | 60 d + 0–13 d de reparto; **fechas en 6 días (29-nov a 8-dic)** → ráfaga de ≈ 8.100 peticiones 28-ene a 6-feb | sí |
+| oyentes del artista (`lb`) | ListenBrainz | 8.149 en el fichero; 7.898 de los 8.118 con valor > 0 (97,3 %) | 14 d en código; **sin fecha en los datos** actuales | solo en la fama de ordenación; no se muestra |
+| seguidores y foto (`dz`) | Deezer | 9.182 artistas Deezer; 10.720 de 10.723 discos con id Deezer resueltos; fechas en 5 días | 90 d | sí |
+| oyentes del disco | ListenBrainz | 7.463 en el fichero (7.425 de 9.587 discos = 77,4 %; 38 sobran) | **ninguna** (se piden los 9.587 cada vez) | solo en la fama |
+| parecidos | ListenBrainz labs | 0 | 90 d | listo, sin dato |
+| Bandcamp | `recoger` | 4.672 artistas con MBID (5.690 discos) | — | solo si llega |
+
+Cobertura de país por tipo: grupos 4.578 de 4.841 (94,6 %), personas 2.638 de 2.861 (92,2 %), sin tipo 178 de 406 (43,8 %). Los 718 artistas sin país son el techo que Wikidata o el volcado podrían subir (**sin medir**).
+
+Tres copias del mismo dato: `cache/artistas.json` 12,4 MB (8.162 entradas; 44 ya sin discos), `artistas.json` 12,3 MB y `site/data/artistas/*` 12,5 MB (8.240 ficheros, 8.306 artistas). `fama_artistas.json` 1,1 MB, `popularidad.json` 0,57 MB.
+
+### 4. Duplicación entre fases (el desperdicio más caro)
+
+1. **La ficha de artista de MusicBrainz se pide dos veces.** `recoger` (`musicbrainz.artista`) la pide con `inc=genres+tags+url-rels` y guarda un resumen (`art:<mbid>`): **11.503 fichas, incluidas las 8.118 de nuestros artistas (100 %)**; de ellas 7.935 traen enlaces, **3.841 ya traen el enlace a Wikidata (47,3 %)**, 5.238 géneros y 7.400 país. `artistas.py` pide la misma ficha con `inc=genres+tags+url-rels+artist-rels` (otra URL, otra caché) → la recarga de N9.100 cuesta **8.118 peticiones a 1,1 s ≈ 2,5 h** que se evitan si una sola petición (con `artist-rels`) sirve a las dos fases y se guarda la ficha reducida una vez.
+2. **Wikidata se consulta por tres caminos**: `enriquecer` (géneros P136, por lotes), `mapear` (etiquetas) y `biografias` (sitelinks). Ninguno guarda las propiedades que describen al artista (inicio P571, fin P576, país P495/P27, miembros P527, imagen P18, enlaces).
+3. **TheAudioDB** (clave pública de prueba) se usa solo para etiquetas de género, solo si lo demás no resolvió, ≤ 1.200 por carga, y guarda el resultado como etiqueta del disco. Su ficha trae biografía, país, año de formación, miembros y fotos que no se guardan. (**Sin medir** su acierto: la clave pública `123` tiene límites propios y condiciones de uso; no se debe basar en ella la ficha.)
+4. **Deezer** se pide en `enriquecer` (búsqueda del disco) y otra vez en `artistas` (`album/{id}/tracks` + `artist/{id}`): el id del artista de Deezer podría salir de la primera sin la segunda.
+
+### 5. Brechas frente a los requisitos y frente a las webs de referencia
+
+Requisitos de `data/requisitos.yaml`: `origen_artistas` (J4, ≥ 80 %: 91,5 %), `discografia_artistas` (J6: 100 %), `popularidad_discos` (J5: 77,4 %), `fama_cobertura` (≥ 95 %: 96,6 %, margen 1,6 puntos), W19/W22/W23/W25 (X123–X143, X250–X253: página de artista), N9.82 (parecidos, foto y fans, biografía, singles, miembros). Se cumplen los umbrales, pero **ninguno mide calidad ni frescura**, solo presencia.
+
+| Elemento (AllMusic / RYM / AOTY / MusicBrainz / Last.fm, según `docs/web.md` §5 y las capturas de `docs/referencias/`) | Estado | Causa |
+|---|---|---|
+| Biografía con crédito | falta | dato sin recoger y sin pintar |
+| Miembros, «miembro de», colaboraciones | falta | idem (código listo desde N9.100) |
+| Años activos completos (fin) | falta | idem |
+| Géneros propios del artista | falta | idem; hoy solo estilos de sus discos |
+| Artistas parecidos | falta | `parecidos_artistas.json` no existe en `datos` |
+| Singles, EP, directos por separado | parcial | solo Álbum y EP (74.300 y 20.316 filas) |
+| Discografía completa de prolíficos | parcial | 62 cortados a 100 |
+| Colaboraciones como varios artistas | falta | 758 nombres compuestos; solo se usa el primer MBID |
+| Artistas sin MBID | falta | 2.920 nombres (26 %) sin origen ni discografía; `alias` solo cubre coincidencias exactas |
+| Frescura visible («datos de MusicBrainz, 8-dic») | falta | no hay procedencia por campo |
+| Oyentes ListenBrainz | guardado, sin mostrar | `lb` no se exporta ni se pinta |
+
+### 6. Contra un sistema profesional de perfiles de artista
+
+| Principio | Hoy | Falta |
+|---|---|---|
+| Resolución de identidad | MBID del primer artista del disco; alias por nombre exacto; Deezer por el id más repetido en las canciones | tabla `artista` con identificadores externos (`mbid`, `wikidata`, `deezer`, `bandcamp`, `discogs`, `audiodb`) y su **método y confianza**; `disco_artista` con rol y orden (todos los artistas del disco); redirección de MBID fusionados; separar «A & B» |
+| Procedencia por campo | ninguna (el origen es «MusicBrainz» implícito; `fama` mezcla dos fuentes) | cada campo = `(valor, fuente, fecha_leída, versión_regla)`; la web puede decir de dónde sale cada dato |
+| Caducidad por campo | discografía, `lb`, `dz`, bio la tienen, **origen no** (solo versión) y popularidad no | política en `config` por campo (origen 365 d, discografía 60 d, oyentes 14 d, bio 180 d) y reparto estable por MBID |
+| Fusión de fuentes por campo | el primero que responde | orden de prioridad por campo (país: MusicBrainz → Wikidata → TheAudioDB), con el valor perdedor guardado y las discrepancias contadas |
+| Idempotencia y reanudación | buena por contenido (entrada con fecha), guardado cada 100 | por trabajo y por artista en una tabla de trabajos (`pendiente/hecho/fallo`, intentos, `reintentar_desde`); el fallo se guarda **ya** (T-A3) |
+| Separar crudo de derivado | se guarda lo ya interpretado | guardar la respuesta cruda reducida; reinterpretar sin red |
+| Calidad medida | presencia ≥ umbral | tasa de discrepancia entre fuentes, % de campos caducados, % de artistas con ≥ N campos |
+
+### 7. Rediseño (coherente con el almacén SQLite, N9.101–N9.102-3)
+
+Tablas nuevas (`data/novedades.db`, hoy con `disco`, `candidato`, `descartado`, `cache`, `meta`):
+
+| Tabla | Clave | Columnas principales |
+|---|---|---|
+| `artista` | `id` interno | `nombre`, `clave_web`, `mbid`, `wikidata`, `deezer_id`, `bandcamp_url`, `discogs_id`, `audiodb_id`, `metodo_id` (`mbid_disco`, `nombre_exacto`, `deezer_canciones`…), `confianza_id` |
+| `disco_artista` | (`disco`, `orden`) | `artista_id`, `rol` (principal, invitado), `nombre_en_disco` |
+| `artista_campo` | (`artista_id`, `campo`, `fuente`) | `valor` (JSON), `leido_el`, `caduca_el`, `version` |
+| `discografia` | `rg` (MBID de grupo de lanzamientos) | `artista_id`, `titulo`, `anio`, `tipo`, `secundarios`, `disco_nuestro` |
+| `fama` | (`artista_id`, `fuente`) | `valor`, `leido_el`; para discos `popularidad(disco, fuente, oyentes, escuchas, leido_el, consultado)` |
+| `parecido` | (`artista_id`, `otro_mbid`) | `nombre`, `puntos`, `leido_el` |
+| `trabajo_artista` | (`artista_id`, `tarea`) | `estado`, `intentos`, `error`, `reintentar_desde` |
+
+Los 8 trabajos (`ficha_mb`, `discografia_mb`, `wikidata`, `bio_wikipedia`, `deezer`, `lb_artista`, `lb_disco`, `parecidos`) son funciones independientes con contrato `pendientes(almacen, hoy) -> lista` y `ejecutar(lote) -> resultados`; el orquestador solo reparte tiempo por servidor (un hilo por servidor, ya hecho). `artistas.json`, `artistas_indice.json`, `cache/artistas.json`, `fama_artistas.json`, `popularidad.json`, `parecidos_artistas.json` y `bio_artistas.json` **dejan de existir**: la exportación (`exportar/artistas.py`) lee del almacén y escribe `site/data/artistas/*`, con la regla «si un campo no tiene dato, no se escribe».
+
+**Orden de migración en pasos pequeños (cada uno con su prueba, sin cambiar lo que ve el usuario hasta el 7):**
+1. Cerrar el circuito de lo ya escrito: que la web **pinte** `miembros`, `miembro_de`, `bio` (con «Wikipedia, CC BY-SA»), `fin`, `genero`, `lb` y `alias` cuando existan (y nada si no) y que la carga produzca `parecidos_artistas.json`. Prueba: ficha de ejemplo con cada campo en `tests/e2e/web.mjs` y `test_web_artista.py`.
+2. Unificar la ficha de MusicBrainz: `musicbrainz.artista` pide con `+artist-rels`, guarda la ficha reducida (campos que usan `recoger`, `enriquecer` y `artistas`) y `artistas._discografias` la **lee** en vez de pedirla. Prueba: contador de peticiones a `artist/` = 0 para los 8.118 ya guardados; los 11.503 siguen válidos para `art:` (no se invalida la caché: la recarga de miembros se reparte en el mismo tope escalonado).
+3. Tablas `artista`, `artista_campo`, `discografia`, `fama`, `popularidad`, `parecido`, `trabajo_artista` y doble escritura (almacén + JSON) con la comprobación «mismos 8.118 artistas, mismos campos». Prueba: comparación fila a fila sobre `datos`.
+4. Caducidad y fallo por campo y por trabajo (origen, popularidad, oyentes del artista y del disco); pedir solo lo caducado. Prueba: segunda pasada = 0 peticiones; histograma de `leido_el` con ninguna semana > 15 %.
+5. Identidad: `disco_artista` con todos los artistas del disco (418 discos con > 1 MBID), `metodo_id` y `confianza_id`; separar «A & B» solo cuando cada nombre resuelve a un MBID. Prueba: 3 colaboraciones conocidas («Elton John & Brandi Carlile») unen sus discos con cada integrante; 0 mezclas entre homónimos.
+6. Wikidata como fuente de campos (una consulta por lotes de 50 por MBID/`Q`: inicio, fin, país, miembros, imagen, enlaces) y TheAudioDB como segunda opinión opcional; guardar discrepancias. Prueba: país de Wikidata frente a MusicBrainz en una muestra de 300 (acuerdo ≥ 95 %; los 718 sin país se miden).
+7. Exportación desde el almacén (`exportar/artistas.py`) y borrado de los 7 JSON y de `fama_artistas()`, `principal()`, `_leer_json`, `_guardar_fama`, `CAMPOS_ARTISTA_OPCIONALES`. Prueba: `site/data/artistas/*` idénticos al de la doble escritura.
+8. Calidad: comprobación en `validar` por campo (cobertura, % caducado, discrepancia) y «procedencia» visible en la ficha. Prueba: la comprobación falla si un campo supera su caducidad en > 10 %.
+
+### 8. Riesgos y no resuelto
+- Wikipedia/Wikidata: texto CC BY-SA, hay que acreditar; TheAudioDB con clave pública de prueba: no depender de él (límites y condiciones **sin verificar**).
+- El volcado `artist.tar.xz` de MusicBrainz (T-A9) sigue **sin probar**: solo tiene sentido si, tras el paso 2, aún quedan fichas por pedir (miembros de los 8.118: ≈ 8 ejecuciones a 1.000).
+- Tiempo real de la fase: no hay medida; el paso 4 debe añadir `metrica` (peticiones, segundos, caché) por trabajo.
+
+### 9. Tareas nuevas (ids N9.103-5.x)
+
+| Id | Qué | Cambios | Valida |
+|---|---|---|---|
+| N9.103-5.1 | Pintar en la página del artista los campos que ya produce el código (miembros, miembro de, biografía con crédito, fin, género, oyentes, alias) | `site/app.js`, `styles.css`, `i18n`, `web.py` | `tests/e2e/web.mjs`: cada bloque aparece con dato y no existe sin dato |
+| N9.103-5.2 | Que la carga produzca `parecidos_artistas.json`, `artistas_indice.json` y `bio_artistas.json` en `datos` y que `validar` falle si faltan | `artistas.py`, `validar.py` | los tres ficheros existen tras una carga; comprobación en verde |
+| N9.103-5.3 | Una sola petición de ficha de MusicBrainz para `recoger` y `artistas` (con `artist-rels`) | `musicbrainz.py`, `artistas.py` | contador de peticiones a `artist/` = 0 para los 8.118 ya guardados |
+| N9.103-5.4 | Tablas de artista, campo con procedencia, discografía, fama, parecido y trabajo, con doble escritura | `almacen.py`, `artistas.py` | mismos 8.118 artistas y campos que los JSON, prueba fila a fila |
+| N9.103-5.5 | Caducidad y fallo por campo y por trabajo (origen, popularidad, oyentes de artista y disco) y reparto de fechas | `artistas.py`, `config.yaml` | segunda pasada sin peticiones; ninguna semana > 15 % |
+| N9.103-5.6 | Identidad: todos los artistas del disco, método y confianza, separar colaboraciones | `artistas.py`, `web.py`, almacén | colaboraciones unen discos con cada integrante; 0 mezclas de homónimos |
+| N9.103-5.7 | Discografía completa: todos los tipos (singles incluidos), repaginar los 62 cortados a 100 y marcar `truncada` | `artistas.py`, `web.py`, app | 0 artistas con exactamente 100 filas sin `truncada`; filtro de singles en la web |
+| N9.103-5.8 | Wikidata como fuente de campos de artista (inicio, fin, país, miembros, imagen) y medida de acuerdo con MusicBrainz | `artistas.py`, `config.yaml` | acuerdo de país ≥ 95 % en 300 artistas; sube la cobertura de los 718 sin país |
+| N9.103-5.9 | Decidir TheAudioDB: medir su acierto y guardar biografía, país y año como segunda opinión, o quitarlo | `enriquecer.py`, `artistas.py` | tabla acierto/cobertura sobre 300 artistas; decisión escrita |
+| N9.103-5.10 | Resolver los 2.920 nombres sin MBID: búsqueda por nombre en MusicBrainz con umbral y revisión de muestra | `artistas.py`, `revision_*.csv` | precisión ≥ 95 % en 100 casos; sube el 73,7 % de discos con artista identificado |
+| N9.103-5.11 | Popularidad con fecha y distinción «sin dato» / «no preguntado»; fama de Deezer por artista, no por disco | `artistas.py`, almacén | segunda pasada = 0 llamadas a ListenBrainz de disco; `fama_cobertura` sin los 38 sobrantes |
+| N9.103-5.12 | Medidas por trabajo (peticiones, segundos, caché, errores) en `metrica` y en `docs/estado.md` | `artistas.py`, `estado.py` | cada trabajo aparece con segundos y llamadas tras una carga |
+| N9.103-5.13 | Exportación de artistas desde el almacén y borrado de los 7 JSON y del código muerto | `exportar/artistas.py`, `web.py` | `site/data/artistas/*` idéntico; `test_separacion_codigo_datos` en verde |
+| N9.103-5.14 | Comprobación de calidad por campo en `validar` (cobertura, caducado, discrepancia) y procedencia visible | `validar.py`, `requisitos.yaml`, app | falla si un campo supera su caducidad en > 10 % |
