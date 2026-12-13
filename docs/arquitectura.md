@@ -3320,6 +3320,18 @@ extrapolado a las 127.357 páginas (3,5 GB) serían ≈ 50 s de importación com
 antiguo `musicbrainz.json` sigue en la rama `datos` (ya no se reescribe) hasta que se limpie. (5) No se corrió ninguna carga real ni la
 suite completa: solo las pruebas de los módulos tocados.
 
+### P4. Candidatos, discos y descartados en el almacén, con doble escritura (13-dic-2026)
+
+`scraper/datos_io.py` sustituye a `candidatos_io` en `recoger`, `enriquecer`, `criticas`, `busqueda_inversa` y `clasificar` (`candidatos_io` queda solo
+como escritor de los trozos por mes de la doble escritura, `git_guardar` y el humo). Tablas `candidato`, `disco`, `descartado` en `rutas.almacen_datos`
+(`data/almacen_datos.db`, **fichero aparte del de las cachés y fuera de git**: pesa ~100 MB y juntarlo con `novedades.db` pasaría el límite de 100 MB de
+GitHub en `datos`). Migración 2 del almacén: columna `mes` (índice). Escritura: primero el JSON (atómico) y luego el almacén en una transacción con la huella del
+JSON; candidatos reescribe solo los meses que cambian, discos y descartados solo las filas que cambian (`Almacen.sincronizar`). Interruptor
+`almacen.doble_escritura` (true): mientras haya fases que lean el JSON (mapear, artistas, web…) no se puede poner false; con true el JSON manda: si cambia por
+fuera (o desaparece) se reimporta. Contratos (`data/contratos.yaml`) ajustados: `preparar` al empezar y `terminar` al acabar cada fase; `descartado` no se exige y
+clasificar con 0 discos avisa en vez de fallar. Pruebas: `tests/test_datos_io.py` (discos y descartados con el mismo hash por las dos vías, corte a mitad de la
+transacción y reanudación sin pérdida ni duplicados). No se midió con los datos reales ni se corrió la suite completa.
+
 ## N9.81-H2. Prueba de humo (modo `humo`) y volcado de MusicBrainz (13-dic-2026)
 
 **Para qué.** Validar en pocos minutos que la arquitectura nueva funciona de punta a punta (todas las fases, la persistencia, la capa HTTP, los límites por web) antes de lanzar la carga completa, que tarda horas. Es una carga normal con el volumen recortado, no un simulacro: sale a las webs reales, con su ritmo y sus `robots.txt`.

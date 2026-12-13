@@ -31,7 +31,7 @@ import time
 
 import yaml
 
-from . import candidatos_io
+from . import almacen, candidatos_io, datos_io
 from .config import RAIZ, cargar_config, ruta
 from .http import guardar_json
 
@@ -131,6 +131,14 @@ def limpiar_salidas(config: dict, claves: list[str]) -> list[str]:
         if not rel:
             continue
         p = ruta(rel)
+        if k == "almacen_datos":                       # N9.102-P4: las tablas del almacén también se vacían (el JSON ya no está, pero el almacén lo recordaría)
+            if os.path.isfile(p):
+                almacen.cerrar_todos()
+                for sufijo in ("", "-wal", "-shm"):
+                    if os.path.exists(p + sufijo):
+                        os.remove(p + sufijo)
+                quitadas.append(os.path.relpath(p, RAIZ))
+            continue
         if k == "candidatos":
             d = candidatos_io.carpeta(p)
             if os.path.isdir(d):
@@ -220,9 +228,9 @@ def comprobar_salidas(config: dict, h: dict, pedidas: list[str], fases: set[str]
     def anota(nombre, ok, detalle):
         out.append({"nombre": nombre, "ok": bool(ok), "detalle": detalle})
 
-    nc = len(candidatos_io.leer(ruta(r["candidatos"]))) if candidatos_io.existe(ruta(r["candidatos"])) else 0
+    nc = len(datos_io.leer(config, "candidato", [])) if datos_io.existe(config, "candidato") else 0
     anota("recoger → candidatos", nc >= int(mins.get("candidatos", 1)), f"{nc} candidatos (mínimo {mins.get('candidatos', 1)})")
-    nd = _n_json(ruta(r["discos"]))
+    nd = len(datos_io.leer(config, "disco")) if datos_io.existe(config, "disco") else _n_json(ruta(r["discos"]))
     anota("clasificar → discos", (nd or 0) >= int(mins.get("discos", 1)), f"{nd if nd is not None else 'sin fichero'} discos (mínimo {mins.get('discos', 1)})")
     try:
         est = json.load(open(ruta(r["estado_fuentes"]), encoding="utf-8")).get("fuentes", {})

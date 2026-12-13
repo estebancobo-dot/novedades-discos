@@ -19,7 +19,7 @@ import urllib.parse
 from collections import Counter
 
 from .clasificar import Taxonomia, cargar_mapeo, clasificar_disco
-from . import candidatos_io
+from . import datos_io
 from . import cache_almacen
 from .cache_almacen import registro_guardado as _registro_guardado
 from .config import RAIZ, cargar_config, cargar_yaml, ruta
@@ -460,8 +460,8 @@ def main():
     nav = Navegador(config, RAIZ)
     ex = Extras(nav, cfg, ruta(R["cache_etiquetas_extra"]))
     mb = cache_almacen.musicbrainz(config)        # N9.102-P3: del almacén (o del JSON si está apagado)
-    p = ruta(R["candidatos"])
-    candidatos = candidatos_io.leer(p)
+    datos_io.preparar(config, "enriquecer")       # N9.102-P4: contrato (lee candidatos del almacén)
+    candidatos = datos_io.leer(config, "candidato")
     artistas_de = {v["rg"]: v.get("artistas_id", []) for k, v in mb.items() if k.startswith("rg:") and v.get("rg")}
     por_nombre = artistas_conocidos(mb)         # artista ya identificado por otros discos suyos (Pretenders: «Outlaw» no sale, «Alone» sí)
     agregadores = [(a, re.compile(a["url"])) for a in config["enriquecimiento"].get("resenas_agregadores") or []]
@@ -558,7 +558,8 @@ def main():
                 ex.guardar()
                 print(f"  {n}/{len(candidatos)} · consultas {dict(ex.consultas)}", flush=True)
     ex.guardar()
-    candidatos_io.escribir(p, candidatos, indent=1)      # atómico (R2/E5)
+    datos_io.escribir(config, "candidato", candidatos)   # atómico (R2/E5); almacén: solo los meses que cambian
+    datos_io.terminar(config, "enriquecer")
     estado_p = ruta(R["estado_fuentes"])
     estado = json.load(open(estado_p, encoding="utf-8")) if os.path.exists(estado_p) else {}
     estado["etiquetas_extra"] = {"discos_sin_subgenero": pendientes, "con_subgenero_tras_extra": resueltos,

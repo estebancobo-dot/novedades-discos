@@ -24,6 +24,11 @@ caducidad:
 almacen:
   activo: true
   caches: [http, musicbrainz]       # solo estas dos de momento
+  # N9.102-P4: candidatos, discos y descartados también viven en el almacén (scraper/datos_io.py; fichero `rutas.almacen_datos`, fuera de git).
+  tablas: [candidato, disco, descartado]
+  # true = además se siguen escribiendo los JSON de siempre (data/candidatos/*, discos.json, descartados.json) y mandan si cambian por fuera:
+  # sirve para comparar las dos vías. Solo se puede poner false cuando TODAS las fases lean del almacén (hoy mapear, artistas, web… leen el JSON).
+  doble_escritura: true
 
 recogida:
   # En la ejecución semanal (--incremental) solo se releen las páginas de los
@@ -293,6 +298,7 @@ rutas:
   cache_http: data/cache/http
   cache_lecturas: data/cache/lecturas  # lo leído de cada fuente (para reanudar)
   cache_musicbrainz: data/cache/musicbrainz.json   # caché ANTIGUA: con almacen.activo solo se lee una vez para importarla
+  almacen_datos: data/almacen_datos.db   # N9.102-P4: candidatos, discos y descartados (~100 MB: fuera de git, viaja con la caché de Actions)
   almacen: data/novedades.db           # N9.102-P3: almacén SQLite (WAL); MusicBrainz y, luego, el resto de datos
   almacen_http: data/cache/http/almacen.db   # N9.102-P3: páginas HTTP aparte (GB; fuera de git, viaja con la caché de Actions)
   cache_bandcamp: data/cache/bandcamp.json
@@ -355,7 +361,7 @@ mapear: {reintento_ninguno_wikidata_dias: 180, reintento_ninguno_maximo: 200}
 persistencia:
   # Claves de `rutas` que NO se guardan en git (son cachés y viajan en la caché de Actions como un solo fichero comprimido).
   # git_guardar las excluye al añadir y, si ya estaban versionadas, las saca con `git rm --cached` en el siguiente guardado.
-  fuera_de_git: [cache_http, cache_lecturas, indice_volcado_mb]
+  fuera_de_git: [cache_http, cache_lecturas, indice_volcado_mb, almacen_datos]
   git_rutas: [data, docs, site/data, site/rss, site/cal, site/img, site/index.html]   # index.html: la previa de la portada depende de los datos
   git_reintentos: 4              # subidas a `datos`; esperas 2, 4, 8, 16 s…
   caducidad_ejecucion_dias: 3    # una ejecución a medias más antigua no se reanuda
@@ -511,7 +517,7 @@ humo:
   fuentes: [melodicrock, glide, klof, wikipedia, radar_deezer, radar_listenbrainz, radar_musicbrainz, bandcamp]   # una de cada lector: rss, texto (2: revista y lista), wp_rest, radar_*, sonda
   minimo_fuentes_ok: 5             # de las anteriores, al menos estas deben quedar «ok» (una web caída un día no debe tumbar la prueba de arquitectura)
   minimos: {candidatos: 5, discos: 1}   # lo que deben haber producido recoger y clasificar
-  limpiar: [candidatos, discos, descartados, estado_fuentes, estado_pipeline, estado_pipeline_manual]   # claves de `rutas`: salidas anteriores que se quitan para empezar de cero
+  limpiar: [candidatos, discos, descartados, almacen_datos, estado_fuentes, estado_pipeline, estado_pipeline_manual]   # claves de `rutas`: salidas anteriores que se quitan para empezar de cero
   git_rutas: [data, docs, site/data]    # lo que se guarda en la rama (las cachés de páginas y lecturas nunca)
   config:
     ventana: {meses_atras: 1, meses_adelante: 1, anios_completos: []}
