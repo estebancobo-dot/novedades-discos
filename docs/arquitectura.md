@@ -4263,3 +4263,167 @@ Orden: 6.1 (arreglo hoy, 1 paso) → 6.2 → 6.6 → 6.5 → 6.3 → 6.8 → 6.9
 - Los ficheros de `datos` son de antes de N9.95: el recuento de `a/` (10.741 páginas) es el esperado por la lógica, no una medida.
 - Quitar `data/discos.json` del despliegue (6.6) exige comprobar que `tests/e2e/web.mjs` (que lo pide en el navegador) lo lea de otro sitio; por eso va después de 6.1 y 6.2.
 - El espejo de Deezer (6.14) puede chocar con sus condiciones de uso; no lo propongo como hecho, es una decisión que toca al usuario.
+
+
+---
+
+## N9.103-1 Segunda auditoría a fondo: fase `recoger` (13-dic-2026)
+
+Corrige y profundiza **N9.102-1** (que era superficial y en parte ya no es cierto). Leído línea a línea: `recoger.py` (858 líneas), `lectores.py` (865), `http.py` (569), `radar.py` (275), `util.py` (150), `consolidar.py` (203, solo la unión de candidatos), `data/fuentes.yaml` (81 fuentes, 1.323 líneas) y las claves `ventana`, `recogida`, `peticiones`, `caducidad`, `almacen` de `config.yaml`. Datos reales de la rama `datos` (`estado_fuentes.json` de la carga del 12-dic, 30 trozos de `data/candidatos/`, `discos.json`, `descartados.json`, `novedades.db`). **No hay medida de tiempo por fuente: `data/metricas_carga.json` sigue sin existir en `datos`**; lo que no se pudo medir va marcado «por medir».
+
+### 0. Correcciones a N9.102-1 (comprobadas hoy)
+
+| N9.102-1 decía | Realidad medida el 13-dic |
+|---|---|
+| El almacén será DuckDB | **Es SQLite** (`almacen.py`, decidido en N9.102-3). Toda propuesta de abajo usa SQLite |
+| `candidatos.json` en `datos` pesa 58 MB en un solo fichero | Ya está troceado: **30 trozos `AAAA-MM.jsonl.gz`, 9,6 MB en total** (18.637 candidatos). El hallazgo 10 ya no vale |
+| La caché HTTP son 127.357 ficheros | `http.py` ya guarda las páginas en la tabla `cache` de `data/cache/http/almacen.db` (N9.102-P3). Queda el JSON viejo de MusicBrainz en `datos` (26 MB) sin reescribirse |
+| `musicbrainz_indice` no existe en `config.yaml` | **Sí existe** (`data/cache/volcado_mb.jsonl.gz`) y hay `volcados.yml`; pero el fichero **no está en `datos` ni en el clon** (solo en la caché de Actions): no se puede decir si alguna carga lo usó. `estado_fuentes.musicbrainz.desde_volcado` no consta en el `estado` publicado (es anterior a esa clave) |
+| `volcado_mb.py` tiene dos `__main__` y `import gzip` repetido | Ahora un solo `__main__`, un `import gzip`; **el hallazgo ya no vale**. Sigue sin haber prueba de que construya el índice sobre un volcado real |
+| 7 fuentes inactivas | **9 inactivas** (`holler`, `countryuniverse`, `bluegrasstoday`, `sleazeroxx`, `rockandbluesmuse`, `blabbermouth`, `punkrocktheory`, `paste_mejores`, `folkandtumble`) y 72 activas, no 74 |
+| «77.563 items» en la lectura | El `estado_fuentes.json` publicado (12-dic, 76 fuentes) suma **48.010 items** (es una lectura con ventana distinta). No se mezclan las dos cifras |
+| `busqueda_inversa`/`criticas` forman parte del bloque | Son de otro bloque; aquí solo se nombran cuando tocan a `recoger` |
+
+### 1. Tabla función a función (producción comprobada con `grep` y con los datos)
+
+`recoger.py`
+
+| Función | Qué hace | Quién la llama | Lee / escribe | Veredicto |
+|---|---|---|---|---|
+| `main()` (l. 166–610, **445 líneas**) | Todo: parámetros, lectura, caché de lecturas, reintento de vacías, estado por fuente, listas anuales, descartes por fuente, agrupar, reglas por grupo, MusicBrainz+Bandcamp, reglas finales, menciones, escritura de 5 ficheros y aviso de caídas | `pipeline.py` (`("recoger","scraper.recoger",[])`) | Lee: `config`, `fuentes.yaml`, `estado_fuentes.json` (2 veces), `candidatos`, `discos`, `listas_anuales`, `taxonomia`, `mapeo`; escribe `candidatos`, `descartados`, `estado_fuentes`, `listas_anuales`, cachés de lecturas, MB y Bandcamp | **Reescribir** troceada (§6). No es probable por partes: la única prueba es `test_recoger_cierre.py` (109 líneas, comprueba con texto del fuente que no hay `return _codigo_parcial`) |
+| `_huella`, `guardar_lectura`, `cargar_lectura` | Una lectura por fuente en `data/cache/lecturas/<id>.json` con la huella de (definición, `lectura_desde`, `VERSION_LECTURA`); vale 30 h y solo si `estado == "ok"` | `leer_una` | `cache/lecturas/*` (fuera de git) | **Reescribir** sobre la tabla `cache` (ns `lectura`) y con huella partida en dos: definición de descarga y definición de interpretación (§5) |
+| `evaluar_caida` | Compara items con la media de las últimas 4 lecturas **del mismo modo** y avisa si hay < 50 % (mínimo 10) | `main` | `estado_fuentes → fuentes.<id>.historial_items` | **Mantener** (es la mejor idea del módulo; la trasladan las tareas a la tabla `fuente_estado`) |
+| `artista_desde_etiquetas`, `robots_de`, `_mayusculas` | Reparan «artista» leído como titular, devuelven lo que dijo robots.txt, detectan MAYÚSCULAS | `main`, `_disco`, `_args_bandcamp` | — | Mantener (puras) |
+| `_fecha_mb`, `_fin_periodo` | Fecha de MB (año/mes/día) y último día que cubre | `main` (reglas finales) | — | Mantener |
+| `_indice_local` | Carga `volcado_mb.Indice` si existe `enriquecimiento.musicbrainz_indice` | `main` | `data/cache/volcado_mb.jsonl.gz` (no está en `datos`) | Mantener; **medir** si alguna carga lo usó (§2.7) |
+| `_args_bandcamp`, `_bc_seguro` | Prepara y lanza la lectura anticipada de Bandcamp (1 hilo) | `enriquecer_mb` | `cache/bandcamp.json` | Mantener |
+| `caidas_para_parcial` | ≥ 3 fuentes caídas → aviso, no parada | `main` | `estado_fuentes → aviso_fuentes_caidas` | Mantener |
+| `_codigo_parcial` | Devuelve 75 | **nadie** (solo la prueba lo menciona para comprobar que no se usa) | — | **Borrar** (3 líneas) y ajustar `test_recoger_cierre.py` |
+| `_fusionar` | Modo incremental: conserva lo previo en ventana y suma `fuentes`/`resenas`/`etiquetas_originales`/`primera_mencion` | `main` | — | Mantener (pura; se prueba contra la tabla `disco`) |
+| `fusionar_descartados` | Conserva descartes anteriores en lecturas parciales | `main` | — | Mantener |
+| `_leer`, `_escribir`, `_cargar_previos` | Leen/escriben JSON; `_cargar_previos` lee **todos** los candidatos y luego todos los discos para pasar el `id` y `subgeneros` previos | `main` | `candidatos/*`, `discos.json` | **Reescribir**: leer solo por `id` desde el almacén; `_escribir` pasa a ser `guardar_json` de `http.py` (hay dos funciones iguales) |
+| `_descartado`, `_mixta`, `_slug`, `_anadir_fuente`, `_disco` | Registro de descarte; fuente mixta; id; añadir fuente/reseña/etiquetas/primera mención; construcción del candidato (30 campos) | `main` | — | Mantener como funciones puras; `_slug` duplica `lectores._slug` (distinto: uno conserva guiones y el otro no; se deja con nombre distinto) |
+| `indexar_discos`, `emparejar_mencion` | Índice por primera palabra y emparejado de titulares | `main` | — | Mantener (1,3 millones de `normalizar` → < 1 s, ya medido) |
+
+`lectores.py`
+
+| Función | Qué hace | Se usa | Veredicto |
+|---|---|---|---|
+| `Item`, `ResultadoFuente` | Contrato entre lectura y agrupado (18 campos y 11) | todas | Mantener, **y ponerles versión**: hoy el contrato vive en `dataclasses.asdict` + `Item(**x)`; un campo nuevo rompe silenciosamente las lecturas guardadas (el `except` devuelve `None` y se relee) |
+| `expandir`, `_compilar`, `_rx`, `_grupos`, `MACROS` | Macros `{{X}}` y grupos con nombre (`fecha_2`→`fecha`) | todas | Mantener. `MACROS` es un global que alguien debe llenar antes de leer: no hay prueba que falle si se olvida |
+| `_items_de_texto` | Regex sobre texto de página → `Item` | `leer_texto`, `_detalle` | Mantener; **separar** de la descarga (§5) |
+| `leer_texto` (77 líneas), `leer_rss` (41), `leer_wp_rest` (80), `leer_shopify` (66), `leer_sonda` (7) | Cada lector mezcla descarga, paginación, parada por fecha, interpretación y estado | `LECTORES` | **Reescribir** en `descargar_paginas` (genérico) + `interpretar` por tipo. 41 fuentes `texto`, 24 `rss`, 9 `wp_rest`, 3 `shopify`, 3 radares y 1 sonda |
+| `_urls`, `recortar`, `horas_cache`, `_get`, `_todo_antiguo`, `_anotar_fechas`, `fecha_de_pagina`, `_fechas_por_enlace` | Direcciones, recorte, caché larga de años cerrados, parada por fecha | varios | Mantener |
+| `_seguir_detalles`, `_detalle`, `_entrada`, `_comp` | Abrir la ficha de cada item (hasta `max` 100); entrada RSS/REST → `Item` | | Mantener |
+| `primera_frase`, `portada_de_rss`, `portada_de_pagina` | Extracto de reseña y carátula | `_anadir_fuente`, otros | `portada_de_pagina`: **no lo llama `recoger`**; comprobar con `grep` y borrar si solo vive en pruebas |
+| `deduplicar_variantes`, `clave_variante` | Una ficha por formato en tiendas | `leer_shopify`, `dedup_variantes` | Mantener |
+| `leer_fuente` | Despacha por `cfg["lector"]` y fija el estado `vacia`/`sin_novedades`/`aviso`/`bloqueada`/`prohibida`/`error` | `recoger.leer_una` | Mantener; **los radares se importan dentro de la función** y `leer_radar*` vuelven a llamar a `cargar_config()`: dos lecturas del `config.yaml` por radar |
+
+`http.py` (`Navegador`)
+
+| Pieza | Veredicto |
+|---|---|
+| Ritmo por web (cubo de fichas, `_esperar`), `crawl-delay` (tope 30 s), robots.txt con fusión de grupos RFC 9309, detección de bloqueo (`es_bloqueo`) sin saltarlo, ETag/`If-Modified-Since`, retroceso exponencial con aleatoriedad y tope total 60 s, cortacircuitos por servidor (5; MusicBrainz 30), caídas por redirección a otro dominio | **Mantener tal cual**: es la parte más sólida del proyecto (cumple las reglas del usuario) |
+| Caché: `_leer_guardada`, `_guardar_registro`, `_vigente`, `_borrar_registro` | Mantener; ya van a SQLite. Pendiente: `get()` sigue calculando `_ruta_cache(url)` (un `sha1`) en cada llamada aunque el almacén esté activo; el camino «fichero» (interruptor `almacen.activo: false`) se puede quitar cuando el almacén lleve 2 cargas sin fallos |
+| `post_json`, `flujo` | Mantener (ListenBrainz y volcados) |
+| `contadores` por web: `red`, `cache`, `304`, `404_cache`, `errores` | **Se calculan y no se guardan**: `recoger` escribe solo `nav.peticiones` (19.063, total sin desglose). Es la causa de que no haya medida por servicio. Arreglo en la tarea 1.1 |
+
+`radar.py`
+
+| Función | Aporta (datos 12-dic) | Veredicto |
+|---|---|---|
+| `leer_radar` (MusicBrainz) | 356 items en la lectura; **6.433 discos publicados lo citan, 936 solo ellos** | Mantener; cuando exista el volcado, sustituir la consulta por rango de fechas |
+| `leer_radar_listenbrainz` | 468 items; 374 discos (71 solo ellos); 16 peticiones | Mantener (barato) |
+| `leer_radar_deezer` | 348 items para **11.262 peticiones** (94 % de todas las páginas de fuentes, 12.968 en la lectura del 8-dic con 6.000 artistas y 6.000 relacionados); 7.737 discos lo citan, **1.902 solo ellos** (con subgénero) | Mantener pero **acotar** (tarea 1.5): se pide `albums` de cada artista cada vez, aunque no haya lanzado nada |
+| `artistas_de_interes` | Se llama en los 3 radares (3 veces): lee `musicbrainz` del almacén y **`discos.json` entero** (42 MB) cada vez | Reescribir: se calcula una vez y se pasa a los radares |
+| `etiqueta_de_interes`, `_trozos_mensuales`, `_paginas`, `_consulta` | Mantener |
+
+`util.py`: `normalizar`, `clave`, `similitud` (rapidfuzz), `parse_fecha`, `restar_meses`, `clave_nombre`, `dias_escalonados`, `limpiar`: todas se usan. `sin_acentos` y `CALIFICADORES` se usan dentro. **Mantener**; es la base de todo el emparejado y tiene la regla que más cambia resultados (qué entra en `normalizar`): cualquier cambio exige reabrir todas las claves `artista|título` (ver §5, tarea 1.8). `consolidar.py` (unión de candidatos): `unir_duplicados`, `fusionar`, `canon`, `_solo_cambia_el_numero`, `_mismo_titulo`, `ampliaciones`, `motivo_no_nuevo` se usan en `clasificar`; **la unión corre en otra fase (antes de clasificar), no dentro de `recoger`**: `recoger` ya agrupa por `clave(artista, título)` y `consolidar` repara después lo que el agrupado dejó partido (258 candidatos tienen `unidos`). Mantener, con una nota: dos agrupadores con reglas distintas es la causa de las 258 uniones; no se unifican hasta tener la tabla `disco` (§6, paso 5).
+
+### 2. Qué entra, qué sale y cuánto se pierde (datos reales)
+
+1. **Candidatos: 18.637 → 13.013 discos → 11.622 con subgénero** (los 6.158 descartados salen de `descartados.json`). De los candidatos, **10.626 (57 %) tienen una sola fuente**, 3.090 dos, 2.522 tres, 1.192 cuatro; 11.617 (62 %) tienen MBID.
+2. **Origen de la fecha**: 11.519 de MusicBrainz, 4.791 de la fuente, 1.366 de reseña, 961 de Deezer (la última la pone otra fase). Un 7,5 % (1.407) tiene fecha no exacta.
+3. **Descartes (6.158)**: «otro género» 1.561, reedición o formato especial 877, recopilatorio de varios artistas 795, EP 336 + 253 «EP según MusicBrainz», tipo excluido 303 + 107 + 73 + 28, sin fecha conocida 135, idioma (fra 98, deu 80, spa 65, jpn 42, ita 28), single 58. **Ninguna de estas reglas se prueba contra una muestra de lo que descarta**: `revision_descartes.csv` existe pero no se comprueba cuántos descartes eran correctos.
+4. **Peso de cada fuente en la lectura (48.010 items, 12-dic)**: `yearendlists` 32.895 (**68 %**; son listas de fin de año de todos los años: solo los del año de la ventana crean discos; 565 discos y 554 descartes), `louder` 4.000 (400 páginas, **24 discos**, ninguno único), `wikipedia` 3.590, `loudwire` 2.096, `tlobf` 777; las 5 suman el 89 %. Las 49 fuentes de reseña, prensa y sellos más pequeñas suman en conjunto unos 1.900 items.
+5. **Peticiones**: 19.063 en total en esa carga; **11.983 son «páginas» de fuentes, de ellas 11.262 de Deezer**; el resto de fuentes web son **721 páginas**; MusicBrainz 2.903; Bandcamp 525; las demás fases de enriquecimiento (Deezer 5.801, Discogs 1.160, TheAudioDB 1.205…) cuentan aparte en `etiquetas_extra`. Es decir, **lo que hace lenta a `recoger` no son las ~70 webs, sino tres APIs**: Deezer (≥ 47 min solo de intervalo 0,25 s si fuera en serie; va en un hilo), MusicBrainz y Bandcamp (525 × 4 s = 35 min en paralelo).
+6. **Menciones (titulares sin artista/título): 5.008, emparejadas 1.245 (25 %), sin pareja 3.763 (75 %)**. Solo sirven para añadir una fuente o reseña a un disco que ya existe; `popmatters` (94 items, todo menciones) y `glide` (87 items; estado `vacia` en otra carga) **aportan 0 discos y 0 reseñas** en los 13.013.
+7. **MusicBrainz**: 2.904 consultas, 2.903 reales, 1 de caché (carga parcial del 12-dic). **El 31 % de lo buscado no se encuentra** (7.974 de 25.493 `rg:`), con espera ×2/×4 desde N9.81-H. **No consta ninguna carga con el índice del volcado** (`desde_volcado` no está en el `estado` publicado).
+8. **Campos del candidato que nadie fuera de `recoger` lee o que la web no usa**: ninguno de `descripciones`, `etiquetas_musicbrainz_bandcamp`, `enlace_artista_bandcamp`, `tipo_verificado`, `primera_mencion`, `detectado`, `requiere_subgenero`, `en_bandcamp`, `creditos`, `fecha_origen` aparece en `site/*.js`; sí lo leen 3–11 módulos de Python (clasificar, validar, artistas, informe). No hay campos huérfanos de verdad: lo huérfano es que **no hay contrato escrito** de qué campo escribe cada fase (ver §5).
+
+### 3. Qué aporta cada fuente: tabla de las 81 (lectura 12-dic; discos = de los 13.013 publicados; «solo» = el disco no tiene otra fuente)
+
+| Grupo | Fuentes | Items leídos | Discos | Solo ellas | Lectura |
+|---|---|---|---|---|---|
+| Radares (3) | `radar_deezer`, `radar_musicbrainz`, `radar_listenbrainz` | 1.172 | 8.050 / 6.453 / 374 | 2.108 / 940 / 71 | Dan **el 24 % de los discos únicos**; Deezer es el más caro. Ver 1.5 |
+| Reseña (31) | 24 activas con items; `americanahighways` 957 discos (408 solo), `americanauk` 927 (310), `angrymetalguy` 1.107 (90), `getreadytorock` 407 (108), `klof` 440 (127), `bluesblast` 284 (145), `regen` 263 (78) | ≈ 6.800 | ≈ 7.000 | ≈ 1.600 | Aportan **reseñas** (el `solo` es lo secundario). `louder` (400 págs.) 24 discos; `tlobf` 264 discos, 0 solo, 20 págs. |
+| Listado (14) | `wikipedia` 2.399 (169 solo), `loudwire` 1.602 (202), `pauseandplay` 846 (55), `scm_radar` 476 (144), `ucr_lanzamientos` 280 (145), `angelicwarlord` 23 (10), `heavyharmonies` 96 (85, **prohibida hoy**) | ≈ 7.500 | ≈ 5.800 | ≈ 850 | Fuentes de descubrimiento |
+| Lista anual (20) | `yearendlists` 572 (20), `rmr_*` (5), `scm_*` (3), … | 33.800 | ≈ 1.000 | ≈ 40 | 99 % del volumen se descarta en origen; su valor es `listas_anuales.json` (3,4 MB), no los discos |
+| Noticia (9) | `sideline` 380 (55), `whiskeyriff` 45, `psychedelicbaby` 49 (18), `quietus` 45, `scm_noticias` 26 | ≈ 70 | ≈ 550 | ≈ 95 | Pocos discos únicos; `whiskeyriff` **27 páginas con 0 items** (crawl-delay 10 s: ≥ 4,5 min) |
+| Sello (6) | `newwest` 9, `ohboy` 6, `frontiers` 4, `roar` 24, `silverlining` 5, `escape` 1 | 215 | ≈ 50 | 2 | **Casi no aportan** (2 discos únicos entre 6 fuentes) |
+| Sonda (1) | `bandcamp` | 0 | — | — | Solo comprueba que responde |
+
+**Fuentes que dan cero** (en los 13.013 y en los datos 12-dic): `popmatters` (rss, 94 items-mención, 0 emparejados), `glide` (0), `hh_mejores` (prohibida), `countryuniverse`, `bluegrasstoday`, `sleazeroxx`, `rockandbluesmuse`, `punkrocktheory`, `paste_mejores` (bloqueada por Cloudflare, ya inactiva), `dyingscene` (1 item). **Prohibidas hoy**: `heavyharmonies` y `hh_mejores` (el robots.txt se contradice, regla F1-04: no se lee; se respeta). `heavyharmonies` mantiene 96 discos de lecturas anteriores: **al estar prohibida, esa fuente ya no se renueva y sus discos se quedan con una sola fuente vieja**.
+**Solapes**: 57 % de los candidatos tienen una sola fuente y 43 % dos o más; entre los radares y las reseñas el solape es la norma (un disco de Deezer + MusicBrainz + una reseña). **Medir qué fuente es redundante exige** calcular por fuente «discos que se perderían si se quitara» = columna «solo» (arriba): ≥ 20 fuentes tienen 0 o 1 (`tlobf`, `louder`, `stereogum_aotw`, `popmatters`, `glide`, 6 sellos…).
+
+### 4. Brechas frente a los requisitos del bloque
+
+| Requisito | ¿Se cumple? | Por qué |
+|---|---|---|
+| Recoger todo lo publicado en inglés que encaje (P, criterios 1–10) | **Parcial** | Dependen de 3 radares con tope (`max_artistas` 6.000; `vecinos.max` 3.000) y de ~50 webs; no hay estimación de lo que se pierde (un lanzamiento sin reseña y de un artista sin etiquetas MB no entra) |
+| No repetir peticiones | Sí en webs (caché 20 h + ETag); **no en Deezer** (las 6.000 consultas de álbumes se repiten cada carga) ni en el 31 % de «no encontrado» de MB (sube a ×4 en 40 días pero sigue siendo 7.974 claves) |
+| Una parada no pierde trabajo (c) | **Parcial** | Las lecturas se guardan al acabar cada fuente (bien); las decisiones (agrupar, reglas, descartes) se rehacen enteras y se escriben **al final**; si la parada ocurre durante MB, no hay candidatos nuevos |
+| Cambiar una regla no obliga a descargar (e) | **No** | La huella de la lectura incluye la definición de la fuente y `VERSION_LECTURA`; cambiar un regex de `fuentes.yaml` invalida esa fuente y la relee de la red (la caché HTTP la salvaría solo si las páginas tienen < 20 h) |
+| Saber de dónde sale cada dato (d) | Parcial | `fuentes[]` por disco y `fecha_origen` sí; no hay origen para `sello`, `portada`, `pistas`, `tipo` (campo `sello_origen` existe en 5.268 de 18.637) |
+| Respetar cada servidor | **Sí** | `Navegador` (robots, ritmo, bloqueo sin saltar, cortacircuitos) con pruebas |
+| Ventana de fechas | Sí, pero **tres relojes** | `ventana.meses_atras: 5`, `anios_completos: [2025, 2026]` (hace que la ventana empiece el 1-ene-2025: ≈ 23 meses, no 5), `dias_relectura_incremental: 21`, `margen_dias`; no hay prueba que diga qué rango de fechas cubre cada modo |
+| Configurable sin tocar código | Casi | Quedan en el código: `NUMEROS` (cifras en inglés), el umbral 60 días de «mencionado antes de la ventana», `n % 50` y 120 s de guardado, 25 discos para guardar Bandcamp, 4 lecturas de historial |
+| Medición (observabilidad) | **No** | `metricas_carga.json` no existe; los contadores de `Navegador` no se guardan |
+
+### 5. Frente a un sistema profesional de ingesta: qué falta
+
+| Pieza | Hoy | Falta |
+|---|---|---|
+| Contrato de datos | `Item` y `ResultadoFuente` en memoria; el candidato son 30 claves escritas a mano en `_disco`; `data/contratos.yaml` solo dice «lee/escribe tabla» | Esquema versionado del `Item` leído y del candidato; prueba que falla si una fase añade una clave sin declararla |
+| Separación bruto / interpretado | Las páginas están en la caché (20 h), la interpretación no se guarda | `descargar` guarda páginas con la política de la fuente; `interpretar` es pura y se puede relanzar sobre lo guardado |
+| Idempotencia | `recoger` reescribe todo; correr dos veces da lo mismo salvo `detectado` (fecha de hoy) y lo que cambia la web | Prueba «dos ejecuciones sobre las mismas páginas dan los mismos candidatos» con `detectado` fijado |
+| Reanudación | Por fuente (lecturas), no por disco | Estado por fase en el almacén (hecho = filas escritas), decisiones guardadas por lotes |
+| Observabilidad | Una línea por fuente en el registro; `estado_fuentes.json` con `historial_items` | Tabla `fuente_estado` + `metricas_carga.json` con segundos, peticiones (red/caché/304) y bytes por servicio y por fuente |
+| Calidad de datos | `evaluar_caida` (cae a < 50 %) | Pruebas de dominio sobre la muestra: tasa de descartes razonable (hoy 6.158 de 24.795 = 25 %), % de items sin fecha por fuente, % sin MBID por fuente |
+| Control de esquema de la fuente | Huella de la definición | Huella del **HTML** (estructura) para avisar «cambió el formato» antes de que el número de items caiga |
+| Pruebas | `test_lectores.py`, `test_http.py`, `test_menciones_rapidas.py`, `test_consolidar.py`, `test_under_radar.py`… sobre fragmentos | Prueba de **equivalencia** del flujo entero sobre una muestra de páginas guardadas (salida byte a byte); sin ella no se puede partir `main()` con seguridad |
+| Configuración | `config.yaml` + `fuentes.yaml` (macros; 80 bloques `patrones`) | Validar `fuentes.yaml` con un esquema (campos desconocidos: hoy 50 claves distintas sin lista oficial) |
+
+### 6. Rediseño y orden de migración (pasos pequeños, cada uno con su prueba)
+
+Principio: **no se cambia lo que sale** hasta el paso 5; antes se añade medición y una prueba de equivalencia que lo garantice.
+
+1. **Medir y proteger** (tareas 1.1, 1.2): `metricas_carga.json` por servicio y fuente; prueba de equivalencia con 15 fuentes de muestra (páginas guardadas) y su salida congelada.
+2. **Partir `main()`** (1.3) en `leer_fuentes` → `agrupar` → `decidir_grupo` → `enriquecer` → `reglas_finales` → `menciones` → `escribir`, sin cambiar lógica; la prueba del paso 1 pasa idéntica.
+3. **Lecturas al almacén y huella partida** (1.4): tabla `cache` ns `lectura` con `huella_descarga` y `huella_interpretacion`; un cambio de regex relee 0 páginas de la red.
+4. **Acotar lo caro** (1.5, 1.6, 1.7): Deezer con presupuesto y escalonado; fuentes con aportación 0; inactivas fuera.
+5. **Candidatos en la tabla `candidato`** (1.8) leyendo por `id`; `consolidar` y `recoger` comparten un único agrupador; se borra `candidatos_io` cuando N9.102-3 lo permita.
+6. **Contrato** (1.9) en `data/contratos.yaml`: claves de `Item` y de candidato con versión.
+
+### 7. Tareas nuevas (ids N9.103-1.x)
+
+| Id | Qué | Cambios | Valida |
+|---|---|---|---|
+| N9.103-1.1 | Guardar `data/metricas_carga.json`: por servicio (`musicbrainz`, `deezer`, `bandcamp`, `wikipedia`, webs) y por fuente: peticiones red/caché/304/404/errores (de `Navegador.contadores`), segundos y bytes; por fase de `recoger`: segundos de lectura, agrupado, MB, Bandcamp, menciones | `recoger.py`, `http.py` (sumar bytes y segundos), `pipeline.py` | prueba con red simulada: el fichero tiene las 3 claves y suma las peticiones de `estado_fuentes.peticiones`; `validar` falla si falta tras una completa |
+| N9.103-1.2 | Prueba de equivalencia del flujo: 15 fuentes con páginas guardadas en `tests/datos/recoger/`, `detectado` fijado; salida congelada (candidatos y descartes) | `tests/test_recoger_equivalencia.py` | falla si cambia una sola clave de la salida; pasa antes y después de cada paso 2–5 |
+| N9.103-1.3 | Partir `main()` en 7 funciones puras sin cambiar lógica; borrar `_codigo_parcial` y ajustar `test_recoger_cierre.py` | `recoger.py`, test | 1.2 en verde; `main()` < 60 líneas |
+| N9.103-1.4 | Lecturas guardadas en la tabla `cache` (ns `lectura`) con huella de descarga y de interpretación separadas; versión del contrato de `Item` | `recoger.py`, `lectores.py`, `cache_almacen.py` | prueba: cambiar un regex relee 0 páginas de la red (contador de `Navegador` = 0) y da items distintos; cambiar `urls` sí relee |
+| N9.103-1.5 | Deezer acotado: presupuesto por carga (`radar.deezer.max_peticiones`, hoy sin tope en peticiones), «sin lanzamientos recientes» recordado por artista (ns `consulta`, escalonado 7–28 días) y comprobar con una muestra que se retiene ≥ 95 % de los 1.902 discos de solo-Deezer | `radar.py`, `config.yaml` | peticiones Deezer ≤ 4.000 por completa (hoy 11.262–12.968) y ≥ 95 % de discos retenidos sobre una carga de comparación |
+| N9.103-1.6 | Aportación por fuente en `estado_fuentes`/`validar`: por fuente, items, discos que aporta, **discos únicos**, reseñas y menciones emparejadas; aviso `fuente_sin_aportacion` tras 3 cargas con 0 y propuesta (no automática) de `activa: false` | `recoger.py`, `validar.py`, `docs/validacion.md` | comprobación nueva en verde; hoy marcaría `popmatters`, `glide`, `dyingscene` y 6 de los 8 sellos |
+| N9.103-1.7 | Limpiar `fuentes.yaml`: mover las 9 inactivas a `fuentes_candidatas.yaml`; decidir `heavyharmonies`/`hh_mejores` (prohibidas: o inactivas o con robots.txt revisado); `louder` limitada por fecha (400 págs. → las de la ventana; ahora 24 discos por 400 págs.); `whiskeyriff` (27 págs., 0 items) revisada o apagada | `data/fuentes.yaml`, `fuentes_candidatas.yaml` | `tests/test_fuentes_configuracion_f.py` + nueva: ninguna fuente activa con 0 items en las 3 últimas cargas |
+| N9.103-1.8 | Candidatos por `id` desde la tabla `candidato`; `_cargar_previos` deja de leer 18.637 candidatos + 13.013 discos; un solo agrupador para `recoger` y `consolidar` | `recoger.py`, `consolidar.py`, `almacen.py` | 1.2 en verde y `unidos` baja de 258 hacia 0 sin perder discos (comparación) |
+| N9.103-1.9 | Contrato escrito: claves de `Item` y de candidato con versión y fase que las escribe; prueba que falla si falta o sobra una | `data/contratos.yaml`, `tests/test_contratos.py` | la prueba falla al añadir una clave sin declarar |
+| N9.103-1.10 | Reglas de ventana y de descarte parametrizadas y probadas: `NUMEROS`, 60 días, 50/120 s, 25 discos pasan a `config.yaml`; prueba por modo (completa/incremental/fechas) del rango leído; muestra de 100 descartes de `revision_descartes.csv` con veredicto y tasa de acierto en `validar` | `recoger.py`, `config.yaml`, `validar.py` | acierto de descartes ≥ 90 % en la muestra; ningún número mágico en `recoger.py` (prueba por regex) |
+| N9.103-1.11 | Comprobar el índice del volcado: ¿existe en la caché de Actions?, ¿cuántos discos resolvió (`desde_volcado`)?; si no se usa, ponerlo en el informe de la próxima carga y decidir | `volcados.yml`, `estado_fuentes` | la carga siguiente publica `desde_volcado` > 0 o la tarea queda `rechazada` con motivo |
+| N9.103-1.12 | Radares: `artistas_de_interes` una sola vez por ejecución (hoy 3 veces, con 42 MB de `discos.json` cada una) y un solo `cargar_config()` | `radar.py`, `lectores.py` | prueba con contador de lecturas del fichero: 1 |
+
+### 8. Honestidad sobre lo no medido
+
+- **Tiempo por fuente y por servicio: sin datos** (`metricas_carga.json` no existe). Las cifras de minutos de este bloque salen de N9.81-H (cargas #96/#100/#101) y de multiplicar páginas por el intervalo de `config.yaml`; la 1.1 las sustituye por medidas.
+- El `estado_fuentes.json` publicado es de una lectura parcial (12-dic, 76 fuentes, 48.010 items); la columna «discos» de §3 usa los 13.013 publicados (acumulado de varias cargas), así que **no son el mismo periodo** y el cociente items/discos no es un rendimiento.
+- No se lanzó ninguna carga ni la suite completa; solo lectura de código y de datos.
