@@ -3289,6 +3289,37 @@ pierden las cachés; mitigación en P3+: copia mensual en la rama huérfana.
 - Pendiente (P3+): conectar las fases, mover las cachés a `cache`, workflow de descarga/subida de la Release, sustituir
   `candidatos_io` y partir el JSON por fila en columnas donde convenga (estado, fecha, familia).
 
+### P3. Cachés de HTTP y MusicBrainz en el almacén (13-dic-2026)
+
+**Qué cambia.** `Navegador.get` (`scraper/http.py`) guarda cada página como una fila de la tabla `cache` (espacio `http`, clave = sha1 de la
+URL, valor = el mismo registro `{url, estado, fecha, texto, etag, last_modified}`); `MusicBrainz` (`scraper/musicbrainz.py`) guarda su caché en
+el espacio `musicbrainz`. Las firmas públicas no cambian (`get(url, usar_cache, acepta, cache_horas)`, `MusicBrainz(nav, ruta_cache, …)`,
+`.buscar/.artista/.guardar`, `.cache` sigue siendo un `dict`). Lo nuevo es público y pequeño: `Navegador.registro_guardado(url)` (lo usan
+`artistas.py` y `enriquecer.py` en vez de abrir el fichero) y `cache_almacen.musicbrainz(config)` (lo usan `radar.py` y `enriquecer.py`).
+
+| Pieza | Dónde | Notas |
+|---|---|---|
+| Interruptor | `almacen: {activo: true, caches: [http, musicbrainz]}` | `activo: false` = ficheros como antes (las pruebas lo comprueban). Solo estas dos cachés |
+| Páginas | `rutas.almacen_http` (`data/cache/http/almacen.db`) | Aparte porque son GB y no van a git (la carpeta ya está en `fuera_de_git` y en la caché de Actions) |
+| MusicBrainz | `rutas.almacen` (`data/novedades.db`) | Entra en git (rama `datos`) por el punto de control; `.gitignore` de código lo excluye |
+| Caducidad | `caducidad:` en `config.yaml` (una regla por servicio) | `http.horas`, `http.horas_404`, `musicbrainz.no_encontrado_dias/dispersion_dias/factor_max`. `peticiones.cache_horas`/`cache_404_horas` se quitaron; `recogida.*_reintento_musicbrainz` son alias YAML de la misma regla (los lee `recoger.py`, que no se tocó) |
+| «No encontrado» frente al volcado | clave `volcado` en la entrada | Si se buscó con el índice del volcado cargado (`Indice.version` = tamaño-fecha del fichero), no caduca por días: vale hasta que cambie el volcado. Sin índice cargado, la regla de días de siempre |
+| Migración | automática, una vez | MusicBrainz: al abrir, si no consta `migrado_musicbrainz` se importa el JSON (`INSERT OR IGNORE`, nunca pisa) y luego no se lee. Páginas: se importa cada fichero al pedirlo por primera vez (con su `mtime` como fecha si no traía); `python -m scraper.cache_almacen importar-http` las pasa todas. Los ficheros viejos no se borran |
+| Corte a mitad | transacciones de SQLite (WAL) | `guardar()` escribe solo lo que cambió en una transacción; un `os._exit` en plena escritura deja lo anterior intacto (prueba con un proceso hijo) |
+| Punto de control | `punto_control.py` y `pipeline.punto_de_control` | Al recibir TERM, tras los vaciadores, `checkpoint_todos()`; antes de cada commit del orquestador, `preparar_copia()` (checkpoint TRUNCATE desde otra conexión). Los `.db-wal`/`.db-shm` nunca van a git. El almacén de MusicBrainz abre con `wal_autocheckpoint=0` y solo `guardar()` pasa el WAL al principal |
+
+**Medido con la caché real (local, 33.789 entradas de MusicBrainz y 5.000 páginas):** importar el JSON y cargar 1,4 s; `guardar()` sin cambios
+0,3 s y con un cambio 0,2 s (antes: reescribir 22–26 MB cada 2 min); reabrir 0,5 s. Tamaño: **42 MB en SQLite frente a 22 MB de JSON**
+(más grande, no más pequeño; solo gana al comprimir y al no reescribirse entero). 5.000 páginas: 1,8 s y 129 MB frente a 121 MB en ficheros;
+extrapolado a las 127.357 páginas (3,5 GB) serían ≈ 50 s de importación completa, sin medir entera.
+
+**Límites honestos.** (1) La caducidad se evalúa al leer con `fecha` (necesario para las revalidaciones 304 con ETag), así que la columna
+`caduca` de la tabla va vacía en estas dos cachés. (2) Quedan fuera de la regla única los relojes de Deezer (7 días), discografía de artistas
+(60) y biografías (180): otras cachés, otra tarea. (3) Una copia a git mientras la fase escribe tiene una ventana mínima de carrera
+(el checkpoint del dueño en `guardar()`); el `.db` por sí solo siempre es consistente, pero puede no incluir lo último. (4) El JSON
+antiguo `musicbrainz.json` sigue en la rama `datos` (ya no se reescribe) hasta que se limpie. (5) No se corrió ninguna carga real ni la
+suite completa: solo las pruebas de los módulos tocados.
+
 ## N9.81-H2. Prueba de humo (modo `humo`) y volcado de MusicBrainz (13-dic-2026)
 
 **Para qué.** Validar en pocos minutos que la arquitectura nueva funciona de punta a punta (todas las fases, la persistencia, la capa HTTP, los límites por web) antes de lanzar la carga completa, que tarda horas. Es una carga normal con el volumen recortado, no un simulacro: sale a las webs reales, con su ritmo y sus `robots.txt`.

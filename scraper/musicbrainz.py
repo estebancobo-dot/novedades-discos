@@ -1,7 +1,10 @@
 """Enriquecimiento con MusicBrainz (API pública, 1 petición/s) y Cover Art Archive.
 
-Se guarda un resumen de cada consulta en data/cache/musicbrainz.json para no
-repetirla en ejecuciones futuras (la Action semanal reutiliza esa caché)."""
+Se guarda un resumen de cada consulta para no repetirla en ejecuciones futuras (la Action semanal reutiliza esa caché).
+N9.102-P3: la caché vive en la tabla `cache` del almacén SQLite (espacio `musicbrainz`; `guardar()` escribe solo lo que cambió, ya no
+reescribe 26 MB). Con `almacen.activo: false` (o un `nav` sin almacén) sigue en data/cache/musicbrainz.json como antes. La primera vez,
+el JSON antiguo se importa y deja de leerse. «No encontrado» no caduca por días si se buscó con el índice del volcado cargado:
+vale hasta que cambie el volcado (`volcado` en la entrada)."""
 from __future__ import annotations
 
 import datetime as dt
@@ -13,6 +16,8 @@ import time
 import urllib.parse
 from collections import Counter
 
+from . import almacen as _almacen
+from . import cache_almacen as _ca
 from .http import Bloqueado, Navegador, guardar_json
 from .util import dias_escalonados, normalizar, similitud
 
@@ -27,6 +32,10 @@ def _mismo_apellido_e_inicial(a: str, b: str) -> bool:
     """"Mike Hurley" y "Michael Hurley", "Bob Dylan" y "Robert Dylan" no (distinta inicial)."""
     x, y = normalizar(a).split(), normalizar(b).split()
     return len(x) >= 2 and len(y) >= 2 and x[-1] == y[-1] and x[0][0] == y[0][0]
+
+
+def _serializar(v) -> str:
+    return json.dumps(v, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 
 
 class MusicBrainz:
@@ -50,12 +59,23 @@ class MusicBrainz:
         self.desde_cache = 0        # las que se contestaron con la caché HTTP
         self._candado = threading.Lock()
         self.bloqueado = None
+        # P3: versión del volcado cuyo índice está cargado (None = sin volcado: «no encontrado» caduca por días, como siempre)
+        self.volcado_id = getattr(local, "version", None) if local else None
+        self._alm_ruta = getattr(nav, "almacen_ruta_mb", None)
+        self._almacen = None
+        self._huellas: dict[str, int] = {}
         self.creditos_pendientes = 0      # N9.100: discos ya completados a los que aún se piden los créditos (lo fija enriquecer)
-        if os.path.exists(ruta_cache):
+        if self._alm_ruta:
+            self._almacen = _ca.abrir_mb(self._alm_ruta, ruta_cache)
+            self.cache = self._almacen.cache_todo(_ca.NS_MB)
+            self._huellas = {k: hash(_serializar(v)) for k, v in self.cache.items()}
+        elif os.path.exists(ruta_cache):
             with open(ruta_cache, encoding="utf-8") as f:
                 self.cache = json.load(f)
 
     def guardar(self):
+        if self._almacen is not None:
+            return self._guardar_almacen()
         os.makedirs(os.path.dirname(self.ruta), exist_ok=True)
         for _ in range(5):      # otro hilo puede estar completando una entrada justo ahora
             try:
@@ -63,6 +83,27 @@ class MusicBrainz:
                 return
             except RuntimeError:
                 continue
+
+    def _guardar_almacen(self) -> int:
+        """Escribe en una transacción SOLO las entradas nuevas o cambiadas (completar() modifica entradas ya guardadas) y pasa el WAL al
+        fichero principal. Un corte a mitad deja la caché como estaba en el último guardado. Devuelve cuántas escribió."""
+        for _ in range(5):      # otro hilo puede estar completando una entrada justo ahora
+            try:
+                cambios, huellas = {}, {}
+                for k, v in list(self.cache.items()):
+                    h = hash(_serializar(v))
+                    if self._huellas.get(k) != h:
+                        cambios[k], huellas[k] = v, h
+                break
+            except RuntimeError:
+                continue
+        else:
+            return 0
+        if cambios:
+            self._almacen.cache_poner_muchos(_ca.NS_MB, cambios)
+            self._huellas.update(huellas)
+        self._almacen.checkpoint("PASSIVE")
+        return len(cambios)
 
     def _json(self, ruta: str) -> dict | None:
         if self.bloqueado:
@@ -98,9 +139,7 @@ class MusicBrainz:
         k = f"rg:{normalizar(artista)}|{normalizar(titulo)}"
         res = self.cache.get(k)
         if res is not None and "no_encontrado" in res:
-            dias = (dt.date.today() - dt.date.fromisoformat(res["no_encontrado"])).days
-            factor = min(2 ** (int(res.get("intentos") or 1) - 1), self.factor_reintento_max)
-            if dias >= dias_escalonados(self.dias_reintento, self.dispersion_dias, k) * factor:
+            if not self._no_encontrado_vigente(res, k):
                 previos = int(res.get("intentos") or 1)
                 res = None
             else:
@@ -111,7 +150,8 @@ class MusicBrainz:
             res = self._buscar(artista, titulo)
             if res is None:          # error de red o bloqueo: no se guarda
                 return None
-            self.cache[k] = res or {"no_encontrado": dt.date.today().isoformat(), "intentos": previos + 1}
+            self.cache[k] = res or {"no_encontrado": dt.date.today().isoformat(), "intentos": previos + 1,
+                                    **({"volcado": self.volcado_id} if self.volcado_id else {})}
         if "no_encontrado" in res:
             res = {}
         if not res and intercambiable:
@@ -119,6 +159,16 @@ class MusicBrainz:
         if res and completar:
             self.completar(res)
         return res or None
+
+    def _no_encontrado_vigente(self, res: dict, k: str) -> bool:
+        """¿Sigue valiendo un «no encontrado»? Si se buscó con el índice de un volcado, vale hasta que cambie el volcado (no caduca por
+        días); si no, la regla de siempre: días + dispersión fija por clave, × el nº de intentos hasta `factor_reintento_max`."""
+        v = res.get("volcado")
+        if v is not None:
+            return self.volcado_id is None or v == self.volcado_id
+        dias = (dt.date.today() - dt.date.fromisoformat(res["no_encontrado"])).days
+        factor = min(2 ** (int(res.get("intentos") or 1) - 1), self.factor_reintento_max)
+        return dias < dias_escalonados(self.dias_reintento, self.dispersion_dias, k) * factor
 
     def completar(self, res: dict) -> dict:
         """Añade sellos, pistas, idioma, enlaces, créditos y portada (una consulta más). Un disco ya completado sin

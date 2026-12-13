@@ -20,6 +20,7 @@ import os
 import urllib.parse
 
 from .clasificar import Taxonomia
+from . import cache_almacen
 from .config import cargar_yaml, ruta
 from .lectores import Item, ResultadoFuente
 from .util import normalizar
@@ -69,8 +70,7 @@ def artistas_de_interes(config: dict) -> tuple[set[str], set[str]]:
     """(ids de MusicBrainz, nombres normalizados) de los artistas de nuestras familias."""
     tax = Taxonomia(cargar_yaml(config["rutas"]["taxonomia"]))
     ids, nombres = set(), set()
-    p = ruta(config["rutas"]["cache_musicbrainz"])
-    cache = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    cache = cache_almacen.musicbrainz(config)      # N9.102-P3: del almacén (o del JSON si está apagado)
     for k, v in cache.items():
         if not k.startswith("art:"):
             continue
@@ -145,8 +145,7 @@ def leer_radar_deezer(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente
     guardan en `cache_radar_deezer` para no repetir la búsqueda cada semana."""
     res = ResultadoFuente(cfg["id"])
     _ids, nombres_norm = artistas_de_interes(config)
-    p = ruta(config["rutas"]["cache_musicbrainz"])
-    cache = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    cache = cache_almacen.musicbrainz(config)
     nombres = sorted({v.get("nombre") for k, v in cache.items() if k.startswith("art:") and v.get("nombre")
                       and normalizar(v.get("nombre")) in nombres_norm})
     lo = desde or hoy - dt.timedelta(days=45)

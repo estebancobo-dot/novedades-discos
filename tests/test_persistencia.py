@@ -352,7 +352,7 @@ def test_la_cache_http_caduca_por_su_fecha_interna_no_por_el_mtime(nav):
     nav.sesion = _Sesion(["nuevo"])
     r = nav.get(url)
     assert r.texto == "nuevo" and not r.desde_cache and nav.sesion.llamadas == 1
-    assert json.load(open(p))["fecha"] > (dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=1)).isoformat(), "la copia nueva lleva fecha"
+    assert nav.registro_guardado(url)["fecha"] > (dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=1)).isoformat(), "la copia nueva lleva fecha"
 
 
 def test_una_pagina_reciente_se_sirve_aunque_el_fichero_parezca_antiguo(nav):

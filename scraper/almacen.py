@@ -20,6 +20,7 @@ import json
 import os
 import sqlite3
 import tempfile
+import threading
 import time
 from typing import Callable, Iterable
 
@@ -76,7 +77,9 @@ class Almacen:
             if not crear and not os.path.exists(path):
                 raise FileNotFoundError(path)
             os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
-        self.c = sqlite3.connect(path, isolation_level=None, timeout=30)   # transacciones a mano (BEGIN/COMMIT)
+        # P3: varios hilos comparten la conexión (Navegador con 8 hilos); `cerrojo` serializa cada transacción y cada lectura
+        self.cerrojo = threading.RLock()
+        self.c = sqlite3.connect(path, isolation_level=None, timeout=30, check_same_thread=False)   # transacciones a mano (BEGIN/COMMIT)
         self.c.execute("PRAGMA journal_mode=WAL")
         self.c.execute("PRAGMA synchronous=NORMAL")
         self.migrar()
@@ -88,10 +91,22 @@ class Almacen:
         self.cerrar()
 
     def cerrar(self) -> None:
-        try:
-            self.c.close()
-        except sqlite3.Error:
-            pass
+        with self.cerrojo:
+            try:
+                self.c.execute("PRAGMA wal_checkpoint(TRUNCATE)")      # el fichero principal queda completo (se puede copiar solo)
+            except sqlite3.Error:
+                pass
+            try:
+                self.c.close()
+            except sqlite3.Error:
+                pass
+
+    def checkpoint(self, modo: str = "TRUNCATE") -> None:
+        """Pasa el WAL al fichero principal: después de esto el `.db` por sí solo tiene todo lo confirmado (para copiarlo o subirlo)."""
+        if modo not in ("PASSIVE", "FULL", "RESTART", "TRUNCATE"):
+            raise ValueError(modo)
+        with self.cerrojo:
+            self.c.execute(f"PRAGMA wal_checkpoint({modo})")
 
     # ---- esquema
     @property
@@ -114,7 +129,7 @@ class Almacen:
         return self.version
 
     def _tx(self):
-        return _Tx(self.c)
+        return _Tx(self.c, self.cerrojo)
 
     # ---- tablas de registros
     def _tabla(self, t: str) -> str:
@@ -175,7 +190,9 @@ class Almacen:
     def cache_poner(self, ns: str, clave: str, valor, ttl: float | None = None) -> None:
         self.cache_poner_muchos(ns, [(clave, valor)], ttl)
 
-    def cache_poner_muchos(self, ns: str, pares: Iterable, ttl: float | None = None) -> int:
+    def cache_poner_muchos(self, ns: str, pares: Iterable, ttl: float | None = None, ignorar_existentes: bool = False) -> int:
+        """Pone varias entradas en una transacción. `ignorar_existentes`: no pisa las que ya están (importar una caché antigua)."""
+        orden = "INSERT OR IGNORE" if ignorar_existentes else "INSERT OR REPLACE"
         ahora = time.time()
         caduca = ahora + ttl if ttl is not None else None
         n = 0
@@ -185,26 +202,33 @@ class Almacen:
                 buf.append((ns, k, _dumps(v), ahora, caduca))
                 n += 1
                 if len(buf) >= LOTE:
-                    self.c.executemany("INSERT OR REPLACE INTO cache VALUES (?,?,?,?,?)", buf)
+                    self.c.executemany(f"{orden} INTO cache VALUES (?,?,?,?,?)", buf)
                     buf = []
             if buf:
-                self.c.executemany("INSERT OR REPLACE INTO cache VALUES (?,?,?,?,?)", buf)
+                self.c.executemany(f"{orden} INTO cache VALUES (?,?,?,?,?)", buf)
         return n
 
     def cache_leer(self, ns: str, clave: str, defecto=None, ahora: float | None = None):
-        r = self.c.execute("SELECT valor, caduca FROM cache WHERE ns=? AND clave=?", (ns, clave)).fetchone()
+        with self.cerrojo:
+            r = self.c.execute("SELECT valor, caduca FROM cache WHERE ns=? AND clave=?", (ns, clave)).fetchone()
         if r is None or (r[1] is not None and r[1] <= (time.time() if ahora is None else ahora)):
             return defecto
         return json.loads(r[0])
 
     def cache_todo(self, ns: str, ahora: float | None = None) -> dict:
         t = time.time() if ahora is None else ahora
-        return {k: json.loads(v) for k, v in self.c.execute(
-            "SELECT clave, valor FROM cache WHERE ns=? AND (caduca IS NULL OR caduca>?)", (ns, t))}
+        with self.cerrojo:
+            filas = self.c.execute("SELECT clave, valor FROM cache WHERE ns=? AND (caduca IS NULL OR caduca>?)", (ns, t)).fetchall()
+        return {k: json.loads(v) for k, v in filas}
+
+    def cache_borrar(self, ns: str, clave: str) -> None:
+        with self._tx():
+            self.c.execute("DELETE FROM cache WHERE ns=? AND clave=?", (ns, clave))
 
     def cache_contar(self, ns: str, ahora: float | None = None) -> int:
         t = time.time() if ahora is None else ahora
-        return self.c.execute("SELECT COUNT(*) FROM cache WHERE ns=? AND (caduca IS NULL OR caduca>?)", (ns, t)).fetchone()[0]
+        with self.cerrojo:
+            return self.c.execute("SELECT COUNT(*) FROM cache WHERE ns=? AND (caduca IS NULL OR caduca>?)", (ns, t)).fetchone()[0]
 
     def cache_purgar(self, ahora: float | None = None) -> int:
         with self._tx():
@@ -213,7 +237,8 @@ class Almacen:
 
     def meta(self, clave: str, valor: str | None = None):
         if valor is None:
-            r = self.c.execute("SELECT valor FROM meta WHERE clave=?", (clave,)).fetchone()
+            with self.cerrojo:
+                r = self.c.execute("SELECT valor FROM meta WHERE clave=?", (clave,)).fetchone()
             return r[0] if r else None
         with self._tx():
             self.c.execute("INSERT OR REPLACE INTO meta VALUES (?,?)", (clave, valor))
@@ -257,14 +282,22 @@ def verificar(fase: str, path: str | None = None) -> None:
 
 
 class _Tx:
-    def __init__(self, c):
-        self.c = c
+    def __init__(self, c, cerrojo=None):
+        self.c, self.cerrojo = c, cerrojo or threading.RLock()
 
     def __enter__(self):
-        self.c.execute("BEGIN IMMEDIATE")
+        self.cerrojo.acquire()
+        try:
+            self.c.execute("BEGIN IMMEDIATE")
+        except BaseException:
+            self.cerrojo.release()
+            raise
 
     def __exit__(self, tipo, *a):
-        self.c.execute("ROLLBACK" if tipo else "COMMIT")
+        try:
+            self.c.execute("ROLLBACK" if tipo else "COMMIT")
+        finally:
+            self.cerrojo.release()
         return False
 
 
@@ -283,3 +316,75 @@ def _escribir_atomico(path: str, texto: str) -> str:
             os.unlink(tmp)
         raise
     return path
+
+
+# ---------------------------------------------------------------- N9.102-P3: almacén compartido por proceso y caducidad por servicio
+_ABIERTOS: dict[str, Almacen] = {}
+_CANDADO_ABIERTOS = threading.Lock()
+
+
+def compartido(path: str, crear: bool = True, autocheckpoint: bool = True) -> "Almacen | None":
+    """Una sola conexión por fichero y proceso (los hilos la comparten, con cerrojo). Con `crear=False` y sin fichero: None.
+    `autocheckpoint=False`: el fichero principal solo cambia cuando el dueño llama a `checkpoint()` (así se puede copiar sin sorpresas)."""
+    path = os.path.abspath(path)
+    with _CANDADO_ABIERTOS:
+        a = _ABIERTOS.get(path)
+        if a is None:
+            if not crear and not os.path.exists(path):
+                return None
+            a = Almacen(path)
+            if not autocheckpoint:
+                a.c.execute("PRAGMA wal_autocheckpoint=0")
+            _ABIERTOS[path] = a
+        return a
+
+
+def checkpoint_todos() -> int:
+    """Checkpoint de todos los almacenes abiertos en este proceso (parada ordenada de una fase). Devuelve cuántos."""
+    n = 0
+    for a in list(_ABIERTOS.values()):
+        try:
+            a.checkpoint()
+            n += 1
+        except sqlite3.Error:
+            pass
+    return n
+
+
+def cerrar_todos() -> None:
+    with _CANDADO_ABIERTOS:
+        abiertos = list(_ABIERTOS.values())
+        _ABIERTOS.clear()
+    for a in abiertos:
+        a.cerrar()
+
+
+def checkpoint_fichero(path: str) -> bool:
+    """Desde OTRO proceso (el orquestador antes de subir el fichero a git): pasa el WAL al principal. False si no hay fichero o está ocupado."""
+    if not os.path.exists(path):
+        return False
+    try:
+        c = sqlite3.connect(path, isolation_level=None, timeout=30)
+        try:
+            c.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+        finally:
+            c.close()
+        return True
+    except sqlite3.Error:
+        return False
+
+
+def activo(config: dict | None, cache: str) -> bool:
+    """`almacen.activo` (interruptor) y `almacen.caches` (por defecto solo las dos cachés de P3: http y musicbrainz)."""
+    a = (config or {}).get("almacen") or {}
+    return bool(a.get("activo", True)) and cache in (a.get("caches") or ["http", "musicbrainz"])
+
+
+def regla(config: dict | None, servicio: str) -> dict:
+    """La regla de caducidad de un servicio (`caducidad:` en data/config.yaml). Una sola por servicio."""
+    return dict(((config or {}).get("caducidad") or {}).get(servicio) or {})
+
+
+def registrar_atexit() -> None:
+    import atexit
+    atexit.register(cerrar_todos)
