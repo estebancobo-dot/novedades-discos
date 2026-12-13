@@ -277,6 +277,9 @@ rutas:
   parecidos_artistas: data/parecidos_artistas.json   # artistas parecidos (ListenBrainz)
   fama_artistas: data/fama_artistas.json     # oyentes (ListenBrainz) y seguidores (Deezer) de cada artista
   cache_radar_deezer: data/cache/radar_deezer.json  # número de Deezer de cada artista y sus relacionados (radar)
+  indice_volcado_mb: data/cache/volcado_mb.jsonl.gz  # A6: índice local de release-groups (volcados.yml); viaja en la caché de Actions, no en git
+  estado_pipeline_humo: data/estado_pipeline_humo.json   # modo humo (N9.81-H): su estado no pisa el de la carga real
+  resumen_humo: data/resumen_humo.json                    # modo humo: resultado por fase (tiempo, peticiones, % caché, errores)
 
 # Datos de artista (scraper/artistas.py, W7): origen y discografía de MusicBrainz (≤ 1 petición/s) y popularidad
 # de cada disco en ListenBrainz (en lotes, sin clave).
@@ -306,7 +309,7 @@ mapear: {reintento_ninguno_wikidata_dias: 180, reintento_ninguno_maximo: 200}
 persistencia:
   # Claves de `rutas` que NO se guardan en git (son cachés y viajan en la caché de Actions como un solo fichero comprimido).
   # git_guardar las excluye al añadir y, si ya estaban versionadas, las saca con `git rm --cached` en el siguiente guardado.
-  fuera_de_git: [cache_http, cache_lecturas]
+  fuera_de_git: [cache_http, cache_lecturas, indice_volcado_mb]
   git_rutas: [data, docs, site/data, site/rss, site/cal, site/img, site/index.html]   # index.html: la previa de la portada depende de los datos
   git_reintentos: 4              # subidas a `datos`; esperas 2, 4, 8, 16 s…
   caducidad_ejecucion_dias: 3    # una ejecución a medias más antigua no se reanuda
@@ -430,3 +433,42 @@ portadas:                  # copia de las portadas lentas de Cover Art Archive a
 universo:
   desde: 2025-01-01
   salida: data/universo_mb.json
+
+# N9.81-A6 (scraper/volcado_mb.py, .github/workflows/volcados.yml): índice local de los release-group del volcado de MusicBrainz
+volcados:
+  fichero: release-group.tar.xz   # ~1 GB; se lee en streaming (Navegador.flujo), nunca se guarda entero
+  desde_anio: 2023                # solo álbumes/EP con primera fecha de este año en adelante, o sin fecha (anunciados)
+  tipos: [Album, EP]
+  minimo_guardados: 100000        # menos filas que esto = descarga mala: no se sustituye el índice anterior
+
+# N9.81-H: modo humo (`python -m scraper.pipeline --humo`, workflow semanal.yml modo=humo). Recorre TODAS las fases con muy poco
+# volumen para validar la arquitectura en minutos. Sus datos van solo a la rama `rama` y no se publica nada. `config` y `fuentes_ajustes`
+# se mezclan sobre data/config.yaml y data/fuentes.yaml SOLO durante la ejecución (se restauran al acabar).
+humo:
+  rama: datos-humo
+  ventana_dias: 14                 # recoger lee solo los últimos N días (más un mes por delante)
+  max_minutos: 25                  # si la ejecución entera pasa de aquí, falla
+  max_segundos_fase: {recoger: 600, enriquecer: 420, artistas: 300, portadas: 180, referencias: 180, default: 240}   # una fase que pasa de aquí se para (TERM) y cuenta como fallo
+  fuentes: [melodicrock, holler, klof, wikipedia, radar_deezer, radar_listenbrainz, radar_musicbrainz, bandcamp]   # una de cada lector: rss, texto (2: revista y lista), wp_rest, radar_*, sonda
+  minimo_fuentes_ok: 5             # de las anteriores, al menos estas deben quedar «ok» (una web caída un día no debe tumbar la prueba de arquitectura)
+  minimos: {candidatos: 5, discos: 1}   # lo que deben haber producido recoger y clasificar
+  limpiar: [candidatos, discos, descartados, estado_fuentes, estado_pipeline, estado_pipeline_manual]   # claves de `rutas`: salidas anteriores que se quitan para empezar de cero
+  git_rutas: [data, docs, site/data]    # lo que se guarda en la rama (las cachés de páginas y lecturas nunca)
+  config:
+    ventana: {meses_atras: 1, meses_adelante: 1, anios_completos: []}
+    recogida: {max_discos_musicbrainz: 150, max_llamadas_musicbrainz: 600}
+    enriquecimiento:
+      bandcamp: {max_paginas_por_ejecucion: 5}
+      etiquetas_extra:
+        tidal: {max_por_carga: 40}
+        theaudiodb: {max_por_carga: 40}
+    artistas: {max_consultas: 40, wd_max_por_ejecucion: 20, parecidos: {maximo: 40}, fama: {max_consultas_deezer: 40}}
+    mapear: {reintento_ninguno_maximo: 20}
+    portadas: {max_por_ejecucion: 30}
+    criticas_wikipedia: {max_articulos: 40}
+    busqueda_inversa: {max_discos: 30, max_consultas: 60}
+  fuentes_ajustes:
+    klof: {wp_rest: {max_paginas: 1}}
+    radar_deezer: {max_artistas: 40, vecinos: {activo: false}}
+    radar_musicbrainz: {dias_adelante: 14}
+    radar_listenbrainz: {dias_atras: 14, dias_adelante: 14}

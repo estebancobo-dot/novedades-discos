@@ -10,6 +10,8 @@ de red), al relanzar este mismo comando se sigue por la primera fase que no term
   --git          tras cada fase, guarda los cambios en git y los sube (para la Action)
   --solo-reanudar  si no hay una ejecución a medias, no hace nada (para un aviso diario)
   --desde=FASE   empieza una ejecución nueva por esa fase (las anteriores se dan por hechas)
+  --humo         prueba de humo (N9.81-H): todas las fases con ventanas y límites pequeños; su estado, aparte (scraper/humo.py).
+                 Con --subir-humo guarda los datos en la rama `datos-humo` (nunca en `datos` ni `main`) y no publica nada.
 
 El estado está en data/estado_pipeline.json. Las ejecuciones manuales (--fases, --desde, --solo, --fechas) escriben el suyo en
 data/estado_pipeline_manual.json: nunca pisan una ejecución completa a medias (N9.84/A4).
@@ -53,7 +55,7 @@ FASES = [
 CADUCIDAD_DIAS = 3          # una ejecución a medias más antigua no se reanuda: se empieza otra
 GIT_RUTAS = ["data", "docs", "site/data", "site/rss", "site/cal", "site/img", "site/index.html"]   # index.html: la previa de la portada depende de los datos
 CODIGO_PARCIAL = 75
-FUERA_DE_GIT = {"cache_http": "data/cache/http", "cache_lecturas": "data/cache/lecturas"}
+FUERA_DE_GIT = {"cache_http": "data/cache/http", "cache_lecturas": "data/cache/lecturas", "indice_volcado_mb": "data/cache/volcado_mb.jsonl.gz"}
 
 _CANDADO_GIT = threading.Lock()      # el hilo de subida periódica y el hilo principal no usan git a la vez
 _PARANDO = threading.Event()         # ha llegado SIGTERM (la parada por tiempo)
@@ -298,6 +300,9 @@ def main(args: list[str] | None = None) -> int:
 def _main(args: list[str]) -> int:
     global _t_term
     _t_term = None
+    if "--humo" in args:                                    # N9.81-H: prueba rápida de punta a punta (scraper/humo.py)
+        from .humo import ejecutar
+        return ejecutar(args)
     modo = "incremental" if "--incremental" in args else "completa"
     config = cargar_config()
     rutas = config["rutas"]

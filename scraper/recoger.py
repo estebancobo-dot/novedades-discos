@@ -149,6 +149,21 @@ def artista_desde_etiquetas(artista: str, etiquetas: list[str], rx_resto: re.Pat
             return a[:len(e)]
     return a
 
+def _cargar_indice_volcado(config: dict) -> dict | None:
+    """A6: índice local de release-groups (lo construye volcados.yml y viaja en la caché de Actions). Sin él, o si está dañado, solo la API."""
+    p = ruta((config.get("rutas") or {}).get("indice_volcado_mb", "data/cache/volcado_mb.jsonl.gz"))
+    if not os.path.exists(p):
+        return None
+    try:
+        from .volcado_mb import cargar_indice
+        idx = cargar_indice(p)
+        log(f"Índice local de MusicBrainz: {sum(len(v) for v in idx.values())} release-groups ({os.path.basename(p)})")
+        return idx
+    except (OSError, ValueError, EOFError) as e:
+        log(f"(índice local de MusicBrainz ilegible, se usa solo la API: {type(e).__name__}: {e})")
+        return None
+
+
 def main():
     args = sys.argv[1:]
     config = cargar_config()
@@ -336,7 +351,12 @@ def main():
     umbral = float(reglas.get("similitud_minima", 0.86))
     mb = MusicBrainz(nav, ruta(config["rutas"]["cache_musicbrainz"]), umbral,
                      int(rec.get("dias_reintento_musicbrainz", 10)),
-                     int(rec.get("dispersion_reintento_musicbrainz", 0))) if config["enriquecimiento"].get("musicbrainz") and "--sin-mb" not in args else None
+                     int(rec.get("dispersion_reintento_musicbrainz", 0)),
+                     indice=_cargar_indice_volcado(config), max_llamadas=int(rec.get("max_llamadas_musicbrainz", 0))) \
+        if config["enriquecimiento"].get("musicbrainz") and "--sin-mb" not in args else None
+    # modo humo: MusicBrainz solo para los primeros N discos (0 = todos); el resto sigue sin MusicBrainz, no se descarta
+    limite_mb = int(rec.get("max_discos_musicbrainz", 0))
+    con_mb = {d["clave"] for d in discos[:limite_mb]} if limite_mb else None
     bc_cfg = config["enriquecimiento"].get("bandcamp") or {}
     bc = Bandcamp(nav, ruta(config["rutas"]["cache_bandcamp"]), int(bc_cfg.get("max_paginas_por_ejecucion", 500)), umbral) \
         if bc_cfg.get("activo") and "--sin-bandcamp" not in args else None
@@ -372,6 +392,9 @@ def main():
             if any(rx_ajena.search(t) for t in textos) and not de_nuestras_familias(textos):
                 d["ajeno"] = "según la descripción de la fuente"
                 return
+        if con_mb is not None and d["clave"] not in con_mb:
+            d["mb"], d["mb_artistas"] = None, []
+            return
         d["mb"] = mb.buscar(it0.artista, it0.titulo, inter, completar=not solo_mixta) if mb else None
         d["mb_artistas"] = [mb.artista(a) for a in (d["mb"] or {}).get("artistas_id", [])[:2]] if mb and d["mb"] else []
         if solo_mixta and d["mb"]:
@@ -493,7 +516,8 @@ def main():
             s_["listas_anuales"] = en["listas"]
     salida.sort(key=lambda s: (s["fecha"], s["artista"].lower()), reverse=True)
     estado["musicbrainz"] = {"consultas": mb.consultas if mb else 0, "llamadas_reales": mb.llamadas_reales if mb else 0,
-                             "desde_cache": mb.desde_cache if mb else 0, "bloqueado": mb.bloqueado if mb else None}
+                             "desde_cache": mb.desde_cache if mb else 0, "desde_indice": mb.desde_indice if mb else 0,
+                             "bloqueado": mb.bloqueado if mb else None}
     estado["bandcamp"] = {"paginas": bc.abiertas if bc else 0, "bloqueado": bc.bloqueado if bc else None}
     estado["peticiones"] = nav.peticiones
     estado["hosts_bloqueados"] = nav.hosts_bloqueados
