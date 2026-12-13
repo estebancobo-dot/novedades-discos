@@ -90,3 +90,13 @@ def test_imagen_corrupta_se_apunta_en_sin(tmp_path, monkeypatch):
     monkeypatch.setattr(portadas, "copiar_ext", lambda *a: 0)
     portadas.main()
     assert mbid in json.load(open(tmp_path / "data_portadas_sin.json"))
+
+
+def test_reducir_existentes_baja_las_pesadas(tmp_path):
+    from io import BytesIO
+    import os
+    from PIL import Image
+    b = BytesIO(); Image.frombytes("RGB", (900, 900), os.urandom(900 * 900 * 3)).save(b, "JPEG", quality=95)
+    (tmp_path / "a.jpg").write_bytes(b.getvalue())
+    antes, despues, n = portadas.reducir_existentes(str(tmp_path), 100_000)
+    assert n == 1 and despues < antes and (tmp_path / "a.jpg").stat().st_size < antes
