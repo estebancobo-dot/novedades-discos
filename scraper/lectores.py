@@ -11,8 +11,10 @@ from __future__ import annotations
 
 import datetime as dt
 import html
+import json
 import re
 from dataclasses import dataclass, field
+from urllib.parse import quote
 
 from bs4 import BeautifulSoup
 
@@ -54,6 +56,8 @@ class ResultadoFuente:
     detalle: str = ""
     paginas: int = 0
     items: list[Item] = field(default_factory=list)
+    fin: str = ""                 # F2-02: por qué se dejó de paginar: "fecha" (llegó a lo anterior a la ventana), "sin_entradas", "tope" (se acabaron las páginas configuradas), "repetida", "error_http"
+    fecha_min: dt.date | None = None   # fecha más antigua vista en la lectura (para comprobar que la ventana se cubre entera)
 
 
 MACROS: dict[str, str] = {}
@@ -244,6 +248,8 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
     desde_txt, hasta_txt = tcfg.pop("desde", None), tcfg.pop("hasta", None)
     por_fechas = bool((cfg.get("paginacion") or {}).get("fechas"))
     rx_fpag = _rx(cfg.get("fecha_pagina"))
+    res.fin = "tope"
+    vistas: set = set()          # F1-01: si una página repite entera lo ya leído, la paginación se acabó
     for url in _urls(cfg, hoy, desde):
         try:
             r = nav.get(url)
@@ -255,6 +261,7 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
             if not por_fechas:
                 res.detalle += f" {url} → HTTP {r.estado};"
             if cfg.get("paginacion") and res.items and not por_fechas and not (cfg.get("paginacion") or {}).get("anios"):
+                res.fin = "error_http"
                 break
             continue
         completo = html_a_texto(r.texto, r.url, **tcfg)
@@ -274,16 +281,56 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
             ma = re.search(cfg["anio_desde_url"], url)
             for it in nuevos:
                 it.anio = it.anio or (int(ma.group(1)) if ma else None)
+        if cfg.get("fecha_por_enlace"):      # F1-02: la fecha de cada reseña está en un <time datetime> junto a su enlace
+            _fechas_por_enlace(r.texto, r.url, nuevos)
         for it in nuevos:
             it.fecha_tipo = cfg.get("fecha_es", "lanzamiento")
             if it.fecha_tipo == "publicacion":
                 it.fecha_publicacion = it.fecha
+        claves = {(i.artista, i.titulo) for i in nuevos}
+        repetida = bool(claves) and claves <= vistas and bool(cfg.get("paginacion")) and not por_fechas
+        vistas |= claves
+        if repetida:
+            res.detalle += f" {url} → página repetida: fin de la paginación;"
+            res.fin = "repetida"
+            break
         res.items.extend(nuevos)
+        _anotar_fechas(res, [i.fecha for i in nuevos])
         por_anios = bool((cfg.get("paginacion") or {}).get("anios"))
         if cfg.get("paginacion") and not por_fechas and not por_anios and (not nuevos or _todo_antiguo([i.fecha for i in nuevos], desde)):
+            res.fin = "sin_entradas" if not nuevos else "fecha"
             break
     _seguir_detalles(nav, cfg, res, hoy, desde)
     return res
+
+
+def _fechas_por_enlace(texto_html: str, url_base: str, items: list) -> None:
+    """F1-02: pone a cada item sin fecha la de la etiqueta <time datetime="AAAA-MM-DD…"> que comparte tarjeta con su enlace.
+    Se sube desde cada <time> hasta el primer ascendiente que contiene algún <a href> y se asocia esa fecha a esos enlaces."""
+    from urllib.parse import urljoin
+    sopa = BeautifulSoup(texto_html, "lxml")
+    por_enlace: dict[str, dt.date] = {}
+    for t in sopa.find_all("time", attrs={"datetime": True}):
+        try:
+            f = dt.date.fromisoformat(t["datetime"][:10])
+        except ValueError:
+            continue
+        nodo = t.parent
+        for _ in range(6):
+            if nodo is None:
+                break
+            enlaces = [a["href"] for a in nodo.find_all("a", href=True)]
+            if enlaces:
+                for h in enlaces:
+                    por_enlace.setdefault(urljoin(url_base, h).split("#")[0], f)
+                break
+            nodo = nodo.parent
+    for it in items:
+        if it.url and not it.fecha:
+            f = por_enlace.get(urljoin(url_base, it.url).split("#")[0])
+            if f:
+                it.fecha = f
+                it.fecha_publicacion = it.fecha_publicacion or f
 
 
 def _todo_antiguo(fechas, desde) -> bool:
@@ -293,19 +340,20 @@ def _todo_antiguo(fechas, desde) -> bool:
 
 def leer_rss(nav, cfg, hoy, desde=None) -> ResultadoFuente:
     res = ResultadoFuente(cfg["id"])
-    patrones = _compilar(cfg.get("patrones"))
-    filtro, excluir, rx_nota = _rx(cfg.get("filtro")), _rx(cfg.get("excluir")), _rx(cfg.get("nota"))
-    vistos = set()
+    comp = _comp(cfg)
     diag = {"http": None, "bytes": 0, "entradas": 0, "sin_patron": 0}      # 11-dic: por qué una fuente sale vacía
+    res.fin = "tope"
     for url in _urls(cfg, hoy):
         r = nav.get(url, acepta="application/rss+xml, application/xml, text/xml")
         res.paginas += 1
         diag["http"], diag["bytes"] = r.estado, len(r.texto or "")
         if r.estado != 200:
+            res.fin = "error_http"
             break
         soup = BeautifulSoup(r.texto, "xml")
         entradas = soup.find_all(["item", "entry"])
         if not entradas:
+            res.fin = "sin_entradas"
             break
         diag["entradas"] += len(entradas)
         fechas_pag = [parse_fecha(_txt(e, "pubDate") or _txt(e, "published") or _txt(e, "updated"), hoy)
@@ -313,53 +361,184 @@ def leer_rss(nav, cfg, hoy, desde=None) -> ResultadoFuente:
         for e in entradas:
             titulo = re.sub(r"\s+", " ", html.unescape(_txt(e, "title") or "")).strip()
             enlace = _txt(e, "link") or (e.find("link").get("href") if e.find("link") else None)
-            if enlace in vistos:
-                continue
-            vistos.add(enlace)
-            if filtro and not filtro.search(titulo):
-                continue
-            if excluir and excluir.search(titulo):
-                continue
             fecha = parse_fecha(_txt(e, "pubDate") or _txt(e, "published") or _txt(e, "updated"), hoy)
             cats = [limpiar(c.get_text()) for c in e.find_all("category")]
-            req = cfg.get("categorias_requeridas")          # 11-dic: solo entradas de esas secciones (p. ej. «Music Reviews» de PopMatters)
-            if req and not {c.lower() for c in cats if c} & {x.lower() for x in req}:
-                continue
             contenido = _txt(e, "encoded") or _txt(e, "description") or _txt(e, "content") or ""
-            texto_cont = BeautifulSoup(contenido, "lxml").get_text(" ") if "<" in contenido else contenido
-            # el extracto (description) es lo que el medio elige mostrar; si no hay, el principio del texto
-            extracto = _txt(e, "description") or _txt(e, "summary") or contenido
-            extracto = BeautifulSoup(extracto, "lxml").get_text(" ") if "<" in extracto else extracto
-            if not any(pat.search(titulo) for pat in patrones):
-                diag["sin_patron"] += 1
-            for pat in patrones:
-                m = pat.search(titulo)
-                if not m:
-                    continue
-                g = _grupos(m)
-                artista, tit = limpiar(g.get("artista")), limpiar(g.get("titulo"))
-                mencion = limpiar(g.get("mencion"))
-                if not (artista and tit) and not mencion:
-                    continue
-                it = Item(fuente=cfg["id"], artista=artista or "", titulo=tit or "", fecha=fecha,
-                          fecha_tipo="publicacion", fecha_publicacion=fecha, url=enlace,
-                          mencion=mencion if not (artista and tit) else None,
-                          etiquetas=[c for c in cats if c])
-                for k in ("sello", "genero", "tipo", "extra"):
-                    if g.get(k):
-                        setattr(it, k, limpiar(g[k]))
-                if rx_nota:
-                    mn = rx_nota.search(texto_cont)
-                    if mn:
-                        it.nota = limpiar(mn.groupdict().get("nota") or mn.group(0))
-                _aplicar_campos(it, cfg.get("campos_contenido"), texto_cont, hoy)
-                if cfg.get("rol") == "resena":
-                    it.frase = primera_frase(extracto, quitar=cfg.get("frase_quitar"), artista=it.artista, titulo=it.titulo)
-                if cfg.get("portada_rss") and not it.portada:
-                    it.portada = portada_de_rss(contenido + " " + (_txt(e, "description") or ""), cfg["portada_rss"], it.titulo)
-                res.items.append(it)
-                break
+            _entrada(cfg, comp, res, diag, hoy, titulo, enlace, fecha, cats, contenido, _txt(e, "description") or _txt(e, "summary") or contenido)
+        _anotar_fechas(res, fechas_pag)
         if _todo_antiguo(fechas_pag, desde):
+            res.fin = "fecha"
+            break
+    _seguir_detalles(nav, cfg, res, hoy, desde)
+    if not res.items:
+        res.detalle = (res.detalle + " " + detalle_vacia(diag)).strip()
+    return res
+
+
+def _comp(cfg: dict) -> dict:
+    """Reglas ya compiladas de una fuente de entradas (RSS o API REST de WordPress) y el conjunto de enlaces vistos."""
+    return {"patrones": _compilar(cfg.get("patrones")), "filtro": _rx(cfg.get("filtro")), "excluir": _rx(cfg.get("excluir")),
+            "nota": _rx(cfg.get("nota")), "vistos": set()}
+
+
+def _anotar_fechas(res: ResultadoFuente, fechas) -> None:
+    ok = [f for f in fechas if f]
+    if ok:
+        m = min(ok)
+        res.fecha_min = m if res.fecha_min is None else min(res.fecha_min, m)
+
+
+def _entrada(cfg, comp, res, diag, hoy, titulo, enlace, fecha, cats, contenido, extracto, destacada=None) -> None:
+    """Una entrada (RSS o REST) → como mucho un Item en `res.items`, con las mismas reglas en los dos lectores."""
+    if enlace in comp["vistos"]:
+        return
+    comp["vistos"].add(enlace)
+    if comp["filtro"] and not comp["filtro"].search(titulo):
+        return
+    if comp["excluir"] and comp["excluir"].search(titulo):
+        return
+    req = cfg.get("categorias_requeridas")          # 11-dic: solo entradas de esas secciones (p. ej. «Music Reviews» de PopMatters)
+    if req and not {c.lower() for c in cats if c} & {x.lower() for x in req}:
+        return
+    texto_cont = BeautifulSoup(contenido, "lxml").get_text(" ") if "<" in contenido else contenido
+    # el extracto (description) es lo que el medio elige mostrar; si no hay, el principio del texto
+    extracto_crudo = extracto
+    extracto = BeautifulSoup(extracto, "lxml").get_text(" ") if "<" in extracto else extracto
+    if not any(pat.search(titulo) for pat in comp["patrones"]):
+        diag["sin_patron"] += 1
+    for pat in comp["patrones"]:
+        m = pat.search(titulo)
+        if not m:
+            continue
+        g = _grupos(m)
+        artista, tit = limpiar(g.get("artista")), limpiar(g.get("titulo"))
+        mencion = limpiar(g.get("mencion"))
+        if not (artista and tit) and not mencion:
+            continue
+        it = Item(fuente=cfg["id"], artista=artista or "", titulo=tit or "", fecha=fecha,
+                  fecha_tipo="publicacion", fecha_publicacion=fecha, url=enlace,
+                  mencion=mencion if not (artista and tit) else None,
+                  etiquetas=[c for c in cats if c])
+        for k in ("sello", "genero", "tipo", "extra"):
+            if g.get(k):
+                setattr(it, k, limpiar(g[k]))
+        if comp["nota"]:
+            mn = comp["nota"].search(texto_cont)
+            if mn:
+                it.nota = limpiar(mn.groupdict().get("nota") or mn.group(0))
+        _aplicar_campos(it, cfg.get("campos_contenido"), texto_cont, hoy)
+        if cfg.get("rol") == "resena":
+            it.frase = primera_frase(extracto, quitar=cfg.get("frase_quitar"), artista=it.artista, titulo=it.titulo)
+        if cfg.get("portada_rss") and not it.portada:
+            it.portada = portada_de_rss(contenido + " " + extracto_crudo, cfg["portada_rss"], it.titulo)
+        if destacada and not it.portada:          # N9.95: imagen destacada de la API REST si la regla no encontró carátula
+            it.portada = destacada
+        res.items.append(it)
+        break
+
+
+def _ids_categoria_por_nombre(nav, base: str, nombres, res) -> list[str]:
+    """Ids de categoría de WordPress por nombre (sin mayúsculas). Una petición por nombre a `/categories`."""
+    raiz = base.split("/posts")[0]
+    ids = []
+    for nom in nombres:
+        r = nav.get(f"{raiz}/categories?per_page=100&search={quote(str(nom))}&_fields=id,name", acepta="application/json")
+        res.paginas += 1
+        try:
+            for c in json.loads(r.texto) if r.estado == 200 else []:
+                if html.unescape(c.get("name", "")).strip().lower() == str(nom).strip().lower():
+                    ids.append(str(c["id"]))
+        except (ValueError, AttributeError):
+            pass
+    return ids
+
+
+def _destacada(p: dict) -> str | None:
+    """Imagen destacada de una entrada de la API REST, si vino (Jetpack o `_embed`)."""
+    u = p.get("jetpack_featured_media_url")
+    if not u:
+        try:
+            u = p["_embedded"]["wp:featuredmedia"][0].get("source_url")
+        except (KeyError, IndexError, TypeError, AttributeError):
+            u = None
+    return u if isinstance(u, str) and u.startswith("http") else None
+
+
+def leer_wp_rest(nav, cfg, hoy, desde=None) -> ResultadoFuente:
+    """F1-10 / F2-03: API REST de WordPress (`/wp-json/wp/v2/posts`) en lugar de `feed/?paged=N`.
+    100 entradas por página en vez de 10 y filtro por fecha (`after`), categoría (`categorias`: ids) y texto (`buscar`).
+    Mismos patrones, filtros, nota y frase que el lector `rss` (comparten `_entrada`).
+
+        lector: wp_rest
+        urls: [https://sitio.example/wp-json/wp/v2/posts]     # o `api:`
+        wp_rest: {per_page: 100, max_paginas: 60, categorias: [12, 15], buscar: album, despues: "2025-01-01"}
+
+    N9.95: `categorias_nombre: [Album Reviews]` resuelve los ids por nombre (1 petición a `/categories`);
+    con `portada_rss` se pide también `content` para aplicar la misma regla, y `imagen_destacada: true`
+    añade la imagen destacada (`jetpack_featured_media_url` o `_embed` de `wp:featuredmedia`) como último recurso.
+    """
+    res = ResultadoFuente(cfg["id"])
+    w = cfg.get("wp_rest") or {}
+    base = (cfg.get("urls") or [cfg.get("api")])[0]
+    por = max(1, min(100, int(w.get("per_page", 100))))
+    params = {"per_page": por, "_fields": "id,date,title,link,excerpt,categories"}
+    ids = [str(c) for c in (w.get("categorias") or [])]
+    if w.get("categorias_nombre"):
+        ids += _ids_categoria_por_nombre(nav, base, w["categorias_nombre"], res)
+        if not ids:
+            res.detalle += " categoría por nombre no encontrada;"
+            res.fin = "error_http"
+            return res
+    if ids:
+        params["categories"] = ",".join(ids)
+    if cfg.get("portada_rss"):
+        params["_fields"] += ",content"
+    if w.get("imagen_destacada"):
+        params["_fields"] += ",jetpack_featured_media_url,_links,_embedded"
+        params["_embed"] = "wp:featuredmedia"
+    if w.get("buscar"):
+        params["search"] = w["buscar"]
+    inicio = desde or (dt.date.fromisoformat(str(w["despues"])) if w.get("despues") else None)
+    if inicio:
+        params["after"] = f"{inicio.isoformat()}T00:00:00"
+    comp = _comp(cfg)
+    diag = {"http": None, "bytes": 0, "entradas": 0, "sin_patron": 0}
+    res.fin = "tope"
+    for n in range(1, int(w.get("max_paginas", 60)) + 1):
+        url = f"{base}{'&' if '?' in base else '?'}" + "&".join(f"{k}={quote(str(v), safe=',:')}" for k, v in {**params, "page": n}.items())
+        r = nav.get(url, acepta="application/json")
+        res.paginas += 1
+        diag["http"], diag["bytes"] = r.estado, len(r.texto or "")
+        if r.estado != 200:
+            res.fin = "sin_entradas" if r.estado == 400 else "error_http"      # 400 rest_post_invalid_page_number = pasada la última página
+            break
+        try:
+            posts = json.loads(r.texto)
+        except ValueError:
+            res.fin = "error_http"
+            res.detalle += f" {url} → no es JSON;"
+            break
+        if not isinstance(posts, list) or not posts:
+            res.fin = "sin_entradas"
+            break
+        diag["entradas"] += len(posts)
+        fechas = []
+        for p in posts:
+            try:
+                fecha = dt.date.fromisoformat((p.get("date") or "")[:10])
+            except ValueError:
+                fecha = None
+            fechas.append(fecha)
+            titulo = re.sub(r"\s+", " ", html.unescape(BeautifulSoup((p.get("title") or {}).get("rendered") or "", "lxml").get_text())).strip()
+            extracto = (p.get("excerpt") or {}).get("rendered") or ""
+            contenido = (p.get("content") or {}).get("rendered") or extracto
+            _entrada(cfg, comp, res, diag, hoy, titulo, p.get("link"), fecha, [], contenido, extracto, _destacada(p))
+        _anotar_fechas(res, fechas)
+        if len(posts) < por:
+            res.fin = "sin_entradas"
+            break
+        if _todo_antiguo(fechas, desde):
+            res.fin = "fecha"
             break
     _seguir_detalles(nav, cfg, res, hoy, desde)
     if not res.items:
@@ -507,7 +686,7 @@ def leer_sonda(nav, cfg, hoy, desde=None) -> ResultadoFuente:
     return res
 
 
-LECTORES = {"texto": leer_texto, "rss": leer_rss, "sonda": leer_sonda}
+LECTORES = {"texto": leer_texto, "rss": leer_rss, "wp_rest": leer_wp_rest, "sonda": leer_sonda}
 
 
 def leer_fuente(nav: Navegador, cfg: dict, hoy: dt.date, desde: dt.date | None = None) -> ResultadoFuente:

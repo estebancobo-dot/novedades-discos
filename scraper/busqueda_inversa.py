@@ -14,18 +14,33 @@ import html
 import json
 import os
 import re
+import threading
+import time
 import urllib.parse
+from concurrent.futures import ThreadPoolExecutor
 
+from . import candidatos_io
 from .config import RAIZ, cargar_config, cargar_yaml, ruta
 from .http import Bloqueado, Navegador, Prohibido, guardar_json
 from .util import normalizar
 
 
-def coincide(titular: str, artista: str, titulo: str) -> bool:
-    """El titular de la reseña nombra al artista y al disco enteros (comparación normalizada, por palabras)."""
+def coincide(titular: str, artista: str, titulo: str, titulo_min: int = 1, fecha_disco: str | None = None,
+             fecha_resena: str | None = None, tolerancia_dias: int | None = None) -> bool:
+    """El titular de la reseña nombra al artista y al disco enteros (comparación normalizada, por palabras).
+    I5: un título de menos de `titulo_min` letras (p. ej. «Up», «Go») no basta para fiarse, y si se conocen las dos fechas la reseña
+    debe caer a `tolerancia_dias` o menos de la fecha del disco (una reseña de 2019 no es del disco de 2026)."""
     t = f" {normalizar(titular)} "
     a, d = normalizar(artista), normalizar(titulo)
-    return bool(a and d) and f" {a} " in t and f" {d} " in t
+    if not (a and d) or len(d) < titulo_min or f" {a} " not in t or f" {d} " not in t:
+        return False
+    if tolerancia_dias is not None and fecha_disco and fecha_resena:
+        try:
+            if abs((dt.date.fromisoformat(fecha_resena) - dt.date.fromisoformat(fecha_disco)).days) > tolerancia_dias:
+                return False
+        except ValueError:
+            pass
+    return True
 
 
 class SinBuscador(Exception):
@@ -102,6 +117,17 @@ def _poner(d: dict, f: dict, url: str, fecha: str | None) -> int:
     return 1
 
 
+def _resumen(config: dict, datos: dict) -> None:
+    """I6: tiempo, consultas y aciertos por revista de la última ejecución, en data/estado_fuentes.json → busqueda_inversa."""
+    p = ruta(config["rutas"]["estado_fuentes"])
+    try:
+        estado = json.load(open(p, encoding="utf-8"))
+    except (OSError, ValueError):
+        estado = {}
+    estado["busqueda_inversa"] = datos
+    guardar_json(p, estado, ensure_ascii=False, indent=1)
+
+
 def main() -> int:
     config = cargar_config()
     cfg = config.get("busqueda_inversa") or {}
@@ -113,8 +139,8 @@ def main() -> int:
     fuentes = [f for f in cargar_yaml("data/fuentes.yaml")["fuentes"]
                if f["id"] in (cfg.get("fuentes") or []) and f.get("activa", f.get("activo")) is not False]
     p_cand = ruta(R["candidatos"])
-    cand = json.load(open(p_cand, encoding="utf-8"))
-    discos = cand["discos"] if isinstance(cand, dict) else cand
+    cand = candidatos_io.leer(p_cand)
+    discos = cand
     p_cache = ruta(cfg.get("cache", "data/cache/busqueda_inversa.json"))
     cache = json.load(open(p_cache, encoding="utf-8")) if os.path.exists(p_cache) else {}
     reintento = int(cfg.get("reintento_dias", 30))
@@ -131,44 +157,64 @@ def main() -> int:
             if vale(f, d) and visto and visto.get("url"):
                 nuevas += _poner(d, f, visto["url"], visto.get("fecha_resena"))
     nav = Navegador(config, RAIZ)
-    prohibidos: set[str] = set()
-    consultas = errores = 0
     maximo = int(cfg.get("max_consultas", 1500))
     cada = int(cfg.get("guardar_cada", 100))
-    for d in elegidos:
-        for f in fuentes:
-            if consultas >= maximo:
-                break
-            if not vale(f, d) or f["id"] in prohibidos or not pendiente(cache, d, f, hoy, reintento, r_error, sin_busc):
+    titulo_min = int(cfg.get("coincide_titulo_min_letras", 3))
+    tolerancia = cfg.get("coincide_fecha_tolerancia_dias", 120)
+    tolerancia = int(tolerancia) if tolerancia not in (None, False) else None
+    candado = threading.Lock()
+    est = {"consultas": 0, "errores": 0, "nuevas": 0}
+    por_revista = {f["id"]: {"consultas": 0, "aciertos": 0, "errores": 0} for f in fuentes}
+    t0 = time.time()
+
+    def revista(f: dict) -> None:
+        """I4: una revista = un hilo (cada web lleva su propio ritmo en `Navegador`); la caché se guarda cada N consultas."""
+        host = re.match(r"https?://[^/]+", f["web"]).group(0)
+        pr = por_revista[f["id"]]
+        for d in elegidos:
+            if not vale(f, d) or not pendiente(cache, d, f, hoy, reintento, r_error, sin_busc):
                 continue
+            with candado:
+                if est["consultas"] >= maximo:
+                    return
+                est["consultas"] += 1
+                pr["consultas"] += 1
+                guardar = bool(cada) and est["consultas"] % cada == 0
             clave = f"{d['id']}|{f['id']}"
-            host = re.match(r"https?://[^/]+", f["web"]).group(0)
-            consultas += 1
             try:
                 res = buscar(nav, host, d["artista"], d["titulo"])
             except (Prohibido, Bloqueado):
-                prohibidos.add(f["id"])
                 print(f"  {f['id']}: no se pregunta más (robots o bloqueo)")
-                continue
+                return
             except SinBuscador:                              # la web no tiene buscador: se anota la web, no cada disco
                 cache[f"_sin_buscador|{f['id']}"] = {"fecha": hoy.isoformat()}
-                prohibidos.add(f["id"])
                 print(f"  {f['id']}: sin buscador de WordPress, se deja {sin_busc} días")
-                continue
+                return
             except Exception:                                # red o 5xx: se reintenta mañana, no en 30 días
                 cache[clave] = {"fecha": hoy.isoformat(), "url": None, "error": True}
-                errores += 1
+                with candado:
+                    est["errores"] += 1
+                    pr["errores"] += 1
                 continue
-            hallada = next((x for x in res if coincide(x["titular"], d["artista"], d["titulo"])), None)
+            hallada = next((x for x in res if coincide(x["titular"], d["artista"], d["titulo"], titulo_min, d.get("fecha"), x.get("fecha"), tolerancia)), None)
             cache[clave] = {"fecha": hoy.isoformat(), "url": hallada["url"] if hallada else None,
                             "fecha_resena": hallada["fecha"] if hallada else None}
             if hallada:
-                nuevas += _poner(d, f, hallada["url"], hallada["fecha"])
-            if cada and consultas % cada == 0:
-                guardar_json(p_cache, cache, ensure_ascii=False, indent=0, sort_keys=True)
+                with candado:
+                    est["nuevas"] += _poner(d, f, hallada["url"], hallada["fecha"])
+                    pr["aciertos"] += 1
+            if guardar:
+                with candado:
+                    guardar_json(p_cache, cache, ensure_ascii=False, indent=0, sort_keys=True)
+
+    with ThreadPoolExecutor(max(1, len(fuentes))) as ex:
+        list(ex.map(revista, fuentes))
+    consultas, errores, nuevas = est["consultas"], est["errores"], nuevas + est["nuevas"]
     guardar_json(p_cache, cache, ensure_ascii=False, indent=0, sort_keys=True)
     if nuevas:
-        guardar_json(p_cand, cand, ensure_ascii=False)
+        candidatos_io.escribir(p_cand, cand)
+    _resumen(config, {"fecha": hoy.isoformat(), "segundos": round(time.time() - t0, 1), "discos": len(elegidos), "consultas": consultas,
+                      "errores": errores, "resenas_nuevas": nuevas, "por_revista": por_revista})
     print(f"búsqueda inversa: {len(elegidos)} discos sin reseña, {consultas} consultas ({errores} con error pasajero), {nuevas} reseñas nuevas")
     return 0
 

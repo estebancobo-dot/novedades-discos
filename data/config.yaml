@@ -17,6 +17,10 @@ recogida:
   # Dispersión fija por disco (A10/R3): cada «no encontrado» caduca a los 10 + (0..N) días según su clave, para que los de un mismo
   # día no vuelvan todos a la vez (≈ 7.000 búsquedas = 2-4 h de espera). 0 = sin dispersión.
   dispersion_reintento_musicbrainz: 10
+  # A22: una fuente que da menos de esta fracción de la media de sus últimas lecturas se avisa como posible caída/cambio de formato.
+  caida_fuente: {lecturas_historial: 4, fraccion_minima: 0.5, minimo_media: 10}
+  # A18: si tantas fuentes quedan «caídas» (red sin respuesta) la recogida termina PARCIAL (código 75) tras escribir lo leído.
+  fuentes_caidas_para_parcial: 3
   # Lo leído de cada fuente se guarda al momento; si la recogida se corta y se relanza
   # antes de N horas, esas fuentes no se vuelven a leer (0 = no reutilizar nunca).
   horas_validez_lecturas: 30
@@ -25,11 +29,14 @@ identificacion:
   # Cómo se presenta el robot a las webs. Sin datos personales: el contacto es la dirección pública del
   # repositorio, NUNCA un correo (decisión del usuario, N9.84/A15). MusicBrainz y Wikimedia piden un contacto.
   contacto_url: "https://github.com/estebancobo-dot/novedades-discos"
-  user_agent: "Mozilla/5.0 (compatible; music-release-tracker/0.1; +https://github.com/estebancobo-dot/novedades-discos)"
-  user_agent_musicbrainz: "music-release-tracker/0.1 ( https://github.com/estebancobo-dot/novedades-discos )"
+  user_agent: "Mozilla/5.0 (compatible; music-release-tracker-bot/0.1; +https://github.com/estebancobo-dot/novedades-discos)"
+  user_agent_musicbrainz: "music-release-tracker-bot/0.1 ( https://github.com/estebancobo-dot/novedades-discos )"
 
 peticiones:
   intervalo_por_defecto: 2.0     # segundos entre peticiones a una misma web
+  crawl_delay_conocido:         # Crawl-delay medido en robots.txt (lo comprueba validar: intervalo_y_crawl_delay)
+    www.whiskeyriff.com: 10
+  crawl_delay_maximo: 30        # tope en segundos al Crawl-delay que pide robots.txt (se respeta siempre hasta este tope)
   intervalos:                    # excepciones por web
     musicbrainz.org: 1.1
     bandcamp.com: 4.0
@@ -37,6 +44,8 @@ peticiones:
     wikidata.org: 2.0             # 27-nov: 429 a 1/s (la conexión de salida se comparte)
     ws.audioscrobbler.com: 1.0
     api.listenbrainz.org: 1.0
+    labs.api.listenbrainz.org: 1.0   # parecidos de artistas (misma política que la API)
+    data.metabrainz.org: 2.0         # volcados (descarga única en streaming)
     tidal.com: 1.0                # solo comprobar que el disco existe (200/404)
     www.theaudiodb.com: 2.2       # clave pública gratuita: 30 peticiones/minuto
     api.deezer.com: 0.25          # límite publicado: 50 peticiones cada 5 s (aquí, 4 por segundo)
@@ -56,6 +65,9 @@ peticiones:
     - https://www.theaudiodb.com/api/v1/json/   # https://www.theaudiodb.com/api_guide.php (clave de prueba 123)
     - https://api.deezer.com/           # https://developers.deezer.com/api
     - https://en.wikipedia.org/w/api.php   # https://www.mediawiki.org/wiki/API:Etiquette (lectura en serie, maxlag, User-Agent con contacto)
+    - https://api.listenbrainz.org/1/popularity/   # https://listenbrainz.readthedocs.io/en/latest/users/api/popularity.html (POST en lotes, sin clave)
+    - https://labs.api.listenbrainz.org/similar-artists/   # artistas parecidos (ListenBrainz Labs)
+    - https://data.metabrainz.org/pub/musicbrainz/data/fullexport/   # volcados oficiales de MusicBrainz (universo.py)
     - https://api.listenbrainz.org/1/explore/   # https://listenbrainz.readthedocs.io/en/latest/users/api/explore.html (fresh-releases)
     - https://itunes.apple.com/search   # API de búsqueda de iTunes (Apple)
   cache_horas: 20                # no repetir la misma petición en este tiempo
@@ -66,6 +78,16 @@ peticiones:
   espera_503_seg: 3              # idem tras un 503 de MusicBrainz
   espera_429_seg: 20             # idem tras un 429 sin Retry-After
   retry_after_max_seg: 120       # tope de la espera que pida una web con Retry-After
+  # N9.81-E5: retroceso exponencial (espera × 2^(intento-1)) con un añadido aleatorio, para 5xx y fallos de red
+  reintentos_5xx: 2              # 500/502/503/504 de cualquier web (MusicBrainz usa reintentos_503)
+  espera_max_seg: 120            # tope de una espera con retroceso
+  retroceso_aleatorio: 0.25      # hasta un 25 % más de espera al azar (evita que todos los hilos reintenten a la vez)
+  # N9.81-F3-12/F3-44: los 404 (p. ej. la lista de un año aún sin publicar) se recuerdan este tiempo
+  cache_404_horas: 20
+  # N9.81-F3-02: dominio suspendido o redirigido a otro dominio = fuente caída (error), nunca datos
+  caida_patrones_url: ["suspendedpage.cgi", "/cgi-sys/"]
+  caida_redireccion_otro_dominio: true
+  redireccion_otro_dominio_permitida: [coverartarchive.org, archive.org]
   # MusicBrainz tarda ~3-4 s en responder. Con 4 consultas en paralelo se aprovecha esa
   # espera sin pasar nunca del intervalo de arriba (1 petición cada 1,1 s).
   hilos_musicbrainz: 4
@@ -76,7 +98,7 @@ peticiones:
 # Señales de verificación anti-bots o bloqueo. Si aparecen, se deja la web
 # y se apunta en el informe. Nunca se intentan saltar.
 bloqueo:
-  estados: [401, 403, 429]
+  estados: [401, 403, 406, 429]       # 406: PopMatters «Not Acceptable» ante clientes automáticos (F1-07): se deja la web
   textos:
     - "<title>Just a moment..."
     - "<title>Client Challenge"
@@ -90,6 +112,9 @@ bloqueo:
     cf-mitigated: challenge
 
 reglas:
+  # T-M1 (N9.81-C): raíces de género que la regla «sin palabra de género» (scraper/mapear.py) no conocía y daban «ninguno» por error
+  # (jerga o variantes de escritura). Se suman a `palabras_de_genero` de data/taxonomia.yaml; son palabras, no subgéneros.
+  palabras_de_genero_extra: [dsbm, jangly, kosmiche, countrypolitan, bro-country, cowpunk, nu-gaze, blackgaze, deathrock, darkwave, coldwave, chillwave]
   # Alias de la taxonomía que, solos, NO bastan para decir que un disco es de nuestros géneros: «R&B» es el alias de
   # «Soul-blues y R&B» (Blues), pero el R&B actual (Drake, Ariana Grande, Chris Brown…) no es blues (5-dic, K2).
   alias_ambiguos: [r and b, rhythm and blues]
@@ -188,6 +213,8 @@ busqueda_inversa:
   reintento_error_dias: 1  # un fallo pasajero (red, 5xx) se reintenta pronto, no a los 30 días (I3)
   sin_buscador_dias: 90    # una web sin buscador de WordPress (404 / no JSON) se deja este tiempo (I3)
   guardar_cada: 100        # punto de control de la caché cada N consultas (I4)
+  coincide_titulo_min_letras: 3        # I5: un título más corto («Up», «Go») no basta para fiarse del titular
+  coincide_fecha_tolerancia_dias: 120  # I5: la reseña debe caer a ± estos días de la fecha del disco (si se conocen las dos)
   cache: data/cache/busqueda_inversa.json
 
 enriquecimiento:
@@ -230,7 +257,7 @@ rutas:
   fuentes: data/fuentes.yaml
   taxonomia: data/taxonomia.yaml
   mapeo_etiquetas: data/mapeo_etiquetas.csv
-  candidatos: data/candidatos.json     # salida de la recogida, antes de clasificar
+  candidatos: data/candidatos.json     # salida de la recogida, antes de clasificar; se guarda partido por mes en data/candidatos/AAAA-MM.json (scraper/candidatos_io.py; el fichero único antiguo aún se lee)
   discos: data/discos.json             # lo que publica la web
   descartados: data/descartados.json
   estado_fuentes: data/estado_fuentes.json
@@ -258,6 +285,10 @@ artistas:
   tipos_discografia: [Album, EP]      # el usuario no quiere singles (13-dic, mensaje 246); tipo principal en MusicBrainz; directos y recopilatorios van marcados aparte
   refrescar_discografia_dias: 60
   max_consultas: 4000                 # por ejecución; la siguiente sigue por donde se quedó
+  wd_max_por_ejecucion: 1000          # T-A1: fichas recargadas solo por faltar wd_visto (las de más discos primero)
+  reparto_caducidad_dias: 14          # T-A4: desplazamiento estable por artista para no caducar todo a la vez
+  reintento_fallo_dias: 30            # T-A3: una ficha que falló no se repite antes
+  max_paginas_discografia: 5          # T-A8: páginas de 100 release-groups por artista
   popularidad: {activo: true, lote: 100, pausa: 1.5, url: "https://api.listenbrainz.org/1/popularity/release-group"}
   # Fama del artista (4-dic): oyentes en ListenBrainz y seguidores en Deezer (gratis, sin clave). La web ordena
   # cada semana por fama (web.fama) para que los discos conocidos salgan primero.
@@ -266,7 +297,10 @@ artistas:
               url: "https://labs.api.listenbrainz.org/similar-artists/json",
               algoritmo: "session_based_days_9000_session_300_contribution_5_threshold_15_limit_50_skip_30"}
   fama: {activo: true, lote: 100, pausa: 1.5, url_listenbrainz: "https://api.listenbrainz.org/1/popularity/artist",
-         refrescar_dias: 90, max_consultas_deezer: 4000}
+         refrescar_dias: 90, refrescar_lb_dias: 14, max_consultas_deezer: 4000}
+
+# T-M3 (scraper/mapear.py): una respuesta negativa de Wikidata se reintenta pasado este tiempo, con tope por ejecución
+mapear: {reintento_ninguno_wikidata_dias: 180, reintento_ninguno_maximo: 200}
 
 # N9.84 (A1, A3, A4, A21): qué va a git, puntos de control y reanudación del orquestador (scraper/pipeline.py)
 persistencia:
@@ -276,6 +310,7 @@ persistencia:
   git_rutas: [data, docs, site/data, site/rss, site/cal, site/img, site/index.html]   # index.html: la previa de la portada depende de los datos
   git_reintentos: 4              # subidas a `datos`; esperas 2, 4, 8, 16 s…
   caducidad_ejecucion_dias: 3    # una ejecución a medias más antigua no se reanuda
+  fases_no_criticas: [informe, referencias, auditoria]   # D.1.1/D.6.2: si fallan se apunta el aviso y la ejecución sigue
   codigo_parcial: 75             # código de salida del pipeline cuando se para por tiempo (EX_TEMPFAIL): no es éxito ni fallo
   punto_control:
     cada_minutos: 30             # subida periódica de las cachés pequeñas mientras una fase sigue en marcha
@@ -337,6 +372,7 @@ validacion:
       url: "https://www.metacritic.com/browse/music/all/all/current-year/new/"
       pagina: "?page={n}"
       paginas: 3
+      minimo_items: 50          # menos = el formato de la página cambió (no se da por «sin perdidos»)
       enlace: '/music/(?P<titulo>[^/"?#]+)/(?P<artista>[^/"?#]+)/'
   perdidos_max_pct: 10            # de los discos de nuestros géneros que tiene la referencia
   origen_min_pct: 80              # J4: discos (con artista en MusicBrainz) con el país del artista
@@ -380,7 +416,7 @@ web:
 # workflow publicar-rama.yml). Se fusiona solo si todas estas fases cumplen todos sus requisitos, salvo los aceptados.
 publicacion:
   fases: [W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12]
-  datos_de_la_rama: ["data/*.json", "data/*/*.json", "data/mapeo_etiquetas.csv", "site/data/*", "site/data/*/*", "site/rss/*", "site/cal/*", "site/d/*", "docs/estado.md",
+  datos_de_la_rama: ["data/*.json", "data/*/*.json", "data/mapeo_etiquetas.csv", "site/data/*", "site/data/*/*", "site/rss/*", "site/cal/*", "site/d/*", "site/a/*", "docs/estado.md",
     "docs/validacion.md", "docs/informe.md", "docs/auditoria-mensajes.md", "docs/capturas/*", "docs/capturas/*/*",
     "site/img/*", "site/img/*/*"]     # al unir main, estos conflictos los gana la rama
   aceptados: []

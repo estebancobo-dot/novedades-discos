@@ -406,6 +406,53 @@ def tamano_ficheros(c):
 
 
 @comprobacion
+def disco_solo_de_fuente_prohibida(c):
+    """F1-05: ningún disco tiene como único origen una fuente en estado `prohibida` (robots.txt vetado)."""
+    est = c.estado_fuentes.get("fuentes") or {}
+    vetadas = {k for k, v in est.items() if v.get("estado") == "prohibida"}
+    if not est:
+        return R("sin_datos", None, "sin estado de fuentes todavía")
+    malos = [f"{d.get('artista')} – {d.get('titulo')} ({', '.join(sorted({f.get('id') for f in d['fuentes']}))})"
+             for d in c.discos if d.get("fuentes") and {f.get("id") for f in d["fuentes"]} <= vetadas]
+    return R("fallo" if malos else "ok", len(malos), "discos cuyo único origen es una fuente prohibida por su robots.txt", malos)
+
+
+@comprobacion
+def fuente_apagada_con_nota(c):
+    """F2-31: toda fuente con `activa: false` deja escrito el motivo en `nota` (no hay fuentes apagadas sin explicar)."""
+    sin = [k for k, f in c.fuentes.items() if f.get("activa") is False and not str(f.get("nota") or "").strip()]
+    return R("fallo" if sin else "ok", len(sin), "fuentes apagadas sin `nota` con el motivo", sin)
+
+
+@comprobacion
+def reglas_y_cache_al_dia(c):
+    """N9.99: aviso si hay discos clasificados con una versión de reglas (`version_reglas`) distinta de la actual, y si el
+    % de peticiones servidas desde la caché (`contadores` de estado_pipeline.json) baja del mínimo (`validacion.cache_minimo_pct`)."""
+    from .clasificar import version_reglas
+    actual = version_reglas(c.tax_datos, c.mapeo, c.config.get("reglas"))
+    con = [d for d in c.discos if d.get("version_reglas")]
+    viejos = [d for d in con if d["version_reglas"] != actual]
+    avisos, ej = [], []
+    if viejos:
+        avisos.append(f"{len(viejos)} de {len(con)} discos con reglas de otra versión (la actual es {actual[:8]})")
+        ej += [f"{d.get('artista')} – {d.get('titulo')}: {str(d['version_reglas'])[:8]}" for d in viejos[:5]]
+    minimo = float((c.umb.get("reglas_y_cache_al_dia") or {}).get("cache_minimo_pct", 50))
+    e = _leer(c.rutas.get("estado_pipeline", "data/estado_pipeline.json"), None) or {}
+    cont = e.get("contadores") or {}
+    red = sum(v.get("red", 0) for v in cont.values())
+    cache = sum(v.get("cache", 0) + v.get("304", 0) for v in cont.values())
+    pct = None
+    if red + cache >= 50:
+        pct = round(cache / (red + cache) * 100, 1)
+        if pct < minimo and e.get("modo") != "completa":       # una carga completa sale a la red a propósito
+            avisos.append(f"solo el {pct} % de las peticiones vino de la caché (mínimo {minimo:.0f} %)")
+    if not con and pct is None:
+        return R("sin_datos", None, "ningún disco con version_reglas ni contadores de caché todavía")
+    return R("aviso" if avisos else "ok", {"discos_viejos": len(viejos), "cache_pct": pct},
+             "; ".join(avisos) or f"reglas al día ({actual[:8]})" + (f", caché {pct} %" if pct is not None else ""), ej)
+
+
+@comprobacion
 def cache_fuera_de_git(c):
     """N9.84/A1: las cachés de páginas y lecturas (127.000 ficheros) no están en git: viajan en la caché de Actions como un solo fichero."""
     from .pipeline import rutas_fuera_de_git
@@ -434,6 +481,95 @@ def ejecucion_sin_parar(c):
         return R("ok", "terminada", "la última ejecución terminó")
     return R("aviso", "parcial" if e.get("parcial") else "a medias",
              f"la ejecución del {str(e.get('inicio'))[:16]} sigue a medias ({e.get('motivo_parcial') or 'sin terminar'}); la diaria la continúa", malas)
+
+
+@comprobacion
+def portadas_respetan_bloqueo(c):
+    """Las portadas (Cover Art Archive y revistas) van despacio y paran ante 403/429/503 (D.2.1)."""
+    iv = float((c.config.get("portadas") or {}).get("intervalo", 0))
+    codigo = open(ruta("scraper/portadas.py"), encoding="utf-8").read()
+    para = codigo.count("(403, 429, 503)") >= 2 and "parados" in codigo
+    ok = iv >= 1.0 and para
+    return R("ok" if ok else "fallo", {"intervalo": iv, "para_ante_bloqueo": para},
+             "portadas.intervalo ≥ 1 s y las dos copias paran ante 403/429/503")
+
+
+@comprobacion
+def fuente_con_aporte_unico(c):
+    """Una fuente activa que en los últimos N días no aporta ningún disco que no tenga otra fuente es candidata a apagarse (D.5)."""
+    dias = int(c.umb.get("aporte_unico_dias", 90))
+    desde = (c.hoy - dt.timedelta(days=dias)).isoformat()
+    total, unicos = Counter(), Counter()
+    for d in c.discos:
+        if d.get("fecha", "") < desde:
+            continue
+        ids = {x["id"] for x in d.get("fuentes", [])}
+        for i in ids:
+            total[i] += 1
+            if len(ids) == 1:
+                unicos[i] += 1
+    if not total:
+        return R("sin_datos")
+    activas = [i for i, f in c.fuentes.items() if f.get("activa", True) and f.get("rol") != "lista_anual"]
+    sin = [f"{i}: {total[i]} discos, 0 únicos" for i in activas if total[i] and not unicos[i]]
+    return R("aviso" if sin else "ok", {i: [total[i], unicos[i]] for i in activas if total[i]},
+             f"fuentes sin aporte único en los últimos {dias} días (discos con fecha desde {desde})", sin)
+
+
+@comprobacion
+def intervalo_y_crawl_delay(c):
+    """El intervalo efectivo por web es ≥ el Crawl-delay conocido de su robots.txt (http.py lo lee y lo limita a `crawl_delay_maximo`)."""
+    p = c.config["peticiones"]
+    conocidos = p.get("crawl_delay_conocido") or {}
+    tope = float(p.get("crawl_delay_maximo", 30))
+    base = float(p.get("intervalo_por_defecto", 2))
+    iv = p.get("intervalos") or {}
+    mal = []
+    for host, cd in conocidos.items():
+        efectivo = max(float(iv.get(host, base)), min(float(cd), tope))
+        if efectivo < float(cd):
+            mal.append(f"{host}: intervalo efectivo {efectivo} s < Crawl-delay {cd} s (crawl_delay_maximo {tope})")
+    return R("fallo" if mal else "ok", conocidos, "intervalo efectivo ≥ Crawl-delay de robots.txt", mal)
+
+
+@comprobacion
+def lectura_llega_al_inicio_de_ventana(c):
+    """La fecha más antigua que aporta cada fuente de listados/reseñas no debe quedar por detrás del inicio de ventana
+    sin explicación: si la lectura no llega hasta ahí, faltan discos del principio."""
+    ventana = c.estado_fuentes.get("ventana") or []
+    if not ventana or not c.discos:
+        return R("sin_datos")
+    margen = int(c.config.get("recogida", {}).get("margen_dias_ventana", 45))
+    limite = (dt.date.fromisoformat(ventana[0]) + dt.timedelta(days=margen)).isoformat()
+    minimas = {}
+    for d in c.discos:
+        for x in d.get("fuentes", []):
+            f = x.get("fecha")
+            if f and (x["id"] not in minimas or f < minimas[x["id"]]):
+                minimas[x["id"]] = f
+    cortas = []
+    for i, fe in c.fuentes.items():
+        if not fe.get("activa", True) or fe.get("rol") not in ("listado", "resena") or fe.get("lector") == "sonda":
+            continue
+        m = minimas.get(i)
+        if m and m > limite:
+            cortas.append(f"{i}: su fecha más antigua es {m}, inicio de ventana {ventana[0]}")
+    # F2-02: lo que dice la propia lectura (recoger guarda `fin` y `fecha_min` por fuente en estado_fuentes.json): una fuente paginada
+    # que se paró por tope de páginas o por error y cuya fecha más antigua queda por detrás de donde empezó a leerse no cubre la ventana.
+    cortas += lecturas_que_no_llegan(c.estado_fuentes.get("fuentes") or {}, c.fuentes)
+    return R("aviso" if cortas else "ok", len(cortas), f"fuentes cuya lectura no llega a {limite} (o a su inicio de lectura)", cortas)
+
+
+def lecturas_que_no_llegan(estado_fuentes: dict, fuentes: dict) -> list[str]:
+    """Fuentes cuya lectura terminó por `tope` o `error_http` sin alcanzar la fecha de inicio de lectura (F2-02)."""
+    mal = []
+    for i, e in estado_fuentes.items():
+        if (fuentes.get(i) or {}).get("activa", True) is False or e.get("estado") not in ("ok", None):
+            continue
+        fin, fmin, desde = e.get("fin"), e.get("fecha_min"), e.get("lectura_desde")
+        if fin in ("tope", "error_http") and desde and not (fmin and fmin <= desde):
+            mal.append(f"{i}: la lectura paró por «{fin}» con fecha más antigua {fmin or 'ninguna'}; debía llegar a {desde}")
+    return mal
 
 
 @comprobacion

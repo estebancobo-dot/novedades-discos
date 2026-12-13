@@ -23,6 +23,7 @@ import re
 import sys
 import urllib.parse
 
+from . import candidatos_io
 from .config import RAIZ, cargar_config, ruta
 from .http import Bloqueado, Navegador, Prohibido, guardar_json
 from .resenas import fusionar_resenas
@@ -34,7 +35,8 @@ _RX_NOMBRE = re.compile(r"""name\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s/>]+))""", re
 
 # ------------------------------------------------------------------ texto de Wikipedia
 def _balanceado(texto: str, inicio: int) -> int:
-    """Posición justo después del «}}» que cierra la plantilla que empieza en `inicio` («{{»)."""
+    """Posición justo después del «}}» que cierra la plantilla que empieza en `inicio` («{{»); -1 si nunca se cierra (C2: antes
+    devolvía el final del texto y la plantilla se tragaba el resto del artículo, mezclando discos)."""
     prof, i = 0, inicio
     while i < len(texto) - 1:
         par = texto[i:i + 2]
@@ -49,7 +51,7 @@ def _balanceado(texto: str, inicio: int) -> int:
                 return i
             continue
         i += 1
-    return len(texto)
+    return -1
 
 
 def plantilla(texto: str, nombres: list[str]) -> str | None:
@@ -59,7 +61,7 @@ def plantilla(texto: str, nombres: list[str]) -> str | None:
     if not m:
         return None
     fin = _balanceado(texto, m.start())
-    return texto[m.end():fin - 2]
+    return None if fin < 0 else texto[m.end():fin - 2]
 
 
 def _partir(cuerpo: str) -> list[str]:
@@ -291,9 +293,8 @@ def main(argv: list[str] | None = None) -> int:
     R = config["rutas"]
     hoy = dt.date.today()
     p_cand = ruta(R["candidatos"])
-    with open(p_cand, encoding="utf-8") as f:
-        candidatos = json.load(f)
-    discos = candidatos["discos"] if isinstance(candidatos, dict) else candidatos
+    candidatos = candidatos_io.leer(p_cand)
+    discos = candidatos
     nav = Navegador(config, RAIZ)
     base = cfg.get("articulo", "https://en.wikipedia.org/wiki/{titulo}?action=raw")
     nombres = cfg.get("plantillas") or ["Album ratings", "Music ratings"]
@@ -407,7 +408,7 @@ def main(argv: list[str] | None = None) -> int:
                             "autor": c.get("autor")})
         nuevas += fusionar_resenas(d, resenas, "wikipedia")
     guardar_json(p_cache, cache, ensure_ascii=False, indent=0, sort_keys=True)
-    guardar_json(p_cand, candidatos, ensure_ascii=False, indent=1)
+    candidatos_io.escribir(p_cand, candidatos, indent=1)
     if bloqueo:
         print("!! AVISO: Wikipedia frenó las lecturas; las críticas nuevas quedan para la próxima ejecución.", flush=True)
     print(f"críticas de Wikipedia: {con_tabla} discos con tabla de críticas · {nuevas} reseñas nuevas · "

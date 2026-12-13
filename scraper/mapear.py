@@ -151,6 +151,13 @@ def tiene_palabra_de_genero(etiqueta: str, tax: Taxonomia, extra: list[str]) -> 
                                      "pop", "jazz", "soul", "funk", "tronic", "psych", "goth", "doom", "thrash", "grind"))
 
 
+def auditar_regla_ninguno(mapeo: dict, tax: Taxonomia, extra: list[str]) -> list[str]:
+    """T-M1: etiquetas que la regla «sin palabra de género» dejó en «ninguno» (origen `regla`) y que hoy SÍ llevan una palabra de género
+    (porque el vocabulario creció) o que la regla de palabras resuelve: son los falsos «ninguno» que se pierden en silencio."""
+    return sorted(k for k, v in mapeo.items() if v.get("origen") == "regla" and v.get("subgenero") == "ninguno"
+                  and (tiene_palabra_de_genero(v["etiqueta"], tax, extra) or por_palabras(v["etiqueta"], tax)))
+
+
 def por_palabras(etiqueta: str, tax: Taxonomia) -> str | None:
     """Subgénero cuando la etiqueta contiene, como palabras enteras, un alias único de la taxonomía
     («Finnish Death Metal» → death-metal; «female fronted punk» → punk). Gana el alias más largo; si
@@ -167,6 +174,20 @@ def por_palabras(etiqueta: str, tax: Taxonomia) -> str | None:
     return None
 
 
+def reabrir_ninguno_wikidata(mapeo: dict, cfg: dict, hoy: dt.date) -> int:
+    """T-M3: una respuesta negativa de Wikidata no es definitiva: pasados `reintento_ninguno_wikidata_dias` vuelve a
+    «pendiente», como mucho `reintento_ninguno_maximo` por ejecución (las más viejas primero). Las de origen «regla» no."""
+    dias, tope = int(cfg.get("reintento_ninguno_wikidata_dias", 180)), int(cfg.get("reintento_ninguno_maximo", 200))
+    if dias <= 0 or tope <= 0:
+        return 0
+    limite = (hoy - dt.timedelta(days=dias)).isoformat()
+    viejas = sorted((k for k, v in mapeo.items() if v["subgenero"] == "ninguno" and v.get("origen") == "wikidata"
+                     and v.get("fecha") and v["fecha"] < limite), key=lambda k: mapeo[k]["fecha"])[:tope]
+    for k in viejas:
+        mapeo[k]["subgenero"] = "pendiente"
+    return len(viejas)
+
+
 def main(args: list[str] | None = None) -> int:
     args = sys.argv[1:] if args is None else args
     config = cargar_config()
@@ -174,14 +195,25 @@ def main(args: list[str] | None = None) -> int:
     tax = Taxonomia(cargar_yaml(config["rutas"]["taxonomia"]))
     p = ruta(config["rutas"]["mapeo_etiquetas"])
     mapeo = cargar_mapeo(p)
+    hoy = dt.date.today().isoformat()
+    reabiertas = reabrir_ninguno_wikidata(mapeo, (config.get("mapear") or {}), dt.date.today())
+    if reabiertas:
+        print(f"Reintento escalonado: {reabiertas} «ninguno» de Wikidata con respuesta vieja vuelven a pendiente")
     pend = sorted((k for k, v in mapeo.items() if v["subgenero"] == "pendiente"),
                   key=lambda k: -int(mapeo[k].get("veces") or 0))[:maximo]
-    hoy = dt.date.today().isoformat()
     # 0) Regla sin coste: sin ninguna palabra de género → "ninguno" (nombres, títulos, sellos, lugares).
     #    Revisada a mano en una muestra (28-nov-2026): 3202 de 3776 etiquetas, sin errores en la muestra.
     reglas = cargar_yaml(config["rutas"]["taxonomia"]).get("reglas") or {}
+    extra = [str(x) for x in reglas.get("palabras_de_genero", [])] + [str(x) for x in (config.get("reglas") or {}).get("palabras_de_genero_extra", [])]
+    if "--auditar" in args:      # T-M1: devuelve a «pendiente» los falsos «ninguno» (solo lecturas; no llama a ningún servicio)
+        malos = auditar_regla_ninguno(mapeo, tax, extra)
+        for k in malos:
+            mapeo[k].update({"subgenero": "pendiente", "origen": "", "nota": "auditoría: la regla «sin palabra de género» se equivocó"})
+        if malos:
+            guardar_mapeo(p, mapeo)
+        print(f"Auditoría de la regla «sin palabra de género»: {len(malos)} falsos «ninguno» devueltos a pendiente: {', '.join(malos[:20])}")
+        return 0
     if reglas.get("ninguno_sin_palabra_de_genero", True):
-        extra = [str(x) for x in reglas.get("palabras_de_genero", [])]
         por_regla = [k for k in pend if not tiene_palabra_de_genero(mapeo[k]["etiqueta"], tax, extra)]
         for k in por_regla:
             mapeo[k].update({"subgenero": "ninguno", "origen": "regla", "fecha": hoy,
@@ -214,7 +246,8 @@ def main(args: list[str] | None = None) -> int:
         print(f"LLM ({llm.modelo}): {len(respuestas)} etiquetas · {llm.uso}" + (f" · error: {llm.error}" if llm.error else ""))
         pend = [k for k in pend if mapeo[k]["subgenero"] == "pendiente"]
     else:
-        print("LLM: sin clave configurada; se usa solo Wikidata")
+        print("LLM: apagado en la configuración o sin clave (Claude entra por el workflow); se usa solo Wikidata"
+              if not (cfg_llm.get("activo", True)) else "LLM: sin clave configurada (Claude entra por el workflow); se usa solo Wikidata")
     # 2) Wikidata para lo que quede
     wd = Wikidata(Navegador(config, RAIZ))
     hechas = sin_respuesta = con_sub = 0

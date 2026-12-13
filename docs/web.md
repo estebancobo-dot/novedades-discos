@@ -809,6 +809,148 @@ N9.60 (etiquetas de periodo iguales), N9.61 (error de carga con «Reintentar»).
 ---
 
 <!-- fundido desde docs/analisis-ux-nuestra-web.md el 13-dic-2026 -->
+## Lo mejor, Próximos, Mi música, buscador, filtros, géneros, cabecera y leyenda — elemento a elemento (N9.53, 13-dic-2026)
+
+Completa N9.53 junto a las secciones «Ficha del álbum» y «Listado principal». Mirado en la **web publicada** (capturas móvil 412 px y escritorio 1280 px,
+claro y oscuro, de `tests/e2e/auditoria_visual.cjs`) contra lo que aplica de AllMusic, AOTY, RYM, New Music Tracker (NMT), Metacritic, Pitchfork y los
+estándares (WCAG 2.2, APG, NN/g). Lo que ninguna referencia tiene se marca «nuestra ventaja». Decisión: **ya** / **hecho ahora** / **propuesta Pn** (tarea nueva,
+en el informe de N9.83 para que se apunte) / **descartar (motivo)**.
+
+### Lo mejor (clasificación)
+
+| # | Elemento | Referencias | Nuestra web (visto) | Decisión |
+|---|---|---|---|---|
+| L1 | Año + periodo (Año/Mes/Semana) | Metacritic: «by year»; AOTY: «Top of the year / month» | selector de año y tres botones; «LO MEJOR DE 2026 · TOP 100» | ya |
+| L2 | Explicación de cómo se ordena | Ninguna lo dice en pantalla (AOTY lo oculta en «Ayuda») | párrafo de 4 líneas antes del primero (transparencia pedida por el usuario) | ya (nuestra ventaja) |
+| L3 | Posición, portada, título (2 líneas), artista, fecha y género | AOTY: posición grande + cuadro de nota | los cinco presentes; títulos de 2 líneas sin cortarse («you seem pretty sad for a girl so in love» entero) | ya |
+| L4 | Nota en cuadro de color + nº de reseñas y de listas | AOTY: «84 · 13 ratings»; Metacritic: cuadro verde/amarillo/rojo | cuadro 7,7 / 8,8 / 9,0 y «9 reseñas en 21 listas» | ya |
+| L5 | Insignia «Imprescindible» | Metacritic «Must-See»; AOTY «Must hear» | etiqueta con borde (nota ≥ 8 con ≥ 3 reseñas); el 1.º de la lista (7,7) no la lleva y los siguientes sí: coherente con la regla escrita | ya |
+| L6 | «Un disco por artista» | ninguna | casilla de 24 px (era 13) | ya (nuestra ventaja) |
+| L7 | Filtrar por género dentro del ranking | AOTY, Metacritic: sí | las pestañas de familia de arriba filtran el ranking (Country, Folk…) | ya |
+| L8 | Orden alternativo (por nota de usuarios, por fecha) | Metacritic: Metascore / fecha / user score | no hay | descartar: la nota de usuarios no existe (N9.30) y por fecha ya está Novedades |
+
+### Próximos
+
+| # | Elemento | Referencias | Nuestra web (visto) | Decisión |
+|---|---|---|---|---|
+| P1 | Calendario del mes con portada y contador por día | AOTY «Upcoming»: lista por día; ListenBrainz: línea de tiempo | rejilla L–D con portada y contador; número del día en pastilla blanca (se lee sobre cualquier portada) | ya (N9.9) |
+| P2 | «Muy esperados» | AOTY: «Most anticipated» | segundo botón; misma pantalla con lista | ya |
+| P3 | Aviso «Toca un día para ver sus discos» | NN/g: decir qué se puede hacer | frase de 13 px bajo el calendario; el resto de la pantalla queda vacío (≈ 400 px a 412 px de ancho) | descartar: abrir un día de oficio movería la pantalla; la frase basta |
+| P4 | Días sin discos | AOTY: no los lista | cuadro blanco sin portada; los pasados se ven con la portada atenuada | ya |
+| P5 | Suscripción al calendario (.ics) | Freshwax (GitHub) | está en Filtros → Suscribirse | ya |
+
+### Mi música
+
+| # | Elemento | Referencias | Nuestra web (visto) | Decisión |
+|---|---|---|---|---|
+| M1 | Guardar como «Escuchar luego / Favorito / Escuchado» | NMT: «Listen later»; AOTY: «Spin list»; Musicboard: biblioteca | tres estados en la ficha; pantalla «Mi música» con pestañas | ya |
+| M2 | Estado vacío con salida | NN/g: el vacío lleva un botón | frase + botón «Ver novedades» (N9.5); sin controles que no sirven | ya |
+| M3 | Copia de seguridad | ninguna (todas piden cuenta) | exportar/importar en el pie | ya (nuestra ventaja: sin cuenta) |
+| M4 | Cuentas y sincronización | AOTY, RYM, Musicboard | no | descartar: requiere servidor y datos personales; el usuario no lo pide |
+
+### Buscador
+
+| # | Elemento | Referencias | Nuestra web (visto) | Decisión |
+|---|---|---|---|---|
+| B1 | Sugerencias agrupadas y tipificadas (APG combobox) | NMT, AOTY, RYM | «ARTISTA · Don Williams · 3 discos» / «DISCO · título · artista»; flechas, Enter, Escape | ya |
+| B2 | Ancho de la lista en escritorio | NMT: del ancho del cuadro | **mide 1.250 px**: tipo y nº de discos quedan a 1.000 px | **hecho ahora** (520 px a la derecha, ≥ 900 px) |
+| B3 | Tab con la lista abierta | APG: Tab cierra el popup | seguía abierta y tapaba lo que recibía el foco (WCAG 2.4.11) | **hecho ahora** (X138) |
+| B4 | Sin resultados | NN/g | texto, qué se buscó, «¿Quisiste decir…?» y «Quitar filtros» dentro (N9.4) | ya |
+| B5 | Búsqueda sin chips de fechas marcados | — | sin «Reciente» marcado al buscar (N9.4) | ya |
+| B6 | Historial de búsquedas | RYM: no; AOTY: no | no | descartar: ninguna referencia lo tiene |
+
+### Filtros
+
+| # | Elemento | Referencias | Nuestra web (visto) | Decisión |
+|---|---|---|---|---|
+| F1 | Hoja inferior por lotes con «Ver N discos» fijo | Baymard: botón con el resultado; NN/g | «Limpiar» y «Ver 3497 discos» fijos abajo | ya |
+| F2 | Una sola sección «Fechas» (chips + Año y mes + Desde/Hasta) | RYM: año y década | una cabecera «Fechas» (N9.8); «Año y mes» plegado | ya |
+| F3 | Nota mínima | AOTY: 6+/7+/8+ | chips «Cualquiera / 6+ / 7+ / 8+» | ya |
+| F4 | Campos con borde distinguible (WCAG 1.4.11) | WCAG 2.2 | **borde a 1,35:1 en Desde/Hasta, Sello, País, selects y buscador** | **hecho ahora** (3,7:1 claro, 3,8:1 oscuro; X138) |
+| F5 | Foco dentro de la hoja (APG diálogo) | APG | el foco podía salir a la página de detrás (tapada por el velo) | **hecho ahora**: lo de detrás pasa a `inert`, el foco entra en «×» y vuelve a «Filtros» al cerrar |
+| F6 | Contador de filtros activos en el botón «Filtros» | Baymard: sí | no (las etiquetas aparecen debajo, FIL-3) | propuesta P1: «Filtros · 2» cuando haya filtros distintos de los de fábrica |
+| F7 | «Reseñado por» (medio) | RYM: no; ninguna | N9.62 en código; solo aparece cuando el índice lleva `medios` (espera a datos) | ya (código) |
+| F8 | Región y fecha en formato local | — | el selector de fecha usa el formato del navegador (mm/dd/aaaa en un Chrome en inglés) | descartar: es del sistema, no se puede fijar sin librería |
+
+### Géneros
+
+| # | Elemento | Referencias | Nuestra web (visto) | Decisión |
+|---|---|---|---|---|
+| G1 | Árbol de géneros con descripción y recuento | RYM: sí, con más niveles | familia → subgénero con descripción de 2–3 líneas y recuento | ya (nuestra ventaja: descripción en cada uno) |
+| G2 | Saltos entre familias | RYM: índice lateral | fila de 8 chips arriba (N9.10) | ya |
+| G3 | Destino activo en la barra inferior | G7 | ninguno activo en Géneros | ya (N9.10) |
+| G4 | Géneros no cerrados / nuevos | — | taxonomía cerrada por regla del usuario | descartar (regla) |
+
+### Cabecera y navegación
+
+| # | Elemento | Referencias | Nuestra web (visto) | Decisión |
+|---|---|---|---|---|
+| C1 | Marca + buscador + Filtros + 4 destinos | Pitchfork, Metacritic: una barra | escritorio: una sola fila con los 4 destinos (N9.12); móvil: marca y buscador arriba, barra inferior de 4 | ya |
+| C2 | Barra inferior (móvil) | G7 / Material 3: 3–5 destinos | 4 destinos con icono y texto de 13 px | ya |
+| C3 | Pestañas de familia con indicio de que se deslizan | NN/g: pista de scroll | degradado en el borde, activa siempre visible (N9.3) | ya |
+| C4 | Cabecera fija que no tape el foco (WCAG 2.4.11) | WCAG 2.2 | medido tabulando 24 veces en 15 pantallas: ningún control queda tapado por la cabecera o la barra | ya |
+| C5 | Idioma es/en | — | selector en el pie; la página se traduce entera | ya |
+
+### Leyenda y pie
+
+| # | Elemento | Referencias | Nuestra web (visto) | Decisión |
+|---|---|---|---|---|
+| Y1 | Leyenda de marcas | AOTY: «Ayuda» aparte | hoja «Qué significa cada marca» (nota, puntos de fama, Destacado, Directo, En Mi lista) | ya (nuestra ventaja) |
+| Y2 | Cierre y foco | APG diálogo | Escape cierra y el foco vuelve a «¿Qué significan las marcas?» (N9.22) | ya |
+| Y3 | Pie: Informe, Fuentes, RSS, copia | Pitchfork: enlaces legales | enlaces de ≥ 24 px de alto (N9.7) | ya |
+
+**Resumen.** 43 elementos mirados: 32 ya estaban, 4 se han hecho ahora (B2, B3, F4, F5), 1 propuesta (P1) y 6 se descartan con motivo. El contador «Filtros · N» (P1)
+queda como tarea nueva solo-web.
+
+### Contraste y foco visible, pantalla por pantalla (N9.24, 13-dic-2026)
+
+Medido con `tests/e2e/auditoria_visual.cjs` (axe-core + cálculo propio) en las 15 pantallas de arriba × móvil/escritorio × claro/oscuro, con datos reales; resultado por
+pantalla en **`data/contraste_foco.yaml`** (se regenera con el mismo script; lo comprueba `tests/test_contraste_foco.py`). Criterios: 1.4.3 (texto ≥ 4,5:1), 1.4.11
+(borde de campos ≥ 3:1), 2.4.7 (contorno al tabular, 24 Tab por pantalla), 2.4.11 (el enfocado no queda tapado), 2.5.8 (≥ 24 px) y letra ≥ 13 px.
+
+| Criterio | Antes (web publicada, 13-dic) | Después (con los arreglos de hoy, en local) | Qué se hizo |
+|---|---|---|---|
+| 1.4.3 texto < 4,5:1 (axe) | **0** en las 60 combinaciones | **0** | nada que arreglar (los «1,20» de la herramienta propia eran cabecera semitransparente: falsos positivos, axe no los da) |
+| 1.4.11 borde de campos < 3:1 | **72** campos (buscador, selectores de orden, año, país, idioma, sello, fechas y «mi servicio» a 1,2–1,6:1) | **0** (3,7:1 claro, 3,8:1 oscuro) | variable `--borde-campo` en `styles.css` aplicada a todos los campos (X138) |
+| 2.4.11 foco tapado | **20** paradas: con los filtros abiertos el Tab salía a la página tapada por el velo; con las sugerencias abiertas el foco caía bajo la lista | **0** | filtros: lo de detrás pasa a `inert`, el foco entra en «×» y vuelve a «Filtros» al cerrar; sugerencias: Tab las cierra (X138) |
+| 2.4.7 sin contorno al tabular | 10 paradas: 8 eran el botón de la tarjeta (el contorno está en su portada: falso positivo de la herramienta, ya medido en el hijo) y 2 las fechas «Desde/Hasta» | **0** (la 4.ª parada de cada fecha es el botón nativo del calendario, que dibuja su foco) | contorno explícito en fechas, sello, país e idioma |
+| 2.5.8 controles < 24 px | **0** | **0** | — |
+| Letra < 13 px | **0** | **0** | — |
+
+Límites honestos: axe no puede calcular el contraste sobre imágenes (las insignias sobre portadas salen como «incompleto», no como fallo; el número del día del calendario lleva
+pastilla opaca por N9.9); el foco se midió en modo claro y con teclado, no con lector de pantalla; 1.4.11 solo se mide en campos, no en iconos sueltos (los de la barra
+inferior llevan texto al lado). Después = en local; se repite sobre la web publicada cuando se despliegue (`python -m scraper.verificacion` da ✗ a N9.24 hasta entonces).
+
+### Visto en vivo: ficha del álbum y listado (13-dic-2026)
+
+Columna «visto en vivo» de las dos tablas anteriores, por tarea: la marca está en el archivo **publicado** (`python -m scraper.verificacion`, 13-dic) y, con datos reales, la auditoría de `tests/e2e/auditoria_visual.cjs` sobre la web publicada midió en tarjetas, lista, tabla y ficha (móvil 412 y escritorio 1280, claro y oscuro): letra menor de 13 px **0**, controles menores de 24 px **0**, texto partido **0** (salvo textos solo para lectores de pantalla), contraste de texto con axe **0 fallos**, desborde horizontal **0**, errores de consola 0.
+
+| Tarea | Qué se ve | En la web publicada (13-dic) |
+|---|---|---|
+| N9.47 | Tarjetas: insignia «Destacado» sobre la portada | ✓ visto en vivo, 13-dic |
+| N9.50 | Listado: letra mínima de 13 px en todas las pantallas | ✓ visto en vivo, 13-dic |
+| N9.51 | Controles de la ficha de al menos 24 px de alto | ✓ visto en vivo, 13-dic |
+| N9.54 | Orden «Más escuchados» y «Artista (A–Z)» | ✓ visto en vivo, 13-dic |
+| N9.56 | Orden «Más recientes»: los anunciados (fecha futura) van aparte, no arriba | ✓ visto en vivo, 13-dic |
+| N9.57 | Tarjeta: el género en su propia línea, sin «…» | ✓ visto en vivo, 13-dic |
+| N9.58 | Botón «Destacados» a la vista junto a los periodos | ✓ visto en vivo, 13-dic |
+| N9.59 | Tabla en móvil: título del disco visible entero | ✓ visto en vivo, 13-dic |
+| N9.60 | Mismas etiquetas de periodo en la barra y en el panel | ✓ visto en vivo, 13-dic |
+| N9.61 | Error de carga con botón «Reintentar» | ✓ visto en vivo, 13-dic |
+| N9.63 | Ficha: «Escuchar» y «Comprar» antes de «Qué dice la crítica» | ✓ visto en vivo, 13-dic |
+| N9.64 | Ficha: títulos de sección al mismo nivel | ✓ visto en vivo, 13-dic |
+| N9.65 | Ficha: listas de fin de año plegadas con «Ver las N listas» | ✓ visto en vivo, 13-dic |
+| N9.66 | Ficha: separación de 30 px antes de «Qué dice la crítica» | ✓ visto en vivo, 13-dic |
+| N9.67 | Ficha: selector «Mi servicio de escucha» con estilo | ✓ visto en vivo, 13-dic |
+| N9.68 | Aviso de fecha: «Fecha confirmada por una sola fuente» | ✓ visto en vivo, 13-dic |
+| N9.69 | Reseñas: «hace 1 mes» en singular | ✓ visto en vivo, 13-dic |
+| N9.25 | Abre cualquier disco: bloque de datos Tipo / Fecha / Sello / Duración / Oyentes bajo la nota | ✓ visto en vivo, 13-dic |
+| N9.26 | En la ficha, botones de escuchar y comprar altos, con un círculo de color con la inicial | ✓ visto en vivo, 13-dic |
+| N9.27 | Al final de la ficha: «Avisar de un error en esta ficha» | ✓ visto en vivo, 13-dic |
+| N9.28 | En «Qué dice la crítica», cada fecha lleva «hace N d / meses» | ✓ visto en vivo, 13-dic |
+| N9.19 | En «Parecidos» de la ficha, cada fecha en una sola línea | ✓ visto en vivo, 13-dic |
+| N9.41 | Ficha: letra de 16 px y nombres de medio enteros (DIY, Exclaim!, The Guardian) | ✓ visto en vivo, 13-dic |
+
 ## Nuestra web, parte por parte — capturas y medidas (N9.15, 12-dic-2026)
 
 Medido con `tests/e2e/capturas_n9b.cjs` (Playwright, datos reales, móvil 412 px ×2 y escritorio 1280 px). Las capturas se guardan en `docs/capturas/n9b/` (no se suben a git) y las medidas en `docs/capturas/n9b/medidas.json`. Complementa `tests/e2e/capturas_n9.cjs` (portada, Lo mejor, Próximos, Mi música, Géneros, artista, búsqueda, ficha, filtros). **Esto es medición y observación: aún no hay decisiones de cambio (eso es N9.17).**
@@ -1273,7 +1415,7 @@ Sin datos nuevos (cada una con prueba en `site/` + requisito en `data/requisitos
 | A11 | Tipo, orden y búsqueda de la discografía en la dirección (`?dtipo=&dorden=&dq=`), sin el `desde=` vacío | Medido: URL ensucia y el filtro no se comparte ni sobrevive a la recarga | prueba de recarga con filtro | 1 **Estado (13-dic): hecha en código (X128); pendiente de comprobar en la web publicada.** |
 | A12 | Aviso «Mostrando 100: MusicBrainz limita; ver el resto» con enlace a MusicBrainz | Medido: tope de 100 sin avisar | prueba con Merzbow | 1 **Estado (13-dic): hecha en código (X127); pendiente de comprobar en la web publicada.** |
 | A13 | Escritorio: ancho máximo del contenido y cabecera a dos columnas (foto y datos a un lado, resumen a otro), nota y año cerca del título | Medido en captura: contenido a 1.248 px de ancho; discografía a todo el ancho **sin medir** | capturas 1280 px + requisitos de la fase W | 2 **Estado (13-dic): hecha en código (X129); pendiente de comprobar en la web publicada.** |
-| A14 | Presupuesto de rendimiento del artista: LCP ≤ 2,5 s y ≤ 1,2 MB en la publicada al abrir `?artista=` | Medido: 1,9 MB | `rendimiento.cjs` con caso de artista | 1 **Estado (13-dic): presupuesto escrito y medida añadida (X129); se cumplirá con B2; pendiente de comprobar en la web publicada.** |
+| A14 | Presupuesto de rendimiento del artista: LCP ≤ 2,5 s y ≤ 1,2 MB en la publicada al abrir `?artista=` | Medido: 1,9 MB | `rendimiento.cjs` con caso de artista | 1 **Estado (13-dic): presupuesto escrito y medida añadida (X129); con B2 mide 214 KB y LCP 0,8 s en local (límite nuevo `artista_directo_kb_max: 260`); pendiente de comprobar en la web publicada.** |
 | A15 | Verificar el contraste de «★ Destacado» y «Directo» sobre la portada con axe real (no mi cálculo) | Posible falso positivo 1,12:1, sin confirmar | axe-core sobre `?artista=Deerhoof` y `?artista=Merzbow` | 1 **Estado (13-dic): hecha (X130): axe sin fallos; el 1,12:1 era falso positivo, el fallo real era el contador del chip activo (arreglado); pendiente de comprobar en la web publicada.** |
 | A16 | `region aria-live` solo en el contador de resultados, no en todo `main` | Cada repintado anuncia la página entera | prueba de DOM: `main` sin `aria-live` | 1 **Estado (13-dic): hecha en código (X123); pendiente de comprobar en la web publicada.** |
 
@@ -1281,8 +1423,8 @@ Dependen de datos o del generador (no solo de la web):
 
 | # | Qué | Depende de | Cómo se valida | Esfuerzo |
 |---|---|---|---|---|
-| B1 | Página estática por artista `a/<clave>.html` con título, `og:*` y `canonical`, como las fichas de disco | `scraper/web.py` (generador), 8.240 ficheros pequeños | `og:title` y `canonical` presentes; prueba en `tests/` | 2 |
-| B2 | Abrir un artista directo sin pedir `inicio.json` ni dos años de discos: un fichero por artista con sus discos nuestros (los `discos` ya están en `site/data/artistas/<clave>.json` solo como ids) | `scraper/web.py` | publicada: ≤ 150 KB al abrir `?artista=` | 3 |
+| B1 | Página estática por artista `a/<clave>.html` con título, `og:*` y `canonical`, como las fichas de disco | `scraper/web.py` (generador), 10.642 ficheros pequeños (11,9 MB en total; 1,1 KB de media) | `og:title` y `canonical` presentes; prueba en `tests/` | 2 **Estado (13-dic): hecha en código (X140, `tests/test_web_artista.py`); `canonical` y `og:image` solo con `URL_WEB` (lo pone `semanal.yml`). La página lleva la lista de discos en el HTML y pasa a `?artista=` con JavaScript (sin `meta refresh`, para que quien rastrea vea el contenido). No hay `sitemap.xml` (sin hacer); los botones «Compartir» siguen compartiendo `?artista=`. Pendiente de comprobar en la web publicada.** |
+| B2 | Abrir un artista directo sin pedir `inicio.json` ni dos años de discos: un fichero por artista con sus discos nuestros (los `discos` ya están en `site/data/artistas/<clave>.json` solo como ids) | `scraper/web.py` | publicada: ≤ 150 KB al abrir `?artista=` | 3 **Estado (13-dic): hecha en código (X140). Cada `artistas/<clave>.json` lleva `d` (sus discos en el formato del índice; también los 2.402 artistas sin ficha de MusicBrainz, ahora con fichero) y hay `data/base.json` (el inicio sin discos, 27 KB, 7 KB comprimido). `?artista=` pide solo `base.json` + el fichero (3 KB) y baja `inicio.json` cuando se sale del artista, se abre el panel o se busca. Medido en local con gzip (móvil 4G, CPU ×4 y escritorio): 1.911 KB → 214 KB (−89 %); LCP móvil 1.616 → 792 ms, móvil lento 4.380 → 1.908 ms, tareas largas 170 → 4 ms. NO llega a ≤ 150 KB: de los 214 KB, ~85 son las portadas de la previa de la portada (`index.html` las pide también con `?artista=`), unos 40 las del propio artista y ~54 el código; para bajar de 150 hay que dejar de pedir la previa en las páginas de artista (sin hacer: toca la precarga de F1/F3). Un nombre que no existe sigue bajando todo (1,8 MB). Pendiente de comprobar en la web publicada.** |
 | B3 | Separar colaboraciones («A & B») en artistas, para que «Elton John» reúna sus discos | Datos de MusicBrainz por MBID (436 ficheros afectados) | prueba con 3 casos de colaboración | 3 |
 | B4 | Mostrar parecidos, foto y fans en la publicada | N9.31, N9.35 y N9.39 (publicación con datos) | `python -m scraper.verificacion` | ya apuntadas |
 | B5 | Biografía y singles | N9.40 y N9.38 | ya apuntadas | ya apuntadas |
@@ -1532,5 +1674,54 @@ Decisiones y límites (honestos):
 - **webp de 500 px en lugar de 350 px** como mayor tamaño del juego de imágenes: pesa 37 KB (el jpg de 350 px pesaba 39 KB) y no baja la nitidez en pantallas 3×; el de 350 px queda como paso intermedio.
 - La medida usa portadas simuladas: es estable, pero un LCP con la red real no sale de ahí (con `--real` en el proxy de la sandbox salió 1,9 s en 4G; el objetivo «LCP ≤ 1 s» queda **sin comprobar** hasta medir la web publicada).
 - El cargador espera 150 ms: tras parar el scroll, las portadas llegan ~0,3 s después (antes llegaban todas, pero tarde y con cola); es el precio de no pedir las que se pasan de largo.
+
+### (f) Medido en la web PUBLICADA (13-dic-2026, https://estebancobo-dot.github.io/novedades-discos/)
+
+Tras el último despliegue (N9.94 incluido), con `node tests/e2e/rendimiento.cjs <url>` (CPU y red del perfil; una ejecución) y `node tests/e2e/fluidez.cjs --url <web>` (mediana de 3, portadas simuladas a 9 Mbit/s):
+
+| Acción | Móvil 412 px (CPU ×4, 4G): ms · LCP ms · KB · CLS · tareas largas ms | Móvil lento (CPU ×6, 1,6 Mbit/s): ms · KB · tareas largas | Escritorio 1280 px: ms · LCP · KB · CLS |
+|---|---|---|---|
+| Carga en frío | 1671 · 760 · 1455 · 0.017 · 129 | 5839 · 620 · 175 | 213 · 144 · 1455 · 0 |
+| Primer scroll | 2516 · 760 · 269 · 0.017 · 198 | 2518 · 1120 · 175 | 2513 · 144 · 116 · 0 |
+| Abrir ficha | 277 · 760 · 130 · 0.017 · 285 | 399 · 131 · 306 | 89 · 144 · 131 · 0 |
+| Abrir artista (desde el listado) | 2630 · 760 · 45 · 0.017 · 353 | 2780 · 30 · 731 | 2531 · 144 · 44 · 0 |
+| Recarga en caliente | 393 · 140 · 0 · 0 · 75 | 595 · 0 · 167 | 85 · 60 · 0 · 0 |
+| Cambiar filtro | 1707 · 140 · 0 · 0 · 182 | 1747 · 0 · 200 | 1549 · 60 · 0 · 0 |
+| Abrir ?artista= directo | 3209 · 2896 · 1956 · 0.014 · 188 | 4543 · 579 · 445 | 435 · 440 · 1989 · 0.106 |
+
+Los «ms» de primer scroll, abrir artista y cambiar filtro incluyen una espera fija del script (2,5 / 2,5 / 1,5 s): no son latencia de la web; valen los KB, el LCP, el CLS y las tareas largas.
+
+Fluidez publicada (`fluidez.cjs --url`, 16 límites de `data/presupuesto_rendimiento.yaml`): **16 de 16 se cumplen** — portadas rotas 0, destellos 0, imágenes recreadas al navegar 0 (carga: 1 de 2), salto de maqueta 0 px, CLS 0, LCP 516 ms (límite 1.500), pasos de pintado 3, portadas pintadas a 250 ms 67 % / a 1 s 100 %, 792 KB en el scroll rápido (límite 1.100), LoAF máximo 135 ms (300), portada de la ficha pintada a los 165 ms (400), clic más lento 48 ms (200). El «LCP ≤ 1 s en 4G» de N9.94 queda comprobado con portadas simuladas (516 ms); con portadas reales desde esta sandbox no es fiable (proxy), así que no se afirma más.
+
+Qué cumple y qué no, frente a lo que pedían N9.73–N9.80 (en el móvil medio salvo que se diga):
+
+| Tarea | Pedía | Medido publicado | Resultado |
+|---|---|---|---|
+| N9.73 | CLS de la carga = 0 | 0,017 en carga en frío móvil (0 en recarga); fluidez: 0 | **casi**: 0,017 es «bueno» (< 0,1); lo que queda lo mide fluidez.cjs con 0 |
+| N9.74 | recarga en caliente LCP ≤ 0,3 s y < 5 peticiones | LCP 140 ms (móvil), 60 ms (escritorio); 11 peticiones, 0 KB | LCP **sí**; las 11 peticiones son comprobaciones condicionales (304) de 0 KB: el límite «< 5» no se cumple en número, sí en coste. **13-dic (N9.95): medido con un servidor que cuenta lo que le llega, una recarga con la caché HTTP fresca (< 10 min) solo llega al servidor 2 veces (`/` y `sw.js`, ambas 304): los datos salen de la caché del navegador; las «11 peticiones» de `rendimiento.cjs` incluyen las servidas de caché. Servir los datos desde el service worker no cambia nada (se probó y se descartó: mismas 2 peticiones). Lo que quedaría es la comprobación tras los 10 min (1 ida y vuelta por archivo): solo se evita con «stale-while-revalidate» de los datos, que enseñaría datos de la visita anterior; no se hace.** |
+| N9.75 | primer scroll ≤ 100 KB y ficha ≤ 100 KB en móvil lento | scroll 1.120 KB (móvil lento; 269 en el medio); ficha 131 KB | **no**: el límite de 100 KB no cuenta las portadas, que son lo que más pesa; el límite real de portadas es `fluidez_scroll_kb_max` (792 medido). La ficha pesaba 131 KB. **13-dic (N9.95, en local): la portada grande de la ficha va en webp 600 px (47 KB en vez de 86 KB en jpg, medido contra Deezer) y los vecinos ya no precargan una jpg 250 repetida: ficha 131 → 46–47 KB en móvil medio, lento y escritorio. Pendiente de comprobar en la publicada.** |
+| N9.76 | tareas largas ≤ 100 ms por acción en móvil lento | ficha 306, artista 731, filtro 200 | **no** en el móvil lento (CPU ×6); en el medio: ficha 285, artista 353. El JavaScript de la ficha es pequeño; lo largo es maquetar y decodificar. **13-dic (N9.95, perfil de CPU ×4 en local): ninguna tarea pasa de 99 ms con el móvil medio; lo largo es `showModal` (47 ms) y el análisis de los dos JSON de año (2,3 y 2,6 MB, 54 y 90 ms), que se pide tras el primer gesto: ahora en un hueco (`requestIdleCallback`) y no en pleno gesto. Suma de tareas largas en el móvil medio (una sola ejecución, ruido ±30 %): ficha 436 → 271, artista 535 → 283, carga 220 → 114; en el móvil lento 395 → 353 y 811 → 382. Sigue sin cumplirse ≤ 100 ms por acción en el móvil lento.** |
+| N9.77 | abrir ficha tras hover ≤ 150 ms | abrir ficha 277 ms (móvil medio), 89 ms (escritorio) | escritorio **sí**; móvil medio 277 ms **no** (tocar no tiene hover) |
+| N9.80 | abrir ficha ≤ 150 KB sin bajar el año | 130–131 KB | **sí** (el «puesto del año» en el detalle espera a que la carga regenere `discos.json`: depende de datos) |
+| N9.88 (A14) | ?artista= directo ≤ 1,2 MB y LCP ≤ 2,5 s | 1.956 KB y LCP 2.896 ms (móvil medio) | **no** en la publicada (pide el índice entero). **13-dic (N9.95, B2, en local): 214 KB y LCP 0,8 s (móvil medio); se comprobará al publicar.** |
+| Escritorio | CLS ?artista= directo | **0,106** (por encima de «bueno» 0,1) | **corregido hoy** (X139): sin pestañas ni atajos de fecha desde el primer pintado, barra de página y ancho de 1.040 px reservados, margen colapsado del «Cargando…» anulado: 0,106 → 0,001 en local; se comprobará en la publicada tras el despliegue |
+
+### (g) N9.96–N9.98 (13-dic-2026): artista directo ligero, sitemap, «Filtros · N» y tareas largas
+
+Medido en local con `rendimiento.cjs` (servidor con gzip, datos reales de la rama `datos`, una ejecución; el ruido de las tareas largas es ±30 %). Antes = `main` antes del cambio; después = con el cambio.
+
+| Medida | Antes | Después |
+|---|---|---|
+| `?artista=Deerhoof` directo, móvil medio: KB por la red · peticiones · LCP | 242 · 13 · 816 ms | **145** · 9 · 724 ms (objetivo ≤ 150) |
+| Igual, móvil lento (CPU ×6, 1,6 Mbit/s) | 242 KB · LCP 1.884 ms | 115 KB · LCP 1.404 ms |
+| `?artista=` que no existe, móvil medio | 1.894 KB (prueba aparte; en rendimiento.cjs 578) · 14 peticiones | **91 KB** · 6 peticiones (límite 260) |
+| Carga en frío, móvil medio: LCP · CLS · KB | 1.576 ms · 0,043 · 1.535 | 536 ms · 0,017 · 1.438 |
+| Tareas largas (suma de lo que pasa de 50 ms), móvil medio: ficha · artista desde listado · cambiar filtro · primer scroll | 246 · 255 · 126 · 154 | **186 · 191 · 52 · 98** |
+| Móvil lento: ficha · artista · filtro | 319 · 360 · 179 | 328 · 375 · 174 (sin cambio: es maquetar y decodificar) |
+
+- **N9.96.** Las 6 portadas de la previa de `index.html` (y sus precargas) iban siempre, aunque se abriera un artista (unos 85 KB). Ahora van dentro de un `<template>` (el navegador no descarga lo que hay dentro) y un script en línea las pone en la página solo si la dirección no lleva `?artista=`, filtro ni `#disco=`. Un artista que no existe ya no cae al camino largo (`inicio.json` + todos los años = 1,8 MB): con `base.json` y sin fichero del artista se enseña «no tenemos discos de…» al instante. El límite `artista_directo_kb_max` baja de 260 a **150** y se añade `artista_inexistente_kb_max: 260` (`data/presupuesto_rendimiento.yaml`); `rendimiento.cjs` mide los dos casos. Requisito X141.
+- **N9.97.** `scraper/web.py` escribe `site/sitemap.xml` (la portada y las 10.642 páginas `a/<clave>.html`, con `URL_WEB` delante) y `site/robots.txt` con la línea `Sitemap:`. El botón «Compartir» del artista comparte `…/a/<clave>.html` (con título y vista previa propios; ella pasa a `?artista=`). Requisito X142 (prueba: el sitemap lista todas las claves de `site/a/`).
+- **N9.98.** El botón de filtros dice «Filtros · 2» (número como texto del propio botón, sin pastilla aparte; sin filtros solo «Filtros»); mide 94 × 44 px a 412 px. Requisito X143.
+- **Tareas largas del móvil (pendiente de §(f)).** El JSON de cada año (2,3 y 2,6 MB; `r.json()` = 54 y 90 ms de una tarea) lo lee ahora un Worker y devuelve los discos en trozos de 250; el hilo principal solo los normaliza y mezcla en tareas cortas (sin Worker o si falla, se lee como antes). Resultado: la suma de tareas largas baja (tabla). `showModal` (47 ms) **no se ha trocado**: es el recálculo de estilos al abrir la capa superior de `<dialog>` con el listado detrás, y no se puede dividir; con CPU ×4 sigue por debajo de 100 ms. En el móvil lento (CPU ×6) siguen sin cumplirse ≤ 100 ms por acción.
 
 <!-- fin N9.91 -->

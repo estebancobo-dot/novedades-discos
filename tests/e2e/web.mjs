@@ -2410,6 +2410,7 @@ for (const esquema of ['light', 'dark']) {
 // X87 (N9.46): al abrir una dirección de artista o de ficha no se ve el listado inicial precargado, sino «Cargando…»
 {
   const ctx = await ctxN9(); const p = await ctx.newPage();
+  await p.route(/\/data\//, async rt => { await new Promise(x => setTimeout(x, 800)); rt.continue(); });      // N9.96: sin la previa la web es más rápida y acababa antes de mirar: los datos tardan a propósito
   await p.goto(BASE + '?artista=Prueba', { waitUntil: 'domcontentloaded' });
   const r = await p.evaluate(() => { const pv = document.querySelector('.previa'), es = document.querySelector('#estado');
     return { previa: pv ? getComputedStyle(pv).display : 'no hay', estado: es ? getComputedStyle(es).display : 'no hay', cls: document.documentElement.classList.contains('sin-previa') }; });
@@ -2417,7 +2418,7 @@ for (const esquema of ['light', 'dark']) {
   const inicio = await p.evaluate(() => { const pv = document.querySelector('.previa'); return pv ? getComputedStyle(pv).display : 'no hay'; });
   const p2 = await ctx.newPage(); await p2.goto(BASE + '#disco=x-y', { waitUntil: 'domcontentloaded' });
   const ficha = await p2.evaluate(() => document.documentElement.classList.contains('sin-previa'));
-  comprobar(r.cls && r.previa === 'none' && r.estado === 'block' && inicio !== 'none' && ficha, `N9.46: con ?artista= el listado inicial no se ve (${r.previa}) y sale «Cargando» (${r.estado}); con #disco= también (${ficha}); la portada normal sí lo enseña (${inicio})`, 'X87');
+  comprobar(r.cls && (r.previa === 'none' || r.previa === 'no hay') && r.estado === 'block' && inicio !== 'none' && ficha, `N9.46: con ?artista= el listado inicial no se ve (${r.previa}) y sale «Cargando» (${r.estado}); con #disco= también (${ficha}); la portada normal sí lo enseña (${inicio})`, 'X87');
   await ctx.close();
 }
 }
@@ -2834,8 +2835,8 @@ if (corre('C')) {
     await listoN9(p); await p.waitForTimeout(300);
     const b = await p.evaluate(() => Math.round(document.querySelector('#contenido .tarjeta').getBoundingClientRect().top + scrollY));
     const webp = /srcset="[^"]*\.webp 250w/.test(indexHtml);
-    comprobar(/<link rel="preload" href="data\/inicio\.json" as="fetch"/.test(indexHtml) && !/primerasPortadas/.test(appJs) && webp && Math.abs(a - b) <= 4,
-      `N9.94 (F3): inicio.json precargado en <head> (${/rel="preload" href="data\/inicio\.json"/.test(indexHtml)}), sin esperar a las portadas (${!/primerasPortadas/.test(appJs)}), previa en webp (${webp}); la primera tarjeta está a ${a} px en la previa y a ${b} px en el listado (salto ${Math.abs(a - b)} px, máx. 4)`, 'X133');
+    comprobar(/<link rel="preload" href="data\/inicio\.json" as="fetch"|\["data\/inicio\.json"\][^<]*l\.rel="preload"/.test(indexHtml) && !/primerasPortadas/.test(appJs) && webp && Math.abs(a - b) <= 4,
+      `N9.94 (F3): inicio.json precargado en <head> (${/\["data\/inicio\.json"\][^<]*l\.rel="preload"/.test(indexHtml)}), sin esperar a las portadas (${!/primerasPortadas/.test(appJs)}), previa en webp (${webp}); la primera tarjeta está a ${a} px en la previa y a ${b} px en el listado (salto ${Math.abs(a - b)} px, máx. 4)`, 'X133');
     await ctx.close();
   }
   // X134 (F4): abrir y cerrar la ficha, o ir a un artista y volver, NO recrea las imágenes de las tarjetas (los mismos nodos <img>)
@@ -2896,6 +2897,108 @@ if (corre('C')) {
     comprobar(a.orden === 'mejor' && (!a.sop || a.n >= 1) && b === 'mejor', `N9.94 (F7): al cambiar de sección con View Transitions (${a.sop ? 'soportadas' : 'no soportadas aquí'}) se usó ${a.n} vez/veces y sin ellas la sección cambia igual (${b})`, 'X137');
     comprobar(/const VERSION = "v(1[3-9]|[2-9]\d)"/.test(swJs) && /app\\\.js\|styles\\\.css/.test(swJs) && /stale-while-revalidate/.test(swJs) && /<script src="app\.js\?v=[0-9a-f]{8}"/.test(indexHtml) && /href="styles\.css\?v=[0-9a-f]{8}"/.test(indexHtml),
       'N9.94 (F8): sw.js (v13 o más) sirve el cascarón de lo guardado y actualiza detrás, e index.html pide app.js?v=<hash> y styles.css?v=<hash>', 'X137');
+  }
+  // X138 (N9.24): borde de campos ≥ 3:1 (WCAG 1.4.11), claro y oscuro; panel de filtros: lo de detrás no recibe el foco y al cerrar vuelve al botón; Tab cierra las sugerencias
+  {
+    const lum = c => { const [r, g, b] = c.match(/[\d.]+/g).map(Number).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+    const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+    const peor = {};
+    for (const esquema of ['light', 'dark']) {
+      const ctx = await ctxN9(412, { colorScheme: esquema }); const p = await ctx.newPage(); await listoN9(p);
+      const m = await p.evaluate(() => [...document.querySelectorAll('#q, #orden, #anio')].filter(e => e.offsetParent).map(e => { const k = getComputedStyle(e); return [e.id, k.borderTopColor, getComputedStyle(document.body).backgroundColor]; }));
+      peor[esquema] = Math.min(...m.map(([, b, f]) => cr(b, f)), 99); peor[esquema + 'n'] = m.length;
+      if (esquema === 'light') {
+        await p.click('#abrirFiltros'); await p.waitForTimeout(300);
+        const dentro = await p.evaluate(() => { const e = document.activeElement; return !!e && !!e.closest('#panel'); });
+        const inertDetras = await p.evaluate(() => document.querySelector('#contenido').inert && document.querySelector('header.cab').inert);
+        await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+        const vuelve = await p.evaluate(() => document.activeElement && document.activeElement.id === 'abrirFiltros' && !document.querySelector('#contenido').inert);
+        await p.focus('#q'); await p.keyboard.type('wil'); await p.waitForTimeout(700);
+        const abiertas = await p.evaluate(() => !document.querySelector('#sugerencias').hidden); await p.keyboard.press('Tab'); await p.waitForTimeout(100);
+        const cerradas = await p.evaluate(() => document.querySelector('#sugerencias').hidden);
+        comprobar(dentro && inertDetras && vuelve && (!abiertas || cerradas), `N9.24 (2.4.11): al abrir los filtros el foco está dentro (${dentro}), lo de detrás es inert (${inertDetras}), al cerrar vuelve al botón (${vuelve}) y Tab cierra las sugerencias (${abiertas ? cerradas : 'sin sugerencias aquí'})`, 'X138');
+      }
+      await ctx.close();
+    }
+    comprobar(peor.light >= 3 && peor.dark >= 3 && peor.lightn > 0, `N9.24 (1.4.11): borde de los campos ≥ 3:1 sobre el fondo, peor caso claro ${peor.light.toFixed(2)} y oscuro ${peor.dark.toFixed(2)}`, 'X138');
+    // X139 (N9.88): abrir ?artista= directo en escritorio no mueve la maqueta (antes CLS 0,106: la cabecera encogía 52 px y la columna pasaba de 1280 a 1040 px)
+    {
+      const ctx = await ctxN9(1280); const p = await ctx.newPage();
+      await p.addInitScript(() => { window.__cls = 0; new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); });
+      const q0 = await ctx.newPage(); await listoN9(q0); const nombre = await q0.evaluate(() => DATOS.discos.find(d => d.artista && !/[,&]/.test(d.artista)).artista); await q0.close();
+      await p.goto(BASE + '?artista=' + encodeURIComponent(nombre), { waitUntil: 'domcontentloaded' });
+      await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && document.querySelector('#contenido .a-nombre'), null, { timeout: 30000 }); await p.waitForTimeout(800);
+      const cls = await p.evaluate(() => window.__cls); await ctx.close();
+      comprobar(cls <= 0.02, `N9.88: abrir ?artista=${nombre} en escritorio mueve la maqueta ${cls.toFixed(3)} (máx. 0,02; antes 0,106)`, 'X139');
+    }
+    // X140 (N9.95, B2 y B1): ?artista= directo se abre con base.json y el fichero del artista (sin inicio.json ni los años de discos), «Atrás» al inicio sigue funcionando,
+    // y cada artista tiene su página estática a/<clave>.html con título, og:* y la lista de sus discos
+    {
+      const ctx = await ctxN9(412); const q0 = await ctx.newPage(); await listoN9(q0);
+      const nombre = await q0.evaluate(() => DATOS.discos.find(d => d.artista && !/[,&]/.test(d.artista)).artista); await q0.close();
+      const p = await ctx.newPage(); const pedidos = []; p.on('request', r => { const m = r.url().match(/\/data\/(.*)$/); if (m) pedidos.push(m[1]); });
+      await p.goto(BASE + '?artista=' + encodeURIComponent(nombre), { waitUntil: 'domcontentloaded' });
+      await p.waitForSelector('#contenido .a-nombre', { timeout: 30000 }); await p.waitForTimeout(800);
+      const antes = [...pedidos], nDisc = await p.evaluate(() => DATOS.discos.length);
+      const ligero = antes.some(x => x === 'base.json') && antes.some(x => /^artistas\/.+\.json$/.test(x)) && !antes.some(x => x === 'inicio.json' || /^anio\//.test(x));
+      comprobar(ligero && nDisc < 200, `N9.95 (B2): ?artista=${nombre} pide solo ${antes.join(', ')} y trae ${nDisc} discos (sin inicio.json ni años)`, 'X140');
+      await p.click('#volver'); await p.waitForFunction(() => document.querySelectorAll('.tarjeta').length > 20, null, { timeout: 30000 });
+      comprobar(pedidos.includes('inicio.json'), `N9.95 (B2): al salir del artista se pide inicio.json (${pedidos.includes('inicio.json')}) y se pinta el listado`, 'X140');
+      const k = nombre.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      const html = fs.existsSync(path.join(RAIZ, 'a', k + '.html')) ? fs.readFileSync(path.join(RAIZ, 'a', k + '.html'), 'utf8') : '';
+      const ficha = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/artistas', k + '.json'), 'utf8'));
+      comprobar(/<title>[^<]+ · Cara A<\/title>/.test(html) && /property="og:title"/.test(html) && /name="description"/.test(html) && html.includes('location.replace') && html.includes('<li><a href="../d/') && Array.isArray(ficha.d) && ficha.d.length > 0,
+        `N9.95 (B1): a/${k}.html tiene título, og:title, descripción, la lista de discos y el paso a la web (${html.length} bytes); el fichero del artista lleva ${ficha.d?.length} discos`, 'X140');
+      await ctx.close();
+    }
+    // X141 (N9.96): abrir ?artista= (existente o no) no baja las portadas de la previa de index.html ni, si el artista no existe, el inicio ni los años
+    {
+      const ctx = await ctxN9(412); const q0 = await ctx.newPage(); await listoN9(q0);
+      const nombre = await q0.evaluate(() => DATOS.discos.find(d => d.artista && !/[,&]/.test(d.artista)).artista); await q0.close();
+      const html0 = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
+      const previa = [...(html0.match(/<!-- previa:inicio -->[\s\S]*?<!-- previa:fin -->/) || [''])[0].matchAll(/<img src="([^"]+)"/g)].map(m => m[1].replace(/&amp;/g, '&'));
+      for (const [etiqueta, q, existe] of [['existente', nombre, true], ['inexistente', 'Artista Que No Existe Zzz', false]]) {
+        const p = await ctx.newPage(); const urls = []; p.on('request', r => urls.push(r.url()));
+        await p.goto(BASE + '?artista=' + encodeURIComponent(q), { waitUntil: 'domcontentloaded' });
+        await p.waitForSelector(existe ? '#contenido .a-nombre' : '#contenido .vacio, #contenido .a-nombre, #contenido .sin-discos, #contenido p', { timeout: 30000 }); await p.waitForTimeout(1200);
+        const previaPedida = urls.filter(u => previa.includes(u) || previa.some(x => x && u.split('?')[0] === x.split('?')[0]));
+        const datos = urls.filter(u => /\/data\//.test(u)).map(u => u.split('/data/')[1]);
+        const ok = previaPedida.length === 0 && (existe || (!datos.includes('inicio.json') && !datos.some(x => /^anio\//.test(x))));
+        const dentro = await p.evaluate(() => !document.querySelector('.previa') && !document.querySelector('template'));
+        comprobar(ok && dentro, `N9.96: ?artista= ${etiqueta} no pide las ${previa.length} portadas de la previa (${previaPedida.length}) ni, si no existe, inicio.json ni años (${datos.join(', ')})`, 'X141');
+        await p.close();
+      }
+      // y sin ?artista= la previa sigue en la página y se pide (primera pantalla)
+      const p2 = await ctx.newPage(); await p2.goto(BASE, { waitUntil: 'domcontentloaded' });
+      comprobar(await p2.evaluate(() => document.querySelectorAll('.previa .tarjeta').length > 0 || !!document.querySelector('.tarjeta')) || previa.length === 0, 'N9.96: sin ?artista= la previa de portadas sigue estando en la primera pantalla', 'X141');
+      await ctx.close();
+    }
+    // X142 (N9.97): sitemap.xml con todas las páginas a/<clave>.html y «Compartir» del artista comparte esa dirección estática
+    {
+      const claves = fs.existsSync(path.join(RAIZ, 'a')) ? fs.readdirSync(path.join(RAIZ, 'a')).filter(f => f.endsWith('.html')).map(f => f.slice(0, -5)) : [];
+      const xml = fs.existsSync(path.join(RAIZ, 'sitemap.xml')) ? fs.readFileSync(path.join(RAIZ, 'sitemap.xml'), 'utf8') : '';
+      const listadas = new Set([...xml.matchAll(/<loc>[^<]*?a\/([^/<]+)\.html<\/loc>/g)].map(m => m[1]));
+      comprobar(claves.length > 0 && claves.every(k => listadas.has(k)) && listadas.size === claves.length, `N9.97: sitemap.xml lista las ${claves.length} páginas a/<clave>.html (${listadas.size})`, 'X142');
+      const ctx = await ctxN9(412); const q0 = await ctx.newPage(); await listoN9(q0);
+      const nombre = await q0.evaluate(() => DATOS.discos.find(d => d.artista && !/[,&]/.test(d.artista)).artista); await q0.close();
+      const p = await ctx.newPage(); await p.addInitScript(() => { navigator.share = async d => { window.__compartido = d.url; }; });
+      await p.goto(BASE + '?artista=' + encodeURIComponent(nombre), { waitUntil: 'domcontentloaded' });
+      await p.waitForSelector('#aCompartir', { timeout: 30000 }); await p.click('#aCompartir'); await p.waitForTimeout(300);
+      const k = nombre.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      const url = await p.evaluate(() => window.__compartido);
+      comprobar(url === BASE + 'a/' + k + '.html' && fs.existsSync(path.join(RAIZ, 'a', k + '.html')), `N9.97: «Compartir» del artista comparte ${url} (la página estática a/${k}.html)`, 'X142');
+      await ctx.close();
+    }
+    // X143 (N9.98): el botón de filtros dice «Filtros · N» con los filtros activos y mide al menos 24 px de alto
+    {
+      const ctx = await ctxN9(412, { locale: 'es-ES' }); const p = await ctx.newPage(); await listoN9(p, '?nmin=7&resenas=1&lang=es');
+      const r = await p.evaluate(() => { const b = document.querySelector('#abrirFiltros'), k = b.getBoundingClientRect(); return { t: b.textContent.replace(/\s+/g, ' ').trim(), h: k.height, w: k.width }; });
+      comprobar(r.t === 'Filtros · 2' && r.h >= 24, `N9.98: con 2 filtros el botón dice «${r.t}» y mide ${Math.round(r.w)} × ${Math.round(r.h)} px`, 'X143');
+      await p.goto(BASE + '?lang=es', { waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 });
+      const sin = await p.evaluate(() => document.querySelector('#abrirFiltros').textContent.replace(/\s+/g, ' ').trim());
+      comprobar(sin === 'Filtros', `N9.98: sin filtros el botón dice «${sin}»`, 'X143');
+      await ctx.close();
+    }
   }
 }
 }

@@ -394,7 +394,7 @@ def test_las_esperas_y_reintentos_de_red_salen_de_la_configuracion(tmp_path, mon
     n.sesion = Caida()
     with pytest.raises(ConnectionError):
         n.get("https://web.example/caida")
-    assert Caida.llamadas == 2 and esperas == [7.0]
+    assert Caida.llamadas == 2 and len(esperas) == 1 and 7.0 <= esperas[0] <= 7.0 * 1.25 + 1e-9   # E5: con aleatoriedad
 
 
 def test_la_configuracion_trae_todas_las_constantes_de_http_y_pipeline():
@@ -416,6 +416,7 @@ def test_el_user_agent_lleva_la_url_publica_como_contacto_y_nunca_un_correo():
         assert url in ident[k], f"{k} debe llevar el contacto"
         assert "@" not in ident[k], f"{k}: nunca un correo (decisión del usuario)"
         assert "generic research client" not in ident[k]
+        assert "bot" in ident[k].lower(), f"{k}: lleva la palabra «bot» (R8: se identifica como robot, política de Wikimedia/MusicBrainz)"
 
 
 # ----------------------------------------------------------------------------------------------- tamaño de ficheros (A12) y comprobaciones nuevas
@@ -482,3 +483,29 @@ def test_los_modulos_de_infraestructura_no_llevan_direcciones_de_servicios_escri
     for f in ("http.py", "pipeline.py", "punto_control.py"):
         codigo = [l for l in open(os.path.join(RAIZ, "scraper", f), encoding="utf-8").read().splitlines() if not l.strip().startswith("#")]
         assert not [l for l in codigo if "http://" in l or "https://" in l], f
+
+
+def test_a7_metricas_de_carga_guardan_historico_y_cuentan_ficheros_nuevos(tmp_path, monkeypatch):
+    """N9.81-A7: cada ejecución terminada añade segundos y llamadas nuevas por fase a metricas_carga.json (últimas N)."""
+    import time as _t
+    from scraper import pipeline
+    cache = tmp_path / "cache"
+    cache.mkdir()
+    (cache / "viejo").write_text("x")
+    os.utime(cache / "viejo", (1, 1))
+    t0 = _t.time() - 5
+    (cache / "nuevo1").write_text("x")
+    (cache / "nuevo2").write_text("x")
+    assert pipeline.contar_ficheros_nuevos(str(cache), t0) == 2
+    destino = tmp_path / "m.json"
+    cfg = {"rutas": {"metricas_carga": str(destino)}}
+    est = {"inicio": "2026-12-12T00:00:00+00:00", "modo": "completa", "terminada": True,
+           "fases": {"recoger": {"segundos": 60, "cache_nuevos": 10, "estado": "hecha"}, "web": {"segundos": 5, "estado": "hecha"}}}
+    r = pipeline.registrar_metricas(est, cfg, maximo=2)
+    assert r["segundos"] == 65 and r["llamadas_nuevas"] == 10
+    pipeline.registrar_metricas(est, cfg, maximo=2)          # la misma ejecución no se duplica
+    est2 = dict(est, inicio="2026-12-13T00:00:00+00:00")
+    pipeline.registrar_metricas(est2, cfg, maximo=2)
+    pipeline.registrar_metricas(dict(est, inicio="2026-12-14T00:00:00+00:00"), cfg, maximo=2)
+    ej = json.load(open(destino))["ejecuciones"]
+    assert len(ej) == 2 and ej[-1]["inicio"].startswith("2026-12-14")

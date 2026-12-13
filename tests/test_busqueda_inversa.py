@@ -98,3 +98,43 @@ def test_i3_buscar_distingue_5xx_de_web_sin_buscador():
         buscar(_Nav(_R(200, "<html>")), "https://x", "a", "b")
     assert buscar(_Nav(_R(200, '[{"link": "https://x/1", "title": {"rendered": "A &amp; B"}, "date": "2026-01-02T00:00"}]')),
                   "https://x", "a", "b") == [{"url": "https://x/1", "titular": "A & B", "fecha": "2026-01-02"}]
+
+
+def test_i5_titulo_corto_y_fecha_lejana_no_valen():
+    assert coincide("Neon Macaw: Up", "Neon Macaw", "Up", titulo_min=1)
+    assert not coincide("Neon Macaw: Up", "Neon Macaw", "Up", titulo_min=3)             # título de 2 letras
+    assert coincide("Neon Macaw “Letters”", "Neon Macaw", "Letters", 3, "2026-05-01", "2026-05-20", 120)
+    assert not coincide("Neon Macaw “Letters”", "Neon Macaw", "Letters", 3, "2026-05-01", "2019-03-02", 120)   # reseña de otro año
+    assert coincide("Neon Macaw “Letters”", "Neon Macaw", "Letters", 3, "2026-05-01", None, 120)              # sin fecha de reseña: se acepta
+
+
+def test_i4_i6_una_revista_por_hilo_y_resumen_en_estado_fuentes(tmp_path, monkeypatch):
+    import json
+    from scraper import candidatos_io, busqueda_inversa as B
+    hoy = dt.date.today()
+    cfg = B.cargar_config()
+    cfg["rutas"] = dict(cfg["rutas"], candidatos=str(tmp_path / "c.json"), estado_fuentes=str(tmp_path / "e.json"))
+    cfg["busqueda_inversa"] = dict(cfg["busqueda_inversa"], fuentes=["r1", "r2"], cache=str(tmp_path / "cache.json"), guardar_cada=1)
+    fuentes = [{"id": i, "nombre": i.upper(), "web": f"https://{i}.example", "familia": "blues"} for i in ("r1", "r2")]
+    disco = {"id": "d1", "artista": "Neon Macaw", "titulo": "Letters to Nora", "fecha": hoy.isoformat(), "familias": ["blues"], "fuentes": [{"id": "x"}]}
+    (tmp_path / "c.json").write_text(json.dumps([disco]), encoding="utf-8")
+    (tmp_path / "e.json").write_text('{"ventana": []}', encoding="utf-8")
+    monkeypatch.setattr(B, "cargar_config", lambda: cfg)
+    monkeypatch.setattr(B, "cargar_yaml", lambda r: {"fuentes": fuentes})
+    monkeypatch.setattr(B, "ruta", lambda r: r)
+    hilos = set()
+
+    def falso_buscar(nav, host, artista, titulo):
+        import threading
+        hilos.add(threading.get_ident())
+        if "r1" in host:
+            return [{"url": "https://r1.example/p", "titular": "Neon Macaw “Letters to Nora”", "fecha": hoy.isoformat()}]
+        return [{"url": "https://r2.example/p", "titular": "Otra cosa", "fecha": hoy.isoformat()}]
+    monkeypatch.setattr(B, "buscar", falso_buscar)
+    monkeypatch.setattr(B, "Navegador", lambda c, r: object())
+    assert B.main() == 0
+    res = json.loads((tmp_path / "e.json").read_text(encoding="utf-8"))["busqueda_inversa"]
+    assert res["consultas"] == 2 and res["resenas_nuevas"] == 1 and res["por_revista"]["r1"]["aciertos"] == 1 and res["por_revista"]["r2"]["aciertos"] == 0
+    assert json.loads((tmp_path / "e.json").read_text(encoding="utf-8"))["ventana"] == []             # lo demás del estado se conserva
+    assert candidatos_io.leer(str(tmp_path / "c.json"))[0]["resenas"][0]["fuente"] == "r1"
+    assert json.loads((tmp_path / "cache.json").read_text(encoding="utf-8"))["d1|r2"]["url"] is None

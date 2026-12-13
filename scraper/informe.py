@@ -32,12 +32,32 @@ def _leer(p, defecto):
         return json.load(f)
 
 
+def escribir_atomico(destino: str, texto: str) -> None:
+    """Escribe a un fichero temporal y lo renombra: una muerte a mitad no deja un informe truncado."""
+    tmp = f"{destino}.{os.getpid()}.tmp"
+    try:
+        with open(tmp, "w", encoding="utf-8") as f:
+            f.write(texto)
+        os.replace(tmp, destino)
+    except BaseException:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+        raise
+
+
+def exigir_discos(discos, fase: str) -> None:
+    """Protección «cero datos»: sin discos la fase falla con un mensaje claro en vez de escribir algo vacío con éxito."""
+    if not discos:
+        raise SystemExit(f"{fase}: data/discos.json no existe o está vacío; se para sin escribir nada")
+
+
 def main():
     config = cargar_config()
     R = config["rutas"]
     tax = Taxonomia(cargar_yaml(R["taxonomia"]))
     fuentes = {f["id"]: f for f in cargar_yaml(R["fuentes"])["fuentes"]}
     discos = _leer(ruta(R["discos"]), [])
+    exigir_discos(discos, "informe")
     descartados = _leer(ruta(R["descartados"]), [])
     estado = _leer(ruta(R["estado_fuentes"]), {})
     mapeo = []
@@ -282,8 +302,7 @@ def main():
             w(f"- **{nombre}**: {veces} apariciones (etiquetas: {', '.join(r['etiqueta'] for r in rs[:6])})")
     w("")
     os.makedirs(ruta("docs"), exist_ok=True)
-    with open(ruta("docs/informe.md"), "w", encoding="utf-8") as f:
-        f.write("\n".join(L))
+    escribir_atomico(ruta("docs/informe.md"), "\n".join(L))
     print("docs/informe.md escrito")
 
 

@@ -14,10 +14,12 @@ import json
 from concurrent.futures import ThreadPoolExecutor
 import os
 import re
+import threading
 import urllib.parse
 from collections import Counter
 
 from .clasificar import Taxonomia, cargar_mapeo, clasificar_disco
+from . import candidatos_io
 from .config import RAIZ, cargar_config, cargar_yaml, ruta
 from .resenas import fusionar_resenas, leer_agregador
 from .http import Bloqueado, Navegador, Prohibido, guardar_json
@@ -47,6 +49,9 @@ class Extras:
         self.consultas = Counter()   # peticiones que llegaron a la capa HTTP (con caché incluida): las usan los topes
         self.reales = Counter()      # las que salieron a la red (R10/E1: contadores honestos, por servicio)
         self.de_cache = Counter()    # las contestadas con la caché HTTP
+        self.fallos = Counter()      # E6: sin respuesta útil (estado ≠ 200, corte de red o JSON roto), por servicio
+        self.vacias = Counter()      # E6: respondió 200 con un JSON vacío ({} o []): señal de formato cambiado o servicio caído
+        self.estado_ultimo = threading.local()   # E7: estado HTTP de la última petición de ESTE hilo (404 ≠ error)
 
     def guardar(self):
         for _ in range(5):          # otro hilo puede estar añadiendo una entrada justo ahora
@@ -63,6 +68,7 @@ class Extras:
         (self.de_cache if getattr(r, "desde_cache", False) else self.reales)[servicio] += 1
 
     def _json(self, servicio: str, url: str, cab: dict | None = None):
+        self.estado_ultimo.v = None
         if servicio in self.bloqueos:
             return None
         try:
@@ -71,14 +77,45 @@ class Extras:
             self.bloqueos[servicio] = str(e)
             return None
         except (Prohibido, ConnectionError):
+            self.fallos[servicio] += 1
             return None
         self._contar(servicio, r)
+        self.estado_ultimo.v = r.estado
         if r.estado != 200:
+            self.fallos[servicio] += 1
             return None
         try:
-            return json.loads(r.texto)
+            d = json.loads(r.texto)
         except ValueError:
+            self.fallos[servicio] += 1
             return None
+        if not d:
+            self.vacias[servicio] += 1
+        return d
+
+    def avisos(self) -> list[str]:
+        """E6: servicios que contestaron sin nada útil en más de `aviso_vacio_pct` % de sus llamadas (con un mínimo de llamadas):
+        suele ser un formato cambiado o un servicio caído; se anota en estado_fuentes.json y se imprime."""
+        pct, minimo = float(self.cfg.get("aviso_vacio_pct", 80)), int(self.cfg.get("aviso_vacio_min_llamadas", 30))
+        out = []
+        for sv, n in sorted(self.consultas.items()):
+            malas = self.fallos[sv] + self.vacias[sv]
+            if n >= minimo and malas * 100 / max(n, 1) > pct:
+                out.append(f"{sv}: {malas} de {n} respuestas sin datos ({round(malas * 100 / n)} %)")
+        return out
+
+    # E7: «no existe» (404) también se recuerda, con caducidad, para no repetir la pregunta cada día
+    def _no_existe(self, clave: str) -> bool:
+        f = self.cache.get(f"no404:{clave}")
+        dias = int((self.cfg.get("discogs") or {}).get("reintento_404_dias", 60))
+        try:
+            return bool(f) and (dt.date.today() - dt.date.fromisoformat(f)).days < dias
+        except ValueError:
+            return False
+
+    def _recordar_404(self, clave: str) -> None:
+        if getattr(self.estado_ultimo, "v", None) == 404:
+            self.cache[f"no404:{clave}"] = dt.date.today().isoformat()
 
     # ------------------------------------------------------------ Wikidata
     def wikidata(self, url_wd: str) -> list[str]:
@@ -122,9 +159,12 @@ class Extras:
         k = f"dga:{m.group(1)}|{normalizar(titulo)}"
         if k in self.cache:
             return self.cache[k]
+        if self._no_existe(k):
+            return []
         d = self._json("discogs", f"https://api.discogs.com/artists/{m.group(1)}/releases"
                                   f"?sort=year&sort_order=desc&per_page=40{sufijo}")
         if d is None:
+            self._recordar_404(k)
             return []
         mejor = max(d.get("releases", []), key=lambda r: similitud(r.get("title"), titulo), default=None)
         res = []
@@ -137,8 +177,11 @@ class Extras:
     def _discogs_estilos(self, tipo: str, ident: str, sufijo: str) -> list[str]:
         k = f"dg:{tipo}:{ident}"
         if k not in self.cache:
+            if self._no_existe(k):
+                return []
             d = self._json("discogs", f"https://api.discogs.com/{tipo}s/{ident}?{sufijo.lstrip('&')}")
             if d is None:
+                self._recordar_404(k)
                 return []
             self.cache[k] = list(dict.fromkeys((d.get("styles") or []) + (d.get("genres") or [])))
             r = (d.get("community") or {}).get("rating") or {}      # N9.30: nota de usuarios de Discogs, en la misma respuesta (sin pedidos extra)
@@ -382,8 +425,7 @@ def main():
     ex = Extras(nav, cfg, ruta(R["cache_etiquetas_extra"]))
     mb = json.load(open(ruta(R["cache_musicbrainz"]), encoding="utf-8"))
     p = ruta(R["candidatos"])
-    with open(p, encoding="utf-8") as f:
-        candidatos = json.load(f)
+    candidatos = candidatos_io.leer(p)
     artistas_de = {v["rg"]: v.get("artistas_id", []) for k, v in mb.items() if k.startswith("rg:") and v.get("rg")}
     por_nombre = artistas_conocidos(mb)         # artista ya identificado por otros discos suyos (Pretenders: «Outlaw» no sale, «Alone» sí)
     agregadores = [(a, re.compile(a["url"])) for a in config["enriquecimiento"].get("resenas_agregadores") or []]
@@ -467,14 +509,17 @@ def main():
                 ex.guardar()
                 print(f"  {n}/{len(candidatos)} · consultas {dict(ex.consultas)}", flush=True)
     ex.guardar()
-    guardar_json(p, candidatos, ensure_ascii=False, indent=1)      # atómico (R2/E5)
+    candidatos_io.escribir(p, candidatos, indent=1)      # atómico (R2/E5)
     estado_p = ruta(R["estado_fuentes"])
     estado = json.load(open(estado_p, encoding="utf-8")) if os.path.exists(estado_p) else {}
     estado["etiquetas_extra"] = {"discos_sin_subgenero": pendientes, "con_subgenero_tras_extra": resueltos,
                                  "consultas": dict(ex.consultas), "llamadas_reales": dict(getattr(ex, "reales", {})),
                                  "desde_cache": dict(getattr(ex, "de_cache", {})), "bloqueos": ex.bloqueos,
+                                 "avisos": ex.avisos(),
                                  "lastfm_sin_clave": not os.environ.get(cfg.get("lastfm", {}).get("variable_clave", "LASTFM_KEY"))}
     guardar_json(estado_p, estado, ensure_ascii=False, indent=1)
+    for a in ex.avisos():
+        print(f"  ⚠ aviso (formato cambiado o servicio caído): {a}")
     print(f"Sin subgénero: {pendientes} · resueltos con etiquetas extra: {resueltos} · consultas {dict(ex.consultas)}")
 
 

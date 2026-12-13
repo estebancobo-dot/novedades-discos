@@ -21,10 +21,11 @@ from concurrent.futures import ThreadPoolExecutor
 import sys
 from collections import defaultdict
 
+from . import candidatos_io
 from .bandcamp import Bandcamp
 from .clasificar import Taxonomia, cargar_mapeo
 from .config import RAIZ, cargar_config, cargar_fuentes, cargar_yaml, ruta
-from .http import Navegador, guardar_json
+from .http import Caida, Navegador, guardar_json
 from .lectores import Item, ResultadoFuente, leer_fuente, primera_frase
 from .musicbrainz import MusicBrainz
 from .util import clave, limpiar, normalizar, parse_fecha, restar_meses
@@ -90,7 +91,8 @@ def guardar_lectura(carpeta: str, res: ResultadoFuente, huella: str) -> None:
     items = [{k: _iso(v) for k, v in dataclasses.asdict(it).items()} for it in res.items]
     guardar_json(os.path.join(carpeta, f"{res.id}.json"),
                  {"leida": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "huella": huella,
-                  "estado": res.estado, "detalle": res.detalle, "paginas": res.paginas, "items": items},
+                  "estado": res.estado, "detalle": res.detalle, "paginas": res.paginas, "items": items,
+                  "fin": res.fin, "fecha_min": _iso(res.fecha_min)},
                  ensure_ascii=False)
 
 
@@ -111,9 +113,24 @@ def cargar_lectura(carpeta: str, id_: str, huella: str, horas: float) -> Resulta
             for k in _CAMPOS_FECHA:
                 x[k] = dt.date.fromisoformat(x[k]) if x.get(k) else None
             items.append(Item(**x))
-        return ResultadoFuente(id_, d["estado"], d.get("detalle", ""), d.get("paginas", 0), items)
+        fmin = dt.date.fromisoformat(d["fecha_min"]) if d.get("fecha_min") else None
+        return ResultadoFuente(id_, d["estado"], d.get("detalle", ""), d.get("paginas", 0), items, d.get("fin", ""), fmin)
     except (ValueError, KeyError, TypeError, OSError):
         return None          # lectura guardada dañada o de otra versión: se vuelve a leer
+
+
+def evaluar_caida(historial: list, modo: str, n_items: int, cfg: dict | None = None) -> tuple[list, str | None]:
+    """A22: compara los items de esta lectura con la media de las últimas del mismo modo (completa/incremental; no son comparables).
+    Devuelve (historial nuevo, aviso o None). Aviso si la media previa es ≥ `minimo_media` y ahora hay menos de `fraccion_minima` de ella."""
+    cfg = cfg or {}
+    n_hist = int(cfg.get("lecturas_historial", 4))
+    previas = [int(x[1]) for x in historial if isinstance(x, (list, tuple)) and len(x) == 2 and x[0] == modo][-n_hist:]
+    aviso = None
+    if previas:
+        media = sum(previas) / len(previas)
+        if media >= float(cfg.get("minimo_media", 10)) and n_items < media * float(cfg.get("fraccion_minima", 0.5)):
+            aviso = f"{n_items} items frente a una media de {media:.0f} en las últimas {len(previas)} lecturas: ¿caída o cambio de formato?"
+    return (list(historial) + [[modo, n_items]])[-(n_hist * 2):], aviso
 
 
 def _mayusculas(s: str) -> bool:
@@ -151,10 +168,10 @@ def main():
         desde, hasta_pedida = (dt.date.fromisoformat(x) for x in fechas.split(":"))
         hasta = max(hasta_pedida, hasta)     # 8-dic: con «…:2026-12-08» se perdieron los 198 discos próximos; el tramo es lo que se LEE, no lo que se descarta
     margen = dt.timedelta(days=int(reglas.get("margen_dias", 14)))
-    incremental = "--incremental" in args and os.path.exists(ruta(config["rutas"]["candidatos"]))
+    incremental = "--incremental" in args and candidatos_io.existe(ruta(config["rutas"]["candidatos"]))
     # --fusionar: lee toda la ventana (no solo las últimas semanas) pero conserva lo recogido antes;
     # útil con --solo para añadir fuentes nuevas sin rehacer la recogida completa.
-    fusionar = incremental or ("--fusionar" in args and os.path.exists(ruta(config["rutas"]["candidatos"])))
+    fusionar = incremental or ("--fusionar" in args and candidatos_io.existe(ruta(config["rutas"]["candidatos"])))
     rec = config.get("recogida") or {}
     lectura_desde = hoy - dt.timedelta(days=int(rec.get("dias_relectura_incremental", 21))) if incremental else desde - margen
     nav = Navegador(config, RAIZ)
@@ -184,6 +201,8 @@ def main():
         else:
             try:
                 res = leer_fuente(nav, f, hoy, lectura_desde)
+            except Caida as e:              # A18: web sin respuesta; no se reintenta (otra espera inútil) y la recogida acabará parcial
+                res = ResultadoFuente(f["id"], "caida", f"sin respuesta: {str(e)[:200]}")
             except Exception as e:          # un fallo inesperado en una fuente no tumba la recogida
                 res = ResultadoFuente(f["id"], "error", f"{type(e).__name__}: {str(e)[:200]}")
             guardar_lectura(carpeta_lecturas, res, huella)
@@ -209,11 +228,23 @@ def main():
                 nuevo.detalle = (nuevo.detalle + " (al reintentar)").strip()
                 guardar_lectura(carpeta_lecturas, nuevo, _huella(f, lectura_desde))
                 lecturas[i] = (f, nuevo)
+    modo_lectura = "incremental" if incremental else "completa"
+    cfg_caida = rec.get("caida_fuente") or {}
+    estado["lectura_desde"] = lectura_desde.isoformat()
     for f, res in lecturas:
         log(f"· {f['id']} …")
         estado["fuentes"][f["id"]] = {"nombre": f["nombre"], "web": f.get("web"), "familia": f.get("familia"),
                                      "rol": f.get("rol"), "estado": res.estado, "detalle": res.detalle.strip(),
-                                     "paginas": res.paginas, "items": len(res.items)}
+                                     "paginas": res.paginas, "items": len(res.items),
+                                     "fin": res.fin, "fecha_min": _iso(res.fecha_min), "lectura_desde": lectura_desde.isoformat()}   # F2-02
+        # A22: historial de items por modo y aviso si la fuente da muchos menos de lo habitual (una lectura guardada no cuenta dos veces)
+        hist = (previo.get(f["id"]) or {}).get("historial_items") or []
+        if res.estado != "caida" and "(lectura guardada)" not in res.detalle:
+            hist, aviso = evaluar_caida(hist, modo_lectura, len(res.items), cfg_caida)
+            if aviso:
+                log(f"  !! {f['id']}: {aviso}")
+            estado["fuentes"][f["id"]]["aviso_caida"] = aviso
+        estado["fuentes"][f["id"]]["historial_items"] = hist
         log(f"  {res.estado} · {len(res.items)} items · {res.detalle.strip()[:120]}")
         items.extend(res.items)
 
@@ -353,6 +384,11 @@ def main():
 
     # MusicBrainz tarda segundos en responder: con varios hilos se aprovecha la espera, pero el
     # ritmo sigue limitado por el intervalo de config (una petición cada 1,1 s como máximo).
+    from .punto_control import registrar          # R4: si la paran a mitad (SIGTERM), se vacían las cachés de MusicBrainz y Bandcamp
+    if mb:
+        registrar(mb.guardar)
+    if bc:
+        registrar(bc.guardar)
     hilos = max(1, int(config["peticiones"].get("hilos_musicbrainz", 1)))
     with ThreadPoolExecutor(max_workers=hilos) as ex:
         for n, _ in enumerate(ex.map(enriquecer_mb, discos), 1):
@@ -462,7 +498,7 @@ def main():
     estado["peticiones"] = nav.peticiones
     estado["hosts_bloqueados"] = nav.hosts_bloqueados
     estado["menciones"] = {"total": len(menciones), "sin_pareja": sin_pareja}
-    _escribir(ruta(config["rutas"]["candidatos"]), salida)
+    candidatos_io.escribir(ruta(config["rutas"]["candidatos"]), salida, indent=1, default=_iso)
     p_desc = ruta(config["rutas"]["descartados"])
     if fusionar and os.path.exists(p_desc):
         descartados = fusionar_descartados(_leer(p_desc), descartados, salida, set(solo) if solo else None,
@@ -480,9 +516,24 @@ def main():
         estado["hosts_bloqueados"] = {**(previo_estado.get("hosts_bloqueados") or {}), **(estado.get("hosts_bloqueados") or {})}
     _escribir(ruta(config["rutas"]["estado_fuentes"]), estado)
     log(f"Discos: {len(salida)} · descartados: {len(descartados)} · peticiones: {nav.peticiones}")
+    caidas = sorted(f["id"] for f, r in lecturas if r.estado == "caida")
+    if caidas_para_parcial(len(caidas), config):
+        log(f"!! {len(caidas)} fuentes sin respuesta ({', '.join(caidas)}): recogida PARCIAL; al reanudar solo se releen esas.")
+        return _codigo_parcial(config)
+    return 0
 
 
 # ---------------------------------------------------------------- helpers
+def caidas_para_parcial(n: int, config: dict) -> bool:
+    """A18: ¿hay tantas fuentes sin respuesta (red caída) que la recogida debe acabar parcial?"""
+    tope = int((config.get("recogida") or {}).get("fuentes_caidas_para_parcial", 3))
+    return tope > 0 and n >= tope
+
+
+def _codigo_parcial(config: dict) -> int:
+    return int((config.get("persistencia") or {}).get("codigo_parcial", 75))
+
+
 def _fusionar(nuevos: list[dict], previos: dict, limite: dt.date) -> list[dict]:
     """Modo incremental: conserva lo recogido antes (si sigue en la ventana) y
     suma sus fuentes y reseñas a las del disco recién leído."""
@@ -537,10 +588,9 @@ def _mixta(f: dict) -> bool:
 
 
 def _cargar_previos(p):
-    if not os.path.exists(p):
+    if not candidatos_io.existe(p):
         return {}
-    with open(p, encoding="utf-8") as f:
-        return {d["id"]: d for d in json.load(f)}
+    return {d["id"]: d for d in candidatos_io.leer(p)}
 
 
 def _slug(s):
@@ -678,4 +728,4 @@ def _escribir(p, datos):
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main() or 0)

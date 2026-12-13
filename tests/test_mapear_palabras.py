@@ -31,3 +31,29 @@ def test_precision_frente_a_lo_que_clasifico_claude():
     acierto = sum(1 for a, b in resp if a in b) / len(resp)
     assert acierto >= 0.85, f"precisión {acierto:.0%}"
     assert len(resp) / len(ref) >= 0.4, "responde a menos del 40 %"
+
+
+def test_audit_regla_ninguno_encuentra_falsos_ninguno_y_las_raices_nuevas_ya_cuentan():
+    """T-M1: etiquetas con jerga de género que la regla dejó en «ninguno» se devuelven a pendiente; las raíces del config ya no caen en «ninguno»."""
+    from scraper.config import cargar_config
+    from scraper.mapear import auditar_regla_ninguno, tiene_palabra_de_genero
+    extra = cargar_config()["reglas"]["palabras_de_genero_extra"]
+    for e in ("DSBM", "jangly", "kosmiche", "countrypolitan"):
+        assert tiene_palabra_de_genero(e, TAX, extra), e
+    assert not tiene_palabra_de_genero("Faceless Burial", TAX, extra)
+    mapeo = {"dsbm": {"etiqueta": "DSBM", "subgenero": "ninguno", "origen": "regla"},
+             "faceless burial": {"etiqueta": "Faceless Burial", "subgenero": "ninguno", "origen": "regla"},
+             "finnish death metal": {"etiqueta": "Finnish Death Metal", "subgenero": "ninguno", "origen": "llm"}}
+    assert auditar_regla_ninguno(mapeo, TAX, extra) == ["dsbm"]          # el de origen llm no es de la regla
+
+def test_ninguno_de_wikidata_se_reabre_escalonado():
+    import datetime as dt
+    from scraper.mapear import reabrir_ninguno_wikidata
+    hoy = dt.date(2026, 12, 20)
+    m = {"a": {"subgenero": "ninguno", "origen": "wikidata", "fecha": "2026-01-01"},
+         "b": {"subgenero": "ninguno", "origen": "regla", "fecha": "2026-01-01"},
+         "c": {"subgenero": "ninguno", "origen": "wikidata", "fecha": "2026-12-01"},
+         "d": {"subgenero": "ninguno", "origen": "wikidata", "fecha": "2026-02-01"}}
+    assert reabrir_ninguno_wikidata(m, {"reintento_ninguno_maximo": 1}, hoy) == 1
+    assert m["a"]["subgenero"] == "pendiente" and m["d"]["subgenero"] == "ninguno"      # la más vieja primero
+    assert m["b"]["subgenero"] == "ninguno" and m["c"]["subgenero"] == "ninguno"

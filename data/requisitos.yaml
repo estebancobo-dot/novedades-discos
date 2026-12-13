@@ -28,6 +28,9 @@ fases:
   W16: [X96, X97, X98, X99]      # ficha del álbum completa (N9.63–N9.69, docs/web.md)
   W19: [X123, X124, X125, X126, X127, X128, X129, X130]      # página del artista, solo web (N9.88, A1–A16 de docs/web.md)
   W20: [X131, X132, X133, X134, X135, X136, X137]      # fluidez de la web (N9.94, F1–F8 de docs/web.md «Fluidez y arquitectura de la web»)
+  W21: [X138, X139]      # contraste de bordes de campos y foco del panel (N9.24, WCAG 1.4.11 y 2.4.11)
+  W22: [X140]      # artista directo ligero y página estática por artista (N9.95, B1 y B2 de docs/web.md «Detalle de artista»)
+  W23: [X141, X142, X143]      # artista directo sin previa ni listado entero, sitemap y compartir estático, contador «Filtros · N» (N9.96–N9.98)
   W18: [X120, X121, X122]      # cabecera en una fila, teclado y filtro «Reseñado por» (N9.12, N9.22, N9.62, docs/web.md)
 requisitos:
 - id: R1
@@ -144,12 +147,14 @@ requisitos:
   capa: fuentes
   comprobaciones:
   - ritmo_peticiones
+  - intervalo_y_crawl_delay
 - id: R18
   texto: 'Captcha o bloqueo: no saltarlo, avisar'
   origen: docs/requisitos.md
   capa: fuentes
   comprobaciones:
   - bloqueos_respetados
+  - portadas_respetan_bloqueo
 - id: R19
   texto: Respetar robots.txt
   origen: docs/requisitos.md
@@ -1850,3 +1855,46 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X137
+- id: X138
+  texto: 'N9.24: el borde de los campos de texto, fechas y selectores se distingue del fondo con al menos 3:1 en claro y oscuro (WCAG 1.4.11); con el panel de filtros abierto el foco queda dentro y lo de detrás no se puede tabular, al cerrarlo vuelve al botón, y Tab cierra la lista de sugerencias (WCAG 2.4.11)'
+  origen: data/tareas.yaml (N9.24), docs/web.md «Contraste y foco»
+  capa: web
+  comprobaciones:
+  - web:X138
+- id: X139
+  texto: 'N9.88: abrir directamente la página de un artista en escritorio no mueve la maqueta (CLS ≤ 0,02; antes 0,106): sin pestañas de familia, con la barra de página y el ancho de 1040 px reservados desde el primer pintado'
+  origen: data/tareas.yaml (N9.88), docs/web.md «Rendimiento» (artista_directo)
+  capa: web
+  comprobaciones:
+  - web:X139
+- id: X140
+  texto: 'N9.95 (B1 y B2): abrir directamente ?artista= pide solo base.json y el fichero del artista (que lleva sus discos), sin inicio.json ni los años de discos; al salir del artista se baja el inicio y se pinta el listado; cada artista tiene una página estática a/<clave>.html con título, og:title, descripción y la lista de sus discos'
+  origen: docs/web.md «Detalle de artista» (B1, B2), docs/arquitectura.md (N9.81-D, D.3)
+  capa: web
+  comprobaciones:
+  - web:X140
+- id: X141
+  texto: 'N9.96: abrir ?artista= no baja las portadas de la previa de index.html (viven en un template que solo se abre sin artista, filtro ni ficha) y, si el artista no existe, no baja inicio.json ni los años de discos (artista directo ≤ 150 KB, inexistente ≤ 260 KB)'
+  origen: data/tareas.yaml (N9.96), docs/web.md «Detalle de artista» (B2)
+  capa: web
+  comprobaciones:
+  - web:X141
+- id: X142
+  texto: 'N9.97: sitemap.xml lista todas las páginas estáticas a/<clave>.html de artista (y robots.txt lo señala) y «Compartir» en la página de un artista comparte esa dirección estática'
+  origen: data/tareas.yaml (N9.97), docs/web.md «Detalle de artista» (B1)
+  capa: web
+  comprobaciones:
+  - web:X142
+- id: X143
+  texto: 'N9.98: con filtros activos el botón de filtros dice «Filtros · N» (N = filtros activos) y mide al menos 24 px de alto; sin filtros dice solo «Filtros»'
+  origen: data/tareas.yaml (N9.98)
+  capa: web
+  comprobaciones:
+  - web:X143
+- id: P15
+  texto: 'Cada fuente activa aporta algo propio (discos que ninguna otra tiene) y su lectura llega al inicio de la ventana; si no, se avisa para decidir si se apaga o se amplía'
+  origen: data/tareas.yaml (N9.87), docs/arquitectura.md (N9.81-D, D.5)
+  capa: fuentes
+  comprobaciones:
+  - fuente_con_aporte_unico
+  - lectura_llega_al_inicio_de_ventana
