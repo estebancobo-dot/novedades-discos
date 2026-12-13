@@ -270,7 +270,8 @@ enriquecimiento:
     wikidata: {activo: true, lote: 50}   # E3: wbgetentities con hasta 50 ids por llamada
     discogs: {activo: true, variable_token: DISCOGS_TOKEN}   # el token es opcional
     lastfm: {activo: true, variable_clave: LASTFM_KEY}       # sin clave, se omite
-    deezer: {activo: true, canciones: true, reintentar_dias: 7, dias_fecha_cercana: 60}     # a todos los discos: enlace, tipo (álbum/EP), reproductor, portada y lista de canciones
+    deezer: {activo: true, canciones: true, reintentar_dias: 7, dias_fecha_cercana: 60, ventana_reintento: {antes_dias: 7, despues_dias: 14}}   # N9.103-2.11: un «no está» con fecha solo se reintenta entre fecha−7 y fecha+14 días
+    acumular_etiquetas: true     # N9.103-2.3: etiquetas_extra se acumulan (no se rehacen de cero) y no se repiten
     tidal: {comprobar: true, max_por_carga: 1500}   # N0.17: quita los enlaces a discos que Tidal ya no tiene
     theaudiodb: {activo: true, max_por_carga: 1200, solo_si_sin_resolver: true, refrescar_dias: 180}   # género/estilo del artista (clave pública 123). E4 (13-dic, medido con la rama datos): SE MANTIENE, 1.080 discos tienen subgénero útil solo por ella; E2: solo se pregunta si lo demás no resolvió, y con tope se empieza por los artistas sin consultar
     itunes: {activo: false}    # desactivado: bloqueó (403) dos veces el 28-nov-2026; regla del usuario: ante un bloqueo, no insistir

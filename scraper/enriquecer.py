@@ -219,6 +219,23 @@ class Extras:
         return self.cache[k]
 
     # ---------------------------------------------------------------- Deezer
+    def _toca_reintentar_deezer(self, previo: dict, fecha: str | None, dias: int) -> bool:
+        """N9.103-2.11: un «no está en Deezer» se reintenta cada `reintentar_dias`, pero con fecha de lanzamiento solo mientras
+        estemos entre fecha−antes y fecha+despues (data/config.yaml → deezer.ventana_reintento): un disco que no apareció en 3 semanas
+        no va a aparecer, y reintentarlo cada semana eran ~5.800 llamadas por carga. Sin fecha, como antes."""
+        _no = previo.get("_no", "")
+        if _no and _no > (dt.date.today() - dt.timedelta(days=dias)).isoformat():
+            return False                                   # preguntado hace menos de `reintentar_dias`
+        v = (self.cfg.get("deezer") or {}).get("ventana_reintento")
+        if not v or not fecha or not _no:
+            return True                                    # sin ventana configurada, sin fecha, o entrada antigua sin fecha: como antes
+        try:
+            f = dt.date.fromisoformat(fecha[:10])
+        except ValueError:
+            return True
+        hoy = dt.date.today()
+        return f - dt.timedelta(days=int(v.get("antes_dias", 7))) <= hoy <= f + dt.timedelta(days=int(v.get("despues_dias", 14)))
+
     def deezer(self, artista: str, titulo: str, fecha: str | None = None) -> dict:
         """Disco en Deezer (API pública, sin clave): enlace, tipo (album/ep/single),
         fecha, pistas y portada. Sirve también para el reproductor de 30 s."""
@@ -232,7 +249,7 @@ class Extras:
         # y si se buscó antes de que saliera el disco, se vuelve a buscar en cuanto sale (4-dic: 228 sin portada)
         hoy_iso = dt.date.today().isoformat()
         buscado_antes = bool(previo and fecha and previo.get("_no", "") < fecha <= hoy_iso)
-        if previo is not None and not buscado_antes and previo.get("_no", "") > (dt.date.today() - dt.timedelta(days=dias)).isoformat():
+        if previo is not None and not buscado_antes and not self._toca_reintentar_deezer(previo, fecha, dias):
             return {}
         mejor, puntos = None, 0.0
         # primero la búsqueda exacta (artista y disco); si no da nada, la libre (Deezer es estricto con los signos)
@@ -408,6 +425,20 @@ class Extras:
         return self.cache[k]
 
 
+def fusionar_etiquetas_extra(previas: list[dict] | None, nuevas: list[dict]) -> list[dict]:
+    """N9.103-2.3: las etiquetas extra se ACUMULAN (no se rehacen de cero): lo ya guardado se conserva y se añade lo nuevo, sin repetir
+    (misma etiqueta normalizada y mismo origen). Idempotente: aplicarla dos veces da lo mismo. Así un disco no pierde las de
+    TheAudioDB cuando esa pasada llega a su tope de consultas."""
+    salida, vistas = [], set()
+    for e in list(previas or []) + list(nuevas or []):
+        clave = (normalizar(e.get("etiqueta")), e.get("origen"))
+        if clave in vistas:
+            continue
+        vistas.add(clave)
+        salida.append(e)
+    return salida
+
+
 def portada_de_resena(d: dict, nav, roles: dict) -> str | None:
     """J1 (4-dic): sin portada en Deezer, Apple ni Cover Art Archive, la imagen principal de la página de su reseña
     (solo si el archivo lleva el título del disco o "cover"; lectores.portada_de_pagina)."""
@@ -500,6 +531,7 @@ def main():
         ids = d.get("mbid_artistas") or artistas_de.get(d.get("mbid"), [])
         art = mb.get(f"art:{ids[0]}") if ids else None
         enl_art = (art or {}).get("enlaces", {}) if art else {}
+        previas = d.get("etiquetas_extra") if cfg.get("acumular_etiquetas", True) else None
         extra = []
         if cfg.get("wikidata", {}).get("activo") and enl_art.get("wikidata"):
             extra += [{"etiqueta": e, "origen": "wikidata"} for e in ex.wikidata(enl_art["wikidata"])]
@@ -530,12 +562,13 @@ def main():
             extra += [{"etiqueta": g, "origen": "deezer"} for g in ex.deezer_disco(d["deezer"]["id"]).get("generos", [])]
         if cfg.get("theaudiodb", {}).get("activo"):
             # E2: TheAudioDB solo si lo anterior (MusicBrainz, Wikidata, Discogs, Deezer…) no resolvió el subgénero
-            d["etiquetas_extra"] = extra
-            resuelto = bool(extra) and any(not tax.sub[s_]["frontera"] for s_ in clasificar_disco(d, tax, mapeo, Counter(), {})["subgeneros"])
+            d["etiquetas_extra"] = fusionar_etiquetas_extra(previas, extra)
+            resuelto = bool(d["etiquetas_extra"]) and any(not tax.sub[s_]["frontera"] for s_ in clasificar_disco(d, tax, mapeo, Counter(), {})["subgeneros"])
             if resuelto and cfg["theaudiodb"].get("solo_si_sin_resolver", True):
                 ex.consultas_omitidas["theaudiodb"] += 1
             else:
                 extra += [{"etiqueta": e, "origen": "theaudiodb"} for e in ex.theaudiodb(d["artista"])]
+        extra = fusionar_etiquetas_extra(previas, extra)
         d["etiquetas_extra"] = extra
         return 1, int(bool(extra and clasificar_disco(d, tax, mapeo, Counter(), {})["subgeneros"]))
 
