@@ -1,0 +1,46 @@
+# N9.103-3.3 / 3.2: registro de medios y normalización de notas (lo lee scraper/resenas.py). Todo configurable aquí.
+# Un medio = un id. Las reseñas del mismo medio y disco que lleguen por varias vías (web directa, Wikipedia, AnyDecentMusic)
+# se reconocen por `medio_id`. Si un medio no está en la lista, su id es su nombre normalizado y sin sufijos.
+
+# Texto que se quita del final del nombre antes de comparar («Saving Country Music – reseñas» → «Saving Country Music»).
+# Son expresiones regulares (sin distinguir mayúsculas), aplicadas en este orden.
+sufijos_quitar:
+  - '\s*\(vía [^)]*\)\s*$'
+  - '\s*[–—-]\s*(reseñas?|críticas?|reviews?)\b.*$'
+  - '\s+magazine$'
+prefijos_quitar: ["the "]
+
+# id: {nombre (canónico), alias (ya sin sufijos ni «the»), peso (para ponderar la nota agregada; 1 = normal)}
+medios:
+  allmusic:       {nombre: AllMusic, alias: [all music, allmusic com], peso: 1.0}
+  pitchfork:      {nombre: Pitchfork, alias: [pitchfork media], peso: 1.0}
+  rolling-stone:  {nombre: Rolling Stone, alias: [rolling stone magazine, rollingstone], peso: 1.0}
+  nme:            {nombre: NME, alias: [new musical express, nme com], peso: 1.0}
+  mojo:           {nombre: Mojo, alias: [], peso: 1.0}
+  uncut:          {nombre: Uncut, alias: [], peso: 1.0}
+  the-guardian:   {nombre: The Guardian, alias: [guardian, guardian com, the guardian uk], peso: 1.0}
+  the-independent: {nombre: The Independent, alias: [independent, independent co uk], peso: 1.0}
+  the-times:      {nombre: The Times, alias: [times, sunday times, the sunday times], peso: 1.0}
+  the-telegraph:  {nombre: The Telegraph, alias: [telegraph, daily telegraph, the daily telegraph], peso: 1.0}
+  classic-rock:   {nombre: Classic Rock, alias: [classic rock magazine], peso: 1.0}
+  kerrang:        {nombre: Kerrang!, alias: [kerrang!], peso: 1.0}
+  metal-hammer:   {nombre: Metal Hammer, alias: [], peso: 1.0}
+  consequence:    {nombre: Consequence, alias: [consequence of sound, consequence of sound com], peso: 1.0}
+  popmatters:     {nombre: PopMatters, alias: [pop matters], peso: 1.0}
+  paste:          {nombre: Paste, alias: [paste magazine], peso: 1.0}
+  spin:           {nombre: Spin, alias: [spin magazine], peso: 1.0}
+  q:              {nombre: Q, alias: [q magazine], peso: 1.0}
+  slant:          {nombre: Slant Magazine, alias: [slant], peso: 1.0}
+  stereogum:      {nombre: Stereogum, alias: [], peso: 1.0}
+  exclaim:        {nombre: Exclaim!, alias: [exclaim], peso: 1.0}
+  no-depression:  {nombre: No Depression, alias: [], peso: 1.0}
+  saving-country-music: {nombre: Saving Country Music, alias: [scm], peso: 1.0}
+  angry-metal-guy: {nombre: Angry Metal Guy, alias: [angrymetalguy, amg], peso: 1.0}
+
+# Normalización de la nota a 0-10 (`nota_10`), en un solo sitio. Lo que no se pueda convertir se queda en None (no se inventa).
+notas:
+  escalas: [4, 5, 10, 20, 100]        # «x/N» solo vale con estas escalas
+  porcentaje: true                    # «85 %» → 8,5
+  dobles: media                       # «1.5/5 4.0/5» (dos notas en la misma reseña): media | primera | ninguna
+  # letras (convención lineal habitual; la de Christgau/Entertainment Weekly). «–» y «−» valen como «-».
+  letras: {"A+": 10, "A": 9.5, "A-": 9, "B+": 8.5, "B": 8, "B-": 7.5, "C+": 7, "C": 6.5, "C-": 6, "D+": 5.5, "D": 5, "D-": 4.5, "E": 3, "F": 1}

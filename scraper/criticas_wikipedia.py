@@ -23,7 +23,7 @@ import re
 import sys
 import urllib.parse
 
-from . import candidatos_io
+from . import datos_io
 from .config import RAIZ, cargar_config, ruta
 from .http import Bloqueado, Navegador, Prohibido, guardar_json
 from .resenas import fusionar_resenas
@@ -292,8 +292,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     R = config["rutas"]
     hoy = dt.date.today()
-    p_cand = ruta(R["candidatos"])
-    candidatos = candidatos_io.leer(p_cand)
+    datos_io.preparar(config, "criticas")         # N9.102-P4: contrato (lee candidatos del almacén)
+    candidatos = datos_io.leer(config, "candidato")
     discos = candidatos
     nav = Navegador(config, RAIZ)
     base = cfg.get("articulo", "https://en.wikipedia.org/wiki/{titulo}?action=raw")
@@ -408,7 +408,8 @@ def main(argv: list[str] | None = None) -> int:
                             "autor": c.get("autor")})
         nuevas += fusionar_resenas(d, resenas, "wikipedia")
     guardar_json(p_cache, cache, ensure_ascii=False, indent=0, sort_keys=True)
-    candidatos_io.escribir(p_cand, candidatos, indent=1)
+    datos_io.escribir(config, "candidato", candidatos)
+    datos_io.terminar(config, "criticas")
     if bloqueo:
         print("!! AVISO: Wikipedia frenó las lecturas; las críticas nuevas quedan para la próxima ejecución.", flush=True)
     print(f"críticas de Wikipedia: {con_tabla} discos con tabla de críticas · {nuevas} reseñas nuevas · "

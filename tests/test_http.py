@@ -305,3 +305,22 @@ def test_ningun_modulo_usa_urllib_directo():
     import glob
     malos = [f for f in glob.glob("scraper/*.py") if f not in ("scraper/portadas.py",) and "urlopen" in open(f, encoding="utf-8").read()]
     assert malos == []
+
+
+def test_n9103_contadores_miden_ms_bytes_y_hallados(nav):
+    """N9.103-1.1/2.1: por web, peticiones reales con su tiempo, bytes y qué contestaron (200 hallado, 404 no hallado)."""
+    nav.cache_404_seg = 0
+    nav.sesion = SesionFalsa([RespuestaFalsa(200, "hola"), RespuestaFalsa(404, "no")])
+    nav.get("https://web.example/a")
+    nav.get("https://web.example/b")
+    c = nav.contadores["web.example"]
+    assert c["red"] == 2 and c["hallados"] == 1 and c["no_hallados"] == 1
+    assert c["bytes"] >= 4 and c["ms"] >= 0
+
+
+def test_n9103_metricas_por_fuente(monkeypatch, tmp_path):
+    from scraper import pipeline
+    est = {"fuentes": {"a": {"web": "https://web.example/x", "items": 5, "paginas": 2}}}
+    monkeypatch.setattr(pipeline, "cargar_estado", lambda p: est)
+    r = pipeline.metricas_por_fuente({"web.example": {"red": 3, "hallados": 2, "ms": 10}}, {"rutas": {"estado_fuentes": "data/estado_fuentes.json"}})
+    assert r["a"]["items"] == 5 and r["a"]["red"] == 3 and r["a"]["hallados"] == 2

@@ -14,6 +14,7 @@ data/respuestas_llm.json
 # (la rama `datos` mantiene su propio .gitignore, sin estas líneas: scraper/ramas.py no lo sincroniza)
 /data/*.json
 /data/novedades.db*
+/data/almacen_datos.db*
 /data/candidatos/
 /data/cache/
 /data/mapeo_etiquetas.csv

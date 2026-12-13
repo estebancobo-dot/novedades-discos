@@ -24,6 +24,11 @@ caducidad:
 almacen:
   activo: true
   caches: [http, musicbrainz]       # solo estas dos de momento
+  # N9.102-P4: candidatos, discos y descartados también viven en el almacén (scraper/datos_io.py; fichero `rutas.almacen_datos`, fuera de git).
+  tablas: [candidato, disco, descartado]
+  # true = además se siguen escribiendo los JSON de siempre (data/candidatos/*, discos.json, descartados.json) y mandan si cambian por fuera:
+  # sirve para comparar las dos vías. Solo se puede poner false cuando TODAS las fases lean del almacén (hoy mapear, artistas, web… leen el JSON).
+  doble_escritura: true
 
 recogida:
   # En la ejecución semanal (--incremental) solo se releen las páginas de los
@@ -233,7 +238,8 @@ busqueda_inversa:
   dias_atras: 150          # discos de los últimos N días (y los próximos `dias_adelante`)
   dias_adelante: 0
   max_discos: 250
-  max_consultas: 1500      # por ejecución (a ≥ 2 s por web)
+  max_consultas: 300       # por ejecución (N9.103-3.1: tope bajo; sube cuando data/busqueda_inversa.json demuestre aciertos)
+  max_segundos: 900        # N9.103-3.1: pasado este tiempo la fase deja de preguntar y escribe su resumen
   reintento_dias: 30       # lo que no se encontró no se vuelve a preguntar hasta pasado este tiempo
   reintento_error_dias: 1  # un fallo pasajero (red, 5xx) se reintenta pronto, no a los 30 días (I3)
   sin_buscador_dias: 90    # una web sin buscador de WordPress (404 / no JSON) se deja este tiempo (I3)
@@ -265,7 +271,8 @@ enriquecimiento:
     wikidata: {activo: true, lote: 50}   # E3: wbgetentities con hasta 50 ids por llamada
     discogs: {activo: true, variable_token: DISCOGS_TOKEN}   # el token es opcional
     lastfm: {activo: true, variable_clave: LASTFM_KEY}       # sin clave, se omite
-    deezer: {activo: true, canciones: true, reintentar_dias: 7, dias_fecha_cercana: 60}     # a todos los discos: enlace, tipo (álbum/EP), reproductor, portada y lista de canciones
+    deezer: {activo: true, canciones: true, reintentar_dias: 7, dias_fecha_cercana: 60, ventana_reintento: {antes_dias: 7, despues_dias: 14}}   # N9.103-2.11: un «no está» con fecha solo se reintenta entre fecha−7 y fecha+14 días
+    acumular_etiquetas: true     # N9.103-2.3: etiquetas_extra se acumulan (no se rehacen de cero) y no se repiten
     tidal: {comprobar: true, max_por_carga: 1500}   # N0.17: quita los enlaces a discos que Tidal ya no tiene
     theaudiodb: {activo: true, max_por_carga: 1200, solo_si_sin_resolver: true, refrescar_dias: 180}   # género/estilo del artista (clave pública 123). E4 (13-dic, medido con la rama datos): SE MANTIENE, 1.080 discos tienen subgénero útil solo por ella; E2: solo se pregunta si lo demás no resolvió, y con tope se empieza por los artistas sin consultar
     itunes: {activo: false}    # desactivado: bloqueó (403) dos veces el 28-nov-2026; regla del usuario: ante un bloqueo, no insistir
@@ -293,6 +300,7 @@ rutas:
   cache_http: data/cache/http
   cache_lecturas: data/cache/lecturas  # lo leído de cada fuente (para reanudar)
   cache_musicbrainz: data/cache/musicbrainz.json   # caché ANTIGUA: con almacen.activo solo se lee una vez para importarla
+  almacen_datos: data/almacen_datos.db   # N9.102-P4: candidatos, discos y descartados (~100 MB: fuera de git, viaja con la caché de Actions)
   almacen: data/novedades.db           # N9.102-P3: almacén SQLite (WAL); MusicBrainz y, luego, el resto de datos
   almacen_http: data/cache/http/almacen.db   # N9.102-P3: páginas HTTP aparte (GB; fuera de git, viaja con la caché de Actions)
   cache_bandcamp: data/cache/bandcamp.json
@@ -355,7 +363,7 @@ mapear: {reintento_ninguno_wikidata_dias: 180, reintento_ninguno_maximo: 200}
 persistencia:
   # Claves de `rutas` que NO se guardan en git (son cachés y viajan en la caché de Actions como un solo fichero comprimido).
   # git_guardar las excluye al añadir y, si ya estaban versionadas, las saca con `git rm --cached` en el siguiente guardado.
-  fuera_de_git: [cache_http, cache_lecturas, indice_volcado_mb]
+  fuera_de_git: [cache_http, cache_lecturas, indice_volcado_mb, almacen_datos]
   git_rutas: [data, docs, site/data, site/rss, site/cal, site/img, site/index.html]   # index.html: la previa de la portada depende de los datos
   git_reintentos: 4              # subidas a `datos`; esperas 2, 4, 8, 16 s…
   caducidad_ejecucion_dias: 3    # una ejecución a medias más antigua no se reanuda
@@ -369,6 +377,31 @@ persistencia:
 
 # Validación automática de todas las capas (scraper/validar.py). Umbrales de cada comprobación.
 validacion:
+  # N9.103-7.4: fase del pipeline que produce lo que mide cada capa de requisitos (la «dueña» a quien avisar); una capa que no
+  # está aquí se dueña a sí misma. Se puede fijar un requisito concreto con `duena:` en data/requisitos.yaml.
+  fase_duena_por_capa: {alcance: recoger, descubrimiento: recoger, fuentes: recoger, reglas: clasificar, clasificacion: clasificar,
+    datos: consolidar, informe: informe, web: web, publicacion: web, procesos: orquestacion, proceso: orquestacion,
+    validacion: validar, estudio: estado_del_arte}
+  # N9.103-4.2 / 4.3 / 4.5: muestra ciega de clasificación (data/revision_clasificacion.csv) y revisión de alias dudosos.
+  muestra_total: 330                    # filas de prueba ciega (python -m scraper.validar --muestra la construye con esta semilla)
+  muestra_semilla: 20261213
+  muestra_min_filas_subgenero: 6        # validar falla si un subgénero tiene menos filas de prueba
+  muestra_min_fuera: 40                 # y si hay menos «fuera» (descartados por género)
+  muestra_prueba_min_revisadas: 60      # con menos filas ciegas revisadas manda la muestra de calibración
+  metricas_precision_techo_min: 0.7     # aviso si el techo del intervalo de precisión de un subgénero (≥ 5 casos) baja de aquí
+  alias_revision_discos: 10             # discos por alias dudoso en data/revision_alias.csv
+  alias_revisados_min: 5
+  alias_acierto_min_pct: 70             # aviso semanal si un alias acierta menos
+  alias_dudosos:                        # los 9 de docs/arquitectura.md N9.103-4 §3.4
+    - {alias: "R&B", subgenero: soul-blues}
+    - {alias: industrial, subgenero: ebm}
+    - {alias: vaporwave, subgenero: synthwave}
+    - {alias: experimental, subgenero: experimental-rock}
+    - {alias: pop rock, subgenero: pop-rock}
+    - {alias: soft rock, subgenero: aor}
+    - {alias: glam rock, subgenero: glam-sleaze}
+    - {alias: nashville, subgenero: country-pop}
+    - {alias: gothic metal, subgenero: symphonic-metal}
   # N9.84/A12: un fichero de git pesa como mucho `limite_mib` (aviso de GitHub a 50 MiB, bloqueo a 100 MiB)
   tamano_ficheros: {limite_mib: 50, aviso_pct: 70, fallo_pct: 95}
   # Con la taxonomía de 9 familias (5-dic), una fuente de una familia también reseña estas otras (R13, coherencia con las fuentes)
@@ -385,7 +418,8 @@ validacion:
   coherencia_fuentes_min_pct: 90
   muestra_acierto_min_pct: 85
   acuerdo_wikipedia_min_pct: 85
-  resenas_min_pct: 50             # discos con alguna fuente editorial que tienen al menos una reseña
+  resenas_min_pct: 50             # N9.103-3.11: la cifra única: % de los discos PUBLICADOS con al menos una reseña
+  resenas_familia_min_pct: 0      # N9.103-3.11: mínimo por familia (0 = solo informa; el plan es 40 cuando suban las reseñas)
   universo_min_pct: 40            # 11-dic (N0.20): álbumes de MusicBrainz de nuestros géneros (≥2 etiquetas) que están en la web o descartados (hoy 46 %)
   solo_radar_max_pct: 40          # 11-dic: tope de discos que solo traen los radares (4.308 de 13.013 = 33 %, casi sin reseñas)
   resenas_mes_min_fraccion: 0.5   # ningún mes con menos de la mitad de la media de discos con reseña (30-nov)
@@ -443,6 +477,10 @@ web:
   # N4.11: un disco es «destacado» con la misma regla para todos los años: nota ponderada (la de «Lo mejor») ≥ nota_ponderada,
   # o estar en `listas` o más listas de fin de año (hoy ≈ 14-15 % de los discos de 2025 y de 2026)
   destacado: {nota_ponderada: 7.5, listas: 2}
+  # N9.102-4.4: tarjetas de «Esta semana» ya escritas en index.html (título, artista, nota y portada propia): la primera pantalla se ve completa sin esperar a JavaScript ni a inicio.json
+  previa_tarjetas: 24
+  # N9.102-4.9: días hacia atrás (desde el lunes) que lleva `inicio.json`, lo que baja la primera pantalla (≤ 150 KB comprimidos); el resto de la ventana va en `inicio_resto.json`
+  inicio_primera_dias: 45
   # Idiomas de la web: el primero es el de la taxonomía (nombre, descripcion); los demás leen nombre_en,
   # descripcion_en… y sus textos de site/i18n/<idioma>.json. Idioma para móviles en otro idioma:
   idiomas: [es, en]
@@ -487,6 +525,12 @@ portadas:                  # copia de las portadas lentas de Cover Art Archive a
   max_kb_caa: 100          # D.2.3: ninguna portada CAA copiada pesa más (se recomprime)
   retina: true             # D.2.3: baja la de 500 px y guarda también esa (id@2x.jpg) para pantallas retina; la normal es de 250 px
   webp: false              # D.2.3: opcional; no se activa sin srcset en web.py y app.js
+  # N9.104: copia propia en webp (site/img/p/<hash>.webp) de la portada de cada disco de la ventana de inicio: desde nuestro dominio llega en ~250 ms (la de Deezer, 688 ms)
+  propia_lado: 250
+  propia_max_bytes: 12000  # ninguna copia propia pesa más (baja la calidad y, si hace falta, el lado)
+  propias_max_por_ejecucion: 500
+  propias_max_seg: 1500    # tope de tiempo real por ejecución; el resto, en la siguiente
+  propias_intervalo: 0.3   # segundos entre peticiones a una CDN (Cover Art Archive sigue con `intervalo`)
 
 # N0.20/N0.23: universo de discos del mundo (volcado de MusicBrainz, workflow universo.yml)
 universo:
@@ -511,7 +555,7 @@ humo:
   fuentes: [melodicrock, glide, klof, wikipedia, radar_deezer, radar_listenbrainz, radar_musicbrainz, bandcamp]   # una de cada lector: rss, texto (2: revista y lista), wp_rest, radar_*, sonda
   minimo_fuentes_ok: 5             # de las anteriores, al menos estas deben quedar «ok» (una web caída un día no debe tumbar la prueba de arquitectura)
   minimos: {candidatos: 5, discos: 1}   # lo que deben haber producido recoger y clasificar
-  limpiar: [candidatos, discos, descartados, estado_fuentes, estado_pipeline, estado_pipeline_manual]   # claves de `rutas`: salidas anteriores que se quitan para empezar de cero
+  limpiar: [candidatos, discos, descartados, almacen_datos, estado_fuentes, estado_pipeline, estado_pipeline_manual]   # claves de `rutas`: salidas anteriores que se quitan para empezar de cero
   git_rutas: [data, docs, site/data]    # lo que se guarda en la rama (las cachés de páginas y lecturas nunca)
   config:
     ventana: {meses_atras: 1, meses_adelante: 1, anios_completos: []}
@@ -532,3 +576,12 @@ humo:
     radar_deezer: {max_artistas: 40, vecinos: {activo: false}}
     radar_musicbrainz: {dias_adelante: 14}
     radar_listenbrainz: {dias_atras: 14, dias_adelante: 14}
+
+# Vigilante diario (scraper/vigilante.py, .github/workflows/vigilante.yml, N9.103-7.1): mira la rama `datos` y las ejecuciones sin depender
+# de que la carga viva; si algo va mal deja un comentario en la petición #30. Todos los umbrales son de aquí.
+vigilante:
+  datos_max_dias: 8              # fecha de la última recogida (estado_fuentes.fecha) más vieja que esto = datos viejos
+  ejecucion_a_medias_horas: 36   # una ejecución sin terminar (ni parcial reciente) más vieja que esto = a medias
+  volcado_max_dias: 14           # la caché del índice de MusicBrainz más vieja que esto, o ninguna = volcado sin construir
+  pasos_cache: ["caché"]         # un paso fallido de la última carga cuyo nombre contiene esto = caché sin guardar
+  pr_aviso: 30

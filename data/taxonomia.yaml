@@ -17,6 +17,17 @@ reglas:
   generos_ajenos: [k-pop, kpop, j-pop, jpop, c-pop, mandopop, edm, trap, trap edm, hip hop, hip-hop, hiphop, hip-hop/rap, rap, pop rap, r&b, rnb,
                    contemporary r&b, neo soul, hyperpop, reggaeton, latin pop, afrobeats, amapiano, house, electro house, bass house, techno,
                    trance, dubstep, drum and bass, uk garage, dance-pop, bubblegum bass, future bass, boy band, boy group, musical, club, teen pop, bubblegum pop, adult contemporary, adult contemporary music, contemporary pop/rock]
+  # Alias amplios (N9.103-4.6, medidos con la muestra revisada: nashville 0 %, experimental 11 %, vaporwave 20 %, soft rock 30 %, pop rock 60 %).
+  # «nashville» ya no es alias (un lugar). «R&B» y «vaporwave» VUELVEN (13-dic: decisión del usuario, a la espera del estudio N9.105). Estos otros siguen siéndolo, pero solo cuentan con condiciones
+  # (modos en scraper/clasificar.py → _resolver_amplios): con_apoyo = el disco ya tiene otro subgénero firme de la misma familia;
+  # sin_mayor = ningún otro subgénero firme tiene más puntos; sin_rival = ninguno de `rivales` tiene puntos firmes.
+  alias_amplios:
+    experimental: {modo: con_apoyo}
+    avantgarde: {modo: con_apoyo}
+    noise: {modo: con_apoyo}
+    soft rock: {modo: con_apoyo}
+    pop rock: {modo: sin_mayor}
+    hard rock: {modo: sin_rival, rivales: [modern-hard-rock, alternative-rock]}
   # Un disco es "Destacado" con nota media >= este valor o con 3 reseñas o más.
   destacado_nota: 8.0
   # "Lo mejor del año": cuántas reseñas "imaginarias" con la nota media de todas se suman a cada
@@ -50,7 +61,7 @@ familias:
           descripcion: 'El country que suena en la radio de Nashville hoy: producción pop, estribillos grandes y estrellas de las listas.'
           descripcion_en: 'The country heard on Nashville radio today: pop production, big choruses and chart stars.'
           antes: [country-pop]
-          alias: [nashville, contemporary country, modern country, bro country, pop country, mainstream country, nashville pop, new country]
+          alias: [contemporary country, modern country, bro country, pop country, mainstream country, nashville pop, new country]
         traditional-country:
           nombre: Country tradicional y honky-tonk
           nombre_en: Traditional country & honky-tonk
