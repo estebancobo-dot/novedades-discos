@@ -4950,14 +4950,14 @@ Quitar solo el alias «R&B»: 87 discos pierden soul-blues y **284 discos más q
 
 ### 4. Análisis de errores de la muestra, fila a fila
 
-La muestra tiene 162 filas; **147 «medibles»** (las que tienen alguna columna esperada). Estado hoy: la validación publicada dice **115 de 147 = 78,2 %**; sobre los discos de la rama `datos` da 112 (76,2 %); con el código actual (que ya aplica la regla de ajenos del 11-dic) **116 (78,9 %)**. Los 31 fallos del código actual, agrupados por causa (cada uno con su porqué):
+La muestra tiene 162 filas; **147 «medibles»** (las que tienen alguna columna esperada). Estado hoy: la validación publicada dice **115 de 147 = 78,2 %**; sobre los discos de la rama `datos` da 112 (76,2 %); con el código actual (que ya aplica la regla de ajenos del 11-dic) **116 (78,9 %)**. Los 31 fallos del código actual, agrupados por causa (cada uno con su porqué): (un fallo puede tener dos causas, por eso las filas suman más de 31)
 
 | Causa | Casos | Discos | Porqué |
 |---|---|---|---|
 | **R&B = soul-blues + familia blues** | 6 | Ariana Grande «Petal», Tori Kelly, Maroon 5, Renee Rapp, Justin Bieber, Bon Iver (R&B + soft rock) | Alias «R&B» (3.4). |
 | **Alias demasiado amplio de una sola etiqueta de peso 3** | 9 | HAIM y Wolf Alice (soft rock → aor), Suede y Sleigh Bells (glam), Gilla Band (industrial → ebm), Katatonia (gothic metal), Minute After Midnight (nashville → country-pop), Linda Perry (Discogs «Classic Rock»), My Pet Rocket («punk» de la web) | 3.4 y defecto 2 de 3.5 |
 | **Etiquetas de página, no de disco** | 3 | Royale Lynn (Loudwire), U.S. Girls («Country» de la web), Season of Melancholy (nombres de grupos como etiquetas) | 3.3 |
-| **Pop de listas generalistas que debía quedar fuera** | 7 (+ los 6 de R&B) | Madonna, Miley Cyrus, Alex Warren, Kahil El'Zabar (jazz), Hildur Guðnadóttir (clásica), Stray Kids y Ninajirachi (dejan de fallar con la regla del 11-dic) | Falta una señal de **alcance**; la regla de ajenos solo conoce una lista de etiquetas. Solo 12 de 147 filas de la muestra son «fuera»: **no mide esto**. |
+| **Pop de listas generalistas que debía quedar fuera** | 7 (3 se solapan con R&B) | Madonna, Miley Cyrus, Alex Warren, Maroon 5, Ariana Grande, Kahil El'Zabar (jazz), Hildur Guðnadóttir (clásica); Stray Kids y Ninajirachi ya no fallan con la regla del 11-dic | Falta una señal de **alcance**; la regla de ajenos solo conoce una lista de etiquetas. Solo 12 de 147 filas de la muestra son «fuera»: **no mide esto**. |
 | **Subgénero de más por una segunda fuente débil** | 4 | The Notwist (post-rock, post-hardcore), Van Morrison (indie-folk), Blood Orange, Kiss | MusicBrainz peso 1 pasa el filtro del 50 % con 2 puntos |
 | **Desaparecidos** | 3 | Ethan Setiawan, Aether Realm, … | Cambio de título/artista; no son fallo de clasificación (la comprobación debería marcarlos aparte) |
 | Falta un subgénero | 2 | Onasander («Experimental» solo; «dark ambient» no está en la taxonomía) y Art d'Ecco (glam vs garage) | Información insuficiente / taxonomía cerrada |
