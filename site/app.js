@@ -542,10 +542,15 @@ function tarjeta(d) {
       ${MI_LISTA[d.id] ? `<span class="lista-badge" role="img" title="${t("lista.en_mi_lista")}" aria-label="${t("lista.en_mi_lista")}"></span>` : ""}</div>
     <div class="t-texto"><div class="t-titulo">${esc(d.titulo)}</div>
     <div class="t-artista">${esc(d.artista)}</div>
-    <div class="t-meta">${puntosInteres(d)}${fechaCorta(d.fecha)}${resenas}</div>${estilo ? `<div class="t-estilo">${esc(estilo)}</div>` : ""}</div>
+    <div class="t-meta">${puntosInteres(d)}${fechaCorta(d.fecha)}${resenas}</div>${estilo ? `<div class="t-estilo">${esc(estilo)}</div>` : ""}${VISTA === "lista" ? extraLista(d) : ""}</div>
   </button>`;
 }
 
+// N9.101: la vista de lista tiene sitio de sobra: sello y país (AllMusic) y la frase de la mejor reseña con su medio (AllMusic, AOTY)
+function extraLista(d) {
+  const donde = [d.sello, d.pais && nombrePais(d.pais)].filter(Boolean).join(" · "), c = d.cita, frase = c?.f ? c.f.replace(SOLO_IMPRESA, "").trim() : "";
+  return (donde ? `<div class="t-sello">${esc(donde)}</div>` : "") + (frase ? `<div class="t-cita"><q>${esc(frase)}</q> <span class="t-cita-medio">${esc(c.m || "")}${c.n != null ? ` · ${nota1(c.n)}` : ""}</span></div>` : "");
+}
 // B6: marca cuando no es un disco de estudio (en directo, recopilatorio…), como New Music Tracker
 function marcaTipo(d) {
   if (!d.tipo || d.tipo === "álbum") return "";
@@ -573,6 +578,10 @@ function verTodo(cambio) {
   const url = urlEstado();
   Object.assign(estado, prev);
   return `<a class="ver-todo" href="${esc(url)}" data-ver='${esc(JSON.stringify(cambio))}'>${t("inicio.ver_todo")}</a>`;
+}
+// N9.102: «Ordenar» a la vista en el encabezado de los resultados (AOTY: Release / Critic / Popularity), sincronizado con el del panel
+function selectorOrdenVista() {
+  return `<label class="orden-vista"><span>${t("orden.etiqueta")}</span><select data-orden-vista>${$("#orden").innerHTML.replace(` value="${estado.orden}"`, ` value="${estado.orden}" selected`)}</select></label>`;
 }
 const finSemana = k => { const x = comoFecha(k); x.setUTCDate(x.getUTCDate() + 6); return x.toISOString().slice(0, 10); };
 
@@ -737,7 +746,7 @@ function pintar() {
       : ((a, b) => clave(b) - clave(a) || b.fecha.localeCompare(a.fecha)));
     const vis = orden.slice(0, estado.tandas * DISCOS_POR_TANDA);
     const titulo = t("orden." + (["nota", "fama", "artista"].includes(estado.orden) ? estado.orden : "resenas"));
-    html += `<section class="semana"><h2><span>${titulo}</span><span>${orden.length}</span></h2>
+    html += `<section class="semana"><h2><span>${titulo}</span><span>${selectorOrdenVista()} ${orden.length}</span></h2>
       <div class="rejilla">${vis.map(tarjeta).join("")}</div></section>`;
     if (orden.length > vis.length) html += `<button class="mas" id="mas">${t("comun.ver_mas")}</button>`;
     main.innerHTML = html; pintarMeses();
@@ -759,7 +768,7 @@ function pintar() {
       cuerpo = [...grupos].map(([m, ds]) => `<h3 class="mes-grupo" data-mes="${m}"><span>${esc(FMT.mesAnio.format(comoFecha(m + "-01")))}${m > HOY.slice(0, 7) ? ` · ${t("ficha.proximamente")}` : ""}</span><span>${t("discos.n", { n: totales[m] })}</span></h3>
         <div class="rejilla">${ordenFama(ds).map(tarjeta).join("")}</div>`).join("");
     } else cuerpo = `<div class="rejilla">${vis.map(tarjeta).join("")}</div>`;
-    html += `<section class="semana" data-seccion="resultados"><h2><span>${t("resultados.titulo")}</span><span>${t("discos.n", { n: orden.length })}</span></h2>
+    html += `<section class="semana" data-seccion="resultados"><h2><span>${t("resultados.titulo")}</span><span>${selectorOrdenVista()} ${t("discos.n", { n: orden.length })}</span></h2>
       ${cuerpo}</section>`;
     if (orden.length > vis.length) html += `<button class="mas" id="mas">${t("comun.ver_mas")}</button>`;
     main.innerHTML = html; pintarMeses();
@@ -1141,7 +1150,8 @@ function conectarMas() {
 
 // Tabla de todos los lanzamientos (E9, como AllMusic): ordenable por fecha, artista, disco, sello, género y nota.
 const COLUMNAS = [["fecha", d => d.fecha], ["artista", d => norm(d.artista)], ["disco", d => norm(d.titulo)],
-  ["sello", d => norm(d.sello || "")], ["genero", d => norm(d.subgeneros.length ? nombreSub(d.subgeneros[0]) : "")], ["nota", d => d.nota ?? -1]];
+  ["sello", d => norm(d.sello || "")], ["genero", d => norm(d.subgeneros.length ? nombreSub(d.subgeneros[0]) : "")], ["nota", d => d.nota ?? -1],
+  ["resenas", d => d.n_resenas || 0], ["pais", d => norm(d.pais ? nombrePais(d.pais) : "")]];
 function pintarTabla(lista, main) {
   const { campo = "fecha", dir = "desc" } = estado.tabla || {};
   const clave = Object.fromEntries(COLUMNAS)[campo];
@@ -1155,14 +1165,14 @@ function pintarTabla(lista, main) {
   const filas = vis.map(d => `<tr><td class="t-fecha">${d.fecha.startsWith(HOY.slice(0, 4)) ? fechaCorta(d.fecha) : fechaLarga(d.fecha)}</td><td title="${esc(d.artista)}">${esc(d.artista)}</td>
       <td><button class="abre-ficha enlace-filtro" data-id="${esc(d.id)}" title="${esc(d.titulo)}">${esc(d.titulo)}</button></td>
       <td title="${esc(d.sello || "")}">${esc(d.sello || "")}</td><td>${esc(d.subgeneros.length ? nombreSub(d.subgeneros[0]) : "")}</td>
-      <td>${cajaNota(d)}</td></tr>`).join("");
+      <td>${cajaNota(d)}</td><td class="t-num">${d.n_resenas || ""}</td><td>${esc(d.pais ? nombrePais(d.pais) : "")}</td></tr>`).join("");
   main.innerHTML = `<section class="semana" data-seccion="tabla"><h2><span>${t("vista.tabla")}</span><span>${t("discos.n", { n: orden.length })}</span></h2>
     <div class="tabla-caja"><table class="tabla-discos"><thead><tr>${cab}</tr></thead><tbody>${filas}</tbody></table></div>
     ${orden.length > vis.length ? `<button class="mas" id="mas">${t("comun.ver_mas")}</button>` : ""}</section>`;
   main.querySelector("thead").onclick = e => {
     const b = e.target.closest("button[data-col]"); if (!b) return;
     const c = b.dataset.col;
-    estado.tabla = { campo: c, dir: c === campo ? (dir === "asc" ? "desc" : "asc") : (c === "fecha" || c === "nota" ? "desc" : "asc") };
+    estado.tabla = { campo: c, dir: c === campo ? (dir === "asc" ? "desc" : "asc") : (["fecha", "nota", "resenas"].includes(c) ? "desc" : "asc") };
     estado.tandas = 1; pintar();
   };
   const mas = $("#mas"); if (mas) mas.onclick = () => { estado.tandas++; pintar(); };
@@ -1772,6 +1782,18 @@ function htmlNotaGrande(d) {
     <p class="leyenda-barra"><span>${t("nota.positivas", { pct: pct(pos), n: pos })}</span><span>${t("nota.mixtas", { pct: pct(mix), n: mix })}</span><span>${t("nota.negativas", { pct: pct(neg), n: neg })}</span></p>` : ""}`;
 }
 
+// N9.103: insignias bajo el título («Destacado» como el Editors' Choice de AllMusic; nº de listas de fin de año como AOTY «Lists») y la frase de la mejor reseña junto a la nota
+function insigniasFicha(d) {
+  const lis = [d.destacado ? `<li class="f-ins destacado" title="${esc(t("tarjeta.destacado"))}">★ ${t("tarjeta.destacado")}</li>` : "",
+    d.listas?.length ? `<li><button class="f-ins" data-ir="fListas">${t("ficha.en_listas", { n: d.listas.length })}</button></li>` : "",
+    ""].filter(Boolean);
+  return lis.length ? `<ul class="f-insignias">${lis.join("")}</ul>` : "";
+}
+function citaFicha(d) {
+  const c = d.cita, frase = c?.f ? c.f.replace(SOLO_IMPRESA, "").trim() : "";
+  return frase ? `<figure class="f-cita"><blockquote>${esc(frase)}</blockquote><figcaption>${esc(c.m || "")}${c.n != null ? ` <span class="nota-caja ${claseNota(c.n)}">${nota1(c.n)}</span>` : ""}</figcaption></figure>` : "";
+}
+
 let LISTA_AL_ABRIR = "", FICHA_ABIERTA = null, FICHA_EN_HISTORIAL = false, NAV_FICHA = [];
 // Canciones con su duración (C10, como New Music Tracker), y el total.
 const duracion = s => s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "";
@@ -1800,7 +1822,7 @@ function htmlRelacionados(d) {
     .map(x => [x, x.subgeneros.filter(s => subsD.has(s)).length, Math.abs(Date.parse(x.fecha) - tD)])
     .sort((a, b) => b[1] - a[1] || a[2] - b[2]).slice(0, 6).map(([x]) => x) : [];
   return `
-      ${parecidos.length ? `<h3>${t("ficha.parecidos")}</h3><ul class="f-lista">${parecidos.map(x => `<li><button class="enlace-filtro" data-abrir="${esc(x.id)}">${esc(x.artista)} – ${esc(x.titulo)}</button>
+      ${parecidos.length ? `<h3>${t("ficha.parecidos")}</h3><ul class="f-lista">${parecidos.map(x => `<li class="con-miniatura"><div class="portada">${portadaHTML(x, false, "48px")}</div><button class="enlace-filtro" data-abrir="${esc(x.id)}">${esc(x.artista)} – ${esc(x.titulo)}</button>
         <span class="aviso">${fechaLarga(x.fecha, x.fecha_exacta)}</span></li>`).join("")}</ul>` : ""}
       ${mismos.length ? `<h3>${t("ficha.mismo_artista")}</h3><ul class="mini-tarjetas">${mismos.map(x => `<li><button class="mini" data-abrir="${esc(x.id)}">
         <div class="portada">${portadaHTML(x, false, "112px")}</div><span class="m-titulo">${esc(x.titulo)}</span><span class="m-fecha">${fechaLarga(x.fecha, x.fecha_exacta)}</span></button></li>`).join("")}</ul>` : ""}
@@ -1832,6 +1854,7 @@ async function abrirFicha(id) {
   const datos = `<dl class="f-datos">${fila("tipo", tipo)}${fila("fecha", fechaLarga(d.fecha, d.fecha_exacta) + (proximo ? ` · ${t("ficha.proximamente")}` : ""))}
     ${fila("sello", d.sello ? `<button class="enlace-filtro" id="fichaSello" title="${t("ficha.ver_sello")}">${esc(d.sello)}</button>` : "")}
     ${fila("duracion", d.canciones?.length && totalSeg ? t("ficha.duracion", { n: d.canciones.length, min: Math.max(1, Math.round(totalSeg / 60)) }) : "")}
+    ${fila("pais", d.pais ? esc(nombrePais(d.pais)) : "")}
     ${fila("oyentes", d.oyentes ? `<span class="oyentes" title="${t("ficha.oyentes_fuente")}">${t("ficha.oyentes_dd", { n: FMT.num.format(d.oyentes) })}</span>` : "")}
     <div class="f-puesto" hidden></div></dl>`;
   const dlg = $("#ficha");
@@ -1851,7 +1874,9 @@ async function abrirFicha(id) {
         <nav class="migas" aria-label="${t("ficha.migas")}"><button class="enlace-filtro" data-migas-artista>${esc(d.artista)}</button><span aria-hidden="true">/</span><span>${esc(d.titulo)}</span></nav>
         <h1 id="fichaTitulo" class="f-titulo">${esc(d.titulo)}</h1>
         <p class="de-artista">${t("ficha.de")} <button class="enlace-filtro" id="fichaArtista" title="${t("ficha.ver_artista")}">${esc(d.artista)}</button> ${botonSeguir(d.artista, "fSeguir")}</p>
+        ${insigniasFicha(d)}
         ${htmlNotaGrande(d)}
+        ${citaFicha(d)}
         ${datos}
         <div class="f-acciones">
           ${botonEstado(d, "luego", "fGuardar")}${botonEstado(d, "escuchado", "fEscuchado")}${botonEstado(d, "fav", "fFavorito")}
@@ -1869,9 +1894,9 @@ async function abrirFicha(id) {
       ${d.deezer_id ? `<div class="reproductor"><button class="b-escuchar" id="fEscuchar">${t("ficha.escuchar_aqui")}</button></div>` : ""}
       <div class="enlaces" style="margin-top:8px">${enlacesEscucha(d)}</div>
       <h3>${t("ficha.comprar")}</h3><div class="enlaces">${enlacesEscucha(d, "comprar")}</div>
-      <h2 class="f-seccion${d.resenas.length ? "" : " vacia"}">${t("ficha.critica")}</h2>
+      <h2 id="fCritica" class="f-seccion${d.resenas.length ? "" : " vacia"}">${t("ficha.critica")}</h2>
       ${htmlCritica(d)}
-      ${d.listas?.length ? `<h3>${t("ficha.listas")}</h3><ul class="f-lista listas-anio">${d.listas.map((l, i) => `<li${i >= 5 && d.listas.length > 6 ? " data-plegada-lista hidden" : ""}>${esc(l)}</li>`).join("")}</ul>${d.listas.length > 6 ? `<button class="mas" id="verListas">${t("ficha.ver_todas_listas", { n: d.listas.length })}</button>` : ""}` : ""}
+      ${d.listas?.length ? `<h3 id="fListas">${t("ficha.listas")}</h3><ul class="f-lista listas-anio">${d.listas.map((l, i) => `<li${i >= 5 && d.listas.length > 6 ? " data-plegada-lista hidden" : ""}>${esc(l)}</li>`).join("")}</ul>${d.listas.length > 6 ? `<button class="mas" id="verListas">${t("ficha.ver_todas_listas", { n: d.listas.length })}</button>` : ""}` : ""}
       ${d.canciones?.length ? htmlCanciones(d.canciones, d) : ""}
       
       ${d.etiquetas?.length ? `<h3>${t("ficha.etiquetas")}</h3><p class="etiquetas">${d.etiquetas.map(e => { const sb = ALIAS_SUB[claveEtiqueta(e)];
@@ -1914,6 +1939,7 @@ async function abrirFicha(id) {
     dlg.querySelectorAll(".filtro-resenas button").forEach(x => x.setAttribute("aria-pressed", x === b));
     dlg.querySelectorAll(".resena-tarjeta").forEach(li => { li.hidden = b.dataset.clase !== "todas" && li.dataset.clase !== b.dataset.clase; });
   });
+  dlg.querySelectorAll("[data-ir]").forEach(b => { b.onclick = () => { const x = $("#" + b.dataset.ir, dlg); if (x) { dlg.querySelectorAll("[data-plegada-lista]").forEach(li => { li.hidden = false; li.removeAttribute("data-plegada-lista"); }); $("#verListas", dlg)?.remove(); x.scrollIntoView({ block: "start" }); } }; });
   $("#fichaArtista", dlg).onclick = () => filtrarPor("artista", d.artista);           // D1: su página
   $("[data-migas-artista]", dlg).onclick = () => filtrarPor("artista", d.artista);
   // el puesto del año se añade en cuanto está cargado el año (sin hacer esperar a la ficha)
@@ -2115,6 +2141,7 @@ function eventos() {
     else estado[tipo] = tipo === "notaMin" ? 0 : tipo === "sello" || tipo === "pais" || tipo === "medio" ? "" : false;
     estado.tandas = 1; actualizar();
   };
+  $("#contenido").addEventListener("change", e => { const o = e.target.closest?.("[data-orden-vista]"); if (!o) return; estado.orden = o.value; estado.tandas = 1; actualizar(); });
   $("#orden").onchange = e => { estado.orden = e.target.value; estado.tandas = 1; actualizar(); };
   // el año de «Lo mejor» está en su propia cabecera (W9)
   $("#contenido").addEventListener("click", e => {          // X28: desplegar las listas de fin de año

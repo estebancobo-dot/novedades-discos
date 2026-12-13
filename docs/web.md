@@ -806,6 +806,19 @@ NN/g (estado vacío, carga). Decisión: **ya** / **adoptar → tarea** / **desca
 N9.62 (filtro por medio, tras medirlo en N9.55), N9.57 (meta de la tarjeta sin cortar + nº de reseñas), N9.58 («Destacados» a la vista), N9.59 (tabla móvil con el título visible),
 N9.60 (etiquetas de periodo iguales), N9.61 (error de carga con «Reintentar»). Ya existentes: N9.47, N9.50, N9.51, N9.52, N9.54, N9.55, N9.56.
 
+### Listado y ficha: matriz frente a las referencias (13-dic-2026, comprobada leyendo `site/app.js`, no la documentación)
+
+Motivo: el usuario dijo que listado y ficha seguían pobres frente a AllMusic, AOTY, RYM y NMT. Se recorrió elemento a elemento (62) y se contrastó con el código. **Corrección:** este documento decía que el sello ya salía en la lista; no era cierto (solo en la tabla). Capturas antes/después en `docs/capturas/antes-*` y `despues-*` (no se suben).
+
+| Estado | N | Elementos |
+|---|---|---|
+| Ya estaba (verificado en código) | 39 | Tarjeta: portada, título en 2 líneas, artista, nota en caja de color, nº de reseñas, 2 subgéneros, fecha, puntos de interés, «Destacado», marca de directo, marca «en mi lista». Listado: agrupación por semana/mes/día, filtros (familia, periodo, destacados, subgénero, sello, país, nota, medio), chips activos, estado vacío con salida, vistas rejilla/lista/tabla persistentes, contador, «Ver más», tabla ordenable, foco y contraste. Ficha: portada ampliable, migas, seguir, nota grande con barra, datos, acciones, descripción de subgénero, resumen, escuchar/comprar con servicio elegido, reproductor, reseñas por medio con filtro y plegado, listas plegadas, pistas con duración y «más escuchada», etiquetas, más del artista, enlaces a otras notas, fuentes y confianza, avisar de un error, anterior/siguiente |
+| **Faltaba y se hizo hoy** | 11 | N9.101 lista: sello y país (AllMusic) y frase de la mejor reseña con medio y nota (AllMusic, AOTY); lista: miniatura alineada arriba y sin hueco de 2 líneas de título; tabla: columnas Reseñas y País, ordenables (RYM, AllMusic). N9.102: «Ordenar» a la vista sobre los resultados (AOTY), sincronizado con el panel y la URL. N9.103 ficha: insignia «Destacado» (Editors' Choice), atajo «En N listas» (AOTY «Lists»), frase de la mejor reseña junto a la nota, fila «País», miniaturas de portada en «Parecidos» (AOTY/AllMusic «Similar») |
+| Falta el dato → propuesta de datos | 4 | Nota de usuarios (N9.30, Discogs: ya apuntada), créditos completos (MusicBrainz «relations», gratuito, no apuntada), nota por pista (no hay fuente gratuita), nota de usuarios en la tarjeta (depende de N9.30) |
+| Descartado con motivo | 8 | Tipo EP/LP (el 97 % son álbumes), guardar desde la tarjeta (botón dentro de botón rompe teclado y lector), extracto en la cuadrícula (alarga 2 columnas), compartir y enlaces de escucha en la tarjeta (recargan), «moods y temas» (sin dato fiable), pestañas (N9.45), reseña completa (derechos de autor) |
+
+Pruebas: X150–X153 (fase W24, `tests/e2e/web.mjs`). Rendimiento: `fluidez.cjs` local antes y después sin cambio (LCP 544–588 frente a 568–616 ms, ruido entre ejecuciones; la rejilla por defecto no cambia, el selector de orden solo se pinta en resultados y las frases solo en la lista).
+
 ---
 
 <!-- fundido desde docs/analisis-ux-nuestra-web.md el 13-dic-2026 -->
