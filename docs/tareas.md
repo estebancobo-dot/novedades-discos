@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**609 tareas** · pendientes 326 · en curso 144 · hechas 139
+**611 tareas** · pendientes 326 · en curso 146 · hechas 139
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -479,6 +479,8 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 468 | N9.103-4.13 | Capas interpretar/decidir/aplicar sin cambiar la salida. | pendiente | — | **sí** |  | después |
 | 469 | N9.103-4.14 | Modelo «evidencias» con validación cruzada (sustituye N9.102-2.6). | pendiente | N9.103-4.2 | no |  | después |
 | 470 | N9.103-4.15 | Medir el LLM contra un humano con 200 de las 3.021 respuestas revisadas. | pendiente | — | **sí** |  | después |
+| 471 | N9.105 | Estudio del estado del arte para catalogar género y subgénero de un álbum (taxonomías MusicBrainz/Discogs/Wikidata/Every Noise/AllMusic, etiquetas Last.fm/Bandcamp, audio Essentia/MTG/CLAP, LLM con evidencia, híbridos): comparar acierto sobre nuestra muestra revisada, coste cero, cobertura de discos nuevos y licencias; recomendar la mejor opción y qué cambia en data/taxonomia.yaml, mapear y clasificar. Sección nueva de docs/fuentes-y-generos.md (no documento nuevo). | en_curso | — | **sí** |  | después |
+| 472 | N9.106 | Estudio del estado del arte, desde cero, de cada fase del proyecto (recoger, enriquecer, reseñas, artistas, almacén/persistencia, orquestación/CI, web/rendimiento, validación): comparar con cómo lo resuelven hoy proyectos y servicios comparables, elegir la mejor opción por nivel y derivar tareas de rediseño. Una sección por fase en arquitectura.md/web.md. | en_curso | — | **sí** |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -2313,3 +2315,5 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.103-4.13 | Capas interpretar/decidir/aplicar sin cambiar la salida. | scraper/clasificar.py | Hash idéntico de subgeneros y familias en 13.013 discos. | pendiente |
 | N9.103-4.14 | Modelo «evidencias» con validación cruzada (sustituye N9.102-2.6). | scraper/clasificar.py | Solo se activa si gana ≥3 puntos en la prueba ciega. | pendiente |
 | N9.103-4.15 | Medir el LLM contra un humano con 200 de las 3.021 respuestas revisadas. | data/revision_llm.csv, scraper/validar.py | La confianza del LLM sale de esa revisión. | pendiente |
+| N9.105 | Estudio del estado del arte para catalogar género y subgénero de un álbum (taxonomías MusicBrainz/Discogs/Wikidata/Every Noise/AllMusic, etiquetas Last.fm/Bandcamp, audio Essentia/MTG/CLAP, LLM con evidencia, híbridos): comparar acierto sobre nuestra muestra revisada, coste cero, cobertura de discos nuevos y licencias; recomendar la mejor opción y qué cambia en data/taxonomia.yaml, mapear y clasificar. Sección nueva de docs/fuentes-y-generos.md (no documento nuevo). | docs/fuentes-y-generos.md, docs/arquitectura.md | Sección con tabla comparativa medida (≥4 opciones probadas sobre las 147+291 filas revisadas), recomendación y tareas derivadas; test_docs en verde. | en_curso |
+| N9.106 | Estudio del estado del arte, desde cero, de cada fase del proyecto (recoger, enriquecer, reseñas, artistas, almacén/persistencia, orquestación/CI, web/rendimiento, validación): comparar con cómo lo resuelven hoy proyectos y servicios comparables, elegir la mejor opción por nivel y derivar tareas de rediseño. Una sección por fase en arquitectura.md/web.md. | docs/arquitectura.md, docs/web.md | Cada fase tiene tabla de alternativas con criterio medible y recomendación; tareas derivadas en data/tareas.yaml. | en_curso |
