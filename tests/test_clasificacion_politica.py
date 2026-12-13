@@ -221,5 +221,6 @@ def test_alias_amplio_hard_rock_no_es_clasico_si_es_post_grunge():
     assert "classic-hard-rock" not in _subs(etiquetas_originales=["Hard Rock", "Post-Grunge"])
 
 
-def test_nashville_y_vaporwave_ya_no_son_alias():
-    assert _subs(etiquetas_originales=["Nashville"]) == [] and _subs(etiquetas_originales=["Vaporwave"]) == []
+def test_nashville_ya_no_es_alias():
+    """«Nashville» es un lugar. (Vaporwave vuelve a ser alias de synthwave por decisión del usuario, 13-dic.)"""
+    assert _subs(etiquetas_originales=["Nashville"]) == []
