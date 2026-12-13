@@ -1444,6 +1444,39 @@ Dependen de datos o del generador (no solo de la web):
 
 **Lo que no se pudo medir.** Las webs en vivo de AllMusic, AOTY, RYM, Metacritic y Musicboard (bloqueo, no se salta); Pitchfork, AnyDecentMusic y Bandcamp en vivo (sin ficha de artista comparable; solo lo ya descrito); lector de pantalla real (solo árbol de DOM y roles); INP y red lenta del artista (N9.71 ya midió 808 ms y 55 KB navegando desde dentro de la app; aquí solo la carga directa); contraste con axe (ver A15); LCP con la foto de Deezer en red real (la foto se cargó en 4 de 8 casos con CDN accesible desde el entorno).
 
+## 5. Página del artista frente a AllMusic, RYM, AOTY, Bandcamp, MusicBrainz y Last.fm: matriz y lo hecho (N9.99, 13-dic-2026)
+
+Medido con los datos reales (`site/data/artistas/*.json`, 10.642 ficheros) en móvil 412 y escritorio 1280; capturas antes/después en `docs/capturas/artista/` (no se suben). Webs en vivo: no abiertas (bloquean; no se salta); la columna de referencias sale de las capturas y de lo ya descrito arriba. Corrige y completa las secciones 2 y 3.
+
+| Elemento | AllMusic | RYM | AOTY | Bandcamp | MusicBrainz | Last.fm | Cara A ahora (dato) |
+|---|---|---|---|---|---|---|---|
+| Foto | sí | sí | sí | sí | no | sí | Deezer (89 %); **nuevo:** monograma si no hay o no carga |
+| Biografía | sí | sí | sí | texto del artista | anotación | sí | **falta** (no hay dato) |
+| Origen | sí | sí | sí | ciudad | área | sí | país/ciudad (7.572 / 4.202 de 8.306); **nuevo:** el lugar enlaza al mapa; si no hay, lo dice |
+| Años activos | «Active» | sí | sí | — | inicio y fin | sí | **nuevo:** formado (grupo) / nacimiento (persona) y «discografía conocida 1995–2026 · N»; fin: **falta** |
+| Géneros | sí | sí | sí | etiquetas | etiquetas | etiquetas | estilos de nuestra taxonomía (de sus discos en Cara A) |
+| Discografía por tipo/año | sí | sí | sí | sí | sí | sí | chips por tipo, orden, buscador, nota; **nuevo:** línea de tiempo por año y títulos ajenos con enlace a su ficha de MusicBrainz |
+| Notas por disco | estrellas | nota | nota | — | — | — | nota y reseñas de los discos que tenemos |
+| Próximos | — | — | sí | sí | — | — | sección «Próximos» + **nuevo:** casilla «Próximo disco» en el resumen |
+| Parecidos | sí | sí | sí | — | — | sí | código listo; **sin dato** (0 artistas) |
+| Fans / oyentes | seguidores | seguidores | seguidores | seguidores | — | oyentes | fans de Deezer (7.383); oyentes ListenBrainz guardados pero no volcados |
+| Enlaces | — | — | — | — | — | — | MusicBrainz, Bandcamp (cuando llegue el dato), Deezer, **nuevo:** búsquedas en AllMusic, RYM, AOTY y Last.fm (las abre la persona) |
+| Miembros / colaboraciones | sí | sí | — | — | sí | — | **falta** (no hay dato) |
+| Mapa | — | — | — | — | — | — | solo enlace de búsqueda (sin coordenadas; no se inventa un mapa) |
+| Estadísticas | — | sí | sí | — | — | sí | nota media, reseñas, listas, lanzamientos por año |
+
+**Estados (sin vacíos ni roturas).** Antes de llegar la ficha: relleno donde irá el origen (sin saltos). Sin origen ni año: lo dice. Sin ficha en MusicBrainz (p. ej. Pretenders): lo explica, enlaza a buscarlo y enseña sus discos con monograma. Fichero que no llega por falta de red: aviso propio con «Reintentar» (antes decía «sin MusicBrainz», falso). Ya no queda un « ·» colgando en el móvil cuando se oculta el sello. Requisitos X250–X253 (fase W25); prueba en `tests/e2e/web.mjs`. Rendimiento medido (artista directo, gzip, 5 pasadas): 123 → 126 KB, LCP 332 → 340 ms móvil, cabecera móvil 475 px sin cambio.
+
+**Tareas de datos (no se pueden hacer solo con la web).**
+- `fin` (año de disolución o muerte) y `genero` de MusicBrainz por artista → «años activos» completos y estilos propios del artista.
+- `miembros: [{n, mbid, inicio, fin}]` y `colaboraciones: [{n, mbid}]` por artista (relaciones de MusicBrainz) → bloques «Miembros» y «También en».
+- `bio` (de Wikidata/Wikipedia por MBID, con enlace de crédito) → biografía.
+- `lb` (oyentes ListenBrainz) y `bandcamp` volcados a `site/data/artistas/<clave>.json`.
+- Conciliar nombres: «Pretenders» no tiene MBID aunque existe «The Pretenders» (el 26 % de los discos no tiene `mbid_artistas`).
+- `parecidos` (N9.31) y un índice de artistas `artistas/indice.json` [{n, k, d (discos en Cara A), p (país), fans}] por letra para un listado A–Z (hoy el único listado de artistas es el buscador y «Mi música»).
+
+**No hecho.** Bandera del país (no se pinta bien en Windows), listado A–Z de artistas (sin índice de datos), miembros, biografía, mapa con coordenadas.
+
 <!-- fin N9.82 -->
 
 

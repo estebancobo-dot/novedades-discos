@@ -996,6 +996,27 @@ section.semana:nth-of-type(n+3), .bloque:nth-of-type(n+3) { content-visibility: 
   .artista-cab .reproductor { margin: 6px 0 0; }
 }
 @media (max-width: 559px) { .a-izq > .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; } .a-izq > .chips .chip { flex: none; } }
+/* N9.99 (W25): página del artista: monograma sin foto, línea de tiempo, enlaces, estados y títulos de la discografía con enlace externo */
+.a-mono { float: right; margin: 0 0 8px 12px; width: 96px; height: 96px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: var(--linea); color: var(--tinta-suave); font-size: 40px; font-weight: 700; line-height: 1; user-select: none; }
+.homonimo .a-mono { width: 72px; height: 72px; font-size: 30px; }
+.a-cargando { min-height: 1.4em; width: 55%; border-radius: 6px; background: var(--linea); opacity: .55; }
+.a-origen a.a-lugar { display: inline-flex; align-items: center; min-height: 24px; color: inherit; text-decoration-line: underline; text-decoration-style: dotted; text-underline-offset: 3px; }
+.a-origen a.a-lugar:hover { color: var(--acento); }
+.a-sin-dato { color: var(--tinta-suave); font-size: 14.5px; }
+.a-activo { margin: 0 0 8px; color: var(--tinta-suave); font-size: 14.5px; }
+.a-otras { margin: 14px 0 0; border-top: 1px solid var(--linea); }
+.a-otras summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--tinta-suave); font-size: 14.5px; }
+.a-otras .aviso { margin: 0 0 2px; text-transform: none; letter-spacing: 0; font-size: 13px; }
+.a-linea { margin: 0 0 10px; }
+.a-linea figcaption { font-size: 13px; color: var(--tinta-suave); margin-bottom: 4px; }
+.a-barras { display: flex; align-items: flex-end; gap: 2px; height: 44px; border-bottom: 1px solid var(--linea); }
+.a-barras i { flex: 1 1 0; min-width: 2px; background: var(--tinta-suave); opacity: .45; border-radius: 2px 2px 0 0; }
+.a-barras i.nuestro { background: var(--acento); opacity: 1; }
+.a-barras i.vacio { background: none; }
+.discografia a.d-ext { min-height: 44px; display: inline-flex; align-items: center; color: var(--tinta-suave); text-decoration: none; }
+.discografia a.d-ext::after { content: "\2197"; margin-left: 4px; font-size: 12px; opacity: .8; }
+.discografia a.d-ext:hover { color: var(--acento); }
 /* A15 (axe real): el contador del chip activo con opacidad .7 no llegaba a 4,5:1 sobre el color de acento */
 .chip.activo .d-cuenta, .chip[aria-pressed="true"] .d-cuenta { opacity: 1; }
 
