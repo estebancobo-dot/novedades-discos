@@ -153,7 +153,7 @@ class Navegador:
     def _ahora() -> dt.datetime:
         return dt.datetime.now(dt.timezone.utc)
 
-    def _vigente(self, d: dict, ruta: str | None = None) -> bool:
+    def _vigente(self, d: dict, ruta: str | None = None, horas: float | None = None) -> bool:
         """N9.84/A2: la edad de una página sale de la fecha escrita DENTRO del registro, no del `mtime` del fichero
         (un `git checkout` o una restauración de caché ponen «ahora» a todos los ficheros). Sin fecha → caducada."""
         try:
@@ -170,6 +170,8 @@ class Navegador:
         if f.tzinfo is None:
             f = f.replace(tzinfo=dt.timezone.utc)
         limite = self.cache_404_seg if d.get("estado") == 404 else self.cache_seg
+        if horas and d.get("estado") == 200:
+            limite = max(limite, float(horas) * 3600)      # F3-05: páginas de un año cerrado, caché larga
         return (self._ahora() - f).total_seconds() < limite
 
     def _ua(self, url: str) -> str:
@@ -348,7 +350,7 @@ class Navegador:
             raise ConnectionError(f"{host}: HTTP {r.status_code}")
         return r
 
-    def get(self, url: str, usar_cache: bool = True, acepta: str | None = None) -> Respuesta:
+    def get(self, url: str, usar_cache: bool = True, acepta: str | None = None, cache_horas: float | None = None) -> Respuesta:
         host = self._host(url)
         if host in self.hosts_bloqueados:
             raise Bloqueado(self.hosts_bloqueados[host])
@@ -360,7 +362,7 @@ class Navegador:
                     d = json.load(f)
             except (ValueError, OSError):
                 d = None                       # copia dañada: se vuelve a pedir
-            if d is not None and self._vigente(d, ruta):
+            if d is not None and self._vigente(d, ruta, cache_horas):
                 # una página de verificación guardada antes de conocer la señal nunca se reutiliza
                 if not self.es_bloqueo(d["estado"], d["texto"], {}):
                     self._contar(host, "404_cache" if d["estado"] == 404 else "cache")

@@ -1,6 +1,6 @@
 # Qué comprobar tú mismo
 
-Comprobado contra **la rama (site/ local)**. ✓ = el cambio está ahí; ✗ = todavía no; ? = no se pudo comprobar.
+Comprobado contra **la web publicada**. ✓ = el cambio está ahí; ✗ = todavía no; ? = no se pudo comprobar.
 
 | Tarea | Estado | Qué ver |
 |---|---|---|

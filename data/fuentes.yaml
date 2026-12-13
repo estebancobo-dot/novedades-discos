@@ -88,7 +88,7 @@ fuentes:
   lector: wp_rest
   urls: [https://savingcountrymusic.com/wp-json/wp/v2/posts]
   # 12-dic: REST de WordPress en lugar de feed/?paged=N (comprobado en vivo: JSON 200, robots.txt lo permite, `after=2025-01-01` filtra la ventana)
-  wp_rest: {per_page: 100, max_paginas: 60, despues: "2025-01-01"}      # F1-11: 1.254 entradas desde 2025 ≈ 13 peticiones
+  wp_rest: {per_page: 100, max_paginas: 60, categorias_nombre: [Reviews], despues: "2025-01-01"}      # F1-22 (categoría Reviews, medida: 2.816 entradas de 10.161); F1-11: 1.254 entradas desde 2025 ≈ 13 peticiones
   filtro: '^Album Review'
   patrones:
     - '^Album Review\s*[–-]\s*(?P<artista>.+?)\s*[–-]\s*{{T}}'
@@ -178,7 +178,7 @@ fuentes:
   lector: wp_rest
   urls: [https://twangville.com/wp-json/wp/v2/posts]
   # 12-dic: REST de WordPress en lugar de feed/?paged=N (comprobado en vivo: JSON 200, robots.txt lo permite, `after=2025-01-01` filtra la ventana)
-  wp_rest: {per_page: 100, max_paginas: 60, despues: "2025-01-01"}      # F1-14: 538 entradas desde 2025 ≈ 6 peticiones
+  wp_rest: {per_page: 100, max_paginas: 60, categorias_nombre: [Reviews], despues: "2025-01-01"}      # F1-18 (categoría Reviews: 2.078 entradas); F1-14: 538 entradas desde 2025 ≈ 6 peticiones
   excluir: '(?i)^(Monday Morning Video|Now & Then|Videos?\b|Playlist|Podcast)|\bPremiere\b'   # 12-dic F1-19: 41 de 284 items eran «a Premiere from X»
   patrones:
     - '^(?:Readers[’'']\s*Pick:\s*)?(?P<artista>[^–:\n]+?)\s+–\s+(?P<titulo>[^–\n]+)$'
@@ -248,7 +248,7 @@ fuentes:
   lector: wp_rest
   urls: [https://klofmag.com/wp-json/wp/v2/posts]
   # 12-dic: REST de WordPress en lugar de feed/?paged=N (comprobado en vivo: JSON 200, robots.txt lo permite, `after=2025-01-01` filtra la ventana)
-  wp_rest: {per_page: 100, max_paginas: 60, despues: "2025-01-01"}      # F1-15: 1.658 entradas desde 2025 ≈ 17 peticiones
+  wp_rest: {per_page: 100, max_paginas: 60, categorias_nombre: [Albums], despues: "2025-01-01"}      # F1-20 (categoría Albums: 5.692 entradas); F1-15: 1.658 entradas desde 2025 ≈ 17 peticiones
   excluir: '(?i)(interview|^KLOF No|premiere|\blive at\b|session|playlist|in conversation|reissue|re-?release|remaster|anniversary)'
   patrones:
     - '^(?P<artista>[^–:\n“"‘]+?)\s+–\s+(?P<titulo>[^–\n]+)$'
@@ -451,8 +451,9 @@ fuentes:
   fecha_es: lanzamiento
   urls: [https://www.pauseandplay.com/release-dates/on-the-cd-front/]
   paginacion:
-    fechas: {plantilla: "https://www.pauseandplay.com/new-releases-{fecha}/", formato: "%b-%-d-%Y", minusculas: true, dia_semana: 4, semanas: 56}
+    fechas: {plantilla: "https://www.pauseandplay.com/new-releases-{fecha}/", formato: "%b-%-d-%Y", minusculas: true, dia_semana: 4, semanas: 105}      # F1-32: hasta el inicio de ventana (medido: new-releases-jan-3-2025 existe); para el incremental `desde` lo acorta
   fecha_pagina: '(?:New Music Friday|New Releases):\s*(?P<fecha>[A-Z][a-z]{2,8}\.? \d{1,2}, \d{4})'
+  marcadores_tolerancia: 0.25      # F1-28: aviso si faltan «New Releases (CDs + Vinyl)»/«Reissues» en más de una de cada 4 semanas
   texto:
     desde: "New Releases (CDs + Vinyl)"
     hasta: "Reissues (CDs + Vinyl)"
@@ -577,7 +578,7 @@ fuentes:
   portada_rss: cuadrada     # la primera imagen cuadrada de la entrada es la carátula (comprobado 29-nov)
   lector: rss
   urls: [https://www.bluesblastmagazine.com/feed/]
-  paginacion: {plantilla: "https://www.bluesblastmagazine.com/feed/?paged={n}", desde: 2, hasta: 40}
+  paginacion: {plantilla: "https://www.bluesblastmagazine.com/feed/?paged={n}", desde: 2, hasta: 90}     # F2-02 (13-dic-2026): tope antes en N páginas; la lectura para por fecha (medido: la página siguiente al tope seguía en 200)
   filtro: '\|\s*Album Review'
   patrones:
     - '^(?P<artista>.+?)\s+[–-]\s+(?P<titulo>.+?)\s*\|\s*Album Review\s*$'
@@ -607,9 +608,9 @@ fuentes:
   mixta: true
   lector: rss
   urls: [https://dyingscene.com/feed/]
-  paginacion: {plantilla: "https://dyingscene.com/feed/?paged={n}", desde: 2, hasta: 30}
+  paginacion: {plantilla: "https://dyingscene.com/feed/?paged={n}", desde: 2, hasta: 80}     # F2-02 (13-dic-2026): tope antes en N páginas; la lectura para por fecha (medido: la página siguiente al tope seguía en 200)
   patrones:
-    - '^Dying Scene Album Review:\s*(?P<artista>.+?)\s+[–-]\s+{{T}}'
+    - '^(?:Dying Scene|DS) Album Review:\s*(?P<artista>.+?)\s+[–-]\s+{{T}}'      # F2-07: titular actual «Dying Scene Album Review: X – “Y”» (y la forma corta «DS Album Review:»); no entran «DS Show Review», «DS Book Club» ni las reseñas sin título entre comillas
 
 - id: punktastic
   nombre: Punktastic – reseñas (punk, emo, hardcore)
@@ -649,7 +650,7 @@ fuentes:
   mixta: true
   lector: rss
   urls: [https://thequietus.com/feed/]
-  paginacion: {plantilla: "https://thequietus.com/feed/?paged={n}", desde: 2, hasta: 30}
+  paginacion: {plantilla: "https://thequietus.com/feed/?paged={n}", desde: 2, hasta: 110}     # F2-02 (13-dic-2026): tope antes en N páginas; la lectura para por fecha (medido: la página siguiente al tope seguía en 200)
   excluir: '(?i)reissue|anniversary|interview|festival|live album'
   patrones: *noticias
 
@@ -681,7 +682,7 @@ fuentes:
   portada_rss: titulo      # la imagen de la entrada, solo si su archivo lleva el título del disco o "cover" (29-nov)
   lector: rss
   urls: [https://www.regenmag.com/category/reviews/feed/]
-  paginacion: {plantilla: "https://www.regenmag.com/category/reviews/feed/?paged={n}", desde: 2, hasta: 40}
+  paginacion: {plantilla: "https://www.regenmag.com/category/reviews/feed/?paged={n}", desde: 2, hasta: 80}     # F2-02 (13-dic-2026): tope antes en N páginas; la lectura para por fecha (medido: la página siguiente al tope seguía en 200)
   patrones:
     - '^ReView:\s*(?P<artista>.+?)\s+[–-]\s+(?P<titulo>.+)$'
   # El cuerpo trae ficha: "Album: X Category: Synthpop / Dark Electro Label: Y Release Date: 2026-10-23"
@@ -744,7 +745,7 @@ fuentes:
   mixta: true
   lector: rss
   urls: [https://louderthanwar.com/feed/]
-  paginacion: {plantilla: "https://louderthanwar.com/feed/?paged={n}", desde: 2, hasta: 110}
+  paginacion: {plantilla: "https://louderthanwar.com/feed/?paged={n}", desde: 2, hasta: 340}     # F2-02 (13-dic-2026): tope antes en N páginas; la lectura para por fecha (medido: la página siguiente al tope seguía en 200)
   excluir: '(?i)reissue|re-?release|box set|anniversary|live review|festival|single review|ep review|compilation|book'
   patrones:
     # "Armitage Shanks: Charge Of The Shite Brigade – album review"
@@ -762,7 +763,7 @@ fuentes:
   mixta: true
   lector: rss
   urls: [https://www.psychedelicbabymag.com/feed]
-  paginacion: {plantilla: "https://www.psychedelicbabymag.com/feed?paged={n}", desde: 2, hasta: 90}
+  paginacion: {plantilla: "https://www.psychedelicbabymag.com/feed?paged={n}", desde: 2, hasta: 200}     # F2-02 (13-dic-2026): tope antes en N páginas; la lectura para por fecha (medido: la página siguiente al tope seguía en 200)
   excluir: '(?i)reissue|re-?release|anniversary|interview|episode|\bEP\b|single|compilation'
   patrones:
     - '(?i)^{{ART}}\s+{{VERBO}}\b[^“"‘\n]*?\b(?:album|LP|record|full-length)\b[,:]?\s*{{T}}'
@@ -837,12 +838,14 @@ fuentes:
   familia: country
   rol: sello
   sello: New West Records
-  lector: texto
-  fecha_es: ninguna
+  # F2-11/F2-12/F2-13 (13-dic-2026): `products.json` de Shopify (su robots.txt solo veta filtros y orden): fecha de alta en todos,
+  # sin merchandising (product_type) y una sola ficha por disco aunque haya LP, CD, vinilo de color y firmado.
+  lector: shopify
+  fecha_es: alta
   urls: [https://newwestrecords.com/collections/recent-releases, https://newwestrecords.com/collections/new-from-new-west]
-  texto: {enlaces: true}
+  shopify: {limit: 250, max_paginas: 4, tipos_excluidos: [Merch, Gift Card, Test Pressing]}
   patrones:
-    - '^(?P<artista>[^\n⟦]+?) - (?P<titulo>[^\n⟦\[]+?)\s*(?:\[(?P<extra>[^\]\n]*)\]?)?$'
+    - '^(?P<artista>[^\n]+?) - (?P<titulo>[^\n\[]+?)\s*(?:\[(?P<extra>[^\]\n]*)\]?)?$'
   excluir: '(?i)koozie|sticker|t-shirt|tote|hat|bin card|gift card|poster|hoodie'
 
 - id: ohboy
@@ -852,12 +855,12 @@ fuentes:
   rol: sello
   sello: Oh Boy Records
   intercambiable: true           # a veces pone "Título - Artista"
-  lector: texto
-  fecha_es: ninguna
+  lector: shopify
+  fecha_es: alta
   urls: [https://ohboy.com/collections/new-releases-from-oh-boy-records]
-  texto: {enlaces: true}
+  shopify: {limit: 250, max_paginas: 4, tipos_excluidos: [Merch, Gift Card]}
   patrones:
-    - '^(?P<artista>[^\n⟦$]+?) - (?P<titulo>[^\n⟦$]+?) - (?P<extra>[^\n]*)$'
+    - '^(?P<artista>[^\n$]+?) - (?P<titulo>[^\n$]+?) - (?P<extra>[^\n]*)$'
 
 - id: frontiers
   nombre: Frontiers – New Releases
@@ -865,13 +868,12 @@ fuentes:
   familia: hardrock
   rol: sello
   sello: Frontiers Music
-  lector: texto
-  fecha_es: ninguna
+  lector: shopify
+  fecha_es: alta
   urls: [https://frontiers-us.shop/collections/new-releases]
-  paginacion: {plantilla: "https://frontiers-us.shop/collections/new-releases?page={n}", desde: 2, hasta: 6}
-  texto: {enlaces: true}
+  shopify: {limit: 250, max_paginas: 6, tipos_excluidos: [T-shirt, Bundle, Merch, Gift Card]}
   patrones:
-    - '^⟦[^⟧]*/products/[^⟧]*⟧(?P<artista>[^\n⟦]+?) - (?P<titulo>[^\n⟦]+?) - (?P<extra>[^\n]*)$'
+    - '^(?P<artista>[^\n]+?) - (?P<titulo>[^\n]+?) - (?P<extra>[^\n]*)$'
 
 - id: roar
   nombre: ROAR / Reigning Phoenix Music – Releases
@@ -1078,8 +1080,14 @@ fuentes:
   lector: texto
   anio_desde_url: '/(\d{4})/'
   urls: []
+  # 13-dic-2026 (F3-03/05/06). F3-03: se midió el RSS de categoría (`/category/2025-albums.rss`): da solo las 50 listas más recientes
+  # y no pagina (`?page=2` repite las mismas 50), mientras que el HTML de la categoría da todas (6 páginas en 2025) y NO está roto
+  # (los 404 de la lista de abajo eran solo las páginas pasadas de la última): se queda el HTML, que cubre más. F3-05: las listas de
+  # años cerrados no cambian: caché de un año. F3-06: desde ventana-1 (2024: un año de contexto); `listas_anuales.json` conserva lo
+  # que ya tenía de 2019-2023 (recoger suma las listas, no las sustituye). Las páginas de un año paran en su primer 404.
+  cache_cerrada_horas: 8760
   paginacion:
-    anios: {plantilla: "https://www.yearendlists.com/category/{anio}-albums", plantilla_pagina: "https://www.yearendlists.com/category/{anio}-albums/page/{n}", paginas: 8, desde: 2019, hasta: actual}
+    anios: {plantilla: "https://www.yearendlists.com/category/{anio}-albums", plantilla_pagina: "https://www.yearendlists.com/category/{anio}-albums/page/{n}", paginas: 8, desde: ventana-1, hasta: actual}
   texto:
     enlaces: true
     marcas: {"strong, b": ["**", "**"], "h2, h3, h4": ["##", ""]}
