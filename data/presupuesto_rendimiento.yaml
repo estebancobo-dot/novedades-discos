@@ -10,7 +10,10 @@ artista_lcp_ms_max: 2500      # LCP «Bueno» de Core Web Vitals
 # N9.95 (B2): con base.json + el fichero del artista (que lleva sus discos), abrir ?artista= pasó de 1.911 KB a 214 KB (local, gzip; móvil y escritorio).
 # De esos 214 KB, ~85 son las portadas de la previa de la portada (index.html las pide aunque se abra un artista) y ~40 las del propio artista.
 # El objetivo de B2 (≤ 150 KB) NO se alcanza todavía; este es el límite con margen sobre lo medido. Lo mide tests/e2e/rendimiento.cjs (caso artista_directo, aviso al final).
-artista_directo_kb_max: 260
+# N9.96: sin la previa de portadas (index.html la mete en un <template> que solo se abre si no hay ?artista=, filtro ni ficha) y sin bajar el inicio cuando el
+# artista no existe: ?artista=Deerhoof 242 → 145 KB y un artista inexistente 1.894 → 91 KB (local, gzip, móvil medio). Se cumple el objetivo de B2 (≤ 150 KB).
+artista_directo_kb_max: 150
+artista_inexistente_kb_max: 260
 
 # N9.94 (F2): fluidez de la web por fotogramas (tests/e2e/fluidez.cjs; móvil 412 px, CPU ×4, 4G, portadas simuladas con red de 9 Mbit/s). Los contadores (rotas, destellos,
 # recreadas, saltos) son exactos; los tiempos llevan margen para que no dependan de la máquina. Antes de N9.94 (medido 13-dic): previa rota con 4 portadas «imagen rota» a la vista,

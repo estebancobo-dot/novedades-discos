@@ -459,6 +459,7 @@ def _paginas_artista_html(base: str, grupos: dict, por_clave: dict, maximo_lista
     os.makedirs(carpeta)
     q = {chr(34): "&quot;"}
     n = 0
+    claves: list[str] = []
     for k, g in grupos.items():
         xs = sorted(por_clave.get(k) or [], key=lambda x: (x["fecha"], x["id"]), reverse=True)
         if not xs:
@@ -487,8 +488,24 @@ def _paginas_artista_html(base: str, grupos: dict, por_clave: dict, maximo_lista
                   f'<p><a href="{destino}">{escape(nombre)} · Cara A</a></p></body></html>')
         with open(os.path.join(carpeta, f"{k}.html"), "w", encoding="utf-8") as f:
             f.write(html_a)
+        claves.append(k)
         n += 1
+    escribir_sitemap(base, claves)
     return n
+
+
+def escribir_sitemap(base: str, claves: list[str]) -> int:
+    """N9.97: `site/sitemap.xml` con la portada y todas las páginas `a/<clave>.html` (las direcciones llevan URL_WEB: un sitemap pide direcciones
+    completas), y `robots.txt` que lo señala. Devuelve cuántas direcciones lista."""
+    raiz = URL_WEB or ""
+    urls = [raiz or "./"] + [f"{raiz}a/{k}.html" for k in sorted(claves)]
+    with open(os.path.join(base, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                + "".join(f"<url><loc>{escape(u)}</loc></url>\n" for u in urls) + "</urlset>\n")
+    if raiz:
+        with open(os.path.join(base, "robots.txt"), "w", encoding="utf-8") as f:
+            f.write(f"User-agent: *\nAllow: /\n\nSitemap: {raiz}sitemap.xml\n")
+    return len(urls)
 
 
 def medios_filtro(discos: list[dict], salida: list[dict], cfg_fuentes: dict, minimo: int) -> list[dict]:

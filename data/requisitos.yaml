@@ -30,6 +30,7 @@ fases:
   W20: [X131, X132, X133, X134, X135, X136, X137]      # fluidez de la web (N9.94, F1–F8 de docs/web.md «Fluidez y arquitectura de la web»)
   W21: [X138, X139]      # contraste de bordes de campos y foco del panel (N9.24, WCAG 1.4.11 y 2.4.11)
   W22: [X140]      # artista directo ligero y página estática por artista (N9.95, B1 y B2 de docs/web.md «Detalle de artista»)
+  W23: [X141, X142, X143]      # artista directo sin previa ni listado entero, sitemap y compartir estático, contador «Filtros · N» (N9.96–N9.98)
   W18: [X120, X121, X122]      # cabecera en una fila, teclado y filtro «Reseñado por» (N9.12, N9.22, N9.62, docs/web.md)
 requisitos:
 - id: R1
@@ -1872,6 +1873,24 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X140
+- id: X141
+  texto: 'N9.96: abrir ?artista= no baja las portadas de la previa de index.html (viven en un template que solo se abre sin artista, filtro ni ficha) y, si el artista no existe, no baja inicio.json ni los años de discos (artista directo ≤ 150 KB, inexistente ≤ 260 KB)'
+  origen: data/tareas.yaml (N9.96), docs/web.md «Detalle de artista» (B2)
+  capa: web
+  comprobaciones:
+  - web:X141
+- id: X142
+  texto: 'N9.97: sitemap.xml lista todas las páginas estáticas a/<clave>.html de artista (y robots.txt lo señala) y «Compartir» en la página de un artista comparte esa dirección estática'
+  origen: data/tareas.yaml (N9.97), docs/web.md «Detalle de artista» (B1)
+  capa: web
+  comprobaciones:
+  - web:X142
+- id: X143
+  texto: 'N9.98: con filtros activos el botón de filtros dice «Filtros · N» (N = filtros activos) y mide al menos 24 px de alto; sin filtros dice solo «Filtros»'
+  origen: data/tareas.yaml (N9.98)
+  capa: web
+  comprobaciones:
+  - web:X143
 - id: P15
   texto: 'Cada fuente activa aporta algo propio (discos que ninguna otra tiene) y su lectura llega al inicio de la ventana; si no, se avisa para decidir si se apaga o se amplía'
   origen: data/tareas.yaml (N9.87), docs/arquitectura.md (N9.81-D, D.5)

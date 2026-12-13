@@ -1706,4 +1706,22 @@ Qué cumple y qué no, frente a lo que pedían N9.73–N9.80 (en el móvil medio
 | N9.88 (A14) | ?artista= directo ≤ 1,2 MB y LCP ≤ 2,5 s | 1.956 KB y LCP 2.896 ms (móvil medio) | **no** en la publicada (pide el índice entero). **13-dic (N9.95, B2, en local): 214 KB y LCP 0,8 s (móvil medio); se comprobará al publicar.** |
 | Escritorio | CLS ?artista= directo | **0,106** (por encima de «bueno» 0,1) | **corregido hoy** (X139): sin pestañas ni atajos de fecha desde el primer pintado, barra de página y ancho de 1.040 px reservados, margen colapsado del «Cargando…» anulado: 0,106 → 0,001 en local; se comprobará en la publicada tras el despliegue |
 
+### (g) N9.96–N9.98 (13-dic-2026): artista directo ligero, sitemap, «Filtros · N» y tareas largas
+
+Medido en local con `rendimiento.cjs` (servidor con gzip, datos reales de la rama `datos`, una ejecución; el ruido de las tareas largas es ±30 %). Antes = `main` antes del cambio; después = con el cambio.
+
+| Medida | Antes | Después |
+|---|---|---|
+| `?artista=Deerhoof` directo, móvil medio: KB por la red · peticiones · LCP | 242 · 13 · 816 ms | **145** · 9 · 724 ms (objetivo ≤ 150) |
+| Igual, móvil lento (CPU ×6, 1,6 Mbit/s) | 242 KB · LCP 1.884 ms | 115 KB · LCP 1.404 ms |
+| `?artista=` que no existe, móvil medio | 1.894 KB (prueba aparte; en rendimiento.cjs 578) · 14 peticiones | **91 KB** · 6 peticiones (límite 260) |
+| Carga en frío, móvil medio: LCP · CLS · KB | 1.576 ms · 0,043 · 1.535 | 536 ms · 0,017 · 1.438 |
+| Tareas largas (suma de lo que pasa de 50 ms), móvil medio: ficha · artista desde listado · cambiar filtro · primer scroll | 246 · 255 · 126 · 154 | **186 · 191 · 52 · 98** |
+| Móvil lento: ficha · artista · filtro | 319 · 360 · 179 | 328 · 375 · 174 (sin cambio: es maquetar y decodificar) |
+
+- **N9.96.** Las 6 portadas de la previa de `index.html` (y sus precargas) iban siempre, aunque se abriera un artista (unos 85 KB). Ahora van dentro de un `<template>` (el navegador no descarga lo que hay dentro) y un script en línea las pone en la página solo si la dirección no lleva `?artista=`, filtro ni `#disco=`. Un artista que no existe ya no cae al camino largo (`inicio.json` + todos los años = 1,8 MB): con `base.json` y sin fichero del artista se enseña «no tenemos discos de…» al instante. El límite `artista_directo_kb_max` baja de 260 a **150** y se añade `artista_inexistente_kb_max: 260` (`data/presupuesto_rendimiento.yaml`); `rendimiento.cjs` mide los dos casos. Requisito X141.
+- **N9.97.** `scraper/web.py` escribe `site/sitemap.xml` (la portada y las 10.642 páginas `a/<clave>.html`, con `URL_WEB` delante) y `site/robots.txt` con la línea `Sitemap:`. El botón «Compartir» del artista comparte `…/a/<clave>.html` (con título y vista previa propios; ella pasa a `?artista=`). Requisito X142 (prueba: el sitemap lista todas las claves de `site/a/`).
+- **N9.98.** El botón de filtros dice «Filtros · 2» (número como texto del propio botón, sin pastilla aparte; sin filtros solo «Filtros»); mide 94 × 44 px a 412 px. Requisito X143.
+- **Tareas largas del móvil (pendiente de §(f)).** El JSON de cada año (2,3 y 2,6 MB; `r.json()` = 54 y 90 ms de una tarea) lo lee ahora un Worker y devuelve los discos en trozos de 250; el hilo principal solo los normaliza y mezcla en tareas cortas (sin Worker o si falla, se lee como antes). Resultado: la suma de tareas largas baja (tabla). `showModal` (47 ms) **no se ha trocado**: es el recálculo de estilos al abrir la capa superior de `<dialog>` con el listado detrás, y no se puede dividir; con CPU ×4 sigue por debajo de 100 ms. En el móvil lento (CPU ×6) siguen sin cumplirse ≤ 100 ms por acción.
+
 <!-- fin N9.91 -->

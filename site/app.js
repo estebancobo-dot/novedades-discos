@@ -908,6 +908,8 @@ function datosArtista(nombre) {
   const v = ARTISTAS.get(k);
   return v instanceof Promise ? v : Promise.resolve(v);
 }
+// N9.97: la dirección para compartir un artista es su página estática (a/<clave>.html, con og:* y canonical), no la de la web con ?artista=
+const urlArtistaEstatica = nombre => { const k = claveArtista(nombre); return location.origin + location.pathname.replace(/[^/]*$/, "") + (k ? "a/" + k + ".html" : "?artista=" + enc(nombre)); };
 const lugarArtista = a => [a.ciudad, a.pais && nombrePais(a.pais)].filter(Boolean).join(", ");
 function lineaOrigen(a) {
   const partes = [];
@@ -1082,7 +1084,7 @@ function pintarArtista(lista, main) {
   if (FOCO_NOMBRE) { FOCO_NOMBRE = false; const h = $(".a-nombre", main); if (h) h.focus({ preventScroll: true }); }
   const aEsc = $("#aEscuchar", main);       // N9.36: reproductor de Deezer con las canciones más escuchadas del artista (se carga al pulsar)
   if (aEsc) aEsc.onclick = () => { aEsc.outerHTML = `<iframe title="${esc(t("artista.reproductor"))}" src="https://widget.deezer.com/widget/auto/artist/${enc(dzA.id)}/top_tracks" allow="encrypted-media; clipboard-write"></iframe>`; };
-  $("#aCompartir", main).onclick = () => compartir(nombre, nombre, location.origin + location.pathname + "?artista=" + enc(nombre));   // N9.33
+  $("#aCompartir", main).onclick = () => compartir(nombre, nombre, urlArtistaEstatica(nombre));   // N9.33 / N9.97: la página estática a/<clave>.html (título y vista previa propios; ella pasa a ?artista=)
   main.querySelectorAll("[data-ir-artista]").forEach(b => { b.onclick = () => { irArtista(b.dataset.irArtista); window.scrollTo({ top: 0 }); }; });
   main.querySelectorAll("[data-artista-orden]").forEach(x => { x.onchange = () => { estado.artistaOrden = x.value; conFoco(pintar); }; });
   main.querySelectorAll(".artista-cab [data-filtro-sub]").forEach(b => { b.onclick = () => {
@@ -1478,7 +1480,7 @@ function hayBusqueda() {
 function contarFiltros() {
   const n = estado.subs.size + (estado.sello ? 1 : 0) + (estado.hasta ? 1 : 0) + (estado.desde !== restarMeses(HOY, 5) ? 1 : 0)
     + (estado.notaMin ? 1 : 0) + (estado.conResenas ? 1 : 0) + (estado.misArtistas ? 1 : 0) + (estado.pais ? 1 : 0) + (estado.medio ? 1 : 0);
-  const el = $("#numFiltros"); el.hidden = !n; el.textContent = n;
+  const el = $("#numFiltros"); el.hidden = !n; el.textContent = n ? "· " + n : "";      // N9.98: «Filtros · 2»
   const nl = Object.keys(MI_LISTA).length; $("#numLista").textContent = nl || ""; $("#numLista").hidden = !nl;
   $("#btnDest").setAttribute("aria-pressed", estado.destacados);
   if (["fecha", "nota", "resenas", "fama", "artista"].includes(estado.orden)) $("#orden").value = estado.orden;
@@ -1527,12 +1529,29 @@ function normalizar(ds) {          // índice ligero (U6): portadas abreviadas y
 }
 const todosLosAnios = () => Object.keys(DATOS.anios || {}).sort();
 const anioCargado = a => ANIOS.get(a) === true;
+// N9.96 (f): el JSON de un año (2,3–2,6 MB) se leía con r.json() en el hilo principal: 54–90 ms de una sola tarea. Ahora lo lee y analiza un Worker (otro hilo)
+// y devuelve los discos en trozos de 250; cada trozo es una tarea corta del hilo principal. Sin Worker (o si falla) se lee como antes.
+const TRABAJO_ANIO = "onmessage=async e=>{try{const r=await fetch(e.data,{priority:'low'});if(!r.ok)throw new Error(r.status);const ds=(await r.json()).discos;for(let i=0;i<ds.length;i+=250)postMessage({d:ds.slice(i,i+250)});postMessage({fin:1})}catch(x){postMessage({err:String(x&&x.message||x)})}}";
+let URL_TRABAJO = null;
+function leerAnio(a, alLlegar) {
+  const u = `data/anio/${a}.json`;
+  const directo = () => fetch(u, { priority: "low" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(x => alLlegar(x.discos));
+  if (typeof Worker === "undefined" || typeof Blob === "undefined") return directo();
+  return new Promise((ok, mal) => {
+    let w, hecho = false;
+    try { URL_TRABAJO ??= URL.createObjectURL(new Blob([TRABAJO_ANIO], { type: "text/javascript" })); w = new Worker(URL_TRABAJO); } catch (e) { return directo().then(ok, mal); }
+    const acabar = f => { if (hecho) return; hecho = true; w.terminate(); f(); };
+    w.onmessage = e => { try { if (e.data.err) acabar(() => directo().then(ok, mal)); else if (e.data.fin) acabar(ok); else alLlegar(e.data.d); } catch (x) { acabar(() => mal(x)); } };
+    w.onerror = () => acabar(() => directo().then(ok, mal));
+    w.postMessage(new URL(u, location.href).href);
+  });
+}
 function cargarAnios(anios) {
   const faltan = anios.filter(a => !anioCargado(a));
-  for (const a of faltan) if (!ANIOS.has(a)) ANIOS.set(a, fetch(`data/anio/${a}.json`, { priority: "low" })
-    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(x => {
-      normalizar(x.discos);
-      for (const d of x.discos) if (!POR_ID[d.id]) { POR_ID[d.id] = d; DATOS.discos.push(d); }   // se conservan los ya cargados
+  for (const a of faltan) if (!ANIOS.has(a)) ANIOS.set(a, leerAnio(a, ds => {
+      normalizar(ds);
+      for (const d of ds) if (!POR_ID[d.id]) { POR_ID[d.id] = d; DATOS.discos.push(d); }   // se conservan los ya cargados
+    }).then(() => {
       ANIOS.set(a, true);
       COMPLETO = todosLosAnios().every(anioCargado);
       if (COMPLETO) INICIO_PENDIENTE = false;          // los años ya traen todos los discos del índice de inicio
@@ -2170,9 +2189,10 @@ const IDIOMA_LISTO = cargarIdioma(idiomaInicial()).then(() => aplicarTextos()); 
 const pedirJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
 const ARTISTA_DIRECTO = new URLSearchParams(location.search).get("artista") && !/disco=/.test(location.hash) ? new URLSearchParams(location.search).get("artista") : "";
 const ARRANQUE = (ARTISTA_DIRECTO ? Promise.all([pedirJSON("data/base.json"), datosArtista(ARTISTA_DIRECTO)]).then(([base, art]) => {
-  if (!art || !art.d) throw new Error("sin discos en el fichero del artista");
+  // N9.96: sin fichero de ese artista (y con base.json en la publicación) el artista no existe: se enseña vacío con solo base.json, sin bajar el inicio ni los años (1,8 MB)
+  if (art && !art.d) throw new Error("sin discos en el fichero del artista");
   INICIO_PENDIENTE = true; const k = claveArtista(ARTISTA_DIRECTO); ARTISTA_PROBADO.add(k); ARTISTA_LISTO.add(k);
-  return { ...base, discos: art.d };
+  return { ...base, discos: art ? art.d : [] };
 }).catch(() => { INICIO_PENDIENTE = false; ARTISTA_PROBADO.clear(); ARTISTA_LISTO.clear(); return pedirJSON("data/inicio.json"); }) : pedirJSON("data/inicio.json"));
 Promise.all([ARRANQUE, IDIOMA_LISTO])
   .then(([datos]) => {
