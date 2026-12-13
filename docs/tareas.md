@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**512 tareas** · pendientes 256 · en curso 117 · hechas 139
+**513 tareas** · pendientes 257 · en curso 117 · hechas 139
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -382,6 +382,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 371 | N9.102-P11 | Partir validar.py en un paquete validar/ por capa con las comprobaciones como consultas. | pendiente | N9.102-P5 | no |  | después |
 | 372 | N9.102-P12 | Revisar docs/referencias, estado-del-arte y capturas: qué hace falta en la rama; corregir el comentario obsoleto de data/candidatos en config.yaml; revisar mejoras.py y verificacion.py. | pendiente | — | **sí** |  | después |
 | 373 | N9.103 | Segunda auditoría a fondo por fase (7 bloques, línea a línea, con datos reales y requisitos): qué hace cada módulo, qué se usa, qué debería hacer, brechas frente a docs/requisitos.md, rediseño con orden de migración; más una síntesis de arquitectura global. | en_curso | — | **sí** |  | después |
+| 374 | N9.104 | Portadas propias: servir desde nuestro dominio una portada webp pequeña (≈250 px, ≤12 KB) de cada disco de la ventana en lugar de la de Deezer (mediana 688 ms frente a 252 ms medido a 4G emulado); la misma en ficha, parecidos y artista; sin parpadeo al recargar (primera.json en el HTML, N9.102-4.4). | pendiente | — | **sí** |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -2119,3 +2120,4 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.102-P11 | Partir validar.py en un paquete validar/ por capa con las comprobaciones como consultas. | scraper/validar/ | Mismo validacion.json antes y después y menor tiempo de ejecución. | pendiente |
 | N9.102-P12 | Revisar docs/referencias, estado-del-arte y capturas: qué hace falta en la rama; corregir el comentario obsoleto de data/candidatos en config.yaml; revisar mejoras.py y verificacion.py. | data/config.yaml, .gitignore | La rama datos no contiene copias de referencias externas y test_docs.py sigue verde. | pendiente |
 | N9.103 | Segunda auditoría a fondo por fase (7 bloques, línea a línea, con datos reales y requisitos): qué hace cada módulo, qué se usa, qué debería hacer, brechas frente a docs/requisitos.md, rediseño con orden de migración; más una síntesis de arquitectura global. | docs/arquitectura.md | Cada fase tiene en arquitectura.md su sección N9.103-x con tabla función a función, brechas con requisitos, medidas reales y rediseño; la síntesis cruza fases y lista contratos y cuellos de botella. | en_curso |
+| N9.104 | Portadas propias: servir desde nuestro dominio una portada webp pequeña (≈250 px, ≤12 KB) de cada disco de la ventana en lugar de la de Deezer (mediana 688 ms frente a 252 ms medido a 4G emulado); la misma en ficha, parecidos y artista; sin parpadeo al recargar (primera.json en el HTML, N9.102-4.4). | scraper/portadas.py, scraper/web.py, site/app.js | tests/e2e/fluidez.cjs: en scroll rápido móvil la mediana de carga de portada ≤ 300 ms y 0 portadas sin pintar a los 250 ms; ficha y artista igual; medida repetida en la web publicada. | pendiente |
