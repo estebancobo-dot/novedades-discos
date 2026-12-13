@@ -1792,3 +1792,77 @@ Medido en local con `rendimiento.cjs` (servidor con gzip, datos reales de la ram
 - **Tareas largas del móvil (pendiente de §(f)).** El JSON de cada año (2,3 y 2,6 MB; `r.json()` = 54 y 90 ms de una tarea) lo lee ahora un Worker y devuelve los discos en trozos de 250; el hilo principal solo los normaliza y mezcla en tareas cortas (sin Worker o si falla, se lee como antes). Resultado: la suma de tareas largas baja (tabla). `showModal` (47 ms) **no se ha trocado**: es el recálculo de estilos al abrir la capa superior de `<dialog>` con el listado detrás, y no se puede dividir; con CPU ×4 sigue por debajo de 100 ms. En el móvil lento (CPU ×6) siguen sin cumplirse ≤ 100 ms por acción.
 
 <!-- fin N9.91 -->
+
+## N9.102-4 Auditoría y rediseño: web (13-dic-2026)
+
+**Qué es esto.** Auditoría de lo que la web descarga, pinta y usa de verdad, y rediseño por pantallas. Es una sección que completa (y no repite) «Rendimiento de carga y navegación» (N9.71), «N9.91» (fotogramas) y las comparaciones por pantalla (N9.53); aquí solo hay lo medido hoy y lo que se propone cambiar. Aquí **no se tocó código** (otro agente trabaja `app.js`, `sw.js` y `styles.css`).
+
+### 1. Cómo se midió y qué límites tiene
+
+- Web **publicada** (`estebancobo-dot.github.io/novedades-discos/`, versión `app.js?v=b6eb15ec`), Chromium con Playwright en modo móvil (412 × 915 px), sin limitar red ni CPU, sin service worker (primera visita). Una ejecución por celda; los kilobytes son los transferidos (comprimidos), no los del fichero.
+- Recorrido: cargar → bajar 15.000 px → abrir una ficha → cargar `?artista=` directo → Lo mejor → Próximos → Mi música → volver a Novedades → filtros → buscar «wilco».
+- Cobertura de `app.js` con el perfilador de V8 (cobertura precisa por bloques) y de `styles.css` con la cobertura de CSS de Chromium. **Límite:** es cobertura de un solo recorrido móvil; el CSS de pantallas anchas (≥ 900 px), de estados raros (errores, sin conexión) y de la tabla no se ejercitó, así que «sin usar» es un **máximo**, no código muerto demostrado. Para borrar algo hace falta el paso de prueba de la tabla 4.
+- **Webs de referencia:** Album of the Year, Rate Your Music y Bandcamp Daily respondieron **403** a una petición normal desde aquí; **no se intentó saltar el bloqueo** (regla del usuario). Se lee solo una (Pitchfork reseñas: 200, 246 KB de HTML sin comprimir, la lista viene en el HTML del servidor, sin JSON aparte). Para estructura de información de AOTY y RYM se usan las capturas y notas ya guardadas (`docs/referencias/aoty`, `rym`; sección N9.53). No hay medida de rendimiento propia de esas tres webs: se dice sin rodeos.
+
+### 2. Lo medido hoy (web publicada, móvil)
+
+| Paso | Peticiones | KB | Nodos DOM / imágenes | Observación |
+|---|---|---|---|---|
+| Carga del listado | 12 | **713** (`inicio.json` 402, `app.js` 59, CSS 19, 7 portadas 220) | 3.548 / 165 (186 tarjetas, 207 KB de HTML en `main`, página de 15.009 px) | La previa ya lleva portadas válidas (corregido tras N9.91) |
+| Bajar 15.000 px | 37 | 597 (30 portadas de Deezer 393 KB, 5 propias 203 KB) | 5.567 / 267 (313 tarjetas) | El DOM **crece sin parar**: nunca se quita nada; una portada externa de `americana-uk.com` pesa 168 KB |
+| Abrir ficha | 6 | **14** | +170 nodos | Barato: 4 ficheros de `fichas/<día>.json` de 3-4 KB. Pero baja los de 4 días para un disco |
+| Artista (`?artista=`) | 10 | **69** (`base.json` 8, ficha del artista 2) | **485 / 2** | El mejor punto de la web: N9.95 funciona. Las 12 filas de discografía casi no llevan portada |
+| Lo mejor | 11 | 80 (9 portadas) | 1.791 / 98 | Pide todo el año de golpe |
+| Próximos | 15 | **1.174** | 414 / 16 | **836 KB son una sola portada externa** (`americana-uk.com`) enlazada tal cual, sin redimensionar |
+| Mi música (vacía) | 1 | 0 | 303 / 0 | Sin fallo; sin contenido |
+| Volver a Novedades | 1 | 15 | 3.548 / 165 | Se rehace el `innerHTML` de 225 KB |
+| Abrir filtros | 1 | 0 | +358 nodos, 30 KB de HTML | Se construye al abrir: bien |
+| Buscar «wilco» | 0 | 0 | `main` casi vacío (227 caracteres) | **No concluyente**: no se esperó al aviso de «sin resultados»; debe medirse con un caso con resultados |
+
+**Código sin usar (máximos):** `app.js` tiene 189.689 caracteres; en la carga **67 % no se ejecuta** y tras recorrer todas las pantallas **66 %** (la cobertura por bloques cuenta ramas de error, de otros idiomas y de pantallas anchas). `styles.css` ocupa 79.171 caracteres y el recorrido móvil usó **32.374 (41 %)**: queda hasta un 59 % sin usar en móvil, de lo cual una parte es de escritorio. La compresión deja el JS en 59 KB y el CSS en 19 KB: **el peso del código no es el problema** (713 KB de la carga: 56 % es un JSON); el problema es el coste de ejecutar y de mantener 190 KB de JS en un fichero, y el reparto de datos.
+
+### 3. Qué falla de verdad, por orden de importancia
+
+1. **Una sola pantalla, un solo `innerHTML`.** Cada cambio de sección rehace 200 KB de HTML y 160 imágenes (confirma N9.91). Es la causa del parpadeo al volver y de la sensación de «ir peor».
+2. **El listado de Novedades es un muro de 15.000 px que no se recicla**: 313 tarjetas y 5.500 nodos tras un scroll, y todos siguen en memoria. Los sitios de referencia paginan o agrupan (AOTY: tarjetas por fecha con «cargar más»; Pitchfork: 12 reseñas por página con enlace «siguiente»).
+3. **Datos con forma de «volcado»**: `inicio.json` (402 KB) trae todos los campos de 3.700 discos aunque la tarjeta solo usa ~6; la ficha trae cuatro ficheros por día. Lo que se ve en la primera pantalla (≈ 20 discos) no necesita 402 KB.
+4. **Portadas externas sin control**: `americana-uk.com` 836 KB y 168 KB. Ni se redimensionan ni tienen límite de peso; en Próximos eso es el 71 % de los bytes de la pantalla.
+5. **El artista y el disco son pobres de información** frente a AOTY/RYM (ver tabla 5): el artista no tiene portadas de su discografía a la vista, ni línea de tiempo, ni nota media por álbum; la ficha no ordena las reseñas por peso ni enseña «a quién le gustó» (créditos y listas, N9.100).
+6. **Buscador/filtros**: el panel se construye al abrir (bien) pero no se comprueba el estado vacío ni el tiempo hasta resultado: falta medida.
+
+### 4. Rediseño propuesto (arquitectura)
+
+**Principio: una cáscara fija, pantallas como «vistas con DOM propio» que se conservan, y datos por pantalla con la forma de la pantalla.**
+
+- **Datos.** Tres formas, todas estáticas y escritas por `scraper.web`:
+  1. `primera.json` (≈ 15-25 KB): los 24 primeros discos del listado con los 6 campos de la tarjeta; se incrusta **dentro del HTML** (sin petición extra) y la portada va en `<img>` real. Con eso la primera pantalla es completa sin JS.
+  2. `indice-<año>.bin/json` por años en columnas (listas paralelas: `[ids], [títulos], [artistas], [fechas], [notas]`) en lugar de un objeto por disco: menos bytes y se lee con `JSON.parse` sin crear 3.700 objetos de golpe.
+  3. Fichas por disco (`d/<id>.json`, 2-4 KB) en lugar de por día; la página ya tiene `d/<id>.html` para compartir.
+- **Render.** Dividir `app.js` en módulos ES (`lista`, `ficha`, `artista`, `buscador`, `filtros`, `datos`) cargados con `import()` solo cuando se entra en la pantalla; el recorrido de 5 pantallas no usa el 66 %. Sin build (ES modules nativos y `modulepreload`).
+- **Pantallas con DOM propio.** `<section data-vista="novedades|mejor|proximos|mia|artista">` hermanas dentro de `main`; se muestra una y las demás quedan con `hidden`, **sin destruir** (la lista conserva scroll, nodos e imágenes). «Atrás» y cambiar de sección dejan de rehacer 160 imágenes. Las que cuestan memoria (Novedades) se acotan con ventana: se quitan las tarjetas fuera de ±3 pantallas y se sustituyen por un hueco de altura conocida.
+- **Transición.** `document.startViewTransition` (con respaldo y `prefers-reduced-motion`) para ficha → artista → lista.
+- **Imágenes.** Solo desde un conjunto cerrado de hosts (Deezer, CAA, `img/caa`); lo demás se sustituye por una portada propia de 250 px `.webp` generada en el proceso de datos o por un marcador. Carga con `IntersectionObserver` (margen de 1 pantalla) y `fetchpriority` en las 4 primeras (de N9.91). Color dominante de 3 bytes por disco para que la portada pendiente no sea un cuadro gris.
+- **Caché.** `sw.js` con «stale-while-revalidate» también para `primera.json` y los índices anuales (con la fecha de datos en el nombre: `indice-2026.<hash>.json`, inmutable con `max-age` largo si el alojamiento lo permite).
+- **Rendimiento como puerta.** Un presupuesto en `tests/e2e/fluidez.cjs`: carga ≤ 150 KB hasta la primera pantalla, ≤ 1.500 nodos tras 3 scrolls, ninguna imagen > 120 KB.
+
+### 5. Cambios por pantalla
+
+| Pantalla | Problema medido | Cambio profundo | Prueba |
+|---|---|---|---|
+| Listado (Novedades) | 713 KB y 3.548 nodos al cargar; 5.567 tras bajar 15.000 px; se rehace 225 KB de HTML al volver | `primera.json` incrustado en el HTML; índice anual en columnas bajo demanda; ventana que quita las tarjetas lejanas; vistas hermanas que no se destruyen | Playwright móvil: carga ≤ 150 KB hasta la primera pantalla; ≤ 1.500 nodos tras 3 scrolls; volver con «Atrás» crea 0 imágenes nuevas (`MutationObserver`) |
+| Ficha | 14 KB bien, pero 4 ficheros por día y portada distinta a la del listado | `d/<id>.json` por disco; reutilizar el `<img>` de la tarjeta (transición compartida); bloque de reseñas ordenado por peso; créditos (N9.100) | Abrir ficha: 1 petición JSON ≤ 6 KB, 0 portadas nuevas, `fichas` de otros días no se piden |
+| Artista | Bien (69 KB, 485 nodos) pero pobre: sin portadas ni línea de tiempo | Discografía con portada y nota por álbum (miniaturas 96 px `.webp`), orden por año, «mejor valorado» destacado; conservar `base.json` + fichero del artista | `?artista=` ≤ 80 KB y las 12 primeras filas con portada visible; bloque de `web.mjs` que cuente portadas |
+| Lo mejor | Pide el año entero; 98 imágenes | Un `top-<año>.json` con solo 50 y paginación «ver más»; esqueleto con las alturas finales | ≤ 40 KB y ≤ 50 imágenes a la primera pintada |
+| Próximos | 1.174 KB; 836 KB en una portada externa | Lista de hosts permitidos + portada propia redimensionada; lista por fecha con cabeceras pegajosas | Ninguna petición de imagen > 120 KB; prueba que falla si aparece un host nuevo |
+| Mi música | Vacía: sin invitación a actuar; 303 nodos innecesarios | Estado vacío con ejemplos y botón «recuperar copia»; no construir hasta entrar | Entrar vacía: ≤ 100 nodos y texto de ayuda visible |
+| Buscador | Resultado sin medir; carga todo el índice | Sugerencias desde un índice mínimo (`buscar.json`, solo artistas y títulos, ≈ 150 KB sin comprimir en 1 fichero, bajo demanda al enfocar); estado «sin resultados» con salida | «wilco» devuelve ≥ 1 resultado en ≤ 200 ms tras cargar el índice; búsqueda vacía enseña mensaje |
+| Filtros | Se construye bien al abrir (30 KB) | Mantener; guardar en la URL y que «Ver N discos» no repinte si no cambió | Aplicar dos veces el mismo filtro no repinta (contador de mutaciones = 0) |
+| Tablas | No medidas aquí | Medirlas con los mismos presupuestos antes de tocar | Añadir la vista de tabla al recorrido de `fluidez.cjs` |
+| Código | 190 KB de JS y 79 KB de CSS en un fichero; 66 % de JS y hasta 59 % de CSS sin ejecutar/usar en móvil | Partir en módulos con `import()`; CSS por pantalla (`<link media>` o `@layer`); borrar solo lo que la cobertura multi-pantalla y ancha confirme muerto | Cobertura (Playwright) en 3 anchos y 2 idiomas: lo que quede en 0 % se borra; tamaño máximo de JS inicial como prueba |
+
+### 6. Orden y pasos pequeños
+
+P0 (primero, mayor efecto): **W1** presupuesto automático y medida del buscador; **W2** hosts de imágenes cerrados + portada propia (quita 1 MB de Próximos); **W3** vistas hermanas sin destruir (acaba con el parpadeo al volver).
+P1: **W4** `primera.json` en el HTML; **W5** ficha por disco; **W6** módulos con `import()`.
+P2: **W7** ventana de tarjetas; **W8** artista con portadas y nota; **W9** índice en columnas, Lo mejor paginado; **W10** CSS por pantalla; **W11** transiciones de vista.
+Cada paso se prueba con el presupuesto de W1 y se sube a GitHub, no se repite el conjunto completo en local (regla 10 del proyecto).
