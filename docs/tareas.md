@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**609 tareas** · pendientes 336 · en curso 134 · hechas 139
+**609 tareas** · pendientes 331 · en curso 139 · hechas 139
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -453,8 +453,8 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 442 | N9.103-3.14 | Recomprobar enlaces y refrescar Wikipedia más allá de 240 días. | pendiente | — | **sí** |  | después |
 | 443 | N9.103-7.1 | Vigilante diario independiente: datos de más de 8 días, ejecución a medias, caché sin guardar, volcado sin construir o rojo nuevo. | en_curso | — | **sí** |  | después |
 | 444 | N9.103-7.2 | Primera ejecución real de volcados.yml y medida del índice de MusicBrainz. | pendiente | — | **sí** |  | después |
-| 445 | N9.103-7.3 | Quitar o sustituir las ~20 falsas seguridades de validar y dar requisito a las 6 comprobaciones sueltas. | pendiente | — | **sí** |  | después |
-| 446 | N9.103-7.4 | Regla ejecutable única con id, severidad (bloquea/vigila/info) y fase dueña; W13+ entran como vigila. | pendiente | — | **sí** |  | después |
+| 445 | N9.103-7.3 | Quitar o sustituir las ~20 falsas seguridades de validar y dar requisito a las 6 comprobaciones sueltas. | en_curso | — | **sí** |  | después |
+| 446 | N9.103-7.4 | Regla ejecutable única con id, severidad (bloquea/vigila/info) y fase dueña; W13+ entran como vigila. | en_curso | — | **sí** |  | después |
 | 447 | N9.103-7.5 | Un solo ejecutar_fase para carga, humo y pruebas; NOVEDADES_CONFIG_EXTRA en vez de reescribir config.yaml. | pendiente | — | **sí** |  | después |
 | 448 | N9.103-7.6 | Huella de entradas por fase, contrato de salida que para la carga, intentos con espera y tope. | pendiente | — | **sí** |  | después |
 | 449 | N9.103-7.7 | Solapar criticas y busqueda_inversa tras P4. | pendiente | N9.102-P4 | no |  | después |
@@ -465,10 +465,10 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 454 | N9.103-7.12 | Prueba de recorrido de la orquestación (reanudar, parcial, no crítica, --desde, fase repetida, SIGTERM/SIGKILL). | pendiente | — | **sí** |  | después |
 | 455 | N9.103-7.13 | Dividir semanal.yml en carga.yml y humo.yml y dar margen a la completa. | pendiente | — | **sí** |  | después |
 | 456 | N9.103-4.1 | Quitar el alias «R&B» de soul-blues (sostiene 478 de 519 discos; saldrían ~284 de la web). | en_curso | — | **sí** |  | después |
-| 457 | N9.103-4.2 | Muestra ciega de 330 filas estratificadas (≥6 por subgénero, ≥40 «fuera», columna conjunto calibración/prueba). | pendiente | — | **sí** |  | después |
-| 458 | N9.103-4.3 | Métricas por subgénero y familia (precisión, recuerdo, intervalo) con desaparecidos aparte. | pendiente | N9.103-4.2 | no |  | después |
+| 457 | N9.103-4.2 | Muestra ciega de 330 filas estratificadas (≥6 por subgénero, ≥40 «fuera», columna conjunto calibración/prueba). | en_curso | — | **sí** |  | después |
+| 458 | N9.103-4.3 | Métricas por subgénero y familia (precisión, recuerdo, intervalo) con desaparecidos aparte. | en_curso | N9.103-4.2 | no |  | después |
 | 459 | N9.103-4.4 | Acuerdo entre fuentes por web, fiabilidad por fuente concreta y etiquetas_de con fuente_id. | pendiente | — | **sí** |  | después |
-| 460 | N9.103-4.5 | Revisar los 9 alias dudosos con 10 discos cada uno (data/revision_alias.csv). | pendiente | — | **sí** |  | después |
+| 460 | N9.103-4.5 | Revisar los 9 alias dudosos con 10 discos cada uno (data/revision_alias.csv). | en_curso | — | **sí** |  | después |
 | 461 | N9.103-4.6 | Alias con calificador o marca «amplio» en la taxonomía, sin crear subgéneros. | pendiente | — | **sí** |  | después |
 | 462 | N9.103-4.7 | Mapeo: no guardar las 8.527 decisiones de regla; calcular la regla al momento. | pendiente | — | **sí** |  | después |
 | 463 | N9.103-4.8 | data/propuestas_subgenero.yaml generado con recuentos (nunca crea subgéneros). | pendiente | — | **sí** |  | después |
@@ -2287,8 +2287,8 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.103-3.14 | Recomprobar enlaces y refrescar Wikipedia más allá de 240 días. | scraper/criticas.py | Segunda pasada sin llamadas inútiles. | pendiente |
 | N9.103-7.1 | Vigilante diario independiente: datos de más de 8 días, ejecución a medias, caché sin guardar, volcado sin construir o rojo nuevo. | .github/workflows/vigilante.yml, scraper/vigilante.py, tests/test_vigilante.py | Prueba con 3 estados simulados y aviso en #30 con datos forzado a 9 días. | en_curso |
 | N9.103-7.2 | Primera ejecución real de volcados.yml y medida del índice de MusicBrainz. | .github/workflows/volcados.yml | gh run list con ≥1 ejecución ok y desde_volcado > 0. | pendiente |
-| N9.103-7.3 | Quitar o sustituir las ~20 falsas seguridades de validar y dar requisito a las 6 comprobaciones sueltas. | scraper/validar.py, data/requisitos.yaml, tests/test_validar.py | Ninguna comprobación devuelve ok constante. | pendiente |
-| N9.103-7.4 | Regla ejecutable única con id, severidad (bloquea/vigila/info) y fase dueña; W13+ entran como vigila. | scraper/validar.py, data/requisitos.yaml, data/config.yaml | Id sin regla o regla sin id falla en pytest; la puerta cierra solo con bloquea. | pendiente |
+| N9.103-7.3 | Quitar o sustituir las ~20 falsas seguridades de validar y dar requisito a las 6 comprobaciones sueltas. | scraper/validar.py, data/requisitos.yaml, tests/test_validar.py | Ninguna comprobación devuelve ok constante. | en_curso |
+| N9.103-7.4 | Regla ejecutable única con id, severidad (bloquea/vigila/info) y fase dueña; W13+ entran como vigila. | scraper/validar.py, data/requisitos.yaml, data/config.yaml | Id sin regla o regla sin id falla en pytest; la puerta cierra solo con bloquea. | en_curso |
 | N9.103-7.5 | Un solo ejecutar_fase para carga, humo y pruebas; NOVEDADES_CONFIG_EXTRA en vez de reescribir config.yaml. | scraper/pipeline.py, scraper/humo.py, scraper/config.py | Con y sin humo recorre las mismas fases; no quedan .humo_original_*. | pendiente |
 | N9.103-7.6 | Huella de entradas por fase, contrato de salida que para la carga, intentos con espera y tope. | scraper/pipeline.py, data/contratos.yaml | Cambiar clasificar y reanudar repite solo esa fase y las siguientes. | pendiente |
 | N9.103-7.7 | Solapar criticas y busqueda_inversa tras P4. | scraper/pipeline.py | Baja el tiempo en metricas_carga.json y el hash del almacén es igual. | pendiente |
@@ -2299,10 +2299,10 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.103-7.12 | Prueba de recorrido de la orquestación (reanudar, parcial, no crítica, --desde, fase repetida, SIGTERM/SIGKILL). | tests/test_pipeline_recorrido.py | Las 5 rutas pasan con 3 fases falsas. | pendiente |
 | N9.103-7.13 | Dividir semanal.yml en carga.yml y humo.yml y dar margen a la completa. | .github/workflows/semanal.yml | La completa acaba con ≥30 min de margen o se parte en dos encadenadas. | pendiente |
 | N9.103-4.1 | Quitar el alias «R&B» de soul-blues (sostiene 478 de 519 discos; saldrían ~284 de la web). | data/clasificacion.yaml, data/taxonomia.yaml | La muestra no baja de 116/147 y se informa de los discos que salen. | en_curso |
-| N9.103-4.2 | Muestra ciega de 330 filas estratificadas (≥6 por subgénero, ≥40 «fuera», columna conjunto calibración/prueba). | data/revision_clasificacion.csv, scraper/validar.py | validar falla si un subgénero tiene <6 filas. | pendiente |
-| N9.103-4.3 | Métricas por subgénero y familia (precisión, recuerdo, intervalo) con desaparecidos aparte. | scraper/validar.py | validacion.json trae la tabla. | pendiente |
+| N9.103-4.2 | Muestra ciega de 330 filas estratificadas (≥6 por subgénero, ≥40 «fuera», columna conjunto calibración/prueba). | data/revision_clasificacion.csv, scraper/validar.py | validar falla si un subgénero tiene <6 filas. | en_curso |
+| N9.103-4.3 | Métricas por subgénero y familia (precisión, recuerdo, intervalo) con desaparecidos aparte. | scraper/validar.py | validacion.json trae la tabla. | en_curso |
 | N9.103-4.4 | Acuerdo entre fuentes por web, fiabilidad por fuente concreta y etiquetas_de con fuente_id. | data/fuentes.yaml, scraper/clasificar.py | Con todo a 3 la salida es igual; aviso si desvío >0,15. | pendiente |
-| N9.103-4.5 | Revisar los 9 alias dudosos con 10 discos cada uno (data/revision_alias.csv). | data/revision_alias.csv, scraper/validar.py | Aviso semanal si un alias <70 % de acierto. | pendiente |
+| N9.103-4.5 | Revisar los 9 alias dudosos con 10 discos cada uno (data/revision_alias.csv). | data/revision_alias.csv, scraper/validar.py | Aviso semanal si un alias <70 % de acierto. | en_curso |
 | N9.103-4.6 | Alias con calificador o marca «amplio» en la taxonomía, sin crear subgéneros. | data/taxonomia.yaml, scraper/clasificar.py | Prueba de caso y test_taxonomia verdes. | pendiente |
 | N9.103-4.7 | Mapeo: no guardar las 8.527 decisiones de regla; calcular la regla al momento. | scraper/mapear.py, data/mapeo_etiquetas.csv | Mismas decisiones en 13.013 discos y 0 de los 16 falsos «ninguno». | pendiente |
 | N9.103-4.8 | data/propuestas_subgenero.yaml generado con recuentos (nunca crea subgéneros). | scraper/mapear.py | La lista existe y la taxonomía no cambia. | pendiente |
