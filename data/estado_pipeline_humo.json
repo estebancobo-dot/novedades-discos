@@ -1,0 +1,100 @@
+{
+ "modo": "humo",
+ "inicio": "2026-12-13T14:13:26+00:00",
+ "terminada": true,
+ "fases": {
+  "recoger": {
+   "estado": "hecha",
+   "segundos": 348,
+   "codigo": 0,
+   "fin": "2026-12-13T14:19:14+00:00"
+  },
+  "enriquecer": {
+   "estado": "hecha",
+   "segundos": 197,
+   "codigo": 0,
+   "fin": "2026-12-13T14:22:31+00:00"
+  },
+  "criticas": {
+   "estado": "hecha",
+   "segundos": 5,
+   "codigo": 0,
+   "fin": "2026-12-13T14:22:36+00:00"
+  },
+  "busqueda_inversa": {
+   "estado": "hecha",
+   "segundos": 43,
+   "codigo": 0,
+   "fin": "2026-12-13T14:23:19+00:00"
+  },
+  "clasificar": {
+   "estado": "hecha",
+   "segundos": 1,
+   "codigo": 0,
+   "fin": "2026-12-13T14:23:20+00:00"
+  },
+  "mapear": {
+   "estado": "hecha",
+   "segundos": 11,
+   "codigo": 0,
+   "fin": "2026-12-13T14:23:31+00:00"
+  },
+  "clasificar_2": {
+   "estado": "hecha",
+   "segundos": 1,
+   "codigo": 0,
+   "fin": "2026-12-13T14:23:31+00:00"
+  },
+  "artistas": {
+   "estado": "hecha",
+   "segundos": 239,
+   "codigo": 0,
+   "fin": "2026-12-13T14:27:30+00:00"
+  },
+  "informe": {
+   "estado": "hecha",
+   "segundos": 0,
+   "codigo": 0,
+   "fin": "2026-12-13T14:27:31+00:00"
+  },
+  "portadas": {
+   "estado": "hecha",
+   "segundos": 3,
+   "codigo": 0,
+   "fin": "2026-12-13T14:27:34+00:00"
+  },
+  "web": {
+   "estado": "hecha",
+   "segundos": 1,
+   "codigo": 0,
+   "fin": "2026-12-13T14:27:35+00:00"
+  },
+  "referencias": {
+   "estado": "hecha",
+   "segundos": 15,
+   "codigo": 0,
+   "fin": "2026-12-13T14:27:50+00:00"
+  },
+  "validar": {
+   "estado": "hecha",
+   "segundos": 1,
+   "codigo": 0,
+   "fin": "2026-12-13T14:27:52+00:00"
+  },
+  "auditoria": {
+   "estado": "hecha",
+   "segundos": 0,
+   "codigo": 0,
+   "fin": "2026-12-13T14:27:52+00:00"
+  }
+ },
+ "ejecucion": {
+  "id": "49119931435-1",
+  "rama": "claude/discografia-country-rock-web-a98s2b",
+  "sha": "1bb02f41a6",
+  "fecha": "2026-12-13T14:13:26+00:00",
+  "modo": "humo"
+ },
+ "humo": true,
+ "fin": "2026-12-13T14:27:52+00:00"
+}

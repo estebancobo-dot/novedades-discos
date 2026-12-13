@@ -1,8 +1,8 @@
 {
  "cuenta": {
-  "datos": 82,
-  "fallo": 8,
-  "navegador": 22,
+  "fallo": 40,
+  "datos": 97,
+  "navegador": 19,
   "rechazada": 1,
   "pendiente": 7
  },
@@ -16,10 +16,10 @@
     "R1",
     "R2"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R1 · familias_presentes: ok (datos)",
-    "R2 · solo_ingles: ok (datos)"
+    "R1 · familias_presentes: fallo",
+    "R2 · solo_ingles: aviso"
    ]
   },
   {
@@ -30,9 +30,9 @@
    "requisitos": [
     "R3"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R3 · descubrimiento_referencias: ok (datos)"
+    "R3 · descubrimiento_referencias: fallo"
    ]
   },
   {
@@ -92,7 +92,8 @@
    "detalle": [
     "R14 · fuentes_estado: ok (datos)",
     "M4 · fuentes_estado: ok (datos)",
-    "R18 · bloqueos_respetados: ok (datos)"
+    "R18 · bloqueos_respetados: ok (datos)",
+    "R18 · portadas_respetan_bloqueo: ok (datos)"
    ]
   },
   {
@@ -108,7 +109,9 @@
    "nivel": "datos",
    "detalle": [
     "R17 · ritmo_peticiones: ok (datos)",
+    "R17 · intervalo_y_crawl_delay: ok (datos)",
     "R18 · bloqueos_respetados: ok (datos)",
+    "R18 · portadas_respetan_bloqueo: ok (datos)",
     "R19 · robots_activo: ok (datos)"
    ]
   },
@@ -136,9 +139,9 @@
    ],
    "nivel": "fallo",
    "detalle": [
-    "R26 · cobertura_campos: ok (datos)",
+    "R26 · cobertura_campos: fallo",
     "R26 · resenas_cobertura: fallo",
-    "R26 · resenas_por_mes: ok (datos)",
+    "R26 · resenas_por_mes: sin_datos",
     "R4 · sin_ep: ok (datos)"
    ]
   },
@@ -390,10 +393,10 @@
     "R9",
     "R46"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
     "R9 · taxonomia_valida: ok (datos)",
-    "R9 · familias_presentes: ok (datos)",
+    "R9 · familias_presentes: fallo",
     "R46 · doc_taxonomia: ok (datos)"
    ]
   },
@@ -517,9 +520,9 @@
     "P9",
     "R37"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "P9 · peticiones_registradas: ok (datos)",
+    "P9 · peticiones_registradas: fallo",
     "R37 · reanudacion: ok (datos)"
    ]
   },
@@ -582,13 +585,13 @@
     "R36",
     "P4"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
     "R16 · fuentes_estado: ok (datos)",
     "R36 · action_semanal: ok (datos)",
     "R36 · llm_sin_pago: ok (datos)",
     "P4 · validacion_automatica: ok (datos)",
-    "P4 · descartes_con_resenas: aviso",
+    "P4 · descartes_con_resenas: ok (datos)",
     "P4 · descartes_revisados_sin_publicar: ok (datos)"
    ]
   },
@@ -652,11 +655,11 @@
     "P5",
     "R36"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
     "R37 · reanudacion: ok (datos)",
     "R38 · pruebas_existentes: ok (datos)",
-    "R39 · rendimiento_movil: ok (datos)",
+    "R39 · rendimiento_movil: fallo",
     "R12 · llm_sin_pago: ok (datos)",
     "R32 · web:mi_lista: pasa en el navegador",
     "R32 · web:calendario: pasa en el navegador",
@@ -677,9 +680,9 @@
    ],
    "nivel": "fallo",
    "detalle": [
-    "P9 · peticiones_registradas: ok (datos)",
+    "P9 · peticiones_registradas: fallo",
     "P4 · validacion_automatica: ok (datos)",
-    "P4 · descartes_con_resenas: aviso",
+    "P4 · descartes_con_resenas: ok (datos)",
     "P4 · descartes_revisados_sin_publicar: ok (datos)",
     "P5 · estudio_repetible: ok (datos)"
    ]
@@ -692,9 +695,9 @@
    "requisitos": [
     "P9"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "P9 · peticiones_registradas: ok (datos)"
+    "P9 · peticiones_registradas: fallo"
    ]
   },
   {
@@ -706,9 +709,9 @@
     "P9",
     "R37"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "P9 · peticiones_registradas: ok (datos)",
+    "P9 · peticiones_registradas: fallo",
     "R37 · reanudacion: ok (datos)"
    ]
   },
@@ -723,12 +726,12 @@
     "R36",
     "P4"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
     "R36 · action_semanal: ok (datos)",
     "R36 · llm_sin_pago: ok (datos)",
     "P4 · validacion_automatica: ok (datos)",
-    "P4 · descartes_con_resenas: aviso",
+    "P4 · descartes_con_resenas: ok (datos)",
     "P4 · descartes_revisados_sin_publicar: ok (datos)"
    ]
   },
@@ -760,10 +763,10 @@
     "D1",
     "I3"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
     "B1 · web:B1: pasa en el navegador",
-    "J1 · cobertura_portadas: ok (datos)",
+    "J1 · cobertura_portadas: fallo",
     "B4 · web:B4: pasa en el navegador",
     "C4 · web:C4: pasa en el navegador",
     "C5 · web:C5: pasa en el navegador",
@@ -814,10 +817,10 @@
    "nivel": "fallo",
    "detalle": [
     "P2 · action_semanal: ok (datos)",
-    "P3 · descubrimiento_referencias: ok (datos)",
+    "P3 · descubrimiento_referencias: fallo",
     "P8 · datos_al_dia: ok (datos)",
-    "R43 · famosos_presentes: ok (datos)",
-    "R44 · perdidos_reportados: aviso"
+    "R43 · famosos_presentes: fallo",
+    "R44 · perdidos_reportados: fallo"
    ]
   },
   {
@@ -835,12 +838,12 @@
    "nivel": "fallo",
    "detalle": [
     "P4 · validacion_automatica: ok (datos)",
-    "P4 · descartes_con_resenas: aviso",
+    "P4 · descartes_con_resenas: ok (datos)",
     "P4 · descartes_revisados_sin_publicar: ok (datos)",
     "R13 · coherencia_fuentes: ok (datos)",
-    "R13 · muestra_de_referencia: ok (datos)",
+    "R13 · muestra_de_referencia: fallo",
     "R13 · acuerdo_wikipedia: ok (datos)",
-    "P3 · descubrimiento_referencias: ok (datos)"
+    "P3 · descubrimiento_referencias: fallo"
    ]
   },
   {
@@ -853,10 +856,10 @@
     "R37",
     "K1"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
     "P4 · validacion_automatica: ok (datos)",
-    "P4 · descartes_con_resenas: aviso",
+    "P4 · descartes_con_resenas: ok (datos)",
     "P4 · descartes_revisados_sin_publicar: ok (datos)",
     "R37 · reanudacion: ok (datos)",
     "K1 · capturas_al_dia: ok (datos)",
@@ -878,15 +881,15 @@
     "L5",
     "L6"
    ],
-   "nivel": "navegador",
+   "nivel": "fallo",
    "detalle": [
     "L1 · web:L1: pasa en el navegador",
     "L2 · web:L2: pasa en el navegador",
-    "L3 · idiomas_completos: ok (datos)",
+    "L3 · idiomas_completos: aviso",
     "L3 · web:L3: pasa en el navegador",
     "L4 · taxonomia_traducida: ok (datos)",
     "L4 · web:L4: pasa en el navegador",
-    "L5 · idiomas_completos: ok (datos)",
+    "L5 · idiomas_completos: aviso",
     "L5 · nombres_de_medios: ok (datos)",
     "L5 · web:L5: pasa en el navegador",
     "L6 · web:L6: pasa en el navegador"
@@ -923,7 +926,7 @@
     "U9",
     "U10"
    ],
-   "nivel": "navegador",
+   "nivel": "fallo",
    "detalle": [
     "U1 · web:U1: pasa en el navegador",
     "U2 · web:U2: pasa en el navegador",
@@ -934,7 +937,7 @@
     "U7 · web:U7: pasa en el navegador",
     "U8 · web:U8: pasa en el navegador",
     "U9 · web:U9: pasa en el navegador",
-    "U10 · rendimiento_movil: ok (datos)",
+    "U10 · rendimiento_movil: fallo",
     "U10 · web:U10: pasa en el navegador"
    ]
   },
@@ -961,10 +964,10 @@
    "requisitos": [
     "R13"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
     "R13 · coherencia_fuentes: ok (datos)",
-    "R13 · muestra_de_referencia: ok (datos)",
+    "R13 · muestra_de_referencia: fallo",
     "R13 · acuerdo_wikipedia: ok (datos)"
    ]
   },
@@ -1009,8 +1012,8 @@
    ],
    "nivel": "fallo",
    "detalle": [
-    "R44 · perdidos_reportados: aviso",
-    "P3 · descubrimiento_referencias: ok (datos)",
+    "R44 · perdidos_reportados: fallo",
+    "P3 · descubrimiento_referencias: fallo",
     "R16 · fuentes_estado: ok (datos)"
    ]
   },
@@ -1097,11 +1100,11 @@
     "R42",
     "R43"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R42 · fama_cobertura: ok (datos)",
+    "R42 · fama_cobertura: fallo",
     "R42 · web:R42: pasa en el navegador",
-    "R43 · famosos_presentes: ok (datos)"
+    "R43 · famosos_presentes: fallo"
    ]
   },
   {
@@ -1174,9 +1177,9 @@
     "P9",
     "R36"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "P9 · peticiones_registradas: ok (datos)",
+    "P9 · peticiones_registradas: fallo",
     "R36 · action_semanal: ok (datos)",
     "R36 · llm_sin_pago: ok (datos)"
    ]
@@ -1189,9 +1192,9 @@
    "requisitos": [
     "R48"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R48 · taxonomia_util: ok (datos)"
+    "R48 · taxonomia_util: fallo"
    ]
   },
   {
@@ -1203,9 +1206,9 @@
     "R48",
     "R46"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R48 · taxonomia_util: ok (datos)",
+    "R48 · taxonomia_util: fallo",
     "R46 · doc_taxonomia: ok (datos)"
    ]
   },
@@ -1218,9 +1221,9 @@
     "P9",
     "P10"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "P9 · peticiones_registradas: ok (datos)",
+    "P9 · peticiones_registradas: fallo",
     "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
@@ -1340,13 +1343,13 @@
     "X18",
     "U10"
    ],
-   "nivel": "navegador",
+   "nivel": "fallo",
    "detalle": [
     "X15 · web:X15: pasa en el navegador",
     "X16 · web:X16: pasa en el navegador",
     "X17 · web:X17: pasa en el navegador",
     "X18 · web:X18: pasa en el navegador",
-    "U10 · rendimiento_movil: ok (datos)",
+    "U10 · rendimiento_movil: fallo",
     "U10 · web:U10: pasa en el navegador"
    ]
   },
@@ -1421,9 +1424,9 @@
    "requisitos": [
     "R3"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R3 · descubrimiento_referencias: ok (datos)"
+    "R3 · descubrimiento_referencias: fallo"
    ]
   },
   {
@@ -1434,9 +1437,9 @@
    "requisitos": [
     "R3"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R3 · descubrimiento_referencias: ok (datos)"
+    "R3 · descubrimiento_referencias: fallo"
    ]
   },
   {
@@ -1447,9 +1450,9 @@
    "requisitos": [
     "R3"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R3 · descubrimiento_referencias: ok (datos)"
+    "R3 · descubrimiento_referencias: fallo"
    ]
   },
   {
@@ -1461,10 +1464,10 @@
     "X28",
     "R3"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
     "X28 · web:X28: pasa en el navegador",
-    "R3 · descubrimiento_referencias: ok (datos)"
+    "R3 · descubrimiento_referencias: fallo"
    ]
   },
   {
@@ -1475,9 +1478,9 @@
    "requisitos": [
     "R3"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R3 · descubrimiento_referencias: ok (datos)"
+    "R3 · descubrimiento_referencias: fallo"
    ]
   },
   {
@@ -1488,9 +1491,9 @@
    "requisitos": [
     "R3"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R3 · descubrimiento_referencias: ok (datos)"
+    "R3 · descubrimiento_referencias: fallo"
    ]
   },
   {
@@ -1501,9 +1504,9 @@
    "requisitos": [
     "R3"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R3 · descubrimiento_referencias: ok (datos)"
+    "R3 · descubrimiento_referencias: fallo"
    ]
   },
   {
@@ -1516,9 +1519,9 @@
    "requisitos": [
     "R3"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R3 · descubrimiento_referencias: ok (datos)"
+    "R3 · descubrimiento_referencias: fallo"
    ]
   },
   {
@@ -1811,9 +1814,9 @@
    "requisitos": [
     "P9"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "P9 · peticiones_registradas: ok (datos)"
+    "P9 · peticiones_registradas: fallo"
    ]
   },
   {
@@ -1824,9 +1827,9 @@
    "requisitos": [
     "P9"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "P9 · peticiones_registradas: ok (datos)"
+    "P9 · peticiones_registradas: fallo"
    ]
   },
   {
@@ -1837,9 +1840,9 @@
    "requisitos": [
     "P9"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "P9 · peticiones_registradas: ok (datos)"
+    "P9 · peticiones_registradas: fallo"
    ]
   },
   {
@@ -1850,9 +1853,9 @@
    "requisitos": [
     "P9"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "P9 · peticiones_registradas: ok (datos)"
+    "P9 · peticiones_registradas: fallo"
    ]
   },
   {
@@ -1863,9 +1866,9 @@
    "requisitos": [
     "P9"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "P9 · peticiones_registradas: ok (datos)"
+    "P9 · peticiones_registradas: fallo"
    ]
   },
   {
@@ -1876,9 +1879,9 @@
    "requisitos": [
     "P9"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "P9 · peticiones_registradas: ok (datos)"
+    "P9 · peticiones_registradas: fallo"
    ]
   },
   {
@@ -1889,9 +1892,9 @@
    "requisitos": [
     "P9"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "P9 · peticiones_registradas: ok (datos)"
+    "P9 · peticiones_registradas: fallo"
    ]
   },
   {
@@ -1902,9 +1905,581 @@
    "requisitos": [
     "P9"
    ],
+   "nivel": "fallo",
+   "detalle": [
+    "P9 · peticiones_registradas: fallo"
+   ]
+  },
+  {
+   "id": "Q121",
+   "mensaje": 218,
+   "tambien": [],
+   "pide": "Analizar todos los registros de las capturas de datos de las cargas largas: había muchos errores en el último día",
+   "requisitos": [
+    "P9"
+   ],
+   "nivel": "fallo",
+   "detalle": [
+    "P9 · peticiones_registradas: fallo"
+   ]
+  },
+  {
+   "id": "Q122",
+   "mensaje": 221,
+   "tambien": [],
+   "pide": "Resultado de la prueba de Tidal en el móvil: funcionan todos menos 4 y 5 (búsquedas web de tidal.com); usar los que funcionan",
+   "requisitos": [
+    "P9"
+   ],
+   "nivel": "fallo",
+   "detalle": [
+    "P9 · peticiones_registradas: fallo"
+   ]
+  },
+  {
+   "id": "Q123",
+   "mensaje": 232,
+   "tambien": [],
+   "pide": "Empezar por las N9: análisis a bajo nivel y detallado, estudio del arte online y de las capturas frente a nuestra web, 100 % detallado en cada parte de la app; definir todas las tareas a bajo nivel con validación y planificación; luego implementarlas; seguir con Sonnet",
+   "requisitos": [
+    "P10"
+   ],
    "nivel": "datos",
    "detalle": [
-    "P9 · peticiones_registradas: ok (datos)"
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q124",
+   "mensaje": 233,
+   "tambien": [],
+   "pide": "Pregunta si se ha hecho lo pedido: webs online, todos sus pantallazos, cada parte de la web, qué se cambia y si se implementó antes de acabar el análisis; exige revisión al detalle y no inventar",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q125",
+   "mensaje": 234,
+   "tambien": [],
+   "pide": "Rehacer la revisión de verdad (capturas del usuario, webs online, cada parte de la web, guías leídas enteras) sin engañar y haciendo caso a cada mensaje; queja de que se ignoran sus mensajes",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q126",
+   "mensaje": 235,
+   "tambien": [],
+   "pide": "Pregunta si las webs online del estado del arte (Metacritic, NMT, ADM, Pitchfork, Bandcamp Daily, Musicboard, ListenBrainz y demás) se han revisado una a una y en detalle",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q127",
+   "mensaje": 236,
+   "tambien": [],
+   "pide": "Pregunta si estoy haciendo algo y si sé qué hacer (tras decir que seguía con las webs online sin avanzar)",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q128",
+   "mensaje": 241,
+   "tambien": [],
+   "pide": "Implementar paso a paso y terminar la ficha de disco al 100 % primero; revisar si los descartes tienen sentido y se pueden hacer; sacar los datos que faltan si la función tiene sentido",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q129",
+   "mensaje": 242,
+   "tambien": [],
+   "pide": "DISCOGS_TOKEN ya existe (reabrir la nota de usuarios de Discogs); ¿está completa la ficha del disco?; ¿qué sigue, detalle del artista o listado general?",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q130",
+   "mensaje": 243,
+   "tambien": [],
+   "pide": "Lanzar la carga completa en la rama (lanzada con la Action semanal, modo completa); seguir con el detalle del artista; ¿está publicada la ficha del álbum? (respuesta: N9.25–N9.29 están en main y en la web; N9.30–N9.32 aún no)",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q131",
+   "mensaje": 245,
+   "tambien": [],
+   "pide": "Hacer las ideas del artista que yo había descartado (foto y biografía, seguidores, «ocultar singles», buscador en la discografía, carrusel, pestañas, reproductor, «Appears on»): se hacen las que se pueden con datos reales y se miden las demás",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q132",
+   "mensaje": 246,
+   "tambien": [],
+   "pide": "Añadir toda la información (que lo dicho esté de verdad en la web, no solo el código) y no quiere singles (se retiran)",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q133",
+   "mensaje": 247,
+   "tambien": [],
+   "pide": "La ficha del álbum publicada se ve horrible (estilos, fuentes, todo pequeño); no he aplicado el estado del arte; Tidal no funciona / no tiene los enlaces: revisar la ficha publicada con capturas reales y corregir",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q134",
+   "mensaje": 250,
+   "tambien": [],
+   "pide": "Revisar la página del artista abriéndola de verdad (capturas, letra, espacios) y corregir; y una forma de que el usuario pueda comprobar por sí mismo que cada cambio dicho está hecho y publicado",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q135",
+   "mensaje": 251,
+   "tambien": [],
+   "pide": "Revisar completamente lo del álbum y del artista para ver si queda algo pendiente o algún hueco frente a los 3 estados del arte; y decir qué workflows hay lanzados y cuánto les queda",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q136",
+   "mensaje": 252,
+   "tambien": [],
+   "pide": "Al recargar la página estando en una ficha o en un artista se ve el listado inicial; la carga y la navegación son raras: arreglar",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q137",
+   "mensaje": 254,
+   "tambien": [],
+   "pide": "Analizar todo a fondo antes de implementar nada más: todas las pantallas con capturas reales y medidas, frente a los 3 estados del arte, y luego las tareas",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q138",
+   "mensaje": 256,
+   "tambien": [],
+   "pide": "Hacer el análisis a tres niveles (funcional, visual, datos/opciones) de todas las pantallas del estado del arte frente a la web, incluidos álbum y artista, y luego implementar en orden; preguntó si lo mismo se hizo ya para álbum y artista o me lo inventé",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q139",
+   "mensaje": 257,
+   "tambien": [],
+   "pide": "Los «tres niveles» los inventé yo, no son lo que pidió: comparar solo lo que aplique entre webs online, capturas y estándares frente a nuestra web; acabar PRIMERO el análisis completo del listado y la definición de tareas, revisando uno a uno todo, al 100 % y a bajo nivel",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q140",
+   "mensaje": 259,
+   "tambien": [],
+   "pide": "Acabar el análisis completo del listado (con todos los ángulos que apliquen: rendimiento, navegación, estados, textos, confianza) y decir qué análisis queda de todo y qué tareas han salido",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q141",
+   "mensaje": 260,
+   "tambien": [],
+   "pide": "Implementar TODAS las tareas del listado y subirlas de golpe en una sola subida, no de una en una",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q142",
+   "mensaje": 262,
+   "tambien": [],
+   "pide": "Ficha del álbum: rehacer el análisis en todos los ángulos frente a los 3 estados del arte y nuestra web, revisar lo que falta y los huecos, y hacer todas las tareas seguidas en el mismo commit y la misma ejecución de pruebas",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q143",
+   "mensaje": 263,
+   "tambien": [],
+   "pide": "Pruebas lentas: medir cuánto tardan los workflows de pruebas, qué pruebas gastan más y por qué, y acelerarlas (python en paralelo, varios procesos…)",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q144",
+   "mensaje": 265,
+   "tambien": [],
+   "pide": "Rendimiento de carga y navegación muy malo (recarga con parpadeo, listados y fichas lentos, la web parece de los 80): explicar cómo se carga, pagina y navega, revisarlo en todos los ángulos frente a UX modernas, estándares y frameworks, y decir con honestidad si la ficha y el listado están completos y cómo se validó cada cosa",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q145",
+   "mensaje": 266,
+   "tambien": [],
+   "pide": "Hacer en paralelo las tres cosas del mensaje 265 (rendimiento, ficha del álbum y listado); decir si hay detalle de bajo nivel y si los estudios están al 100 %",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q146",
+   "mensaje": 270,
+   "tambien": [],
+   "pide": "No lanzar workflows por apuntar una tarea o un mensaje; agrupar el trabajo en un solo commit; que nada se olvide entre sesiones, chats y cortes de tokens",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q147",
+   "mensaje": 274,
+   "tambien": [],
+   "pide": "Hacer N9.80 bien y sin chapuzas; arreglar todo solo, sin pedirle modelo de móvil, navegador ni pantalla lenta (medir y decidir por mi cuenta)",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q148",
+   "mensaje": 278,
+   "tambien": [],
+   "pide": "Revisar a fondo todos los procesos de datos (workflow, fases, servicios externos, fechas y rangos, tiempos) y rediseñar para que un cambio no obligue a repasarlo todo; decir qué queda pendiente y abierto de listado, ficha, rendimiento, paginación y navegación; y empezar el análisis completo de la ficha de artista frente a las webs, capturas y estándares",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q149",
+   "mensaje": 281,
+   "tambien": [],
+   "pide": "Además de lo escrito, hacer yo el análisis de lo que hoy se espera de una arquitectura de datos de este tipo y todo lo que conlleva (qué hay que tener en cuenta), no solo revisar lo que hay",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q150",
+   "mensaje": 287,
+   "tambien": [],
+   "pide": "Ordenar el trabajo en 3 puntos (1 pendientes de listado, ficha de álbum, rendimiento, navegación y usabilidad; 2 detalle de artista con todos los niveles frente a los 3 estados del arte; 3 recogida y actualización de datos) y, de 1 y 2, dar el esfuerzo de cerrarlos al 100 %, lo que implica y cómo validarlo; sin cambiar nada todavía",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q151",
+   "mensaje": 292,
+   "tambien": [],
+   "pide": "Tener un solo documento o como mucho 5–10 (había 41) y no uno por petición; fundirlos en 8 (7 a mano + los generados), enlazarlos desde un índice y no crear más",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q152",
+   "mensaje": 293,
+   "tambien": [],
+   "pide": "Hacer en paralelo: (1) lo pendiente solo de web del punto 1; (2) análisis completo del detalle de artista y sus tareas solo de web; (3) arquitectura general de los datos y cada fase por separado, a bajo nivel; (4) ir corrigiendo los documentos a la vez; y decir si tiene sentido",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q153",
+   "mensaje": 296,
+   "tambien": [],
+   "pide": "Decisiones de N9.90: sí al contacto en el User-Agent (enlace del repositorio) y sí a la API de Wikipedia; TheAudioDB como está o se quita si no aporta",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q154",
+   "mensaje": 297,
+   "tambien": [],
+   "pide": "El usuario no aprueba nada técnico: lo decide Claude a partir del análisis completo de datos (todos los niveles, capas, parámetros y comparativas) y lo ejecuta de forma autónoma",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q155",
+   "mensaje": 298,
+   "tambien": [],
+   "pide": "Saber qué hay publicado en main de la web y si rendimiento, velocidad, usabilidad y navegación están publicados; quejas: parpadeo en recarga y navegación, y portadas/álbumes que tardan en cargar al avanzar rápido en los listados",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q156",
+   "mensaje": 300,
+   "tambien": [],
+   "pide": "La página de artista falta datos (ejemplo: Pretenders) y verlo le causa mucho estrés: arreglarlo y no hacérselo comprobar a él",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q157",
+   "mensaje": 302,
+   "tambien": [],
+   "pide": "No lanzar cargas de datos sin pedirlo (se canceló la #49001606569); decir qué fases de datos se van a cambiar y con qué tareas, y si la web está cerrada y solo quedan los datos",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q158",
+   "mensaje": 304,
+   "tambien": [],
+   "pide": "Cerrar la web sin depender de los datos; el análisis de datos es pobre y debe dar decenas de tareas y miles de cambios (una tarea por cada cambio real, no 7 agrupadas); usar agentes en paralelo",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q159",
+   "mensaje": 305,
+   "tambien": [],
+   "pide": "Organizar el análisis y las tareas por capas: globales (técnica, infraestructura, pipelines, configuración) y por fase (lógica de negocio y niveles técnicos propios)",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q160",
+   "mensaje": 306,
+   "tambien": [],
+   "pide": "Las tareas pueden ir juntas o separadas dentro de una fase de implementación (no todo blanco o negro); no crear documentos nuevos que no se usen: actualizar y leer los anteriores",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q161",
+   "mensaje": 316,
+   "tambien": [],
+   "pide": "La web va peor (carga lenta, imágenes tardías, parpadeo, navegación mala); listado de álbum y artista pobres frente a las webs de referencia; la carga de datos tarda 15 h y va peor; arquitectura nueva y todas las fases sin terminar; arrancar agentes en paralelo para arreglar, revisar, analizar, implementar y validar todo al detalle y a bajo nivel",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q162",
+   "mensaje": 320,
+   "tambien": [],
+   "pide": "Parar el workflow, acabar todas las tareas de datos y lanzar el workflow nuevo completo o una prueba rápida (smoke) con intervalos más pequeños o menos datos; no esperar a algo que se va a cambiar; resumen simple de todos los cambios",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q163",
+   "mensaje": 324,
+   "tambien": [],
+   "pide": "Persistencia en ficheros de texto guardados en git en 2026 es absurda; los cambios explicados son cosméticos, no profundos ni profesionales; exige análisis a fondo de la parte de datos nueva",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q164",
+   "mensaje": 325,
+   "tambien": [],
+   "pide": "Replantear toda la arquitectura y cada fase y pipeline a fondo (no cambios pequeños ni cosméticos): auditar todo el código, qué se usa frente a qué debería usarse, y rediseñar para mejorar todo",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   }
  ]

@@ -1,0 +1,206 @@
+{
+ "ultima": {
+  "fecha": "2026-12-13",
+  "segundos": 43.0,
+  "discos": 30,
+  "consultas": 60,
+  "errores": 0,
+  "resenas_nuevas": 0,
+  "por_revista": {
+   "scm_resenas": {
+    "consultas": 0,
+    "aciertos": 0,
+    "errores": 0
+   },
+   "americanauk": {
+    "consultas": 0,
+    "aciertos": 0,
+    "errores": 0
+   },
+   "twangville": {
+    "consultas": 0,
+    "aciertos": 0,
+    "errores": 0
+   },
+   "klof": {
+    "consultas": 0,
+    "aciertos": 0,
+    "errores": 0
+   },
+   "americanahighways": {
+    "consultas": 0,
+    "aciertos": 0,
+    "errores": 0
+   },
+   "metalplanet": {
+    "consultas": 0,
+    "aciertos": 0,
+    "errores": 0
+   },
+   "bluesblast": {
+    "consultas": 21,
+    "aciertos": 0,
+    "errores": 0
+   },
+   "bluesrockreview": {
+    "consultas": 22,
+    "aciertos": 0,
+    "errores": 0
+   },
+   "punktastic": {
+    "consultas": 0,
+    "aciertos": 0,
+    "errores": 0
+   },
+   "quietus": {
+    "consultas": 12,
+    "aciertos": 0,
+    "errores": 0
+   },
+   "sideline": {
+    "consultas": 0,
+    "aciertos": 0,
+    "errores": 0
+   },
+   "regen": {
+    "consultas": 0,
+    "aciertos": 0,
+    "errores": 0
+   },
+   "distortedsound": {
+    "consultas": 0,
+    "aciertos": 0,
+    "errores": 0
+   },
+   "louderthanwar": {
+    "consultas": 2,
+    "aciertos": 0,
+    "errores": 0
+   },
+   "psychedelicbaby": {
+    "consultas": 3,
+    "aciertos": 0,
+    "errores": 0
+   },
+   "beatsperminute": {
+    "consultas": 0,
+    "aciertos": 0,
+    "errores": 0
+   },
+   "folking": {
+    "consultas": 0,
+    "aciertos": 0,
+    "errores": 0
+   }
+  },
+  "ejecucion": {
+   "id": "49119931435-1",
+   "rama": "claude/discografia-country-rock-web-a98s2b",
+   "sha": "1bb02f41a6",
+   "fecha": "2026-12-13T14:23:19+00:00"
+  }
+ },
+ "ejecuciones": [
+  {
+   "fecha": "2026-12-13",
+   "segundos": 43.0,
+   "discos": 30,
+   "consultas": 60,
+   "errores": 0,
+   "resenas_nuevas": 0,
+   "por_revista": {
+    "scm_resenas": {
+     "consultas": 0,
+     "aciertos": 0,
+     "errores": 0
+    },
+    "americanauk": {
+     "consultas": 0,
+     "aciertos": 0,
+     "errores": 0
+    },
+    "twangville": {
+     "consultas": 0,
+     "aciertos": 0,
+     "errores": 0
+    },
+    "klof": {
+     "consultas": 0,
+     "aciertos": 0,
+     "errores": 0
+    },
+    "americanahighways": {
+     "consultas": 0,
+     "aciertos": 0,
+     "errores": 0
+    },
+    "metalplanet": {
+     "consultas": 0,
+     "aciertos": 0,
+     "errores": 0
+    },
+    "bluesblast": {
+     "consultas": 21,
+     "aciertos": 0,
+     "errores": 0
+    },
+    "bluesrockreview": {
+     "consultas": 22,
+     "aciertos": 0,
+     "errores": 0
+    },
+    "punktastic": {
+     "consultas": 0,
+     "aciertos": 0,
+     "errores": 0
+    },
+    "quietus": {
+     "consultas": 12,
+     "aciertos": 0,
+     "errores": 0
+    },
+    "sideline": {
+     "consultas": 0,
+     "aciertos": 0,
+     "errores": 0
+    },
+    "regen": {
+     "consultas": 0,
+     "aciertos": 0,
+     "errores": 0
+    },
+    "distortedsound": {
+     "consultas": 0,
+     "aciertos": 0,
+     "errores": 0
+    },
+    "louderthanwar": {
+     "consultas": 2,
+     "aciertos": 0,
+     "errores": 0
+    },
+    "psychedelicbaby": {
+     "consultas": 3,
+     "aciertos": 0,
+     "errores": 0
+    },
+    "beatsperminute": {
+     "consultas": 0,
+     "aciertos": 0,
+     "errores": 0
+    },
+    "folking": {
+     "consultas": 0,
+     "aciertos": 0,
+     "errores": 0
+    }
+   },
+   "ejecucion": {
+    "id": "49119931435-1",
+    "rama": "claude/discografia-country-rock-web-a98s2b",
+    "sha": "1bb02f41a6",
+    "fecha": "2026-12-13T14:23:19+00:00"
+   }
+  }
+ ]
+}

@@ -1,110 +1,10 @@
 {
- "fecha": "2026-12-12",
+ "fecha": "2026-12-13",
  "ventana": [
-  "2025-01-01",
-  "2027-06-12"
+  "2026-11-29",
+  "2027-01-13"
  ],
  "fuentes": {
-  "scm_radar": {
-   "nombre": "Saving Country Music – Release Radar",
-   "web": "https://savingcountrymusic.com",
-   "familia": "country",
-   "rol": "listado",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 3,
-   "items": 720
-  },
-  "scm_resenas": {
-   "nombre": "Saving Country Music – reseñas",
-   "web": "https://savingcountrymusic.com",
-   "familia": "country",
-   "rol": "resena",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 2,
-   "items": 5
-  },
-  "scm_noticias": {
-   "nombre": "Saving Country Music – noticias",
-   "web": "https://savingcountrymusic.com",
-   "familia": "country",
-   "rol": "noticia",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 2,
-   "items": 1
-  },
-  "holler": {
-   "nombre": "Holler – First Listen",
-   "web": "https://holler.country",
-   "familia": "country",
-   "rol": "resena",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 2,
-   "items": 12
-  },
-  "whiskeyriff": {
-   "nombre": "Whiskey Riff",
-   "web": "https://www.whiskeyriff.com",
-   "familia": "country",
-   "rol": "noticia",
-   "estado": "vacia",
-   "detalle": "vacía: HTTP 200, 163784 bytes, 270 entradas, 270 sin patrón",
-   "paginas": 27,
-   "items": 0
-  },
-  "popmatters": {
-   "nombre": "PopMatters – reseñas de discos",
-   "web": "https://www.popmatters.com",
-   "familia": "todas",
-   "rol": "resena",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 2,
-   "items": 94
-  },
-  "americanauk": {
-   "nombre": "Americana UK",
-   "web": "https://americana-uk.com",
-   "familia": "country",
-   "rol": "resena",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 4,
-   "items": 38
-  },
-  "twangville": {
-   "nombre": "Twangville",
-   "web": "https://twangville.com",
-   "familia": "country",
-   "rol": "resena",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 3,
-   "items": 10
-  },
-  "cst": {
-   "nombre": "Country Standard Time – CD releases",
-   "web": "https://www.countrystandardtime.com",
-   "familia": "country",
-   "rol": "listado",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 1,
-   "items": 19
-  },
-  "nodepression": {
-   "nombre": "No Depression",
-   "web": "https://nodepression.org",
-   "familia": "country",
-   "rol": "resena",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 2,
-   "items": 12
-  },
   "klof": {
    "nombre": "KLOF Mag (antes Folk Radio UK)",
    "web": "https://klofmag.com",
@@ -112,8 +12,31 @@
    "rol": "resena",
    "estado": "ok",
    "detalle": "",
-   "paginas": 4,
-   "items": 20
+   "paginas": 2,
+   "items": 17,
+   "fin": "sin_entradas",
+   "fecha_min": "2026-11-17",
+   "lectura_desde": "2026-11-15",
+   "leidas": 18,
+   "duplicados": 0,
+   "anteriores": 0,
+   "aviso": "",
+   "robots_info": {
+    "url": "https://klofmag.com/robots.txt",
+    "fecha": "2026-12-13T14:13:27+00:00",
+    "estado": 200,
+    "hash": "1632e01d2939",
+    "grupos_comodin": 1,
+    "contradiccion": false,
+    "crawl_delay": null
+   },
+   "aviso_caida": null,
+   "historial_items": [
+    [
+     "completa",
+     17
+    ]
+   ]
   },
   "glide": {
    "nombre": "Glide Magazine",
@@ -123,27 +46,26 @@
    "estado": "ok",
    "detalle": "",
    "paginas": 2,
-   "items": 87
-  },
-  "americanahighways": {
-   "nombre": "Americana Highways",
-   "web": "https://americanahighways.org",
-   "familia": "country",
-   "rol": "resena",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 5,
-   "items": 21
-  },
-  "heavyharmonies": {
-   "nombre": "Heavy Harmonies – New Additions",
-   "web": "https://heavyharmonies.com",
-   "familia": "hardrock",
-   "rol": "listado",
-   "estado": "prohibida",
-   "detalle": "robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/newcds.cgi",
-   "paginas": 0,
-   "items": 0
+   "items": 87,
+   "fin": "fecha",
+   "fecha_min": "2026-09-17",
+   "lectura_desde": "2026-11-15",
+   "leidas": 2,
+   "duplicados": 0,
+   "anteriores": 0,
+   "aviso": "",
+   "aviso_caida": null,
+   "historial_items": [
+    [
+     "completa",
+     87
+    ]
+   ],
+   "menciones": {
+    "total": 87,
+    "emparejadas": 1,
+    "sin_pareja": 86
+   }
   },
   "melodicrock": {
    "nombre": "MelodicRock.com",
@@ -153,77 +75,21 @@
    "estado": "ok",
    "detalle": "",
    "paginas": 1,
-   "items": 6
-  },
-  "fireworks": {
-   "nombre": "Fireworks Magazine – reseñas del número actual",
-   "web": "https://www.fireworks-magazine.com",
-   "familia": "hardrock",
-   "rol": "resena",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 1,
-   "items": 9
-  },
-  "angelicwarlord": {
-   "nombre": "Angelic Warlord – Release Dates",
-   "web": "https://www.angelicwarlord.com",
-   "familia": "hardrock",
-   "rol": "listado",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 1,
-   "items": 183
-  },
-  "getreadytorock": {
-   "nombre": "Get Ready to ROCK!",
-   "web": "https://www.getreadytorock.me.uk",
-   "familia": "hardrock",
-   "rol": "resena",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 8,
-   "items": 24
-  },
-  "loudwire": {
-   "nombre": "Loudwire – Hard Rock + Metal Release Calendar",
-   "web": "https://loudwire.com",
-   "familia": "hardrock",
-   "rol": "listado",
-   "estado": "ok",
-   "detalle": "https://loudwire.com/2027-hard-rock-metal-album-release-calendar/ → HTTP 404;",
-   "paginas": 3,
-   "items": 2096
-  },
-  "metalplanet": {
-   "nombre": "Metal Planet Music",
-   "web": "https://metalplanetmusic.com",
-   "familia": "hardrock",
-   "rol": "resena",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 9,
-   "items": 9
-  },
-  "louder": {
-   "nombre": "Louder (Classic Rock / Prog) – reseñas",
-   "web": "https://www.loudersound.com",
-   "familia": "hardrock",
-   "rol": "resena",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 400,
-   "items": 4000
-  },
-  "pauseandplay": {
-   "nombre": "Pause & Play – On the CD Front",
-   "web": "https://www.pauseandplay.com",
-   "familia": "todas",
-   "rol": "listado",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 4,
-   "items": 71
+   "items": 6,
+   "fin": "tope",
+   "fecha_min": "2026-04-09",
+   "lectura_desde": "2026-11-15",
+   "leidas": 10,
+   "duplicados": 0,
+   "anteriores": 0,
+   "aviso": "",
+   "aviso_caida": null,
+   "historial_items": [
+    [
+     "completa",
+     6
+    ]
+   ]
   },
   "wikipedia": {
    "nombre": "Wikipedia – List of albums",
@@ -231,189 +97,23 @@
    "familia": "todas",
    "rol": "listado",
    "estado": "ok",
-   "detalle": "https://en.wikipedia.org/wiki/List_of_2025_albums_(January%E2%80%93June) → HTTP 404; https://en.wikipedia.org/wiki/List_of_2025_albums_(July%E2%80%93December) → HTTP 404; https://en.wikipedia.org/wiki/List_of_2027_albums_(January%E2%80%93June) → HTTP 404; https://en.wikipedia.org/wiki/List_of_2027_albums_(July%E2%80%93December) → HTTP 404;",
-   "paginas": 9,
-   "items": 3590
-  },
-  "pitchfork_proximos": {
-   "nombre": "Pitchfork – guía de próximos discos",
-   "web": "https://pitchfork.com/news/new-album-releases/",
-   "familia": "todas",
-   "rol": "listado",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 1,
-   "items": 43
-  },
-  "lineofbestfit": {
-   "nombre": "The Line of Best Fit – Album release schedule",
-   "web": "https://www.thelineofbestfit.com/album-release-schedule",
-   "familia": "todas",
-   "rol": "listado",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 1,
-   "items": 80
-  },
-  "anydecentmusic": {
-   "nombre": "Any Decent Music – agregador de crítica",
-   "web": "http://www.anydecentmusic.com",
-   "familia": "todas",
-   "rol": "resena",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 3,
-   "items": 48
-  },
-  "bandcampdaily": {
-   "nombre": "Bandcamp Daily – Essential Releases",
-   "web": "https://daily.bandcamp.com",
-   "familia": "todas",
-   "rol": "resena",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 1,
-   "items": 179
-  },
-  "stereogum_aotw": {
-   "nombre": "Stereogum – Album of the Week",
-   "web": "https://www.stereogum.com",
-   "familia": "todas",
-   "rol": "resena",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 1,
-   "items": 40
-  },
-  "bluesblast": {
-   "nombre": "Blues Blast Magazine – reseñas",
-   "web": "https://www.bluesblastmagazine.com",
-   "familia": "todas",
-   "rol": "resena",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 2,
-   "items": 15
-  },
-  "bluesrockreview": {
-   "nombre": "Blues Rock Review",
-   "web": "https://bluesrockreview.com",
-   "familia": "todas",
-   "rol": "resena",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 5,
-   "items": 9
-  },
-  "dyingscene": {
-   "nombre": "Dying Scene (punk)",
-   "web": "https://dyingscene.com",
-   "familia": "todas",
-   "rol": "resena",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 3,
-   "items": 1
-  },
-  "punktastic": {
-   "nombre": "Punktastic – reseñas (punk, emo, hardcore)",
-   "web": "https://www.punktastic.com",
-   "familia": "punkgarage",
-   "rol": "resena",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 2,
-   "items": 7
-  },
-  "tlobf": {
-   "nombre": "The Line of Best Fit – reseñas (indie)",
-   "web": "https://www.thelineofbestfit.com",
-   "familia": "indiepop",
-   "rol": "resena",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 20,
-   "items": 777
-  },
-  "quietus": {
-   "nombre": "The Quietus",
-   "web": "https://thequietus.com",
-   "familia": "todas",
-   "rol": "noticia",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 4,
-   "items": 3
-  },
-  "sideline": {
-   "nombre": "Side-Line (dark electrónico, EBM, synth, goth)",
-   "web": "https://www.side-line.com",
-   "familia": "synthdark",
-   "rol": "noticia",
-   "estado": "ok",
-   "detalle": "",
+   "detalle": "https://en.wikipedia.org/wiki/List_of_2027_albums_(January%E2%80%93June) → HTTP 404; https://en.wikipedia.org/wiki/List_of_2027_albums_(July%E2%80%93December) → HTTP 404;",
    "paginas": 6,
-   "items": 64
-  },
-  "regen": {
-   "nombre": "ReGen Magazine – reseñas (industrial, synthpop, darkwave)",
-   "web": "https://www.regenmag.com",
-   "familia": "synthdark",
-   "rol": "resena",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 1,
-   "items": 10
-  },
-  "angrymetalguy": {
-   "nombre": "Angry Metal Guy – reseñas",
-   "web": "https://www.angrymetalguy.com",
-   "familia": "metal",
-   "rol": "resena",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 6,
-   "items": 45
-  },
-  "distortedsound": {
-   "nombre": "Distorted Sound – reseñas",
-   "web": "https://distortedsoundmag.com",
-   "familia": "metal",
-   "rol": "resena",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 4,
-   "items": 28
-  },
-  "blabbermouth": {
-   "nombre": "Blabbermouth – noticias (metal y hard rock)",
-   "web": "https://blabbermouth.net",
-   "familia": "metal",
-   "rol": "noticia",
-   "estado": "vacia",
-   "detalle": "vacía: HTTP 200, 36012 bytes, 30 entradas, 23 sin patrón",
-   "paginas": 1,
-   "items": 0
-  },
-  "louderthanwar": {
-   "nombre": "Louder Than War (punk, post-punk, indie)",
-   "web": "https://louderthanwar.com",
-   "familia": "todas",
-   "rol": "resena",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 9,
-   "items": 18
-  },
-  "psychedelicbaby": {
-   "nombre": "Psychedelic Baby Magazine (psicodelia, garage, prog)",
-   "web": "https://www.psychedelicbabymag.com",
-   "familia": "todas",
-   "rol": "noticia",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 5,
-   "items": 2
+   "items": 1992,
+   "fin": "tope",
+   "fecha_min": "2025-12-31",
+   "lectura_desde": "2026-11-15",
+   "leidas": 4,
+   "duplicados": 0,
+   "anteriores": 0,
+   "aviso": "",
+   "aviso_caida": null,
+   "historial_items": [
+    [
+     "completa",
+     1992
+    ]
+   ]
   },
   "radar_musicbrainz": {
    "nombre": "Radar de artistas (MusicBrainz)",
@@ -421,9 +121,23 @@
    "familia": "todas",
    "rol": "listado",
    "estado": "ok",
-   "detalle": "9069 artistas por id y 10378 por nombre",
-   "paginas": 8,
-   "items": 356
+   "detalle": "6208 artistas por id y 6149 por nombre",
+   "paginas": 2,
+   "items": 175,
+   "fin": "",
+   "fecha_min": null,
+   "lectura_desde": "2026-11-15",
+   "leidas": 0,
+   "duplicados": 0,
+   "anteriores": 0,
+   "aviso": "",
+   "aviso_caida": null,
+   "historial_items": [
+    [
+     "completa",
+     175
+    ]
+   ]
   },
   "radar_listenbrainz": {
    "nombre": "Lanzamientos del mundo por semana (ListenBrainz)",
@@ -431,9 +145,23 @@
    "familia": "todas",
    "rol": "listado",
    "estado": "ok",
-   "detalle": "468 álbumes de nuestros géneros o artistas entre 2026-11-21 y 2027-03-12",
-   "paginas": 16,
-   "items": 468
+   "detalle": "345 álbumes de nuestros géneros o artistas entre 2026-11-15 y 2026-12-27",
+   "paginas": 7,
+   "items": 345,
+   "fin": "",
+   "fecha_min": null,
+   "lectura_desde": "2026-11-15",
+   "leidas": 0,
+   "duplicados": 0,
+   "anteriores": 0,
+   "aviso": "",
+   "aviso_caida": null,
+   "historial_items": [
+    [
+     "completa",
+     345
+    ]
+   ]
   },
   "radar_deezer": {
    "nombre": "Radar de artistas (Deezer)",
@@ -441,269 +169,23 @@
    "familia": "todas",
    "rol": "listado",
    "estado": "ok",
-   "detalle": "6000 artistas consultados y 6000 relacionados (vecinos)",
-   "paginas": 11262,
-   "items": 348
-  },
-  "newwest": {
-   "nombre": "New West Records – Recent Releases",
-   "web": "https://newwestrecords.com",
-   "familia": "country",
-   "rol": "sello",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 2,
-   "items": 64
-  },
-  "ohboy": {
-   "nombre": "Oh Boy Records – New Releases",
-   "web": "https://ohboy.com",
-   "familia": "country",
-   "rol": "sello",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 1,
-   "items": 30
-  },
-  "frontiers": {
-   "nombre": "Frontiers – New Releases",
-   "web": "https://frontiers-us.shop",
-   "familia": "hardrock",
-   "rol": "sello",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 2,
-   "items": 49
-  },
-  "roar": {
-   "nombre": "ROAR / Reigning Phoenix Music – Releases",
-   "web": "https://www.reigningphoenixmusic.com",
-   "familia": "hardrock",
-   "rol": "sello",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 1,
-   "items": 64
-  },
-  "silverlining": {
-   "nombre": "Silver Lining Music – noticias",
-   "web": "https://silverliningmusic.co.uk",
-   "familia": "hardrock",
-   "rol": "sello",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 1,
-   "items": 7
-  },
-  "escape": {
-   "nombre": "Escape Music – News",
-   "web": "https://www.escape-music.com",
-   "familia": "hardrock",
-   "rol": "sello",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 1,
-   "items": 1
-  },
-  "hh_mejores": {
-   "nombre": "Heavy Harmonies – Best CDs of the year",
-   "web": "https://heavyharmonies.com",
-   "familia": "hardrock",
-   "rol": "lista_anual",
-   "estado": "prohibida",
-   "detalle": "robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/2016best.cgi",
-   "paginas": 0,
-   "items": 0
-  },
-  "scm_esenciales": {
-   "nombre": "Saving Country Music – Essential Albums",
-   "web": "https://savingcountrymusic.com",
-   "familia": "country",
-   "rol": "lista_anual",
-   "estado": "ok",
-   "detalle": "https://savingcountrymusic.com/saving-country-musics-2026-essential-albums-list/ → HTTP 404;",
-   "paginas": 7,
-   "items": 170
-  },
-  "scm_nominados": {
-   "nombre": "Saving Country Music – Album of the Year nominees",
-   "web": "https://savingcountrymusic.com",
-   "familia": "country",
-   "rol": "lista_anual",
-   "estado": "ok",
-   "detalle": "https://savingcountrymusic.com/2020-saving-country-music-album-of-the-year-nominees/ → HTTP 404; https://savingcountrymusic.com/2021-saving-country-music-album-of-the-year-nominees/ → HTTP 404; https://savingcountrymusic.com/2022-saving-country-music-album-of-the-year-nominees/ → HTTP 404; https://savingcountrymusic.com/2023-saving-country-music-album-of-the-year-nominees/ → HTTP 404; https://savingcountrymusic.com/2024-saving-country-music-album-of-the-year-nominees/ → HTTP 404;",
-   "paginas": 7,
-   "items": 36
-  },
-  "holler_mejores": {
-   "nombre": "Holler – Best Country Music Albums",
-   "web": "https://holler.country",
-   "familia": "country",
-   "rol": "lista_anual",
-   "estado": "ok",
-   "detalle": "https://holler.country/lists/essentials/best-country-music-albums-2024/ → HTTP 404; https://holler.country/lists/essentials/best-country-music-albums-2026/ → HTTP 404;",
-   "paginas": 3,
-   "items": 25
-  },
-  "countryuniverse_mejores": {
-   "nombre": "Country Universe – The Forty Best Country Albums",
-   "web": "https://www.countryuniverse.net",
-   "familia": "country",
-   "rol": "lista_anual",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 1,
-   "items": 10
-  },
-  "rushonrock_mejores": {
-   "nombre": "Rush On Rock – The best melodic rock albums",
-   "web": "https://rushonrock.com",
-   "familia": "hardrock",
-   "rol": "lista_anual",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 1,
-   "items": 10
-  },
-  "louder_mejores": {
-   "nombre": "Classic Rock (Louder) – 50 best rock albums",
-   "web": "https://www.loudersound.com",
-   "familia": "hardrock",
-   "rol": "lista_anual",
-   "estado": "ok",
-   "detalle": "https://www.loudersound.com/bands-artists/classic-rock-50-best-albums-2026 → HTTP 404;",
-   "paginas": 2,
-   "items": 34
-  },
-  "grtr_mejores": {
-   "nombre": "Get Ready to ROCK! – Reviewer Selections",
-   "web": "https://www.getreadytorock.me.uk",
-   "familia": "hardrock",
-   "rol": "lista_anual",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 1,
-   "items": 5
-  },
-  "paste_mejores": {
-   "nombre": "Paste – The 50 best albums",
-   "web": "https://www.pastemagazine.com",
-   "familia": "todas",
-   "rol": "lista_anual",
-   "estado": "bloqueada",
-   "detalle": "pastemagazine.com: cabecera cf-mitigated: challenge",
-   "paginas": 0,
-   "items": 0
-  },
-  "bpm_mejores": {
-   "nombre": "Beats Per Minute – Top 50 albums",
-   "web": "https://beatsperminute.com",
-   "familia": "todas",
-   "rol": "lista_anual",
-   "estado": "ok",
-   "detalle": "https://beatsperminute.com/bpms-top-50-albums-of-2026/ → HTTP 404;",
-   "paginas": 2,
-   "items": 50
-  },
-  "yearendlists": {
-   "nombre": "Year End Lists – listas de discos del año (Mojo, Uncut, Decibel, AllMusic, Clash…)",
-   "web": "https://www.yearendlists.com",
-   "familia": "todas",
-   "rol": "lista_anual",
-   "estado": "ok",
-   "detalle": "https://www.yearendlists.com/category/2019-albums/page/5 → HTTP 404; https://www.yearendlists.com/category/2019-albums/page/6 → HTTP 404; https://www.yearendlists.com/category/2019-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2019-albums/page/8 → HTTP 404; https://www.yearendlists.com/category/2020-albums/page/6 → HTTP 404; https://www.yearendlists.com/category/2020-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2020-albums/page/8 → HTTP 404; https://www.yearendlists.com/category/2021-albums/page/6 → HTTP 404; https://www.yearendlists.com/category/2021-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2021-albums/page/8 → HTTP 404; https://www.yearendlists.com/category/2022-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2022-albums/page/8 → HTTP 404; https://www.yearendlists.com/category/2023-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2023-albums/page/8 → HTTP 404; https://www.yearendlists.com/category/2024-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2024-albums/page/8 → HTTP 404; https://www.yearendlists.com/category/2025-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2025-albums/page/8 → HTTP 404; https://www.yearendlists.com/category/2026-albums/page/4 → HTTP 404; https://www.yearendlists.com/category/2026-albums/page/5 → HTTP 404; https://www.yearendlists.com/category/2026-albums/page/6 → HTTP 404; https://www.yearendlists.com/category/2026-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2026-albums/page/8 → HTTP 404;",
-   "paginas": 64,
-   "items": 32895
-  },
-  "shfl": {
-   "nombre": "Shfl – selección de músicos y críticos",
-   "web": "https://theshfl.com",
-   "familia": "todas",
-   "rol": "lista_anual",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 2,
-   "items": 40
-  },
-  "rmr_blues": {
-   "nombre": "Roots Music Report – Top Blues Album Chart del año",
-   "web": "https://www.rootsmusicreport.com",
-   "familia": "blues",
-   "rol": "lista_anual",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 1,
-   "items": 50
-  },
-  "rmr_country": {
-   "nombre": "Roots Music Report – Top Country Album Chart del año",
-   "web": "https://www.rootsmusicreport.com",
-   "familia": "country",
-   "rol": "lista_anual",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 1,
-   "items": 50
-  },
-  "rmr_folk": {
-   "nombre": "Roots Music Report – Top Folk Album Chart del año",
-   "web": "https://www.rootsmusicreport.com",
-   "familia": "folk",
-   "rol": "lista_anual",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 1,
-   "items": 50
-  },
-  "rmr_bluegrass": {
-   "nombre": "Roots Music Report – Top Bluegrass Album Chart del año",
-   "web": "https://www.rootsmusicreport.com",
-   "familia": "country",
-   "rol": "lista_anual",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 1,
-   "items": 50
-  },
-  "rmr_bluesrock": {
-   "nombre": "Roots Music Report – Top Blues Rock Album Chart del año",
-   "web": "https://www.rootsmusicreport.com",
-   "familia": "blues",
-   "rol": "lista_anual",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 1,
-   "items": 50
-  },
-  "rushonrock_blues": {
-   "nombre": "Rush On Rock – The best blues albums",
-   "web": "https://rushonrock.com",
-   "familia": "blues",
-   "rol": "lista_anual",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 1,
-   "items": 10
-  },
-  "synthpopfanatic_mejores": {
-   "nombre": "Synthpop Fanatic – The 25 best synthpop albums",
-   "web": "https://www.synthpopfanatic.com",
-   "familia": "synthdark",
-   "rol": "lista_anual",
-   "estado": "ok",
-   "detalle": "https://www.synthpopfanatic.com/best/the-25-best-synthpop-albums-of-2026/ → HTTP 404;",
-   "paginas": 2,
-   "items": 25
-  },
-  "postpunk_mejores": {
-   "nombre": "Post-Punk.com – The best of the year",
-   "web": "https://post-punk.com",
-   "familia": "synthdark",
-   "rol": "lista_anual",
-   "estado": "ok",
-   "detalle": "https://post-punk.com/post-punk-com-the-best-of-2026 → HTTP 404;",
-   "paginas": 2,
-   "items": 35
+   "detalle": "40 artistas consultados y 0 relacionados (vecinos)",
+   "paginas": 37,
+   "items": 3,
+   "fin": "",
+   "fecha_min": null,
+   "lectura_desde": "2026-11-15",
+   "leidas": 0,
+   "duplicados": 0,
+   "anteriores": 0,
+   "aviso": "",
+   "aviso_caida": null,
+   "historial_items": [
+    [
+     "completa",
+     3
+    ]
+   ]
   },
   "bandcamp": {
    "nombre": "Bandcamp (comprobar si sigue bloqueado)",
@@ -713,100 +195,194 @@
    "estado": "ok",
    "detalle": "responde HTTP 200",
    "paginas": 1,
-   "items": 0
-  },
-  "ucr_lanzamientos": {
-   "nombre": "Ultimate Classic Rock – New Music Releases (calendario anual)",
-   "web": "https://ultimateclassicrock.com",
-   "familia": "todas",
-   "rol": "listado",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 1,
-   "items": 576
-  },
-  "burningminds_aor": {
-   "nombre": "Burning Minds / Art of Melody Music – lanzamientos (AOR, melodic rock, westcoast)",
-   "web": "https://www.burningmindsgroup.com",
-   "familia": "hardrock",
-   "rol": "listado",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 1,
-   "items": 4
-  },
-  "beatsperminute": {
-   "nombre": "Beats Per Minute – reseñas (indie)",
-   "web": "https://www.beatsperminute.com",
-   "familia": "indiepop",
-   "rol": "resena",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 2,
-   "items": 41
-  },
-  "folkandtumble": {
-   "nombre": "Folk and Tumble – reseñas (folk, americana, blues)",
-   "web": "https://folkandtumble.com",
-   "familia": "todas",
-   "rol": "resena",
-   "estado": "vacia",
-   "detalle": "vacía: HTTP 200, 7628 bytes, 0 entradas, 0 sin patrón",
-   "paginas": 1,
-   "items": 0
-  },
-  "folking": {
-   "nombre": "Folking.com – reseñas (folk)",
-   "web": "https://www.folking.com",
-   "familia": "folk",
-   "rol": "resena",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 13,
-   "items": 11
+   "items": 0,
+   "fin": "",
+   "fecha_min": null,
+   "lectura_desde": "2026-11-15",
+   "leidas": 0,
+   "duplicados": 0,
+   "anteriores": 0,
+   "aviso": "",
+   "aviso_caida": null,
+   "historial_items": [
+    [
+     "completa",
+     0
+    ]
+   ]
   }
  },
+ "ejecucion": {
+  "id": "49119931435-1",
+  "rama": "claude/discografia-country-rock-web-a98s2b",
+  "sha": "1bb02f41a6",
+  "fecha": "2026-12-13T14:13:27+00:00",
+  "modo": "completa"
+ },
+ "lectura_desde": "2026-11-15",
  "musicbrainz": {
-  "consultas": 2904,
-  "llamadas_reales": 2903,
-  "desde_cache": 1,
-  "bloqueado": null
+  "consultas": 103,
+  "llamadas_reales": 103,
+  "desde_cache": 0,
+  "bloqueado": null,
+  "desde_volcado": 0,
+  "segundos_fase": 202,
+  "segundos_por_llamada": 13.76,
+  "hilos": 8
  },
+ "hosts_caidos": {},
  "bandcamp": {
-  "paginas": 525,
+  "paginas": 5,
   "bloqueado": null
  },
- "peticiones": 19063,
- "hosts_bloqueados": {
-  "pastemagazine.com": "pastemagazine.com: cabecera cf-mitigated: challenge"
- },
+ "peticiones": 217,
+ "hosts_bloqueados": {},
  "menciones": {
-  "total": 5008,
-  "sin_pareja": 3763
+  "total": 87,
+  "sin_pareja": 86,
+  "emparejadas": 1,
+  "por_fuente": {
+   "glide": {
+    "total": 87,
+    "emparejadas": 1,
+    "sin_pareja": 86
+   }
+  }
  },
  "etiquetas_extra": {
-  "discos_sin_subgenero": 6718,
-  "con_subgenero_tras_extra": 1437,
+  "discos_sin_subgenero": 118,
+  "con_subgenero_tras_extra": 69,
   "consultas": {
-   "wikidata": 567,
-   "deezer": 5828,
-   "discogs": 1295,
-   "theaudiodb": 1205,
-   "tidal": 95
+   "wikidata": 38,
+   "discogs": 86,
+   "deezer": 161,
+   "theaudiodb": 35
+  },
+  "omitidas": {
+   "theaudiodb": 53
   },
   "llamadas_reales": {
-   "wikidata": 564,
-   "deezer": 5801,
-   "discogs": 1160,
-   "theaudiodb": 1205,
-   "tidal": 95
+   "wikidata": 38,
+   "discogs": 79,
+   "deezer": 158,
+   "theaudiodb": 35
   },
   "desde_cache": {
-   "discogs": 135,
-   "deezer": 27,
-   "wikidata": 3
+   "deezer": 3,
+   "discogs": 7
   },
   "bloqueos": {},
+  "avisos": [],
   "lastfm_sin_clave": true
+ },
+ "busqueda_inversa": {
+  "fecha": "2026-12-13",
+  "segundos": 43.0,
+  "discos": 30,
+  "consultas": 60,
+  "errores": 0,
+  "resenas_nuevas": 0,
+  "por_revista": {
+   "scm_resenas": {
+    "consultas": 0,
+    "aciertos": 0,
+    "errores": 0
+   },
+   "americanauk": {
+    "consultas": 0,
+    "aciertos": 0,
+    "errores": 0
+   },
+   "twangville": {
+    "consultas": 0,
+    "aciertos": 0,
+    "errores": 0
+   },
+   "klof": {
+    "consultas": 0,
+    "aciertos": 0,
+    "errores": 0
+   },
+   "americanahighways": {
+    "consultas": 0,
+    "aciertos": 0,
+    "errores": 0
+   },
+   "metalplanet": {
+    "consultas": 0,
+    "aciertos": 0,
+    "errores": 0
+   },
+   "bluesblast": {
+    "consultas": 21,
+    "aciertos": 0,
+    "errores": 0
+   },
+   "bluesrockreview": {
+    "consultas": 22,
+    "aciertos": 0,
+    "errores": 0
+   },
+   "punktastic": {
+    "consultas": 0,
+    "aciertos": 0,
+    "errores": 0
+   },
+   "quietus": {
+    "consultas": 12,
+    "aciertos": 0,
+    "errores": 0
+   },
+   "sideline": {
+    "consultas": 0,
+    "aciertos": 0,
+    "errores": 0
+   },
+   "regen": {
+    "consultas": 0,
+    "aciertos": 0,
+    "errores": 0
+   },
+   "distortedsound": {
+    "consultas": 0,
+    "aciertos": 0,
+    "errores": 0
+   },
+   "louderthanwar": {
+    "consultas": 2,
+    "aciertos": 0,
+    "errores": 0
+   },
+   "psychedelicbaby": {
+    "consultas": 3,
+    "aciertos": 0,
+    "errores": 0
+   },
+   "beatsperminute": {
+    "consultas": 0,
+    "aciertos": 0,
+    "errores": 0
+   },
+   "folking": {
+    "consultas": 0,
+    "aciertos": 0,
+    "errores": 0
+   }
+  },
+  "ejecucion": {
+   "id": "49119931435-1",
+   "rama": "claude/discografia-country-rock-web-a98s2b",
+   "sha": "1bb02f41a6",
+   "fecha": "2026-12-13T14:23:19+00:00"
+  }
+ },
+ "clasificacion": {
+  "version_reglas": "b43ef12ed439",
+  "huella": "6f9f014395a2",
+  "candidatos": "56a14fd433e8",
+  "fecha": "2026-12-13",
+  "discos": 135,
+  "cambian_subgenero_segunda_pasada": 0,
+  "etiquetas_pendientes": 0
  }
 }

@@ -788,8 +788,15 @@
 "fecha_discografia": "2026-12-08",
 "nombre": "Giovanni Scorpio",
 "origen": {
-"pais": "US"
+"miembro_de": [
+{
+"m": "b8816737-8990-49dc-a7e4-5b6bda1b241b",
+"n": "𝐒𝐂𝐎𝐑𝐏𝐈𝐎 𝐄𝐍𝐓𝐄𝐑𝐏𝐑𝐈𝐒𝐄𝐒™️"
 }
+],
+"pais": "US"
+},
+"wd_visto": 2
 },
 "002c20a3-8836-405b-babb-6ca9ba9324fb": {
 "discografia": [
@@ -2586,10 +2593,79 @@
 "nombre": "Nightwish",
 "origen": {
 "ciudad": "Kitee",
+"genero": [
+"symphonic-metal",
+"heavy-metal"
+],
 "inicio": "1996",
-"pais": "FI",
-"tipo": "Group"
+"miembros": [
+{
+"d": "1996",
+"m": "bbb36859-0d26-4d55-8e4d-423ba075cd00",
+"n": "Emppu Vuorinen"
+},
+{
+"d": "1996",
+"m": "ae4c7a2c-fb0f-4bfd-a9be-c815d00030b8",
+"n": "Tuomas Holopainen"
+},
+{
+"d": "2013",
+"m": "aec79f86-6547-4172-8ff7-a31e701135ac",
+"n": "Troy Donockley"
+},
+{
+"d": "2019",
+"m": "a688eadb-b5d4-47f4-8d82-84a862e77423",
+"n": "Kai Hahto"
+},
+{
+"d": "2022",
+"m": "df463cf7-bf1d-4625-b25c-59e3b06babcd",
+"n": "Jukka Koskinen"
+},
+{
+"d": "1996",
+"h": "2005",
+"m": "1fd8c24b-eaf3-4ee2-9931-b8130099d789",
+"n": "Tarja"
+},
+{
+"d": "1997",
+"h": "2019",
+"m": "9a0696d6-d4cd-4d00-9d70-61a79aceb3ff",
+"n": "Jukka Nevalainen"
+},
+{
+"d": "1998",
+"h": "2001",
+"m": "ce73ddc7-c2b9-429f-b697-fa9666c66d92",
+"n": "Sami Vänskä"
+},
+{
+"d": "2001",
+"h": "2021",
+"m": "7244f99c-e056-412c-836d-b3933bb51229",
+"n": "Marko Hietala"
+},
+{
+"d": "2007",
+"h": "2012",
+"m": "39b8f29b-2881-471b-9f33-5a23df6388fc",
+"n": "Anette Olzon"
+},
+{
+"d": "2013",
+"h": "2026",
+"m": "1dc9f1ab-3748-46c5-ac64-4a1311680da5",
+"n": "Floor Jansen"
 }
+],
+"pais": "FI",
+"tipo": "Group",
+"wikidata": "Q43510"
+},
+"wd_visto": 2
 },
 "00b952be-6c97-4880-84f9-06de584b491b": {
 "discografia": [
@@ -11719,10 +11795,29 @@
 "fecha_discografia": "2026-12-08",
 "nombre": "Kevin Drumm",
 "origen": {
+"genero": [
+"experimental-rock"
+],
 "inicio": "1970",
-"pais": "US",
-"tipo": "Person"
+"miembro_de": [
+{
+"m": "107d5196-e2e7-4e11-bb9a-350f3b9c1077",
+"n": "Mad Owl"
+},
+{
+"m": "88f1feb1-16c1-44ac-9bad-4ed9600b59c3",
+"n": "Territory Band"
+},
+{
+"m": "096cfa00-3ce0-47d8-b215-bb23fcb324ca",
+"n": "Triangles"
 }
+],
+"pais": "US",
+"tipo": "Person",
+"wikidata": "Q537881"
+},
+"wd_visto": 2
 },
 "038752db-4a2d-484d-a179-7004642a41a3": {
 "discografia": [
@@ -41231,6 +41326,604 @@
 "pais": "US",
 "tipo": "Person"
 }
+},
+"0d4696bc-6a04-4525-80a8-40308054b91c": {
+"discografia": [
+{
+"rg": "a271c09d-cbeb-404f-89c1-c5ba9ffe3835",
+"sec": [
+"Compilation"
+],
+"t": "Sight & Sound",
+"tipo": "Album"
+},
+{
+"rg": "c178874f-11b5-486f-8cc9-8dea0ef1cfea",
+"sec": [
+"Live"
+],
+"t": "Rock City 10 - A Christmas Cracker!",
+"tipo": "Album"
+},
+{
+"rg": "9acd6918-e580-47fa-bc48-9e0f9b810782",
+"sec": [
+"Live"
+],
+"t": "1990-04-13: Mayfair Ballroom, Newcastle, UK",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "6dd679dc-08e7-4001-86a5-6fb6ecea6911",
+"sec": [
+"Live"
+],
+"t": "The Xmas Show 2018",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "a0f4fc93-2ff5-4ec2-866d-f4cc0a1a0779",
+"sec": [
+"Live"
+],
+"t": "The Xmas Show 2017",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "a347e619-3ed6-44b6-b062-7fe9e0c3f7c2",
+"t": "The Dopamine Sessions EP",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "2c5b266c-8bb1-49d6-9e89-b76b7c63483b",
+"sec": [
+"Live"
+],
+"t": "Live at Leeds",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "152110c4-c48d-4592-b07b-0fbb5ba8e6a8",
+"sec": [
+"Live"
+],
+"t": "Live at Islington Academy",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "d7bbc768-ac2d-4db4-8515-7982b552adec",
+"sec": [
+"Live"
+],
+"t": "1990-1995: Revisited & Rare",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "fbdb6de8-0f31-4912-bfa8-a0677ee3d69e",
+"t": "Dopamine",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "4ba9d354-4fbe-4176-8e7a-f663194c96d8",
+"t": "All the Right Noises",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "0f01d150-ca20-4f5f-a73a-b1f87ab6d9ac",
+"sec": [
+"Compilation"
+],
+"t": "The Greatest Hits",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "e808f983-88d5-4788-a4c9-ff2d3e4ac356",
+"t": "Please Remain Seated",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "11daae56-910b-4b36-b4ea-f061f47a848f",
+"sec": [
+"Live"
+],
+"t": "The Chameleon Session",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "0eb62747-942d-468b-afd4-c63ee1a9fdc0",
+"sec": [
+"Live"
+],
+"t": "Stage",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "ab530420-32d8-4c9a-90de-6a38e2056f42",
+"sec": [
+"Live"
+],
+"t": "29 Minutes Later",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "4189803a-c9f5-44ac-81fd-2016d53b95f7",
+"t": "Thunder (Rocks Magazin-CD Ausgabe 01/2017 [Heft 56])",
+"tipo": "EP"
+},
+{
+"a": "2017",
+"rg": "3446362c-d0da-489b-8624-ef6713ff7238",
+"t": "Rip It Up",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "5f020a0a-da34-4e74-8889-b8a2942be082",
+"t": "Christmas Day",
+"tipo": "EP"
+},
+{
+"a": "2017",
+"rg": "7f012966-9c14-464d-b049-8d77ca54787f",
+"t": "Broken Mirror",
+"tipo": "EP"
+},
+{
+"a": "2016",
+"rg": "05b2d936-7873-476d-81a2-99b196f6e369",
+"sec": [
+"Live"
+],
+"t": "All You Can Eat",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "907a12fc-72d9-4ad8-9295-ad85b2d835ca",
+"t": "Wonder Days",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "ce522ccf-4065-4bd2-a313-c81f879bdad5",
+"sec": [
+"Compilation"
+],
+"t": "The Best of 1989-1995",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "ac190c7a-6bad-486a-888d-9a48e32808ee",
+"t": "Killer",
+"tipo": "EP"
+},
+{
+"a": "2015",
+"rg": "5e1f2ac1-7569-408b-af00-d855a94d980e",
+"sec": [
+"Live"
+],
+"t": "Classic Rock #207: Live at Brooklyn Bowl London",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "56cb023b-6d16-43cd-854b-c739c50cadbc",
+"sec": [
+"Live"
+],
+"t": "The Xmas Show - Live 2013",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "2ddcfb86-2c05-4766-8512-56d88d899b83",
+"sec": [
+"Live"
+],
+"t": "The Xmas Show - Live 2012",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "9673cff5-b633-4f38-bf4a-024028a7929a",
+"sec": [
+"Live"
+],
+"t": "The Mancunian Candidate",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "0f700d72-ff8d-4889-a9c1-914322e5d542",
+"sec": [
+"Live"
+],
+"t": "The Xmas Show 2011",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "9f2639c2-9e71-442b-ba45-2f9935d78c63",
+"sec": [
+"Live"
+],
+"t": "Rock City 12 - The Baubles Are Back In Town",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "d31296c2-99d1-4cba-b58a-02bf9c636d7f",
+"sec": [
+"Live"
+],
+"t": "Rough & Ready",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "d7e73132-9626-493b-b530-f08225269c88",
+"sec": [
+"Compilation"
+],
+"t": "The EP Sessions 2007-2008",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "e00b2727-cd89-4a70-aa36-48932be9b11a",
+"sec": [
+"Live"
+],
+"t": "Live at the BBC (1990–1995)",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "11b0767d-b2f8-453d-84f1-17410d660cf0",
+"sec": [
+"Compilation"
+],
+"t": "The Very Best of Thunder",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "9345f30d-ad0f-47d5-945d-79a20f40fe13",
+"sec": [
+"Live"
+],
+"t": "Rock City 8 - The Turkey Strikes Back",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "bb5ea488-fe02-436f-8393-17f7b783ac56",
+"sec": [
+"Live"
+],
+"t": "20 Years and Out: The Farewell Tour - Live! Hammersmith Apollo, London, 11.07.2009",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "9aa31c8f-1faf-4f1f-a8aa-813d46e41eaa",
+"sec": [
+"Live"
+],
+"t": "20 Years and Out: The Farewall Tour - Live! Wolverhampton Civic Hall, 10.07.09",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "76222d3a-798d-4ddd-b914-9d13534d683d",
+"t": "The Joy Of Six",
+"tipo": "EP"
+},
+{
+"a": "2008",
+"rg": "dbe1e477-aeb4-31c4-9f15-6994847c7ad2",
+"t": "Bang!",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "b2923a76-3006-354b-a7f3-ca262b5d3769",
+"t": "..Half a Dozen of the Other",
+"tipo": "EP"
+},
+{
+"a": "2007",
+"rg": "305c3339-af8f-3591-81a6-1f45f9d03808",
+"t": "Six of One…",
+"tipo": "EP"
+},
+{
+"a": "2007",
+"rg": "b0f44daf-1ddf-496f-8118-4c8e0123351e",
+"sec": [
+"Live"
+],
+"t": "Rock City 6 - The Smell of Snow",
+"tipo": "Album"
+},
+{
+"a": "2006",
+"rg": "09a134c0-ea15-4998-80df-effbddea347a",
+"t": "The Tombstone Acoustic Session",
+"tipo": "EP"
+},
+{
+"a": "2006",
+"rg": "4001da75-1932-3133-88b3-193b09c75c3c",
+"t": "Robert Johnson’s Tombstone",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "11ad5f3b-9582-319c-9a11-584c970a0597",
+"t": "The Magnificent Seventh!",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "4d00cece-d934-4718-8499-e35e69fabead",
+"t": "Six Shooter",
+"tipo": "EP"
+},
+{
+"a": "2005",
+"rg": "4e208228-1b68-493b-995b-3b80470b7155",
+"sec": [
+"Live"
+],
+"t": "Live At Rock City - Case # 2",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "47bc3979-21fe-4cc0-a286-dd0f41b519ae",
+"sec": [
+"Compilation"
+],
+"t": "Flawed to Perfection (The Video Collection 1990-1995)",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "9c03b8b9-fce7-34bb-aa9a-77669cd2572e",
+"sec": [
+"Live"
+],
+"t": "Live at the Bedford Arms",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "f4c4d8d6-2441-4896-936a-439991fdd9c9",
+"sec": [
+"Live"
+],
+"t": "The Best of Thunder - Live!",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "9baf4a73-2e9d-3b4f-9992-5839dfb43f93",
+"t": "Shooting at the Sun",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "ea351041-90e7-3b3d-8918-b6b0084c0137",
+"sec": [
+"Compilation"
+],
+"t": "Ballads",
+"tipo": "Album"
+},
+{
+"a": "2002",
+"rg": "6ed00df3-9a4d-4db8-9383-9416af38359f",
+"sec": [
+"Live"
+],
+"t": "Symphony and Stage",
+"tipo": "Album"
+},
+{
+"a": "2002",
+"rg": "3bdbf171-4a27-4faf-8d58-a19a802ef260",
+"sec": [
+"Compilation"
+],
+"t": "Symphony And Stage",
+"tipo": "Album"
+},
+{
+"a": "2002",
+"rg": "4c454f4e-33eb-3d1a-b9a4-cfa1167fd105",
+"t": "Back for the Crack",
+"tipo": "EP"
+},
+{
+"a": "2001",
+"rg": "1e958edd-7585-4ccf-bfe8-bae1f47ee3df",
+"sec": [
+"Live"
+],
+"t": "They Think It's All Acoustic... ...It Is Now",
+"tipo": "Album"
+},
+{
+"a": "2001",
+"rg": "eeb81df2-25bd-3bde-841d-efe3c23d53c0",
+"sec": [
+"Compilation"
+],
+"t": "Rock Champions",
+"tipo": "Album"
+},
+{
+"a": "2001",
+"rg": "ca33bb9d-e8d9-4f7a-9229-0470915401bf",
+"sec": [
+"Live"
+],
+"t": "Live at Donington Monsters of Rock 1990",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "00eb9cc9-321c-3016-8502-7678b00f232b",
+"sec": [
+"Live"
+],
+"t": "They Think It’s All Over… It Is Now",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "292ae327-f8a2-4f9f-b435-64715ec4d53f",
+"sec": [
+"Live"
+],
+"t": "Open the Window - Close the Door: Live in Japan",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "b2b4def5-3e5e-3b62-9b26-8465580d0775",
+"sec": [
+"Compilation"
+],
+"t": "Gimme Some............",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "4cbeee22-b54b-3051-80bd-635e8b1a9032",
+"sec": [
+"Compilation"
+],
+"t": "The Rare, the Raw and the Rest...",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "fd7681c1-59f7-30cf-a8a9-44c0a2e34d7c",
+"t": "Giving the Game Away",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "5ec14dea-fdf4-3aa7-b372-a5fac4182d08",
+"sec": [
+"Live"
+],
+"t": "Live",
+"tipo": "Album"
+},
+{
+"a": "1996",
+"rg": "54daa1ce-49d0-3815-aa2d-8015b8f713b5",
+"t": "The Thrill of It All",
+"tipo": "Album"
+},
+{
+"a": "1995",
+"rg": "1e286275-5c44-38f8-b860-e3d1b0c35b13",
+"sec": [
+"Compilation"
+],
+"t": "Their Finest Hour (And a Bit)",
+"tipo": "Album"
+},
+{
+"a": "1995",
+"rg": "21772971-dc48-439d-ba4c-c72db542bb9b",
+"sec": [
+"Live"
+],
+"t": "Live Circuit",
+"tipo": "Album"
+},
+{
+"a": "1995",
+"rg": "b3caa20b-70d3-3b9c-a422-55831a49e53e",
+"t": "Behind Closed Doors",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "e6432a23-29b9-422f-9b43-5f99c1ccd0af",
+"t": "Like a Satellite",
+"tipo": "EP"
+},
+{
+"a": "1992",
+"rg": "c63c36fa-1130-3e9f-8c9f-87dfe40fbad3",
+"t": "Laughing on Judgement Day",
+"tipo": "Album"
+},
+{
+"a": "1990",
+"rg": "237f5b1e-dfb8-3471-93d5-8504dd609dbe",
+"t": "Back Street Symphony",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-13",
+"nombre": "Thunder",
+"origen": {
+"ciudad": "London",
+"genero": [
+"blues-rock",
+"classic-hard-rock"
+],
+"inicio": "1989",
+"miembros": [
+{
+"m": "79702229-a0e8-4c67-8742-a233771e151e",
+"n": "Ben Matthews"
+},
+{
+"m": "314d7dbf-7b24-4c3a-b2a5-52b98bfa2144",
+"n": "Chris Childs"
+},
+{
+"m": "40c5f3ce-be60-4c32-823c-8fa87de3a745",
+"n": "Danny Bowes"
+},
+{
+"m": "c63feaf5-967c-41fb-879e-05658653e1cb",
+"n": "Gary 'Harry' James"
+},
+{
+"m": "de0917e7-5ab1-4724-9c2d-4100f5fbf0cd",
+"n": "Luke Morley"
+}
+],
+"pais": "GB",
+"tipo": "Group",
+"wikidata": "Q678521"
+},
+"wd_visto": 2
 },
 "0d4bf6f8-8e06-4ce8-bc88-3b6bac34bc82": {
 "discografia": [
@@ -114221,6 +114914,28 @@
 "tipo": "Group"
 }
 },
+"255e7a8e-5ebf-48bd-b456-0110b606715a": {
+"discografia": [
+{
+"a": "2026",
+"rg": "80a936a3-698b-4937-890b-ef23f6707ff3",
+"sec": [
+"Soundtrack",
+"Field recording"
+],
+"t": "2015",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-13",
+"nombre": "The Official Laz",
+"origen": {
+"ciudad": "Chicago",
+"inicio": "2005",
+"tipo": "Person"
+},
+"wd_visto": 2
+},
 "256e0b36-88cb-453a-9ce4-7b73cb6b882f": {
 "discografia": [
 {
@@ -116364,6 +117079,979 @@
 "pais": "NL",
 "tipo": "Group"
 }
+},
+"264ab4d8-9b83-4c37-8c2a-a3fcdc11e6f0": {
+"discografia": [
+{
+"rg": "4c223a71-093e-489a-b0c4-68fceca14b29",
+"t": "iilith & graves",
+"tipo": "EP"
+},
+{
+"a": "2027",
+"rg": "8cbb0e61-7426-4e68-9d83-0b41ee2bb02f",
+"t": "YOU STUPID PINK GIRL 3! (Ok, Can You Leave Me Alone?)",
+"tipo": "Album"
+},
+{
+"a": "2027",
+"rg": "d33a6eb6-b1ee-4253-8418-aef9a9ff44a1",
+"t": "YOU STUPID PINK GIRL 3! (OK, Can you Leave Me Alone?) (Deluxe) (WAIT! YOU FORGOT THE SAUCE)",
+"tipo": "Album"
+},
+{
+"a": "2027",
+"rg": "1de32cba-ce6a-4f44-9fcb-944f6c9956be",
+"t": "THE MURDER ON TV'S PARTY ISLAND",
+"tipo": "Album"
+},
+{
+"a": "2027",
+"rg": "8a855d13-5e38-4c44-8d24-5aa20759a2d7",
+"t": "HIJACKED (The Latin America Tour)",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "8e1a5748-bde5-4848-a0a8-1dbead1f2db7",
+"t": "itari",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "c2a7a5b2-bdda-419c-b70e-987b70afb782",
+"t": "You Should Smile More, MïMï - EP",
+"tipo": "EP"
+},
+{
+"a": "2026",
+"rg": "e9038110-4c4b-446d-b168-c01fa006fae8",
+"t": "YOU STUPID PINK GIRL 2!",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "60157ecc-24e0-479d-9041-fd5aa8c3397a",
+"t": "WELCOME HOME, ACIDGVRL",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "36c287de-be31-421f-800e-02c7bb22b8af",
+"t": "Skäri2000",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "38d3e7a6-8d4e-4cdb-a091-5245f2fceb00",
+"t": "SNWBASS",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "f01884f5-759f-4ac9-99c6-e81b21807835",
+"t": "Rotten: The Final Child",
+"tipo": "EP"
+},
+{
+"a": "2026",
+"rg": "bbe0a389-73e2-4cf2-b9b5-cb9f860add46",
+"t": "RainbowSoft",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "6ec0bd49-8c72-47e4-8a9f-1e3a81584bd5",
+"t": "ROTTËN: THE WORLD TOUR",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "ac4f9774-2fa8-4d47-a1d2-60725198a17d",
+"t": "NOIDS",
+"tipo": "EP"
+},
+{
+"a": "2026",
+"rg": "928e5da5-3d7a-46df-bc08-e15b93870e5e",
+"t": "Müsic",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "548a3750-0aee-41d5-bb35-75e342b5a21b",
+"t": "ANOMALY (III)",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "20777866-b280-4fe4-bb86-faf538a04375",
+"t": "ANOMALY (II)",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "08b0eabe-914d-4db7-8bca-ef6af79c26fe",
+"t": "ANOMALY (I)",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "0629e089-c84e-46d1-a6ed-11c867a0dc0b",
+"t": "A..",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "fd7266e2-7c4b-4de0-aa11-e91d19153d2a",
+"t": "...",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "70ece67a-70dc-43e3-9413-b9682e258c45",
+"sec": [
+"Mixtape/Street"
+],
+"t": "Ümi's Nightmare: The Mixtape",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "090cdfdd-5422-4cf0-9d6a-09245d56beba",
+"t": "ÜMI'S FIRST TOUR",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "4c4b20c2-d26c-46a2-bcdb-1fba3d27e806",
+"t": "ÜMI'S FINAL TOUR (ASIA)",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "3da1560c-03da-4214-a57f-e0581c59694d",
+"t": "ÜMI'S 2ND TOUR (EUROPE)",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "d56b7259-a162-409b-98d0-685b24bd9517",
+"t": "YvesPurgatory",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "1ccef560-ed08-4b6f-ad77-067177d415a1",
+"t": "XÔX Post Mortem Nightmare",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "c45d6ad8-19a7-47fc-bfdf-8ed8de2f43e6",
+"t": "XÔX Lost Signal: The Complete Series (Chapter's 1-4)",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "53c445e9-a153-4a63-88a8-6df6fcaf62f7",
+"t": "XÔX Lost Signal (Chapter 4) (The Finale)",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "4c4909e7-5371-4ccd-b2f7-8c4bbafb053e",
+"t": "XÔX Lost Signal (Chapter 2)",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "751459e9-6c92-424b-b117-3446779fc1f5",
+"t": "XÔX Lost Signal (Chapter 1)",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "7459c27c-e478-4137-95c1-5599cbde37e7",
+"t": "XÔX Before The Signal",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "e34eae1c-1c16-41eb-9701-7ada4e96e581",
+"t": "XÔX (Starring Poppi And Spooki)",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "fc3c92e9-6ac2-44d5-9b06-2d30feb64953",
+"t": "The Iri-chan Files: Corrupted",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "d5fdf5dd-2cc5-4739-be0e-47047c409bdf",
+"t": "Thank You, Bass.",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "3c85b605-f92b-413e-b5a0-3aa580f3ea6d",
+"t": "PINK CHRISTMAS",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "c1046f40-223c-40d3-acbb-feb046278ee4",
+"t": "Out Of Fear My Child Was Born: iilith",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "bc6de0b4-d705-44e1-93dd-89b3941fdbc6",
+"t": "LITTLE SISTER!",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "6c199954-43b5-4f9c-a97d-8a4ffa7ad6ac",
+"t": "Kill Yourself, Acidgvrl",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "14aa19a4-e07e-4c4e-9c28-1cd0aae6a5e2",
+"sec": [
+"Mixtape/Street"
+],
+"t": "IITH STREET! (NIGHTS BEFORE THE HALLOWEEN PARTY)",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "430064be-4c78-467e-8a02-f033e4408ce9",
+"t": "FRIDAY THE 31ST (IILITH'S FIRST HALLOWEEN)",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "dc394a52-1ee2-4746-8806-b6987a3caf7f",
+"t": "Acidgvrl",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "b37a18fd-779f-4722-a0d9-3e1c24d7fd5e",
+"t": "100TH BIG HAPPY FAMILY (100TH PROJECT SPECIAL) (POPPI & SPOOKI'S VERSION)",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "1815a5bc-71eb-4339-a7ab-469afc581a45",
+"t": "100TH BIG HAPPY FAMILY (100TH PROJECT SPECIAL EDITION)",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "aae8a0e9-b0f2-42ca-b137-0cdb6a3efe14",
+"t": "YUMI'S SEXTAPE",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "495ba178-0730-4361-a635-c855c82ead47",
+"t": "YOU STUPID PINK GIRL !",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "a81a0f5e-752a-4c1d-b6b9-1f8ede02389b",
+"t": "YOU STUPID PINK GIRL !",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "e0b7896c-3fed-4e96-b903-2087a9257a8f",
+"t": "The iri-chan Files",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "499de085-8b1d-40b6-b352-7b669a5579e9",
+"t": "THE MYSTERIOUS LIQUID",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "3224629a-b278-41d6-a3cc-cb231e699912",
+"t": "THE IRICHAN SHOW!",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "d1180326-c298-4286-83db-c78e36293117",
+"t": "Scary Godmother! The Revenge Of Kumoki",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "cb36bfc4-7814-42ff-8343-ade95fa30338",
+"t": "SadGirlsVsTheUSA",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "89cec8b5-036c-476b-87f0-66b9160291fc",
+"t": "SadGirlsVsTheSeason: The Birth of Poppi And Spooki",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "33271c00-a520-4ee8-bed8-dfb475d95ca9",
+"t": "SUUKI’S ROOM",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "a0e6d763-ae98-4884-b90c-bad76c8d3d5c",
+"t": "SHARK GIRL YUMI",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "6f688f29-c6d1-425f-b475-581a850f32a7",
+"t": "SADGIRLS 2009☆INTERNETCORE",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "a2e5d6a9-f8aa-46fc-9a39-fc790182b7e1",
+"t": "OYASUMI",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "114986a5-f926-4fdc-ba42-9a681964af45",
+"t": "OMG HONEY IM COMBING !!",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "2d5bd0ee-8c06-417b-bcb3-a56e1e8545db",
+"t": "OHAYO: A Sad Uk Girl's Anthem",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "950b5bad-c79d-41a1-bf15-05f5f87fb997",
+"t": "Jashinishere",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "e52809d5-2efe-4068-835e-c1ff332154ec",
+"t": "JaakuXJashin",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "790f4baf-18e3-4f76-b9b4-cd8f7ba5524e",
+"t": "Jaaku & Jashin The Apocalyptic Lesbians VOL. 2 (ZOMBIE EDITION)",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "c0fa5347-e2ed-4373-b4b0-a265b6b5774c",
+"t": "JUXSTA",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "8e556270-a55e-4bf9-9e54-4504d7fca0b3",
+"t": "JAAKU-CHAN: RATED R",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "c241c696-516f-412d-b3e6-e49412114b7d",
+"t": "GHOST: YUREI",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "4b9c1b63-d5ca-416e-9780-1c07e8b6be71",
+"t": "FINAL TRANSITION",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "d8ae2894-e832-4e33-ab89-dc78dbfce4a4",
+"t": "EÛLB",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "c5dca4de-e59b-4998-b61c-d233837bf151",
+"t": "DRUNK ZOMBIE GIRL FREESTYLE TAPES (BEFORE THE GHOST)",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "884e09ec-d817-4b1e-801e-4f689e9983e5",
+"t": "BULLY: YUMISHARK EDITION",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "1d5eb6f0-14bd-40e2-9840-c28140399a91",
+"t": "BLUE IS COMING",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "d5ec3274-788d-4023-81a7-14d6eee4bb91",
+"sec": [
+"Mixtape/Street"
+],
+"t": "ACIDGIRL THE MIXTAPE",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "d91d8653-ea56-45e2-96e3-4b83864bad52",
+"t": "水分補給 (Hydration)",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "9f93fb9d-743b-41b7-b32b-992b766d1bed",
+"t": "YUMI'S PHANTASY",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "e5e6f10a-7a37-44c3-b296-368c47fc3748",
+"t": "YUMI'S FIRST CHRISTMAS",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "b1bcfdd3-be26-4980-945e-d874717a4001",
+"t": "YUMI VS. THE WORLD",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "e8947591-99dd-4213-a994-a2b9ca963e91",
+"t": "WEB$",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "bb435333-e3fc-4e2f-8fcd-248bf0f4269f",
+"t": "URAMI",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "92e4b849-b691-4ca2-bc1d-143dcbb04a8b",
+"t": "THE BIRTH OF YUMI",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "92162fd4-d677-492a-9150-84c9e296e2c3",
+"t": "SUNSET$ BEFORE PINK",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "8ad43622-c1aa-4acf-a0ee-6d13be78f605",
+"t": "SUMMERS IN JAPAN VOL 3. ON THE RUN",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "c30cd110-49e9-4128-8883-2247819455c7",
+"t": "SUMMERS IN JAPAN VOL 2.",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "215d8548-0f37-49cc-8bf8-f2a359758ed1",
+"t": "SUMMERS IN JAPAN VOL 1.",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "20851082-59fd-4a9d-bb81-72f29279039e",
+"sec": [
+"Audio drama"
+],
+"t": "SPIDER GIRL RAISING PROJECT",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "aeac0e4b-7d36-435d-9e4c-6c6a0574d8a3",
+"t": "SLUSHED",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "c54c4b5d-7e0e-4b12-ac69-023b9588e6db",
+"t": "Please Excuse My Accent !",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "8f29e5d1-beea-4aca-83a7-5ae039caf0d5",
+"t": "PLAYGVRL",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "1010e355-b662-453e-8c48-0381911dd645",
+"t": "PINK NITRO",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "f62641bf-37e0-4db4-bf78-47db8ca54164",
+"t": "NIGHTS BEFORE THE AI..",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "afc82620-73e2-4d59-a0e7-54ff337cdd46",
+"t": "NEURALINK",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "5a27d72b-e81a-403d-8edb-993c8694d544",
+"t": "NEMURI",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "bb593069-9928-4e20-91ca-d5d8fa608984",
+"t": "LIFE IS STRANGELY PINK!",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "60433933-fa90-4c05-b5a5-8042ccd82d35",
+"t": "KUMO",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "b7464faf-9d66-4e52-a94d-5d3cf95e9b25",
+"t": "KISSES FROM YOUR CRUSH",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "fbee7011-3883-4d7f-a05a-ca35bc97b0ae",
+"t": "KAWAII KAWAII 可愛い",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "1bf89190-6500-4bc3-a1cf-9f9446b3765c",
+"t": "I WISH MURDER WAS LEGAL",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "0d255396-132f-49d1-8515-e042b004318b",
+"t": "HOME MOVIEZ",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "343ea575-6509-412c-a75d-bd2163efd899",
+"t": "GOING TO THE STORE ! :3 YALL WANT ANYTHING?",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "8b0fc659-7d0d-4486-99ff-9e751c8f015f",
+"t": "GLOOMYTUNES",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "3659d97e-f9c9-4264-9964-cc4173c7945e",
+"t": "DARK VEINS NIGHTCLUB",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "efc2f1ee-288e-4069-ac51-512ccac80769",
+"t": "AiGORITHIM",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "9367f835-8461-45a5-9c35-8d14d445f9a0",
+"t": "ALL MY GIRL$ ARE GRIM$",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "7fe6f6e0-54c4-460b-8a32-0d4ee2dae006",
+"t": "What Death Must Sound Like",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "1c7c2b25-cf95-42c9-a6ed-d57d578a6a3c",
+"t": "Welcome 2 Hell, Dxra",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "cc3ea795-9c32-418c-a6f5-1f4870dc8f53",
+"t": "THE NETHERWXRLD",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "a008925d-613c-4538-846f-9a27f4475d98",
+"t": "THE MURDER OF DXRA",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "15e536bc-69a8-48ed-b1a5-521fa0a657c4",
+"t": "THE I$LANDS",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "7d8fef01-9738-410d-a0c9-6aa202f74b97",
+"t": "T O K Y O V E N O M F M",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "f770f717-6aec-453d-951b-ce1378d1be56",
+"t": "Streetwalking // Nights Before Acid City",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "73485de1-0aab-4095-88cd-dd9726f7843d",
+"t": "SVLFURIC X",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "70b9991b-a130-4f51-9d56-e29d2c5a672d",
+"t": "SUMMERS OVER",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "da87ee75-da89-4ab9-9ef5-0b4a4ad3eedf",
+"t": "SEMTEX",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "32a8df6e-a3bc-4497-8f3a-9f1507095e36",
+"t": "SELECTED SLIMEGVRL WORKS (21-2022)",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "d63e7c55-a2e1-444c-a788-7cbd4b29fa03",
+"t": "SATAN$",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "d496133a-008e-4fe2-8400-3529bb2c2f86",
+"t": "Nocturnal",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "7ab9633f-ea34-42ac-bc50-2a8339f009ce",
+"t": "NOW LEAVING A$ID CITY",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "94fe88e7-7d31-41aa-b6f8-134b00467374",
+"t": "Morbid Yacht",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "e3a8e92e-2f76-46bf-a535-d3160750dcaa",
+"t": "MALFVNCTION // SYSTEM ERROR",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "3bd74dbd-3586-468b-89f5-919cf4633a3e",
+"t": "L$D SPACETRAVELS // BACK2EARTH",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "7ddc55dd-3abe-445d-8cb2-00b26e40aafa",
+"t": "KURISUMASU! クリスマス",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "d2c02eb8-0f25-4920-abc5-c2c5bf2f5fac",
+"t": "HALLUCINATIONS // DRXWNING",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "68d0f2a5-5024-4457-9bc1-4eb0e1e42ead",
+"t": "H A N G O V E R (A International Backrooms Broadcast)",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "280ea467-b06b-4e85-a49a-1c1718228e74",
+"t": "FOUND CVLT TAPES VOL 1.",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "cd927ddf-c51b-44c6-b809-68d93332fba9",
+"t": "Exaltation",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "d0219d57-f9ca-4577-ad90-8e86d7d4c0e1",
+"t": "ELEVATION",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "3dee6d25-c6e8-4486-ae47-1ff7ac30f04b",
+"t": "DEPTHS",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "2ce57504-4ea1-4a48-830b-5dab7cca1b56",
+"t": "Caverns",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "06117a2d-2fc3-4698-a001-341d17f01541",
+"t": "CRACKERZ",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "96455465-56bd-4287-bf73-ef8ba40dac8b",
+"t": "COLLAPSE",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "787fe5ad-e2d7-40ea-a62b-4955a9b3729a",
+"t": "CHERRY BLOSSOM.",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "794489be-ff16-4a03-b1f7-a2b1061972ba",
+"t": "CHEMICAL X RADIATION",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "3105ab4e-7b51-4545-a133-58eedba0e293",
+"t": "Back2A$iDCITY",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "fad37341-9028-47d7-9327-7144ca33e665",
+"t": "BREAKDASH !",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "db99127a-19c3-4478-853a-515e8cc230b7",
+"t": "Adult$wim",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "2aca08a3-2260-4d2f-9f81-436fa7effaf6",
+"t": "Abucted! By The Lunarians",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "0b13d4de-6a4b-4afb-a3b2-40c28c58535f",
+"t": "A$ID CITY",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "cd3ce61e-ea2e-4ade-bb2e-3e6d1fe9d379",
+"t": "24/7 Day Forecast",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "06cde9f4-af51-4101-8f07-5792bd7a807f",
+"t": "1NTERNET☆NOSTALGIA",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "bb2fede3-0e08-484b-a251-431c310a1361",
+"t": "$$SVLF//ICE$$",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "d2fed612-e36f-4d7f-98e7-f9b057902cd6",
+"sec": [
+"Compilation"
+],
+"t": "The Definitions Of Serenity",
+"tipo": "EP"
+},
+{
+"a": "2021",
+"rg": "48db97ee-9d9b-4e7b-be3f-c9be2ed31432",
+"t": "Intoxication",
+"tipo": "EP"
+},
+{
+"a": "2021",
+"rg": "594d2c01-4c2d-4530-ab13-5cfb6d2ca6b9",
+"sec": [
+"Compilation"
+],
+"t": "FENTANYL",
+"tipo": "EP"
+},
+{
+"a": "2021",
+"rg": "fa8bf172-4b88-4cec-a36b-dc928b0add29",
+"t": "Dolly Killed Herself",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "b85f3348-2540-42c7-af0d-fe2558770deb",
+"t": "Acid Rain District 산성비 지역",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "901fa4d2-c1a4-4c07-b38b-ab2bc9a4ba85",
+"t": "ACID//GVRLS",
+"tipo": "EP"
+},
+{
+"a": "2021",
+"rg": "adfd1bc5-e191-4d4c-875b-b3c3b516e91f",
+"t": "A Very Bipolar Project Mix",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-13",
+"nombre": "Acidgvrl",
+"origen": {
+"ciudad": "Southampton",
+"inicio": "2000",
+"miembro_de": [
+{
+"m": "67d9a50f-0df8-4117-a9ef-afb1be02dfd9",
+"n": "April Fløwers"
+},
+{
+"m": "01c90f18-7362-4892-9649-fa0cfab5c33c",
+"n": "Avie2k"
+},
+{
+"m": "8607560d-6591-4fc0-9271-57216f15273c",
+"n": "Dräindeath"
+},
+{
+"m": "4fefbf7e-cefb-483c-88b0-5d40c27d8ba9",
+"n": "Femmënine"
+},
+{
+"m": "88da921d-c404-4136-b55b-cb6bee1cb811",
+"n": "GoreFink"
+},
+{
+"m": "8810f105-3548-4e35-9473-0a0b1d563e33",
+"n": "Gravesalive"
+},
+{
+"m": "55c464a0-eb8a-4e63-8e49-15a695eff4b2",
+"n": "Hïtari"
+},
+{
+"m": "44248e93-4a8f-4358-9554-d6781a045003",
+"n": "Imaé Rotten Yumiko"
+},
+{
+"m": "1a5e942a-a34a-470c-bbb4-a8f35135e339",
+"n": "MïMï Aciddoer"
+},
+{
+"m": "6968ef9f-d66f-481f-85bc-d3eb44183ec4",
+"n": "Skärie"
+},
+{
+"m": "2d8ee16a-53aa-4104-b80a-a4cab51d08b3",
+"n": "Snowcelis"
+},
+{
+"m": "c9863fcb-61b2-4904-b33d-09a756d7a216",
+"n": "Snwbass"
+},
+{
+"m": "895c65c6-0060-47a2-9a48-a8b6a1fc96ac",
+"n": "XoXMinty"
+},
+{
+"m": "18ff0c21-d314-43b2-a28d-79ef51984146",
+"n": "Yvesdeath"
+},
+{
+"m": "df7e3590-1fb0-484e-9b00-05ed2981664f",
+"n": "bitee"
+},
+{
+"m": "5aba27cc-1c29-4336-b721-153976469e18",
+"n": "ivesjinx"
+}
+],
+"miembros": [
+{
+"m": "b9efd25a-9507-4d7e-856e-4cb71db85e53",
+"n": "Yean Ari Yumiko"
+}
+],
+"pais": "JP",
+"tipo": "Person"
+},
+"truncada": true,
+"wd_visto": 2
 },
 "265d1eaf-902d-447f-b060-a9d6b20543cf": {
 "discografia": [
@@ -146711,8 +148399,10 @@
 "ciudad": "Derry",
 "inicio": "1997",
 "pais": "IE",
-"tipo": "Person"
-}
+"tipo": "Person",
+"wikidata": "Q19787238"
+},
+"wd_visto": 2
 },
 "30ef765d-f7bb-4e7e-8972-13be03aa4f2c": {
 "discografia": [
@@ -189833,10 +191523,132 @@
 "nombre": "U.D.O.",
 "origen": {
 "ciudad": "Solingen",
+"genero": [
+"heavy-metal"
+],
 "inicio": "1987",
-"pais": "DE",
-"tipo": "Group"
+"miembros": [
+{
+"d": "1987",
+"m": "da88dce8-9cca-428c-aafa-6bc968783b24",
+"n": "Udo Dirkschneider"
+},
+{
+"d": "1996",
+"m": "6fb4a406-d979-4d9a-9eba-8c8e305c89d0",
+"n": "Fitty Wienhold"
+},
+{
+"d": "2013",
+"m": "b8813079-70c0-4081-80b9-cdf6de4029fd",
+"n": "Андрей Смирнов"
+},
+{
+"d": "2015",
+"m": "e6034886-e8a7-41b2-822d-0f5a1e388936",
+"n": "Harrison Young"
+},
+{
+"d": "2015",
+"m": "30b1956d-fcce-4e90-8ffa-ab14803b42e4",
+"n": "Sven Dirkschneider"
+},
+{
+"d": "1987",
+"h": "1990",
+"m": "18c540fd-e767-43a3-9503-043fba738556",
+"n": "Andy Susemihl"
+},
+{
+"d": "1987",
+"h": "1989",
+"m": "00518e3e-c4ea-4d4d-a4b2-a683796ecf05",
+"n": "Dieter Rubach"
+},
+{
+"d": "1987",
+"h": "1987",
+"m": "330b518f-6fd4-4c1a-94b5-06ff4c9b5b46",
+"n": "Frank Rittel"
+},
+{
+"d": "1987",
+"h": "1991",
+"m": "8ce1ca3c-b974-41c2-9082-d62fee8a740a",
+"n": "Mathias Dieth"
+},
+{
+"d": "1987",
+"h": "1987",
+"m": "43e7222a-34ff-42ff-8a0f-c5853bd3aa6a",
+"n": "Peter Szigeti"
+},
+{
+"d": "1987",
+"h": "1989",
+"m": "81a11d64-32a7-4754-9221-c80073f6bc62",
+"n": "Thomas Franke"
+},
+{
+"d": "1988",
+"h": "1999",
+"m": "7282e4da-6ca5-467a-a3bc-8aaea249ba5c",
+"n": "Stefan Schwarzmann"
+},
+{
+"d": "1988",
+"h": "1991",
+"m": "de05193c-3208-4e6c-aaaa-134e6ed488b9",
+"n": "Thomas Smuszynski"
+},
+{
+"d": "1990",
+"h": "1990",
+"m": "10a1aff1-be59-493d-a5a8-6ea49dfd4c43",
+"n": "Wolfgang Böhm"
+},
+{
+"d": "1996",
+"h": "2012",
+"m": "9db7353a-28ac-4760-839b-4dc17bea9a6a",
+"n": "Stefan Kaufmann"
+},
+{
+"d": "1997",
+"h": "1999",
+"m": "2dec919f-94e0-41eb-8376-49964b91512f",
+"n": "Jürgen Graf-Biardi"
+},
+{
+"d": "1999",
+"h": "2013",
+"m": "343be30d-3952-4efe-89b4-fbe8a834de0d",
+"n": "Jgor Gianola"
+},
+{
+"d": "1999",
+"h": "2004",
+"m": "536e81d2-a0da-42cf-b618-4d3df8e36dde",
+"n": "Lorenzo Milani"
+},
+{
+"d": "2004",
+"h": "2014",
+"m": "f49d31de-2119-4096-81e4-053ef0462aff",
+"n": "Francesco Jovino"
+},
+{
+"d": "2013",
+"h": "2017",
+"m": "36179fda-d705-4417-bd68-a73a123f4035",
+"n": "Kasperi Heikkinen"
 }
+],
+"pais": "DE",
+"tipo": "Group",
+"wikidata": "Q277352"
+},
+"wd_visto": 2
 },
 "4009c8ef-0e56-4120-950d-f3164d02229a": {
 "discografia": [
@@ -196440,10 +198252,36 @@
 "fecha_discografia": "2026-11-29",
 "nombre": "Morphine",
 "origen": {
+"ciudad": "Cambridge",
+"fin": "1999",
+"genero": [
+"alternative-rock",
+"blues-rock"
+],
 "inicio": "1990",
-"pais": "US",
-"tipo": "Group"
+"miembros": [
+{
+"m": "0baa5481-81ec-4808-a900-df77f048131a",
+"n": "Billy Conway"
+},
+{
+"m": "7deff110-ee3e-4a23-9002-d4a5db667a0c",
+"n": "Dana Colley"
+},
+{
+"m": "7be4a507-0852-4002-854e-95247523c4cc",
+"n": "Jerome Deupree"
+},
+{
+"m": "bdb7b3b2-de80-4a9d-8056-07f706cb2941",
+"n": "Mark Sandman"
 }
+],
+"pais": "US",
+"tipo": "Group",
+"wikidata": "Q1164913"
+},
+"wd_visto": 2
 },
 "42703709-a87c-4d0e-bd01-43f7348e7dc3": {
 "discografia": [
@@ -215544,8 +217382,13 @@
 "fecha_discografia": "2026-12-08",
 "nombre": "SILPH SKYLINE",
 "origen": {
+"fin": "2026",
+"genero": [
+"synthwave"
+],
 "inicio": "2023"
-}
+},
+"wd_visto": 2
 },
 "4955de9b-da78-4fab-8e3e-2151f7b537c0": {
 "discografia": [
@@ -222282,10 +224125,46 @@
 "nombre": "Carissa’s Wierd",
 "origen": {
 "ciudad": "Seattle",
+"fin": "2003",
+"genero": [
+"indie-rock"
+],
 "inicio": "1996",
-"pais": "US",
-"tipo": "Group"
+"miembros": [
+{
+"m": "c82451f4-e55e-4258-97c5-1ce43b0a5da5",
+"n": "Ben Bridwell"
+},
+{
+"m": "b44eb713-b58d-48ab-a037-0df7e5a41d9f",
+"n": "J. Kardong"
+},
+{
+"m": "47553783-12bd-4f2c-999c-d5743be93668",
+"n": "Jenn Champion"
+},
+{
+"m": "f6c81b39-08f5-49af-9f16-7247a48381a9",
+"n": "Mat Brooke"
+},
+{
+"m": "293c8eb1-9cd3-4c1e-a04e-c223e3f279e1",
+"n": "Robin Peringer"
+},
+{
+"m": "7a5a8ea1-5c4e-4b43-8c40-b15f8af83c35",
+"n": "Sarah Standard"
+},
+{
+"m": "a46c2fea-ec1d-44c1-88f1-dbc6c62a8acc",
+"n": "Sera Cahoone"
 }
+],
+"pais": "US",
+"tipo": "Group",
+"wikidata": "Q5039695"
+},
+"wd_visto": 2
 },
 "4bd97af2-9a14-4667-bb98-23c1442fa0c3": {
 "discografia": [
@@ -226994,10 +228873,46 @@
 "nombre": "Shed Seven",
 "origen": {
 "ciudad": "York",
+"genero": [
+"pop-rock",
+"alternative-rock",
+"indie-pop"
+],
 "inicio": "1990",
-"pais": "GB",
-"tipo": "Group"
+"miembros": [
+{
+"d": "1993",
+"m": "e115a651-11d0-477b-bd5b-30f30b376208",
+"n": "Paul Banks"
+},
+{
+"m": "46b500b8-b4c1-4df7-863c-0d926ee5daf4",
+"n": "Alan Leach"
+},
+{
+"m": "cdd2c73b-c587-4423-9a28-fc21cec2308c",
+"n": "Joe Johnson"
+},
+{
+"m": "cc30f997-0a44-4612-bb58-30a1947c9c67",
+"n": "Rick Witter"
+},
+{
+"m": "28f83957-8951-4498-aa46-61eff80f240a",
+"n": "Tom Gladwin"
+},
+{
+"d": "2000",
+"h": "2003",
+"m": "90e52ac4-6624-4d9c-bf89-8566e255c5c3",
+"n": "Fraser Smith"
 }
+],
+"pais": "GB",
+"tipo": "Group",
+"wikidata": "Q2277663"
+},
+"wd_visto": 2
 },
 "4d8f8184-3cae-4fb6-999d-41b2a5b0e5fa": {
 "discografia": [
@@ -240922,7 +242837,8 @@
 "origen": {
 "pais": "IN",
 "tipo": "Person"
-}
+},
+"wd_visto": 2
 },
 "5396d542-5270-4bbf-bd25-4ab0208d0541": {
 "discografia": [
@@ -299557,6 +301473,168 @@
 "tipo": "Group"
 }
 },
+"67553ded-a6c1-45e6-89f9-b439612c9f75": {
+"discografia": [
+{
+"a": "2026",
+"rg": "02fbf2e1-e90d-4d55-a827-6ae772f6a66f",
+"sec": [
+"Soundtrack"
+],
+"t": "Vandalin",
+"tipo": "EP"
+},
+{
+"a": "2026",
+"rg": "bc125150-933e-4478-a4ef-83d11ec6bc2d",
+"sec": [
+"Soundtrack"
+],
+"t": "Upon The Hill",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "0fe86905-b638-4f41-8e94-31ff38c59920",
+"sec": [
+"Soundtrack"
+],
+"t": "The Trenchkid TM",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "62a0bc27-ff89-4918-857d-6167b0e3781d",
+"t": "Running",
+"tipo": "EP"
+},
+{
+"a": "2026",
+"rg": "c16f2397-7fd8-4b1f-b0d5-cc35b1e330de",
+"t": "PROMISES",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "575fcf0c-555f-4c4c-b8c8-8abd7ae86d6f",
+"t": "ONCE IN THE BLUE",
+"tipo": "EP"
+},
+{
+"a": "2026",
+"rg": "4d314304-ef50-49c0-9935-d1e3dd055aa2",
+"t": "New Year",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "3a611828-0ae3-46eb-8f4c-7cdf3cacae17",
+"sec": [
+"Soundtrack"
+],
+"t": "Love That Makes Me Sad",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "7990d858-d072-4bdb-8d89-a0812f30416e",
+"t": "JUST IN",
+"tipo": "EP"
+},
+{
+"a": "2026",
+"rg": "97894cb4-c9a4-431a-8dd0-82138a448c51",
+"sec": [
+"Soundtrack"
+],
+"t": "Homeless",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "100c0996-9f82-448d-834b-a1f6f2140724",
+"sec": [
+"Soundtrack"
+],
+"t": "God Truly Exist",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "78abd2b3-91ac-4e7e-8dd4-0683df0a5dc4",
+"sec": [
+"Soundtrack"
+],
+"t": "Cowboy Houté",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "55a0c228-488a-4044-a6d8-4b40bfe53f39",
+"sec": [
+"Soundtrack"
+],
+"t": "Buddy DML World",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "f99db819-0911-4298-a999-799c43aa2cb3",
+"t": "Blue Heart",
+"tipo": "EP"
+},
+{
+"a": "2026",
+"rg": "599364a2-ea87-4b30-8143-c91a22fcebed",
+"sec": [
+"Soundtrack"
+],
+"t": "AfricA",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "eed96353-ce66-4b6f-875e-342ad5a1b8e6",
+"sec": [
+"Soundtrack"
+],
+"t": "AWFLSKY AUTOTUNE",
+"tipo": "EP"
+},
+{
+"a": "2026",
+"rg": "7637aa45-f150-4973-8960-90aa098b8dcd",
+"sec": [
+"Soundtrack"
+],
+"t": "AWFLSKY",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-13",
+"nombre": "Buddy DML",
+"origen": {
+"colaboraciones": [
+{
+"m": "d9ee327d-1665-4cdf-adca-64fc174f5a3e",
+"n": "Gunshot Louis"
+},
+{
+"m": "007064c8-9543-4e19-920d-1147ab951ece",
+"n": "Prosp GMx"
+}
+],
+"genero": [
+"indie-rock",
+"soul-blues"
+],
+"inicio": "2008",
+"pais": "GH",
+"tipo": "Person",
+"wikidata": "Q141714896"
+},
+"wd_visto": 2
+},
 "6758787a-fb75-47c6-ad16-8552c7a316b8": {
 "discografia": [
 {
@@ -338876,10 +340954,21 @@
 "nombre": "Æther Realm",
 "origen": {
 "ciudad": "Greenville",
+"genero": [
+"death-metal"
+],
 "inicio": "2010",
-"pais": "US",
-"tipo": "Group"
+"miembros": [
+{
+"m": "6fd276ca-d26f-4ff4-9a9b-e0dd1fd7c21a",
+"n": "Jack Dougherty"
 }
+],
+"pais": "US",
+"tipo": "Group",
+"wikidata": "Q84359995"
+},
+"wd_visto": 2
 },
 "74500d5a-2928-4f42-a0ad-20b4a48533e1": {
 "discografia": [
@@ -439161,10 +441250,72 @@
 "nombre": "Eleine",
 "origen": {
 "ciudad": "Malmö",
+"genero": [
+"symphonic-metal"
+],
 "inicio": "2011",
-"pais": "SE",
-"tipo": "Group"
+"miembros": [
+{
+"d": "2014",
+"m": "614cfff7-a381-46c4-8a70-d38dd46df706",
+"n": "Madeleine Liljestam"
+},
+{
+"d": "2014",
+"m": "dcac3312-d503-4086-9f17-84ffd877e8a4",
+"n": "Rikard Ekberg"
+},
+{
+"d": "2018",
+"m": "7f747b10-67a2-4434-8a94-3450c541d9c0",
+"n": "Jesper Sunnhagen"
+},
+{
+"d": "2023",
+"m": "0beb9266-b224-4f17-a019-9a1808597419",
+"n": "Filip Stålberg"
+},
+{
+"d": "2023",
+"m": "345ad034-bc3b-4466-b282-3edbdc547d5a",
+"n": "Victor Jonasson"
+},
+{
+"d": "2014",
+"h": "2018",
+"m": "337db7d0-f51c-454a-89e4-bdc900fe31a6",
+"n": "Andreas Mårtensson"
+},
+{
+"d": "2014",
+"h": "2018",
+"m": "131d31a3-1744-4982-9eb0-c816d611e0ca",
+"n": "David Eriksson"
+},
+{
+"d": "2014",
+"h": "2018",
+"m": "b19dedb3-886d-478e-9427-e46a87c0217c",
+"n": "Sebastian Berglund"
+},
+{
+"d": "2018",
+"h": "2021",
+"m": "9f531546-517a-4b45-acfe-4f8c30cdf96b",
+"n": "Anton Helgesson"
+},
+{
+"d": "2018",
+"h": "2019",
+"m": "18b5fc9e-ebeb-416c-bcaf-01ab1e71e663",
+"n": "Ludwig Dante"
 }
+],
+"pais": "SE",
+"tipo": "Group",
+"wikidata": "Q114842628"
+},
+"wd_visto": 2
 },
 "96855c21-b832-4366-ba12-0d2330c36a86": {
 "discografia": [
@@ -474674,10 +476825,16 @@
 "nombre": "Noah Kahan",
 "origen": {
 "ciudad": "Strafford",
+"genero": [
+"indie-folk",
+"contemporary-folk"
+],
 "inicio": "1997",
 "pais": "US",
-"tipo": "Person"
-}
+"tipo": "Person",
+"wikidata": "Q53832755"
+},
+"wd_visto": 2
 },
 "a2a57527-0375-4789-8913-da1aac870235": {
 "discografia": [
@@ -490894,6 +493051,27 @@
 "pais": "US",
 "tipo": "Group"
 }
+},
+"a8040f08-4da0-4a7f-a479-478f40ccaf18": {
+"discografia": [
+{
+"a": "2026",
+"rg": "2bcf8187-05ed-43e5-9f88-6458d86ee887",
+"sec": [
+"Compilation"
+],
+"t": "Velvety Songs",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-13",
+"nombre": "The Velvet Queen",
+"origen": {
+"ciudad": "Campinas",
+"inicio": "1973",
+"tipo": "Person"
+},
+"wd_visto": 2
 },
 "a8099118-8a7a-4548-a423-fd9a190d49aa": {
 "discografia": [
@@ -608906,10 +611084,54 @@
 "nombre": "Warpaint",
 "origen": {
 "ciudad": "Los Angeles",
+"genero": [
+"indie-rock",
+"shoegaze",
+"experimental-rock"
+],
 "inicio": "2004",
-"pais": "US",
-"tipo": "Group"
+"miembros": [
+{
+"d": "2004",
+"m": "bd533fba-77a6-481c-8056-c71b9cf16b2f",
+"n": "Emily Kokal"
+},
+{
+"d": "2004",
+"m": "3f8f6bb5-e3cd-4ccd-a7d8-45191b325f98",
+"n": "Jenny Lee Lindberg"
+},
+{
+"d": "2004",
+"m": "a1816e0d-1a90-4136-94b4-27f4b48308a8",
+"n": "TT"
+},
+{
+"d": "2004",
+"m": "81f3ecfc-aee1-4db0-9221-0ab1fd6182ff",
+"n": "Theresa Wayman"
+},
+{
+"d": "2009",
+"m": "f578d602-2ed4-4ec4-a0a7-1947cb01ac44",
+"n": "Stella Mozgawa"
+},
+{
+"m": "09447b78-62ad-4533-89eb-2b3928fe871f",
+"n": "David Orlando"
+},
+{
+"d": "2004",
+"h": "2008",
+"m": "a6eed316-0584-4749-af2e-e8eca4dd9e34",
+"n": "Shannyn Sossamon"
 }
+],
+"pais": "US",
+"tipo": "Group",
+"wikidata": "Q1576623"
+},
+"wd_visto": 2
 },
 "cf848daf-4907-4151-a31c-b09a3c02b740": {
 "discografia": [
@@ -629264,10 +631486,49 @@
 "nombre": "Hot Chip",
 "origen": {
 "ciudad": "London",
+"genero": [
+"synth-pop",
+"indie-rock",
+"indie-pop"
+],
 "inicio": "2000",
-"pais": "GB",
-"tipo": "Group"
+"miembros": [
+{
+"m": "c928568a-a888-497f-92ef-2fbb01003551",
+"n": "Al Doyle"
+},
+{
+"m": "afb5e512-7382-452f-81c3-bc0549a3d4db",
+"n": "Alexis Taylor"
+},
+{
+"m": "43047c31-2d21-42ae-9853-867280cca0e8",
+"n": "Felix Martin"
+},
+{
+"m": "cfe625e1-a5ce-4c48-a4a4-d781c44fb64f",
+"n": "Joe Goddard"
+},
+{
+"m": "a8cda662-6917-442b-bf7d-a37ea5f843aa",
+"n": "Owen Clarke"
+},
+{
+"m": "38673970-569c-44f1-a4a2-b1927931ca5c",
+"n": "Rob Smoughton"
+},
+{
+"d": "2001",
+"h": "2003",
+"m": "a5ac5696-10f8-411a-a677-57664828aa61",
+"n": "Emma Smith"
 }
+],
+"pais": "GB",
+"tipo": "Group",
+"wikidata": "Q877512"
+},
+"wd_visto": 2
 },
 "d8953512-f375-4fac-a16f-48c3833ce4a1": {
 "discografia": [
@@ -687175,10 +689436,34 @@
 "nombre": "STARSET",
 "origen": {
 "ciudad": "Columbus",
+"genero": [
+"alternative-rock"
+],
 "inicio": "2013",
-"pais": "US",
-"tipo": "Group"
+"miembros": [
+{
+"d": "2013",
+"m": "7a8bc069-38a8-4eca-9923-76cb4c84d3f8",
+"n": "Dustin Bates"
+},
+{
+"m": "e1bb11a2-2dc9-4e60-ab23-1414894af125",
+"n": "Adam Gilbert"
+},
+{
+"m": "2ebc16a4-a2ef-4b23-8579-0b55e655afd6",
+"n": "Brock Richards"
+},
+{
+"m": "669e33b6-f089-45c6-b9cb-9672ffd2289c",
+"n": "Ron DeChant"
 }
+],
+"pais": "US",
+"tipo": "Group",
+"wikidata": "Q17386735"
+},
+"wd_visto": 2
 },
 "edf178e2-1c11-479b-a15e-fe7eef139379": {
 "discografia": [
@@ -689011,6 +691296,2402 @@
 "pais": "US",
 "tipo": "Group"
 }
+},
+"eeb1195b-f213-4ce1-b28c-8565211f8e43": {
+"discografia": [
+{
+"rg": "650b57b2-8ad8-3709-b160-27c79591afec",
+"sec": [
+"Live"
+],
+"t": "World Tour: 1992 in Tokyo",
+"tipo": "Album"
+},
+{
+"rg": "e1277bd1-91c7-3bab-962d-a29184956646",
+"sec": [
+"Live"
+],
+"t": "Unlicensed recording of Guns N’ Roses Live, Volume 3",
+"tipo": "Album"
+},
+{
+"rg": "1dc522dc-c15e-4902-b4ed-69cac2fcc1cf",
+"sec": [
+"Compilation",
+"Live"
+],
+"t": "Ultra Rare Trax",
+"tipo": "Album"
+},
+{
+"rg": "41cbcb03-405b-3490-b00e-46d8c6fc0b87",
+"sec": [
+"Live"
+],
+"t": "Tribute",
+"tipo": "Album"
+},
+{
+"rg": "97133165-7c74-49bf-b488-c77b36710185",
+"sec": [
+"Live"
+],
+"t": "The Uncuted Live Concert 93",
+"tipo": "Album"
+},
+{
+"rg": "85ad66d2-05e4-4d1b-a9a8-d1321f1a77fd",
+"sec": [
+"Compilation"
+],
+"t": "The Ultimate Rarities Collection",
+"tipo": "Album"
+},
+{
+"rg": "e082cca4-10a3-465e-981e-e82d0372c3c3",
+"sec": [
+"Compilation"
+],
+"t": "The Ultimate Best Of",
+"tipo": "Album"
+},
+{
+"rg": "452c5812-7f8b-3d15-ac57-d5d242d4580d",
+"sec": [
+"Compilation"
+],
+"t": "The Golden Collection",
+"tipo": "Album"
+},
+{
+"rg": "3a4a9e8b-93ce-43ce-9431-74750877b881",
+"sec": [
+"Compilation"
+],
+"t": "The Best Hits",
+"tipo": "Album"
+},
+{
+"rg": "00b45859-0217-4801-8031-c2080b72d6e2",
+"sec": [
+"Live"
+],
+"t": "Stoned Performance on Stage 1992",
+"tipo": "Album"
+},
+{
+"rg": "82ebfd64-038d-397b-9ddd-aa1b7563ec25",
+"sec": [
+"Live"
+],
+"t": "Slash N’ Burn",
+"tipo": "Album"
+},
+{
+"rg": "a0ce2a55-4340-3f2c-a5cf-d16d2589d677",
+"sec": [
+"Live"
+],
+"t": "Sex, Guitars and Audiotapes",
+"tipo": "Album"
+},
+{
+"rg": "aab2e469-3f96-4d9d-9e33-9baa940229ab",
+"sec": [
+"Live"
+],
+"t": "Rocket Queens, Part 2",
+"tipo": "Album"
+},
+{
+"rg": "3b220b21-c340-326b-b045-3eaed7d36df1",
+"sec": [
+"Live"
+],
+"t": "Rocket Queens, Part 1",
+"tipo": "Album"
+},
+{
+"rg": "efaecc33-32c3-3330-9d9f-3ae5967d469c",
+"sec": [
+"Live"
+],
+"t": "Rocket Queen (live in Los Angeles 1988)",
+"tipo": "Album"
+},
+{
+"rg": "c181a0ce-6749-341b-8229-eaa75e5e173e",
+"sec": [
+"Compilation"
+],
+"t": "Remasters",
+"tipo": "Album"
+},
+{
+"rg": "6d2e9a84-f81e-36dc-8260-2eb9cd25d04a",
+"sec": [
+"Compilation"
+],
+"t": "Rarities: 1985-1994",
+"tipo": "Album"
+},
+{
+"rg": "e79b2d7e-5712-30f2-ab82-03c1cf25fb8d",
+"sec": [
+"Live"
+],
+"t": "Nice Fellas",
+"tipo": "Album"
+},
+{
+"rg": "cbebae2d-8720-3a97-9c81-43f9c21b50da",
+"sec": [
+"Live"
+],
+"t": "Nice Boys",
+"tipo": "Album"
+},
+{
+"rg": "7aeeca51-66fa-4123-9579-122f03ae229b",
+"t": "Marquee 1987",
+"tipo": "Album"
+},
+{
+"rg": "c5cd0ddf-a070-3f8b-b699-2f66ae92963e",
+"sec": [
+"Live"
+],
+"t": "Live, Volume 4",
+"tipo": "Album"
+},
+{
+"rg": "9c33bb20-9e1e-4941-a021-4f74659a1cdc",
+"sec": [
+"Live"
+],
+"t": "Live in Concert",
+"tipo": "Album"
+},
+{
+"rg": "ab72d8f2-bbdc-3379-9c59-d4d5d080d854",
+"sec": [
+"Live"
+],
+"t": "Live in Argentina",
+"tipo": "Album"
+},
+{
+"rg": "51154a20-df0a-3f71-8b06-aa647114e961",
+"t": "In the Studio",
+"tipo": "Album"
+},
+{
+"rg": "f25a4d85-e73f-4793-b821-e1a0a360fb51",
+"sec": [
+"Live"
+],
+"t": "Guns N’ Roses: Live USA",
+"tipo": "Album"
+},
+{
+"rg": "56329259-26b3-43e1-a8d2-981f1e487187",
+"sec": [
+"Compilation"
+],
+"t": "Guns N’ Roses: Best Ballads",
+"tipo": "Album"
+},
+{
+"rg": "fad08dc6-2f55-45c0-a4d4-57507e35d78c",
+"sec": [
+"Live"
+],
+"t": "Give Noize A Chance",
+"tipo": "Album"
+},
+{
+"rg": "a3301783-4501-3144-a323-9cdfbca48822",
+"sec": [
+"Live"
+],
+"t": "Get in the Ring",
+"tipo": "Album"
+},
+{
+"rg": "a6b7a47f-b349-34ea-88b6-8fcc8219e4bb",
+"sec": [
+"Live"
+],
+"t": "Electric Warriors",
+"tipo": "Album"
+},
+{
+"rg": "04dbfd86-96ab-4770-bf57-28eb61032329",
+"sec": [
+"Compilation",
+"Demo"
+],
+"t": "Early Demos 1981–1986",
+"tipo": "Album"
+},
+{
+"rg": "a4f1ccfd-f0f2-36cd-a5f1-42c6297c0032",
+"sec": [
+"Live"
+],
+"t": "Dreams and Illusions Live 1991",
+"tipo": "Album"
+},
+{
+"rg": "24b48846-1c66-3554-b8ae-e46496d501f3",
+"sec": [
+"Live"
+],
+"t": "December Bullets",
+"tipo": "Album"
+},
+{
+"rg": "3b15317b-9102-3fe6-b12b-fc0ab1c32fff",
+"sec": [
+"Live"
+],
+"t": "Dead Roses / Live USA 1992",
+"tipo": "Album"
+},
+{
+"rg": "99888b7f-b19d-3908-b336-9ffc1a03942f",
+"sec": [
+"Compilation",
+"Live"
+],
+"t": "Come Together",
+"tipo": "Album"
+},
+{
+"rg": "69cacbd5-5821-476c-82c0-447b4aea7ecd",
+"sec": [
+"Live"
+],
+"t": "Chicago 1992",
+"tipo": "Album"
+},
+{
+"rg": "0c98440e-d3e5-3965-b450-9740e6ba625b",
+"sec": [
+"Compilation"
+],
+"t": "Best Ballads",
+"tipo": "Album"
+},
+{
+"rg": "4879c637-756f-43d3-90df-86f40f08a3a3",
+"sec": [
+"Live"
+],
+"t": "Bad Time For Fallin’ in Love",
+"tipo": "Album"
+},
+{
+"rg": "c5f2844c-e632-4b29-8977-be76c60f808f",
+"sec": [
+"Live"
+],
+"t": "2016-07-29: Camping World Stadium, Orlando, FL, USA",
+"tipo": "Album"
+},
+{
+"rg": "ad70e502-25ce-3203-867e-114792339d9f",
+"sec": [
+"Live"
+],
+"t": "2006-05-17: Hammerstein Ballroom, New York, NY, USA",
+"tipo": "Album"
+},
+{
+"rg": "5837df53-d836-3654-bfed-c60ad17a7290",
+"sec": [
+"Live"
+],
+"t": "2002-12-02: Fleet Center, Boston, MA, USA",
+"tipo": "Album"
+},
+{
+"rg": "bb0045c0-8f5f-3e7f-9398-de2578461785",
+"sec": [
+"Live"
+],
+"t": "2001-01-01: House of Blues, Las Vegas, NV, USA",
+"tipo": "Album"
+},
+{
+"rg": "0a1521a1-f729-3990-9105-808e28130b74",
+"sec": [
+"Live"
+],
+"t": "1992-06-06: Hippodrome, Paris, France",
+"tipo": "Album"
+},
+{
+"rg": "a8c43c5a-bb69-4798-9c9d-1e4841b68bb0",
+"sec": [
+"Live"
+],
+"t": "1991-07-02: Riverport Amphitheatre, Maryland Heights, MO, USA",
+"tipo": "Album"
+},
+{
+"rg": "804d5fcc-39e1-45a1-8669-756ff976ded1",
+"sec": [
+"Live"
+],
+"t": "1991-06-04: Richfield Coliseum, Richfield, OH, USA",
+"tipo": "Album"
+},
+{
+"rg": "8104ac6c-228c-4b3d-b795-4d9e915292e1",
+"sec": [
+"Live"
+],
+"t": "1991-05-27: Indianapolis, IN, USA",
+"tipo": "Album"
+},
+{
+"rg": "6ddab6d9-d452-3a74-82f8-a68fff2478d3",
+"sec": [
+"Live"
+],
+"t": "1988‐08‐20 “Don’t Fuckin’ Kill Each Other”",
+"tipo": "Album"
+},
+{
+"rg": "7ac3c0d7-2791-43fb-9615-cc3e563af1d7",
+"sec": [
+"Live"
+],
+"t": "1988-02-08: Live in San Diego 1988: Montezuma Hall, San Diego, CA, USA",
+"tipo": "Album"
+},
+{
+"rg": "8e72d266-43ed-3bb9-90ae-b06cc615a283",
+"sec": [
+"Live"
+],
+"t": "1987-12-19: Dane County Coliseum, Madison, WI, USA",
+"tipo": "Album"
+},
+{
+"rg": "a13f953d-5ff3-34a6-9208-2dcd103469da",
+"sec": [
+"Live"
+],
+"t": "1987-12-04: Dallas, TX, USA",
+"tipo": "Album"
+},
+{
+"rg": "fa02ed0f-fe1d-43d9-8f9b-6a90793cd2e1",
+"sec": [
+"Live"
+],
+"t": "1986-07-11: The Troubadour, Hollywood, CA, USA",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "a1e89436-3cb0-42ee-9d72-5f4ff62fdc93",
+"sec": [
+"Compilation"
+],
+"t": "The Epics",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "c2655bd7-27cc-4fd9-992a-1f93a6ef29c8",
+"sec": [
+"Compilation",
+"Live"
+],
+"t": "Greatest Hits Live Broadcast Collection",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "0c52e432-0a80-4fb8-8f8d-0c9136a9c5a6",
+"sec": [
+"Live"
+],
+"t": "Use Your Illusion Tour U.S.A. 1993",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "ce805cf5-f918-45cd-b1f4-13c34c50c887",
+"sec": [
+"Live"
+],
+"t": "Tokyo Dome, Japan, 2nd Night, February 20th, 1992 (HQ remastered)",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "79319ad2-7c8c-4fc6-86f6-9dc5277a1fb0",
+"t": "The Great Lost Album",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "d43e4d7e-7f08-4ff4-95cc-18f0c892ed28",
+"sec": [
+"Live"
+],
+"t": "Take Me Down (New York ’88 WAAF broadcast)",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "1e324aa9-8650-4864-902b-561758073463",
+"sec": [
+"Live"
+],
+"t": "London 1991",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "a73030ef-e267-4fcb-be91-2b661226a6c5",
+"sec": [
+"Live"
+],
+"t": "Glastonbury Festival 2023: BBC Live",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "f44e0a41-5aa2-4960-90f9-45c4ebe7dd32",
+"sec": [
+"Compilation"
+],
+"t": "Use Your Illusion",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "fdd8753e-d8da-430b-9c80-97a1cfd86c46",
+"sec": [
+"Compilation",
+"Live"
+],
+"t": "Rock Mix: Aerosmith & Guns N' Roses",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "67ec877b-ff16-40c4-9ecb-c0830e555c91",
+"t": "Hard Skool",
+"tipo": "EP"
+},
+{
+"a": "2021",
+"rg": "eaf3e453-c390-4878-95b6-f33b43caf598",
+"sec": [
+"Compilation"
+],
+"t": "The Lost Acoustic Album Unplugged & Unphased",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "ba8bef54-4c78-4403-a27b-b7f99f61572b",
+"sec": [
+"Live"
+],
+"t": "Nothing Lasts Forever (the full 1993 Argentina broadcast)",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "90197bf3-179e-46c7-8dad-a0ababc27a43",
+"sec": [
+"Live"
+],
+"t": "Live in Tokyo ’88",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "ddaaba25-33b4-464d-9538-970043cc39ce",
+"sec": [
+"Live"
+],
+"t": "Deer Creek 1991 (live radio broadcast)",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "4efb4d08-415b-41cd-8f25-08812a65124f",
+"sec": [
+"Live"
+],
+"t": "Back in Pasadena",
+"tipo": "EP"
+},
+{
+"a": "2021",
+"rg": "b59f79a0-a86c-427d-9f22-dce54d43654f",
+"sec": [
+"Live"
+],
+"t": "Almost ’88 (New Year’s Eve Broadcast 1987)",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "d4d572ef-3dd8-4cb0-bee6-93ba2b522aec",
+"sec": [
+"Live"
+],
+"t": "FM Broadcasts",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "7916890b-6128-4832-8cb8-bbba031099ef",
+"sec": [
+"Live"
+],
+"t": "Anarchy in the UK",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "8a6bb310-728f-4b22-a1ca-f4f2a3fd94f0",
+"sec": [
+"Live"
+],
+"t": "Wild Horses",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "b647e58c-8b31-45d6-852b-ac931b3e41b3",
+"sec": [
+"Compilation"
+],
+"t": "The Ultra Rare Trax",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "f1a9979e-e976-468a-8065-edd624f90fe0",
+"sec": [
+"Live"
+],
+"t": "The Illusion Broadcast",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "0148ec46-c4ac-4fdf-b69b-31e92e1957c9",
+"sec": [
+"Compilation"
+],
+"t": "The Broadcast Collection 1988–1992",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "9b41b26a-62f6-4595-af7a-e544c85556a5",
+"sec": [
+"Live"
+],
+"t": "Sweet Child",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "5c52b1c9-01fd-4f9f-b76e-6befe7e75bb2",
+"sec": [
+"Live"
+],
+"t": "Rocket Queen",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "3b63ecfe-c67f-41f8-98e6-43b9e08b4b66",
+"sec": [
+"Live"
+],
+"t": "Right Next Door to Hell",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "c2f4736e-6391-4d66-9892-e515b93751d3",
+"sec": [
+"Live"
+],
+"t": "My Michelle",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "d4e38308-bb9e-4b58-bdad-aa53bc76c28e",
+"sec": [
+"Live"
+],
+"t": "Mr. Brownstone",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "bbd9749b-2fa9-479c-a6cf-fce57598422e",
+"sec": [
+"Live"
+],
+"t": "Live in New York: Live American Radio Sessions",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "58403beb-11a2-4934-9170-686e81fa69bb",
+"sec": [
+"Live"
+],
+"t": "Live in New York",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "28bb5478-cda3-436c-a97c-f3dccb237176",
+"sec": [
+"Live"
+],
+"t": "Live in Chicago",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "8eec006b-7c89-4d85-88c9-6a48da83dcef",
+"sec": [
+"Live"
+],
+"t": "Live in Chicago",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "5cb6187e-a1c8-4127-ac79-d1cdc3f125f8",
+"sec": [
+"Live"
+],
+"t": "Live Radio Broadcast",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "7ea85fdb-7105-4cc8-acc6-54400a5c9bd2",
+"sec": [
+"Live"
+],
+"t": "Live American Radio Broadcasts",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "4c59db87-95b8-4701-85f5-9733b20c21cd",
+"sec": [
+"Live"
+],
+"t": "Live American Radio Broadcast",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "b5d75de9-9b87-4863-838e-7b13c79ca48c",
+"sec": [
+"Live"
+],
+"t": "Free Fallin",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "3f340c6f-7859-43ce-b932-1d844de6246d",
+"sec": [
+"Live"
+],
+"t": "Double Talkin’ Jive",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "a86b163e-5430-4319-b68e-cf1ce4680b5b",
+"sec": [
+"Live"
+],
+"t": "Deer Creek 1991 / The Illusion Broadcast",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "51c05406-3f49-4ef0-a3c2-b370c3600f81",
+"sec": [
+"Live"
+],
+"t": "Bad Obsession",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "06fc1fbf-4c93-49dd-a5ca-45ee871a449b",
+"sec": [
+"Live"
+],
+"t": "Unplugged!",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "989c1e9c-6709-4678-97d7-e255b2f0b454",
+"sec": [
+"Compilation"
+],
+"t": "Under the Covers (The Songs They Didn’t Write)",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "b8935c8c-c1d2-4826-8de9-5b3fe272bd66",
+"sec": [
+"Live"
+],
+"t": "Sin City Illusion II: 2016-04-09 Las Vegas, NV",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "d6d99ae1-c766-41ea-a86e-cbe120c6cbf0",
+"sec": [
+"Compilation"
+],
+"t": "Essentials",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "da8edf3b-378b-4b10-8955-7fc834eae80d",
+"sec": [
+"Compilation"
+],
+"t": "Appetite for Destruction | 1986 Sound City Session",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "2947eb24-23b1-4926-84b2-fd58deb19cf6",
+"sec": [
+"Live"
+],
+"t": "Acoustic Session in NY (FM Broadcast 1987)",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "9f7d0f6f-a087-43b4-9311-7a8f6ec75d26",
+"sec": [
+"Live"
+],
+"t": "Welcome to Paradise City",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "8001c2c4-0ae9-488e-91a9-394ff87b10b8",
+"sec": [
+"Compilation",
+"Live"
+],
+"t": "Not in Miami’s Lifetime",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "37053219-35cc-465f-a29c-4670c488d2f9",
+"sec": [
+"Live"
+],
+"t": "Not In This Lifetime...Tokyo #2",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "375a4ef7-9636-4b7e-a778-19cd60c1565c",
+"sec": [
+"Compilation",
+"Live"
+],
+"t": "Live on Air (Legendary radio Broadcasts 1991 & 1992)",
+"tipo": "EP"
+},
+{
+"a": "2017",
+"rg": "8eb4e658-9df0-4947-aecb-724da99b7985",
+"sec": [
+"Live"
+],
+"t": "Live at the Ritz 1987",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "680d40b2-4036-4397-bd5e-464b3eb34390",
+"sec": [
+"Compilation",
+"Live"
+],
+"t": "Civil Wars (The Legendary Broadcasts)",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "64d97cad-dbb1-4732-b0ee-5d94f56d4ebe",
+"sec": [
+"Live"
+],
+"t": "2017-02-11: ANZ Stadium, Sydney, Australia",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "7303140f-b337-4829-994b-bfa7162aa6bc",
+"sec": [
+"Live"
+],
+"t": "2017-02-10: ANZ Stadium, Sydney, Australia",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "03a79491-b404-46cf-b007-4ee9d6d30f87",
+"sec": [
+"Compilation",
+"Live"
+],
+"t": "Transmissions: Rare Radio & TV Broadcasts",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "25f262b7-231a-4166-97fa-09ca4d61bbb1",
+"sec": [
+"Live"
+],
+"t": "Live: Maracana Stadium, Rio de Janeiro, Brazil. 23rd Jan ’91",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "f812aa5f-0659-408b-9cbc-392624c6a336",
+"sec": [
+"Live"
+],
+"t": "Live – Estadio Nacional, Santiago, Chile. December 2nd 1992",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "fd893c26-9cc4-4448-968a-a254c258e637",
+"sec": [
+"Live"
+],
+"t": "Live in South America ’91 – ’93",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "8e9d4943-1d68-4211-b8e8-3adc0c4db0f1",
+"sec": [
+"Live"
+],
+"t": "Greatest Hits Live On Air 1989–’91",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "97c4d8c4-841a-4020-81e6-fe1bf5b2eecc",
+"sec": [
+"Live"
+],
+"t": "American Tour (Use Your Illusion)",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "e8def76a-b6b7-4b9f-9b9e-28d99a0aff73",
+"sec": [
+"Live"
+],
+"t": "2016 Las Vegas: Double Shot",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "7f0e48a7-3a3e-335a-aaaf-675a3dd13c6e",
+"sec": [
+"Live"
+],
+"t": "1989-10-19: Stoned in L.A.: L.A. Memorial Coliseum, Los Angeles, CA, USA",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "b60946e2-0b7a-4553-85fb-bbc03bd606a4",
+"sec": [
+"Live"
+],
+"t": "1988-12-07: Nakano Sunplaza, Tokyo, Japan",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "c4657329-90a3-47ef-b9e3-8d65ffe9e266",
+"sec": [
+"Live"
+],
+"t": "1987-12-30:Perkins Palace, Pasadena, Ca.",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "bc8aa619-4a8f-4db8-8ec8-21d6cc57b754",
+"sec": [
+"Live"
+],
+"t": "In the Empire of the Sun",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "ab16907c-008b-3bac-af7f-ae54d80432dd",
+"sec": [
+"Live"
+],
+"t": "1988-02-02: The Ritz, New York City, NY, USA",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "c6728f16-fd2a-4fbb-9d94-4be4858aee16",
+"sec": [
+"Live"
+],
+"t": "1988-01-05: Santa Monica Civic Auditorium, Santa Monica, Ca",
+"tipo": "EP"
+},
+{
+"a": "2014",
+"rg": "986954d6-f4ba-483f-bed9-b231445e097f",
+"sec": [
+"Live"
+],
+"t": "Guns N’ Roses on the Radio",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "74f604b1-eef3-4b14-a69a-528f69d449cf",
+"sec": [
+"Live"
+],
+"t": "Appetite for Democracy: Live at the Hard Rock Casino – Las Vegas",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "6d8f68e8-84fb-4308-9b5a-16dc5db48acf",
+"sec": [
+"Compilation"
+],
+"t": "Roses N’ Guns",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "63d75f41-6268-4d5c-9878-58f7ee7269e3",
+"sec": [
+"Live"
+],
+"t": "Conseco Fieldhouse, Indianapolis, December 8th, 2011",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "22745f5f-7587-4d94-a36d-610028e32c96",
+"sec": [
+"Compilation"
+],
+"t": "Family Tree",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "76311d97-3431-4194-9ec7-001b7e5fc904",
+"sec": [
+"Compilation"
+],
+"t": "Appetite for Outtakes",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "5b3984a9-4f71-4d9e-b678-c2f418449cc6",
+"sec": [
+"Compilation"
+],
+"t": "The Very Best of Guns N’ Roses",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "d62e4e4f-f2bb-4c5e-b0c5-a08f70687b45",
+"sec": [
+"Live"
+],
+"t": "Rock in Rio 2006",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "bb90942d-d8b0-454d-aa9b-744735902017",
+"sec": [
+"Compilation"
+],
+"t": "Appetite for Destruction / G N’R Lies",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "a7ff5691-02fa-42d7-8c88-2856317be956",
+"sec": [
+"Compilation"
+],
+"t": "The Complete 2008 Chinese Democracy Demos",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "cdfb0664-26b5-3475-88f5-dd6ccd4d74ce",
+"t": "Chinese Democracy",
+"tipo": "Album"
+},
+{
+"a": "2007",
+"rg": "cf2258f1-0163-4ff9-9365-78baf7343120",
+"sec": [
+"Compilation"
+],
+"t": "Self Destruction Blues: The Appetite for Destruction & Lies Studio Sessions",
+"tipo": "Album"
+},
+{
+"a": "2006",
+"rg": "25cd9aed-6bee-4537-b27d-acadad186c59",
+"sec": [
+"Compilation"
+],
+"t": "Use Your Illusion Outtakes: 2nd Edition Plus",
+"tipo": "Album"
+},
+{
+"a": "2006",
+"rg": "6beed196-f33e-43a4-8301-12bb9f9066ea",
+"sec": [
+"Live"
+],
+"t": "Rock am Ring 2006",
+"tipo": "Album"
+},
+{
+"a": "2006",
+"rg": "2ce9f3fc-1176-4132-9bce-651e6d0e062b",
+"sec": [
+"Live"
+],
+"t": "Live Rarities",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "bfd9a64f-9203-302f-94c6-ba34d7aedfd5",
+"sec": [
+"Live"
+],
+"t": "1992-12-05: Night of the Livid Red Head: Estadio River Plate, Buenos Aires, Argentina",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "ae2720e9-8b20-343a-80f8-4f0c5249754c",
+"sec": [
+"Live"
+],
+"t": "Use Your Illusion II: World Tour – 1992 in Tokyo",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "7bfad6e0-ccdb-3bfa-b882-f7adfde0b950",
+"sec": [
+"Compilation"
+],
+"t": "Greatest Hits",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "2f3ffbe2-ffcc-3ac3-9a59-a8a82ff639d5",
+"sec": [
+"Live"
+],
+"t": "Use Your Illusion I: World Tour – 1992 in Tokyo",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "a7619fb8-5b4c-3f73-96ae-49f175ff309c",
+"sec": [
+"Compilation"
+],
+"t": "The Story, Vol. I: From Beginning to the Years of Destruction",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "759d58d7-9d38-4f8f-9e46-bdef6c0485dc",
+"sec": [
+"Live"
+],
+"t": "Primeiramente De Rio",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "156319d4-b488-402b-b14c-c791b5af89ef",
+"sec": [
+"Compilation"
+],
+"t": "Hairspray Heroes",
+"tipo": "Album"
+},
+{
+"a": "2002",
+"rg": "38bca499-b719-42e6-b3c1-5b12a639cd1a",
+"sec": [
+"Compilation",
+"Live"
+],
+"t": "Stoned Performance on Stage ’91–’92",
+"tipo": "Album"
+},
+{
+"a": "2002",
+"rg": "2ee4701c-7e65-4ebe-978a-03bf739e3ada",
+"sec": [
+"Live"
+],
+"t": "Live In Japan 1988",
+"tipo": "Album"
+},
+{
+"a": "2001",
+"rg": "ff8a865f-ab41-3539-8def-8f59deef12f5",
+"sec": [
+"Live"
+],
+"t": "Live at Rock in Rio",
+"tipo": "Album"
+},
+{
+"a": "2001",
+"rg": "62208117-7333-3aa6-995d-6a3246153fef",
+"sec": [
+"Compilation"
+],
+"t": "Destruction, Suicide, Lies and Other Incidents",
+"tipo": "Album"
+},
+{
+"a": "2001",
+"rg": "18f71d20-2a7f-4a95-9e5b-5a6187e872be",
+"sec": [
+"Compilation"
+],
+"t": "Best Of Guns N' Roses (Limited Edition)",
+"tipo": "Album"
+},
+{
+"a": "2001",
+"rg": "0c5934af-0998-498b-909e-105d27bb5f68",
+"sec": [
+"Compilation"
+],
+"t": "3 Original CDs",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "352ad10b-8610-47c5-b9e1-8163071e6463",
+"sec": [
+"Live"
+],
+"t": "Self Destruction Era",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "be1d897b-e2d7-386f-b8e0-7c4491f71aaf",
+"sec": [
+"Compilation"
+],
+"t": "Platinum Collection 2000",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "0362f2f9-e4f6-4168-9285-107748cd4fa8",
+"sec": [
+"Compilation"
+],
+"t": "New Best Ballads",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "1cb9ac73-5b0d-3531-99b7-9469532433b9",
+"sec": [
+"Compilation"
+],
+"t": "Hit Collection 2000",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "7d50bff9-b6ed-4b27-af7c-79fc0e3e05f9",
+"sec": [
+"Compilation"
+],
+"t": "The Very Best Ballads",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "c35b6b46-0f92-38e4-90a3-dc75c27c0adc",
+"sec": [
+"Compilation"
+],
+"t": "No Refrain",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "3bea51d8-2dae-385e-ab0c-08824e62a885",
+"sec": [
+"Live"
+],
+"t": "Live Era ’87–’93",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "55e3438b-00c1-418a-ae0f-90d272a44b09",
+"sec": [
+"Compilation"
+],
+"t": "Yesteryears",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "966308ea-5928-4a92-ad45-a8a960d40d70",
+"sec": [
+"Compilation"
+],
+"t": "Welcome to the Videos",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "4aee018b-f04f-42b8-91ba-34a84cae02cc",
+"sec": [
+"Compilation"
+],
+"t": "Use Your Illusion",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "12498830-d983-3cc6-a685-7b29b79c7757",
+"sec": [
+"Compilation"
+],
+"t": "Platinum",
+"tipo": "Album"
+},
+{
+"a": "1997",
+"rg": "241e377a-fc5e-44ac-96ee-a367e0a95bef",
+"sec": [
+"Compilation"
+],
+"t": "Best Ballads",
+"tipo": "Album"
+},
+{
+"a": "1996",
+"rg": "081ceeca-f401-3e23-8461-9d9a3ae02862",
+"sec": [
+"Compilation"
+],
+"t": "Best Ballads",
+"tipo": "Album"
+},
+{
+"a": "1995",
+"rg": "5f820af6-d0e6-47bf-8e58-13e903976934",
+"sec": [
+"Compilation"
+],
+"t": "Don’t Cry Civil War: Live U.S.A. Europe 1991~1993",
+"tipo": "Album"
+},
+{
+"a": "1994",
+"rg": "d5e7d8aa-a992-4bdf-b438-bcea1abaef62",
+"sec": [
+"Live"
+],
+"t": "Live & Alive ’93",
+"tipo": "Album"
+},
+{
+"a": "1994",
+"rg": "92635867-dbee-4f99-8e8c-cdc549293e69",
+"sec": [
+"Compilation",
+"Live"
+],
+"t": "From Rock ’n’ Roll to Heavy Metal",
+"tipo": "Album"
+},
+{
+"a": "1994",
+"rg": "e3b7f42b-0b90-3f70-a3e5-440e28f68707",
+"sec": [
+"Live"
+],
+"t": "Covering Them",
+"tipo": "Album"
+},
+{
+"a": "1994",
+"rg": "bd3c5cc9-5215-3266-9a7e-027676c77d69",
+"sec": [
+"Live"
+],
+"t": "1993-07-16: Live in Argentina: Estadio River Plate, Buenos Aires, Argentina",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "7ef05688-558a-36a6-97a8-ff4e6174aae6",
+"t": "“The Spaghetti Incident?”",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "02a14fca-a41a-458e-8c6f-a4fa32cdf810",
+"sec": [
+"Live"
+],
+"t": "Wake Up... Time to Die",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "e28303fe-6439-4369-9ddd-c08d6bb18afc",
+"sec": [
+"Compilation"
+],
+"t": "Vol.2+3",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "5f557896-6e6f-3169-8385-32838531da21",
+"sec": [
+"Live"
+],
+"t": "Unplugged!",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "9644de09-bd22-43e2-bc5b-def20952922c",
+"sec": [
+"Compilation"
+],
+"t": "The “Civil War” EP",
+"tipo": "EP"
+},
+{
+"a": "1993",
+"rg": "47232308-fde8-4c51-9e33-673da1cd8c79",
+"sec": [
+"Live"
+],
+"t": "Sweet Baby Rose",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "1a2ac121-5610-37c2-8c50-5d8f31110754",
+"sec": [
+"Live"
+],
+"t": "Rockin’ in Chile",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "60b7fc02-b275-4b57-b172-ca78804e231b",
+"sec": [
+"Live"
+],
+"t": "Paradiso - Amsterdam - Oct. 2 '87",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "f6f652d6-a54f-4f2e-a313-bb615bf1cf9b",
+"t": "Paradise City",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "011b2735-c50c-315e-8695-ee2a32894561",
+"sec": [
+"Live"
+],
+"t": "November Rain Live",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "edbbc357-1789-42dd-be0f-a51a2ea2587d",
+"sec": [
+"Live"
+],
+"t": "Meet Me in My Tomb",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "eacf757e-410f-4b8b-9ddf-63f0b323e750",
+"sec": [
+"Compilation"
+],
+"t": "Makin’ F@*!ing Boxes",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "6ee8947b-666c-49bb-b851-0c002d47bfff",
+"sec": [
+"Live"
+],
+"t": "Live USA 87-91 (part 3)",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "6833c28d-1fcd-4c83-a094-11b58a5906e3",
+"sec": [
+"Live"
+],
+"t": "Hit Me With Your Rhythm Stick II",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "dd1bff18-c039-43d7-aa53-4ad63d809b7d",
+"sec": [
+"Live"
+],
+"t": "Hit Me With Your Rhythm Stick I",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "6e47d776-72d6-4d45-80aa-fc3bbc7df869",
+"sec": [
+"Live"
+],
+"t": "Guns N’ Roses, Vol. 1",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "9e8f6382-b560-4992-809a-f628138a5ad4",
+"sec": [
+"Live"
+],
+"t": "Get in the Ring Mother F**ker",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "f7c31f6d-e8ef-49f0-af81-6566ec226022",
+"sec": [
+"Compilation"
+],
+"t": "Covering ’Em",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "3bbb7ed8-3bda-47c3-b8c5-71f21094b86b",
+"sec": [
+"Compilation"
+],
+"t": "Cover Of Love",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "5cfd5cd3-1f91-3d4e-84eb-ccfe94249f69",
+"sec": [
+"Live"
+],
+"t": "Booze",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "b42bed39-43e2-34b2-aa28-ab309fa1f598",
+"sec": [
+"Live"
+],
+"t": "Acoustic Jam",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "e1347bcd-73ae-3fd3-9046-169a773f87f9",
+"sec": [
+"Live"
+],
+"t": "1992-02-22: Banzai: Tokyo Dome, Tokyo, Japan",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "1d0ee908-80e3-40c5-bfc5-d35d4366dbab",
+"sec": [
+"Compilation",
+"Live"
+],
+"t": "“Silver Bullet” Live N’ Demo",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "e66510d5-7c80-45a9-a947-97c1fb4116f6",
+"sec": [
+"Live"
+],
+"t": "World Tour 1992",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "6650cef3-1cfe-4efd-b557-dfef0157d8fb",
+"sec": [
+"Compilation"
+],
+"t": "Winchester",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "7c4867c4-cd72-4284-bdd0-de7b1c016844",
+"sec": [
+"Live"
+],
+"t": "Welcome to the Rumour Jungle",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "32e70271-8d30-4301-893b-8a4bfbce6282",
+"sec": [
+"Live"
+],
+"t": "Use Your Illusion I & II World Tour – 1992 in Tokyo",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "675d9998-5fd5-3678-b908-dc1da9a512e4",
+"sec": [
+"Live"
+],
+"t": "Thompson 1880",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "6f225ad3-865b-4562-ad0e-54aabd09cf49",
+"sec": [
+"Live"
+],
+"t": "The Rope and the Colt",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "0a13681f-dfde-41ca-9fa6-78d7c511748a",
+"sec": [
+"Live"
+],
+"t": "The Best Is Yet to Come",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "40149858-cd14-47f0-b832-4b253e1a6a27",
+"sec": [
+"Compilation"
+],
+"t": "The Ballads",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "02734a90-76ab-4207-9a64-4717f654bf55",
+"sec": [
+"Live"
+],
+"t": "The Ballad Album",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "41e80360-071e-40c2-b3ed-94cd0b270fa0",
+"sec": [
+"Live"
+],
+"t": "Slash, Give Me A Intro!",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "e4371b00-f01e-436e-aa82-e37288ce34df",
+"sec": [
+"Live"
+],
+"t": "Say Your Prayers",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "1f8fc765-a49c-492e-a3ac-e5b63513dcbe",
+"sec": [
+"Compilation"
+],
+"t": "Ride the Wild Horses",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "5c03920d-befc-3c84-8438-bee9b2da5961",
+"sec": [
+"Live"
+],
+"t": "Revolution Calling",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "8115056f-2200-3897-b83b-7f921f1a0991",
+"sec": [
+"Live"
+],
+"t": "Reflexion (Live at the Ritz N.Y.C. 1988)",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "cbc2e90b-1316-4318-8d58-48c7eae9b616",
+"sec": [
+"Live"
+],
+"t": "Paris",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "5a2b7969-776a-4d84-99d6-0ebdd7e988be",
+"sec": [
+"Compilation"
+],
+"t": "Outta the Vaults.",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "80b30b5e-8b35-45bd-a782-249c74f6fa95",
+"sec": [
+"Live"
+],
+"t": "Live… and Let Die",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "abc92419-dac8-4f0e-91e5-73b518c02444",
+"sec": [
+"Live"
+],
+"t": "Live in Stuttgart ’92",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "88557ac7-c42b-4dd5-bb02-6aa7219454a3",
+"sec": [
+"Live"
+],
+"t": "Live in Chicago",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "5accba28-7644-4f4d-b0cc-6146ba4821be",
+"sec": [
+"Live"
+],
+"t": "Live USA 87-91 (part 1)",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "b4fbb442-d8ab-40a0-b0ec-18eb92de6e8d",
+"sec": [
+"Compilation",
+"Live"
+],
+"t": "Live USA",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "e6bc85c2-e3a0-4287-b1aa-14b8eb030feb",
+"t": "Le Beau Geste",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "437cb43d-9c7e-3448-b805-134616b1dbe8",
+"sec": [
+"Live"
+],
+"t": "La vie en rose",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "e917cb90-263a-3fa4-a502-a4c3c886323a",
+"sec": [
+"Live"
+],
+"t": "Jack Daniel’s Tour 1988",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "42771344-c9cc-4b41-9b17-d3e9892d965a",
+"sec": [
+"Live"
+],
+"t": "Happy New Year",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "680e904f-67ee-47fb-9d33-df8bb5d592ba",
+"sec": [
+"Live"
+],
+"t": "Goodfellows",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "5bc75318-5928-4ad0-8be0-83a89d13fed2",
+"sec": [
+"Compilation"
+],
+"t": "Destruction, Lies: The Road to Illusion",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "db721f09-d385-4143-b973-1a511b1fd75c",
+"sec": [
+"Live"
+],
+"t": "California X-Mas",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "d5a183d0-bf68-35bf-9ca6-f6cff44ff966",
+"sec": [
+"Live"
+],
+"t": "Best of Live in Concert 91/92",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "58e32dd2-c17e-417b-a542-494f241d2def",
+"sec": [
+"Live"
+],
+"t": "1992-07-17: God Bless America: RFK Stadium, Washington, DC, USA",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "f2a14c19-e68c-31a0-871e-512878f89238",
+"sec": [
+"Live"
+],
+"t": "1992-02-19 to 1992-02-22: Tokyo Dome, Tokyo, Japan",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "7534c413-f2a2-443a-8e2c-75f6d6883198",
+"sec": [
+"Live"
+],
+"t": "Welcome to Destruction",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "617c9f00-9488-3a70-a994-9de312541617",
+"t": "Use Your Illusion II",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "d09f33b2-c505-4da6-8afe-a174dede754b",
+"sec": [
+"Compilation"
+],
+"t": "Use Your Illusion I & II",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "642b183a-3e59-3cb9-9187-aeeefa0d8818",
+"t": "Use Your Illusion I",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "dfb58568-3480-494e-a58c-8395a61d189f",
+"sec": [
+"Live"
+],
+"t": "Shattered Illusion",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "a85efc2c-ee87-480c-803b-d788ffb49e6d",
+"sec": [
+"Live"
+],
+"t": "Rock Wembley",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "4464c1a1-8dac-46a5-abfe-ca57c32c21e8",
+"sec": [
+"Live"
+],
+"t": "Rock In Rio",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "63e464b6-ff38-3612-a6e2-95c7ba011301",
+"sec": [
+"Live"
+],
+"t": "One in a Million",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "4b6e4a39-bed4-41b8-bd2c-d64bdef55df4",
+"sec": [
+"Compilation"
+],
+"t": "On Tour Now!",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "5de620f0-02e4-42ea-a965-97ac05156b0a",
+"sec": [
+"Live"
+],
+"t": "New York, New York",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "fedff1ea-0bed-3924-8100-1f735735448a",
+"sec": [
+"Compilation"
+],
+"t": "Make My Day!",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "cf7e5281-b382-4beb-b5a4-a7846348585d",
+"sec": [
+"Live"
+],
+"t": "Live in Rio & Indianapolis 1991",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "c7ba7343-e013-32c1-b71d-b48f2a216f81",
+"sec": [
+"Live"
+],
+"t": "Live at the Tacoma Dome",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "214e9e2c-28e3-4535-a2d1-f648ca9e126a",
+"sec": [
+"Live"
+],
+"t": "Live USA",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "94db5d25-b77a-42fa-8eb4-ce09ea3b63fb",
+"sec": [
+"Compilation",
+"Live"
+],
+"t": "Live USA",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "ac8fe86f-2970-3d08-883b-0b8585e66abf",
+"sec": [
+"Live"
+],
+"t": "Live USA",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "f90e4bc8-3f11-4863-ac6f-3a3547c4c70f",
+"sec": [
+"Live"
+],
+"t": "Live USA",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "4ad8cfa9-8179-4ec7-8bff-f7890d9bc940",
+"sec": [
+"Live"
+],
+"t": "Knockin' On Rockers Door",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "2e4f20ec-fd98-49ec-9c51-d80c22d1d56b",
+"sec": [
+"Live"
+],
+"t": "Jungle Of Roses (The Acousitc Concert & More)",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "dcd32a89-68ea-4d85-846a-3be1fac8c3ee",
+"sec": [
+"Live"
+],
+"t": "For Motherfuckers Only",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "6a1cb70d-27a2-363e-9de8-4c1cc083333e",
+"sec": [
+"Live"
+],
+"t": "Dramas & Traumas",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "d6214989-18aa-457c-84ab-15a5264c4e58",
+"sec": [
+"Compilation"
+],
+"t": "Dirty Streets",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "234ed1c8-44df-4c32-92aa-1c41bee7ce0e",
+"sec": [
+"Live"
+],
+"t": "Delusions & Illusions",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "838f0972-eb06-374f-a330-54d470804b69",
+"sec": [
+"Live"
+],
+"t": "Brazil",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "b158bcab-c861-3368-8787-4a6bc48d4838",
+"sec": [
+"Live"
+],
+"t": "Bad Obsession",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "959b30af-e772-48f1-91e4-31c413ad4a33",
+"sec": [
+"Live"
+],
+"t": "3rd Gig",
+"tipo": "Album"
+},
+{
+"a": "1990",
+"rg": "4008be35-2f41-3674-a917-75bbc5c23a9c",
+"sec": [
+"Compilation"
+],
+"t": "Sessions",
+"tipo": "Album"
+},
+{
+"a": "1990",
+"rg": "9a6a717b-5d57-48c1-8b57-54d2cfaf1d73",
+"sec": [
+"Compilation"
+],
+"t": "Rumbo Tapes",
+"tipo": "Album"
+},
+{
+"a": "1990",
+"rg": "7c9e9ceb-d5e1-380b-8def-a8438edf4289",
+"sec": [
+"Live"
+],
+"t": "1988-2-2: New York ’89: The Ritz, New York, NY, USA",
+"tipo": "Album"
+},
+{
+"a": "1988",
+"rg": "f55b8eba-e179-46fb-870f-f617bd59ceca",
+"sec": [
+"Live"
+],
+"t": "The Japanese Incident: Nakano '88",
+"tipo": "Album"
+},
+{
+"a": "1988",
+"rg": "2d5ccccb-2dc0-421d-a4d5-ec0fb679ba78",
+"sec": [
+"Live"
+],
+"t": "Live from the Jungle",
+"tipo": "EP"
+},
+{
+"a": "1988",
+"rg": "b1b42d92-bbd0-349d-b2f8-ee4e6ef1bd9c",
+"t": "G N’ R Lies",
+"tipo": "Album"
+},
+{
+"a": "1988",
+"rg": "ff3d98d5-97b7-368c-87ac-4d7381eceffd",
+"sec": [
+"Compilation"
+],
+"t": "Aerosmith / Guns N’ Roses",
+"tipo": "EP"
+},
+{
+"a": "1988",
+"rg": "b7ceaf15-94ec-36f5-8fd5-63cdd939d5c3",
+"sec": [
+"Live"
+],
+"t": ".44 Caliber Horticulture, Volume 2",
+"tipo": "Album"
+},
+{
+"a": "1988",
+"rg": "fb9eae50-75ef-4f5a-9cb5-dd2fe57e22d7",
+"sec": [
+"Compilation"
+],
+"t": ".44 Caliber Horticulture Vol. 1",
+"tipo": "Album"
+},
+{
+"a": "1987",
+"rg": "aebcd337-c35c-4274-bdda-322fca4f2a9f",
+"sec": [
+"Compilation"
+],
+"t": "Welcome To The Sessions",
+"tipo": "Album"
+},
+{
+"a": "1987",
+"rg": "11fe7ae2-604f-3498-8ab7-ad2b6a7373c3",
+"sec": [
+"Live"
+],
+"t": "EP",
+"tipo": "EP"
+},
+{
+"a": "1987",
+"rg": "f2552689-e0cb-39c6-b3a7-f52ea1fe8f3e",
+"t": "Baked on Mess",
+"tipo": "EP"
+},
+{
+"a": "1987",
+"rg": "a0b94d0a-210b-4b15-bd1d-93be2196c14a",
+"t": "Appetite for Destruction",
+"tipo": "Album"
+},
+{
+"a": "1986",
+"rg": "c45d44dd-2d87-44b8-bed3-cc431cb500f3",
+"sec": [
+"Demo"
+],
+"t": "Studio Demos",
+"tipo": "Album"
+},
+{
+"a": "1986",
+"rg": "e66fe629-117e-3204-a71b-159894518d97",
+"sec": [
+"Live"
+],
+"t": "Live ?!★꩜ Like a Suicide",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-13",
+"nombre": "Guns N’ Roses",
+"origen": {
+"ciudad": "Los Angeles",
+"genero": [
+"classic-hard-rock",
+"glam-sleaze",
+"heavy-metal"
+],
+"inicio": "1985",
+"miembros": [
+{
+"d": "1985",
+"m": "db4da9ba-c52b-4df9-876f-7c6db3582256",
+"n": "Axl Rose"
+},
+{
+"d": "1985",
+"m": "f2da4752-8db0-4e54-8f30-680acaa8e1cf",
+"n": "Duff McKagan"
+},
+{
+"d": "1985",
+"m": "5e7a7026-dfc5-4aba-8496-95140716f3db",
+"n": "Slash"
+},
+{
+"d": "1990",
+"m": "e2168294-0c79-4c3d-8823-d0faab5572e4",
+"n": "Dizzy Reed"
+},
+{
+"d": "2002",
+"m": "8e58b11e-4b9e-4586-8100-29358bfc3685",
+"n": "Richard Fortus"
+},
+{
+"d": "2016",
+"m": "8c8a0eca-0a1b-4dce-b847-36c36eae03d3",
+"n": "Melissa Reese"
+},
+{
+"d": "2025",
+"m": "e8ce07b8-fa8f-4ca8-a30e-d1ce4b3c03ea",
+"n": "Isaac Carpenter"
+},
+{
+"d": "1985",
+"h": "1991",
+"m": "d8433dee-d1a8-4b40-b27c-40bc53481167",
+"n": "Izzy Stradlin"
+},
+{
+"d": "1985",
+"h": "1985",
+"m": "02a1df23-ef1b-4891-b4ee-81d2b85024aa",
+"n": "Ole Beich"
+},
+{
+"d": "1985",
+"h": "1985",
+"m": "aeb8de53-c8a8-4bd3-ad9c-5c54d3b99e8e",
+"n": "Rob Gardner"
+},
+{
+"d": "1985",
+"h": "1990",
+"m": "dbf295d7-8e29-44db-b2f7-6eb1e40e4c8e",
+"n": "Steven Adler"
+},
+{
+"d": "1985",
+"h": "1985",
+"m": "57727779-9d33-40f8-afe5-74e955e845a5",
+"n": "Tracii Guns"
+},
+{
+"d": "1990",
+"h": "1997",
+"m": "21176a1c-bdbf-43d0-aaae-5f2df97b09bd",
+"n": "Matt Sorum"
+},
+{
+"d": "1991",
+"h": "1993",
+"m": "d3f83561-cab4-4930-a5b1-18145c34ccff",
+"n": "Gilby Clarke"
+},
+{
+"d": "1994",
+"h": "2002",
+"m": "f7f2213c-9da4-4e1b-9440-17258e07892f",
+"n": "Paul Huge"
+},
+{
+"d": "1997",
+"h": "2000",
+"m": "1ba97964-8d70-4b33-a361-d1a4ed222672",
+"n": "Josh Freese"
+},
+{
+"d": "1997",
+"h": "2007",
+"m": "30343313-1e24-4758-950f-4a96309d7893",
+"n": "Robin Finck"
+},
+{
+"d": "1998",
+"h": "2016",
+"m": "f021afc3-43ef-49f8-aa73-bf62d6d4f382",
+"n": "Chris Pitman"
+},
+{
+"d": "1998",
+"h": "2014",
+"m": "3182bda5-2f4a-49e4-9fa3-cf7e5ebbff24",
+"n": "Tommy Stinson"
+},
+{
+"d": "2000",
+"h": "2004",
+"m": "b5179744-f217-4455-9d8b-17b8d4fdeb93",
+"n": "Buckethead"
+},
+{
+"d": "2001",
+"h": "2006",
+"m": "ab3a2a1f-640a-4fa8-8544-fbbd5b25ed7e",
+"n": "Bryan “Brain” Mantia"
+},
+{
+"d": "2006",
+"h": "2025",
+"m": "640f3df0-e8d4-42a4-b354-50fc189906a9",
+"n": "Frank Ferrer"
+},
+{
+"d": "2006",
+"h": "2014",
+"m": "cf6fd745-1035-4bad-b0ef-33ed822b00b7",
+"n": "Ron “Bumblefoot” Thal"
+},
+{
+"d": "2009",
+"h": "2015",
+"m": "6c66d5f7-9f14-4390-b574-333a1ca886f6",
+"n": "DJ Ashba"
+}
+],
+"pais": "US",
+"tipo": "Group",
+"wikidata": "Q11895"
+},
+"wd_visto": 2
 },
 "eeba16fb-beaa-4eef-a039-b54b7c7f9c92": {
 "discografia": [
@@ -695463,10 +700144,22 @@
 "nombre": "James Kennedy and The Underdogs",
 "origen": {
 "ciudad": "Newport",
+"genero": [
+"alternative-rock",
+"classic-hard-rock",
+"punk"
+],
 "inicio": "2023",
+"miembros": [
+{
+"m": "350af031-53f9-42ae-88c2-20fadb930016",
+"n": "James Kennedy"
+}
+],
 "pais": "GB",
 "tipo": "Group"
-}
+},
+"wd_visto": 2
 },
 "f0dc3df7-2eae-43f9-8da7-f3c8d157e4f8": {
 "discografia": [
@@ -711049,10 +715742,55 @@
 "nombre": "King Gizzard & the Lizard Wizard",
 "origen": {
 "ciudad": "Melbourne",
+"genero": [
+"psychedelic-rock",
+"garage-rock",
+"prog-rock"
+],
 "inicio": "2010",
-"pais": "AU",
-"tipo": "Group"
+"miembros": [
+{
+"d": "2010",
+"m": "d94562f2-bc73-49b3-951c-ef812ec7e41d",
+"n": "Cook Craig"
+},
+{
+"d": "2010",
+"m": "59a981f0-ea58-4eb3-b8f1-baa14f8005b6",
+"n": "Joey Walker"
+},
+{
+"d": "2010",
+"m": "a0119c69-7f1e-47b6-b0c2-b817a58807ec",
+"n": "Lucas Harwood"
+},
+{
+"d": "2010",
+"m": "6b2bf5df-f9e4-4abd-b109-bb8658d556d2",
+"n": "Michael Cavanagh"
+},
+{
+"d": "2010",
+"m": "af32d90c-346a-4778-9595-a9f8bc24e199",
+"n": "Stu Mackenzie"
+},
+{
+"d": "2012",
+"m": "70a5cc3c-16ff-4d23-bbcb-82abdade234c",
+"n": "Ambrose Kenny‐Smith"
+},
+{
+"d": "2010",
+"h": "2020",
+"m": "f595e12d-f882-4558-90b0-0609815e72d7",
+"n": "Eric Moore"
 }
+],
+"pais": "AU",
+"tipo": "Group",
+"wikidata": "Q19366461"
+},
+"wd_visto": 2
 },
 "f58495b9-2ac3-4e73-b5f8-50b2872d2d86": {
 "discografia": [
@@ -711211,10 +715949,17 @@
 "nombre": "Keaton Henson",
 "origen": {
 "ciudad": "London",
+"genero": [
+"folk-rock",
+"contemporary-folk",
+"indie-folk"
+],
 "inicio": "1988",
 "pais": "GB",
-"tipo": "Person"
-}
+"tipo": "Person",
+"wikidata": "Q13712277"
+},
+"wd_visto": 2
 },
 "f597865b-fa7f-4e7d-a168-4538b5767265": {
 "discografia": [
@@ -732030,9 +736775,21 @@
 "origen": {
 "ciudad": "Charlottesville",
 "inicio": "1978",
-"pais": "US",
-"tipo": "Person"
+"miembro_de": [
+{
+"m": "0c751690-c784-4a4f-b1e4-c1de27d47581",
+"n": "Animal Collective"
+},
+{
+"m": "c17f2e1d-43ff-4b3c-bb8b-12aaa2e7a80a",
+"n": "Jane"
 }
+],
+"pais": "US",
+"tipo": "Person",
+"wikidata": "Q2096837"
+},
+"wd_visto": 2
 },
 "fd4ac170-fed8-45c6-8acc-4238e7fdcbe9": {
 "discografia": [

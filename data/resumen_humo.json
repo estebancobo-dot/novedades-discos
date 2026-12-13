@@ -1,0 +1,241 @@
+{
+ "modo": "humo",
+ "inicio": "2026-12-13T14:13:26+00:00",
+ "ok": true,
+ "max_minutos": 25,
+ "fases": [
+  {
+   "fase": "recoger",
+   "estado": "ok",
+   "codigo": 0,
+   "segundos": 347.8,
+   "peticiones": 290,
+   "red": 217,
+   "cache": 73,
+   "errores": 0,
+   "pct_cache": 25.2,
+   "red_por_web": {
+    "analuacaiano.bandcamp.com": 1,
+    "api.deezer.com": 4,
+    "api.listenbrainz.org": 7,
+    "dirtythree.bandcamp.com": 1,
+    "frostchildren.bandcamp.com": 1,
+    "klofmag.com": 2,
+    "musicbrainz.org": 198,
+    "newwestrecords.bandcamp.com": 1,
+    "shesgreen.bandcamp.com": 2
+   }
+  },
+  {
+   "fase": "enriquecer",
+   "estado": "ok",
+   "codigo": 0,
+   "segundos": 197.3,
+   "peticiones": 323,
+   "red": 310,
+   "cache": 13,
+   "errores": 0,
+   "pct_cache": 4.0,
+   "red_por_web": {
+    "api.deezer.com": 158,
+    "api.discogs.com": 79,
+    "theaudiodb.com": 35,
+    "wikidata.org": 38
+   }
+  },
+  {
+   "fase": "criticas",
+   "estado": "ok",
+   "codigo": 0,
+   "segundos": 4.5,
+   "peticiones": 6,
+   "red": 2,
+   "cache": 4,
+   "errores": 0,
+   "pct_cache": 66.7,
+   "red_por_web": {
+    "en.wikipedia.org": 2
+   }
+  },
+  {
+   "fase": "busqueda_inversa",
+   "estado": "ok",
+   "codigo": 0,
+   "segundos": 43.3,
+   "peticiones": 60,
+   "red": 55,
+   "cache": 5,
+   "errores": 0,
+   "pct_cache": 8.3,
+   "red_por_web": {
+    "bluesblastmagazine.com": 20,
+    "bluesrockreview.com": 21,
+    "louderthanwar.com": 1,
+    "psychedelicbabymag.com": 2,
+    "thequietus.com": 11
+   }
+  },
+  {
+   "fase": "clasificar",
+   "estado": "ok",
+   "codigo": 0,
+   "segundos": 0.7,
+   "peticiones": 0,
+   "red": 0,
+   "cache": 0,
+   "errores": 0,
+   "pct_cache": null,
+   "red_por_web": {}
+  },
+  {
+   "fase": "mapear",
+   "estado": "ok",
+   "codigo": 0,
+   "segundos": 10.7,
+   "peticiones": 15,
+   "red": 6,
+   "cache": 9,
+   "errores": 0,
+   "pct_cache": 60.0,
+   "red_por_web": {
+    "wikidata.org": 6
+   }
+  },
+  {
+   "fase": "clasificar_2",
+   "estado": "ok",
+   "codigo": 0,
+   "segundos": 0.6,
+   "peticiones": 0,
+   "red": 0,
+   "cache": 0,
+   "errores": 0,
+   "pct_cache": null,
+   "red_por_web": {}
+  },
+  {
+   "fase": "artistas",
+   "estado": "ok",
+   "codigo": 0,
+   "segundos": 239.2,
+   "peticiones": 147,
+   "red": 147,
+   "cache": 0,
+   "errores": 0,
+   "pct_cache": 0.0,
+   "red_por_web": {
+    "api.deezer.com": 30,
+    "api.listenbrainz.org": 3,
+    "labs.api.listenbrainz.org": 40,
+    "musicbrainz.org": 73,
+    "wikidata.org": 1
+   }
+  },
+  {
+   "fase": "informe",
+   "estado": "ok",
+   "codigo": 0,
+   "segundos": 0.5,
+   "peticiones": 0,
+   "red": 0,
+   "cache": 0,
+   "errores": 0,
+   "pct_cache": null,
+   "red_por_web": {}
+  },
+  {
+   "fase": "portadas",
+   "estado": "ok",
+   "codigo": 0,
+   "segundos": 3.3,
+   "peticiones": 0,
+   "red": 0,
+   "cache": 0,
+   "errores": 0,
+   "pct_cache": null,
+   "red_por_web": {}
+  },
+  {
+   "fase": "web",
+   "estado": "ok",
+   "codigo": 0,
+   "segundos": 0.9,
+   "peticiones": 0,
+   "red": 0,
+   "cache": 0,
+   "errores": 0,
+   "pct_cache": null,
+   "red_por_web": {}
+  },
+  {
+   "fase": "referencias",
+   "estado": "ok",
+   "codigo": 0,
+   "segundos": 15.3,
+   "peticiones": 9,
+   "red": 6,
+   "cache": 3,
+   "errores": 0,
+   "pct_cache": 33.3,
+   "red_por_web": {
+    "api.listenbrainz.org": 1,
+    "musicbrainz.org": 5
+   }
+  },
+  {
+   "fase": "validar",
+   "estado": "ok",
+   "codigo": 0,
+   "segundos": 1.4,
+   "peticiones": 0,
+   "red": 0,
+   "cache": 0,
+   "errores": 0,
+   "pct_cache": null,
+   "red_por_web": {}
+  },
+  {
+   "fase": "auditoria",
+   "estado": "ok",
+   "codigo": 0,
+   "segundos": 0.4,
+   "peticiones": 0,
+   "red": 0,
+   "cache": 0,
+   "errores": 0,
+   "pct_cache": null,
+   "red_por_web": {}
+  }
+ ],
+ "problemas": [],
+ "avisos": [],
+ "comprobaciones": [
+  {
+   "nombre": "recoger → candidatos",
+   "ok": true,
+   "detalle": "187 candidatos (mínimo 5)"
+  },
+  {
+   "nombre": "clasificar → discos",
+   "ok": true,
+   "detalle": "135 discos (mínimo 1)"
+  },
+  {
+   "nombre": "fuentes de humo en «ok»",
+   "ok": true,
+   "detalle": "8 de 8 (mínimo 5)"
+  },
+  {
+   "nombre": "web → site/data",
+   "ok": true,
+   "detalle": "192 ficheros"
+  },
+  {
+   "nombre": "validar → data/validacion.json",
+   "ok": true,
+   "detalle": "escrito en esta ejecución"
+  }
+ ],
+ "segundos": 866.0,
+ "fin": "2026-12-13T14:27:52+00:00"
+}
