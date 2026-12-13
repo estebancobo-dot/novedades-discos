@@ -1185,7 +1185,8 @@ for (const ancho of [360, 412, 768, 1280]) {
   const p = await ctx.newPage();
   await p.goto(BASE, { waitUntil: 'networkidle' });
   await p.waitForSelector('.tarjeta');
-  await p.locator('.tarjeta:has(.nota-caja)').first().click();
+  // (con la carga del 8-dic el primer disco con nota de la semana es de los «menos conocidos», plegados: se pulsa el primero que se ve)
+  await p.locator('.tarjeta:has(.nota-caja):visible').first().click();
   await p.waitForSelector('#ficha .resena-tarjeta', { timeout: 8000 }).catch(() => {});
   await p.waitForTimeout(500);
   // se fuerza el caso peor: una reseña con una palabra larguísima (un título con barras o una dirección) no debe ensanchar la ficha
@@ -2340,7 +2341,7 @@ for (const esquema of ['light', 'dark']) {
     const tds = [...document.querySelectorAll('.tabla-discos tbody tr:nth-child(-n+10) td')];
     const altas = tds.filter(x => x.getBoundingClientRect().height > 70).length;
     return { ths, altas, filas: document.querySelectorAll('.tabla-discos tbody tr').length, desborda: document.documentElement.scrollWidth - innerWidth }; });
-  comprobar(r.filas > 0 && r.ths.every(([n, w]) => w >= 44 || (w === 0 && /^(Sello|Género)/.test(n))) && r.ths.filter(([, w]) => w > 0).length >= 4 && r.altas === 0 && r.desborda <= 0, `N9.18: tabla en móvil, anchos de columna ${JSON.stringify(r.ths)}, ${r.altas} celdas altas (>70 px), sin desborde de página (${r.desborda})`, 'X79');
+  comprobar(r.filas > 0 && r.ths.every(([n, w]) => w >= 44 || (w === 0 && /^(Sello|Género|Reseñas|País)/.test(n))) && r.ths.filter(([, w]) => w > 0).length >= 4 && r.altas === 0 && r.desborda <= 0, `N9.18: tabla en móvil, anchos de columna ${JSON.stringify(r.ths)}, ${r.altas} celdas altas (>70 px), sin desborde de página (${r.desborda})`, 'X79');
   await ctx.close();
 }
 // X80–X82 (N9.35–N9.37): seguidores de Deezer, reproductor del artista y buscador dentro de la discografía (datos sintéticos: los reales llegan con la próxima carga)

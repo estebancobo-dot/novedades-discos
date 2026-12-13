@@ -1874,15 +1874,15 @@ async function abrirFicha(id) {
         <nav class="migas" aria-label="${t("ficha.migas")}"><button class="enlace-filtro" data-migas-artista>${esc(d.artista)}</button><span aria-hidden="true">/</span><span>${esc(d.titulo)}</span></nav>
         <h1 id="fichaTitulo" class="f-titulo">${esc(d.titulo)}</h1>
         <p class="de-artista">${t("ficha.de")} <button class="enlace-filtro" id="fichaArtista" title="${t("ficha.ver_artista")}">${esc(d.artista)}</button> ${botonSeguir(d.artista, "fSeguir")}</p>
-        ${insigniasFicha(d)}
         ${htmlNotaGrande(d)}
-        ${citaFicha(d)}
         ${datos}
         <div class="f-acciones">
           ${botonEstado(d, "luego", "fGuardar")}${botonEstado(d, "escuchado", "fEscuchado")}${botonEstado(d, "fav", "fFavorito")}
           <button id="fCompartir">${t("ficha.compartir")}</button>
           ${proximo ? `<button id="fCal">${t("ficha.calendario")}</button>` : ""}
         </div>
+        ${insigniasFicha(d)}
+        ${citaFicha(d)}
       </div>
     </div>
     <div class="f-cuerpo">
