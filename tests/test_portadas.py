@@ -59,3 +59,34 @@ def test_preparar_caa_reduce_las_pesadas():
     import pytest
     with pytest.raises(Exception):
         portadas.preparar_caa(b"x" * 600)
+
+
+def test_retina_guarda_250_y_500():
+    from io import BytesIO
+    import os
+    from PIL import Image
+    im = Image.frombytes("RGB", (500, 500), os.urandom(500 * 500 * 3))
+    b = BytesIO(); im.save(b, "JPEG", quality=95)
+    normal, grande = portadas.preparar_retina(b.getvalue(), 100_000)
+    assert Image.open(BytesIO(normal)).size == (250, 250)
+    assert Image.open(BytesIO(grande)).size[0] == 500
+
+
+def test_imagen_corrupta_se_apunta_en_sin(tmp_path, monkeypatch):
+    monkeypatch.setattr(portadas, "ruta", lambda r: str(tmp_path / r.replace("/", "_")))
+    (tmp_path / "site_img_caa").mkdir()
+    (tmp_path / "site_img_ext").mkdir()
+    (tmp_path / "data").mkdir()
+    mbid = "0" * 8 + "-0000-0000-0000-" + "0" * 12
+
+    class R:
+        headers = type("H", (), {"get_content_type": lambda s: "image/jpeg"})()
+        def read(self): return b"x" * 2000                    # llega entera pero no es una imagen
+    monkeypatch.setattr(portadas.urllib.request, "urlopen", lambda req, timeout=0: R())
+    monkeypatch.setattr(portadas.time, "sleep", lambda s: None)
+    cfg = {"portadas": {"intervalo": 0, "retina": True}, "rutas": {"discos": "d.json"}}
+    (tmp_path / "d.json").write_text(json.dumps([{"portada": f"https://coverartarchive.org/release-group/{mbid}/front-250"}]))
+    monkeypatch.setattr(portadas, "cargar_config", lambda: cfg)
+    monkeypatch.setattr(portadas, "copiar_ext", lambda *a: 0)
+    portadas.main()
+    assert mbid in json.load(open(tmp_path / "data_portadas_sin.json"))
