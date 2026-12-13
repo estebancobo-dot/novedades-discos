@@ -195,6 +195,10 @@
   "tabla.disco": "Disco",
   "tabla.sello": "Sello",
   "tabla.genero": "Género",
+  "tabla.resenas": "Reseñas",
+  "tabla.pais": "País",
+  "ficha.dato.pais": "País",
+  "ficha.en_listas": "En {n} listas",
   "tabla.nota": "Nota",
   "ficha.canciones": "Canciones",
   "ficha.duracion": {

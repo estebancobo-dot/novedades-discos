@@ -195,6 +195,10 @@
   "tabla.disco": "Album",
   "tabla.sello": "Label",
   "tabla.genero": "Genre",
+  "tabla.resenas": "Reviews",
+  "tabla.pais": "Country",
+  "ficha.dato.pais": "Country",
+  "ficha.en_listas": "On {n} lists",
   "tabla.nota": "Score",
   "ficha.canciones": "Tracks",
   "ficha.duracion": {

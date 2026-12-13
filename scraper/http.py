@@ -79,6 +79,12 @@ class Navegador:
         self.caida_patrones = [t.lower() for t in (p.get("caida_patrones_url") or ["suspendedpage.cgi", "/cgi-sys/"])]
         self.caida_otro_dominio = bool(p.get("caida_redireccion_otro_dominio", True))
         self.redireccion_permitida = set(p.get("redireccion_otro_dominio_permitida") or [])
+        # N9.81-H/A18: tope del retroceso total por petición y cortacircuitos por servidor (0 = sin cortacircuitos)
+        self.espera_total_max = float(p.get("espera_total_max_seg", 60))
+        self.cortacircuitos = int(p.get("cortacircuitos_fallos", 5))
+        self.cortacircuitos_host = {k: int(v) for k, v in (p.get("cortacircuitos_por_host") or {}).items()}
+        self._fallos_seguidos: dict[str, int] = {}
+        self.hosts_caidos: dict[str, str] = {}
         self.contadores: dict[str, dict[str, int]] = {}      # por web: red, cache, 304, 404_cache, errores
         b = config["bloqueo"]
         self.bloq_estados = set(b.get("estados", []))
@@ -147,13 +153,20 @@ class Navegador:
     def _ahora() -> dt.datetime:
         return dt.datetime.now(dt.timezone.utc)
 
-    def _vigente(self, d: dict) -> bool:
+    def _vigente(self, d: dict, ruta: str | None = None) -> bool:
         """N9.84/A2: la edad de una página sale de la fecha escrita DENTRO del registro, no del `mtime` del fichero
         (un `git checkout` o una restauración de caché ponen «ahora» a todos los ficheros). Sin fecha → caducada."""
         try:
             f = dt.datetime.fromisoformat(d["fecha"])
         except (KeyError, ValueError, TypeError):
-            return False
+            # N9.81-H: un registro sin `fecha` (guardado antes de N9.84) no vale como «caducado» (caché fría de 127.000 páginas):
+            # se usa la fecha del fichero esta vez; al volver a guardarse ya lleva la suya.
+            if "fecha" in d or not ruta:
+                return False
+            try:
+                f = dt.datetime.fromtimestamp(os.path.getmtime(ruta), dt.timezone.utc)
+            except OSError:
+                return False
         if f.tzinfo is None:
             f = f.replace(tzinfo=dt.timezone.utc)
         limite = self.cache_404_seg if d.get("estado") == 404 else self.cache_seg
@@ -227,9 +240,38 @@ class Navegador:
                 return f"redirigida a otro dominio ({b})"
         return None
 
+    def _fallo(self, host: str) -> None:
+        """A18: tras N fallos seguidos de un servidor (red o 5xx sin remedio) se salta el resto de sus URLs en esta ejecución."""
+        tope = next((v for k, v in self.cortacircuitos_host.items() if host == k or host.endswith("." + k)), self.cortacircuitos)
+        if tope <= 0:
+            return
+        with self._candado_global:
+            n = self._fallos_seguidos[host] = self._fallos_seguidos.get(host, 0) + 1
+            if n >= tope and host not in self.hosts_caidos:
+                self.hosts_caidos[host] = f"{host}: {n} fallos seguidos; se salta el resto en esta ejecución"
+                print(f"!! cortacircuitos: {self.hosts_caidos[host]}", flush=True)
+
+    def _exito(self, host: str) -> None:
+        if self._fallos_seguidos.get(host):
+            with self._candado_global:
+                self._fallos_seguidos[host] = 0
+
     def _pedir(self, metodo: str, url: str, host: str, cab: dict, cuerpo=None, flujo: bool = False):
-        """Una petición con ritmo por web, reintentos con retroceso (red, 5xx, 429) y sin saltarse bloqueos (N9.81-A8)."""
+        """Una petición con ritmo por web, reintentos con retroceso (red, 5xx, 429) y sin saltarse bloqueos (N9.81-A8).
+        El retroceso total de una petición tiene tope (`espera_total_max_seg`) y un servidor que falla N veces seguidas se deja (A18)."""
+        if host in self.hosts_caidos:
+            raise Caida(self.hosts_caidos[host])
         intento = 0
+        esperado = 0.0
+
+        def dormir(seg: float) -> bool:
+            nonlocal esperado
+            if esperado + seg > self.espera_total_max:
+                return False
+            esperado += seg
+            time.sleep(seg)
+            return True
+
         while True:
             self._esperar(host)
             self.peticiones += 1
@@ -244,22 +286,28 @@ class Navegador:
             except requests.RequestException as e:
                 if intento < self.reintentos_red:
                     intento += 1
-                    time.sleep(self._retroceso(self.espera_red, intento))
-                    continue
+                    if dormir(self._retroceso(self.espera_red, intento)):
+                        continue
                 self._contar(host, "errores")
+                self._fallo(host)
                 raise ConnectionError(f"{host}: {type(e).__name__}") from e
             # 5xx: MusicBrainz (saturado) aguanta más reintentos; el resto, `reintentos_5xx`. Siempre con retroceso aleatorio.
             maximo_5xx = self.reintentos_503 if "musicbrainz.org" in host else self.reintentos_5xx
-            if r.status_code in (500, 502, 503, 504) and intento < maximo_5xx:
-                intento += 1
-                time.sleep(self._retroceso(self.espera_503, intento))
-                continue
+            if r.status_code in (500, 502, 503, 504):
+                if intento < maximo_5xx:
+                    intento += 1
+                    if dormir(self._retroceso(self.espera_503, intento)):
+                        continue
+                self._fallo(host)
+                self._limite_servidor(r.headers)
+                return r
             # 429 = "vas demasiado rápido": se espera lo que pida la web y se reintenta (dos veces).
             # Si sigue, se trata como bloqueo y se deja la web.
             if r.status_code == 429 and intento < self.reintentos_429:
                 intento += 1
-                time.sleep(min(self._segundos_retry_after(r.headers.get("Retry-After")), self.retry_after_max) or self.espera_429 * intento)
-                continue
+                if dormir(min(self._segundos_retry_after(r.headers.get("Retry-After")), self.retry_after_max) or self.espera_429 * intento):
+                    continue
+            self._exito(host)
             self._limite_servidor(r.headers)
             return r
 
@@ -312,7 +360,7 @@ class Navegador:
                     d = json.load(f)
             except (ValueError, OSError):
                 d = None                       # copia dañada: se vuelve a pedir
-            if d is not None and self._vigente(d):
+            if d is not None and self._vigente(d, ruta):
                 # una página de verificación guardada antes de conocer la señal nunca se reutiliza
                 if not self.es_bloqueo(d["estado"], d["texto"], {}):
                     self._contar(host, "404_cache" if d["estado"] == 404 else "cache")
