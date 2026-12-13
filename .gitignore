@@ -13,6 +13,7 @@ data/respuestas_llm.json
 # Para trabajar en local con datos reales:  git fetch origin datos && python -m scraper.ramas superponer
 # (la rama `datos` mantiene su propio .gitignore, sin estas líneas: scraper/ramas.py no lo sincroniza)
 /data/*.json
+/data/candidatos/
 /data/cache/
 /data/mapeo_etiquetas.csv
 /site/data/
