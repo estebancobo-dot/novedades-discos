@@ -18,7 +18,8 @@ from .util import normalizar
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre",
          "noviembre", "diciembre"]
 ESTADOS = {"ok": "✅ funciona", "vacia": "⚠️ sin discos", "bloqueada": "❌ bloqueo / verificación anti-bots",
-           "prohibida": "❌ robots.txt no lo permite", "error": "❌ error de conexión"}
+           "prohibida": "❌ robots.txt no lo permite", "error": "❌ error de conexión",
+           "aviso": "🟡 funciona, pero algo cambió", "sin_novedades": "⚠️ leyó entradas y ninguna encaja", "caida": "❌ la web no responde"}
 
 
 def pct(a, b):
@@ -258,18 +259,28 @@ def main():
     w("## Fuentes\n")
     aporta = Counter(x["id"] for d in discos for x in {x["id"]: x for x in d["fuentes"]}.values())
     exclusivos = Counter(next(iter({x["id"] for x in d["fuentes"]})) for d in una)
-    w("| Fuente | Estado | Discos en la web | Solo en esta fuente |\n|---|---|---:|---:|")
+    w("| Fuente | Estado | Entradas leídas | Items | Menciones (con pareja / sin) | Discos en la web | Solo en esta fuente |\n|---|---|---:|---:|---:|---:|---:|")
     for fid, info in estado.get("fuentes", {}).items():
         est = ESTADOS.get(info["estado"], info["estado"])
         if info["estado"] == "ok" and fuentes.get(fid, {}).get("rol") == "sonda":
             est = "✅ responde"
-        w(f"| {info['nombre']} | {est} | {aporta.get(fid, 0)} | {exclusivos.get(fid, 0)} |")
+        men = info.get("menciones") or {}
+        men_txt = f"{men.get('emparejadas', 0)} / {men.get('sin_pareja', 0)}" if men else "—"
+        w(f"| {info['nombre']} | {est} | {info.get('leidas') if info.get('leidas') is not None else '—'} | {info.get('items', 0)} | {men_txt} | "
+          f"{aporta.get(fid, 0)} | {exclusivos.get(fid, 0)} |")
     mb = estado.get("musicbrainz", {})
     bc = estado.get("bandcamp", {})
     w(f"\nMusicBrainz: {mb.get('consultas', 0)} consultas"
       f"{' · BLOQUEADO: ' + mb['bloqueado'] if mb.get('bloqueado') else ''}. "
       f"Bandcamp: {bc.get('paginas', 0)} páginas{' · BLOQUEADO: ' + bc['bloqueado'] if bc.get('bloqueado') else ''}. "
       f"Peticiones totales: {estado.get('peticiones', 0)}.\n")
+    me = estado.get("menciones") or {}
+    if me.get("total"):
+        w(f"Menciones (titulares sin artista/título claros): {me['total']} leídas, {me.get('emparejadas', me['total'] - me.get('sin_pareja', 0))} "
+          f"con pareja y {me.get('sin_pareja', 0)} sin pareja ({pct(me.get('sin_pareja', 0), me['total'])} descartadas). Solo informa: no cambia qué se decide.\n")
+    ej = estado.get("ejecucion") or {}
+    if ej.get("id"):
+        w(f"Carga {ej['id']} · rama {ej.get('rama') or '—'}.\n")
     if estado.get("hosts_bloqueados"):
         w("Webs que respondieron con bloqueo o verificación anti-bots en esta ejecución:\n")
         for h, m in estado["hosts_bloqueados"].items():

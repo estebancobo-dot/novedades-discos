@@ -21,6 +21,7 @@ from concurrent.futures import ThreadPoolExecutor
 import sys
 import time
 from collections import defaultdict
+from urllib.parse import urlparse
 
 from . import candidatos_io
 from .bandcamp import Bandcamp
@@ -29,6 +30,7 @@ from .config import RAIZ, cargar_config, cargar_fuentes, cargar_yaml, ruta
 from .http import Caida, Navegador, guardar_json
 from .lectores import Item, ResultadoFuente, leer_fuente, primera_frase
 from .musicbrainz import MusicBrainz
+from .pipeline import identidad_ejecucion
 from .util import clave, limpiar, normalizar, parse_fecha, restar_meses
 
 NUMEROS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen "
@@ -93,7 +95,8 @@ def guardar_lectura(carpeta: str, res: ResultadoFuente, huella: str) -> None:
     guardar_json(os.path.join(carpeta, f"{res.id}.json"),
                  {"leida": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "huella": huella,
                   "estado": res.estado, "detalle": res.detalle, "paginas": res.paginas, "items": items,
-                  "fin": res.fin, "fecha_min": _iso(res.fecha_min)},
+                  "fin": res.fin, "fecha_min": _iso(res.fecha_min), "leidas": res.leidas, "duplicados": res.duplicados,
+                  "anteriores": res.anteriores, "aviso": res.aviso},
                  ensure_ascii=False)
 
 
@@ -115,7 +118,9 @@ def cargar_lectura(carpeta: str, id_: str, huella: str, horas: float) -> Resulta
                 x[k] = dt.date.fromisoformat(x[k]) if x.get(k) else None
             items.append(Item(**x))
         fmin = dt.date.fromisoformat(d["fecha_min"]) if d.get("fecha_min") else None
-        return ResultadoFuente(id_, d["estado"], d.get("detalle", ""), d.get("paginas", 0), items, d.get("fin", ""), fmin)
+        return ResultadoFuente(id_, d["estado"], d.get("detalle", ""), d.get("paginas", 0), items, d.get("fin", ""), fmin,
+                               duplicados=int(d.get("duplicados") or 0), aviso=d.get("aviso") or "", leidas=int(d.get("leidas") or 0),
+                               anteriores=int(d.get("anteriores") or 0))
     except (ValueError, KeyError, TypeError, OSError):
         return None          # lectura guardada dañada o de otra versión: se vuelve a leer
 
@@ -149,6 +154,14 @@ def artista_desde_etiquetas(artista: str, etiquetas: list[str], rx_resto: re.Pat
         if len(e.split()) >= 2 and len(a) > len(e) and a.lower().startswith(e.lower()) and rx_resto.match(a[len(e):]):
             return a[:len(e)]
     return a
+
+def robots_de(nav, web: str | None) -> dict | None:
+    """N9.102-1b: lo que dijo el robots.txt de la web de la fuente en esta carga (None si no se pidió: lectura guardada, API documentada)."""
+    host = (urlparse(web).hostname or "") if web else ""
+    host = host[4:] if host.startswith("www.") else host
+    info = (getattr(nav, "robots_info", None) or {}).get(host)
+    return dict(info) if info else None
+
 
 def main():
     args = sys.argv[1:]
@@ -190,7 +203,8 @@ def main():
     rx_pistas = re.compile(reglas["pistas_en_texto"])
 
     # ------------------------------------------------------------ 1. leer
-    estado = {"fecha": hoy.isoformat(), "ventana": [desde.isoformat(), hasta.isoformat()], "fuentes": {}}
+    estado = {"fecha": hoy.isoformat(), "ventana": [desde.isoformat(), hasta.isoformat()], "fuentes": {},
+              "ejecucion": identidad_ejecucion("incremental" if incremental else "completa")}      # N9.102-1d: para comparar cargas
     items: list[Item] = []
     carpeta_lecturas = ruta(config["rutas"].get("cache_lecturas", "data/cache/lecturas"))
     horas_lectura = 0 if "--refrescar" in args else float(rec.get("horas_validez_lecturas", 30))
@@ -237,7 +251,12 @@ def main():
         estado["fuentes"][f["id"]] = {"nombre": f["nombre"], "web": f.get("web"), "familia": f.get("familia"),
                                      "rol": f.get("rol"), "estado": res.estado, "detalle": res.detalle.strip(),
                                      "paginas": res.paginas, "items": len(res.items),
-                                     "fin": res.fin, "fecha_min": _iso(res.fecha_min), "lectura_desde": lectura_desde.isoformat()}   # F2-02
+                                     "fin": res.fin, "fecha_min": _iso(res.fecha_min), "lectura_desde": lectura_desde.isoformat(),   # F2-02
+                                     # N9.102-1b: cuántas entradas leyó la web, cuántos items repetidos/antiguos se quitaron en origen y el aviso
+                                     "leidas": res.leidas, "duplicados": res.duplicados, "anteriores": res.anteriores, "aviso": res.aviso}
+        ri = robots_de(nav, f.get("web")) or (previo.get(f["id"]) or {}).get("robots_info")      # lectura guardada: no se vuelve a pedir robots.txt
+        if ri:
+            estado["fuentes"][f["id"]]["robots_info"] = ri
         # A22: historial de items por modo y aviso si la fuente da muchos menos de lo habitual (una lectura guardada no cuenta dos veces)
         hist = (previo.get(f["id"]) or {}).get("historial_items") or []
         if res.estado != "caida" and "(lectura guardada)" not in res.detalle:
@@ -498,12 +517,20 @@ def main():
     # ------------------------------------------- 5. menciones (titulares)
     indice = indexar_discos(salida)                      # textos normalizados UNA vez (R1: 15 min → < 1 s)
     sin_pareja = 0
+    men_fuente: dict[str, dict[str, int]] = defaultdict(lambda: {"total": 0, "emparejadas": 0, "sin_pareja": 0})
     for it in menciones:
         encontrado = emparejar_mencion(it.mencion, indice)
+        mf = men_fuente[it.fuente]
+        mf["total"] += 1
         if encontrado:
             _anadir_fuente(encontrado, it, por_id)
+            mf["emparejadas"] += 1
         else:
             sin_pareja += 1
+            mf["sin_pareja"] += 1
+    for fid, mf in men_fuente.items():         # N9.102-1i: solo informa; no cambia qué se decide
+        if fid in estado["fuentes"]:
+            estado["fuentes"][fid]["menciones"] = dict(mf)
     log(f"Menciones emparejadas: {len(menciones) - sin_pareja}/{len(menciones)}")
 
     if fusionar:
@@ -539,7 +566,8 @@ def main():
     estado["bandcamp"] = {"paginas": bc.abiertas if bc else 0, "bloqueado": bc.bloqueado if bc else None}
     estado["peticiones"] = nav.peticiones
     estado["hosts_bloqueados"] = nav.hosts_bloqueados
-    estado["menciones"] = {"total": len(menciones), "sin_pareja": sin_pareja}
+    estado["menciones"] = {"total": len(menciones), "sin_pareja": sin_pareja, "emparejadas": len(menciones) - sin_pareja,
+                           "por_fuente": {k: dict(v) for k, v in sorted(men_fuente.items())}}
     candidatos_io.escribir(ruta(config["rutas"]["candidatos"]), salida, indent=1, default=_iso)
     p_desc = ruta(config["rutas"]["descartados"])
     if fusionar and os.path.exists(p_desc):
@@ -556,6 +584,13 @@ def main():
         estado["fecha_lectura_parcial"], estado["fecha"] = estado["fecha"], previo_estado.get("fecha", estado["fecha"])
         # los bloqueos de las demás webs siguen apuntados (regla del usuario: avisar de cada bloqueo)
         estado["hosts_bloqueados"] = {**(previo_estado.get("hosts_bloqueados") or {}), **(estado.get("hosts_bloqueados") or {})}
+    if "busqueda_inversa" not in estado and os.path.exists(p_estado_prev):      # lo escribe otra fase: una recogida nueva no lo borra
+        try:
+            bi = json.load(open(p_estado_prev, encoding="utf-8")).get("busqueda_inversa")
+        except (OSError, ValueError):
+            bi = None
+        if bi:
+            estado["busqueda_inversa"] = bi
     _escribir(ruta(config["rutas"]["estado_fuentes"]), estado)
     log(f"Discos: {len(salida)} · descartados: {len(descartados)} · peticiones: {nav.peticiones}")
     caidas = sorted(f["id"] for f, r in lecturas if r.estado == "caida")

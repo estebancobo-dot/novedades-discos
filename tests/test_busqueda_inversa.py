@@ -138,3 +138,25 @@ def test_i4_i6_una_revista_por_hilo_y_resumen_en_estado_fuentes(tmp_path, monkey
     assert json.loads((tmp_path / "e.json").read_text(encoding="utf-8"))["ventana"] == []             # lo demás del estado se conserva
     assert candidatos_io.leer(str(tmp_path / "c.json"))[0]["resenas"][0]["fuente"] == "r1"
     assert json.loads((tmp_path / "cache.json").read_text(encoding="utf-8"))["d1|r2"]["url"] is None
+
+
+def test_resumen_deja_rastro_propio_con_la_identidad_de_la_carga(tmp_path, monkeypatch):
+    """N9.102-1a: el resumen queda en su fichero (rama datos) y en estado_fuentes; dos ejecuciones se acumulan."""
+    import json
+    from scraper import busqueda_inversa as bi
+    monkeypatch.setenv("GITHUB_RUN_ID", "1")
+    cfg = {"rutas": {"estado_fuentes": str(tmp_path / "ef.json"), "busqueda_inversa_resumen": str(tmp_path / "bi.json")}}
+    bi._resumen(cfg, {"fecha": "2026-12-13", "consultas": 3})
+    monkeypatch.setenv("GITHUB_RUN_ID", "2")
+    bi._resumen(cfg, {"fecha": "2026-12-14", "consultas": 5})
+    r = json.load(open(tmp_path / "bi.json"))
+    assert r["ultima"]["consultas"] == 5 and [h["ejecucion"]["id"] for h in r["ejecuciones"]] == ["1-1", "2-1"]
+    assert json.load(open(tmp_path / "ef.json"))["busqueda_inversa"]["ejecucion"]["id"] == "2-1"
+
+
+def test_el_resumen_y_la_cache_van_a_la_rama_datos():
+    from scraper.config import cargar_config
+    from scraper.ramas import es_generado
+    pat = cargar_config()["publicacion"]["datos_de_la_rama"]
+    assert "data/cache/busqueda_inversa.json" in pat and "data/busqueda_inversa.json" in pat
+    assert es_generado("data/busqueda_inversa.json", pat) and es_generado("data/cache/busqueda_inversa.json", pat)

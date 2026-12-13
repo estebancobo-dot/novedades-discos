@@ -3219,6 +3219,76 @@ Lotes (en este orden; dentro de cada lote, el orden de `tareas.yaml`; un lote se
 - **L · Salida (informe, portadas, web, referencias)** (18): D-D.2.1, D-D.1.1, D-D.1.2, D-D.1.3, D-D.2.2, D-D.3.6, D-D.4.1, D-D.1.4, D-D.2.3, D-D.2.4, D-D.2.5, D-D.3.3, D-D.3.4, D-D.3.5, D-D.3.7, D-D.4.2, D-D.4.3, D-D.4.4
 - **L · Calidad (validar, auditoría)** (6): D-D.5.5, D-D.6.1, D-D.6.2, A13, D-D.5.6, D-D.6.3
 
+## N9.102-3. Persistencia en un almacén SQLite de un fichero (13-dic-2026)
+
+**Por qué:** el usuario exige persistencia real. Hoy los datos viajan como JSON dentro de git: `candidatos.json` 58 MB (ya partido por mes
+por el aviso de 50 MiB de GitHub), `discos.json` 42 MB, cachés de 12–26 MB; 185 MB de JSON en `data/` (26 ficheros), y cada fase lo lee y
+lo reescribe entero. **P1 mide si un solo fichero SQLite lo resuelve; P2 deja hecha la capa de acceso (sin conectar las fases: eso es P3+).**
+
+### P1. Medidas con los datos reales de la rama `datos` (ejecutado el 13-dic-2026, Python 3.13, sqlite3 de la biblioteca estándar)
+
+Se importaron discos (13.013), candidatos (18.637), descartados (6.158), las tres cachés grandes (MusicBrainz 38.291 claves, etiquetas extra
+54.385, Bandcamp 6.030), cachés de artistas y críticas, `artistas.json` (8.118), popularidad, fama, listas anuales y universo (como
+espacios de la tabla `cache`; discos/candidatos/descartados como JSON por fila).
+
+| Medida | JSON actual | Almacén SQLite |
+|---|---|---|
+| Tamaño bruto | 185 MB (JSON con sangría, 26 ficheros) | **247 MB** (un fichero; JSON compacto + índices) |
+| Comprimido zstd nivel 3 | — | **41,6 MB** (0,2 s; descomprimir 0,26 s) |
+| Comprimido zstd nivel 19 | — | **32,0 MB** (37 s; descomprimir 0,38 s) |
+| Comprimido gzip 6 (para comparar) | — | 46,1 MB (3,4 s) |
+| Importar todo desde los JSON | — | 6,2 s |
+| Cargar los 13.013 discos enteros | 720 ms | 402 ms |
+| Cargar los 18.637 candidatos enteros | 998 ms | 672 ms |
+| Consulta 1: contar discos por estado | 699 ms (cargar + contar) | 99 ms (`json_extract` en SQL); 245 ms si se cuenta en Python |
+| Consulta 2: un disco por id | 662 ms | **< 0,1 ms** (índice) |
+| Consulta 3: una entrada de la caché de MusicBrainz | 402 ms | **< 0,1 ms** |
+| Consulta 4: discos de un mes (validar la ventana) | 706 ms | 56 ms |
+| Añadir 200 candidatos / poner 500 entradas de caché | reescribir el fichero entero | 1,5 ms / 1,9 ms |
+| Reemplazar la tabla `disco` entera / exportarla a JSON | — | 1,0 s / 0,9 s |
+
+Lectura honesta de los números:
+- **No es más pequeño en bruto** (247 MB frente a 185 MB). La ganancia está en comprimido (32–42 MB frente a ~185 MB) y, sobre todo, en que
+  una fase deja de leer y reescribir todo: consultas por clave y escrituras incrementales pasan de cientos de ms a décimas de ms.
+- **Cargar la tabla entera solo mejora ~1,5–1,8 veces**: sigue siendo `json.loads` de cada fila. La mejora grande llega cuando las fases
+  piden lo que necesitan (por id, por mes, por estado) en vez de cargarlo todo; hacerlo es trabajo de P3+.
+- zstd nivel 3 basta (42 MB en 0,2 s); el nivel 19 ahorra 10 MB más pero tarda 37 s, solo merece la pena al publicar.
+- Mediciones en esta máquina de sesión; no se midió la descarga desde GitHub. El módulo `zstandard` de pip se usó solo para medir (no es
+  dependencia del proyecto; en la Action se usa el `zstd` de la línea de órdenes).
+
+### P1. Dónde vive (decisión)
+
+| Opción | Límites de GitHub (documentados, no probados aquí) | Veredicto |
+|---|---|---|
+| Dentro de git (cualquier rama) | 100 MB por fichero, aviso a 50 MB; cada versión nueva de 40 MB se suma al historial para siempre | **No**: es el problema que se quiere quitar |
+| Rama huérfana con un solo fichero comprimido | cabe (42 MB), pero cada subida añade ~40 MB al repositorio (recomendado < 1 GB: ~25 cargas) salvo reescribir el historial | Solo como copia de emergencia |
+| Caché de Actions | 10 GB por repositorio, **se borra a los 7 días sin uso** | **No como único sitio** (se pierde); útil como capa de velocidad |
+| **Release de GitHub (una etiqueta fija, p. ej. `datos-almacen`, con el activo `novedades.db.zst`)** | activos de hasta 2 GiB, sin límite total, no engordan git; se sustituye cada ejecución | **Elegida** |
+
+**Decisión:** el almacén vive como activo de una Release fija (`novedades.db.zst`, zstd nivel 3 en las cargas y 19 al publicar). Cada
+ejecución de la Action lo descarga (≈ 40 MB, segundos), trabaja con él en local y, si todo va bien, lo sube de nuevo con un nombre
+temporal y lo renombra (la subida no es atómica: nunca se borra el bueno antes de tener el nuevo). La caché de Actions guarda la copia
+descomprimida de la última ejecución para no descargarla si no cambió. Un único escritor: el grupo de concurrencia ya existente de
+`semanal.yml`; `meta('version_datos')` dentro del almacén detecta quien llegue tarde. El resultado legible (`discos.json` para la web y
+`docs/`) sigue saliendo a git con `exportar_json`, que da el mismo fichero byte a byte. Riesgo abierto: si la Release se borra a mano se
+pierden las cachés; mitigación en P3+: copia mensual en la rama huérfana.
+
+### P2. Lo que se construyó
+
+- `scraper/almacen.py` (solo `sqlite3`): `abrir()`; esquema versionado con `PRAGMA user_version` y migraciones numeradas (`MIGRACIONES`,
+  cada una en su transacción junto con el cambio de versión; un almacén más nuevo que el código se rechaza); tabla `cache(ns, clave,
+  valor, creado, caduca)`; tablas `disco`, `candidato`, `descartado` con el JSON de cada registro y su posición; `reemplazar` y `anadir` por
+  lotes en una transacción (un fallo o un `kill -9` a mitad deja la tabla como estaba); `exportar_json` atómico (temporal + `os.replace`)
+  con el formato actual del proyecto.
+- `data/contratos.yaml`: por cada fase del pipeline, qué **lee** y qué **escribe** (`tabla:…` o `cache:…`). `exigir(fase)` falla con
+  `ContratoIncumplido` si falta algo de lo que lee; `verificar(fase)`, si no dejó lo que debía escribir. Es un **borrador** sacado de
+  las rutas de `data/config.yaml`; se afina al conectar cada fase.
+- `tests/test_almacen.py`: ida y vuelta de `discos.json` con el mismo hash (también con el fichero real cuando está superpuesto),
+  corte a mitad de una inserción (excepción y proceso muerto con `os._exit`) y reapertura sin pérdida, migración fallida, exportación atómica,
+  caché con caducidad, contrato incumplido antes y después, y que cada fase del pipeline tiene contrato.
+- Pendiente (P3+): conectar las fases, mover las cachés a `cache`, workflow de descarga/subida de la Release, sustituir
+  `candidatos_io` y partir el JSON por fila en columnas donde convenga (estado, fecha, familia).
+
 ## N9.81-H2. Prueba de humo (modo `humo`) y volcado de MusicBrainz (13-dic-2026)
 
 **Para qué.** Validar en pocos minutos que la arquitectura nueva funciona de punta a punta (todas las fases, la persistencia, la capa HTTP, los límites por web) antes de lanzar la carga completa, que tarda horas. Es una carga normal con el volumen recortado, no un simulacro: sale a las webs reales, con su ritmo y sus `robots.txt`.
