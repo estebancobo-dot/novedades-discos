@@ -10,6 +10,8 @@ de red), al relanzar este mismo comando se sigue por la primera fase que no term
   --git          tras cada fase, guarda los cambios en git y los sube (para la Action)
   --solo-reanudar  si no hay una ejecución a medias, no hace nada (para un aviso diario)
   --desde=FASE   empieza una ejecución nueva por esa fase (las anteriores se dan por hechas)
+  --humo         prueba de humo (N9.81-H): todas las fases con ventanas y límites pequeños; su estado, aparte (scraper/humo.py).
+                 Con --subir-humo guarda los datos en la rama `datos-humo` (nunca en `datos` ni `main`) y no publica nada.
 
 El estado está en data/estado_pipeline.json. Las ejecuciones manuales (--fases, --desde, --solo, --fechas) escriben el suyo en
 data/estado_pipeline_manual.json: nunca pisan una ejecución completa a medias (N9.84/A4).
@@ -25,9 +27,11 @@ import os
 import signal
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 
+from . import candidatos_io
 from .config import RAIZ, cargar_config, ruta
 from .http import guardar_json
 
@@ -53,7 +57,7 @@ FASES = [
 CADUCIDAD_DIAS = 3          # una ejecución a medias más antigua no se reanuda: se empieza otra
 GIT_RUTAS = ["data", "docs", "site/data", "site/rss", "site/cal", "site/img", "site/index.html"]   # index.html: la previa de la portada depende de los datos
 CODIGO_PARCIAL = 75
-FUERA_DE_GIT = {"cache_http": "data/cache/http", "cache_lecturas": "data/cache/lecturas"}
+FUERA_DE_GIT = {"cache_http": "data/cache/http", "cache_lecturas": "data/cache/lecturas", "indice_volcado_mb": "data/cache/volcado_mb.jsonl.gz"}
 
 _CANDADO_GIT = threading.Lock()      # el hilo de subida periódica y el hilo principal no usan git a la vez
 _PARANDO = threading.Event()         # ha llegado SIGTERM (la parada por tiempo)
@@ -107,6 +111,34 @@ def ahora() -> str:
     return dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
 
 
+def identidad_ejecucion(modo: str | None = None) -> dict:
+    """N9.102-1d: quién escribió un estado, para poder comparar cargas. `id` es el de la Action (GITHUB_RUN_ID-intento) o, en local,
+    el inicio de la ejecución del pipeline (NOVEDADES_EJECUCION) o la hora; `rama` la de la Action o la de git."""
+    e = os.environ
+    id_ = f"{e['GITHUB_RUN_ID']}-{e.get('GITHUB_RUN_ATTEMPT', '1')}" if e.get("GITHUB_RUN_ID") else f"local-{e.get('NOVEDADES_EJECUCION') or ahora()}"
+    rama = e.get("GITHUB_REF_NAME") or e.get("GITHUB_HEAD_REF")
+    if not rama:
+        try:
+            rama = subprocess.run(["git", "rev-parse", "--abbrev-ref", "HEAD"], cwd=RAIZ, capture_output=True, text=True, timeout=10).stdout.strip() or None
+        except (OSError, subprocess.SubprocessError):
+            rama = None
+    out = {"id": id_, "rama": rama, "sha": (e.get("GITHUB_SHA") or "")[:10] or None, "fecha": ahora()}
+    if modo:
+        out["modo"] = modo
+    return out
+
+
+def sumar_servicios(volcados: list[dict]) -> dict[str, dict[str, int]]:
+    """Suma los contadores por web (red, cache, 304, 404_cache, errores) de varios volcados de fase."""
+    tot: dict[str, dict[str, int]] = {}
+    for v in volcados:
+        for host, c in (v or {}).items():
+            t = tot.setdefault(host, {})
+            for k, n in c.items():
+                t[k] = t.get(k, 0) + int(n)
+    return tot
+
+
 def cargar_estado(p: str) -> dict | None:
     if not os.path.exists(p):
         return None
@@ -129,7 +161,9 @@ def ejecucion_vigente(estado: dict | None, modo: str, hoy: dt.datetime, dias: in
 
 
 def nueva_ejecucion(modo: str) -> dict:
-    return {"modo": modo, "inicio": ahora(), "terminada": False, "fases": {}}
+    inicio = ahora()
+    os.environ["NOVEDADES_EJECUCION"] = inicio          # las fases (hijos) llevan la misma identidad
+    return {"modo": modo, "inicio": inicio, "terminada": False, "fases": {}, "ejecucion": identidad_ejecucion(modo)}
 
 
 def pendientes(estado: dict) -> list[tuple[str, str, list[str]]]:
@@ -143,10 +177,21 @@ def git_guardar(mensaje: str, rutas: list[str] | None = None, config: dict | Non
     si una rama las tenía ya versionadas, se sacan del índice con `git rm --cached` (los ficheros siguen en disco)."""
     config = config if config is not None else cargar_config()
     fuera = rutas_fuera_de_git(config)
+    extra = []
+    try:                                        # N9.81-H: el fichero único de candidatos (al 111 % de 50 MiB) se parte antes de subir, también en paradas parciales
+        p_cand = os.path.join(RAIZ, (config.get("rutas") or {}).get("candidatos", "data/candidatos.json"))
+        if candidatos_io.migrar(p_cand):
+            extra = [_rel(p_cand), _rel(candidatos_io.carpeta(p_cand))]
+    except Exception as e:                      # noqa: BLE001 — nunca impide guardar lo demás
+        print(f"(candidatos sin trocear: {type(e).__name__}: {e})", flush=True)
     base = [r for r in (rutas or rutas_de_git(config)) if os.path.exists(os.path.join(RAIZ, r))]
+    if rutas is not None:
+        base += [r for r in extra if r and r not in base]
+    # `….nuevo` y `….viejo` son temporales de candidatos_io.escribir: nunca van a git
+    ignorar = [":(exclude,glob)**/*.nuevo/**", ":(exclude,glob)**/*.viejo/**", ":(exclude,glob)**/*.db-wal", ":(exclude,glob)**/*.db-shm"]
     with _CANDADO_GIT:
         if base:
-            subprocess.run(["git", "add", "-A", "-f", "--", *base, *[f":(exclude){r}" for r in fuera]], cwd=RAIZ, check=False)
+            subprocess.run(["git", "add", "-A", "-f", "--", *base, *[f":(exclude){r}" for r in fuera], *ignorar], cwd=RAIZ, check=False)
         if fuera and rutas is None:
             subprocess.run(["git", "rm", "-r", "--cached", "-q", "--ignore-unmatch", "--", *fuera], cwd=RAIZ, check=False)
         if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=RAIZ).returncode == 0:
@@ -168,6 +213,8 @@ def punto_de_control(mensaje: str, p_estado: str, config: dict | None = None) ->
     config = config if config is not None else cargar_config()
     rutas = [r for r in [_rel(p_estado), "docs/estado.md", *rutas_punto_control(config)] if r]
     try:
+        from .punto_control import preparar_copia
+        preparar_copia(config)                   # N9.102-P3: el fichero del almacén (WAL) se copia completo
         git_guardar(mensaje, rutas=rutas, config=config)
         return True
     except Exception as e:                       # noqa: BLE001
@@ -244,11 +291,16 @@ def contar_ficheros_nuevos(carpeta: str, desde: float) -> int:
 def registrar_metricas(estado: dict, config: dict | None = None, maximo: int = 52) -> dict:
     """A7: añade esta ejecución al histórico data/metricas_carga.json (segundos y llamadas reales por fase). Devuelve el registro."""
     config = config if config is not None else cargar_config()
-    fases = {n: {"segundos": v.get("segundos", 0), "llamadas_nuevas": v.get("cache_nuevos", 0), "estado": v.get("estado")}
+    fases = {n: {"segundos": v.get("segundos", 0), "llamadas_nuevas": v.get("cache_nuevos", 0), "estado": v.get("estado"),
+                 **({"servicios": v["servicios"]} if v.get("servicios") else {})}      # N9.102-1a: red y caché por web en cada fase
              for n, v in (estado.get("fases") or {}).items() if v.get("segundos") is not None}
+    servicios = sumar_servicios([f.get("servicios") for f in fases.values()])
     reg = {"inicio": estado.get("inicio"), "fin": ahora(), "modo": estado.get("modo"), "terminada": bool(estado.get("terminada")),
-           "segundos": sum(f["segundos"] for f in fases.values()), "llamadas_nuevas": sum(f["llamadas_nuevas"] for f in fases.values()),
-           "fases": fases}
+           "ejecucion": estado.get("ejecucion"), "segundos": sum(f["segundos"] for f in fases.values()),
+           "llamadas_nuevas": sum(f["llamadas_nuevas"] for f in fases.values()),
+           "llamadas_red": sum(c.get("red", 0) for c in servicios.values()),
+           "llamadas_cache": sum(c.get("cache", 0) + c.get("304", 0) + c.get("404_cache", 0) for c in servicios.values()),
+           "servicios": servicios, "fases": fases}
     p = ruta((config.get("rutas") or {}).get("metricas_carga", "data/metricas_carga.json"))
     hist = cargar_estado(p)
     hist = hist if isinstance(hist, dict) and isinstance(hist.get("ejecuciones"), list) else {"ejecuciones": []}
@@ -298,6 +350,9 @@ def main(args: list[str] | None = None) -> int:
 def _main(args: list[str]) -> int:
     global _t_term
     _t_term = None
+    if "--humo" in args:                                    # N9.81-H: prueba rápida de punta a punta (scraper/humo.py)
+        from .humo import ejecutar
+        return ejecutar(args)
     modo = "incremental" if "--incremental" in args else "completa"
     config = cargar_config()
     rutas = config["rutas"]
@@ -361,6 +416,10 @@ def _main(args: list[str]) -> int:
         print(f"Ejecución a la carta: su estado va a {os.path.basename(p_estado)} (el de {os.path.basename(p_principal)} no se toca).", flush=True)
     _guardar(p_estado, estado)
     git = "--git" in args
+    os.environ["NOVEDADES_EJECUCION"] = estado.get("inicio") or ahora()
+    estado.setdefault("ejecucion", identidad_ejecucion(modo))
+    env_previo = dict(os.environ) if os.environ.get("NOVEDADES_METRICAS_FASE") else {}      # si ya viene dado (modo humo), no se pisa
+    carpeta_metricas = tempfile.mkdtemp(prefix="metricas_fases_")           # fuera del repositorio: no se guarda en git
     pc = _pers(config).get("punto_control") or {}
     espera_parada = float(pc.get("espera_parada_seg", 90))
     cada = float(pc.get("cada_minutos", 30)) * 60 if git else 0
@@ -389,10 +448,20 @@ def _main(args: list[str]) -> int:
             # A4: el estado `en_curso` llega a git ANTES de empezar la fase (si la carga muere, la diaria sabe dónde estaba)
             punto_de_control(f"Datos ({modo}): empieza la fase {nombre}", p_estado, config)
         t0 = time.time()
+        vol_fase = os.path.join(carpeta_metricas, f"{nombre}.json")           # N9.102-1a: contadores de red/caché que vuelca la fase al acabar
+        if "NOVEDADES_METRICAS_FASE" not in env_previo:
+            os.environ["NOVEDADES_METRICAS_FASE"] = vol_fase
         with SubidaPeriodica(cada, lambda: punto_de_control(f"Datos ({modo}): punto de control en la fase {nombre}", p_estado, config)):
             r = _correr(argv, espera_parada)
         fase = estado["fases"][nombre]
         fase.update({"fin": ahora(), "segundos": round(time.time() - t0)})
+        if "NOVEDADES_METRICAS_FASE" not in env_previo:
+            os.environ.pop("NOVEDADES_METRICAS_FASE", None)
+            vol = cargar_estado(vol_fase) or {}
+            if vol.get("hosts"):
+                fase["servicios"] = vol["hosts"]
+                fase["peticiones"] = vol.get("peticiones", 0)
+                estado["contadores"] = sumar_servicios([f.get("servicios") for f in estado["fases"].values()])
         try:
             fase["cache_nuevos"] = sum(contar_ficheros_nuevos(os.path.join(RAIZ, r), t0) for r in rutas_fuera_de_git(config))
         except Exception:                                   # noqa: BLE001 — una métrica nunca para la carga

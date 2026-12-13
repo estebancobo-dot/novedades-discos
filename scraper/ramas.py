@@ -2,7 +2,7 @@
 carga larga de datos y un cambio de la web no se estorben: el código vive en `main` y los datos en `datos`.
 
     python -m scraper.ramas                  # comprueba que `datos` existe y tiene site/data y data/*.json
-    python -m scraper.ramas sincronizar      # (en la rama `datos`) trae de main TODO lo que no es dato generado
+    python -m scraper.ramas sincronizar      # (en la rama `datos`) trae de main TODO lo que no es dato generado (--base=origin/otra-rama para probar otra)
     python -m scraper.ramas superponer       # (en main) pone encima los datos generados de la rama `datos`
 
 «Dato generado» = los patrones de data/config.yaml → publicacion.datos_de_la_rama (una sola lista para todo).
@@ -129,7 +129,11 @@ def main() -> int:
             excluir = tuple(a.split("=", 1)[1] for a in sys.argv[2:] if a.startswith("--excluir="))
             r = superponer(RAIZ, patrones_generados(), excluir=excluir)
         else:
-            r = sincronizar(RAIZ, patrones_generados())
+            base = next((a.split("=", 1)[1] for a in sys.argv[2:] if a.startswith("--base=")), "origin/main")
+            if not re.fullmatch(r"[A-Za-z0-9_./-]+", base):
+                print(f"--base no válido: {base!r}")
+                return 2
+            r = sincronizar(RAIZ, patrones_generados(), base=base)      # N9.81-H: la prueba de humo puede traer el código de la rama que se prueba
         print(sys.argv[1], r)
         return 0 if r["ok"] else 1
     p = problemas_de_datos(ficheros_de_datos())

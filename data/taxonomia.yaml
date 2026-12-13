@@ -9,22 +9,14 @@
 #   `python -m scraper.simular_taxonomia`) y, si el usuario los aprueba, `python -m scraper.migrar_taxonomia`.
 
 reglas:
-  max_subgeneros: 4
-  # Un subgénero secundario necesita al menos esta parte de los puntos del principal (0,5 = la mitad): una
-  # etiqueta suelta de MusicBrainz ("classic rock" en un disco de black metal) no basta. Medido con la muestra
-  # de referencia (data/revision_clasificacion.csv): de 37 a 41 de 45 bien, sin estropear ninguno.
-  apoyo_minimo_relativo: 0.5
+  # Pesos y umbrales de la clasificación (max_subgeneros, apoyo_minimo_relativo, pesos_origen, ajenos_*, ...): data/clasificacion.yaml (N9.102-2.5).
+  # Lo que se escriba aquí en `reglas` tiene prioridad (útil en pruebas); aquí solo queda el contenido musical (géneros ajenos, palabras de género).
   # 11-dic (N0.26): géneros ajenos a nuestras familias. Si su peso (por origen de la etiqueta) llega a `ajenos_ratio` veces el
   # del mejor subgénero propio y a `ajenos_min` puntos, el disco se queda sin subgéneros (hip hop con una etiqueta «soul», K-pop
   # con «electropop»). Medido en los 13.013 discos: 198 afectados; sin Robyn ni otros synth-pop con muchas etiquetas de baile.
-  ajenos_ratio: 1.5
-  ajenos_min: 4
   generos_ajenos: [k-pop, kpop, j-pop, jpop, c-pop, mandopop, edm, trap, trap edm, hip hop, hip-hop, hiphop, hip-hop/rap, rap, pop rap, r&b, rnb,
                    contemporary r&b, neo soul, hyperpop, reggaeton, latin pop, afrobeats, amapiano, house, electro house, bass house, techno,
                    trance, dubstep, drum and bass, uk garage, dance-pop, bubblegum bass, future bass, boy band, boy group, musical, club, teen pop, bubblegum pop, adult contemporary, adult contemporary music, contemporary pop/rock]
-  # Puntos de cada etiqueta según de dónde viene (fuente = la web que anuncia o reseña el disco).
-  pesos_origen: {fuente: 3, discogs: 3, bandcamp: 2, musicbrainz_top: 2, musicbrainz: 1, descripcion: 2,
-                 categoria: 1, wikidata: 2, lastfm: 2, itunes: 1, deezer: 2, theaudiodb: 1}
   # Un disco es "Destacado" con nota media >= este valor o con 3 reseñas o más.
   destacado_nota: 8.0
   # "Lo mejor del año": cuántas reseñas "imaginarias" con la nota media de todas se suman a cada
@@ -41,14 +33,6 @@ reglas:
     appalachian, celtic, traditional, power, speed, heavy, melodic, djent, math, post, black, viking, pagan, crust, dark, ebm,
     aor, glam, sleaze, southern, delta, piedmont, skiffle, zydeco, cajun, twang, old-time, fiddle, banjo, slide, harmonica,
     nwobhm, osdm, outrun, krautrock, kosmische, neofolk]
-  # Etiquetas de MusicBrainz que se miran (están ordenadas por votos).
-  max_etiquetas_musicbrainz: 8
-  # En descripciones de texto libre solo se buscan alias de 2+ palabras o con guion,
-  # para evitar falsos positivos ("western Pennsylvania").
-  alias_en_texto_min_palabras: 2
-  # Etiquetas genéricas que, con peso fuerte (fuente, MusicBrainz principal, Discogs...), suman su
-  # familia aunque el disco ya tenga otras ("blues" en un disco de soul-blues de una web de americana).
-  genericas_suman_familia: [country, blues]
 
 familias:
   country:

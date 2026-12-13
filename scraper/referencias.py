@@ -23,7 +23,7 @@ from .musicbrainz import MusicBrainz
 from .util import clave_nombre, normalizar, similitud
 
 
-def buscar_artista(mb: MusicBrainz, nombre: str) -> str | None:
+def buscar_artista(mb: MusicBrainz, nombre: str, umbral: float = 0.9) -> str | None:
     """MBID del artista por su nombre (cuando el título del disco no basta para encontrarlo)."""
     k = f"artnom:{clave(nombre)}"
     if k in mb.cache:
@@ -31,7 +31,7 @@ def buscar_artista(mb: MusicBrainz, nombre: str) -> str | None:
     d = mb._json("artist/?fmt=json&limit=5&query=" + urllib.parse.quote(f'artist:"{nombre}"'))
     if d is None:
         return None
-    mejor = next((a["id"] for a in d.get("artists", []) if similitud(clave(a.get("name")), clave(nombre)) >= 0.9), "")
+    mejor = next((a["id"] for a in d.get("artists", []) if similitud(clave(a.get("name")), clave(nombre)) >= umbral), "")
     mb.cache[k] = mejor
     return mejor or None
 
@@ -42,26 +42,72 @@ def clave(texto: str) -> str:
     return clave_nombre(texto)
 
 
-def leer_referencia(nav: Navegador, ref: dict) -> tuple[list[dict], str]:
+def urls_base(ref: dict, hoy: dt.date | None = None) -> list[str]:
+    """Direcciones de la lista: con `{anio}` en la url, la del año actual y, hasta el mes `meses_anio_anterior`
+    (p. ej. 6 = hasta junio), también la del año anterior (el 3 de enero «el año actual» aún casi no tiene discos)."""
+    hoy = hoy or dt.date.today()
+    if "{anio}" not in ref["url"]:
+        return [ref["url"]]
+    anios = [hoy.year]
+    if hoy.month <= int(ref.get("meses_anio_anterior", 0)):
+        anios.append(hoy.year - 1)
+    return [ref["url"].format(anio=a) for a in anios]
+
+
+def leer_listenbrainz(nav: Navegador, ref: dict, hoy: dt.date | None = None) -> tuple[list[dict], str]:
+    """Segunda referencia independiente (D.4.2): ListenBrainz «fresh releases» (API pública), álbumes de los últimos
+    `dias` días con alguna etiqueta. Es otro censo distinto de Metacritic: si uno falla el otro sigue avisando."""
+    from .radar import LB_FRESCOS
+    hoy = hoy or dt.date.today()
+    url = f"{LB_FRESCOS}?release_date={hoy.isoformat()}&days={int(ref.get('dias', 28))}&past=true&future=false&sort=release_date"
+    try:
+        r = nav.get(url, acepta="application/json")
+    except requests.RequestException as e:
+        return [], f"error de red: {type(e).__name__}"
+    except Bloqueado as e:
+        return [], f"bloqueada: {e}"
+    except Prohibido as e:
+        return [], f"robots.txt no lo permite: {e}"
+    if r.estado != 200:
+        return [], f"HTTP {r.estado}"
     vistos, items = set(), []
-    for n in range(1, int(ref.get("paginas", 1)) + 1):
-        url = ref["url"] + (ref.get("pagina", "").format(n=n) if n > 1 else "")
-        try:
-            r = nav.get(url)
-        except requests.RequestException as e:
-            return items, f"error de red en la página {n}: {type(e).__name__}"
-        except Bloqueado as e:
-            return items, f"bloqueada: {e}"
-        except Prohibido as e:
-            return items, f"robots.txt no lo permite: {e}"
-        if r.estado != 200:
-            return items, f"HTTP {r.estado} en la página {n}"
-        for m in re.finditer(ref["enlace"], r.texto):
-            k = (clave(m.group("artista")), clave(m.group("titulo")))
-            if k not in vistos:
-                vistos.add(k)
-                items.append({"artista": m.group("artista").replace("-", " "), "titulo": m.group("titulo").replace("-", " "),
-                              "clave": list(k), "url": url})
+    for x in (json.loads(r.texto).get("payload") or {}).get("releases", []):
+        if (x.get("release_group_primary_type") or "").lower() != "album" or not x.get("release_tags"):
+            continue
+        a, t = x.get("artist_credit_name") or "", x.get("release_name") or ""
+        k = (clave(a), clave(t))
+        if a and t and k not in vistos and clave(a) != clave("various artists"):
+            vistos.add(k)
+            items.append({"artista": a, "titulo": t, "clave": list(k), "url": url})
+    minimo = int(ref.get("minimo_items", 0))
+    if len(items) < minimo:
+        return items, f"aviso: solo {len(items)} discos (mínimo {minimo}); ¿cambió el formato?"
+    return items, "ok"
+
+
+def leer_referencia(nav: Navegador, ref: dict, hoy: dt.date | None = None) -> tuple[list[dict], str]:
+    if ref.get("tipo") == "listenbrainz":
+        return leer_listenbrainz(nav, ref, hoy)
+    vistos, items = set(), []
+    for base in urls_base(ref, hoy):
+        for n in range(1, int(ref.get("paginas", 1)) + 1):
+            url = base + (ref.get("pagina", "").format(n=n) if n > 1 else "")
+            try:
+                r = nav.get(url)
+            except requests.RequestException as e:
+                return items, f"error de red en la página {n}: {type(e).__name__}"
+            except Bloqueado as e:
+                return items, f"bloqueada: {e}"
+            except Prohibido as e:
+                return items, f"robots.txt no lo permite: {e}"
+            if r.estado != 200:
+                return items, f"HTTP {r.estado} en la página {n}"
+            for m in re.finditer(ref["enlace"], r.texto):
+                k = (clave(m.group("artista")), clave(m.group("titulo")))
+                if k not in vistos:
+                    vistos.add(k)
+                    items.append({"artista": m.group("artista").replace("-", " "), "titulo": m.group("titulo").replace("-", " "),
+                                  "clave": list(k), "url": url})
     minimo = int(ref.get("minimo_items", 0))
     if len(items) < minimo:
         return items, f"aviso: solo {len(items)} discos (mínimo {minimo}); ¿cambió el formato de la página?"
@@ -86,7 +132,7 @@ def main() -> int:
     def de_las_nuestras(generos: list[str]) -> bool:
         """Mira los géneros principales (los más votados), no cualquier etiqueta: el primero es nuestro,
         o lo son al menos la mitad de los cuatro primeros."""
-        top = [g for g in dict.fromkeys(generos)][:4]
+        top = [g for g in dict.fromkeys(generos)][:n_generos]
         return bool(top) and (nuestra(top[0]) or sum(map(nuestra, top)) * 2 >= len(top))
 
     discos = json.load(open(ruta(config["rutas"]["discos"]), encoding="utf-8"))
@@ -96,7 +142,12 @@ def main() -> int:
     descarte = {(clave(d["artista"]), clave(d["titulo"])): d["motivo"] for d in descartados}
     rx_reed = re.compile(config["reglas"]["reedicion"]) if config["reglas"].get("reedicion") else None
     cons = config.get("consolidacion") or {}
-    rx_extra = re.compile(r"(?i)\b(box set|super deluxe|special edition|anniversary|live recordings|the encore)\b")
+    rf = config.get("validacion") or {}
+    rx_extra = re.compile(rf.get("rx_extra") or r"(?!x)x")        # reglas fijas en data/config.yaml (D.4.4)
+    umbral_artista = float(rf.get("umbral_artista", 0.9))
+    n_generos, n_etiquetas = int(rf.get("generos_considerados", 4)), int(rf.get("etiquetas_guardadas", 8))
+    tope_mb = int(rf.get("max_consultas_mb", 0))          # 0 = todas; el modo humo lo limita (cada consulta a MusicBrainz cuesta ~3,6 s)
+    hechas_mb = 0
     salida = {"fecha": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "referencias": {}}
     for ref in refs:
         items, estado = leer_referencia(nav, ref)
@@ -109,11 +160,14 @@ def main() -> int:
                 it["resultado"] = "no_es_nuevo"           # reedición, caja, edición especial: fuera por norma
             elif k in descarte:
                 it["resultado"], it["motivo"] = "descartado", descarte[k]
+            elif tope_mb and hechas_mb >= tope_mb:
+                it["resultado"] = "sin_comprobar"           # tope de consultas de esta ejecución: ni perdido ni bien fuera
             else:
+                hechas_mb += 1
                 rg = mb.buscar(it["artista"], it["titulo"], completar=False)
-                ids = (rg or {}).get("artistas_id", [])[:2] or [x for x in [buscar_artista(mb, it["artista"])] if x]
+                ids = (rg or {}).get("artistas_id", [])[:2] or [x for x in [buscar_artista(mb, it["artista"], umbral_artista)] if x]
                 etiquetas = [e for a in ids[:1] for e in (mb.artista(a).get("generos") or mb.artista(a).get("etiquetas") or [])]
-                it["generos"] = etiquetas[:8]
+                it["generos"] = etiquetas[:n_etiquetas]
                 it["resultado"] = "perdido" if de_las_nuestras(etiquetas) else ("fuera_de_genero" if etiquetas else "sin_genero")
         mb.guardar()
         salida["referencias"][ref["id"]] = {"nombre": ref["nombre"], "estado": estado, "items": items,

@@ -30,7 +30,7 @@ def _montar(tmp):
     hoy = dt.date.today()
     reciente = hoy - dt.timedelta(days=10)
     antiguo = dt.date(hoy.year - 2, 3, 1)
-    for rel in ("data/config.yaml", "data/taxonomia.yaml", "data/mapeo_etiquetas.csv"):
+    for rel in ("data/config.yaml", "data/taxonomia.yaml", "data/clasificacion.yaml", "data/mapeo_etiquetas.csv"):
         os.makedirs(os.path.join(tmp, os.path.dirname(rel)), exist_ok=True)
         shutil.copy(os.path.join(RAIZ, rel), os.path.join(tmp, rel))
     with open(os.path.join(RAIZ, "data/fuentes.yaml"), encoding="utf-8") as f:
@@ -79,7 +79,7 @@ def test_cadena_completa(tmp_path):
     _ejecutar(tmp, "scraper.recoger", "--sin-mb", "--sin-bandcamp")
     _ejecutar(tmp, "scraper.clasificar")
     _ejecutar(tmp, "scraper.informe")
-    _ejecutar(tmp, "scraper.web")
+    _ejecutar(tmp, "scraper.web", "--permitir-ausentes")
 
     discos = json.load(open(os.path.join(tmp, "data/discos.json"), encoding="utf-8"))
     descartados = json.load(open(os.path.join(tmp, "data/descartados.json"), encoding="utf-8"))

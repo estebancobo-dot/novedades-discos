@@ -1,0 +1,21 @@
+# N9.102-P2: contrato de cada fase del pipeline con el almacén (scraper/almacen.py).
+#   lee:     lo que debe haber en el almacén, y no vacío, ANTES de ejecutar la fase  (almacen.exigir(fase))
+#   escribe: lo que debe haber quedado DESPUÉS de ejecutarla                         (almacen.verificar(fase))
+# Cada elemento es  tabla:<disco|candidato|descartado>  o  cache:<espacio>.
+# BORRADOR: sale de las rutas de data/config.yaml y del orden de scraper/pipeline.py; las fases aún no lo usan (P3+).
+# Se ajusta fase a fase al conectarlas, y tests/test_almacen.py comprueba que cada fase del pipeline tiene contrato.
+fases:
+  recoger:          {lee: [],                                  escribe: [tabla:candidato]}
+  enriquecer:       {lee: [tabla:candidato],                   escribe: [tabla:candidato]}
+  criticas:         {lee: [tabla:candidato],                   escribe: [cache:criticas_wikipedia]}
+  busqueda_inversa: {lee: [tabla:candidato],                   escribe: [tabla:candidato]}
+  clasificar:       {lee: [tabla:candidato],                   escribe: [tabla:disco]}
+  mapear:           {lee: [tabla:disco],                       escribe: [tabla:disco]}
+  clasificar_2:     {lee: [tabla:disco],                       escribe: [tabla:disco]}
+  artistas:         {lee: [tabla:disco],                       escribe: [cache:artistas]}
+  informe:          {lee: [tabla:disco],                       escribe: []}
+  portadas:         {lee: [tabla:disco],                       escribe: []}
+  web:              {lee: [tabla:disco, cache:artistas],       escribe: []}
+  referencias:      {lee: [tabla:disco],                       escribe: []}
+  validar:          {lee: [tabla:disco],                       escribe: []}
+  auditoria:        {lee: [tabla:disco],                       escribe: []}

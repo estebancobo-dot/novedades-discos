@@ -20,6 +20,7 @@ import os
 import urllib.parse
 
 from .clasificar import Taxonomia
+from . import cache_almacen
 from .config import cargar_yaml, ruta
 from .lectores import Item, ResultadoFuente
 from .util import normalizar
@@ -69,8 +70,7 @@ def artistas_de_interes(config: dict) -> tuple[set[str], set[str]]:
     """(ids de MusicBrainz, nombres normalizados) de los artistas de nuestras familias."""
     tax = Taxonomia(cargar_yaml(config["rutas"]["taxonomia"]))
     ids, nombres = set(), set()
-    p = ruta(config["rutas"]["cache_musicbrainz"])
-    cache = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    cache = cache_almacen.musicbrainz(config)      # N9.102-P3: del almacén (o del JSON si está apagado)
     for k, v in cache.items():
         if not k.startswith("art:"):
             continue
@@ -145,8 +145,7 @@ def leer_radar_deezer(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente
     guardan en `cache_radar_deezer` para no repetir la búsqueda cada semana."""
     res = ResultadoFuente(cfg["id"])
     _ids, nombres_norm = artistas_de_interes(config)
-    p = ruta(config["rutas"]["cache_musicbrainz"])
-    cache = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    cache = cache_almacen.musicbrainz(config)
     nombres = sorted({v.get("nombre") for k, v in cache.items() if k.startswith("art:") and v.get("nombre")
                       and normalizar(v.get("nombre")) in nombres_norm})
     lo = desde or hoy - dt.timedelta(days=45)
@@ -242,7 +241,12 @@ def leer_radar_listenbrainz(nav, cfg, hoy, desde=None, config=None) -> Resultado
         r = nav.get(url, acepta="application/json")
         res.paginas += 1
         if r.estado == 200:
-            for x in (json.loads(r.texto).get("payload") or {}).get("releases", []):
+            try:
+                lanzamientos = (json.loads(r.texto).get("payload") or {}).get("releases", [])
+            except ValueError:                  # cuerpo vacío o no JSON en 200: se salta esta ventana, no se tira toda la fuente
+                lanzamientos = []
+                res.ventanas_sin_json = getattr(res, "ventanas_sin_json", 0) + 1
+            for x in lanzamientos:
                 if (x.get("release_group_primary_type") or "").lower() != "album" or x.get("release_group_mbid") in vistos:
                     continue
                 if RX_GRABACION.match(x.get("release_name") or "") or normalizar(x.get("artist_credit_name")) == "various artists":
@@ -266,4 +270,6 @@ def leer_radar_listenbrainz(nav, cfg, hoy, desde=None, config=None) -> Resultado
             break
         fin += dt.timedelta(days=dias)
     res.detalle = f"{len(res.items)} álbumes de nuestros géneros o artistas entre {lo} y {hi}"
+    if getattr(res, "ventanas_sin_json", 0):
+        res.detalle += f" ({res.ventanas_sin_json} ventanas sin JSON válido, saltadas)"
     return res

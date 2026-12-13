@@ -31,6 +31,9 @@ fases:
   W21: [X138, X139]      # contraste de bordes de campos y foco del panel (N9.24, WCAG 1.4.11 y 2.4.11)
   W22: [X140]      # artista directo ligero y página estática por artista (N9.95, B1 y B2 de docs/web.md «Detalle de artista»)
   W23: [X141, X142, X143]      # artista directo sin previa ni listado entero, sitemap y compartir estático, contador «Filtros · N» (N9.96–N9.98)
+  W25: [X250, X251, X252, X253]      # página del artista frente a AllMusic/RYM/AOTY con datos existentes y estados claros (N9.99, docs/web.md «Detalle de artista» §5)
+  W26: [X270, X271, X272]      # auditoría N9.102-4 (W1 presupuesto y buscador, W2 hosts de imagen cerrados, W3 vistas que no se destruyen; docs/web.md «N9.102-4»)
+  W24: [X150, X151, X152, X153]      # listado y ficha frente a AllMusic, AOTY y RYM (N9.101–N9.103, docs/web.md «Listado y ficha, matriz frente a las referencias»)
   W18: [X120, X121, X122]      # cabecera en una fila, teclado y filtro «Reseñado por» (N9.12, N9.22, N9.62, docs/web.md)
 requisitos:
 - id: R1
@@ -1891,6 +1894,72 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X143
+- id: X250
+  texto: 'N9.99: la cabecera del artista dice el tipo de año (grupo: formado; persona: nacimiento), los años y el número de la discografía conocida, y enlaza a MusicBrainz, Deezer (solo con dato) y el lugar en el mapa (solo con ciudad), todos ≥ 44 px; sin foto de Deezer, o si no carga, sale un monograma y no un hueco'
+  origen: docs/web.md «Detalle de artista» §5 (AllMusic «Active/Born», NMT bandera y foto)
+  capa: web
+  comprobaciones:
+  - web:X250
+- id: X251
+  texto: 'N9.99: la discografía lleva una línea de tiempo de lanzamientos por año (una barra por año, coherente con la lista, con texto para lectores y sin desborde en móvil)'
+  origen: docs/web.md «Detalle de artista» §5 (AllMusic «Timeline»)
+  capa: web
+  comprobaciones:
+  - web:X251
+- id: X252
+  texto: 'N9.99: estados claros de la página del artista: sin origen ni año (lo dice), sin ficha en MusicBrainz (explica y enlaza a buscarlo), ficha que no llega por falta de red (aviso propio con «Reintentar») y relleno de su sitio mientras carga'
+  origen: docs/web.md «Detalle de artista» §5
+  capa: web
+  comprobaciones:
+  - web:X252
+- id: X253
+  texto: 'N9.99: los discos de la discografía que no tenemos enlazan a su ficha de MusicBrainz (release-group, noopener, ≥ 44 px) y la lista explica el punto de los que sí están en Cara A'
+  origen: docs/web.md «Detalle de artista» §5 (AllMusic, todas las filas se abren)
+  capa: web
+  comprobaciones:
+  - web:X253
+- id: X270
+  texto: 'N9.102-4.3 (W3): al pasar de la lista a un artista o a otra sección y volver (con «Atrás» o con la barra), la pantalla anterior no se destruye: vuelve con los mismos nodos e imágenes (0 nodos nuevos, 0 imágenes nuevas, sin rehacer HTML con innerHTML) y en el mismo punto de desplazamiento; si cambió lo guardado mientras se estaba fuera (seguir a un artista), se rehace en vez de enseñar la vieja'
+  origen: docs/web.md «N9.102-4» §3.1 y §4
+  capa: web
+  comprobaciones:
+  - web:X270
+- id: X271
+  texto: 'N9.102-4.2 (W2): las portadas solo salen de una lista cerrada de hosts (data/presupuesto_rendimiento.yaml → imagen_hosts) o de copias propias reducidas; una portada de revista sin copia (americana-uk.com pesó 836 KB) no se pide y el disco sale con el marcador neutro; una portada alternativa permitida pasa a principal'
+  origen: docs/web.md «N9.102-4» §3.4 y §5 (Próximos)
+  capa: web
+  comprobaciones:
+  - web:X271
+- id: X272
+  texto: 'N9.102-4.1 (W1): el presupuesto de rendimiento (primera pantalla, elementos del documento tras 3 desplazamientos, imagen más pesada ≤ 120 KB, hosts de imagen, buscador con resultados ≤ 200 ms) está en data/presupuesto_rendimiento.yaml y lo mide tests/e2e/fluidez.cjs, que falla si se empeora'
+  origen: docs/web.md «N9.102-4» §4 «Rendimiento como puerta» y §5 (Buscador)
+  capa: web
+  comprobaciones:
+  - web:X272
+- id: X150
+  texto: 'N9.101: la vista de lista añade a cada tarjeta el sello, el país y la frase de la mejor reseña con su medio (la cuadrícula no cambia), sin desborde y con letra ≥ 13 px'
+  origen: 'docs/web.md «Listado y ficha, matriz frente a las referencias»'
+  capa: web
+  comprobaciones:
+  - web:X150
+- id: X151
+  texto: 'N9.101: la tabla tiene las columnas Reseñas y País (ordenables; reseñas de mayor a menor primero); en móvil se ocultan las secundarias sin desborde'
+  origen: 'docs/web.md «Listado y ficha, matriz frente a las referencias»'
+  capa: web
+  comprobaciones:
+  - web:X151
+- id: X152
+  texto: 'N9.102: «Ordenar» está a la vista sobre los resultados (≥ 24 px), sincronizado con el del panel y con la URL'
+  origen: 'docs/web.md «Listado y ficha, matriz frente a las referencias»'
+  capa: web
+  comprobaciones:
+  - web:X152
+- id: X153
+  texto: 'N9.103: la ficha muestra la insignia «Destacado», el atajo a «N listas», la frase de la mejor reseña junto a la nota, el país y miniaturas en «Parecidos»'
+  origen: 'docs/web.md «Listado y ficha, matriz frente a las referencias»'
+  capa: web
+  comprobaciones:
+  - web:X153
 - id: P15
   texto: 'Cada fuente activa aporta algo propio (discos que ninguna otra tiene) y su lectura llega al inicio de la ventana; si no, se avisa para decidir si se apaga o se amplía'
   origen: data/tareas.yaml (N9.87), docs/arquitectura.md (N9.81-D, D.5)
@@ -1898,3 +1967,10 @@ requisitos:
   comprobaciones:
   - fuente_con_aporte_unico
   - lectura_llega_al_inicio_de_ventana
+  - frescura_fuente
+  - caida_de_items
+  - acierto_por_fuente
+  - estado_sin_novedades_o_aviso
+  - url_del_anio_en_curso
+  - terminos_de_uso_revisados
+  - robots_por_fuente
