@@ -377,6 +377,31 @@ persistencia:
 
 # Validación automática de todas las capas (scraper/validar.py). Umbrales de cada comprobación.
 validacion:
+  # N9.103-7.4: fase del pipeline que produce lo que mide cada capa de requisitos (la «dueña» a quien avisar); una capa que no
+  # está aquí se dueña a sí misma. Se puede fijar un requisito concreto con `duena:` en data/requisitos.yaml.
+  fase_duena_por_capa: {alcance: recoger, descubrimiento: recoger, fuentes: recoger, reglas: clasificar, clasificacion: clasificar,
+    datos: consolidar, informe: informe, web: web, publicacion: web, procesos: orquestacion, proceso: orquestacion,
+    validacion: validar, estudio: estado_del_arte}
+  # N9.103-4.2 / 4.3 / 4.5: muestra ciega de clasificación (data/revision_clasificacion.csv) y revisión de alias dudosos.
+  muestra_total: 330                    # filas de prueba ciega (python -m scraper.validar --muestra la construye con esta semilla)
+  muestra_semilla: 20261213
+  muestra_min_filas_subgenero: 6        # validar falla si un subgénero tiene menos filas de prueba
+  muestra_min_fuera: 40                 # y si hay menos «fuera» (descartados por género)
+  muestra_prueba_min_revisadas: 60      # con menos filas ciegas revisadas manda la muestra de calibración
+  metricas_precision_techo_min: 0.7     # aviso si el techo del intervalo de precisión de un subgénero (≥ 5 casos) baja de aquí
+  alias_revision_discos: 10             # discos por alias dudoso en data/revision_alias.csv
+  alias_revisados_min: 5
+  alias_acierto_min_pct: 70             # aviso semanal si un alias acierta menos
+  alias_dudosos:                        # los 9 de docs/arquitectura.md N9.103-4 §3.4
+    - {alias: "R&B", subgenero: soul-blues}
+    - {alias: industrial, subgenero: ebm}
+    - {alias: vaporwave, subgenero: synthwave}
+    - {alias: experimental, subgenero: experimental-rock}
+    - {alias: pop rock, subgenero: pop-rock}
+    - {alias: soft rock, subgenero: aor}
+    - {alias: glam rock, subgenero: glam-sleaze}
+    - {alias: nashville, subgenero: country-pop}
+    - {alias: gothic metal, subgenero: symphonic-metal}
   # N9.84/A12: un fichero de git pesa como mucho `limite_mib` (aviso de GitHub a 50 MiB, bloqueo a 100 MiB)
   tamano_ficheros: {limite_mib: 50, aviso_pct: 70, fallo_pct: 95}
   # Con la taxonomía de 9 familias (5-dic), una fuente de una familia también reseña estas otras (R13, coherencia con las fuentes)
