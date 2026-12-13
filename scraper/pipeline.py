@@ -27,6 +27,7 @@ import os
 import signal
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 
@@ -110,6 +111,34 @@ def ahora() -> str:
     return dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
 
 
+def identidad_ejecucion(modo: str | None = None) -> dict:
+    """N9.102-1d: quién escribió un estado, para poder comparar cargas. `id` es el de la Action (GITHUB_RUN_ID-intento) o, en local,
+    el inicio de la ejecución del pipeline (NOVEDADES_EJECUCION) o la hora; `rama` la de la Action o la de git."""
+    e = os.environ
+    id_ = f"{e['GITHUB_RUN_ID']}-{e.get('GITHUB_RUN_ATTEMPT', '1')}" if e.get("GITHUB_RUN_ID") else f"local-{e.get('NOVEDADES_EJECUCION') or ahora()}"
+    rama = e.get("GITHUB_REF_NAME") or e.get("GITHUB_HEAD_REF")
+    if not rama:
+        try:
+            rama = subprocess.run(["git", "rev-parse", "--abbrev-ref", "HEAD"], cwd=RAIZ, capture_output=True, text=True, timeout=10).stdout.strip() or None
+        except (OSError, subprocess.SubprocessError):
+            rama = None
+    out = {"id": id_, "rama": rama, "sha": (e.get("GITHUB_SHA") or "")[:10] or None, "fecha": ahora()}
+    if modo:
+        out["modo"] = modo
+    return out
+
+
+def sumar_servicios(volcados: list[dict]) -> dict[str, dict[str, int]]:
+    """Suma los contadores por web (red, cache, 304, 404_cache, errores) de varios volcados de fase."""
+    tot: dict[str, dict[str, int]] = {}
+    for v in volcados:
+        for host, c in (v or {}).items():
+            t = tot.setdefault(host, {})
+            for k, n in c.items():
+                t[k] = t.get(k, 0) + int(n)
+    return tot
+
+
 def cargar_estado(p: str) -> dict | None:
     if not os.path.exists(p):
         return None
@@ -132,7 +161,9 @@ def ejecucion_vigente(estado: dict | None, modo: str, hoy: dt.datetime, dias: in
 
 
 def nueva_ejecucion(modo: str) -> dict:
-    return {"modo": modo, "inicio": ahora(), "terminada": False, "fases": {}}
+    inicio = ahora()
+    os.environ["NOVEDADES_EJECUCION"] = inicio          # las fases (hijos) llevan la misma identidad
+    return {"modo": modo, "inicio": inicio, "terminada": False, "fases": {}, "ejecucion": identidad_ejecucion(modo)}
 
 
 def pendientes(estado: dict) -> list[tuple[str, str, list[str]]]:
@@ -258,11 +289,16 @@ def contar_ficheros_nuevos(carpeta: str, desde: float) -> int:
 def registrar_metricas(estado: dict, config: dict | None = None, maximo: int = 52) -> dict:
     """A7: añade esta ejecución al histórico data/metricas_carga.json (segundos y llamadas reales por fase). Devuelve el registro."""
     config = config if config is not None else cargar_config()
-    fases = {n: {"segundos": v.get("segundos", 0), "llamadas_nuevas": v.get("cache_nuevos", 0), "estado": v.get("estado")}
+    fases = {n: {"segundos": v.get("segundos", 0), "llamadas_nuevas": v.get("cache_nuevos", 0), "estado": v.get("estado"),
+                 **({"servicios": v["servicios"]} if v.get("servicios") else {})}      # N9.102-1a: red y caché por web en cada fase
              for n, v in (estado.get("fases") or {}).items() if v.get("segundos") is not None}
+    servicios = sumar_servicios([f.get("servicios") for f in fases.values()])
     reg = {"inicio": estado.get("inicio"), "fin": ahora(), "modo": estado.get("modo"), "terminada": bool(estado.get("terminada")),
-           "segundos": sum(f["segundos"] for f in fases.values()), "llamadas_nuevas": sum(f["llamadas_nuevas"] for f in fases.values()),
-           "fases": fases}
+           "ejecucion": estado.get("ejecucion"), "segundos": sum(f["segundos"] for f in fases.values()),
+           "llamadas_nuevas": sum(f["llamadas_nuevas"] for f in fases.values()),
+           "llamadas_red": sum(c.get("red", 0) for c in servicios.values()),
+           "llamadas_cache": sum(c.get("cache", 0) + c.get("304", 0) + c.get("404_cache", 0) for c in servicios.values()),
+           "servicios": servicios, "fases": fases}
     p = ruta((config.get("rutas") or {}).get("metricas_carga", "data/metricas_carga.json"))
     hist = cargar_estado(p)
     hist = hist if isinstance(hist, dict) and isinstance(hist.get("ejecuciones"), list) else {"ejecuciones": []}
@@ -378,6 +414,10 @@ def _main(args: list[str]) -> int:
         print(f"Ejecución a la carta: su estado va a {os.path.basename(p_estado)} (el de {os.path.basename(p_principal)} no se toca).", flush=True)
     _guardar(p_estado, estado)
     git = "--git" in args
+    os.environ["NOVEDADES_EJECUCION"] = estado.get("inicio") or ahora()
+    estado.setdefault("ejecucion", identidad_ejecucion(modo))
+    env_previo = dict(os.environ) if os.environ.get("NOVEDADES_METRICAS_FASE") else {}      # si ya viene dado (modo humo), no se pisa
+    carpeta_metricas = tempfile.mkdtemp(prefix="metricas_fases_")           # fuera del repositorio: no se guarda en git
     pc = _pers(config).get("punto_control") or {}
     espera_parada = float(pc.get("espera_parada_seg", 90))
     cada = float(pc.get("cada_minutos", 30)) * 60 if git else 0
@@ -406,10 +446,20 @@ def _main(args: list[str]) -> int:
             # A4: el estado `en_curso` llega a git ANTES de empezar la fase (si la carga muere, la diaria sabe dónde estaba)
             punto_de_control(f"Datos ({modo}): empieza la fase {nombre}", p_estado, config)
         t0 = time.time()
+        vol_fase = os.path.join(carpeta_metricas, f"{nombre}.json")           # N9.102-1a: contadores de red/caché que vuelca la fase al acabar
+        if "NOVEDADES_METRICAS_FASE" not in env_previo:
+            os.environ["NOVEDADES_METRICAS_FASE"] = vol_fase
         with SubidaPeriodica(cada, lambda: punto_de_control(f"Datos ({modo}): punto de control en la fase {nombre}", p_estado, config)):
             r = _correr(argv, espera_parada)
         fase = estado["fases"][nombre]
         fase.update({"fin": ahora(), "segundos": round(time.time() - t0)})
+        if "NOVEDADES_METRICAS_FASE" not in env_previo:
+            os.environ.pop("NOVEDADES_METRICAS_FASE", None)
+            vol = cargar_estado(vol_fase) or {}
+            if vol.get("hosts"):
+                fase["servicios"] = vol["hosts"]
+                fase["peticiones"] = vol.get("peticiones", 0)
+                estado["contadores"] = sumar_servicios([f.get("servicios") for f in estado["fases"].values()])
         try:
             fase["cache_nuevos"] = sum(contar_ficheros_nuevos(os.path.join(RAIZ, r), t0) for r in rutas_fuera_de_git(config))
         except Exception:                                   # noqa: BLE001 — una métrica nunca para la carga
