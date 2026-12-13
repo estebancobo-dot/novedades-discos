@@ -3367,5 +3367,20 @@ Reglas del contrato: toda etiqueta usada por una decisión aparece en `evidencia
 
 ### 8. Tareas nuevas propuestas (ids N9.102-2.x)
 
-Se devuelven al coordinador; no se han tocado `data/tareas.yaml`.
+Ids propuestos (el coordinador los apunta en `data/tareas.yaml`, cada una con `valida`):
+
+| Id | Qué | Cambios | Valida |
+|---|---|---|---|
+| N9.102-2.1 | Mapeo: genéricas nuestras que están «ninguno» pasan a genérica de familia | `mapeo_etiquetas.csv`, `mapear.py` | prueba: ninguna genérica queda «ninguno»; baja el nº de sin subgénero |
+| N9.102-2.2 | Mapeo con `tipo` y `confianza` | `clasificar.py`, `mapear.py`, `etiquetas_llm.py`, CSV | lectura retrocompatible; LLM < 0,6 se rehace |
+| N9.102-2.3 | Guardar `evidencia` y `motivo_sin_subgenero` por disco | `clasificar.py` | mismos subgéneros que antes en los 13.013 |
+| N9.102-2.4 | Contrato en `validar` (motivo y evidencia obligatorios) | `validar.py` | comprobación nueva en verde |
+| N9.102-2.5 | Política a `data/clasificacion.yaml` y calibración de pesos con la muestra | yaml, `clasificar.py`, prueba | cambiar un peso cambia el resultado; calibración sin desvío > 0,15 |
+| N9.102-2.6 | Modelo de fuentes distintas (interruptor) y comparación | `clasificar.py` | nuevo ≥ 85 % en la muestra |
+| N9.102-2.7 | Ampliar la muestra a 300 filas estratificadas | `revision_clasificacion.csv`, `validar.py` | ≥ 5 por subgénero; acierto por familia |
+| N9.102-2.8 | Una sola cifra de reseñas por disco y desglose por familia | `validar.py` | `discos_con_resena_pct` = 44,1 % hoy; objetivo ≥ 55 % |
+| N9.102-2.9 | Prueba de rendimiento de fuentes de reseña (sin red) sobre los 7.277 sin reseña | script en `scraper/`, informe | tabla fuente → discos ganados |
+| N9.102-2.10 | Agregadores: leer los 918 discos con agregador y añadir otros (con robots.txt) | `resenas.py`, `config.yaml` | reseñas de agregador > 191, sin bloqueos |
+| N9.102-2.11 | Quitar Last.fm/iTunes inertes y subir la cobertura de Discogs | `enriquecer.py`, config | etiquetas Discogs en > 17 % de discos |
+| N9.102-2.12 | Borrar `llm.py` y `migrar_taxonomia.py` con sus pruebas | scraper, tests | Pruebas verdes en GitHub |
 
