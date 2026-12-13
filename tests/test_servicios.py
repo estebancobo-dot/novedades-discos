@@ -308,7 +308,7 @@ def test_radar_deezer_mira_los_artistas_relacionados(tmp_path, monkeypatch):
     mb.write_text(json.dumps({"art:1": {"nombre": "Kacey Musgraves"}, "art:2": {"nombre": "Maren Morris"}}))
     monkeypatch.setattr(radar, "artistas_de_interes", lambda c: (set(), {"kacey musgraves", "maren morris"}))
     monkeypatch.setattr(radar, "ruta", lambda p: str(p))
-    config = {"rutas": {"cache_musicbrainz": str(mb), "cache_radar_deezer": str(tmp_path / "rd.json")}}
+    config = {"rutas": {"cache_musicbrainz": str(mb), "cache_radar_deezer": str(tmp_path / "rd.json"), "almacen": str(tmp_path / "nada.db")}}
     ids = {"kacey": 10, "maren": 20}
 
     def fn(u):

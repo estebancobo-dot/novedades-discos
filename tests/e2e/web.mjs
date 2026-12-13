@@ -182,7 +182,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   // U10: las primeras tarjetas ya vienen en la página (sin esperar a los datos) y son las mismas que pinta la web
   const htmlInicial = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
   const previa = [...htmlInicial.matchAll(/<button class="tarjeta"[^>]*>.*?<div class="t-titulo">([^<]*)</g)].map(m => m[1]);
-  const pintadas = await p.evaluate(() => [...document.querySelectorAll('[data-seccion="semana"] .t-titulo')].slice(0, 6).map(e => e.innerHTML));
+  const pintadas = await p.evaluate(n => [...document.querySelectorAll('[data-seccion="semana"] .t-titulo')].slice(0, n).map(e => e.innerHTML), previa.length);
   comprobar(previa.length >= 4 && previa.every((t, i) => t === pintadas[i]) && /<img [^>]*fetchpriority="high"/.test(htmlInicial),
     `las primeras ${previa.length} tarjetas ya vienen en la página y coinciden con "Esta semana"`, 'U10');
   // y la web reutiliza sus imágenes (no crea otras): la primera portada no espera a los datos

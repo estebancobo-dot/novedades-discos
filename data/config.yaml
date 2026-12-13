@@ -238,7 +238,8 @@ busqueda_inversa:
   dias_atras: 150          # discos de los últimos N días (y los próximos `dias_adelante`)
   dias_adelante: 0
   max_discos: 250
-  max_consultas: 1500      # por ejecución (a ≥ 2 s por web)
+  max_consultas: 300       # por ejecución (N9.103-3.1: tope bajo; sube cuando data/busqueda_inversa.json demuestre aciertos)
+  max_segundos: 900        # N9.103-3.1: pasado este tiempo la fase deja de preguntar y escribe su resumen
   reintento_dias: 30       # lo que no se encontró no se vuelve a preguntar hasta pasado este tiempo
   reintento_error_dias: 1  # un fallo pasajero (red, 5xx) se reintenta pronto, no a los 30 días (I3)
   sin_buscador_dias: 90    # una web sin buscador de WordPress (404 / no JSON) se deja este tiempo (I3)
@@ -550,3 +551,12 @@ humo:
     radar_deezer: {max_artistas: 40, vecinos: {activo: false}}
     radar_musicbrainz: {dias_adelante: 14}
     radar_listenbrainz: {dias_atras: 14, dias_adelante: 14}
+
+# Vigilante diario (scraper/vigilante.py, .github/workflows/vigilante.yml, N9.103-7.1): mira la rama `datos` y las ejecuciones sin depender
+# de que la carga viva; si algo va mal deja un comentario en la petición #30. Todos los umbrales son de aquí.
+vigilante:
+  datos_max_dias: 8              # fecha de la última recogida (estado_fuentes.fecha) más vieja que esto = datos viejos
+  ejecucion_a_medias_horas: 36   # una ejecución sin terminar (ni parcial reciente) más vieja que esto = a medias
+  volcado_max_dias: 14           # la caché del índice de MusicBrainz más vieja que esto, o ninguna = volcado sin construir
+  pasos_cache: ["caché"]         # un paso fallido de la última carga cuyo nombre contiene esto = caché sin guardar
+  pr_aviso: 30

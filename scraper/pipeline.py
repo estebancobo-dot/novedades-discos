@@ -289,6 +289,18 @@ def contar_ficheros_nuevos(carpeta: str, desde: float) -> int:
     return n
 
 
+def metricas_por_fuente(servicios: dict, config: dict) -> dict:
+    """N9.103-1.1: por fuente de recogida, sus peticiones (red/caché/304/hallados/no hallados, ms, bytes: las de su web) junto a lo que
+    aportó (items leídos, páginas). Las fuentes que comparten web repiten los números de la web."""
+    from urllib.parse import urlparse
+    est = cargar_estado(ruta(config["rutas"]["estado_fuentes"])) or {}
+    out = {}
+    for fid, f in (est.get("fuentes") or {}).items():
+        host = urlparse(f.get("web") or "").netloc
+        out[fid] = {"web": host, "items": f.get("items", 0), "paginas": f.get("paginas", 0), **(servicios.get(host) or {})}
+    return out
+
+
 def registrar_metricas(estado: dict, config: dict | None = None, maximo: int = 52) -> dict:
     """A7: añade esta ejecución al histórico data/metricas_carga.json (segundos y llamadas reales por fase). Devuelve el registro."""
     config = config if config is not None else cargar_config()
@@ -302,6 +314,10 @@ def registrar_metricas(estado: dict, config: dict | None = None, maximo: int = 5
            "llamadas_red": sum(c.get("red", 0) for c in servicios.values()),
            "llamadas_cache": sum(c.get("cache", 0) + c.get("304", 0) + c.get("404_cache", 0) for c in servicios.values()),
            "servicios": servicios, "fases": fases}
+    try:
+        reg["por_fuente"] = metricas_por_fuente(servicios, config)
+    except Exception:                                       # noqa: BLE001 — una métrica nunca para la carga
+        reg["por_fuente"] = {}
     p = ruta((config.get("rutas") or {}).get("metricas_carga", "data/metricas_carga.json"))
     hist = cargar_estado(p)
     hist = hist if isinstance(hist, dict) and isinstance(hist.get("ejecuciones"), list) else {"ejecuciones": []}
