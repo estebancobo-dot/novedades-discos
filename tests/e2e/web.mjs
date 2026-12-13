@@ -2614,6 +2614,58 @@ for (const [ancho, tope] of [[412, 0.06], [1280, 0.03]]) {
   }
   await ctx.close();
 }
+// X162 (N9.103-5.1): la página del artista enseña lo que ya recoge el código (final, género, miembros, miembro de, biografía con crédito, oyentes, alias);
+// cada bloque existe solo si hay dato. Se prueba con el fichero del artista adulterado (con todo / sin nada), así no depende de qué haya recogido la última carga.
+{
+  const dirA = path.join(RAIZ, 'data/artistas');
+  const clave = fs.readdirSync(dirA).filter(f => f.endsWith('.json') && f !== 'indice.json').find(f => { try { const x = JSON.parse(fs.readFileSync(path.join(dirA, f), 'utf8')); return x.artistas?.length === 1 && x.artistas[0].mbid && x.d?.length; } catch (e) { return false; } })?.replace(/\.json$/, '');
+  const base = JSON.parse(fs.readFileSync(path.join(dirA, `${clave}.json`), 'utf8'));
+  const sub = await (async () => { const d = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/base.json'), 'utf8')); return Object.values(d.familias).flatMap(f => f.grupos.flatMap(g => g.subs.map(s => s.id)))[0]; })();
+  const COMPLETA = { fin: 1999, tipo: 'Group', disuelto: undefined, genero: [sub], lb: 12345, alias: ['Alias Uno', 'Alias Dos'],
+    miembros: [{ m: '11111111-1111-1111-1111-111111111111', n: 'Miembro Uno', d: 1980, h: 1990 }, { m: '22222222-2222-2222-2222-222222222222', n: 'Miembro Dos', d: 1985 }],
+    miembro_de: [{ m: '33333333-3333-3333-3333-333333333333', n: 'Grupo Madre', d: 1970 }], colaboraciones: [{ m: '44444444-4444-4444-4444-444444444444', n: 'Colega' }],
+    bio: 'Biografía de prueba del artista.', bio_url: 'https://en.wikipedia.org/wiki/Prueba' };
+  const VACIOS = ['fin', 'disuelto', 'genero', 'lb', 'alias', 'miembros', 'miembro_de', 'colaboraciones', 'bio', 'bio_url'];
+  const abrir = async (modo) => {
+    const ctx = await ctxN9(412); const p = await ctx.newPage();
+    await ctx.route(`**/data/artistas/${clave}.json`, r => {
+      const x = JSON.parse(JSON.stringify(base)); const a = x.artistas[0];
+      for (const k of VACIOS) delete a[k];
+      if (modo === 'completa') Object.assign(a, COMPLETA);
+      r.fulfill({ contentType: 'application/json', body: JSON.stringify(x) });
+    });
+    await p.goto(`${BASE}?artista=${clave}`, { waitUntil: 'domcontentloaded' });
+    await p.waitForSelector('.a-nombre', { timeout: 30000 }); await p.waitForSelector('.a-origen:not(.a-cargando), .a-sin-dato', { timeout: 30000 }).catch(() => {});
+    await p.waitForTimeout(500);
+    const r = await p.evaluate(() => ({ bio: !!document.querySelector('[data-seccion="a-bio"]'), credito: document.querySelector('[data-seccion="a-bio"] a')?.href || '', texto: document.querySelector('[data-seccion="a-bio"]')?.innerText || '',
+      genero: document.querySelectorAll('[data-seccion="a-genero"] .chip').length, miembros: document.querySelectorAll('[data-seccion="a-miembros"] li').length, miembroDe: document.querySelectorAll('[data-seccion="a-miembro_de"] li').length,
+      colab: document.querySelectorAll('[data-seccion="a-colaboraciones"] li').length, alias: !!document.querySelector('[data-seccion="a-alias"]'), oyentes: !!document.querySelector('.a-oyentes'),
+      origen: document.querySelector('.artista-cab .a-origen')?.innerText || '', ficha: !!document.querySelector('[data-seccion="a-ficha"]'), titulosVacios: [...document.querySelectorAll('.a-ficha h3')].filter(h => !h.nextElementSibling || !h.nextElementSibling.children.length).length,
+      desborde: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
+    await ctx.close(); return r;
+  };
+  const con = await abrir('completa'), sin = await abrir('vacia');
+  comprobar(con.bio && /wikipedia\.org/.test(con.credito) && /CC BY-SA/.test(con.texto) && con.genero === 1 && con.miembros === 2 && con.miembroDe === 1 && con.colab === 1 && con.alias && con.oyentes && /1999/.test(con.origen) && con.desborde <= 0,
+    `N9.103-5.1: con dato, la página del artista enseña biografía con crédito, género, miembros, miembro de, colaboraciones, alias, oyentes y el final (${JSON.stringify(con)})`, 'X162');
+  comprobar(!sin.ficha && !sin.bio && !sin.genero && !sin.miembros && !sin.miembroDe && !sin.colab && !sin.alias && !sin.oyentes && !/1999|disuelto|fallec/.test(sin.origen) && con.titulosVacios === 0,
+    `N9.103-5.1: sin dato no hay ningún bloque ni título vacío (${JSON.stringify(sin)})`, 'X162');
+}
+// X163 (N9.103-6.5): el índice ya no lleva portada_alt (−8 %); si la portada principal falla, la web pide el respaldo al fichero del disco (data/d/<id>.json) y lo usa
+{
+  const ctx = await ctxN9(412); const p = await ctx.newPage();
+  const idx = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/discos.json'), 'utf8'));
+  const sinAlt = !idx.discos.some(d => 'portada_alt' in d);
+  const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
+  await ctx.route('https://coverartarchive.org/**', r => r.fulfill({ contentType: 'image/png', body: PNG }));
+  await ctx.route('**/data/d/*.json', async r => { const x = await (await r.fetch()).json(); x.f = { ...(x.f || {}), portada_alt: 'caa:00000000-0000-0000-0000-000000000000' }; r.fulfill({ contentType: 'application/json', body: JSON.stringify(x) }); });
+  await listoN9(p);
+  const id = await p.evaluate(() => { const i = [...document.querySelectorAll('#contenido .tarjeta[data-id] .portada img')].find(x => x.src); return i?.closest('[data-id]').dataset.id; });
+  await p.evaluate(i => { const img = document.querySelector(`#contenido .tarjeta[data-id="${i}"] .portada img`); img.removeAttribute('srcset'); img.removeAttribute('data-alt'); img.src = 'img/no-existe/x.webp'; }, id);
+  await p.waitForFunction(i => /coverartarchive\.org/.test(document.querySelector(`#contenido .tarjeta[data-id="${i}"] .portada img`)?.src || ''), id, { timeout: 8000 }).catch(() => {});
+  const usa = await p.evaluate(i => document.querySelector(`#contenido .tarjeta[data-id="${i}"] .portada img`)?.src || '', id);
+  comprobar(sinAlt && /coverartarchive\.org/.test(usa), `N9.103-6.5: el índice no lleva portada_alt (${sinAlt}) y, si la portada falla, se usa el respaldo del fichero del disco (${usa.slice(0, 60)})`, 'X163');
+  await ctx.close();
+}
 // X102 (N9.78): presupuesto de la carga de la portada (data/presupuesto_rendimiento.yaml): peso y nº de peticiones hasta ver los datos
 {
   const pres = Object.fromEntries(fs.readFileSync(path.join(RAIZ, '../data/presupuesto_rendimiento.yaml'), 'utf8').split('\n').map(l => l.match(/^(\w+):\s*(\d+)/)).filter(Boolean).map(m => [m[1], +m[2]]));

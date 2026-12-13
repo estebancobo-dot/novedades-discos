@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**609 tareas** · pendientes 331 · en curso 139 · hechas 139
+**609 tareas** · pendientes 327 · en curso 143 · hechas 139
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -353,11 +353,11 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 342 | N9.102-4.2 | Hosts de imagen cerrados y portada propia redimensionada (quita ~1 MB de Próximos). | pendiente | — | **sí** |  | después |
 | 343 | N9.102-4.3 | Vistas hermanas que no se destruyen al cambiar de sección o volver con «Atrás». | pendiente | — | **sí** |  | después |
 | 344 | N9.102-4.4 | primera.json incrustado en el HTML (24 discos, 6 campos). | en_curso | — | **sí** |  | después |
-| 345 | N9.102-4.5 | Ficha por disco (d/<id>.json) y reutilizar la portada de la tarjeta. | pendiente | — | **sí** |  | después |
+| 345 | N9.102-4.5 | Ficha por disco (d/<id>.json) y reutilizar la portada de la tarjeta. | en_curso | — | **sí** |  | después |
 | 346 | N9.102-4.6 | Partir app.js en módulos ES con import() por pantalla. | pendiente | — | **sí** |  | después |
 | 347 | N9.102-4.7 | Ventana de tarjetas del listado (quita las lejanas, huecos de altura conocida). | pendiente | — | **sí** |  | después |
 | 348 | N9.102-4.8 | Artista con portada y nota por álbum, orden por año y «mejor valorado». | pendiente | — | **sí** |  | después |
-| 349 | N9.102-4.9 | Índice anual en columnas y Lo mejor paginado; buscar.json mínimo bajo demanda. | pendiente | — | **sí** |  | después |
+| 349 | N9.102-4.9 | Índice anual en columnas y Lo mejor paginado; buscar.json mínimo bajo demanda. | en_curso | — | **sí** |  | después |
 | 350 | N9.102-4.10 | CSS por pantalla y borrado de lo que la cobertura confirme muerto. | pendiente | — | **sí** |  | después |
 | 351 | N9.102-4.11 | View Transitions entre ficha, artista y lista con respaldo y prefers-reduced-motion. | pendiente | — | **sí** |  | después |
 | 352 | N9.102-1a | Medir antes de tocar: que una carga escriba metricas_carga.json real y que busqueda_inversa guarde su caché y resumen en datos. | pendiente | — | **sí** |  | después |
@@ -398,7 +398,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 387 | N9.103-2.13 | Otra vía de idioma para los 4.608 discos sin él (Bandcamp, Discogs, texto de reseña). | pendiente | — | **sí** |  | después |
 | 388 | N9.103-2.14 | Cortacircuitos por servicio ante 5xx repetidos y aviso si TheAudioDB cierra su clave pública. | pendiente | — | **sí** |  | después |
 | 389 | N9.103-2.15 | Mover etiquetas_extra.json y bandcamp.json al almacén y borrar el volcado duplicado. | pendiente | N9.102-P4 | no |  | después |
-| 390 | N9.103-5.1 | Pintar en la página del artista lo que ya produce el código (miembros, miembro de, biografía con crédito, fin, género, oyentes, alias). | pendiente | — | **sí** |  | después |
+| 390 | N9.103-5.1 | Pintar en la página del artista lo que ya produce el código (miembros, miembro de, biografía con crédito, fin, género, oyentes, alias). | en_curso | — | **sí** |  | después |
 | 391 | N9.103-5.2 | Que la carga produzca parecidos_artistas.json, artistas_indice.json y bio_artistas.json en datos y validar falle si faltan. | pendiente | — | **sí** |  | después |
 | 392 | N9.103-5.3 | Una sola petición de ficha de MusicBrainz para recoger y artistas (con artist-rels): hoy ~8.118 peticiones y 2,5 h evitables. | pendiente | — | **sí** |  | después |
 | 393 | N9.103-5.4 | Tablas de artista, campo con procedencia, discografía, fama, parecido y trabajo en el almacén, con doble escritura. | pendiente | N9.102-P4 | no |  | después |
@@ -418,7 +418,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 407 | N9.103-6.4 | Tabla portada en el almacén con ancho, alto y bytes. | pendiente | N9.102-P4 | no |  | después |
 | 408 | N9.103-6.5 | Dejar de guardar portada_alt y portada_grande (12 % del índice). | en_curso | — | **sí** |  | después |
 | 409 | N9.103-6.6 | No desplegar data/discos.json (5 MB que la web nunca pide). | en_curso | — | **sí** |  | después |
-| 410 | N9.103-6.7 | Páginas d/ con contenido real, canonical y entrada en el sitemap. | pendiente | — | **sí** |  | después |
+| 410 | N9.103-6.7 | Páginas d/ con contenido real, canonical y entrada en el sitemap. | en_curso | — | **sí** |  | después |
 | 411 | N9.103-6.8 | tests/vectores_web.json leído por pytest y por node: Python y JS no se apartan. | pendiente | — | **sí** |  | después |
 | 412 | N9.103-6.9 | Sacar métricas a scraper/metricas.py y partir web.main en exportadores sin globales. | pendiente | — | **sí** |  | después |
 | 413 | N9.103-6.10 | Campo esquema en cada JSON, manifiesto.json y presupuesto de bytes por tipo de fichero. | pendiente | — | **sí** |  | después |
@@ -2187,11 +2187,11 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.102-4.2 | Hosts de imagen cerrados y portada propia redimensionada (quita ~1 MB de Próximos). | scraper/web.py, site/app.js | Ninguna imagen > 120 KB en el recorrido; prueba que falla si aparece un host de portada nuevo. | pendiente |
 | N9.102-4.3 | Vistas hermanas que no se destruyen al cambiar de sección o volver con «Atrás». | site/app.js, site/index.html, site/styles.css | Volver a la lista crea 0 imágenes nuevas y conserva el scroll. | pendiente |
 | N9.102-4.4 | primera.json incrustado en el HTML (24 discos, 6 campos). | scraper/web.py, site/index.html, site/app.js | Primera pantalla completa sin JS y ≤ 150 KB hasta ella. | en_curso |
-| N9.102-4.5 | Ficha por disco (d/<id>.json) y reutilizar la portada de la tarjeta. | scraper/web.py, site/app.js | Abrir ficha = 1 petición JSON ≤ 6 KB y 0 portadas nuevas. | pendiente |
+| N9.102-4.5 | Ficha por disco (d/<id>.json) y reutilizar la portada de la tarjeta. | scraper/web.py, site/app.js | Abrir ficha = 1 petición JSON ≤ 6 KB y 0 portadas nuevas. | en_curso |
 | N9.102-4.6 | Partir app.js en módulos ES con import() por pantalla. | site/app.js, site/sw.js | JS inicial ≤ umbral fijado en la tarea 1. | pendiente |
 | N9.102-4.7 | Ventana de tarjetas del listado (quita las lejanas, huecos de altura conocida). | site/app.js, site/styles.css | ≤ 1.500 nodos tras 3 scrolls; sin saltos de scroll. | pendiente |
 | N9.102-4.8 | Artista con portada y nota por álbum, orden por año y «mejor valorado». | site/app.js, site/styles.css, scraper/web.py | ?artista= ≤ 80 KB y las 12 primeras filas con portada visible. | pendiente |
-| N9.102-4.9 | Índice anual en columnas y Lo mejor paginado; buscar.json mínimo bajo demanda. | scraper/web.py, site/app.js | Lo mejor ≤ 40 KB y ≤ 50 imágenes; buscador sin bajar el índice grande. | pendiente |
+| N9.102-4.9 | Índice anual en columnas y Lo mejor paginado; buscar.json mínimo bajo demanda. | scraper/web.py, site/app.js | Lo mejor ≤ 40 KB y ≤ 50 imágenes; buscador sin bajar el índice grande. | en_curso |
 | N9.102-4.10 | CSS por pantalla y borrado de lo que la cobertura confirme muerto. | site/styles.css, site/index.html | Cobertura en 3 anchos; tamaño máximo de CSS como prueba. | pendiente |
 | N9.102-4.11 | View Transitions entre ficha, artista y lista con respaldo y prefers-reduced-motion. | site/app.js, site/styles.css | Sin destellos por fotogramas en el cambio de pantalla (fluidez.cjs). | pendiente |
 | N9.102-1a | Medir antes de tocar: que una carga escriba metricas_carga.json real y que busqueda_inversa guarde su caché y resumen en datos. | scraper/pipeline.py, scraper/busqueda_inversa.py, data/config.yaml | La próxima carga deja metricas_carga.json y cache/busqueda_inversa.json en datos. | pendiente |
@@ -2232,7 +2232,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.103-2.13 | Otra vía de idioma para los 4.608 discos sin él (Bandcamp, Discogs, texto de reseña). | scraper/recoger.py, scraper/enriquecer.py | Sin idioma < 2.000. | pendiente |
 | N9.103-2.14 | Cortacircuitos por servicio ante 5xx repetidos y aviso si TheAudioDB cierra su clave pública. | scraper/enriquecer.py | Prueba con 5xx simulados. | pendiente |
 | N9.103-2.15 | Mover etiquetas_extra.json y bandcamp.json al almacén y borrar el volcado duplicado. | scraper/cache_almacen.py, scraper/enriquecer.py, scraper/bandcamp.py, scraper/volcado_mb.py | Pruebas verdes y ficheros fuera de datos. | pendiente |
-| N9.103-5.1 | Pintar en la página del artista lo que ya produce el código (miembros, miembro de, biografía con crédito, fin, género, oyentes, alias). | site/app.js, site/styles.css, scraper/web.py | web.mjs: cada bloque aparece con dato y no existe sin dato. | pendiente |
+| N9.103-5.1 | Pintar en la página del artista lo que ya produce el código (miembros, miembro de, biografía con crédito, fin, género, oyentes, alias). | site/app.js, site/styles.css, scraper/web.py | web.mjs: cada bloque aparece con dato y no existe sin dato. | en_curso |
 | N9.103-5.2 | Que la carga produzca parecidos_artistas.json, artistas_indice.json y bio_artistas.json en datos y validar falle si faltan. | scraper/artistas.py, scraper/validar.py | Los tres ficheros existen tras una carga. | pendiente |
 | N9.103-5.3 | Una sola petición de ficha de MusicBrainz para recoger y artistas (con artist-rels): hoy ~8.118 peticiones y 2,5 h evitables. | scraper/musicbrainz.py, scraper/artistas.py | 0 peticiones a artist/ para los 8.118 ya guardados. | pendiente |
 | N9.103-5.4 | Tablas de artista, campo con procedencia, discografía, fama, parecido y trabajo en el almacén, con doble escritura. | scraper/almacen.py, scraper/artistas.py | Mismos 8.118 artistas y campos que los JSON, fila a fila. | pendiente |
@@ -2252,7 +2252,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.103-6.4 | Tabla portada en el almacén con ancho, alto y bytes. | scraper/almacen.py, scraper/portadas.py | Mismos 12.077 discos con portada antes y después. | pendiente |
 | N9.103-6.5 | Dejar de guardar portada_alt y portada_grande (12 % del índice). | scraper/web.py, site/app.js | Índice −12 % y prueba e2e de portada de respaldo en verde. | en_curso |
 | N9.103-6.6 | No desplegar data/discos.json (5 MB que la web nunca pide). | scraper/web.py | site/ baja 5 MB y web.mjs en verde. | en_curso |
-| N9.103-6.7 | Páginas d/ con contenido real, canonical y entrada en el sitemap. | scraper/web.py | Cada d/ tiene h1 y canonical y está en el sitemap. | pendiente |
+| N9.103-6.7 | Páginas d/ con contenido real, canonical y entrada en el sitemap. | scraper/web.py | Cada d/ tiene h1 y canonical y está en el sitemap. | en_curso |
 | N9.103-6.8 | tests/vectores_web.json leído por pytest y por node: Python y JS no se apartan. | tests/vectores_web.json, tests/test_vectores_web.py, tests/e2e/web.mjs | Falla si Python y JS difieren en una de las 7 funciones duplicadas. | pendiente |
 | N9.103-6.9 | Sacar métricas a scraper/metricas.py y partir web.main en exportadores sin globales. | scraper/web.py, scraper/metricas.py | Salida idéntica byte a byte; empezar midiendo con cProfile. | pendiente |
 | N9.103-6.10 | Campo esquema en cada JSON, manifiesto.json y presupuesto de bytes por tipo de fichero. | scraper/web.py | La generación falla si un tipo se pasa de su presupuesto. | pendiente |

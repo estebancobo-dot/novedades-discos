@@ -42,7 +42,7 @@ def trozo_ficha(id_: str) -> int:
 
 # Campos que solo usa la ficha: van en site/data/fichas/AAAA-MM-NN.json, no en el índice.
 CAMPOS_FICHA = ("confianza", "confianza_n", "portada_grande", "pistas", "idioma", "deezer_id", "dicen", "resenas", "fuentes", "enlaces", "etiquetas",
-                "canciones", "oyentes", "puesto_anio", "creditos")
+                "canciones", "oyentes", "puesto_anio", "creditos", "portada_alt")          # N9.103-6.5: el respaldo de la portada ya no va en el índice (−8 %): la web lo pide solo si la portada falla
 
 
 # Datos opcionales del artista que añade otro agente (artistas.py): si están se llevan al fichero del artista, si no no pasa nada
@@ -426,6 +426,8 @@ def main():
     medios = medios_filtro(discos, salida, cfg_fuentes, int((cfg_web.get("filtro_medios") or {}).get("minimo_discos", 200)))     # N9.62
     for d in salida:
         det = {k: d[k] for k in CAMPOS_FICHA if d.get(k) not in (None, [], {})}
+        if det.get("portada_alt"):
+            det["portada_alt"] = compactar_portada(det["portada_alt"])
         fichas.setdefault(f'{d["fecha"][:7]}-{trozo_ficha(d["id"]):02d}', {})[d["id"]] = det
         # los puntos (interes) no van en el índice: la web los calcula con la fama y los cortes de cada nivel
         indice.append(compactar({**{k: v for k, v in d.items() if k not in CAMPOS_FICHA and k != "interes"}, "n_resenas": len(d["resenas"])}))
@@ -654,15 +656,19 @@ def _paginas_artista_html(base: str, grupos: dict, por_clave: dict, maximo_lista
             f.write(html_a)
         claves.append(k)
         n += 1
+    _CLAVES_ARTISTAS[:] = claves
     escribir_sitemap(base, claves)
     return n
 
 
-def escribir_sitemap(base: str, claves: list[str]) -> int:
-    """N9.97: `site/sitemap.xml` con la portada y todas las páginas `a/<clave>.html` (las direcciones llevan URL_WEB: un sitemap pide direcciones
+_CLAVES_ARTISTAS: list[str] = []          # las páginas a/<clave>.html de la última generación: _paginas_disco las repite al escribir el sitemap con las de disco
+
+
+def escribir_sitemap(base: str, claves: list[str], ids_disco: list[str] | None = None) -> int:
+    """N9.97: `site/sitemap.xml` con la portada y todas las páginas `a/<clave>.html` y `d/<id>.html` (las direcciones llevan URL_WEB: un sitemap pide direcciones
     completas), y `robots.txt` que lo señala. Devuelve cuántas direcciones lista."""
     raiz = URL_WEB or ""
-    urls = [raiz or "./"] + [f"{raiz}a/{k}.html" for k in sorted(claves)]
+    urls = [raiz or "./"] + [f"{raiz}a/{k}.html" for k in sorted(claves)] + [f"{raiz}d/{i}.html" for i in sorted(ids_disco or [])]          # N9.103-6.7: también las fichas
     with open(os.path.join(base, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                 + "".join(f"<url><loc>{escape(u)}</loc></url>\n" for u in urls) + "</urlset>\n")
@@ -819,7 +825,9 @@ def _absoluta(u: str | None) -> str | None:
 
 def _paginas_disco(base: str, discos: list[dict], idioma: str) -> int:
     """Una página por disco (site/d/<id>.html) para compartirla: lleva el título, la nota y la portada para
-    la vista previa de WhatsApp, Telegram o las redes, y abre la ficha del disco en la web."""
+    la vista previa de WhatsApp, Telegram o las redes, y abre la ficha del disco en la web. N9.103-6.7: con contenido propio (h1, artista, fecha, sello,
+    nota y una frase del resumen), `canonical` (con URL_WEB) y entrada en el sitemap; sin `meta refresh` (quien rastrea la página ve su contenido; el
+    navegador pasa a la ficha con JavaScript, y sin él queda el enlace)."""
     carpeta = _carpeta_nueva(base, "d")
     for d in discos:
         nombre = f"{d['artista']} – {d['titulo']}"
@@ -828,6 +836,10 @@ def _paginas_disco(base: str, discos: list[dict], idioma: str) -> int:
         desc = " · ".join(p for p in partes if p)
         img = _absoluta(d.get("portada_grande") or d.get("portada"))
         destino = f"../#disco={d['id']}"
+        k_art = clave_archivo(d["artista"])
+        frase = next(iter(d.get("dicen") or []), "")
+        cuerpo = (f'<p>{escape(d["artista"])} · {escape(desc)}</p>' + (f'<p>{escape(frase)}</p>' if frase else "")
+                  + (f'<p><a href="../a/{k_art}.html">{escape(d["artista"])}</a></p>' if k_art else ""))
         meta = [f'<meta property="og:type" content="music.album">',
                 f'<meta property="og:title" content="{escape(nombre, {chr(34): "&quot;"})}">',
                 f'<meta property="og:description" content="{escape(desc, {chr(34): "&quot;"})}">',
@@ -842,11 +854,12 @@ def _paginas_disco(base: str, discos: list[dict], idioma: str) -> int:
         html_d = (f'<!doctype html><html lang="{idioma}"><head><meta charset="utf-8">'
                   f'<meta name="viewport" content="width=device-width, initial-scale=1">'
                   f'<title>{escape(nombre)} · Cara A</title>{"".join(meta)}'
-                  f'<meta http-equiv="refresh" content="0; url={destino}">'
                   f'<script>location.replace("../" + location.search + "#disco={d["id"]}")</script>'
-                  f'</head><body><a href="{destino}">{escape(nombre)}</a></body></html>')
+                  f'</head><body><h1>{escape(d["titulo"])}</h1>{cuerpo}'
+                  f'<p><a href="{destino}">{escape(nombre)} · Cara A</a></p></body></html>')
         with open(os.path.join(carpeta, f"{d['id']}.html"), "w", encoding="utf-8") as f:
             f.write(html_d)
+    escribir_sitemap(base, _CLAVES_ARTISTAS, [d["id"] for d in discos])
     return len(discos)
 
 

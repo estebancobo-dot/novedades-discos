@@ -336,7 +336,15 @@ function portadaFallida(img) {
     img.src = img.classList.contains("grande") ? actual.replace(/\.webp$/, ".jpg") : actual.replace(/\/\d+x\d+-000000-80-0-0\.webp$/, "/250x250-000000-80-0-0.jpg"); return;
   }
   const alt = img.dataset.alt;
-  if (alt && img.src !== alt) { img.removeAttribute("data-alt"); img.removeAttribute("srcset"); img.src = alt; } else img.remove();
+  if (alt && img.src !== alt) { img.removeAttribute("data-alt"); img.removeAttribute("srcset"); img.src = alt; return; }
+  // N9.103-6.5: el índice ya no lleva la portada de respaldo; está en el fichero del disco (data/d/<id>.json) y se pide solo cuando la principal falla
+  const id = img.closest("[data-id]")?.dataset.id;
+  if (id && !img.dataset.respaldo && typeof datosDisco === "function") {
+    img.dataset.respaldo = "1";
+    datosDisco(id).then(x => { const r = imagenPermitida(expandirPortada(x?.f?.portada_alt)); if (r && r !== img.src && img.isConnected) { img.removeAttribute("srcset"); img.src = r; } else img.remove(); }, () => img.remove());
+    return;
+  }
+  img.remove();
 }
 window.portadaFallida = portadaFallida;
 
@@ -1004,6 +1012,10 @@ function lineaOrigen(a, conAviso = false) {
     if (["Group", "Orchestra", "Choir"].includes(a.tipo)) partes.push(esc(t("artista.formado", { anio: a.inicio })));
     else if (a.tipo === "Person") partes.push(esc(t("artista.nacimiento", { anio: a.inicio })));
   }
+  // N9.103-5.1: el final de la trayectoria (MusicBrainz): el año si lo hay; si solo dice que terminó, sin año
+  const grupo = ["Group", "Orchestra", "Choir"].includes(a.tipo);
+  if (a.fin) partes.push(esc(t(grupo ? "artista.fin_grupo" : a.tipo === "Person" ? "artista.fin_persona" : "artista.fin_otro", { anio: a.fin })));
+  else if (a.disuelto) partes.push(esc(t(grupo ? "artista.fin_grupo_sin" : a.tipo === "Person" ? "artista.fin_persona_sin" : "artista.fin_otro_sin")));
   if (!partes.length && conAviso) return `<p class="a-origen a-sin-dato" data-seccion="a-sin-origen">${t("artista.sin_origen_dato")}</p>`;      // estado claro, no silencio
   return partes.length ? `<p class="a-origen">${partes.join(" · ")}</p>` : "";
 }
@@ -1014,6 +1026,27 @@ function lineaActividad(a) {
   if (!an.length) return "";
   const d = Math.min(...an), h = Math.max(...an);
   return `<p class="a-activo" data-seccion="a-activo">${esc(t("artista.activo", { n: (a.discografia || []).length, rango: d === h ? String(d) : `${d}–${h}` }))}</p>`;
+}
+// N9.103-5.1: lo que el código ya recoge de cada artista y la página no enseñaba. Cada bloque sale solo si hay dato (nunca un título vacío ni «sin datos»).
+const anosRel = x => x.d && x.h ? `${x.d}–${x.h}` : x.d ? `${x.d}–` : x.h ? `–${x.h}` : "";
+function listaRel(clave, lista) {
+  if (!Array.isArray(lista) || !lista.length) return "";
+  return `<div class="a-rel" data-seccion="a-${clave}"><h3>${esc(t("artista." + clave))}</h3><ul class="a-gente">${lista.filter(x => x && x.n).map(x =>
+    `<li>${x.m ? `<a class="a-enl" href="https://musicbrainz.org/artist/${enc(x.m)}" target="_blank" rel="noopener">${esc(x.n)}</a>` : esc(x.n)}${anosRel(x) ? ` <small>${esc(anosRel(x))}</small>` : ""}</li>`).join("")}</ul></div>`;
+}
+const oyentesArtista = a => a && a.lb > 0 ? ` · <span class="a-oyentes" title="${esc(t("artista.oyentes_tip"))}">${esc(t("artista.oyentes", { n: FMT.num.format(a.lb) }))}</span>` : "";
+function fichaArtista(a) {
+  if (!a) return "";
+  const gen = (Array.isArray(a.genero) ? a.genero : []).filter(g => SUB[g]);
+  const alias = (Array.isArray(a.alias) ? a.alias : []).filter(Boolean);
+  const bio = typeof a.bio === "string" && a.bio.trim() ? a.bio.trim() : "";
+  const url = typeof a.bio_url === "string" && /^https:\/\/[a-z-]+\.wikipedia\.org\//.test(a.bio_url) ? a.bio_url : "";
+  const h = [
+    bio ? `<div class="a-bio" data-seccion="a-bio"><p>${esc(bio)}</p><p class="aviso">${esc(t("artista.bio_fuente"))}${url ? ` <a href="${esc(url)}" target="_blank" rel="noopener">Wikipedia</a>` : " Wikipedia"} · CC BY-SA 4.0</p></div>` : "",
+    gen.length ? `<div class="a-rel" data-seccion="a-genero"><h3>${esc(t("artista.genero"))}</h3><div class="chips">${gen.map(g => `<button class="chip chip-sm" data-filtro-sub="${esc(g)}">${esc(nombreSub(g))}</button>`).join("")}</div></div>` : "",
+    listaRel("miembros", a.miembros), listaRel("miembro_de", a.miembro_de), listaRel("colaboraciones", a.colaboraciones),
+    alias.length ? `<p class="a-alias" data-seccion="a-alias">${esc(t("artista.alias", { nombres: alias.join(", ") }))}</p>` : ""].join("");
+  return h ? `<div class="a-ficha" data-seccion="a-ficha">${h}${a.miembros || a.miembro_de || a.colaboraciones ? `<p class="aviso">${esc(t("artista.rel_fuente"))}</p>` : ""}</div>` : "";
 }
 function tipoDisco(x) {
   const sec = x.sec || [];
@@ -1161,12 +1194,12 @@ function pintarArtista(lista, main) {
     <h1 class="a-nombre" tabindex="-1">${esc(nombre)}</h1>
     ${!cargada ? `<p class="a-origen a-cargando" aria-busy="true"><span class="sr">${t("artista.cargando_ficha")}</span></p>`
       : unico ? lineaOrigen(unico, true) : homonimos.length > 1 ? `<p class="a-origen">${t("artista.homonimos", { n: homonimos.length })}</p>` : ""}
-    <p class="a-datos">${t("artista.n_cara_a", { n: ds.length })}${media != null ? ` · ${t("artista.nota_media", { n: nota1(media) })}` : ""}${sellos.length ? `<span class="a-sello"> · ${esc(sellos.join(", "))}</span>` : ""}${fansArtista(dzA)}</p>
+    <p class="a-datos">${t("artista.n_cara_a", { n: ds.length })}${media != null ? ` · ${t("artista.nota_media", { n: nota1(media) })}` : ""}${sellos.length ? `<span class="a-sello"> · ${esc(sellos.join(", "))}</span>` : ""}${fansArtista(dzA)}${oyentesArtista(unico)}</p>
     ${subs.length ? `<div class="chips">${subs.map(s => `<button class="chip chip-sm" data-filtro-sub="${esc(s)}">${esc(nombreSub(s))}</button>`).join("")}</div>` : ""}
     <div class="a-acciones">${botonSeguir(nombre, "seguirArtista")}
       <button class="b-seguir b-compartir" id="aCompartir">${t("ficha.compartir")}</button></div>
     ${enlacesArtista(unico, avisar)}</div>
-    <div class="a-der">${resumenArtista(ds, homonimos)}
+    <div class="a-der">${fichaArtista(unico)}${resumenArtista(ds, homonimos)}
     ${cargada && info && info.parecidos?.length ? `<div class="a-parecidos" data-seccion="a-parecidos"><p class="aviso">${t("artista.parecidos")}</p>
       <div class="chips">${info.parecidos.map(x => `<button class="chip chip-sm" data-ir-artista="${esc(x.n)}">${esc(x.n)}</button>`).join("")}</div>
       <p class="aviso">${t("artista.parecidos_fuente")}</p></div>` : ""}
@@ -1192,7 +1225,7 @@ function pintarArtista(lista, main) {
     homonimos.forEach((a, i) => {
       const suyos = ds.filter(d => a.discos.includes(d.id)); suyos.forEach(d => usados.add(d.id));
       html += `<div class="homonimo" data-seccion="homonimo">${fotoArtista(a.dz, nombre)}<h2 class="h-nombre">${esc(nombre)} <small>${esc(lugarArtista(a) || t("artista.sin_origen"))}</small></h2>
-        ${lineaOrigen(a, true)}${a.dz && a.dz.fans > 0 ? `<p class="a-datos">${fansArtista(a.dz).slice(3)}</p>` : ""}${enlacesArtista(a)}${bloque("", suyos, "artista", idsDisc(a))}${htmlDiscografia(a, a.mbid, idsProx(suyos))}</div>`;
+        ${lineaOrigen(a, true)}${a.dz && a.dz.fans > 0 || a.lb > 0 ? `<p class="a-datos">${(fansArtista(a.dz) + oyentesArtista(a)).replace(/^ · /, "")}</p>` : ""}${fichaArtista(a)}${enlacesArtista(a)}${bloque("", suyos, "artista", idsDisc(a))}${htmlDiscografia(a, a.mbid, idsProx(suyos))}</div>`;
     });
     const otros = ds.filter(d => !usados.has(d.id));
     if (otros.length) html += `<div class="homonimo"><h2 class="h-nombre">${t("artista.otros_mismo_nombre")}</h2>${bloque("", otros, "artista")}</div>`;
@@ -1867,6 +1900,7 @@ function cargarDetalle(d) {
     if (x === undefined) return cargarDetalleViejo(d);
     if (x === null) DISCOS_D.delete(d.id);            // sin red: se volverá a intentar
     Object.assign(d, { resenas: [], fuentes: [], enlaces: {}, dicen: [] }, x?.f || {}, { _detalle: !!x });
+    if (d.portada_alt) d.portada_alt = imagenPermitida(expandirPortada(d.portada_alt));
     if (x) d._rel = { p: (x.p || []).map(relacionado), m: (x.m || []).map(relacionado) };
     return d;
   });
