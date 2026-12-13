@@ -1029,6 +1029,19 @@
 "titulo": "Supplicium",
 "url": "https://adelegions.bandcamp.com/album/supplicium"
 },
+"https://adelinehotel.bandcamp.com/|Source Of Magic": {
+"artista": "Adeline Hotel",
+"etiquetas": [
+"Folk",
+"New York"
+],
+"fecha": "05 Feb 2027 00:00:00 GMT",
+"pistas": 10,
+"portada": "https://f4.bcbits.com/img/a0659812622_10.jpg",
+"sello": "Adeline Hotel",
+"titulo": "Source Of Magic",
+"url": "https://adelinehotel.bandcamp.com/album/source-of-magic"
+},
 "https://adirondackblackmass.bandcamp.com/album/nex": {
 "artista": "Sicarius",
 "etiquetas": [
@@ -17596,6 +17609,7 @@
 "url": "https://cristinavane.bandcamp.com/album/hear-my-call"
 },
 "https://criticaldefiance.bandcamp.com/|Rivers of Blood": {},
+"https://criticalfear.bandcamp.com/|Dark Fate": {},
 "https://crocelldk.bandcamp.com/album/swarm-of-insects": {
 "artista": "Crocell",
 "etiquetas": [
@@ -40138,6 +40152,24 @@
 "titulo": "Bleak Machinery",
 "url": "https://incovert.bandcamp.com/album/bleak-machinery"
 },
+"https://indigosparke.bandcamp.com/album/there-is-a-light-on-the-horizon-line": {
+"artista": "Indigo Sparke",
+"etiquetas": [
+"Folk",
+"blues",
+"country folk",
+"indie folk",
+"pop folk",
+"singer-songwriter",
+"Los Angeles"
+],
+"fecha": "12 Feb 2027 00:00:00 GMT",
+"pistas": 13,
+"portada": "https://f4.bcbits.com/img/a1672898063_10.jpg",
+"sello": "Indigo Sparke",
+"titulo": "There Is A Light On The Horizon Line",
+"url": "https://indigosparke.bandcamp.com/album/there-is-a-light-on-the-horizon-line"
+},
 "https://inductionofficial.bandcamp.com/|Love Kills!": {},
 "https://ineffablerecords.bandcamp.com/album/three-tinted-windows": {
 "artista": "O.A.R.",
@@ -51059,6 +51091,24 @@
 "titulo": "Ships",
 "url": "https://lostmap.bandcamp.com/album/ships"
 },
+"https://lostsignal.bandcamp.com/album/light-of-other-days": {
+"artista": "Lost Signal",
+"etiquetas": [
+"Electronic",
+"dance",
+"ebm",
+"edm",
+"futurepop",
+"industrial",
+"Cooperstown"
+],
+"fecha": "07 Nov 2025 00:00:00 GMT",
+"pistas": 10,
+"portada": "https://f4.bcbits.com/img/a0008271541_10.jpg",
+"sello": "Lost Signal",
+"titulo": "Light of Other Days",
+"url": "https://lostsignal.bandcamp.com/album/light-of-other-days"
+},
 "https://lostsocietyband.bandcamp.com/album/hell-is-a-state-of-mind": {
 "artista": "Lost Society",
 "etiquetas": [
@@ -59957,6 +60007,23 @@
 "sello": "Nordicwinter",
 "titulo": "A Hopeless Dawn",
 "url": "https://nordicwinter.bandcamp.com/album/a-hopeless-dawn"
+},
+"https://nordjevel.bandcamp.com/|Damnous": {
+"artista": "Nordjevel",
+"etiquetas": [
+"Black Metal",
+"Metal",
+"Norway",
+"black",
+"true black metal",
+"Oslo"
+],
+"fecha": "11 Dec 2026 00:00:00 GMT",
+"pistas": 9,
+"portada": "https://f4.bcbits.com/img/a1169367921_10.jpg",
+"sello": "Nordjevel",
+"titulo": "Damnous",
+"url": "https://nordjevel.bandcamp.com/album/damnous"
 },
 "https://normahalden.bandcamp.com/album/country-catering": {
 "artista": "Norma",
@@ -70644,6 +70711,28 @@
 "titulo": "Don't Call Me Baby",
 "url": "https://sabinemccalla.bandcamp.com/album/dont-call-me-baby"
 },
+"https://sacralrage.bandcamp.com/|Ark of Cosmic Resonance": {
+"artista": "Sacral Rage",
+"etiquetas": [
+"Metal",
+"Prog",
+"Speed Metal",
+"Tech",
+"Thrash Metal",
+"heavy",
+"heavy metal",
+"progressive metal",
+"speed",
+"thrash",
+"Athens"
+],
+"fecha": "27 Nov 2026 00:00:00 GMT",
+"pistas": 9,
+"portada": "https://f4.bcbits.com/img/a2352092723_10.jpg",
+"sello": "Sacral Rage",
+"titulo": "Ark of Cosmic Resonance",
+"url": "https://sacralrage.bandcamp.com/album/ark-of-cosmic-resonance"
+},
 "https://sacredleather.bandcamp.com/album/keep-the-fire-burning": {
 "artista": "Sacred Leather",
 "etiquetas": [
@@ -73115,6 +73204,23 @@
 "sello": "Shabti",
 "titulo": "Haze, Cacophony, and White Light",
 "url": "https://shabti.bandcamp.com/album/haze-cacophony-and-white-light-2"
+},
+"https://shadowmouth.bandcamp.com/album/modern-alchemy": {
+"artista": "ShadowMouth",
+"etiquetas": [
+"Alternative",
+"Industiral",
+"alternative metal",
+"gothic rock",
+"post-punk",
+"Pittsburgh"
+],
+"fecha": "14 Oct 2026 00:00:00 GMT",
+"pistas": 8,
+"portada": "https://f4.bcbits.com/img/a2242614963_10.jpg",
+"sello": "ShadowMouth",
+"titulo": "Modern Alchemy",
+"url": "https://shadowmouth.bandcamp.com/album/modern-alchemy"
 },
 "https://shadowofintent7.bandcamp.com/album/imperium-delirium": {
 "artista": "Shadow Of Intent",
@@ -84234,6 +84340,23 @@
 "titulo": "Things We Kept",
 "url": "https://thesoundveilsociety.bandcamp.com/album/things-we-kept"
 },
+"https://thespiritualbat.bandcamp.com/album/theatre-of-dust": {
+"artista": "The Spiritual Bat",
+"etiquetas": [
+"Rock",
+"darkwave",
+"deathrock",
+"gothic rock",
+"post punk",
+"Italy"
+],
+"fecha": "28 Aug 2026 00:00:00 GMT",
+"pistas": 8,
+"portada": "https://f4.bcbits.com/img/a3192408032_10.jpg",
+"sello": "The Spiritual Bat",
+"titulo": "THEATRE OF DUST",
+"url": "https://thespiritualbat.bandcamp.com/album/theatre-of-dust"
+},
 "https://thespoiled.bandcamp.com/|Living Ghosts": {
 "artista": "The Spoiled",
 "etiquetas": [
@@ -84326,6 +84449,32 @@
 "sello": "TSS",
 "titulo": "END OF TIME",
 "url": "https://thesundaysadness.bandcamp.com/album/end-of-time"
+},
+"https://thetalkinghearts.bandcamp.com/album/memory-lane": {
+"artista": "The Talking Hearts",
+"etiquetas": [
+"Country",
+"acoustic",
+"acoustic guitar",
+"country",
+"fiddle",
+"honky tonk",
+"mandolin",
+"original music",
+"pedal steel",
+"piano",
+"telecaster",
+"traditional country",
+"upright bass",
+"vocal harmonies",
+"Boston"
+],
+"fecha": "09 Oct 2026 00:00:00 GMT",
+"pistas": 10,
+"portada": "https://f4.bcbits.com/img/a0912400048_10.jpg",
+"sello": "The Talking Hearts",
+"titulo": "Memory Lane",
+"url": "https://thetalkinghearts.bandcamp.com/album/memory-lane"
 },
 "https://theteskeybrothers.bandcamp.com/|Live at the Hammersmith Apollo": {},
 "https://thetexasgentlemen.bandcamp.com/|They Call Us the Lucky Ones": {},
@@ -88305,6 +88454,21 @@
 "titulo": "Nine Studies of Ephemeral Resonance Volume 6",
 "url": "https://urashima.bandcamp.com/album/nine-studies-of-ephemeral-resonance-volume-6"
 },
+"https://uredda.bandcamp.com/album/n-wa-mends-the-sky": {
+"artista": "Uredda",
+"etiquetas": [
+"Experimental",
+"electronic",
+"experimental",
+"Italy"
+],
+"fecha": "04 Dec 2026 00:00:00 GMT",
+"pistas": 5,
+"portada": "https://f4.bcbits.com/img/a3535959036_10.jpg",
+"sello": "Uredda",
+"titulo": "Nüwa Mends The Sky",
+"url": "https://uredda.bandcamp.com/album/n-wa-mends-the-sky"
+},
 "https://urfeind.bandcamp.com/album/dau-alaikaz": {
 "artista": "Urfeind",
 "etiquetas": [
@@ -91134,6 +91298,25 @@
 "sello": "TORSO",
 "titulo": "Faces",
 "url": "https://wet-torso.bandcamp.com/album/faces"
+},
+"https://wewantsounds.bandcamp.com/album/sunrise-with-collin-walcott-leon-thomas-oregon-live-in-ypsilanti-mi-1977": {
+"artista": "Don Cherry",
+"etiquetas": [
+"Collin Walcott",
+"Don Cherry",
+"Jazz",
+"Moki Cherry",
+"leon thomas",
+"oregon",
+"organic music",
+"Paris"
+],
+"fecha": "06 Nov 2026 00:00:00 GMT",
+"pistas": 5,
+"portada": "https://f4.bcbits.com/img/a3524805358_10.jpg",
+"sello": "WEWANTSOUNDS",
+"titulo": "Sunrise - with Collin Walcott & Leon Thomas + Oregon - Live in Ypsilanti, MI, 1977",
+"url": "https://wewantsounds.bandcamp.com/album/sunrise-with-collin-walcott-leon-thomas-oregon-live-in-ypsilanti-mi-1977"
 },
 "https://whatliesbelowpa.bandcamp.com/|I Let It Consume Me": {
 "artista": "What Lies Below",

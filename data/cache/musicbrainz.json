@@ -241,6 +241,15 @@
 "nombre": "The AM's",
 "pais": null
 },
+"art:00384529-2a62-4d5a-8c58-33a9126fdb7e": {
+"enlaces": {
+"hederafolk.co.uk": "https://hederafolk.co.uk/"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "Hedera",
+"pais": "GB"
+},
 "art:0039c7ae-e1a7-4a7d-9b49-0cbc716821a6": {
 "enlaces": {
 "45cat.com": "https://www.45cat.com/artist/death-cab-for-cutie",
@@ -8750,6 +8759,28 @@
 "nombre": "The Pill",
 "pais": "DE"
 },
+"art:06323f2c-2df5-4871-8caf-eb4d8fdb4202": {
+"enlaces": {
+"soundcloud": "https://soundcloud.com/fionasoepaing"
+},
+"etiquetas": [
+"aberdeen",
+"avant-folk",
+"black lantern music",
+"burmese",
+"downtempo",
+"electronica",
+"female vocals",
+"scottish"
+],
+"generos": [
+"avant-folk",
+"downtempo",
+"electronica"
+],
+"nombre": "Fiona Soe Paing",
+"pais": "GB"
+},
 "art:0635aaad-7b53-4d1b-8cf2-e4511064f4b7": {
 "enlaces": {
 "apple": "https://music.apple.com/us/artist/1751378887",
@@ -10613,6 +10644,31 @@
 ],
 "nombre": "細野晴臣",
 "pais": "JP"
+},
+"art:07a03e5e-7187-4b8d-a844-1ed0f7c22d18": {
+"enlaces": {
+"apple": "https://music.apple.com/gb/artist/567519349",
+"bandcamp": "https://tessarosejackson.bandcamp.com/",
+"deezer": "https://www.deezer.com/artist/4478995",
+"discogs": "https://www.discogs.com/artist/2797073",
+"facebook": "https://www.facebook.com/100063744242416",
+"imdb.com": "https://www.imdb.com/name/nm6272852/",
+"instagram": "https://www.instagram.com/someonespictures/",
+"soundcloud": "https://soundcloud.com/tessa-rose-jackson",
+"spotify": "https://open.spotify.com/artist/1GkgfQAfu2FBxcmwKAOOiJ",
+"tessarosejackson.tumblr.com": "https://tessarosejackson.tumblr.com/",
+"tidal": "https://tidal.com/artist/4848305",
+"twitter.com": "https://twitter.com/tessarosejack",
+"wikidata": "https://www.wikidata.org/wiki/Q130382885"
+},
+"etiquetas": [
+"folk"
+],
+"generos": [
+"folk"
+],
+"nombre": "Tessa Rose Jackson",
+"pais": "NL"
 },
 "art:07a17571-81fc-4cf8-a634-98f0d926d313": {
 "enlaces": {
@@ -27714,6 +27770,24 @@
 "nombre": "Dan Hubbard",
 "pais": "US"
 },
+"art:15198c51-aeb0-4a08-ae0c-e374aac5bf29": {
+"enlaces": {
+"apple": "https://music.apple.com/gb/artist/1439581208",
+"bandcamp": "https://jessiereid1.bandcamp.com/",
+"deezer": "https://www.deezer.com/artist/52925472",
+"facebook": "https://www.facebook.com/jessiereidmusic",
+"instagram": "https://www.instagram.com/jessiereidmusic/",
+"jessiereidmusic.square.site": "https://jessiereidmusic.square.site/",
+"spotify": "https://open.spotify.com/artist/5KjGwF0TkKmKSC42Mtq2VV",
+"tidal": "https://tidal.com/artist/10494239",
+"twitter.com": "https://twitter.com/jessiereidmusic",
+"youtube": "https://www.youtube.com/@JessieReidMusic"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "Jessie Reid",
+"pais": "GB"
+},
 "art:152028c6-d746-4b36-a3d7-2469f802ceca": {
 "enlaces": {
 "apple": "https://music.apple.com/ca/artist/1197317210",
@@ -30430,6 +30504,16 @@
 ],
 "nombre": "Superheaven",
 "pais": "US"
+},
+"art:16fb4dbe-086f-469d-a3fb-3d9cc9670b5b": {
+"enlaces": {
+"discogs": "https://www.discogs.com/artist/1319641",
+"scardanelli.com": "http://www.scardanelli.com/"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "Simon Scardanelli",
+"pais": "GB"
 },
 "art:1707e0e7-da3e-49bc-867d-5a782d7d21ff": {
 "enlaces": {
@@ -40259,6 +40343,16 @@
 "generos": [],
 "nombre": "Sara Persico",
 "pais": "DE"
+},
+"art:1da24398-d915-4017-9452-e66de612ebd3": {
+"enlaces": {
+"discogs": "https://www.discogs.com/artist/9831253",
+"genius.com": "https://genius.com/artists/Caroline-keane"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "Caroline Keane",
+"pais": null
 },
 "art:1daa6d4d-a626-427a-a779-0da18e349494": {
 "enlaces": {
@@ -52366,6 +52460,19 @@
 "sasscore"
 ],
 "nombre": "mclusky",
+"pais": "GB"
+},
+"art:2686383e-8c20-4d0d-a0cc-dd6f1e1d63c2": {
+"enlaces": {
+"discogs": "https://www.discogs.com/artist/3599554",
+"facebook": "https://www.facebook.com/patchandthegiant",
+"patchandthegiant.com": "http://www.patchandthegiant.com/",
+"twitter.com": "https://twitter.com/patchandgiant",
+"youtube": "https://www.youtube.com/user/patchandthegiant"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "Patch and the Giant",
 "pais": "GB"
 },
 "art:268e8934-f4e2-4a51-b4ad-d746b76bd1c9": {
@@ -67402,6 +67509,13 @@
 "nombre": "Kryptan",
 "pais": "SE"
 },
+"art:31591367-2e4b-480f-b159-a9ed123e3ff6": {
+"enlaces": {},
+"etiquetas": [],
+"generos": [],
+"nombre": "John Paul Mason",
+"pais": "GB"
+},
 "art:315aae32-29a8-46c8-b9a5-b448512f6cb1": {
 "enlaces": {
 "discogs": "https://www.discogs.com/artist/2164156",
@@ -71097,6 +71211,24 @@
 "nombre": "Jess by the Lake",
 "pais": "FI"
 },
+"art:341561aa-9f2d-4b32-bd1a-b5efc8ee29b7": {
+"enlaces": {
+"discogs": "https://www.discogs.com/artist/1195460",
+"hannahbrine.uk": "https://hannahbrine.uk/"
+},
+"etiquetas": [
+"folk pop",
+"jazz",
+"singer-songwriter"
+],
+"generos": [
+"folk pop",
+"jazz",
+"singer-songwriter"
+],
+"nombre": "Hannah Brine",
+"pais": "GB"
+},
 "art:342a1b76-fbe6-40c8-b82b-7004c2d81f4c": {
 "enlaces": {
 "allmusic": "https://www.allmusic.com/artist/mn0003937515",
@@ -71204,6 +71336,19 @@
 "generos": [],
 "nombre": "Hudson Freeman",
 "pais": "US"
+},
+"art:343a1e6c-01f3-41a4-bf7d-79f82fdba816": {
+"enlaces": {
+"apple": "https://music.apple.com/gb/artist/1695874659",
+"bandcamp": "https://andrewrumseymusic.bandcamp.com/",
+"deezer": "https://www.deezer.com/artist/10877428",
+"spotify": "https://open.spotify.com/artist/6dsy463nV2e11KVxyPWTgl",
+"tidal": "https://tidal.com/artist/8065579"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "Andrew Rumsey",
+"pais": null
 },
 "art:343b54e2-9b1b-4bb9-8d0f-06c3942c3c67": {
 "enlaces": {
@@ -73194,6 +73339,20 @@
 ],
 "nombre": "Naomi Sharon",
 "pais": null
+},
+"art:35a888b9-943d-44e1-b3ca-273710983080": {
+"enlaces": {
+"discogs": "https://www.discogs.com/artist/7922467",
+"facebook": "https://www.facebook.com/brokenwindows.music",
+"instagram": "https://www.instagram.com/brokenwindowsmusic/",
+"lizjonesmusic.com": "https://lizjonesmusic.com/",
+"lizjonesmusic.uk": "https://lizjonesmusic.uk/",
+"youtube": "https://www.youtube.com/LizJonesSings"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "Liz Jones & Broken Windows",
+"pais": "GB"
 },
 "art:35a97ae0-99d7-4bd4-9e7b-5dff074a5424": {
 "enlaces": {
@@ -82852,6 +83011,30 @@
 "generos": [],
 "nombre": "宇波拓",
 "pais": "JP"
+},
+"art:3c14c2f3-0216-42ae-b7e1-68ff5871b1c5": {
+"enlaces": {
+"allmusic": "https://www.allmusic.com/artist/mn0000095674",
+"bbc.co.uk": "https://www.bbc.co.uk/music/artists/3c14c2f3-0216-42ae-b7e1-68ff5871b1c5",
+"catalogue.bnf.fr": "https://catalogue.bnf.fr/ark:/12148/cb123484135",
+"colinsteele.com": "http://www.colinsteele.com/",
+"d-nb.info": "https://d-nb.info/gnd/135411556",
+"discogs": "https://www.discogs.com/artist/37214",
+"id.loc.gov": "http://id.loc.gov/authorities/names/n86015268",
+"songkick.com": "https://www.songkick.com/artists/462096",
+"viaf.org": "http://viaf.org/viaf/36992273",
+"wikidata": "https://www.wikidata.org/wiki/Q938045",
+"worldcat.org": "https://www.worldcat.org/identities/lccn-n86015268"
+},
+"etiquetas": [
+"jazz",
+"jazz and blues"
+],
+"generos": [
+"jazz"
+],
+"nombre": "Colin Steele",
+"pais": "GB"
 },
 "art:3c1945da-ae45-47d1-94d2-29060554ec03": {
 "enlaces": {
@@ -102146,6 +102329,15 @@
 "generos": [],
 "nombre": "Karan Aujla",
 "pais": "IN"
+},
+"art:4a879428-fcab-488c-9291-6d71a61e0a8b": {
+"enlaces": {
+"apple": "https://music.apple.com/us/artist/452267644"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "Deborah Rose",
+"pais": null
 },
 "art:4a8850c3-0e9d-4c17-8d50-5b6589d72360": {
 "enlaces": {
@@ -129986,6 +130178,29 @@
 "nombre": "Bacht'n de Vulle Moane",
 "pais": null
 },
+"art:5fa7d04a-0765-4544-85bf-e17d08b6ac0c": {
+"enlaces": {
+"allmusic": "https://www.allmusic.com/artist/mn0004595397",
+"apple": "https://music.apple.com/us/artist/1725512557",
+"bandcamp": "https://sonsofsevilla.bandcamp.com/",
+"deezer": "https://www.deezer.com/artist/250318412",
+"discogs": "https://www.discogs.com/artist/16093161",
+"genius.com": "https://genius.com/artists/Sons-of-sevilla",
+"instagram": "https://www.instagram.com/sonsofsevilla/",
+"qobuz": "https://open.qobuz.com/artist/21103124",
+"rateyourmusic.com": "https://rateyourmusic.com/artist/sons-of-sevilla",
+"spotify": "https://open.spotify.com/artist/72k9crX5FObRHGF7p9e67D",
+"tidal": "https://tidal.com/artist/45031718"
+},
+"etiquetas": [
+"psychedelic pop"
+],
+"generos": [
+"psychedelic pop"
+],
+"nombre": "Sons of Sevilla",
+"pais": "ES"
+},
 "art:5faae61f-0d2e-4dbd-baf8-4975350151ae": {
 "enlaces": {
 "discogs": "https://www.discogs.com/artist/9731659"
@@ -131716,6 +131931,20 @@
 ],
 "nombre": "Together to the Stars",
 "pais": "SE"
+},
+"art:60d2075b-5300-47d4-aeba-b3433cc7c916": {
+"enlaces": {
+"bandcamp": "https://topette.bandcamp.com/",
+"discogs": "https://www.discogs.com/artist/12933809",
+"facebook": "https://www.facebook.com/topetteband",
+"topette.co.uk": "http://www.topette.co.uk/",
+"twitter.com": "https://twitter.com/topette_0",
+"youtube": "https://www.youtube.com/channel/UCinrsIUdpceGChsqN4Ad1YA"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "Topette!!",
+"pais": "GB"
 },
 "art:60d7d850-5d50-4348-8b04-37ea59df1d7d": {
 "enlaces": {
@@ -136037,6 +136266,18 @@
 ],
 "nombre": "Dylan Earl",
 "pais": "US"
+},
+"art:63ef868a-4e3a-4d46-87e5-3f135b7f2ba6": {
+"enlaces": {
+"apple": "https://music.apple.com/gb/artist/1539296817",
+"deezer": "https://www.deezer.com/artist/112763692",
+"spotify": "https://open.spotify.com/artist/4sPsumfAmF9jo8iMuCUe4w",
+"tidal": "https://tidal.com/artist/22089872"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "Pedair",
+"pais": null
 },
 "art:63fbf150-c93f-474c-aa18-fa5cd34341e2": {
 "enlaces": {
@@ -142452,6 +142693,23 @@
 "nombre": "The Frights",
 "pais": "US"
 },
+"art:68c1c020-56f7-457e-887b-1868ef371628": {
+"enlaces": {
+"apple": "https://music.apple.com/us/artist/1490016726",
+"bandcamp": "https://fourwindsirishmusic.bandcamp.com/",
+"discogs": "https://www.discogs.com/artist/5060930",
+"facebook": "https://www.facebook.com/fourwinds.tradmusic",
+"fourwindsirishmusic.com": "https://fourwindsirishmusic.com/",
+"soundcloud": "https://soundcloud.com/fourwindstrad",
+"spotify": "https://open.spotify.com/artist/3sBNRlkuiAmFVkE2LPJiZZ",
+"twitter.com": "https://twitter.com/fourwindsmusic",
+"youtube": "https://www.youtube.com/FourWindsMusic"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "FourWinds",
+"pais": "IE"
+},
 "art:68c6926c-03e0-4afc-9f54-2190b2c8d468": {
 "enlaces": {
 "allmusic": "https://www.allmusic.com/artist/mn0000746068",
@@ -142505,6 +142763,17 @@
 "generos": [],
 "nombre": "sφιcнιrφ",
 "pais": "CA"
+},
+"art:68c98dd6-a39e-440b-8ef5-6d355040fc4d": {
+"enlaces": {
+"bandcamp": "https://culverake.bandcamp.com/",
+"facebook": "https://www.facebook.com/culverake",
+"youtube": "https://www.youtube.com/@culverake"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "Culverake",
+"pais": "GB"
 },
 "art:68d311c0-525f-4f72-a044-84e54565d02d": {
 "enlaces": {
@@ -147391,6 +147660,15 @@
 "etiquetas": [],
 "generos": [],
 "nombre": "The Man From Delmonte",
+"pais": "GB"
+},
+"art:6c102cd0-f18c-44bf-b2af-cf7d6b6239cc": {
+"enlaces": {
+"calumwood.com": "https://calumwood.com/"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "Calum Wood",
 "pais": "GB"
 },
 "art:6c11309a-264e-4d39-a4c6-6f028c6da747": {
@@ -158714,6 +158992,31 @@
 "nombre": "NERIAH",
 "pais": "US"
 },
+"art:74d35817-2845-4813-8b4c-d012ecf816dc": {
+"enlaces": {
+"airdanmusic.com": "https://airdanmusic.com/",
+"amazon": "https://music.amazon.co.uk/artists/B0F7VQXY61",
+"apple": "https://music.apple.com/gb/artist/1810998374",
+"bandcamp": "https://airdan.bandcamp.com/",
+"deezer": "https://www.deezer.com/artist/322122841",
+"facebook": "https://www.facebook.com/AirdanBand",
+"instagram": "https://www.instagram.com/airdan_band/",
+"soundcloud": "https://soundcloud.com/airdan_music",
+"spotify": "https://open.spotify.com/artist/02QJKjnXW4GobnYBYyunyX",
+"tidal": "https://tidal.com/artist/58237211",
+"youtube": "https://music.youtube.com/channel/UC0RfxRFBwuO7EWhipqmaT5Q"
+},
+"etiquetas": [
+"folk",
+"scottish",
+"traditional"
+],
+"generos": [
+"folk"
+],
+"nombre": "Àirdan",
+"pais": "GB"
+},
 "art:74d8a532-7fec-4951-8aeb-099eeec6cba6": {
 "enlaces": {
 "apple": "https://music.apple.com/us/artist/1531017058",
@@ -164725,6 +165028,15 @@
 "nombre": "Nailed to Obscurity",
 "pais": "DE"
 },
+"art:78e347bc-1856-41b1-ab0a-97bca5ce20ee": {
+"enlaces": {
+"annegair.com": "http://www.annegair.com/"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "Anne Gair",
+"pais": "GB"
+},
 "art:78e854b8-9713-4ff2-9218-6b3784893bff": {
 "enlaces": {
 "allmusic": "https://www.allmusic.com/artist/mn0002592118",
@@ -167780,6 +168092,38 @@
 "symphonic prog"
 ],
 "nombre": "Cosmic Cathedral",
+"pais": "US"
+},
+"art:7b3c9f6b-4566-4136-9b2e-e818da624e6a": {
+"enlaces": {
+"adifferentthread.com": "http://www.adifferentthread.com/",
+"bandcamp": "https://adifferentthread.bandcamp.com/",
+"discogs": "https://www.discogs.com/artist/5860153",
+"facebook": "https://www.facebook.com/adifferentthread",
+"instagram": "https://www.instagram.com/adifferentthread/",
+"spotify": "https://open.spotify.com/artist/5CntgQQt3H4CZ4HsliJGAH",
+"tiktok.com": "https://www.tiktok.com/@adifferentthread",
+"twitter.com": "https://twitter.com/ADiffThread",
+"youtube": "https://www.youtube.com/watch?v=WbtJtkqv5aA"
+},
+"etiquetas": [
+"americana",
+"blues",
+"britfolk",
+"cello",
+"folk duo",
+"folk music",
+"guitarist",
+"harmonica",
+"new music",
+"singer",
+"songwriter"
+],
+"generos": [
+"americana",
+"blues"
+],
+"nombre": "A Different Thread",
 "pais": "US"
 },
 "art:7b410645-dd29-41c2-88df-2dd52fe273a9": {
@@ -189748,6 +190092,16 @@
 "nombre": "Heads for the Dead",
 "pais": "XE"
 },
+"art:8a1a9466-7569-463e-bbae-0f0f6dc3c3a3": {
+"enlaces": {
+"deezer": "https://www.deezer.com/artist/10231362",
+"discogs": "https://www.discogs.com/artist/6808869"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "The Ghost and the Machine",
+"pais": "AT"
+},
 "art:8a1f3746-1ea9-4b3e-8054-e5645041e157": {
 "enlaces": {
 "discogs": "https://www.discogs.com/artist/5037425",
@@ -190791,6 +191145,20 @@
 "nombre": "Atomic Kings",
 "pais": null
 },
+"art:8ac3a849-8ea3-4bab-8080-2418403e7c4e": {
+"enlaces": {
+"apple": "https://music.apple.com/gb/artist/379961504",
+"deezer": "https://www.deezer.com/artist/4938348",
+"discogs": "https://www.discogs.com/artist/6039913",
+"spotify": "https://open.spotify.com/artist/4tNc8qLnsKCpdcV75wtVf9",
+"tidal": "https://tidal.com/artist/9526858",
+"wikidata": "https://www.wikidata.org/wiki/Q52157678"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "Gwilym Bowen Rhys",
+"pais": "GB"
+},
 "art:8ac580bd-5b33-4ee3-83df-8d406908e300": {
 "enlaces": {
 "45cat.com": "https://www.45cat.com/artist/armored-saint",
@@ -191618,6 +191986,13 @@
 ],
 "nombre": "Bronze Avery",
 "pais": "US"
+},
+"art:8b4b0fd0-c713-4801-9bd2-77336ad09594": {
+"enlaces": {},
+"etiquetas": [],
+"generos": [],
+"nombre": "Pàdruig Morrison",
+"pais": null
 },
 "art:8b52e683-caa2-4460-b38c-ffbb5ae009d5": {
 "enlaces": {
@@ -205872,6 +206247,33 @@
 "nombre": "Eternity's End",
 "pais": "DE"
 },
+"art:960333a4-dbe8-400e-bf4e-1e25d52204ba": {
+"enlaces": {
+"apple": "https://music.apple.com/gb/artist/291844311",
+"bandcamp": "https://mairearadgreen.bandcamp.com/",
+"deezer": "https://www.deezer.com/artist/2879631",
+"discogs": "https://www.discogs.com/artist/1662620",
+"mairearadgreen.com": "http://www.mairearadgreen.com/",
+"myspace.com": "https://myspace.com/mairearadgreen",
+"qobuz": "https://open.qobuz.com/artist/2914506",
+"spotify": "https://open.spotify.com/artist/3bpmUhgWAgsRkgZPrbH6FT",
+"tidal": "https://tidal.com/artist/6220563"
+},
+"etiquetas": [
+"acousitc",
+"celtic",
+"folk",
+"scottish",
+"traditional folk",
+"traditional music"
+],
+"generos": [
+"celtic",
+"folk"
+],
+"nombre": "Mairearad Green",
+"pais": "GB"
+},
 "art:960795d6-de19-4369-94a2-772521fe6423": {
 "enlaces": {
 "apple": "https://music.apple.com/gb/artist/1339158269",
@@ -208883,6 +209285,15 @@
 ],
 "nombre": "ONLY HUMAN",
 "pais": "DK"
+},
+"art:983000f7-ba46-43f2-b49e-0cb4c310cc5a": {
+"enlaces": {
+"trip-music.com": "https://www.trip-music.com/about"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "TRIP",
+"pais": "GB"
 },
 "art:983d4f8f-473e-4091-8394-415c105c4656": {
 "enlaces": {
@@ -216153,6 +216564,15 @@
 "nombre": "Volumes",
 "pais": "US"
 },
+"art:9d457223-a46f-4518-9b74-36863b96750e": {
+"enlaces": {
+"bandcamp": "https://faeriefolk.bandcamp.com/"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "Faerie Folk",
+"pais": null
+},
 "art:9d48ac84-853d-400c-b2d9-48d3c336cd64": {
 "enlaces": {
 "apple": "https://music.apple.com/gb/artist/78396899",
@@ -218101,6 +218521,20 @@
 "generos": [],
 "nombre": "Hydra",
 "pais": "SE"
+},
+"art:9e9c0b60-3af0-494d-ba53-1afdfd872b57": {
+"enlaces": {
+"ananakaye.com": "http://www.ananakaye.com/",
+"deezer": "https://www.deezer.com/artist/6749679",
+"discogs": "https://www.discogs.com/artist/5330046",
+"spotify": "https://open.spotify.com/artist/3VZMAucZjqzQ3n9eEsz7gW",
+"tidal": "https://tidal.com/artist/7929479",
+"twitter.com": "https://twitter.com/AnanaKaye"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "Anana Kaye",
+"pais": "US"
 },
 "art:9eabf0f6-1227-4bc2-9600-cf5d52dc685c": {
 "enlaces": {
@@ -225089,6 +225523,20 @@
 "generos": [],
 "nombre": "Güner Künier",
 "pais": "DE"
+},
+"art:a3dedf5d-9606-4977-9b03-9584942f54c2": {
+"enlaces": {
+"bandcamp": "https://samcarter.bandcamp.com/",
+"facebook": "https://www.facebook.com/samcartermusic",
+"instagram": "https://www.instagram.com/samcartermusic/",
+"myspace.com": "https://myspace.com/samjohncarter",
+"samcartermusic.co.uk": "http://www.samcartermusic.co.uk/",
+"twitter.com": "https://twitter.com/samcartermusic"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "Sam Carter",
+"pais": "GB"
 },
 "art:a3dfd599-c84c-4588-b3a2-ebd98c8aeaa0": {
 "enlaces": {
@@ -249958,6 +250406,19 @@
 "nombre": "Kyle Clark",
 "pais": "US"
 },
+"art:b5935b3a-8c61-4144-9c3b-3b14301a37aa": {
+"enlaces": {
+"discogs": "https://www.discogs.com/artist/4902391",
+"facebook": "https://www.facebook.com/SoundoftheSirens",
+"soundofthesirens.net": "http://www.soundofthesirens.net/",
+"twitter.com": "https://twitter.com/soundothesirens",
+"youtube": "https://www.youtube.com/channel/UCQKikIHgOt2u6QzjdkRUNZQ"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "Sound of the Sirens",
+"pais": "GB"
+},
 "art:b5970f40-4de3-43fc-9dad-e9b160b3db04": {
 "enlaces": {
 "allmusic": "https://www.allmusic.com/artist/mn0003411820",
@@ -251745,6 +252206,22 @@
 ],
 "nombre": "Lex Walton",
 "pais": "US"
+},
+"art:b683d7cd-8190-47b6-8c28-9f745a3e3988": {
+"enlaces": {
+"ainsleyhamill.com": "https://ainsleyhamill.com/",
+"apple": "https://music.apple.com/gb/artist/722422011",
+"discogs": "https://www.discogs.com/artist/6997842",
+"facebook": "https://www.facebook.com/ainsleyhamillsinger",
+"instagram": "https://www.instagram.com/ainsleyhamill/",
+"soundcloud": "https://soundcloud.com/ainsleyhamill",
+"spotify": "https://open.spotify.com/artist/4qdDlc1gXEJzzgmdZRdIfD",
+"youtube": "https://www.youtube.com/@ainsleyhamillsinger"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "Ainsley Hamill",
+"pais": "GB"
 },
 "art:b6871d94-e118-4479-a49f-649bfa2fc44e": {
 "enlaces": {
@@ -261919,6 +262396,13 @@
 "nombre": "Allt",
 "pais": "SE"
 },
+"art:bd267513-ffd0-41a5-8365-db634fa28729": {
+"enlaces": {},
+"etiquetas": [],
+"generos": [],
+"nombre": "Andrew Cadie",
+"pais": null
+},
 "art:bd299da7-d119-44ca-8858-e4a2e2b969d1": {
 "enlaces": {
 "apple": "https://music.apple.com/gb/artist/1040690090",
@@ -262832,6 +263316,30 @@
 "indie rock"
 ],
 "nombre": "Blossoms",
+"pais": "GB"
+},
+"art:bdcfcb14-7aeb-4586-a183-2ff92ebcc23a": {
+"enlaces": {
+"allmusic": "https://www.allmusic.com/artist/mn0000043449",
+"andymstewart.com": "http://andymstewart.com/",
+"discogs": "https://www.discogs.com/artist/1597956",
+"genius.com": "https://genius.com/artists/Andy-m-stewart",
+"id.loc.gov": "http://id.loc.gov/authorities/names/n83167345",
+"imdb.com": "https://www.imdb.com/name/nm4507840/",
+"musicmoz.org": "http://musicmoz.org/Bands_and_Artists/S/Stewart,_Andy_M./",
+"rateyourmusic.com": "https://rateyourmusic.com/artist/andy_m__stewart",
+"secondhandsongs.com": "https://secondhandsongs.com/artist/72608",
+"viaf.org": "http://viaf.org/viaf/25983789",
+"wikidata": "https://www.wikidata.org/wiki/Q4760971",
+"worldcat.org": "https://www.worldcat.org/identities/lccn-n83167345/"
+},
+"etiquetas": [
+"folk"
+],
+"generos": [
+"folk"
+],
+"nombre": "Andy M. Stewart",
 "pais": "GB"
 },
 "art:bdd0974f-4dab-4c92-8505-8d2fcf31cf83": {
@@ -273638,6 +274146,18 @@
 "nombre": "ax14",
 "pais": null
 },
+"art:c56138b0-76df-4345-8dfb-4a8162b255db": {
+"enlaces": {
+"dovetailtrio.com": "http://dovetailtrio.com/",
+"mainlynorfolk.info": "https://mainlynorfolk.info/folk/records/dovetailtrio.html",
+"soundcloud": "https://soundcloud.com/the-dovetail-trio/",
+"twitter.com": "https://twitter.com/TheDovetailTrio"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "The Dovetail Trio",
+"pais": "GB"
+},
 "art:c564ca3a-cf3b-4192-807e-b3a46c26cc5e": {
 "enlaces": {
 "allmusic": "https://www.allmusic.com/artist/mn0004987590",
@@ -277449,6 +277969,44 @@
 ],
 "nombre": "Prince Daddy & The Hyena",
 "pais": "US"
+},
+"art:c83cc516-8bdb-4d22-9c49-223bd4b5542f": {
+"enlaces": {
+"apple": "https://music.apple.com/gb/artist/1441251926",
+"bandcamp": "https://lunatraktors.bandcamp.com/",
+"deezer": "https://www.deezer.com/artist/53765692",
+"discogs": "https://www.discogs.com/artist/7362031",
+"facebook": "https://www.facebook.com/lunatraktors",
+"instagram": "https://www.instagram.com/lunatraktors/",
+"lunatraktors.space": "http://www.lunatraktors.space/",
+"spotify": "https://open.spotify.com/artist/7u3huE79AnZBMO7YoxxYkC",
+"tidal": "https://tidal.com/artist/10558722",
+"twitter.com": "https://twitter.com/lunatraktors",
+"vimeo.com": "https://vimeo.com/lunatraktors",
+"youtube": "https://www.youtube.com/channel/UC94qR02Y8joOkMuod10Ae7Q"
+},
+"etiquetas": [
+"alternative folk",
+"cabaret",
+"contemporary folk",
+"experimental",
+"folk",
+"free improvisation",
+"queer",
+"trans",
+"vaudeville"
+],
+"generos": [
+"alternative folk",
+"cabaret",
+"contemporary folk",
+"experimental",
+"folk",
+"free improvisation",
+"vaudeville"
+],
+"nombre": "Lunatraktors",
+"pais": "GB"
 },
 "art:c840e99f-bb29-487b-8d58-d52ad9a837e0": {
 "enlaces": {
@@ -298702,6 +299260,39 @@
 "nombre": "John Hammond",
 "pais": "US"
 },
+"art:d846fd31-d9b5-44ca-9712-f63f029fc850": {
+"enlaces": {
+"apple": "https://music.apple.com/gb/artist/202083727",
+"bandcamp": "https://megson.bandcamp.com/",
+"deezer": "https://www.deezer.com/artist/391368",
+"discogs": "https://www.discogs.com/artist/2054599",
+"megsonmusic.co.uk": "http://www.megsonmusic.co.uk/",
+"myspace.com": "https://myspace.com/megsonmusic",
+"qobuz": "https://open.qobuz.com/artist/2345713",
+"spotify": "https://open.spotify.com/artist/4qEwU3zQyCd1JkSJisFUuY",
+"tidal": "https://tidal.com/artist/4026127",
+"wikidata": "https://www.wikidata.org/wiki/Q6809148"
+},
+"etiquetas": [
+"folk",
+"acoustic",
+"acoustic folk",
+"alternative",
+"contemporary folk",
+"debbie hanna",
+"percussive",
+"traditional folk",
+"traditional folk music",
+"traditional music",
+"world"
+],
+"generos": [
+"folk",
+"contemporary folk"
+],
+"nombre": "Megson",
+"pais": "GB"
+},
 "art:d84c9a0d-f5ad-49a8-a72a-0988cdef5cea": {
 "enlaces": {
 "facebook": "https://www.facebook.com/ATaleOfTwoMusic",
@@ -303265,6 +303856,16 @@
 "generos": [],
 "nombre": "Pintglass",
 "pais": "GB"
+},
+"art:dbc36a78-0da6-40da-a048-3b9ef8c2aec0": {
+"enlaces": {
+"bandcamp": "https://thehaar.bandcamp.com/",
+"thehaar.ie": "http://www.thehaar.ie/"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "The Haar",
+"pais": null
 },
 "art:dbd44897-b9e6-445d-8aca-25e1c2405f51": {
 "enlaces": {
@@ -312362,6 +312963,27 @@
 "nombre": "Story of the Year",
 "pais": "US"
 },
+"art:e2c442cc-2c23-42c7-ad37-042ca326f1ba": {
+"enlaces": {
+"allmusic": "https://www.allmusic.com/artist/mn0000032668",
+"bbc.co.uk": "https://www.bbc.co.uk/music/artists/e2c442cc-2c23-42c7-ad37-042ca326f1ba",
+"deezer": "https://www.deezer.com/artist/167954",
+"discogs": "https://www.discogs.com/artist/795866",
+"last.fm": "https://www.last.fm/music/Shooglenifty",
+"shoogle.com": "http://www.shoogle.com/",
+"wikidata": "https://www.wikidata.org/wiki/Q284537"
+},
+"etiquetas": [
+"folk",
+"celtic"
+],
+"generos": [
+"folk",
+"celtic"
+],
+"nombre": "Shooglenifty",
+"pais": "GB"
+},
 "art:e2c4a611-f246-4d0e-baa3-cd7898dbfe50": {
 "enlaces": {
 "alanwilliams.com": "http://www.alanwilliams.com/",
@@ -313037,6 +313659,31 @@
 ],
 "nombre": "Fetty Wap",
 "pais": "US"
+},
+"art:e34bacad-a172-4dca-b7b8-0cdd7cca41d9": {
+"enlaces": {
+"amyhopwood.co.uk": "http://www.amyhopwood.co.uk/",
+"apple": "https://music.apple.com/gb/artist/1308298271",
+"bandcamp": "https://amyhopwood.bandcamp.com/",
+"deezer": "https://www.deezer.com/artist/13527911",
+"facebook": "https://www.facebook.com/AmyHopwoodMusic",
+"instagram": "https://www.instagram.com/amyhopwoodmusic/",
+"patreon.com": "https://www.patreon.com/amyhopwood",
+"spotify": "https://open.spotify.com/artist/2wyWLlgBzuXBt1DkNKkFEi",
+"tidal": "https://tidal.com/artist/9260021",
+"youtube": "https://www.youtube.com/channel/UCK3Y8t2sVFvdtqiI__zZMyw"
+},
+"etiquetas": [
+"folk",
+"singer-songwriter",
+"traditional"
+],
+"generos": [
+"folk",
+"singer-songwriter"
+],
+"nombre": "Amy Hopwood",
+"pais": "GB"
 },
 "art:e34ca293-2c5f-442b-b453-07bdbd717fc7": {
 "enlaces": {
@@ -317823,6 +318470,17 @@
 "etiquetas": [],
 "generos": [],
 "nombre": "UNIVERSITY",
+"pais": "GB"
+},
+"art:e6742d6b-11d0-42c8-a848-7ab1cecceba8": {
+"enlaces": {
+"bandcamp": "https://odettemichell.bandcamp.com/",
+"discogs": "https://www.discogs.com/artist/7154037",
+"odettemichell.com": "https://www.odettemichell.com/about"
+},
+"etiquetas": [],
+"generos": [],
+"nombre": "Odette Michell",
 "pais": "GB"
 },
 "art:e67651ba-303a-4d38-8ddd-7371fe5a9195": {
@@ -353995,6 +354653,9 @@
 "rg:12 25 nick gusman|plenty of room vo1 2": {
 "no_encontrado": "2026-12-12"
 },
+"rg:13 live|new album from the slambovian circus of dreams": {
+"no_encontrado": "2026-12-13"
+},
 "rg:1349|winter mass": {
 "artista": "1349",
 "artistas_id": [
@@ -358457,6 +359118,9 @@
 "tipos_secundarios": [],
 "titulo": "Trailer Trash: Doublewide"
 },
+"rg:adam clark|folk and fold": {
+"no_encontrado": "2026-12-13"
+},
 "rg:adam doleac|3 minute summer": {
 "artista": "Adam Doleac",
 "artistas_id": [
@@ -361382,6 +362046,9 @@
 "titulo": "Firebreak"
 },
 "rg:adam sweet|mortuary blues": {
+"no_encontrado": "2026-12-13"
+},
+"rg:adam weikert|to whom ourselves we owe": {
 "no_encontrado": "2026-12-13"
 },
 "rg:adam weil|little broken": {
@@ -364704,6 +365371,32 @@
 "tipos_secundarios": [],
 "titulo": "Theos-Vel-Samael"
 },
+"rg:ainsley hamill|fable": {
+"artista": "Ainsley Hamill",
+"artistas_id": [
+"b683d7cd-8190-47b6-8c28-9f745a3e3988"
+],
+"enlaces": {
+"amazon": "https://www.amazon.co.uk/gp/product/B0DT7B89ZX",
+"discogs": "https://www.discogs.com/release/33290931",
+"mainlynorfolk.info": "https://mainlynorfolk.info/folk/records/ainsleyhamill.html#fable"
+},
+"fecha_release": "2025-01-17",
+"idioma": null,
+"pais": null,
+"pistas": 11,
+"portada": "https://coverartarchive.org/release-group/0e589a09-8f90-4063-8469-e3226d40aaa9/front-250",
+"primera_fecha": "2025-01-17",
+"puntuacion": 1.02,
+"release": "93eade74-fe2f-4de2-95c4-39ab5cfb87c0",
+"rg": "0e589a09-8f90-4063-8469-e3226d40aaa9",
+"sellos": [
+"[no label]"
+],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Fable"
+},
 "rg:air drawn dagger|guide for apparitions": {
 "artista": "Air Drawn Dagger",
 "artistas_id": [
@@ -364944,6 +365637,29 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Airbourne"
+},
+"rg:airdan|cosmic": {
+"artista": "Àirdan",
+"artistas_id": [
+"74d35817-2845-4813-8b4c-d012ecf816dc"
+],
+"enlaces": {
+"bandcamp": "https://airdan.bandcamp.com/album/cosmic",
+"spotify": "https://open.spotify.com/album/0y6eqdN4JJtsBVd5BqHXJM"
+},
+"fecha_release": "2025-05-30",
+"idioma": null,
+"pais": "GB",
+"pistas": 10,
+"portada": "https://coverartarchive.org/release-group/a54df3aa-6f42-4394-983f-25daf6d51609/front-250",
+"primera_fecha": "2025-05-30",
+"puntuacion": 1.02,
+"release": "98622560-2d17-4af0-922b-a358874aab43",
+"rg": "a54df3aa-6f42-4394-983f-25daf6d51609",
+"sellos": [],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Cosmic"
 },
 "rg:airforce|acts of madness": {
 "artista": "Airforce",
@@ -365789,6 +366505,9 @@
 "tipos_secundarios": [],
 "titulo": "Destino"
 },
+"rg:alan catton|traditions and tales": {
+"no_encontrado": "2026-12-13"
+},
 "rg:alan davey|amped up": {
 "no_encontrado": "2026-12-07"
 },
@@ -366326,6 +367045,9 @@
 },
 "rg:albin de la simone|toi la bas encore": {
 "no_encontrado": "2026-12-07"
+},
+"rg:albion|it was in the month of may 1": {
+"no_encontrado": "2026-12-13"
 },
 "rg:albion|it was in the month of may i": {
 "artista": "Albion",
@@ -372202,6 +372924,9 @@
 "tipos_secundarios": [],
 "titulo": "DopeBoySoul"
 },
+"rg:amy duncan|greetings from gartnavel": {
+"no_encontrado": "2026-12-13"
+},
 "rg:amy goddard|dawn": {
 "no_encontrado": "2026-12-12"
 },
@@ -372288,6 +373013,33 @@
 "tipos_secundarios": [],
 "titulo": "The Me That Remains"
 },
+"rg:amy hopwood|gone to flowers": {
+"artista": "Amy Hopwood",
+"artistas_id": [
+"e34bacad-a172-4dca-b7b8-0cdd7cca41d9"
+],
+"enlaces": {
+"amyhopwood.co.uk": "https://amyhopwood.co.uk/product/pre-order-gone-to-flowers/",
+"apple": "https://music.apple.com/gb/album/1851262939",
+"bandcamp": "https://amyhopwood.bandcamp.com/album/gone-to-flowers",
+"deezer": "https://www.deezer.com/album/851710812",
+"spotify": "https://open.spotify.com/album/4McKWWnUjJuaW1XmnaUud9",
+"tidal": "https://tidal.com/album/472174204"
+},
+"fecha_release": "2026-02-19",
+"idioma": "eng",
+"pais": "GB",
+"pistas": 13,
+"portada": "https://coverartarchive.org/release-group/1df2750e-1e51-479b-bf31-60ad2a54d2f5/front-250",
+"primera_fecha": "2026-02-19",
+"puntuacion": 1.02,
+"release": "2b84c242-b50f-40c1-86c0-da12686718e7",
+"rg": "1df2750e-1e51-479b-bf31-60ad2a54d2f5",
+"sellos": [],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Gone to Flowers"
+},
 "rg:amy irving|always will be": {
 "no_encontrado": "2026-12-07"
 },
@@ -372317,6 +373069,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Mnemonics"
+},
+"rg:amy leach and alasdair paul|theyll aye remain": {
+"no_encontrado": "2026-12-13"
 },
 "rg:amy macdonald|is this what youve been waiting for": {
 "artista": "Amy Macdonald",
@@ -372749,6 +373504,32 @@
 "Soundtrack"
 ],
 "titulo": "Scott Pilgrim Ex (original soundtrack)"
+},
+"rg:anana kaye|are you there": {
+"artista": "Anana Kaye",
+"artistas_id": [
+"9e9c0b60-3af0-494d-ba53-1afdfd872b57"
+],
+"enlaces": {
+"deezer": "https://www.deezer.com/album/922104651",
+"spotify": "https://open.spotify.com/album/3B4CRVnHOFSUCACknHgbKH",
+"tidal": "https://tidal.com/album/500180661"
+},
+"fecha_release": "2026-03-20",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 10,
+"portada": "https://coverartarchive.org/release-group/cd507741-529b-437d-a1e9-e2549588ef5b/front-250",
+"primera_fecha": "2026-03-20",
+"puntuacion": 1.02,
+"release": "9d1c1d7c-000f-4da7-8436-a0f5a6ca9ded",
+"rg": "cd507741-529b-437d-a1e9-e2549588ef5b",
+"sellos": [
+"Meridian"
+],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Are You There?"
 },
 "rg:anantakara|true north remembered": {
 "no_encontrado": "2026-11-29"
@@ -373570,6 +374351,28 @@
 ],
 "titulo": "I Play Rocky (Music From The Original Motion Picture)"
 },
+"rg:andrew cadie|flooding the ocean": {
+"artista": "Andrew Cadie",
+"artistas_id": [
+"bd267513-ffd0-41a5-8365-db634fa28729"
+],
+"enlaces": {
+"bandcamp": "https://andrewcadiemusic.bandcamp.com/album/flooding-the-ocean"
+},
+"fecha_release": "2025-10-01",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 13,
+"portada": "https://coverartarchive.org/release-group/4a23e7dc-a328-40f3-b5f2-6f06bc58d98a/front-250",
+"primera_fecha": "2025-10-01",
+"puntuacion": 1.02,
+"release": "bab04a94-9bde-40c7-ad3a-d94d0d4ac5ae",
+"rg": "4a23e7dc-a328-40f3-b5f2-6f06bc58d98a",
+"sellos": [],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Flooding the Ocean"
+},
 "rg:andrew combs|aint country enough": {
 "no_encontrado": "2026-12-06"
 },
@@ -373651,6 +374454,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "The Prospector"
+},
+"rg:andrew ferguson as siasa|different kinds of folk": {
+"no_encontrado": "2026-12-13"
 },
 "rg:andrew gabbard|ramble and rave on": {
 "artista": "Andy Gabbard",
@@ -373748,6 +374554,60 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Sacrifice"
+},
+"rg:andrew rumsey|blank arcades": {
+"artista": "Andrew Rumsey",
+"artistas_id": [
+"343a1e6c-01f3-41a4-bf7d-79f82fdba816"
+],
+"enlaces": {
+"apple": "https://music.apple.com/gb/album/1878705737",
+"deezer": "https://www.deezer.com/album/923609921",
+"spotify": "https://open.spotify.com/album/675pcYugWseKUyrPC3RU7i",
+"tidal": "https://tidal.com/album/500736479"
+},
+"fecha_release": "2026-03-01",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 16,
+"portada": "https://coverartarchive.org/release-group/bd04931a-31e8-4278-ab87-5856ea14f505/front-250",
+"primera_fecha": "2026-03-01",
+"puntuacion": 1.02,
+"release": "fe9f5bd4-a34e-4def-a51d-3e0b2350b11d",
+"rg": "bd04931a-31e8-4278-ab87-5856ea14f505",
+"sellos": [
+"Gare du Nord Records"
+],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Blank Arcades"
+},
+"rg:andrew rumsey|collodion": {
+"artista": "Andrew Rumsey",
+"artistas_id": [
+"343a1e6c-01f3-41a4-bf7d-79f82fdba816"
+],
+"enlaces": {
+"apple": "https://music.apple.com/gb/album/1794790995",
+"deezer": "https://www.deezer.com/album/709007861",
+"spotify": "https://open.spotify.com/album/3MKXbvCNRwiwlkJ0rTNCT3",
+"tidal": "https://tidal.com/album/416252428"
+},
+"fecha_release": "2025-02-28",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 9,
+"portada": "https://coverartarchive.org/release-group/1ee928eb-9376-42b6-aa63-097282916f6c/front-250",
+"primera_fecha": "2025-02-28",
+"puntuacion": 1.02,
+"release": "cc86b594-8017-48fa-87c4-a36b96622810",
+"rg": "1ee928eb-9376-42b6-aa63-097282916f6c",
+"sellos": [
+"Gare du Nord Records"
+],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Collodion"
 },
 "rg:andrew sa|american rough": {
 "artista": "Andrew Sa",
@@ -374271,6 +375131,35 @@
 },
 "rg:andy leftwich|aced": {
 "no_encontrado": "2026-12-12"
+},
+"rg:andy lloyd|bay window": {
+"no_encontrado": "2026-12-13"
+},
+"rg:andy m stewart|songs of robert burns": {
+"artista": "Andy M. Stewart",
+"artistas_id": [
+"bdcfcb14-7aeb-4586-a183-2ff92ebcc23a"
+],
+"enlaces": {
+"allmusic": "https://www.allmusic.com/album/release/mr0000023056",
+"amazon": "https://www.amazon.co.uk/gp/product/B000005CSS",
+"discogs": "https://www.discogs.com/release/8881867"
+},
+"fecha_release": "1991",
+"idioma": "sco",
+"pais": "US",
+"pistas": 11,
+"portada": "https://coverartarchive.org/release-group/237d4ffc-3e2d-390d-a79c-0cc406cb14ce/front-250",
+"primera_fecha": "1991",
+"puntuacion": 1.02,
+"release": "21534f39-a3b9-46d6-a6e6-e09d712ee94e",
+"rg": "237d4ffc-3e2d-390d-a79c-0cc406cb14ce",
+"sellos": [
+"Green Linnet"
+],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Songs of Robert Burns"
 },
 "rg:andy shauf|2": {
 "no_encontrado": "2026-12-07"
@@ -376088,6 +376977,26 @@
 "tipos_secundarios": [],
 "titulo": "Tether"
 },
+"rg:anne gair|cigarettes and smokescreens": {
+"artista": "Anne Gair",
+"artistas_id": [
+"78e347bc-1856-41b1-ab0a-97bca5ce20ee"
+],
+"enlaces": {},
+"fecha_release": "2025",
+"idioma": "eng",
+"pais": null,
+"pistas": 9,
+"portada": null,
+"primera_fecha": "2025",
+"puntuacion": 1.02,
+"release": "6f1d131d-49b9-4377-aabe-050abfebf20e",
+"rg": "96033f86-94e1-47ee-87af-b087f11331b2",
+"sellos": [],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Cigarettes and Smokescreens"
+},
 "rg:anne hathaway|mother mary greatest hits": {
 "artista": "Anne Hathaway",
 "artistas_id": [
@@ -376305,6 +377214,9 @@
 },
 "rg:annie hogan|tongues in my head": {
 "no_encontrado": "2026-12-07"
+},
+"rg:annie keating|uk tour and live album": {
+"no_encontrado": "2026-12-13"
 },
 "rg:annie stokes|ghostwriter": {
 "artista": "Annie Stokes",
@@ -395351,6 +396263,9 @@
 "tipos_secundarios": [],
 "titulo": "The Beautiful Dead"
 },
+"rg:beautiful failures|cowboys in tangier": {
+"no_encontrado": "2026-12-13"
+},
 "rg:beauty of gemina|little big beat studio live session live": {
 "no_encontrado": "2026-12-07"
 },
@@ -395428,6 +396343,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "I Thought We'd Live Here Forever"
+},
+"rg:beau|palace of light": {
+"no_encontrado": "2026-12-13"
 },
 "rg:bebe rexha|dirty blonde": {
 "artista": "Bebe Rexha",
@@ -396837,6 +397755,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Holy Grail"
+},
+"rg:ben and jon avison|wild wisdom songs of the green trails": {
+"no_encontrado": "2026-12-13"
 },
 "rg:ben bostick|become other": {
 "no_encontrado": "2026-12-13"
@@ -399603,6 +400524,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Loving (Pullman Close)"
+},
+"rg:bg mcdaid|folk n trouble": {
+"no_encontrado": "2026-12-13"
 },
 "rg:bgyo|headlines": {
 "no_encontrado": "2026-12-07"
@@ -403027,6 +403951,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Reality Red"
+},
+"rg:bity booker|theres no song about a stone": {
+"no_encontrado": "2026-12-13"
 },
 "rg:bivouac|sms": {
 "artista": "ｂｉｖｏｕａｃ",
@@ -407053,6 +407980,9 @@
 },
 "rg:blind illusion|stage flight live at the uc theatre": {
 "no_encontrado": "2026-11-29"
+},
+"rg:blind river scare|flashbacks and polaroids": {
+"no_encontrado": "2026-12-13"
 },
 "rg:blind yeo|lemoine point": {
 "artista": "Blind Yeo",
@@ -411540,6 +412470,9 @@
 "tipos_secundarios": [],
 "titulo": "Book of Churches"
 },
+"rg:book of moons|strange and wylde majick": {
+"no_encontrado": "2026-12-13"
+},
 "rg:book spirit|catastrophizer": {
 "no_encontrado": "2026-12-06"
 },
@@ -415836,6 +416769,9 @@
 "tipos_secundarios": [],
 "titulo": "Nowhere, at Last"
 },
+"rg:broadstairs folk week|latest news": {
+"no_encontrado": "2026-12-13"
+},
 "rg:brobecks|happiest nuclear winter": {
 "artista": "The Brobecks",
 "artistas_id": [
@@ -416896,6 +417832,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Fundamentals, Vol. VI"
+},
+"rg:brown boots boogie band|dancing boots": {
+"no_encontrado": "2026-12-13"
 },
 "rg:brown horse|all the right weaknesses": {
 "artista": "Brown Horse",
@@ -422489,6 +423428,29 @@
 "tipos_secundarios": [],
 "titulo": "Avenoir"
 },
+"rg:calum wood|patterns": {
+"artista": "Calum Wood",
+"artistas_id": [
+"6c102cd0-f18c-44bf-b2af-cf7d6b6239cc"
+],
+"enlaces": {
+"spotify": "https://open.spotify.com/album/6oLxkPbDoM6TNBIsCxQbNx",
+"youtube": "https://www.youtube.com/watch?v=90iaFCaEzoE"
+},
+"fecha_release": "2025-03-28",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 8,
+"portada": null,
+"primera_fecha": "2025-03-28",
+"puntuacion": 1.0,
+"release": "e593c71c-af1b-423d-ac58-7ddbc8b65b10",
+"rg": "08ff900e-5ed7-4455-a59b-86324daa0f94",
+"sellos": [],
+"tipo": null,
+"tipos_secundarios": [],
+"titulo": "Patterns"
+},
 "rg:calusa eisenhower|endless catalog": {
 "artista": "Calusa Eisenhower",
 "artistas_id": [
@@ -422633,6 +423595,12 @@
 },
 "rg:cam pierce|thousand lonely horses": {
 "no_encontrado": "2026-12-07"
+},
+"rg:cambridge folk festival|2025 event is cancelled": {
+"no_encontrado": "2026-12-13"
+},
+"rg:cambridge folk festival|full line up": {
+"no_encontrado": "2026-12-13"
 },
 "rg:camel power club|all i do is dreaming": {
 "artista": "Camel Power Club",
@@ -425326,6 +426294,28 @@
 "tipos_secundarios": [],
 "titulo": "Good Omen"
 },
+"rg:caroline keane|rise": {
+"artista": "Caroline Keane",
+"artistas_id": [
+"1da24398-d915-4017-9452-e66de612ebd3"
+],
+"enlaces": {
+"bandcamp": "https://carolinekeanemusic.bandcamp.com/album/rise"
+},
+"fecha_release": "2026-05-08",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 12,
+"portada": "https://coverartarchive.org/release-group/4e23db40-5f43-4017-baa3-7d06e8aaa0b0/front-250",
+"primera_fecha": "2026-05-08",
+"puntuacion": 1.02,
+"release": "21e39300-b09a-46ce-b0d4-28033e0731ae",
+"rg": "4e23db40-5f43-4017-baa3-7d06e8aaa0b0",
+"sellos": [],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Rise"
+},
 "rg:caroline rose|gentling the horse at the walt whitman mall": {
 "artista": "Caroline Rose",
 "artistas_id": [
@@ -425999,6 +426989,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Operating Altar"
+},
+"rg:cartwheel pennies|1797": {
+"no_encontrado": "2026-12-13"
 },
 "rg:casa del mirto|1980": {
 "artista": "Casa del mirto",
@@ -431132,6 +432125,9 @@
 "rg:charlie puth|whatevers clever": {
 "no_encontrado": "2026-12-05"
 },
+"rg:charlie wheatley|ratcliffe cross": {
+"no_encontrado": "2026-12-13"
+},
 "rg:charlie winston|love isnt easy": {
 "artista": "Charlie Winston",
 "artistas_id": [
@@ -431459,6 +432455,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "The Double"
+},
+"rg:chartists|original album to be reissued": {
+"no_encontrado": "2026-12-13"
 },
 "rg:chartreuse|bless you and be well": {
 "artista": "Chartreuse",
@@ -432219,6 +433218,9 @@
 "tipo": "EP",
 "tipos_secundarios": [],
 "titulo": "(prove me wrong)"
+},
+"rg:cheery odin|folli up": {
+"no_encontrado": "2026-12-13"
 },
 "rg:chelabom|defile moi verticales dans le crepuscule live session": {
 "no_encontrado": "2026-12-13"
@@ -437691,6 +438693,12 @@
 "tipos_secundarios": [],
 "titulo": "Turpentine Rags"
 },
+"rg:clementine lovell|permutations": {
+"no_encontrado": "2026-12-13"
+},
+"rg:clementine lovell|westbound": {
+"no_encontrado": "2026-12-13"
+},
 "rg:cleo reed|cuntry": {
 "artista": "Cleo Reed",
 "artistas_id": [
@@ -440348,6 +441356,9 @@
 "tipos_secundarios": [],
 "titulo": "Chasing the Sun"
 },
+"rg:colin macduff|halfway to summer": {
+"no_encontrado": "2026-12-13"
+},
 "rg:colin miller|losin": {
 "artista": "Colin Miller",
 "artistas_id": [
@@ -440379,6 +441390,32 @@
 },
 "rg:colin nash|for the square": {
 "no_encontrado": "2026-12-13"
+},
+"rg:colin steele|stramash ii": {
+"artista": "Colin Steele",
+"artistas_id": [
+"3c14c2f3-0216-42ae-b7e1-68ff5871b1c5"
+],
+"enlaces": {
+"apple": "https://music.apple.com/de/album/6770970765",
+"deezer": "https://www.deezer.com/album/987386791",
+"qobuz": "https://www.qobuz.com/de-de/album/stramash-ii-colin-steele/x5af4n5iw3xo5",
+"spotify": "https://open.spotify.com/album/6oP8OhTYxaVFF5TqGu4TUH",
+"tidal": "https://tidal.com/album/526577021"
+},
+"fecha_release": "2026-06-12",
+"idioma": null,
+"pais": "XW",
+"pistas": 9,
+"portada": "https://coverartarchive.org/release-group/06543f49-14a8-4f14-8a62-616433bef3b1/front-250",
+"primera_fecha": "2026-06-12",
+"puntuacion": 1.02,
+"release": "9815a90e-4186-428d-aea0-18903a88588d",
+"rg": "06543f49-14a8-4f14-8a62-616433bef3b1",
+"sellos": [],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Stramash II"
 },
 "rg:colin stetson and brighde chaimbeul|all the light in the world": {
 "artista": "Colin Stetson & Brìghde Chaimbeul",
@@ -444435,6 +445472,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "With You: From the Garden Shed"
+},
+"rg:courtney marie andrews and lucy grubb|live at norwich arts centre": {
+"no_encontrado": "2026-12-13"
 },
 "rg:courtney marie andrews|valentine": {
 "artista": "Courtney Marie Andrews",
@@ -448587,6 +449627,32 @@
 ],
 "titulo": "Weapon of Choice"
 },
+"rg:culverake|unto the sky": {
+"artista": "Culverake",
+"artistas_id": [
+"68c98dd6-a39e-440b-8ef5-6d355040fc4d"
+],
+"enlaces": {
+"bandcamp": "https://culverake.bandcamp.com/album/unto-the-sky",
+"barleycornproductions.co.uk": "https://www.barleycornproductions.co.uk/unto-the-sky/",
+"mainlynorfolk.info": "https://mainlynorfolk.info/folk/records/culverake.html#untothesky"
+},
+"fecha_release": "2025-10-01",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 12,
+"portada": "https://coverartarchive.org/release-group/561ac4a5-a6a2-4af5-b712-2ca0e37aba2d/front-250",
+"primera_fecha": "2025-10-01",
+"puntuacion": 1.02,
+"release": "a7b3f00e-139f-46db-9f6f-f306e5eafb1b",
+"rg": "561ac4a5-a6a2-4af5-b712-2ca0e37aba2d",
+"sellos": [
+"Hebe Music"
+],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Unto the Sky"
+},
 "rg:curbside lambsear|put rings on all my fingers to weigh down my hands": {
 "artista": "Curbside Lambsear",
 "artistas_id": [
@@ -452111,6 +453177,9 @@
 ],
 "titulo": "Dan Tyminski: Live From the Ryman"
 },
+"rg:dan walsh|at the station": {
+"no_encontrado": "2026-12-13"
+},
 "rg:dan whitehouse|only love": {
 "artista": "Dan Whitehouse",
 "artistas_id": [
@@ -453464,6 +454533,9 @@
 "rg:danzza|encantadas": {
 "no_encontrado": "2026-12-07"
 },
+"rg:daphnes flight|favourable light": {
+"no_encontrado": "2026-12-13"
+},
 "rg:daphni|butterfly": {
 "artista": "Daphni",
 "artistas_id": [
@@ -454372,6 +455444,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Panic in Reserve"
+},
+"rg:darkness to light|recordings 2004 to 2006 judy dyble": {
+"no_encontrado": "2026-12-13"
 },
 "rg:darkness|crock of hits": {
 "no_encontrado": "2026-12-12"
@@ -456734,6 +457809,9 @@
 "tipos_secundarios": [],
 "titulo": "Take No Prisoners"
 },
+"rg:david carroll and friends|bold reynold free": {
+"no_encontrado": "2026-12-13"
+},
 "rg:david coller|blue water": {
 "artista": "David Coller",
 "artistas_id": [
@@ -456757,6 +457835,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Blue Water"
+},
+"rg:david collins|sundown": {
+"no_encontrado": "2026-12-13"
 },
 "rg:david crosby|live at the capitol theatre": {
 "artista": "David Crosby & The Lighthouse Band",
@@ -457360,6 +458441,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "West Texas Stars"
+},
+"rg:david mitchell|contours": {
+"no_encontrado": "2026-12-13"
 },
 "rg:david more|holy sinners and sinful saints": {
 "no_encontrado": "2026-12-07"
@@ -460926,6 +462010,30 @@
 },
 "rg:deborah holland|unadorned": {
 "no_encontrado": "2026-12-13"
+},
+"rg:deborah rose|atlas": {
+"artista": "Deborah Rose",
+"artistas_id": [
+"4a879428-fcab-488c-9291-6d71a61e0a8b"
+],
+"enlaces": {
+"apple": "https://music.apple.com/us/album/1856325796"
+},
+"fecha_release": "2025-11-28",
+"idioma": null,
+"pais": "US",
+"pistas": 12,
+"portada": "https://coverartarchive.org/release-group/a2af5e5e-f8eb-4b13-b004-37cc2f13ee5d/front-250",
+"primera_fecha": "2025-11-28",
+"puntuacion": 1.02,
+"release": "0653bf69-57b5-4225-8c27-7da305301f8a",
+"rg": "a2af5e5e-f8eb-4b13-b004-37cc2f13ee5d",
+"sellos": [
+"Abracadeborah Records"
+],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Atlas"
 },
 "rg:debra jean creelman|little town": {
 "no_encontrado": "2026-12-07"
@@ -466938,6 +468046,32 @@
 "tipos_secundarios": [],
 "titulo": "Dieuf-Dieul de Thiès"
 },
+"rg:different thread|over again": {
+"artista": "A Different Thread",
+"artistas_id": [
+"7b3c9f6b-4566-4136-9b2e-e818da624e6a"
+],
+"enlaces": {
+"apple": "https://music.apple.com/de/album/1889131950",
+"bandcamp": "https://adifferentthread.bandcamp.com/album/over-again",
+"deezer": "https://www.deezer.com/album/950455481",
+"spotify": "https://open.spotify.com/album/4vhOm3lhWEvgGsc4h7mR8k",
+"tidal": "https://tidal.com/album/511265100"
+},
+"fecha_release": "2026-05-01",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 11,
+"portada": "https://coverartarchive.org/release-group/693105bb-d246-46c3-a11a-09306572f9cd/front-250",
+"primera_fecha": "2026-05-01",
+"puntuacion": 1.02,
+"release": "439db2c5-c076-4313-9987-a55882488598",
+"rg": "693105bb-d246-46c3-a11a-09306572f9cd",
+"sellos": [],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Over Again"
+},
 "rg:digital drvgs|digital drvgs": {
 "artista": "Digital Drvgs",
 "artistas_id": [
@@ -472698,6 +473832,30 @@
 "rg:don williams|i believe in love": {
 "no_encontrado": "2026-12-06"
 },
+"rg:donald w g lindsay|two boats under the moon": {
+"artista": "Donald WG Lindsay",
+"artistas_id": [
+"8b05d5ad-6388-45d7-adb1-319ee64caca1"
+],
+"enlaces": {
+"bandcamp": "https://donaldwglindsay.bandcamp.com/album/two-boats-under-the-moon",
+"discogs": "https://www.discogs.com/release/34518568",
+"mainlynorfolk.info": "https://mainlynorfolk.info/folk/records/donaldwglindsay.html#twoboatsunderthemoon"
+},
+"fecha_release": null,
+"idioma": null,
+"pais": null,
+"pistas": 14,
+"portada": "https://coverartarchive.org/release-group/b774514a-a915-4127-b533-79b83e298db5/front-250",
+"primera_fecha": null,
+"puntuacion": 1.009,
+"release": "731faa3f-a2b2-40e0-ad5a-b82a03fb5516",
+"rg": "b774514a-a915-4127-b533-79b83e298db5",
+"sellos": [],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Two Boats Under the Moon"
+},
 "rg:donald wg lindsay and alasdair roberts|welcome home my dearie": {
 "artista": "Donald WG Lindsay & Alasdair Roberts",
 "artistas_id": [
@@ -474058,6 +475216,26 @@
 "Compilation"
 ],
 "titulo": "So, Here We Are: Best of Doves"
+},
+"rg:dovetail trio|bold champions": {
+"artista": "The Dovetail Trio",
+"artistas_id": [
+"c56138b0-76df-4345-8dfb-4a8162b255db"
+],
+"enlaces": {},
+"fecha_release": "2019",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 12,
+"portada": "https://coverartarchive.org/release-group/2256f96a-5e68-4576-9309-a346d24fed8c/front-250",
+"primera_fecha": "2019",
+"puntuacion": 1.02,
+"release": "94904803-6ae9-4839-9d93-1a296114e7df",
+"rg": "2256f96a-5e68-4576-9309-a346d24fed8c",
+"sellos": [],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Bold Champions"
 },
 "rg:downes braide association|trauma": {
 "artista": "Downes Braide Association",
@@ -492750,6 +493928,9 @@
 "tipos_secundarios": [],
 "titulo": "American Dust"
 },
+"rg:eve goodman and sera|natur": {
+"no_encontrado": "2026-12-13"
+},
 "rg:eveale|enter the woodland realm": {
 "artista": "Eveale",
 "artistas_id": [
@@ -494890,6 +496071,30 @@
 "tipos_secundarios": [],
 "titulo": "Waves of Passion"
 },
+"rg:faerie folk|faerie folk": {
+"artista": "Faerie Folk",
+"artistas_id": [
+"9d457223-a46f-4518-9b74-36863b96750e"
+],
+"enlaces": {
+"bandcamp": "https://fiadh.bandcamp.com/album/faerie-folk"
+},
+"fecha_release": "2026-02-01",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 11,
+"portada": "https://coverartarchive.org/release-group/bf19fc0d-93f0-453a-a6fe-e74debae3397/front-250",
+"primera_fecha": "2026-02-01",
+"puntuacion": 1.02,
+"release": "f9f53d66-ff94-48f9-bd21-23635b1d82fb",
+"rg": "bf19fc0d-93f0-453a-a6fe-e74debae3397",
+"sellos": [
+"Fiadh Productions"
+],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Faerie Folk"
+},
 "rg:faerie ring|faerie ring": {
 "artista": "Faerie Ring",
 "artistas_id": [
@@ -495143,6 +496348,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Red & Gold"
+},
+"rg:fairports slimmer cropredy convention 2025|paul johnson talks to simon nicol and dave pegg": {
+"no_encontrado": "2026-12-13"
 },
 "rg:fairyland|story remains": {
 "artista": "Fairyland",
@@ -496248,6 +497456,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Crayola Circles"
+},
+"rg:fate the juggler|godless blues": {
+"no_encontrado": "2026-12-13"
 },
 "rg:faten kanaan|diary of a candle": {
 "artista": "Faten Kanaan",
@@ -498892,6 +500103,9 @@
 "rg:filip lackovic|slavicum iii": {
 "no_encontrado": "2026-12-07"
 },
+"rg:filkins drift|glan": {
+"no_encontrado": "2026-12-13"
+},
 "rg:fille|only skies stay eternal": {
 "artista": "FILLE",
 "artistas_id": [
@@ -499102,6 +500316,12 @@
 },
 "rg:final witness|beneath the altar": {
 "no_encontrado": "2026-12-07"
+},
+"rg:findlay napier|outsider": {
+"no_encontrado": "2026-12-13"
+},
+"rg:fine lines|coming home": {
+"no_encontrado": "2026-12-13"
 },
 "rg:fines double|espejismo": {
 "artista": "Fines Double",
@@ -499559,6 +500779,34 @@
 "tipos_secundarios": [],
 "titulo": "Phoenix Waltz"
 },
+"rg:fiona soe paing|sand silt flint": {
+"artista": "Fiona Soe Paing",
+"artistas_id": [
+"06323f2c-2df5-4871-8caf-eb4d8fdb4202"
+],
+"enlaces": {
+"apple": "https://music.apple.com/de/album/1648663285",
+"bandcamp": "https://fionasoepaing.bandcamp.com/album/sand-silt-flint-3",
+"deezer": "https://www.deezer.com/album/363789737",
+"qobuz": "https://www.qobuz.com/de-de/album/sand-silt-flint-fiona-soe-paing/xuv6fqnpnc4ta",
+"spotify": "https://open.spotify.com/album/37iGqGmoQcSR2oL0uDWvZB"
+},
+"fecha_release": "2022-11-25",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 10,
+"portada": "https://coverartarchive.org/release-group/c393038e-f825-4eb6-a846-54c0c1b60322/front-250",
+"primera_fecha": "2022-11-25",
+"puntuacion": 1.02,
+"release": "f9d34415-dcef-4c65-b345-e1dd00db511a",
+"rg": "c393038e-f825-4eb6-a846-54c0c1b60322",
+"sellos": [
+"Colliderscope"
+],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Sand, Silt, Flint"
+},
 "rg:fionn regan|berlin berlin": {
 "artista": "Fionn Regan",
 "artistas_id": [
@@ -499746,6 +500994,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Friends & Family 2"
+},
+"rg:firelight trio|midnight followed": {
+"no_encontrado": "2026-12-13"
 },
 "rg:fires in the distance|circadian promise": {
 "artista": "Fires in the Distance",
@@ -500165,6 +501416,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Uncle"
+},
+"rg:fishing 4 compliments|lost in good intentions": {
+"no_encontrado": "2026-12-13"
 },
 "rg:fit for a king|lonely god": {
 "artista": "Fit for a King",
@@ -502948,6 +504202,9 @@
 "tipos_secundarios": [],
 "titulo": "catharsis"
 },
+"rg:folk album chart|june 2026": {
+"no_encontrado": "2026-12-13"
+},
 "rg:folk alliance intl 2026|mayers picks part 1": {
 "no_encontrado": "2026-12-04"
 },
@@ -504620,6 +505877,28 @@
 "rg:four tops|four tops live": {
 "no_encontrado": "2026-12-06"
 },
+"rg:fourwinds|allta": {
+"artista": "FourWinds",
+"artistas_id": [
+"68c1c020-56f7-457e-887b-1868ef371628"
+],
+"enlaces": {
+"bandcamp": "https://fourwindsirishmusic.bandcamp.com/album/allta"
+},
+"fecha_release": "2024-11-04",
+"idioma": null,
+"pais": "IE",
+"pistas": 11,
+"portada": "https://coverartarchive.org/release-group/1075900d-ba1f-4dda-adfe-6da2fe45752a/front-250",
+"primera_fecha": "2024-11-04",
+"puntuacion": 1.02,
+"release": "3d3eeba7-d061-4dd1-99e2-1f2222ae0fb6",
+"rg": "1075900d-ba1f-4dda-adfe-6da2fe45752a",
+"sellos": [],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Allta"
+},
 "rg:fox lake|new world heat": {
 "artista": "Fox Lake",
 "artistas_id": [
@@ -505054,6 +506333,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Chewing The Fat (Deluxe)"
+},
+"rg:frances morton|sliocht": {
+"no_encontrado": "2026-12-13"
 },
 "rg:france|destino scifosi": {
 "artista": "France",
@@ -509749,6 +511031,9 @@
 "rg:gabriel mas|hav3 a good trip": {
 "no_encontrado": "2026-12-04"
 },
+"rg:gabriel moreno|nights in the belly of bohemia": {
+"no_encontrado": "2026-12-13"
+},
 "rg:gabriella rose|i just wanna be loved": {
 "artista": "Gabriella Rose",
 "artistas_id": [
@@ -511571,6 +512856,9 @@
 "tipos_secundarios": [],
 "titulo": "Sigil"
 },
+"rg:gathering quartet|gathering quartet": {
+"no_encontrado": "2026-12-13"
+},
 "rg:gathering|souvenirs": {
 "artista": "The Gathering",
 "artistas_id": [
@@ -511784,6 +513072,12 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Observing Chaos"
+},
+"rg:gaz brookfield almost all village halls tour 2025|last dates available": {
+"no_encontrado": "2026-12-13"
+},
+"rg:gaz brookfield silchester village hall transformed|night of raw heart and honest grit": {
+"no_encontrado": "2026-12-13"
 },
 "rg:gazpacho|magic 8 ball": {
 "artista": "Gazpacho",
@@ -512025,6 +513319,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Geckøs"
+},
+"rg:gecko and lucy grubb|stage 2 theatre royal norwich": {
+"no_encontrado": "2026-12-13"
 },
 "rg:gee tee|cobblestones": {
 "no_encontrado": "2026-12-06"
@@ -512603,6 +513900,9 @@
 "tipos_secundarios": [],
 "titulo": "Elan"
 },
+"rg:gentle good|new album": {
+"no_encontrado": "2026-12-13"
+},
 "rg:genus ordinis dei|eternal live": {
 "artista": "Genus Ordinis Dei",
 "artistas_id": [
@@ -512957,6 +514257,9 @@
 "titulo": "River Round"
 },
 "rg:george bloomfield|now and then": {
+"no_encontrado": "2026-12-13"
+},
+"rg:george boomsma|promise of spring live": {
 "no_encontrado": "2026-12-13"
 },
 "rg:george fitzgerald|lima romeo": {
@@ -513320,6 +514623,9 @@
 "rg:gerry colvin|festina lente lives": {
 "no_encontrado": "2026-12-06"
 },
+"rg:gerry colvin|past present and crescent": {
+"no_encontrado": "2026-12-13"
+},
 "rg:gerry hundt trio|one more for me": {
 "no_encontrado": "2026-11-29"
 },
@@ -513665,6 +514971,31 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "W.O.W.A"
+},
+"rg:ghost and the machine|sorrows": {
+"artista": "The Ghost And The Machine",
+"artistas_id": [
+"8a1a9466-7569-463e-bbae-0f0f6dc3c3a3"
+],
+"enlaces": {
+"apple": "https://music.apple.com/de/album/1845236174",
+"deezer": "https://www.deezer.com/album/835425632",
+"spotify": "https://open.spotify.com/album/39bzdKvJ4g4VICulOxNYo3",
+"tidal": "https://tidal.com/album/465985142"
+},
+"fecha_release": "2025-11-14",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 12,
+"portada": "https://coverartarchive.org/release-group/bc4d39b9-e664-4190-8dc7-214f877c0e2a/front-250",
+"primera_fecha": "2025-11-14",
+"puntuacion": 1.02,
+"release": "7037f661-122a-40e2-8fba-9c57ac350b38",
+"rg": "bc4d39b9-e664-4190-8dc7-214f877c0e2a",
+"sellos": [],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Sorrows"
 },
 "rg:ghost bath|rose thorn necklace": {
 "artista": "Ghost Bath",
@@ -514317,6 +515648,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Sprechiamo!"
+},
+"rg:gianni tbays blues against youth|blues against youth": {
+"no_encontrado": "2026-12-13"
 },
 "rg:gianni tbay|blues against youth": {
 "no_encontrado": "2026-12-07"
@@ -517256,6 +518590,9 @@
 },
 "rg:glen hansard|forward": {
 "no_encontrado": "2026-12-07"
+},
+"rg:glen peters|where do you come from": {
+"no_encontrado": "2026-12-13"
 },
 "rg:glenn hughes|chosen": {
 "artista": "Glenn Hughes",
@@ -521630,6 +522967,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Mad Dogs"
+},
+"rg:grace stewart skinner|auchies spikkin auchie": {
+"no_encontrado": "2026-12-13"
 },
 "rg:grace vanderwaal|childstar": {
 "artista": "Grace VanderWaal",
@@ -526363,6 +527703,9 @@
 ],
 "titulo": "Steel Burning (Live)"
 },
+"rg:gus white|for now anyway": {
+"no_encontrado": "2026-12-13"
+},
 "rg:gushes|delicious collision": {
 "artista": "gushes",
 "artistas_id": [
@@ -526895,6 +528238,32 @@
 "tipos_secundarios": [],
 "titulo": "Utopia"
 },
+"rg:gwilym bowen rhys|aden": {
+"artista": "Gwilym Bowen Rhys",
+"artistas_id": [
+"8ac3a849-8ea3-4bab-8080-2418403e7c4e"
+],
+"enlaces": {
+"apple": "https://music.apple.com/gb/album/1784898607",
+"spotify": "https://open.spotify.com/album/1CatlbGSrfCWXY5pc6kbct",
+"tidal": "https://tidal.com/album/405312818"
+},
+"fecha_release": "2025-01-20",
+"idioma": "cym",
+"pais": "XW",
+"pistas": 12,
+"portada": "https://coverartarchive.org/release-group/02f23725-c534-4307-8d27-a2f95250a052/front-250",
+"primera_fecha": "2025-01-20",
+"puntuacion": 1.02,
+"release": "e4815b5f-f204-44b8-8b7d-a5285cea86a9",
+"rg": "02f23725-c534-4307-8d27-a2f95250a052",
+"sellos": [
+"Recordiau Erwydd"
+],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Aden"
+},
 "rg:gwyn ashton|grease bucket": {
 "no_encontrado": "2026-12-07"
 },
@@ -527232,6 +528601,28 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "HUMANiSE"
+},
+"rg:haar|lost day": {
+"artista": "The Haar",
+"artistas_id": [
+"dbc36a78-0da6-40da-a048-3b9ef8c2aec0"
+],
+"enlaces": {
+"bandcamp": "https://thehaar.bandcamp.com/album/the-lost-day"
+},
+"fecha_release": "2025-12-05",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 8,
+"portada": "https://coverartarchive.org/release-group/65203c31-648e-4595-8e0d-cc0efad0357d/front-250",
+"primera_fecha": "2025-12-05",
+"puntuacion": 1.02,
+"release": "fcb908b8-bf57-4fb8-871f-17b032308f2e",
+"rg": "65203c31-648e-4595-8e0d-cc0efad0357d",
+"sellos": [],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "The Lost Day"
 },
 "rg:haast|dreams of home": {
 "artista": "HAAST",
@@ -528913,6 +530304,12 @@
 "tipos_secundarios": [],
 "titulo": "Intriguer/Tenderness"
 },
+"rg:hamish hepburn and jack houston|afore ye go": {
+"no_encontrado": "2026-12-13"
+},
+"rg:hamish napier|hill": {
+"no_encontrado": "2026-12-13"
+},
 "rg:hammer king|make metal royal again": {
 "artista": "Hammer King",
 "artistas_id": [
@@ -529988,6 +531385,30 @@
 },
 "rg:hannah and nathan|love and labour": {
 "no_encontrado": "2026-12-04"
+},
+"rg:hannah brine|blue sky now": {
+"artista": "Hannah Brine",
+"artistas_id": [
+"341561aa-9f2d-4b32-bd1a-b5efc8ee29b7"
+],
+"enlaces": {
+"hannahbrine.myshopify.com": "https://hannahbrine.myshopify.com/products/blue-sky-now-album?variant=51964537110859"
+},
+"fecha_release": "2025-06-27",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 9,
+"portada": null,
+"primera_fecha": "2025-06-27",
+"puntuacion": 1.02,
+"release": "f37587ac-c4b6-4676-83e1-de7833bbb34b",
+"rg": "122d15c5-ff82-4e06-beff-8f2d82a29024",
+"sellos": [
+"[no label]"
+],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Blue Sky Now"
 },
 "rg:hannah cohen|earthstar mountain": {
 "artista": "Hannah Cohen",
@@ -534635,6 +536056,30 @@
 "rg:hed p e|new and improved": {
 "no_encontrado": "2026-12-07"
 },
+"rg:hedera|hedera": {
+"artista": "Hedera",
+"artistas_id": [
+"00384529-2a62-4d5a-8c58-33a9126fdb7e"
+],
+"enlaces": {
+"apple": "https://music.apple.com/de/album/1855406739"
+},
+"fecha_release": "2026-02-20",
+"idioma": null,
+"pais": null,
+"pistas": 12,
+"portada": "https://coverartarchive.org/release-group/a68bf300-26bc-4d02-b53d-1f4f7b43736b/front-250",
+"primera_fecha": "2026-02-20",
+"puntuacion": 1.0,
+"release": "9587f790-7e45-4754-95c3-aac3e4325540",
+"rg": "a68bf300-26bc-4d02-b53d-1f4f7b43736b",
+"sellos": [
+"Cuculi Records"
+],
+"tipo": null,
+"tipos_secundarios": [],
+"titulo": "Hedera"
+},
 "rg:hedgehog|mmm cafe oto": {
 "artista": "Hedgehog",
 "artistas_id": [
@@ -536422,6 +537867,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Wherever You Are"
+},
+"rg:henry girls|tracks in the snow": {
+"no_encontrado": "2026-12-13"
 },
 "rg:henry grace|things are moving all around me": {
 "no_encontrado": "2026-12-06"
@@ -539365,6 +540813,9 @@
 "rg:holly carter|leave your mark": {
 "no_encontrado": "2026-12-07"
 },
+"rg:holly clarke|wild feral fierce": {
+"no_encontrado": "2026-12-13"
+},
 "rg:holly cole|dark moon": {
 "artista": "Holly Cole",
 "artistas_id": [
@@ -541595,6 +543046,9 @@
 "tipos_secundarios": [],
 "titulo": "Raspberry Moon"
 },
+"rg:hottest and best cropredy 2026 festival|for many a year": {
+"no_encontrado": "2026-12-13"
+},
 "rg:hotwax|hot shock": {
 "artista": "HotWax",
 "artistas_id": [
@@ -542887,6 +544341,9 @@
 },
 "rg:humble pie|live in cincinnati 1983": {
 "no_encontrado": "2026-12-07"
+},
+"rg:humm|to keep you warm": {
+"no_encontrado": "2026-12-13"
 },
 "rg:humour|learning greek": {
 "artista": "Humour",
@@ -544643,6 +546100,9 @@
 ],
 "titulo": "IAMIXED: Reworks Fault Lines Albums 1 and 2"
 },
+"rg:ian a anderson|alien water": {
+"no_encontrado": "2026-12-13"
+},
 "rg:ian dury and the blockheads|live in london 1980": {
 "artista": "Ian Dury & the Blockheads",
 "artistas_id": [
@@ -544778,6 +546238,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Mr Love Pants"
+},
+"rg:ian f ball|better late than never": {
+"no_encontrado": "2026-12-13"
 },
 "rg:ian gillan band|down the road the complete ian gillan band story": {
 "artista": "Ian Gillan Band",
@@ -549045,6 +550508,9 @@
 "tipos_secundarios": [],
 "titulo": "Umbrella"
 },
+"rg:innocent hare|windings of their wandering song": {
+"no_encontrado": "2026-12-13"
+},
 "rg:innumerable forms|fossilized demons 2010 2023": {
 "no_encontrado": "2026-12-05"
 },
@@ -551928,6 +553394,9 @@
 "tipos_secundarios": [],
 "titulo": "The Stranger Inside the Self"
 },
+"rg:ivan campo|zwilight tone": {
+"no_encontrado": "2026-12-13"
+},
 "rg:ivan moult|stood out in the storm": {
 "no_encontrado": "2026-12-06"
 },
@@ -553279,6 +554748,9 @@
 },
 "rg:jackboys and travis scott|jackboys 2": {
 "no_encontrado": "2026-12-07"
+},
+"rg:jackdaw|ghost in the big house": {
+"no_encontrado": "2026-12-13"
 },
 "rg:jackie o motherfucker|flags of the sacred harp": {
 "artista": "Jackie-O Motherfucker",
@@ -556336,6 +557808,9 @@
 },
 "rg:jana pochop|powerlines": {
 "no_encontrado": "2026-12-04"
+},
+"rg:jana varga|chicory": {
+"no_encontrado": "2026-12-13"
 },
 "rg:janani k jha|rest of the laurels epilogue": {
 "no_encontrado": "2026-12-06"
@@ -562106,6 +563581,35 @@
 "rg:jessie murph|sex hysteria": {
 "no_encontrado": "2026-12-07"
 },
+"rg:jessie reid|little sparks": {
+"artista": "Jessie Reid",
+"artistas_id": [
+"15198c51-aeb0-4a08-ae0c-e374aac5bf29"
+],
+"enlaces": {
+"apple": "https://music.apple.com/ng/album/1866742087",
+"deezer": "https://www.deezer.com/album/891529582",
+"spotify": "https://open.spotify.com/album/5wrdfZuJsrpsLfZQ7mhZP8",
+"tidal": "https://tidal.com/album/487416239"
+},
+"fecha_release": "2026-02-06",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 10,
+"portada": "https://coverartarchive.org/release-group/4d3d08e4-2bd4-402a-b9a1-a7f4421e5c14/front-250",
+"primera_fecha": "2026-02-06",
+"puntuacion": 1.02,
+"release": "31b1fbb7-f834-434b-a1d8-c0513d3bc5e8",
+"rg": "4d3d08e4-2bd4-402a-b9a1-a7f4421e5c14",
+"sellos": [
+"[no label]"
+],
+"tipo": "Album",
+"tipos_secundarios": [
+"Compilation"
+],
+"titulo": "Little Sparks"
+},
 "rg:jessie reyez|little vengeance": {
 "artista": "Jessie Reyez",
 "artistas_id": [
@@ -562882,6 +564386,12 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Stick"
+},
+"rg:jim borrows|carry me back to my old front door": {
+"no_encontrado": "2026-12-13"
+},
+"rg:jim causley|georgic": {
+"no_encontrado": "2026-12-13"
 },
 "rg:jim choukas bradley|black hills ranger": {
 "no_encontrado": "2026-12-13"
@@ -565251,6 +566761,9 @@
 "rg:joe mccorriston|fix your hearts": {
 "no_encontrado": "2026-12-06"
 },
+"rg:joe mcmahon|when adam was a boy": {
+"no_encontrado": "2026-12-13"
+},
 "rg:joe mcphee|im just sayn": {
 "artista": "Joe McPhee",
 "artistas_id": [
@@ -566084,6 +567597,9 @@
 "tipos_secundarios": [],
 "titulo": "Ghost"
 },
+"rg:john and duncan reed|heritage": {
+"no_encontrado": "2026-12-13"
+},
 "rg:john anderson|blue skies again": {
 "artista": "John Anderson",
 "artistas_id": [
@@ -566614,6 +568130,9 @@
 },
 "rg:john densmore the doors and chuck d|do and pe no country for old men": {
 "no_encontrado": "2026-11-29"
+},
+"rg:john dew|na caismeachdan": {
+"no_encontrado": "2026-12-13"
 },
 "rg:john diva and the rockets of love|your favorite drug": {
 "artista": "John Diva & The Rockets of Love",
@@ -567219,6 +568738,9 @@
 "tipos_secundarios": [],
 "titulo": "Field Of Stars"
 },
+"rg:john mccutcheon|long journey home": {
+"no_encontrado": "2026-12-13"
+},
 "rg:john mccutcheon|together again": {
 "artista": "John McCutcheon & Tom Paxton",
 "artistas_id": [
@@ -567411,6 +568933,28 @@
 "rg:john palumbo|r u science": {
 "no_encontrado": "2026-11-29"
 },
+"rg:john paul mason|overstory": {
+"artista": "John Paul Mason",
+"artistas_id": [
+"31591367-2e4b-480f-b159-a9ed123e3ff6"
+],
+"enlaces": {
+"bandcamp": "https://johnpaulmason.bandcamp.com/album/overstory"
+},
+"fecha_release": "2025-11-22",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 10,
+"portada": "https://coverartarchive.org/release-group/36aa7697-a5f4-404c-b9f2-0d9921fcd078/front-250",
+"primera_fecha": "2025-11-22",
+"puntuacion": 1.02,
+"release": "41f407c2-d61c-4064-804c-c37fcfaafca1",
+"rg": "36aa7697-a5f4-404c-b9f2-0d9921fcd078",
+"sellos": [],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Overstory"
+},
 "rg:john pizzarelli|dear mr bennett": {
 "artista": "John Pizzarelli",
 "artistas_id": [
@@ -567592,6 +569136,12 @@
 },
 "rg:john rabbit bundrick the who free|mr big boss man": {
 "no_encontrado": "2026-11-29"
+},
+"rg:john reed|another maniac shouting against the relentless hurricane": {
+"no_encontrado": "2026-12-13"
+},
+"rg:john reed|proliferation of pointlessness": {
+"no_encontrado": "2026-12-13"
 },
 "rg:john renbourn|hermit": {
 "artista": "John Renbourn",
@@ -567830,6 +569380,9 @@
 },
 "rg:john waite|troubadour": {
 "no_encontrado": "2026-11-29"
+},
+"rg:john ward|songs like an old friend": {
+"no_encontrado": "2026-12-13"
 },
 "rg:john williamson|how many songs": {
 "artista": "John Williamson",
@@ -569546,6 +571099,9 @@
 "tipos_secundarios": [],
 "titulo": "FATHER FIGURE"
 },
+"rg:jon bickley and the invisible folk club band|magpie sky": {
+"no_encontrado": "2026-12-13"
+},
 "rg:jon bryant|harbour": {
 "artista": "Jon Bryant",
 "artistas_id": [
@@ -569644,6 +571200,9 @@
 "tipos_secundarios": [],
 "titulo": "Thing About Me"
 },
+"rg:jon loomes|dust in the sun": {
+"no_encontrado": "2026-12-13"
+},
 "rg:jon mckiel|gold horatio": {
 "artista": "Jon McKiel",
 "artistas_id": [
@@ -569677,6 +571236,9 @@
 },
 "rg:jon muq|singer in motion": {
 "no_encontrado": "2026-12-07"
+},
+"rg:jon palmer acoustic band|light goes low": {
+"no_encontrado": "2026-12-13"
 },
 "rg:jon palmer|all the day long day": {
 "no_encontrado": "2026-12-06"
@@ -569980,6 +571542,9 @@
 },
 "rg:jonathan paull gertler|unfinished business": {
 "no_encontrado": "2026-11-29"
+},
+"rg:jonathan pearson and alex barrass|trip to stocksfield": {
+"no_encontrado": "2026-12-13"
 },
 "rg:jonathan personne|nouveau monde": {
 "artista": "Jonathan Personne",
@@ -571779,6 +573344,9 @@
 "rg:joshua abrams|music for pulse meridian foliation": {
 "no_encontrado": "2026-12-04"
 },
+"rg:joshua arnold and therine|folk music of the british isles the dark and macabre vol 1": {
+"no_encontrado": "2026-12-13"
+},
 "rg:joshua bassett|easier": {
 "artista": "Joshua Bassett",
 "artistas_id": [
@@ -573523,6 +575091,9 @@
 "tipos_secundarios": [],
 "titulo": "Dogwood Maiden Voyage"
 },
+"rg:jude edwin scott|birdsong": {
+"no_encontrado": "2026-12-13"
+},
 "rg:jude|zakaz": {
 "no_encontrado": "2026-11-29"
 },
@@ -574921,6 +576492,9 @@
 "tipos_secundarios": [],
 "titulo": "Cool"
 },
+"rg:juniper|halfway home": {
+"no_encontrado": "2026-12-13"
+},
 "rg:junius|sotera": {
 "artista": "Junius",
 "artistas_id": [
@@ -575783,6 +577357,9 @@
 },
 "rg:kahil elzabar|sketches for trane": {
 "no_encontrado": "2026-11-29"
+},
+"rg:kahunas|go": {
+"no_encontrado": "2026-12-13"
 },
 "rg:kai crowe getty|wreckage": {
 "no_encontrado": "2026-12-07"
@@ -577203,6 +578780,9 @@
 "tipos_secundarios": [],
 "titulo": "Fugaz"
 },
+"rg:karen macleod|low road": {
+"no_encontrado": "2026-12-13"
+},
 "rg:karen|beat of an old tune": {
 "artista": "Karen",
 "artistas_id": [
@@ -577316,6 +578896,40 @@
 "portada": "https://coverartarchive.org/release-group/d9a9a133-38f6-4ea7-b171-2b3021c556ed/front-250",
 "primera_fecha": "2026-06-05",
 "puntuacion": 1.02,
+"release": "773d0d58-23c1-4bd1-9b1d-98ec412c357d",
+"rg": "d9a9a133-38f6-4ea7-b171-2b3021c556ed",
+"sellos": [
+"Hudson Records"
+],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Windblown"
+},
+"rg:karine polwart and pippa murphy with dave milligan|windblown": {
+"artista": "Karine Polwart & Pippa Murphy feat. Dave Milligan",
+"artistas_id": [
+"5ce987a5-9e9e-499a-a2d0-1582c1d8410b",
+"1f63fb86-817a-433c-a393-65b99dc5103e",
+"938a94ee-5550-482b-b12a-7274cb5a7718"
+],
+"enlaces": {
+"amazon": "https://music.amazon.com/albums/B0H1BY9RYP",
+"apple": "https://music.apple.com/us/album/6768675575",
+"bandcamp": "https://karinepolwart.bandcamp.com/album/windblown",
+"deezer": "https://www.deezer.com/album/980165771",
+"qobuz": "https://www.qobuz.com/us-en/album/windblown-karine-polwart-and-pippa-murphy-featuring-dave-milligan/vb0mhi9vbuzkn",
+"spotify": "https://open.spotify.com/album/3Hy9NV13QcFFEKQ5DGbijI",
+"tidal": "https://tidal.com/album/523381325",
+"uk.7digital.com": "https://uk.7digital.com/artist/karine-polwart-pippa-murphy/release/windblown-70868677",
+"youtube": "https://music.youtube.com/playlist?list=OLAK5uy_l8hup4FMh6R9wb5Yx_nYEnroIfxYkInu0"
+},
+"fecha_release": "2026-06-05",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 10,
+"portada": "https://coverartarchive.org/release-group/d9a9a133-38f6-4ea7-b171-2b3021c556ed/front-250",
+"primera_fecha": "2026-06-05",
+"puntuacion": 0.996,
 "release": "773d0d58-23c1-4bd1-9b1d-98ec412c357d",
 "rg": "d9a9a133-38f6-4ea7-b171-2b3021c556ed",
 "sellos": [
@@ -578285,6 +579899,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "20 Christmas is Merry"
+},
+"rg:kate rusby|new album and tour dates": {
+"no_encontrado": "2026-12-13"
 },
 "rg:kate rusby|when they all looked up": {
 "artista": "Kate Rusby",
@@ -579692,6 +581309,12 @@
 "tipos_secundarios": [],
 "titulo": "Devotion"
 },
+"rg:keeping it live retford book festival|tom kitching and marit fait": {
+"no_encontrado": "2026-12-13"
+},
+"rg:keeping it live|folklincs festival 2026": {
+"no_encontrado": "2026-12-13"
+},
 "rg:keep|": {
 "no_encontrado": "2026-12-07"
 },
@@ -580542,6 +582165,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Joskussaaret"
+},
+"rg:kemp harris|america chronicles": {
+"no_encontrado": "2026-12-13"
 },
 "rg:ken boothe and jah wobble|old fashioned ways": {
 "artista": "Ken Boothe & Jah Wobble",
@@ -585397,6 +587023,12 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Kiniata"
+},
+"rg:kings gambit|elder and the lost bet": {
+"no_encontrado": "2026-12-13"
+},
+"rg:kings heathens|of wind and tide": {
+"no_encontrado": "2026-12-13"
 },
 "rg:kings of leon|o my beloved": {
 "artista": "Kings of Leon",
@@ -590883,6 +592515,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "The Healed Cowgirl, Pt. 1"
+},
+"rg:kyson point|underwater sky": {
+"no_encontrado": "2026-12-13"
 },
 "rg:ky|dark chapters": {
 "artista": "KY",
@@ -598869,6 +600504,9 @@
 "tipos_secundarios": [],
 "titulo": "Sleep in the Shadow of the Alternator"
 },
+"rg:leo disanto|to fly so low": {
+"no_encontrado": "2026-12-13"
+},
 "rg:leo sayer|dont wait until tomorrow live in melbourne": {
 "artista": "Leo Sayer",
 "artistas_id": [
@@ -603447,6 +605085,9 @@
 "tipos_secundarios": [],
 "titulo": "Lente Viviente"
 },
+"rg:little lore|river stories": {
+"no_encontrado": "2026-12-13"
+},
 "rg:little mac tonight and publix government jr|mcpubsub": {
 "artista": "Little Mac Tonight & Publix Government Jr.",
 "artistas_id": [
@@ -603857,6 +605498,31 @@
 ],
 "titulo": "Music For Two Films About Water"
 },
+"rg:liz jones and broken windows|double measures": {
+"artista": "Liz Jones & Broken Windows",
+"artistas_id": [
+"35a888b9-943d-44e1-b3ca-273710983080"
+],
+"enlaces": {
+"discogs": "https://www.discogs.com/release/36247156",
+"lizjonesmusic.com": "https://lizjonesmusic.com/product-details/product/double-measures-cd"
+},
+"fecha_release": "2024-11-08",
+"idioma": "eng",
+"pais": "GB",
+"pistas": 11,
+"portada": "https://coverartarchive.org/release-group/d7098435-ed3b-4915-bdd3-23c0a1c69379/front-250",
+"primera_fecha": "2024-11-08",
+"puntuacion": 1.02,
+"release": "c01765ce-bc5e-46ae-829e-723d8bd28172",
+"rg": "d7098435-ed3b-4915-bdd3-23c0a1c69379",
+"sellos": [
+"[no label]"
+],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Double Measures"
+},
 "rg:liz lawrence|vespers": {
 "artista": "Liz Lawrence",
 "artistas_id": [
@@ -603991,6 +605657,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "The Second High"
+},
+"rg:liz wall|knight": {
+"no_encontrado": "2026-12-13"
 },
 "rg:lizards|cold blooded kings": {
 "artista": "The Lizards",
@@ -610722,6 +612391,28 @@
 "rg:lunatica|buscando un poco de gloria": {
 "no_encontrado": "2026-12-07"
 },
+"rg:lunatraktors|quilting points invitations and open calls 2019 2025": {
+"artista": "Lunatraktors",
+"artistas_id": [
+"c83cc516-8bdb-4d22-9c49-223bd4b5542f"
+],
+"enlaces": {
+"bandcamp": "https://lunatraktors.bandcamp.com/album/quilting-points-invitations-and-open-calls-2019-2025"
+},
+"fecha_release": "2025-06-20",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 14,
+"portada": "https://coverartarchive.org/release-group/c175c6b7-dc3a-43ff-b28c-4133d85f7d0b/front-250",
+"primera_fecha": "2025-06-20",
+"puntuacion": 1.02,
+"release": "dfcc4ec8-5f4a-447c-b0dc-68c8ea5e5761",
+"rg": "c175c6b7-dc3a-43ff-b28c-4133d85f7d0b",
+"sellos": [],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Quilting Points: Invitations and Open Calls 2019–2025"
+},
 "rg:lupe fiasco|lupe fiasco x nu deco ensemble live from miami beach": {
 "no_encontrado": "2026-12-13"
 },
@@ -611440,6 +613131,9 @@
 },
 "rg:m e n|argento": {
 "no_encontrado": "2026-12-07"
+},
+"rg:m g boulter and jenny sturgeon|wild convenor": {
+"no_encontrado": "2026-12-13"
 },
 "rg:m g iz|poor mans reel": {
 "artista": "░▒▓█►─═MΛGПΣƬIZΣЯ═─◄█▓▒░",
@@ -615614,6 +617308,36 @@
 "tipos_secundarios": [],
 "titulo": "Joy Next Door"
 },
+"rg:mairearad green|tim": {
+"artista": "Mairearad Green",
+"artistas_id": [
+"960333a4-dbe8-400e-bf4e-1e25d52204ba"
+],
+"enlaces": {
+"apple": "https://music.apple.com/gb/album/1884362234",
+"bandcamp": "https://mairearadgreen.bandcamp.com/album/t-m",
+"deezer": "https://www.deezer.com/album/937634051",
+"qobuz": "https://www.qobuz.com/gb-en/album/tim-mairearad-green/y7etlhut3sffi",
+"spotify": "https://open.spotify.com/album/0XNI1IvXmMhIIav2QfwCOb",
+"tidal": "https://tidal.com/album/506223080"
+},
+"fecha_release": "2026-05-15",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 9,
+"portada": "https://coverartarchive.org/release-group/001622d4-ce74-419f-b8fa-a4d4d519e06c/front-250",
+"primera_fecha": "2026-05-15",
+"puntuacion": 1.02,
+"release": "0662804a-af4e-4730-a6a4-afcbc3eaf723",
+"rg": "001622d4-ce74-419f-b8fa-a4d4d519e06c",
+"sellos": [],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Tìm"
+},
+"rg:mairi macmillan|glaschu songs to a city": {
+"no_encontrado": "2026-12-13"
+},
 "rg:mairi morrison and alasdair roberts w pete johnston|uk tour dates 2025": {
 "no_encontrado": "2026-12-07"
 },
@@ -617514,6 +619238,9 @@
 },
 "rg:manchan magan|sli na samhaiochta the way of imagination": {
 "no_encontrado": "2026-11-29"
+},
+"rg:manchester folk festival|two weeks to go": {
+"no_encontrado": "2026-12-13"
 },
 "rg:manchester orchestra|union chapel london england": {
 "artista": "Manchester Orchestra",
@@ -619584,6 +621311,9 @@
 "rg:marilyn manson|one assassination under god chapter 2": {
 "no_encontrado": "2026-12-12"
 },
+"rg:marina florance|shadows": {
+"no_encontrado": "2026-12-13"
+},
 "rg:marina herlop|dja dja": {
 "artista": "Marina Herlop",
 "artistas_id": [
@@ -620789,6 +622519,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Nebular"
+},
+"rg:martha tilston|live at the barrel house totnes": {
+"no_encontrado": "2026-12-13"
 },
 "rg:martha wainwright|ground floor": {
 "artista": "Martha Wainwright",
@@ -625869,6 +627602,32 @@
 "tipos_secundarios": [],
 "titulo": "Intentions"
 },
+"rg:megson|live on teesside": {
+"artista": "Megson",
+"artistas_id": [
+"d846fd31-d9b5-44ca-9712-f63f029fc850"
+],
+"enlaces": {
+"bandcamp": "https://megson.bandcamp.com/album/live-on-teesside"
+},
+"fecha_release": "2025-09-05",
+"idioma": "eng",
+"pais": "GB",
+"pistas": 13,
+"portada": "https://coverartarchive.org/release-group/9e12da2f-6ed3-4626-b858-8c9e5ed650d5/front-250",
+"primera_fecha": "2025-09-05",
+"puntuacion": 1.02,
+"release": "97918b82-f3ee-4aa3-911e-cd6640ae3e5e",
+"rg": "9e12da2f-6ed3-4626-b858-8c9e5ed650d5",
+"sellos": [
+"EDJ Records"
+],
+"tipo": "Album",
+"tipos_secundarios": [
+"Live"
+],
+"titulo": "Live on Teesside"
+},
 "rg:mehro|weirdthrob": {
 "artista": "mehro",
 "artistas_id": [
@@ -628105,6 +629864,9 @@
 "tipos_secundarios": [],
 "titulo": "MILK POOL"
 },
+"rg:merry hell|rising of the bold": {
+"no_encontrado": "2026-12-13"
+},
 "rg:meryl streek|796 the instrumentals": {
 "no_encontrado": "2026-12-07"
 },
@@ -629710,6 +631472,9 @@
 "rg:meta meat|alive": {
 "no_encontrado": "2026-11-29"
 },
+"rg:metagama ensemble|metagama an atlantic odyssey": {
+"no_encontrado": "2026-12-13"
+},
 "rg:metal church|dead to rights": {
 "artista": "Metal Church",
 "artistas_id": [
@@ -630985,6 +632750,9 @@
 "rg:michael armstrong|10": {
 "no_encontrado": "2026-12-07"
 },
+"rg:michael banahan|broken heart": {
+"no_encontrado": "2026-12-13"
+},
 "rg:michael bolton|christmas time": {
 "no_encontrado": "2026-12-07"
 },
@@ -631956,6 +633724,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Soul Woman"
+},
+"rg:michelle laverick|helm winds": {
+"no_encontrado": "2026-12-13"
 },
 "rg:michigander|michigander": {
 "artista": "Michigander",
@@ -633878,6 +635649,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Hyperlove"
+},
+"rg:mike and kate turnbull|folklore": {
+"no_encontrado": "2026-12-13"
 },
 "rg:mike and the mechanics|looking back the living years": {
 "no_encontrado": "2026-12-07"
@@ -640850,6 +642624,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Moonmelt"
+},
+"rg:moonrakers|i am the mountain": {
+"no_encontrado": "2026-12-13"
 },
 "rg:moonrisers|harsh and exciting": {
 "artista": "Moonrisers",
@@ -648717,6 +650494,9 @@
 ],
 "titulo": "XX Years of Steel"
 },
+"rg:naomi gee wright|meteor trail": {
+"no_encontrado": "2026-12-13"
+},
 "rg:naomi jane|kinda sorta country": {
 "no_encontrado": "2026-12-12"
 },
@@ -653178,6 +654958,9 @@
 "tipos_secundarios": [],
 "titulo": "The New Eve Is Rising"
 },
+"rg:new forest folk festival|what a delightful weekend paul johnson reviews the festival and interviews the stars": {
+"no_encontrado": "2026-12-13"
+},
 "rg:new forms|nothings sacred anymore": {
 "artista": "New Forms",
 "artistas_id": [
@@ -653949,6 +655732,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Dinner Party"
+},
+"rg:niall mcnamee|glass and mirrors": {
+"no_encontrado": "2026-12-13"
 },
 "rg:nic dean|retreat": {
 "no_encontrado": "2026-12-07"
@@ -662684,6 +664470,9 @@
 "tipos_secundarios": [],
 "titulo": "Everything, When Said Slowly"
 },
+"rg:ocelots|new album and tour": {
+"no_encontrado": "2026-12-13"
+},
 "rg:ochre|phantasmagoria": {
 "no_encontrado": "2026-12-06"
 },
@@ -663061,6 +664850,28 @@
 ],
 "titulo": "Music to Refine To: A Remix Companion to Severance"
 },
+"rg:odette michell|queen of the lowlands": {
+"artista": "Odette Michell",
+"artistas_id": [
+"e6742d6b-11d0-42c8-a848-7ab1cecceba8"
+],
+"enlaces": {
+"bandcamp": "https://odettemichell.bandcamp.com/album/the-queen-of-the-lowlands"
+},
+"fecha_release": "2025-06-13",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 10,
+"portada": null,
+"primera_fecha": "2025-06-13",
+"puntuacion": 1.02,
+"release": "180e8e33-28c3-45d5-b98a-2c98afbe0c2a",
+"rg": "64953d3d-2a94-4f71-a7a2-d7cbcf74254d",
+"sellos": [],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "The Queen Of The Lowlands"
+},
 "rg:odette|blink": {
 "artista": "Odette",
 "artistas_id": [
@@ -663364,6 +665175,39 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Prime Corner"
+},
+"rg:official charts company|februarys best selling folk albums": {
+"no_encontrado": "2026-12-13"
+},
+"rg:official folk album chart|april 2026": {
+"no_encontrado": "2026-12-13"
+},
+"rg:official folk album chart|december 2024": {
+"no_encontrado": "2026-12-13"
+},
+"rg:official folk album chart|july 2026": {
+"no_encontrado": "2026-12-13"
+},
+"rg:official folk album chart|march 2025": {
+"no_encontrado": "2026-12-13"
+},
+"rg:official folk album chart|october 2025": {
+"no_encontrado": "2026-12-13"
+},
+"rg:official folk albums chart|january 2026": {
+"no_encontrado": "2026-12-13"
+},
+"rg:official folk albums chart|march 2026": {
+"no_encontrado": "2026-12-13"
+},
+"rg:official folk albums chart|may 2025": {
+"no_encontrado": "2026-12-13"
+},
+"rg:official folk albums chart|november 2025": {
+"no_encontrado": "2026-12-13"
+},
+"rg:official folk albums chart|september 2025": {
+"no_encontrado": "2026-12-13"
 },
 "rg:official laz|2015": {
 "artista": "The Official Laz",
@@ -670581,6 +672425,28 @@
 "rg:paddy smith|could have found grace": {
 "no_encontrado": "2026-12-13"
 },
+"rg:padruig morrison|buin": {
+"artista": "Pàdruig Morrison",
+"artistas_id": [
+"8b4b0fd0-c713-4801-9bd2-77336ad09594"
+],
+"enlaces": {
+"bandcamp": "https://padruigmorrison.bandcamp.com/album/buin"
+},
+"fecha_release": "2026-01-25",
+"idioma": null,
+"pais": "XW",
+"pistas": 11,
+"portada": "https://coverartarchive.org/release-group/6773855a-0c86-4873-a61a-53e7486e2439/front-250",
+"primera_fecha": "2026-01-25",
+"puntuacion": 1.02,
+"release": "8674c715-cddf-45cf-b370-305b5ff02a50",
+"rg": "6773855a-0c86-4873-a61a-53e7486e2439",
+"sellos": [],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Buin"
+},
 "rg:paeplo|": {
 "no_encontrado": "2026-12-13"
 },
@@ -673703,6 +675569,33 @@
 "rg:pat travers|live in baltimore 1982": {
 "no_encontrado": "2026-12-07"
 },
+"rg:patch and the giant|fragments": {
+"artista": "Patch and the Giant",
+"artistas_id": [
+"2686383e-8c20-4d0d-a0cc-dd6f1e1d63c2"
+],
+"enlaces": {
+"amazon": "https://music.amazon.com/albums/B0DYF54CTY",
+"apple": "https://music.apple.com/gb/album/1798470655",
+"bandcamp": "https://patchandthegiant.bandcamp.com/album/fragments",
+"spotify": "https://open.spotify.com/album/4gONQaifK3NQCllqZfMGUv"
+},
+"fecha_release": "2025-05-09",
+"idioma": "eng",
+"pais": null,
+"pistas": 8,
+"portada": "https://coverartarchive.org/release-group/d08348fa-b791-4360-98c0-a5f005fec7fe/front-250",
+"primera_fecha": "2025-05-09",
+"puntuacion": 1.02,
+"release": "3a5a6968-b107-43ef-af68-1ed33f41f3c0",
+"rg": "d08348fa-b791-4360-98c0-a5f005fec7fe",
+"sellos": [
+"Folkroom Records"
+],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Fragments"
+},
 "rg:patch and|series a": {
 "artista": "Patch +",
 "artistas_id": [
@@ -674673,6 +676566,9 @@
 "rg:paul cauthen|my gospel 10 year anniversary": {
 "no_encontrado": "2026-12-04"
 },
+"rg:paul cowley|long shadow": {
+"no_encontrado": "2026-12-13"
+},
 "rg:paul cowley|stroll out west": {
 "no_encontrado": "2026-12-13"
 },
@@ -674840,6 +676736,12 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Sunflower"
+},
+"rg:paul johnsons new mini podcast|paul speaks to anne gair about her debut album cigarettes and smokescreens": {
+"no_encontrado": "2026-12-13"
+},
+"rg:paul jones and dave kelly|uk tour": {
+"no_encontrado": "2026-12-13"
 },
 "rg:paul kahn|willingness": {
 "no_encontrado": "2026-12-04"
@@ -676005,6 +677907,33 @@
 "tipos_secundarios": [],
 "titulo": "From Me To You"
 },
+"rg:pedair|dadeni": {
+"artista": "Pedair",
+"artistas_id": [
+"63ef868a-4e3a-4d46-87e5-3f135b7f2ba6"
+],
+"enlaces": {
+"apple": "https://music.apple.com/gb/album/1778496121",
+"deezer": "https://www.deezer.com/album/666936531",
+"spotify": "https://open.spotify.com/album/2bCXBDFigvJUZZ4oM8Kew9",
+"tidal": "https://tidal.com/album/398251582"
+},
+"fecha_release": "2024-11-22",
+"idioma": "cym",
+"pais": "XW",
+"pistas": 12,
+"portada": "https://coverartarchive.org/release-group/4a8ed8d4-8b0a-4217-afc1-60f09c0fe451/front-250",
+"primera_fecha": "2024-11-22",
+"puntuacion": 1.02,
+"release": "db26ee42-f43f-4752-b71c-eb0c9f4d90ab",
+"rg": "4a8ed8d4-8b0a-4217-afc1-60f09c0fe451",
+"sellos": [
+"Sain"
+],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Dadeni"
+},
 "rg:pedestal for leviathan|enter vampyric manifestation": {
 "artista": "Pedestal for Leviathan",
 "artistas_id": [
@@ -676637,6 +678566,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "GUTS"
+},
+"rg:penguin cafe|tapestrys final headline act": {
+"no_encontrado": "2026-12-13"
 },
 "rg:penny and sparrow|lefty": {
 "artista": "Penny & Sparrow",
@@ -677538,6 +679470,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Burn the Ration Books of Love"
+},
+"rg:peter and jane|travellers cloak": {
+"no_encontrado": "2026-12-13"
 },
 "rg:peter autio|country soul and rock n roll": {
 "no_encontrado": "2026-11-29"
@@ -678914,6 +680849,9 @@
 },
 "rg:phil hooley|everything well never need": {
 "no_encontrado": "2026-11-29"
+},
+"rg:phil jones|snow along the line": {
+"no_encontrado": "2026-12-13"
 },
 "rg:phil madeira|falcon": {
 "artista": "Phil Madeira",
@@ -683067,6 +685005,9 @@
 "tipos_secundarios": [],
 "titulo": "The Echoes Fade"
 },
+"rg:poi rogers|twilight blues": {
+"no_encontrado": "2026-12-13"
+},
 "rg:point mort|le point de non retour": {
 "artista": "Point Mort",
 "artistas_id": [
@@ -686466,6 +688407,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Souls Of The Fallen"
+},
+"rg:prime minister|everything turns to dust": {
+"no_encontrado": "2026-12-13"
 },
 "rg:primitive knot|cold as a dead sun": {
 "artista": "Primitive Knot",
@@ -694521,6 +696465,9 @@
 "rg:randall king|neon unplugged": {
 "no_encontrado": "2026-12-07"
 },
+"rg:randall stephen hall|wake the blue sleeper": {
+"no_encontrado": "2026-12-13"
+},
 "rg:random earth project|songs of plenty": {
 "no_encontrado": "2026-11-29"
 },
@@ -700014,6 +701961,9 @@
 "rg:revelationseven|revelationseven": {
 "no_encontrado": "2026-11-29"
 },
+"rg:revellers|reactors": {
+"no_encontrado": "2026-12-13"
+},
 "rg:revenge|night danger": {
 "artista": "Revenge",
 "artistas_id": [
@@ -702655,6 +704605,9 @@
 "tipos_secundarios": [],
 "titulo": "six"
 },
+"rg:rincon and co|flowing waters a podcast review by paul johnson": {
+"no_encontrado": "2026-12-13"
+},
 "rg:rincon sapiencia|um corpo preto": {
 "artista": "Rincon Sapiência",
 "artistas_id": [
@@ -703727,6 +705680,18 @@
 "tipos_secundarios": [],
 "titulo": "The Great Satan"
 },
+"rg:robb johnson and roger watson|six of one and half a dozen of the other": {
+"no_encontrado": "2026-12-13"
+},
+"rg:robb johnson and the irregulars|voila here we are": {
+"no_encontrado": "2026-12-13"
+},
+"rg:robb johnson|optimist hotel": {
+"no_encontrado": "2026-12-13"
+},
+"rg:robb johnson|souvenir": {
+"no_encontrado": "2026-12-13"
+},
 "rg:robben ford george harrison little feat|two shades of blue": {
 "no_encontrado": "2026-12-12"
 },
@@ -704550,6 +706515,9 @@
 "Compilation"
 ],
 "titulo": "With Her Songs: The Atlantic Albums, 1969–1978"
+},
+"rg:roberta smith|textile lemonade": {
+"no_encontrado": "2026-12-13"
 },
 "rg:roberto musci|dusty colors": {
 "artista": "Roberto Musci",
@@ -709973,6 +711941,9 @@
 "tipos_secundarios": [],
 "titulo": "Profound"
 },
+"rg:ruth lynne|elsa makes toast": {
+"no_encontrado": "2026-12-13"
+},
 "rg:ruthie foster|just say yes": {
 "artista": "Ruthie Foster",
 "artistas_id": [
@@ -713486,6 +715457,32 @@
 "tipos_secundarios": [],
 "titulo": "Fairweather Friend"
 },
+"rg:sam carter|sings nic jones live at celtic connections": {
+"artista": "Sam Carter",
+"artistas_id": [
+"a3dedf5d-9606-4977-9b03-9584942f54c2"
+],
+"enlaces": {
+"bandcamp": "https://samcarter.bandcamp.com/album/sam-carter-sings-nic-jones-live-at-celtic-connections"
+},
+"fecha_release": "2026-06-26",
+"idioma": "eng",
+"pais": "GB",
+"pistas": 13,
+"portada": "https://coverartarchive.org/release-group/81eeef71-5246-487c-b0fd-d99d8cbcbff6/front-250",
+"primera_fecha": "2026-06-26",
+"puntuacion": 0.951,
+"release": "6402ea4c-4247-48a8-9445-97426e38b0eb",
+"rg": "81eeef71-5246-487c-b0fd-d99d8cbcbff6",
+"sellos": [
+"Captain Records"
+],
+"tipo": "Album",
+"tipos_secundarios": [
+"Live"
+],
+"titulo": "Sam Carter Sings Nic Jones: Live at Celtic Connections"
+},
 "rg:sam cohen|slow fawn music no 2": {
 "artista": "Sam Cohen",
 "artistas_id": [
@@ -713511,6 +715508,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Slow Fawn Music No. 2"
+},
+"rg:sam draisey|hypernormalisation": {
+"no_encontrado": "2026-12-13"
 },
 "rg:sam feldt|time after time": {
 "artista": "Sam Feldt",
@@ -713922,6 +715922,9 @@
 },
 "rg:sam shalabi mike gangloff and liam grant|mont real split": {
 "no_encontrado": "2026-12-07"
+},
+"rg:sam slatcher and the railway poets|passengers and pioneers": {
+"no_encontrado": "2026-12-13"
 },
 "rg:sam slater|lunng": {
 "artista": "Sam Slater",
@@ -715457,6 +717460,9 @@
 "tipos_secundarios": [],
 "titulo": "Good Grief"
 },
+"rg:sara colman and rebecca nash|ribbons vol 1": {
+"no_encontrado": "2026-12-13"
+},
 "rg:sara landry|divine intervention": {
 "artista": "Sara Landry",
 "artistas_id": [
@@ -715937,6 +717943,9 @@
 },
 "rg:sarah mclachlan|better broken": {
 "no_encontrado": "2026-12-05"
+},
+"rg:sarah mcquaid|tour dates and album news": {
+"no_encontrado": "2026-12-13"
 },
 "rg:sarah mcquaid|walking into white live in rapid city": {
 "no_encontrado": "2026-12-07"
@@ -718618,6 +720627,9 @@
 },
 "rg:scott weiland|scott weiland live": {
 "no_encontrado": "2026-12-05"
+},
+"rg:scottish fiddle orchestra|sleeping warrior": {
+"no_encontrado": "2026-12-13"
 },
 "rg:scotty incorporated and caliente mirage|i wanna remember to remember to forget you forgot me": {
 "artista": "スコッティ✞ 恥 SCOTTY INCORPORATED & Caliente Mirage",
@@ -721753,6 +723765,9 @@
 "rg:serguei spoutnik|transcend": {
 "no_encontrado": "2026-11-29"
 },
+"rg:serious child|what lies beneath": {
+"no_encontrado": "2026-12-13"
+},
 "rg:serj tankian|collaborations and collages": {
 "artista": "Serj Tankian",
 "artistas_id": [
@@ -724831,6 +726846,9 @@
 "tipos_secundarios": [],
 "titulo": "We Are All Strangers"
 },
+"rg:sheelanagig mark 20th anniversary|new album and tour": {
+"no_encontrado": "2026-12-13"
+},
 "rg:sheepdogs|keep out of the storm": {
 "artista": "The Sheepdogs",
 "artistas_id": [
@@ -724907,6 +726925,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Khudgarzi"
+},
+"rg:sheila k cameron|on sanitys shore": {
+"no_encontrado": "2026-12-13"
 },
 "rg:sheila vee|ride": {
 "no_encontrado": "2026-12-12"
@@ -726006,6 +728027,30 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "The Sirens"
+},
+"rg:shooglenifty|stamina island": {
+"artista": "Shooglenifty",
+"artistas_id": [
+"e2c442cc-2c23-42c7-ad37-042ca326f1ba"
+],
+"enlaces": {
+"crowdfunder.co.uk": "https://www.crowdfunder.co.uk/p/shooglenifty-album-10"
+},
+"fecha_release": "2026-09-18",
+"idioma": "mul",
+"pais": "GB",
+"pistas": 9,
+"portada": null,
+"primera_fecha": "2026-09-18",
+"puntuacion": 1.02,
+"release": "ce16f3f0-0385-49be-9672-95240060add8",
+"rg": "efd0d7c8-35b1-427e-98c0-218e7223692c",
+"sellos": [
+"Shoogle"
+],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Stamina Island"
 },
 "rg:shooter jennings|diamonds": {
 "no_encontrado": "2026-12-04"
@@ -728481,6 +730526,31 @@
 "rg:simon mcbride|recordings 2020 2025": {
 "no_encontrado": "2026-12-07"
 },
+"rg:simon ogrady and tim white|stop frame animation": {
+"no_encontrado": "2026-12-13"
+},
+"rg:simon scardanelli|underneath the singing tree": {
+"artista": "Simon Scardanelli",
+"artistas_id": [
+"16fb4dbe-086f-469d-a3fb-3d9cc9670b5b"
+],
+"enlaces": {
+"discogs": "https://www.discogs.com/release/33649623"
+},
+"fecha_release": "2025",
+"idioma": null,
+"pais": null,
+"pistas": 10,
+"portada": null,
+"primera_fecha": "2025",
+"puntuacion": 1.02,
+"release": "3168f48d-ee04-463f-b3d1-6dfb21847269",
+"rg": "1e925af0-c27f-4035-bf17-bcf944009cb0",
+"sellos": [],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Underneath the Singing Tree"
+},
 "rg:simona castricum|villain": {
 "artista": "Simona Castricum",
 "artistas_id": [
@@ -728843,6 +730913,63 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "La Mordre"
+},
+"rg:singles bar 109|round up of recent eps and singles": {
+"no_encontrado": "2026-12-13"
+},
+"rg:singles bar 110|round up of recent eps and singles": {
+"no_encontrado": "2026-12-13"
+},
+"rg:singles bar 111|round up of recent eps and singles": {
+"no_encontrado": "2026-12-13"
+},
+"rg:singles bar 112|round up of recent eps and singles": {
+"no_encontrado": "2026-12-13"
+},
+"rg:singles bar 113|round up of recent eps and singles": {
+"no_encontrado": "2026-12-13"
+},
+"rg:singles bar 114|round up of recent eps and singles": {
+"no_encontrado": "2026-12-13"
+},
+"rg:singles bar 115|round up of recent eps and singles": {
+"no_encontrado": "2026-12-13"
+},
+"rg:singles bar 116|round up of recent eps and singles": {
+"no_encontrado": "2026-12-13"
+},
+"rg:singles bar 117|round up of recent eps and singles": {
+"no_encontrado": "2026-12-13"
+},
+"rg:singles bar 118|round up of recent eps and singles": {
+"no_encontrado": "2026-12-13"
+},
+"rg:singles bar 119|round up of recent eps and singles": {
+"no_encontrado": "2026-12-13"
+},
+"rg:singles bar 120|round up of recent eps and singles": {
+"no_encontrado": "2026-12-13"
+},
+"rg:singles bar 121|round up of recent eps and singles": {
+"no_encontrado": "2026-12-13"
+},
+"rg:singles bar 122|round up of recent eps and singles": {
+"no_encontrado": "2026-12-13"
+},
+"rg:singles bar 123|round up of recent eps and singles": {
+"no_encontrado": "2026-12-13"
+},
+"rg:singles bar 125|round up of recent eps and singles": {
+"no_encontrado": "2026-12-13"
+},
+"rg:singles bar 126|round up of recent eps and singles": {
+"no_encontrado": "2026-12-13"
+},
+"rg:singles bar 128|round up of recent eps and singles": {
+"no_encontrado": "2026-12-13"
+},
+"rg:singles bar 129|round up of recent eps and singles": {
+"no_encontrado": "2026-12-13"
 },
 "rg:singles bar 130|round up of recent eps and singles": {
 "no_encontrado": "2026-12-06"
@@ -736898,6 +739025,31 @@
 "rg:sons of oflaherty|home": {
 "no_encontrado": "2026-12-07"
 },
+"rg:sons of sevilla|street light moon": {
+"artista": "Sons of Sevilla",
+"artistas_id": [
+"5fa7d04a-0765-4544-85bf-e17d08b6ac0c"
+],
+"enlaces": {
+"apple": "https://music.apple.com/us/album/1878031575",
+"bandcamp": "https://sonsofsevilla.bandcamp.com/album/street-light-moon"
+},
+"fecha_release": "2025-09-05",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 10,
+"portada": "https://coverartarchive.org/release-group/8f19d3a9-d402-4754-b268-f3121f2c810b/front-250",
+"primera_fecha": "2025-09-05",
+"puntuacion": 1.02,
+"release": "938347b1-554c-4ab2-99fe-c7d7037d6481",
+"rg": "8f19d3a9-d402-4754-b268-f3121f2c810b",
+"sellos": [
+"Ubiquity"
+],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "Street Light Moon"
+},
 "rg:sons of sounds|soundphonia": {
 "artista": "Sons of Sounds",
 "artistas_id": [
@@ -738177,6 +740329,26 @@
 },
 "rg:sound of resistance lucinda williams|worlds gone wrong": {
 "no_encontrado": "2026-12-04"
+},
+"rg:sound of the sirens|other me": {
+"artista": "Sound of the Sirens",
+"artistas_id": [
+"b5935b3a-8c61-4144-9c3b-3b14301a37aa"
+],
+"enlaces": {},
+"fecha_release": "2025-01-31",
+"idioma": "eng",
+"pais": "GB",
+"pistas": 11,
+"portada": "https://coverartarchive.org/release-group/5b0ee437-cff4-4f5f-a48c-f8f17b7233f6/front-250",
+"primera_fecha": "2025-01-31",
+"puntuacion": 1.02,
+"release": "e7f9c160-1772-494e-a574-14c514b65925",
+"rg": "5b0ee437-cff4-4f5f-a48c-f8f17b7233f6",
+"sellos": [],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "The Other Me"
 },
 "rg:sound veil society|things we kept": {
 "artista": "The Sound Veil Society",
@@ -741306,6 +743478,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "SUCCUBEATS"
+},
+"rg:st agnes fountain|flakes and flurries": {
+"no_encontrado": "2026-12-13"
 },
 "rg:st lucia|fata morgana dawn": {
 "artista": "St. Lucia",
@@ -744800,6 +746975,9 @@
 "rg:steve tilston|last call": {
 "no_encontrado": "2026-12-07"
 },
+"rg:steve tilston|last call tour exeter folk club friday 11th april 2025": {
+"no_encontrado": "2026-12-13"
+},
 "rg:steve vai|satchvai dancing": {
 "no_encontrado": "2026-12-05"
 },
@@ -745596,6 +747774,9 @@
 "rg:stoa|be cool": {
 "no_encontrado": "2026-12-13"
 },
+"rg:stolen from god|new tour": {
+"no_encontrado": "2026-12-13"
+},
 "rg:stomach|low demon": {
 "artista": "Stomach",
 "artistas_id": [
@@ -746290,6 +748471,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Generation 404"
+},
+"rg:stout|make way": {
+"no_encontrado": "2026-12-13"
 },
 "rg:stove god cooks|all this for me": {
 "artista": "Stove God Cooks & Swizz Beatz",
@@ -748958,6 +751142,9 @@
 "rg:sung|quadrant shield vol 4": {
 "no_encontrado": "2026-12-07"
 },
+"rg:sunjay|split the sheets": {
+"no_encontrado": "2026-12-13"
+},
 "rg:sunken|lykke": {
 "artista": "Sunken",
 "artistas_id": [
@@ -750533,6 +752720,9 @@
 "rg:suzanne vega|making noise the 99 9f world tour live": {
 "no_encontrado": "2026-12-07"
 },
+"rg:suzanne vega|new album and tour": {
+"no_encontrado": "2026-12-13"
+},
 "rg:suzi quatro|freedom": {
 "artista": "Suzi Quatro",
 "artistas_id": [
@@ -750942,6 +753132,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Mount Zero"
+},
+"rg:swaps|fast train": {
+"no_encontrado": "2026-12-13"
 },
 "rg:swarm of the sun|live at dunk festival 2025 live": {
 "no_encontrado": "2026-12-07"
@@ -757481,6 +759674,9 @@
 "tipos_secundarios": [],
 "titulo": "The Silent Architect"
 },
+"rg:terence blacker|misfits jamboree": {
+"no_encontrado": "2026-12-13"
+},
 "rg:teresa james and the rhythm tramps|bad at being good": {
 "no_encontrado": "2026-11-29"
 },
@@ -758259,6 +760455,30 @@
 "Live"
 ],
 "titulo": "RePlugged Live"
+},
+"rg:tessa rose jackson|lighthouse": {
+"artista": "Tessa Rose Jackson",
+"artistas_id": [
+"07a03e5e-7187-4b8d-a844-1ed0f7c22d18"
+],
+"enlaces": {
+"bandcamp": "https://tessarosejackson.bandcamp.com/album/the-lighthouse"
+},
+"fecha_release": "2026-01-23",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 12,
+"portada": "https://coverartarchive.org/release-group/e09a69db-8e3e-4dcb-8a53-b7f93d430645/front-250",
+"primera_fecha": "2026-01-23",
+"puntuacion": 1.02,
+"release": "20de67d5-0024-45c7-b566-a4801395d63c",
+"rg": "e09a69db-8e3e-4dcb-8a53-b7f93d430645",
+"sellos": [
+"Tiny Tiger Records"
+],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "The Lighthouse"
 },
 "rg:tesseract|arc one obscura": {
 "no_encontrado": "2026-12-07"
@@ -767059,6 +769279,28 @@
 "tipos_secundarios": [],
 "titulo": "False LP A"
 },
+"rg:topette|tazon": {
+"artista": "Topette!!",
+"artistas_id": [
+"60d2075b-5300-47d4-aeba-b3433cc7c916"
+],
+"enlaces": {
+"bandcamp": "https://topette.bandcamp.com/album/tazon"
+},
+"fecha_release": "2026-04-21",
+"idioma": null,
+"pais": "XW",
+"pistas": 14,
+"portada": null,
+"primera_fecha": "2026-04-21",
+"puntuacion": 1.0,
+"release": "0ecec76f-3d90-4b81-9951-11e3432df233",
+"rg": "87356b0d-e285-43e9-bf37-2626eb8db618",
+"sellos": [],
+"tipo": null,
+"tipos_secundarios": [],
+"titulo": "Tazon"
+},
 "rg:tophouse|bigger picture": {
 "artista": "Tophouse",
 "artistas_id": [
@@ -771032,6 +773274,31 @@
 "tipos_secundarios": [],
 "titulo": "Shapeshifter"
 },
+"rg:trip|in terras keep": {
+"artista": "TRIP",
+"artistas_id": [
+"983000f7-ba46-43f2-b49e-0cb4c310cc5a"
+],
+"enlaces": {
+"apple": "https://music.apple.com/gb/album/1806155886",
+"deezer": "https://www.deezer.com/album/736815431",
+"spotify": "https://open.spotify.com/album/5WYbUV2H5Oj4gccpFer2xr",
+"tidal": "https://tidal.com/album/427897314"
+},
+"fecha_release": "2025-05-16",
+"idioma": "eng",
+"pais": "XW",
+"pistas": 10,
+"portada": null,
+"primera_fecha": "2025-05-16",
+"puntuacion": 1.02,
+"release": "bd6d467d-ad4b-4863-a3be-fcfb0471a3bc",
+"rg": "32af7b30-04ab-4c8e-b706-7f1c2ce3367a",
+"sellos": [],
+"tipo": "Album",
+"tipos_secundarios": [],
+"titulo": "In Terra's Keep"
+},
 "rg:tris munsick and the innocents|big medicine moon": {
 "no_encontrado": "2026-12-07"
 },
@@ -773884,6 +776151,9 @@
 "rg:two door cinema club|tourist history": {
 "no_encontrado": "2026-12-07"
 },
+"rg:two old mates on tour|old pals act an audio album review podcast by paul johnson": {
+"no_encontrado": "2026-12-13"
+},
 "rg:two peas|xoxo": {
 "no_encontrado": "2026-12-07"
 },
@@ -775426,6 +777696,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "The South Facade"
+},
+"rg:uk west coast folk festival|january 9 11th blackpool": {
+"no_encontrado": "2026-12-13"
 },
 "rg:ukandanz|evil plan": {
 "artista": "uKanDanZ",
@@ -778668,6 +780941,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Resilience"
+},
+"rg:unsung folk heroes|new forest folk festival 2026 previewed by paul johnson": {
+"no_encontrado": "2026-12-13"
 },
 "rg:untamed silence|great majority": {
 "artista": "Untamed Silence",
@@ -792631,6 +794907,9 @@
 "tipos_secundarios": [],
 "titulo": "Venceremos"
 },
+"rg:village|hollow hills": {
+"no_encontrado": "2026-12-13"
+},
 "rg:villain of the story|convergence two minds in one": {
 "artista": "Villain of the Story",
 "artistas_id": [
@@ -798401,6 +800680,9 @@
 "tipos_secundarios": [],
 "titulo": "JINX"
 },
+"rg:watkin sharkey|watkin sharkey": {
+"no_encontrado": "2026-12-13"
+},
 "rg:wave generators|run away with a wild and a rare one": {
 "artista": "Wave Generators",
 "artistas_id": [
@@ -798452,6 +800734,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Another Night Surf on the Gulf"
+},
+"rg:wave of the flood|fortyfive": {
+"no_encontrado": "2026-12-13"
 },
 "rg:wave pictures|gained lost": {
 "artista": "The Wave Pictures",
@@ -799188,6 +801473,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "A Single Flower"
+},
+"rg:we made it|cropredy magic continues our very own paul johnson reviews cropredy festival 2025": {
+"no_encontrado": "2026-12-13"
 },
 "rg:we own the sky|in your absence": {
 "artista": "we.own.the.sky",
@@ -802497,6 +804785,9 @@
 ],
 "titulo": "Who’s on Stage"
 },
+"rg:whyte noise|what we love to do": {
+"no_encontrado": "2026-12-13"
+},
 "rg:why|oh golly yes lord": {
 "artista": "WHY?",
 "artistas_id": [
@@ -802579,6 +804870,21 @@
 },
 "rg:wicked|go rebel": {
 "no_encontrado": "2026-11-29"
+},
+"rg:wickham festival weekend thursday 31st july|3rd august 2025 inc": {
+"no_encontrado": "2026-12-13"
+},
+"rg:wickham music festival 2026 30th july|2nd august 2026 review day one": {
+"no_encontrado": "2026-12-13"
+},
+"rg:wickham music festival 2026|day two": {
+"no_encontrado": "2026-12-13"
+},
+"rg:wickham music festival|day 3": {
+"no_encontrado": "2026-12-13"
+},
+"rg:wickham music festival|day four": {
+"no_encontrado": "2026-12-13"
 },
 "rg:widemouth|no gasoline": {
 "artista": "Widemouth",
@@ -803513,6 +805819,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Wine Picture"
+},
+"rg:will finn and rosie calvert|fallow alchemy": {
+"no_encontrado": "2026-12-13"
 },
 "rg:will foulke|charleston blues": {
 "no_encontrado": "2026-12-07"
@@ -805257,6 +807566,9 @@
 "tipo": "Album",
 "tipos_secundarios": [],
 "titulo": "Never Untold"
+},
+"rg:winter wonderband|joy illimited": {
+"no_encontrado": "2026-12-13"
 },
 "rg:winterfylleth|unyielding season": {
 "artista": "Winterfylleth",
