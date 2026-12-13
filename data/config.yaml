@@ -286,6 +286,11 @@ rutas:
   parecidos_artistas: data/parecidos_artistas.json   # artistas parecidos (ListenBrainz)
   fama_artistas: data/fama_artistas.json     # oyentes (ListenBrainz) y seguidores (Deezer) de cada artista
   cache_radar_deezer: data/cache/radar_deezer.json  # número de Deezer de cada artista y sus relacionados (radar)
+  peticiones: data/peticiones.yaml           # D.6.1: lo que lee la auditoría (scraper/auditoria.py)
+  requisitos: data/requisitos.yaml
+  validacion: data/validacion.json           # resultado de la última validación (rama datos; puede faltar)
+  validacion_web: data/validacion_web.json   # resultado de la prueba en navegador (rama datos; puede faltar)
+  plan_cierre: data/plan_cierre.yaml
 
 # Datos de artista (scraper/artistas.py, W7): origen y discografía de MusicBrainz (≤ 1 petición/s) y popularidad
 # de cada disco en ListenBrainz (en lotes, sin clave).
