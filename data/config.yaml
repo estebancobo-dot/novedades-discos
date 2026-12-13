@@ -272,6 +272,8 @@ rutas:
   discos: data/discos.json             # lo que publica la web
   descartados: data/descartados.json
   estado_fuentes: data/estado_fuentes.json
+  busqueda_inversa_resumen: data/busqueda_inversa.json   # N9.102-1a: resumen y últimas ejecuciones de la búsqueda inversa (rama datos)
+  cache_busqueda_inversa: data/cache/busqueda_inversa.json
   cache_http: data/cache/http
   cache_lecturas: data/cache/lecturas  # lo leído de cada fuente (para reanudar)
   cache_musicbrainz: data/cache/musicbrainz.json
@@ -343,7 +345,7 @@ persistencia:
   codigo_parcial: 75             # código de salida del pipeline cuando se para por tiempo (EX_TEMPFAIL): no es éxito ni fallo
   punto_control:
     cada_minutos: 30             # subida periódica de las cachés pequeñas mientras una fase sigue en marcha
-    caches: [cache_musicbrainz, cache_etiquetas_extra, cache_bandcamp]   # claves de `rutas`
+    caches: [cache_musicbrainz, cache_etiquetas_extra, cache_bandcamp, cache_busqueda_inversa]   # claves de `rutas`
     espera_parada_seg: 90        # tras TERM, lo que se espera a que la fase vacíe sus cachés antes de matarla
     vaciado_seg: 20              # lo que tarda como máximo cada fase en vaciar sus cachés al recibir TERM
 
@@ -455,7 +457,7 @@ web:
 # workflow publicar-rama.yml). Se fusiona solo si todas estas fases cumplen todos sus requisitos, salvo los aceptados.
 publicacion:
   fases: [W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12]
-  datos_de_la_rama: ["data/*.json", "data/*/*.json", "data/mapeo_etiquetas.csv", "site/data/*", "site/data/*/*", "site/rss/*", "site/cal/*", "site/d/*", "site/a/*", "docs/estado.md",
+  datos_de_la_rama: ["data/*.json", "data/*/*.json", "data/cache/busqueda_inversa.json", "data/busqueda_inversa.json", "data/mapeo_etiquetas.csv", "site/data/*", "site/data/*/*", "site/rss/*", "site/cal/*", "site/d/*", "site/a/*", "docs/estado.md",
     "docs/validacion.md", "docs/informe.md", "docs/auditoria-mensajes.md", "docs/capturas/*", "docs/capturas/*/*",
     "site/img/*", "site/img/*/*"]     # al unir main, estos conflictos los gana la rama
   aceptados: []
