@@ -2792,6 +2792,80 @@ if (corre('C') && arch88.length) {
     comprobar(tot === 0, `N9.88 (A15): contraste (axe) en ${nombres.join(' y ')} a ${ancho} px: ${tot} fallos${det.length ? ' (' + det.join('; ') + ')' : ''}`, 'X130');
     await ctx.close(); }
 }
+// ---- N9.99 (W25, docs/web.md «Detalle de artista», sección 5): página del artista frente a AllMusic/RYM/AOTY, con datos que ya existen y estados claros
+if (corre('C') && arch88.length) {
+  const uno = f => arch88.find(x => x.artistas.length === 1 && f(x.artistas[0], x));
+  const anios = a => a.discografia.map(d => parseInt(d.a, 10)).filter(n => n > 1900);
+  // X250: origen según el tipo, años de la discografía conocida, enlaces (mapa solo con ciudad, Deezer solo con dato) y monograma si no hay foto
+  {
+    const per = uno(a => a.tipo === 'Person' && a.inicio && a.pais && a.discografia.length >= 3 && anios(a).length), grp = uno((a, x) => a.tipo === 'Group' && a.inicio && a.ciudad && a.dz && a.discografia.length >= 6 && anios(a).length);
+    const sinDz = uno(a => !a.dz && a.discografia.length >= 2);
+    const ctx = await ctxN9(412); const p = await ctx.newPage();
+    const leer = () => p.evaluate(() => ({ origen: document.querySelector('.a-origen')?.textContent || '', activo: document.querySelector('.a-activo')?.textContent || '',
+      enl: [...document.querySelectorAll('.artista-cab .a-enl')].map(a => ({ k: a.dataset.enlace, rel: a.rel, h: Math.round(a.getBoundingClientRect().height), t: a.target })),
+      otras: [...document.querySelectorAll('.a-otras .a-enl')].map(a => ({ k: a.dataset.enlace, rel: a.rel, t: a.target, h: Math.round(a.getBoundingClientRect().height), href: a.href })), enCab: !!document.querySelector('.a-otras') && !document.querySelector('.artista-cab .a-otras'), foto: !!document.querySelector('.artista-cab .a-foto img'), mono: document.querySelector('.artista-cab .a-mono')?.textContent || '' }));
+    if (per) { await listoArt(p, per.nombre); const r = await leer(); const an = anios(per.artistas[0]);
+      comprobar(/nacimiento: \d{4}/.test(r.origen) && !/formado/.test(r.origen), `N9.99: persona «${per.nombre}»: ${r.origen.trim()}`, 'X250');
+      comprobar(r.activo.includes(`${Math.min(...an)}`) && r.activo.includes(`${per.artistas[0].discografia.length}`), `N9.99: años de la discografía conocida: «${r.activo}»`, 'X250'); }
+    if (grp) { await listoArt(p, grp.nombre); const r = await leer(); const a = grp.artistas[0];
+      await p.evaluate(() => document.querySelector('.a-otras').open = true);
+      const o = await leer();
+      comprobar(/formado en \d{4}/.test(r.origen) && r.enl.some(e => e.k === 'mapa' && e.h >= 24 && /noopener/.test(e.rel) && e.t === '_blank') && r.enl.some(e => e.k === 'musicbrainz' && e.h >= 44) && r.foto,
+        `N9.99: grupo «${grp.nombre}»: «${r.origen.trim()}» con el lugar como enlace al mapa, enlace a MusicBrainz y foto (enlaces de la cabecera: ${r.enl.map(e => e.k).join(',')})`, 'X250');
+      const dz = o.otras.find(e => e.k === 'deezer'), buscas = o.otras.filter(e => e.k !== 'deezer');
+      comprobar(o.enCab && dz && buscas.length === 4 && o.otras.every(e => /noopener/.test(e.rel) && e.t === '_blank' && e.h >= 44) && buscas.every(e => e.href.includes(encodeURIComponent(grp.nombre))),
+        `N9.99: al final de la página, «Buscar en otras webs» (${buscas.length} búsquedas con el nombre del artista) y Deezer, todos ≥ 44 px y noopener`, 'X250'); }
+    if (sinDz) { await listoArt(p, sinDz.nombre); const r = await leer();
+      comprobar(!r.foto && r.mono.length === 1 && !r.enl.some(e => e.k === 'deezer'), `N9.99: sin dato de Deezer, «${sinDz.nombre}» lleva monograma «${r.mono}» en lugar de un hueco, sin enlace a Deezer`, 'X250'); }
+    // la foto que no carga se cambia por el monograma (se simula con la petición a Deezer rota)
+    if (grp) { await ctx.route(u => /api\.deezer\.com/.test(u.href), r => r.abort()); await listoArt(p, grp.nombre); await p.waitForTimeout(800); const r = await leer();
+      comprobar(!r.foto && r.mono.length === 1, `N9.99: si la foto de Deezer no carga, el monograma «${r.mono}» ocupa su sitio`, 'X250'); }
+    await ctx.close();
+  }
+  // X251: línea de tiempo de lanzamientos por año coherente con la discografía (una barra por año, suma = discos con año) y sin desbordar
+  {
+    const g = uno(a => anios(a).length >= 12 && Math.max(...anios(a)) - Math.min(...anios(a)) >= 6);
+    if (g) { const ctx = await ctxN9(412); const p = await ctx.newPage(); await listoArt(p, g.nombre);
+      const an = anios(g.artistas[0]);
+      const r = await p.evaluate(() => { const f = document.querySelector('.a-linea'); return { n: f ? f.querySelectorAll('.a-barras i').length : 0, suma: f ? [...f.querySelectorAll('.a-barras i')].reduce((s, i) => s + parseInt(i.title.split(': ')[1], 10), 0) : 0, alt: f?.querySelector('[role=img]')?.getAttribute('aria-label') || '', ancho: f ? Math.round(f.getBoundingClientRect().width) : 0, vent: innerWidth, scroll: document.documentElement.scrollWidth }; });
+      comprobar(r.n === Math.max(...an) - Math.min(...an) + 1 && r.suma === an.length && /\d{4}/.test(r.alt) && r.scroll <= r.vent, `N9.99: línea de tiempo de «${g.nombre}»: ${r.n} barras (${Math.min(...an)}–${Math.max(...an)}), suma ${r.suma} de ${an.length} discos con año, texto para lectores «${r.alt.slice(0, 50)}…», sin desborde`, 'X251');
+      await ctx.close(); }
+    else comprobar(true, 'N9.99: ningún artista de la prueba tiene 12 discos en 6 años (sin línea de tiempo que medir)', 'X251');
+  }
+  // X252: estados: sin origen en MusicBrainz, sin ficha (con enlace para buscarlo), ficha que no llega (aviso y «Reintentar») y relleno mientras carga
+  {
+    const ctx = await ctxN9(412); const p = await ctx.newPage();
+    const sinOr = uno(a => a.mbid && !a.pais && !a.ciudad && !a.inicio && a.discografia.length);
+    if (sinOr) { await listoArt(p, sinOr.nombre); const m = await p.evaluate(() => document.querySelector('.a-sin-dato')?.textContent || '');
+      comprobar(/MusicBrainz/.test(m), `N9.99: artista sin origen ni año («${sinOr.nombre}») lo dice: «${m.trim()}»`, 'X252'); }
+    const sinMb = arch88.find(x => x.artistas.length === 0 && x.d && x.d.length);
+    if (sinMb) { await listoArt(p, sinMb.nombre); const m = await p.evaluate(() => ({ t: document.querySelector('.a-sin-mb')?.textContent || '', href: document.querySelector('.a-sin-mb a')?.href || '', foto: !!document.querySelector('.artista-cab .a-mono'), tarjetas: document.querySelectorAll('.rejilla .tarjeta').length }));
+      comprobar(/MusicBrainz/.test(m.t) && /musicbrainz\.org\/search/.test(m.href) && m.foto && m.tarjetas > 0, `N9.99: «${sinMb.nombre}» sin ficha: explica el motivo, enlaza a buscarlo en MusicBrainz, lleva monograma y enseña sus ${m.tarjetas} discos`, 'X252'); }
+    const cual = (uno(a => a.discografia.length >= 3) || arch88[0]).nombre;
+    let corta = true; await ctx.route(u => u.pathname.includes('/data/artistas/') && corta, r => r.fulfill({ status: 500, body: '' }));
+    await p.goto(BASE + '?artista=' + encodeURIComponent(cual) + '&desde=2000-01-01', { waitUntil: 'domcontentloaded' }); await p.waitForSelector('[data-seccion=a-ficha-error]', { timeout: 20000 }).catch(() => {});
+    const e = await p.evaluate(() => ({ aviso: document.querySelector('[data-seccion=a-ficha-error]')?.textContent || '', sinMb: !!document.querySelector('.a-sin-mb:not([data-seccion=a-ficha-error])'), boton: !!document.querySelector('[data-reintentar-ficha]') }));
+    comprobar(/no pudimos|could not/i.test(e.aviso) && e.boton && !e.sinMb, `N9.99: si el fichero del artista no llega, el aviso dice que es de conexión (no «sin MusicBrainz») y ofrece «Reintentar» («${e.aviso.replace(/\s+/g, ' ').trim().slice(0, 60)}…»)`, 'X252');
+    corta = false; if (e.boton) { await p.click('[data-reintentar-ficha]'); await p.waitForSelector('.a-origen:not(.a-cargando), .a-sin-mb', { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(500); }
+    const ok = await p.evaluate(() => ({ aviso: !!document.querySelector('[data-seccion=a-ficha-error]'), cargando: !!document.querySelector('.a-cargando') }));
+    comprobar(!ok.aviso && !ok.cargando, 'N9.99: «Reintentar» recupera la ficha y quita el aviso', 'X252');
+    await ctx.close();
+    // relleno mientras llega la ficha (sin saltos: la línea de origen ya ocupa su sitio)
+    const c2 = await ctxN9(412); const p2 = await c2.newPage(); await c2.route(u => u.pathname.includes('/data/artistas/'), async r => { await new Promise(x => setTimeout(x, 1500)); r.continue(); });
+    await listoN9(p2, '?desde=2000-01-01'); await p2.evaluate(n => irArtista(n), cual); await p2.waitForSelector('.a-cargando', { timeout: 15000 }).catch(() => {});
+    const h0 = await p2.evaluate(() => Math.round(document.querySelector('.a-cargando')?.getBoundingClientRect().height || 0));
+    comprobar(h0 >= 16, `N9.99: mientras llega la ficha se ve un relleno de ${h0} px donde irá el origen`, 'X252'); await c2.close();
+  }
+  // X253: discos que no tenemos: título con enlace a su ficha de MusicBrainz (release-group), ≥ 44 px, y la leyenda del punto
+  {
+    const g = uno(a => a.discografia.some(d => d.rg && !d.id) && a.discografia.some(d => d.id));
+    if (g) { const ctx = await ctxN9(412); const p = await ctx.newPage(); await listoArt(p, g.nombre);
+      const r = await p.evaluate(() => { const l = [...document.querySelectorAll('.discografia a.d-ext')]; return { n: l.length, malos: l.filter(a => !/^https:\/\/musicbrainz\.org\/release-group\/[0-9a-f-]{36}$/.test(a.href) || !/noopener/.test(a.rel) || a.target !== '_blank' || a.getBoundingClientRect().height < 44).length, nombre: l[0]?.getAttribute('aria-label') || '', leyenda: /punto|dot/i.test(document.querySelector('[data-seccion=discografia] > .aviso:last-child')?.textContent || '') }; });
+      comprobar(r.n > 0 && r.malos === 0 && r.leyenda, `N9.99: ${r.n} discos ajenos enlazan a MusicBrainz (release-group, noopener, ≥ 44 px; «${r.nombre.slice(0, 50)}») y la discografía explica el punto`, 'X253');
+      await ctx.close(); }
+    else comprobar(true, 'N9.99: ningún artista de la prueba mezcla discos nuestros y ajenos', 'X253');
+  }
+}
 // ---- N9.94 (13-dic): fluidez de la web, F1–F8 (docs/web.md «Fluidez y arquitectura de la web»). La medida por fotogramas completa es tests/e2e/fluidez.cjs (se ejecuta aparte en Pruebas).
 // Las portadas externas se sustituyen por un PNG pequeño (la prueba no depende de internet) y se cuentan las peticiones.
 if (corre('C')) {

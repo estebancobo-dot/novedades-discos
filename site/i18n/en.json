@@ -371,5 +371,25 @@
   "artista.tope_mb": "Showing the first {n}: MusicBrainz returns no more per artist.",
   "artista.tope_ver": "See the rest on MusicBrainz",
   "dorden.discografia": "Discography order",
-  "dorden.cara_a": "Order of the Cara A records"
+  "dorden.cara_a": "Order of the Cara A records",
+  "artista.nacimiento": "born {anio}",
+  "artista.desde": "active since {anio}",
+  "artista.activo": {
+    "one": "Known discography: {rango} · {n} release",
+    "other": "Known discography: {rango} · {n} releases"
+  },
+  "artista.sin_origen_dato": "MusicBrainz has no origin or start year for this artist.",
+  "artista.cargando_ficha": "Loading profile…",
+  "artista.mapa_tip": "Looks the place up in OpenStreetMap (opens in a new tab)",
+  "artista.en_deezer": "Deezer",
+  "artista.otras_webs": "Search on other sites",
+  "artista.otras_tip": "Searches: the page opens in a new tab and you read it; Cara A does not copy their data",
+  "artista.res.proximo": "Upcoming record",
+  "artista.linea": "Releases per year",
+  "artista.linea_alt": "Releases per year, {desde} to {hasta}. The peak is {n} in {anio}.",
+  "artista.linea_barra": "{anio}: {n}",
+  "artista.ext_mb": "{titulo}: see on MusicBrainz",
+  "artista.leyenda_punto": "Records with a dot are in Cara A.",
+  "artista.ficha_error": "We could not load the profile (offline?). Showing the records we have in Cara A.",
+  "artista.buscar_mb": "Look it up on MusicBrainz"
 }
