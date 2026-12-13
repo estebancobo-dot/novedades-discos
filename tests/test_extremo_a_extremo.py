@@ -11,6 +11,8 @@ import sys
 
 import yaml
 
+from scraper import candidatos_io
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -119,5 +121,5 @@ def test_relanzar_reutiliza_lo_leido(tmp_path):
     shutil.rmtree(os.path.join(tmp, "data/cache/http"))     # sin páginas: solo puede tirar de lo guardado
     salida = _ejecutar(tmp, "scraper.recoger", "--sin-mb", "--sin-bandcamp")
     assert "lectura guardada" in salida
-    discos = json.load(open(os.path.join(tmp, "data/candidatos.json"), encoding="utf-8"))
+    discos = candidatos_io.leer(os.path.join(tmp, "data/candidatos.json"))
     assert any(d["titulo"] == "Long Gone Daddy" for d in discos)

@@ -112,6 +112,9 @@ button, input { font: inherit; color: inherit; }
   display: inline-flex; gap: 6px; align-items: center; cursor: pointer; min-height: 36px;
 }
 .contador { background: var(--acento); color: var(--acento-tinta); border-radius: 999px; font-size: 13px; padding: 0 7px; font-weight: 600; }
+/* N9.98: «Filtros · 2»: el número va como texto del propio botón, sin pastilla aparte */
+#abrirFiltros .contador { background: none; color: inherit; padding: 0; font-size: inherit; font-weight: 700; }
+#abrirFiltros .contador[hidden] { display: none; }
 .buscar { flex: 1; }
 .buscar input {
   width: 100%; border: 1px solid var(--linea); background: var(--superficie); border-radius: 10px;

@@ -19,6 +19,7 @@ import urllib.parse
 from collections import Counter
 
 from .clasificar import Taxonomia, cargar_mapeo, clasificar_disco
+from . import candidatos_io
 from .config import RAIZ, cargar_config, cargar_yaml, ruta
 from .resenas import fusionar_resenas, leer_agregador
 from .http import Bloqueado, Navegador, Prohibido, guardar_json
@@ -424,8 +425,7 @@ def main():
     ex = Extras(nav, cfg, ruta(R["cache_etiquetas_extra"]))
     mb = json.load(open(ruta(R["cache_musicbrainz"]), encoding="utf-8"))
     p = ruta(R["candidatos"])
-    with open(p, encoding="utf-8") as f:
-        candidatos = json.load(f)
+    candidatos = candidatos_io.leer(p)
     artistas_de = {v["rg"]: v.get("artistas_id", []) for k, v in mb.items() if k.startswith("rg:") and v.get("rg")}
     por_nombre = artistas_conocidos(mb)         # artista ya identificado por otros discos suyos (Pretenders: «Outlaw» no sale, «Alone» sí)
     agregadores = [(a, re.compile(a["url"])) for a in config["enriquecimiento"].get("resenas_agregadores") or []]
@@ -509,7 +509,7 @@ def main():
                 ex.guardar()
                 print(f"  {n}/{len(candidatos)} · consultas {dict(ex.consultas)}", flush=True)
     ex.guardar()
-    guardar_json(p, candidatos, ensure_ascii=False, indent=1)      # atómico (R2/E5)
+    candidatos_io.escribir(p, candidatos, indent=1)      # atómico (R2/E5)
     estado_p = ruta(R["estado_fuentes"])
     estado = json.load(open(estado_p, encoding="utf-8")) if os.path.exists(estado_p) else {}
     estado["etiquetas_extra"] = {"discos_sin_subgenero": pendientes, "con_subgenero_tras_extra": resueltos,

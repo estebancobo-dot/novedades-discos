@@ -406,6 +406,53 @@ def tamano_ficheros(c):
 
 
 @comprobacion
+def disco_solo_de_fuente_prohibida(c):
+    """F1-05: ningún disco tiene como único origen una fuente en estado `prohibida` (robots.txt vetado)."""
+    est = c.estado_fuentes.get("fuentes") or {}
+    vetadas = {k for k, v in est.items() if v.get("estado") == "prohibida"}
+    if not est:
+        return R("sin_datos", None, "sin estado de fuentes todavía")
+    malos = [f"{d.get('artista')} – {d.get('titulo')} ({', '.join(sorted({f.get('id') for f in d['fuentes']}))})"
+             for d in c.discos if d.get("fuentes") and {f.get("id") for f in d["fuentes"]} <= vetadas]
+    return R("fallo" if malos else "ok", len(malos), "discos cuyo único origen es una fuente prohibida por su robots.txt", malos)
+
+
+@comprobacion
+def fuente_apagada_con_nota(c):
+    """F2-31: toda fuente con `activa: false` deja escrito el motivo en `nota` (no hay fuentes apagadas sin explicar)."""
+    sin = [k for k, f in c.fuentes.items() if f.get("activa") is False and not str(f.get("nota") or "").strip()]
+    return R("fallo" if sin else "ok", len(sin), "fuentes apagadas sin `nota` con el motivo", sin)
+
+
+@comprobacion
+def reglas_y_cache_al_dia(c):
+    """N9.99: aviso si hay discos clasificados con una versión de reglas (`version_reglas`) distinta de la actual, y si el
+    % de peticiones servidas desde la caché (`contadores` de estado_pipeline.json) baja del mínimo (`validacion.cache_minimo_pct`)."""
+    from .clasificar import version_reglas
+    actual = version_reglas(c.tax_datos, c.mapeo, c.config.get("reglas"))
+    con = [d for d in c.discos if d.get("version_reglas")]
+    viejos = [d for d in con if d["version_reglas"] != actual]
+    avisos, ej = [], []
+    if viejos:
+        avisos.append(f"{len(viejos)} de {len(con)} discos con reglas de otra versión (la actual es {actual[:8]})")
+        ej += [f"{d.get('artista')} – {d.get('titulo')}: {str(d['version_reglas'])[:8]}" for d in viejos[:5]]
+    minimo = float((c.umb.get("reglas_y_cache_al_dia") or {}).get("cache_minimo_pct", 50))
+    e = _leer(c.rutas.get("estado_pipeline", "data/estado_pipeline.json"), None) or {}
+    cont = e.get("contadores") or {}
+    red = sum(v.get("red", 0) for v in cont.values())
+    cache = sum(v.get("cache", 0) + v.get("304", 0) for v in cont.values())
+    pct = None
+    if red + cache >= 50:
+        pct = round(cache / (red + cache) * 100, 1)
+        if pct < minimo and e.get("modo") != "completa":       # una carga completa sale a la red a propósito
+            avisos.append(f"solo el {pct} % de las peticiones vino de la caché (mínimo {minimo:.0f} %)")
+    if not con and pct is None:
+        return R("sin_datos", None, "ningún disco con version_reglas ni contadores de caché todavía")
+    return R("aviso" if avisos else "ok", {"discos_viejos": len(viejos), "cache_pct": pct},
+             "; ".join(avisos) or f"reglas al día ({actual[:8]})" + (f", caché {pct} %" if pct is not None else ""), ej)
+
+
+@comprobacion
 def cache_fuera_de_git(c):
     """N9.84/A1: las cachés de páginas y lecturas (127.000 ficheros) no están en git: viajan en la caché de Actions como un solo fichero."""
     from .pipeline import rutas_fuera_de_git

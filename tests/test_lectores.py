@@ -170,6 +170,21 @@ def test_wp_rest_pagina_pasada_la_ultima_o_error_no_rompe(nav_falso, hoy):
     assert res.estado == "vacia" and res.fin == "error_http"
 
 
+def test_wp_rest_portada_destacada_y_categoria_por_nombre(nav_falso, hoy):
+    """N9.95: la categoría se busca por nombre y la imagen destacada sirve de carátula si el contenido no la trae."""
+    cats = "https://x.example/wp-json/wp/v2/categories?per_page=100&search=Reviews&_fields=id,name"
+    base = "https://x.example/wp-json/wp/v2/posts?per_page=100&_fields=id,date,title,link,excerpt,categories,content,jetpack_featured_media_url,_links,_embedded&categories=7&_embed=wp:featuredmedia&page=1"
+    p = _post(1, "Margo Price – Hard Headed Woman | Album Review", "2026-11-20")
+    p["content"] = {"rendered": "<p>sin imagen</p>"}
+    p["_embedded"] = {"wp:featuredmedia": [{"source_url": "https://x.example/img/portada.jpg"}]}
+    c = _cfg_rest(categorias_nombre=["Reviews"], imagen_destacada=True)
+    c["portada_rss"] = "cuadrada"
+    res = leer_fuente(nav_falso({cats: _json.dumps([{"id": 7, "name": "Reviews"}, {"id": 8, "name": "Other"}]), base: _json.dumps([p])}), c, hoy)
+    assert len(res.items) == 1 and res.items[0].portada == "https://x.example/img/portada.jpg"
+    res = leer_fuente(nav_falso({cats: _json.dumps([])}), c, hoy)
+    assert res.items == [] and "categoría" in res.detalle
+
+
 def test_rss_anota_como_termino_la_lectura(nav_falso, hoy):
     """F2-02: `fin` y `fecha_min` dicen si la paginación llegó a lo anterior a la ventana (lo comprueba `validar`)."""
     nav = nav_falso({"https://x.example/feed": RSS, "https://x.example/feed?p=2": RSS_VIEJO})
