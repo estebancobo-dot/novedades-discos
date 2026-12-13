@@ -1948,3 +1948,10 @@ requisitos:
   comprobaciones:
   - fuente_con_aporte_unico
   - lectura_llega_al_inicio_de_ventana
+  - frescura_fuente
+  - caida_de_items
+  - acierto_por_fuente
+  - estado_sin_novedades_o_aviso
+  - url_del_anio_en_curso
+  - terminos_de_uso_revisados
+  - robots_por_fuente
