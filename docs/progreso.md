@@ -338,3 +338,9 @@ Se hace después:
 Si no aparece ningún problema nuevo: **sábado 12-dic** (la semanal es la prueba final). Depende de: que acabe la carga actual, dos cargas más
 cortas (portadas y subgéneros) y de la cuota del plan: a 7-dic estaba al 84 % semanal y se agota esta noche. Si se agota, lo automático sigue
 (carga semanal y publicación) y el resto queda guardado en `docs/relevo.md` para retomarlo cuando se renueve (viernes 22:00).
+## N9.104 · portadas propias y primera pantalla sin parpadeo (13-dic-2026)
+
+- **Hecho en código (falta la carga y CI verde):** `scraper/portadas.py` (`copiar_propias`) guarda cada portada de la ventana de inicio como webp de ≈250 px y ≤12 KB en `site/img/p/<hash>.webp`;
+  `scraper/web.py` la usa si existe (`_portadas`), quita `portada_alt` de esos discos (N9.103-6.5 en parte), pone dirección completa en `og:image` y RSS y `canonical` en `d/` (6.1),
+  y escribe en `index.html` las tarjetas visibles de «Esta semana» (hasta `web.previa_tarjetas: 24`; N9.102-4.4 sin JSON aparte). `publicar.yml` borra `site/data/discos.json` antes de subir (6.6).
+- **Siguiente paso:** lanzar la fase `portadas` con la Action (`propias_max_por_ejecucion: 500`; ~3.400 discos = unas 7 ejecuciones) y medir con `tests/e2e/fluidez.cjs --url … --real`.

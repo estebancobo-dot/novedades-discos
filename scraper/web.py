@@ -23,6 +23,7 @@ from xml.sax.saxutils import escape
 from .clasificar import Taxonomia, cargar_mapeo
 from .util import normalizar
 from .config import cargar_config, cargar_yaml, ruta
+from .portadas import fuente_pequena, ruta_propia, ventana_desde
 
 URL_WEB = os.environ.get("URL_WEB", "")
 TROZOS_FICHA = 32      # N3.2: los detalles de cada mes se reparten en 32 archivos pequeños (site/data/fichas/AAAA-MM-NN.json): abrir un disco baja ~10 KB, no 0,3 MB
@@ -186,6 +187,15 @@ def portada_permitida(url: str | None, hosts: list[str] | None = None) -> str | 
 
 
 def _portadas(url: str | None, deezer: dict | None) -> tuple[str | None, str | None]:
+    """(pequeña, grande). N9.104: si hay copia propia en webp (site/img/p/<hash>.webp, scraper/portadas.py) la pequeña es esa: sale de nuestro dominio."""
+    peq, gra = _portadas_remotas(url, deezer)
+    propia = ruta_propia(fuente_pequena(url, deezer))
+    if propia and os.path.exists(ruta("site/" + propia)):
+        return propia, gra or peq
+    return peq, gra
+
+
+def _portadas_remotas(url: str | None, deezer: dict | None) -> tuple[str | None, str | None]:
     # Deezer primero si la tiene: su CDN la sirve en un paso; Cover Art Archive encadena redirecciones
     # (coverartarchive → archive.org → servidor), lo que retrasa la primera imagen (medido con Lighthouse).
     if deezer and deezer.get("portada"):
@@ -342,6 +352,8 @@ def main():
         peq, gra = _portadas(d.get("portada"), d.get("deezer"))
         peq, gra = portada_permitida(peq, hosts_img), portada_permitida(gra, hosts_img)       # N9.102-4.2: host cerrado (o copia propia); si no, sin portada
         alt = [u for u in (portada_permitida(x, hosts_img) for x in (d.get("portada"), (d.get("deezer") or {}).get("portada"))) if u and u != peq]
+        if peq and peq.startswith("img/p/"):
+            alt = []                              # N9.103-6.5: la copia propia existe (se comprobó al generar): no hace falta respaldo en el índice
         if not peq and alt:                       # la principal no es de un host permitido: la alternativa (p. ej. Deezer) pasa a principal
             peq, gra, alt = alt[0], gra or alt[0], alt[1:]
         notas = [n for n in (nota_10(r.get("nota")) for r in d.get("resenas", [])) if n is not None]
@@ -453,9 +465,7 @@ def main():
                   ensure_ascii=False, separators=(",", ":"))
     # U10: índice de inicio con lo que enseña la portada (desde un poco antes de los últimos 5 meses, y los próximos);
     # el completo (data/discos.json) se pide después, solo cuando hace falta. Debe cubrir el filtro por defecto de app.js.
-    h = dt.date.fromisoformat(actualizado)
-    m = h.month - int(cfg_web.get("inicio_meses", 5)) - 1
-    desde_inicio = (dt.date(h.year + m // 12, m % 12 + 1, 1) - dt.timedelta(days=7)).isoformat()
+    desde_inicio = ventana_desde(dt.date.fromisoformat(actualizado), int(cfg_web.get("inicio_meses", 5)))
     with open(os.path.join(base, "data/discos.json"), encoding="utf-8") as f:
         completo = json.load(f)
     # P1: el resto, un archivo por año (data/anio/AAAA.json); la web pide solo los años que necesita lo que se ve
@@ -747,6 +757,15 @@ def cita(d: dict, maximo: int = 200) -> dict | None:
     return {"f": f, "m": r["nombre"], **({"n": round(n, 1)} if n is not None else {})}
 
 
+def _absoluta(u: str | None) -> str | None:
+    """N9.103-6.1: og:image y las imágenes del RSS necesitan la dirección completa: una copia propia (img/…) lleva delante la de la web; sin ella (carpeta de prueba) no se usa."""
+    if not u:
+        return None
+    if re.match(r"https?://", u):
+        return u
+    return URL_WEB + u if URL_WEB else None
+
+
 def _paginas_disco(base: str, discos: list[dict], idioma: str) -> int:
     """Una página por disco (site/d/<id>.html) para compartirla: lleva el título, la nota y la portada para
     la vista previa de WhatsApp, Telegram o las redes, y abre la ficha del disco en la web."""
@@ -756,7 +775,7 @@ def _paginas_disco(base: str, discos: list[dict], idioma: str) -> int:
         partes = [f"{d['nota']}/10 ({d['n_notas']})" if d.get("nota") is not None else "",
                   d["fecha"], d.get("sello") or ""]
         desc = " · ".join(p for p in partes if p)
-        img = d.get("portada_grande") or d.get("portada")
+        img = _absoluta(d.get("portada_grande") or d.get("portada"))
         destino = f"../#disco={d['id']}"
         meta = [f'<meta property="og:type" content="music.album">',
                 f'<meta property="og:title" content="{escape(nombre, {chr(34): "&quot;"})}">',
@@ -767,6 +786,7 @@ def _paginas_disco(base: str, discos: list[dict], idioma: str) -> int:
             meta += [f'<meta property="og:image" content="{escape(img, {chr(34): "&quot;"})}">',
                      '<meta name="twitter:card" content="summary_large_image">']
         if URL_WEB:
+            meta.append(f'<link rel="canonical" href="{escape(URL_WEB)}d/{d["id"]}.html">')
             meta.append(f'<meta property="og:url" content="{escape(URL_WEB)}d/{d["id"]}.html">')
         html_d = (f'<!doctype html><html lang="{idioma}"><head><meta charset="utf-8">'
                   f'<meta name="viewport" content="width=device-width, initial-scale=1">'
@@ -935,6 +955,9 @@ def _orden_semana(d: dict) -> tuple:
             not _RX_LIGERA.search(d.get("portada") or ""), -len(d.get("resenas", [])), d["id"])
 
 
+MIN_VISIBLES = 8        # debe coincidir con MIN_VISIBLES de site/app.js (rejillaFama)
+
+
 def _previa_portada(base: str, discos: list[dict], hoy: str, n: int = 6) -> None:
     """U10: las primeras tarjetas de "Esta semana" ya escritas en index.html, para que la primera portada se vea
     sin esperar a descargar y leer los datos. Misma estructura que tarjeta() y mismo orden que site/app.js: la web
@@ -947,7 +970,8 @@ def _previa_portada(base: str, discos: list[dict], hoy: str, n: int = 6) -> None
     semana = max((lunes(d["fecha"]) for d in publ), default=None)
     esta = sorted((d for d in publ if lunes(d["fecha"]) == semana), key=_orden_semana)
     tarjetas = []
-    for i, d in enumerate(esta[:n]):
+    visibles = max(MIN_VISIBLES, sum(1 for d in esta if (d.get("interes") or 0) >= 3))      # la web pliega el resto tras «menos conocidos» (rejillaFama): la previa solo lleva lo que se ve
+    for i, d in enumerate(esta[:min(n, visibles)]):
         img = ""
         if d.get("portada"):
             juego = srcset_portada(d["portada"])
@@ -1017,7 +1041,8 @@ def _rss(base, discos, familias, nombres_sub, actualizado):
             fecha = dt.datetime.fromisoformat(d["fecha"] + "T12:00:00+00:00")
             subs = ", ".join(nombres_sub.get(s, s) for s in d["subgeneros"])
             desc = f"{d['fecha']} · {d.get('sello') or ''} · {subs}"
-            img = f'<img src="{escape(d["portada"])}" alt=""/><br/>' if d.get("portada") else ""
+            foto = _absoluta(d.get("portada"))
+            img = f'<img src="{escape(foto)}" alt=""/><br/>' if foto else ""
             items.append(f"<item><title>{escape(d['artista'])} – {escape(d['titulo'])}</title>"
                          f"<link>{escape(enlace)}</link><guid isPermaLink=\"false\">{escape(d['id'])}</guid>"
                          f"<pubDate>{format_datetime(fecha)}</pubDate>"

@@ -449,6 +449,8 @@ web:
   # N4.11: un disco es «destacado» con la misma regla para todos los años: nota ponderada (la de «Lo mejor») ≥ nota_ponderada,
   # o estar en `listas` o más listas de fin de año (hoy ≈ 14-15 % de los discos de 2025 y de 2026)
   destacado: {nota_ponderada: 7.5, listas: 2}
+  # N9.102-4.4: tarjetas de «Esta semana» ya escritas en index.html (título, artista, nota y portada propia): la primera pantalla se ve completa sin esperar a JavaScript ni a inicio.json
+  previa_tarjetas: 24
   # Idiomas de la web: el primero es el de la taxonomía (nombre, descripcion); los demás leen nombre_en,
   # descripcion_en… y sus textos de site/i18n/<idioma>.json. Idioma para móviles en otro idioma:
   idiomas: [es, en]
@@ -493,6 +495,12 @@ portadas:                  # copia de las portadas lentas de Cover Art Archive a
   max_kb_caa: 100          # D.2.3: ninguna portada CAA copiada pesa más (se recomprime)
   retina: true             # D.2.3: baja la de 500 px y guarda también esa (id@2x.jpg) para pantallas retina; la normal es de 250 px
   webp: false              # D.2.3: opcional; no se activa sin srcset en web.py y app.js
+  # N9.104: copia propia en webp (site/img/p/<hash>.webp) de la portada de cada disco de la ventana de inicio: desde nuestro dominio llega en ~250 ms (la de Deezer, 688 ms)
+  propia_lado: 250
+  propia_max_bytes: 12000  # ninguna copia propia pesa más (baja la calidad y, si hace falta, el lado)
+  propias_max_por_ejecucion: 500
+  propias_max_seg: 1500    # tope de tiempo real por ejecución; el resto, en la siguiente
+  propias_intervalo: 0.3   # segundos entre peticiones a una CDN (Cover Art Archive sigue con `intervalo`)
 
 # N0.20/N0.23: universo de discos del mundo (volcado de MusicBrainz, workflow universo.yml)
 universo:
