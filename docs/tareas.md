@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**465 tareas** · pendientes 211 · en curso 115 · hechas 139
+**466 tareas** · pendientes 212 · en curso 115 · hechas 139
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -335,6 +335,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 324 | N9.98 | Contador «Filtros · N» en el botón de filtros | en_curso | — | **sí** |  | después |
 | 325 | N9.99 | validar: aviso si hay discos con versión de reglas vieja (version_reglas) y si el % de aciertos de caché baja | en_curso | — | **sí** |  | después |
 | 326 | N9.100 | Créditos completos del disco (productor, músicos, estudio) con las relaciones de MusicBrainz (gratis) y mostrarlos en la ficha | pendiente | — | **sí** |  | después |
+| 327 | N9.101 | Persistencia real: base de datos (SQLite/DuckDB) como almacén único de la carga; git deja de guardar datos de trabajo. JSON solo como exportación para la web. | pendiente | — | **sí** |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -2025,3 +2026,4 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.98 | Contador «Filtros · N» en el botón de filtros | site/app.js, site/styles.css | Bloque de web.mjs: con 2 filtros activos el botón dice «Filtros · 2» y mide ≥24 px | en_curso |
 | N9.99 | validar: aviso si hay discos con versión de reglas vieja (version_reglas) y si el % de aciertos de caché baja | scraper/validar.py | Prueba con datos simulados: aviso con versión vieja; ok con versión actual | en_curso |
 | N9.100 | Créditos completos del disco (productor, músicos, estudio) con las relaciones de MusicBrainz (gratis) y mostrarlos en la ficha | scraper/enriquecer.py, scraper/musicbrainz.py, site/app.js | Prueba con respuesta de MusicBrainz de ejemplo y bloque de web.mjs: la ficha muestra productor y músicos cuando existen | pendiente |
+| N9.101 | Persistencia real: base de datos (SQLite/DuckDB) como almacén único de la carga; git deja de guardar datos de trabajo. JSON solo como exportación para la web. | scraper/almacen.py, scraper/pipeline.py, docs/arquitectura.md | Una carga de humo escribe y lee todo desde la base; git de datos no contiene cachés ni candidatos; las consultas de validar tardan menos que con JSON. | pendiente |
