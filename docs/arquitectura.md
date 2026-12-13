@@ -3262,3 +3262,107 @@ Reparto de la fase de MusicBrainz de #101 (237 min = 14.220 s): consultas 5.930 
 **Medir la próxima vez.** `estado_fuentes.json → musicbrainz` lleva ahora `segundos_por_llamada`, `segundos_fase`, `hilos` y `desde_volcado`, y cada 50 discos el registro dice «N (red R, caché C, volcado V) · X s por llamada con 8 hilos · Bandcamp P páginas». Si con 8 hilos «s por llamada» sigue > 4, la causa son 503/429 del servidor (no latencia) y habrá que bajar el ritmo en vez de subir hilos.
 
 **Pendiente (no hecho).** (a) El índice del volcado necesita un workflow que baje el `release-group.tar.xz` (~1 GB) y lo convierta; el código y las pruebas están, no el workflow ni el fichero. (b) **A12 «JSONL.gz» no está hecha**: solo está hecho el troceado por mes. (c) Persistir `musicbrainz.json` en la caché de Actions además de git no se tocó.
+
+
+---
+
+## N9.102-1 Auditoría y rediseño: recogida (13-dic-2026)
+
+Bloque: fases `recoger`, `busqueda_inversa`, `criticas` y sus apoyos (`http`, `lectores`, `radar`, `musicbrainz`, `volcado_mb`, `candidatos_io`, `punto_control`, `data/fuentes.yaml`, `data/config.yaml`). Leído línea a línea el 13-dic sobre `main` + los datos reales de la rama `datos` (superpuestos). Lo no medido va marcado «por medir». Las secciones «Procesos de datos — revisión» y «N9.81-A» de más arriba son anteriores: **varios hallazgos suyos ya no valen** (ver «Correcciones» al final).
+
+### 1. Qué hace hoy cada pieza, qué lee y qué escribe
+
+| Fase / módulo | Lee | Escribe |
+|---|---|---|
+| `recoger` (`recoger.py::main`, un solo bloque de ~330 líneas) | `fuentes.yaml` (81 fuentes, 74 activas), `config.yaml`, `taxonomia`, `mapeo_etiquetas.csv`, `candidatos` y `discos` previos, `estado_fuentes` previo, `cache/musicbrainz.json`, `cache/bandcamp.json`, `cache/lecturas/*`, `cache/http/*` | `candidatos` (a trozos por mes), `descartados.json`, `estado_fuentes.json`, `listas_anuales.json`, `cache/musicbrainz.json`, `cache/bandcamp.json`, `cache/lecturas/*`, `cache/http/*` |
+| `lectores.py` (5 lectores: texto 41 fuentes, rss 24, wp_rest 9, shopify 3, sonda 1) | páginas vía `Navegador` | `Item` en memoria (+ `lecturas/<id>.json`) |
+| `radar.py` (3 radares: MusicBrainz, Deezer, ListenBrainz) | `cache/musicbrainz.json` (artistas «de interés»), `discos.json`, `taxonomia` | `cache/radar_deezer.json`; items |
+| `musicbrainz.py` | API `ws/2` vía `Navegador`; `cache/musicbrainz.json` | `cache/musicbrainz.json` (26 MB: 25.493 `rg:`, 12.780 `art:`; **7.974 `rg:` = 31 % «no encontrado»**) |
+| `criticas` (`criticas_wikipedia.py`) | `candidatos`, listas «List of … albums» y artículos de Wikipedia (API por lotes de 20) | `candidatos` **entero otra vez**, `cache/criticas_wikipedia.json` (1,3 MB), `referencia_wikipedia.json` |
+| `busqueda_inversa` | `candidatos`, `fuentes.yaml` (17 revistas), `cache/busqueda_inversa.json` | `candidatos` **entero otra vez**, `estado_fuentes.json → busqueda_inversa` |
+| `http.py::Navegador` | `cache/http/<sha1>.json` | un fichero JSON por URL con el texto entero |
+| `candidatos_io`, `punto_control`, `volcado_mb` | ver tabla de abajo | |
+
+### 2. Hechos medidos con los datos reales (rama `datos`, 13-dic)
+
+1. **Hay dos cachés del mismo dato de MusicBrainz**: cada respuesta se guarda entera en `cache/http/` (un fichero por URL, parte de los 127.357 ficheros) **y** un resumen en `cache/musicbrainz.json` (26 MB, reescrito entero cada 2 min y al parar). Lo mismo con Deezer (`http` + `radar_deezer.json` 2,9 MB), Wikipedia (`http` + `criticas_wikipedia.json`) y Bandcamp (`http` + `bandcamp.json` 2,3 MB). Son **cuatro «bases de datos» hechas con JSON** más la caché de URLs.
+2. **El último `estado_fuentes.json` (de una ejecución parcial) dice: 2.904 consultas a MusicBrainz, 2.903 reales, 1 de caché; 19.063 peticiones HTTP totales.** Es decir, la caché HTTP de MusicBrainz **no funcionó esa vez** (caducó o no estaba) y todo dependió de `musicbrainz.json`. La caché HTTP duplicada no aporta en MusicBrainz y sí cuesta espacio en git y en la caché de Actions.
+3. **Menciones (titulares de noticias): 5.008, sin pareja 3.763 (75 %)**. Tres de cada cuatro menciones se leen, se normalizan y se tiran. Sirven solo para añadir una fuente a un disco que ya existe. Coste de leerlas: parte de los ~63 min de lectura de fuentes. Por medir: cuántas de esas fuentes (noticia) aportan algo más que menciones.
+4. **`busqueda_inversa` no deja rastro en `datos`**: no existe `data/cache/busqueda_inversa.json` y `estado_fuentes.json` no tiene la clave `busqueda_inversa`. La fase está en `FASES` pero, en los datos publicados, **o nunca se ha ejecutado o su salida no se guarda** (no está en la lista de datos de la rama). Hasta comprobarlo, no se puede decir que aporte reseñas (por medir en la próxima completa; es la primera tarea de abajo).
+5. **El índice local del volcado de MusicBrainz está apagado en producción**: `recoger._indice_local` lee `enriquecimiento.musicbrainz_indice`, y esa clave **no existe en `data/config.yaml`**; además ningún workflow construye el fichero. Es ~160 líneas (`volcado_mb.py`) + 30 de `musicbrainz.py` + pruebas que no se ejecutan nunca de verdad.
+6. **`volcado_mb.py` está roto por dentro**: tiene dos bloques `if __name__ == "__main__"`; el primero siempre sale con `sys.exit`, así que `construir()` (el modo que `Indice` necesita) **no se puede lanzar desde la línea de órdenes**; `import gzip` está repetido; hay dos formatos de índice (`guardar_indice` JSONL.gz y `Indice.guardar` JSON.gz) y solo el segundo se lee.
+7. **El 31 % de «no encontrado» se reintenta a los 10 días** (`dias_reintento_musicbrainz`), con dispersión y duplicación opcionales (`dispersion_…`, `factor_…`): tres mandos para un problema que desaparecería con el volcado (un «no encontrado» frente a un universo completo es definitivo).
+8. **Tiempo** (de `docs/arquitectura.md` §5 bis y §8, carga #89 y #96; `data/metricas_carga.json` **no existe aún en `datos`**, así que no hay medida por servicio): leer fuentes 63 min, MusicBrainz 14–250 min según cuántas caduquen a la vez, menciones 15 min (ya corregido a < 1 s con `indexar_discos`). Todo dentro de `recoger`, **en serie**: primero todas las fuentes, luego MusicBrainz, luego reglas. MusicBrainz, Bandcamp y Deezer son servidores distintos y ya solo Bandcamp se solapa (`en_paralelo`).
+9. **`criticas` y `busqueda_inversa` reescriben el fichero de candidatos entero** (58 MB en `datos`; en la web 13.013 discos) para añadir unas decenas de reseñas, cada una sin saber de la otra. Tres fases escriben el mismo fichero: `recoger` → `criticas` → `busqueda_inversa`; el orden importa pero no está declarado.
+10. **`candidatos.json` en `datos` sigue siendo un fichero único de 58 MB** aunque `candidatos_io` los trocea por mes: el troceado existe en código, pero lo publicado es el fichero antiguo (el troceo ocurre al subir; comprobar en la próxima carga). Pasa del aviso de 50 MiB de GitHub.
+
+### 3. Línea a línea: módulo | líneas | se usa | problema | decisión
+
+| Módulo | Líneas | Se usa | Problema (comprobado) | Decisión |
+|---|---|---|---|---|
+| `recoger.py` | 816 | Sí, es el corazón | `main()` hace **8 cosas** (leer, caché de lecturas, aviso de caída, limpiar/agrupar, reglas por fuente, MusicBrainz+Bandcamp, reglas por MB, menciones, listas anuales, descartados, estado) en una sola función imposible de probar por partes; lectura y escritura de JSON repetidas 6 veces con rutas a mano (`json.load(open(...))` sin cerrar); `_codigo_parcial` sin uso; `_slug` duplicado con `lectores._slug`; reglas de fecha/EP/idioma mezcladas con la red | **Reescribir** en tres etapas con contrato (§5): `leer` → `unir` → `decidir`. Mantener las reglas (`_disco`, `_fusionar`, `emparejar_mencion`) como funciones puras |
+| `lectores.py` | 856 | Sí (5 lectores) | Mezcla en cada lector la **descarga** (red, paginación, ventana de fechas) y la **interpretación** (regex, campos, portada, frase). Cambiar un regex obliga a subir `VERSION_LECTURA` y releer **toda** la fuente (la huella incluye la definición entera y la versión). `leer_sonda`, `fecha_de_pagina`: sin pruebas propias; 7 de 81 fuentes inactivas (`countryuniverse`, `bluegrasstoday`, `sleazeroxx`, `rockandbluesmuse`, `punkrocktheory`, `paste_mejores`, `folkandtumble`) | **Reescribir** separando `descargar(fuente)` (guarda páginas en bruto) de `interpretar(página, regla)` (puro); **borrar** las 7 fuentes inactivas de `fuentes.yaml` (pasan a `fuentes_candidatas.yaml`, que ya existe) |
+| `http.py` | 413 | Sí, todo pasa por él | Bien resuelto y ya corregido: ETag/If-Modified-Since (E1), retroceso exponencial con aleatoriedad, tope de espera, cortacircuitos por servidor, contadores por host, bloqueo/captcha sin saltar. **Problemas**: la caché es un fichero JSON por URL con el texto entero (127.357 ficheros, ~1,2 GB de historial en git); la edad se guarda dentro del JSON (bien) pero se lee el fichero entero para saber si caducó; `get` y `_pedir` mezclan caché, robots, bloqueo, caída y retroceso en ~150 líneas; contadores se pierden al acabar el proceso (no hay `metricas_carga.json` real) | **Mantener** la lógica de cortesía (ritmo, robots, bloqueo, retroceso, ETag); **reescribir solo el almacén**: la caché pasa a la tabla `http_cache` del almacén (§4). `Navegador.get` no cambia de firma |
+| `musicbrainz.py` | 297 | Sí | Cache propia `musicbrainz.json` encima de la caché HTTP (duplicada, hecho 1); se reescribe entera (26 MB) cada 2 min; `buscar` mezcla política de reintento (3 parámetros), búsqueda local, búsqueda API y completar; recursión `buscar(titulo, artista)` para «intercambiable» | **Reescribir** sobre el almacén: tabla `mb_rg` y `mb_artista`, una fila por clave, escritura incremental; la política de reintento pasa a una sola regla (§4). Mantener `_elegir`, `creditos_de`, `_servicio` |
+| `volcado_mb.py` | 163 | **No en producción** (hecho 5); solo pruebas | Doble `__main__`, `import gzip` repetido, dos formatos de índice, `construir` inalcanzable desde consola, ningún workflow lo alimenta | **Borrar** tal cual; el volcado entra como carga a la tabla `mb_universo` del almacén (§4), con su propio paso de carga y un único formato |
+| `radar.py` | 269 | Sí (3 radares = 3 de las 81 fuentes, pero 52.000 de los 77.563 items: `radar_deezer` 11.001, `radar_musicbrainz` 8.364) | Leen `cache/musicbrainz.json` y `discos.json` para decidir «artistas de interés» (**acoplamiento circular**: la recogida depende de lo que la recogida clasificó la vez anterior); `artistas_de_interes` se recalcula 3 veces por ejecución leyendo 26 MB cada vez; Deezer reescribe su caché con `open(..., "w")` sin atomicidad; `leer_radar_deezer` pide 1 búsqueda + 1 álbumes + 1 relacionados por artista (hasta ~3.000 llamadas a 0,25 s) | **Reescribir**: «artistas de interés» sale de **una consulta** a la tabla `artista`; el radar de MusicBrainz sale del volcado (`mb_universo` filtrado por fecha y etiquetas) y deja de pedir 12 meses × 5 páginas a la API; mantener Deezer y ListenBrainz (datos que el volcado no tiene) |
+| `busqueda_inversa.py` | 223 | Sí, en `FASES`; **sin rastro en `datos`** (hecho 4) | Lee y reescribe todos los candidatos; una caché más (`busqueda_inversa.json`) con otra política de reintento (30 días/1 día/90 días: 3 números más); `coincide` es útil y probado | **Mantener la lógica** (`coincide`, `elegir_discos`, `pendiente`); **mover** su caché a la tabla `consulta_inversa` y que **escriba reseñas** en la tabla `resena`, no en el fichero de candidatos |
+| `criticas_wikipedia.py` | 420 | Sí | Analizador de plantillas wiki propio (`_balanceado`, `_partir`, `parametros`: ~120 líneas) probado por 3 ficheros; reescribe candidatos enteros (hecho 9); lee una tabla de una página y luego otra por lotes: dos caminos para lo mismo (`leer` uno a uno, API por lotes) | **Mantener el analizador** (`criticas`, `nota`, `cita`); **reescribir `main`**: misma tabla `resena` que el resto; **borrar el camino uno a uno** cuando la API por lotes sea la norma (decidido el 13-dic) |
+| `candidatos_io.py` | 127 | Sí (todos pasan por él) | Es un **almacén hecho a mano** (carpeta temporal, renombrados, `.viejo`/`.nuevo`, recuperación) para suplir lo que una base de datos da gratis; aun así la carpeta no se publica troceada (hecho 10); se lee todo para cambiar un disco | **Borrar al final** (paso M7): la tabla `disco` lo sustituye. Hasta entonces, mantener |
+| `punto_control.py` | 84 | Sí (pipeline lanza cada fase con él) | Útil pero **frágil**: solo vacía lo que cada fase `registrar`; `os._exit` sin cerrar; con una base de datos cada escritura ya es un punto de control y no hace falta vaciar nada | **Mantener hoy; reducir a «SIGTERM → cerrar y salir con 75»** cuando exista el almacén (M5) |
+| `data/fuentes.yaml` | 1.315 | Sí | 81 fuentes: 41 `texto`, 24 `rss`, 9 `wp_rest`, 3 `shopify`, 1 `sonda`, 3 radares; roles: 31 reseña, 20 lista anual, 14 listado, 9 noticia, 6 sello; 7 inactivas; cada fuente repite regex largos; una fuente cambia de formato y nadie se entera salvo `evaluar_caida` | **Mantener** (es la configuración correcta); borrar inactivas; añadir por fuente `ultima_vez_ok`/`items_medios` en el almacén, no en el yaml |
+| `data/config.yaml` | 470 | Sí | Claves duplicadas por la historia: reintentos de MusicBrainz (3), de búsqueda inversa (3), de lecturas (30 h), de HTTP (20 h), `cache_404_horas`, `horas_validez_lecturas`… = **cinco relojes de caducidad distintos** para la misma pregunta («¿lo vuelvo a pedir?»); `enriquecimiento.musicbrainz_indice` ausente | **Reducir** a una sección `caducidad:` con un valor por servicio (§4) |
+
+### 4. Qué debería hacer esta fase (de `docs/requisitos.md` y `docs/arquitectura.md`) y rediseño
+
+**Debería** (requisitos P y criterios 1–10 de §7): (a) recoger **todo** lo publicado en el mundo en inglés que encaje en la taxonomía, no solo lo que alguien reseña; (b) no repetir peticiones; (c) que una parada no pierda trabajo; (d) saber de dónde sale cada dato; (e) que cambiar una regla no obligue a volver a descargar; (f) respetar a cada servidor. Hoy **(e) y (c) fallan**, **(a)** depende de 3 radares con tope y de 74 fuentes de texto, y **(d)** está repartido en `fuentes` por disco.
+
+**Principio del rediseño (decisión):** un único fichero **DuckDB** `almacen.duckdb` (no SQLite: lee Parquet/JSON/`tar.xz` en columnas, consultas analíticas de `validar` en milisegundos, y escribe un solo fichero). Vive **fuera de git** (caché de Actions + artefacto de release `almacen-AAAA-MM-DD`; git de `datos` solo guarda lo que la web necesita). `git` deja de guardar candidatos, cachés HTTP, cachés de MusicBrainz/Deezer/Bandcamp/Wikipedia, lecturas y búsqueda inversa: **9 de los 15 ficheros/carpetas de trabajo**.
+
+**Tablas (solo las de esta fase):**
+
+| Tabla | Clave | Columnas | Sustituye a |
+|---|---|---|---|
+| `pagina` | `url` | `servicio`, `estado`, `fecha`, `etag`, `last_modified`, `cuerpo` (comprimido) | `cache/http/*` (127.357 ficheros) |
+| `item` | `fuente`, `url`, `artista`, `titulo` | los campos de `Item`, `leido_en`, `version_lector` | `cache/lecturas/*` + parte de `candidatos` |
+| `fuente_estado` | `fuente` | `estado`, `items`, `paginas`, `ultima_ok`, `historial_items`, `aviso` | `estado_fuentes.json` |
+| `mb_universo` | `rg_id` | título, artistas, tipo, fecha, etiquetas, `volcado` (fecha del volcado) | `volcado_mb`, `radar_musicbrainz`, la mayor parte de las 8.409 llamadas |
+| `mb_rg`, `mb_artista` | `clave`, `mbid` | resumen actual de `musicbrainz.json` | `cache/musicbrainz.json` |
+| `consulta` | `servicio`, `clave` | `resultado` (hallado/no/error), `fecha`, `intentos` | cachés de «no encontrado» de MB, Deezer, Bandcamp, búsqueda inversa |
+| `disco` | `id` | campos de candidato, `fecha`, `origen_fecha`, `mbid`, `motivo_descarte` (NULL = aceptado) | `candidatos`, `descartados.json` |
+| `resena` | `disco_id`, `fuente`, `medio` | `nota`, `url`, `frase`, `via` (feed / wikipedia / inversa) | reseñas dentro de cada candidato |
+| `llamada` | `ejecucion`, `servicio` | `reales`, `de_cache`, `errores`, `segundos` | `metricas_carga.json` (inexistente) |
+
+**Contratos entre fases (una tabla de entrada, una de salida, un número de versión):**
+`leer` produce `item` (+ `pagina`) · `unir` lee `item`, produce `disco` y `descartes` provisionales · `emparejar` lee `disco` + `mb_universo`, rellena `mbid` · `decidir` aplica las reglas de fecha/EP/idioma y marca `motivo_descarte` · `criticas` y `busqueda_inversa` **solo insertan en `resena`** (nadie reescribe `disco`). Cada fase guarda `(fase, version_codigo, filas_entrada, filas_salida, fin)` en `llamada`/`ejecucion`: una parada deja las filas ya insertadas y la siguiente continúa donde quedó; `punto_control` deja de vaciar cachés.
+
+**Solapamiento por servicio** (ahora las fases van en serie aunque usen servidores distintos): se ejecutan **por servicio**, no por fase, con el cubo de fichas de `Navegador` que ya existe: `leer` fuentes (cada web, su ritmo) ∥ MusicBrainz (volcado local + API solo para lo que falte) ∥ Deezer/ListenBrainz ∥ Bandcamp ∥ Wikipedia (`criticas`) ∥ revistas (`busqueda_inversa`). `criticas` solo necesita `disco` ya unido y `busqueda_inversa` solo los discos sin reseña; ambas pueden empezar en cuanto `unir` termina y correr mientras `emparejar` espera a MusicBrainz. Tiempo objetivo: el del servidor más lento (hoy MusicBrainz, 14–250 min), que baja a **minutos** si el 69 % de aciertos se resuelve en local y solo el 31 % «no encontrado» se vuelve a mirar al llegar un volcado nuevo (no cada 10 días).
+
+**Caducidad única:** `caducidad: {servicio: {hallado_dias, no_hallado_dias, error_horas}}` en `config.yaml`; sustituye los 5 relojes actuales. «No encontrado» frente al volcado completo no caduca hasta el volcado siguiente.
+
+### 5. Qué se borra, qué se reescribe, orden de migración
+
+**Se borra:** `volcado_mb.py` (163 líneas) y sus 2 ficheros de prueba, `candidatos_io.py` (127, al final), `cache/http/` + `cache/lecturas/` + los 5 `.json` de caché del repositorio de datos, 7 fuentes inactivas, las 3 claves de reintento de MusicBrainz y las 3 de búsqueda inversa, `_codigo_parcial`, el camino «un artículo cada vez» de `criticas`, `_slug` duplicado.
+**Se reescribe:** `recoger.py` (en 3 etapas puras), la separación `descargar`/`interpretar` de `lectores.py`, el almacén de `http.py`, `musicbrainz.py` y `radar.py` (sobre tablas).
+**Se mantiene:** reglas de `_disco/_fusionar/emparejar_mencion`, `coincide`, el analizador de plantillas, `creditos_de`, `_elegir`, toda la política de cortesía de `Navegador`, `fuentes.yaml`.
+
+Orden en pasos pequeños, cada uno con su prueba y sin romper el anterior (los JSON se siguen escribiendo como **exportación** hasta M7):
+
+| Paso | Qué | Prueba que lo valida |
+|---|---|---|
+| M0 | Medir sin cambiar nada: `metricas_carga.json` real, `busqueda_inversa` rastreada, % de caché HTTP de MusicBrainz | La próxima carga deja `llamada` con reales/caché por servicio y la fase `busqueda_inversa` deja filas |
+| M1 | `scraper/almacen.py` (DuckDB, `abrir()`, esquema versionado, escritura por lotes) | Prueba: crear, insertar 10.000 filas, cortar a mitad y reabrir sin pérdida |
+| M2 | Caché HTTP en `pagina` (misma firma de `Navegador.get`) | `tests/test_http.py` pasa sin cambios; 1 fichero en vez de 127.357 |
+| M3 | `musicbrainz.py` sobre `mb_rg`/`mb_artista`/`consulta`; una sola caducidad | Misma salida que con JSON sobre 500 discos de muestra |
+| M4 | Volcado de release-group → `mb_universo` (workflow mensual, un único formato) y emparejado local primero; borrar `volcado_mb.py` | Medida: % de discos resueltos en local y mismo MBID (la prueba `medir` actual, ahora sobre datos reales) |
+| M5 | `criticas` y `busqueda_inversa` escriben en `resena`; `punto_control` se reduce | Dos fases en paralelo sobre la misma tabla sin pisarse |
+| M6 | `recoger` en `leer`/`unir`/`decidir` sobre tablas; lectores separados en descargar/interpretar | Cambiar un regex relee 0 páginas (se reinterpreta desde `pagina`) |
+| M7 | Sale `candidatos_io`, `cache/*` de git; git de `datos` solo exporta lo de la web | `tests/test_separacion_codigo_datos.py` actualizado; `datos` no crece |
+
+### 6. Correcciones a lo escrito antes (para no repetir errores)
+
+- «Sin peticiones condicionales (ETag/If-Modified-Since)» (hallazgo 1 de «Procesos de datos») **ya no es cierto**: `Navegador.get` las envía y acepta 304 (E1).
+- «Sin reintento con retroceso exponencial» **ya no es cierto**: `_retroceso` con aleatoriedad, tope y cortacircuitos están hechos.
+- «21.839 consultas» vs llamadas reales: la última medida disponible en `datos` (2.904 / 2.903 reales / 19.063 peticiones) es de una ejecución parcial y **no es comparable** con las de #96.
+- «Las fases no se solapan»: dentro de `recoger` sí hay solape (Bandcamp ∥ MusicBrainz, 8 hilos, fuentes con `hilos_fuentes`); entre fases no.
+- `data/metricas_carga.json` figura como hecho (N9.81-A7 en código) pero **no existe en `datos`**: falta una carga que la escriba y se publique.
