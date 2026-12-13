@@ -331,7 +331,18 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch -q origin "$RAMA"
-          python -m scraper.ramas sincronizar --base=FETCH_HEAD
+          SHA=$(git rev-parse FETCH_HEAD)
+          # 13-dic-2026: `scraper.ramas` de la rama `datos` es una copia vieja que NO conoce `--base` y traía el código de main (sin humo).
+          # Primero se pone en el árbol el código de la rama que se prueba (incluido su ramas.py) y solo entonces se sincroniza con él.
+          git checkout "$SHA" -- scraper data/config.yaml data/fuentes.yaml
+          python -m scraper.ramas sincronizar --base="$SHA"
+          # guarda: sin el código de la rama (y su sección `humo`) no se sigue; falla en segundos y no a los 32 min
+          if [ ! -f scraper/humo.py ] || ! grep -q '^humo:' data/config.yaml || ! git diff --quiet "$SHA" -- scraper data/config.yaml data/fuentes.yaml; then
+            echo "::error title=Código equivocado::El árbol no tiene el código de $RAMA ($SHA): la prueba de humo no puede valer."
+            exit 1
+          fi
+          echo "Código de $RAMA en el árbol: $SHA"
+          echo "HUMO_CODIGO_SHA=$SHA" >> "$GITHUB_ENV"
       - name: Recuperar páginas y lecturas guardadas (solo lectura; el humo no guarda caché)
         id: cache_restaurar
         uses: actions/cache/restore@v4
