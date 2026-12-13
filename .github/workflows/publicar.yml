@@ -51,7 +51,7 @@ jobs:
           python -m scraper.web
           # N9.103-6.6: la web nunca pide data/discos.json (5 MB; es el índice completo del que salen inicio.json, base.json y anio/): se usa al generar y no se publica
           rm -f site/data/discos.json
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
