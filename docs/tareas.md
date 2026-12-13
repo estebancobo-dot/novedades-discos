@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**581 tareas** · pendientes 325 · en curso 117 · hechas 139
+**594 tareas** · pendientes 338 · en curso 117 · hechas 139
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -451,6 +451,19 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 440 | N9.103-3.12 | Anular N9.102-2.10 (los 918 agregadores no existen: son 15). | pendiente | — | **sí** |  | después |
 | 441 | N9.103-3.13 | Ponderación por medio y nota agregada solo con ≥ 3 notas de medios distintos. | pendiente | N9.103-3.2 | no |  | después |
 | 442 | N9.103-3.14 | Recomprobar enlaces y refrescar Wikipedia más allá de 240 días. | pendiente | — | **sí** |  | después |
+| 443 | N9.103-7.1 | Vigilante diario independiente: datos de más de 8 días, ejecución a medias, caché sin guardar, volcado sin construir o rojo nuevo. | pendiente | — | **sí** |  | después |
+| 444 | N9.103-7.2 | Primera ejecución real de volcados.yml y medida del índice de MusicBrainz. | pendiente | — | **sí** |  | después |
+| 445 | N9.103-7.3 | Quitar o sustituir las ~20 falsas seguridades de validar y dar requisito a las 6 comprobaciones sueltas. | pendiente | — | **sí** |  | después |
+| 446 | N9.103-7.4 | Regla ejecutable única con id, severidad (bloquea/vigila/info) y fase dueña; W13+ entran como vigila. | pendiente | — | **sí** |  | después |
+| 447 | N9.103-7.5 | Un solo ejecutar_fase para carga, humo y pruebas; NOVEDADES_CONFIG_EXTRA en vez de reescribir config.yaml. | pendiente | — | **sí** |  | después |
+| 448 | N9.103-7.6 | Huella de entradas por fase, contrato de salida que para la carga, intentos con espera y tope. | pendiente | — | **sí** |  | después |
+| 449 | N9.103-7.7 | Solapar criticas y busqueda_inversa tras P4. | pendiente | N9.102-P4 | no |  | después |
+| 450 | N9.103-7.8 | CI sin repeticiones: publicar-rama reutiliza Pruebas si el SHA coincide; aviso.yml integrado. | pendiente | — | **sí** |  | después |
+| 451 | N9.103-7.9 | Cola y rama coherentes: relanzada usa la rama de origen; universo.yml usa la cola datos. | pendiente | — | **sí** |  | después |
+| 452 | N9.103-7.10 | Borrar mejoras.py y mejoras.yaml, meter verificacion en la puerta de hecha y unir auditoria con estado_peticiones. | pendiente | — | **sí** |  | después |
+| 453 | N9.103-7.11 | Escribir las 82 pruebas web: que faltan o retirar el requisito con motivo. | pendiente | — | **sí** |  | después |
+| 454 | N9.103-7.12 | Prueba de recorrido de la orquestación (reanudar, parcial, no crítica, --desde, fase repetida, SIGTERM/SIGKILL). | pendiente | — | **sí** |  | después |
+| 455 | N9.103-7.13 | Dividir semanal.yml en carga.yml y humo.yml y dar margen a la completa. | pendiente | — | **sí** |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -2257,3 +2270,16 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.103-3.12 | Anular N9.102-2.10 (los 918 agregadores no existen: son 15). | data/tareas.yaml | Tarea anulada con motivo. | pendiente |
 | N9.103-3.13 | Ponderación por medio y nota agregada solo con ≥ 3 notas de medios distintos. | scraper/criticas.py, site/app.js | Prueba de umbral. | pendiente |
 | N9.103-3.14 | Recomprobar enlaces y refrescar Wikipedia más allá de 240 días. | scraper/criticas.py | Segunda pasada sin llamadas inútiles. | pendiente |
+| N9.103-7.1 | Vigilante diario independiente: datos de más de 8 días, ejecución a medias, caché sin guardar, volcado sin construir o rojo nuevo. | .github/workflows/vigilante.yml, scraper/vigilante.py, tests/test_vigilante.py | Prueba con 3 estados simulados y aviso en #30 con datos forzado a 9 días. | pendiente |
+| N9.103-7.2 | Primera ejecución real de volcados.yml y medida del índice de MusicBrainz. | .github/workflows/volcados.yml | gh run list con ≥1 ejecución ok y desde_volcado > 0. | pendiente |
+| N9.103-7.3 | Quitar o sustituir las ~20 falsas seguridades de validar y dar requisito a las 6 comprobaciones sueltas. | scraper/validar.py, data/requisitos.yaml, tests/test_validar.py | Ninguna comprobación devuelve ok constante. | pendiente |
+| N9.103-7.4 | Regla ejecutable única con id, severidad (bloquea/vigila/info) y fase dueña; W13+ entran como vigila. | scraper/validar.py, data/requisitos.yaml, data/config.yaml | Id sin regla o regla sin id falla en pytest; la puerta cierra solo con bloquea. | pendiente |
+| N9.103-7.5 | Un solo ejecutar_fase para carga, humo y pruebas; NOVEDADES_CONFIG_EXTRA en vez de reescribir config.yaml. | scraper/pipeline.py, scraper/humo.py, scraper/config.py | Con y sin humo recorre las mismas fases; no quedan .humo_original_*. | pendiente |
+| N9.103-7.6 | Huella de entradas por fase, contrato de salida que para la carga, intentos con espera y tope. | scraper/pipeline.py, data/contratos.yaml | Cambiar clasificar y reanudar repite solo esa fase y las siguientes. | pendiente |
+| N9.103-7.7 | Solapar criticas y busqueda_inversa tras P4. | scraper/pipeline.py | Baja el tiempo en metricas_carga.json y el hash del almacén es igual. | pendiente |
+| N9.103-7.8 | CI sin repeticiones: publicar-rama reutiliza Pruebas si el SHA coincide; aviso.yml integrado. | .github/workflows/publicar-rama.yml, .github/workflows/aviso.yml | 0 ejecuciones omitidas de aviso y fusión ≥5 min más rápida. | pendiente |
+| N9.103-7.9 | Cola y rama coherentes: relanzada usa la rama de origen; universo.yml usa la cola datos. | .github/workflows/semanal.yml, .github/workflows/universo.yml | Prueba en test_workflow.py y ejecución real por rama. | pendiente |
+| N9.103-7.10 | Borrar mejoras.py y mejoras.yaml, meter verificacion en la puerta de hecha y unir auditoria con estado_peticiones. | scraper/mejoras.py, scraper/verificacion.py, scraper/auditoria.py | Pytest verde y una sola cifra de peticiones cumplidas. | pendiente |
+| N9.103-7.11 | Escribir las 82 pruebas web: que faltan o retirar el requisito con motivo. | tests/e2e/web.mjs, data/requisitos.yaml | Sin comprobación baja de 89 a 7. | pendiente |
+| N9.103-7.12 | Prueba de recorrido de la orquestación (reanudar, parcial, no crítica, --desde, fase repetida, SIGTERM/SIGKILL). | tests/test_pipeline_recorrido.py | Las 5 rutas pasan con 3 fases falsas. | pendiente |
+| N9.103-7.13 | Dividir semanal.yml en carga.yml y humo.yml y dar margen a la completa. | .github/workflows/semanal.yml | La completa acaba con ≥30 min de margen o se parte en dos encadenadas. | pendiente |

@@ -4853,3 +4853,193 @@ Reglas del contrato (en `data/contratos.yaml` y `validar`): toda reseña tiene `
 | N9.103-3.14 | Comprobación de frescura: recomprobar enlaces (HEAD, cortés) y refrescar Wikipedia a los discos de hasta 18 meses | `criticas_wikipedia.py`, `resenas.py` | `enlaces_rotos` publicado; las reseñas de Wikipedia de discos entre 240 y 540 días se refrescan una vez |
 
 Límites honestos de esta auditoría: no se pudo abrir ninguna ficha de Metacritic ni de Pitchfork (solo `robots.txt`), así que 3.9 y 3.10 son propuestas, no resultados; el rendimiento por medio (3.8) no está medido; la cifra de falsos positivos de la búsqueda inversa es desconocida porque nunca ha producido nada.
+
+
+## N9.103-4 Auditoría y rediseño: clasificación, mapeo y géneros (13-dic-2026)
+
+Alcance: `clasificar.py` (485 líneas), `mapear.py` (360), `etiquetas_llm.py` (101), `simular_taxonomia.py` (184), `migrar_taxonomia.py` (289), `data/taxonomia.yaml` (523), `data/clasificacion.yaml` (59), `data/mapeo_etiquetas.csv` (12.978 filas, 2,1 MB) y `data/revision_clasificacion.csv` (162 filas). Leídos línea a línea. Todo se midió el 13-dic-2026 en local, sin red, con los datos de la rama `datos` (`71dde2f6f`: 13.013 discos publicados) y el código de la rama de trabajo. Los guiones de medida (recalcular `clasificar_disco` sobre los 13.013 discos y sobre la muestra) están hechos con el propio código; no se cambió nada del código. **Esta sección corrige y sustituye lo que decía N9.102-2 sobre este bloque** (ver 1).
+
+### 1. Correcciones a N9.102-2 (lo que estaba flojo o mal)
+
+| N9.102-2 decía | Lo medido hoy | Consecuencia |
+|---|---|---|
+| «El 78,2 % se debe a 3 tipos de fallo: falta, sobra, familia» | De los 31 fallos que da el código actual sobre los discos publicados: **sobra un subgénero 19** (en 11 es lo único que falla), **sobra una familia 12**, **debía quedar fuera 7** (pop de listas generalistas), **desaparecidos 3**, falta un subgénero 2, falta una familia 1. Es un problema de **precisión** (se asigna de más), no de recuerdo (solo 3 de 147 fallan por faltar algo). | Añadir más etiquetas o más reglas de «falta» no ayuda. |
+| «La etiqueta de la web de la fuente tiene un 10 % de útiles; su peso 3 es una opinión sin evidencia; bajarla a ~0,25» | El 10 % mide **cobertura** (cuántas etiquetas reconoce el diccionario), no acierto. Cuando se reconoce, coincide con otra fuente el **73,6 %** de las veces (MusicBrainz 47,8 %, Discogs 39 %, Deezer 40 %, TheAudioDB 51 %). No hay base para bajarla en bloque; lo que sí falla son **fuentes concretas** (ver 4.3). | La calibración será **por fuente concreta**, no por origen. |
+| «El modelo de fuentes distintas llega al 85 %» (paso 6/7) | Prototipo (ruido-O de fuentes distintas, mismos 147): **118 de 147 = 80,3 %** en el mejor ajuste y **108 de 147 = 73 %** con validación cruzada de 2 mitades; el modelo de puntos actual da 116 (78,9 %). | El 85 % **no sale solo** del cambio de modelo (ver 5). |
+| «Borrar `llm.py` es borrar un fichero muerto» | `mapear.py` lo importa (línea 24, `MapeadorLLM`) y tiene un paso entero (paso 1, LLM con clave) que depende de él; `tests/test_llm.py` y `config.yaml → enriquecimiento.llm` también. Y `validar.taxonomia_util` importa `_subgeneros_actuales` y `metricas` de `simular_taxonomia.py`. | Borrar exige antes mover esas dos funciones y quitar el paso 1 de `mapear` (tarea 4.12). |
+| «Los 1.391 sin subgénero se reparten en motivos medibles» | El código actual da 1.565 sin subgénero (los 174 de más son los «ajenos» que la regla del 11-dic dejaría sin subgéneros y que la carga publicada todavía conserva): solo_genericas 903 · sin_reconocer 373 · ajenos 175 · sin_etiquetas 114. **Las genéricas no se arreglan con mapeo**: un disco que solo dice «country» no sabe de qué subgénero es. | «Sin subgénero» es una medida de **falta de información**, no de error. Ver 6. |
+| Cifras de tamaño (`clasificar.py` 406 líneas, taxonomía 539 líneas, 329 alias) | Hoy 485 líneas, 523 líneas, 383 pares alias/subgénero (382 alias distintos; **1 solo ambiguo**: «southern or blues rock»). | Solo orden de magnitud. |
+
+### 2. Qué hace cada pieza, quién la llama y si corre en producción
+
+Flujo en producción (`pipeline.FASES`): `clasificar` → `mapear` → `clasificar_2` (el mismo módulo otra vez). `etiquetas_llm` solo lo llama el workflow `semanal.yml` (líneas 159 y 187: exportar → Claude con el plan Pro → aplicar).
+
+| Función | Qué hace | Quién la llama | ¿Corre en producción? | Lee / escribe | Veredicto |
+|---|---|---|---|---|---|
+| `clasificar.cargar_politica` | lee `clasificacion.yaml` | `Taxonomia`, `version_reglas` | Sí | lee yaml | Mantener |
+| `Taxonomia.__init__` | construye índices: alias → subgéneros, genéricas, ignorar, ajenos, regex de texto | **14 módulos** (`artistas`, `radar`, `enriquecer`, `recoger`, `informe`, `web`, `validar`…) | Sí | lee yaml | **Reescribir**: separar «vocabulario» (qué significa una etiqueta) de «política» (pesos); hoy cada módulo reconstruye todo |
+| `Taxonomia.regla` | falla en voz alta si falta una clave | interno | Sí | — | Mantener |
+| `_trocear` | parte «A, B / C» en trozos | `clasificar_disco` | Sí | — | Mantener |
+| `cargar_mapeo` / `guardar_mapeo` / `es_generica_mapeada` | lee/escribe el CSV (atómico) | clasificar, mapear, etiquetas_llm, validar | Sí | `mapeo_etiquetas.csv` | Mantener; el formato cambia (4.7) |
+| `etiquetas_de` | lista (etiqueta, origen) de un disco: fuente, MusicBrainz/Bandcamp (3 primeras = «top»), extras | `clasificar_disco`, `validar` | Sí | lee el disco | Mantener; devolver también el **id de la fuente web** (hoy se pierde: todas valen 3) |
+| `_conocida_entera` | decide si una etiqueta se trocea | `clasificar_disco` | Sí | — | Mantener |
+| `_sin_genero_ajeno` | «¿solo hay etiquetas de la fuente o genéricas nuestras?» (para dar la familia por defecto de la fuente) | `main` | Sí | — | Mantener, pero va en la capa «aplicar» |
+| `clasificar_disco` | suma puntos por subgénero, regla de ajenos, tope, secundarios ≥ 50 %, frontera, motivo, evidencia | `main`, 4 sitios de `enriquecer`, 5 pruebas | Sí | lee disco, mapeo; escribe contadores | **Reescribir en dos** (reunir evidencias / decidir), función pura sobre una lista de evidencias |
+| `_evidencia_final` | recorta a 12 evidencias (`max_por_disco`) | `clasificar_disco` | Sí | — | Mantener; **no recortar** si se va a calibrar (la calibración necesita todas) |
+| `familias_de` | familia por subgéneros claros; si no, por la fuente | `main`, `validar` | Sí | — | Mantener (regla decidida por el usuario el 29-nov) |
+| `descarta_tipo_deezer` | descarta EP/single de Deezer | `main` | Sí | — | **Mover**: no es clasificación (es tipo de disco), va en `consolidar` |
+| `version_reglas` | huella de taxonomía + mapeo + política | `main`, `validar` | Sí | — | Mantener; guardar **qué discos cambian** al cambiar la huella (4.9) |
+| `_huella_entradas`, `_sha`, `_bytes`, `_leer_json_o` | si nada cambió, no se repite la pasada | `main` | Sí | lee varios ficheros | Mantener |
+| `clasificar.main` + `procesar` (≈ 200 líneas) | une duplicados, aparta no-discos, clasifica, decide familia, descarta con motivo, escribe `discos.json`, `descartados.json`, mapeo y estado | pipeline | Sí | lee candidatos, fuentes, descartados, revisiones; escribe discos, descartados, mapeo, estado | **Reescribir en 3 capas** (consolidar / decidir / aplicar). Hoy mezcla seis responsabilidades en una función con 14 estados |
+| `mapear.Wikidata`, `resolver`, `es_genero`, `subgeneros_de`, `_ids`, `_nombres` | pregunta a Wikidata si la etiqueta es un género y sube 3 niveles hasta un alias de la taxonomía | `main` | Sí (1.267 respuestas guardadas) | red (Wikidata) | Mantener |
+| `tiene_palabra_de_genero` | regla «sin palabra de género → ninguno» | `main`, `auditar_regla_ninguno` | Sí (8.527 etiquetas = **65,7 % del CSV**) | — | Mantener la regla, **dejar de guardar su resultado** (4.7) |
+| `auditar_regla_ninguno` | devuelve a pendiente los «ninguno» de la regla que hoy llevan palabra de género | `main --auditar` (a mano) | **No** (opción manual) | — | Hoy detecta **16 falsos «ninguno»** («cybergrind», «kosmische», «blackened», «new orleans r and b»…). Desaparece si la regla se calcula en caliente |
+| `por_palabras` | alias de la taxonomía como palabras dentro de la etiqueta | `main`, `artistas` | Sí (151) | — | Mantener |
+| `generica_de`, `tipo_de`, `completar_mapeo` | marcan tipo/familia/confianza (N9.102-2.1/2.2) | clasificar, mapear, etiquetas_llm | Sí desde la próxima carga: **en la rama `datos` el CSV aún no tiene las tres columnas** (12.978 filas con `tipo` vacío); al aplicarlas dan ruido 8.527 · ninguno 3.253 · subgénero 820 · entidad 206 · ajeno 145 · genérica 27 | — | Mantener |
+| `reabrir_baja_confianza`, `reabrir_ninguno_wikidata` | rehacen lo dudoso | `main` | Sí | — | Mantener |
+| `mapear.main` (paso 1 LLM con clave, paso 2 Wikidata) | orden: regla → palabras → LLM con API de pago → Wikidata | pipeline | Pasos regla/palabras/Wikidata sí; **el paso LLM con clave: nunca** (no hay clave, el usuario lo prohibió) | — | Quitar el paso LLM (4.12) |
+| `etiquetas_llm.exportar/aplicar/main` | el flujo de Claude (plan Pro) sobre las pendientes | `semanal.yml` | Sí (3.021 respuestas) | `data/etiquetas_pendientes.json`, `respuestas_llm.json` | Mantener |
+| `simular_taxonomia._subgeneros_actuales`, `metricas` | contar subgéneros por familia | `validar.taxonomia_util` | Sí | — | **Mover a `validar`** |
+| `simular_taxonomia` (resto: `genericas`, `indice_propuesta`, `asignar`, `informe`, `main`) | simular una taxonomía propuesta | solo pruebas | **No** | lee `taxonomia_propuesta.yaml`; escribe `docs/taxonomia-propuesta.md` (que no existe en `main`) | Dejar como herramienta bajo demanda, fuera de la ruta de producción |
+| `migrar_taxonomia.py` (289 líneas) | aplicó la taxonomía de 9 familias | solo `tests/test_taxonomia_propuesta.py` | **No** | — | **Borrar** con su prueba |
+
+### 3. Cómo se decide un disco, con datos reales
+
+**3.1 De dónde vienen las etiquetas.** 101.423 usos de etiqueta en los 13.013 discos; por qué camino se resuelven hoy:
+
+| Camino | Usos | % | Qué significa |
+|---|---|---|---|
+| Alias de la taxonomía | 29.626 | 29,2 % | Reconocida: da subgénero |
+| Genérica de familia («rock», «country»…) | 10.165 | 10,0 % | Da familia, no subgénero |
+| Mapeo → subgénero | 4.916 | 4,8 % | Resuelta por Wikidata/LLM/palabras |
+| Mapeo → genérica | 611 | 0,6 % | Genérica «escondida» (N9.102-2.1) |
+| Mapeo → «ruido» | 11.295 | 11,1 % | Nombres, meses, secciones |
+| Mapeo → «ninguno» sin tipo | 19.714 | 19,4 % | Género de fuera (hip hop, jazz…), sin decidir si es ajeno |
+| Mapeo → entidad / ajeno | 1.801 / 214 | 1,8 % / 0,2 % | Sellos, lugares, géneros claramente ajenos |
+| No está en el mapeo (se trocea o se ignora) | 23.081 | 22,8 % | «Reviews», «News», `ignorar_regex`, artistas y sellos del propio disco |
+
+Solo **un 45 %** de las etiquetas dice algo útil para decidir; el resto es ruido que se aparta bien. El mapeo en sí: 12.978 etiquetas; **12.158 «ninguno» (93,7 %)** y 820 con subgénero; por origen: regla 8.527, LLM 3.021 (494 con subgénero), Wikidata 1.267 (163), palabras 151, taxonomía 12.
+
+**3.2 Cuántas fuentes sostienen cada disco** (fuentes distintas de las que sale algún subgénero que se queda): 0 → 1.565 discos · 1 → 6.299 · 2 → 3.846 · 3 → 1.294 · 4 → 9. **El 48 % de los discos con subgénero depende de una sola fuente**, y 6.992 discos (54 %) tienen etiquetas de un solo origen. Por eso «acuerdo entre fuentes» no se puede exigir a todos: se usaría como **confianza**, no como filtro.
+
+**3.3 Acuerdo entre fuentes (proxy de calidad sin revisión humana).** Entre discos con al menos dos orígenes, fracción de subgéneros que otro origen también apoya: web de la fuente 73,6 % (3.930 casos) · MusicBrainz 47,8 % (6.193) · TheAudioDB 51 % · Wikidata 48 % · Deezer 40 % · Discogs 39 % (164) · descripciones 80 %. Por web concreta: louderthanwar 86 %, sideline 81 %, angrymetalguy 75 %, loudwire 75 %, radar_deezer/musicbrainz 73-74 %, **bluesrockreview 46 %, twangville 53 %, americanahighways 55 %, getreadytorock 58 %, klof 59 %, scm_radar 60 %**. Es la primera medida disponible de qué web de reseñas ensucia (las que sirven la etiqueta de la **página** y no la del disco: Royale Lynn queda «alternative-metal|metalcore» porque Loudwire pone las etiquetas del artículo).
+
+**3.4 Subgéneros que dependen de un alias dudoso** (alias que sostiene la mayoría de los discos del subgénero y que, mirado fila a fila, no significa lo mismo):
+
+| Subgénero | Discos | Alias que lo sostiene | Problema |
+|---|---|---|---|
+| soul-blues | 519 | «R&B» en **478 discos (92 %)** y solo ese; además «R&B» está en `generos_ajenos` | En 2026 «R&B» es R&B contemporáneo (Ariana Grande, Tori Kelly, Maroon 5). Hay **~41 soul-blues reales**. Es el error de datos más grande del bloque |
+| ebm | 411 | «industrial» en 303 (74 %) | «industrial» también es industrial metal y noise rock (Gilla Band) |
+| synthwave | 627 | «vaporwave» en 365 (58 %) | vaporwave y synthwave son escenas distintas |
+| experimental-rock | 1.211 | «experimental» en 777 (64 %) | «experimental» sirve a la electrónica y al jazz |
+| pop-rock | 866 | «rock pop» en 502 (58 %) | arrastra pop de listas (Miley Cyrus) |
+| aor | 180 | «soft rock» | Wikipedia lo pone a Wolf Alice, HAIM, Bon Iver |
+| glam-sleaze | 71 | «glam rock» | Suede, Sleigh Bells |
+| country-pop | 146 | «nashville» | es un lugar (Minute After Midnight, un grupo de hard rock) |
+| symphonic-metal | 153 | «gothic metal» | Katatonia es doom |
+
+Quitar solo el alias «R&B»: 87 discos pierden soul-blues y **284 discos más quedarían sin familia y fuera de la web** (R&B de listas generalistas que hoy entran como «blues»); 66 pierden la familia blues. Quitar también «industrial», «glam rock», «soft rock» y «nashville» sube la muestra de 116 a 122 de 147 (83 %); esas cuatro las elegí mirando los fallos, así que **ese 83 % está sobreajustado** y solo vale como cota; la decisión de quitar «R&B» sí se sostiene sola (92 %).
+
+**3.5 Cómo se decide y qué falla en el algoritmo.** `puntos[sub] += peso(origen)` por **cada** etiqueta; entran los que tengan ≥ 50 % del principal (máx. 4). Defectos medidos:
+1. Dos etiquetas del mismo origen suman como dos («classic rock» + «rock» de Discogs, 3 + 3). No se pide acuerdo entre orígenes distintos.
+2. Una etiqueta de peso 3 de la web de la fuente basta para meter un subgénero (HAIM: «Soft rock» → aor).
+3. La regla de ajenos **compara con los puntos que ella misma da**: «R&B» da 3 puntos a soul-blues y 3 a «ajeno»; no llega a 1,5 veces, así que no actúa. Por eso Ariana Grande entra como blues.
+4. Una etiqueta que es a la vez alias y ajeno (`r and b`; hay 1) no está prevista.
+5. El peso es el mismo (3) para Discogs, que es la fuente con mejor vocabulario, y para cualquier web de reseñas; el desempate (alfabético) puede decidir quién es «principal».
+6. La **familia** sale de la fuente si no hay subgéneros claros; eso es lo que mete en «country» discos de jazz de KLOF o en «synthdark» el pop de Madonna.
+
+### 4. Análisis de errores de la muestra, fila a fila
+
+La muestra tiene 162 filas; **147 «medibles»** (las que tienen alguna columna esperada). Estado hoy: la validación publicada dice **115 de 147 = 78,2 %**; sobre los discos de la rama `datos` da 112 (76,2 %); con el código actual (que ya aplica la regla de ajenos del 11-dic) **116 (78,9 %)**. Los 31 fallos del código actual, agrupados por causa (cada uno con su porqué):
+
+| Causa | Casos | Discos | Porqué |
+|---|---|---|---|
+| **R&B = soul-blues + familia blues** | 6 | Ariana Grande «Petal», Tori Kelly, Maroon 5, Renee Rapp, Justin Bieber, Bon Iver (R&B + soft rock) | Alias «R&B» (3.4). |
+| **Alias demasiado amplio de una sola etiqueta de peso 3** | 9 | HAIM y Wolf Alice (soft rock → aor), Suede y Sleigh Bells (glam), Gilla Band (industrial → ebm), Katatonia (gothic metal), Minute After Midnight (nashville → country-pop), Linda Perry (Discogs «Classic Rock»), My Pet Rocket («punk» de la web) | 3.4 y defecto 2 de 3.5 |
+| **Etiquetas de página, no de disco** | 3 | Royale Lynn (Loudwire), U.S. Girls («Country» de la web), Season of Melancholy (nombres de grupos como etiquetas) | 3.3 |
+| **Pop de listas generalistas que debía quedar fuera** | 7 (+ los 6 de R&B) | Madonna, Miley Cyrus, Alex Warren, Kahil El'Zabar (jazz), Hildur Guðnadóttir (clásica), Stray Kids y Ninajirachi (dejan de fallar con la regla del 11-dic) | Falta una señal de **alcance**; la regla de ajenos solo conoce una lista de etiquetas. Solo 12 de 147 filas de la muestra son «fuera»: **no mide esto**. |
+| **Subgénero de más por una segunda fuente débil** | 4 | The Notwist (post-rock, post-hardcore), Van Morrison (indie-folk), Blood Orange, Kiss | MusicBrainz peso 1 pasa el filtro del 50 % con 2 puntos |
+| **Desaparecidos** | 3 | Ethan Setiawan, Aether Realm, … | Cambio de título/artista; no son fallo de clasificación (la comprobación debería marcarlos aparte) |
+| Falta un subgénero | 2 | Onasander («Experimental» solo; «dark ambient» no está en la taxonomía) y Art d'Ecco (glam vs garage) | Información insuficiente / taxonomía cerrada |
+
+**Lo que dice la muestra de sí misma.** 17 de 54 subgéneros tienen ≥ 5 filas esperadas; **4 no tienen ninguna** (traditional-country 39 discos, outlaw-country 73, post-metal 90, new-wave 136) y otros 33 tienen entre 1 y 4. Los fallos se eligieron mirando casos dudosos, así que la muestra sobrerrepresenta los errores (no es aleatoria) y mezcla «para calibrar» y «para comprobar». Con 147 filas el intervalo del 78 % es de ±7 puntos: no distingue entre 78 % y 85 %.
+
+### 5. Brechas y comparación con un sistema profesional
+
+| Requisito / práctica | Estado | Brecha |
+|---|---|---|
+| Taxonomía cerrada, nunca crear subgéneros (regla del usuario) | Cumple: 54 subgéneros, 0 sin asignar, 0 con < 10 discos | Faltan **propuestas con recuento**: 24 notas del LLM («neofolk / dark folk» 6, «jam band» 3, «folk punk» 2…), «dark ambient» (20 descartados) y «drone» (26) no tienen sitio y no se cuentan en ningún informe |
+| Modelo de evidencias (quién, qué, cuánto se fía) | Guardado desde 2.3 (`evidencia`, `motivo_sin_subgenero`) | Se guarda pero **no se usa**: no hay calibración ni fiabilidad por fuente concreta |
+| Calibración | Pesos 3/2/1 a mano | Sin conjunto de calibración separado del de comprobación |
+| Evaluación por subgénero | Solo «exactamente bien» global | Sin precisión/recuerdo por subgénero ni por familia; sin intervalo |
+| Aprendizaje con revisión humana guardada como dato | `revision_clasificacion.csv` | Solo 147 filas medibles, sesgadas; **no hay revisión de alias** (los 9 de 3.4) ni de las 3.021 respuestas del LLM (el «71,7 %» es acuerdo con otra regla, no con un humano) |
+| Versionado de reglas | `version_reglas` por disco | No se guarda cuántos discos cambian al cambiar la huella ni el acierto de cada versión; `estado_fuentes.json` de `datos` no trae el bloque `clasificacion` (no se puede medir si `clasificar_2` sirve) |
+| Alcance (qué entra en la web) | Lista de ajenos + «fuente mixta sin subgénero» | 3.532 descartados por «fuente mixta y ningún subgénero»; **2.790 (79 %) no tenían ninguna etiqueta**: se descartan por falta de información y no por no ser nuestros, y nunca se reintentan |
+| Separar datos de política | `clasificacion.yaml` (hecho en 2.5) | `taxonomia.yaml` aún lleva `generos_ajenos` y `palabras_de_genero` (contenido musical, está bien); **el CSV guarda 8.527 decisiones que son una regla** y `veces` cambia cada carga (ruido en git) |
+
+Lo que haría un sistema profesional y aquí falta: (1) **tratar la etiqueta como evidencia con fiabilidad medida por fuente concreta**, no por origen; (2) **conjunto de prueba ciego** aleatorio y estratificado; (3) **métricas por clase** y umbral por clase; (4) **cola de revisión humana** de los casos de baja confianza, cuyo resultado queda guardado como dato y se vuelve a medir cada semana; (5) **regresión** al cambiar reglas (lista de discos que cambian, con su efecto en la muestra).
+
+### 6. Los discos sin subgénero (1.391 publicados; 1.565 con el código actual)
+
+| Motivo (código actual) | Discos | Qué hacer |
+|---|---|---|
+| solo_genericas | 903 | Sin información: solo dicen «country», «blues», «metal»… No es un error. Se resuelve con **más fuentes de etiquetas**, no con mapeo (Discogs 17 % de cobertura; Last.fm/iTunes producen 0) |
+| sin_reconocer | 373 | Hay etiquetas que no son nuestras: candidatos a propuesta de subgénero o a «ajeno» |
+| ajenos | 175 | La regla del 11-dic los deja sin subgéneros; **la carga publicada aún los tiene con subgénero** (Sugababes, Slayyyter, Ariana Grande): se corrige al volver a clasificar, y 284 más saldrían al quitar «R&B» |
+| sin_etiquetas | 114 | Sin dato |
+
+Por familia: country 953, blues 276, metal 127, hardrock 96, synthdark 2 (un disco puede contar en dos). Con reseña: 815 de los 1.391. La definición para `validar` será **una**: «con familia y sin subgénero, por motivo»; el 8 % de umbral deja de tener sentido para `solo_genericas` (es falta de dato). Se propone medir **«sin subgénero evitable» = sin_reconocer + ajenos mal asignados** (hoy ~550, 4,2 %).
+
+### 7. Rediseño (cuatro capas, la taxonomía no se toca)
+
+```
+etiquetas (fuente_id, texto) ──► interpretar ──► evidencias ──► decidir ──► aplicar
+        data/mapeo (decidido)       alias/mapeo/regla     lista por disco   función pura    familias, descartes
+        reglas en caliente          + tipo y confianza    (guardada)        + política yaml  motivo, versión
+```
+
+1. **Interpretar** (`scraper/etiquetas.py`, nuevo, pequeño): `etiqueta → {tipo, subgenero, familia, confianza}`. Orden: manual → alias **no ambiguo** → mapeo guardado (solo lo decidido por Wikidata/LLM/manual) → reglas en caliente («sin palabra de género», palabras). El CSV deja de guardar el «ruido de regla» (8.527 filas, 66 %): queda ≈ 4.450 filas, y `veces`/`ejemplo` pasan a `data/etiquetas_vistas.json` (generado). Así desaparece `auditar_regla_ninguno` y los 16 falsos «ninguno».
+2. **Alias con calificador.** En `taxonomia.yaml` un alias puede llevar condición (`{alias: "r&b", solo_con: [soul, blues]}`) o marcarse `amplio: true` (cuenta 0,5). Primer caso: «R&B». No se crean subgéneros.
+3. **Decidir** (`scraper/decidir.py`): función pura `decidir(evidencias, politica) → {subgeneros, confianza, motivo}`. Primero se conserva el modelo de puntos (producción); el modelo «evidencias» se prueba **con validación cruzada** y solo sustituye si gana **3 puntos** en la prueba ciega (el prototipo de hoy pierde: 73 % frente a 78,9 %).
+4. **Fiabilidad por fuente concreta** en `fuentes.yaml` (`etiquetas: {fiabilidad: 0.46}`) calculada con el acuerdo entre fuentes (3.3) y la muestra ciega; aviso si se aleja de la medida más de 0,15. Sustituye al peso 3 global para la web.
+5. **Alcance**: señal propia (¿el disco entra en nuestra escena?) con peso de géneros generalistas («pop», «dance-pop», «teen pop», «contemporary r&b»), independiente de los subgéneros; medida con ≥ 40 filas «fuera» en la muestra ciega.
+6. **Aplicar** (lo que hoy es `procesar`): familias, descartes con motivo, y una nueva categoría de descarte **`sin_datos`** (reintentable cuando llegan etiquetas) distinta de «no es nuestro».
+7. **Versionado**: cada pasada guarda `{version_reglas, acierto en muestra, discos que cambian, familias que cambian}` en `data/historial_clasificacion.json`.
+
+**Orden de migración (cada paso se sube solo y no cambia la web salvo el 1 y el 5):**
+
+| Paso | Qué | Prueba | Efecto esperado |
+|---|---|---|---|
+| 1 | Quitar el alias «R&B» de soul-blues (3.4) y registrar la decisión | «R&B» sola no da soul-blues; muestra no baja de 116 | −87 soul-blues; −284 discos de la web (R&B de listas) |
+| 2 | Muestra ciega de 330 filas + «fuera» ≥ 40 + columna `conjunto` | `validar`: ≥ 6 filas por subgénero | La cifra deja de ser sesgada |
+| 3 | Métricas por subgénero y por familia, y los «desaparecidos» aparte | `validacion.json` trae la tabla | Se ve qué subgénero falla |
+| 4 | `etiquetas_de` con `fuente_id` y fiabilidad por web | misma salida con fiabilidad = 3 | Base de la calibración |
+| 5 | Fiabilidad calibrada de las 6 webs flojas | muestra y acuerdo no empeoran | −3 a −6 «sobra» |
+| 6 | Revisión de los 9 alias dudosos (3.4) con 10 discos cada uno → `data/revision_alias.csv` | cada alias con veredicto guardado | decide quitar/calificar |
+| 7 | Mapeo: dejar de guardar lo que es regla (−8.527 filas) | mismas decisiones en los 13.013 | CSV de 2,1 MB a ~0,7 MB |
+| 8 | Capas `interpretar` / `decidir` / `aplicar` sin cambiar la salida | hash idéntico de `subgeneros`/`familias` | refactor sin riesgo |
+| 9 | Señal de alcance y descarte `sin_datos` | muestra «fuera» ≥ 85 % | pop de listas fuera |
+| 10 | Modelo «evidencias» con validación cruzada | gana ≥ 3 puntos en la prueba ciega | solo entonces se activa |
+| 11 | Borrar `llm.py`, `migrar_taxonomia.py` y sus pruebas (antes: mover `metricas`) | pytest de GitHub | −430 líneas |
+
+### 8. Tareas nuevas propuestas (ids N9.103-4.x; no están en `data/tareas.yaml`)
+
+| Id | Qué | Cambios | Valida |
+|---|---|---|---|
+| N9.103-4.1 | Quitar el alias «R&B» de `soul-blues` y medir el efecto | `data/taxonomia.yaml`, `tests/test_clasificar.py` | prueba: «R&B» sola no da subgénero; muestra ≥ 116/147; informar discos que salen (~284) |
+| N9.103-4.2 | Muestra ciega: 330 filas aleatorias estratificadas (≥ 6 por subgénero, ≥ 40 «fuera»), columna `conjunto` (calibración/prueba) | `data/revision_clasificacion.csv`, `scraper/validar.py` | `validar` falla si un subgénero tiene < 6 filas; el acierto se calcula solo sobre `prueba` |
+| N9.103-4.3 | Métricas por subgénero y familia (precisión, recuerdo, intervalo) y «desaparecidos» como categoría aparte | `scraper/validar.py` | `validacion.json` incluye la tabla; los 3 desaparecidos dejan de contar como fallo de clasificación |
+| N9.103-4.4 | Informe de acuerdo entre fuentes por web (3.3) y fiabilidad por fuente concreta en `fuentes.yaml`; `etiquetas_de` devuelve `fuente_id` | `scraper/clasificar.py`, `data/fuentes.yaml`, `data/clasificacion.yaml` | misma salida con todo a 3; con la calibración la muestra no empeora; aviso si desvío > 0,15 |
+| N9.103-4.5 | Revisión de los 9 alias dudosos: 10 discos al azar por alias y veredicto guardado | `data/revision_alias.csv`, `scraper/validar.py` | comprobación semanal: alias con acierto < 70 % en la revisión → aviso |
+| N9.103-4.6 | Alias con calificador o `amplio` en la taxonomía | `scraper/clasificar.py`, `data/taxonomia.yaml` | prueba de caso; ningún subgénero nuevo (`test_taxonomia`) |
+| N9.103-4.7 | Mapeo: no guardar las decisiones de regla (8.527 filas) y mover `veces`/`ejemplo` a un fichero generado; calcular la regla en caliente | `scraper/mapear.py`, `scraper/clasificar.py`, `data/mapeo_etiquetas.csv` | mismas decisiones en los 13.013 discos; desaparece `auditar_regla_ninguno` (16 falsos) |
+| N9.103-4.8 | `data/propuestas_subgenero.yaml` generado: etiquetas fuera de la taxonomía con recuento (notas del LLM, cadenas de Wikidata, descartados) | `scraper/mapear.py`, `scraper/validar.py` | la lista existe, con recuentos; nunca crea subgéneros |
+| N9.103-4.9 | Historial por pasada (`version_reglas`, acierto, discos y familias que cambian); medir si `clasificar_2` cambia algo | `scraper/clasificar.py`, `data/historial_clasificacion.json` | el bloque `clasificacion` aparece en `estado_fuentes.json`; prueba de que se guarda |
+| N9.103-4.10 | Descarte `sin_datos` distinto de «no es nuestro» y reintento cuando llegan etiquetas (2.790 casos hoy) | `scraper/clasificar.py`, `scraper/validar.py` | recuento por motivo; reintento probado |
+| N9.103-4.11 | Señal de alcance para el pop de listas generalistas | `scraper/clasificar.py`, `data/clasificacion.yaml`, `data/taxonomia.yaml` | de 7 «debía fuera» a ≤ 2 en la muestra ciega sin perder aciertos |
+| N9.103-4.12 | Quitar el paso LLM de pago de `mapear.main`; mover `_subgeneros_actuales` y `metricas` a `validar`; borrar `llm.py`, `migrar_taxonomia.py` y sus pruebas (sustituye a N9.102-2.12) | `scraper/mapear.py`, `scraper/validar.py`, `scraper/simular_taxonomia.py`, `tests/` | pytest de GitHub verde |
+| N9.103-4.13 | Capas `interpretar` / `decidir` / `aplicar` (refactor, misma salida) | `scraper/etiquetas.py`, `scraper/decidir.py`, `scraper/clasificar.py` | hash idéntico de `subgeneros` y `familias` en los 13.013; `main` < 80 líneas |
+| N9.103-4.14 | Modelo «evidencias» con validación cruzada (sustituye a N9.102-2.6) | `scraper/decidir.py`, `data/clasificacion.yaml` | solo se activa si gana ≥ 3 puntos en la prueba ciega |
+| N9.103-4.15 | Medir el LLM contra un humano: 200 de las 3.021 respuestas revisadas y guardadas | `data/revision_mapeo.csv`, `data/clasificacion.yaml` | la `confianza` del LLM sale de esa revisión y no de otra regla |
+
+Límites de esta auditoría: el prototipo del modelo de «evidencias» es mínimo (ruido-O con pesos por origen, sin calibrar); no concluye que el modelo sea malo, solo que **no llega al 85 % por sí solo** y que con 147 filas no se puede decidir. Los ajustes de alias sobre la muestra están sobreajustados. No se midió la velocidad de la fase; no se ha ejecutado ninguna carga ni workflow; en `datos` el CSV aún no tiene `tipo`/`confianza` porque la rama no ha pasado por la fase nueva.
