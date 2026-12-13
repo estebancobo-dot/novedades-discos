@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**609 tareas** · pendientes 327 · en curso 143 · hechas 139
+**609 tareas** · pendientes 326 · en curso 144 · hechas 139
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -469,7 +469,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 458 | N9.103-4.3 | Métricas por subgénero y familia (precisión, recuerdo, intervalo) con desaparecidos aparte. | en_curso | N9.103-4.2 | no |  | después |
 | 459 | N9.103-4.4 | Acuerdo entre fuentes por web, fiabilidad por fuente concreta y etiquetas_de con fuente_id. | pendiente | — | **sí** |  | después |
 | 460 | N9.103-4.5 | Revisar los 9 alias dudosos con 10 discos cada uno (data/revision_alias.csv). | en_curso | — | **sí** |  | después |
-| 461 | N9.103-4.6 | Alias con calificador o marca «amplio» en la taxonomía, sin crear subgéneros. | pendiente | — | **sí** |  | después |
+| 461 | N9.103-4.6 | Alias con calificador o marca «amplio» en la taxonomía, sin crear subgéneros. | en_curso | — | **sí** |  | después |
 | 462 | N9.103-4.7 | Mapeo: no guardar las 8.527 decisiones de regla; calcular la regla al momento. | pendiente | — | **sí** |  | después |
 | 463 | N9.103-4.8 | data/propuestas_subgenero.yaml generado con recuentos (nunca crea subgéneros). | pendiente | — | **sí** |  | después |
 | 464 | N9.103-4.9 | Historial por pasada (version_reglas, acierto, cambios) y medir si clasificar_2 cambia algo. | pendiente | — | **sí** |  | después |
@@ -2303,7 +2303,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.103-4.3 | Métricas por subgénero y familia (precisión, recuerdo, intervalo) con desaparecidos aparte. | scraper/validar.py | validacion.json trae la tabla. | en_curso |
 | N9.103-4.4 | Acuerdo entre fuentes por web, fiabilidad por fuente concreta y etiquetas_de con fuente_id. | data/fuentes.yaml, scraper/clasificar.py | Con todo a 3 la salida es igual; aviso si desvío >0,15. | pendiente |
 | N9.103-4.5 | Revisar los 9 alias dudosos con 10 discos cada uno (data/revision_alias.csv). | data/revision_alias.csv, scraper/validar.py | Aviso semanal si un alias <70 % de acierto. | en_curso |
-| N9.103-4.6 | Alias con calificador o marca «amplio» en la taxonomía, sin crear subgéneros. | data/taxonomia.yaml, scraper/clasificar.py | Prueba de caso y test_taxonomia verdes. | pendiente |
+| N9.103-4.6 | Alias con calificador o marca «amplio» en la taxonomía, sin crear subgéneros. | data/taxonomia.yaml, scraper/clasificar.py | Prueba de caso y test_taxonomia verdes. | en_curso |
 | N9.103-4.7 | Mapeo: no guardar las 8.527 decisiones de regla; calcular la regla al momento. | scraper/mapear.py, data/mapeo_etiquetas.csv | Mismas decisiones en 13.013 discos y 0 de los 16 falsos «ninguno». | pendiente |
 | N9.103-4.8 | data/propuestas_subgenero.yaml generado con recuentos (nunca crea subgéneros). | scraper/mapear.py | La lista existe y la taxonomía no cambia. | pendiente |
 | N9.103-4.9 | Historial por pasada (version_reglas, acierto, cambios) y medir si clasificar_2 cambia algo. | scraper/clasificar.py, scraper/estado.py | Bloque clasificacion en estado_fuentes.json. | pendiente |

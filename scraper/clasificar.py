@@ -75,6 +75,8 @@ class Taxonomia:
                                      "familias": [fam] + [str(x) for x in sd.get("tambien_en", [])]}
                     for a in [sid.replace("-", " ")] + list(sd.get("alias", [])):
                         self.alias[normalizar(str(a))].add(sid)
+        # Alias «amplios» (N9.103-4.6): etiquetas demasiado generales para decidir un subgénero por sí solas (taxonomia.yaml → reglas.alias_amplios).
+        self.amplios = {normalizar(str(a)): dict(m or {}) for a, m in (self.reglas.get("alias_amplios") or {}).items()}
         minp = int(self.regla("alias_en_texto_min_palabras"))
         largos = [a for a in self.alias if len(a.split()) >= minp or "-" in a]
         largos.sort(key=len, reverse=True)
@@ -85,6 +87,40 @@ class Taxonomia:
         if clave not in self.reglas:
             raise KeyError(f"falta la regla «{clave}» en {RUTA_POLITICA} (reglas)")
         return self.reglas[clave]
+
+
+def _resolver_amplios(amp: list, puntos: Counter, tax: Taxonomia) -> list[dict]:
+    """Aplica los alias amplios sobre los puntos firmes (los de alias normales; no dependen del orden). Cada entrada de `amp` es
+    (alias, subgénero, origen, etiqueta, peso, via). Modos (taxonomia.yaml → reglas.alias_amplios):
+      con_apoyo : solo suma si el disco ya tiene otro subgénero firme de la misma familia (experimental sin rock no es experimental-rock);
+      sin_mayor : solo suma si ningún otro subgénero firme tiene más puntos que el que recibiría (pop rock cede ante un género principal);
+      sin_rival : no suma si alguno de `rivales` tiene puntos firmes (hard rock no es «clásico» si el disco es post-grunge o alternativo).
+    Devuelve las evidencias de lo que sí suma."""
+    firmes = dict(puntos)
+    suma: Counter = Counter()
+    for a, s, _o, _e, peso, _v in amp:
+        suma[(a, s)] += peso
+    ok = set()
+    for (a, s), pts in suma.items():
+        modo = tax.amplios[a].get("modo", "con_apoyo")
+        otros = {k: v for k, v in firmes.items() if k != s}
+        fam = set(tax.sub[s]["familias"])
+        if modo == "con_apoyo":
+            bien = any(fam & set(tax.sub[k]["familias"]) for k in otros)
+        elif modo == "sin_mayor":
+            bien = max(otros.values(), default=0) <= firmes.get(s, 0) + pts
+        elif modo == "sin_rival":
+            bien = not any(r in firmes and r != s for r in tax.amplios[a].get("rivales", []))
+        else:
+            raise ValueError(f"alias_amplios «{a}»: modo «{modo}» desconocido (con_apoyo | sin_mayor | sin_rival)")
+        if bien:
+            ok.add((a, s))
+    evid = []
+    for a, s, o, e, peso, v in amp:
+        if (a, s) in ok:
+            puntos[s] += peso
+            evid.append({"fuente": o, "etiqueta": e, "peso": peso, "subgenero": s, "via": v})
+    return evid
 
 
 def _trocear(etiqueta: str, rx) -> list[str]:
@@ -161,6 +197,7 @@ def clasificar_disco(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter
     `evidencia` (qué etiqueta, de qué fuente, con qué peso y a qué subgénero apunta) y `motivo_sin_subgenero`."""
     puntos: Counter = Counter()
     evid: list[dict] = []
+    amp: list[tuple] = []                      # alias amplios pendientes de resolver (N9.103-4.6)
     familias_gen, familias_gen_fuertes = set(), set()
     fuerte_min = int(tax.regla("generica_fuerte_min_peso"))
     for etiqueta, origen in etiquetas_de(d, tax):
@@ -176,6 +213,9 @@ def clasificar_disco(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter
             fam_map = es_generica_mapeada(mapeo.get(n))
             if n in tax.alias:
                 for s in tax.alias[n]:
+                    if n in tax.amplios:
+                        amp.append((n, s, origen, trozo, peso, "alias"))
+                        continue
                     puntos[s] += peso
                     evid.append({"fuente": origen, "etiqueta": trozo, "peso": peso, "subgenero": s, "via": "alias"})
                 reconocida = True
@@ -204,8 +244,13 @@ def clasificar_disco(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter
         for texto in d.get("descripciones", []):
             for m in sorted(set(tax.rx_texto.findall(normalizar(texto)))):
                 for s in tax.alias[m]:
+                    if m in tax.amplios:
+                        amp.append((m, s, "descripcion", m, tax.pesos["descripcion"], "descripcion"))
+                        continue
                     puntos[s] += tax.pesos["descripcion"]
                     evid.append({"fuente": "descripcion", "etiqueta": m, "peso": tax.pesos["descripcion"], "subgenero": s, "via": "descripcion"})
+    if amp:
+        evid += _resolver_amplios(amp, puntos, tax)
     # N0.26: un disco cuyas etiquetas son sobre todo de géneros ajenos (Stray Kids: k-pop, trap, pop rap… y un «electropop» que cae en
     # synth-pop) no es nuestro por esa sola etiqueta. Se compara el peso de lo ajeno con el del mejor subgénero propio.
     ajenos_et = [(e, o) for e, o in etiquetas_de(d, tax) if normalizar(e) in tax.ajenos]
