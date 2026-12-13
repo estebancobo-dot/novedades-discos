@@ -146,6 +146,8 @@ def main() -> int:
     rx_extra = re.compile(rf.get("rx_extra") or r"(?!x)x")        # reglas fijas en data/config.yaml (D.4.4)
     umbral_artista = float(rf.get("umbral_artista", 0.9))
     n_generos, n_etiquetas = int(rf.get("generos_considerados", 4)), int(rf.get("etiquetas_guardadas", 8))
+    tope_mb = int(rf.get("max_consultas_mb", 0))          # 0 = todas; el modo humo lo limita (cada consulta a MusicBrainz cuesta ~3,6 s)
+    hechas_mb = 0
     salida = {"fecha": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "referencias": {}}
     for ref in refs:
         items, estado = leer_referencia(nav, ref)
@@ -158,7 +160,10 @@ def main() -> int:
                 it["resultado"] = "no_es_nuevo"           # reedición, caja, edición especial: fuera por norma
             elif k in descarte:
                 it["resultado"], it["motivo"] = "descartado", descarte[k]
+            elif tope_mb and hechas_mb >= tope_mb:
+                it["resultado"] = "sin_comprobar"           # tope de consultas de esta ejecución: ni perdido ni bien fuera
             else:
+                hechas_mb += 1
                 rg = mb.buscar(it["artista"], it["titulo"], completar=False)
                 ids = (rg or {}).get("artistas_id", [])[:2] or [x for x in [buscar_artista(mb, it["artista"], umbral_artista)] if x]
                 etiquetas = [e for a in ids[:1] for e in (mb.artista(a).get("generos") or mb.artista(a).get("etiquetas") or [])]
