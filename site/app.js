@@ -908,7 +908,14 @@ function pintarPorDias(lista, main) {
 // D1–D3 (W7): origen y discografía de cada artista (site/data/artistas/<clave>.json, de MusicBrainz). Si hay varios
 // artistas con el mismo nombre, cada uno va por separado con su origen y sus discos.
 const ARTISTAS = new Map();
-const claveArtista = n => norm(n).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");     // = clave_archivo() de web.py
+// Nombres sin letras latinas (japonés, cirílico…): clave de respaldo «u-» + dos sumas del nombre = clave_respaldo() de web.py
+function claveRespaldo(n) {
+  const t = String(n || "").normalize("NFC").trim().toLowerCase(); if (!t) return "";
+  let a = 0x811C9DC5, b = 5381;
+  for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a ^ c, 0x01000193) >>> 0; b = (Math.imul(b, 33) + c) >>> 0; }
+  return "u-" + a.toString(16).padStart(8, "0") + b.toString(16).padStart(8, "0");
+}
+const claveArtista = n => norm(n).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || claveRespaldo(n);     // = clave_archivo() de web.py
 function datosArtista(nombre) {
   const k = claveArtista(nombre);
   if (!k) return Promise.resolve(null);
