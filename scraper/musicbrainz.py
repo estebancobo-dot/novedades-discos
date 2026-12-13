@@ -31,13 +31,14 @@ def _mismo_apellido_e_inicial(a: str, b: str) -> bool:
 
 class MusicBrainz:
     def __init__(self, nav: Navegador, ruta_cache: str, umbral: float = 0.86, dias_reintento: int = 10,
-                 dispersion_dias: int = 0, factor_reintento_max: int = 1, local=None):
+                 dispersion_dias: int = 0, factor_reintento_max: int = 1, local=None, max_llamadas: int = 0):
         self.dias_reintento = dias_reintento
         # N9.81-H: cada «no encontrado» seguido de otro duplica la espera (10-20 días, 20-40, 40-80…) hasta ×factor_reintento_max;
         # 1 = como antes. `intentos` es una clave nueva y opcional: las entradas guardadas sin ella cuentan como 1.
         self.factor_reintento_max = max(1, int(factor_reintento_max))
         self.local = local                  # índice local del volcado (volcado_mb.Indice) o None: se mira ANTES de la API
         self.desde_local = 0
+        self.max_llamadas = max_llamadas    # modo humo: tope de llamadas reales por ejecución (0 = sin tope)
         self.seg_en_get = 0.0               # tiempo total dentro de nav.get (espera de intervalo + red + reintentos), sumado de todos los hilos
         self.dispersion_dias = dispersion_dias          # caducidad de «no encontrado» = dias_reintento + 0..dispersion (fija por disco)
         self.nav = nav
@@ -49,6 +50,7 @@ class MusicBrainz:
         self.desde_cache = 0        # las que se contestaron con la caché HTTP
         self._candado = threading.Lock()
         self.bloqueado = None
+        self.creditos_pendientes = 0      # N9.100: discos ya completados a los que aún se piden los créditos (lo fija enriquecer)
         if os.path.exists(ruta_cache):
             with open(ruta_cache, encoding="utf-8") as f:
                 self.cache = json.load(f)
@@ -65,6 +67,8 @@ class MusicBrainz:
     def _json(self, ruta: str) -> dict | None:
         if self.bloqueado:
             return None
+        if self.max_llamadas and self.llamadas_reales >= self.max_llamadas:
+            return None                     # tope alcanzado (modo humo): como un fallo de red, no se guarda nada
         t0 = time.time()
         try:
             r = self.nav.get(API + ruta, usar_cache=True, acepta="application/json")
@@ -117,11 +121,20 @@ class MusicBrainz:
         return res or None
 
     def completar(self, res: dict) -> dict:
-        """Añade sellos, pistas, idioma, enlaces y portada (una consulta más)."""
+        """Añade sellos, pistas, idioma, enlaces, créditos y portada (una consulta más). Un disco ya completado sin
+        `creditos` (guardado antes de N9.100) los pide una vez, con tope `creditos_por_ejecucion` por carga."""
         if res.get("rg") and "release" not in res:
             extra = self._releases(res["rg"])
             if extra is not None:
                 res.update(extra)
+        elif res.get("rg") and res.get("release") and "creditos" not in res:
+            with self._candado:
+                hay = self.creditos_pendientes > 0
+                self.creditos_pendientes -= 1 if hay else 0
+            if hay:
+                extra = self._releases(res["rg"])
+                if extra is not None:
+                    res["creditos"] = extra["creditos"]
         return res
 
     def _elegir(self, grupos: list[dict], artista: str, titulo: str) -> tuple[dict | None, float]:
@@ -187,7 +200,7 @@ class MusicBrainz:
         return self._resultado(mejor, puntos)
 
     def _releases(self, rg: str) -> dict | None:
-        d = self._json(f"release?release-group={rg}&inc=labels+media+url-rels&fmt=json&limit=50")
+        d = self._json(f"release?release-group={rg}&inc=labels+media+url-rels+artist-rels&fmt=json&limit=50")
         if d is None:
             return None
         rels = d.get("releases", [])
@@ -204,6 +217,7 @@ class MusicBrainz:
                 url = (u.get("url") or {}).get("resource")
                 if url:
                     enlaces.setdefault(_servicio(url), url)
+        creditos = creditos_de(elegido.get("relations") or [])
         portada = any((r.get("cover-art-archive") or {}).get("front") for r in rels)
         return {
             "release": elegido.get("id"),
@@ -213,6 +227,7 @@ class MusicBrainz:
             "sellos": sellos,
             "pistas": pistas,
             "enlaces": enlaces,
+            "creditos": creditos,       # N9.100: [] = consultado y sin créditos (no se vuelve a pedir)
             "portada": f"https://coverartarchive.org/release-group/{rg}/front-250" if portada else None,
         }
 
@@ -237,6 +252,32 @@ class MusicBrainz:
                 res["enlaces"].setdefault(_servicio(url), url)
         self.cache[k] = res
         return res
+
+
+ROLES_CREDITOS = {"producer": "productor", "co-producer": "productor", "executive producer": "productor ejecutivo",
+                  "engineer": "ingeniero", "recording": "grabación", "mix": "mezcla", "mastering": "masterización",
+                  "performer": "intérprete", "vocal": "voz", "instrument": "instrumento", "arranger": "arreglos",
+                  "composer": "compositor", "writer": "autor", "lyricist": "letrista", "conductor": "director",
+                  "orchestrator": "orquestación", "remixer": "remezcla", "audio": "audio", "balance": "balance",
+                  "sound": "sonido", "programming": "programación", "design/illustration": "ilustración",
+                  "photography": "fotografía", "art direction": "dirección de arte", "artists and repertoire": "A&R"}
+
+
+def creditos_de(relaciones: list[dict], maximo: int = 40) -> list[dict]:
+    """Créditos del disco (productor, músicos…) de las relaciones de artista de su edición en MusicBrainz:
+    [{r: rol, n: nombre, m: mbid, a: [instrumentos o detalles]}]. Sin relaciones, lista vacía (nunca se inventa)."""
+    res, vistos = [], set()
+    for r in relaciones:
+        a, t = r.get("artist") or {}, r.get("type")
+        if not a.get("id") or t not in ROLES_CREDITOS:
+            continue
+        attrs = [x for x in r.get("attributes") or [] if x]
+        k = (t, a["id"], tuple(attrs))
+        if k in vistos:
+            continue
+        vistos.add(k)
+        res.append({kk: v for kk, v in {"r": t, "n": a.get("name"), "m": a["id"], "a": attrs}.items() if v})
+    return res[:maximo]
 
 
 def _servicio(url: str) -> str:

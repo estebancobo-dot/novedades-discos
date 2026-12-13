@@ -14,9 +14,9 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "incremental (últimas semanas) o completa (toda la ventana)"
+        description: "incremental (últimas semanas) o completa (toda la ventana); humo = prueba rápida de todas las fases (14 días, pocas fuentes, <25 min; datos solo en la rama datos-humo, no publica)"
         type: choice
-        options: [incremental, completa, publicar, reanudar]   # «publicar»: ya no hace nada (la publicación vive en publicar.yml); se conserva para no romper versiones antiguas de publicar-rama.yml
+        options: [incremental, completa, publicar, reanudar, humo]   # «publicar»: ya no hace nada (la publicación vive en publicar.yml); se conserva para no romper versiones antiguas de publicar-rama.yml
         default: incremental
       intento:
         description: "Interno (A5): nº de autorrelanzados seguidos tras una parada parcial; no tocar"
@@ -40,12 +40,12 @@ permissions:
   actions: write                # para pedir la publicación de la web (publicar.yml) al terminar en main
 
 concurrency:
-  group: datos
+  group: ${{ inputs.modo == 'humo' && 'humo' || 'datos' }}     # la prueba de humo tiene su propia cola: no espera a una carga larga ni la bloquea
   cancel-in-progress: false
 
 jobs:
   datos:
-    if: inputs.modo != 'publicar'
+    if: inputs.modo != 'publicar' && inputs.modo != 'humo'
     runs-on: ubuntu-latest
     timeout-minutes: 340          # el máximo de GitHub son 360; lo pendiente sigue al día siguiente
     steps:
@@ -86,6 +86,13 @@ jobs:
           else
             echo "::warning title=Caché fría::No hay caché de ejecuciones anteriores: se vuelven a descargar las páginas y lecturas (más lento, no se pierde nada)."
           fi
+      # N9.81-A6: índice local de los release-groups de MusicBrainz (lo construye volcados.yml). Si no existe, recoger usa solo la API.
+      - name: Recuperar el índice local de MusicBrainz (si existe)
+        uses: actions/cache/restore@v4
+        with:
+          path: data/cache/volcado_mb.jsonl.gz
+          key: volcado-mb-no-existe
+          restore-keys: volcado-mb-
       - name: Fases (recoger → enriquecer → clasificar → mapear → informe → web)
         id: fases
         env:
@@ -298,3 +305,55 @@ jobs:
           echo "::error title=Caché NO guardada::La clave cache-datos-${{ github.run_id }} no existe tras guardar: la próxima carga empezará en frío (páginas y lecturas)."
           echo "### 🔴 La caché de páginas y lecturas NO se guardó" >> "$GITHUB_STEP_SUMMARY"
           exit 1
+
+  # N9.81-H: prueba de humo. Todas las fases con ventanas y límites pequeños (humo.* en data/config.yaml), en < 25 min, para validar la
+  # arquitectura antes de una carga completa. Parte de `datos` (cachés y estado), pero guarda SOLO en la rama `datos-humo` (push forzado,
+  # nunca en `datos` ni en `main`), no guarda la caché de Actions y no pide publicar. El resumen por fase sale en el resumen de la ejecución.
+  humo:
+    if: inputs.modo == 'humo'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: datos
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt
+      - name: Traer el código de la rama que se prueba (data/ es el de la rama datos)
+        env:
+          RAMA: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q origin "$RAMA"
+          python -m scraper.ramas sincronizar --base=FETCH_HEAD
+      - name: Recuperar páginas y lecturas guardadas (solo lectura; el humo no guarda caché)
+        id: cache_restaurar
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/cache-datos/cache.tar.zst
+          key: cache-datos-${{ github.run_id }}
+          restore-keys: cache-datos-
+      - name: Descomprimir la caché
+        run: |
+          f="$RUNNER_TEMP/cache-datos/cache.tar.zst"
+          if [ -f "$f" ]; then tar -I zstd -xf "$f" && echo "Caché restaurada: $(find data/cache -type f | wc -l) ficheros"; else echo "Caché fría: todo se descarga (más lento)"; fi
+      - name: Recuperar el índice local de MusicBrainz (si existe)
+        uses: actions/cache/restore@v4
+        with:
+          path: data/cache/volcado_mb.jsonl.gz
+          key: volcado-mb-no-existe
+          restore-keys: volcado-mb-
+      - name: Prueba de humo (todas las fases)
+        env:
+          LASTFM_KEY: ${{ secrets.LASTFM_KEY }}
+          DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
+          URL_WEB: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: |
+          # tope duro de 32 min (la propia prueba falla a los 25); --preserve-status: si se corta por tiempo, el paso lo ve como fallo
+          timeout --preserve-status -s TERM 32m python -m scraper.pipeline --humo --subir-humo

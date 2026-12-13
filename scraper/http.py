@@ -29,6 +29,59 @@ def guardar_json(ruta: str, datos, **kw) -> None:
         raise
 
 
+def fusionar_grupos_comodin(texto: str) -> tuple[str, int, bool]:
+    """F1-04 (RFC 9309 §2.2.1): los grupos `User-agent: *` repetidos son uno solo, y a igual camino gana `Allow`.
+    `urllib.robotparser` solo mira el primer grupo `*`: con dos grupos contradictorios (Heavy Harmonies, 7-dic: uno con
+    `Allow: /` de Cloudflare y otro antiguo con `Disallow: /`) daba «permitido» en local y «no permite» en la Action.
+    Devuelve (texto con un solo grupo `*`, nº de grupos `*` que había, ¿hay contradicción?). Hay contradicción cuando el mismo
+    camino no vacío figura a la vez como Allow y Disallow en esos grupos; las reglas vacías (`Disallow:` = permitir todo) no cuentan."""
+    otros: list[str] = []
+    reglas: list[tuple[str, str]] = []        # (allow|disallow|otra, línea)
+    grupo: list[str] = []
+    agentes: list[str] = []
+    n_comodin = 0
+
+    def cerrar():
+        nonlocal n_comodin
+        if not grupo and not agentes:
+            return
+        if "*" in agentes:
+            n_comodin += 1
+            for l in grupo:
+                k = l.split(":", 1)[0].strip().lower()
+                reglas.append((k, l.strip()))
+        else:
+            otros.extend(f"User-agent: {a}" for a in agentes)
+            otros.extend(grupo)
+            otros.append("")
+    en_reglas = False
+    for linea in texto.splitlines():
+        l = linea.split("#", 1)[0].strip()
+        if not l or ":" not in l:
+            continue
+        k = l.split(":", 1)[0].strip().lower()
+        if k == "user-agent":
+            if en_reglas:
+                cerrar()
+                grupo, agentes, en_reglas = [], [], False
+            agentes.append(l.split(":", 1)[1].strip())
+        elif k in ("allow", "disallow", "crawl-delay", "content-signal"):
+            grupo.append(l)
+            en_reglas = True
+    cerrar()
+    permite = {l.split(":", 1)[1].strip() for k, l in reglas if k == "allow" and l.split(":", 1)[1].strip()}
+    veta = {l.split(":", 1)[1].strip() for k, l in reglas if k == "disallow" and l.split(":", 1)[1].strip()}
+    contradiccion = n_comodin > 1 and bool(permite & veta)
+    if n_comodin <= 1:
+        return texto, n_comodin, False         # un solo grupo `*`: se deja tal cual (lo que ya hacía el lector estándar)
+    # RFC 9309: gana la regla de camino más largo (más específica) y, a igual longitud, `Allow`; el lector estándar usa la primera que casa
+    def clave(x):
+        k, l = x
+        return (-len(l.split(":", 1)[1].strip()), {"allow": 0, "disallow": 1}.get(k, 2))
+    fusion = ["User-agent: *"] + [l for k, l in sorted(reglas, key=clave)]
+    return "\n".join(fusion + [""] + otros), n_comodin, contradiccion
+
+
 class Bloqueado(Exception):
     """La web ha respondido con una verificación anti-bots o un bloqueo."""
 
@@ -97,6 +150,9 @@ class Navegador:
         self._candado_global = threading.Lock()
         self.hosts_bloqueados: dict[str, str] = {}
         self.crawl_delay: dict[str, float] = {}   # segundos que pide robots.txt (F2-01)
+        self.robots_info: dict[str, dict] = {}    # F1-47: por web, lo que dijo su robots.txt (estado, hash, grupos, contradicción, crawl-delay)
+        self.robots_vetados: dict[str, str] = {}  # F1-04: webs cuyo robots.txt se contradice (no se leen)
+        self.robots_bloqueo = set(p.get("robots_estados_bloqueo") or [403, 406])   # F1-07
         self.crawl_delay_maximo = float(p.get("crawl_delay_maximo", 30))
         self._robots: dict[str, urllib.robotparser.RobotFileParser | None] = {}
         self.sesion = requests.Session()
@@ -153,7 +209,7 @@ class Navegador:
     def _ahora() -> dt.datetime:
         return dt.datetime.now(dt.timezone.utc)
 
-    def _vigente(self, d: dict, ruta: str | None = None) -> bool:
+    def _vigente(self, d: dict, ruta: str | None = None, horas: float | None = None) -> bool:
         """N9.84/A2: la edad de una página sale de la fecha escrita DENTRO del registro, no del `mtime` del fichero
         (un `git checkout` o una restauración de caché ponen «ahora» a todos los ficheros). Sin fecha → caducada."""
         try:
@@ -170,6 +226,8 @@ class Navegador:
         if f.tzinfo is None:
             f = f.replace(tzinfo=dt.timezone.utc)
         limite = self.cache_404_seg if d.get("estado") == 404 else self.cache_seg
+        if horas and d.get("estado") == 200:
+            limite = max(limite, float(horas) * 3600)      # F3-05: páginas de un año cerrado, caché larga
         return (self._ahora() - f).total_seconds() < limite
 
     def _ua(self, url: str) -> str:
@@ -190,21 +248,39 @@ class Navegador:
             return True
         u = urlparse(url)
         base = f"{u.scheme}://{u.netloc}"
+        host = self._host(url)
         if base not in self._robots:
             rp = urllib.robotparser.RobotFileParser()
+            info = {"url": base + "/robots.txt", "fecha": self._ahora().isoformat(timespec="seconds"), "estado": None,
+                    "hash": None, "grupos_comodin": 0, "contradiccion": False, "crawl_delay": None}
             try:
-                self._esperar(self._host(url))
+                self._esperar(host)
                 r = self.sesion.get(base + "/robots.txt", headers={"User-Agent": self._ua(url)}, timeout=self.timeout)
+                info["estado"] = r.status_code
                 if r.status_code == 200 and "<html" not in r.text[:500].lower():
-                    rp.parse(r.text.splitlines())
+                    info["hash"] = hashlib.sha1(r.text.encode("utf-8", "replace")).hexdigest()[:12]
+                    texto, info["grupos_comodin"], info["contradiccion"] = fusionar_grupos_comodin(r.text)   # F1-04: RFC 9309
+                    rp.parse(texto.splitlines())
                     self._robots[base] = rp
                     cd = rp.crawl_delay(self._ua(url))
                     if cd:
-                        self.crawl_delay[self._host(url)] = min(float(cd), self.crawl_delay_maximo)
+                        info["crawl_delay"] = float(cd)
+                        self.crawl_delay[host] = min(float(cd), self.crawl_delay_maximo)
+                    if info["contradiccion"]:      # F1-04: prudencia, mientras el robots.txt se contradiga no se lee
+                        self._robots[base] = None
+                        self.robots_vetados[base] = "robots.txt contradictorio (el mismo camino con Allow y Disallow)"
+                elif r.status_code in self.robots_bloqueo:   # F1-07: PopMatters (ModSecurity) responde 406 a los clientes automáticos
+                    self._robots[base] = None
+                    self.hosts_bloqueados[host] = f"{host}: robots.txt responde HTTP {r.status_code} a nuestro cliente (bloqueo)"
                 else:
                     self._robots[base] = None
             except requests.RequestException:
                 self._robots[base] = None
+            self.robots_info[host] = info          # F1-47: el hash y el grupo aplicado, para ver cambios entre cargas
+        if host in self.hosts_bloqueados:
+            raise Bloqueado(self.hosts_bloqueados[host])
+        if base in self.robots_vetados:
+            return False
         rp = self._robots[base]
         return True if rp is None else rp.can_fetch(self._ua(url), url)
 
@@ -348,7 +424,7 @@ class Navegador:
             raise ConnectionError(f"{host}: HTTP {r.status_code}")
         return r
 
-    def get(self, url: str, usar_cache: bool = True, acepta: str | None = None) -> Respuesta:
+    def get(self, url: str, usar_cache: bool = True, acepta: str | None = None, cache_horas: float | None = None) -> Respuesta:
         host = self._host(url)
         if host in self.hosts_bloqueados:
             raise Bloqueado(self.hosts_bloqueados[host])
@@ -360,7 +436,7 @@ class Navegador:
                     d = json.load(f)
             except (ValueError, OSError):
                 d = None                       # copia dañada: se vuelve a pedir
-            if d is not None and self._vigente(d, ruta):
+            if d is not None and self._vigente(d, ruta, cache_horas):
                 # una página de verificación guardada antes de conocer la señal nunca se reutiliza
                 if not self.es_bloqueo(d["estado"], d["texto"], {}):
                     self._contar(host, "404_cache" if d["estado"] == 404 else "cache")

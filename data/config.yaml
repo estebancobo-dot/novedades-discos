@@ -14,6 +14,7 @@ recogida:
   descubrir_en_listas_anuales: true   # las listas de fin de año del año en curso también aportan discos
   # MusicBrainz: si un disco no aparece, se vuelve a buscar pasados N días.
   dias_reintento_musicbrainz: 10
+  creditos_por_ejecucion: 300         # N9.100: discos ya completados a los que se piden los créditos (productor, músicos) una vez; tope por carga
   # Dispersión fija por disco (A10/R3): cada «no encontrado» caduca a los 10 + (0..N) días según su clave, para que los de un mismo
   # día no vuelvan todos a la vez (≈ 7.000 búsquedas = 2-4 h de espera). 0 = sin dispersión.
   dispersion_reintento_musicbrainz: 10
@@ -227,6 +228,7 @@ busqueda_inversa:
 
 enriquecimiento:
   musicbrainz: true
+  musicbrainz_indice: data/cache/volcado_mb.jsonl.gz   # A6: índice local del volcado (volcados.yml); si no existe, todo por la API. Misma ruta que rutas.indice_volcado_mb (que lo saca de git)
   bandcamp:
     activo: true
     max_paginas_por_ejecucion: 600
@@ -244,12 +246,12 @@ enriquecimiento:
       enlace: p a[href]
       frase_max: 300
   etiquetas_extra:
-    wikidata: {activo: true}
+    wikidata: {activo: true, lote: 50}   # E3: wbgetentities con hasta 50 ids por llamada
     discogs: {activo: true, variable_token: DISCOGS_TOKEN}   # el token es opcional
     lastfm: {activo: true, variable_clave: LASTFM_KEY}       # sin clave, se omite
     deezer: {activo: true, canciones: true, reintentar_dias: 7, dias_fecha_cercana: 60}     # a todos los discos: enlace, tipo (álbum/EP), reproductor, portada y lista de canciones
     tidal: {comprobar: true, max_por_carga: 1500}   # N0.17: quita los enlaces a discos que Tidal ya no tiene
-    theaudiodb: {activo: true, max_por_carga: 1200}   # género/estilo del artista (clave pública 123); 8-dic: 14 de 40 discos sin etiquetas
+    theaudiodb: {activo: true, max_por_carga: 1200, solo_si_sin_resolver: true, refrescar_dias: 180}   # género/estilo del artista (clave pública 123). E4 (13-dic, medido con la rama datos): SE MANTIENE, 1.080 discos tienen subgénero útil solo por ella; E2: solo se pregunta si lo demás no resolvió, y con tope se empieza por los artistas sin consultar
     itunes: {activo: false}    # desactivado: bloqueó (403) dos veces el 28-nov-2026; regla del usuario: ante un bloqueo, no insistir
   # Mapeo de etiquetas con la API de pago de Anthropic: DESACTIVADO (decisión del usuario: sin gasto).
   # El LLM se usa con el plan Pro a través de Claude Code (Action con CLAUDE_CODE_OAUTH_TOKEN, ver
@@ -284,8 +286,18 @@ rutas:
   artistas: data/artistas.json               # lo que usa la web (por identificador de MusicBrainz)
   popularidad: data/popularidad.json         # oyentes de cada disco (ListenBrainz)
   parecidos_artistas: data/parecidos_artistas.json   # artistas parecidos (ListenBrainz)
+  cache_bio_artistas: data/cache/bio_artistas.json   # biografía corta de cada artista (Wikidata → Wikipedia)
+  indice_artistas: data/artistas_indice.json         # A–Z ligero de artistas (la web lo copia a site/data/artistas/indice.json)
   fama_artistas: data/fama_artistas.json     # oyentes (ListenBrainz) y seguidores (Deezer) de cada artista
   cache_radar_deezer: data/cache/radar_deezer.json  # número de Deezer de cada artista y sus relacionados (radar)
+  indice_volcado_mb: data/cache/volcado_mb.jsonl.gz  # A6: índice local de release-groups (volcados.yml); viaja en la caché de Actions, no en git
+  estado_pipeline_humo: data/estado_pipeline_humo.json   # modo humo (N9.81-H): su estado no pisa el de la carga real
+  resumen_humo: data/resumen_humo.json                    # modo humo: resultado por fase (tiempo, peticiones, % caché, errores)
+  peticiones: data/peticiones.yaml           # D.6.1: lo que lee la auditoría (scraper/auditoria.py)
+  requisitos: data/requisitos.yaml
+  validacion: data/validacion.json           # resultado de la última validación (rama datos; puede faltar)
+  validacion_web: data/validacion_web.json   # resultado de la prueba en navegador (rama datos; puede faltar)
+  plan_cierre: data/plan_cierre.yaml
 
 # Datos de artista (scraper/artistas.py, W7): origen y discografía de MusicBrainz (≤ 1 petición/s) y popularidad
 # de cada disco en ListenBrainz (en lotes, sin clave).
@@ -298,6 +310,14 @@ artistas:
   reparto_caducidad_dias: 14          # T-A4: desplazamiento estable por artista para no caducar todo a la vez
   reintento_fallo_dias: 30            # T-A3: una ficha que falló no se repite antes
   max_paginas_discografia: 5          # T-A8: páginas de 100 release-groups por artista
+  genero_max: 3                       # N9.100: géneros del artista (taxonomía cerrada) que se guardan
+  max_miembros: 30                    # N9.100: miembros / grupos de pertenencia por artista (relaciones de MusicBrainz)
+  max_colaboraciones: 20
+  # N9.40: biografía corta (Wikidata `wbgetentities` 50 ids → Wikipedia `extracts` 20 títulos; API oficial, sin HTML).
+  # El texto de Wikipedia es CC BY-SA: la web enseña «Wikipedia» con el enlace (bio_url).
+  biografia: {activo: true, maximo: 2000, caracteres: 600, refrescar_dias: 180, reintento_dias: 30, reparto_caducidad_dias: 30,
+              lote_wikidata: 50, lote_wikipedia: 20,
+              api_wikidata: "https://www.wikidata.org/w/api.php", api_wikipedia: "https://en.wikipedia.org/w/api.php"}
   popularidad: {activo: true, lote: 100, pausa: 1.5, url: "https://api.listenbrainz.org/1/popularity/release-group"}
   # Fama del artista (4-dic): oyentes en ListenBrainz y seguidores en Deezer (gratis, sin clave). La web ordena
   # cada semana por fama (web.fama) para que los discos conocidos salgan primero.
@@ -315,7 +335,7 @@ mapear: {reintento_ninguno_wikidata_dias: 180, reintento_ninguno_maximo: 200}
 persistencia:
   # Claves de `rutas` que NO se guardan en git (son cachés y viajan en la caché de Actions como un solo fichero comprimido).
   # git_guardar las excluye al añadir y, si ya estaban versionadas, las saca con `git rm --cached` en el siguiente guardado.
-  fuera_de_git: [cache_http, cache_lecturas]
+  fuera_de_git: [cache_http, cache_lecturas, indice_volcado_mb]
   git_rutas: [data, docs, site/data, site/rss, site/cal, site/img, site/index.html]   # index.html: la previa de la portada depende de los datos
   git_reintentos: 4              # subidas a `datos`; esperas 2, 4, 8, 16 s…
   caducidad_ejecucion_dias: 3    # una ejecución a medias más antigua no se reanuda
@@ -452,3 +472,42 @@ portadas:                  # copia de las portadas lentas de Cover Art Archive a
 universo:
   desde: 2025-01-01
   salida: data/universo_mb.json
+
+# N9.81-A6 (scraper/volcado_mb.py, .github/workflows/volcados.yml): índice local de los release-group del volcado de MusicBrainz
+volcados:
+  fichero: release-group.tar.xz   # ~1 GB; se lee en streaming (Navegador.flujo), nunca se guarda entero
+  desde_anio: 2023                # solo álbumes/EP con primera fecha de este año en adelante, o sin fecha (anunciados)
+  tipos: [Album, EP]
+  minimo_guardados: 100000        # menos filas que esto = descarga mala: no se sustituye el índice anterior
+
+# N9.81-H: modo humo (`python -m scraper.pipeline --humo`, workflow semanal.yml modo=humo). Recorre TODAS las fases con muy poco
+# volumen para validar la arquitectura en minutos. Sus datos van solo a la rama `rama` y no se publica nada. `config` y `fuentes_ajustes`
+# se mezclan sobre data/config.yaml y data/fuentes.yaml SOLO durante la ejecución (se restauran al acabar).
+humo:
+  rama: datos-humo
+  ventana_dias: 14                 # recoger lee solo los últimos N días (más un mes por delante)
+  max_minutos: 25                  # si la ejecución entera pasa de aquí, falla
+  max_segundos_fase: {recoger: 600, enriquecer: 420, artistas: 300, portadas: 180, referencias: 180, default: 240}   # una fase que pasa de aquí se para (TERM) y cuenta como fallo
+  fuentes: [melodicrock, holler, klof, wikipedia, radar_deezer, radar_listenbrainz, radar_musicbrainz, bandcamp]   # una de cada lector: rss, texto (2: revista y lista), wp_rest, radar_*, sonda
+  minimo_fuentes_ok: 5             # de las anteriores, al menos estas deben quedar «ok» (una web caída un día no debe tumbar la prueba de arquitectura)
+  minimos: {candidatos: 5, discos: 1}   # lo que deben haber producido recoger y clasificar
+  limpiar: [candidatos, discos, descartados, estado_fuentes, estado_pipeline, estado_pipeline_manual]   # claves de `rutas`: salidas anteriores que se quitan para empezar de cero
+  git_rutas: [data, docs, site/data]    # lo que se guarda en la rama (las cachés de páginas y lecturas nunca)
+  config:
+    ventana: {meses_atras: 1, meses_adelante: 1, anios_completos: []}
+    recogida: {max_discos_musicbrainz: 150, max_llamadas_musicbrainz: 600}
+    enriquecimiento:
+      bandcamp: {max_paginas_por_ejecucion: 5}
+      etiquetas_extra:
+        tidal: {max_por_carga: 40}
+        theaudiodb: {max_por_carga: 40}
+    artistas: {max_consultas: 40, wd_max_por_ejecucion: 20, parecidos: {maximo: 40}, fama: {max_consultas_deezer: 40}}
+    mapear: {reintento_ninguno_maximo: 20}
+    portadas: {max_por_ejecucion: 30}
+    criticas_wikipedia: {max_articulos: 40}
+    busqueda_inversa: {max_discos: 30, max_consultas: 60}
+  fuentes_ajustes:
+    klof: {wp_rest: {max_paginas: 1}}
+    radar_deezer: {max_artistas: 40, vecinos: {activo: false}}
+    radar_musicbrainz: {dias_adelante: 14}
+    radar_listenbrainz: {dias_atras: 14, dias_adelante: 14}

@@ -131,3 +131,16 @@ def test_corte_de_red_a_mitad_guarda_lo_hecho_y_la_siguiente_sigue(entorno):
     cortar["si"] = False
     A.main([])
     assert leer(entorno, "artistas.json")[MBID]["discografia"][0]["t"] == "Uno"
+
+
+def test_n9100_llamadas_por_artista_no_crecen_y_la_ficha_vieja_se_recarga(entorno):
+    """Una ficha (con relaciones: miembros/colaboraciones) + una página de discografía por artista, como antes; la salida
+    lleva lb y la fecha de la ficha nueva; una ficha guardada con wd_visto=True (formato viejo) se vuelve a pedir una vez."""
+    entorno.dir.joinpath("cache_artistas.json").write_text(json.dumps({MBID: {"origen": {"pais": "US"}, "wd_visto": True, "fecha_discografia": time.strftime("%Y-%m-%d")}}))
+    A.main([])
+    mb = [u for m, u in entorno.sesiones[0].llamadas if "musicbrainz.org/ws" in u]
+    assert len(mb) == 1 and "artist-rels" in mb[0]                      # la ficha vieja se recargó; la discografía no caducó
+    e = leer(entorno, "artistas.json")[MBID]
+    assert e["wd_visto"] == A.VERSION_FICHA and e["origen"]["lb"] == 99 and e["origen"]["inicio"] == "1999"
+    A.main([])
+    assert len([1 for m, u in entorno.sesiones[1].llamadas if "musicbrainz.org/ws" in u]) == 0

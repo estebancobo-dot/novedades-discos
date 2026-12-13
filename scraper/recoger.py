@@ -339,7 +339,13 @@ def main():
                      int(rec.get("dias_reintento_musicbrainz", 10)),
                      int(rec.get("dispersion_reintento_musicbrainz", 0)),
                      int(rec.get("factor_reintento_musicbrainz_max", 1)),
-                     _indice_local(config)) if config["enriquecimiento"].get("musicbrainz") and "--sin-mb" not in args else None
+                     _indice_local(config), int(rec.get("max_llamadas_musicbrainz", 0))) \
+        if config["enriquecimiento"].get("musicbrainz") and "--sin-mb" not in args else None
+    # modo humo: MusicBrainz solo para los primeros N discos (0 = todos); el resto sigue sin MusicBrainz, no se descarta
+    limite_mb = int(rec.get("max_discos_musicbrainz", 0))
+    con_mb = {d["clave"] for d in discos[:limite_mb]} if limite_mb else None
+    if mb:
+        mb.creditos_pendientes = int(rec.get("creditos_por_ejecucion", 300))      # N9.100: créditos de discos ya completados (tope por carga)
     bc_cfg = config["enriquecimiento"].get("bandcamp") or {}
     bc = Bandcamp(nav, ruta(config["rutas"]["cache_bandcamp"]), int(bc_cfg.get("max_paginas_por_ejecucion", 500)), umbral) \
         if bc_cfg.get("activo") and "--sin-bandcamp" not in args else None
@@ -375,6 +381,9 @@ def main():
             if any(rx_ajena.search(t) for t in textos) and not de_nuestras_familias(textos):
                 d["ajeno"] = "según la descripción de la fuente"
                 return
+        if con_mb is not None and d["clave"] not in con_mb:
+            d["mb"], d["mb_artistas"] = None, []
+            return
         d["mb"] = mb.buscar(it0.artista, it0.titulo, inter, completar=not solo_mixta) if mb else None
         d["mb_artistas"] = [mb.artista(a) for a in (d["mb"] or {}).get("artistas_id", [])[:2]] if mb and d["mb"] else []
         if solo_mixta and d["mb"]:
@@ -763,6 +772,7 @@ def _disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc):
         "tipo": "álbum (directo)" if "Live" in sec else "álbum",
         "tipo_verificado": bool(m.get("tipo")),
         "idioma": m.get("idioma"),
+        "creditos": m.get("creditos") or [],        # N9.100: productor y músicos (relaciones de MusicBrainz)
         "fuentes": [], "resenas": [],
         "enlaces": enlaces,
         "enlace_artista_bandcamp": art_enl.get("bandcamp"),

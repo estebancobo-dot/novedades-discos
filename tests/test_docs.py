@@ -16,3 +16,9 @@ def test_el_indice_los_lista_todos():
     indice = (DOCS / "README.md").read_text(encoding="utf-8")
     for n in A_MANO - {"README.md"}:
         assert n in indice, n
+
+
+def test_informe_sin_textos_obsoletos():
+    """D.1.4: el informe no lleva la «primera carga» ni la ventana fija de 5 meses: salen de los datos y de config.yaml."""
+    fuente = open("scraper/informe.py", encoding="utf-8").read()
+    assert "primera carga" not in fuente and "(5 meses atrás)" not in fuente

@@ -111,6 +111,32 @@ def es_imagen_corrupta(e: Exception) -> bool:
     return isinstance(e, (UnidentifiedImageError, ValueError, SyntaxError, Corrupta)) or type(e).__name__ in ("DecompressionBombError", "DecompressionBombWarning")
 
 
+def reducir_existentes(carpeta: str, max_bytes: int) -> tuple[int, int, int]:
+    """D.2.3: recomprime las portadas ya copiadas que pesan más de `max_bytes` (las hubo de 2,7 MB). Devuelve (bytes antes, bytes después,
+    cuántas se tocaron) de toda la carpeta, para medir el ahorro. Una imagen que no se abre se deja como está."""
+    antes = despues = tocadas = 0
+    if not os.path.isdir(carpeta):
+        return 0, 0, 0
+    for f in os.listdir(carpeta):
+        if not f.endswith(".jpg"):
+            continue
+        p = os.path.join(carpeta, f)
+        n = os.path.getsize(p)
+        antes += n
+        if n > max_bytes:
+            try:
+                datos = open(p, "rb").read()
+                menor = reducir(datos, 500 if "@2x" in f else 250)
+                if len(menor) < n:
+                    guardar_atomico(p, menor)
+                    n = len(menor)
+                    tocadas += 1
+            except Exception:
+                pass
+        despues += n
+    return antes, despues, tocadas
+
+
 def guardar_sin(ruta_sin: str, sin: dict) -> None:
     guardar_atomico(ruta_sin, json.dumps(dict(sorted(sin.items())), indent=0).encode())
 
@@ -167,6 +193,10 @@ def main() -> int:
     hoy = dt.date.today()
     discos = json.load(open(ruta(cfg["rutas"]["discos"]), encoding="utf-8"))
     os.makedirs(ruta(CARPETA), exist_ok=True)
+    tope_kb = int(pc.get("max_kb_caa", 0) or 0)
+    if tope_kb:
+        antes, despues, n = reducir_existentes(ruta(CARPETA), tope_kb * 1000)
+        print(f"Portadas CAA: {antes / 1e6:.1f} MB → {despues / 1e6:.1f} MB ({n} recomprimidas por pasar de {tope_kb} KB)")
     existentes = {f[:-4] for f in os.listdir(ruta(CARPETA)) if f.endswith(".jpg") and "@" not in f}
     p_sin = ruta("data/portadas_sin.json")
     sin = json.load(open(p_sin, encoding="utf-8")) if os.path.exists(p_sin) else {}
