@@ -30,6 +30,7 @@ import sys
 import threading
 import time
 
+from . import candidatos_io
 from .config import RAIZ, cargar_config, ruta
 from .http import guardar_json
 
@@ -145,10 +146,21 @@ def git_guardar(mensaje: str, rutas: list[str] | None = None, config: dict | Non
     si una rama las tenía ya versionadas, se sacan del índice con `git rm --cached` (los ficheros siguen en disco)."""
     config = config if config is not None else cargar_config()
     fuera = rutas_fuera_de_git(config)
+    extra = []
+    try:                                        # N9.81-H: el fichero único de candidatos (al 111 % de 50 MiB) se parte antes de subir, también en paradas parciales
+        p_cand = os.path.join(RAIZ, (config.get("rutas") or {}).get("candidatos", "data/candidatos.json"))
+        if candidatos_io.migrar(p_cand):
+            extra = [_rel(p_cand), _rel(candidatos_io.carpeta(p_cand))]
+    except Exception as e:                      # noqa: BLE001 — nunca impide guardar lo demás
+        print(f"(candidatos sin trocear: {type(e).__name__}: {e})", flush=True)
     base = [r for r in (rutas or rutas_de_git(config)) if os.path.exists(os.path.join(RAIZ, r))]
+    if rutas is not None:
+        base += [r for r in extra if r and r not in base]
+    # `….nuevo` y `….viejo` son temporales de candidatos_io.escribir: nunca van a git
+    ignorar = [":(exclude,glob)**/*.nuevo/**", ":(exclude,glob)**/*.viejo/**"]
     with _CANDADO_GIT:
         if base:
-            subprocess.run(["git", "add", "-A", "-f", "--", *base, *[f":(exclude){r}" for r in fuera]], cwd=RAIZ, check=False)
+            subprocess.run(["git", "add", "-A", "-f", "--", *base, *[f":(exclude){r}" for r in fuera], *ignorar], cwd=RAIZ, check=False)
         if fuera and rutas is None:
             subprocess.run(["git", "rm", "-r", "--cached", "-q", "--ignore-unmatch", "--", *fuera], cwd=RAIZ, check=False)
         if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=RAIZ).returncode == 0:

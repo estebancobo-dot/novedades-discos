@@ -79,7 +79,7 @@ def test_escribir_reducido_filtra_por_tipo_y_anio_y_se_lee_con_cargar_indice(tmp
 
 def test_musicbrainz_usa_el_indice_antes_de_la_api_y_no_inventa_no_encontrado(tmp_path):
     from scraper.musicbrainz import MusicBrainz
-    from scraper.volcado_mb import indexar
+    from scraper.volcado_mb import Indice, indexar
 
     class SinRed:
         def get(self, *a, **k):
@@ -87,15 +87,15 @@ def test_musicbrainz_usa_el_indice_antes_de_la_api_y_no_inventa_no_encontrado(tm
 
     idx = indexar([{"id": "id9", "title": "Disco 9", "primary-type": "Album", "first-release-date": "2026-01-01",
                     "artist-credit": [{"name": "Artista 9", "joinphrase": "", "artist": {"id": "a9"}}]}])
-    mb = MusicBrainz(SinRed(), str(tmp_path / "mb.json"), indice=idx)
+    mb = MusicBrainz(SinRed(), str(tmp_path / "mb.json"), local=Indice(idx))
     r = mb.buscar("Artista 9", "Disco 9", completar=False)
-    assert r["rg"] == "id9" and r["artistas_id"] == ["a9"] and mb.desde_indice == 1
+    assert r["rg"] == "id9" and r["artistas_id"] == ["a9"] and mb.desde_local == 1
     assert mb.cache["rg:artista 9|disco 9"]["rg"] == "id9"
     # sin pareja en el índice se pregunta a la API (aquí cae: None) y no se guarda «no encontrado»
     class Cae:
         def get(self, *a, **k):
             raise ConnectionError("sin red")
-    mb2 = MusicBrainz(Cae(), str(tmp_path / "mb2.json"), indice=idx)
+    mb2 = MusicBrainz(Cae(), str(tmp_path / "mb2.json"), local=Indice(idx))
     assert mb2.buscar("Otro", "Nada", completar=False) is None and mb2.cache == {}
 
 
@@ -115,3 +115,16 @@ def test_tope_de_llamadas_reales_de_musicbrainz(tmp_path):
     for i in range(5):
         mb.buscar(f"A{i}", f"T{i}", completar=False)
     assert Nav.n == 2 and mb.llamadas_reales == 2
+
+
+def test_indice_lee_la_lista_json_de_antes_y_el_jsonl_del_volcado(tmp_path):
+    """Un cambio de formato lee lo ya guardado: `Indice.cargar` entiende la lista JSON (`guardar`) y el JSONL (`escribir_reducido`)."""
+    from scraper.volcado_mb import Indice, escribir_reducido, indexar
+    rgs = [{"id": "r1", "title": "Disco", "primary-type": "Album", "first-release-date": "2026", "artist-credit": [{"name": "Grupo", "joinphrase": "", "artist": {"id": "a1"}}]}]
+    lista = tmp_path / "lista.json.gz"
+    Indice(indexar(rgs)).guardar(str(lista))
+    jsonl = tmp_path / "filas.jsonl.gz"
+    escribir_reducido(iter(rgs), str(jsonl))
+    for p in (lista, jsonl):
+        ind = Indice.cargar(str(p))
+        assert len(ind) == 1 and ind.candidatos("Grupo", "Disco")[0]["id"] == "r1"

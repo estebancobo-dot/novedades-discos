@@ -368,7 +368,11 @@ def test_una_pagina_reciente_se_sirve_aunque_el_fichero_parezca_antiguo(nav):
 def test_una_pagina_sin_fecha_interna_se_considera_caducada_pero_sigue_ahi_para_quien_la_lee_sin_mirar_su_edad(nav):
     url = "https://web.example/sin-fecha"
     p = _guardar_pagina(nav, url, None, "antigua")
-    assert not nav._vigente(json.load(open(p)))
+    assert not nav._vigente(json.load(open(p)))          # sin fichero que mirar: caducada
+    # N9.81-H: con el fichero delante se usa SU fecha (una caché anterior a N9.84 no se tira entera): reciente vale, vieja caduca
+    assert nav._vigente(json.load(open(p)), p)
+    viejo = time.time() - 3 * 86400
+    os.utime(p, (viejo, viejo))
     nav.sesion = _Sesion(["nueva"])
     assert nav.get(url).texto == "nueva"
 

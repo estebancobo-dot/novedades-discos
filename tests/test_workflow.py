@@ -65,6 +65,13 @@ def test_publicar_regenera_la_web_entera_sin_esperar_a_la_carga():
     assert txt.index("scraper.ramas superponer") < txt.index("python -m scraper.web") < txt.index("upload-pages-artifact")
 
 
+def test_publicar_regenera_la_web_con_url_web():
+    """Revisión 13-dic: scraper.web sin URL_WEB deja sin canonical, og:url, RSS con enlaces a la web, sitemap y robots.txt."""
+    pasos = _wf("publicar.yml")["jobs"]["publicar"]["steps"]
+    paso = next(p for p in pasos if "python -m scraper.web" in str(p.get("run", "")))
+    assert "github.io" in str(paso.get("env", {}).get("URL_WEB", ""))
+
+
 def test_aviso_no_interpola_el_evento_dentro_de_la_orden_y_dice_si_es_parcial():
     """N9.84/A14+A16."""
     txt = open(os.path.join(RAIZ, ".github/workflows/aviso.yml"), encoding="utf-8").read()

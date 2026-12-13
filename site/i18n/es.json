@@ -195,6 +195,10 @@
   "tabla.disco": "Disco",
   "tabla.sello": "Sello",
   "tabla.genero": "Género",
+  "tabla.resenas": "Reseñas",
+  "tabla.pais": "País",
+  "ficha.dato.pais": "País",
+  "ficha.en_listas": "En {n} listas",
   "tabla.nota": "Nota",
   "ficha.canciones": "Canciones",
   "ficha.duracion": {
@@ -371,5 +375,25 @@
   "artista.tope_mb": "Mostramos los {n} primeros: MusicBrainz no entrega más por artista.",
   "artista.tope_ver": "Ver el resto en MusicBrainz",
   "dorden.discografia": "Orden de la discografía",
-  "dorden.cara_a": "Orden de los discos de Cara A"
+  "dorden.cara_a": "Orden de los discos de Cara A",
+  "artista.nacimiento": "nacimiento: {anio}",
+  "artista.desde": "en activo desde {anio}",
+  "artista.activo": {
+    "one": "Discografía conocida: {rango} · {n} lanzamiento",
+    "other": "Discografía conocida: {rango} · {n} lanzamientos"
+  },
+  "artista.sin_origen_dato": "MusicBrainz no dice de dónde es ni cuándo empezó.",
+  "artista.cargando_ficha": "Cargando su ficha…",
+  "artista.mapa_tip": "Busca el lugar en OpenStreetMap (se abre en otra pestaña)",
+  "artista.en_deezer": "Deezer",
+  "artista.otras_webs": "Buscar en otras webs",
+  "artista.otras_tip": "Búsquedas: la página se abre en otra pestaña y la lees tú; Cara A no copia sus datos",
+  "artista.res.proximo": "Próximo disco",
+  "artista.linea": "Lanzamientos por año",
+  "artista.linea_alt": "Lanzamientos por año, de {desde} a {hasta}. El máximo es {n} en {anio}.",
+  "artista.linea_barra": "{anio}: {n}",
+  "artista.ext_mb": "{titulo}: ver en MusicBrainz",
+  "artista.leyenda_punto": "Los discos con punto están en Cara A.",
+  "artista.ficha_error": "No pudimos cargar su ficha (¿sin conexión?). Mostramos los discos que tenemos en Cara A.",
+  "artista.buscar_mb": "Buscarlo en MusicBrainz"
 }

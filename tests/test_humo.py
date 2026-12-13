@@ -48,6 +48,7 @@ def test_la_configuracion_real_de_humo_es_coherente():
     assert h["config"]["enriquecimiento"]["bandcamp"]["max_paginas_por_ejecucion"] == 5
     assert h["ventana_dias"] == 14 and h["max_minutos"] <= 25
     assert "indice_volcado_mb" in cfg["persistencia"]["fuera_de_git"]
+    assert cfg["enriquecimiento"]["musicbrainz_indice"] == cfg["rutas"]["indice_volcado_mb"], "recoger y git hablan del mismo fichero"
 
 
 def test_metricas_por_fase_y_aviso_de_ritmo():
@@ -96,6 +97,8 @@ def test_no_se_guarda_en_datos_ni_en_main(monkeypatch, capsys):
 def _preparar(tmp_path, monkeypatch, fases, humo_extra=None):
     from scraper import config as C, pipeline as P
     tmp = _montar(str(tmp_path))
+    for f in ("artistas", "popularidad", "fama_artistas"):        # entradas de la web que en la carga real deja la fase `artistas`
+        (tmp_path / "data" / f"{f}.json").write_text("{}", encoding="utf-8")
     (tmp_path / "fase_lenta.py").write_text("import time\ntime.sleep(60)\n", encoding="utf-8")
     cfg = yaml.safe_load(open(tmp_path / "data/config.yaml", encoding="utf-8"))
     cfg["humo"] = {"rama": "datos-humo", "ventana_dias": 14, "max_minutos": 25, "max_segundos_fase": {"default": 120},

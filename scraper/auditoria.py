@@ -20,18 +20,42 @@ from .informe import escribir_atomico
 RAIZ = Path(__file__).resolve().parent.parent
 
 
+def _ruta(clave: str, defecto: str) -> Path:
+    """Ruta de config.yaml → rutas (D.6.1), bajo RAIZ."""
+    try:
+        from .config import cargar_config
+        rel = (cargar_config().get("rutas") or {}).get(clave) or defecto
+    except Exception:
+        rel = defecto
+    return RAIZ / rel
+
+
+def _json_o_vacio(p: Path) -> dict:
+    """Los datos de validación viven en la rama `datos`: en `main` pueden faltar y no es un error."""
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+_PLAN: dict = {}
+
+
 def cargar():
-    peticiones = yaml.safe_load((RAIZ / "data/peticiones.yaml").read_text(encoding="utf-8"))
-    reqs = {r["id"]: r for r in yaml.safe_load((RAIZ / "data/requisitos.yaml").read_text(encoding="utf-8"))["requisitos"]}
-    val = json.loads((RAIZ / "data/validacion.json").read_text(encoding="utf-8"))
-    web = json.loads((RAIZ / "data/validacion_web.json").read_text(encoding="utf-8"))
+    peticiones = yaml.safe_load(_ruta("peticiones", "data/peticiones.yaml").read_text(encoding="utf-8"))
+    reqs = {r["id"]: r for r in yaml.safe_load(_ruta("requisitos", "data/requisitos.yaml").read_text(encoding="utf-8"))["requisitos"]}
+    val = _json_o_vacio(_ruta("validacion", "data/validacion.json"))
+    val.setdefault("comprobaciones", {})
+    pw = _ruta("validacion_web", "data/validacion_web.json")
+    web = _json_o_vacio(pw) if pw.exists() else None          # None = la rama datos no está superpuesta
+    p = _ruta("plan_cierre", "data/plan_cierre.yaml")
+    pasos = yaml.safe_load(p.read_text(encoding="utf-8"))["pasos"] if p.exists() else []
+    _PLAN["pendientes"] = {r for x in pasos for r in x.get("requisitos", [])}      # D.6.3: una sola lectura por ejecución
     return peticiones, reqs, val, web
 
 
 def pendientes_del_plan():
     """Requisitos de pasos del plan que aún no tienen su comprobación (se hacen con el paso)."""
-    pasos = yaml.safe_load((RAIZ / "data/plan_cierre.yaml").read_text(encoding="utf-8"))["pasos"]
-    return {r for p in pasos for r in p.get("requisitos", [])}
+    if "pendientes" not in _PLAN:
+        cargar()
+    return _PLAN["pendientes"]
 
 
 def _definidas():
@@ -51,7 +75,9 @@ def evidencia_requisito(r, val, web):
     for c in comp:
         if c.startswith("web:"):
             k = c[4:]
-            if k not in web:
+            if web is None:
+                det.append(f"{c}: aún no hay validacion_web.json (vive en la rama datos)")
+            elif k not in web:
                 nivel = "sin_prueba"; det.append(f"{c}: la prueba en navegador NO se ejecutó")
             elif web[k] is not True and not (isinstance(web[k], dict) and web[k].get("ok")):
                 nivel = "fallo"; det.append(f"{c}: falla")

@@ -194,7 +194,7 @@ def descargar(forzar: bool = False) -> int:
 
 
 def main(args: list[str]) -> int:
-    """descargar [--forzar]   ·   ultimo   ·   reducir <release-group.tar.xz> <indice.jsonl.gz>   ·   medir <indice.jsonl.gz> <data/cache/musicbrainz.json>
+    """descargar [--forzar]   ·   ultimo   ·   construir <volcado.tar.xz> <salida> [año]   ·   reducir <release-group.tar.xz> <indice.jsonl.gz>   ·   medir <indice.jsonl.gz> <data/cache/musicbrainz.json>
     (medir: de las parejas ya conocidas por la API, cuántas da el índice y con el mismo MBID; no llama a la red)."""
     if args and args[0] == "descargar":
         return descargar("--forzar" in args)
@@ -202,6 +202,9 @@ def main(args: list[str]) -> int:
         from .config import RAIZ
         from .http import Navegador
         print(ultimo_volcado(Navegador(_cfg()["config"], RAIZ)))
+        return 0
+    if args and args[0] == "construir" and 3 <= len(args) <= 4:       # el uso de antes: construir <volcado.tar.xz> <salida> [año]
+        print(construir(args[1], args[2], int(args[3]) if len(args) > 3 else 2025), "release-groups indexados")
         return 0
     if len(args) == 3 and args[0] == "reducir":
         print(f"{guardar_indice(indexar(lineas_volcado(args[1])), args[2])} release-groups guardados en {args[2]}")
@@ -223,6 +226,46 @@ def main(args: list[str]) -> int:
         return 0
     print(main.__doc__)
     return 2
+
+
+
+class Indice:
+    """Índice local para `MusicBrainz.buscar` (N9.81-H): solo aciertos exactos por (título, artista) normalizados; la similitud la
+    decide después `MusicBrainz._elegir`, igual que con la API. Se guarda como JSON comprimido (una lista de release-group)."""
+
+    def __init__(self, idx: dict[tuple[str, str], list[dict]] | None = None):
+        self.idx = idx or {}
+
+    def __len__(self) -> int:
+        return sum(len(v) for v in self.idx.values())
+
+    def candidatos(self, artista: str, titulo: str) -> list[dict]:
+        return self.idx.get((normalizar(titulo), normalizar(artista)), [])
+
+    def guardar(self, ruta: str) -> None:
+        with gzip.open(ruta, "wt", encoding="utf-8") as f:
+            json.dump([r for v in self.idx.values() for r in v], f, ensure_ascii=False)
+
+    @classmethod
+    def cargar(cls, ruta: str) -> "Indice":
+        """Lee el índice en cualquiera de sus dos formatos: una lista JSON (`Indice.guardar`) o JSONL, una línea por release-group
+        (`escribir_reducido`, el que construye `volcados.yml` en streaming)."""
+        with gzip.open(ruta, "rt", encoding="utf-8") as f:
+            primero = f.read(1)
+            f.seek(0)
+            filas = json.load(f) if primero == "[" else (json.loads(linea) for linea in f if linea.strip())
+            return cls(indexar({"id": r["id"], "title": r.get("title"), "artist-credit": r.get("artist-credit", []),
+                                "primary-type": r.get("primary-type"), "secondary-types": r.get("secondary-types", []),
+                                "first-release-date": r.get("first-release-date")} for r in filas))
+
+
+def construir(volcado: str, salida: str, desde_anio: int = 2025) -> int:
+    """`python -m scraper.volcado_mb volcado.tar.xz indice.json.gz [año]`: indexa los release-group con primera fecha ≥ año."""
+    rgs = (r for r in lineas_volcado(volcado) if (r.get("first-release-date") or "")[:4].isdigit()
+           and int(r["first-release-date"][:4]) >= desde_anio)
+    ind = Indice(indexar(rgs))
+    ind.guardar(salida)
+    return len(ind)
 
 
 if __name__ == "__main__":
