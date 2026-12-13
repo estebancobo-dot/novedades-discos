@@ -1987,6 +1987,12 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X162
+- id: X163
+  texto: 'N9.103-6.5: el índice de discos no lleva portada_alt (el respaldo de la portada va en data/d/<id>.json); si la principal falla, la web lo pide y lo usa'
+  origen: 'data/tareas.yaml (N9.103-6.5)'
+  capa: web
+  comprobaciones:
+  - web:X163
 - id: P15
   texto: 'Cada fuente activa aporta algo propio (discos que ninguna otra tiene) y su lectura llega al inicio de la ventana; si no, se avisa para decidir si se apaga o se amplía'
   origen: data/tareas.yaml (N9.87), docs/arquitectura.md (N9.81-D, D.5)

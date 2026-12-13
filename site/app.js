@@ -336,7 +336,15 @@ function portadaFallida(img) {
     img.src = img.classList.contains("grande") ? actual.replace(/\.webp$/, ".jpg") : actual.replace(/\/\d+x\d+-000000-80-0-0\.webp$/, "/250x250-000000-80-0-0.jpg"); return;
   }
   const alt = img.dataset.alt;
-  if (alt && img.src !== alt) { img.removeAttribute("data-alt"); img.removeAttribute("srcset"); img.src = alt; } else img.remove();
+  if (alt && img.src !== alt) { img.removeAttribute("data-alt"); img.removeAttribute("srcset"); img.src = alt; return; }
+  // N9.103-6.5: el índice ya no lleva la portada de respaldo; está en el fichero del disco (data/d/<id>.json) y se pide solo cuando la principal falla
+  const id = img.closest("[data-id]")?.dataset.id;
+  if (id && !img.dataset.respaldo && typeof datosDisco === "function") {
+    img.dataset.respaldo = "1";
+    datosDisco(id).then(x => { const r = imagenPermitida(expandirPortada(x?.f?.portada_alt)); if (r && r !== img.src && img.isConnected) { img.removeAttribute("srcset"); img.src = r; } else img.remove(); }, () => img.remove());
+    return;
+  }
+  img.remove();
 }
 window.portadaFallida = portadaFallida;
 
@@ -1892,6 +1900,7 @@ function cargarDetalle(d) {
     if (x === undefined) return cargarDetalleViejo(d);
     if (x === null) DISCOS_D.delete(d.id);            // sin red: se volverá a intentar
     Object.assign(d, { resenas: [], fuentes: [], enlaces: {}, dicen: [] }, x?.f || {}, { _detalle: !!x });
+    if (d.portada_alt) d.portada_alt = imagenPermitida(expandirPortada(d.portada_alt));
     if (x) d._rel = { p: (x.p || []).map(relacionado), m: (x.m || []).map(relacionado) };
     return d;
   });

@@ -2650,6 +2650,22 @@ for (const [ancho, tope] of [[412, 0.06], [1280, 0.03]]) {
   comprobar(!sin.ficha && !sin.bio && !sin.genero && !sin.miembros && !sin.miembroDe && !sin.colab && !sin.alias && !sin.oyentes && !/1999|disuelto|fallec/.test(sin.origen) && con.titulosVacios === 0,
     `N9.103-5.1: sin dato no hay ningún bloque ni título vacío (${JSON.stringify(sin)})`, 'X162');
 }
+// X163 (N9.103-6.5): el índice ya no lleva portada_alt (−8 %); si la portada principal falla, la web pide el respaldo al fichero del disco (data/d/<id>.json) y lo usa
+{
+  const ctx = await ctxN9(412); const p = await ctx.newPage();
+  const idx = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/discos.json'), 'utf8'));
+  const sinAlt = !idx.discos.some(d => 'portada_alt' in d);
+  const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
+  await ctx.route('https://coverartarchive.org/**', r => r.fulfill({ contentType: 'image/png', body: PNG }));
+  await ctx.route('**/data/d/*.json', async r => { const x = await (await r.fetch()).json(); x.f = { ...(x.f || {}), portada_alt: 'caa:00000000-0000-0000-0000-000000000000' }; r.fulfill({ contentType: 'application/json', body: JSON.stringify(x) }); });
+  await listoN9(p);
+  const id = await p.evaluate(() => { const i = [...document.querySelectorAll('#contenido .tarjeta[data-id] .portada img')].find(x => x.src); return i?.closest('[data-id]').dataset.id; });
+  await p.evaluate(i => { const img = document.querySelector(`#contenido .tarjeta[data-id="${i}"] .portada img`); img.removeAttribute('srcset'); img.removeAttribute('data-alt'); img.src = 'img/no-existe/x.webp'; }, id);
+  await p.waitForFunction(i => /coverartarchive\.org/.test(document.querySelector(`#contenido .tarjeta[data-id="${i}"] .portada img`)?.src || ''), id, { timeout: 8000 }).catch(() => {});
+  const usa = await p.evaluate(i => document.querySelector(`#contenido .tarjeta[data-id="${i}"] .portada img`)?.src || '', id);
+  comprobar(sinAlt && /coverartarchive\.org/.test(usa), `N9.103-6.5: el índice no lleva portada_alt (${sinAlt}) y, si la portada falla, se usa el respaldo del fichero del disco (${usa.slice(0, 60)})`, 'X163');
+  await ctx.close();
+}
 // X102 (N9.78): presupuesto de la carga de la portada (data/presupuesto_rendimiento.yaml): peso y nº de peticiones hasta ver los datos
 {
   const pres = Object.fromEntries(fs.readFileSync(path.join(RAIZ, '../data/presupuesto_rendimiento.yaml'), 'utf8').split('\n').map(l => l.match(/^(\w+):\s*(\d+)/)).filter(Boolean).map(m => [m[1], +m[2]]));
