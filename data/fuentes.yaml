@@ -110,6 +110,8 @@ fuentes:
   patrones: *noticias
 
 - id: holler
+  activa: false
+  nota: "Parada desde el 11-nov-2025: sin entradas nuevas (comprobado por el agente de fuentes el 13-dic-2026); se reactiva si vuelve a publicar"
   nombre: Holler – First Listen
   web: https://holler.country
   familia: country
@@ -651,7 +653,11 @@ fuentes:
   lector: rss
   urls: [https://thequietus.com/feed/]
   paginacion: {plantilla: "https://thequietus.com/feed/?paged={n}", desde: 2, hasta: 110}     # F2-02 (13-dic-2026): tope antes en N páginas; la lectura para por fecha (medido: la página siguiente al tope seguía en 200)
-  excluir: '(?i)reissue|anniversary|interview|festival|live album'
+  excluir: '(?i)reissue|anniversary|interview|festival|live album|^various artists'
+  # F2-05 (13-dic-2026): las reseñas («Tom Mudd – Cord Collisions», categoría Reviews) eran el 30 % de la 1.ª página y no se leían;
+  # el patrón solo vale para esa categoría (no para Books, Live Reviews, Columns of the Year…).
+  patrones_categoria:
+    Reviews: ['^(?P<artista>[^–\n]+?)\s+[–-]\s+(?P<titulo>[^\n]+?)\s*$']
   patrones: *noticias
 
 # ============================================================ NUEVAS (22-nov): synth/dark, metal, punk
@@ -722,6 +728,8 @@ fuentes:
 - id: blabbermouth
   nombre: Blabbermouth – noticias (metal y hard rock)
   web: https://blabbermouth.net
+  activa: false
+  nota: "F2-08 (13-dic-2026): apagada tras medir. El feed (/feed) trae solo las 30 últimas noticias (≈ 1,3 días) y NO pagina: ?paged=2 y ?paged=3 devuelven las mismas 30. De las 30 de hoy, 0 anuncian un disco con título (los que anuncian álbum no lo titulan: «DARK FUNERAL Completes Recording Eighth Studio Album», «SOIL Prepares Early 2027 Album»; «CANDLEMASS Announces Black Diamonds Box Set» es una caja de reedición, excluida). Con una lectura semanal se perderían 5 de cada 6 días y lo que quedara tampoco trae título: da 0 desde el 7-dic. Volver a encenderla solo si publica un feed por categoría de lanzamientos (probar /category/news/ antes)."
   familia: metal
   rol: noticia
   mixta: true          # también hard rock: la familia la decide el subgénero

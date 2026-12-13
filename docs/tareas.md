@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**467 tareas** · pendientes 212 · en curso 116 · hechas 139
+**511 tareas** · pendientes 256 · en curso 116 · hechas 139
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -337,6 +337,50 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 326 | N9.100 | Créditos completos del disco (productor, músicos, estudio) con las relaciones de MusicBrainz (gratis) y mostrarlos en la ficha | pendiente | — | **sí** |  | después |
 | 327 | N9.101 | Persistencia real: base de datos (SQLite/DuckDB) como almacén único de la carga; git deja de guardar datos de trabajo. JSON solo como exportación para la web. | pendiente | — | **sí** |  | después |
 | 328 | N9.102 | Auditoría y rediseño por fases: para cada fase y para la arquitectura global, qué hace el código, qué se usa de verdad (código muerto, datos sin leer), qué debería hacer y el rediseño propuesto con plan de migración. | en_curso | — | **sí** |  | después |
+| 329 | N9.102-2.1 | Etiquetas nuestras marcadas «ninguno» por error pasan a genérica de familia. | pendiente | — | **sí** |  | después |
+| 330 | N9.102-2.2 | Mapeo de etiquetas con columnas tipo y confianza. | pendiente | — | **sí** |  | después |
+| 331 | N9.102-2.3 | Guardar evidencia y motivo_sin_subgenero en cada disco. | pendiente | — | **sí** |  | después |
+| 332 | N9.102-2.4 | Contrato en validar: evidencia y motivo obligatorios. | pendiente | — | **sí** |  | después |
+| 333 | N9.102-2.5 | Política de clasificación a data/clasificacion.yaml y calibración con la muestra. | pendiente | — | **sí** |  | después |
+| 334 | N9.102-2.6 | Modelo de fuentes distintas detrás del interruptor modelo: puntos|evidencias. | pendiente | — | **sí** |  | después |
+| 335 | N9.102-2.7 | Ampliar la muestra de referencia a 300 filas estratificadas. | pendiente | — | **sí** |  | después |
+| 336 | N9.102-2.8 | Una sola cifra de cobertura de reseñas con desglose por familia. | pendiente | — | **sí** |  | después |
+| 337 | N9.102-2.9 | Medir sin red qué fuentes de reseña ganarían cuántos de los 7.277 discos sin reseña. | pendiente | — | **sí** |  | después |
+| 338 | N9.102-2.10 | Agregadores: leer los 918 discos con agregador y añadir otros con robots.txt permitido; si hay captcha, parar y avisar. | pendiente | — | **sí** |  | después |
+| 339 | N9.102-2.11 | Quitar Last.fm e iTunes inertes y subir la cobertura de etiquetas de Discogs. | pendiente | — | **sí** |  | después |
+| 340 | N9.102-2.12 | Borrar llm.py y migrar_taxonomia.py con sus pruebas. | pendiente | — | **sí** |  | después |
+| 341 | N9.102-4.1 | Presupuesto automático de la web (peso, nodos, imágenes) y medida del buscador con un caso con resultados. | pendiente | — | **sí** |  | después |
+| 342 | N9.102-4.2 | Hosts de imagen cerrados y portada propia redimensionada (quita ~1 MB de Próximos). | pendiente | — | **sí** |  | después |
+| 343 | N9.102-4.3 | Vistas hermanas que no se destruyen al cambiar de sección o volver con «Atrás». | pendiente | — | **sí** |  | después |
+| 344 | N9.102-4.4 | primera.json incrustado en el HTML (24 discos, 6 campos). | pendiente | — | **sí** |  | después |
+| 345 | N9.102-4.5 | Ficha por disco (d/<id>.json) y reutilizar la portada de la tarjeta. | pendiente | — | **sí** |  | después |
+| 346 | N9.102-4.6 | Partir app.js en módulos ES con import() por pantalla. | pendiente | — | **sí** |  | después |
+| 347 | N9.102-4.7 | Ventana de tarjetas del listado (quita las lejanas, huecos de altura conocida). | pendiente | — | **sí** |  | después |
+| 348 | N9.102-4.8 | Artista con portada y nota por álbum, orden por año y «mejor valorado». | pendiente | — | **sí** |  | después |
+| 349 | N9.102-4.9 | Índice anual en columnas y Lo mejor paginado; buscar.json mínimo bajo demanda. | pendiente | — | **sí** |  | después |
+| 350 | N9.102-4.10 | CSS por pantalla y borrado de lo que la cobertura confirme muerto. | pendiente | — | **sí** |  | después |
+| 351 | N9.102-4.11 | View Transitions entre ficha, artista y lista con respaldo y prefers-reduced-motion. | pendiente | — | **sí** |  | después |
+| 352 | N9.102-1a | Medir antes de tocar: que una carga escriba metricas_carga.json real y que busqueda_inversa guarde su caché y resumen en datos. | pendiente | — | **sí** |  | después |
+| 353 | N9.102-1b | Crear scraper/almacen.py (DuckDB, esquema versionado, escritura por lotes); misma pieza que N9.101. | pendiente | — | **sí** |  | después |
+| 354 | N9.102-1c | La caché HTTP pasa a la tabla pagina con la misma firma de Navegador.get. | pendiente | N9.102-1b | no |  | después |
+| 355 | N9.102-1d | musicbrainz.py sobre mb_rg, mb_artista y consulta con una sola regla de caducidad por servicio. | pendiente | N9.102-1b | no |  | después |
+| 356 | N9.102-1e | Volcado de release-group a la tabla mb_universo (workflow mensual); emparejar primero en local; borrar volcado_mb.py; radar desde la tabla. | pendiente | N9.102-1b | no |  | después |
+| 357 | N9.102-1f | criticas y busqueda_inversa solo insertan en resena; punto_control reducido a SIGTERM → cerrar y salir con 75. | pendiente | N9.102-1b | no |  | después |
+| 358 | N9.102-1g | Partir recoger.main en leer, unir y decidir; separar descargar de interpretar en los lectores. | pendiente | N9.102-1b | no |  | después |
+| 359 | N9.102-1h | Sacar candidatos_io.py y cache/* de git y mover las 7 fuentes inactivas a fuentes_candidatas.yaml. | pendiente | N9.102-1b | no |  | después |
+| 360 | N9.102-1i | Informar de las menciones sin pareja (75 %) por fuente y decidir qué fuentes de noticias se mantienen. | pendiente | — | **sí** |  | después |
+| 361 | N9.102-P1 | Medir la viabilidad: importar los JSON actuales a SQLite en local y medir tamaño comprimido, tiempo de carga y consultas de validar; medir el historial de datos. | pendiente | — | **sí** |  | después |
+| 362 | N9.102-P2 | Crear scraper/almacen.py (esquema, migraciones, caché clave-valor, exportar a JSON) y data/contratos.yaml con exigir/verificar por fase. | pendiente | N9.102-P1 | no |  | después |
+| 363 | N9.102-P3 | Mover las cachés (cache/*.json y cache/http) a la tabla cache del almacén. | pendiente | N9.102-P2 | no |  | después |
+| 364 | N9.102-P4 | Candidatos, discos y descartados pasan a tablas (con hijas para canciones, enlaces y reseñas) con doble escritura al JSON. | pendiente | N9.102-P2 | no |  | después |
+| 365 | N9.102-P5 | artistas, portadas, informe, referencias y auditoría leen y escriben el almacén; artistas se separa en cuatro trabajos con su contrato. | pendiente | N9.102-P4 | no |  | después |
+| 366 | N9.102-P6 | Partir web.py en un paquete exportar/ que lee solo del almacén y escribe en una carpeta de construcción; publicar.yml baja el almacén y construye. | pendiente | N9.102-P4 | no |  | después |
+| 367 | N9.102-P7 | pipeline.py solo orquesta; estado en tabla ejecucion; almacen.subir/bajar a Releases con rama almacen de respaldo sustituyen git_guardar y punto de control; semanal.yml restaura y sube el almacén. | pendiente | N9.102-P3, N9.102-P4 | no |  | después |
+| 368 | N9.102-P8 | Prueba «cortar en cada fase y reanudar»: 14 fases × 3 puntos con SIGTERM y SIGKILL sobre una base de muestra. | pendiente | N9.102-P7 | no |  | después |
+| 369 | N9.102-P9 | pruebas.yml y publicar-rama.yml usan la base de muestra en lugar de superponer 20.000 ficheros; se quita unir_main del flujo. | pendiente | N9.102-P6, N9.102-P7 | no |  | después |
+| 370 | N9.102-P10 | Quitar la doble escritura y borrar JSON de datos, ~19.000 ficheros derivados de site/ en datos, unir_main, candidatos_io, probar y ramas.sincronizar; reiniciar datos como rama sin historial. | pendiente | N9.102-P8, N9.102-P9 | no |  | después |
+| 371 | N9.102-P11 | Partir validar.py en un paquete validar/ por capa con las comprobaciones como consultas. | pendiente | N9.102-P5 | no |  | después |
+| 372 | N9.102-P12 | Revisar docs/referencias, estado-del-arte y capturas: qué hace falta en la rama; corregir el comentario obsoleto de data/candidatos en config.yaml; revisar mejoras.py y verificacion.py. | pendiente | — | **sí** |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -2029,3 +2073,47 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.100 | Créditos completos del disco (productor, músicos, estudio) con las relaciones de MusicBrainz (gratis) y mostrarlos en la ficha | scraper/enriquecer.py, scraper/musicbrainz.py, site/app.js | Prueba con respuesta de MusicBrainz de ejemplo y bloque de web.mjs: la ficha muestra productor y músicos cuando existen | pendiente |
 | N9.101 | Persistencia real: base de datos (SQLite/DuckDB) como almacén único de la carga; git deja de guardar datos de trabajo. JSON solo como exportación para la web. | scraper/almacen.py, scraper/pipeline.py, docs/arquitectura.md | Una carga de humo escribe y lee todo desde la base; git de datos no contiene cachés ni candidatos; las consultas de validar tardan menos que con JSON. | pendiente |
 | N9.102 | Auditoría y rediseño por fases: para cada fase y para la arquitectura global, qué hace el código, qué se usa de verdad (código muerto, datos sin leer), qué debería hacer y el rediseño propuesto con plan de migración. | docs/arquitectura.md, scraper/pipeline.py | Cada fase tiene en arquitectura.md su sección de auditoría con medidas (qué se lee, qué se escribe, qué no se usa) y su rediseño; lo comprueba tests/test_docs.py. | en_curso |
+| N9.102-2.1 | Etiquetas nuestras marcadas «ninguno» por error pasan a genérica de familia. | data/mapeo_etiquetas.csv, scraper/mapear.py | Prueba: ninguna genérica queda «ninguno» y baja el número de discos sin subgénero. | pendiente |
+| N9.102-2.2 | Mapeo de etiquetas con columnas tipo y confianza. | scraper/clasificar.py, scraper/mapear.py, scraper/etiquetas_llm.py | Lectura retrocompatible; lo del LLM con confianza < 0,6 se rehace. | pendiente |
+| N9.102-2.3 | Guardar evidencia y motivo_sin_subgenero en cada disco. | scraper/clasificar.py | Mismos subgéneros que antes en los 13.013 discos. | pendiente |
+| N9.102-2.4 | Contrato en validar: evidencia y motivo obligatorios. | scraper/validar.py | Comprobación nueva en verde. | pendiente |
+| N9.102-2.5 | Política de clasificación a data/clasificacion.yaml y calibración con la muestra. | data/clasificacion.yaml, scraper/clasificar.py | Cambiar un peso cambia el resultado; desvío de calibración ≤ 0,15. | pendiente |
+| N9.102-2.6 | Modelo de fuentes distintas detrás del interruptor modelo: puntos|evidencias. | scraper/clasificar.py | El modelo nuevo llega a ≥ 85 % en la muestra (hoy 78,2 %). | pendiente |
+| N9.102-2.7 | Ampliar la muestra de referencia a 300 filas estratificadas. | data/revision_clasificacion.csv, scraper/validar.py | Al menos 5 filas por subgénero y acierto por familia. | pendiente |
+| N9.102-2.8 | Una sola cifra de cobertura de reseñas con desglose por familia. | scraper/validar.py | discos_con_resena_pct (hoy 44,1 %, objetivo ≥ 55 %). | pendiente |
+| N9.102-2.9 | Medir sin red qué fuentes de reseña ganarían cuántos de los 7.277 discos sin reseña. | scraper/resenas.py | Tabla fuente → discos ganados. | pendiente |
+| N9.102-2.10 | Agregadores: leer los 918 discos con agregador y añadir otros con robots.txt permitido; si hay captcha, parar y avisar. | scraper/resenas.py, data/config.yaml | Más de 191 reseñas de agregador y ningún bloqueo. | pendiente |
+| N9.102-2.11 | Quitar Last.fm e iTunes inertes y subir la cobertura de etiquetas de Discogs. | scraper/enriquecer.py, data/config.yaml | Etiquetas de Discogs en más del 17 % de los discos. | pendiente |
+| N9.102-2.12 | Borrar llm.py y migrar_taxonomia.py con sus pruebas. | scraper/llm.py, scraper/migrar_taxonomia.py, tests/ | Pruebas verdes en GitHub. | pendiente |
+| N9.102-4.1 | Presupuesto automático de la web (peso, nodos, imágenes) y medida del buscador con un caso con resultados. | tests/e2e/fluidez.cjs, tests/e2e/web.mjs | Falla si la primera pantalla supera 150 KB, hay más de 1.500 nodos tras 3 scrolls o una imagen pesa más de 120 KB; «wilco» devuelve ≥ 1 resultado en ≤ 200 ms. | pendiente |
+| N9.102-4.2 | Hosts de imagen cerrados y portada propia redimensionada (quita ~1 MB de Próximos). | scraper/web.py, site/app.js | Ninguna imagen > 120 KB en el recorrido; prueba que falla si aparece un host de portada nuevo. | pendiente |
+| N9.102-4.3 | Vistas hermanas que no se destruyen al cambiar de sección o volver con «Atrás». | site/app.js, site/index.html, site/styles.css | Volver a la lista crea 0 imágenes nuevas y conserva el scroll. | pendiente |
+| N9.102-4.4 | primera.json incrustado en el HTML (24 discos, 6 campos). | scraper/web.py, site/index.html, site/app.js | Primera pantalla completa sin JS y ≤ 150 KB hasta ella. | pendiente |
+| N9.102-4.5 | Ficha por disco (d/<id>.json) y reutilizar la portada de la tarjeta. | scraper/web.py, site/app.js | Abrir ficha = 1 petición JSON ≤ 6 KB y 0 portadas nuevas. | pendiente |
+| N9.102-4.6 | Partir app.js en módulos ES con import() por pantalla. | site/app.js, site/sw.js | JS inicial ≤ umbral fijado en la tarea 1. | pendiente |
+| N9.102-4.7 | Ventana de tarjetas del listado (quita las lejanas, huecos de altura conocida). | site/app.js, site/styles.css | ≤ 1.500 nodos tras 3 scrolls; sin saltos de scroll. | pendiente |
+| N9.102-4.8 | Artista con portada y nota por álbum, orden por año y «mejor valorado». | site/app.js, site/styles.css, scraper/web.py | ?artista= ≤ 80 KB y las 12 primeras filas con portada visible. | pendiente |
+| N9.102-4.9 | Índice anual en columnas y Lo mejor paginado; buscar.json mínimo bajo demanda. | scraper/web.py, site/app.js | Lo mejor ≤ 40 KB y ≤ 50 imágenes; buscador sin bajar el índice grande. | pendiente |
+| N9.102-4.10 | CSS por pantalla y borrado de lo que la cobertura confirme muerto. | site/styles.css, site/index.html | Cobertura en 3 anchos; tamaño máximo de CSS como prueba. | pendiente |
+| N9.102-4.11 | View Transitions entre ficha, artista y lista con respaldo y prefers-reduced-motion. | site/app.js, site/styles.css | Sin destellos por fotogramas en el cambio de pantalla (fluidez.cjs). | pendiente |
+| N9.102-1a | Medir antes de tocar: que una carga escriba metricas_carga.json real y que busqueda_inversa guarde su caché y resumen en datos. | scraper/pipeline.py, scraper/busqueda_inversa.py, data/config.yaml | La próxima carga deja metricas_carga.json y cache/busqueda_inversa.json en datos. | pendiente |
+| N9.102-1b | Crear scraper/almacen.py (DuckDB, esquema versionado, escritura por lotes); misma pieza que N9.101. | scraper/almacen.py, tests/test_almacen.py | Insertar 10.000 filas, cortar a mitad y reabrir sin pérdida. | pendiente |
+| N9.102-1c | La caché HTTP pasa a la tabla pagina con la misma firma de Navegador.get. | scraper/http.py | tests/test_http.py pasa sin cambios; 1 fichero en lugar de 127.357. | pendiente |
+| N9.102-1d | musicbrainz.py sobre mb_rg, mb_artista y consulta con una sola regla de caducidad por servicio. | scraper/musicbrainz.py, data/config.yaml | Misma salida que con JSON sobre 500 discos de muestra. | pendiente |
+| N9.102-1e | Volcado de release-group a la tabla mb_universo (workflow mensual); emparejar primero en local; borrar volcado_mb.py; radar desde la tabla. | .github/workflows/universo.yml, scraper/radar.py, scraper/musicbrainz.py | Medir % de discos resueltos en local y llamadas a la API antes y después. | pendiente |
+| N9.102-1f | criticas y busqueda_inversa solo insertan en resena; punto_control reducido a SIGTERM → cerrar y salir con 75. | scraper/criticas_wikipedia.py, scraper/busqueda_inversa.py, scraper/punto_control.py | Las dos fases a la vez sobre la misma tabla sin pisarse. | pendiente |
+| N9.102-1g | Partir recoger.main en leer, unir y decidir; separar descargar de interpretar en los lectores. | scraper/recoger.py, scraper/lectores.py | Cambiar un regex de una fuente relee 0 páginas. | pendiente |
+| N9.102-1h | Sacar candidatos_io.py y cache/* de git y mover las 7 fuentes inactivas a fuentes_candidatas.yaml. | scraper/candidatos_io.py, data/config.yaml, data/fuentes.yaml, tests/test_separacion_codigo_datos.py | datos no crece tras una carga; el JSON de la web sale igual. | pendiente |
+| N9.102-1i | Informar de las menciones sin pareja (75 %) por fuente y decidir qué fuentes de noticias se mantienen. | scraper/recoger.py, data/fuentes.yaml | El informe lista por fuente menciones emparejadas y sin pareja. | pendiente |
+| N9.102-P1 | Medir la viabilidad: importar los JSON actuales a SQLite en local y medir tamaño comprimido, tiempo de carga y consultas de validar; medir el historial de datos. | docs/arquitectura.md | La sección N9.102-3 tiene los números y decide Releases frente a rama almacen. | pendiente |
+| N9.102-P2 | Crear scraper/almacen.py (esquema, migraciones, caché clave-valor, exportar a JSON) y data/contratos.yaml con exigir/verificar por fase. | scraper/almacen.py, data/contratos.yaml, tests/test_almacen.py | Ida y vuelta de discos.json con el mismo hash; un contrato incumplido para la fase. | pendiente |
+| N9.102-P3 | Mover las cachés (cache/*.json y cache/http) a la tabla cache del almacén. | scraper/http.py, scraper/musicbrainz.py, scraper/punto_control.py | Con un servidor falso la segunda llamada no sale a la red y la caducidad funciona. | pendiente |
+| N9.102-P4 | Candidatos, discos y descartados pasan a tablas (con hijas para canciones, enlaces y reseñas) con doble escritura al JSON. | scraper/recoger.py, scraper/enriquecer.py, scraper/clasificar.py, scraper/candidatos_io.py | En una carga de humo, discos queda idéntico por las dos vías. | pendiente |
+| N9.102-P5 | artistas, portadas, informe, referencias y auditoría leen y escriben el almacén; artistas se separa en cuatro trabajos con su contrato. | scraper/artistas.py, scraper/portadas.py, scraper/informe.py, scraper/referencias.py, scraper/auditoria.py, scraper/util.py | Resultados iguales a los de JSON sobre la muestra; pruebas de artistas y portadas en verde. | pendiente |
+| N9.102-P6 | Partir web.py en un paquete exportar/ que lee solo del almacén y escribe en una carpeta de construcción; publicar.yml baja el almacén y construye. | scraper/web.py, scraper/exportar/, .github/workflows/publicar.yml | web.mjs y vivo.mjs verdes y diff de site/ sin diferencias de contenido. | pendiente |
+| N9.102-P7 | pipeline.py solo orquesta; estado en tabla ejecucion; almacen.subir/bajar a Releases con rama almacen de respaldo sustituyen git_guardar y punto de control; semanal.yml restaura y sube el almacén. | scraper/pipeline.py, scraper/punto_control.py, .github/workflows/semanal.yml | Prueba de corte durante la subida y la de P8. | pendiente |
+| N9.102-P8 | Prueba «cortar en cada fase y reanudar»: 14 fases × 3 puntos con SIGTERM y SIGKILL sobre una base de muestra. | tests/test_reanudar.py, tests/fixtures/almacen_muestra.db | El almacén final es idéntico por hash al de una ejecución sin cortes y ninguna fase hecha se repite. | pendiente |
+| N9.102-P9 | pruebas.yml y publicar-rama.yml usan la base de muestra en lugar de superponer 20.000 ficheros; se quita unir_main del flujo. | .github/workflows/pruebas.yml, .github/workflows/publicar-rama.yml | Las pruebas corren sin fetch datos y la fusión automática sigue funcionando. | pendiente |
+| N9.102-P10 | Quitar la doble escritura y borrar JSON de datos, ~19.000 ficheros derivados de site/ en datos, unir_main, candidatos_io, probar y ramas.sincronizar; reiniciar datos como rama sin historial. | scraper/, data/config.yaml, tests/test_separacion_codigo_datos.py | Ningún JSON de datos ni site/data en commits nuevos y la rama datos tiene menos de 2.000 ficheros. | pendiente |
+| N9.102-P11 | Partir validar.py en un paquete validar/ por capa con las comprobaciones como consultas. | scraper/validar/ | Mismo validacion.json antes y después y menor tiempo de ejecución. | pendiente |
+| N9.102-P12 | Revisar docs/referencias, estado-del-arte y capturas: qué hace falta en la rama; corregir el comentario obsoleto de data/candidatos en config.yaml; revisar mejoras.py y verificacion.py. | data/config.yaml, .gitignore | La rama datos no contiene copias de referencias externas y test_docs.py sigue verde. | pendiente |

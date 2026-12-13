@@ -7,9 +7,9 @@ la tarea precisa está en docs/arquitectura.md (N9.85). Se puede probar con un t
 from __future__ import annotations
 
 import gzip
-import gzip
 import json
 import lzma
+import datetime as dt
 import os
 import sys
 from collections import defaultdict
@@ -18,34 +18,55 @@ from collections.abc import Iterator
 from .util import normalizar
 
 
-def lineas_volcado(ruta: str, trozo: int = 1 << 20) -> Iterator[dict]:
-    """Release-groups de un `release-group.tar.xz` (o de un trozo inicial de él: la última línea cortada se ignora)."""
+BASE = "https://data.metabrainz.org/pub/musicbrainz/data/json-dumps/"
+
+
+def lineas_flujo(f, trozo: int = 1 << 20, exigir_fin: bool = False) -> Iterator[dict]:
+    """Release-groups de un `release-group.tar.xz` leído de cualquier objeto con `.read(n)` (un fichero o la respuesta de `Navegador.flujo().raw`).
+    La última línea cortada de un trozo inicial se ignora; con `exigir_fin` un flujo que acaba antes del final del xz es un error (descarga cortada)."""
     dec = lzma.LZMADecompressor()
     resto = b""
+    fin = False
+    while True:
+        datos = f.read(trozo)
+        if not datos:
+            break
+        try:
+            bloque = dec.decompress(datos)
+        except lzma.LZMAError:
+            if exigir_fin:
+                raise
+            break
+        resto += bloque
+        *completas, resto = resto.split(b"\n")
+        for linea in completas:
+            i = linea.find(b"{")           # la primera línea lleva la cabecera del tar delante
+            if i >= 0:
+                try:
+                    yield json.loads(linea[i:])
+                except ValueError:
+                    continue
+        if dec.eof:
+            fin = True
+            break
+    if exigir_fin and not fin:
+        raise ConnectionError("el volcado se cortó antes de terminar (flujo xz incompleto)")
+
+
+def lineas_volcado(ruta: str, trozo: int = 1 << 20) -> Iterator[dict]:
+    """Release-groups de un `release-group.tar.xz` (o de un trozo inicial de él: la última línea cortada se ignora)."""
     with open(ruta, "rb") as f:
-        while True:
-            datos = f.read(trozo)
-            if not datos:
-                break
-            try:
-                bloque = dec.decompress(datos)
-            except lzma.LZMAError:
-                break
-            resto += bloque
-            *completas, resto = resto.split(b"\n")
-            for linea in completas:
-                i = linea.find(b"{")           # la primera línea lleva la cabecera del tar delante
-                if i >= 0:
-                    try:
-                        yield json.loads(linea[i:])
-                    except ValueError:
-                        continue
-            if dec.eof:
-                break
+        yield from lineas_flujo(f, trozo)
 
 
 def nombre_credito(rg: dict) -> str:
     return "".join((a.get("name") or "") + (a.get("joinphrase") or "") for a in rg.get("artist-credit", []))
+
+
+def _credito_corto(rg: dict) -> list[dict]:
+    """El crédito sin lo que no se usa (alias, fechas del artista…): lo único que lee `_elegir` y `buscar_local` es nombre, unión e id."""
+    return [{"name": a.get("name"), "joinphrase": a.get("joinphrase"), "artist": {"id": (a.get("artist") or {}).get("id")}}
+            for a in rg.get("artist-credit", [])]
 
 
 def indexar(rgs) -> dict[tuple[str, str], list[dict]]:
@@ -53,7 +74,7 @@ def indexar(rgs) -> dict[tuple[str, str], list[dict]]:
     idx: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for r in rgs:
         idx[(normalizar(r.get("title")), normalizar(nombre_credito(r)))].append({
-            "id": r["id"], "title": r.get("title"), "artist-credit": r.get("artist-credit", []),
+            "id": r["id"], "title": r.get("title"), "artist-credit": _credito_corto(r),
             "primary-type": r.get("primary-type"), "secondary-types": r.get("secondary-types", []),
             "first-release-date": r.get("first-release-date")})
     return idx
@@ -90,14 +111,101 @@ def buscar_local(idx: dict, artista: str, titulo: str, elegir) -> dict | None:
     if not mejor:
         return None
     return {"rg": mejor["id"], "titulo": mejor.get("title"), "artista": nombre_credito(mejor),
-            "artistas_id": [a["artist"]["id"] for a in mejor.get("artist-credit", []) if a.get("artist")],
+            "artistas_id": [a["artist"]["id"] for a in mejor.get("artist-credit", []) if (a.get("artist") or {}).get("id")],
             "tipo": mejor.get("primary-type"), "tipos_secundarios": mejor.get("secondary-types", []),
             "primera_fecha": mejor.get("first-release-date"), "puntuacion": round(puntos, 3)}
 
 
+# ---------------------------------------------------------------- descarga en streaming y construcción del índice (workflow volcados.yml)
+def _cfg() -> dict:
+    from .config import cargar_config
+    c = cargar_config()
+    return {"volcados": c.get("volcados") or {}, "ruta": (c.get("rutas") or {}).get("indice_volcado_mb", "data/cache/volcado_mb.jsonl.gz"), "config": c}
+
+
+def pasa_filtro(rg: dict, desde_anio: int, tipos: set[str]) -> bool:
+    """Álbumes/EP de `desde_anio` en adelante (o sin fecha: puede ser un disco anunciado). Singles, directos aparte, etc. fuera por tipo."""
+    if tipos and (rg.get("primary-type") or "") not in tipos:
+        return False
+    f = (rg.get("first-release-date") or "")[:4]
+    return not f.isdigit() or int(f) >= desde_anio
+
+
+def escribir_reducido(rgs, ruta_salida: str, desde_anio: int = 0, tipos: set[str] | None = None) -> tuple[int, int]:
+    """Escribe el índice reducido SIN guardarlo entero en memoria (el volcado completo tiene millones de filas): una línea por
+    release-group que pasa el filtro, con el mismo formato que `guardar_indice` (se lee con `cargar_indice`). Atómico. Devuelve (leídos, guardados)."""
+    os.makedirs(os.path.dirname(ruta_salida) or ".", exist_ok=True)
+    tmp = ruta_salida + ".tmp"
+    leidos = guardados = 0
+    with gzip.open(tmp, "wt", encoding="utf-8", compresslevel=6) as f:
+        for r in rgs:
+            leidos += 1
+            if not r.get("id") or not pasa_filtro(r, desde_anio, tipos or set()):
+                continue
+            fila = {"id": r["id"], "title": r.get("title"), "artist-credit": _credito_corto(r), "primary-type": r.get("primary-type"),
+                    "secondary-types": r.get("secondary-types", []), "first-release-date": r.get("first-release-date")}
+            f.write(json.dumps(fila, ensure_ascii=False, separators=(",", ":")) + "\n")
+            guardados += 1
+    os.replace(tmp, ruta_salida)
+    return leidos, guardados
+
+
+def ultimo_volcado(nav) -> str:
+    return nav.get(BASE + "LATEST", usar_cache=False).texto.strip()
+
+
+def descargar(forzar: bool = False) -> int:
+    """Baja el último `release-group.tar.xz`, construye el índice y deja `<índice>.meta.json` con el volcado usado.
+    No sustituye un índice bueno por uno cortado: si la descarga se corta o salen menos filas que `volcados.minimo_guardados`, falla."""
+    from .config import RAIZ, ruta
+    from .http import Navegador, guardar_json
+    c = _cfg()
+    v = c["volcados"]
+    destino = ruta(c["ruta"])
+    nav = Navegador(c["config"], RAIZ)
+    ultimo = ultimo_volcado(nav)
+    meta_p = destino + ".meta.json"
+    if not forzar and os.path.exists(destino) and os.path.exists(meta_p):
+        try:
+            if json.load(open(meta_p, encoding="utf-8")).get("volcado") == ultimo:
+                print(f"El índice ya es del volcado {ultimo}: nada que hacer.", flush=True)
+                return 0
+        except (ValueError, OSError):
+            pass
+    desde_anio = int(v.get("desde_anio", 2023))
+    tipos = set(v.get("tipos") or ["Album", "EP"])
+    url = f"{BASE}{ultimo}/{v.get('fichero', 'release-group.tar.xz')}"
+    print(f"Descargando {url} (streaming; índice: {desde_anio}+ · {sorted(tipos)})", flush=True)
+    r = nav.flujo(url)
+    try:
+        leidos, guardados = escribir_reducido(lineas_flujo(r.raw, exigir_fin=True), destino + ".nuevo", desde_anio, tipos)
+    finally:
+        r.close()
+    minimo = int(v.get("minimo_guardados", 100000))
+    if guardados < minimo:
+        os.remove(destino + ".nuevo")
+        print(f"!! Solo {guardados} release-groups guardados (mínimo {minimo}): no se sustituye el índice.", flush=True)
+        return 1
+    os.replace(destino + ".nuevo", destino)
+    guardar_json(meta_p, {"volcado": ultimo, "fecha": dt.date.today().isoformat(), "leidos": leidos, "guardados": guardados,
+                          "desde_anio": desde_anio, "tipos": sorted(tipos), "bytes": os.path.getsize(destino)}, ensure_ascii=False, indent=1)
+    print(f"Índice listo: {guardados} de {leidos} release-groups ({os.path.getsize(destino) / 1e6:.0f} MB) · volcado {ultimo}", flush=True)
+    return 0
+
+
 def main(args: list[str]) -> int:
-    """reducir <release-group.tar.xz> <indice.jsonl.gz>   ·   medir <indice.jsonl.gz> <data/cache/musicbrainz.json>
+    """descargar [--forzar]   ·   ultimo   ·   construir <volcado.tar.xz> <salida> [año]   ·   reducir <release-group.tar.xz> <indice.jsonl.gz>   ·   medir <indice.jsonl.gz> <data/cache/musicbrainz.json>
     (medir: de las parejas ya conocidas por la API, cuántas da el índice y con el mismo MBID; no llama a la red)."""
+    if args and args[0] == "descargar":
+        return descargar("--forzar" in args)
+    if args and args[0] == "ultimo":
+        from .config import RAIZ
+        from .http import Navegador
+        print(ultimo_volcado(Navegador(_cfg()["config"], RAIZ)))
+        return 0
+    if args and args[0] == "construir" and 3 <= len(args) <= 4:       # el uso de antes: construir <volcado.tar.xz> <salida> [año]
+        print(construir(args[1], args[2], int(args[3]) if len(args) > 3 else 2025), "release-groups indexados")
+        return 0
     if len(args) == 3 and args[0] == "reducir":
         print(f"{guardar_indice(indexar(lineas_volcado(args[1])), args[2])} release-groups guardados en {args[2]}")
         return 0
@@ -120,9 +228,6 @@ def main(args: list[str]) -> int:
     return 2
 
 
-if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
-
 
 class Indice:
     """Índice local para `MusicBrainz.buscar` (N9.81-H): solo aciertos exactos por (título, artista) normalizados; la similitud la
@@ -143,10 +248,15 @@ class Indice:
 
     @classmethod
     def cargar(cls, ruta: str) -> "Indice":
+        """Lee el índice en cualquiera de sus dos formatos: una lista JSON (`Indice.guardar`) o JSONL, una línea por release-group
+        (`escribir_reducido`, el que construye `volcados.yml` en streaming)."""
         with gzip.open(ruta, "rt", encoding="utf-8") as f:
+            primero = f.read(1)
+            f.seek(0)
+            filas = json.load(f) if primero == "[" else (json.loads(linea) for linea in f if linea.strip())
             return cls(indexar({"id": r["id"], "title": r.get("title"), "artist-credit": r.get("artist-credit", []),
                                 "primary-type": r.get("primary-type"), "secondary-types": r.get("secondary-types", []),
-                                "first-release-date": r.get("first-release-date")} for r in json.load(f)))
+                                "first-release-date": r.get("first-release-date")} for r in filas))
 
 
 def construir(volcado: str, salida: str, desde_anio: int = 2025) -> int:
@@ -159,5 +269,4 @@ def construir(volcado: str, salida: str, desde_anio: int = 2025) -> int:
 
 
 if __name__ == "__main__":
-    import sys
-    print(construir(sys.argv[1], sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 2025), "release-groups indexados")
+    sys.exit(main(sys.argv[1:]))

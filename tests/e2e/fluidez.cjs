@@ -124,7 +124,7 @@ function analizar(frames) {
   const listo = (p, n = 20) => p.waitForFunction(m => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelectorAll('#contenido .tarjeta').length >= m, n, { timeout: 90000 });
   const recoger = async p => { const f = await p.evaluate(() => ({ frames: __f.frames.slice(), rec: __f.rec, recK: __f.recK, loafMax: __f.loafMax, cls: __f.cls, lcp: __f.lcp, fcp: __f.fcp, ev: __f.evMax, ficha: __f.ficha })); return { ...f, ...analizar(f.frames) }; };
 
-  const corridas = { carga_fria: [], recarga: [], navegacion: [], scroll_rapido: [] };
+  const corridas = { carga_fria: [], recarga: [], navegacion: [], scroll_rapido: [], scroll_normal: [] };
   for (let k = 0; k < VECES; k++) {
     // 1. carga en frío (4G) y 2. recarga
     { const { ctx, p, cov } = await abrir(true); const t0 = Date.now();
@@ -162,6 +162,16 @@ function analizar(frames) {
       const r = await recoger(p);
       corridas.scroll_rapido.push({ pintadas_250ms_pct: cob[250], pintadas_1s_pct: cob[1000], pintadas_3s_pct: cob[3000], visibles: cob.vis250, portadas: cov.n, portadas_kb: cov.kb, loaf_ms: Math.round(r.loafMax) });
       await ctx.close(); }
+    // 5. N9.91: desplazamiento a ritmo NORMAL (1.200 px/s durante 3,3 s, como un dedo que lee). Lo que se ve es la fracción del tiempo con portadas a la vista aún sin pintar
+    //    (con el cargador de 40 % y 150 ms de N9.94 salía 15–31 %; con el «lazy» nativo y con el actual, 0) y el tiempo máximo que una portada visible espera.
+    { const { ctx, p, c, cov } = await abrir(false); await p.goto(BASE); await listo(p, 60); await p.waitForTimeout(2500);
+      await p.evaluate(() => { scrollTo(0, 0); }); await p.waitForTimeout(500); await p.evaluate(() => __f.reset());
+      const ini = Date.now(); let ult = ini; while (Date.now() - ini < 3300) { await new Promise(r => setTimeout(r, 16)); const a = Date.now(), dt = (a - ult) / 1000; ult = a; await c.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 200, y: 400, deltaX: 0, deltaY: 1200 * dt }); }
+      await p.waitForTimeout(1500);
+      const r = await recoger(p); let sinT = 0, visT = 0, racha = 0, rachaMax = 0;
+      for (let i = 0; i < r.frames.length - 1; i++) { const f = r.frames[i], dt = r.frames[i + 1].t - f.t; sinT += (f.vis - f.pint) * dt; visT += f.vis * dt; if (f.vis > f.pint) { racha += dt; rachaMax = Math.max(rachaMax, racha); } else racha = 0; }
+      corridas.scroll_normal.push({ sin_pintar_pct: visT ? Math.round(100 * sinT / visT) : 0, espera_max_ms: Math.round(rachaMax), en_blanco: Math.max(...r.frames.map(f => f.n === 0 ? 1 : 0)) });
+      await ctx.close(); }
   }
   // resumen: mediana en lo que depende del reloj; el peor caso en los contadores
   const M = (xs, c) => mediana(xs.map(x => x[c])), X = (xs, c) => Math.max(...xs.map(x => x[c])), N = (xs, c) => Math.min(...xs.map(x => x[c]));
@@ -174,6 +184,7 @@ function analizar(frames) {
     volver_recreadas: X(nv, 'volver_recreadas'), volver_destellos: X(nv, 'volver_destellos'), volver_loaf_ms: M(nv, 'volver_loaf_ms'), volver_rotas: X(nv, 'volver_rotas'), evento_max_ms: M(nv, 'evento_max_ms') };
   E.scroll_rapido = { pintadas_250ms_pct: N(sc, 'pintadas_250ms_pct'), pintadas_1s_pct: N(sc, 'pintadas_1s_pct'), pintadas_3s_pct: N(sc, 'pintadas_3s_pct'), visibles: M(sc, 'visibles'),
     portadas_pedidas: M(sc, 'portadas'), portadas_kb: M(sc, 'portadas_kb'), loaf_ms: M(sc, 'loaf_ms') };
+  E.scroll_normal = { sin_pintar_pct: X(corridas.scroll_normal, 'sin_pintar_pct'), espera_max_ms: X(corridas.scroll_normal, 'espera_max_ms'), en_blanco: X(corridas.scroll_normal, 'en_blanco') };
   R.crudo = corridas;
   await b.close(); if (srv) srv.close();
 
@@ -193,6 +204,9 @@ function analizar(frames) {
     ['fluidez_scroll_1s_pct_min', E.scroll_rapido.pintadas_1s_pct, 'min', '% de portadas visibles pintadas a 1 s'],
     ['fluidez_scroll_3s_pct_min', E.scroll_rapido.pintadas_3s_pct, 'min', '% de portadas visibles pintadas a 3 s'],
     ['fluidez_scroll_kb_max', E.scroll_rapido.portadas_kb, 'max', 'KB de portadas bajadas en el scroll rápido'],
+    ['fluidez_scroll_normal_sin_pintar_pct_max', E.scroll_normal.sin_pintar_pct, 'max', '% del tiempo con portadas a la vista sin pintar al desplazarse a ritmo normal'],
+    ['fluidez_scroll_normal_espera_ms_max', E.scroll_normal.espera_max_ms, 'max', 'tiempo máximo seguido con alguna portada visible sin pintar al desplazarse a ritmo normal (ms)'],
+    ['fluidez_en_blanco_max', E.scroll_normal.en_blanco, 'max', 'fotogramas con la lista vacía (en blanco) al desplazarse'],
     ['fluidez_loaf_ms_max', Math.max(E.navegacion.cerrar_loaf_ms, E.navegacion.volver_loaf_ms, E.navegacion.artista_loaf_ms), 'max', 'LoAF máximo por acción (ms)'],
     ['fluidez_ficha_portada_ms_max', E.navegacion.ficha_portada_pintada_ms, 'max', 'ficha: portada pintada tras el toque (ms)'],
     ['fluidez_evento_ms_max', E.navegacion.evento_max_ms, 'max', 'clic más lento (Event Timing, ms)'],

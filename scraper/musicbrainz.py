@@ -31,13 +31,14 @@ def _mismo_apellido_e_inicial(a: str, b: str) -> bool:
 
 class MusicBrainz:
     def __init__(self, nav: Navegador, ruta_cache: str, umbral: float = 0.86, dias_reintento: int = 10,
-                 dispersion_dias: int = 0, factor_reintento_max: int = 1, local=None):
+                 dispersion_dias: int = 0, factor_reintento_max: int = 1, local=None, max_llamadas: int = 0):
         self.dias_reintento = dias_reintento
         # N9.81-H: cada «no encontrado» seguido de otro duplica la espera (10-20 días, 20-40, 40-80…) hasta ×factor_reintento_max;
         # 1 = como antes. `intentos` es una clave nueva y opcional: las entradas guardadas sin ella cuentan como 1.
         self.factor_reintento_max = max(1, int(factor_reintento_max))
         self.local = local                  # índice local del volcado (volcado_mb.Indice) o None: se mira ANTES de la API
         self.desde_local = 0
+        self.max_llamadas = max_llamadas    # modo humo: tope de llamadas reales por ejecución (0 = sin tope)
         self.seg_en_get = 0.0               # tiempo total dentro de nav.get (espera de intervalo + red + reintentos), sumado de todos los hilos
         self.dispersion_dias = dispersion_dias          # caducidad de «no encontrado» = dias_reintento + 0..dispersion (fija por disco)
         self.nav = nav
@@ -66,6 +67,8 @@ class MusicBrainz:
     def _json(self, ruta: str) -> dict | None:
         if self.bloqueado:
             return None
+        if self.max_llamadas and self.llamadas_reales >= self.max_llamadas:
+            return None                     # tope alcanzado (modo humo): como un fallo de red, no se guarda nada
         t0 = time.time()
         try:
             r = self.nav.get(API + ruta, usar_cache=True, acepta="application/json")

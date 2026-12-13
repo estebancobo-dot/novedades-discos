@@ -68,3 +68,56 @@ def test_disco_solo_de_fuente_prohibida():
     assert r["estado"] == "fallo" and r["valor"] == 1
     c.estado_fuentes = {"fuentes": {"hh": {"estado": "ok"}}}
     assert validar.COMPROBACIONES["disco_solo_de_fuente_prohibida"](c)["estado"] == "ok"
+
+
+# ---------------------------------------------------------------- salud de las fuentes (N9.81-F, 13-dic-2026)
+def _discos_con_fechas(i, fechas):
+    return [{"fuentes": [{"id": i, "fecha": f}]} for f in fechas]
+
+
+def test_frescura_holler_falla_y_melodicrock_avisa():
+    """F1-36 / F2-30: holler parada 13 meses falla; una revista con cadencia mensual que lleva 100 días sin nada, avisa."""
+    hoy = dt.date(2026, 12, 13)
+    discos = (_discos_con_fechas("holler", ["2025-09-01", "2025-09-15", "2025-10-01", "2025-10-28", "2025-11-11"]) +
+              _discos_con_fechas("melodicrock", ["2026-01-01", "2026-02-01", "2026-03-01", "2026-04-01", "2026-09-01"]) +
+              _discos_con_fechas("viva", ["2026-11-01", "2026-11-20", "2026-12-01", "2026-12-10"]))
+    f = {i: {"activa": True, "rol": "resena"} for i in ("holler", "melodicrock", "viva")}
+    avisos, fallos = validar.fuentes_sin_frescura(discos, f, hoy)
+    assert any(x.startswith("holler") for x in fallos) and any(x.startswith("melodicrock") for x in avisos)
+    assert not any("viva" in x for x in avisos + fallos)
+    f["holler"]["activa"] = False                                   # apagada: ya no se vigila
+    assert not validar.fuentes_sin_frescura(discos, f, hoy)[1]
+    r = validar.COMPROBACIONES["frescura_fuente"](_c(discos, {i: {**v, "activa": True} for i, v in f.items()}))
+    assert r["estado"] in ("aviso", "fallo")
+
+
+def test_caida_de_items_con_lecturas_simuladas():
+    """F3-04 / F1-43: yearendlists pasa de ~30.000 a 2 items: salta; una fuente estable no."""
+    est = {"yearendlists": {"historial_items": [["completa", 32895], ["completa", 31000], ["completa", 2]]},
+           "estable": {"historial_items": [["incremental", 40], ["incremental", 38], ["incremental", 41]]},
+           "marcada": {"aviso_caida": "3 items frente a una media de 50", "historial_items": []}}
+    mal = validar.caidas_de_items(est, {})
+    assert [m.split(":")[0] for m in mal] == ["yearendlists", "marcada"]
+    c = _c([], {})
+    c.estado_fuentes = {"fuentes": est}
+    assert validar.COMPROBACIONES["caida_de_items"](c)["estado"] == "aviso"
+
+
+def test_acierto_casi_nulo_senala_a_quietus_dyingscene_blabbermouth():
+    est = {"quietus": {"items": 1, "leidas": 32}, "dyingscene": {"items": 0, "leidas": 10}, "blabbermouth": {"items": 0, "leidas": 30},
+           "bueno": {"items": 30, "leidas": 100}, "pocas": {"items": 0, "leidas": 3}, "scm_noticias": {"items": 1, "leidas": 1000}}
+    f = {"scm_noticias": {"acierto_minimo": 0.0005}}
+    mal = validar.aciertos_bajos(est, f)
+    assert sorted(m.split(":")[0] for m in mal) == ["blabbermouth", "dyingscene", "quietus"]
+
+
+def test_url_del_anio_en_curso():
+    f = {"scm_radar": {"anio_escrito": "x", "urls": ["https://x/for-2026/"]}, "otra": {"urls": ["https://x/"]}}
+    assert validar.sin_url_del_anio(f, dt.date(2026, 12, 13)) == []
+    assert validar.sin_url_del_anio(f, dt.date(2027, 1, 5))[0].startswith("scm_radar")      # en enero hay que añadir la de 2027
+
+
+def test_terminos_faltan_y_se_ven():
+    f = {"a": {"activa": True, "lector": "rss"}, "b": {"activa": True, "lector": "texto"}, "c": {"activa": False, "lector": "rss"},
+         "radar_deezer": {"activa": True, "lector": "radar_deezer"}}
+    assert validar.terminos_que_faltan(f, [{"fuentes": "a x"}]) == ["b"]

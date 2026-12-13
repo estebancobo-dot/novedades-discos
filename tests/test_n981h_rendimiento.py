@@ -169,7 +169,7 @@ def test_migrar_parte_el_fichero_unico_en_trozos(tmp_path):
     with open(p, "w") as f:
         json.dump([{"id": "a", "fecha": "2026-01-02"}, {"id": "b", "fecha": "2026-02-02"}, {"id": "c"}], f)
     assert candidatos_io.migrar(p) and not os.path.exists(p)
-    assert sorted(os.listdir(candidatos_io.carpeta(p))) == ["2026-01.json", "2026-02.json", "sin-fecha.json"]
+    assert sorted(os.listdir(candidatos_io.carpeta(p))) == ["2026-01.jsonl.gz", "2026-02.jsonl.gz", "sin-fecha.jsonl.gz"]
     assert not candidatos_io.migrar(p)
 
 

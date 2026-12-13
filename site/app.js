@@ -332,8 +332,9 @@ window.portadaFallida = portadaFallida;
 // ------------------------------------------------------------ N9.94 (F6): cargador de portadas
 // Antes cada portada era «loading=lazy» del navegador: al lanzar el dedo se pedían todas las que se pasaban a toda velocidad (el 83–87 % acababa fuera de
 // pantalla) y las que se quedaban a la vista hacían cola detrás. Ahora la imagen no lleva «src» (solo «data-src»): se pide cuando lleva ESPERA_PORTADA ms
-// dentro de una banda del 40 % de la pantalla alrededor de lo visible (lo que se pasa de largo no se pide) y, si sale de la banda a medio bajar, se cancela.
-const ESPERA_PORTADA = 150;
+// dentro de una banda del 200 % de la pantalla (≈ 1.500 px, como el «lazy» nativo de Chrome) alrededor de lo visible y, si sale de la banda a medio bajar, se cancela.
+// N9.91 (medido con fotogramas): con 40 % y 150 ms las portadas llegaban TARDE al desplazarse a ritmo normal (mediana 133 ms y 31 % del tiempo sin pintar con 400 ms de latencia; antes 0): la banda ha de ser ancha y sin espera.
+const ESPERA_PORTADA = 0;
 const ESPERANDO = new Map();        // img → temporizador
 function pedirPortada(im) {
   if (!im.isConnected || im.dataset.src === undefined) return;
@@ -353,7 +354,7 @@ const OBSERVADOR_PORTADAS = "IntersectionObserver" in window ? new IntersectionO
     if (e.isIntersecting) { if (im.dataset.src !== undefined && !ESPERANDO.has(im) && !(im.dataset.cargando)) ESPERANDO.set(im, setTimeout(() => { ESPERANDO.delete(im); pedirPortada(im); }, ESPERA_PORTADA)); }
     else { clearTimeout(ESPERANDO.get(im)); ESPERANDO.delete(im); soltarPortada(im); }
   }
-}, { rootMargin: "40% 0px" }) : null;
+}, { rootMargin: "200% 0px" }) : null;
 function registrarPortadas(raiz) {
   const ims = raiz.matches?.("img[data-src]") ? [raiz] : raiz.querySelectorAll ? raiz.querySelectorAll("img[data-src]") : [];
   for (const im of ims) { if (OBSERVADOR_PORTADAS) OBSERVADOR_PORTADAS.observe(im); else pedirPortada(im); }
@@ -918,7 +919,7 @@ function claveRespaldo(n) {
 const claveArtista = n => norm(n).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || claveRespaldo(n);     // = clave_archivo() de web.py
 function datosArtista(nombre) {
   const k = claveArtista(nombre);
-  if (!k) return Promise.resolve(null);
+  if (!k) { ARTISTAS.set(k, null); return Promise.resolve(null); }      // sin letras latinas (p. ej. «@»): sin fichero; null (no «undefined») para que pintarArtista no repinte sin fin
   if (!ARTISTAS.has(k)) ARTISTAS.set(k, fetch(`data/artistas/${k}.json`).then(r => r.ok ? r.json() : r.status === 404 ? { artistas: [], d: [] } : null)       // 404 = sin ficha (no es un fallo); otro error o sin red = null → aviso con «Reintentar»
     .catch(() => null)
     .then(x => { ARTISTAS.set(k, x); return x; }));
@@ -1635,7 +1636,7 @@ function aniosNecesarios() {
 // inicio ni los años enteros de discos. `inicio.json` se pide después (INICIO_PENDIENTE), solo cuando se sale de la página del artista.
 const ARTISTA_PROBADO = new Set(), ARTISTA_LISTO = new Set();
 let INICIO_PENDIENTE = false, INICIO_PROMESA = null;
-const artistaLocal = () => !!estado.artista && ARTISTA_LISTO.has(claveArtista(estado.artista));
+const artistaLocal = () => !!estado.artista && (ARTISTA_LISTO.has(claveArtista(estado.artista)));
 function mezclarDiscos(ds) {
   const nuevos = ds.filter(d => !POR_ID[d.id]); normalizar(nuevos);
   for (const d of nuevos) { POR_ID[d.id] = d; DATOS.discos.push(d); }

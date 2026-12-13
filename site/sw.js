@@ -2,10 +2,22 @@
 // N9.94 (F8): el «cascarón» (página, código, estilos, textos, iconos) se sirve al instante de lo guardado y se actualiza detrás (stale-while-revalidate):
 // pasados los 10 min de caché de GitHub Pages la recarga ya no espera una ida y vuelta por archivo. index.html lleva app.js?v=<hash> y styles.css?v=<hash>
 // (scraper/web.py), así que una página guardada pide siempre los archivos con los que se publicó: nunca se mezclan versiones.
-const VERSION = "v13";
-const CARCASA = ["./", "index.html", "app.js", "styles.css", "manifest.webmanifest", "icono-192.png", "icono-512.png", "i18n/es.json", "i18n/en.json"];
+const VERSION = "v14";
+const CARCASA = ["manifest.webmanifest", "icono-192.png", "icono-512.png", "i18n/es.json", "i18n/en.json"];
+// index.html pide «app.js?v=<hash>» y «styles.css?v=<hash>»: se precachean con el hash REAL (el de la página que se acaba de bajar). Sin eso, la primera visita sin red
+// no encontraba «app.js?v=…» y la web quedaba rota. Al guardar una versión nueva se borra la anterior del mismo archivo (la caché no crece con cada despliegue).
+async function instalar() {
+  const c = await caches.open(VERSION), pagina = await fetch("./", { cache: "reload" }), html = pagina.ok ? await pagina.clone().text() : "";
+  const lista = [...CARCASA];
+  for (const n of ["app.js", "styles.css"]) { const m = html.match(new RegExp(n.replace(".", "\\.") + "\\?v=[0-9a-f]+")); lista.push(m ? m[0] : n); }
+  if (pagina.ok && !pagina.redirected) await c.put(new Request(new URL("./", self.registration.scope).href), pagina);
+  await c.addAll(lista.map(u => new Request(u, { cache: "reload" })));
+}
+async function olvidarViejas(c, url) {
+  for (const k of await c.keys()) { const u = new URL(k.url); if (u.pathname === url.pathname && u.search !== url.search) await c.delete(k); }
+}
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CARCASA)).then(() => self.skipWaiting()));
+  e.waitUntil(instalar().then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k))))
@@ -19,7 +31,7 @@ self.addEventListener("fetch", e => {
   if (cascaron) {
     const clave = /\/(index\.html)?$/.test(url.pathname) ? new Request(url.origin + url.pathname) : e.request;
     e.respondWith(caches.open(VERSION).then(c => c.match(clave).then(guardado => {
-      const red = fetch(e.request).then(r => { if (r.ok && !r.redirected) c.put(clave, r.clone()); return r; });
+      const red = fetch(e.request).then(r => { if (r.ok && !r.redirected) { const copia = r.clone(); c.put(clave, copia).then(() => olvidarViejas(c, url)); } return r; });
       if (guardado) { e.waitUntil(red.catch(() => {})); return guardado; }
       return red.catch(() => c.match(clave));
     })));
