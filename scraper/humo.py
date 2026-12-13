@@ -86,8 +86,8 @@ def validar_fuentes(datos: dict, h: dict) -> list[str]:
 class Superposicion:
     """Escribe en disco la config y las fuentes de humo y las restaura siempre al salir (copia en data/.humo_original_* por si el proceso muere)."""
 
-    def __init__(self, raiz: str = RAIZ):
-        self.raiz = raiz
+    def __init__(self, raiz: str | None = None):
+        self.raiz = raiz or RAIZ          # se lee al crear (no al definir la clase): las pruebas cambian RAIZ y no deben tocar la config real
         self.copias: dict[str, str] = {}
 
     def _copia(self, rel: str) -> str:
