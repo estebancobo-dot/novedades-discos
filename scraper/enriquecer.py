@@ -20,6 +20,8 @@ from collections import Counter
 
 from .clasificar import Taxonomia, cargar_mapeo, clasificar_disco
 from . import candidatos_io
+from . import cache_almacen
+from .cache_almacen import registro_guardado as _registro_guardado
 from .config import RAIZ, cargar_config, cargar_yaml, ruta
 from .resenas import fusionar_resenas, leer_agregador
 from .http import Bloqueado, Navegador, Prohibido, guardar_json
@@ -299,14 +301,9 @@ class Extras:
 
     def _guardada(self, url: str) -> dict | None:
         """La respuesta de una petición anterior guardada en data/cache/http (sin mirar su edad)."""
-        ruta_cache = getattr(self.nav, "_ruta_cache", None)
-        p = ruta_cache(url) if ruta_cache else None
-        if not p or not os.path.exists(p):
-            return None
+        r = _registro_guardado(self.nav, url)
         try:
-            with open(p, encoding="utf-8") as f:
-                r = json.load(f)
-            return json.loads(r["texto"]) if r.get("estado") == 200 else None
+            return json.loads(r["texto"]) if r and r.get("estado") == 200 else None
         except (ValueError, KeyError, TypeError):
             return None
 
@@ -462,7 +459,7 @@ def main():
     mapeo = cargar_mapeo(ruta(R["mapeo_etiquetas"]))
     nav = Navegador(config, RAIZ)
     ex = Extras(nav, cfg, ruta(R["cache_etiquetas_extra"]))
-    mb = json.load(open(ruta(R["cache_musicbrainz"]), encoding="utf-8"))
+    mb = cache_almacen.musicbrainz(config)        # N9.102-P3: del almacén (o del JSON si está apagado)
     p = ruta(R["candidatos"])
     candidatos = candidatos_io.leer(p)
     artistas_de = {v["rg"]: v.get("artistas_id", []) for k, v in mb.items() if k.startswith("rg:") and v.get("rg")}

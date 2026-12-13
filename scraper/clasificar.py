@@ -24,23 +24,40 @@ from .http import guardar_json
 from .consolidar import ampliaciones, motivo_no_nuevo, unir_duplicados
 from .util import normalizar
 
-# Puntos por origen de la etiqueta: los de data/taxonomia.yaml (reglas.pesos_origen); estos, si faltan.
-PESOS = {"fuente": 3, "bandcamp": 2, "musicbrainz_top": 2, "musicbrainz": 1, "descripcion": 2, "categoria": 1,
-         "discogs": 3, "wikidata": 2, "lastfm": 2, "itunes": 1, "deezer": 2, "theaudiodb": 1}
-# T-C5: por defecto; se cambian en data/taxonomia.yaml → reglas (etiqueta_largo_max, separadores_etiqueta, desempate)
-LARGO_MAX_ETIQUETA = 40
-SEPARADORES_ETIQUETA = r"\s*(?:,|;|/| and | & |\+)\s*"
-CAMPOS_CSV = ["etiqueta", "subgenero", "origen", "fecha", "veces", "ejemplo", "nota"]
+# N9.102-2.5: pesos, umbrales y demás política viven en data/clasificacion.yaml (nada de cifras en el código).
+RUTA_POLITICA = "data/clasificacion.yaml"
+MODELOS = ("puntos", "evidencias")
+# 2.2: el mapeo crece con columnas nuevas al final; un CSV antiguo sin ellas se lee igual (valor vacío).
+CAMPOS_CSV = ["etiqueta", "subgenero", "origen", "fecha", "veces", "ejemplo", "nota", "tipo", "familia", "confianza"]
+SIN_RESOLVER = ("pendiente", "", "ninguno")
+
+
+def cargar_politica(p: str | None = None) -> dict:
+    """data/clasificacion.yaml (o `p`). Si el fichero no existe devuelve {}: Taxonomia fallará en voz alta al faltar una clave."""
+    try:
+        return cargar_yaml(p or RUTA_POLITICA) or {}
+    except (OSError, FileNotFoundError):
+        return {}
 
 
 class Taxonomia:
-    def __init__(self, datos: dict):
-        self.reglas = datos.get("reglas", {})
+    def __init__(self, datos: dict, politica: dict | None = None):
+        """`politica`: contenido de data/clasificacion.yaml; si no se da, se lee el fichero. Las `reglas` de la propia
+        taxonomía (datos["reglas"]) tienen prioridad sobre las de la política (así las pruebas fijan lo suyo)."""
+        self.politica = cargar_politica() if politica is None else politica
+        self.reglas = {**(self.politica.get("reglas") or {}), **(datos.get("reglas") or {})}
         self.datos = datos
-        self.largo_max = int(self.reglas.get("etiqueta_largo_max", LARGO_MAX_ETIQUETA))
-        self.rx_troceo = re.compile(self.reglas.get("separadores_etiqueta") or SEPARADORES_ETIQUETA)
-        self.desempate = self.reglas.get("desempate", "alfabetico")       # alfabetico | orden_taxonomia
-        self.pesos = {**PESOS, **(self.reglas.get("pesos_origen") or {})}
+        self.modelo = self.politica.get("modelo", "puntos")
+        if self.modelo not in MODELOS:
+            raise ValueError(f"clasificacion.yaml: modelo «{self.modelo}» desconocido (válidos: {', '.join(MODELOS)})")
+        if self.modelo == "evidencias":
+            raise NotImplementedError("modelo «evidencias»: pendiente (N9.102-2.6); el de producción es «puntos»")
+        self.largo_max = int(self.regla("etiqueta_largo_max"))
+        self.rx_troceo = re.compile(self.regla("separadores_etiqueta"))
+        self.desempate = self.regla("desempate")                          # alfabetico | orden_taxonomia
+        self.pesos = {**(self.politica.get("reglas") or {}).get("pesos_origen", {}), **(datos.get("reglas") or {}).get("pesos_origen", {})}
+        if not self.pesos:
+            raise KeyError(f"falta reglas.pesos_origen en {RUTA_POLITICA}")
         self.sub: dict[str, dict] = {}
         self.alias: dict[str, set[str]] = defaultdict(set)
         self.genericas: dict[str, str] = {}
@@ -58,22 +75,41 @@ class Taxonomia:
                                      "familias": [fam] + [str(x) for x in sd.get("tambien_en", [])]}
                     for a in [sid.replace("-", " ")] + list(sd.get("alias", [])):
                         self.alias[normalizar(str(a))].add(sid)
-        minp = int(self.reglas.get("alias_en_texto_min_palabras", 2))
+        minp = int(self.regla("alias_en_texto_min_palabras"))
         largos = [a for a in self.alias if len(a.split()) >= minp or "-" in a]
         largos.sort(key=len, reverse=True)
         self.rx_texto = re.compile(r"\b(" + "|".join(re.escape(a) for a in largos) + r")\b") if largos else None
 
+    def regla(self, clave: str):
+        """Una regla de la política; si no está en ningún sitio, error claro (no hay valores escondidos en el código)."""
+        if clave not in self.reglas:
+            raise KeyError(f"falta la regla «{clave}» en {RUTA_POLITICA} (reglas)")
+        return self.reglas[clave]
 
-def _trocear(etiqueta: str, rx=None) -> list[str]:
-    partes = (rx or re.compile(SEPARADORES_ETIQUETA)).split(etiqueta)
+
+def _trocear(etiqueta: str, rx) -> list[str]:
+    partes = rx.split(etiqueta)
     return [etiqueta] + [p for p in partes if p and p != etiqueta]
 
 
 def cargar_mapeo(p: str) -> dict[str, dict]:
+    """Lee el mapeo. Retrocompatible (2.2): un CSV sin las columnas tipo / familia / confianza se lee igual, con valores vacíos."""
     if not os.path.exists(p):
         return {}
     with open(p, encoding="utf-8", newline="") as f:
-        return {normalizar(r["etiqueta"]): r for r in csv.DictReader(f)}
+        filas = {normalizar(r["etiqueta"]): r for r in csv.DictReader(f)}
+    for r in filas.values():
+        for c in CAMPOS_CSV:
+            if r.get(c) is None:
+                r[c] = ""
+    return filas
+
+
+def es_generica_mapeada(fila: dict | None) -> str | None:
+    """Familia si la fila del mapeo es una genérica de familia (tipo «generica»); si no, None."""
+    if fila and fila.get("tipo") == "generica" and fila.get("familia"):
+        return fila["familia"]
+    return None
 
 
 def guardar_mapeo(p: str, mapeo: dict[str, dict]):
@@ -98,9 +134,9 @@ def etiquetas_de(d: dict, tax: Taxonomia) -> list[tuple[str, str]]:
     for e in d.get("etiquetas_originales", []):
         out.append((e, "fuente"))
     mbbc = d.get("etiquetas_musicbrainz_bandcamp", [])
-    nmb = int(tax.reglas.get("max_etiquetas_musicbrainz", 8))
+    nmb, ntop = int(tax.regla("max_etiquetas_musicbrainz")), int(tax.regla("musicbrainz_top_n"))
     for i, e in enumerate(mbbc[:nmb]):
-        out.append((e, "musicbrainz_top" if i < 3 else "musicbrainz"))
+        out.append((e, "musicbrainz_top" if i < ntop else "musicbrainz"))
     for x in d.get("etiquetas_extra", []):
         out.append((x["etiqueta"], x["origen"]))
     return out
@@ -109,7 +145,8 @@ def etiquetas_de(d: dict, tax: Taxonomia) -> list[tuple[str, str]]:
 def _conocida_entera(n: str, tax: Taxonomia, mapeo: dict) -> bool:
     """La etiqueta entera ya dice algo: no se trocea ("Folk, World, & Country" de Discogs es una
     categoría amplia; sus trozos "Folk" y "Country" dirían más de lo que dice)."""
-    return n in tax.ignorar or n in tax.alias or n in tax.genericas or (n in mapeo and mapeo[n]["subgenero"] not in ("pendiente", "", "ninguno"))
+    return (n in tax.ignorar or n in tax.alias or n in tax.genericas
+            or (n in mapeo and (mapeo[n]["subgenero"] not in SIN_RESOLVER or es_generica_mapeada(mapeo[n]))))
 
 
 def _sin_genero_ajeno(d: dict, tax: Taxonomia, r: dict) -> bool:
@@ -120,30 +157,41 @@ def _sin_genero_ajeno(d: dict, tax: Taxonomia, r: dict) -> bool:
 
 
 def clasificar_disco(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter, ejemplo: dict) -> dict:
+    """Decide los subgéneros de un disco (modelo «puntos»). Además de la decisión devuelve su rastro (N9.102-2.3):
+    `evidencia` (qué etiqueta, de qué fuente, con qué peso y a qué subgénero apunta) y `motivo_sin_subgenero`."""
     puntos: Counter = Counter()
+    evid: list[dict] = []
     familias_gen, familias_gen_fuertes = set(), set()
+    fuerte_min = int(tax.regla("generica_fuerte_min_peso"))
     for etiqueta, origen in etiquetas_de(d, tax):
         reconocida = False
         entera = normalizar(etiqueta)
         trozos = [etiqueta] if _conocida_entera(entera, tax, mapeo) else _trocear(etiqueta, tax.rx_troceo)
+        peso = tax.pesos.get(origen, 1)
         for trozo in trozos:
             n = normalizar(trozo)
             if not n or n in tax.ignorar:
                 reconocida = True
                 continue
+            fam_map = es_generica_mapeada(mapeo.get(n))
             if n in tax.alias:
                 for s in tax.alias[n]:
-                    puntos[s] += tax.pesos.get(origen, 1)
+                    puntos[s] += peso
+                    evid.append({"fuente": origen, "etiqueta": trozo, "peso": peso, "subgenero": s, "via": "alias"})
                 reconocida = True
-            elif n in tax.genericas:
-                familias_gen.add(tax.genericas[n])
-                if tax.pesos.get(origen, 1) >= 2:
-                    familias_gen_fuertes.add(tax.genericas[n])
+            elif n in tax.genericas or fam_map:
+                fam = tax.genericas.get(n) or fam_map
+                familias_gen.add(fam)
+                if peso >= fuerte_min:
+                    familias_gen_fuertes.add(fam)
+                evid.append({"fuente": origen, "etiqueta": trozo, "peso": peso, "subgenero": None, "familia": fam,
+                             "via": "generica" if n in tax.genericas else "mapeo_generica"})
                 reconocida = True
             elif n in mapeo and mapeo[n]["subgenero"] not in ("pendiente", ""):
                 for s in mapeo[n]["subgenero"].split("|"):
                     if s in tax.sub:
-                        puntos[s] += tax.pesos.get(origen, 1)
+                        puntos[s] += peso
+                        evid.append({"fuente": origen, "etiqueta": trozo, "peso": peso, "subgenero": s, "via": "mapeo"})
                 reconocida = True
         if not reconocida:
             n = normalizar(etiqueta)
@@ -154,19 +202,22 @@ def clasificar_disco(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter
                 ejemplo.setdefault(n, (etiqueta, f"{d['artista']} – {d['titulo']}"))
     if tax.rx_texto:
         for texto in d.get("descripciones", []):
-            for m in set(tax.rx_texto.findall(normalizar(texto))):
+            for m in sorted(set(tax.rx_texto.findall(normalizar(texto)))):
                 for s in tax.alias[m]:
                     puntos[s] += tax.pesos["descripcion"]
+                    evid.append({"fuente": "descripcion", "etiqueta": m, "peso": tax.pesos["descripcion"], "subgenero": s, "via": "descripcion"})
     # N0.26: un disco cuyas etiquetas son sobre todo de géneros ajenos (Stray Kids: k-pop, trap, pop rap… y un «electropop» que cae en
     # synth-pop) no es nuestro por esa sola etiqueta. Se compara el peso de lo ajeno con el del mejor subgénero propio.
-    ajeno = sum(tax.pesos.get(o, 1) for e, o in etiquetas_de(d, tax) if normalizar(e) in tax.ajenos)
-    if puntos and ajeno >= max(int(tax.reglas.get("ajenos_min", 4)), float(tax.reglas.get("ajenos_ratio", 3)) * max(puntos.values())):
+    ajenos_et = [(e, o) for e, o in etiquetas_de(d, tax) if normalizar(e) in tax.ajenos]
+    ajeno = sum(tax.pesos.get(o, 1) for e, o in ajenos_et)
+    if puntos and ajeno >= max(int(tax.regla("ajenos_min")), float(tax.regla("ajenos_ratio")) * max(puntos.values())):
+        evid += [{"fuente": o, "etiqueta": e, "peso": tax.pesos.get(o, 1), "subgenero": None, "via": "ajeno"} for e, o in ajenos_et]
         return {"subgeneros": [], "familias_genericas": sorted(familias_gen), "familias_suman": [], "puntos": dict(puntos),
-                "ajenos": ajeno}
-    maxs = int(tax.reglas.get("max_subgeneros", 4))
+                "ajenos": ajeno, "evidencia": _evidencia_final(evid, set(), tax), "motivo_sin_subgenero": "ajenos"}
+    maxs = int(tax.regla("max_subgeneros"))
     # Un subgénero secundario necesita al menos esta parte del apoyo del principal: una etiqueta suelta
     # de MusicBrainz ("classic rock" en un disco de black metal) no basta (reglas.apoyo_minimo_relativo).
-    tope = max(puntos.values(), default=0) * float(tax.reglas.get("apoyo_minimo_relativo", 0))
+    tope = max(puntos.values(), default=0) * float(tax.regla("apoyo_minimo_relativo"))
     pos = {sid: i for i, sid in enumerate(tax.sub)}
     desempate = (lambda s: pos.get(s, 0)) if tax.desempate == "orden_taxonomia" else (lambda s: s)
     orden = [s for s, _ in sorted(puntos.items(), key=lambda kv: (-kv[1], desempate(kv[0])))]
@@ -177,9 +228,29 @@ def clasificar_disco(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter
         otro = next((s for s in orden if not tax.sub[s]["frontera"]), None)
         if otro:
             subs = (subs + [otro])[:maxs] if len(subs) < maxs else subs[:maxs - 1] + [otro]
-    suman = set(tax.reglas.get("genericas_suman_familia") or [])
+    suman = set(tax.regla("genericas_suman_familia") or [])
+    motivo = None
+    if not subs:
+        if familias_gen:
+            motivo = "solo_genericas"
+        elif not etiquetas_de(d, tax) and not d.get("descripciones"):
+            motivo = "sin_etiquetas"
+        else:
+            motivo = "sin_reconocer"
     return {"subgeneros": subs, "familias_genericas": sorted(familias_gen),
-            "familias_suman": sorted(familias_gen_fuertes & suman), "puntos": dict(puntos)}
+            "familias_suman": sorted(familias_gen_fuertes & suman), "puntos": dict(puntos),
+            "evidencia": _evidencia_final(evid, set(subs), tax), "motivo_sin_subgenero": motivo}
+
+
+def _evidencia_final(evid: list[dict], subs: set[str], tax: Taxonomia) -> list[dict]:
+    """Rastro guardado por disco: cada evidencia con `usada` (¿apoya un subgénero que quedó? las genéricas y las de
+    géneros ajenos cuentan como usadas si determinaron la familia o la salida). Recortado a evidencia.max_por_disco."""
+    pol = tax.politica.get("evidencia") or {}
+    if not pol.get("guardar", True):
+        return []
+    out = [{**e, "usada": (e["subgenero"] in subs) if e["subgenero"] else True} for e in evid]
+    out.sort(key=lambda e: (not e["usada"], -e["peso"]))
+    return out[:int(pol.get("max_por_disco", 40))]
 
 
 def familias_de(subs: list[str], fam_fuentes: set[str], tax, regla: str = "si_no_hay_subgeneros_claros") -> set[str]:
@@ -218,12 +289,15 @@ def _sha(*partes) -> str:
     return h.hexdigest()[:12]
 
 
-def version_reglas(tax_datos: dict, mapeo: dict, reglas_config: dict | None = None) -> str:
+def version_reglas(tax_datos: dict, mapeo: dict, reglas_config: dict | None = None, politica: dict | None = None) -> str:
     """T-C4: huella de todo lo que decide una clasificación (taxonomía + mapeo de etiquetas resuelto + reglas de config).
     Cambiar un alias, un peso o una fila del mapeo cambia la huella; el orden de las claves y las cifras de «veces» no."""
     fijo = {e: m.get("subgenero", "") for e, m in sorted(mapeo.items()) if m.get("subgenero") not in ("pendiente", "", None)}
+    fijo.update({e: "generica:" + m["familia"] for e, m in sorted(mapeo.items()) if es_generica_mapeada(m)})
+    politica = cargar_politica() if politica is None else politica          # los pesos y umbrales también deciden
     return _sha(json.dumps(tax_datos, sort_keys=True, default=str, ensure_ascii=False),
-                json.dumps(fijo, sort_keys=True, ensure_ascii=False), json.dumps(reglas_config or {}, sort_keys=True, default=str))
+                json.dumps(fijo, sort_keys=True, ensure_ascii=False), json.dumps(reglas_config or {}, sort_keys=True, default=str),
+                json.dumps(politica, sort_keys=True, default=str, ensure_ascii=False))
 
 
 def _bytes(p: str) -> bytes:
@@ -253,6 +327,9 @@ def main():
     fuentes = {f["id"]: f for f in cargar_yaml(rutas["fuentes"])["fuentes"]}
     p_mapeo = ruta(rutas["mapeo_etiquetas"])
     mapeo = cargar_mapeo(p_mapeo)
+    from .mapear import completar_mapeo          # import tardío: mapear importa este módulo
+    if completar_mapeo(mapeo, tax):              # 2.1 / 2.2: tipo, familia y confianza de cada fila (idempotente)
+        guardar_mapeo(p_mapeo, mapeo)
     # T-C4 / T-D2: huella de las reglas y de las entradas; si nada cambió desde la última pasada (p. ej. clasificar_2 tras un mapear
     # sin etiquetas nuevas), no se repite: ahorra el tiempo y el commit. `--forzar` la repite siempre.
     estado_p = ruta(rutas["estado_fuentes"])
@@ -360,6 +437,8 @@ def main():
                                 "etiquetas": (d.get("etiquetas_originales", []) + d.get("etiquetas_musicbrainz_bandcamp", []))[:10]})
             return
         d["subgeneros"] = subs
+        d["evidencia"] = r["evidencia"]
+        d["motivo_sin_subgenero"] = None if subs else r["motivo_sin_subgenero"]
         d["version_reglas"] = version
         d["familias"] = sorted(familias)
         d["subgeneros_frontera"] = [s for s in subs if tax.sub[s]["frontera"]]

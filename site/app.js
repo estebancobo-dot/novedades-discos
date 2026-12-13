@@ -17,9 +17,11 @@ const estado = { familia: "todas", subs: new Set(), desde: "", hasta: "", sello:
   orden: "fecha", destacados: false, milista: false, tandas: 1, anio: "", notaMin: 0, conResenas: false, misArtistas: false, artista: "", unoPorArtista: false, pais: "", medio: "" };
 
 // ------------------------------------------------------------ almacenamiento local (sin cuentas)
+// N9.102-4.3 (W3): vistas que se conservan al cambiar de sección o de artista (ver «ponerHTML»); «ver» sube cada vez que cambia algo que ellas pintan (lo guardado, los datos)
+const VISTAS = { ver: 0, nuevos: [], actual: null, pendiente: null, espera: false, parcial: false, guardadas: new Map(), MAX: 4 };
 const local = {
   get(k, d) { try { const v = localStorage.getItem("nd:" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem("nd:" + k, JSON.stringify(v)); } catch (e) { /* modo privado */ } },
+  set(k, v) { VISTAS.ver++; try { localStorage.setItem("nd:" + k, JSON.stringify(v)); } catch (e) { /* modo privado */ } },
 };
 let MI_LISTA = local.get("milista", {});      // id → copia mínima (por si el disco sale de la ventana)
 // E5: los artistas de los discos de Mi lista (se rehace al cambiar la lista)
@@ -244,7 +246,7 @@ const TAMANOS = "(min-width: 900px) 240px, (min-width: 820px) 23vw, (min-width: 
 const urlGrande = u => (u || "").replace("/1000x1000-", "/600x600-").replace(/(dzcdn\.net\/.*\/600x600-[^/]*)\.jpg$/, "$1.webp");
 function portadaHTML(d, grande = false, tamanos = TAMANOS) {
   const vacia = `<div class="vacia" aria-hidden="true"></div>`;     // sin portada: marcador neutro, sin texto
-  const url = grande ? (d.portada_grande || d.portada) : d.portada;
+  const url = grande ? (imagenPermitida(d.portada_grande) || d.portada) : d.portada;
   const alt = d.portada_alt ? ` data-alt="${esc(d.portada_alt)}"` : "";
   const juego = grande ? null : srcsetPortada(url);
   const srcset = juego ? ` srcset="${esc(juego)}" sizes="${tamanos}"` : "";
@@ -273,6 +275,15 @@ function portadaMediana(url) {
 // la portada grande de la ficha entra cuando está descodificada (sin pintarse por franjas)
 function portadaLista(img) { img.decode().then(() => img.classList.add("lista"), () => img.classList.add("lista")); }
 window.portadaLista = portadaLista;
+// N9.102-4.2 (W2): solo se piden portadas de una lista cerrada de hosts (data/presupuesto_rendimiento.yaml → imagen_hosts; scraper/web.py la escribe en el índice como
+// `hosts_imagen`) o copias propias (img/…). Una portada de revista sin copia (americana-uk.com llegó a pesar 836 KB) no se pide: el disco sale con el marcador neutro.
+// El respaldo es solo para un índice antiguo sin la lista; tests/test_hosts_imagen.py comprueba que coincide con el yaml.
+const HOSTS_IMAGEN_RESPALDO = ["cdn-images.dzcdn.net", "coverartarchive.org", ".bcbits.com", ".mzstatic.com"];
+function imagenPermitida(u) {
+  if (!u || !/^https?:\/\//i.test(u)) return u || null;
+  let h = ""; try { h = new URL(u).hostname.toLowerCase(); } catch (e) { return null; }
+  return (DATOS?.hosts_imagen || HOSTS_IMAGEN_RESPALDO).some(x => x.startsWith(".") ? h.endsWith(x) : h === x) ? u : null;
+}
 // Portada abreviada en el índice ("caa:<id>", "dz:<id>"): debe coincidir con compactar_portada() de scraper/web.py.
 function expandirPortada(u) {
   if (!u) return u;
@@ -387,7 +398,47 @@ function plantilla(html) {       // el HTML ya hecho nodos, con las imágenes de
   }
   return tpl.content;
 }
-function ponerHTML(main, html) { guardarImagenes(main); main.replaceChildren(plantilla(html)); }
+// N9.102-4.3 (W3): al pasar de una pantalla a otra de distinta familia (Novedades → artista, → Lo mejor, → Próximos…), la pantalla vieja NO se destruye: sus nodos se
+// guardan sin tocar (imágenes, manejadores, estado) y «Atrás» o volver a la sección los pone de nuevo sin rehacer HTML (sin parpadeo y con el desplazamiento de antes).
+// Se guarda solo una pantalla completa (no «cargando» ni a medias) y se descarta si cambió algo guardado o los datos (VISTAS.ver). Dentro de una misma familia
+// (filtrar, ordenar, buscar) se sigue reutilizando la piscina de imágenes de arriba.
+const familiaVista = () => estado.generos ? null : estado.artista ? "artista" : seccionActual();
+const nodosVista = n => { let c = 0; for (const x of n) c += 1 + (x.querySelectorAll ? x.querySelectorAll("*").length : 0); return c; };
+function claveVista() {
+  if (estado.generos) return null;
+  // (cada campo con su valor por defecto igual al que deja leerURL(): al volver con «Atrás» la clave debe salir idéntica; «tandas» no entra, se guarda aparte)
+  const camp = ["familia", "subs", "desde", "hasta", "sello", "q", "orden", "destacados", "milista", "notaMin", "conResenas", "misArtistas", "artista", "unoPorArtista", "pais", "medio", "anio",
+    "discoTipo", "discoOrden", "discoQ", "periodo", "mesRanking", "artistaOrden", "discografiaEntera", "verProximos"];
+  const neutro = { familia: "todas", discoTipo: "todos", discoOrden: "nuevo", periodo: "anio", orden: "fecha", artistaOrden: "fecha" };
+  return JSON.stringify([LANG, VISTA, camp.map(c => { const v = ["anio", "periodo", "mesRanking"].includes(c) && estado.orden !== "mejor" ? "" : estado[c]; return v instanceof Set ? [...v].sort().join(",") : (v === neutro[c] ? "" : v) || ""; })]);
+}
+const depVista = () => estado.artista ? ARTISTAS.get(claveArtista(estado.artista)) : null;
+function guardarVista(main) {
+  const a = VISTAS.actual;
+  if (!a || !a.ok || !a.k || a.k === VISTAS.pendiente || a.f === VISTAS.familia || !main.childNodes.length) return false;
+  const nodos = [...main.childNodes];
+  VISTAS.guardadas.delete(a.k);
+  VISTAS.guardadas.set(a.k, { ...a, nodos, clases: main.className, scroll: Math.round(scrollY), aviso: ULTIMO_AVISO });
+  while (VISTAS.guardadas.size > VISTAS.MAX) VISTAS.guardadas.delete(VISTAS.guardadas.keys().next().value);
+  main.replaceChildren();      // los nodos siguen vivos en la lista (no se destruyen)
+  return true;
+}
+function restaurarVista(k) {
+  const v = k && VISTAS.guardadas.get(k); if (!v) return false;
+  VISTAS.guardadas.delete(k);
+  // vale si no cambió lo guardado, ni los datos del artista, ni llegó (desde que se guardó) algún disco que cumpla el filtro de la pantalla
+  if (v.ver !== VISTAS.ver || v.dep !== depVista() || VISTAS.nuevos.slice(v.seq).some(d => pasa(d))) return false;
+  const main = $("#contenido");
+  VISTAS.pendiente = k; VISTAS.familia = v.f;
+  guardarVista(main);      // (la que se ve ahora, si es de otra familia, también queda guardada)
+  main.className = v.clases; main.replaceChildren(...v.nodos);
+  estado.tandas = v.tandas;
+  VISTAS.actual = { k, f: v.f, ver: v.ver, ok: true, tandas: v.tandas, dep: v.dep, seq: v.seq };
+  anunciar(v.aviso); pintarMeses(); conectarMas();
+  scrollTo(0, v.scroll);
+  return true;
+}
+function ponerHTML(main, html) { if (!guardarVista(main)) guardarImagenes(main); main.replaceChildren(plantilla(html)); }
 // lo que se añade al final de una pantalla (el resto de la portada, tras las primeras tarjetas) reutiliza igual las imágenes
 function anadirHTML(main, html) { main.append(plantilla(html)); }
 {       // todas las pantallas escriben «main.innerHTML = …»: pasan por ponerHTML (sin tocar los ~15 sitios que lo hacen)
@@ -467,8 +518,12 @@ function urlEstado() {
 function escribirURL() { history.replaceState(null, "", urlEstado() + location.hash); }
 
 // ------------------------------------------------------------ filtrado
+// N9.102-4.1: el texto normalizado del disco y de lo buscado se calculan una vez (antes, norm() por disco y por consulta: 213 ms de Intro a resultado con 13.000 discos y CPU ×4)
+const ESPERA_BUSQUEDA_MS = 110;      // pausa tras la última letra antes de buscar (con todos los años ya cargados)
+const NORMA = { q: null, palabras: [], artista: null, artistaN: "" };
+const normArtista = d => d._na ??= norm(d.artista);
 function pasa(d, ignorar = "") {
-  if (estado.artista) return norm(d.artista) === norm(estado.artista);      // D1: página del artista (todos sus discos)
+  if (estado.artista) { if (NORMA.artista !== estado.artista) { NORMA.artista = estado.artista; NORMA.artistaN = norm(estado.artista); } return normArtista(d) === NORMA.artistaN; }      // D1: página del artista (todos sus discos)
   if (estado.orden === "mejor") {             // en "lo mejor del año" manda el año, no el rango de fechas
     if (!d.fecha.startsWith(estado.anio)) return false;
     return pasaSinFechas(d, ignorar);
@@ -479,7 +534,7 @@ function pasaSinFechas(d, ignorar = "", conFechas = false) {
   if (estado.milista && !MI_LISTA[d.id]) return false;
   if (estado.notaMin && (d.nota == null || d.nota < estado.notaMin)) return false;      // U3
   if (estado.conResenas && !d.n_resenas) return false;
-  if (estado.misArtistas && !misArtistas().has(norm(d.artista))) return false;        // E5
+  if (estado.misArtistas && !misArtistas().has(normArtista(d))) return false;        // E5
   if (estado.pais && ignorar !== "pais" && d.pais !== estado.pais) return false;        // E4
   if (estado.medio && ignorar !== "medio" && !(d.medios || []).includes(idxMedio(estado.medio))) return false;        // N9.62
   if (estado.familia !== "todas" && !d.familias.includes(estado.familia)) return false;
@@ -494,8 +549,9 @@ function pasaSinFechas(d, ignorar = "", conFechas = false) {
   }
   if (estado.sello && norm(d.sello) !== norm(estado.sello)) return false;
   if (estado.q) {               // todas las palabras, en cualquier orden ("price margo" → Margo Price)
-    const texto = norm(`${d.artista} ${d.titulo} ${d.sello || ""}`);
-    if (!norm(estado.q).split(/\s+/).filter(Boolean).every(p => texto.includes(p))) return false;
+    if (NORMA.q !== estado.q) { NORMA.q = estado.q; NORMA.palabras = norm(estado.q).split(/\s+/).filter(Boolean); }
+    const texto = d._tx ??= norm(`${d.artista} ${d.titulo} ${d.sello || ""}`);
+    if (!NORMA.palabras.every(p => texto.includes(p))) return false;
   }
   return true;
 }
@@ -683,10 +739,17 @@ function pintarGeneros() {
 }
 
 function pintar() {
+  const k = claveVista(), f = familiaVista();
+  if (restaurarVista(k)) { TURNO_PINTADO++; return; }
+  VISTAS.pendiente = k; VISTAS.familia = f; VISTAS.espera = false; VISTAS.parcial = false;
+  pintarVista();
+  VISTAS.actual = { k, f, ver: VISTAS.ver, ok: !VISTAS.espera && !VISTAS.parcial, tandas: estado.tandas, dep: depVista(), seq: VISTAS.seq };
+}
+function pintarVista() {
   TURNO_PINTADO++;
   PRIORITARIAS = 4;
   if (estado.generos) return pintarGeneros();
-  const lista = DATOS.discos.filter(d => pasa(d));
+  const lista = DATOS.discos.filter(d => pasa(d)); VISTAS.seq = VISTAS.nuevos.length;
   const main = $("#contenido");
   main.classList.toggle("lista", VISTA === "lista");
   main.classList.toggle("tabla", VISTA === "tabla");
@@ -863,7 +926,8 @@ function pintar() {
     } else main.innerHTML = html.slice(0, corte);
     pintarMeses();
     if (resto) {       // así el navegador enseña antes lo primero y no se bloquea pintando toda la portada de golpe
-      setTimeout(() => { if (turno !== TURNO_PINTADO) return; anadirHTML(main, resto); conectarMas(); }, 0);
+      VISTAS.parcial = true;      // hasta que llegue el resto no se guarda esta pantalla (W3)
+      setTimeout(() => { if (turno !== TURNO_PINTADO) return; anadirHTML(main, resto); conectarMas(); if (VISTAS.actual) VISTAS.actual.ok = !VISTAS.espera; }, 0);
       return;
     }
   }
@@ -1078,7 +1142,7 @@ function pintarArtista(lista, main) {
   const nombre = ds[0]?.artista || estado.artista;
   const info = ARTISTAS.get(claveArtista(nombre));
   if (info === undefined || info instanceof Promise) {          // se pinta ya y se completa al llegar sus datos
-    const turno = TURNO_PINTADO;
+    VISTAS.espera = true; const turno = TURNO_PINTADO;
     datosArtista(nombre).then(() => { if (turno === TURNO_PINTADO && estado.artista) conFoco(pintar); });
   }
   const cargada = info !== undefined && !(info instanceof Promise);
@@ -1416,7 +1480,7 @@ function pintarMejores(lista, main) {
   pintarMeses();
   if (info.tipo === "discos") { pintarRanking(lista, main); return; }
   if (info.tipo === "listas" && !info.lista) {
-    main.innerHTML = `<p class="estado">${t("estado.cargando")}</p>`;
+    main.innerHTML = `<p class="estado">${t("estado.cargando")}</p>`; VISTAS.espera = true;
     fetch(`data/mejores/${estado.anio}.json`).then(r => r.ok ? r.json() : []).catch(() => [])
       .then(l => { info.lista = l; if (estado.orden === "mejor") pintar(); });
     return;
@@ -1450,9 +1514,9 @@ function sugerir(texto) {
   if (q.length < 2) { cerrarSugerencias(); return; }
   const primero = x => norm(x).startsWith(q) || norm(x).includes(" " + q) ? 0 : 1;
   const artistas = new Map();
-  for (const d of DATOS.discos) if (norm(d.artista).includes(q)) artistas.set(d.artista, (artistas.get(d.artista) || 0) + 1);
+  for (const d of DATOS.discos) if (normArtista(d).includes(q)) artistas.set(d.artista, (artistas.get(d.artista) || 0) + 1);
   const arts = [...artistas].sort((a, b) => primero(a[0]) - primero(b[0]) || b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 4);
-  const discos = DATOS.discos.filter(d => norm(d.titulo).includes(q))
+  const discos = DATOS.discos.filter(d => (d._nt ??= norm(d.titulo)).includes(q))
     .sort((a, b) => primero(a.titulo) - primero(b.titulo) || b.puntos - a.puntos).slice(0, 8 - arts.length);
   if (!arts.length && !discos.length) {          // nada lo contiene: lo más parecido (erratas)
     const p = q.length >= 4 ? parecidosA(texto, 6) : [];
@@ -1582,7 +1646,8 @@ let COMPLETO = false, FALLO_COMPLETO = false;
 const ANIOS = new Map();                 // año → promesa de su archivo (o true si ya está)
 function normalizar(ds) {          // índice ligero (U6): portadas abreviadas y valores por defecto omitidos
   for (const d of ds) {
-    d.portada = expandirPortada(d.portada); d.portada_alt = expandirPortada(d.portada_alt);
+    d.portada = imagenPermitida(expandirPortada(d.portada)); d.portada_alt = imagenPermitida(expandirPortada(d.portada_alt));
+    if (!d.portada && d.portada_alt) { d.portada = d.portada_alt; d.portada_alt = null; }       // la principal era de un host no permitido: la alternativa pasa a principal
     d.fecha_exacta ??= true; d.destacado ??= false; d.tipo ??= "álbum"; d.listas ??= []; d.nota ??= null; d.sello ??= null;
     d.fama ??= 0; d.interes = 1 + FAMA_CORTES.filter(c => d.fama >= c).length;     // puntos de 1 a 5 (R42)
   }
@@ -1610,7 +1675,7 @@ function cargarAnios(anios) {
   const faltan = anios.filter(a => !anioCargado(a));
   for (const a of faltan) if (!ANIOS.has(a)) ANIOS.set(a, leerAnio(a, ds => {
       normalizar(ds);
-      for (const d of ds) if (!POR_ID[d.id]) { POR_ID[d.id] = d; DATOS.discos.push(d); }   // se conservan los ya cargados
+      for (const d of ds) if (!POR_ID[d.id]) { POR_ID[d.id] = d; DATOS.discos.push(d); VISTAS.nuevos.push(d); }   // se conservan los ya cargados
     }).then(() => {
       ANIOS.set(a, true);
       COMPLETO = todosLosAnios().every(anioCargado);
@@ -1639,7 +1704,7 @@ let INICIO_PENDIENTE = false, INICIO_PROMESA = null;
 const artistaLocal = () => !!estado.artista && (ARTISTA_LISTO.has(claveArtista(estado.artista)));
 function mezclarDiscos(ds) {
   const nuevos = ds.filter(d => !POR_ID[d.id]); normalizar(nuevos);
-  for (const d of nuevos) { POR_ID[d.id] = d; DATOS.discos.push(d); }
+  for (const d of nuevos) { POR_ID[d.id] = d; DATOS.discos.push(d); VISTAS.nuevos.push(d); }
 }
 function cargarInicio() {
   if (!INICIO_PENDIENTE) return Promise.resolve();
@@ -2096,7 +2161,7 @@ function eventos() {
     clearTimeout(TEMP_Q);
     TEMP_Q = setTimeout(() => {           // escribir una búsqueda sale de la página del artista (antes la ignoraba)
       if (estado.artista) { estado.artista = ""; estado.desde = ""; }
-      estado.q = e.target.value.trim(); estado.tandas = 1; actualizar(); }, 200);
+      estado.q = e.target.value.trim(); estado.tandas = 1; actualizar(); }, COMPLETO ? ESPERA_BUSQUEDA_MS : 200);      // N9.102-4.1: con el índice entero ya cargado la búsqueda tarda ~40 ms: se espera menos (medido: 216 → ~140 ms hasta el resultado)
   });
   $("#q").addEventListener("keydown", e => {
     const ul = $("#sugerencias"), ops = [...ul.querySelectorAll("[role=option]")];

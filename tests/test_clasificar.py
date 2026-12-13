@@ -79,7 +79,8 @@ def test_subgenero_en_varias_familias():
 
 def test_disco_sin_nada():
     r, desconocidas = clasificar(disco())
-    assert r == {"subgeneros": [], "familias_genericas": [], "familias_suman": [], "puntos": {}} and not desconocidas
+    assert r == {"subgeneros": [], "familias_genericas": [], "familias_suman": [], "puntos": {}, "evidencia": [],
+                 "motivo_sin_subgenero": "sin_etiquetas"} and not desconocidas
 
 
 def test_categoria_amplia_de_discogs_no_se_trocea_y_genericas_que_suman():
@@ -194,7 +195,7 @@ def test_largo_maximo_y_separadores_son_configurables():
     from scraper.clasificar import _trocear
     t = _tax_min(etiqueta_largo_max=5, separadores_etiqueta=r"\s*\|\s*")
     assert t.largo_max == 5 and _trocear("a | b", t.rx_troceo) == ["a | b", "a", "b"]
-    assert _trocear("a, b") == ["a, b", "a", "b"]                       # por defecto, como antes
+    assert _trocear("a, b", _tax_min().rx_troceo) == ["a, b", "a", "b"]                       # por defecto, como antes
     assert _tax_min().largo_max == 40
 
 

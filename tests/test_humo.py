@@ -170,3 +170,65 @@ def test_humo_falla_si_faltan_salidas_minimas(tmp_path, monkeypatch, capsys):
     assert P.main(["--humo"]) == 1                                                       # no hay clasificar: faltan discos y web
     res = json.load(open(tmp_path / "data/resumen_humo.json", encoding="utf-8"))
     assert any("clasificar → discos" in p for p in res["problemas"])
+
+
+# ------------------------------------------------------------------------------------------------ guarda del código probado (13-dic-2026)
+def _git(raiz, *a):
+    import subprocess
+    return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=raiz, check=True, capture_output=True, text=True).stdout.strip()
+
+
+def test_la_guarda_de_codigo_detecta_el_codigo_viejo_y_la_config_sin_humo(tmp_path):
+    (tmp_path / "scraper").mkdir()
+    (tmp_path / "data").mkdir()
+    (tmp_path / "scraper/humo.py").write_text("v1\n")
+    (tmp_path / "data/config.yaml").write_text("humo: {rama: datos-humo}\n")
+    (tmp_path / "data/fuentes.yaml").write_text("fuentes: []\n")
+    _git(tmp_path, "init", "-q")
+    _git(tmp_path, "add", "-A")
+    _git(tmp_path, "commit", "-q", "-m", "a")
+    sha = _git(tmp_path, "rev-parse", "HEAD")
+    con_humo = {"humo": {"rama": "datos-humo"}}
+    assert humo.comprobar_codigo(con_humo, sha, str(tmp_path)) == []                       # el árbol es el del SHA
+    assert humo.comprobar_codigo(con_humo, None, str(tmp_path)) == []                      # sin SHA (ejecución local) solo mira la config
+    (tmp_path / "scraper/humo.py").write_text("copia vieja\n")                              # el código en disco no es el de la rama
+    assert "NO es el de la rama" in humo.comprobar_codigo(con_humo, sha, str(tmp_path))[0]
+    assert "falta la sección `humo`" in humo.comprobar_codigo({}, None, str(tmp_path))[0]
+    assert "no se pudo comparar" in humo.comprobar_codigo(con_humo, "0" * 40, str(tmp_path))[0]
+
+
+def test_ejecutar_se_para_antes_de_leer_nada_si_el_codigo_no_es_el_de_la_rama(monkeypatch, capsys):
+    monkeypatch.setenv("HUMO_CODIGO_SHA", "0" * 40)
+    llamado = []
+    monkeypatch.setattr(humo, "Superposicion", lambda *a, **k: llamado.append(1))
+    assert humo.ejecutar(["--humo"]) == 2 and not llamado
+    out = capsys.readouterr().out
+    assert "código 0000000000" in out and "Se para antes de leer nada" in out
+    monkeypatch.delenv("HUMO_CODIGO_SHA")
+    monkeypatch.setattr(humo, "cargar_config", lambda: {})
+    assert humo.ejecutar(["--humo"]) == 2 and "sección humo en la config: NO" in capsys.readouterr().out
+
+
+def test_sincronizar_con_base_trae_el_codigo_de_esa_rama_y_no_el_de_main(tmp_path):
+    """La rama `datos` + `--base=<sha de la rama probada>`: aparece scraper/humo.py (que main aún no tenía) y lo generado no se toca."""
+    from scraper import ramas
+    r = str(tmp_path)
+    _git(r, "init", "-q", "-b", "datos")
+    os.makedirs(tmp_path / "scraper")
+    os.makedirs(tmp_path / "data")
+    (tmp_path / "scraper/pipeline.py").write_text("viejo\n")
+    (tmp_path / "data/a.json").write_text("{\"datos\": 1}")
+    _git(r, "add", "-A")
+    _git(r, "commit", "-q", "-m", "datos")
+    _git(r, "checkout", "-q", "-b", "rama")
+    (tmp_path / "scraper/pipeline.py").write_text("con --humo\n")
+    (tmp_path / "scraper/humo.py").write_text("humo\n")
+    (tmp_path / "data/a.json").write_text("{\"rama\": 1}")
+    _git(r, "add", "-A")
+    _git(r, "commit", "-q", "-m", "rama")
+    sha = _git(r, "rev-parse", "HEAD")
+    _git(r, "checkout", "-q", "datos")
+    res = ramas.sincronizar(r, ["data/*.json"], base=sha)
+    assert res["ok"] and (tmp_path / "scraper/humo.py").read_text() == "humo\n"
+    assert (tmp_path / "scraper/pipeline.py").read_text() == "con --humo\n"
+    assert (tmp_path / "data/a.json").read_text() == '{"datos": 1}'

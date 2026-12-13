@@ -205,6 +205,20 @@ def test_el_modo_humo_tiene_su_trabajo_su_cola_y_no_publica_ni_toca_datos():
     assert "datos-humo" in _wf("pruebas.yml")[True]["push"]["branches-ignore"]
 
 
+def test_el_humo_prueba_el_codigo_de_la_rama_y_no_el_copia_vieja_de_datos():
+    """13-dic-2026 (run 49112199416): `scraper.ramas` de la rama `datos` no conocía `--base` y trajo el código de main (sin humo): la
+    prueba leyó ~80 fuentes 32 min. Ahora se pone primero el código de la rama en el árbol, se sincroniza con ese SHA, se comprueba
+    y se pasa el SHA a la prueba (HUMO_CODIGO_SHA), que lo vuelve a comprobar al arrancar."""
+    pasos = _wf("semanal.yml")["jobs"]["humo"]["steps"]
+    paso = next(p for p in pasos if "ramas sincronizar" in str(p.get("run", "")))
+    r = paso["run"]
+    assert "FETCH_HEAD" not in r.replace('rev-parse FETCH_HEAD', ''), "se sincroniza con un SHA fijo, no con FETCH_HEAD"
+    assert r.index('git checkout "$SHA" -- scraper') < r.index("ramas sincronizar"), "primero el código de la rama (su ramas.py), luego sincronizar"
+    assert '--base="$SHA"' in r and "git diff --quiet" in r and "scraper/humo.py" in r and "^humo:" in r and "exit 1" in r
+    assert "HUMO_CODIGO_SHA=$SHA" in r and "GITHUB_ENV" in r
+    assert pasos.index(paso) < next(i for i, p in enumerate(pasos) if "scraper.pipeline --humo" in str(p.get("run", "")))
+
+
 def test_volcados_baja_el_volcado_una_vez_a_la_semana_y_lo_guarda_en_la_cache_no_en_git():
     wf = _wf("volcados.yml")
     assert wf[True]["schedule"] and "workflow_dispatch" in wf[True]

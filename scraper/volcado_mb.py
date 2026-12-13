@@ -235,6 +235,7 @@ class Indice:
 
     def __init__(self, idx: dict[tuple[str, str], list[dict]] | None = None):
         self.idx = idx or {}
+        self.version: str | None = None      # N9.102-P3: identifica el volcado (tamaño-fecha del fichero); «no encontrado» vale hasta que cambie
 
     def __len__(self) -> int:
         return sum(len(v) for v in self.idx.values())
@@ -254,9 +255,12 @@ class Indice:
             primero = f.read(1)
             f.seek(0)
             filas = json.load(f) if primero == "[" else (json.loads(linea) for linea in f if linea.strip())
-            return cls(indexar({"id": r["id"], "title": r.get("title"), "artist-credit": r.get("artist-credit", []),
-                                "primary-type": r.get("primary-type"), "secondary-types": r.get("secondary-types", []),
-                                "first-release-date": r.get("first-release-date")} for r in filas))
+            ind = cls(indexar({"id": r["id"], "title": r.get("title"), "artist-credit": r.get("artist-credit", []),
+                               "primary-type": r.get("primary-type"), "secondary-types": r.get("secondary-types", []),
+                               "first-release-date": r.get("first-release-date")} for r in filas))
+        st = os.stat(ruta)
+        ind.version = f"{st.st_size}-{int(st.st_mtime)}"
+        return ind
 
 
 def construir(volcado: str, salida: str, desde_anio: int = 2025) -> int:
