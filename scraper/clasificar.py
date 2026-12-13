@@ -18,6 +18,7 @@ import re
 import sys
 from collections import Counter, defaultdict
 
+from . import candidatos_io
 from .config import cargar_config, cargar_yaml, ruta
 from .http import guardar_json
 from .consolidar import ampliaciones, motivo_no_nuevo, unir_duplicados
@@ -239,7 +240,7 @@ def _huella_entradas(config: dict, rutas: dict, version: str, ventana) -> str:
         desc = [x for x in json.loads(_bytes(ruta(rutas["descartados"])) or b"[]") if not x["motivo"].startswith(("clasificación:", "no es un disco"))]       # lo que la propia clasificación añade no cuenta
     except (ValueError, KeyError, TypeError):
         desc = None
-    return _sha(version, _bytes(ruta(rutas["candidatos"])), json.dumps(desc, sort_keys=True, ensure_ascii=False), _bytes(ruta(rutas["fuentes"])),
+    return _sha(version, candidatos_io.huella(ruta(rutas["candidatos"])), json.dumps(desc, sort_keys=True, ensure_ascii=False), _bytes(ruta(rutas["fuentes"])),
                 _bytes(ruta("data/revision_descartes.csv")), json.dumps(config.get("consolidacion") or {}, sort_keys=True, default=str),
                 json.dumps(ventana))
 
@@ -264,9 +265,8 @@ def main():
     if "--forzar" not in sys.argv[1:] and prev_c.get("huella") == huella and os.path.exists(p_discos):
         print(f"Clasificación sin cambios (reglas {version}): no se repite. (--forzar para repetirla)")
         return
-    discos_prev = _leer_json_o(p_discos, []) if prev_c.get("candidatos") == _sha(_bytes(ruta(rutas["candidatos"]))) else None
-    with open(ruta(rutas["candidatos"]), encoding="utf-8") as f:
-        discos = json.load(f)
+    discos_prev = _leer_json_o(p_discos, []) if prev_c.get("candidatos") == _sha(candidatos_io.huella(ruta(rutas["candidatos"]))) else None
+    discos = candidatos_io.leer(ruta(rutas["candidatos"]))
     with open(ruta(rutas["descartados"]), encoding="utf-8") as f:
         descartados = [x for x in json.load(f) if not x["motivo"].startswith("clasificación:")]
 
@@ -391,7 +391,7 @@ def main():
         cambian = sum(1 for x in quedan if (normalizar(x["artista"]), normalizar(x["titulo"])) in antes
                       and antes[(normalizar(x["artista"]), normalizar(x["titulo"]))] != x["subgeneros"])
     estado_nuevo = _leer_json_o(estado_p, {})
-    estado_nuevo["clasificacion"] = {"version_reglas": version, "huella": huella, "candidatos": _sha(_bytes(ruta(rutas["candidatos"]))),
+    estado_nuevo["clasificacion"] = {"version_reglas": version, "huella": huella, "candidatos": _sha(candidatos_io.huella(ruta(rutas["candidatos"]))),
                                      "fecha": hoy, "discos": len(quedan), "cambian_subgenero_segunda_pasada": cambian,
                                      "etiquetas_pendientes": sum(1 for v in mapeo.values() if v["subgenero"] == "pendiente")}
     guardar_json(estado_p, estado_nuevo, ensure_ascii=False, indent=1)

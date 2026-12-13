@@ -21,6 +21,7 @@ from concurrent.futures import ThreadPoolExecutor
 import sys
 from collections import defaultdict
 
+from . import candidatos_io
 from .bandcamp import Bandcamp
 from .clasificar import Taxonomia, cargar_mapeo
 from .config import RAIZ, cargar_config, cargar_fuentes, cargar_yaml, ruta
@@ -167,10 +168,10 @@ def main():
         desde, hasta_pedida = (dt.date.fromisoformat(x) for x in fechas.split(":"))
         hasta = max(hasta_pedida, hasta)     # 8-dic: con «…:2026-12-08» se perdieron los 198 discos próximos; el tramo es lo que se LEE, no lo que se descarta
     margen = dt.timedelta(days=int(reglas.get("margen_dias", 14)))
-    incremental = "--incremental" in args and os.path.exists(ruta(config["rutas"]["candidatos"]))
+    incremental = "--incremental" in args and candidatos_io.existe(ruta(config["rutas"]["candidatos"]))
     # --fusionar: lee toda la ventana (no solo las últimas semanas) pero conserva lo recogido antes;
     # útil con --solo para añadir fuentes nuevas sin rehacer la recogida completa.
-    fusionar = incremental or ("--fusionar" in args and os.path.exists(ruta(config["rutas"]["candidatos"])))
+    fusionar = incremental or ("--fusionar" in args and candidatos_io.existe(ruta(config["rutas"]["candidatos"])))
     rec = config.get("recogida") or {}
     lectura_desde = hoy - dt.timedelta(days=int(rec.get("dias_relectura_incremental", 21))) if incremental else desde - margen
     nav = Navegador(config, RAIZ)
@@ -497,7 +498,7 @@ def main():
     estado["peticiones"] = nav.peticiones
     estado["hosts_bloqueados"] = nav.hosts_bloqueados
     estado["menciones"] = {"total": len(menciones), "sin_pareja": sin_pareja}
-    _escribir(ruta(config["rutas"]["candidatos"]), salida)
+    candidatos_io.escribir(ruta(config["rutas"]["candidatos"]), salida, indent=1, default=_iso)
     p_desc = ruta(config["rutas"]["descartados"])
     if fusionar and os.path.exists(p_desc):
         descartados = fusionar_descartados(_leer(p_desc), descartados, salida, set(solo) if solo else None,
@@ -587,10 +588,9 @@ def _mixta(f: dict) -> bool:
 
 
 def _cargar_previos(p):
-    if not os.path.exists(p):
+    if not candidatos_io.existe(p):
         return {}
-    with open(p, encoding="utf-8") as f:
-        return {d["id"]: d for d in json.load(f)}
+    return {d["id"]: d for d in candidatos_io.leer(p)}
 
 
 def _slug(s):

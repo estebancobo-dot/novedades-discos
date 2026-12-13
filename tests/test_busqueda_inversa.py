@@ -110,7 +110,7 @@ def test_i5_titulo_corto_y_fecha_lejana_no_valen():
 
 def test_i4_i6_una_revista_por_hilo_y_resumen_en_estado_fuentes(tmp_path, monkeypatch):
     import json
-    from scraper import busqueda_inversa as B
+    from scraper import candidatos_io, busqueda_inversa as B
     hoy = dt.date.today()
     cfg = B.cargar_config()
     cfg["rutas"] = dict(cfg["rutas"], candidatos=str(tmp_path / "c.json"), estado_fuentes=str(tmp_path / "e.json"))
@@ -136,5 +136,5 @@ def test_i4_i6_una_revista_por_hilo_y_resumen_en_estado_fuentes(tmp_path, monkey
     res = json.loads((tmp_path / "e.json").read_text(encoding="utf-8"))["busqueda_inversa"]
     assert res["consultas"] == 2 and res["resenas_nuevas"] == 1 and res["por_revista"]["r1"]["aciertos"] == 1 and res["por_revista"]["r2"]["aciertos"] == 0
     assert json.loads((tmp_path / "e.json").read_text(encoding="utf-8"))["ventana"] == []             # lo demás del estado se conserva
-    assert json.loads((tmp_path / "c.json").read_text(encoding="utf-8"))[0]["resenas"][0]["fuente"] == "r1"
+    assert candidatos_io.leer(str(tmp_path / "c.json"))[0]["resenas"][0]["fuente"] == "r1"
     assert json.loads((tmp_path / "cache.json").read_text(encoding="utf-8"))["d1|r2"]["url"] is None
