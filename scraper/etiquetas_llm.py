@@ -5,7 +5,9 @@ de respuestas; este módulo las valida contra la taxonomía y las aplica.
   python -m scraper.etiquetas_llm exportar [--max=N]     → data/etiquetas_pendientes.json
   python -m scraper.etiquetas_llm aplicar  [archivo]     ← data/respuestas_llm.json
 
-Formato de respuestas: {"etiqueta": ["id-subgenero|otro-id" o "ninguno", "nota (opcional)"], ...}
+Formato de respuestas: {"etiqueta": ["id-subgenero|otro-id" o "ninguno", "nota (opcional)", confianza 0-1 (opcional)], ...}
+La confianza se guarda en la columna `confianza` del mapeo; sin ella vale la de su origen (data/clasificacion.yaml → mapeo) y
+lo que llega con menos de `mapeo.rehacer_bajo` (0,6) se rehace en la siguiente pasada de `mapear`.
 Un id que no existe invalida esa respuesta (la etiqueta sigue pendiente). Nunca se crean subgéneros."""
 from __future__ import annotations
 
@@ -41,6 +43,10 @@ def aplicar(mapeo: dict, respuestas: dict, tax: Taxonomia, origen: str = "llm") 
             rechazadas.append(etiqueta)
             continue
         sub, nota = str(valor[0]).strip(), (str(valor[1]).strip() if len(valor) > 1 else "")
+        try:
+            conf = f"{min(1.0, max(0.0, float(valor[2]))):g}" if len(valor) > 2 and valor[2] not in (None, "") else ""
+        except (TypeError, ValueError):
+            conf = ""
         ids = [s.strip() for s in sub.split("|") if s.strip()]
         if not ids or (ids != ["ninguno"] and any(s not in tax.sub for s in ids)):
             rechazadas.append(etiqueta)
@@ -48,7 +54,8 @@ def aplicar(mapeo: dict, respuestas: dict, tax: Taxonomia, origen: str = "llm") 
         fila = mapeo.get(normalizar(etiqueta))
         if not fila or fila["subgenero"] != "pendiente":
             continue                                  # no estaba pendiente: no se toca lo ya decidido
-        fila.update({"subgenero": "|".join(dict.fromkeys(ids[:3])), "origen": origen, "fecha": hoy, "nota": nota})
+        fila.update({"subgenero": "|".join(dict.fromkeys(ids[:3])), "origen": origen, "fecha": hoy, "nota": nota,
+                     "tipo": "", "familia": "", "confianza": conf})          # el tipo lo calcula mapear.completar_mapeo
         aplicadas += 1
     return aplicadas, rechazadas
 
@@ -79,6 +86,8 @@ def main(args: list[str] | None = None) -> int:
         return 1
     tax = Taxonomia(cargar_yaml(config["rutas"]["taxonomia"]))
     aplicadas, rechazadas = aplicar(mapeo, respuestas if isinstance(respuestas, dict) else {}, tax)
+    from .mapear import completar_mapeo
+    completar_mapeo(mapeo, tax)
     guardar_mapeo(p_mapeo, mapeo)
     os.remove(p)
     if os.path.exists(ruta(PENDIENTES)):
