@@ -110,6 +110,8 @@ fuentes:
   patrones: *noticias
 
 - id: holler
+  activa: false
+  nota: "Parada desde el 11-nov-2025: sin entradas nuevas (comprobado por el agente de fuentes el 13-dic-2026); se reactiva si vuelve a publicar"
   nombre: Holler – First Listen
   web: https://holler.country
   familia: country
