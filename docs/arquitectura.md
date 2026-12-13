@@ -3320,6 +3320,18 @@ extrapolado a las 127.357 páginas (3,5 GB) serían ≈ 50 s de importación com
 antiguo `musicbrainz.json` sigue en la rama `datos` (ya no se reescribe) hasta que se limpie. (5) No se corrió ninguna carga real ni la
 suite completa: solo las pruebas de los módulos tocados.
 
+### P4. Candidatos, discos y descartados en el almacén, con doble escritura (13-dic-2026)
+
+`scraper/datos_io.py` sustituye a `candidatos_io` en `recoger`, `enriquecer`, `criticas`, `busqueda_inversa` y `clasificar` (`candidatos_io` queda solo
+como escritor de los trozos por mes de la doble escritura, `git_guardar` y el humo). Tablas `candidato`, `disco`, `descartado` en `rutas.almacen_datos`
+(`data/almacen_datos.db`, **fichero aparte del de las cachés y fuera de git**: pesa ~100 MB y juntarlo con `novedades.db` pasaría el límite de 100 MB de
+GitHub en `datos`). Migración 2 del almacén: columna `mes` (índice). Escritura: primero el JSON (atómico) y luego el almacén en una transacción con la huella del
+JSON; candidatos reescribe solo los meses que cambian, discos y descartados solo las filas que cambian (`Almacen.sincronizar`). Interruptor
+`almacen.doble_escritura` (true): mientras haya fases que lean el JSON (mapear, artistas, web…) no se puede poner false; con true el JSON manda: si cambia por
+fuera (o desaparece) se reimporta. Contratos (`data/contratos.yaml`) ajustados: `preparar` al empezar y `terminar` al acabar cada fase; `descartado` no se exige y
+clasificar con 0 discos avisa en vez de fallar. Pruebas: `tests/test_datos_io.py` (discos y descartados con el mismo hash por las dos vías, corte a mitad de la
+transacción y reanudación sin pérdida ni duplicados). No se midió con los datos reales ni se corrió la suite completa.
+
 ## N9.81-H2. Prueba de humo (modo `humo`) y volcado de MusicBrainz (13-dic-2026)
 
 **Para qué.** Validar en pocos minutos que la arquitectura nueva funciona de punta a punta (todas las fases, la persistencia, la capa HTTP, los límites por web) antes de lanzar la carga completa, que tarda horas. Es una carga normal con el volumen recortado, no un simulacro: sale a las webs reales, con su ritmo y sus `robots.txt`.
@@ -3992,3 +4004,852 @@ fuentes.yaml, config.yaml, cachés HTTP (Actions)
 - Los 413 min de una ejecución de `semanal` superan el tope del trabajo (340): no lo he explicado; puede ser un reintento o una espera de cola contada como tiempo.
 - La clasificación «~55 / ~20 / ~20» de las comprobaciones es mía, a mano, tras leerlas; no es una medida automática. La cifra de «≈ 30 requisitos 🟢 por falsa seguridad» sale de contar los requisitos que dependen solo de esas funciones (estimación).
 - El humo cumple su función hoy; lo que propongo no lo arregla, lo simplifica. Tocar `pipeline.py` es de alto riesgo (es lo que corre 5 h): por eso los pasos 7.5 y 7.12 van **antes** de P7.
+
+## N9.103-2 Enriquecer y emparejado con MusicBrainz (13-dic-2026)
+
+Segunda revisión a fondo (corrige y profundiza `N9.102-1` §2-§4 y `N9.102-2` punto 11). Leídos línea a línea `enriquecer.py` (576), `musicbrainz.py` (350), `volcado_mb.py` (276), `cache_almacen.py` (122), `bandcamp.py` (109) y, de `recoger.py`, el bloque 3 «enriquecer» (líneas 355-430) y `_indice_local`/`_args_bandcamp`; también `referencias.py` (usa `MusicBrainz`). Datos reales: rama `datos` superpuesta (`musicbrainz.json` 38.291 entradas, `etiquetas_extra.json` 54.385, `bandcamp.json` 6.030, `discos.json` 13.013, `estado_fuentes.json` del 12-dic). **`data/metricas_carga.json` no existe en `datos`** (nunca se ha subido): no hay tiempos por servicio medidos; los que cito vienen de §5 bis/§8 y del contador de `estado_fuentes.json`. Lo no medido va como «por medir».
+
+### 1. Importante: la fase «enriquecer» son DOS cosas con el mismo nombre
+
+| Qué | Dónde corre | Qué hace | Servicios |
+|---|---|---|---|
+| **A. Emparejado con MusicBrainz** | **dentro de `recoger`** (bloque 3, `enriquecer_mb`) | `buscar` el disco → `completar` (sellos, pistas, idioma, enlaces, portada CAA, créditos) → `artista` (géneros, etiquetas, enlaces) ; Bandcamp se lee en paralelo con los enlaces que sale de MB | MusicBrainz, Cover Art Archive, Bandcamp |
+| **B. «Etiquetas extra»** | fase propia `enriquecer` (`python -m scraper.enriquecer`), **después** de `recoger` | para **todos** los discos: reseñas de agregador, Deezer (enlace, tipo, portada, pistas, lista de canciones, sello/fecha); solo para los que siguen sin subgénero útil: Wikidata, Discogs, Last.fm, TheAudioDB, iTunes, Tidal | Deezer, Wikidata, Discogs, TheAudioDB, Tidal (Last.fm e iTunes apagados), páginas de reseñas |
+
+Lo que **no** dice ningún documento: B hace *tres trabajos distintos* (completar datos de todos los discos con Deezer; buscar etiquetas para los sin subgénero; comprobar enlaces de Tidal) y A escribe en la caché de MB pero **el resultado del emparejado vive repartido en 4 sitios** (`musicbrainz.json`/tabla `cache`, campos `mb`/`mb_artistas` en memoria de `recoger`, `mbid*`/`sello`/`enlaces` en el candidato, `etiquetas_musicbrainz_bandcamp`). `enriquecer` vuelve a leer toda la caché de MB (`cache_almacen.musicbrainz`, 38.291 entradas en memoria) solo para sacar `artistas_de` y `por_nombre`.
+
+### 2. Tabla función a función
+
+| Función | Qué hace | Quién la llama | ¿Producción? | Lee / escribe | Veredicto |
+|---|---|---|---|---|---|
+| `MusicBrainz.__init__/guardar/_guardar_almacen` | abre caché (almacén SQLite espacio `musicbrainz`, o JSON), guarda solo lo cambiado por huella `hash(json)` | `recoger`, `referencias` | Sí | lee/escribe `cache` (clave `rg:`, `art:`, `artnom:`) | **Mantener**; la huella en memoria (`hash` de 38.291 JSON) se recalcula entera cada guardado (cada 2 min): cambiar a «sucio» por clave |
+| `_json` | GET con tope `max_llamadas`, cuenta consultas/reales/caché | `buscar`,`_releases`,`artista` | Sí | `nav.get(usar_cache=True)` | Mantener; **no distingue 404/5xx/red** (todo = `None` = «no guardar»), sin contador de fallos |
+| `buscar` | clave `rg:<artista>|<título>`; reintento de «no encontrado»; si `intercambiable`, recursión con artista↔título | `recoger`, `referencias` | Sí | cache `rg:` | **Reescribir**: mezcla política de caducidad, búsqueda y completado; la clave solo usa nombres normalizados (dos discos distintos con mismo artista y título, p. ej. un homónimo de otro año, comparten fila) |
+| `_no_encontrado_vigente` | vale «no encontrado» o caduca (10-20 días × duplicación hasta ×4; si hay `volcado`, hasta cambiar el volcado) | `buscar` | Sí | `res["volcado"]`, `intentos` | **Reescribir** (una sola regla, ver §6) |
+| `completar` / `_releases` | una llamada `release?release-group=…&inc=labels+media+url-rels+artist-rels&limit=50`; elige la edición «oficial» más antigua | `buscar`, `recoger` | Sí | escribe `release, fecha_release, pais, idioma, sellos, pistas, enlaces, creditos, portada` | Mantener la lógica; **bug de datos: `creditos` existe en 0 de 16.128 entradas completadas** (ver §3) |
+| `_elegir` / `_resultado` | puntúa candidatos: 0,6·título + 0,4·artista (+0,02 álbum, +0,01 EP), umbral 0,86 en ambos; regla «Mike/Michael» | `_buscar`, `_buscar_local` | Sí | – | **Mantener** (pero ver §4: el umbral no mira año, tipo ni pistas); `puntuacion` guardada: mín 0,919, **18 de 17.509 < 0,95** (sin zona gris: todo lo aceptado es casi exacto) |
+| `_buscar_local` | resuelve con el índice del volcado si hay acierto exacto (artista y título normalizados) | `_buscar` | **Cableado, no demostrado** (§3) | `Indice.candidatos` | Mantener la idea; reescribir el índice (§6) |
+| `_buscar` | local → API `release-group` (limit 8) → 2.ª consulta por apellido | `buscar` | Sí | – | Mantener; 2.ª consulta solo si hay ≥ 2 palabras |
+| `artista` | `artist/<mbid>?inc=genres+tags+url-rels` | `recoger` (hasta 2 por disco), `referencias`, `enriquecer` (lee) | Sí | cache `art:`; no guarda «sin respuesta» | Mantener; **no hay «no encontrado» para artistas** (`{}` sin guardar: se repite) |
+| `creditos_de`, `_servicio`, `artistas_conocidos` | utilidades puras | `_releases`, `artista`, `enriquecer` | Sí | – | **Mantener** (con pruebas) |
+| `volcado_mb.lineas_flujo/lineas_volcado/nombre_credito/_credito_corto/indexar/escribir_reducido/pasa_filtro/descargar/ultimo_volcado/Indice.*` | volcado `release-group.tar.xz` (~1 GB) en streaming → índice JSONL.gz filtrado (2023+, Album/EP) | `volcados.yml` (domingos 06:41), `recoger._indice_local` | Cableado (workflow + cache de Actions + config `musicbrainz_indice`) | `data/cache/volcado_mb.jsonl.gz` + `.meta.json` | **Mantener y simplificar**: ver §3 y §6 |
+| `volcado_mb.guardar_indice/cargar_indice/buscar_local/construir/reducir/medir` | **segundo formato y segundo camino** de índice | solo `main` y pruebas | **No** | – | **Borrar** (≈110 líneas); el doble `__main__` que decía `N9.102-1` ya no existe (hay uno) |
+| `cache_almacen.*` (`abrir_mb`, `musicbrainz`, `registro_guardado`, `importar_http`) | puente caché ↔ almacén | MB, `enriquecer`, `Extras._guardada` | Sí | espacios `musicbrainz`, `http` | Mantener; `musicbrainz()` carga **toda** la caché en un dict (38.291 entradas ≈ 26 MB) cada vez que arranca `enriquecer` |
+| `Bandcamp.disco/_buscar_en_artista/_leer_disco` | página del disco o `/music` del artista → JSON-LD (pistas, etiquetas, portada, fecha, sello) | `recoger` (hilo aparte) | Sí | `bandcamp.json` entero cada guardado (2,3 MB) | Mantener, mover a almacén; 5.246 de 6.030 con datos (**87 %**), 784 «nada»; 4 s por página |
+| `Extras._json/_contar/avisos/_no_existe/_recordar_404` | GET JSON de cualquier servicio con contadores y avisos E6/E7 | todo `Extras` | Sí | `etiquetas_extra.json` (18,7 MB, reescrito entero cada 100 discos) | Mantener la idea de contadores y avisos; **mover a almacén y a una capa común con MB** |
+| `Extras.wikidata/precargar_wikidata/_generos_wd/_etiquetas_wd` | géneros P136 del artista por lotes de 50 | `procesar` | Sí | `wd:`, `wdp:`, `wdl:` | Mantener; **`wdp:` está en 0 entradas en la caché publicada** (se guarda solo en memoria si todo fue bien; por medir) |
+| `Extras.discogs/_discogs_estilos` | estilos+géneros del disco por enlace de MB, o búsqueda en discografía del artista (necesita token); nota de usuarios | `procesar` | Sí | `dg:`,`dga:`,`dgr:` | Mantener, ver §3 (rendimiento bajo) |
+| `Extras.deezer/canciones_deezer/deezer_disco` | búsqueda exacta y libre, rescate por artista principal y título sin «(Deluxe)», pistas, ficha | `procesar` | Sí | `dz:`,`dzc:`,`dza:` | Mantener; **condición de relectura rota** (§3) |
+| `Extras.itunes` | búsqueda de Apple | `procesar` si `itunes.activo` | **No** (apagado, 403 del 28-nov) | `it:` 952 entradas | **Borrar** (con `Last.fm`) |
+| `Extras.lastfm` | etiquetas de oyentes | `procesar` si hay clave | **No** (`lastfm_sin_clave: true`; 0 entradas `lfm:`) | – | **Borrar** |
+| `Extras.tidal_vivo` | GET a la página de Tidal para ver si existe (95 por carga, tope 1.500) | `procesar` | Sí | `tidal:` 961 (917 vivas = 95 %) | **Reescribir** como comprobación de enlaces aparte (no es enriquecimiento) |
+| `Extras.theaudiodb/tadb_fecha` | género/estilo del artista con la clave pública `123`; tope 1.200 por carga | `procesar`, ordenación | Sí | `tadb:` | Mantener (E4 midió que aporta), ver §3 |
+| `portada_de_resena`, `completar_con_deezer` | portada desde página de reseña; sello y fecha desde Deezer | `procesar` | Sí | – | Mantener (pocas: `portada_origen` solo 39 discos) |
+| `enriquecer.main/procesar` | orquesta todo, **una sola función de 70 líneas con 11 `if`** | pipeline | Sí | `candidatos` entero, `etiquetas_extra.json`, `estado_fuentes.json` | **Reescribir** en pasos con contrato (§6) |
+| `referencias.py` (uso de MB) | lee MB para saber por qué no están discos de listas de referencia | pipeline | Sí | cache `rg:`/`art:` | Mantener, usará la misma API |
+
+### 3. Medidas con datos reales (13-dic, rama `datos`)
+
+**3.1 Emparejado con MusicBrainz (`musicbrainz.json`)**
+
+| Medida | Valor |
+|---|---|
+| Entradas | 38.291 (`rg:` 25.493, `art:` 12.780, `artnom:` 18) |
+| `rg:` encontrados | 17.509 (**68,7 %**) · no encontrados 7.974 (**31,3 %**) |
+| Encontrados y completados (`release`) | 16.128 (92 %) |
+| Con sellos / país / idioma / pistas / enlaces / portada CAA | 13.404 / 14.128 / 14.284 / 16.099 / 15.398 / 14.955 (de 16.128) |
+| `creditos` (N9.100) | **0 de 16.128**: la clave no existe en ninguna entrada. El código la pide con tope 300 por carga (`creditos_por_ejecucion`); o ninguna carga larga ha llegado a guardarla, o el tope no se aplica. La web (`web.py` línea 43/369) tiene el campo y el candidato lo copia (`recoger.py:810`): **función construida y nunca alimentada** (por medir en la próxima carga) |
+| «No encontrado» con campo `volcado` | **0 de 7.974**; con `intentos` | **0** → **ninguna entrada se ha guardado todavía con el índice del volcado cargado**. El cableado existe (`volcados.yml` domingo 06:41, `semanal.yml` restaura la caché con `restore-keys: volcado-mb-`, `config.enriquecimiento.musicbrainz_indice` está puesta; **el N9.102-1 hecho 5 decía que faltaba la clave: ya no es cierto**), pero ningún dato demuestra que haya llegado a usarse (`estado_fuentes.musicbrainz` no cuenta `desde_local`) |
+| Último contador publicado (parcial, 12-dic) | 2.904 consultas, **2.903 reales, 1 de caché**; 19.063 peticiones HTTP totales. A ~1,1 s por llamada son **≈ 53 min solo de espera de MB** |
+| Puntuación de lo aceptado | mediana 1,02 (con bonus); ninguna < 0,919; 18 < 0,95. Es decir, el umbral 0,86 nunca se roza: **no hay zona gris** que revisar |
+| Artistas `art:` con género o etiqueta | 7.925 de 12.780 (**62 %**) → 4.855 artistas (38 %) sin ninguna etiqueta MB |
+| Discos finales con `mbid` | 9.587 de 13.013 (**73,7 %**) → **3.426 discos sin MBID** (sin identificador estable, sin idioma verificado: `idioma` falta en 4.608) |
+| Servicios que MB aporta como enlace del disco | apple 8.332, bandcamp 8.120, spotify 7.308, deezer 7.128, tidal 6.355, discogs 3.938, qobuz 3.619 |
+
+**3.2 Fase B «etiquetas extra» (`etiquetas_extra.json` 54.385 claves; `estado_fuentes.etiquetas_extra` del 12-dic)**
+
+| Servicio | Entradas en caché | Acierto | Llamadas reales (último estado) | Aporta de verdad |
+|---|---|---|---|---|
+| Deezer `dz:` | 18.730 | 14.346 hallados (**76,6 %**); 4.297 «no está» (4.101 de diciembre: **se reintentan cada 7 días**, 5.801 llamadas reales por carga) | **5.801** | portada en 2.399 discos finales, enlace en 10.994, tipo en 10.723; **tipo desconocido (`None`) en 2.290 discos finales (17,6 %)**; etiquetas de género en 5.401 etiquetas → **3.314 discos** |
+| Deezer canciones `dzc:` | 13.556 | – | – | lista de pistas en 10.723 discos. **0 de 13.556 listas tiene la clave `r`** (popularidad), y el código relee si falta: `canciones_deezer` y `procesar` repiten la comprobación `all("i" in c and "r" in c)` para todos los discos con canciones en cada carga; la «canción más escuchada» de la web no tiene dato (por medir si Deezer devuelve `rank`) |
+| Deezer ficha `dza:` | 7.710 | 7.710 con sello y fecha, 6.581 con géneros | – | `sello_origen: deezer` en 3.196 discos finales; `fecha_origen: deezer` en 767 |
+| Discogs `dg:`/`dga:`/`dgr:` | 1.765 + 2.922 + 574 | por enlace directo 100 %; por búsqueda del artista (`dga:`) **1.418 de 2.922 = 48,5 %**; nota de usuarios solo 169 de 574 (29 %) | 1.160 reales (+135 caché) | 2.248 etiquetas en 724 discos (**5,6 % de los discos finales**) |
+| Wikidata `wd:` | 1.441 | 1.029 con géneros (**71 %**) | 564 | 647 etiquetas en 311 discos |
+| TheAudioDB `tadb:` | 4.739 | **1.334 con datos (28 %)** | 1.205 (tope 1.200 alcanzado) | 1.951 etiquetas en 1.184 discos; con tope 1.200 y ~6.700 pendientes, tarda ~6 cargas en cubrir |
+| Tidal `tidal:` | 961 | 917 vivas (95 %) | 95 | quita enlaces muertos (no etiquetas) |
+| iTunes `it:` | 952 | 422 con datos (44 %) | **0 (apagado)** | 0 |
+| Last.fm `lfm:` | 0 | – | **0 (sin clave)** | 0 |
+
+Resultado de B sobre los 13.013 discos finales: **4.021 con `etiquetas_extra`** (31 %); de ellos 3.083 acaban con subgénero. Aproximación (solo discos sin etiquetas de MB/Bandcamp ni originales): el subgénero depende **solo** de Deezer en 1.558, TheAudioDB en 913, Discogs en 369 y Wikidata en 93 discos (se solapan). Hoy **1.391 discos siguen sin subgénero**. Última ejecución registrada: 6.718 candidatos sin subgénero útil antes de B, 1.437 resueltos (21 %).
+
+**3.3 Hallazgos que cambian el diseño**
+
+1. **Deezer pesa casi todo** (5.801 de ~8.800 llamadas reales de B, 66 %) y su rendimiento neto es medio: 23 % de las búsquedas fallan y se repiten semanalmente. Fallan sobre todo discos *anunciados* (aún no salen), así que repetir cada 7 días es razonable, pero **sin saber la fecha de salida del disco la regla es ciega**: debería reintentar solo entre fecha-7 d y fecha+14 d.
+2. **El emparejado MB busca por texto, no por identificador.** Un disco que ya viene con enlace de MB, Deezer, Bandcamp o Apple (p. ej. el radar de MusicBrainz y de Deezer son 19.000 de 77.563 items y ya traen su MBID/ID de Deezer) igualmente se re-busca por nombre en el otro servicio. Con el MBID conocido se resolvería con 1 llamada de `completar` sin puntuar.
+3. **No hay procedencia por campo.** `sello_origen`, `fecha_origen`, `portada_origen` existen para 3 campos de ~25 y no son uniformes (`portada_origen` solo en 39 discos mientras 8.961 portadas son de CAA y 2.399 de Deezer sin marcar). No se puede responder «¿de dónde sale este sello?», ni «¿qué fuente discrepa?».
+4. **Orden y cobertura no declarados.** A (MB) corre antes que B; B mezcla `d["deezer"]` y `etiquetas_extra` en el propio candidato y depende de `mbid_artistas` que escribió A. Un `--sin-mb` o el modo humo (MB solo para 30-40 discos) deja a B sin `mbid_artistas` y ninguna comprobación avisa.
+5. **`d["etiquetas_extra"]` se reescribe de cero** en cada carga para los que siguen sin subgénero: si TheAudioDB está en tope no se consulta y el disco **pierde** las etiquetas que consiguió antes (porque `extra` se construye solo con lo de esta pasada, no con la caché). Por medir cuántos discos oscilan; es una pérdida silenciosa de datos entre cargas.
+6. **La caché de Deezer, Discogs, etc. es otro JSON de 18,7 MB reescrito entero** cada 100 discos, con claves en un solo diccionario con prefijos (`dz:`, `wd:`…): sin caducidad uniforme (siete reglas: 7 días Deezer, 180 días TADB, 60 días 404 Discogs, 14/60 Tidal, nunca MB «hallado»…).
+7. **Cuatro cachés con el mismo dato**: respuestas HTTP (almacén `http`), `musicbrainz` (almacén), `etiquetas_extra.json` (JSON) y `bandcamp.json` (JSON). Solo dos están en el almacén.
+8. **Tiempos**: no medidos por servicio (`metricas_carga.json` ausente). Cotas: MB ≈ 53 min en la parcial del 12-dic; B: Deezer 5.801 × 0,25-1 s, TADB 1.205 × 2,2 s ≈ 44 min, Discogs 1.160 × 1 s; Bandcamp 525 páginas × 4 s = **35 min** (el mayor, ya en paralelo).
+9. **Pruebas**: hay 6 ficheros de pruebas del bloque (`test_enriquecer_*`, `test_deezer_generos`, `test_discogs_nota_usuarios`, `test_cache_almacen`, `test_volcado_mb`, `test_artistas_datos`), todas con navegador simulado; **ninguna prueba toma discos reales y comprueba un resultado esperado de emparejado** (precisión/cobertura). El `medir` del volcado (`mismo MBID`) no se ha ejecutado en datos reales y nadie guarda su salida.
+
+### 4. Brechas frente a los requisitos
+
+| Requisito | Estado hoy | Brecha |
+|---|---|---|
+| Solo discos en inglés (regla del usuario; criterio de idioma `idiomas_permitidos`) | MB da el idioma de la edición; **4.608 discos (35 %) sin idioma** | Sin MBID no hay idioma; no hay segunda fuente (Deezer/Bandcamp/Discogs no dan idioma). Los que `idioma_desconocido` no descarta son «inglés por presunción» |
+| Cobertura de portada ≥ 95 % (mensaje 795 de requisitos; hoy 700 sin portada = 94,6 %) | CAA 8.961 · Deezer 2.399 · Bandcamp 170 · otra 780 · reseña 36 · Apple 3 | cadena de respaldo correcta, **la regla de iTunes (apagada) y la de reseña (39 discos) casi no aportan**; falta Bandcamp como respaldo para los 700 |
+| Enlaces directos Tidal/Spotify/Apple (35 %, 35 %, 45 % no bajar) | tidal 3.974, spotify 4.509, apple 5.289 (30,5 %, 34,6 %, 40,6 % de 13.013) | **los porcentajes están justo en el límite**; Spotify y Tidal solo vienen de MB (no hay otra fuente): el 26 % de discos sin MBID no puede tenerlos |
+| Reproductor/lista de canciones Deezer (W6/J3, N9.29) | `canciones` en 10.723 discos (82 %) | la popularidad de cada canción (`r`) **no llega** (0 de 13.556) → «Más escuchada» (requisito 1562) queda sin dato |
+| Créditos del disco (N9.100) | 0 | función entera sin datos |
+| Subgénero para todos (base de la web) | 1.391 sin subgénero (10,7 %) | las 4 fuentes de B resuelven 21-35 % de los pendientes; faltan Bandcamp (etiquetas ya leídas) y MB artista (38 % sin etiquetas) |
+| Respeto a servidores (MB ≤ 1/s, Bandcamp ≤ 1/4 s, `robots.txt`, captchas no se saltan) | `Navegador` + `Bloqueado`/`bloqueos` por servicio | cumple; **`Extras` no lleva cortacircuitos por servicio más que ante `Bloqueado`**: 5xx repetidos de Deezer cuentan como `fallos` y siguen llamando hasta el final |
+| No gastar dinero | todas gratis; Discogs sin token solo por enlace | OK; TADB usa la clave pública de prueba `123` (no es un contrato: puede cerrarse y no hay aviso salvo `avisos` si > 80 % vacías) |
+
+### 5. Frente a un sistema profesional de enriquecimiento
+
+| Capacidad | Profesional | Aquí hoy |
+|---|---|---|
+| **Resolución de entidades** | tabla de entidades (artista, disco) con identificadores cruzados (MBID, Deezer id, Discogs id, Bandcamp url, Wikidata Q) y decisión por *puntuación con razones* y zona de revisión | cada servicio busca por texto por su cuenta; la «pareja» es una puntuación 0,6/0,4 de similitud de texto; **sin año, tipo, nº de pistas ni país como pruebas**; sin identificadores cruzados guardados salvo enlaces dentro de `enlaces` |
+| **Confianza** | cada vínculo con puntuación y umbral doble (acepta / revisa / rechaza) | un solo umbral 0,86; la `puntuacion` se guarda pero nada la lee |
+| **Procedencia por campo** | `valor, fuente, fecha, confianza` por campo; reglas de prioridad configurables | 3 campos con `*_origen`; prioridad escrita en el código (`if not d.get("sello")`, CAA antes que Deezer…) |
+| **Idempotencia** | repetir la fase da el mismo resultado; las entradas no dependen del orden | `etiquetas_extra` se rehace de cero (pérdida silenciosa con topes); tope TADB hace que dos cargas sucesivas den resultados distintos |
+| **Reanudación** | cada unidad (disco, servicio) marcada como hecha; la parada sigue donde quedó | MB guarda cada 2 min; B guarda cada 100 discos y **vuelve a recorrer todos los discos desde el principio** (solo la caché evita llamadas, pero relee candidatos y recalcula `clasificar_disco` 2-3 veces por disco) |
+| **Observabilidad** | métricas por servicio: llamadas, aciertos, tasa de «no encontrado», latencia, errores 4xx/5xx, discos mejorados | contadores en memoria → `estado_fuentes.json` (se pisan en cada carga), `metricas_carga.json` no existe; **no se registra la tasa de acierto por servicio ni el número de campos mejorados** |
+| **Pruebas** | conjunto dorado (100-300 pares conocidos con su resultado) y regresión de precisión | solo unitarias con simulaciones; sin conjunto dorado |
+| **Configuración** | una tabla por servicio: intervalo, tope, caducidad hallado/no-hallado/error, prioridad por campo | repartida: `enriquecimiento.etiquetas_extra.*`, `caducidad.musicbrainz`, `recogida.*reintento*`, constantes 60/14/7/0,86/40/12/15 en el código |
+| **Calidad / auditoría** | informe de coherencia entre fuentes (fecha MB ≠ fecha Deezer) | no existe |
+
+### 6. Rediseño
+
+**Idea:** separar *emparejar* (resolver identidad) de *completar* (traer campos), guardar **identidades y campos con procedencia** en el almacén, y que cada servicio sea una **línea de una tabla de configuración**, no un método de 40 líneas.
+
+**Tablas nuevas en `novedades.db` (SQLite, coherente con `almacen.py` y `data/contratos.yaml`):**
+
+| Tabla | Clave | Columnas | Sustituye a |
+|---|---|---|---|
+| `entidad_id` | `(disco_id, servicio)` | `id_externo`, `url`, `puntuacion`, `razon` (texto: «título 1,0 · artista 1,0 · año ±0 · pistas 11/11»), `estado` (`hallado`/`no`/`revisar`), `fecha`, `intentos`, `version_volcado` | `rg:`, `dz:`, `bandcamp.json`, `dga:`, enlaces sueltos |
+| `campo` | `(disco_id, campo, fuente)` | `valor`, `fecha`, `confianza` | `sello_origen`, `fecha_origen`, `portada_origen`; reglas de prioridad en `data/enriquecimiento.yaml` |
+| `etiqueta_externa` | `(entidad, fuente, etiqueta)` | `peso`, `fecha` | `etiquetas_extra` (se **acumula**, no se rehace) |
+| `servicio_estado` | `(ejecucion, servicio)` | `llamadas_red`, `de_cache`, `hallados`, `no_hallados`, `errores_4xx`, `errores_5xx`, `segundos`, `campos_mejorados` | contadores en memoria, `metricas_carga.json` |
+
+**Config `data/enriquecimiento.yaml`** (un bloque por servicio): `intervalo_s`, `max_por_carga`, `caducidad: {hallado_dias, no_hallado_dias, error_horas}`, `campos: [...]`, `prioridad`, `activo`. Sustituye las 7 reglas dispersas y el bloque `caducidad.musicbrainz` + 3 claves `recogida.*`.
+
+**Orden del emparejado (de más a menos barato y fiable):**
+1. Identificador ya conocido por la fuente (radar MB/Deezer, enlace de Bandcamp/Apple/Discogs en la propia noticia) → sin puntuar.
+2. Índice del volcado (`mb_universo`, un solo formato) por (artista, título) normalizados → puntuar con `_elegir` **y año (±1), tipo y nº de pistas** si los hay.
+3. API de MB solo para lo que no está y solo si el volcado es anterior a la fecha del disco; «no encontrado» frente al volcado completo vale hasta el volcado siguiente.
+4. Desde el MBID: `completar` trae enlaces (Deezer, Bandcamp, Discogs, Apple, Tidal, Spotify) → **esos identificadores se usan antes de buscar por texto** en Deezer/Discogs/Bandcamp (hoy Deezer se busca por texto aun cuando MB ya dio su enlace en 7.128 discos).
+5. Texto (Deezer, Discogs) solo como respaldo, con `razon` guardada y zona gris 0,80-0,86 → estado `revisar` (no se acepta, se cuenta).
+
+**Qué se borra:** `Extras.itunes`, `Extras.lastfm`, claves `itunes`/`lastfm` de config, `volcado_mb.guardar_indice/cargar_indice/buscar_local/construir/reducir/medir`, `Indice.guardar` (JSON lista) (~170 líneas), las tres claves de reintento de MB, `etiquetas_extra.json`, `bandcamp.json` (tras migrar). **Se reescribe:** `enriquecer.main/procesar` (en pasos `identificar → completar → etiquetar → comprobar_enlaces`), `MusicBrainz.buscar` y la política de caducidad. **Se mantiene:** `_elegir`, `creditos_de`, `_servicio`, `artistas_conocidos`, `Extras._json/avisos`, lotes de Wikidata, cortesía de `Navegador`.
+
+### 7. Orden de migración en pasos pequeños (cada uno con su prueba; JSON se sigue escribiendo hasta el último)
+
+| Paso | Qué | Prueba |
+|---|---|---|
+| 1 | Medir: contar en `estado_fuentes` por servicio hallados/no/errores y `desde_local` de MB; subir `metricas_carga.json` a `datos`; registrar `discos_sin_mbid`, `sin_idioma` | tras la próxima carga el fichero existe y `servicio_estado` tiene 8 filas |
+| 2 | Quitar iTunes y Last.fm (código, config y 2 pruebas) | Pruebas verdes; `enriquecer` no importa nada de ellos |
+| 3 | Arreglar `etiquetas_extra` idempotente: unir lo nuevo con lo guardado por disco | prueba: dos pasadas con tope TADB=0 en la segunda dan las mismas etiquetas |
+| 4 | Arreglar la condición de `canciones_deezer` (la clave `r` ausente no obliga a repetir) y medir si Deezer da `rank` | prueba: segunda pasada = 0 llamadas; la web recibe `r` o se documenta que no existe |
+| 5 | Comprobar `creditos`: ejecutar `completar` con tope sobre 300 discos (carga de rama) | prueba: ≥ 90 % de esos 300 con la clave `creditos` (lista, aunque vacía) |
+| 6 | Medir el volcado: guardar la salida de `medir` y el `desde_local` de una carga con índice; si el acierto local < 40 %, no seguir con el paso 9 | número publicado en `docs/validacion.md` |
+| 7 | Conjunto dorado `data/revision_emparejado.csv` (300 pares: 100 MB, 100 Deezer, 100 Bandcamp/Discogs) con la pareja correcta o «ninguna»; chequeo semanal | prueba: precisión ≥ 98 %, cobertura registrada |
+| 8 | `entidad_id` y `campo` en el almacén, doble escritura con los JSON; procedencia de `sello`, `fecha`, `portada`, `idioma`, `pistas` | prueba: cada `campo` publicado tiene su fila `campo` |
+| 9 | Emparejado por identificador antes que por texto (Deezer, Discogs, Bandcamp desde `enlaces` de MB y de la fuente) | prueba: baja el nº de llamadas de búsqueda por texto en ≥ 30 % con los mismos aciertos |
+| 10 | Caducidad única y `data/enriquecimiento.yaml` | prueba: cambiar un valor cambia el comportamiento (sin tocar código) |
+| 11 | Zona gris y año/tipo/pistas como pruebas en `_elegir` | conjunto dorado: sin bajada de precisión; ≥ 1 falso positivo corregido |
+| 12 | Borrar `etiquetas_extra.json`, `bandcamp.json` y `volcado_mb` duplicado | `tests/test_separacion_codigo_datos.py` y `validar --puerta` en verde |
+
+### 8. Tareas nuevas propuestas (ids N9.103-2.x)
+
+| Id | Qué | Cambios | Valida |
+|---|---|---|---|
+| N9.103-2.1 | Métricas reales por servicio de emparejado y enriquecimiento (hallados/no/4xx/5xx, `desde_local`, tiempo) y `metricas_carga.json` subido a `datos` | `musicbrainz.py`, `enriquecer.py`, `bandcamp.py`, `pipeline.py`, `estado_fuentes` | prueba de contadores; el fichero existe en `datos` tras una carga |
+| N9.103-2.2 | Quitar iTunes y Last.fm | `enriquecer.py`, `config.yaml`, pruebas | Pruebas verdes; ni rastro de ambos |
+| N9.103-2.3 | `etiquetas_extra` acumulativa (idempotente con topes) | `enriquecer.py` | dos pasadas con tope distinto dan el mismo resultado |
+| N9.103-2.4 | Arreglar la relectura de canciones de Deezer y comprobar `rank` | `enriquecer.py` | segunda pasada sin llamadas; dato `r` o aviso documentado |
+| N9.103-2.5 | Alimentar y comprobar `creditos` (N9.100) | `musicbrainz.py`, carga de rama | ≥ 90 % de 300 discos con la clave |
+| N9.103-2.6 | Medir el volcado en datos reales (`medir`, `desde_local`) y decidir si se mantiene el índice | `volcado_mb.py`, `volcados.yml`, `validar` | cifra en `docs/validacion.md` |
+| N9.103-2.7 | Conjunto dorado de emparejado de 300 pares y comprobación semanal | `data/revision_emparejado.csv`, `validar.py` | precisión ≥ 98 % |
+| N9.103-2.8 | Procedencia por campo (`campo`) en el almacén; `sello`, `fecha`, `portada`, `idioma`, `pistas` | `almacen.py`, `contratos.yaml`, `enriquecer.py`, `recoger.py` | cada campo publicado tiene origen |
+| N9.103-2.9 | Emparejar por identificador antes que por texto (Deezer, Discogs, Bandcamp) | `enriquecer.py`, `bandcamp.py` | -30 % de búsquedas por texto, mismos aciertos |
+| N9.103-2.10 | `data/enriquecimiento.yaml` con caducidad y topes por servicio; borrar las claves dispersas | config, `musicbrainz.py`, `enriquecer.py` | un cambio de valor cambia el resultado |
+| N9.103-2.11 | Deezer: reintentar «no está» solo entre fecha-7 d y fecha+14 d | `enriquecer.py` | baja de ~5.800 a < 2.500 llamadas por carga, sin perder portadas |
+| N9.103-2.12 | Zona gris 0,80-0,86 y año/tipo/pistas en `_elegir` | `musicbrainz.py`, conjunto dorado | sin bajar precisión; informe de `revisar` |
+| N9.103-2.13 | Cuarta vía de idioma para los 4.608 discos sin idioma (Bandcamp/Discogs/texto de reseña) | `recoger.py`, `enriquecer.py` | sin idioma < 2.000 |
+| N9.103-2.14 | Cortacircuitos por servicio en `Extras` (5xx repetidos) y aviso por TheAudioDB cerrada | `enriquecer.py` | prueba con 5xx simulados: para tras N fallos |
+| N9.103-2.15 | Mover `etiquetas_extra.json` y `bandcamp.json` al almacén y borrar el volcado duplicado | `cache_almacen.py`, `enriquecer.py`, `bandcamp.py`, `volcado_mb.py` | Pruebas verdes; ficheros fuera de `datos` |
+
+### 9. Qué no he podido medir (honestidad)
+
+- Tiempos por servicio: no existen (`metricas_carga.json` ausente); sólo cotas.
+- Si el índice del volcado se ha usado alguna vez en producción: ninguna entrada de `musicbrainz.json` lo registra. Puede ser que las cargas largas aún no lo hayan tenido; el paso 6 lo decide.
+- Si `wdp:` y `creditos` faltan por caché antigua (rama `datos` por detrás del código) o por fallo: la próxima carga lo dirá.
+- Cuántos discos pierden etiquetas entre cargas (hallazgo 5): es razonado del código, no medido.
+
+
+## N9.103-5 Auditoría y rediseño: fase artistas (13-dic-2026)
+
+Corrige y profundiza lo escrito en «Fase `artistas`» (N9.81-C, ya desfasada: la mayoría de sus hallazgos T-A1…T-A8 están ya en el código) y en N9.102-3 (que solo trata los ficheros). Alcance: `scraper/artistas.py` (650 líneas, leído entero), lo que lo alimenta (`recoger`/`musicbrainz.artista`, `enriquecer` TheAudioDB/Wikidata, `discos.json`) y lo que lo consume (`web._paginas_artista`, `senales_fama`, `site/app.js`, `validar`). Medido el 13-dic-2026 sobre la rama `datos` superpuesta (`scraper.ramas superponer`: 20.132 ficheros) y sobre el código de `main`. **Sin medir:** tiempos reales de la fase (`estado_pipeline.json` solo conserva la carga en curso: `recoger` «en_curso», sin una sola fase terminada) y precisión de país/ciudad frente a una referencia independiente.
+
+### 1. Hallazgo principal: el código va por delante de los datos y de la web
+
+| Pieza | Código de `main` | Datos en `datos` (13-dic) | Web (`app.js`) |
+|---|---|---|---|
+| Origen: país / ciudad / tipo / inicio | sí | 7.400 / 4.086 / 7.712 / 5.153 de 8.118 (91,2 / 50,3 / 95,0 / 63,5 %) | se pinta |
+| `fin`, `disuelto`, `genero`, `miembros`, `miembro_de`, `colaboraciones` (N9.100) | sí | **0 de 8.118** (`wd_visto` vacío en las 8.162 entradas: la recarga escalonada aún no ha empezado) | **no se pinta nada** (solo aparece `a.fin` una vez, línea 1669) |
+| `wikidata` + biografía (`bio`, `bio_url`) | sí | **0**; `data/cache/bio_artistas.json` no existe | no se pinta |
+| `lb`, `bandcamp`, `alias` en la ficha | sí | **0** (`artistas.json` sigue con 4 claves: `nombre`, `origen`, `discografia`, `fecha_discografia`) | `bandcamp` se pinta si llega; `lb` y `alias` no |
+| `data/artistas_indice.json`, `data/parecidos_artistas.json` | sí | **no existen** (0 artistas con parecidos) | `parecidos` listo, sin dato |
+| Discografía paginada (hasta 500) | sí | 62 artistas con exactamente 100 filas (cortados por la versión vieja); `truncada` = 0; no se rehará hasta que caduquen (28-ene-2027) | aviso «tope 100» |
+
+Es decir: se ha escrito mucho código de datos (N9.100) que **todavía no produjo un solo dato** y que la web **todavía no sabe mostrar** (miembros, biografía, género, fin, oyentes, alias). Cualquier rediseño debe cerrar el circuito completo (dato → almacén → exportación → pantalla → prueba) por campo, no ampliar más la recogida.
+
+### 2. Tabla función a función (`scraper/artistas.py`)
+
+| Función | Qué hace | Quién la llama | Producción | Lee / escribe | Veredicto |
+|---|---|---|---|---|---|
+| `_json_lb` | POST/GET de ListenBrainz por `Navegador` | `_popularidad`, `_fama_lb`, `parecidos_artistas` | sí | red | mantener (pasa a cliente común) |
+| `_leer_json`, `_cache_http` | leer JSON / respuesta HTTP guardada | todas | sí | ficheros / almacén | `_leer_json` borrar (almacén); `_cache_http` mantener |
+| `_anio`, `generos_de`, `relaciones`, `origen` | convertir la ficha cruda de MusicBrainz en campos | `_discografias` | sí | ficha cruda (no se guarda) | reescribir: se guarda la ficha cruda reducida y estas funciones corren sobre ella (hoy, cambiar una regla obliga a **volver a pedir 8.118 fichas**) |
+| `discografia` | filtra release-groups a Album/EP | `_discografias` | sí | — | reescribir: guardar **todos** los tipos (singles incluidos, N9.38) y filtrar al exportar |
+| `desplazamiento`, `caducado` | caducidad con reparto estable | `_discografias`, `_fama_lb`, `biografias` | sí | — | mantener (generalizar a caducidad por campo) |
+| `principal` | `mbid_artistas[0]` | varias | sí | — | **borrar**: pierde el 2.º artista (418 discos con >1 MBID); sustituir por tabla `disco_artista` |
+| `artista_deezer` | elige el artista de Deezer entre las canciones | `_fama_dz` | sí | — | mantener, con umbral en config y guardando la decisión (ver §5) |
+| `_guardar_fama` | escribe `fama_artistas.json` | `_fama_dz`, `main`, `fama_artistas` | sí | JSON | borrar (almacén) |
+| `_fama_lb` | oyentes por artista, lotes de 100, caducidad 14 d | `main` | sí | `fama.lb`, `lb_fecha` | mantener lógica, mover a almacén |
+| `_fama_dz` | id de artista Deezer desde `album/{id}/tracks` y seguidores de `artist/{id}`, caducidad 90 d | `main` | sí | `dz_disco`, `dz` | reescribir: clave por artista, no por disco |
+| `fama_artistas` | versión «solo fama» de lo anterior | solo `main --solo-fama` y pruebas | **no** en la carga | — | **borrar** (duplica `main`) |
+| `parecidos_artistas` | similares de ListenBrainz labs, tope 9.000 | `main` y `--solo-fama` | sí, pero sin dato en `datos` | `parecidos_artistas.json` | mantener; comprobar por qué no hay fichero |
+| `_discografias` | bucle principal MusicBrainz (ficha + discografía), tope 4.000 | `main` | sí | `cache/artistas.json` | reescribir (dos trabajos distintos en un bucle, con la ficha duplicada de `recoger`) |
+| `_taxonomia` | carga la taxonomía | `_discografias` | sí | yaml | mantener |
+| `_recortar`, `biografias` | Wikidata → Wikipedia por lotes | `main` | sí, sin efecto aún | `bio_artistas.json` | mantener (API por lotes bien hecha) pero ampliar a Wikidata completo (§6) |
+| `conciliar_nombres` | alias: discos sin MBID cuyo nombre coincide con un artista conocido | `componer_salida` | sí | — | mantener como **regla de identidad** con confianza, no como campo suelto |
+| `bandcamp_de` | enlace Bandcamp por artista | `componer_salida` | sí | `discos.json` | mantener |
+| `indice_artistas`, `componer_salida` | escriben `artistas.json` y `artistas_indice.json` | `main` | sí | caches → JSON | reescribir: la exportación vive en `exportar/`, no en la fase |
+| `_popularidad` | oyentes/escuchas de cada disco, **todos** los 9.587 `mbid` cada vez, sin fecha | `main` | sí | `popularidad.json` | reescribir: caducidad y distinguir «sin dato» de «no preguntado» |
+| `main` | tres hilos (MB, LB, Deezer), `finally` guarda | pipeline | sí | todo | reescribir como orquestador de trabajos independientes |
+
+Código muerto o a medias: `fama_artistas()`; `web.CAMPOS_ARTISTA_OPCIONALES` busca `fin/genero/miembros/colaboraciones/bio` en el nivel raíz de la ficha, donde nunca están (viven dentro de `origen`; llegan por el `**origen`), así que esa lista no hace nada. Tests: 410 líneas en 5 ficheros (`test_artistas*.py`, `test_parecidos_artistas.py`); `test_artistas_fase.py` cubre `main`, el bloqueo y la reanudación.
+
+### 3. Datos reales: qué hay por artista y de dónde viene
+
+Universo: 13.013 discos; 9.587 con MBID de artista (73,7 %); **8.118 artistas con MBID**; 10.741 nombres distintos, de ellos 2.920 sin MBID (3.426 discos, 26,3 %). 47 nombres con más de un MBID (homónimos, bien separados por clave+MBID); 418 discos con más de un artista en MusicBrainz (solo se usa el primero); 758 nombres compuestos («A & B», «A, B», «A feat. B») tratados como un artista.
+
+| Campo | Fuente | Cobertura medida (de 8.118) | Caducidad hoy | Se usa en la web |
+|---|---|---|---|---|
+| nombre | MusicBrainz | 8.118 | nunca | sí (clave por nombre del disco, no por este) |
+| país | MusicBrainz `country`/`area` | 7.400 (91,2 %); sin país 718 | nunca | sí |
+| ciudad | `begin-area` | 4.086 (50,3 %) | nunca | sí, con enlace al mapa |
+| tipo (grupo/persona) | MusicBrainz | 7.712 (95,0 %); sin tipo 407 | nunca | sí |
+| año de inicio | `life-span` | 5.153 (63,5 %) | nunca | sí |
+| fin, género, miembros, colaboraciones, wikidata | MusicBrainz (N9.100) | 0 (por recoger) | `wd_visto` | **no** |
+| biografía | Wikidata → Wikipedia | 0 (por recoger) | 180 d / 30 d | **no** |
+| discografía (Álbum, EP) | MusicBrainz `release-group` | 8.118 con fecha; 8.109 con filas, 9 vacías; 95.076 filas; mediana 6, máximo 100 | 60 d + 0–13 d de reparto; **fechas en 6 días (29-nov a 8-dic)** → ráfaga de ≈ 8.100 peticiones 28-ene a 6-feb | sí |
+| oyentes del artista (`lb`) | ListenBrainz | 8.149 en el fichero; 7.898 de los 8.118 con valor > 0 (97,3 %) | 14 d en código; **sin fecha en los datos** actuales | solo en la fama de ordenación; no se muestra |
+| seguidores y foto (`dz`) | Deezer | 9.182 artistas Deezer; 10.720 de 10.723 discos con id Deezer resueltos; fechas en 5 días | 90 d | sí |
+| oyentes del disco | ListenBrainz | 7.463 en el fichero (7.425 de 9.587 discos = 77,4 %; 38 sobran) | **ninguna** (se piden los 9.587 cada vez) | solo en la fama |
+| parecidos | ListenBrainz labs | 0 | 90 d | listo, sin dato |
+| Bandcamp | `recoger` | 4.672 artistas con MBID (5.690 discos) | — | solo si llega |
+
+Cobertura de país por tipo: grupos 4.578 de 4.841 (94,6 %), personas 2.638 de 2.861 (92,2 %), sin tipo 178 de 406 (43,8 %). Los 718 artistas sin país son el techo que Wikidata o el volcado podrían subir (**sin medir**).
+
+Tres copias del mismo dato: `cache/artistas.json` 12,4 MB (8.162 entradas; 44 ya sin discos), `artistas.json` 12,3 MB y `site/data/artistas/*` 12,5 MB (8.240 ficheros, 8.306 artistas). `fama_artistas.json` 1,1 MB, `popularidad.json` 0,57 MB.
+
+### 4. Duplicación entre fases (el desperdicio más caro)
+
+1. **La ficha de artista de MusicBrainz se pide dos veces.** `recoger` (`musicbrainz.artista`) la pide con `inc=genres+tags+url-rels` y guarda un resumen (`art:<mbid>`): **11.503 fichas, incluidas las 8.118 de nuestros artistas (100 %)**; de ellas 7.935 traen enlaces, **3.841 ya traen el enlace a Wikidata (47,3 %)**, 5.238 géneros y 7.400 país. `artistas.py` pide la misma ficha con `inc=genres+tags+url-rels+artist-rels` (otra URL, otra caché) → la recarga de N9.100 cuesta **8.118 peticiones a 1,1 s ≈ 2,5 h** que se evitan si una sola petición (con `artist-rels`) sirve a las dos fases y se guarda la ficha reducida una vez.
+2. **Wikidata se consulta por tres caminos**: `enriquecer` (géneros P136, por lotes), `mapear` (etiquetas) y `biografias` (sitelinks). Ninguno guarda las propiedades que describen al artista (inicio P571, fin P576, país P495/P27, miembros P527, imagen P18, enlaces).
+3. **TheAudioDB** (clave pública de prueba) se usa solo para etiquetas de género, solo si lo demás no resolvió, ≤ 1.200 por carga, y guarda el resultado como etiqueta del disco. Su ficha trae biografía, país, año de formación, miembros y fotos que no se guardan. (**Sin medir** su acierto: la clave pública `123` tiene límites propios y condiciones de uso; no se debe basar en ella la ficha.)
+4. **Deezer** se pide en `enriquecer` (búsqueda del disco) y otra vez en `artistas` (`album/{id}/tracks` + `artist/{id}`): el id del artista de Deezer podría salir de la primera sin la segunda.
+
+### 5. Brechas frente a los requisitos y frente a las webs de referencia
+
+Requisitos de `data/requisitos.yaml`: `origen_artistas` (J4, ≥ 80 %: 91,5 %), `discografia_artistas` (J6: 100 %), `popularidad_discos` (J5: 77,4 %), `fama_cobertura` (≥ 95 %: 96,6 %, margen 1,6 puntos), W19/W22/W23/W25 (X123–X143, X250–X253: página de artista), N9.82 (parecidos, foto y fans, biografía, singles, miembros). Se cumplen los umbrales, pero **ninguno mide calidad ni frescura**, solo presencia.
+
+| Elemento (AllMusic / RYM / AOTY / MusicBrainz / Last.fm, según `docs/web.md` §5 y las capturas de `docs/referencias/`) | Estado | Causa |
+|---|---|---|
+| Biografía con crédito | falta | dato sin recoger y sin pintar |
+| Miembros, «miembro de», colaboraciones | falta | idem (código listo desde N9.100) |
+| Años activos completos (fin) | falta | idem |
+| Géneros propios del artista | falta | idem; hoy solo estilos de sus discos |
+| Artistas parecidos | falta | `parecidos_artistas.json` no existe en `datos` |
+| Singles, EP, directos por separado | parcial | solo Álbum y EP (74.300 y 20.316 filas) |
+| Discografía completa de prolíficos | parcial | 62 cortados a 100 |
+| Colaboraciones como varios artistas | falta | 758 nombres compuestos; solo se usa el primer MBID |
+| Artistas sin MBID | falta | 2.920 nombres (26 %) sin origen ni discografía; `alias` solo cubre coincidencias exactas |
+| Frescura visible («datos de MusicBrainz, 8-dic») | falta | no hay procedencia por campo |
+| Oyentes ListenBrainz | guardado, sin mostrar | `lb` no se exporta ni se pinta |
+
+### 6. Contra un sistema profesional de perfiles de artista
+
+| Principio | Hoy | Falta |
+|---|---|---|
+| Resolución de identidad | MBID del primer artista del disco; alias por nombre exacto; Deezer por el id más repetido en las canciones | tabla `artista` con identificadores externos (`mbid`, `wikidata`, `deezer`, `bandcamp`, `discogs`, `audiodb`) y su **método y confianza**; `disco_artista` con rol y orden (todos los artistas del disco); redirección de MBID fusionados; separar «A & B» |
+| Procedencia por campo | ninguna (el origen es «MusicBrainz» implícito; `fama` mezcla dos fuentes) | cada campo = `(valor, fuente, fecha_leída, versión_regla)`; la web puede decir de dónde sale cada dato |
+| Caducidad por campo | discografía, `lb`, `dz`, bio la tienen, **origen no** (solo versión) y popularidad no | política en `config` por campo (origen 365 d, discografía 60 d, oyentes 14 d, bio 180 d) y reparto estable por MBID |
+| Fusión de fuentes por campo | el primero que responde | orden de prioridad por campo (país: MusicBrainz → Wikidata → TheAudioDB), con el valor perdedor guardado y las discrepancias contadas |
+| Idempotencia y reanudación | buena por contenido (entrada con fecha), guardado cada 100 | por trabajo y por artista en una tabla de trabajos (`pendiente/hecho/fallo`, intentos, `reintentar_desde`); el fallo se guarda **ya** (T-A3) |
+| Separar crudo de derivado | se guarda lo ya interpretado | guardar la respuesta cruda reducida; reinterpretar sin red |
+| Calidad medida | presencia ≥ umbral | tasa de discrepancia entre fuentes, % de campos caducados, % de artistas con ≥ N campos |
+
+### 7. Rediseño (coherente con el almacén SQLite, N9.101–N9.102-3)
+
+Tablas nuevas (`data/novedades.db`, hoy con `disco`, `candidato`, `descartado`, `cache`, `meta`):
+
+| Tabla | Clave | Columnas principales |
+|---|---|---|
+| `artista` | `id` interno | `nombre`, `clave_web`, `mbid`, `wikidata`, `deezer_id`, `bandcamp_url`, `discogs_id`, `audiodb_id`, `metodo_id` (`mbid_disco`, `nombre_exacto`, `deezer_canciones`…), `confianza_id` |
+| `disco_artista` | (`disco`, `orden`) | `artista_id`, `rol` (principal, invitado), `nombre_en_disco` |
+| `artista_campo` | (`artista_id`, `campo`, `fuente`) | `valor` (JSON), `leido_el`, `caduca_el`, `version` |
+| `discografia` | `rg` (MBID de grupo de lanzamientos) | `artista_id`, `titulo`, `anio`, `tipo`, `secundarios`, `disco_nuestro` |
+| `fama` | (`artista_id`, `fuente`) | `valor`, `leido_el`; para discos `popularidad(disco, fuente, oyentes, escuchas, leido_el, consultado)` |
+| `parecido` | (`artista_id`, `otro_mbid`) | `nombre`, `puntos`, `leido_el` |
+| `trabajo_artista` | (`artista_id`, `tarea`) | `estado`, `intentos`, `error`, `reintentar_desde` |
+
+Los 8 trabajos (`ficha_mb`, `discografia_mb`, `wikidata`, `bio_wikipedia`, `deezer`, `lb_artista`, `lb_disco`, `parecidos`) son funciones independientes con contrato `pendientes(almacen, hoy) -> lista` y `ejecutar(lote) -> resultados`; el orquestador solo reparte tiempo por servidor (un hilo por servidor, ya hecho). `artistas.json`, `artistas_indice.json`, `cache/artistas.json`, `fama_artistas.json`, `popularidad.json`, `parecidos_artistas.json` y `bio_artistas.json` **dejan de existir**: la exportación (`exportar/artistas.py`) lee del almacén y escribe `site/data/artistas/*`, con la regla «si un campo no tiene dato, no se escribe».
+
+**Orden de migración en pasos pequeños (cada uno con su prueba, sin cambiar lo que ve el usuario hasta el 7):**
+1. Cerrar el circuito de lo ya escrito: que la web **pinte** `miembros`, `miembro_de`, `bio` (con «Wikipedia, CC BY-SA»), `fin`, `genero`, `lb` y `alias` cuando existan (y nada si no) y que la carga produzca `parecidos_artistas.json`. Prueba: ficha de ejemplo con cada campo en `tests/e2e/web.mjs` y `test_web_artista.py`.
+2. Unificar la ficha de MusicBrainz: `musicbrainz.artista` pide con `+artist-rels`, guarda la ficha reducida (campos que usan `recoger`, `enriquecer` y `artistas`) y `artistas._discografias` la **lee** en vez de pedirla. Prueba: contador de peticiones a `artist/` = 0 para los 8.118 ya guardados; los 11.503 siguen válidos para `art:` (no se invalida la caché: la recarga de miembros se reparte en el mismo tope escalonado).
+3. Tablas `artista`, `artista_campo`, `discografia`, `fama`, `popularidad`, `parecido`, `trabajo_artista` y doble escritura (almacén + JSON) con la comprobación «mismos 8.118 artistas, mismos campos». Prueba: comparación fila a fila sobre `datos`.
+4. Caducidad y fallo por campo y por trabajo (origen, popularidad, oyentes del artista y del disco); pedir solo lo caducado. Prueba: segunda pasada = 0 peticiones; histograma de `leido_el` con ninguna semana > 15 %.
+5. Identidad: `disco_artista` con todos los artistas del disco (418 discos con > 1 MBID), `metodo_id` y `confianza_id`; separar «A & B» solo cuando cada nombre resuelve a un MBID. Prueba: 3 colaboraciones conocidas («Elton John & Brandi Carlile») unen sus discos con cada integrante; 0 mezclas entre homónimos.
+6. Wikidata como fuente de campos (una consulta por lotes de 50 por MBID/`Q`: inicio, fin, país, miembros, imagen, enlaces) y TheAudioDB como segunda opinión opcional; guardar discrepancias. Prueba: país de Wikidata frente a MusicBrainz en una muestra de 300 (acuerdo ≥ 95 %; los 718 sin país se miden).
+7. Exportación desde el almacén (`exportar/artistas.py`) y borrado de los 7 JSON y de `fama_artistas()`, `principal()`, `_leer_json`, `_guardar_fama`, `CAMPOS_ARTISTA_OPCIONALES`. Prueba: `site/data/artistas/*` idénticos al de la doble escritura.
+8. Calidad: comprobación en `validar` por campo (cobertura, % caducado, discrepancia) y «procedencia» visible en la ficha. Prueba: la comprobación falla si un campo supera su caducidad en > 10 %.
+
+### 8. Riesgos y no resuelto
+- Wikipedia/Wikidata: texto CC BY-SA, hay que acreditar; TheAudioDB con clave pública de prueba: no depender de él (límites y condiciones **sin verificar**).
+- El volcado `artist.tar.xz` de MusicBrainz (T-A9) sigue **sin probar**: solo tiene sentido si, tras el paso 2, aún quedan fichas por pedir (miembros de los 8.118: ≈ 8 ejecuciones a 1.000).
+- Tiempo real de la fase: no hay medida; el paso 4 debe añadir `metrica` (peticiones, segundos, caché) por trabajo.
+
+### 9. Tareas nuevas (ids N9.103-5.x)
+
+| Id | Qué | Cambios | Valida |
+|---|---|---|---|
+| N9.103-5.1 | Pintar en la página del artista los campos que ya produce el código (miembros, miembro de, biografía con crédito, fin, género, oyentes, alias) | `site/app.js`, `styles.css`, `i18n`, `web.py` | `tests/e2e/web.mjs`: cada bloque aparece con dato y no existe sin dato |
+| N9.103-5.2 | Que la carga produzca `parecidos_artistas.json`, `artistas_indice.json` y `bio_artistas.json` en `datos` y que `validar` falle si faltan | `artistas.py`, `validar.py` | los tres ficheros existen tras una carga; comprobación en verde |
+| N9.103-5.3 | Una sola petición de ficha de MusicBrainz para `recoger` y `artistas` (con `artist-rels`) | `musicbrainz.py`, `artistas.py` | contador de peticiones a `artist/` = 0 para los 8.118 ya guardados |
+| N9.103-5.4 | Tablas de artista, campo con procedencia, discografía, fama, parecido y trabajo, con doble escritura | `almacen.py`, `artistas.py` | mismos 8.118 artistas y campos que los JSON, prueba fila a fila |
+| N9.103-5.5 | Caducidad y fallo por campo y por trabajo (origen, popularidad, oyentes de artista y disco) y reparto de fechas | `artistas.py`, `config.yaml` | segunda pasada sin peticiones; ninguna semana > 15 % |
+| N9.103-5.6 | Identidad: todos los artistas del disco, método y confianza, separar colaboraciones | `artistas.py`, `web.py`, almacén | colaboraciones unen discos con cada integrante; 0 mezclas de homónimos |
+| N9.103-5.7 | Discografía completa: todos los tipos (singles incluidos), repaginar los 62 cortados a 100 y marcar `truncada` | `artistas.py`, `web.py`, app | 0 artistas con exactamente 100 filas sin `truncada`; filtro de singles en la web |
+| N9.103-5.8 | Wikidata como fuente de campos de artista (inicio, fin, país, miembros, imagen) y medida de acuerdo con MusicBrainz | `artistas.py`, `config.yaml` | acuerdo de país ≥ 95 % en 300 artistas; sube la cobertura de los 718 sin país |
+| N9.103-5.9 | Decidir TheAudioDB: medir su acierto y guardar biografía, país y año como segunda opinión, o quitarlo | `enriquecer.py`, `artistas.py` | tabla acierto/cobertura sobre 300 artistas; decisión escrita |
+| N9.103-5.10 | Resolver los 2.920 nombres sin MBID: búsqueda por nombre en MusicBrainz con umbral y revisión de muestra | `artistas.py`, `revision_*.csv` | precisión ≥ 95 % en 100 casos; sube el 73,7 % de discos con artista identificado |
+| N9.103-5.11 | Popularidad con fecha y distinción «sin dato» / «no preguntado»; fama de Deezer por artista, no por disco | `artistas.py`, almacén | segunda pasada = 0 llamadas a ListenBrainz de disco; `fama_cobertura` sin los 38 sobrantes |
+| N9.103-5.12 | Medidas por trabajo (peticiones, segundos, caché, errores) en `metrica` y en `docs/estado.md` | `artistas.py`, `estado.py` | cada trabajo aparece con segundos y llamadas tras una carga |
+| N9.103-5.13 | Exportación de artistas desde el almacén y borrado de los 7 JSON y del código muerto | `exportar/artistas.py`, `web.py` | `site/data/artistas/*` idéntico; `test_separacion_codigo_datos` en verde |
+| N9.103-5.14 | Comprobación de calidad por campo en `validar` (cobertura, caducado, discrepancia) y procedencia visible | `validar.py`, `requisitos.yaml`, app | falla si un campo supera su caducidad en > 10 % |
+
+## N9.103-6 Auditoría y rediseño: informe, portadas, web y referencias (13-dic-2026)
+
+Alcance: `scraper/informe.py` (324 líneas), `portadas.py` (248), `web.py` (1061), `referencias.py` (181) y lo que la web consume (`site/data`, `site/d`, `site/a`, `rss`, `cal`, `sitemap`). Leído entero, línea a línea. Medido con los datos reales de la rama `datos` (13.013 discos, carga del 8-dic para la web; `data/discos.json` 42 MB). **Límite honesto:** el sistema me denegó ejecutar `python -m scraper.web` en local (escribe en `site/`), así que **no he cronometrado la generación**; el único tiempo que consta es el del comentario de `publicar.yml` («7,5 s» para regenerar toda la web). Los tamaños son de los ficheros que ya estaban en `datos` (que son anteriores a N9.95: no traen `a/`, `base.json`, `sitemap.xml`; esos los crea la publicación).
+
+### 1. Qué hace cada fase y quién la usa
+
+| Fase | Lee | Escribe | La lee alguien en producción |
+|---|---|---|---|
+| `informe` | discos, descartados, estado_fuentes, taxonomía, mapeo, `revision_clasificacion.csv` | `docs/informe.md` (26 KB, 6 secciones) | Nadie en la web. `validar.informe_secciones` solo comprueba que existan 2 títulos. Lo lee el usuario (poco). |
+| `portadas` | discos, `portadas_sin.json` | `site/img/caa/*.jpg` (1.349), `site/img/ext/` (**no existe**), `portadas_sin.json` | La web (copias propias de CAA) |
+| `web` | discos, taxonomía, fuentes, mapeo, listas_anuales, artistas, popularidad, fama_artistas, parecidos, config | todo `site/` salvo app.js/styles/sw; además `data/confianza_fuentes.json` y `site/data/generado.json` | Sí, es la salida |
+| `referencias` | discos, descartados, config, MusicBrainz (red, 1 consulta por disco desconocido) | `data/referencias.json` | `validar.descubrimiento_referencias` |
+
+### 2. Función a función
+
+| Módulo | Función | Qué hace | Quién la llama | Veredicto |
+|---|---|---|---|---|
+| informe | `main` (todo en una función de ~270 líneas) | Resumen, comparación con fuentes, calidad, subgéneros, fuentes, descartes, etiquetas | pipeline | **Reescribir** como consulta sobre el almacén; ver §6 |
+| informe | `exigir_discos`, `escribir_atomico`, `pct`, `_leer` | utilidades | `referencias` importa `exigir_discos` de informe (acoplamiento raro) | Mover a `util` |
+| informe | sección «Frente a Album of the Year» | Texto fijo según estado de la fuente (Cloudflare) | — | **Borrar**: es una frase, no una medida |
+| informe | «Posibles duplicados» | Comparación por artista, O(n²) dentro del artista | solo informe | Mover a la consolidación (es una comprobación de datos) |
+| informe | tabla por mes y familia («¿mejor que el mercado?») | Web frente a mejor fuente sola; «Web» es la unión, así que **siempre ≥ cualquier fuente**: la cifra no demuestra nada | solo informe | Reescribir: cobertura *independiente* (referencias) |
+| portadas | `pendientes`, `pendientes_ext` | Qué portadas faltan | `main`, `copiar_ext` | Mantener (lógica sobre una tabla `portada`) |
+| portadas | `reducir`, `preparar_caa`, `preparar_retina`, `reducir_existentes` | Recompresión | `main` | `preparar_retina` **muerto** (retina=false por defecto, 0 ficheros `@2x`); `reducir_existentes` recorre la carpeta cada ejecución: borrar tras una pasada |
+| portadas | `copiar_ext` | Copia portadas de revistas (americana-uk…) | `main` | **Nunca ha producido nada** (no existe `site/img/ext`); ver §4 |
+| portadas | `main` | Baja CAA a 1 por 1,2 s, máx. 600 por ejecución | pipeline (tope 180 s por fase) | Reescribir: 600 × 1,2 s = 12 min > 180 s; en una ejecución caben ~150 |
+| web | `main` | Construye todo: portadas, notas, fama, índice, fichas, años, artistas, RSS, ICS, páginas `d/` y `a/`, sitemap | pipeline, publicar, pruebas | **Partir** en módulos: modelo → vistas → exportadores |
+| web | `_carpeta_nueva`/`_intercambiar_carpetas` + globales `_ATOMICO`, `_PENDIENTES`, `_SIN_LANZAMIENTO` | Escritura atómica de carpetas | main | Mantener la idea, quitar el estado global (clase `Salida`) |
+| web | `confianza_fecha`, `exactitud_fuentes`, `es_destacado`, `puntuacion`, `fama`, `interes`, `cortes_fama`, `cita`, `resumen`, `listas_por_medio`, `medios_filtro`, `puestos_del_anio`, `etiquetas_visibles` | **Lógica de negocio** (qué es «destacado», cuánta fama) metida en el exportador | main | **Mover a una capa de «vistas»** (SQL o módulo `metricas`), el exportador solo serializa |
+| web | `trozo_ficha`, `clave_archivo`, `clave_respaldo`, `expandir_portada`, `srcset_portada`, `_orden_semana`, `puestos_del_anio`, `TAMANOS_TARJETA` | **Gemelas de funciones de `app.js`** (7 pares) «debe coincidir con…» | main, previa | Mantener, pero con vectores de prueba compartidos (§6, W6.4) |
+| web | `_portadas`, `portada_permitida`, `compactar_portada`, `hosts_imagen` | Elegir portada; cierre de hosts; abreviar | main, previa | Reescribir: una sola función que lee la tabla de portadas |
+| web | `_paginas_artista` | 1 JSON por artista (+ `d` con sus discos) y `a/<clave>.html` | main | Mantener, hacer incremental |
+| web | `_paginas_disco` | 13.013 HTML de redirección | main | **Reescribir** (hay un fallo, §3) |
+| web | `_rss`, `_ics`, `escribir_sitemap`, `marcar_modo` | Salidas pequeñas | main | Mantener (con arreglos §3) |
+| web | `_precargar_portadas`, `_previa_portada`, `_versionar_shell`, `_idiomas_en_html`, `regenerar_previa` | **Edita `index.html` con expresiones regulares** (previa y precarga) | main, `--previa`, publicar | Mantener de momento; es lo más frágil: sustituir por plantilla (§6) |
+| web | `exigir_entradas` | Falla si faltan artistas/popularidad/fama | main | Mantener |
+| referencias | `leer_referencia`, `leer_listenbrainz`, `urls_base` | Lee Metacritic (regex sobre HTML) y ListenBrainz | main | Mantener; la regex es la parte frágil (`minimo_items` ya avisa) |
+| referencias | `main` | Para cada disco ajeno desconocido pide a MusicBrainz sus géneros | pipeline | Mantener, pasar a la caché del almacén |
+| referencias | `buscar_artista` | Búsqueda de artista por nombre | main | Mantener |
+
+### 3. Hechos medidos y fallos hallados
+
+**Qué sale y cuánto pesa** (bytes sin comprimir / comprimidos con gzip nivel 6; GitHub Pages sirve gzip):
+
+| Salida | Ficheros | Bruto | gzip | Quién lo pide |
+|---|---:|---:|---:|---|
+| `site/d/<id>.html` | 9.394 (los datos de la rama son viejos; hoy 13.013) | 9,5 MB (~1 KB c/u) | 4,4 MB | Solo robots y quien comparte un enlace |
+| `data/fichas/AAAA-MM-NN.json` | 867 | 19,5 MB | 5,6 MB | Al abrir una ficha (~10 KB) |
+| `data/anio/AAAA.json` | 3 | 5,0 MB | 1,4 MB | La web, en segundo plano |
+| `data/discos.json` (índice completo) | 1 | 5,0 MB | 1,4 MB | **Nadie en producción**: `app.js` no lo pide (solo lo nombra un comentario); lo leen `validar`, pruebas y `--previa` |
+| `data/inicio.json` | 1 | 1,4 MB | 0,4 MB | Arranque |
+| `data/artistas/*.json` | 8.240 de 10.741 artistas | 12,5 MB (mediana 869 B, máx. 21 KB) | 6,0 MB | Al abrir un artista |
+| `data/listas`, `data/mejores` | 8 + 7 | 1,4 MB | 0,26 MB | Al abrir «Lo mejor» |
+| `rss/*.xml` | 173 (1 todo + 9 familias + ~163 subgéneros) | 3,9 MB | 0,8 MB | Casi nadie fuera de la primera de la lista |
+| `cal/*.ics` | 12 | 0,18 MB | 0,04 MB | Suscripciones |
+| `img/caa/*.jpg` | 1.349 | 46 MB (34 KB de media) | sin ganancia | Tarjetas |
+
+Total de `site/`: ~158 MB en disco, **~24.000 ficheros pequeños** (13.013 `d/` + 10.741 `a/` + 8.240 `artistas/` + fichas…), que es lo que hace lenta la subida del paquete de Pages (tar), no el peso.
+
+**Dónde está el peso del índice (4,9 MB):** portada 0,63 MB, **`portada_alt` 0,58 MB (12 %)**, id 0,49, subgéneros 0,49, título 0,38, familias 0,34. **De las fichas (19,5 MB):** canciones 5,8 MB (30 %), fuentes 3,7, **enlaces 3,5**, reseñas 2,9, **`portada_grande` 1,5 MB (derivable del campo `portada` con la regla de `srcset_portada`: no hace falta guardarla)**, etiquetas 0,56.
+
+**Redundancias:** (a) el mismo registro del disco vive en `discos.json`, `anio/AAAA.json`, `inicio.json` y, con N9.95, dentro de cada `artistas/<k>.json` (`d`) : cuatro copias; (b) `portada_grande` y `portada_alt` se calculan, no se guardan; (c) 163 RSS de subgénero repiten items de la familia.
+
+**Portadas (13.013 discos):**
+
+| Origen final | Discos | % |
+|---|---:|---:|
+| Deezer (CDN, enlace directo) | 10.695 | 82,2 |
+| Cover Art Archive, copia propia | 1.346 | 10,3 |
+| Bandcamp / Apple | 33 | 0,3 |
+| CAA sin copia | 3 | 0,02 |
+| **Con portada** | **12.077** | **92,8** |
+| Sin portada (nadie la tiene) | 700 | 5,4 |
+| **Bloqueadas por el cierre de hosts** (revistas: americana-uk 75, bluesblast 49, getreadytorock 32, americanahighways 31, klof 23, angrymetalguy 17, otras 9) | 236 | 1,8 |
+
+Hallazgos: (1) las 236 revistas bloqueadas **se perderían para siempre**: `copiar_ext` las rescataría, pero no se ha ejecutado nunca (no hay `data/portadas_ext_sin.json` ni `site/img/ext`); además solo se copian si la fase `portadas` termina, y su tope es 180 s. (2) **El 82 % de las portadas depende de Deezer** sin copia ni plan B: si cambian la URL o bloquean el acceso desde navegadores, la web pierde el 82 % de las imágenes. (3) `portadas_sin.json` está vacío (`{}`): nunca se ha registrado una portada inexistente, lo que cuadra con que `portada` de CAA solo se pone si MusicBrainz ya confirmó imagen; se puede quitar esa maquinaria o conservarla como red. (4) No se guardan ancho y alto de ninguna portada: el hueco de la tarjeta se reserva por CSS, no por dato.
+
+**Fallos reales (a corregir):**
+- `_paginas_disco`: `og:image` lleva la portada *relativa* (`img/caa/x.jpg`) en un HTML que está en `d/`: **rota para el 10 % de los discos** (1.346 con copia propia) y nunca lleva `URL_WEB`. En `a/` sí se antepone. Además las páginas `d/` no llevan `canonical` y usan `meta refresh` + JS: para buscadores son páginas casi vacías (13.013 páginas de ~1 KB sin contenido), y **no están en el sitemap** (solo la portada y `a/`).
+- RSS: `<img src="img/caa/…">` relativo dentro de un lector externo: imagen rota en las mismas 1.346 entradas. Sin `atom:link rel=self` ni `enclosure`, `language` fijo `es`.
+- `web.main` escribe `site/data/discos.json` y **lo vuelve a leer** de disco (5 MB) para trocearlo.
+- `confianza_fuentes.json` (en `data/`) se escribe desde la fase web: una salida de datos metida en un exportador.
+- `informe`: `from .util import normalizar` repetido; la tabla «Web vs fuente» no puede perder nunca (es la unión); la comparación con AOTY es texto fijo; secciones nunca leídas.
+- `referencias`: la lectura guardada (`data/referencias.json`) es del **8-dic y solo trae Metacritic** (151 discos: 113 en la web, 3 perdidos, 23 descartados con motivo, 7 no son novedad, 1 otro género, 4 sin género); aunque `config.yaml` ya declara ListenBrainz, no consta que se haya ejecutado. La base comparable real es **116 discos** (113 + 3): 97,4 % cubierto. Es una muestra pequeña; el límite `perdidos_max_pct: 10` con 116 discos tiene un margen de ±3 puntos. Consulta a MusicBrainz a ~3,6 s por disco: con 240 s de tope, ~65 discos por ejecución; el resto queda «sin_comprobar».
+
+### 4. Brechas frente a los requisitos
+
+| Requisito | Estado |
+|---|---|
+| Portada para el disco (W: tarjeta con imagen) | 92,8 %; 7,2 % sin imagen (5,4 % inevitable, 1,8 % recuperable con `copiar_ext`) |
+| Rendimiento (`presupuesto_rendimiento.yaml`: hosts cerrados) | Cumplido por cierre de hosts, a costa de perder 236 portadas que no se han copiado |
+| Compartir un disco (og) | Roto en el 10 % (imagen relativa) |
+| SEO / páginas indexables | `a/` sí; `d/` no (redirección sin contenido ni canonical ni sitemap) |
+| Suscripciones RSS/ICS | Existen; imágenes relativas rotas; 163 RSS que casi nadie usa |
+| «¿Perdemos discos?» (P/D.4) | Una referencia real (Metacritic, 116 comparables) |
+| Informe útil para el usuario | 26 KB de tablas que ninguna salida lee; no hay un «qué cambió desde la semana pasada» |
+
+### 5. Frente a un generador de sitios estáticos profesional
+
+| Práctica | Hoy | Falta |
+|---|---|---|
+| Un modelo de datos y varias exportaciones | Cada exportación recalcula lo suyo dentro de `main` (fama, destacado, citas, puestos) | Capa «vistas» única; los exportadores solo serializan |
+| Versión de esquema en cada fichero | Ninguna (`puesto_en_detalle: true` es un parche) | `esquema: N` en cada JSON; la web lo comprueba y avisa |
+| Salida incremental/caché de contenido | Se borra y reescribe todo (24.000 ficheros) | Manifiesto con hash por fichero: no escribir lo que no cambió; permite medir qué cambia cada día |
+| Imágenes responsivas | srcset por reglas de URL (Deezer, CAA, Bandcamp, Apple); local sin srcset | Tabla de portadas con tamaños; local 250/500 en webp |
+| Plantillas | HTML por f-strings y parches con regex a `index.html` | Plantillas (Jinja o `string.Template`) con zonas fijas |
+| Paridad Python/JS | 7 funciones gemelas con comentario «debe coincidir» | Fichero de vectores `tests/vectores_web.json` que leen las dos pruebas (Python y Node) |
+| Enlace permanente y SEO | `d/` sin canonical ni sitemap | Página `d/` con contenido real (título, autor, fecha, nota, 3 reseñas) y canonical |
+| Presupuesto de tamaño | Hay para rendimiento, no para la salida | Tope de bytes por clase de fichero, que falle la generación |
+
+### 6. Rediseño y orden de migración (coherente con el almacén SQLite de N9.102-3)
+
+Principio: el almacén es la verdad; **web = una exportación** que lee vistas y escribe ficheros con esquema versionado. El informe es otra exportación (a Markdown) de las mismas vistas.
+
+1. **Tabla `portada`** en el almacén: `(disco, origen, url, copia_local, bytes, ancho, alto, estado, comprobada)`. `web._portadas`, `portada_permitida`, `portadas.pendientes*` pasan a leer/escribir ahí. `portada_alt` y `portada_grande` se derivan al exportar (se quitan de índice y fichas).
+2. **Vistas SQL** (`v_indice`, `v_ficha`, `v_artista`, `v_fama`, `v_destacado`): la lógica de `fama`, `puntuacion`, `es_destacado`, `cita`, `puestos_del_anio` pasa de `web.py` a `scraper/metricas.py` (puro, probado) que las vistas alimentan.
+3. **Exportadores pequeños** en `scraper/exportar/`: `indice.py`, `fichas.py`, `artistas.py`, `paginas.py`, `feeds.py` (RSS+ICS), `sitemap.py`; `web.main` queda como orquestador de ~30 líneas y una clase `Salida` (sin globales) que escribe en `.nuevo/` y cambia al final, y un `manifiesto.json` con sha de cada fichero.
+4. **Páginas `d/` reales**: contenido en el HTML (artista, título, fecha, sello, nota, reseñas con enlace, portada), `canonical`, `og:image` absoluta, entrada en el sitemap (que parte en `sitemap-d.xml` + `sitemap-a.xml` y un índice).
+5. **Quitar lo que nadie pide**: `data/discos.json` no se despliega (las pruebas y `validar` lo leen de `datos` o de una opción `--completo`); RSS por subgénero → solo `todo`, familia y los 20 subgéneros con más discos (el resto se genera bajo demanda si el usuario lo pide); `d` dentro de `artistas/<k>.json` se mantiene (evita bajar `inicio.json`) pero sin repetir los campos derivados.
+6. **Portadas**: la fase `portadas` pasa a trabajar por lotes con tope de tiempo real (no de cantidad) y reanuda; `copiar_ext` se ejecuta una vez a mano (236 portadas, ~5 min) y se registra su resultado; opcional, decisión del usuario: espejo de Deezer solo de los discos de las últimas 6 semanas (~600 imágenes de 12 KB), con el enlace directo como respaldo.
+7. **Informe**: dejar 4 secciones leídas por alguien (resumen y cobertura, cambios desde la semana pasada, descartes por motivo, etiquetas pendientes). El resto vive ya en `validacion.md` y `estado.md`; «¿mejor que el mercado?» se sustituye por la tasa de pérdidas de `referencias` (cobertura independiente).
+8. **Referencias**: una tabla `referencia(fuente, artista, titulo, resultado, motivo, generos, comprobada)` con caché de MusicBrainz del almacén; leer ambas referencias (Metacritic y ListenBrainz) y aumentar la base comparable, que hoy son 116 discos.
+
+### 7. Tareas nuevas
+
+| Id | Qué | Cambios | Valida |
+|---|---|---|---|
+| N9.103-6.1 | Arreglar `og:image` relativa en `d/` y RSS | `_paginas_disco` y `_rss` anteponen `URL_WEB` (o `../`) a `img/…`; añadir `canonical` a `d/` | Prueba: ningún `og:image` ni `<img>` de RSS que no empiece por `http`; lo mide `validar` sobre `site/` |
+| N9.103-6.2 | Ejecutar `copiar_ext` y cerrar las 236 portadas de revistas | Una pasada con tope de tiempo, `portadas_ext_sin.json`; el informe cuenta «sin portada recuperable» | `% con portada` ≥ 94,5 en `validacion.md` (hoy 92,8) |
+| N9.103-6.3 | Fase `portadas` con tope de tiempo y reanudación | Cortar por segundos (config), no por cantidad; borrar `preparar_retina` y `reducir_existentes` tras una pasada | Prueba: con 10 s de tope no pasa de 10 s y deja el resto pendiente |
+| N9.103-6.4 | Tabla `portada` en el almacén (con ancho/alto/bytes) | Migrar `portadas_sin.json`; `web._portadas` lee de ahí | Prueba: mismos 12.077 discos con portada antes y después |
+| N9.103-6.5 | Dejar de guardar `portada_alt`/`portada_grande`; derivarlas | Quitar del índice y fichas; la web las calcula (ya tiene `srcsetPortada`) | Índice −12 %; prueba e2e de portada de respaldo sigue en verde |
+| N9.103-6.6 | No desplegar `data/discos.json` | Sacarlo de `site/` (queda en `datos`); `validar` y pruebas leen otro origen | `site/` −5 MB; `web.mjs` en verde |
+| N9.103-6.7 | Páginas `d/` con contenido y en el sitemap | Plantilla con artista, título, fecha, sello, nota y reseñas; `sitemap-d.xml` | Prueba: cada `d/` tiene `<h1>`, canonical y está en el sitemap |
+| N9.103-6.8 | Vectores compartidos Python/JS | `tests/vectores_web.json` con casos de `trozo_ficha`, `clave_archivo`, `clave_respaldo`, `expandir_portada`, `srcset_portada`, orden de la semana; los leen `pytest` y `node` | Falla si una de las dos implementaciones se aparta |
+| N9.103-6.9 | Partir `web.main` y sacar las métricas | `scraper/metricas.py` (fama, destacado, puntuación, cita, puestos) y exportadores; clase `Salida` sin globales | Salida **idéntica byte a byte** (comparar sha de todos los ficheros antes y después) |
+| N9.103-6.10 | `esquema` en cada JSON y manifiesto de salida | `{"esquema": 1}` y `site/data/manifiesto.json` (sha, tamaño); presupuesto de bytes por clase | La generación falla si un tipo de fichero pasa su presupuesto |
+| N9.103-6.11 | RSS reducido y correcto | Solo `todo`, familias y subgéneros grandes; `atom:link self`; fecha de construcción real | `site/rss` ≤ 40 ficheros; validador de RSS en prueba |
+| N9.103-6.12 | Informe a 4 secciones leídas, desde el almacén | Quitar AOTY, tabla «Web vs fuente» y duplicados (van a consolidación); añadir «cambios desde la semana pasada» | `informe.md` ≤ 8 KB; `validar.informe_secciones` comprueba las 4 |
+| N9.103-6.13 | Referencias: leer las dos fuentes y subir la base | Ejecutar ListenBrainz y Metacritic; caché de MusicBrainz del almacén; tabla `referencia` | `validacion.md` muestra ≥ 300 discos comparables y su tasa de pérdidas |
+| N9.103-6.14 | Decisión del usuario: espejo de portadas de Deezer | Solo discos de las últimas 6 semanas, webp 250 px, con enlace directo de respaldo | Medir cuántas portadas se ven si Deezer falla (prueba con ese host bloqueado) |
+
+Orden: 6.1 (arreglo hoy, 1 paso) → 6.2 → 6.6 → 6.5 → 6.3 → 6.8 → 6.9 → 6.4 → 6.7 → 6.10 → 6.11 → 6.12 → 6.13 → 6.14. Los tres primeros no tocan el almacén y se pueden hacer ya; 6.9 es el único de riesgo (se protege con la comparación byte a byte).
+
+### 8. Riesgos y lo que no sé
+
+- No he medido el tiempo de generación ni de `portadas` (el entorno denegó ejecutar `web.py`); la cifra «7,5 s» es la del flujo de publicación. 6.9 debe empezar midiéndolo con `cProfile`.
+- Los ficheros de `datos` son de antes de N9.95: el recuento de `a/` (10.741 páginas) es el esperado por la lógica, no una medida.
+- Quitar `data/discos.json` del despliegue (6.6) exige comprobar que `tests/e2e/web.mjs` (que lo pide en el navegador) lo lea de otro sitio; por eso va después de 6.1 y 6.2.
+- El espejo de Deezer (6.14) puede chocar con sus condiciones de uso; no lo propongo como hecho, es una decisión que toca al usuario.
+
+
+---
+
+## N9.103-1 Segunda auditoría a fondo: fase `recoger` (13-dic-2026)
+
+Corrige y profundiza **N9.102-1** (que era superficial y en parte ya no es cierto). Leído línea a línea: `recoger.py` (858 líneas), `lectores.py` (865), `http.py` (569), `radar.py` (275), `util.py` (150), `consolidar.py` (203, solo la unión de candidatos), `data/fuentes.yaml` (81 fuentes, 1.323 líneas) y las claves `ventana`, `recogida`, `peticiones`, `caducidad`, `almacen` de `config.yaml`. Datos reales de la rama `datos` (`estado_fuentes.json` de la carga del 12-dic, 30 trozos de `data/candidatos/`, `discos.json`, `descartados.json`, `novedades.db`). **No hay medida de tiempo por fuente: `data/metricas_carga.json` sigue sin existir en `datos`**; lo que no se pudo medir va marcado «por medir».
+
+### 0. Correcciones a N9.102-1 (comprobadas hoy)
+
+| N9.102-1 decía | Realidad medida el 13-dic |
+|---|---|
+| El almacén será DuckDB | **Es SQLite** (`almacen.py`, decidido en N9.102-3). Toda propuesta de abajo usa SQLite |
+| `candidatos.json` en `datos` pesa 58 MB en un solo fichero | Ya está troceado: **30 trozos `AAAA-MM.jsonl.gz`, 9,6 MB en total** (18.637 candidatos). El hallazgo 10 ya no vale |
+| La caché HTTP son 127.357 ficheros | `http.py` ya guarda las páginas en la tabla `cache` de `data/cache/http/almacen.db` (N9.102-P3). Queda el JSON viejo de MusicBrainz en `datos` (26 MB) sin reescribirse |
+| `musicbrainz_indice` no existe en `config.yaml` | **Sí existe** (`data/cache/volcado_mb.jsonl.gz`) y hay `volcados.yml`; pero el fichero **no está en `datos` ni en el clon** (solo en la caché de Actions): no se puede decir si alguna carga lo usó. `estado_fuentes.musicbrainz.desde_volcado` no consta en el `estado` publicado (es anterior a esa clave) |
+| `volcado_mb.py` tiene dos `__main__` y `import gzip` repetido | Ahora un solo `__main__`, un `import gzip`; **el hallazgo ya no vale**. Sigue sin haber prueba de que construya el índice sobre un volcado real |
+| 7 fuentes inactivas | **9 inactivas** (`holler`, `countryuniverse`, `bluegrasstoday`, `sleazeroxx`, `rockandbluesmuse`, `blabbermouth`, `punkrocktheory`, `paste_mejores`, `folkandtumble`) y 72 activas, no 74 |
+| «77.563 items» en la lectura | El `estado_fuentes.json` publicado (12-dic, 76 fuentes) suma **48.010 items** (es una lectura con ventana distinta). No se mezclan las dos cifras |
+| `busqueda_inversa`/`criticas` forman parte del bloque | Son de otro bloque; aquí solo se nombran cuando tocan a `recoger` |
+
+### 1. Tabla función a función (producción comprobada con `grep` y con los datos)
+
+`recoger.py`
+
+| Función | Qué hace | Quién la llama | Lee / escribe | Veredicto |
+|---|---|---|---|---|
+| `main()` (l. 166–610, **445 líneas**) | Todo: parámetros, lectura, caché de lecturas, reintento de vacías, estado por fuente, listas anuales, descartes por fuente, agrupar, reglas por grupo, MusicBrainz+Bandcamp, reglas finales, menciones, escritura de 5 ficheros y aviso de caídas | `pipeline.py` (`("recoger","scraper.recoger",[])`) | Lee: `config`, `fuentes.yaml`, `estado_fuentes.json` (2 veces), `candidatos`, `discos`, `listas_anuales`, `taxonomia`, `mapeo`; escribe `candidatos`, `descartados`, `estado_fuentes`, `listas_anuales`, cachés de lecturas, MB y Bandcamp | **Reescribir** troceada (§6). No es probable por partes: la única prueba es `test_recoger_cierre.py` (109 líneas, comprueba con texto del fuente que no hay `return _codigo_parcial`) |
+| `_huella`, `guardar_lectura`, `cargar_lectura` | Una lectura por fuente en `data/cache/lecturas/<id>.json` con la huella de (definición, `lectura_desde`, `VERSION_LECTURA`); vale 30 h y solo si `estado == "ok"` | `leer_una` | `cache/lecturas/*` (fuera de git) | **Reescribir** sobre la tabla `cache` (ns `lectura`) y con huella partida en dos: definición de descarga y definición de interpretación (§5) |
+| `evaluar_caida` | Compara items con la media de las últimas 4 lecturas **del mismo modo** y avisa si hay < 50 % (mínimo 10) | `main` | `estado_fuentes → fuentes.<id>.historial_items` | **Mantener** (es la mejor idea del módulo; la trasladan las tareas a la tabla `fuente_estado`) |
+| `artista_desde_etiquetas`, `robots_de`, `_mayusculas` | Reparan «artista» leído como titular, devuelven lo que dijo robots.txt, detectan MAYÚSCULAS | `main`, `_disco`, `_args_bandcamp` | — | Mantener (puras) |
+| `_fecha_mb`, `_fin_periodo` | Fecha de MB (año/mes/día) y último día que cubre | `main` (reglas finales) | — | Mantener |
+| `_indice_local` | Carga `volcado_mb.Indice` si existe `enriquecimiento.musicbrainz_indice` | `main` | `data/cache/volcado_mb.jsonl.gz` (no está en `datos`) | Mantener; **medir** si alguna carga lo usó (§2.7) |
+| `_args_bandcamp`, `_bc_seguro` | Prepara y lanza la lectura anticipada de Bandcamp (1 hilo) | `enriquecer_mb` | `cache/bandcamp.json` | Mantener |
+| `caidas_para_parcial` | ≥ 3 fuentes caídas → aviso, no parada | `main` | `estado_fuentes → aviso_fuentes_caidas` | Mantener |
+| `_codigo_parcial` | Devuelve 75 | **nadie** (solo la prueba lo menciona para comprobar que no se usa) | — | **Borrar** (3 líneas) y ajustar `test_recoger_cierre.py` |
+| `_fusionar` | Modo incremental: conserva lo previo en ventana y suma `fuentes`/`resenas`/`etiquetas_originales`/`primera_mencion` | `main` | — | Mantener (pura; se prueba contra la tabla `disco`) |
+| `fusionar_descartados` | Conserva descartes anteriores en lecturas parciales | `main` | — | Mantener |
+| `_leer`, `_escribir`, `_cargar_previos` | Leen/escriben JSON; `_cargar_previos` lee **todos** los candidatos y luego todos los discos para pasar el `id` y `subgeneros` previos | `main` | `candidatos/*`, `discos.json` | **Reescribir**: leer solo por `id` desde el almacén; `_escribir` pasa a ser `guardar_json` de `http.py` (hay dos funciones iguales) |
+| `_descartado`, `_mixta`, `_slug`, `_anadir_fuente`, `_disco` | Registro de descarte; fuente mixta; id; añadir fuente/reseña/etiquetas/primera mención; construcción del candidato (30 campos) | `main` | — | Mantener como funciones puras; `_slug` duplica `lectores._slug` (distinto: uno conserva guiones y el otro no; se deja con nombre distinto) |
+| `indexar_discos`, `emparejar_mencion` | Índice por primera palabra y emparejado de titulares | `main` | — | Mantener (1,3 millones de `normalizar` → < 1 s, ya medido) |
+
+`lectores.py`
+
+| Función | Qué hace | Se usa | Veredicto |
+|---|---|---|---|
+| `Item`, `ResultadoFuente` | Contrato entre lectura y agrupado (18 campos y 11) | todas | Mantener, **y ponerles versión**: hoy el contrato vive en `dataclasses.asdict` + `Item(**x)`; un campo nuevo rompe silenciosamente las lecturas guardadas (el `except` devuelve `None` y se relee) |
+| `expandir`, `_compilar`, `_rx`, `_grupos`, `MACROS` | Macros `{{X}}` y grupos con nombre (`fecha_2`→`fecha`) | todas | Mantener. `MACROS` es un global que alguien debe llenar antes de leer: no hay prueba que falle si se olvida |
+| `_items_de_texto` | Regex sobre texto de página → `Item` | `leer_texto`, `_detalle` | Mantener; **separar** de la descarga (§5) |
+| `leer_texto` (77 líneas), `leer_rss` (41), `leer_wp_rest` (80), `leer_shopify` (66), `leer_sonda` (7) | Cada lector mezcla descarga, paginación, parada por fecha, interpretación y estado | `LECTORES` | **Reescribir** en `descargar_paginas` (genérico) + `interpretar` por tipo. 41 fuentes `texto`, 24 `rss`, 9 `wp_rest`, 3 `shopify`, 3 radares y 1 sonda |
+| `_urls`, `recortar`, `horas_cache`, `_get`, `_todo_antiguo`, `_anotar_fechas`, `fecha_de_pagina`, `_fechas_por_enlace` | Direcciones, recorte, caché larga de años cerrados, parada por fecha | varios | Mantener |
+| `_seguir_detalles`, `_detalle`, `_entrada`, `_comp` | Abrir la ficha de cada item (hasta `max` 100); entrada RSS/REST → `Item` | | Mantener |
+| `primera_frase`, `portada_de_rss`, `portada_de_pagina` | Extracto de reseña y carátula | `_anadir_fuente`, otros | `portada_de_pagina`: **no lo llama `recoger`**; comprobar con `grep` y borrar si solo vive en pruebas |
+| `deduplicar_variantes`, `clave_variante` | Una ficha por formato en tiendas | `leer_shopify`, `dedup_variantes` | Mantener |
+| `leer_fuente` | Despacha por `cfg["lector"]` y fija el estado `vacia`/`sin_novedades`/`aviso`/`bloqueada`/`prohibida`/`error` | `recoger.leer_una` | Mantener; **los radares se importan dentro de la función** y `leer_radar*` vuelven a llamar a `cargar_config()`: dos lecturas del `config.yaml` por radar |
+
+`http.py` (`Navegador`)
+
+| Pieza | Veredicto |
+|---|---|
+| Ritmo por web (cubo de fichas, `_esperar`), `crawl-delay` (tope 30 s), robots.txt con fusión de grupos RFC 9309, detección de bloqueo (`es_bloqueo`) sin saltarlo, ETag/`If-Modified-Since`, retroceso exponencial con aleatoriedad y tope total 60 s, cortacircuitos por servidor (5; MusicBrainz 30), caídas por redirección a otro dominio | **Mantener tal cual**: es la parte más sólida del proyecto (cumple las reglas del usuario) |
+| Caché: `_leer_guardada`, `_guardar_registro`, `_vigente`, `_borrar_registro` | Mantener; ya van a SQLite. Pendiente: `get()` sigue calculando `_ruta_cache(url)` (un `sha1`) en cada llamada aunque el almacén esté activo; el camino «fichero» (interruptor `almacen.activo: false`) se puede quitar cuando el almacén lleve 2 cargas sin fallos |
+| `post_json`, `flujo` | Mantener (ListenBrainz y volcados) |
+| `contadores` por web: `red`, `cache`, `304`, `404_cache`, `errores` | **Se calculan y no se guardan**: `recoger` escribe solo `nav.peticiones` (19.063, total sin desglose). Es la causa de que no haya medida por servicio. Arreglo en la tarea 1.1 |
+
+`radar.py`
+
+| Función | Aporta (datos 12-dic) | Veredicto |
+|---|---|---|
+| `leer_radar` (MusicBrainz) | 356 items en la lectura; **6.433 discos publicados lo citan, 936 solo ellos** | Mantener; cuando exista el volcado, sustituir la consulta por rango de fechas |
+| `leer_radar_listenbrainz` | 468 items; 374 discos (71 solo ellos); 16 peticiones | Mantener (barato) |
+| `leer_radar_deezer` | 348 items para **11.262 peticiones** (94 % de todas las páginas de fuentes, 12.968 en la lectura del 8-dic con 6.000 artistas y 6.000 relacionados); 7.737 discos lo citan, **1.902 solo ellos** (con subgénero) | Mantener pero **acotar** (tarea 1.5): se pide `albums` de cada artista cada vez, aunque no haya lanzado nada |
+| `artistas_de_interes` | Se llama en los 3 radares (3 veces): lee `musicbrainz` del almacén y **`discos.json` entero** (42 MB) cada vez | Reescribir: se calcula una vez y se pasa a los radares |
+| `etiqueta_de_interes`, `_trozos_mensuales`, `_paginas`, `_consulta` | Mantener |
+
+`util.py`: `normalizar`, `clave`, `similitud` (rapidfuzz), `parse_fecha`, `restar_meses`, `clave_nombre`, `dias_escalonados`, `limpiar`: todas se usan. `sin_acentos` y `CALIFICADORES` se usan dentro. **Mantener**; es la base de todo el emparejado y tiene la regla que más cambia resultados (qué entra en `normalizar`): cualquier cambio exige reabrir todas las claves `artista|título` (ver §5, tarea 1.8). `consolidar.py` (unión de candidatos): `unir_duplicados`, `fusionar`, `canon`, `_solo_cambia_el_numero`, `_mismo_titulo`, `ampliaciones`, `motivo_no_nuevo` se usan en `clasificar`; **la unión corre en otra fase (antes de clasificar), no dentro de `recoger`**: `recoger` ya agrupa por `clave(artista, título)` y `consolidar` repara después lo que el agrupado dejó partido (258 candidatos tienen `unidos`). Mantener, con una nota: dos agrupadores con reglas distintas es la causa de las 258 uniones; no se unifican hasta tener la tabla `disco` (§6, paso 5).
+
+### 2. Qué entra, qué sale y cuánto se pierde (datos reales)
+
+1. **Candidatos: 18.637 → 13.013 discos → 11.622 con subgénero** (los 6.158 descartados salen de `descartados.json`). De los candidatos, **10.626 (57 %) tienen una sola fuente**, 3.090 dos, 2.522 tres, 1.192 cuatro; 11.617 (62 %) tienen MBID.
+2. **Origen de la fecha**: 11.519 de MusicBrainz, 4.791 de la fuente, 1.366 de reseña, 961 de Deezer (la última la pone otra fase). Un 7,5 % (1.407) tiene fecha no exacta.
+3. **Descartes (6.158)**: «otro género» 1.561, reedición o formato especial 877, recopilatorio de varios artistas 795, EP 336 + 253 «EP según MusicBrainz», tipo excluido 303 + 107 + 73 + 28, sin fecha conocida 135, idioma (fra 98, deu 80, spa 65, jpn 42, ita 28), single 58. **Ninguna de estas reglas se prueba contra una muestra de lo que descarta**: `revision_descartes.csv` existe pero no se comprueba cuántos descartes eran correctos.
+4. **Peso de cada fuente en la lectura (48.010 items, 12-dic)**: `yearendlists` 32.895 (**68 %**; son listas de fin de año de todos los años: solo los del año de la ventana crean discos; 565 discos y 554 descartes), `louder` 4.000 (400 páginas, **24 discos**, ninguno único), `wikipedia` 3.590, `loudwire` 2.096, `tlobf` 777; las 5 suman el 89 %. Las 49 fuentes de reseña, prensa y sellos más pequeñas suman en conjunto unos 1.900 items.
+5. **Peticiones**: 19.063 en total en esa carga; **11.983 son «páginas» de fuentes, de ellas 11.262 de Deezer**; el resto de fuentes web son **721 páginas**; MusicBrainz 2.903; Bandcamp 525; las demás fases de enriquecimiento (Deezer 5.801, Discogs 1.160, TheAudioDB 1.205…) cuentan aparte en `etiquetas_extra`. Es decir, **lo que hace lenta a `recoger` no son las ~70 webs, sino tres APIs**: Deezer (≥ 47 min solo de intervalo 0,25 s si fuera en serie; va en un hilo), MusicBrainz y Bandcamp (525 × 4 s = 35 min en paralelo).
+6. **Menciones (titulares sin artista/título): 5.008, emparejadas 1.245 (25 %), sin pareja 3.763 (75 %)**. Solo sirven para añadir una fuente o reseña a un disco que ya existe; `popmatters` (94 items, todo menciones) y `glide` (87 items; estado `vacia` en otra carga) **aportan 0 discos y 0 reseñas** en los 13.013.
+7. **MusicBrainz**: 2.904 consultas, 2.903 reales, 1 de caché (carga parcial del 12-dic). **El 31 % de lo buscado no se encuentra** (7.974 de 25.493 `rg:`), con espera ×2/×4 desde N9.81-H. **No consta ninguna carga con el índice del volcado** (`desde_volcado` no está en el `estado` publicado).
+8. **Campos del candidato que nadie fuera de `recoger` lee o que la web no usa**: ninguno de `descripciones`, `etiquetas_musicbrainz_bandcamp`, `enlace_artista_bandcamp`, `tipo_verificado`, `primera_mencion`, `detectado`, `requiere_subgenero`, `en_bandcamp`, `creditos`, `fecha_origen` aparece en `site/*.js`; sí lo leen 3–11 módulos de Python (clasificar, validar, artistas, informe). No hay campos huérfanos de verdad: lo huérfano es que **no hay contrato escrito** de qué campo escribe cada fase (ver §5).
+
+### 3. Qué aporta cada fuente: tabla de las 81 (lectura 12-dic; discos = de los 13.013 publicados; «solo» = el disco no tiene otra fuente)
+
+| Grupo | Fuentes | Items leídos | Discos | Solo ellas | Lectura |
+|---|---|---|---|---|---|
+| Radares (3) | `radar_deezer`, `radar_musicbrainz`, `radar_listenbrainz` | 1.172 | 8.050 / 6.453 / 374 | 2.108 / 940 / 71 | Dan **el 24 % de los discos únicos**; Deezer es el más caro. Ver 1.5 |
+| Reseña (31) | 24 activas con items; `americanahighways` 957 discos (408 solo), `americanauk` 927 (310), `angrymetalguy` 1.107 (90), `getreadytorock` 407 (108), `klof` 440 (127), `bluesblast` 284 (145), `regen` 263 (78) | ≈ 6.800 | ≈ 7.000 | ≈ 1.600 | Aportan **reseñas** (el `solo` es lo secundario). `louder` (400 págs.) 24 discos; `tlobf` 264 discos, 0 solo, 20 págs. |
+| Listado (14) | `wikipedia` 2.399 (169 solo), `loudwire` 1.602 (202), `pauseandplay` 846 (55), `scm_radar` 476 (144), `ucr_lanzamientos` 280 (145), `angelicwarlord` 23 (10), `heavyharmonies` 96 (85, **prohibida hoy**) | ≈ 7.500 | ≈ 5.800 | ≈ 850 | Fuentes de descubrimiento |
+| Lista anual (20) | `yearendlists` 572 (20), `rmr_*` (5), `scm_*` (3), … | 33.800 | ≈ 1.000 | ≈ 40 | 99 % del volumen se descarta en origen; su valor es `listas_anuales.json` (3,4 MB), no los discos |
+| Noticia (9) | `sideline` 380 (55), `whiskeyriff` 45, `psychedelicbaby` 49 (18), `quietus` 45, `scm_noticias` 26 | ≈ 70 | ≈ 550 | ≈ 95 | Pocos discos únicos; `whiskeyriff` **27 páginas con 0 items** (crawl-delay 10 s: ≥ 4,5 min) |
+| Sello (6) | `newwest` 9, `ohboy` 6, `frontiers` 4, `roar` 24, `silverlining` 5, `escape` 1 | 215 | ≈ 50 | 2 | **Casi no aportan** (2 discos únicos entre 6 fuentes) |
+| Sonda (1) | `bandcamp` | 0 | — | — | Solo comprueba que responde |
+
+**Fuentes que dan cero** (en los 13.013 y en los datos 12-dic): `popmatters` (rss, 94 items-mención, 0 emparejados), `glide` (0), `hh_mejores` (prohibida), `countryuniverse`, `bluegrasstoday`, `sleazeroxx`, `rockandbluesmuse`, `punkrocktheory`, `paste_mejores` (bloqueada por Cloudflare, ya inactiva), `dyingscene` (1 item). **Prohibidas hoy**: `heavyharmonies` y `hh_mejores` (el robots.txt se contradice, regla F1-04: no se lee; se respeta). `heavyharmonies` mantiene 96 discos de lecturas anteriores: **al estar prohibida, esa fuente ya no se renueva y sus discos se quedan con una sola fuente vieja**.
+**Solapes**: 57 % de los candidatos tienen una sola fuente y 43 % dos o más; entre los radares y las reseñas el solape es la norma (un disco de Deezer + MusicBrainz + una reseña). **Medir qué fuente es redundante exige** calcular por fuente «discos que se perderían si se quitara» = columna «solo» (arriba): ≥ 20 fuentes tienen 0 o 1 (`tlobf`, `louder`, `stereogum_aotw`, `popmatters`, `glide`, 6 sellos…).
+
+### 4. Brechas frente a los requisitos del bloque
+
+| Requisito | ¿Se cumple? | Por qué |
+|---|---|---|
+| Recoger todo lo publicado en inglés que encaje (P, criterios 1–10) | **Parcial** | Dependen de 3 radares con tope (`max_artistas` 6.000; `vecinos.max` 3.000) y de ~50 webs; no hay estimación de lo que se pierde (un lanzamiento sin reseña y de un artista sin etiquetas MB no entra) |
+| No repetir peticiones | Sí en webs (caché 20 h + ETag); **no en Deezer** (las 6.000 consultas de álbumes se repiten cada carga) ni en el 31 % de «no encontrado» de MB (sube a ×4 en 40 días pero sigue siendo 7.974 claves) |
+| Una parada no pierde trabajo (c) | **Parcial** | Las lecturas se guardan al acabar cada fuente (bien); las decisiones (agrupar, reglas, descartes) se rehacen enteras y se escriben **al final**; si la parada ocurre durante MB, no hay candidatos nuevos |
+| Cambiar una regla no obliga a descargar (e) | **No** | La huella de la lectura incluye la definición de la fuente y `VERSION_LECTURA`; cambiar un regex de `fuentes.yaml` invalida esa fuente y la relee de la red (la caché HTTP la salvaría solo si las páginas tienen < 20 h) |
+| Saber de dónde sale cada dato (d) | Parcial | `fuentes[]` por disco y `fecha_origen` sí; no hay origen para `sello`, `portada`, `pistas`, `tipo` (campo `sello_origen` existe en 5.268 de 18.637) |
+| Respetar cada servidor | **Sí** | `Navegador` (robots, ritmo, bloqueo sin saltar, cortacircuitos) con pruebas |
+| Ventana de fechas | Sí, pero **tres relojes** | `ventana.meses_atras: 5`, `anios_completos: [2025, 2026]` (hace que la ventana empiece el 1-ene-2025: ≈ 23 meses, no 5), `dias_relectura_incremental: 21`, `margen_dias`; no hay prueba que diga qué rango de fechas cubre cada modo |
+| Configurable sin tocar código | Casi | Quedan en el código: `NUMEROS` (cifras en inglés), el umbral 60 días de «mencionado antes de la ventana», `n % 50` y 120 s de guardado, 25 discos para guardar Bandcamp, 4 lecturas de historial |
+| Medición (observabilidad) | **No** | `metricas_carga.json` no existe; los contadores de `Navegador` no se guardan |
+
+### 5. Frente a un sistema profesional de ingesta: qué falta
+
+| Pieza | Hoy | Falta |
+|---|---|---|
+| Contrato de datos | `Item` y `ResultadoFuente` en memoria; el candidato son 30 claves escritas a mano en `_disco`; `data/contratos.yaml` solo dice «lee/escribe tabla» | Esquema versionado del `Item` leído y del candidato; prueba que falla si una fase añade una clave sin declararla |
+| Separación bruto / interpretado | Las páginas están en la caché (20 h), la interpretación no se guarda | `descargar` guarda páginas con la política de la fuente; `interpretar` es pura y se puede relanzar sobre lo guardado |
+| Idempotencia | `recoger` reescribe todo; correr dos veces da lo mismo salvo `detectado` (fecha de hoy) y lo que cambia la web | Prueba «dos ejecuciones sobre las mismas páginas dan los mismos candidatos» con `detectado` fijado |
+| Reanudación | Por fuente (lecturas), no por disco | Estado por fase en el almacén (hecho = filas escritas), decisiones guardadas por lotes |
+| Observabilidad | Una línea por fuente en el registro; `estado_fuentes.json` con `historial_items` | Tabla `fuente_estado` + `metricas_carga.json` con segundos, peticiones (red/caché/304) y bytes por servicio y por fuente |
+| Calidad de datos | `evaluar_caida` (cae a < 50 %) | Pruebas de dominio sobre la muestra: tasa de descartes razonable (hoy 6.158 de 24.795 = 25 %), % de items sin fecha por fuente, % sin MBID por fuente |
+| Control de esquema de la fuente | Huella de la definición | Huella del **HTML** (estructura) para avisar «cambió el formato» antes de que el número de items caiga |
+| Pruebas | `test_lectores.py`, `test_http.py`, `test_menciones_rapidas.py`, `test_consolidar.py`, `test_under_radar.py`… sobre fragmentos | Prueba de **equivalencia** del flujo entero sobre una muestra de páginas guardadas (salida byte a byte); sin ella no se puede partir `main()` con seguridad |
+| Configuración | `config.yaml` + `fuentes.yaml` (macros; 80 bloques `patrones`) | Validar `fuentes.yaml` con un esquema (campos desconocidos: hoy 50 claves distintas sin lista oficial) |
+
+### 6. Rediseño y orden de migración (pasos pequeños, cada uno con su prueba)
+
+Principio: **no se cambia lo que sale** hasta el paso 5; antes se añade medición y una prueba de equivalencia que lo garantice.
+
+1. **Medir y proteger** (tareas 1.1, 1.2): `metricas_carga.json` por servicio y fuente; prueba de equivalencia con 15 fuentes de muestra (páginas guardadas) y su salida congelada.
+2. **Partir `main()`** (1.3) en `leer_fuentes` → `agrupar` → `decidir_grupo` → `enriquecer` → `reglas_finales` → `menciones` → `escribir`, sin cambiar lógica; la prueba del paso 1 pasa idéntica.
+3. **Lecturas al almacén y huella partida** (1.4): tabla `cache` ns `lectura` con `huella_descarga` y `huella_interpretacion`; un cambio de regex relee 0 páginas de la red.
+4. **Acotar lo caro** (1.5, 1.6, 1.7): Deezer con presupuesto y escalonado; fuentes con aportación 0; inactivas fuera.
+5. **Candidatos en la tabla `candidato`** (1.8) leyendo por `id`; `consolidar` y `recoger` comparten un único agrupador; se borra `candidatos_io` cuando N9.102-3 lo permita.
+6. **Contrato** (1.9) en `data/contratos.yaml`: claves de `Item` y de candidato con versión.
+
+### 7. Tareas nuevas (ids N9.103-1.x)
+
+| Id | Qué | Cambios | Valida |
+|---|---|---|---|
+| N9.103-1.1 | Guardar `data/metricas_carga.json`: por servicio (`musicbrainz`, `deezer`, `bandcamp`, `wikipedia`, webs) y por fuente: peticiones red/caché/304/404/errores (de `Navegador.contadores`), segundos y bytes; por fase de `recoger`: segundos de lectura, agrupado, MB, Bandcamp, menciones | `recoger.py`, `http.py` (sumar bytes y segundos), `pipeline.py` | prueba con red simulada: el fichero tiene las 3 claves y suma las peticiones de `estado_fuentes.peticiones`; `validar` falla si falta tras una completa |
+| N9.103-1.2 | Prueba de equivalencia del flujo: 15 fuentes con páginas guardadas en `tests/datos/recoger/`, `detectado` fijado; salida congelada (candidatos y descartes) | `tests/test_recoger_equivalencia.py` | falla si cambia una sola clave de la salida; pasa antes y después de cada paso 2–5 |
+| N9.103-1.3 | Partir `main()` en 7 funciones puras sin cambiar lógica; borrar `_codigo_parcial` y ajustar `test_recoger_cierre.py` | `recoger.py`, test | 1.2 en verde; `main()` < 60 líneas |
+| N9.103-1.4 | Lecturas guardadas en la tabla `cache` (ns `lectura`) con huella de descarga y de interpretación separadas; versión del contrato de `Item` | `recoger.py`, `lectores.py`, `cache_almacen.py` | prueba: cambiar un regex relee 0 páginas de la red (contador de `Navegador` = 0) y da items distintos; cambiar `urls` sí relee |
+| N9.103-1.5 | Deezer acotado: presupuesto por carga (`radar.deezer.max_peticiones`, hoy sin tope en peticiones), «sin lanzamientos recientes» recordado por artista (ns `consulta`, escalonado 7–28 días) y comprobar con una muestra que se retiene ≥ 95 % de los 1.902 discos de solo-Deezer | `radar.py`, `config.yaml` | peticiones Deezer ≤ 4.000 por completa (hoy 11.262–12.968) y ≥ 95 % de discos retenidos sobre una carga de comparación |
+| N9.103-1.6 | Aportación por fuente en `estado_fuentes`/`validar`: por fuente, items, discos que aporta, **discos únicos**, reseñas y menciones emparejadas; aviso `fuente_sin_aportacion` tras 3 cargas con 0 y propuesta (no automática) de `activa: false` | `recoger.py`, `validar.py`, `docs/validacion.md` | comprobación nueva en verde; hoy marcaría `popmatters`, `glide`, `dyingscene` y varios de los 6 sellos |
+| N9.103-1.7 | Limpiar `fuentes.yaml`: mover las 9 inactivas a `fuentes_candidatas.yaml`; decidir `heavyharmonies`/`hh_mejores` (prohibidas: o inactivas o con robots.txt revisado); `louder` limitada por fecha (400 págs. → las de la ventana; ahora 24 discos por 400 págs.); `whiskeyriff` (27 págs., 0 items) revisada o apagada | `data/fuentes.yaml`, `fuentes_candidatas.yaml` | `tests/test_fuentes_configuracion_f.py` + nueva: ninguna fuente activa con 0 items en las 3 últimas cargas |
+| N9.103-1.8 | Candidatos por `id` desde la tabla `candidato`; `_cargar_previos` deja de leer 18.637 candidatos + 13.013 discos; un solo agrupador para `recoger` y `consolidar` | `recoger.py`, `consolidar.py`, `almacen.py` | 1.2 en verde y `unidos` baja de 258 hacia 0 sin perder discos (comparación) |
+| N9.103-1.9 | Contrato escrito: claves de `Item` y de candidato con versión y fase que las escribe; prueba que falla si falta o sobra una | `data/contratos.yaml`, `tests/test_contratos.py` | la prueba falla al añadir una clave sin declarar |
+| N9.103-1.10 | Reglas de ventana y de descarte parametrizadas y probadas: `NUMEROS`, 60 días, 50/120 s, 25 discos pasan a `config.yaml`; prueba por modo (completa/incremental/fechas) del rango leído; muestra de 100 descartes de `revision_descartes.csv` con veredicto y tasa de acierto en `validar` | `recoger.py`, `config.yaml`, `validar.py` | acierto de descartes ≥ 90 % en la muestra; ningún número mágico en `recoger.py` (prueba por regex) |
+| N9.103-1.11 | Comprobar el índice del volcado: ¿existe en la caché de Actions?, ¿cuántos discos resolvió (`desde_volcado`)?; si no se usa, ponerlo en el informe de la próxima carga y decidir | `volcados.yml`, `estado_fuentes` | la carga siguiente publica `desde_volcado` > 0 o la tarea queda `rechazada` con motivo |
+| N9.103-1.12 | Radares: `artistas_de_interes` una sola vez por ejecución (hoy 3 veces, con 42 MB de `discos.json` cada una) y un solo `cargar_config()` | `radar.py`, `lectores.py` | prueba con contador de lecturas del fichero: 1 |
+
+### 8. Honestidad sobre lo no medido
+
+- **Tiempo por fuente y por servicio: sin datos** (`metricas_carga.json` no existe). Las cifras de minutos de este bloque salen de N9.81-H (cargas #96/#100/#101) y de multiplicar páginas por el intervalo de `config.yaml`; la 1.1 las sustituye por medidas.
+- El `estado_fuentes.json` publicado es de una lectura parcial (12-dic, 76 fuentes, 48.010 items); la columna «discos» de §3 usa los 13.013 publicados (acumulado de varias cargas), así que **no son el mismo periodo** y el cociente items/discos no es un rendimiento.
+- No se lanzó ninguna carga ni la suite completa; solo lectura de código y de datos.
+
+
+## N9.103-3 Auditoría profunda y rediseño: críticas, búsqueda inversa y agregadores (13-dic-2026)
+
+Alcance: `scraper/criticas_wikipedia.py` (420 líneas), `scraper/busqueda_inversa.py` (234), `scraper/resenas.py` (76), la parte de agregadores de `enriquecer.py` (líneas 467-483), `validar.resenas_*`, `web.nota_10` y cómo `site/app.js` usa los campos. Leído línea a línea; medido el 13-dic-2026 sobre la rama `datos` superpuesta (`discos.json` 13.013 discos; `cache/criticas_wikipedia.json`; `estado_fuentes.json`; `validacion.json`) y con consultas de solo lectura a los `robots.txt` públicos. **Corrige N9.102-2 §2/§6** (ver 2.5): allí se dijo que 918 discos tenían agregador y solo se leían 191 reseñas; es falso.
+
+### 1. Función a función
+
+| Módulo · función | Qué hace | Quién la llama | En producción | Lee → escribe | Veredicto |
+|---|---|---|---|---|---|
+| `resenas.leer_agregador` | Descarga una página de AnyDecentMusic y saca medio, nota (0-10), frase y enlace con selectores de `config.yaml` | `enriquecer.procesar` (una vez por disco con URL de ADM) | Sí; 15 discos | web → lista | **Mantener**; generalizar (otro agregador = otra entrada de config) |
+| `resenas.fusionar_resenas` | Añade al disco las reseñas; si el medio ya está, completa frase/nota/fecha/url. Compara medio por `_medio()` (quita «(vía …)» y «the ») | ADM y `criticas` | Sí | disco → disco (muta) | **Reescribir**: la clave de medio falla (2.4); la política «gana el primero» pierde datos |
+| `resenas._medio` | Normaliza el nombre del medio | `fusionar_resenas` | Sí | — | **Reescribir** como tabla `medio` con alias |
+| `criticas._balanceado/plantilla/_partir/parametros` | Analizador de plantillas wiki (~120 líneas) | `criticas()` | Sí, probado (3 ficheros) | texto → dict | **Mantener** (puro, bien probado) |
+| `criticas.limpiar_wiki/nota/cita/referencias_con_nombre/criticas` | De la plantilla «Album ratings» saca medio, nota, cita (url, título, autor, fecha) y notas agregadas MC/ADM/AOTY | `main` | Sí | texto → listas | **Mantener**; `nota()` devuelve texto crudo si no es plantilla (`«1.5/5 4.0/5»`, `«A–»`, `«Positive»`): **mover la normalización a un solo sitio** (2.3) |
+| `criticas.articulos_de_lista` + `clave_disco` | De «List of AAAA albums» saca artista+título → artículo | `main` | Sí | texto → dict | **Mantener** (único puente disco→artículo; sin búsquedas a ciegas) |
+| `criticas._frase` | Usa el titular de la cita como frase si tiene ≥ 4 palabras nuevas | `main` | Sí | — | Mantener; solo 1.457 de 4.820 reseñas de Wikipedia tienen frase |
+| `criticas.es_de_nuestras_familias`, `guardar_referencia` | Escriben `referencia_wikipedia.json` (1.881 discos, 528 «nuestros») para `famosos_presentes` | `main` | Sí | lecturas → json | **Sacar** de esta fase: no es una reseña, es una referencia (va con `referencias.py`) |
+| `criticas.textos_de_lote/lotes` | Lectura por lotes de la API de MediaWiki (20 títulos) | `main` | Sí | — | Mantener; es el camino normal |
+| `criticas.main` → `leer()` (uno a uno) | Camino antiguo: `?action=raw` con redirecciones | `main` (listas anuales y lo que el lote no trae) | Sí | — | **Borrar** el «uno a uno» para artículos (se queda solo para las listas) |
+| `criticas.main` (resto) | Lee TODO `candidatos`, une artículo, refresca caché 14+0..7 días si el disco tiene < 240 días, mete reseñas, **reescribe todos los candidatos** | `pipeline` fase `criticas` | Sí | candidatos+caché → candidatos+caché+referencia | **Reescribir** (3 etapas, escribe solo en `resena`) |
+| `busqueda_inversa.coincide` | El titular nombra artista y título enteros; título ≥ 3 letras; fecha ± 120 días | `main` | **No hay prueba de que corra** | — | **Mantener** (probada) |
+| `busqueda_inversa.vale/_dias/pendiente/elegir_discos` | Elige discos **sin ninguna reseña**, de los últimos 150 días, con revista de su familia o `todas` | `main` | idem | — | **Mantener** `pendiente`; **reescribir** `elegir_discos` (solo atiende a 0 reseñas: no sube a ≥ 3) |
+| `busqueda_inversa.buscar` | `GET /wp-json/wp/v2/posts?search=…&_fields=link,title,date` | hilos | idem | web → lista | **Reescribir**: pedir también `categories`/`excerpt` para distinguir reseña de noticia y obtener frase |
+| `busqueda_inversa._poner` | Mete reseña sin nota ni frase, `nombre` = nombre de la fuente | `main` | idem | — | **Reescribir** (usa `resena`) |
+| `busqueda_inversa._resumen`, `main` | Estado por revista; reescribe todos los candidatos si hay nuevas | pipeline | **Sin rastro en `datos`** (2.2) | — | **Reescribir** sobre el almacén |
+| `enriquecer.procesar` (bloque de agregadores) | Para cada disco busca una URL de ADM en sus reseñas/fuentes y la lee | `enriquecer.main` | Sí | — | **Sacar** a una fase `agregadores` propia: hoy vive dentro de una función que además hace Deezer, Discogs y portadas |
+| `validar.resenas_cobertura` | Mide % de discos «con fuente editorial» con reseña, `solo_radar`, media, `≥3` y «agregador integrado» | validación | Sí | — | **Reescribir**: la cifra «agregador integrado» (918) cuenta cualquier reseña con `via`, incluida la de Wikipedia |
+| `validar.resenas_discos_conocidos` | ≥ 3 reseñas en el 90 % de discos con nota MC (98,8 %) | validación | Sí | — | Mantener, pero mide solo discos con artículo de Wikipedia: es un autoexamen (2.5) |
+| `web.nota_10` y `app.js notaDe` | Convierten texto a 0-10. Python entiende `x/5`, `x/10`, `x/100`, `%`; **JS solo `x/y`** | web, ficha | Sí | — | **Unificar** en el dato (`nota_10` por reseña) |
+
+### 2. Datos reales (13-dic-2026)
+
+**2.1 Cuántas reseñas, de dónde.** 13.013 discos, **11.885 reseñas**: 6.874 directas (28 fuentes), 4.820 de Wikipedia (332 medios distintos), 191 de AnyDecentMusic, **0 de búsqueda inversa**. Con alguna reseña: **5.736 = 44,1 %** (50 % mínimo; R26 pide «reseñas (web + nota)»). Una sola reseña: 3.918 discos (68 % de los reseñados). Con ≥ 3 reseñas: 1.025. Con ≥ 3 reseñas **con nota**: 791.
+
+| Fuente (id) | Reseñas | Con nota | Con frase |
+|---|---|---|---|
+| wikipedia (332 medios; AllMusic 444, Pitchfork 340, Clash 252, Paste 184, Mojo 165…) | 4.820 | 4.813 | 1.457 |
+| angrymetalguy | 1.107 | 411 | 1.107 |
+| americanahighways | 957 | 1 | 956 |
+| americanauk | 927 | 375 | 927 |
+| distortedsound | 702 | 690 | 701 |
+| klof / getreadytorock / bluesblast / regen / beatsperminute / twangville | 441 / 407 / 284 / 263 / 251 / 215 | 0 | casi todas |
+| anydecentmusic | 210 (191 «vía») | 210 | 210 |
+| tlobf, nodepression, bandcampdaily, stereogum_aotw, louder | 264, 97, 91, 32, 24 | 0 | casi ninguna |
+
+**2.2 Búsqueda inversa: no hay evidencia de que haya producido una sola reseña.** 0 reseñas con `via: busqueda_inversa`; no existe `data/cache/busqueda_inversa.json` ni `data/busqueda_inversa.json`; `estado_fuentes.json` no tiene la clave. La fase está en `FASES` y la caché sí figura en `datos_de_la_rama`, así que lo más probable es que **nunca haya corrido en una carga completa**. Cuánto trabajo tendría: con la ventana actual (150 días) hay **1.934 discos sin reseña con alguna revista que les valga = 12.930 pares disco–revista**; a 1.500 consultas por ejecución, **9 ejecuciones** solo para preguntar una vez. Con ventana de 365 días: 4.058 discos, 27.104 pares. Los 17 ids de `busqueda_inversa.fuentes` existen en `fuentes.yaml` y ninguno está apagado. Distribución de esas 17: country 5, `todas` 5, synthdark 2, hardrock 1, punkgarage 1, metal 1, indiepop 1, folk 1; **ninguna de rock ni de blues** (solo les llega por `todas`).
+
+**2.3 Notas: seis escalas y una conversión duplicada.** De 6.573 notas: `x/5` 3.145, `x/10` 3.122, `x/100` 15, escalas raras (`/6`, `/7`, `/4`, `/15`, `/3`) 22, **letras** (A–, B+…) ≥ 77, **porcentajes** (`88%`) ~ 100, palabras («Positive», «Mildly Positive», «NOT GOOD») ~ 30, y casos rotos («1.5/5 4.0/5», «7+/10», «–»). `web.nota_10` convierte 6.319; **254 notas (3,9 %) no entran en ninguna media** (letras, palabras, escalas raras). El JS tiene su propia `notaDe` que **no entiende `%`**: la ficha y el índice pueden dar medias distintas. Solo 2.186 discos (16,8 %) tienen alguna nota; las 6.874 directas aportan 1.566 notas (23 %): la mayoría de revistas no puntúan, y la nota que sí hay viene de Wikipedia.
+
+**2.4 Duplicados y nombres.** 266 medios repetidos dentro de un mismo disco (240 discos) y 276 URLs repetidas, porque la misma crítica entra por la web directa (nombre «Beats Per Minute – reseñas», «Angry Metal Guy – reseñas», «The Line of Best Fit – reseñas (indie)») y por Wikipedia («Beats Per Minute»): `_medio()` no quita «– reseñas» ni «(…)». **3.732 de las 6.874 reseñas directas llevan en el nombre un sufijo de la fuente** que sale tal cual en la ficha. Wikipedia usa `fuente: wikipedia:<medio>`, las directas el id de la fuente: **no existe un identificador de medio común**, así que no se puede decir «reseñado por Pitchfork» de forma fiable (el filtro «Reseñado por» de la web usa el nombre).
+
+**2.5 Corrección a N9.102-2.** «918 discos con agregador integrado» = **908 con reseñas de Wikipedia + 15 de ADM** (la comprobación cuenta cualquier `via`). **Solo 15 discos tienen enlace a una página de ADM y los 15 ya están completos** (191 reseñas, entre 9 y 23 por disco; los 15 con ≥ 3). El lector de ADM funciona; el límite es que la fuente `anydecentmusic` solo entrega **48 elementos en 3 páginas** (lo más reciente). La tarea N9.102-2.10 («leer los 918») no tiene objeto: lo que falta es **otra fuente de descubrimiento**, no otro lector.
+
+**2.6 Wikipedia.** 910 discos con artículo enlazado, 908 con reseñas de la plantilla. Caché: 1.467 artículos, 1.003 con tabla de críticas, **431 de los 1.881 de la referencia sin tabla** (artículo sin «Album ratings»: casi siempre discos recientes o menores). 457 con nota de Metacritic (409 en discos nuestros). 591 entradas de la caché tienen menos de una semana y 876 entre 1 y 2 semanas: el ciclo de 14 días funciona. Límite estructural: **solo discos que están en una lista «List of AAAA albums» con enlace**; el resto (la mayoría de indie/synth/metal pequeños) no tiene artículo. Wikidata (propiedad «review score» P444) no ayuda: **42 álbumes de 2025+ la tienen**.
+
+**2.7 Cobertura por familia (disco con alguna reseña / con ≥ 3 / con nota).**
+
+| Familia | Discos | Con reseña | % | ≥ 3 | Con nota |
+|---|---|---|---|---|---|
+| country | 2.107 | 1.361 | 65 | 175 | 331 |
+| metal | 2.643 | 1.511 | 57 | 198 | 826 |
+| folk | 2.190 | 1.215 | 55 | 218 | 358 |
+| blues | 1.229 | 668 | 54 | 133 | 128 |
+| hardrock | 1.326 | 559 | 42 | 89 | 201 |
+| punkgarage | 1.416 | 583 | 41 | 167 | 345 |
+| rock | 2.469 | 887 | 36 | 257 | 411 |
+| indiepop | 3.011 | 900 | 30 | 316 | 469 |
+| synthdark | 1.533 | 338 | 22 | 89 | 118 |
+
+Por edad: disco de menos de 30 días 24 % con reseña (102 de 433; normal, aún no se han escrito), de 30 a 90 días 38 %, de 90 a 240 días 45 %, más de 240 días 47 %: **no mejora con el tiempo** (la búsqueda inversa, que debía llenar ese hueco, no corre). 285 discos «próximamente» (251 con fecha futura) no pueden tener reseña y entran en el total; el 44,1 % real de lo publicado es 45,0 %.
+
+**2.8 Dos cifras para lo mismo.** `resenas_cobertura` dice 67,1 % (solo discos «con fuente editorial», 8.513) y pasa; el requisito del usuario es «el 50 % de los discos». Hoy: 44,1 % (todos), 45,0 % (publicados). Esta comprobación **no puede fallar mientras el 33 % «solo radar» no reseñado quede fuera del denominador**.
+
+**2.9 Contrato con el almacén (`data/contratos.yaml`).** `criticas` declara `escribe: [cache:criticas_wikipedia]`, pero el código también reescribe `candidato` y `referencia_wikipedia.json`: contrato incompleto. `busqueda_inversa` declara `lee/escribe tabla:candidato` (entera) para añadir unas decenas de reseñas. Tres fases (`recoger`, `criticas`, `busqueda_inversa`) reescriben los 17.908 candidatos en orden implícito; `enriquecer` también lo hace para ADM.
+
+### 3. Fuentes de reseña del mundo que no usamos (solo lectura de páginas públicas; no se salta ningún bloqueo)
+
+Comprobado el 13-dic con una sola petición a `robots.txt` por sitio (los que responden con la pantalla «Just a moment…» de Cloudflare se dan por **bloqueados: parar y no insistir**, regla del usuario).
+
+| Fuente | Qué aporta | `robots.txt` / acceso hoy | Viabilidad |
+|---|---|---|---|
+| Album of the Year | Nota crítica y de usuarios, reseñas enlazadas | `robots.txt` 200 (las fichas no están vetadas; `/search.php` y `/feed/` sí); documentado antes: Cloudflare «Just a moment» | **No** (bloqueo). No reintentar |
+| Metacritic | Nota media crítica, nº de reseñas, enlaces | `robots.txt` 200; `*` solo veta `/search`, `/login`, `/user`; **el listado «new» se lee hoy** (`referencias.json`: 151 elementos) | **Probar** 3 fichas (`/music/<titulo>/<artista>/`) con `Navegador`; si hay desafío, parar. Aportaría la nota agregada pública de 400+ discos sin depender de Wikipedia |
+| AllMusic | Estrellas y reseña | `robots.txt` 403 con Cloudflare | **No** |
+| Rate Your Music | Nota de usuarios | 403 | **No** (además son usuarios) |
+| Pitchfork | Reseñas con nota 0-10 | `robots.txt` 200 con sitemaps; hoy solo entra por Wikipedia (340) y como noticia (`pitchfork_proximos`) | **Sí**: sitemap de reseñas; falta un lector de la ficha (nota en JSON incrustado). Gran retorno en indie/rock/synth |
+| Sputnikmusic | Reseñas de staff y usuarios, 0-5 | `robots.txt` 200 con «content signals» | Probable; leer sus condiciones antes. Cubre metal, indie, rock |
+| Metal Archives | Reseñas de usuarios por disco | `robots.txt` 200 con «content signals» | Dudosa: son reseñas de usuarios, no de medios; solo para metal |
+| Consequence | Reseñas con nota (letra) | `robots.txt` 200; vetado el buscador `?s=`, `/search/*` | **Sí** por sitemap/feed; no por búsqueda inversa (`?s=` vetado) |
+| NME | Reseñas con estrellas | `robots.txt` 200; **veta `/wp-json/`** y `?s=` | No por inversa; sí por feed/sitemap |
+| Clash | Reseñas con nota 0-10 | `robots.txt` 200; **`Crawl-delay: 20`**; veta `?s=` | Sí, a 20 s por petición (hoy 252 reseñas vía Wikipedia) |
+| Rolling Stone | Reseñas con estrellas | `robots.txt` 200; veta `?s=`, `/search/` | Sí por sitemap |
+| BrooklynVegan | Reseñas y listas | `robots.txt` 200 | Posible |
+| The Line of Best Fit | Reseñas | 200; ya es fuente (`tlobf`: 264 reseñas, sin nota) | Mejorar el lector: **sí hay nota** en la ficha |
+| Stereogum | Álbum de la semana | `robots.txt` redirige a `stereogum.com` | Ya usada (`stereogum_aotw`, 32) |
+| The Guardian, Exclaim!, PopMatters, Spin | Reseñas con estrellas/nota | Guardian y Exclaim! 403; PopMatters 406 (ModSecurity) pese a ser fuente `popmatters` (94 items); Spin redirige | No insistir; PopMatters ya falla a veces |
+| Punknews, MetalSucks, Metal Injection | Reseñas de punk y metal | `robots.txt` 200 (MetalSucks y MI con «content signals»); Punknews y MetalSucks **ya descartadas** en `fuentes_candidatas.yaml` | Reabrir solo si el rendimiento (2.9 / T-3.2) lo justifica |
+| AnyDecentMusic | Agregador de 50+ medios | Sin `Disallow` visible; ya se usa (15 discos) | Mantener; ver 2.5 |
+| Wikidata P444 | Nota estructurada CC0 | API pública | **Descartada**: 42 álbumes de 2025+ |
+
+Lo que **sí** da un salto: no es «más agregadores» (la mayoría están bloqueados), sino **leer directamente cinco o seis medios grandes que ya aparecen en Wikipedia** (Pitchfork, Clash, Consequence, Rolling Stone, Sputnikmusic, NME), que permiten sitemap/feed, y las revistas de **rock, indie y synth**, que son las familias bajas (36 %, 30 %, 22 %).
+
+### 4. Brechas frente a los requisitos
+
+| Requisito | Estado | Brecha |
+|---|---|---|
+| R26 (reseñas web + nota) y «≥ 50 % de discos con reseña» | 44,1 % de todos; 45,0 % publicados | −5 puntos ≈ **640 discos**; la cifra que pasa (67,1 %) es otra |
+| `resenas_discos_conocidos` (≥ 3 reseñas en el 90 % de los que tienen MC) | 98,8 % | Cumple, pero solo cuenta discos de Wikipedia. Un disco famoso **sin** artículo (indie reciente) no se mide |
+| C4/C15/C16 (nota media, palabra, barra positivas/mixtas/negativas «desde 3 reseñas con nota») | OK en la web | Solo **791** discos (6 %) tienen ≥ 3 notas: casi toda la sección de crítica agregada queda vacía |
+| F5/F7 (orden ponderado, «Imprescindibles») | Bayesiana con prior 2 | Un único prior global (media de todas las notas): no distingue medio ni escala; las 254 notas no convertibles no cuentan |
+| J2 (primera frase) | 67,2 % de reseñas con frase | Wikipedia 30 % (1.457/4.820); tlobf, nodepression, bandcampdaily y las de inversa 0 % |
+| N0.30 (búsqueda inversa a 500 discos famosos) | `en_curso` desde el 11-dic | 0 reseñas, sin rastro, sin prueba de rendimiento |
+| P (no repetir peticiones, reanudar) | `criticas` y `busqueda_inversa` reescriben los candidatos enteros | Un corte pierde reseñas hasta la siguiente ejecución completa |
+| Procedencia (d) | `fuente` + `via` por reseña | Sin fecha de lectura ni de última comprobación; sin forma de saber si un enlace murió |
+| Reseña «por medio» | 28 ids directos + 332 nombres de Wikipedia | Sin identificador común de medio; 266 duplicados |
+
+### 5. Frente a un agregador profesional (Metacritic, AOTY, OpenCritic)
+
+| Práctica | Ellos | Nosotros hoy |
+|---|---|---|
+| **Normalización de notas** a una escala común, con tabla por medio | Sí (letras → 0-100, estrellas → 0-100, reseñas sin nota se transforman a mano) | Cuatro escalas convertidas en un sitio (Python), una de ellas **no** en el otro (JS); 3,9 % de notas descartadas |
+| **Identidad de medio** (un registro por publicación, con alias) | Sí | Nombre libre; sufijos de fuente; 266 duplicados |
+| **Deduplicación** por (disco, medio) con prioridad por completitud | Sí | «gana el primero que llega» (`fusionar_resenas`) |
+| **Procedencia**: enlace original, quién lo recogió, cuándo | Sí | `url` y `via`, sin fechas |
+| **Frescura**: revisar nota y enlaces periódicamente | Sí (las críticas se añaden semanas) | Wikipedia 14 días solo si el disco tiene < 240; el resto nunca; sin comprobación de enlaces |
+| **Ponderación por medio** (los grandes pesan más; Metacritic publica pesos) | Sí, no publicados | No (todas pesan 1); un prior global único |
+| **Umbral de publicación** («tbd» hasta N reseñas) | Sí | Barra desde 3 notas; nota media desde 1 reseña con aviso |
+| **Separar crítica de usuarios y de listas** | Sí | `resenas` mezcla reseña, lista anual, noticia («tlobf» 264 sin nota ni frase, `bandcampdaily`, `stereogum_aotw`); las inversas son «titulares» no verificados como reseña |
+| **Nota categórica** (positivo/mixto/negativo) para los medios sin número | Metacritic cuenta «positive/mixed/negative» | «Positive» (30) y letras quedan fuera |
+
+### 6. Rediseño
+
+**Principio.** La reseña es una **fila propia con su propio rastro**, no un adorno dentro del disco. Cada fase que la produce solo **inserta o actualiza filas** en la tabla `resena` del almacén (SQLite, N9.101/N9.102-3); nadie reescribe discos para añadirlas; y la normalización, la deduplicación y la ponderación se hacen **en una etapa propia** que lee `resena` y escribe el resumen que usa la web.
+
+**6.1 Tablas** (migración `_m2` de `scraper/almacen.py`; la actual `_m1` tiene `disco`, `candidato`, `descartado`, `cache`, `meta` y **no tiene aún `resena`**: hoy es un campo del JSON de cada disco):
+
+| Tabla | Clave | Columnas |
+|---|---|---|
+| `medio` | `medio_id` | `nombre`, `alias` (JSON), `tipo` (`revista`/`web`/`agregador`/`lista`), `familias`, `peso` (por defecto 1,0), `escala_defecto`, `activo`; se llena desde `data/medios.yaml` |
+| `resena` | `disco_clave`, `medio_id`, `url_canonica` | `via` (`feed`/`wikipedia`/`agregador:<id>`/`inversa`), `fuente_id`, `tipo` (`resena`/`lista`/`titular`), `nota_texto`, `nota_10` (REAL, NULL si no convertible), `escala`, `categoria` (`positiva`/`mixta`/`negativa`/NULL), `frase`, `autor`, `fecha_publicacion`, `leida_en`, `comprobada_en`, `estado` (`ok`/`enlace_roto`/`dudosa`) |
+| `consulta_inversa` | `disco_clave`, `fuente_id` | `resultado` (`hallada`/`no`/`error`/`sin_buscador`), `fecha`, `intentos` (sustituye la caché JSON y sus 3 relojes) |
+| `agregada` | `disco_clave`, `agregador` | `nota_10`, `n`, `url`, `leida_en` (MC/ADM/AOTY de Wikipedia o de lectura directa) |
+
+Reglas del contrato (en `data/contratos.yaml` y `validar`): toda reseña tiene `medio_id` conocido o `medio_id = 'otro:<slug>'` con aviso; `(disco_clave, medio_id)` es **único** (si dos fuentes traen el mismo medio gana la que tiene más campos y la otra se anota en `via_extra`); `nota_10 ∈ [0,10]` o NULL; `tipo = titular` **no cuenta** para el 50 %, solo para «mencionado por».
+
+**6.2 Normalización de notas, un solo sitio.** Una función `nota_10(texto, medio)` en `scraper/` (la de `web.py` se reduce a llamarla; el JS lee `nota_10` del dato): `x/5, x/10, x/100, %, x/6…` por la escala, **letras** (A+ = 9,7 … F = 1,0, tabla en yaml), **palabras** → `categoria` (no `nota_10`), medios con escala propia en `medios.yaml` (p. ej. Sputnik 0-5). Las dobles («1.5/5 4.0/5») se marcan `dudosa`. Meta: **0 notas no convertibles sin motivo** (hoy 254).
+
+**6.3 Ponderación.** Nota agregada = media ponderada por `peso` de `medio` (tabla en `data/medios.yaml`: 1,0 por defecto; 1,2 para medios con ≥ 200 reseñas en la base y escala completa; 0,5 para reseñas de usuario) y, para ordenar, la bayesiana de hoy con **prior por familia** (hoy es global). Se publica nota agregada solo con ≥ 3 notas de medios distintos; con 1-2 se muestra «1 reseña» y la nota de la propia reseña, sin «media».
+
+**6.4 Fases nuevas (en lugar de las tres de hoy).**
+
+1. `resenas_wikipedia` (hoy `criticas`): lee del almacén `disco` ya unido; refresca por edad en la caché del almacén; **inserta** en `resena` y `agregada`. Saca `referencia_wikipedia` a `referencias`.
+2. `resenas_directas`: las reseñas que ya salen del feed de cada fuente pasan por `medio` (hoy van en el candidato).
+3. `resenas_inversa`: selecciona **por déficit**, no por «cero reseñas»: discos con < 3 reseñas, en orden de fama, hasta `max_consultas`; pide `categories` y `excerpt` y solo acepta `tipo = resena`; guarda `consulta_inversa`; deja una fila en `llamada` por ejecución.
+4. `resenas_agregadores`: lee ADM y, si la prueba lo permite, fichas de Metacritic; se activa por disco con enlace; sin Cloudflare: parar y avisar.
+5. `resenas_resumen`: normaliza, deduplica, calcula `nota agregada`, `n`, `categoria` y escribe en `disco` solo el resumen; es la única que toca `disco`.
+
+**6.5 Medición en la validación.** Una sola cifra: `discos_con_resena_pct` sobre **publicados** (objetivo ≥ 50 %, hoy 45,0 %), más: por familia (objetivo ≥ 40 % cada una; hoy synthdark 22, indiepop 30, rock 36), `con_3_o_mas_pct`, `notas_convertibles_pct` (≥ 99 %), `medios_duplicados` (0), `enlaces_rotos`. `resenas_cobertura` pasa a desglose.
+
+### 7. Orden de migración (pasos pequeños, cada uno con su prueba)
+
+| Paso | Qué | Prueba |
+|---|---|---|
+| 1 | **Medir sin cambiar nada**: ejecutar `busqueda_inversa` en la Action con `max_consultas: 60` y dejar su resumen en `datos` | `data/busqueda_inversa.json` aparece con `por_revista` (consultas/aciertos/errores por cada una de las 17) |
+| 2 | Unificar normalización de notas (Python + dato `nota_10`; el JS lo lee) | tabla de casos (letras, %, escalas, dobles): 254 notas hoy no convertibles → ≤ 10 con motivo; media de la ficha = media del índice |
+| 3 | `data/medios.yaml` + `medio_id` en cada reseña (sin cambiar la web) y quitar sufijos «– reseñas» | 0 medios duplicados en un disco; cada reseña con `medio_id` |
+| 4 | `fusionar_resenas` por `(disco, medio)` con prioridad por completitud | prueba: Beats Per Minute directa + Wikipedia → una reseña con nota y frase |
+| 5 | Migración `_m2`: tabla `resena`, `consulta_inversa`, `agregada` (doble escritura: sigue el JSON) | los 11.885 en tabla = los de `discos.json`, y a la inversa |
+| 6 | `resenas_wikipedia` e `resenas_inversa` escriben en `resena` (no en candidatos); contrato de fase corregido | cortar a la mitad y reabrir: filas ya escritas siguen; dos fases en paralelo sin pisarse |
+| 7 | Inversa por déficit y con `categories`/`excerpt` | de una muestra de 100 hallazgos, ≥ 90 % son reseñas (revisión guardada en `data/revision_inversa.csv`) |
+| 8 | Lectores directos de grandes medios (Pitchfork, Consequence, Clash a 20 s, Sputnik) tras la prueba de rendimiento sin red | `% de discos sin reseña` baja ≥ 3 puntos por medio añadido, o se descarta |
+| 9 | Fase `resenas_resumen` y nueva medida en `validar` (una cifra, por familia) | la comprobación falla hoy con 45,0 % (< 50 %) y pasa tras 8 |
+
+### 8. Tareas nuevas (ids N9.103-3.x; el coordinador las apunta en `data/tareas.yaml`)
+
+| Id | Qué | Cambios | Valida |
+|---|---|---|---|
+| N9.103-3.1 | Hacer que la búsqueda inversa corra de verdad y deje rastro: lanzarla en la Action con tope bajo y guardar `data/busqueda_inversa.json` | `semanal.yml` (modo), `data/config.yaml` (`humo`), `busqueda_inversa.py` | existe `busqueda_inversa.json` con las 17 revistas; nuevas ≥ 0 y errores explicados; sin bloqueos |
+| N9.103-3.2 | Normalizar notas en un solo sitio (letras, %, escalas, dobles, categorías) y exportar `nota_10` por reseña | `scraper/resenas.py`, `web.py`, `site/app.js`, `data/medios.yaml` | prueba con tabla de casos; notas no convertibles < 1 % (hoy 3,9 %); misma media en ficha e índice |
+| N9.103-3.3 | Registro de medios (`data/medios.yaml`) con alias y pesos; quitar sufijos «– reseñas»; `medio_id` en cada reseña | `resenas.py`, `data/medios.yaml`, `validar.py` | 0 duplicados medio-disco (hoy 266); filtro «Reseñado por» usa `medio_id` |
+| N9.103-3.4 | Fusión por `(disco, medio)`: gana la reseña más completa y se anotan las demás vías | `resenas.fusionar_resenas` | prueba: BPM directa + Wikipedia = una |
+| N9.103-3.5 | Tabla `resena` (+ `consulta_inversa`, `agregada`) en el almacén y doble escritura | `almacen.py` (`_m2`), `contratos.yaml`, `criticas_wikipedia.py`, `busqueda_inversa.py` | 11.885 reseñas iguales en tabla y JSON; dos fases a la vez sin pisarse; contrato de `criticas` declara lo que escribe |
+| N9.103-3.6 | Quitar de `criticas` la referencia de Wikipedia y el camino «uno a uno» para artículos | `criticas_wikipedia.py`, `referencias.py` | `famosos_presentes` igual (97,2 %); test del lote en verde |
+| N9.103-3.7 | Búsqueda inversa por déficit (< 3 reseñas, por fama) con `categories`/`excerpt` y aceptar solo reseñas | `busqueda_inversa.py`, `config.yaml` | muestra revisada de 100 hallazgos con ≥ 90 % de reseñas (`data/revision_inversa.csv`) |
+| N9.103-3.8 | Prueba de rendimiento sin red de fuentes de reseña (por cruce con candidatos): cuántos de los 7.277 sin reseña ganaría cada medio | `scraper/`, `docs/arquitectura.md` | tabla medio → discos ganados; orden de prioridad para 3.9 |
+| N9.103-3.9 | Lectores de grandes medios (Pitchfork, Consequence, Clash a 20 s, Sputnik, NME por sitemap) en `fuentes.yaml`, respetando robots.txt | `fuentes.yaml`, `lectores.py` | cada medio añade ≥ 3 puntos de cobertura de su familia, o se descarta; sin bloqueos |
+| N9.103-3.10 | Prueba de Metacritic: leer 3 fichas con `Navegador`; si hay desafío, parar y anotar; si no, añadir lector de nota agregada | `resenas.py`, `config.yaml` | 3 fichas leídas o bloqueo anotado en `docs/fuentes-y-generos.md`; nunca saltar |
+| N9.103-3.11 | Una sola cifra de cobertura y sus desgloses (publicados, por familia, ≥ 3, notas convertibles, duplicados, enlaces rotos) | `validar.py`, `config.yaml` | falla hoy (45,0 %) y pasa con 3.8–3.10; reemplaza `resenas_cobertura` («67,1 %») |
+| N9.103-3.12 | Anular N9.102-2.10 («leer los 918»): lo cierra N9.103-3.10/3.9 | `data/tareas.yaml` | 15 discos con ADM, 0 pendientes (comprobación de `con_agregador` sin contar Wikipedia) |
+| N9.103-3.13 | Ponderación por medio y prior por familia; «nota agregada» solo con ≥ 3 notas de medios distintos | `web.py`, `medios.yaml`, `app.js` | prueba: 1 reseña de 10 no supera a 3 de 8,5; 791 discos con nota agregada hoy |
+| N9.103-3.14 | Comprobación de frescura: recomprobar enlaces (HEAD, cortés) y refrescar Wikipedia a los discos de hasta 18 meses | `criticas_wikipedia.py`, `resenas.py` | `enlaces_rotos` publicado; las reseñas de Wikipedia de discos entre 240 y 540 días se refrescan una vez |
+
+Límites honestos de esta auditoría: no se pudo abrir ninguna ficha de Metacritic ni de Pitchfork (solo `robots.txt`), así que 3.9 y 3.10 son propuestas, no resultados; el rendimiento por medio (3.8) no está medido; la cifra de falsos positivos de la búsqueda inversa es desconocida porque nunca ha producido nada.

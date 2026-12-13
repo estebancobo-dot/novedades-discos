@@ -18,7 +18,7 @@ import re
 import sys
 from collections import Counter, defaultdict
 
-from . import candidatos_io
+from . import datos_io
 from .config import cargar_config, cargar_yaml, ruta
 from .http import guardar_json
 from .consolidar import ampliaciones, motivo_no_nuevo, unir_duplicados
@@ -311,10 +311,10 @@ def _bytes(p: str) -> bytes:
 def _huella_entradas(config: dict, rutas: dict, version: str, ventana) -> str:
     """T-D2: huella de lo que lee `clasificar` (reglas + entradas). Si no cambia, repetir la pasada da lo mismo."""
     try:
-        desc = [x for x in json.loads(_bytes(ruta(rutas["descartados"])) or b"[]") if not x["motivo"].startswith(("clasificación:", "no es un disco"))]       # lo que la propia clasificación añade no cuenta
+        desc = [x for x in datos_io.leer(config, "descartado", []) if not x["motivo"].startswith(("clasificación:", "no es un disco"))]       # lo que la propia clasificación añade no cuenta
     except (ValueError, KeyError, TypeError):
         desc = None
-    return _sha(version, candidatos_io.huella(ruta(rutas["candidatos"])), json.dumps(desc, sort_keys=True, ensure_ascii=False), _bytes(ruta(rutas["fuentes"])),
+    return _sha(version, datos_io.huella(config, "candidato"), json.dumps(desc, sort_keys=True, ensure_ascii=False), _bytes(ruta(rutas["fuentes"])),
                 _bytes(ruta("data/revision_descartes.csv")), json.dumps(config.get("consolidacion") or {}, sort_keys=True, default=str),
                 json.dumps(ventana))
 
@@ -322,6 +322,7 @@ def _huella_entradas(config: dict, rutas: dict, version: str, ventana) -> str:
 def main():
     config = cargar_config()
     rutas = config["rutas"]
+    datos_io.preparar(config, "clasificar")       # N9.102-P4: contrato (lee candidatos del almacén)
     tax_datos = cargar_yaml(rutas["taxonomia"])
     tax = Taxonomia(tax_datos)
     fuentes = {f["id"]: f for f in cargar_yaml(rutas["fuentes"])["fuentes"]}
@@ -338,14 +339,12 @@ def main():
     version = version_reglas(tax_datos, mapeo, config.get("reglas"))
     huella = _huella_entradas(config, rutas, version, ventana)
     prev_c = estado_prev.get("clasificacion") or {}
-    p_discos = ruta(rutas["discos"])
-    if "--forzar" not in sys.argv[1:] and prev_c.get("huella") == huella and os.path.exists(p_discos):
+    if "--forzar" not in sys.argv[1:] and prev_c.get("huella") == huella and datos_io.existe(config, "disco"):
         print(f"Clasificación sin cambios (reglas {version}): no se repite. (--forzar para repetirla)")
-        return
-    discos_prev = _leer_json_o(p_discos, []) if prev_c.get("candidatos") == _sha(candidatos_io.huella(ruta(rutas["candidatos"]))) else None
-    discos = candidatos_io.leer(ruta(rutas["candidatos"]))
-    with open(ruta(rutas["descartados"]), encoding="utf-8") as f:
-        descartados = [x for x in json.load(f) if not x["motivo"].startswith("clasificación:")]
+        return                                    # no se escribe nada: no hay nada que verificar
+    discos_prev = datos_io.leer(config, "disco", []) if prev_c.get("candidatos") == _sha(datos_io.huella(config, "candidato")) else None
+    discos = datos_io.leer(config, "candidato")
+    descartados = [x for x in datos_io.leer(config, "descartado") if not x["motivo"].startswith("clasificación:")]
 
     # Consolidación: unir duplicados que la recogida dejó separados y apartar lo que no es un
     # disco nuevo de un artista (recopilatorios, bandas sonoras, deluxe...). Ver scraper/consolidar.py
@@ -459,10 +458,8 @@ def main():
             et, ej = ejemplo[n]
             mapeo[n] = {"etiqueta": et, "subgenero": "pendiente", "origen": "", "fecha": hoy, "veces": veces, "ejemplo": ej}
     guardar_mapeo(p_mapeo, mapeo)
-    with open(ruta(rutas["discos"]), "w", encoding="utf-8") as f:
-        json.dump(quedan, f, ensure_ascii=False, indent=1)
-    with open(ruta(rutas["descartados"]), "w", encoding="utf-8") as f:
-        json.dump(sorted(descartados, key=lambda x: x["motivo"]), f, ensure_ascii=False, indent=1)
+    datos_io.escribir(config, "disco", quedan)                  # N9.102-P4: almacén (solo las filas que cambian) + JSON si hay doble escritura
+    datos_io.escribir(config, "descartado", sorted(descartados, key=lambda x: x["motivo"]))
     # T-D1: cuántos discos cambian de subgénero en la segunda pasada sobre los mismos candidatos (¿sirve clasificar_2?)
     cambian = None
     if isinstance(discos_prev, list):
@@ -470,7 +467,7 @@ def main():
         cambian = sum(1 for x in quedan if (normalizar(x["artista"]), normalizar(x["titulo"])) in antes
                       and antes[(normalizar(x["artista"]), normalizar(x["titulo"]))] != x["subgeneros"])
     estado_nuevo = _leer_json_o(estado_p, {})
-    estado_nuevo["clasificacion"] = {"version_reglas": version, "huella": huella, "candidatos": _sha(candidatos_io.huella(ruta(rutas["candidatos"]))),
+    estado_nuevo["clasificacion"] = {"version_reglas": version, "huella": huella, "candidatos": _sha(datos_io.huella(config, "candidato")),
                                      "fecha": hoy, "discos": len(quedan), "cambian_subgenero_segunda_pasada": cambian,
                                      "etiquetas_pendientes": sum(1 for v in mapeo.values() if v["subgenero"] == "pendiente")}
     guardar_json(estado_p, estado_nuevo, ensure_ascii=False, indent=1)
@@ -479,6 +476,10 @@ def main():
     pend = sum(1 for v in mapeo.values() if v["subgenero"] == "pendiente")
     con = sum(1 for d in quedan if d["subgeneros"])
     print(f"Discos: {len(quedan)} · con subgénero: {con} · etiquetas pendientes de mapear: {pend}")
+    if quedan:
+        datos_io.terminar(config, "clasificar")   # N9.102-P4: contrato (debe haber discos en el almacén)
+    else:                                         # 0 discos no es un fallo del almacén (pruebas con un solo registro dañado); lo vigilan humo y validar
+        print("##[warning]clasificar dejó 0 discos: el contrato de la fase (tabla:disco no vacía) no se verifica", flush=True)
 
 
 if __name__ == "__main__":
