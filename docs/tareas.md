@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**465 tareas** · pendientes 212 · en curso 114 · hechas 139
+**465 tareas** · pendientes 211 · en curso 115 · hechas 139
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -141,7 +141,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 130 | N9.81-A13 | Prototipo de DuckDB como derivado para validar y analizar (no como fuente) y decisión escrita con medidas de consulta. | pendiente | N9.81-A12 | no |  | después |
 | 131 | N9.81-A14 | Seguridad de workflows: permisos mínimos por trabajo (quitar pages/id-token de semanal), acciones fijadas por SHA, valores de workflow_run por env en aviso.yml, y limitar Write de Claude a una ruta. Estado: aviso.yml ya pasa el evento por env. | pendiente | — | **sí** |  | después |
 | 132 | N9.81-A15 | User-Agent con contacto (URL pública del repositorio, nunca un correo) para MusicBrainz y Wikimedia. Estado: hecho (data/config.yaml -> identificacion). | en_curso | — | **sí** |  | después |
-| 133 | N9.81-A18 | Cortacircuitos de red por servidor: tras N ConnectionError seguidos, el servidor se da por caído toda la ejecución. | pendiente | N9.81-A4, N9.81-A8 | no |  | después |
+| 133 | N9.81-A18 | Cortacircuitos de red por servidor: tras N ConnectionError seguidos, el servidor se da por caído toda la ejecución. | en_curso | N9.81-A4, N9.81-A8 | no |  | después |
 | 134 | N9.81-A20 | Medir el volcado de Discogs masters (609 MB gz) como fuente de estilos para los discos sin subgénero. | pendiente | N9.81-A6 | no |  | después |
 | 135 | N9.81-A21 | Constantes a data/config.yaml (reintentos y esperas de http.py, CADUCIDAD_DIAS, reintentos de git) y prueba que busca URLs de API en el código. Estado: constantes de http.py y pipeline.py hechas; las direcciones de API de otros módulos siguen en su código. | en_curso | — | **sí** |  | después |
 | 136 | N9.81-A22 | Detectar caída de una fuente: items frente a la media de las últimas 4 lecturas, y avisar. | en_curso | N9.81-A7 | no |  | después |
@@ -1831,7 +1831,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.81-A13 | Prototipo de DuckDB como derivado para validar y analizar (no como fuente) y decisión escrita con medidas de consulta. | scraper/validar.py, requirements-dev.txt, docs/arquitectura.md | Medidas de 3 consultas de validar en JSON vs DuckDB. | pendiente |
 | N9.81-A14 | Seguridad de workflows: permisos mínimos por trabajo (quitar pages/id-token de semanal), acciones fijadas por SHA, valores de workflow_run por env en aviso.yml, y limitar Write de Claude a una ruta. Estado: aviso.yml ya pasa el evento por env. | .github/workflows/semanal.yml, .github/workflows/aviso.yml, .github/workflows/pruebas.yml, .github/workflows/publicar.yml, .github/workflows/publicar-rama.yml, .github/workflows/universo.yml, tests/test_workflow.py, .github/dependabot.yml | test_workflow.py recorre los YAML: sin ${{ github.event.* }} dentro de run:, sin permisos no usados. | pendiente |
 | N9.81-A15 | User-Agent con contacto (URL pública del repositorio, nunca un correo) para MusicBrainz y Wikimedia. Estado: hecho (data/config.yaml -> identificacion). | data/config.yaml, scraper/http.py, tests/test_persistencia.py | Prueba sobre la configuración. | en_curso |
-| N9.81-A18 | Cortacircuitos de red por servidor: tras N ConnectionError seguidos, el servidor se da por caído toda la ejecución. | scraper/http.py, scraper/pipeline.py, data/config.yaml, tests/test_http.py | Prueba con un servidor simulado que no responde: la fase termina parcial en < 2 min. | pendiente |
+| N9.81-A18 | Cortacircuitos de red por servidor: tras N ConnectionError seguidos, el servidor se da por caído toda la ejecución. | scraper/http.py, scraper/pipeline.py, data/config.yaml, tests/test_http.py | Prueba con un servidor simulado que no responde: la fase termina parcial en < 2 min. | en_curso |
 | N9.81-A20 | Medir el volcado de Discogs masters (609 MB gz) como fuente de estilos para los discos sin subgénero. | scraper/enriquecer.py, scraper/volcado_mb.py, data/revision_clasificacion.csv, docs/arquitectura.md | Cobertura y precisión frente a las 479 etiquetas con subgénero y la muestra revisada (regla: debe superar 88 % / 56 %). | pendiente |
 | N9.81-A21 | Constantes a data/config.yaml (reintentos y esperas de http.py, CADUCIDAD_DIAS, reintentos de git) y prueba que busca URLs de API en el código. Estado: constantes de http.py y pipeline.py hechas; las direcciones de API de otros módulos siguen en su código. | data/config.yaml, scraper/http.py, scraper/pipeline.py, scraper/musicbrainz.py, scraper/artistas.py, scraper/enriquecer.py, tests/test_persistencia.py | La prueba de búsqueda automática pasa. | en_curso |
 | N9.81-A22 | Detectar caída de una fuente: items frente a la media de las últimas 4 lecturas, y avisar. | scraper/recoger.py, scraper/validar.py, data/estado_fuentes.json, data/config.yaml, scraper/lectores.py | Prueba con lecturas de ejemplo. | en_curso |
