@@ -4427,3 +4427,197 @@ Principio: **no se cambia lo que sale** hasta el paso 5; antes se añade medici�
 - **Tiempo por fuente y por servicio: sin datos** (`metricas_carga.json` no existe). Las cifras de minutos de este bloque salen de N9.81-H (cargas #96/#100/#101) y de multiplicar páginas por el intervalo de `config.yaml`; la 1.1 las sustituye por medidas.
 - El `estado_fuentes.json` publicado es de una lectura parcial (12-dic, 76 fuentes, 48.010 items); la columna «discos» de §3 usa los 13.013 publicados (acumulado de varias cargas), así que **no son el mismo periodo** y el cociente items/discos no es un rendimiento.
 - No se lanzó ninguna carga ni la suite completa; solo lectura de código y de datos.
+
+
+## N9.103-3 Auditoría profunda y rediseño: críticas, búsqueda inversa y agregadores (13-dic-2026)
+
+Alcance: `scraper/criticas_wikipedia.py` (420 líneas), `scraper/busqueda_inversa.py` (234), `scraper/resenas.py` (76), la parte de agregadores de `enriquecer.py` (líneas 467-483), `validar.resenas_*`, `web.nota_10` y cómo `site/app.js` usa los campos. Leído línea a línea; medido el 13-dic-2026 sobre la rama `datos` superpuesta (`discos.json` 13.013 discos; `cache/criticas_wikipedia.json`; `estado_fuentes.json`; `validacion.json`) y con consultas de solo lectura a los `robots.txt` públicos. **Corrige N9.102-2 §2/§6** (ver 2.5): allí se dijo que 918 discos tenían agregador y solo se leían 191 reseñas; es falso.
+
+### 1. Función a función
+
+| Módulo · función | Qué hace | Quién la llama | En producción | Lee → escribe | Veredicto |
+|---|---|---|---|---|---|
+| `resenas.leer_agregador` | Descarga una página de AnyDecentMusic y saca medio, nota (0-10), frase y enlace con selectores de `config.yaml` | `enriquecer.procesar` (una vez por disco con URL de ADM) | Sí; 15 discos | web → lista | **Mantener**; generalizar (otro agregador = otra entrada de config) |
+| `resenas.fusionar_resenas` | Añade al disco las reseñas; si el medio ya está, completa frase/nota/fecha/url. Compara medio por `_medio()` (quita «(vía …)» y «the ») | ADM y `criticas` | Sí | disco → disco (muta) | **Reescribir**: la clave de medio falla (2.4); la política «gana el primero» pierde datos |
+| `resenas._medio` | Normaliza el nombre del medio | `fusionar_resenas` | Sí | — | **Reescribir** como tabla `medio` con alias |
+| `criticas._balanceado/plantilla/_partir/parametros` | Analizador de plantillas wiki (~120 líneas) | `criticas()` | Sí, probado (3 ficheros) | texto → dict | **Mantener** (puro, bien probado) |
+| `criticas.limpiar_wiki/nota/cita/referencias_con_nombre/criticas` | De la plantilla «Album ratings» saca medio, nota, cita (url, título, autor, fecha) y notas agregadas MC/ADM/AOTY | `main` | Sí | texto → listas | **Mantener**; `nota()` devuelve texto crudo si no es plantilla (`«1.5/5 4.0/5»`, `«A–»`, `«Positive»`): **mover la normalización a un solo sitio** (2.3) |
+| `criticas.articulos_de_lista` + `clave_disco` | De «List of AAAA albums» saca artista+título → artículo | `main` | Sí | texto → dict | **Mantener** (único puente disco→artículo; sin búsquedas a ciegas) |
+| `criticas._frase` | Usa el titular de la cita como frase si tiene ≥ 4 palabras nuevas | `main` | Sí | — | Mantener; solo 1.457 de 4.820 reseñas de Wikipedia tienen frase |
+| `criticas.es_de_nuestras_familias`, `guardar_referencia` | Escriben `referencia_wikipedia.json` (1.881 discos, 528 «nuestros») para `famosos_presentes` | `main` | Sí | lecturas → json | **Sacar** de esta fase: no es una reseña, es una referencia (va con `referencias.py`) |
+| `criticas.textos_de_lote/lotes` | Lectura por lotes de la API de MediaWiki (20 títulos) | `main` | Sí | — | Mantener; es el camino normal |
+| `criticas.main` → `leer()` (uno a uno) | Camino antiguo: `?action=raw` con redirecciones | `main` (listas anuales y lo que el lote no trae) | Sí | — | **Borrar** el «uno a uno» para artículos (se queda solo para las listas) |
+| `criticas.main` (resto) | Lee TODO `candidatos`, une artículo, refresca caché 14+0..7 días si el disco tiene < 240 días, mete reseñas, **reescribe todos los candidatos** | `pipeline` fase `criticas` | Sí | candidatos+caché → candidatos+caché+referencia | **Reescribir** (3 etapas, escribe solo en `resena`) |
+| `busqueda_inversa.coincide` | El titular nombra artista y título enteros; título ≥ 3 letras; fecha ± 120 días | `main` | **No hay prueba de que corra** | — | **Mantener** (probada) |
+| `busqueda_inversa.vale/_dias/pendiente/elegir_discos` | Elige discos **sin ninguna reseña**, de los últimos 150 días, con revista de su familia o `todas` | `main` | idem | — | **Mantener** `pendiente`; **reescribir** `elegir_discos` (solo atiende a 0 reseñas: no sube a ≥ 3) |
+| `busqueda_inversa.buscar` | `GET /wp-json/wp/v2/posts?search=…&_fields=link,title,date` | hilos | idem | web → lista | **Reescribir**: pedir también `categories`/`excerpt` para distinguir reseña de noticia y obtener frase |
+| `busqueda_inversa._poner` | Mete reseña sin nota ni frase, `nombre` = nombre de la fuente | `main` | idem | — | **Reescribir** (usa `resena`) |
+| `busqueda_inversa._resumen`, `main` | Estado por revista; reescribe todos los candidatos si hay nuevas | pipeline | **Sin rastro en `datos`** (2.2) | — | **Reescribir** sobre el almacén |
+| `enriquecer.procesar` (bloque de agregadores) | Para cada disco busca una URL de ADM en sus reseñas/fuentes y la lee | `enriquecer.main` | Sí | — | **Sacar** a una fase `agregadores` propia: hoy vive dentro de una función que además hace Deezer, Discogs y portadas |
+| `validar.resenas_cobertura` | Mide % de discos «con fuente editorial» con reseña, `solo_radar`, media, `≥3` y «agregador integrado» | validación | Sí | — | **Reescribir**: la cifra «agregador integrado» (918) cuenta cualquier reseña con `via`, incluida la de Wikipedia |
+| `validar.resenas_discos_conocidos` | ≥ 3 reseñas en el 90 % de discos con nota MC (98,8 %) | validación | Sí | — | Mantener, pero mide solo discos con artículo de Wikipedia: es un autoexamen (2.5) |
+| `web.nota_10` y `app.js notaDe` | Convierten texto a 0-10. Python entiende `x/5`, `x/10`, `x/100`, `%`; **JS solo `x/y`** | web, ficha | Sí | — | **Unificar** en el dato (`nota_10` por reseña) |
+
+### 2. Datos reales (13-dic-2026)
+
+**2.1 Cuántas reseñas, de dónde.** 13.013 discos, **11.885 reseñas**: 6.874 directas (28 fuentes), 4.820 de Wikipedia (332 medios distintos), 191 de AnyDecentMusic, **0 de búsqueda inversa**. Con alguna reseña: **5.736 = 44,1 %** (50 % mínimo; R26 pide «reseñas (web + nota)»). Una sola reseña: 3.918 discos (68 % de los reseñados). Con ≥ 3 reseñas: 1.025. Con ≥ 3 reseñas **con nota**: 791.
+
+| Fuente (id) | Reseñas | Con nota | Con frase |
+|---|---|---|---|
+| wikipedia (332 medios; AllMusic 444, Pitchfork 340, Clash 252, Paste 184, Mojo 165…) | 4.820 | 4.813 | 1.457 |
+| angrymetalguy | 1.107 | 411 | 1.107 |
+| americanahighways | 957 | 1 | 956 |
+| americanauk | 927 | 375 | 927 |
+| distortedsound | 702 | 690 | 701 |
+| klof / getreadytorock / bluesblast / regen / beatsperminute / twangville | 441 / 407 / 284 / 263 / 251 / 215 | 0 | casi todas |
+| anydecentmusic | 210 (191 «vía») | 210 | 210 |
+| tlobf, nodepression, bandcampdaily, stereogum_aotw, louder | 264, 97, 91, 32, 24 | 0 | casi ninguna |
+
+**2.2 Búsqueda inversa: no hay evidencia de que haya producido una sola reseña.** 0 reseñas con `via: busqueda_inversa`; no existe `data/cache/busqueda_inversa.json` ni `data/busqueda_inversa.json`; `estado_fuentes.json` no tiene la clave. La fase está en `FASES` y la caché sí figura en `datos_de_la_rama`, así que lo más probable es que **nunca haya corrido en una carga completa**. Cuánto trabajo tendría: con la ventana actual (150 días) hay **1.934 discos sin reseña con alguna revista que les valga = 12.930 pares disco–revista**; a 1.500 consultas por ejecución, **9 ejecuciones** solo para preguntar una vez. Con ventana de 365 días: 4.058 discos, 27.104 pares. Los 17 ids de `busqueda_inversa.fuentes` existen en `fuentes.yaml` y ninguno está apagado. Distribución de esas 17: country 5, `todas` 5, synthdark 2, hardrock 1, punkgarage 1, metal 1, indiepop 1, folk 1; **ninguna de rock ni de blues** (solo les llega por `todas`).
+
+**2.3 Notas: seis escalas y una conversión duplicada.** De 6.573 notas: `x/5` 3.145, `x/10` 3.122, `x/100` 15, escalas raras (`/6`, `/7`, `/4`, `/15`, `/3`) 22, **letras** (A–, B+…) ≥ 77, **porcentajes** (`88%`) ~ 100, palabras («Positive», «Mildly Positive», «NOT GOOD») ~ 30, y casos rotos («1.5/5 4.0/5», «7+/10», «–»). `web.nota_10` convierte 6.319; **254 notas (3,9 %) no entran en ninguna media** (letras, palabras, escalas raras). El JS tiene su propia `notaDe` que **no entiende `%`**: la ficha y el índice pueden dar medias distintas. Solo 2.186 discos (16,8 %) tienen alguna nota; las 6.874 directas aportan 1.566 notas (23 %): la mayoría de revistas no puntúan, y la nota que sí hay viene de Wikipedia.
+
+**2.4 Duplicados y nombres.** 266 medios repetidos dentro de un mismo disco (240 discos) y 276 URLs repetidas, porque la misma crítica entra por la web directa (nombre «Beats Per Minute – reseñas», «Angry Metal Guy – reseñas», «The Line of Best Fit – reseñas (indie)») y por Wikipedia («Beats Per Minute»): `_medio()` no quita «– reseñas» ni «(…)». **3.732 de las 6.874 reseñas directas llevan en el nombre un sufijo de la fuente** que sale tal cual en la ficha. Wikipedia usa `fuente: wikipedia:<medio>`, las directas el id de la fuente: **no existe un identificador de medio común**, así que no se puede decir «reseñado por Pitchfork» de forma fiable (el filtro «Reseñado por» de la web usa el nombre).
+
+**2.5 Corrección a N9.102-2.** «918 discos con agregador integrado» = **908 con reseñas de Wikipedia + 15 de ADM** (la comprobación cuenta cualquier `via`). **Solo 15 discos tienen enlace a una página de ADM y los 15 ya están completos** (191 reseñas, entre 9 y 23 por disco; los 15 con ≥ 3). El lector de ADM funciona; el límite es que la fuente `anydecentmusic` solo entrega **48 elementos en 3 páginas** (lo más reciente). La tarea N9.102-2.10 («leer los 918») no tiene objeto: lo que falta es **otra fuente de descubrimiento**, no otro lector.
+
+**2.6 Wikipedia.** 910 discos con artículo enlazado, 908 con reseñas de la plantilla. Caché: 1.467 artículos, 1.003 con tabla de críticas, **431 de los 1.881 de la referencia sin tabla** (artículo sin «Album ratings»: casi siempre discos recientes o menores). 457 con nota de Metacritic (409 en discos nuestros). 591 entradas de la caché tienen menos de una semana y 876 entre 1 y 2 semanas: el ciclo de 14 días funciona. Límite estructural: **solo discos que están en una lista «List of AAAA albums» con enlace**; el resto (la mayoría de indie/synth/metal pequeños) no tiene artículo. Wikidata (propiedad «review score» P444) no ayuda: **42 álbumes de 2025+ la tienen**.
+
+**2.7 Cobertura por familia (disco con alguna reseña / con ≥ 3 / con nota).**
+
+| Familia | Discos | Con reseña | % | ≥ 3 | Con nota |
+|---|---|---|---|---|---|
+| country | 2.107 | 1.361 | 65 | 175 | 331 |
+| metal | 2.643 | 1.511 | 57 | 198 | 826 |
+| folk | 2.190 | 1.215 | 55 | 218 | 358 |
+| blues | 1.229 | 668 | 54 | 133 | 128 |
+| hardrock | 1.326 | 559 | 42 | 89 | 201 |
+| punkgarage | 1.416 | 583 | 41 | 167 | 345 |
+| rock | 2.469 | 887 | 36 | 257 | 411 |
+| indiepop | 3.011 | 900 | 30 | 316 | 469 |
+| synthdark | 1.533 | 338 | 22 | 89 | 118 |
+
+Por edad: disco de menos de 30 días 24 % con reseña (102 de 433; normal, aún no se han escrito), de 30 a 90 días 38 %, de 90 a 240 días 45 %, más de 240 días 47 %: **no mejora con el tiempo** (la búsqueda inversa, que debía llenar ese hueco, no corre). 285 discos «próximamente» (251 con fecha futura) no pueden tener reseña y entran en el total; el 44,1 % real de lo publicado es 45,0 %.
+
+**2.8 Dos cifras para lo mismo.** `resenas_cobertura` dice 67,1 % (solo discos «con fuente editorial», 8.513) y pasa; el requisito del usuario es «el 50 % de los discos». Hoy: 44,1 % (todos), 45,0 % (publicados). Esta comprobación **no puede fallar mientras el 33 % «solo radar» no reseñado quede fuera del denominador**.
+
+**2.9 Contrato con el almacén (`data/contratos.yaml`).** `criticas` declara `escribe: [cache:criticas_wikipedia]`, pero el código también reescribe `candidato` y `referencia_wikipedia.json`: contrato incompleto. `busqueda_inversa` declara `lee/escribe tabla:candidato` (entera) para añadir unas decenas de reseñas. Tres fases (`recoger`, `criticas`, `busqueda_inversa`) reescriben los 17.908 candidatos en orden implícito; `enriquecer` también lo hace para ADM.
+
+### 3. Fuentes de reseña del mundo que no usamos (solo lectura de páginas públicas; no se salta ningún bloqueo)
+
+Comprobado el 13-dic con una sola petición a `robots.txt` por sitio (los que responden con la pantalla «Just a moment…» de Cloudflare se dan por **bloqueados: parar y no insistir**, regla del usuario).
+
+| Fuente | Qué aporta | `robots.txt` / acceso hoy | Viabilidad |
+|---|---|---|---|
+| Album of the Year | Nota crítica y de usuarios, reseñas enlazadas | `robots.txt` 200 (las fichas no están vetadas; `/search.php` y `/feed/` sí); documentado antes: Cloudflare «Just a moment» | **No** (bloqueo). No reintentar |
+| Metacritic | Nota media crítica, nº de reseñas, enlaces | `robots.txt` 200; `*` solo veta `/search`, `/login`, `/user`; **el listado «new» se lee hoy** (`referencias.json`: 151 elementos) | **Probar** 3 fichas (`/music/<titulo>/<artista>/`) con `Navegador`; si hay desafío, parar. Aportaría la nota agregada pública de 400+ discos sin depender de Wikipedia |
+| AllMusic | Estrellas y reseña | `robots.txt` 403 con Cloudflare | **No** |
+| Rate Your Music | Nota de usuarios | 403 | **No** (además son usuarios) |
+| Pitchfork | Reseñas con nota 0-10 | `robots.txt` 200 con sitemaps; hoy solo entra por Wikipedia (340) y como noticia (`pitchfork_proximos`) | **Sí**: sitemap de reseñas; falta un lector de la ficha (nota en JSON incrustado). Gran retorno en indie/rock/synth |
+| Sputnikmusic | Reseñas de staff y usuarios, 0-5 | `robots.txt` 200 con «content signals» | Probable; leer sus condiciones antes. Cubre metal, indie, rock |
+| Metal Archives | Reseñas de usuarios por disco | `robots.txt` 200 con «content signals» | Dudosa: son reseñas de usuarios, no de medios; solo para metal |
+| Consequence | Reseñas con nota (letra) | `robots.txt` 200; vetado el buscador `?s=`, `/search/*` | **Sí** por sitemap/feed; no por búsqueda inversa (`?s=` vetado) |
+| NME | Reseñas con estrellas | `robots.txt` 200; **veta `/wp-json/`** y `?s=` | No por inversa; sí por feed/sitemap |
+| Clash | Reseñas con nota 0-10 | `robots.txt` 200; **`Crawl-delay: 20`**; veta `?s=` | Sí, a 20 s por petición (hoy 252 reseñas vía Wikipedia) |
+| Rolling Stone | Reseñas con estrellas | `robots.txt` 200; veta `?s=`, `/search/` | Sí por sitemap |
+| BrooklynVegan | Reseñas y listas | `robots.txt` 200 | Posible |
+| The Line of Best Fit | Reseñas | 200; ya es fuente (`tlobf`: 264 reseñas, sin nota) | Mejorar el lector: **sí hay nota** en la ficha |
+| Stereogum | Álbum de la semana | `robots.txt` redirige a `stereogum.com` | Ya usada (`stereogum_aotw`, 32) |
+| The Guardian, Exclaim!, PopMatters, Spin | Reseñas con estrellas/nota | Guardian y Exclaim! 403; PopMatters 406 (ModSecurity) pese a ser fuente `popmatters` (94 items); Spin redirige | No insistir; PopMatters ya falla a veces |
+| Punknews, MetalSucks, Metal Injection | Reseñas de punk y metal | `robots.txt` 200 (MetalSucks y MI con «content signals»); Punknews y MetalSucks **ya descartadas** en `fuentes_candidatas.yaml` | Reabrir solo si el rendimiento (2.9 / T-3.2) lo justifica |
+| AnyDecentMusic | Agregador de 50+ medios | Sin `Disallow` visible; ya se usa (15 discos) | Mantener; ver 2.5 |
+| Wikidata P444 | Nota estructurada CC0 | API pública | **Descartada**: 42 álbumes de 2025+ |
+
+Lo que **sí** da un salto: no es «más agregadores» (la mayoría están bloqueados), sino **leer directamente cinco o seis medios grandes que ya aparecen en Wikipedia** (Pitchfork, Clash, Consequence, Rolling Stone, Sputnikmusic, NME), que permiten sitemap/feed, y las revistas de **rock, indie y synth**, que son las familias bajas (36 %, 30 %, 22 %).
+
+### 4. Brechas frente a los requisitos
+
+| Requisito | Estado | Brecha |
+|---|---|---|
+| R26 (reseñas web + nota) y «≥ 50 % de discos con reseña» | 44,1 % de todos; 45,0 % publicados | −5 puntos ≈ **640 discos**; la cifra que pasa (67,1 %) es otra |
+| `resenas_discos_conocidos` (≥ 3 reseñas en el 90 % de los que tienen MC) | 98,8 % | Cumple, pero solo cuenta discos de Wikipedia. Un disco famoso **sin** artículo (indie reciente) no se mide |
+| C4/C15/C16 (nota media, palabra, barra positivas/mixtas/negativas «desde 3 reseñas con nota») | OK en la web | Solo **791** discos (6 %) tienen ≥ 3 notas: casi toda la sección de crítica agregada queda vacía |
+| F5/F7 (orden ponderado, «Imprescindibles») | Bayesiana con prior 2 | Un único prior global (media de todas las notas): no distingue medio ni escala; las 254 notas no convertibles no cuentan |
+| J2 (primera frase) | 67,2 % de reseñas con frase | Wikipedia 30 % (1.457/4.820); tlobf, nodepression, bandcampdaily y las de inversa 0 % |
+| N0.30 (búsqueda inversa a 500 discos famosos) | `en_curso` desde el 11-dic | 0 reseñas, sin rastro, sin prueba de rendimiento |
+| P (no repetir peticiones, reanudar) | `criticas` y `busqueda_inversa` reescriben los candidatos enteros | Un corte pierde reseñas hasta la siguiente ejecución completa |
+| Procedencia (d) | `fuente` + `via` por reseña | Sin fecha de lectura ni de última comprobación; sin forma de saber si un enlace murió |
+| Reseña «por medio» | 28 ids directos + 332 nombres de Wikipedia | Sin identificador común de medio; 266 duplicados |
+
+### 5. Frente a un agregador profesional (Metacritic, AOTY, OpenCritic)
+
+| Práctica | Ellos | Nosotros hoy |
+|---|---|---|
+| **Normalización de notas** a una escala común, con tabla por medio | Sí (letras → 0-100, estrellas → 0-100, reseñas sin nota se transforman a mano) | Cuatro escalas convertidas en un sitio (Python), una de ellas **no** en el otro (JS); 3,9 % de notas descartadas |
+| **Identidad de medio** (un registro por publicación, con alias) | Sí | Nombre libre; sufijos de fuente; 266 duplicados |
+| **Deduplicación** por (disco, medio) con prioridad por completitud | Sí | «gana el primero que llega» (`fusionar_resenas`) |
+| **Procedencia**: enlace original, quién lo recogió, cuándo | Sí | `url` y `via`, sin fechas |
+| **Frescura**: revisar nota y enlaces periódicamente | Sí (las críticas se añaden semanas) | Wikipedia 14 días solo si el disco tiene < 240; el resto nunca; sin comprobación de enlaces |
+| **Ponderación por medio** (los grandes pesan más; Metacritic publica pesos) | Sí, no publicados | No (todas pesan 1); un prior global único |
+| **Umbral de publicación** («tbd» hasta N reseñas) | Sí | Barra desde 3 notas; nota media desde 1 reseña con aviso |
+| **Separar crítica de usuarios y de listas** | Sí | `resenas` mezcla reseña, lista anual, noticia («tlobf» 264 sin nota ni frase, `bandcampdaily`, `stereogum_aotw`); las inversas son «titulares» no verificados como reseña |
+| **Nota categórica** (positivo/mixto/negativo) para los medios sin número | Metacritic cuenta «positive/mixed/negative» | «Positive» (30) y letras quedan fuera |
+
+### 6. Rediseño
+
+**Principio.** La reseña es una **fila propia con su propio rastro**, no un adorno dentro del disco. Cada fase que la produce solo **inserta o actualiza filas** en la tabla `resena` del almacén (SQLite, N9.101/N9.102-3); nadie reescribe discos para añadirlas; y la normalización, la deduplicación y la ponderación se hacen **en una etapa propia** que lee `resena` y escribe el resumen que usa la web.
+
+**6.1 Tablas** (migración `_m2` de `scraper/almacen.py`; la actual `_m1` tiene `disco`, `candidato`, `descartado`, `cache`, `meta` y **no tiene aún `resena`**: hoy es un campo del JSON de cada disco):
+
+| Tabla | Clave | Columnas |
+|---|---|---|
+| `medio` | `medio_id` | `nombre`, `alias` (JSON), `tipo` (`revista`/`web`/`agregador`/`lista`), `familias`, `peso` (por defecto 1,0), `escala_defecto`, `activo`; se llena desde `data/medios.yaml` |
+| `resena` | `disco_clave`, `medio_id`, `url_canonica` | `via` (`feed`/`wikipedia`/`agregador:<id>`/`inversa`), `fuente_id`, `tipo` (`resena`/`lista`/`titular`), `nota_texto`, `nota_10` (REAL, NULL si no convertible), `escala`, `categoria` (`positiva`/`mixta`/`negativa`/NULL), `frase`, `autor`, `fecha_publicacion`, `leida_en`, `comprobada_en`, `estado` (`ok`/`enlace_roto`/`dudosa`) |
+| `consulta_inversa` | `disco_clave`, `fuente_id` | `resultado` (`hallada`/`no`/`error`/`sin_buscador`), `fecha`, `intentos` (sustituye la caché JSON y sus 3 relojes) |
+| `agregada` | `disco_clave`, `agregador` | `nota_10`, `n`, `url`, `leida_en` (MC/ADM/AOTY de Wikipedia o de lectura directa) |
+
+Reglas del contrato (en `data/contratos.yaml` y `validar`): toda reseña tiene `medio_id` conocido o `medio_id = 'otro:<slug>'` con aviso; `(disco_clave, medio_id)` es **único** (si dos fuentes traen el mismo medio gana la que tiene más campos y la otra se anota en `via_extra`); `nota_10 ∈ [0,10]` o NULL; `tipo = titular` **no cuenta** para el 50 %, solo para «mencionado por».
+
+**6.2 Normalización de notas, un solo sitio.** Una función `nota_10(texto, medio)` en `scraper/` (la de `web.py` se reduce a llamarla; el JS lee `nota_10` del dato): `x/5, x/10, x/100, %, x/6…` por la escala, **letras** (A+ = 9,7 … F = 1,0, tabla en yaml), **palabras** → `categoria` (no `nota_10`), medios con escala propia en `medios.yaml` (p. ej. Sputnik 0-5). Las dobles («1.5/5 4.0/5») se marcan `dudosa`. Meta: **0 notas no convertibles sin motivo** (hoy 254).
+
+**6.3 Ponderación.** Nota agregada = media ponderada por `peso` de `medio` (tabla en `data/medios.yaml`: 1,0 por defecto; 1,2 para medios con ≥ 200 reseñas en la base y escala completa; 0,5 para reseñas de usuario) y, para ordenar, la bayesiana de hoy con **prior por familia** (hoy es global). Se publica nota agregada solo con ≥ 3 notas de medios distintos; con 1-2 se muestra «1 reseña» y la nota de la propia reseña, sin «media».
+
+**6.4 Fases nuevas (en lugar de las tres de hoy).**
+
+1. `resenas_wikipedia` (hoy `criticas`): lee del almacén `disco` ya unido; refresca por edad en la caché del almacén; **inserta** en `resena` y `agregada`. Saca `referencia_wikipedia` a `referencias`.
+2. `resenas_directas`: las reseñas que ya salen del feed de cada fuente pasan por `medio` (hoy van en el candidato).
+3. `resenas_inversa`: selecciona **por déficit**, no por «cero reseñas»: discos con < 3 reseñas, en orden de fama, hasta `max_consultas`; pide `categories` y `excerpt` y solo acepta `tipo = resena`; guarda `consulta_inversa`; deja una fila en `llamada` por ejecución.
+4. `resenas_agregadores`: lee ADM y, si la prueba lo permite, fichas de Metacritic; se activa por disco con enlace; sin Cloudflare: parar y avisar.
+5. `resenas_resumen`: normaliza, deduplica, calcula `nota agregada`, `n`, `categoria` y escribe en `disco` solo el resumen; es la única que toca `disco`.
+
+**6.5 Medición en la validación.** Una sola cifra: `discos_con_resena_pct` sobre **publicados** (objetivo ≥ 50 %, hoy 45,0 %), más: por familia (objetivo ≥ 40 % cada una; hoy synthdark 22, indiepop 30, rock 36), `con_3_o_mas_pct`, `notas_convertibles_pct` (≥ 99 %), `medios_duplicados` (0), `enlaces_rotos`. `resenas_cobertura` pasa a desglose.
+
+### 7. Orden de migración (pasos pequeños, cada uno con su prueba)
+
+| Paso | Qué | Prueba |
+|---|---|---|
+| 1 | **Medir sin cambiar nada**: ejecutar `busqueda_inversa` en la Action con `max_consultas: 60` y dejar su resumen en `datos` | `data/busqueda_inversa.json` aparece con `por_revista` (consultas/aciertos/errores por cada una de las 17) |
+| 2 | Unificar normalización de notas (Python + dato `nota_10`; el JS lo lee) | tabla de casos (letras, %, escalas, dobles): 254 notas hoy no convertibles → ≤ 10 con motivo; media de la ficha = media del índice |
+| 3 | `data/medios.yaml` + `medio_id` en cada reseña (sin cambiar la web) y quitar sufijos «– reseñas» | 0 medios duplicados en un disco; cada reseña con `medio_id` |
+| 4 | `fusionar_resenas` por `(disco, medio)` con prioridad por completitud | prueba: Beats Per Minute directa + Wikipedia → una reseña con nota y frase |
+| 5 | Migración `_m2`: tabla `resena`, `consulta_inversa`, `agregada` (doble escritura: sigue el JSON) | los 11.885 en tabla = los de `discos.json`, y a la inversa |
+| 6 | `resenas_wikipedia` e `resenas_inversa` escriben en `resena` (no en candidatos); contrato de fase corregido | cortar a la mitad y reabrir: filas ya escritas siguen; dos fases en paralelo sin pisarse |
+| 7 | Inversa por déficit y con `categories`/`excerpt` | de una muestra de 100 hallazgos, ≥ 90 % son reseñas (revisión guardada en `data/revision_inversa.csv`) |
+| 8 | Lectores directos de grandes medios (Pitchfork, Consequence, Clash a 20 s, Sputnik) tras la prueba de rendimiento sin red | `% de discos sin reseña` baja ≥ 3 puntos por medio añadido, o se descarta |
+| 9 | Fase `resenas_resumen` y nueva medida en `validar` (una cifra, por familia) | la comprobación falla hoy con 45,0 % (< 50 %) y pasa tras 8 |
+
+### 8. Tareas nuevas (ids N9.103-3.x; el coordinador las apunta en `data/tareas.yaml`)
+
+| Id | Qué | Cambios | Valida |
+|---|---|---|---|
+| N9.103-3.1 | Hacer que la búsqueda inversa corra de verdad y deje rastro: lanzarla en la Action con tope bajo y guardar `data/busqueda_inversa.json` | `semanal.yml` (modo), `data/config.yaml` (`humo`), `busqueda_inversa.py` | existe `busqueda_inversa.json` con las 17 revistas; nuevas ≥ 0 y errores explicados; sin bloqueos |
+| N9.103-3.2 | Normalizar notas en un solo sitio (letras, %, escalas, dobles, categorías) y exportar `nota_10` por reseña | `scraper/resenas.py`, `web.py`, `site/app.js`, `data/medios.yaml` | prueba con tabla de casos; notas no convertibles < 1 % (hoy 3,9 %); misma media en ficha e índice |
+| N9.103-3.3 | Registro de medios (`data/medios.yaml`) con alias y pesos; quitar sufijos «– reseñas»; `medio_id` en cada reseña | `resenas.py`, `data/medios.yaml`, `validar.py` | 0 duplicados medio-disco (hoy 266); filtro «Reseñado por» usa `medio_id` |
+| N9.103-3.4 | Fusión por `(disco, medio)`: gana la reseña más completa y se anotan las demás vías | `resenas.fusionar_resenas` | prueba: BPM directa + Wikipedia = una |
+| N9.103-3.5 | Tabla `resena` (+ `consulta_inversa`, `agregada`) en el almacén y doble escritura | `almacen.py` (`_m2`), `contratos.yaml`, `criticas_wikipedia.py`, `busqueda_inversa.py` | 11.885 reseñas iguales en tabla y JSON; dos fases a la vez sin pisarse; contrato de `criticas` declara lo que escribe |
+| N9.103-3.6 | Quitar de `criticas` la referencia de Wikipedia y el camino «uno a uno» para artículos | `criticas_wikipedia.py`, `referencias.py` | `famosos_presentes` igual (97,2 %); test del lote en verde |
+| N9.103-3.7 | Búsqueda inversa por déficit (< 3 reseñas, por fama) con `categories`/`excerpt` y aceptar solo reseñas | `busqueda_inversa.py`, `config.yaml` | muestra revisada de 100 hallazgos con ≥ 90 % de reseñas (`data/revision_inversa.csv`) |
+| N9.103-3.8 | Prueba de rendimiento sin red de fuentes de reseña (por cruce con candidatos): cuántos de los 7.277 sin reseña ganaría cada medio | `scraper/`, `docs/arquitectura.md` | tabla medio → discos ganados; orden de prioridad para 3.9 |
+| N9.103-3.9 | Lectores de grandes medios (Pitchfork, Consequence, Clash a 20 s, Sputnik, NME por sitemap) en `fuentes.yaml`, respetando robots.txt | `fuentes.yaml`, `lectores.py` | cada medio añade ≥ 3 puntos de cobertura de su familia, o se descarta; sin bloqueos |
+| N9.103-3.10 | Prueba de Metacritic: leer 3 fichas con `Navegador`; si hay desafío, parar y anotar; si no, añadir lector de nota agregada | `resenas.py`, `config.yaml` | 3 fichas leídas o bloqueo anotado en `docs/fuentes-y-generos.md`; nunca saltar |
+| N9.103-3.11 | Una sola cifra de cobertura y sus desgloses (publicados, por familia, ≥ 3, notas convertibles, duplicados, enlaces rotos) | `validar.py`, `config.yaml` | falla hoy (45,0 %) y pasa con 3.8–3.10; reemplaza `resenas_cobertura` («67,1 %») |
+| N9.103-3.12 | Anular N9.102-2.10 («leer los 918»): lo cierra N9.103-3.10/3.9 | `data/tareas.yaml` | 15 discos con ADM, 0 pendientes (comprobación de `con_agregador` sin contar Wikipedia) |
+| N9.103-3.13 | Ponderación por medio y prior por familia; «nota agregada» solo con ≥ 3 notas de medios distintos | `web.py`, `medios.yaml`, `app.js` | prueba: 1 reseña de 10 no supera a 3 de 8,5; 791 discos con nota agregada hoy |
+| N9.103-3.14 | Comprobación de frescura: recomprobar enlaces (HEAD, cortés) y refrescar Wikipedia a los discos de hasta 18 meses | `criticas_wikipedia.py`, `resenas.py` | `enlaces_rotos` publicado; las reseñas de Wikipedia de discos entre 240 y 540 días se refrescan una vez |
+
+Límites honestos de esta auditoría: no se pudo abrir ninguna ficha de Metacritic ni de Pitchfork (solo `robots.txt`), así que 3.9 y 3.10 son propuestas, no resultados; el rendimiento por medio (3.8) no está medido; la cifra de falsos positivos de la búsqueda inversa es desconocida porque nunca ha producido nada.
