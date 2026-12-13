@@ -337,6 +337,8 @@ def main():
     mb = MusicBrainz(nav, ruta(config["rutas"]["cache_musicbrainz"]), umbral,
                      int(rec.get("dias_reintento_musicbrainz", 10)),
                      int(rec.get("dispersion_reintento_musicbrainz", 0))) if config["enriquecimiento"].get("musicbrainz") and "--sin-mb" not in args else None
+    if mb:
+        mb.creditos_pendientes = int(rec.get("creditos_por_ejecucion", 300))      # N9.100: créditos de discos ya completados (tope por carga)
     bc_cfg = config["enriquecimiento"].get("bandcamp") or {}
     bc = Bandcamp(nav, ruta(config["rutas"]["cache_bandcamp"]), int(bc_cfg.get("max_paginas_por_ejecucion", 500)), umbral) \
         if bc_cfg.get("activo") and "--sin-bandcamp" not in args else None
@@ -681,6 +683,7 @@ def _disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc):
         "tipo": "álbum (directo)" if "Live" in sec else "álbum",
         "tipo_verificado": bool(m.get("tipo")),
         "idioma": m.get("idioma"),
+        "creditos": m.get("creditos") or [],        # N9.100: productor y músicos (relaciones de MusicBrainz)
         "fuentes": [], "resenas": [],
         "enlaces": enlaces,
         "enlace_artista_bandcamp": art_enl.get("bandcamp"),

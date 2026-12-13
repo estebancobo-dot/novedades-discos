@@ -14,6 +14,7 @@ recogida:
   descubrir_en_listas_anuales: true   # las listas de fin de año del año en curso también aportan discos
   # MusicBrainz: si un disco no aparece, se vuelve a buscar pasados N días.
   dias_reintento_musicbrainz: 10
+  creditos_por_ejecucion: 300         # N9.100: discos ya completados a los que se piden los créditos (productor, músicos) una vez; tope por carga
   # Dispersión fija por disco (A10/R3): cada «no encontrado» caduca a los 10 + (0..N) días según su clave, para que los de un mismo
   # día no vuelvan todos a la vez (≈ 7.000 búsquedas = 2-4 h de espera). 0 = sin dispersión.
   dispersion_reintento_musicbrainz: 10
@@ -275,6 +276,8 @@ rutas:
   artistas: data/artistas.json               # lo que usa la web (por identificador de MusicBrainz)
   popularidad: data/popularidad.json         # oyentes de cada disco (ListenBrainz)
   parecidos_artistas: data/parecidos_artistas.json   # artistas parecidos (ListenBrainz)
+  cache_bio_artistas: data/cache/bio_artistas.json   # biografía corta de cada artista (Wikidata → Wikipedia)
+  indice_artistas: data/artistas_indice.json         # A–Z ligero de artistas (la web lo copia a site/data/artistas/indice.json)
   fama_artistas: data/fama_artistas.json     # oyentes (ListenBrainz) y seguidores (Deezer) de cada artista
   cache_radar_deezer: data/cache/radar_deezer.json  # número de Deezer de cada artista y sus relacionados (radar)
 
@@ -289,6 +292,14 @@ artistas:
   reparto_caducidad_dias: 14          # T-A4: desplazamiento estable por artista para no caducar todo a la vez
   reintento_fallo_dias: 30            # T-A3: una ficha que falló no se repite antes
   max_paginas_discografia: 5          # T-A8: páginas de 100 release-groups por artista
+  genero_max: 3                       # N9.100: géneros del artista (taxonomía cerrada) que se guardan
+  max_miembros: 30                    # N9.100: miembros / grupos de pertenencia por artista (relaciones de MusicBrainz)
+  max_colaboraciones: 20
+  # N9.40: biografía corta (Wikidata `wbgetentities` 50 ids → Wikipedia `extracts` 20 títulos; API oficial, sin HTML).
+  # El texto de Wikipedia es CC BY-SA: la web enseña «Wikipedia» con el enlace (bio_url).
+  biografia: {activo: true, maximo: 2000, caracteres: 600, refrescar_dias: 180, reintento_dias: 30, reparto_caducidad_dias: 30,
+              lote_wikidata: 50, lote_wikipedia: 20,
+              api_wikidata: "https://www.wikidata.org/w/api.php", api_wikipedia: "https://en.wikipedia.org/w/api.php"}
   popularidad: {activo: true, lote: 100, pausa: 1.5, url: "https://api.listenbrainz.org/1/popularity/release-group"}
   # Fama del artista (4-dic): oyentes en ListenBrainz y seguidores en Deezer (gratis, sin clave). La web ordena
   # cada semana por fama (web.fama) para que los discos conocidos salgan primero.

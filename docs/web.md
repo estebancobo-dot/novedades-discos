@@ -1431,6 +1431,27 @@ Dependen de datos o del generador (no solo de la web):
 
 **Lo que no se pudo medir.** Las webs en vivo de AllMusic, AOTY, RYM, Metacritic y Musicboard (bloqueo, no se salta); Pitchfork, AnyDecentMusic y Bandcamp en vivo (sin ficha de artista comparable; solo lo ya descrito); lector de pantalla real (solo árbol de DOM y roles); INP y red lenta del artista (N9.71 ya midió 808 ms y 55 KB navegando desde dentro de la app; aquí solo la carga directa); contraste con axe (ver A15); LCP con la foto de Deezer en red real (la foto se cargó en 4 de 8 casos con CDN accesible desde el entorno).
 
+## 5. Datos de artista que consume la web (N9.100, 13-dic-2026) — estado: HECHO en los datos (`scraper/artistas.py`), falta que `web.py` los copie y la web los pinte
+
+Todo sale de **la misma ficha de MusicBrainz** (una petición por artista, ahora con `inc=genres+tags+url-rels+artist-rels`; las fichas viejas se recargan escalonadas, 1.000 por ejecución, `wd_visto` = 2) y de APIs oficiales por lotes. Los campos nuevos van **dentro de `origen`** de `data/artistas.json[mbid]`, así `web.py` (que ya hace `{"mbid": m, **origen}`) los copia a `site/data/artistas/<clave>.json` sin tocar nada. Lo que la fuente no sabe, no se pone.
+
+| Campo (en `origen`) | Qué es | Fuente / límite |
+|---|---|---|
+| `fin` | año de fin (grupo disuelto, persona fallecida); `disuelto: true` si MusicBrainz dice «terminado» sin año | `life-span` |
+| `genero[]` | hasta 3 ids de subgénero de `data/taxonomia.yaml` (los géneros de MusicBrainz traducidos con `mapear.por_palabras`; lo que no encaja se descarta: taxonomía cerrada) | `genres` (`artistas.genero_max`) |
+| `miembros[]` | `{m: mbid, n: nombre, d: año entrada, h: año salida}`; los actuales (sin `h`) primero; varias etapas se funden | `member of band`, dirección «backward» (`max_miembros: 30`) |
+| `miembro_de[]` | igual, para una persona: los grupos a los que pertenece (cada uno se puede abrir si está en la web) | `member of band`, «forward» |
+| `colaboraciones[]` | `{m, n, d, h}` | `collaboration` (`max_colaboraciones: 20`) |
+| `bio`, `bio_url` | biografía corta (≤ 600 caracteres, corte en frase) y enlace a Wikipedia; la web debe rotular «Wikipedia» (CC BY-SA) | Wikidata `wbgetentities` (50 ids por llamada) → Wikipedia `extracts` (20 títulos por llamada), API oficial, sin HTML; `data/cache/bio_artistas.json` (≈ 160 + 400 llamadas por 8.000 artistas, una vez; reintento 30 días si no hay artículo, refresco 180) |
+| `lb` | oyentes del artista en ListenBrainz (ya estaba en `fama_artistas.json`) | volcado, sin peticiones |
+| `bandcamp` | enlace del artista en Bandcamp (el que ya guardó `recoger`) | volcado, sin peticiones |
+| `alias[]` | nombres con que aparece el artista en discos sin MBID («Pretenders» → «The Pretenders»; sin «The», sin acentos, «&» = «and»); con dos candidatos no se adivina | `artistas.conciliar_nombres`. **La web debe unir esos discos al artista** por este nombre |
+
+- **`data/artistas_indice.json`** (la web lo copia a `site/data/artistas/indice.json`): `{v: 1, a: [[nombre, nº de discos en Cara A]]}`, A–Z sin acentos; solo nombre y cuenta (≈ 10.700 nombres: unos 45 KB comprimidos, < 200 KB).
+- **`parecidos`**: `parecidos_artistas()` ya se llama desde la fase (T-A2) con su tope `maximo: 9000`; `web.py` ya lo vuelca (solo los que están en la web).
+- **Créditos del disco** (productor, ingeniero, mezcla, músicos con instrumento…): `disco.creditos[] = {r: rol de MusicBrainz, n, m: mbid, a: [instrumento]}` (roles en `musicbrainz.ROLES_CREDITOS`; la web puede traducirlos con ese mismo diccionario). Salen de la **misma llamada** de sellos/pistas (`release?release-group=…&inc=…+artist-rels`): 0 llamadas nuevas por disco; los discos ya completados antes lo piden una vez, con tope `recoger.creditos_por_ejecucion: 300` por carga. `[]` = consultado y sin créditos.
+- Llamadas: no suben por artista ni por disco (una ficha y una página de discografía por artista; una llamada de «releases» por disco). Pruebas: `tests/test_artistas_datos.py`, `tests/test_artistas.py::test_n9100_*`.
+
 <!-- fin N9.82 -->
 
 
