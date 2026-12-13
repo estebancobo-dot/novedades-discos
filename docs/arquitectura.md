@@ -3262,3 +3262,110 @@ Reparto de la fase de MusicBrainz de #101 (237 min = 14.220 s): consultas 5.930 
 **Medir la próxima vez.** `estado_fuentes.json → musicbrainz` lleva ahora `segundos_por_llamada`, `segundos_fase`, `hilos` y `desde_volcado`, y cada 50 discos el registro dice «N (red R, caché C, volcado V) · X s por llamada con 8 hilos · Bandcamp P páginas». Si con 8 hilos «s por llamada» sigue > 4, la causa son 503/429 del servidor (no latencia) y habrá que bajar el ritmo en vez de subir hilos.
 
 **Pendiente (no hecho).** (a) El índice del volcado necesita un workflow que baje el `release-group.tar.xz` (~1 GB) y lo convierta; el código y las pruebas están, no el workflow ni el fichero. (b) **A12 «JSONL.gz» no está hecha**: solo está hecho el troceado por mes. (c) Persistir `musicbrainz.json` en la caché de Actions además de git no se tocó.
+
+## N9.102-2 Auditoría y rediseño: clasificación y reseñas (13-dic-2026)
+
+Medido el 13-dic-2026 sobre `data/discos.json` (13.013 discos; 12.728 publicados), `candidatos.json` (18.637), `mapeo_etiquetas.csv` (12.978 etiquetas) y `validacion.json`, rama `datos` (`4195d846d`). Cálculos locales, sin red ni cargas. Complementa N9.81-C (que ya describe el algoritmo): aquí solo lo que cambia el rumbo.
+
+### 1. Cómo funciona hoy, en corto
+
+1. **Obtener etiquetas.** Cuatro canales: (a) las de la propia web que anuncia el disco (`etiquetas_originales`, origen «fuente», peso 3); (b) MusicBrainz y Bandcamp (`etiquetas_musicbrainz_bandcamp`, las 3 primeras pesan 2, el resto 1); (c) `etiquetas_extra` de `enriquecer.py`: Deezer, Discogs, TheAudioDB, Wikidata; (d) descripciones (alias de 2+ palabras en texto libre).
+2. **Normalizar.** `normalizar` + alias de la taxonomía (329) + mapeo CSV (una etiqueta se resuelve una vez: regla, Wikidata, palabras, Claude).
+3. **Decidir.** Suma de puntos por subgénero según el origen; máximo 4; secundarios con ≥ 50 % del principal; regla de géneros ajenos; familia por subgéneros claros y, si no hay, por la fuente.
+4. **Mostrar.** `subgeneros`, `familias`, `subgeneros_frontera` en `discos.json`; la web filtra por ellos.
+
+### 2. Medidas reales (lo que el usuario preguntó)
+
+| Qué | Medido hoy | Mínimo / objetivo | Lectura honesta |
+|---|---|---|---|
+| Discos con alguna reseña | **5.736 de 13.013 = 44,1 %** (5.727 de 12.728 publicados = 45,0 %) | 50 % | El «46 %» de N0.24 era del 8-dic; hoy no llega. Pero la comprobación `resenas_cobertura` mide otra cosa (**67,1 %** de los 8.513 discos «con fuente editorial») y por eso sale «ok». Hay **dos cifras para la misma idea**; el usuario ve la mala. |
+| Reseñas por disco | 0: 7.277 · 1: 3.918 · 2: 793 · 3: 270 · 4: 182 · 5: 118 · 6+: 455. Media validada 2,1 (solo entre los que tienen). | ≥ 3 en conocidos | El 68 % de los discos con reseña tiene **una sola**: no se puede hablar de nota ni de «según N reseñas». Solo 1.025 discos tienen ≥ 3. |
+| Discos que son solo «listado» (sin ninguna fuente de reseña) | 6.882 (52,9 %) | ≤ 40 % (`solo_radar`) | La web publica la mitad de los discos sin una sola crítica. La comprobación mide 33,3 % porque cuenta distinto. |
+| Cobertura por familia | country 63 %, metal 57 %, blues 54 %, folk 51 %, hardrock 40 %, punkgarage 39 %, rock 27 %, indiepop 26 %, synthdark 15 % | 50 % | El hueco está en **indie, synth y rock**: las familias que más discos tienen (indiepop 2.224) son las menos reseñadas. Las webs que sí tenemos son de country/metal/blues. |
+| Origen de las 11.885 reseñas | 6.874 directas (webs propias), 4.820 vía Wikipedia (plantilla «Album ratings»), **191 de AnyDecentMusic** | — | El agregador aporta 1,6 %. 918 discos tienen «agregador integrado» pero el lector solo extrae 191 reseñas: infrautilizado. Wikipedia es la mayor fuente de medios grandes (AllMusic, Pitchfork, Clash, Paste…) pero solo para discos que ya tienen artículo. |
+| Reseñas con nota / con frase | 2.186 discos con alguna nota; 67,2 % de reseñas con frase | — | La nota numérica solo la tienen 2.186 discos (16,8 %). |
+| Acierto de la muestra de referencia | **115 de 147 = 78,2 %** (`muestra_de_referencia`: **fallo**) | 85 % | En N9.81-C figuraba 89,9 %: era con otra muestra o con otro código; hoy cae por fallos concretos (ver 4). Solo 147 filas para 54 subgéneros: ~3 por subgénero, no mide nada por subgénero. |
+| Sin subgénero | **1.391 (10,7 %)**: country 899, blues 276, metal 127, hardrock 87, synthdark 2. 117 no tienen ninguna etiqueta; 944 tienen etiquetas de servicios. 815 de ellos sí tienen reseñas. | < 8 % | El «535» citado no se reproduce: hoy son 1.391 (el 535 sería otra definición, p. ej. los que además no tienen familia por defecto). Hay que fijar **una** definición en `validar`. |
+| Mapeo | 12.978 etiquetas, 0 pendientes; **12.158 = «ninguno» (93,7 %)**, 820 con subgénero | — | El mapeo es sobre todo un **cubo de basura**: nombres de grupos, meses («Oct25», «Mar25»), notas («3.0», «3.5»), secciones («Bands & Artists», «Blogs», «Self Release»). |
+| Etiquetas de ruido en discos | De 164.500 usos de etiqueta en discos: 33.635 «ninguno» (20 %), 20.102 desconocidas (12 %), 3.114 ignoradas. Origen «fuente»: **43.866 usos y solo 4.416 (10 %) son alias; 36.000 (82 %) son ruido o desconocidas**. MusicBrainz: 24.759 usos, 9.099 «ninguno» (37 %). | — | La etiqueta de la web de la fuente sirve de poco y, aun así, tiene el **peso más alto (3)**. Hoy no daña porque casi nunca coincide con un alias, pero es un peso sin evidencia. |
+| Etiquetas «ninguno» que deberían ser genéricas | En discos sin subgénero y con etiqueta de servicio: «blues» 235, «metal» 56, «alternative» 45, «jazz» 42, «pop» 36, «country music» 26, «American Metal» 133 (mapeo) | — | `blues` y `country music` son **genéricas que no llegan a familia** porque el mapeo las marcó «ninguno» antes de ser genéricas; «metal» y «alternative» tampoco. Es un error de datos, no de modelo. |
+| Origen de las etiquetas extra | Deezer 9.345, Discogs 4.956, TheAudioDB 3.378, Wikidata 3.312; **Last.fm 0, iTunes 0** | — | Last.fm y iTunes están en código, config y pesos, pero no producen nada (sin clave `LASTFM_KEY`; iTunes sin activar). |
+| Discos con etiquetas de servicio por origen en un disco | Discogs en 2.248 usos (1,4 %) | — | Discogs tiene los **estilos** (≈ 500, vocabulario muy cercano a nuestra taxonomía) pero solo entran para un 17 % de los discos. |
+
+### 3. Qué se usa de verdad, qué es código muerto, qué dato nadie lee
+
+| Módulo / dato | Líneas | Se usa | Problema | Decisión |
+|---|---|---|---|---|
+| `scraper/clasificar.py` | 406 | Sí (fases `clasificar`, `clasificar_2`) | Mezcla en un solo sitio: leer etiquetas, normalizar, puntuar, decidir entrada/descarte y escribir ficheros. La evidencia de cada decisión (`puntos`) se calcula pero **no se guarda por disco**: no se puede responder «¿por qué este disco tiene este subgénero?». Un fallo en un disco para todo. | **Reescribir en tres capas** (ver 5): `evidencias` → `decidir` → `aplicar`. Guardar `evidencia` por disco. |
+| `scraper/mapear.py` | 275 | Sí (fase `mapear`) | Resuelve la etiqueta una vez, pero sin confianza ni sin fecha de caducidad: una respuesta errónea del LLM (72 % de acierto medido, 71,7 %) vive para siempre; «ninguno» sin distinguir «ruido» de «genérica» de «otro género». | Mantener; **ampliar el valor del mapeo** a `{tipo, subgenero, confianza}` (tipo: subgénero / genérica / ajeno / ruido / persona-lugar). |
+| `scraper/etiquetas_llm.py` + `llm.py` | 92 + 143 | `etiquetas_llm` sí (Action semanal, 3.021 respuestas); `llm.py` (API de pago) **desactivado por decisión del usuario** | `llm.py` es código muerto por regla del usuario («no gastar dinero»); sus pruebas siguen costando mantenimiento. | **Borrar `llm.py`** y su prueba (el usuario ya lo descartó); dejar `etiquetas_llm`. |
+| `scraper/migrar_taxonomia.py` | 289 | **Solo sus pruebas** (`tests/test_taxonomia_propuesta.py`); nadie lo llama en el pipeline | Migración puntual ya hecha (taxonomía de 9 familias aplicada). | **Archivar/borrar** con su prueba; la lección queda en este documento. |
+| `scraper/simular_taxonomia.py` | 184 | Sí, pero solo desde `validar` (`taxonomia_util`) | Sirve para decidir una taxonomía nueva; hoy compara con `taxonomia_propuesta.yaml`. | Mantener como herramienta de «proponer subgéneros» (la regla «nunca crear, solo proponer») pero **fuera de `scraper/` común**; ejecutar solo bajo demanda. |
+| `data/taxonomia_propuesta.yaml` | 281 | Solo la simulación | Duplica la taxonomía y envejece. | Mantener hasta que el usuario decida; no se lee en el pipeline. |
+| `scraper/consolidar.py` | 203 | Sí (unir duplicados, «no es nuevo») | Es de otro bloque (duplicados); aquí solo: apartar «deluxe»/recopilatorio es **decidir contenido**, no clasificar. | Fuera de este bloque (ver bloque de datos/duplicados). |
+| `scraper/enriquecer.py` (parte etiquetas) | 527 (~250 de etiquetas) | Sí: Deezer, Discogs, TheAudioDB, Wikidata. **Last.fm e iTunes: sin efecto** | Cuatro «Extras» con cuota propia; Last.fm necesita clave que no existe; Discogs entra poco; ninguna fuente tiene **peso aprendido**. | Quitar Last.fm/iTunes del flujo de etiquetas (o conseguir clave); aprender el peso de cada fuente (ver 5). |
+| `scraper/resenas.py` | 76 | Sí (agregador) | Un único agregador y un único selector; extrae 191 reseñas con 918 discos que lo tienen. | Ampliar a más agregadores (ver 6). |
+| `scraper/criticas_wikipedia.py` | 420 | Sí (4.820 reseñas) | Solo para discos con artículo. | Mantener; ampliar con Wikidata → enlaces. |
+| `data/taxonomia.yaml` | 539 | Sí | 54 subgéneros, 9 familias, 329 alias; **los pesos, las listas de ajenos y las palabras de género están dentro de la taxonomía** (mezcla contenido con política). | Separar en `data/clasificacion.yaml` (política: pesos, umbrales) y dejar la taxonomía solo con lo musical. |
+| `data/mapeo_etiquetas.csv` | 12.979 | Sí | 93,7 % «ninguno»: ruido guardado para siempre; sin tipo ni confianza. | Añadir columnas `tipo` y `confianza`; ver 5. |
+| `data/revision_clasificacion.csv` | 163 | Sí (`muestra_de_referencia`) | 162 filas; columna `resultado` sin uso (veredicto vacío); solo 69 cuentan para la nota. | Ampliar a 300 estratificadas (T-C3 de N9.81-C, aún sin hacer). |
+
+### 4. Por qué falla la muestra (78,2 % frente a 85 %)
+
+Los 32 fallos son de tres tipos, todos con causa conocida y arreglable con evidencia, no con más reglas:
+- **Falta un subgénero que existe en la etiqueta** («le falta synthwave», «glam-sleaze»): la etiqueta llega de un servicio con peso 1 y el filtro `apoyo_minimo_relativo` (0,5) la elimina frente a una de peso 3.
+- **Sobra uno** («sobra classic-rock», «sobra punk», «sobra post-rock|post-hardcore»): una sola etiqueta de peso 1–2 basta para entrar, sin segunda fuente que la confirme.
+- **Falta la familia** («falta la familia synthdark»).
+
+Raíz común: se suman **puntos de etiquetas** sin pedir **acuerdo entre fuentes independientes**. Dos etiquetas del mismo origen (p. ej. dos de MusicBrainz) cuentan como dos; dos fuentes distintas que dicen lo mismo no cuentan más que eso. Y los pesos (3, 2, 1) son una opinión, no una medida.
+
+### 5. Rediseño propuesto: evidencias ponderadas por fuente, con confianza y rastro
+
+**Principio.** Un disco no «tiene puntos»: tiene una **lista de evidencias**, cada una con *quién lo dice*, *qué dice*, *cuánto se fía de quien lo dice* y *a qué subgénero apunta*. La decisión es una función pura de esa lista y de una política en yaml. Todo queda guardado por disco.
+
+**Contrato de datos (por disco, en `discos.json`):**
+```
+evidencia: [ {fuente: musicbrainz, etiqueta: "synthwave", rama: "subgenero", id: synthwave, peso: 0.7} , ... ]
+decision:  {subgeneros: [{id, confianza: 0.0-1.0, apoyos: ["musicbrainz","deezer"]}], familias: [...], version_reglas: "…"}
+motivo_sin_subgenero: "solo_genericas" | "sin_etiquetas" | "ajeno" | "baja_confianza" | null
+```
+Reglas del contrato: toda etiqueta usada por una decisión aparece en `evidencia`; `confianza` ∈ [0,1]; un subgénero con `apoyos` de una sola fuente tiene tope de confianza (por defecto 0,5); `motivo_sin_subgenero` es obligatorio cuando `subgeneros` está vacío (hoy 1.391 discos sin motivo).
+
+**Puntuación.** `confianza(sub) = 1 − Π(1 − peso_fuente × peso_etiqueta)` sobre fuentes **distintas** (una fuente cuenta una vez por subgénero, con su mejor etiqueta). Entra con `confianza ≥ umbral_entra` (0,45); secundario con ≥ `umbral_secundario` (0,6 × la del principal). Dos fuentes independientes de peso medio suman más que una de peso alto: eso corrige los «sobra X» y los «falta X».
+
+**Pesos aprendidos, no inventados.** Hoy 3/2/1 a mano. Se miden sobre la muestra de referencia: peso de cada fuente = su precisión (cuando la fuente dice X, ¿el esperado incluye X?). Guardar en `data/clasificacion.yaml → fuentes: {musicbrainz_top: 0.75, discogs: 0.8, fuente_web: 0.25, …}`; una prueba de calibración recalcula y avisa si el peso se aleja más de 0,15. La fuente web (origen «fuente»), con 10 % de etiquetas útiles, baja de 3 a ~0,25 salvo que sea especializada (country, metal).
+
+**Mapeo con tipo y confianza.** `mapeo_etiquetas.csv` pasa a `etiqueta, tipo, subgenero, confianza, origen, fecha`. `tipo` ∈ {subgenero, generica(familia), ajeno, ruido, entidad(persona/lugar/sello)}. Con esto «blues»/«country music»/«metal» dejan de ser «ninguno»: son `generica` de su familia, y los 1.391 sin subgénero se reparten en motivos medibles. Las de origen `llm` con confianza < 0,6 se rehacen en la siguiente pasada de la Action.
+
+**Taxonomía cerrada, intacta.** Ningún cambio crea subgéneros. Cuando evidencias fuertes apuntan a algo que no existe (p. ej. Discogs «Ska» sin sitio), se guarda como `propuesta` con su recuento, no como subgénero.
+
+**Familia sin subgénero.** Hoy 1.391 discos reciben familia por la fuente. En el diseño nuevo la familia sale de `generica` con confianza y se marca `familia_por: fuente|generica|subgenero`; el filtro de la web puede mostrarlos (están en su familia) sin inventar un subgénero.
+
+**Estilos de Discogs como vocabulario.** Discogs es la fuente con mejor tasa de acierto relativa (Discogs: 849 de 2.248 usos son alias, 38 %; MusicBrainz 40 %; fuente web 10 %) pero solo cubre el 17 % de los discos. Priorizar su cobertura (volcado mensual CC0) antes que Last.fm.
+
+### 6. Reseñas: cómo llegar de 44 % a ≥ 55 % y a ≥ 3 por disco
+
+1. **Una sola cifra.** `validar` publica `discos_con_resena_pct` (hoy 44,1 %) como la medida del requisito; `resenas_cobertura` pasa a ser un desglose. Se acaba la contradicción 44 % / 67 %.
+2. **Dónde están las reseñas que faltan** (indie, synth, rock, 26 %/15 %/27 %): las fuentes de `fuentes.yaml` son de country/metal/blues. Añadir fuentes de reseña de indie/rock/synth con lector ya existente (WordPress/RSS): se miden primero con una **prueba de rendimiento**: de los 7.277 discos sin reseña, cuántos tendrían reseña si la fuente X tuviera lector (cruce por artista+título sobre los candidatos ya recogidos; sin red).
+3. **Agregadores** (más rendimiento que webs sueltas). AnyDecentMusic ya está; pasa de 191 a todas las páginas que enlaza (918 discos con agregador integrado). Candidatos sin API de pago: Album of the Year y Metacritic (solo enlaces/medios, **respetando robots.txt y sin saltar bloqueos**), Wikipedia/Wikidata «Album ratings» (ya, 4.820). Si un agregador pide captcha: parar y avisar.
+4. **Reseñas por Wikipedia más amplias.** Hoy solo discos con artículo; añadir los artículos de **lista anual** (`lista_anual`: 947 fuentes) como reseña de «lista» con peso propio.
+5. **Mínimo de 3 solo para «Destacados»**; para el resto, mostrar «1 reseña» sin nota agregada (hoy el 68 % tiene una).
+6. **Medir por familia y por mes** (ya existe `resenas_por_mes`): objetivo por familia ≥ 40 %.
+
+### 7. Migración en pasos pequeños (cada uno se sube solo y no rompe la web)
+
+| Paso | Qué | Prueba |
+|---|---|---|
+| 1 | Corregir el mapeo: «blues», «country music», «American Metal», «metal», «alternative» pasan de «ninguno» a genérica de su familia | `mapeo_sin_pendientes` + prueba: ninguna genérica nuestra queda «ninguno» |
+| 2 | Añadir columnas `tipo`/`confianza` al CSV (leer los dos formatos) | prueba de lectura retrocompatible |
+| 3 | Guardar `evidencia` y `motivo_sin_subgenero` en cada disco (sin cambiar la decisión) | prueba: mismos subgéneros que antes en los 13.013 discos |
+| 4 | Contrato en `validar`: todo disco sin subgénero tiene motivo; todo subgénero tiene evidencia | comprobación nueva |
+| 5 | Sacar pesos y umbrales a `data/clasificacion.yaml`; calibrar los pesos con la muestra | prueba de calibración |
+| 6 | Cambiar la puntuación a «fuentes distintas» detrás de un interruptor (`modelo: puntos|evidencias`) | comparar los dos modelos sobre la muestra; el nuevo ≥ 85 % |
+| 7 | Activar el modelo nuevo si gana en la muestra ampliada (300 filas) | `muestra_de_referencia` ≥ 85 % |
+| 8 | Borrar `llm.py`, `migrar_taxonomia.py` y sus pruebas | `pytest` de GitHub verde |
+
+### 8. Tareas nuevas propuestas (ids N9.102-2.x)
+
+Se devuelven al coordinador; no se han tocado `data/tareas.yaml`.
+
