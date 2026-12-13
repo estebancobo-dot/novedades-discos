@@ -9,6 +9,7 @@ import json
 import os
 import re
 import threading
+import time
 import urllib.parse
 from collections import Counter
 
@@ -30,8 +31,14 @@ def _mismo_apellido_e_inicial(a: str, b: str) -> bool:
 
 class MusicBrainz:
     def __init__(self, nav: Navegador, ruta_cache: str, umbral: float = 0.86, dias_reintento: int = 10,
-                 dispersion_dias: int = 0):
+                 dispersion_dias: int = 0, factor_reintento_max: int = 1, local=None):
         self.dias_reintento = dias_reintento
+        # N9.81-H: cada «no encontrado» seguido de otro duplica la espera (10-20 días, 20-40, 40-80…) hasta ×factor_reintento_max;
+        # 1 = como antes. `intentos` es una clave nueva y opcional: las entradas guardadas sin ella cuentan como 1.
+        self.factor_reintento_max = max(1, int(factor_reintento_max))
+        self.local = local                  # índice local del volcado (volcado_mb.Indice) o None: se mira ANTES de la API
+        self.desde_local = 0
+        self.seg_en_get = 0.0               # tiempo total dentro de nav.get (espera de intervalo + red + reintentos), sumado de todos los hilos
         self.dispersion_dias = dispersion_dias          # caducidad de «no encontrado» = dias_reintento + 0..dispersion (fija por disco)
         self.nav = nav
         self.ruta = ruta_cache
@@ -58,6 +65,7 @@ class MusicBrainz:
     def _json(self, ruta: str) -> dict | None:
         if self.bloqueado:
             return None
+        t0 = time.time()
         try:
             r = self.nav.get(API + ruta, usar_cache=True, acepta="application/json")
         except Bloqueado as e:
@@ -66,6 +74,7 @@ class MusicBrainz:
         except ConnectionError:
             return None
         with self._candado:
+            self.seg_en_get += time.time() - t0
             self.consultas += 1
             if r.desde_cache:
                 self.desde_cache += 1
@@ -86,13 +95,19 @@ class MusicBrainz:
         res = self.cache.get(k)
         if res is not None and "no_encontrado" in res:
             dias = (dt.date.today() - dt.date.fromisoformat(res["no_encontrado"])).days
-            if dias >= dias_escalonados(self.dias_reintento, self.dispersion_dias, k):
+            factor = min(2 ** (int(res.get("intentos") or 1) - 1), self.factor_reintento_max)
+            if dias >= dias_escalonados(self.dias_reintento, self.dispersion_dias, k) * factor:
+                previos = int(res.get("intentos") or 1)
                 res = None
+            else:
+                previos = 0
+        else:
+            previos = 0
         if res is None:
             res = self._buscar(artista, titulo)
             if res is None:          # error de red o bloqueo: no se guarda
                 return None
-            self.cache[k] = res or {"no_encontrado": dt.date.today().isoformat()}
+            self.cache[k] = res or {"no_encontrado": dt.date.today().isoformat(), "intentos": previos + 1}
         if "no_encontrado" in res:
             res = {}
         if not res and intercambiable:
@@ -127,7 +142,33 @@ class MusicBrainz:
                 mejor, puntos = rg, p
         return mejor, puntos
 
+    def _resultado(self, mejor: dict, puntos: float) -> dict:
+        return {
+            "rg": mejor["id"],
+            "titulo": mejor.get("title"),
+            "artista": "".join((a.get("name") or "") + (a.get("joinphrase") or "") for a in mejor.get("artist-credit", [])),
+            "artistas_id": [a["artist"]["id"] for a in mejor.get("artist-credit", []) if a.get("artist")],
+            "tipo": mejor.get("primary-type"),
+            "tipos_secundarios": mejor.get("secondary-types", []),
+            "primera_fecha": mejor.get("first-release-date"),
+            "puntuacion": round(puntos, 3),
+        }
+
+    def _buscar_local(self, artista: str, titulo: str) -> dict | None:
+        """Solo aciertos: si el índice del volcado tiene el disco y supera la misma similitud, no se llama a la API. Si no está,
+        se sigue a la API (el índice puede ser parcial o antiguo, así que un fallo local nunca cuenta como «no encontrado»)."""
+        if not self.local:
+            return None
+        mejor, puntos = self._elegir(self.local.candidatos(artista, titulo), artista, titulo)
+        if not mejor:
+            return None
+        self.desde_local += 1
+        return self._resultado(mejor, puntos)
+
     def _buscar(self, artista: str, titulo: str) -> dict | None:
+        hallado = self._buscar_local(artista, titulo)
+        if hallado:
+            return hallado
         q = f'releasegroup:"{_esc(titulo)}" AND artist:"{_esc(artista)}"'
         d = self._json("release-group/?fmt=json&limit=8&query=" + urllib.parse.quote(q))
         if d is None:
@@ -143,17 +184,7 @@ class MusicBrainz:
                 mejor, puntos = self._elegir(d2.get("release-groups", []), artista, titulo)
         if not mejor:
             return {}
-        res = {
-            "rg": mejor["id"],
-            "titulo": mejor.get("title"),
-            "artista": "".join((a.get("name") or "") + (a.get("joinphrase") or "") for a in mejor.get("artist-credit", [])),
-            "artistas_id": [a["artist"]["id"] for a in mejor.get("artist-credit", []) if a.get("artist")],
-            "tipo": mejor.get("primary-type"),
-            "tipos_secundarios": mejor.get("secondary-types", []),
-            "primera_fecha": mejor.get("first-release-date"),
-            "puntuacion": round(puntos, 3),
-        }
-        return res
+        return self._resultado(mejor, puntos)
 
     def _releases(self, rg: str) -> dict | None:
         d = self._json(f"release?release-group={rg}&inc=labels+media+url-rels&fmt=json&limit=50")

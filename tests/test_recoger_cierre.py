@@ -22,10 +22,14 @@ def test_a22_aviso_si_la_fuente_da_menos_de_la_mitad_de_su_media():
     assert aviso is None
 
 
-def test_a18_con_tres_fuentes_caidas_la_recogida_sale_parcial():
+def test_a18_con_tres_fuentes_caidas_se_avisa_pero_no_es_parada_por_tiempo():
+    """N9.81-H: antes devolvía 75 y el pipeline lo tomaba por parada por tiempo (saltaba fases y se relanzaba en bucle)."""
+    from inspect import getsource
     c = cargar_config()
     assert not recoger.caidas_para_parcial(2, c) and recoger.caidas_para_parcial(3, c)
-    assert recoger._codigo_parcial(c) == 75
+    f = getsource(recoger.main)
+    cola = f[f.index("if caidas_para_parcial"):]
+    assert "return _codigo_parcial" not in cola and cola.rstrip().endswith("return 0")
 
 
 def test_r4_recoger_registra_los_vaciadores_de_sus_caches():
