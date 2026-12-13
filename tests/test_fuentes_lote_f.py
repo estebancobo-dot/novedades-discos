@@ -127,8 +127,8 @@ def test_cache_larga_en_navegador(tmp_path):
     from scraper.config import cargar_config
     nav = Navegador(cargar_config(), str(tmp_path))
     vieja = {"fecha": (nav._ahora() - dt.timedelta(days=30)).isoformat(), "estado": 200}
-    assert not nav._vigente(vieja) and nav._vigente(vieja, 8760)                        # F3-05: segunda lectura sin peticiones
-    assert not nav._vigente({**vieja, "estado": 500}, 8760)
+    assert not nav._vigente(vieja) and nav._vigente(vieja, None, 8760)                        # F3-05: segunda lectura sin peticiones
+    assert not nav._vigente({**vieja, "estado": 500}, None, 8760)
 
 
 def test_dyingscene_solo_reseñas_con_titulo_entre_comillas():

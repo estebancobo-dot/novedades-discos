@@ -49,6 +49,7 @@ class Extras:
         self.consultas = Counter()   # peticiones que llegaron a la capa HTTP (con caché incluida): las usan los topes
         self.reales = Counter()      # las que salieron a la red (R10/E1: contadores honestos, por servicio)
         self.de_cache = Counter()    # las contestadas con la caché HTTP
+        self.consultas_omitidas = Counter()   # E2: preguntas que no hizo falta hacer (ya resuelto con otras fuentes)
         self.fallos = Counter()      # E6: sin respuesta útil (estado ≠ 200, corte de red o JSON roto), por servicio
         self.vacias = Counter()      # E6: respondió 200 con un JSON vacío ({} o []): señal de formato cambiado o servicio caído
         self.estado_ultimo = threading.local()   # E7: estado HTTP de la última petición de ESTE hilo (404 ≠ error)
@@ -118,31 +119,58 @@ class Extras:
             self.cache[f"no404:{clave}"] = dt.date.today().isoformat()
 
     # ------------------------------------------------------------ Wikidata
+    # E3: `wbgetentities` con hasta `lote` ids por llamada (antes: 1 ficha + hasta 12 etiquetas = 13 llamadas por artista).
+    def _lote_wd(self) -> int:
+        return max(1, min(50, int((self.cfg.get("wikidata") or {}).get("lote", 50))))
+
+    def _wd_api(self, ids: list[str], props: str) -> dict | None:
+        d = self._json("wikidata", f"https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props={props}"
+                                   + ("&languages=en" if props == "labels" else "") + f"&ids={'|'.join(ids)}")
+        return None if d is None else (d.get("entities") or {})
+
+    def _generos_wd(self, qs: list[str]) -> None:
+        """Guarda en la caché los ids de género (P136) de cada Q que aún no se conoce, en lotes."""
+        faltan = [q for q in dict.fromkeys(qs) if f"wd:{q}" not in self.cache and f"wdp:{q}" not in self.cache]
+        for j in range(0, len(faltan), self._lote_wd()):
+            lote = faltan[j:j + self._lote_wd()]
+            ents = self._wd_api(lote, "claims")
+            if ents is None:
+                continue
+            for q in lote:
+                if q in ents:
+                    self.cache[f"wdp:{q}"] = [c["mainsnak"]["datavalue"]["value"]["id"] for c in (ents[q].get("claims") or {}).get("P136", [])
+                                              if c.get("mainsnak", {}).get("datavalue")][:12]
+
+    def _etiquetas_wd(self, ids: list[str]) -> None:
+        faltan = [q for q in dict.fromkeys(ids) if f"wdl:{q}" not in self.cache]
+        for j in range(0, len(faltan), self._lote_wd()):
+            lote = faltan[j:j + self._lote_wd()]
+            ents = self._wd_api(lote, "labels")
+            if ents is None:
+                continue
+            for q in lote:
+                self.cache[f"wdl:{q}"] = ((ents.get(q) or {}).get("labels", {}).get("en") or {}).get("value")
+
+    def precargar_wikidata(self, urls: list[str]) -> None:
+        """Pide de golpe (lotes de 50) los géneros de muchos artistas: así `wikidata()` ya los encuentra en la caché."""
+        qs = [m.group(1) for u in urls if (m := re.search(r"(Q\d+)", u or ""))]
+        self._generos_wd(qs)
+        self._etiquetas_wd([g for q in qs for g in self.cache.get(f"wdp:{q}", [])])
+
     def wikidata(self, url_wd: str) -> list[str]:
         m = re.search(r"(Q\d+)", url_wd or "")
         if not m:
             return []
-        k = f"wd:{m.group(1)}"
+        q = m.group(1)
+        k = f"wd:{q}"
         if k in self.cache:
             return self.cache[k]
-        d = self._json("wikidata", f"https://www.wikidata.org/wiki/Special:EntityData/{m.group(1)}.json")
-        if d is None:
+        self._generos_wd([q])
+        ids = self.cache.get(f"wdp:{q}")
+        if ids is None:                    # la petición falló: no se guarda nada y se reintenta en otra carga
             return []
-        ent = next(iter(d.get("entities", {}).values()), {})
-        ids = [c["mainsnak"]["datavalue"]["value"]["id"] for c in ent.get("claims", {}).get("P136", [])
-               if c.get("mainsnak", {}).get("datavalue")]
-        nombres = [self._etiqueta_wd(q) for q in ids[:12]]
-        self.cache[k] = [n for n in nombres if n]
-        return self.cache[k]
-
-    def _etiqueta_wd(self, q: str) -> str | None:
-        k = f"wdl:{q}"
-        if k not in self.cache:
-            d = self._json("wikidata", "https://www.wikidata.org/w/api.php?action=wbgetentities&format=json"
-                                       f"&props=labels&languages=en&ids={q}")
-            if d is None:
-                return None
-            self.cache[k] = (d.get("entities", {}).get(q, {}).get("labels", {}).get("en") or {}).get("value")
+        self._etiquetas_wd(ids)
+        self.cache[k] = [n for n in (self.cache.get(f"wdl:{g}") for g in ids) if n]
         return self.cache[k]
 
     # -------------------------------------------------------------- Discogs
@@ -336,13 +364,24 @@ class Extras:
         return vivo
 
     # ----------------------------------------------------------- TheAudioDB
+    def tadb_fecha(self, artista: str) -> str:
+        """E2: cuándo se preguntó por última vez por el artista ('' = nunca; una entrada antigua, sin fecha, = '0')."""
+        e = self.cache.get(f"tadb:{normalizar(artista)}")
+        return "" if e is None else (e.get("f", "0") if isinstance(e, dict) else "0")
+
     def theaudiodb(self, artista: str) -> list[str]:
-        """Género y estilo del ARTISTA (clave pública de prueba, sin registro). N0.19: 14 de 40 discos sin etiquetas."""
+        """Género y estilo del ARTISTA (clave pública de prueba, sin registro). N0.19: 14 de 40 discos sin etiquetas.
+        La caché guarda {v: [...], f: fecha} (lee también la lista antigua) y la respuesta se repite pasados `refrescar_dias`."""
         k = f"tadb:{normalizar(artista)}"
-        if k in self.cache:
-            return self.cache[k]
-        if self.consultas["theaudiodb"] >= int(self.cfg.get("theaudiodb", {}).get("max_por_carga", 1200)):
-            return []                      # 1200 × 2,2 s ≈ 45 min por carga; la caché sigue en la siguiente
+        cfg = self.cfg.get("theaudiodb", {})
+        e = self.cache.get(k)
+        if e is not None:
+            f = self.tadb_fecha(artista)
+            vigente = f not in ("", "0") and (dt.date.today() - dt.date.fromisoformat(f)).days < int(cfg.get("refrescar_dias", 180))
+            if vigente or f == "0":        # lo antiguo sin fecha se acepta tal cual; se fecha cuando se vuelva a pedir por sí solo
+                return e.get("v", []) if isinstance(e, dict) else e
+        if self.consultas["theaudiodb"] >= int(cfg.get("max_por_carga", 1200)):
+            return (e.get("v", []) if isinstance(e, dict) else e) if e is not None else []      # 1200 × 2,2 s ≈ 45 min por carga
         d = self._json("theaudiodb", f"https://www.theaudiodb.com/api/v1/json/123/search.php?s={urllib.parse.quote(artista)}")
         if d is None:
             return []
@@ -350,7 +389,7 @@ class Extras:
         res = []
         if a and similitud(a.get("strArtist"), artista) >= 0.86:
             res = list(dict.fromkeys(x for x in (a.get("strGenre"), a.get("strStyle")) if x))
-        self.cache[k] = res
+        self.cache[k] = {"v": res, "f": dt.date.today().isoformat()}
         return res
 
     # --------------------------------------------------------------- Last.fm
@@ -490,10 +529,16 @@ def main():
         u_tidal = (d.get("enlaces") or {}).get("tidal")
         if u_tidal and cfg.get("tidal", {}).get("comprobar", True) and not ex.tidal_vivo(u_tidal):
             d["enlaces"].pop("tidal", None)         # disco que Tidal ya no tiene: la web ofrece la búsqueda
-        if cfg.get("theaudiodb", {}).get("activo"):
-            extra += [{"etiqueta": e, "origen": "theaudiodb"} for e in ex.theaudiodb(d["artista"])]
         if cfg.get("deezer", {}).get("generos", True) and (d.get("deezer") or {}).get("id"):
             extra += [{"etiqueta": g, "origen": "deezer"} for g in ex.deezer_disco(d["deezer"]["id"]).get("generos", [])]
+        if cfg.get("theaudiodb", {}).get("activo"):
+            # E2: TheAudioDB solo si lo anterior (MusicBrainz, Wikidata, Discogs, Deezer…) no resolvió el subgénero
+            d["etiquetas_extra"] = extra
+            resuelto = bool(extra) and any(not tax.sub[s_]["frontera"] for s_ in clasificar_disco(d, tax, mapeo, Counter(), {})["subgeneros"])
+            if resuelto and cfg["theaudiodb"].get("solo_si_sin_resolver", True):
+                ex.consultas_omitidas["theaudiodb"] += 1
+            else:
+                extra += [{"etiqueta": e, "origen": "theaudiodb"} for e in ex.theaudiodb(d["artista"])]
         d["etiquetas_extra"] = extra
         return 1, int(bool(extra and clasificar_disco(d, tax, mapeo, Counter(), {})["subgeneros"]))
 
@@ -501,8 +546,15 @@ def main():
     # conserva su ritmo (candado por web), así que mientras una espera avanzan las otras.
     pendientes = resueltos = 0
     hilos = max(1, int(config["peticiones"].get("hilos_enriquecer", 1)))
+    # E2: con tope por carga, los artistas sin consultar (o consultados hace más) van primero; la lista de candidatos no cambia de orden
+    orden = sorted(range(len(candidatos)), key=lambda i: ex.tadb_fecha(candidatos[i].get("artista") or "")) \
+        if cfg.get("theaudiodb", {}).get("activo") else range(len(candidatos))
+    # E3: los géneros de Wikidata de los discos sin subgénero, de golpe y en lotes de 50 (después cada disco los encuentra en la caché)
+    if cfg.get("wikidata", {}).get("activo"):
+        ex.precargar_wikidata([((mb.get(f"art:{(d.get('mbid_artistas') or [None])[0]}") or {}).get("enlaces") or {}).get("wikidata")
+                               for d in candidatos if not d.get("subgeneros") and d.get("mbid_artistas")])
     with ThreadPoolExecutor(max_workers=hilos) as pool:
-        for n, (p_, r_) in enumerate(pool.map(procesar, candidatos), 1):
+        for n, (p_, r_) in enumerate(pool.map(procesar, [candidatos[i] for i in orden]), 1):
             pendientes += p_
             resueltos += r_
             if n % 100 == 0:
@@ -513,7 +565,7 @@ def main():
     estado_p = ruta(R["estado_fuentes"])
     estado = json.load(open(estado_p, encoding="utf-8")) if os.path.exists(estado_p) else {}
     estado["etiquetas_extra"] = {"discos_sin_subgenero": pendientes, "con_subgenero_tras_extra": resueltos,
-                                 "consultas": dict(ex.consultas), "llamadas_reales": dict(getattr(ex, "reales", {})),
+                                 "consultas": dict(ex.consultas), "omitidas": dict(ex.consultas_omitidas), "llamadas_reales": dict(getattr(ex, "reales", {})),
                                  "desde_cache": dict(getattr(ex, "de_cache", {})), "bloqueos": ex.bloqueos,
                                  "avisos": ex.avisos(),
                                  "lastfm_sin_clave": not os.environ.get(cfg.get("lastfm", {}).get("variable_clave", "LASTFM_KEY"))}

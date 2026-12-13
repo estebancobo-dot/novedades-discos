@@ -76,15 +76,65 @@ def reducir(datos: bytes, lado: int = 500) -> bytes:
     return out.getvalue()
 
 
-def preparar_caa(datos: bytes, max_bytes: int = 100_000) -> bytes:
+def preparar_caa(datos: bytes, max_bytes: int = 100_000, lado: int = 250) -> bytes:
     """Comprueba que la imagen se abre y, si pesa más de `max_bytes` (JPEG con mucho EXIF), la reduce y recomprime."""
     from io import BytesIO
     from PIL import Image
     Image.open(BytesIO(datos)).verify()                       # lanza si está corrupta
     if len(datos) <= max_bytes:
         return datos
-    menor = reducir(datos, 250)
+    menor = reducir(datos, lado)
     return menor if len(menor) < len(datos) else datos
+
+
+def preparar_retina(datos: bytes, max_bytes: int = 100_000, normal: int = 250, retina: int = 500) -> tuple[bytes, bytes]:
+    """De una portada de 500 px saca la normal (250 px, para pantallas corrientes) y la retina (500 px, para las de alta
+    densidad): no se recorta a 250 px si la pantalla lo necesita. Cada una se recomprime solo si pasa de `max_bytes`."""
+    Image = _imagen()
+    from io import BytesIO
+    Image.open(BytesIO(datos)).verify()
+    return reducir(datos, normal), preparar_caa(datos, max_bytes, retina)
+
+
+def _imagen():
+    from PIL import Image
+    return Image
+
+
+class Corrupta(Exception):
+    """La imagen llegó entera pero no se puede abrir."""
+
+
+def es_imagen_corrupta(e: Exception) -> bool:
+    """Imagen que llegó entera pero no se puede abrir (distinto de un fallo de red, que sí se reintenta)."""
+    from PIL import UnidentifiedImageError
+    return isinstance(e, (UnidentifiedImageError, ValueError, SyntaxError, Corrupta)) or type(e).__name__ in ("DecompressionBombError", "DecompressionBombWarning")
+
+
+def reducir_existentes(carpeta: str, max_bytes: int) -> tuple[int, int, int]:
+    """D.2.3: recomprime las portadas ya copiadas que pesan más de `max_bytes` (las hubo de 2,7 MB). Devuelve (bytes antes, bytes después,
+    cuántas se tocaron) de toda la carpeta, para medir el ahorro. Una imagen que no se abre se deja como está."""
+    antes = despues = tocadas = 0
+    if not os.path.isdir(carpeta):
+        return 0, 0, 0
+    for f in os.listdir(carpeta):
+        if not f.endswith(".jpg"):
+            continue
+        p = os.path.join(carpeta, f)
+        n = os.path.getsize(p)
+        antes += n
+        if n > max_bytes:
+            try:
+                datos = open(p, "rb").read()
+                menor = reducir(datos, 500 if "@2x" in f else 250)
+                if len(menor) < n:
+                    guardar_atomico(p, menor)
+                    n = len(menor)
+                    tocadas += 1
+            except Exception:
+                pass
+        despues += n
+    return antes, despues, tocadas
 
 
 def guardar_sin(ruta_sin: str, sin: dict) -> None:
@@ -143,21 +193,36 @@ def main() -> int:
     hoy = dt.date.today()
     discos = json.load(open(ruta(cfg["rutas"]["discos"]), encoding="utf-8"))
     os.makedirs(ruta(CARPETA), exist_ok=True)
-    existentes = {f[:-4] for f in os.listdir(ruta(CARPETA)) if f.endswith(".jpg")}
+    tope_kb = int(pc.get("max_kb_caa", 0) or 0)
+    if tope_kb:
+        antes, despues, n = reducir_existentes(ruta(CARPETA), tope_kb * 1000)
+        print(f"Portadas CAA: {antes / 1e6:.1f} MB → {despues / 1e6:.1f} MB ({n} recomprimidas por pasar de {tope_kb} KB)")
+    existentes = {f[:-4] for f in os.listdir(ruta(CARPETA)) if f.endswith(".jpg") and "@" not in f}
     p_sin = ruta("data/portadas_sin.json")
     sin = json.load(open(p_sin, encoding="utf-8")) if os.path.exists(p_sin) else {}
     cola = pendientes(discos, existentes, sin, hoy, int(pc.get("reintento_dias", 60)))[: int(pc.get("max_por_ejecucion", 600))]
     print(f"Portadas: {len(existentes)} copiadas, {len(cola)} por copiar en esta ejecución")
     ua = (cfg.get("peticiones") or {}).get("user_agent") or "music-release-tracker/0.1 ( generic research client )"
     bajadas = 0
+    retina = bool(pc.get("retina", False))
+    tope = int(pc.get("max_kb_caa", 0) or 0) * 1000 or int(pc.get("caa_max_bytes", 100_000))
     for mbid in cola:
-        url = f"https://coverartarchive.org/release-group/{mbid}/front-250"
+        url = f"https://coverartarchive.org/release-group/{mbid}/front-{500 if retina else 250}"
         try:
             r = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": ua}), timeout=30)
             datos = r.read()
             if r.headers.get_content_type() not in ("image/jpeg", "image/png") or len(datos) < 500:
                 raise ValueError("no es una imagen")
-            guardar_atomico(ruta(f"{CARPETA}/{mbid}.jpg"), preparar_caa(datos, int(pc.get("caa_max_bytes", 100_000))))
+            try:
+                if retina:
+                    normal, grande = preparar_retina(datos, tope)
+                else:
+                    normal, grande = preparar_caa(datos, tope), None
+            except Exception as e:                            # truncada, formato raro…: es de la imagen, no de la red
+                raise Corrupta(str(e)) from e
+            if grande:
+                guardar_atomico(ruta(f"{CARPETA}/{mbid}@2x.jpg"), grande)
+            guardar_atomico(ruta(f"{CARPETA}/{mbid}.jpg"), normal)
             bajadas += 1
             if bajadas % 50 == 0:
                 guardar_sin(p_sin, sin)
@@ -167,8 +232,11 @@ def main() -> int:
             elif e.code in (403, 429, 503):
                 print(f"Cover Art Archive responde {e.code}: se para (se sigue en la próxima ejecución)")
                 break
-        except (urllib.error.URLError, ValueError, TimeoutError, OSError):
-            pass
+        except (urllib.error.URLError, TimeoutError):
+            pass                                              # fallo de red pasajero: se reintenta en la próxima
+        except Exception as e:
+            if es_imagen_corrupta(e):
+                sin[mbid] = hoy.isoformat()                   # imagen que llegó pero no se abre: no se repide cada ejecución
         time.sleep(float(pc.get("intervalo", 1.2)))
     guardar_sin(p_sin, sin)
     print(f"Portadas copiadas ahora: {bajadas}")

@@ -1337,6 +1337,12 @@ R1 (menciones: `indexar_discos`/`emparejar_mencion`), R2/E5 en parte (`_escribir
 **Volcado de MusicBrainz (A6/R5, prototipo `scraper/volcado_mb.py`, no usado aún por `recoger`).** Índice del directorio `20261209-001001` (existe, `release-group.tar.xz` = 1 GB, `release.tar.xz` = 23 GB: no sirve). Descargados los primeros 25 MB (descarga puntual con `Range`): 53.202 release-groups en 4,3 s de lectura+indexado (≈ 3 min estimados para todo el volcado, sin guardar nada descomprimido; dentro de la estimación de A6). De los 15.231 emparejados ya conocidos, 121 caían en el trozo y **118 (97,5 %) dan el mismo MBID por pareja exacta de título y artista normalizados**; de los 7.027 «no encontrado», **30 tienen pareja exacta en solo 0,8 % del volcado**: hipótesis fuerte de que una parte importante de los «no encontrado» sí existe (falta medir con el volcado entero). Tarea precisa para R5: (1) workflow `volcados.yml` que baje y publique el índice reducido (solo título, artista, tipo, fecha, MBID: ≈ 150 MB estimados, sin medir) como asset; (2) `MusicBrainz.buscar` consulta primero el índice con `_elegir` y solo llama a la API para lo que falte y para `completar`; (3) medir en una carga real llamadas a la API antes/después y exactitud ≥ 98 % sobre 500 candidatos.
 **No hecho y por qué:** R4/E5 (puntos de control en git: tocan `pipeline.py`/workflows, de otro carril), R6 (cuota de Deezer sin verificar), R7, R8 (`http.py`), R9 y R11 (`http.py`), R12 (parcial: solo los nuevos valores están en config), E2, E3, E4, E6, E7, C2, C4, I5, I6 y A11 (cinco pasos, rediseño de `recoger`). TheAudioDB no se toca (decisión del usuario); su aporte medido sigue siendo 28 % de artistas con género (B.2).
 
+
+### B.9 Cierre de enriquecer: E2, E3, E4 (13-dic-2026, línea de datos)
+
+- **E3 hecha.** `Extras.wikidata` usa `wbgetentities` (antes: ficha completa + hasta 12 llamadas de etiqueta = 13 por artista): ahora 2 como máximo (1 de géneros + 1 de etiquetas en lote) y `precargar_wikidata()` pide de golpe, en lotes de 50, los géneros de los artistas de los discos sin subgénero (120 artistas = 4 llamadas). Lee la caché antigua (`wd:`, `wdl:`).
+- **E2 hecha.** TheAudioDB solo se pregunta si Deezer, Wikidata, Discogs y MusicBrainz no dieron ya un subgénero útil (`theaudiodb.solo_si_sin_resolver`); la caché guarda `{v, f}` (lee la lista antigua), caduca a `refrescar_dias: 180` y, cuando se llega al tope por carga, se empieza por los artistas nunca consultados (el orden de `candidatos.json` no cambia). El estado guarda `omitidas` por servicio.
+- **E4 decidida con medida: se mantiene.** Sobre la rama `datos` (18.637 candidatos): 2.149 discos reciben etiquetas de TheAudioDB y **1.080 tienen un subgénero útil (no frontera) solo gracias a ella** (se reclasificó cada disco quitando sus etiquetas de TheAudioDB). Sigue siendo la única fuente de género por artista sin clave. Términos de la clave pública `123`: no se pudo abrir su página hoy (sin verificar); la clave solo la usa el servidor para clasificar, no sale en la web ni se publica ninguna respuesta suya tal cual. Si TheAudioDB cambiara de condiciones, se apaga con `theaudiodb.activo: false`.
 <!-- fin N9.81-B -->
 
 ## N9.81-C. Fases clasificar, mapear, clasificar_2 y artistas
@@ -1563,6 +1569,16 @@ Complejidad: O(A) peticiones a MusicBrainz (hasta 2 por artista), O(D/100) a Lis
 ### Resumen de esta sección (línea E)
 Lo que **no se pudo medir** y por qué: tiempos y llamadas por fase de la última carga (`estado_pipeline.json` solo guarda la ejecución parcial del 11-dic), precisión por subgénero (muestra pequeña), calidad de país/ciudad (sin referencia independiente), límites oficiales de Deezer y la redacción actual de los de MusicBrainz (la página no respondió), límites del plan Pro (no hay cifra pública verificable desde aquí), efecto de la segunda pasada de clasificar. **25 tareas propuestas** (T-C1…T-C6, T-M1…T-M6, T-D1…T-D2, T-A1…T-A11), en las tablas de cada fase.
 
+
+### C.9 Mediciones y decisiones de cierre (13-dic-2026, línea de datos)
+
+Medido sobre la rama `datos` (18.637 candidatos, mapeo de 12.978 etiquetas), reclasificando en memoria con `clasificar_disco`:
+
+- **T-C6 (tope `max_subgeneros`): se queda en 4.** 909 discos (4,9 %) llegan al tope de 4; con tope 6 solo cambia el resultado de 328 (1,8 %) y la media pasa de 1,237 a 1,260 subgéneros por disco. No compensa ensuciar las fichas: sin cambio.
+- **T-C2 (discos sin subgénero): la causa no son etiquetas finas sin mapear.** De 5.281 candidatos sin subgénero (incluye los que luego se descartan como ajenos), 3.239 traen etiquetas no genéricas, pero las más repetidas son ruido o fuera de alcance: `reviews` 809, `electro` 577, `album reviews` 501, `electronic` 465, `hip hop` 388, `jazz` 373, `metal` 276, `dance` 235, `r&b` 227+187, `news` 212. Lo que sí sería nuestro y se queda sin subgénero es `country music` (97), `folk, world, & country` (130), `soul` (120) y `funk / soul` (100): son géneros genéricos de familia (country/folk), no un subgénero. Cifra a perseguir: no está en el vocabulario, sino en el filtro de ajenos y en las etiquetas de ruido de las revistas (`reviews`, `news`, `albums`) que podrían ir a `ignorar` de `data/taxonomia.yaml` (propuesta, no se ha tocado: la taxonomía es cerrada y la decide el usuario). Los 2.042 sin ninguna etiqueta útil dependen de las fuentes de etiquetas, no del clasificador.
+- **T-M6 (Wikidata en `mapear`): se mantiene.** Del mapeo, `wikidata` resolvió 163 etiquetas con subgénero y 1.104 con «ninguno» (12,9 % útiles); `palabras` resolvió 151 y `llm` 494 útiles. Es una respuesta que se guarda para siempre (no se repite) y T-M3 ya limita los reintentos de los «ninguno» (180 días, ≤ 200 por ejecución), así que el coste (~6–10 s por etiqueta) es una vez por etiqueta. Orden recomendado (ya es el del código): regla de palabras primero, Wikidata después.
+- **T-M5 (`etiquetas_llm exportar/aplicar` como fase opcional): descrita, sin tocar `pipeline.py`.** Añadir en `pipeline.py` una fase `etiquetas_llm` (opcional, `fases_no_criticas`) tras `mapear`: `python -m scraper.etiquetas_llm exportar` escribe `data/cache/etiquetas_pendientes.json` (≤ 300) y, si `CLAUDE_CODE_OAUTH_TOKEN` está presente, el workflow deja a Claude responder y `aplicar` las vuelca con origen `llm`; sin token, la fase se marca «omitida» (no fallida) en `estado_pipeline.json`. Prueba: fase presente en `FASES` y orden `mapear < etiquetas_llm < clasificar_2`.
+- **Sin hacer en esta pasada:** T-A9 (probar el volcado `artist.tar.xz`: es una descarga de cientos de MB, se mide en una Action, no en la sesión), T-C3/T-M2 (muestras de 300 filas revisadas por Claude: necesitan una revisión de etiquetas que no se puede dar por hecha sin mirarlas una a una) y T-M1 (auditoría de las 8.527 etiquetas `regla`, ídem).
 <!-- fin N9.81-C -->
 
 ## N9.81-D. Fases informe, portadas, web, referencias, validar y auditoria + workflows
@@ -3202,3 +3218,47 @@ Lotes (en este orden; dentro de cada lote, el orden de `tareas.yaml`; un lote se
 - **L · Fase artistas** (12): C-T-A2, C-T-A6, C-T-A7, A8, C-T-A1, C-T-A3, C-T-A4, C-T-A5, C-T-A11, C-T-A8, C-T-A9, C-T-A10
 - **L · Salida (informe, portadas, web, referencias)** (18): D-D.2.1, D-D.1.1, D-D.1.2, D-D.1.3, D-D.2.2, D-D.3.6, D-D.4.1, D-D.1.4, D-D.2.3, D-D.2.4, D-D.2.5, D-D.3.3, D-D.3.4, D-D.3.5, D-D.3.7, D-D.4.2, D-D.4.3, D-D.4.4
 - **L · Calidad (validar, auditoría)** (6): D-D.5.5, D-D.6.1, D-D.6.2, A13, D-D.5.6, D-D.6.3
+
+## N9.81-H. Dónde se va el tiempo de `recoger` (medido el 13-dic-2026 con las cargas #96, #100 y #101) y qué se arregló
+
+Método: registros de GitHub Actions (`gh api …/actions/jobs/<id>/logs`: #96 `48958297425`, #100 `49025023006`, #101 `49048478303`), commits «punto de control» de la rama `datos` y `data/cache/musicbrainz.json` de esa rama (38.291 entradas). No se lanzó ninguna carga. Lo que **no** se puede saber con los registros actuales (reintentos 503, tiempo por llamada) ahora se escribe en cada carga (ver «Medir la próxima vez»).
+
+**Tiempo por fase de `recoger` y por servicio**
+
+| Tramo | #96 (12-dic, completa) | #100 (12-dic noche, «diaria») | #101 (13-dic, completa, parada a los 320 min) |
+|---|---|---|---|
+| Preparación (checkout 27 s, descomprimir caché 19 s) | 1 min | 1 min | 1 min |
+| Leer ~72 fuentes | 67 min | 59 min | **82 min** |
+| de ellas: `radar_musicbrainz` (MusicBrainz, la última en acabar) | 67 min | 59 min | **82 min** (≈ 4.500 llamadas × 1,1 s: va **al tope** del intervalo) |
+| de ellas: las otras 71 fuentes (webs de prensa, Wikipedia, Deezer, ListenBrainz…) | ≈ 20 min | ≈ 20 min | **35 min** (la última, `psychedelicbaby`, a las 02:59) |
+| Emparejar con MusicBrainz | ≈ 260 min (21.839 discos, 8.400 consultas) | 103 min (8.396 discos, 2.894) | **≥ 237 min y sin acabar** (22.111 discos, 5.930 consultas hasta los 22.100/22.111) |
+| Bandcamp (≈ 525–600 páginas × 4 s) | no llegó | 39 min | no llegó (se habría añadido tras MusicBrainz) |
+| Menciones, escribir ficheros | — | ≈ 0 + 40 min hasta el siguiente commit (subida de la primera carga sin `data/cache` en git: 127.359 ficheros borrados del índice, solo ocurre una vez) | — |
+
+Reparto de la fase de MusicBrainz de #101 (237 min = 14.220 s): consultas 5.930 → **2,4 s por consulta**; el intervalo obligatorio (1,1 s) explica 109 min (46 %); los otros ~128 min (54 %) son huecos: con 4 hilos y una búsqueda que tarde 8–10 s (**deducido** de 4 hilos ÷ 0,42 llamadas/s, no medido: el registro no guardaba la latencia) (las búsquedas Lucene `releasegroup:"…" AND artist:"…"` son lentas, a diferencia de las de rango de fechas del radar, que sí llenan el cupo con los mismos 4 hilos) los hilos esperan respuesta y el servidor se queda sin pedir. Rendimiento: #96 0,6 llamadas/s, #100 0,47, #101 0,42 (el máximo permitido es 0,9).
+
+**Cuántas llamadas por disco (caché de #101: 25.493 `rg:` + 12.780 `art:`).** Un disco nuevo y encontrado cuesta 1 búsqueda + 1 detalle (`release`) + hasta 2 artistas (casi siempre ya guardados: 12.776 de 12.776) = 2–3; uno **no encontrado** con artista de 2 palabras o más (69 % de los 7.974 no encontrados) cuesta **2** (búsqueda + búsqueda por apellido) cada vez que caduca. El «intercambiable» casi no pesa (4 pares invertidos en toda la caché). 7.974 no encontrados × 1,7 = ≈ 13.500 llamadas por ciclo de reintento = 3,6 h al ritmo real.
+
+**¿Funciona el escalonado de caducidad?** Sí. Con los `no_encontrado` de la rama `datos` y la fórmula real (`dias_escalonados(10, 10, clave)`), los que caducan cada día de los próximos 14 son 238–725 (antes: 3.190 el mismo día); hoy solo quedan 125 ya caducados. La oleada de #96 ya se absorbió; el coste que queda es estructural (cada disco inexistente se busca cada 10–20 días para siempre).
+
+**¿Es peor que la carga anterior?** No en MusicBrainz por disco (#96: 1,85 s por llamada; #101: 2,4 s, un 30 % más lento por llamada pero con un 30 % menos de llamadas porque #100 ya había guardado 2.894 resultados), y sí en leer fuentes (+15 min: más páginas de `americanauk`/`louderthanwar`/`psychedelicbaby` con intervalo y crawl-delay). Lo que lo hace parecer mucho peor es otra cosa: **#96 no guardó nada (5,5 h perdidas), #100 volvió a hacer el trabajo (5,5 h) y #101 una tercera vez (5,3 h y parada)**: 16 h para un mismo resultado. Descartado con datos: la clave de la caché HTTP no cambió (`sha1(url)`) y el tar.zst se restauró en 19 s; el cambio de User-Agent (`music-release-tracker/0.1 ( URL )`) no es «bot» y el radar de MusicBrainz sigue yendo al tope; `wp_rest` no entra en la fase de MusicBrainz. Sí hay una caída real de la caché HTTP: los registros guardados antes de N9.84 no llevan `fecha` y contaban como caducados (se arregla abajo).
+
+**Migración de candidatos a trozos por mes (A12/A13):** `candidatos_io.escribir` es atómica pero solo corre al final de `recoger`; en #101 (parada) el fichero único de `datos` seguía al 111 % de 50 MiB. Coste de la migración: sin medir (leer y volver a escribir ~50 MiB de JSON, del orden de segundos; unos 30 trozos por mes de la ventana); se hace una sola vez porque `migrar` borra el fichero único.
+
+**Arreglos hechos (cambio mínimo; todo lee lo ya guardado)**
+
+| # | Cambio | Efecto medido (red simulada, `tests/test_n981h_rendimiento.py`) |
+|---|---|---|
+| 1 | `hilos_musicbrainz` 4 → 8 (el cubo de fichas de `http.py` mantiene ≤ 1 petición/1,1 s con cualquier número de hilos) | Hasta −120 min en una carga como #101 si la causa es la latencia (estimado; la línea de progreso nueva dice «s por llamada» y lo confirma) |
+| 2 | «No encontrado» con espera progresiva: `intentos` en la entrada (clave nueva, opcional; sin ella cuenta 1) y espera ×2, ×4 (`factor_reintento_musicbrainz_max: 4`) | 100 discos inexistentes durante 120 días: **15,1 → 7,3 llamadas por disco (−51 %)** |
+| 3 | Índice local del volcado: `volcado_mb.Indice` (JSON comprimido, se construye con `python -m scraper.volcado_mb volcado.tar.xz indice.json.gz 2025`) y `MusicBrainz` lo mira antes de la API; solo aciertos, un fallo local sigue yendo a la API y nunca marca «no encontrado». Se activa con `enriquecimiento.musicbrainz_indice: <ruta>` (hoy sin fichero: no cambia nada) | 50 discos presentes en el índice: **0 llamadas** (antes 50 búsquedas ≈ 55 s) |
+| 4 | Bandcamp se lee **mientras** MusicBrainz empareja (1 hilo, su propio ritmo de 4 s; misma clave de caché que `_disco`) | −39 min en una carga completa (las ≈ 600 páginas ya no van al final) |
+| 5 | `mb.guardar()` cada 2 min en vez de cada 50 discos (26 MB cada 0,6 s mientras todo venía de caché) | ≈ 3–4 min de CPU; los puntos de control siguen subiendo la caché cada 30 min |
+| 6 | Cortacircuitos por servidor (A18: 5 fallos seguidos → se salta el resto de sus URLs; MusicBrainz 30) y tope del retroceso total por petición (`espera_total_max_seg: 60`, antes 5 reintentos ≈ 105 s) | Un servidor muerto con 40 páginas: de > 1 h a ≤ 5 min |
+| 7 | `_vigente`: si el registro no trae `fecha`, se usa la fecha del fichero | Evita volver a pedir las ≈ 127.000 páginas guardadas antes de N9.84 |
+| 8 | ≥ 3 fuentes «caída» ya no devuelven 75: se avisa (`##[warning]`, `aviso_fuentes_caidas` en `estado_fuentes.json`) y la ejecución sigue; el 75 es solo la parada por tiempo | Se acaba el bucle de 4 relanzamientos y fases saltadas |
+| 9 | `git_guardar` parte `candidatos.json` en trozos antes de subir (también en paradas parciales) y excluye `*.nuevo`/`*.viejo`; `candidatos_io.leer` recupera la carpeta si un corte la dejó como `.viejo` | Fichero único de 111 % → trozos por mes |
+
+**Medir la próxima vez.** `estado_fuentes.json → musicbrainz` lleva ahora `segundos_por_llamada`, `segundos_fase`, `hilos` y `desde_volcado`, y cada 50 discos el registro dice «N (red R, caché C, volcado V) · X s por llamada con 8 hilos · Bandcamp P páginas». Si con 8 hilos «s por llamada» sigue > 4, la causa son 503/429 del servidor (no latencia) y habrá que bajar el ritmo en vez de subir hilos.
+
+**Pendiente (no hecho).** (a) El índice del volcado necesita un workflow que baje el `release-group.tar.xz` (~1 GB) y lo convierta; el código y las pruebas están, no el workflow ni el fichero. (b) **A12 «JSONL.gz» no está hecha**: solo está hecho el troceado por mes. (c) Persistir `musicbrainz.json` en la caché de Actions además de git no se tocó.
