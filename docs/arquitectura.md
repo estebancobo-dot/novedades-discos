@@ -3620,6 +3620,27 @@ Ids propuestos (el coordinador los apunta en `data/tareas.yaml`, cada una con `v
 | N9.102-2.12 | Borrar `llm.py` y `migrar_taxonomia.py` con sus pruebas | scraper, tests | Pruebas verdes en GitHub |
 
 
+### 9. Hecho el 13-dic-2026: pasos 1, 2, 3 y 5 de la migración (N9.102-2.1, 2.2, 2.3, 2.5)
+
+- **Política fuera del código (2.5).** `data/clasificacion.yaml` guarda `modelo`, pesos por origen, umbrales (`apoyo_minimo_relativo`, `ajenos_*`, `max_subgeneros`, `generica_fuerte_min_peso`…), troceo, desempate, límite de evidencia y los motivos de «sin subgénero». En `clasificar.py` ya no hay cifras de estas: si falta una clave, `KeyError` con su nombre. `taxonomia.yaml` queda con lo musical; lo que se escriba en su `reglas` gana (pruebas). La huella `version_reglas` incluye la política. Prueba: cambiar un peso o un umbral cambia el resultado (`tests/test_clasificacion_politica.py`).
+- **Interruptor `modelo: puntos|evidencias`.** Por defecto `puntos` (el de producción). `evidencias` está reservado para N9.102-2.6 y pedirlo falla a propósito. No se cambió el comportamiento de producción.
+- **Evidencia y motivo por disco (2.3).** Cada disco guarda `evidencia` (`fuente`, `etiqueta`, `peso`, `subgenero`, `via`: alias/mapeo/generica/mapeo_generica/descripcion/ajeno, `usada`; hasta 12) y `motivo_sin_subgenero` (`null` si tiene subgénero; si no: `ajenos`, `solo_genericas`, `sin_etiquetas`, `sin_reconocer`). Cuesta peso: `discos.json` de 41,9 a 55,7 MB en local (13.692 discos).
+- **Mapeo con `tipo`, `familia` y `confianza` (2.2).** Columnas nuevas al final; un CSV antiguo se lee igual. `mapear.completar_mapeo` las rellena sola (idempotente; la ejecutan `clasificar`, `mapear` y `etiquetas_llm aplicar`). `confianza` solo donde está medida (llm 0,72; palabras 0,88; genérica exacta 1,0); el resto queda vacío, no inventado. Lo del LLM con confianza < 0,6 vuelve a «pendiente» (`mapear`); `etiquetas_llm` acepta una tercera cifra por respuesta.
+- **Genéricas ya no son «ninguno» (2.1).** `tipo = generica` (con `familia`) si la etiqueta es una genérica de la taxonomía, lo es sin «music» («country music») o su primer antepasado en la cadena de Wikidata lo es («American metal → metal music»). El valor de `subgenero` sigue «ninguno» para que los demás lectores no cambien. Son 27 etiquetas.
+- **Medida antes/después** (misma carga local de 13.692 discos; la publicada, 13.013, da 78,2 % en la muestra):
+
+| | Antes | Después |
+|---|---|---|
+| Discos con subgéneros distintos (2.3, 2.5) | — | **0 de 13.692** cambian |
+| Muestra de referencia (`muestra_de_referencia`) | 119 de 147 = 81,0 % | 119 de 147 = 81,0 % |
+| Discos | 13.692 | 13.694 (2 rescatados por «country music») |
+| Sin subgénero | 1.318 | 1.320 (+2 de esos) |
+| Discos que ganan la familia country | — | 18 |
+| Motivos de los sin subgénero | — | solo_genericas 877 · sin_reconocer 345 · sin_etiquetas 97 · ajenos 1 |
+
+Lectura honesta: una genérica da **familia**, no subgénero, así que «sin subgénero» no baja (lo que mejora es que 877 de ellos tienen ya motivo y familia explicables) y la muestra no se mueve. 2.1 corrige datos, no el acierto; el 81,0 % solo subirá con 2.6/2.7.
+
+
 ## N9.102-3 Auditoría y rediseño: artistas, salida y persistencia (13-dic-2026)
 
 Alcance: `artistas`, `portadas`, `informe`, `web`, `referencias`, `validar`, `auditoria`, `pipeline`, `util`, `ramas`, los cuatro workflows (`semanal`, `publicar`, `publicar-rama`, `pruebas`) y **cómo se guardan y suben los datos**. Sustituye a las tareas A12/A13 por la decisión de fondo N9.101 (almacén único). Medido el 13-dic-2026 sobre la rama `datos` (`git ls-tree -r -l origin/datos`) y sobre la copia local (`scraper.ramas superponer`: 20.132 ficheros).
