@@ -31,6 +31,7 @@ fases:
   W21: [X138, X139]      # contraste de bordes de campos y foco del panel (N9.24, WCAG 1.4.11 y 2.4.11)
   W22: [X140]      # artista directo ligero y página estática por artista (N9.95, B1 y B2 de docs/web.md «Detalle de artista»)
   W23: [X141, X142, X143]      # artista directo sin previa ni listado entero, sitemap y compartir estático, contador «Filtros · N» (N9.96–N9.98)
+  W24: [X150, X151, X152, X153]      # listado y ficha frente a AllMusic, AOTY y RYM (N9.101–N9.103, docs/web.md «Listado y ficha, matriz frente a las referencias»)
   W18: [X120, X121, X122]      # cabecera en una fila, teclado y filtro «Reseñado por» (N9.12, N9.22, N9.62, docs/web.md)
 requisitos:
 - id: R1
@@ -1891,6 +1892,30 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X143
+- id: X150
+  texto: 'N9.101: la vista de lista añade a cada tarjeta el sello, el país y la frase de la mejor reseña con su medio (la cuadrícula no cambia), sin desborde y con letra ≥ 13 px'
+  origen: 'docs/web.md «Listado y ficha, matriz frente a las referencias»'
+  capa: web
+  comprobaciones:
+  - web:X150
+- id: X151
+  texto: 'N9.101: la tabla tiene las columnas Reseñas y País (ordenables; reseñas de mayor a menor primero); en móvil se ocultan las secundarias sin desborde'
+  origen: 'docs/web.md «Listado y ficha, matriz frente a las referencias»'
+  capa: web
+  comprobaciones:
+  - web:X151
+- id: X152
+  texto: 'N9.102: «Ordenar» está a la vista sobre los resultados (≥ 24 px), sincronizado con el del panel y con la URL'
+  origen: 'docs/web.md «Listado y ficha, matriz frente a las referencias»'
+  capa: web
+  comprobaciones:
+  - web:X152
+- id: X153
+  texto: 'N9.103: la ficha muestra la insignia «Destacado», el atajo a «N listas», la frase de la mejor reseña junto a la nota, el país y miniaturas en «Parecidos»'
+  origen: 'docs/web.md «Listado y ficha, matriz frente a las referencias»'
+  capa: web
+  comprobaciones:
+  - web:X153
 - id: P15
   texto: 'Cada fuente activa aporta algo propio (discos que ninguna otra tiene) y su lectura llega al inicio de la ventana; si no, se avisa para decidir si se apaga o se amplía'
   origen: data/tareas.yaml (N9.87), docs/arquitectura.md (N9.81-D, D.5)

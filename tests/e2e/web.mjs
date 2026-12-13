@@ -2999,6 +2999,58 @@ if (corre('C')) {
       comprobar(sin === 'Filtros', `N9.98: sin filtros el botón dice «${sin}»`, 'X143');
       await ctx.close();
     }
+    // X150–X153 (N9.101–N9.103): listado (lista, tabla, «Ordenar» a la vista) y ficha (insignias, frase de la crítica, país, miniaturas) frente a AllMusic, AOTY y RYM
+    {
+      const ctx = await ctxN9(412); const p = await ctx.newPage(); await listoN9(p, '?desde=2000-01-01&lang=es');
+      const r = await p.evaluate(async () => {
+        const d = DATOS.discos.find(x => x.cita && x.sello && x.pais) || DATOS.discos.find(x => x.cita);
+        const V0 = VISTA; VISTA = 'rejilla'; const rej = tarjeta(d); VISTA = 'lista'; const lis = tarjeta(d); VISTA = V0;
+        const hay = !!d.cita;
+        return { hay, rejSin: !/t-sello|t-cita/.test(rej), lisSello: !d.sello || /class="t-sello"/.test(lis), lisCita: /class="t-cita"/.test(lis), medio: lis.includes(d.cita.m) };
+      });
+      comprobar(r.hay && r.rejSin && r.lisSello && r.lisCita && r.medio, `N9.101: la tarjeta de la lista añade sello, país y la frase de la mejor reseña con su medio (${JSON.stringify(r)}); la cuadrícula no cambia`, 'X150');
+      await p.evaluate(() => document.querySelector('#vLista').click()); await p.waitForSelector('.lista .t-cita', { timeout: 10000 });
+      const q = await p.evaluate(() => ({ n: document.querySelectorAll('.lista .t-cita').length, desborde: document.documentElement.scrollWidth - innerWidth,
+        solapa: [...document.querySelectorAll('.lista .tarjeta')].slice(0, 20).filter(c => c.querySelector('.t-texto').getBoundingClientRect().right > c.getBoundingClientRect().right + 1).length,
+        fs: Math.min(...[...document.querySelectorAll('.lista .t-cita, .lista .t-sello')].map(e => parseFloat(getComputedStyle(e).fontSize)), 99) }));
+      comprobar(q.n >= 1 && q.desborde <= 0 && q.solapa === 0 && q.fs >= 13, `N9.101: en la lista (412 px) hay ${q.n} frases de crítica, sin desborde (${q.desborde}), sin texto fuera de la tarjeta (${q.solapa}) y letra ≥ 13 px (${q.fs})`, 'X150');
+      await p.evaluate(() => document.querySelector('#vTabla').click()); await p.waitForSelector('.tabla-discos', { timeout: 10000 });
+      const m = await p.evaluate(() => ({ cab: [...document.querySelectorAll('.tabla-discos th')].map(x => x.textContent.trim().replace(/[▲▼]/g, '').trim()), desborde: document.documentElement.scrollWidth - innerWidth,
+        visibles: [...document.querySelectorAll('.tabla-discos th')].filter(x => x.offsetParent).length }));
+      await p.setViewportSize({ width: 1280, height: 900 }); await p.waitForTimeout(300);
+      await p.click('.tabla-discos th button[data-col="resenas"]'); await p.waitForTimeout(300);
+      const t = await p.evaluate(() => { const v = [...document.querySelectorAll('.tabla-discos tbody tr')].slice(0, 12).map(tr => +tr.querySelector('.t-num').textContent || 0);
+        return { v, desc: v.every((x, i) => i === 0 || v[i - 1] >= x), anchos: [...document.querySelectorAll('.tabla-discos th')].filter(x => x.offsetParent).length }; });
+      comprobar(m.cab.includes('Reseñas') && m.cab.includes('País') && m.desborde <= 0 && m.visibles <= 6 && t.anchos === 8 && t.desc && t.v[0] > 0, `N9.101: la tabla tiene columnas Reseñas y País (${m.cab.join(', ')}); en móvil se ven ${m.visibles} sin desborde (${m.desborde}); en escritorio ${t.anchos} y ordenar por reseñas da ${t.v.slice(0, 5)}…`, 'X151');
+      await ctx.close();
+    }
+    {
+      const ctx = await ctxN9(412); const p = await ctx.newPage(); await listoN9(p, '?orden=nota&desde=2000-01-01&lang=es');
+      const r = await p.evaluate(() => { const s = document.querySelector('[data-orden-vista]'), k = s?.getBoundingClientRect();
+        return { hay: !!s, visible: !!s?.offsetParent, h: Math.round(k?.height || 0), v: s?.value, op: s ? s.options.length : 0, panel: document.querySelector('#orden').value }; });
+      comprobar(r.hay && r.visible && r.h >= 24 && r.v === 'nota' && r.op >= 5 && r.panel === 'nota', `N9.102: «Ordenar» está a la vista sobre los resultados (${r.h} px de alto, ${r.op} opciones, valor «${r.v}», el del panel «${r.panel}»)`, 'X152');
+      await p.selectOption('[data-orden-vista]', 'artista'); await p.waitForTimeout(500);
+      const c = await p.evaluate(() => ({ orden: estado.orden, url: location.search, panel: document.querySelector('#orden').value, sel: document.querySelector('[data-orden-vista]')?.value,
+        art: [...document.querySelectorAll('#contenido .t-artista')].slice(0, 6).map(x => x.textContent.trim().toLowerCase()) }));
+      comprobar(c.orden === 'artista' && /orden=artista/.test(c.url) && c.panel === 'artista' && c.sel === 'artista' && c.art.every((x, i) => i === 0 || c.art[i - 1].localeCompare(x, 'es') <= 0), `N9.102: elegir «Artista» en el selector visible reordena (${c.art.slice(0, 3)}…), cambia la URL (${c.url}) y el panel`, 'X152');
+      await ctx.close();
+    }
+    {
+      const ctx = await ctxN9(412); const p = await ctx.newPage(); await listoN9(p, '?desde=2000-01-01&lang=es');
+      const r = await p.evaluate(async () => {
+        const d = DATOS.discos.filter(x => x.cita && x.destacado && x.listas).sort((a, b) => b.n_resenas - a.n_resenas)[0] || DATOS.discos.find(x => x.cita && x.pais);
+        abrirFicha(d.id); await new Promise(r => setTimeout(r, 1800));
+        const f = document.querySelector('#ficha');
+        const pais = [...f.querySelectorAll('.f-datos dt')].some(x => /País/.test(x.textContent));
+        const ir = f.querySelector('[data-ir="fListas"]'); let salto = null;
+        if (ir) { ir.click(); await new Promise(r => setTimeout(r, 200)); salto = !!document.querySelector('#ficha #fListas'); }
+        return { dest: !!f.querySelector('.f-insignias .destacado') === !!d.destacado, cita: f.querySelector('.f-cita blockquote')?.textContent.trim().length > 10, paisOk: !d.pais || pais, listas: !d.listas?.length || (!!ir && salto),
+          mini: f.querySelectorAll('.f-lista .con-miniatura').length, desborde: f.scrollWidth - f.clientWidth, h1: f.querySelectorAll('h1').length };
+      });
+      comprobar(r.dest && r.cita && r.paisOk && r.listas && r.desborde <= 0 && r.h1 === 1, `N9.103: la ficha lleva la insignia «Destacado», el atajo a las listas, la frase de la mejor reseña y el país (${JSON.stringify(r)})`, 'X153');
+      comprobar(r.mini >= 1, `N9.103: los «Parecidos» llevan miniatura de portada (${r.mini} de hasta 6)`, 'X153');
+      await ctx.close();
+    }
   }
 }
 }
