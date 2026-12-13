@@ -73,6 +73,9 @@ def test_el_informe_de_auditoria_incluye_todas_las_peticiones():
     import json
     from scraper.auditoria import RAIZ
     filas, _ = auditoria.auditar()
+    if not (RAIZ / "data/auditoria_mensajes.json").exists():
+        import pytest
+        pytest.skip("la auditoría escrita vive en la rama datos")
     escrito = json.loads((RAIZ / "data/auditoria_mensajes.json").read_text(encoding="utf-8"))
     assert [f["id"] for f in escrito["peticiones"]] == [f["id"] for f in filas], "ejecuta: python -m scraper.auditoria"
 
@@ -81,3 +84,23 @@ def test_la_auditoria_es_una_fase_del_proceso_automatico():
     from scraper.pipeline import FASES
     nombres = [f[0] for f in FASES]
     assert "auditoria" in nombres and nombres.index("auditoria") > nombres.index("validar")
+
+
+def test_sin_validacion_ni_validacion_web(tmp_path, monkeypatch):
+    """D.6.1: en main faltan validacion.json y validacion_web.json (viven en la rama datos): no es un error."""
+    import shutil
+    (tmp_path / "data").mkdir()
+    for f in ("peticiones.yaml", "requisitos.yaml", "plan_cierre.yaml"):
+        shutil.copy(auditoria.RAIZ / "data" / f, tmp_path / "data" / f)
+    monkeypatch.setattr(auditoria, "RAIZ", tmp_path)
+    filas, _ = auditoria.auditar()
+    assert filas
+
+
+def test_plan_se_lee_una_vez(monkeypatch):
+    """D.6.3: plan_cierre.yaml se lee una sola vez por ejecución (en cargar()), no una por requisito."""
+    lecturas = []
+    real = auditoria.Path.read_text
+    monkeypatch.setattr(auditoria.Path, "read_text", lambda self, *a, **k: (lecturas.append(self.name), real(self, *a, **k))[1])
+    auditoria.auditar()
+    assert lecturas.count("plan_cierre.yaml") == 1

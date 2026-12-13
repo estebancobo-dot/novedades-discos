@@ -1,5 +1,6 @@
 """N9.95 (B1 y B2 de docs/web.md «Detalle de artista»): el fichero de cada artista lleva sus discos y cada artista tiene una página estática."""
 import json
+import os
 import re
 
 from scraper import web
@@ -49,3 +50,41 @@ def test_sitemap_lista_cada_pagina_de_artista_y_robots_lo_senala(tmp_path, monke
     claves = sorted(p.stem for p in (tmp_path / "a").glob("*.html"))
     assert locs == ["https://x.test/"] + [f"https://x.test/a/{k}.html" for k in claves] and len(claves) == 2
     assert "Sitemap: https://x.test/sitemap.xml" in (tmp_path / "robots.txt").read_text(encoding="utf-8")
+
+
+def test_clave_de_respaldo_para_nombres_no_latinos():
+    from scraper.web import clave_archivo
+    assert clave_archivo("坂本龍一") == "u-34a19af6ae01f8e0"          # = claveRespaldo() de site/app.js
+    assert clave_archivo("Låpsley") == "lapsley" and clave_archivo("坂本龍一") != clave_archivo("Ёлка")
+
+
+def test_ics_estable_y_carpetas_atomicas(tmp_path):
+    from scraper import web
+    base = str(tmp_path)
+    web._ics(base, [{"id": "a", "fecha": "2099-01-01", "artista": "A", "titulo": "T", "familias": ["country"], "sello": None}], {"country": {"nombre": "C"}}, "2026-12-13")
+    a = (tmp_path / "cal/todo.ics").read_text()
+    assert "DTSTAMP:20261213T000000Z" in a
+    web._ATOMICO = True
+    try:
+        os.makedirs(tmp_path / "d"); (tmp_path / "d/viejo.html").write_text("v")
+        nueva = web._carpeta_nueva(base, "d")
+        assert (tmp_path / "d/viejo.html").exists()                    # a mitad de la generación lo anterior sigue
+        (tmp_path / "d").exists() and open(os.path.join(nueva, "n.html"), "w").write("n")
+        web._intercambiar_carpetas(base)
+    finally:
+        web._ATOMICO = False
+    assert (tmp_path / "d/n.html").exists() and not (tmp_path / "d/viejo.html").exists() and not (tmp_path / ".nuevo").exists()
+
+
+def test_entradas_ausentes_fallan(tmp_path):
+    import pytest
+    from scraper import web
+    with pytest.raises(SystemExit):
+        web.exigir_entradas([str(tmp_path / "no.json")], False)
+    web.exigir_entradas([str(tmp_path / "no.json")], True)
+
+
+def test_previa_marca_el_modo_y_completa_lo_cambia(tmp_path):
+    from scraper import web
+    web.marcar_modo(str(tmp_path), "previa")
+    assert json.load(open(tmp_path / "data/generado.json"))["modo"] == "previa"

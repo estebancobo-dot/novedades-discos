@@ -7,6 +7,7 @@ la tarea precisa está en docs/arquitectura.md (N9.85). Se puede probar con un t
 from __future__ import annotations
 
 import gzip
+import gzip
 import json
 import lzma
 import os
@@ -121,3 +122,42 @@ def main(args: list[str]) -> int:
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))
+
+
+class Indice:
+    """Índice local para `MusicBrainz.buscar` (N9.81-H): solo aciertos exactos por (título, artista) normalizados; la similitud la
+    decide después `MusicBrainz._elegir`, igual que con la API. Se guarda como JSON comprimido (una lista de release-group)."""
+
+    def __init__(self, idx: dict[tuple[str, str], list[dict]] | None = None):
+        self.idx = idx or {}
+
+    def __len__(self) -> int:
+        return sum(len(v) for v in self.idx.values())
+
+    def candidatos(self, artista: str, titulo: str) -> list[dict]:
+        return self.idx.get((normalizar(titulo), normalizar(artista)), [])
+
+    def guardar(self, ruta: str) -> None:
+        with gzip.open(ruta, "wt", encoding="utf-8") as f:
+            json.dump([r for v in self.idx.values() for r in v], f, ensure_ascii=False)
+
+    @classmethod
+    def cargar(cls, ruta: str) -> "Indice":
+        with gzip.open(ruta, "rt", encoding="utf-8") as f:
+            return cls(indexar({"id": r["id"], "title": r.get("title"), "artist-credit": r.get("artist-credit", []),
+                                "primary-type": r.get("primary-type"), "secondary-types": r.get("secondary-types", []),
+                                "first-release-date": r.get("first-release-date")} for r in json.load(f)))
+
+
+def construir(volcado: str, salida: str, desde_anio: int = 2025) -> int:
+    """`python -m scraper.volcado_mb volcado.tar.xz indice.json.gz [año]`: indexa los release-group con primera fecha ≥ año."""
+    rgs = (r for r in lineas_volcado(volcado) if (r.get("first-release-date") or "")[:4].isdigit()
+           and int(r["first-release-date"][:4]) >= desde_anio)
+    ind = Indice(indexar(rgs))
+    ind.guardar(salida)
+    return len(ind)
+
+
+if __name__ == "__main__":
+    import sys
+    print(construir(sys.argv[1], sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 2025), "release-groups indexados")
