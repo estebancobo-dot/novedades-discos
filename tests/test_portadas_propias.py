@@ -98,6 +98,9 @@ def test_og_image_y_rss_con_direccion_completa(tmp_path, monkeypatch):
     web._rss(str(tmp_path), [d], {}, {}, "2026-12-13")
     x = (tmp_path / "rss/todo.xml").read_text(encoding="utf-8")
     assert '<img src="https://x.test/img/p/0123456789abcdef.webp"' in x
+    # N9.103-6.7: contenido propio (h1), sin meta refresh y con su entrada en el sitemap
+    assert "<h1>B</h1>" in h and "http-equiv=\"refresh\"" not in h
+    assert "<loc>https://x.test/d/a-b.html</loc>" in (tmp_path / "sitemap.xml").read_text(encoding="utf-8")
     monkeypatch.setattr(web, "URL_WEB", "")
     web._paginas_disco(str(tmp_path), [d], "es")
     assert "og:image" not in (tmp_path / "d/a-b.html").read_text(encoding="utf-8")            # sin dirección de la web no se escribe una relativa
