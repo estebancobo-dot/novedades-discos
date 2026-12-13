@@ -216,7 +216,7 @@ def test_rnb_solo_no_es_de_nuestros_generos():
     tax = Taxonomia(cargar_yaml(config["rutas"]["taxonomia"]))
     amb = {normalizar(a) for a in config["reglas"]["alias_ambiguos"]}
     assert not es_de_nuestras_familias("Pop, R&B", tax, amb)
-    assert es_de_nuestras_familias("Pop, R&B", tax)                 # sin la regla, sí contaba
+    assert not es_de_nuestras_familias("Pop, R&B", tax)             # 13-dic (N9.103-4.1): «R&B» ya no es alias de Soul-blues
     assert es_de_nuestras_familias("Blues rock, R&B", tax, amb)
 
 
