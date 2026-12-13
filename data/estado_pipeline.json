@@ -4,8 +4,10 @@
  "terminada": false,
  "fases": {
   "recoger": {
-   "estado": "en_curso",
-   "inicio": "2026-12-12T20:55:35+00:00"
+   "estado": "hecha",
+   "inicio": "2026-12-12T20:55:35+00:00",
+   "fin": "2026-12-13T00:15:20+00:00",
+   "segundos": 11975
   }
  }
 }

@@ -1,1 +1,0 @@
-{"url": "https://www.wikidata.org/w/api.php?format=json&action=wbsearchentities&search=doom+age&language=en&type=item&limit=7", "estado": 200, "texto": "{\"searchinfo\":{\"search\":\"doom age\"},\"search\":[],\"success\":1}"}

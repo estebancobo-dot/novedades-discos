@@ -1,1 +1,0 @@
-{"url": "https://api.deezer.com/album/1123341102/tracks?limit=100", "estado": 200, "texto": "{\"error\":{\"type\":\"DataException\",\"message\":\"no data\",\"code\":800}}"}

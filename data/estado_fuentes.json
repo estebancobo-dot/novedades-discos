@@ -1,8 +1,8 @@
 {
- "fecha": "2026-12-08",
+ "fecha": "2026-12-12",
  "ventana": [
   "2025-01-01",
-  "2027-06-08"
+  "2027-06-12"
  ],
  "fuentes": {
   "scm_radar": {
@@ -13,7 +13,7 @@
    "estado": "ok",
    "detalle": "",
    "paginas": 3,
-   "items": 716
+   "items": 720
   },
   "scm_resenas": {
    "nombre": "Saving Country Music – reseñas",
@@ -23,7 +23,7 @@
    "estado": "ok",
    "detalle": "",
    "paginas": 2,
-   "items": 4
+   "items": 5
   },
   "scm_noticias": {
    "nombre": "Saving Country Music – noticias",
@@ -51,9 +51,19 @@
    "familia": "country",
    "rol": "noticia",
    "estado": "vacia",
-   "detalle": "",
-   "paginas": 30,
+   "detalle": "vacía: HTTP 200, 163784 bytes, 270 entradas, 270 sin patrón",
+   "paginas": 27,
    "items": 0
+  },
+  "popmatters": {
+   "nombre": "PopMatters – reseñas de discos",
+   "web": "https://www.popmatters.com",
+   "familia": "todas",
+   "rol": "resena",
+   "estado": "ok",
+   "detalle": "",
+   "paginas": 2,
+   "items": 94
   },
   "americanauk": {
    "nombre": "Americana UK",
@@ -63,7 +73,7 @@
    "estado": "ok",
    "detalle": "",
    "paginas": 4,
-   "items": 39
+   "items": 38
   },
   "twangville": {
    "nombre": "Twangville",
@@ -73,7 +83,7 @@
    "estado": "ok",
    "detalle": "",
    "paginas": 3,
-   "items": 9
+   "items": 10
   },
   "cst": {
    "nombre": "Country Standard Time – CD releases",
@@ -83,7 +93,7 @@
    "estado": "ok",
    "detalle": "",
    "paginas": 1,
-   "items": 25
+   "items": 19
   },
   "nodepression": {
    "nombre": "No Depression",
@@ -103,17 +113,17 @@
    "estado": "ok",
    "detalle": "",
    "paginas": 4,
-   "items": 17
+   "items": 20
   },
   "glide": {
    "nombre": "Glide Magazine",
    "web": "https://glidemagazine.com",
    "familia": "country",
    "rol": "resena",
-   "estado": "vacia",
+   "estado": "ok",
    "detalle": "",
-   "paginas": 1,
-   "items": 0
+   "paginas": 2,
+   "items": 87
   },
   "americanahighways": {
    "nombre": "Americana Highways",
@@ -122,8 +132,8 @@
    "rol": "resena",
    "estado": "ok",
    "detalle": "",
-   "paginas": 7,
-   "items": 35
+   "paginas": 5,
+   "items": 21
   },
   "heavyharmonies": {
    "nombre": "Heavy Harmonies – New Additions",
@@ -143,7 +153,7 @@
    "estado": "ok",
    "detalle": "",
    "paginas": 1,
-   "items": 7
+   "items": 6
   },
   "fireworks": {
    "nombre": "Fireworks Magazine – reseñas del número actual",
@@ -192,8 +202,8 @@
    "rol": "resena",
    "estado": "ok",
    "detalle": "",
-   "paginas": 10,
-   "items": 11
+   "paginas": 9,
+   "items": 9
   },
   "louder": {
    "nombre": "Louder (Classic Rock / Prog) – reseñas",
@@ -213,7 +223,7 @@
    "estado": "ok",
    "detalle": "",
    "paginas": 4,
-   "items": 101
+   "items": 71
   },
   "wikipedia": {
    "nombre": "Wikipedia – List of albums",
@@ -223,7 +233,7 @@
    "estado": "ok",
    "detalle": "https://en.wikipedia.org/wiki/List_of_2025_albums_(January%E2%80%93June) → HTTP 404; https://en.wikipedia.org/wiki/List_of_2025_albums_(July%E2%80%93December) → HTTP 404; https://en.wikipedia.org/wiki/List_of_2027_albums_(January%E2%80%93June) → HTTP 404; https://en.wikipedia.org/wiki/List_of_2027_albums_(July%E2%80%93December) → HTTP 404;",
    "paginas": 9,
-   "items": 3564
+   "items": 3590
   },
   "pitchfork_proximos": {
    "nombre": "Pitchfork – guía de próximos discos",
@@ -233,7 +243,7 @@
    "estado": "ok",
    "detalle": "",
    "paginas": 1,
-   "items": 41
+   "items": 43
   },
   "lineofbestfit": {
    "nombre": "The Line of Best Fit – Album release schedule",
@@ -243,7 +253,7 @@
    "estado": "ok",
    "detalle": "",
    "paginas": 1,
-   "items": 71
+   "items": 80
   },
   "anydecentmusic": {
    "nombre": "Any Decent Music – agregador de crítica",
@@ -293,7 +303,7 @@
    "estado": "ok",
    "detalle": "",
    "paginas": 5,
-   "items": 11
+   "items": 9
   },
   "dyingscene": {
    "nombre": "Dying Scene (punk)",
@@ -312,8 +322,8 @@
    "rol": "resena",
    "estado": "ok",
    "detalle": "",
-   "paginas": 3,
-   "items": 13
+   "paginas": 2,
+   "items": 7
   },
   "tlobf": {
    "nombre": "The Line of Best Fit – reseñas (indie)",
@@ -323,7 +333,7 @@
    "estado": "ok",
    "detalle": "",
    "paginas": 20,
-   "items": 774
+   "items": 777
   },
   "quietus": {
    "nombre": "The Quietus",
@@ -343,7 +353,7 @@
    "estado": "ok",
    "detalle": "",
    "paginas": 6,
-   "items": 68
+   "items": 64
   },
   "regen": {
    "nombre": "ReGen Magazine – reseñas (industrial, synthpop, darkwave)",
@@ -363,7 +373,7 @@
    "estado": "ok",
    "detalle": "",
    "paginas": 6,
-   "items": 50
+   "items": 45
   },
   "distortedsound": {
    "nombre": "Distorted Sound – reseñas",
@@ -373,7 +383,7 @@
    "estado": "ok",
    "detalle": "",
    "paginas": 4,
-   "items": 27
+   "items": 28
   },
   "blabbermouth": {
    "nombre": "Blabbermouth – noticias (metal y hard rock)",
@@ -381,7 +391,7 @@
    "familia": "metal",
    "rol": "noticia",
    "estado": "vacia",
-   "detalle": "",
+   "detalle": "vacía: HTTP 200, 36012 bytes, 30 entradas, 23 sin patrón",
    "paginas": 1,
    "items": 0
   },
@@ -393,7 +403,7 @@
    "estado": "ok",
    "detalle": "",
    "paginas": 9,
-   "items": 17
+   "items": 18
   },
   "psychedelicbaby": {
    "nombre": "Psychedelic Baby Magazine (psicodelia, garage, prog)",
@@ -411,9 +421,9 @@
    "familia": "todas",
    "rol": "listado",
    "estado": "ok",
-   "detalle": "8943 artistas por id y 10129 por nombre",
+   "detalle": "9069 artistas por id y 10378 por nombre",
    "paginas": 8,
-   "items": 318
+   "items": 356
   },
   "radar_listenbrainz": {
    "nombre": "Lanzamientos del mundo por semana (ListenBrainz)",
@@ -421,9 +431,9 @@
    "familia": "todas",
    "rol": "listado",
    "estado": "ok",
-   "detalle": "469 álbumes de nuestros géneros o artistas entre 2026-11-17 y 2027-03-08",
+   "detalle": "468 álbumes de nuestros géneros o artistas entre 2026-11-21 y 2027-03-12",
    "paginas": 16,
-   "items": 469
+   "items": 468
   },
   "radar_deezer": {
    "nombre": "Radar de artistas (Deezer)",
@@ -432,8 +442,8 @@
    "rol": "listado",
    "estado": "ok",
    "detalle": "6000 artistas consultados y 6000 relacionados (vecinos)",
-   "paginas": 12968,
-   "items": 355
+   "paginas": 11262,
+   "items": 348
   },
   "newwest": {
    "nombre": "New West Records – Recent Releases",
@@ -601,9 +611,9 @@
    "familia": "todas",
    "rol": "lista_anual",
    "estado": "ok",
-   "detalle": "https://www.yearendlists.com/category/2019-albums/page/5 → HTTP 404; https://www.yearendlists.com/category/2019-albums/page/6 → HTTP 404; https://www.yearendlists.com/category/2019-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2019-albums/page/8 → HTTP 404; https://www.yearendlists.com/category/2020-albums/page/6 → HTTP 404; https://www.yearendlists.com/category/2020-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2020-albums/page/8 → HTTP 404; https://www.yearendlists.com/category/2021-albums/page/6 → HTTP 404; https://www.yearendlists.com/category/2021-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2021-albums/page/8 → HTTP 404; https://www.yearendlists.com/category/2022-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2022-albums/page/8 → HTTP 404; https://www.yearendlists.com/category/2023-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2023-albums/page/8 → HTTP 404; https://www.yearendlists.com/category/2024-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2024-albums/page/8 → HTTP 404; https://www.yearendlists.com/category/2025-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2025-albums/page/8 → HTTP 404; https://www.yearendlists.com/category/2026-albums/page/3 → HTTP 404; https://www.yearendlists.com/category/2026-albums/page/4 → HTTP 404; https://www.yearendlists.com/category/2026-albums/page/5 → HTTP 404; https://www.yearendlists.com/category/2026-albums/page/6 → HTTP 404; https://www.yearendlists.com/category/2026-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2026-albums/page/8 → HTTP 404;",
+   "detalle": "https://www.yearendlists.com/category/2019-albums/page/5 → HTTP 404; https://www.yearendlists.com/category/2019-albums/page/6 → HTTP 404; https://www.yearendlists.com/category/2019-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2019-albums/page/8 → HTTP 404; https://www.yearendlists.com/category/2020-albums/page/6 → HTTP 404; https://www.yearendlists.com/category/2020-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2020-albums/page/8 → HTTP 404; https://www.yearendlists.com/category/2021-albums/page/6 → HTTP 404; https://www.yearendlists.com/category/2021-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2021-albums/page/8 → HTTP 404; https://www.yearendlists.com/category/2022-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2022-albums/page/8 → HTTP 404; https://www.yearendlists.com/category/2023-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2023-albums/page/8 → HTTP 404; https://www.yearendlists.com/category/2024-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2024-albums/page/8 → HTTP 404; https://www.yearendlists.com/category/2025-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2025-albums/page/8 → HTTP 404; https://www.yearendlists.com/category/2026-albums/page/4 → HTTP 404; https://www.yearendlists.com/category/2026-albums/page/5 → HTTP 404; https://www.yearendlists.com/category/2026-albums/page/6 → HTTP 404; https://www.yearendlists.com/category/2026-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2026-albums/page/8 → HTTP 404;",
    "paginas": 64,
-   "items": 14213
+   "items": 32895
   },
   "shfl": {
    "nombre": "Shfl – selección de músicos y críticos",
@@ -713,7 +723,7 @@
    "estado": "ok",
    "detalle": "",
    "paginas": 1,
-   "items": 578
+   "items": 576
   },
   "burningminds_aor": {
    "nombre": "Burning Minds / Art of Melody Music – lanzamientos (AOR, melodic rock, westcoast)",
@@ -740,10 +750,10 @@
    "web": "https://folkandtumble.com",
    "familia": "todas",
    "rol": "resena",
-   "estado": "ok",
-   "detalle": "",
-   "paginas": 2,
-   "items": 18
+   "estado": "vacia",
+   "detalle": "vacía: HTTP 200, 7628 bytes, 0 entradas, 0 sin patrón",
+   "paginas": 1,
+   "items": 0
   },
   "folking": {
    "nombre": "Folking.com – reseñas (folk)",
@@ -752,37 +762,26 @@
    "rol": "resena",
    "estado": "ok",
    "detalle": "",
-   "paginas": 14,
+   "paginas": 13,
    "items": 11
   }
  },
  "musicbrainz": {
-  "consultas": 502,
+  "consultas": 2904,
+  "llamadas_reales": 2903,
+  "desde_cache": 1,
   "bloqueado": null
  },
  "bandcamp": {
-  "paginas": 109,
+  "paginas": 525,
   "bloqueado": null
  },
- "peticiones": 15044,
+ "peticiones": 19063,
  "hosts_bloqueados": {
   "pastemagazine.com": "pastemagazine.com: cabecera cf-mitigated: challenge"
  },
  "menciones": {
-  "total": 4824,
-  "sin_pareja": 3263
- },
- "etiquetas_extra": {
-  "discos_sin_subgenero": 6403,
-  "con_subgenero_tras_extra": 963,
-  "consultas": {
-   "deezer": 745,
-   "discogs": 133,
-   "theaudiodb": 1205,
-   "tidal": 84,
-   "wikidata": 4
-  },
-  "bloqueos": {},
-  "lastfm_sin_clave": true
+  "total": 5008,
+  "sin_pareja": 3763
  }
 }

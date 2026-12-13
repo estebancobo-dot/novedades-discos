@@ -1,1 +1,0 @@
-{"url": "https://www.wikidata.org/w/api.php?format=json&action=wbsearchentities&search=abstract+folk&language=en&type=item&limit=7", "estado": 200, "texto": "{\"searchinfo\":{\"search\":\"abstract folk\"},\"search\":[],\"success\":1}"}

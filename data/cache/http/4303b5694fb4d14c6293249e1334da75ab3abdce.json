@@ -1,1 +1,0 @@
-{"url": "https://www.wikidata.org/w/api.php?format=json&action=wbsearchentities&search=alternative+ska&language=en&type=item&limit=7", "estado": 200, "texto": "{\"searchinfo\":{\"search\":\"alternative ska\"},\"search\":[],\"success\":1}"}
