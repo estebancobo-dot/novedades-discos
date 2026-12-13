@@ -1981,6 +1981,12 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X161
+- id: X162
+  texto: 'N9.103-5.1: la página del artista enseña lo que ya recoge el código (final de la trayectoria, género, miembros, miembro de, colaboraciones, biografía con crédito a Wikipedia y CC BY-SA, oyentes y alias); cada bloque existe solo si hay dato'
+  origen: 'docs/web.md «Página de artista»; data/tareas.yaml (N9.103-5.1)'
+  capa: web
+  comprobaciones:
+  - web:X162
 - id: P15
   texto: 'Cada fuente activa aporta algo propio (discos que ninguna otra tiene) y su lectura llega al inicio de la ventana; si no, se avisa para decidir si se apaga o se amplía'
   origen: data/tareas.yaml (N9.87), docs/arquitectura.md (N9.81-D, D.5)
