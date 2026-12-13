@@ -783,5 +783,30 @@
  "menciones": {
   "total": 5008,
   "sin_pareja": 3763
+ },
+ "etiquetas_extra": {
+  "discos_sin_subgenero": 6718,
+  "con_subgenero_tras_extra": 1437,
+  "consultas": {
+   "wikidata": 567,
+   "deezer": 5828,
+   "discogs": 1295,
+   "theaudiodb": 1205,
+   "tidal": 95
+  },
+  "llamadas_reales": {
+   "wikidata": 564,
+   "deezer": 5801,
+   "discogs": 1160,
+   "theaudiodb": 1205,
+   "tidal": 95
+  },
+  "desde_cache": {
+   "discogs": 135,
+   "deezer": 27,
+   "wikidata": 3
+  },
+  "bloqueos": {},
+  "lastfm_sin_clave": true
  }
 }
