@@ -87,3 +87,23 @@ def test_d11_una_fase_critica_que_falla_sigue_parando(tmp_path, monkeypatch):
 def test_r8_el_user_agent_dice_bot_y_lleva_url():
     ident = cargar_config()["identificacion"]
     assert "bot" in ident["user_agent"].lower() and "bot" in ident["user_agent_musicbrainz"].lower()
+
+
+def test_lectura_guardada_conserva_leidas_duplicados_anteriores_y_aviso(tmp_path):
+    """N9.102-1b: lo que la lectura ya sabe de la fuente sobrevive a la caché de lecturas (si no, estado_fuentes queda sin datos)."""
+    from scraper.lectores import ResultadoFuente
+    from scraper.recoger import cargar_lectura, guardar_lectura
+    r = ResultadoFuente("x", "ok", "d", 2, [], "fecha", None, duplicados=3, aviso="falta marcador", leidas=40, anteriores=5)
+    guardar_lectura(str(tmp_path), r, "h")
+    g = cargar_lectura(str(tmp_path), "x", "h", 30)
+    assert (g.leidas, g.duplicados, g.anteriores, g.aviso) == (40, 3, 5, "falta marcador")
+
+
+def test_robots_de_busca_por_host_sin_www():
+    from scraper.recoger import robots_de
+
+    class N:
+        robots_info = {"ejemplo.com": {"estado": 200}}
+    assert robots_de(N(), "https://www.ejemplo.com/x") == {"estado": 200}
+    assert robots_de(N(), "https://otra.com") is None
+    assert robots_de(N(), None) is None

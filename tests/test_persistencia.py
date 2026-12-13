@@ -352,7 +352,7 @@ def test_la_cache_http_caduca_por_su_fecha_interna_no_por_el_mtime(nav):
     nav.sesion = _Sesion(["nuevo"])
     r = nav.get(url)
     assert r.texto == "nuevo" and not r.desde_cache and nav.sesion.llamadas == 1
-    assert json.load(open(p))["fecha"] > (dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=1)).isoformat(), "la copia nueva lleva fecha"
+    assert nav.registro_guardado(url)["fecha"] > (dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=1)).isoformat(), "la copia nueva lleva fecha"
 
 
 def test_una_pagina_reciente_se_sirve_aunque_el_fichero_parezca_antiguo(nav):
@@ -513,3 +513,20 @@ def test_a7_metricas_de_carga_guardan_historico_y_cuentan_ficheros_nuevos(tmp_pa
     pipeline.registrar_metricas(dict(est, inicio="2026-12-14T00:00:00+00:00"), cfg, maximo=2)
     ej = json.load(open(destino))["ejecuciones"]
     assert len(ej) == 2 and ej[-1]["inicio"].startswith("2026-12-14")
+
+
+def test_metricas_por_servicio_e_identidad_de_ejecucion(tmp_path, monkeypatch):
+    """N9.102-1a/1d: las métricas llevan red y caché por web, y cada estado dice qué carga (id y rama) lo escribió."""
+    from scraper import pipeline
+    monkeypatch.setenv("GITHUB_RUN_ID", "123")
+    monkeypatch.setenv("GITHUB_RUN_ATTEMPT", "2")
+    monkeypatch.setenv("GITHUB_REF_NAME", "datos")
+    ident = pipeline.identidad_ejecucion("completa")
+    assert (ident["id"], ident["rama"], ident["modo"]) == ("123-2", "datos", "completa")
+    estado = {"modo": "completa", "inicio": "2026-12-13T00:00:00+00:00", "terminada": True, "ejecucion": ident, "fases": {
+        "recoger": {"estado": "hecha", "segundos": 10, "servicios": {"a.com": {"red": 5, "cache": 1}}},
+        "enriquecer": {"estado": "hecha", "segundos": 4, "servicios": {"a.com": {"red": 2, "304": 3}, "b.org": {"cache": 7}}}}}
+    reg = pipeline.registrar_metricas(estado, {"rutas": {"metricas_carga": str(tmp_path / "m.json")}})
+    assert reg["servicios"]["a.com"] == {"red": 7, "cache": 1, "304": 3}
+    assert (reg["llamadas_red"], reg["llamadas_cache"]) == (7, 11)
+    assert reg["ejecucion"]["id"] == "123-2" and reg["fases"]["recoger"]["servicios"]["a.com"]["red"] == 5

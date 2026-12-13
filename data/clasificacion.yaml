@@ -1,0 +1,59 @@
+# Política de clasificación (N9.102-2.5, 13-dic-2026): TODOS los pesos y umbrales con los que scraper/clasificar.py decide
+# subgéneros y familias. En el código no hay ninguna cifra de estas: si falta una clave, falla en voz alta.
+# Lo musical (subgéneros, alias, genéricas, géneros ajenos) sigue en data/taxonomia.yaml. Los subgéneros nuevos NUNCA se
+# crean aquí: se proponen (data/taxonomia_propuesta.yaml).
+# Orden de prioridad de `reglas`: lo que ponga data/taxonomia.yaml → reglas (útil en pruebas) > este fichero.
+
+# Cómo se decide: «puntos» (suma de pesos por origen, el de producción) | «evidencias» (fuentes distintas, N9.102-2.6: todavía
+# sin implementar; pedirlo falla a propósito). No se cambia el valor sin pasar la muestra data/revision_clasificacion.csv:
+# medida del 13-dic-2026 con el modelo «puntos» = ver docs/arquitectura.md, sección N9.102-2.
+modelo: puntos
+
+reglas:
+  max_subgeneros: 4
+  # Un subgénero secundario necesita al menos esta parte de los puntos del principal (0,5 = la mitad): una etiqueta suelta
+  # de MusicBrainz ("classic rock" en un disco de black metal) no basta. Medido con la muestra de referencia: de 37 a 41 de 45 bien.
+  apoyo_minimo_relativo: 0.5
+  # Puntos de cada etiqueta según de dónde viene (fuente = la web que anuncia o reseña el disco).
+  pesos_origen: {fuente: 3, discogs: 3, bandcamp: 2, musicbrainz_top: 2, musicbrainz: 1, descripcion: 2,
+                 categoria: 1, wikidata: 2, lastfm: 2, itunes: 1, deezer: 2, theaudiodb: 1}
+  # Etiquetas de MusicBrainz que se miran (están ordenadas por votos) y cuántas cuentan como «principales» (origen musicbrainz_top).
+  max_etiquetas_musicbrainz: 8
+  musicbrainz_top_n: 3
+  # Géneros ajenos (taxonomia.yaml → generos_ajenos): si su peso llega a `ajenos_ratio` veces el del mejor subgénero propio y a
+  # `ajenos_min` puntos, el disco se queda sin subgéneros (medido el 11-dic en 13.013 discos: 198 afectados).
+  ajenos_ratio: 1.5
+  ajenos_min: 4
+  # En descripciones de texto libre solo se buscan alias de 2+ palabras o con guion (evita «western Pennsylvania»).
+  alias_en_texto_min_palabras: 2
+  # Etiquetas genéricas que, con peso fuerte (>= generica_fuerte_min_peso), suman su familia aunque el disco ya tenga otras.
+  genericas_suman_familia: [country, blues]
+  generica_fuerte_min_peso: 2
+  # Troceo de etiquetas compuestas, largo máximo para apuntar una etiqueta desconocida y desempate de subgéneros con los mismos puntos.
+  etiqueta_largo_max: 40
+  separadores_etiqueta: '\s*(?:,|;|/| and | & |\+)\s*'
+  desempate: alfabetico           # alfabetico | orden_taxonomia
+
+# Evidencia guardada por disco (N9.102-2.3): qué etiqueta, de qué fuente y con qué peso apoya cada decisión.
+evidencia:
+  guardar: true
+  max_por_disco: 12
+
+# Por qué un disco se queda sin subgénero (campo `motivo_sin_subgenero`; null si tiene alguno). Es el contrato que leerá validar (2.4).
+motivos_sin_subgenero:
+  ajenos: "Predominan géneros fuera de nuestro alcance (k-pop, hip hop, edm…)"
+  solo_genericas: "Solo etiquetas genéricas de familia (blues, metal, country music…): sabemos la familia, no el subgénero"
+  sin_etiquetas: "Ninguna fuente trae etiquetas ni descripción con género"
+  sin_reconocer: "Hay etiquetas, pero ninguna se reconoce como género nuestro (ruido, nombres, géneros fuera de la taxonomía)"
+  baja_confianza: "Reservado al modelo «evidencias»: hay candidatos pero ninguno llega al umbral"
+
+# Mapeo de etiquetas (data/mapeo_etiquetas.csv): tipos y confianza (N9.102-2.1/2.2).
+mapeo:
+  tipos: [subgenero, generica, ajeno, entidad, ruido, ninguno, pendiente]
+  # Confianza por origen = acierto MEDIDO frente a lo que clasificó Claude (docs/arquitectura.md N9.102-2): llm 71,7 %, palabras 88 %.
+  # Sin medir (regla, wikidata) se deja vacía: «desconocida», no inventada. La genérica exacta de la taxonomía es 1,0 (es la propia taxonomía).
+  confianza_por_origen: {llm: 0.72, palabras: 0.88, taxonomia: 1.0}
+  # Lo que dio el LLM con confianza menor se rehace (vuelve a «pendiente») en la siguiente pasada de mapear.
+  rehacer_bajo: 0.6
+  # Una etiqueta «ninguno» cuya cadena en Wikidata pasa por una genérica de familia (American metal → metal music) es genérica de esa familia.
+  generica_por_cadena_wikidata: true

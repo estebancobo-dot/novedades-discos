@@ -27,6 +27,7 @@ import urllib.parse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
+from .cache_almacen import registro_guardado
 from .config import RAIZ, cargar_config, ruta
 from .http import Bloqueado, Navegador, Prohibido, guardar_json
 
@@ -55,13 +56,9 @@ def _leer_json(p: str, defecto):
 
 def _cache_http(nav: Navegador, url: str) -> dict | None:
     """La respuesta guardada de una petición anterior (sin mirar su edad)."""
-    p = nav._ruta_cache(url)
-    if not os.path.exists(p):
-        return None
+    r = registro_guardado(nav, url)
     try:
-        with open(p, encoding="utf-8") as f:
-            r = json.load(f)
-        return json.loads(r["texto"]) if r.get("estado") == 200 else None
+        return json.loads(r["texto"]) if r and r.get("estado") == 200 else None
     except (ValueError, KeyError, TypeError):
         return None
 

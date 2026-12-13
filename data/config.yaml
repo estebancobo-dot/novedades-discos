@@ -7,19 +7,37 @@ ventana:
   meses_adelante: 6       # ...y anunciados hasta dentro de N meses ("próximamente")
   anios_completos: [2025, 2026] # años enteros que se recogen además de los últimos N meses
 
+# N9.102-P3: UNA regla de caducidad por servicio (antes cinco relojes sueltos: peticiones.cache_horas, cache_404_horas,
+# recogida.dias/dispersion/factor_reintento_musicbrainz). Es la única fuente: lo demás (recogida.*) apunta aquí con anclas YAML.
+# Pendientes de pasar aquí (siguen en su sitio): Deezer 7 días, discografía de artistas 60, biografías 180 (ver arquitectura N9.102-3).
+caducidad:
+  http:
+    horas: 20                       # una página 200 vale este tiempo; pasado, se revalida (ETag/Last-Modified) o se vuelve a pedir
+    horas_404: 20                   # N9.81-F3-12/F3-44: los 404 (p. ej. la lista de un año sin publicar) se recuerdan este tiempo
+  musicbrainz:
+    no_encontrado_dias: &mb_dias 10     # «no encontrado»: se vuelve a buscar pasados N días…
+    dispersion_dias: &mb_disp 10        # …+ 0..N fijos por disco (A10/R3: que no caduquen todos a la vez)
+    factor_max: &mb_factor 4            # …y cada «no encontrado» seguido de otro duplica la espera hasta ×N (1 = como antes)
+    # Si se buscó con el índice del volcado cargado, «no encontrado» no caduca por días: vale hasta el volcado siguiente (musicbrainz.py)
+
+# N9.102-P3: cachés conectadas al almacén SQLite (scraper/almacen.py, scraper/cache_almacen.py). `activo: false` = ficheros como antes.
+almacen:
+  activo: true
+  caches: [http, musicbrainz]       # solo estas dos de momento
+
 recogida:
   # En la ejecución semanal (--incremental) solo se releen las páginas de los
   # últimos N días; lo recogido antes se conserva mientras siga en la ventana.
   dias_relectura_incremental: 21
   descubrir_en_listas_anuales: true   # las listas de fin de año del año en curso también aportan discos
   # MusicBrainz: si un disco no aparece, se vuelve a buscar pasados N días.
-  dias_reintento_musicbrainz: 10
+  dias_reintento_musicbrainz: *mb_dias        # P3: sale de `caducidad.musicbrainz` (arriba)
   creditos_por_ejecucion: 300         # N9.100: discos ya completados a los que se piden los créditos (productor, músicos) una vez; tope por carga
   # Dispersión fija por disco (A10/R3): cada «no encontrado» caduca a los 10 + (0..N) días según su clave, para que los de un mismo
   # día no vuelvan todos a la vez (≈ 7.000 búsquedas = 2-4 h de espera). 0 = sin dispersión.
-  dispersion_reintento_musicbrainz: 10
+  dispersion_reintento_musicbrainz: *mb_disp
   # N9.81-H: un «no encontrado» que vuelve a no encontrarse espera el doble (10-20 días, 20-40, 40-80…) hasta ×4. 1 = como antes.
-  factor_reintento_musicbrainz_max: 4
+  factor_reintento_musicbrainz_max: *mb_factor
   # A22: una fuente que da menos de esta fracción de la media de sus últimas lecturas se avisa como posible caída/cambio de formato.
   caida_fuente: {lecturas_historial: 4, fraccion_minima: 0.5, minimo_media: 10}
   # A18: si tantas fuentes quedan «caídas» (red sin respuesta) la recogida termina PARCIAL (código 75) tras escribir lo leído.
@@ -73,7 +91,7 @@ peticiones:
     - https://data.metabrainz.org/pub/musicbrainz/data/fullexport/   # volcados oficiales de MusicBrainz (universo.py)
     - https://api.listenbrainz.org/1/explore/   # https://listenbrainz.readthedocs.io/en/latest/users/api/explore.html (fresh-releases)
     - https://itunes.apple.com/search   # API de búsqueda de iTunes (Apple)
-  cache_horas: 20                # no repetir la misma petición en este tiempo
+  # cache_horas y cache_404_horas pasaron a `caducidad.http` (P3)
   reintentos_503: 5              # MusicBrainz responde 503 cuando está saturado
   # N9.84/A21: reintentos y esperas de scraper/http.py (antes escritos en el código)
   reintentos_red: 2              # fallos de conexión por URL antes de rendirse
@@ -90,8 +108,6 @@ peticiones:
   cortacircuitos_fallos: 5
   cortacircuitos_por_host: {musicbrainz.org: 30}   # MusicBrainz da 503 por rachas y es la fuente crítica: más margen
   retroceso_aleatorio: 0.25      # hasta un 25 % más de espera al azar (evita que todos los hilos reintenten a la vez)
-  # N9.81-F3-12/F3-44: los 404 (p. ej. la lista de un año aún sin publicar) se recuerdan este tiempo
-  cache_404_horas: 20
   # N9.81-F3-02: dominio suspendido o redirigido a otro dominio = fuente caída (error), nunca datos
   caida_patrones_url: ["suspendedpage.cgi", "/cgi-sys/"]
   caida_redireccion_otro_dominio: true
@@ -272,9 +288,13 @@ rutas:
   discos: data/discos.json             # lo que publica la web
   descartados: data/descartados.json
   estado_fuentes: data/estado_fuentes.json
+  busqueda_inversa_resumen: data/busqueda_inversa.json   # N9.102-1a: resumen y últimas ejecuciones de la búsqueda inversa (rama datos)
+  cache_busqueda_inversa: data/cache/busqueda_inversa.json
   cache_http: data/cache/http
   cache_lecturas: data/cache/lecturas  # lo leído de cada fuente (para reanudar)
-  cache_musicbrainz: data/cache/musicbrainz.json
+  cache_musicbrainz: data/cache/musicbrainz.json   # caché ANTIGUA: con almacen.activo solo se lee una vez para importarla
+  almacen: data/novedades.db           # N9.102-P3: almacén SQLite (WAL); MusicBrainz y, luego, el resto de datos
+  almacen_http: data/cache/http/almacen.db   # N9.102-P3: páginas HTTP aparte (GB; fuera de git, viaja con la caché de Actions)
   cache_bandcamp: data/cache/bandcamp.json
   cache_etiquetas_extra: data/cache/etiquetas_extra.json
   listas_anuales: data/listas_anuales.json   # listas de fin de año (lo mejor de cada año)
@@ -343,7 +363,7 @@ persistencia:
   codigo_parcial: 75             # código de salida del pipeline cuando se para por tiempo (EX_TEMPFAIL): no es éxito ni fallo
   punto_control:
     cada_minutos: 30             # subida periódica de las cachés pequeñas mientras una fase sigue en marcha
-    caches: [cache_musicbrainz, cache_etiquetas_extra, cache_bandcamp]   # claves de `rutas`
+    caches: [almacen, cache_musicbrainz, cache_etiquetas_extra, cache_bandcamp, cache_busqueda_inversa]   # claves de `rutas`
     espera_parada_seg: 90        # tras TERM, lo que se espera a que la fase vacíe sus cachés antes de matarla
     vaciado_seg: 20              # lo que tarda como máximo cada fase en vaciar sus cachés al recibir TERM
 
@@ -455,7 +475,7 @@ web:
 # workflow publicar-rama.yml). Se fusiona solo si todas estas fases cumplen todos sus requisitos, salvo los aceptados.
 publicacion:
   fases: [W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12]
-  datos_de_la_rama: ["data/*.json", "data/*/*.json", "data/mapeo_etiquetas.csv", "site/data/*", "site/data/*/*", "site/rss/*", "site/cal/*", "site/d/*", "site/a/*", "docs/estado.md",
+  datos_de_la_rama: ["data/*.json", "data/novedades.db", "data/*/*.json", "data/cache/busqueda_inversa.json", "data/busqueda_inversa.json", "data/mapeo_etiquetas.csv", "site/data/*", "site/data/*/*", "site/rss/*", "site/cal/*", "site/d/*", "site/a/*", "docs/estado.md",
     "docs/validacion.md", "docs/informe.md", "docs/auditoria-mensajes.md", "docs/capturas/*", "docs/capturas/*/*",
     "site/img/*", "site/img/*/*"]     # al unir main, estos conflictos los gana la rama
   aceptados: []

@@ -41,11 +41,27 @@ def vaciar_todo(tope_seg: float) -> int:
                 hechos.append(f)
             except Exception as e:                      # noqa: BLE001  (parar bien importa más que un vaciado fallido)
                 print(f"(punto de control: un vaciado falló: {type(e).__name__}: {e})", flush=True)
+        try:                                            # N9.102-P3: el fichero del almacén (SQLite WAL) queda completo por sí solo
+            from . import almacen
+            almacen.checkpoint_todos()
+        except Exception as e:                          # noqa: BLE001
+            print(f"(punto de control: checkpoint del almacén falló: {type(e).__name__}: {e})", flush=True)
 
     hilo = threading.Thread(target=tarea, daemon=True)
     hilo.start()
     hilo.join(tope_seg)
     return len(hechos)
+
+
+def preparar_copia(config: dict | None = None) -> bool:
+    """N9.102-P3: antes de que el orquestador meta el fichero del almacén en un commit: pasa su WAL al fichero principal (checkpoint
+    TRUNCATE desde otra conexión, sin parar a la fase que lo tiene abierto). Un SQLite en modo WAL copiado a secas puede perder lo
+    último que está en el `-wal`. Devuelve si había fichero y se pudo."""
+    from . import almacen
+    from .config import cargar_config, ruta
+    config = config if config is not None else cargar_config()
+    p = ruta((config.get("rutas") or {}).get("almacen") or "data/novedades.db")
+    return almacen.checkpoint_fichero(p)
 
 
 def _config_parada() -> tuple[int, float]:
@@ -104,6 +120,8 @@ def instalar_metricas(destino: str) -> None:
 
 def ejecutar(modulo: str, args: list[str]) -> None:
     instalar_manejador()
+    from . import almacen
+    almacen.registrar_atexit()                           # al terminar la fase: checkpoint y cierre de los almacenes abiertos
     if os.environ.get("NOVEDADES_METRICAS_FASE"):
         instalar_metricas(os.environ["NOVEDADES_METRICAS_FASE"])
     sys.argv = [modulo.replace(".", "/") + ".py", *args]

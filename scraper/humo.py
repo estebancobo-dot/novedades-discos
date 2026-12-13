@@ -267,13 +267,38 @@ def guardar_en_rama(config: dict, h: dict) -> bool:
     return r.returncode == 0
 
 
+# ----------------------------------------------------------------------------------------------- guarda del código probado
+CODIGO_PROBADO = ("scraper", "data/config.yaml", "data/fuentes.yaml")      # lo que tiene que ser EXACTAMENTE el de la rama que se prueba
+
+
+def comprobar_codigo(config: dict, sha: str | None, raiz: str = RAIZ) -> list[str]:
+    """Guarda de arranque (13-dic-2026: la prueba corrió con el código viejo de `datos` y leyó ~80 fuentes durante 32 min sin que nadie lo notara).
+    Devuelve los problemas (vacía = bien): falta `humo` en la config, o, si el workflow da el SHA de la rama que se prueba
+    (HUMO_CODIGO_SHA), el árbol de scraper/ y de la config no es idéntico al de ese SHA."""
+    problemas = []
+    if not config_humo(config):
+        problemas.append("falta la sección `humo` en data/config.yaml: no es la configuración de la rama que se prueba")
+    if sha:
+        r = subprocess.run(["git", "diff", "--quiet", sha, "--", *CODIGO_PROBADO], cwd=raiz, capture_output=True, text=True)
+        if r.returncode == 1:
+            problemas.append(f"el código en disco (scraper/, data/config.yaml, data/fuentes.yaml) NO es el de la rama probada ({sha[:10]})")
+        elif r.returncode != 0:
+            problemas.append(f"no se pudo comparar el código con {sha[:10]}: {(r.stderr or '').strip()[:200]}")
+    return problemas
+
+
 # ----------------------------------------------------------------------------------------------- ejecución
 def ejecutar(args: list[str]) -> int:
     from . import pipeline as P
     config0 = cargar_config()
     h = config_humo(config0)
-    if not h:
-        print("Falta la sección `humo` en data/config.yaml.", flush=True)
+    sha = os.environ.get("HUMO_CODIGO_SHA") or None
+    print(f"== HUMO: código {sha[:10] if sha else 'local (sin SHA dado)'} · sección humo en la config: {'sí' if h else 'NO'}", flush=True)
+    problemas_codigo = comprobar_codigo(config0, sha)
+    if problemas_codigo:
+        for t in problemas_codigo:
+            print(f"!! {t}", flush=True)
+        print("!! Se para antes de leer nada: la prueba de humo tiene que usar el código y la config de la rama que se prueba.", flush=True)
         return 2
     rama = h.get("rama") or "datos-humo"
     if "--subir-humo" in args and (rama in RAMAS_PROHIBIDAS or not rama.startswith("datos-humo")):
