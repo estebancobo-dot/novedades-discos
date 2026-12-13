@@ -2,12 +2,14 @@
 #   lee:     lo que debe haber en el almacén, y no vacío, ANTES de ejecutar la fase  (almacen.exigir(fase))
 #   escribe: lo que debe haber quedado DESPUÉS de ejecutarla                         (almacen.verificar(fase))
 # Cada elemento es  tabla:<disco|candidato|descartado>  o  cache:<espacio>.
-# BORRADOR: sale de las rutas de data/config.yaml y del orden de scraper/pipeline.py; las fases aún no lo usan (P3+).
-# Se ajusta fase a fase al conectarlas, y tests/test_almacen.py comprueba que cada fase del pipeline tiene contrato.
+# N9.102-P4: recoger, enriquecer, criticas, busqueda_inversa y clasificar ya lo usan (scraper/datos_io.py: preparar al empezar, terminar al acabar).
+# El resto sigue siendo borrador hasta conectarlas. tests/test_almacen.py comprueba que cada fase del pipeline tiene contrato.
+# Contrato REAL de las conectadas: `descartado` no se exige ni se verifica (una carga pequeña puede no descartar nada y no es un fallo);
+# criticas y busqueda_inversa escriben `candidato` (reseñas nuevas), no una caché del almacén.
 fases:
   recoger:          {lee: [],                                  escribe: [tabla:candidato]}
   enriquecer:       {lee: [tabla:candidato],                   escribe: [tabla:candidato]}
-  criticas:         {lee: [tabla:candidato],                   escribe: [cache:criticas_wikipedia]}
+  criticas:         {lee: [tabla:candidato],                   escribe: [tabla:candidato]}
   busqueda_inversa: {lee: [tabla:candidato],                   escribe: [tabla:candidato]}
   clasificar:       {lee: [tabla:candidato],                   escribe: [tabla:disco]}
   mapear:           {lee: [tabla:disco],                       escribe: [tabla:disco]}

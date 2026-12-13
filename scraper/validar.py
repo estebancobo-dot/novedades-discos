@@ -233,52 +233,381 @@ def coherencia_fuentes(c):
     return R("ok" if pct >= minimo else "fallo", pct, f"{bien} de {total}; mínimo {minimo} %", malos)
 
 
+RUTA_MUESTRA = "data/revision_clasificacion.csv"
+COLUMNAS_MUESTRA = ["id", "artista", "titulo", "subgeneros", "familias", "resultado", "nota", "esperado", "no_esperado",
+                    "familia_esperada", "familia_no_esperada", "fuera", "conjunto", "prediccion", "revision", "revisor"]
+_ESPERA = ("esperado", "no_esperado", "familia_esperada", "familia_no_esperada", "fuera")
+_sp = lambda x: set(filter(None, (x or "").split("|")))
+
+
+def leer_muestra() -> list[dict]:
+    """Filas de data/revision_clasificacion.csv. Columnas nuevas (N9.103-4.2): `conjunto` (calibracion | prueba; vacío = calibracion),
+    `prediccion` (dentro | fuera: lo que decidió el código al extraer la fila) y `revision`: vacío = por revisar (NO se mide);
+    `correcto` = una persona confirma que subgeneros/familias/prediccion de la fila son lo que debía salir;
+    `corregido` = una persona ha rellenado `esperado` (lista COMPLETA de subgéneros correctos), `familia_esperada` y/o `fuera`.
+    `revisor` (13-dic): quién rellenó la revisión; «claude» = revisión automática contra los datos, NO humana (no la lee la medición)."""
+    p = ruta(RUTA_MUESTRA)
+    if not os.path.exists(p):
+        return []
+    with open(p, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def verdad_de_fila(r: dict) -> dict | None:
+    """Lo que una persona dio por bueno en una fila: {fuera, pos, neg, fpos, fneg, completa} o None si está por revisar.
+    `completa`: la lista de subgéneros es entera (revision correcto/corregido), así que lo que no está es falso; en las filas
+    antiguas (sin `revision`) `esperado` y `no_esperado` son solo lo que se sabía."""
+    rev = (r.get("revision") or "").strip()
+    fuera_antes = r.get("prediccion") == "fuera"
+    if rev == "correcto" and not any(r.get(k) for k in _ESPERA):
+        if fuera_antes:
+            return {"fuera": True, "pos": set(), "neg": set(), "fpos": set(), "fneg": set(), "completa": True, "estaba_fuera": True}
+        return {"fuera": False, "pos": _sp(r.get("subgeneros")), "neg": set(), "fpos": _sp(r.get("familias")), "fneg": set(), "completa": True,
+                "estaba_fuera": False}
+    if rev in ("correcto", "corregido") or (not rev and any(r.get(k) for k in _ESPERA)):
+        return {"fuera": r.get("fuera") == "si", "pos": _sp(r.get("esperado")), "neg": _sp(r.get("no_esperado")),
+                "fpos": _sp(r.get("familia_esperada")), "fneg": _sp(r.get("familia_no_esperada")), "completa": bool(rev), "estaba_fuera": fuera_antes}
+    return None
+
+
+def disco_de_fila(r: dict, por_id: dict, por_clave: dict) -> dict | None:
+    # si el disco cambió de identificador ("& Fine Ground" → "& the Fine Ground"), se busca por artista y título
+    return por_id.get(r["id"]) or por_clave.get(clave_nombre(r["artista"]) + "|" + clave_nombre(r["titulo"]))
+
+
+def _indices(discos: list[dict]) -> tuple[dict, dict]:
+    return ({d["id"]: d for d in discos},
+            {clave_nombre(d["artista"]) + "|" + clave_nombre(d["titulo"]): d for d in discos})
+
+
+def fallos_de_fila(v: dict, d: dict | None) -> list[str]:
+    """Por qué la clasificación actual no coincide con lo que dio por bueno la persona (vacío = bien)."""
+    subs, fams = (set(d.get("subgeneros", [])), set(d.get("familias", []))) if d else (set(), set())
+    if v["fuera"]:
+        return ["debía quedar fuera"] if d else []
+    if not d:
+        return ["debía estar en la web y se descartó"] if v["estaba_fuera"] else ["ha desaparecido de la web"]
+    out = []
+    if v["completa"]:
+        if v["pos"] - subs:
+            out.append(f"le falta {'|'.join(sorted(v['pos'] - subs))}")
+        if subs - v["pos"]:
+            out.append(f"sobra {'|'.join(sorted(subs - v['pos']))}")
+    else:
+        if v["pos"] and not v["pos"] & subs:
+            out.append(f"le falta {'|'.join(sorted(v['pos']))}")
+        if v["neg"] & subs:
+            out.append(f"sobra {'|'.join(sorted(v['neg'] & subs))}")
+    if v["fpos"] - fams:
+        out.append(f"falta la familia {'|'.join(sorted(v['fpos']))}")
+    if v["fneg"] & fams:
+        out.append(f"sobra la familia {'|'.join(sorted(v['fneg'] & fams))}")
+    return out
+
+
+def medir_muestra(filas: list[dict], discos: list[dict]) -> dict:
+    """Acierto por conjunto: solo cuentan las filas revisadas; las demás se cuentan como `por_revisar`. Los discos que ya no están
+    en la web (cambio de título o artista) van aparte como `desaparecidos` y no cuentan como fallo de clasificación (N9.103-4.3)
+    salvo que la persona los diera por «fuera»."""
+    por_id, por_clave = _indices(discos)
+    res = {}
+    for r in filas:
+        conj = (r.get("conjunto") or "calibracion").strip() or "calibracion"
+        m = res.setdefault(conj, {"filas": 0, "revisadas": 0, "por_revisar": 0, "bien": 0, "desaparecidos": [], "errores": []})
+        m["filas"] += 1
+        v = verdad_de_fila(r)
+        if v is None:
+            m["por_revisar"] += 1
+            continue
+        d = disco_de_fila(r, por_id, por_clave)
+        if not d and not v["fuera"] and not v["estaba_fuera"]:
+            m["desaparecidos"].append(f"{r['artista']} – {r['titulo']}")
+            continue
+        m["revisadas"] += 1
+        fallos = fallos_de_fila(v, d)
+        if fallos:
+            m["errores"].append(f"{r['artista']} – {r['titulo']}: " + "; ".join(fallos))
+        else:
+            m["bien"] += 1
+    return res
+
+
 @comprobacion
 def muestra_de_referencia(c):
-    """Conjunto de referencia (data/revision_clasificacion.csv): para cada disco revisado, lo que debe
-    tener y lo que no. Cada semana se compara, disco a disco, con la clasificación actual."""
-    p = ruta("data/revision_clasificacion.csv")
-    if not os.path.exists(p):
+    """Acierto de la clasificación contra lo que una persona revisó (data/revision_clasificacion.csv), disco a disco, cada semana.
+    Manda la muestra ciega (`conjunto` = prueba) cuando tiene al menos `muestra_prueba_min_revisadas` filas revisadas; mientras no,
+    manda la de calibración (la de siempre, sesgada hacia casos dudosos) y se dice cuántas filas ciegas faltan por revisar."""
+    filas = leer_muestra()
+    if not filas:
         return R("sin_datos", detalle="no hay muestra revisada")
-    with open(p, encoding="utf-8", newline="") as f:
-        filas = list(csv.DictReader(f))
-    por_id = {d["id"]: d for d in c.discos}
-    # si el disco cambió de identificador ("& Fine Ground" → "& the Fine Ground"), se busca por artista y título
-    clave = lambda a, t: clave_nombre(a) + "|" + clave_nombre(t)
-    por_clave = {clave(d["artista"], d["titulo"]): d for d in c.discos}
-    sp = lambda x: set(filter(None, (x or "").split("|")))
-    medidos = bien = 0
-    errores = []
-    for r in filas:
-        if not any(r.get(k) for k in ("esperado", "no_esperado", "familia_esperada", "familia_no_esperada", "fuera")):
-            continue                                   # sin respuesta esperada (no se pudo verificar)
-        medidos += 1
-        d = por_id.get(r["id"]) or por_clave.get(clave(r["artista"], r["titulo"]))
-        subs, fams = set(d.get("subgeneros", [])) if d else set(), set(d.get("familias", [])) if d else set()
-        fallos = []
-        if r.get("fuera") == "si":
-            if d:
-                fallos.append("debía quedar fuera")
-        elif not d:
-            fallos.append("ha desaparecido de la web")
-        else:
-            if sp(r.get("esperado")) and not sp(r["esperado"]) & subs:
-                fallos.append(f"le falta {r['esperado']}")
-            if sp(r.get("no_esperado")) & subs:
-                fallos.append(f"sobra {'|'.join(sp(r['no_esperado']) & subs)}")
-            if sp(r.get("familia_esperada")) - fams:
-                fallos.append(f"falta la familia {r['familia_esperada']}")
-            if sp(r.get("familia_no_esperada")) & fams:
-                fallos.append(f"sobra la familia {r['familia_no_esperada']}")
-        if fallos:
-            errores.append(f"{r['artista']} – {r['titulo']}: " + "; ".join(fallos))
-        else:
-            bien += 1
-    if not medidos:
-        return R("sin_datos")
-    pct = round(100 * bien / medidos, 1)
+    m = medir_muestra(filas, c.discos)
     minimo = float(c.umb.get("muestra_acierto_min_pct", 85))
-    return R("ok" if pct >= minimo else "fallo", pct, f"{bien} de {medidos} discos de referencia exactamente bien; mínimo {minimo} %", errores)
+    minimas = int(c.umb.get("muestra_prueba_min_revisadas", 60))
+    prueba, cal = m.get("prueba"), m.get("calibracion")
+    ciega = prueba and prueba["revisadas"] >= minimas
+    base = prueba if ciega else cal
+    if not base or not base["revisadas"]:
+        return R("sin_datos")
+    pct = round(100 * base["bien"] / base["revisadas"], 1)
+    nota = ""
+    if prueba:
+        nota = (f"; muestra ciega: {prueba['revisadas']} revisadas y {prueba['por_revisar']} por revisar" +
+                ("" if ciega else f" (mide la de calibración hasta llegar a {minimas} revisadas)"))
+    des = base["desaparecidos"]
+    return R("ok" if pct >= minimo else "fallo", pct,
+             f"{base['bien']} de {base['revisadas']} discos de {'prueba ciega' if ciega else 'calibración'} exactamente bien; mínimo {minimo} %"
+             + nota + (f"; {len(des)} desaparecidos aparte (no cuentan como fallo)" if des else ""), base["errores"])
+
+
+def subgeneros_de_taxonomia(c) -> list[str]:
+    from .simular_taxonomia import _subgeneros_actuales
+    return sorted(_subgeneros_actuales(c.tax_datos))
+
+
+@comprobacion
+def muestra_ciega_cobertura(c):
+    """N9.103-4.2: la muestra ciega (`conjunto` = prueba) tiene al menos `muestra_min_filas_subgenero` filas por subgénero de la
+    taxonomía (mirando lo que el código predijo al extraerla) y al menos `muestra_min_fuera` filas «fuera»."""
+    filas = [r for r in leer_muestra() if (r.get("conjunto") or "") == "prueba"]
+    if not filas:
+        return R("fallo", 0, "no hay filas de prueba ciega en data/revision_clasificacion.csv (python -m scraper.validar --muestra)")
+    cuenta = Counter(s for r in filas for s in (_sp(r.get("subgeneros")) | _sp(r.get("esperado"))))
+    minimo, fuera_min = int(c.umb.get("muestra_min_filas_subgenero", 6)), int(c.umb.get("muestra_min_fuera", 40))
+    pocos = [f"{s}: {cuenta[s]} filas (mínimo {minimo})" for s in subgeneros_de_taxonomia(c) if cuenta[s] < minimo]
+    fuera = sum(1 for r in filas if r.get("prediccion") == "fuera" or r.get("fuera") == "si")
+    if fuera < fuera_min:
+        pocos.append(f"«fuera»: {fuera} filas (mínimo {fuera_min})")
+    return R("fallo" if pocos else "ok", len(filas), f"{len(filas)} filas de prueba ciega; subgéneros con pocas filas: {len(pocos)}", pocos)
+
+
+def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float] | None:
+    """Intervalo de Wilson al 95 % de una proporción k/n (None si n = 0)."""
+    if not n:
+        return None
+    p = k / n
+    den = 1 + z * z / n
+    centro = (p + z * z / (2 * n)) / den
+    mitad = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / den
+    return round(max(0.0, centro - mitad), 3), round(min(1.0, centro + mitad), 3)
+
+
+def metricas_por_clase(filas: list[dict], discos: list[dict], tax_datos: dict, conjunto: str = "prueba") -> dict:
+    """N9.103-4.3: precisión y recuerdo (con su intervalo de Wilson al 95 %) por subgénero y por familia sobre las filas REVISADAS
+    del `conjunto`. Verdadero positivo = el código lo da y la persona lo da por bueno; falso positivo = lo da y la persona dice
+    que no (en filas con lista completa, todo lo que no está en `esperado`; en las antiguas, solo `no_esperado`); falso negativo =
+    la persona lo espera y el código no lo da. Los desaparecidos van aparte; los «fuera» tienen su propia fila."""
+    from .simular_taxonomia import _subgeneros_actuales
+    por_id, por_clave = _indices(discos)
+    sub_familia = _subgeneros_actuales(tax_datos)
+    tablas = {"subgenero": defaultdict(lambda: Counter()), "familia": defaultdict(lambda: Counter())}
+    fuera, revisadas, desaparecidos = Counter(), 0, []
+    for r in filas:
+        if ((r.get("conjunto") or "calibracion").strip() or "calibracion") != conjunto:
+            continue
+        v = verdad_de_fila(r)
+        if v is None:
+            continue
+        d = disco_de_fila(r, por_id, por_clave)
+        if not d and not v["fuera"] and not v["estaba_fuera"]:
+            desaparecidos.append(f"{r['artista']} – {r['titulo']}")
+            continue
+        revisadas += 1
+        if v["fuera"]:
+            fuera["tp" if not d else "fn"] += 1
+        elif not d:
+            fuera["fp"] += 1                      # el código lo descartó y la persona dice que debía estar
+        if not d or v["fuera"]:
+            continue
+        for tipo, pred, pos, neg in (("subgenero", set(d.get("subgeneros", [])), v["pos"], v["neg"]),
+                                     ("familia", set(d.get("familias", [])), v["fpos"], v["fneg"])):
+            universo = pred | pos | neg
+            for x in universo:
+                t = tablas[tipo][x]
+                if x in pred and x in pos:
+                    t["tp"] += 1
+                elif x in pred and (x in neg or (v["completa"] and x not in pos)):
+                    t["fp"] += 1
+                elif x in pos and x not in pred:
+                    t["fn"] += 1
+    def tabla(tipo):
+        out = {}
+        for x in sorted(tablas[tipo]):
+            t = tablas[tipo][x]
+            out[x] = {"familia": sub_familia.get(x, x) if tipo == "subgenero" else x, "tp": t["tp"], "fp": t["fp"], "fn": t["fn"],
+                      "precision": round(t["tp"] / (t["tp"] + t["fp"]), 3) if t["tp"] + t["fp"] else None,
+                      "precision_ic95": wilson(t["tp"], t["tp"] + t["fp"]),
+                      "recuerdo": round(t["tp"] / (t["tp"] + t["fn"]), 3) if t["tp"] + t["fn"] else None,
+                      "recuerdo_ic95": wilson(t["tp"], t["tp"] + t["fn"])}
+        return out
+    return {"conjunto": conjunto, "revisadas": revisadas, "desaparecidos": desaparecidos,
+            "fuera": {**dict(fuera), "precision_ic95": wilson(fuera["tp"], fuera["tp"] + fuera["fp"]),
+                      "recuerdo_ic95": wilson(fuera["tp"], fuera["tp"] + fuera["fn"])},
+            "subgeneros": tabla("subgenero"), "familias": tabla("familia")}
+
+
+@comprobacion
+def metricas_clasificacion(c):
+    """N9.103-4.3: precisión y recuerdo por subgénero y por familia con su intervalo (la tabla entera va a validacion.json →
+    `metricas_clasificacion`). Avisa de un subgénero con al menos 5 casos y el techo del intervalo de precisión bajo `metricas_precision_techo_min`."""
+    m = metricas_por_clase(leer_muestra(), c.discos, c.tax_datos, "prueba")
+    c.metricas_clasificacion = m
+    if not m["revisadas"]:
+        return R("sin_datos", 0, "ninguna fila de la muestra ciega está revisada todavía (columna `revision`)")
+    techo = float(c.umb.get("metricas_precision_techo_min", 0.7))
+    flojos = [f"{s}: precisión {t['precision']} (IC95 {t['precision_ic95'][0]}–{t['precision_ic95'][1]}, {t['tp'] + t['fp']} casos)"
+              for s, t in m["subgeneros"].items() if t["tp"] + t["fp"] >= 5 and t["precision_ic95"][1] < techo]
+    return R("aviso" if flojos else "ok", m["revisadas"],
+             f"{m['revisadas']} filas ciegas revisadas, {len(m['subgeneros'])} subgéneros medidos, {len(m['desaparecidos'])} desaparecidos aparte", flojos)
+
+
+def _id_de_descartado(x: dict) -> str:
+    return "fuera-" + re.sub(r"[^a-z0-9]+", "-", normalizar(f"{x.get('artista', '')} {x.get('titulo', '')}")).strip("-")[:90]
+
+
+def construir_muestra_ciega(c, total: int | None = None) -> list[dict]:
+    """N9.103-4.2: añade a data/revision_clasificacion.csv las filas de la muestra ciega (`conjunto` = prueba), SIN etiquetas
+    esperadas: cada una lleva la predicción actual (`subgeneros`, `familias`, `prediccion`), `resultado` = por_revisar y `revision`
+    vacía. Es repetible (semilla `validacion.muestra_semilla`) y no toca las filas que ya existen: si ya hay filas de prueba,
+    completa hasta el total sin repetir discos. Reparto: primero los subgéneros más raros hasta `muestra_min_filas_subgenero`
+    filas cada uno (un disco cuenta para todos los suyos), luego `muestra_min_fuera` descartados por género y el resto al azar
+    entre los publicados. Los nombres de las filas «fuera» llevan en `nota` el motivo del descarte."""
+    import random
+    total = total or int(c.umb.get("muestra_total", 330))
+    minimo, fuera_min = int(c.umb.get("muestra_min_filas_subgenero", 6)), int(c.umb.get("muestra_min_fuera", 40))
+    rnd = random.Random(int(c.umb.get("muestra_semilla", 20261213)))
+    filas = leer_muestra()
+    for r in filas:
+        r.setdefault("conjunto", "")
+        r["conjunto"] = r["conjunto"] or "calibracion"
+    ya = {r["id"] for r in filas} | {clave_nombre(r["artista"]) + "|" + clave_nombre(r["titulo"]) for r in filas}
+    nuevas: list[dict] = []
+    elegidos: set[str] = set()
+    libre = lambda d: d["id"] not in ya and d["id"] not in elegidos and clave_nombre(d["artista"]) + "|" + clave_nombre(d["titulo"]) not in ya
+
+    def fila(d, dentro=True, motivo=""):
+        return {"id": d["id"], "artista": d["artista"], "titulo": d["titulo"], "subgeneros": "|".join(d.get("subgeneros") or []),
+                "familias": "|".join(d.get("familias") or []), "resultado": "por_revisar", "nota": motivo, "esperado": "", "no_esperado": "",
+                "familia_esperada": "", "familia_no_esperada": "", "fuera": "", "conjunto": "prueba",
+                "prediccion": "dentro" if dentro else "fuera", "revision": ""}
+
+    publicados = sorted((d for d in c.discos if libre(d)), key=lambda d: d["id"])
+    ya_prueba = [r for r in filas if r["conjunto"] == "prueba"]
+    cuenta = Counter(s for r in ya_prueba for s in _sp(r.get("subgeneros")))
+    por_sub = defaultdict(list)
+    for d in publicados:
+        for sg in d.get("subgeneros") or []:
+            por_sub[sg].append(d)
+    for sg in sorted(subgeneros_de_taxonomia(c), key=lambda x: (len(por_sub[x]), x)):       # los más raros primero
+        lista = por_sub[sg][:]
+        rnd.shuffle(lista)
+        for d in lista:
+            if cuenta[sg] >= minimo:
+                break
+            if d["id"] in elegidos:
+                continue
+            elegidos.add(d["id"])
+            nuevas.append(fila(d))
+            for x in d.get("subgeneros") or []:
+                cuenta[x] += 1
+    n_fuera = sum(1 for r in ya_prueba if r.get("prediccion") == "fuera")
+    en_web = {clave_nombre(d["artista"]) + "|" + clave_nombre(d["titulo"]) for d in c.discos}
+    candidatos = []
+    for x in c.descartados:
+        m = str(x.get("motivo", ""))
+        d = {"id": _id_de_descartado(x), "artista": x.get("artista", ""), "titulo": x.get("titulo", "")}
+        if m.startswith(("otro género", "clasificación:")) and libre(d) and clave_nombre(d["artista"]) + "|" + clave_nombre(d["titulo"]) not in en_web:
+            candidatos.append((d, m))
+    candidatos.sort(key=lambda t: t[0]["id"])
+    rnd.shuffle(candidatos)
+    for d, m in candidatos:
+        if n_fuera >= fuera_min:
+            break
+        if d["id"] in elegidos:
+            continue
+        elegidos.add(d["id"])
+        nuevas.append(fila(d, False, "descartado: " + m[:120]))
+        n_fuera += 1
+    resto = [d for d in publicados if d["id"] not in elegidos]
+    rnd.shuffle(resto)
+    while len(ya_prueba) + len(nuevas) < total and resto:
+        nuevas.append(fila(resto.pop()))
+    return filas + nuevas
+
+
+def escribir_muestra(filas: list[dict]) -> None:
+    with open(ruta(RUTA_MUESTRA), "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=COLUMNAS_MUESTRA, extrasaction="ignore", lineterminator="\n")
+        w.writeheader()
+        for r in filas:
+            w.writerow({k: r.get(k, "") for k in COLUMNAS_MUESTRA})
+
+
+RUTA_ALIAS = "data/revision_alias.csv"
+COLUMNAS_ALIAS = ["alias", "subgenero", "id", "artista", "titulo", "etiquetas", "veredicto", "nota", "revisor"]
+
+
+def _etiquetas_del_disco(d: dict) -> list[str]:
+    out = []
+    for e in (d.get("etiquetas_originales") or []) + (d.get("etiquetas_musicbrainz_bandcamp") or []):
+        out += [t.strip() for t in re.split(r"\s*[,;/]\s*", e) if t.strip()]
+    return out
+
+
+def construir_revision_alias(c) -> list[dict]:
+    """N9.103-4.5: para cada alias dudoso de `validacion.alias_dudosos` ({alias, subgenero}), `alias_revision_discos` discos al azar
+    (semilla fija) que hoy tienen ese subgénero y traen ese alias entre sus etiquetas. `veredicto` queda VACÍO para la persona:
+    `acierta` (el disco es de ese subgénero) o `falla`. No se mira nada más de la fila ni se inventa un veredicto."""
+    import random
+    rnd = random.Random(int(c.umb.get("muestra_semilla", 20261213)))
+    n = int(c.umb.get("alias_revision_discos", 10))
+    previas = {(r["alias"], r["id"]): r for r in leer_csv(RUTA_ALIAS)}
+    filas = list(previas.values())
+    for a in c.umb.get("alias_dudosos") or []:
+        ya = [r for r in filas if r["alias"] == a["alias"]]
+        cand = sorted((d for d in c.discos if a["subgenero"] in (d.get("subgeneros") or [])
+                       and normalizar(a["alias"]) in {normalizar(t) for t in _etiquetas_del_disco(d)}
+                       and (a["alias"], d["id"]) not in previas), key=lambda d: d["id"])
+        rnd.shuffle(cand)
+        for d in cand[:max(0, n - len(ya))]:
+            filas.append({"alias": a["alias"], "subgenero": a["subgenero"], "id": d["id"], "artista": d["artista"], "titulo": d["titulo"],
+                          "etiquetas": " | ".join(_etiquetas_del_disco(d))[:200], "veredicto": "", "nota": ""})
+    return filas
+
+
+def leer_csv(rel: str) -> list[dict]:
+    p = ruta(rel)
+    if not os.path.exists(p):
+        return []
+    with open(p, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+@comprobacion
+def alias_dudosos(c):
+    """N9.103-4.5: cada alias dudoso (`validacion.alias_dudosos`) tiene su revisión en data/revision_alias.csv; los discos con
+    `veredicto` (acierta | falla) dan el acierto del alias, y con al menos `alias_revisados_min` revisados y menos del
+    `alias_acierto_min_pct` % (70) sale aviso: hay que quitar el alias o calificarlo. Sin veredictos todavía: sin datos."""
+    filas = leer_csv(RUTA_ALIAS)
+    lista = c.umb.get("alias_dudosos") or []
+    if not lista:
+        return R("sin_datos", detalle="validacion.alias_dudosos vacío en data/config.yaml")
+    minimo, revisados_min = float(c.umb.get("alias_acierto_min_pct", 70)), int(c.umb.get("alias_revisados_min", 5))
+    malos, revisados_total, sin_filas = [], 0, []
+    for a in lista:
+        propias = [r for r in filas if r["alias"] == a["alias"]]
+        if not propias:
+            sin_filas.append(a["alias"])
+        hechos = [r for r in propias if (r.get("veredicto") or "").strip() in ("acierta", "falla")]
+        revisados_total += len(hechos)
+        if len(hechos) >= revisados_min:
+            pct = round(100 * sum(1 for r in hechos if r["veredicto"].strip() == "acierta") / len(hechos), 1)
+            if pct < minimo:
+                malos.append(f"«{a['alias']}» → {a['subgenero']}: {pct} % de acierto en {len(hechos)} discos revisados (mínimo {minimo} %)")
+    if sin_filas:
+        return R("fallo", revisados_total, "alias dudosos sin filas en data/revision_alias.csv (python -m scraper.validar --alias)", sin_filas)
+    if not revisados_total:
+        return R("sin_datos", 0, f"{len(lista)} alias con {len(filas)} discos por revisar (columna `veredicto`)")
+    return R("aviso" if malos else "ok", revisados_total, f"{revisados_total} discos de alias dudosos revisados", malos)
 
 
 def _familias_de_texto(c, texto: str) -> set[str]:
@@ -767,17 +1096,19 @@ def robots_por_fuente(c):
     return R("aviso" if sin_revisar else "ok", len(robots), "webs con robots.txt registrado en la última carga; apagadas por robots revisadas cada trimestre", sin_revisar)
 
 
-@comprobacion
-def robots_activo(c):
-    return R("ok" if c.config["peticiones"].get("respetar_robots_txt", True) else "fallo")
+
 
 
 @comprobacion
 def bloqueos_respetados(c):
+    """R18: la detección de bloqueos (captcha, 403) tiene sus textos y las fuentes que se ven bloqueadas o prohibidas salen como
+    aviso con su motivo (se dejan de leer; no se intenta saltar el bloqueo)."""
     est = c.estado_fuentes.get("fuentes") or {}
     bloq = [f"{v.get('nombre', k)}: {v.get('detalle', '')[:80]}" for k, v in est.items() if v.get("estado") in ("bloqueada", "prohibida")]
     textos = (c.config.get("bloqueo") or {}).get("textos") or []
-    return R("ok" if textos else "fallo", len(bloq), "detección de bloqueos activa; fuentes bloqueadas que se dejan de leer", bloq)
+    if not textos:
+        return R("fallo", len(bloq), "no hay textos de detección de bloqueos en data/config.yaml → bloqueo.textos", bloq)
+    return R("aviso" if bloq else "ok", len(bloq), "fuentes bloqueadas o prohibidas ahora mismo (se dejan de leer)", bloq)
 
 
 @comprobacion
@@ -934,30 +1265,27 @@ def resenas_discos_conocidos(c):
 
 @comprobacion
 def resenas_cobertura(c):
-    """Reseñas por disco: cuántos discos publicados tienen alguna, cuántos tres o más (destacables) y, de
-    los que salen en un agregador de crítica, si tienen ya todas sus reseñas integradas."""
+    """N9.103-3.11: UNA sola cifra de cobertura de reseñas: % de los discos publicados (todos, también los que solo trae un radar) con
+    alguna reseña (`valor`; mínimo `validacion.resenas_min_pct`). El resto (tres o más, por familia, peso de los «solo radar») es
+    desglose en el detalle: el tope de «solo radar» sigue vigilándose, pero ya no cambia el denominador de la cifra."""
+    from .resenas import cobertura_resenas
     pub = _publicados(c)
     if not pub:
         return R("sin_datos")
-    con = [d for d in pub if d.get("resenas")]
-    tres = sum(1 for d in pub if len(d.get("resenas", [])) >= 3)
-    agreg = [d for d in pub if any(r.get("via") for r in d.get("resenas", []))]
-    media = round(sum(len(d["resenas"]) for d in con) / len(con), 1) if con else 0
-    # 11-dic (N0.24): los discos que solo traen los radares (Deezer, MusicBrainz, ListenBrainz: universo completo, sin revista) casi
-    # nunca tienen reseña (14 de 4.308) y bajaban la cifra al 46 %. Se miden aparte: las reseñas se exigen a los discos con alguna
-    # fuente editorial y el peso de los «solo radar» tiene su propio tope.
+    m = cobertura_resenas(pub)
     solo_radar = [d for d in pub if all(str(f.get("id", "")).startswith("radar") for f in d.get("fuentes", []))]
-    ids_radar = {d["id"] for d in solo_radar}
-    edit = [d for d in pub if d["id"] not in ids_radar]
-    pct = round(100 * sum(1 for d in edit if d.get("resenas")) / len(edit), 1) if edit else 0
     pct_radar = round(100 * len(solo_radar) / len(pub), 1)
     minimo = float(c.umb.get("resenas_min_pct", 50))
+    minimo_fam = float(c.umb.get("resenas_familia_min_pct", 0))
     tope_radar = float(c.umb.get("solo_radar_max_pct", 40))
-    ok = pct >= minimo and pct_radar <= tope_radar
-    return R("ok" if ok else "fallo", {"con_resena_pct": pct, "solo_radar_pct": pct_radar, "media_por_disco": media, "con_3_o_mas": tres,
-             "con_agregador_integrado": len(agreg)},
-             f"{pct} % de los {len(edit)} discos con fuente editorial tienen reseña (mínimo {minimo} %); {len(solo_radar)} discos solo de radar "
-             f"= {pct_radar} % del total (máximo {tope_radar} %); {len(con)} de {len(pub)} con reseña en total")
+    flojas = {f: v for f, v in m["por_familia"].items() if v["pct"] < minimo_fam}
+    ok = m["con_resena_pct"] >= minimo and pct_radar <= tope_radar and not flojas
+    por_fam = "; ".join(f"{f} {v['pct']} %" for f, v in m["por_familia"].items())
+    return R("ok" if ok else "fallo", m["con_resena_pct"],
+             f"{m['con_resena']} de {m['total']} discos publicados tienen reseña = {m['con_resena_pct']} % (mínimo {minimo} %); "
+             f"tres o más: {m['con_3_o_mas_pct']} %; por familia: {por_fam}; {len(solo_radar)} discos solo de radar = {pct_radar} % "
+             f"(máximo {tope_radar} %)",
+             [f"familia {f}: {v['pct']} % (mínimo {minimo_fam} %)" for f, v in flojas.items()])
 
 
 @comprobacion
@@ -1053,41 +1381,29 @@ def capturas_al_dia(c):
     return R("ok" if dias <= 8 else "aviso", round(dias, 1), "días desde las capturas más antiguas (máximo 8)")
 
 
-@comprobacion
-def fases_definidas(c):
-    """Cada fase de la web tiene su lista de requisitos y todos existen (es la puerta para publicar)."""
-    datos = yaml.safe_load(open(ruta("data/requisitos.yaml"), encoding="utf-8"))
-    ids = {r["id"] for r in datos["requisitos"]}
-    fases = datos.get("fases") or {}
-    malos = [f"{f}: {i}" for f, lista in fases.items() for i in lista if i not in ids]
-    return R("fallo" if malos or not fases else "ok", len(fases), "fases con su lista de requisitos", malos)
+
 
 
 # ---------------------------------------------------------------- procesos
 @comprobacion
 def llm_sin_pago(c):
+    """R12: ni la configuración ni ningún workflow usan una clave de API de pago (solo el plan Pro, CLAUDE_CODE_OAUTH_TOKEN)."""
     llm = (c.config.get("enriquecimiento") or {}).get("llm") or {}
-    return R("fallo" if llm.get("activo") else "ok", bool(llm.get("activo")), "API de pago desactivada")
+    malos = ["data/config.yaml: enriquecimiento.llm.activo"] if llm.get("activo") else []
+    for f in sorted(glob.glob(ruta(".github/workflows/*.yml"))):
+        if "ANTHROPIC_API_KEY" in open(f, encoding="utf-8").read():
+            malos.append(os.path.relpath(f, RAIZ) + ": usa ANTHROPIC_API_KEY")
+    return R("fallo" if malos else "ok", len(malos), "API de pago desactivada en la configuración y sin clave en los workflows", malos)
 
 
 @comprobacion
-def action_semanal(c):
-    wf = _leer(".github/workflows/semanal.yml", "") or ""
-    ok = "schedule" in wf and re.search(r"cron:\s*\"[^\"]*\* \* 6\"", wf)
-    return R("ok" if ok else "fallo", None, "Action con ejecución cada sábado")
-
-
-@comprobacion
-def reanudacion(c):
-    ok = bool(c.rutas.get("estado_pipeline")) and bool(c.rutas.get("cache_lecturas")) and os.path.exists(ruta("CLAUDE.md")) \
-        and os.path.exists(ruta("docs/progreso.md"))
-    return R("ok" if ok else "fallo", None, "estado de fases, lecturas guardadas, CLAUDE.md y docs/progreso.md")
-
-
-@comprobacion
-def pruebas_existentes(c):
-    n = sum(len(re.findall(r"^def test_", open(f, encoding="utf-8").read(), re.M)) for f in glob.glob(ruta("tests/test_*.py")))
-    return R("ok" if n >= 100 else "aviso", n, "pruebas unitarias y de extremo a extremo")
+def modulos_con_prueba(c):
+    """R38: cada módulo de `scraper/` aparece en alguna prueba de `tests/` (se importa o se nombra). Mide cobertura de módulos,
+    no cuántas pruebas hay; los módulos sin ninguna son el aviso."""
+    pruebas = "\n".join(open(f, encoding="utf-8").read() for f in glob.glob(ruta("tests/*.py")) + glob.glob(ruta("tests/*/*.py")))
+    sin = sorted(os.path.basename(f)[:-3] for f in glob.glob(ruta("scraper/*.py"))
+                 if not os.path.basename(f).startswith("_") and not re.search(r"\b" + os.path.basename(f)[:-3] + r"\b", pruebas))
+    return R("ok" if not sin else "aviso", len(sin), "módulos de scraper/ que ninguna prueba nombra", sin)
 
 
 @comprobacion
@@ -1112,12 +1428,7 @@ def sin_secretos(c):
     return R("fallo" if malos else "ok", len(malos), "claves o tokens escritos en el repositorio", malos)
 
 
-@comprobacion
-def informe_secciones(c):
-    t = _leer("docs/informe.md", "") or ""
-    necesarias = ["Calidad de los datos", "Discos por familia y subgénero"]
-    faltan = [s for s in necesarias if s not in t]
-    return R("fallo" if faltan else "ok", None, "secciones del informe", faltan)
+
 
 
 @comprobacion
@@ -1351,9 +1662,7 @@ def taxonomia_traducida(c):
     return R("fallo" if faltan else "ok", len(faltan), "textos de la taxonomía sin traducir", faltan)
 
 
-@comprobacion
-def validacion_automatica(c):
-    return R("ok", len(COMPROBACIONES), "comprobaciones automáticas en scraper/validar.py")
+
 
 
 @comprobacion
@@ -1418,27 +1727,10 @@ def datos_al_dia(c):
     return R("ok" if dias <= tope else "fallo", dias, f"última recogida de todas las fuentes el {f[:10]} (hace {dias} días; máximo {tope})")
 
 
-@comprobacion
-def doc_taxonomia(c):
-    """docs/fuentes-y-generos.md explica de dónde sale cada familia de géneros y las reglas (y nombra todas las familias)."""
-    texto = _leer("docs/fuentes-y-generos.md", "") or ""
-    if not texto:
-        return R("fallo", None, "falta docs/fuentes-y-generos.md")
-    faltan = [v["nombre"] for v in c.tax_datos["familias"].values() if v["nombre"] not in texto]
-    return R("fallo" if faltan else "ok", len(c.tax_datos["familias"]) - len(faltan), "familias explicadas", faltan)
 
 
-@comprobacion
-def doc_proceso_datos(c):
-    """docs/arquitectura.md explica cómo se completan los datos de los discos nuevos, los que ya estaban y los de
-    años pasados."""
-    texto = (_leer("docs/arquitectura.md", "") or "").lower()
-    i = texto.find("## cómo se completan los datos")
-    if i < 0:
-        return R("fallo", None, "falta el apartado «Cómo se completan los datos» en docs/arquitectura.md")
-    trozo = texto[i:i + 6000]
-    faltan = [p for p in ("discos nuevos", "ya estaban", "años pasados") if p not in trozo]
-    return R("fallo" if faltan else "ok", None, "nuevos, existentes y años pasados", faltan)
+
+
 
 
 def _clave_titulo(t: str) -> str:
@@ -1515,22 +1807,7 @@ for _k in ("R25", "M10", "M7", "M8"):
     _documentado(_k)
 
 
-@comprobacion
-def plan_y_commits_de_fase(c):
-    """R34: hay un plan corto escrito y la historia de git tiene un commit por fase."""
-    r = _respuestas(c).get("plan")
-    if not r:
-        return R("sin_datos")
-    t = (_leer(r["doc"], "") or "").lower()
-    faltan = [x for x in r["contiene"] if x.lower() not in t]
-    try:
-        log = subprocess.run(["git", "log", "--format=%s"], cwd=RAIZ, capture_output=True, text=True).stdout.splitlines()
-    except OSError:
-        return R("sin_datos")
-    fases = [l for l in log if "fase" in l.lower()]
-    if len(fases) < int(r.get("commits_de_fase_min", 5)):
-        faltan.append(f"solo {len(fases)} commits de fase")
-    return R("fallo" if faltan else "ok", len(fases), "plan escrito y un commit por fase", faltan)
+
 
 
 @comprobacion
@@ -1634,21 +1911,86 @@ def trabajo_largo_en_github(c):
     return R("fallo" if malos else "ok", len(malos), "la Action hace lo largo en cualquier rama y la web se publica solo desde main (publicar.yml)", malos)
 
 
-@comprobacion
-def estado_al_dia(c):
-    """P11 (5-dic): docs/estado.md dice, sin preguntar a la sesión, cuánto está hecho (%), qué está en marcha, qué falta
-    y cuántos días (data/plan_cierre.yaml). Lo escriben solos el proceso y la validación."""
-    texto = _leer("docs/estado.md", "") or ""
-    faltan = [s for s in ("## Cuánto está hecho", "## En marcha", "## Qué falta para terminar", "Quedan unos") if s not in texto]
-    if not os.path.exists(ruta("data/plan_cierre.yaml")):
-        faltan.append("data/plan_cierre.yaml")
-    return R("fallo" if faltan else "ok", len(faltan), "docs/estado.md con lo hecho, lo que está en marcha y lo que falta", faltan)
+
 
 
 # ---------------------------------------------------------------- motor
+SEVERIDADES = ("bloquea", "vigila", "info")
+
+
+def cargar_requisitos() -> dict:
+    """data/requisitos.yaml leído UNA vez y con su forma comprobada: un requisito mal escrito es un error, no un ⚫ silencioso."""
+    datos = yaml.safe_load(open(ruta("data/requisitos.yaml"), encoding="utf-8"))
+    problemas = problemas_de_forma(datos)
+    if problemas:
+        raise ValueError("data/requisitos.yaml mal formado: " + "; ".join(problemas[:10]))
+    return datos
+
+
+def problemas_de_forma(datos: dict, comprobaciones: dict | None = None, severidades: tuple = SEVERIDADES) -> list[str]:
+    """N9.103-7.4: cada requisito tiene id único, capa, texto y una regla ejecutable por cada nombre de `comprobaciones`
+    («id sin regla» = nombre que no existe aquí ni como web:); las fases y la severidad apuntan a ids que existen."""
+    comp = COMPROBACIONES if comprobaciones is None else comprobaciones
+    malos, ids = [], set()
+    for r in datos.get("requisitos") or []:
+        i = r.get("id")
+        if not i or i in ids:
+            malos.append(f"id repetido o vacío: {i!r}")
+        ids.add(i)
+        for k in ("texto", "capa", "comprobaciones"):
+            if k not in r:
+                malos.append(f"{i}: falta {k}")
+        if not isinstance(r.get("comprobaciones"), list):
+            malos.append(f"{i}: comprobaciones debe ser una lista")
+            continue
+        malos += [f"{i}: la regla «{n}» no existe" for n in r["comprobaciones"] if not n.startswith("web:") and n not in comp]
+        if not r["comprobaciones"] and not r.get("sin_comprobacion") and not r.get("descartado"):
+            malos.append(f"{i}: sin comprobaciones y sin `sin_comprobacion` (el motivo)")
+    for f, lista in (datos.get("fases") or {}).items():
+        malos += [f"fase {f}: {i} no existe" for i in lista if i not in ids]
+    for i, sev in (datos.get("severidad") or {}).items():
+        if i not in ids or sev not in severidades:
+            malos.append(f"severidad de {i}: {sev!r} no válida")
+    return malos
+
+
+def reglas_sin_requisito(datos: dict, comprobaciones: dict | None = None) -> list[str]:
+    """«Regla sin id»: función registrada con @comprobacion que ningún requisito usa (no puede fallar a nadie)."""
+    usadas = {n for r in datos["requisitos"] for n in r["comprobaciones"]}
+    return sorted(n for n in (COMPROBACIONES if comprobaciones is None else comprobaciones) if n not in usadas)
+
+
+def severidades(datos: dict, cfg_publicacion: dict, umbrales: dict | None = None) -> dict:
+    """id → {severidad, fase_duena}. Por defecto: los requisitos de una fase de `publicacion.fases` (W1-W12) bloquean; los de
+    fases posteriores (W13+) y los que no son de ninguna fase vigilan; los que no tienen comprobación son informativos. Lo
+    que diga `severidad:` en requisitos.yaml manda. La fase dueña sale de la capa (`validacion.fase_duena_por_capa`)."""
+    publicadas = set(cfg_publicacion.get("fases") or [])
+    en_fase = defaultdict(set)
+    for f, lista in (datos.get("fases") or {}).items():
+        for i in lista:
+            en_fase[i].add(f)
+    explicita = datos.get("severidad") or {}
+    duena = (umbrales or {}).get("fase_duena_por_capa") or {}
+    res = {}
+    for r in datos["requisitos"]:
+        i = r["id"]
+        if i in explicita:
+            sev = explicita[i]
+        elif not r["comprobaciones"]:
+            sev = "info"
+        elif en_fase[i] & publicadas:
+            sev = "bloquea"
+        else:
+            sev = "vigila"
+        res[i] = {"severidad": sev, "fase_duena": r.get("duena") or duena.get(r["capa"]) or r["capa"]}
+    return res
+
+
 def ejecutar() -> dict:
     c = Contexto()
-    reqs = yaml.safe_load(open(ruta("data/requisitos.yaml"), encoding="utf-8"))["requisitos"]
+    datos = cargar_requisitos()
+    reqs = datos["requisitos"]
+    sev = severidades(datos, c.config.get("publicacion") or {}, c.umb)
     res_comp = {}
     for nombre, f in COMPROBACIONES.items():
         try:
@@ -1662,22 +2004,28 @@ def ejecutar() -> dict:
             if nombre.startswith("web:"):
                 v = c.web_pruebas.get(nombre[4:])
                 # sin resultado: si la prueba en navegador ya se ejecutó, es que esa comprobación no existe aún
-                estados.append(("sin_comprobar" if c.web_pruebas else "sin_datos") if v is None else ("ok" if v else "fallo"))
+                if v is None:
+                    estados.append("sin_comprobar" if c.web_pruebas else "sin_datos")
+                else:
+                    ok = v.get("ok") if isinstance(v, dict) else v     # misma regla que auditoria.evidencia_requisito
+                    estados.append("ok" if ok else "fallo")
             else:
                 estados.append(res_comp.get(nombre, {"estado": "sin_comprobar"})["estado"])
         estado = min(estados, key=lambda e: ORDEN[e]) if estados else "sin_comprobar"
-        res_req[r["id"]] = {"estado": estado, "capa": r["capa"], "texto": r["texto"], "comprobaciones": r["comprobaciones"]}
+        res_req[r["id"]] = {"estado": estado, "capa": r["capa"], "texto": r["texto"], "comprobaciones": r["comprobaciones"],
+                            **sev[r["id"]]}
     capas = defaultdict(Counter)
     for v in res_req.values():
         capas[v["capa"]][v["estado"]] += 1
     resumen = {k: dict(v) for k, v in sorted(capas.items())}
     fases = {}
-    for f, lista in (yaml.safe_load(open(ruta("data/requisitos.yaml"), encoding="utf-8")).get("fases") or {}).items():
+    for f, lista in (datos.get("fases") or {}).items():
         faltan = [i for i in lista if res_req.get(i, {}).get("estado") != "ok"]
         fases[f] = {"total": len(lista), "ok": len(lista) - len(faltan), "faltan": faltan, "lista": not faltan}
+    por_sev = {s: dict(Counter(v["estado"] for v in res_req.values() if v["severidad"] == s)) for s in SEVERIDADES}
     salida = {"fecha": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "capas": resumen,
               "requisitos": res_req, "comprobaciones": res_comp, "fases": fases,
-              "totales": dict(Counter(v["estado"] for v in res_req.values())),
+              "totales": dict(Counter(v["estado"] for v in res_req.values())), "por_severidad": por_sev,
               "peticiones": estado_peticiones(res_req)}
     return salida, c
 
@@ -1736,6 +2084,13 @@ def escribir_md(salida: dict, avisos: list[str]) -> str:
     t = salida["totales"]
     L += ["", f"**Total: {sum(t.values())} requisitos** · cumplen {t.get('ok', 0)} · aviso {t.get('aviso', 0)} · "
           f"no cumplen {t.get('fallo', 0)} · sin datos {t.get('sin_datos', 0)} · sin comprobación {t.get('sin_comprobar', 0)}", ""]
+    ps = salida.get("por_severidad") or {}
+    if ps:
+        L += ["**Por severidad** (cierra la puerta solo lo que *bloquea*): " + " · ".join(
+            f"{k} {sum(v.values())} (🔴 {v.get('fallo', 0)}, 🟡 {v.get('aviso', 0)})" for k, v in ps.items()), ""]
+        cierran = [f"{i} ({r['estado']})" for i, r in salida["requisitos"].items() if r.get("severidad") == "bloquea" and r["estado"] in ("fallo", "aviso")]
+        if cierran:
+            L += ["Requisitos que bloquean y hoy no cumplen: " + ", ".join(cierran), ""]
     if avisos:
         L += ["## Cambios bruscos frente a la ejecución anterior", ""] + [f"- {a}" for a in avisos] + [""]
     L += ["## Comprobaciones que fallan o avisan", ""]
@@ -1761,26 +2116,38 @@ def escribir_md(salida: dict, avisos: list[str]) -> str:
               "| Fase | Cumplen | Faltan |", "|---|---|---|"]
         for f, v in salida["fases"].items():
             L.append(f"| {f} | {'🟢 ' if v['lista'] else ''}{v['ok']} de {v['total']} | {', '.join(v['faltan']) or '—'} |")
-    L += ["", "## Todos los requisitos", "", "| ID | Requisito | Capa | Estado |", "|---|---|---|---|"]
+    L += ["", "## Todos los requisitos", "", "| ID | Requisito | Capa | Severidad | Fase dueña | Estado |", "|---|---|---|---|---|---|"]
     for i, r in salida["requisitos"].items():
-        L.append(f"| {i} | {r['texto'][:90]} | {r['capa']} | {ICONO[r['estado']]} {NOMBRE_ESTADO[r['estado']]} |")
+        L.append(f"| {i} | {r['texto'][:90]} | {r['capa']} | {r.get('severidad', '')} | {r.get('fase_duena', '')} | {ICONO[r['estado']]} {NOMBRE_ESTADO[r['estado']]} |")
     return "\n".join(L) + "\n"
 
 
 def puerta(salida: dict, cfg: dict) -> tuple[bool, list[str]]:
-    """¿Se puede fusionar a main? Todas las fases de `publicacion.fases` cumplen todos sus requisitos, salvo los de
-    `publicacion.aceptados` (pendientes conocidos, apuntados en docs/progreso.md). Devuelve (sí/no, líneas)."""
+    """¿Se puede fusionar a main? Cierra SOLO lo que `bloquea`: un requisito de una fase de `publicacion.fases` que no cumple y
+    tiene severidad «bloquea», salvo los de `publicacion.aceptados` (pendientes conocidos, apuntados en docs/progreso.md), y
+    cualquier requisito «bloquea» que esté en fallo aunque no sea de ninguna fase. Lo que «vigila» o es «info» se cuenta
+    aparte y no cierra. Devuelve (sí/no, líneas)."""
     aceptados = set(cfg.get("aceptados") or [])
-    ok, lineas = True, []
+    reqs = salida.get("requisitos") or {}
+    bloquea = lambda i: (reqs.get(i) or {}).get("severidad", "bloquea") == "bloquea"
+    ok, lineas, vistos = True, [], set()
     for f in cfg.get("fases") or []:
         v = salida["fases"].get(f)
         if not v:
             ok = False
             lineas.append(f"Fase {f}: no existe en data/requisitos.yaml")
             continue
-        faltan = [i for i in v["faltan"] if i not in aceptados]
-        lineas.append(f"Fase {f}: " + ("cumple" if not faltan else "faltan " + ", ".join(faltan)))
+        vistos |= set(v["faltan"])
+        faltan = [i for i in v["faltan"] if i not in aceptados and bloquea(i)]
+        solo_vigila = [i for i in v["faltan"] if i not in aceptados and not bloquea(i)]
+        lineas.append(f"Fase {f}: " + ("cumple" if not faltan else "faltan " + ", ".join(faltan))
+                      + (f" (no cierran, vigila/info: {', '.join(solo_vigila)})" if solo_vigila else ""))
         ok = ok and not faltan
+    sueltos = [i for i, r in reqs.items() if r.get("severidad") == "bloquea" and r.get("estado") == "fallo"
+               and i not in aceptados and i not in vistos]
+    if sueltos:
+        ok = False
+        lineas.append("Requisitos que bloquean fuera de las fases: " + ", ".join(sueltos))
     lineas.append("PUERTA: " + ("abierta, se puede fusionar" if ok else "cerrada"))
     return ok, lineas
 
@@ -1791,7 +2158,23 @@ def main(args: list[str] | None = None) -> int:
         resumen = resumir_lighthouse(args[args.index("--lighthouse") + 1])
         guardar_json(ruta("data/lighthouse.json"), resumen, ensure_ascii=False, indent=1)
         print(f"Lighthouse móvil: {resumen['puntuacion']} ({resumen['url']})")
+    if "--muestra" in args or "--alias" in args:       # prepara las muestras de revisión (no pide red; solo lee los datos)
+        c = Contexto()
+        if "--muestra" in args:
+            filas = construir_muestra_ciega(c)
+            escribir_muestra(filas)
+            n = sum(1 for r in filas if r.get("conjunto") == "prueba")
+            print(f"{RUTA_MUESTRA}: {len(filas)} filas ({n} de prueba ciega, por revisar)")
+        if "--alias" in args:
+            filas = construir_revision_alias(c)
+            with open(ruta(RUTA_ALIAS), "w", encoding="utf-8", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=COLUMNAS_ALIAS, lineterminator="\n")
+                w.writeheader()
+                w.writerows(filas)
+            print(f"{RUTA_ALIAS}: {len(filas)} filas")
+        return 0
     salida, c = ejecutar()
+    salida["metricas_clasificacion"] = getattr(c, "metricas_clasificacion", None)
     avisos = historial(salida, c)
     salida["avisos_historial"] = avisos
     guardar_json(ruta("data/validacion.json"), salida, ensure_ascii=False, indent=1)

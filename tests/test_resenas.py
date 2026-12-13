@@ -146,3 +146,66 @@ def test_criticas_de_wikipedia_se_fusionan_como_resenas():
     assert d["resenas"][0]["nota"] == "4.5/5" and d["resenas"][0]["fecha"] == "2026-04-15"
     rs = d["resenas"][1]
     assert rs["via"] == "wikipedia" and rs["autor"] == "Will Hermes" and rs["fecha"] == "2026-04-09"
+
+
+def test_medio_id_une_alias_y_sufijos():
+    """N9.103-3.3: «Saving Country Music – reseñas», «SCM», «The Guardian (vía Any Decent Music)» → un solo id por medio."""
+    from scraper.resenas import medio_id
+    assert medio_id("Saving Country Music – reseñas") == medio_id("SCM") == "saving-country-music"
+    assert medio_id("The Guardian (vía Any Decent Music)") == medio_id("Guardian") == "the-guardian"
+    assert medio_id("PopMatters – reseñas de discos") == "popmatters"
+    assert medio_id("Una Revista Rara") == "una-revista-rara"          # sin alias: su nombre normalizado
+
+
+def test_fusion_no_duplica_medio_entre_vias_y_pone_medio_id_y_nota_10():
+    from scraper.resenas import fusionar_resenas
+    d = {"resenas": [{"nombre": "Saving Country Music – reseñas", "nota": "7/10", "url": "https://scm.example/x"}]}
+    n = fusionar_resenas(d, [{"medio": "Saving Country Music", "nota": None, "frase": "Bien.", "url": None},
+                             {"medio": "Mojo", "nota": "4/5", "frase": "", "url": None}], "anydecentmusic")
+    assert n == 1 and len(d["resenas"]) == 2
+    assert d["resenas"][0]["frase"] == "Bien." and d["resenas"][0]["nota_10"] == 7.0
+    assert [r["medio_id"] for r in d["resenas"]] == ["saving-country-music", "mojo"] and d["resenas"][1]["nota_10"] == 8.0
+
+
+def test_nota_10_tabla_de_casos():
+    """N9.103-3.2: escalas, porcentaje, letras, dobles; lo no convertible es None."""
+    from scraper.resenas import nota_10
+    casos = {"7.5/10": 7.5, "4/5": 8.0, "3,5/5": 7.0, "85%": 8.5, "85 %": 8.5, "B+": 8.5, "A–": 9.0, "a": 9.5,
+             "1.5/5 4.0/5": 5.5, "3/4": 7.5, "70/100": 7.0, "4 out of 5": 8.0,
+             "9": None, "Positive": None, "": None, None: None, "7/7": None, "11/10": None, "150%": None}
+    for texto, esperado in casos.items():
+        assert nota_10(texto) == esperado, texto
+
+
+def test_nota_10_dobles_segun_config():
+    from scraper.resenas import cargar_medios, nota_10
+    base = cargar_medios()
+    for modo, esperado in (("primera", 3.0), ("ninguna", None), ("media", 5.5)):
+        m = {**base, "notas": {**base["notas"], "dobles": modo}}
+        assert nota_10("1.5/5 4.0/5", m) == esperado
+
+
+def test_cobertura_de_resenas_una_sola_cifra_con_desglose():
+    """N9.103-3.11: % sobre publicados (no sobre los «con fuente editorial»), con desglose por familia."""
+    from scraper.resenas import cobertura_resenas
+    pub = [{"familias": ["blues"], "resenas": [1, 2, 3]}, {"familias": ["blues", "country"], "resenas": [1]},
+           {"familias": ["country"], "resenas": []}, {"familias": ["country"]}]
+    m = cobertura_resenas(pub)
+    assert (m["total"], m["con_resena"], m["con_resena_pct"], m["con_3_o_mas"]) == (4, 2, 50.0, 1)
+    assert m["por_familia"]["blues"] == {"discos": 2, "con_resena": 2, "pct": 100.0}
+    assert m["por_familia"]["country"]["pct"] == 33.3
+    assert cobertura_resenas([])["con_resena_pct"] == 0.0
+
+
+def test_validar_resenas_cobertura_da_un_numero(monkeypatch):
+    from scraper import validar
+    class C:
+        umb = {"resenas_min_pct": 50, "solo_radar_max_pct": 100}
+        hoy = __import__("datetime").date(2026, 12, 13)
+        discos = [{"id": "a", "fecha": "2026-01-01", "familias": ["blues"], "resenas": [1], "fuentes": [{"id": "radar_deezer"}]},
+                  {"id": "b", "fecha": "2026-01-01", "familias": ["blues"], "resenas": [], "fuentes": [{"id": "x"}]},
+                  {"id": "c", "fecha": "2027-01-01", "familias": ["blues"], "resenas": [], "fuentes": [{"id": "x"}]}]
+    r = validar.COMPROBACIONES["resenas_cobertura"](C)
+    assert r["valor"] == 50.0 and r["estado"] == "ok" and "1 de 2" in r["detalle"]
+    C.umb = {"resenas_min_pct": 60, "solo_radar_max_pct": 100}
+    assert validar.COMPROBACIONES["resenas_cobertura"](C)["estado"] == "fallo"

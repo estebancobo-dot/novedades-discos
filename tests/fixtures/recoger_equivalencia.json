@@ -1,0 +1,427 @@
+{
+ "candidatos": [
+  [
+   -12,
+   "Artista Solo 7",
+   "Disco Propio 7",
+   [
+    "lista7"
+   ],
+   []
+  ],
+  [
+   -12,
+   "Artista Uno",
+   "Disco Común",
+   [
+    "lista0",
+    "lista1",
+    "lista2",
+    "lista3",
+    "lista4",
+    "lista5",
+    "lista6",
+    "lista7",
+    "rev0",
+    "rev1",
+    "rev2",
+    "rev3",
+    "rev4",
+    "rev5"
+   ],
+   [
+    [
+     "rev0",
+     "5/10"
+    ],
+    [
+     "rev1",
+     "6/10"
+    ],
+    [
+     "rev2",
+     "7/10"
+    ],
+    [
+     "rev3",
+     "8/10"
+    ],
+    [
+     "rev4",
+     "9/10"
+    ],
+    [
+     "rev5",
+     "10/10"
+    ]
+   ]
+  ],
+  [
+   -11,
+   "Artista Solo 6",
+   "Disco Propio 6",
+   [
+    "lista6"
+   ],
+   []
+  ],
+  [
+   -10,
+   "Artista Solo 5",
+   "Disco Propio 5",
+   [
+    "lista5",
+    "rev5"
+   ],
+   [
+    [
+     "rev5",
+     "7/10"
+    ]
+   ]
+  ],
+  [
+   -10,
+   "DJ Pulse 5",
+   "Noche 5",
+   [
+    "rev5"
+   ],
+   [
+    [
+     "rev5",
+     "6/10"
+    ]
+   ]
+  ],
+  [
+   -9,
+   "Artista Solo 4",
+   "Disco Propio 4",
+   [
+    "lista4",
+    "rev4"
+   ],
+   [
+    [
+     "rev4",
+     "7/10"
+    ]
+   ]
+  ],
+  [
+   -9,
+   "DJ Pulse 4",
+   "Noche 4",
+   [
+    "rev4"
+   ],
+   [
+    [
+     "rev4",
+     "6/10"
+    ]
+   ]
+  ],
+  [
+   -8,
+   "Artista Solo 3",
+   "Disco Propio 3",
+   [
+    "lista3",
+    "rev3"
+   ],
+   [
+    [
+     "rev3",
+     "7/10"
+    ]
+   ]
+  ],
+  [
+   -8,
+   "DJ Pulse 3",
+   "Noche 3",
+   [
+    "rev3"
+   ],
+   [
+    [
+     "rev3",
+     "6/10"
+    ]
+   ]
+  ],
+  [
+   -7,
+   "Artista Solo 2",
+   "Disco Propio 2",
+   [
+    "lista2",
+    "rev2"
+   ],
+   [
+    [
+     "rev2",
+     "7/10"
+    ]
+   ]
+  ],
+  [
+   -7,
+   "DJ Pulse 2",
+   "Noche 2",
+   [
+    "rev2"
+   ],
+   [
+    [
+     "rev2",
+     "6/10"
+    ]
+   ]
+  ],
+  [
+   -6,
+   "Artista Solo 1",
+   "Disco Propio 1",
+   [
+    "lista1",
+    "rev1"
+   ],
+   [
+    [
+     "rev1",
+     "7/10"
+    ]
+   ]
+  ],
+  [
+   -6,
+   "DJ Pulse 1",
+   "Noche 1",
+   [
+    "rev1"
+   ],
+   [
+    [
+     "rev1",
+     "6/10"
+    ]
+   ]
+  ],
+  [
+   -5,
+   "Artista Solo 0",
+   "Disco Propio 0",
+   [
+    "lista0",
+    "rev0"
+   ],
+   [
+    [
+     "rev0",
+     "7/10"
+    ]
+   ]
+  ],
+  [
+   -5,
+   "DJ Pulse 0",
+   "Noche 0",
+   [
+    "rev0"
+   ],
+   [
+    [
+     "rev0",
+     "6/10"
+    ]
+   ]
+  ]
+ ],
+ "descartados": [
+  [
+   "Artista Solo 0",
+   "Mini 0",
+   "EP (según la fuente)"
+  ],
+  [
+   "Artista Solo 1",
+   "Mini 1",
+   "EP (según la fuente)"
+  ],
+  [
+   "Artista Solo 2",
+   "Mini 2",
+   "EP (según la fuente)"
+  ],
+  [
+   "Artista Solo 3",
+   "Mini 3",
+   "EP (según la fuente)"
+  ],
+  [
+   "Artista Solo 4",
+   "Mini 4",
+   "EP (según la fuente)"
+  ],
+  [
+   "Artista Solo 5",
+   "Mini 5",
+   "EP (según la fuente)"
+  ],
+  [
+   "Artista Solo 6",
+   "Mini 6",
+   "EP (según la fuente)"
+  ],
+  [
+   "Artista Solo 7",
+   "Mini 7",
+   "EP (según la fuente)"
+  ],
+  [
+   "Pasado 0",
+   "Ayer 0",
+   "fuera de la ventana (salió el 2024-03-01)"
+  ],
+  [
+   "Pasado 1",
+   "Ayer 1",
+   "fuera de la ventana (salió el 2024-03-02)"
+  ],
+  [
+   "Pasado 2",
+   "Ayer 2",
+   "fuera de la ventana (salió el 2024-03-03)"
+  ],
+  [
+   "Pasado 3",
+   "Ayer 3",
+   "fuera de la ventana (salió el 2024-03-04)"
+  ],
+  [
+   "Pasado 4",
+   "Ayer 4",
+   "fuera de la ventana (salió el 2024-03-05)"
+  ],
+  [
+   "Pasado 5",
+   "Ayer 5",
+   "fuera de la ventana (salió el 2024-03-06)"
+  ],
+  [
+   "Pasado 6",
+   "Ayer 6",
+   "fuera de la ventana (salió el 2024-03-07)"
+  ],
+  [
+   "Pasado 7",
+   "Ayer 7",
+   "fuera de la ventana (salió el 2024-03-08)"
+  ],
+  [
+   "Vieja Banda 0",
+   "Clásicos 0 (Remastered)",
+   "reedición o formato especial (según la fuente)"
+  ],
+  [
+   "Vieja Banda 1",
+   "Clásicos 1 (Remastered)",
+   "reedición o formato especial (según la fuente)"
+  ],
+  [
+   "Vieja Banda 2",
+   "Clásicos 2 (Remastered)",
+   "reedición o formato especial (según la fuente)"
+  ],
+  [
+   "Vieja Banda 3",
+   "Clásicos 3 (Remastered)",
+   "reedición o formato especial (según la fuente)"
+  ],
+  [
+   "Vieja Banda 4",
+   "Clásicos 4 (Remastered)",
+   "reedición o formato especial (según la fuente)"
+  ],
+  [
+   "Vieja Banda 5",
+   "Clásicos 5 (Remastered)",
+   "reedición o formato especial (según la fuente)"
+  ],
+  [
+   "Vieja Banda 6",
+   "Clásicos 6 (Remastered)",
+   "reedición o formato especial (según la fuente)"
+  ],
+  [
+   "Vieja Banda 7",
+   "Clásicos 7 (Remastered)",
+   "reedición o formato especial (según la fuente)"
+  ]
+ ],
+ "fuentes": {
+  "lista0": [
+   "ok",
+   5
+  ],
+  "lista1": [
+   "ok",
+   5
+  ],
+  "lista2": [
+   "ok",
+   5
+  ],
+  "lista3": [
+   "ok",
+   5
+  ],
+  "lista4": [
+   "ok",
+   5
+  ],
+  "lista5": [
+   "ok",
+   5
+  ],
+  "lista6": [
+   "ok",
+   5
+  ],
+  "lista7": [
+   "ok",
+   5
+  ],
+  "rev0": [
+   "ok",
+   3
+  ],
+  "rev1": [
+   "ok",
+   3
+  ],
+  "rev2": [
+   "ok",
+   3
+  ],
+  "rev3": [
+   "ok",
+   3
+  ],
+  "rev4": [
+   "ok",
+   3
+  ],
+  "rev5": [
+   "ok",
+   3
+  ],
+  "rota": [
+   "error",
+   0
+  ]
+ }
+}

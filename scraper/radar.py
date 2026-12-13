@@ -156,6 +156,21 @@ def leer_radar_deezer(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente
     rd = json.load(open(p_rd, encoding="utf-8")) if os.path.exists(p_rd) else {}
     ids_dz, relacionados = rd.setdefault("ids", {}), rd.setdefault("relacionados", {})
     dias_rel = int(vec.get("refrescar_dias", 30))
+    # N9.103-1.5: presupuesto de peticiones por carga (None = sin tope) y recuerdo de «sin novedades» por artista
+    presupuesto = int(cfg["presupuesto_peticiones"]) if cfg.get("presupuesto_peticiones") else None
+    frac_artistas = float(cfg.get("presupuesto_fraccion_artistas", 0.75))      # el resto es para los discos de los vecinos
+    dias_sn = int(cfg.get("sin_novedades_dias", 14))
+    sin_nov, consultado = rd.setdefault("sin_novedades", {}), rd.setdefault("consultado", {})
+    omitidos = {"sin_novedades": 0, "presupuesto": 0}
+
+    def quedan(fraccion: float = 1.0) -> bool:
+        return presupuesto is None or res.paginas < presupuesto * fraccion
+
+    def reciente(f: str | None, dias: int) -> bool:
+        try:
+            return bool(f) and (hoy - dt.date.fromisoformat(f)).days < dias
+        except ValueError:
+            return False
 
     def json_dz(url):
         r = nav.get(url, acepta="application/json")
@@ -168,7 +183,12 @@ def leer_radar_deezer(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente
             return None
 
     def albumes(aid, nombre):
+        """Mete los álbumes de la ventana; recuerda si el artista no tiene ninguno (no se vuelve a preguntar en `sin_novedades_dias`)."""
+        if reciente(sin_nov.get(str(aid)), dias_sn):
+            omitidos["sin_novedades"] += 1
+            return
         d = json_dz(f"https://api.deezer.com/artist/{aid}/albums?limit=50")
+        antes = len(res.items)
         for a in (d or {}).get("data", []):
             if a.get("record_type") != "album" or not a.get("release_date"):
                 continue
@@ -179,10 +199,20 @@ def leer_radar_deezer(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente
             if lo <= f <= hi:
                 res.items.append(Item(fuente=cfg["id"], artista=nombre, titulo=a.get("title") or "", fecha=f,
                                       fecha_tipo="lanzamiento", url=a.get("link"), portada=a.get("cover_medium")))
+        if d is not None and len(res.items) == antes:
+            sin_nov[str(aid)] = hoy.isoformat()
+        elif len(res.items) > antes:
+            sin_nov.pop(str(aid), None)
 
     vecinos, nombre_vecino = {}, {}
-    for nombre in nombres[:maximo]:
+    # los artistas consultados hace más (o nunca) primero: con presupuesto agotado, la carga siguiente sigue por donde se quedó
+    orden = sorted(nombres[:maximo], key=lambda n: (consultado.get(normalizar(n), ""), n))
+    for i, nombre in enumerate(orden):
+        if not quedan(frac_artistas):
+            omitidos["presupuesto"] += len(orden) - i
+            break
         k = normalizar(nombre)
+        consultado[k] = hoy.isoformat()
         if k not in ids_dz:
             d = json_dz(f"https://api.deezer.com/search/artist?limit=5&q={urllib.parse.quote(nombre)}")
             if d is None:
@@ -208,12 +238,17 @@ def leer_radar_deezer(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente
     if vec.get("activo"):
         minimo = int(vec.get("min_coincidencias", 2))
         elegidos = sorted((v for v, n in vecinos.items() if n >= minimo), key=lambda v: -vecinos[v])[:int(vec.get("max", 3000))]
-        for vid in elegidos:
+        for i, vid in enumerate(elegidos):
+            if not quedan():
+                omitidos["presupuesto"] += len(elegidos) - i
+                break
             albumes(vid, nombre_vecino[vid])
     os.makedirs(os.path.dirname(p_rd), exist_ok=True)
     with open(p_rd, "w", encoding="utf-8") as f:
         json.dump(rd, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
-    res.detalle = f"{min(len(nombres), maximo)} artistas consultados y {len(elegidos)} relacionados (vecinos)"
+    res.detalle = (f"{min(len(nombres), maximo)} artistas y {len(elegidos)} relacionados (vecinos); {res.paginas} peticiones"
+                   + (f" de {presupuesto}" if presupuesto else "") + f"; omitidos: {omitidos['sin_novedades']} sin novedades recientes, "
+                   f"{omitidos['presupuesto']} por presupuesto")
     return res
 
 

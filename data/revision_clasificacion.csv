@@ -1,163 +1,493 @@
-id,artista,titulo,subgeneros,familias,resultado,nota,esperado,no_esperado,familia_esperada,familia_no_esperada,fuera
-temperance-movement-new-promise-land-incorporated,The Temperance Movement,New Promise Land Incorporated,blues-rock|classic-hard-rock,blues|hardrock,correcto,blues rock británico con guitarras de hard rock,blues-rock|classic-hard-rock,,,,
-onasander-and-rngmnn-illumination-phases,Onasander & RNGMNN,Illumination Phases,,,fuera_mal,probablemente synthwave; su única etiqueta era «Experimental» (Discogs) y la fuente es mixta,synthwave,,synthdark,,
-astral-spectre-cosmic-mirage,Astral Spectre,Cosmic Mirage,black-metal|heavy-metal|progressive-metal|classic-rock,hardrock|metal|rock,parcial,black y heavy metal bien; «classic rock» de más (etiqueta de MusicBrainz),,classic-rock,,,
-joe-pernice-sunny-i-was-wrong,Joe Pernice,"Sunny, I Was Wrong",americana|indie-rock,country|indiepop,correcto,,americana|indie-rock,,,,
-kreator-krushers-of-the-world,Kreator,Krushers of the World,thrash|heavy-metal|death-metal|classic-hard-rock,hardrock|metal,parcial,thrash bien; «death metal» y «hard rock» de más (etiquetas de MusicBrainz),thrash,death-metal|classic-hard-rock,,,
-helvete-inc-abyssus-abyssum-invocat,Helvete Inc.,Abyssus Abyssum Invocat,ebm|synthwave,synthdark,correcto,según el género de la reseña (Industrial / Rock / Darksynth),ebm|synthwave,,,,
-temperance-arcani,Temperance,Arcani,heavy-metal,metal,correcto,,heavy-metal,,,,
-ruthie-foster-just-say-yes,Ruthie Foster,Just Say Yes,contemporary-folk|singer-songwriter,blues|folk,correcto,folk y cantautora; ahora también en Blues por la etiqueta «blues»,contemporary-folk|singer-songwriter,,blues,,
-morgan-myles-laced,Morgan Myles,Laced,,country,sin_subgenero,cantante de country; antes salía «contemporary folk» por la categoría amplia de Discogs (corregido),,,country,,
-sick-joy-more-forever,Sick Joy,More Forever,alternative-rock,rock,correcto,,alternative-rock,,,,
-erbeet-azhak-only-the-vile-will-remain,Erbeet Azhak,Only the Vile Will Remain,black-metal,metal,correcto,según la reseña de Angry Metal Guy,black-metal,,,,
-bill-kirchen-cat-out-of-the-bag,Bill Kirchen,Cat out of the Bag,americana|contemporary-folk,country|folk,correcto,,americana|contemporary-folk,,,,
-finn-control,FINN,Control,americana,country,correcto,según la reseña,americana,,,,
-pacific-avenue-lovesick-sentimental,Pacific Avenue,Lovesick Sentimental,indie-rock,indiepop,correcto,,indie-rock,,,,
-notwist-news-from-planet-zombie,The Notwist,News from Planet Zombie,indie-rock|indie-pop|post-hardcore|post-rock,indiepop|punkgarage|rock,parcial,indie bien; «post-hardcore» y «post-rock» de más (géneros de sus primeros discos en Wikipedia),indie-rock|indie-pop,post-hardcore|post-rock,,,
-ritchie-blackmores-rainbow-in-concert-1976-live-in-koln,Ritchie Blackmore’s RAINBOW In Concert 1976,Live In Koln,,,fuera_bien,reedición en caja de un directo de 1976 (antes entraba como novedad; corregido),,,,,si
-ethan-setiawan-and-fine-ground-little-storms,Ethan Setiawan & Fine Ground,Little Storms,bluegrass,country,correcto,,bluegrass,,,,
-jeff-mamett-fortunate-son,Jeff Mamett,Fortunate Son,americana,country,correcto,según la reseña,americana,,,,
-those-made-broken-door-you-can-never-close,THOSE MADE BROKEN,A Door You Can Never Close,alternative-rock,hardrock|rock,correcto,según la reseña,alternative-rock,,,,
-aziola-cry-dysphoria-ritual,Aziola Cry feat. Jason Blake,Dysphoria Ritual,experimental-rock|prog-rock,hardrock|rock,correcto,según el género de la reseña; es metal progresivo instrumental,experimental-rock|prog-rock,,,,
-jad-tariq-precious-company,Jad Tariq,Precious Company,,country,sin_subgenero,,,,,,
-wicked-go-rebel,Wicked,Go Rebel,,hardrock,sin_subgenero,Heavy Harmonies no da género,,,,,
-green-apple-sea-dark-kid,The Green Apple Sea,Dark Kid,contemporary-folk|americana|punk|singer-songwriter,folk|country|punkgarage,parcial,folk y americana bien; «punk» de más (etiqueta «punkrock» de la fuente),contemporary-folk|americana,punk,,,
-lykke-li-afterparty,Lykke Li,The Afterparty,shoegaze|indie-pop|synth-pop|alternative-rock,indiepop|rock|synthdark,correcto,,shoegaze|indie-pop|synth-pop|alternative-rock,,,,
-barbarians-of-california-megatons,The Barbarians of California,Megatons,hardcore|punk,punkgarage,correcto,,hardcore|punk,,,,
-miki-berenyi-trio-spoil-the-busy-flames,Miki Berenyi Trio,Spoil the Busy Flames,shoegaze|indie-pop|indie-rock,indiepop,correcto,,shoegaze|indie-pop|indie-rock,,,,
-dream-nails-you-wish,Dream Nails,You Wish,punk,punkgarage,correcto,,punk,,,,
-sorrel-nation-creeping-thyme,Sorrel Nation,Creeping Thyme,country-rock|folk-rock,country|folk,correcto,según la reseña,country-rock|folk-rock,,,,
-fontaines-d-c-dopamine-chamber,Fontaines D.C.,Dopamine Chamber,post-punk|indie-rock|goth-rock|punk,indiepop|punkgarage,correcto,,post-punk|indie-rock|goth-rock|punk,,,,
-complexant-apex,Complexant,Apex,death-metal|black-metal,metal,correcto,,death-metal|black-metal,,,,
-josh-mitcham-gonna-be-alright,Josh Mitcham,Gonna Be Alright,americana,country,correcto,según la fuente,americana,,,,
-art-decco-scheeles-green,Art d’Ecco,Scheele's Green,garage-rock,punkgarage,parcial,«rock and roll» es genérico; es glam y art rock,glam-sleaze,,,,
-linda-perry-let-it-die-here,Linda Perry,Let It Die Here,alternative-rock|classic-rock,hardrock|rock,parcial,rock alternativo vale; «classic rock» sin pruebas,alternative-rock,classic-rock,,,
-aether-realm-season-of-bloodshed,Æther Realm,Season of Bloodshed,symphonic-metal|death-metal,metal,correcto,,symphonic-metal|death-metal,,,,
-my-pet-rocket-last-of-the-analogue-superheroes,MY PET ROCKET,Last of the Analogue Superheroes,pop-rock|punk,hardrock|indiepop|punkgarage,parcial,power pop y pop rock bien; «punk» de más,pop-rock,punk,,,
-shok-lamour-shok-lamour,Shok L'Amour,Shok L'Amour,,hardrock,sin_subgenero,Heavy Harmonies no da género,,,,,
-crimson-glory-chasing-the-hydra,Crimson Glory,Chasing the Hydra,heavy-metal|progressive-metal,metal,correcto,,heavy-metal|progressive-metal,,,,
-jason-bieler-and-the-baron-von-bielski-orchestra-dancing-floor,Jason Bieler and the Baron Von Bielski Orchestra,Dancing Floor,prog-rock,hardrock,no_verificable,solo hay texto de la fuente,,,,,
-trever-m-keith-we-drank-from-a-poisoned-well,Trever M. Keith,We Drank From A Poisoned Well,singer-songwriter,folk,correcto,,singer-songwriter,,,,
-johnny-foreigner-forwards,Johnny Foreigner,Forwards!,post-hardcore|indie-rock|pop-punk,indiepop|punkgarage,correcto,,post-hardcore|indie-rock|pop-punk,,,,
-love-burns-pavement-drawings,"Love, Burns",Pavement Drawings,indie-pop,indiepop,no_verificable,solo hay texto de la fuente,,,,,
-deathgrave-hell-is-evil,Deathgrave,Hell Is Evil,death-metal|grindcore,metal,correcto,,death-metal|grindcore,,,,
-styrofoam-winos-any-river,Styrofoam Winos,Any River,alt-country|contemporary-folk|folk-rock,country|folk,correcto,,alt-country|contemporary-folk|folk-rock,,,,
-heavy-eyes-focus,The Heavy Eyes,Focus,classic-hard-rock|psychedelic-rock|stoner-rock|blues-rock,blues|hardrock|rock,correcto,,classic-hard-rock|psychedelic-rock|stoner-rock|blues-rock,,,,
-hawk-and-steel-aint-never-moving-on,Hawk And Steel,Ain’t Never Moving On,,country,sin_subgenero,,,,,,
-osees-off-course,Osees,Off Course,garage-rock|psychedelic-rock|prog-rock|alternative-rock,hardrock|punkgarage|rock,correcto,,garage-rock|psychedelic-rock|prog-rock|alternative-rock,,,,
-ian-parry-consortium-project-vi-legacy-of-empires,Ian Parry,Consortium Project VI: Legacy of Empires,,hardrock,sin_subgenero,Heavy Harmonies no da género (es metal melódico),,,,,
-darkswoon-antivenom,Darkswoon,Antivenom,darkwave|post-punk,punkgarage|synthdark,correcto,,darkwave|post-punk,,,,
-karloff-revered-by-death,Karloff,Revered by Death,black-metal|heavy-metal|punk,punkgarage|metal,correcto,,black-metal|heavy-metal|punk,,,,
-rocketship-hurt-feelings,Rocketship,Hurt Feelings,indie-pop,indiepop,correcto,,indie-pop,,,,
-kahil-elzabar-sketches-for-trane,Kahil El’Zabar,Sketches For Trane,,country,incorrecto,disco de jazz; entra en Country por la fuente (KLOF) y no tiene ninguna etiqueta,,,,,si
-feralia-ultima-requies,Feralia,Ultima Requies,black-metal,metal,correcto,,black-metal,,,,
-hildur-gu-nadottir-this-will-be-us,"Hildur Guðnadóttir; Deutsches Symphonie-Orchester Berlin, Robert Ames",This Will Be Us,,,fuera_bien,música clásica contemporánea (antes entraba como «avantgarde» en metal; corregido),,,,,si
-vreid-skies-turn-black,Vreid,The Skies Turn Black,black-metal|heavy-metal|death-metal,metal,parcial,black metal bien; «death metal» de más (etiqueta de MusicBrainz),black-metal,death-metal,,,
-son-little-cityfolk,Son Little,Cityfolk,indie-rock,blues|indiepop,parcial,soul y R&B con toques indie; en Country por la fuente Americana UK,,,,country|folk,
-anthony-paule-soul-orchestra-featuring-willy-jordan-what-can-we-do,The Anthony Paule Soul Orchestra Featuring Willy Jordan,What Can We Do?,,blues|country,sin_subgenero,soul blues; ahora también en Blues (corregido),,,blues,,
-cairiss-wilderness,Cairiss,Wilderness,black-metal|shoegaze|heavy-metal,indiepop|metal,correcto,,black-metal|shoegaze|heavy-metal,,,,
-klonns-g-a-m-e-s,KLONNS,G.A.M.E.S,hardcore,punkgarage,correcto,,hardcore,,,,
-michael-bormanns-jaded-hard-south-west,Michael Bormann’s Jaded Hard,South West,classic-hard-rock,hardrock,correcto,,classic-hard-rock,,,,
-peaer-doppelganger,Peaer,doppelgänger,indie-rock,indiepop,correcto,,indie-rock,,,,
-delines-set-up,The Delines,The Set Up,americana|alt-country|folk-rock,country|folk,correcto,revisado 8-dic (N0.19),americana|alt-country,,,,
-seth-lakeman-granite-way,Seth Lakeman,The Granite Way,contemporary-folk|indie-folk|singer-songwriter,folk,correcto,revisado 8-dic (N0.19),contemporary-folk,,,,
-lynch-mob-dancing-with-the-devil,Lynch Mob,Dancing With the Devil,classic-hard-rock,hardrock,correcto,revisado 8-dic (N0.19),classic-hard-rock,,,,
-sleep-hempispheres,Sleep,Hempispheres,doom-metal,metal,correcto,revisado 8-dic (N0.19),doom-metal,,,,
-in-mourning-immortal,In Mourning,The Immortal,death-metal|progressive-metal,metal,correcto,revisado 8-dic (N0.19),death-metal,,,,
-heathen-bleed-the-world-live,Heathen,Bleed the World: Live,heavy-metal|thrash,metal,correcto,revisado 8-dic (N0.19),thrash,,,,
-social-distortion-born-to-kill,Social Distortion,Born to Kill,punk,punkgarage,correcto,revisado 8-dic (N0.19),punk,,,,
-frontal-boundary-failure,Frontal Boundary,Failure,ebm,synthdark,correcto,revisado 8-dic (N0.19),ebm,,,,
-monophonics-and-mike-james-kirkland-business,Monophonics & Mike James Kirkland,The Business,soul-blues|psychedelic-rock,blues|rock,correcto,revisado 8-dic (N0.19),soul-blues,,,,
-exelerate-hell-for-the-helpless,Exelerate,Hell for the Helpless,heavy-metal|thrash,metal,correcto,revisado 8-dic (N0.19),thrash,,,,
-joe-stump-lord-of-the-strings,Joe Stump,Lord of the Strings,heavy-metal,metal,correcto,revisado 8-dic (N0.19),heavy-metal,,,,
-hey-nothing-hound,"hey, nothing",Hound,folk-rock|indie-rock,folk|indiepop,correcto,revisado 8-dic (N0.19),indie-rock,,,,
-exterminatus-echoes-from-a-distant-star-part-1,Exterminatus,Echoes From a Distant Star Part 1,death-metal,metal,correcto,revisado 8-dic (N0.19),death-metal,,,,
-la-torture-des-tenebres-episode-vii-revenge-of-unfailing-valor,La Torture des Ténèbres,Episode VII - Revenge of Unfailing Valor,black-metal,metal,correcto,revisado 8-dic (N0.19),black-metal,,,,
-anchorite-realm-of-ruin,Anchorite,Realm of Ruin,doom-metal,metal,correcto,revisado 8-dic (N0.19),doom-metal,,,,
-assumption-paradox-of-the-arrow,Assumption,Paradox of the Arrow,doom-metal,metal,correcto,revisado 8-dic (N0.19),doom-metal,,,,
-lorna-shore-i-feel-the-everblack-festering-within-me,Lorna Shore,I Feel the Everblack Festering Within Me,metalcore,metal,parcial,"Es deathcore/death metal sinfónico; la web dice «metalcore» (revisado 8-dic, N0.19)",,,,,
-marie-davidson-city-of-clowns,Marie Davidson,City of Clowns,experimental-rock,rock,incorrecto,"Es electrónica/synth; «experimental-rock» no la describe (revisado 8-dic, N0.19)",,,,,
-paul-carrack-country-side-of-paul-carrack-vol-2,Paul Carrack,"The Country Side of Paul Carrack, Vol. 2",aor|pop-rock,hardrock|indiepop,parcial,"Álbum de versiones country; falta la familia country (revisado 8-dic, N0.19)",,,,,
-shawn-camp-ghost-of-sis-draper,Shawn Camp,The Ghost of Sis Draper,contemporary-folk,country|folk,parcial,"Bluegrass/country de raíz; la web dice solo contemporary-folk (revisado 8-dic, N0.19)",,,,,
-doc-watson-doc-watson,Doc Watson,Doc Watson,contemporary-folk|bluegrass,country|folk,parcial,"Folk tradicional, blues y bluegrass; «contemporary-folk» es impreciso (revisado 8-dic, N0.19)",,,,,
-joshua-ray-walker-tropicana,Joshua Ray Walker,Tropicana,,country,sin_subgenero,"Country/americana; la web no le da subgénero (revisado 8-dic, N0.19)",,,,,
-dudley-taft-fire-horse,Dudley Taft,Fire Horse,,country,sin_subgenero,"Blues rock; la web no le da subgénero (revisado 8-dic, N0.19)",,,,,
-wednesday-13-live-at-poland-rock,Wednesday 13,Live At Pol'and Rock,,metal,sin_subgenero,"Horror punk/shock rock en directo; sin subgénero (revisado 8-dic, N0.19)",,,,,
-erykah-badu-and-the-alchemist-before-the-world-blows,Erykah Badu & The Alchemist,Before the World Blows,soul-blues,blues,fuera_bien,neo-soul / hip hop (Erykah Badu y The Alchemist): no es blues,,,,,si
-stray-kids-karma,Stray Kids,Karma,synth-pop,synthdark,fuera_bien,"K-pop (etiquetas: k-pop, electropop, trap): no es synthdark",,,,,si
-ninajirachi-i-love-my-computer,Ninajirachi,I Love My Computer,synth-pop|alternative-rock,rock|synthdark,fuera_bien,"EDM / electro house (etiquetas edm, electro house, bubblegum bass): no es rock ni synthdark",,,,,si
-renee-rapp-bite-me,Reneé Rapp,Bite Me,soul-blues|indie-pop,blues|indiepop,incorrecto,pop / R&B de musical: no es blues ni indie-pop,,soul-blues,,blues,
-kiss-kiss-destroys-anaheim-1976,KISS,KISS Destroys Anaheim 1976,classic-rock|pop-rock,indiepop|rock,parcial,classic rock bien; «pop-rock» y la familia indiepop de más (disco en directo de KISS de 1976),classic-rock,pop-rock,,indiepop,
-season-of-melancholy-in-sleep,Season Of Melancholy,In Sleep,symphonic-metal|classic-hard-rock|goth-rock|post-punk,hardrock|metal|punkgarage|synthdark,parcial,"gothic metal bien (symphonic-metal); «classic-hard-rock» y «post-punk» de más: vienen de nombres de grupos parecidos que aparecen como etiquetas (AFI, Dead or Alive)",symphonic-metal,classic-hard-rock|post-punk,,punkgarage,
-minute-after-midnight-matter-of-time,Minute After Midnight,Matter of Time,post-hardcore|classic-hard-rock|country-pop|hardcore,country|hardrock|punkgarage,parcial,"post-hardcore y hardcore bien (emo, hard rock); «country-pop» y la familia country de más, sin ninguna etiqueta que lo apoye",hardcore,country-pop,,country,
-fen-elemental-part-one-mourning-earth,Fen,Elemental Part One: Mourning Earth,black-metal,metal,correcto,black metal atmosférico,black-metal,,metal,,
-fuath-iii,Fuath,III,black-metal,metal,correcto,black metal atmosférico,black-metal,,metal,,
-corpus-offal-corpus-offal,Corpus Offal,Corpus Offal,death-metal,metal,correcto,death metal,death-metal,,metal,,
-negative-13-recover-what-you-can,Negative 13,Recover What You Can,doom-metal,metal,correcto,doom metal,doom-metal,,metal,,
-lionheart-valley-of-death-ii,Lionheart,Valley of Death II,hardcore,punkgarage,correcto,hardcore (beatdown),hardcore,,punkgarage,,
-desolated-finding-peace,Desolated,Finding Peace,hardcore,punkgarage,correcto,hardcore (beatdown),hardcore,,punkgarage,,
-split-dogs-nice-n-rough,Split Dogs,Nice N' Rough,punk,punkgarage,correcto,punk / Oi!,punk,,punkgarage,,
-reckless-kelly-alternate-routes,Reckless Kelly,Alternate Routes,americana|alt-country|outlaw-country,country,correcto,alt-country / americana / outlaw country,alt-country|americana,,country,,
-balduvian-bears-winters-end,Balduvian Bears,Winter's End,darkwave,synthdark,correcto,darkwave / cold wave,darkwave,,synthdark,,
-king-buffalo-doomsayer,King Buffalo,Doomsayer,stoner-rock|psychedelic-rock,hardrock|rock,correcto,stoner rock y psicodélico,stoner-rock,,,,
-blood-brothers-help-yourself,Blood Brothers,Help Yourself,blues-rock,blues,correcto,blues rock,blues-rock,,blues,,
-josiah-and-the-bonnevilles-as-is,Josiah and the Bonnevilles,As Is,americana,country,correcto,americana,americana,,country,,
-alan-davey-astrolabes-and-sunstones,Alan Davey,Astrolabes and Sunstones,punk|classic-hard-rock,hardrock|punkgarage,correcto,"punk y hard rock psicodélico (Alan Davey, ex Hawkwind)",punk,,,,
-sapphira-vee-unfvkening,Sapphira Vee,Unfvkening,darkwave|ebm|synthwave|goth-rock,synthdark,correcto,"darkwave, EBM, synthwave",darkwave|synthwave,,synthdark,,
-touch-girl-apple-blossom-graceful,Touch Girl Apple Blossom,Graceful,indie-pop|punk,indiepop|punkgarage,correcto,indie pop / twee con punk,indie-pop,,indiepop,,
-michael-clifford-sidequest,Michael Clifford,Sidequest,pop-punk|pop-rock,indiepop|punkgarage,correcto,pop punk / pop rock,pop-punk,,punkgarage,,
-bergfried-romantik-iii,Bergfried,Romantik III,heavy-metal|classic-hard-rock,hardrock|metal,correcto,heavy metal con folk metal medieval; hard rock,heavy-metal,,metal,,
-alexis-p-suter-band-just-stay-high,The Alexis P. Suter Band,Just Stay High,americana|soul-blues,blues|country,correcto,soul y blues con gospel,americana|soul-blues,,blues|country,,
-van-morrison-somebody-tried-to-sell-me-a-bridge,Van Morrison,Somebody Tried to Sell Me a Bridge,folk-rock|classic-rock|contemporary-folk|indie-folk,blues|folk|rock,parcial,"Van Morrison es blues, soul y folk; «indie-folk» sobra",,indie-folk,,,
-maroon-5-love-is-like,Maroon 5,Love Is Like,soul-blues|pop-rock,blues|indiepop,fuera_mal,pop-rock de grandes listas; no es blues ni soul-blues,,soul-blues,,blues,si
-sari-schorr-running-wild,Sari Schorr,Running Wild,blues-rock|classic-rock|singer-songwriter|soul-blues,blues|folk|rock,correcto,blues rock,blues-rock|classic-rock|singer-songwriter|soul-blues,,blues|folk|rock,,
-robin-trower-come-and-find-me,Robin Trower,Come and Find Me,soul-blues|blues-rock,blues,correcto,blues rock,soul-blues|blues-rock,,blues,,
-alex-warren-youll-be-alright-kid,Alex Warren,"You’ll Be Alright, Kid",contemporary-folk|indie-folk|indie-pop|singer-songwriter,folk|indiepop,fuera_mal,pop de cantautor de grandes listas; no es folk,,contemporary-folk|indie-folk,,folk,si
-eiv-r-tungl,Eivør,Tungl,contemporary-folk,folk,correcto,folk contemporáneo de Islas Feroe,contemporary-folk,,folk,,
-gilla-band-pugnello,Gilla Band,Pugnello,post-punk|experimental-rock|ebm,punkgarage|rock|synthdark,parcial,noise rock / post-punk; «ebm» sobra,,ebm,,,
-suede-antidepressants,Suede,Antidepressants,goth-rock|post-punk|alternative-rock|glam-sleaze,hardrock|punkgarage|rock|synthdark,parcial,rock alternativo con ecos post-punk; «glam-sleaze» no es de Suede,,glam-sleaze,,,
-sparks-mad,Sparks,MAD!,experimental-rock|synth-pop|indie-pop,indiepop|rock|synthdark,correcto,synth-pop y art pop,experimental-rock|synth-pop|indie-pop,,indiepop|rock|synthdark,,
-sally-shapiro-ready-to-live-a-lie,Sally Shapiro,Ready to Live a Lie,synth-pop,synthdark,correcto,italo-disco / synth-pop,synth-pop,,synthdark,,
-sylvan-esso-ow,Sylvan Esso,Ow ∞,synth-pop,synthdark,correcto,synth-pop / electropop,synth-pop,,synthdark,,
-justin-bieber-swag,Justin Bieber,Swag,soul-blues|synth-pop,blues|synthdark,fuera_mal,pop y R&B; no es synth-pop ni soul-blues de nuestro alcance,,synth-pop|soul-blues,,synthdark,si
-madonna-confessions-ii,Madonna,Confessions II,synth-pop,synthdark,fuera_mal,dance-pop; no es synthdark,,synth-pop,,synthdark,si
-miley-cyrus-something-beautiful,Miley Cyrus,Something Beautiful,pop-rock,indiepop,fuera_mal,pop; no es indie pop,,pop-rock,,indiepop,si
-self-esteem-complicated-woman,Self Esteem,A Complicated Woman,indie-pop|synth-pop,indiepop|synthdark,correcto,art pop / indie pop,indie-pop|synth-pop,,indiepop|synthdark,,
-jamie-t-ghosts-100-days-of-morning,Jamie T,Ghosts (100 Days of Morning),indie-rock|singer-songwriter|indie-pop,folk|indiepop,correcto,indie rock,indie-rock|singer-songwriter|indie-pop,,folk|indiepop,,
-ben-kweller-cover-the-mirrors,Ben Kweller,Cover The Mirrors,indie-folk|indie-pop|indie-rock|singer-songwriter,folk|indiepop,correcto,indie rock y power pop,indie-folk|indie-pop|indie-rock|singer-songwriter,,folk|indiepop,,
-miles-kane-sunlight-in-the-shadows,Miles Kane,Sunlight in the Shadows,indie-rock|pop-rock,indiepop,correcto,indie rock,indie-rock|pop-rock,,indiepop,,
-nickelback-everything-under-the-sun,Nickelback,Everything Under the Sun,classic-hard-rock|modern-hard-rock|alternative-metal|alternative-rock,hardrock|metal|rock,correcto,hard rock de arena / post-grunge,classic-hard-rock|modern-hard-rock|alternative-metal|alternative-rock,,hardrock|metal|rock,,
-robert-jon-and-the-wreck-heartbreaks-and-last-goodbyes,Robert Jon & the Wreck,Heartbreaks & Last Goodbyes,blues-rock|southern-rock,blues|hardrock,correcto,rock sureño y blues rock,blues-rock|southern-rock,,blues|hardrock,,
-queens-of-the-stone-age-perfecth,Queens of the Stone Age,Perfecth,classic-hard-rock|stoner-rock|alternative-rock,hardrock|rock,correcto,stoner rock,classic-hard-rock|stoner-rock|alternative-rock,,hardrock|rock,,
-those-damn-crows-god-shaped-hole,Those Damn Crows,God Shaped Hole,classic-hard-rock,hardrock,correcto,hard rock,classic-hard-rock,,hardrock,,
-tyketto-closer-to-the-sun,Tyketto,Closer to the Sun,aor|classic-hard-rock,hardrock,correcto,AOR / hard rock melódico,aor|classic-hard-rock,,hardrock,,
-cardiacs-lsd,Cardiacs,LSD,prog-rock|post-punk,hardrock|punkgarage,correcto,art punk y rock progresivo,prog-rock|post-punk,,hardrock|punkgarage,,
-allegaeon-ossuary-lens,Allegaeon,The Ossuary Lens,death-metal,metal,correcto,death metal técnico,death-metal,,metal,,
-august-burns-red-season-of-surrender,August Burns Red,Season of Surrender,metalcore,metal,correcto,metalcore,metalcore,,metal,,
-anthrax-cursum-perficio,Anthrax,Cursum perficio,thrash|heavy-metal,metal,correcto,thrash,thrash|heavy-metal,,metal,,
-electric-callboy-tanzneid,Electric Callboy,Tanzneid,metalcore,metal,correcto,metalcore con electrónica,metalcore,,metal,,
-three-days-grace-alienation,Three Days Grace,Alienation,alternative-rock|alternative-metal,metal|rock,correcto,post-grunge / metal alternativo,alternative-rock|alternative-metal,,metal|rock,,
-hatebreed-fatal-paradox,Hatebreed,Fatal Paradox,hardcore|metalcore,metal|punkgarage,correcto,hardcore y metalcore,hardcore|metalcore,,metal|punkgarage,,
-franz-ferdinand-human-fear,Franz Ferdinand,The Human Fear,post-punk|indie-rock,indiepop|punkgarage,correcto,indie rock / post-punk,post-punk|indie-rock,,indiepop|punkgarage,,
-converge-hum-of-hurt,Converge,Hum of Hurt,hardcore|metalcore|grindcore,metal|punkgarage,correcto,"hardcore, metalcore y grindcore",hardcore|metalcore|grindcore,,metal|punkgarage,,
-lambrini-girls-who-let-the-dogs-out,Lambrini Girls,Who Let the Dogs Out,punk,punkgarage,correcto,punk,punk,,punkgarage,,
-malevolence-where-only-the-truth-is-spoken,Malevolence,Where Only the Truth Is Spoken,hardcore|metalcore|thrash,metal|punkgarage,correcto,hardcore y metalcore,hardcore|metalcore|thrash,,metal|punkgarage,,
-margo-cilker-little-white-cross,Margo Cilker,Little White Cross,americana|contemporary-folk|alt-country,country|folk,correcto,americana y folk,americana|contemporary-folk|alt-country,,country|folk,,
-tift-merritt-sugar,Tift Merritt,Sugar,americana,country,correcto,americana,americana,,country,,
-jeff-tweedy-twilight-override,Jeff Tweedy,Twilight Override,alt-country|alternative-rock,country|rock,correcto,alt-country / rock alternativo,alt-country|alternative-rock,,country|rock,,
-black-keys-no-rain-no-flowers,The Black Keys,"No Rain, No Flowers",blues-rock|garage-rock,blues|punkgarage,correcto,blues rock,blues-rock|garage-rock,,blues|punkgarage,,
-walter-trout-sign-of-the-times,Walter Trout,Sign of the Times,blues-rock|electric-blues,blues,correcto,blues rock,blues-rock|electric-blues,,blues,,
-taj-mahal-and-keb-mo-room-on-the-porch,Taj Mahal & Keb’ Mo,Room on the Porch,acoustic-blues,blues,correcto,blues acústico,acoustic-blues,,blues,,
-rob-zombie-great-satan,Rob Zombie,The Great Satan,alternative-metal|thrash|classic-hard-rock,hardrock|metal,correcto,metal alternativo / industrial,alternative-metal|thrash|classic-hard-rock,,hardrock|metal,,
-foo-fighters-your-favorite-toy,Foo Fighters,Your Favorite Toy,alternative-rock|modern-hard-rock,hardrock|rock,correcto,rock alternativo,alternative-rock|modern-hard-rock,,hardrock|rock,,
-wednesday-13-mid-death-crisis,Wednesday 13,Mid Death Crisis,heavy-metal|glam-sleaze|punk,hardrock|metal|punkgarage,correcto,horror punk / shock rock,heavy-metal|glam-sleaze|punk,,hardrock|metal|punkgarage,,
-katatonia-nightmares-as-extensions-of-the-waking-state,Katatonia,Nightmares as Extensions of the Waking State,doom-metal|symphonic-metal|alternative-rock|progressive-metal,metal|rock,parcial,doom y metal alternativo; «symphonic-metal» sobra,,symphonic-metal,,,
-blood-orange-essex-honey,Blood Orange,Essex Honey,indie-pop|contemporary-folk,country|folk|indiepop,incorrecto,art pop y soul; no es country ni folk,,,,country|folk,
-royale-lynn-black-magic,Royale Lynn,Black Magic,alternative-metal|metalcore|classic-hard-rock|country-rock,country|hardrock|metal,incorrecto,cantante de country; «alternative-metal» y «metalcore» no son suyos,,alternative-metal|metalcore,,,
-u-s-girls-scratch-it,U.S. Girls,Scratch It,indie-pop|indie-rock|psychedelic-rock|synthwave,country|indiepop|rock|synthdark,incorrecto,art pop experimental; no es country,,,,country,
-tori-kelly-god-must-really-love-me,Tori Kelly,God Must Really Love Me,soul-blues,blues,incorrecto,gospel y pop; no es blues,,,,blues,
-haim-i-quit,Haim,I quit,aor|indie-rock,hardrock|indiepop,incorrecto,pop rock; no es hard rock,,,,hardrock,
-bon-iver-sable-fable,Bon Iver,"Sable, Fable",aor|contemporary-folk|soul-blues|indie-folk,blues|folk|hardrock,parcial,indie folk; «aor» y «soul-blues» sobran,,aor|soul-blues,,,
-wolf-alice-clearing,Wolf Alice,The Clearing,aor|alternative-rock|indie-pop|indie-rock,hardrock|indiepop|rock,parcial,rock alternativo; «aor» sobra,,aor,,,
-sleigh-bells-bunky-becky-birthday-boy,Sleigh Bells,Bunky Becky Birthday Boy,glam-sleaze|pop-punk|indie-pop|indie-rock,hardrock|indiepop|punkgarage,parcial,noise pop; «glam-sleaze» sobra,,glam-sleaze,,,
-ariana-grande-petal,Ariana Grande,petal,soul-blues,blues,fuera_mal,pop; no es blues,,,,,si
+id,artista,titulo,subgeneros,familias,resultado,nota,esperado,no_esperado,familia_esperada,familia_no_esperada,fuera,conjunto,prediccion,revision,revisor
+temperance-movement-new-promise-land-incorporated,The Temperance Movement,New Promise Land Incorporated,blues-rock|classic-hard-rock,blues|hardrock,correcto,blues rock británico con guitarras de hard rock,blues-rock|classic-hard-rock,,,,,calibracion,,,
+onasander-and-rngmnn-illumination-phases,Onasander & RNGMNN,Illumination Phases,,,fuera_mal,probablemente synthwave; su única etiqueta era «Experimental» (Discogs) y la fuente es mixta,synthwave,,synthdark,,,calibracion,,,
+astral-spectre-cosmic-mirage,Astral Spectre,Cosmic Mirage,black-metal|heavy-metal|progressive-metal|classic-rock,hardrock|metal|rock,parcial,black y heavy metal bien; «classic rock» de más (etiqueta de MusicBrainz),,classic-rock,,,,calibracion,,,
+joe-pernice-sunny-i-was-wrong,Joe Pernice,"Sunny, I Was Wrong",americana|indie-rock,country|indiepop,correcto,,americana|indie-rock,,,,,calibracion,,,
+kreator-krushers-of-the-world,Kreator,Krushers of the World,thrash|heavy-metal|death-metal|classic-hard-rock,hardrock|metal,parcial,thrash bien; «death metal» y «hard rock» de más (etiquetas de MusicBrainz),thrash,death-metal|classic-hard-rock,,,,calibracion,,,
+helvete-inc-abyssus-abyssum-invocat,Helvete Inc.,Abyssus Abyssum Invocat,ebm|synthwave,synthdark,correcto,según el género de la reseña (Industrial / Rock / Darksynth),ebm|synthwave,,,,,calibracion,,,
+temperance-arcani,Temperance,Arcani,heavy-metal,metal,correcto,,heavy-metal,,,,,calibracion,,,
+ruthie-foster-just-say-yes,Ruthie Foster,Just Say Yes,contemporary-folk|singer-songwriter,blues|folk,correcto,folk y cantautora; ahora también en Blues por la etiqueta «blues»,contemporary-folk|singer-songwriter,,blues,,,calibracion,,,
+morgan-myles-laced,Morgan Myles,Laced,,country,sin_subgenero,cantante de country; antes salía «contemporary folk» por la categoría amplia de Discogs (corregido),,,country,,,calibracion,,,
+sick-joy-more-forever,Sick Joy,More Forever,alternative-rock,rock,correcto,,alternative-rock,,,,,calibracion,,,
+erbeet-azhak-only-the-vile-will-remain,Erbeet Azhak,Only the Vile Will Remain,black-metal,metal,correcto,según la reseña de Angry Metal Guy,black-metal,,,,,calibracion,,,
+bill-kirchen-cat-out-of-the-bag,Bill Kirchen,Cat out of the Bag,americana|contemporary-folk,country|folk,correcto,,americana|contemporary-folk,,,,,calibracion,,,
+finn-control,FINN,Control,americana,country,correcto,según la reseña,americana,,,,,calibracion,,,
+pacific-avenue-lovesick-sentimental,Pacific Avenue,Lovesick Sentimental,indie-rock,indiepop,correcto,,indie-rock,,,,,calibracion,,,
+notwist-news-from-planet-zombie,The Notwist,News from Planet Zombie,indie-rock|indie-pop|post-hardcore|post-rock,indiepop|punkgarage|rock,parcial,indie bien; «post-hardcore» y «post-rock» de más (géneros de sus primeros discos en Wikipedia),indie-rock|indie-pop,post-hardcore|post-rock,,,,calibracion,,,
+ritchie-blackmores-rainbow-in-concert-1976-live-in-koln,Ritchie Blackmore’s RAINBOW In Concert 1976,Live In Koln,,,fuera_bien,reedición en caja de un directo de 1976 (antes entraba como novedad; corregido),,,,,si,calibracion,,,
+ethan-setiawan-and-fine-ground-little-storms,Ethan Setiawan & Fine Ground,Little Storms,bluegrass,country,correcto,,bluegrass,,,,,calibracion,,,
+jeff-mamett-fortunate-son,Jeff Mamett,Fortunate Son,americana,country,correcto,según la reseña,americana,,,,,calibracion,,,
+those-made-broken-door-you-can-never-close,THOSE MADE BROKEN,A Door You Can Never Close,alternative-rock,hardrock|rock,correcto,según la reseña,alternative-rock,,,,,calibracion,,,
+aziola-cry-dysphoria-ritual,Aziola Cry feat. Jason Blake,Dysphoria Ritual,experimental-rock|prog-rock,hardrock|rock,correcto,según el género de la reseña; es metal progresivo instrumental,experimental-rock|prog-rock,,,,,calibracion,,,
+jad-tariq-precious-company,Jad Tariq,Precious Company,,country,sin_subgenero,,,,,,,calibracion,,,
+wicked-go-rebel,Wicked,Go Rebel,,hardrock,sin_subgenero,Heavy Harmonies no da género,,,,,,calibracion,,,
+green-apple-sea-dark-kid,The Green Apple Sea,Dark Kid,contemporary-folk|americana|punk|singer-songwriter,folk|country|punkgarage,parcial,folk y americana bien; «punk» de más (etiqueta «punkrock» de la fuente),contemporary-folk|americana,punk,,,,calibracion,,,
+lykke-li-afterparty,Lykke Li,The Afterparty,shoegaze|indie-pop|synth-pop|alternative-rock,indiepop|rock|synthdark,correcto,,shoegaze|indie-pop|synth-pop|alternative-rock,,,,,calibracion,,,
+barbarians-of-california-megatons,The Barbarians of California,Megatons,hardcore|punk,punkgarage,correcto,,hardcore|punk,,,,,calibracion,,,
+miki-berenyi-trio-spoil-the-busy-flames,Miki Berenyi Trio,Spoil the Busy Flames,shoegaze|indie-pop|indie-rock,indiepop,correcto,,shoegaze|indie-pop|indie-rock,,,,,calibracion,,,
+dream-nails-you-wish,Dream Nails,You Wish,punk,punkgarage,correcto,,punk,,,,,calibracion,,,
+sorrel-nation-creeping-thyme,Sorrel Nation,Creeping Thyme,country-rock|folk-rock,country|folk,correcto,según la reseña,country-rock|folk-rock,,,,,calibracion,,,
+fontaines-d-c-dopamine-chamber,Fontaines D.C.,Dopamine Chamber,post-punk|indie-rock|goth-rock|punk,indiepop|punkgarage,correcto,,post-punk|indie-rock|goth-rock|punk,,,,,calibracion,,,
+complexant-apex,Complexant,Apex,death-metal|black-metal,metal,correcto,,death-metal|black-metal,,,,,calibracion,,,
+josh-mitcham-gonna-be-alright,Josh Mitcham,Gonna Be Alright,americana,country,correcto,según la fuente,americana,,,,,calibracion,,,
+art-decco-scheeles-green,Art d’Ecco,Scheele's Green,garage-rock,punkgarage,parcial,«rock and roll» es genérico; es glam y art rock,glam-sleaze,,,,,calibracion,,,
+linda-perry-let-it-die-here,Linda Perry,Let It Die Here,alternative-rock|classic-rock,hardrock|rock,parcial,rock alternativo vale; «classic rock» sin pruebas,alternative-rock,classic-rock,,,,calibracion,,,
+aether-realm-season-of-bloodshed,Æther Realm,Season of Bloodshed,symphonic-metal|death-metal,metal,correcto,,symphonic-metal|death-metal,,,,,calibracion,,,
+my-pet-rocket-last-of-the-analogue-superheroes,MY PET ROCKET,Last of the Analogue Superheroes,pop-rock|punk,hardrock|indiepop|punkgarage,parcial,power pop y pop rock bien; «punk» de más,pop-rock,punk,,,,calibracion,,,
+shok-lamour-shok-lamour,Shok L'Amour,Shok L'Amour,,hardrock,sin_subgenero,Heavy Harmonies no da género,,,,,,calibracion,,,
+crimson-glory-chasing-the-hydra,Crimson Glory,Chasing the Hydra,heavy-metal|progressive-metal,metal,correcto,,heavy-metal|progressive-metal,,,,,calibracion,,,
+jason-bieler-and-the-baron-von-bielski-orchestra-dancing-floor,Jason Bieler and the Baron Von Bielski Orchestra,Dancing Floor,prog-rock,hardrock,no_verificable,solo hay texto de la fuente,,,,,,calibracion,,,
+trever-m-keith-we-drank-from-a-poisoned-well,Trever M. Keith,We Drank From A Poisoned Well,singer-songwriter,folk,correcto,,singer-songwriter,,,,,calibracion,,,
+johnny-foreigner-forwards,Johnny Foreigner,Forwards!,post-hardcore|indie-rock|pop-punk,indiepop|punkgarage,correcto,,post-hardcore|indie-rock|pop-punk,,,,,calibracion,,,
+love-burns-pavement-drawings,"Love, Burns",Pavement Drawings,indie-pop,indiepop,no_verificable,solo hay texto de la fuente,,,,,,calibracion,,,
+deathgrave-hell-is-evil,Deathgrave,Hell Is Evil,death-metal|grindcore,metal,correcto,,death-metal|grindcore,,,,,calibracion,,,
+styrofoam-winos-any-river,Styrofoam Winos,Any River,alt-country|contemporary-folk|folk-rock,country|folk,correcto,,alt-country|contemporary-folk|folk-rock,,,,,calibracion,,,
+heavy-eyes-focus,The Heavy Eyes,Focus,classic-hard-rock|psychedelic-rock|stoner-rock|blues-rock,blues|hardrock|rock,correcto,,classic-hard-rock|psychedelic-rock|stoner-rock|blues-rock,,,,,calibracion,,,
+hawk-and-steel-aint-never-moving-on,Hawk And Steel,Ain’t Never Moving On,,country,sin_subgenero,,,,,,,calibracion,,,
+osees-off-course,Osees,Off Course,garage-rock|psychedelic-rock|prog-rock|alternative-rock,hardrock|punkgarage|rock,correcto,,garage-rock|psychedelic-rock|prog-rock|alternative-rock,,,,,calibracion,,,
+ian-parry-consortium-project-vi-legacy-of-empires,Ian Parry,Consortium Project VI: Legacy of Empires,,hardrock,sin_subgenero,Heavy Harmonies no da género (es metal melódico),,,,,,calibracion,,,
+darkswoon-antivenom,Darkswoon,Antivenom,darkwave|post-punk,punkgarage|synthdark,correcto,,darkwave|post-punk,,,,,calibracion,,,
+karloff-revered-by-death,Karloff,Revered by Death,black-metal|heavy-metal|punk,punkgarage|metal,correcto,,black-metal|heavy-metal|punk,,,,,calibracion,,,
+rocketship-hurt-feelings,Rocketship,Hurt Feelings,indie-pop,indiepop,correcto,,indie-pop,,,,,calibracion,,,
+kahil-elzabar-sketches-for-trane,Kahil El’Zabar,Sketches For Trane,,country,incorrecto,disco de jazz; entra en Country por la fuente (KLOF) y no tiene ninguna etiqueta,,,,,si,calibracion,,,
+feralia-ultima-requies,Feralia,Ultima Requies,black-metal,metal,correcto,,black-metal,,,,,calibracion,,,
+hildur-gu-nadottir-this-will-be-us,"Hildur Guðnadóttir; Deutsches Symphonie-Orchester Berlin, Robert Ames",This Will Be Us,,,fuera_bien,música clásica contemporánea (antes entraba como «avantgarde» en metal; corregido),,,,,si,calibracion,,,
+vreid-skies-turn-black,Vreid,The Skies Turn Black,black-metal|heavy-metal|death-metal,metal,parcial,black metal bien; «death metal» de más (etiqueta de MusicBrainz),black-metal,death-metal,,,,calibracion,,,
+son-little-cityfolk,Son Little,Cityfolk,indie-rock,blues|indiepop,parcial,soul y R&B con toques indie; en Country por la fuente Americana UK,,,,country|folk,,calibracion,,,
+anthony-paule-soul-orchestra-featuring-willy-jordan-what-can-we-do,The Anthony Paule Soul Orchestra Featuring Willy Jordan,What Can We Do?,,blues|country,sin_subgenero,soul blues; ahora también en Blues (corregido),,,blues,,,calibracion,,,
+cairiss-wilderness,Cairiss,Wilderness,black-metal|shoegaze|heavy-metal,indiepop|metal,correcto,,black-metal|shoegaze|heavy-metal,,,,,calibracion,,,
+klonns-g-a-m-e-s,KLONNS,G.A.M.E.S,hardcore,punkgarage,correcto,,hardcore,,,,,calibracion,,,
+michael-bormanns-jaded-hard-south-west,Michael Bormann’s Jaded Hard,South West,classic-hard-rock,hardrock,correcto,,classic-hard-rock,,,,,calibracion,,,
+peaer-doppelganger,Peaer,doppelgänger,indie-rock,indiepop,correcto,,indie-rock,,,,,calibracion,,,
+delines-set-up,The Delines,The Set Up,americana|alt-country|folk-rock,country|folk,correcto,revisado 8-dic (N0.19),americana|alt-country,,,,,calibracion,,,
+seth-lakeman-granite-way,Seth Lakeman,The Granite Way,contemporary-folk|indie-folk|singer-songwriter,folk,correcto,revisado 8-dic (N0.19),contemporary-folk,,,,,calibracion,,,
+lynch-mob-dancing-with-the-devil,Lynch Mob,Dancing With the Devil,classic-hard-rock,hardrock,correcto,revisado 8-dic (N0.19),classic-hard-rock,,,,,calibracion,,,
+sleep-hempispheres,Sleep,Hempispheres,doom-metal,metal,correcto,revisado 8-dic (N0.19),doom-metal,,,,,calibracion,,,
+in-mourning-immortal,In Mourning,The Immortal,death-metal|progressive-metal,metal,correcto,revisado 8-dic (N0.19),death-metal,,,,,calibracion,,,
+heathen-bleed-the-world-live,Heathen,Bleed the World: Live,heavy-metal|thrash,metal,correcto,revisado 8-dic (N0.19),thrash,,,,,calibracion,,,
+social-distortion-born-to-kill,Social Distortion,Born to Kill,punk,punkgarage,correcto,revisado 8-dic (N0.19),punk,,,,,calibracion,,,
+frontal-boundary-failure,Frontal Boundary,Failure,ebm,synthdark,correcto,revisado 8-dic (N0.19),ebm,,,,,calibracion,,,
+monophonics-and-mike-james-kirkland-business,Monophonics & Mike James Kirkland,The Business,soul-blues|psychedelic-rock,blues|rock,correcto,revisado 8-dic (N0.19),soul-blues,,,,,calibracion,,,
+exelerate-hell-for-the-helpless,Exelerate,Hell for the Helpless,heavy-metal|thrash,metal,correcto,revisado 8-dic (N0.19),thrash,,,,,calibracion,,,
+joe-stump-lord-of-the-strings,Joe Stump,Lord of the Strings,heavy-metal,metal,correcto,revisado 8-dic (N0.19),heavy-metal,,,,,calibracion,,,
+hey-nothing-hound,"hey, nothing",Hound,folk-rock|indie-rock,folk|indiepop,correcto,revisado 8-dic (N0.19),indie-rock,,,,,calibracion,,,
+exterminatus-echoes-from-a-distant-star-part-1,Exterminatus,Echoes From a Distant Star Part 1,death-metal,metal,correcto,revisado 8-dic (N0.19),death-metal,,,,,calibracion,,,
+la-torture-des-tenebres-episode-vii-revenge-of-unfailing-valor,La Torture des Ténèbres,Episode VII - Revenge of Unfailing Valor,black-metal,metal,correcto,revisado 8-dic (N0.19),black-metal,,,,,calibracion,,,
+anchorite-realm-of-ruin,Anchorite,Realm of Ruin,doom-metal,metal,correcto,revisado 8-dic (N0.19),doom-metal,,,,,calibracion,,,
+assumption-paradox-of-the-arrow,Assumption,Paradox of the Arrow,doom-metal,metal,correcto,revisado 8-dic (N0.19),doom-metal,,,,,calibracion,,,
+lorna-shore-i-feel-the-everblack-festering-within-me,Lorna Shore,I Feel the Everblack Festering Within Me,metalcore,metal,parcial,"Es deathcore/death metal sinfónico; la web dice «metalcore» (revisado 8-dic, N0.19)",,,,,,calibracion,,,
+marie-davidson-city-of-clowns,Marie Davidson,City of Clowns,experimental-rock,rock,incorrecto,"Es electrónica/synth; «experimental-rock» no la describe (revisado 8-dic, N0.19)",,,,,,calibracion,,,
+paul-carrack-country-side-of-paul-carrack-vol-2,Paul Carrack,"The Country Side of Paul Carrack, Vol. 2",aor|pop-rock,hardrock|indiepop,parcial,"Álbum de versiones country; falta la familia country (revisado 8-dic, N0.19)",,,,,,calibracion,,,
+shawn-camp-ghost-of-sis-draper,Shawn Camp,The Ghost of Sis Draper,contemporary-folk,country|folk,parcial,"Bluegrass/country de raíz; la web dice solo contemporary-folk (revisado 8-dic, N0.19)",,,,,,calibracion,,,
+doc-watson-doc-watson,Doc Watson,Doc Watson,contemporary-folk|bluegrass,country|folk,parcial,"Folk tradicional, blues y bluegrass; «contemporary-folk» es impreciso (revisado 8-dic, N0.19)",,,,,,calibracion,,,
+joshua-ray-walker-tropicana,Joshua Ray Walker,Tropicana,,country,sin_subgenero,"Country/americana; la web no le da subgénero (revisado 8-dic, N0.19)",,,,,,calibracion,,,
+dudley-taft-fire-horse,Dudley Taft,Fire Horse,,country,sin_subgenero,"Blues rock; la web no le da subgénero (revisado 8-dic, N0.19)",,,,,,calibracion,,,
+wednesday-13-live-at-poland-rock,Wednesday 13,Live At Pol'and Rock,,metal,sin_subgenero,"Horror punk/shock rock en directo; sin subgénero (revisado 8-dic, N0.19)",,,,,,calibracion,,,
+erykah-badu-and-the-alchemist-before-the-world-blows,Erykah Badu & The Alchemist,Before the World Blows,soul-blues,blues,fuera_bien,neo-soul / hip hop (Erykah Badu y The Alchemist): no es blues,,,,,si,calibracion,,,
+stray-kids-karma,Stray Kids,Karma,synth-pop,synthdark,fuera_bien,"K-pop (etiquetas: k-pop, electropop, trap): no es synthdark",,,,,si,calibracion,,,
+ninajirachi-i-love-my-computer,Ninajirachi,I Love My Computer,synth-pop|alternative-rock,rock|synthdark,fuera_bien,"EDM / electro house (etiquetas edm, electro house, bubblegum bass): no es rock ni synthdark",,,,,si,calibracion,,,
+renee-rapp-bite-me,Reneé Rapp,Bite Me,soul-blues|indie-pop,blues|indiepop,incorrecto,pop / R&B de musical: no es blues ni indie-pop,,soul-blues,,blues,,calibracion,,,
+kiss-kiss-destroys-anaheim-1976,KISS,KISS Destroys Anaheim 1976,classic-rock|pop-rock,indiepop|rock,parcial,classic rock bien; «pop-rock» y la familia indiepop de más (disco en directo de KISS de 1976),classic-rock,pop-rock,,indiepop,,calibracion,,,
+season-of-melancholy-in-sleep,Season Of Melancholy,In Sleep,symphonic-metal|classic-hard-rock|goth-rock|post-punk,hardrock|metal|punkgarage|synthdark,parcial,"gothic metal bien (symphonic-metal); «classic-hard-rock» y «post-punk» de más: vienen de nombres de grupos parecidos que aparecen como etiquetas (AFI, Dead or Alive)",symphonic-metal,classic-hard-rock|post-punk,,punkgarage,,calibracion,,,
+minute-after-midnight-matter-of-time,Minute After Midnight,Matter of Time,post-hardcore|classic-hard-rock|country-pop|hardcore,country|hardrock|punkgarage,parcial,"post-hardcore y hardcore bien (emo, hard rock); «country-pop» y la familia country de más, sin ninguna etiqueta que lo apoye",hardcore,country-pop,,country,,calibracion,,,
+fen-elemental-part-one-mourning-earth,Fen,Elemental Part One: Mourning Earth,black-metal,metal,correcto,black metal atmosférico,black-metal,,metal,,,calibracion,,,
+fuath-iii,Fuath,III,black-metal,metal,correcto,black metal atmosférico,black-metal,,metal,,,calibracion,,,
+corpus-offal-corpus-offal,Corpus Offal,Corpus Offal,death-metal,metal,correcto,death metal,death-metal,,metal,,,calibracion,,,
+negative-13-recover-what-you-can,Negative 13,Recover What You Can,doom-metal,metal,correcto,doom metal,doom-metal,,metal,,,calibracion,,,
+lionheart-valley-of-death-ii,Lionheart,Valley of Death II,hardcore,punkgarage,correcto,hardcore (beatdown),hardcore,,punkgarage,,,calibracion,,,
+desolated-finding-peace,Desolated,Finding Peace,hardcore,punkgarage,correcto,hardcore (beatdown),hardcore,,punkgarage,,,calibracion,,,
+split-dogs-nice-n-rough,Split Dogs,Nice N' Rough,punk,punkgarage,correcto,punk / Oi!,punk,,punkgarage,,,calibracion,,,
+reckless-kelly-alternate-routes,Reckless Kelly,Alternate Routes,americana|alt-country|outlaw-country,country,correcto,alt-country / americana / outlaw country,alt-country|americana,,country,,,calibracion,,,
+balduvian-bears-winters-end,Balduvian Bears,Winter's End,darkwave,synthdark,correcto,darkwave / cold wave,darkwave,,synthdark,,,calibracion,,,
+king-buffalo-doomsayer,King Buffalo,Doomsayer,stoner-rock|psychedelic-rock,hardrock|rock,correcto,stoner rock y psicodélico,stoner-rock,,,,,calibracion,,,
+blood-brothers-help-yourself,Blood Brothers,Help Yourself,blues-rock,blues,correcto,blues rock,blues-rock,,blues,,,calibracion,,,
+josiah-and-the-bonnevilles-as-is,Josiah and the Bonnevilles,As Is,americana,country,correcto,americana,americana,,country,,,calibracion,,,
+alan-davey-astrolabes-and-sunstones,Alan Davey,Astrolabes and Sunstones,punk|classic-hard-rock,hardrock|punkgarage,correcto,"punk y hard rock psicodélico (Alan Davey, ex Hawkwind)",punk,,,,,calibracion,,,
+sapphira-vee-unfvkening,Sapphira Vee,Unfvkening,darkwave|ebm|synthwave|goth-rock,synthdark,correcto,"darkwave, EBM, synthwave",darkwave|synthwave,,synthdark,,,calibracion,,,
+touch-girl-apple-blossom-graceful,Touch Girl Apple Blossom,Graceful,indie-pop|punk,indiepop|punkgarage,correcto,indie pop / twee con punk,indie-pop,,indiepop,,,calibracion,,,
+michael-clifford-sidequest,Michael Clifford,Sidequest,pop-punk|pop-rock,indiepop|punkgarage,correcto,pop punk / pop rock,pop-punk,,punkgarage,,,calibracion,,,
+bergfried-romantik-iii,Bergfried,Romantik III,heavy-metal|classic-hard-rock,hardrock|metal,correcto,heavy metal con folk metal medieval; hard rock,heavy-metal,,metal,,,calibracion,,,
+alexis-p-suter-band-just-stay-high,The Alexis P. Suter Band,Just Stay High,americana|soul-blues,blues|country,correcto,soul y blues con gospel,americana|soul-blues,,blues|country,,,calibracion,,,
+van-morrison-somebody-tried-to-sell-me-a-bridge,Van Morrison,Somebody Tried to Sell Me a Bridge,folk-rock|classic-rock|contemporary-folk|indie-folk,blues|folk|rock,parcial,"Van Morrison es blues, soul y folk; «indie-folk» sobra",,indie-folk,,,,calibracion,,,
+maroon-5-love-is-like,Maroon 5,Love Is Like,soul-blues|pop-rock,blues|indiepop,fuera_mal,pop-rock de grandes listas; no es blues ni soul-blues,,soul-blues,,blues,si,calibracion,,,
+sari-schorr-running-wild,Sari Schorr,Running Wild,blues-rock|classic-rock|singer-songwriter|soul-blues,blues|folk|rock,correcto,blues rock,blues-rock|classic-rock|singer-songwriter|soul-blues,,blues|folk|rock,,,calibracion,,,
+robin-trower-come-and-find-me,Robin Trower,Come and Find Me,soul-blues|blues-rock,blues,correcto,blues rock,soul-blues|blues-rock,,blues,,,calibracion,,,
+alex-warren-youll-be-alright-kid,Alex Warren,"You’ll Be Alright, Kid",contemporary-folk|indie-folk|indie-pop|singer-songwriter,folk|indiepop,fuera_mal,pop de cantautor de grandes listas; no es folk,,contemporary-folk|indie-folk,,folk,si,calibracion,,,
+eiv-r-tungl,Eivør,Tungl,contemporary-folk,folk,correcto,folk contemporáneo de Islas Feroe,contemporary-folk,,folk,,,calibracion,,,
+gilla-band-pugnello,Gilla Band,Pugnello,post-punk|experimental-rock|ebm,punkgarage|rock|synthdark,parcial,noise rock / post-punk; «ebm» sobra,,ebm,,,,calibracion,,,
+suede-antidepressants,Suede,Antidepressants,goth-rock|post-punk|alternative-rock|glam-sleaze,hardrock|punkgarage|rock|synthdark,parcial,rock alternativo con ecos post-punk; «glam-sleaze» no es de Suede,,glam-sleaze,,,,calibracion,,,
+sparks-mad,Sparks,MAD!,experimental-rock|synth-pop|indie-pop,indiepop|rock|synthdark,correcto,synth-pop y art pop,experimental-rock|synth-pop|indie-pop,,indiepop|rock|synthdark,,,calibracion,,,
+sally-shapiro-ready-to-live-a-lie,Sally Shapiro,Ready to Live a Lie,synth-pop,synthdark,correcto,italo-disco / synth-pop,synth-pop,,synthdark,,,calibracion,,,
+sylvan-esso-ow,Sylvan Esso,Ow ∞,synth-pop,synthdark,correcto,synth-pop / electropop,synth-pop,,synthdark,,,calibracion,,,
+justin-bieber-swag,Justin Bieber,Swag,soul-blues|synth-pop,blues|synthdark,fuera_mal,pop y R&B; no es synth-pop ni soul-blues de nuestro alcance,,synth-pop|soul-blues,,synthdark,si,calibracion,,,
+madonna-confessions-ii,Madonna,Confessions II,synth-pop,synthdark,fuera_mal,dance-pop; no es synthdark,,synth-pop,,synthdark,si,calibracion,,,
+miley-cyrus-something-beautiful,Miley Cyrus,Something Beautiful,pop-rock,indiepop,fuera_mal,pop; no es indie pop,,pop-rock,,indiepop,si,calibracion,,,
+self-esteem-complicated-woman,Self Esteem,A Complicated Woman,indie-pop|synth-pop,indiepop|synthdark,correcto,art pop / indie pop,indie-pop|synth-pop,,indiepop|synthdark,,,calibracion,,,
+jamie-t-ghosts-100-days-of-morning,Jamie T,Ghosts (100 Days of Morning),indie-rock|singer-songwriter|indie-pop,folk|indiepop,correcto,indie rock,indie-rock|singer-songwriter|indie-pop,,folk|indiepop,,,calibracion,,,
+ben-kweller-cover-the-mirrors,Ben Kweller,Cover The Mirrors,indie-folk|indie-pop|indie-rock|singer-songwriter,folk|indiepop,correcto,indie rock y power pop,indie-folk|indie-pop|indie-rock|singer-songwriter,,folk|indiepop,,,calibracion,,,
+miles-kane-sunlight-in-the-shadows,Miles Kane,Sunlight in the Shadows,indie-rock|pop-rock,indiepop,correcto,indie rock,indie-rock|pop-rock,,indiepop,,,calibracion,,,
+nickelback-everything-under-the-sun,Nickelback,Everything Under the Sun,classic-hard-rock|modern-hard-rock|alternative-metal|alternative-rock,hardrock|metal|rock,correcto,hard rock de arena / post-grunge,classic-hard-rock|modern-hard-rock|alternative-metal|alternative-rock,,hardrock|metal|rock,,,calibracion,,,
+robert-jon-and-the-wreck-heartbreaks-and-last-goodbyes,Robert Jon & the Wreck,Heartbreaks & Last Goodbyes,blues-rock|southern-rock,blues|hardrock,correcto,rock sureño y blues rock,blues-rock|southern-rock,,blues|hardrock,,,calibracion,,,
+queens-of-the-stone-age-perfecth,Queens of the Stone Age,Perfecth,classic-hard-rock|stoner-rock|alternative-rock,hardrock|rock,correcto,stoner rock,classic-hard-rock|stoner-rock|alternative-rock,,hardrock|rock,,,calibracion,,,
+those-damn-crows-god-shaped-hole,Those Damn Crows,God Shaped Hole,classic-hard-rock,hardrock,correcto,hard rock,classic-hard-rock,,hardrock,,,calibracion,,,
+tyketto-closer-to-the-sun,Tyketto,Closer to the Sun,aor|classic-hard-rock,hardrock,correcto,AOR / hard rock melódico,aor|classic-hard-rock,,hardrock,,,calibracion,,,
+cardiacs-lsd,Cardiacs,LSD,prog-rock|post-punk,hardrock|punkgarage,correcto,art punk y rock progresivo,prog-rock|post-punk,,hardrock|punkgarage,,,calibracion,,,
+allegaeon-ossuary-lens,Allegaeon,The Ossuary Lens,death-metal,metal,correcto,death metal técnico,death-metal,,metal,,,calibracion,,,
+august-burns-red-season-of-surrender,August Burns Red,Season of Surrender,metalcore,metal,correcto,metalcore,metalcore,,metal,,,calibracion,,,
+anthrax-cursum-perficio,Anthrax,Cursum perficio,thrash|heavy-metal,metal,correcto,thrash,thrash|heavy-metal,,metal,,,calibracion,,,
+electric-callboy-tanzneid,Electric Callboy,Tanzneid,metalcore,metal,correcto,metalcore con electrónica,metalcore,,metal,,,calibracion,,,
+three-days-grace-alienation,Three Days Grace,Alienation,alternative-rock|alternative-metal,metal|rock,correcto,post-grunge / metal alternativo,alternative-rock|alternative-metal,,metal|rock,,,calibracion,,,
+hatebreed-fatal-paradox,Hatebreed,Fatal Paradox,hardcore|metalcore,metal|punkgarage,correcto,hardcore y metalcore,hardcore|metalcore,,metal|punkgarage,,,calibracion,,,
+franz-ferdinand-human-fear,Franz Ferdinand,The Human Fear,post-punk|indie-rock,indiepop|punkgarage,correcto,indie rock / post-punk,post-punk|indie-rock,,indiepop|punkgarage,,,calibracion,,,
+converge-hum-of-hurt,Converge,Hum of Hurt,hardcore|metalcore|grindcore,metal|punkgarage,correcto,"hardcore, metalcore y grindcore",hardcore|metalcore|grindcore,,metal|punkgarage,,,calibracion,,,
+lambrini-girls-who-let-the-dogs-out,Lambrini Girls,Who Let the Dogs Out,punk,punkgarage,correcto,punk,punk,,punkgarage,,,calibracion,,,
+malevolence-where-only-the-truth-is-spoken,Malevolence,Where Only the Truth Is Spoken,hardcore|metalcore|thrash,metal|punkgarage,correcto,hardcore y metalcore,hardcore|metalcore|thrash,,metal|punkgarage,,,calibracion,,,
+margo-cilker-little-white-cross,Margo Cilker,Little White Cross,americana|contemporary-folk|alt-country,country|folk,correcto,americana y folk,americana|contemporary-folk|alt-country,,country|folk,,,calibracion,,,
+tift-merritt-sugar,Tift Merritt,Sugar,americana,country,correcto,americana,americana,,country,,,calibracion,,,
+jeff-tweedy-twilight-override,Jeff Tweedy,Twilight Override,alt-country|alternative-rock,country|rock,correcto,alt-country / rock alternativo,alt-country|alternative-rock,,country|rock,,,calibracion,,,
+black-keys-no-rain-no-flowers,The Black Keys,"No Rain, No Flowers",blues-rock|garage-rock,blues|punkgarage,correcto,blues rock,blues-rock|garage-rock,,blues|punkgarage,,,calibracion,,,
+walter-trout-sign-of-the-times,Walter Trout,Sign of the Times,blues-rock|electric-blues,blues,correcto,blues rock,blues-rock|electric-blues,,blues,,,calibracion,,,
+taj-mahal-and-keb-mo-room-on-the-porch,Taj Mahal & Keb’ Mo,Room on the Porch,acoustic-blues,blues,correcto,blues acústico,acoustic-blues,,blues,,,calibracion,,,
+rob-zombie-great-satan,Rob Zombie,The Great Satan,alternative-metal|thrash|classic-hard-rock,hardrock|metal,correcto,metal alternativo / industrial,alternative-metal|thrash|classic-hard-rock,,hardrock|metal,,,calibracion,,,
+foo-fighters-your-favorite-toy,Foo Fighters,Your Favorite Toy,alternative-rock|modern-hard-rock,hardrock|rock,correcto,rock alternativo,alternative-rock|modern-hard-rock,,hardrock|rock,,,calibracion,,,
+wednesday-13-mid-death-crisis,Wednesday 13,Mid Death Crisis,heavy-metal|glam-sleaze|punk,hardrock|metal|punkgarage,correcto,horror punk / shock rock,heavy-metal|glam-sleaze|punk,,hardrock|metal|punkgarage,,,calibracion,,,
+katatonia-nightmares-as-extensions-of-the-waking-state,Katatonia,Nightmares as Extensions of the Waking State,doom-metal|symphonic-metal|alternative-rock|progressive-metal,metal|rock,parcial,doom y metal alternativo; «symphonic-metal» sobra,,symphonic-metal,,,,calibracion,,,
+blood-orange-essex-honey,Blood Orange,Essex Honey,indie-pop|contemporary-folk,country|folk|indiepop,incorrecto,art pop y soul; no es country ni folk,,,,country|folk,,calibracion,,,
+royale-lynn-black-magic,Royale Lynn,Black Magic,alternative-metal|metalcore|classic-hard-rock|country-rock,country|hardrock|metal,incorrecto,cantante de country; «alternative-metal» y «metalcore» no son suyos,,alternative-metal|metalcore,,,,calibracion,,,
+u-s-girls-scratch-it,U.S. Girls,Scratch It,indie-pop|indie-rock|psychedelic-rock|synthwave,country|indiepop|rock|synthdark,incorrecto,art pop experimental; no es country,,,,country,,calibracion,,,
+tori-kelly-god-must-really-love-me,Tori Kelly,God Must Really Love Me,soul-blues,blues,incorrecto,gospel y pop; no es blues,,,,blues,,calibracion,,,
+haim-i-quit,Haim,I quit,aor|indie-rock,hardrock|indiepop,incorrecto,pop rock; no es hard rock,,,,hardrock,,calibracion,,,
+bon-iver-sable-fable,Bon Iver,"Sable, Fable",aor|contemporary-folk|soul-blues|indie-folk,blues|folk|hardrock,parcial,indie folk; «aor» y «soul-blues» sobran,,aor|soul-blues,,,,calibracion,,,
+wolf-alice-clearing,Wolf Alice,The Clearing,aor|alternative-rock|indie-pop|indie-rock,hardrock|indiepop|rock,parcial,rock alternativo; «aor» sobra,,aor,,,,calibracion,,,
+sleigh-bells-bunky-becky-birthday-boy,Sleigh Bells,Bunky Becky Birthday Boy,glam-sleaze|pop-punk|indie-pop|indie-rock,hardrock|indiepop|punkgarage,parcial,noise pop; «glam-sleaze» sobra,,glam-sleaze,,,,calibracion,,,
+ariana-grande-petal,Ariana Grande,petal,soul-blues,blues,fuera_mal,pop; no es blues,,,,,si,calibracion,,,
+puddle-of-mudd-kiss-the-machine,Puddle of Mudd,Kiss the Machine,alternative-rock|alternative-metal|modern-hard-rock,hardrock|metal|rock,por_revisar,,alternative-rock|modern-hard-rock,,,,,prueba,dentro,corregido,claude
+hinder-back-to-life,Hinder,Back to Life,alternative-metal|alternative-rock|classic-hard-rock|modern-hard-rock,hardrock|metal|rock,por_revisar,,alternative-metal|alternative-rock|modern-hard-rock,,,,,prueba,dentro,corregido,claude
+sick-puppies-wave-the-bull,Sick Puppies,Wave the Bull,alternative-rock|modern-hard-rock|classic-hard-rock,hardrock|rock,por_revisar,,alternative-rock|modern-hard-rock,,,,,prueba,dentro,corregido,claude
+feeder-comfort-in-sound-live,Feeder,Comfort in Sound Live,alternative-rock|modern-hard-rock|indie-rock|pop-rock,hardrock|indiepop|rock,por_revisar,,alternative-rock|pop-rock,,,,,prueba,dentro,corregido,claude
+dogstar-all-in-now,Dogstar,All In Now,alternative-rock|modern-hard-rock,hardrock|rock,por_revisar,,,,,,,prueba,dentro,correcto,claude
+bush-i-beat-loneliness,Bush,I Beat Loneliness,alternative-rock|classic-hard-rock|alternative-metal|modern-hard-rock,hardrock|metal|rock,por_revisar,,alternative-rock|alternative-metal|modern-hard-rock,,,,,prueba,dentro,corregido,claude
+andy-hedges-westerner,Andy Hedges,The Westerner,americana|traditional-country,country,por_revisar,,,,,,,prueba,dentro,correcto,claude
+zach-top-aint-in-it-for-my-health,Zach Top,Ain’t in It for My Health,traditional-country,country,por_revisar,,,,,,,prueba,dentro,correcto,claude
+saint-agnes-your-god-fearing-days-are-about-to-begin,Saint Agnes,Your God Fearing Days are About to Begin,classic-hard-rock|psychedelic-rock|traditional-country,blues|country|hardrock|rock,por_revisar,,blues-rock|classic-hard-rock|psychedelic-rock,,,,,prueba,dentro,corregido,claude
+jesse-daniel-looks-like-rain,Jesse Daniel,Looks Like Rain,traditional-country,country,por_revisar,,,,,,,prueba,dentro,correcto,claude
+mack-geiger-dying-in-this-house,Mack Geiger,Dying In This House,traditional-country,country,por_revisar,,,,,,,prueba,dentro,correcto,claude
+joshua-hedley-all-hat,Joshua Hedley,All Hat,country-pop|traditional-country,country,por_revisar,,traditional-country,,,,,prueba,dentro,corregido,claude
+treaty-oak-revival-talco-tapes,Treaty Oak Revival,The Talco Tapes (Explicit),country-rock|outlaw-country|southern-rock,country|hardrock,por_revisar,,,,,,,prueba,dentro,correcto,claude
+euphoria-station-smoking-gun,Euphoria Station,Smoking Gun,americana|classic-hard-rock|prog-rock|southern-rock,country|hardrock,por_revisar,,,,,,,prueba,dentro,correcto,claude
+jaren-johnston-guest-room,Jaren Johnston,The Guest Room,southern-rock,country|hardrock,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+will-hoge-sweet-misery,Will Hoge,Sweet Misery,alt-country|americana|southern-rock,country|hardrock,por_revisar,,,,,,,prueba,dentro,correcto,claude
+dewolff-fuego,DeWolff,Fuego!,blues-rock|psychedelic-rock|southern-rock,blues|hardrock|rock,por_revisar,,,,,,,prueba,dentro,correcto,claude
+38-special-milestone,38 Special,Milestone,aor|blues-rock|classic-hard-rock|southern-rock,blues|hardrock,por_revisar,,aor|southern-rock,,,,,prueba,dentro,corregido,claude
+memoremains-toxic-devotion,Memoremains,Toxic Devotion,glam-sleaze,hardrock,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+black-rain-black-rain,Black Rain,Black Rain,glam-sleaze|post-punk|classic-hard-rock,hardrock|punkgarage,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+lemon-twigs-written-by-ronnie-daddario,The Lemon Twigs,Written by Ronnie D’Addario,glam-sleaze|indie-rock|psychedelic-rock,hardrock|indiepop|rock,por_revisar,,indie-rock|psychedelic-rock,,,,,prueba,dentro,corregido,claude
+darkness-one-way-ticket-to-birmingham-live-at-the-nec,The Darkness,One Way Ticket to Birmingham: Live at the NEC 2006,classic-hard-rock|glam-sleaze|heavy-metal|pop-rock,hardrock|indiepop|metal,por_revisar,,classic-hard-rock|glam-sleaze,,,,,prueba,dentro,corregido,claude
+girlschool-running-wild-live-in-london-1984,GIRLSCHOOL,Running Wild – Live in London 1984,glam-sleaze,hardrock,por_revisar,,heavy-metal,,,,,prueba,dentro,corregido,claude
+kelsey-karter-and-the-heroines-love-made-me-do-it,Kelsy Karter & The Heroines,Love Made Me Do It,classic-rock|glam-sleaze,hardrock|rock,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+david-allan-coe-million-reasons,David Allan Coe,A Million Reasons,outlaw-country|singer-songwriter|alt-country|americana,country|folk,por_revisar,,outlaw-country,,,,,prueba,dentro,corregido,claude
+aaron-watson-s-o-bees-vol-one,Aaron Watson,The S.O.Bees Vol. One,outlaw-country|country-rock|traditional-country,country,por_revisar,,,,,,,prueba,dentro,correcto,claude
+ruby-dice-take-me-back,Ruby Dice,Take Me Back,americana|outlaw-country|singer-songwriter,country|folk,por_revisar,,,,,,,prueba,dentro,correcto,claude
+john-r-miller-great-unknowing,John R. Miller,The Great Unknowing,alt-country|outlaw-country,country,por_revisar,,,,,,,prueba,dentro,correcto,claude
+creed-fisher-this-whiskey-and-me,Creed Fisher,This Whiskey and Me,outlaw-country,country,por_revisar,,,,,,,prueba,dentro,correcto,claude
+steve-howell-and-the-mighty-men-yeah-man,Steve Howell & The Mighty Men,Yeah Man,acoustic-blues,blues,por_revisar,,,,,,,prueba,dentro,correcto,claude
+mitch-woods-night-in-new-orleans,Mitch Woods,A Night in New Orleans,acoustic-blues,blues,por_revisar,,,,,,,prueba,dentro,correcto,claude
+john-brennan-down-home,John Brennan,Down Home,acoustic-blues,blues,por_revisar,,,,,,,prueba,dentro,correcto,claude
+kent-burnside-hill-country-blood,Kent Burnside,Hill Country Blood,acoustic-blues,blues,por_revisar,,,,,,,prueba,dentro,correcto,claude
+paul-cowley-stroll-out-west,Paul Cowley,Stroll Out West,acoustic-blues,blues,por_revisar,,,,,,,prueba,dentro,correcto,claude
+robert-thurman-are-we-there-yet,Robert Thurman,Are We There Yet?,acoustic-blues|electric-blues,blues,por_revisar,,acoustic-blues,,,,,prueba,dentro,corregido,claude
+botch-061524,Botch,061524,grindcore|experimental-rock|hardcore|metalcore,metal|punkgarage|rock,por_revisar,,hardcore|metalcore,,,,,prueba,dentro,corregido,claude
+blind-equation-funeral-in-purgatory,Blind Equation,A Funeral in Purgatory,grindcore|metalcore,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+coffin-feeder-big-trouble,Coffin Feeder,Big Trouble,death-metal|grindcore|metalcore,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+defigurement-endbryo,Defigurement,Endbryo,death-metal|grindcore,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+living-weapon-death-in-the-family,Living Weapon,Death in the Family,grindcore|metalcore|hardcore,metal|punkgarage,por_revisar,,hardcore|metalcore,,,,,prueba,dentro,corregido,claude
+crowquill-slept-with-cannula,Crowquill,Slept With Cannula,metalcore|grindcore,metal,por_revisar,,metalcore,,,,,prueba,dentro,corregido,claude
+john-campbell-2-meter-sessions,John Campbell,2 Meter Sessions,acoustic-blues|electric-blues,blues,por_revisar,,,,,,,prueba,dentro,correcto,claude
+crystal-shawanda-sing-pretty-blues,Crystal Shawanda,Sing Pretty Blues,electric-blues,blues,por_revisar,,,,,,,prueba,dentro,correcto,claude
+buddy-guy-aint-done-with-the-blues,Buddy Guy,Ain’t Done With the Blues,electric-blues,blues,por_revisar,,,,,,,prueba,dentro,correcto,claude
+dave-specter-live-at-space,Dave Specter,Live at SPACE,electric-blues,blues,por_revisar,,,,,,,prueba,dentro,correcto,claude
+boneshakers-live-to-be-this,The Boneshakers,Live to Be This,electric-blues,blues,por_revisar,,,,,,,prueba,dentro,correcto,claude
+dymna-lotva-vyraj,Dymna Lotva,Vyraj,black-metal|post-metal,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+deha-ashes-as-rain,Déhà,Ashes as Rain,black-metal|post-metal|shoegaze,indiepop|metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+neurosis-undying-love-for-a-burning-world,Neurosis,An Undying Love for a Burning World,doom-metal|post-metal,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+coastlands-coastlands,Coastlands,Coastlands,post-metal|post-rock,metal|rock,por_revisar,,,,,,,prueba,dentro,correcto,claude
+pothamus-abur,Pothamus,Abur,doom-metal|post-metal|psychedelic-rock|shoegaze,indiepop|metal|rock,por_revisar,,,,,,,prueba,dentro,correcto,claude
+dvne-live-at-hellfest,Dvne,Live at Hellfest,doom-metal|post-metal|progressive-metal,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+dead-daisies-lookin-for-trouble,The Dead Daisies,Lookin' for Trouble,classic-rock|blues-rock,blues|rock,por_revisar,,blues-rock|classic-hard-rock|classic-rock,,,,,prueba,dentro,corregido,claude
+asia-live-at-amagasaki-shi-sougou-amagasaki-japan-24-september-1990,Asia,"Live at Amagasaki-shi Sougou, Amagasaki, Japan, 24 September 1990",classic-rock|pop-rock,indiepop|rock,por_revisar,,aor|prog-rock,,,,,prueba,dentro,corregido,claude
+whitesnake-rock-album-2020-remix,Whitesnake,The Rock Album (2020 Remix),classic-rock|pop-rock,indiepop|rock,por_revisar,,classic-hard-rock,,,,,prueba,dentro,corregido,claude
+smith-and-liddle-songs-for-the-desert,Smith & Liddle,Songs for the Desert,aor|classic-rock|pop-rock|singer-songwriter,folk|hardrock|indiepop|rock,por_revisar,,,,,,,prueba,dentro,correcto,claude
+asia-live-in-england,ASIA,Live In England,classic-rock|pop-rock,indiepop|rock,por_revisar,,aor|prog-rock,,,,,prueba,dentro,corregido,claude
+kyle-mckearney-to-the-river,Kyle McKearney,To The River,country-rock|soul-blues,blues|country,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+horsebath-another-farewell,Horsebath,Another Farewell,americana|contemporary-folk|country-rock|garage-rock,country|folk|punkgarage,por_revisar,,americana|country-rock,,,,,prueba,dentro,corregido,claude
+river-shook-river-shook,River Shook,River Shook,americana|garage-rock|alt-country|country-rock,country|punkgarage,por_revisar,,alt-country|americana|country-rock,,,,,prueba,dentro,corregido,claude
+exile-look-out-heart,Exile,"Look Out, Heart",country-rock|aor|country-pop,country|hardrock,por_revisar,,,,,,,prueba,dentro,correcto,claude
+occult-hand-order-meaningless-monuments,Occult Hand Order,Meaningless Monuments,stoner-rock,hardrock,por_revisar,,,,,,,prueba,dentro,correcto,claude
+weedpecker-v,Weedpecker,V,stoner-rock|psychedelic-rock|alternative-rock,hardrock|rock,por_revisar,,psychedelic-rock|stoner-rock,,,,,prueba,dentro,corregido,claude
+blues-pills-birthday-live,Blues Pills,Birthday Live,blues-rock|classic-hard-rock|psychedelic-rock|stoner-rock,blues|hardrock|rock,por_revisar,,blues-rock|classic-hard-rock|psychedelic-rock,,,,,prueba,dentro,corregido,claude
+hibernaut-face-pulp-hibernaut-face-pulp,Hibernaut / Face Pulp,Hibernaut / Face Pulp,classic-hard-rock|heavy-metal|psychedelic-rock|stoner-rock,hardrock|metal|rock,por_revisar,,psychedelic-rock|stoner-rock,,,,,prueba,dentro,corregido,claude
+psychedelic-porn-crumpets-pogo-rodeo,Psychedelic Porn Crumpets,Pogo Rodeo,psychedelic-rock|alternative-rock|stoner-rock,hardrock|rock,por_revisar,,psychedelic-rock,,,,,prueba,dentro,corregido,claude
+howling-giant-crucible-and-ruin,Howling Giant,Crucible & Ruin,stoner-rock|doom-metal|psychedelic-rock,hardrock|metal|rock,por_revisar,,,,,,,prueba,dentro,correcto,claude
+boomtown-rats-first-50-years-songs-of-boomtown-glory,The Boomtown Rats,The First 50 Years: Songs Of Boomtown Glory,new-wave|pop-rock,indiepop,por_revisar,,,,,,,prueba,dentro,correcto,claude
+futureheads-christmas,The Futureheads,Christmas,indie-rock|new-wave|alternative-rock,indiepop|rock,por_revisar,,indie-rock|post-punk,,,,,prueba,dentro,corregido,claude
+men-without-hats-men-without-hats-live,Men Without Hats,Men Without Hats Live,new-wave|synth-pop,indiepop|synthdark,por_revisar,,,,,,,prueba,dentro,correcto,claude
+wall-of-voodoo-museums,Wall of Voodoo,Museums,alt-country|alternative-rock|new-wave|americana,country|indiepop|rock,por_revisar,,new-wave,,,,,prueba,dentro,corregido,claude
+sad-lovers-and-giants-weight-of-forgotten-dreams,Sad Lovers and Giants,The Weight of Forgotten Dreams,new-wave|post-punk,indiepop|punkgarage,por_revisar,,,,,,,prueba,dentro,correcto,claude
+devo-time-bomb-live,DEVO,Time Bomb (Live),new-wave,indiepop,por_revisar,,,,,,,prueba,dentro,correcto,claude
+academy-is-almost-there,The Academy Is…,Almost There,pop-rock|alternative-rock|indie-rock|pop-punk,indiepop|punkgarage|rock,por_revisar,,alternative-rock|pop-punk|pop-rock,,,,,prueba,dentro,corregido,claude
+sleeping-with-sirens-ending-in-itself,Sleeping With Sirens,An Ending in Itself,pop-punk|post-hardcore|alternative-rock,punkgarage|rock,por_revisar,,,,,,,prueba,dentro,correcto,claude
+be-decent-nows-the-time,Be Decent,Now's The Time,punk|pop-punk,punkgarage,por_revisar,,,,,,,prueba,dentro,correcto,claude
+arrows-in-action-i-think-ive-heard-this-before,Arrows in Action,I Think I've Heard This Before,alternative-rock|pop-punk|pop-rock|country-pop,country|indiepop|punkgarage|rock,por_revisar,,alternative-rock|pop-punk|pop-rock,,,,,prueba,dentro,corregido,claude
+offspring-just-the-punk-stuff-live-at-the-stone-pony,The Offspring,Just the Punk Stuff (Live at the Stone Pony),punk|pop-punk,punkgarage,por_revisar,,,,,,,prueba,dentro,correcto,claude
+zebrahead-i-o,Zebrahead,I.O.,alternative-metal|pop-punk,metal|punkgarage,por_revisar,,,,,,,prueba,dentro,correcto,claude
+brad-paisley-snow-globe-town,Brad Paisley,Snow Globe Town,country-pop|country-rock,country,por_revisar,,,,,,,prueba,dentro,correcto,claude
+holy-motors-heavens-night,Holy Motors,Heaven's Night,americana|country-pop|shoegaze,country|indiepop,por_revisar,,americana|shoegaze,,,,,prueba,dentro,corregido,claude
+brantley-gilbert-sins-of-the-father,Brantley Gilbert,Sins of the Father,country-pop|country-rock,country,por_revisar,,,,,,,prueba,dentro,correcto,claude
+nightwish-greatest-30-years-on-earth,Nightwish,The Greatest 30 Years on Earth,heavy-metal|symphonic-metal,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+manntra-titans,Manntra,Titans,symphonic-metal,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+lindsay-schoolcraft-harrowing,Lindsay Schoolcraft,Harrowing,symphonic-metal|metalcore,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+einherjer-lifeblood,Einherjer,Lifeblood,symphonic-metal|black-metal,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+man-eating-tree-night-verses,The Man-Eating Tree,Night Verses,symphonic-metal,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+waldgefluster-knochengesange-i-and-knochengesange-ii,Waldgeflüster,Knochengesänge I and Knochengesänge II,black-metal|symphonic-metal,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+vince-gill-50-years-from-home-marty-and-me,Vince Gill,50 Years From Home: Marty and Me,bluegrass|country-pop,country,por_revisar,,bluegrass|traditional-country,,,,,prueba,dentro,corregido,claude
+newberry-and-verch-blessing-on-the-wing,Newberry & Verch,Blessing On The Wing,bluegrass|contemporary-folk,country|folk,por_revisar,,,,,,,prueba,dentro,correcto,claude
+j-m-clifford-things-that-we-cant-change,J.M. Clifford,Things That We Can’t Change,bluegrass,country,por_revisar,,,,,,,prueba,dentro,correcto,claude
+seldom-scene-remains-to-be-scene,The Seldom Scene,Remains to Be Scene,bluegrass|contemporary-folk,country|folk,por_revisar,,,,,,,prueba,dentro,correcto,claude
+bela-fleck-live-heart-my-bluegrass-heart-at-the-ryman,Béla Fleck,Live Heart: My Bluegrass Heart at the Ryman,bluegrass|contemporary-folk,country|folk,por_revisar,,,,,,,prueba,dentro,correcto,claude
+john-cowan-and-andrea-zonn-herculeons,John Cowan & Andrea Zonn,The HercuLeons,bluegrass|contemporary-folk,country|folk,por_revisar,,,,,,,prueba,dentro,correcto,claude
+chelsea-wolfe-dark-instrumental,Chelsea Wolfe,The Dark (Instrumental),alternative-rock|darkwave|goth-rock|singer-songwriter,folk|rock|synthdark,por_revisar,,alternative-rock|darkwave|goth-rock,,,,,prueba,dentro,corregido,claude
+inkubus-sukkubus-eternal-monsters,Inkubus Sukkubus,Eternal Monsters,goth-rock,synthdark,por_revisar,,,,,,,prueba,dentro,correcto,claude
+hmltd-fangs,HMLTD,Fangs,goth-rock,synthdark,por_revisar,,,,,,,prueba,dentro,correcto,claude
+magic-wands-cascades,Magic Wands,Cascades,shoegaze|goth-rock|darkwave,indiepop|synthdark,por_revisar,,,,,,,prueba,dentro,correcto,claude
+adult-kissing-luck-goodbye,Adult,Kissing Luck Goodbye,darkwave|ebm|synth-pop|goth-rock,synthdark,por_revisar,,darkwave|ebm|synth-pop,,,,,prueba,dentro,corregido,claude
+bitumen-reality-red,Bitumen,Reality Red,darkwave|goth-rock,synthdark,por_revisar,,,,,,,prueba,dentro,correcto,claude
+andy-timmons-outlier-nocturnes,Andy Timmons,The Outlier Nocturnes,post-rock,rock,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+chaton-laveur-labyrinthe,Chaton Laveur,Labyrinthe,post-rock|psychedelic-rock,rock,por_revisar,,indie-pop|synth-pop,,,,,prueba,dentro,corregido,claude
+wrong-man-heres-that-feeling,Wrong Man,Here’s That Feeling,alternative-rock|hardcore|post-hardcore|post-rock,punkgarage|rock,por_revisar,,,,,,,prueba,dentro,correcto,claude
+electric-sun-defence-estuary,Electric Sun Defence,Estuary,post-metal|progressive-metal|post-rock,metal|rock,por_revisar,,,,,,,prueba,dentro,correcto,claude
+crash-of-rhinos-logbook,Crash of Rhinos,Logbook,post-hardcore|post-rock,punkgarage|rock,por_revisar,,,,,,,prueba,dentro,correcto,claude
+hearts-on-fire-signs-and-wonders,Hearts On Fire,Signs & Wonders,aor|classic-hard-rock,hardrock,por_revisar,,,,,,,prueba,dentro,correcto,claude
+leo-sayer-dont-wait-until-tomorrow-live-in-melbourne,Leo Sayer,Don't Wait Until Tomorrow (Live In Melbourne),aor,hardrock,por_revisar,,pop-rock,,,,,prueba,dentro,corregido,claude
+tragik-propaganda-elite,TRAGIK,Propaganda Elite,aor|classic-hard-rock,hardrock,por_revisar,,,,,,,prueba,dentro,correcto,claude
+this-is-lorelei-singer-in-my-band,This Is Lorelei,The Singer in My Band,alt-country|folk-rock,country|folk,por_revisar,,,,,,,prueba,dentro,correcto,claude
+beartooth-pure-ecstasy,Beartooth,Pure Ecstasy,hardcore|metalcore|post-hardcore,metal|punkgarage,por_revisar,,,,,,,prueba,dentro,correcto,claude
+gottlieb-far-fallen-fruit,Gottlieb,The Far Fallen Fruit,hardcore|punk,punkgarage,por_revisar,,,,,,,prueba,dentro,correcto,claude
+cage-fight-exuvia,Cage Fight,Exuvia,hardcore|thrash,metal|punkgarage,por_revisar,,,,,,,prueba,dentro,correcto,claude
+laura-chavez-my-voice,Laura Chavez,My Voice,blues-rock,blues,por_revisar,,,,,,,prueba,dentro,correcto,claude
+ally-venable-money-and-power,Ally Venable,Money & Power,blues-rock,blues,por_revisar,,,,,,,prueba,dentro,correcto,claude
+miles-hewitt-vainglory,Miles Hewitt,Vainglory,americana|contemporary-folk|folk-rock|indie-folk,country|folk,por_revisar,,americana|folk-rock|indie-folk,,,,,prueba,dentro,corregido,claude
+tubs-hard-life,The Tubs,Hard Life,indie-rock|alternative-rock|folk-rock|shoegaze,folk|indiepop|rock,por_revisar,,indie-pop|indie-rock,,,,,prueba,dentro,corregido,claude
+jim-orourke-subtracted,Jim O’Rourke,Subtracted,experimental-rock|folk-rock,folk|rock,por_revisar,,,,,,,prueba,dentro,correcto,claude
+glen-hansard-dont-settle-vol-1-transmissions-east,Glen Hansard,Don’t Settle (Vol. 1 - Transmissions East),contemporary-folk|folk-rock|singer-songwriter,folk,por_revisar,,,,,,,prueba,dentro,correcto,claude
+joan-shelley-real-warmth,Joan Shelley,Real Warmth,americana|folk-rock|contemporary-folk|indie-folk,country|folk,por_revisar,,,,,,,prueba,dentro,correcto,claude
+trivium-crown-in-the-grave,Trivium,Crown in the Grave,thrash|metalcore|heavy-metal,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+exterminatus-echoes-from-a-distant-star-part-i,Exterminatus,Echoes From a Distant Star Part I,death-metal|progressive-metal|thrash,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+metal-church-dead-to-rights,Metal Church,Dead to Rights,heavy-metal|thrash,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+cascade-effect-weight-of-nothingness,Cascade Effect,The Weight of Nothingness,metalcore|thrash,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+gridiron-poetry-from-pain,Gridiron,Poetry From Pain,hardcore|alternative-metal|thrash,metal|punkgarage,por_revisar,,,,,,,prueba,dentro,correcto,claude
+black-sites-for-eternity,Black Sites,For Eternity,heavy-metal|doom-metal|progressive-metal,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+cold-night-for-alligators-with-all-thats-left,Cold Night for Alligators,With All That’s Left,progressive-metal|experimental-rock|grindcore|metalcore,metal|rock,por_revisar,,metalcore|progressive-metal,,,,,prueba,dentro,corregido,claude
+tesseract-radar,TesseracT feat. Choir Noir,Radar,progressive-metal,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+your-inland-empire-your-inland-empire,Your Inland Empire,Your Inland Empire,alternative-metal|ebm|post-metal|synthwave,metal|synthdark,por_revisar,,,,,,,prueba,dentro,correcto,claude
+mayday-parade-sweet,Mayday Parade,Sweet,pop-punk|post-hardcore|alternative-rock,punkgarage|rock,por_revisar,,,,,,,prueba,dentro,correcto,claude
+number-twelve-looks-like-you-howls-from-the-holographic-heart,The Number Twelve Looks Like You,Howls From the Holographic Heart,grindcore|post-hardcore,metal|punkgarage,por_revisar,,,,,,,prueba,dentro,correcto,claude
+en-kernaghan-band-energetik,En Kernaghan Band,Energetik,garage-rock,punkgarage,por_revisar,,,,,,,prueba,dentro,correcto,claude
+fomies-liminality,Fomies,Liminality,garage-rock|psychedelic-rock|punk|stoner-rock,hardrock|punkgarage|rock,por_revisar,,garage-rock|psychedelic-rock,,,,,prueba,dentro,corregido,claude
+deep-dark-woods-circle-remains,The Deep Dark Woods,The Circle Remains,contemporary-folk|folk-rock|indie-folk|garage-rock,folk|punkgarage,por_revisar,,folk-rock|indie-folk,,,,,prueba,dentro,corregido,claude
+yeah-yeah-yeahs-hidden-in-pieces-live-at-the-royal-albert-hall,Yeah Yeah Yeahs,Hidden in Pieces: Live at the Royal Albert Hall,alternative-rock|garage-rock|indie-rock|post-punk,indiepop|punkgarage|rock,por_revisar,,,,,,,prueba,dentro,correcto,claude
+cryys-cry-yourself-to-sleep-demos,CRYYS,Cry Yourself to Sleep (demos),post-punk|synth-pop|darkwave,punkgarage|synthdark,por_revisar,,,,,,,prueba,dentro,correcto,claude
+paradox-obscur-ikona,Paradox Obscur,IKONA,synthwave|darkwave,synthdark,por_revisar,,,,,,,prueba,dentro,correcto,claude
+lantlos-nowhere-in-between-forever,Lantlôs,Nowhere in Between Forever,black-metal|post-metal|shoegaze,indiepop|metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+dutch-uncles-polygon-hotel,Dutch Uncles,Polygon Hotel,experimental-rock|indie-pop|post-rock|prog-rock,hardrock|indiepop|rock,por_revisar,,experimental-rock|indie-pop,,,,,prueba,dentro,corregido,claude
+oh-hiroshima-and-the-dead-tree-gives-no-shelter,Oh Hiroshima,And the Dead Tree Gives No Shelter,post-rock|prog-rock|shoegaze,hardrock|indiepop|rock,por_revisar,,,,,,,prueba,dentro,correcto,claude
+steven-wilson-requiem-for-a-village,Steven Wilson,Requiem for a Village,prog-rock,hardrock,por_revisar,,,,,,,prueba,dentro,correcto,claude
+bear-mccreary-singularity-ekleipsis,Bear McCreary,The Singularity: Ekleipsis,prog-rock,hardrock,por_revisar,,,,,,,prueba,dentro,correcto,claude
+steve-hackett-lamb-stands-up-live-at-the-royal-albert-hall,Steve Hackett,The Lamb Stands Up Live at the Royal Albert Hall,prog-rock,hardrock,por_revisar,,,,,,,prueba,dentro,correcto,claude
+mesh-fallen-angel,Mesh,Fallen Angel,synth-pop,synthdark,por_revisar,,,,,,,prueba,dentro,correcto,claude
+keri-hilson-we-need-to-talk-love,Keri Hilson,We Need to Talk: Love,soul-blues|synth-pop,blues|synthdark,por_revisar,r&b/pop: fuera del alcance,,,,,si,prueba,dentro,corregido,claude
+new-romantics-no-life,New Romantics,No Life,new-wave|synth-pop,indiepop|synthdark,por_revisar,,,,,,,prueba,dentro,correcto,claude
+spoiled-living-ghosts,The Spoiled,Living Ghosts,darkwave|post-punk|indie-rock|shoegaze,indiepop|punkgarage|synthdark,por_revisar,,darkwave|post-punk,,,,,prueba,dentro,corregido,claude
+mekons-horrorble-mekons-vs-tony-maimone-in-dub-conference,The Mekons,Horrorble (Mekons vs Tony Maimone In Dub Conference),punk|post-punk,punkgarage,por_revisar,,,,,,,prueba,dentro,correcto,claude
+nero-kane-for-the-love-the-death-and-the-poetry,Nero Kane,"For the Love, the Death and the Poetry",indie-folk|contemporary-folk,folk,por_revisar,,,,,,,prueba,dentro,correcto,claude
+beirut-study-of-losses,Beirut,A Study of Losses,indie-pop|post-rock|contemporary-folk|indie-folk,folk|indiepop|rock,por_revisar,,indie-folk|indie-pop,,,,,prueba,dentro,corregido,claude
+lennie-rayen-entertain-the-space,Lennie Rayen,Entertain the Space,shoegaze|indie-folk|indie-pop,folk|indiepop,por_revisar,,,,,,,prueba,dentro,correcto,claude
+frontal-boundary-synthetic,Frontal Boundary,Synthetic,ebm,synthdark,por_revisar,,,,,,,prueba,dentro,correcto,claude
+tvam-ruins,TVAM,Ruins,darkwave|goth-rock|ebm|new-wave,indiepop|synthdark,por_revisar,,,,,,,prueba,dentro,correcto,claude
+sine-la-mordre,SINE,La Mordre,ebm|darkwave,synthdark,por_revisar,,,,,,,prueba,dentro,correcto,claude
+alvalanker-jasmine,Alvalanker,Jasmine,experimental-rock|ebm,rock|synthdark,por_revisar,,,,,,,prueba,dentro,correcto,claude
+make-exegesis-at-the-end-of-time,MAKE,Exegesis at the End of Time,doom-metal|experimental-rock|post-metal,metal|rock,por_revisar,,doom-metal|post-metal,,,,,prueba,dentro,corregido,claude
+black-eyes-hostile-design,Black Eyes,Hostile Design,post-punk|punk,punkgarage,por_revisar,,,,,,,prueba,dentro,correcto,claude
+jalen-ngonda-doctrine-of-love,Jalen Ngonda,Doctrine of Love,soul-blues,blues,por_revisar,"soul de revival, no blues: fuera",,,,,si,prueba,dentro,corregido,claude
+chris-grey-paradise-lost,Chris Grey,PARADISE LOST,soul-blues,blues,por_revisar,r&b contemporáneo: fuera,,,,,si,prueba,dentro,corregido,claude
+ravyn-lenae-blue-island,Ravyn Lenae,Blue Island,singer-songwriter|soul-blues,blues|folk,por_revisar,r&b alternativo: fuera,,,,,si,prueba,dentro,corregido,claude
+fortunate-few-isnt-that-so,The Fortunate Few,Isn’t That So,blues-rock|soul-blues,blues,por_revisar,,,,,,,prueba,dentro,correcto,claude
+hexvessel-nocturne,Hexvessel,Nocturne,black-metal|folk-rock|indie-folk,folk|metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+lapa-and-metro-rail-estacion-a-once,LAPA & Metro Rail,Estación a Once,synthwave,synthdark,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+saken-blinding-deafening,saken,blinding.deafening.,synthwave,synthdark,por_revisar,vaporwave/barber beats: no es synthwave ni chillwave; fuera del alcance,,,,,si,prueba,dentro,corregido,claude
+jonny-fallout-and-time-rival-winter-drift-holiday-electronica,Jonny Fallout & Time Rival,Winter Drift: Holiday Electronica,synthwave,synthdark,por_revisar,,,,,,,prueba,dentro,correcto,claude
+last-ceremony-drifting-between-dreams,Last Ceremony,Drifting Between Dreams,synthwave,synthdark,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+baest-colossal,Baest,Colossal,death-metal,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+at-first-light-subaltern-obsequy,At First Light,Subaltern Obsequy,death-metal,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+necromaniac-sciomancy-malediction-and-rites-abominable,Necromaniac,"Sciomancy, Malediction & Rites Abominable",black-metal|death-metal|thrash|doom-metal,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+mother-mother-nostalgia,Mother Mother,Nostalgia,indie-pop|indie-rock|pop-rock,indiepop,por_revisar,,,,,,,prueba,dentro,correcto,claude
+grace-power-act-i-smoke-and-mirrors,Grace Power,Act I: Smoke and Mirrors,indie-pop,indiepop,por_revisar,,,,,,,prueba,dentro,correcto,claude
+rachel-chinouriri-i-think-i-spoke-too-soon,Rachel Chinouriri,I think I spoke too soon,pop-rock|indie-pop|synth-pop,indiepop|synthdark,por_revisar,,indie-pop|pop-rock,,,,,prueba,dentro,corregido,claude
+fuera-clarice-jensen-in-holiday-clothing-out-of-the-great-darkness,Clarice Jensen,"In holiday clothing, out of the great darkness",,,por_revisar,"descartado: otro género (según MusicBrainz: contemporary classical, post-classical, contemporary classical)",,,,,,prueba,fuera,correcto,claude
+fuera-wiki-ancient-history,Wiki,Ancient History,,,por_revisar,descartado: otro género (según la descripción de la fuente),,,,,,prueba,fuera,correcto,claude
+fuera-barry-cant-swim-loner,Barry Can't Swim,Loner,,,por_revisar,descartado: otro género (según la descripción de la fuente),,,,,,prueba,fuera,correcto,claude
+fuera-stellardrone-kosmos,Stellardrone,Kosmos,,,por_revisar,"descartado: otro género (según MusicBrainz: ambient, electronic, new age)",,,,,,prueba,fuera,correcto,claude
+fuera-calum-scott-avenoir,Calum Scott,Avenoir,,,por_revisar,descartado: otro género (según la descripción de la fuente),,,,,,prueba,fuera,correcto,claude
+fuera-bnyx-loading,Bnyx,Loading...,,,por_revisar,"descartado: otro género (según MusicBrainz: hip hop, trap, hip hop)",,,,,,prueba,fuera,correcto,claude
+fuera-adela-prima,Adéla,Prima,,,por_revisar,descartado: otro género (según la descripción de la fuente),,,,,,prueba,fuera,correcto,claude
+fuera-anthony-almonte-conversando-con-la-luna,Anthony Almonte,Conversando Con La Luna,,,por_revisar,descartado: otro género (según la descripción de la fuente),,,,,,prueba,fuera,correcto,claude
+fuera-cosmic-cycler-night-walk-nite-lite,COSMIC CYCLER,night walk / nite lite,,,por_revisar,sin revisar (claude): única etiqueta «alliteration»; sin evidencia para decidir,,,,,,prueba,fuera,,
+fuera-fix8-sed8-octagram,Fïx8:Sëd8,OctAgram,,,por_revisar,Fïx8:Sëd8 es un dúo de EBM/electro-industrial (reseñado por Sideline); MusicBrainz solo dice «electronic»,ebm,,,,,prueba,fuera,corregido,claude
+fuera-asal-kiss-the-sun,ASAL,Kiss the Sun,,,por_revisar,"descartado: otro género (según MusicBrainz: tech house, tech house)",,,,,,prueba,fuera,correcto,claude
+fuera-nmixx-fe3o4-forward,Nmixx,Fe3O4: Forward,,,por_revisar,"descartado: otro género (según MusicBrainz: k-pop, 4th gen k-pop, girl group)",,,,,,prueba,fuera,correcto,claude
+fuera-central-cee-all-roads-lead-home,Central Cee,All Roads Lead Home,,,por_revisar,descartado: otro género (según la descripción de la fuente),,,,,,prueba,fuera,correcto,claude
+fuera-thirteendegrees-clique-city-vol-2,Thirteendegrees °,Clique City Vol. 2,,,por_revisar,"descartado: otro género (según MusicBrainz: hip hop, hip hop)",,,,,,prueba,fuera,correcto,claude
+fuera-xana-the-sex-was-good-until-it-wasnt,Xana,The Sex Was Good Until It Wasn't (Deluxe),,,por_revisar,"descartado: otro género (según MusicBrainz: pop, queer, pop)",,,,,,prueba,fuera,correcto,claude
+fuera-rufus-wainwright-im-a-stranger-here-myself-wainwright-does-weill,Rufus Wainwright,I’m a Stranger Here Myself: Wainwright Does Weill,,,por_revisar,descartado: otro género (según la descripción de la fuente),,,,,,prueba,fuera,correcto,claude
+fuera-jae-stephens-audacity,Jae Stephens,Audacity,,,por_revisar,"descartado: otro género (según MusicBrainz: pop, r&b, pop)",,,,,,prueba,fuera,correcto,claude
+fuera-aesop-rock-and-blockhead-trouble-mountain,Aesop Rock and Blockhead,Trouble Mountain,,,por_revisar,descartado: otro género (según la descripción de la fuente),,,,,,prueba,fuera,correcto,claude
+fuera-shoreline-mafia-back-in-bidness,Shoreline Mafia,Back in Bidness,,,por_revisar,"descartado: otro género (según MusicBrainz: hip hop, hip hop, hip hop)",,,,,,prueba,fuera,correcto,claude
+fuera-nemo-arthouse,Nemo,Arthouse,,,por_revisar,"descartado: otro género (según MusicBrainz: pop, eurovision 2024 artists, queer)",,,,,,prueba,fuera,correcto,claude
+fuera-jensen-interceptor-interception,Jensen Interceptor,Interception,,,por_revisar,"descartado: otro género (según MusicBrainz: techno, breaks, electro)",,,,,,prueba,fuera,correcto,claude
+fuera-ikue-mori-of-ghosts-and-goblins,Ikue Mori,Of Ghosts and Goblins,,,por_revisar,"descartado: otro género (según MusicBrainz: eai, electroacoustic, free improvisation)",,,,,,prueba,fuera,correcto,claude
+fuera-james-holden-the-universe-will-take-care-of-you,James Holden,The Universe Will Take Care Of You,,,por_revisar,"descartado: otro género (según MusicBrainz: electronic, idm, minimal techno)",,,,,,prueba,fuera,correcto,claude
+fuera-max-cooper-on-being-remixes,Max Cooper,On Being Remixes,,,por_revisar,"descartado: otro género (según MusicBrainz: techno, ambient, electronic)",,,,,,prueba,fuera,correcto,claude
+fuera-g22-the-dissection-of-eve,G22,The Dissection of Eve,,,por_revisar,descartado: otro género (según MusicBrainz: girl group),,,,,,prueba,fuera,correcto,claude
+fuera-orchestra-baobab-made-in-senegal,Orchestra Baobab,Made in Senegal,,,por_revisar,"descartado: otro género (según MusicBrainz: afro-cuban, world)",,,,,,prueba,fuera,correcto,claude
+fuera-tommee-profitt-cinematic-songs-vol-9,Tommee Profitt,Cinematic Songs (Vol. 9),,,por_revisar,"descartado: otro género (según MusicBrainz: production music, production music, score)",,,,,,prueba,fuera,correcto,claude
+fuera-baby-keem-ca-ino,Baby Keem,Ca$ino,,,por_revisar,descartado: otro género (según la descripción de la fuente),,,,,,prueba,fuera,correcto,claude
+fuera-sonic-mayhem-fragments-of-the-machine-data-archive-vol-2,Sonic Mayhem,Fragments of the Machine [Data Archive Vol.2],,,por_revisar,sin revisar (claude): banda de metal industrial con archivo de música de videojuego; sin etiquetas de género para decidir,,,,,,prueba,fuera,,
+fuera-heidi-montag-heidiwood,Heidi Montag,Heidiwood,,,por_revisar,descartado: otro género (según la descripción de la fuente),,,,,,prueba,fuera,correcto,claude
+fuera-knock2-nolimit,Knock2,Nolimit,,,por_revisar,"descartado: otro género (según MusicBrainz: bass house, hybrid trap, bass house)",,,,,,prueba,fuera,correcto,claude
+fuera-monster-rally-midnight-on-the-dunes,Monster Rally,Midnight on the Dunes,,,por_revisar,"descartado: otro género (según MusicBrainz: electronic, electronic)",,,,,,prueba,fuera,correcto,claude
+fuera-mike-shabb-fight-the-power,Mike Shabb,Fight the Power!,,,por_revisar,"descartado: otro género (según MusicBrainz: hip hop, hip hop)",,,,,,prueba,fuera,correcto,claude
+fuera-yoasobi-e-side-4,Yoasobi,E-Side 4,,,por_revisar,"descartado: otro género (según MusicBrainz: j-pop, yakousei, pop)",,,,,,prueba,fuera,correcto,claude
+fuera-bicep-takkuuk-original-soundtrack,Bicep,TAKKUUK (Original Soundtrack),,,por_revisar,"descartado: otro género (según MusicBrainz: electronic, house, stutter house)",,,,,,prueba,fuera,correcto,claude
+fuera-shouse-collective-ecstasy,Shouse,Collective Ecstasy,,,por_revisar,"descartado: otro género (según MusicBrainz: dance, house, dance)",,,,,,prueba,fuera,correcto,claude
+fuera-alex-brightman-sara-chase-ana-gasteyer-max-clayton-isabelle-mccalla-et-al-schmigadoon-orig,"Alex Brightman, Sara Chase, Ana Gasteyer, Max Clayton, Isabelle McCalla, et al",Schmigadoon! (Original Broadway Cast Recording),,,por_revisar,descartado: otro género (según la descripción de la fuente),,,,,,prueba,fuera,correcto,claude
+fuera-theme-dreamer-and-decubellis-dreams-palm-down-on-trail,Theme Dreamer & Decubellis Dreams,Palm Down on Trail,,,por_revisar,sin revisar (claude): única etiqueta «alliteration»; sin evidencia para decidir,,,,,,prueba,fuera,,
+fuera-bacao-rhythm-and-steel-band-big-crown-vaults-vol-4,Bacao Rhythm & Steel Band,Big Crown Vaults Vol. 4,,,por_revisar,"descartado: otro género (según MusicBrainz: funk, funk)",,,,,,prueba,fuera,correcto,claude
+fuera-annie-and-the-caldwells-cant-lose-my-soul,Annie and the Caldwells,Can't Lose My (Soul),,,por_revisar,descartado: otro género (según la descripción de la fuente),,,,,,prueba,fuera,correcto,claude
+sir-richard-bishop-hillbilly-ragas,Sir Richard Bishop,Hillbilly Ragas,experimental-rock,rock,por_revisar,,,,,,,prueba,dentro,correcto,claude
+johnnie-johnson-im-just-johnnie,Johnnie Johnson,I'm Just Johnnie,acoustic-blues,blues,por_revisar,,,,,,,prueba,dentro,correcto,claude
+walker-hayes-17-problems,Walker Hayes,17 Problems,country-pop,country,por_revisar,,,,,,,prueba,dentro,correcto,claude
+twins-crew-chapter-iv,Twins Crew,Chapter IV,heavy-metal,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+bassvictim-basspunk-2,bassvictim,basspunk 2,synth-pop,synthdark,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+auri-iii-candles-and-beginnings,Auri,III – Candles & Beginnings,contemporary-folk|prog-rock,folk|hardrock,por_revisar,,,,,,,prueba,dentro,correcto,claude
+sum-41-and-deryck-whibley-diamonds-of-the-night-vol-1,Sum 41 & Deryck Whibley,Diamonds of the Night: Vol. 1,punk|alternative-rock|pop-punk,punkgarage|rock,por_revisar,,,,,,,prueba,dentro,correcto,claude
+cate-kennan-shadows,Cate Kennan,Shadows,shoegaze|experimental-rock|synthwave,indiepop|rock|synthdark,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+mike-henderson-last-nite-at-the-bluebird-live,Mike Henderson,Last Nite at the Bluebird Live,singer-songwriter,country|folk,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+ivri-theory-of-you,ivri,the theory of you,shoegaze|indie-pop,indiepop,por_revisar,,,,,,,prueba,dentro,correcto,claude
+silos-apocalips,Silos,Apocalips,alternative-rock|classic-hard-rock|ebm,hardrock|rock|synthdark,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+albert-castiglia-grits-and-glory,Albert Castiglia,Grits & Glory,electric-blues|blues-rock,blues,por_revisar,,,,,,,prueba,dentro,correcto,claude
+billie-marten-dog-eared,Billie Marten,Dog Eared,contemporary-folk|indie-folk,folk,por_revisar,,,,,,,prueba,dentro,correcto,claude
+kyle-clark-i-hope-you-will-be-someday,Kyle Clark,I Hope You Will Be Someday...,,country,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+h-los-any-random-kindness-the-remixes,HÆLOS,Any Random Kindness (The Remixes),pop-rock,indiepop,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+isaac-stalling-falling-in-place,Isaac Stalling,Falling in Place,indie-folk|contemporary-folk|folk-rock,folk,por_revisar,,,,,,,prueba,dentro,correcto,claude
+snowbeasts-dire-days,Snowbeasts,Dire Days,ebm|darkwave,synthdark,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+olivia-rodrigo-you-seem-pretty-sad-for-a-girl-so-in-love,Olivia Rodrigo,you seem pretty sad for a girl so in love,pop-rock|pop-punk,indiepop|punkgarage,por_revisar,,,,,,,prueba,dentro,correcto,claude
+dust-in-mind-hcno,Dust in Mind,HCNO,symphonic-metal|alternative-metal,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+svartsot-peregrinus,Svartsot,Peregrinus,symphonic-metal,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+whole-thing,WHOLE,THING,darkwave|goth-rock|ebm|indie-rock,indiepop|synthdark,por_revisar,,,,,,,prueba,dentro,correcto,claude
+grateful-dead-althea-live-at-hartford-civic-center-hartford-ct-3-14-1981,Grateful Dead,"Althea (Live at Hartford Civic Center, Hartford, CT, 3/14/1981)",pop-rock|psychedelic-rock,indiepop|rock,por_revisar,,classic-rock|psychedelic-rock,,,,,prueba,dentro,corregido,claude
+nick-jonas-greetings-from-your-hometown,Nick Jonas,Greetings From Your Hometown,pop-rock|singer-songwriter,folk|indiepop,por_revisar,,pop-rock,,,,,prueba,dentro,corregido,claude
+christian-kjellvander-ex-voto-the-silent-love,Christian Kjellvander,Ex Voto / The Silent Love,indie-rock,indiepop,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+tarng-outpost,Tarng,Outpost,synthwave,synthdark,por_revisar,,,,,,,prueba,dentro,correcto,claude
+film-permanence,FILM,Permanence,punk,punkgarage,por_revisar,,,,,,,prueba,dentro,correcto,claude
+jizzy-pearls-love-hate-punk-rock-fiesta,Jizzy Pearl's Love/Hate,Punk Rock Fiesta!,classic-hard-rock|classic-rock|glam-sleaze|punk,hardrock|punkgarage|rock,por_revisar,,classic-hard-rock|glam-sleaze,,,,,prueba,dentro,corregido,claude
+slow-pulp-melodie,Slow Pulp,Melodie,indie-rock|indie-pop,indiepop,por_revisar,,,,,,,prueba,dentro,correcto,claude
+caballero-caballero,Caballero,Caballero,heavy-metal,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+burden-of-ymir-long-winter,Burden of Ymir,The Long Winter,symphonic-metal|black-metal,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+siavash-amini-and-eugene-thacker-songs-for-sad-poets-vol-iii,Siavash Amini & Eugene Thacker,Songs for Sad Poets Vol. III,experimental-rock,rock,por_revisar,ambient/electroacústica: fuera,,,,,si,prueba,dentro,corregido,claude
+tommy-castro-closer-to-the-bone,Tommy Castro & the Painkillers,Closer to the Bone,blues-rock,blues,por_revisar,,,,,,,prueba,dentro,correcto,claude
+sodium-chloride-helios,Sodium Chloride,Helios,experimental-rock|synthwave,rock|synthdark,por_revisar,vaporwave/future funk: fuera del alcance,,,,,si,prueba,dentro,corregido,claude
+teresa-james-and-the-rhythm-tramps-bad-at-being-good,Teresa James & The Rhythm Tramps,Bad At Being Good,soul-blues,blues,por_revisar,,,,,,,prueba,dentro,correcto,claude
+alex-miller-more-country-than-you,Alex Miller,More Country Than You,,country,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+purwien-and-kowa-sechs,Purwien & Kowa,Sechs,synth-pop,synthdark,por_revisar,,,,,,,prueba,dentro,correcto,claude
+katie-pruitt-fools-for-the-fleeting,Katie Pruitt,Fools for the Fleeting,americana|contemporary-folk,country|folk,por_revisar,,,,,,,prueba,dentro,correcto,claude
+resa-saffa-park-silver-bead-eyes,Resa Saffa Park,Silver Bead Eyes,indie-pop,indiepop,por_revisar,,,,,,,prueba,dentro,correcto,claude
+harbour-out-and-about,HARBOUR,Out and about,indie-pop|indie-rock,indiepop,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+sydney-ross-mitchell-cynthia,Sydney Ross Mitchell,Cynthia,indie-pop|contemporary-folk|singer-songwriter,folk|indiepop,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+vanta-perpetual-selection,Vanta,Perpetual Selection,metalcore|death-metal,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+joshua-ray-walker-stuff,Joshua Ray Walker,Stuff,,country,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+primate-house-primate-house,Primate House,Primate House,indie-rock|post-punk|post-hardcore,indiepop|punkgarage,por_revisar,,,,,,,prueba,dentro,correcto,claude
+brayden-baird-and-the-once-in-a-lifetime-band-lord-why-do-you-do-these-things-to-me,Brayden Baird and the Once in a Lifetime Band,"Lord, Why Do You Do These Things To Me?",singer-songwriter,folk,por_revisar,,,,,,,prueba,dentro,correcto,claude
+bleed-from-within-zenith,Bleed From Within,Zenith,metalcore|thrash,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+ben-nichols-heart-of-the-mountain,Ben Nichols,Heart of the Mountain,,country,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+desoration-non,Desoration,NON,death-metal,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+primal-fear-domination,Primal Fear,Domination,heavy-metal,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+kyle-clark-better-by-the-ocean,Kyle Clark,Better By The Ocean,,country,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+tygers-of-pan-tang-electrifyed,Tygers of Pan Tang,Electrifyed,heavy-metal,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+hemi-hemingway-wings-of-desire,Hemi Hemingway,Wings of Desire,indie-pop,indiepop,por_revisar,,,,,,,prueba,dentro,correcto,claude
+axe-dragger-axe-dragger,Axe Dragger,Axe Dragger,heavy-metal,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+jens-lekman-songs-for-other-peoples-weddings,Jens Lekman,Songs for Other People’s Weddings,indie-rock|indie-pop,indiepop,por_revisar,,,,,,,prueba,dentro,correcto,claude
+melanie-wow-and-flutter,Melanie,Wow And Flutter,contemporary-folk|indie-pop,folk|indiepop,por_revisar,,contemporary-folk|singer-songwriter,,,,,prueba,dentro,corregido,claude
+tabasco-birds-cosmic-american-music,The Tabasco Birds,Cosmic American Music,contemporary-folk,folk,por_revisar,,americana|country-rock,,,,,prueba,dentro,corregido,claude
+american-authors-greatest-adventure-yet,American Authors,The Greatest Adventure Yet,indie-rock|pop-rock,indiepop,por_revisar,,,,,,,prueba,dentro,correcto,claude
+violet-nox-silvae,Violet Nox,Silvae,experimental-rock,rock,por_revisar,ambient/drone: fuera,,,,,si,prueba,dentro,corregido,claude
+emma-goldman-all-you-are-is-we,Emma Goldman,All You Are Is We,post-hardcore,punkgarage,por_revisar,,,,,,,prueba,dentro,correcto,claude
+moonchild-sanelly-full-moon,Moonchild Sanelly,Full Moon,soul-blues,blues,por_revisar,kwaito/amapiano/hip hop: fuera,,,,,si,prueba,dentro,corregido,claude
+mystery-out-for-blood,Mystery,Out For Blood,classic-hard-rock,hardrock,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+anamanaguchi-anyway,Anamanaguchi,Anyway,indie-rock,indiepop,por_revisar,,,,,,,prueba,dentro,correcto,claude
+ah-cama-sotz-urban-pulse,Ah Cama-Sotz,Urban Pulse,experimental-rock|ebm,rock|synthdark,por_revisar,,ebm,,,,,prueba,dentro,corregido,claude
+rebels-opera-call-of-the-night,Rebels Opera,Call Of The Night,,hardrock,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+hangwire-eulogy-for-the-nameless,Hangwire,Eulogy for the Nameless,goth-rock|new-wave|post-punk,indiepop|punkgarage|synthdark,por_revisar,,,,,,,prueba,dentro,correcto,claude
+felt-dramatic-modern-strings-4,Felt,Dramatic Modern Strings 4,soul-blues,blues,por_revisar,música de librería/orquestal: fuera,,,,,si,prueba,dentro,corregido,claude
+europa-lagoon,Europa,LAgoon,indie-pop|contemporary-folk,folk|indiepop,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+babehoven-i-see-them-i-see-me,Babehoven,"I see them, I see me",contemporary-folk|indie-rock,folk|indiepop,por_revisar,,indie-folk|indie-rock,,,,,prueba,dentro,corregido,claude
+zoe-basha-gamble,Zoé Basha,Gamble,contemporary-folk,folk,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+senna-stranger-to-love,Senna,Stranger to Love,metalcore,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+kamelot-dark-asylum,Kamelot,Dark Asylum,heavy-metal,metal,por_revisar,,heavy-metal|symphonic-metal,,,,,prueba,dentro,corregido,claude
+casey-barnes-made-for-this,Casey Barnes,Made for This,,country,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+lance-cowan-air-that-you-breathe,Lance Cowan,The Air That You Breathe,americana,country,por_revisar,,,,,,,prueba,dentro,correcto,claude
+oasis-untitled-reunion-album,Oasis,untitled reunion album,pop-rock,indiepop,por_revisar,disco anunciado sin título ni fecha; el género (pop-rock/britpop) es el esperado si sale,,,,,,prueba,dentro,correcto,claude
+emma-cook-of-the-morning,Emma Cook,Of the Morning,indie-folk,folk,por_revisar,,,,,,,prueba,dentro,correcto,claude
+drown-in-sulphur-vengeance,Drown in Sulphur,Vengeance,indie-rock,indiepop,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+double-virgo-shakedown,Double Virgo,Shakedown,alternative-rock|modern-hard-rock,hardrock|rock,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+john-zorn-nocturnes,John Zorn,Nocturnes,experimental-rock,rock,por_revisar,jazz de vanguardia/clásica contemporánea: fuera,,,,,si,prueba,dentro,corregido,claude
+ryoji-children-of-bushido,RYOJI,Children Of Bushido,death-metal,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+prinz-grizzley-tilda,Prinz Grizzley,Tilda,,country,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+divorce-drive-to-goldenhammer,Divorce,Drive to Goldenhammer,alt-country|garage-rock,country|punkgarage,por_revisar,,,,,,,prueba,dentro,correcto,claude
+eternal-obscured-horizons,The Eternal,Obscured Horizons,doom-metal|symphonic-metal,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+bob-wagner-ive-been-down,Bob Wagner,I've Been Down,americana,country,por_revisar,,,,,,,prueba,dentro,correcto,claude
+merzbow-parakeet,Merzbow,Parakeet,experimental-rock,rock,por_revisar,"noise armónico/harsh noise, no es rock: fuera",,,,,si,prueba,dentro,corregido,claude
+fujiya-and-miyagi-new-shiny-object,Fujiya & Miyagi,New Shiny Object,psychedelic-rock,rock,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+de-staat-de-staat,De Staat,De Staat,alternative-rock|indie-rock,indiepop|rock,por_revisar,,,,,,,prueba,dentro,correcto,claude
+w-m-d-against-all-warnings,W.M.D.,Against All Warnings,thrash|heavy-metal,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+rob-jones-and-the-restless-dream-stars,Rob Jones & The Restless Dream,Stars,singer-songwriter,folk,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+xenosis-hermetic-transmutation,Xenosis,Hermetic Transmutation,death-metal|black-metal,metal,por_revisar,,death-metal|progressive-metal,,,,,prueba,dentro,corregido,claude
+christopher-wright-other-side,Christopher Wright,The Other Side,alt-country|americana,country,por_revisar,,,,,,,prueba,dentro,correcto,claude
+arise-from-worms-bleeding-tree-hanging-self-destruction,Arise From Worms,A Bleeding Tree Hanging Self Destruction,death-metal,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+crystal-eyes-thunder-god,Crystal Eyes,Thunder God,heavy-metal,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+wyatt-flores-scared-of-heights,Wyatt Flores,Scared of Heights,outlaw-country,country,por_revisar,,,,,,,prueba,dentro,correcto,claude
+pile-sunshine-and-balance-beams,Pile,Sunshine and Balance Beams,post-hardcore,punkgarage,por_revisar,,experimental-rock|indie-rock,,,,,prueba,dentro,corregido,claude
+heart-attack-man-joyride-the-pale-horse,Heart Attack Man,Joyride The Pale Horse,punk|alternative-rock|hardcore|post-hardcore,punkgarage|rock,por_revisar,,pop-punk|punk,,,,,prueba,dentro,corregido,claude
+graveyard-fever,Graveyard,Fever,blues-rock|classic-hard-rock|stoner-rock|psychedelic-rock,blues|hardrock|rock,por_revisar,,,,,,,prueba,dentro,correcto,claude
+nether-hour-moonshine,Nether Hour,Moonshine,,country,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+white-hills-tone-spores-iv-in-dialogue,White Hills,Tone Spores IV: In Dialogue,psychedelic-rock,rock,por_revisar,,,,,,,prueba,dentro,correcto,claude
+gozu-gozu-vi,Gozu,Gozu VI,stoner-rock|doom-metal|classic-hard-rock,hardrock|metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+adam-melchor-diary-of-living,Adam Melchor,The Diary of Living,contemporary-folk|singer-songwriter,folk,por_revisar,,,,,,,prueba,dentro,correcto,claude
+manic-street-preachers-holy-bible-live,Manic Street Preachers,The Holy Bible Live,pop-rock|alternative-rock|classic-hard-rock|glam-sleaze,hardrock|indiepop|rock,por_revisar,,alternative-rock|post-punk,,,,,prueba,dentro,corregido,claude
+zero-absolu-la-saignee,Zéro Absolu,La Saignée,black-metal,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+scour-gold,Scour,Gold,death-metal|black-metal,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+frankie-archer-dance-of-death,Frankie Archer,The Dance of Death,contemporary-folk,folk,por_revisar,,,,,,,prueba,dentro,correcto,claude
+gothminister-we-are-all-demons,Gothminister,We Are All Demons,alternative-metal|symphonic-metal,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude
+miss-trezz-rebel-muse,Miss Trezz,Rebel Muse,ebm,synthdark,por_revisar,,,,,,,prueba,dentro,correcto,claude
+danny-george-wilson-arcade,Danny George Wilson,Arcade,alt-country|americana|indie-folk|indie-rock,country|folk|indiepop,por_revisar,,alt-country|americana,,,,,prueba,dentro,corregido,claude
+grahams-bridge,The Grahams,The Bridge,contemporary-folk,folk,por_revisar,,,,,,,prueba,dentro,correcto,claude
+kinks-untitled-reunion-lp,Kinks,untitled reunion LP,pop-rock,indiepop,por_revisar,disco anunciado sin título ni fecha; género esperado si sale,classic-rock,,,,,prueba,dentro,corregido,claude
+softcult-when-a-flower-doesnt-grow,Softcult,When A Flower Doesn’t Grow,shoegaze|alternative-rock,indiepop|rock,por_revisar,,,,,,,prueba,dentro,correcto,claude
+early-james-medium-raw,Early James,Medium Raw,singer-songwriter,blues|folk,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+juni-habel-evergreen-in-your-mind,Juni Habel,Evergreen in Your Mind,contemporary-folk|indie-folk|singer-songwriter,folk,por_revisar,,,,,,,prueba,dentro,correcto,claude
+shed-seven-liquid-gold,Shed Seven,Liquid Gold (Live at York Museum Gardens Edition),indie-pop|indie-rock,indiepop,por_revisar,,indie-rock|pop-rock,,,,,prueba,dentro,corregido,claude
+herman-dune-odysseus,Herman Dune,Odysseús,americana|indie-folk|contemporary-folk,country|folk,por_revisar,,,,,,,prueba,dentro,correcto,claude
+uni-boys-uni-boys,Uni Boys,Uni Boys,garage-rock|pop-rock,indiepop|punkgarage,por_revisar,,,,,,,prueba,dentro,correcto,claude
+troy-breslow-first-of-my-kind,Troy Breslow,The First of My Kind,,country,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+george-harrison-early-takes-vol-1,George Harrison,Early Takes (Vol. 1),pop-rock,indiepop,por_revisar,,classic-rock,,,,,prueba,dentro,corregido,claude
+cole-swindell-spanish-moss,Cole Swindell,Spanish Moss,country-pop,country,por_revisar,,,,,,,prueba,dentro,correcto,claude
+remittere-momentum-venari,Remittere Momentum,VENARI,experimental-rock,rock,por_revisar,sin revisar (claude): evidencia insuficiente (sin etiquetas ni descripción fiables),,,,,,prueba,dentro,,
+crotaline-embrace-of-cloacal-desire,Crotaline,The Embrace of Cloacal Desire,black-metal,metal,por_revisar,,,,,,,prueba,dentro,correcto,claude

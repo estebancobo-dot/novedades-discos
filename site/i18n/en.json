@@ -395,5 +395,20 @@
   "artista.ext_mb": "{titulo}: see on MusicBrainz",
   "artista.leyenda_punto": "Records with a dot are in Cara A.",
   "artista.ficha_error": "We could not load the profile (offline?). Showing the records we have in Cara A.",
-  "artista.buscar_mb": "Look it up on MusicBrainz"
+  "artista.buscar_mb": "Look it up on MusicBrainz",
+  "artista.fin_grupo": "disbanded {anio}",
+  "artista.fin_persona": "died {anio}",
+  "artista.fin_otro": "until {anio}",
+  "artista.fin_grupo_sin": "disbanded",
+  "artista.fin_persona_sin": "deceased",
+  "artista.fin_otro_sin": "no longer active",
+  "artista.oyentes": "{n} listeners on ListenBrainz",
+  "artista.oyentes_tip": "Distinct listeners of the artist on ListenBrainz (users who log their listens)",
+  "artista.alias": "Also appears as: {nombres}",
+  "artista.miembros": "Members",
+  "artista.miembro_de": "Member of",
+  "artista.colaboraciones": "Collaborations",
+  "artista.genero": "Artist genre",
+  "artista.rel_fuente": "Relations according to MusicBrainz",
+  "artista.bio_fuente": "Text from"
 }
