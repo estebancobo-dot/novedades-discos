@@ -1000,6 +1000,8 @@ def paginas_de_disco(c):
     ids = [d["id"] for d in c.web.get("discos", [])]
     if not ids:
         return R("sin_datos", detalle="la web aún no está generada")
+    if (_leer("site/data/generado.json", {}) or {}).get("modo") == "previa" or not os.path.isdir(ruta("site/d")):
+        return R("sin_datos", detalle="la web se generó solo en modo previa: no escribe las páginas de disco, no hay nada que comprobar")
     faltan, sin_vista = [], []
     for i in ids:
         p = ruta(f"site/d/{i}.html")
