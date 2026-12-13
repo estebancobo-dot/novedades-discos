@@ -11,6 +11,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import hashlib
+import heapq
 import os
 import sys
 import shutil
@@ -23,6 +24,7 @@ from xml.sax.saxutils import escape
 from .clasificar import Taxonomia, cargar_mapeo
 from .util import normalizar
 from .config import cargar_config, cargar_yaml, ruta
+from .portadas import fuente_pequena, ruta_propia, ventana_desde
 
 URL_WEB = os.environ.get("URL_WEB", "")
 TROZOS_FICHA = 32      # N3.2: los detalles de cada mes se reparten en 32 archivos pequeños (site/data/fichas/AAAA-MM-NN.json): abrir un disco baja ~10 KB, no 0,3 MB
@@ -40,7 +42,7 @@ def trozo_ficha(id_: str) -> int:
 
 # Campos que solo usa la ficha: van en site/data/fichas/AAAA-MM-NN.json, no en el índice.
 CAMPOS_FICHA = ("confianza", "confianza_n", "portada_grande", "pistas", "idioma", "deezer_id", "dicen", "resenas", "fuentes", "enlaces", "etiquetas",
-                "canciones", "oyentes", "puesto_anio", "creditos")
+                "canciones", "oyentes", "puesto_anio", "creditos", "portada_alt")          # N9.103-6.5: el respaldo de la portada ya no va en el índice (−8 %): la web lo pide solo si la portada falla
 
 
 # Datos opcionales del artista que añade otro agente (artistas.py): si están se llevan al fichero del artista, si no no pasa nada
@@ -186,6 +188,15 @@ def portada_permitida(url: str | None, hosts: list[str] | None = None) -> str | 
 
 
 def _portadas(url: str | None, deezer: dict | None) -> tuple[str | None, str | None]:
+    """(pequeña, grande). N9.104: si hay copia propia en webp (site/img/p/<hash>.webp, scraper/portadas.py) la pequeña es esa: sale de nuestro dominio."""
+    peq, gra = _portadas_remotas(url, deezer)
+    propia = ruta_propia(fuente_pequena(url, deezer))
+    if propia and os.path.exists(ruta("site/" + propia)):
+        return propia, gra or peq
+    return peq, gra
+
+
+def _portadas_remotas(url: str | None, deezer: dict | None) -> tuple[str | None, str | None]:
     # Deezer primero si la tiene: su CDN la sirve en un paso; Cover Art Archive encadena redirecciones
     # (coverartarchive → archive.org → servidor), lo que retrasa la primera imagen (medido con Lighthouse).
     if deezer and deezer.get("portada"):
@@ -342,6 +353,8 @@ def main():
         peq, gra = _portadas(d.get("portada"), d.get("deezer"))
         peq, gra = portada_permitida(peq, hosts_img), portada_permitida(gra, hosts_img)       # N9.102-4.2: host cerrado (o copia propia); si no, sin portada
         alt = [u for u in (portada_permitida(x, hosts_img) for x in (d.get("portada"), (d.get("deezer") or {}).get("portada"))) if u and u != peq]
+        if peq and peq.startswith("img/p/"):
+            alt = []                              # N9.103-6.5: la copia propia existe (se comprobó al generar): no hace falta respaldo en el índice
         if not peq and alt:                       # la principal no es de un host permitido: la alternativa (p. ej. Deezer) pasa a principal
             peq, gra, alt = alt[0], gra or alt[0], alt[1:]
         notas = [n for n in (nota_10(r.get("nota")) for r in d.get("resenas", [])) if n is not None]
@@ -413,10 +426,14 @@ def main():
     medios = medios_filtro(discos, salida, cfg_fuentes, int((cfg_web.get("filtro_medios") or {}).get("minimo_discos", 200)))     # N9.62
     for d in salida:
         det = {k: d[k] for k in CAMPOS_FICHA if d.get(k) not in (None, [], {})}
+        if det.get("portada_alt"):
+            det["portada_alt"] = compactar_portada(det["portada_alt"])
         fichas.setdefault(f'{d["fecha"][:7]}-{trozo_ficha(d["id"]):02d}', {})[d["id"]] = det
         # los puntos (interes) no van en el índice: la web los calcula con la fama y los cortes de cada nivel
         indice.append(compactar({**{k: v for k, v in d.items() if k not in CAMPOS_FICHA and k != "interes"}, "n_resenas": len(d["resenas"])}))
     _paginas_artista(base, discos, salida, artistas, parecidos, fama_art, indice)
+    _fichas_por_disco(base, salida, indice, fichas, int((cfg_web.get("ficha_relacionados") or {}).get("parecidos", 6)),
+                      int((cfg_web.get("ficha_relacionados") or {}).get("mismo_artista", 20)))
     dir_fichas = _carpeta_nueva(base, "data/fichas")
     for mes, dets in fichas.items():
         with open(os.path.join(dir_fichas, f"{mes}.json"), "w", encoding="utf-8") as f:
@@ -453,9 +470,7 @@ def main():
                   ensure_ascii=False, separators=(",", ":"))
     # U10: índice de inicio con lo que enseña la portada (desde un poco antes de los últimos 5 meses, y los próximos);
     # el completo (data/discos.json) se pide después, solo cuando hace falta. Debe cubrir el filtro por defecto de app.js.
-    h = dt.date.fromisoformat(actualizado)
-    m = h.month - int(cfg_web.get("inicio_meses", 5)) - 1
-    desde_inicio = (dt.date(h.year + m // 12, m % 12 + 1, 1) - dt.timedelta(days=7)).isoformat()
+    desde_inicio = ventana_desde(dt.date.fromisoformat(actualizado), int(cfg_web.get("inicio_meses", 5)))
     with open(os.path.join(base, "data/discos.json"), encoding="utf-8") as f:
         completo = json.load(f)
     # P1: el resto, un archivo por año (data/anio/AAAA.json); la web pide solo los años que necesita lo que se ve
@@ -467,14 +482,27 @@ def main():
     for anio, xs in por_anio.items():
         with open(os.path.join(dir_anios, f"{anio}.json"), "w", encoding="utf-8") as f:
             json.dump({"discos": xs}, f, ensure_ascii=False, separators=(",", ":"))
-    inicio = {**completo, "desde_inicio": desde_inicio, "total": len(completo["discos"]),
+    # N9.102-4.9: la primera pantalla baja solo lo de las últimas semanas y lo próximo (`inicio.json`, ≤ 150 KB comprimidos); el resto de la
+    # ventana de inicio va en `inicio_resto.json`, que la web pide ya con la portada pintada (o antes, si lo que se abre lo necesita)
+    hoy_i = dt.date.fromisoformat(actualizado)
+    h0 = min(hoy_i - dt.timedelta(days=int(cfg_web.get("inicio_primera_dias", 45))),
+             (hoy_i.replace(day=1) - dt.timedelta(days=1)).replace(day=1))          # y, como poco, desde el principio del mes anterior («Imprescindibles» cae a él)
+    desde_primera = max(desde_inicio, (h0 - dt.timedelta(days=h0.weekday())).isoformat())          # lunes: las semanas salen enteras
+    with open(os.path.join(base, "data/inicio_resto.json"), "w", encoding="utf-8") as f:
+        json.dump({"discos": [x for x in completo["discos"] if desde_inicio <= x["fecha"] < desde_primera]}, f, ensure_ascii=False, separators=(",", ":"))
+    # «Under the radar» se calcula sobre toda la ventana de inicio, no solo sobre `inicio.json`: sus discos (el criterio de `under_radar`) van aparte en
+    # `radar_discos`, así la portada los pinta ya y no cambia cuando llega `inicio_resto.json` (que se pide en silencio)
+    ur = completo.get("under_radar") or {}
+    radar = sorted((x for x in completo["discos"] if desde_inicio <= x["fecha"] <= actualizado and x.get("n_resenas", 0) >= ur.get("resenas", 2)
+                    and (x.get("fama") or 0) < ur.get("fama_max", 31)), key=lambda x: -x.get("puntos", 0))[:int(ur.get("max", 8))]
+    inicio = {**completo, "desde_inicio": desde_inicio, "desde_primera": desde_primera, "total": len(completo["discos"]),
               "anios": {a: len(xs) for a, xs in sorted(por_anio.items())}, "meses": dict(sorted(meses.items())),
-              "discos": [x for x in completo["discos"] if x["fecha"] >= desde_inicio]}
+              "discos": [x for x in completo["discos"] if x["fecha"] >= desde_primera], "radar_discos": [x for x in radar if x["fecha"] < desde_primera]}
     with open(os.path.join(base, "data/inicio.json"), "w", encoding="utf-8") as f:
         json.dump(inicio, f, ensure_ascii=False, separators=(",", ":"))
     # N9.95 (B2): lo mismo sin discos (7 KB comprimidos): con él y el fichero del artista se abre `?artista=` sin bajar `inicio.json` (400 KB)
     with open(os.path.join(base, "data/base.json"), "w", encoding="utf-8") as f:
-        json.dump({k: v for k, v in inicio.items() if k != "discos"}, f, ensure_ascii=False, separators=(",", ":"))
+        json.dump({k: v for k, v in inicio.items() if k not in ("discos", "radar_discos")}, f, ensure_ascii=False, separators=(",", ":"))
     _precargar_portadas(base, salida, actualizado)
     _idiomas_en_html(base, idiomas, (config.get("web") or {}).get("idioma_por_defecto") or idiomas[0])
     _previa_portada(base, salida, actualizado, int(cfg_web.get("previa_tarjetas", 6)))
@@ -485,6 +513,46 @@ def main():
     _intercambiar_carpetas(base)
     marcar_modo(base, "completa", paginas_disco=n_pag)
     print(f"site/data/discos.json: {len(salida)} discos · {n_pag} páginas de disco · RSS y calendarios generados")
+
+
+def _norm_artista(x: str | None) -> str:
+    """Igual que norm() de site/app.js: sin acentos y en minúsculas."""
+    return "".join(c for c in unicodedata.normalize("NFD", x or "") if not unicodedata.combining(c)).lower()
+
+
+def _fichas_por_disco(base: str, salida: list[dict], indice: list[dict], fichas: dict, n_parecidos: int = 6, n_mismo: int = 20) -> int:
+    """N9.102-4.5: `site/data/d/<id>.json`, lo único que pide la web al abrir una ficha (antes: un trozo de mes de ~7 KB, y para «Parecidos» y «Más de este
+    artista» los años enteros de discos, 2,3 MB cada uno). Lleva `r` (el registro ligero del disco, por si se abre desde un enlace sin el índice cargado),
+    `f` (su detalle: reseñas, canciones, enlaces…), `p` (los parecidos: otro artista con algún subgénero en común, por nº de subgéneros en común y cercanía
+    de fecha) y `m` (más discos del mismo artista, el más reciente primero), los dos en el formato del índice, con sus portadas. Debe dar lo mismo que
+    htmlRelacionados() de site/app.js."""
+    carpeta = _carpeta_nueva(base, "data/d")
+    reg = {x["id"]: x for x in indice}
+    det = {i: v for mes in fichas.values() for i, v in mes.items()}
+    claves = [_norm_artista(d["artista"]) for d in salida]
+    dias = [dt.date.fromisoformat(d["fecha"]).toordinal() for d in salida]
+    por_sub: dict[str, list[int]] = {}
+    por_artista: dict[str, list[int]] = {}
+    for i, d in enumerate(salida):
+        for sg in set(d.get("subgeneros") or []):
+            por_sub.setdefault(sg, []).append(i)
+        por_artista.setdefault(claves[i], []).append(i)
+    for i, d in enumerate(salida):
+        cuenta: dict[int, int] = {}
+        for sg in set(d.get("subgeneros") or []):
+            for j in por_sub[sg]:
+                cuenta[j] = cuenta.get(j, 0) + 1
+        cands = ((-n, abs(dias[j] - dias[i]), j) for j, n in cuenta.items() if claves[j] != claves[i])
+        par = [salida[j]["id"] for _, _, j in heapq.nsmallest(n_parecidos, cands)]
+        mismos = sorted((j for j in por_artista[claves[i]] if j != i), key=lambda j: (salida[j]["fecha"], j), reverse=True)[:n_mismo]
+        x = {"r": reg[d["id"]], "f": det.get(d["id"]) or {}}
+        if par:
+            x["p"] = [reg[k] for k in par]
+        if mismos:
+            x["m"] = [reg[salida[j]["id"]] for j in mismos]
+        with open(os.path.join(carpeta, f'{d["id"]}.json'), "w", encoding="utf-8") as f:
+            json.dump(x, f, ensure_ascii=False, separators=(",", ":"))
+    return len(salida)
 
 
 # ------------------------------------------------------------------ índice ligero (U6)
@@ -593,15 +661,19 @@ def _paginas_artista_html(base: str, grupos: dict, por_clave: dict, maximo_lista
             f.write(html_a)
         claves.append(k)
         n += 1
+    _CLAVES_ARTISTAS[:] = claves
     escribir_sitemap(base, claves)
     return n
 
 
-def escribir_sitemap(base: str, claves: list[str]) -> int:
-    """N9.97: `site/sitemap.xml` con la portada y todas las páginas `a/<clave>.html` (las direcciones llevan URL_WEB: un sitemap pide direcciones
+_CLAVES_ARTISTAS: list[str] = []          # las páginas a/<clave>.html de la última generación: _paginas_disco las repite al escribir el sitemap con las de disco
+
+
+def escribir_sitemap(base: str, claves: list[str], ids_disco: list[str] | None = None) -> int:
+    """N9.97: `site/sitemap.xml` con la portada y todas las páginas `a/<clave>.html` y `d/<id>.html` (las direcciones llevan URL_WEB: un sitemap pide direcciones
     completas), y `robots.txt` que lo señala. Devuelve cuántas direcciones lista."""
     raiz = URL_WEB or ""
-    urls = [raiz or "./"] + [f"{raiz}a/{k}.html" for k in sorted(claves)]
+    urls = [raiz or "./"] + [f"{raiz}a/{k}.html" for k in sorted(claves)] + [f"{raiz}d/{i}.html" for i in sorted(ids_disco or [])]          # N9.103-6.7: también las fichas
     with open(os.path.join(base, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                 + "".join(f"<url><loc>{escape(u)}</loc></url>\n" for u in urls) + "</urlset>\n")
@@ -747,17 +819,32 @@ def cita(d: dict, maximo: int = 200) -> dict | None:
     return {"f": f, "m": r["nombre"], **({"n": round(n, 1)} if n is not None else {})}
 
 
+def _absoluta(u: str | None) -> str | None:
+    """N9.103-6.1: og:image y las imágenes del RSS necesitan la dirección completa: una copia propia (img/…) lleva delante la de la web; sin ella (carpeta de prueba) no se usa."""
+    if not u:
+        return None
+    if re.match(r"https?://", u):
+        return u
+    return URL_WEB + u if URL_WEB else None
+
+
 def _paginas_disco(base: str, discos: list[dict], idioma: str) -> int:
     """Una página por disco (site/d/<id>.html) para compartirla: lleva el título, la nota y la portada para
-    la vista previa de WhatsApp, Telegram o las redes, y abre la ficha del disco en la web."""
+    la vista previa de WhatsApp, Telegram o las redes, y abre la ficha del disco en la web. N9.103-6.7: con contenido propio (h1, artista, fecha, sello,
+    nota y una frase del resumen), `canonical` (con URL_WEB) y entrada en el sitemap; sin `meta refresh` (quien rastrea la página ve su contenido; el
+    navegador pasa a la ficha con JavaScript, y sin él queda el enlace)."""
     carpeta = _carpeta_nueva(base, "d")
     for d in discos:
         nombre = f"{d['artista']} – {d['titulo']}"
         partes = [f"{d['nota']}/10 ({d['n_notas']})" if d.get("nota") is not None else "",
                   d["fecha"], d.get("sello") or ""]
         desc = " · ".join(p for p in partes if p)
-        img = d.get("portada_grande") or d.get("portada")
+        img = _absoluta(d.get("portada_grande") or d.get("portada"))
         destino = f"../#disco={d['id']}"
+        k_art = clave_archivo(d["artista"])
+        frase = next(iter(d.get("dicen") or []), "")
+        cuerpo = (f'<p>{escape(d["artista"])} · {escape(desc)}</p>' + (f'<p>{escape(frase)}</p>' if frase else "")
+                  + (f'<p><a href="../a/{k_art}.html">{escape(d["artista"])}</a></p>' if k_art else ""))
         meta = [f'<meta property="og:type" content="music.album">',
                 f'<meta property="og:title" content="{escape(nombre, {chr(34): "&quot;"})}">',
                 f'<meta property="og:description" content="{escape(desc, {chr(34): "&quot;"})}">',
@@ -767,15 +854,17 @@ def _paginas_disco(base: str, discos: list[dict], idioma: str) -> int:
             meta += [f'<meta property="og:image" content="{escape(img, {chr(34): "&quot;"})}">',
                      '<meta name="twitter:card" content="summary_large_image">']
         if URL_WEB:
+            meta.append(f'<link rel="canonical" href="{escape(URL_WEB)}d/{d["id"]}.html">')
             meta.append(f'<meta property="og:url" content="{escape(URL_WEB)}d/{d["id"]}.html">')
         html_d = (f'<!doctype html><html lang="{idioma}"><head><meta charset="utf-8">'
                   f'<meta name="viewport" content="width=device-width, initial-scale=1">'
                   f'<title>{escape(nombre)} · Cara A</title>{"".join(meta)}'
-                  f'<meta http-equiv="refresh" content="0; url={destino}">'
                   f'<script>location.replace("../" + location.search + "#disco={d["id"]}")</script>'
-                  f'</head><body><a href="{destino}">{escape(nombre)}</a></body></html>')
+                  f'</head><body><h1>{escape(d["titulo"])}</h1>{cuerpo}'
+                  f'<p><a href="{destino}">{escape(nombre)} · Cara A</a></p></body></html>')
         with open(os.path.join(carpeta, f"{d['id']}.html"), "w", encoding="utf-8") as f:
             f.write(html_d)
+    escribir_sitemap(base, _CLAVES_ARTISTAS, [d["id"] for d in discos])
     return len(discos)
 
 
@@ -935,6 +1024,9 @@ def _orden_semana(d: dict) -> tuple:
             not _RX_LIGERA.search(d.get("portada") or ""), -len(d.get("resenas", [])), d["id"])
 
 
+MIN_VISIBLES = 8        # debe coincidir con MIN_VISIBLES de site/app.js (rejillaFama)
+
+
 def _previa_portada(base: str, discos: list[dict], hoy: str, n: int = 6) -> None:
     """U10: las primeras tarjetas de "Esta semana" ya escritas en index.html, para que la primera portada se vea
     sin esperar a descargar y leer los datos. Misma estructura que tarjeta() y mismo orden que site/app.js: la web
@@ -947,7 +1039,8 @@ def _previa_portada(base: str, discos: list[dict], hoy: str, n: int = 6) -> None
     semana = max((lunes(d["fecha"]) for d in publ), default=None)
     esta = sorted((d for d in publ if lunes(d["fecha"]) == semana), key=_orden_semana)
     tarjetas = []
-    for i, d in enumerate(esta[:n]):
+    visibles = max(MIN_VISIBLES, sum(1 for d in esta if (d.get("interes") or 0) >= 3))      # la web pliega el resto tras «menos conocidos» (rejillaFama): la previa solo lleva lo que se ve
+    for i, d in enumerate(esta[:min(n, visibles)]):
         img = ""
         if d.get("portada"):
             juego = srcset_portada(d["portada"])
@@ -1017,7 +1110,8 @@ def _rss(base, discos, familias, nombres_sub, actualizado):
             fecha = dt.datetime.fromisoformat(d["fecha"] + "T12:00:00+00:00")
             subs = ", ".join(nombres_sub.get(s, s) for s in d["subgeneros"])
             desc = f"{d['fecha']} · {d.get('sello') or ''} · {subs}"
-            img = f'<img src="{escape(d["portada"])}" alt=""/><br/>' if d.get("portada") else ""
+            foto = _absoluta(d.get("portada"))
+            img = f'<img src="{escape(foto)}" alt=""/><br/>' if foto else ""
             items.append(f"<item><title>{escape(d['artista'])} – {escape(d['titulo'])}</title>"
                          f"<link>{escape(enlace)}</link><guid isPermaLink=\"false\">{escape(d['id'])}</guid>"
                          f"<pubDate>{format_datetime(fecha)}</pubDate>"

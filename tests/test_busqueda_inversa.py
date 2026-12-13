@@ -160,3 +160,17 @@ def test_el_resumen_y_la_cache_van_a_la_rama_datos():
     pat = cargar_config()["publicacion"]["datos_de_la_rama"]
     assert "data/cache/busqueda_inversa.json" in pat and "data/busqueda_inversa.json" in pat
     assert es_generado("data/busqueda_inversa.json", pat) and es_generado("data/cache/busqueda_inversa.json", pat)
+
+
+def test_n9103_31_desactivada_deja_resumen(monkeypatch, tmp_path):
+    """N9.103-3.1: aunque no busque nada, data/busqueda_inversa.json existe con el motivo (antes no había rastro)."""
+    import json
+    from scraper import busqueda_inversa as bi, pipeline
+    cfg = {"busqueda_inversa": {"activo": False}, "rutas": {"busqueda_inversa_resumen": str(tmp_path / "bi.json"),
+                                                            "estado_fuentes": str(tmp_path / "ef.json")}}
+    monkeypatch.setattr(bi, "cargar_config", lambda: cfg)
+    monkeypatch.setattr(bi, "ruta", lambda r: r)
+    monkeypatch.setattr(pipeline, "identidad_ejecucion", lambda *a, **k: {"id": "x", "rama": "r"})
+    assert bi.main() == 0
+    d = json.load(open(tmp_path / "bi.json", encoding="utf-8"))
+    assert d["ultima"]["consultas"] == 0 and "desactivada" in d["ultima"]["motivo"]

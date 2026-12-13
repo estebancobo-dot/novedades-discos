@@ -46,10 +46,10 @@ function servir() {
 function INSTRUMENTO() {
   const F = window.__f = { frames: [], rec: 0, loafMax: 0, loaf: [], cls: 0, lcp: 0, fcp: 0, evMax: 0, ficha: null, recK: [], t0: performance.now() };
   F.reset = () => { F.recK = []; F.frames.length = 0; F.rec = 0; F.loafMax = 0; F.loaf.length = 0; F.ficha = null; F.t0 = performance.now(); };
-  const VISTAS = new Set();
+  const VISTAS = new Map();   // clave → último <img> visto: solo es «recreada» si el anterior ya no está en el documento (un disco en dos secciones a la vez son dos imágenes vivas, no una recreada)
   const clave = im => { const c = im.closest('[data-id]'); return c ? c.dataset.id + '|' + (im.getAttribute('src') || im.dataset.src || '') : null; };
   const nuevas = ns => { for (const n of ns) { if (n.nodeType !== 1) continue; for (const im of (n.tagName === 'IMG' ? [n] : n.querySelectorAll('img'))) {
-    if (im.__v) continue; im.__v = 1; const k = clave(im); if (!k) continue; if (VISTAS.has(k)) { F.rec++; (F.recK ||= []).push(k.slice(0, 70)); } else VISTAS.add(k); } } };
+    if (im.__v) continue; im.__v = 1; const k = clave(im); if (!k) continue; const ant = VISTAS.get(k); if (ant && !ant.isConnected) { F.rec++; (F.recK ||= []).push(k.slice(0, 70)); } VISTAS.set(k, im); } } };
   new MutationObserver(ms => { for (const m of ms) nuevas(m.addedNodes); }).observe(document, { childList: true, subtree: true });
   try { new PerformanceObserver(l => { for (const e of l.getEntries()) if (e.name === 'first-contentful-paint') F.fcp = e.startTime; }).observe({ type: 'paint', buffered: true }); } catch (e) {}
   try { new PerformanceObserver(l => { for (const e of l.getEntries()) F.lcp = e.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true }); } catch (e) {}
@@ -233,7 +233,7 @@ function analizar(frames) {
     ['fluidez_rotas_max', Math.max(E.carga_fria.rotas_visibles, E.recarga.rotas_visibles, E.navegacion.volver_rotas), 'max', 'portadas rotas a la vista (icono de imagen rota)'],
     ['fluidez_destellos_max', Math.max(E.carga_fria.destellos, E.recarga.destellos, E.navegacion.cerrar_destellos, E.navegacion.volver_destellos), 'max', 'destellos A→B→A'],
     ['fluidez_recreadas_nav_max', Math.max(E.navegacion.cerrar_recreadas, E.navegacion.volver_recreadas, E.navegacion.ficha_recreadas), 'max', 'imágenes recreadas al abrir/cerrar la ficha y al volver de un artista'],
-    ['fluidez_recreadas_carga_max', Math.max(E.carga_fria.imagenes_recreadas, E.recarga.imagenes_recreadas), 'max', 'imágenes recreadas en la carga (un disco que sale en dos secciones cuenta 1)'],
+    ['fluidez_recreadas_carga_max', Math.max(E.carga_fria.imagenes_recreadas, E.recarga.imagenes_recreadas), 'max', 'imágenes recreadas en la carga (un disco en dos secciones a la vez no cuenta: solo la imagen que sustituye a otra ya quitada)'],
     ['fluidez_previa_invalida_max', R.previa_urls_invalidas, 'max', 'direcciones de imagen no válidas en la previa de index.html (dz:, caa:…)'],
     ['fluidez_salto_px_max', Math.max(E.carga_fria.salto_primera_tarjeta_px, E.recarga.salto_primera_tarjeta_px), 'max', 'salto de la primera tarjeta (px)'],
     ['fluidez_cls_milli_max', Math.max(E.carga_fria.cls_milli, E.recarga.cls_milli), 'max', 'CLS ×1000'],

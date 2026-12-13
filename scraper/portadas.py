@@ -187,6 +187,142 @@ def copiar_ext(discos, cfg, hoy) -> int:
     return bajadas
 
 
+# ------------------------------------------------------------------ N9.104: portadas propias (webp pequeñas, desde nuestro dominio)
+# Medido el 13-dic en la web publicada: las portadas de Deezer (CDN de terceros) tardan de mediana 688 ms (p90 1.426 ms) y las nuestras 252 ms.
+# Cada disco de la ventana de inicio recibe una copia webp de ≈250 px y ≤12 KB en site/img/p/<hash>.webp; web.py la usa si existe.
+CARPETA_PROPIA = "site/img/p"
+RX_DZ_PEQ = re.compile(r"^https://cdn-images\.dzcdn\.net/images/cover/[0-9a-f]{32}/\d+x\d+-000000-80-0-0\.(jpg|webp)$")
+
+
+def ventana_desde(hoy: dt.date, meses: int) -> str:
+    """Fecha desde la que el índice de inicio lleva discos (la misma cuenta que scraper/web.py): un poco antes de los últimos `meses` meses."""
+    m = hoy.month - meses - 1
+    return (dt.date(hoy.year + m // 12, m % 12 + 1, 1) - dt.timedelta(days=7)).isoformat()
+
+
+def fuente_pequena(portada: str | None, deezer: dict | None) -> str | None:
+    """La dirección remota de la portada pequeña que enseñaría la web sin copia propia (la que da nombre a la copia). Debe coincidir con _portadas() de scraper/web.py."""
+    if deezer and deezer.get("portada"):
+        return deezer["portada"]
+    if not portada or not portada.startswith("http"):
+        return None
+    m = re.match(r"(https://f\d\.bcbits\.com/img/[a-z]?\d+)_\d+\.(jpg|png)", portada)
+    return f"{m.group(1)}_2.{m.group(2)}" if m else portada
+
+
+def nombre_propia(fuente: str) -> str:
+    return hashlib.sha1(fuente.encode()).hexdigest()[:16]
+
+
+def ruta_propia(fuente: str | None) -> str | None:
+    """Ruta relativa de la copia propia de una portada (img/p/<hash>.webp), o None si no hay fuente."""
+    return f"img/p/{nombre_propia(fuente)}.webp" if fuente else None
+
+
+def url_de_descarga(fuente: str) -> str:
+    """De dónde bajar la imagen para reducirla: una versión mayor que la que se guarda (reducir desde 500 px sale más nítido que ampliar o recomprimir 250)."""
+    if RX_DZ_PEQ.match(fuente):
+        return re.sub(r"/\d+x\d+-000000-80-0-0\.(jpg|webp)$", "/500x500-000000-80-0-0.jpg", fuente)
+    if fuente.startswith("https://coverartarchive.org/") and fuente.endswith("front-250"):
+        return fuente[:-3] + "500"
+    return fuente
+
+
+def a_webp(datos: bytes, lado: int = 250, max_bytes: int = 12_000, calidades=(78, 68, 58, 48, 40)) -> bytes:
+    """Imagen reducida a `lado` px como máximo y guardada como webp de como mucho `max_bytes`: baja la calidad y, si aún pesa, el lado (un 15 % cada vez).
+    Lanza si no se abre o si ni con el lado mínimo cabe (la portada se queda sin copia: la web usa la de siempre)."""
+    from io import BytesIO
+    from PIL import Image
+    im = Image.open(BytesIO(datos))
+    im.load()
+    im = im.convert("RGB")
+    while True:
+        base = im.copy()
+        base.thumbnail((lado, lado))
+        for q in calidades:
+            out = BytesIO()
+            base.save(out, "WEBP", quality=q, method=6)
+            if out.tell() <= max_bytes:
+                return out.getvalue()
+        lado = int(lado * 0.85)
+        if lado < 120:
+            raise Corrupta(f"no cabe en {max_bytes} bytes")
+
+
+def pendientes_propias(discos: list[dict], existentes: set[str], sin: dict, hoy: dt.date, reintento_dias: int, desde: str, limite: int | None = None) -> list[tuple[str, str]]:
+    """(dirección de la fuente, nombre) de las portadas de la ventana de inicio que aún no tienen copia propia; primero las más cercanas a hoy."""
+    cola, vistos = [], set()
+    for d in sorted(discos, key=lambda x: abs((dt.date.fromisoformat(x["fecha"]) - hoy).days) if x.get("fecha") else 10**6):
+        if not d.get("fecha") or d["fecha"] < desde:
+            continue
+        f = fuente_pequena(d.get("portada"), d.get("deezer"))
+        if not f:
+            continue
+        n = nombre_propia(f)
+        if n in existentes or n in vistos:
+            continue
+        ultimo = sin.get(n)
+        if ultimo and (hoy - dt.date.fromisoformat(ultimo)).days < reintento_dias:
+            continue
+        vistos.add(n)
+        cola.append((f, n))
+        if limite and len(cola) >= limite:
+            break
+    return cola
+
+
+def copiar_propias(discos, cfg, hoy, reloj=time.monotonic) -> int:
+    """N9.104: baja y reduce a webp las portadas de la ventana de inicio. Tope de portadas y de segundos por ejecución (`portadas.propias_*`);
+    lo que falte se hace en la siguiente. Si un sitio responde 403/429/503 se para con él (no se insiste)."""
+    pc = cfg.get("portadas") or {}
+    web = cfg.get("web") or {}
+    carpeta = ruta(CARPETA_PROPIA)
+    os.makedirs(carpeta, exist_ok=True)
+    existentes = {f[:-5] for f in os.listdir(carpeta) if f.endswith(".webp")}
+    p_sin = ruta("data/portadas_propias_sin.json")
+    sin = json.load(open(p_sin, encoding="utf-8")) if os.path.exists(p_sin) else {}
+    desde = ventana_desde(hoy, int(web.get("inicio_meses", 5)))
+    cola = pendientes_propias(discos, existentes, sin, hoy, int(pc.get("reintento_dias", 60)), desde, int(pc.get("propias_max_por_ejecucion", 500)))
+    print(f"Portadas propias (webp ≤ {int(pc.get('propia_max_bytes', 12000))} bytes): {len(existentes)} hechas, {len(cola)} por hacer en esta ejecución")
+    ua = (cfg.get("peticiones") or {}).get("user_agent") or "music-release-tracker/0.1 ( generic research client )"
+    tope_seg = float(pc.get("propias_max_seg", 1500))
+    inicio = reloj()
+    hechas = 0
+    parados: set[str] = set()
+    for fuente, n in cola:
+        if reloj() - inicio > tope_seg:
+            print(f"Tope de {tope_seg:.0f} s: el resto, en la siguiente ejecución")
+            break
+        host = urllib.parse.urlparse(fuente).netloc
+        if host in parados:
+            continue
+        try:
+            r = urllib.request.urlopen(urllib.request.Request(url_de_descarga(fuente), headers={"User-Agent": ua}), timeout=30)
+            datos = r.read(8_000_000)
+            try:
+                web_p = a_webp(datos, int(pc.get("propia_lado", 250)), int(pc.get("propia_max_bytes", 12_000)))
+            except Exception as e:
+                raise Corrupta(str(e)) from e
+            guardar_atomico(os.path.join(carpeta, f"{n}.webp"), web_p)
+            hechas += 1
+            if hechas % 50 == 0:
+                guardar_sin(p_sin, sin)
+        except urllib.error.HTTPError as e:
+            if e.code in (404, 410, 400):
+                sin[n] = hoy.isoformat()
+            elif e.code in (403, 429, 503):
+                print(f"{host} responde {e.code}: se para con ese sitio (se sigue en la próxima ejecución)")
+                parados.add(host)
+        except (urllib.error.URLError, TimeoutError, OSError):
+            pass
+        except Exception as e:
+            if es_imagen_corrupta(e):
+                sin[n] = hoy.isoformat()
+        time.sleep(float(pc.get("intervalo", 1.2)) if "coverartarchive" in host else float(pc.get("propias_intervalo", 0.3)))
+    guardar_sin(p_sin, sin)
+    return hechas
+
+
 def main() -> int:
     cfg = cargar_config()
     pc = cfg.get("portadas") or {}
@@ -241,6 +377,7 @@ def main() -> int:
     guardar_sin(p_sin, sin)
     print(f"Portadas copiadas ahora: {bajadas}")
     print(f"Portadas de revistas copiadas ahora: {copiar_ext(discos, cfg, hoy)}")
+    print(f"Portadas propias (webp) hechas ahora: {copiar_propias(discos, cfg, hoy)}")
     return 0
 
 

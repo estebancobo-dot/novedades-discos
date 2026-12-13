@@ -19,7 +19,7 @@ import time
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 
-from . import candidatos_io
+from . import datos_io
 from .config import RAIZ, cargar_config, cargar_yaml, ruta
 from .http import Bloqueado, Navegador, Prohibido, guardar_json
 from .util import normalizar
@@ -142,15 +142,18 @@ def _resumen(config: dict, datos: dict) -> None:
 def main() -> int:
     config = cargar_config()
     cfg = config.get("busqueda_inversa") or {}
-    if not cfg.get("activo", True):
-        print("búsqueda inversa: desactivada")
-        return 0
     R = config["rutas"]
     hoy = dt.date.today()
+    if not cfg.get("activo", True):
+        # N9.103-3.1: aunque no busque, deja rastro (antes no había ni fichero y no se podía saber si la fase había corrido)
+        _resumen(config, {"fecha": hoy.isoformat(), "segundos": 0, "discos": 0, "consultas": 0, "errores": 0, "resenas_nuevas": 0,
+                          "por_revista": {}, "motivo": "desactivada en config.busqueda_inversa.activo"})
+        print("búsqueda inversa: desactivada")
+        return 0
     fuentes = [f for f in cargar_yaml("data/fuentes.yaml")["fuentes"]
                if f["id"] in (cfg.get("fuentes") or []) and f.get("activa", f.get("activo")) is not False]
-    p_cand = ruta(R["candidatos"])
-    cand = candidatos_io.leer(p_cand)
+    datos_io.preparar(config, "busqueda_inversa")  # N9.102-P4: contrato (lee candidatos del almacén)
+    cand = datos_io.leer(config, "candidato")
     discos = cand
     p_cache = ruta(cfg.get("cache", "data/cache/busqueda_inversa.json"))
     cache = json.load(open(p_cache, encoding="utf-8")) if os.path.exists(p_cache) else {}
@@ -168,7 +171,8 @@ def main() -> int:
             if vale(f, d) and visto and visto.get("url"):
                 nuevas += _poner(d, f, visto["url"], visto.get("fecha_resena"))
     nav = Navegador(config, RAIZ)
-    maximo = int(cfg.get("max_consultas", 1500))
+    maximo = int(cfg.get("max_consultas", 300))
+    max_seg = float(cfg.get("max_segundos", 900))     # N9.103-3.1: la fase nunca se come la carga: pasado este tiempo deja de preguntar
     cada = int(cfg.get("guardar_cada", 100))
     titulo_min = int(cfg.get("coincide_titulo_min_letras", 3))
     tolerancia = cfg.get("coincide_fecha_tolerancia_dias", 120)
@@ -186,7 +190,7 @@ def main() -> int:
             if not vale(f, d) or not pendiente(cache, d, f, hoy, reintento, r_error, sin_busc):
                 continue
             with candado:
-                if est["consultas"] >= maximo:
+                if est["consultas"] >= maximo or (max_seg and time.time() - t0 > max_seg):
                     return
                 est["consultas"] += 1
                 pr["consultas"] += 1
@@ -223,9 +227,12 @@ def main() -> int:
     consultas, errores, nuevas = est["consultas"], est["errores"], nuevas + est["nuevas"]
     guardar_json(p_cache, cache, ensure_ascii=False, indent=0, sort_keys=True)
     if nuevas:
-        candidatos_io.escribir(p_cand, cand)
+        datos_io.escribir(config, "candidato", cand)
+    datos_io.terminar(config, "busqueda_inversa")
     _resumen(config, {"fecha": hoy.isoformat(), "segundos": round(time.time() - t0, 1), "discos": len(elegidos), "consultas": consultas,
-                      "errores": errores, "resenas_nuevas": nuevas, "por_revista": por_revista})
+                      "errores": errores, "resenas_nuevas": nuevas, "por_revista": por_revista,
+                      "motivo": "sin discos pendientes de preguntar" if not elegidos else
+                                ("tope de consultas" if consultas >= maximo else "tope de tiempo" if max_seg and time.time() - t0 > max_seg else "completa")})
     print(f"búsqueda inversa: {len(elegidos)} discos sin reseña, {consultas} consultas ({errores} con error pasajero), {nuevas} reseñas nuevas")
     return 0
 
