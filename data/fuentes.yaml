@@ -160,11 +160,9 @@ fuentes:
   familia_sin_subgenero: country   # 6-dic: reseña Americana y country; sin etiqueta de género ajena, el disco entra en su familia (Diana Darby – Otterson)
   rol: resena
   portada_rss: cuadrada     # la primera imagen cuadrada de la entrada es la carátula (comprobado 29-nov)
-  lector: rss
-  urls: [https://americana-uk.com/category/reviews/album-reviews/feed]
-  # 30-nov: hasta el principio de la ventana (se para sola al llegar a lo anterior); antes 40 páginas
-  # solo llegaban a unos meses atrás y faltaban reseñas de enero–junio (p. ej. Ella Langley – Dandelion)
-  paginacion: {plantilla: "https://americana-uk.com/category/reviews/album-reviews/feed?paged={n}", desde: 2, hasta: 400}
+  lector: wp_rest   # N9.95 (13-dic): API REST, 100 entradas por petición; categoría por nombre; verificado con 1 petición
+  urls: [https://americana-uk.com/wp-json/wp/v2/posts]
+  wp_rest: {per_page: 100, max_paginas: 20, categorias_nombre: [Album Reviews], imagen_destacada: true}
   patrones:
     - '^(?P<artista>[^“"‘\n]+?)\s+{{T}}\s*$'
   detalle:                      # la nota (X/10) solo está en la página de la reseña
@@ -186,7 +184,8 @@ fuentes:
     - '^(?:Readers[’'']\s*Pick:\s*)?(?P<artista>[^–:\n]+?)\s+–\s+(?P<titulo>[^–\n]+)$'
 
 - id: countryuniverse
-  activa: false                 # 0 discos en 5 meses (22-nov): no titula sobre discos
+  activa: false
+  nota: "0 discos en 5 meses (22-nov): no titula sobre discos"
   nombre: Country Universe
   web: https://www.countryuniverse.net
   familia: country
@@ -229,7 +228,8 @@ fuentes:
     - '⟦(?P<url>https://nodepression\.org/album-review[^⟧]+)⟧\s*ALBUM REVIEW:\s*(?P<mencion>[^\n]+)\n(?:[^\n⟦]+\n){0,2}?(?P<fecha>\d{1,2} [A-Z][a-z]{2} \d{4})$'
 
 - id: bluegrasstoday
-  activa: false                 # 0 discos en 5 meses (22-nov): no titula sobre discos
+  activa: false
+  nota: "0 discos en 5 meses (22-nov): no titula sobre discos"
   nombre: Bluegrass Today
   web: https://bluegrasstoday.com
   familia: country
@@ -277,11 +277,9 @@ fuentes:
   familia: country
   rol: resena
   portada_rss: titulo      # la imagen de la entrada, solo si su archivo lleva el título del disco o "cover" (29-nov)
-  lector: rss
-  urls: [https://americanahighways.org/feed/]
-  # 30-nov: hasta el principio de la ventana (se para sola al llegar a lo anterior); antes 40 páginas
-  # solo llegaban a unos meses atrás y faltaban reseñas de enero–junio (p. ej. Ella Langley – Dandelion)
-  paginacion: {plantilla: "https://americanahighways.org/feed/?paged={n}", desde: 2, hasta: 400}
+  lector: wp_rest   # N9.95 (13-dic): API REST, 100 entradas por petición; verificado con 1 petición
+  urls: [https://americanahighways.org/wp-json/wp/v2/posts]
+  wp_rest: {per_page: 100, max_paginas: 40, categorias_nombre: [Reviews], imagen_destacada: true}
   filtro: '^REVIEW:'
   patrones:
     - '^REVIEW:\s*(?P<artista>[^“"‘\n]+?)\s+{{T}}\s*$'
@@ -381,7 +379,8 @@ fuentes:
     - '^(?P<artista>[^«\n*]+?)\s+[-–]\s+«(?P<titulo>[^»]+)»\s*(?P<extra>[^(\n]*?)\s*(?:\((?P<sello>[^)\n]+)\))?\s*$'
 
 - id: sleazeroxx
-  activa: false                 # su robots.txt no permite leer el feed a robots (21-nov)
+  activa: false
+  nota: "su robots.txt no permite leer el feed a robots (21-nov)"
   nombre: Sleaze Roxx
   web: https://sleazeroxx.com
   familia: hardrock
@@ -407,7 +406,8 @@ fuentes:
   nota: *nota_10
 
 - id: rockandbluesmuse
-  activa: false                 # su robots.txt no permite leer el feed a robots (21-nov)
+  activa: false
+  nota: "su robots.txt no permite leer el feed a robots (21-nov)"
   nombre: Rock & Blues Muse
   web: https://rockandbluesmuse.com
   familia: hardrock
@@ -772,7 +772,8 @@ fuentes:
 - id: punkrocktheory
   nombre: Punk Rock Theory – noticias
   web: https://www.punkrocktheory.com
-  activa: false        # 22-nov: 40 titulares leídos, todos sencillos o vídeos; ningún álbum
+  activa: false
+  nota: "22-nov: 40 titulares leídos, todos sencillos o vídeos; ningún álbum"
   familia: punkgarage
   rol: noticia
   lector: rss
@@ -1037,7 +1038,8 @@ fuentes:
 - id: paste_mejores
   nombre: Paste – The 50 best albums
   web: https://www.pastemagazine.com
-  activa: false                 # 12-dic F3-22: Cloudflare (cf-mitigated: challenge) da bloqueo en cada carga; no se intenta saltar. Su robots.txt prohíbe además anthropic-ai/GPTBot. Sonda mensual pendiente
+  activa: false
+  nota: "12-dic F3-22: Cloudflare (cf-mitigated: challenge) da bloqueo en cada carga; no se intenta saltar. Su robots.txt prohíbe además anthropic-ai/GPTBot. Sonda mensual pendiente"
   familia: todas
   rol: lista_anual
   lector: texto
@@ -1282,7 +1284,8 @@ fuentes:
   rol: resena
   mixta: true
   lector: rss
-  activa: false                 # dominio suspendido (302 a página de cuenta suspendida, 12-dic-2026; F3-01)
+  activa: false
+  nota: "dominio suspendido (302 a página de cuenta suspendida, 12-dic-2026; F3-01)"
   # robots.txt permite leer (comprobado 8-dic-2026); titulares «Título – Artista»
   urls: [https://folkandtumble.com/audio-category/album-reviews/feed/]
   paginacion: {plantilla: "https://folkandtumble.com/audio-category/album-reviews/feed/?paged={n}", desde: 2, hasta: 30}

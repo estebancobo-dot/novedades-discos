@@ -388,7 +388,7 @@ def _anotar_fechas(res: ResultadoFuente, fechas) -> None:
         res.fecha_min = m if res.fecha_min is None else min(res.fecha_min, m)
 
 
-def _entrada(cfg, comp, res, diag, hoy, titulo, enlace, fecha, cats, contenido, extracto) -> None:
+def _entrada(cfg, comp, res, diag, hoy, titulo, enlace, fecha, cats, contenido, extracto, destacada=None) -> None:
     """Una entrada (RSS o REST) → como mucho un Item en `res.items`, con las mismas reglas en los dos lectores."""
     if enlace in comp["vistos"]:
         return
@@ -431,8 +431,37 @@ def _entrada(cfg, comp, res, diag, hoy, titulo, enlace, fecha, cats, contenido, 
             it.frase = primera_frase(extracto, quitar=cfg.get("frase_quitar"), artista=it.artista, titulo=it.titulo)
         if cfg.get("portada_rss") and not it.portada:
             it.portada = portada_de_rss(contenido + " " + extracto_crudo, cfg["portada_rss"], it.titulo)
+        if destacada and not it.portada:          # N9.95: imagen destacada de la API REST si la regla no encontró carátula
+            it.portada = destacada
         res.items.append(it)
         break
+
+
+def _ids_categoria_por_nombre(nav, base: str, nombres, res) -> list[str]:
+    """Ids de categoría de WordPress por nombre (sin mayúsculas). Una petición por nombre a `/categories`."""
+    raiz = base.split("/posts")[0]
+    ids = []
+    for nom in nombres:
+        r = nav.get(f"{raiz}/categories?per_page=100&search={quote(str(nom))}&_fields=id,name", acepta="application/json")
+        res.paginas += 1
+        try:
+            for c in json.loads(r.texto) if r.estado == 200 else []:
+                if html.unescape(c.get("name", "")).strip().lower() == str(nom).strip().lower():
+                    ids.append(str(c["id"]))
+        except (ValueError, AttributeError):
+            pass
+    return ids
+
+
+def _destacada(p: dict) -> str | None:
+    """Imagen destacada de una entrada de la API REST, si vino (Jetpack o `_embed`)."""
+    u = p.get("jetpack_featured_media_url")
+    if not u:
+        try:
+            u = p["_embedded"]["wp:featuredmedia"][0].get("source_url")
+        except (KeyError, IndexError, TypeError, AttributeError):
+            u = None
+    return u if isinstance(u, str) and u.startswith("http") else None
 
 
 def leer_wp_rest(nav, cfg, hoy, desde=None) -> ResultadoFuente:
@@ -443,14 +472,30 @@ def leer_wp_rest(nav, cfg, hoy, desde=None) -> ResultadoFuente:
         lector: wp_rest
         urls: [https://sitio.example/wp-json/wp/v2/posts]     # o `api:`
         wp_rest: {per_page: 100, max_paginas: 60, categorias: [12, 15], buscar: album, despues: "2025-01-01"}
+
+    N9.95: `categorias_nombre: [Album Reviews]` resuelve los ids por nombre (1 petición a `/categories`);
+    con `portada_rss` se pide también `content` para aplicar la misma regla, y `imagen_destacada: true`
+    añade la imagen destacada (`jetpack_featured_media_url` o `_embed` de `wp:featuredmedia`) como último recurso.
     """
     res = ResultadoFuente(cfg["id"])
     w = cfg.get("wp_rest") or {}
     base = (cfg.get("urls") or [cfg.get("api")])[0]
     por = max(1, min(100, int(w.get("per_page", 100))))
     params = {"per_page": por, "_fields": "id,date,title,link,excerpt,categories"}
-    if w.get("categorias"):
-        params["categories"] = ",".join(str(c) for c in w["categorias"])
+    ids = [str(c) for c in (w.get("categorias") or [])]
+    if w.get("categorias_nombre"):
+        ids += _ids_categoria_por_nombre(nav, base, w["categorias_nombre"], res)
+        if not ids:
+            res.detalle += " categoría por nombre no encontrada;"
+            res.fin = "error_http"
+            return res
+    if ids:
+        params["categories"] = ",".join(ids)
+    if cfg.get("portada_rss"):
+        params["_fields"] += ",content"
+    if w.get("imagen_destacada"):
+        params["_fields"] += ",jetpack_featured_media_url,_links,_embedded"
+        params["_embed"] = "wp:featuredmedia"
     if w.get("buscar"):
         params["search"] = w["buscar"]
     inicio = desde or (dt.date.fromisoformat(str(w["despues"])) if w.get("despues") else None)
@@ -486,7 +531,8 @@ def leer_wp_rest(nav, cfg, hoy, desde=None) -> ResultadoFuente:
             fechas.append(fecha)
             titulo = re.sub(r"\s+", " ", html.unescape(BeautifulSoup((p.get("title") or {}).get("rendered") or "", "lxml").get_text())).strip()
             extracto = (p.get("excerpt") or {}).get("rendered") or ""
-            _entrada(cfg, comp, res, diag, hoy, titulo, p.get("link"), fecha, [], extracto, extracto)
+            contenido = (p.get("content") or {}).get("rendered") or extracto
+            _entrada(cfg, comp, res, diag, hoy, titulo, p.get("link"), fecha, [], contenido, extracto, _destacada(p))
         _anotar_fechas(res, fechas)
         if len(posts) < por:
             res.fin = "sin_entradas"
