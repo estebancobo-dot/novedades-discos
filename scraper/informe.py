@@ -78,7 +78,7 @@ def main():
     con_res = [d for d in discos if d["resenas"]]
 
     w(f"# Informe de novedades · {hoy}\n")
-    w(f"Ventana: del **{ventana[0]}** (5 meses atrás) al **{ventana[1]}** (anunciados). "
+    w(f"Ventana: del **{ventana[0]}** ({int((config.get("ventana") or {}).get("meses_atras", 5))} meses atrás, de data/config.yaml → ventana) al **{ventana[1]}** (anunciados). "
       f"Generado automáticamente por `scraper/informe.py`.\n")
     w("## Resumen\n")
     w(f"| | |\n|---|---|")
@@ -97,10 +97,13 @@ def main():
     w("## ¿Mejor que el mercado?\n")
     w("### Frente a Album of the Year\n")
     aoty = estado.get("hosts_bloqueados", {}).get("albumoftheyear.org")
-    w("**No se puede hacer.** Album of the Year responde a cualquier lector automático con la verificación "
-      "anti-bots de Cloudflare (\"Just a moment…\") en todas sus páginas, también en las de género y el RSS. "
-      "No se ha intentado saltar. Por tanto **no puedo afirmar que esta web sea mejor que AOTY**." +
-      (f" (Último intento: {aoty}.)" if aoty else "") + "\n")
+    est_aoty = next((v for k, v in (estado.get("fuentes") or {}).items() if "albumoftheyear" in k or k == "aoty"), None) or {}
+    w((f"Estado de la fuente en la última carga: **{est_aoty.get('estado')}**"
+       + (f" ({est_aoty.get('detalle')})" if est_aoty.get("detalle") else "") + ". " if est_aoty.get("estado") else "")
+      + ("Album of the Year responde a los lectores automáticos con la verificación anti-bots de Cloudflare; no se ha intentado saltar, "
+         "así que **no se puede afirmar que esta web sea mejor que AOTY**." if (aoty or est_aoty.get("estado") in (None, "bloqueada", "prohibida", "error"))
+         else "Se lee con normalidad: la comparación sale de las tablas de abajo.")
+      + (f" (Último intento: {aoty}.)" if aoty else "") + "\n")
     w("### Frente a cada fuente de prensa por separado\n")
     w("Cuántos discos de la web aparecen en cada fuente, por mes de salida. «Web» es la unión de todas "
       "tras filtrar EP, reediciones, idioma y género, así que **siempre es ≥ que cualquier fuente sola**: "
@@ -134,9 +137,9 @@ def main():
       f"también estaban en listados, anuncios o sellos, es decir, se encuentran sin esperar a la reseña.")
     w(f"- {len(sin_resena)} discos publicados ({pct(len(sin_resena), len(publicados))}) no tienen ninguna reseña "
       f"en las fuentes leídas: son los que un lector de prensa no vería.")
-    w("- **Limitación honesta:** en esta primera carga no sé *cuándo* anunció cada web cada disco, solo que lo "
-      "anunció. Cada disco guarda la fecha en que el robot lo vio por primera vez (`detectado`); a partir de las "
-      "ejecuciones semanales el informe podrá medir los días de antelación reales.\n")
+    con_det = [d for d in discos if d.get("detectado")]
+    w(f"- Antelación: {len(con_det)} de {n} discos guardan la fecha en que el robot los vio por primera vez (`detectado`); con ella se mide "
+      "cuántos días antes de salir se anunciaron.\n")
     w("### ¿Asigna bien el subgénero?\n")
     acuerdo, total_h, desacuerdos = 0, 0, []
     for d in discos:
