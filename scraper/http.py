@@ -195,10 +195,20 @@ class Navegador:
         if inicio > ahora:
             time.sleep(inicio - ahora)
 
-    def _contar(self, host: str, clave: str) -> None:
+    def _contar(self, host: str, clave: str, n: int = 1) -> None:
         with self._candado_global:
             c = self.contadores.setdefault(host, {"red": 0, "cache": 0, "304": 0, "404_cache": 0, "errores": 0})
-            c[clave] += 1
+            c[clave] = c.get(clave, 0) + n
+
+    def _medir(self, host: str, estado: int | None, ms: float, nbytes: int) -> None:
+        """N9.103-1.1/2.1: por web, lo que costó una petición real: milisegundos, bytes y qué contestó
+        (hallados = 200, no_hallados = 404, 4xx = otros fallos del cliente, 5xx = fallos del servidor)."""
+        self._contar(host, "ms", int(ms))
+        self._contar(host, "bytes", int(nbytes))
+        if estado is None:
+            return
+        self._contar(host, "hallados" if estado == 200 else "no_hallados" if estado == 404
+                     else "4xx" if 400 <= estado < 500 else "5xx" if estado >= 500 else "otros")
 
     def _retroceso(self, base: float, intento: int) -> float:
         """E5: base × 2^(intento-1), con un añadido aleatorio de hasta `retroceso_aleatorio` (25 %) y tope `espera_max_seg`."""
@@ -538,19 +548,28 @@ class Navegador:
             if d.get("last_modified"):
                 cab["If-Modified-Since"] = d["last_modified"]
         condicional = "If-None-Match" in cab or "If-Modified-Since" in cab
+        t_pet = time.time()
         r = self._pedir("GET", url, host, cab)
+        ms_pet = (time.time() - t_pet) * 1000
         if r.status_code == 304 and d is not None and condicional:
             # sin cambios: se renueva la fecha interna y se sirve la copia
             d["fecha"] = self._ahora().isoformat(timespec="seconds")
             self._guardar_registro(url, d)
             self._contar(host, "304")
+            self._medir(host, None, ms_pet, 0)
             return Respuesta(d["url"], d["estado"], d["texto"], True, True)
         motivo_caida = self._caida(url, r)
         if motivo_caida:
             self._contar(host, "errores")
+            self._medir(host, getattr(r, "status_code", None), ms_pet, 0)
             raise Caida(f"{host}: {motivo_caida}")
         r.encoding = r.encoding if r.encoding and r.encoding.lower() != "iso-8859-1" else (r.apparent_encoding or "utf-8")
         texto = r.text
+        try:
+            nb = len(r.content or b"")
+        except Exception:                                   # noqa: BLE001 — una métrica nunca rompe una petición
+            nb = len(texto.encode("utf-8", "ignore"))
+        self._medir(host, r.status_code if isinstance(r.status_code, int) else None, ms_pet, nb)
         motivo = self.es_bloqueo(r.status_code, texto, r.headers)
         if motivo and r.status_code != 404:
             self.hosts_bloqueados[host] = f"{host}: {motivo}"

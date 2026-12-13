@@ -35,6 +35,19 @@ fases:
   W26: [X270, X271, X272]      # auditoría N9.102-4 (W1 presupuesto y buscador, W2 hosts de imagen cerrados, W3 vistas que no se destruyen; docs/web.md «N9.102-4»)
   W24: [X150, X151, X152, X153]      # listado y ficha frente a AllMusic, AOTY y RYM (N9.101–N9.103, docs/web.md «Listado y ficha, matriz frente a las referencias»)
   W18: [X120, X121, X122]      # cabecera en una fila, teclado y filtro «Reseñado por» (N9.12, N9.22, N9.62, docs/web.md)
+# N9.103-7.4: severidad de cada requisito (la regla ejecutable es la función de scraper/validar.py que nombra en `comprobaciones`).
+#   bloquea → si no cumple, cierra la puerta que fusiona a main (python -m scraper.validar --puerta)
+#   vigila  → sale en docs/validacion.md y avisa, pero no cierra la puerta
+#   info    → sin comprobación automática (lleva `sin_comprobacion` con el motivo)
+# Lo que no está aquí se calcula: de una fase de data/config.yaml → publicacion.fases (W1-W12) = bloquea; de una fase W13 en
+# adelante o de ninguna = vigila; sin comprobaciones = info. Aquí solo van las promesas al usuario que cierran la puerta
+# aunque no sean de ninguna fase (los 4 primeros) y las que se rebajan con su motivo.
+severidad:
+  R2: bloquea        # solo discos en inglés
+  R12: bloquea       # sin API de pago
+  R40: bloquea       # sin secretos en el repositorio
+  R51: bloquea       # ninguna fuente que prohíbe su lectura
+
 requisitos:
 - id: R1
   texto: Web de novedades de country/americana/folk y hard rock/AOR
@@ -162,8 +175,7 @@ requisitos:
   texto: Respetar robots.txt
   origen: docs/requisitos.md
   capa: fuentes
-  comprobaciones:
-  - robots_activo
+  comprobaciones: [robots_por_fuente]
 - id: R20
   texto: No inventar datos ni fuentes
   origen: docs/requisitos.md
@@ -258,32 +270,28 @@ requisitos:
   texto: Plan corto y OK antes de programar; un commit por fase
   origen: docs/requisitos.md
   capa: procesos
-  comprobaciones: [plan_y_commits_de_fase]
+  comprobaciones: []
+  sin_comprobacion: 'Proceso humano o de redacción: sin medida honesta en validar (buscar una frase en un texto no demuestra nada). Lo vigila la historia de git y data/tareas.yaml (un commit por tema, CLAUDE.md).'
 - id: R35
   texto: Action semanal
   origen: docs/requisitos.md
   capa: procesos
-  comprobaciones:
-  - action_semanal
+  comprobaciones: [datos_al_dia]
 - id: R36
   texto: Todo automático, sin sesión ni gasto
   origen: docs/requisitos.md
   capa: procesos
-  comprobaciones:
-  - action_semanal
-  - llm_sin_pago
+  comprobaciones: [datos_al_dia, llm_sin_pago]
 - id: R37
   texto: Persistencia, tolerancia a fallos, reanudar
   origen: docs/requisitos.md
   capa: procesos
-  comprobaciones:
-  - reanudacion
+  comprobaciones: [ejecucion_sin_parar]
 - id: R38
   texto: Escenarios nominales, de borde, esquina y error
   origen: docs/requisitos.md
   capa: procesos
-  comprobaciones:
-  - pruebas_existentes
+  comprobaciones: [modulos_con_prueba]
 - id: R39
   texto: Rendimiento
   origen: docs/requisitos.md
@@ -301,8 +309,8 @@ requisitos:
     con la página de géneros de AOTY o decir que no se puede'
   origen: docs/requisitos.md
   capa: informe
-  comprobaciones:
-  - informe_secciones
+  comprobaciones: []
+  sin_comprobacion: 'Proceso humano o de redacción: sin medida honesta en validar (buscar una frase en un texto no demuestra nada). Lo vigila tests/test_docs.py (y el informe se genera en cada carga).'
 - id: M2
   texto: 'Subgéneros "frontera" (country-blues, southern-gospel, heartland-rock; melodic-metal, power-metal, soft-rock): se etiquetan pero no
     son el foco. Desde el 5-dic-2026 (géneros pensados para discos, R48) todas las familias son foco y esos estilos están dentro de
@@ -831,9 +839,7 @@ requisitos:
   texto: 'Capturas de cada pantalla en móvil y escritorio en cada ejecución; cada fase se publica solo si cumple todos sus requisitos (lo valora la validación, no el usuario)'
   origen: docs/requisitos.md
   capa: validacion
-  comprobaciones:
-  - capturas_al_dia
-  - fases_definidas
+  comprobaciones: [capturas_al_dia]
 - id: K2
   texto: 'Pruebas automáticas de contenido: portada en la primera pantalla, título y artista visibles, nota visible si existe, sin cuadros de
     color'
@@ -869,8 +875,7 @@ requisitos:
   texto: Recogida semanal automática
   origen: docs/requisitos.md
   capa: procesos
-  comprobaciones:
-  - action_semanal
+  comprobaciones: [datos_al_dia]
 - id: P3
   texto: Auditoría "¿perdemos discos?" cada semana
   origen: docs/requisitos.md
@@ -881,10 +886,7 @@ requisitos:
   texto: Validación automática del procesamiento
   origen: docs/requisitos.md
   capa: procesos
-  comprobaciones:
-  - validacion_automatica
-  - descartes_con_resenas
-  - descartes_revisados_sin_publicar
+  comprobaciones: [descartes_con_resenas, descartes_revisados_sin_publicar]
 - id: P5
   texto: Estudio del estado del arte repetible
   origen: docs/requisitos.md
@@ -1100,14 +1102,14 @@ requisitos:
   texto: 'Decisiones de géneros y subgéneros explicadas (de dónde sale cada familia y cada regla) en docs/fuentes-y-generos.md'
   origen: data/peticiones.yaml (Q070, Q027)
   capa: datos
-  comprobaciones:
-  - doc_taxonomia
+  comprobaciones: []
+  sin_comprobacion: 'Proceso humano o de redacción: sin medida honesta en validar (buscar una frase en un texto no demuestra nada). Lo vigila tests/test_docs.py.'
 - id: R47
   texto: 'Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados, explicado en docs/arquitectura.md'
   origen: data/peticiones.yaml (Q068)
   capa: procesos
-  comprobaciones:
-  - doc_proceso_datos
+  comprobaciones: []
+  sin_comprobacion: 'Proceso humano o de redacción: sin medida honesta en validar (buscar una frase en un texto no demuestra nada). Lo vigila tests/test_docs.py.'
 - id: P10
   texto: 'Lo largo (recogidas, reclasificación, releer fuentes) se hace en GitHub y no en la sesión: la Action se lanza a mano también en la rama de trabajo y solo publica desde main'
   origen: data/peticiones.yaml (Q074)
@@ -1118,8 +1120,8 @@ requisitos:
   texto: 'Saber en todo momento, sin preguntar a la sesión, qué % está hecho, qué está en marcha, qué falta y cuántos días (docs/estado.md, escrito solo por el proceso y la validación)'
   origen: data/peticiones.yaml (Q075)
   capa: procesos
-  comprobaciones:
-  - estado_al_dia
+  comprobaciones: []
+  sin_comprobacion: 'Proceso humano o de redacción: sin medida honesta en validar (buscar una frase en un texto no demuestra nada). Lo vigila tests/test_docs.py; docs/estado.md se escribe solo en cada validación.'
 - id: R48
   texto: 'Géneros pensados para discos nuevos, no copiados de la agenda de conciertos: cada subgénero con ≥ 10 discos y ninguna familia con más del 30 % (propuesta en data/taxonomia_propuesta.yaml; la decide el usuario)'
   origen: data/peticiones.yaml (Q072)
@@ -1294,36 +1296,43 @@ requisitos:
   origen: data/peticiones.yaml
   capa: proceso
   comprobaciones: []
+  sin_comprobacion: 'Todavía sin prueba escrita (N9.103-7.11: escribirla o retirar el requisito con motivo)'
 - id: N2
   texto: 'La auditoría de mensajes revisa, petición por petición de la web, que la prueba mide lo pedido (con capturas) (Q093)'
   origen: data/peticiones.yaml
   capa: proceso
   comprobaciones: []
+  sin_comprobacion: 'Todavía sin prueba escrita (N9.103-7.11: escribirla o retirar el requisito con motivo)'
 - id: N3
   texto: 'Velocidad medida de los listados y de la navegación entre ellos; portadas que faltan copiadas a la propia web (Q085)'
   origen: data/peticiones.yaml
   capa: web
   comprobaciones: []
+  sin_comprobacion: 'Todavía sin prueba escrita (N9.103-7.11: escribirla o retirar el requisito con motivo)'
 - id: N4
   texto: 'Discografía del artista con tipo, orden y «ocultar singles»; puesto del año en la ficha; puesto en cada lista anual (AllMusic, AOTY, RYM; Q087–Q092)'
   origen: data/peticiones.yaml
   capa: web
   comprobaciones: []
+  sin_comprobacion: 'Todavía sin prueba escrita (N9.103-7.11: escribirla o retirar el requisito con motivo)'
 - id: N5
   texto: 'Página de géneros con descripción y número de discos; «Under the radar» (RYM, AOTY; Q090–Q092)'
   origen: data/peticiones.yaml
   capa: web
   comprobaciones: []
+  sin_comprobacion: 'Todavía sin prueba escrita (N9.103-7.11: escribirla o retirar el requisito con motivo)'
 - id: N6
   texto: '«Elige tu servicio» de escucha: el botón principal lleva al servicio preferido (Q085)'
   origen: data/peticiones.yaml
   capa: web
   comprobaciones: []
+  sin_comprobacion: 'Todavía sin prueba escrita (N9.103-7.11: escribirla o retirar el requisito con motivo)'
 - id: N7
   texto: 'Proceso sano: pruebas estables en GitHub y nada se sube con pruebas rotas; cada mensaje del usuario genera su petición y sus tareas (data/tareas.yaml)'
   origen: data/peticiones.yaml (Q095)
   capa: proceso
   comprobaciones: []
+  sin_comprobacion: 'Todavía sin prueba escrita (N9.103-7.11: escribirla o retirar el requisito con motivo)'
 - id: X31
   texto: 'En la página del artista, la discografía se puede filtrar por tipo (álbumes, EP, directos, recopilatorios) y el número cuadra'
   origen: data/tareas.yaml (N4.2)
@@ -1960,6 +1969,30 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X153
+- id: X160
+  texto: 'N9.102-4.9: la primera pantalla baja un inicio.json de ≤ 150 KB comprimidos (las últimas semanas y lo próximo); el resto de la ventana de inicio llega después, en silencio, de inicio_resto.json'
+  origen: 'docs/web.md «Rendimiento»; data/tareas.yaml (N9.102-4.9)'
+  capa: web
+  comprobaciones:
+  - web:X160
+- id: X161
+  texto: 'N9.102-4.5: abrir una ficha pide un solo fichero data/d/<id>.json (≤ 6 KB comprimidos) con el detalle y los «Parecidos» y «Más de este artista» ya elegidos y con portada, sin trozos de mes ni años de discos; un enlace a un disco antiguo se abre igual'
+  origen: 'docs/web.md «Rendimiento»; data/tareas.yaml (N9.102-4.5)'
+  capa: web
+  comprobaciones:
+  - web:X161
+- id: X162
+  texto: 'N9.103-5.1: la página del artista enseña lo que ya recoge el código (final de la trayectoria, género, miembros, miembro de, colaboraciones, biografía con crédito a Wikipedia y CC BY-SA, oyentes y alias); cada bloque existe solo si hay dato'
+  origen: 'docs/web.md «Página de artista»; data/tareas.yaml (N9.103-5.1)'
+  capa: web
+  comprobaciones:
+  - web:X162
+- id: X163
+  texto: 'N9.103-6.5: el índice de discos no lleva portada_alt (el respaldo de la portada va en data/d/<id>.json); si la principal falla, la web lo pide y lo usa'
+  origen: 'data/tareas.yaml (N9.103-6.5)'
+  capa: web
+  comprobaciones:
+  - web:X163
 - id: P15
   texto: 'Cada fuente activa aporta algo propio (discos que ninguna otra tiene) y su lectura llega al inicio de la ventana; si no, se avisa para decidir si se apaga o se amplía'
   origen: data/tareas.yaml (N9.87), docs/arquitectura.md (N9.81-D, D.5)
@@ -1974,3 +2007,43 @@ requisitos:
   - url_del_anio_en_curso
   - terminos_de_uso_revisados
   - robots_por_fuente
+- id: R49
+  texto: Ningún disco repetido (mismo artista y título, o mismo disco de MusicBrainz) ni pares de títulos casi iguales sin unir
+  origen: docs/arquitectura.md (N9.103-7.3; N0.21)
+  capa: datos
+  comprobaciones: [duplicados, duplicados_parecidos]
+- id: R50
+  texto: Cobertura del universo de MusicBrainz de nuestros géneros (en la web o descartado con motivo) por encima del mínimo
+  origen: docs/arquitectura.md (N9.103-7.3; N0.20)
+  capa: descubrimiento
+  comprobaciones: [cobertura_universo]
+- id: R51
+  texto: Ningún disco publicado procede solo de una web que prohíbe su lectura (regla del usuario sobre bloqueos y condiciones de uso)
+  origen: docs/arquitectura.md (N9.103-7.3); CLAUDE.md (reglas del usuario)
+  capa: fuentes
+  comprobaciones: [disco_solo_de_fuente_prohibida]
+- id: R52
+  texto: Toda fuente apagada deja escrito el motivo
+  origen: docs/arquitectura.md (N9.103-7.3; F2-31)
+  capa: fuentes
+  comprobaciones: [fuente_apagada_con_nota]
+- id: R53
+  texto: Los discos están clasificados con la versión actual de las reglas y la caché sirve el mínimo de peticiones
+  origen: docs/arquitectura.md (N9.103-7.3; N9.99)
+  capa: procesos
+  comprobaciones: [reglas_y_cache_al_dia]
+- id: R54
+  texto: La muestra ciega de clasificación cubre cada subgénero con al menos 6 filas y tiene al menos 40 «fuera» (columna conjunto = prueba)
+  origen: docs/arquitectura.md (N9.103-4.2)
+  capa: clasificacion
+  comprobaciones: [muestra_ciega_cobertura]
+- id: R55
+  texto: Precisión y recuerdo por subgénero y familia con su intervalo, medidos solo sobre las filas ciegas revisadas (desaparecidos aparte)
+  origen: docs/arquitectura.md (N9.103-4.3)
+  capa: clasificacion
+  comprobaciones: [metricas_clasificacion]
+- id: R56
+  texto: Cada uno de los 9 alias dudosos tiene su revisión (10 discos) y acierta al menos el 70 % de los revisados
+  origen: docs/arquitectura.md (N9.103-4.5)
+  capa: clasificacion
+  comprobaciones: [alias_dudosos]

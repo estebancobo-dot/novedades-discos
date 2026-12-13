@@ -161,3 +161,175 @@ def test_titulos_casi_iguales_no_une_volumenes():
          {"artista": "C", "titulo": "Otra cosa"}, {"artista": "D", "titulo": "Cursum perficio"}]
     p = titulos_casi_iguales(d)
     assert len(p) == 1 and p[0][0]["artista"] == "B"
+
+
+# ---------------------------------------------------------------- N9.103-7.3 / 7.4: reglas con id, severidad y puerta
+def test_cada_regla_tiene_su_requisito_y_cada_requisito_su_regla():
+    """Id sin regla (nombre que no existe) y regla sin id (función que ningún requisito usa) fallan aquí, no como un ⚫ silencioso."""
+    datos = validar.cargar_requisitos()
+    assert validar.problemas_de_forma(datos) == []
+    assert validar.reglas_sin_requisito(datos) == []
+    roto = {"requisitos": [{"id": "Z1", "texto": "t", "capa": "datos", "comprobaciones": ["no_existe"]}]}
+    assert any("no existe" in p for p in validar.problemas_de_forma(roto))
+    assert validar.reglas_sin_requisito(roto, {"suelta": lambda c: None}) == ["suelta"]
+    sin_motivo = {"requisitos": [{"id": "Z2", "texto": "t", "capa": "datos", "comprobaciones": []}]}
+    assert any("sin_comprobacion" in p for p in validar.problemas_de_forma(sin_motivo))
+    mala_sev = {"requisitos": [{"id": "Z3", "texto": "t", "capa": "datos", "comprobaciones": ["web:X1"]}], "severidad": {"Z3": "grave"}}
+    assert validar.problemas_de_forma(mala_sev)
+
+
+def test_las_falsas_seguridades_ya_no_existen():
+    for n in ("validacion_automatica", "pruebas_existentes", "action_semanal", "reanudacion", "fases_definidas", "informe_secciones",
+              "doc_taxonomia", "doc_proceso_datos", "estado_al_dia", "plan_y_commits_de_fase", "robots_activo"):
+        assert n not in validar.COMPROBACIONES, n
+
+
+def test_severidad_por_defecto_y_fase_duena():
+    datos = {"fases": {"W1": ["A"], "W13": ["B", "C"]}, "severidad": {"C": "info"},
+             "requisitos": [{"id": i, "texto": "t", "capa": capa, "comprobaciones": comp}
+                            for i, capa, comp in (("A", "web", ["web:X1"]), ("B", "web", ["web:X2"]), ("C", "web", ["web:X3"]),
+                                                  ("D", "reglas", ["solo_ingles"]), ("E", "datos", []))]}
+    sev = validar.severidades(datos, {"fases": ["W1", "W2"]}, {"fase_duena_por_capa": {"reglas": "clasificar"}})
+    assert [sev[i]["severidad"] for i in "ABCDE"] == ["bloquea", "vigila", "info", "vigila", "info"]   # W13+ vigila; sin fase vigila
+    assert sev["D"]["fase_duena"] == "clasificar" and sev["A"]["fase_duena"] == "web"
+
+
+def test_la_puerta_cierra_solo_con_bloquea():
+    salida = {"fases": {"W1": {"faltan": ["A", "B"]}},
+              "requisitos": {"A": {"severidad": "vigila", "estado": "fallo"}, "B": {"severidad": "info", "estado": "sin_comprobar"}}}
+    ok, lineas = validar.puerta(salida, {"fases": ["W1"]})
+    assert ok and "no cierran" in lineas[0]
+    salida["requisitos"]["A"]["severidad"] = "bloquea"
+    ok, lineas = validar.puerta(salida, {"fases": ["W1"]})
+    assert not ok and "faltan A" in lineas[0]
+    assert validar.puerta(salida, {"fases": ["W1"], "aceptados": ["A"]})[0]
+    salida["requisitos"]["Z"] = {"severidad": "bloquea", "estado": "fallo"}       # promesa al usuario fuera de toda fase
+    ok, lineas = validar.puerta(salida, {"fases": ["W1"], "aceptados": ["A"]})
+    assert not ok and any("fuera de las fases: Z" in l for l in lineas)
+
+
+def test_el_motor_da_severidad_a_todos_y_tabla_por_severidad():
+    salida, _ = validar.ejecutar()
+    assert all(r["severidad"] in validar.SEVERIDADES and r["fase_duena"] for r in salida["requisitos"].values())
+    assert set(salida["por_severidad"]) == set(validar.SEVERIDADES)
+    assert salida["requisitos"]["R51"]["severidad"] == "bloquea"                   # fuente prohibida: promesa al usuario
+    assert salida["requisitos"]["C1"]["severidad"] == "bloquea" and salida["requisitos"]["X58"]["severidad"] == "vigila"
+
+
+def test_toda_comprobacion_tiene_requisito():
+    datos = validar.cargar_requisitos()
+    for n in ("disco_solo_de_fuente_prohibida", "fuente_apagada_con_nota", "reglas_y_cache_al_dia", "duplicados", "duplicados_parecidos",
+              "cobertura_universo"):
+        assert any(n in r["comprobaciones"] for r in datos["requisitos"]), n
+
+
+# ---------------------------------------------------------------- N9.103-4.2 / 4.3 / 4.5: muestra ciega, métricas y alias
+FILA = dict(id="x", artista="A", titulo="T", subgeneros="", familias="", resultado="", nota="", esperado="", no_esperado="",
+            familia_esperada="", familia_no_esperada="", fuera="", conjunto="prueba", prediccion="dentro", revision="")
+
+
+def _filas(*extra):
+    return [{**FILA, **e} for e in extra]
+
+
+def test_solo_se_mide_lo_revisado_y_los_desaparecidos_van_aparte():
+    discos = [{"id": "a", "artista": "A", "titulo": "T", "subgeneros": ["blues-rock"], "familias": ["blues"]},
+              {"id": "b", "artista": "B", "titulo": "T", "subgeneros": ["ebm", "synthwave"], "familias": ["synthdark"]}]
+    filas = _filas({"id": "a", "artista": "A", "subgeneros": "blues-rock", "familias": "blues", "revision": "correcto"},
+                   {"id": "b", "artista": "B", "subgeneros": "ebm", "familias": "synthdark", "revision": ""},          # por revisar: no se mide
+                   {"id": "c", "artista": "C", "revision": "corregido", "esperado": "ebm"},                           # ya no está: aparte
+                   {"id": "b", "artista": "B", "revision": "corregido", "esperado": "ebm", "familia_esperada": "synthdark"})
+    m = validar.medir_muestra(filas, discos)["prueba"]
+    assert (m["filas"], m["revisadas"], m["por_revisar"], m["bien"]) == (4, 2, 1, 1)
+    assert m["desaparecidos"] == ["C – T"] and "sobra synthwave" in m["errores"][0]
+
+
+def test_una_fila_ciega_sin_revisar_no_cuenta_pero_la_antigua_si():
+    assert validar.verdad_de_fila({**FILA, "subgeneros": "ebm", "familias": "synthdark"}) is None
+    antigua = validar.verdad_de_fila({**FILA, "conjunto": "", "esperado": "ebm", "no_esperado": "synthwave"})
+    assert antigua["pos"] == {"ebm"} and antigua["neg"] == {"synthwave"} and not antigua["completa"]
+    fuera = validar.verdad_de_fila({**FILA, "prediccion": "fuera", "revision": "correcto"})
+    assert fuera["fuera"] and fuera["estaba_fuera"]
+
+
+def test_metricas_por_subgenero_con_intervalo():
+    discos = [{"id": "a", "artista": "A", "titulo": "T", "subgeneros": ["ebm", "synthwave"], "familias": ["synthdark"]},
+              {"id": "b", "artista": "B", "titulo": "T", "subgeneros": ["ebm"], "familias": ["synthdark"]}]
+    filas = _filas({"id": "a", "artista": "A", "revision": "corregido", "esperado": "ebm", "familia_esperada": "synthdark"},
+                   {"id": "b", "artista": "B", "revision": "corregido", "esperado": "ebm|aor", "familia_esperada": "synthdark"},
+                   {"id": "z", "artista": "Z", "prediccion": "fuera", "revision": "corregido", "fuera": "si"},
+                   {"id": "w", "artista": "W", "prediccion": "fuera", "revision": "corregido", "esperado": "aor"})   # descartado y debía estar
+    tax = {"familias": {"synthdark": {"grupos": [["ebm", "synthwave"]]}, "hardrock": {"grupos": [["aor"]]}}}
+    m = validar.metricas_por_clase(filas, discos, tax)
+    e, sw, aor = m["subgeneros"]["ebm"], m["subgeneros"]["synthwave"], m["subgeneros"]["aor"]
+    assert (e["tp"], e["fp"], e["fn"]) == (2, 0, 0) and e["precision"] == 1.0
+    assert (sw["tp"], sw["fp"]) == (0, 1) and sw["precision"] == 0.0 and sw["precision_ic95"][0] == 0.0
+    assert aor["fn"] == 1 and aor["recuerdo"] == 0.0
+    assert m["fuera"]["tp"] == 1 and m["fuera"]["fp"] == 1 and m["revisadas"] == 4
+    lo, hi = validar.wilson(8, 10)
+    assert 0.49 <= lo < 0.5 and 0.94 < hi < 0.95 and validar.wilson(0, 0) is None
+
+
+def test_la_muestra_ciega_falla_si_un_subgenero_tiene_menos_de_6_filas(monkeypatch):
+    c = validar.Contexto()
+    subs = validar.subgeneros_de_taxonomia(c)
+    filas = [{**FILA, "id": f"{s}-{i}", "subgeneros": s} for s in subs for i in range(6)]
+    filas += [{**FILA, "id": f"zz-fuera-{i}", "prediccion": "fuera"} for i in range(40)]
+    monkeypatch.setattr(validar, "leer_muestra", lambda: filas)
+    assert validar.muestra_ciega_cobertura(c)["estado"] == "ok"
+    monkeypatch.setattr(validar, "leer_muestra", lambda: [f for f in filas if f["id"] != f"{subs[0]}-5"])
+    r = validar.muestra_ciega_cobertura(c)
+    assert r["estado"] == "fallo" and subs[0] in r["ejemplos"][0]
+    monkeypatch.setattr(validar, "leer_muestra", lambda: [f for f in filas if not f["id"].startswith("zz-fuera")])
+    assert "«fuera»" in validar.muestra_ciega_cobertura(c)["ejemplos"][0]
+
+
+def test_la_muestra_ciega_del_repositorio_cumple_su_cobertura():
+    """Las 330 filas de data/revision_clasificacion.csv: ≥ 6 por subgénero, ≥ 40 «fuera», cada revisión dice quién la hizo."""
+    c = validar.Contexto()
+    r = validar.muestra_ciega_cobertura(c)
+    assert r["estado"] == "ok" and r["valor"] == 330, r
+    prueba = [f for f in validar.leer_muestra() if f["conjunto"] == "prueba"]
+    rev = [f for f in prueba if f["revision"]]
+    assert all(f["revision"] in ("correcto", "corregido") and f["revisor"] == "claude" for f in rev)
+    assert all(f["esperado"] or f["fuera"] == "si" for f in rev if f["revision"] == "corregido")
+    assert not any(f["revisor"] for f in prueba if not f["revision"])
+    assert len({f["id"] for f in prueba}) == len(prueba)
+
+
+def test_muestra_de_referencia_manda_la_ciega_solo_con_filas_revisadas(monkeypatch):
+    c = validar.Contexto()
+    disco = {"id": "d", "artista": "A", "titulo": "T", "subgeneros": ["ebm"], "familias": ["synthdark"]}
+    c.discos = [disco]
+    c.umb = {**c.umb, "muestra_prueba_min_revisadas": 2}
+    cal = {**FILA, "conjunto": "calibracion", "esperado": "ebm", "id": "d"}
+    monkeypatch.setattr(validar, "leer_muestra", lambda: [cal, {**FILA, "id": "d", "subgeneros": "ebm", "familias": "synthdark"}])
+    r = validar.muestra_de_referencia(c)
+    assert r["valor"] == 100.0 and "calibración" in r["detalle"] and "1 por revisar" in r["detalle"]
+    ciega = [{**FILA, "id": "d", "revision": "corregido", "esperado": "aor"}, {**FILA, "id": "d", "revision": "correcto", "subgeneros": "ebm"}]
+    monkeypatch.setattr(validar, "leer_muestra", lambda: [cal] + ciega)
+    r = validar.muestra_de_referencia(c)
+    assert r["valor"] == 50.0 and "prueba ciega" in r["detalle"]
+
+
+def test_alias_dudosos_avisa_con_menos_de_70_por_ciento(monkeypatch):
+    c = validar.Contexto()
+    c.umb = {**c.umb, "alias_dudosos": [{"alias": "r&b", "subgenero": "soul-blues"}]}
+    fila = lambda v: {"alias": "r&b", "subgenero": "soul-blues", "id": "i", "veredicto": v}
+    monkeypatch.setattr(validar, "leer_csv", lambda rel: [fila("")] * 10)
+    assert validar.alias_dudosos(c)["estado"] == "sin_datos"
+    monkeypatch.setattr(validar, "leer_csv", lambda rel: [fila("acierta")] * 3 + [fila("falla")] * 4 + [fila("")] * 3)
+    r = validar.alias_dudosos(c)
+    assert r["estado"] == "aviso" and "42.9" in r["ejemplos"][0]
+    monkeypatch.setattr(validar, "leer_csv", lambda rel: [fila("acierta")] * 8 + [fila("falla")] * 2)
+    assert validar.alias_dudosos(c)["estado"] == "ok"
+    monkeypatch.setattr(validar, "leer_csv", lambda rel: [])
+    assert validar.alias_dudosos(c)["estado"] == "fallo"
+
+
+def test_la_revision_de_alias_del_repositorio_tiene_los_9_alias_y_cada_veredicto_dice_quien_lo_dio():
+    c = validar.Contexto()
+    filas = validar.leer_csv("data/revision_alias.csv")
+    assert {r["alias"] for r in filas} == {a["alias"] for a in c.umb["alias_dudosos"]} and len(c.umb["alias_dudosos"]) == 9
+    assert all(r["veredicto"] in ("", "acierta", "falla") for r in filas)
+    assert all(r.get("revisor") == "claude" for r in filas if r["veredicto"])

@@ -1,0 +1,85 @@
+name: Vigilante diario
+
+# N9.103-7.1: vigilante independiente de la carga. Una vez al día mira la rama `datos` y las ejecuciones y, si algo va mal (datos de más de
+# 8 días, ejecución a medias, caché sin guardar, volcado de MusicBrainz sin construir o una comprobación nueva en rojo), deja un comentario
+# en la petición #30 (la sesión está suscrita). Umbrales en data/config.yaml → vigilante. No toca datos ni ramas; cola propia.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 7 * * *"
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: vigilante
+  cancel-in-progress: false
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/checkout@v4
+        with:
+          ref: datos
+          path: rama_datos
+          sparse-checkout: |
+            data/estado_fuentes.json
+            data/estado_pipeline.json
+            data/validacion.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt
+      - name: Pasada anterior (para ver los rojos nuevos)
+        uses: actions/cache/restore@v4
+        with:
+          path: vigilante_previo.json
+          key: vigilante-previo-${{ github.run_id }}
+          restore-keys: vigilante-previo-
+      - name: Reunir ejecuciones y caché con gh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          id=$(gh run list --repo "$REPO" --workflow semanal.yml --limit 1 --json databaseId --jq '.[0].databaseId' 2>/dev/null || true)
+          pasos='[]'
+          if [ -n "$id" ]; then
+            pasos=$(gh api "repos/$REPO/actions/runs/$id/jobs" --jq '[.jobs[].steps[] | select(.conclusion=="failure") | .name]' 2>/dev/null || echo '[]')
+          fi
+          creada=$(gh api "repos/$REPO/actions/caches?key=volcado-mb-&sort=created_at&direction=desc&per_page=1" --jq '.actions_caches[0].created_at // empty' 2>/dev/null || true)
+          dias=null
+          if [ -n "$creada" ]; then dias=$(( ( $(date +%s) - $(date -d "$creada" +%s) ) / 86400 )); fi
+          echo "{\"pasos_fallidos\": $pasos, \"volcado_cache_dias\": $dias}" > ejecucion.json
+          cat ejecucion.json
+      - name: Vigilar
+        id: vigilar
+        run: |
+          set +e
+          previo=""; [ -f vigilante_previo.json ] && previo="--previo vigilante_previo.json"
+          python -m scraper.vigilante --datos rama_datos/data --ejecucion ejecucion.json $previo --salida vigilante_previo.json --aviso aviso.txt
+          echo "codigo=$?" >> "$GITHUB_OUTPUT"
+      - name: Guardar la pasada
+        uses: actions/cache/save@v4
+        with:
+          path: vigilante_previo.json
+          key: vigilante-previo-${{ github.run_id }}
+      - name: Avisar en #30
+        if: steps.vigilar.outputs.codigo != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh api "repos/$REPO/issues/30/comments" -f body="$(cat aviso.txt) ($URL)"
+          exit 1

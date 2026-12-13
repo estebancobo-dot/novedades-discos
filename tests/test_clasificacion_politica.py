@@ -197,3 +197,30 @@ def test_en_el_mapeo_real_ninguna_generica_queda_ninguno():
         if k in m:
             assert m[k]["tipo"] == "generica", k
     assert all(v["tipo"] in POL["mapeo"]["tipos"] for v in m.values())
+
+
+# ---------------------------------------------------------------- N9.103-4.6: alias amplios (nashville, experimental, vaporwave, soft rock, pop rock, hard rock)
+def _subs(**k):
+    return clasificar_disco(disco(**k), tax(), {}, Counter(), {})["subgeneros"]
+
+
+def test_alias_amplios_con_apoyo_experimental_y_soft_rock():
+    assert _subs(etiquetas_originales=["Experimental"]) == []                               # solo, no es experimental-rock
+    assert "experimental-rock" in _subs(etiquetas_originales=["Experimental", "Alternative Rock"])  # con otro subgénero de rock, sí
+    assert _subs(etiquetas_originales=["Soft Rock"]) == []                                  # soft rock solo no da AOR
+    assert "aor" in _subs(etiquetas_originales=["Soft Rock", "Melodic Rock"])               # ya es AOR por otra etiqueta firme
+
+
+def test_alias_amplio_pop_rock_cede_ante_un_genero_principal_mayor():
+    assert _subs(etiquetas_originales=["Pop Rock"]) == ["pop-rock"]
+    assert "pop-rock" not in _subs(etiquetas_originales=["Death Metal", "Death Metal"], etiquetas_musicbrainz_bandcamp=["pop rock"])
+
+
+def test_alias_amplio_hard_rock_no_es_clasico_si_es_post_grunge():
+    assert _subs(etiquetas_originales=["Hard Rock"]) == ["classic-hard-rock"]
+    assert "classic-hard-rock" not in _subs(etiquetas_originales=["Hard Rock", "Post-Grunge"])
+
+
+def test_nashville_ya_no_es_alias():
+    """«Nashville» es un lugar. (Vaporwave vuelve a ser alias de synthwave por decisión del usuario, 13-dic.)"""
+    assert _subs(etiquetas_originales=["Nashville"]) == []

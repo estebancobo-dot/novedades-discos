@@ -395,5 +395,20 @@
   "artista.ext_mb": "{titulo}: ver en MusicBrainz",
   "artista.leyenda_punto": "Los discos con punto están en Cara A.",
   "artista.ficha_error": "No pudimos cargar su ficha (¿sin conexión?). Mostramos los discos que tenemos en Cara A.",
-  "artista.buscar_mb": "Buscarlo en MusicBrainz"
+  "artista.buscar_mb": "Buscarlo en MusicBrainz",
+  "artista.fin_grupo": "disuelto en {anio}",
+  "artista.fin_persona": "fallecimiento: {anio}",
+  "artista.fin_otro": "hasta {anio}",
+  "artista.fin_grupo_sin": "disuelto",
+  "artista.fin_persona_sin": "fallecido",
+  "artista.fin_otro_sin": "ya no está en activo",
+  "artista.oyentes": "{n} oyentes en ListenBrainz",
+  "artista.oyentes_tip": "Oyentes distintos del artista en ListenBrainz (usuarios que registran sus escuchas)",
+  "artista.alias": "También aparece como: {nombres}",
+  "artista.miembros": "Miembros",
+  "artista.miembro_de": "Miembro de",
+  "artista.colaboraciones": "Colaboraciones",
+  "artista.genero": "Género del artista",
+  "artista.rel_fuente": "Relaciones según MusicBrainz",
+  "artista.bio_fuente": "Texto de"
 }

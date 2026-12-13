@@ -182,7 +182,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   // U10: las primeras tarjetas ya vienen en la página (sin esperar a los datos) y son las mismas que pinta la web
   const htmlInicial = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
   const previa = [...htmlInicial.matchAll(/<button class="tarjeta"[^>]*>.*?<div class="t-titulo">([^<]*)</g)].map(m => m[1]);
-  const pintadas = await p.evaluate(() => [...document.querySelectorAll('[data-seccion="semana"] .t-titulo')].slice(0, 6).map(e => e.innerHTML));
+  const pintadas = await p.evaluate(n => [...document.querySelectorAll('[data-seccion="semana"] .t-titulo')].slice(0, n).map(e => e.innerHTML), previa.length);
   comprobar(previa.length >= 4 && previa.every((t, i) => t === pintadas[i]) && /<img [^>]*fetchpriority="high"/.test(htmlInicial),
     `las primeras ${previa.length} tarjetas ya vienen en la página y coinciden con "Esta semana"`, 'U10');
   // y la web reutiliza sus imágenes (no crea otras): la primera portada no espera a los datos
@@ -194,9 +194,14 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   const inicioJ = leer('data/inicio.json'), completoJ = leer('data/discos.json');
   const pesoInicio = fs.statSync(path.join(RAIZ, 'data/inicio.json')).size;
   const desdeDefecto = await p.evaluate(() => restarMeses(HOY, 5));
-  const cubre = inicioJ.desde_inicio <= desdeDefecto && completoJ.discos.filter(d => d.fecha >= inicioJ.desde_inicio).length === inicioJ.discos.length;
+  const restoJ = leer('data/inicio_resto.json');            // N9.102-4.9: la ventana de inicio va en dos trozos (primera pantalla y resto)
+  const enInicio = completoJ.discos.filter(d => d.fecha >= inicioJ.desde_inicio).length;
+  const cubre = inicioJ.desde_inicio <= desdeDefecto && enInicio === inicioJ.discos.length + restoJ.discos.length
+    && inicioJ.discos.every(d => d.fecha >= inicioJ.desde_primera) && restoJ.discos.every(d => d.fecha < inicioJ.desde_primera && d.fecha >= inicioJ.desde_inicio);
+  const gzInicio = zlib.gzipSync(fs.readFileSync(path.join(RAIZ, 'data/inicio.json'))).length;
   comprobar(cubre && pesoInicio < 0.75 * fs.statSync(path.join(RAIZ, 'data/discos.json')).size,
-    `índice de inicio de ${(pesoInicio / 1e6).toFixed(2)} MB (${inicioJ.discos.length} de ${completoJ.discos.length} discos), desde ${inicioJ.desde_inicio}`, 'U10');
+    `índice de inicio de ${(pesoInicio / 1e6).toFixed(2)} MB (${inicioJ.discos.length} + ${restoJ.discos.length} de resto, de ${completoJ.discos.length} discos), desde ${inicioJ.desde_inicio}`, 'U10');
+  comprobar(gzInicio <= 150 * 1024, `N9.102-4.9: la primera pantalla baja inicio.json de ${(gzInicio / 1024).toFixed(0)} KB comprimidos (tope 150 KB)`, 'X160');
   if (nombre === 'móvil') {
     // la portada se ve solo con el índice de inicio (sin pedir el completo), y un mes antiguo sale cuando llega el completo
     const q = await ctx.newPage(); const pedidas = [], anios = [];
@@ -1649,7 +1654,7 @@ async function estable(p, medir) {
 {
   const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
   const p = await ctx.newPage();
-  const pedidos = []; p.on('request', r => { if (/data\/fichas\//.test(r.url())) pedidos.push(r.url()); });
+  const pedidos = []; p.on('request', r => { if (/data\/(fichas|d)\//.test(r.url())) pedidos.push(r.url()); });
   await p.goto(BASE, { waitUntil: 'domcontentloaded' });
   await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 });
   await p.waitForTimeout(1500); pedidos.length = 0;
@@ -2578,11 +2583,87 @@ for (const [ancho, tope] of [[412, 0.06], [1280, 0.03]]) {
 // X101 (N9.75): el año entero se pide después de que llegue el detalle de la ficha, no a la vez
 {
   const ctx = await ctxN9(412); const p = await ctx.newPage(); const orden = [];
-  p.on('request', r => { const u = r.url(); if (/data\/anio\/\d{4}\.json/.test(u)) orden.push('anio'); if (/data\/fichas\//.test(u)) orden.push('detalle'); });
+  p.on('request', r => { const u = r.url(); if (/data\/anio\/\d{4}\.json/.test(u)) orden.push('anio'); if (/data\/(fichas|d)\//.test(u)) orden.push('detalle'); });
   await listoN9(p); orden.length = 0;
   await p.click('.tarjeta'); await p.waitForSelector('#ficha[open] .f-cuerpo', { timeout: 30000 }); await p.waitForTimeout(1500);
   const iD = orden.indexOf('detalle'), iA = orden.indexOf('anio');
   comprobar(iD >= 0 && (iA === -1 || iD < iA), `N9.75: al abrir una ficha el detalle se pide antes que el año (orden: ${orden.join(' → ') || 'sin peticiones'})`, 'X101');
+  await ctx.close();
+}
+// X161 (N9.102-4.5): abrir una ficha = 1 petición a data/d/<id>.json (≤ 6 KB comprimidos) que ya trae «Parecidos» y «Más de este artista» con portada; sin trozos de mes ni años
+{
+  const ctx = await ctxN9(412); const p = await ctx.newPage(); const pet = [];
+  p.on('request', r => { const m = r.url().match(/\/data\/((?:fichas|d|anio)\/[^?]*)$/); if (m) pet.push(m[1]); });
+  await listoN9(p); await p.waitForTimeout(500); pet.length = 0;
+  const id = await p.evaluate(() => document.querySelector('.tarjeta[data-id]').dataset.id);
+  await p.evaluate(i => document.querySelector(`.tarjeta[data-id="${i}"]`).click(), id);
+  await p.waitForSelector('#ficha[open] .f-cuerpo', { timeout: 30000 }); await p.waitForTimeout(1200);
+  const propios = pet.filter(u => u === `d/${id}.json`).length, trozos = pet.filter(u => /^fichas\//.test(u)).length;
+  const rel = await p.evaluate(() => ({ n: document.querySelectorAll('#fRelacionados li').length, sinPortada: [...document.querySelectorAll('#fRelacionados .portada')].filter(x => !x.querySelector('img')).length }));
+  const gz = zlib.gzipSync(fs.readFileSync(path.join(RAIZ, `data/d/${id}.json`))).length;
+  comprobar(propios === 1 && trozos === 0 && gz <= 6144 && rel.n >= 1 && rel.sinPortada <= rel.n,
+    `N9.102-4.5: abrir la ficha pide data/d/${id}.json una vez (${propios}, ${(gz / 1024).toFixed(1)} KB comprimidos), ningún trozo de mes (${trozos}) y ya enseña ${rel.n} relacionados`, 'X161');
+  // un enlace directo a un disco que no está en el índice de inicio se abre con su fichero, sin bajar los años
+  const q = await ctx.newPage(); const pet2 = []; q.on('request', r => { const m = r.url().match(/\/data\/(anio\/[^?]*)$/); if (m) pet2.push(m[1]); });
+  const viejo = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/inicio_resto.json'), 'utf8')).discos[0];
+  if (viejo) {
+    await q.goto(`${BASE}#disco=${viejo.id}`, { waitUntil: 'domcontentloaded' });
+    await q.waitForSelector('#ficha[open] .f-cuerpo', { timeout: 30000 }).catch(() => {});
+    const abre = await q.evaluate(() => document.querySelector('#ficha .f-titulo')?.textContent || '');
+    comprobar(abre.length > 0 && pet2.length === 0, `N9.102-4.5: el enlace a un disco antiguo abre su ficha («${abre.slice(0, 30)}») sin pedir años enteros (${pet2.length})`, 'X161');
+  }
+  await ctx.close();
+}
+// X162 (N9.103-5.1): la página del artista enseña lo que ya recoge el código (final, género, miembros, miembro de, biografía con crédito, oyentes, alias);
+// cada bloque existe solo si hay dato. Se prueba con el fichero del artista adulterado (con todo / sin nada), así no depende de qué haya recogido la última carga.
+{
+  const dirA = path.join(RAIZ, 'data/artistas');
+  const clave = fs.readdirSync(dirA).filter(f => f.endsWith('.json') && f !== 'indice.json').find(f => { try { const x = JSON.parse(fs.readFileSync(path.join(dirA, f), 'utf8')); return x.artistas?.length === 1 && x.artistas[0].mbid && x.d?.length; } catch (e) { return false; } })?.replace(/\.json$/, '');
+  const base = JSON.parse(fs.readFileSync(path.join(dirA, `${clave}.json`), 'utf8'));
+  const sub = await (async () => { const d = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/base.json'), 'utf8')); return Object.values(d.familias).flatMap(f => f.grupos.flatMap(g => g.subs.map(s => s.id)))[0]; })();
+  const COMPLETA = { fin: 1999, tipo: 'Group', disuelto: undefined, genero: [sub], lb: 12345, alias: ['Alias Uno', 'Alias Dos'],
+    miembros: [{ m: '11111111-1111-1111-1111-111111111111', n: 'Miembro Uno', d: 1980, h: 1990 }, { m: '22222222-2222-2222-2222-222222222222', n: 'Miembro Dos', d: 1985 }],
+    miembro_de: [{ m: '33333333-3333-3333-3333-333333333333', n: 'Grupo Madre', d: 1970 }], colaboraciones: [{ m: '44444444-4444-4444-4444-444444444444', n: 'Colega' }],
+    bio: 'Biografía de prueba del artista.', bio_url: 'https://en.wikipedia.org/wiki/Prueba' };
+  const VACIOS = ['fin', 'disuelto', 'genero', 'lb', 'alias', 'miembros', 'miembro_de', 'colaboraciones', 'bio', 'bio_url'];
+  const abrir = async (modo) => {
+    const ctx = await ctxN9(412); const p = await ctx.newPage();
+    await ctx.route(`**/data/artistas/${clave}.json`, r => {
+      const x = JSON.parse(JSON.stringify(base)); const a = x.artistas[0];
+      for (const k of VACIOS) delete a[k];
+      if (modo === 'completa') Object.assign(a, COMPLETA);
+      r.fulfill({ contentType: 'application/json', body: JSON.stringify(x) });
+    });
+    await p.goto(`${BASE}?artista=${clave}`, { waitUntil: 'domcontentloaded' });
+    await p.waitForSelector('.a-nombre', { timeout: 30000 }); await p.waitForSelector('.a-origen:not(.a-cargando), .a-sin-dato', { timeout: 30000 }).catch(() => {});
+    await p.waitForTimeout(500);
+    const r = await p.evaluate(() => ({ bio: !!document.querySelector('[data-seccion="a-bio"]'), credito: document.querySelector('[data-seccion="a-bio"] a')?.href || '', texto: document.querySelector('[data-seccion="a-bio"]')?.innerText || '',
+      genero: document.querySelectorAll('[data-seccion="a-genero"] .chip').length, miembros: document.querySelectorAll('[data-seccion="a-miembros"] li').length, miembroDe: document.querySelectorAll('[data-seccion="a-miembro_de"] li').length,
+      colab: document.querySelectorAll('[data-seccion="a-colaboraciones"] li').length, alias: !!document.querySelector('[data-seccion="a-alias"]'), oyentes: !!document.querySelector('.a-oyentes'),
+      origen: document.querySelector('.artista-cab .a-origen')?.innerText || '', ficha: !!document.querySelector('[data-seccion="a-ficha"]'), titulosVacios: [...document.querySelectorAll('.a-ficha h3')].filter(h => !h.nextElementSibling || !h.nextElementSibling.children.length).length,
+      desborde: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
+    await ctx.close(); return r;
+  };
+  const con = await abrir('completa'), sin = await abrir('vacia');
+  comprobar(con.bio && /wikipedia\.org/.test(con.credito) && /CC BY-SA/.test(con.texto) && con.genero === 1 && con.miembros === 2 && con.miembroDe === 1 && con.colab === 1 && con.alias && con.oyentes && /1999/.test(con.origen) && con.desborde <= 0,
+    `N9.103-5.1: con dato, la página del artista enseña biografía con crédito, género, miembros, miembro de, colaboraciones, alias, oyentes y el final (${JSON.stringify(con)})`, 'X162');
+  comprobar(!sin.ficha && !sin.bio && !sin.genero && !sin.miembros && !sin.miembroDe && !sin.colab && !sin.alias && !sin.oyentes && !/1999|disuelto|fallec/.test(sin.origen) && con.titulosVacios === 0,
+    `N9.103-5.1: sin dato no hay ningún bloque ni título vacío (${JSON.stringify(sin)})`, 'X162');
+}
+// X163 (N9.103-6.5): el índice ya no lleva portada_alt (−8 %); si la portada principal falla, la web pide el respaldo al fichero del disco (data/d/<id>.json) y lo usa
+{
+  const ctx = await ctxN9(412); const p = await ctx.newPage();
+  const idx = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/discos.json'), 'utf8'));
+  const sinAlt = !idx.discos.some(d => 'portada_alt' in d);
+  const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
+  await ctx.route('https://coverartarchive.org/**', r => r.fulfill({ contentType: 'image/png', body: PNG }));
+  await ctx.route('**/data/d/*.json', async r => { const x = await (await r.fetch()).json(); x.f = { ...(x.f || {}), portada_alt: 'caa:00000000-0000-0000-0000-000000000000' }; r.fulfill({ contentType: 'application/json', body: JSON.stringify(x) }); });
+  await listoN9(p);
+  const id = await p.evaluate(() => { const i = [...document.querySelectorAll('#contenido .tarjeta[data-id] .portada img')].find(x => x.src); return i?.closest('[data-id]').dataset.id; });
+  await p.evaluate(i => { const img = document.querySelector(`#contenido .tarjeta[data-id="${i}"] .portada img`); img.removeAttribute('srcset'); img.removeAttribute('data-alt'); img.src = 'img/no-existe/x.webp'; }, id);
+  await p.waitForFunction(i => /coverartarchive\.org/.test(document.querySelector(`#contenido .tarjeta[data-id="${i}"] .portada img`)?.src || ''), id, { timeout: 8000 }).catch(() => {});
+  const usa = await p.evaluate(i => document.querySelector(`#contenido .tarjeta[data-id="${i}"] .portada img`)?.src || '', id);
+  comprobar(sinAlt && /coverartarchive\.org/.test(usa), `N9.103-6.5: el índice no lleva portada_alt (${sinAlt}) y, si la portada falla, se usa el respaldo del fichero del disco (${usa.slice(0, 60)})`, 'X163');
   await ctx.close();
 }
 // X102 (N9.78): presupuesto de la carga de la portada (data/presupuesto_rendimiento.yaml): peso y nº de peticiones hasta ver los datos

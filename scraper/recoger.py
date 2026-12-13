@@ -23,7 +23,7 @@ import time
 from collections import defaultdict
 from urllib.parse import urlparse
 
-from . import candidatos_io
+from . import datos_io
 from .bandcamp import Bandcamp
 from .clasificar import Taxonomia, cargar_mapeo
 from .config import RAIZ, cargar_config, cargar_fuentes, cargar_yaml, ruta
@@ -168,6 +168,7 @@ def main():
     config = cargar_config()
     reglas = config["reglas"]
     fuentes = cargar_fuentes(config)
+    datos_io.preparar(config, "recoger")          # N9.102-P4: contrato de la fase (almacén al día con los JSON; recoger no exige nada)
     solo = next((a.split("=", 1)[1].split(",") for a in args if a.startswith("--solo=")), None)
     if solo:
         fuentes = [f for f in fuentes if f["id"] in solo]
@@ -182,10 +183,10 @@ def main():
         desde, hasta_pedida = (dt.date.fromisoformat(x) for x in fechas.split(":"))
         hasta = max(hasta_pedida, hasta)     # 8-dic: con «…:2026-12-08» se perdieron los 198 discos próximos; el tramo es lo que se LEE, no lo que se descarta
     margen = dt.timedelta(days=int(reglas.get("margen_dias", 14)))
-    incremental = "--incremental" in args and candidatos_io.existe(ruta(config["rutas"]["candidatos"]))
+    incremental = "--incremental" in args and datos_io.existe(config, "candidato")
     # --fusionar: lee toda la ventana (no solo las últimas semanas) pero conserva lo recogido antes;
     # útil con --solo para añadir fuentes nuevas sin rehacer la recogida completa.
-    fusionar = incremental or ("--fusionar" in args and candidatos_io.existe(ruta(config["rutas"]["candidatos"])))
+    fusionar = incremental or ("--fusionar" in args and datos_io.existe(config, "candidato"))
     rec = config.get("recogida") or {}
     lectura_desde = hoy - dt.timedelta(days=int(rec.get("dias_relectura_incremental", 21))) if incremental else desde - margen
     nav = Navegador(config, RAIZ)
@@ -458,8 +459,8 @@ def main():
     # ------------------------------------------- 4. reglas y salida final
     tipos_excl = set(reglas.get("tipos_secundarios_excluidos", []))
     idiomas = set(reglas.get("idiomas_permitidos", ["eng"]))
-    previos = _cargar_previos(ruta(config["rutas"]["candidatos"]))
-    previos.update(_cargar_previos(ruta(config["rutas"]["discos"])))
+    previos = _cargar_previos(config, "candidato")
+    previos.update(_cargar_previos(config, "disco"))
     salida = []
     for d in discos:
         grupo, m = d["items"], d.get("mb") or {}
@@ -568,12 +569,11 @@ def main():
     estado["hosts_bloqueados"] = nav.hosts_bloqueados
     estado["menciones"] = {"total": len(menciones), "sin_pareja": sin_pareja, "emparejadas": len(menciones) - sin_pareja,
                            "por_fuente": {k: dict(v) for k, v in sorted(men_fuente.items())}}
-    candidatos_io.escribir(ruta(config["rutas"]["candidatos"]), salida, indent=1, default=_iso)
-    p_desc = ruta(config["rutas"]["descartados"])
-    if fusionar and os.path.exists(p_desc):
-        descartados = fusionar_descartados(_leer(p_desc), descartados, salida, set(solo) if solo else None,
+    datos_io.escribir(config, "candidato", salida, default=_iso)     # N9.102-P4: almacén (solo los meses que cambian) + JSON si hay doble escritura
+    if fusionar and datos_io.existe(config, "descartado"):
+        descartados = fusionar_descartados(datos_io.leer(config, "descartado"), descartados, salida, set(solo) if solo else None,
                                            desde.isoformat())
-    _escribir(p_desc, sorted(descartados, key=lambda x: x["motivo"]))
+    datos_io.escribir(config, "descartado", sorted(descartados, key=lambda x: x["motivo"]), default=_iso)
     if solo and os.path.exists(ruta(config["rutas"]["estado_fuentes"])):
         with open(ruta(config["rutas"]["estado_fuentes"]), encoding="utf-8") as fe:
             previo_estado = json.load(fe)
@@ -607,6 +607,7 @@ def main():
             _escribir(estado_av, e2)
         except (OSError, ValueError):
             pass
+    datos_io.terminar(config, "recoger")          # N9.102-P4: lo que recoger debe dejar (candidatos) está en el almacén
     return 0
 
 
@@ -713,10 +714,10 @@ def _mixta(f: dict) -> bool:
     return bool(f.get("mixta")) or (f.get("rol") == "lista_anual" and f.get("familia") in (None, "todas"))
 
 
-def _cargar_previos(p):
-    if not candidatos_io.existe(p):
+def _cargar_previos(config, t):
+    if not datos_io.existe(config, t):
         return {}
-    return {d["id"]: d for d in candidatos_io.leer(p)}
+    return {d["id"]: d for d in datos_io.leer(config, t)}
 
 
 def _slug(s):

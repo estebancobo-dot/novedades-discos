@@ -16,6 +16,7 @@ solo da la capa de acceso y los contratos de cada fase.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import sqlite3
@@ -47,7 +48,24 @@ def _m1(c: sqlite3.Connection) -> None:
     c.execute("CREATE TABLE meta (clave TEXT PRIMARY KEY, valor TEXT NOT NULL) WITHOUT ROWID")
 
 
-MIGRACIONES: list[Callable[[sqlite3.Connection], None]] = [_m1]
+SIN_FECHA = "sin-fecha"
+
+
+def mes_de(d) -> str:
+    """Mes de un registro (`AAAA-MM` de su `fecha`) o `sin-fecha`: la misma regla con la que se partían los candidatos en trozos."""
+    f = str((d.get("fecha") if isinstance(d, dict) else "") or "")
+    return f[:7] if len(f) >= 7 and f[4] == "-" and f[:4].isdigit() and f[5:7].isdigit() else SIN_FECHA
+
+
+def _m2(c: sqlite3.Connection) -> None:
+    """N9.102-P4: columna `mes` para leer y reescribir solo un mes de candidatos (y poder consultar discos por mes)."""
+    for t in TABLAS:
+        c.execute(f"ALTER TABLE {t} ADD COLUMN mes TEXT")
+        c.execute(f"CREATE INDEX {t}_mes ON {t}(mes)")
+        c.executemany(f"UPDATE {t} SET mes=? WHERE pos=?", [(mes_de(json.loads(j)), p) for p, j in c.execute(f"SELECT pos, json FROM {t}").fetchall()])
+
+
+MIGRACIONES: list[Callable[[sqlite3.Connection], None]] = [_m1, _m2]
 VERSION = len(MIGRACIONES)
 
 
@@ -66,8 +84,8 @@ def _clave(d) -> str:
     return str(d.get("id") or "") if isinstance(d, dict) else ""
 
 
-def _dumps(x) -> str:
-    return json.dumps(x, ensure_ascii=False, separators=(",", ":"))
+def _dumps(x, default=None) -> str:
+    return json.dumps(x, ensure_ascii=False, separators=(",", ":"), default=default)
 
 
 class Almacen:
@@ -140,38 +158,112 @@ class Almacen:
     def contar(self, t: str) -> int:
         return self.c.execute(f"SELECT COUNT(*) FROM {self._tabla(t)}").fetchone()[0]
 
-    def leer(self, t: str) -> list:
-        return [json.loads(j) for (j,) in self.c.execute(f"SELECT json FROM {self._tabla(t)} ORDER BY pos")]
+    def leer(self, t: str, por_mes: bool = False) -> list:
+        """Todos los registros en orden de posición; con `por_mes`, por mes y dentro del mes por posición (como los trozos de candidatos)."""
+        orden = "mes, pos" if por_mes else "pos"
+        with self.cerrojo:
+            filas = self.c.execute(f"SELECT json FROM {self._tabla(t)} ORDER BY {orden}").fetchall()
+        return [json.loads(j) for (j,) in filas]
+
+    def leer_mes(self, t: str, mes: str) -> list:
+        with self.cerrojo:
+            filas = self.c.execute(f"SELECT json FROM {self._tabla(t)} WHERE mes=? ORDER BY pos", (mes,)).fetchall()
+        return [json.loads(j) for (j,) in filas]
+
+    def meses(self, t: str) -> dict:
+        """{mes: nº de registros}"""
+        with self.cerrojo:
+            return dict(self.c.execute(f"SELECT mes, COUNT(*) FROM {self._tabla(t)} GROUP BY mes ORDER BY mes").fetchall())
+
+    def huella(self, t: str, por_mes: bool = False) -> str:
+        """Resumen del contenido de la tabla (sha1 de los JSON en orden); '' si está vacía."""
+        orden = "mes, pos" if por_mes else "pos"
+        h, n = hashlib.sha1(), 0
+        with self.cerrojo:
+            for (j,) in self.c.execute(f"SELECT json FROM {self._tabla(t)} ORDER BY {orden}"):
+                h.update(j.encode("utf-8"))
+                h.update(b"\n")
+                n += 1
+        return h.hexdigest() if n else ""
 
     def buscar(self, t: str, clave: str) -> list:
         return [json.loads(j) for (j,) in self.c.execute(f"SELECT json FROM {self._tabla(t)} WHERE clave=? ORDER BY pos", (clave,))]
 
-    def _insertar(self, t: str, filas: Iterable, inicio: int) -> int:
+    def _insertar(self, t: str, filas: Iterable, inicio: int, default=None) -> int:
         n = inicio
         buf = []
         for d in filas:
-            buf.append((n, _clave(d), _dumps(d)))
+            buf.append((n, _clave(d), mes_de(d), _dumps(d, default)))
             n += 1
             if len(buf) >= LOTE:
-                self.c.executemany(f"INSERT INTO {t}(pos,clave,json) VALUES (?,?,?)", buf)
+                self.c.executemany(f"INSERT INTO {t}(pos,clave,mes,json) VALUES (?,?,?,?)", buf)
                 buf = []
         if buf:
-            self.c.executemany(f"INSERT INTO {t}(pos,clave,json) VALUES (?,?,?)", buf)
+            self.c.executemany(f"INSERT INTO {t}(pos,clave,mes,json) VALUES (?,?,?,?)", buf)
         return n - inicio
 
-    def reemplazar(self, t: str, filas: Iterable) -> int:
+    def reemplazar(self, t: str, filas: Iterable, default=None) -> int:
         """Sustituye toda la tabla por `filas`, en una transacción: un fallo o un corte deja la tabla como estaba."""
         self._tabla(t)
         with self._tx():
             self.c.execute(f"DELETE FROM {t}")
-            return self._insertar(t, filas, 0)
+            return self._insertar(t, filas, 0, default)
 
-    def anadir(self, t: str, filas: Iterable) -> int:
+    def anadir(self, t: str, filas: Iterable, default=None) -> int:
         """Añade al final, en una sola transacción."""
         self._tabla(t)
         with self._tx():
             ult = self.c.execute(f"SELECT COALESCE(MAX(pos),-1) FROM {t}").fetchone()[0]
-            return self._insertar(t, filas, ult + 1)
+            return self._insertar(t, filas, ult + 1, default)
+
+    def vaciar(self, t: str, meta: dict | None = None) -> None:
+        self._tabla(t)
+        with self._tx():
+            self.c.execute(f"DELETE FROM {t}")
+            self._poner_meta(meta)
+
+    def _poner_meta(self, meta: dict | None) -> None:
+        for k, v in (meta or {}).items():
+            self.c.execute("INSERT OR REPLACE INTO meta VALUES (?,?)", (k, str(v)))
+
+    def sincronizar(self, t: str, filas: Iterable, default=None, por_mes: bool = False, meta: dict | None = None) -> dict:
+        """N9.102-P4: deja la tabla igual a `filas` TOCANDO SOLO LO QUE CAMBIA, todo en una transacción (con `meta`, que se guarda en la
+        misma: o todo o nada). Un corte a mitad deja la tabla como estaba.
+        - `por_mes=True` (candidatos): se compara mes a mes y solo se reescriben los meses distintos; el orden de lectura es mes y posición.
+        - si no: se compara posición a posición (discos, descartados: el orden de la lista es el del fichero) y solo se escriben las distintas.
+        Devuelve {"filas": total, "cambiadas": filas escritas, "meses_tocados": [...]}."""
+        self._tabla(t)
+        nuevas = [(_clave(d), mes_de(d), _dumps(d, default)) for d in filas]
+        with self._tx():
+            if por_mes:
+                por = {}
+                for clave, mes, j in nuevas:
+                    por.setdefault(mes, []).append((clave, j))
+                viejos = {}
+                for mes, j in self.c.execute(f"SELECT mes, json FROM {t} ORDER BY pos"):
+                    viejos.setdefault(mes, []).append(j)
+                tocados, cambiadas = [], 0
+                sig = self.c.execute(f"SELECT COALESCE(MAX(pos),-1) FROM {t}").fetchone()[0] + 1
+                for mes in sorted(set(por) | set(viejos), key=lambda m: (m is None, m)):
+                    nuevo = por.get(mes)
+                    if nuevo is not None and [j for _, j in nuevo] == viejos.get(mes):
+                        continue
+                    self.c.execute(f"DELETE FROM {t} WHERE mes IS ?", (mes,))
+                    tocados.append(mes)
+                    if nuevo:
+                        self.c.executemany(f"INSERT INTO {t}(pos,clave,mes,json) VALUES (?,?,?,?)",
+                                           [(sig + i, c, mes, j) for i, (c, j) in enumerate(nuevo)])
+                        sig += len(nuevo)
+                        cambiadas += len(nuevo)
+            else:
+                viejos = dict(self.c.execute(f"SELECT pos, json FROM {t}").fetchall())
+                cambios = [(i, c, m, j) for i, (c, m, j) in enumerate(nuevas) if viejos.get(i) != j]
+                for k in range(0, len(cambios), LOTE):
+                    self.c.executemany(f"INSERT OR REPLACE INTO {t}(pos,clave,mes,json) VALUES (?,?,?,?)", cambios[k:k + LOTE])
+                self.c.execute(f"DELETE FROM {t} WHERE pos>=?", (len(nuevas),))
+                tocados, cambiadas = [], len(cambios)
+            self._poner_meta(meta)
+        return {"filas": len(nuevas), "cambiadas": cambiadas, "meses_tocados": tocados}
 
     def importar_json(self, t: str, path: str) -> int:
         with open(path, encoding="utf-8") as f:
@@ -253,7 +345,12 @@ class Almacen:
         raise ValueError(f"elemento de contrato desconocido: {elemento!r} (usa tabla:<nombre> o cache:<espacio>)")
 
     def _contrato(self, fase: str) -> dict:
-        fases = (cargar_yaml("data/contratos.yaml") or {}).get("fases") or {}
+        try:
+            datos = cargar_yaml("data/contratos.yaml")
+        except FileNotFoundError:           # raíz de pruebas sin copia: vale el contrato del código
+            with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data/contratos.yaml"), encoding="utf-8") as f:
+                datos = __import__("yaml").safe_load(f)
+        fases = (datos or {}).get("fases") or {}
         if fase not in fases:
             raise KeyError(f"la fase «{fase}» no tiene contrato en data/contratos.yaml")
         return fases[fase] or {}
