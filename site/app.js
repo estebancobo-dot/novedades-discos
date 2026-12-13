@@ -887,7 +887,8 @@ function pintarVista() {
       <div class="rejilla">${imp.map(tarjeta).join("")}</div></section>`;
     // 1 ter. Under the radar (N5.3): bien reseñados por los medios y poco conocidos (criterio en data/config.yaml)
     const ur = DATOS.under_radar || { resenas: 2, fama_max: 31, max: 8 };
-    const radar = publ.filter(d => enVentana(d) && d.n_resenas >= ur.resenas && (d.fama ?? 0) < ur.fama_max).sort((a, b) => b.puntos - a.puntos).slice(0, ur.max);
+    const cumple = d => d.n_resenas >= ur.resenas && (d.fama ?? 0) < ur.fama_max;
+    const radar = [...publ.filter(d => enVentana(d) && cumple(d)), ...RADAR_EXTRA.filter(d => d.fecha <= HOY && cumple(d))].sort((a, b) => b.puntos - a.puntos).slice(0, ur.max);
     if (radar.length) html += `<section class="semana" data-seccion="under-radar"><h2><span>${esc(t("inicio.under_radar"))}</span><span>${radar.length} ${verTodo({ orden: "resenas" })}</span></h2>
       <p class="g-intro">${esc(t("inicio.under_radar_desc", { n: ur.resenas }))}</p><div class="rejilla">${radar.map(tarjeta).join("")}</div></section>`;
     // 2 bis. Discos a seguir: la frase de su mejor reseña
@@ -1707,8 +1708,8 @@ function leerAnio(a, alLlegar) {
 function cargarAnios(anios) {
   const faltan = anios.filter(a => !anioCargado(a));
   for (const a of faltan) if (!ANIOS.has(a)) ANIOS.set(a, leerAnio(a, ds => {
-      normalizar(ds);
-      for (const d of ds) if (!POR_ID[d.id]) { POR_ID[d.id] = d; DATOS.discos.push(d); VISTAS.nuevos.push(d); }   // se conservan los ya cargados
+      normalizar(ds.filter(d => !POR_ID[d.id]));
+      for (const d of ds) sumarDisco(d);   // se conservan los ya cargados
     }).then(() => {
       ANIOS.set(a, true);
       COMPLETO = todosLosAnios().every(anioCargado);
@@ -1740,7 +1741,7 @@ const enVentana = d => !DATOS.desde_primera || d.fecha >= DATOS.desde_primera;  
 function cargarResto() {
   if (!RESTO_PENDIENTE) return Promise.resolve();
   RESTO_PROMESA ??= fetch("data/inicio_resto.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(x => { mezclarDiscos(x.discos); RESTO_PENDIENTE = false; })
+    .then(x => { mezclarDiscos(x.discos, true); RESTO_PENDIENTE = false; })
     .catch(() => { RESTO_PENDIENTE = false; FALLO_COMPLETO = true; });         // sin él, se sigue con lo que hay
   return RESTO_PROMESA;
 }
@@ -1751,9 +1752,17 @@ function pideResto() {
   return !!(estado.generos || estado.milista || estado.orden !== "fecha" || hayBusqueda());
 }
 const artistaLocal = () => !!estado.artista && (ARTISTA_LISTO.has(claveArtista(estado.artista)));
-function mezclarDiscos(ds) {
-  const nuevos = ds.filter(d => !POR_ID[d.id]); normalizar(nuevos);
-  for (const d of nuevos) { POR_ID[d.id] = d; DATOS.discos.push(d); VISTAS.nuevos.push(d); }
+// `resto`: los discos de `inicio_resto.json` no invalidan las pantallas guardadas: lo que se pintó sin ellos no los necesitaba (si hubiera hecho falta, se habría esperado a que llegaran)
+// `RADAR_EXTRA`: discos de «Under the radar» que caen en la parte de `inicio_resto.json` (van en `inicio.json` como `radar_discos`); ya están en POR_ID, pero no en DATOS.discos
+// hasta que llega su parte: entonces se reutiliza ese mismo objeto (`RADAR_PEND`)
+const RADAR_EXTRA = [], RADAR_PEND = new Set();
+function sumarDisco(d0, resto = false) {
+  const v = POR_ID[d0.id]; if (v && !RADAR_PEND.has(v)) return;
+  const d = v || d0; RADAR_PEND.delete(d); POR_ID[d.id] = d; DATOS.discos.push(d); if (!resto) VISTAS.nuevos.push(d);
+}
+function mezclarDiscos(ds, resto = false) {
+  normalizar(ds.filter(d => !POR_ID[d.id]));
+  for (const d of ds) sumarDisco(d, resto);
 }
 function cargarInicio() {
   if (!INICIO_PENDIENTE) return cargarResto();
@@ -2420,6 +2429,7 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
     COMPLETO = !datos.desde_inicio || !datos.anios;            // sin índice de inicio por años: ya está todo
     RESTO_PENDIENTE = !COMPLETO && !!datos.desde_primera;      // N9.102-4.9
     normalizar(datos.discos);
+    if (RESTO_PENDIENTE && datos.radar_discos) { normalizar(datos.radar_discos); for (const d of datos.radar_discos) if (!POR_ID[d.id]) { POR_ID[d.id] = d; RADAR_EXTRA.push(d); RADAR_PEND.add(d); } }
     for (const [fk, f] of Object.entries(datos.familias))
       for (const g of f.grupos) for (const s of g.subs) {
         const prev = SUB[s.id];

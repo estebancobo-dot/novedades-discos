@@ -490,14 +490,19 @@ def main():
     desde_primera = max(desde_inicio, (h0 - dt.timedelta(days=h0.weekday())).isoformat())          # lunes: las semanas salen enteras
     with open(os.path.join(base, "data/inicio_resto.json"), "w", encoding="utf-8") as f:
         json.dump({"discos": [x for x in completo["discos"] if desde_inicio <= x["fecha"] < desde_primera]}, f, ensure_ascii=False, separators=(",", ":"))
+    # «Under the radar» se calcula sobre toda la ventana de inicio, no solo sobre `inicio.json`: sus discos (el criterio de `under_radar`) van aparte en
+    # `radar_discos`, así la portada los pinta ya y no cambia cuando llega `inicio_resto.json` (que se pide en silencio)
+    ur = completo.get("under_radar") or {}
+    radar = sorted((x for x in completo["discos"] if desde_inicio <= x["fecha"] <= actualizado and x.get("n_resenas", 0) >= ur.get("resenas", 2)
+                    and (x.get("fama") or 0) < ur.get("fama_max", 31)), key=lambda x: -x.get("puntos", 0))[:int(ur.get("max", 8))]
     inicio = {**completo, "desde_inicio": desde_inicio, "desde_primera": desde_primera, "total": len(completo["discos"]),
               "anios": {a: len(xs) for a, xs in sorted(por_anio.items())}, "meses": dict(sorted(meses.items())),
-              "discos": [x for x in completo["discos"] if x["fecha"] >= desde_primera]}
+              "discos": [x for x in completo["discos"] if x["fecha"] >= desde_primera], "radar_discos": [x for x in radar if x["fecha"] < desde_primera]}
     with open(os.path.join(base, "data/inicio.json"), "w", encoding="utf-8") as f:
         json.dump(inicio, f, ensure_ascii=False, separators=(",", ":"))
     # N9.95 (B2): lo mismo sin discos (7 KB comprimidos): con él y el fichero del artista se abre `?artista=` sin bajar `inicio.json` (400 KB)
     with open(os.path.join(base, "data/base.json"), "w", encoding="utf-8") as f:
-        json.dump({k: v for k, v in inicio.items() if k != "discos"}, f, ensure_ascii=False, separators=(",", ":"))
+        json.dump({k: v for k, v in inicio.items() if k not in ("discos", "radar_discos")}, f, ensure_ascii=False, separators=(",", ":"))
     _precargar_portadas(base, salida, actualizado)
     _idiomas_en_html(base, idiomas, (config.get("web") or {}).get("idioma_por_defecto") or idiomas[0])
     _previa_portada(base, salida, actualizado, int(cfg_web.get("previa_tarjetas", 6)))
