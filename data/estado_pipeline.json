@@ -5,8 +5,15 @@
  "fases": {
   "recoger": {
    "estado": "en_curso",
-   "inicio": "2026-12-13T07:51:55+00:00"
+   "inicio": "2026-12-13T14:29:32+00:00"
   }
  },
- "parada": "2026-12-13T07:43:53+00:00"
+ "parada": "2026-12-13T07:43:53+00:00",
+ "ejecucion": {
+  "id": "49121621160-1",
+  "rama": "claude/discografia-country-rock-web-a98s2b",
+  "sha": "1bb02f41a6",
+  "fecha": "2026-12-13T14:29:32+00:00",
+  "modo": "completa"
+ }
 }
