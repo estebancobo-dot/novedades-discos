@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**609 tareas** · pendientes 346 · en curso 124 · hechas 139
+**609 tareas** · pendientes 341 · en curso 129 · hechas 139
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -352,7 +352,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 341 | N9.102-4.1 | Presupuesto automático de la web (peso, nodos, imágenes) y medida del buscador con un caso con resultados. | pendiente | — | **sí** |  | después |
 | 342 | N9.102-4.2 | Hosts de imagen cerrados y portada propia redimensionada (quita ~1 MB de Próximos). | pendiente | — | **sí** |  | después |
 | 343 | N9.102-4.3 | Vistas hermanas que no se destruyen al cambiar de sección o volver con «Atrás». | pendiente | — | **sí** |  | después |
-| 344 | N9.102-4.4 | primera.json incrustado en el HTML (24 discos, 6 campos). | pendiente | — | **sí** |  | después |
+| 344 | N9.102-4.4 | primera.json incrustado en el HTML (24 discos, 6 campos). | en_curso | — | **sí** |  | después |
 | 345 | N9.102-4.5 | Ficha por disco (d/<id>.json) y reutilizar la portada de la tarjeta. | pendiente | — | **sí** |  | después |
 | 346 | N9.102-4.6 | Partir app.js en módulos ES con import() por pantalla. | pendiente | — | **sí** |  | después |
 | 347 | N9.102-4.7 | Ventana de tarjetas del listado (quita las lejanas, huecos de altura conocida). | pendiente | — | **sí** |  | después |
@@ -382,7 +382,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 371 | N9.102-P11 | Partir validar.py en un paquete validar/ por capa con las comprobaciones como consultas. | pendiente | N9.102-P5 | no |  | después |
 | 372 | N9.102-P12 | Revisar docs/referencias, estado-del-arte y capturas: qué hace falta en la rama; corregir el comentario obsoleto de data/candidatos en config.yaml; revisar mejoras.py y verificacion.py. | pendiente | — | **sí** |  | después |
 | 373 | N9.103 | Segunda auditoría a fondo por fase (7 bloques, línea a línea, con datos reales y requisitos): qué hace cada módulo, qué se usa, qué debería hacer, brechas frente a docs/requisitos.md, rediseño con orden de migración; más una síntesis de arquitectura global. | en_curso | — | **sí** |  | después |
-| 374 | N9.104 | Portadas propias: servir desde nuestro dominio una portada webp pequeña (≈250 px, ≤12 KB) de cada disco de la ventana en lugar de la de Deezer (mediana 688 ms frente a 252 ms medido a 4G emulado); la misma en ficha, parecidos y artista; sin parpadeo al recargar (primera.json en el HTML, N9.102-4.4). | pendiente | — | **sí** |  | después |
+| 374 | N9.104 | Portadas propias: servir desde nuestro dominio una portada webp pequeña (≈250 px, ≤12 KB) de cada disco de la ventana en lugar de la de Deezer (mediana 688 ms frente a 252 ms medido a 4G emulado); la misma en ficha, parecidos y artista; sin parpadeo al recargar (primera.json en el HTML, N9.102-4.4). | en_curso | — | **sí** |  | después |
 | 375 | N9.103-2.1 | Métricas reales por servicio (hallados, no hallados, 4xx/5xx, aciertos del volcado, tiempo) y subir metricas_carga.json a datos. | pendiente | — | **sí** |  | después |
 | 376 | N9.103-2.2 | Quitar iTunes y Last.fm (aportan 0). | pendiente | — | **sí** |  | después |
 | 377 | N9.103-2.3 | etiquetas_extra acumulativa e idempotente (hoy se rehace de cero y el disco pierde etiquetas si TheAudioDB llega a su tope). | en_curso | — | **sí** |  | después |
@@ -412,12 +412,12 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 401 | N9.103-5.12 | Medidas por trabajo (peticiones, segundos, caché, errores) en metrica y docs/estado.md. | pendiente | — | **sí** |  | después |
 | 402 | N9.103-5.13 | Exportar los artistas desde el almacén y borrar los 7 JSON y el código muerto. | pendiente | N9.103-5.4 | no |  | después |
 | 403 | N9.103-5.14 | Comprobación de calidad por campo en validar (cobertura, caducado, discrepancia). | pendiente | — | **sí** |  | después |
-| 404 | N9.103-6.1 | Arreglar og:image y la imagen del RSS (anteponer URL_WEB; hoy roto en 1.346 discos) y canonical en d/. | pendiente | — | **sí** |  | después |
+| 404 | N9.103-6.1 | Arreglar og:image y la imagen del RSS (anteponer URL_WEB; hoy roto en 1.346 discos) y canonical en d/. | en_curso | — | **sí** |  | después |
 | 405 | N9.103-6.2 | Ejecutar copiar_ext con tope de tiempo (hoy nunca se ha ejecutado; 236 discos sin portada). | pendiente | — | **sí** |  | después |
 | 406 | N9.103-6.3 | portadas con tope de tiempo real y reanudación; borrar preparar_retina y reducir_existentes (hoy caben ~150 por ejecución). | pendiente | — | **sí** |  | después |
 | 407 | N9.103-6.4 | Tabla portada en el almacén con ancho, alto y bytes. | pendiente | N9.102-P4 | no |  | después |
-| 408 | N9.103-6.5 | Dejar de guardar portada_alt y portada_grande (12 % del índice). | pendiente | — | **sí** |  | después |
-| 409 | N9.103-6.6 | No desplegar data/discos.json (5 MB que la web nunca pide). | pendiente | — | **sí** |  | después |
+| 408 | N9.103-6.5 | Dejar de guardar portada_alt y portada_grande (12 % del índice). | en_curso | — | **sí** |  | después |
+| 409 | N9.103-6.6 | No desplegar data/discos.json (5 MB que la web nunca pide). | en_curso | — | **sí** |  | después |
 | 410 | N9.103-6.7 | Páginas d/ con contenido real, canonical y entrada en el sitemap. | pendiente | — | **sí** |  | después |
 | 411 | N9.103-6.8 | tests/vectores_web.json leído por pytest y por node: Python y JS no se apartan. | pendiente | — | **sí** |  | después |
 | 412 | N9.103-6.9 | Sacar métricas a scraper/metricas.py y partir web.main en exportadores sin globales. | pendiente | — | **sí** |  | después |
@@ -2186,7 +2186,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.102-4.1 | Presupuesto automático de la web (peso, nodos, imágenes) y medida del buscador con un caso con resultados. | tests/e2e/fluidez.cjs, tests/e2e/web.mjs | Falla si la primera pantalla supera 150 KB, hay más de 1.500 nodos tras 3 scrolls o una imagen pesa más de 120 KB; «wilco» devuelve ≥ 1 resultado en ≤ 200 ms. | pendiente |
 | N9.102-4.2 | Hosts de imagen cerrados y portada propia redimensionada (quita ~1 MB de Próximos). | scraper/web.py, site/app.js | Ninguna imagen > 120 KB en el recorrido; prueba que falla si aparece un host de portada nuevo. | pendiente |
 | N9.102-4.3 | Vistas hermanas que no se destruyen al cambiar de sección o volver con «Atrás». | site/app.js, site/index.html, site/styles.css | Volver a la lista crea 0 imágenes nuevas y conserva el scroll. | pendiente |
-| N9.102-4.4 | primera.json incrustado en el HTML (24 discos, 6 campos). | scraper/web.py, site/index.html, site/app.js | Primera pantalla completa sin JS y ≤ 150 KB hasta ella. | pendiente |
+| N9.102-4.4 | primera.json incrustado en el HTML (24 discos, 6 campos). | scraper/web.py, site/index.html, site/app.js | Primera pantalla completa sin JS y ≤ 150 KB hasta ella. | en_curso |
 | N9.102-4.5 | Ficha por disco (d/<id>.json) y reutilizar la portada de la tarjeta. | scraper/web.py, site/app.js | Abrir ficha = 1 petición JSON ≤ 6 KB y 0 portadas nuevas. | pendiente |
 | N9.102-4.6 | Partir app.js en módulos ES con import() por pantalla. | site/app.js, site/sw.js | JS inicial ≤ umbral fijado en la tarea 1. | pendiente |
 | N9.102-4.7 | Ventana de tarjetas del listado (quita las lejanas, huecos de altura conocida). | site/app.js, site/styles.css | ≤ 1.500 nodos tras 3 scrolls; sin saltos de scroll. | pendiente |
@@ -2216,7 +2216,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.102-P11 | Partir validar.py en un paquete validar/ por capa con las comprobaciones como consultas. | scraper/validar/ | Mismo validacion.json antes y después y menor tiempo de ejecución. | pendiente |
 | N9.102-P12 | Revisar docs/referencias, estado-del-arte y capturas: qué hace falta en la rama; corregir el comentario obsoleto de data/candidatos en config.yaml; revisar mejoras.py y verificacion.py. | data/config.yaml, .gitignore | La rama datos no contiene copias de referencias externas y test_docs.py sigue verde. | pendiente |
 | N9.103 | Segunda auditoría a fondo por fase (7 bloques, línea a línea, con datos reales y requisitos): qué hace cada módulo, qué se usa, qué debería hacer, brechas frente a docs/requisitos.md, rediseño con orden de migración; más una síntesis de arquitectura global. | docs/arquitectura.md | Cada fase tiene en arquitectura.md su sección N9.103-x con tabla función a función, brechas con requisitos, medidas reales y rediseño; la síntesis cruza fases y lista contratos y cuellos de botella. | en_curso |
-| N9.104 | Portadas propias: servir desde nuestro dominio una portada webp pequeña (≈250 px, ≤12 KB) de cada disco de la ventana en lugar de la de Deezer (mediana 688 ms frente a 252 ms medido a 4G emulado); la misma en ficha, parecidos y artista; sin parpadeo al recargar (primera.json en el HTML, N9.102-4.4). | scraper/portadas.py, scraper/web.py, site/app.js | tests/e2e/fluidez.cjs: en scroll rápido móvil la mediana de carga de portada ≤ 300 ms y 0 portadas sin pintar a los 250 ms; ficha y artista igual; medida repetida en la web publicada. | pendiente |
+| N9.104 | Portadas propias: servir desde nuestro dominio una portada webp pequeña (≈250 px, ≤12 KB) de cada disco de la ventana en lugar de la de Deezer (mediana 688 ms frente a 252 ms medido a 4G emulado); la misma en ficha, parecidos y artista; sin parpadeo al recargar (primera.json en el HTML, N9.102-4.4). | scraper/portadas.py, scraper/web.py, site/app.js | tests/e2e/fluidez.cjs: en scroll rápido móvil la mediana de carga de portada ≤ 300 ms y 0 portadas sin pintar a los 250 ms; ficha y artista igual; medida repetida en la web publicada. | en_curso |
 | N9.103-2.1 | Métricas reales por servicio (hallados, no hallados, 4xx/5xx, aciertos del volcado, tiempo) y subir metricas_carga.json a datos. | scraper/musicbrainz.py, scraper/enriquecer.py, scraper/pipeline.py | Prueba de contadores y fichero presente tras una carga. | pendiente |
 | N9.103-2.2 | Quitar iTunes y Last.fm (aportan 0). | scraper/enriquecer.py, data/config.yaml | Pruebas verdes y sin rastro de ambos. | pendiente |
 | N9.103-2.3 | etiquetas_extra acumulativa e idempotente (hoy se rehace de cero y el disco pierde etiquetas si TheAudioDB llega a su tope). | scraper/enriquecer.py | Dos pasadas con tope de TheAudioDB distinto dan lo mismo. | en_curso |
@@ -2246,12 +2246,12 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.103-5.12 | Medidas por trabajo (peticiones, segundos, caché, errores) en metrica y docs/estado.md. | scraper/artistas.py, scraper/estado.py | Cada trabajo aparece con segundos y llamadas tras una carga. | pendiente |
 | N9.103-5.13 | Exportar los artistas desde el almacén y borrar los 7 JSON y el código muerto. | scraper/web.py, scraper/artistas.py | site/data/artistas/* idéntico; test_separacion_codigo_datos en verde. | pendiente |
 | N9.103-5.14 | Comprobación de calidad por campo en validar (cobertura, caducado, discrepancia). | scraper/validar.py, data/requisitos.yaml | Falla si un campo supera su caducidad en más del 10 %. | pendiente |
-| N9.103-6.1 | Arreglar og:image y la imagen del RSS (anteponer URL_WEB; hoy roto en 1.346 discos) y canonical en d/. | scraper/web.py | Ningún og:image ni imagen de RSS relativo. | pendiente |
+| N9.103-6.1 | Arreglar og:image y la imagen del RSS (anteponer URL_WEB; hoy roto en 1.346 discos) y canonical en d/. | scraper/web.py | Ningún og:image ni imagen de RSS relativo. | en_curso |
 | N9.103-6.2 | Ejecutar copiar_ext con tope de tiempo (hoy nunca se ha ejecutado; 236 discos sin portada). | scraper/portadas.py | % con portada ≥ 94,5 (hoy 92,8). | pendiente |
 | N9.103-6.3 | portadas con tope de tiempo real y reanudación; borrar preparar_retina y reducir_existentes (hoy caben ~150 por ejecución). | scraper/portadas.py | Con 10 s de tope no pasa de 10 s. | pendiente |
 | N9.103-6.4 | Tabla portada en el almacén con ancho, alto y bytes. | scraper/almacen.py, scraper/portadas.py | Mismos 12.077 discos con portada antes y después. | pendiente |
-| N9.103-6.5 | Dejar de guardar portada_alt y portada_grande (12 % del índice). | scraper/web.py, site/app.js | Índice −12 % y prueba e2e de portada de respaldo en verde. | pendiente |
-| N9.103-6.6 | No desplegar data/discos.json (5 MB que la web nunca pide). | scraper/web.py | site/ baja 5 MB y web.mjs en verde. | pendiente |
+| N9.103-6.5 | Dejar de guardar portada_alt y portada_grande (12 % del índice). | scraper/web.py, site/app.js | Índice −12 % y prueba e2e de portada de respaldo en verde. | en_curso |
+| N9.103-6.6 | No desplegar data/discos.json (5 MB que la web nunca pide). | scraper/web.py | site/ baja 5 MB y web.mjs en verde. | en_curso |
 | N9.103-6.7 | Páginas d/ con contenido real, canonical y entrada en el sitemap. | scraper/web.py | Cada d/ tiene h1 y canonical y está en el sitemap. | pendiente |
 | N9.103-6.8 | tests/vectores_web.json leído por pytest y por node: Python y JS no se apartan. | tests/vectores_web.json, tests/test_vectores_web.py, tests/e2e/web.mjs | Falla si Python y JS difieren en una de las 7 funciones duplicadas. | pendiente |
 | N9.103-6.9 | Sacar métricas a scraper/metricas.py y partir web.main en exportadores sin globales. | scraper/web.py, scraper/metricas.py | Salida idéntica byte a byte; empezar midiendo con cProfile. | pendiente |
