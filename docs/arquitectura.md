@@ -3772,3 +3772,187 @@ Cada paso se puede subir solo y deja el sistema funcionando (los JSON se siguen 
 - Releases tiene un límite práctico por velocidad, no por tamaño; si `gh release upload` falla en una carga, el punto de control cae a la rama `almacen`. Hay que probar el corte durante la subida.
 - Dejar de versionar los datos quita el historial «¿qué cambió ayer?». Se compensa con la tabla `metrica` y con `data/historial_validacion.json` (que sí se queda como texto pequeño en `datos`).
 - Es un cambio grande: por eso la doble escritura hasta M7 y los pasos pequeños; no se mezcla con cambios de lógica de otras capas.
+
+## N9.103-2 Enriquecer y emparejado con MusicBrainz (13-dic-2026)
+
+Segunda revisión a fondo (corrige y profundiza `N9.102-1` §2-§4 y `N9.102-2` punto 11). Leídos línea a línea `enriquecer.py` (576), `musicbrainz.py` (350), `volcado_mb.py` (276), `cache_almacen.py` (122), `bandcamp.py` (109) y, de `recoger.py`, el bloque 3 «enriquecer» (líneas 355-430) y `_indice_local`/`_args_bandcamp`; también `referencias.py` (usa `MusicBrainz`). Datos reales: rama `datos` superpuesta (`musicbrainz.json` 38.291 entradas, `etiquetas_extra.json` 54.385, `bandcamp.json` 6.030, `discos.json` 13.013, `estado_fuentes.json` del 12-dic). **`data/metricas_carga.json` no existe en `datos`** (nunca se ha subido): no hay tiempos por servicio medidos; los que cito vienen de §5 bis/§8 y del contador de `estado_fuentes.json`. Lo no medido va como «por medir».
+
+### 1. Importante: la fase «enriquecer» son DOS cosas con el mismo nombre
+
+| Qué | Dónde corre | Qué hace | Servicios |
+|---|---|---|---|
+| **A. Emparejado con MusicBrainz** | **dentro de `recoger`** (bloque 3, `enriquecer_mb`) | `buscar` el disco → `completar` (sellos, pistas, idioma, enlaces, portada CAA, créditos) → `artista` (géneros, etiquetas, enlaces) ; Bandcamp se lee en paralelo con los enlaces que sale de MB | MusicBrainz, Cover Art Archive, Bandcamp |
+| **B. «Etiquetas extra»** | fase propia `enriquecer` (`python -m scraper.enriquecer`), **después** de `recoger` | para **todos** los discos: reseñas de agregador, Deezer (enlace, tipo, portada, pistas, lista de canciones, sello/fecha); solo para los que siguen sin subgénero útil: Wikidata, Discogs, Last.fm, TheAudioDB, iTunes, Tidal | Deezer, Wikidata, Discogs, TheAudioDB, Tidal (Last.fm e iTunes apagados), páginas de reseñas |
+
+Lo que **no** dice ningún documento: B hace *tres trabajos distintos* (completar datos de todos los discos con Deezer; buscar etiquetas para los sin subgénero; comprobar enlaces de Tidal) y A escribe en la caché de MB pero **el resultado del emparejado vive repartido en 4 sitios** (`musicbrainz.json`/tabla `cache`, campos `mb`/`mb_artistas` en memoria de `recoger`, `mbid*`/`sello`/`enlaces` en el candidato, `etiquetas_musicbrainz_bandcamp`). `enriquecer` vuelve a leer toda la caché de MB (`cache_almacen.musicbrainz`, 38.291 entradas en memoria) solo para sacar `artistas_de` y `por_nombre`.
+
+### 2. Tabla función a función
+
+| Función | Qué hace | Quién la llama | ¿Producción? | Lee / escribe | Veredicto |
+|---|---|---|---|---|---|
+| `MusicBrainz.__init__/guardar/_guardar_almacen` | abre caché (almacén SQLite espacio `musicbrainz`, o JSON), guarda solo lo cambiado por huella `hash(json)` | `recoger`, `referencias` | Sí | lee/escribe `cache` (clave `rg:`, `art:`, `artnom:`) | **Mantener**; la huella en memoria (`hash` de 38.291 JSON) se recalcula entera cada guardado (cada 2 min): cambiar a «sucio» por clave |
+| `_json` | GET con tope `max_llamadas`, cuenta consultas/reales/caché | `buscar`,`_releases`,`artista` | Sí | `nav.get(usar_cache=True)` | Mantener; **no distingue 404/5xx/red** (todo = `None` = «no guardar»), sin contador de fallos |
+| `buscar` | clave `rg:<artista>|<título>`; reintento de «no encontrado»; si `intercambiable`, recursión con artista↔título | `recoger`, `referencias` | Sí | cache `rg:` | **Reescribir**: mezcla política de caducidad, búsqueda y completado; la clave solo usa nombres normalizados (dos discos distintos con mismo artista y título, p. ej. un homónimo de otro año, comparten fila) |
+| `_no_encontrado_vigente` | vale «no encontrado» o caduca (10-20 días × duplicación hasta ×4; si hay `volcado`, hasta cambiar el volcado) | `buscar` | Sí | `res["volcado"]`, `intentos` | **Reescribir** (una sola regla, ver §6) |
+| `completar` / `_releases` | una llamada `release?release-group=…&inc=labels+media+url-rels+artist-rels&limit=50`; elige la edición «oficial» más antigua | `buscar`, `recoger` | Sí | escribe `release, fecha_release, pais, idioma, sellos, pistas, enlaces, creditos, portada` | Mantener la lógica; **bug de datos: `creditos` existe en 0 de 16.128 entradas completadas** (ver §3) |
+| `_elegir` / `_resultado` | puntúa candidatos: 0,6·título + 0,4·artista (+0,02 álbum, +0,01 EP), umbral 0,86 en ambos; regla «Mike/Michael» | `_buscar`, `_buscar_local` | Sí | – | **Mantener** (pero ver §4: el umbral no mira año, tipo ni pistas); `puntuacion` guardada: mín 0,919, **18 de 17.509 < 0,95** (sin zona gris: todo lo aceptado es casi exacto) |
+| `_buscar_local` | resuelve con el índice del volcado si hay acierto exacto (artista y título normalizados) | `_buscar` | **Cableado, no demostrado** (§3) | `Indice.candidatos` | Mantener la idea; reescribir el índice (§6) |
+| `_buscar` | local → API `release-group` (limit 8) → 2.ª consulta por apellido | `buscar` | Sí | – | Mantener; 2.ª consulta solo si hay ≥ 2 palabras |
+| `artista` | `artist/<mbid>?inc=genres+tags+url-rels` | `recoger` (hasta 2 por disco), `referencias`, `enriquecer` (lee) | Sí | cache `art:`; no guarda «sin respuesta» | Mantener; **no hay «no encontrado» para artistas** (`{}` sin guardar: se repite) |
+| `creditos_de`, `_servicio`, `artistas_conocidos` | utilidades puras | `_releases`, `artista`, `enriquecer` | Sí | – | **Mantener** (con pruebas) |
+| `volcado_mb.lineas_flujo/lineas_volcado/nombre_credito/_credito_corto/indexar/escribir_reducido/pasa_filtro/descargar/ultimo_volcado/Indice.*` | volcado `release-group.tar.xz` (~1 GB) en streaming → índice JSONL.gz filtrado (2023+, Album/EP) | `volcados.yml` (domingos 06:41), `recoger._indice_local` | Cableado (workflow + cache de Actions + config `musicbrainz_indice`) | `data/cache/volcado_mb.jsonl.gz` + `.meta.json` | **Mantener y simplificar**: ver §3 y §6 |
+| `volcado_mb.guardar_indice/cargar_indice/buscar_local/construir/reducir/medir` | **segundo formato y segundo camino** de índice | solo `main` y pruebas | **No** | – | **Borrar** (≈110 líneas); el doble `__main__` que decía `N9.102-1` ya no existe (hay uno) |
+| `cache_almacen.*` (`abrir_mb`, `musicbrainz`, `registro_guardado`, `importar_http`) | puente caché ↔ almacén | MB, `enriquecer`, `Extras._guardada` | Sí | espacios `musicbrainz`, `http` | Mantener; `musicbrainz()` carga **toda** la caché en un dict (38.291 entradas ≈ 26 MB) cada vez que arranca `enriquecer` |
+| `Bandcamp.disco/_buscar_en_artista/_leer_disco` | página del disco o `/music` del artista → JSON-LD (pistas, etiquetas, portada, fecha, sello) | `recoger` (hilo aparte) | Sí | `bandcamp.json` entero cada guardado (2,3 MB) | Mantener, mover a almacén; 5.246 de 6.030 con datos (**87 %**), 784 «nada»; 4 s por página |
+| `Extras._json/_contar/avisos/_no_existe/_recordar_404` | GET JSON de cualquier servicio con contadores y avisos E6/E7 | todo `Extras` | Sí | `etiquetas_extra.json` (18,7 MB, reescrito entero cada 100 discos) | Mantener la idea de contadores y avisos; **mover a almacén y a una capa común con MB** |
+| `Extras.wikidata/precargar_wikidata/_generos_wd/_etiquetas_wd` | géneros P136 del artista por lotes de 50 | `procesar` | Sí | `wd:`, `wdp:`, `wdl:` | Mantener; **`wdp:` está en 0 entradas en la caché publicada** (se guarda solo en memoria si todo fue bien; por medir) |
+| `Extras.discogs/_discogs_estilos` | estilos+géneros del disco por enlace de MB, o búsqueda en discografía del artista (necesita token); nota de usuarios | `procesar` | Sí | `dg:`,`dga:`,`dgr:` | Mantener, ver §3 (rendimiento bajo) |
+| `Extras.deezer/canciones_deezer/deezer_disco` | búsqueda exacta y libre, rescate por artista principal y título sin «(Deluxe)», pistas, ficha | `procesar` | Sí | `dz:`,`dzc:`,`dza:` | Mantener; **condición de relectura rota** (§3) |
+| `Extras.itunes` | búsqueda de Apple | `procesar` si `itunes.activo` | **No** (apagado, 403 del 28-nov) | `it:` 952 entradas | **Borrar** (con `Last.fm`) |
+| `Extras.lastfm` | etiquetas de oyentes | `procesar` si hay clave | **No** (`lastfm_sin_clave: true`; 0 entradas `lfm:`) | – | **Borrar** |
+| `Extras.tidal_vivo` | GET a la página de Tidal para ver si existe (95 por carga, tope 1.500) | `procesar` | Sí | `tidal:` 961 (917 vivas = 95 %) | **Reescribir** como comprobación de enlaces aparte (no es enriquecimiento) |
+| `Extras.theaudiodb/tadb_fecha` | género/estilo del artista con la clave pública `123`; tope 1.200 por carga | `procesar`, ordenación | Sí | `tadb:` | Mantener (E4 midió que aporta), ver §3 |
+| `portada_de_resena`, `completar_con_deezer` | portada desde página de reseña; sello y fecha desde Deezer | `procesar` | Sí | – | Mantener (pocas: `portada_origen` solo 39 discos) |
+| `enriquecer.main/procesar` | orquesta todo, **una sola función de 70 líneas con 11 `if`** | pipeline | Sí | `candidatos` entero, `etiquetas_extra.json`, `estado_fuentes.json` | **Reescribir** en pasos con contrato (§6) |
+| `referencias.py` (uso de MB) | lee MB para saber por qué no están discos de listas de referencia | pipeline | Sí | cache `rg:`/`art:` | Mantener, usará la misma API |
+
+### 3. Medidas con datos reales (13-dic, rama `datos`)
+
+**3.1 Emparejado con MusicBrainz (`musicbrainz.json`)**
+
+| Medida | Valor |
+|---|---|
+| Entradas | 38.291 (`rg:` 25.493, `art:` 12.780, `artnom:` 18) |
+| `rg:` encontrados | 17.509 (**68,7 %**) · no encontrados 7.974 (**31,3 %**) |
+| Encontrados y completados (`release`) | 16.128 (92 %) |
+| Con sellos / país / idioma / pistas / enlaces / portada CAA | 13.404 / 14.128 / 14.284 / 16.099 / 15.398 / 14.955 (de 16.128) |
+| `creditos` (N9.100) | **0 de 16.128**: la clave no existe en ninguna entrada. El código la pide con tope 300 por carga (`creditos_por_ejecucion`); o ninguna carga larga ha llegado a guardarla, o el tope no se aplica. La web (`web.py` línea 43/369) tiene el campo y el candidato lo copia (`recoger.py:810`): **función construida y nunca alimentada** (por medir en la próxima carga) |
+| «No encontrado» con campo `volcado` | **0 de 7.974**; con `intentos` | **0** → **ninguna entrada se ha guardado todavía con el índice del volcado cargado**. El cableado existe (`volcados.yml` domingo 06:41, `semanal.yml` restaura la caché con `restore-keys: volcado-mb-`, `config.enriquecimiento.musicbrainz_indice` está puesta; **el N9.102-1 hecho 5 decía que faltaba la clave: ya no es cierto**), pero ningún dato demuestra que haya llegado a usarse (`estado_fuentes.musicbrainz` no cuenta `desde_local`) |
+| Último contador publicado (parcial, 12-dic) | 2.904 consultas, **2.903 reales, 1 de caché**; 19.063 peticiones HTTP totales. A ~1,1 s por llamada son **≈ 53 min solo de espera de MB** |
+| Puntuación de lo aceptado | mediana 1,02 (con bonus); ninguna < 0,919; 18 < 0,95. Es decir, el umbral 0,86 nunca se roza: **no hay zona gris** que revisar |
+| Artistas `art:` con género o etiqueta | 7.925 de 12.780 (**62 %**) → 4.855 artistas (38 %) sin ninguna etiqueta MB |
+| Discos finales con `mbid` | 9.587 de 13.013 (**73,7 %**) → **3.426 discos sin MBID** (sin identificador estable, sin idioma verificado: `idioma` falta en 4.608) |
+| Servicios que MB aporta como enlace del disco | apple 8.332, bandcamp 8.120, spotify 7.308, deezer 7.128, tidal 6.355, discogs 3.938, qobuz 3.619 |
+
+**3.2 Fase B «etiquetas extra» (`etiquetas_extra.json` 54.385 claves; `estado_fuentes.etiquetas_extra` del 12-dic)**
+
+| Servicio | Entradas en caché | Acierto | Llamadas reales (último estado) | Aporta de verdad |
+|---|---|---|---|---|
+| Deezer `dz:` | 18.730 | 14.346 hallados (**76,6 %**); 4.297 «no está» (4.101 de diciembre: **se reintentan cada 7 días**, 5.801 llamadas reales por carga) | **5.801** | portada en 2.399 discos finales, enlace en 10.994, tipo en 10.723; **tipo desconocido (`None`) en 2.290 discos finales (17,6 %)**; etiquetas de género en 5.401 etiquetas → **3.314 discos** |
+| Deezer canciones `dzc:` | 13.556 | – | – | lista de pistas en 10.723 discos. **0 de 13.556 listas tiene la clave `r`** (popularidad), y el código relee si falta: `canciones_deezer` y `procesar` repiten la comprobación `all("i" in c and "r" in c)` para todos los discos con canciones en cada carga; la «canción más escuchada» de la web no tiene dato (por medir si Deezer devuelve `rank`) |
+| Deezer ficha `dza:` | 7.710 | 7.710 con sello y fecha, 6.581 con géneros | – | `sello_origen: deezer` en 3.196 discos finales; `fecha_origen: deezer` en 767 |
+| Discogs `dg:`/`dga:`/`dgr:` | 1.765 + 2.922 + 574 | por enlace directo 100 %; por búsqueda del artista (`dga:`) **1.418 de 2.922 = 48,5 %**; nota de usuarios solo 169 de 574 (29 %) | 1.160 reales (+135 caché) | 2.248 etiquetas en 724 discos (**5,6 % de los discos finales**) |
+| Wikidata `wd:` | 1.441 | 1.029 con géneros (**71 %**) | 564 | 647 etiquetas en 311 discos |
+| TheAudioDB `tadb:` | 4.739 | **1.334 con datos (28 %)** | 1.205 (tope 1.200 alcanzado) | 1.951 etiquetas en 1.184 discos; con tope 1.200 y ~6.700 pendientes, tarda ~6 cargas en cubrir |
+| Tidal `tidal:` | 961 | 917 vivas (95 %) | 95 | quita enlaces muertos (no etiquetas) |
+| iTunes `it:` | 952 | 422 con datos (44 %) | **0 (apagado)** | 0 |
+| Last.fm `lfm:` | 0 | – | **0 (sin clave)** | 0 |
+
+Resultado de B sobre los 13.013 discos finales: **4.021 con `etiquetas_extra`** (31 %); de ellos 3.083 acaban con subgénero. Aproximación (solo discos sin etiquetas de MB/Bandcamp ni originales): el subgénero depende **solo** de Deezer en 1.558, TheAudioDB en 913, Discogs en 369 y Wikidata en 93 discos (se solapan). Hoy **1.391 discos siguen sin subgénero**. Última ejecución registrada: 6.718 candidatos sin subgénero útil antes de B, 1.437 resueltos (21 %).
+
+**3.3 Hallazgos que cambian el diseño**
+
+1. **Deezer pesa casi todo** (5.801 de ~8.800 llamadas reales de B, 66 %) y su rendimiento neto es medio: 23 % de las búsquedas fallan y se repiten semanalmente. Fallan sobre todo discos *anunciados* (aún no salen), así que repetir cada 7 días es razonable, pero **sin saber la fecha de salida del disco la regla es ciega**: debería reintentar solo entre fecha-7 d y fecha+14 d.
+2. **El emparejado MB busca por texto, no por identificador.** Un disco que ya viene con enlace de MB, Deezer, Bandcamp o Apple (p. ej. el radar de MusicBrainz y de Deezer son 19.000 de 77.563 items y ya traen su MBID/ID de Deezer) igualmente se re-busca por nombre en el otro servicio. Con el MBID conocido se resolvería con 1 llamada de `completar` sin puntuar.
+3. **No hay procedencia por campo.** `sello_origen`, `fecha_origen`, `portada_origen` existen para 3 campos de ~25 y no son uniformes (`portada_origen` solo en 39 discos mientras 8.961 portadas son de CAA y 2.399 de Deezer sin marcar). No se puede responder «¿de dónde sale este sello?», ni «¿qué fuente discrepa?».
+4. **Orden y cobertura no declarados.** A (MB) corre antes que B; B mezcla `d["deezer"]` y `etiquetas_extra` en el propio candidato y depende de `mbid_artistas` que escribió A. Un `--sin-mb` o el modo humo (MB solo para 30-40 discos) deja a B sin `mbid_artistas` y ninguna comprobación avisa.
+5. **`d["etiquetas_extra"]` se reescribe de cero** en cada carga para los que siguen sin subgénero: si TheAudioDB está en tope no se consulta y el disco **pierde** las etiquetas que consiguió antes (porque `extra` se construye solo con lo de esta pasada, no con la caché). Por medir cuántos discos oscilan; es una pérdida silenciosa de datos entre cargas.
+6. **La caché de Deezer, Discogs, etc. es otro JSON de 18,7 MB reescrito entero** cada 100 discos, con claves en un solo diccionario con prefijos (`dz:`, `wd:`…): sin caducidad uniforme (siete reglas: 7 días Deezer, 180 días TADB, 60 días 404 Discogs, 14/60 Tidal, nunca MB «hallado»…).
+7. **Cuatro cachés con el mismo dato**: respuestas HTTP (almacén `http`), `musicbrainz` (almacén), `etiquetas_extra.json` (JSON) y `bandcamp.json` (JSON). Solo dos están en el almacén.
+8. **Tiempos**: no medidos por servicio (`metricas_carga.json` ausente). Cotas: MB ≈ 53 min en la parcial del 12-dic; B: Deezer 5.801 × 0,25-1 s, TADB 1.205 × 2,2 s ≈ 44 min, Discogs 1.160 × 1 s; Bandcamp 525 páginas × 4 s = **35 min** (el mayor, ya en paralelo).
+9. **Pruebas**: hay 6 ficheros de pruebas del bloque (`test_enriquecer_*`, `test_deezer_generos`, `test_discogs_nota_usuarios`, `test_cache_almacen`, `test_volcado_mb`, `test_artistas_datos`), todas con navegador simulado; **ninguna prueba toma discos reales y comprueba un resultado esperado de emparejado** (precisión/cobertura). El `medir` del volcado (`mismo MBID`) no se ha ejecutado en datos reales y nadie guarda su salida.
+
+### 4. Brechas frente a los requisitos
+
+| Requisito | Estado hoy | Brecha |
+|---|---|---|
+| Solo discos en inglés (regla del usuario; criterio de idioma `idiomas_permitidos`) | MB da el idioma de la edición; **4.608 discos (35 %) sin idioma** | Sin MBID no hay idioma; no hay segunda fuente (Deezer/Bandcamp/Discogs no dan idioma). Los que `idioma_desconocido` no descarta son «inglés por presunción» |
+| Cobertura de portada ≥ 95 % (mensaje 795 de requisitos; hoy 700 sin portada = 94,6 %) | CAA 8.961 · Deezer 2.399 · Bandcamp 170 · otra 780 · reseña 36 · Apple 3 | cadena de respaldo correcta, **la regla de iTunes (apagada) y la de reseña (39 discos) casi no aportan**; falta Bandcamp como respaldo para los 700 |
+| Enlaces directos Tidal/Spotify/Apple (35 %, 35 %, 45 % no bajar) | tidal 3.974, spotify 4.509, apple 5.289 (30,5 %, 34,6 %, 40,6 % de 13.013) | **los porcentajes están justo en el límite**; Spotify y Tidal solo vienen de MB (no hay otra fuente): el 26 % de discos sin MBID no puede tenerlos |
+| Reproductor/lista de canciones Deezer (W6/J3, N9.29) | `canciones` en 10.723 discos (82 %) | la popularidad de cada canción (`r`) **no llega** (0 de 13.556) → «Más escuchada» (requisito 1562) queda sin dato |
+| Créditos del disco (N9.100) | 0 | función entera sin datos |
+| Subgénero para todos (base de la web) | 1.391 sin subgénero (10,7 %) | las 4 fuentes de B resuelven 21-35 % de los pendientes; faltan Bandcamp (etiquetas ya leídas) y MB artista (38 % sin etiquetas) |
+| Respeto a servidores (MB ≤ 1/s, Bandcamp ≤ 1/4 s, `robots.txt`, captchas no se saltan) | `Navegador` + `Bloqueado`/`bloqueos` por servicio | cumple; **`Extras` no lleva cortacircuitos por servicio más que ante `Bloqueado`**: 5xx repetidos de Deezer cuentan como `fallos` y siguen llamando hasta el final |
+| No gastar dinero | todas gratis; Discogs sin token solo por enlace | OK; TADB usa la clave pública de prueba `123` (no es un contrato: puede cerrarse y no hay aviso salvo `avisos` si > 80 % vacías) |
+
+### 5. Frente a un sistema profesional de enriquecimiento
+
+| Capacidad | Profesional | Aquí hoy |
+|---|---|---|
+| **Resolución de entidades** | tabla de entidades (artista, disco) con identificadores cruzados (MBID, Deezer id, Discogs id, Bandcamp url, Wikidata Q) y decisión por *puntuación con razones* y zona de revisión | cada servicio busca por texto por su cuenta; la «pareja» es una puntuación 0,6/0,4 de similitud de texto; **sin año, tipo, nº de pistas ni país como pruebas**; sin identificadores cruzados guardados salvo enlaces dentro de `enlaces` |
+| **Confianza** | cada vínculo con puntuación y umbral doble (acepta / revisa / rechaza) | un solo umbral 0,86; la `puntuacion` se guarda pero nada la lee |
+| **Procedencia por campo** | `valor, fuente, fecha, confianza` por campo; reglas de prioridad configurables | 3 campos con `*_origen`; prioridad escrita en el código (`if not d.get("sello")`, CAA antes que Deezer…) |
+| **Idempotencia** | repetir la fase da el mismo resultado; las entradas no dependen del orden | `etiquetas_extra` se rehace de cero (pérdida silenciosa con topes); tope TADB hace que dos cargas sucesivas den resultados distintos |
+| **Reanudación** | cada unidad (disco, servicio) marcada como hecha; la parada sigue donde quedó | MB guarda cada 2 min; B guarda cada 100 discos y **vuelve a recorrer todos los discos desde el principio** (solo la caché evita llamadas, pero relee candidatos y recalcula `clasificar_disco` 2-3 veces por disco) |
+| **Observabilidad** | métricas por servicio: llamadas, aciertos, tasa de «no encontrado», latencia, errores 4xx/5xx, discos mejorados | contadores en memoria → `estado_fuentes.json` (se pisan en cada carga), `metricas_carga.json` no existe; **no se registra la tasa de acierto por servicio ni el número de campos mejorados** |
+| **Pruebas** | conjunto dorado (100-300 pares conocidos con su resultado) y regresión de precisión | solo unitarias con simulaciones; sin conjunto dorado |
+| **Configuración** | una tabla por servicio: intervalo, tope, caducidad hallado/no-hallado/error, prioridad por campo | repartida: `enriquecimiento.etiquetas_extra.*`, `caducidad.musicbrainz`, `recogida.*reintento*`, constantes 60/14/7/0,86/40/12/15 en el código |
+| **Calidad / auditoría** | informe de coherencia entre fuentes (fecha MB ≠ fecha Deezer) | no existe |
+
+### 6. Rediseño
+
+**Idea:** separar *emparejar* (resolver identidad) de *completar* (traer campos), guardar **identidades y campos con procedencia** en el almacén, y que cada servicio sea una **línea de una tabla de configuración**, no un método de 40 líneas.
+
+**Tablas nuevas en `novedades.db` (SQLite, coherente con `almacen.py` y `data/contratos.yaml`):**
+
+| Tabla | Clave | Columnas | Sustituye a |
+|---|---|---|---|
+| `entidad_id` | `(disco_id, servicio)` | `id_externo`, `url`, `puntuacion`, `razon` (texto: «título 1,0 · artista 1,0 · año ±0 · pistas 11/11»), `estado` (`hallado`/`no`/`revisar`), `fecha`, `intentos`, `version_volcado` | `rg:`, `dz:`, `bandcamp.json`, `dga:`, enlaces sueltos |
+| `campo` | `(disco_id, campo, fuente)` | `valor`, `fecha`, `confianza` | `sello_origen`, `fecha_origen`, `portada_origen`; reglas de prioridad en `data/enriquecimiento.yaml` |
+| `etiqueta_externa` | `(entidad, fuente, etiqueta)` | `peso`, `fecha` | `etiquetas_extra` (se **acumula**, no se rehace) |
+| `servicio_estado` | `(ejecucion, servicio)` | `llamadas_red`, `de_cache`, `hallados`, `no_hallados`, `errores_4xx`, `errores_5xx`, `segundos`, `campos_mejorados` | contadores en memoria, `metricas_carga.json` |
+
+**Config `data/enriquecimiento.yaml`** (un bloque por servicio): `intervalo_s`, `max_por_carga`, `caducidad: {hallado_dias, no_hallado_dias, error_horas}`, `campos: [...]`, `prioridad`, `activo`. Sustituye las 7 reglas dispersas y el bloque `caducidad.musicbrainz` + 3 claves `recogida.*`.
+
+**Orden del emparejado (de más a menos barato y fiable):**
+1. Identificador ya conocido por la fuente (radar MB/Deezer, enlace de Bandcamp/Apple/Discogs en la propia noticia) → sin puntuar.
+2. Índice del volcado (`mb_universo`, un solo formato) por (artista, título) normalizados → puntuar con `_elegir` **y año (±1), tipo y nº de pistas** si los hay.
+3. API de MB solo para lo que no está y solo si el volcado es anterior a la fecha del disco; «no encontrado» frente al volcado completo vale hasta el volcado siguiente.
+4. Desde el MBID: `completar` trae enlaces (Deezer, Bandcamp, Discogs, Apple, Tidal, Spotify) → **esos identificadores se usan antes de buscar por texto** en Deezer/Discogs/Bandcamp (hoy Deezer se busca por texto aun cuando MB ya dio su enlace en 7.128 discos).
+5. Texto (Deezer, Discogs) solo como respaldo, con `razon` guardada y zona gris 0,80-0,86 → estado `revisar` (no se acepta, se cuenta).
+
+**Qué se borra:** `Extras.itunes`, `Extras.lastfm`, claves `itunes`/`lastfm` de config, `volcado_mb.guardar_indice/cargar_indice/buscar_local/construir/reducir/medir`, `Indice.guardar` (JSON lista) (~170 líneas), las tres claves de reintento de MB, `etiquetas_extra.json`, `bandcamp.json` (tras migrar). **Se reescribe:** `enriquecer.main/procesar` (en pasos `identificar → completar → etiquetar → comprobar_enlaces`), `MusicBrainz.buscar` y la política de caducidad. **Se mantiene:** `_elegir`, `creditos_de`, `_servicio`, `artistas_conocidos`, `Extras._json/avisos`, lotes de Wikidata, cortesía de `Navegador`.
+
+### 7. Orden de migración en pasos pequeños (cada uno con su prueba; JSON se sigue escribiendo hasta el último)
+
+| Paso | Qué | Prueba |
+|---|---|---|
+| 1 | Medir: contar en `estado_fuentes` por servicio hallados/no/errores y `desde_local` de MB; subir `metricas_carga.json` a `datos`; registrar `discos_sin_mbid`, `sin_idioma` | tras la próxima carga el fichero existe y `servicio_estado` tiene 8 filas |
+| 2 | Quitar iTunes y Last.fm (código, config y 2 pruebas) | Pruebas verdes; `enriquecer` no importa nada de ellos |
+| 3 | Arreglar `etiquetas_extra` idempotente: unir lo nuevo con lo guardado por disco | prueba: dos pasadas con tope TADB=0 en la segunda dan las mismas etiquetas |
+| 4 | Arreglar la condición de `canciones_deezer` (la clave `r` ausente no obliga a repetir) y medir si Deezer da `rank` | prueba: segunda pasada = 0 llamadas; la web recibe `r` o se documenta que no existe |
+| 5 | Comprobar `creditos`: ejecutar `completar` con tope sobre 300 discos (carga de rama) | prueba: ≥ 90 % de esos 300 con la clave `creditos` (lista, aunque vacía) |
+| 6 | Medir el volcado: guardar la salida de `medir` y el `desde_local` de una carga con índice; si el acierto local < 40 %, no seguir con el paso 9 | número publicado en `docs/validacion.md` |
+| 7 | Conjunto dorado `data/revision_emparejado.csv` (300 pares: 100 MB, 100 Deezer, 100 Bandcamp/Discogs) con la pareja correcta o «ninguna»; chequeo semanal | prueba: precisión ≥ 98 %, cobertura registrada |
+| 8 | `entidad_id` y `campo` en el almacén, doble escritura con los JSON; procedencia de `sello`, `fecha`, `portada`, `idioma`, `pistas` | prueba: cada `campo` publicado tiene su fila `campo` |
+| 9 | Emparejado por identificador antes que por texto (Deezer, Discogs, Bandcamp desde `enlaces` de MB y de la fuente) | prueba: baja el nº de llamadas de búsqueda por texto en ≥ 30 % con los mismos aciertos |
+| 10 | Caducidad única y `data/enriquecimiento.yaml` | prueba: cambiar un valor cambia el comportamiento (sin tocar código) |
+| 11 | Zona gris y año/tipo/pistas como pruebas en `_elegir` | conjunto dorado: sin bajada de precisión; ≥ 1 falso positivo corregido |
+| 12 | Borrar `etiquetas_extra.json`, `bandcamp.json` y `volcado_mb` duplicado | `tests/test_separacion_codigo_datos.py` y `validar --puerta` en verde |
+
+### 8. Tareas nuevas propuestas (ids N9.103-2.x)
+
+| Id | Qué | Cambios | Valida |
+|---|---|---|---|
+| N9.103-2.1 | Métricas reales por servicio de emparejado y enriquecimiento (hallados/no/4xx/5xx, `desde_local`, tiempo) y `metricas_carga.json` subido a `datos` | `musicbrainz.py`, `enriquecer.py`, `bandcamp.py`, `pipeline.py`, `estado_fuentes` | prueba de contadores; el fichero existe en `datos` tras una carga |
+| N9.103-2.2 | Quitar iTunes y Last.fm | `enriquecer.py`, `config.yaml`, pruebas | Pruebas verdes; ni rastro de ambos |
+| N9.103-2.3 | `etiquetas_extra` acumulativa (idempotente con topes) | `enriquecer.py` | dos pasadas con tope distinto dan el mismo resultado |
+| N9.103-2.4 | Arreglar la relectura de canciones de Deezer y comprobar `rank` | `enriquecer.py` | segunda pasada sin llamadas; dato `r` o aviso documentado |
+| N9.103-2.5 | Alimentar y comprobar `creditos` (N9.100) | `musicbrainz.py`, carga de rama | ≥ 90 % de 300 discos con la clave |
+| N9.103-2.6 | Medir el volcado en datos reales (`medir`, `desde_local`) y decidir si se mantiene el índice | `volcado_mb.py`, `volcados.yml`, `validar` | cifra en `docs/validacion.md` |
+| N9.103-2.7 | Conjunto dorado de emparejado de 300 pares y comprobación semanal | `data/revision_emparejado.csv`, `validar.py` | precisión ≥ 98 % |
+| N9.103-2.8 | Procedencia por campo (`campo`) en el almacén; `sello`, `fecha`, `portada`, `idioma`, `pistas` | `almacen.py`, `contratos.yaml`, `enriquecer.py`, `recoger.py` | cada campo publicado tiene origen |
+| N9.103-2.9 | Emparejar por identificador antes que por texto (Deezer, Discogs, Bandcamp) | `enriquecer.py`, `bandcamp.py` | -30 % de búsquedas por texto, mismos aciertos |
+| N9.103-2.10 | `data/enriquecimiento.yaml` con caducidad y topes por servicio; borrar las claves dispersas | config, `musicbrainz.py`, `enriquecer.py` | un cambio de valor cambia el resultado |
+| N9.103-2.11 | Deezer: reintentar «no está» solo entre fecha-7 d y fecha+14 d | `enriquecer.py` | baja de ~5.800 a < 2.500 llamadas por carga, sin perder portadas |
+| N9.103-2.12 | Zona gris 0,80-0,86 y año/tipo/pistas en `_elegir` | `musicbrainz.py`, conjunto dorado | sin bajar precisión; informe de `revisar` |
+| N9.103-2.13 | Cuarta vía de idioma para los 4.608 discos sin idioma (Bandcamp/Discogs/texto de reseña) | `recoger.py`, `enriquecer.py` | sin idioma < 2.000 |
+| N9.103-2.14 | Cortacircuitos por servicio en `Extras` (5xx repetidos) y aviso por TheAudioDB cerrada | `enriquecer.py` | prueba con 5xx simulados: para tras N fallos |
+| N9.103-2.15 | Mover `etiquetas_extra.json` y `bandcamp.json` al almacén y borrar el volcado duplicado | `cache_almacen.py`, `enriquecer.py`, `bandcamp.py`, `volcado_mb.py` | Pruebas verdes; ficheros fuera de `datos` |
+
+### 9. Qué no he podido medir (honestidad)
+
+- Tiempos por servicio: no existen (`metricas_carga.json` ausente); sólo cotas.
+- Si el índice del volcado se ha usado alguna vez en producción: ninguna entrada de `musicbrainz.json` lo registra. Puede ser que las cargas largas aún no lo hayan tenido; el paso 6 lo decide.
+- Si `wdp:` y `creditos` faltan por caché antigua (rama `datos` por detrás del código) o por fallo: la próxima carga lo dirá.
+- Cuántos discos pierden etiquetas entre cargas (hallazgo 5): es razonado del código, no medido.
