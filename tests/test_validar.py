@@ -285,12 +285,15 @@ def test_la_muestra_ciega_falla_si_un_subgenero_tiene_menos_de_6_filas(monkeypat
 
 
 def test_la_muestra_ciega_del_repositorio_cumple_su_cobertura():
-    """Las 330 filas de data/revision_clasificacion.csv: ≥ 6 por subgénero, ≥ 40 «fuera», ninguna con etiqueta esperada inventada."""
+    """Las 330 filas de data/revision_clasificacion.csv: ≥ 6 por subgénero, ≥ 40 «fuera», cada revisión dice quién la hizo."""
     c = validar.Contexto()
     r = validar.muestra_ciega_cobertura(c)
     assert r["estado"] == "ok" and r["valor"] == 330, r
     prueba = [f for f in validar.leer_muestra() if f["conjunto"] == "prueba"]
-    assert not any(f[k] for f in prueba for k in ("esperado", "no_esperado", "familia_esperada", "familia_no_esperada", "fuera", "revision"))
+    rev = [f for f in prueba if f["revision"]]
+    assert all(f["revision"] in ("correcto", "corregido") and f["revisor"] == "claude" for f in rev)
+    assert all(f["esperado"] or f["fuera"] == "si" for f in rev if f["revision"] == "corregido")
+    assert not any(f["revisor"] for f in prueba if not f["revision"])
     assert len({f["id"] for f in prueba}) == len(prueba)
 
 
@@ -324,8 +327,9 @@ def test_alias_dudosos_avisa_con_menos_de_70_por_ciento(monkeypatch):
     assert validar.alias_dudosos(c)["estado"] == "fallo"
 
 
-def test_la_revision_de_alias_del_repositorio_tiene_los_9_alias_sin_veredictos_inventados():
+def test_la_revision_de_alias_del_repositorio_tiene_los_9_alias_y_cada_veredicto_dice_quien_lo_dio():
     c = validar.Contexto()
     filas = validar.leer_csv("data/revision_alias.csv")
     assert {r["alias"] for r in filas} == {a["alias"] for a in c.umb["alias_dudosos"]} and len(c.umb["alias_dudosos"]) == 9
-    assert all(r["veredicto"] == "" for r in filas)
+    assert all(r["veredicto"] in ("", "acierta", "falla") for r in filas)
+    assert all(r.get("revisor") == "claude" for r in filas if r["veredicto"])

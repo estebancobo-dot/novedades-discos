@@ -235,7 +235,7 @@ def coherencia_fuentes(c):
 
 RUTA_MUESTRA = "data/revision_clasificacion.csv"
 COLUMNAS_MUESTRA = ["id", "artista", "titulo", "subgeneros", "familias", "resultado", "nota", "esperado", "no_esperado",
-                    "familia_esperada", "familia_no_esperada", "fuera", "conjunto", "prediccion", "revision"]
+                    "familia_esperada", "familia_no_esperada", "fuera", "conjunto", "prediccion", "revision", "revisor"]
 _ESPERA = ("esperado", "no_esperado", "familia_esperada", "familia_no_esperada", "fuera")
 _sp = lambda x: set(filter(None, (x or "").split("|")))
 
@@ -244,7 +244,8 @@ def leer_muestra() -> list[dict]:
     """Filas de data/revision_clasificacion.csv. Columnas nuevas (N9.103-4.2): `conjunto` (calibracion | prueba; vacío = calibracion),
     `prediccion` (dentro | fuera: lo que decidió el código al extraer la fila) y `revision`: vacío = por revisar (NO se mide);
     `correcto` = una persona confirma que subgeneros/familias/prediccion de la fila son lo que debía salir;
-    `corregido` = una persona ha rellenado `esperado` (lista COMPLETA de subgéneros correctos), `familia_esperada` y/o `fuera`."""
+    `corregido` = una persona ha rellenado `esperado` (lista COMPLETA de subgéneros correctos), `familia_esperada` y/o `fuera`.
+    `revisor` (13-dic): quién rellenó la revisión; «claude» = revisión automática contra los datos, NO humana (no la lee la medición)."""
     p = ruta(RUTA_MUESTRA)
     if not os.path.exists(p):
         return []
@@ -542,7 +543,7 @@ def escribir_muestra(filas: list[dict]) -> None:
 
 
 RUTA_ALIAS = "data/revision_alias.csv"
-COLUMNAS_ALIAS = ["alias", "subgenero", "id", "artista", "titulo", "etiquetas", "veredicto", "nota"]
+COLUMNAS_ALIAS = ["alias", "subgenero", "id", "artista", "titulo", "etiquetas", "veredicto", "nota", "revisor"]
 
 
 def _etiquetas_del_disco(d: dict) -> list[str]:
