@@ -182,7 +182,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   // U10: las primeras tarjetas ya vienen en la página (sin esperar a los datos) y son las mismas que pinta la web
   const htmlInicial = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
   const previa = [...htmlInicial.matchAll(/<button class="tarjeta"[^>]*>.*?<div class="t-titulo">([^<]*)</g)].map(m => m[1]);
-  const pintadas = await p.evaluate(() => [...document.querySelectorAll('[data-seccion="semana"] .t-titulo')].slice(0, 6).map(e => e.innerHTML));
+  const pintadas = await p.evaluate(n => [...document.querySelectorAll('[data-seccion="semana"] .t-titulo')].slice(0, n).map(e => e.innerHTML), previa.length);
   comprobar(previa.length >= 4 && previa.every((t, i) => t === pintadas[i]) && /<img [^>]*fetchpriority="high"/.test(htmlInicial),
     `las primeras ${previa.length} tarjetas ya vienen en la página y coinciden con "Esta semana"`, 'U10');
   // y la web reutiliza sus imágenes (no crea otras): la primera portada no espera a los datos
@@ -194,9 +194,14 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   const inicioJ = leer('data/inicio.json'), completoJ = leer('data/discos.json');
   const pesoInicio = fs.statSync(path.join(RAIZ, 'data/inicio.json')).size;
   const desdeDefecto = await p.evaluate(() => restarMeses(HOY, 5));
-  const cubre = inicioJ.desde_inicio <= desdeDefecto && completoJ.discos.filter(d => d.fecha >= inicioJ.desde_inicio).length === inicioJ.discos.length;
+  const restoJ = leer('data/inicio_resto.json');            // N9.102-4.9: la ventana de inicio va en dos trozos (primera pantalla y resto)
+  const enInicio = completoJ.discos.filter(d => d.fecha >= inicioJ.desde_inicio).length;
+  const cubre = inicioJ.desde_inicio <= desdeDefecto && enInicio === inicioJ.discos.length + restoJ.discos.length
+    && inicioJ.discos.every(d => d.fecha >= inicioJ.desde_primera) && restoJ.discos.every(d => d.fecha < inicioJ.desde_primera && d.fecha >= inicioJ.desde_inicio);
+  const gzInicio = zlib.gzipSync(fs.readFileSync(path.join(RAIZ, 'data/inicio.json'))).length;
   comprobar(cubre && pesoInicio < 0.75 * fs.statSync(path.join(RAIZ, 'data/discos.json')).size,
-    `índice de inicio de ${(pesoInicio / 1e6).toFixed(2)} MB (${inicioJ.discos.length} de ${completoJ.discos.length} discos), desde ${inicioJ.desde_inicio}`, 'U10');
+    `índice de inicio de ${(pesoInicio / 1e6).toFixed(2)} MB (${inicioJ.discos.length} + ${restoJ.discos.length} de resto, de ${completoJ.discos.length} discos), desde ${inicioJ.desde_inicio}`, 'U10');
+  comprobar(gzInicio <= 150 * 1024, `N9.102-4.9: la primera pantalla baja inicio.json de ${(gzInicio / 1024).toFixed(0)} KB comprimidos (tope 150 KB)`, 'X160');
   if (nombre === 'móvil') {
     // la portada se ve solo con el índice de inicio (sin pedir el completo), y un mes antiguo sale cuando llega el completo
     const q = await ctx.newPage(); const pedidas = [], anios = [];

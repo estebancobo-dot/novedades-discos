@@ -1969,6 +1969,12 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X153
+- id: X160
+  texto: 'N9.102-4.9: la primera pantalla baja un inicio.json de ≤ 150 KB comprimidos (las últimas semanas y lo próximo); el resto de la ventana de inicio llega después, en silencio, de inicio_resto.json'
+  origen: 'docs/web.md «Rendimiento»; data/tareas.yaml (N9.102-4.9)'
+  capa: web
+  comprobaciones:
+  - web:X160
 - id: P15
   texto: 'Cada fuente activa aporta algo propio (discos que ninguna otra tiene) y su lectura llega al inicio de la ventana; si no, se avisa para decidir si se apaga o se amplía'
   origen: data/tareas.yaml (N9.87), docs/arquitectura.md (N9.81-D, D.5)

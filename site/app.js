@@ -879,7 +879,7 @@ function pintarVista() {
       <div class="rejilla">${imp.map(tarjeta).join("")}</div></section>`;
     // 1 ter. Under the radar (N5.3): bien reseñados por los medios y poco conocidos (criterio en data/config.yaml)
     const ur = DATOS.under_radar || { resenas: 2, fama_max: 31, max: 8 };
-    const radar = publ.filter(d => d.n_resenas >= ur.resenas && (d.fama ?? 0) < ur.fama_max).sort((a, b) => b.puntos - a.puntos).slice(0, ur.max);
+    const radar = publ.filter(d => enVentana(d) && d.n_resenas >= ur.resenas && (d.fama ?? 0) < ur.fama_max).sort((a, b) => b.puntos - a.puntos).slice(0, ur.max);
     if (radar.length) html += `<section class="semana" data-seccion="under-radar"><h2><span>${esc(t("inicio.under_radar"))}</span><span>${radar.length} ${verTodo({ orden: "resenas" })}</span></h2>
       <p class="g-intro">${esc(t("inicio.under_radar_desc", { n: ur.resenas }))}</p><div class="rejilla">${radar.map(tarjeta).join("")}</div></section>`;
     // 2 bis. Discos a seguir: la frase de su mejor reseña
@@ -889,7 +889,7 @@ function pintarVista() {
       <ul class="a-seguir">${aSeguir.map(filaCita).join("")}</ul></section>`;
     // 3. Destacados de las últimas semanas (más reseñas y mejor nota)
     const haceSeis = restarMeses(HOY, 2);
-    const dest = publ.filter(d => d.destacado && d.fecha >= haceSeis && !(claves.length && lunes(d.fecha) === claves[0]))
+    const dest = publ.filter(d => enVentana(d) && d.destacado && d.fecha >= haceSeis && !(claves.length && lunes(d.fecha) === claves[0]))
       .sort((a, b) => b.puntos - a.puntos).slice(0, 8);
     if (dest.length) html += `<section class="semana" data-seccion="destacados"><h2><span>${t("cab.destacados")}</span><span>${dest.length} ${verTodo({ destacados: true })}</span></h2>
       <div class="rejilla">${dest.map(tarjeta).join("")}</div></section>`;
@@ -911,7 +911,7 @@ function pintarVista() {
       html += `</div>`;
     }
     const visibles = [claves[0], ...anteriores];
-    if (claves.length > visibles.length) html += `<button class="mas" id="mas">${t("inicio.semanas_anteriores")}</button>`;
+    if (claves.length > visibles.length || RESTO_PENDIENTE) html += `<button class="mas" id="mas"${RESTO_PENDIENTE ? " data-resto" : ""}>${t("inicio.semanas_anteriores")}</button>`;
     const resto = html.slice(corte), turno = TURNO_PINTADO;
     // U10: las tarjetas que ya venían escritas en la página se transforman en las de verdad sin quitarlas: la primera
     // portada que se ve no depende de descargar los datos y no se vuelve a pintar
@@ -1250,7 +1250,7 @@ function rejillaFama(ds) {
 
 function conectarMas() {
   const mas = $("#mas");
-  if (mas) mas.onclick = () => { estado.tandas++; pintar(); };
+  if (mas) mas.onclick = () => { estado.tandas++; if (mas.hasAttribute("data-resto") && RESTO_PENDIENTE) cargarResto().then(() => pintar()); else pintar(); };      // portada: las semanas anteriores esperan al resto (N9.102-4.9)
   // carga continua: al acercarse el botón "Ver más", se pinta la tanda siguiente (el botón sigue para teclado)
   observadorMas?.disconnect();
   if (mas && "IntersectionObserver" in window) {
@@ -1679,7 +1679,7 @@ function cargarAnios(anios) {
     }).then(() => {
       ANIOS.set(a, true);
       COMPLETO = todosLosAnios().every(anioCargado);
-      if (COMPLETO) INICIO_PENDIENTE = false;          // los años ya traen todos los discos del índice de inicio
+      if (COMPLETO) INICIO_PENDIENTE = RESTO_PENDIENTE = false;          // los años ya traen todos los discos del índice de inicio
     }).catch(() => { ANIOS.delete(a); FALLO_COMPLETO = true; }));         // sin él, se sigue con lo que hay
   return Promise.all(faltan.map(a => ANIOS.get(a)));
 }
@@ -1701,16 +1701,33 @@ function aniosNecesarios() {
 // inicio ni los años enteros de discos. `inicio.json` se pide después (INICIO_PENDIENTE), solo cuando se sale de la página del artista.
 const ARTISTA_PROBADO = new Set(), ARTISTA_LISTO = new Set();
 let INICIO_PENDIENTE = false, INICIO_PROMESA = null;
+// N9.102-4.9: `inicio.json` lleva solo las últimas semanas y lo próximo (primera pantalla ≤ 150 KB); el resto de la ventana de inicio está en `inicio_resto.json`
+let RESTO_PENDIENTE = false, RESTO_PROMESA = null;
+const enVentana = d => !DATOS.desde_primera || d.fecha >= DATOS.desde_primera;      // lo que la portada calcula (destacados, under the radar) no cambia cuando llega el resto
+function cargarResto() {
+  if (!RESTO_PENDIENTE) return Promise.resolve();
+  RESTO_PROMESA ??= fetch("data/inicio_resto.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(x => { mezclarDiscos(x.discos); RESTO_PENDIENTE = false; })
+    .catch(() => { RESTO_PENDIENTE = false; FALLO_COMPLETO = true; });         // sin él, se sigue con lo que hay
+  return RESTO_PROMESA;
+}
+// ¿lo que se abre necesita el resto de la ventana de inicio? La portada y las listas que ya caen dentro de la primera parte, no (el resto llega después y en silencio)
+function pideResto() {
+  if (estado.artista || estado.orden === "mejor") return false;
+  if (estado.desde && estado.desde >= DATOS.desde_primera) return false;
+  return !!(estado.generos || estado.milista || estado.orden !== "fecha" || hayBusqueda());
+}
 const artistaLocal = () => !!estado.artista && (ARTISTA_LISTO.has(claveArtista(estado.artista)));
 function mezclarDiscos(ds) {
   const nuevos = ds.filter(d => !POR_ID[d.id]); normalizar(nuevos);
   for (const d of nuevos) { POR_ID[d.id] = d; DATOS.discos.push(d); VISTAS.nuevos.push(d); }
 }
 function cargarInicio() {
-  if (!INICIO_PENDIENTE) return Promise.resolve();
+  if (!INICIO_PENDIENTE) return cargarResto();
   INICIO_PROMESA ??= fetch("data/inicio.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(x => { mezclarDiscos(x.discos); INICIO_PENDIENTE = false; })
-    .catch(() => { INICIO_PENDIENTE = false; FALLO_COMPLETO = true; });         // sin él, se sigue con lo que hay
+    .catch(() => { INICIO_PENDIENTE = false; FALLO_COMPLETO = true; })         // sin él, se sigue con lo que hay
+    .then(cargarResto);
   return INICIO_PROMESA;
 }
 function cargarDiscosArtista(nombre) {
@@ -1720,6 +1737,7 @@ function cargarDiscosArtista(nombre) {
 function necesitaCompleto() {
   if (artistaLocal()) return false;
   if (INICIO_PENDIENTE) return true;
+  if (RESTO_PENDIENTE && pideResto()) return true;
   return !COMPLETO && !FALLO_COMPLETO && aniosNecesarios().some(a => !anioCargado(a));
 }
 
@@ -2342,6 +2360,7 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
     HOY = datos.actualizado;
     FAMA_CORTES = datos.fama_cortes || [];
     COMPLETO = !datos.desde_inicio || !datos.anios;            // sin índice de inicio por años: ya está todo
+    RESTO_PENDIENTE = !COMPLETO && !!datos.desde_primera;      // N9.102-4.9
     normalizar(datos.discos);
     for (const [fk, f] of Object.entries(datos.familias))
       for (const g of f.grupos) for (const s of g.subs) {
@@ -2374,6 +2393,7 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
     const rapida = conexionRapida();
     const alUsar = () => { for (const ev of USO) removeEventListener(ev, alUsar, true); if (rapida && !estado.artista) setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 0)))(cargarRecientes, { timeout: 8000 }), 1500); };      // N9.95: en un hueco, no en pleno gesto
     for (const ev of USO) addEventListener(ev, alUsar, { capture: true, passive: true });
+    if (RESTO_PENDIENTE && !INICIO_PENDIENTE && conexionRapida()) setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 0)))(cargarResto, { timeout: 3000 }), 800);      // N9.102-4.9: la portada ya está pintada; el resto de la ventana, a mano sin que nadie espere
     if (INICIO_PENDIENTE && conexionRapida()) setTimeout(() => { if (INICIO_PENDIENTE) cargarInicio(); }, 10000);      // N9.95: el inicio, ya a mano por si se sale del artista
     const m = location.hash.match(/disco=([^&]+)/);
     if (m) {            // enlace a un disco: debajo queda la portada, para que "atrás" cierre la ficha y no la web
