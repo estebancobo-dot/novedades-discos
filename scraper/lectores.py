@@ -54,7 +54,7 @@ class Item:
 @dataclass
 class ResultadoFuente:
     id: str
-    estado: str = "ok"            # ok | aviso | bloqueada | prohibida | error | caida | vacia | sin_coincidencias
+    estado: str = "ok"            # ok | aviso | bloqueada | prohibida | error | caida | vacia | sin_novedades
     detalle: str = ""
     paginas: int = 0
     items: list[Item] = field(default_factory=list)
@@ -62,7 +62,7 @@ class ResultadoFuente:
     fecha_min: dt.date | None = None   # fecha más antigua vista en la lectura (para comprobar que la ventana se cubre entera)
     duplicados: int = 0           # F1-30/F2-12: items descartados por ser variantes (o repeticiones) de otro ya leído
     aviso: str = ""               # F1-28: la fuente funciona pero algo cambió (p. ej. falta un marcador `texto.desde`/`hasta`); estado final «aviso»
-    leidas: int = 0               # F1-37: entradas (o páginas) que la web devolvió bien; con 0 items distingue «vacía» (nada que leer) de «sin_coincidencias»
+    leidas: int = 0               # F1-37: entradas (o páginas) que la web devolvió bien; con 0 items distingue «vacía» (nada que leer) de «sin_novedades»
     anteriores: int = 0           # F2-13: items descartados en origen por ser anteriores al inicio de la lectura
 
 
@@ -404,6 +404,11 @@ def leer_rss(nav, cfg, hoy, desde=None) -> ResultadoFuente:
         if not entradas:
             res.fin = "sin_entradas"
             break
+        enlaces_pag = {_txt(e, "link") or (e.find("link").get("href") if e.find("link") else None) for e in entradas}
+        if enlaces_pag <= comp["vistos"]:        # el feed ignora `paged` y devuelve otra vez las mismas entradas (Blabbermouth, 13-dic)
+            res.fin = "repetida"
+            res.detalle += f" {url} → página repetida: fin de la paginación;"
+            break
         diag["entradas"] += len(entradas)
         res.leidas += len(entradas)
         fechas_pag = [parse_fecha(_txt(e, "pubDate") or _txt(e, "published") or _txt(e, "updated"), hoy)
@@ -427,7 +432,9 @@ def leer_rss(nav, cfg, hoy, desde=None) -> ResultadoFuente:
 
 def _comp(cfg: dict) -> dict:
     """Reglas ya compiladas de una fuente de entradas (RSS o API REST de WordPress) y el conjunto de enlaces vistos."""
-    return {"patrones": _compilar(cfg.get("patrones")), "filtro": _rx(cfg.get("filtro")), "excluir": _rx(cfg.get("excluir")),
+    # F2-05: patrones que solo se aplican a entradas de una categoría ({Reviews: [patron…]}): «Artista – Título» sin verbo de noticia
+    cat_pat = {str(k).lower(): _compilar(v) for k, v in (cfg.get("patrones_categoria") or {}).items()}
+    return {"patrones": _compilar(cfg.get("patrones")), "patrones_categoria": cat_pat, "filtro": _rx(cfg.get("filtro")), "excluir": _rx(cfg.get("excluir")),
             "nota": _rx(cfg.get("nota")), "vistos": set()}
 
 
@@ -454,9 +461,11 @@ def _entrada(cfg, comp, res, diag, hoy, titulo, enlace, fecha, cats, contenido, 
     # el extracto (description) es lo que el medio elige mostrar; si no hay, el principio del texto
     extracto_crudo = extracto
     extracto = BeautifulSoup(extracto, "lxml").get_text(" ") if "<" in extracto else extracto
-    if not any(pat.search(titulo) for pat in comp["patrones"]):
+    cats_min = {c.lower() for c in cats if c}
+    patrones = [p for k, lista in comp["patrones_categoria"].items() if k in cats_min for p in lista] + list(comp["patrones"])
+    if not any(pat.search(titulo) for pat in patrones):
         diag["sin_patron"] += 1
-    for pat in comp["patrones"]:
+    for pat in patrones:
         m = pat.search(titulo)
         if not m:
             continue
@@ -842,8 +851,8 @@ def leer_fuente(nav: Navegador, cfg: dict, hoy: dt.date, desde: dt.date | None =
         else:
             res = LECTORES[cfg["lector"]](nav, cfg, hoy, desde)
         if not res.items and cfg["lector"] != "sonda":
-            # F1-37: «vacía» = la web no dio nada que leer; «sin_coincidencias» = dio entradas y ninguna encajó con los patrones
-            res.estado = "sin_coincidencias" if res.leidas else "vacia"
+            # F1-37: «vacía» = la web no dio nada que leer; «sin_novedades» = dio entradas y ninguna encajó con los patrones
+            res.estado = "sin_novedades" if res.leidas else "vacia"
         elif res.aviso and res.estado == "ok":      # F1-28: lee, pero algo cambió en la página
             res.estado = "aviso"
             res.detalle = (res.detalle + " AVISO: " + res.aviso).strip()

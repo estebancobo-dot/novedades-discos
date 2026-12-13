@@ -100,13 +100,13 @@ def test_tolerancia_de_marcadores_en_paginas_semanales(nav_falso, hoy):
     assert leer_fuente(nav, cfg, hoy).estado == "ok"                                  # 1 de 2 páginas sin marcador ≤ 50 %
 
 
-def test_sin_coincidencias_se_distingue_de_vacia(nav_falso, hoy):
+def test_sin_novedades_se_distingue_de_vacia(nav_falso, hoy):
     rss = ('<?xml version="1.0"?><rss><channel><item><title>Noticia sin patrón</title><link>https://x.example/1</link>'
            '<pubDate>Fri, 20 Nov 2026 10:00:00 +0000</pubDate></item></channel></rss>')
     cfg = {"id": "r", "nombre": "R", "lector": "rss", "rol": "resena", "familia": "country", "urls": ["https://x.example/feed"],
            "patrones": [r"^(?P<artista>.+?) – (?P<titulo>.+)$"]}
     res = leer_fuente(nav_falso({"https://x.example/feed": rss}), cfg, hoy)
-    assert res.estado == "sin_coincidencias" and res.leidas == 1                      # F1-37
+    assert res.estado == "sin_novedades" and res.leidas == 1                      # F1-37
     assert leer_fuente(nav_falso({}), cfg, hoy).estado == "vacia"
 
 
@@ -141,3 +141,83 @@ def test_dyingscene_solo_reseñas_con_titulo_entre_comillas():
 
 
 FUENTES_T = yaml.safe_load((RAIZ / "data" / "fuentes.yaml").read_text(encoding="utf8"))["macros"]["T"]
+
+
+# ---------------------------------------------------------------- robots.txt (F1-04, F1-07, F1-47)
+ROBOTS_HOY = """User-agent: *
+Content-Signal: search=yes,ai-train=no
+Allow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: *
+Disallow:
+"""
+ROBOTS_CONTRADICTORIO = "User-agent: *\nAllow: /\n\nUser-agent: *\nDisallow: /\n"
+
+
+def test_robots_grupos_comodin_rfc9309():
+    from scraper.http import fusionar_grupos_comodin
+    texto, n, contradice = fusionar_grupos_comodin(ROBOTS_HOY)         # el archivo de muestra de hoy
+    assert n == 2 and not contradice and "GPTBot" in texto
+    _, n, contradice = fusionar_grupos_comodin(ROBOTS_CONTRADICTORIO)  # versión con Disallow: / en el segundo grupo `*`
+    assert n == 2 and contradice
+    _, n, contradice = fusionar_grupos_comodin("User-agent: *\nAllow: /\nDisallow: /privado/\n")
+    assert n == 1 and not contradice                                    # un solo grupo: se deja como estaba
+
+
+class _Resp:
+    def __init__(self, estado, texto="", url="https://web.example/robots.txt"):
+        self.status_code, self.text, self.headers, self.url = estado, texto, {}, url
+        self.encoding = self.apparent_encoding = "utf-8"
+
+
+class _Sesion:
+    def __init__(self, robots):
+        self.robots, self.pedidas = robots, []
+
+    def get(self, url, headers=None, timeout=None, stream=False):
+        self.pedidas.append(url)
+        return self.robots if url.endswith("/robots.txt") else _Resp(200, "ok", url)
+
+
+def _nav_robots(tmp_path, monkeypatch, robots):
+    import time
+    from scraper.config import cargar_config
+    from scraper.http import Navegador
+    cfg = cargar_config()
+    cfg["rutas"] = dict(cfg["rutas"], cache_http=str(tmp_path / "http"))
+    cfg["peticiones"] = dict(cfg["peticiones"], intervalo_por_defecto=0.0, intervalos={}, respetar_robots_txt=True)
+    n = Navegador(cfg, str(tmp_path))
+    monkeypatch.setattr(time, "sleep", lambda s: None)
+    n.sesion = _Sesion(robots)
+    return n
+
+
+def test_robots_contradictorio_no_se_lee_y_queda_registrado(tmp_path, monkeypatch):
+    from scraper.http import Prohibido
+    nav = _nav_robots(tmp_path, monkeypatch, _Resp(200, ROBOTS_CONTRADICTORIO))
+    with __import__("pytest").raises(Prohibido):
+        nav.get("https://web.example/lista")
+    assert nav.robots_info["web.example"]["contradiccion"] is True and nav.robots_info["web.example"]["hash"]   # F1-47
+
+
+def test_robots_de_hoy_permite_y_guarda_hash_y_fecha(tmp_path, monkeypatch):
+    nav = _nav_robots(tmp_path, monkeypatch, _Resp(200, ROBOTS_HOY))
+    assert nav.get("https://web.example/lista").estado == 200
+    i = nav.robots_info["web.example"]
+    assert i["estado"] == 200 and i["grupos_comodin"] == 2 and not i["contradiccion"] and i["fecha"]
+
+
+def test_robots_406_es_bloqueo(tmp_path, monkeypatch):
+    from scraper.http import Bloqueado
+    nav = _nav_robots(tmp_path, monkeypatch, _Resp(406, "Not Acceptable"))      # F1-07: PopMatters
+    with __import__("pytest").raises(Bloqueado):
+        nav.get("https://web.example/feed")
+    assert "web.example" in nav.hosts_bloqueados
+
+
+def test_robots_404_no_es_bloqueo(tmp_path, monkeypatch):
+    nav = _nav_robots(tmp_path, monkeypatch, _Resp(404, "no hay"))             # RFC 9309: sin robots.txt, todo permitido
+    assert nav.get("https://web.example/lista").estado == 200
