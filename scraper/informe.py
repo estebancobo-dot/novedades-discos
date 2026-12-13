@@ -76,7 +76,6 @@ def main():
     con_sub = sum(1 for d in discos if d["subgeneros"])
     en_bc = sum(1 for d in discos if d.get("en_bandcamp"))
     una = [d for d in discos if len({x["id"] for x in d["fuentes"]}) == 1]
-    con_res = [d for d in discos if d["resenas"]]
 
     w(f"# Informe de novedades · {hoy}\n")
     w(f"Ventana: del **{ventana[0]}** ({int((config.get("ventana") or {}).get("meses_atras", 5))} meses atrás, de data/config.yaml → ventana) al **{ventana[1]}** (anunciados). "
@@ -89,7 +88,9 @@ def main():
     w(f"| Con subgénero | {con_sub} ({pct(con_sub, n)}) |")
     w(f"| En Bandcamp | {en_bc} ({pct(en_bc, n)}) |")
     w(f"| Aparecen en una sola fuente | {len(una)} ({pct(len(una), n)}) |")
-    w(f"| Con al menos una reseña | {len(con_res)} ({pct(len(con_res), n)}) |")
+    from .resenas import cobertura_resenas             # la misma cifra que `validar.resenas_cobertura` (N9.103-3.11): sobre publicados
+    cob = cobertura_resenas(publicados)
+    w(f"| Con al menos una reseña (de los publicados) | {cob['con_resena']} de {cob['total']} ({cob['con_resena_pct']} %) |")
     w(f"| Descartados | {len(descartados)} (EP, reediciones, otro idioma, fuera de fecha, otros géneros…) |\n")
     w("> «En Bandcamp» = MusicBrainz enlaza el disco o el artista a Bandcamp, o se ha encontrado la "
       "página del disco. La búsqueda de Bandcamp está prohibida a robots y no se usa.\n")
@@ -175,7 +176,7 @@ def main():
               ("Identificado en MusicBrainz", lambda d: d.get("mbid")),
               ("Enlace para escuchar (Deezer, Bandcamp, Apple…)", lambda d: (d.get("deezer") or {}).get("url") or d.get("en_bandcamp")
                or any(k in (d.get("enlaces") or {}) for k in ("bandcamp", "spotify", "apple", "deezer", "tidal", "qobuz", "youtube"))),
-              ("Subgénero", lambda d: d.get("subgeneros")), ("Al menos una reseña", lambda d: d.get("resenas"))]
+              ("Subgénero", lambda d: d.get("subgeneros")), ("Al menos una reseña (todos, publicados o no)", lambda d: d.get("resenas"))]
     w("| Campo | Discos | % |\n|---|---:|---:|")
     for nombre, f in campos:
         k = sum(1 for d in discos if f(d))

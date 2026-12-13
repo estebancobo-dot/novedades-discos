@@ -175,7 +175,7 @@ familias:
           descripcion: Blues con voz y vientos de soul y rhythm and blues.
           descripcion_en: Blues with soul and rhythm and blues vocals and horns.
           antes: [rhythm-and-blues]
-          alias: [r and b, rhythm and blues]
+          alias: [rhythm and blues]
   hardrock:
     nombre: Hard rock y AOR
     nombre_corto: Hard rock · AOR

@@ -377,3 +377,95 @@ def test_radar_listenbrainz_filtra_por_genero_artista_y_descarta_grabaciones():
         res = radar.leer_radar_listenbrainz(nav, {"id": "lb", "dias_atras": 7, "dias_adelante": 0, "dias_por_peticion": 7},
                                             dt.date(2026, 11, 27), None, config)
     assert [i.titulo for i in res.items] == ["Neon Drive"]
+
+
+def test_deezer_no_esta_solo_se_reintenta_entre_fecha_menos_7_y_mas_14(tmp_path):
+    """N9.103-2.11: fuera de la ventana de la fecha de lanzamiento no se vuelve a preguntar; dentro, cada `reintentar_dias`."""
+    import datetime as dt
+    hoy = dt.date.today()
+    cfg = {"deezer": {"reintentar_dias": 7, "ventana_reintento": {"antes_dias": 7, "despues_dias": 14}}}
+    pedidas = []
+
+    def resp(u):
+        pedidas.append(u)
+        return {"data": []}
+    ex = Extras(Nav(resp), cfg, str(tmp_path / "c.json"))
+    antiguo = (hoy - dt.timedelta(days=10)).isoformat()
+    k = "dz:a|t"
+    ex.cache[k] = {"_no": antiguo}
+    f = lambda dias: (hoy + dt.timedelta(days=dias)).isoformat()
+    assert ex.deezer("A", "T", fecha=f(-60)) == {} and not pedidas          # salió hace 60 días: fuera de ventana, no se pregunta
+    assert ex.deezer("A", "T", fecha=f(-15)) == {} and not pedidas          # hace 15 (> 14): tampoco
+    assert ex.deezer("A", "T", fecha=f(30)) == {} and not pedidas           # sale en 30 días (< -7): aún no
+    ex.cache[k] = {"_no": antiguo}
+    ex.deezer("A", "T", fecha=f(-10)); n1 = len(pedidas)                    # salió hace 10: dentro: se pregunta
+    assert n1 > 0
+    ex.cache[k] = {"_no": antiguo}
+    ex.deezer("A", "T", fecha=f(5)); assert len(pedidas) > n1               # sale en 5 días (≥ -7): dentro
+    ex.cache[k] = {"_no": (hoy - dt.timedelta(days=2)).isoformat()}
+    n2 = len(pedidas)
+    ex.deezer("A", "T", fecha=f(-10)); assert len(pedidas) == n2            # dentro, pero preguntado hace 2 días (< 7)
+
+
+def test_etiquetas_extra_acumulativas_e_idempotentes():
+    """N9.103-2.3: dos pasadas con TheAudioDB a distinto tope dan lo mismo y no se pierde nada."""
+    from scraper.enriquecer import fusionar_etiquetas_extra as f
+    base = [{"etiqueta": "Outlaw Country", "origen": "wikidata"}, {"etiqueta": "alt-country", "origen": "theaudiodb"}]
+    sin_tadb = [{"etiqueta": "outlaw country", "origen": "wikidata"}, {"etiqueta": "Americana", "origen": "deezer"}]
+    con_tadb = sin_tadb + [{"etiqueta": "Alt-Country", "origen": "theaudiodb"}]
+    a = f(base, sin_tadb)                      # pasada con tope agotado: no pierde la de TheAudioDB
+    b = f(base, con_tadb)                      # pasada con la consulta hecha
+    assert {(x["etiqueta"].lower(), x["origen"]) for x in a} == {(x["etiqueta"].lower(), x["origen"]) for x in b}
+    assert f(a, sin_tadb) == a and f(f(a, sin_tadb), sin_tadb) == a            # idempotente
+    assert f(None, []) == [] and len(f(None, con_tadb)) == 3
+
+
+def _radar_deezer_de_prueba(tmp_path, monkeypatch, nombres, albumes_de, cfg_extra, hoy, previo=None):
+    import urllib.parse
+    import zlib
+    import scraper.radar as radar
+    monkeypatch.setattr(radar, "artistas_de_interes", lambda c: (set(), {n.lower() for n in nombres}))
+    monkeypatch.setattr(radar, "ruta", lambda p: str(p))
+    monkeypatch.setattr(radar.cache_almacen, "musicbrainz", lambda c: {f"art:{i}": {"nombre": n} for i, n in enumerate(nombres)})
+    p_rd = tmp_path / "rd.json"
+    if previo is not None:
+        p_rd.write_text(json.dumps(previo))
+    llamadas = []
+
+    def fn(u):
+        llamadas.append(u)
+        if "search/artist" in u:
+            n = urllib.parse.unquote(u.split("q=")[1])
+            return {"data": [{"id": zlib.crc32(n.encode()) % 10000, "name": n}]}
+        for n, albs in albumes_de.items():
+            if f"/artist/{zlib.crc32(n.encode()) % 10000}/albums" in u:
+                return {"data": albs}
+        return {"data": []}
+    cfg = {"id": "radar_deezer", **cfg_extra}
+    config = {"rutas": {"cache_radar_deezer": str(p_rd)}}
+    res = radar.leer_radar_deezer(Nav(fn), cfg, hoy, desde=dt.date(2026, 1, 1), config=config)
+    return res, llamadas, json.loads(p_rd.read_text())
+
+
+def test_radar_deezer_respeta_presupuesto_y_continua_por_los_menos_recientes(tmp_path, monkeypatch):
+    """N9.103-1.5: con tope de peticiones no se pasa; la carga siguiente empieza por los artistas consultados hace más."""
+    hoy = dt.date(2026, 12, 13)
+    nombres = [f"Artista {c}" for c in "abcdef"]
+    res, llamadas, rd = _radar_deezer_de_prueba(tmp_path, monkeypatch, nombres, {}, {"presupuesto_peticiones": 6}, hoy)
+    assert len(llamadas) <= 7 and res.paginas == len(llamadas) and "presupuesto" in res.detalle     # tope blando: termina el artista en curso
+    hechos = set(rd["consultado"])
+    assert 0 < len(hechos) < 6
+    res2, _, rd2 = _radar_deezer_de_prueba(tmp_path, monkeypatch, nombres, {}, {"presupuesto_peticiones": 6}, hoy + dt.timedelta(days=1),
+                                           previo=rd)
+    assert hechos <= set(rd2["consultado"]) and len(rd2["consultado"]) > len(hechos)           # sigue con otros, no repite
+
+
+def test_radar_deezer_recuerda_sin_novedades_y_no_pierde_los_que_si_tienen(tmp_path, monkeypatch):
+    hoy = dt.date(2026, 12, 13)
+    con = {"Con Disco": [{"title": "Nuevo", "record_type": "album", "release_date": "2026-12-01", "link": "x"}]}
+    res, ll1, rd = _radar_deezer_de_prueba(tmp_path, monkeypatch, ["Con Disco", "Sin Disco"], con, {"sin_novedades_dias": 14}, hoy)
+    assert [i.titulo for i in res.items] == ["Nuevo"] and len(rd["sin_novedades"]) == 1
+    res2, ll2, _ = _radar_deezer_de_prueba(tmp_path, monkeypatch, ["Con Disco", "Sin Disco"], con, {"sin_novedades_dias": 14},
+                                           hoy + dt.timedelta(days=3), previo=rd)
+    assert [i.titulo for i in res2.items] == ["Nuevo"]                                         # el que tiene novedades se sigue leyendo
+    assert len(ll2) == len(ll1) - 3                      # sin las 2 búsquedas de id (ya guardados) ni el álbum de «Sin Disco»

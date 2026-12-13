@@ -838,6 +838,11 @@ fuentes:
   # 30-nov: también los "artistas relacionados" de Deezer que salen relacionados con al menos 2 de los nuestros
   # (Caitlyn Smith – Peace in My Mind no lo nombraba ninguna fuente; Deezer la relaciona con Kacey Musgraves y otros)
   vecinos: {activo: true, min_coincidencias: 2, max: 6000, refrescar_dias: 30}   # 6-dic: con 3000 se cortaba entre los de 3 coincidencias (Caitlyn Smith)
+  # N9.103-1.5 (13-dic): ~11.262 peticiones por carga → tope. Los artistas sin álbum en la ventana se recuerdan `sin_novedades_dias` (no se
+  # vuelven a preguntar); con el tope agotado se sigue en la carga siguiente por los artistas consultados hace más.
+  presupuesto_peticiones: 4000
+  presupuesto_fraccion_artistas: 0.75   # el resto del presupuesto es para los discos de los vecinos
+  sin_novedades_dias: 14
 
 # ============================================================ SELLOS
 - id: newwest

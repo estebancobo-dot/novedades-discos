@@ -934,30 +934,27 @@ def resenas_discos_conocidos(c):
 
 @comprobacion
 def resenas_cobertura(c):
-    """Reseñas por disco: cuántos discos publicados tienen alguna, cuántos tres o más (destacables) y, de
-    los que salen en un agregador de crítica, si tienen ya todas sus reseñas integradas."""
+    """N9.103-3.11: UNA sola cifra de cobertura de reseñas: % de los discos publicados (todos, también los que solo trae un radar) con
+    alguna reseña (`valor`; mínimo `validacion.resenas_min_pct`). El resto (tres o más, por familia, peso de los «solo radar») es
+    desglose en el detalle: el tope de «solo radar» sigue vigilándose, pero ya no cambia el denominador de la cifra."""
+    from .resenas import cobertura_resenas
     pub = _publicados(c)
     if not pub:
         return R("sin_datos")
-    con = [d for d in pub if d.get("resenas")]
-    tres = sum(1 for d in pub if len(d.get("resenas", [])) >= 3)
-    agreg = [d for d in pub if any(r.get("via") for r in d.get("resenas", []))]
-    media = round(sum(len(d["resenas"]) for d in con) / len(con), 1) if con else 0
-    # 11-dic (N0.24): los discos que solo traen los radares (Deezer, MusicBrainz, ListenBrainz: universo completo, sin revista) casi
-    # nunca tienen reseña (14 de 4.308) y bajaban la cifra al 46 %. Se miden aparte: las reseñas se exigen a los discos con alguna
-    # fuente editorial y el peso de los «solo radar» tiene su propio tope.
+    m = cobertura_resenas(pub)
     solo_radar = [d for d in pub if all(str(f.get("id", "")).startswith("radar") for f in d.get("fuentes", []))]
-    ids_radar = {d["id"] for d in solo_radar}
-    edit = [d for d in pub if d["id"] not in ids_radar]
-    pct = round(100 * sum(1 for d in edit if d.get("resenas")) / len(edit), 1) if edit else 0
     pct_radar = round(100 * len(solo_radar) / len(pub), 1)
     minimo = float(c.umb.get("resenas_min_pct", 50))
+    minimo_fam = float(c.umb.get("resenas_familia_min_pct", 0))
     tope_radar = float(c.umb.get("solo_radar_max_pct", 40))
-    ok = pct >= minimo and pct_radar <= tope_radar
-    return R("ok" if ok else "fallo", {"con_resena_pct": pct, "solo_radar_pct": pct_radar, "media_por_disco": media, "con_3_o_mas": tres,
-             "con_agregador_integrado": len(agreg)},
-             f"{pct} % de los {len(edit)} discos con fuente editorial tienen reseña (mínimo {minimo} %); {len(solo_radar)} discos solo de radar "
-             f"= {pct_radar} % del total (máximo {tope_radar} %); {len(con)} de {len(pub)} con reseña en total")
+    flojas = {f: v for f, v in m["por_familia"].items() if v["pct"] < minimo_fam}
+    ok = m["con_resena_pct"] >= minimo and pct_radar <= tope_radar and not flojas
+    por_fam = "; ".join(f"{f} {v['pct']} %" for f, v in m["por_familia"].items())
+    return R("ok" if ok else "fallo", m["con_resena_pct"],
+             f"{m['con_resena']} de {m['total']} discos publicados tienen reseña = {m['con_resena_pct']} % (mínimo {minimo} %); "
+             f"tres o más: {m['con_3_o_mas_pct']} %; por familia: {por_fam}; {len(solo_radar)} discos solo de radar = {pct_radar} % "
+             f"(máximo {tope_radar} %)",
+             [f"familia {f}: {v['pct']} % (mínimo {minimo_fam} %)" for f, v in flojas.items()])
 
 
 @comprobacion

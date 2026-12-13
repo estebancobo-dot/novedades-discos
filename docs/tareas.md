@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**609 tareas** · pendientes 353 · en curso 117 · hechas 139
+**609 tareas** · pendientes 346 · en curso 124 · hechas 139
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -385,7 +385,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 374 | N9.104 | Portadas propias: servir desde nuestro dominio una portada webp pequeña (≈250 px, ≤12 KB) de cada disco de la ventana en lugar de la de Deezer (mediana 688 ms frente a 252 ms medido a 4G emulado); la misma en ficha, parecidos y artista; sin parpadeo al recargar (primera.json en el HTML, N9.102-4.4). | pendiente | — | **sí** |  | después |
 | 375 | N9.103-2.1 | Métricas reales por servicio (hallados, no hallados, 4xx/5xx, aciertos del volcado, tiempo) y subir metricas_carga.json a datos. | pendiente | — | **sí** |  | después |
 | 376 | N9.103-2.2 | Quitar iTunes y Last.fm (aportan 0). | pendiente | — | **sí** |  | después |
-| 377 | N9.103-2.3 | etiquetas_extra acumulativa e idempotente (hoy se rehace de cero y el disco pierde etiquetas si TheAudioDB llega a su tope). | pendiente | — | **sí** |  | después |
+| 377 | N9.103-2.3 | etiquetas_extra acumulativa e idempotente (hoy se rehace de cero y el disco pierde etiquetas si TheAudioDB llega a su tope). | en_curso | — | **sí** |  | después |
 | 378 | N9.103-2.4 | Arreglar la relectura de canciones de Deezer (0 de 13.556 con popularidad) y comprobar si existe rank. | pendiente | — | **sí** |  | después |
 | 379 | N9.103-2.5 | Alimentar y comprobar los créditos del disco (N9.100): hoy 0 de 16.128. | pendiente | — | **sí** |  | después |
 | 380 | N9.103-2.6 | Medir el volcado de MusicBrainz en datos reales y decidir si se mantiene. | pendiente | — | **sí** |  | después |
@@ -393,7 +393,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 382 | N9.103-2.8 | Procedencia por campo en el almacén. | pendiente | N9.102-P4 | no |  | después |
 | 383 | N9.103-2.9 | Emparejar por identificador antes que por texto (Deezer, Bandcamp, Discogs ya vienen de MusicBrainz). | pendiente | — | **sí** |  | después |
 | 384 | N9.103-2.10 | data/enriquecimiento.yaml con caducidad y topes por servicio; borrar las claves dispersas. | pendiente | — | **sí** |  | después |
-| 385 | N9.103-2.11 | Deezer reintenta «no está» solo entre fecha−7 y fecha+14 días. | pendiente | — | **sí** |  | después |
+| 385 | N9.103-2.11 | Deezer reintenta «no está» solo entre fecha−7 y fecha+14 días. | en_curso | — | **sí** |  | después |
 | 386 | N9.103-2.12 | Zona gris 0,80–0,86 y año, tipo y pistas en _elegir. | pendiente | N9.103-2.7 | no |  | después |
 | 387 | N9.103-2.13 | Otra vía de idioma para los 4.608 discos sin él (Bandcamp, Discogs, texto de reseña). | pendiente | — | **sí** |  | después |
 | 388 | N9.103-2.14 | Cortacircuitos por servicio ante 5xx repetidos y aviso si TheAudioDB cierra su clave pública. | pendiente | — | **sí** |  | después |
@@ -429,7 +429,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 418 | N9.103-1.2 | Prueba de equivalencia del flujo con 15 fuentes de muestra y salida congelada (antes de tocar nada). | pendiente | — | **sí** |  | después |
 | 419 | N9.103-1.3 | Partir main() de recoger en 7 funciones sin cambiar la lógica y borrar _codigo_parcial. | pendiente | N9.103-1.2 | no |  | después |
 | 420 | N9.103-1.4 | Lecturas guardadas en la tabla cache con la huella dividida en descarga e interpretación. | pendiente | N9.102-P4 | no |  | después |
-| 421 | N9.103-1.5 | Acotar Deezer con presupuesto de peticiones y recuerdo de «sin novedades» por artista. | pendiente | — | **sí** |  | después |
+| 421 | N9.103-1.5 | Acotar Deezer con presupuesto de peticiones y recuerdo de «sin novedades» por artista. | en_curso | — | **sí** |  | después |
 | 422 | N9.103-1.6 | Aportación por fuente (discos, únicos, reseñas, menciones) y aviso tras 3 cargas con 0. | pendiente | — | **sí** |  | después |
 | 423 | N9.103-1.7 | Limpiar fuentes.yaml: mover 9 inactivas a candidatas, decidir prohibidas, limitar louder por fecha, revisar whiskeyriff. | pendiente | — | **sí** |  | después |
 | 424 | N9.103-1.8 | Leer candidatos por id desde la tabla candidato y unificar el agrupador de recoger con el de consolidar. | pendiente | N9.102-P4 | no |  | después |
@@ -438,8 +438,8 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 427 | N9.103-1.11 | Comprobar si el índice del volcado de MusicBrainz se usa en cargas. | pendiente | — | **sí** |  | después |
 | 428 | N9.103-1.12 | artistas_de_interes una sola vez por ejecución y un solo cargar_config(). | pendiente | — | **sí** |  | después |
 | 429 | N9.103-3.1 | Hacer correr la búsqueda inversa con tope bajo y dejar data/busqueda_inversa.json. | pendiente | — | **sí** |  | después |
-| 430 | N9.103-3.2 | Normalización de notas en un solo sitio y nota_10 por reseña. | pendiente | — | **sí** |  | después |
-| 431 | N9.103-3.3 | Registro data/medios.yaml con alias, pesos y medio_id. | pendiente | — | **sí** |  | después |
+| 430 | N9.103-3.2 | Normalización de notas en un solo sitio y nota_10 por reseña. | en_curso | — | **sí** |  | después |
+| 431 | N9.103-3.3 | Registro data/medios.yaml con alias, pesos y medio_id. | en_curso | — | **sí** |  | después |
 | 432 | N9.103-3.4 | Fusión de reseñas por (disco, medio) con prioridad por completitud. | pendiente | N9.103-3.3 | no |  | después |
 | 433 | N9.103-3.5 | Tablas resena, consulta_inversa y agregada en el almacén con doble escritura; corregir contrato de criticas. | pendiente | N9.102-P4 | no |  | después |
 | 434 | N9.103-3.6 | Sacar de criticas la referencia de Wikipedia y el camino «uno a uno». | pendiente | — | **sí** |  | después |
@@ -447,7 +447,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 436 | N9.103-3.8 | Prueba sin red de qué medio ganaría cuántos de los 7.277 discos sin reseña. | pendiente | — | **sí** |  | después |
 | 437 | N9.103-3.9 | Lectores de Pitchfork, Consequence, Clash, Sputnikmusic y NME si 3.8 los justifica (respetando robots y bloqueos). | pendiente | N9.103-3.8 | no |  | después |
 | 438 | N9.103-3.10 | Prueba de 3 fichas de Metacritic con Navegador; parar si hay desafío. | pendiente | — | **sí** |  | después |
-| 439 | N9.103-3.11 | Una sola cifra de cobertura de reseñas sobre publicados, con desglose por familia. | pendiente | — | **sí** |  | después |
+| 439 | N9.103-3.11 | Una sola cifra de cobertura de reseñas sobre publicados, con desglose por familia. | en_curso | — | **sí** |  | después |
 | 440 | N9.103-3.12 | Anular N9.102-2.10 (los 918 agregadores no existen: son 15). | pendiente | — | **sí** |  | después |
 | 441 | N9.103-3.13 | Ponderación por medio y nota agregada solo con ≥ 3 notas de medios distintos. | pendiente | N9.103-3.2 | no |  | después |
 | 442 | N9.103-3.14 | Recomprobar enlaces y refrescar Wikipedia más allá de 240 días. | pendiente | — | **sí** |  | después |
@@ -464,7 +464,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 453 | N9.103-7.11 | Escribir las 82 pruebas web: que faltan o retirar el requisito con motivo. | pendiente | — | **sí** |  | después |
 | 454 | N9.103-7.12 | Prueba de recorrido de la orquestación (reanudar, parcial, no crítica, --desde, fase repetida, SIGTERM/SIGKILL). | pendiente | — | **sí** |  | después |
 | 455 | N9.103-7.13 | Dividir semanal.yml en carga.yml y humo.yml y dar margen a la completa. | pendiente | — | **sí** |  | después |
-| 456 | N9.103-4.1 | Quitar el alias «R&B» de soul-blues (sostiene 478 de 519 discos; saldrían ~284 de la web). | pendiente | — | **sí** |  | después |
+| 456 | N9.103-4.1 | Quitar el alias «R&B» de soul-blues (sostiene 478 de 519 discos; saldrían ~284 de la web). | en_curso | — | **sí** |  | después |
 | 457 | N9.103-4.2 | Muestra ciega de 330 filas estratificadas (≥6 por subgénero, ≥40 «fuera», columna conjunto calibración/prueba). | pendiente | — | **sí** |  | después |
 | 458 | N9.103-4.3 | Métricas por subgénero y familia (precisión, recuerdo, intervalo) con desaparecidos aparte. | pendiente | N9.103-4.2 | no |  | después |
 | 459 | N9.103-4.4 | Acuerdo entre fuentes por web, fiabilidad por fuente concreta y etiquetas_de con fuente_id. | pendiente | — | **sí** |  | después |
@@ -2219,7 +2219,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.104 | Portadas propias: servir desde nuestro dominio una portada webp pequeña (≈250 px, ≤12 KB) de cada disco de la ventana en lugar de la de Deezer (mediana 688 ms frente a 252 ms medido a 4G emulado); la misma en ficha, parecidos y artista; sin parpadeo al recargar (primera.json en el HTML, N9.102-4.4). | scraper/portadas.py, scraper/web.py, site/app.js | tests/e2e/fluidez.cjs: en scroll rápido móvil la mediana de carga de portada ≤ 300 ms y 0 portadas sin pintar a los 250 ms; ficha y artista igual; medida repetida en la web publicada. | pendiente |
 | N9.103-2.1 | Métricas reales por servicio (hallados, no hallados, 4xx/5xx, aciertos del volcado, tiempo) y subir metricas_carga.json a datos. | scraper/musicbrainz.py, scraper/enriquecer.py, scraper/pipeline.py | Prueba de contadores y fichero presente tras una carga. | pendiente |
 | N9.103-2.2 | Quitar iTunes y Last.fm (aportan 0). | scraper/enriquecer.py, data/config.yaml | Pruebas verdes y sin rastro de ambos. | pendiente |
-| N9.103-2.3 | etiquetas_extra acumulativa e idempotente (hoy se rehace de cero y el disco pierde etiquetas si TheAudioDB llega a su tope). | scraper/enriquecer.py | Dos pasadas con tope de TheAudioDB distinto dan lo mismo. | pendiente |
+| N9.103-2.3 | etiquetas_extra acumulativa e idempotente (hoy se rehace de cero y el disco pierde etiquetas si TheAudioDB llega a su tope). | scraper/enriquecer.py | Dos pasadas con tope de TheAudioDB distinto dan lo mismo. | en_curso |
 | N9.103-2.4 | Arreglar la relectura de canciones de Deezer (0 de 13.556 con popularidad) y comprobar si existe rank. | scraper/enriquecer.py | Segunda pasada sin llamadas. | pendiente |
 | N9.103-2.5 | Alimentar y comprobar los créditos del disco (N9.100): hoy 0 de 16.128. | scraper/musicbrainz.py | Al menos 90 % de 300 discos con la clave creditos. | pendiente |
 | N9.103-2.6 | Medir el volcado de MusicBrainz en datos reales y decidir si se mantiene. | scraper/volcado_mb.py, .github/workflows/volcados.yml, scraper/validar.py | Cifra de aciertos locales en docs/validacion.md. | pendiente |
@@ -2227,7 +2227,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.103-2.8 | Procedencia por campo en el almacén. | scraper/almacen.py, data/contratos.yaml, scraper/enriquecer.py, scraper/recoger.py | Cada campo publicado tiene su origen. | pendiente |
 | N9.103-2.9 | Emparejar por identificador antes que por texto (Deezer, Bandcamp, Discogs ya vienen de MusicBrainz). | scraper/enriquecer.py, scraper/bandcamp.py | 30 % menos búsquedas por texto con los mismos aciertos. | pendiente |
 | N9.103-2.10 | data/enriquecimiento.yaml con caducidad y topes por servicio; borrar las claves dispersas. | data/enriquecimiento.yaml, data/config.yaml, scraper/musicbrainz.py, scraper/enriquecer.py | Cambiar un valor cambia el resultado. | pendiente |
-| N9.103-2.11 | Deezer reintenta «no está» solo entre fecha−7 y fecha+14 días. | scraper/enriquecer.py | De ~5.800 a < 2.500 llamadas por carga sin perder portadas. | pendiente |
+| N9.103-2.11 | Deezer reintenta «no está» solo entre fecha−7 y fecha+14 días. | scraper/enriquecer.py | De ~5.800 a < 2.500 llamadas por carga sin perder portadas. | en_curso |
 | N9.103-2.12 | Zona gris 0,80–0,86 y año, tipo y pistas en _elegir. | scraper/musicbrainz.py | Sin bajar la precisión del conjunto de pares. | pendiente |
 | N9.103-2.13 | Otra vía de idioma para los 4.608 discos sin él (Bandcamp, Discogs, texto de reseña). | scraper/recoger.py, scraper/enriquecer.py | Sin idioma < 2.000. | pendiente |
 | N9.103-2.14 | Cortacircuitos por servicio ante 5xx repetidos y aviso si TheAudioDB cierra su clave pública. | scraper/enriquecer.py | Prueba con 5xx simulados. | pendiente |
@@ -2263,7 +2263,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.103-1.2 | Prueba de equivalencia del flujo con 15 fuentes de muestra y salida congelada (antes de tocar nada). | tests/test_recoger_equivalencia.py | Salida idéntica a la congelada. | pendiente |
 | N9.103-1.3 | Partir main() de recoger en 7 funciones sin cambiar la lógica y borrar _codigo_parcial. | scraper/recoger.py | 1.2 en verde y main() < 60 líneas. | pendiente |
 | N9.103-1.4 | Lecturas guardadas en la tabla cache con la huella dividida en descarga e interpretación. | scraper/recoger.py, scraper/cache_almacen.py | Cambiar un regex relee 0 páginas de la red. | pendiente |
-| N9.103-1.5 | Acotar Deezer con presupuesto de peticiones y recuerdo de «sin novedades» por artista. | scraper/radar.py, data/config.yaml | ≤ 4.000 peticiones (hoy ~11.262) y ≥ 95 % de discos solo-Deezer retenidos. | pendiente |
+| N9.103-1.5 | Acotar Deezer con presupuesto de peticiones y recuerdo de «sin novedades» por artista. | scraper/radar.py, data/config.yaml | ≤ 4.000 peticiones (hoy ~11.262) y ≥ 95 % de discos solo-Deezer retenidos. | en_curso |
 | N9.103-1.6 | Aportación por fuente (discos, únicos, reseñas, menciones) y aviso tras 3 cargas con 0. | scraper/recoger.py, scraper/validar.py | Marca popmatters, glide, dyingscene y varios sellos. | pendiente |
 | N9.103-1.7 | Limpiar fuentes.yaml: mover 9 inactivas a candidatas, decidir prohibidas, limitar louder por fecha, revisar whiskeyriff. | data/fuentes.yaml, data/fuentes_candidatas.yaml | Pruebas de config verdes y 0 fuentes inactivas en fuentes.yaml. | pendiente |
 | N9.103-1.8 | Leer candidatos por id desde la tabla candidato y unificar el agrupador de recoger con el de consolidar. | scraper/recoger.py, scraper/consolidar.py | 0 uniones posteriores en consolidar. | pendiente |
@@ -2272,8 +2272,8 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.103-1.11 | Comprobar si el índice del volcado de MusicBrainz se usa en cargas. | scraper/volcado_mb.py | desde_volcado > 0 en la carga siguiente, o rechazada con motivo. | pendiente |
 | N9.103-1.12 | artistas_de_interes una sola vez por ejecución y un solo cargar_config(). | scraper/recoger.py | Una lectura de discos.json por ejecución. | pendiente |
 | N9.103-3.1 | Hacer correr la búsqueda inversa con tope bajo y dejar data/busqueda_inversa.json. | scraper/busqueda_inversa.py, data/config.yaml | El fichero existe tras una carga con resumen. | pendiente |
-| N9.103-3.2 | Normalización de notas en un solo sitio y nota_10 por reseña. | scraper/criticas.py, site/app.js | Notas no convertibles < 1 % (hoy 3,9 %). | pendiente |
-| N9.103-3.3 | Registro data/medios.yaml con alias, pesos y medio_id. | data/medios.yaml, scraper/criticas.py | 0 medios duplicados por disco (hoy 266). | pendiente |
+| N9.103-3.2 | Normalización de notas en un solo sitio y nota_10 por reseña. | scraper/criticas.py, site/app.js | Notas no convertibles < 1 % (hoy 3,9 %). | en_curso |
+| N9.103-3.3 | Registro data/medios.yaml con alias, pesos y medio_id. | data/medios.yaml, scraper/criticas.py | 0 medios duplicados por disco (hoy 266). | en_curso |
 | N9.103-3.4 | Fusión de reseñas por (disco, medio) con prioridad por completitud. | scraper/criticas.py | Prueba de fusión sin duplicados. | pendiente |
 | N9.103-3.5 | Tablas resena, consulta_inversa y agregada en el almacén con doble escritura; corregir contrato de criticas. | scraper/almacen.py, data/contratos.yaml | Mismas reseñas que el JSON fila a fila. | pendiente |
 | N9.103-3.6 | Sacar de criticas la referencia de Wikipedia y el camino «uno a uno». | scraper/criticas.py | Contrato coincide con lo que escribe. | pendiente |
@@ -2281,7 +2281,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.103-3.8 | Prueba sin red de qué medio ganaría cuántos de los 7.277 discos sin reseña. | tests/test_rendimiento_medios.py | Tabla por medio en docs. | pendiente |
 | N9.103-3.9 | Lectores de Pitchfork, Consequence, Clash, Sputnikmusic y NME si 3.8 los justifica (respetando robots y bloqueos). | scraper/lectores.py, data/fuentes.yaml | Cobertura sube y 0 bloqueos. | pendiente |
 | N9.103-3.10 | Prueba de 3 fichas de Metacritic con Navegador; parar si hay desafío. | scraper/lectores.py | 3 fichas leídas o parada documentada. | pendiente |
-| N9.103-3.11 | Una sola cifra de cobertura de reseñas sobre publicados, con desglose por familia. | scraper/validar.py, scraper/informe.py | validar muestra una sola cifra (hoy falla con 45,0 %). | pendiente |
+| N9.103-3.11 | Una sola cifra de cobertura de reseñas sobre publicados, con desglose por familia. | scraper/validar.py, scraper/informe.py | validar muestra una sola cifra (hoy falla con 45,0 %). | en_curso |
 | N9.103-3.12 | Anular N9.102-2.10 (los 918 agregadores no existen: son 15). | data/tareas.yaml | Tarea anulada con motivo. | pendiente |
 | N9.103-3.13 | Ponderación por medio y nota agregada solo con ≥ 3 notas de medios distintos. | scraper/criticas.py, site/app.js | Prueba de umbral. | pendiente |
 | N9.103-3.14 | Recomprobar enlaces y refrescar Wikipedia más allá de 240 días. | scraper/criticas.py | Segunda pasada sin llamadas inútiles. | pendiente |
@@ -2298,7 +2298,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.103-7.11 | Escribir las 82 pruebas web: que faltan o retirar el requisito con motivo. | tests/e2e/web.mjs, data/requisitos.yaml | Sin comprobación baja de 89 a 7. | pendiente |
 | N9.103-7.12 | Prueba de recorrido de la orquestación (reanudar, parcial, no crítica, --desde, fase repetida, SIGTERM/SIGKILL). | tests/test_pipeline_recorrido.py | Las 5 rutas pasan con 3 fases falsas. | pendiente |
 | N9.103-7.13 | Dividir semanal.yml en carga.yml y humo.yml y dar margen a la completa. | .github/workflows/semanal.yml | La completa acaba con ≥30 min de margen o se parte en dos encadenadas. | pendiente |
-| N9.103-4.1 | Quitar el alias «R&B» de soul-blues (sostiene 478 de 519 discos; saldrían ~284 de la web). | data/clasificacion.yaml, data/taxonomia.yaml | La muestra no baja de 116/147 y se informa de los discos que salen. | pendiente |
+| N9.103-4.1 | Quitar el alias «R&B» de soul-blues (sostiene 478 de 519 discos; saldrían ~284 de la web). | data/clasificacion.yaml, data/taxonomia.yaml | La muestra no baja de 116/147 y se informa de los discos que salen. | en_curso |
 | N9.103-4.2 | Muestra ciega de 330 filas estratificadas (≥6 por subgénero, ≥40 «fuera», columna conjunto calibración/prueba). | data/revision_clasificacion.csv, scraper/validar.py | validar falla si un subgénero tiene <6 filas. | pendiente |
 | N9.103-4.3 | Métricas por subgénero y familia (precisión, recuerdo, intervalo) con desaparecidos aparte. | scraper/validar.py | validacion.json trae la tabla. | pendiente |
 | N9.103-4.4 | Acuerdo entre fuentes por web, fiabilidad por fuente concreta y etiquetas_de con fuente_id. | data/fuentes.yaml, scraper/clasificar.py | Con todo a 3 la salida es igual; aviso si desvío >0,15. | pendiente |
