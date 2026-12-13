@@ -453,6 +453,8 @@ web:
   destacado: {nota_ponderada: 7.5, listas: 2}
   # N9.102-4.4: tarjetas de «Esta semana» ya escritas en index.html (título, artista, nota y portada propia): la primera pantalla se ve completa sin esperar a JavaScript ni a inicio.json
   previa_tarjetas: 24
+  # N9.102-4.9: días hacia atrás (desde el lunes) que lleva `inicio.json`, lo que baja la primera pantalla (≤ 150 KB comprimidos); el resto de la ventana va en `inicio_resto.json`
+  inicio_primera_dias: 45
   # Idiomas de la web: el primero es el de la taxonomía (nombre, descripcion); los demás leen nombre_en,
   # descripcion_en… y sus textos de site/i18n/<idioma>.json. Idioma para móviles en otro idioma:
   idiomas: [es, en]

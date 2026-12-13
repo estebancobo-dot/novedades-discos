@@ -477,9 +477,17 @@ def main():
     for anio, xs in por_anio.items():
         with open(os.path.join(dir_anios, f"{anio}.json"), "w", encoding="utf-8") as f:
             json.dump({"discos": xs}, f, ensure_ascii=False, separators=(",", ":"))
-    inicio = {**completo, "desde_inicio": desde_inicio, "total": len(completo["discos"]),
+    # N9.102-4.9: la primera pantalla baja solo lo de las últimas semanas y lo próximo (`inicio.json`, ≤ 150 KB comprimidos); el resto de la
+    # ventana de inicio va en `inicio_resto.json`, que la web pide ya con la portada pintada (o antes, si lo que se abre lo necesita)
+    hoy_i = dt.date.fromisoformat(actualizado)
+    h0 = min(hoy_i - dt.timedelta(days=int(cfg_web.get("inicio_primera_dias", 45))),
+             (hoy_i.replace(day=1) - dt.timedelta(days=1)).replace(day=1))          # y, como poco, desde el principio del mes anterior («Imprescindibles» cae a él)
+    desde_primera = max(desde_inicio, (h0 - dt.timedelta(days=h0.weekday())).isoformat())          # lunes: las semanas salen enteras
+    with open(os.path.join(base, "data/inicio_resto.json"), "w", encoding="utf-8") as f:
+        json.dump({"discos": [x for x in completo["discos"] if desde_inicio <= x["fecha"] < desde_primera]}, f, ensure_ascii=False, separators=(",", ":"))
+    inicio = {**completo, "desde_inicio": desde_inicio, "desde_primera": desde_primera, "total": len(completo["discos"]),
               "anios": {a: len(xs) for a, xs in sorted(por_anio.items())}, "meses": dict(sorted(meses.items())),
-              "discos": [x for x in completo["discos"] if x["fecha"] >= desde_inicio]}
+              "discos": [x for x in completo["discos"] if x["fecha"] >= desde_primera]}
     with open(os.path.join(base, "data/inicio.json"), "w", encoding="utf-8") as f:
         json.dump(inicio, f, ensure_ascii=False, separators=(",", ":"))
     # N9.95 (B2): lo mismo sin discos (7 KB comprimidos): con él y el fichero del artista se abre `?artista=` sin bajar `inicio.json` (400 KB)
