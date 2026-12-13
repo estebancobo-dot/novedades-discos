@@ -3488,3 +3488,121 @@ Ids propuestos (el coordinador los apunta en `data/tareas.yaml`, cada una con `v
 | N9.102-2.11 | Quitar Last.fm/iTunes inertes y subir la cobertura de Discogs | `enriquecer.py`, config | etiquetas Discogs en > 17 % de discos |
 | N9.102-2.12 | Borrar `llm.py` y `migrar_taxonomia.py` con sus pruebas | scraper, tests | Pruebas verdes en GitHub |
 
+
+## N9.102-3 Auditoría y rediseño: artistas, salida y persistencia (13-dic-2026)
+
+Alcance: `artistas`, `portadas`, `informe`, `web`, `referencias`, `validar`, `auditoria`, `pipeline`, `util`, `ramas`, los cuatro workflows (`semanal`, `publicar`, `publicar-rama`, `pruebas`) y **cómo se guardan y suben los datos**. Sustituye a las tareas A12/A13 por la decisión de fondo N9.101 (almacén único). Medido el 13-dic-2026 sobre la rama `datos` (`git ls-tree -r -l origin/datos`) y sobre la copia local (`scraper.ramas superponer`: 20.132 ficheros).
+
+### 1. Qué hay realmente guardado (medido)
+
+La rama `datos` tiene **20.474 ficheros y 359,6 MB**. Por partes:
+
+| Qué | Ficheros | MB | ¿Hace falta guardarlo? |
+|---|---:|---:|---|
+| `data/candidatos.json` (17.908 candidatos) | 1 | 58,0 | Sí, pero como tabla, no como un JSON que se reescribe entero cada fase |
+| `data/discos.json` (13.013 discos) | 1 | 42,0 | Sí (es el resultado), como tabla |
+| `data/artistas.json` | 1 | 12,3 | **Duplicado**: es una copia reducida de `data/cache/artistas.json` (12,4 MB) |
+| `data/cache/*.json` (MusicBrainz 26,4, etiquetas extra 18,7, artistas 12,4, Deezer 2,9, Bandcamp 2,3, críticas 1,3) | 6 | 64,1 | Sí (semanas de red), como tabla `cache` |
+| `data/*.json` restantes (listas anuales 3,5, mapeo 2,1, descartados 1,4, universo 1,6, fama 1,1, popularidad 0,6…) | ~30 | ~12 | Sí, pequeñas |
+| `site/data/**` (fichas por mes 19,5; **8.240** ficheros por artista 12,5; anio 5,0; discos.json 5,0; inicio 1,4…) | 9.127 | ~44 | **No: se regenera** con `python -m scraper.web` (7,5 s; `publicar.yml` ya lo hace entero en cada publicación) |
+| `site/d/*.html` (una página por disco) | 9.394 | 9,5 (38 en disco por bloques de 4 KB) | **No: se regenera** |
+| `site/rss`, `site/cal` | 185 | 4,1 | **No: se regenera** |
+| `site/img/` (portadas copiadas de Cover Art Archive) | 1.349 | 46,1 | Sí: rehacerlas cuesta ~1.350 peticiones a 3 s = ~70 min y la fuente limita (429) |
+| `docs/referencias/` (HTML de referencias externas) | 108 | 47,7 | Revisar (no es de mi bloque): es otra capa de datos en la rama |
+| `docs/estado-del-arte/`, `docs/capturas/` | 93 | 16,5 | Capturas y estudio: de bajo valor en git de datos |
+| `data/cache/http` y `data/cache/lecturas` | ~127.000 | no medido | Ya **fuera de git** (caché de Actions, un `.tar.zst`; solo dura 7 días sin uso y 10 GB por repositorio) |
+
+Conclusiones con números:
+
+1. **~18.700 de los 20.474 ficheros (91 %) no son datos: son salida derivada** (`site/data`, `site/d`, `rss`, `cal`) y se guardan en git en cada fase. Cada `git add -A` los recorre y cada commit de datos puede cambiar miles. Es el origen de «~10.000 ficheros de web».
+2. **Los mismos 13.013 discos existen en 6 formas**: `candidatos.json` (58 MB), `discos.json` (42), `site/data/discos.json` (5), `site/data/fichas` (19,5), `site/data/inicio.json` (1,4) y `site/data/anio` (5). Y los artistas en 3: `cache/artistas.json` (12,4), `artistas.json` (12,3), `site/data/artistas/*` (12,5).
+3. Dentro de `discos.json`, 5 campos pesan casi todo: `canciones` 6,4 MB, `fuentes` 5,0, `reseñas` 3,6, `deezer` 3,6, `enlaces` 3,4 (de 42 MB). La lista de canciones y los enlaces se podrían guardar en tablas aparte y leer solo cuando la web los pide.
+4. Cada fase de la carga (`pipeline.git_guardar`) hace `git add -A -f data docs site/...` y empuja: se vuelven a comprimir hasta ~100 MB de JSON por fase y el historial de `datos` crece sin límite (el clon que usé es superficial: no puedo medir el historial real del servidor; hay que medirlo en el paso M0). `unir_main.py` y `ramas.py` existen **solo** para gestionar que datos y código viajen por ramas de git.
+5. `site/index.html` mezcla código (se edita a mano) y datos (previa y precarga de portadas): por eso existe `_regiones_de_index` en `ramas.py`, un parche de 20 líneas.
+6. `data/config.yaml` dice que `data/candidatos/AAAA-MM.json` (partido por mes) existe, pero la carpeta no existe: comentario obsoleto de una idea a medias (`candidatos_io.py`).
+
+### 2. Módulo por módulo
+
+| Módulo | Líneas | Se usa | Problema | Decisión |
+|---|---:|---|---|---|
+| `artistas.py` | 433 | Fase `artistas` (pipeline) y 7 pruebas | Lee `discos.json` entero; escribe 3 JSON (`artistas`, `popularidad`, `fama_artistas`) más `cache/artistas.json` (duplica a `artistas.json`); mezcla 4 trabajos (origen, discografía, popularidad, fama/parecidos) con sus propias cachés y bloqueos | Pasa a tablas `artista`, `discografia`, `popularidad`, `fama`; una función por trabajo con contrato de entrada/salida; `artistas.json` deja de existir (la web lo exporta) |
+| `portadas.py` | 180 | Fase `portadas` | Escribe 1.349 ficheros en git (46 MB) y `portadas_sin.json` (2 bytes); mezcla descarga, reducción y registro | Portadas en tabla `portada(rg, bytes, fecha)` + `portada_sin`; la exportación las escribe a `site/img` al publicar. Si pesa demasiado, se queda en un asset de Releases |
+| `informe.py` | 310 | Fase `informe` (no crítica) | Lee 4 JSON enteros para escribir `docs/informe.md`; `escribir_atomico` lo importan `auditoria` y otros (acoplamiento por una utilidad) | Consultas SQL; mover `escribir_atomico` a `util.py` |
+| `web.py` | 1.035 | Fase `web`, `publicar.yml`, 30 pruebas | Hace 6 cosas en `main()` (fichas, índice, artistas, listas, RSS, calendario, HTML por disco, sitemap, previa); regenera todo siempre; reparte en 5 formas los mismos discos; parchea `index.html` | Dividir en `exportar/` (módulos pequeños por salida) que lee solo del almacén y escribe en una carpeta de construcción, nunca en git; `previa`/`precarga` se inyectan al empaquetar, no se guardan |
+| `referencias.py` | 127 | Fase `referencias` (no crítica) | Pregunta a MusicBrainz otra vez por los no vistos (sin compartir la caché con `musicbrainz.py`); escribe `referencias.json` que solo lee `validar` | Misma tabla `cache`; el resultado va a la tabla `referencia`; `validar` la consulta |
+| `validar.py` | 1.704 | Fase `validar`, Action, `--puerta`, `--fase` | 107 funciones, ~30 lecturas de ficheros; cada comprobación vuelve a cargar JSON enteros (42 MB); mezcla comprobar, formatear markdown y decidir la puerta; es el fichero más grande del proyecto | Comprobaciones como consultas SQL sobre el almacén; partir en `validar/` por capa (datos, web, proceso, peticiones); mismo resultado en `validacion.json` (formato estable) |
+| `auditoria.py` | 135 | Fase `auditoria`, `subir.sh`, `pruebas.yml` | Lee `peticiones.yaml`, `requisitos.yaml` y 2 JSON; nada que cambiar de fondo | Se queda; solo cambia dónde lee `validacion` (tabla) |
+| `pipeline.py` | 445 | Corazón de la carga | Mezcla orquestación y git (`git_guardar`, `punto_de_control`, `SubidaPeriodica`, reintentos de `push`, `pull --no-rebase`, resolución de conflictos); el estado de fases es un JSON que se sube a git antes y después de cada fase | Solo orquesta: lanza fases, anota estado en la tabla `ejecucion`, y llama a `almacen.subir()` en los puntos de control; sin git |
+| `util.py` | 150 | 22 módulos | Bien (normalizar, similitud con rapidfuzz, fechas, `dias_escalonados`) | Se queda; recibe `escribir_atomico` |
+| `ramas.py` | 141 | Workflows, pruebas | Existe por el doble carril de git; `sincronizar`/`superponer`/`_regiones_de_index` | Desaparece casi entero: sin datos en git no hay nada que superponer. Queda solo la comprobación de que la rama `datos`/`almacen` existe |
+| `unir_main.py` | 66 | `pipeline`, `publicar-rama.yml` | Resuelve conflictos de datos entre ramas | Se borra (sin datos en git no hay conflictos de datos) |
+| `punto_control.py` | 84 | `pipeline`, `recoger` | Vacía cachés JSON al recibir TERM | Se reescribe: al recibir TERM, `COMMIT` de la transacción y `almacen.subir()` |
+| `candidatos_io.py` | 91 | 5 módulos | Idea de dividir por mes que no se llegó a usar | Se borra con la migración de candidatos a tabla |
+| `probar.py` | 47 | **Nadie** (0 referencias) | Código muerto | Borrar |
+| `mejoras.py` / `verificacion.py` | 47 / 58 | Solo pruebas y la herramienta de tareas | Utilidades de gestión, no de la carga | Se quedan, fuera de la carga; revisar si `mejoras` aún se usa |
+| `semanal.yml` | 300 | Carga | Restaura/guarda un `.tar.zst` de caché (7 días de vida), pasos de validación con Playwright dentro de la carga, empuja a `datos` por cada fase | Restaurar/guardar el almacén desde Releases; la validación pasa a un workflow aparte que lee el almacén |
+| `publicar.yml` | 84 | Publicación | Clona `main` entero, hace `fetch` de `datos` y superpone 20.000 ficheros antes de regenerar | Baja el almacén (un fichero), ejecuta `scraper.web` y publica; sin `superponer` |
+| `publicar-rama.yml` | 96 | Fusión automática | Funciona; depende de `unir_main` | Quitar `unir_main`; resto igual |
+| `pruebas.yml` | 77 | Pruebas en GitHub | Cada ejecución hace `fetch` + `superponer` de ~20.000 ficheros | Usa una base de muestra pequeña (`tests/fixtures/almacen_muestra.db`) y solo pruebas «reales» con el almacén de Releases cuando haga falta |
+
+Código muerto o sin lector: `probar.py` (0 referencias), `candidatos_io.py` (idea sin uso), `portadas_sin.json` y `confianza_fuentes.json` (80 bytes, ficheros enteros para guardar nada), `docs/referencias/` (47,7 MB que ningún módulo de mi bloque lee). El resto de módulos de mi bloque sí se usa.
+
+### 3. Rediseño de la persistencia (N9.101)
+
+**Principio:** una sola copia de la verdad, en un fichero; git guarda código y textos, no datos de trabajo; la web es una exportación que se construye, no se versiona.
+
+**3.1 El almacén.** Un fichero `almacen.db` con **SQLite** (viene con Python: sin dependencia nueva; 13.013 discos y 17.908 candidatos son muy pocos para necesitar DuckDB; consultas con `json_extract`). Si una consulta de `validar` resultara lenta, DuckDB puede leer el mismo fichero SQLite, así que no se cierra esa puerta. Tablas (todas con `clave` estable, `json` solo en lo que cambia a menudo de forma):
+
+| Tabla | Sustituye a | Notas |
+|---|---|---|
+| `candidato`, `disco`, `descartado` | `candidatos.json`, `discos.json`, `descartados.json` | columnas para lo que se filtra (clave, artista, titulo, fecha, familia, estado) + `json` para el resto; `cancion`, `enlace`, `resena` en tablas hijas |
+| `cache(espacio, clave, valor, fecha)` | `cache/*.json` (6 ficheros, 64 MB) y `cache/http` (127.000 ficheros) | `espacio` = musicbrainz, bandcamp, deezer, wikipedia, http…; `valor` comprimido; caducidad por `fecha` |
+| `lectura(fuente, fecha, json)` | `cache/lecturas/` | reanudar una recogida |
+| `artista`, `discografia`, `popularidad`, `fama`, `parecido` | `artistas.json`, `popularidad.json`, `fama_artistas.json`, `parecidos_artistas.json`, `cache/artistas.json` | una sola copia por artista |
+| `portada`, `portada_sin` | `site/img/caa`, `portadas_sin.json` | 46 MB de binarios |
+| `ejecucion`, `fase`, `metrica` | `estado_pipeline*.json`, `metricas_carga.json`, `estado_fuentes.json` | |
+| `validacion`, `referencia` | `validacion.json`, `historial_validacion.json`, `referencias.json` | `docs/validacion.md` se sigue escribiendo como texto |
+| `meta(clave, valor)` | — | versión de esquema (`PRAGMA user_version`), fecha del último volcado |
+
+**3.2 Dónde vive, sin gastar dinero.** Por orden de preferencia:
+
+1. **Release de GitHub** (gratis en repositorio público; un asset admite hasta 2 GB y no hay límite de total): etiqueta `almacen` con `almacen.db.zst`. La carga hace `gh release download` al empezar y `gh release upload --clobber` en cada punto de control (cada 30 min y al parar). Para que un corte durante la subida no destruya el único ejemplar, se sube primero como `almacen-nuevo.db.zst` y luego se renombra, y se conservan los 3 últimos con fecha.
+2. **Caché de Actions** como acelerador (restaurar más rápido), nunca como único sitio (7 días sin uso y 10 GB).
+3. **Rama huérfana `almacen`** como mínimo si Releases fallara: un solo commit, `git push --force`, en trozos de ≤ 50 MB (límite de GitHub 100 MB por fichero). Sin historial: no crece.
+
+No he medido cuánto pesa comprimido (JSON de texto + páginas: probable 60–150 MB). **Primer paso M0**: importar y medir; si pasara de 2 GB (no lo hará) se separaría `cache_http` en otro asset.
+
+**3.3 Qué queda en git.** `main`: código, `data/*.yaml`, textos. `datos` (se reduce, sin historial acumulado): solo estado legible (`docs/estado.md`, `docs/validacion.md`, `docs/informe.md`, `docs/auditoria-mensajes.md`) y, si no van al almacén, `site/img`. Los 20.474 ficheros pasan a ~20–1.400. La web (`site/data`, `site/d`, `rss`, `cal`) **se construye** en `publicar.yml` desde el almacén y no se versiona; la exportación de datos del navegador es JSON por necesidad, pero efímero.
+
+**3.4 Contratos entre fases.** Cada fase declara en `data/contratos.yaml` qué tablas lee y escribe y con qué columnas obligatorias y tipos (en SQL: `NOT NULL` y `CHECK`). `almacen.exigir(fase)` comprueba las entradas antes de empezar (sustituye a `informe.exigir_discos` y a las comprobaciones sueltas) y `almacen.verificar(fase)` comprueba las salidas al terminar (nº de filas ≠ 0, claves únicas, fechas válidas). Si falla, la fase queda `fallida` con el motivo en `fase` y la siguiente no arranca. El esquema lleva versión (`user_version`) y una lista de migraciones numeradas.
+
+**3.5 Qué se borra, qué se reescribe.**
+
+- Se borra: `unir_main.py`, `candidatos_io.py`, `probar.py`, `ramas.sincronizar/superponer/_regiones_de_index`, `pipeline.git_guardar`/`SubidaPeriodica`/`punto_de_control` por git, `FUERA_DE_GIT`, `GIT_RUTAS`, `publicacion.datos_de_la_rama`, la prueba `test_separacion_codigo_datos.py` (se cambia por «el repositorio no contiene datos»), los ~19.000 ficheros de `site/` derivados, `artistas.json` y `cache/artistas.json` duplicados, 30 JSON de `data/`.
+- Se reescribe: acceso a datos en `artistas`, `portadas`, `informe`, `referencias`, `validar`, `auditoria`, `web` (los tres últimos con más trabajo), `pipeline` (solo orquesta), los 4 workflows.
+- No se toca: la lógica de clasificación, fuentes y taxonomía (otros bloques), `util.py`.
+
+### 4. Migración en pasos pequeños, cada uno con su prueba
+
+Cada paso se puede subir solo y deja el sistema funcionando (los JSON se siguen generando hasta M7: **doble escritura** mientras se comprueba).
+
+| Paso | Qué | Prueba |
+|---|---|---|
+| M0 | Importar los JSON actuales a SQLite en local y **medir**: tamaño comprimido, tiempo de carga, tiempo de las consultas de `validar` | Informe con números; decide Releases vs rama `almacen` |
+| M1 | `scraper/almacen.py` (abrir, esquema, migraciones, `kv`, exportar a JSON) + `scraper/contratos` | Ida y vuelta: importar `discos.json` y exportarlo da el mismo fichero (hash) |
+| M2 | Cachés (`cache/*.json`, `http`) a la tabla `cache`; `http.py` y `musicbrainz.py` leen y escriben ahí | Prueba con servidor falso: segunda llamada no sale a la red; caducidad |
+| M3 | `candidato`/`disco`/`descartado` en tablas (con doble escritura al JSON) | `discos` de ambas formas idénticos en una carga de humo |
+| M4 | `artistas`, `portadas`, `informe`, `referencias`, `auditoria` leen/escriben el almacén | Resultados iguales a los de JSON sobre la muestra |
+| M5 | `web.py` → `exportar/` desde el almacén a una carpeta de construcción; `publicar.yml` baja el almacén y construye | `node tests/e2e/web.mjs` y `vivo.mjs` verdes; diff de `site/` frente al actual |
+| M6 | `pipeline.py` sin git: estado en tabla `ejecucion`; subida a Releases en puntos de control; `semanal.yml` restaura/sube | **Prueba de corte y reanudación** (abajo) |
+| M7 | Quitar la doble escritura; borrar JSON y `site/` derivados de `datos`; reiniciar `datos` huérfana (sin historial) | `test_sin_datos_en_git`: ningún `*.json` de datos ni `site/data` en ningún commit nuevo |
+| M8 | `validar` partido en `validar/` y pasado a consultas | Mismo `validacion.json` (campos de cada requisito) antes y después |
+
+**Prueba «cortar en cada fase y reanudar»** (`tests/test_reanudar.py`, sobre una base de muestra de ~200 discos y fuentes simuladas): para cada fase F de las 14 y para tres puntos (antes de empezar, a mitad, justo al terminar) se corta el proceso (variable `NOVEDADES_CORTAR=F:punto` que lanza `SIGTERM` o `SIGKILL`), se vuelve a lanzar `pipeline --solo-reanudar` y se comprueba que **el almacén final es idéntico (hash de tablas) al de una ejecución sin cortes**, que ninguna fase se repite si estaba `hecha` y que ninguna tabla queda a medias (cada fase escribe en una transacción). Son 14 × 3 = 42 casos; en la muestra pequeña cada uno dura segundos y corre en GitHub, no en la sesión.
+
+### 5. Riesgos honestos
+
+- No he medido el tamaño comprimido ni el historial real de `datos` (clon superficial): M0 existe para eso, antes de decidir nada.
+- Releases tiene un límite práctico por velocidad, no por tamaño; si `gh release upload` falla en una carga, el punto de control cae a la rama `almacen`. Hay que probar el corte durante la subida.
+- Dejar de versionar los datos quita el historial «¿qué cambió ayer?». Se compensa con la tabla `metrica` y con `data/historial_validacion.json` (que sí se queda como texto pequeño en `datos`).
+- Es un cambio grande: por eso la doble escritura hasta M7 y los pasos pequeños; no se mezcla con cambios de lógica de otras capas.
