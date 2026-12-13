@@ -174,6 +174,87 @@ def por_palabras(etiqueta: str, tax: Taxonomia) -> str | None:
     return None
 
 
+def generica_de(etiqueta: str, nota: str, tax: Taxonomia, por_cadena: bool = True) -> str | None:
+    """N9.102-2.1: familia si la etiqueta es una GENÉRICA de familia aunque se marcara «ninguno» (el mapeo la marcó antes de que
+    la taxonomía la conociera o Wikidata la dejó «fuera de la taxonomía»). Tres vías, todas con datos que ya tenemos:
+      1. la propia etiqueta es una genérica de la taxonomía («blues», «metal», «indie»);
+      2. lo es sin el sufijo «music» («country music», «alternative music»);
+      3. (Wikidata) su primer antepasado en la cadena es una genérica: «American metal → metal music → …» → metal."""
+    n = normalizar(etiqueta)
+    if n in tax.genericas:
+        return tax.genericas[n]
+    if n.endswith(" music") and n[:-6].strip() in tax.genericas:
+        return tax.genericas[n[:-6].strip()]
+    if por_cadena and nota.startswith("automático: género fuera de la taxonomía") and "→" in nota:
+        cadena = [c.strip() for c in nota.split(":", 2)[-1].split("→")]
+        if len(cadena) > 1 and normalizar(cadena[1]) in tax.genericas:
+            return tax.genericas[normalizar(cadena[1])]
+    return None
+
+
+def tipo_de(fila: dict, tax: Taxonomia, por_cadena: bool = True) -> tuple[str, str]:
+    """(tipo, familia) de una fila del mapeo. tipo ∈ subgenero | generica | ajeno | entidad | ruido | ninguno | pendiente
+    (data/clasificacion.yaml → mapeo.tipos). «familia» solo para «generica»."""
+    sub = fila.get("subgenero") or "pendiente"
+    if sub == "pendiente":
+        return "pendiente", ""
+    if sub != "ninguno":
+        return "subgenero", ""
+    nota = fila.get("nota") or ""
+    fam = generica_de(fila.get("etiqueta", ""), nota, tax, por_cadena)
+    if fam:
+        return "generica", fam
+    if nota.startswith("automático: género fuera de la taxonomía"):
+        return "ajeno", ""
+    if "no es un género musical" in nota:
+        return "entidad", ""
+    if fila.get("origen") == "regla":
+        return "ruido", ""
+    return "ninguno", ""
+
+
+def completar_mapeo(mapeo: dict, tax: Taxonomia) -> int:
+    """Rellena tipo, familia y confianza de las filas (idempotente; las de origen «manual» no se tocan). → filas cambiadas.
+    La confianza solo se escribe donde está medida (clasificacion.yaml → mapeo.confianza_por_origen); si no, queda vacía."""
+    cfg = tax.politica.get("mapeo") or {}
+    por_cadena = bool(cfg.get("generica_por_cadena_wikidata", True))
+    conf = cfg.get("confianza_por_origen") or {}
+    cambios = 0
+    for n, f in mapeo.items():
+        if f.get("origen") == "manual" and f.get("tipo"):
+            continue
+        tipo, fam = tipo_de(f, tax, por_cadena)
+        nueva = f.get("confianza", "")
+        if not nueva:
+            if tipo == "generica" and normalizar(f.get("etiqueta", "")) in tax.genericas:
+                nueva = conf.get("taxonomia", "")
+            elif tipo in ("subgenero", "ajeno", "entidad", "ruido", "ninguno") and f.get("origen") in conf:
+                nueva = conf[f["origen"]]
+        try:
+            nueva = "" if nueva == "" else f"{float(nueva):g}"
+        except ValueError:
+            nueva = ""
+        if (f.get("tipo"), f.get("familia", ""), f.get("confianza", "")) != (tipo, fam, nueva):
+            f["tipo"], f["familia"], f["confianza"] = tipo, fam, nueva
+            cambios += 1
+    return cambios
+
+
+def reabrir_baja_confianza(mapeo: dict, minimo: float) -> int:
+    """N9.102-2.2: lo que respondió el LLM con confianza menor que `minimo` vuelve a «pendiente» para rehacerse."""
+    n = 0
+    for f in mapeo.values():
+        try:
+            c = float(f.get("confianza") or "")
+        except ValueError:
+            continue
+        if f.get("origen") == "llm" and f["subgenero"] != "pendiente" and c < minimo:
+            f.update({"subgenero": "pendiente", "tipo": "pendiente", "familia": "", "confianza": "", "origen": "",
+                      "nota": "rehacer: confianza del LLM menor de %g" % minimo})
+            n += 1
+    return n
+
+
 def reabrir_ninguno_wikidata(mapeo: dict, cfg: dict, hoy: dt.date) -> int:
     """T-M3: una respuesta negativa de Wikidata no es definitiva: pasados `reintento_ninguno_wikidata_dias` vuelve a
     «pendiente», como mucho `reintento_ninguno_maximo` por ejecución (las más viejas primero). Las de origen «regla» no."""
@@ -196,6 +277,9 @@ def main(args: list[str] | None = None) -> int:
     p = ruta(config["rutas"]["mapeo_etiquetas"])
     mapeo = cargar_mapeo(p)
     hoy = dt.date.today().isoformat()
+    rebajadas = reabrir_baja_confianza(mapeo, float((tax.politica.get("mapeo") or {}).get("rehacer_bajo", 0)))
+    if rebajadas:
+        print(f"Confianza baja del LLM: {rebajadas} respuestas vuelven a pendiente para rehacerse")
     reabiertas = reabrir_ninguno_wikidata(mapeo, (config.get("mapear") or {}), dt.date.today())
     if reabiertas:
         print(f"Reintento escalonado: {reabiertas} «ninguno» de Wikidata con respuesta vieja vuelven a pendiente")
@@ -265,6 +349,7 @@ def main(args: list[str] | None = None) -> int:
         if hechas % 50 == 0:
             guardar_mapeo(p, mapeo)
             print(f"  {hechas}/{len(pend)} etiquetas", flush=True)
+    completar_mapeo(mapeo, tax)          # tipo / familia / confianza de lo recién resuelto
     guardar_mapeo(p, mapeo)
     quedan = sum(1 for v in mapeo.values() if v["subgenero"] == "pendiente")
     print(f"Etiquetas resueltas: {hechas} ({con_sub} a un subgénero) · sin respuesta: {sin_respuesta} · pendientes: {quedan}")

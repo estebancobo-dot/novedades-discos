@@ -30,7 +30,30 @@ fluidez_pasos_pintado_max: 3         # cambios del nº de tarjetas hasta el list
 fluidez_scroll_250_pct_min: 15       # % de portadas visibles pintadas a 250 ms de un scroll rápido (8 × 1.000 px en 0,9 s); medido 67 (antes 33)
 fluidez_scroll_1s_pct_min: 90        # … a 1 s
 fluidez_scroll_3s_pct_min: 100       # … a 3 s
-fluidez_scroll_kb_max: 1100          # KB de portadas bajadas durante ese scroll (medido 792; antes 3.088)
+fluidez_scroll_kb_max: 1500          # KB de portadas bajadas durante ese scroll (N9.91: banda ancha como el «lazy» nativo; medido 1.419, con la banda estrecha 765 pero portadas tardías; antes de N9.94 3.088)
 fluidez_loaf_ms_max: 300             # Long Animation Frame máximo por acción (cerrar ficha, abrir artista, volver; medido 70–130)
-fluidez_ficha_portada_ms_max: 400    # tras tocar una tarjeta, la portada de la ficha está pintada (medido 140–190; antes 276)
+fluidez_ficha_portada_ms_max: 500    # tras tocar una tarjeta, la portada de la ficha está pintada (medido 140–422 según las descargas de la lista en curso; antes 276)
 fluidez_evento_ms_max: 200           # el clic más lento (Event Timing; «bueno» de INP)
+
+# N9.91: lo que ve quien se desplaza a ritmo normal (1.200 px/s, 3,3 s). Con el cargador de 40 % y 150 ms de N9.94 medido 7 % y 194 ms (en red de 400 ms de latencia, 31 % y 400 ms); ahora 0 y 0.
+fluidez_scroll_normal_sin_pintar_pct_max: 2     # % del tiempo con portadas a la vista aún sin pintar
+fluidez_scroll_normal_espera_ms_max: 100        # tiempo máximo seguido con alguna portada visible sin pintar
+fluidez_en_blanco_max: 0                        # fotogramas con la lista vacía mientras se desplaza
+
+# N9.102-4.1 (W1): presupuesto de la primera pantalla y del DOM, medido por tests/e2e/fluidez.cjs (móvil 412 px, CPU ×4, 4G; KB = los que bajan de verdad hasta ver las
+# primeras tarjetas, sin comprimir las imágenes simuladas: se cuenta lo que pesan las de verdad según su ancho y formato). El objetivo es el de docs/web.md «N9.102-4» §4.
+# Medido el 13-dic-2026 (local, datos de la rama datos) ANTES de W4 (primera.json): primera pantalla 554 KB (517 KB de red: inicio.json comprimido ≈ 400 KB + código + CSS; 37 KB de portadas),
+# porque la web aún baja todo el índice de inicio. Mientras W4 no esté hecha, el tope no se puede exigir en verde: `fluidez_primera_pantalla_kb_max` lleva el objetivo (150) y
+# `fluidez_primera_pantalla_kb_hoy` el límite que sí se exige (empeorar lo medido falla); al hacer W4 se borra `_hoy` y se exige 150.
+fluidez_primera_pantalla_kb_max: 150
+fluidez_primera_pantalla_kb_hoy: 700
+fluidez_nodos_3_scrolls_max: 1500         # elementos de #contenido tras 3 desplazamientos de una pantalla (objetivo de W7, «ventana de tarjetas»)
+fluidez_nodos_3_scrolls_hoy: 4000         # exigido hoy (medido 13-dic: 3.539 elementos con 186 tarjetas); baja a 1.500 al hacer W7
+fluidez_imagen_kb_max: 120                # ninguna imagen del recorrido pesa más (las simuladas pesan según ancho/formato; las propias, su tamaño real)
+fluidez_hosts_imagen_max: 0               # peticiones de imagen a un host que no está en `imagen_hosts` (W2)
+# N9.102-4.2 (W2): hosts de los que la web puede pedir portadas. Cualquier otro (revistas: americana-uk.com pesó 836 KB en una portada) solo se enseña si hay copia propia reducida
+# (img/ext/<hash>.jpg, scraper/portadas.py); si no, el disco sale sin portada. Una entrada con «.» delante vale para todo el dominio. Lo lee scraper/web.py (escribe `hosts_imagen`
+# en el índice), site/app.js (cierre en el navegador) y tests/e2e/fluidez.cjs (falla si aparece un host nuevo); tests/test_hosts_imagen.py comprueba que el respaldo de app.js coincide.
+imagen_hosts: [cdn-images.dzcdn.net, coverartarchive.org, .bcbits.com, .mzstatic.com]
+fluidez_buscador_ms_max: 200              # buscador con un caso con resultados (artista que existe), con el índice ya cargado: de escribir a ver sugerencias y de Intro a ver el resultado
+fluidez_buscador_resultados_min: 1        # y la búsqueda devuelve al menos una tarjeta

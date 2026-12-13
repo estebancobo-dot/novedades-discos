@@ -12,6 +12,8 @@ Una fase que guarde cachés en memoria solo tiene que hacer, una vez:
     registrar(lambda: guardar_json(ruta, cache))"""
 from __future__ import annotations
 
+import atexit
+import json
 import os
 import runpy
 import signal
@@ -39,11 +41,27 @@ def vaciar_todo(tope_seg: float) -> int:
                 hechos.append(f)
             except Exception as e:                      # noqa: BLE001  (parar bien importa más que un vaciado fallido)
                 print(f"(punto de control: un vaciado falló: {type(e).__name__}: {e})", flush=True)
+        try:                                            # N9.102-P3: el fichero del almacén (SQLite WAL) queda completo por sí solo
+            from . import almacen
+            almacen.checkpoint_todos()
+        except Exception as e:                          # noqa: BLE001
+            print(f"(punto de control: checkpoint del almacén falló: {type(e).__name__}: {e})", flush=True)
 
     hilo = threading.Thread(target=tarea, daemon=True)
     hilo.start()
     hilo.join(tope_seg)
     return len(hechos)
+
+
+def preparar_copia(config: dict | None = None) -> bool:
+    """N9.102-P3: antes de que el orquestador meta el fichero del almacén en un commit: pasa su WAL al fichero principal (checkpoint
+    TRUNCATE desde otra conexión, sin parar a la fase que lo tiene abierto). Un SQLite en modo WAL copiado a secas puede perder lo
+    último que está en el `-wal`. Devuelve si había fichero y se pudo."""
+    from . import almacen
+    from .config import cargar_config, ruta
+    config = config if config is not None else cargar_config()
+    p = ruta((config.get("rutas") or {}).get("almacen") or "data/novedades.db")
+    return almacen.checkpoint_fichero(p)
 
 
 def _config_parada() -> tuple[int, float]:
@@ -68,8 +86,44 @@ def instalar_manejador() -> None:
     signal.signal(signal.SIGTERM, al_recibir_term)
 
 
+def instalar_metricas(destino: str) -> None:
+    """Modo humo: al acabar la fase (o al pararla) deja en `destino` las peticiones de cada web que hicieron sus `Navegador`
+    (red / caché / 304 / errores). No cambia nada del comportamiento: solo recuerda las instancias y suma sus contadores."""
+    from . import http
+    instancias: list = []
+    original = http.Navegador.__init__
+
+    def con_registro(self, *a, **k):
+        original(self, *a, **k)
+        instancias.append(self)
+
+    http.Navegador.__init__ = con_registro
+
+    def volcar() -> None:
+        hosts: dict[str, dict[str, int]] = {}
+        for nav in instancias:
+            for host, c in list(getattr(nav, "contadores", {}).items()):
+                h = hosts.setdefault(host, {})
+                for k, v in c.items():
+                    h[k] = h.get(k, 0) + v
+        try:
+            tmp = destino + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump({"hosts": hosts, "peticiones": sum(getattr(n, "peticiones", 0) for n in instancias)}, f)
+            os.replace(tmp, destino)
+        except OSError:
+            pass
+
+    atexit.register(volcar)
+    registrar(volcar)
+
+
 def ejecutar(modulo: str, args: list[str]) -> None:
     instalar_manejador()
+    from . import almacen
+    almacen.registrar_atexit()                           # al terminar la fase: checkpoint y cierre de los almacenes abiertos
+    if os.environ.get("NOVEDADES_METRICAS_FASE"):
+        instalar_metricas(os.environ["NOVEDADES_METRICAS_FASE"])
     sys.argv = [modulo.replace(".", "/") + ".py", *args]
     runpy.run_module(modulo, run_name="__main__", alter_sys=True)
 

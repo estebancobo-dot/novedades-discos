@@ -1,7 +1,10 @@
 """Enriquecimiento con MusicBrainz (API pública, 1 petición/s) y Cover Art Archive.
 
-Se guarda un resumen de cada consulta en data/cache/musicbrainz.json para no
-repetirla en ejecuciones futuras (la Action semanal reutiliza esa caché)."""
+Se guarda un resumen de cada consulta para no repetirla en ejecuciones futuras (la Action semanal reutiliza esa caché).
+N9.102-P3: la caché vive en la tabla `cache` del almacén SQLite (espacio `musicbrainz`; `guardar()` escribe solo lo que cambió, ya no
+reescribe 26 MB). Con `almacen.activo: false` (o un `nav` sin almacén) sigue en data/cache/musicbrainz.json como antes. La primera vez,
+el JSON antiguo se importa y deja de leerse. «No encontrado» no caduca por días si se buscó con el índice del volcado cargado:
+vale hasta que cambie el volcado (`volcado` en la entrada)."""
 from __future__ import annotations
 
 import datetime as dt
@@ -9,9 +12,12 @@ import json
 import os
 import re
 import threading
+import time
 import urllib.parse
 from collections import Counter
 
+from . import almacen as _almacen
+from . import cache_almacen as _ca
 from .http import Bloqueado, Navegador, guardar_json
 from .util import dias_escalonados, normalizar, similitud
 
@@ -28,10 +34,21 @@ def _mismo_apellido_e_inicial(a: str, b: str) -> bool:
     return len(x) >= 2 and len(y) >= 2 and x[-1] == y[-1] and x[0][0] == y[0][0]
 
 
+def _serializar(v) -> str:
+    return json.dumps(v, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
 class MusicBrainz:
     def __init__(self, nav: Navegador, ruta_cache: str, umbral: float = 0.86, dias_reintento: int = 10,
-                 dispersion_dias: int = 0):
+                 dispersion_dias: int = 0, factor_reintento_max: int = 1, local=None, max_llamadas: int = 0):
         self.dias_reintento = dias_reintento
+        # N9.81-H: cada «no encontrado» seguido de otro duplica la espera (10-20 días, 20-40, 40-80…) hasta ×factor_reintento_max;
+        # 1 = como antes. `intentos` es una clave nueva y opcional: las entradas guardadas sin ella cuentan como 1.
+        self.factor_reintento_max = max(1, int(factor_reintento_max))
+        self.local = local                  # índice local del volcado (volcado_mb.Indice) o None: se mira ANTES de la API
+        self.desde_local = 0
+        self.max_llamadas = max_llamadas    # modo humo: tope de llamadas reales por ejecución (0 = sin tope)
+        self.seg_en_get = 0.0               # tiempo total dentro de nav.get (espera de intervalo + red + reintentos), sumado de todos los hilos
         self.dispersion_dias = dispersion_dias          # caducidad de «no encontrado» = dias_reintento + 0..dispersion (fija por disco)
         self.nav = nav
         self.ruta = ruta_cache
@@ -42,11 +59,23 @@ class MusicBrainz:
         self.desde_cache = 0        # las que se contestaron con la caché HTTP
         self._candado = threading.Lock()
         self.bloqueado = None
-        if os.path.exists(ruta_cache):
+        # P3: versión del volcado cuyo índice está cargado (None = sin volcado: «no encontrado» caduca por días, como siempre)
+        self.volcado_id = getattr(local, "version", None) if local else None
+        self._alm_ruta = getattr(nav, "almacen_ruta_mb", None)
+        self._almacen = None
+        self._huellas: dict[str, int] = {}
+        self.creditos_pendientes = 0      # N9.100: discos ya completados a los que aún se piden los créditos (lo fija enriquecer)
+        if self._alm_ruta:
+            self._almacen = _ca.abrir_mb(self._alm_ruta, ruta_cache)
+            self.cache = self._almacen.cache_todo(_ca.NS_MB)
+            self._huellas = {k: hash(_serializar(v)) for k, v in self.cache.items()}
+        elif os.path.exists(ruta_cache):
             with open(ruta_cache, encoding="utf-8") as f:
                 self.cache = json.load(f)
 
     def guardar(self):
+        if self._almacen is not None:
+            return self._guardar_almacen()
         os.makedirs(os.path.dirname(self.ruta), exist_ok=True)
         for _ in range(5):      # otro hilo puede estar completando una entrada justo ahora
             try:
@@ -55,9 +84,33 @@ class MusicBrainz:
             except RuntimeError:
                 continue
 
+    def _guardar_almacen(self) -> int:
+        """Escribe en una transacción SOLO las entradas nuevas o cambiadas (completar() modifica entradas ya guardadas) y pasa el WAL al
+        fichero principal. Un corte a mitad deja la caché como estaba en el último guardado. Devuelve cuántas escribió."""
+        for _ in range(5):      # otro hilo puede estar completando una entrada justo ahora
+            try:
+                cambios, huellas = {}, {}
+                for k, v in list(self.cache.items()):
+                    h = hash(_serializar(v))
+                    if self._huellas.get(k) != h:
+                        cambios[k], huellas[k] = v, h
+                break
+            except RuntimeError:
+                continue
+        else:
+            return 0
+        if cambios:
+            self._almacen.cache_poner_muchos(_ca.NS_MB, cambios)
+            self._huellas.update(huellas)
+        self._almacen.checkpoint("PASSIVE")
+        return len(cambios)
+
     def _json(self, ruta: str) -> dict | None:
         if self.bloqueado:
             return None
+        if self.max_llamadas and self.llamadas_reales >= self.max_llamadas:
+            return None                     # tope alcanzado (modo humo): como un fallo de red, no se guarda nada
+        t0 = time.time()
         try:
             r = self.nav.get(API + ruta, usar_cache=True, acepta="application/json")
         except Bloqueado as e:
@@ -66,6 +119,7 @@ class MusicBrainz:
         except ConnectionError:
             return None
         with self._candado:
+            self.seg_en_get += time.time() - t0
             self.consultas += 1
             if r.desde_cache:
                 self.desde_cache += 1
@@ -85,14 +139,19 @@ class MusicBrainz:
         k = f"rg:{normalizar(artista)}|{normalizar(titulo)}"
         res = self.cache.get(k)
         if res is not None and "no_encontrado" in res:
-            dias = (dt.date.today() - dt.date.fromisoformat(res["no_encontrado"])).days
-            if dias >= dias_escalonados(self.dias_reintento, self.dispersion_dias, k):
+            if not self._no_encontrado_vigente(res, k):
+                previos = int(res.get("intentos") or 1)
                 res = None
+            else:
+                previos = 0
+        else:
+            previos = 0
         if res is None:
             res = self._buscar(artista, titulo)
             if res is None:          # error de red o bloqueo: no se guarda
                 return None
-            self.cache[k] = res or {"no_encontrado": dt.date.today().isoformat()}
+            self.cache[k] = res or {"no_encontrado": dt.date.today().isoformat(), "intentos": previos + 1,
+                                    **({"volcado": self.volcado_id} if self.volcado_id else {})}
         if "no_encontrado" in res:
             res = {}
         if not res and intercambiable:
@@ -101,12 +160,31 @@ class MusicBrainz:
             self.completar(res)
         return res or None
 
+    def _no_encontrado_vigente(self, res: dict, k: str) -> bool:
+        """¿Sigue valiendo un «no encontrado»? Si se buscó con el índice de un volcado, vale hasta que cambie el volcado (no caduca por
+        días); si no, la regla de siempre: días + dispersión fija por clave, × el nº de intentos hasta `factor_reintento_max`."""
+        v = res.get("volcado")
+        if v is not None:
+            return self.volcado_id is None or v == self.volcado_id
+        dias = (dt.date.today() - dt.date.fromisoformat(res["no_encontrado"])).days
+        factor = min(2 ** (int(res.get("intentos") or 1) - 1), self.factor_reintento_max)
+        return dias < dias_escalonados(self.dias_reintento, self.dispersion_dias, k) * factor
+
     def completar(self, res: dict) -> dict:
-        """Añade sellos, pistas, idioma, enlaces y portada (una consulta más)."""
+        """Añade sellos, pistas, idioma, enlaces, créditos y portada (una consulta más). Un disco ya completado sin
+        `creditos` (guardado antes de N9.100) los pide una vez, con tope `creditos_por_ejecucion` por carga."""
         if res.get("rg") and "release" not in res:
             extra = self._releases(res["rg"])
             if extra is not None:
                 res.update(extra)
+        elif res.get("rg") and res.get("release") and "creditos" not in res:
+            with self._candado:
+                hay = self.creditos_pendientes > 0
+                self.creditos_pendientes -= 1 if hay else 0
+            if hay:
+                extra = self._releases(res["rg"])
+                if extra is not None:
+                    res["creditos"] = extra["creditos"]
         return res
 
     def _elegir(self, grupos: list[dict], artista: str, titulo: str) -> tuple[dict | None, float]:
@@ -127,7 +205,33 @@ class MusicBrainz:
                 mejor, puntos = rg, p
         return mejor, puntos
 
+    def _resultado(self, mejor: dict, puntos: float) -> dict:
+        return {
+            "rg": mejor["id"],
+            "titulo": mejor.get("title"),
+            "artista": "".join((a.get("name") or "") + (a.get("joinphrase") or "") for a in mejor.get("artist-credit", [])),
+            "artistas_id": [a["artist"]["id"] for a in mejor.get("artist-credit", []) if a.get("artist")],
+            "tipo": mejor.get("primary-type"),
+            "tipos_secundarios": mejor.get("secondary-types", []),
+            "primera_fecha": mejor.get("first-release-date"),
+            "puntuacion": round(puntos, 3),
+        }
+
+    def _buscar_local(self, artista: str, titulo: str) -> dict | None:
+        """Solo aciertos: si el índice del volcado tiene el disco y supera la misma similitud, no se llama a la API. Si no está,
+        se sigue a la API (el índice puede ser parcial o antiguo, así que un fallo local nunca cuenta como «no encontrado»)."""
+        if not self.local:
+            return None
+        mejor, puntos = self._elegir(self.local.candidatos(artista, titulo), artista, titulo)
+        if not mejor:
+            return None
+        self.desde_local += 1
+        return self._resultado(mejor, puntos)
+
     def _buscar(self, artista: str, titulo: str) -> dict | None:
+        hallado = self._buscar_local(artista, titulo)
+        if hallado:
+            return hallado
         q = f'releasegroup:"{_esc(titulo)}" AND artist:"{_esc(artista)}"'
         d = self._json("release-group/?fmt=json&limit=8&query=" + urllib.parse.quote(q))
         if d is None:
@@ -143,20 +247,10 @@ class MusicBrainz:
                 mejor, puntos = self._elegir(d2.get("release-groups", []), artista, titulo)
         if not mejor:
             return {}
-        res = {
-            "rg": mejor["id"],
-            "titulo": mejor.get("title"),
-            "artista": "".join((a.get("name") or "") + (a.get("joinphrase") or "") for a in mejor.get("artist-credit", [])),
-            "artistas_id": [a["artist"]["id"] for a in mejor.get("artist-credit", []) if a.get("artist")],
-            "tipo": mejor.get("primary-type"),
-            "tipos_secundarios": mejor.get("secondary-types", []),
-            "primera_fecha": mejor.get("first-release-date"),
-            "puntuacion": round(puntos, 3),
-        }
-        return res
+        return self._resultado(mejor, puntos)
 
     def _releases(self, rg: str) -> dict | None:
-        d = self._json(f"release?release-group={rg}&inc=labels+media+url-rels&fmt=json&limit=50")
+        d = self._json(f"release?release-group={rg}&inc=labels+media+url-rels+artist-rels&fmt=json&limit=50")
         if d is None:
             return None
         rels = d.get("releases", [])
@@ -173,6 +267,7 @@ class MusicBrainz:
                 url = (u.get("url") or {}).get("resource")
                 if url:
                     enlaces.setdefault(_servicio(url), url)
+        creditos = creditos_de(elegido.get("relations") or [])
         portada = any((r.get("cover-art-archive") or {}).get("front") for r in rels)
         return {
             "release": elegido.get("id"),
@@ -182,6 +277,7 @@ class MusicBrainz:
             "sellos": sellos,
             "pistas": pistas,
             "enlaces": enlaces,
+            "creditos": creditos,       # N9.100: [] = consultado y sin créditos (no se vuelve a pedir)
             "portada": f"https://coverartarchive.org/release-group/{rg}/front-250" if portada else None,
         }
 
@@ -206,6 +302,32 @@ class MusicBrainz:
                 res["enlaces"].setdefault(_servicio(url), url)
         self.cache[k] = res
         return res
+
+
+ROLES_CREDITOS = {"producer": "productor", "co-producer": "productor", "executive producer": "productor ejecutivo",
+                  "engineer": "ingeniero", "recording": "grabación", "mix": "mezcla", "mastering": "masterización",
+                  "performer": "intérprete", "vocal": "voz", "instrument": "instrumento", "arranger": "arreglos",
+                  "composer": "compositor", "writer": "autor", "lyricist": "letrista", "conductor": "director",
+                  "orchestrator": "orquestación", "remixer": "remezcla", "audio": "audio", "balance": "balance",
+                  "sound": "sonido", "programming": "programación", "design/illustration": "ilustración",
+                  "photography": "fotografía", "art direction": "dirección de arte", "artists and repertoire": "A&R"}
+
+
+def creditos_de(relaciones: list[dict], maximo: int = 40) -> list[dict]:
+    """Créditos del disco (productor, músicos…) de las relaciones de artista de su edición en MusicBrainz:
+    [{r: rol, n: nombre, m: mbid, a: [instrumentos o detalles]}]. Sin relaciones, lista vacía (nunca se inventa)."""
+    res, vistos = [], set()
+    for r in relaciones:
+        a, t = r.get("artist") or {}, r.get("type")
+        if not a.get("id") or t not in ROLES_CREDITOS:
+            continue
+        attrs = [x for x in r.get("attributes") or [] if x]
+        k = (t, a["id"], tuple(attrs))
+        if k in vistos:
+            continue
+        vistos.add(k)
+        res.append({kk: v for kk, v in {"r": t, "n": a.get("name"), "m": a["id"], "a": attrs}.items() if v})
+    return res[:maximo]
 
 
 def _servicio(url: str) -> str:

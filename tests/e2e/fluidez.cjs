@@ -12,6 +12,9 @@ const args = process.argv.slice(2);
 const opt = (n, d) => { const i = args.indexOf(n); return i < 0 ? d : (args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : true); };
 const RAIZ = path.resolve(args[0] && !args[0].startsWith('--') ? args[0] : path.join(__dirname, '../../site'));
 const URL_EXTERNA = opt('--url', null), REAL = !!opt('--real', false), VECES = +opt('--veces', 3), SALIDA = opt('--json', null);
+// N9.102-4.2 (W2): hosts de imagen permitidos (data/presupuesto_rendimiento.yaml → imagen_hosts; «.» delante = todo el dominio)
+const HOSTS_OK = (() => { const m = fs.readFileSync(path.join(__dirname, '../../data/presupuesto_rendimiento.yaml'), 'utf8').match(/^imagen_hosts:\s*\[([^\]]*)\]/m); return m ? m[1].split(',').map(x => x.trim().toLowerCase()).filter(Boolean) : []; })();
+const hostOk = u => { try { const h = new URL(u).hostname.toLowerCase(); return HOSTS_OK.some(x => x.startsWith('.') ? h.endsWith(x) : h === x); } catch (e) { return false; } };
 const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json', '.xml': 'application/xml' };
 // perfil de red de las portadas (4G de Lighthouse): 9 Mbit/s y 100 ms de ida y vuelta
 const BW = 9e6 / 8, RTT = 100;
@@ -104,17 +107,19 @@ function analizar(frames) {
 
   async function abrir(red4g) {
     const ctx = await b.newContext({ viewport: { width: 412, height: 780 }, deviceScaleFactor: 2.625, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block' });
-    const cov = { n: 0, kb: 0, lista: [] }, pipe = { libre: 0 };
+    const cov = { n: 0, kb: 0, lista: [], hostsMalos: new Set(), imgMaxKb: 0, imgMax: '' }, pipe = { libre: 0 };
+    const pesada = (kb, u) => { if (kb > cov.imgMaxKb) { cov.imgMaxKb = kb; cov.imgMax = u.slice(-60); } };
     if (!REAL) await ctx.route(u => !/^https?:\/\/(localhost|127\.0\.0\.1)/.test(u.href) && !URL_EXTERNA?.startsWith(u.origin), async r => {
       const rq = r.request();
       if (rq.resourceType() !== 'image') return r.abort().catch(() => {});
       const u = rq.url(), ext = /\.webp/.test(u) ? 'webp' : 'jpg', w = +((u.match(/\/(\d+)x\1/) || u.match(/front-(\d+)/) || [])[1]) || 250;
-      const kb = (KB[ext][w] || KB[ext][250]); cov.n++; cov.kb += kb; cov.lista.push(u.slice(-40));
+      const kb = (KB[ext][w] || KB[ext][250]); cov.n++; cov.kb += kb; cov.lista.push(u.slice(-40)); pesada(kb, u); if (!URL_EXTERNA && !hostOk(u)) cov.hostsMalos.add(new URL(u).hostname);
       const ahora = Date.now(), fin = Math.max(ahora + RTT, pipe.libre) + kb * 1024 / BW * 1000; pipe.libre = fin;
       await new Promise(x => setTimeout(x, fin - ahora));
       await r.fulfill({ status: 200, contentType: 'image/png', body: PNG, headers: { 'access-control-allow-origin': '*' } }).catch(() => {});
     });
     else ctx.on('request', rq => { if (rq.resourceType() === 'image' && !rq.url().startsWith(BASE)) { cov.n++; } });
+    ctx.on('response', async r => { try { if (r.request().resourceType() !== 'image' || !r.url().startsWith(BASE)) return; const n = +(r.headers()['content-length'] || 0) / 1024 || (await r.body()).length / 1024; pesada(Math.round(n), r.url()); } catch (e) {} });       // imágenes propias (img/…): su tamaño real
     await ctx.addInitScript(INSTRUMENTO);
     const p = await ctx.newPage(), c = await ctx.newCDPSession(p);
     await c.send('Emulation.setCPUThrottlingRate', { rate: 4 });
@@ -124,12 +129,16 @@ function analizar(frames) {
   const listo = (p, n = 20) => p.waitForFunction(m => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelectorAll('#contenido .tarjeta').length >= m, n, { timeout: 90000 });
   const recoger = async p => { const f = await p.evaluate(() => ({ frames: __f.frames.slice(), rec: __f.rec, recK: __f.recK, loafMax: __f.loafMax, cls: __f.cls, lcp: __f.lcp, fcp: __f.fcp, ev: __f.evMax, ficha: __f.ficha })); return { ...f, ...analizar(f.frames) }; };
 
-  const corridas = { carga_fria: [], recarga: [], navegacion: [], scroll_rapido: [] };
+  const corridas = { carga_fria: [], recarga: [], navegacion: [], scroll_rapido: [], scroll_normal: [], nodos: [], buscador: [] };
   for (let k = 0; k < VECES; k++) {
     // 1. carga en frío (4G) y 2. recarga
     { const { ctx, p, cov } = await abrir(true); const t0 = Date.now();
-      await p.goto(BASE, { waitUntil: 'commit' }); await listo(p); const ms = Date.now() - t0; await p.waitForTimeout(900);
-      const r = await recoger(p); corridas.carga_fria.push({ ...r, listo_ms: ms, portadas: cov.n, portadas_kb: cov.kb });
+      await p.goto(BASE, { waitUntil: 'commit' }); await listo(p); const ms = Date.now() - t0;
+      // N9.102-4.1: KB que han bajado hasta ver las primeras tarjetas (documento + recursos de la web; las portadas simuladas, por su peso medido según ancho y formato)
+      const redKb = await p.evaluate(() => { let b = performance.getEntriesByType('navigation')[0]?.transferSize || 0; for (const e of performance.getEntriesByType('resource')) if (e.initiatorType !== 'img') b += e.transferSize || 0; return Math.round(b / 1024); });
+      const primera = { red_kb: redKb, portadas_kb: cov.kb, total_kb: redKb + cov.kb };
+      await p.waitForTimeout(900);
+      const r = await recoger(p); corridas.carga_fria.push({ ...r, listo_ms: ms, portadas: cov.n, portadas_kb: cov.kb, primera, hostsMalos: [...cov.hostsMalos], imgMaxKb: cov.imgMaxKb, imgMax: cov.imgMax });
       cov.n = 0; cov.kb = 0; const t1 = Date.now();
       await p.reload({ waitUntil: 'commit' }); await listo(p); const ms2 = Date.now() - t1; await p.waitForTimeout(900);
       const r2 = await recoger(p); corridas.recarga.push({ ...r2, listo_ms: ms2, portadas: cov.n, portadas_kb: cov.kb });
@@ -162,6 +171,39 @@ function analizar(frames) {
       const r = await recoger(p);
       corridas.scroll_rapido.push({ pintadas_250ms_pct: cob[250], pintadas_1s_pct: cob[1000], pintadas_3s_pct: cob[3000], visibles: cob.vis250, portadas: cov.n, portadas_kb: cov.kb, loaf_ms: Math.round(r.loafMax) });
       await ctx.close(); }
+    // 5. N9.91: desplazamiento a ritmo NORMAL (1.200 px/s durante 3,3 s, como un dedo que lee). Lo que se ve es la fracción del tiempo con portadas a la vista aún sin pintar
+    //    (con el cargador de 40 % y 150 ms de N9.94 salía 15–31 %; con el «lazy» nativo y con el actual, 0) y el tiempo máximo que una portada visible espera.
+    { const { ctx, p, c, cov } = await abrir(false); await p.goto(BASE); await listo(p, 60); await p.waitForTimeout(2500);
+      await p.evaluate(() => { scrollTo(0, 0); }); await p.waitForTimeout(500); await p.evaluate(() => __f.reset());
+      const ini = Date.now(); let ult = ini; while (Date.now() - ini < 3300) { await new Promise(r => setTimeout(r, 16)); const a = Date.now(), dt = (a - ult) / 1000; ult = a; await c.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 200, y: 400, deltaX: 0, deltaY: 1200 * dt }); }
+      await p.waitForTimeout(1500);
+      const r = await recoger(p); let sinT = 0, visT = 0, racha = 0, rachaMax = 0;
+      for (let i = 0; i < r.frames.length - 1; i++) { const f = r.frames[i], dt = r.frames[i + 1].t - f.t; sinT += (f.vis - f.pint) * dt; visT += f.vis * dt; if (f.vis > f.pint) { racha += dt; rachaMax = Math.max(rachaMax, racha); } else racha = 0; }
+      corridas.scroll_normal.push({ sin_pintar_pct: visT ? Math.round(100 * sinT / visT) : 0, espera_max_ms: Math.round(rachaMax), en_blanco: Math.max(...r.frames.map(f => f.n === 0 ? 1 : 0)) });
+      await ctx.close(); }
+    // 6. N9.102-4.1: nodos del documento tras 3 desplazamientos de una pantalla, y la mayor imagen y los hosts de imagen de todo el recorrido
+    { const { ctx, p, cov } = await abrir(false); await p.goto(BASE); await listo(p, 60); await p.waitForTimeout(1500);
+      const ini = await p.evaluate(() => document.getElementsByTagName('*').length);
+      for (let i = 0; i < 3; i++) { await p.evaluate(() => scrollBy(0, innerHeight)); await p.waitForTimeout(900); }
+      const nodos = await p.evaluate(() => ({ doc: document.getElementsByTagName('*').length, contenido: document.querySelectorAll('#contenido *').length, tarjetas: document.querySelectorAll('#contenido .tarjeta').length }));
+      corridas.nodos.push({ ini, ...nodos, hostsMalos: [...cov.hostsMalos], imgMaxKb: cov.imgMaxKb, imgMax: cov.imgMax });
+      await ctx.close(); }
+    // 7. N9.102-4.1: el buscador con un caso CON resultados. Con el índice ya cargado (como la segunda búsqueda de una visita) se mide desde que se escribe hasta ver sugerencias
+    //    y desde Intro hasta ver las tarjetas del resultado; la primera búsqueda (que baja los años enteros) se mide aparte como «fría».
+    { const { ctx, p } = await abrir(false); await p.goto(BASE); await listo(p, 60); await p.waitForTimeout(1200);
+      const q = await p.evaluate(() => { const c = {}; for (const d of DATOS.discos) c[d.artista] = (c[d.artista] || 0) + 1; return Object.entries(c).filter(([a]) => a.length >= 5 && !/\d/.test(a)).sort((a, b) => b[1] - a[1])[0][0]; });
+      const medir = async texto => p.evaluate(async v => {
+        const caja = document.querySelector('#q'), t0 = performance.now(); caja.focus(); caja.value = v; caja.dispatchEvent(new Event('input', { bubbles: true }));
+        let sug = null; while (performance.now() - t0 < 30000) { await new Promise(r => requestAnimationFrame(r)); if (document.querySelectorAll('#sugerencias li').length) { sug = performance.now() - t0; break; } }
+        const t1 = performance.now(); caja.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+        let res = null; while (performance.now() - t1 < 30000) { await new Promise(r => requestAnimationFrame(r)); if (document.querySelectorAll('#contenido .tarjeta, #contenido .discografia li').length && document.querySelector('#contenido .a-nombre, #contenido [data-seccion=resultados]')) { res = performance.now() - t1; break; } }
+        return { sugerencias_ms: sug === null ? 99999 : Math.round(sug), resultado_ms: res === null ? 99999 : Math.round(res), n: document.querySelectorAll('#contenido .tarjeta').length };
+      }, texto);
+      const fria = await medir(q);                   // la primera búsqueda: baja el índice completo
+      await p.evaluate(() => { document.querySelector('#q').value = ''; irSeccion('novedades'); }); await p.waitForTimeout(1500);
+      const caliente = await medir(q);
+      corridas.buscador.push({ q, fria, caliente });
+      await ctx.close(); }
   }
   // resumen: mediana en lo que depende del reloj; el peor caso en los contadores
   const M = (xs, c) => mediana(xs.map(x => x[c])), X = (xs, c) => Math.max(...xs.map(x => x[c])), N = (xs, c) => Math.min(...xs.map(x => x[c]));
@@ -174,6 +216,14 @@ function analizar(frames) {
     volver_recreadas: X(nv, 'volver_recreadas'), volver_destellos: X(nv, 'volver_destellos'), volver_loaf_ms: M(nv, 'volver_loaf_ms'), volver_rotas: X(nv, 'volver_rotas'), evento_max_ms: M(nv, 'evento_max_ms') };
   E.scroll_rapido = { pintadas_250ms_pct: N(sc, 'pintadas_250ms_pct'), pintadas_1s_pct: N(sc, 'pintadas_1s_pct'), pintadas_3s_pct: N(sc, 'pintadas_3s_pct'), visibles: M(sc, 'visibles'),
     portadas_pedidas: M(sc, 'portadas'), portadas_kb: M(sc, 'portadas_kb'), loaf_ms: M(sc, 'loaf_ms') };
+  E.scroll_normal = { sin_pintar_pct: X(corridas.scroll_normal, 'sin_pintar_pct'), espera_max_ms: X(corridas.scroll_normal, 'espera_max_ms'), en_blanco: X(corridas.scroll_normal, 'en_blanco') };
+  E.primera_pantalla = { kb: M(cf.map(x => x.primera), 'total_kb'), red_kb: M(cf.map(x => x.primera), 'red_kb'), portadas_kb: M(cf.map(x => x.primera), 'portadas_kb') };
+  E.dom = { nodos_documento_inicial: M(corridas.nodos, 'ini'), nodos_documento_tras_3_scrolls: X(corridas.nodos, 'doc'), nodos_contenido_tras_3_scrolls: X(corridas.nodos, 'contenido'), tarjetas_tras_3_scrolls: X(corridas.nodos, 'tarjetas') };
+  const malos = [...new Set([...cf, ...corridas.nodos].flatMap(x => x.hostsMalos))];
+  const pes = [...cf, ...corridas.nodos].sort((a, b) => b.imgMaxKb - a.imgMaxKb)[0];
+  E.imagenes = { mayor_kb: pes.imgMaxKb, mayor: pes.imgMax, hosts_no_permitidos: malos };
+  E.buscador = { consulta: corridas.buscador[0]?.q, sugerencias_caliente_ms: mediana(corridas.buscador.map(x => x.caliente.sugerencias_ms)), resultado_caliente_ms: mediana(corridas.buscador.map(x => x.caliente.resultado_ms)),
+    tarjetas: Math.min(...corridas.buscador.map(x => x.caliente.n)), sugerencias_fria_ms: mediana(corridas.buscador.map(x => x.fria.sugerencias_ms)), resultado_fria_ms: mediana(corridas.buscador.map(x => x.fria.resultado_ms)) };
   R.crudo = corridas;
   await b.close(); if (srv) srv.close();
 
@@ -193,13 +243,25 @@ function analizar(frames) {
     ['fluidez_scroll_1s_pct_min', E.scroll_rapido.pintadas_1s_pct, 'min', '% de portadas visibles pintadas a 1 s'],
     ['fluidez_scroll_3s_pct_min', E.scroll_rapido.pintadas_3s_pct, 'min', '% de portadas visibles pintadas a 3 s'],
     ['fluidez_scroll_kb_max', E.scroll_rapido.portadas_kb, 'max', 'KB de portadas bajadas en el scroll rápido'],
+    ['fluidez_scroll_normal_sin_pintar_pct_max', E.scroll_normal.sin_pintar_pct, 'max', '% del tiempo con portadas a la vista sin pintar al desplazarse a ritmo normal'],
+    ['fluidez_scroll_normal_espera_ms_max', E.scroll_normal.espera_max_ms, 'max', 'tiempo máximo seguido con alguna portada visible sin pintar al desplazarse a ritmo normal (ms)'],
+    ['fluidez_en_blanco_max', E.scroll_normal.en_blanco, 'max', 'fotogramas con la lista vacía (en blanco) al desplazarse'],
     ['fluidez_loaf_ms_max', Math.max(E.navegacion.cerrar_loaf_ms, E.navegacion.volver_loaf_ms, E.navegacion.artista_loaf_ms), 'max', 'LoAF máximo por acción (ms)'],
     ['fluidez_ficha_portada_ms_max', E.navegacion.ficha_portada_pintada_ms, 'max', 'ficha: portada pintada tras el toque (ms)'],
     ['fluidez_evento_ms_max', E.navegacion.evento_max_ms, 'max', 'clic más lento (Event Timing, ms)'],
+    // N9.102-4.1 (W1): objetivo de docs/web.md «N9.102-4»; mientras W4/W7 no estén, se exige `_hoy` (no empeorar) y el objetivo se avisa
+    ['fluidez_primera_pantalla_kb_max', E.primera_pantalla.kb, 'max', 'KB hasta la primera pantalla (red + portadas)'],
+    ['fluidez_nodos_3_scrolls_max', E.dom.nodos_documento_tras_3_scrolls, 'max', 'elementos del documento tras 3 desplazamientos'],
+    ['fluidez_imagen_kb_max', E.imagenes.mayor_kb, 'max', 'la imagen más pesada del recorrido (KB)'],
+    ['fluidez_hosts_imagen_max', E.imagenes.hosts_no_permitidos.length, 'max', 'hosts de imagen fuera de la lista cerrada (imagen_hosts)'],
+    ['fluidez_buscador_ms_max', Math.max(E.buscador.sugerencias_caliente_ms, E.buscador.resultado_caliente_ms), 'max', 'buscador con resultados: de escribir a ver sugerencias y de Intro a ver el resultado (índice ya cargado, ms)'],
+    ['fluidez_buscador_resultados_min', E.buscador.tarjetas, 'min', 'tarjetas que devuelve la búsqueda de un artista que existe'],
   ];
-  R.presupuesto = T.map(([k, v, tipo, txt]) => ({ clave: k, medido: v, tope: pres[k] ?? null, tipo, texto: txt, ok: pres[k] == null ? null : tipo === 'max' ? v <= pres[k] : v >= pres[k] }));
+  R.presupuesto = T.map(([k, v, tipo, txt]) => { const objetivo = pres[k] ?? null, tope = pres[k.replace(/_max$/, '_hoy')] ?? objetivo;
+    return { clave: k, medido: v, tope, objetivo, tipo, texto: txt, ok: tope == null ? null : tipo === 'max' ? v <= tope : v >= tope, objetivo_cumplido: objetivo == null ? null : tipo === 'max' ? v <= objetivo : v >= objetivo }; });
   const txt = JSON.stringify({ ...R, crudo: undefined }, null, 1); if (SALIDA) fs.writeFileSync(SALIDA, JSON.stringify(R, null, 1));
   console.log(txt);
+  for (const f of R.presupuesto.filter(x => x.ok !== false && x.objetivo_cumplido === false)) console.log(`AVISO objetivo aún no cumplido ${f.clave}: ${f.texto} = ${f.medido} (objetivo ${f.tipo === 'max' ? '≤' : '≥'} ${f.objetivo}; se exige ${f.tope})`);
   const fallos = R.presupuesto.filter(x => x.ok === false);
   for (const f of fallos) console.log(`FALLA ${f.clave}: ${f.texto} = ${f.medido} (tope ${f.tipo === 'max' ? '≤' : '≥'} ${f.tope})`);
   if (!args.includes('--sin-presupuesto') && fallos.length) process.exit(1);

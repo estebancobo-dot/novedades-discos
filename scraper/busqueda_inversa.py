@@ -118,7 +118,18 @@ def _poner(d: dict, f: dict, url: str, fecha: str | None) -> int:
 
 
 def _resumen(config: dict, datos: dict) -> None:
-    """I6: tiempo, consultas y aciertos por revista de la última ejecución, en data/estado_fuentes.json → busqueda_inversa."""
+    """I6: tiempo, consultas y aciertos por revista de la última ejecución, en data/estado_fuentes.json → busqueda_inversa.
+    N9.102-1a: además queda en su propio fichero (rutas.busqueda_inversa_resumen, rama `datos`) con las últimas ejecuciones y la
+    identidad de la carga (id y rama), porque `recoger` reescribe estado_fuentes.json y antes no quedaba rastro."""
+    from .pipeline import identidad_ejecucion
+    datos = {**datos, "ejecucion": identidad_ejecucion()}
+    pr = ruta(config["rutas"].get("busqueda_inversa_resumen", "data/busqueda_inversa.json"))
+    try:
+        previo = json.load(open(pr, encoding="utf-8"))
+    except (OSError, ValueError):
+        previo = {}
+    hist = [h for h in (previo.get("ejecuciones") or []) if (h.get("ejecucion") or {}).get("id") != datos["ejecucion"]["id"]] + [datos]
+    guardar_json(pr, {"ultima": datos, "ejecuciones": hist[-30:]}, ensure_ascii=False, indent=1)
     p = ruta(config["rutas"]["estado_fuentes"])
     try:
         estado = json.load(open(p, encoding="utf-8"))
