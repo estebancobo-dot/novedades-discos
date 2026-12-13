@@ -1,5 +1,5 @@
 {
-"fecha": "2026-12-08",
+"fecha": "2026-12-13",
 "discos": [
 {
 "artista": "Edward Skeletrix",
@@ -389,20 +389,20 @@
 "ep": false
 },
 {
-"artista": "Lilly Hiatt",
-"titulo": "Forever",
-"articulo": "Forever (Lilly Hiatt album)",
-"fecha": "2025-01-31",
-"genero": "Alternative rock",
-"nuestro": true,
-"ep": false
-},
-{
 "artista": "L.S. Dunes",
 "titulo": "Violet",
 "articulo": "Violet (L.S. Dunes album)",
 "fecha": "2025-01-31",
 "genero": "Post-hardcore",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Lilly Hiatt",
+"titulo": "Forever",
+"articulo": "Forever (Lilly Hiatt album)",
+"fecha": "2025-01-31",
+"genero": "Alternative rock",
 "nuestro": true,
 "ep": false
 },
@@ -7256,6 +7256,15 @@
 "ep": false
 },
 {
+"artista": "Der Weg einer Freiheit",
+"titulo": "Innern",
+"articulo": "Innern",
+"fecha": "2025-09-12",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
 "artista": "Die Spitz",
 "titulo": "Something to Consume",
 "articulo": "Something to Consume",
@@ -7421,15 +7430,6 @@
 "artista": "Twenty One Pilots",
 "titulo": "Breach",
 "articulo": "Breach (Twenty One Pilots album)",
-"fecha": "2025-09-12",
-"genero": null,
-"nuestro": false,
-"ep": false
-},
-{
-"artista": "Der Weg einer Freiheit",
-"titulo": "Innern",
-"articulo": "Innern",
 "fecha": "2025-09-12",
 "genero": null,
 "nuestro": false,
@@ -8376,8 +8376,8 @@
 "titulo": "Better Days",
 "articulo": "Better Days (Yellowcard album)",
 "fecha": "2025-10-10",
-"genero": null,
-"nuestro": false,
+"genero": "Pop-punk",
+"nuestro": true,
 "ep": false
 },
 {
@@ -9421,6 +9421,15 @@
 "articulo": "The Leaks",
 "fecha": "2025-12-03",
 "genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Redveil",
+"titulo": "Sankofa",
+"articulo": "Sankofa (album)",
+"fecha": "2025-12-04",
+"genero": "Neo soul, jazz rap",
 "nuestro": false,
 "ep": false
 },
@@ -12791,6 +12800,15 @@
 "ep": false
 },
 {
+"artista": "Thomas Dollbaum",
+"titulo": "Birds of Paradise",
+"articulo": "Birds of Paradise (Thomas Dollbaum album)",
+"fecha": "2026-05-22",
+"genero": "Indie rock, Americana",
+"nuestro": true,
+"ep": false
+},
+{
 "artista": "RaiNao",
 "titulo": "Marcriá",
 "articulo": "Marcriá",
@@ -12841,6 +12859,15 @@
 "articulo": "Lemonade (Aespa album)",
 "fecha": "2026-05-29",
 "genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Anderson .Paak and various artists",
+"titulo": "K-Pops! (Music from and inspired by K-Pops! Motion Picture)",
+"articulo": "K-Pops! (Music from and inspired by K-Pops! Motion Picture)",
+"fecha": "2026-05-29",
+"genero": "K-pop",
 "nuestro": false,
 "ep": false
 },
@@ -13619,6 +13646,15 @@
 "ep": false
 },
 {
+"artista": "V8",
+"titulo": "V8",
+"articulo": "V8 (EP)",
+"fecha": "2026-06-29",
+"genero": "Electronic, hyperpop, dance-pop",
+"nuestro": false,
+"ep": false
+},
+{
 "artista": "Deep Purple",
 "titulo": "Splat!",
 "articulo": "Splat! (album)",
@@ -13669,6 +13705,15 @@
 "articulo": "Far from God",
 "fecha": "2026-07-03",
 "genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Rylo Rodriguez",
+"titulo": "S.K.A.T.E.",
+"articulo": "S.K.A.T.E. (album)",
+"fecha": "2026-07-03",
+"genero": "Southern rap",
 "nuestro": false,
 "ep": false
 },
@@ -15671,6 +15716,15 @@
 "ep": false
 },
 {
+"artista": "Jess Williamson",
+"titulo": "A Mile South of Heaven",
+"articulo": "A Mile South of Heaven",
+"fecha": "2026-10-09",
+"genero": "Country, Americana, indie folk",
+"nuestro": true,
+"ep": false
+},
+{
 "artista": "Pet Shop Boys",
 "titulo": "A Man from the Future",
 "articulo": "A Man from the Future",
@@ -15946,6 +16000,15 @@
 "articulo": "Forbidden (Forbidden album)",
 "fecha": "2026-10-23",
 "genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Hilary Duff",
+"titulo": "Holiday Things",
+"articulo": "Holiday Things",
+"fecha": "2026-10-23",
+"genero": "Christmas",
 "nuestro": false,
 "ep": false
 },
@@ -16571,10 +16634,28 @@
 "ep": false
 },
 {
+"artista": "Various artists",
+"titulo": "Grand Theft Auto VI: The Album",
+"articulo": "Grand Theft Auto VI: The Album",
+"fecha": "2026-11-20",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
 "artista": "Stray Kids",
 "titulo": "Suiatsu",
 "articulo": "Suiatsu",
 "fecha": "2026-11-25",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Cliff Richard",
+"titulo": "Only Number Ones",
+"articulo": "Only Number Ones",
+"fecha": "2026-11-27",
 "genero": null,
 "nuestro": false,
 "ep": false
@@ -16652,6 +16733,15 @@
 "ep": false
 },
 {
+"artista": "Morphine",
+"titulo": "Cocoon",
+"articulo": "Cocoon (Morphine album)",
+"fecha": "2026-12-04",
+"genero": "Alternative rock",
+"nuestro": true,
+"ep": false
+},
+{
 "artista": "Slayyyter",
 "titulo": "Worst Man in America",
 "articulo": "Worst Man in America",
@@ -16670,10 +16760,28 @@
 "ep": false
 },
 {
+"artista": "Justice",
+"titulo": "Grand Theft Auto VI: Original Score",
+"articulo": "Grand Theft Auto VI: Original Score",
+"fecha": "2026-12-11",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
 "artista": "Noah Kahan",
 "titulo": "Live from The Great Divide",
 "articulo": "Live from The Great Divide",
 "fecha": "2026-12-11",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Stray Kids",
+"titulo": "SKZ-Replay 2026 Pt.2",
+"articulo": "SKZ-Replay 2026 Pt.2",
+"fecha": "2026-12-17",
 "genero": null,
 "nuestro": false,
 "ep": false
@@ -16805,6 +16913,15 @@
 "ep": false
 },
 {
+"artista": "Racing Mount Pleasant",
+"titulo": "The New Contender",
+"articulo": "The New Contender",
+"fecha": "2027-02-12",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
 "artista": "Sugababes",
 "titulo": "Sugababes",
 "articulo": "Sugababes (album)",
@@ -16908,6 +17025,15 @@
 "titulo": "Intriguer/Tenderness",
 "articulo": "Intriguer/Tenderness",
 "fecha": "2027-04-02",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Delain",
+"titulo": "Lyra",
+"articulo": "Lyra (Delain album)",
+"fecha": "2027-04-09",
 "genero": null,
 "nuestro": false,
 "ep": false

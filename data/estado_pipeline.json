@@ -16,8 +16,10 @@
    "segundos": 4519
   },
   "criticas": {
-   "estado": "en_curso",
-   "inicio": "2026-12-13T02:10:51+00:00"
+   "estado": "hecha",
+   "inicio": "2026-12-13T02:10:51+00:00",
+   "fin": "2026-12-13T02:11:18+00:00",
+   "segundos": 26
   }
  }
 }
