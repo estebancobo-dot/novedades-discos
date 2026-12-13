@@ -257,7 +257,7 @@ rutas:
   fuentes: data/fuentes.yaml
   taxonomia: data/taxonomia.yaml
   mapeo_etiquetas: data/mapeo_etiquetas.csv
-  candidatos: data/candidatos.json     # salida de la recogida, antes de clasificar
+  candidatos: data/candidatos.json     # salida de la recogida, antes de clasificar; se guarda partido por mes en data/candidatos/AAAA-MM.json (scraper/candidatos_io.py; el fichero único antiguo aún se lee)
   discos: data/discos.json             # lo que publica la web
   descartados: data/descartados.json
   estado_fuentes: data/estado_fuentes.json

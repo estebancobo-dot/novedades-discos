@@ -19,6 +19,7 @@ import time
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 
+from . import candidatos_io
 from .config import RAIZ, cargar_config, cargar_yaml, ruta
 from .http import Bloqueado, Navegador, Prohibido, guardar_json
 from .util import normalizar
@@ -138,8 +139,8 @@ def main() -> int:
     fuentes = [f for f in cargar_yaml("data/fuentes.yaml")["fuentes"]
                if f["id"] in (cfg.get("fuentes") or []) and f.get("activa", f.get("activo")) is not False]
     p_cand = ruta(R["candidatos"])
-    cand = json.load(open(p_cand, encoding="utf-8"))
-    discos = cand["discos"] if isinstance(cand, dict) else cand
+    cand = candidatos_io.leer(p_cand)
+    discos = cand
     p_cache = ruta(cfg.get("cache", "data/cache/busqueda_inversa.json"))
     cache = json.load(open(p_cache, encoding="utf-8")) if os.path.exists(p_cache) else {}
     reintento = int(cfg.get("reintento_dias", 30))
@@ -211,7 +212,7 @@ def main() -> int:
     consultas, errores, nuevas = est["consultas"], est["errores"], nuevas + est["nuevas"]
     guardar_json(p_cache, cache, ensure_ascii=False, indent=0, sort_keys=True)
     if nuevas:
-        guardar_json(p_cand, cand, ensure_ascii=False)
+        candidatos_io.escribir(p_cand, cand)
     _resumen(config, {"fecha": hoy.isoformat(), "segundos": round(time.time() - t0, 1), "discos": len(elegidos), "consultas": consultas,
                       "errores": errores, "resenas_nuevas": nuevas, "por_revista": por_revista})
     print(f"búsqueda inversa: {len(elegidos)} discos sin reseña, {consultas} consultas ({errores} con error pasajero), {nuevas} reseñas nuevas")
