@@ -48,3 +48,23 @@ def test_reglas_y_cache_al_dia(monkeypatch):
     c = _c([{"artista": "A", "titulo": "T", "version_reglas": "actual123456"}], {})
     c.__dict__.update(base, umb={"reglas_y_cache_al_dia": {"cache_minimo_pct": 5}})
     assert validar.COMPROBACIONES["reglas_y_cache_al_dia"](c)["estado"] == "ok"
+
+
+def test_fuente_apagada_con_nota():
+    f = {"a": {"activa": False, "nota": "sin discos"}, "b": {"activa": False}, "c": {"activa": True}}
+    r = validar.COMPROBACIONES["fuente_apagada_con_nota"](_c([], f))
+    assert r["estado"] == "fallo" and r["ejemplos"] == ["b"]
+    f["b"]["nota"] = "x"
+    assert validar.COMPROBACIONES["fuente_apagada_con_nota"](_c([], f))["estado"] == "ok"
+    from scraper.config import cargar_yaml
+    real = {x["id"]: x for x in cargar_yaml("data/fuentes.yaml")["fuentes"]}
+    assert validar.COMPROBACIONES["fuente_apagada_con_nota"](_c([], real))["estado"] == "ok"
+
+
+def test_disco_solo_de_fuente_prohibida():
+    c = _c([{"artista": "A", "titulo": "T", "fuentes": [{"id": "hh"}]}, {"artista": "B", "titulo": "U", "fuentes": [{"id": "hh"}, {"id": "ok"}]}], {})
+    c.estado_fuentes = {"fuentes": {"hh": {"estado": "prohibida"}, "ok": {"estado": "ok"}}}
+    r = validar.COMPROBACIONES["disco_solo_de_fuente_prohibida"](c)
+    assert r["estado"] == "fallo" and r["valor"] == 1
+    c.estado_fuentes = {"fuentes": {"hh": {"estado": "ok"}}}
+    assert validar.COMPROBACIONES["disco_solo_de_fuente_prohibida"](c)["estado"] == "ok"

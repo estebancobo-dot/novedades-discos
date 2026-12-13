@@ -406,6 +406,25 @@ def tamano_ficheros(c):
 
 
 @comprobacion
+def disco_solo_de_fuente_prohibida(c):
+    """F1-05: ningún disco tiene como único origen una fuente en estado `prohibida` (robots.txt vetado)."""
+    est = c.estado_fuentes.get("fuentes") or {}
+    vetadas = {k for k, v in est.items() if v.get("estado") == "prohibida"}
+    if not est:
+        return R("sin_datos", None, "sin estado de fuentes todavía")
+    malos = [f"{d.get('artista')} – {d.get('titulo')} ({', '.join(sorted({f.get('id') for f in d['fuentes']}))})"
+             for d in c.discos if d.get("fuentes") and {f.get("id") for f in d["fuentes"]} <= vetadas]
+    return R("fallo" if malos else "ok", len(malos), "discos cuyo único origen es una fuente prohibida por su robots.txt", malos)
+
+
+@comprobacion
+def fuente_apagada_con_nota(c):
+    """F2-31: toda fuente con `activa: false` deja escrito el motivo en `nota` (no hay fuentes apagadas sin explicar)."""
+    sin = [k for k, f in c.fuentes.items() if f.get("activa") is False and not str(f.get("nota") or "").strip()]
+    return R("fallo" if sin else "ok", len(sin), "fuentes apagadas sin `nota` con el motivo", sin)
+
+
+@comprobacion
 def reglas_y_cache_al_dia(c):
     """N9.99: aviso si hay discos clasificados con una versión de reglas (`version_reglas`) distinta de la actual, y si el
     % de peticiones servidas desde la caché (`contadores` de estado_pipeline.json) baja del mínimo (`validacion.cache_minimo_pct`)."""

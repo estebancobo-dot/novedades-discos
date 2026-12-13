@@ -184,7 +184,8 @@ fuentes:
     - '^(?:Readers[’'']\s*Pick:\s*)?(?P<artista>[^–:\n]+?)\s+–\s+(?P<titulo>[^–\n]+)$'
 
 - id: countryuniverse
-  activa: false                 # 0 discos en 5 meses (22-nov): no titula sobre discos
+  activa: false
+  nota: "0 discos en 5 meses (22-nov): no titula sobre discos"
   nombre: Country Universe
   web: https://www.countryuniverse.net
   familia: country
@@ -227,7 +228,8 @@ fuentes:
     - '⟦(?P<url>https://nodepression\.org/album-review[^⟧]+)⟧\s*ALBUM REVIEW:\s*(?P<mencion>[^\n]+)\n(?:[^\n⟦]+\n){0,2}?(?P<fecha>\d{1,2} [A-Z][a-z]{2} \d{4})$'
 
 - id: bluegrasstoday
-  activa: false                 # 0 discos en 5 meses (22-nov): no titula sobre discos
+  activa: false
+  nota: "0 discos en 5 meses (22-nov): no titula sobre discos"
   nombre: Bluegrass Today
   web: https://bluegrasstoday.com
   familia: country
@@ -377,7 +379,8 @@ fuentes:
     - '^(?P<artista>[^«\n*]+?)\s+[-–]\s+«(?P<titulo>[^»]+)»\s*(?P<extra>[^(\n]*?)\s*(?:\((?P<sello>[^)\n]+)\))?\s*$'
 
 - id: sleazeroxx
-  activa: false                 # su robots.txt no permite leer el feed a robots (21-nov)
+  activa: false
+  nota: "su robots.txt no permite leer el feed a robots (21-nov)"
   nombre: Sleaze Roxx
   web: https://sleazeroxx.com
   familia: hardrock
@@ -403,7 +406,8 @@ fuentes:
   nota: *nota_10
 
 - id: rockandbluesmuse
-  activa: false                 # su robots.txt no permite leer el feed a robots (21-nov)
+  activa: false
+  nota: "su robots.txt no permite leer el feed a robots (21-nov)"
   nombre: Rock & Blues Muse
   web: https://rockandbluesmuse.com
   familia: hardrock
@@ -768,7 +772,8 @@ fuentes:
 - id: punkrocktheory
   nombre: Punk Rock Theory – noticias
   web: https://www.punkrocktheory.com
-  activa: false        # 22-nov: 40 titulares leídos, todos sencillos o vídeos; ningún álbum
+  activa: false
+  nota: "22-nov: 40 titulares leídos, todos sencillos o vídeos; ningún álbum"
   familia: punkgarage
   rol: noticia
   lector: rss
@@ -1033,7 +1038,8 @@ fuentes:
 - id: paste_mejores
   nombre: Paste – The 50 best albums
   web: https://www.pastemagazine.com
-  activa: false                 # 12-dic F3-22: Cloudflare (cf-mitigated: challenge) da bloqueo en cada carga; no se intenta saltar. Su robots.txt prohíbe además anthropic-ai/GPTBot. Sonda mensual pendiente
+  activa: false
+  nota: "12-dic F3-22: Cloudflare (cf-mitigated: challenge) da bloqueo en cada carga; no se intenta saltar. Su robots.txt prohíbe además anthropic-ai/GPTBot. Sonda mensual pendiente"
   familia: todas
   rol: lista_anual
   lector: texto
@@ -1278,7 +1284,8 @@ fuentes:
   rol: resena
   mixta: true
   lector: rss
-  activa: false                 # dominio suspendido (302 a página de cuenta suspendida, 12-dic-2026; F3-01)
+  activa: false
+  nota: "dominio suspendido (302 a página de cuenta suspendida, 12-dic-2026; F3-01)"
   # robots.txt permite leer (comprobado 8-dic-2026); titulares «Título – Artista»
   urls: [https://folkandtumble.com/audio-category/album-reviews/feed/]
   paginacion: {plantilla: "https://folkandtumble.com/audio-category/album-reviews/feed/?paged={n}", desde: 2, hasta: 30}
