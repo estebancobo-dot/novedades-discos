@@ -12,6 +12,8 @@ Una fase que guarde cachés en memoria solo tiene que hacer, una vez:
     registrar(lambda: guardar_json(ruta, cache))"""
 from __future__ import annotations
 
+import atexit
+import json
 import os
 import runpy
 import signal
@@ -68,8 +70,42 @@ def instalar_manejador() -> None:
     signal.signal(signal.SIGTERM, al_recibir_term)
 
 
+def instalar_metricas(destino: str) -> None:
+    """Modo humo: al acabar la fase (o al pararla) deja en `destino` las peticiones de cada web que hicieron sus `Navegador`
+    (red / caché / 304 / errores). No cambia nada del comportamiento: solo recuerda las instancias y suma sus contadores."""
+    from . import http
+    instancias: list = []
+    original = http.Navegador.__init__
+
+    def con_registro(self, *a, **k):
+        original(self, *a, **k)
+        instancias.append(self)
+
+    http.Navegador.__init__ = con_registro
+
+    def volcar() -> None:
+        hosts: dict[str, dict[str, int]] = {}
+        for nav in instancias:
+            for host, c in list(getattr(nav, "contadores", {}).items()):
+                h = hosts.setdefault(host, {})
+                for k, v in c.items():
+                    h[k] = h.get(k, 0) + v
+        try:
+            tmp = destino + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump({"hosts": hosts, "peticiones": sum(getattr(n, "peticiones", 0) for n in instancias)}, f)
+            os.replace(tmp, destino)
+        except OSError:
+            pass
+
+    atexit.register(volcar)
+    registrar(volcar)
+
+
 def ejecutar(modulo: str, args: list[str]) -> None:
     instalar_manejador()
+    if os.environ.get("NOVEDADES_METRICAS_FASE"):
+        instalar_metricas(os.environ["NOVEDADES_METRICAS_FASE"])
     sys.argv = [modulo.replace(".", "/") + ".py", *args]
     runpy.run_module(modulo, run_name="__main__", alter_sys=True)
 

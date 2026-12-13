@@ -1,0 +1,71 @@
+name: Volcado de MusicBrainz (índice local de discos)
+
+# N9.81-A6: baja el volcado JSON de `release-group` de MusicBrainz (~1 GB, en streaming con la capa HTTP del proyecto: ritmo, robots
+# y bloqueo) y construye un índice local reducido (álbumes y EP recientes, JSONL.gz) con scraper/volcado_mb.py. El índice se guarda en la
+# CACHÉ DE ACTIONS (no en git) con la clave `volcado-mb-<fecha del volcado>`; las cargas de datos lo restauran y `MusicBrainz.buscar` lo
+# consulta antes de llamar a la API (≤ 1 petición/s). Solo emparejar con él: nunca concluye «no encontrado» (eso lo decide la API).
+# Una vez a la semana (el volcado se publica los miércoles y sábados) o a demanda. Cola propia: no bloquea ni espera a las cargas.
+on:
+  workflow_dispatch:
+    inputs:
+      forzar:
+        description: "Reconstruir el índice aunque ya exista el de este volcado"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "41 6 * * 0"        # domingos 06:41 UTC (tras el volcado del sábado)
+
+permissions:
+  contents: read
+
+concurrency:
+  group: volcados
+  cancel-in-progress: false
+
+jobs:
+  volcado:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt
+      - name: ¿Cuál es el último volcado?
+        id: ultimo
+        run: echo "nombre=$(python -m scraper.volcado_mb ultimo)" >> "$GITHUB_OUTPUT"
+      - name: ¿Ya tenemos su índice en la caché?
+        id: ya
+        uses: actions/cache/restore@v4
+        with:
+          path: data/cache/volcado_mb.jsonl.gz
+          key: volcado-mb-${{ steps.ultimo.outputs.nombre }}
+          lookup-only: true
+      - name: Descargar el volcado y construir el índice (streaming, sin guardar el volcado)
+        id: indice
+        if: steps.ya.outputs.cache-hit != 'true' || inputs.forzar
+        run: |
+          python -m scraper.volcado_mb descargar --forzar
+          ls -lh data/cache/volcado_mb.jsonl.gz data/cache/volcado_mb.jsonl.gz.meta.json
+          cat data/cache/volcado_mb.jsonl.gz.meta.json
+          echo "construido=si" >> "$GITHUB_OUTPUT"
+      - name: Guardar el índice en la caché de Actions
+        if: steps.indice.outputs.construido == 'si'
+        uses: actions/cache/save@v4
+        with:
+          path: data/cache/volcado_mb.jsonl.gz
+          key: volcado-mb-${{ steps.ultimo.outputs.nombre }}${{ inputs.forzar && format('-{0}', github.run_id) || '' }}
+      - name: Resumen
+        if: always()
+        run: |
+          {
+            echo "### Volcado de MusicBrainz: ${{ steps.ultimo.outputs.nombre }}"
+            if [ "${{ steps.indice.outputs.construido }}" = "si" ]; then echo; echo '```'; cat data/cache/volcado_mb.jsonl.gz.meta.json; echo '```'
+            elif [ "${{ steps.ya.outputs.cache-hit }}" = "true" ]; then echo; echo "El índice de este volcado ya estaba en la caché: nada que hacer."
+            else echo; echo "No se construyó el índice (mira el paso de descarga)."; fi
+          } >> "$GITHUB_STEP_SUMMARY"

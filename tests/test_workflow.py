@@ -49,7 +49,7 @@ def test_la_cache_de_actions_es_un_solo_fichero_y_se_comprueba_que_se_guardo():
     for p in pasos:
         if str(p.get("uses", "")).startswith(("actions/cache/save", "actions/cache/restore")):
             ruta = str(p["with"]["path"])
-            assert ruta.strip().endswith(".tar.zst") and "\n" not in ruta.strip(), "una sola ruta: el fichero comprimido, no carpetas con miles de ficheros"
+            assert ruta.strip().endswith((".tar.zst", ".jsonl.gz")) and "\n" not in ruta.strip(), "una sola ruta: un fichero comprimido, no carpetas con miles de ficheros"
     texto = open(os.path.join(RAIZ, ".github/workflows/semanal.yml"), encoding="utf-8").read()
     assert "tar -I 'zstd -T0 -3' -cf" in texto and "tar -I zstd -xf" in texto
     ultimo = pasos[-1]
@@ -89,14 +89,14 @@ def _wf(nombre):
 def test_publicar_tiene_su_propia_cola_distinta_de_la_de_datos():
     pub, sem = _wf("publicar.yml"), _wf("semanal.yml")
     assert pub["concurrency"]["group"] == "publicar"
-    assert sem["concurrency"]["group"] == "datos" and pub["concurrency"]["group"] != sem["concurrency"]["group"]
+    assert "'datos'" in sem["concurrency"]["group"] and pub["concurrency"]["group"] not in sem["concurrency"]["group"]     # humo tiene su cola, el resto «datos»
 
 
 def test_la_semanal_ya_no_despliega_ni_se_lanza_por_cambios_de_la_web():
     texto = open(os.path.join(RAIZ, ".github/workflows/semanal.yml"), encoding="utf-8").read()
     sem = _wf("semanal.yml")
     assert "deploy-pages" not in texto and "upload-pages-artifact" not in texto
-    assert "push" not in sem[True] and set(sem["jobs"]) == {"datos"}
+    assert "push" not in sem[True] and set(sem["jobs"]) == {"datos", "humo"}
 
 
 def test_publicar_se_lanza_con_cambios_de_la_web_a_mano_y_desde_publicar_rama():
@@ -140,7 +140,7 @@ def test_las_pruebas_ponen_encima_los_datos_de_datos_antes_de_probar():
         txt = open(os.path.join(RAIZ, ".github/workflows", wf), encoding="utf-8").read()
         assert "scraper.ramas superponer" in txt and re.search(r"git fetch -q( --depth=1)? origin datos", txt), wf
     pr = open(os.path.join(RAIZ, ".github/workflows/pruebas.yml"), encoding="utf-8").read()
-    assert "branches-ignore: [datos]" in pr, "las cargas suben fase a fase a `datos`: no se prueban"
+    assert "branches-ignore: [datos, datos-humo]" in pr, "las cargas suben fase a fase a `datos`: no se prueban"
 
 
 def test_apuntar_peticiones_o_tareas_no_lanza_las_pruebas():
@@ -185,3 +185,38 @@ def test_a5_parada_parcial_relanza_con_tope():
     assert "${{" not in paso["run"], "valores por env"
     fases = next(p for p in _pasos() if p.get("id") == "fases")["run"]
     assert '"$MODO" = "reanudar"' in fases and "--solo-reanudar" in fases
+
+
+# ---- N9.81-H (13-dic-2026): prueba de humo y volcados ----
+def test_el_modo_humo_tiene_su_trabajo_su_cola_y_no_publica_ni_toca_datos():
+    """modo=humo: otro trabajo (el de datos no corre), cola «humo», solo `--humo --subir-humo` (rama datos-humo), sin guardar caché ni pedir publicar."""
+    sem = _wf("semanal.yml")
+    assert "humo" in sem[True]["workflow_dispatch"]["inputs"]["modo"]["options"]
+    assert "!= 'humo'" in sem["jobs"]["datos"]["if"] and sem["jobs"]["humo"]["if"] == "inputs.modo == 'humo'"
+    assert "humo" in sem["concurrency"]["group"]
+    h = sem["jobs"]["humo"]
+    assert h["timeout-minutes"] <= 45
+    texto = "\n".join(str(p.get("run", "")) for p in h["steps"])
+    assert "scraper.pipeline --humo --subir-humo" in texto
+    assert "git push" not in texto and "publicar.yml" not in texto and "--git" not in texto
+    assert not [p for p in h["steps"] if str(p.get("uses", "")).startswith("actions/cache/save")]
+    assert [p for p in h["steps"] if str(p.get("uses", "")).startswith("actions/cache/restore")]
+    # la rama de humo no lanza las pruebas de código
+    assert "datos-humo" in _wf("pruebas.yml")[True]["push"]["branches-ignore"]
+
+
+def test_volcados_baja_el_volcado_una_vez_a_la_semana_y_lo_guarda_en_la_cache_no_en_git():
+    wf = _wf("volcados.yml")
+    assert wf[True]["schedule"] and "workflow_dispatch" in wf[True]
+    texto = open(os.path.join(RAIZ, ".github/workflows/volcados.yml"), encoding="utf-8").read()
+    sin = "\n".join(l.split("#")[0] for l in texto.splitlines())
+    assert "scraper.volcado_mb descargar" in sin and "actions/cache/save" in sin and "git push" not in sin and "git commit" not in sin
+    assert wf["permissions"] == {"contents": "read"} and wf["concurrency"]["group"] == "volcados"
+    claves = [p.get("with", {}).get("key", "") for p in wf["jobs"]["volcado"]["steps"] if "with" in p]
+    assert any(k.startswith("volcado-mb-") for k in claves)
+
+
+def test_pruebas_cancela_la_ejecucion_anterior_de_la_misma_rama():
+    """D.7.5-1: dos envíos seguidos no ejecutan dos veces todo."""
+    c = _wf("pruebas.yml")["concurrency"]
+    assert "github.ref" in c["group"] and c["cancel-in-progress"] is True

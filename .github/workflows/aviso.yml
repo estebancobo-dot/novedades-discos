@@ -38,7 +38,11 @@ jobs:
           extra=""
           fallidos=$(gh api "repos/$REPO/actions/runs/$ID/jobs" --jq '[.jobs[].steps[] | select(.conclusion=="failure") | .name] | join("; ")' 2>/dev/null || true)
           [ -n "$fallidos" ] && extra="$extra Pasos que fallaron: $fallidos."
-          if [ "$NOMBRE" = "Actualización de datos y web" ]; then
+          humo=$(gh api "repos/$REPO/actions/runs/$ID/jobs" --jq '[.jobs[] | select(.name=="humo") | select(.conclusion != "skipped")] | length' 2>/dev/null || echo 0)
+          if [ "${humo:-0}" -gt 0 ]; then
+            # N9.81-H: prueba de humo. No tiene carga a medias ni estado en `datos`: el resultado por fase está en el resumen de la ejecución y en data/resumen_humo.json de la rama datos-humo
+            extra="$extra **PRUEBA DE HUMO** (no publica nada; datos solo en la rama datos-humo): tabla por fase en el resumen de la ejecución."
+          elif [ "$NOMBRE" = "Actualización de datos y web" ]; then
             est=$(gh api "repos/$REPO/contents/data/estado_pipeline.json?ref=datos" --jq .content 2>/dev/null | base64 -d 2>/dev/null || echo '{}')
             if [ "$(echo "$est" | jq -r '.parcial // false')" = "true" ]; then
               pend=$(echo "$est" | jq -r '[.fases | to_entries[] | select(.value.estado != "hecha") | .key] | join(", ")')
