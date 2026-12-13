@@ -188,7 +188,7 @@ def git_guardar(mensaje: str, rutas: list[str] | None = None, config: dict | Non
     if rutas is not None:
         base += [r for r in extra if r and r not in base]
     # `….nuevo` y `….viejo` son temporales de candidatos_io.escribir: nunca van a git
-    ignorar = [":(exclude,glob)**/*.nuevo/**", ":(exclude,glob)**/*.viejo/**"]
+    ignorar = [":(exclude,glob)**/*.nuevo/**", ":(exclude,glob)**/*.viejo/**", ":(exclude,glob)**/*.db-wal", ":(exclude,glob)**/*.db-shm"]
     with _CANDADO_GIT:
         if base:
             subprocess.run(["git", "add", "-A", "-f", "--", *base, *[f":(exclude){r}" for r in fuera], *ignorar], cwd=RAIZ, check=False)
@@ -213,6 +213,8 @@ def punto_de_control(mensaje: str, p_estado: str, config: dict | None = None) ->
     config = config if config is not None else cargar_config()
     rutas = [r for r in [_rel(p_estado), "docs/estado.md", *rutas_punto_control(config)] if r]
     try:
+        from .punto_control import preparar_copia
+        preparar_copia(config)                   # N9.102-P3: el fichero del almacén (WAL) se copia completo
         git_guardar(mensaje, rutas=rutas, config=config)
         return True
     except Exception as e:                       # noqa: BLE001

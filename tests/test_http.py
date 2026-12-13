@@ -112,10 +112,9 @@ class SesionConCabeceras(SesionFalsa):
 
 def _caducar(nav, url, horas=48):
     import datetime as dt
-    ruta = nav._ruta_cache(url)
-    d = json.load(open(ruta))
+    d = nav.registro_guardado(url)                # N9.102-P3: del almacén (o del fichero si está apagado)
     d["fecha"] = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=horas)).isoformat()
-    json.dump(d, open(ruta, "w"))
+    nav._guardar_registro(url, d)
 
 
 def test_peticion_condicional_etag_y_304(nav):
@@ -141,7 +140,7 @@ def test_sin_validadores_no_hay_peticion_condicional_y_200_reemplaza(nav):
     nav.sesion.respuestas = [RespuestaFalsa(200, "dos", {"ETag": "x"})]
     assert nav.get(url).texto == "dos"
     assert "If-None-Match" not in nav.sesion.enviadas[-1]
-    assert json.load(open(nav._ruta_cache(url)))["etag"] == "x"
+    assert nav.registro_guardado(url)["etag"] == "x"
 
 
 def test_5xx_de_cualquier_web_se_reintenta_con_retroceso_exponencial_y_aleatorio(nav, monkeypatch):

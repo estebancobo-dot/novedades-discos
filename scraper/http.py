@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 import random
+import sqlite3
 import threading
 import time
 import urllib.robotparser
@@ -14,6 +15,9 @@ from dataclasses import dataclass
 from urllib.parse import urlparse
 
 import requests
+
+from . import almacen as _almacen
+from . import cache_almacen as _ca
 
 
 def guardar_json(ruta: str, datos, **kw) -> None:
@@ -113,7 +117,9 @@ class Navegador:
         self.timeout = p.get("timeout", 30)
         self.robots = p.get("respetar_robots_txt", True)
         self.apis = list(p.get("apis_documentadas") or [])
-        self.cache_seg = float(p.get("cache_horas", 20)) * 3600
+        # N9.102-P3: la caducidad de las páginas es la regla `caducidad.http` (una sola); `peticiones.cache_horas` solo si falta
+        cad = _almacen.regla(config, "http")
+        self.cache_seg = float(cad.get("horas", p.get("cache_horas", 20))) * 3600
         self.reintentos_503 = int(p.get("reintentos_503", 5))
         self.reintentos_429 = int(p.get("reintentos_429", 2))
         # N9.84/A21: reintentos y esperas de red (data/config.yaml → peticiones)
@@ -127,7 +133,7 @@ class Navegador:
         self.espera_max = float(p.get("espera_max_seg", 120))
         self.aleatoriedad = float(p.get("retroceso_aleatorio", 0.25))
         # F3-12/F3-44: los 404 también se recuerdan (0 = no); se miden en horas
-        self.cache_404_seg = float(p.get("cache_404_horas", 0)) * 3600
+        self.cache_404_seg = float(cad.get("horas_404", p.get("cache_404_horas", 0))) * 3600
         # F3-02: señales de dominio suspendido y redirecciones a otro dominio
         self.caida_patrones = [t.lower() for t in (p.get("caida_patrones_url") or ["suspendedpage.cgi", "/cgi-sys/"])]
         self.caida_otro_dominio = bool(p.get("caida_redireccion_otro_dominio", True))
@@ -145,6 +151,10 @@ class Navegador:
         self.bloq_cabeceras = {k.lower(): v.lower() for k, v in (b.get("cabeceras") or {}).items()}
         self.dir_cache = os.path.join(raiz, config["rutas"]["cache_http"])
         os.makedirs(self.dir_cache, exist_ok=True)
+        # N9.102-P3: las páginas guardadas van a la tabla `cache` del almacén (None = interruptor apagado: un fichero por página)
+        self.almacen_ruta_http = _ca.ruta_http(config, raiz)
+        self.almacen_ruta_mb = _ca.ruta_mb(config, raiz)         # MusicBrainz la usa (ver musicbrainz.py)
+        self.errores_almacen = 0
         self.ultimo: dict[str, float] = {}
         self._candados: dict[str, threading.Lock] = {}
         self._candado_global = threading.Lock()
@@ -203,7 +213,83 @@ class Navegador:
             return 0.0          # fecha HTTP u otro formato: se usa la espera por defecto
 
     def _ruta_cache(self, url: str) -> str:
+        """Fichero de la caché ANTIGUA (un fichero por página). Con el almacén activo solo se lee para importarlo una vez."""
         return os.path.join(self.dir_cache, hashlib.sha1(url.encode()).hexdigest() + ".json")
+
+    # ---- caché de páginas: almacén SQLite (tabla `cache`, espacio `http`) o, apagado el interruptor, ficheros
+    def _alm(self, crear: bool = False):
+        if not self.almacen_ruta_http:
+            return None
+        try:
+            return _almacen.compartido(self.almacen_ruta_http, crear=crear)
+        except sqlite3.Error as e:
+            self._fallo_almacen(e)
+            return None
+
+    def _fallo_almacen(self, e: Exception) -> None:
+        self.errores_almacen += 1
+        if self.errores_almacen == 1:
+            print(f"(almacén de páginas con fallo: {type(e).__name__}: {e}; esa página se pedirá de nuevo)", flush=True)
+
+    def _leer_guardada(self, url: str) -> dict | None:
+        """El registro guardado de una página (sin mirar su edad) o None. Con el almacén: primero él; si no está, la copia antigua en
+        fichero, que se importa en ese momento y desde entonces se ignora."""
+        a = self._alm()
+        if a is not None:
+            try:
+                d = a.cache_leer(_ca.NS_HTTP, _ca.clave_http(url))
+            except sqlite3.Error as e:
+                self._fallo_almacen(e)
+                d = None
+            if d is not None:
+                return d
+        ruta = self._ruta_cache(url)
+        if not os.path.exists(ruta):
+            return None
+        try:
+            with open(ruta, encoding="utf-8") as f:
+                d = json.load(f)
+        except (ValueError, OSError):
+            return None                       # copia dañada: se vuelve a pedir
+        if self.almacen_ruta_http and isinstance(d, dict):
+            if "fecha" not in d:              # registro de antes de N9.84: la fecha del fichero, una sola vez
+                try:
+                    d["fecha"] = dt.datetime.fromtimestamp(os.path.getmtime(ruta), dt.timezone.utc).isoformat(timespec="seconds")
+                except OSError:
+                    pass
+            self._guardar_registro(url, d)
+        return d
+
+    def registro_guardado(self, url: str) -> dict | None:
+        """Para otros módulos (artistas, etiquetas extra): la respuesta de una petición anterior, sin mirar su edad."""
+        d = self._leer_guardada(url)
+        return d if isinstance(d, dict) else None
+
+    def _guardar_registro(self, url: str, reg: dict) -> None:
+        if not self.almacen_ruta_http:
+            guardar_json(self._ruta_cache(url), reg)
+            return
+        a = self._alm(crear=True)
+        if a is None:
+            return
+        try:
+            a.cache_poner(_ca.NS_HTTP, _ca.clave_http(url), reg)
+        except sqlite3.Error as e:
+            self._fallo_almacen(e)
+
+    def _borrar_registro(self, url: str) -> None:
+        if not self.almacen_ruta_http:
+            try:
+                os.remove(self._ruta_cache(url))
+            except OSError:
+                pass
+            return
+        a = self._alm()
+        if a is not None:
+            try:
+                a.cache_borrar(_ca.NS_HTTP, _ca.clave_http(url))
+            except sqlite3.Error as e:
+                self._fallo_almacen(e)
 
     @staticmethod
     def _ahora() -> dt.datetime:
@@ -430,18 +516,14 @@ class Navegador:
             raise Bloqueado(self.hosts_bloqueados[host])
         ruta = self._ruta_cache(url)
         d = None
-        if usar_cache and os.path.exists(ruta):
-            try:
-                with open(ruta, encoding="utf-8") as f:
-                    d = json.load(f)
-            except (ValueError, OSError):
-                d = None                       # copia dañada: se vuelve a pedir
+        if usar_cache:
+            d = self._leer_guardada(url)
             if d is not None and self._vigente(d, ruta, cache_horas):
                 # una página de verificación guardada antes de conocer la señal nunca se reutiliza
                 if not self.es_bloqueo(d["estado"], d["texto"], {}):
                     self._contar(host, "404_cache" if d["estado"] == 404 else "cache")
                     return Respuesta(d["url"], d["estado"], d["texto"], True)
-                os.remove(ruta)
+                self._borrar_registro(url)
                 d = None
             # caducada o dañada: se vuelve a pedir y se sobrescribe (no se borra: otros módulos leen la copia sin mirar su edad)
         if not self._permitido(url):
@@ -460,7 +542,7 @@ class Navegador:
         if r.status_code == 304 and d is not None and condicional:
             # sin cambios: se renueva la fecha interna y se sirve la copia
             d["fecha"] = self._ahora().isoformat(timespec="seconds")
-            guardar_json(ruta, d)
+            self._guardar_registro(url, d)
             self._contar(host, "304")
             return Respuesta(d["url"], d["estado"], d["texto"], True, True)
         motivo_caida = self._caida(url, r)
@@ -481,7 +563,7 @@ class Navegador:
                 reg["etag"] = cab_r["etag"]
             if cab_r.get("last-modified"):
                 reg["last_modified"] = cab_r["last-modified"]
-            guardar_json(ruta, reg)
+            self._guardar_registro(url, reg)
         elif r.status_code == 404 and self.cache_404_seg > 0:
-            guardar_json(ruta, {"url": r.url, "estado": 404, "fecha": self._ahora().isoformat(timespec="seconds"), "texto": texto[:2000]})
+            self._guardar_registro(url, {"url": r.url, "estado": 404, "fecha": self._ahora().isoformat(timespec="seconds"), "texto": texto[:2000]})
         return resp
