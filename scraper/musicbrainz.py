@@ -30,7 +30,10 @@ def _mismo_apellido_e_inicial(a: str, b: str) -> bool:
 
 class MusicBrainz:
     def __init__(self, nav: Navegador, ruta_cache: str, umbral: float = 0.86, dias_reintento: int = 10,
-                 dispersion_dias: int = 0):
+                 dispersion_dias: int = 0, indice: dict | None = None, max_llamadas: int = 0):
+        self.indice = indice                            # A6: índice local del volcado de release-groups (scraper.volcado_mb); None = solo la API
+        self.desde_indice = 0                           # discos emparejados con el índice, sin llamar a la API
+        self.max_llamadas = max_llamadas                # modo humo: tope de llamadas reales por ejecución (0 = sin tope)
         self.dias_reintento = dias_reintento
         self.dispersion_dias = dispersion_dias          # caducidad de «no encontrado» = dias_reintento + 0..dispersion (fija por disco)
         self.nav = nav
@@ -58,6 +61,8 @@ class MusicBrainz:
     def _json(self, ruta: str) -> dict | None:
         if self.bloqueado:
             return None
+        if self.max_llamadas and self.llamadas_reales >= self.max_llamadas:
+            return None                                 # tope alcanzado (modo humo): como un fallo de red, no se guarda nada
         try:
             r = self.nav.get(API + ruta, usar_cache=True, acepta="application/json")
         except Bloqueado as e:
@@ -88,6 +93,14 @@ class MusicBrainz:
             dias = (dt.date.today() - dt.date.fromisoformat(res["no_encontrado"])).days
             if dias >= dias_escalonados(self.dias_reintento, self.dispersion_dias, k):
                 res = None
+        if res is None and self.indice:
+            # A6: primero el índice local (pareja exacta de título y artista, misma regla de decisión). Si no hay pareja NO se
+            # concluye «no encontrado»: el índice puede ser de hace días y no tener el disco; se pregunta a la API.
+            from .volcado_mb import buscar_local
+            res = buscar_local(self.indice, artista, titulo, self._elegir)
+            if res is not None:
+                self.desde_indice += 1
+                self.cache[k] = res
         if res is None:
             res = self._buscar(artista, titulo)
             if res is None:          # error de red o bloqueo: no se guarda
