@@ -17,6 +17,8 @@ recogida:
   # Dispersión fija por disco (A10/R3): cada «no encontrado» caduca a los 10 + (0..N) días según su clave, para que los de un mismo
   # día no vuelvan todos a la vez (≈ 7.000 búsquedas = 2-4 h de espera). 0 = sin dispersión.
   dispersion_reintento_musicbrainz: 10
+  # N9.81-H: un «no encontrado» que vuelve a no encontrarse espera el doble (10-20 días, 20-40, 40-80…) hasta ×4. 1 = como antes.
+  factor_reintento_musicbrainz_max: 4
   # A22: una fuente que da menos de esta fracción de la media de sus últimas lecturas se avisa como posible caída/cambio de formato.
   caida_fuente: {lecturas_historial: 4, fraccion_minima: 0.5, minimo_media: 10}
   # A18: si tantas fuentes quedan «caídas» (red sin respuesta) la recogida termina PARCIAL (código 75) tras escribir lo leído.
@@ -81,6 +83,11 @@ peticiones:
   # N9.81-E5: retroceso exponencial (espera × 2^(intento-1)) con un añadido aleatorio, para 5xx y fallos de red
   reintentos_5xx: 2              # 500/502/503/504 de cualquier web (MusicBrainz usa reintentos_503)
   espera_max_seg: 120            # tope de una espera con retroceso
+  # N9.81-H: tope del retroceso TOTAL de una petición (antes 5 reintentos con 3·2^n ≈ 111 s por URL de un servidor caído) y
+  # cortacircuitos (A18): tras N fallos seguidos de un servidor se salta el resto de sus URLs en esta ejecución (0 = no).
+  espera_total_max_seg: 60
+  cortacircuitos_fallos: 5
+  cortacircuitos_por_host: {musicbrainz.org: 30}   # MusicBrainz da 503 por rachas y es la fuente crítica: más margen
   retroceso_aleatorio: 0.25      # hasta un 25 % más de espera al azar (evita que todos los hilos reintenten a la vez)
   # N9.81-F3-12/F3-44: los 404 (p. ej. la lista de un año aún sin publicar) se recuerdan este tiempo
   cache_404_horas: 20
@@ -88,9 +95,10 @@ peticiones:
   caida_patrones_url: ["suspendedpage.cgi", "/cgi-sys/"]
   caida_redireccion_otro_dominio: true
   redireccion_otro_dominio_permitida: [coverartarchive.org, archive.org]
-  # MusicBrainz tarda ~3-4 s en responder. Con 4 consultas en paralelo se aprovecha esa
-  # espera sin pasar nunca del intervalo de arriba (1 petición cada 1,1 s).
-  hilos_musicbrainz: 4
+  # MusicBrainz tarda de 3 a >8 s en responder las búsquedas. Con 4 hilos se rendía ~0,4 llamadas/s (medido en la carga del 13-dic,
+  # N9.81-H: 2,1-2,8 s por llamada frente al 1,1 s permitido); con 8 la fase se mantiene llena sin pasar nunca del intervalo de
+  # arriba (1 petición cada 1,1 s: el cubo de fichas de http.py lo impone con cualquier número de hilos).
+  hilos_musicbrainz: 8
   # Fuentes y etiquetas extra en paralelo: son webs distintas; cada una conserva su ritmo.
   hilos_fuentes: 6
   hilos_enriquecer: 6
@@ -222,6 +230,7 @@ enriquecimiento:
   bandcamp:
     activo: true
     max_paginas_por_ejecucion: 600
+    en_paralelo: true        # N9.81-H: se leen mientras MusicBrainz sigue emparejando (otro servidor, su propio ritmo de 4 s)
   # Etiquetas extra solo para los discos que se quedan sin subgénero (scraper.enriquecer).
   # Reseñas completas de los agregadores de crítica (scraper/resenas.py): para cada disco que aparece en
   # el agregador se lee su página y se añaden todas las reseñas (medio, nota, frase y enlace original).
