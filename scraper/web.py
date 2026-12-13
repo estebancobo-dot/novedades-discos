@@ -11,6 +11,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import hashlib
+import heapq
 import os
 import sys
 import shutil
@@ -429,6 +430,8 @@ def main():
         # los puntos (interes) no van en el índice: la web los calcula con la fama y los cortes de cada nivel
         indice.append(compactar({**{k: v for k, v in d.items() if k not in CAMPOS_FICHA and k != "interes"}, "n_resenas": len(d["resenas"])}))
     _paginas_artista(base, discos, salida, artistas, parecidos, fama_art, indice)
+    _fichas_por_disco(base, salida, indice, fichas, int((cfg_web.get("ficha_relacionados") or {}).get("parecidos", 6)),
+                      int((cfg_web.get("ficha_relacionados") or {}).get("mismo_artista", 20)))
     dir_fichas = _carpeta_nueva(base, "data/fichas")
     for mes, dets in fichas.items():
         with open(os.path.join(dir_fichas, f"{mes}.json"), "w", encoding="utf-8") as f:
@@ -503,6 +506,46 @@ def main():
     _intercambiar_carpetas(base)
     marcar_modo(base, "completa", paginas_disco=n_pag)
     print(f"site/data/discos.json: {len(salida)} discos · {n_pag} páginas de disco · RSS y calendarios generados")
+
+
+def _norm_artista(x: str | None) -> str:
+    """Igual que norm() de site/app.js: sin acentos y en minúsculas."""
+    return "".join(c for c in unicodedata.normalize("NFD", x or "") if not unicodedata.combining(c)).lower()
+
+
+def _fichas_por_disco(base: str, salida: list[dict], indice: list[dict], fichas: dict, n_parecidos: int = 6, n_mismo: int = 20) -> int:
+    """N9.102-4.5: `site/data/d/<id>.json`, lo único que pide la web al abrir una ficha (antes: un trozo de mes de ~7 KB, y para «Parecidos» y «Más de este
+    artista» los años enteros de discos, 2,3 MB cada uno). Lleva `r` (el registro ligero del disco, por si se abre desde un enlace sin el índice cargado),
+    `f` (su detalle: reseñas, canciones, enlaces…), `p` (los parecidos: otro artista con algún subgénero en común, por nº de subgéneros en común y cercanía
+    de fecha) y `m` (más discos del mismo artista, el más reciente primero), los dos en el formato del índice, con sus portadas. Debe dar lo mismo que
+    htmlRelacionados() de site/app.js."""
+    carpeta = _carpeta_nueva(base, "data/d")
+    reg = {x["id"]: x for x in indice}
+    det = {i: v for mes in fichas.values() for i, v in mes.items()}
+    claves = [_norm_artista(d["artista"]) for d in salida]
+    dias = [dt.date.fromisoformat(d["fecha"]).toordinal() for d in salida]
+    por_sub: dict[str, list[int]] = {}
+    por_artista: dict[str, list[int]] = {}
+    for i, d in enumerate(salida):
+        for sg in set(d.get("subgeneros") or []):
+            por_sub.setdefault(sg, []).append(i)
+        por_artista.setdefault(claves[i], []).append(i)
+    for i, d in enumerate(salida):
+        cuenta: dict[int, int] = {}
+        for sg in set(d.get("subgeneros") or []):
+            for j in por_sub[sg]:
+                cuenta[j] = cuenta.get(j, 0) + 1
+        cands = ((-n, abs(dias[j] - dias[i]), j) for j, n in cuenta.items() if claves[j] != claves[i])
+        par = [salida[j]["id"] for _, _, j in heapq.nsmallest(n_parecidos, cands)]
+        mismos = sorted((j for j in por_artista[claves[i]] if j != i), key=lambda j: (salida[j]["fecha"], j), reverse=True)[:n_mismo]
+        x = {"r": reg[d["id"]], "f": det.get(d["id"]) or {}}
+        if par:
+            x["p"] = [reg[k] for k in par]
+        if mismos:
+            x["m"] = [reg[salida[j]["id"]] for j in mismos]
+        with open(os.path.join(carpeta, f'{d["id"]}.json'), "w", encoding="utf-8") as f:
+            json.dump(x, f, ensure_ascii=False, separators=(",", ":"))
+    return len(salida)
 
 
 # ------------------------------------------------------------------ índice ligero (U6)

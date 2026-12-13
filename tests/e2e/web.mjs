@@ -1654,7 +1654,7 @@ async function estable(p, medir) {
 {
   const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
   const p = await ctx.newPage();
-  const pedidos = []; p.on('request', r => { if (/data\/fichas\//.test(r.url())) pedidos.push(r.url()); });
+  const pedidos = []; p.on('request', r => { if (/data\/(fichas|d)\//.test(r.url())) pedidos.push(r.url()); });
   await p.goto(BASE, { waitUntil: 'domcontentloaded' });
   await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 });
   await p.waitForTimeout(1500); pedidos.length = 0;
@@ -2583,11 +2583,35 @@ for (const [ancho, tope] of [[412, 0.06], [1280, 0.03]]) {
 // X101 (N9.75): el año entero se pide después de que llegue el detalle de la ficha, no a la vez
 {
   const ctx = await ctxN9(412); const p = await ctx.newPage(); const orden = [];
-  p.on('request', r => { const u = r.url(); if (/data\/anio\/\d{4}\.json/.test(u)) orden.push('anio'); if (/data\/fichas\//.test(u)) orden.push('detalle'); });
+  p.on('request', r => { const u = r.url(); if (/data\/anio\/\d{4}\.json/.test(u)) orden.push('anio'); if (/data\/(fichas|d)\//.test(u)) orden.push('detalle'); });
   await listoN9(p); orden.length = 0;
   await p.click('.tarjeta'); await p.waitForSelector('#ficha[open] .f-cuerpo', { timeout: 30000 }); await p.waitForTimeout(1500);
   const iD = orden.indexOf('detalle'), iA = orden.indexOf('anio');
   comprobar(iD >= 0 && (iA === -1 || iD < iA), `N9.75: al abrir una ficha el detalle se pide antes que el año (orden: ${orden.join(' → ') || 'sin peticiones'})`, 'X101');
+  await ctx.close();
+}
+// X161 (N9.102-4.5): abrir una ficha = 1 petición a data/d/<id>.json (≤ 6 KB comprimidos) que ya trae «Parecidos» y «Más de este artista» con portada; sin trozos de mes ni años
+{
+  const ctx = await ctxN9(412); const p = await ctx.newPage(); const pet = [];
+  p.on('request', r => { const m = r.url().match(/\/data\/((?:fichas|d|anio)\/[^?]*)$/); if (m) pet.push(m[1]); });
+  await listoN9(p); await p.waitForTimeout(500); pet.length = 0;
+  const id = await p.evaluate(() => document.querySelector('.tarjeta[data-id]').dataset.id);
+  await p.evaluate(i => document.querySelector(`.tarjeta[data-id="${i}"]`).click(), id);
+  await p.waitForSelector('#ficha[open] .f-cuerpo', { timeout: 30000 }); await p.waitForTimeout(1200);
+  const propios = pet.filter(u => u === `d/${id}.json`).length, trozos = pet.filter(u => /^fichas\//.test(u)).length;
+  const rel = await p.evaluate(() => ({ n: document.querySelectorAll('#fRelacionados li').length, sinPortada: [...document.querySelectorAll('#fRelacionados .portada')].filter(x => !x.querySelector('img')).length }));
+  const gz = zlib.gzipSync(fs.readFileSync(path.join(RAIZ, `data/d/${id}.json`))).length;
+  comprobar(propios === 1 && trozos === 0 && gz <= 6144 && rel.n >= 1 && rel.sinPortada <= rel.n,
+    `N9.102-4.5: abrir la ficha pide data/d/${id}.json una vez (${propios}, ${(gz / 1024).toFixed(1)} KB comprimidos), ningún trozo de mes (${trozos}) y ya enseña ${rel.n} relacionados`, 'X161');
+  // un enlace directo a un disco que no está en el índice de inicio se abre con su fichero, sin bajar los años
+  const q = await ctx.newPage(); const pet2 = []; q.on('request', r => { const m = r.url().match(/\/data\/(anio\/[^?]*)$/); if (m) pet2.push(m[1]); });
+  const viejo = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/inicio_resto.json'), 'utf8')).discos[0];
+  if (viejo) {
+    await q.goto(`${BASE}#disco=${viejo.id}`, { waitUntil: 'domcontentloaded' });
+    await q.waitForSelector('#ficha[open] .f-cuerpo', { timeout: 30000 }).catch(() => {});
+    const abre = await q.evaluate(() => document.querySelector('#ficha .f-titulo')?.textContent || '');
+    comprobar(abre.length > 0 && pet2.length === 0, `N9.102-4.5: el enlace a un disco antiguo abre su ficha («${abre.slice(0, 30)}») sin pedir años enteros (${pet2.length})`, 'X161');
+  }
   await ctx.close();
 }
 // X102 (N9.78): presupuesto de la carga de la portada (data/presupuesto_rendimiento.yaml): peso y nº de peticiones hasta ver los datos

@@ -1854,7 +1854,24 @@ function trozoFicha(id) {
   for (let i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
   return h % 32;
 }
+// N9.102-4.5: lo que pide una ficha es UN fichero (data/d/<id>.json, ~2 KB): el registro del disco, su detalle y sus «Parecidos» y «Más de este artista»
+// ya elegidos y con portada. undefined = esta publicación aún no los tiene (404: se usa el camino de siempre); null = sin red.
+const DISCOS_D = new Map();
+function datosDisco(id) {
+  if (!DISCOS_D.has(id)) DISCOS_D.set(id, fetch(`data/d/${enc(id)}.json`).then(r => r.ok ? r.json() : r.status === 404 ? undefined : null).catch(() => null));
+  return DISCOS_D.get(id);
+}
+const relacionado = r => POR_ID[r.id] || (normalizar([r]), r);
 function cargarDetalle(d) {
+  return datosDisco(d.id).then(x => {
+    if (x === undefined) return cargarDetalleViejo(d);
+    if (x === null) DISCOS_D.delete(d.id);            // sin red: se volverá a intentar
+    Object.assign(d, { resenas: [], fuentes: [], enlaces: {}, dicen: [] }, x?.f || {}, { _detalle: !!x });
+    if (x) d._rel = { p: (x.p || []).map(relacionado), m: (x.m || []).map(relacionado) };
+    return d;
+  });
+}
+function cargarDetalleViejo(d) {
   const mes = `${d.fecha.slice(0, 7)}-${String(trozoFicha(d.id)).padStart(2, "0")}`;
   if (!FICHAS.has(mes)) FICHAS.set(mes, fetch(`data/fichas/${mes}.json`).then(r => r.ok ? r.json() : {}).catch(() => null));
   return FICHAS.get(mes).then(dets => {
@@ -1947,6 +1964,7 @@ function htmlCanciones(cs, d) {
 
 // «Parecidos» y «Más de este artista»: necesitan el índice completo del año; la ficha sale sin esperarlo y esto se rellena al llegar (N3.2)
 function htmlRelacionados(d) {
+  if (d._rel) return htmlRelacionadosDe(d._rel.p, d._rel.m);          // N9.102-4.5: ya vienen elegidas en el fichero del disco
   const mismos = DATOS.discos.filter(x => x.id !== d.id && norm(x.artista) === norm(d.artista)).sort((a, b) => b.fecha.localeCompare(a.fecha));
   // parecidos: comparten algún subgénero, de otro artista, ordenados por subgéneros en común y cercanía de fecha
   const subsD = new Set(d.subgeneros), tD = Date.parse(d.fecha);
@@ -1954,6 +1972,9 @@ function htmlRelacionados(d) {
     .filter(x => x.id !== d.id && norm(x.artista) !== norm(d.artista) && x.subgeneros.some(s => subsD.has(s)))
     .map(x => [x, x.subgeneros.filter(s => subsD.has(s)).length, Math.abs(Date.parse(x.fecha) - tD)])
     .sort((a, b) => b[1] - a[1] || a[2] - b[2]).slice(0, 6).map(([x]) => x) : [];
+  return htmlRelacionadosDe(parecidos, mismos);
+}
+function htmlRelacionadosDe(parecidos, mismos) {
   return `
       ${parecidos.length ? `<h3>${t("ficha.parecidos")}</h3><ul class="f-lista">${parecidos.map(x => `<li class="con-miniatura"><div class="portada">${portadaHTML(x, false, "48px")}</div><button class="enlace-filtro" data-abrir="${esc(x.id)}">${esc(x.artista)} – ${esc(x.titulo)}</button>
         <span class="aviso">${fechaLarga(x.fecha, x.fecha_exacta)}</span></li>`).join("")}</ul>` : ""}
@@ -1966,7 +1987,10 @@ let FOCO_ORIGEN = false;
 let FIRMA_AL_ABRIR = "";
 const firmaLista = () => [urlEstado(), Object.keys(MI_LISTA).join(), Object.keys(SIGUIENDO).join(), DATOS?.discos.length, LANG, VISTA].join("|");
 async function abrirFicha(id) {
-  if (!POR_ID[id]) await cargarCompleto();
+  if (!POR_ID[id]) {          // N9.102-4.5: un enlace a un disco se abre con su fichero (2 KB), sin bajar los años enteros; solo si la publicación no lo tiene se baja lo de siempre
+    const x = await datosDisco(id);
+    if (x?.r) mezclarDiscos([x.r]); else await cargarCompleto();
+  }
   const d = POR_ID[id]; if (!d) return;
   if (!$("#ficha").open) FOCO_ORIGEN = !!document.activeElement?.closest?.("[data-id]");          // N9.22: si la ficha se abrió desde una tarjeta o fila, al cerrarla el foco vuelve a ella
   FICHA_ABIERTA = id;
@@ -2093,7 +2117,7 @@ async function abrirFicha(id) {
     caja.innerHTML = htmlRelacionados(d); caja.querySelectorAll("[data-abrir]").forEach(b => { b.onclick = () => abrirFicha(b.dataset.abrir); }); };
   pintarRelacionados();
   const cajaRel = $("#fRelacionados", dlg);
-  if (cajaRel && !COMPLETO && conexionRapida()) new IntersectionObserver((es, ob) => { if (!es.some(e => e.isIntersecting)) return; ob.disconnect(); cargarRecientes().then(pintarRelacionados).catch(() => {}); }, { rootMargin: "400px" }).observe(cajaRel);
+  if (cajaRel && !d._rel && !COMPLETO && conexionRapida()) new IntersectionObserver((es, ob) => { if (!es.some(e => e.isIntersecting)) return; ob.disconnect(); cargarRecientes().then(pintarRelacionados).catch(() => {}); }, { rootMargin: "400px" }).observe(cajaRel);
   // N4.15: tocar la portada la amplía a pantalla completa (se cierra con la X, tocando o con Esc)
   const caja = $(".f-portada:not(.sin)", dlg);
   if (caja) { caja.classList.add("amplificable"); caja.tabIndex = 0; caja.setAttribute("role", "button"); caja.setAttribute("aria-label", t("ficha.ampliar"));

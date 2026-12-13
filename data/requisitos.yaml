@@ -1966,6 +1966,12 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X160
+- id: X161
+  texto: 'N9.102-4.5: abrir una ficha pide un solo fichero data/d/<id>.json (≤ 6 KB comprimidos) con el detalle y los «Parecidos» y «Más de este artista» ya elegidos y con portada, sin trozos de mes ni años de discos; un enlace a un disco antiguo se abre igual'
+  origen: 'docs/web.md «Rendimiento»; data/tareas.yaml (N9.102-4.5)'
+  capa: web
+  comprobaciones:
+  - web:X161
 - id: P15
   texto: 'Cada fuente activa aporta algo propio (discos que ninguna otra tiene) y su lectura llega al inicio de la ventana; si no, se avisa para decidir si se apaga o se amplía'
   origen: data/tareas.yaml (N9.87), docs/arquitectura.md (N9.81-D, D.5)
