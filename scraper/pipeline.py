@@ -10,6 +10,8 @@ de red), al relanzar este mismo comando se sigue por la primera fase que no term
   --git          tras cada fase, guarda los cambios en git y los sube (para la Action)
   --solo-reanudar  si no hay una ejecución a medias, no hace nada (para un aviso diario)
   --desde=FASE   empieza una ejecución nueva por esa fase (las anteriores se dan por hechas)
+  --humo         prueba de humo (N9.81-H): todas las fases con ventanas y límites pequeños; su estado, aparte (scraper/humo.py).
+                 Con --subir-humo guarda los datos en la rama `datos-humo` (nunca en `datos` ni `main`) y no publica nada.
 
 El estado está en data/estado_pipeline.json. Las ejecuciones manuales (--fases, --desde, --solo, --fechas) escriben el suyo en
 data/estado_pipeline_manual.json: nunca pisan una ejecución completa a medias (N9.84/A4).
@@ -28,6 +30,7 @@ import sys
 import threading
 import time
 
+from . import candidatos_io
 from .config import RAIZ, cargar_config, ruta
 from .http import guardar_json
 
@@ -53,7 +56,7 @@ FASES = [
 CADUCIDAD_DIAS = 3          # una ejecución a medias más antigua no se reanuda: se empieza otra
 GIT_RUTAS = ["data", "docs", "site/data", "site/rss", "site/cal", "site/img", "site/index.html"]   # index.html: la previa de la portada depende de los datos
 CODIGO_PARCIAL = 75
-FUERA_DE_GIT = {"cache_http": "data/cache/http", "cache_lecturas": "data/cache/lecturas"}
+FUERA_DE_GIT = {"cache_http": "data/cache/http", "cache_lecturas": "data/cache/lecturas", "indice_volcado_mb": "data/cache/volcado_mb.jsonl.gz"}
 
 _CANDADO_GIT = threading.Lock()      # el hilo de subida periódica y el hilo principal no usan git a la vez
 _PARANDO = threading.Event()         # ha llegado SIGTERM (la parada por tiempo)
@@ -143,10 +146,21 @@ def git_guardar(mensaje: str, rutas: list[str] | None = None, config: dict | Non
     si una rama las tenía ya versionadas, se sacan del índice con `git rm --cached` (los ficheros siguen en disco)."""
     config = config if config is not None else cargar_config()
     fuera = rutas_fuera_de_git(config)
+    extra = []
+    try:                                        # N9.81-H: el fichero único de candidatos (al 111 % de 50 MiB) se parte antes de subir, también en paradas parciales
+        p_cand = os.path.join(RAIZ, (config.get("rutas") or {}).get("candidatos", "data/candidatos.json"))
+        if candidatos_io.migrar(p_cand):
+            extra = [_rel(p_cand), _rel(candidatos_io.carpeta(p_cand))]
+    except Exception as e:                      # noqa: BLE001 — nunca impide guardar lo demás
+        print(f"(candidatos sin trocear: {type(e).__name__}: {e})", flush=True)
     base = [r for r in (rutas or rutas_de_git(config)) if os.path.exists(os.path.join(RAIZ, r))]
+    if rutas is not None:
+        base += [r for r in extra if r and r not in base]
+    # `….nuevo` y `….viejo` son temporales de candidatos_io.escribir: nunca van a git
+    ignorar = [":(exclude,glob)**/*.nuevo/**", ":(exclude,glob)**/*.viejo/**"]
     with _CANDADO_GIT:
         if base:
-            subprocess.run(["git", "add", "-A", "-f", "--", *base, *[f":(exclude){r}" for r in fuera]], cwd=RAIZ, check=False)
+            subprocess.run(["git", "add", "-A", "-f", "--", *base, *[f":(exclude){r}" for r in fuera], *ignorar], cwd=RAIZ, check=False)
         if fuera and rutas is None:
             subprocess.run(["git", "rm", "-r", "--cached", "-q", "--ignore-unmatch", "--", *fuera], cwd=RAIZ, check=False)
         if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=RAIZ).returncode == 0:
@@ -298,6 +312,9 @@ def main(args: list[str] | None = None) -> int:
 def _main(args: list[str]) -> int:
     global _t_term
     _t_term = None
+    if "--humo" in args:                                    # N9.81-H: prueba rápida de punta a punta (scraper/humo.py)
+        from .humo import ejecutar
+        return ejecutar(args)
     modo = "incremental" if "--incremental" in args else "completa"
     config = cargar_config()
     rutas = config["rutas"]

@@ -40,7 +40,11 @@ def trozo_ficha(id_: str) -> int:
 
 # Campos que solo usa la ficha: van en site/data/fichas/AAAA-MM-NN.json, no en el índice.
 CAMPOS_FICHA = ("confianza", "confianza_n", "portada_grande", "pistas", "idioma", "deezer_id", "dicen", "resenas", "fuentes", "enlaces", "etiquetas",
-                "canciones", "oyentes", "puesto_anio")
+                "canciones", "oyentes", "puesto_anio", "creditos")
+
+
+# Datos opcionales del artista que añade otro agente (artistas.py): si están se llevan al fichero del artista, si no no pasa nada
+CAMPOS_ARTISTA_OPCIONALES = ("fin", "genero", "miembros", "colaboraciones", "bio")
 
 
 ROLES_CON_FECHA_DE_LANZAMIENTO = ("listado", "sello")    # una reseña o una noticia dan la fecha en que se publicó, no la del disco
@@ -88,12 +92,58 @@ def exactitud_fuentes(discos: list[dict]) -> dict:
     return {k: {"con_fecha": v[0], "coinciden": v[1], "exactitud": round(100 * v[1] / v[0], 1)} for k, v in sorted(cuenta.items())}
 
 
+# D.3.4: con `_ATOMICO` (lo activa main) cada carpeta generada se escribe en site/.nuevo/ y se cambia por la anterior al terminar todo:
+# si la generación se corta a mitad, fichas/, anio/, artistas/, a/ y d/ anteriores siguen intactos.
+_ATOMICO = False
+_PENDIENTES: list[tuple[str, str]] = []
+
+
+def _carpeta_nueva(base: str, rel: str) -> str:
+    destino = os.path.join(base, rel)
+    if _ATOMICO:
+        tmp = os.path.join(base, ".nuevo", rel.replace("/", "__"))
+        if os.path.isdir(tmp):
+            shutil.rmtree(tmp)
+        os.makedirs(tmp)
+        _PENDIENTES.append((tmp, destino))
+        return tmp
+    if os.path.isdir(destino):
+        shutil.rmtree(destino)
+    os.makedirs(destino)
+    return destino
+
+
+def _intercambiar_carpetas(base: str) -> None:
+    for tmp, destino in _PENDIENTES:
+        if os.path.isdir(destino):
+            shutil.rmtree(destino)
+        os.replace(tmp, destino)
+    _PENDIENTES.clear()
+    shutil.rmtree(os.path.join(base, ".nuevo"), ignore_errors=True)
+
+
 def clave_archivo(nombre: str | None) -> str:
     """Nombre del archivo de un artista (site/data/artistas/<clave>.json). Debe coincidir con claveArtista() de
     site/app.js: sin acentos, en minúsculas y con guiones."""
     s = unicodedata.normalize("NFD", nombre or "")
     s = "".join(c for c in s if not unicodedata.combining(c)).lower()
-    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+    k = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+    return k or clave_respaldo(nombre)
+
+
+def clave_respaldo(nombre: str | None) -> str:
+    """Clave de los nombres sin letras latinas (japonés, cirílico, árabe…: antes quedaban en «» y sin página). «u-» y dos
+    sumas (FNV-1a y djb2, 32 bits) del nombre en NFC y minúsculas, sobre sus unidades UTF-16: debe coincidir con claveRespaldo() de site/app.js."""
+    t = unicodedata.normalize("NFC", nombre or "").strip().lower()
+    if not t:
+        return ""
+    import struct
+    u = struct.unpack(f"<{len(t.encode('utf-16-le')) // 2}H", t.encode("utf-16-le"))
+    a, b = 0x811C9DC5, 5381
+    for c in u:
+        a = ((a ^ c) * 0x01000193) & 0xFFFFFFFF
+        b = (b * 33 + c) & 0xFFFFFFFF
+    return f"u-{a:08x}{b:08x}"
 
 
 def etiquetas_visibles(d: dict, tax_obj, mapeo: dict, maximo: int = 10) -> list[str]:
@@ -161,6 +211,14 @@ def expandir_portada(u: str | None) -> str | None:
     return u
 
 
+def marcar_modo(base: str, modo: str, **extra) -> None:
+    """site/data/generado.json: qué se generó la última vez («completa» o «previa»). La validación en vivo lo lee para comprobar solo lo que ese
+    modo genera (la previa no escribe las páginas de disco: no tiene sentido decir que «faltan»)."""
+    os.makedirs(os.path.join(base, "data"), exist_ok=True)
+    with open(os.path.join(base, "data/generado.json"), "w", encoding="utf-8") as f:
+        json.dump({"modo": modo, **extra}, f, ensure_ascii=False)
+
+
 def regenerar_previa():
     """Solo la previa y la precarga de index.html, a partir de site/data/discos.json (los datos con los que se publica).
     Durante una carga larga la rama `datos` puede traer el index.html de otra fase; esto lo deja coherente con los datos
@@ -179,13 +237,32 @@ def regenerar_previa():
     _precargar_portadas(base, discos, datos["actualizado"])
     _previa_portada(base, discos, datos["actualizado"], int(((cargar_config().get("web") or {}).get("previa_tarjetas", 6))))
     _versionar_shell(base)
+    if not os.path.isdir(os.path.join(base, "d")):
+        marcar_modo(base, "previa")                 # sin páginas de disco: la validación no las exige
     print("previa de index.html regenerada con", len(discos), "discos")
+
+
+def exigir_entradas(rutas: list[str], permitir: bool) -> None:
+    """D.3.6: avisos en lugar de silencio. Sin artistas.json, popularidad.json o fama_artistas.json la web saldría sin origen, sin oyentes y sin
+    fama (y se publicaría igual): falla con un mensaje claro. `--permitir-ausentes` (pruebas con datos mínimos) lo deja en aviso."""
+    faltan = [r for r in rutas if not os.path.exists(r)]
+    if not faltan:
+        return
+    msg = "Faltan datos de entrada de la web: " + ", ".join(os.path.relpath(r, ruta("")) for r in faltan)
+    if permitir:
+        print("AVISO: " + msg, file=sys.stderr)
+        return
+    raise SystemExit(msg + " (¿falta superponer la rama datos? python -m scraper.ramas superponer)")
 
 
 def main():
     if "--previa" in sys.argv:
         return regenerar_previa()
+    global _ATOMICO
     config = cargar_config()
+    _ATOMICO = True
+    _PENDIENTES.clear()
+    shutil.rmtree(ruta("site/.nuevo"), ignore_errors=True)
     tax = cargar_yaml(config["rutas"]["taxonomia"])
     with open(ruta(config["rutas"]["discos"]), encoding="utf-8") as f:
         discos = json.load(f)
@@ -228,9 +305,10 @@ def main():
     peso_prior = float(reglas.get("peso_media_global", 2))
     # W7: origen y discografía de cada artista (scraper/artistas.py) y popularidad de cada disco (ListenBrainz)
     p_art, p_pop = ruta(config["rutas"].get("artistas", "data/artistas.json")), ruta(config["rutas"].get("popularidad", "data/popularidad.json"))
+    p_fama = ruta(config["rutas"].get("fama_artistas", "data/fama_artistas.json"))
+    exigir_entradas([p_art, p_pop, p_fama], "--permitir-ausentes" in sys.argv)               # D.3.6
     artistas = json.load(open(p_art, encoding="utf-8")) if os.path.exists(p_art) else {}
     popularidad = json.load(open(p_pop, encoding="utf-8")) if os.path.exists(p_pop) else {}
-    p_fama = ruta(config["rutas"].get("fama_artistas", "data/fama_artistas.json"))
     fama_art = json.load(open(p_fama, encoding="utf-8")) if os.path.exists(p_fama) else {}
     p_par = ruta(config["rutas"].get("parecidos_artistas", "data/parecidos_artistas.json"))
     parecidos = json.load(open(p_par, encoding="utf-8")) if os.path.exists(p_par) else {}     # N9.31
@@ -264,6 +342,7 @@ def main():
             "puntos": puntos, "listas": en_listas,
             "deezer_id": (d.get("deezer") or {}).get("id"),
             "canciones": d.get("canciones") or None,
+            "creditos": d.get("creditos") or None,                  # créditos del disco (si la fase de artistas los trae)
             "dicen": resumen(d.get("descripciones", []), config.get("web") or {}),
             "resenas": [{"nombre": nombre_publico(r["nombre"], cfg_fuentes.get(r.get("fuente"))), "url": r.get("url"), "nota": r.get("nota"), "fecha": r.get("fecha"),
                          **({"frase": r["frase"]} if r.get("frase") else {}), **({"autor": r["autor"]} if r.get("autor") else {})}
@@ -313,10 +392,7 @@ def main():
         # los puntos (interes) no van en el índice: la web los calcula con la fama y los cortes de cada nivel
         indice.append(compactar({**{k: v for k, v in d.items() if k not in CAMPOS_FICHA and k != "interes"}, "n_resenas": len(d["resenas"])}))
     _paginas_artista(base, discos, salida, artistas, parecidos, fama_art, indice)
-    dir_fichas = os.path.join(base, "data/fichas")
-    if os.path.isdir(dir_fichas):
-        shutil.rmtree(dir_fichas)
-    os.makedirs(dir_fichas)
+    dir_fichas = _carpeta_nueva(base, "data/fichas")
     for mes, dets in fichas.items():
         with open(os.path.join(dir_fichas, f"{mes}.json"), "w", encoding="utf-8") as f:
             json.dump(dets, f, ensure_ascii=False, separators=(",", ":"))
@@ -361,10 +437,7 @@ def main():
     for x in completo["discos"]:
         por_anio.setdefault(x["fecha"][:4], []).append(x)
         meses[x["fecha"][:7]] = meses.get(x["fecha"][:7], 0) + 1
-    dir_anios = os.path.join(base, "data/anio")
-    if os.path.isdir(dir_anios):
-        shutil.rmtree(dir_anios)
-    os.makedirs(dir_anios)
+    dir_anios = _carpeta_nueva(base, "data/anio")
     for anio, xs in por_anio.items():
         with open(os.path.join(dir_anios, f"{anio}.json"), "w", encoding="utf-8") as f:
             json.dump({"discos": xs}, f, ensure_ascii=False, separators=(",", ":"))
@@ -383,6 +456,8 @@ def main():
     _rss(base, salida, familias, nombres_sub, actualizado)
     _ics(base, salida, familias, actualizado)
     n_pag = _paginas_disco(base, salida, idiomas[0])
+    _intercambiar_carpetas(base)
+    marcar_modo(base, "completa", paginas_disco=n_pag)
     print(f"site/data/discos.json: {len(salida)} discos · {n_pag} páginas de disco · RSS y calendarios generados")
 
 
@@ -403,10 +478,7 @@ def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas
     N9.95 (B1): además, una página estática `a/<clave>.html` por artista (título, `og:*` y `canonical`; ver `_paginas_artista_html`)."""
     parecidos = parecidos or {}
     fama_art = fama_art or {}
-    carpeta = os.path.join(base, "data/artistas")
-    if os.path.isdir(carpeta):
-        shutil.rmtree(carpeta)
-    os.makedirs(carpeta)
+    carpeta = _carpeta_nueva(base, "data/artistas")
     nuestros = {d.get("mbid"): d["id"] for d in discos if d.get("mbid")}
     publicados = {d["id"] for d in salida}
     grupos: dict[str, dict] = {}
@@ -416,10 +488,14 @@ def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas
         if not m or m not in artistas or not k or d["id"] not in publicados:
             continue
         g = grupos.setdefault(k, {"nombre": d["artista"], "artistas": {}})
-        a = g["artistas"].setdefault(m, {"mbid": m, **(artistas[m].get("origen") or {}), "discos": [],
+        a = g["artistas"].setdefault(m, {"mbid": m, **(artistas[m].get("origen") or {}),
+                                         **{c: artistas[m][c] for c in CAMPOS_ARTISTA_OPCIONALES if artistas[m].get(c) not in (None, "", [], {})},
+                                         **({"lb": fama_art["lb"][m]} if (fama_art.get("lb") or {}).get(m) else {}), "discos": [],
                                          "discografia": [{**x, **({"id": nuestros[x["rg"]]} if x.get("rg") in nuestros else {})}
                                                          for x in artistas[m].get("discografia") or []]})
         a["discos"].append(d["id"])
+        if d.get("enlace_artista_bandcamp") and not a.get("bandcamp"):
+            a["bandcamp"] = d["enlace_artista_bandcamp"]
         # N9.35: artista y seguidores en Deezer (datos de fama_artistas.json, sin peticiones nuevas)
         dz = (fama_art.get("dz_disco") or {}).get(str((d.get("deezer") or {}).get("id")))
         fans = ((fama_art.get("dz") or {}).get(str(dz)) or {}).get("fans") or 0
@@ -445,6 +521,10 @@ def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas
             json.dump({"nombre": g["nombre"], "artistas": list(g["artistas"].values()), **({"parecidos": par[:6]} if par else {}),
                        **({"d": sorted(por_clave[k], key=lambda x: (x["fecha"], x["id"]), reverse=True)} if k in por_clave else {})},
                       f, ensure_ascii=False, separators=(",", ":"))
+    # Índice de artistas (site/data/artistas/indice.json): clave, nombre y número de discos de Cara A; lo usan el buscador y las páginas de artista
+    with open(os.path.join(carpeta, "indice.json"), "w", encoding="utf-8") as f:
+        json.dump([{"k": k, "n": g["nombre"], "d": len(por_clave.get(k) or []) or len({i for a in g["artistas"].values() for i in a["discos"]})}
+                   for k, g in sorted(grupos.items())], f, ensure_ascii=False, separators=(",", ":"))
     if indice is not None:
         _paginas_artista_html(base, grupos, por_clave)
 
@@ -453,10 +533,7 @@ def _paginas_artista_html(base: str, grupos: dict, por_clave: dict, maximo_lista
     """N9.95 (B1): una página estática por artista, `site/a/<clave>.html`, como las de disco (`d/<id>.html`) pero indexable: lleva título, `og:*`,
     `canonical` (con URL_WEB) y la lista de sus discos en el propio HTML; el navegador pasa a `?artista=<nombre>` con JavaScript (sin `meta refresh`,
     para que quien rastrea la página vea su contenido). Devuelve cuántas escribió."""
-    carpeta = os.path.join(base, "a")
-    if os.path.isdir(carpeta):
-        shutil.rmtree(carpeta)
-    os.makedirs(carpeta)
+    carpeta = _carpeta_nueva(base, "a")
     q = {chr(34): "&quot;"}
     n = 0
     claves: list[str] = []
@@ -647,10 +724,7 @@ def cita(d: dict, maximo: int = 200) -> dict | None:
 def _paginas_disco(base: str, discos: list[dict], idioma: str) -> int:
     """Una página por disco (site/d/<id>.html) para compartirla: lleva el título, la nota y la portada para
     la vista previa de WhatsApp, Telegram o las redes, y abre la ficha del disco en la web."""
-    carpeta = os.path.join(base, "d")
-    if os.path.isdir(carpeta):
-        shutil.rmtree(carpeta)
-    os.makedirs(carpeta)
+    carpeta = _carpeta_nueva(base, "d")
     for d in discos:
         nombre = f"{d['artista']} – {d['titulo']}"
         partes = [f"{d['nota']}/10 ({d['n_notas']})" if d.get("nota") is not None else "",
@@ -934,7 +1008,7 @@ def _rss(base, discos, familias, nombres_sub, actualizado):
 # --------------------------------------------------------------- ICS
 def _ics(base, discos, familias, actualizado):
     os.makedirs(os.path.join(base, "cal"), exist_ok=True)
-    sello = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    sello = actualizado.replace("-", "")[:8] + "T000000Z"        # D.3.3: estable (dos ejecuciones dan el mismo fichero)
     grupos = {"todo": discos, **{fk: [d for d in discos if fk in d["familias"]] for fk in familias}}
     for clave, lista in grupos.items():
         lineas = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//novedades-discos//ES", "CALSCALE:GREGORIAN",

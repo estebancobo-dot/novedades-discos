@@ -5,6 +5,8 @@ título y fecha) viene de data/fuentes.yaml.
 Tipos de lector:
   texto  – una página HTML convertida a texto + expresiones regulares.
   rss    – un feed RSS/Atom; las reglas se aplican al título de cada entrada.
+  wp_rest – la API REST de WordPress (más entradas por petición, filtros por fecha y categoría).
+  shopify – tiendas Shopify por `products.json` (sin merchandising, sin variantes repetidas).
   sonda  – solo comprueba si la web responde (p. ej. Bandcamp).
 """
 from __future__ import annotations
@@ -52,12 +54,16 @@ class Item:
 @dataclass
 class ResultadoFuente:
     id: str
-    estado: str = "ok"            # ok | bloqueada | prohibida | error | vacia
+    estado: str = "ok"            # ok | aviso | bloqueada | prohibida | error | caida | vacia | sin_novedades
     detalle: str = ""
     paginas: int = 0
     items: list[Item] = field(default_factory=list)
     fin: str = ""                 # F2-02: por qué se dejó de paginar: "fecha" (llegó a lo anterior a la ventana), "sin_entradas", "tope" (se acabaron las páginas configuradas), "repetida", "error_http"
     fecha_min: dt.date | None = None   # fecha más antigua vista en la lectura (para comprobar que la ventana se cubre entera)
+    duplicados: int = 0           # F1-30/F2-12: items descartados por ser variantes (o repeticiones) de otro ya leído
+    aviso: str = ""               # F1-28: la fuente funciona pero algo cambió (p. ej. falta un marcador `texto.desde`/`hasta`); estado final «aviso»
+    leidas: int = 0               # F1-37: entradas (o páginas) que la web devolvió bien; con 0 items distingue «vacía» (nada que leer) de «sin_novedades»
+    anteriores: int = 0           # F2-13: items descartados en origen por ser anteriores al inicio de la lectura
 
 
 MACROS: dict[str, str] = {}
@@ -170,7 +176,7 @@ def _aplicar_campos(it: Item, campos: dict | None, texto: str, hoy: dt.date) -> 
 
 def _detalle(nav: Navegador, it: Item, cfg: dict, hoy: dt.date) -> list[Item]:
     """Abre la página de un item y completa campos (o saca varios items)."""
-    r = nav.get(it.url)
+    r = _get(nav, it.url, cfg, hoy)
     if r.estado != 200:
         return [it]
     t = html_a_texto(r.texto, r.url, **(cfg.get("texto") or {}))
@@ -193,6 +199,21 @@ def _detalle(nav: Navegador, it: Item, cfg: dict, hoy: dt.date) -> list[Item]:
     return [it]
 
 
+def horas_cache(cfg: dict, url: str, hoy: dt.date) -> float | None:
+    """F3-05: las páginas de un año ya cerrado (listas de fin de año de 2024…) no cambian: `cache_cerrada_horas` en la
+    fuente las deja en caché ese tiempo (p. ej. 8760 = un año) en lugar de las 20 h de siempre. Año = el primero de 4 cifras de la ruta."""
+    h = cfg.get("cache_cerrada_horas")
+    if not h:
+        return None
+    m = re.search(r"(?<!\d)(20\d\d)(?!\d)", url.split("://", 1)[-1].split("/", 1)[-1])
+    return float(h) if m and int(m.group(1)) < hoy.year else None
+
+
+def _get(nav, url: str, cfg: dict, hoy: dt.date):
+    h = horas_cache(cfg, url, hoy)
+    return nav.get(url, cache_horas=h) if h else nav.get(url)
+
+
 def _urls(cfg: dict, hoy: dt.date | None = None, desde: dt.date | None = None) -> list[str]:
     """Direcciones de una fuente: fijas, paginadas por número o por fecha.
 
@@ -212,7 +233,8 @@ def _urls(cfg: dict, hoy: dt.date | None = None, desde: dt.date | None = None) -
         hasta_a = {"actual": hoy_.year, "anterior": hoy_.year - 1, "siguiente": hoy_.year + 1}.get(h) or int(h)
         # "ventana": el primer año de la ventana de data/config.yaml (cargar 2025 = poner 2025 en anios_completos)
         d = an.get("desde", hasta_a)
-        desde_a = int(cfg.get("_anio_ventana", hoy_.year)) if str(d) == "ventana" else int(d)
+        mv = re.fullmatch(r"ventana(?:-(\d+))?", str(d))      # "ventana" = 1.er año de la ventana; "ventana-1" = un año de contexto antes (F3-06)
+        desde_a = int(cfg.get("_anio_ventana", hoy_.year)) - int(mv.group(1) or 0) if mv else int(d)
         plantillas = an.get("plantillas") or [an["plantilla"]]
         for a in range(desde_a, hasta_a + 1):
             for pl in plantillas:
@@ -242,6 +264,15 @@ def recortar(texto: str, desde: str | None, hasta: str | None) -> str:
     return texto
 
 
+def _rx_pagina_anio(cfg: dict):
+    """Regex de las direcciones `plantilla_pagina` ({anio} y {n}) de una paginación por años, o None."""
+    an = (cfg.get("paginacion") or {}).get("anios") or {}
+    if not an.get("plantilla_pagina"):
+        return None
+    return re.compile(re.escape(an["plantilla_pagina"]).replace(re.escape("{anio}"), r"(?P<anio>\d{4})")
+                      .replace(re.escape("{n}"), r"(?P<n>\d+)"))
+
+
 def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
     res = ResultadoFuente(cfg["id"])
     tcfg = dict(cfg.get("texto") or {})
@@ -250,13 +281,21 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
     rx_fpag = _rx(cfg.get("fecha_pagina"))
     res.fin = "tope"
     vistas: set = set()          # F1-01: si una página repite entera lo ya leído, la paginación se acabó
+    leidas_con_marcador, sin_marcador = 0, []
+    rx_pagina_anio = _rx_pagina_anio(cfg)
+    fin_anio: dict[str, int] = {}                  # año → primera página que dio 404 (F3-03: las siguientes no se piden)
     for url in _urls(cfg, hoy, desde):
+        ma_ = rx_pagina_anio.fullmatch(url) if rx_pagina_anio else None
+        if ma_ and int(ma_.group("n")) >= fin_anio.get(ma_.group("anio"), 10**9):
+            continue
         try:
-            r = nav.get(url)
+            r = _get(nav, url, cfg, hoy)
         except ConnectionError as e:
             res.detalle += f" {url} → {e};"
             continue
         res.paginas += 1
+        if r.estado == 404 and ma_:
+            fin_anio[ma_.group("anio")] = int(ma_.group("n"))
         if r.estado != 200:
             if not por_fechas:
                 res.detalle += f" {url} → HTTP {r.estado};"
@@ -265,6 +304,12 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
                 break
             continue
         completo = html_a_texto(r.texto, r.url, **tcfg)
+        res.leidas += 1 if completo.strip() else 0
+        if desde_txt or hasta_txt:               # F1-28: sin su marcador `recortar` no corta y el patrón se aplicaría a todo el artículo
+            leidas_con_marcador += 1
+            faltan = [m for m in (desde_txt, hasta_txt) if m and m not in completo]
+            if faltan:
+                sin_marcador.append(f"{url} sin «{faltan[0][:40]}»")
         t = recortar(completo, desde_txt, hasta_txt)
         ref = (fecha_de_pagina(r.texto) if cfg.get("anio_desde_publicacion") else None) or hoy
         if cfg.get("anio_desde_url"):
@@ -287,7 +332,7 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
             it.fecha_tipo = cfg.get("fecha_es", "lanzamiento")
             if it.fecha_tipo == "publicacion":
                 it.fecha_publicacion = it.fecha
-        claves = {(i.artista, i.titulo) for i in nuevos}
+        claves = {(i.artista, i.titulo, i.url or i.mencion or "") for i in nuevos}      # Glide: las menciones no traen artista ni título
         repetida = bool(claves) and claves <= vistas and bool(cfg.get("paginacion")) and not por_fechas
         vistas |= claves
         if repetida:
@@ -300,7 +345,11 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
         if cfg.get("paginacion") and not por_fechas and not por_anios and (not nuevos or _todo_antiguo([i.fecha for i in nuevos], desde)):
             res.fin = "sin_entradas" if not nuevos else "fecha"
             break
+    if leidas_con_marcador and len(sin_marcador) / leidas_con_marcador > float(cfg.get("marcadores_tolerancia", 0)):
+        res.aviso = f"falta el marcador de recorte en {len(sin_marcador)} de {leidas_con_marcador} páginas ({sin_marcador[0]})"
     _seguir_detalles(nav, cfg, res, hoy, desde)
+    if cfg.get("dedup_variantes"):                 # F2-12: una ficha por formato del mismo disco
+        res.items, res.duplicados = deduplicar_variantes(res.items)
     return res
 
 
@@ -355,7 +404,13 @@ def leer_rss(nav, cfg, hoy, desde=None) -> ResultadoFuente:
         if not entradas:
             res.fin = "sin_entradas"
             break
+        enlaces_pag = {_txt(e, "link") or (e.find("link").get("href") if e.find("link") else None) for e in entradas}
+        if enlaces_pag <= comp["vistos"]:        # el feed ignora `paged` y devuelve otra vez las mismas entradas (Blabbermouth, 13-dic)
+            res.fin = "repetida"
+            res.detalle += f" {url} → página repetida: fin de la paginación;"
+            break
         diag["entradas"] += len(entradas)
+        res.leidas += len(entradas)
         fechas_pag = [parse_fecha(_txt(e, "pubDate") or _txt(e, "published") or _txt(e, "updated"), hoy)
                       for e in entradas]
         for e in entradas:
@@ -377,7 +432,9 @@ def leer_rss(nav, cfg, hoy, desde=None) -> ResultadoFuente:
 
 def _comp(cfg: dict) -> dict:
     """Reglas ya compiladas de una fuente de entradas (RSS o API REST de WordPress) y el conjunto de enlaces vistos."""
-    return {"patrones": _compilar(cfg.get("patrones")), "filtro": _rx(cfg.get("filtro")), "excluir": _rx(cfg.get("excluir")),
+    # F2-05: patrones que solo se aplican a entradas de una categoría ({Reviews: [patron…]}): «Artista – Título» sin verbo de noticia
+    cat_pat = {str(k).lower(): _compilar(v) for k, v in (cfg.get("patrones_categoria") or {}).items()}
+    return {"patrones": _compilar(cfg.get("patrones")), "patrones_categoria": cat_pat, "filtro": _rx(cfg.get("filtro")), "excluir": _rx(cfg.get("excluir")),
             "nota": _rx(cfg.get("nota")), "vistos": set()}
 
 
@@ -404,9 +461,11 @@ def _entrada(cfg, comp, res, diag, hoy, titulo, enlace, fecha, cats, contenido, 
     # el extracto (description) es lo que el medio elige mostrar; si no hay, el principio del texto
     extracto_crudo = extracto
     extracto = BeautifulSoup(extracto, "lxml").get_text(" ") if "<" in extracto else extracto
-    if not any(pat.search(titulo) for pat in comp["patrones"]):
+    cats_min = {c.lower() for c in cats if c}
+    patrones = [p for k, lista in comp["patrones_categoria"].items() if k in cats_min for p in lista] + list(comp["patrones"])
+    if not any(pat.search(titulo) for pat in patrones):
         diag["sin_patron"] += 1
-    for pat in comp["patrones"]:
+    for pat in patrones:
         m = pat.search(titulo)
         if not m:
             continue
@@ -522,6 +581,7 @@ def leer_wp_rest(nav, cfg, hoy, desde=None) -> ResultadoFuente:
             res.fin = "sin_entradas"
             break
         diag["entradas"] += len(posts)
+        res.leidas += len(posts)
         fechas = []
         for p in posts:
             try:
@@ -574,7 +634,7 @@ def _seguir_detalles(nav, cfg, res: ResultadoFuente, hoy, desde=None):
         abiertos += 1
         abiertas.add(it.url)
         try:
-            nuevos.extend(_detalle(nav, it, det, hoy))
+            nuevos.extend(_detalle(nav, it, {**det, "cache_cerrada_horas": cfg.get("cache_cerrada_horas")}, hoy))
         except (Bloqueado, Prohibido, ConnectionError) as e:
             res.detalle += f" detalle: {e};"
             if not det.get("patrones"):
@@ -686,7 +746,99 @@ def leer_sonda(nav, cfg, hoy, desde=None) -> ResultadoFuente:
     return res
 
 
-LECTORES = {"texto": leer_texto, "rss": leer_rss, "wp_rest": leer_wp_rest, "sonda": leer_sonda}
+def clave_variante(it: Item) -> tuple:
+    """F2-12: dos items son el mismo disco si coinciden artista y título (sin mayúsculas, signos ni acentos)."""
+    return (_slug(it.artista), _slug(it.titulo))
+
+
+def deduplicar_variantes(items: list[Item]) -> tuple[list[Item], int]:
+    """F2-12: las tiendas de sellos publican una ficha por formato (LP, CD, vinilo de color, firmado…) del mismo disco.
+    Se queda la primera de cada (artista, título), con la primera fecha y la primera URL; devuelve (únicos, nº de repetidos)."""
+    vistos: dict[tuple, Item] = {}
+    for it in items:
+        k = clave_variante(it)
+        if not k[0] or not k[1]:
+            vistos[(id(it),)] = it
+            continue
+        if k in vistos:
+            previo = vistos[k]
+            if it.fecha and (not previo.fecha or it.fecha < previo.fecha):
+                previo.fecha, previo.fecha_publicacion = it.fecha, it.fecha_publicacion or it.fecha
+            continue
+        vistos[k] = it
+    unicos = list(vistos.values())
+    return unicos, len(items) - len(unicos)
+
+
+def leer_shopify(nav, cfg, hoy, desde=None) -> ResultadoFuente:
+    """F2-11 / F2-12 / F2-13: tiendas Shopify por `products.json` (permitido por su robots.txt: solo vetan filtros y orden).
+    Cada ficha trae título, tipo de producto y fecha de alta (`published_at`); sin merchandising (`tipos_excluidos`), con el
+    mismo `patrones`/`excluir` que el lector de texto sobre el título, sin variantes repetidas y sin lo anterior a `desde`.
+
+        lector: shopify
+        urls: [https://tienda.example/collections/new-releases]       # sin /products.json
+        shopify: {limit: 250, max_paginas: 6, tipos_excluidos: [Merch, T-shirt]}
+    """
+    res = ResultadoFuente(cfg["id"])
+    s = cfg.get("shopify") or {}
+    patrones, excluir = _compilar(cfg.get("patrones")), _rx(cfg.get("excluir"))
+    tipos_fuera = {t.lower() for t in (s.get("tipos_excluidos") or [])}
+    limite = max(1, min(250, int(s.get("limit", 250))))
+    crudos: list[Item] = []
+    res.fin = "tope"
+    for base in _urls(cfg, hoy):
+        base = base.split("?")[0].rstrip("/")
+        for n in range(1, int(s.get("max_paginas", 6)) + 1):
+            r = nav.get(f"{base}/products.json?limit={limite}&page={n}", acepta="application/json")
+            res.paginas += 1
+            if r.estado != 200:
+                res.detalle += f" {base} → HTTP {r.estado};"
+                res.fin = "error_http"
+                break
+            try:
+                productos = json.loads(r.texto).get("products") or []
+            except (ValueError, AttributeError):
+                res.detalle += f" {base} → no es JSON;"
+                res.fin = "error_http"
+                break
+            for p in productos:
+                titulo = limpiar(html.unescape(p.get("title") or ""))
+                if (p.get("product_type") or "").lower() in tipos_fuera or (excluir and excluir.search(titulo)):
+                    continue
+                for pat in patrones:
+                    m = pat.search(titulo)
+                    if not m:
+                        continue
+                    g = _grupos(m)
+                    if not (limpiar(g.get("artista")) and limpiar(g.get("titulo"))):
+                        continue
+                    try:
+                        fecha = dt.date.fromisoformat((p.get("published_at") or "")[:10])
+                    except ValueError:
+                        fecha = None
+                    it = Item(fuente=cfg["id"], artista=limpiar(g["artista"]), titulo=limpiar(g["titulo"]), fecha=fecha,
+                              fecha_tipo=cfg.get("fecha_es", "alta"), fecha_publicacion=fecha,
+                              url=f"{base.split('/collections')[0]}/products/{p.get('handle')}" if p.get("handle") else None,
+                              etiquetas=[t for t in (p.get("tags") or []) if isinstance(t, str)][:12])
+                    if g.get("extra"):
+                        it.extra = limpiar(g["extra"])
+                    if p.get("vendor") and not cfg.get("sello"):
+                        it.sello = limpiar(p["vendor"])
+                    crudos.append(it)
+                    break
+            if len(productos) < limite:
+                res.fin = "sin_entradas"
+                break
+    previos = len(crudos)
+    if desde:
+        crudos = [i for i in crudos if not i.fecha or i.fecha >= desde]
+        res.anteriores = previos - len(crudos)
+    res.items, res.duplicados = deduplicar_variantes(crudos)
+    _anotar_fechas(res, [i.fecha for i in res.items])
+    return res
+
+
+LECTORES = {"texto": leer_texto, "rss": leer_rss, "wp_rest": leer_wp_rest, "sonda": leer_sonda, "shopify": leer_shopify}
 
 
 def leer_fuente(nav: Navegador, cfg: dict, hoy: dt.date, desde: dt.date | None = None) -> ResultadoFuente:
@@ -699,7 +851,11 @@ def leer_fuente(nav: Navegador, cfg: dict, hoy: dt.date, desde: dt.date | None =
         else:
             res = LECTORES[cfg["lector"]](nav, cfg, hoy, desde)
         if not res.items and cfg["lector"] != "sonda":
-            res.estado = "vacia"
+            # F1-37: «vacía» = la web no dio nada que leer; «sin_novedades» = dio entradas y ninguna encajó con los patrones
+            res.estado = "sin_novedades" if res.leidas else "vacia"
+        elif res.aviso and res.estado == "ok":      # F1-28: lee, pero algo cambió en la página
+            res.estado = "aviso"
+            res.detalle = (res.detalle + " AVISO: " + res.aviso).strip()
     except Bloqueado as e:
         res = ResultadoFuente(cfg["id"], "bloqueada", str(e))
     except Prohibido as e:

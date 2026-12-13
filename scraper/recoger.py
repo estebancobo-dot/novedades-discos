@@ -19,6 +19,7 @@ import os
 import re
 from concurrent.futures import ThreadPoolExecutor
 import sys
+import time
 from collections import defaultdict
 
 from . import candidatos_io
@@ -336,7 +337,15 @@ def main():
     umbral = float(reglas.get("similitud_minima", 0.86))
     mb = MusicBrainz(nav, ruta(config["rutas"]["cache_musicbrainz"]), umbral,
                      int(rec.get("dias_reintento_musicbrainz", 10)),
-                     int(rec.get("dispersion_reintento_musicbrainz", 0))) if config["enriquecimiento"].get("musicbrainz") and "--sin-mb" not in args else None
+                     int(rec.get("dispersion_reintento_musicbrainz", 0)),
+                     int(rec.get("factor_reintento_musicbrainz_max", 1)),
+                     _indice_local(config), int(rec.get("max_llamadas_musicbrainz", 0))) \
+        if config["enriquecimiento"].get("musicbrainz") and "--sin-mb" not in args else None
+    # modo humo: MusicBrainz solo para los primeros N discos (0 = todos); el resto sigue sin MusicBrainz, no se descarta
+    limite_mb = int(rec.get("max_discos_musicbrainz", 0))
+    con_mb = {d["clave"] for d in discos[:limite_mb]} if limite_mb else None
+    if mb:
+        mb.creditos_pendientes = int(rec.get("creditos_por_ejecucion", 300))      # N9.100: créditos de discos ya completados (tope por carga)
     bc_cfg = config["enriquecimiento"].get("bandcamp") or {}
     bc = Bandcamp(nav, ruta(config["rutas"]["cache_bandcamp"]), int(bc_cfg.get("max_paginas_por_ejecucion", 500)), umbral) \
         if bc_cfg.get("activo") and "--sin-bandcamp" not in args else None
@@ -372,6 +381,9 @@ def main():
             if any(rx_ajena.search(t) for t in textos) and not de_nuestras_familias(textos):
                 d["ajeno"] = "según la descripción de la fuente"
                 return
+        if con_mb is not None and d["clave"] not in con_mb:
+            d["mb"], d["mb_artistas"] = None, []
+            return
         d["mb"] = mb.buscar(it0.artista, it0.titulo, inter, completar=not solo_mixta) if mb else None
         d["mb_artistas"] = [mb.artista(a) for a in (d["mb"] or {}).get("artistas_id", [])[:2]] if mb and d["mb"] else []
         if solo_mixta and d["mb"]:
@@ -381,6 +393,8 @@ def main():
                 d["ajeno"] = "según MusicBrainz: " + ", ".join(etiquetas[:3])
                 return
             mb.completar(d["mb"])
+        if ex_bc is not None and mb and d["mb"]:
+            _prefetch_bandcamp(d)
 
     # MusicBrainz tarda segundos en responder: con varios hilos se aprovecha la espera, pero el
     # ritmo sigue limitado por el intervalo de config (una petición cada 1,1 s como máximo).
@@ -390,12 +404,35 @@ def main():
     if bc:
         registrar(bc.guardar)
     hilos = max(1, int(config["peticiones"].get("hilos_musicbrainz", 1)))
+    # N9.81-H: Bandcamp (1 página cada 4 s, host distinto) se lee MIENTRAS MusicBrainz sigue emparejando, no después: en la #100
+    # esos ~600 páginas eran 39 min en serie al final. Un solo hilo (ritmo de Bandcamp) y la misma clave de caché que usa `_disco`,
+    # que luego solo encuentra las páginas ya leídas.
+    ex_bc = ThreadPoolExecutor(max_workers=1) if bc and bc_cfg.get("en_paralelo", True) else None
+
+    def _prefetch_bandcamp(d: dict) -> None:
+        if bc.bloqueado or bc.abiertas >= bc.maximo:
+            return
+        a = _args_bandcamp(d, por_id)
+        if a:
+            ex_bc.submit(_bc_seguro, bc, *a)
+    ultimo_guardado = time.time()
+    t_mb = time.time()
     with ThreadPoolExecutor(max_workers=hilos) as ex:
         for n, _ in enumerate(ex.map(enriquecer_mb, discos), 1):
             if n % 50 == 0:
-                log(f"  MusicBrainz {n}/{len(discos)} · consultas {mb.consultas if mb else 0}")
                 if mb:
+                    lat = mb.seg_en_get / max(1, mb.llamadas_reales)
+                    log(f"  MusicBrainz {n}/{len(discos)} · consultas {mb.consultas} (red {mb.llamadas_reales}, caché {mb.desde_cache}, "
+                        f"volcado {mb.desde_local}) · {lat:.1f} s por llamada con {hilos} hilos · Bandcamp {bc.abiertas if bc else 0} páginas")
+                else:
+                    log(f"  MusicBrainz {n}/{len(discos)} · consultas 0")
+                # guardar 26 MB cada 50 discos (0,6 s entre guardados cuando todo viene de caché) era trabajo inútil: cada 2 min
+                if mb and time.time() - ultimo_guardado >= 120:
                     mb.guardar()
+                    ultimo_guardado = time.time()
+    if ex_bc:
+        ex_bc.shutdown(wait=True)
+    seg_mb = time.time() - t_mb
     if mb:
         mb.guardar()
 
@@ -493,7 +530,12 @@ def main():
             s_["listas_anuales"] = en["listas"]
     salida.sort(key=lambda s: (s["fecha"], s["artista"].lower()), reverse=True)
     estado["musicbrainz"] = {"consultas": mb.consultas if mb else 0, "llamadas_reales": mb.llamadas_reales if mb else 0,
-                             "desde_cache": mb.desde_cache if mb else 0, "bloqueado": mb.bloqueado if mb else None}
+                             "desde_cache": mb.desde_cache if mb else 0, "bloqueado": mb.bloqueado if mb else None,
+                             # N9.81-H: dónde se va el tiempo (claves nuevas, opcionales para quien lea el estado)
+                             "desde_volcado": mb.desde_local if mb else 0, "segundos_fase": round(seg_mb),
+                             "segundos_por_llamada": round(mb.seg_en_get / max(1, mb.llamadas_reales), 2) if mb else 0,
+                             "hilos": hilos}
+    estado["hosts_caidos"] = dict(nav.hosts_caidos)
     estado["bandcamp"] = {"paginas": bc.abiertas if bc else 0, "bloqueado": bc.bloqueado if bc else None}
     estado["peticiones"] = nav.peticiones
     estado["hosts_bloqueados"] = nav.hosts_bloqueados
@@ -518,12 +560,61 @@ def main():
     log(f"Discos: {len(salida)} · descartados: {len(descartados)} · peticiones: {nav.peticiones}")
     caidas = sorted(f["id"] for f, r in lecturas if r.estado == "caida")
     if caidas_para_parcial(len(caidas), config):
-        log(f"!! {len(caidas)} fuentes sin respuesta ({', '.join(caidas)}): recogida PARCIAL; al reanudar solo se releen esas.")
-        return _codigo_parcial(config)
+        # N9.81-H: antes salía con 75 («parada por tiempo») y el pipeline se saltaba clasificar/mapear/web y se relanzaba en bucle.
+        # Unas fuentes sin respuesta NO son una parada: se avisa a la vista y la ejecución sigue (la lectura caída no se guarda como
+        # buena, así que la próxima recogida la vuelve a intentar). El código 75 queda solo para la parada por tiempo (TERM).
+        log(f"##[warning]{len(caidas)} fuentes sin respuesta ({', '.join(caidas)}): la recogida sigue; esas fuentes se releen en la próxima.")
+        estado_av = ruta(config["rutas"]["estado_fuentes"])
+        try:
+            with open(estado_av, encoding="utf-8") as fe:
+                e2 = json.load(fe)
+            e2["aviso_fuentes_caidas"] = caidas
+            _escribir(estado_av, e2)
+        except (OSError, ValueError):
+            pass
     return 0
 
 
 # ---------------------------------------------------------------- helpers
+def _indice_local(config: dict):
+    """Índice del volcado de MusicBrainz si existe el fichero (`enriquecimiento.musicbrainz_indice`); si no, None (todo por la API)."""
+    r = (config.get("enriquecimiento") or {}).get("musicbrainz_indice")
+    if not r or not os.path.exists(ruta(r)):
+        return None
+    try:
+        from .volcado_mb import Indice
+        ind = Indice.cargar(ruta(r))
+        log(f"  índice local del volcado de MusicBrainz: {len(ind)} release-groups")
+        return ind
+    except (OSError, ValueError, KeyError) as e:
+        log(f"  (índice local no usable: {type(e).__name__}: {e})")
+        return None
+
+
+def _args_bandcamp(d: dict, por_id: dict):
+    """(título, enlace al disco, enlace del artista) con los que `_disco` pedirá la página de Bandcamp; None si no hay enlace."""
+    grupo, m = d["items"], d.get("mb") or {}
+    cand = sorted(grupo, key=lambda i: (_mayusculas(i.artista) or _mayusculas(i.titulo), por_id[i.fuente].get("rol") != "listado"))
+    titulo = m.get("titulo") or cand[0].titulo
+    if _mayusculas(titulo) and not _mayusculas(cand[0].titulo):
+        titulo = cand[0].titulo
+    enl = (m.get("enlaces") or {}).get("bandcamp")
+    art = {}
+    for a in d.get("mb_artistas") or []:
+        for k, v in (a.get("enlaces") or {}).items():
+            art.setdefault(k, v)
+    if not (enl or art.get("bandcamp")):
+        return None
+    return titulo, enl if "/album/" in (enl or "") else None, art.get("bandcamp")
+
+
+def _bc_seguro(bc, titulo, url_disco, url_artista) -> None:
+    try:
+        bc.disco(titulo, url_disco, url_artista)
+    except Exception:            # noqa: BLE001 — la lectura adelantada nunca tumba la recogida; `_disco` lo reintentará
+        pass
+
+
 def caidas_para_parcial(n: int, config: dict) -> bool:
     """A18: ¿hay tantas fuentes sin respuesta (red caída) que la recogida debe acabar parcial?"""
     tope = int((config.get("recogida") or {}).get("fuentes_caidas_para_parcial", 3))
@@ -681,6 +772,7 @@ def _disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc):
         "tipo": "álbum (directo)" if "Live" in sec else "álbum",
         "tipo_verificado": bool(m.get("tipo")),
         "idioma": m.get("idioma"),
+        "creditos": m.get("creditos") or [],        # N9.100: productor y músicos (relaciones de MusicBrainz)
         "fuentes": [], "resenas": [],
         "enlaces": enlaces,
         "enlace_artista_bandcamp": art_enl.get("bandcamp"),

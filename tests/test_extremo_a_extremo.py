@@ -79,7 +79,7 @@ def test_cadena_completa(tmp_path):
     _ejecutar(tmp, "scraper.recoger", "--sin-mb", "--sin-bandcamp")
     _ejecutar(tmp, "scraper.clasificar")
     _ejecutar(tmp, "scraper.informe")
-    _ejecutar(tmp, "scraper.web")
+    _ejecutar(tmp, "scraper.web", "--permitir-ausentes")
 
     discos = json.load(open(os.path.join(tmp, "data/discos.json"), encoding="utf-8"))
     descartados = json.load(open(os.path.join(tmp, "data/descartados.json"), encoding="utf-8"))
