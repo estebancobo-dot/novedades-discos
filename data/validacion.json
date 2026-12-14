@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-14T16:38:03+00:00",
+ "fecha": "2026-12-14T16:47:00+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -33,9 +33,9 @@
    "sin_comprobar": 3
   },
   "procesos": {
-   "ok": 14,
+   "ok": 16,
    "sin_comprobar": 3,
-   "aviso": 5,
+   "aviso": 3,
    "fallo": 2
   },
   "publicacion": {
@@ -50,10 +50,10 @@
    "ok": 5
   },
   "web": {
-   "ok": 148,
-   "sin_comprobar": 90,
-   "aviso": 2,
-   "fallo": 1
+   "ok": 225,
+   "fallo": 9,
+   "sin_comprobar": 5,
+   "aviso": 2
   }
  },
  "requisitos": {
@@ -369,7 +369,7 @@
    "fase_duena": "web"
   },
   "R30": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "web",
    "texto": "Pensada para móvil",
    "comprobaciones": [
@@ -439,7 +439,7 @@
    "fase_duena": "orquestacion"
   },
   "R37": {
-   "estado": "aviso",
+   "estado": "ok",
    "capa": "procesos",
    "texto": "Persistencia, tolerancia a fallos, reanudar",
    "comprobaciones": [
@@ -1595,7 +1595,7 @@
    "fase_duena": "web"
   },
   "U6": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "web",
    "texto": "Carga ligera: índice de datos por partes y la portada sin pintar cientos de tarjetas de golpe",
    "comprobaciones": [
@@ -1861,7 +1861,7 @@
    "fase_duena": "orquestacion"
   },
   "P14": {
-   "estado": "aviso",
+   "estado": "ok",
    "capa": "procesos",
    "texto": "El estado de la carga es verdadero: una parada por tiempo queda como «parcial» (código 75, aviso visible) y una ejecución a medias se ve en la validación",
    "comprobaciones": [
@@ -2418,7 +2418,7 @@
    "fase_duena": "web"
   },
   "X58": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Los títulos de las tarjetas y del ranking se leen enteros hasta en 2 líneas (no se cortan en una) y todas las tarjetas de una fila tienen la misma altura",
    "comprobaciones": [
@@ -2428,7 +2428,7 @@
    "fase_duena": "web"
   },
   "X63": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Ningún control visible mide menos de 24 px (WCAG 2.5.8; los enlaces dentro de un texto están exentos) y «Ver todo» y las casillas tienen zona de toque de 44 px",
    "comprobaciones": [
@@ -2438,7 +2438,7 @@
    "fase_duena": "web"
   },
   "X59": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "En móvil las pestañas de familia avisan con un degradado de que hay más, «Géneros» se alcanza deslizando y la pestaña activa siempre se ve",
    "comprobaciones": [
@@ -2448,7 +2448,7 @@
    "fase_duena": "web"
   },
   "X60": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Al buscar no hay fechas rápidas (se busca en todos los años) y una búsqueda sin resultados dice qué se buscó y ofrece un botón que quita los filtros",
    "comprobaciones": [
@@ -2458,7 +2458,7 @@
    "fase_duena": "web"
   },
   "X61": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Mi música vacío tiene un botón «Ver novedades» dentro del contenido que lleva a Novedades",
    "comprobaciones": [
@@ -2468,7 +2468,7 @@
    "fase_duena": "web"
   },
   "X62": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "La ficha de un disco sin reseñas muestra la sección compacta (no un título grande), deja 16 px tras la descripción del subgénero y los botones anterior/siguiente no tienen borde doble",
    "comprobaciones": [
@@ -2478,7 +2478,7 @@
    "fase_duena": "web"
   },
   "X64": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "En Filtros las fechas están en una sola sección (un título de fechas con «Año y mes» dentro) y «Año y mes» plegado no deja hueco",
    "comprobaciones": [
@@ -2488,7 +2488,7 @@
    "fase_duena": "web"
   },
   "X65": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "El número de cada día del calendario va sobre fondo opaco con contraste ≥ 4,5 : 1 en claro y oscuro",
    "comprobaciones": [
@@ -2498,7 +2498,7 @@
    "fase_duena": "web"
   },
   "X66": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Géneros tiene saltos a cada familia y la barra inferior no marca ningún destino mientras se está en esa pantalla",
    "comprobaciones": [
@@ -2508,7 +2508,7 @@
    "fase_duena": "web"
   },
   "X67": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "La ficha del artista no repite el mismo disco en dos estadísticas ni repite etiquetas",
    "comprobaciones": [
@@ -2518,7 +2518,7 @@
    "fase_duena": "web"
   },
   "X68": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "La ficha del disco tiene un bloque de datos etiqueta→valor (tipo, fecha, sello y, si hay canciones, duración) que no desborda y deja los botones de guardar a la vista en la primera pantalla",
    "comprobaciones": [
@@ -2528,7 +2528,7 @@
    "fase_duena": "web"
   },
   "X69": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Los botones de escuchar y comprar de la ficha miden al menos 44 px de alto y llevan un monograma de color con la inicial del servicio",
    "comprobaciones": [
@@ -2538,7 +2538,7 @@
    "fase_duena": "web"
   },
   "X70": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "La ficha del disco tiene un enlace «Avisar de un error» que abre una incidencia de GitHub con el título y el id del disco ya escritos",
    "comprobaciones": [
@@ -2548,7 +2548,7 @@
    "fase_duena": "web"
   },
   "X71": {
-   "estado": "sin_comprobar",
+   "estado": "fallo",
    "capa": "web",
    "texto": "Cada reseña con fecha muestra la antigüedad relativa («hace N d») junto a la fecha completa",
    "comprobaciones": [
@@ -2558,7 +2558,7 @@
    "fase_duena": "web"
   },
   "X72": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "En la lista de canciones de la ficha se marca como «Más escuchada» solo la canción con más popularidad en Deezer, y ninguna si no hay ese dato",
    "comprobaciones": [
@@ -2568,7 +2568,7 @@
    "fase_duena": "web"
   },
   "X73": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "La página del artista muestra sus artistas parecidos (solo los que también están en la web) con su fuente, y cada uno se puede abrir",
    "comprobaciones": [
@@ -2578,7 +2578,7 @@
    "fase_duena": "web"
   },
   "X74": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Las reseñas que AnyDecentMusic marca como «Print edition only» llevan la etiqueta «solo edición impresa» y esa marca no queda pegada a la frase",
    "comprobaciones": [
@@ -2588,7 +2588,7 @@
    "fase_duena": "web"
   },
   "X75": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "En las listas de la ficha («Parecidos», «Más de este artista») la fecha de cada fila ocupa una sola línea",
    "comprobaciones": [
@@ -2598,7 +2598,7 @@
    "fase_duena": "web"
   },
   "X76": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "El filtro de tipo de la discografía del artista enseña cuántos discos hay de cada tipo",
    "comprobaciones": [
@@ -2608,7 +2608,7 @@
    "fase_duena": "web"
   },
   "X77": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "La página del artista tiene el botón «Compartir» y el enlace «Avisar de un error» (incidencia de GitHub con el nombre del artista ya escrito)",
    "comprobaciones": [
@@ -2618,7 +2618,7 @@
    "fase_duena": "web"
   },
   "X78": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Los botones y enlaces de la página del artista miden al menos 24 × 24 px (WCAG 2.5.8)",
    "comprobaciones": [
@@ -2628,7 +2628,7 @@
    "fase_duena": "web"
   },
   "X79": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "La tabla de lanzamientos en móvil no tiene filas altísimas: cada celda cabe en una línea (con «…» si es larga) y ninguna columna queda estrecha",
    "comprobaciones": [
@@ -2638,7 +2638,7 @@
    "fase_duena": "web"
   },
   "X80": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "La cabecera del artista muestra cuántos seguidores tiene en Deezer cuando hay dato",
    "comprobaciones": [
@@ -2648,7 +2648,7 @@
    "fase_duena": "web"
   },
   "X81": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "La página del artista tiene un botón que carga el reproductor de Deezer con sus canciones más populares (solo al pulsar)",
    "comprobaciones": [
@@ -2658,7 +2658,7 @@
    "fase_duena": "web"
   },
   "X82": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Si el artista tiene más de 12 discos, la discografía tiene un buscador por título que filtra y conserva el foco",
    "comprobaciones": [
@@ -2668,7 +2668,7 @@
    "fase_duena": "web"
   },
   "X84": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "La cabecera del artista muestra su foto de Deezer, con texto alternativo y enlace a su página de Deezer como crédito, solo si hay artista de Deezer",
    "comprobaciones": [
@@ -2678,7 +2678,7 @@
    "fase_duena": "web"
   },
   "X85": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "La ficha del disco usa letra legible en móvil (datos 16 px, botones 15 px, reseñas 15 px, nada por debajo de 13 px) y no parte el nombre del medio de las reseñas letra a letra",
    "comprobaciones": [
@@ -2688,7 +2688,7 @@
    "fase_duena": "web"
   },
   "X86": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "La página del artista no tiene texto por debajo de 13 px, no repite el nombre del artista en cada tarjeta y el enlace «Avisar de un error» está en su propia línea sin mayúsculas",
    "comprobaciones": [
@@ -2698,7 +2698,7 @@
    "fase_duena": "web"
   },
   "X87": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Al recargar una dirección de ficha o de artista no se ve primero el listado inicial: se ve «Cargando…» hasta que llegan los datos",
    "comprobaciones": [
@@ -2708,7 +2708,7 @@
    "fase_duena": "web"
   },
   "X88": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Ningún texto visible baja de 13 px en las tarjetas, la lista, la tabla, Lo mejor, Próximos, Mi música y Géneros, ni en móvil ni en escritorio",
    "comprobaciones": [
@@ -2718,7 +2718,7 @@
    "fase_duena": "web"
   },
   "X89": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "En la tabla y en la ficha ningún botón ni selector mide menos de 24 px de alto y los enlaces de la tabla muestran un anillo de foco al usar el teclado",
    "comprobaciones": [
@@ -2728,7 +2728,7 @@
    "fase_duena": "web"
   },
   "X90": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Las tarjetas marcan los discos destacados, la línea de género no se corta con puntos suspensivos y el nº de reseñas se ve también cuando hay nota",
    "comprobaciones": [
@@ -2738,7 +2738,7 @@
    "fase_duena": "web"
   },
   "X91": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "El listado se puede ordenar por «Más escuchados» (de más a menos fama) y por artista de la A a la Z",
    "comprobaciones": [
@@ -2748,7 +2748,7 @@
    "fase_duena": "web"
   },
   "X92": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "En la tabla ordenada por fecha lo ya publicado va primero y lo anunciado va después",
    "comprobaciones": [
@@ -2758,7 +2758,7 @@
    "fase_duena": "web"
   },
   "X93": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "«Destacados» es un botón a la vista junto a los periodos y las etiquetas de periodo son iguales en la barra y en el panel de filtros",
    "comprobaciones": [
@@ -2768,7 +2768,7 @@
    "fase_duena": "web"
   },
   "X94": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "En móvil la tabla enseña entero el título del disco, sin desplazarse a los lados",
    "comprobaciones": [
@@ -2778,7 +2778,7 @@
    "fase_duena": "web"
   },
   "X95": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Si no llegan los datos, la web dice qué pasa sin números técnicos y ofrece «Reintentar», que vuelve a cargar",
    "comprobaciones": [
@@ -2788,7 +2788,7 @@
    "fase_duena": "web"
   },
   "X96": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "En la ficha «Escuchar» y «Comprar» van antes de «Qué dice la crítica» y a menos de dos pantallas de la cabecera",
    "comprobaciones": [
@@ -2798,7 +2798,7 @@
    "fase_duena": "web"
   },
   "X97": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "La antigüedad de las reseñas dice «hace 1 mes», «hace 2 meses», «hace 1 año», sin errores de singular y plural",
    "comprobaciones": [
@@ -2808,7 +2808,7 @@
    "fase_duena": "web"
   },
   "X98": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Con más de 6 listas de fin de año la ficha enseña 5 y un botón «Ver las N listas» muestra el resto",
    "comprobaciones": [
@@ -2818,7 +2818,7 @@
    "fase_duena": "web"
   },
   "X99": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Los títulos de sección de la ficha tienen el mismo nivel, hay separación antes de la crítica, el selector de servicio tiene estilo y el aviso de fecha se entiende",
    "comprobaciones": [
@@ -2828,7 +2828,7 @@
    "fase_duena": "web"
   },
   "X100": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "La portada no salta al llegar los datos: el desplazamiento de diseño (CLS) de la carga es menor de 0,06 en móvil y de 0,03 en escritorio (antes 0,075 y 0,037)",
    "comprobaciones": [
@@ -2838,7 +2838,7 @@
    "fase_duena": "web"
   },
   "X101": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Abrir una ficha no descarga el año entero antes de pintarla: el archivo del año se pide después de llegar el detalle",
    "comprobaciones": [
@@ -2848,7 +2848,7 @@
    "fase_duena": "web"
   },
   "X102": {
-   "estado": "sin_comprobar",
+   "estado": "fallo",
    "capa": "web",
    "texto": "La carga de la portada respeta el presupuesto de data/presupuesto_rendimiento.yaml (peso y número de peticiones)",
    "comprobaciones": [
@@ -2858,7 +2858,7 @@
    "fase_duena": "web"
   },
   "X103": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Con conexión lenta (3G o ahorro de datos) abrir una ficha no descarga el año entero y la ficha sale igual",
    "comprobaciones": [
@@ -2868,7 +2868,7 @@
    "fase_duena": "web"
   },
   "X104": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "El puesto del año de la ficha viene en el detalle del disco, coincide con el calculado con el año entero y abrir la ficha no pide el archivo del año",
    "comprobaciones": [
@@ -2878,7 +2878,7 @@
    "fase_duena": "web"
   },
   "X120": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "En escritorio (1280 px) los 4 destinos están en la misma fila que la marca y el buscador (fila de 80 px como mucho, sin segunda barra); en el móvil la barra de destinos sigue fija abajo",
    "comprobaciones": [
@@ -2888,7 +2888,7 @@
    "fase_duena": "web"
   },
   "X121": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Teclado (APG): Escape cierra la ficha y la leyenda y el foco vuelve al elemento que las abrió; las pestañas de familia cambian con las flechas y el foco se queda en la activa",
    "comprobaciones": [
@@ -2898,7 +2898,7 @@
    "fase_duena": "web"
   },
   "X122": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "Filtro «Reseñado por» en Filtros: el índice lleva el medio de cada reseña (solo medios con muchos discos, sube menos de 60 KB comprimido), el filtro deja solo discos reseñados por ese medio y se guarda en la dirección",
    "comprobaciones": [
@@ -2908,7 +2908,7 @@
    "fase_duena": "web"
   },
   "X123": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "A1 y A16: el foco no cae en el cuerpo al filtrar la discografía (vuelve al chip o al selector pulsado) ni al entrar en la página del artista (va al nombre), y <main> deja de ser aria-live: un solo aviso para lectores de pantalla",
    "comprobaciones": [
@@ -2918,7 +2918,7 @@
    "fase_duena": "web"
   },
   "X124": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "A2 y A3: los chips de tipo llevan aria-pressed, una búsqueda sin resultados en la discografía lo dice y ofrece quitar filtros, un artista que no existe tiene mensaje propio (sin hablar de filtros) y un artista sin ficha de MusicBrainz lo explica",
    "comprobaciones": [
@@ -2928,7 +2928,7 @@
    "fase_duena": "web"
   },
   "X125": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "A4, A7 y A8: la página del artista tiene un solo h1 con el nombre (la marca y la barra dejan de contar como encabezado), ningún disco sale a la vez como tarjeta y como fila de la discografía y los controles de orden tienen nombres distintos",
    "comprobaciones": [
@@ -2938,7 +2938,7 @@
    "fase_duena": "web"
   },
   "X126": {
-   "estado": "sin_comprobar",
+   "estado": "fallo",
    "capa": "web",
    "texto": "A5 y A6: sin controles táctiles menores de 24 px, selectores de 36 px o más, filas de discografía y enlaces de la cabecera de 44 px o más, y cabecera móvil de 480 px como mucho sin «Primer disco conocido»",
    "comprobaciones": [
@@ -2948,7 +2948,7 @@
    "fase_duena": "web"
   },
   "X127": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "A9, A10 y A12: foto y fans por cada artista con el mismo nombre, enlaces externos (MusicBrainz por MBID; Bandcamp solo si el dato existe) con rel=noopener y aviso del tope de 100 discos de MusicBrainz con enlace al resto",
    "comprobaciones": [
@@ -2958,7 +2958,7 @@
    "fase_duena": "web"
   },
   "X128": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "A11: tipo, orden y búsqueda de la discografía van en la dirección (dtipo, dorden, dq), sin «desde=» vacío, y la recarga los conserva",
    "comprobaciones": [
@@ -2968,7 +2968,7 @@
    "fase_duena": "web"
   },
   "X129": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "A13 y A14: en escritorio el contenido del artista mide 1040 px como mucho con la cabecera en dos columnas; el presupuesto del artista (1,2 MB y LCP 2,5 s en la publicada) está escrito y rendimiento.cjs lo mide",
    "comprobaciones": [
@@ -2978,7 +2978,7 @@
    "fase_duena": "web"
   },
   "X130": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "A15: contraste real (axe-core, color-contrast) sin fallos en la página del artista, con y sin homónimos, en móvil y escritorio",
    "comprobaciones": [
@@ -2988,7 +2988,7 @@
    "fase_duena": "web"
   },
   "X131": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "F1: la previa de index.html (y su precarga) solo lleva direcciones de imagen válidas (nada de «dz:» ni «caa:») y sus portadas se ven pintadas, no «imagen rota», mientras llegan los datos; la medida de fluidez lo comprueba también en la web publicada (--url)",
    "comprobaciones": [
@@ -2998,7 +2998,7 @@
    "fase_duena": "web"
   },
   "X132": {
-   "estado": "sin_comprobar",
+   "estado": "fallo",
    "capa": "web",
    "texto": "F2: tests/e2e/fluidez.cjs mide por fotograma destellos A→B→A, imágenes recreadas, saltos de maqueta, portadas visibles pintadas a 250 ms / 1 s / 3 s tras un scroll rápido y LoAF; los límites están en data/presupuesto_rendimiento.yaml (fluidez_*) y corre en Pruebas",
    "comprobaciones": [
@@ -3008,7 +3008,7 @@
    "fase_duena": "web"
   },
   "X133": {
-   "estado": "sin_comprobar",
+   "estado": "fallo",
    "capa": "web",
    "texto": "F3: inicio.json se precarga en <head> y no espera a las portadas; las portadas de la previa van en webp; la primera tarjeta de la previa y la del listado real están a la misma altura (salto ≤ 4 px)",
    "comprobaciones": [
@@ -3018,7 +3018,7 @@
    "fase_duena": "web"
   },
   "X134": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "F4: abrir y cerrar una ficha, o ir a un artista y volver con «Atrás», conserva las mismas imágenes de las tarjetas (no se recrean)",
    "comprobaciones": [
@@ -3028,7 +3028,7 @@
    "fase_duena": "web"
   },
   "X135": {
-   "estado": "sin_comprobar",
+   "estado": "fallo",
    "capa": "web",
    "texto": "F5: la portada de la ficha usa la misma dirección que ya se ve en el listado (sin otra petición) y sale pintada en el primer fotograma",
    "comprobaciones": [
@@ -3038,7 +3038,7 @@
    "fase_duena": "web"
   },
   "X136": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "F6: las portadas fuera de la pantalla no llevan «src» (las pide un cargador con IntersectionObserver y espera); un scroll rápido no las pide todas, las que se quedan a la vista se pintan y las de Deezer se piden en webp",
    "comprobaciones": [
@@ -3048,7 +3048,7 @@
    "fase_duena": "web"
   },
   "X137": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "F7 y F8: el cambio de pantalla es un fundido (View Transitions) si el navegador lo soporta y sigue funcionando si no; el service worker sirve el cascarón de lo guardado y actualiza detrás, con app.js y styles.css versionados por contenido en index.html",
    "comprobaciones": [
@@ -3058,7 +3058,7 @@
    "fase_duena": "web"
   },
   "X138": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "N9.24: el borde de los campos de texto, fechas y selectores se distingue del fondo con al menos 3:1 en claro y oscuro (WCAG 1.4.11); con el panel de filtros abierto el foco queda dentro y lo de detrás no se puede tabular, al cerrarlo vuelve al botón, y Tab cierra la lista de sugerencias (WCAG 2.4.11)",
    "comprobaciones": [
@@ -3068,7 +3068,7 @@
    "fase_duena": "web"
   },
   "X139": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "N9.88: abrir directamente la página de un artista en escritorio no mueve la maqueta (CLS ≤ 0,02; antes 0,106): sin pestañas de familia, con la barra de página y el ancho de 1040 px reservados desde el primer pintado",
    "comprobaciones": [
@@ -3078,7 +3078,7 @@
    "fase_duena": "web"
   },
   "X140": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "N9.95 (B1 y B2): abrir directamente ?artista= pide solo base.json y el fichero del artista (que lleva sus discos), sin inicio.json ni los años de discos; al salir del artista se baja el inicio y se pinta el listado; cada artista tiene una página estática a/<clave>.html con título, og:title, descripción y la lista de sus discos",
    "comprobaciones": [
@@ -3088,7 +3088,7 @@
    "fase_duena": "web"
   },
   "X141": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "N9.96: abrir ?artista= no baja las portadas de la previa de index.html (viven en un template que solo se abre sin artista, filtro ni ficha) y, si el artista no existe, no baja inicio.json ni los años de discos (artista directo ≤ 150 KB, inexistente ≤ 260 KB)",
    "comprobaciones": [
@@ -3098,7 +3098,7 @@
    "fase_duena": "web"
   },
   "X142": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "N9.97: sitemap.xml lista todas las páginas estáticas a/<clave>.html de artista (y robots.txt lo señala) y «Compartir» en la página de un artista comparte esa dirección estática",
    "comprobaciones": [
@@ -3108,7 +3108,7 @@
    "fase_duena": "web"
   },
   "X143": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "N9.98: con filtros activos el botón de filtros dice «Filtros · N» (N = filtros activos) y mide al menos 24 px de alto; sin filtros dice solo «Filtros»",
    "comprobaciones": [
@@ -3118,7 +3118,7 @@
    "fase_duena": "web"
   },
   "X250": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "N9.99: la cabecera del artista dice el tipo de año (grupo: formado; persona: nacimiento), los años y el número de la discografía conocida, y enlaza a MusicBrainz, Deezer (solo con dato) y el lugar en el mapa (solo con ciudad), todos ≥ 44 px; sin foto de Deezer, o si no carga, sale un monograma y no un hueco",
    "comprobaciones": [
@@ -3128,7 +3128,7 @@
    "fase_duena": "web"
   },
   "X251": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "N9.99: la discografía lleva una línea de tiempo de lanzamientos por año (una barra por año, coherente con la lista, con texto para lectores y sin desborde en móvil)",
    "comprobaciones": [
@@ -3138,7 +3138,7 @@
    "fase_duena": "web"
   },
   "X252": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "N9.99: estados claros de la página del artista: sin origen ni año (lo dice), sin ficha en MusicBrainz (explica y enlaza a buscarlo), ficha que no llega por falta de red (aviso propio con «Reintentar») y relleno de su sitio mientras carga",
    "comprobaciones": [
@@ -3148,7 +3148,7 @@
    "fase_duena": "web"
   },
   "X253": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "N9.99: los discos de la discografía que no tenemos enlazan a su ficha de MusicBrainz (release-group, noopener, ≥ 44 px) y la lista explica el punto de los que sí están en Cara A",
    "comprobaciones": [
@@ -3158,7 +3158,7 @@
    "fase_duena": "web"
   },
   "X270": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "N9.102-4.3 (W3): al pasar de la lista a un artista o a otra sección y volver (con «Atrás» o con la barra), la pantalla anterior no se destruye: vuelve con los mismos nodos e imágenes (0 nodos nuevos, 0 imágenes nuevas, sin rehacer HTML con innerHTML) y en el mismo punto de desplazamiento; si cambió lo guardado mientras se estaba fuera (seguir a un artista), se rehace en vez de enseñar la vieja",
    "comprobaciones": [
@@ -3168,7 +3168,7 @@
    "fase_duena": "web"
   },
   "X271": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "N9.102-4.2 (W2): las portadas solo salen de una lista cerrada de hosts (data/presupuesto_rendimiento.yaml → imagen_hosts) o de copias propias reducidas; una portada de revista sin copia (americana-uk.com pesó 836 KB) no se pide y el disco sale con el marcador neutro; una portada alternativa permitida pasa a principal",
    "comprobaciones": [
@@ -3178,7 +3178,7 @@
    "fase_duena": "web"
   },
   "X272": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "N9.102-4.1 (W1): el presupuesto de rendimiento (primera pantalla, elementos del documento tras 3 desplazamientos, imagen más pesada ≤ 120 KB, hosts de imagen, buscador con resultados ≤ 200 ms) está en data/presupuesto_rendimiento.yaml y lo mide tests/e2e/fluidez.cjs, que falla si se empeora",
    "comprobaciones": [
@@ -3188,7 +3188,7 @@
    "fase_duena": "web"
   },
   "X150": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "N9.101: la vista de lista añade a cada tarjeta el sello, el país y la frase de la mejor reseña con su medio (la cuadrícula no cambia), sin desborde y con letra ≥ 13 px",
    "comprobaciones": [
@@ -3198,7 +3198,7 @@
    "fase_duena": "web"
   },
   "X151": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "N9.101: la tabla tiene las columnas Reseñas y País (ordenables; reseñas de mayor a menor primero); en móvil se ocultan las secundarias sin desborde",
    "comprobaciones": [
@@ -3208,7 +3208,7 @@
    "fase_duena": "web"
   },
   "X152": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "N9.102: «Ordenar» está a la vista sobre los resultados (≥ 24 px), sincronizado con el del panel y con la URL",
    "comprobaciones": [
@@ -3218,7 +3218,7 @@
    "fase_duena": "web"
   },
   "X153": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "N9.103: la ficha muestra la insignia «Destacado», el atajo a «N listas», la frase de la mejor reseña junto a la nota, el país y miniaturas en «Parecidos»",
    "comprobaciones": [
@@ -3228,7 +3228,7 @@
    "fase_duena": "web"
   },
   "X160": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "N9.102-4.9: la primera pantalla baja un inicio.json de ≤ 150 KB comprimidos (las últimas semanas y lo próximo); el resto de la ventana de inicio llega después, en silencio, de inicio_resto.json",
    "comprobaciones": [
@@ -3238,7 +3238,7 @@
    "fase_duena": "web"
   },
   "X161": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "N9.102-4.5: abrir una ficha pide un solo fichero data/d/<id>.json (≤ 6 KB comprimidos) con el detalle y los «Parecidos» y «Más de este artista» ya elegidos y con portada, sin trozos de mes ni años de discos; un enlace a un disco antiguo se abre igual",
    "comprobaciones": [
@@ -3248,7 +3248,7 @@
    "fase_duena": "web"
   },
   "X162": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "N9.103-5.1: la página del artista enseña lo que ya recoge el código (final de la trayectoria, género, miembros, miembro de, colaboraciones, biografía con crédito a Wikipedia y CC BY-SA, oyentes y alias); cada bloque existe solo si hay dato",
    "comprobaciones": [
@@ -3258,7 +3258,7 @@
    "fase_duena": "web"
   },
   "X163": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "N9.103-6.5: el índice de discos no lleva portada_alt (el respaldo de la portada va en data/d/<id>.json); si la principal falla, la web lo pide y lo usa",
    "comprobaciones": [
@@ -3666,12 +3666,10 @@
    "ejemplos": []
   },
   "ejecucion_sin_parar": {
-   "estado": "aviso",
-   "valor": "a medias",
-   "detalle": "la ejecución del 2026-12-13T02:23 sigue a medias (sin terminar); la diaria la continúa",
-   "ejemplos": [
-    "validar: en_curso"
-   ]
+   "estado": "ok",
+   "valor": "terminada",
+   "detalle": "la última ejecución terminó",
+   "ejemplos": []
   },
   "portadas_respetan_bloqueo": {
    "estado": "ok",
@@ -4123,17 +4121,17 @@
   },
   "rendimiento_movil": {
    "estado": "ok",
-   "valor": 95,
-   "detalle": "Lighthouse móvil 95 (mínimo 90) · 2026-12-14 · LCP 3.0 s · bloqueo 10 ms · 3517 elementos",
+   "valor": 94,
+   "detalle": "Lighthouse móvil 94 (mínimo 90) · 2026-12-14 · LCP 3.1 s · bloqueo 20 ms · 4173 elementos",
    "ejemplos": [
     "fecha: 2026-12-14",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 3.0 s",
-    "tbt: 10 ms",
-    "cls: 0.007",
-    "fcp: 1.1 s",
-    "elementos: 3517",
-    "peso: Total size was 448 KiB"
+    "lcp: 3.1 s",
+    "tbt: 20 ms",
+    "cls: 0",
+    "fcp: 1.2 s",
+    "elementos: 4173",
+    "peso: Total size was 746 KiB"
    ]
   },
   "web_publicada": {
@@ -4159,7 +4157,7 @@
   },
   "capturas_al_dia": {
    "estado": "ok",
-   "valor": 0.2,
+   "valor": 0.0,
    "detalle": "días desde las capturas más antiguas (máximo 8)",
    "ejemplos": []
   },
@@ -4662,9 +4660,11 @@
   },
   "W8": {
    "total": 18,
-   "ok": 18,
-   "faltan": [],
-   "lista": true
+   "ok": 17,
+   "faltan": [
+    "U6"
+   ],
+   "lista": false
   },
   "W9": {
    "total": 9,
@@ -4694,201 +4694,116 @@
   },
   "W13": {
    "total": 10,
-   "ok": 0,
-   "faltan": [
-    "X58",
-    "X59",
-    "X60",
-    "X61",
-    "X62",
-    "X63",
-    "X64",
-    "X65",
-    "X66",
-    "X67"
-   ],
-   "lista": false
+   "ok": 10,
+   "faltan": [],
+   "lista": true
   },
   "W14": {
    "total": 19,
-   "ok": 0,
+   "ok": 18,
    "faltan": [
-    "X68",
-    "X69",
-    "X70",
-    "X71",
-    "X72",
-    "X73",
-    "X74",
-    "X75",
-    "X76",
-    "X77",
-    "X78",
-    "X79",
-    "X80",
-    "X81",
-    "X82",
-    "X84",
-    "X85",
-    "X86",
-    "X87"
+    "X71"
    ],
    "lista": false
   },
   "W15": {
    "total": 8,
-   "ok": 0,
-   "faltan": [
-    "X88",
-    "X89",
-    "X90",
-    "X91",
-    "X92",
-    "X93",
-    "X94",
-    "X95"
-   ],
-   "lista": false
+   "ok": 8,
+   "faltan": [],
+   "lista": true
   },
   "W17": {
    "total": 5,
-   "ok": 0,
+   "ok": 4,
    "faltan": [
-    "X100",
-    "X101",
-    "X102",
-    "X103",
-    "X104"
+    "X102"
    ],
    "lista": false
   },
   "W16": {
    "total": 4,
-   "ok": 0,
-   "faltan": [
-    "X96",
-    "X97",
-    "X98",
-    "X99"
-   ],
-   "lista": false
+   "ok": 4,
+   "faltan": [],
+   "lista": true
   },
   "W19": {
    "total": 8,
-   "ok": 0,
+   "ok": 7,
    "faltan": [
-    "X123",
-    "X124",
-    "X125",
-    "X126",
-    "X127",
-    "X128",
-    "X129",
-    "X130"
+    "X126"
    ],
    "lista": false
   },
   "W20": {
    "total": 7,
-   "ok": 0,
+   "ok": 4,
    "faltan": [
-    "X131",
     "X132",
     "X133",
-    "X134",
-    "X135",
-    "X136",
-    "X137"
+    "X135"
    ],
    "lista": false
   },
   "W21": {
    "total": 2,
-   "ok": 0,
-   "faltan": [
-    "X138",
-    "X139"
-   ],
-   "lista": false
+   "ok": 2,
+   "faltan": [],
+   "lista": true
   },
   "W22": {
    "total": 1,
-   "ok": 0,
-   "faltan": [
-    "X140"
-   ],
-   "lista": false
+   "ok": 1,
+   "faltan": [],
+   "lista": true
   },
   "W23": {
    "total": 3,
-   "ok": 0,
-   "faltan": [
-    "X141",
-    "X142",
-    "X143"
-   ],
-   "lista": false
+   "ok": 3,
+   "faltan": [],
+   "lista": true
   },
   "W25": {
    "total": 4,
-   "ok": 0,
-   "faltan": [
-    "X250",
-    "X251",
-    "X252",
-    "X253"
-   ],
-   "lista": false
+   "ok": 4,
+   "faltan": [],
+   "lista": true
   },
   "W26": {
    "total": 3,
-   "ok": 0,
-   "faltan": [
-    "X270",
-    "X271",
-    "X272"
-   ],
-   "lista": false
+   "ok": 3,
+   "faltan": [],
+   "lista": true
   },
   "W24": {
    "total": 4,
-   "ok": 0,
-   "faltan": [
-    "X150",
-    "X151",
-    "X152",
-    "X153"
-   ],
-   "lista": false
+   "ok": 4,
+   "faltan": [],
+   "lista": true
   },
   "W18": {
    "total": 3,
-   "ok": 0,
-   "faltan": [
-    "X120",
-    "X121",
-    "X122"
-   ],
-   "lista": false
+   "ok": 3,
+   "faltan": [],
+   "lista": true
   }
  },
  "totales": {
-  "ok": 209,
-  "aviso": 12,
-  "fallo": 11,
-  "sin_comprobar": 98
+  "ok": 288,
+  "aviso": 10,
+  "fallo": 19,
+  "sin_comprobar": 13
  },
  "por_severidad": {
   "bloquea": {
-   "ok": 139,
-   "fallo": 2,
+   "ok": 138,
+   "fallo": 3,
    "aviso": 2
   },
   "vigila": {
-   "ok": 70,
-   "aviso": 10,
-   "fallo": 9,
-   "sin_comprobar": 86
+   "ok": 150,
+   "aviso": 8,
+   "fallo": 16,
+   "sin_comprobar": 1
   },
   "info": {
    "sin_comprobar": 12
@@ -4896,8 +4811,8 @@
  },
  "peticiones": {
   "total": 168,
-  "cumplida": 118,
-  "pendiente": 49,
+  "cumplida": 117,
+  "pendiente": 50,
   "rechazada": 1,
   "lista": [
    {
@@ -4997,8 +4912,10 @@
     "id": "Q013",
     "mensaje": 1,
     "pide": "Pensada primero para móvil",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "R30"
+    ]
    },
    {
     "id": "Q014",
@@ -5157,8 +5074,7 @@
     "pide": "Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48)",
     "estado": "pendiente",
     "faltan": [
-     "P9",
-     "R37"
+     "P9"
     ]
    },
    {
@@ -5209,10 +5125,8 @@
     "id": "Q041",
     "mensaje": 42,
     "pide": "Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker?",
-    "estado": "pendiente",
-    "faltan": [
-     "R37"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q042",
@@ -5220,7 +5134,6 @@
     "pide": "Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad, IA, UX y estado del arte, todo automático sin gastar",
     "estado": "pendiente",
     "faltan": [
-     "R37",
      "R38"
     ]
    },
@@ -5249,8 +5162,7 @@
     "pide": "Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar lo posible",
     "estado": "pendiente",
     "faltan": [
-     "P9",
-     "R37"
+     "P9"
     ]
    },
    {
@@ -5317,8 +5229,7 @@
     "pide": "Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada",
     "estado": "pendiente",
     "faltan": [
-     "P4",
-     "R37"
+     "P4"
     ]
    },
    {
@@ -5342,8 +5253,10 @@
     "id": "Q056",
     "mensaje": 73,
     "pide": "Mejoras de usabilidad en todas las secciones (listados, velocidad, filtros, detalles) y todos los requisitos en la web",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "U6"
+    ]
    },
    {
     "id": "Q057",
