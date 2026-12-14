@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**623 tareas** · pendientes 338 · en curso 146 · hechas 139
+**636 tareas** · pendientes 351 · en curso 146 · hechas 139
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -493,6 +493,19 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 482 | N9.106-C10 | .ics con REFRESH-INTERVAL, X-PUBLISHED-TTL, LAST-MODIFIED y SEQUENCE, y .ics por artista con próximo disco. | pendiente | — | **sí** |  | después |
 | 483 | N9.106-C11 | «Novedades de tus artistas desde tu última visita» e importar la lista de artistas desde texto. | pendiente | — | **sí** |  | después |
 | 484 | N9.106-C12 | «Parecidos» con datos propios y motivo visible; ordenar por oyentes de ListenBrainz solo si la licencia lo permite (tras C8). | pendiente | — | **sí** |  | después |
+| 485 | N9.106-A1 | Retraso de alta: con dos volcados `release-group` consecutivos y `fresh-releases`, medir días entre fecha de salida y alta en MB; fijar `caducidad.no_hallado_dias` por ese dato (`scraper/volcado_mb.py`, informe) | pendiente | — | **sí** |  | después |
+| 486 | N9.106-A2 | Probar una semana el feed de novedades de Apple y `discover_web` de Bandcamp (≤ 1/4 s, con `robots`): cuántos discos únicos aportan frente al universo | pendiente | — | **sí** |  | después |
+| 487 | N9.106-A3 | Volcado de Discogs (CC0) en lugar de la API para estilos, sello y país; sin imágenes ni «datos restringidos» | pendiente | — | **sí** |  | después |
+| 488 | N9.106-A4 | Resolver el artículo de Wikipedia por `P436`/enlaces de MB y no solo por la lista del año (3.080 álbumes 2025+ enlazables) | pendiente | — | **sí** |  | después |
+| 489 | N9.106-A5 | Medir el ahorro real de la caché condicional (ETag/If-Modified-Since): peticiones y segundos por servicio antes y después | pendiente | — | **sí** |  | después |
+| 490 | N9.106-A6 | `data/campos.yaml`: orden de fuentes por campo, licencia, caducidad y qué se puede publicar; la tabla `campo` guarda la procedencia | pendiente | — | **sí** |  | después |
+| 491 | N9.106-A7 | Corregir el motivo del rechazo de Metacritic/AOTY en `resenas.md`, N9.103-3 y `fuentes-y-generos.md` («términos/desafío», no `robots`); mantener «no usar» | pendiente | — | **sí** |  | después |
+| 492 | N9.106-A8 | Pesos por medio medidos («dejar uno fuera») y contracción bayesiana por familia; `k` en `config.yaml` | pendiente | — | **sí** |  | después |
+| 493 | N9.106-A9 | Medir cuántas de las 74 fuentes traen JSON-LD `Review` o REST con reseñas, sin red nueva si hay caché | pendiente | — | **sí** |  | después |
+| 494 | N9.106-A10 | Conjunto dorado de emparejado (N9.103-2.7) como condición para probar Splink; si precisión ≥ 98 % con reglas, no se adopta | pendiente | — | **sí** |  | después |
+| 495 | N9.106-A11 | Regla de tope de gasto: prohibir en CI activar exceso de caché de Actions y comprobar que no hay almacenamiento de pago | pendiente | — | **sí** |  | después |
+| 496 | N9.106-A12 | Comprobar que el `User-Agent` del `Navegador` cumple: contacto, sin nombres bloqueados por `robots` (ClaudeBot, GPTBot, CCBot…), «bot» para Wikimedia | pendiente | — | **sí** |  | después |
+| 497 | N9.106-A13 | Probar `fresh-releases` con y sin token y registrar el cambio de reglas de MetaBrainz | pendiente | — | **sí** |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -2341,3 +2354,16 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.106-C10 | .ics con REFRESH-INTERVAL, X-PUBLISHED-TTL, LAST-MODIFIED y SEQUENCE, y .ics por artista con próximo disco. | scraper/web.py | Prueba de formato iCal. | pendiente |
 | N9.106-C11 | «Novedades de tus artistas desde tu última visita» e importar la lista de artistas desde texto. | site/app.js | Prueba e2e de ambos flujos. | pendiente |
 | N9.106-C12 | «Parecidos» con datos propios y motivo visible; ordenar por oyentes de ListenBrainz solo si la licencia lo permite (tras C8). | scraper/web.py, site/app.js | El motivo se ve en la ficha. | pendiente |
+| N9.106-A1 | Retraso de alta: con dos volcados `release-group` consecutivos y `fresh-releases`, medir días entre fecha de salida y alta en MB; fijar `caducidad.no_hallado_dias` por ese dato (`scraper/volcado_mb.py`, informe) | docs/arquitectura.md, scraper/volcado_mb.py | tabla en este documento; la caducidad sale de `config.yaml` y una prueba lo comprueba | pendiente |
+| N9.106-A2 | Probar una semana el feed de novedades de Apple y `discover_web` de Bandcamp (≤ 1/4 s, con `robots`): cuántos discos únicos aportan frente al universo | docs/arquitectura.md | informe con discos únicos/semana; si < 1 %, se descartan por escrito | pendiente |
+| N9.106-A3 | Volcado de Discogs (CC0) en lugar de la API para estilos, sello y país; sin imágenes ni «datos restringidos» | docs/arquitectura.md | etiquetas Discogs en > 17 % de discos; prueba de que no se copian campos restringidos | pendiente |
+| N9.106-A4 | Resolver el artículo de Wikipedia por `P436`/enlaces de MB y no solo por la lista del año (3.080 álbumes 2025+ enlazables) | docs/arquitectura.md | discos con tabla de críticas antes/después; objetivo +X puntos medido, sin cifra prometida | pendiente |
+| N9.106-A5 | Medir el ahorro real de la caché condicional (ETag/If-Modified-Since): peticiones y segundos por servicio antes y después | docs/arquitectura.md | `metricas_carga.json` (N9.103-1.1); baja el nº de peticiones a red en la segunda pasada | pendiente |
+| N9.106-A6 | `data/campos.yaml`: orden de fuentes por campo, licencia, caducidad y qué se puede publicar; la tabla `campo` guarda la procedencia | docs/arquitectura.md, data/campos.yaml | prueba: cada campo de `discos.json` tiene fuente y licencia; falla si falta | pendiente |
+| N9.106-A7 | Corregir el motivo del rechazo de Metacritic/AOTY en `resenas.md`, N9.103-3 y `fuentes-y-generos.md` («términos/desafío», no `robots`); mantener «no usar» | docs/arquitectura.md | prueba de docs: ninguna ficha dice «bloquea robots» sin `robots` que lo diga; `robots_por_fuente` lee el real | pendiente |
+| N9.106-A8 | Pesos por medio medidos («dejar uno fuera») y contracción bayesiana por familia; `k` en `config.yaml` | docs/arquitectura.md | prueba: 1 reseña de 10 < 3 de 8,5; los pesos se recalculan solos cada semana y avisan si cambian > 0,15 | pendiente |
+| N9.106-A9 | Medir cuántas de las 74 fuentes traen JSON-LD `Review` o REST con reseñas, sin red nueva si hay caché | docs/arquitectura.md | tabla fuente → sí/no; decide el orden de lectores (N9.103-3.9) | pendiente |
+| N9.106-A10 | Conjunto dorado de emparejado (N9.103-2.7) como condición para probar Splink; si precisión ≥ 98 % con reglas, no se adopta | docs/arquitectura.md | informe con precisión por método; sin DuckDB nuevo si no gana | pendiente |
+| N9.106-A11 | Regla de tope de gasto: prohibir en CI activar exceso de caché de Actions y comprobar que no hay almacenamiento de pago | docs/arquitectura.md | prueba de workflow + `gh api` de uso de caché ≤ 10 GB en `vigilante` | pendiente |
+| N9.106-A12 | Comprobar que el `User-Agent` del `Navegador` cumple: contacto, sin nombres bloqueados por `robots` (ClaudeBot, GPTBot, CCBot…), «bot» para Wikimedia | docs/arquitectura.md | `tests/test_http.py`: falla si el UA coincide con un bloqueo conocido o no lleva contacto | pendiente |
+| N9.106-A13 | Probar `fresh-releases` con y sin token y registrar el cambio de reglas de MetaBrainz | docs/arquitectura.md | `estado_fuentes` marca `listenbrainz: sin_token | pendiente |
