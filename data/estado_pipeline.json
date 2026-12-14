@@ -3853,8 +3853,124 @@
    "cache_nuevos": 1
   },
   "busqueda_inversa": {
-   "estado": "en_curso",
-   "inicio": "2026-12-14T08:52:36+00:00"
+   "estado": "hecha",
+   "inicio": "2026-12-14T08:52:36+00:00",
+   "fin": "2026-12-14T08:56:23+00:00",
+   "segundos": 225,
+   "servicios": {
+    "side-line.com": {
+     "red": 19,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 40924,
+     "bytes": 9877,
+     "hallados": 19
+    },
+    "regenmag.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 2072,
+     "bytes": 1424,
+     "otros": 1
+    },
+    "americana-uk.com": {
+     "red": 33,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 71414,
+     "bytes": 7494,
+     "hallados": 33
+    },
+    "twangville.com": {
+     "red": 33,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 65850,
+     "bytes": 7163,
+     "hallados": 33
+    },
+    "americanahighways.org": {
+     "red": 33,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 67719,
+     "bytes": 6621,
+     "hallados": 33
+    },
+    "metalplanetmusic.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1994,
+     "bytes": 12180,
+     "hallados": 1
+    },
+    "bluesblastmagazine.com": {
+     "red": 106,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 212839,
+     "bytes": 23501,
+     "hallados": 106
+    },
+    "bluesrockreview.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 2072,
+     "bytes": 12178,
+     "hallados": 1
+    },
+    "thequietus.com": {
+     "red": 59,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 212797,
+     "bytes": 24906,
+     "hallados": 59
+    },
+    "louderthanwar.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 2012,
+     "bytes": 281,
+     "otros": 1
+    },
+    "psychedelicbabymag.com": {
+     "red": 11,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 221293,
+     "bytes": 3871,
+     "hallados": 11
+    }
+   },
+   "peticiones": 298,
+   "cache_nuevos": 1
   }
  },
  "parada": "2026-12-14T06:15:39+00:00",
@@ -3867,14 +3983,14 @@
  },
  "contadores": {
   "regenmag.com": {
-   "red": 1,
+   "red": 2,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 1741,
-   "bytes": 1308,
-   "otros": 1
+   "ms": 3813,
+   "bytes": 2732,
+   "otros": 2
   },
   "musicbrainz.org": {
    "red": 2627,
@@ -7435,14 +7551,14 @@
    "no_hallados": 16
   },
   "bluesblastmagazine.com": {
-   "red": 19,
+   "red": 125,
    "cache": 17,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 7667,
-   "bytes": 1948785,
-   "hallados": 19
+   "ms": 220506,
+   "bytes": 1972286,
+   "hallados": 125
   },
   "beatsperminute.com": {
    "red": 2,
@@ -7455,14 +7571,14 @@
    "hallados": 2
   },
   "louderthanwar.com": {
-   "red": 1,
+   "red": 2,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 1983,
-   "bytes": 203,
-   "otros": 1
+   "ms": 3995,
+   "bytes": 484,
+   "otros": 2
   },
   "punktastic.com": {
    "red": 12,
@@ -7475,34 +7591,34 @@
    "hallados": 12
   },
   "bluesrockreview.com": {
-   "red": 26,
+   "red": 27,
    "cache": 25,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 42663,
-   "bytes": 302421,
-   "hallados": 25
+   "ms": 44735,
+   "bytes": 314599,
+   "hallados": 26
   },
   "metalplanetmusic.com": {
-   "red": 14,
+   "red": 15,
    "cache": 14,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 5917,
-   "bytes": 169523,
-   "hallados": 14
+   "ms": 7911,
+   "bytes": 181703,
+   "hallados": 15
   },
   "twangville.com": {
-   "red": 18,
+   "red": 51,
    "cache": 18,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 11894,
-   "bytes": 1418914,
-   "hallados": 18
+   "ms": 77744,
+   "bytes": 1426077,
+   "hallados": 51
   },
   "anydecentmusic.com": {
    "red": 15,
@@ -7684,6 +7800,56 @@
    "bytes": 1836160,
    "hallados": 7,
    "no_hallados": 7
+  },
+  "side-line.com": {
+   "red": 19,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 40924,
+   "bytes": 9877,
+   "hallados": 19
+  },
+  "americana-uk.com": {
+   "red": 33,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 71414,
+   "bytes": 7494,
+   "hallados": 33
+  },
+  "americanahighways.org": {
+   "red": 33,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 67719,
+   "bytes": 6621,
+   "hallados": 33
+  },
+  "thequietus.com": {
+   "red": 59,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 212797,
+   "bytes": 24906,
+   "hallados": 59
+  },
+  "psychedelicbabymag.com": {
+   "red": 11,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 221293,
+   "bytes": 3871,
+   "hallados": 11
   }
  }
 }
