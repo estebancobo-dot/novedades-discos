@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**647 tareas** · pendientes 362 · en curso 146 · hechas 139
+**655 tareas** · pendientes 370 · en curso 146 · hechas 139
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -517,6 +517,14 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 506 | N9.106-B9 | Prueba de idempotencia: ejecutar cada fase dos veces seguidas sobre la muestra y comparar el hash de las tablas | pendiente | — | **sí** |  | después |
 | 507 | N9.106-B10 | Alarmas de límites en `validar`: tamaño del almacén frente a 2 GiB (aviso al 70 %), paquete de Pages frente a 1 GB (aviso al 70 %), peticiones de API por ejecución frente a 1.000/h | pendiente | — | **sí** |  | después |
 | 508 | N9.106-B11 | `contratos.yaml` con el vocabulario de ODCS (esquema, calidad, SLA) sin dependencia nueva | pendiente | — | **sí** |  | después |
+| 509 | N9.105-1 | Muestra ciega nueva: 300 discos de 2026 (estratificados por familia y por si tienen o no etiquetas de MusicBrainz), etiquetados por una persona o por una vía distinta de la clasificación, y guardados con su división calibración/prueba fija (columna `conjunto`) en `data/revision_clasificacion.csv`. (Aviso: el usuario no puede revisar; etiquetará Claude con evidencia distinta de la clasificación y se marca revisor=claude; la medida es optimista.) | pendiente | — | **sí** |  | después |
+| 510 | N9.105-2 | Métricas nuevas en `validar`: acierto del principal, F1 jerárquica (subgénero, grupo, familia), acierto por familia y acierto con abstención. Repite además las tablas de esta sección (script en `scraper/`, no en `docs/`). | pendiente | — | **sí** |  | después |
+| 511 | N9.105-3 | Lector del volcado mensual de Discogs (CC0) y del volcado de MusicBrainz: estilos y géneros por disco y artista sin peticiones, como origen nuevo `discogs_volcado` en `data/clasificacion.yaml`. | pendiente | — | **sí** |  | después |
+| 512 | N9.105-4 | Juez LLM por lotes en la Action (token del plan, sin API de pago): entrada = artista, título, etiquetas por fuente y lista cerrada; salida = ≤ 3 subgéneros + confianza + etiqueta clave; solo para los discos sin acuerdo de ≥ 2 grupos de fuentes. Resultado en `evidencia` con `via: llm`; nunca crea subgéneros. | pendiente | — | **sí** |  | después |
+| 513 | N9.105-5 | Modelo «híbrido» en `clasificar.py` (interruptor en `data/clasificacion.yaml`, hoy `evidencias` no implementado): regla de acuerdo de fuentes, umbral de confianza y abstención con motivo `baja_confianza`. | pendiente | — | **sí** |  | después |
+| 514 | N9.105-6 | Calibración de la confianza del LLM: tabla confianza declarada frente a acierto real, y umbral de abstención elegido en calibración y comprobado en prueba. | pendiente | — | **sí** |  | después |
+| 515 | N9.105-7 | Los 1.391 discos sin subgénero (10,7 %): pasarlos por el juez (N9.105-4) y revisar a mano una muestra de 50 de lo que decida. | pendiente | — | **sí** |  | después |
+| 516 | N9.105-8 | Cerrar por escrito la opción de clasificar por audio (no hay acceso a audio y los modelos son CC BY-NC-SA); no se pide nada al usuario. | pendiente | — | **sí** |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -2389,3 +2397,11 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.106-B9 | Prueba de idempotencia: ejecutar cada fase dos veces seguidas sobre la muestra y comparar el hash de las tablas | docs/arquitectura.md | N9.102-3 M6 | pendiente |
 | N9.106-B10 | Alarmas de límites en `validar`: tamaño del almacén frente a 2 GiB (aviso al 70 %), paquete de Pages frente a 1 GB (aviso al 70 %), peticiones de API por ejecución frente a 1.000/h | docs/arquitectura.md | — | pendiente |
 | N9.106-B11 | `contratos.yaml` con el vocabulario de ODCS (esquema, calidad, SLA) sin dependencia nueva | docs/arquitectura.md | B1 | pendiente |
+| N9.105-1 | Muestra ciega nueva: 300 discos de 2026 (estratificados por familia y por si tienen o no etiquetas de MusicBrainz), etiquetados por una persona o por una vía distinta de la clasificación, y guardados con su división calibración/prueba fija (columna `conjunto`) en `data/revision_clasificacion.csv`. (Aviso: el usuario no puede revisar; etiquetará Claude con evidencia distinta de la clasificación y se marca revisor=claude; la medida es optimista.) | docs/fuentes-y-generos.md, data/revision_clasificacion.csv | `muestra_de_referencia` lee la columna; prueba: ≥ 5 discos por subgénero y 100 de ellos con origen «sin etiquetas MB». | pendiente |
+| N9.105-2 | Métricas nuevas en `validar`: acierto del principal, F1 jerárquica (subgénero, grupo, familia), acierto por familia y acierto con abstención. Repite además las tablas de esta sección (script en `scraper/`, no en `docs/`). | docs/fuentes-y-generos.md | Comprobación nueva en `docs/validacion.md`; prueba con una muestra pequeña de ejemplo. | pendiente |
+| N9.105-3 | Lector del volcado mensual de Discogs (CC0) y del volcado de MusicBrainz: estilos y géneros por disco y artista sin peticiones, como origen nuevo `discogs_volcado` en `data/clasificacion.yaml`. | docs/fuentes-y-generos.md, data/clasificacion.yaml | Cobertura medida sobre los 13.013 discos antes y después; acierto con la muestra N9.105-1. | pendiente |
+| N9.105-4 | Juez LLM por lotes en la Action (token del plan, sin API de pago): entrada = artista, título, etiquetas por fuente y lista cerrada; salida = ≤ 3 subgéneros + confianza + etiqueta clave; solo para los discos sin acuerdo de ≥ 2 grupos de fuentes. Resultado en `evidencia` con `via: llm`; nunca crea subgéneros. | docs/fuentes-y-generos.md | Prueba con salidas simuladas (formato, ids válidos, tope de 3); medición en la muestra ciega con el juicio hecho por la Action. | pendiente |
+| N9.105-5 | Modelo «híbrido» en `clasificar.py` (interruptor en `data/clasificacion.yaml`, hoy `evidencias` no implementado): regla de acuerdo de fuentes, umbral de confianza y abstención con motivo `baja_confianza`. | docs/fuentes-y-generos.md, data/clasificacion.yaml | Debe superar a producción en la muestra ciega (principal y hF) y no empeorar ninguna fila de la muestra actual sin revisión. | pendiente |
+| N9.105-6 | Calibración de la confianza del LLM: tabla confianza declarada frente a acierto real, y umbral de abstención elegido en calibración y comprobado en prueba. | docs/fuentes-y-generos.md | Comprobación semanal: acierto de los discos con confianza alta ≥ 90 %. | pendiente |
+| N9.105-7 | Los 1.391 discos sin subgénero (10,7 %): pasarlos por el juez (N9.105-4) y revisar a mano una muestra de 50 de lo que decida. | docs/fuentes-y-generos.md | Baja del porcentaje sin subgénero por debajo del 8 % (objetivo de N9.102-2) sin bajar el acierto de la muestra ciega. | pendiente |
+| N9.105-8 | Cerrar por escrito la opción de clasificar por audio (no hay acceso a audio y los modelos son CC BY-NC-SA); no se pide nada al usuario. | docs/fuentes-y-generos.md | La sección N9.105 recoge la decisión y test_docs en verde. | pendiente |
