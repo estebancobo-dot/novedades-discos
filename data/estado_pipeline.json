@@ -4007,11 +4007,55 @@
    "cache_nuevos": 0
   },
   "artistas": {
-   "estado": "en_curso",
-   "inicio": "2026-12-14T09:09:36+00:00"
+   "estado": "parcial",
+   "inicio": "2026-12-14T09:09:36+00:00",
+   "fin": "2026-12-14T11:38:03+00:00",
+   "segundos": 8905,
+   "servicios": {
+    "api.listenbrainz.org": {
+     "red": 259,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "api.deezer.com": {
+     "red": 2896,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 719150,
+     "bytes": 2951799,
+     "hallados": 2896
+    },
+    "musicbrainz.org": {
+     "red": 3878,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 8886081,
+     "bytes": 21192582,
+     "hallados": 2566,
+     "5xx": 2
+    },
+    "labs.api.listenbrainz.org": {
+     "red": 8555,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 8634195,
+     "bytes": 43921529,
+     "hallados": 8552
+    }
+   },
+   "peticiones": 15588,
+   "cache_nuevos": 3
   }
  },
- "parada": "2026-12-14T06:15:39+00:00",
+ "parada": "2026-12-14T11:38:03+00:00",
  "ejecucion": {
   "id": "49121621160-1",
   "rama": "claude/discografia-country-rock-web-a98s2b",
@@ -4031,15 +4075,15 @@
    "otros": 2
   },
   "musicbrainz.org": {
-   "red": 2627,
+   "red": 6505,
    "cache": 5,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 23072480,
-   "bytes": 4091442,
-   "hallados": 1601,
-   "5xx": 13
+   "ms": 31958561,
+   "bytes": 25284024,
+   "hallados": 4167,
+   "5xx": 15
   },
   "deadmint.bandcamp.com": {
    "red": 1,
@@ -7527,14 +7571,14 @@
    "hallados": 572
   },
   "api.deezer.com": {
-   "red": 18854,
+   "red": 21750,
    "cache": 3,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 16763708,
-   "bytes": 97031800,
-   "hallados": 18849
+   "ms": 17482858,
+   "bytes": 99983599,
+   "hallados": 21745
   },
   "theaudiodb.com": {
    "red": 1200,
@@ -7888,6 +7932,25 @@
    "ms": 221293,
    "bytes": 3871,
    "hallados": 11
+  },
+  "api.listenbrainz.org": {
+   "red": 259,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  },
+  "labs.api.listenbrainz.org": {
+   "red": 8555,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 8634195,
+   "bytes": 43921529,
+   "hallados": 8552
   }
- }
+ },
+ "parcial": true,
+ "motivo_parcial": "tiempo"
 }
