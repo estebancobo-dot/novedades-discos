@@ -5043,3 +5043,251 @@ etiquetas (fuente_id, texto) ──► interpretar ──► evidencias ──�
 | N9.103-4.15 | Medir el LLM contra un humano: 200 de las 3.021 respuestas revisadas y guardadas | `data/revision_mapeo.csv`, `data/clasificacion.yaml` | la `confianza` del LLM sale de esa revisión y no de otra regla |
 
 Límites de esta auditoría: el prototipo del modelo de «evidencias» es mínimo (ruido-O con pesos por origen, sin calibrar); no concluye que el modelo sea malo, solo que **no llega al 85 % por sí solo** y que con 147 filas no se puede decidir. Los ajustes de alias sobre la muestra están sobreajustados. No se midió la velocidad de la fase; no se ha ejecutado ninguna carga ni workflow; en `datos` el CSV aún no tiene `tipo`/`confianza` porque la rama no ha pasado por la fase nueva.
+
+## N9.106-B Estado del arte: persistencia, orquestación y calidad de datos (14-dic-2026)
+
+**Alcance y método.** Estudio hecho desde cero con búsqueda y lectura de las páginas oficiales entre el 13 y el 14-dic-2026 (fuentes al final de cada tabla). No repite
+N9.102-3 (almacén SQLite, Releases, contratos) ni E.2/D.7 (orquestación y workflows); las contrasta y corrige donde hace falta. **Nota:** no existe una sección «N9.103-7» en
+`docs/`; lo más cercano es N9.102-3 (aparece dos veces: «Persistencia en un almacén SQLite» y «Auditoría y rediseño: artistas, salida y persistencia»), que es lo que se leyó.
+Cada dato lleva su origen; lo que no pude comprobar está marcado «sin verificar».
+
+### B.1 Límites y hechos verificados hoy (los que condicionan las decisiones)
+
+| Tema | Hecho verificado | Fuente (leída 13/14-dic-2026) |
+|---|---|---|
+| Trabajo de Actions | 6 h por trabajo; 35 días por ejecución; 20 trabajos a la vez (plan Free); 256 trabajos por matriz | docs.github.com «Actions limits» |
+| API con `GITHUB_TOKEN` | **1.000 peticiones/hora por repositorio** (cuentan `gh release upload`, `dispatch`, sondeos) | idem |
+| Caché de Actions | 10 GB por repositorio; se borra lo no usado en 7 días; al pasar el límite se expulsa lo más antiguo; **una ejecución solo restaura cachés de su rama o de la rama por defecto**; una caché no se modifica | docs.github.com «Dependency caching» |
+| `schedule` | «puede retrasarse en horas de mucha carga»; mínimo 5 min; **solo corre en la rama por defecto**; en repos públicos se desactiva tras 60 días sin actividad | docs.github.com «Events that trigger workflows» |
+| Concurrencia | por defecto **una sola ejecución en espera** por grupo (la anterior en espera se cancela); `queue: max` admite hasta 100; no se combina con `cancel-in-progress: true` | docs.github.com «Using concurrency» |
+| Reintentos | `gh run rerun --failed`; hasta 30 días y 50 reintentos por ejecución | docs.github.com «Re-run workflows» |
+| Artefactos | retención por defecto 90 días | docs.github.com «Download workflow artifacts» |
+| Minutos | gratis en repositorios públicos con ejecutores estándar | docs.github.com «Billing and usage» |
+| Releases | cada fichero < 2 GiB; sin límite del total ni del ancho de banda; hasta 1.000 ficheros por release | docs.github.com «About releases» |
+| Git LFS (cuenta Free) | **10 GiB de almacenamiento y 10 GiB de descarga al mes** | docs.github.com «Storage and bandwidth usage» |
+| GitHub Packages / ghcr.io | gratis para paquetes públicos; GitHub avisa con ≥ 1 mes antes de cambiarlo; límite de capa: **no figura** (sin verificar) | docs.github.com «GitHub Packages billing» |
+| GitHub Pages | sitio publicado ≤ 1 GB; despliegue ≤ 10 min; 100 GB/mes y 10 despliegues/hora (límites «blandos») | docs.github.com «Pages limits» |
+| Pages sirve rangos | Medido con `curl -H 'Range'` sobre la web publicada: responde con `accept-ranges: bytes` y `access-control-allow-origin: *`; `discos.json` ≈ 4,99 MB (por el tamaño en el ETag) | prueba propia, sesión |
+| Hugging Face Hub | almacenamiento público gratuito «best-effort»; piden que lo subido sea útil a la comunidad; < 100.000 ficheros por repositorio, < 10.000 por carpeta | huggingface.co/docs/hub/storage-limits |
+| SQLite | `STRICT` desde 3.37.0 (nov-2021): tipos obligatorios y `integrity_check` los revisa; `sqlite3_rsync` (sincroniza solo diferencias, instantánea consistente) **exige ssh** | sqlite.org `stricttables`, `rsync` |
+| Litestream 0.5.x | réplicas a S3, GCS, Azure, SFTP, WebDAV…; **no a Releases ni a git**; su VFS de lectura es de solo lectura, pide CGO y «no sirve para lecturas de baja latencia y alta concurrencia» | litestream.io/guides/vfs |
+| DuckLake 1.0 | 13-abr-2026; catálogo SQL (SQLite, PostgreSQL o DuckDB) + ficheros Parquet; compatibilidad hacia atrás garantizada; las inserciones pequeñas se guardan en el catálogo (umbral 10 filas) | ducklake.select/2026/04/13/ducklake-10 |
+| DuckDB-Wasm 2.0.1 | memoria máx. 4 GB; un hilo por defecto (varios, «experimental»); el `httpfs` integrado puede bajarse el fichero entero (incidencia 2153); la vía JavaScript sí usa rangos | duckdb.org/docs/2.0/clients/wasm |
+| sql.js-httpvfs | rangos HTTP sobre SQLite; el autor lo declara «para proyectos personales», sin expulsión de caché (más datos leídos = más RAM), sin pruebas del VFS | github.com/phiresky/sql.js-httpvfs |
+| Comparativa en navegador | 1 M filas (Parquet zstd 74 MB; SQLite 100 MB gzip): 10 filas al azar con índice **0,002 s en SQLite frente a 0,032 s en DuckDB** en memoria y 7,3 s con DuckDB por HTTPFS; agregaciones: DuckDB 0,16 s frente a 0,64 s SQLite sin índice | github.com/timlrx/browser-data-processing-benchmarks (un solo autor, 2023) |
+| Calidad de datos | Great Expectations: GX Cloud vendido a FICO (sin acceso público desde 1-jun-2026) y Fivetran anuncia (13-may-2026) que será custodio de GX Core, «planeado», cierre sin confirmar. Soda Core pasa a licencia Elastic 2.0 (anuncio propio; fecha contradictoria entre fuentes). Pandera 0.36.0, MIT, mantenida por Union.ai. ODCS (contratos YAML) tiene secciones de esquema, calidad y SLA | greatexpectations.io blog; fivetran.com prensa; soda.io blog; pandera.readthedocs.io; bitol-io.github.io |
+| Vigilancia de silencio | Healthchecks.io plan gratis: 20 controles, 100 entradas de registro por control (cuenta externa) | healthchecks.io/pricing |
+
+### B.2 Lo ya decidido que se corrige o se precisa
+
+1. **El almacén no tiene esquema, y por tanto los «contratos» no contratan nada.** `almacen.py` crea `disco/candidato/descartado` como `(pos, clave, json TEXT NOT NULL, mes)`
+   y `contratos.yaml` solo exige «la tabla no está vacía». N9.102-3 §3.4 prometía columnas obligatorias, `NOT NULL` y `CHECK`; no está hecho. Es el hueco más barato de cerrar:
+   medido en una tabla sintética de 31.000 filas (python 3.13, SQLite 3.53.1 local; la primera pasada incluye calentamiento y no es comparable): insertar con `STRICT` 0,16 s, con `STRICT` + 2 `CHECK` (estado en lista, fecha con forma `AAAA-MM-DD`) 0,21 s;
+   `PRAGMA integrity_check` 0,06–0,08 s; `VACUUM INTO` (instantánea consistente) 0,14 s sobre 128 MB. **Coste despreciable.** Falta comprobar que el SQLite del ejecutor de Actions es ≥ 3.37 (sin verificar; en el local sí).
+2. **Releases como único sitio, con `--clobber`, no deja volver atrás.** Si una carga corrompe el almacén y lo sube, el bueno se pierde. N9.102-3 dice «se conservan los 3 últimos con fecha», pero P1 solo decide «un activo, se sustituye cada ejecución». Hay que escribir la política (B2).
+   Con esto la caché de Actions queda correctamente como acelerador: como solo se restaura desde la propia rama o desde la rama por defecto, una carga lanzada desde `claude/…` nunca vería la caché de `datos` (ya observado en D.7.1); la Release no tiene ese defecto.
+3. **El cron diario «para reanudar» es la herramienta equivocada.** La documentación oficial solo promete «puede retrasarse»; aquí se midieron 11–17 h (D.7.1). El proyecto ya se auto-relanza (A5), que es lo correcto. Lo que falta no es otro cron sino **saber que algo calló**: ningún mecanismo de GitHub detecta su propio silencio.
+4. **Git LFS queda definitivamente descartado** con un cálculo: 10 GiB de descarga al mes ÷ 42 MB del almacén comprimido ≈ 243 descargas al mes; solo `Pruebas` y `publicar-rama` hacen decenas por día. (Dato nuevo: antes se creía 1 GB.)
+5. **Hugging Face deja de ser «sin verificar»: no encaja.** Pide que lo subido sea útil a la comunidad y su almacenamiento público es «best-effort»; el estado interno de una carga no lo es. Descartado también como espejo de emergencia.
+6. **Litestream no aplica** (vuelve a salir al preguntar por «réplica continua»): no tiene destino GitHub y está pensado para una base abierta todo el día; la nuestra se escribe por lotes y se sube como un fichero. `sqlite3_rsync` tampoco (exige ssh). La instantánea correcta es `VACUUM INTO`/API de copia de SQLite, que ya cubre el requisito de consistencia.
+7. **Servir la web:** la decisión de mantener JSON es correcta, pero estaba justificada con «no hay medida». Aquí va la medida que faltaba y el umbral que la haría cambiar (B.3, tabla 2): hoy `discos.json` pesa ≈ 5 MB y el paquete entero 108,6 MB (10 % del límite de 1 GB de Pages).
+8. **Validación:** descartar Great Expectations se mantiene y gana otro motivo (custodia en transición, sin cerrar); Soda Core queda fuera por licencia no abierta. Pandera exigiría pandas. La recomendación de E.2.4 (`jsonschema`) se mantiene y se complementa con restricciones dentro del propio almacén (punto 1), que es donde un dato inválido debe rechazarse.
+
+### B.3 Alternativas con criterio medible
+
+**Tabla 1. Dónde vive el estado de la carga** (criterio: sobrevive a un fallo; permite volver atrás; coste 0; tamaño máximo; riesgo)
+
+| Alternativa | Vuelta atrás | Máximo | Riesgo / observación | Decisión |
+|---|---|---|---|---|
+| Release de GitHub con **una etiqueta por ejecución** (`almacen-AAAA-MM-DD-N`) + etiqueta móvil `almacen-ultimo` | sí (se conservan N) | 2 GiB por fichero | 1.000 ficheros por release; 1.000 peticiones/h de API | **Elegida** (B2) |
+| Release de un solo activo con `--clobber` (hoy) | no | 2 GiB | una carga mala destruye el bueno | **Sustituir** |
+| ghcr.io (OCI, etiquetas inmutables por resumen) | sí | límite de capa sin verificar | gratis «por ahora»; herramienta extra (`oras`) y otro permiso | Plan B si Releases limita |
+| Caché de Actions | no (inmutable, 7 días) | 10 GB | solo rama propia o por defecto | Solo acelerador |
+| Rama huérfana `almacen` | sí si no se reescribe | 100 MB por fichero (git) | crece 40 MB por subida | Solo emergencia mensual |
+| Git LFS | sí | 10 GiB cuota | ≈ 243 descargas/mes | Descartado |
+| Hugging Face Hub | sí | «best-effort» | exige utilidad pública | Descartado |
+| Litestream / `sqlite3_rsync` | n/a | n/a | sin destino GitHub / exige ssh | Descartado |
+| DuckLake 1.0 (catálogo SQLite + Parquet) | sí (instantáneas) | sin tope práctico | cambia el modelo (ficheros + catálogo) para 13.000 filas | No ahora; **revisar si** filas × 100 |
+
+**Tabla 2. Cómo se sirve a la web estática** (criterio: bytes de la primera carga; latencia de una consulta por id/filtro; mantenimiento)
+
+| Alternativa | Medida o dato | Encaje aquí | Decisión |
+|---|---|---|---|
+| JSON troceado (hoy: inicio, fichas por mes, 8.240 por artista) | `discos.json` ≈ 4,99 MB; paquete 108,6 MB, 23.684 ficheros | funciona; navegación por id = 1 petición pequeña | **Mantener** |
+| SQLite en el navegador con rangos (`sql.js-httpvfs`) | Pages admite rangos y CORS (medido); el autor lo da por no apto para producción; sin expulsión de caché | punto fuerte: consulta por clave (0,002 s en la comparativa) | Solo si se supera el umbral |
+| Parquet + DuckDB-Wasm | 4 GB de memoria, un hilo; `httpfs` integrado puede bajar el fichero entero; mejor en agregaciones | la web no agrega: filtra y ordena | Descartar para la web; válido para análisis en local |
+| Umbral para reabrir la decisión | `discos.json` comprimido (gzip) de la primera carga **> 10 MB** o filtros que necesiten leer **> 30 %** de los trozos | hoy ≈ 5 MB sin comprimir (menos con gzip) | Vigilarlo con una comprobación (B8) |
+
+**Tabla 3. Orquestación y ejecución** (criterio: reanuda sin pérdida; detecta silencio; coste 0; piezas nuevas)
+
+| Alternativa | Reanuda | Detecta silencio | Piezas nuevas | Decisión |
+|---|---|---|---|---|
+| Actions + `pipeline.py` + auto-relanzado (hoy) | sí (por fase) | no | ninguna | **Mantener**; añadir B4–B6 |
+| Cron diario de reanudar | sí, pero con retrasos de 11–17 h medidos | no | — | Reducir a uno semanal (B6) |
+| `queue: max` en el grupo `datos` | evita perder la petición en espera | no | 1 línea | **Adoptar** (ya en D.7.1 tarea 7) |
+| Dagster / Prefect (locales) | sí | no, sin servidor | servidor y estado persistente; el ejecutor de Actions es efímero | Descartar (se confirma E.2.1). La noticia de que Prefect compraría Dagster viene de una sola fuente: **sin verificar**, sin efecto en la decisión |
+| dbt (Core) | no es su fin | no | adaptador SQLite comunitario (sin verificar); fusión Fivetran–dbt Labs cerrada el 1-jun-2026 (solo titular; la nota completa dio 403) | Descartar; copiar la idea de sus pruebas (`unique`, `not_null`, `accepted_values`, `relationships`) como consultas SQL |
+| Make / Task en local | no | no | un fichero | Opcional: da nombre a comandos; no resuelve nada de lo anterior |
+| Monitor de silencio externo (Healthchecks.io, 20 controles gratis) | n/a | **sí** | cuenta externa y una URL secreta | Proponer; **decide el usuario** (regla de secretos y de no depender de terceros) |
+
+**Tabla 4. Validación y calidad** (criterio: dónde se rechaza el dato; dependencias; coste medido)
+
+| Alternativa | Dónde actúa | Dependencias / licencia | Medida | Decisión |
+|---|---|---|---|---|
+| `STRICT` + `CHECK` + `NOT NULL` en el almacén | al escribir | ninguna (SQLite ≥ 3.37) | +0,05 s por 31.000 filas | **Adoptar** (B1) |
+| `PRAGMA integrity_check` antes de subir y tras bajar | al mover el fichero | ninguna | 0,06–0,08 s | **Adoptar** (B3) |
+| `jsonschema` sobre las salidas JSON | al exportar | ya en `requirements-dev.txt` | 0,35 s por 13.013 filas (E.1) | **Adoptar** (ya E2) |
+| Comprobaciones SQL de `validar.py` (invariantes, `relationships`) | al validar | ninguna | por medir (B5) | Mantener y migrar a SQL (M8) |
+| Regresión de datos entre ejecuciones (tabla `metrica`) | en la puerta | ninguna | por medir | **Adoptar** (B4) |
+| Pandera 0.36.0 (MIT) | tras cargar en pandas | pandas (~15 MB) | 0,12 s (E.1) | Descartar |
+| Great Expectations 1.x | informe de expectativas | muchas dependencias; custodia en transición | — | Descartar |
+| Soda Core 4 | contratos + comprobaciones | licencia Elastic 2.0 (no abierta) | — | Descartar |
+| Vocabulario ODCS para `contratos.yaml` | documental | solo nombres de campos (esquema, calidad, SLA); sin herramienta | — | Copiar el vocabulario (B7) |
+
+### B.4 Brecha frente al estado del arte
+
+| Práctica habitual | Lo que hay hoy | Brecha |
+|---|---|---|
+| Esquema con tipos y restricciones donde se guarda | JSON en una columna; contrato = «no vacío» | Alta |
+| Instantáneas versionadas y recuperables | un activo sustituido | Alta (riesgo de pérdida) |
+| Copia consistente (no copiar el fichero con WAL abierto) | prevista `exportar_json` atómico; la subida de la Release aún no existe | Media |
+| Regresión de datos entre ejecuciones | `historial_validacion.json` guarda cifras; **no hay regla que falle** si una cifra cae | Media-alta |
+| Alerta de silencio (dead-man switch) | `aviso.yml` avisa de fallos, no de ausencia | Media |
+| Idempotencia demostrada (repetir una fase = mismo resultado) | prueba de corte y reanudación prevista (N9.102-3 §4), sin prueba de «dos veces seguidas» | Media |
+| Presupuesto de límites vigilado | solo se midió a mano (cuota de caché no legible por el proxy) | Media |
+| Linaje (de dónde sale cada campo) | `fuentes` por disco ya lo da a nivel de registro | Baja: suficiente |
+| Catálogo de datos / herramientas de linaje | ninguno | **Sin brecha real**: para 13.000 filas y un autor no compensa |
+
+### B.5 Recomendación
+
+1. **Mantener**: SQLite de un fichero, Releases, JSON troceado en la web, Actions con auto-relanzado, `jsonschema`, sin orquestador ni herramienta de calidad externa.
+2. **Cambiar**: dar esquema real al almacén (STRICT, columnas, CHECK); una etiqueta de Release por ejecución con retención; instantánea con `VACUUM INTO` y `integrity_check` antes de subir; puerta de regresión de datos; cron diario fuera.
+3. **Añadir con permiso del usuario**: un monitor de silencio externo gratuito (única pieza con cuenta de terceros).
+4. **Dejar escrito cuándo cambiaría la decisión**: web con SQLite/DuckDB si la primera carga supera 10 MB gzip; DuckLake/Parquet si las filas se multiplican por 100; ghcr.io si Releases pone trabas.
+
+### B.6 Tareas derivadas (ids sugeridos; las crea quien tenga `data/tareas.yaml`, esta sección no las escribe)
+
+| Id | Qué cambia | Cómo se valida | Pasos | Depende |
+|---|---|---|---|---|
+| N9.106-B1 | Migración 3 de `almacen.py`: tablas `STRICT` con columnas (`clave`, `artista`, `titulo`, `fecha`, `estado`, `familia`) + `CHECK` de estado y fecha, `json` solo para el resto; `contratos.yaml` pasa a listar columnas obligatorias | prueba: insertar fila sin `estado` o con fecha mala falla; ida y vuelta de `discos.json` sigue dando el mismo hash; `integrity_check` = ok; `sqlite_version` ≥ 3.37 comprobada en `pruebas.yml` | 2 | N9.102-3 P4 |
+| N9.106-B2 | Política de Releases: una etiqueta por ejecución (`almacen-AAAA-MM-DD-N`), etiqueta móvil `almacen-ultimo`, se conservan las 5 últimas + 1 al mes; subida con nombre temporal y renombrado | prueba con `gh` simulado: corte durante la subida deja `almacen-ultimo` intacto; `gh release list` no pasa de la retención; contador de peticiones < 1.000/h | 2 | B3 |
+| N9.106-B3 | Instantánea consistente antes de subir (`VACUUM INTO`) y `integrity_check` antes de subir y tras bajar; si falla, no se sube | prueba: escribir desde otro hilo mientras se hace la instantánea → `integrity_check` ok y filas = las del momento de empezar | 1 | — |
+| N9.106-B4 | Regresión de datos: tabla `metrica` (filas por estado, fuente y familia, medianas de campos rellenos) y regla de puerta «ninguna cifra baja más de X % frente a la ejecución anterior» con X en `config.yaml` y excepciones anotadas con motivo | prueba con datos sintéticos: caída de 10 % → la puerta falla; caída anotada → pasa; la comprobación aparece en `validacion.md` | 2 | B1 |
+| N9.106-B5 | Medir las comprobaciones de `validar.py` contra el almacén (SQL) frente a cargar JSON, para decidir el orden de M8 | cifras en esta sección (sustituyendo «por medir»); mismo `validacion.json` | 1 | B1 |
+| N9.106-B6 | Reducir el cron diario de reanudar a uno semanal y registrar cada vez el retraso real (`started_at` − hora programada) en `metrica` | tras 4 semanas, mediana y máximo de retraso en `docs/validacion.md`; ninguna ejecución pendiente queda sin relanzar | 1 | B4 |
+| N9.106-B7 | Monitor de silencio: ping al terminar una carga correcta y alerta si pasan > 36 h; **requiere cuenta externa y la decide el usuario**; el secreto va como secreto del repositorio | prueba: sin ping, el monitor avisa (comprobación manual una vez, registrada como dato) | 1 | decisión del usuario |
+| N9.106-B8 | Comprobación en `validar`: peso de la primera carga de la web (gzip de `inicio` + `discos.json`) y de los trozos que lee un filtro; umbral 10 MB / 30 % | falla en una prueba con un fichero inflado; hoy ≈ 5 MB sin comprimir | 1 | — |
+| N9.106-B9 | Prueba de idempotencia: ejecutar cada fase dos veces seguidas sobre la muestra y comparar el hash de las tablas | 14 fases × 2 = 28 casos en GitHub, no en la sesión | 2 | N9.102-3 M6 |
+| N9.106-B10 | Alarmas de límites en `validar`: tamaño del almacén frente a 2 GiB (aviso al 70 %), paquete de Pages frente a 1 GB (aviso al 70 %), peticiones de API por ejecución frente a 1.000/h | prueba con tamaños simulados; hoy 108,6 MB de 1 GB | 1 | — |
+| N9.106-B11 | `contratos.yaml` con el vocabulario de ODCS (esquema, calidad, SLA) sin dependencia nueva | `tests/test_almacen.py` comprueba que cada fase tiene contrato con esos campos | 1 | B1 |
+
+Orden sugerido: B3 → B1 → B2 → B4 (protegen los datos), luego B8, B10, B9, B5, B6, B11; B7 solo con permiso.
+
+### B.7 Límites de este estudio
+
+- Las **comparativas de rendimiento en navegador** son de un solo autor, con 1 M filas de otro dominio y navegadores de 2023; no se midió nada con nuestros datos en el navegador. Los números de `STRICT`/`CHECK` y de `VACUUM INTO` son **sintéticos** (31.000 filas de ~4 KB, una pasada de calentamiento descartada), no de la rama `datos`.
+- **No se leyó**: el estado real del SQLite del ejecutor de Actions, el uso real de la caché (el proxy rechaza esa consulta), el límite de capa de ghcr.io, ni la nota completa de la fusión Fivetran–dbt Labs (403). La fecha exacta del cambio de licencia de Soda y el cierre de la custodia de Great Expectations por Fivetran aparecen contradictorios o sin confirmar.
+- Varias fuentes son páginas de comparación de proveedores (Dagster, Prefect, Kestra, Soda, GX): se usaron solo para licencia y propiedad, no para rendimiento.
+- Los retrasos del cron (11–17 h) son los medidos en D.7.1 sobre 4 ejecuciones: muestra pequeña; B6 existe para ampliarla.
+- No se ejecutó nada de esto en la carga real: es un estudio, no una migración.
+
+
+## N9.106-A Estado del arte: recogida, enriquecimiento y reseñas (13/14-dic-2026)
+
+Estudio desde cero con consultas reales el 13-dic-2026 (las URLs van en cada fila; «cons.» = fecha de consulta). **No repite** N9.102-1/2/3, N9.103-1/2/3 ni `docs/estado-del-arte/resenas.md`: las cita y añade lo nuevo. Etiquetas: **[V]** verificado hoy en la fuente oficial o midiendo; **[T]** solo lo dice un tercero (hay que medirlo); **[P]** propuesta mía, sin fuente. Lo que no pude comprobar está dicho. Reglas del usuario respetadas: sin pago, sin saltar bloqueos ni captchas, `robots.txt`, 100 % GitHub Actions.
+
+### 0. Lo más nuevo que cambia decisiones (todo [V], cons. 13-dic-2026)
+
+1. **Spotify ya no es una opción ni «de reserva»**: su changelog de febrero de 2026 dice que `GET /browse/new-releases` y `GET /albums` fueron **eliminados**, que en `/search` el máximo bajó de 50 a 10 y que se quitaron campos de álbum (`label`, `popularity`, `album_group`) ([changelog](https://developer.spotify.com/documentation/web-api/references/changes/february-2026)). Antes (27-nov-2024) ya habían cerrado Recomendaciones, Audio Features y Related Artists a apps nuevas ([blog](https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api)). Conclusión: el diseño «sin Spotify» es el único posible, no una preferencia.
+2. **MetaBrainz cierra la mano con las API** por los rastreadores de IA: el 11-dic-2025 exige token en `/metadata/lookup` de ListenBrainz y retira los endpoints de Labs `mbid-mapping*` ([post](https://blog.musicbrainz.org/author/ruaok/)). MusicBrainz mantiene 1 petición/s por IP, `User-Agent` con contacto obligatorio y pide **no consultar a horas fijas ni sondear cambios** ([reglas](https://musicbrainz.org/doc/MusicBrainz_API/Rate_Limiting)). Riesgo para nosotros: que el 1/s pase a exigir clave; lo gratuito y estable son los **volcados**.
+3. **Los volcados son frescos y enormes**: `json-dumps/20261212-001002/` (publicado el 12-dic; el anterior, 9-dic, es decir **dos por semana**) trae `release-group.tar.xz` ≈ **1 GB**, `release.tar.xz` ≈ 21 GB, `artist.tar.xz` ≈ 2 GB ([listado](https://data.musicbrainz.org/pub/musicbrainz/data/json-dumps/20261212-001002/)); el `fullexport` más reciente es de 10-dic. Núcleo en CC0; `mbdump-cover-art-archive`, `-derived`, etc. son CC BY-NC-SA ([licencias](https://musicbrainz.org/doc/MusicBrainz_Database/Download)). El `release-group` de 1 GB cabe en un runner de Actions; el de 21 GB de releases, no sin cuidado.
+4. **Wikidata medido (SPARQL en vivo, 13/14-dic)**: 3.080 elementos con `P436` (MBID de release-group) y fecha de publicación ≥ 2025; **12.355** con `P436`+`P1712` (Metacritic) en total pero solo **89** son de 2025+; **43.246** con `P1729` (AllMusic), **408** de 2025+; **7.711** con puntuación de reseña `P444`, solo **91** de 2025+. Consecuencia: Wikidata **sirve para identificadores, no para notas ni para novedades** (cierra la hipótesis A2 de `resenas.md`, que decía «medir»: confirmado, se descarta como vía de notas).
+5. **CritiqueBrainz** tiene 15.000 reseñas en total y 123.429 usuarios ([sitio](https://critiquebrainz.org/)): no puede cubrir 13.000 discos de 2025-26. Confirma el ✘ de A3.
+6. **`robots.txt` de Metacritic y AOTY, leídos hoy, NO prohíben las páginas de álbum** ([Metacritic](https://www.metacritic.com/robots.txt) solo `/search`, `/login`…; [AOTY](https://www.albumoftheyear.org/robots.txt) bloquea `/search`, `/feed/`, `/week/*`, no fichas). Lo que impide usarlas es otra cosa: **condiciones de uso** que prohíben el rastreo (Metacritic, cláusula citada por terceros como 11.13: [T], no pude leer su página de términos) y un desafío anti-bot (mi `WebFetch` a AOTY dio 403; ese cliente no es el del proyecto, así que **no concluye nada** y no se insiste). `resenas.md` y N9.103-3 §3 dicen «bloquea robots»: la causa correcta es **términos/Cloudflare**; la decisión (no usar) se mantiene pero hay que corregir el motivo.
+7. **Bandcamp**: `robots.txt` bloquea `/api/` **salvo** `discover_web`, `discover_mobile_web`, `tag_search/2/related_tags` y `currency_data`; sin crawl-delay para `*`; **bloquea por completo a ClaudeBot, GPTBot, CCBot, Google-Extended** y otros ([robots](https://bandcamp.com/robots.txt)). El lector del proyecto usa su propio `User-Agent` (`config.identificacion`), que no debe contener ni imitar esos nombres: añadir comprobación (A12). La lectura de «discover» es legal por robots; los términos de Bandcamp **no los leí** (no verificado).
+8. **Discogs**: volcados mensuales CC0 de releases, masters, artists y labels, XML, carpetas 2008–2026 ([data.discogs.com](https://data.discogs.com/)) [V]. La API: 60 peticiones/min con token y 25 sin él, límite en ventana de 60 s [T: solo terceros; `discogs.com/developers` y los términos dieron 403 al leerlos]; términos actualizados el 27-may-2025, con «datos restringidos» distintos de los CC0 [T, vía [Discogs](https://support.discogs.com/hc/en-us/articles/360009334593), no pude abrir el texto]. Recomendación: **volcado, no API**, y no guardar imágenes ni datos restringidos.
+9. **Deezer**: la ruta editorial `api.deezer.com/editorial/0/releases` devolvió `data: []` en la prueba de hoy (una sola petición) [V]; el límite de «50 peticiones/5 s» solo lo citan terceros [T]. La documentación oficial no lo dice.
+10. **GitHub Actions**: minutos gratis en repos públicos con runners estándar; caché 10 GB por repositorio y **se puede superar, pero se cobra** (0,07 USD/GiB/mes) desde nov-2025 ([aviso](https://github.blog/changelog/2025-11-20-github-actions-cache-size-can-now-exceed-10-gb-per-repository/), [límites](https://docs.github.com/en/actions/reference/limits)); artefactos entre 1 y 90 días. **Regla [P]: nunca activar el exceso de caché** (rompería «no gastar dinero»); el límite de assets de Releases (2 GiB) no lo pude confirmar hoy: N9.102-3 lo da por bueno, hay que medirlo en M0.
+
+### Nivel 1. Descubrimiento y recogida
+
+**Qué se hace hoy** (N9.103-1): 74 fuentes activas (41 texto, 24 RSS, 9 WordPress REST, 3 Shopify) + 3 radares (MusicBrainz, Deezer, ListenBrainz `fresh-releases`, ya implementado en `scraper/radar.py`) + volcado de MusicBrainz a medias (N9.103-2.6); 31 % de `rg:` «no encontrado». **Cómo lo hacen otros**: los agregadores de calendario (Spotify «Release Radar», Apple, Bandcamp Discover) parten de **entregas directas de sellos/distribuidores** que nosotros no tenemos; los proyectos abiertos (MusicBrainz Picard, ListenBrainz «Fresh Releases») parten de **una base abierta + eventos de usuario**. ListenBrainz `GET /1/explore/fresh-releases/` da hasta **90 días**, con `release_mbid`, `release_group_mbid`, tipo primario y fecha, **sin géneros** y sin límite documentado ([docs](https://listenbrainz.readthedocs.io/en/latest/users/api/misc.html)) [V]; el hilo de MetaBrainz sobre «todas las novedades» (2021) recomienda volcado + tablas `release*` o servidor espejo, y avisa de que «añadido» ≠ «publicado» ([hilo](https://community.metabrainz.org/t/easiest-way-to-find-all-new-releases/560530)) [V].
+
+| Vía | Cobertura de novedades | Coste/límite | Estabilidad | Criterio medible | Veredicto |
+|---|---|---|---|---|---|
+| Volcado MusicBrainz `release-group` (1 GB, 2/semana) | Todo lo dado de alta; **retraso** de alta (no medido) | 0 peticiones; ~1 GB por carga | Alta (CC0) | % de nuestros 13.013 discos con MBID desde volcado; días de retraso entre fecha de salida y fecha de alta | **Base** del universo y del emparejado |
+| ListenBrainz `fresh-releases` (90 d) | Lo que MB tiene con fecha (pasado y futuro) | 1 petición por ventana | Media (cambios 2025) | discos nuevos/día que no estaban en MB-volcado | Mantener; es el «calendario futuro» gratis |
+| Spotify new-releases | — | — | **Eliminado feb-2026** | — | Descartado |
+| Apple/iTunes RSS (generador de marketing) | Top y «recientes» por tienda; el feed antiguo se congeló en 2016 [T] | sin clave | Dudosa: no pude confirmar el estado actual | discos únicos por semana frente al universo | Medir 1 semana (A2); no depender |
+| Deezer `editorial/releases` | 0 resultados hoy [V] | límite oficial no hallado | Baja | — | Seguir con búsqueda por artista (radar actual) y recortarla (N9.103-1.5) |
+| Bandcamp discover (permitido por robots) | Solo catálogo Bandcamp; sesgo indie | ≤ 1/4 s (regla del usuario) | Media (ruta interna sin contrato) | discos únicos no vistos en otras fuentes | Probar con 3 géneros; sin saltar nada |
+| Discogs volcado mensual CC0 | Muy completo en estilos; retraso hasta ~1 mes | 0 peticiones; XML grande (tamaño no verificado) | Alta | % de discos con estilo Discogs (hoy 17 %) | **Prioridad** para etiquetas, no para novedades |
+| Feeds de sellos y medios (lo que ya hay) | Lo anunciado/reseñado | ≤ 1 req/s por servidor | Media (cambian) | discos únicos por fuente (N9.103-1.6) | Mantener, con retirada medida |
+| Rastreo de buscadores/agregadores prohibidos | — | — | Prohibido | — | Descartado |
+
+**Detección de novedades**: hoy `recoger` relee ventanas y compara con `candidatos`. Lo que hacen los sistemas serios: **huella de contenido + condicional HTTP (ETag/If-Modified-Since)** y «solo lo nuevo desde la última marca» [P, patrón estándar]. MusicBrainz pide además no sondear por cambios: la entrada correcta es el volcado + `fresh-releases`, no repetir búsquedas. **Entidades e identificadores**: orden de prioridad [P]: (1) MBID de release-group ← volcado; (2) enlaces cruzados MB→Wikidata (`P436`) y MB→Discogs/Bandcamp ya contenidos en las relaciones del volcado; (3) texto normalizado con `rapidfuzz` y bloqueo por artista (hoy); (4) solo si el conjunto dorado (N9.103-2.7) queda < 98 %, un modelo probabilístico tipo **Splink** (MIT, Fellegi-Sunter, funciona sobre DuckDB, v5.0.0 en PyPI, sin datos etiquetados: [PyPI](https://pypi.org/project/splink)) [V la existencia, T el rendimiento en nuestro caso]. Hoy el repo usa SQLite (N9.102-3), así que Splink exigiría añadir DuckDB: coste real, no adoptarlo antes de medir.
+
+**Brecha**: (a) el volcado no está en producción: no se sabe cuántos discos resuelve (N9.103-1.11 lo pide); (b) no hay medida de **retraso de alta** (cuántos días tarda un disco en estar en MB), que decide cuándo reintentar «no encontrado»; (c) Bandcamp discover y Discogs-volcado sin probar; (d) sin comprobación de que nuestro `User-Agent` no choca con los bloqueos de `robots`.
+
+**Recomendación**: universo = volcado MB (release-group) + `fresh-releases`; Discogs volcado para estilos; Bandcamp discover como radar indie con tope; fuentes de texto solo para lo que no llegue por ahí; «no encontrado» caduca por **retraso de alta medido**, no por días fijos.
+
+### Nivel 2. Enriquecimiento
+
+**Qué se hace hoy** (N9.103-2): MusicBrainz API + caché de 26 MB, Deezer, Discogs (poco), TheAudioDB, Wikidata, Bandcamp, Cover Art Archive (1.349 portadas, 46 MB en git); Last.fm/iTunes inertes; sin procedencia por campo (3 de ~25). **Cómo lo hacen otros**: MusicBrainz y Wikidata guardan cada afirmación **con su referencia y fecha de consulta** (el modelo «afirmación + referencia» de Wikidata; lo conozco de antes, no lo reverifiqué hoy) y los proyectos de metadatos serios aplican una **jerarquía de fuentes por campo** con la fecha del dato.
+
+| Fuente | Qué aporta | Criterio medible | Límite/licencia (cons. 13-dic) | Veredicto |
+|---|---|---|---|---|
+| MusicBrainz volcado | MBID, tipo, fecha, artistas, etiquetas, enlaces | % discos resueltos sin llamada | CC0 núcleo [V] | Fuente principal de identidad |
+| Wikidata SPARQL/volcado | Identificadores cruzados (`P436`, `P1712`, `P1729`); 3.080 álbumes 2025+ con MBID [V] | enlaces útiles por disco | CC0; consultas con tiempo límite | Para **identificadores**, no notas |
+| Discogs volcado | Estilos, sello, país, formato | % de discos con estilo | CC0 volcado [V] | Sustituir API por volcado |
+| Cover Art Archive | Portadas 250/500/1200 px por release o release-group, redirige a archive.org (307) [V] | portadas con licencia clara | «sin límite» pero algunos endpoints listan 503 [V, incoherente]; imágenes con derechos de sus dueños | Guardar solo miniaturas necesarias; ya hecho; no hotlink masivo |
+| Deezer | Portada, canciones, fecha | portadas aportadas que otras no dan | límite no documentado [T] | Mantener acotado (N9.103-2.11) |
+| Wikipedia | Texto/infobox | — | `User-Agent` descriptivo con «bot» y contacto, o 403 ([política](https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy)) [V] | Comprobar que nuestro UA cumple (A12) |
+| Last.fm, iTunes, TheAudioDB | Etiquetas de usuarios | aportación real = 0 | Last.fm sin cuenta | Quitar (N9.103-2.2) |
+
+**Idempotencia y caché**: lo correcto, y lo que ya describe N9.103-2.3/2.10, es que repetir una pasada dé el mismo resultado y que cada respuesta guarde `fecha`, `etag`, `version_lector`. Lo que **no** está medido es qué parte del tiempo actual se ahorra: ver A5.
+
+**Brecha**: procedencia por campo sin esquema común; sin **reglas de prioridad y de conflicto por campo** (¿gana la fecha de MB o la de la fuente?); sin comprobación de caducidad de datos del volcado (un dato del volcado de hace 6 semanas se trata igual que uno de ayer); sin regla de licencias por fuente (qué se puede republicar en la web: CC0 sí; Discogs «restringidos» y portadas, no sin cuidado).
+
+**Recomendación**: tabla `campo(disco, campo, valor, fuente, version, fecha, confianza)` única (ya prevista en N9.103-2.8) y un `data/campos.yaml` con **orden de fuentes por campo**, licencia y caducidad; el volcado MB+Discogs sustituye a las llamadas; la API solo para lo que falte y con tope.
+
+### Nivel 3. Reseñas y críticas
+
+**Qué se hace hoy** (N9.102-2, N9.103-3): 11.885 reseñas (6.874 webs propias, 4.820 Wikipedia, 191 AnyDecentMusic); 44,1 % de discos con alguna; 68 % de los que tienen, solo una; notas numéricas en 16,8 %. **Cómo lo hacen los agregadores**: Metacritic publica que su nota es un **promedio ponderado**, no revela los pesos y, según su propia respuesta a un estudio, los medios de más peso cuentan hasta ~6 veces más que los de menos [T: fuente secundaria, [Metacritic Help](https://metacritichelp.zendesk.com/hc/en-us/articles/15456539457175-Why-does-the-term-weighted-average-matter), [Game Developer](https://www.gamedeveloper.com/business/full-sail-study-attempts-to-shed-light-on-metacritic-s-weighting-system)]; OpenCritic usa la **media de «Top Critics»** con notas pasadas a 0-100, y sus fuentes discrepan sobre si pondera ([aviso](https://opencritic.com/news/1286/important-updates-to-opencritics-scoring-algorithm)) [T]. Un trabajo académico estima el peso implícito por precisión y ruido de cada crítico ([Swisher](https://s3.amazonaws.com/sswisher_econ/Swisher_InfoAgg_Summary_7-12-2013.pdf)) [T].
+
+| Vía | Cobertura de 2025-26 | Legal/estable | Criterio medible | Veredicto |
+|---|---|---|---|---|
+| Tabla «Album ratings» de Wikipedia (por Wikidata/MB) | Solo discos con artículo | Sí, con UA correcto | discos con tabla antes/después de resolver por `P436` (3.080 álbumes 2025+ enlazables) | **Mejor vía abierta**; crecer por identificadores |
+| Wikidata `P444` | 91 de 3.080 álbumes 2025+ [V] | Sí | — | Descartada como vía de notas |
+| CritiqueBrainz | 15.000 reseñas totales [V] | Sí (CC) | — | Descartada para novedades |
+| AnyDecentMusic | 191 reseñas extraídas hoy; 918 discos con enlace [medido en N9.102-2] | Sí hasta ahora | reseñas por página leída | Terminar (N9.103-3.12) |
+| Metacritic, AOTY, RYM, AllMusic | Alta | **Términos/desafío**, no `robots` [V/T] | — | Seguir sin usar; documentar el motivo real |
+| Revistas con JSON-LD `Review`/WordPress REST | Alta en medios que lo traen | Sí (según su robots) | % de las 74 fuentes con JSON-LD (N0.27/C2) | Medir antes de escribir lectores |
+| Búsqueda inversa por revista | Para los discos importantes | Cortés, con tope | hallazgos que son reseñas ≥ 90 % (N9.103-3.7) | Mantener por déficit |
+| LLM sobre página | Rescate | Sin coste solo en plan | precisión contra muestra humana | Solo rescate, con muestra |
+
+**Normalización y ponderación** (lo que falta tras N9.103-3.2/3.3/3.13): hoy una reseña de 10 puede superar a tres de 8,5. Recomendación [P, estadística estándar]: (1) todas las notas a 0-100 con tabla de casos; (2) **contracción hacia un prior por familia** (media bayesiana: `nota = (n·media + k·prior)/(n+k)`, con `k` ≈ 3, calibrado en datos); (3) **peso por medio medido, no inventado**: correlación «dejar uno fuera» de cada medio con el consenso de los demás en discos con ≥ 4 notas (los 455 con 6+ ya dan base); (4) no mostrar «nota agregada» con < 3 medios distintos (ya N9.103-3.13); (5) mostrar siempre «según N reseñas». **Límite honesto**: con 68 % de discos de una sola reseña, ningún método da una nota fiable; la mejora real es **más reseñas**, no más matemáticas.
+
+**Brecha**: la única vía abierta que escala (Wikipedia) se resuelve por la lista del año, no por identificador; los motivos de rechazo de Metacritic/AOTY están mal escritos en los documentos; no hay medición por medio (ni pesos) ni número de medios con JSON-LD.
+
+### Tareas derivadas (ids sugeridos; las apunta el coordinador, no las he escrito en `tareas.yaml`)
+
+| Id | Qué cambia | Cómo se valida |
+|---|---|---|
+| N9.106-A1 | **Retraso de alta**: con dos volcados `release-group` consecutivos y `fresh-releases`, medir días entre fecha de salida y alta en MB; fijar `caducidad.no_hallado_dias` por ese dato (`scraper/volcado_mb.py`, informe) | tabla en este documento; la caducidad sale de `config.yaml` y una prueba lo comprueba |
+| N9.106-A2 | Probar una semana el feed de novedades de Apple y `discover_web` de Bandcamp (≤ 1/4 s, con `robots`): cuántos discos únicos aportan frente al universo | informe con discos únicos/semana; si < 1 %, se descartan por escrito |
+| N9.106-A3 | Volcado de Discogs (CC0) en lugar de la API para estilos, sello y país; sin imágenes ni «datos restringidos» | etiquetas Discogs en > 17 % de discos; prueba de que no se copian campos restringidos |
+| N9.106-A4 | Resolver el artículo de Wikipedia por `P436`/enlaces de MB y no solo por la lista del año (3.080 álbumes 2025+ enlazables) | discos con tabla de críticas antes/después; objetivo +X puntos medido, sin cifra prometida |
+| N9.106-A5 | Medir el ahorro real de la caché condicional (ETag/If-Modified-Since): peticiones y segundos por servicio antes y después | `metricas_carga.json` (N9.103-1.1); baja el nº de peticiones a red en la segunda pasada |
+| N9.106-A6 | `data/campos.yaml`: orden de fuentes por campo, licencia, caducidad y qué se puede publicar; la tabla `campo` guarda la procedencia | prueba: cada campo de `discos.json` tiene fuente y licencia; falla si falta |
+| N9.106-A7 | Corregir el motivo del rechazo de Metacritic/AOTY en `resenas.md`, N9.103-3 y `fuentes-y-generos.md` («términos/desafío», no `robots`); mantener «no usar» | prueba de docs: ninguna ficha dice «bloquea robots» sin `robots` que lo diga; `robots_por_fuente` lee el real |
+| N9.106-A8 | Pesos por medio medidos («dejar uno fuera») y contracción bayesiana por familia; `k` en `config.yaml` | prueba: 1 reseña de 10 < 3 de 8,5; los pesos se recalculan solos cada semana y avisan si cambian > 0,15 |
+| N9.106-A9 | Medir cuántas de las 74 fuentes traen JSON-LD `Review` o REST con reseñas, sin red nueva si hay caché | tabla fuente → sí/no; decide el orden de lectores (N9.103-3.9) |
+| N9.106-A10 | Conjunto dorado de emparejado (N9.103-2.7) como **condición** para probar Splink; si precisión ≥ 98 % con reglas, no se adopta | informe con precisión por método; sin DuckDB nuevo si no gana |
+| N9.106-A11 | Regla de tope de gasto: prohibir en CI activar exceso de caché de Actions y comprobar que no hay almacenamiento de pago | prueba de workflow + `gh api` de uso de caché ≤ 10 GB en `vigilante` |
+| N9.106-A12 | Comprobar que el `User-Agent` del `Navegador` cumple: contacto, sin nombres bloqueados por `robots` (ClaudeBot, GPTBot, CCBot…), «bot» para Wikimedia | `tests/test_http.py`: falla si el UA coincide con un bloqueo conocido o no lleva contacto |
+| N9.106-A13 | Probar `fresh-releases` con y sin token y registrar el cambio de reglas de MetaBrainz | `estado_fuentes` marca `listenbrainz: sin_token|con_token`; aviso si pasa a 401 |
+
+### Límites de este estudio
+
+No pude abrir `discogs.com/developers` ni los términos de Discogs (403), ni la página de términos de Metacritic; AOTY dio 403 a mi cliente (no es el del proyecto: no concluye). El límite de Deezer, el estado actual del feed de Apple y el límite de 2 GiB de Releases **no** están verificados. Todas las cifras de Wikidata son de una consulta en vivo (pueden cambiar). No medí el retraso de alta de MusicBrainz, ni el rendimiento de Splink, ni cuántas fuentes traen JSON-LD: son las tareas A1, A10 y A9. Las comparaciones con servicios comerciales (Spotify, Apple, Metacritic) se basan en documentación pública y fuentes secundarias; sus procesos internos no se ven.
