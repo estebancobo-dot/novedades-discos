@@ -527,8 +527,8 @@ portadas:                  # copia de las portadas lentas de Cover Art Archive a
   retina: true             # D.2.3: baja la de 500 px y guarda también esa (id@2x.jpg) para pantallas retina; la normal es de 250 px
   webp: false              # D.2.3: opcional; no se activa sin srcset en web.py y app.js
   # N9.104: copia propia en webp (site/img/p/<hash>.webp) de la portada de cada disco de la ventana de inicio: desde nuestro dominio llega en ~250 ms (la de Deezer, 688 ms)
-  propia_lado: 250
-  propia_max_bytes: 12000  # ninguna copia propia pesa más (baja la calidad y, si hace falta, el lado)
+  propia_lado: 400          # 14-dic: 250 px se veía borroso en móviles (tarjeta de 184 px × densidad 2,6 = 478 px)
+  propia_max_bytes: 24000  # ninguna copia propia pesa más (baja la calidad y, si hace falta, el lado)
   propias_max_por_ejecucion: 500
   propias_max_seg: 1500    # tope de tiempo real por ejecución; el resto, en la siguiente
   propias_intervalo: 0.3   # segundos entre peticiones a una CDN (Cover Art Archive sigue con `intervalo`)
