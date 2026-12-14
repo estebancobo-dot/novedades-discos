@@ -5043,3 +5043,150 @@ etiquetas (fuente_id, texto) ──► interpretar ──► evidencias ──�
 | N9.103-4.15 | Medir el LLM contra un humano: 200 de las 3.021 respuestas revisadas y guardadas | `data/revision_mapeo.csv`, `data/clasificacion.yaml` | la `confianza` del LLM sale de esa revisión y no de otra regla |
 
 Límites de esta auditoría: el prototipo del modelo de «evidencias» es mínimo (ruido-O con pesos por origen, sin calibrar); no concluye que el modelo sea malo, solo que **no llega al 85 % por sí solo** y que con 147 filas no se puede decidir. Los ajustes de alias sobre la muestra están sobreajustados. No se midió la velocidad de la fase; no se ha ejecutado ninguna carga ni workflow; en `datos` el CSV aún no tiene `tipo`/`confianza` porque la rama no ha pasado por la fase nueva.
+
+## N9.106-B Estado del arte: persistencia, orquestación y calidad de datos (14-dic-2026)
+
+**Alcance y método.** Estudio hecho desde cero con búsqueda y lectura de las páginas oficiales entre el 13 y el 14-dic-2026 (fuentes al final de cada tabla). No repite
+N9.102-3 (almacén SQLite, Releases, contratos) ni E.2/D.7 (orquestación y workflows); las contrasta y corrige donde hace falta. **Nota:** no existe una sección «N9.103-7» en
+`docs/`; lo más cercano es N9.102-3 (aparece dos veces: «Persistencia en un almacén SQLite» y «Auditoría y rediseño: artistas, salida y persistencia»), que es lo que se leyó.
+Cada dato lleva su origen; lo que no pude comprobar está marcado «sin verificar».
+
+### B.1 Límites y hechos verificados hoy (los que condicionan las decisiones)
+
+| Tema | Hecho verificado | Fuente (leída 13/14-dic-2026) |
+|---|---|---|
+| Trabajo de Actions | 6 h por trabajo; 35 días por ejecución; 20 trabajos a la vez (plan Free); 256 trabajos por matriz | docs.github.com «Actions limits» |
+| API con `GITHUB_TOKEN` | **1.000 peticiones/hora por repositorio** (cuentan `gh release upload`, `dispatch`, sondeos) | idem |
+| Caché de Actions | 10 GB por repositorio; se borra lo no usado en 7 días; al pasar el límite se expulsa lo más antiguo; **una ejecución solo restaura cachés de su rama o de la rama por defecto**; una caché no se modifica | docs.github.com «Dependency caching» |
+| `schedule` | «puede retrasarse en horas de mucha carga»; mínimo 5 min; **solo corre en la rama por defecto**; en repos públicos se desactiva tras 60 días sin actividad | docs.github.com «Events that trigger workflows» |
+| Concurrencia | por defecto **una sola ejecución en espera** por grupo (la anterior en espera se cancela); `queue: max` admite hasta 100; no se combina con `cancel-in-progress: true` | docs.github.com «Using concurrency» |
+| Reintentos | `gh run rerun --failed`; hasta 30 días y 50 reintentos por ejecución | docs.github.com «Re-run workflows» |
+| Artefactos | retención por defecto 90 días | docs.github.com «Download workflow artifacts» |
+| Minutos | gratis en repositorios públicos con ejecutores estándar | docs.github.com «Billing and usage» |
+| Releases | cada fichero < 2 GiB; sin límite del total ni del ancho de banda; hasta 1.000 ficheros por release | docs.github.com «About releases» |
+| Git LFS (cuenta Free) | **10 GiB de almacenamiento y 10 GiB de descarga al mes** | docs.github.com «Storage and bandwidth usage» |
+| GitHub Packages / ghcr.io | gratis para paquetes públicos; GitHub avisa con ≥ 1 mes antes de cambiarlo; límite de capa: **no figura** (sin verificar) | docs.github.com «GitHub Packages billing» |
+| GitHub Pages | sitio publicado ≤ 1 GB; despliegue ≤ 10 min; 100 GB/mes y 10 despliegues/hora (límites «blandos») | docs.github.com «Pages limits» |
+| Pages sirve rangos | Medido con `curl -H 'Range'` sobre la web publicada: responde con `accept-ranges: bytes` y `access-control-allow-origin: *`; `discos.json` ≈ 4,99 MB (por el tamaño en el ETag) | prueba propia, sesión |
+| Hugging Face Hub | almacenamiento público gratuito «best-effort»; piden que lo subido sea útil a la comunidad; < 100.000 ficheros por repositorio, < 10.000 por carpeta | huggingface.co/docs/hub/storage-limits |
+| SQLite | `STRICT` desde 3.37.0 (nov-2021): tipos obligatorios y `integrity_check` los revisa; `sqlite3_rsync` (sincroniza solo diferencias, instantánea consistente) **exige ssh** | sqlite.org `stricttables`, `rsync` |
+| Litestream 0.5.x | réplicas a S3, GCS, Azure, SFTP, WebDAV…; **no a Releases ni a git**; su VFS de lectura es de solo lectura, pide CGO y «no sirve para lecturas de baja latencia y alta concurrencia» | litestream.io/guides/vfs |
+| DuckLake 1.0 | 13-abr-2026; catálogo SQL (SQLite, PostgreSQL o DuckDB) + ficheros Parquet; compatibilidad hacia atrás garantizada; las inserciones pequeñas se guardan en el catálogo (umbral 10 filas) | ducklake.select/2026/04/13/ducklake-10 |
+| DuckDB-Wasm 2.0.1 | memoria máx. 4 GB; un hilo por defecto (varios, «experimental»); el `httpfs` integrado puede bajarse el fichero entero (incidencia 2153); la vía JavaScript sí usa rangos | duckdb.org/docs/2.0/clients/wasm |
+| sql.js-httpvfs | rangos HTTP sobre SQLite; el autor lo declara «para proyectos personales», sin expulsión de caché (más datos leídos = más RAM), sin pruebas del VFS | github.com/phiresky/sql.js-httpvfs |
+| Comparativa en navegador | 1 M filas (Parquet zstd 74 MB; SQLite 100 MB gzip): 10 filas al azar con índice **0,002 s en SQLite frente a 0,032 s en DuckDB** en memoria y 7,3 s con DuckDB por HTTPFS; agregaciones: DuckDB 0,16 s frente a 0,64 s SQLite sin índice | github.com/timlrx/browser-data-processing-benchmarks (un solo autor, 2023) |
+| Calidad de datos | Great Expectations: GX Cloud vendido a FICO (sin acceso público desde 1-jun-2026) y Fivetran anuncia (13-may-2026) que será custodio de GX Core, «planeado», cierre sin confirmar. Soda Core pasa a licencia Elastic 2.0 (anuncio propio; fecha contradictoria entre fuentes). Pandera 0.36.0, MIT, mantenida por Union.ai. ODCS (contratos YAML) tiene secciones de esquema, calidad y SLA | greatexpectations.io blog; fivetran.com prensa; soda.io blog; pandera.readthedocs.io; bitol-io.github.io |
+| Vigilancia de silencio | Healthchecks.io plan gratis: 20 controles, 100 entradas de registro por control (cuenta externa) | healthchecks.io/pricing |
+
+### B.2 Lo ya decidido que se corrige o se precisa
+
+1. **El almacén no tiene esquema, y por tanto los «contratos» no contratan nada.** `almacen.py` crea `disco/candidato/descartado` como `(pos, clave, json TEXT NOT NULL, mes)`
+   y `contratos.yaml` solo exige «la tabla no está vacía». N9.102-3 §3.4 prometía columnas obligatorias, `NOT NULL` y `CHECK`; no está hecho. Es el hueco más barato de cerrar:
+   medido en una tabla sintética de 31.000 filas (python 3.13, SQLite 3.53.1 local; la primera pasada incluye calentamiento y no es comparable): insertar con `STRICT` 0,16 s, con `STRICT` + 2 `CHECK` (estado en lista, fecha con forma `AAAA-MM-DD`) 0,21 s;
+   `PRAGMA integrity_check` 0,06–0,08 s; `VACUUM INTO` (instantánea consistente) 0,14 s sobre 128 MB. **Coste despreciable.** Falta comprobar que el SQLite del ejecutor de Actions es ≥ 3.37 (sin verificar; en el local sí).
+2. **Releases como único sitio, con `--clobber`, no deja volver atrás.** Si una carga corrompe el almacén y lo sube, el bueno se pierde. N9.102-3 dice «se conservan los 3 últimos con fecha», pero P1 solo decide «un activo, se sustituye cada ejecución». Hay que escribir la política (B2).
+   Con esto la caché de Actions queda correctamente como acelerador: como solo se restaura desde la propia rama o desde la rama por defecto, una carga lanzada desde `claude/…` nunca vería la caché de `datos` (ya observado en D.7.1); la Release no tiene ese defecto.
+3. **El cron diario «para reanudar» es la herramienta equivocada.** La documentación oficial solo promete «puede retrasarse»; aquí se midieron 11–17 h (D.7.1). El proyecto ya se auto-relanza (A5), que es lo correcto. Lo que falta no es otro cron sino **saber que algo calló**: ningún mecanismo de GitHub detecta su propio silencio.
+4. **Git LFS queda definitivamente descartado** con un cálculo: 10 GiB de descarga al mes ÷ 42 MB del almacén comprimido ≈ 243 descargas al mes; solo `Pruebas` y `publicar-rama` hacen decenas por día. (Dato nuevo: antes se creía 1 GB.)
+5. **Hugging Face deja de ser «sin verificar»: no encaja.** Pide que lo subido sea útil a la comunidad y su almacenamiento público es «best-effort»; el estado interno de una carga no lo es. Descartado también como espejo de emergencia.
+6. **Litestream no aplica** (vuelve a salir al preguntar por «réplica continua»): no tiene destino GitHub y está pensado para una base abierta todo el día; la nuestra se escribe por lotes y se sube como un fichero. `sqlite3_rsync` tampoco (exige ssh). La instantánea correcta es `VACUUM INTO`/API de copia de SQLite, que ya cubre el requisito de consistencia.
+7. **Servir la web:** la decisión de mantener JSON es correcta, pero estaba justificada con «no hay medida». Aquí va la medida que faltaba y el umbral que la haría cambiar (B.3, tabla 2): hoy `discos.json` pesa ≈ 5 MB y el paquete entero 108,6 MB (10 % del límite de 1 GB de Pages).
+8. **Validación:** descartar Great Expectations se mantiene y gana otro motivo (custodia en transición, sin cerrar); Soda Core queda fuera por licencia no abierta. Pandera exigiría pandas. La recomendación de E.2.4 (`jsonschema`) se mantiene y se complementa con restricciones dentro del propio almacén (punto 1), que es donde un dato inválido debe rechazarse.
+
+### B.3 Alternativas con criterio medible
+
+**Tabla 1. Dónde vive el estado de la carga** (criterio: sobrevive a un fallo; permite volver atrás; coste 0; tamaño máximo; riesgo)
+
+| Alternativa | Vuelta atrás | Máximo | Riesgo / observación | Decisión |
+|---|---|---|---|---|
+| Release de GitHub con **una etiqueta por ejecución** (`almacen-AAAA-MM-DD-N`) + etiqueta móvil `almacen-ultimo` | sí (se conservan N) | 2 GiB por fichero | 1.000 ficheros por release; 1.000 peticiones/h de API | **Elegida** (B2) |
+| Release de un solo activo con `--clobber` (hoy) | no | 2 GiB | una carga mala destruye el bueno | **Sustituir** |
+| ghcr.io (OCI, etiquetas inmutables por resumen) | sí | límite de capa sin verificar | gratis «por ahora»; herramienta extra (`oras`) y otro permiso | Plan B si Releases limita |
+| Caché de Actions | no (inmutable, 7 días) | 10 GB | solo rama propia o por defecto | Solo acelerador |
+| Rama huérfana `almacen` | sí si no se reescribe | 100 MB por fichero (git) | crece 40 MB por subida | Solo emergencia mensual |
+| Git LFS | sí | 10 GiB cuota | ≈ 243 descargas/mes | Descartado |
+| Hugging Face Hub | sí | «best-effort» | exige utilidad pública | Descartado |
+| Litestream / `sqlite3_rsync` | n/a | n/a | sin destino GitHub / exige ssh | Descartado |
+| DuckLake 1.0 (catálogo SQLite + Parquet) | sí (instantáneas) | sin tope práctico | cambia el modelo (ficheros + catálogo) para 13.000 filas | No ahora; **revisar si** filas × 100 |
+
+**Tabla 2. Cómo se sirve a la web estática** (criterio: bytes de la primera carga; latencia de una consulta por id/filtro; mantenimiento)
+
+| Alternativa | Medida o dato | Encaje aquí | Decisión |
+|---|---|---|---|
+| JSON troceado (hoy: inicio, fichas por mes, 8.240 por artista) | `discos.json` ≈ 4,99 MB; paquete 108,6 MB, 23.684 ficheros | funciona; navegación por id = 1 petición pequeña | **Mantener** |
+| SQLite en el navegador con rangos (`sql.js-httpvfs`) | Pages admite rangos y CORS (medido); el autor lo da por no apto para producción; sin expulsión de caché | punto fuerte: consulta por clave (0,002 s en la comparativa) | Solo si se supera el umbral |
+| Parquet + DuckDB-Wasm | 4 GB de memoria, un hilo; `httpfs` integrado puede bajar el fichero entero; mejor en agregaciones | la web no agrega: filtra y ordena | Descartar para la web; válido para análisis en local |
+| Umbral para reabrir la decisión | `discos.json` comprimido (gzip) de la primera carga **> 10 MB** o filtros que necesiten leer **> 30 %** de los trozos | hoy ≈ 5 MB sin comprimir (menos con gzip) | Vigilarlo con una comprobación (B8) |
+
+**Tabla 3. Orquestación y ejecución** (criterio: reanuda sin pérdida; detecta silencio; coste 0; piezas nuevas)
+
+| Alternativa | Reanuda | Detecta silencio | Piezas nuevas | Decisión |
+|---|---|---|---|---|
+| Actions + `pipeline.py` + auto-relanzado (hoy) | sí (por fase) | no | ninguna | **Mantener**; añadir B4–B6 |
+| Cron diario de reanudar | sí, pero con retrasos de 11–17 h medidos | no | — | Reducir a uno semanal (B6) |
+| `queue: max` en el grupo `datos` | evita perder la petición en espera | no | 1 línea | **Adoptar** (ya en D.7.1 tarea 7) |
+| Dagster / Prefect (locales) | sí | no, sin servidor | servidor y estado persistente; el ejecutor de Actions es efímero | Descartar (se confirma E.2.1). La noticia de que Prefect compraría Dagster viene de una sola fuente: **sin verificar**, sin efecto en la decisión |
+| dbt (Core) | no es su fin | no | adaptador SQLite comunitario (sin verificar); fusión Fivetran–dbt Labs cerrada el 1-jun-2026 (solo titular; la nota completa dio 403) | Descartar; copiar la idea de sus pruebas (`unique`, `not_null`, `accepted_values`, `relationships`) como consultas SQL |
+| Make / Task en local | no | no | un fichero | Opcional: da nombre a comandos; no resuelve nada de lo anterior |
+| Monitor de silencio externo (Healthchecks.io, 20 controles gratis) | n/a | **sí** | cuenta externa y una URL secreta | Proponer; **decide el usuario** (regla de secretos y de no depender de terceros) |
+
+**Tabla 4. Validación y calidad** (criterio: dónde se rechaza el dato; dependencias; coste medido)
+
+| Alternativa | Dónde actúa | Dependencias / licencia | Medida | Decisión |
+|---|---|---|---|---|
+| `STRICT` + `CHECK` + `NOT NULL` en el almacén | al escribir | ninguna (SQLite ≥ 3.37) | +0,05 s por 31.000 filas | **Adoptar** (B1) |
+| `PRAGMA integrity_check` antes de subir y tras bajar | al mover el fichero | ninguna | 0,06–0,08 s | **Adoptar** (B3) |
+| `jsonschema` sobre las salidas JSON | al exportar | ya en `requirements-dev.txt` | 0,35 s por 13.013 filas (E.1) | **Adoptar** (ya E2) |
+| Comprobaciones SQL de `validar.py` (invariantes, `relationships`) | al validar | ninguna | por medir (B5) | Mantener y migrar a SQL (M8) |
+| Regresión de datos entre ejecuciones (tabla `metrica`) | en la puerta | ninguna | por medir | **Adoptar** (B4) |
+| Pandera 0.36.0 (MIT) | tras cargar en pandas | pandas (~15 MB) | 0,12 s (E.1) | Descartar |
+| Great Expectations 1.x | informe de expectativas | muchas dependencias; custodia en transición | — | Descartar |
+| Soda Core 4 | contratos + comprobaciones | licencia Elastic 2.0 (no abierta) | — | Descartar |
+| Vocabulario ODCS para `contratos.yaml` | documental | solo nombres de campos (esquema, calidad, SLA); sin herramienta | — | Copiar el vocabulario (B7) |
+
+### B.4 Brecha frente al estado del arte
+
+| Práctica habitual | Lo que hay hoy | Brecha |
+|---|---|---|
+| Esquema con tipos y restricciones donde se guarda | JSON en una columna; contrato = «no vacío» | Alta |
+| Instantáneas versionadas y recuperables | un activo sustituido | Alta (riesgo de pérdida) |
+| Copia consistente (no copiar el fichero con WAL abierto) | prevista `exportar_json` atómico; la subida de la Release aún no existe | Media |
+| Regresión de datos entre ejecuciones | `historial_validacion.json` guarda cifras; **no hay regla que falle** si una cifra cae | Media-alta |
+| Alerta de silencio (dead-man switch) | `aviso.yml` avisa de fallos, no de ausencia | Media |
+| Idempotencia demostrada (repetir una fase = mismo resultado) | prueba de corte y reanudación prevista (N9.102-3 §4), sin prueba de «dos veces seguidas» | Media |
+| Presupuesto de límites vigilado | solo se midió a mano (cuota de caché no legible por el proxy) | Media |
+| Linaje (de dónde sale cada campo) | `fuentes` por disco ya lo da a nivel de registro | Baja: suficiente |
+| Catálogo de datos / herramientas de linaje | ninguno | **Sin brecha real**: para 13.000 filas y un autor no compensa |
+
+### B.5 Recomendación
+
+1. **Mantener**: SQLite de un fichero, Releases, JSON troceado en la web, Actions con auto-relanzado, `jsonschema`, sin orquestador ni herramienta de calidad externa.
+2. **Cambiar**: dar esquema real al almacén (STRICT, columnas, CHECK); una etiqueta de Release por ejecución con retención; instantánea con `VACUUM INTO` y `integrity_check` antes de subir; puerta de regresión de datos; cron diario fuera.
+3. **Añadir con permiso del usuario**: un monitor de silencio externo gratuito (única pieza con cuenta de terceros).
+4. **Dejar escrito cuándo cambiaría la decisión**: web con SQLite/DuckDB si la primera carga supera 10 MB gzip; DuckLake/Parquet si las filas se multiplican por 100; ghcr.io si Releases pone trabas.
+
+### B.6 Tareas derivadas (ids sugeridos; las crea quien tenga `data/tareas.yaml`, esta sección no las escribe)
+
+| Id | Qué cambia | Cómo se valida | Pasos | Depende |
+|---|---|---|---|---|
+| N9.106-B1 | Migración 3 de `almacen.py`: tablas `STRICT` con columnas (`clave`, `artista`, `titulo`, `fecha`, `estado`, `familia`) + `CHECK` de estado y fecha, `json` solo para el resto; `contratos.yaml` pasa a listar columnas obligatorias | prueba: insertar fila sin `estado` o con fecha mala falla; ida y vuelta de `discos.json` sigue dando el mismo hash; `integrity_check` = ok; `sqlite_version` ≥ 3.37 comprobada en `pruebas.yml` | 2 | N9.102-3 P4 |
+| N9.106-B2 | Política de Releases: una etiqueta por ejecución (`almacen-AAAA-MM-DD-N`), etiqueta móvil `almacen-ultimo`, se conservan las 5 últimas + 1 al mes; subida con nombre temporal y renombrado | prueba con `gh` simulado: corte durante la subida deja `almacen-ultimo` intacto; `gh release list` no pasa de la retención; contador de peticiones < 1.000/h | 2 | B3 |
+| N9.106-B3 | Instantánea consistente antes de subir (`VACUUM INTO`) y `integrity_check` antes de subir y tras bajar; si falla, no se sube | prueba: escribir desde otro hilo mientras se hace la instantánea → `integrity_check` ok y filas = las del momento de empezar | 1 | — |
+| N9.106-B4 | Regresión de datos: tabla `metrica` (filas por estado, fuente y familia, medianas de campos rellenos) y regla de puerta «ninguna cifra baja más de X % frente a la ejecución anterior» con X en `config.yaml` y excepciones anotadas con motivo | prueba con datos sintéticos: caída de 10 % → la puerta falla; caída anotada → pasa; la comprobación aparece en `validacion.md` | 2 | B1 |
+| N9.106-B5 | Medir las comprobaciones de `validar.py` contra el almacén (SQL) frente a cargar JSON, para decidir el orden de M8 | cifras en esta sección (sustituyendo «por medir»); mismo `validacion.json` | 1 | B1 |
+| N9.106-B6 | Reducir el cron diario de reanudar a uno semanal y registrar cada vez el retraso real (`started_at` − hora programada) en `metrica` | tras 4 semanas, mediana y máximo de retraso en `docs/validacion.md`; ninguna ejecución pendiente queda sin relanzar | 1 | B4 |
+| N9.106-B7 | Monitor de silencio: ping al terminar una carga correcta y alerta si pasan > 36 h; **requiere cuenta externa y la decide el usuario**; el secreto va como secreto del repositorio | prueba: sin ping, el monitor avisa (comprobación manual una vez, registrada como dato) | 1 | decisión del usuario |
+| N9.106-B8 | Comprobación en `validar`: peso de la primera carga de la web (gzip de `inicio` + `discos.json`) y de los trozos que lee un filtro; umbral 10 MB / 30 % | falla en una prueba con un fichero inflado; hoy ≈ 5 MB sin comprimir | 1 | — |
+| N9.106-B9 | Prueba de idempotencia: ejecutar cada fase dos veces seguidas sobre la muestra y comparar el hash de las tablas | 14 fases × 2 = 28 casos en GitHub, no en la sesión | 2 | N9.102-3 M6 |
+| N9.106-B10 | Alarmas de límites en `validar`: tamaño del almacén frente a 2 GiB (aviso al 70 %), paquete de Pages frente a 1 GB (aviso al 70 %), peticiones de API por ejecución frente a 1.000/h | prueba con tamaños simulados; hoy 108,6 MB de 1 GB | 1 | — |
+| N9.106-B11 | `contratos.yaml` con el vocabulario de ODCS (esquema, calidad, SLA) sin dependencia nueva | `tests/test_almacen.py` comprueba que cada fase tiene contrato con esos campos | 1 | B1 |
+
+Orden sugerido: B3 → B1 → B2 → B4 (protegen los datos), luego B8, B10, B9, B5, B6, B11; B7 solo con permiso.
+
+### B.7 Límites de este estudio
+
+- Las **comparativas de rendimiento en navegador** son de un solo autor, con 1 M filas de otro dominio y navegadores de 2023; no se midió nada con nuestros datos en el navegador. Los números de `STRICT`/`CHECK` y de `VACUUM INTO` son **sintéticos** (31.000 filas de ~4 KB, una pasada de calentamiento descartada), no de la rama `datos`.
+- **No se leyó**: el estado real del SQLite del ejecutor de Actions, el uso real de la caché (el proxy rechaza esa consulta), el límite de capa de ghcr.io, ni la nota completa de la fusión Fivetran–dbt Labs (403). La fecha exacta del cambio de licencia de Soda y el cierre de la custodia de Great Expectations por Fivetran aparecen contradictorios o sin confirmar.
+- Varias fuentes son páginas de comparación de proveedores (Dagster, Prefect, Kestra, Soda, GX): se usaron solo para licencia y propiedad, no para rendimiento.
+- Los retrasos del cron (11–17 h) son los medidos en D.7.1 sobre 4 ejecuciones: muestra pequeña; B6 existe para ampliarla.
+- No se ejecutó nada de esto en la carga real: es un estudio, no una migración.
