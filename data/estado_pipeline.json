@@ -3851,6 +3851,10 @@
    },
    "peticiones": 14,
    "cache_nuevos": 1
+  },
+  "busqueda_inversa": {
+   "estado": "en_curso",
+   "inicio": "2026-12-14T08:52:36+00:00"
   }
  },
  "parada": "2026-12-14T06:15:39+00:00",
