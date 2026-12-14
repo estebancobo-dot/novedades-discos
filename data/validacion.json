@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-14T16:47:00+00:00",
+ "fecha": "2026-12-14T21:43:01+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -50,8 +50,8 @@
    "ok": 5
   },
   "web": {
-   "ok": 225,
-   "fallo": 9,
+   "ok": 224,
+   "fallo": 10,
    "sin_comprobar": 5,
    "aviso": 2
   }
@@ -767,7 +767,7 @@
    "fase_duena": "web"
   },
   "C1": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "web",
    "texto": "Página propia que se puede compartir (hoy es una ventana con #id)",
    "comprobaciones": [
@@ -4121,17 +4121,17 @@
   },
   "rendimiento_movil": {
    "estado": "ok",
-   "valor": 94,
-   "detalle": "Lighthouse móvil 94 (mínimo 90) · 2026-12-14 · LCP 3.1 s · bloqueo 20 ms · 4173 elementos",
+   "valor": 100,
+   "detalle": "Lighthouse móvil 100 (mínimo 90) · 2026-12-14 · LCP 1.6 s · bloqueo 10 ms · 4179 elementos",
    "ejemplos": [
     "fecha: 2026-12-14",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 3.1 s",
-    "tbt: 20 ms",
+    "lcp: 1.6 s",
+    "tbt: 10 ms",
     "cls: 0",
-    "fcp: 1.2 s",
-    "elementos: 4173",
-    "peso: Total size was 746 KiB"
+    "fcp: 1.1 s",
+    "elementos: 4179",
+    "peso: Total size was 431 KiB"
    ]
   },
   "web_publicada": {
@@ -4198,10 +4198,21 @@
    ]
   },
   "paginas_de_disco": {
-   "estado": "ok",
-   "valor": 17281,
-   "detalle": "páginas de disco de 17281 (faltan 0, sin vista previa 0, sobran -1)",
-   "ejemplos": []
+   "estado": "fallo",
+   "valor": 8734,
+   "detalle": "páginas de disco de 17281 (faltan 8547, sin vista previa 0, sobran 660)",
+   "ejemplos": [
+    "teph-co-heights",
+    "xennon-neolopolis",
+    "weeknd-hurry-up-tomorrow",
+    "weeknd",
+    "waeve-city-lights-sessions-live",
+    "laughing-chimes-whispers-in-the-speech-machine",
+    "laughing-chimes-behind-your-blue-fields",
+    "sound-of-the-sirens-other-me",
+    "revenge-violation-strife-abominate",
+    "red-telephone-delay-the-new-day"
+   ]
   },
   "resumen_corto": {
    "estado": "ok",
@@ -4619,8 +4630,9 @@
   },
   "W2": {
    "total": 20,
-   "ok": 18,
+   "ok": 17,
    "faltan": [
+    "C1",
     "L3",
     "L5"
    ],
@@ -4788,15 +4800,15 @@
   }
  },
  "totales": {
-  "ok": 288,
+  "ok": 287,
   "aviso": 10,
-  "fallo": 19,
+  "fallo": 20,
   "sin_comprobar": 13
  },
  "por_severidad": {
   "bloquea": {
-   "ok": 138,
-   "fallo": 3,
+   "ok": 137,
+   "fallo": 4,
    "aviso": 2
   },
   "vigila": {
