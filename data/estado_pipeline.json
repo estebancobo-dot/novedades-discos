@@ -4007,8 +4007,59 @@
    "cache_nuevos": 0
   },
   "artistas": {
-   "estado": "en_curso",
-   "inicio": "2026-12-14T11:40:35+00:00"
+   "estado": "hecha",
+   "inicio": "2026-12-14T11:40:35+00:00",
+   "fin": "2026-12-14T14:45:23+00:00",
+   "segundos": 11087,
+   "servicios": {
+    "api.listenbrainz.org": {
+     "red": 259,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "api.deezer.com": {
+     "red": 0,
+     "cache": 2852,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "musicbrainz.org": {
+     "red": 4828,
+     "cache": 826,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 10991907,
+     "bytes": 10688679,
+     "hallados": 3171,
+     "5xx": 3
+    },
+    "labs.api.listenbrainz.org": {
+     "red": 9000,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 8992735,
+     "bytes": 46139194,
+     "hallados": 9000
+    },
+    "wikidata.org": {
+     "red": 19,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 36124,
+     "bytes": 9576,
+     "hallados": 19
+    }
+   },
+   "peticiones": 14106,
+   "cache_nuevos": 1
   }
  },
  "parada": "2026-12-14T11:38:03+00:00",
@@ -4031,15 +4082,15 @@
    "otros": 2
   },
   "musicbrainz.org": {
-   "red": 6505,
-   "cache": 5,
+   "red": 7455,
+   "cache": 831,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 31958561,
-   "bytes": 25284024,
-   "hallados": 4167,
-   "5xx": 15
+   "ms": 34064387,
+   "bytes": 14780121,
+   "hallados": 4772,
+   "5xx": 16
   },
   "deadmint.bandcamp.com": {
    "red": 1,
@@ -7517,24 +7568,24 @@
    "hallados": 2
   },
   "wikidata.org": {
-   "red": 572,
+   "red": 591,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 826246,
-   "bytes": 44410824,
-   "hallados": 572
+   "ms": 862370,
+   "bytes": 44420400,
+   "hallados": 591
   },
   "api.deezer.com": {
-   "red": 21750,
-   "cache": 3,
+   "red": 18854,
+   "cache": 2855,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 17482858,
-   "bytes": 99983599,
-   "hallados": 21745
+   "ms": 16763708,
+   "bytes": 97031800,
+   "hallados": 18849
   },
   "theaudiodb.com": {
    "red": 1200,
@@ -7897,14 +7948,14 @@
    "errores": 0
   },
   "labs.api.listenbrainz.org": {
-   "red": 8555,
+   "red": 9000,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 8634195,
-   "bytes": 43921529,
-   "hallados": 8552
+   "ms": 8992735,
+   "bytes": 46139194,
+   "hallados": 9000
   }
  }
 }
