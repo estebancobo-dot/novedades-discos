@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**636 tareas** · pendientes 351 · en curso 146 · hechas 139
+**647 tareas** · pendientes 362 · en curso 146 · hechas 139
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -506,6 +506,17 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 495 | N9.106-A11 | Regla de tope de gasto: prohibir en CI activar exceso de caché de Actions y comprobar que no hay almacenamiento de pago | pendiente | — | **sí** |  | después |
 | 496 | N9.106-A12 | Comprobar que el `User-Agent` del `Navegador` cumple: contacto, sin nombres bloqueados por `robots` (ClaudeBot, GPTBot, CCBot…), «bot» para Wikimedia | pendiente | — | **sí** |  | después |
 | 497 | N9.106-A13 | Probar `fresh-releases` con y sin token y registrar el cambio de reglas de MetaBrainz | pendiente | — | **sí** |  | después |
+| 498 | N9.106-B1 | Migración 3 de `almacen.py`: tablas `STRICT` con columnas (`clave`, `artista`, `titulo`, `fecha`, `estado`, `familia`) + `CHECK` de estado y fecha, `json` solo para el resto; `contratos.yaml` pasa a listar columnas obligatorias | pendiente | — | **sí** |  | después |
+| 499 | N9.106-B2 | Política de Releases: una etiqueta por ejecución (`almacen-AAAA-MM-DD-N`), etiqueta móvil `almacen-ultimo`, se conservan las 5 últimas + 1 al mes; subida con nombre temporal y renombrado | pendiente | — | **sí** |  | después |
+| 500 | N9.106-B3 | Instantánea consistente antes de subir (`VACUUM INTO`) y `integrity_check` antes de subir y tras bajar; si falla, no se sube | pendiente | — | **sí** |  | después |
+| 501 | N9.106-B4 | Regresión de datos: tabla `metrica` (filas por estado, fuente y familia, medianas de campos rellenos) y regla de puerta «ninguna cifra baja más de X % frente a la ejecución anterior» con X en `config.yaml` y excepciones anotadas con motivo | pendiente | — | **sí** |  | después |
+| 502 | N9.106-B5 | Medir las comprobaciones de `validar.py` contra el almacén (SQL) frente a cargar JSON, para decidir el orden de M8 | pendiente | — | **sí** |  | después |
+| 503 | N9.106-B6 | Reducir el cron diario de reanudar a uno semanal y registrar cada vez el retraso real (`started_at` − hora programada) en `metrica` | pendiente | — | **sí** |  | después |
+| 504 | N9.106-B7 | Monitor de silencio: ping al terminar una carga correcta y alerta si pasan > 36 h; requiere cuenta externa y la decide el usuario; el secreto va como secreto del repositorio | pendiente | — | **sí** |  | después |
+| 505 | N9.106-B8 | Comprobación en `validar`: peso de la primera carga de la web (gzip de `inicio` + `discos.json`) y de los trozos que lee un filtro; umbral 10 MB / 30 % | pendiente | — | **sí** |  | después |
+| 506 | N9.106-B9 | Prueba de idempotencia: ejecutar cada fase dos veces seguidas sobre la muestra y comparar el hash de las tablas | pendiente | — | **sí** |  | después |
+| 507 | N9.106-B10 | Alarmas de límites en `validar`: tamaño del almacén frente a 2 GiB (aviso al 70 %), paquete de Pages frente a 1 GB (aviso al 70 %), peticiones de API por ejecución frente a 1.000/h | pendiente | — | **sí** |  | después |
+| 508 | N9.106-B11 | `contratos.yaml` con el vocabulario de ODCS (esquema, calidad, SLA) sin dependencia nueva | pendiente | — | **sí** |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -2367,3 +2378,14 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.106-A11 | Regla de tope de gasto: prohibir en CI activar exceso de caché de Actions y comprobar que no hay almacenamiento de pago | docs/arquitectura.md | prueba de workflow + `gh api` de uso de caché ≤ 10 GB en `vigilante` | pendiente |
 | N9.106-A12 | Comprobar que el `User-Agent` del `Navegador` cumple: contacto, sin nombres bloqueados por `robots` (ClaudeBot, GPTBot, CCBot…), «bot» para Wikimedia | docs/arquitectura.md | `tests/test_http.py`: falla si el UA coincide con un bloqueo conocido o no lleva contacto | pendiente |
 | N9.106-A13 | Probar `fresh-releases` con y sin token y registrar el cambio de reglas de MetaBrainz | docs/arquitectura.md | `estado_fuentes` marca `listenbrainz: sin_token | pendiente |
+| N9.106-B1 | Migración 3 de `almacen.py`: tablas `STRICT` con columnas (`clave`, `artista`, `titulo`, `fecha`, `estado`, `familia`) + `CHECK` de estado y fecha, `json` solo para el resto; `contratos.yaml` pasa a listar columnas obligatorias | docs/arquitectura.md | N9.102-3 P4 | pendiente |
+| N9.106-B2 | Política de Releases: una etiqueta por ejecución (`almacen-AAAA-MM-DD-N`), etiqueta móvil `almacen-ultimo`, se conservan las 5 últimas + 1 al mes; subida con nombre temporal y renombrado | docs/arquitectura.md | B3 | pendiente |
+| N9.106-B3 | Instantánea consistente antes de subir (`VACUUM INTO`) y `integrity_check` antes de subir y tras bajar; si falla, no se sube | docs/arquitectura.md | — | pendiente |
+| N9.106-B4 | Regresión de datos: tabla `metrica` (filas por estado, fuente y familia, medianas de campos rellenos) y regla de puerta «ninguna cifra baja más de X % frente a la ejecución anterior» con X en `config.yaml` y excepciones anotadas con motivo | docs/arquitectura.md | B1 | pendiente |
+| N9.106-B5 | Medir las comprobaciones de `validar.py` contra el almacén (SQL) frente a cargar JSON, para decidir el orden de M8 | docs/arquitectura.md | B1 | pendiente |
+| N9.106-B6 | Reducir el cron diario de reanudar a uno semanal y registrar cada vez el retraso real (`started_at` − hora programada) en `metrica` | docs/arquitectura.md | B4 | pendiente |
+| N9.106-B7 | Monitor de silencio: ping al terminar una carga correcta y alerta si pasan > 36 h; requiere cuenta externa y la decide el usuario; el secreto va como secreto del repositorio | docs/arquitectura.md | decisión del usuario | pendiente |
+| N9.106-B8 | Comprobación en `validar`: peso de la primera carga de la web (gzip de `inicio` + `discos.json`) y de los trozos que lee un filtro; umbral 10 MB / 30 % | docs/arquitectura.md | — | pendiente |
+| N9.106-B9 | Prueba de idempotencia: ejecutar cada fase dos veces seguidas sobre la muestra y comparar el hash de las tablas | docs/arquitectura.md | N9.102-3 M6 | pendiente |
+| N9.106-B10 | Alarmas de límites en `validar`: tamaño del almacén frente a 2 GiB (aviso al 70 %), paquete de Pages frente a 1 GB (aviso al 70 %), peticiones de API por ejecución frente a 1.000/h | docs/arquitectura.md | — | pendiente |
+| N9.106-B11 | `contratos.yaml` con el vocabulario de ODCS (esquema, calidad, SLA) sin dependencia nueva | docs/arquitectura.md | B1 | pendiente |
