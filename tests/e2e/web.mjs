@@ -229,6 +229,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   }
   // U6: carga ligera: la portada no pinta cientos de tarjetas de golpe, el índice no pesa de más y al bajar se carga más
   const ligera = await p.evaluate(() => ({ elementos: document.querySelectorAll('*').length,
+    desglose: [...document.querySelectorAll('main > *, main section, #previa, body > *')].map(e => (e.dataset?.seccion || e.id || e.className || e.tagName) + ':' + e.querySelectorAll('*').length).filter(x => !/:[0-9]$/.test(x)).slice(0, 25).join(' '),
     semanas: document.querySelectorAll('[data-seccion="recientes"] .semana').length }));
   const pesoIndice = fs.statSync(path.join(RAIZ, 'data/discos.json')).size;
   const _idx = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/discos.json'), 'utf8'));
@@ -237,7 +238,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   const semanasTras = await p.evaluate(() => document.querySelectorAll('[data-seccion="recientes"] .semana').length);
   await p.evaluate(() => window.scrollTo(0, 0));
   comprobar(ligera.elementos < 4000 && pesoIndice / nDiscos < 420 && semanasTras > ligera.semanas,
-    `carga ligera: ${ligera.elementos} elementos al abrir, índice de ${(pesoIndice / 1e6).toFixed(2)} MB (${Math.round(pesoIndice / nDiscos)} B por disco, máx. 420), al bajar ${ligera.semanas} → ${semanasTras} semanas`, 'U6');
+    `carga ligera: ${ligera.elementos} elementos al abrir, índice de ${(pesoIndice / 1e6).toFixed(2)} MB (${Math.round(pesoIndice / nDiscos)} B por disco, máx. 420), al bajar ${ligera.semanas} → ${semanasTras} semanas${ligera.elementos >= 4000 ? ' · ' + ligera.desglose : ''}`, 'U6');
   // "Mejores notas recientes" con la nota ponderada por el nº de reseñas: una sola reseña de 10 no pasa delante
   const ordenNotas = await p.evaluate(async () => {
     const datos = await (await fetch('data/discos.json')).json(), { media, peso } = datos.ponderacion;
