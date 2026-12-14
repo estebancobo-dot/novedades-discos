@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**655 tareas** · pendientes 370 · en curso 146 · hechas 139
+**656 tareas** · pendientes 370 · en curso 147 · hechas 139
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -525,6 +525,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 514 | N9.105-6 | Calibración de la confianza del LLM: tabla confianza declarada frente a acierto real, y umbral de abstención elegido en calibración y comprobado en prueba. | pendiente | — | **sí** |  | después |
 | 515 | N9.105-7 | Los 1.391 discos sin subgénero (10,7 %): pasarlos por el juez (N9.105-4) y revisar a mano una muestra de 50 de lo que decida. | pendiente | — | **sí** |  | después |
 | 516 | N9.105-8 | Cerrar por escrito la opción de clasificar por audio (no hay acceso a audio y los modelos son CC BY-NC-SA); no se pide nada al usuario. | pendiente | — | **sí** |  | después |
+| 517 | N9.107 | La carga de 14-dic dejó data/discos.json con 17.281 discos (antes 13.013), 474 con título en alfabeto no latino (japonés, cirílico, griego) y ids de 1 carácter ('7','x','11'): se coló música que no es en inglés y las pruebas de Pruebas fallan (id demasiado corto, índice de 5,84 MB frente a 338 B/disco, portada de 2.071 KB). Averiguar por qué entran (qué fuente, qué filtro de idioma falla), arreglar el filtro de idioma/alfabeto y la generación del id (mínimo y unicidad con alfabeto no latino), y comprobar que la web publicada no cambia hasta que esté arreglado. | en_curso | — | **sí** |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -2405,3 +2406,4 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.105-6 | Calibración de la confianza del LLM: tabla confianza declarada frente a acierto real, y umbral de abstención elegido en calibración y comprobado en prueba. | docs/fuentes-y-generos.md | Comprobación semanal: acierto de los discos con confianza alta ≥ 90 %. | pendiente |
 | N9.105-7 | Los 1.391 discos sin subgénero (10,7 %): pasarlos por el juez (N9.105-4) y revisar a mano una muestra de 50 de lo que decida. | docs/fuentes-y-generos.md | Baja del porcentaje sin subgénero por debajo del 8 % (objetivo de N9.102-2) sin bajar el acierto de la muestra ciega. | pendiente |
 | N9.105-8 | Cerrar por escrito la opción de clasificar por audio (no hay acceso a audio y los modelos son CC BY-NC-SA); no se pide nada al usuario. | docs/fuentes-y-generos.md | La sección N9.105 recoge la decisión y test_docs en verde. | pendiente |
+| N9.107 | La carga de 14-dic dejó data/discos.json con 17.281 discos (antes 13.013), 474 con título en alfabeto no latino (japonés, cirílico, griego) y ids de 1 carácter ('7','x','11'): se coló música que no es en inglés y las pruebas de Pruebas fallan (id demasiado corto, índice de 5,84 MB frente a 338 B/disco, portada de 2.071 KB). Averiguar por qué entran (qué fuente, qué filtro de idioma falla), arreglar el filtro de idioma/alfabeto y la generación del id (mínimo y unicidad con alfabeto no latino), y comprobar que la web publicada no cambia hasta que esté arreglado. | scraper/recoger.py, scraper/consolidar.py, scraper/util.py, data/config.yaml | data/discos.json sin títulos en alfabeto no latino, ids de ≥3 caracteres únicos, tests/test_config_y_datos.py y fluidez verdes en Pruebas. | en_curso |
