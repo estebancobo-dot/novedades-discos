@@ -2260,7 +2260,7 @@ for (const esquema of ['light', 'dark']) {
   const id = await p.evaluate(() => (DATOS.discos.find(d => d.n_resenas >= 3) || DATOS.discos[0]).id);
   await p.evaluate(i => abrirFicha(i), id); await p.waitForTimeout(1500);
   const r = await p.evaluate(() => { const f = [...document.querySelectorAll('#ficha .r-fecha')];
-    return { n: f.length, con: f.filter(x => x.querySelector('.r-hace') && /^(hoy|hace \d+ (d|meses|años))$/.test(x.querySelector('.r-hace').textContent.trim()) && x.title.length > 5).length,
+    return { n: f.length, con: f.filter(x => x.querySelector('.r-hace') && /^(hoy|hace \d+ (d|meses|años)|hace 1 (mes|año))$/.test(x.querySelector('.r-hace').textContent.trim()) && x.title.length > 5).length,
       desborda: document.documentElement.scrollWidth - innerWidth }; });
   comprobar(r.n >= 1 && r.con === r.n && r.desborda <= 0, `N9.28: ${r.con} de ${r.n} reseñas con fecha muestran «hace N» y la fecha completa (sin desborde ${r.desborda})`, 'X71');
   await ctx.close();
