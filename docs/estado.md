@@ -2,8 +2,6 @@
 
 Escrito solo el 2026-12-14 16:38 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-14T16:38:03+00:00.
 
-> Hay un proceso en marcha: los números de abajo son de la última validación y pueden estar desfasados hasta que termine.
-
 ## Cuánto está hecho
 
 - **Requisitos**: 209 de 330 en verde (**63 %**) · 🟡 aviso 12 · 🔴 fallo 11 · ⚫ sin comprobar 98
@@ -12,7 +10,7 @@ Escrito solo el 2026-12-14 16:38 UTC (proceso y validación: `python -m scraper.
 
 ## En marcha
 
-- Proceso de datos (completa), empezado el 2026-12-13 02:23 UTC: fase **—** (14 de 14). Faltan: nada.
+- Nada. Último proceso de datos terminado el 2026-12-14 16:38 UTC. El siguiente, solo: el sábado (y cada día de madrugada se retoma lo que quede a medias).
 
 ## Qué falta para terminar
 
