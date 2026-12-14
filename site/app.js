@@ -367,13 +367,20 @@ function pedirPortada(im) {
 function soltarPortada(im) {        // salió de la banda a medio bajar: se cancela (quitar src aborta la petición)
   if (im.dataset.cargando && !im.complete) { delete im.dataset.cargando; im.removeAttribute("srcset"); im.removeAttribute("src"); }
 }
-const OBSERVADOR_PORTADAS = "IntersectionObserver" in window ? new IntersectionObserver(es => {
+const crearObservadorPortadas = margen => new IntersectionObserver(es => {
   for (const e of es) {
     const im = e.target;
     if (e.isIntersecting) { if (im.dataset.src !== undefined && !ESPERANDO.has(im) && !(im.dataset.cargando)) ESPERANDO.set(im, setTimeout(() => { ESPERANDO.delete(im); pedirPortada(im); }, ESPERA_PORTADA)); }
     else { clearTimeout(ESPERANDO.get(im)); ESPERANDO.delete(im); soltarPortada(im); }
   }
-}, { rootMargin: "200% 0px" }) : null;
+}, { rootMargin: margen });
+// N9.109: en la carga solo se piden las portadas de lo que se ve (banda del 30 %: la primera pantalla pesaba 1.025 KB con la banda ancha); cuando la página ha terminado
+// de cargar y pasa un segundo se amplía a la banda ancha del 200 % (N9.91) para que el desplazamiento siga encontrando las portadas ya pedidas
+let OBSERVADOR_PORTADAS = "IntersectionObserver" in window ? crearObservadorPortadas("30% 0px") : null;
+if (OBSERVADOR_PORTADAS) addEventListener("load", () => setTimeout(() => {
+  const viejo = OBSERVADOR_PORTADAS; OBSERVADOR_PORTADAS = crearObservadorPortadas("200% 0px"); viejo.disconnect();
+  document.querySelectorAll("img[data-src]").forEach(im => OBSERVADOR_PORTADAS.observe(im));
+}, 1000), { once: true });
 function registrarPortadas(raiz) {
   const ims = raiz.matches?.("img[data-src]") ? [raiz] : raiz.querySelectorAll ? raiz.querySelectorAll("img[data-src]") : [];
   for (const im of ims) { if (OBSERVADOR_PORTADAS) OBSERVADOR_PORTADAS.observe(im); else pedirPortada(im); }
