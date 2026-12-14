@@ -18,7 +18,7 @@ reglas:
                    contemporary r&b, neo soul, hyperpop, reggaeton, latin pop, afrobeats, amapiano, house, electro house, bass house, techno,
                    trance, dubstep, drum and bass, uk garage, dance-pop, bubblegum bass, future bass, boy band, boy group, musical, club, teen pop, bubblegum pop, adult contemporary, adult contemporary music, contemporary pop/rock]
   # Alias amplios (N9.103-4.6, medidos con la muestra revisada: nashville 0 %, experimental 11 %, vaporwave 20 %, soft rock 30 %, pop rock 60 %).
-  # «nashville» y «vaporwave» ya no son alias (un lugar y un género de otra escena). Estos otros siguen siéndolo, pero solo cuentan con condiciones
+  # «nashville» ya no es alias (un lugar). «R&B» y «vaporwave» VUELVEN (13-dic: decisión del usuario, a la espera del estudio N9.105). Estos otros siguen siéndolo, pero solo cuentan con condiciones
   # (modos en scraper/clasificar.py → _resolver_amplios): con_apoyo = el disco ya tiene otro subgénero firme de la misma familia;
   # sin_mayor = ningún otro subgénero firme tiene más puntos; sin_rival = ninguno de `rivales` tiene puntos firmes.
   alias_amplios:
@@ -186,7 +186,7 @@ familias:
           descripcion: Blues con voz y vientos de soul y rhythm and blues.
           descripcion_en: Blues with soul and rhythm and blues vocals and horns.
           antes: [rhythm-and-blues]
-          alias: [rhythm and blues]
+          alias: [r and b, rhythm and blues]
   hardrock:
     nombre: Hard rock y AOR
     nombre_corto: Hard rock · AOR
@@ -504,7 +504,7 @@ familias:
           descripcion_en: 'Synth music recreating the sound of the 80s: synthwave, retrowave and chillwave.'
           antes: [synthwave, chillwave, vaporwave, dungeon-synth]
           alias: [chillsynth, chillwave synth, cybersynth, dark synth, darksynth, dreamwave, new retro wave, newretrowave, outrun, retro wave,
-            retrowave, sovietwave, space synth, spacesynth, synth rock, synth wave, synthrock, chillwave, dungeon synth]
+            retrowave, sovietwave, space synth, spacesynth, synth rock, synth wave, synthrock, chillwave, vaporwave, dungeon synth]
         darkwave:
           nombre: Darkwave y coldwave
           nombre_en: Darkwave & coldwave

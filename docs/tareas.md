@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**611 tareas** · pendientes 326 · en curso 146 · hechas 139
+**623 tareas** · pendientes 338 · en curso 146 · hechas 139
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -481,6 +481,18 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 470 | N9.103-4.15 | Medir el LLM contra un humano con 200 de las 3.021 respuestas revisadas. | pendiente | — | **sí** |  | después |
 | 471 | N9.105 | Estudio del estado del arte para catalogar género y subgénero de un álbum (taxonomías MusicBrainz/Discogs/Wikidata/Every Noise/AllMusic, etiquetas Last.fm/Bandcamp, audio Essentia/MTG/CLAP, LLM con evidencia, híbridos): comparar acierto sobre nuestra muestra revisada, coste cero, cobertura de discos nuevos y licencias; recomendar la mejor opción y qué cambia en data/taxonomia.yaml, mapear y clasificar. Sección nueva de docs/fuentes-y-generos.md (no documento nuevo). | en_curso | — | **sí** |  | después |
 | 472 | N9.106 | Estudio del estado del arte, desde cero, de cada fase del proyecto (recoger, enriquecer, reseñas, artistas, almacén/persistencia, orquestación/CI, web/rendimiento, validación): comparar con cómo lo resuelven hoy proyectos y servicios comparables, elegir la mejor opción por nivel y derivar tareas de rediseño. Una sección por fase en arquitectura.md/web.md. | en_curso | — | **sí** |  | después |
+| 473 | N9.106-C1 | Medir LCP, CLS e INP en Chromium y WebKit (iPhone) con CPU ×4; no cambia nada. | pendiente | — | **sí** |  | después |
+| 474 | N9.106-C2 | Medir el TTFB del HTML publicado y decidir con el dato si compensa Cloudflare Pages. | pendiente | — | **sí** |  | después |
+| 475 | N9.106-C3 | web.py pinta las 24 primeras tarjetas como HTML estático (≤150 KB, visible sin JS). | pendiente | — | **sí** |  | después |
+| 476 | N9.106-C4 | Portadas propias en WebP (tamaño medio ≤70 % del JPEG). | pendiente | — | **sí** |  | después |
+| 477 | N9.106-C5 | Color dominante por disco como marcador mientras carga la portada. | pendiente | — | **sí** |  | después |
+| 478 | N9.106-C6 | Service worker: portadas propias «caché primero» con tope de 400. | pendiente | — | **sí** |  | después |
+| 479 | N9.106-C7 | content-visibility con alturas medidas y «cargar más semanas» antes de W7; W7 solo si INP >200 ms. | pendiente | — | **sí** |  | después |
+| 480 | N9.106-C8 | Registrar las condiciones de Deezer y ListenBrainz (imágenes, licencia) en fuentes-y-generos.md; si Deezer no autoriza guardar imágenes, no copiarlas. | pendiente | — | **sí** |  | después |
+| 481 | N9.106-C9 | Prueba de User-Agent con contacto genérico y de 1 petición/s en los lectores. | pendiente | — | **sí** |  | después |
+| 482 | N9.106-C10 | .ics con REFRESH-INTERVAL, X-PUBLISHED-TTL, LAST-MODIFIED y SEQUENCE, y .ics por artista con próximo disco. | pendiente | — | **sí** |  | después |
+| 483 | N9.106-C11 | «Novedades de tus artistas desde tu última visita» e importar la lista de artistas desde texto. | pendiente | — | **sí** |  | después |
+| 484 | N9.106-C12 | «Parecidos» con datos propios y motivo visible; ordenar por oyentes de ListenBrainz solo si la licencia lo permite (tras C8). | pendiente | — | **sí** |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -2317,3 +2329,15 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.103-4.15 | Medir el LLM contra un humano con 200 de las 3.021 respuestas revisadas. | data/revision_llm.csv, scraper/validar.py | La confianza del LLM sale de esa revisión. | pendiente |
 | N9.105 | Estudio del estado del arte para catalogar género y subgénero de un álbum (taxonomías MusicBrainz/Discogs/Wikidata/Every Noise/AllMusic, etiquetas Last.fm/Bandcamp, audio Essentia/MTG/CLAP, LLM con evidencia, híbridos): comparar acierto sobre nuestra muestra revisada, coste cero, cobertura de discos nuevos y licencias; recomendar la mejor opción y qué cambia en data/taxonomia.yaml, mapear y clasificar. Sección nueva de docs/fuentes-y-generos.md (no documento nuevo). | docs/fuentes-y-generos.md, docs/arquitectura.md | Sección con tabla comparativa medida (≥4 opciones probadas sobre las 147+291 filas revisadas), recomendación y tareas derivadas; test_docs en verde. | en_curso |
 | N9.106 | Estudio del estado del arte, desde cero, de cada fase del proyecto (recoger, enriquecer, reseñas, artistas, almacén/persistencia, orquestación/CI, web/rendimiento, validación): comparar con cómo lo resuelven hoy proyectos y servicios comparables, elegir la mejor opción por nivel y derivar tareas de rediseño. Una sección por fase en arquitectura.md/web.md. | docs/arquitectura.md, docs/web.md | Cada fase tiene tabla de alternativas con criterio medible y recomendación; tareas derivadas en data/tareas.yaml. | en_curso |
+| N9.106-C1 | Medir LCP, CLS e INP en Chromium y WebKit (iPhone) con CPU ×4; no cambia nada. | tests/e2e/rendimiento.cjs | Informe con las tres métricas en ambos motores. | pendiente |
+| N9.106-C2 | Medir el TTFB del HTML publicado y decidir con el dato si compensa Cloudflare Pages. | docs/web.md | Cifra de TTFB y decisión escrita. | pendiente |
+| N9.106-C3 | web.py pinta las 24 primeras tarjetas como HTML estático (≤150 KB, visible sin JS). | scraper/web.py, site/index.html | Visible sin JavaScript y primera pantalla ≤150 KB. | pendiente |
+| N9.106-C4 | Portadas propias en WebP (tamaño medio ≤70 % del JPEG). | scraper/portadas.py, data/config.yaml | Medida de tamaño medio antes/después. | pendiente |
+| N9.106-C5 | Color dominante por disco como marcador mientras carga la portada. | scraper/web.py, site/app.js, site/styles.css | CLS ≤0,05. | pendiente |
+| N9.106-C6 | Service worker: portadas propias «caché primero» con tope de 400. | site/sw.js | Segunda visita sin peticiones de portada propia. | pendiente |
+| N9.106-C7 | content-visibility con alturas medidas y «cargar más semanas» antes de W7; W7 solo si INP >200 ms. | site/app.js, site/styles.css | INP medido y nodos tras 3 scrolls ≤1.500. | pendiente |
+| N9.106-C8 | Registrar las condiciones de Deezer y ListenBrainz (imágenes, licencia) en fuentes-y-generos.md; si Deezer no autoriza guardar imágenes, no copiarlas. | docs/fuentes-y-generos.md | Condiciones citadas con fecha y decisión escrita. | pendiente |
+| N9.106-C9 | Prueba de User-Agent con contacto genérico y de 1 petición/s en los lectores. | tests/test_http.py | La prueba falla si falta el User-Agent o se excede el ritmo. | pendiente |
+| N9.106-C10 | .ics con REFRESH-INTERVAL, X-PUBLISHED-TTL, LAST-MODIFIED y SEQUENCE, y .ics por artista con próximo disco. | scraper/web.py | Prueba de formato iCal. | pendiente |
+| N9.106-C11 | «Novedades de tus artistas desde tu última visita» e importar la lista de artistas desde texto. | site/app.js | Prueba e2e de ambos flujos. | pendiente |
+| N9.106-C12 | «Parecidos» con datos propios y motivo visible; ordenar por oyentes de ListenBrainz solo si la licencia lo permite (tras C8). | scraper/web.py, site/app.js | El motivo se ve en la ficha. | pendiente |

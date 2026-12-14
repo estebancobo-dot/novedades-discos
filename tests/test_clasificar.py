@@ -279,9 +279,9 @@ def test_disco_danado_no_para_la_fase(tmp_path, monkeypatch):
     assert any(x["motivo"] == "clasificación: registro dañado" for x in desc)
 
 
-def test_rnb_solo_no_da_soul_blues_pero_rhythm_and_blues_si():
-    """N9.103-4.1: «R&B» (hoy R&B contemporáneo) ya no sostiene soul-blues; «rhythm and blues» sí."""
+def test_rnb_y_rhythm_and_blues_dan_soul_blues():
+    """13-dic: por decisión del usuario «R&B» sigue siendo alias de soul-blues (el subgénero aprobado se llama «Soul-blues y R&B»); a revisar con N9.105."""
     from scraper.config import cargar_yaml
     tax = Taxonomia(cargar_yaml("data/taxonomia.yaml"))
-    assert "soul-blues" not in tax.alias.get("r and b", set())
+    assert "soul-blues" in tax.alias.get("r and b", set())
     assert "soul-blues" in tax.alias.get("rhythm and blues", set())
