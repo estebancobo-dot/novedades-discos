@@ -401,3 +401,120 @@ Cada disco junta etiquetas de varios sitios y cada sitio pesa distinto (`reglas.
 - `taxonomia_traducida`: cada familia, grupo y subgénero tiene su nombre y su explicación en inglés.
 - `mapeo_sin_pendientes`: no quedan etiquetas sin preguntar que dejen discos sin subgénero.
 - `doc_taxonomia`: este documento nombra todas las familias.
+## N9.105 Estado del arte: clasificar género y subgénero
+
+*(14-dic-2026. Estudio hecho desde cero a petición del usuario. Búsquedas y lecturas de la propia sesión, con fecha y enlace; pruebas sobre la muestra revisada `data/revision_clasificacion.csv` con los datos reales de la rama `datos`. Los scripts de prueba no se guardan en el repositorio: las cifras se pueden repetir con la tarea N9.105-2.)*
+
+### 1. Resumen en cuatro líneas
+
+1. **Ninguna fuente publicada ofrece nuestros 54 subgéneros ya hechos.** Todas hablan de «géneros» a su manera (de 15 a más de 1.000 etiquetas) y hay que traducirlas a nuestra lista cerrada. Esa traducción es lo que ya hacemos con alias y mapeo.
+2. **Lo que hoy decide es la calidad de las etiquetas, no el método de sumarlas.** Votar con pesos aprendidos, o entrenar un modelo con las etiquetas que ya tenemos, da lo mismo que el sistema actual (diferencias dentro del margen de error de una muestra de 178 discos).
+3. **Donde de verdad falla el sistema actual es en los discos con pocas etiquetas** (el 20 % de la muestra): ahí acierta el 69 %. Un LLM que lee las pocas pistas que hay (artista, título, etiquetas sueltas) llega al 91 % en la misma prueba, con la salvedad de la sección 5.
+4. **Recomendación: híbrido.** Reglas cuando varias fuentes distintas coinciden (decide así el 38 % de los discos), y el LLM del plan Pro, con la evidencia por delante y una confianza guardada, para el resto. Audio, no. Entrenar un modelo propio, no (de momento).
+
+### 2. Taxonomías y fuentes existentes (lo que hay en 2026)
+
+| Fuente | Estructura | Licencia y uso permitido (lo que se pudo comprobar) | Discos nuevos |
+|---|---|---|---|
+| **MusicBrainz** (géneros) | Lista plana de más de mil géneros; son las etiquetas de la comunidad que están en una lista aprobada, y se votan ([musicbrainz.org/doc/Genre](https://musicbrainz.org/doc/Genre), [lista](https://musicbrainz.org/genres), leídas el 14-dic). No tiene jerarquía. | El nombre del género es CC0; **las asociaciones género-disco/artista son «datos suplementarios» CC BY-NC-SA 3.0** ([MusicBrainz Database](https://musicbrainz.org/doc/MusicBrainz_Database)): uso no comercial con atribución. API: 1 petición por segundo ([límite](https://musicbrainz.org/doc/MusicBrainz_API/Rate_Limiting)). | Etiquetas en el 62 % de nuestros discos (8.119 de 13.013), pero a menudo solo del artista, no del disco. Es la fuente principal hoy. |
+| **Discogs** (géneros y estilos) | Dos niveles: género amplio y «estilo» (un artículo de 2017 contaba 11 géneros y 442 estilos; hoy no pude confirmar la cifra porque la página de normas devuelve 403). | Volcados mensuales en **CC0**; la API tiene condiciones propias y datos «restringidos» (imágenes de usuario) ([términos](https://support.discogs.com/hc/en-us/articles/360009334593), vistos solo por búsqueda: la página devolvió 403). | Solo 929 discos (7 %), porque hoy se pide a la API solo cuando falta subgénero. **El volcado CC0 cubriría todo sin peticiones.** |
+| **Wikidata** (género musical, P136) | Grafo de géneros con «subgénero de», enlazado a MusicBrainz (P8052) | CC0 | Casi solo artistas conocidos: 447 discos (3 %). |
+| **Every Noise at Once** | ~6.300 géneros de Spotify | Sigue en línea, pero su autor fue despedido en 2023 y **ya no se actualiza con discos nuevos** ([Billboard Canadá](https://ca.billboard.com/business/streaming/spotify-s-former-data-alchemist-gives-every-song-a-genre)) | Nula. No usar. |
+| **Spotify** (género del artista) | Etiquetas de artista | Desde el 27-nov-2024 las aplicaciones nuevas pierden «artistas relacionados», recomendaciones y características de audio ([aviso oficial](https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api)); el aviso no menciona los géneros de artista, no pude confirmar si siguen. | No probado; además es género del artista, no del disco. |
+| **Apple / iTunes** | Un solo género por disco, muy grueso («Rock», «Alternative») | Unas 20 peticiones por minuto ([documentación](https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI/Searching.html)) | 321 discos (2 %). Útil solo como pista de familia. |
+| **Deezer** | Géneros gruesos | API pública | 3.554 discos (27 %), pero casi siempre «Rock», «Pop»: dice la familia, no el subgénero. En la muestra apenas aporta. |
+| **Last.fm** (etiquetas) | Etiquetas libres de usuarios, ordenadas por votos | Condiciones de la API: **solo uso no comercial**, y piden avisar antes ([condiciones](https://www.last.fm/api/tos)). Necesita clave y hoy no la tenemos. | 0 discos (sin clave). |
+| **Bandcamp** (etiquetas) | Un género principal de una lista fija y etiquetas libres del artista; la ortografía exacta importa ([ayuda de Bandcamp](https://get.bandcamp.help/en/articles/15263096-what-are-tags-and-how-do-i-use-them)) | `robots.txt` (leído el 14-dic): las páginas `/tag/` no están prohibidas; sí `/api/` y `/search`. Máximo 1 petición cada 4 s (regla del usuario). | Muy buenas para indie y sellos pequeños; ya entran dentro de `etiquetas_musicbrainz_bandcamp`. |
+| **AllMusic** | Géneros y estilos de editores (muy buena calidad) | `robots.txt` no se pudo leer (403); no hay API pública gratuita que haya encontrado. **Sin permiso claro: no usar.** | — |
+| **RateYourMusic** | Árbol de géneros muy fino hecho por la comunidad | `robots.txt` no se pudo leer (403); la comunidad avisa de que sus condiciones prohíben rastrear y no hay API oficial. **No usar.** | — |
+
+Regla del proyecto: ante un 403 o un captcha no se intenta rodear. Por eso AllMusic, RateYourMusic y la página de normas de Discogs quedan sin verificar.
+
+### 3. Métodos
+
+| Método | Qué hace | Lo que dice la literatura y lo que se pudo comprobar |
+|---|---|---|
+| **Reglas de etiquetas y alias** (lo actual) | Etiqueta → alias → subgénero; suma de puntos por origen | Simple, auditable, gratis. Falla con etiquetas nuevas o ruidosas. |
+| **Voto ponderado entre fuentes** | Cada fuente aporta una probabilidad = su acierto medido | Medido aquí (sección 4). |
+| **Aprendizaje supervisado sobre etiquetas** | Un clasificador (regresión logística sobre letras sueltas de las etiquetas) | Medido aquí con pseudo-etiquetas; con las 178 etiquetas humanas no hay datos para entrenar. |
+| **Embeddings de texto** | Representar las etiquetas con un modelo de lenguaje y buscar el subgénero más cercano | **No medido**: no hay modelo descargado en esta máquina ni permiso para bajarlo sin necesidad. Esperable: parecido al supervisado, algo mejor con etiquetas raras. |
+| **Audio** (Essentia/Discogs-EffNet 400 estilos, MTG-Jamendo 87 géneros, CLAP, MERT) | Un modelo escucha el disco | Existen y funcionan para poner etiqueta a un fragmento; las pruebas públicas usan conjuntos de 10 géneros (GTZAN) o miden con áreas bajo la curva (ROC-AUC), no con el acierto que nos interesa ([MARBLE](https://arxiv.org/pdf/2306.10548), [MTG-Jamendo](https://github.com/MTG/mtg-jamendo-dataset)); un trabajo de 2013 documenta que GTZAN tiene repeticiones y etiquetas mal puestas ([Sturm](https://arxiv.org/abs/1306.1461)). Los modelos de Essentia son **CC BY-NC-SA 4.0** ([Essentia](https://essentia.upf.edu/models.html)). El proyecto AcousticBrainz, que daba este tipo de datos ya calculados, **se cerró en 2022** por baja calidad ([MetaBrainz](https://community.metabrainz.org/t/acousticbrainz-making-a-hard-decision-to-end-the-project/572828)). **Hace falta el audio** y no lo tenemos (las vistas previas de Deezer o Apple tienen condiciones de uso propias). No viable sin audio. |
+| **LLM con evidencia y confianza** | Se le da artista, título y todas las etiquetas por fuente y devuelve subgéneros de la lista cerrada, con su confianza | Medido aquí con una prueba (sección 4). La literatura de 2025-26 dice que la confianza que el modelo declara suele servir para decidir cuándo abstenerse, pero depende de la tarea y no es fiable por sí sola ([estudio 2025](https://arxiv.org/html/2505.23854v1), [otro de 2026](https://arxiv.org/html/2605.27752)): por eso se mide contra la muestra. No encontré un estudio serio de LLM clasificando género desde metadatos de discos. |
+| **Híbrido** | Reglas si varias fuentes coinciden; LLM si no | Medido aquí. |
+| **Multietiqueta jerárquica** | Predecir a la vez familia, grupo y subgénero | Nuestra lista ya es un árbol (familia, grupo, subgénero): se aprovecha para **medir**, no hace falta un modelo jerárquico. |
+
+### 4. Mediciones sobre nuestra muestra
+
+**Cómo se midió.**
+- Muestra: las 178 filas de `data/revision_clasificacion.csv` que tienen «esperado» (los discos revisados a mano). No existía una división calibración/prueba; **la hice yo**: según el identificador del disco, mitad a calibración (82 discos) y mitad a prueba (96). Todo lo que se ajusta (pesos, umbrales) se ajusta solo en calibración y se mira en prueba.
+- Etiquetas por fuente: reconstruidas de las cachés (`data/cache/`) para cada disco.
+- «Acierto» = lo que ya mide `muestra_de_referencia`: sale algún subgénero esperado y ninguno de los prohibidos. «Exacto» = el conjunto es idéntico al esperado (muy estricto: el esperado es «cualquiera de estos»). «Principal» = el primer subgénero es uno de los esperados. «Familia» = la familia del principal es una esperada. «hF» = F1 jerárquica (se cuentan también el grupo y la familia de cada subgénero; así un fallo cercano cuesta menos que uno lejano; es la medida de Kiritchenko y otros, [descripción](https://hiclass.readthedocs.io/en/v4.9.0/algorithms/metrics.html)). «Cob.» = discos con alguna respuesta.
+
+| Opción | Calibración (82): acierto · exacto · principal · hF | Prueba (96): acierto · exacto · principal · hF | Cob. |
+|---|---|---|---|
+| **Producción actual** (puntos por origen) | 92,7 · 52,4 · 89,0 · 83,3 | 87,5 · 40,6 · 79,2 · 77,9 | 100 % |
+| Solo MusicBrainz, mapeo directo | 76,8 · 28,0 · 64,6 · 73,9 | 74,0 · 21,9 · 64,6 · 68,3 | 80 % |
+| Solo la web que reseña el disco | 47,6 · 24,4 · 46,3 · 52,2 | 36,5 · 19,8 · 35,4 · 43,5 | 38-50 % |
+| Solo Discogs / Deezer / iTunes / Wikidata / TheAudioDB | de 1 a 9 | de 0 a 6 | 1-15 % (solo se descargan si faltaba subgénero) |
+| **Voto ponderado** (peso de cada fuente = su acierto en calibración, umbral elegido en calibración) | 91,5 · 48,8 · 79,3 · 81,2 | 87,5 · 34,4 · 70,8 · 72,9 | 100 % |
+| **Supervisado** sobre pseudo-etiquetas (6.000 discos, letras sueltas de las etiquetas; p ≥ 0,3) | 90,2 · 34,1 · 79,3 · 76,7 | 91,7 · 36,5 · 82,3 · 78,1 | 97 % |
+| **LLM-juez simulado** (Claude, una pasada, ve las etiquetas por fuente y no ve la nota) | 93,9 · 58,5 · 91,5 · 85,2 | 94,8 · 49,0 · 89,6 · 81,6 | 99-100 % |
+| **Híbrido** (reglas si ≥ 2 grupos de fuentes coinciden en el principal; si no, LLM) | 95,1 · 62,2 · 92,7 · 85,1 | 95,8 · 54,2 · 91,7 · 84,7 | 100 % |
+
+Pesos aprendidos (acierto de cada fuente en calibración): web 0,76 (solo cuando su etiqueta se reconoce), MusicBrainz 0,54-0,58, Discogs 0,62, TheAudioDB 0,53. Es decir: **la fuente web acierta más cuando tiene algo reconocible, pero lo tiene en pocos discos**; el peso fijo actual (3, 2, 1) no está mal ordenado.
+
+**Discos con pocas etiquetas** (35 de 178: sin ninguna etiqueta de MusicBrainz que se reconozca): producción 68,6 % de acierto y 66,4 de hF; LLM-juez 91,4 % y 87,7; voto de la web sola 42,9 %. Es la única diferencia grande de todo el estudio.
+
+**Lectura honesta.**
+- Con 178 discos el margen de error es de unos ±7 puntos en el acierto: las diferencias de 2 a 5 puntos entre producción, voto y supervisado **no son diferencias**. Solo se sostienen la de los discos pobres (22 puntos) y, con menos fuerza, la del «principal» (79 → 90 en prueba).
+- La comparación con producción **favorece a la producción**: muchas filas «correctas» de la muestra se apuntaron al revisar lo que producción ya había decidido.
+- El 38 % de los discos (67 de 178) los decidirían las reglas por acuerdo de fuentes; los demás pasarían al LLM.
+
+### 5. Lo que no pude medir o no vale tanto como parece
+
+1. **El LLM-juez no es independiente.** Lo hice yo (Claude), una sola pasada, en la misma sesión; la muestra «esperada» también la escribieron sesiones de Claude mirando las mismas etiquetas, y antes de juzgar vi cuatro filas de la solución al abrir el archivo. Es un techo optimista. Una prueba limpia necesita: muestra nueva, etiquetada por otra vía (una persona o fuentes distintas), y el juicio hecho por la Action con el token del plan, sin ver la solución.
+2. **La muestra está contaminada de origen** (sección anterior) y tiene pocos discos por subgénero (178 filas para 54 subgéneros: unos 3 por subgénero). No mide por subgénero.
+3. **No medido:** modelos de audio (sin audio, y con licencia no comercial), embeddings de CLAP o MERT, embeddings de texto, Last.fm (sin clave), AllMusic y RYM (sin acceso permitido), Spotify (sin confirmar), calidad real de la «confianza» del LLM (hay que calibrarla con una muestra nueva).
+4. **Discogs, Deezer, iTunes, Wikidata** salen con cobertura baja porque la recogida solo los pide cuando no había subgénero; no es que sean malos, es que casi no se midieron.
+5. **Coste del LLM sobre todo el catálogo:** 13.013 discos no caben de una vez en una sesión del plan; el trabajo por lotes se hace en la Action semanal (regla 8). Los 1.391 discos sin subgénero y los discos nuevos de cada semana sí caben.
+6. Decisiones del usuario que este estudio **no toca**: «R&B» dentro de soul-blues y vaporwave dentro de synthwave se quedan como están.
+
+### 6. Recomendación
+
+**Camino elegido: híbrido con evidencia (reglas + LLM del plan Pro), lista cerrada intacta.**
+
+1. **Mantener las reglas** para los discos donde al menos dos grupos de fuentes (web, MusicBrainz/Bandcamp, Discogs, Deezer/iTunes, Wikidata, TheAudioDB) coinciden en el subgénero principal. Son baratas, auditables y aciertan.
+2. **Mandar al LLM solo el resto** (discos con una fuente, o ninguna reconocible, o con contradicción): se le da artista, título, etiquetas por fuente y la lista cerrada, y devuelve hasta 3 subgéneros con su confianza y la etiqueta que más pesó. Se guarda en `evidencia` (ya existe el campo desde N9.102-2.3). Debajo de un umbral, **se abstiene** (sin subgénero y con motivo), que es lo que pide el contrato actual.
+3. **Medir mejor antes de creerse nada:** muestra nueva y ciega (300 discos, por subgénero y por origen de etiquetas), y añadir a `validar` el acierto del principal, la F1 jerárquica y el acierto con abstención («acierto al decidir en el 90 % de los discos»).
+4. **Más fuentes baratas y legales:** el **volcado mensual de Discogs (CC0)** y el de MusicBrainz, leídos sin peticiones, en lugar de la API. Sirven de evidencia extra para casi todos los discos con artista conocido.
+5. **No ahora:** audio (no hay audio, licencia NC, y el gasto de montar y mantener algo que no se puede medir con 178 discos), modelo propio entrenado (no hay etiquetas humanas suficientes; con pseudo-etiquetas solo repite lo que ya hace producción), Every Noise, RateYourMusic y AllMusic.
+6. **Cuándo rehacerlo:** si con la muestra ciega el híbrido no llega a 85 % de acierto en prueba, o si se juntan 1.000 discos revisados por una persona (entonces sí tiene sentido entrenar un modelo propio).
+
+### 7. Comparativa final
+
+| Opción | Acierto medido (prueba, 96 discos) | Coste | Cobertura de discos nuevos | Licencia / legalidad | Esfuerzo |
+|---|---|---|---|---|---|
+| Reglas actuales | 87,5 % (sesgo a favor) | 0 | 100 % (el 10,7 % sin subgénero) | Todo lo usado es legal | Hecho |
+| Mapeo directo MusicBrainz | 74,0 % | 0 | 62-80 % | CC BY-NC-SA (no comercial) | Bajo |
+| Mapeo directo Discogs (volcado) | No medido (3 % de cobertura en la muestra) | 0 | Pendiente de medir con el volcado completo | CC0 | Medio |
+| Voto ponderado aprendido | 87,5 % | 0 | 100 % | = reglas | Bajo; no mejora de forma medible |
+| Supervisado sobre etiquetas | 91,7 % (pseudo-etiquetas) | 0 | 97 % | = reglas | Medio; repite a producción |
+| Embeddings de texto | No medido | 0 (modelo local) | Como el supervisado | Depende del modelo | Medio |
+| Audio (Essentia, CLAP, MERT) | No viable sin audio | Cómputo + descarga | 0 % sin audio | NC en Essentia; vistas previas con condiciones | Muy alto |
+| LLM con evidencia | 94,8 % (optimista) | Cuota del plan, por lotes en la Action | 100 % | Sin API de pago | Medio |
+| **Híbrido** | **95,8 % (optimista)** | Cuota, solo ~62 % de los discos | 100 % | Sin API de pago | Medio |
+
+### 8. Tareas derivadas (para apuntar en `data/tareas.yaml`)
+
+| Id sugerido | Qué cambia | Cómo se valida |
+|---|---|---|
+| N9.105-1 | **Muestra ciega nueva:** 300 discos de 2026 (estratificados por familia y por si tienen o no etiquetas de MusicBrainz), etiquetados por una persona o por una vía distinta de la clasificación, y guardados con su división calibración/prueba fija (columna `conjunto`) en `data/revision_clasificacion.csv`. | `muestra_de_referencia` lee la columna; prueba: ≥ 5 discos por subgénero y 100 de ellos con origen «sin etiquetas MB». |
+| N9.105-2 | **Métricas nuevas en `validar`:** acierto del principal, F1 jerárquica (subgénero, grupo, familia), acierto por familia y acierto con abstención. Repite además las tablas de esta sección (script en `scraper/`, no en `docs/`). | Comprobación nueva en `docs/validacion.md`; prueba con una muestra pequeña de ejemplo. |
+| N9.105-3 | **Lector del volcado mensual de Discogs (CC0)** y del volcado de MusicBrainz: estilos y géneros por disco y artista sin peticiones, como origen nuevo `discogs_volcado` en `data/clasificacion.yaml`. | Cobertura medida sobre los 13.013 discos antes y después; acierto con la muestra N9.105-1. |
+| N9.105-4 | **Juez LLM por lotes en la Action** (token del plan, sin API de pago): entrada = artista, título, etiquetas por fuente y lista cerrada; salida = ≤ 3 subgéneros + confianza + etiqueta clave; solo para los discos sin acuerdo de ≥ 2 grupos de fuentes. Resultado en `evidencia` con `via: llm`; nunca crea subgéneros. | Prueba con salidas simuladas (formato, ids válidos, tope de 3); medición en la muestra ciega con el juicio hecho por la Action. |
+| N9.105-5 | **Modelo «híbrido»** en `clasificar.py` (interruptor en `data/clasificacion.yaml`, hoy `evidencias` no implementado): regla de acuerdo de fuentes, umbral de confianza y abstención con motivo `baja_confianza`. | Debe superar a producción en la muestra ciega (principal y hF) y no empeorar ninguna fila de la muestra actual sin revisión. |
+| N9.105-6 | **Calibración de la confianza del LLM:** tabla confianza declarada frente a acierto real, y umbral de abstención elegido en calibración y comprobado en prueba. | Comprobación semanal: acierto de los discos con confianza alta ≥ 90 %. |
+| N9.105-7 | **Los 1.391 discos sin subgénero** (10,7 %): pasarlos por el juez (N9.105-4) y revisar a mano una muestra de 50 de lo que decida. | Baja del porcentaje sin subgénero por debajo del 8 % (objetivo de N9.102-2) sin bajar el acierto de la muestra ciega. |
+| N9.105-8 | **Prueba pequeña de audio, solo si hay permiso:** ver si el usuario quiere probar audio con un conjunto de 50 discos que él tenga; si no, cerrar la opción con lo escrito aquí. | Decisión del usuario apuntada en `data/peticiones.yaml`; sin ella no se hace nada. |
+
+*Fuentes consultadas el 13 y 14-dic-2026: las enlazadas arriba. Páginas que devolvieron 403 y por tanto no se leyeron: Discogs (términos y normas de géneros, `robots.txt`), AllMusic y RateYourMusic (`robots.txt`), Last.fm (condiciones, solo por resumen de la búsqueda).*
