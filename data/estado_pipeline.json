@@ -3971,6 +3971,10 @@
    },
    "peticiones": 298,
    "cache_nuevos": 1
+  },
+  "clasificar": {
+   "estado": "en_curso",
+   "inicio": "2026-12-14T08:56:25+00:00"
   }
  },
  "parada": "2026-12-14T06:15:39+00:00",
