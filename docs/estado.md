@@ -1,18 +1,18 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-14 16:37 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-14T11:38:49+00:00.
+Escrito solo el 2026-12-14 16:38 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-14T16:38:03+00:00.
 
 > Hay un proceso en marcha: los números de abajo son de la última validación y pueden estar desfasados hasta que termine.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 205 de 330 en verde (**62 %**) · 🟡 aviso 12 · 🔴 fallo 15 · ⚫ sin comprobar 98
-- **Tus peticiones del chat**: 116 de 167 cumplidas (**69 %**); 1 rechazada por una regla tuya
-- **Fases de la web**: W1 20/20 · W2 17/20 · W3 3/3 · W4 1/2 · W5 5/5 · W6 5/5 · W7 7/9 · W8 18/18 · W9 9/9 · W10 6/7 · W11 5/5 · W12 36/36 · W13 0/10 · W14 0/19 · W15 0/8 · W16 0/4 · W17 0/5 · W18 0/3 · W19 0/8 · W20 0/7 · W21 0/2 · W22 0/1 · W23 0/3 · W24 0/4 · W25 0/4 · W26 0/3
+- **Requisitos**: 209 de 330 en verde (**63 %**) · 🟡 aviso 12 · 🔴 fallo 11 · ⚫ sin comprobar 98
+- **Tus peticiones del chat**: 118 de 167 cumplidas (**71 %**); 1 rechazada por una regla tuya
+- **Fases de la web**: W1 20/20 · W2 18/20 · W3 3/3 · W4 1/2 · W5 5/5 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 6/7 · W11 5/5 · W12 36/36 · W13 0/10 · W14 0/19 · W15 0/8 · W16 0/4 · W17 0/5 · W18 0/3 · W19 0/8 · W20 0/7 · W21 0/2 · W22 0/1 · W23 0/3 · W24 0/4 · W25 0/4 · W26 0/3
 
 ## En marcha
 
-- Proceso de datos (completa), empezado el 2026-12-13 02:23 UTC: fase **validar** (13 de 14). Faltan: auditoria.
+- Proceso de datos (completa), empezado el 2026-12-13 02:23 UTC: fase **—** (13 de 14). Faltan: auditoria.
 
 ## Qué falta para terminar
 
@@ -43,14 +43,13 @@ Un paso está hecho cuando todos sus requisitos están en verde. Los días son e
 - Q006 (mensaje 1): Fuentes de prensa, listados y sellos concretos, verificadas una a una; descartar las de captcha — falta R18
 - Q007 (mensaje 1): Enriquecer con Bandcamp y MusicBrainz a 1 petición/4 s y 1/s; ante captcha o bloqueo, parar y avisar — falta R18, R19
 - Q009 (mensaje 1): Datos de cada disco (artista, título, fecha, sello, subgéneros, etiquetas, portada, pistas, tipo, fuentes, reseñas, enlaces); los EP se descartan — falta R26
-- Q014 (mensaje 1): Estática en GitHub Pages y datos actualizados cada semana con una Action — falta R31
 - Q015 (mensaje 1): Informe: discos por familia y subgénero, % con subgénero, % en Bandcamp, solo en una fuente, comparación con AOTY — falta M1
 - Q016 (mensaje 1): Plan corto antes de programar y un commit por fase — falta R34
 - Q027 (mensaje 13): Añadir los géneros y subgéneros de agenda-conciertos (rock, pop y afines; también el mensaje 14) — falta R46
 - Q031 (mensaje 16): Revisar qué ofrecen AOTY, RYM, Metacritic y AllMusic, de forma automática (también 17, 26, 30 y 57) — falta P6
 - Q034 (mensaje 25): Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48) — falta P9, R37
 - Q038 (mensaje 32): No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33) — falta P4
-- Q041 (mensaje 42): Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker? — falta R37, R31
+- Q041 (mensaje 42): Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker? — falta R37
 - Q042 (mensaje 43): Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad, IA, UX y estado del arte, todo automático sin gastar — falta R37, R38
 - Q043 (mensaje 47): Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? — falta P9, P4
 - Q044 (mensaje 48): Revisar el chat de arriba a abajo y escribir lo pedido, lo hecho y lo validado — falta P9
@@ -72,14 +71,13 @@ Un paso está hecho cuando todos sus requisitos están en verde. Los días son e
 - Q075 (mensaje 91): Saber el estado de las tareas: hecho, en marcha, pendiente, % acabado y cuántos días faltan — falta P11
 - Q076 (mensaje 92): Gastar mucho menos cuota (18 % de la semanal desde las 22 h) y no quedarse parado de madrugada — falta P11
 - Q079 (mensaje 97): ¿Todo es automático y tú no haces nada? Gastar pocos tokens pero acabar todas las tareas pendientes del plan; la sesión nueva no debe perder el contexto — falta P11
-- Q094 (mensaje 141): Separar el desarrollo de la interfaz de la web de la carga de discos (hoy chocan y no se puede publicar mientras corre la carga); explicar sin términos técnicos y decidir sin consultarle; mejorar la gestión del ciclo de vida del proyecto — falta R31
 - Q095 (mensaje 143): ¿Está todo apuntado de verdad en el plan y la agenda? (con capturas: la carga de 2025 a medias y el uso del plan al 75 % semanal y 68 % de contexto) — falta N1, N2, N3, N4, N5, N6
 - Q096 (mensaje 144): Que el relevo entre sesiones funcione (no quiere cambiar de sesión) y que haya un plan detallado a bajo nivel de todas las tareas pendientes, con cómo validar cada una automáticamente — falta N7
 - Q099 (mensaje 156): Cuánto queda de 2025 (gestión asíncrona sola, sin que él vigile); comparar una por una las capturas de AllMusic, AOTY y RYM con nuestra web a bajo nivel; y por qué N0 y N1 no se hacen ya — falta N4, N7
 - Q100 (mensaje 159): Que el listado de tareas esté en orden y completo (una sola lista ordenada de lo que falta) — falta N7
 - Q101 (mensaje 160): Queja grave: cerca de 3 semanas sin producto cerrado ni horizonte; duda de que el plan tenga todo y de cómo se gestiona el proyecto. Pide un cierre claro (qué es «cerrado», qué falta, cuándo) — falta N7
-- Q102 (mensaje 161): Que una subida por mejora de la web no lance todo entero ni espere a la carga de datos (decenas de tareas de la web bloqueadas por eso); abordarlo antes de seguir — falta R31, N7
-- Q103 (mensaje 164): No decir que la web funciona sin revisarla: contar tareas de web frente a backend; arreglar el listado de todos los discos del año (sin orden ni separación) y revisar la web a fondo apuntando cada fallo — falta R31, N7
+- Q102 (mensaje 161): Que una subida por mejora de la web no lance todo entero ni espere a la carga de datos (decenas de tareas de la web bloqueadas por eso); abordarlo antes de seguir — falta N7
+- Q103 (mensaje 164): No decir que la web funciona sin revisarla: contar tareas de web frente a backend; arreglar el listado de todos los discos del año (sin orden ni separación) y revisar la web a fondo apuntando cada fallo — falta N7
 - Q113 (mensaje 203): Hacer sin parar y en orden N3.3, N3.4, N4.22, N4.7, N3.5, N4.26; confirmar que yearendlists se recorre por año; listar las páginas de reseñas y buscar todas las posibles (generales, especializadas, agregadores, APIs); revisar si de verdad solo quedan esas tareas (docs, chat, revisión de la web, estado del arte; enlaces de Tidal); fuentes especializadas por género; por qué faltan discos de synthwave/retrowave; de dónde salen y cómo se clasifican géneros y subgéneros con todos los casos — falta P9
 - Q114 (mensaje 204): Tidal abre el navegador y no la app (Spotify sí abre la app); en la web Spotify sale destacado y Tidal con lupa (solo búsqueda): arreglarlo; auditar con rigor todo el sistema y algoritmia de carga de datos, fase por fase: qué fases hay, qué estudio del arte, qué herramientas, webs, APIs, frameworks e IAs se usan; y decidir yo cómo seguir sin que el usuario tenga que elegir — falta P9
 - Q115 (mensaje 205): Por qué las fases son así, qué hacen las apps profesionales, qué frameworks, proyectos de GitHub, persistencia, tolerancia a fallos y modelos se usan; cómo saber cuántos discos se publican en el mundo cada día, cuáles nos aplican y de ahí información normal, críticas e información especialista — falta P9

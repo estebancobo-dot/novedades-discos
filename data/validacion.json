@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-14T11:38:49+00:00",
+ "fecha": "2026-12-14T16:38:03+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -10,8 +10,8 @@
    "fallo": 1
   },
   "datos": {
-   "ok": 7,
-   "fallo": 5,
+   "ok": 9,
+   "fallo": 3,
    "sin_comprobar": 1
   },
   "descubrimiento": {
@@ -39,7 +39,7 @@
    "fallo": 2
   },
   "publicacion": {
-   "fallo": 1
+   "ok": 1
   },
   "reglas": {
    "ok": 2,
@@ -50,10 +50,10 @@
    "ok": 5
   },
   "web": {
-   "ok": 147,
-   "fallo": 2,
+   "ok": 148,
    "sin_comprobar": 90,
-   "aviso": 2
+   "aviso": 2,
+   "fallo": 1
   }
  },
  "requisitos": {
@@ -379,7 +379,7 @@
    "fase_duena": "web"
   },
   "R31": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "publicacion",
    "texto": "Estática en GitHub Pages",
    "comprobaciones": [
@@ -767,7 +767,7 @@
    "fase_duena": "web"
   },
   "C1": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "Página propia que se puede compartir (hoy es una ventana con #id)",
    "comprobaciones": [
@@ -1330,7 +1330,7 @@
    "fase_duena": "consolidar"
   },
   "J4": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "datos",
    "texto": "Origen del artista",
    "comprobaciones": [
@@ -1350,7 +1350,7 @@
    "fase_duena": "consolidar"
   },
   "J6": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "datos",
    "texto": "Discografía del artista",
    "comprobaciones": [
@@ -3631,12 +3631,11 @@
   },
   "tamano_ficheros": {
    "estado": "fallo",
-   "valor": 305.3,
-   "detalle": "el fichero más grande ocupa el 305 % de 50 MiB (aviso 70 %, fallo 95 %)",
+   "valor": 131.2,
+   "detalle": "el fichero más grande ocupa el 131 % de 50 MiB (aviso 70 %, fallo 95 %)",
    "ejemplos": [
-    "data/almacen_datos.db: 152.7 MiB (305 % del aviso de GitHub)",
     "data/discos.json: 65.6 MiB (131 % del aviso de GitHub)",
-    "data/novedades.db: 61.9 MiB (124 % del aviso de GitHub)"
+    "data/novedades.db: 62.1 MiB (124 % del aviso de GitHub)"
    ]
   },
   "disco_solo_de_fuente_prohibida": {
@@ -3655,9 +3654,9 @@
    "estado": "ok",
    "valor": {
     "discos_viejos": 0,
-    "cache_pct": 1.6
+    "cache_pct": 9.6
    },
-   "detalle": "reglas al día (eb2cb7c9), caché 1.6 %",
+   "detalle": "reglas al día (eb2cb7c9), caché 9.6 %",
    "ejemplos": []
   },
   "cache_fuera_de_git": {
@@ -3668,10 +3667,10 @@
   },
   "ejecucion_sin_parar": {
    "estado": "aviso",
-   "valor": "parcial",
-   "detalle": "la ejecución del 2026-12-13T02:23 sigue a medias (tiempo); la diaria la continúa",
+   "valor": "a medias",
+   "detalle": "la ejecución del 2026-12-13T02:23 sigue a medias (sin terminar); la diaria la continúa",
    "ejemplos": [
-    "artistas: parcial"
+    "validar: en_curso"
    ]
   },
   "portadas_respetan_bloqueo": {
@@ -4100,14 +4099,14 @@
   },
   "reseñas_con_frase": {
    "estado": "ok",
-   "valor": 67.2,
-   "detalle": "7981 de 11885 reseñas con frase",
+   "valor": 71.3,
+   "detalle": "7962 de 11167 reseñas con frase",
    "ejemplos": []
   },
   "canciones": {
    "estado": "ok",
-   "valor": 82.4,
-   "detalle": "10723 de 13013 fichas con lista de canciones",
+   "valor": 74.5,
+   "detalle": "12874 de 17281 fichas con lista de canciones",
    "ejemplos": []
   },
   "mejores_del_anio": {
@@ -4138,9 +4137,9 @@
    ]
   },
   "web_publicada": {
-   "estado": "fallo",
-   "valor": 13013,
-   "detalle": "la web tiene 13013 discos y los datos 17281",
+   "estado": "ok",
+   "valor": 17281,
+   "detalle": "la web tiene 17281 discos y los datos 17281",
    "ejemplos": []
   },
   "rss_y_calendarios": {
@@ -4201,26 +4200,15 @@
    ]
   },
   "paginas_de_disco": {
-   "estado": "fallo",
-   "valor": 9338,
-   "detalle": "páginas de disco de 13013 (faltan 3675, sin vista previa 0, sobran 56)",
-   "ejemplos": [
-    "big-thief-horsepower",
-    "legion-of-the-damned-defiant-resurrection",
-    "oh-sleeper-back-to-the-wild",
-    "wolves-at-the-gate-borderland",
-    "ider-looking-gorgeous-expecting-everything",
-    "ider-late-to-the-world",
-    "hamish-hawk-intriguer-tenderness",
-    "defecto-72-minutes",
-    "cloudy-june-berlin-melancholia",
-    "point-north-monument"
-   ]
+   "estado": "ok",
+   "valor": 17281,
+   "detalle": "páginas de disco de 17281 (faltan 0, sin vista previa 0, sobran -1)",
+   "ejemplos": []
   },
   "resumen_corto": {
    "estado": "ok",
-   "valor": 3.5,
-   "detalle": "% de fichas con resumen (461 de 13013); todas con 1–2 frases",
+   "valor": 15.2,
+   "detalle": "% de fichas con resumen (2633 de 17281); todas con 1–2 frases",
    "ejemplos": []
   },
   "nombres_de_medios": {
@@ -4230,14 +4218,14 @@
    "ejemplos": []
   },
   "origen_artistas": {
-   "estado": "fallo",
-   "valor": 64.1,
+   "estado": "ok",
+   "valor": 80.4,
    "detalle": "% de discos (con artista en MusicBrainz) con el país del artista (mínimo 80 %)",
    "ejemplos": []
   },
   "discografia_artistas": {
-   "estado": "fallo",
-   "valor": 67.4,
+   "estado": "ok",
+   "valor": 87.5,
    "detalle": "% de artistas con su discografía consultada en MusicBrainz (mínimo 80 %)",
    "ejemplos": []
   },
@@ -4484,21 +4472,24 @@
   "descubrimiento_referencias": {
    "estado": "ok",
    "valor": null,
-   "detalle": "Metacritic – All New Music by Release Date: ok, 151 discos · en la web 113 · perdidos 3 (2.6 %) · descartados con motivo 23 · no son novedad 7 · de otros géneros 1 · sin poder saber su género 4 (máximo 10.0 % perdidos)",
+   "detalle": "Metacritic – All New Music by Release Date: ok, 148 discos · en la web 99 · perdidos 2 (2.0 %) · descartados con motivo 33 · no son novedad 9 · de otros géneros 1 · sin poder saber su género 4 | ListenBrainz – fresh releases: ok, 232 discos · en la web 94 · perdidos 5 (5.1 %) · descartados con motivo 36 · no son novedad 5 · de otros géneros 53 · sin poder saber su género 39 (máximo 10.0 % perdidos)",
    "ejemplos": [
     "perdido: susanne sundfor – revelations of divine love (art pop, electropop, jazz)",
     "perdido: faust – moi (krautrock, experimental rock, progressive rock)",
-    "perdido: miley – bass persuades (pop, pop rock, rock)",
     "sin género: all – all",
     "sin género: howlin rain – watermelon",
     "sin género: anna butterss john raymond ben lumsdaine – beginningless",
-    "sin género:  at – autosmile"
+    "sin género:  at – autosmile",
+    "perdido: inertia. – the lighthouse II (synthwave)",
+    "perdido: Lotic – The Only Way Through Is Through (art pop, avant-garde, electronic)",
+    "perdido: Aaron Kos – TAKA VEIKA ROCK (phonk, rock)",
+    "perdido: Super Piano 64 – Poké & Sleep 3 (instrumental, lo-fi)"
    ]
   },
   "peticiones_registradas": {
    "estado": "fallo",
    "valor": 168,
-   "detalle": "168 peticiones de 340 mensajes; todas con requisito",
+   "detalle": "168 peticiones de 342 mensajes; todas con requisito",
    "ejemplos": [
     "mensaje 303 sin apuntar"
    ]
@@ -4567,8 +4558,8 @@
   },
   "fama_cobertura": {
    "estado": "fallo",
-   "valor": 94.7,
-   "detalle": "16125 de 17019 discos con alguna medida de fama (mínimo 95.0 %)",
+   "valor": 94.9,
+   "detalle": "16149 de 17019 discos con alguna medida de fama (mínimo 95.0 %)",
    "ejemplos": [
     "ilearnedtotalkinspring – halflife",
     "Adam Majdecki‐Janicki – Synthworks",
@@ -4630,9 +4621,8 @@
   },
   "W2": {
    "total": 20,
-   "ok": 17,
+   "ok": 18,
    "faltan": [
-    "C1",
     "L3",
     "L5"
    ],
@@ -4666,12 +4656,9 @@
   },
   "W7": {
    "total": 9,
-   "ok": 7,
-   "faltan": [
-    "J4",
-    "J6"
-   ],
-   "lista": false
+   "ok": 9,
+   "faltan": [],
+   "lista": true
   },
   "W8": {
    "total": 18,
@@ -4886,21 +4873,21 @@
   }
  },
  "totales": {
-  "ok": 205,
+  "ok": 209,
   "aviso": 12,
-  "fallo": 15,
+  "fallo": 11,
   "sin_comprobar": 98
  },
  "por_severidad": {
   "bloquea": {
-   "ok": 136,
-   "fallo": 5,
+   "ok": 139,
+   "fallo": 2,
    "aviso": 2
   },
   "vigila": {
-   "ok": 69,
+   "ok": 70,
    "aviso": 10,
-   "fallo": 10,
+   "fallo": 9,
    "sin_comprobar": 86
   },
   "info": {
@@ -4909,8 +4896,8 @@
  },
  "peticiones": {
   "total": 168,
-  "cumplida": 116,
-  "pendiente": 51,
+  "cumplida": 118,
+  "pendiente": 49,
   "rechazada": 1,
   "lista": [
    {
@@ -5017,10 +5004,8 @@
     "id": "Q014",
     "mensaje": 1,
     "pide": "Estática en GitHub Pages y datos actualizados cada semana con una Action",
-    "estado": "pendiente",
-    "faltan": [
-     "R31"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q015",
@@ -5226,8 +5211,7 @@
     "pide": "Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker?",
     "estado": "pendiente",
     "faltan": [
-     "R37",
-     "R31"
+     "R37"
     ]
    },
    {
@@ -5646,10 +5630,8 @@
     "id": "Q094",
     "mensaje": 141,
     "pide": "Separar el desarrollo de la interfaz de la web de la carga de discos (hoy chocan y no se puede publicar mientras corre la carga); explicar sin términos técnicos y decidir sin consultarle; mejorar la gestión del ciclo de vida del proyecto",
-    "estado": "pendiente",
-    "faltan": [
-     "R31"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q095",
@@ -5722,7 +5704,6 @@
     "pide": "Que una subida por mejora de la web no lance todo entero ni espere a la carga de datos (decenas de tareas de la web bloqueadas por eso); abordarlo antes de seguir",
     "estado": "pendiente",
     "faltan": [
-     "R31",
      "N7"
     ]
    },
@@ -5732,7 +5713,6 @@
     "pide": "No decir que la web funciona sin revisarla: contar tareas de web frente a backend; arreglar el listado de todos los discos del año (sin orden ni separación) y revisar la web a fondo apuntando cada fallo",
     "estado": "pendiente",
     "faltan": [
-     "R31",
      "N7"
     ]
    },
