@@ -17,6 +17,7 @@ import hashlib
 import json
 import os
 import re
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 import sys
 import time
@@ -502,6 +503,8 @@ def main():
             motivo = "tipo excluido: " + ", ".join(sorted(sec & tipos_excl))
         elif not tipo and pistas and pistas <= int(reglas.get("pistas_max_ep", 6)):
             motivo = f"probable EP ({pistas} pistas)"
+        elif reglas.get("max_no_latino") is not None and _fraccion_no_latina(f"{grupo[0].artista} {grupo[0].titulo}") > float(reglas["max_no_latino"]):
+            motivo = "alfabeto no latino (no es un disco en inglés)"      # N9.107: MusicBrainz marca «eng» discos japoneses, rusos o griegos
         elif m.get("idioma") and m["idioma"] not in idiomas and m["idioma"] not in ("zxx", "mul"):
             motivo = f"idioma {m['idioma']}"
         elif not m.get("idioma") and reglas.get("idioma_desconocido") == "descartar":
@@ -721,7 +724,18 @@ def _cargar_previos(config, t):
 
 
 def _slug(s):
-    return re.sub(r"[^a-z0-9]+", "-", normalizar(s.replace("|", " – "))).strip("-")[:90]
+    r = re.sub(r"[^a-z0-9]+", "-", normalizar(s.replace("|", " – "))).strip("-")[:90]
+    if len(r) < 3:     # 14-dic (N9.107): un título sin letras latinas dejaba ids como «7» o vacíos, y discos distintos se fundían; se añade una huella
+        r = (r + "-" if r else "") + hashlib.sha1(s.encode("utf-8")).hexdigest()[:8]
+    return r
+
+
+def _fraccion_no_latina(texto: str) -> float:
+    """Parte de las letras del texto que no son latinas (japonés, cirílico, griego, coreano, árabe…)."""
+    letras = [c for c in texto if c.isalpha()]
+    if not letras:
+        return 0.0
+    return sum(1 for c in letras if not unicodedata.name(c, "LATIN").startswith(("LATIN", "FULLWIDTH LATIN"))) / len(letras)
 
 
 def _anadir_fuente(disco, it: Item, por_id):
