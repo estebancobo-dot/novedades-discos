@@ -4122,6 +4122,10 @@
    },
    "peticiones": 437,
    "cache_nuevos": 1
+  },
+  "validar": {
+   "estado": "en_curso",
+   "inicio": "2026-12-14T16:37:50+00:00"
   }
  },
  "parada": "2026-12-14T11:38:03+00:00",
