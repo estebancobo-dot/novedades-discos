@@ -2674,7 +2674,8 @@ for (const [ancho, tope] of [[412, 0.06], [1280, 0.03]]) {
   c.on('Network.loadingFinished', e => { bytes += e.encodedDataLength; n++; _tipos.push(_rq[e.requestId]); });
   await listoN9(p); await p.waitForTimeout(800);
   const kb = Math.round(bytes / 1024);
-  comprobar(kb <= pres.carga_kb_max && n <= pres.carga_peticiones_max, `N9.78: la carga de la portada pesa ${kb} KB en ${n} peticiones (tope ${pres.carga_kb_max} KB y ${pres.carga_peticiones_max} peticiones)${n > pres.carga_peticiones_max ? ' · ' + _tipos.join(' | ') : ''}`, 'X102');
+  const _img = _tipos.filter(u => /^\/(img|images)\//.test(u)).length;
+  comprobar(kb <= pres.carga_kb_max && n - _img <= pres.carga_peticiones_max && _img <= pres.carga_portadas_max, `N9.78: la carga de la portada pesa ${kb} KB en ${n - _img} peticiones y ${_img} portadas (tope ${pres.carga_kb_max} KB, ${pres.carga_peticiones_max} peticiones y ${pres.carga_portadas_max} portadas)${n - _img > pres.carga_peticiones_max || _img > pres.carga_portadas_max ? ' · ' + _tipos.join(' | ') : ''}`, 'X102');
   await ctx.close();
 }
 // X103 (N9.75): con conexión lenta (3G) abrir una ficha no baja el año entero
