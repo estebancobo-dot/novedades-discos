@@ -1,52 +1,79 @@
 {
  "modo": "incremental",
- "inicio": "2026-12-12T17:07:15+00:00",
+ "inicio": "2026-12-14T16:55:46+00:00",
  "terminada": false,
  "fases": {
   "recoger": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-12T17:07:15+00:00"
+   "fin": "2026-12-14T16:55:46+00:00"
+  },
+  "enriquecer": {
+   "estado": "hecha",
+   "nota": "no pedida (--fases)",
+   "fin": "2026-12-14T16:55:46+00:00"
   },
   "criticas": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-12T17:07:15+00:00"
+   "fin": "2026-12-14T16:55:46+00:00"
   },
   "busqueda_inversa": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-12T17:07:15+00:00"
+   "fin": "2026-12-14T16:55:46+00:00"
+  },
+  "mapear": {
+   "estado": "hecha",
+   "nota": "no pedida (--fases)",
+   "fin": "2026-12-14T16:55:46+00:00"
+  },
+  "artistas": {
+   "estado": "hecha",
+   "nota": "no pedida (--fases)",
+   "fin": "2026-12-14T16:55:46+00:00"
   },
   "informe": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-12T17:07:15+00:00"
+   "fin": "2026-12-14T16:55:46+00:00"
   },
   "portadas": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-12T17:07:15+00:00"
+   "fin": "2026-12-14T16:55:46+00:00"
+  },
+  "web": {
+   "estado": "hecha",
+   "nota": "no pedida (--fases)",
+   "fin": "2026-12-14T16:55:46+00:00"
   },
   "referencias": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-12T17:07:15+00:00"
+   "fin": "2026-12-14T16:55:46+00:00"
   },
   "validar": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-12T17:07:15+00:00"
+   "fin": "2026-12-14T16:55:46+00:00"
   },
   "auditoria": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-12T17:07:15+00:00"
+   "fin": "2026-12-14T16:55:46+00:00"
   },
-  "enriquecer": {
+  "clasificar": {
    "estado": "en_curso",
-   "inicio": "2026-12-12T17:07:15+00:00"
+   "inicio": "2026-12-14T16:55:46+00:00"
   }
+ },
+ "ejecucion": {
+  "id": "49340835112-1",
+  "rama": "claude/discografia-country-rock-web-a98s2b",
+  "sha": "230336f55e",
+  "fecha": "2026-12-14T16:55:46+00:00",
+  "modo": "incremental"
  },
  "manual": true
 }

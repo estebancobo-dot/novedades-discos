@@ -1,12 +1,12 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-14 16:38 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-14T16:38:03+00:00.
+Escrito solo el 2026-12-14 16:55 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-14T16:47:00+00:00.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 209 de 330 en verde (**63 %**) · 🟡 aviso 12 · 🔴 fallo 11 · ⚫ sin comprobar 98
-- **Tus peticiones del chat**: 118 de 167 cumplidas (**71 %**); 1 rechazada por una regla tuya
-- **Fases de la web**: W1 20/20 · W2 18/20 · W3 3/3 · W4 1/2 · W5 5/5 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 6/7 · W11 5/5 · W12 36/36 · W13 0/10 · W14 0/19 · W15 0/8 · W16 0/4 · W17 0/5 · W18 0/3 · W19 0/8 · W20 0/7 · W21 0/2 · W22 0/1 · W23 0/3 · W24 0/4 · W25 0/4 · W26 0/3
+- **Requisitos**: 288 de 330 en verde (**87 %**) · 🟡 aviso 10 · 🔴 fallo 19 · ⚫ sin comprobar 13
+- **Tus peticiones del chat**: 117 de 167 cumplidas (**70 %**); 1 rechazada por una regla tuya
+- **Fases de la web**: W1 20/20 · W2 18/20 · W3 3/3 · W4 1/2 · W5 5/5 · W6 5/5 · W7 9/9 · W8 17/18 · W9 9/9 · W10 6/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 18/19 · W15 8/8 · W16 4/4 · W17 4/5 · W18 3/3 · W19 7/8 · W20 4/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3
 
 ## En marcha
 
@@ -41,23 +41,24 @@ Un paso está hecho cuando todos sus requisitos están en verde. Los días son e
 - Q006 (mensaje 1): Fuentes de prensa, listados y sellos concretos, verificadas una a una; descartar las de captcha — falta R18
 - Q007 (mensaje 1): Enriquecer con Bandcamp y MusicBrainz a 1 petición/4 s y 1/s; ante captcha o bloqueo, parar y avisar — falta R18, R19
 - Q009 (mensaje 1): Datos de cada disco (artista, título, fecha, sello, subgéneros, etiquetas, portada, pistas, tipo, fuentes, reseñas, enlaces); los EP se descartan — falta R26
+- Q013 (mensaje 1): Pensada primero para móvil — falta R30
 - Q015 (mensaje 1): Informe: discos por familia y subgénero, % con subgénero, % en Bandcamp, solo en una fuente, comparación con AOTY — falta M1
 - Q016 (mensaje 1): Plan corto antes de programar y un commit por fase — falta R34
 - Q027 (mensaje 13): Añadir los géneros y subgéneros de agenda-conciertos (rock, pop y afines; también el mensaje 14) — falta R46
 - Q031 (mensaje 16): Revisar qué ofrecen AOTY, RYM, Metacritic y AllMusic, de forma automática (también 17, 26, 30 y 57) — falta P6
-- Q034 (mensaje 25): Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48) — falta P9, R37
+- Q034 (mensaje 25): Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48) — falta P9
 - Q038 (mensaje 32): No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33) — falta P4
-- Q041 (mensaje 42): Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker? — falta R37
-- Q042 (mensaje 43): Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad, IA, UX y estado del arte, todo automático sin gastar — falta R37, R38
+- Q042 (mensaje 43): Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad, IA, UX y estado del arte, todo automático sin gastar — falta R38
 - Q043 (mensaje 47): Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? — falta P9, P4
 - Q044 (mensaje 48): Revisar el chat de arriba a abajo y escribir lo pedido, lo hecho y lo validado — falta P9
-- Q045 (mensaje 49): Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar lo posible — falta P9, R37
+- Q045 (mensaje 49): Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar lo posible — falta P9
 - Q046 (mensaje 52): Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53) — falta P4
 - Q048 (mensaje 55): Web profesional: carátulas, reseñas integradas, puntuaciones claras y artistas claros — falta J1
 - Q051 (mensaje 57): Saber cómo entran los discos nuevos cada semana y que no se pierden — falta R44
 - Q052 (mensaje 57): Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) — falta P4, R13
-- Q053 (mensaje 59): Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada — falta P4, R37
+- Q053 (mensaje 59): Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada — falta P4
 - Q054 (mensaje 62): Web en inglés y español con selector (y el 63: cambiar el título) — falta L3, L5
+- Q056 (mensaje 73): Mejoras de usabilidad en todas las secciones (listados, velocidad, filtros, detalles) y todos los requisitos en la web — falta U6
 - Q058 (mensaje 76): Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) — falta R13
 - Q061 (mensaje 80): ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensifier (80–82) — falta R44
 - Q066 (mensaje 85): Demasiados discos al azar y nada famosos; faltan los importantes de artistas de éxito, en todos los estilos — falta R42
