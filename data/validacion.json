@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-14T00:54:11+00:00",
+ "fecha": "2026-12-14T06:16:33+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -3618,10 +3618,10 @@
   },
   "tamano_ficheros": {
    "estado": "fallo",
-   "valor": 108.6,
-   "detalle": "el fichero más grande ocupa el 109 % de 50 MiB (aviso 70 %, fallo 95 %)",
+   "valor": 121.9,
+   "detalle": "el fichero más grande ocupa el 122 % de 50 MiB (aviso 70 %, fallo 95 %)",
    "ejemplos": [
-    "data/novedades.db: 54.3 MiB (109 % del aviso de GitHub)",
+    "data/novedades.db: 60.9 MiB (122 % del aviso de GitHub)",
     "data/almacen_datos.db: 47.7 MiB (95 % del aviso de GitHub)",
     "data/discos.json: 40.0 MiB (80 % del aviso de GitHub)"
    ]
@@ -3653,9 +3653,9 @@
    "estado": "ok",
    "valor": {
     "discos_viejos": 0,
-    "cache_pct": 9.0
+    "cache_pct": 0.0
    },
-   "detalle": "reglas al día (b2f29ade), caché 9.0 %",
+   "detalle": "reglas al día (b2f29ade), caché 0.0 %",
    "ejemplos": []
   },
   "cache_fuera_de_git": {
@@ -4112,15 +4112,15 @@
   },
   "rendimiento_movil": {
    "estado": "ok",
-   "valor": 99,
-   "detalle": "Lighthouse móvil 99 (mínimo 90) · 2026-12-14 · LCP 2.2 s · bloqueo 10 ms · 3517 elementos",
+   "valor": 95,
+   "detalle": "Lighthouse móvil 95 (mínimo 90) · 2026-12-14 · LCP 3.0 s · bloqueo 0 ms · 3517 elementos",
    "ejemplos": [
     "fecha: 2026-12-14",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 2.2 s",
-    "tbt: 10 ms",
-    "cls: 0.007",
-    "fcp: 1.1 s",
+    "lcp: 3.0 s",
+    "tbt: 0 ms",
+    "cls: 0",
+    "fcp: 1.4 s",
     "elementos: 3517",
     "peso: Total size was 452 KiB"
    ]

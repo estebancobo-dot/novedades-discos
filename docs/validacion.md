@@ -36,8 +36,8 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), L3 (aviso), L5 (aviso), R5
     - Sick Puppies – Wave the Bull: sobra classic-hard-rock
     - Feeder – Comfort in Sound Live: sobra indie-rock|modern-hard-rock
     - Bush – I Beat Loneliness: sobra classic-hard-rock
-- 🔴 **tamano_ficheros**: el fichero más grande ocupa el 109 % de 50 MiB (aviso 70 %, fallo 95 %) — 108.6
-    - data/novedades.db: 54.3 MiB (109 % del aviso de GitHub)
+- 🔴 **tamano_ficheros**: el fichero más grande ocupa el 122 % de 50 MiB (aviso 70 %, fallo 95 %) — 121.9
+    - data/novedades.db: 60.9 MiB (122 % del aviso de GitHub)
     - data/almacen_datos.db: 47.7 MiB (95 % del aviso de GitHub)
     - data/discos.json: 40.0 MiB (80 % del aviso de GitHub)
 - 🔴 **disco_solo_de_fuente_prohibida**: discos cuyo único origen es una fuente prohibida por su robots.txt — 85
