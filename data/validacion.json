@@ -1,36 +1,42 @@
 {
- "fecha": "2026-12-13T07:50:35+00:00",
+ "fecha": "2026-12-14T00:54:11+00:00",
  "capas": {
   "alcance": {
    "ok": 1
   },
   "clasificacion": {
-   "ok": 6,
-   "fallo": 1
+   "ok": 8,
+   "fallo": 1,
+   "aviso": 1
   },
   "datos": {
-   "ok": 12
+   "ok": 11,
+   "fallo": 1,
+   "sin_comprobar": 1
   },
   "descubrimiento": {
    "ok": 3,
-   "aviso": 1
+   "aviso": 1,
+   "fallo": 1
   },
   "estudio": {
    "ok": 2
   },
   "fuentes": {
-   "ok": 17,
-   "aviso": 1
+   "ok": 15,
+   "aviso": 2,
+   "fallo": 3
   },
   "informe": {
-   "ok": 1
+   "sin_comprobar": 1
   },
   "proceso": {
    "sin_comprobar": 3
   },
   "procesos": {
-   "ok": 19,
-   "aviso": 2,
+   "ok": 14,
+   "sin_comprobar": 3,
+   "aviso": 5,
    "fallo": 2
   },
   "publicacion": {
@@ -41,13 +47,12 @@
    "aviso": 1
   },
   "validacion": {
-   "ok": 4,
-   "fallo": 1
+   "ok": 5
   },
   "web": {
-   "ok": 146,
-   "fallo": 3,
-   "sin_comprobar": 75,
+   "ok": 148,
+   "fallo": 1,
+   "sin_comprobar": 90,
    "aviso": 2
   }
  },
@@ -58,7 +63,9 @@
    "texto": "Web de novedades de country/americana/folk y hard rock/AOR",
    "comprobaciones": [
     "familias_presentes"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "recoger"
   },
   "R2": {
    "estado": "ok",
@@ -66,7 +73,9 @@
    "texto": "Solo discos en inglés",
    "comprobaciones": [
     "solo_ingles"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "clasificar"
   },
   "R3": {
    "estado": "ok",
@@ -74,7 +83,9 @@
    "texto": "\"Mejor que el mercado\" frente a AOTY (más discos, antes, subgénero correcto) y decirlo si no se logra",
    "comprobaciones": [
     "descubrimiento_referencias"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "recoger"
   },
   "R4": {
    "estado": "ok",
@@ -82,7 +93,9 @@
    "texto": "Descartar EP",
    "comprobaciones": [
     "sin_ep"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "clasificar"
   },
   "R41": {
    "estado": "aviso",
@@ -90,7 +103,9 @@
    "texto": "Solo discos: nada de titulares de noticia (estrenos de canciones, fichajes, anuncios)",
    "comprobaciones": [
     "titulos_de_noticia"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "clasificar"
   },
   "R5": {
    "estado": "ok",
@@ -98,7 +113,9 @@
    "texto": "Descartar reediciones / remasters",
    "comprobaciones": [
     "sin_reediciones"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "clasificar"
   },
   "R6": {
    "estado": "ok",
@@ -106,7 +123,9 @@
    "texto": "Todo 2026 (enero–diciembre) además de los 5 últimos meses",
    "comprobaciones": [
     "ventana_y_meses"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "recoger"
   },
   "R7": {
    "estado": "ok",
@@ -115,7 +134,9 @@
    "comprobaciones": [
     "mejores_del_anio",
     "web:mejores"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "R8": {
    "estado": "ok",
@@ -123,7 +144,9 @@
    "texto": "Taxonomía cerrada del usuario con alias",
    "comprobaciones": [
     "taxonomia_valida"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "clasificar"
   },
   "R9": {
    "estado": "ok",
@@ -132,7 +155,9 @@
    "comprobaciones": [
     "taxonomia_valida",
     "familias_presentes"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "clasificar"
   },
   "R10": {
    "estado": "ok",
@@ -140,7 +165,9 @@
    "texto": "Etiqueta nueva → LLM una sola vez → mapeo_etiquetas.csv",
    "comprobaciones": [
     "mapeo_sin_pendientes"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "clasificar"
   },
   "R11": {
    "estado": "ok",
@@ -148,7 +175,9 @@
    "texto": "Nunca crear subgéneros; proponerlos en el informe",
    "comprobaciones": [
     "taxonomia_valida"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "clasificar"
   },
   "R12": {
    "estado": "ok",
@@ -156,7 +185,9 @@
    "texto": "LLM solo con el plan Pro, sin pagar API",
    "comprobaciones": [
     "llm_sin_pago"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "orquestacion"
   },
   "R13": {
    "estado": "fallo",
@@ -166,7 +197,9 @@
     "coherencia_fuentes",
     "muestra_de_referencia",
     "acuerdo_wikipedia"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "clasificar"
   },
   "R14": {
    "estado": "ok",
@@ -174,7 +207,9 @@
    "texto": "Verificar cada fuente propuesta",
    "comprobaciones": [
     "fuentes_estado"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "recoger"
   },
   "R15": {
    "estado": "ok",
@@ -182,7 +217,9 @@
    "texto": "5 fuentes extra por familia",
    "comprobaciones": [
     "fuentes_por_familia"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "recoger"
   },
   "R16": {
    "estado": "ok",
@@ -190,7 +227,9 @@
    "texto": "Usar todas las fuentes posibles",
    "comprobaciones": [
     "fuentes_estado"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "recoger"
   },
   "R17": {
    "estado": "ok",
@@ -199,24 +238,30 @@
    "comprobaciones": [
     "ritmo_peticiones",
     "intervalo_y_crawl_delay"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "recoger"
   },
   "R18": {
-   "estado": "ok",
+   "estado": "aviso",
    "capa": "fuentes",
    "texto": "Captcha o bloqueo: no saltarlo, avisar",
    "comprobaciones": [
     "bloqueos_respetados",
     "portadas_respetan_bloqueo"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "recoger"
   },
   "R19": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "fuentes",
    "texto": "Respetar robots.txt",
    "comprobaciones": [
-    "robots_activo"
-   ]
+    "robots_por_fuente"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "recoger"
   },
   "R20": {
    "estado": "ok",
@@ -224,7 +269,9 @@
    "texto": "No inventar datos ni fuentes",
    "comprobaciones": [
     "fuente_por_disco"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "consolidar"
   },
   "R21": {
    "estado": "ok",
@@ -232,7 +279,9 @@
    "texto": "Extensible sin código: nuevas fuentes solo con configuración",
    "comprobaciones": [
     "configuracion_valida"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "recoger"
   },
   "R22": {
    "estado": "ok",
@@ -240,7 +289,9 @@
    "texto": "Wikipedia \"List of 2026 albums\"",
    "comprobaciones": [
     "fuente_wikipedia"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "recoger"
   },
   "R23": {
    "estado": "ok",
@@ -248,7 +299,9 @@
    "texto": "Usar los repositorios compartidos (agenda-conciertos, radar de MusicBrainz, Deezer, UI de roberto-cabal…)",
    "comprobaciones": [
     "radares_activos"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "recoger"
   },
   "R24": {
    "estado": "ok",
@@ -256,7 +309,9 @@
    "texto": "Year End Lists; evaluar Musicboard, MusicTaste, Shfl, New Music Tracker",
    "comprobaciones": [
     "listas_anuales"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "recoger"
   },
   "R25": {
    "estado": "ok",
@@ -264,17 +319,21 @@
    "texto": "Spotify, Tidal",
    "comprobaciones": [
     "respuesta_r25"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "recoger"
   },
   "R26": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "datos",
    "texto": "Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces",
    "comprobaciones": [
     "cobertura_campos",
     "resenas_cobertura",
     "resenas_por_mes"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "consolidar"
   },
   "R27": {
    "estado": "ok",
@@ -283,7 +342,9 @@
    "comprobaciones": [
     "web:portada_semanas",
     "web:X46"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "R28": {
    "estado": "ok",
@@ -292,7 +353,9 @@
    "comprobaciones": [
     "web:ficha",
     "web:X47"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "R29": {
    "estado": "ok",
@@ -301,7 +364,9 @@
    "comprobaciones": [
     "web:filtros",
     "web:X48"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "R30": {
    "estado": "ok",
@@ -309,7 +374,9 @@
    "texto": "Pensada para móvil",
    "comprobaciones": [
     "web:movil"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "R31": {
    "estado": "ok",
@@ -317,7 +384,9 @@
    "texto": "Estática en GitHub Pages",
    "comprobaciones": [
     "web_publicada"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "R32": {
    "estado": "ok",
@@ -326,7 +395,9 @@
    "comprobaciones": [
     "web:mi_lista",
     "web:calendario"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "R33": {
    "estado": "ok",
@@ -334,56 +405,68 @@
    "texto": "Estudio de las funciones de AOTY, RYM, Metacritic, AllMusic",
    "comprobaciones": [
     "estudio_repetible"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "estado_del_arte"
   },
   "R34": {
-   "estado": "ok",
+   "estado": "sin_comprobar",
    "capa": "procesos",
    "texto": "Plan corto y OK antes de programar; un commit por fase",
-   "comprobaciones": [
-    "plan_y_commits_de_fase"
-   ]
+   "comprobaciones": [],
+   "severidad": "info",
+   "fase_duena": "orquestacion"
   },
   "R35": {
    "estado": "ok",
    "capa": "procesos",
    "texto": "Action semanal",
    "comprobaciones": [
-    "action_semanal"
-   ]
+    "datos_al_dia"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "orquestacion"
   },
   "R36": {
    "estado": "ok",
    "capa": "procesos",
    "texto": "Todo automático, sin sesión ni gasto",
    "comprobaciones": [
-    "action_semanal",
+    "datos_al_dia",
     "llm_sin_pago"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "orquestacion"
   },
   "R37": {
-   "estado": "ok",
+   "estado": "aviso",
    "capa": "procesos",
    "texto": "Persistencia, tolerancia a fallos, reanudar",
    "comprobaciones": [
-    "reanudacion"
-   ]
+    "ejecucion_sin_parar"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "orquestacion"
   },
   "R38": {
-   "estado": "ok",
+   "estado": "aviso",
    "capa": "procesos",
    "texto": "Escenarios nominales, de borde, esquina y error",
    "comprobaciones": [
-    "pruebas_existentes"
-   ]
+    "modulos_con_prueba"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "orquestacion"
   },
   "R39": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "Rendimiento",
    "comprobaciones": [
     "rendimiento_movil"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "R40": {
    "estado": "ok",
@@ -391,15 +474,17 @@
    "texto": "Secretos fuera del chat y del código",
    "comprobaciones": [
     "sin_secretos"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "orquestacion"
   },
   "M1": {
-   "estado": "ok",
+   "estado": "sin_comprobar",
    "capa": "informe",
    "texto": "El informe debe dar: discos por familia y subgénero, % con subgénero, % en Bandcamp, discos que solo están en una fuente, comparación con la página de géneros de AOTY o decir que no se puede",
-   "comprobaciones": [
-    "informe_secciones"
-   ]
+   "comprobaciones": [],
+   "severidad": "info",
+   "fase_duena": "informe"
   },
   "M2": {
    "estado": "ok",
@@ -407,7 +492,9 @@
    "texto": "Subgéneros \"frontera\" (country-blues, southern-gospel, heartland-rock; melodic-metal, power-metal, soft-rock): se etiquetan pero no son el foco. Desde el 5-dic-2026 (géneros pensados para discos, R48) todas las familias son foco y esos estilos están dentro de Blues acústico, Americana, Heavy y power metal y AOR; la regla sigue en el código por si vuelve a haber frontera",
    "comprobaciones": [
     "taxonomia_valida"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "clasificar"
   },
   "M3": {
    "estado": "ok",
@@ -415,7 +502,9 @@
    "texto": "Un disco puede tener varios subgéneros",
    "comprobaciones": [
     "varios_subgeneros"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "clasificar"
   },
   "M4": {
    "estado": "ok",
@@ -423,7 +512,9 @@
    "texto": "Fuentes concretas de prensa, listados y sellos",
    "comprobaciones": [
     "fuentes_estado"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "recoger"
   },
   "M5": {
    "estado": "ok",
@@ -431,7 +522,9 @@
    "texto": "Preguntas y explicaciones no técnicas",
    "comprobaciones": [
     "sin_jerga"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "orquestacion"
   },
   "M6": {
    "estado": "ok",
@@ -439,7 +532,9 @@
    "texto": "Fuentes de r/Music: Pause & Play, Hello Weimar Republic, Bandcamp Daily, Metacritic, AllMusic, AOTY",
    "comprobaciones": [
     "fuentes_estado"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "recoger"
   },
   "M7": {
    "estado": "ok",
@@ -447,7 +542,9 @@
    "texto": "Repos: albumoftheyearapi, album-of-the-year-analysis, topic \"allmusic\", radares de Spotify (robbyrussell, PaulMcInnis, dttncl, MusicReleases)",
    "comprobaciones": [
     "respuesta_m7"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "recoger"
   },
   "M8": {
    "estado": "ok",
@@ -455,15 +552,19 @@
    "texto": "Fuentes de agenda-conciertos: Wikipedia, Wikidata, Discogs, MusicBrainz, Last.fm, ReccoBeats, Wikimedia Commons",
    "comprobaciones": [
     "respuesta_m8"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "recoger"
   },
   "M9": {
-   "estado": "ok",
+   "estado": "aviso",
    "capa": "fuentes",
    "texto": "Pruebas de concepto saltándose Cloudflare",
    "comprobaciones": [
     "bloqueos_respetados"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "recoger"
   },
   "M10": {
    "estado": "ok",
@@ -471,7 +572,9 @@
    "texto": "¿Tidal tiene API gratis?",
    "comprobaciones": [
     "respuesta_m10"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "recoger"
   },
   "M11": {
    "estado": "ok",
@@ -479,7 +582,9 @@
    "texto": "New Music Tracker",
    "comprobaciones": [
     "estudio_repetible"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "estado_del_arte"
   },
   "A1": {
    "estado": "ok",
@@ -487,7 +592,9 @@
    "texto": "Abrir en \"Esta semana\" (de viernes a jueves) con discos ya publicados",
    "comprobaciones": [
     "web:A1"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "A2": {
    "estado": "ok",
@@ -495,7 +602,9 @@
    "texto": "Secciones: Esta semana · Destacados (mejor nota / más reseñas) · Recientes · Próximos",
    "comprobaciones": [
     "web:A2"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "A3": {
    "estado": "ok",
@@ -503,7 +612,9 @@
    "texto": "Cada sección con \"ver todo ›\"",
    "comprobaciones": [
     "web:A3"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "A4": {
    "estado": "ok",
@@ -511,7 +622,9 @@
    "texto": "Próximos lanzamientos aparte, en lista compacta por fecha (sin cuadros grandes)",
    "comprobaciones": [
     "web:A4"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "A5": {
    "estado": "ok",
@@ -519,7 +632,9 @@
    "texto": "Sin cuadros de colores con el nombre: si no hay portada, un marcador neutro discreto",
    "comprobaciones": [
     "web:A5"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "A6": {
    "estado": "ok",
@@ -527,7 +642,9 @@
    "texto": "Cabecera limpia: nombre, buscar, menú; la fila de meses dentro de Filtros",
    "comprobaciones": [
     "web:A6"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "A7": {
    "estado": "ok",
@@ -535,7 +652,9 @@
    "texto": "\"Semana del 27 de noviembre · 137 discos\" visible",
    "comprobaciones": [
     "web:A7"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "A8": {
    "estado": "ok",
@@ -543,7 +662,9 @@
    "texto": "Identidad propia: nombre, logo y estilo que no recuerden a la web de conciertos",
    "comprobaciones": [
     "web:A8"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "A9": {
    "estado": "ok",
@@ -551,7 +672,9 @@
    "texto": "\"Mejores notas recientes\": lista corta con nota, artista y medio",
    "comprobaciones": [
     "web:A9"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "A10": {
    "estado": "ok",
@@ -559,7 +682,9 @@
    "texto": "\"Discos a seguir\": portada + una frase de una reseña con su nota y medio",
    "comprobaciones": [
     "web:A10"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "A11": {
    "estado": "ok",
@@ -567,7 +692,9 @@
    "texto": "Sin publicidad ni rastreo",
    "comprobaciones": [
     "sin_rastreo"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "B1": {
    "estado": "ok",
@@ -575,7 +702,9 @@
    "texto": "Portada real, cuadrada, protagonista",
    "comprobaciones": [
     "web:B1"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "B2": {
    "estado": "ok",
@@ -583,7 +712,9 @@
    "texto": "Título del disco (letra con remate) y artista debajo, sin repetir el nombre",
    "comprobaciones": [
     "web:B2"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "B3": {
    "estado": "ok",
@@ -591,7 +722,9 @@
    "texto": "Fecha · estilo en una línea",
    "comprobaciones": [
     "web:B3"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "B4": {
    "estado": "ok",
@@ -599,7 +732,9 @@
    "texto": "Nota visible tipo Metacritic: cuadro de color (verde ≥ 8, amarillo 6–7,9, rojo < 6) + nº de reseñas",
    "comprobaciones": [
     "web:B4"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "B5": {
    "estado": "ok",
@@ -607,7 +742,9 @@
    "texto": "Indicador de interés (nº de reseñas/fuentes) en puntos, como la popularidad de NMT",
    "comprobaciones": [
     "web:B5"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "B6": {
    "estado": "ok",
@@ -615,7 +752,9 @@
    "texto": "Marca de tipo cuando no es estudio (Directo, Recopilatorio)",
    "comprobaciones": [
     "web:B6"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "B7": {
    "estado": "ok",
@@ -623,7 +762,9 @@
    "texto": "Guardar con un toque",
    "comprobaciones": [
     "web:mi_lista"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "C1": {
    "estado": "fallo",
@@ -632,7 +773,9 @@
    "comprobaciones": [
     "paginas_de_disco",
     "web:C1"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "C2": {
    "estado": "ok",
@@ -640,7 +783,9 @@
    "texto": "Migas: Artista / Disco",
    "comprobaciones": [
     "web:C2"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "C3": {
    "estado": "ok",
@@ -648,7 +793,9 @@
    "texto": "Cabecera: portada + título grande + \"de Artista\" enlazado + tipo · fecha · sello",
    "comprobaciones": [
     "web:C3"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "C4": {
    "estado": "ok",
@@ -656,7 +803,9 @@
    "texto": "Nota media grande + \"según N reseñas\"",
    "comprobaciones": [
     "web:C4"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "C5": {
    "estado": "ok",
@@ -664,7 +813,9 @@
    "texto": "\"Qué dice la crítica\": medio, nota, fecha, primera frase, \"leer reseña\"",
    "comprobaciones": [
     "web:C5"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "C6": {
    "estado": "ok",
@@ -672,7 +823,9 @@
    "texto": "Acciones: Escuchar luego · Escuchado · Favorito",
    "comprobaciones": [
     "web:C6"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "C7": {
    "estado": "ok",
@@ -680,7 +833,9 @@
    "texto": "Géneros y estilos como etiquetas que filtran",
    "comprobaciones": [
     "web:C7"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "C8": {
    "estado": "ok",
@@ -688,7 +843,9 @@
    "texto": "Escuchar en Qobuz, TIDAL, Apple Music, Spotify, Deezer, Bandcamp, YouTube",
    "comprobaciones": [
     "web:escuchar"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "C9": {
    "estado": "ok",
@@ -696,7 +853,9 @@
    "texto": "Comprar en Bandcamp / Qobuz",
    "comprobaciones": [
     "web:C9"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "C10": {
    "estado": "ok",
@@ -704,7 +863,9 @@
    "texto": "Lista de canciones con duración",
    "comprobaciones": [
     "web:C10"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "C11": {
    "estado": "ok",
@@ -712,7 +873,9 @@
    "texto": "\"Más de este artista\" con portadas",
    "comprobaciones": [
     "web:C11"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "C12": {
    "estado": "ok",
@@ -720,7 +883,9 @@
    "texto": "Parecidos",
    "comprobaciones": [
     "web:parecidos"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "C13": {
    "estado": "ok",
@@ -728,7 +893,9 @@
    "texto": "En qué listas de fin de año aparece",
    "comprobaciones": [
     "web:C13"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "C14": {
    "estado": "ok",
@@ -736,7 +903,9 @@
    "texto": "Dónde lo vimos (fuentes) y enlace a MusicBrainz",
    "comprobaciones": [
     "web:fuentes"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "C15": {
    "estado": "ok",
@@ -744,7 +913,9 @@
    "texto": "Nota con palabra: \"Muy favorable / Favorable / Dividida / Desfavorable\" + \"según N reseñas\"",
    "comprobaciones": [
     "web:C15"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "C16": {
    "estado": "ok",
@@ -752,7 +923,9 @@
    "texto": "Barra de reseñas positivas / mixtas / negativas con su número",
    "comprobaciones": [
     "web:C16"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "C17": {
    "estado": "ok",
@@ -760,7 +933,9 @@
    "texto": "Filtrar las reseñas: todas, positivas, mixtas, negativas",
    "comprobaciones": [
     "web:C17"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "C18": {
    "estado": "ok",
@@ -768,7 +943,9 @@
    "texto": "Cada reseña como tarjeta: fecha, nota en cuadro de color, medio, frase, \"reseña completa ↗\"",
    "comprobaciones": [
     "web:C18"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "C19": {
    "estado": "ok",
@@ -777,7 +954,9 @@
    "comprobaciones": [
     "resumen_corto",
     "web:C19"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "C20": {
    "estado": "sin_comprobar",
@@ -785,7 +964,9 @@
    "texto": "Estados de ánimo y temas",
    "comprobaciones": [
     "web:C20"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "D1": {
    "estado": "ok",
@@ -793,7 +974,9 @@
    "texto": "Página del artista con sus discos",
    "comprobaciones": [
     "web:D1"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "D2": {
    "estado": "ok",
@@ -801,7 +984,9 @@
    "texto": "Origen (\"de Nashville, EE. UU.\")",
    "comprobaciones": [
     "web:D2"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "D3": {
    "estado": "ok",
@@ -809,7 +994,9 @@
    "texto": "Discografía: álbumes, EP, directos",
    "comprobaciones": [
     "web:D3"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "D4": {
    "estado": "ok",
@@ -817,7 +1004,9 @@
    "texto": "Seguir al artista → sus novedades arriba en la portada",
    "comprobaciones": [
     "web:D4"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "E1": {
    "estado": "ok",
@@ -825,7 +1014,9 @@
    "texto": "Periodo: esta semana · 30 días · año a un toque; 90 días y este mes en Filtros → Fechas (4-dic, Q064: menos cosas arriba)",
    "comprobaciones": [
     "web:E1"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "E2": {
    "estado": "ok",
@@ -833,7 +1024,9 @@
    "texto": "Familia (chips) y subgénero dentro",
    "comprobaciones": [
     "web:filtros"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "E3": {
    "estado": "ok",
@@ -841,7 +1034,9 @@
    "texto": "Orden: más nuevos · mejor nota · más reseñados",
    "comprobaciones": [
     "web:orden"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "E4": {
    "estado": "ok",
@@ -849,7 +1044,9 @@
    "texto": "País del artista",
    "comprobaciones": [
     "web:E4"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "E5": {
    "estado": "ok",
@@ -857,7 +1054,9 @@
    "texto": "\"Solo mis artistas\"",
    "comprobaciones": [
     "web:E5"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "E6": {
    "estado": "ok",
@@ -865,7 +1064,9 @@
    "texto": "Contador de resultados y \"cargar más\"",
    "comprobaciones": [
     "web:filtros"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "E7": {
    "estado": "ok",
@@ -873,7 +1074,9 @@
    "texto": "Búsqueda por artista, disco o sello",
    "comprobaciones": [
     "web:busqueda"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "E8": {
    "estado": "ok",
@@ -881,7 +1084,9 @@
    "texto": "Vista de galería y de lista compacta",
    "comprobaciones": [
     "web:vistas"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "E9": {
    "estado": "ok",
@@ -889,7 +1094,9 @@
    "texto": "Tabla de todos los lanzamientos, ordenable por artista, disco, sello, género y nota",
    "comprobaciones": [
     "web:E9"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "E10": {
    "estado": "ok",
@@ -897,7 +1104,9 @@
    "texto": "Agrupar por día con una línea de tiempo para saltar de fecha",
    "comprobaciones": [
     "web:E10"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "F1": {
    "estado": "ok",
@@ -905,7 +1114,9 @@
    "texto": "Lo mejor del año: lista numerada con portada, nota, nº de reseñas",
    "comprobaciones": [
     "web:F1"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "F2": {
    "estado": "ok",
@@ -913,7 +1124,9 @@
    "texto": "Por familia",
    "comprobaciones": [
     "web:mejores"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "F3": {
    "estado": "ok",
@@ -921,7 +1134,9 @@
    "texto": "Lo mejor del mes y de la semana",
    "comprobaciones": [
     "web:F3"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "F4": {
    "estado": "ok",
@@ -930,7 +1145,9 @@
    "comprobaciones": [
     "listas_anuales",
     "web:X28"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "F5": {
    "estado": "ok",
@@ -938,7 +1155,9 @@
    "texto": "Orden ponderado por nº de reseñas (que un disco con 1 reseña no gane)",
    "comprobaciones": [
     "ranking_ponderado"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "F6": {
    "estado": "ok",
@@ -946,7 +1165,9 @@
    "texto": "Opción \"un disco por artista\" en los rankings",
    "comprobaciones": [
     "web:F6"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "F7": {
    "estado": "ok",
@@ -954,7 +1175,9 @@
    "texto": "\"Imprescindibles\" del mes (los de mejor nota con un mínimo de reseñas)",
    "comprobaciones": [
     "web:F7"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "F8": {
    "estado": "ok",
@@ -962,7 +1185,9 @@
    "texto": "\"Tal día como hoy\": discos que cumplen años",
    "comprobaciones": [
     "web:F8"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "G1": {
    "estado": "ok",
@@ -970,7 +1195,9 @@
    "texto": "Escuchar luego",
    "comprobaciones": [
     "web:mi_lista"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "G2": {
    "estado": "ok",
@@ -978,7 +1205,9 @@
    "texto": "Escuchados",
    "comprobaciones": [
     "web:C6"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "G3": {
    "estado": "ok",
@@ -986,7 +1215,9 @@
    "texto": "Favoritos",
    "comprobaciones": [
     "web:C6"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "G4": {
    "estado": "ok",
@@ -994,7 +1225,9 @@
    "texto": "Seguir artistas",
    "comprobaciones": [
     "web:G4"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "G5": {
    "estado": "ok",
@@ -1002,7 +1235,9 @@
    "texto": "RSS y calendario",
    "comprobaciones": [
     "rss_y_calendarios"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "I1": {
    "estado": "ok",
@@ -1010,7 +1245,9 @@
    "texto": "Títulos con letra con remate; datos con letra sin remate",
    "comprobaciones": [
     "web:I1"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "I2": {
    "estado": "ok",
@@ -1018,7 +1255,9 @@
    "texto": "Paleta sobria con un color de acento",
    "comprobaciones": [
     "web:I2"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "I3": {
    "estado": "ok",
@@ -1026,7 +1265,9 @@
    "texto": "Jerarquía y espacios: una cosa importante por bloque",
    "comprobaciones": [
     "web:I3"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "I4": {
    "estado": "ok",
@@ -1034,7 +1275,9 @@
    "texto": "Iconos propios, sin emojis",
    "comprobaciones": [
     "web:I4"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "I5": {
    "estado": "ok",
@@ -1042,7 +1285,9 @@
    "texto": "Escritorio: rejilla de 4–6 columnas; página del disco en dos columnas",
    "comprobaciones": [
     "web:I5"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "I6": {
    "estado": "ok",
@@ -1050,7 +1295,9 @@
    "texto": "Modo oscuro",
    "comprobaciones": [
     "web:modo_oscuro"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "J1": {
    "estado": "ok",
@@ -1058,7 +1305,9 @@
    "texto": "Portadas en el 95 % de los publicados (hoy 79 %)",
    "comprobaciones": [
     "cobertura_portadas"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "consolidar"
   },
   "J2": {
    "estado": "ok",
@@ -1066,7 +1315,9 @@
    "texto": "Primera frase de cada reseña",
    "comprobaciones": [
     "reseñas_con_frase"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "consolidar"
   },
   "J3": {
    "estado": "ok",
@@ -1074,7 +1325,9 @@
    "texto": "Lista de canciones",
    "comprobaciones": [
     "canciones"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "consolidar"
   },
   "J4": {
    "estado": "ok",
@@ -1082,7 +1335,9 @@
    "texto": "Origen del artista",
    "comprobaciones": [
     "origen_artistas"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "consolidar"
   },
   "J5": {
    "estado": "ok",
@@ -1090,7 +1345,9 @@
    "texto": "Popularidad",
    "comprobaciones": [
     "popularidad_discos"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "consolidar"
   },
   "J6": {
    "estado": "ok",
@@ -1098,16 +1355,19 @@
    "texto": "Discografía del artista",
    "comprobaciones": [
     "discografia_artistas"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "consolidar"
   },
   "K1": {
    "estado": "ok",
    "capa": "validacion",
    "texto": "Capturas de cada pantalla en móvil y escritorio en cada ejecución; cada fase se publica solo si cumple todos sus requisitos (lo valora la validación, no el usuario)",
    "comprobaciones": [
-    "capturas_al_dia",
-    "fases_definidas"
-   ]
+    "capturas_al_dia"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "validar"
   },
   "K2": {
    "estado": "ok",
@@ -1115,7 +1375,9 @@
    "texto": "Pruebas automáticas de contenido: portada en la primera pantalla, título y artista visibles, nota visible si existe, sin cuadros de color",
    "comprobaciones": [
     "web:contenido"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "validar"
   },
   "K3": {
    "estado": "ok",
@@ -1123,7 +1385,9 @@
    "texto": "Comparación lado a lado con NMT en las mismas pantallas",
    "comprobaciones": [
     "estudio_repetible"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "validar"
   },
   "K4": {
    "estado": "ok",
@@ -1131,15 +1395,19 @@
    "texto": "Accesibilidad WCAG 2.1 AA",
    "comprobaciones": [
     "web:accesibilidad"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "validar"
   },
   "K5": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "validacion",
    "texto": "Rendimiento móvil ≥ 90",
    "comprobaciones": [
     "rendimiento_movil"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "validar"
   },
   "P1": {
    "estado": "ok",
@@ -1147,15 +1415,19 @@
    "texto": "Cargar un año entero (p. ej. 2025) cambiando solo la configuración",
    "comprobaciones": [
     "anios_por_plantilla"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "orquestacion"
   },
   "P2": {
    "estado": "ok",
    "capa": "procesos",
    "texto": "Recogida semanal automática",
    "comprobaciones": [
-    "action_semanal"
-   ]
+    "datos_al_dia"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "orquestacion"
   },
   "P3": {
    "estado": "ok",
@@ -1163,17 +1435,20 @@
    "texto": "Auditoría \"¿perdemos discos?\" cada semana",
    "comprobaciones": [
     "descubrimiento_referencias"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "orquestacion"
   },
   "P4": {
    "estado": "aviso",
    "capa": "procesos",
    "texto": "Validación automática del procesamiento",
    "comprobaciones": [
-    "validacion_automatica",
     "descartes_con_resenas",
     "descartes_revisados_sin_publicar"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "orquestacion"
   },
   "P5": {
    "estado": "ok",
@@ -1181,7 +1456,9 @@
    "texto": "Estudio del estado del arte repetible",
    "comprobaciones": [
     "estudio_repetible"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "orquestacion"
   },
   "P7": {
    "estado": "ok",
@@ -1189,15 +1466,19 @@
    "texto": "Cada disco con sus pruebas por fuente (quién lo anunció, cuándo, con qué fecha) y una confianza",
    "comprobaciones": [
     "pruebas_por_fuente"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "orquestacion"
   },
   "P6": {
-   "estado": "ok",
+   "estado": "aviso",
    "capa": "procesos",
    "texto": "Webs que bloquean (AOTY, RYM, AllMusic)",
    "comprobaciones": [
     "bloqueos_respetados"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "orquestacion"
   },
   "L1": {
    "estado": "ok",
@@ -1205,7 +1486,9 @@
    "texto": "Web en español e inglés, con selector ES / EN en la cabecera",
    "comprobaciones": [
     "web:L1"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "L2": {
    "estado": "ok",
@@ -1213,7 +1496,9 @@
    "texto": "Idioma inicial el del móvil; se recuerda la elección; enlace con ?lang=en",
    "comprobaciones": [
     "web:L2"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "L3": {
    "estado": "aviso",
@@ -1222,7 +1507,9 @@
    "comprobaciones": [
     "idiomas_completos",
     "web:L3"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "L4": {
    "estado": "ok",
@@ -1231,7 +1518,9 @@
    "comprobaciones": [
     "taxonomia_traducida",
     "web:L4"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "L5": {
    "estado": "aviso",
@@ -1241,7 +1530,9 @@
     "idiomas_completos",
     "nombres_de_medios",
     "web:L5"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "L6": {
    "estado": "ok",
@@ -1249,7 +1540,9 @@
    "texto": "Nombre propio: Cara A (Side A) y logo de etiqueta de disco",
    "comprobaciones": [
     "web:L6"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "U1": {
    "estado": "ok",
@@ -1257,7 +1550,9 @@
    "texto": "El botón «atrás» del móvil cierra la ficha (no sale de la web)",
    "comprobaciones": [
     "web:U1"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "U2": {
    "estado": "ok",
@@ -1265,7 +1560,9 @@
    "texto": "Filtros activos a la vista, como etiquetas con × encima de los resultados",
    "comprobaciones": [
     "web:U2"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "U3": {
    "estado": "ok",
@@ -1273,7 +1570,9 @@
    "texto": "Filtro de nota mínima y «solo con reseñas»",
    "comprobaciones": [
     "web:U3"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "U4": {
    "estado": "ok",
@@ -1281,7 +1580,9 @@
    "texto": "Buscador de subgéneros dentro del panel de filtros",
    "comprobaciones": [
     "web:U4"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "U5": {
    "estado": "ok",
@@ -1289,7 +1590,9 @@
    "texto": "Reseñas largas plegadas: las 6 primeras y «ver todas»",
    "comprobaciones": [
     "web:U5"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "U6": {
    "estado": "ok",
@@ -1297,7 +1600,9 @@
    "texto": "Carga ligera: índice de datos por partes y la portada sin pintar cientos de tarjetas de golpe",
    "comprobaciones": [
     "web:U6"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "U7": {
    "estado": "ok",
@@ -1305,7 +1610,9 @@
    "texto": "El reproductor de Deezer se carga solo al pulsar «Escuchar»",
    "comprobaciones": [
     "web:U7"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "U8": {
    "estado": "ok",
@@ -1313,7 +1620,9 @@
    "texto": "Pasar al disco anterior o siguiente desde la ficha",
    "comprobaciones": [
     "web:U8"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "U9": {
    "estado": "ok",
@@ -1321,16 +1630,20 @@
    "texto": "Buscador con sugerencias de artistas y discos",
    "comprobaciones": [
     "web:U9"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "U10": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente",
    "comprobaciones": [
     "rendimiento_movil",
     "web:U10"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "E11": {
    "estado": "ok",
@@ -1338,7 +1651,9 @@
    "texto": "Todos los años y meses con discos en los filtros, agrupados por año y con su número de discos",
    "comprobaciones": [
     "web:E11"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "E12": {
    "estado": "ok",
@@ -1346,7 +1661,9 @@
    "texto": "Filtros rápidos de fecha: 5 a la vista (recientes, esta semana, 30 días, este año, todas) y todos en Filtros → Fechas; «Próximos» es su sección (4-dic, Q064)",
    "comprobaciones": [
     "web:E12"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X1": {
    "estado": "ok",
@@ -1354,7 +1671,9 @@
    "texto": "Barra de secciones (Novedades, Lo mejor, Próximos, Mi música) siempre visible en móvil, con la activa marcada",
    "comprobaciones": [
     "web:X1"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X2": {
    "estado": "ok",
@@ -1362,7 +1681,9 @@
    "texto": "El contenido empieza pronto: a ≤ 30 % del alto de pantalla (el primer disco a ≤ 40 %) y sin controles de orden ni de vista encima",
    "comprobaciones": [
     "web:X2"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X3": {
    "estado": "ok",
@@ -1370,7 +1691,9 @@
    "texto": "Ninguna sección dentro de un desplegable: Lo mejor, Próximos y Mi música se abren desde la barra",
    "comprobaciones": [
     "web:X3"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X4": {
    "estado": "ok",
@@ -1378,7 +1701,9 @@
    "texto": "Artista y disco son páginas: barra superior con «←» y título, sin controles de lista",
    "comprobaciones": [
     "web:X4"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X5": {
    "estado": "ok",
@@ -1386,7 +1711,9 @@
    "texto": "Filtros ordenados por uso (empiezan por Ordenar) y meses plegados",
    "comprobaciones": [
     "web:X5"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X6": {
    "estado": "ok",
@@ -1394,7 +1721,9 @@
    "texto": "«Atrás» vuelve a la pantalla anterior paso a paso (sección → artista → disco)",
    "comprobaciones": [
     "web:X6"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X7": {
    "estado": "ok",
@@ -1402,7 +1731,9 @@
    "texto": "Objetivos táctiles de la barra y la cabecera de al menos 44 × 44 px",
    "comprobaciones": [
     "web:X7"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X8": {
    "estado": "ok",
@@ -1410,7 +1741,9 @@
    "texto": "Cada sección y página con dirección y título propios",
    "comprobaciones": [
     "web:X8"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X9": {
    "estado": "ok",
@@ -1418,7 +1751,9 @@
    "texto": "Tareas típicas en ≤ 3 toques (6 tareas automatizadas)",
    "comprobaciones": [
     "web:X9"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "R42": {
    "estado": "ok",
@@ -1427,7 +1762,9 @@
    "comprobaciones": [
     "fama_cobertura",
     "web:R42"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "R43": {
    "estado": "ok",
@@ -1435,7 +1772,9 @@
    "texto": "Ningún disco conocido perdido (≥ 95 % de los discos con artículo en las listas de Wikipedia de nuestros géneros están en la web)",
    "comprobaciones": [
     "famosos_presentes"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "recoger"
   },
   "R44": {
    "estado": "aviso",
@@ -1443,7 +1782,9 @@
    "texto": "Los discos que el usuario dijo que faltaban están en la web o tienen su causa apuntada (data/revision_perdidos.csv)",
    "comprobaciones": [
     "perdidos_reportados"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "recoger"
   },
   "R45": {
    "estado": "ok",
@@ -1451,23 +1792,25 @@
    "texto": "Los discos conocidos tienen sus críticas (≥ 3 reseñas en el 90 % de los que tienen nota de Metacritic)",
    "comprobaciones": [
     "resenas_discos_conocidos"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "consolidar"
   },
   "R46": {
-   "estado": "ok",
+   "estado": "sin_comprobar",
    "capa": "datos",
    "texto": "Decisiones de géneros y subgéneros explicadas (de dónde sale cada familia y cada regla) en docs/fuentes-y-generos.md",
-   "comprobaciones": [
-    "doc_taxonomia"
-   ]
+   "comprobaciones": [],
+   "severidad": "info",
+   "fase_duena": "consolidar"
   },
   "R47": {
-   "estado": "ok",
+   "estado": "sin_comprobar",
    "capa": "procesos",
    "texto": "Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados, explicado en docs/arquitectura.md",
-   "comprobaciones": [
-    "doc_proceso_datos"
-   ]
+   "comprobaciones": [],
+   "severidad": "info",
+   "fase_duena": "orquestacion"
   },
   "P10": {
    "estado": "ok",
@@ -1475,15 +1818,17 @@
    "texto": "Lo largo (recogidas, reclasificación, releer fuentes) se hace en GitHub y no en la sesión: la Action se lanza a mano también en la rama de trabajo y solo publica desde main",
    "comprobaciones": [
     "trabajo_largo_en_github"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "orquestacion"
   },
   "P11": {
-   "estado": "ok",
+   "estado": "sin_comprobar",
    "capa": "procesos",
    "texto": "Saber en todo momento, sin preguntar a la sesión, qué % está hecho, qué está en marcha, qué falta y cuántos días (docs/estado.md, escrito solo por el proceso y la validación)",
-   "comprobaciones": [
-    "estado_al_dia"
-   ]
+   "comprobaciones": [],
+   "severidad": "info",
+   "fase_duena": "orquestacion"
   },
   "R48": {
    "estado": "ok",
@@ -1491,7 +1836,9 @@
    "texto": "Géneros pensados para discos nuevos, no copiados de la agenda de conciertos: cada subgénero con ≥ 10 discos y ninguna familia con más del 30 % (propuesta en data/taxonomia_propuesta.yaml; la decide el usuario)",
    "comprobaciones": [
     "taxonomia_util"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "consolidar"
   },
   "P12": {
    "estado": "fallo",
@@ -1499,7 +1846,9 @@
    "texto": "Los ficheros de datos no se acercan al límite de GitHub: aviso al 70 % de 50 MiB y fallo al 95 % (candidatos.json estaba al 99,85 %)",
    "comprobaciones": [
     "tamano_ficheros"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "orquestacion"
   },
   "P13": {
    "estado": "ok",
@@ -1507,7 +1856,9 @@
    "texto": "Las cachés de páginas y lecturas no están en git (127.000 ficheros): viajan en la caché de Actions como un solo fichero comprimido",
    "comprobaciones": [
     "cache_fuera_de_git"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "orquestacion"
   },
   "P14": {
    "estado": "aviso",
@@ -1515,7 +1866,9 @@
    "texto": "El estado de la carga es verdadero: una parada por tiempo queda como «parcial» (código 75, aviso visible) y una ejecución a medias se ve en la validación",
    "comprobaciones": [
     "ejecucion_sin_parar"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "orquestacion"
   },
   "P8": {
    "estado": "ok",
@@ -1523,7 +1876,9 @@
    "texto": "Los discos de cada semana entran solos y a tiempo (la última recogida tiene ≤ 8 días)",
    "comprobaciones": [
     "datos_al_dia"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "orquestacion"
   },
   "P9": {
    "estado": "fallo",
@@ -1531,7 +1886,9 @@
    "texto": "Todas las peticiones del chat apuntadas con sus requisitos; su estado se calcula solo (data/peticiones.yaml)",
    "comprobaciones": [
     "peticiones_registradas"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "orquestacion"
   },
   "C21": {
    "estado": "ok",
@@ -1539,7 +1896,9 @@
    "texto": "Cada canción de la ficha enlaza a su página (Deezer)",
    "comprobaciones": [
     "web:C21"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X10": {
    "estado": "ok",
@@ -1547,7 +1906,9 @@
    "texto": "El logo lleva al inicio (Novedades)",
    "comprobaciones": [
     "web:X10"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X11": {
    "estado": "ok",
@@ -1555,7 +1916,9 @@
    "texto": "«Quitar filtros» a la vista encima de los resultados en cuanto hay algún filtro",
    "comprobaciones": [
     "web:X11"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X12": {
    "estado": "ok",
@@ -1563,7 +1926,9 @@
    "texto": "Leyenda de las marcas (nota en color, puntos de fama, Destacado, Directo) a un toque desde la portada",
    "comprobaciones": [
     "web:X12"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X13": {
    "estado": "ok",
@@ -1571,7 +1936,9 @@
    "texto": "Probado en tamaño Android (Pixel 9, 412 × 923) además de iPhone",
    "comprobaciones": [
     "web:X13"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X14": {
    "estado": "ok",
@@ -1579,7 +1946,9 @@
    "texto": "El encabezado de la semana dice la verdad («Esta semana» solo si es la semana actual)",
    "comprobaciones": [
     "web:X14"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X15": {
    "estado": "ok",
@@ -1587,7 +1956,9 @@
    "texto": "Al entrar con el navegador en inglés no se ve español y luego inglés (ningún fotograma con los textos fijos en el idioma equivocado)",
    "comprobaciones": [
     "web:X15"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X16": {
    "estado": "ok",
@@ -1595,7 +1966,9 @@
    "texto": "Al cargar, ninguna tarjeta enseña la portada de otro disco (la portada de cada disco no cambia mientras se pinta la portada de la web)",
    "comprobaciones": [
     "web:X16"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X17": {
    "estado": "ok",
@@ -1603,7 +1976,9 @@
    "texto": "«Limpiar» en Filtros deja todo como al entrar: también el orden y Destacados",
    "comprobaciones": [
     "web:X17"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X18": {
    "estado": "ok",
@@ -1611,7 +1986,9 @@
    "texto": "La hoja de Filtros tiene aire entre sus bloques (≥ 8 px entre etiqueta y lo de encima): nada pegado",
    "comprobaciones": [
     "web:X18"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X19": {
    "estado": "ok",
@@ -1619,7 +1996,9 @@
    "texto": "La ficha del disco cabe en la pantalla: las reseñas tienen margen a los dos lados, sin desplazamiento lateral, y «volver» (←) no se confunde con anterior/siguiente (‹ ›)",
    "comprobaciones": [
     "web:X19"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X21": {
    "estado": "ok",
@@ -1627,7 +2006,9 @@
    "texto": "Al filtrar o buscar, la portada es una sola lista de resultados (los más conocidos primero) con su número, no agrupada por semanas",
    "comprobaciones": [
     "web:X21"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X22": {
    "estado": "ok",
@@ -1635,7 +2016,9 @@
    "texto": "Las portadas lentas (Cover Art Archive) se sirven desde la propia web y cargan al momento",
    "comprobaciones": [
     "web:X22"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X29": {
    "estado": "ok",
@@ -1643,7 +2026,9 @@
    "texto": "En la ficha de un disco la portada se ve al instante (la pequeña del listado) y la grande, de 600 px como máximo, se funde encima al llegar; nunca queda un hueco vacío esperando la foto",
    "comprobaciones": [
     "web:X29"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X30": {
    "estado": "ok",
@@ -1651,7 +2036,9 @@
    "texto": "«Limpiar» deja la web como al entrar: quita también la búsqueda por texto, el género de arriba y el artista, no solo los filtros del panel",
    "comprobaciones": [
     "web:X30"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X23": {
    "estado": "ok",
@@ -1659,7 +2046,9 @@
    "texto": "Cualquier filtro (también un rango de fechas, «Este año» o «Todas las fechas») termina en una lista de resultados con el número que dijo el botón «Ver N»; nunca vuelve a la portada con sus secciones",
    "comprobaciones": [
     "web:X23"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X24": {
    "estado": "ok",
@@ -1667,7 +2056,9 @@
    "texto": "En la discografía de un artista, los discos que tenemos reseñados se distinguen a simple vista (color propio del enlace y una marca), no solo por la negrita",
    "comprobaciones": [
     "web:X24"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X25": {
    "estado": "ok",
@@ -1675,7 +2066,9 @@
    "texto": "Márgenes coherentes en escritorio: logo, buscador, pestañas, chips de fechas y contenido empiezan en la misma línea izquierda",
    "comprobaciones": [
     "web:X25"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X26": {
    "estado": "ok",
@@ -1683,7 +2076,9 @@
    "texto": "Los botones de escucha abren la aplicación (Tidal, Spotify, Apple Music) cuando el disco tiene su identificador; si solo hay búsqueda, se dice",
    "comprobaciones": [
     "web:X26"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X27": {
    "estado": "ok",
@@ -1691,7 +2086,9 @@
    "texto": "Los filtros rápidos de fechas se ven enteros (ninguno cortado en el borde) o dejan claro que se desplazan",
    "comprobaciones": [
     "web:X27"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X28": {
    "estado": "ok",
@@ -1699,7 +2096,9 @@
    "texto": "Los listados anuales completos de la web de listados (cada lista con su medio y sus discos, de 2019 a hoy) se pueden consultar en «Lo mejor»",
    "comprobaciones": [
     "web:X28"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X20": {
    "estado": "ok",
@@ -1708,49 +2107,65 @@
    "comprobaciones": [
     "web:X20",
     "pruebas_por_fuente"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "N1": {
    "estado": "sin_comprobar",
    "capa": "proceso",
    "texto": "La carga de datos y el desarrollo de la web no se pisan: los datos generados van a su propia rama y la web se publica sin esperar a la carga (Q094)",
-   "comprobaciones": []
+   "comprobaciones": [],
+   "severidad": "info",
+   "fase_duena": "orquestacion"
   },
   "N2": {
    "estado": "sin_comprobar",
    "capa": "proceso",
    "texto": "La auditoría de mensajes revisa, petición por petición de la web, que la prueba mide lo pedido (con capturas) (Q093)",
-   "comprobaciones": []
+   "comprobaciones": [],
+   "severidad": "info",
+   "fase_duena": "orquestacion"
   },
   "N3": {
    "estado": "sin_comprobar",
    "capa": "web",
    "texto": "Velocidad medida de los listados y de la navegación entre ellos; portadas que faltan copiadas a la propia web (Q085)",
-   "comprobaciones": []
+   "comprobaciones": [],
+   "severidad": "info",
+   "fase_duena": "web"
   },
   "N4": {
    "estado": "sin_comprobar",
    "capa": "web",
    "texto": "Discografía del artista con tipo, orden y «ocultar singles»; puesto del año en la ficha; puesto en cada lista anual (AllMusic, AOTY, RYM; Q087–Q092)",
-   "comprobaciones": []
+   "comprobaciones": [],
+   "severidad": "info",
+   "fase_duena": "web"
   },
   "N5": {
    "estado": "sin_comprobar",
    "capa": "web",
    "texto": "Página de géneros con descripción y número de discos; «Under the radar» (RYM, AOTY; Q090–Q092)",
-   "comprobaciones": []
+   "comprobaciones": [],
+   "severidad": "info",
+   "fase_duena": "web"
   },
   "N6": {
    "estado": "sin_comprobar",
    "capa": "web",
    "texto": "«Elige tu servicio» de escucha: el botón principal lleva al servicio preferido (Q085)",
-   "comprobaciones": []
+   "comprobaciones": [],
+   "severidad": "info",
+   "fase_duena": "web"
   },
   "N7": {
    "estado": "sin_comprobar",
    "capa": "proceso",
    "texto": "Proceso sano: pruebas estables en GitHub y nada se sube con pruebas rotas; cada mensaje del usuario genera su petición y sus tareas (data/tareas.yaml)",
-   "comprobaciones": []
+   "comprobaciones": [],
+   "severidad": "info",
+   "fase_duena": "orquestacion"
   },
   "X31": {
    "estado": "ok",
@@ -1758,7 +2173,9 @@
    "texto": "En la página del artista, la discografía se puede filtrar por tipo (álbumes, EP, directos, recopilatorios) y el número cuadra",
    "comprobaciones": [
     "web:X31"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X32": {
    "estado": "ok",
@@ -1766,7 +2183,9 @@
    "texto": "En la página del artista, la discografía se puede ordenar por más nuevo, más antiguo y mejor nota",
    "comprobaciones": [
     "web:X32"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X34": {
    "estado": "ok",
@@ -1774,7 +2193,9 @@
    "texto": "Cada fila de la discografía lleva portada (o marcador), año y, en los discos que tenemos, reseñas y nota; en el móvil nada se sale de la pantalla",
    "comprobaciones": [
     "web:X34"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X35": {
    "estado": "ok",
@@ -1782,7 +2203,9 @@
    "texto": "La ficha dice el puesto del disco en «Lo mejor» de su año («Puesto n.º 3 de 2026»), igual que esa lista, y al tocarlo se va a ella",
    "comprobaciones": [
     "web:X35"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X38": {
    "estado": "ok",
@@ -1790,7 +2213,9 @@
    "texto": "Hay una pantalla «Géneros» con todos los subgéneros de nuestra clasificación, cada uno con su número real de discos y su descripción; al tocar uno se ve la lista con ese mismo número",
    "comprobaciones": [
     "web:X38"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X39": {
    "estado": "ok",
@@ -1798,7 +2223,9 @@
    "texto": "Un género tiene dirección propia («?genero=»): recargar lo conserva, «Atrás» vuelve a la pantalla de Géneros y hay una miga «‹ Géneros»",
    "comprobaciones": [
     "web:X39"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X40": {
    "estado": "ok",
@@ -1806,7 +2233,9 @@
    "texto": "La portada tiene «Under the radar»: discos con varias reseñas de medios y poca fama (el criterio está en data/config.yaml), al menos 5",
    "comprobaciones": [
     "web:X40"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X41": {
    "estado": "ok",
@@ -1814,7 +2243,9 @@
    "texto": "En inglés, la pantalla de Géneros, la miga y «Under the radar» salen en inglés, sin texto en español",
    "comprobaciones": [
     "web:X41"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X42": {
    "estado": "ok",
@@ -1822,7 +2253,9 @@
    "texto": "Hay un ajuste «Mi servicio de escucha» en la ficha; se guarda en el navegador y se recuerda tras recargar",
    "comprobaciones": [
     "web:X42"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X43": {
    "estado": "ok",
@@ -1830,7 +2263,9 @@
    "texto": "El botón principal de la ficha lleva al servicio elegido (enlace directo, o su búsqueda con la lupa); sin servicio elegido no hay botón principal",
    "comprobaciones": [
     "web:X43"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X44": {
    "estado": "ok",
@@ -1838,7 +2273,9 @@
    "texto": "Los enlaces de canción de la ficha buscan en el servicio elegido y cambian al cambiar de servicio",
    "comprobaciones": [
     "web:X44"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X45": {
    "estado": "ok",
@@ -1846,7 +2283,9 @@
    "texto": "La portada pone primero discos conocidos de todos los estilos: al menos el 60 % de los 12 primeros de «Esta semana» tienen fama por encima del corte (mensaje 85)",
    "comprobaciones": [
     "web:X45"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X46": {
    "estado": "ok",
@@ -1854,7 +2293,9 @@
    "texto": "La portada agrupa los discos por semanas (cada semana abarca 7 días como mucho) con la más reciente arriba",
    "comprobaciones": [
     "web:X46"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X47": {
    "estado": "ok",
@@ -1862,7 +2303,9 @@
    "texto": "La ficha de un disco con notas lleva portada, artista, título, fecha, sello, subgéneros, nota, reseñas y enlaces",
    "comprobaciones": [
     "web:X47"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X48": {
    "estado": "ok",
@@ -1870,7 +2313,9 @@
    "texto": "Los filtros empiezan en 5 meses y dos subgéneros a la vez suman sus discos, con la cuenta hecha aparte",
    "comprobaciones": [
     "web:X48"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X49": {
    "estado": "ok",
@@ -1878,7 +2323,9 @@
    "texto": "«Lo mejor» del año está ponderado por número de reseñas: un disco con 1 reseña solo va por encima de uno con 3 o más si tiene mejor nota",
    "comprobaciones": [
     "web:X49"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X50": {
    "estado": "ok",
@@ -1886,7 +2333,9 @@
    "texto": "El porcentaje de discos con enlace directo (no solo búsqueda) en Tidal, Spotify y Apple Music no baja de lo que hay hoy (35 %, 35 % y 45 %)",
    "comprobaciones": [
     "enlace_directo"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "consolidar"
   },
   "X51": {
    "estado": "ok",
@@ -1894,7 +2343,9 @@
    "texto": "Al tocar un disco no sale el destello azul del navegador y la ficha no muestra un aro azul de enfoque",
    "comprobaciones": [
     "web:X51"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X52": {
    "estado": "ok",
@@ -1902,7 +2353,9 @@
    "texto": "La cabecera tiene aire entre sus filas (logo y buscador, familias, filtros de fecha y filtros activos), también con filtros activos en móvil",
    "comprobaciones": [
     "web:X52"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X53": {
    "estado": "ok",
@@ -1910,7 +2363,9 @@
    "texto": "En la ficha, pasar al disco anterior o siguiente tarda menos de 0,6 s hasta ver el nuevo disco con su portada",
    "comprobaciones": [
     "web:X53"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X54": {
    "estado": "ok",
@@ -1918,7 +2373,9 @@
    "texto": "En un móvil lento (CPU 4× más lenta) cambiar de familia, de sección o de fechas repinta el listado en menos de 0,8 s",
    "comprobaciones": [
     "web:X54"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X55": {
    "estado": "ok",
@@ -1926,7 +2383,9 @@
    "texto": "Con una conexión 4G (1,6 Mbit/s, 150 ms) abrir la ficha de un disco enseña título y portada pequeña en menos de 1,5 s",
    "comprobaciones": [
     "web:X55"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X56": {
    "estado": "ok",
@@ -1934,7 +2393,9 @@
    "texto": "Al apoyar el dedo (o pasar el ratón) sobre un disco ya se piden su detalle y su portada grande, antes de abrir la ficha",
    "comprobaciones": [
     "web:X56"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X37": {
    "estado": "ok",
@@ -1942,7 +2403,9 @@
    "texto": "En «Lo mejor» el filtro de género reduce la lista (todas las filas son de ese género) y se puede cambiar entre año, mes y semana",
    "comprobaciones": [
     "web:X37"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X57": {
    "estado": "ok",
@@ -1950,7 +2413,9 @@
    "texto": "Con una semana elegida hay flechas para ir a la semana anterior y a la siguiente (la siguiente se desactiva en la semana actual)",
    "comprobaciones": [
     "web:X57"
-   ]
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "web"
   },
   "X58": {
    "estado": "sin_comprobar",
@@ -1958,7 +2423,9 @@
    "texto": "Los títulos de las tarjetas y del ranking se leen enteros hasta en 2 líneas (no se cortan en una) y todas las tarjetas de una fila tienen la misma altura",
    "comprobaciones": [
     "web:X58"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X63": {
    "estado": "sin_comprobar",
@@ -1966,7 +2433,9 @@
    "texto": "Ningún control visible mide menos de 24 px (WCAG 2.5.8; los enlaces dentro de un texto están exentos) y «Ver todo» y las casillas tienen zona de toque de 44 px",
    "comprobaciones": [
     "web:X63"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X59": {
    "estado": "sin_comprobar",
@@ -1974,7 +2443,9 @@
    "texto": "En móvil las pestañas de familia avisan con un degradado de que hay más, «Géneros» se alcanza deslizando y la pestaña activa siempre se ve",
    "comprobaciones": [
     "web:X59"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X60": {
    "estado": "sin_comprobar",
@@ -1982,7 +2453,9 @@
    "texto": "Al buscar no hay fechas rápidas (se busca en todos los años) y una búsqueda sin resultados dice qué se buscó y ofrece un botón que quita los filtros",
    "comprobaciones": [
     "web:X60"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X61": {
    "estado": "sin_comprobar",
@@ -1990,7 +2463,9 @@
    "texto": "Mi música vacío tiene un botón «Ver novedades» dentro del contenido que lleva a Novedades",
    "comprobaciones": [
     "web:X61"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X62": {
    "estado": "sin_comprobar",
@@ -1998,7 +2473,9 @@
    "texto": "La ficha de un disco sin reseñas muestra la sección compacta (no un título grande), deja 16 px tras la descripción del subgénero y los botones anterior/siguiente no tienen borde doble",
    "comprobaciones": [
     "web:X62"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X64": {
    "estado": "sin_comprobar",
@@ -2006,7 +2483,9 @@
    "texto": "En Filtros las fechas están en una sola sección (un título de fechas con «Año y mes» dentro) y «Año y mes» plegado no deja hueco",
    "comprobaciones": [
     "web:X64"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X65": {
    "estado": "sin_comprobar",
@@ -2014,7 +2493,9 @@
    "texto": "El número de cada día del calendario va sobre fondo opaco con contraste ≥ 4,5 : 1 en claro y oscuro",
    "comprobaciones": [
     "web:X65"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X66": {
    "estado": "sin_comprobar",
@@ -2022,7 +2503,9 @@
    "texto": "Géneros tiene saltos a cada familia y la barra inferior no marca ningún destino mientras se está en esa pantalla",
    "comprobaciones": [
     "web:X66"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X67": {
    "estado": "sin_comprobar",
@@ -2030,7 +2513,9 @@
    "texto": "La ficha del artista no repite el mismo disco en dos estadísticas ni repite etiquetas",
    "comprobaciones": [
     "web:X67"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X68": {
    "estado": "sin_comprobar",
@@ -2038,7 +2523,9 @@
    "texto": "La ficha del disco tiene un bloque de datos etiqueta→valor (tipo, fecha, sello y, si hay canciones, duración) que no desborda y deja los botones de guardar a la vista en la primera pantalla",
    "comprobaciones": [
     "web:X68"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X69": {
    "estado": "sin_comprobar",
@@ -2046,7 +2533,9 @@
    "texto": "Los botones de escuchar y comprar de la ficha miden al menos 44 px de alto y llevan un monograma de color con la inicial del servicio",
    "comprobaciones": [
     "web:X69"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X70": {
    "estado": "sin_comprobar",
@@ -2054,7 +2543,9 @@
    "texto": "La ficha del disco tiene un enlace «Avisar de un error» que abre una incidencia de GitHub con el título y el id del disco ya escritos",
    "comprobaciones": [
     "web:X70"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X71": {
    "estado": "sin_comprobar",
@@ -2062,7 +2553,9 @@
    "texto": "Cada reseña con fecha muestra la antigüedad relativa («hace N d») junto a la fecha completa",
    "comprobaciones": [
     "web:X71"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X72": {
    "estado": "sin_comprobar",
@@ -2070,7 +2563,9 @@
    "texto": "En la lista de canciones de la ficha se marca como «Más escuchada» solo la canción con más popularidad en Deezer, y ninguna si no hay ese dato",
    "comprobaciones": [
     "web:X72"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X73": {
    "estado": "sin_comprobar",
@@ -2078,7 +2573,9 @@
    "texto": "La página del artista muestra sus artistas parecidos (solo los que también están en la web) con su fuente, y cada uno se puede abrir",
    "comprobaciones": [
     "web:X73"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X74": {
    "estado": "sin_comprobar",
@@ -2086,7 +2583,9 @@
    "texto": "Las reseñas que AnyDecentMusic marca como «Print edition only» llevan la etiqueta «solo edición impresa» y esa marca no queda pegada a la frase",
    "comprobaciones": [
     "web:X74"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X75": {
    "estado": "sin_comprobar",
@@ -2094,7 +2593,9 @@
    "texto": "En las listas de la ficha («Parecidos», «Más de este artista») la fecha de cada fila ocupa una sola línea",
    "comprobaciones": [
     "web:X75"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X76": {
    "estado": "sin_comprobar",
@@ -2102,7 +2603,9 @@
    "texto": "El filtro de tipo de la discografía del artista enseña cuántos discos hay de cada tipo",
    "comprobaciones": [
     "web:X76"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X77": {
    "estado": "sin_comprobar",
@@ -2110,7 +2613,9 @@
    "texto": "La página del artista tiene el botón «Compartir» y el enlace «Avisar de un error» (incidencia de GitHub con el nombre del artista ya escrito)",
    "comprobaciones": [
     "web:X77"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X78": {
    "estado": "sin_comprobar",
@@ -2118,7 +2623,9 @@
    "texto": "Los botones y enlaces de la página del artista miden al menos 24 × 24 px (WCAG 2.5.8)",
    "comprobaciones": [
     "web:X78"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X79": {
    "estado": "sin_comprobar",
@@ -2126,7 +2633,9 @@
    "texto": "La tabla de lanzamientos en móvil no tiene filas altísimas: cada celda cabe en una línea (con «…» si es larga) y ninguna columna queda estrecha",
    "comprobaciones": [
     "web:X79"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X80": {
    "estado": "sin_comprobar",
@@ -2134,7 +2643,9 @@
    "texto": "La cabecera del artista muestra cuántos seguidores tiene en Deezer cuando hay dato",
    "comprobaciones": [
     "web:X80"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X81": {
    "estado": "sin_comprobar",
@@ -2142,7 +2653,9 @@
    "texto": "La página del artista tiene un botón que carga el reproductor de Deezer con sus canciones más populares (solo al pulsar)",
    "comprobaciones": [
     "web:X81"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X82": {
    "estado": "sin_comprobar",
@@ -2150,7 +2663,9 @@
    "texto": "Si el artista tiene más de 12 discos, la discografía tiene un buscador por título que filtra y conserva el foco",
    "comprobaciones": [
     "web:X82"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X84": {
    "estado": "sin_comprobar",
@@ -2158,7 +2673,9 @@
    "texto": "La cabecera del artista muestra su foto de Deezer, con texto alternativo y enlace a su página de Deezer como crédito, solo si hay artista de Deezer",
    "comprobaciones": [
     "web:X84"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X85": {
    "estado": "sin_comprobar",
@@ -2166,7 +2683,9 @@
    "texto": "La ficha del disco usa letra legible en móvil (datos 16 px, botones 15 px, reseñas 15 px, nada por debajo de 13 px) y no parte el nombre del medio de las reseñas letra a letra",
    "comprobaciones": [
     "web:X85"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X86": {
    "estado": "sin_comprobar",
@@ -2174,7 +2693,9 @@
    "texto": "La página del artista no tiene texto por debajo de 13 px, no repite el nombre del artista en cada tarjeta y el enlace «Avisar de un error» está en su propia línea sin mayúsculas",
    "comprobaciones": [
     "web:X86"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X87": {
    "estado": "sin_comprobar",
@@ -2182,7 +2703,9 @@
    "texto": "Al recargar una dirección de ficha o de artista no se ve primero el listado inicial: se ve «Cargando…» hasta que llegan los datos",
    "comprobaciones": [
     "web:X87"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X88": {
    "estado": "sin_comprobar",
@@ -2190,7 +2713,9 @@
    "texto": "Ningún texto visible baja de 13 px en las tarjetas, la lista, la tabla, Lo mejor, Próximos, Mi música y Géneros, ni en móvil ni en escritorio",
    "comprobaciones": [
     "web:X88"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X89": {
    "estado": "sin_comprobar",
@@ -2198,7 +2723,9 @@
    "texto": "En la tabla y en la ficha ningún botón ni selector mide menos de 24 px de alto y los enlaces de la tabla muestran un anillo de foco al usar el teclado",
    "comprobaciones": [
     "web:X89"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X90": {
    "estado": "sin_comprobar",
@@ -2206,7 +2733,9 @@
    "texto": "Las tarjetas marcan los discos destacados, la línea de género no se corta con puntos suspensivos y el nº de reseñas se ve también cuando hay nota",
    "comprobaciones": [
     "web:X90"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X91": {
    "estado": "sin_comprobar",
@@ -2214,7 +2743,9 @@
    "texto": "El listado se puede ordenar por «Más escuchados» (de más a menos fama) y por artista de la A a la Z",
    "comprobaciones": [
     "web:X91"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X92": {
    "estado": "sin_comprobar",
@@ -2222,7 +2753,9 @@
    "texto": "En la tabla ordenada por fecha lo ya publicado va primero y lo anunciado va después",
    "comprobaciones": [
     "web:X92"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X93": {
    "estado": "sin_comprobar",
@@ -2230,7 +2763,9 @@
    "texto": "«Destacados» es un botón a la vista junto a los periodos y las etiquetas de periodo son iguales en la barra y en el panel de filtros",
    "comprobaciones": [
     "web:X93"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X94": {
    "estado": "sin_comprobar",
@@ -2238,7 +2773,9 @@
    "texto": "En móvil la tabla enseña entero el título del disco, sin desplazarse a los lados",
    "comprobaciones": [
     "web:X94"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X95": {
    "estado": "sin_comprobar",
@@ -2246,7 +2783,9 @@
    "texto": "Si no llegan los datos, la web dice qué pasa sin números técnicos y ofrece «Reintentar», que vuelve a cargar",
    "comprobaciones": [
     "web:X95"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X96": {
    "estado": "sin_comprobar",
@@ -2254,7 +2793,9 @@
    "texto": "En la ficha «Escuchar» y «Comprar» van antes de «Qué dice la crítica» y a menos de dos pantallas de la cabecera",
    "comprobaciones": [
     "web:X96"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X97": {
    "estado": "sin_comprobar",
@@ -2262,7 +2803,9 @@
    "texto": "La antigüedad de las reseñas dice «hace 1 mes», «hace 2 meses», «hace 1 año», sin errores de singular y plural",
    "comprobaciones": [
     "web:X97"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X98": {
    "estado": "sin_comprobar",
@@ -2270,7 +2813,9 @@
    "texto": "Con más de 6 listas de fin de año la ficha enseña 5 y un botón «Ver las N listas» muestra el resto",
    "comprobaciones": [
     "web:X98"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X99": {
    "estado": "sin_comprobar",
@@ -2278,7 +2823,9 @@
    "texto": "Los títulos de sección de la ficha tienen el mismo nivel, hay separación antes de la crítica, el selector de servicio tiene estilo y el aviso de fecha se entiende",
    "comprobaciones": [
     "web:X99"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X100": {
    "estado": "sin_comprobar",
@@ -2286,7 +2833,9 @@
    "texto": "La portada no salta al llegar los datos: el desplazamiento de diseño (CLS) de la carga es menor de 0,06 en móvil y de 0,03 en escritorio (antes 0,075 y 0,037)",
    "comprobaciones": [
     "web:X100"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X101": {
    "estado": "sin_comprobar",
@@ -2294,7 +2843,9 @@
    "texto": "Abrir una ficha no descarga el año entero antes de pintarla: el archivo del año se pide después de llegar el detalle",
    "comprobaciones": [
     "web:X101"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X102": {
    "estado": "sin_comprobar",
@@ -2302,7 +2853,9 @@
    "texto": "La carga de la portada respeta el presupuesto de data/presupuesto_rendimiento.yaml (peso y número de peticiones)",
    "comprobaciones": [
     "web:X102"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X103": {
    "estado": "sin_comprobar",
@@ -2310,7 +2863,9 @@
    "texto": "Con conexión lenta (3G o ahorro de datos) abrir una ficha no descarga el año entero y la ficha sale igual",
    "comprobaciones": [
     "web:X103"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X104": {
    "estado": "sin_comprobar",
@@ -2318,7 +2873,9 @@
    "texto": "El puesto del año de la ficha viene en el detalle del disco, coincide con el calculado con el año entero y abrir la ficha no pide el archivo del año",
    "comprobaciones": [
     "web:X104"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X120": {
    "estado": "sin_comprobar",
@@ -2326,7 +2883,9 @@
    "texto": "En escritorio (1280 px) los 4 destinos están en la misma fila que la marca y el buscador (fila de 80 px como mucho, sin segunda barra); en el móvil la barra de destinos sigue fija abajo",
    "comprobaciones": [
     "web:X120"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X121": {
    "estado": "sin_comprobar",
@@ -2334,7 +2893,9 @@
    "texto": "Teclado (APG): Escape cierra la ficha y la leyenda y el foco vuelve al elemento que las abrió; las pestañas de familia cambian con las flechas y el foco se queda en la activa",
    "comprobaciones": [
     "web:X121"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X122": {
    "estado": "sin_comprobar",
@@ -2342,7 +2903,9 @@
    "texto": "Filtro «Reseñado por» en Filtros: el índice lleva el medio de cada reseña (solo medios con muchos discos, sube menos de 60 KB comprimido), el filtro deja solo discos reseñados por ese medio y se guarda en la dirección",
    "comprobaciones": [
     "web:X122"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X123": {
    "estado": "sin_comprobar",
@@ -2350,7 +2913,9 @@
    "texto": "A1 y A16: el foco no cae en el cuerpo al filtrar la discografía (vuelve al chip o al selector pulsado) ni al entrar en la página del artista (va al nombre), y <main> deja de ser aria-live: un solo aviso para lectores de pantalla",
    "comprobaciones": [
     "web:X123"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X124": {
    "estado": "sin_comprobar",
@@ -2358,7 +2923,9 @@
    "texto": "A2 y A3: los chips de tipo llevan aria-pressed, una búsqueda sin resultados en la discografía lo dice y ofrece quitar filtros, un artista que no existe tiene mensaje propio (sin hablar de filtros) y un artista sin ficha de MusicBrainz lo explica",
    "comprobaciones": [
     "web:X124"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X125": {
    "estado": "sin_comprobar",
@@ -2366,7 +2933,9 @@
    "texto": "A4, A7 y A8: la página del artista tiene un solo h1 con el nombre (la marca y la barra dejan de contar como encabezado), ningún disco sale a la vez como tarjeta y como fila de la discografía y los controles de orden tienen nombres distintos",
    "comprobaciones": [
     "web:X125"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X126": {
    "estado": "sin_comprobar",
@@ -2374,7 +2943,9 @@
    "texto": "A5 y A6: sin controles táctiles menores de 24 px, selectores de 36 px o más, filas de discografía y enlaces de la cabecera de 44 px o más, y cabecera móvil de 480 px como mucho sin «Primer disco conocido»",
    "comprobaciones": [
     "web:X126"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X127": {
    "estado": "sin_comprobar",
@@ -2382,7 +2953,9 @@
    "texto": "A9, A10 y A12: foto y fans por cada artista con el mismo nombre, enlaces externos (MusicBrainz por MBID; Bandcamp solo si el dato existe) con rel=noopener y aviso del tope de 100 discos de MusicBrainz con enlace al resto",
    "comprobaciones": [
     "web:X127"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X128": {
    "estado": "sin_comprobar",
@@ -2390,7 +2963,9 @@
    "texto": "A11: tipo, orden y búsqueda de la discografía van en la dirección (dtipo, dorden, dq), sin «desde=» vacío, y la recarga los conserva",
    "comprobaciones": [
     "web:X128"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X129": {
    "estado": "sin_comprobar",
@@ -2398,7 +2973,9 @@
    "texto": "A13 y A14: en escritorio el contenido del artista mide 1040 px como mucho con la cabecera en dos columnas; el presupuesto del artista (1,2 MB y LCP 2,5 s en la publicada) está escrito y rendimiento.cjs lo mide",
    "comprobaciones": [
     "web:X129"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X130": {
    "estado": "sin_comprobar",
@@ -2406,7 +2983,9 @@
    "texto": "A15: contraste real (axe-core, color-contrast) sin fallos en la página del artista, con y sin homónimos, en móvil y escritorio",
    "comprobaciones": [
     "web:X130"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X131": {
    "estado": "sin_comprobar",
@@ -2414,7 +2993,9 @@
    "texto": "F1: la previa de index.html (y su precarga) solo lleva direcciones de imagen válidas (nada de «dz:» ni «caa:») y sus portadas se ven pintadas, no «imagen rota», mientras llegan los datos; la medida de fluidez lo comprueba también en la web publicada (--url)",
    "comprobaciones": [
     "web:X131"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X132": {
    "estado": "sin_comprobar",
@@ -2422,7 +3003,9 @@
    "texto": "F2: tests/e2e/fluidez.cjs mide por fotograma destellos A→B→A, imágenes recreadas, saltos de maqueta, portadas visibles pintadas a 250 ms / 1 s / 3 s tras un scroll rápido y LoAF; los límites están en data/presupuesto_rendimiento.yaml (fluidez_*) y corre en Pruebas",
    "comprobaciones": [
     "web:X132"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X133": {
    "estado": "sin_comprobar",
@@ -2430,7 +3013,9 @@
    "texto": "F3: inicio.json se precarga en <head> y no espera a las portadas; las portadas de la previa van en webp; la primera tarjeta de la previa y la del listado real están a la misma altura (salto ≤ 4 px)",
    "comprobaciones": [
     "web:X133"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X134": {
    "estado": "sin_comprobar",
@@ -2438,7 +3023,9 @@
    "texto": "F4: abrir y cerrar una ficha, o ir a un artista y volver con «Atrás», conserva las mismas imágenes de las tarjetas (no se recrean)",
    "comprobaciones": [
     "web:X134"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X135": {
    "estado": "sin_comprobar",
@@ -2446,7 +3033,9 @@
    "texto": "F5: la portada de la ficha usa la misma dirección que ya se ve en el listado (sin otra petición) y sale pintada en el primer fotograma",
    "comprobaciones": [
     "web:X135"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X136": {
    "estado": "sin_comprobar",
@@ -2454,7 +3043,9 @@
    "texto": "F6: las portadas fuera de la pantalla no llevan «src» (las pide un cargador con IntersectionObserver y espera); un scroll rápido no las pide todas, las que se quedan a la vista se pintan y las de Deezer se piden en webp",
    "comprobaciones": [
     "web:X136"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X137": {
    "estado": "sin_comprobar",
@@ -2462,7 +3053,9 @@
    "texto": "F7 y F8: el cambio de pantalla es un fundido (View Transitions) si el navegador lo soporta y sigue funcionando si no; el service worker sirve el cascarón de lo guardado y actualiza detrás, con app.js y styles.css versionados por contenido en index.html",
    "comprobaciones": [
     "web:X137"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X138": {
    "estado": "sin_comprobar",
@@ -2470,7 +3063,9 @@
    "texto": "N9.24: el borde de los campos de texto, fechas y selectores se distingue del fondo con al menos 3:1 en claro y oscuro (WCAG 1.4.11); con el panel de filtros abierto el foco queda dentro y lo de detrás no se puede tabular, al cerrarlo vuelve al botón, y Tab cierra la lista de sugerencias (WCAG 2.4.11)",
    "comprobaciones": [
     "web:X138"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X139": {
    "estado": "sin_comprobar",
@@ -2478,7 +3073,9 @@
    "texto": "N9.88: abrir directamente la página de un artista en escritorio no mueve la maqueta (CLS ≤ 0,02; antes 0,106): sin pestañas de familia, con la barra de página y el ancho de 1040 px reservados desde el primer pintado",
    "comprobaciones": [
     "web:X139"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X140": {
    "estado": "sin_comprobar",
@@ -2486,7 +3083,9 @@
    "texto": "N9.95 (B1 y B2): abrir directamente ?artista= pide solo base.json y el fichero del artista (que lleva sus discos), sin inicio.json ni los años de discos; al salir del artista se baja el inicio y se pinta el listado; cada artista tiene una página estática a/<clave>.html con título, og:title, descripción y la lista de sus discos",
    "comprobaciones": [
     "web:X140"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X141": {
    "estado": "sin_comprobar",
@@ -2494,7 +3093,9 @@
    "texto": "N9.96: abrir ?artista= no baja las portadas de la previa de index.html (viven en un template que solo se abre sin artista, filtro ni ficha) y, si el artista no existe, no baja inicio.json ni los años de discos (artista directo ≤ 150 KB, inexistente ≤ 260 KB)",
    "comprobaciones": [
     "web:X141"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X142": {
    "estado": "sin_comprobar",
@@ -2502,7 +3103,9 @@
    "texto": "N9.97: sitemap.xml lista todas las páginas estáticas a/<clave>.html de artista (y robots.txt lo señala) y «Compartir» en la página de un artista comparte esa dirección estática",
    "comprobaciones": [
     "web:X142"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "X143": {
    "estado": "sin_comprobar",
@@ -2510,16 +3113,258 @@
    "texto": "N9.98: con filtros activos el botón de filtros dice «Filtros · N» (N = filtros activos) y mide al menos 24 px de alto; sin filtros dice solo «Filtros»",
    "comprobaciones": [
     "web:X143"
-   ]
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
+  },
+  "X250": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "N9.99: la cabecera del artista dice el tipo de año (grupo: formado; persona: nacimiento), los años y el número de la discografía conocida, y enlaza a MusicBrainz, Deezer (solo con dato) y el lugar en el mapa (solo con ciudad), todos ≥ 44 px; sin foto de Deezer, o si no carga, sale un monograma y no un hueco",
+   "comprobaciones": [
+    "web:X250"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
+  },
+  "X251": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "N9.99: la discografía lleva una línea de tiempo de lanzamientos por año (una barra por año, coherente con la lista, con texto para lectores y sin desborde en móvil)",
+   "comprobaciones": [
+    "web:X251"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
+  },
+  "X252": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "N9.99: estados claros de la página del artista: sin origen ni año (lo dice), sin ficha en MusicBrainz (explica y enlaza a buscarlo), ficha que no llega por falta de red (aviso propio con «Reintentar») y relleno de su sitio mientras carga",
+   "comprobaciones": [
+    "web:X252"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
+  },
+  "X253": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "N9.99: los discos de la discografía que no tenemos enlazan a su ficha de MusicBrainz (release-group, noopener, ≥ 44 px) y la lista explica el punto de los que sí están en Cara A",
+   "comprobaciones": [
+    "web:X253"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
+  },
+  "X270": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "N9.102-4.3 (W3): al pasar de la lista a un artista o a otra sección y volver (con «Atrás» o con la barra), la pantalla anterior no se destruye: vuelve con los mismos nodos e imágenes (0 nodos nuevos, 0 imágenes nuevas, sin rehacer HTML con innerHTML) y en el mismo punto de desplazamiento; si cambió lo guardado mientras se estaba fuera (seguir a un artista), se rehace en vez de enseñar la vieja",
+   "comprobaciones": [
+    "web:X270"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
+  },
+  "X271": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "N9.102-4.2 (W2): las portadas solo salen de una lista cerrada de hosts (data/presupuesto_rendimiento.yaml → imagen_hosts) o de copias propias reducidas; una portada de revista sin copia (americana-uk.com pesó 836 KB) no se pide y el disco sale con el marcador neutro; una portada alternativa permitida pasa a principal",
+   "comprobaciones": [
+    "web:X271"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
+  },
+  "X272": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "N9.102-4.1 (W1): el presupuesto de rendimiento (primera pantalla, elementos del documento tras 3 desplazamientos, imagen más pesada ≤ 120 KB, hosts de imagen, buscador con resultados ≤ 200 ms) está en data/presupuesto_rendimiento.yaml y lo mide tests/e2e/fluidez.cjs, que falla si se empeora",
+   "comprobaciones": [
+    "web:X272"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
+  },
+  "X150": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "N9.101: la vista de lista añade a cada tarjeta el sello, el país y la frase de la mejor reseña con su medio (la cuadrícula no cambia), sin desborde y con letra ≥ 13 px",
+   "comprobaciones": [
+    "web:X150"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
+  },
+  "X151": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "N9.101: la tabla tiene las columnas Reseñas y País (ordenables; reseñas de mayor a menor primero); en móvil se ocultan las secundarias sin desborde",
+   "comprobaciones": [
+    "web:X151"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
+  },
+  "X152": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "N9.102: «Ordenar» está a la vista sobre los resultados (≥ 24 px), sincronizado con el del panel y con la URL",
+   "comprobaciones": [
+    "web:X152"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
+  },
+  "X153": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "N9.103: la ficha muestra la insignia «Destacado», el atajo a «N listas», la frase de la mejor reseña junto a la nota, el país y miniaturas en «Parecidos»",
+   "comprobaciones": [
+    "web:X153"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
+  },
+  "X160": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "N9.102-4.9: la primera pantalla baja un inicio.json de ≤ 150 KB comprimidos (las últimas semanas y lo próximo); el resto de la ventana de inicio llega después, en silencio, de inicio_resto.json",
+   "comprobaciones": [
+    "web:X160"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
+  },
+  "X161": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "N9.102-4.5: abrir una ficha pide un solo fichero data/d/<id>.json (≤ 6 KB comprimidos) con el detalle y los «Parecidos» y «Más de este artista» ya elegidos y con portada, sin trozos de mes ni años de discos; un enlace a un disco antiguo se abre igual",
+   "comprobaciones": [
+    "web:X161"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
+  },
+  "X162": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "N9.103-5.1: la página del artista enseña lo que ya recoge el código (final de la trayectoria, género, miembros, miembro de, colaboraciones, biografía con crédito a Wikipedia y CC BY-SA, oyentes y alias); cada bloque existe solo si hay dato",
+   "comprobaciones": [
+    "web:X162"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
+  },
+  "X163": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "N9.103-6.5: el índice de discos no lleva portada_alt (el respaldo de la portada va en data/d/<id>.json); si la principal falla, la web lo pide y lo usa",
+   "comprobaciones": [
+    "web:X163"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   },
   "P15": {
-   "estado": "aviso",
+   "estado": "fallo",
    "capa": "fuentes",
    "texto": "Cada fuente activa aporta algo propio (discos que ninguna otra tiene) y su lectura llega al inicio de la ventana; si no, se avisa para decidir si se apaga o se amplía",
    "comprobaciones": [
     "fuente_con_aporte_unico",
-    "lectura_llega_al_inicio_de_ventana"
-   ]
+    "lectura_llega_al_inicio_de_ventana",
+    "frescura_fuente",
+    "caida_de_items",
+    "acierto_por_fuente",
+    "estado_sin_novedades_o_aviso",
+    "url_del_anio_en_curso",
+    "terminos_de_uso_revisados",
+    "robots_por_fuente"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "recoger"
+  },
+  "R49": {
+   "estado": "ok",
+   "capa": "datos",
+   "texto": "Ningún disco repetido (mismo artista y título, o mismo disco de MusicBrainz) ni pares de títulos casi iguales sin unir",
+   "comprobaciones": [
+    "duplicados",
+    "duplicados_parecidos"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "consolidar"
+  },
+  "R50": {
+   "estado": "fallo",
+   "capa": "descubrimiento",
+   "texto": "Cobertura del universo de MusicBrainz de nuestros géneros (en la web o descartado con motivo) por encima del mínimo",
+   "comprobaciones": [
+    "cobertura_universo"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "recoger"
+  },
+  "R51": {
+   "estado": "fallo",
+   "capa": "fuentes",
+   "texto": "Ningún disco publicado procede solo de una web que prohíbe su lectura (regla del usuario sobre bloqueos y condiciones de uso)",
+   "comprobaciones": [
+    "disco_solo_de_fuente_prohibida"
+   ],
+   "severidad": "bloquea",
+   "fase_duena": "recoger"
+  },
+  "R52": {
+   "estado": "ok",
+   "capa": "fuentes",
+   "texto": "Toda fuente apagada deja escrito el motivo",
+   "comprobaciones": [
+    "fuente_apagada_con_nota"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "recoger"
+  },
+  "R53": {
+   "estado": "ok",
+   "capa": "procesos",
+   "texto": "Los discos están clasificados con la versión actual de las reglas y la caché sirve el mínimo de peticiones",
+   "comprobaciones": [
+    "reglas_y_cache_al_dia"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "orquestacion"
+  },
+  "R54": {
+   "estado": "ok",
+   "capa": "clasificacion",
+   "texto": "La muestra ciega de clasificación cubre cada subgénero con al menos 6 filas y tiene al menos 40 «fuera» (columna conjunto = prueba)",
+   "comprobaciones": [
+    "muestra_ciega_cobertura"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "clasificar"
+  },
+  "R55": {
+   "estado": "ok",
+   "capa": "clasificacion",
+   "texto": "Precisión y recuerdo por subgénero y familia con su intervalo, medidos solo sobre las filas ciegas revisadas (desaparecidos aparte)",
+   "comprobaciones": [
+    "metricas_clasificacion"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "clasificar"
+  },
+  "R56": {
+   "estado": "aviso",
+   "capa": "clasificacion",
+   "texto": "Cada uno de los 9 alias dudosos tiene su revisión (10 discos) y acierta al menos el 70 % de los revisados",
+   "comprobaciones": [
+    "alias_dudosos"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "clasificar"
   }
  },
  "comprobaciones": {
@@ -2667,19 +3512,44 @@
   },
   "muestra_de_referencia": {
    "estado": "fallo",
-   "valor": 78.2,
-   "detalle": "115 de 147 discos de referencia exactamente bien; mínimo 85.0 %",
+   "valor": 74.2,
+   "detalle": "216 de 291 discos de prueba ciega exactamente bien; mínimo 85.0 %; muestra ciega: 291 revisadas y 39 por revisar",
    "ejemplos": [
-    "Onasander & RNGMNN – Illumination Phases: le falta synthwave; falta la familia synthdark",
-    "The Notwist – News from Planet Zombie: sobra post-rock|post-hardcore",
-    "Art d’Ecco – Scheele's Green: le falta glam-sleaze",
-    "Linda Perry – Let It Die Here: sobra classic-rock",
-    "MY PET ROCKET – Last of the Analogue Superheroes: sobra punk",
-    "Kahil El’Zabar – Sketches For Trane: debía quedar fuera",
-    "Hildur Guðnadóttir; Deutsches Symphonie-Orchester Berlin, Robert Ames – This Will Be Us: debía quedar fuera",
-    "Erykah Badu & The Alchemist – Before the World Blows: debía quedar fuera",
-    "Stray Kids – Karma: debía quedar fuera",
-    "Ninajirachi – I Love My Computer: debía quedar fuera"
+    "Puddle of Mudd – Kiss the Machine: sobra alternative-metal",
+    "Hinder – Back to Life: sobra classic-hard-rock",
+    "Sick Puppies – Wave the Bull: sobra classic-hard-rock",
+    "Feeder – Comfort in Sound Live: sobra indie-rock|modern-hard-rock",
+    "Bush – I Beat Loneliness: sobra classic-hard-rock",
+    "Saint Agnes – Your God Fearing Days are About to Begin: le falta blues-rock; sobra traditional-country",
+    "Joshua Hedley – All Hat: sobra country-pop",
+    "38 Special – Milestone: sobra blues-rock|classic-hard-rock",
+    "The Lemon Twigs – Written by Ronnie D’Addario: sobra glam-sleaze",
+    "The Darkness – One Way Ticket to Birmingham: Live at the NEC 2006: sobra heavy-metal|pop-rock"
+   ]
+  },
+  "muestra_ciega_cobertura": {
+   "estado": "ok",
+   "valor": 330,
+   "detalle": "330 filas de prueba ciega; subgéneros con pocas filas: 0",
+   "ejemplos": []
+  },
+  "metricas_clasificacion": {
+   "estado": "ok",
+   "valor": 291,
+   "detalle": "291 filas ciegas revisadas, 54 subgéneros medidos, 0 desaparecidos aparte",
+   "ejemplos": []
+  },
+  "alias_dudosos": {
+   "estado": "aviso",
+   "valor": 89,
+   "detalle": "89 discos de alias dudosos revisados",
+   "ejemplos": [
+    "«R&B» → soul-blues: 10.0 % de acierto en 10 discos revisados (mínimo 70.0 %)",
+    "«vaporwave» → synthwave: 20.0 % de acierto en 10 discos revisados (mínimo 70.0 %)",
+    "«experimental» → experimental-rock: 11.1 % de acierto en 9 discos revisados (mínimo 70.0 %)",
+    "«pop rock» → pop-rock: 60.0 % de acierto en 10 discos revisados (mínimo 70.0 %)",
+    "«soft rock» → aor: 30.0 % de acierto en 10 discos revisados (mínimo 70.0 %)",
+    "«nashville» → country-pop: 0.0 % de acierto en 10 discos revisados (mínimo 70.0 %)"
    ]
   },
   "acuerdo_wikipedia": {
@@ -2716,9 +3586,9 @@
    "estado": "ok",
    "valor": {
     "activas": {
-     "country": 22,
+     "country": 21,
      "hardrock": 17,
-     "metal": 4,
+     "metal": 3,
      "blues": 5,
      "punkgarage": 1,
      "indiepop": 2,
@@ -2748,10 +3618,11 @@
   },
   "tamano_ficheros": {
    "estado": "fallo",
-   "valor": 110.7,
-   "detalle": "el fichero más grande ocupa el 111 % de 50 MiB (aviso 70 %, fallo 95 %)",
+   "valor": 108.6,
+   "detalle": "el fichero más grande ocupa el 109 % de 50 MiB (aviso 70 %, fallo 95 %)",
    "ejemplos": [
-    "data/candidatos.json: 55.3 MiB (111 % del aviso de GitHub)",
+    "data/novedades.db: 54.3 MiB (109 % del aviso de GitHub)",
+    "data/almacen_datos.db: 47.7 MiB (95 % del aviso de GitHub)",
     "data/discos.json: 40.0 MiB (80 % del aviso de GitHub)"
    ]
   },
@@ -2779,9 +3650,12 @@
    "ejemplos": []
   },
   "reglas_y_cache_al_dia": {
-   "estado": "sin_datos",
-   "valor": null,
-   "detalle": "ningún disco con version_reglas ni contadores de caché todavía",
+   "estado": "ok",
+   "valor": {
+    "discos_viejos": 0,
+    "cache_pct": 9.0
+   },
+   "detalle": "reglas al día (b2f29ade), caché 9.0 %",
    "ejemplos": []
   },
   "cache_fuera_de_git": {
@@ -2811,8 +3685,8 @@
    "estado": "aviso",
    "valor": {
     "scm_radar": [
-     160,
-     63
+     159,
+     62
     ],
     "scm_resenas": [
      3,
@@ -2942,28 +3816,24 @@
      74,
      1
     ],
-    "blabbermouth": [
-     2,
-     0
-    ],
     "louderthanwar": [
      49,
      12
     ],
     "psychedelicbaby": [
-     20,
+     19,
      6
     ],
     "radar_musicbrainz": [
-     1100,
-     67
+     1097,
+     65
     ],
     "radar_listenbrainz": [
      374,
      71
     ],
     "radar_deezer": [
-     1267,
+     1266,
      311
     ],
     "newwest": [
@@ -3003,14 +3873,13 @@
      5
     ]
    },
-   "detalle": "fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-14)",
+   "detalle": "fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-15)",
    "ejemplos": [
     "fireworks: 2 discos, 0 únicos",
     "louder: 15 discos, 0 únicos",
     "anydecentmusic: 14 discos, 0 únicos",
     "stereogum_aotw: 11 discos, 0 únicos",
     "tlobf: 32 discos, 0 únicos",
-    "blabbermouth: 2 discos, 0 únicos",
     "newwest: 4 discos, 0 únicos",
     "ohboy: 1 discos, 0 únicos",
     "roar: 2 discos, 0 únicos",
@@ -3027,10 +3896,9 @@
   },
   "lectura_llega_al_inicio_de_ventana": {
    "estado": "aviso",
-   "valor": 11,
+   "valor": 10,
    "detalle": "fuentes cuya lectura no llega a 2025-02-15 (o a su inicio de lectura)",
    "ejemplos": [
-    "holler: su fecha más antigua es 2025-10-28, inicio de ventana 2025-01-01",
     "nodepression: su fecha más antigua es 2026-01-15, inicio de ventana 2025-01-01",
     "heavyharmonies: su fecha más antigua es 2026-07-27, inicio de ventana 2025-01-01",
     "melodicrock: su fecha más antigua es 2026-04-01, inicio de ventana 2025-01-01",
@@ -3039,19 +3907,67 @@
     "bluesblast: su fecha más antigua es 2025-08-30, inicio de ventana 2025-01-01",
     "dyingscene: su fecha más antigua es 2026-09-07, inicio de ventana 2025-01-01",
     "regen: su fecha más antigua es 2025-07-31, inicio de ventana 2025-01-01",
-    "louderthanwar: su fecha más antigua es 2026-02-21, inicio de ventana 2025-01-01"
+    "louderthanwar: su fecha más antigua es 2026-02-21, inicio de ventana 2025-01-01",
+    "folking: su fecha más antigua es 2026-10-06, inicio de ventana 2025-01-01"
    ]
   },
-  "robots_activo": {
+  "frescura_fuente": {
+   "estado": "aviso",
+   "valor": 4,
+   "detalle": "fuentes activas que llevan mucho más de su cadencia sin aportar nada (fallo: obsoletas, más de 180 días)",
+   "ejemplos": [
+    "scm_resenas: último item 2026-11-02 (42 días; su cadencia es de 11 días y el umbral 33)",
+    "melodicrock: último item 2026-06-23 (174 días; su cadencia es de 13 días y el umbral 39)",
+    "bandcampdaily: último item 2026-11-13 (31 días; su cadencia es de 7 días y el umbral 30)",
+    "psychedelicbaby: último item 2026-10-30 (45 días; su cadencia es de 7 días y el umbral 30)"
+   ]
+  },
+  "caida_de_items": {
    "estado": "ok",
-   "valor": null,
-   "detalle": "",
+   "valor": 0,
+   "detalle": "fuentes que dan menos de la mitad de su media de items",
    "ejemplos": []
   },
-  "bloqueos_respetados": {
+  "acierto_por_fuente": {
+   "estado": "sin_datos",
+   "valor": null,
+   "detalle": "estado_fuentes.json todavía no trae `leidas` por fuente (la próxima carga lo guarda)",
+   "ejemplos": []
+  },
+  "estado_sin_novedades_o_aviso": {
    "estado": "ok",
+   "valor": 0,
+   "detalle": "fuentes en estado «aviso» o «sin_novedades»",
+   "ejemplos": []
+  },
+  "url_del_anio_en_curso": {
+   "estado": "aviso",
+   "valor": 2,
+   "detalle": "fuentes de artículos anuales sin la dirección del año en curso",
+   "ejemplos": [
+    "rushonrock_mejores: ninguna dirección de 2026 en `urls` (añadir la del año nuevo; su nombre no sigue un patrón)",
+    "grtr_mejores: ninguna dirección de 2026 en `urls` (añadir la del año nuevo; su nombre no sigue un patrón)"
+   ]
+  },
+  "terminos_de_uso_revisados": {
+   "estado": "fallo",
+   "valor": null,
+   "detalle": "falta data/revision_terminos.csv",
+   "ejemplos": []
+  },
+  "robots_por_fuente": {
+   "estado": "fallo",
+   "valor": 2,
+   "detalle": "fuentes activas cuya URL el robots.txt no permite (apagarlas con nota)",
+   "ejemplos": [
+    "heavyharmonies: robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/newcds.cgi",
+    "hh_mejores: robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/2016best.cg"
+   ]
+  },
+  "bloqueos_respetados": {
+   "estado": "aviso",
    "valor": 3,
-   "detalle": "detección de bloqueos activa; fuentes bloqueadas que se dejan de leer",
+   "detalle": "fuentes bloqueadas o prohibidas ahora mismo (se dejan de leer)",
    "ejemplos": [
     "Heavy Harmonies – New Additions: robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/n",
     "Heavy Harmonies – Best CDs of the year: robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/2",
@@ -3165,15 +4081,9 @@
    ]
   },
   "resenas_cobertura": {
-   "estado": "ok",
-   "valor": {
-    "con_resena_pct": 67.1,
-    "solo_radar_pct": 33.3,
-    "media_por_disco": 2.1,
-    "con_3_o_mas": 1025,
-    "con_agregador_integrado": 918
-   },
-   "detalle": "67.1 % de los 8513 discos con fuente editorial tienen reseña (mínimo 50.0 %); 4242 discos solo de radar = 33.3 % del total (máximo 40.0 %); 5729 de 12755 con reseña en total",
+   "estado": "fallo",
+   "valor": 44.9,
+   "detalle": "5729 de 12755 discos publicados tienen reseña = 44.9 % (mínimo 50.0 %); tres o más: 8.0 %; por familia: blues 54.7 %; country 65.6 %; folk 56.5 %; hardrock 42.9 %; indiepop 30.8 %; metal 58.4 %; punkgarage 42.3 %; rock 36.9 %; synthdark 22.3 %; 4242 discos solo de radar = 33.3 % (máximo 40.0 %)",
    "ejemplos": []
   },
   "reseñas_con_frase": {
@@ -3201,18 +4111,18 @@
    "ejemplos": []
   },
   "rendimiento_movil": {
-   "estado": "fallo",
-   "valor": 87,
-   "detalle": "Lighthouse móvil 87 (mínimo 90) · 2026-12-13 · LCP 4.1 s · bloqueo 10 ms · 3525 elementos",
+   "estado": "ok",
+   "valor": 99,
+   "detalle": "Lighthouse móvil 99 (mínimo 90) · 2026-12-14 · LCP 2.2 s · bloqueo 10 ms · 3517 elementos",
    "ejemplos": [
-    "fecha: 2026-12-13",
+    "fecha: 2026-12-14",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 4.1 s",
+    "lcp: 2.2 s",
     "tbt: 10 ms",
     "cls: 0.007",
     "fcp: 1.1 s",
-    "elementos: 3525",
-    "peso: Total size was 635 KiB"
+    "elementos: 3517",
+    "peso: Total size was 452 KiB"
    ]
   },
   "web_publicada": {
@@ -3238,50 +4148,29 @@
   },
   "capturas_al_dia": {
    "estado": "ok",
-   "valor": 0.0,
+   "valor": 0.2,
    "detalle": "días desde las capturas más antiguas (máximo 8)",
-   "ejemplos": []
-  },
-  "fases_definidas": {
-   "estado": "ok",
-   "valor": 23,
-   "detalle": "fases con su lista de requisitos",
    "ejemplos": []
   },
   "llm_sin_pago": {
    "estado": "ok",
-   "valor": false,
-   "detalle": "API de pago desactivada",
+   "valor": 0,
+   "detalle": "API de pago desactivada en la configuración y sin clave en los workflows",
    "ejemplos": []
   },
-  "action_semanal": {
-   "estado": "ok",
-   "valor": null,
-   "detalle": "Action con ejecución cada sábado",
-   "ejemplos": []
-  },
-  "reanudacion": {
-   "estado": "ok",
-   "valor": null,
-   "detalle": "estado de fases, lecturas guardadas, CLAUDE.md y docs/progreso.md",
-   "ejemplos": []
-  },
-  "pruebas_existentes": {
-   "estado": "ok",
-   "valor": 454,
-   "detalle": "pruebas unitarias y de extremo a extremo",
-   "ejemplos": []
+  "modulos_con_prueba": {
+   "estado": "aviso",
+   "valor": 2,
+   "detalle": "módulos de scraper/ que ninguna prueba nombra",
+   "ejemplos": [
+    "html_texto",
+    "probar"
+   ]
   },
   "sin_secretos": {
    "estado": "ok",
    "valor": 0,
    "detalle": "claves o tokens escritos en el repositorio",
-   "ejemplos": []
-  },
-  "informe_secciones": {
-   "estado": "ok",
-   "valor": null,
-   "detalle": "secciones del informe",
    "ejemplos": []
   },
   "estudio_repetible": {
@@ -3292,10 +4181,9 @@
   },
   "idiomas_completos": {
    "estado": "aviso",
-   "valor": 337,
-   "detalle": "textos en es, en completos y con los mismos huecos; 3 sin usar",
+   "valor": 373,
+   "detalle": "textos en es, en completos y con los mismos huecos; 2 sin usar",
    "ejemplos": [
-    "artista.etiqueta",
     "ficha.oyentes",
     "ficha.puesto"
    ]
@@ -3576,12 +4464,6 @@
    "detalle": "textos de la taxonomía sin traducir",
    "ejemplos": []
   },
-  "validacion_automatica": {
-   "estado": "ok",
-   "valor": 88,
-   "detalle": "comprobaciones automáticas en scraper/validar.py",
-   "ejemplos": []
-  },
   "descubrimiento_referencias": {
    "estado": "ok",
    "valor": null,
@@ -3598,28 +4480,16 @@
   },
   "peticiones_registradas": {
    "estado": "fallo",
-   "valor": 160,
-   "detalle": "160 peticiones de 314 mensajes; todas con requisito",
+   "valor": 168,
+   "detalle": "168 peticiones de 340 mensajes; todas con requisito",
    "ejemplos": [
     "mensaje 303 sin apuntar"
    ]
   },
   "datos_al_dia": {
    "estado": "ok",
-   "valor": 1,
-   "detalle": "última recogida de todas las fuentes el 2026-12-12 (hace 1 días; máximo 8)",
-   "ejemplos": []
-  },
-  "doc_taxonomia": {
-   "estado": "ok",
-   "valor": 9,
-   "detalle": "familias explicadas",
-   "ejemplos": []
-  },
-  "doc_proceso_datos": {
-   "estado": "ok",
-   "valor": null,
-   "detalle": "nuevos, existentes y años pasados",
+   "valor": 2,
+   "detalle": "última recogida de todas las fuentes el 2026-12-12 (hace 2 días; máximo 8)",
    "ejemplos": []
   },
   "famosos_presentes": {
@@ -3661,12 +4531,6 @@
    "estado": "ok",
    "valor": 7,
    "detalle": "M8: respuesta documentada en docs/fuentes-y-generos.md, docs/requisitos.md",
-   "ejemplos": []
-  },
-  "plan_y_commits_de_fase": {
-   "estado": "ok",
-   "valor": 209,
-   "detalle": "plan escrito y un commit por fase",
    "ejemplos": []
   },
   "sin_jerga": {
@@ -3715,16 +4579,10 @@
    "detalle": "la Action hace lo largo en cualquier rama y la web se publica solo desde main (publicar.yml)",
    "ejemplos": []
   },
-  "estado_al_dia": {
-   "estado": "ok",
-   "valor": 0,
-   "detalle": "docs/estado.md con lo hecho, lo que está en marcha y lo que falta",
-   "ejemplos": []
-  },
   "cobertura_universo": {
    "estado": "fallo",
    "valor": 36.5,
-   "detalle": "4445 álbumes de MusicBrainz con 2 o más etiquetas y alguna de las nuestras: 1473 en la web (33.1 %), 151 descartados con motivo; mínimo 40.0 % (web + descartados)",
+   "detalle": "4444 álbumes de MusicBrainz con 2 o más etiquetas y alguna de las nuestras: 1472 en la web (33.1 %), 151 descartados con motivo; mínimo 40.0 % (web + descartados)",
    "ejemplos": []
   },
   "duplicados_parecidos": {
@@ -3794,12 +4652,9 @@
   },
   "W8": {
    "total": 18,
-   "ok": 16,
-   "faltan": [
-    "U10",
-    "R39"
-   ],
-   "lista": false
+   "ok": 18,
+   "faltan": [],
+   "lista": true
   },
   "W9": {
    "total": 9,
@@ -3962,6 +4817,38 @@
    ],
    "lista": false
   },
+  "W25": {
+   "total": 4,
+   "ok": 0,
+   "faltan": [
+    "X250",
+    "X251",
+    "X252",
+    "X253"
+   ],
+   "lista": false
+  },
+  "W26": {
+   "total": 3,
+   "ok": 0,
+   "faltan": [
+    "X270",
+    "X271",
+    "X272"
+   ],
+   "lista": false
+  },
+  "W24": {
+   "total": 4,
+   "ok": 0,
+   "faltan": [
+    "X150",
+    "X151",
+    "X152",
+    "X153"
+   ],
+   "lista": false
+  },
   "W18": {
    "total": 3,
    "ok": 0,
@@ -3974,16 +4861,32 @@
   }
  },
  "totales": {
-  "ok": 215,
-  "aviso": 7,
-  "fallo": 7,
-  "sin_comprobar": 78
+  "ok": 211,
+  "aviso": 12,
+  "fallo": 9,
+  "sin_comprobar": 98
+ },
+ "por_severidad": {
+  "bloquea": {
+   "ok": 139,
+   "fallo": 2,
+   "aviso": 2
+  },
+  "vigila": {
+   "ok": 72,
+   "aviso": 10,
+   "fallo": 7,
+   "sin_comprobar": 86
+  },
+  "info": {
+   "sin_comprobar": 12
+  }
  },
  "peticiones": {
-  "total": 160,
-  "cumplida": 125,
+  "total": 168,
+  "cumplida": 121,
+  "pendiente": 46,
   "rechazada": 1,
-  "pendiente": 34,
   "lista": [
    {
     "id": "Q001",
@@ -4024,15 +4927,20 @@
     "id": "Q006",
     "mensaje": 1,
     "pide": "Fuentes de prensa, listados y sellos concretos, verificadas una a una; descartar las de captcha",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "R18"
+    ]
    },
    {
     "id": "Q007",
     "mensaje": 1,
     "pide": "Enriquecer con Bandcamp y MusicBrainz a 1 petición/4 s y 1/s; ante captcha o bloqueo, parar y avisar",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "R18",
+     "R19"
+    ]
    },
    {
     "id": "Q008",
@@ -4045,8 +4953,10 @@
     "id": "Q009",
     "mensaje": 1,
     "pide": "Datos de cada disco (artista, título, fecha, sello, subgéneros, etiquetas, portada, pistas, tipo, fuentes, reseñas, enlaces); los EP se descartan",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "R26"
+    ]
    },
    {
     "id": "Q010",
@@ -4087,15 +4997,19 @@
     "id": "Q015",
     "mensaje": 1,
     "pide": "Informe: discos por familia y subgénero, % con subgénero, % en Bandcamp, solo en una fuente, comparación con AOTY",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "M1"
+    ]
    },
    {
     "id": "Q016",
     "mensaje": 1,
     "pide": "Plan corto antes de programar y un commit por fase",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "R34"
+    ]
    },
    {
     "id": "Q017",
@@ -4158,7 +5072,9 @@
     "mensaje": 10,
     "pide": "Pruebas de concepto saltándose Cloudflare con otras apps",
     "estado": "rechazada",
-    "faltan": [],
+    "faltan": [
+     "M9"
+    ],
     "rechazada": "La regla del propio usuario (mensaje 1 y CLAUDE.md) es no saltarse captchas ni bloqueos, tampoco desde otras máquinas o servicios. Se respeta y se avisa."
    },
    {
@@ -4172,8 +5088,10 @@
     "id": "Q027",
     "mensaje": 13,
     "pide": "Añadir los géneros y subgéneros de agenda-conciertos (rock, pop y afines; también el mensaje 14)",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "R46"
+    ]
    },
    {
     "id": "Q028",
@@ -4200,8 +5118,10 @@
     "id": "Q031",
     "mensaje": 16,
     "pide": "Revisar qué ofrecen AOTY, RYM, Metacritic y AllMusic, de forma automática (también 17, 26, 30 y 57)",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "P6"
+    ]
    },
    {
     "id": "Q032",
@@ -4223,7 +5143,8 @@
     "pide": "Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48)",
     "estado": "pendiente",
     "faltan": [
-     "P9"
+     "P9",
+     "R37"
     ]
    },
    {
@@ -4274,8 +5195,10 @@
     "id": "Q041",
     "mensaje": 42,
     "pide": "Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker?",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "R37"
+    ]
    },
    {
     "id": "Q042",
@@ -4283,7 +5206,8 @@
     "pide": "Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad, IA, UX y estado del arte, todo automático sin gastar",
     "estado": "pendiente",
     "faltan": [
-     "R39"
+     "R37",
+     "R38"
     ]
    },
    {
@@ -4311,7 +5235,8 @@
     "pide": "Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar lo posible",
     "estado": "pendiente",
     "faltan": [
-     "P9"
+     "P9",
+     "R37"
     ]
    },
    {
@@ -4376,7 +5301,8 @@
     "pide": "Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada",
     "estado": "pendiente",
     "faltan": [
-     "P4"
+     "P4",
+     "R37"
     ]
    },
    {
@@ -4400,10 +5326,8 @@
     "id": "Q056",
     "mensaje": 73,
     "pide": "Mejoras de usabilidad en todas las secciones (listados, velocidad, filtros, detalles) y todos los requisitos en la web",
-    "estado": "pendiente",
-    "faltan": [
-     "U10"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q057",
@@ -4490,8 +5414,10 @@
     "id": "Q068",
     "mensaje": 85,
     "pide": "Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "R47"
+    ]
    },
    {
     "id": "Q069",
@@ -4504,8 +5430,10 @@
     "id": "Q070",
     "mensaje": 85,
     "pide": "Cómo se decidieron los géneros y subgéneros",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "R46"
+    ]
    },
    {
     "id": "Q071",
@@ -4527,8 +5455,10 @@
     "id": "Q073",
     "mensaje": 88,
     "pide": "Adelante con la propuesta de géneros tal cual (y de dónde la he sacado)",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "R46"
+    ]
    },
    {
     "id": "Q074",
@@ -4543,15 +5473,19 @@
     "id": "Q075",
     "mensaje": 91,
     "pide": "Saber el estado de las tareas: hecho, en marcha, pendiente, % acabado y cuántos días faltan",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "P11"
+    ]
    },
    {
     "id": "Q076",
     "mensaje": 92,
     "pide": "Gastar mucho menos cuota (18 % de la semanal desde las 22 h) y no quedarse parado de madrugada",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "P11"
+    ]
    },
    {
     "id": "Q077",
@@ -4571,8 +5505,10 @@
     "id": "Q079",
     "mensaje": 97,
     "pide": "¿Todo es automático y tú no haces nada? Gastar pocos tokens pero acabar todas las tareas pendientes del plan; la sesión nueva no debe perder el contexto",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "P11"
+    ]
    },
    {
     "id": "Q080",
@@ -4592,10 +5528,8 @@
     "id": "Q082",
     "mensaje": 109,
     "pide": "Revisar la web de arriba a abajo en detalle: carga en español y pasa a inglés, márgenes mal entre widgets, portadas lentas, filtros que no funcionan",
-    "estado": "pendiente",
-    "faltan": [
-     "U10"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q083",
@@ -5182,38 +6116,1094 @@
     "pide": "Las tareas pueden ir juntas o separadas dentro de una fase de implementación (no todo blanco o negro); no crear documentos nuevos que no se usen: actualizar y leer los anteriores",
     "estado": "cumplida",
     "faltan": []
+   },
+   {
+    "id": "Q161",
+    "mensaje": 316,
+    "pide": "La web va peor (carga lenta, imágenes tardías, parpadeo, navegación mala); listado de álbum y artista pobres frente a las webs de referencia; la carga de datos tarda 15 h y va peor; arquitectura nueva y todas las fases sin terminar; arrancar agentes en paralelo para arreglar, revisar, analizar, implementar y validar todo al detalle y a bajo nivel",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q162",
+    "mensaje": 320,
+    "pide": "Parar el workflow, acabar todas las tareas de datos y lanzar el workflow nuevo completo o una prueba rápida (smoke) con intervalos más pequeños o menos datos; no esperar a algo que se va a cambiar; resumen simple de todos los cambios",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q163",
+    "mensaje": 324,
+    "pide": "Persistencia en ficheros de texto guardados en git en 2026 es absurda; los cambios explicados son cosméticos, no profundos ni profesionales; exige análisis a fondo de la parte de datos nueva",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q164",
+    "mensaje": 325,
+    "pide": "Replantear toda la arquitectura y cada fase y pipeline a fondo (no cambios pequeños ni cosméticos): auditar todo el código, qué se usa frente a qué debería usarse, y rediseñar para mejorar todo",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q165",
+    "mensaje": 333,
+    "pide": "Revisar en profundidad toda la arquitectura general, cada fase y etapa de las pipelines, en todos los aspectos y niveles, para rediseñarla a fondo (las auditorías anteriores fueron superficiales)",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q166",
+    "mensaje": 335,
+    "pide": "La web nueva: ¿está terminada y en main? Siguen tardando las imágenes en listados, ficha (álbumes similares), artistas, y al recargar sigue el parpadeo",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q167",
+    "mensaje": 339,
+    "pide": "Revisar desde 0 y a fondo todo con el estado del arte actual: cómo catalogar géneros y subgéneros de un álbum (mejor opción) y el análisis/rediseño de todas las fases del proyecto; por qué no se hizo en el análisis",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q168",
+    "mensaje": 340,
+    "pide": "Dejar «R&B» dentro de soul-blues y vaporwave dentro de synthwave; esperar al resultado de las tareas de análisis para decidir el resto",
+    "estado": "cumplida",
+    "faltan": []
    }
   ]
  },
- "avisos_historial": [
-  "fuente «scm_resenas»: 47 → 5",
-  "fuente «scm_noticias»: 26 → 1",
-  "fuente «whiskeyriff»: 52 → 0",
-  "fuente «americanauk»: 1003 → 38",
-  "fuente «twangville»: 284 → 10",
-  "fuente «nodepression»: 142 → 12",
-  "fuente «klof»: 542 → 20",
-  "fuente «americanahighways»: 1058 → 21",
-  "fuente «getreadytorock»: 532 → 24",
-  "fuente «metalplanet»: 253 → 9",
-  "fuente «pauseandplay»: 1281 → 71",
-  "fuente «bluesblast»: 295 → 15",
-  "fuente «bluesrockreview»: 204 → 9",
-  "fuente «punktastic»: 205 → 7",
-  "fuente «quietus»: 62 → 3",
-  "fuente «sideline»: 950 → 64",
-  "fuente «regen»: 397 → 10",
-  "fuente «angrymetalguy»: 1179 → 45",
-  "fuente «distortedsound»: 738 → 28",
-  "fuente «louderthanwar»: 263 → 18",
-  "fuente «psychedelicbaby»: 82 → 2",
-  "fuente «radar_musicbrainz»: 7681 → 356",
-  "fuente «radar_deezer»: 11485 → 348",
-  "fuente «yearendlists»: 14213 → 32895",
-  "fuente «beatsperminute»: 355 → 41",
-  "fuente «folking»: 35 → 11",
-  "motivo «clasificación»: 5450 → 1",
-  "fuente «whiskeyriff» ha dejado de dar discos (52 → 0)",
-  "fuente «blabbermouth» ha dejado de dar discos (1 → 0)"
- ]
+ "metricas_clasificacion": {
+  "conjunto": "prueba",
+  "revisadas": 291,
+  "desaparecidos": [],
+  "fuera": {
+   "fn": 12,
+   "tp": 36,
+   "fp": 1,
+   "precision_ic95": [
+    0.862,
+    0.995
+   ],
+   "recuerdo_ic95": [
+    0.612,
+    0.851
+   ]
+  },
+  "subgeneros": {
+   "acoustic-blues": {
+    "familia": "blues",
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_ic95": [
+     0.676,
+     1.0
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.676,
+     1.0
+    ]
+   },
+   "alt-country": {
+    "familia": "country",
+    "tp": 7,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.778,
+    "precision_ic95": [
+     0.453,
+     0.937
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.646,
+     1.0
+    ]
+   },
+   "alternative-metal": {
+    "familia": "metal",
+    "tp": 7,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.875,
+    "precision_ic95": [
+     0.529,
+     0.978
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.646,
+     1.0
+    ]
+   },
+   "alternative-rock": {
+    "familia": "rock",
+    "tp": 17,
+    "fp": 6,
+    "fn": 0,
+    "precision": 0.739,
+    "precision_ic95": [
+     0.535,
+     0.875
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.816,
+     1.0
+    ]
+   },
+   "americana": {
+    "familia": "country",
+    "tp": 15,
+    "fp": 2,
+    "fn": 1,
+    "precision": 0.882,
+    "precision_ic95": [
+     0.657,
+     0.967
+    ],
+    "recuerdo": 0.938,
+    "recuerdo_ic95": [
+     0.717,
+     0.989
+    ]
+   },
+   "aor": {
+    "familia": "hardrock",
+    "tp": 5,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.833,
+    "precision_ic95": [
+     0.436,
+     0.97
+    ],
+    "recuerdo": 0.714,
+    "recuerdo_ic95": [
+     0.359,
+     0.918
+    ]
+   },
+   "black-metal": {
+    "familia": "metal",
+    "tp": 11,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.917,
+    "precision_ic95": [
+     0.646,
+     0.985
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.741,
+     1.0
+    ]
+   },
+   "bluegrass": {
+    "familia": "country",
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_ic95": [
+     0.61,
+     1.0
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.61,
+     1.0
+    ]
+   },
+   "blues-rock": {
+    "familia": "blues",
+    "tp": 9,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.9,
+    "precision_ic95": [
+     0.596,
+     0.982
+    ],
+    "recuerdo": 0.9,
+    "recuerdo_ic95": [
+     0.596,
+     0.982
+    ]
+   },
+   "classic-hard-rock": {
+    "familia": "hardrock",
+    "tp": 9,
+    "fp": 6,
+    "fn": 2,
+    "precision": 0.6,
+    "precision_ic95": [
+     0.357,
+     0.802
+    ],
+    "recuerdo": 0.818,
+    "recuerdo_ic95": [
+     0.523,
+     0.949
+    ]
+   },
+   "classic-rock": {
+    "familia": "rock",
+    "tp": 2,
+    "fp": 4,
+    "fn": 3,
+    "precision": 0.333,
+    "precision_ic95": [
+     0.097,
+     0.7
+    ],
+    "recuerdo": 0.4,
+    "recuerdo_ic95": [
+     0.118,
+     0.769
+    ]
+   },
+   "contemporary-folk": {
+    "familia": "folk",
+    "tp": 17,
+    "fp": 6,
+    "fn": 0,
+    "precision": 0.739,
+    "precision_ic95": [
+     0.535,
+     0.875
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.816,
+     1.0
+    ]
+   },
+   "country-pop": {
+    "familia": "country",
+    "tp": 5,
+    "fp": 4,
+    "fn": 0,
+    "precision": 0.556,
+    "precision_ic95": [
+     0.267,
+     0.811
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.566,
+     1.0
+    ]
+   },
+   "country-rock": {
+    "familia": "country",
+    "tp": 7,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "precision_ic95": [
+     0.646,
+     1.0
+    ],
+    "recuerdo": 0.875,
+    "recuerdo_ic95": [
+     0.529,
+     0.978
+    ]
+   },
+   "darkwave": {
+    "familia": "synthdark",
+    "tp": 10,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_ic95": [
+     0.722,
+     1.0
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.722,
+     1.0
+    ]
+   },
+   "death-metal": {
+    "familia": "metal",
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_ic95": [
+     0.757,
+     1.0
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.757,
+     1.0
+    ]
+   },
+   "doom-metal": {
+    "familia": "metal",
+    "tp": 9,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_ic95": [
+     0.701,
+     1.0
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.701,
+     1.0
+    ]
+   },
+   "ebm": {
+    "familia": "synthdark",
+    "tp": 9,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_ic95": [
+     0.701,
+     1.0
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.701,
+     1.0
+    ]
+   },
+   "electric-blues": {
+    "familia": "blues",
+    "tp": 6,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.857,
+    "precision_ic95": [
+     0.487,
+     0.974
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.61,
+     1.0
+    ]
+   },
+   "experimental-rock": {
+    "familia": "rock",
+    "tp": 4,
+    "fp": 4,
+    "fn": 1,
+    "precision": 0.5,
+    "precision_ic95": [
+     0.215,
+     0.785
+    ],
+    "recuerdo": 0.8,
+    "recuerdo_ic95": [
+     0.376,
+     0.964
+    ]
+   },
+   "folk-rock": {
+    "familia": "folk",
+    "tp": 8,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.889,
+    "precision_ic95": [
+     0.565,
+     0.98
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.676,
+     1.0
+    ]
+   },
+   "garage-rock": {
+    "familia": "punkgarage",
+    "tp": 5,
+    "fp": 3,
+    "fn": 0,
+    "precision": 0.625,
+    "precision_ic95": [
+     0.306,
+     0.863
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.566,
+     1.0
+    ]
+   },
+   "glam-sleaze": {
+    "familia": "hardrock",
+    "tp": 2,
+    "fp": 3,
+    "fn": 0,
+    "precision": 0.4,
+    "precision_ic95": [
+     0.118,
+     0.769
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.342,
+     1.0
+    ]
+   },
+   "goth-rock": {
+    "familia": "synthdark",
+    "tp": 8,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.889,
+    "precision_ic95": [
+     0.565,
+     0.98
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.676,
+     1.0
+    ]
+   },
+   "grindcore": {
+    "familia": "metal",
+    "tp": 4,
+    "fp": 4,
+    "fn": 0,
+    "precision": 0.5,
+    "precision_ic95": [
+     0.215,
+     0.785
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.51,
+     1.0
+    ]
+   },
+   "hardcore": {
+    "familia": "punkgarage",
+    "tp": 7,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.875,
+    "precision_ic95": [
+     0.529,
+     0.978
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.646,
+     1.0
+    ]
+   },
+   "heavy-metal": {
+    "familia": "metal",
+    "tp": 12,
+    "fp": 2,
+    "fn": 1,
+    "precision": 0.857,
+    "precision_ic95": [
+     0.601,
+     0.96
+    ],
+    "recuerdo": 0.923,
+    "recuerdo_ic95": [
+     0.667,
+     0.986
+    ]
+   },
+   "indie-folk": {
+    "familia": "folk",
+    "tp": 12,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.923,
+    "precision_ic95": [
+     0.667,
+     0.986
+    ],
+    "recuerdo": 0.923,
+    "recuerdo_ic95": [
+     0.667,
+     0.986
+    ]
+   },
+   "indie-pop": {
+    "familia": "indiepop",
+    "tp": 11,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.846,
+    "precision_ic95": [
+     0.578,
+     0.957
+    ],
+    "recuerdo": 0.846,
+    "recuerdo_ic95": [
+     0.578,
+     0.957
+    ]
+   },
+   "indie-rock": {
+    "familia": "indiepop",
+    "tp": 14,
+    "fp": 4,
+    "fn": 1,
+    "precision": 0.778,
+    "precision_ic95": [
+     0.548,
+     0.91
+    ],
+    "recuerdo": 0.933,
+    "recuerdo_ic95": [
+     0.702,
+     0.988
+    ]
+   },
+   "metalcore": {
+    "familia": "metal",
+    "tp": 13,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_ic95": [
+     0.772,
+     1.0
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.772,
+     1.0
+    ]
+   },
+   "modern-hard-rock": {
+    "familia": "hardrock",
+    "tp": 5,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.833,
+    "precision_ic95": [
+     0.436,
+     0.97
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.566,
+     1.0
+    ]
+   },
+   "new-wave": {
+    "familia": "indiepop",
+    "tp": 8,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.889,
+    "precision_ic95": [
+     0.565,
+     0.98
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.676,
+     1.0
+    ]
+   },
+   "outlaw-country": {
+    "familia": "country",
+    "tp": 7,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_ic95": [
+     0.646,
+     1.0
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.646,
+     1.0
+    ]
+   },
+   "pop-punk": {
+    "familia": "punkgarage",
+    "tp": 9,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "precision_ic95": [
+     0.701,
+     1.0
+    ],
+    "recuerdo": 0.9,
+    "recuerdo_ic95": [
+     0.596,
+     0.982
+    ]
+   },
+   "pop-rock": {
+    "familia": "indiepop",
+    "tp": 12,
+    "fp": 8,
+    "fn": 2,
+    "precision": 0.6,
+    "precision_ic95": [
+     0.387,
+     0.781
+    ],
+    "recuerdo": 0.857,
+    "recuerdo_ic95": [
+     0.601,
+     0.96
+    ]
+   },
+   "post-hardcore": {
+    "familia": "punkgarage",
+    "tp": 8,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.8,
+    "precision_ic95": [
+     0.49,
+     0.943
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.676,
+     1.0
+    ]
+   },
+   "post-metal": {
+    "familia": "metal",
+    "tp": 10,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_ic95": [
+     0.722,
+     1.0
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.722,
+     1.0
+    ]
+   },
+   "post-punk": {
+    "familia": "punkgarage",
+    "tp": 8,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "precision_ic95": [
+     0.676,
+     1.0
+    ],
+    "recuerdo": 0.8,
+    "recuerdo_ic95": [
+     0.49,
+     0.943
+    ]
+   },
+   "post-rock": {
+    "familia": "rock",
+    "tp": 5,
+    "fp": 3,
+    "fn": 0,
+    "precision": 0.625,
+    "precision_ic95": [
+     0.306,
+     0.863
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.566,
+     1.0
+    ]
+   },
+   "prog-rock": {
+    "familia": "hardrock",
+    "tp": 6,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.857,
+    "precision_ic95": [
+     0.487,
+     0.974
+    ],
+    "recuerdo": 0.75,
+    "recuerdo_ic95": [
+     0.409,
+     0.929
+    ]
+   },
+   "progressive-metal": {
+    "familia": "metal",
+    "tp": 6,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "precision_ic95": [
+     0.61,
+     1.0
+    ],
+    "recuerdo": 0.857,
+    "recuerdo_ic95": [
+     0.487,
+     0.974
+    ]
+   },
+   "psychedelic-rock": {
+    "familia": "rock",
+    "tp": 13,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.929,
+    "precision_ic95": [
+     0.685,
+     0.987
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.772,
+     1.0
+    ]
+   },
+   "punk": {
+    "familia": "punkgarage",
+    "tp": 8,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.8,
+    "precision_ic95": [
+     0.49,
+     0.943
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.676,
+     1.0
+    ]
+   },
+   "shoegaze": {
+    "familia": "indiepop",
+    "tp": 9,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.818,
+    "precision_ic95": [
+     0.523,
+     0.949
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.701,
+     1.0
+    ]
+   },
+   "singer-songwriter": {
+    "familia": "folk",
+    "tp": 6,
+    "fp": 3,
+    "fn": 1,
+    "precision": 0.667,
+    "precision_ic95": [
+     0.354,
+     0.879
+    ],
+    "recuerdo": 0.857,
+    "recuerdo_ic95": [
+     0.487,
+     0.974
+    ]
+   },
+   "soul-blues": {
+    "familia": "blues",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_ic95": [
+     0.342,
+     1.0
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.342,
+     1.0
+    ]
+   },
+   "southern-rock": {
+    "familia": "hardrock",
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_ic95": [
+     0.566,
+     1.0
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.566,
+     1.0
+    ]
+   },
+   "stoner-rock": {
+    "familia": "hardrock",
+    "tp": 6,
+    "fp": 3,
+    "fn": 0,
+    "precision": 0.667,
+    "precision_ic95": [
+     0.354,
+     0.879
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.61,
+     1.0
+    ]
+   },
+   "symphonic-metal": {
+    "familia": "metal",
+    "tp": 11,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "precision_ic95": [
+     0.741,
+     1.0
+    ],
+    "recuerdo": 0.917,
+    "recuerdo_ic95": [
+     0.646,
+     0.985
+    ]
+   },
+   "synth-pop": {
+    "familia": "synthdark",
+    "tp": 6,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.857,
+    "precision_ic95": [
+     0.487,
+     0.974
+    ],
+    "recuerdo": 0.857,
+    "recuerdo_ic95": [
+     0.487,
+     0.974
+    ]
+   },
+   "synthwave": {
+    "familia": "synthdark",
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_ic95": [
+     0.51,
+     1.0
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.51,
+     1.0
+    ]
+   },
+   "thrash": {
+    "familia": "metal",
+    "tp": 9,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_ic95": [
+     0.701,
+     1.0
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.701,
+     1.0
+    ]
+   },
+   "traditional-country": {
+    "familia": "country",
+    "tp": 6,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.857,
+    "precision_ic95": [
+     0.487,
+     0.974
+    ],
+    "recuerdo": 0.857,
+    "recuerdo_ic95": [
+     0.487,
+     0.974
+    ]
+   }
+  },
+  "familias": {
+   "blues": {
+    "familia": "blues",
+    "tp": 19,
+    "fp": 5,
+    "fn": 0,
+    "precision": 0.792,
+    "precision_ic95": [
+     0.595,
+     0.908
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.832,
+     1.0
+    ]
+   },
+   "country": {
+    "familia": "country",
+    "tp": 30,
+    "fp": 11,
+    "fn": 0,
+    "precision": 0.732,
+    "precision_ic95": [
+     0.581,
+     0.843
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.886,
+     1.0
+    ]
+   },
+   "folk": {
+    "familia": "folk",
+    "tp": 24,
+    "fp": 12,
+    "fn": 0,
+    "precision": 0.667,
+    "precision_ic95": [
+     0.503,
+     0.798
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.862,
+     1.0
+    ]
+   },
+   "hardrock": {
+    "familia": "hardrock",
+    "tp": 18,
+    "fp": 19,
+    "fn": 0,
+    "precision": 0.486,
+    "precision_ic95": [
+     0.334,
+     0.641
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.824,
+     1.0
+    ]
+   },
+   "indiepop": {
+    "familia": "indiepop",
+    "tp": 31,
+    "fp": 25,
+    "fn": 0,
+    "precision": 0.554,
+    "precision_ic95": [
+     0.424,
+     0.676
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.89,
+     1.0
+    ]
+   },
+   "metal": {
+    "familia": "metal",
+    "tp": 56,
+    "fp": 12,
+    "fn": 0,
+    "precision": 0.824,
+    "precision_ic95": [
+     0.716,
+     0.896
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.936,
+     1.0
+    ]
+   },
+   "punkgarage": {
+    "familia": "punkgarage",
+    "tp": 26,
+    "fp": 12,
+    "fn": 0,
+    "precision": 0.684,
+    "precision_ic95": [
+     0.525,
+     0.809
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.871,
+     1.0
+    ]
+   },
+   "rock": {
+    "familia": "rock",
+    "tp": 21,
+    "fp": 33,
+    "fn": 0,
+    "precision": 0.389,
+    "precision_ic95": [
+     0.27,
+     0.522
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.845,
+     1.0
+    ]
+   },
+   "synthdark": {
+    "familia": "synthdark",
+    "tp": 20,
+    "fp": 5,
+    "fn": 0,
+    "precision": 0.8,
+    "precision_ic95": [
+     0.609,
+     0.911
+    ],
+    "recuerdo": 1.0,
+    "recuerdo_ic95": [
+     0.839,
+     1.0
+    ]
+   }
+  }
+ },
+ "avisos_historial": []
 }
