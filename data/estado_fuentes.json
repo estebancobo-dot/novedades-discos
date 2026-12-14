@@ -1586,5 +1586,14 @@
    "sha": "566e4b6d27",
    "fecha": "2026-12-14T08:56:22+00:00"
   }
+ },
+ "clasificacion": {
+  "version_reglas": "8ed462c8d881",
+  "huella": "a24d3e1a558d",
+  "candidatos": "ef2d437fd434",
+  "fecha": "2026-12-14",
+  "discos": 17251,
+  "cambian_subgenero_segunda_pasada": null,
+  "etiquetas_pendientes": 2193
  }
 }
