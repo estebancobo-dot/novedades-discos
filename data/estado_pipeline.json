@@ -3832,8 +3832,25 @@
    "cache_nuevos": 1
   },
   "criticas": {
-   "estado": "en_curso",
-   "inicio": "2026-12-14T08:52:00+00:00"
+   "estado": "hecha",
+   "inicio": "2026-12-14T08:52:00+00:00",
+   "fin": "2026-12-14T08:52:33+00:00",
+   "segundos": 32,
+   "servicios": {
+    "en.wikipedia.org": {
+     "red": 14,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 27081,
+     "bytes": 1836160,
+     "hallados": 7,
+     "no_hallados": 7
+    }
+   },
+   "peticiones": 14,
+   "cache_nuevos": 1
   }
  },
  "parada": "2026-12-14T06:15:39+00:00",
@@ -7652,6 +7669,17 @@
    "ms": 4317,
    "bytes": 275084,
    "hallados": 1
+  },
+  "en.wikipedia.org": {
+   "red": 14,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 27081,
+   "bytes": 1836160,
+   "hallados": 7,
+   "no_hallados": 7
   }
  }
 }

@@ -1,5 +1,5 @@
 {
-"fecha": "2026-12-13",
+"fecha": "2026-12-14",
 "discos": [
 {
 "artista": "Edward Skeletrix",
@@ -15617,6 +15617,15 @@
 "ep": false
 },
 {
+"artista": "Fat Dog",
+"titulo": "Cancel Me (I'm Tired)",
+"articulo": "Cancel Me (I'm Tired)",
+"fecha": "2026-10-02",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
 "artista": "Imminence",
 "titulo": "Axis Mundi",
 "articulo": "Axis Mundi (Imminence album)",
@@ -16670,6 +16679,15 @@
 "ep": false
 },
 {
+"artista": "Northlane",
+"titulo": "Anemoia",
+"articulo": "Anemoia (Northlane album)",
+"fecha": "2026-11-27",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
 "artista": "Peter Gabriel",
 "titulo": "O\\I",
 "articulo": "O\\I",
@@ -16763,6 +16781,15 @@
 "artista": "Justice",
 "titulo": "Grand Theft Auto VI: Original Score",
 "articulo": "Grand Theft Auto VI: Original Score",
+"fecha": "2026-12-11",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Nightwish",
+"titulo": "The Greatest 30 Years on Earth",
+"articulo": "The Greatest 30 Years on Earth",
 "fecha": "2026-12-11",
 "genero": null,
 "nuestro": false,
