@@ -1201,10 +1201,10 @@ function pintarArtista(lista, main) {
       <button class="b-seguir b-compartir" id="aCompartir">${t("ficha.compartir")}</button></div>
     ${enlacesArtista(unico, avisar)}</div>
     <div class="a-der">${fichaArtista(unico)}${resumenArtista(ds, homonimos)}
+    ${dzA ? `<div class="reproductor"><button class="b-escuchar" id="aEscuchar">${t("artista.escuchar_aqui")}</button></div>` : ""}</div></section>
     ${cargada && info && info.parecidos?.length ? `<div class="a-parecidos" data-seccion="a-parecidos"><p class="aviso">${t("artista.parecidos")}</p>
       <div class="chips">${info.parecidos.map(x => `<button class="chip chip-sm" data-ir-artista="${esc(x.n)}">${esc(x.n)}</button>`).join("")}</div>
       <p class="aviso">${t("artista.parecidos_fuente")}</p></div>` : ""}
-    ${dzA ? `<div class="reproductor"><button class="b-escuchar" id="aEscuchar">${t("artista.escuchar_aqui")}</button></div>` : ""}</div></section>
     ${sinMbid ? `<p class="aviso a-sin-mb" data-seccion="a-sin-mb">${t("artista.sin_mbid")} <a href="https://musicbrainz.org/search?type=artist&query=${enc(nombre)}" target="_blank" rel="noopener">${t("artista.buscar_mb")}</a></p>` : ""}
     ${falloFicha ? `<p class="aviso a-sin-mb" data-seccion="a-ficha-error" role="status">${t("artista.ficha_error")} <button class="chip chip-sm" data-reintentar-ficha>${t("estado.reintentar")}</button></p>` : ""}`;
   const bloque = (titulo, lista2, clave, omitir = new Set()) => {

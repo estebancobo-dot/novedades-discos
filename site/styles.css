@@ -1074,3 +1074,6 @@ button.f-ins { cursor: pointer; }
 .lista .tarjeta { align-items: start; }
 .lista .t-img .nota-caja { margin-top: 4px; }
 .lista .tarjeta .t-titulo { min-height: 0; }
+
+/* N9.88 (A6): en móvil los enlaces de la cabecera del artista van en una sola fila deslizable: la cabecera ha de caber en 480 px */
+@media (max-width: 600px) { .a-enlaces { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .a-enlaces a { white-space: nowrap; flex: none; } .a-parecidos { margin: 0 0 14px; } }
