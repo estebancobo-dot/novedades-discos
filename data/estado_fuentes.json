@@ -1456,5 +1456,33 @@
     "sin_pareja": 25
    }
   }
+ },
+ "etiquetas_extra": {
+  "discos_sin_subgenero": 7855,
+  "con_subgenero_tras_extra": 2953,
+  "consultas": {
+   "wikidata": 201,
+   "theaudiodb": 1200,
+   "deezer": 18852,
+   "discogs": 2245,
+   "tidal": 336
+  },
+  "omitidas": {
+   "theaudiodb": 2627
+  },
+  "llamadas_reales": {
+   "wikidata": 201,
+   "theaudiodb": 1200,
+   "deezer": 18849,
+   "discogs": 1802,
+   "tidal": 336
+  },
+  "desde_cache": {
+   "discogs": 443,
+   "deezer": 3
+  },
+  "bloqueos": {},
+  "avisos": [],
+  "lastfm_sin_clave": true
  }
 }
