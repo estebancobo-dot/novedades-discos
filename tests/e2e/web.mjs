@@ -2819,9 +2819,9 @@ if (corre('C') && art88) {
       .map(x => [x, x.getBoundingClientRect()]).filter(([x, b]) => b.height < 23.5 || b.width < 23.5).map(([x, b]) => `${x.tagName}.${(x.className + '').split(' ')[0]}:${Math.round(b.width)}x${Math.round(b.height)}`);
     const sel = q('main select').map(b => Math.round(b.height)), filas = q('.discografia li.nuestro').map(b => Math.round(b.height)), enl = q('.a-enlaces a').map(b => Math.round(b.height));
     const cab = document.querySelector('.artista-cab').getBoundingClientRect();
-    return { peq, sel, filas, enl, cab: Math.round(cab.height), desborda: document.documentElement.scrollWidth - innerWidth, firstCell: document.querySelector('.a-resumen dt')?.textContent, listasTxt: [...document.querySelectorAll('.a-resumen dt')].map(e => e.textContent.trim()) }; });
+    return { peq, sel, filas, enl, cab: Math.round(cab.height), cabDet: [...document.querySelectorAll('.artista-cab .a-izq > *, .artista-cab .a-der > *, .artista-cab .a-ficha > *')].map(e => (e.dataset.seccion || e.className || e.tagName) + ':' + Math.round(e.getBoundingClientRect().height)).join(' '), desborda: document.documentElement.scrollWidth - innerWidth, firstCell: document.querySelector('.a-resumen dt')?.textContent, listasTxt: [...document.querySelectorAll('.a-resumen dt')].map(e => e.textContent.trim()) }; });
   comprobar(r.peq.length === 0 && r.sel.every(h => h >= 36) && r.filas.every(h => h >= 44) && r.enl.every(h => h >= 44) && r.desborda <= 0, `N9.88 (A5): sin controles < 24 px (${r.peq.join(', ') || 'ninguno'}); selectores ${r.sel.join('/')} px ≥ 36; filas nuestras ${r.filas.join('/')} px y enlaces ${r.enl.join('/')} px ≥ 44; desborde ${r.desborda}`, 'X126');
-  comprobar(r.cab <= 480 && !r.listasTxt.some(e => /primer disco/i.test(e)), `N9.88 (A6): la cabecera móvil mide ${r.cab} px (≤ 480) y ya no trae «Primer disco conocido» (${r.listasTxt.join(', ')})`, 'X126');
+  comprobar(r.cab <= 480 && !r.listasTxt.some(e => /primer disco/i.test(e)), `N9.88 (A6): la cabecera móvil mide ${r.cab} px (≤ 480) y ya no trae «Primer disco conocido» (${r.listasTxt.join(', ')})${r.cab > 480 ? ' · ' + r.cabDet : ''}`, 'X126');
   await ctx.close();
 }
 // X127 (A9, A10, A12): foto y fans con homónimos, enlaces externos con rel=noopener y aviso del tope de 100 de MusicBrainz
