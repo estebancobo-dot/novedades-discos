@@ -1279,7 +1279,7 @@ function rejillaFama(ds) {
   const vis = ds.slice(0, n), resto = ds.slice(n);
   return `<div class="rejilla">${vis.map(tarjeta).join("")}</div>` + (resto.length
     ? `<button class="mas menos-conocidos" aria-expanded="false">${t("inicio.menos_conocidos", { n: resto.length })}</button>
-       <div class="rejilla" hidden>${resto.map(tarjeta).join("")}</div>` : "");
+       <div class="rejilla" hidden><template>${resto.map(tarjeta).join("")}</template></div>` : "");
 }
 
 function conectarMas() {
@@ -2233,7 +2233,7 @@ function eventos() {
   $("#contenido").addEventListener("mouseover", precargarFicha, { passive: true });
   $("#contenido").addEventListener("click", e => {
     const mc = e.target.closest(".menos-conocidos");
-    if (mc) { const r = mc.nextElementSibling; r.hidden = !r.hidden; mc.setAttribute("aria-expanded", String(!r.hidden)); return; }
+    if (mc) { const r = mc.nextElementSibling; const tp = r.querySelector(":scope > template"); if (tp) { r.innerHTML = tp.innerHTML; } r.hidden = !r.hidden; mc.setAttribute("aria-expanded", String(!r.hidden)); return; }
     const v = e.target.closest(".ver-todo");
     if (v) { e.preventDefault(); Object.assign(estado, JSON.parse(v.dataset.ver), { tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); return; }
     const ir = e.target.closest("[data-ir-artista]"); if (ir) { irArtista(ir.dataset.irArtista); return; }

@@ -1088,7 +1088,8 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     const fama = new Map(x.discos.map(d => [d.id, d.fama || 0])), nivel = id => 1 + cortes.filter(c => fama.get(id) >= c).length;
     const sec = document.querySelector('[data-seccion="semana"]');
     const vis = [...sec.querySelectorAll('.rejilla:not([hidden]) .tarjeta')].map(t => nivel(t.dataset.id));
-    const ocultas = [...sec.querySelectorAll('.rejilla[hidden] .tarjeta')].map(t => nivel(t.dataset.id));
+    const plegadas = [...sec.querySelectorAll('.rejilla[hidden] template')].map(t => t.content.querySelectorAll('.tarjeta')).flatMap(l => [...l]);      // N9.109: se pintan al abrir
+    const ocultas = plegadas.map(t => nivel(t.dataset.id));
     const puntos = [...sec.querySelectorAll('.rejilla:not([hidden]) .tarjeta')].every(t => t.querySelectorAll('.interes i.si').length === nivel(t.dataset.id));
     return { vis, ocultas, puntos, cortes: cortes.length, boton: !!sec.querySelector('.menos-conocidos') };
   });
