@@ -21,7 +21,7 @@ for (const [idioma, locale] of [['es', 'es-ES'], ['en', 'en-US']]) {
   comprobar(portada.lang === idioma && portada.semana && portada.tarjetas > 20,
     `[${idioma}] portada en su idioma con "Esta semana" y ${portada.tarjetas} tarjetas (${portada.datos})`);
   // la ficha más completa (con reseñas) desde su página propia
-  const id = await p.evaluate(async () => { const x = await (await fetch('data/discos.json', { cache: 'no-cache' })).json();
+  const id = await p.evaluate(async () => { const x = await (await fetch('data/inicio.json', { cache: 'no-cache' })).json();
     return ([...x.discos].sort((a, b) => b.n_resenas - a.n_resenas)[0] || {}).id; });
   await p.goto(B + 'd/' + encodeURIComponent(id) + '.html', { waitUntil: 'networkidle' });
   await p.locator('dialog#ficha[open] .resena-tarjeta').first().waitFor({ timeout: 15000 }).catch(() => {});
