@@ -1588,12 +1588,12 @@
   }
  },
  "clasificacion": {
-  "version_reglas": "8ed462c8d881",
-  "huella": "a24d3e1a558d",
+  "version_reglas": "eb2cb7c9755d",
+  "huella": "77ce223f4b8a",
   "candidatos": "ef2d437fd434",
   "fecha": "2026-12-14",
-  "discos": 17251,
-  "cambian_subgenero_segunda_pasada": null,
-  "etiquetas_pendientes": 2193
+  "discos": 17281,
+  "cambian_subgenero_segunda_pasada": 87,
+  "etiquetas_pendientes": 1193
  }
 }
