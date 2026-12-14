@@ -219,7 +219,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
       const mes = viejo.fecha.slice(0, 7);
       await q.goto(`${BASE}?desde=${mes}-01&hasta=${viejo.fecha}`, { waitUntil: 'networkidle' });
       await q.waitForSelector(`.tarjeta[data-id="${viejo.id}"]`, { timeout: 8000 }).catch(() => {});
-      antiguo = await q.locator(`.tarjeta[data-id="${viejo.id}"]`).count() > 0;
+      antiguo = await q.evaluate(id => !!document.querySelector(`.tarjeta[data-id="${id}"]`) || [...document.querySelectorAll('template')].some(t => t.content.querySelector(`.tarjeta[data-id="${id}"]`)), viejo.id);      // puede estar entre los plegados (N9.109)
     }
     // P1: un periodo de un año solo pide el archivo de ese año (los demás años no se descargan)
     const soloSuAnio = !viejo || (anios.length >= 1 && anios.every(a => a === viejo.fecha.slice(0, 4)));
