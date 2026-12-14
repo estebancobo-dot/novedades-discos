@@ -22,7 +22,7 @@ from . import datos_io
 from .config import cargar_config, cargar_yaml, ruta
 from .http import guardar_json
 from .consolidar import ampliaciones, motivo_no_nuevo, unir_duplicados
-from .util import normalizar
+from .util import fraccion_no_latina, normalizar
 
 # N9.102-2.5: pesos, umbrales y demás política viven en data/clasificacion.yaml (nada de cifras en el código).
 RUTA_POLITICA = "data/clasificacion.yaml"
@@ -400,8 +400,12 @@ def main():
     ampliadas = ampliaciones(discos, int(cons.get("dias_minimos_ampliacion", 30)), equivalentes) \
         if cons.get("descartar_ampliaciones", True) else {}
     nuevos = []
+    max_no_latino = (config.get("reglas") or {}).get("max_no_latino")
+    max_no_latino = float(max_no_latino) if max_no_latino is not None else None
     for i, d in enumerate(discos):
         motivo = ampliadas.get(i) or motivo_no_nuevo(d, cons)
+        if not motivo and max_no_latino is not None and fraccion_no_latina(f"{d['artista']} {d['titulo']}") > max_no_latino:
+            motivo = "alfabeto no latino (no es un disco en inglés)"       # N9.107: también aquí, para limpiar lo que ya estaba guardado
         if motivo:
             descartados.append({"artista": d["artista"], "titulo": d["titulo"], "motivo": "clasificación: " + motivo,
                                 "fuentes": [x["id"] for x in d["fuentes"]], "fecha": d["fecha"]})

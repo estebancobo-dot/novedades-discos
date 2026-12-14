@@ -1,5 +1,6 @@
 """N9.107 (14-dic): los discos con título en alfabeto no latino no son «en inglés» y sus ids no pueden quedar cortos."""
 from scraper import recoger
+from scraper.util import fraccion_no_latina
 
 
 def test_slug_sin_letras_latinas_lleva_huella_y_es_unico():
@@ -13,7 +14,7 @@ def test_slug_normal_no_cambia():
 
 
 def test_fraccion_no_latina():
-    assert recoger._fraccion_no_latina("Сироткин 24 года в аду") > 0.9
-    assert recoger._fraccion_no_latina("後 キャンドルを7本灯した後") == 1.0
-    assert recoger._fraccion_no_latina("Björk Fossora") == 0.0
-    assert recoger._fraccion_no_latina("Ivy 7") == 0.0
+    assert fraccion_no_latina("Сироткин 24 года в аду") > 0.9
+    assert fraccion_no_latina("後 キャンドルを7本灯した後") == 1.0
+    assert fraccion_no_latina("Björk Fossora") == 0.0
+    assert fraccion_no_latina("Ivy 7") == 0.0

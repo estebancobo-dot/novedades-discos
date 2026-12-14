@@ -32,7 +32,7 @@ from .http import Caida, Navegador, guardar_json
 from .lectores import Item, ResultadoFuente, leer_fuente, primera_frase
 from .musicbrainz import MusicBrainz
 from .pipeline import identidad_ejecucion
-from .util import clave, limpiar, normalizar, parse_fecha, restar_meses
+from .util import clave, fraccion_no_latina, limpiar, normalizar, parse_fecha, restar_meses
 
 NUMEROS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen "
                                        "fourteen fifteen sixteen seventeen eighteen nineteen twenty".split())}
@@ -503,7 +503,7 @@ def main():
             motivo = "tipo excluido: " + ", ".join(sorted(sec & tipos_excl))
         elif not tipo and pistas and pistas <= int(reglas.get("pistas_max_ep", 6)):
             motivo = f"probable EP ({pistas} pistas)"
-        elif reglas.get("max_no_latino") is not None and _fraccion_no_latina(f"{grupo[0].artista} {grupo[0].titulo}") > float(reglas["max_no_latino"]):
+        elif reglas.get("max_no_latino") is not None and fraccion_no_latina(f"{grupo[0].artista} {grupo[0].titulo}") > float(reglas["max_no_latino"]):
             motivo = "alfabeto no latino (no es un disco en inglés)"      # N9.107: MusicBrainz marca «eng» discos japoneses, rusos o griegos
         elif m.get("idioma") and m["idioma"] not in idiomas and m["idioma"] not in ("zxx", "mul"):
             motivo = f"idioma {m['idioma']}"
@@ -729,13 +729,6 @@ def _slug(s):
         r = (r + "-" if r else "") + hashlib.sha1(s.encode("utf-8")).hexdigest()[:8]
     return r
 
-
-def _fraccion_no_latina(texto: str) -> float:
-    """Parte de las letras del texto que no son latinas (japonés, cirílico, griego, coreano, árabe…)."""
-    letras = [c for c in texto if c.isalpha()]
-    if not letras:
-        return 0.0
-    return sum(1 for c in letras if not unicodedata.name(c, "LATIN").startswith(("LATIN", "FULLWIDTH LATIN"))) / len(letras)
 
 
 def _anadir_fuente(disco, it: Item, por_id):

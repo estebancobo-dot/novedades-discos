@@ -148,3 +148,11 @@ def clave_nombre(texto: str | None) -> str:
     n = normalizar((texto or "").replace("&", " ").replace("-", " "))
     sin = re.sub(r"[^a-z0-9]", "", re.sub(r"\b(and|the)\b", " ", n))
     return sin or re.sub(r"[^a-z0-9]", "", n)          # "The The" no se queda vacío
+
+
+def fraccion_no_latina(texto: str) -> float:
+    """Parte de las letras del texto que no son latinas (japonés, cirílico, griego, coreano, árabe…)."""
+    letras = [c for c in texto if c.isalpha()]
+    if not letras:
+        return 0.0
+    return sum(1 for c in letras if not unicodedata.name(c, "LATIN").startswith(("LATIN", "FULLWIDTH LATIN"))) / len(letras)
