@@ -1,4 +1,4 @@
-# Validación automática · 2026-12-14
+# Validación automática · 2026-12-16
 
 Generado por `python -m scraper.validar` (cada semana en la Action). Cada requisito de `data/requisitos.yaml` se comprueba solo, con los datos; nada se revisa a mano.
 
@@ -28,45 +28,6 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 Requisitos que bloquean y hoy no cumplen: C1 (fallo), J1 (fallo), L3 (aviso), L5 (aviso), U6 (fallo), R42 (fallo)
 
-## Cambios bruscos frente a la ejecución anterior
-
-- familia «synthdark»: 1533 → 3256
-- familia «metal»: 2643 → 3460
-- familia «indiepop»: 3011 → 4072
-- familia «punkgarage»: 1416 → 2329
-- fuente «popmatters»: 94 → 0
-- fuente «americanauk»: 38 → 995
-- fuente «klof»: 20 → 412
-- fuente «glide»: 87 → 42
-- fuente «americanahighways»: 21 → 1055
-- fuente «getreadytorock»: 24 → 538
-- fuente «louder»: 4000 → 10
-- fuente «pauseandplay»: 71 → 2309
-- fuente «tlobf»: 777 → 39
-- fuente «sideline»: 64 → 937
-- fuente «angrymetalguy»: 45 → 1186
-- fuente «distortedsound»: 28 → 745
-- fuente «radar_musicbrainz»: 356 → 8033
-- fuente «radar_listenbrainz»: 468 → 18606
-- fuente «radar_deezer»: 348 → 4681
-- fuente «ohboy»: 30 → 10
-- fuente «frontiers»: 49 → 4
-- fuente «yearendlists»: 32895 → 13313
-- fuente «beatsperminute»: 41 → 355
-- motivo «fuera de la ventana»: 36 → 98
-- motivo «idioma deu»: 80 → 129
-- motivo «idioma fra»: 98 → 148
-- motivo «idioma ita»: 28 → 51
-- motivo «idioma jpn»: 42 → 63
-- motivo «idioma spa»: 65 → 137
-- motivo «idioma swe»: 27 → 37
-- motivo «no es un disco»: 46 → 5
-- motivo «reedición o formato especial»: 877 → 566
-- motivo «tipo excluido»: 538 → 1298
-- fuente «holler» ha dejado de dar discos (12 → 0)
-- fuente «popmatters» ha dejado de dar discos (94 → 0)
-- fuente «regen» ha dejado de dar discos (10 → 0)
-
 ## Comprobaciones que fallan o avisan
 
 - 🔴 **sin_reediciones**: títulos de reedición o edición especial entre los discos — 1
@@ -81,11 +42,11 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), J1 (fallo), L3 (aviso), L5
     - data/discos.json: 65.6 MiB (131 % del aviso de GitHub)
     - data/novedades.db: 62.1 MiB (124 % del aviso de GitHub)
 - 🔴 **frescura_fuente**: fuentes activas que llevan mucho más de su cadencia sin aportar nada (fallo: obsoletas, más de 180 días) — 7
-    - frontiers: último item 2025-01-31 (682 días; su cadencia es de 8 días y el umbral 30)
-    - scm_resenas: último item 2026-11-02 (42 días; su cadencia es de 11 días y el umbral 33)
-    - melodicrock: último item 2026-06-23 (174 días; su cadencia es de 14 días y el umbral 42)
-    - bandcampdaily: último item 2026-11-13 (31 días; su cadencia es de 7 días y el umbral 30)
-    - dyingscene: último item 2026-09-07 (98 días; su cadencia es de 16 días y el umbral 46)
+    - frontiers: último item 2025-01-31 (684 días; su cadencia es de 8 días y el umbral 30)
+    - scm_resenas: último item 2026-11-02 (44 días; su cadencia es de 11 días y el umbral 33)
+    - melodicrock: último item 2026-06-23 (176 días; su cadencia es de 14 días y el umbral 42)
+    - bandcampdaily: último item 2026-11-13 (33 días; su cadencia es de 7 días y el umbral 30)
+    - dyingscene: último item 2026-09-07 (100 días; su cadencia es de 16 días y el umbral 46)
 - 🔴 **terminos_de_uso_revisados**: falta data/revision_terminos.csv — None
 - 🔴 **robots_por_fuente**: fuentes activas cuya URL el robots.txt no permite (apagarlas con nota) — 2
     - heavyharmonies: robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/newcds.cgi
@@ -142,7 +103,7 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), J1 (fallo), L3 (aviso), L5
     - «experimental» → experimental-rock: 11.1 % de acierto en 9 discos revisados (mínimo 70.0 %)
     - «pop rock» → pop-rock: 60.0 % de acierto en 10 discos revisados (mínimo 70.0 %)
     - «soft rock» → aor: 30.0 % de acierto en 10 discos revisados (mínimo 70.0 %)
-- 🟡 **fuente_con_aporte_unico**: fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-15) — scm_radar [161, 66], scm_resenas [3, 1], scm_noticias [4, 1], whiskeyriff [11, 1], americanauk [119, 41], twangville [9, 0], cst [14, 4], nodepression [12, 2]
+- 🟡 **fuente_con_aporte_unico**: fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-17) — scm_radar [160, 66], scm_resenas [3, 1], scm_noticias [4, 1], whiskeyriff [11, 1], americanauk [116, 40], twangville [9, 0], cst [14, 4], nodepression [12, 2]
     - twangville: 9 discos, 0 únicos
     - glide: 19 discos, 0 únicos
     - fireworks: 2 discos, 0 únicos

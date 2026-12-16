@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-14T21:43:01+00:00",
+ "fecha": "2026-12-16T00:49:18+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -3684,7 +3684,7 @@
    "estado": "aviso",
    "valor": {
     "scm_radar": [
-     161,
+     160,
      66
     ],
     "scm_resenas": [
@@ -3700,8 +3700,8 @@
      1
     ],
     "americanauk": [
-     119,
-     41
+     116,
+     40
     ],
     "twangville": [
      9,
@@ -3724,8 +3724,8 @@
      0
     ],
     "americanahighways": [
-     137,
-     65
+     135,
+     63
     ],
     "fireworks": [
      2,
@@ -3736,7 +3736,7 @@
      1
     ],
     "getreadytorock": [
-     64,
+     63,
      19
     ],
     "loudwire": [
@@ -3744,8 +3744,8 @@
      30
     ],
     "metalplanet": [
-     25,
-     3
+     24,
+     2
     ],
     "louder": [
      1,
@@ -3780,8 +3780,8 @@
      0
     ],
     "bluesblast": [
-     42,
-     26
+     41,
+     25
     ],
     "bluesrockreview": [
      24,
@@ -3804,8 +3804,8 @@
      16
     ],
     "angrymetalguy": [
-     138,
-     7
+     137,
+     6
     ],
     "distortedsound": [
      77,
@@ -3824,16 +3824,16 @@
      6
     ],
     "radar_listenbrainz": [
-     1804,
-     520
+     1789,
+     509
     ],
     "radar_deezer": [
-     467,
-     60
+     464,
+     59
     ],
     "newwest": [
-     5,
-     1
+     4,
+     0
     ],
     "ohboy": [
      1,
@@ -3868,7 +3868,7 @@
      10
     ]
    },
-   "detalle": "fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-15)",
+   "detalle": "fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-17)",
    "ejemplos": [
     "twangville: 9 discos, 0 únicos",
     "glide: 19 discos, 0 únicos",
@@ -3878,8 +3878,8 @@
     "anydecentmusic: 13 discos, 0 únicos",
     "stereogum_aotw: 10 discos, 0 únicos",
     "tlobf: 9 discos, 0 únicos",
-    "ohboy: 1 discos, 0 únicos",
-    "roar: 2 discos, 0 únicos"
+    "newwest: 4 discos, 0 únicos",
+    "ohboy: 1 discos, 0 únicos"
    ]
   },
   "intervalo_y_crawl_delay": {
@@ -3912,13 +3912,13 @@
    "valor": 7,
    "detalle": "fuentes activas que llevan mucho más de su cadencia sin aportar nada (fallo: obsoletas, más de 180 días)",
    "ejemplos": [
-    "frontiers: último item 2025-01-31 (682 días; su cadencia es de 8 días y el umbral 30)",
-    "scm_resenas: último item 2026-11-02 (42 días; su cadencia es de 11 días y el umbral 33)",
-    "melodicrock: último item 2026-06-23 (174 días; su cadencia es de 14 días y el umbral 42)",
-    "bandcampdaily: último item 2026-11-13 (31 días; su cadencia es de 7 días y el umbral 30)",
-    "dyingscene: último item 2026-09-07 (98 días; su cadencia es de 16 días y el umbral 46)",
-    "psychedelicbaby: último item 2026-10-30 (45 días; su cadencia es de 8 días y el umbral 30)",
-    "newwest: último item 2026-09-15 (90 días; su cadencia es de 8 días y el umbral 30)"
+    "frontiers: último item 2025-01-31 (684 días; su cadencia es de 8 días y el umbral 30)",
+    "scm_resenas: último item 2026-11-02 (44 días; su cadencia es de 11 días y el umbral 33)",
+    "melodicrock: último item 2026-06-23 (176 días; su cadencia es de 14 días y el umbral 42)",
+    "bandcampdaily: último item 2026-11-13 (33 días; su cadencia es de 7 días y el umbral 30)",
+    "dyingscene: último item 2026-09-07 (100 días; su cadencia es de 16 días y el umbral 46)",
+    "psychedelicbaby: último item 2026-10-30 (47 días; su cadencia es de 8 días y el umbral 30)",
+    "newwest: último item 2026-09-15 (92 días; su cadencia es de 8 días y el umbral 30)"
    ]
   },
   "caida_de_items": {
@@ -4121,14 +4121,14 @@
   },
   "rendimiento_movil": {
    "estado": "ok",
-   "valor": 100,
-   "detalle": "Lighthouse móvil 100 (mínimo 90) · 2026-12-14 · LCP 1.6 s · bloqueo 10 ms · 4179 elementos",
+   "valor": 98,
+   "detalle": "Lighthouse móvil 98 (mínimo 90) · 2026-12-16 · LCP 2.3 s · bloqueo 30 ms · 4179 elementos",
    "ejemplos": [
-    "fecha: 2026-12-14",
+    "fecha: 2026-12-16",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 1.6 s",
-    "tbt: 10 ms",
-    "cls: 0",
+    "lcp: 2.3 s",
+    "tbt: 30 ms",
+    "cls: 0.014",
     "fcp: 1.1 s",
     "elementos: 4179",
     "peso: Total size was 431 KiB"
@@ -4184,7 +4184,7 @@
   },
   "estudio_repetible": {
    "estado": "ok",
-   "valor": 16,
+   "valor": 17,
    "detalle": "días desde el último estudio (máximo 120)",
    "ejemplos": []
   },
@@ -4505,8 +4505,8 @@
   },
   "datos_al_dia": {
    "estado": "ok",
-   "valor": 0,
-   "detalle": "última recogida de todas las fuentes el 2026-12-14 (hace 0 días; máximo 8)",
+   "valor": 2,
+   "detalle": "última recogida de todas las fuentes el 2026-12-14 (hace 2 días; máximo 8)",
    "ejemplos": []
   },
   "famosos_presentes": {
@@ -7162,42 +7162,5 @@
    }
   }
  },
- "avisos_historial": [
-  "familia «synthdark»: 1533 → 3256",
-  "familia «metal»: 2643 → 3460",
-  "familia «indiepop»: 3011 → 4072",
-  "familia «punkgarage»: 1416 → 2329",
-  "fuente «popmatters»: 94 → 0",
-  "fuente «americanauk»: 38 → 995",
-  "fuente «klof»: 20 → 412",
-  "fuente «glide»: 87 → 42",
-  "fuente «americanahighways»: 21 → 1055",
-  "fuente «getreadytorock»: 24 → 538",
-  "fuente «louder»: 4000 → 10",
-  "fuente «pauseandplay»: 71 → 2309",
-  "fuente «tlobf»: 777 → 39",
-  "fuente «sideline»: 64 → 937",
-  "fuente «angrymetalguy»: 45 → 1186",
-  "fuente «distortedsound»: 28 → 745",
-  "fuente «radar_musicbrainz»: 356 → 8033",
-  "fuente «radar_listenbrainz»: 468 → 18606",
-  "fuente «radar_deezer»: 348 → 4681",
-  "fuente «ohboy»: 30 → 10",
-  "fuente «frontiers»: 49 → 4",
-  "fuente «yearendlists»: 32895 → 13313",
-  "fuente «beatsperminute»: 41 → 355",
-  "motivo «fuera de la ventana»: 36 → 98",
-  "motivo «idioma deu»: 80 → 129",
-  "motivo «idioma fra»: 98 → 148",
-  "motivo «idioma ita»: 28 → 51",
-  "motivo «idioma jpn»: 42 → 63",
-  "motivo «idioma spa»: 65 → 137",
-  "motivo «idioma swe»: 27 → 37",
-  "motivo «no es un disco»: 46 → 5",
-  "motivo «reedición o formato especial»: 877 → 566",
-  "motivo «tipo excluido»: 538 → 1298",
-  "fuente «holler» ha dejado de dar discos (12 → 0)",
-  "fuente «popmatters» ha dejado de dar discos (94 → 0)",
-  "fuente «regen» ha dejado de dar discos (10 → 0)"
- ]
+ "avisos_historial": []
 }
