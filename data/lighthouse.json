@@ -1,11 +1,11 @@
 {
- "fecha": "2026-12-16",
+ "fecha": "2026-12-17",
  "url": "https://estebancobo-dot.github.io/novedades-discos/",
- "puntuacion": 100,
- "lcp": "1.4 s",
- "tbt": "0 ms",
+ "puntuacion": 98,
+ "lcp": "2.3 s",
+ "tbt": "30 ms",
  "cls": "0",
- "fcp": "1.1 s",
+ "fcp": "1.2 s",
  "elementos": 4179,
  "peso": "Total size was 431 KiB"
 }

@@ -1,4 +1,4 @@
-# Validación automática · 2026-12-16
+# Validación automática · 2026-12-17
 
 Generado por `python -m scraper.validar` (cada semana en la Action). Cada requisito de `data/requisitos.yaml` se comprueba solo, con los datos; nada se revisa a mano.
 
@@ -41,12 +41,12 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), J1 (fallo), L3 (aviso), L5
 - 🔴 **tamano_ficheros**: el fichero más grande ocupa el 131 % de 50 MiB (aviso 70 %, fallo 95 %) — 131.2
     - data/discos.json: 65.6 MiB (131 % del aviso de GitHub)
     - data/novedades.db: 62.1 MiB (124 % del aviso de GitHub)
-- 🔴 **frescura_fuente**: fuentes activas que llevan mucho más de su cadencia sin aportar nada (fallo: obsoletas, más de 180 días) — 7
-    - frontiers: último item 2025-01-31 (684 días; su cadencia es de 8 días y el umbral 30)
-    - scm_resenas: último item 2026-11-02 (44 días; su cadencia es de 11 días y el umbral 33)
-    - melodicrock: último item 2026-06-23 (176 días; su cadencia es de 14 días y el umbral 42)
-    - bandcampdaily: último item 2026-11-13 (33 días; su cadencia es de 7 días y el umbral 30)
-    - dyingscene: último item 2026-09-07 (100 días; su cadencia es de 16 días y el umbral 46)
+- 🔴 **frescura_fuente**: fuentes activas que llevan mucho más de su cadencia sin aportar nada (fallo: obsoletas, más de 180 días) — 8
+    - frontiers: último item 2025-01-31 (685 días; su cadencia es de 8 días y el umbral 30)
+    - scm_resenas: último item 2026-11-02 (45 días; su cadencia es de 11 días y el umbral 33)
+    - whiskeyriff: último item 2026-11-16 (31 días; su cadencia es de 5 días y el umbral 30)
+    - melodicrock: último item 2026-06-23 (177 días; su cadencia es de 14 días y el umbral 42)
+    - bandcampdaily: último item 2026-11-13 (34 días; su cadencia es de 7 días y el umbral 30)
 - 🔴 **terminos_de_uso_revisados**: falta data/revision_terminos.csv — None
 - 🔴 **robots_por_fuente**: fuentes activas cuya URL el robots.txt no permite (apagarlas con nota) — 2
     - heavyharmonies: robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/newcds.cgi
@@ -103,7 +103,7 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), J1 (fallo), L3 (aviso), L5
     - «experimental» → experimental-rock: 11.1 % de acierto en 9 discos revisados (mínimo 70.0 %)
     - «pop rock» → pop-rock: 60.0 % de acierto en 10 discos revisados (mínimo 70.0 %)
     - «soft rock» → aor: 30.0 % de acierto en 10 discos revisados (mínimo 70.0 %)
-- 🟡 **fuente_con_aporte_unico**: fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-17) — scm_radar [160, 66], scm_resenas [3, 1], scm_noticias [4, 1], whiskeyriff [11, 1], americanauk [116, 40], twangville [9, 0], cst [14, 4], nodepression [12, 2]
+- 🟡 **fuente_con_aporte_unico**: fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-18) — scm_radar [160, 66], scm_resenas [3, 1], scm_noticias [4, 1], whiskeyriff [11, 1], americanauk [116, 40], twangville [9, 0], cst [14, 4], nodepression [12, 2]
     - twangville: 9 discos, 0 únicos
     - glide: 19 discos, 0 únicos
     - fireworks: 2 discos, 0 únicos
