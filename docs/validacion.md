@@ -1,4 +1,4 @@
-# Validación automática · 2026-12-17
+# Validación automática · 2026-12-18
 
 Generado por `python -m scraper.validar` (cada semana en la Action). Cada requisito de `data/requisitos.yaml` se comprueba solo, con los datos; nada se revisa a mano.
 
@@ -42,21 +42,21 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), J1 (fallo), L3 (aviso), L5
     - data/discos.json: 65.6 MiB (131 % del aviso de GitHub)
     - data/novedades.db: 62.1 MiB (124 % del aviso de GitHub)
 - 🔴 **frescura_fuente**: fuentes activas que llevan mucho más de su cadencia sin aportar nada (fallo: obsoletas, más de 180 días) — 8
-    - frontiers: último item 2025-01-31 (685 días; su cadencia es de 8 días y el umbral 30)
-    - scm_resenas: último item 2026-11-02 (45 días; su cadencia es de 11 días y el umbral 33)
-    - whiskeyriff: último item 2026-11-16 (31 días; su cadencia es de 5 días y el umbral 30)
-    - melodicrock: último item 2026-06-23 (177 días; su cadencia es de 14 días y el umbral 42)
-    - bandcampdaily: último item 2026-11-13 (34 días; su cadencia es de 7 días y el umbral 30)
+    - frontiers: último item 2025-01-31 (686 días; su cadencia es de 8 días y el umbral 30)
+    - scm_resenas: último item 2026-11-02 (46 días; su cadencia es de 11 días y el umbral 33)
+    - whiskeyriff: último item 2026-11-16 (32 días; su cadencia es de 5 días y el umbral 30)
+    - melodicrock: último item 2026-06-23 (178 días; su cadencia es de 14 días y el umbral 42)
+    - bandcampdaily: último item 2026-11-13 (35 días; su cadencia es de 7 días y el umbral 30)
 - 🔴 **terminos_de_uso_revisados**: falta data/revision_terminos.csv — None
 - 🔴 **robots_por_fuente**: fuentes activas cuya URL el robots.txt no permite (apagarlas con nota) — 2
     - heavyharmonies: robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/newcds.cgi
     - hh_mejores: robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/2019best.cg
-- 🔴 **cobertura_campos**: 17019 discos ya publicados — portada 94.9, fecha_exacta 95.3, sello 88.4, pistas 94.1, subgenero 92.6, enlace_escucha 91.3
-    - portada: 94.9 % (mínimo 95 %)
-- 🔴 **cobertura_portadas**: mínimo 95 % — 94.9
+- 🔴 **cobertura_campos**: 17029 discos ya publicados — portada 94.8, fecha_exacta 95.3, sello 88.4, pistas 94.1, subgenero 92.5, enlace_escucha 91.3
+    - portada: 94.8 % (mínimo 95 %)
+- 🔴 **cobertura_portadas**: mínimo 95 % — 94.8
 - 🔴 **duplicados**: mismo artista y título, o mismo disco de MusicBrainz — 1
     - days of blue skies & Τίποτα και όλα – ⵓⴷⵎⴰⵡⴻⵏ ⵉ ⵏⴻⵍⵙ. ⵜⵉⵟⵟⴰⵡⵉⵏ ⵉ ⵏⴻⵜⵜⵡⴰⵍⵉ. (2026-03-13 y 2026-02-13)
-- 🔴 **resenas_cobertura**: 5677 de 17019 discos publicados tienen reseña = 33.4 % (mínimo 50.0 %); tres o más: 5.5 %; por familia: blues 57.3 %; country 55.8 %; folk 46.7 %; hardrock 35.6 %; indiepop 23.6 %; metal 44.6 %; punkgarage 26.5 %; rock 23.6 %; synthdark 5.5 %; 7941 discos solo de radar = 46.7 % (máximo 40.0 %) — 33.4
+- 🔴 **resenas_cobertura**: 5677 de 17029 discos publicados tienen reseña = 33.3 % (mínimo 50.0 %); tres o más: 5.5 %; por familia: blues 57.3 %; country 55.8 %; folk 46.7 %; hardrock 35.6 %; indiepop 23.6 %; metal 44.5 %; punkgarage 26.5 %; rock 23.6 %; synthdark 5.5 %; 7942 discos solo de radar = 46.6 % (máximo 40.0 %) — 33.3
 - 🔴 **paginas_de_disco**: páginas de disco de 17281 (faltan 8547, sin vista previa 0, sobran 660) — 8734
     - teph-co-heights
     - xennon-neolopolis
@@ -73,7 +73,7 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), J1 (fallo), L3 (aviso), L5
 - 🔴 **perdidos_reportados**: 1 de 3 en la web; 1 con causa apuntada — 1
     - Wycked Angel – Intensifier
     - Zeitgeist – These Colours: comprobado 2026-12-06: no figura en MusicBrainz ni en Deezer (búsqueda por artista y por título); sin fuente que lo anuncie no se puede añadir
-- 🔴 **fama_cobertura**: 16149 de 17019 discos con alguna medida de fama (mínimo 95.0 %) — 94.9
+- 🔴 **fama_cobertura**: 16153 de 17029 discos con alguna medida de fama (mínimo 95.0 %) — 94.9
     - ilearnedtotalkinspring – halflife
     - Adam Majdecki‐Janicki – Synthworks
     - Adam Majdecki‐Janicki – Drogi wiatru
@@ -103,7 +103,7 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), J1 (fallo), L3 (aviso), L5
     - «experimental» → experimental-rock: 11.1 % de acierto en 9 discos revisados (mínimo 70.0 %)
     - «pop rock» → pop-rock: 60.0 % de acierto en 10 discos revisados (mínimo 70.0 %)
     - «soft rock» → aor: 30.0 % de acierto en 10 discos revisados (mínimo 70.0 %)
-- 🟡 **fuente_con_aporte_unico**: fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-18) — scm_radar [160, 66], scm_resenas [3, 1], scm_noticias [4, 1], whiskeyriff [11, 1], americanauk [116, 40], twangville [9, 0], cst [14, 4], nodepression [12, 2]
+- 🟡 **fuente_con_aporte_unico**: fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-19) — scm_radar [143, 60], scm_resenas [3, 1], scm_noticias [3, 1], whiskeyriff [9, 1], americanauk [105, 35], twangville [9, 0], cst [14, 4], nodepression [11, 2]
     - twangville: 9 discos, 0 únicos
     - glide: 19 discos, 0 únicos
     - fireworks: 2 discos, 0 únicos

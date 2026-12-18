@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-17T11:19:14+00:00",
+ "fecha": "2026-12-18T10:51:39+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -3684,24 +3684,24 @@
    "estado": "aviso",
    "valor": {
     "scm_radar": [
-     160,
-     66
+     143,
+     60
     ],
     "scm_resenas": [
      3,
      1
     ],
     "scm_noticias": [
-     4,
+     3,
      1
     ],
     "whiskeyriff": [
-     11,
+     9,
      1
     ],
     "americanauk": [
-     116,
-     40
+     105,
+     35
     ],
     "twangville": [
      9,
@@ -3712,20 +3712,20 @@
      4
     ],
     "nodepression": [
-     12,
+     11,
      2
     ],
     "klof": [
-     45,
-     12
+     40,
+     11
     ],
     "glide": [
      19,
      0
     ],
     "americanahighways": [
-     135,
-     63
+     128,
+     60
     ],
     "fireworks": [
      2,
@@ -3736,12 +3736,12 @@
      1
     ],
     "getreadytorock": [
-     63,
-     19
+     58,
+     18
     ],
     "loudwire": [
-     233,
-     30
+     218,
+     28
     ],
     "metalplanet": [
      24,
@@ -3752,11 +3752,11 @@
      0
     ],
     "pauseandplay": [
-     254,
+     250,
      15
     ],
     "wikipedia": [
-     502,
+     454,
      43
     ],
     "pitchfork_proximos": [
@@ -3776,19 +3776,19 @@
      1
     ],
     "stereogum_aotw": [
-     10,
+     9,
      0
     ],
     "bluesblast": [
-     41,
-     25
+     34,
+     24
     ],
     "bluesrockreview": [
-     24,
+     23,
      6
     ],
     "punktastic": [
-     13,
+     12,
      1
     ],
     "tlobf": [
@@ -3796,40 +3796,40 @@
      0
     ],
     "quietus": [
-     41,
-     6
+     38,
+     5
     ],
     "sideline": [
-     74,
+     71,
      16
     ],
     "angrymetalguy": [
-     137,
+     125,
      6
     ],
     "distortedsound": [
-     77,
+     69,
      1
     ],
     "louderthanwar": [
-     50,
-     11
+     44,
+     10
     ],
     "psychedelicbaby": [
-     17,
-     4
+     14,
+     3
     ],
     "radar_musicbrainz": [
      691,
      6
     ],
     "radar_listenbrainz": [
-     1781,
-     501
+     1654,
+     467
     ],
     "radar_deezer": [
-     464,
-     59
+     423,
+     53
     ],
     "newwest": [
      4,
@@ -3840,11 +3840,11 @@
      0
     ],
     "roar": [
-     2,
+     1,
      0
     ],
     "silverlining": [
-     3,
+     2,
      0
     ],
     "escape": [
@@ -3852,23 +3852,23 @@
      1
     ],
     "ucr_lanzamientos": [
-     84,
-     41
+     78,
+     39
     ],
     "burningminds_aor": [
      1,
      1
     ],
     "beatsperminute": [
-     23,
+     19,
      1
     ],
     "folking": [
-     26,
-     10
+     24,
+     9
     ]
    },
-   "detalle": "fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-18)",
+   "detalle": "fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-19)",
    "ejemplos": [
     "twangville: 9 discos, 0 únicos",
     "glide: 19 discos, 0 únicos",
@@ -3876,7 +3876,7 @@
     "louder: 1 discos, 0 únicos",
     "lineofbestfit: 42 discos, 0 únicos",
     "anydecentmusic: 13 discos, 0 únicos",
-    "stereogum_aotw: 10 discos, 0 únicos",
+    "stereogum_aotw: 9 discos, 0 únicos",
     "tlobf: 9 discos, 0 únicos",
     "newwest: 4 discos, 0 únicos",
     "ohboy: 1 discos, 0 únicos"
@@ -3912,14 +3912,14 @@
    "valor": 8,
    "detalle": "fuentes activas que llevan mucho más de su cadencia sin aportar nada (fallo: obsoletas, más de 180 días)",
    "ejemplos": [
-    "frontiers: último item 2025-01-31 (685 días; su cadencia es de 8 días y el umbral 30)",
-    "scm_resenas: último item 2026-11-02 (45 días; su cadencia es de 11 días y el umbral 33)",
-    "whiskeyriff: último item 2026-11-16 (31 días; su cadencia es de 5 días y el umbral 30)",
-    "melodicrock: último item 2026-06-23 (177 días; su cadencia es de 14 días y el umbral 42)",
-    "bandcampdaily: último item 2026-11-13 (34 días; su cadencia es de 7 días y el umbral 30)",
-    "dyingscene: último item 2026-09-07 (101 días; su cadencia es de 16 días y el umbral 46)",
-    "psychedelicbaby: último item 2026-10-30 (48 días; su cadencia es de 8 días y el umbral 30)",
-    "newwest: último item 2026-09-15 (93 días; su cadencia es de 8 días y el umbral 30)"
+    "frontiers: último item 2025-01-31 (686 días; su cadencia es de 8 días y el umbral 30)",
+    "scm_resenas: último item 2026-11-02 (46 días; su cadencia es de 11 días y el umbral 33)",
+    "whiskeyriff: último item 2026-11-16 (32 días; su cadencia es de 5 días y el umbral 30)",
+    "melodicrock: último item 2026-06-23 (178 días; su cadencia es de 14 días y el umbral 42)",
+    "bandcampdaily: último item 2026-11-13 (35 días; su cadencia es de 7 días y el umbral 30)",
+    "dyingscene: último item 2026-09-07 (102 días; su cadencia es de 16 días y el umbral 46)",
+    "psychedelicbaby: último item 2026-10-30 (49 días; su cadencia es de 8 días y el umbral 30)",
+    "newwest: último item 2026-09-15 (94 días; su cadencia es de 8 días y el umbral 30)"
    ]
   },
   "caida_de_items": {
@@ -4029,27 +4029,27 @@
   "cobertura_campos": {
    "estado": "fallo",
    "valor": {
-    "portada": 94.9,
+    "portada": 94.8,
     "fecha_exacta": 95.3,
     "sello": 88.4,
     "pistas": 94.1,
-    "subgenero": 92.6,
+    "subgenero": 92.5,
     "enlace_escucha": 91.3
    },
-   "detalle": "17019 discos ya publicados",
+   "detalle": "17029 discos ya publicados",
    "ejemplos": [
-    "portada: 94.9 % (mínimo 95 %)"
+    "portada: 94.8 % (mínimo 95 %)"
    ]
   },
   "cobertura_portadas": {
    "estado": "fallo",
-   "valor": 94.9,
+   "valor": 94.8,
    "detalle": "mínimo 95 %",
    "ejemplos": []
   },
   "enlace_directo": {
    "estado": "ok",
-   "valor": "tidal 33.7 % · spotify 37.6 % · apple 44.7 %",
+   "valor": "tidal 33.7 % · spotify 37.5 % · apple 44.7 %",
    "detalle": "enlace directo por servicio",
    "ejemplos": []
   },
@@ -4092,8 +4092,8 @@
   },
   "resenas_cobertura": {
    "estado": "fallo",
-   "valor": 33.4,
-   "detalle": "5677 de 17019 discos publicados tienen reseña = 33.4 % (mínimo 50.0 %); tres o más: 5.5 %; por familia: blues 57.3 %; country 55.8 %; folk 46.7 %; hardrock 35.6 %; indiepop 23.6 %; metal 44.6 %; punkgarage 26.5 %; rock 23.6 %; synthdark 5.5 %; 7941 discos solo de radar = 46.7 % (máximo 40.0 %)",
+   "valor": 33.3,
+   "detalle": "5677 de 17029 discos publicados tienen reseña = 33.3 % (mínimo 50.0 %); tres o más: 5.5 %; por familia: blues 57.3 %; country 55.8 %; folk 46.7 %; hardrock 35.6 %; indiepop 23.6 %; metal 44.5 %; punkgarage 26.5 %; rock 23.6 %; synthdark 5.5 %; 7942 discos solo de radar = 46.6 % (máximo 40.0 %)",
    "ejemplos": []
   },
   "reseñas_con_frase": {
@@ -4123,14 +4123,14 @@
   "rendimiento_movil": {
    "estado": "ok",
    "valor": 98,
-   "detalle": "Lighthouse móvil 98 (mínimo 90) · 2026-12-17 · LCP 2.3 s · bloqueo 30 ms · 4179 elementos",
+   "detalle": "Lighthouse móvil 98 (mínimo 90) · 2026-12-18 · LCP 2.3 s · bloqueo 10 ms · 4179 elementos",
    "ejemplos": [
-    "fecha: 2026-12-17",
+    "fecha: 2026-12-18",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
     "lcp: 2.3 s",
-    "tbt: 30 ms",
-    "cls: 0",
-    "fcp: 1.2 s",
+    "tbt: 10 ms",
+    "cls: 0.014",
+    "fcp: 1.1 s",
     "elementos: 4179",
     "peso: Total size was 431 KiB"
    ]
@@ -4185,7 +4185,7 @@
   },
   "estudio_repetible": {
    "estado": "ok",
-   "valor": 19,
+   "valor": 20,
    "detalle": "días desde el último estudio (máximo 120)",
    "ejemplos": []
   },
@@ -4506,8 +4506,8 @@
   },
   "datos_al_dia": {
    "estado": "ok",
-   "valor": 3,
-   "detalle": "última recogida de todas las fuentes el 2026-12-14 (hace 3 días; máximo 8)",
+   "valor": 4,
+   "detalle": "última recogida de todas las fuentes el 2026-12-14 (hace 4 días; máximo 8)",
    "ejemplos": []
   },
   "famosos_presentes": {
@@ -4569,7 +4569,7 @@
   "fama_cobertura": {
    "estado": "fallo",
    "valor": 94.9,
-   "detalle": "16149 de 17019 discos con alguna medida de fama (mínimo 95.0 %)",
+   "detalle": "16153 de 17029 discos con alguna medida de fama (mínimo 95.0 %)",
    "ejemplos": [
     "ilearnedtotalkinspring – halflife",
     "Adam Majdecki‐Janicki – Synthworks",
