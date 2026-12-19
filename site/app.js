@@ -243,7 +243,9 @@ function color(texto) {
 // Anchos en pantalla de la portada de una tarjeta (rejilla de styles.css). Debe coincidir con scraper/web.py.
 const TAMANOS = "(min-width: 900px) 240px, (min-width: 820px) 23vw, (min-width: 560px) 31vw, 46vw";
 // N9.95: la portada grande de la ficha (600 px) en webp cuando el servicio la sirve (Deezer: 47 KB frente a 86 KB en jpg, medido); si falla, vuelve a la jpg (portadaFallida)
-const urlGrande = u => (u || "").replace("/1000x1000-", "/600x600-").replace(/(dzcdn\.net\/.*\/600x600-[^/]*)\.jpg$/, "$1.webp");
+// 19-dic: en pantallas de alta densidad (móviles: 412 px × 2,6 = 1.070 px) 600 px se ve borroso; allí se pide la de 1.000 px (también webp)
+const urlGrande = u => { const lado = (window.devicePixelRatio || 1) >= 2 ? "1000" : "600";
+  return (u || "").replace("/1000x1000-", `/${lado}x${lado}-`).replace(new RegExp(`(dzcdn\\.net/.*/${lado}x${lado}-[^/]*)\\.jpg$`), "$1.webp"); };
 function portadaHTML(d, grande = false, tamanos = TAMANOS) {
   const vacia = `<div class="vacia" aria-hidden="true"></div>`;     // sin portada: marcador neutro, sin texto
   const url = grande ? (imagenPermitida(d.portada_grande) || d.portada) : d.portada;
@@ -358,7 +360,7 @@ const ESPERANDO = new Map();        // img → temporizador
 function pedirPortada(im) {
   if (!im.isConnected || im.dataset.src === undefined) return;
   const r = im.getBoundingClientRect();
-  im.fetchPriority = r.bottom > 0 && r.top < innerHeight ? "high" : "auto";           // lo que ya se ve, primero
+  im.fetchPriority = r.bottom > 0 && r.top < innerHeight ? "high" : (r.top > innerHeight * 1.5 || r.bottom < -innerHeight * 0.5) ? "low" : "auto";           // lo que ya se ve, primero; lo lejano (N9.111), el último
   if (im.dataset.srcset) im.srcset = im.dataset.srcset;
   im.src = im.dataset.src;
   im.dataset.cargando = "1";
@@ -378,7 +380,7 @@ const crearObservadorPortadas = margen => new IntersectionObserver(es => {
 // de cargar y pasa un segundo se amplía a la banda ancha del 200 % (N9.91) para que el desplazamiento siga encontrando las portadas ya pedidas
 let OBSERVADOR_PORTADAS = "IntersectionObserver" in window ? crearObservadorPortadas("30% 0px") : null;
 if (OBSERVADOR_PORTADAS) addEventListener("load", () => setTimeout(() => {
-  const viejo = OBSERVADOR_PORTADAS; OBSERVADOR_PORTADAS = crearObservadorPortadas("200% 0px"); viejo.disconnect();
+  const viejo = OBSERVADOR_PORTADAS; OBSERVADOR_PORTADAS = crearObservadorPortadas("400% 0px");   // N9.111: 200 → 400 % (medido en móvil 4G, scroll rápido: 22 % → 48 % pintadas a 250 ms con prioridad baja a las lejanas) viejo.disconnect();
   document.querySelectorAll("img[data-src]").forEach(im => OBSERVADOR_PORTADAS.observe(im));
 }, 1000), { once: true });
 function registrarPortadas(raiz) {
@@ -1110,7 +1112,7 @@ function htmlDiscografia(a, id, ocultar = new Set()) {
   return `<section class="bloque" data-seccion="discografia"><h2><span>${t("artista.discografia")}</span><span data-disco-n>${ds.length}</span></h2>
     ${lineaActividad(a)}${lineaTiempo(a)}${controles}${vacio}
     <ol class="discografia">${filas.map(x => { const d = x.id ? POR_ID[x.id] : null;       // N4.5: portada, año, reseñas y nota (solo de los discos que tenemos)
-      return `<li${x.id ? ' class="nuestro"' : ""} data-clase="${claseDisco(x)}"${x.id ? ` data-id="${esc(x.id)}"` : ""}><span class="portada d-port">${d ? portadaHTML(d) : '<div class="vacia" aria-hidden="true"></div>'}</span><span class="d-anio">${x.a || "—"}</span>
+      return `<li${x.id ? ' class="nuestro"' : ""} data-clase="${claseDisco(x)}"${x.id ? ` data-id="${esc(x.id)}"` : ""}><span class="portada d-port">${d ? portadaHTML(d, false, "64px") : '<div class="vacia" aria-hidden="true"></div>'}</span><span class="d-anio">${x.a || "—"}</span>
       <span class="d-cuerpo">${x.id ? `<button class="enlace-filtro abre-ficha" data-id="${esc(x.id)}">${esc(x.t)}</button>` : x.rg ? `<a class="d-titulo d-ext" href="https://musicbrainz.org/release-group/${enc(x.rg)}" target="_blank" rel="noopener" aria-label="${esc(t("artista.ext_mb", { titulo: x.t }))}">${esc(x.t)}</a>` : `<span class="d-titulo">${esc(x.t)}</span>`}
       ${d && d.n_resenas ? `<small class="d-resenas">${t("resenas.n", { n: d.n_resenas })}</small>` : ""}
       ${d && d.listas?.length ? `<small class="d-listas">${t("d.en_listas", { n: d.listas.length })}</small>` : ""}</span>
@@ -1165,7 +1167,7 @@ function conFoco(fn) {
 // N9.88 (A9/A10): foto, fans y enlaces externos por artista (también con homónimos)
 const inicialArtista = n => ([...String(n).trim().replace(/^the\s+/i, "")][0] || "?").toUpperCase();
 const monogramaArtista = nombre => `<span class="a-mono" aria-hidden="true">${esc(inicialArtista(nombre))}</span>`;       // N9.99: sin foto (11 % de los artistas) o si no carga, la inicial en un círculo, nunca un hueco
-const fotoArtista = (dz, nombre) => dz ? `<a class="a-foto" href="https://www.deezer.com/artist/${enc(dz.id)}" target="_blank" rel="noopener" title="${esc(t("artista.foto_tip"))}"><img src="https://api.deezer.com/artist/${enc(dz.id)}/image?size=big" alt="${esc(t("artista.foto_alt", { nombre }))}" width="120" height="120" loading="lazy" referrerpolicy="no-referrer" data-ini="${esc(inicialArtista(nombre))}" onerror="const q=this.parentElement;q.removeAttribute('href');q.removeAttribute('title');q.className='a-mono';q.setAttribute('aria-hidden','true');q.textContent=this.dataset.ini"></a>` : monogramaArtista(nombre);
+const fotoArtista = (dz, nombre) => dz ? `<a class="a-foto" href="https://www.deezer.com/artist/${enc(dz.id)}" target="_blank" rel="noopener" title="${esc(t("artista.foto_tip"))}"><img src="https://api.deezer.com/artist/${enc(dz.id)}/image?size=big" alt="${esc(t("artista.foto_alt", { nombre }))}" width="144" height="144" referrerpolicy="no-referrer" data-ini="${esc(inicialArtista(nombre))}" onerror="const q=this.parentElement;q.removeAttribute('href');q.removeAttribute('title');q.className='a-mono';q.setAttribute('aria-hidden','true');q.textContent=this.dataset.ini"></a>` : monogramaArtista(nombre);
 const fansArtista = dz => dz && dz.fans > 0 ? ` · <span class="a-fans" title="${esc(t("artista.fans_tip"))}">${t("artista.fans", { n: FMT.num.format(dz.fans) })}</span>` : "";
 // N9.99: enlaces del artista: MusicBrainz, Bandcamp (si el dato llega), Deezer y el lugar en el mapa (búsqueda en OpenStreetMap: no hay coordenadas), más búsquedas en otras webs que abre la persona
 function enlacesArtista(a, extra = "", nombre = "") {
@@ -2025,11 +2027,16 @@ function htmlRelacionados(d) {
   return htmlRelacionadosDe(parecidos, mismos);
 }
 function htmlRelacionadosDe(parecidos, mismos) {
+  // N9.112: las primeras filas de «Parecidos» y «Más de este artista» van con «src» (no esperan al cargador: dentro del diálogo llegaban tarde); el resto, perezosas
+  const previas = PRIORITARIAS; let n = 0; const prio = () => { PRIORITARIAS = n++ < 4 ? 1 : 0; };
+  const pa = parecidos.map(x => { prio(); return portadaHTML(x, false, "112px"); });
+  n = 0; const mi = mismos.map(x => { prio(); return portadaHTML(x, false, "160px"); });
+  PRIORITARIAS = previas;
   return `
-      ${parecidos.length ? `<h3>${t("ficha.parecidos")}</h3><ul class="f-lista">${parecidos.map(x => `<li class="con-miniatura"><div class="portada">${portadaHTML(x, false, "48px")}</div><button class="enlace-filtro" data-abrir="${esc(x.id)}">${esc(x.artista)} – ${esc(x.titulo)}</button>
+      ${parecidos.length ? `<h3>${t("ficha.parecidos")}</h3><ul class="f-lista">${parecidos.map((x, i) => `<li class="con-miniatura"><div class="portada">${pa[i]}</div><button class="enlace-filtro" data-abrir="${esc(x.id)}">${esc(x.artista)} – ${esc(x.titulo)}</button>
         <span class="aviso">${fechaLarga(x.fecha, x.fecha_exacta)}</span></li>`).join("")}</ul>` : ""}
-      ${mismos.length ? `<h3>${t("ficha.mismo_artista")}</h3><ul class="mini-tarjetas">${mismos.map(x => `<li><button class="mini" data-abrir="${esc(x.id)}">
-        <div class="portada">${portadaHTML(x, false, "112px")}</div><span class="m-titulo">${esc(x.titulo)}</span><span class="m-fecha">${fechaLarga(x.fecha, x.fecha_exacta)}</span></button></li>`).join("")}</ul>` : ""}
+      ${mismos.length ? `<h3>${t("ficha.mismo_artista")}</h3><ul class="mini-tarjetas">${mismos.map((x, i) => `<li><button class="mini" data-abrir="${esc(x.id)}">
+        <div class="portada">${mi[i]}</div><span class="m-titulo">${esc(x.titulo)}</span><span class="m-fecha">${fechaLarga(x.fecha, x.fecha_exacta)}</span></button></li>`).join("")}</ul>` : ""}
 `;
 }
 
@@ -2201,7 +2208,9 @@ async function abrirFicha(id) {
     // (si se cerró para ir a otra lista o a un artista, esa pantalla empieza arriba)
     const alUltimo = () => { if (tocado || $("#ficha").open || urlEstado() !== LISTA_AL_ABRIR) return;
       const c = [...document.querySelectorAll("#contenido [data-id]")].find(x => x.dataset.id === vistoId);
-      if (c) c.scrollIntoView({ block: "center" }); };
+      // N9.113: solo se recoloca si el disco quedó fuera de la pantalla; si ya se ve (aunque sea en parte: lo tocaron ahí), la lista no se mueve (antes saltaba hasta 355 px al cerrar)
+      if (c) { const r = c.getBoundingClientRect(), tope = document.querySelector(".cab")?.getBoundingClientRect().bottom || 0;
+        if (r.bottom < Math.max(0, tope) + 40 || r.top > innerHeight - 40) c.scrollIntoView({ block: "center" }); } };
     alUltimo(); for (const ms of [60, 250]) setTimeout(alUltimo, ms);
     if (FOCO_ORIGEN) { FOCO_ORIGEN = false;          // N9.22: el foco vuelve a la tarjeta o fila que abrió la ficha (el listado se repinta al cerrar, el navegador no sabe a cuál)
       const enfocar = () => { if ($("#ficha").open) return; const c = [...document.querySelectorAll("#contenido [data-id]")].find(x => x.dataset.id === vistoId);
@@ -2238,6 +2247,11 @@ function eventos() {
     if (!d._detalle) cargarDetalle(d).catch(() => {}); const u = urlGrande(d.portada_grande); if (u) new Image().src = u; };
   $("#contenido").addEventListener("pointerdown", precargarFicha, { passive: true });
   $("#contenido").addEventListener("mouseover", precargarFicha, { passive: true });
+  $("#contenido").addEventListener("touchstart", precargarFicha, { passive: true });
+  // N9.77: lo mismo con el artista: al acercarse a su nombre (ficha, chips de «parecidos», sugerencias) ya se pide su fichero data/artistas/<clave>.json
+  const precargarArtista = e => { const b = e.target.closest?.("[data-ir-artista],#fichaArtista,[data-migas-artista],[data-artista]"); if (!b) return;
+    const n = b.dataset.irArtista || b.dataset.artista || (b.id === "fichaArtista" || b.hasAttribute("data-migas-artista") ? POR_ID[FICHA_ABIERTA]?.artista : ""); if (n) datosArtista(n); };
+  for (const ev of ["pointerdown", "mouseover", "touchstart"]) { $("#contenido").addEventListener(ev, precargarArtista, { passive: true }); $("#ficha")?.addEventListener(ev, precargarArtista, { passive: true }); }
   $("#contenido").addEventListener("click", e => {
     const mc = e.target.closest(".menos-conocidos");
     if (mc) { const r = mc.nextElementSibling; const tp = r.querySelector(":scope > template"); if (tp) { r.innerHTML = tp.innerHTML; } r.hidden = !r.hidden; mc.setAttribute("aria-expanded", String(!r.hidden)); return; }
@@ -2452,10 +2466,6 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
       const sellos = [...new Set(DATOS.discos.map(d => d.sello).filter(Boolean))].sort((a, b) => a.localeCompare(b));
       $("#sellos").innerHTML = sellos.map(s => `<option value="${esc(s)}">`).join("");
     });
-    // N9.77: al acercar el ratón o tocar una tarjeta se pide ya el detalle de ese disco: al abrir la ficha ya está
-    const precarga = e => { const b = e.target.closest?.(".tarjeta[data-id], .abre-ficha[data-id]"); const d = b && POR_ID[b.dataset.id]; if (d && !d._detalle && !d._pre) { d._pre = true; cargarDetalle(d); } };
-    $("#contenido").addEventListener("pointerover", precarga, { passive: true });
-    $("#contenido").addEventListener("touchstart", precarga, { passive: true });
     aplicarTextos();
 
     leerURL();
@@ -2463,10 +2473,11 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
 
     eventos(); actualizar();
     // el completo se pide en cuanto se usa la página (bajar, tocar, teclado); quien solo mira la portada no lo descarga
-    const USO = ["scroll", "pointerdown", "keydown", "touchstart"];
+    // N9.75: solo bajar (scroll) lo adelanta; tocar un disco (abrir su ficha) o escribir no bajan el año entero: la ficha lleva lo suyo en data/d/<id>.json
+    const USO = ["scroll"];
     // N9.75: con conexión lenta o ahorro de datos no se baja el año (722 KB) por tocar la pantalla: se pide cuando lo necesita lo que se hace
     const rapida = conexionRapida();
-    const alUsar = () => { for (const ev of USO) removeEventListener(ev, alUsar, true); if (rapida && !estado.artista) setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 0)))(cargarRecientes, { timeout: 8000 }), 1500); };      // N9.95: en un hueco, no en pleno gesto
+    const alUsar = () => { for (const ev of USO) removeEventListener(ev, alUsar, true); if (rapida && !estado.artista) setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 0)))(() => { if (!FICHA_ABIERTA) cargarRecientes(); }, { timeout: 8000 }), 1500); };      // N9.95: en un hueco, no en pleno gesto
     for (const ev of USO) addEventListener(ev, alUsar, { capture: true, passive: true });
     if (RESTO_PENDIENTE && !INICIO_PENDIENTE && conexionRapida()) setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 0)))(cargarResto, { timeout: 3000 }), 800);      // N9.102-4.9: la portada ya está pintada; el resto de la ventana, a mano sin que nadie espere
     if (INICIO_PENDIENTE && conexionRapida()) setTimeout(() => { if (INICIO_PENDIENTE) cargarInicio(); }, 10000);      // N9.95: el inicio, ya a mano por si se sale del artista
@@ -2479,7 +2490,11 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
       if ($("#ficha").open && !location.hash.includes("disco=")) { FICHA_EN_HISTORIAL = false; $("#ficha").close(); return; }
       // X6: «Atrás» vuelve a la sección o página anterior (y reabre la ficha si se venía de ella)
       PASOS = Math.max(0, (e.state && e.state.app) || 0);
-      leerURL(); $("#q").value = estado.q; conTransicion(actualizar);
+      // N9.113: «atrás» que solo cierra la ficha (la dirección de la lista no cambió) NO repinta: antes se tiraba la lista entera y se rehacía con la primera tanda
+      // (99 → 30 tarjetas, scroll a 0 y otra vez abajo: un destello de ~400 ms al cerrar con el botón o el gesto de atrás)
+      const antes = urlEstado(); leerURL();
+      const igual = urlEstado() === antes && $("#contenido").childElementCount && !$("#contenido[aria-busy]") && VISTAS.actual?.ok;
+      $("#q").value = estado.q; if (!igual) conTransicion(actualizar);
       const h = location.hash.match(/disco=([^&]+)/);
       if (h && !$("#ficha").open) { FICHA_EN_HISTORIAL = true; abrirFicha(decodeURIComponent(h[1])); }
     });

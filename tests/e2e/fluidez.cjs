@@ -78,6 +78,9 @@ function INSTRUMENTO() {
   requestAnimationFrame(tick);
 }
 
+// N9.113: al cerrar la ficha la lista no se mueve (salto de scroll entre fotogramas) ni se rehace (nº de tarjetas que baja)
+const saltoY = fr => fr.reduce((m, f, i) => i ? Math.max(m, Math.abs(f.y - fr[i - 1].y)) : m, 0);
+const repintados = fr => fr.reduce((c, f, i) => i && fr[i - 1].n > 0 && f.n < fr[i - 1].n ? c + 1 : c, 0);
 const mediana = a => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
 // destellos A→B→A: caída de ≥ 3 portadas pintadas a la vista SIN scroll (y sin que cambie el nº de tarjetas visibles a menos) seguida de su recuperación
 function analizar(frames) {
@@ -159,7 +162,7 @@ function analizar(frames) {
       await p.evaluate(() => history.back()); await listo(p, 30); await p.waitForTimeout(1500);
       const vuelta = await recoger(p);
       corridas.navegacion.push({ ficha_portada_pintada_ms: fich && fich.pintada != null ? Math.round(fich.pintada - fich.t) : 99999, ficha_fotogramas_vacios: fich ? fich.vacios : 0,
-        ficha_recreadas: ant.rec, cerrar_recreadas: atras.rec, cerrar_destellos: atras.destellos, cerrar_loaf_ms: Math.round(atras.loafMax), artista_loaf_ms: Math.round(alArt.loafMax),
+        ficha_recreadas: ant.rec, cerrar_recreadas: atras.rec, cerrar_salto_y_px: saltoY(atras.frames), cerrar_repintados: repintados(atras.frames), cerrar_destellos: atras.destellos, cerrar_loaf_ms: Math.round(atras.loafMax), artista_loaf_ms: Math.round(alArt.loafMax),
         volver_recreadas: vuelta.rec, _k: [atras.recK, vuelta.recK], volver_destellos: vuelta.destellos, volver_loaf_ms: Math.round(vuelta.loafMax), volver_rotas: vuelta.rotas, evento_max_ms: Math.round(Math.max(ant.ev, atras.ev, alArt.ev, vuelta.ev)) });
       await ctx.close(); }
     // 4. scroll rápido: 8 deslizamientos de 1.000 px en 0,9 s desde arriba
@@ -212,7 +215,7 @@ function analizar(frames) {
   for (const [nombre, xs] of [['carga_fria', cf], ['recarga', rc]]) E[nombre] = { lcp_ms: Math.round(M(xs, 'lcp')), listo_ms: M(xs, 'listo_ms'), cls_milli: Math.round(1000 * M(xs, 'cls')), loaf_max_ms: Math.round(M(xs, 'loafMax')),
     rotas_visibles: X(xs, 'rotas'), destellos: X(xs, 'destellos'), salto_primera_tarjeta_px: X(xs, 'saltoMax'), pasos_de_pintado: X(xs, 'pasos'), imagenes_recreadas: X(xs, 'rec'), portadas_pedidas: M(xs, 'portadas'), portadas_kb: M(xs, 'portadas_kb') };
   E.navegacion = { ficha_portada_pintada_ms: M(nv, 'ficha_portada_pintada_ms'), ficha_fotogramas_vacios: X(nv, 'ficha_fotogramas_vacios'), ficha_recreadas: X(nv, 'ficha_recreadas'),
-    cerrar_recreadas: X(nv, 'cerrar_recreadas'), cerrar_destellos: X(nv, 'cerrar_destellos'), cerrar_loaf_ms: M(nv, 'cerrar_loaf_ms'), artista_loaf_ms: M(nv, 'artista_loaf_ms'),
+    cerrar_recreadas: X(nv, 'cerrar_recreadas'), cerrar_destellos: X(nv, 'cerrar_destellos'), cerrar_salto_y_px: X(nv, 'cerrar_salto_y_px'), cerrar_repintados: X(nv, 'cerrar_repintados'), cerrar_loaf_ms: M(nv, 'cerrar_loaf_ms'), artista_loaf_ms: M(nv, 'artista_loaf_ms'),
     volver_recreadas: X(nv, 'volver_recreadas'), volver_destellos: X(nv, 'volver_destellos'), volver_loaf_ms: M(nv, 'volver_loaf_ms'), volver_rotas: X(nv, 'volver_rotas'), evento_max_ms: M(nv, 'evento_max_ms') };
   E.scroll_rapido = { pintadas_250ms_pct: N(sc, 'pintadas_250ms_pct'), pintadas_1s_pct: N(sc, 'pintadas_1s_pct'), pintadas_3s_pct: N(sc, 'pintadas_3s_pct'), visibles: M(sc, 'visibles'),
     portadas_pedidas: M(sc, 'portadas'), portadas_kb: M(sc, 'portadas_kb'), loaf_ms: M(sc, 'loaf_ms') };
@@ -233,6 +236,8 @@ function analizar(frames) {
     ['fluidez_rotas_max', Math.max(E.carga_fria.rotas_visibles, E.recarga.rotas_visibles, E.navegacion.volver_rotas), 'max', 'portadas rotas a la vista (icono de imagen rota)'],
     ['fluidez_destellos_max', Math.max(E.carga_fria.destellos, E.recarga.destellos, E.navegacion.cerrar_destellos, E.navegacion.volver_destellos), 'max', 'destellos A→B→A'],
     ['fluidez_recreadas_nav_max', Math.max(E.navegacion.cerrar_recreadas, E.navegacion.volver_recreadas, E.navegacion.ficha_recreadas), 'max', 'imágenes recreadas al abrir/cerrar la ficha y al volver de un artista'],
+    ['fluidez_cerrar_salto_px_max', E.navegacion.cerrar_salto_y_px, 'max', 'cerrar la ficha: salto del scroll de la lista entre fotogramas (px)'],
+    ['fluidez_cerrar_repintados_max', E.navegacion.cerrar_repintados, 'max', 'cerrar la ficha: veces que la lista se rehace con menos tarjetas'],
     ['fluidez_recreadas_carga_max', Math.max(E.carga_fria.imagenes_recreadas, E.recarga.imagenes_recreadas), 'max', 'imágenes recreadas en la carga (un disco en dos secciones a la vez no cuenta: solo la imagen que sustituye a otra ya quitada)'],
     ['fluidez_previa_invalida_max', R.previa_urls_invalidas, 'max', 'direcciones de imagen no válidas en la previa de index.html (dz:, caa:…)'],
     ['fluidez_salto_px_max', Math.max(E.carga_fria.salto_primera_tarjeta_px, E.recarga.salto_primera_tarjeta_px), 'max', 'salto de la primera tarjeta (px)'],
