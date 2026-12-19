@@ -360,7 +360,7 @@ const ESPERANDO = new Map();        // img → temporizador
 function pedirPortada(im) {
   if (!im.isConnected || im.dataset.src === undefined) return;
   const r = im.getBoundingClientRect();
-  im.fetchPriority = r.bottom > 0 && r.top < innerHeight ? "high" : "auto";           // lo que ya se ve, primero
+  im.fetchPriority = r.bottom > 0 && r.top < innerHeight ? "high" : (r.top > innerHeight * 1.5 || r.bottom < -innerHeight * 0.5) ? "low" : "auto";           // lo que ya se ve, primero; lo lejano (N9.111), el último
   if (im.dataset.srcset) im.srcset = im.dataset.srcset;
   im.src = im.dataset.src;
   im.dataset.cargando = "1";
@@ -380,7 +380,7 @@ const crearObservadorPortadas = margen => new IntersectionObserver(es => {
 // de cargar y pasa un segundo se amplía a la banda ancha del 200 % (N9.91) para que el desplazamiento siga encontrando las portadas ya pedidas
 let OBSERVADOR_PORTADAS = "IntersectionObserver" in window ? crearObservadorPortadas("30% 0px") : null;
 if (OBSERVADOR_PORTADAS) addEventListener("load", () => setTimeout(() => {
-  const viejo = OBSERVADOR_PORTADAS; OBSERVADOR_PORTADAS = crearObservadorPortadas("200% 0px"); viejo.disconnect();
+  const viejo = OBSERVADOR_PORTADAS; OBSERVADOR_PORTADAS = crearObservadorPortadas("400% 0px");   // N9.111: 200 → 400 % (medido en móvil 4G, scroll rápido: 22 % → 48 % pintadas a 250 ms con prioridad baja a las lejanas) viejo.disconnect();
   document.querySelectorAll("img[data-src]").forEach(im => OBSERVADOR_PORTADAS.observe(im));
 }, 1000), { once: true });
 function registrarPortadas(raiz) {
