@@ -1,0 +1,142 @@
+"""Previa y precarga de index.html (primeras tarjetas de «Esta semana») y versión de app.js/styles.css."""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import hashlib
+import os
+import re
+from xml.sax.saxutils import escape
+from ..config import cargar_config
+from . import comun
+from .comun import marcar_modo
+from .fama import interes
+from .portadas import TAMANOS_TARJETA, expandir_portada, srcset_portada
+
+
+def regenerar_previa():
+    """Solo la previa y la precarga de index.html, a partir de site/data/discos.json (los datos con los que se publica).
+    Durante una carga larga la rama `datos` puede traer el index.html de otra fase; esto lo deja coherente con los datos
+    sin recalcular nada más (python -m scraper.web --previa; lo usan Pruebas y Publicar)."""
+    base = comun.ruta("site")
+    with open(os.path.join(base, "data/discos.json"), encoding="utf-8") as f:
+        datos = json.load(f)
+    discos = datos["discos"]
+    niveles = interes({d["id"]: d.get("fama") or 0 for d in discos})        # los puntos no van en el índice: se recalculan igual que en main()
+    for d in discos:
+        d["interes"] = niveles[d["id"]]
+        d.setdefault("resenas", [0] * int(d.get("n_resenas") or 0))
+        for k in ("portada", "portada_alt"):        # N9.94 (F1): discos.json las lleva abreviadas; la previa necesita direcciones completas
+            if d.get(k):
+                d[k] = expandir_portada(d[k])
+    _precargar_portadas(base, discos, datos["actualizado"])
+    _previa_portada(base, discos, datos["actualizado"], int(((cargar_config().get("web") or {}).get("previa_tarjetas", 6))))
+    _versionar_shell(base)
+    if not os.path.isdir(os.path.join(base, "d")):
+        marcar_modo(base, "previa")                 # sin páginas de disco: la validación no las exige
+    print("previa de index.html regenerada con", len(discos), "discos")
+
+
+def _versionar_shell(base: str) -> None:
+    """N9.94 (F8): app.js y styles.css llevan en index.html su versión por contenido (app.js?v=<hash>). GitHub Pages no deja cambiar cabeceras;
+    así el service worker puede servir index.html «de lo guardado y actualizar detrás» sin que una página vieja pida un app.js nuevo:
+    cada index.html pide exactamente los archivos con los que se publicó."""
+    import hashlib
+    p = os.path.join(base, "index.html")
+    if not os.path.exists(p):
+        return
+    with open(p, encoding="utf-8") as f:
+        html = f.read()
+    nuevo = html
+    for nombre, patron in (("app.js", r'(<script src=")app\.js(?:\?v=[0-9a-f]+)?(")'), ("styles.css", r'(<link rel="stylesheet" href=")styles\.css(?:\?v=[0-9a-f]+)?(")')):
+        f = os.path.join(base, nombre)
+        if os.path.exists(f):
+            h = hashlib.sha1(open(f, "rb").read()).hexdigest()[:8]
+            nuevo = re.sub(patron, lambda m: f"{m.group(1)}{nombre}?v={h}{m.group(2)}", nuevo)
+    if nuevo != html:
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(nuevo)
+
+
+_RX_LIGERA = re.compile(r"^img/|dzcdn\.net|coverartarchive\.org|bcbits\.com|mzstatic\.com")
+
+
+def _orden_semana(d: dict) -> tuple:
+    """Orden de cada semana (igual que ordenFama en site/app.js, R42): más puntos de fama primero; dentro de cada
+    nivel, con portada antes, por fama, las portadas de tamaño de tarjeta antes que las grandes (la primera imagen
+    llega antes), más reseñas y, para desempatar, el id (igual en Python y en JavaScript: antes era el nombre del
+    artista, que Python y localeCompare ordenan distinto y hacía que la previa de la página no coincidiera con la web)."""
+    return (-(d.get("interes") or 0), not d.get("portada"), -(d.get("fama") or 0),
+            not _RX_LIGERA.search(d.get("portada") or ""), -len(d.get("resenas", [])), d["id"])
+
+
+MIN_VISIBLES = 8        # debe coincidir con MIN_VISIBLES de site/app.js (rejillaFama)
+
+
+def _previa_portada(base: str, discos: list[dict], hoy: str, n: int = 6) -> None:
+    """U10: las primeras tarjetas de "Esta semana" ya escritas en index.html, para que la primera portada se vea
+    sin esperar a descargar y leer los datos. Misma estructura que tarjeta() y mismo orden que site/app.js: la web
+    las transforma al cargar sin volver a crear la imagen (así la portada que ya se ve no se vuelve a pintar)."""
+    p = os.path.join(base, "index.html")
+    if not os.path.exists(p):
+        return
+    lunes = lambda f: (dt.date.fromisoformat(f) - dt.timedelta(days=dt.date.fromisoformat(f).weekday())).isoformat()
+    publ = [d for d in discos if d["fecha"] <= hoy]
+    semana = max((lunes(d["fecha"]) for d in publ), default=None)
+    esta = sorted((d for d in publ if lunes(d["fecha"]) == semana), key=_orden_semana)
+    tarjetas = []
+    visibles = max(MIN_VISIBLES, sum(1 for d in esta if (d.get("interes") or 0) >= 3))      # la web pliega el resto tras «menos conocidos» (rejillaFama): la previa solo lleva lo que se ve
+    for i, d in enumerate(esta[:min(n, visibles)]):
+        img = ""
+        if d.get("portada"):
+            juego = srcset_portada(d["portada"])
+            srcset = f' srcset="{escape(juego)}" sizes="{TAMANOS_TARJETA}"' if juego else ""
+            carga = ' loading="eager" fetchpriority="high"' if i < 4 else ' loading="lazy"'
+            img = f'<img src="{escape(d["portada"])}"{srcset} alt=""{carga} decoding="async" data-previa="1">'
+        nota = ""
+        if d.get("nota") is not None:
+            clase = "verde" if d["nota"] >= 8 else "amarillo" if d["nota"] >= 6 else "rojo"
+            nota = f'<span class="nota-caja {clase}">{str(d["nota"]).replace(".", ",")}</span>'
+        # N9.94 (F4): la tarjeta de la previa mide lo mismo que la final (con la línea de estilos si el disco los tiene): al llegar los datos nada se mueve
+        estilo = '<div class="t-estilo">&nbsp;</div>' if d.get("subgeneros") else ""
+        tarjetas.append(f'<button class="tarjeta" data-id="{escape(d["id"])}" tabindex="-1"><div class="t-img"><div class="portada"><div class="vacia" aria-hidden="true"></div>{img}</div>'
+                        f'{nota}</div><div class="t-texto"><div class="t-titulo">{escape(d["titulo"])}</div>'
+                        f'<div class="t-artista">{escape(d["artista"])}</div><div class="t-meta">&nbsp;</div>{estilo}</div></button>')
+    previa = (f'<section class="semana previa" aria-hidden="true"><h2><span>&nbsp;</span></h2><p class="sub-semana"><span class="fantasma">Semana del 30 de noviembre de 2026 · 158 discos</span> '
+              f'<button class="abre-leyenda fantasma" tabindex="-1">¿Qué significan las marcas?</button></p>'
+              f'<div class="rejilla">{"".join(tarjetas)}</div></section>') if tarjetas else ""
+    with open(p, encoding="utf-8") as f:
+        html = f.read()
+    nuevo = re.sub(r"<!-- previa:inicio -->.*?<!-- previa:fin -->",
+                   lambda m: f"<!-- previa:inicio -->{previa}<!-- previa:fin -->", html, flags=re.S)
+    if nuevo != html:
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(nuevo)
+
+
+def _precargar_portadas(base: str, discos: list[dict], hoy: str, n: int = 2) -> None:
+    """Escribe en index.html la precarga de las primeras portadas que verá quien abra la web (las primeras
+    de "Esta semana"), para que se descarguen a la vez que el código y los datos y no después (mejor LCP).
+    Debe seguir el orden de "Esta semana" en site/app.js (pintar → ordenSemana)."""
+    p = os.path.join(base, "index.html")
+    if not os.path.exists(p):
+        return
+    lunes = lambda f: (dt.date.fromisoformat(f) - dt.timedelta(days=dt.date.fromisoformat(f).weekday())).isoformat()
+    publ = [d for d in discos if d["fecha"] <= hoy]
+    semana = max((lunes(d["fecha"]) for d in publ), default=None)
+    esta = [d for d in publ if lunes(d["fecha"]) == semana]
+    esta.sort(key=_orden_semana)
+    primeras = [d["portada"] for d in esta if d.get("portada")][:n]
+
+    def enlace(u: str) -> str:
+        juego = srcset_portada(u)
+        srcset = f' imagesrcset="{escape(juego)}" imagesizes="{TAMANOS_TARJETA}"' if juego else ""
+        return f'<link rel="preload" as="image" href="{escape(u)}"{srcset} fetchpriority="high">'
+    enlaces = "".join(enlace(u) for u in primeras)
+    with open(p, encoding="utf-8") as f:
+        html = f.read()
+    nuevo = re.sub(r"<!-- precarga:inicio -->.*?<!-- precarga:fin -->",
+                   lambda m: f"<!-- precarga:inicio -->{enlaces}<!-- precarga:fin -->", html, flags=re.S)
+    if nuevo != html:
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(nuevo)

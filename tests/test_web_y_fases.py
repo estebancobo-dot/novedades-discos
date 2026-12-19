@@ -342,7 +342,7 @@ def test_la_previa_de_index_no_lleva_direcciones_abreviadas(tmp_path, monkeypatc
     discos = [{"id": f"d{i}", "titulo": f"T{i}", "artista": f"A{i}", "fecha": "2026-12-08", "fama": 50 - i, "portada": p, "subgeneros": ["x"], "nota": None}
               for i, p in enumerate([f"dz:{dz}", f"caa:{caa}", "img/caa/propia.jpg", "https://otra.web/x.jpg"])]
     (tmp_path / "site/data/discos.json").write_text(json.dumps({"actualizado": "2026-12-12", "discos": discos}), encoding="utf-8")
-    monkeypatch.setattr(web, "ruta", lambda r: str(tmp_path / r))
+    monkeypatch.setattr(web.comun, "ruta", lambda r: str(tmp_path / r))
     web.regenerar_previa()
     html = (tmp_path / "site/index.html").read_text(encoding="utf-8")
     assert "dz:" not in html.replace("dzcdn", "") and 'src="caa:' not in html and 'href="caa:' not in html and 'href="dz:' not in html

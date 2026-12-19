@@ -1,0 +1,118 @@
+"""Ficheros (data/artistas) y páginas estáticas (a/<clave>.html) de cada artista."""
+from __future__ import annotations
+
+import json
+import os
+from urllib.parse import quote
+from xml.sax.saxutils import escape
+from . import comun
+from .comun import CAMPOS_ARTISTA_OPCIONALES, _carpeta_nueva, clave_archivo
+from .feeds import escribir_sitemap
+from .portadas import expandir_portada
+
+
+def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas: dict, parecidos: dict | None = None, fama_art: dict | None = None,
+                     indice: list[dict] | None = None) -> None:
+    """D1–D3 (W7): site/data/artistas/<clave>.json con el origen y la discografía de cada artista. Varios artistas
+    con el mismo nombre (homónimos) van por separado, cada uno con sus discos (por su identificador de MusicBrainz).
+    N9.95 (B2): con `indice` (los registros ligeros que lleva `data/anio/AAAA.json`), cada fichero lleva además `d`: los discos de Cara A de ese
+    nombre, en el mismo formato. Así `?artista=` se abre con este solo fichero (sin `inicio.json` ni los años enteros de discos). También se
+    escribe para los artistas sin ficha de MusicBrainz (`artistas: []`): para la web tienen discos aunque no tengan origen ni discografía.
+    N9.95 (B1): además, una página estática `a/<clave>.html` por artista (título, `og:*` y `canonical`; ver `_paginas_artista_html`)."""
+    parecidos = parecidos or {}
+    fama_art = fama_art or {}
+    carpeta = _carpeta_nueva(base, "data/artistas")
+    nuestros = {d.get("mbid"): d["id"] for d in discos if d.get("mbid")}
+    publicados = {d["id"] for d in salida}
+    grupos: dict[str, dict] = {}
+    for d in discos:
+        m = (d.get("mbid_artistas") or [None])[0]
+        k = clave_archivo(d["artista"])
+        if not m or m not in artistas or not k or d["id"] not in publicados:
+            continue
+        g = grupos.setdefault(k, {"nombre": d["artista"], "artistas": {}})
+        a = g["artistas"].setdefault(m, {"mbid": m, **(artistas[m].get("origen") or {}),
+                                         **{c: artistas[m][c] for c in CAMPOS_ARTISTA_OPCIONALES if artistas[m].get(c) not in (None, "", [], {})},
+                                         **({"lb": fama_art["lb"][m]} if (fama_art.get("lb") or {}).get(m) else {}), "discos": [],
+                                         "discografia": [{**x, **({"id": nuestros[x["rg"]]} if x.get("rg") in nuestros else {})}
+                                                         for x in artistas[m].get("discografia") or []]})
+        a["discos"].append(d["id"])
+        if d.get("enlace_artista_bandcamp") and not a.get("bandcamp"):
+            a["bandcamp"] = d["enlace_artista_bandcamp"]
+        # N9.35: artista y seguidores en Deezer (datos de fama_artistas.json, sin peticiones nuevas)
+        dz = (fama_art.get("dz_disco") or {}).get(str((d.get("deezer") or {}).get("id")))
+        fans = ((fama_art.get("dz") or {}).get(str(dz)) or {}).get("fans") or 0
+        if dz and fans >= (a.get("dz") or {}).get("fans", 0):
+            a["dz"] = {"id": dz, "fans": fans}
+    clave_de = {m: k for k, g in grupos.items() for m in g["artistas"]}
+    por_clave: dict[str, list[dict]] = {}
+    for x in indice or []:
+        k = clave_archivo(x["artista"])
+        if k:
+            por_clave.setdefault(k, []).append(x)
+    for k, xs in por_clave.items():                 # artistas sin ficha de MusicBrainz: solo con sus discos
+        grupos.setdefault(k, {"nombre": xs[0]["artista"], "artistas": {}})
+    for k, g in grupos.items():
+        # N9.31: solo los parecidos que también están en la web (así cada uno se puede abrir)
+        par = []
+        for m in g["artistas"]:
+            for x in (parecidos.get(m) or {}).get("p", []):
+                kk = clave_de.get(x["m"])
+                if kk and kk != k and all(y["k"] != kk for y in par):
+                    par.append({"k": kk, "n": grupos[kk]["nombre"]})
+        with open(os.path.join(carpeta, f"{k}.json"), "w", encoding="utf-8") as f:
+            json.dump({"nombre": g["nombre"], "artistas": list(g["artistas"].values()), **({"parecidos": par[:6]} if par else {}),
+                       **({"d": sorted(por_clave[k], key=lambda x: (x["fecha"], x["id"]), reverse=True)} if k in por_clave else {})},
+                      f, ensure_ascii=False, separators=(",", ":"))
+    # Índice de artistas (site/data/artistas/indice.json): clave, nombre y número de discos de Cara A; lo usan el buscador y las páginas de artista
+    with open(os.path.join(carpeta, "indice.json"), "w", encoding="utf-8") as f:
+        json.dump([{"k": k, "n": g["nombre"], "d": len(por_clave.get(k) or []) or len({i for a in g["artistas"].values() for i in a["discos"]})}
+                   for k, g in sorted(grupos.items())], f, ensure_ascii=False, separators=(",", ":"))
+    if indice is not None:
+        _paginas_artista_html(base, grupos, por_clave)
+
+
+def _paginas_artista_html(base: str, grupos: dict, por_clave: dict, maximo_lista: int = 40, idioma: str | None = None) -> int:
+    """N9.95 (B1): una página estática por artista, `site/a/<clave>.html`, como las de disco (`d/<id>.html`) pero indexable: lleva título, `og:*`,
+    `canonical` (con URL_WEB) y la lista de sus discos en el propio HTML; el navegador pasa a `?artista=<nombre>` con JavaScript (sin `meta refresh`,
+    para que quien rastrea la página vea su contenido). Devuelve cuántas escribió."""
+    carpeta = _carpeta_nueva(base, "a")
+    q = {chr(34): "&quot;"}
+    n = 0
+    claves: list[str] = []
+    for k, g in grupos.items():
+        xs = sorted(por_clave.get(k) or [], key=lambda x: (x["fecha"], x["id"]), reverse=True)
+        if not xs:
+            continue
+        nombre = g["nombre"]
+        desc = f"{nombre}: {len(xs)} disco{'s' if len(xs) != 1 else ''} en Cara A. " + " · ".join(f"{x['titulo']} ({x['fecha'][:4]})" for x in xs[:5])
+        img = next((expandir_portada(x.get("portada_grande") or x.get("portada")) for x in xs if x.get("portada") or x.get("portada_grande")), None)
+        meta = ['<meta property="og:type" content="music.musician">',
+                f'<meta property="og:title" content="{escape(nombre, q)} · Cara A">',
+                f'<meta property="og:description" content="{escape(desc, q)}">',
+                f'<meta name="description" content="{escape(desc, q)}">',
+                '<meta property="og:site_name" content="Cara A">']
+        if img and not img.startswith("http") and comun.URL_WEB:
+            img = comun.URL_WEB + img                      # copia propia (img/caa/…): og:image necesita la dirección completa
+        if img and img.startswith("http"):
+            meta += [f'<meta property="og:image" content="{escape(img, q)}">', '<meta name="twitter:card" content="summary">']
+        if comun.URL_WEB:
+            meta += [f'<link rel="canonical" href="{escape(comun.URL_WEB)}a/{k}.html">', f'<meta property="og:url" content="{escape(comun.URL_WEB)}a/{k}.html">']
+        destino = "../?artista=" + quote(nombre, safe="")
+        lista = "".join(f'<li><a href="../d/{x["id"]}.html">{escape(x["titulo"])}</a> ({x["fecha"][:4]})</li>' for x in xs[:maximo_lista])
+        html_a = (f'<!doctype html><html lang="{idioma or "es"}"><head><meta charset="utf-8">'
+                  f'<meta name="viewport" content="width=device-width, initial-scale=1">'
+                  f'<title>{escape(nombre)} · Cara A</title>{"".join(meta)}'
+                  f'<script>var p=new URLSearchParams(location.search);p.set("artista",{json.dumps(nombre, ensure_ascii=False).replace("<", chr(92) + "u003c")});location.replace("../?"+p)</script>'
+                  f'</head><body><h1>{escape(nombre)}</h1><p>{escape(desc)}</p><ul>{lista}</ul>'
+                  f'<p><a href="{destino}">{escape(nombre)} · Cara A</a></p></body></html>')
+        with open(os.path.join(carpeta, f"{k}.html"), "w", encoding="utf-8") as f:
+            f.write(html_a)
+        claves.append(k)
+        n += 1
+    _CLAVES_ARTISTAS[:] = claves
+    escribir_sitemap(base, claves)
+    return n
+
+
+_CLAVES_ARTISTAS: list[str] = []          # las páginas a/<clave>.html de la última generación: _paginas_disco las repite al escribir el sitemap con las de disco
