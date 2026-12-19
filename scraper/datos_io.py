@@ -123,6 +123,16 @@ def existe(config, t: str) -> bool:
     return a.contar(t) > 0 or (doble(config) and _json_existe(config, t))
 
 
+def cuantas(config, t: str) -> int:
+    """Filas que tiene la tabla de verdad (0 si no hay ninguna aunque exista el directorio o el fichero vacío)."""
+    if usa(config, t):
+        return _sincronizada(config, t).contar(t)
+    try:
+        return len(_json_leer(config, t)) if _json_existe(config, t) else 0
+    except (OSError, ValueError):
+        return 0
+
+
 def leer(config, t: str, defecto=_FALTA) -> list:
     """Todos los registros (candidatos: por mes, como los trozos). Sin datos: `defecto` si se da; si no, FileNotFoundError como antes."""
     if not usa(config, t):
