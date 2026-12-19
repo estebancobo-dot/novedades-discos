@@ -1,7 +1,7 @@
-"""Mapeo automático de etiquetas:  python -m scraper.mapear [--max=N] [--sin-llm]
+"""Mapeo automático de etiquetas:  python -m scraper.mapear [--max=N]
 
-Primero, si hay clave de la API de Anthropic, un LLM (scraper.llm) resuelve las pendientes.
-Después, para cada etiqueta que siga "pendiente" en data/mapeo_etiquetas.csv (o todas, sin clave):
+Sin ninguna API de pago (N9.103-4.12; el LLM del plan Pro entra por scraper.etiquetas_llm en la Action).
+Para cada etiqueta que siga "pendiente" en data/mapeo_etiquetas.csv, tras las reglas de palabras:
   1. busca en Wikidata un elemento que sea un género musical con ese nombre;
   2. sube por "subclase de" (P279) hasta 3 niveles;
   3. el primer antepasado cuyo nombre o alias sea un alias de data/taxonomia.yaml da el
@@ -21,7 +21,6 @@ import urllib.parse
 from .clasificar import Taxonomia, cargar_mapeo, guardar_mapeo
 from .config import RAIZ, cargar_config, cargar_yaml, ruta
 from .http import Bloqueado, Navegador
-from .llm import MapeadorLLM
 from .util import normalizar
 
 API = "https://www.wikidata.org/w/api.php?format=json&"
@@ -269,6 +268,34 @@ def reabrir_ninguno_wikidata(mapeo: dict, cfg: dict, hoy: dt.date) -> int:
     return len(viejas)
 
 
+RX_FUERA = re.compile(r"género fuera de la taxonomía \(Wikidata (Q\d+): (.*)\)")
+
+
+def propuestas_subgenero(mapeo: dict, minimo: int = 1) -> list[dict]:
+    """N9.103-4.8: etiquetas que Wikidata reconoce como género musical pero que no llegan a ningún subgénero de la
+    taxonomía («ninguno»), ordenadas por nº de discos. Solo es una LISTA para que una persona decida; nunca toca la taxonomía."""
+    res = []
+    for k, f in mapeo.items():
+        if f.get("subgenero") != "ninguno":
+            continue
+        m = RX_FUERA.search(f.get("nota") or "")
+        veces = int(f.get("veces") or 0)
+        if m and veces >= minimo:
+            res.append({"etiqueta": f.get("etiqueta") or k, "discos": veces, "wikidata": m.group(1),
+                        "cadena": [x.strip() for x in m.group(2).split("→")], "ejemplo": f.get("ejemplo") or ""})
+    return sorted(res, key=lambda r: (-r["discos"], r["etiqueta"].lower()))
+
+
+def escribir_propuestas(mapeo: dict, destino: str, minimo: int = 1) -> int:
+    import yaml
+    lista = propuestas_subgenero(mapeo, minimo)
+    cab = ("# Generado por `python -m scraper.mapear --propuestas` (N9.103-4.8). NUNCA crea subgéneros: son candidatos con el nº de discos\n"
+           "# que los tienen; la taxonomía (data/taxonomia.yaml) solo la cambia una decisión explícita.\n")
+    with open(destino, "w", encoding="utf-8") as fh:
+        fh.write(cab + yaml.safe_dump({"total": len(lista), "propuestas": lista}, allow_unicode=True, sort_keys=False, width=140))
+    return len(lista)
+
+
 def main(args: list[str] | None = None) -> int:
     args = sys.argv[1:] if args is None else args
     config = cargar_config()
@@ -277,6 +304,10 @@ def main(args: list[str] | None = None) -> int:
     p = ruta(config["rutas"]["mapeo_etiquetas"])
     mapeo = cargar_mapeo(p)
     hoy = dt.date.today().isoformat()
+    if "--propuestas" in args:   # solo lectura del mapeo; sin red
+        destino = ruta((config.get("mapear") or {}).get("propuestas", "data/propuestas_subgenero.yaml"))
+        print(f"Propuestas de subgénero: {escribir_propuestas(mapeo, destino)} etiquetas → {destino}")
+        return 0
     rebajadas = reabrir_baja_confianza(mapeo, float((tax.politica.get("mapeo") or {}).get("rehacer_bajo", 0)))
     if rebajadas:
         print(f"Confianza baja del LLM: {rebajadas} respuestas vuelven a pendiente para rehacerse")
@@ -316,23 +347,7 @@ def main(args: list[str] | None = None) -> int:
         guardar_mapeo(p, mapeo)
     print(f"Regla de palabras: {len(por_pal)} etiquetas → subgénero")
     pend = [k for k in pend if mapeo[k]["subgenero"] == "pendiente"]
-    # 1) LLM (Claude), solo si hay clave: entiende jerga y variantes que Wikidata no tiene
-    cfg_llm = (config.get("enriquecimiento") or {}).get("llm") or {}
-    if MapeadorLLM.disponible(cfg_llm) and "--sin-llm" not in args:
-        llm = MapeadorLLM(cfg_llm, tax, cargar_yaml(config["rutas"]["taxonomia"]))
-        maximo_llm = int(cfg_llm.get("max_etiquetas_por_ejecucion", 600))
-        por_etiqueta = {mapeo[k]["etiqueta"]: k for k in pend[:maximo_llm]}
-        respuestas = llm.mapear(list(por_etiqueta))
-        for et, (sub, nota) in respuestas.items():
-            mapeo[por_etiqueta[et]].update({"subgenero": sub, "origen": "llm", "fecha": hoy,
-                                            "nota": (nota + " · " if nota else "") + f"automático ({llm.modelo})"})
-        guardar_mapeo(p, mapeo)
-        print(f"LLM ({llm.modelo}): {len(respuestas)} etiquetas · {llm.uso}" + (f" · error: {llm.error}" if llm.error else ""))
-        pend = [k for k in pend if mapeo[k]["subgenero"] == "pendiente"]
-    else:
-        print("LLM: apagado en la configuración o sin clave (Claude entra por el workflow); se usa solo Wikidata"
-              if not (cfg_llm.get("activo", True)) else "LLM: sin clave configurada (Claude entra por el workflow); se usa solo Wikidata")
-    # 2) Wikidata para lo que quede
+    # 1) Wikidata para lo que quede
     wd = Wikidata(Navegador(config, RAIZ))
     hechas = sin_respuesta = con_sub = 0
     for k in pend:
