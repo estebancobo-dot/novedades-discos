@@ -20,11 +20,11 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 2 | 1 | 1 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
-| web | 230 | 2 | 4 | 0 | 5 |
+| web | 229 | 2 | 5 | 0 | 5 |
 
-**Total: 330 requisitos** · cumplen 293 · aviso 12 · no cumplen 12 · sin datos 0 · sin comprobación 13
+**Total: 330 requisitos** · cumplen 292 · aviso 12 · no cumplen 13 · sin datos 0 · sin comprobación 13
 
-**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 143 (🔴 0, 🟡 2) · vigila 175 (🔴 12, 🟡 10) · info 12 (🔴 0, 🟡 0)
+**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 143 (🔴 0, 🟡 2) · vigila 175 (🔴 13, 🟡 10) · info 12 (🔴 0, 🟡 0)
 
 Requisitos que bloquean y hoy no cumplen: L3 (aviso), L5 (aviso)
 
@@ -57,7 +57,7 @@ Requisitos que bloquean y hoy no cumplen: L3 (aviso), L5 (aviso)
     - punkgarage 2025-12: 7.8 % (media de la familia 27 %)
     - rock 2025-12: 7.1 % (media de la familia 24 %)
     - synthdark 2025-12: 2.4 % (media de la familia 6 %)
-- 🔴 **peticiones_registradas**: 168 peticiones de 358 mensajes; todas con requisito — 168
+- 🔴 **peticiones_registradas**: 170 peticiones de 362 mensajes; todas con requisito — 170
     - mensaje 303 sin apuntar
     - mensaje 353 sin apuntar
     - mensaje 354 sin apuntar
@@ -132,7 +132,7 @@ Requisitos que bloquean y hoy no cumplen: L3 (aviso), L5 (aviso)
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**168 peticiones** sacadas del chat · cumplidas 120 · pendientes 47 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
+**170 peticiones** sacadas del chat · cumplidas 122 · pendientes 47 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
 
 | Petición | Mensaje | Qué pediste | Estado | Requisitos que faltan |
 |---|---:|---|---|---|
@@ -304,6 +304,8 @@ Requisitos que bloquean y hoy no cumplen: L3 (aviso), L5 (aviso)
 | Q166 | 335 | La web nueva: ¿está terminada y en main? Siguen tardando las imágenes en listados, ficha (álbumes similares),  | 🟢 cumplida | — |
 | Q167 | 339 | Revisar desde 0 y a fondo todo con el estado del arte actual: cómo catalogar géneros y subgéneros de un álbum  | 🟢 cumplida | — |
 | Q168 | 340 | Dejar «R&B» dentro de soul-blues y vaporwave dentro de synthwave; esperar al resultado de las tareas de anális | 🟢 cumplida | — |
+| Q169 | 360 | Diseño no monolítico: dividir la web (site/app.js 2.521 líneas, scraper/web.py 1.155) en módulos para poder de | 🟢 cumplida | — |
+| Q170 | 362 | En móvil la web sigue mal: el listado tarda con scroll rápido y las portadas tardan en cargar; los álbumes sim | 🟢 cumplida | — |
 
 ## Fases de la web: ¿se pueden publicar?
 
@@ -326,7 +328,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W13 | 🟢 10 de 10 | — |
 | W14 | 🟢 19 de 19 | — |
 | W15 | 🟢 8 de 8 | — |
-| W17 | 🟢 5 de 5 | — |
+| W17 | 4 de 5 | X102 |
 | W16 | 🟢 4 de 4 | — |
 | W19 | 🟢 8 de 8 | — |
 | W20 | 4 de 7 | X132, X133, X135 |
@@ -621,7 +623,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X99 | Los títulos de sección de la ficha tienen el mismo nivel, hay separación antes de la críti | web | vigila | web | 🟢 cumple |
 | X100 | La portada no salta al llegar los datos: el desplazamiento de diseño (CLS) de la carga es  | web | vigila | web | 🟢 cumple |
 | X101 | Abrir una ficha no descarga el año entero antes de pintarla: el archivo del año se pide de | web | vigila | web | 🟢 cumple |
-| X102 | La carga de la portada respeta el presupuesto de data/presupuesto_rendimiento.yaml (peso y | web | vigila | web | 🟢 cumple |
+| X102 | La carga de la portada respeta el presupuesto de data/presupuesto_rendimiento.yaml (peso y | web | vigila | web | 🔴 no cumple |
 | X103 | Con conexión lenta (3G o ahorro de datos) abrir una ficha no descarga el año entero y la f | web | vigila | web | 🟢 cumple |
 | X104 | El puesto del año de la ficha viene en el detalle del disco, coincide con el calculado con | web | vigila | web | 🟢 cumple |
 | X120 | En escritorio (1280 px) los 4 destinos están en la misma fila que la marca y el buscador ( | web | vigila | web | 🟢 cumple |

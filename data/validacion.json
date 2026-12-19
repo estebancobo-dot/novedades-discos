@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-19T11:42:04+00:00",
+ "fecha": "2026-12-19T13:01:56+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -51,8 +51,8 @@
    "ok": 5
   },
   "web": {
-   "ok": 230,
-   "fallo": 4,
+   "ok": 229,
+   "fallo": 5,
    "sin_comprobar": 5,
    "aviso": 2
   }
@@ -2849,7 +2849,7 @@
    "fase_duena": "web"
   },
   "X102": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "web",
    "texto": "La carga de la portada respeta el presupuesto de data/presupuesto_rendimiento.yaml (peso y número de peticiones)",
    "comprobaciones": [
@@ -4125,17 +4125,17 @@
   },
   "rendimiento_movil": {
    "estado": "ok",
-   "valor": 92,
-   "detalle": "Lighthouse móvil 92 (mínimo 90) · 2026-12-19 · LCP 3.3 s · bloqueo 10 ms · 2176 elementos",
+   "valor": 98,
+   "detalle": "Lighthouse móvil 98 (mínimo 90) · 2026-12-19 · LCP 2.2 s · bloqueo 10 ms · 2176 elementos",
    "ejemplos": [
     "fecha: 2026-12-19",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 3.3 s",
+    "lcp: 2.2 s",
     "tbt: 10 ms",
-    "cls: 0.014",
+    "cls: 0",
     "fcp: 1.2 s",
     "elementos: 2176",
-    "peso: Total size was 796 KiB"
+    "peso: Total size was 636 KiB"
    ]
   },
   "web_publicada": {
@@ -4490,8 +4490,8 @@
   },
   "peticiones_registradas": {
    "estado": "fallo",
-   "valor": 168,
-   "detalle": "168 peticiones de 358 mensajes; todas con requisito",
+   "valor": 170,
+   "detalle": "170 peticiones de 362 mensajes; todas con requisito",
    "ejemplos": [
     "mensaje 303 sin apuntar",
     "mensaje 353 sin apuntar",
@@ -4712,9 +4712,11 @@
   },
   "W17": {
    "total": 5,
-   "ok": 5,
-   "faltan": [],
-   "lista": true
+   "ok": 4,
+   "faltan": [
+    "X102"
+   ],
+   "lista": false
   },
   "W16": {
    "total": 4,
@@ -4782,9 +4784,9 @@
   }
  },
  "totales": {
-  "ok": 293,
+  "ok": 292,
   "aviso": 12,
-  "fallo": 12,
+  "fallo": 13,
   "sin_comprobar": 13
  },
  "por_severidad": {
@@ -4793,9 +4795,9 @@
    "aviso": 2
   },
   "vigila": {
-   "ok": 152,
+   "ok": 151,
    "aviso": 10,
-   "fallo": 12,
+   "fallo": 13,
    "sin_comprobar": 1
   },
   "info": {
@@ -4803,8 +4805,8 @@
   }
  },
  "peticiones": {
-  "total": 168,
-  "cumplida": 120,
+  "total": 170,
+  "cumplida": 122,
   "pendiente": 47,
   "rechazada": 1,
   "lista": [
@@ -6088,6 +6090,20 @@
     "id": "Q168",
     "mensaje": 340,
     "pide": "Dejar «R&B» dentro de soul-blues y vaporwave dentro de synthwave; esperar al resultado de las tareas de análisis para decidir el resto",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q169",
+    "mensaje": 360,
+    "pide": "Diseño no monolítico: dividir la web (site/app.js 2.521 líneas, scraper/web.py 1.155) en módulos para poder desarrollar en paralelo sin pisarse",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q170",
+    "mensaje": 362,
+    "pide": "En móvil la web sigue mal: el listado tarda con scroll rápido y las portadas tardan en cargar; los álbumes similares salen tarde, lentos y pequeños; la foto redonda del artista y la discografía salen muy pequeñas; hay parpadeo y la navegación no es fluida",
     "estado": "cumplida",
     "faltan": []
    }
