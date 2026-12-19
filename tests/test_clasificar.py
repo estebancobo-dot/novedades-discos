@@ -300,3 +300,20 @@ def test_descarte_sin_datos_distinto_de_no_es_nuestro_y_se_reintenta():
     assert motivo_fuente_mixta_sin_subgenero(r()) == MOTIVO_SIN_DATOS
     assert motivo_fuente_mixta_sin_subgenero(r(etiquetas_originales=["k-pop", "hip hop"])) == MOTIVO_NO_NUESTRO
     assert r(etiquetas_originales=["death metal"])["subgeneros"]
+
+
+def test_historial_de_pasadas_se_acumula_sin_duplicar_y_con_tope():
+    """N9.103-4.9: bloque clasificacion del estado con historial por pasada."""
+    from scraper.clasificar import historial_pasadas
+    p1 = {"fecha": "2026-12-01", "version_reglas": "v1", "huella": "a", "discos": 10, "cambian_subgenero_segunda_pasada": None, "etiquetas_pendientes": 3}
+    p2 = {"fecha": "2026-12-02", "version_reglas": "v2", "huella": "b", "discos": 11, "cambian_subgenero_segunda_pasada": 2, "etiquetas_pendientes": 1}
+    h = historial_pasadas(None, p1)
+    assert h == []
+    h = historial_pasadas({**p1, "historial": h}, p2)
+    assert [x["version_reglas"] for x in h] == ["v1"]
+    h = historial_pasadas({**p1, "historial": h}, p1)                       # misma pasada repetida: no se duplica ni se cuenta a sí misma
+    assert h == []
+    h = historial_pasadas({**p2, "historial": [{**p1}]}, {**p2, "fecha": "2026-12-03"})
+    assert [x["version_reglas"] for x in h] == ["v1", "v2"]
+    largo = [{"fecha": f"2026-01-{i:02d}", "version_reglas": "v", "huella": str(i)} for i in range(1, 29)]
+    assert len(historial_pasadas({**p2, "historial": largo}, {"fecha": "x"}, maximo=5)) == 5
