@@ -1068,8 +1068,8 @@ button.f-ins { cursor: pointer; }
 .f-cita figcaption { margin-top: 4px; font-size: 13px; color: var(--tinta-suave); display: flex; align-items: center; gap: 6px; }
 .f-cita figcaption::before { content: "—"; }
 .f-cita .nota-caja { min-width: 28px; height: 22px; font-size: 13px; }
-.f-lista .con-miniatura { display: grid; grid-template-columns: 48px 1fr; column-gap: 12px; align-items: center; }
-.f-lista .con-miniatura .portada { width: 48px; grid-row: 1 / span 2; border-radius: 4px; }
+.f-lista .con-miniatura { display: grid; grid-template-columns: 72px 1fr; column-gap: 12px; align-items: center; }
+.f-lista .con-miniatura .portada { width: 72px; grid-row: 1 / span 2; border-radius: 4px; }
 .f-lista .con-miniatura .aviso { grid-column: 2; }
 .lista .tarjeta { align-items: start; }
 .lista .t-img .nota-caja { margin-top: 4px; }
