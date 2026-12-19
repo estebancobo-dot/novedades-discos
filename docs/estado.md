@@ -1,12 +1,12 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-19 11:33 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-19T10:22:40+00:00.
+Escrito solo el 2026-12-19 11:44 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-19T11:42:04+00:00.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 295 de 330 en verde (**89 %**) · 🟡 aviso 12 · 🔴 fallo 10 · ⚫ sin comprobar 13
-- **Tus peticiones del chat**: 121 de 167 cumplidas (**72 %**); 1 rechazada por una regla tuya
-- **Fases de la web**: W1 20/20 · W2 17/20 · W3 3/3 · W4 2/2 · W5 5/5 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 6/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3
+- **Requisitos**: 293 de 330 en verde (**89 %**) · 🟡 aviso 12 · 🔴 fallo 12 · ⚫ sin comprobar 13
+- **Tus peticiones del chat**: 120 de 167 cumplidas (**72 %**); 1 rechazada por una regla tuya
+- **Fases de la web**: W1 20/20 · W2 18/20 · W3 3/3 · W4 2/2 · W5 5/5 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 4/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3
 
 ## En marcha
 
@@ -41,6 +41,7 @@ Un paso está hecho cuando todos sus requisitos están en verde. Los días son e
 - Q006 (mensaje 1): Fuentes de prensa, listados y sellos concretos, verificadas una a una; descartar las de captcha — falta R18
 - Q007 (mensaje 1): Enriquecer con Bandcamp y MusicBrainz a 1 petición/4 s y 1/s; ante captcha o bloqueo, parar y avisar — falta R18, R19
 - Q009 (mensaje 1): Datos de cada disco (artista, título, fecha, sello, subgéneros, etiquetas, portada, pistas, tipo, fuentes, reseñas, enlaces); los EP se descartan — falta R26
+- Q013 (mensaje 1): Pensada primero para móvil — falta R30
 - Q015 (mensaje 1): Informe: discos por familia y subgénero, % con subgénero, % en Bandcamp, solo en una fuente, comparación con AOTY — falta M1
 - Q016 (mensaje 1): Plan corto antes de programar y un commit por fase — falta R34
 - Q027 (mensaje 13): Añadir los géneros y subgéneros de agenda-conciertos (rock, pop y afines; también el mensaje 14) — falta R46
