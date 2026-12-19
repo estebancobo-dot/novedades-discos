@@ -393,7 +393,9 @@ def depurar_guardados(config) -> int:
 def main():
     config = cargar_config()
     rutas = config["rutas"]
-    if datos_io.cuantas(config, "candidato") == 0 and datos_io.cuantas(config, "disco") > 0:
+    n_cand, n_disc = datos_io.cuantas(config, "candidato"), datos_io.cuantas(config, "disco")
+    print(f"Filas guardadas: {n_cand} candidatos, {n_disc} discos ({datos_io.ruta_db(config)}).")
+    if n_cand == 0 and n_disc > 0:
         depurar_guardados(config)          # sin candidatos no hay reclasificación posible; se limpia lo ya guardado
         return
     datos_io.preparar(config, "clasificar")       # N9.102-P4: contrato (lee candidatos del almacén)
