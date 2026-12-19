@@ -64,8 +64,12 @@
    "fin": "2026-12-19T09:28:30+00:00"
   },
   "clasificar_2": {
-   "estado": "en_curso",
-   "inicio": "2026-12-19T09:28:30+00:00"
+   "estado": "fallida",
+   "inicio": "2026-12-19T09:28:30+00:00",
+   "fin": "2026-12-19T09:28:35+00:00",
+   "segundos": 3,
+   "cache_nuevos": 0,
+   "codigo": 1
   }
  },
  "ejecucion": {
