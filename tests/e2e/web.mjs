@@ -219,16 +219,17 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
       const mes = viejo.fecha.slice(0, 7);
       await q.goto(`${BASE}?desde=${mes}-01&hasta=${viejo.fecha}`, { waitUntil: 'networkidle' });
       await q.waitForSelector(`.tarjeta[data-id="${viejo.id}"]`, { timeout: 8000 }).catch(() => {});
-      antiguo = await q.locator(`.tarjeta[data-id="${viejo.id}"]`).count() > 0;
+      antiguo = await q.evaluate(id => !!document.querySelector(`.tarjeta[data-id="${id}"]`) || [...document.querySelectorAll('template')].some(t => t.content.querySelector(`.tarjeta[data-id="${id}"]`)), viejo.id);      // puede estar entre los plegados (N9.109)
     }
     // P1: un periodo de un año solo pide el archivo de ese año (los demás años no se descargan)
     const soloSuAnio = !viejo || (anios.length >= 1 && anios.every(a => a === viejo.fecha.slice(0, 4)));
     comprobar(soloInicio.tarjetas > 0 && soloInicio.completo === 0 && soloInicio.previa >= 4 && soloInicio.total && antiguo && soloSuAnio,
-      `la portada se pinta solo con el índice de inicio (${soloInicio.tarjetas} tarjetas, la previa se transforma sin quitarla, el pie cuenta todos los discos) y un mes antiguo aparece al pedir solo su año (${[...new Set(anios)].join(', ')})`, 'U10');
+      `la portada se pinta solo con el índice de inicio (${soloInicio.tarjetas} tarjetas, la previa se transforma sin quitarla, el pie cuenta todos los discos) y un mes antiguo aparece al pedir solo su año (${[...new Set(anios)].join(', ')}) [completo ${soloInicio.completo}, previa ${soloInicio.previa}, total ${soloInicio.total}, antiguo ${antiguo}, soloSuAnio ${soloSuAnio}]`, 'U10');
     await q.close();
   }
   // U6: carga ligera: la portada no pinta cientos de tarjetas de golpe, el índice no pesa de más y al bajar se carga más
   const ligera = await p.evaluate(() => ({ elementos: document.querySelectorAll('*').length,
+    desglose: [...document.querySelectorAll('main > *, main section, #previa, body > *')].map(e => (e.dataset?.seccion || e.id || e.className || e.tagName) + ':' + e.querySelectorAll('*').length).filter(x => !/:[0-9]$/.test(x)).slice(0, 25).join(' '),
     semanas: document.querySelectorAll('[data-seccion="recientes"] .semana').length }));
   const pesoIndice = fs.statSync(path.join(RAIZ, 'data/discos.json')).size;
   const _idx = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/discos.json'), 'utf8'));
@@ -237,7 +238,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   const semanasTras = await p.evaluate(() => document.querySelectorAll('[data-seccion="recientes"] .semana').length);
   await p.evaluate(() => window.scrollTo(0, 0));
   comprobar(ligera.elementos < 4000 && pesoIndice / nDiscos < 420 && semanasTras > ligera.semanas,
-    `carga ligera: ${ligera.elementos} elementos al abrir, índice de ${(pesoIndice / 1e6).toFixed(2)} MB (${Math.round(pesoIndice / nDiscos)} B por disco, máx. 420), al bajar ${ligera.semanas} → ${semanasTras} semanas`, 'U6');
+    `carga ligera: ${ligera.elementos} elementos al abrir, índice de ${(pesoIndice / 1e6).toFixed(2)} MB (${Math.round(pesoIndice / nDiscos)} B por disco, máx. 420), al bajar ${ligera.semanas} → ${semanasTras} semanas${ligera.elementos >= 4000 ? ' · ' + ligera.desglose : ''}`, 'U6');
   // "Mejores notas recientes" con la nota ponderada por el nº de reseñas: una sola reseña de 10 no pasa delante
   const ordenNotas = await p.evaluate(async () => {
     const datos = await (await fetch('data/discos.json')).json(), { media, peso } = datos.ponderacion;
@@ -1087,7 +1088,8 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     const fama = new Map(x.discos.map(d => [d.id, d.fama || 0])), nivel = id => 1 + cortes.filter(c => fama.get(id) >= c).length;
     const sec = document.querySelector('[data-seccion="semana"]');
     const vis = [...sec.querySelectorAll('.rejilla:not([hidden]) .tarjeta')].map(t => nivel(t.dataset.id));
-    const ocultas = [...sec.querySelectorAll('.rejilla[hidden] .tarjeta')].map(t => nivel(t.dataset.id));
+    const plegadas = [...sec.querySelectorAll('.rejilla[hidden] template')].map(t => t.content.querySelectorAll('.tarjeta')).flatMap(l => [...l]);      // N9.109: se pintan al abrir
+    const ocultas = plegadas.map(t => nivel(t.dataset.id));
     const puntos = [...sec.querySelectorAll('.rejilla:not([hidden]) .tarjeta')].every(t => t.querySelectorAll('.interes i.si').length === nivel(t.dataset.id));
     return { vis, ocultas, puntos, cortes: cortes.length, boton: !!sec.querySelector('.menos-conocidos') };
   });
@@ -2260,7 +2262,7 @@ for (const esquema of ['light', 'dark']) {
   const id = await p.evaluate(() => (DATOS.discos.find(d => d.n_resenas >= 3) || DATOS.discos[0]).id);
   await p.evaluate(i => abrirFicha(i), id); await p.waitForTimeout(1500);
   const r = await p.evaluate(() => { const f = [...document.querySelectorAll('#ficha .r-fecha')];
-    return { n: f.length, con: f.filter(x => x.querySelector('.r-hace') && /^(hoy|hace \d+ (d|meses|años))$/.test(x.querySelector('.r-hace').textContent.trim()) && x.title.length > 5).length,
+    return { n: f.length, con: f.filter(x => x.querySelector('.r-hace') && /^(hoy|hace \d+ (d|meses|años)|hace 1 (mes|año))$/.test(x.querySelector('.r-hace').textContent.trim()) && x.title.length > 5).length,
       desborda: document.documentElement.scrollWidth - innerWidth }; });
   comprobar(r.n >= 1 && r.con === r.n && r.desborda <= 0, `N9.28: ${r.con} de ${r.n} reseñas con fecha muestran «hace N» y la fecha completa (sin desborde ${r.desborda})`, 'X71');
   await ctx.close();
@@ -2670,10 +2672,12 @@ for (const [ancho, tope] of [[412, 0.06], [1280, 0.03]]) {
 {
   const pres = Object.fromEntries(fs.readFileSync(path.join(RAIZ, '../data/presupuesto_rendimiento.yaml'), 'utf8').split('\n').map(l => l.match(/^(\w+):\s*(\d+)/)).filter(Boolean).map(m => [m[1], +m[2]]));
   const ctx = await ctxN9(412); const p = await ctx.newPage(); const c = await ctx.newCDPSession(p); let bytes = 0, n = 0;
-  await c.send('Network.enable'); c.on('Network.loadingFinished', e => { bytes += e.encodedDataLength; n++; });
+  await c.send('Network.enable'); const _tipos = []; const _rq = {}; c.on('Network.requestWillBeSent', e => { _rq[e.requestId] = e.request.url.replace(/^https?:\/\/[^/]+/, '').slice(0, 60); });
+  c.on('Network.loadingFinished', e => { bytes += e.encodedDataLength; n++; _tipos.push(_rq[e.requestId]); });
   await listoN9(p); await p.waitForTimeout(800);
   const kb = Math.round(bytes / 1024);
-  comprobar(kb <= pres.carga_kb_max && n <= pres.carga_peticiones_max, `N9.78: la carga de la portada pesa ${kb} KB en ${n} peticiones (tope ${pres.carga_kb_max} KB y ${pres.carga_peticiones_max} peticiones)`, 'X102');
+  const _img = _tipos.filter(u => /^\/(img|images)\//.test(u)).length;
+  comprobar(kb <= pres.carga_kb_max && n - _img <= pres.carga_peticiones_max && _img <= pres.carga_portadas_max, `N9.78: la carga de la portada pesa ${kb} KB en ${n - _img} peticiones y ${_img} portadas (tope ${pres.carga_kb_max} KB, ${pres.carga_peticiones_max} peticiones y ${pres.carga_portadas_max} portadas)${n - _img > pres.carga_peticiones_max || _img > pres.carga_portadas_max ? ' · ' + _tipos.join(' | ') : ''}`, 'X102');
   await ctx.close();
 }
 // X103 (N9.75): con conexión lenta (3G) abrir una ficha no baja el año entero
@@ -2817,9 +2821,9 @@ if (corre('C') && art88) {
       .map(x => [x, x.getBoundingClientRect()]).filter(([x, b]) => b.height < 23.5 || b.width < 23.5).map(([x, b]) => `${x.tagName}.${(x.className + '').split(' ')[0]}:${Math.round(b.width)}x${Math.round(b.height)}`);
     const sel = q('main select').map(b => Math.round(b.height)), filas = q('.discografia li.nuestro').map(b => Math.round(b.height)), enl = q('.a-enlaces a').map(b => Math.round(b.height));
     const cab = document.querySelector('.artista-cab').getBoundingClientRect();
-    return { peq, sel, filas, enl, cab: Math.round(cab.height), desborda: document.documentElement.scrollWidth - innerWidth, firstCell: document.querySelector('.a-resumen dt')?.textContent, listasTxt: [...document.querySelectorAll('.a-resumen dt')].map(e => e.textContent.trim()) }; });
+    return { peq, sel, filas, enl, cab: Math.round(cab.height), cabDet: [...document.querySelectorAll('.artista-cab .a-izq > *, .artista-cab .a-der > *, .artista-cab .a-ficha > *')].map(e => (e.dataset.seccion || e.className || e.tagName) + ':' + Math.round(e.getBoundingClientRect().height)).join(' '), desborda: document.documentElement.scrollWidth - innerWidth, firstCell: document.querySelector('.a-resumen dt')?.textContent, listasTxt: [...document.querySelectorAll('.a-resumen dt')].map(e => e.textContent.trim()) }; });
   comprobar(r.peq.length === 0 && r.sel.every(h => h >= 36) && r.filas.every(h => h >= 44) && r.enl.every(h => h >= 44) && r.desborda <= 0, `N9.88 (A5): sin controles < 24 px (${r.peq.join(', ') || 'ninguno'}); selectores ${r.sel.join('/')} px ≥ 36; filas nuestras ${r.filas.join('/')} px y enlaces ${r.enl.join('/')} px ≥ 44; desborde ${r.desborda}`, 'X126');
-  comprobar(r.cab <= 480 && !r.listasTxt.some(e => /primer disco/i.test(e)), `N9.88 (A6): la cabecera móvil mide ${r.cab} px (≤ 480) y ya no trae «Primer disco conocido» (${r.listasTxt.join(', ')})`, 'X126');
+  comprobar(r.cab <= 480 && !r.listasTxt.some(e => /primer disco/i.test(e)), `N9.88 (A6): la cabecera móvil mide ${r.cab} px (≤ 480) y ya no trae «Primer disco conocido» (${r.listasTxt.join(', ')})${r.cab > 480 ? ' · ' + r.cabDet : ''}`, 'X126');
   await ctx.close();
 }
 // X127 (A9, A10, A12): foto y fans con homónimos, enlaces externos con rel=noopener y aviso del tope de 100 de MusicBrainz

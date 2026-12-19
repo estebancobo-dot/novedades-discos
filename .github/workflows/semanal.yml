@@ -40,7 +40,7 @@ permissions:
   actions: write                # para pedir la publicación de la web (publicar.yml) al terminar en main
 
 concurrency:
-  group: ${{ inputs.modo == 'humo' && 'humo' || 'datos' }}     # la prueba de humo tiene su propia cola: no espera a una carga larga ni la bloquea
+  group: ${{ inputs.modo == 'humo' && 'humo' || (inputs.fases == 'portadas,web' && 'portadas' || 'datos') }}     # humo y «portadas,web» tienen su propia cola: no esperan a una carga larga (14-dic: las portadas esperaban 5 h detrás de una carga que no necesitan) ni la bloquean; los pushes a `datos` se reintentan con pull --rebase
   cancel-in-progress: false
 
 jobs:

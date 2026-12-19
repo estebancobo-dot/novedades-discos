@@ -550,9 +550,9 @@ main#contenido { min-height: 100vh; }
 .canciones .c-titulo { width: calc(100% - 3.5em); }
 .canciones .c-dur { width: 3.5em; justify-content: flex-end; color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
 .mini-tarjetas { list-style: none; margin: 4px 0; padding: 0 0 6px; display: flex; gap: 12px; overflow-x: auto; }
-.mini { display: flex; flex-direction: column; width: 112px; gap: 4px; background: none; border: 0; padding: 0; text-align: left;
+.mini { display: flex; flex-direction: column; width: 144px; gap: 4px; background: none; border: 0; padding: 0; text-align: left;
   font: inherit; color: inherit; cursor: pointer; }
-.mini .portada { width: 112px; border-radius: 8px; }
+.mini .portada { width: 144px; border-radius: 8px; }
 .m-titulo { font-family: var(--serif); font-size: 14px; line-height: 1.25; }
 .m-fecha { font-size: 13px; color: var(--tinta-suave); }
 .periodo-rapido { margin-bottom: 8px; }
@@ -871,7 +871,7 @@ dialog#ficha .f-barra .f-nav button { border-radius: 0; width: 48px; }
 /* N9.39: foto del artista (Deezer) */
 .artista-cab { position: relative; }
 .a-foto { float: right; margin: 0 0 8px 12px; line-height: 0; }
-.a-foto img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; background: var(--linea); display: block; }
+.a-foto img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; background: var(--linea); display: block; }
 
 /* 13-dic (queja del usuario sobre la ficha publicada): tamaños de letra de la ficha a la medida de las referencias
    (New Music Tracker 16 px, Pitchfork 17 px, Bandcamp Daily 16 px) y reseñas que no parten el nombre del medio */
@@ -1074,3 +1074,6 @@ button.f-ins { cursor: pointer; }
 .lista .tarjeta { align-items: start; }
 .lista .t-img .nota-caja { margin-top: 4px; }
 .lista .tarjeta .t-titulo { min-height: 0; }
+
+/* N9.88 (A6): en móvil los enlaces de la cabecera del artista van en una sola fila deslizable: la cabecera ha de caber en 480 px */
+@media (max-width: 600px) { .a-enlaces { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .a-enlaces a { white-space: nowrap; flex: none; } .a-parecidos { margin: 0 0 14px; } }
