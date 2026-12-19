@@ -38,6 +38,11 @@ jobs:
         run: |
           git fetch -q --depth=1 origin datos
           python -m scraper.ramas superponer --excluir=data/cache/http/
+          # 19-dic (N9.108): `datos` aún guarda discos que las reglas nuevas descartan (alfabeto no latino, id corto) y una carga de datos usa el código de main,
+          # que todavía no las tiene (círculo: sin pruebas verdes no llega a main). Se aplican aquí con el código de esta rama; al llegar a main una carga real
+          # (fases clasificar_2,web) limpia `datos` y este paso se quita.
+          python -m scraper.clasificar
+          python -m scraper.web
           python -m scraper.auditoria > /dev/null
       - name: Pruebas y cobertura
         run: |
