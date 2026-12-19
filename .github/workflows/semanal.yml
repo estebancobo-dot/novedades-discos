@@ -9,7 +9,7 @@ name: Actualización de datos y web
 
 on:
   schedule:
-    - cron: "23 5 * * 6"        # sábados 05:23 UTC: recogida semanal
+    # 19-dic: quitada la recogida semanal del sábado (carga de un día) a petición del usuario hasta cerrar las tareas de datos; se lanza a mano.
     - cron: "47 4 * * *"        # cada día 04:47 UTC: reanudar si quedó algo a medias
   workflow_dispatch:
     inputs:
