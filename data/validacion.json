@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-19T10:22:40+00:00",
+ "fecha": "2026-12-19T11:42:04+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -51,8 +51,8 @@
    "ok": 5
   },
   "web": {
-   "ok": 232,
-   "fallo": 2,
+   "ok": 230,
+   "fallo": 4,
    "sin_comprobar": 5,
    "aviso": 2
   }
@@ -370,7 +370,7 @@
    "fase_duena": "web"
   },
   "R30": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "web",
    "texto": "Pensada para móvil",
    "comprobaciones": [
@@ -768,7 +768,7 @@
    "fase_duena": "web"
   },
   "C1": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "Página propia que se puede compartir (hoy es una ventana con #id)",
    "comprobaciones": [
@@ -3009,7 +3009,7 @@
    "fase_duena": "web"
   },
   "X133": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "web",
    "texto": "F3: inicio.json se precarga en <head> y no espera a las portadas; las portadas de la previa van en webp; la primera tarjeta de la previa y la del listado real están a la misma altura (salto ≤ 4 px)",
    "comprobaciones": [
@@ -3029,7 +3029,7 @@
    "fase_duena": "web"
   },
   "X135": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "web",
    "texto": "F5: la portada de la ficha usa la misma dirección que ya se ve en el listado (sin otra petición) y sale pintada en el primer fotograma",
    "comprobaciones": [
@@ -4125,17 +4125,17 @@
   },
   "rendimiento_movil": {
    "estado": "ok",
-   "valor": 91,
-   "detalle": "Lighthouse móvil 91 (mínimo 90) · 2026-12-19 · LCP 3.5 s · bloqueo 10 ms · 2176 elementos",
+   "valor": 92,
+   "detalle": "Lighthouse móvil 92 (mínimo 90) · 2026-12-19 · LCP 3.3 s · bloqueo 10 ms · 2176 elementos",
    "ejemplos": [
     "fecha: 2026-12-19",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 3.5 s",
+    "lcp: 3.3 s",
     "tbt: 10 ms",
     "cls: 0.014",
     "fcp: 1.2 s",
     "elementos: 2176",
-    "peso: Total size was 797 KiB"
+    "peso: Total size was 796 KiB"
    ]
   },
   "web_publicada": {
@@ -4202,21 +4202,10 @@
    ]
   },
   "paginas_de_disco": {
-   "estado": "fallo",
-   "valor": 8731,
-   "detalle": "páginas de disco de 17188 (faltan 8457, sin vista previa 0, sobran 663)",
-   "ejemplos": [
-    "teph-co-heights",
-    "xennon-neolopolis",
-    "weeknd-hurry-up-tomorrow",
-    "weeknd",
-    "waeve-city-lights-sessions-live",
-    "laughing-chimes-whispers-in-the-speech-machine",
-    "laughing-chimes-behind-your-blue-fields",
-    "sound-of-the-sirens-other-me",
-    "revenge-violation-strife-abominate",
-    "red-telephone-delay-the-new-day"
-   ]
+   "estado": "ok",
+   "valor": 17188,
+   "detalle": "páginas de disco de 17188 (faltan 0, sin vista previa 0, sobran 0)",
+   "ejemplos": []
   },
   "resumen_corto": {
    "estado": "ok",
@@ -4636,9 +4625,8 @@
   },
   "W2": {
    "total": 20,
-   "ok": 17,
+   "ok": 18,
    "faltan": [
-    "C1",
     "L3",
     "L5"
    ],
@@ -4742,9 +4730,11 @@
   },
   "W20": {
    "total": 7,
-   "ok": 6,
+   "ok": 4,
    "faltan": [
-    "X132"
+    "X132",
+    "X133",
+    "X135"
    ],
    "lista": false
   },
@@ -4792,21 +4782,20 @@
   }
  },
  "totales": {
-  "ok": 295,
+  "ok": 293,
   "aviso": 12,
-  "fallo": 10,
+  "fallo": 12,
   "sin_comprobar": 13
  },
  "por_severidad": {
   "bloquea": {
-   "ok": 140,
-   "fallo": 1,
+   "ok": 141,
    "aviso": 2
   },
   "vigila": {
-   "ok": 155,
+   "ok": 152,
    "aviso": 10,
-   "fallo": 9,
+   "fallo": 12,
    "sin_comprobar": 1
   },
   "info": {
@@ -4815,8 +4804,8 @@
  },
  "peticiones": {
   "total": 168,
-  "cumplida": 121,
-  "pendiente": 46,
+  "cumplida": 120,
+  "pendiente": 47,
   "rechazada": 1,
   "lista": [
    {
@@ -4916,8 +4905,10 @@
     "id": "Q013",
     "mensaje": 1,
     "pide": "Pensada primero para móvil",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "R30"
+    ]
    },
    {
     "id": "Q014",
