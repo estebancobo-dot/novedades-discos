@@ -8,8 +8,11 @@ def test_depura_sin_candidatos(tmp_path):
                      "candidatos": str(tmp_path / "cand")}, "reglas": {"max_no_latino": 0.5}}
     filas = [{"id": "7", "artista": "後", "titulo": "キャンドル7", "fecha": "2026-01-01"},
              {"id": "abc", "artista": "Привет", "titulo": "Мир", "fecha": "2026-01-01"},
-             {"id": "ok-1", "artista": "Band", "titulo": "Record", "fecha": "2026-01-01"}]
+             {"id": "ok-1", "artista": "Band", "titulo": "Record", "fecha": "2026-01-01"},
+             {"id": "dup", "artista": "Afton Wolfe", "titulo": "& the Snake Hunters", "fecha": "2026-01-01"},
+             {"id": "dup", "artista": "Afton Wolfe and The Snake Hunters", "titulo": "Live", "fecha": "2026-02-01"}]
     (tmp_path / "discos.json").write_text(json.dumps(filas), encoding="utf-8")
-    assert clasificar.depurar_guardados(cfg) == 2
+    assert clasificar.depurar_guardados(cfg) == 3
     restantes = json.loads((tmp_path / "discos.json").read_text(encoding="utf-8"))
-    assert [d["id"] for d in restantes] == ["ok-1"]
+    assert sorted(d["id"] for d in restantes) == ["dup", "ok-1"]
+    assert [d for d in restantes if d["id"] == "dup"][0]["artista"] == "Afton Wolfe and The Snake Hunters"

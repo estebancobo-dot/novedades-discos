@@ -380,6 +380,17 @@ def depurar_guardados(config) -> int:
         elif tope is not None and fraccion_no_latina(f"{d['artista']} {d['titulo']}") > tope:
             motivo = "alfabeto no latino (no es un disco en inglés)"
         (fuera if motivo else quedan).append((d, motivo))
+    # un mismo id dos veces (p. ej. «Afton Wolfe» + «& the Snake Hunters…» frente a «Afton Wolfe and The Snake Hunters»): queda la fila con el artista más
+    # completo (el corte en «&» es el fallo conocido) y, a igualdad, la que tiene más campos rellenos
+    por_id: dict = {}
+    for d, _ in quedan:
+        por_id.setdefault(d["id"], []).append(d)
+    for rep in (v for v in por_id.values() if len(v) > 1):
+        mejor = max(rep, key=lambda x: (len(x["artista"]), sum(1 for v in x.values() if v not in (None, "", [], {}))))
+        for d in rep:
+            if d is not mejor:
+                quedan = [(q, m) for q, m in quedan if q is not d]
+                fuera.append((d, "duplicado (mismo identificador)"))
     if fuera:
         descartados = datos_io.leer(config, "descartado", [])
         descartados += [{"artista": d["artista"], "titulo": d["titulo"], "motivo": "clasificación: " + m} for d, m in fuera]
