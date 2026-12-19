@@ -324,7 +324,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   aceptacion(ficha.resenas > 0, 'ficha: cada reseña como tarjeta', 'C18');
   const conSubs = await p.evaluate(() => document.querySelectorAll('dialog#ficha .chips .chip').length);
   if (conSubs) comprobar(await p.locator('dialog#ficha h3', { hasText: 'Parecidos' }).count() === 1, 'la ficha propone discos parecidos');
-  comprobar(await p.locator('.tarjeta img[srcset]').count() > 0 || await p.locator('.tarjeta img[src*="/img/p/"]').count() > 0 || await p.locator('.tarjeta img').count() === 0, 'portadas con versión para pantallas de alta densidad');
+  comprobar(await p.locator('.tarjeta img[srcset]').count() > 0 || await p.locator('.tarjeta img[src*="/img/p/"], .tarjeta img[data-src*="/img/p/"]').count() > 0 || await p.locator('.tarjeta img').count() === 0, 'portadas con versión para pantallas de alta densidad');
   await p.click('#fGuardar');
   comprobar((await p.textContent('#numLista')).trim() === '1', 'guarda en Mi lista');
   await p.click('#fEscuchado'); await p.click('#fFavorito');
