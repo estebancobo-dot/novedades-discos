@@ -2240,6 +2240,11 @@ function eventos() {
     if (!d._detalle) cargarDetalle(d).catch(() => {}); const u = urlGrande(d.portada_grande); if (u) new Image().src = u; };
   $("#contenido").addEventListener("pointerdown", precargarFicha, { passive: true });
   $("#contenido").addEventListener("mouseover", precargarFicha, { passive: true });
+  $("#contenido").addEventListener("touchstart", precargarFicha, { passive: true });
+  // N9.77: lo mismo con el artista: al acercarse a su nombre (ficha, chips de «parecidos», sugerencias) ya se pide su fichero data/artistas/<clave>.json
+  const precargarArtista = e => { const b = e.target.closest?.("[data-ir-artista],#fichaArtista,[data-migas-artista],[data-artista]"); if (!b) return;
+    const n = b.dataset.irArtista || b.dataset.artista || (b.id === "fichaArtista" || b.hasAttribute("data-migas-artista") ? POR_ID[FICHA_ABIERTA]?.artista : ""); if (n) datosArtista(n); };
+  for (const ev of ["pointerdown", "mouseover", "touchstart"]) { $("#contenido").addEventListener(ev, precargarArtista, { passive: true }); $("#ficha")?.addEventListener(ev, precargarArtista, { passive: true }); }
   $("#contenido").addEventListener("click", e => {
     const mc = e.target.closest(".menos-conocidos");
     if (mc) { const r = mc.nextElementSibling; const tp = r.querySelector(":scope > template"); if (tp) { r.innerHTML = tp.innerHTML; } r.hidden = !r.hidden; mc.setAttribute("aria-expanded", String(!r.hidden)); return; }
@@ -2454,10 +2459,6 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
       const sellos = [...new Set(DATOS.discos.map(d => d.sello).filter(Boolean))].sort((a, b) => a.localeCompare(b));
       $("#sellos").innerHTML = sellos.map(s => `<option value="${esc(s)}">`).join("");
     });
-    // N9.77: al acercar el ratón o tocar una tarjeta se pide ya el detalle de ese disco: al abrir la ficha ya está
-    const precarga = e => { const b = e.target.closest?.(".tarjeta[data-id], .abre-ficha[data-id]"); const d = b && POR_ID[b.dataset.id]; if (d && !d._detalle && !d._pre) { d._pre = true; cargarDetalle(d); } };
-    $("#contenido").addEventListener("pointerover", precarga, { passive: true });
-    $("#contenido").addEventListener("touchstart", precarga, { passive: true });
     aplicarTextos();
 
     leerURL();
@@ -2465,10 +2466,11 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
 
     eventos(); actualizar();
     // el completo se pide en cuanto se usa la página (bajar, tocar, teclado); quien solo mira la portada no lo descarga
-    const USO = ["scroll", "pointerdown", "keydown", "touchstart"];
+    // N9.75: solo bajar (scroll) lo adelanta; tocar un disco (abrir su ficha) o escribir no bajan el año entero: la ficha lleva lo suyo en data/d/<id>.json
+    const USO = ["scroll"];
     // N9.75: con conexión lenta o ahorro de datos no se baja el año (722 KB) por tocar la pantalla: se pide cuando lo necesita lo que se hace
     const rapida = conexionRapida();
-    const alUsar = () => { for (const ev of USO) removeEventListener(ev, alUsar, true); if (rapida && !estado.artista) setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 0)))(cargarRecientes, { timeout: 8000 }), 1500); };      // N9.95: en un hueco, no en pleno gesto
+    const alUsar = () => { for (const ev of USO) removeEventListener(ev, alUsar, true); if (rapida && !estado.artista) setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 0)))(() => { if (!FICHA_ABIERTA) cargarRecientes(); }, { timeout: 8000 }), 1500); };      // N9.95: en un hueco, no en pleno gesto
     for (const ev of USO) addEventListener(ev, alUsar, { capture: true, passive: true });
     if (RESTO_PENDIENTE && !INICIO_PENDIENTE && conexionRapida()) setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 0)))(cargarResto, { timeout: 3000 }), 800);      // N9.102-4.9: la portada ya está pintada; el resto de la ventana, a mano sin que nadie espere
     if (INICIO_PENDIENTE && conexionRapida()) setTimeout(() => { if (INICIO_PENDIENTE) cargarInicio(); }, 10000);      // N9.95: el inicio, ya a mano por si se sale del artista
