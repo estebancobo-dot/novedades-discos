@@ -15,7 +15,7 @@ def _indice():
 
 
 def test_el_fichero_del_artista_lleva_sus_discos_y_hay_pagina_estatica(tmp_path, monkeypatch):
-    monkeypatch.setattr(web, "URL_WEB", "https://x.test/")
+    monkeypatch.setattr(web.comun, "URL_WEB", "https://x.test/")
     indice = _indice()
     discos = [{"id": x["id"], "artista": x["artista"], "mbid": None, "mbid_artistas": ["m1"] if x["id"].startswith("a-") else []} for x in indice]
     artistas = {"m1": {"origen": {"pais": "ES"}, "discografia": [{"t": "Uno", "a": "2025", "rg": "r"}]}}
@@ -41,7 +41,7 @@ def test_sin_indice_no_cambia_el_formato_anterior(tmp_path):
 
 def test_sitemap_lista_cada_pagina_de_artista_y_robots_lo_senala(tmp_path, monkeypatch):
     """N9.97: sitemap.xml con la portada y todas las páginas a/<clave>.html; robots.txt con la línea Sitemap."""
-    monkeypatch.setattr(web, "URL_WEB", "https://x.test/")
+    monkeypatch.setattr(web.comun, "URL_WEB", "https://x.test/")
     indice = _indice()
     discos = [{"id": x["id"], "artista": x["artista"], "mbid": None, "mbid_artistas": []} for x in indice]
     web._paginas_artista(str(tmp_path), discos, indice, {}, indice=indice)
@@ -64,7 +64,7 @@ def test_ics_estable_y_carpetas_atomicas(tmp_path):
     web._ics(base, [{"id": "a", "fecha": "2099-01-01", "artista": "A", "titulo": "T", "familias": ["country"], "sello": None}], {"country": {"nombre": "C"}}, "2026-12-13")
     a = (tmp_path / "cal/todo.ics").read_text()
     assert "DTSTAMP:20261213T000000Z" in a
-    web._ATOMICO = True
+    web.comun._ATOMICO = True
     try:
         os.makedirs(tmp_path / "d"); (tmp_path / "d/viejo.html").write_text("v")
         nueva = web._carpeta_nueva(base, "d")
@@ -72,7 +72,7 @@ def test_ics_estable_y_carpetas_atomicas(tmp_path):
         (tmp_path / "d").exists() and open(os.path.join(nueva, "n.html"), "w").write("n")
         web._intercambiar_carpetas(base)
     finally:
-        web._ATOMICO = False
+        web.comun._ATOMICO = False
     assert (tmp_path / "d/n.html").exists() and not (tmp_path / "d/viejo.html").exists() and not (tmp_path / ".nuevo").exists()
 
 
