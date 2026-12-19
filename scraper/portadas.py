@@ -12,6 +12,8 @@ import hashlib
 import json
 import os
 import re
+import threading
+import concurrent.futures
 import time
 import urllib.error
 import urllib.parse
@@ -272,6 +274,15 @@ def pendientes_propias(discos: list[dict], existentes: set[str], sin: dict, hoy:
     return cola
 
 
+def _copia_local_grande(fuente: str) -> str | None:
+    """Si la fuente es de Cover Art Archive y su copia de 500 px (`<mbid>@2x.jpg`) ya está en site/img/caa, esa ruta; si no, None."""
+    m = re.match(r"https://coverartarchive\.org/release(?:-group)?/([0-9a-f-]{36})/", fuente)
+    if not m:
+        return None
+    ruta_local = os.path.join(ruta(CARPETA), f"{m.group(1)}@2x.jpg")
+    return ruta_local if os.path.exists(ruta_local) else None
+
+
 def copiar_propias(discos, cfg, hoy, reloj=time.monotonic) -> int:
     """N9.104: baja y reduce a webp las portadas de la ventana de inicio. Tope de portadas y de segundos por ejecución (`portadas.propias_*`);
     lo que falte se hace en la siguiente. Si un sitio responde 403/429/503 se para con él (no se insiste)."""
@@ -287,39 +298,66 @@ def copiar_propias(discos, cfg, hoy, reloj=time.monotonic) -> int:
     print(f"Portadas propias (webp ≤ {int(pc.get('propia_max_bytes', 12000))} bytes): {len(existentes)} hechas, {len(cola)} por hacer en esta ejecución")
     ua = (cfg.get("peticiones") or {}).get("user_agent") or "music-release-tracker/0.1 ( generic research client )"
     tope_seg = float(pc.get("propias_max_seg", 1500))
+    hilos = max(1, int(pc.get("propias_hilos", 8)))
     inicio = reloj()
     hechas = 0
     parados: set[str] = set()
-    for fuente, n in cola:
-        if reloj() - inicio > tope_seg:
-            print(f"Tope de {tope_seg:.0f} s: el resto, en la siguiente ejecución")
-            break
+    cerrojo = threading.Lock()
+
+    def una(fuente, n):
+        """Baja y guarda una portada. Devuelve True si quedó hecha."""
+        nonlocal hechas
         host = urllib.parse.urlparse(fuente).netloc
-        if host in parados:
-            continue
+        if reloj() - inicio > tope_seg or host in parados:
+            return False
+        local = _copia_local_grande(fuente)
         try:
-            r = urllib.request.urlopen(urllib.request.Request(url_de_descarga(fuente), headers={"User-Agent": ua}), timeout=30)
-            datos = r.read(8_000_000)
+            if local:
+                with open(local, "rb") as fh:          # la de 500 px que ya se copió de Cover Art Archive: sin red y sin espera
+                    datos = fh.read()
+            else:
+                r = urllib.request.urlopen(urllib.request.Request(url_de_descarga(fuente), headers={"User-Agent": ua}), timeout=30)
+                datos = r.read(8_000_000)
             try:
                 web_p = a_webp(datos, int(pc.get("propia_lado", 250)), int(pc.get("propia_max_bytes", 12_000)))
             except Exception as e:
                 raise Corrupta(str(e)) from e
             guardar_atomico(os.path.join(carpeta, f"{n}.webp"), web_p)
-            hechas += 1
-            if hechas % 50 == 0:
-                guardar_sin(p_sin, sin)
+            with cerrojo:
+                hechas += 1
+                if hechas % 50 == 0:
+                    guardar_sin(p_sin, sin)
+            ok = True
         except urllib.error.HTTPError as e:
-            if e.code in (404, 410, 400):
-                sin[n] = hoy.isoformat()
-            elif e.code in (403, 429, 503):
-                print(f"{host} responde {e.code}: se para con ese sitio (se sigue en la próxima ejecución)")
-                parados.add(host)
+            ok = False
+            with cerrojo:
+                if e.code in (404, 410, 400):
+                    sin[n] = hoy.isoformat()
+                elif e.code in (403, 429, 503):
+                    print(f"{host} responde {e.code}: se para con ese sitio (se sigue en la próxima ejecución)")
+                    parados.add(host)
         except (urllib.error.URLError, TimeoutError, OSError):
-            pass
+            ok = False
         except Exception as e:
+            ok = False
             if es_imagen_corrupta(e):
-                sin[n] = hoy.isoformat()
-        time.sleep(float(pc.get("intervalo", 1.2)) if "coverartarchive" in host else float(pc.get("propias_intervalo", 0.3)))
+                with cerrojo:
+                    sin[n] = hoy.isoformat()
+        if not local:
+            time.sleep(float(pc.get("intervalo", 1.2)) if "coverartarchive" in host else float(pc.get("propias_intervalo", 0.3)))
+        return ok
+
+    # Cover Art Archive pide ir despacio (un hilo, `intervalo`); el resto de CDN (Deezer, nuestro propio dominio...) se baja en paralelo.
+    # 19-dic: antes todo iba en serie y 500 portadas tardaban más de una hora en GitHub.
+    lentas = [(f, n) for f, n in cola if "coverartarchive" in urllib.parse.urlparse(f).netloc]
+    rapidas = [(f, n) for f, n in cola if "coverartarchive" not in urllib.parse.urlparse(f).netloc]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=hilos) as pool:
+        futuros = [pool.submit(una, f, n) for f, n in rapidas]
+        for f, n in lentas:
+            una(f, n)
+        concurrent.futures.wait(futuros)
+    if reloj() - inicio > tope_seg:
+        print(f"Tope de {tope_seg:.0f} s: el resto, en la siguiente ejecución")
     guardar_sin(p_sin, sin)
     return hechas
 
