@@ -122,5 +122,6 @@ def test_publicar_no_despliega_discos_json_y_el_tamano_esta_en_la_config():
     assert sin.index("python -m scraper.web") < sin.index("rm -f site/data/discos.json") < sin.index("upload-pages-artifact")
     cfg = yaml.safe_load(open(os.path.join(RAIZ, "data/config.yaml"), encoding="utf-8"))
     assert cfg["portadas"]["propia_max_bytes"] <= 24_000 and cfg["web"]["previa_tarjetas"] >= 24
-    app = open(os.path.join(RAIZ, "site/app.js"), encoding="utf-8").read()
+    from scraper.config import codigo_web
+    app = codigo_web()
     assert not re.search(r"fetch\([^)]*discos\.json", app)                  # la web no lo pide nunca

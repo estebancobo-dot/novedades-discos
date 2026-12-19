@@ -18,7 +18,9 @@ def test_descartes_revisados_no_estan_publicados():
 
 def test_la_web_no_muestra_estados_de_animo():
     patron = re.compile(r"mood|estados? de [áa]nimo|animos", re.I)
-    for ruta in ["site/app.js", "site/index.html", "site/i18n/es.json", "site/i18n/en.json"]:
+    from scraper.config import codigo_web
+    assert not patron.search(codigo_web()), "site/js/*.js"
+    for ruta in ["site/index.html", "site/i18n/es.json", "site/i18n/en.json"]:
         assert not patron.search((RAIZ / ruta).read_text(encoding="utf-8")), ruta
     for ruta in glob.glob(str(RAIZ / "site/data/fichas/*.json"))[:5]:
         assert not re.search(r'"(moods?|animos?)"', Path(ruta).read_text(encoding="utf-8")), ruta

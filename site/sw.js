@@ -1,15 +1,17 @@
 // Funciona sin conexión. Los datos se piden primero a la red (así se ven siempre las novedades) y, si no hay red, se usa lo último guardado.
 // N9.94 (F8): el «cascarón» (página, código, estilos, textos, iconos) se sirve al instante de lo guardado y se actualiza detrás (stale-while-revalidate):
-// pasados los 10 min de caché de GitHub Pages la recarga ya no espera una ida y vuelta por archivo. index.html lleva app.js?v=<hash> y styles.css?v=<hash>
+// pasados los 10 min de caché de GitHub Pages la recarga ya no espera una ida y vuelta por archivo. index.html lleva js/<tema>.js?v=<hash> y styles.css?v=<hash>
 // (scraper/web.py), así que una página guardada pide siempre los archivos con los que se publicó: nunca se mezclan versiones.
-const VERSION = "v14";
+const VERSION = "v15";
 const CARCASA = ["manifest.webmanifest", "icono-192.png", "icono-512.png", "i18n/es.json", "i18n/en.json"];
-// index.html pide «app.js?v=<hash>» y «styles.css?v=<hash>»: se precachean con el hash REAL (el de la página que se acaba de bajar). Sin eso, la primera visita sin red
+// index.html pide «js/<tema>.js?v=<hash>» (N9.110: el código son varios scripts clásicos, antes un solo app.js) y «styles.css?v=<hash>»: se precachean con el hash REAL (el de la página que se acaba de bajar). Sin eso, la primera visita sin red
 // no encontraba «app.js?v=…» y la web quedaba rota. Al guardar una versión nueva se borra la anterior del mismo archivo (la caché no crece con cada despliegue).
 async function instalar() {
   const c = await caches.open(VERSION), pagina = await fetch("./", { cache: "reload" }), html = pagina.ok ? await pagina.clone().text() : "";
   const lista = [...CARCASA];
-  for (const n of ["app.js", "styles.css"]) { const m = html.match(new RegExp(n.replace(".", "\\.") + "\\?v=[0-9a-f]+")); lista.push(m ? m[0] : n); }
+  const scripts = [...html.matchAll(/js\/[\w-]+\.js\?v=[0-9a-f]+/g)].map(m => m[0]);
+  lista.push(...(scripts.length ? scripts : ["js/01-base.js", "js/02-portadas.js", "js/03-listado.js", "js/04-vistas.js", "js/05-artista.js", "js/06-busqueda-datos.js", "js/07-ficha.js", "js/08-arranque.js"]));
+  const css = html.match(/styles\.css\?v=[0-9a-f]+/); lista.push(css ? css[0] : "styles.css");
   if (pagina.ok && !pagina.redirected) await c.put(new Request(new URL("./", self.registration.scope).href), pagina);
   await c.addAll(lista.map(u => new Request(u, { cache: "reload" })));
 }
@@ -27,7 +29,7 @@ self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
   // N9.74/N9.94: el cascarón se sirve de lo guardado y se actualiza detrás. La página («./» o index.html) se busca sin la cadena de consulta (?lang=…, ?artista=…).
-  const cascaron = /\/(i18n\/[a-z]+\.json|icono-\d+\.png|manifest\.webmanifest|app\.js|styles\.css)$/.test(url.pathname) || /\/(index\.html)?$/.test(url.pathname) && !/\/d\/|\/artista\//.test(url.pathname);
+  const cascaron = /\/(i18n\/[a-z]+\.json|icono-\d+\.png|manifest\.webmanifest|js\/[\w-]+\.js|styles\.css)$/.test(url.pathname) || /\/(index\.html)?$/.test(url.pathname) && !/\/d\/|\/artista\//.test(url.pathname);
   if (cascaron) {
     const clave = /\/(index\.html)?$/.test(url.pathname) ? new Request(url.origin + url.pathname) : e.request;
     e.respondWith(caches.open(VERSION).then(c => c.match(clave).then(guardado => {

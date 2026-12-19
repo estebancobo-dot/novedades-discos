@@ -1,0 +1,375 @@
+"use strict";
+// Estado <-> URL, filtrado, buscador y panel de filtros, y carga de datos por años / inicio / artista.
+// Script clásico (no módulo): comparte el ámbito global con los demás de site/js/ (se cargan en este orden desde index.html); N9.110.
+
+// ------------------------------------------------------------ estado <-> URL
+function leerURL() {
+  const p = new URLSearchParams(location.search);
+  estado.familia = p.get("familia") || "todas";
+  estado.subs = new Set((p.get("sub") || p.get("genero") || "").split(",").filter(Boolean));       // N5.2: «?genero=» es un alias de «?sub=»
+  estado.desde = p.get("desde") ?? restarMeses(HOY, 5);
+  estado.hasta = p.get("hasta") || "";
+  estado.sello = p.get("sello") || "";
+  estado.q = p.get("q") || "";
+  estado.orden = p.get("orden") || "fecha";
+  estado.destacados = p.get("dest") === "1";
+  estado.milista = p.get("milista") === "1";
+  estado.notaMin = +p.get("nmin") || 0;
+  estado.conResenas = p.get("resenas") === "1";
+  estado.misArtistas = p.get("mis") === "1";
+  estado.artista = p.get("artista") || "";
+  estado.pais = p.get("pais") || "";
+  estado.medio = p.get("medio") || "";
+  if (estado.artista) estado.desde = p.get("desde") || "";       // la página del artista no tiene fechas
+  estado.anio = p.get("anio") || "";
+  // N9.88 (A11): tipo, orden y búsqueda de la discografía del artista viven en la dirección
+  estado.discoTipo = TIPOS_DISCO.includes(p.get("dtipo")) ? p.get("dtipo") : "todos";
+  estado.discoOrden = ["antiguo", "nota", "popular"].includes(p.get("dorden")) ? p.get("dorden") : "nuevo";
+  estado.discoQ = p.get("dq") || "";
+  estado.periodo = ["mes", "semana"].includes(p.get("periodo")) ? p.get("periodo") : "anio";
+  estado.mesRanking = p.get("mes") || "";
+  estado.unoPorArtista = p.get("uno") === "1";
+  estado.lang = IDIOMAS.includes(p.get("lang")) ? p.get("lang") : "";
+  estado.generos = p.get("generos") === "1";
+}
+function urlEstado() {
+  const p = new URLSearchParams();
+  if (estado.familia !== "todas") p.set("familia", estado.familia);
+  if (estado.subs.size) p.set("sub", [...estado.subs].join(","));
+  if (estado.desde !== restarMeses(HOY, 5) && !(estado.artista && !estado.desde)) p.set("desde", estado.desde);      // N9.88 (A11): en el artista, «desde=» vacío sobraba
+  if (estado.hasta) p.set("hasta", estado.hasta);
+  if (estado.sello) p.set("sello", estado.sello);
+  if (estado.q) p.set("q", estado.q);
+  if (estado.orden !== "fecha") p.set("orden", estado.orden);
+  if (estado.destacados) p.set("dest", "1");
+  if (estado.milista) p.set("milista", "1");
+  if (estado.notaMin) p.set("nmin", estado.notaMin);
+  if (estado.conResenas) p.set("resenas", "1");
+  if (estado.misArtistas) p.set("mis", "1");
+  if (estado.artista) {
+    p.set("artista", estado.artista);
+    if (estado.discoTipo && estado.discoTipo !== "todos") p.set("dtipo", estado.discoTipo);
+    if (estado.discoOrden && estado.discoOrden !== "nuevo") p.set("dorden", estado.discoOrden);
+    if (estado.discoQ) p.set("dq", estado.discoQ);
+  }
+  if (estado.pais) p.set("pais", estado.pais);
+  if (estado.medio) p.set("medio", estado.medio);
+  if (estado.orden === "mejor" && estado.anio) p.set("anio", estado.anio);
+  if (estado.orden === "mejor" && estado.periodo !== "anio") p.set("periodo", estado.periodo);
+  if (estado.orden === "mejor" && estado.periodo === "mes" && estado.mesRanking) p.set("mes", estado.mesRanking);
+  if (estado.orden === "mejor" && estado.unoPorArtista) p.set("uno", "1");
+  if (estado.generos) p.set("generos", "1");
+  if (estado.lang) p.set("lang", LANG);           // el enlace con idioma lo conserva
+  const qs = p.toString();
+  return qs ? "?" + qs : location.pathname;
+}
+function escribirURL() { history.replaceState(null, "", urlEstado() + location.hash); }
+
+// ------------------------------------------------------------ filtrado
+// N9.102-4.1: el texto normalizado del disco y de lo buscado se calculan una vez (antes, norm() por disco y por consulta: 213 ms de Intro a resultado con 13.000 discos y CPU ×4)
+const ESPERA_BUSQUEDA_MS = 110;      // pausa tras la última letra antes de buscar (con todos los años ya cargados)
+const NORMA = { q: null, palabras: [], artista: null, artistaN: "" };
+const normArtista = d => d._na ??= norm(d.artista);
+function pasa(d, ignorar = "") {
+  if (estado.artista) { if (NORMA.artista !== estado.artista) { NORMA.artista = estado.artista; NORMA.artistaN = norm(estado.artista); } return normArtista(d) === NORMA.artistaN; }      // D1: página del artista (todos sus discos)
+  if (estado.orden === "mejor") {             // en "lo mejor del año" manda el año, no el rango de fechas
+    if (!d.fecha.startsWith(estado.anio)) return false;
+    return pasaSinFechas(d, ignorar);
+  }
+  return pasaSinFechas(d, ignorar, true);
+}
+function pasaSinFechas(d, ignorar = "", conFechas = false) {
+  if (estado.milista && !MI_LISTA[d.id]) return false;
+  if (estado.notaMin && (d.nota == null || d.nota < estado.notaMin)) return false;      // U3
+  if (estado.conResenas && !d.n_resenas) return false;
+  if (estado.misArtistas && !misArtistas().has(normArtista(d))) return false;        // E5
+  if (estado.pais && ignorar !== "pais" && d.pais !== estado.pais) return false;        // E4
+  if (estado.medio && ignorar !== "medio" && !(d.medios || []).includes(idxMedio(estado.medio))) return false;        // N9.62
+  if (estado.familia !== "todas" && !d.familias.includes(estado.familia)) return false;
+  if (ignorar !== "subs" && estado.subs.size) {
+    const ok = d.subgeneros.some(s => estado.subs.has(s)) || (estado.subs.has(SIN_SUB) && !d.subgeneros.length);
+    if (!ok) return false;
+  }
+  if (estado.destacados && !d.destacado) return false;
+  if (conFechas && !estado.milista) {
+    if (estado.desde && d.fecha < estado.desde) return false;
+    if (estado.hasta && d.fecha > estado.hasta) return false;
+  }
+  if (estado.sello && norm(d.sello) !== norm(estado.sello)) return false;
+  if (estado.q) {               // todas las palabras, en cualquier orden ("price margo" → Margo Price)
+    if (NORMA.q !== estado.q) { NORMA.q = estado.q; NORMA.palabras = norm(estado.q).split(/\s+/).filter(Boolean); }
+    const texto = d._tx ??= norm(`${d.artista} ${d.titulo} ${d.sello || ""}`);
+    if (!NORMA.palabras.every(p => texto.includes(p))) return false;
+  }
+  return true;
+}
+
+// U4: buscar un subgénero por su nombre (o su clave) dentro del panel: se ocultan los demás y los grupos vacíos
+function filtrarSubs() {
+  const q = norm($("#buscaSub").value.trim()), caja = $("#subgeneros");
+  caja.querySelectorAll(".chip-grupo").forEach(c => { const b = c.querySelector("[data-s]");
+    c.hidden = !!q && !norm(b.textContent).includes(q) && !norm(b.dataset.s).includes(q); });
+  caja.querySelectorAll(".grupo").forEach(g => { g.hidden = !!q && !g.querySelector(".chip-grupo:not([hidden])"); });
+  caja.querySelectorAll(".fam-titulo").forEach(f => { let x = f.nextElementSibling, alguno = false;
+    while (x && !x.classList.contains("fam-titulo")) { if (x.classList.contains("grupo") && !x.hidden) alguno = true; x = x.nextElementSibling; }
+    f.hidden = !!q && !alguno; });
+  $("#subNada").hidden = !q || !!caja.querySelector(".chip-grupo:not([hidden])");
+}
+
+// U9: sugerencias de artistas y discos mientras se escribe en el buscador (teclado: flechas, Intro y Esc)
+function sugerir(texto) {
+  const ul = $("#sugerencias"), q = norm(texto.trim());
+  if (q.length < 2) { cerrarSugerencias(); return; }
+  const primero = x => norm(x).startsWith(q) || norm(x).includes(" " + q) ? 0 : 1;
+  const artistas = new Map();
+  for (const d of DATOS.discos) if (normArtista(d).includes(q)) artistas.set(d.artista, (artistas.get(d.artista) || 0) + 1);
+  const arts = [...artistas].sort((a, b) => primero(a[0]) - primero(b[0]) || b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 4);
+  const discos = DATOS.discos.filter(d => (d._nt ??= norm(d.titulo)).includes(q))
+    .sort((a, b) => primero(a.titulo) - primero(b.titulo) || b.puntos - a.puntos).slice(0, 8 - arts.length);
+  if (!arts.length && !discos.length) {          // nada lo contiene: lo más parecido (erratas)
+    const p = q.length >= 4 ? parecidosA(texto, 6) : [];
+    for (const x of p) if (x.d) discos.push(x.d); else arts.push([x.a, DATOS.discos.filter(d => norm(d.artista) === norm(x.a)).length]);
+    if (!arts.length && !discos.length) { cerrarSugerencias(); return; }
+  }
+  ul.innerHTML = arts.map(([a, n], i) => `<li role="option" id="sug${i}" aria-selected="false" data-artista="${esc(a)}"><span class="s-tipo">${t("sug.artista")}</span><span class="s-nombre">${esc(a)}</span><small>${t("discos.n", { n })}</small></li>`).join("")
+    + discos.map((d, i) => `<li role="option" id="sug${arts.length + i}" aria-selected="false" data-id="${esc(d.id)}"><span class="s-tipo">${t("sug.disco")}</span><span class="s-nombre">${esc(d.titulo)}</span><small>${esc(d.artista)}</small></li>`).join("");
+  ul.hidden = false; $("#q").setAttribute("aria-expanded", "true"); $("#q").removeAttribute("aria-activedescendant");
+}
+// Parecido entre dos textos (coeficiente de Dice con pares de letras): aguanta erratas y letras de más o de menos
+function pares(x) { const n = norm(x).replace(/[^a-z0-9]+/g, " ").trim(), r = new Map();
+  for (let i = 0; i < n.length - 1; i++) { const p = n.slice(i, i + 2); r.set(p, (r.get(p) || 0) + 1); } return r; }
+function parecido(a, b) {
+  const x = pares(a), y = pares(b); let comun = 0, tx = 0, ty = 0;
+  for (const v of x.values()) tx += v; for (const v of y.values()) ty += v;
+  for (const [p, v] of x) comun += Math.min(v, y.get(p) || 0);
+  return tx + ty ? 2 * comun / (tx + ty) : 0;
+}
+// los 6 artistas o discos de nombre más parecido a lo buscado (sin contar los que no se parecen nada)
+function parecidosA(q, maximo = 6, minimo = 0.6) {
+  const vistos = new Set(), res = [];
+  for (const d of DATOS.discos) {
+    const sa = parecido(q, d.artista), st = parecido(q, d.titulo);
+    if (sa >= minimo && !vistos.has("a:" + norm(d.artista))) { vistos.add("a:" + norm(d.artista)); res.push({ a: d.artista, p: sa }); }
+    if (st >= minimo) res.push({ d, p: st });
+  }
+  return res.sort((x, y) => y.p - x.p).slice(0, maximo);
+}
+function cerrarSugerencias() {
+  $("#sugerencias").hidden = true; $("#q").setAttribute("aria-expanded", "false"); $("#q").removeAttribute("aria-activedescendant");
+}
+let TEMP_Q = null;           // la búsqueda se lanza 200 ms después de dejar de escribir
+function elegirSugerencia(li) {
+  clearTimeout(TEMP_Q);        // elegir una sugerencia anula la búsqueda que estaba por lanzarse
+  cerrarSugerencias();
+  if (li.dataset.id) { abrirFicha(li.dataset.id); return; }
+  // un artista: su página, con todos sus discos (D1)
+  $("#q").value = ""; irArtista(li.dataset.artista);
+}
+
+function pintarPanel() {
+  const base = DATOS.discos.filter(d => pasa(d, "subs"));
+  const cuenta = {};
+  for (const d of base) { for (const s of d.subgeneros) cuenta[s] = (cuenta[s] || 0) + 1; if (!d.subgeneros.length) cuenta[SIN_SUB] = (cuenta[SIN_SUB] || 0) + 1; }
+  const chip = (id, nombre, desc) => `<span class="chip-grupo"><button class="chip" data-s="${id}" data-vacio="${cuenta[id] ? 0 : 1}" aria-pressed="${estado.subs.has(id)}">
+      ${esc(nombre)}<small>${cuenta[id] || 0}</small></button>${desc ? `<button class="info" data-info="${id}" aria-label="${esc(t("panel.que_es", { nombre }))}">ⓘ</button>` : ""}</span>`;
+  let html = `<p class="sub-desc nota-info" id="subInfo" hidden></p>`;
+  for (const [fk, fam] of Object.entries(DATOS.familias)) {
+    if (estado.familia !== "todas" && estado.familia !== fk) continue;
+    if (estado.familia === "todas") html += `<p class="fam-titulo fam-${fk}">${esc(tx(fam, "nombre"))}</p>`;
+    for (const g of fam.grupos) {
+      if (estado.familia === "todas" && g.otras) continue;
+      html += `<div class="grupo"><h4>${esc(g.otras ? t("panel.de_otras_familias") : tx(g, "nombre"))}</h4><div class="chips">${g.subs.map(s => chip(s.id, tx(s, "nombre"), tx(s, "descripcion"))).join("")}</div></div>`;
+    }
+  }
+  html += `<div class="grupo"><h4>${t("panel.otros")}</h4><div class="chips">${chip(SIN_SUB, t("panel.sin_subgenero"), "")}</div></div>`;
+  $("#subgeneros").innerHTML = html;
+  filtrarSubs();
+  $("#fDesde").value = estado.desde; $("#fHasta").value = estado.hasta; $("#fSello").value = estado.sello;
+  document.querySelectorAll("#notaMin button").forEach(b => b.setAttribute("aria-pressed", (+b.dataset.nmin || 0) === estado.notaMin));
+  $("#conResenas").checked = estado.conResenas;
+  $("#misArtistas").checked = estado.misArtistas;
+  pintarPaises(); pintarMedios();
+  const nRes = DATOS.discos.filter(d => pasa(d)).length;
+  $("#aplicar").innerHTML = esc(t("panel.ver", { n: nRes })).replace(FMT.num.format(nRes), m => `<span id="numResultados">${m}</span>`);
+  // suscripciones: la familia elegida (o todo) y, si hay un solo subgénero, el suyo
+  const fam = estado.familia === "todas" ? "todo" : estado.familia;
+  const nombreFam = fam === "todo" ? t("panel.todas_novedades") : tx(DATOS.familias[fam], "nombre");
+  const base_url = new URL(".", location.href).href;
+  let sus = `<a href="rss/${fam}.xml">RSS · ${esc(nombreFam)}</a>
+    <a href="${esc(base_url.replace(/^https?:/, "webcal:"))}cal/${fam}.ics">${esc(t("panel.proximos", { nombre: nombreFam }))}</a>`;
+  const subsReales = [...estado.subs].filter(s => s !== SIN_SUB);
+  if (subsReales.length === 1) sus += `<a href="rss/${subsReales[0]}.xml">RSS · ${esc(nombreSub(subsReales[0]))}</a>`;
+  $("#suscribir").innerHTML = sus;
+}
+
+// ¿Hay algo que acote lo que se ve (búsqueda, familia, subgénero, sello, nota, país…)? Entonces se enseña una lista plana
+function hayBusqueda() {
+  return !!(estado.q || estado.familia !== "todas" || estado.subs.size || estado.sello || estado.notaMin || estado.conResenas
+    || estado.misArtistas || estado.pais || estado.medio || estado.destacados
+    || estado.hasta || estado.desde !== restarMeses(HOY, 5));      // X23: también un rango de fechas («Este año», «Todas las fechas»)
+}
+
+function contarFiltros() {
+  const n = estado.subs.size + (estado.sello ? 1 : 0) + (estado.hasta ? 1 : 0) + (estado.desde !== restarMeses(HOY, 5) ? 1 : 0)
+    + (estado.notaMin ? 1 : 0) + (estado.conResenas ? 1 : 0) + (estado.misArtistas ? 1 : 0) + (estado.pais ? 1 : 0) + (estado.medio ? 1 : 0);
+  const el = $("#numFiltros"); el.hidden = !n; el.textContent = n ? "· " + n : "";      // N9.98: «Filtros · 2»
+  const nl = Object.keys(MI_LISTA).length; $("#numLista").textContent = nl || ""; $("#numLista").hidden = !nl;
+  $("#btnDest").setAttribute("aria-pressed", estado.destacados);
+  if (["fecha", "nota", "resenas", "fama", "artista"].includes(estado.orden)) $("#orden").value = estado.orden;
+  $("#vRejilla").setAttribute("aria-pressed", VISTA === "rejilla");
+  $("#vLista").setAttribute("aria-pressed", VISTA === "lista");
+  $("#vTabla").setAttribute("aria-pressed", VISTA === "tabla");
+}
+
+// U2: los filtros activos a la vista, como etiquetas con × (y "Quitar todo")
+function pintarActivos() {
+  const et = [];
+  const etiqueta = (quitar, texto) => et.push(`<button class="chip chip-sm activo" data-quitar="${esc(quitar)}" aria-label="${esc(t("filtros.quitar", { nombre: texto }))}">${esc(texto)} <span aria-hidden="true">×</span></button>`);
+  if (estado.artista) { const caja = $("#activos"); caja.innerHTML = ""; caja.hidden = true; return; }
+  if (estado.q) etiqueta("q", `«${estado.q}»`);
+  if (estado.familia !== "todas") etiqueta("familia", tx(DATOS.familias[estado.familia], "corto") || estado.familia);
+  for (const s of estado.subs) etiqueta("sub:" + s, s === SIN_SUB ? t("panel.sin_subgenero") : nombreSub(s));
+  if (estado.sello) etiqueta("sello", estado.sello);
+  if (estado.notaMin) etiqueta("notaMin", t("filtros.nota", { n: estado.notaMin }));
+  if (estado.conResenas) etiqueta("conResenas", t("panel.con_resenas"));
+  if (estado.misArtistas) etiqueta("misArtistas", t("panel.mis_artistas"));
+  if (estado.pais) etiqueta("pais", nombrePais(estado.pais));
+  if (estado.medio) etiqueta("medio", t("filtros.medio", { n: (DATOS.medios || []).find(m => m.id === estado.medio)?.n || estado.medio }));
+  if (estado.destacados) etiqueta("destacados", t("cab.destacados"));
+  const rapido = rangosRapidos().find(([, d, h]) => estado.desde === d && estado.hasta === h);
+  if (!rapido) etiqueta("fechas", `${estado.desde ? fechaLarga(estado.desde) : "…"} – ${estado.hasta ? fechaLarga(estado.hasta) : "…"}`);
+  else if (rapido[0] !== "recientes") etiqueta("fechas", t("rapido." + rapido[0]));
+  // X11: «Quitar filtros» en cuanto hay alguno, el primero (a la vista sin desplazar la fila)
+  if (et.length) et.unshift(`<button class="chip chip-sm quitar-todo" data-quitar="todo">${t("filtros.quitar_todo")}</button>`);
+  // N5.2: migas: con un solo género elegido, «‹ Géneros» vuelve a la pantalla de géneros
+  if (estado.subs.size === 1 && et.length && !estado.generos) et.unshift(`<button class="chip chip-sm miga-generos" data-miga="generos">‹ ${esc(t("generos.boton"))}</button>`);
+  const caja = $("#activos"); caja.innerHTML = et.join(""); caja.hidden = !et.length;
+}
+
+// ------------------------------------------------------------ índice por años (U10, P1)
+// La portada usa el índice de inicio (data/inicio.json). Los demás discos están en un archivo por año
+// (data/anio/AAAA.json) y se piden solo los años que necesita lo que se ve: así cargar otro año no hace la web
+// más pesada para quien solo mira lo reciente.
+let COMPLETO = false, FALLO_COMPLETO = false;
+const ANIOS = new Map();                 // año → promesa de su archivo (o true si ya está)
+function normalizar(ds) {          // índice ligero (U6): portadas abreviadas y valores por defecto omitidos
+  for (const d of ds) {
+    d.portada = imagenPermitida(expandirPortada(d.portada)); d.portada_alt = imagenPermitida(expandirPortada(d.portada_alt));
+    if (!d.portada && d.portada_alt) { d.portada = d.portada_alt; d.portada_alt = null; }       // la principal era de un host no permitido: la alternativa pasa a principal
+    d.fecha_exacta ??= true; d.destacado ??= false; d.tipo ??= "álbum"; d.listas ??= []; d.nota ??= null; d.sello ??= null;
+    d.fama ??= 0; d.interes = 1 + FAMA_CORTES.filter(c => d.fama >= c).length;     // puntos de 1 a 5 (R42)
+  }
+}
+const todosLosAnios = () => Object.keys(DATOS.anios || {}).sort();
+const anioCargado = a => ANIOS.get(a) === true;
+// N9.96 (f): el JSON de un año (2,3–2,6 MB) se leía con r.json() en el hilo principal: 54–90 ms de una sola tarea. Ahora lo lee y analiza un Worker (otro hilo)
+// y devuelve los discos en trozos de 250; cada trozo es una tarea corta del hilo principal. Sin Worker (o si falla) se lee como antes.
+const TRABAJO_ANIO = "onmessage=async e=>{try{const r=await fetch(e.data,{priority:'low'});if(!r.ok)throw new Error(r.status);const ds=(await r.json()).discos;for(let i=0;i<ds.length;i+=250)postMessage({d:ds.slice(i,i+250)});postMessage({fin:1})}catch(x){postMessage({err:String(x&&x.message||x)})}}";
+let URL_TRABAJO = null;
+function leerAnio(a, alLlegar) {
+  const u = `data/anio/${a}.json`;
+  const directo = () => fetch(u, { priority: "low" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(x => alLlegar(x.discos));
+  if (typeof Worker === "undefined" || typeof Blob === "undefined") return directo();
+  return new Promise((ok, mal) => {
+    let w, hecho = false;
+    try { URL_TRABAJO ??= URL.createObjectURL(new Blob([TRABAJO_ANIO], { type: "text/javascript" })); w = new Worker(URL_TRABAJO); } catch (e) { return directo().then(ok, mal); }
+    const acabar = f => { if (hecho) return; hecho = true; w.terminate(); f(); };
+    w.onmessage = e => { try { if (e.data.err) acabar(() => directo().then(ok, mal)); else if (e.data.fin) acabar(ok); else alLlegar(e.data.d); } catch (x) { acabar(() => mal(x)); } };
+    w.onerror = () => acabar(() => directo().then(ok, mal));
+    w.postMessage(new URL(u, location.href).href);
+  });
+}
+function cargarAnios(anios) {
+  const faltan = anios.filter(a => !anioCargado(a));
+  for (const a of faltan) if (!ANIOS.has(a)) ANIOS.set(a, leerAnio(a, ds => {
+      normalizar(ds.filter(d => !POR_ID[d.id]));
+      for (const d of ds) sumarDisco(d);   // se conservan los ya cargados
+    }).then(() => {
+      ANIOS.set(a, true);
+      COMPLETO = todosLosAnios().every(anioCargado);
+      if (COMPLETO) INICIO_PENDIENTE = RESTO_PENDIENTE = false;          // los años ya traen todos los discos del índice de inicio
+    }).catch(() => { ANIOS.delete(a); FALLO_COMPLETO = true; }));         // sin él, se sigue con lo que hay
+  return Promise.all(faltan.map(a => ANIOS.get(a)));
+}
+const cargarCompleto = () => COMPLETO ? Promise.resolve() : Promise.all([cargarInicio(), cargarAnios(todosLosAnios())]);
+// lo reciente: este año y los siguientes (próximos); lo que suele hacer falta al empezar a usar la página
+// N9.75: con conexión lenta (3G o menos) o ahorro de datos no se bajan años enteros (722 KB) «por si acaso»: se pide solo lo que lo visible necesita
+const conexionRapida = () => { const c = navigator.connection; return !c || (!c.saveData && !/^(slow-2g|2g|3g)$/.test(c.effectiveType || "")); };
+const cargarRecientes = () => cargarAnios(todosLosAnios().filter(a => a >= HOY.slice(0, 4)));
+// años que necesita lo que se ve (además del índice de inicio)
+function aniosNecesarios() {
+  const todos = todosLosAnios();
+  if (estado.generos || estado.artista || estado.q || estado.sello || estado.milista) return todos;          // buscar: en todos los años
+  if (estado.orden === "mejor") return todos.filter(a => a === String(estado.anio));
+  if (estado.desde && estado.desde >= DATOS.desde_inicio) return [];
+  const desde = (estado.desde || "0000").slice(0, 4), hasta = (estado.hasta || "9999").slice(0, 4);
+  return todos.filter(a => a >= desde && a <= hasta);
+}
+// N9.95 (B2): un artista se abre con su propio fichero (data/artistas/<clave>.json lleva `d`, sus discos en el formato del índice): ni el índice de
+// inicio ni los años enteros de discos. `inicio.json` se pide después (INICIO_PENDIENTE), solo cuando se sale de la página del artista.
+const ARTISTA_PROBADO = new Set(), ARTISTA_LISTO = new Set();
+let INICIO_PENDIENTE = false, INICIO_PROMESA = null;
+// N9.102-4.9: `inicio.json` lleva solo las últimas semanas y lo próximo (primera pantalla ≤ 150 KB); el resto de la ventana de inicio está en `inicio_resto.json`
+let RESTO_PENDIENTE = false, RESTO_PROMESA = null;
+const enVentana = d => !DATOS.desde_primera || d.fecha >= DATOS.desde_primera;      // lo que la portada calcula (destacados, under the radar) no cambia cuando llega el resto
+function cargarResto() {
+  if (!RESTO_PENDIENTE) return Promise.resolve();
+  RESTO_PROMESA ??= fetch("data/inicio_resto.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(x => { mezclarDiscos(x.discos, true); RESTO_PENDIENTE = false; })
+    .catch(() => { RESTO_PENDIENTE = false; FALLO_COMPLETO = true; });         // sin él, se sigue con lo que hay
+  return RESTO_PROMESA;
+}
+// ¿lo que se abre necesita el resto de la ventana de inicio? La portada y las listas que ya caen dentro de la primera parte, no (el resto llega después y en silencio)
+function pideResto() {
+  if (estado.artista || estado.orden === "mejor") return false;
+  if (estado.desde && estado.desde >= DATOS.desde_primera) return false;
+  return !!(estado.generos || estado.milista || estado.orden !== "fecha" || hayBusqueda());
+}
+const artistaLocal = () => !!estado.artista && (ARTISTA_LISTO.has(claveArtista(estado.artista)));
+// `resto`: los discos de `inicio_resto.json` no invalidan las pantallas guardadas: lo que se pintó sin ellos no los necesitaba (si hubiera hecho falta, se habría esperado a que llegaran)
+// `RADAR_EXTRA`: discos de «Under the radar» que caen en la parte de `inicio_resto.json` (van en `inicio.json` como `radar_discos`); ya están en POR_ID, pero no en DATOS.discos
+// hasta que llega su parte: entonces se reutiliza ese mismo objeto (`RADAR_PEND`)
+const RADAR_EXTRA = [], RADAR_PEND = new Set();
+function sumarDisco(d0, resto = false) {
+  const v = POR_ID[d0.id]; if (v && !RADAR_PEND.has(v)) return;
+  const d = v || d0; RADAR_PEND.delete(d); POR_ID[d.id] = d; DATOS.discos.push(d); if (!resto) VISTAS.nuevos.push(d);
+}
+function mezclarDiscos(ds, resto = false) {
+  normalizar(ds.filter(d => !POR_ID[d.id]));
+  for (const d of ds) sumarDisco(d, resto);
+}
+function cargarInicio() {
+  if (!INICIO_PENDIENTE) return cargarResto();
+  INICIO_PROMESA ??= fetch("data/inicio.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(x => { mezclarDiscos(x.discos); INICIO_PENDIENTE = false; })
+    .catch(() => { INICIO_PENDIENTE = false; FALLO_COMPLETO = true; })         // sin él, se sigue con lo que hay
+    .then(cargarResto);
+  return INICIO_PROMESA;
+}
+function cargarDiscosArtista(nombre) {
+  const k = claveArtista(nombre);
+  return datosArtista(nombre).then(info => { ARTISTA_PROBADO.add(k); if (info && info.d) { mezclarDiscos(info.d); ARTISTA_LISTO.add(k); } });
+}
+function necesitaCompleto() {
+  if (artistaLocal()) return false;
+  if (INICIO_PENDIENTE) return true;
+  if (RESTO_PENDIENTE && pideResto()) return true;
+  return !COMPLETO && !FALLO_COMPLETO && aniosNecesarios().some(a => !anioCargado(a));
+}
+
+function actualizar() {
+  if (estado.artista && !COMPLETO && !ARTISTA_PROBADO.has(claveArtista(estado.artista))) {          // N9.95 (B2): solo el fichero del artista
+    escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); contarFiltros();
+    const main = $("#contenido"); main.setAttribute("aria-busy", "true");
+    cargarDiscosArtista(estado.artista).then(() => { main.removeAttribute("aria-busy"); actualizar(); });
+    return;
+  }
+  if (necesitaCompleto()) {          // lo pedido está fuera del índice de inicio: se pinta cuando llega el completo (U10)
+    escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); contarFiltros();
+    const main = $("#contenido"); main.setAttribute("aria-busy", "true");
+    Promise.all([cargarInicio(), cargarAnios(aniosNecesarios())]).then(() => { main.removeAttribute("aria-busy"); actualizar(); });
+    return;
+  }
+  escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); pintar(); contarFiltros();
+  if (!$("#panel").hidden) pintarPanel();
+}

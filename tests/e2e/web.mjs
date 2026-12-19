@@ -13,6 +13,8 @@ const { chromium, devices } = require('playwright');
 const AXE = require.resolve('axe-core/axe.min.js');      // auditoría de accesibilidad (WCAG 2.1 A/AA)
 
 const RAIZ = path.resolve(process.argv[2] || path.join(path.dirname(new URL(import.meta.url).pathname), '../../site'));
+// N9.110: el código de la web son varios scripts (site/js/*.js); las pruebas que leen su texto los usan juntos, en orden
+const CODIGO_JS = fs.readdirSync(path.join(RAIZ, 'js')).filter(f => f.endsWith('.js')).sort().map(f => fs.readFileSync(path.join(RAIZ, 'js', f), 'utf8')).join('\n');
 const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
   '.xml': 'application/xml', '.ics': 'text/calendar', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 
@@ -134,7 +136,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   aceptacion(portada.serif, 'títulos con letra con remate', 'I1');
   aceptacion(portada.emojis === 0, `sin emojis en la interfaz (${portada.emojis})`, 'I4');
   // y en el código de la web: ningún emoji en los textos que pinta (ficha, lo mejor, panel…)
-  const emojisCodigo = (fs.readFileSync(path.join(RAIZ, 'app.js'), 'utf8') + fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8')
+  const emojisCodigo = (CODIGO_JS + fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8')
     + Object.values(JSON.parse(fs.readFileSync(path.join(RAIZ, 'i18n/es.json'), 'utf8'))).join(' ')).match(/\p{Extended_Pictographic}/gu) || [];
   comprobar(emojisCodigo.length === 0, `sin emojis en ninguna pantalla de la web (${emojisCodigo.join(' ') || 'ninguno'})`, 'I4');
   const w1 = await p.evaluate(() => {
@@ -2968,7 +2970,7 @@ if (corre('C')) {
     return { ctx, reqs };
   };
   const ARCH = (f) => fs.readFileSync(path.join(RAIZ, f), 'utf8');
-  const indexHtml = ARCH('index.html'), appJs = ARCH('app.js'), swJs = ARCH('sw.js');
+  const indexHtml = ARCH('index.html'), appJs = CODIGO_JS, swJs = ARCH('sw.js');
   const raizRepo = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
   // X131 (F1): la previa de index.html solo lleva direcciones de imagen válidas, y sus portadas se ven (no «imagen rota») mientras llegan los datos
   {
@@ -3058,8 +3060,8 @@ if (corre('C')) {
     await listoN9(p2); await p2.click('#secMejor'); await p2.waitForTimeout(500);
     const b = await p2.evaluate(() => estado.orden); await c2.close();
     comprobar(a.orden === 'mejor' && (!a.sop || a.n >= 1) && b === 'mejor', `N9.94 (F7): al cambiar de sección con View Transitions (${a.sop ? 'soportadas' : 'no soportadas aquí'}) se usó ${a.n} vez/veces y sin ellas la sección cambia igual (${b})`, 'X137');
-    comprobar(/const VERSION = "v(1[3-9]|[2-9]\d)"/.test(swJs) && /app\\\.js\|styles\\\.css/.test(swJs) && /stale-while-revalidate/.test(swJs) && /<script src="app\.js\?v=[0-9a-f]{8}"/.test(indexHtml) && /href="styles\.css\?v=[0-9a-f]{8}"/.test(indexHtml),
-      'N9.94 (F8): sw.js (v13 o más) sirve el cascarón de lo guardado y actualiza detrás, e index.html pide app.js?v=<hash> y styles.css?v=<hash>', 'X137');
+    comprobar(/const VERSION = "v(1[3-9]|[2-9]\d)"/.test(swJs) && /js\\\/\[\\w-\]\+\\\.js\|styles\\\.css/.test(swJs) && /stale-while-revalidate/.test(swJs) && /<script src="js\/01-base\.js\?v=[0-9a-f]{8}"/.test(indexHtml) && /href="styles\.css\?v=[0-9a-f]{8}"/.test(indexHtml),
+      'N9.94 (F8): sw.js (v13 o más) sirve el cascarón de lo guardado y actualiza detrás, e index.html pide js/<tema>.js?v=<hash> y styles.css?v=<hash>', 'X137');
   }
   // X138 (N9.24): borde de campos ≥ 3:1 (WCAG 1.4.11), claro y oscuro; panel de filtros: lo de detrás no recibe el foco y al cerrar vuelve al botón; Tab cierra las sugerencias
   {

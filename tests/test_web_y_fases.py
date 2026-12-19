@@ -354,17 +354,19 @@ def test_la_previa_de_index_no_lleva_direcciones_abreviadas(tmp_path, monkeypatc
     assert 'class="t-estilo"' in html and "fantasma" in html          # F4: la previa mide lo mismo que la pantalla final
 
 
-def test_versionar_shell_pone_el_hash_de_app_y_estilos(tmp_path):
-    """N9.94 (F8): index.html pide app.js?v=<hash> y styles.css?v=<hash> (el service worker puede servir la página guardada sin mezclar versiones)."""
+def test_versionar_shell_pone_el_hash_de_los_scripts_y_estilos(tmp_path):
+    """N9.94 (F8) y N9.110: index.html pide js/<tema>.js?v=<hash> y styles.css?v=<hash> (el service worker puede servir la página guardada sin mezclar versiones)."""
     from scraper import web
-    (tmp_path / "app.js").write_text("a", encoding="utf-8")
+    (tmp_path / "js").mkdir()
+    (tmp_path / "js/01-base.js").write_text("a", encoding="utf-8")
+    (tmp_path / "js/02-ficha.js").write_text("c", encoding="utf-8")
     (tmp_path / "styles.css").write_text("b", encoding="utf-8")
-    (tmp_path / "index.html").write_text('<link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>', encoding="utf-8")
+    (tmp_path / "index.html").write_text('<link rel="stylesheet" href="styles.css"><script src="js/01-base.js" defer></script><script src="js/02-ficha.js" defer></script>', encoding="utf-8")
     web._versionar_shell(str(tmp_path))
     h = (tmp_path / "index.html").read_text(encoding="utf-8")
-    assert re.search(r'href="styles\.css\?v=[0-9a-f]{8}"', h) and re.search(r'src="app\.js\?v=[0-9a-f]{8}"', h)
+    assert re.search(r'href="styles\.css\?v=[0-9a-f]{8}"', h) and re.search(r'src="js/01-base\.js\?v=[0-9a-f]{8}"', h) and re.search(r'src="js/02-ficha\.js\?v=[0-9a-f]{8}"', h)
     web._versionar_shell(str(tmp_path))                                  # repetirlo no cambia nada
     assert (tmp_path / "index.html").read_text(encoding="utf-8") == h
-    (tmp_path / "app.js").write_text("otro", encoding="utf-8")
+    (tmp_path / "js/01-base.js").write_text("otro", encoding="utf-8")
     web._versionar_shell(str(tmp_path))
-    assert (tmp_path / "index.html").read_text(encoding="utf-8") != h and h.count("?v=") == 2
+    assert (tmp_path / "index.html").read_text(encoding="utf-8") != h and h.count("?v=") == 3

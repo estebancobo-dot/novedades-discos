@@ -38,7 +38,7 @@ def regenerar_previa():
 
 
 def _versionar_shell(base: str) -> None:
-    """N9.94 (F8): app.js y styles.css llevan en index.html su versión por contenido (app.js?v=<hash>). GitHub Pages no deja cambiar cabeceras;
+    """N9.94 (F8): los scripts site/js/*.js (N9.110) y styles.css llevan en index.html su versión por contenido (?v=<hash>). GitHub Pages no deja cambiar cabeceras;
     así el service worker puede servir index.html «de lo guardado y actualizar detrás» sin que una página vieja pida un app.js nuevo:
     cada index.html pide exactamente los archivos con los que se publicó."""
     import hashlib
@@ -47,12 +47,13 @@ def _versionar_shell(base: str) -> None:
         return
     with open(p, encoding="utf-8") as f:
         html = f.read()
-    nuevo = html
-    for nombre, patron in (("app.js", r'(<script src=")app\.js(?:\?v=[0-9a-f]+)?(")'), ("styles.css", r'(<link rel="stylesheet" href=")styles\.css(?:\?v=[0-9a-f]+)?(")')):
-        f = os.path.join(base, nombre)
-        if os.path.exists(f):
-            h = hashlib.sha1(open(f, "rb").read()).hexdigest()[:8]
-            nuevo = re.sub(patron, lambda m: f"{m.group(1)}{nombre}?v={h}{m.group(2)}", nuevo)
+    def con_hash(m):
+        f = os.path.join(base, m.group("ruta"))
+        if not os.path.exists(f):
+            return m.group(0)
+        return f'{m.group("ini")}{m.group("ruta")}?v={hashlib.sha1(open(f, "rb").read()).hexdigest()[:8]}{m.group("fin")}'
+    nuevo = re.sub(r'(?P<ini><script src=")(?P<ruta>js/[\w.-]+\.js)(?:\?v=[0-9a-f]+)?(?P<fin>")', con_hash, html)
+    nuevo = re.sub(r'(?P<ini><link rel="stylesheet" href=")(?P<ruta>styles\.css)(?:\?v=[0-9a-f]+)?(?P<fin>")', con_hash, nuevo)
     if nuevo != html:
         with open(p, "w", encoding="utf-8") as f:
             f.write(nuevo)
