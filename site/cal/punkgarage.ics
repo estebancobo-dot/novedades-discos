@@ -348,14 +348,6 @@ SUMMARY:Destroy Boys – Foie Gras
 DESCRIPTION:Epitaph
 END:VEVENT
 BEGIN:VEVENT
-UID:let-it-be-so@novedades-discos
-DTSTAMP:20261214T000000Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
-SUMMARY:Завтра не предусмотрено – Да пусть будет так (Let it be so)
-DESCRIPTION:
-END:VEVENT
-BEGIN:VEVENT
 UID:cyco-miko-my-personal-revolution@novedades-discos
 DTSTAMP:20261214T000000Z
 DTSTART;VALUE=DATE:20270212

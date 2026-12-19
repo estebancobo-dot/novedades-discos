@@ -1612,14 +1612,6 @@ SUMMARY:Cloudy June – Berlin Melancholia
 DESCRIPTION:Cloudy June under exclusive license to Nettwerk Music Group Inc.
 END:VEVENT
 BEGIN:VEVENT
-UID:let-it-be-so@novedades-discos
-DTSTAMP:20261214T000000Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
-SUMMARY:Завтра не предусмотрено – Да пусть будет так (Let it be so)
-DESCRIPTION:
-END:VEVENT
-BEGIN:VEVENT
 UID:stephen-wilson-jr-impressi-n-of-a-human-children-of-the-c-rnerman@novedades-discos
 DTSTAMP:20261214T000000Z
 DTSTART;VALUE=DATE:20261225
