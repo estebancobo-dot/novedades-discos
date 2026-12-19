@@ -364,9 +364,38 @@ def _huella_entradas(config: dict, rutas: dict, version: str, ventana) -> str:
                 json.dumps(ventana))
 
 
+def depurar_guardados(config) -> int:
+    """N9.108/N9.107: sin candidatos (solo viven en la caché de Actions, no en `datos`) no se puede reclasificar, pero sí aplicar a los discos ya
+    guardados las reglas de descarte que no necesitan reclasificar: alfabeto no latino y identificador de menos de 3 caracteres.
+    Devuelve cuántos quita."""
+    datos_io.preparar(config, "clasificar_2")
+    discos = datos_io.leer(config, "disco")
+    tope = (config.get("reglas") or {}).get("max_no_latino")
+    tope = float(tope) if tope is not None else None
+    quedan, fuera = [], []
+    for d in discos:
+        motivo = ""
+        if len(str(d.get("id", ""))) < 3:
+            motivo = "identificador demasiado corto (alfabeto no latino)"
+        elif tope is not None and fraccion_no_latina(f"{d['artista']} {d['titulo']}") > tope:
+            motivo = "alfabeto no latino (no es un disco en inglés)"
+        (fuera if motivo else quedan).append((d, motivo))
+    if fuera:
+        descartados = datos_io.leer(config, "descartado", [])
+        descartados += [{"artista": d["artista"], "titulo": d["titulo"], "motivo": "clasificación: " + m} for d, m in fuera]
+        datos_io.escribir(config, "disco", [d for d, _ in quedan])
+        datos_io.escribir(config, "descartado", sorted(descartados, key=lambda x: x["motivo"]))
+    datos_io.terminar(config, "clasificar_2")
+    print(f"Depuración de los discos guardados (sin candidatos): {len(fuera)} fuera, {len(quedan)} se quedan.")
+    return len(fuera)
+
+
 def main():
     config = cargar_config()
     rutas = config["rutas"]
+    if not datos_io.existe(config, "candidato") and datos_io.existe(config, "disco"):
+        depurar_guardados(config)          # sin candidatos no hay reclasificación posible; se limpia lo ya guardado
+        return
     datos_io.preparar(config, "clasificar")       # N9.102-P4: contrato (lee candidatos del almacén)
     tax_datos = cargar_yaml(rutas["taxonomia"])
     tax = Taxonomia(tax_datos)
