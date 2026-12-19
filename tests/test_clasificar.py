@@ -285,3 +285,18 @@ def test_rnb_y_rhythm_and_blues_dan_soul_blues():
     tax = Taxonomia(cargar_yaml("data/taxonomia.yaml"))
     assert "soul-blues" in tax.alias.get("r and b", set())
     assert "soul-blues" in tax.alias.get("rhythm and blues", set())
+
+
+def test_descarte_sin_datos_distinto_de_no_es_nuestro_y_se_reintenta():
+    """N9.103-4.10: mismo disco de fuente mixta: sin etiquetas → «sin datos»; con etiquetas ajenas → «no es nuestro»; al llegar
+    etiquetas de la taxonomía ya no se descarta (el motivo sale del resultado de clasificar_disco, que se rehace cada pasada)."""
+    from collections import Counter
+    from scraper.clasificar import MOTIVO_NO_NUESTRO, MOTIVO_SIN_DATOS, Taxonomia, clasificar_disco, motivo_fuente_mixta_sin_subgenero
+    from scraper.config import cargar_yaml
+    from tests.conftest import RAIZ
+    tax = Taxonomia(cargar_yaml(f"{RAIZ}/data/taxonomia.yaml"))
+    def r(**kw):
+        return clasificar_disco({"artista": "A", "titulo": "B", **kw}, tax, {}, Counter(), {})
+    assert motivo_fuente_mixta_sin_subgenero(r()) == MOTIVO_SIN_DATOS
+    assert motivo_fuente_mixta_sin_subgenero(r(etiquetas_originales=["k-pop", "hip hop"])) == MOTIVO_NO_NUESTRO
+    assert r(etiquetas_originales=["death metal"])["subgeneros"]

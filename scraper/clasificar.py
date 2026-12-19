@@ -192,6 +192,16 @@ def _sin_genero_ajeno(d: dict, tax: Taxonomia, r: dict) -> bool:
     return r["familias_genericas"] != [] or not any(o != "fuente" for _, o in etiquetas_de(d, tax))
 
 
+MOTIVO_SIN_DATOS = "clasificación: sin datos aún (fuente mixta y ninguna etiqueta; se reintenta al llegar etiquetas)"
+MOTIVO_NO_NUESTRO = "clasificación: fuente mixta y ningún subgénero de la taxonomía"
+
+
+def motivo_fuente_mixta_sin_subgenero(r: dict) -> str:
+    """N9.103-4.10: un disco de fuente mixta sin ninguna etiqueta es «sin datos» (puede entrar cuando lleguen etiquetas: clasificar
+    se rehace entero desde los candidatos en cada pasada); con etiquetas que no apuntan a nuestra taxonomía es «no es nuestro»."""
+    return MOTIVO_SIN_DATOS if r.get("motivo_sin_subgenero") == "sin_etiquetas" else MOTIVO_NO_NUESTRO
+
+
 def clasificar_disco(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter, ejemplo: dict) -> dict:
     """Decide los subgéneros de un disco (modelo «puntos»). Además de la decisión devuelve su rastro (N9.102-2.3):
     `evidencia` (qué etiqueta, de qué fuente, con qué peso y a qué subgénero apunta) y `motivo_sin_subgenero`."""
@@ -516,7 +526,7 @@ def main():
             elif not subs and por_defecto and _sin_genero_ajeno(d, tax, r):
                 familias = por_defecto                    # sin ninguna etiqueta de género: la de la fuente
             elif not subs:
-                motivo = "clasificación: fuente mixta y ningún subgénero de la taxonomía"
+                motivo = motivo_fuente_mixta_sin_subgenero(r)
             elif all(tax.sub[s]["frontera"] for s in subs):
                 motivo = "clasificación: solo subgéneros frontera y fuente mixta"
         if not familias and not motivo:
@@ -560,7 +570,8 @@ def main():
     estado_nuevo = _leer_json_o(estado_p, {})
     estado_nuevo["clasificacion"] = {"version_reglas": version, "huella": huella, "candidatos": _sha(datos_io.huella(config, "candidato")),
                                      "fecha": hoy, "discos": len(quedan), "cambian_subgenero_segunda_pasada": cambian,
-                                     "etiquetas_pendientes": sum(1 for v in mapeo.values() if v["subgenero"] == "pendiente")}
+                                     "etiquetas_pendientes": sum(1 for v in mapeo.values() if v["subgenero"] == "pendiente"),
+                                     "descartes_por_motivo": dict(Counter(x["motivo"] for x in descartados if x["motivo"].startswith("clasificación:")))}
     guardar_json(estado_p, estado_nuevo, ensure_ascii=False, indent=1)
     if cambian is not None:
         print(f"Segunda pasada: {cambian} discos cambian de subgénero")
