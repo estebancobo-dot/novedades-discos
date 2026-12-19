@@ -2208,7 +2208,9 @@ async function abrirFicha(id) {
     // (si se cerró para ir a otra lista o a un artista, esa pantalla empieza arriba)
     const alUltimo = () => { if (tocado || $("#ficha").open || urlEstado() !== LISTA_AL_ABRIR) return;
       const c = [...document.querySelectorAll("#contenido [data-id]")].find(x => x.dataset.id === vistoId);
-      if (c) c.scrollIntoView({ block: "center" }); };
+      // N9.113: solo se recoloca si el disco quedó fuera de la pantalla; si ya se ve (aunque sea en parte: lo tocaron ahí), la lista no se mueve (antes saltaba hasta 355 px al cerrar)
+      if (c) { const r = c.getBoundingClientRect(), tope = document.querySelector(".cab")?.getBoundingClientRect().bottom || 0;
+        if (r.bottom < Math.max(0, tope) + 40 || r.top > innerHeight - 40) c.scrollIntoView({ block: "center" }); } };
     alUltimo(); for (const ms of [60, 250]) setTimeout(alUltimo, ms);
     if (FOCO_ORIGEN) { FOCO_ORIGEN = false;          // N9.22: el foco vuelve a la tarjeta o fila que abrió la ficha (el listado se repinta al cerrar, el navegador no sabe a cuál)
       const enfocar = () => { if ($("#ficha").open) return; const c = [...document.querySelectorAll("#contenido [data-id]")].find(x => x.dataset.id === vistoId);
@@ -2488,7 +2490,11 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
       if ($("#ficha").open && !location.hash.includes("disco=")) { FICHA_EN_HISTORIAL = false; $("#ficha").close(); return; }
       // X6: «Atrás» vuelve a la sección o página anterior (y reabre la ficha si se venía de ella)
       PASOS = Math.max(0, (e.state && e.state.app) || 0);
-      leerURL(); $("#q").value = estado.q; conTransicion(actualizar);
+      // N9.113: «atrás» que solo cierra la ficha (la dirección de la lista no cambió) NO repinta: antes se tiraba la lista entera y se rehacía con la primera tanda
+      // (99 → 30 tarjetas, scroll a 0 y otra vez abajo: un destello de ~400 ms al cerrar con el botón o el gesto de atrás)
+      const antes = urlEstado(); leerURL();
+      const igual = urlEstado() === antes && $("#contenido").childElementCount && !$("#contenido[aria-busy]") && VISTAS.actual?.ok;
+      $("#q").value = estado.q; if (!igual) conTransicion(actualizar);
       const h = location.hash.match(/disco=([^&]+)/);
       if (h && !$("#ficha").open) { FICHA_EN_HISTORIAL = true; abrirFicha(decodeURIComponent(h[1])); }
     });
