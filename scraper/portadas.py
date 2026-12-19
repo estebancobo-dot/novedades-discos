@@ -211,7 +211,8 @@ def fuente_pequena(portada: str | None, deezer: dict | None) -> str | None:
 
 
 def nombre_propia(fuente: str) -> str:
-    return hashlib.sha1(fuente.encode()).hexdigest()[:16]
+    # 14-dic: «v2» = copias de 400 px (las de 250 px se veían borrosas en móviles de alta densidad); al cambiar la etiqueta se rehacen todas
+    return hashlib.sha1((fuente + "|v2").encode()).hexdigest()[:16]
 
 
 def ruta_propia(fuente: str | None) -> str | None:

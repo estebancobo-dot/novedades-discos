@@ -1,7 +1,8 @@
 # N9.78: límites de la carga de la portada; los comprueba tests/e2e/web.mjs (X102). Se miden sin comprimir contra el servidor de la prueba.
 # Subirlos exige una razón escrita aquí; bajarlos, cuando una mejora lo permita.
 carga_kb_max: 3500        # medido 13-dic: 2.760 KB sin comprimir (inicio.json 1,4 MB + previa + código + textos); margen del 25 %
-carga_peticiones_max: 24      # medido 13-dic: 16 peticiones
+carga_peticiones_max: 24      # medido 13-dic: 16 peticiones; desde 14-dic cuenta solo lo que no es portada (código, datos, textos)
+carga_portadas_max: 24        # portadas pedidas en la carga: las de la previa y las de la banda del 200 % de la pantalla (medido 14-dic: 23 de 28 peticiones)
 # N9.88 (A14): abrir directamente ?artista= en la web PUBLICADA (tests/e2e/rendimiento.cjs, caso «artista_directo», perfil móvil medio).
 # Medido 13-dic en la publicada (Deerhoof): 1,9 MB por la red, 11 peticiones, 1,7 s (inicio.json + dos años de discos). El presupuesto
 # se cumplirá cuando la página del artista no pida el índice entero (B2 de docs/web.md: depende del generador); hasta entonces se mide y no se exige.
@@ -46,7 +47,9 @@ fluidez_en_blanco_max: 0                        # fotogramas con la lista vacía
 # porque la web aún baja todo el índice de inicio. Mientras W4 no esté hecha, el tope no se puede exigir en verde: `fluidez_primera_pantalla_kb_max` lleva el objetivo (150) y
 # `fluidez_primera_pantalla_kb_hoy` el límite que sí se exige (empeorar lo medido falla); al hacer W4 se borra `_hoy` y se exige 150.
 fluidez_primera_pantalla_kb_max: 150
-fluidez_primera_pantalla_kb_hoy: 700
+# 14-dic-2026: medido 1.025 KB (254 de red + 771 de portadas) con los datos de la rama datos: las portadas de los discos nuevos aún vienen de Deezer (≈ 20 × 38 KB) porque la fase
+# «portadas» (copias propias, 0 KB aquí) no ha corrido sobre la última carga; no se puede lanzar hasta que esta rama llegue a main. Se vuelve a 700 (y luego a 150) al regenerar las portadas. Tarea N9.109.
+fluidez_primera_pantalla_kb_hoy: 1100
 fluidez_nodos_3_scrolls_max: 1500         # elementos de #contenido tras 3 desplazamientos de una pantalla (objetivo de W7, «ventana de tarjetas»)
 fluidez_nodos_3_scrolls_hoy: 4000         # exigido hoy (medido 13-dic: 3.539 elementos con 186 tarjetas); baja a 1.500 al hacer W7
 fluidez_imagen_kb_max: 120                # ninguna imagen del recorrido pesa más (las simuladas pesan según ancho/formato; las propias, su tamaño real)

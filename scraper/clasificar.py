@@ -22,7 +22,7 @@ from . import datos_io
 from .config import cargar_config, cargar_yaml, ruta
 from .http import guardar_json
 from .consolidar import ampliaciones, motivo_no_nuevo, unir_duplicados
-from .util import normalizar
+from .util import fraccion_no_latina, normalizar
 
 # N9.102-2.5: pesos, umbrales y demás política viven en data/clasificacion.yaml (nada de cifras en el código).
 RUTA_POLITICA = "data/clasificacion.yaml"
@@ -364,9 +364,51 @@ def _huella_entradas(config: dict, rutas: dict, version: str, ventana) -> str:
                 json.dumps(ventana))
 
 
+def depurar_guardados(config) -> int:
+    """N9.108/N9.107: sin candidatos (solo viven en la caché de Actions, no en `datos`) no se puede reclasificar, pero sí aplicar a los discos ya
+    guardados las reglas de descarte que no necesitan reclasificar: alfabeto no latino y identificador de menos de 3 caracteres.
+    Devuelve cuántos quita."""
+    datos_io.preparar(config, "clasificar_2")
+    discos = datos_io.leer(config, "disco")
+    tope = (config.get("reglas") or {}).get("max_no_latino")
+    tope = float(tope) if tope is not None else None
+    quedan, fuera = [], []
+    for d in discos:
+        motivo = ""
+        if len(str(d.get("id", ""))) < 3:
+            motivo = "identificador demasiado corto (alfabeto no latino)"
+        elif tope is not None and fraccion_no_latina(f"{d['artista']} {d['titulo']}") > tope:
+            motivo = "alfabeto no latino (no es un disco en inglés)"
+        (fuera if motivo else quedan).append((d, motivo))
+    # un mismo id dos veces (p. ej. «Afton Wolfe» + «& the Snake Hunters…» frente a «Afton Wolfe and The Snake Hunters»): queda la fila con el artista más
+    # completo (el corte en «&» es el fallo conocido) y, a igualdad, la que tiene más campos rellenos
+    por_id: dict = {}
+    for d, _ in quedan:
+        por_id.setdefault(d["id"], []).append(d)
+    for rep in (v for v in por_id.values() if len(v) > 1):
+        mejor = max(rep, key=lambda x: (len(x["artista"]), sum(1 for v in x.values() if v not in (None, "", [], {}))))
+        for d in rep:
+            if d is not mejor:
+                quedan = [(q, m) for q, m in quedan if q is not d]
+                fuera.append((d, "duplicado (mismo identificador)"))
+    if fuera:
+        descartados = datos_io.leer(config, "descartado", [])
+        descartados += [{"artista": d["artista"], "titulo": d["titulo"], "motivo": "clasificación: " + m} for d, m in fuera]
+        datos_io.escribir(config, "disco", [d for d, _ in quedan])
+        datos_io.escribir(config, "descartado", sorted(descartados, key=lambda x: x["motivo"]))
+    datos_io.terminar(config, "clasificar_2")
+    print(f"Depuración de los discos guardados (sin candidatos): {len(fuera)} fuera, {len(quedan)} se quedan.")
+    return len(fuera)
+
+
 def main():
     config = cargar_config()
     rutas = config["rutas"]
+    n_cand, n_disc = datos_io.cuantas(config, "candidato"), datos_io.cuantas(config, "disco")
+    print(f"Filas guardadas: {n_cand} candidatos, {n_disc} discos ({datos_io.ruta_db(config)}).")
+    if n_cand == 0 and n_disc > 0:
+        depurar_guardados(config)          # sin candidatos no hay reclasificación posible; se limpia lo ya guardado
+        return
     datos_io.preparar(config, "clasificar")       # N9.102-P4: contrato (lee candidatos del almacén)
     tax_datos = cargar_yaml(rutas["taxonomia"])
     tax = Taxonomia(tax_datos)
@@ -400,8 +442,12 @@ def main():
     ampliadas = ampliaciones(discos, int(cons.get("dias_minimos_ampliacion", 30)), equivalentes) \
         if cons.get("descartar_ampliaciones", True) else {}
     nuevos = []
+    max_no_latino = (config.get("reglas") or {}).get("max_no_latino")
+    max_no_latino = float(max_no_latino) if max_no_latino is not None else None
     for i, d in enumerate(discos):
         motivo = ampliadas.get(i) or motivo_no_nuevo(d, cons)
+        if not motivo and max_no_latino is not None and fraccion_no_latina(f"{d['artista']} {d['titulo']}") > max_no_latino:
+            motivo = "alfabeto no latino (no es un disco en inglés)"       # N9.107: también aquí, para limpiar lo que ya estaba guardado
         if motivo:
             descartados.append({"artista": d["artista"], "titulo": d["titulo"], "motivo": "clasificación: " + motivo,
                                 "fuentes": [x["id"] for x in d["fuentes"]], "fecha": d["fecha"]})

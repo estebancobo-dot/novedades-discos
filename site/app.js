@@ -367,13 +367,20 @@ function pedirPortada(im) {
 function soltarPortada(im) {        // salió de la banda a medio bajar: se cancela (quitar src aborta la petición)
   if (im.dataset.cargando && !im.complete) { delete im.dataset.cargando; im.removeAttribute("srcset"); im.removeAttribute("src"); }
 }
-const OBSERVADOR_PORTADAS = "IntersectionObserver" in window ? new IntersectionObserver(es => {
+const crearObservadorPortadas = margen => new IntersectionObserver(es => {
   for (const e of es) {
     const im = e.target;
     if (e.isIntersecting) { if (im.dataset.src !== undefined && !ESPERANDO.has(im) && !(im.dataset.cargando)) ESPERANDO.set(im, setTimeout(() => { ESPERANDO.delete(im); pedirPortada(im); }, ESPERA_PORTADA)); }
     else { clearTimeout(ESPERANDO.get(im)); ESPERANDO.delete(im); soltarPortada(im); }
   }
-}, { rootMargin: "200% 0px" }) : null;
+}, { rootMargin: margen });
+// N9.109: en la carga solo se piden las portadas de lo que se ve (banda del 30 %: la primera pantalla pesaba 1.025 KB con la banda ancha); cuando la página ha terminado
+// de cargar y pasa un segundo se amplía a la banda ancha del 200 % (N9.91) para que el desplazamiento siga encontrando las portadas ya pedidas
+let OBSERVADOR_PORTADAS = "IntersectionObserver" in window ? crearObservadorPortadas("30% 0px") : null;
+if (OBSERVADOR_PORTADAS) addEventListener("load", () => setTimeout(() => {
+  const viejo = OBSERVADOR_PORTADAS; OBSERVADOR_PORTADAS = crearObservadorPortadas("200% 0px"); viejo.disconnect();
+  document.querySelectorAll("img[data-src]").forEach(im => OBSERVADOR_PORTADAS.observe(im));
+}, 1000), { once: true });
 function registrarPortadas(raiz) {
   const ims = raiz.matches?.("img[data-src]") ? [raiz] : raiz.querySelectorAll ? raiz.querySelectorAll("img[data-src]") : [];
   for (const im of ims) { if (OBSERVADOR_PORTADAS) OBSERVADOR_PORTADAS.observe(im); else pedirPortada(im); }
@@ -1158,7 +1165,7 @@ function conFoco(fn) {
 // N9.88 (A9/A10): foto, fans y enlaces externos por artista (también con homónimos)
 const inicialArtista = n => ([...String(n).trim().replace(/^the\s+/i, "")][0] || "?").toUpperCase();
 const monogramaArtista = nombre => `<span class="a-mono" aria-hidden="true">${esc(inicialArtista(nombre))}</span>`;       // N9.99: sin foto (11 % de los artistas) o si no carga, la inicial en un círculo, nunca un hueco
-const fotoArtista = (dz, nombre) => dz ? `<a class="a-foto" href="https://www.deezer.com/artist/${enc(dz.id)}" target="_blank" rel="noopener" title="${esc(t("artista.foto_tip"))}"><img src="https://api.deezer.com/artist/${enc(dz.id)}/image?size=medium" alt="${esc(t("artista.foto_alt", { nombre }))}" width="96" height="96" loading="lazy" referrerpolicy="no-referrer" data-ini="${esc(inicialArtista(nombre))}" onerror="const q=this.parentElement;q.removeAttribute('href');q.removeAttribute('title');q.className='a-mono';q.setAttribute('aria-hidden','true');q.textContent=this.dataset.ini"></a>` : monogramaArtista(nombre);
+const fotoArtista = (dz, nombre) => dz ? `<a class="a-foto" href="https://www.deezer.com/artist/${enc(dz.id)}" target="_blank" rel="noopener" title="${esc(t("artista.foto_tip"))}"><img src="https://api.deezer.com/artist/${enc(dz.id)}/image?size=big" alt="${esc(t("artista.foto_alt", { nombre }))}" width="120" height="120" loading="lazy" referrerpolicy="no-referrer" data-ini="${esc(inicialArtista(nombre))}" onerror="const q=this.parentElement;q.removeAttribute('href');q.removeAttribute('title');q.className='a-mono';q.setAttribute('aria-hidden','true');q.textContent=this.dataset.ini"></a>` : monogramaArtista(nombre);
 const fansArtista = dz => dz && dz.fans > 0 ? ` · <span class="a-fans" title="${esc(t("artista.fans_tip"))}">${t("artista.fans", { n: FMT.num.format(dz.fans) })}</span>` : "";
 // N9.99: enlaces del artista: MusicBrainz, Bandcamp (si el dato llega), Deezer y el lugar en el mapa (búsqueda en OpenStreetMap: no hay coordenadas), más búsquedas en otras webs que abre la persona
 function enlacesArtista(a, extra = "", nombre = "") {
@@ -1201,10 +1208,10 @@ function pintarArtista(lista, main) {
       <button class="b-seguir b-compartir" id="aCompartir">${t("ficha.compartir")}</button></div>
     ${enlacesArtista(unico, avisar)}</div>
     <div class="a-der">${fichaArtista(unico)}${resumenArtista(ds, homonimos)}
+    ${dzA ? `<div class="reproductor"><button class="b-escuchar" id="aEscuchar">${t("artista.escuchar_aqui")}</button></div>` : ""}</div></section>
     ${cargada && info && info.parecidos?.length ? `<div class="a-parecidos" data-seccion="a-parecidos"><p class="aviso">${t("artista.parecidos")}</p>
       <div class="chips">${info.parecidos.map(x => `<button class="chip chip-sm" data-ir-artista="${esc(x.n)}">${esc(x.n)}</button>`).join("")}</div>
       <p class="aviso">${t("artista.parecidos_fuente")}</p></div>` : ""}
-    ${dzA ? `<div class="reproductor"><button class="b-escuchar" id="aEscuchar">${t("artista.escuchar_aqui")}</button></div>` : ""}</div></section>
     ${sinMbid ? `<p class="aviso a-sin-mb" data-seccion="a-sin-mb">${t("artista.sin_mbid")} <a href="https://musicbrainz.org/search?type=artist&query=${enc(nombre)}" target="_blank" rel="noopener">${t("artista.buscar_mb")}</a></p>` : ""}
     ${falloFicha ? `<p class="aviso a-sin-mb" data-seccion="a-ficha-error" role="status">${t("artista.ficha_error")} <button class="chip chip-sm" data-reintentar-ficha>${t("estado.reintentar")}</button></p>` : ""}`;
   const bloque = (titulo, lista2, clave, omitir = new Set()) => {
@@ -1279,7 +1286,7 @@ function rejillaFama(ds) {
   const vis = ds.slice(0, n), resto = ds.slice(n);
   return `<div class="rejilla">${vis.map(tarjeta).join("")}</div>` + (resto.length
     ? `<button class="mas menos-conocidos" aria-expanded="false">${t("inicio.menos_conocidos", { n: resto.length })}</button>
-       <div class="rejilla" hidden>${resto.map(tarjeta).join("")}</div>` : "");
+       <div class="rejilla" hidden><template>${resto.map(tarjeta).join("")}</template></div>` : "");
 }
 
 function conectarMas() {
@@ -2233,7 +2240,7 @@ function eventos() {
   $("#contenido").addEventListener("mouseover", precargarFicha, { passive: true });
   $("#contenido").addEventListener("click", e => {
     const mc = e.target.closest(".menos-conocidos");
-    if (mc) { const r = mc.nextElementSibling; r.hidden = !r.hidden; mc.setAttribute("aria-expanded", String(!r.hidden)); return; }
+    if (mc) { const r = mc.nextElementSibling; const tp = r.querySelector(":scope > template"); if (tp) { r.innerHTML = tp.innerHTML; } r.hidden = !r.hidden; mc.setAttribute("aria-expanded", String(!r.hidden)); return; }
     const v = e.target.closest(".ver-todo");
     if (v) { e.preventDefault(); Object.assign(estado, JSON.parse(v.dataset.ver), { tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); return; }
     const ir = e.target.closest("[data-ir-artista]"); if (ir) { irArtista(ir.dataset.irArtista); return; }

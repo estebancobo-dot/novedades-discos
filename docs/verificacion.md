@@ -51,7 +51,7 @@ Comprobado contra **la web publicada**. ✓ = el cambio está ahí; ✗ = todav�
 | N9.88 | ✓ | Artista que no existe: mensaje propio, no el de filtros (A3) |
 | N9.88 | ✓ | Artista: un solo nombre grande como título de la página (A4) |
 | N9.88 | ✓ | Artista: «En Cara A» y discografía sin discos repetidos (A7) |
-| N9.88 | ✗ | Artista: enlace a MusicBrainz junto a «Compartir» (A10) |
+| N9.88 | ✓ | Artista: enlace a MusicBrainz junto a «Compartir» (A10) |
 | N9.88 | ✓ | Artista: la dirección guarda tipo, orden y búsqueda de la discografía (A11) |
 | N9.88 | ✓ | Artista con 100 discos: aviso del tope de MusicBrainz (A12) |
 | N9.88 | ✓ | Escritorio: página del artista a 1040 px con cabecera en dos columnas (A13) |
