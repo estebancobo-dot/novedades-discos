@@ -19,14 +19,14 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | procesos | 15 | 4 | 2 | 0 | 3 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 2 | 1 | 1 | 0 | 0 |
-| validacion | 4 | 0 | 1 | 0 | 0 |
-| web | 231 | 2 | 3 | 0 | 5 |
+| validacion | 5 | 0 | 0 | 0 | 0 |
+| web | 232 | 2 | 2 | 0 | 5 |
 
-**Total: 330 requisitos** · cumplen 293 · aviso 12 · no cumplen 12 · sin datos 0 · sin comprobación 13
+**Total: 330 requisitos** · cumplen 295 · aviso 12 · no cumplen 10 · sin datos 0 · sin comprobación 13
 
-**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 143 (🔴 2, 🟡 2) · vigila 175 (🔴 10, 🟡 10) · info 12 (🔴 0, 🟡 0)
+**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 143 (🔴 1, 🟡 2) · vigila 175 (🔴 9, 🟡 10) · info 12 (🔴 0, 🟡 0)
 
-Requisitos que bloquean y hoy no cumplen: R39 (fallo), L3 (aviso), L5 (aviso), U10 (fallo)
+Requisitos que bloquean y hoy no cumplen: C1 (fallo), L3 (aviso), L5 (aviso)
 
 ## Comprobaciones que fallan o avisan
 
@@ -38,8 +38,7 @@ Requisitos que bloquean y hoy no cumplen: R39 (fallo), L3 (aviso), L5 (aviso), U
     - Andy Hedges – The Westerner: le falta americana
     - Saint Agnes – Your God Fearing Days are About to Begin: le falta blues-rock; sobra traditional-country
     - 38 Special – Milestone: le falta southern-rock
-- 🔴 **tamano_ficheros**: el fichero más grande ocupa el 158 % de 50 MiB (aviso 70 %, fallo 95 %) — 158.1
-    - data/almacen_datos.db: 79.1 MiB (158 % del aviso de GitHub)
+- 🔴 **tamano_ficheros**: el fichero más grande ocupa el 131 % de 50 MiB (aviso 70 %, fallo 95 %) — 130.9
     - data/discos.json: 65.4 MiB (131 % del aviso de GitHub)
     - data/novedades.db: 62.1 MiB (124 % del aviso de GitHub)
 - 🔴 **frescura_fuente**: fuentes activas que llevan mucho más de su cadencia sin aportar nada (fallo: obsoletas, más de 180 días) — 8
@@ -53,12 +52,12 @@ Requisitos que bloquean y hoy no cumplen: R39 (fallo), L3 (aviso), L5 (aviso), U
     - heavyharmonies: robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/newcds.cgi
     - hh_mejores: robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/2019best.cg
 - 🔴 **resenas_cobertura**: 5676 de 16936 discos publicados tienen reseña = 33.5 % (mínimo 50.0 %); tres o más: 5.6 %; por familia: blues 57.4 %; country 55.9 %; folk 46.7 %; hardrock 35.6 %; indiepop 23.7 %; metal 44.6 %; punkgarage 26.6 %; rock 23.6 %; synthdark 5.6 %; 7851 discos solo de radar = 46.4 % (máximo 40.0 %) — 33.5
-- 🔴 **rendimiento_movil**: Lighthouse móvil 89 (mínimo 90) · 2026-12-19 · LCP 3.7 s · bloqueo 10 ms · 2190 elementos — 89
-    - fecha: 2026-12-19
-    - url: https://estebancobo-dot.github.io/novedades-discos/
-    - lcp: 3.7 s
-    - tbt: 10 ms
-    - cls: 0
+- 🔴 **paginas_de_disco**: páginas de disco de 17188 (faltan 8457, sin vista previa 0, sobran 663) — 8731
+    - teph-co-heights
+    - xennon-neolopolis
+    - weeknd-hurry-up-tomorrow
+    - weeknd
+    - waeve-city-lights-sessions-live
 - 🔴 **resenas_por_mes**: % de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media — blues {'2025-01': 66.1, '2025-02': 61.0, '2025-03': 56.9, '2025-04': 59.7, '2025-05': 49.3, '2025-06': 58.3, '2025-07': 47.9, '2025-08': 64.3, '2025-09': 52.2, '2025-10': 54.5, '2025-11': 56.7, '2025-12': 64.3, '2026-01': 72.5, '2026-02': 62.5, '2026-03': 65.6, '2026-04': 43.1, '2026-05': 57.4, '2026-06': 58.9, '2026-07': 52.8, '2026-08': 56.9, '2026-09': 56.1, '2026-10': 55.6}, country {'2025-01': 64.0, '2025-02': 69.0, '2025-03': 53.8, '2025-04': 63.1, '2025-05': 62.2, '2025-06': 67.0, '2025-07': 56.1, '2025-08': 61.9, '2025-09': 69.1, '2025-10': 63.2, '2025-11': 61.6, '2025-12': 37.5, '2026-01': 53.3, '2026-02': 45.4, '2026-03': 52.2, '2026-04': 47.2, '2026-05': 47.5, '2026-06': 46.8, '2026-07': 48.9, '2026-08': 45.2, '2026-09': 60.2, '2026-10': 59.8}, folk {'2025-01': 56.1, '2025-02': 60.2, '2025-03': 45.7, '2025-04': 52.7, '2025-05': 44.2, '2025-06': 53.4, '2025-07': 44.3, '2025-08': 56.8, '2025-09': 57.0, '2025-10': 47.7, '2025-11': 37.3, '2025-12': 39.2, '2026-01': 36.6, '2026-02': 37.9, '2026-03': 50.8, '2026-04': 35.0, '2026-05': 43.9, '2026-06': 44.2, '2026-07': 46.4, '2026-08': 46.2, '2026-09': 55.5, '2026-10': 45.7}, hardrock {'2025-01': 39.3, '2025-02': 29.8, '2025-03': 39.0, '2025-04': 30.0, '2025-05': 32.5, '2025-06': 34.3, '2025-07': 45.3, '2025-08': 32.0, '2025-09': 40.3, '2025-10': 30.8, '2025-11': 36.4, '2025-12': 26.8, '2026-01': 32.2, '2026-02': 30.9, '2026-03': 49.1, '2026-04': 31.4, '2026-05': 40.9, '2026-06': 62.8, '2026-07': 28.3, '2026-08': 37.3, '2026-09': 33.8, '2026-10': 31.6}, indiepop {'2025-01': 20.6, '2025-02': 25.3, '2025-03': 25.3, '2025-04': 35.9, '2025-05': 30.2, '2025-06': 23.9, '2025-07': 26.2, '2025-08': 25.5, '2025-09': 22.8, '2025-10': 18.6, '2025-11': 22.9, '2025-12': 10.3, '2026-01': 23.7, '2026-02': 20.8, '2026-03': 21.5, '2026-04': 19.5, '2026-05': 26.9, '2026-06': 27.3, '2026-07': 31.1, '2026-08': 26.6, '2026-09': 28.8, '2026-10': 17.6}, metal {'2025-01': 52.1, '2025-02': 43.4, '2025-03': 44.9, '2025-04': 44.7, '2025-05': 46.0, '2025-06': 46.3, '2025-07': 45.4, '2025-08': 48.3, '2025-09': 39.7, '2025-10': 43.2, '2025-11': 44.7, '2025-12': 20.8, '2026-01': 43.9, '2026-02': 42.5, '2026-03': 49.3, '2026-04': 44.4, '2026-05': 46.7, '2026-06': 45.1, '2026-07': 46.3, '2026-08': 50.8, '2026-09': 47.4, '2026-10': 42.1}, punkgarage {'2025-01': 31.4, '2025-02': 35.2, '2025-03': 30.3, '2025-04': 25.3, '2025-05': 31.9, '2025-06': 26.7, '2025-07': 18.8, '2025-08': 31.9, '2025-09': 20.8, '2025-10': 18.8, '2025-11': 24.6, '2025-12': 7.8, '2026-01': 27.4, '2026-02': 23.2, '2026-03': 28.6, '2026-04': 32.6, '2026-05': 30.4, '2026-06': 27.6, '2026-07': 40.5, '2026-08': 23.8, '2026-09': 27.8, '2026-10': 20.5}, rock {'2025-01': 16.5, '2025-02': 26.0, '2025-03': 24.8, '2025-04': 29.9, '2025-05': 21.9, '2025-06': 30.4, '2025-07': 19.1, '2025-08': 28.8, '2025-09': 26.1, '2025-10': 22.7, '2025-11': 16.0, '2025-12': 7.1, '2026-01': 19.0, '2026-02': 20.4, '2026-03': 19.8, '2026-04': 21.9, '2026-05': 22.8, '2026-06': 30.6, '2026-07': 27.9, '2026-08': 28.7, '2026-09': 35.1, '2026-10': 23.8}
     - metal 2025-12: 20.8 % (media de la familia 44 %)
     - punkgarage 2025-12: 7.8 % (media de la familia 27 %)
@@ -139,7 +138,7 @@ Requisitos que bloquean y hoy no cumplen: R39 (fallo), L3 (aviso), L5 (aviso), U
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**168 peticiones** sacadas del chat · cumplidas 119 · pendientes 48 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
+**168 peticiones** sacadas del chat · cumplidas 121 · pendientes 46 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
 
 | Petición | Mensaje | Qué pediste | Estado | Requisitos que faltan |
 |---|---:|---|---|---|
@@ -153,7 +152,7 @@ Requisitos que bloquean y hoy no cumplen: R39 (fallo), L3 (aviso), L5 (aviso), U
 | Q031 | 16 | Revisar qué ofrecen AOTY, RYM, Metacritic y AllMusic, de forma automática (también 17, 26, 30 y 57) | 🔴 pendiente | P6 |
 | Q034 | 25 | Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48) | 🔴 pendiente | P9 |
 | Q038 | 32 | No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33) | 🔴 pendiente | P4 |
-| Q042 | 43 | Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad,  | 🔴 pendiente | R38, R39 |
+| Q042 | 43 | Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad,  | 🔴 pendiente | R38 |
 | Q043 | 47 | Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? | 🔴 pendiente | P9, P4 |
 | Q044 | 48 | Revisar el chat de arriba a abajo y escribir lo pedido, lo hecho y lo validado | 🔴 pendiente | P9 |
 | Q045 | 49 | Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar | 🔴 pendiente | P9 |
@@ -162,7 +161,6 @@ Requisitos que bloquean y hoy no cumplen: R39 (fallo), L3 (aviso), L5 (aviso), U
 | Q052 | 57 | Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) | 🔴 pendiente | P4, R13 |
 | Q053 | 59 | Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada | 🔴 pendiente | P4 |
 | Q054 | 62 | Web en inglés y español con selector (y el 63: cambiar el título) | 🔴 pendiente | L3, L5 |
-| Q056 | 73 | Mejoras de usabilidad en todas las secciones (listados, velocidad, filtros, detalles) y todos los requisitos e | 🔴 pendiente | U10 |
 | Q058 | 76 | Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) | 🔴 pendiente | R13 |
 | Q061 | 80 | ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensi | 🔴 pendiente | R44 |
 | Q068 | 85 | Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados | 🔴 pendiente | R47 |
@@ -173,7 +171,6 @@ Requisitos que bloquean y hoy no cumplen: R39 (fallo), L3 (aviso), L5 (aviso), U
 | Q075 | 91 | Saber el estado de las tareas: hecho, en marcha, pendiente, % acabado y cuántos días faltan | 🔴 pendiente | P11 |
 | Q076 | 92 | Gastar mucho menos cuota (18 % de la semanal desde las 22 h) y no quedarse parado de madrugada | 🔴 pendiente | P11 |
 | Q079 | 97 | ¿Todo es automático y tú no haces nada? Gastar pocos tokens pero acabar todas las tareas pendientes del plan;  | 🔴 pendiente | P11 |
-| Q082 | 109 | Revisar la web de arriba a abajo en detalle: carga en español y pasa a inglés, márgenes mal entre widgets, por | 🔴 pendiente | U10 |
 | Q095 | 143 | ¿Está todo apuntado de verdad en el plan y la agenda? (con capturas: la carga de 2025 a medias y el uso del pl | 🔴 pendiente | N1, N2, N3, N4, N5, N6 |
 | Q096 | 144 | Que el relevo entre sesiones funcione (no quiere cambiar de sesión) y que haya un plan detallado a bajo nivel  | 🔴 pendiente | N7 |
 | Q099 | 156 | Cuánto queda de 2025 (gestión asíncrona sola, sin que él vigile); comparar una por una las capturas de AllMusi | 🔴 pendiente | N4, N7 |
@@ -227,6 +224,7 @@ Requisitos que bloquean y hoy no cumplen: R39 (fallo), L3 (aviso), L5 (aviso), U
 | Q049 | 56 | Revisar a fondo New Music Tracker | 🟢 cumplida | — |
 | Q050 | 57 | Poder cargar el año 2025 en el futuro | 🟢 cumplida | — |
 | Q055 | 67 | Lo valoras tú contra los requisitos, no yo | 🟢 cumplida | — |
+| Q056 | 73 | Mejoras de usabilidad en todas las secciones (listados, velocidad, filtros, detalles) y todos los requisitos e | 🟢 cumplida | — |
 | Q057 | 74 | Todos los años y meses en los filtros y filtros rápidos de fechas | 🟢 cumplida | — |
 | Q059 | 76 | Enlace a Tidal (¿fijo o búsqueda?) | 🟢 cumplida | — |
 | Q060 | 77 | Enlace de cada canción | 🟢 cumplida | — |
@@ -242,6 +240,7 @@ Requisitos que bloquean y hoy no cumplen: R39 (fallo), L3 (aviso), L5 (aviso), U
 | Q078 | 95 | No perder trabajo por cortes (¿qué persistencia y cada cuánto?) y no tener que abrir él sesiones nuevas | 🟢 cumplida | — |
 | Q080 | 102 | Que decida yo la arquitectura y el orden: sin ruido, sin gastar tokens, automático y asíncrono (fusión automát | 🟢 cumplida | — |
 | Q081 | 107 | Seguir todo de forma automática sin consultarle, salvo lo que se salga de lo planeado | 🟢 cumplida | — |
+| Q082 | 109 | Revisar la web de arriba a abajo en detalle: carga en español y pasa a inglés, márgenes mal entre widgets, por | 🟢 cumplida | — |
 | Q083 | 117 | Hacer de forma continuada todas las tareas posibles hasta acabar el plan, validado al 100 % y automático (sin  | 🟢 cumplida | — |
 | Q084 | 122 | Análisis honesto y completo (qué queda del plan; usabilidad y funcional; cada pantalla revisada; carga lenta;  | 🟢 cumplida | — |
 | Q085 | 123 | La foto del detalle de un disco tarda ~2 s con 5G/wifi y los listados tardan; comprobar que «Limpiar filtros»  | 🟢 cumplida | — |
@@ -319,13 +318,13 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | Fase | Cumplen | Faltan |
 |---|---|---|
 | W1 | 🟢 20 de 20 | — |
-| W2 | 18 de 20 | L3, L5 |
+| W2 | 17 de 20 | C1, L3, L5 |
 | W3 | 🟢 3 de 3 | — |
 | W4 | 🟢 2 de 2 | — |
 | W5 | 🟢 5 de 5 | — |
 | W6 | 🟢 5 de 5 | — |
 | W7 | 🟢 9 de 9 | — |
-| W8 | 16 de 18 | U10, R39 |
+| W8 | 🟢 18 de 18 | — |
 | W9 | 🟢 9 de 9 | — |
 | W10 | 🟢 7 de 7 | — |
 | W11 | 🟢 5 de 5 | — |
@@ -388,7 +387,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R36 | Todo automático, sin sesión ni gasto | procesos | vigila | orquestacion | 🟢 cumple |
 | R37 | Persistencia, tolerancia a fallos, reanudar | procesos | vigila | orquestacion | 🟢 cumple |
 | R38 | Escenarios nominales, de borde, esquina y error | procesos | vigila | orquestacion | 🟡 aviso |
-| R39 | Rendimiento | web | bloquea | web | 🔴 no cumple |
+| R39 | Rendimiento | web | bloquea | web | 🟢 cumple |
 | R40 | Secretos fuera del chat y del código | procesos | bloquea | orquestacion | 🟢 cumple |
 | M1 | El informe debe dar: discos por familia y subgénero, % con subgénero, % en Bandcamp, disco | informe | info | informe | ⚫ sin comprobación automática |
 | M2 | Subgéneros "frontera" (country-blues, southern-gospel, heartland-rock; melodic-metal, powe | clasificacion | vigila | clasificar | 🟢 cumple |
@@ -419,7 +418,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | B5 | Indicador de interés (nº de reseñas/fuentes) en puntos, como la popularidad de NMT | web | bloquea | web | 🟢 cumple |
 | B6 | Marca de tipo cuando no es estudio (Directo, Recopilatorio) | web | bloquea | web | 🟢 cumple |
 | B7 | Guardar con un toque | web | vigila | web | 🟢 cumple |
-| C1 | Página propia que se puede compartir (hoy es una ventana con #id) | web | bloquea | web | 🟢 cumple |
+| C1 | Página propia que se puede compartir (hoy es una ventana con #id) | web | bloquea | web | 🔴 no cumple |
 | C2 | Migas: Artista / Disco | web | bloquea | web | 🟢 cumple |
 | C3 | Cabecera: portada + título grande + "de Artista" enlazado + tipo · fecha · sello | web | bloquea | web | 🟢 cumple |
 | C4 | Nota media grande + "según N reseñas" | web | bloquea | web | 🟢 cumple |
@@ -482,7 +481,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | K2 | Pruebas automáticas de contenido: portada en la primera pantalla, título y artista visible | validacion | vigila | validar | 🟢 cumple |
 | K3 | Comparación lado a lado con NMT en las mismas pantallas | validacion | vigila | validar | 🟢 cumple |
 | K4 | Accesibilidad WCAG 2.1 AA | validacion | vigila | validar | 🟢 cumple |
-| K5 | Rendimiento móvil ≥ 90 | validacion | vigila | validar | 🔴 no cumple |
+| K5 | Rendimiento móvil ≥ 90 | validacion | vigila | validar | 🟢 cumple |
 | P1 | Cargar un año entero (p. ej. 2025) cambiando solo la configuración | procesos | bloquea | orquestacion | 🟢 cumple |
 | P2 | Recogida semanal automática | procesos | vigila | orquestacion | 🟢 cumple |
 | P3 | Auditoría "¿perdemos discos?" cada semana | procesos | vigila | orquestacion | 🟢 cumple |
@@ -505,7 +504,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | U7 | El reproductor de Deezer se carga solo al pulsar «Escuchar» | web | bloquea | web | 🟢 cumple |
 | U8 | Pasar al disco anterior o siguiente desde la ficha | web | bloquea | web | 🟢 cumple |
 | U9 | Buscador con sugerencias de artistas y discos | web | bloquea | web | 🟢 cumple |
-| U10 | Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente | web | bloquea | web | 🔴 no cumple |
+| U10 | Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente | web | bloquea | web | 🟢 cumple |
 | E11 | Todos los años y meses con discos en los filtros, agrupados por año y con su número de dis | web | bloquea | web | 🟢 cumple |
 | E12 | Filtros rápidos de fecha: 5 a la vista (recientes, esta semana, 30 días, este año, todas)  | web | bloquea | web | 🟢 cumple |
 | X1 | Barra de secciones (Novedades, Lo mejor, Próximos, Mi música) siempre visible en móvil, co | web | bloquea | web | 🟢 cumple |
