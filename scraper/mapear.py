@@ -268,6 +268,34 @@ def reabrir_ninguno_wikidata(mapeo: dict, cfg: dict, hoy: dt.date) -> int:
     return len(viejas)
 
 
+RX_FUERA = re.compile(r"género fuera de la taxonomía \(Wikidata (Q\d+): (.*)\)")
+
+
+def propuestas_subgenero(mapeo: dict, minimo: int = 1) -> list[dict]:
+    """N9.103-4.8: etiquetas que Wikidata reconoce como género musical pero que no llegan a ningún subgénero de la
+    taxonomía («ninguno»), ordenadas por nº de discos. Solo es una LISTA para que una persona decida; nunca toca la taxonomía."""
+    res = []
+    for k, f in mapeo.items():
+        if f.get("subgenero") != "ninguno":
+            continue
+        m = RX_FUERA.search(f.get("nota") or "")
+        veces = int(f.get("veces") or 0)
+        if m and veces >= minimo:
+            res.append({"etiqueta": f.get("etiqueta") or k, "discos": veces, "wikidata": m.group(1),
+                        "cadena": [x.strip() for x in m.group(2).split("→")], "ejemplo": f.get("ejemplo") or ""})
+    return sorted(res, key=lambda r: (-r["discos"], r["etiqueta"].lower()))
+
+
+def escribir_propuestas(mapeo: dict, destino: str, minimo: int = 1) -> int:
+    import yaml
+    lista = propuestas_subgenero(mapeo, minimo)
+    cab = ("# Generado por `python -m scraper.mapear --propuestas` (N9.103-4.8). NUNCA crea subgéneros: son candidatos con el nº de discos\n"
+           "# que los tienen; la taxonomía (data/taxonomia.yaml) solo la cambia una decisión explícita.\n")
+    with open(destino, "w", encoding="utf-8") as fh:
+        fh.write(cab + yaml.safe_dump({"total": len(lista), "propuestas": lista}, allow_unicode=True, sort_keys=False, width=140))
+    return len(lista)
+
+
 def main(args: list[str] | None = None) -> int:
     args = sys.argv[1:] if args is None else args
     config = cargar_config()
@@ -276,6 +304,10 @@ def main(args: list[str] | None = None) -> int:
     p = ruta(config["rutas"]["mapeo_etiquetas"])
     mapeo = cargar_mapeo(p)
     hoy = dt.date.today().isoformat()
+    if "--propuestas" in args:   # solo lectura del mapeo; sin red
+        destino = ruta((config.get("mapear") or {}).get("propuestas", "data/propuestas_subgenero.yaml"))
+        print(f"Propuestas de subgénero: {escribir_propuestas(mapeo, destino)} etiquetas → {destino}")
+        return 0
     rebajadas = reabrir_baja_confianza(mapeo, float((tax.politica.get("mapeo") or {}).get("rehacer_bajo", 0)))
     if rebajadas:
         print(f"Confianza baja del LLM: {rebajadas} respuestas vuelven a pendiente para rehacerse")
