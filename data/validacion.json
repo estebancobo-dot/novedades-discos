@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-19T13:01:56+00:00",
+ "fecha": "2026-12-19T13:47:03+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -4125,17 +4125,17 @@
   },
   "rendimiento_movil": {
    "estado": "ok",
-   "valor": 98,
-   "detalle": "Lighthouse móvil 98 (mínimo 90) · 2026-12-19 · LCP 2.2 s · bloqueo 10 ms · 2176 elementos",
+   "valor": 97,
+   "detalle": "Lighthouse móvil 97 (mínimo 90) · 2026-12-19 · LCP 2.5 s · bloqueo 20 ms · 2176 elementos",
    "ejemplos": [
     "fecha: 2026-12-19",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 2.2 s",
-    "tbt: 10 ms",
-    "cls: 0",
-    "fcp: 1.2 s",
+    "lcp: 2.5 s",
+    "tbt: 20 ms",
+    "cls: 0.014",
+    "fcp: 1.1 s",
     "elementos: 2176",
-    "peso: Total size was 636 KiB"
+    "peso: Total size was 630 KiB"
    ]
   },
   "web_publicada": {
