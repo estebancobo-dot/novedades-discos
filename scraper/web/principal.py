@@ -95,9 +95,8 @@ def main():
         if not peq and alt:                       # la principal no es de un host permitido: la alternativa (p. ej. Deezer) pasa a principal
             peq, gra, alt = alt[0], gra or alt[0], alt[1:]
         notas = [n for n in (nota_10(r.get("nota")) for r in d.get("resenas", [])) if n is not None]
-        # N9.103-3.13: la nota publicada es la agregada (peso por medio, un voto por medio) y solo con notas de ≥ notas.minimo_medios medios
-        # (data/medios.yaml); n_notas sigue contando todas las notas de las reseñas
-        media = nota_agregada_disco(d.get("resenas", []))
+        # N9.103-3.13 (pendiente de decidir): nota_agregada_disco() existe pero NO se publica aún: con ≥ 3 medios solo quedarían ~700 de ~5.700 discos con nota
+        media = round(sum(notas) / len(notas), 1) if notas else None
         en_listas = d.get("listas_anuales", [])
         # N4.11 (7-dic, mensajes 191-195): «destacado» con la misma regla para todos los años (data/config.yaml → web.destacado):
         # nota ponderada (la de «Lo mejor») ≥ umbral, o estar en N o más listas de fin de año
