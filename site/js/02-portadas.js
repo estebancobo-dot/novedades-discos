@@ -9,18 +9,49 @@
 // N9.91 (medido con fotogramas): con 40 % y 150 ms las portadas llegaban TARDE al desplazarse a ritmo normal (mediana 133 ms y 31 % del tiempo sin pintar con 400 ms de latencia; antes 0): la banda ha de ser ancha y sin espera.
 const ESPERA_PORTADA = 0;
 const ESPERANDO = new Map();        // img → temporizador
+// N9.114: dirección del scroll (+1 baja, −1 sube). Hacia donde se va se precarga más lejos; hacia atrás, menos.
+let DIR_SCROLL = 1, ULTIMO_Y = scrollY, T_PARADA = 0, T_REPOSO = 0;
+const EN_VUELO = new Set();         // imágenes pedidas y aún sin llegar
+const DIFERIDAS = new Set();        // recortadas al parar el scroll (estaban lejos): se piden de nuevo cuando la pantalla se queda quieta
+// N9.114/N9.120: mientras llega la imagen se ve un tono liso (el del hueco de la portada), no el disco de «sin portada» ni un blanco; se quita al llegar o fallar
+const ponerMarcador = im => { if (!im.complete) im.style.background = "var(--linea)"; };
+const quitarMarcador = im => { im.style.background = ""; };
 function pedirPortada(im) {
   if (!im.isConnected || im.dataset.src === undefined) return;
-  const r = im.getBoundingClientRect();
-  im.fetchPriority = r.bottom > 0 && r.top < innerHeight ? "high" : (r.top > innerHeight * 1.5 || r.bottom < -innerHeight * 0.5) ? "low" : "auto";           // lo que ya se ve, primero; lo lejano (N9.111), el último
+  const r = im.getBoundingClientRect(), vh = innerHeight, delante = DIR_SCROLL > 0 ? r.top : -r.bottom + vh, detras = DIR_SCROLL > 0 ? -r.bottom : r.top - vh;
+  const visible = r.bottom > 0 && r.top < vh;
+  im.fetchPriority = visible ? "high" : (delante > vh * 2.5 || detras > vh * 0.5) ? "low" : "auto";           // lo que ya se ve, primero; lo lejano (N9.111), el último; hacia atrás, antes que hacia delante
   if (im.dataset.srcset) im.srcset = im.dataset.srcset;
   im.src = im.dataset.src;
-  im.dataset.cargando = "1";
-  im.addEventListener("load", () => { delete im.dataset.cargando; delete im.dataset.src; delete im.dataset.srcset; OBSERVADOR_PORTADAS?.unobserve(im); }, { once: true });
+  im.dataset.cargando = "1"; DIFERIDAS.delete(im); EN_VUELO.add(im); ponerMarcador(im);
+  const fin = () => { EN_VUELO.delete(im); quitarMarcador(im); };
+  im.addEventListener("load", () => { delete im.dataset.cargando; delete im.dataset.src; delete im.dataset.srcset; fin(); OBSERVADOR_PORTADAS?.unobserve(im); }, { once: true });
+  im.addEventListener("error", fin, { once: true });
 }
 function soltarPortada(im) {        // salió de la banda a medio bajar: se cancela (quitar src aborta la petición)
-  if (im.dataset.cargando && !im.complete) { delete im.dataset.cargando; im.removeAttribute("srcset"); im.removeAttribute("src"); }
+  DIFERIDAS.delete(im);
+  if (im.dataset.cargando && !im.complete) { delete im.dataset.cargando; EN_VUELO.delete(im); quitarMarcador(im); im.removeAttribute("srcset"); im.removeAttribute("src"); }
 }
+// N9.114: al parar el scroll, lo que se pidió por el camino y quedó lejos (más de 2,5 pantallas por delante o 0,75 por detrás) se cancela para que lo que se ve use TODA la red
+// (con 4G, una lluvia de peticiones de baja prioridad retrasaba 1–3 s las portadas visibles); lo que sigue en vuelo y ya está a la vista pasa a prioridad alta. Las canceladas se
+// vuelven a pedir 700 ms después de quedarse quieta la pantalla (o antes, si el usuario se acerca a ellas).
+function alPararScroll() {
+  const vh = innerHeight, [atras, delante] = DIR_SCROLL > 0 ? [0.75, 2.5] : [2.5, 0.75];        // pantallas que se conservan detrás y delante
+  const lejos = [], visibles = [];
+  for (const im of EN_VUELO) {
+    if (!im.isConnected || im.complete) { EN_VUELO.delete(im); continue; }
+    const r = im.getBoundingClientRect();
+    if (r.bottom < -vh * atras || r.top > vh * (1 + delante)) lejos.push(im);
+    else if (r.bottom > 0 && r.top < vh && im.fetchPriority !== "high") visibles.push(im);
+  }
+  for (const im of lejos) { soltarPortada(im); DIFERIDAS.add(im); }
+  for (const im of visibles) { im.removeAttribute("src"); im.removeAttribute("srcset"); im.fetchPriority = "high"; if (im.dataset.srcset) im.srcset = im.dataset.srcset; im.src = im.dataset.src; }
+  clearTimeout(T_REPOSO); if (DIFERIDAS.size) T_REPOSO = setTimeout(() => { for (const im of [...DIFERIDAS]) { DIFERIDAS.delete(im); if (im.isConnected && im.dataset.src !== undefined && !im.dataset.cargando) pedirPortada(im); } }, 700);
+}
+addEventListener("scroll", () => {
+  const y = scrollY; if (y !== ULTIMO_Y) { DIR_SCROLL = y > ULTIMO_Y ? 1 : -1; ULTIMO_Y = y; }
+  clearTimeout(T_PARADA); T_PARADA = setTimeout(alPararScroll, 120);
+}, { passive: true });
 const crearObservadorPortadas = margen => new IntersectionObserver(es => {
   for (const e of es) {
     const im = e.target;
@@ -68,6 +99,8 @@ function registrarPortadas(raiz) {
   ventanaObservar(raiz);
   const ims = raiz.matches?.("img[data-src]") ? [raiz] : raiz.querySelectorAll ? raiz.querySelectorAll("img[data-src]") : [];
   for (const im of ims) { if (OBSERVADOR_PORTADAS) OBSERVADOR_PORTADAS.observe(im); else pedirPortada(im); }
+  const directas = raiz.querySelectorAll ? raiz.querySelectorAll(".portada img[src]") : [];          // las primeras llevan «src» desde el principio: también tienen marcador mientras llegan
+  for (const im of directas) if (!im.complete && !EN_VUELO.has(im)) { ponerMarcador(im); const f = () => quitarMarcador(im); im.addEventListener("load", f, { once: true }); im.addEventListener("error", f, { once: true }); }
 }
 new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) registrarPortadas(n); }).observe(document.body, { childList: true, subtree: true });
 
@@ -143,6 +176,26 @@ function anadirHTML(main, html) { main.append(plantilla(html)); }
 {       // todas las pantallas escriben «main.innerHTML = …»: pasan por ponerHTML (sin tocar los ~15 sitios que lo hacen)
   const main = $("#contenido"), desc = Object.getOwnPropertyDescriptor(Element.prototype, "innerHTML");
   Object.defineProperty(main, "innerHTML", { configurable: true, get() { return desc.get.call(this); }, set(v) { ponerHTML(this, String(v)); } });
+}
+// N9.115: «Todas», un año… piden datos que aún no están (1–6 s con 4G): main queda con aria-busy y la lista vieja a media opacidad, sin ninguna señal de que algo pasa.
+// A los 150 ms se pone encima un esqueleto de tarjetas (un elemento aparte: main no se toca porque guarda las pantallas) y se quita cuando llega la lista.
+{ const main = $("#contenido"); let espera = 0, caja = null;
+  const quitar = () => { clearTimeout(espera); espera = 0; caja?.remove(); caja = null; };
+  new MutationObserver(() => {
+    if (main.getAttribute("aria-busy") !== "true") { quitar(); return; }
+    if (espera || caja || estado.artista) return;
+    espera = setTimeout(() => {
+      espera = 0; if (main.getAttribute("aria-busy") !== "true" || estado.artista) return;
+      const r = main.getBoundingClientRect(), gris = "background:var(--linea);border-radius:";
+      caja = document.createElement("div"); caja.id = "esqueletoLista"; caja.setAttribute("aria-hidden", "true");
+      caja.style.cssText = `position:absolute;z-index:1;box-sizing:border-box;left:${r.left + scrollX}px;top:${r.top + scrollY}px;width:${r.width}px;height:${Math.min(r.height, innerHeight * 1.5)}px;overflow:hidden;background:var(--fondo)`;
+      const cuadricula = document.createElement("div");          // (lo que late es la cuadrícula; el fondo de la caja es opaco para tapar la lista vieja)
+      cuadricula.style.cssText = "padding:16px var(--gutter);display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 16px;align-content:start";
+      cuadricula.innerHTML = Array.from({ length: 12 }, () => `<div><div style="aspect-ratio:1;${gris}var(--radio)"></div><div style="height:13px;width:80%;margin-top:10px;${gris}6px"></div><div style="height:11px;width:55%;margin-top:7px;${gris}6px"></div></div>`).join("");
+      caja.append(cuadricula); document.body.append(caja);
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) cuadricula.animate([{ opacity: 1 }, { opacity: .55 }, { opacity: 1 }], { duration: 1400, iterations: Infinity });
+    }, 150);
+  }).observe(main, { attributes: true, attributeFilter: ["aria-busy"] });
 }
 function toast(texto) {
   const t = $("#toast"); t.textContent = texto; t.hidden = false;
