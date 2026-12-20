@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-20T08:50:33+00:00",
+ "fecha": "2026-12-20T09:04:38+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -4133,7 +4133,7 @@
     "lcp: 2.5 s",
     "tbt: 10 ms",
     "cls: 0.014",
-    "fcp: 1.1 s",
+    "fcp: 1.2 s",
     "elementos: 2176",
     "peso: Total size was 629 KiB"
    ]
