@@ -905,6 +905,24 @@ def _disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc):
     return disco
 
 
+def claves_item() -> list[str]:
+    """N9.103-1.9: las claves de un Item (lo que leen los lectores), en orden de declaración."""
+    return [f.name for f in dataclasses.fields(Item)]
+
+
+def claves_candidato() -> list[str]:
+    """N9.103-1.9: las claves con las que `_disco` crea un candidato (sin las opcionales que se añaden después, como `listas_anuales`)."""
+    it = Item("x", "A", "T", dt.date(2000, 1, 1))
+    d = _disco({"clave": "a|t", "items": [it]}, dt.date(2000, 1, 1), True, "fuente", None, set(),
+               {"x": {"id": "x", "nombre": "X", "familia": "f"}}, dt.date(2000, 1, 2), {}, None)
+    return list(d)
+
+
+def huella_contrato(item: list[str], candidato: list[str]) -> str:
+    """N9.103-1.9: huella corta de las claves de Item y candidato (la versión del contrato se fija a esta huella en data/contratos.yaml)."""
+    return hashlib.sha256(json.dumps([list(item), list(candidato)]).encode()).hexdigest()[:16]
+
+
 def indexar_discos(discos: list[dict]) -> dict[str, list[tuple]]:
     """Índice por primera palabra del artista normalizado: {palabra: [(artista, título, disco, posición)]}.
     Se normaliza cada disco una sola vez (antes, dos `normalizar` por disco y por mención: 1,3 millones de llamadas)."""
