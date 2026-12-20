@@ -24,5 +24,5 @@ def test_un_tramo_de_fechas_no_descarta_los_discos_proximos():
     """8-dic: «--fechas=2025-01-01:2026-12-08» dejó la web sin discos próximos; el tramo solo limita lo que se lee."""
     import inspect
     from scraper import recoger
-    src = inspect.getsource(recoger.main)
+    src = inspect.getsource(recoger.fase_preparar)      # N9.103-1.3
     assert "hasta = max(hasta_pedida, hasta)" in src

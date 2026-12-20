@@ -1,0 +1,109 @@
+"""N9.103-5.2/5.3/5.5/5.6/5.7/5.10/5.11/5.14 y N9.92: una sola ficha, caducidad repartida, identidad, repaginar, búsqueda con umbral,
+popularidad con estado y la comprobación de calidad de validar. Sin red."""
+import datetime as dt
+import json
+
+from scraper import artistas as A
+from scraper import musicbrainz as MB
+from scraper import popularidad as P
+
+HOY = dt.date(2026, 12, 20)
+
+
+def test_ficha_misma_url_en_recoger_y_artistas():            # 5.3
+    assert "artist-rels" in MB.url_ficha("X")
+    assert A.url_ficha("X") == MB.url_ficha("X") and A.url_ficha("X").startswith(MB.API + "artist/X?inc=")
+
+
+def test_reparto_8000_fichas_sin_fecha_ninguna_semana_sobre_15():   # 5.5
+    fechas = {f"m{i}": A.fecha_repartida(f"m{i}", 180, HOY) for i in range(8000)}
+    assert A.max_pct_semana(fechas, 180, 0, HOY) <= 15
+    # misma fecha para todos (el caso de hoy: caducan juntos) con reparto pequeño → concentrado; con 60 días → repartido
+    igual = {f"m{i}": "2026-12-06" for i in range(8000)}
+    assert A.max_pct_semana(igual, 60, 14, HOY) > 15
+    assert A.max_pct_semana(igual, 60, 60, HOY) <= 15
+
+
+def test_todos_los_artistas_y_colaboraciones():              # 5.6
+    discos = [{"id": "1", "mbid": "rg", "mbid_artistas": ["A", "B", "A"]}, {"id": "2", "mbid_artistas": ["B"], "artista": "Bee"}]
+    assert A.todos(discos[0]) == ["A", "B"]
+    r = A.discos_por_artista(discos)
+    assert [x["d"] for x in r["A"]] == ["1"] and [x["d"] for x in r["B"]] == ["1", "2"]     # el disco une a cada integrante
+    assert r["B"][0]["colab"] and "colab" not in r["B"][1]
+    assert r["A"][0]["metodo"] == "disco_mb" and r["B"][1]["metodo"] == "nombre_unico"
+    homonimos = [{"id": "1", "mbid_artistas": ["X1"]}, {"id": "2", "mbid_artistas": ["X2"]}]
+    assert set(A.discos_por_artista(homonimos)) == {"X1", "X2"}             # MBID distinto = nunca mezclados
+
+
+def test_repaginar_los_cortados_a_100():                     # 5.7
+    cortado = {"fecha_discografia": "2026-12-01", "discografia": [{}] * 100}
+    assert A.necesita_repaginar(cortado)
+    assert not A.necesita_repaginar({"fecha_discografia": "2026-12-01", "discografia": [{}] * 99})
+    assert not A.necesita_repaginar({**cortado, "rg_total": 100, "rg_leidos": 100})
+    assert A.necesita_repaginar({**cortado, "rg_total": 450, "rg_leidos": 100, "truncada": True})
+    assert not A.necesita_repaginar({**cortado, "rg_total": 900, "rg_leidos": 500, "truncada": True})
+
+
+def test_busqueda_con_umbral():                              # 5.10
+    res = [{"id": "a", "name": "The Pretenders", "score": 100}, {"id": "b", "name": "Pretenders Tribute", "score": 60}]
+    assert A.elegir_por_busqueda(res, "Pretenders")["m"] == "a"
+    assert A.elegir_por_busqueda([{"id": "x", "name": "Otra Banda", "score": 100}], "Pretenders") is None     # nombre distinto
+    assert A.elegir_por_busqueda([{"id": "a", "name": "Nirvana", "score": 80}], "Nirvana") is None            # puntuación baja
+    homonimos = [{"id": "a", "name": "Nirvana", "score": 100}, {"id": "b", "name": "Nirvana", "score": 100}]
+    assert A.elegir_por_busqueda(homonimos, "Nirvana") is None                                                  # ambiguo: no se adivina
+
+
+def test_resolver_nombres_y_aplicar(tmp_path, monkeypatch):  # 5.10
+    monkeypatch.setattr(A, "ruta", lambda r: str(tmp_path / r.replace("/", "_")))
+    cfg = {"rutas": {}, "artistas": {"resolver_nombres": {"maximo": 5}}}
+    urls = []
+
+    class R_:
+        estado, desde_cache = 200, False
+        texto = json.dumps({"artists": [{"id": "M1", "name": "Pretenders", "score": 100}]})
+
+    class Nav:
+        def get(s, url, **k):
+            urls.append(url)
+            return R_()
+    discos = [{"artista": "Pretenders", "id": "1"}, {"artista": "Pretenders", "id": "2"}, {"artista": "Con", "id": "3", "mbid_artistas": ["Z"]}]
+    res, bloq = A.resolver_nombres(cfg, discos, Nav())
+    assert len(urls) == 1 and bloq is None and list(res.values())[0]["m"] == "M1"      # una búsqueda por nombre, no por disco
+    assert A.aplicar_resueltos(discos, res) == 2 and discos[0]["mbid_artistas"] == ["M1"]
+    assert A.metodo_identidad(discos[0], res)[0] == "busqueda"
+    A.resolver_nombres(cfg, [{"artista": "Pretenders", "id": "1"}], Nav())
+    assert len(urls) == 1                                                                # segunda pasada: sin peticiones
+
+
+def test_popularidad_sin_dato_y_no_preguntado():             # 5.11
+    pop, est = {}, {}
+    assert P.estado_de(est, "a") == P.NO_PREGUNTADO and P.toca_preguntar(est, "a", HOY)
+    P.registrar_lote(pop, est, ["a", "b"], [{"release_group_mbid": "a", "total_user_count": 5, "total_listen_count": 9}], HOY)
+    assert pop == {"a": {"oyentes": 5, "escuchas": 9}} and P.estado_de(est, "a") == P.DATO and P.estado_de(est, "b") == P.SIN_DATO
+    assert not P.toca_preguntar(est, "a", HOY) and not P.toca_preguntar(est, "b", HOY)          # segunda pasada: 0 llamadas
+    assert P.toca_preguntar(est, "b", HOY + dt.timedelta(days=400), reparto=0)
+
+
+def test_calidad_validar(tmp_path, monkeypatch):             # 5.14 / 5.2 / N9.92
+    from scraper import validar as V
+    hoy = dt.date.today()
+    viejo = (hoy - dt.timedelta(days=400)).isoformat()
+    ficheros = {"cache": tmp_path / "c.json", "par": tmp_path / "p.json", "idx": tmp_path / "i.json", "bio": tmp_path / "b.json"}
+    cache = {f"m{i}": {"origen": {}, "fecha_ficha": viejo if i < 3 else hoy.isoformat(), "fecha_discografia": hoy.isoformat(),
+                       "discografia": [{}] * (100 if i == 9 else 3)} for i in range(10)}
+    ficheros["cache"].write_text(json.dumps(cache))
+    ficheros["par"].write_text("{}")
+    rutas = {"cache_artistas": str(ficheros["cache"]), "parecidos_artistas": str(ficheros["par"]),
+             "indice_artistas": str(ficheros["idx"]), "cache_bio_artistas": str(ficheros["bio"])}
+    monkeypatch.setattr(V, "ruta", lambda r: r)
+    c = type("C", (), {"rutas": rutas, "config": {"artistas": {}}, "umb": {}, "hoy": hoy, "discos": [{"mbid_artistas": ["m1"]}, {}]})()
+    r = V.calidad_artistas(c)
+    txt = " ".join(r["ejemplos"])
+    assert r["estado"] == "fallo" and "falta" in txt and "ficha: 30.0 % caducado" in txt and "100 filas" in txt
+    assert r["valor"]["discos_sin_artista_pct"] == 50.0
+    ficheros["idx"].write_text("{}"), ficheros["bio"].write_text("{}")
+    cache = {k: {**v, "fecha_ficha": hoy.isoformat(), "discografia": [{}]} for k, v in cache.items()}
+    ficheros["cache"].write_text(json.dumps(cache))
+    assert V.calidad_artistas(c)["estado"] == "aviso"          # solo queda el 50 % de discos sin artista
+    c.rutas = {"cache_artistas": str(ficheros["cache"]) + ".no_existe"}      # sin la caché de artistas (aunque haya una real en data/cache)
+    assert V.calidad_artistas(c)["estado"] == "sin_datos"

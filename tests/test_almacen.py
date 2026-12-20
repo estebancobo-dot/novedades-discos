@@ -161,3 +161,17 @@ def test_cada_fase_del_pipeline_tiene_contrato_bien_formado():
             tipo, _, n = e.partition(":")
             assert tipo in ("tabla", "cache") and n, (nombre, e)
             assert tipo != "tabla" or n in almacen.TABLAS, (nombre, e)
+
+
+def test_n9103_19_contrato_de_claves_de_item_y_candidato_versionado():
+    """N9.103-1.9: si cambian las claves de Item o del candidato sin subir la versión y su huella en data/contratos.yaml, falla."""
+    from scraper import recoger
+    c = cargar_yaml("data/contratos.yaml")["claves"]
+    item, cand = recoger.claves_item(), recoger.claves_candidato()
+    huella = recoger.huella_contrato(item, cand)
+    ayuda = (f"Cambiaron las claves: actualiza data/contratos.yaml (listas), sube `version` (ahora {c['version']}) "
+             f"y apunta versiones[{c['version'] + 1}] = {huella}")
+    assert c["item"] == item and c["candidato"] == cand, ayuda
+    assert c["version"] == max(c["versiones"]), "la versión vigente debe ser la última de `versiones`"
+    assert str(c["versiones"][c["version"]]) == huella, ayuda
+    assert recoger.huella_contrato(item, cand + ["nueva"]) != huella       # la huella detecta cualquier clave nueva
