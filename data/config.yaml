@@ -367,6 +367,8 @@ artistas:
   biografia: {activo: true, maximo: 2000, caracteres: 600, refrescar_dias: 180, reintento_dias: 30, reparto_caducidad_dias: 30,
               lote_wikidata: 50, lote_wikipedia: 20,
               api_wikidata: "https://www.wikidata.org/w/api.php", api_wikipedia: "https://en.wikipedia.org/w/api.php"}
+  # N9.103-5.9: umbrales de la decisión sobre TheAudioDB (scraper/theaudiodb_artistas.py); ganancia = % de los sin país que ganarían país
+  theaudiodb_decision: {acuerdo_pais_min: 95, acuerdo_inicio_min: 80, ganancia_pais_min: 10}
   popularidad: {activo: true, lote: 100, pausa: 1.5, refrescar_dias: 30, sin_dato_dias: 90, reparto_caducidad_dias: 30,   # N9.103-5.11
                 url: "https://api.listenbrainz.org/1/popularity/release-group"}
   # Fama del artista (4-dic): oyentes en ListenBrainz y seguidores en Deezer (gratis, sin clave). La web ordena
