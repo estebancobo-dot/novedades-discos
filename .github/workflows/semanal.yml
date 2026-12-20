@@ -200,7 +200,12 @@ jobs:
           npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.10.2 lighthouse@12.6.1
           npx playwright install --with-deps chromium
           python -m scraper.web --previa || echo "No se pudo regenerar la previa"      # 11-dic: sin esto la previa de index.html queda obsoleta en las reanudaciones
-          CAPTURAS=1 node tests/e2e/web.mjs site || echo "La prueba en navegador tiene fallos (ver docs/validacion.md)"
+          # 20-dic: en una carga PARCIAL la fase `web` aún no ha corrido (no hay site/d/*.html) y la prueba se caía en C1 sin probar nada más
+          if [ "${{ steps.fases.outputs.resultado }}" = "ok" ]; then
+            CAPTURAS=1 node tests/e2e/web.mjs site || echo "La prueba en navegador tiene fallos (ver docs/validacion.md)"
+          else
+            echo "Carga parcial: la web aún no se ha construido, no se prueba en navegador"
+          fi
           # rendimiento en móvil de la web publicada (R39, U10): Lighthouse con el Chromium de Playwright
           CHROME_PATH=$(node -e "console.log(require('playwright').chromium.executablePath())") \
             npx lighthouse "$URL_WEB" --only-categories=performance --form-factor=mobile --quiet \

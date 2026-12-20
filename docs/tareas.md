@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**674 tareas** · pendientes 388 · en curso 147 · hechas 139
+**675 tareas** · pendientes 388 · en curso 148 · hechas 139
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -544,6 +544,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 533 | N9.123 | Cabecera de lista que se parte («RESULTADOS Ordenar … 17.188 / DISCOS»), enlaces del artista y placeholder del buscador cortados, contraste de pestañas inactivas 3,46 (<4,5), Lo mejor en escritorio con la nota muy lejos del título, selector de fecha en inglés. | pendiente | — | **sí** |  | después |
 | 534 | N9.124 | «Todas» tarda unos 5,7 s en mostrar la lista (medido 20-dic con red 4G): es espera de red de los datos por años (cargarAnios en 06-busqueda-datos.js), no CPU. Pedir menos datos al primer toque, precargar los años en un hueco o paginar por trozos; que el esqueleto no sea la única señal. | pendiente | — | **sí** |  | después |
 | 535 | N9.125 | Python y JS no calculan lo mismo (hallado por tests/vectores_web.json, 20-dic): claveEtiqueta no quita calificadores («Abbey Road (Deluxe Edition)»), nota1 redondea los empates hacia arriba y Python al par, notaDe no entiende «85%» ni «B+» ni comprueba la escala («9/9», «11/10») y con dos notas toma la primera en vez de la media, y la nota ponderada del JS parte de la nota ya redondeada. Decidir la regla correcta en cada caso y alinear el lado equivocado. | pendiente | — | **sí** |  | después |
+| 536 | N9.126 | Carga parcial por tiempo: la prueba en navegador de la Action de datos se caía a mitad (ENOENT en site/d/<id>.html, web.mjs C1) porque la fase web aún no había corrido, y dejaba rojas paginas_de_disco y la validación aunque no había ningún fallo real. Arreglado el 20-dic: en parcial no se prueba la web, y web.mjs ya no se cae si falta la página. Falta comprobar en la próxima carga completa que la validación sale sin esos rojos. | en_curso | — | **sí** |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -2443,3 +2444,4 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.123 | Cabecera de lista que se parte («RESULTADOS Ordenar … 17.188 / DISCOS»), enlaces del artista y placeholder del buscador cortados, contraste de pestañas inactivas 3,46 (<4,5), Lo mejor en escritorio con la nota muy lejos del título, selector de fecha en inglés. | site/styles.css, site/js/04-vistas.js | capturas sin cortes; contraste ≥ 4,5 | pendiente |
 | N9.124 | «Todas» tarda unos 5,7 s en mostrar la lista (medido 20-dic con red 4G): es espera de red de los datos por años (cargarAnios en 06-busqueda-datos.js), no CPU. Pedir menos datos al primer toque, precargar los años en un hueco o paginar por trozos; que el esqueleto no sea la única señal. | site/js/06-busqueda-datos.js, scraper/web/principal.py | revision_pantallas.cjs: toque→lista pintada de «Todas» ≤ 1,5 s en móvil con 4G simulado, sin subir el peso de la primera carga | pendiente |
 | N9.125 | Python y JS no calculan lo mismo (hallado por tests/vectores_web.json, 20-dic): claveEtiqueta no quita calificadores («Abbey Road (Deluxe Edition)»), nota1 redondea los empates hacia arriba y Python al par, notaDe no entiende «85%» ni «B+» ni comprueba la escala («9/9», «11/10») y con dos notas toma la primera en vez de la media, y la nota ponderada del JS parte de la nota ya redondeada. Decidir la regla correcta en cada caso y alinear el lado equivocado. | site/js/03-listado.js, site/js/01-base.js, tests/vectores_web.json | tests/test_vectores_web.py sin ninguna entrada js_difiere | pendiente |
+| N9.126 | Carga parcial por tiempo: la prueba en navegador de la Action de datos se caía a mitad (ENOENT en site/d/<id>.html, web.mjs C1) porque la fase web aún no había corrido, y dejaba rojas paginas_de_disco y la validación aunque no había ningún fallo real. Arreglado el 20-dic: en parcial no se prueba la web, y web.mjs ya no se cae si falta la página. Falta comprobar en la próxima carga completa que la validación sale sin esos rojos. | .github/workflows/semanal.yml, tests/e2e/web.mjs | Una carga parcial no ejecuta web.mjs ni deja paginas_de_disco en rojo; una completa sí prueba la web | en_curso |

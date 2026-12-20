@@ -766,7 +766,10 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     comprobar(minis > 0, `ficha: "Más de este artista" con portadas (${minis})`, 'C11');
   }
   // C1: la página propia del disco abre su ficha y lleva la vista previa para compartir
-  const html1 = fs.readFileSync(path.join(RAIZ, 'd', id + '.html'), 'utf8');
+  const ruta1 = path.join(RAIZ, 'd', id + '.html');
+  const hay1 = fs.existsSync(ruta1);
+  if (!hay1) comprobar(false, `C1: falta la página propia del disco (${id}); la web no se generó completa`, 'C1');
+  const html1 = hay1 ? fs.readFileSync(ruta1, 'utf8') : '';
   await p.goto(BASE + 'd/' + encodeURIComponent(id) + '.html', { waitUntil: 'networkidle' });
   await p.locator('dialog#ficha[open]').waitFor({ timeout: 10000 }).catch(() => {});
   comprobar(await p.locator('dialog#ficha[open]').count() === 1 && p.url().includes('#disco=' + encodeURIComponent(id)) && /og:title/.test(html1),
