@@ -243,6 +243,19 @@ criticas_wikipedia:
   # `{titulos}` = títulos separados por «|». Si el lote falla, el artículo se lee uno a uno como antes.
   api: {activo: true, lote: 20, url: "https://en.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&redirects=1&format=json&formatversion=2&maxlag=5&titles={titulos}"}
 
+# N9.103-3.14: recomprobación de los enlaces de las reseñas (scraper/medios_enlaces.py: solo la lógica; ninguna fase la lanza todavía).
+# Topes para no gastar peticiones: cada enlace se mira cada `cada_dias`; los que fallaron, cada `cada_dias_fallo`; con `fallos_para_muerto`
+# fallos seguidos (404/410) se da por muerto y deja de mirarse (`cada_dias_muerto`: 0 = nunca). Una web que frena (401/403/429) se aparta.
+enlaces_resenas:
+  activo: false
+  cada_dias: 90
+  cada_dias_fallo: 7
+  cada_dias_muerto: 0
+  fallos_para_muerto: 2
+  max_enlaces: 200
+  max_por_web: 15
+  ignorar: ['^https?://([a-z]+\.)?wikipedia\.org/', '^https?://(www\.)?anydecentmusic\.com/', '^https?://(www\.)?metacritic\.com/']
+
 # Búsqueda inversa de reseñas (scraper/busqueda_inversa.py, N0.30, 11-dic-2026): para discos sin reseña, se pregunta al
 # buscador público de WordPress (/wp-json/wp/v2/posts?search=) de las revistas de su género. Fuentes comprobadas el 11-dic
 # (wp-json responde y robots.txt lo permite). Solo se acepta un titular que nombra artista y disco enteros.
