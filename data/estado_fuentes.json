@@ -1999,50 +1999,50 @@
   }
  },
  "busqueda_inversa": {
-  "fecha": "2026-12-14",
-  "segundos": 223.9,
+  "fecha": "2026-12-20",
+  "segundos": 270.3,
   "discos": 250,
   "consultas": 300,
   "errores": 0,
-  "resenas_nuevas": 27,
+  "resenas_nuevas": 40,
   "por_revista": {
    "scm_resenas": {
-    "consultas": 1,
-    "aciertos": 0,
+    "consultas": 30,
+    "aciertos": 1,
     "errores": 0
    },
    "americanauk": {
-    "consultas": 33,
+    "consultas": 6,
     "aciertos": 2,
     "errores": 0
    },
    "twangville": {
-    "consultas": 33,
-    "aciertos": 2,
-    "errores": 0
-   },
-   "klof": {
-    "consultas": 1,
+    "consultas": 6,
     "aciertos": 0,
     "errores": 0
    },
+   "klof": {
+    "consultas": 30,
+    "aciertos": 1,
+    "errores": 0
+   },
    "americanahighways": {
-    "consultas": 33,
-    "aciertos": 2,
+    "consultas": 6,
+    "aciertos": 0,
     "errores": 0
    },
    "metalplanet": {
-    "consultas": 1,
+    "consultas": 0,
     "aciertos": 0,
     "errores": 0
    },
    "bluesblast": {
-    "consultas": 106,
+    "consultas": 131,
     "aciertos": 0,
     "errores": 0
    },
    "bluesrockreview": {
-    "consultas": 1,
+    "consultas": 0,
     "aciertos": 0,
     "errores": 0
    },
@@ -2052,13 +2052,13 @@
     "errores": 0
    },
    "quietus": {
-    "consultas": 59,
-    "aciertos": 2,
+    "consultas": 72,
+    "aciertos": 6,
     "errores": 0
    },
    "sideline": {
-    "consultas": 19,
-    "aciertos": 19,
+    "consultas": 4,
+    "aciertos": 3,
     "errores": 0
    },
    "regen": {
@@ -2077,7 +2077,7 @@
     "errores": 0
    },
    "psychedelicbaby": {
-    "consultas": 11,
+    "consultas": 13,
     "aciertos": 0,
     "errores": 0
    },
@@ -2094,10 +2094,10 @@
   },
   "motivo": "tope de consultas",
   "ejecucion": {
-   "id": "49225742509-1",
+   "id": "50661284388-1",
    "rama": "main",
-   "sha": "566e4b6d27",
-   "fecha": "2026-12-14T08:56:22+00:00"
+   "sha": "8151332616",
+   "fecha": "2026-12-20T21:29:30+00:00"
   }
  },
  "etiquetas_extra": {
