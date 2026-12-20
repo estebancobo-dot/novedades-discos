@@ -167,3 +167,55 @@ def campos_de(nav, q: str, paises: dict[str, dict]) -> dict:
         if pais_iso(paises[qp]):
             break
     return campos(ent, paises)
+
+
+def muestra(cache_artistas: dict, n: int = 300, n_sin_pais: int = 100) -> list[tuple[str, dict]]:
+    """Muestra determinista (orden por hash del MBID) de artistas con enlace a Wikidata: `n` con país en MusicBrainz (para medir el
+    acuerdo) y `n_sin_pais` sin país (para medir la cobertura que se gana)."""
+    import hashlib
+    cand = sorted((hashlib.md5(m.encode()).hexdigest(), m, v.get("origen") or {}) for m, v in cache_artistas.items()
+                  if _Q.match((v.get("origen") or {}).get("wikidata") or ""))
+    return [(m, o) for _, m, o in [c for c in cand if c[2].get("pais")][:n] + [c for c in cand if not c[2].get("pais")][:n_sin_pais]]
+
+
+def medir(nav, cache_artistas: dict, n: int = 300, n_sin_pais: int = 100) -> dict:
+    """Mide el acuerdo con MusicBrainz sobre la muestra. Es la medida de N9.103-5.8 (≥ 95 % de acuerdo de país en 300 artistas).
+    Hace ~(n + n_sin_pais + países) peticiones a Wikidata: se lanza desde la Action, no desde una sesión. Si Wikidata bloquea
+    (`Bloqueado`/`Prohibido`) se PARA y se devuelve lo medido con `parada`; nunca se reintenta saltándose el bloqueo."""
+    from .http import Bloqueado, Prohibido
+    paises: dict[str, dict] = {}
+    pares, parada = [], None
+    for m, o in muestra(cache_artistas, n, n_sin_pais):
+        try:
+            wd = campos_de(nav, o["wikidata"], paises)
+        except (Bloqueado, Prohibido) as e:
+            parada = str(e)
+            break
+        pares.append(({k: o.get(k) for k in ("pais", "inicio", "fin")}, wd))
+    res = acuerdo(pares)
+    return {**res, **({"parada": parada} if parada else {})}
+
+
+def main(argv: list[str] | None = None) -> int:
+    """python -m scraper.wikidata_artistas [--n 300] [--sin-pais 100]: escribe `rutas.wikidata_acuerdo` (data/wikidata_acuerdo.json)."""
+    import sys
+    from .config import RAIZ, cargar_config, ruta
+    from .http import Navegador, guardar_json
+    argv = argv if argv is not None else sys.argv[1:]
+    n = int(argv[argv.index("--n") + 1]) if "--n" in argv else 300
+    ns = int(argv[argv.index("--sin-pais") + 1]) if "--sin-pais" in argv else 100
+    config = cargar_config()
+    R = config["rutas"]
+    cache = json.load(open(ruta(R.get("cache_artistas", "data/cache/artistas.json")), encoding="utf-8"))
+    res = medir(Navegador(config, RAIZ), cache, n, ns)
+    guardar_json(ruta(R.get("wikidata_acuerdo", "data/wikidata_acuerdo.json")), res, ensure_ascii=False, indent=1)
+    print(json.dumps(res, ensure_ascii=False))
+    if res.get("parada"):
+        print("  ⚠ Wikidata bloquea: se para y se avisa.")
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    import sys
+    sys.exit(main())

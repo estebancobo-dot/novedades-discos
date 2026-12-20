@@ -83,3 +83,21 @@ def test_campos_de_pide_el_pais_una_sola_vez():
     assert W.campos_de(nav, "Q11649", paises)["pais"] == "US"
     assert [u.rsplit("/", 1)[-1] for u in nav.pedidas].count("Q30.json") == 1
     assert W.campos_de(nav, "no-es-q", paises) == {} and W.campos_de(nav, "Q999999999", paises) == {}
+
+
+def test_muestra_determinista_y_medir_con_nav_falso():
+    cache = {f"m{i}": {"origen": {"wikidata": "Q15920" if i % 2 else "Q11649", **({"pais": "US", "inicio": "1981"} if i < 6 else {})}} for i in range(10)}
+    m = W.muestra(cache, 3, 2)
+    assert m == W.muestra(cache, 3, 2) and len(m) == 5 and sum(1 for _, o in m if o.get("pais")) == 3
+    r = W.medir(_Nav(), cache, 3, 2)
+    assert r["artistas"] == 5 and r["pais_nuevo"] == 2 and r["pais"]["comparables"] == 3 and "parada" not in r
+
+
+def test_medir_para_si_bloquea():
+    from scraper.http import Bloqueado
+
+    class Bloquea:
+        def get(self, *a, **k):
+            raise Bloqueado("wikidata.org: HTTP 429")
+    r = W.medir(Bloquea(), {"m": {"origen": {"wikidata": "Q1", "pais": "US"}}})
+    assert r["artistas"] == 0 and "429" in r["parada"]
