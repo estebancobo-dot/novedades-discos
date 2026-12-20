@@ -249,7 +249,7 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
       abrirFicha(decodeURIComponent(m[1]));
     }
     addEventListener("popstate", e => {
-      if ($("#ficha").open && !location.hash.includes("disco=")) { FICHA_EN_HISTORIAL = false; $("#ficha").close(); return; }
+      if ($("#ficha").open && !location.hash.includes("disco=")) { FICHA_EN_HISTORIAL = false; cerrarFicha(); return; }
       // X6: «Atrás» vuelve a la sección o página anterior (y reabre la ficha si se venía de ella)
       PASOS = Math.max(0, (e.state && e.state.app) || 0);
       // N9.113: «atrás» que solo cierra la ficha (la dirección de la lista no cambió) NO repinta: antes se tiraba la lista entera y se rehacía con la primera tanda
