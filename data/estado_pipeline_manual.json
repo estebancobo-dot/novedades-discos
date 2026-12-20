@@ -1,7 +1,7 @@
 {
  "modo": "incremental",
  "inicio": "2026-12-20T10:11:16+00:00",
- "terminada": false,
+ "terminada": true,
  "fases": {
   "recoger": {
    "estado": "hecha",
@@ -69,6 +69,11 @@
    "fin": "2026-12-20T10:13:56+00:00",
    "segundos": 158,
    "cache_nuevos": 0
+  },
+  "web": {
+   "estado": "hecha",
+   "nota": "módulo no disponible",
+   "fin": "2026-12-20T10:14:02+00:00"
   }
  },
  "ejecucion": {
@@ -78,5 +83,6 @@
   "fecha": "2026-12-20T10:11:16+00:00",
   "modo": "incremental"
  },
- "manual": true
+ "manual": true,
+ "fin": "2026-12-20T10:14:02+00:00"
 }
