@@ -8,8 +8,7 @@ artículo de Wikipedia de esos discos trae la tabla de críticas profesionales: 
 Cómo:
 1. Las listas «List of AAAA albums» de Wikipedia enlazan cada disco con su artículo: de ahí sale qué artículo es el
    de cada disco nuestro (mismo artista y título). Sin búsquedas a ciegas: si el disco no está enlazado, no se toca.
-2. De cada artículo se lee su texto (`/wiki/Título?action=raw`, lo que permite el robots.txt de Wikipedia; la API y
-   `/w/` no lo están) y se sacan las críticas de la plantilla. Se guarda en una caché y solo se vuelve a leer si el
+2. De cada artículo se lee su texto (por lotes, con la API de MediaWiki: decisión del usuario del 13-dic; sin camino «uno a uno») y se sacan las críticas de la plantilla. Se guarda en una caché y solo se vuelve a leer si el
    disco es reciente (las críticas se van añadiendo las primeras semanas).
 3. Se añaden al disco como reseñas (vía «wikipedia»); si ya había una del mismo medio, se completa.
 
@@ -230,6 +229,8 @@ def textos_de_lote(respuesta: str, pedidos: list[str]) -> dict[str, str]:
         for _ in range(4):
             if t2 in salto:
                 t2 = salto[t2]
+        if t2 not in destino and t2.replace("_", " ") in destino:      # la API cuenta «_» y « » como lo mismo
+            t2 = t2.replace("_", " ")
         if t2 in destino:
             out[t] = destino[t2]
     return out
@@ -238,6 +239,43 @@ def textos_de_lote(respuesta: str, pedidos: list[str]) -> dict[str, str]:
 def lotes(titulos: list[str], n: int):
     for i in range(0, len(titulos), n):
         yield titulos[i:i + n]
+
+
+def _toca_leer(e: dict | None, d: dict, art: str, hoy: dt.date, refrescar: int, dispersion: int, recientes: int) -> bool:
+    """¿Hay que (volver a) leer este artículo? Sin caché, siempre; con caché, al caducar (escalonado) y solo si el disco es reciente."""
+    if not e:
+        return True
+    try:
+        edad = (hoy - dt.date.fromisoformat(d["fecha"])).days
+    except (KeyError, TypeError, ValueError):
+        edad = 0
+    return (hoy - dt.date.fromisoformat(e["fecha"])).days > dias_escalonados(refrescar, dispersion, art) and edad < recientes
+
+
+def leer_por_lotes(nav, api: dict, titulos: list[str], bloqueo: list[str]) -> dict[str, str]:
+    """{título: texto wiki} de los títulos que existen, pedidos a la API de MediaWiki en lotes. Un bloqueo (429, captcha) corta
+    todo y se anota en `bloqueo`: no se insiste ni se busca otro camino (regla del usuario). Un lote con error se salta."""
+    out: dict[str, str] = {}
+    if not (api.get("activo") and api.get("url")):
+        if titulos:
+            print("!! críticas de Wikipedia: la API por lotes está desactivada (criticas_wikipedia.api.activo): no se lee nada nuevo.", flush=True)
+        return out
+    for grupo in lotes(titulos, int(api.get("lote", 20))):
+        if bloqueo:
+            break
+        url = api["url"].format(titulos=urllib.parse.quote("|".join(t.replace(" ", "_") for t in grupo), safe="_(),'!-."))
+        try:
+            r = nav.get(url)
+        except (Bloqueado, Prohibido) as e:               # regla del usuario: parar y avisar (sin saltarlo)
+            bloqueo.append(str(e))
+            print(f"!! críticas de Wikipedia (API): {e}. No se le pide nada más a Wikipedia en esta ejecución; "
+                  f"se usan las críticas ya guardadas y el resto de fases sigue.", flush=True)
+            break
+        except ConnectionError:
+            continue
+        if r.estado == 200:
+            out.update(textos_de_lote(r.texto, grupo))
+    return out
 
 
 # ------------------------------------------------------------------ proceso
@@ -253,41 +291,19 @@ def main(argv: list[str] | None = None) -> int:
     candidatos = datos_io.leer(config, "candidato")
     discos = candidatos
     nav = Navegador(config, RAIZ)
-    base = cfg.get("articulo", "https://en.wikipedia.org/wiki/{titulo}?action=raw")
     nombres = cfg.get("plantillas") or ["Album ratings", "Music ratings"]
-
+    api = cfg.get("api") or {}
     bloqueo: list[str] = []          # si Wikipedia nos frena (429/bloqueo): no se le pide nada más, se sigue con la caché
 
-    def leer(titulo: str) -> str | None:
-        if bloqueo:
-            return None
-        for _ in range(3):                                     # sigue hasta 2 redirecciones
-            url = base.format(titulo=urllib.parse.quote(titulo.replace(" ", "_"), safe="()_,'!-.%"))
-            try:
-                r = nav.get(url)
-            except (Bloqueado, Prohibido) as e:               # regla del usuario: parar y avisar (sin saltarlo)
-                bloqueo.append(str(e))
-                print(f"!! críticas de Wikipedia: {e}. No se le pide nada más a Wikipedia en esta ejecución; "
-                      f"se usan las críticas ya guardadas y el resto de fases sigue.", flush=True)
-                return None
-            except ConnectionError:
-                return None
-            if r.estado != 200:
-                return None
-            m = re.match(r"\s*#REDIRECT\s*\[\[([^\]|#]+)", r.texto, re.I)
-            if not m:
-                return r.texto
-            titulo = m.group(1).strip()
-        return None
+    def leer_lotes(titulos: list[str]) -> dict[str, str]:
+        return leer_por_lotes(nav, api, titulos, bloqueo)
 
-    # 1. qué artículo es el de cada disco
+    # 1. qué artículo es el de cada disco (las listas del año se piden también por lotes)
     anios = sorted({d["fecha"][:4] for d in discos if (d.get("fecha") or "")[:4].isdigit()})
     articulos: dict[str, str] = {}
-    for a in anios:
-        for plantilla_lista in cfg.get("listas") or []:
-            texto = leer(plantilla_lista.format(anio=a))
-            if texto:
-                articulos.update(articulos_de_lista(texto))
+    paginas = [p.format(anio=a) for a in anios for p in cfg.get("listas") or []]
+    for texto in leer_lotes(paginas).values():
+        articulos.update(articulos_de_lista(texto))
     print(f"críticas de Wikipedia: {len(articulos)} discos con artículo en las listas de {', '.join(anios)}")
     guardar_referencia(config, articulos)
 
@@ -299,58 +315,27 @@ def main(argv: list[str] | None = None) -> int:
     recientes = int(cfg.get("refrescar_si_menos_de_dias", 240))
     maximo = int(cfg.get("max_articulos", 1500))
     leidos = con_tabla = nuevas = 0
-    # C3: los artículos que toca leer se piden por lotes a la API de Wikipedia (documentada para programas; decisión del usuario
-    # 13-dic) en vez de uno a uno: ≈1.400 lecturas a 2 s pasan a ≈70 peticiones. Lo que el lote no trae, se lee como antes.
-    api = cfg.get("api") or {}
-    por_lote: dict[str, str] = {}
-    if api.get("activo") and api.get("url"):
-        toca, vistos = [], set()
-        for d in discos:
-            art = articulos.get(clave_disco(d.get("artista", ""), d.get("titulo", "")))
-            if not art or art in vistos:
-                continue
-            e = cache.get(art)
-            try:
-                edad = (hoy - dt.date.fromisoformat(d["fecha"])).days
-            except (KeyError, TypeError, ValueError):
-                edad = 0
-            if not e or ((hoy - dt.date.fromisoformat(e["fecha"])).days > dias_escalonados(refrescar, dispersion, art) and edad < recientes):
-                vistos.add(art)
-                toca.append(art)
-        for grupo in lotes(toca[:maximo], int(api.get("lote", 20))):
-            if bloqueo:
-                break
-            url = api["url"].format(titulos=urllib.parse.quote("|".join(t.replace(" ", "_") for t in grupo), safe="_(),'!-."))
-            try:
-                r = nav.get(url)
-            except (Bloqueado, Prohibido) as e:
-                bloqueo.append(str(e))
-                print(f"!! críticas de Wikipedia (API): {e}. No se le pide nada más a Wikipedia en esta ejecución.", flush=True)
-                break
-            except ConnectionError:
-                continue
-            if r.estado == 200:
-                por_lote.update(textos_de_lote(r.texto, grupo))
-        print(f"  API de Wikipedia: {len(por_lote)} de {len(toca[:maximo])} artículos por lotes", flush=True)
+    # Los artículos que toca leer se piden por lotes a la API de Wikipedia (N9.103-3.6: ya no hay camino «uno a uno»). Lo que el
+    # lote no trae (error, maxlag, bloqueo) conserva su caché y se vuelve a intentar en la próxima ejecución.
+    toca, vistos = [], set()
+    for d in discos:
+        art = articulos.get(clave_disco(d.get("artista", ""), d.get("titulo", "")))
+        if not art or art in vistos:
+            continue
+        if _toca_leer(cache.get(art), d, art, hoy, refrescar, dispersion, recientes):
+            vistos.add(art)
+            toca.append(art)
+    por_lote = leer_lotes(toca[:maximo])
+    print(f"  API de Wikipedia: {len(por_lote)} de {len(toca[:maximo])} artículos por lotes", flush=True)
     for d in discos:
         art = articulos.get(clave_disco(d.get("artista", ""), d.get("titulo", "")))
         if not art:
             continue
         e = cache.get(art)
-        try:
-            edad_disco = (hoy - dt.date.fromisoformat(d["fecha"])).days
-        except (KeyError, TypeError, ValueError):
-            edad_disco = 0
-        viejo = not e or ((hoy - dt.date.fromisoformat(e["fecha"])).days > dias_escalonados(refrescar, dispersion, art) and edad_disco < recientes)
-        if viejo and leidos < maximo:
-            texto = por_lote.pop(art) if art in por_lote else leer(art)
+        if art in por_lote:
+            lista, agregadas = criticas(por_lote.pop(art), nombres)
             leidos += 1
-            if texto is not None:
-                lista, agregadas = criticas(texto, nombres)
-                e = cache[art] = {"fecha": hoy.isoformat(), "criticas": lista, "agregadas": agregadas}
-                if leidos % 50 == 0:
-                    guardar_json(p_cache, cache, ensure_ascii=False, indent=0, sort_keys=True)
-                    print(f"  {leidos} artículos leídos", flush=True)
+            e = cache[art] = {"fecha": hoy.isoformat(), "criticas": lista, "agregadas": agregadas}
         if not e or not e.get("criticas"):
             continue
         con_tabla += 1

@@ -31,15 +31,15 @@ class Falso:
     def get(self, url):
         Falso.pedidas.append(url)
         if "api.php" in url:
+            if "List_of_2026_albums" in url:      # N9.103-3.6: las listas del año también llegan por la API
+                return R(_api([("List of 2026 albums", LISTA)]))
             return R(_api([("Alfa (album)", TABLA), ("Beta", TABLA)]))
-        if "List_of_2026_albums" in url and "(" not in url:
-            return R(LISTA)
         return R("", 404)
 
 
-def _ejecutar(tmp_path, monkeypatch, api=True):
+def _ejecutar(tmp_path, monkeypatch, api=True, nav=None):
     Falso.pedidas = []
-    monkeypatch.setattr(cw, "Navegador", Falso)
+    monkeypatch.setattr(cw, "Navegador", nav or Falso)
     cand = tmp_path / "c.json"
     cand.write_text(json.dumps({"discos": [
         {"artista": "Uno", "titulo": "Alfa", "fecha": "2026-05-01"},
@@ -85,5 +85,29 @@ def test_resultado_de_la_fase_con_api(tmp_path, monkeypatch):
     assert set(por) == {"Alfa", "Beta", "Gamma"}                      # Delta no tiene artículo en la lista
     assert por["Alfa"]["articulo"] == "Alfa (album)" and por["Alfa"]["nuestro"] is True
     assert por["Beta"]["nuestro"] is False and por["Alfa"]["ep"] is False
-    api = [u for u in Falso.pedidas if "api.php" in u]
+    api = [u for u in Falso.pedidas if "api.php" in u and "List_of" not in u]
     assert len(api) == 1 and "Alfa_(album)%7CBeta" in api[0]          # Gamma está fresco: no se pide
+    assert not [u for u in Falso.pedidas if "api.php" not in u], "nada se lee de uno en uno (action=raw)"
+
+
+def test_sin_api_no_se_lee_nada_y_se_usa_la_cache(tmp_path, monkeypatch, capsys):
+    filas = _ejecutar(tmp_path, monkeypatch, api=False)
+    assert Falso.pedidas == []
+    assert [d["titulo"] for d in filas if d.get("resenas")] == []        # sin listas no hay artículo conocido: nada que fusionar
+    assert "desactivada" in capsys.readouterr().out
+
+
+def test_lote_con_error_deja_la_cache_y_no_cae_a_uno_a_uno(tmp_path, monkeypatch):
+    pedidas = []
+
+    class Maxlag(Falso):
+        def get(self, url):
+            pedidas.append(url)
+            if "List_of_2026_albums" in url:
+                return R(_api([("List of 2026 albums", LISTA)]))
+            return R(json.dumps({"error": {"code": "maxlag"}}))
+
+    _ejecutar(tmp_path, monkeypatch, nav=Maxlag)
+    cache = json.loads((tmp_path / "cache.json").read_text())
+    assert set(cache) == {"Gamma"}
+    assert not [u for u in pedidas if "action=raw" in u]
