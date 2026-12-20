@@ -2004,6 +2004,8 @@ requisitos:
   - frescura_fuente
   - caida_de_items
   - acierto_por_fuente
+  - fuente_sin_aportacion
+  - metricas_por_fuente_guardadas
   - estado_sin_novedades_o_aviso
   - url_del_anio_en_curso
   - terminos_de_uso_revisados
