@@ -35,7 +35,37 @@ if (OBSERVADOR_PORTADAS) addEventListener("load", () => setTimeout(() => {
   const viejo = OBSERVADOR_PORTADAS; OBSERVADOR_PORTADAS = crearObservadorPortadas("400% 0px");   // N9.111: 200 → 400 % (medido en móvil 4G, scroll rápido: 22 % → 48 % pintadas a 250 ms con prioridad baja a las lejanas) viejo.disconnect();
   document.querySelectorAll("img[data-src]").forEach(im => OBSERVADOR_PORTADAS.observe(im));
 }, 1000), { once: true });
+// ------------------------------------------------------------ N9.102-4.7: ventana de tarjetas del listado
+// Las tarjetas a más de ~2 pantallas de lo que se ve se VACÍAN (sus nodos se guardan sin tocar en `__nodos`, así las imágenes no se recrean) y conservan la altura
+// medida: el listado largo pasa de ~19 elementos por tarjeta a ~1 fuera de la ventana y el scroll no salta. Al acercarse vuelven a su sitio.
+// Se activa siempre salvo bajo automatización (las pruebas recorren TODAS las tarjetas del DOM; fluidez.cjs lo activa con window.__VENTANA).
+const VENTANA = "IntersectionObserver" in window && (!navigator.webdriver || !!window.__VENTANA);
+function ventanaSoltar(c) {
+  if (!c.dataset.lejos) return;
+  c.replaceChildren(...c.__nodos); c.__nodos = null; c.style.height = ""; delete c.dataset.lejos;
+}
+const OBSERVADOR_VENTANA = VENTANA ? new IntersectionObserver(es => {
+  for (const e of es) {
+    const c = e.target;
+    if (e.isIntersecting) { ventanaSoltar(c); continue; }
+    if (c.dataset.lejos || !c.isConnected || !c.firstChild || c.contains(document.activeElement) || c.closest(".previa")) continue;
+    const h = Math.round(e.boundingClientRect.height); if (h < 20) continue;        // sin caja (sección plegada, content-visibility…): no se toca
+    c.__nodos = [...c.childNodes]; c.style.height = h + "px"; c.dataset.lejos = "1"; c.replaceChildren();
+  }
+}, { rootMargin: "200% 0px" }) : null;
+function ventanaObservar(raiz) {
+  if (!OBSERVADOR_VENTANA) return;
+  const cs = raiz.matches?.("#contenido .tarjeta") ? [raiz] : raiz.querySelectorAll ? raiz.querySelectorAll(".tarjeta") : [];
+  for (const c of cs) if (c.closest("#contenido")) OBSERVADOR_VENTANA.observe(c);
+}
+function ventanaRestaurarTodo(raiz) { raiz.querySelectorAll(".tarjeta[data-lejos]").forEach(ventanaSoltar); }
+if (VENTANA) {        // al cambiar el ancho las alturas guardadas dejan de valer: se vuelve a medir todo
+  let t0; addEventListener("resize", () => { clearTimeout(t0); t0 = setTimeout(() => {
+    const cs = [...document.querySelectorAll("#contenido .tarjeta")]; cs.forEach(c => { ventanaSoltar(c); OBSERVADOR_VENTANA.unobserve(c); });
+    cs.forEach(c => OBSERVADOR_VENTANA.observe(c)); }, 250); });
+}
 function registrarPortadas(raiz) {
+  ventanaObservar(raiz);
   const ims = raiz.matches?.("img[data-src]") ? [raiz] : raiz.querySelectorAll ? raiz.querySelectorAll("img[data-src]") : [];
   for (const im of ims) { if (OBSERVADOR_PORTADAS) OBSERVADOR_PORTADAS.observe(im); else pedirPortada(im); }
 }
@@ -107,7 +137,7 @@ function restaurarVista(k) {
   scrollTo(0, v.scroll);
   return true;
 }
-function ponerHTML(main, html) { if (!guardarVista(main)) guardarImagenes(main); main.replaceChildren(plantilla(html)); }
+function ponerHTML(main, html) { if (!guardarVista(main)) { ventanaRestaurarTodo(main); guardarImagenes(main); } main.replaceChildren(plantilla(html)); }
 // lo que se añade al final de una pantalla (el resto de la portada, tras las primeras tarjetas) reutiliza igual las imágenes
 function anadirHTML(main, html) { main.append(plantilla(html)); }
 {       // todas las pantallas escriben «main.innerHTML = …»: pasan por ponerHTML (sin tocar los ~15 sitios que lo hacen)

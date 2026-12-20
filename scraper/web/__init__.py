@@ -27,7 +27,7 @@ from .portadas import (  # noqa: F401
     hosts_imagen, portada_permitida, _portadas, _portadas_remotas, expandir_portada, _RX_CAA, _RX_DZ, DEFECTOS_INDICE, compactar_portada, compactar, TAMANOS_TARJETA, srcset_portada,
 )
 from .resenas import (  # noqa: F401
-    etiquetas_visibles, nota_10, medios_filtro, puestos_del_anio, cita, resumen, nombre_publico, listas_por_medio, es_destacado, puntuacion,
+    etiquetas_visibles, nota_10, nota_agregada_disco, medios_filtro, puestos_del_anio, cita, resumen, nombre_publico, listas_por_medio, es_destacado, puntuacion,
 )
 from .fama import (  # noqa: F401
     senales_fama, compartir_fama_artista, PESOS_FAMA, fama, cortes_fama, interes,

@@ -26,15 +26,20 @@ def etiquetas_visibles(d: dict, tax_obj, mapeo: dict, maximo: int = 10) -> list[
 
 
 def nota_10(texto: str | None) -> float | None:
-    """'7.5/10' → 7.5 · '4/5' → 8.0 · '85%' → 8.5 · '9' → None (sin escala)."""
-    if not texto:
-        return None
-    m = re.search(r"(\d+(?:[.,]\d+)?)\s*/\s*(\d+)", texto)
-    if m:
-        v, escala = float(m.group(1).replace(",", ".")), float(m.group(2))
-        return round(v * 10 / escala, 1) if escala in (5, 10, 100) and v <= escala else None
-    m = re.search(r"(\d{1,3})\s*%", texto)
-    return round(int(m.group(1)) / 10, 1) if m else None
+    """Nota sobre 10. La normalización vive en UN solo sitio: `scraper.resenas.nota_10` (escalas, %, letras y dobles de data/medios.yaml)."""
+    from ..resenas import nota_10 as _nota_10
+    return _nota_10(texto, _medios())
+
+
+def _medios() -> dict:
+    from ..resenas import cargar_medios
+    return cargar_medios()
+
+
+def nota_agregada_disco(resenas: list[dict]) -> float | None:
+    """Nota publicada del disco: `scraper.resenas.nota_agregada` (peso por medio y mínimo `notas.minimo_medios` de data/medios.yaml)."""
+    from ..resenas import nota_agregada
+    return nota_agregada(resenas, _medios())
 
 
 def medios_filtro(discos: list[dict], salida: list[dict], cfg_fuentes: dict, minimo: int) -> list[dict]:
