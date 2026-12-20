@@ -27,6 +27,60 @@ Ahora hay **dos carriles**:
 - **En local**: `git fetch origin datos && python -m scraper.ramas superponer` deja los datos reales en tu copia (están ignorados por git:
   no se guardan por error). Para ver el estado del proyecto (`docs/estado.md`, `docs/validacion.md`) en GitHub hay que mirar la rama `datos`.
 
+## 0 bis. Estado del código a 20-dic-2026 (qué cambió desde las secciones N9.81 y N9.102/103, que describen el 13-dic)
+
+Las secciones largas de más abajo son análisis del 13-dic y siguen siendo ciertas como diagnóstico; esta lista dice **qué está ya en el código** (rama
+de trabajo; lo marcado «sin unir» no está ni en la rama ni en `main`). Todo lo medido sale de `git log --since=2026-12-19` y del código; nada de esto
+se ha vuelto a medir en una carga real salvo lo que se dice.
+
+**Salida (web)**
+- `scraper/web.py` **ya no existe como fichero**: es el paquete `scraper/web/` con `comun`, `principal`, `feeds`, `fichas`, `artistas`, `portadas`, `previa`,
+  `resenas`, `confianza`, `fama`, `idiomas` (`python -m scraper.web` sigue valiendo: `__main__.py`). Donde las secciones D.3 y N9.102-4 dicen `scraper/web.py`,
+  léase ese paquete.
+- `site/app.js` **ya no existe**: son 8 scripts clásicos ordenados en `site/js/` (`01-base`, `02-portadas`, `03-listado`, `04-vistas`, `05-artista`,
+  `06-busqueda-datos`, `07-ficha`, `08-arranque`), partidos por tema (commit `aa38185fb`, en `main`). `scraper/verificacion.py` y la prueba de alta densidad
+  entienden «app.js» como esos scripts.
+- La nota publicada sigue siendo la media de siempre; `nota_10` delega en `scraper.resenas` y existe `nota_agregada` (≥ 3 medios distintos) **lista pero sin
+  publicar**: con ese mínimo solo ~700 de ~5.700 discos tendrían nota (commit `c27b5c6aa`).
+
+**Recogida (`scraper/recoger.py`)**
+- `main()` es una secuencia de **7 fases sobre un contexto común** `c`, sin cambiar la lógica (protegida por una prueba de equivalencia):
+  `fase_preparar`, `fase_leer`, `fase_agrupar`, `fase_enriquecer`, `fase_reglas`, `fase_menciones`, `fase_escribir` (N9.103-1.3).
+- Los números fijos de recoger están en `data/config.yaml` → `recogida.*` (N9.103-1.10) y hay una aportación por fuente (discos, únicos, reseñas, menciones) con
+  aviso tras 3 cargas con 0 (N9.103-1.6; las métricas por fuente también las lee `validar`, commit `32015822c`).
+- **Contrato de claves versionado** (N9.103-1.9): `data/contratos.yaml` → `claves` (`version: 1`, `versiones: {1: huella}`) lista las claves de un `Item` (lo que
+  devuelven los lectores) y de un candidato. Quien añada, quite o renombre una clave debe subir `version` y apuntar la huella nueva; `tests/test_almacen.py`
+  falla si cambian sin versión.
+
+**Críticas, reseñas y búsqueda inversa**
+- `scraper/referencia_wikipedia.py`: la referencia de Wikipedia (`data/referencia_wikipedia.json`, comprobación `famosos_presentes`) sale de la fase críticas a su
+  módulo (N9.103-3.6). Listas y artículos van **solo por lotes de la API**, sin camino «uno a uno»; los discos de más de 240 días se refrescan con tope propio.
+- Una reseña por (disco, medio) con prioridad por completitud (N9.103-3.4/3.13/3.2); búsqueda inversa por déficit (< 3 reseñas, solo reseñas, un medio una vez por
+  disco: N9.103-3.7); **ejecución dirigida** `python -m scraper.busqueda_inversa --famosos N [--seco] [--fuentes ..] [--max-consultas N]` (los N discos más
+  mencionados sin reseña, sin límite de fecha; `--seco` solo calcula el plan, sin red: N0.30, N9.103-3.1).
+- `scraper/medios_enlaces.py` (recomprobar enlaces de reseñas: **solo la lógica con topes, sin red**; N9.103-3.14) y `scraper/medios_rendimiento.py`
+  (`python -m scraper.medios_rendimiento`: estimación sin red de qué medio ganaría más discos sin reseña; vale para **ordenar**, no para prometer cifras).
+  La tabla de qué lectores escribir está en `data/medios.yaml` → `lectores_pendientes` (decisión en `docs/fuentes-y-generos.md`, «Lectores de medios grandes»).
+
+**Artistas**
+- Ficheros nuevos (todos datos generados: van a la rama `datos`, nunca a `main`): `data/artistas_discos.json` (discos de cada artista, también colaboraciones,
+  N9.103-5.6), `data/metricas_artistas.json` (peticiones, segundos, caché y errores por trabajo de la fase, `scraper/artistas_metricas.py`, N9.103-5.12),
+  `data/popularidad_estado.json` (por disco preguntado: fecha y `dato`/`sin_dato`, N9.103-5.10) y `data/wikidata_acuerdo.json` (acuerdo de Wikidata con
+  MusicBrainz, `python -m scraper.wikidata_artistas`, N9.103-5.8). Ficha única, caducidad repartida, repaginado y búsqueda de nombres: N9.103-5.2/5.3/5.5/5.6/5.7/5.11.
+- `exportar_artistas` es la única función de salida de la fase (N9.103-5.13); el diseño de tablas de artista está en `scraper/artistas_esquema.py` **sin tocar
+  `almacen.py`** (N9.103-5.4). `validar` mide la calidad por campo de los datos de artista (N9.103-5.14).
+- TheAudioDB: medida y decisión en `docs/fuentes-y-generos.md` (resultado: se queda solo para género).
+
+**Clasificación**: `mapear --propuestas` genera la lista de propuestas de subgénero con recuentos sin tocar la taxonomía (N9.103-4.8); el paso LLM de pago salió
+(N9.103-4.12); `estado_fuentes` guarda el historial por pasada de clasificar y distingue «sin datos» de «no es nuestro» (N9.103-4.9/4.10).
+
+**Pendiente de probar en humo (ramas SIN unir, ni en la rama de trabajo ni en `main`)**
+- `worktree-agent-a802942c64631a144` — almacén (`scraper/almacen.py`): **migraciones 3 y 4** (tablas STRICT con columnas, instantánea con integridad, métricas y
+  regresión, huella de idempotencia, contrato ODCS y alarmas de límites; `tests/test_almacen_n9106.py`). Escrito y con pruebas propias; **no se ha probado en humo** ni
+  con el almacén real, y una migración publicada no se edita después.
+- `worktree-agent-a82d62c92fe758baa` — `scraper/pipeline.py`: **huella de entradas por fase**, intentos con espera y tope, `ejecutar_fase` único y prueba de
+  recorrido (N9.103-7.5, 7.6, 7.12) Misma situación: **pendiente de probar en humo**; no cuenta como hecho.
+
 ## 1. Visión general
 
 ```

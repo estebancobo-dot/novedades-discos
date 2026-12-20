@@ -518,3 +518,41 @@ Pesos aprendidos (acierto de cada fuente en calibración): web 0,76 (solo cuando
 | N9.105-8 | **Prueba pequeña de audio, solo si hay permiso:** ver si el usuario quiere probar audio con un conjunto de 50 discos que él tenga; si no, cerrar la opción con lo escrito aquí. | Decisión del usuario apuntada en `data/peticiones.yaml`; sin ella no se hace nada. |
 
 *Fuentes consultadas el 13 y 14-dic-2026: las enlazadas arriba. Páginas que devolvieron 403 y por tanto no se leyeron: Discogs (términos y normas de géneros, `robots.txt`), AllMusic y RateYourMusic (`robots.txt`), Last.fm (condiciones, solo por resumen de la búsqueda).*
+
+## TheAudioDB: decisión «solo género» (N9.103-5.9, 20-dic-2026)
+
+**Pregunta:** ¿vale TheAudioDB como segunda opinión de los campos del ARTISTA (país, año de inicio, biografía), además de lo que ya aporta al género del disco?
+**Medida** (`scraper/theaudiodb_artistas.py`; muestra guardada de 400 artistas en `tests/fixtures/theaudiodb_muestra.json`; la prueba reproduce tabla y decisión;
+clave pública 123, mismo corte de nombre ≥ 0,86 que `enriquecer.theaudiodb`):
+
+| Medida | Resultado |
+|---|---|
+| Artistas de la muestra | 400 |
+| Encontrados | 153 (**37,2 %**); 4 con otro nombre (no cuentan) → 149 válidos |
+| Con género | 111 |
+| Con biografía | **0** |
+| Acuerdo de país con MusicBrainz | **96,5 %** (111 de 115 comparables) |
+| Acuerdo de año de inicio (solo grupos) | 84,6 % (55 de 65); para personas no se compara (MusicBrainz guarda el nacimiento y TheAudioDB el inicio de carrera: 33 casos) |
+| País nuevo para los artistas sin país en MusicBrainz | **4,0 %** (de 100 sin país) |
+
+**Decisión** (regla en `data/config.yaml` → `artistas.theaudiodb_decision`: acuerdo de país ≥ 95, de inicio ≥ 80 y país nuevo ≥ 10 % de los sin país): **`solo_genero`**.
+Cumple los dos acuerdos pero no la ganancia (4 % < 10 %), y no aporta biografías. TheAudioDB **se queda exactamente como está** (género/estilo cuando lo demás no
+resolvió, E4: 1.080 discos) y no se guarda como fuente de país, año ni biografía. Nunca se quita por esta medida. Sin verificar: los términos de uso de la clave 123 en una
+web pública (N9.81-B-E4 sigue pendiente).
+
+## Lectores de medios grandes: qué escribir y qué no (N9.103-3.9, 20-dic-2026)
+
+Decisión tomada solo con lo ya documentado en el repo (robots.txt comprobado el 13-dic, sin peticiones nuevas); la tabla vive en `data/medios.yaml` → `lectores_pendientes`
+y la comprueba `tests/test_medios_lectores.py`. «Cobertura Wikipedia» = reseñas de ese medio que ya entran por la tabla «Album ratings» de Wikipedia; un lector directo solo
+añade lo reciente y lo que Wikipedia no recoge. Orden por retorno y por riesgo.
+
+| Orden | Medio | Decisión | Vía | Nota | Espera | Cobertura Wikipedia | Dónde gana |
+|---|---|---|---|---|---|---|---|
+| 1 | Pitchfork | **leer** | feed de reseñas para lo reciente + sitemap; nunca el buscador (lleva «?», vetado) | 0–10 en la ficha (falta un lector de ficha) | 2 s | 340 | indie, rock, synth |
+| 2 | Consequence | **leer** | feed (ETag/Last-Modified) y sitemap; sin búsqueda inversa (`?s=` vetado) | letra A+…F (la convierte `nota_10`) | 2 s | no medida | indie, rock, pop |
+| 3 | Clash | **leer** | sitemap, una petición cada 20 s (Crawl-delay 20), con tope por carga | 0–10 | 20 s | 252 | indie, rock, synth |
+| 4 | Mojo | **comprobar robots** | robots.txt no está documentado: una sola petición a robots.txt y a la portada de reseñas; si hay desafío o veto, descartar sin insistir | estrellas 0–5 | 2 s | 165 | rock |
+| 5 | AllMusic | **descartado** | 403 con Cloudflare («Just a moment»): bloqueo, parar y no insistir (regla del usuario); solo entra por Wikipedia (444 reseñas) | estrellas | — | 444 | — |
+
+Aviso de método: `python -m scraper.medios_rendimiento` (sin red) solo ordena; sobrevalora porque los discos sin reseña son los más oscuros. Ninguno de los tres lectores «leer»
+está escrito todavía.

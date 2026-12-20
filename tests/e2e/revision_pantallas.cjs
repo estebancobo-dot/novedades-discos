@@ -45,6 +45,15 @@ function INSTRUMENTO() {
   try { new PerformanceObserver(l => { for (const e of l.getEntries()) if (e.interactionId) M.evMax = Math.max(M.evMax, e.duration); }).observe({ type: 'event', durationThreshold: 16, buffered: true }); } catch (e) {}
   document.addEventListener('load', e => { if (e.target.tagName === 'IMG') pintadas.set(e.target, true); }, true);
   // imágenes visibles en este instante (dentro del viewport o del cuadro abierto)
+  // N9.119: con srcset de anchos («w»), naturalWidth no son los píxeles del fichero sino los píxeles CSS (descriptor ÷ sizes): la medida de borrosidad salía falsa. Se carga la dirección elegida
+  // (currentSrc) en un Image suelto, que sí da el tamaño real; hasta que llega se usa naturalWidth.
+  const REAL = new Map();
+  const pxReales = im => {
+    if (!im.srcset || !im.currentSrc) return im.naturalWidth;
+    const u = im.currentSrc;
+    if (!REAL.has(u)) { REAL.set(u, 0); const x = new Image(); x.onload = () => REAL.set(u, x.naturalWidth); x.src = u; }
+    return REAL.get(u) || im.naturalWidth;
+  };
   M.imgs = () => {
     const vh = innerHeight, vw = innerWidth, dpr = devicePixelRatio, out = [];
     const raiz = document.querySelector('dialog[open]') || document;
@@ -53,7 +62,7 @@ function INSTRUMENTO() {
       if (r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw) continue;
       const cs = getComputedStyle(im); if (cs.visibility === 'hidden' || cs.display === 'none') continue;
       const pintada = im.complete && im.naturalWidth > 0;
-      out.push({ s: (im.currentSrc || im.src || '').slice(-40), ok: pintada, rota: im.complete && !im.naturalWidth && !!im.getAttribute('src'), nw: im.naturalWidth, w: Math.round(r.width), h: Math.round(r.height), dpr,
+      out.push({ s: (im.currentSrc || im.src || '').slice(-40), ok: pintada, rota: im.complete && !im.naturalWidth && !!im.getAttribute('src'), nw: pxReales(im), w: Math.round(r.width), h: Math.round(r.height), dpr,
         cl: (im.closest('[class]') ? String(im.closest('[class]').className).split(' ')[0] : '').slice(0, 20), op: +cs.opacity, lazy: im.loading || '' });
     }
     return out;

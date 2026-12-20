@@ -578,6 +578,14 @@ portadas:                  # copia de las portadas lentas de Cover Art Archive a
   propia_max_bytes: 24000  # ninguna copia propia pesa más (baja la calidad y, si hace falta, el lado)
   propias_max_por_ejecucion: 500
   propias_max_seg: 1500    # tope de tiempo real por ejecución; el resto, en la siguiente
+  # N9.119: variantes de cada copia propia (img/p/<hash>-<lado>.webp; la de siempre, <hash>.webp de 400 px, no cambia). Los lados menores que propia_lado salen de la copia
+  # (sin red) y sirven a las miniaturas (lista 56 px, Lo mejor 64 px, calendario 49 px); los mayores se bajan de la fuente (Deezer 1000…) y sirven a la ficha. Sin variante, la web usa la de 400 px.
+  propias_variantes: [200, 1000]
+  propias_variante_max_bytes: {200: 10000, 1000: 100000}
+  variantes_max_por_ejecucion: 400
+  variantes_max_seg: 600
+  # N9.120: tras los discos de la ventana de inicio, se copian (con el mismo tope por ejecución) los anteriores con reseñas o en listas: salen en Lo mejor, Mi música, parecidos y artista
+  propias_fuera_ventana: true
   propias_intervalo: 0.3   # segundos entre peticiones a una CDN (Cover Art Archive sigue con `intervalo`)
 
 # N0.20/N0.23: universo de discos del mundo (volcado de MusicBrainz, workflow universo.yml)
