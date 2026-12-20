@@ -236,6 +236,8 @@ function htmlRelacionadosDe(parecidos, mismos) {
 let FOCO_ORIGEN = false;
 let FIRMA_AL_ABRIR = "";
 const firmaLista = () => [urlEstado(), Object.keys(MI_LISTA).join(), Object.keys(SIGUIENDO).join(), DATOS?.discos.length, LANG, VISTA].join("|");
+// N9.77/N9.102-4.11: cerrar la ficha es un fundido corto (View Transitions, con respaldo y sin animación si hay «menos movimiento»; ver conTransicion)
+function cerrarFicha() { const d = $("#ficha"); if (d.open) conTransicion(() => { if (d.open) d.close(); }); }
 async function abrirFicha(id) {
   if (!POR_ID[id]) {          // N9.102-4.5: un enlace a un disco se abre con su fichero (2 KB), sin bajar los años enteros; solo si la publicación no lo tiene se baja lo de siempre
     const x = await datosDisco(id);
@@ -317,7 +319,7 @@ async function abrirFicha(id) {
       <p class="aviso"><a class="avisar-error" href="${esc(urlAvisoError(d))}" target="_blank" rel="noopener">${t("ficha.avisar_error")}</a></p>
     </div>`;
   dlg.dataset.id = d.id;              // qué disco muestra la ficha (lo usan las pruebas al saltar de una a otra)
-  $(".f-cerrar", dlg).onclick = () => dlg.close();
+  $(".f-cerrar", dlg).onclick = () => cerrarFicha();
   const alPulsarEstado = e => {
     const b = e.currentTarget, id = b.id;
     alternarEstado(d, b.dataset.estado); b.outerHTML = botonEstado(d, b.dataset.estado, id);
@@ -410,7 +412,7 @@ async function abrirFicha(id) {
         if (c && (!document.activeElement || document.activeElement === document.body)) c.focus({ preventScroll: true }); };
       enfocar(); for (const ms of [0, 60, 250]) setTimeout(enfocar, ms); }
   };
-  dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
+  dlg.onclick = e => { if (e.target === dlg) cerrarFicha(); };
   if (!dlg.open) dlg.showModal();
   dlg.scrollTop = 0; dlg.querySelectorAll(".f-cuerpo, .f-scroll").forEach(x => { x.scrollTop = 0; });   // N8.5: cada disco empieza arriba (antes heredaba el scroll del anterior)
   const conFicha = location.pathname + location.search + "#disco=" + enc(id);
