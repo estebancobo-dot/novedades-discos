@@ -1,88 +1,79 @@
 {
  "modo": "incremental",
- "inicio": "2026-12-20T10:04:06+00:00",
- "terminada": true,
+ "inicio": "2026-12-20T10:11:16+00:00",
+ "terminada": false,
  "fases": {
   "recoger": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-20T10:04:06+00:00"
+   "fin": "2026-12-20T10:11:16+00:00"
   },
   "enriquecer": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-20T10:04:06+00:00"
+   "fin": "2026-12-20T10:11:16+00:00"
   },
   "criticas": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-20T10:04:06+00:00"
+   "fin": "2026-12-20T10:11:16+00:00"
   },
   "busqueda_inversa": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-20T10:04:06+00:00"
+   "fin": "2026-12-20T10:11:16+00:00"
   },
   "clasificar": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-20T10:04:06+00:00"
+   "fin": "2026-12-20T10:11:16+00:00"
   },
   "mapear": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-20T10:04:06+00:00"
+   "fin": "2026-12-20T10:11:16+00:00"
   },
   "clasificar_2": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-20T10:04:06+00:00"
+   "fin": "2026-12-20T10:11:16+00:00"
   },
   "artistas": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-20T10:04:06+00:00"
+   "fin": "2026-12-20T10:11:16+00:00"
   },
   "informe": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-20T10:04:06+00:00"
+   "fin": "2026-12-20T10:11:16+00:00"
   },
   "referencias": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-20T10:04:06+00:00"
+   "fin": "2026-12-20T10:11:16+00:00"
   },
   "validar": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-20T10:04:06+00:00"
+   "fin": "2026-12-20T10:11:16+00:00"
   },
   "auditoria": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-20T10:04:06+00:00"
+   "fin": "2026-12-20T10:11:16+00:00"
   },
   "portadas": {
-   "estado": "hecha",
-   "inicio": "2026-12-20T10:04:06+00:00",
-   "fin": "2026-12-20T10:06:40+00:00",
-   "segundos": 153,
-   "cache_nuevos": 0
-  },
-  "web": {
-   "estado": "hecha",
-   "nota": "módulo no disponible",
-   "fin": "2026-12-20T10:06:46+00:00"
+   "estado": "en_curso",
+   "inicio": "2026-12-20T10:11:16+00:00"
   }
  },
  "ejecucion": {
-  "id": "50610913827-1",
+  "id": "50611626112-1",
   "rama": "main",
   "sha": "1fdfe71b2d",
-  "fecha": "2026-12-20T10:04:06+00:00",
+  "fecha": "2026-12-20T10:11:16+00:00",
   "modo": "incremental"
  },
- "manual": true,
- "fin": "2026-12-20T10:06:46+00:00"
+ "manual": true
 }
