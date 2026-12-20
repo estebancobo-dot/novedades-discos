@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-20T10:28:06+00:00",
+ "fecha": "2026-12-20T18:09:57+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -10,8 +10,8 @@
    "fallo": 1
   },
   "datos": {
-   "ok": 10,
-   "fallo": 1,
+   "ok": 9,
+   "fallo": 2,
    "sin_comprobar": 1,
    "aviso": 1
   },
@@ -34,9 +34,9 @@
    "sin_comprobar": 3
   },
   "procesos": {
-   "ok": 15,
+   "ok": 13,
    "sin_comprobar": 3,
-   "aviso": 4,
+   "aviso": 6,
    "fallo": 2
   },
   "publicacion": {
@@ -440,7 +440,7 @@
    "fase_duena": "orquestacion"
   },
   "R37": {
-   "estado": "ok",
+   "estado": "aviso",
    "capa": "procesos",
    "texto": "Persistencia, tolerancia a fallos, reanudar",
    "comprobaciones": [
@@ -1351,10 +1351,11 @@
    "fase_duena": "consolidar"
   },
   "J6": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "datos",
    "texto": "Discografía del artista",
    "comprobaciones": [
+    "calidad_artistas",
     "discografia_artistas"
    ],
    "severidad": "bloquea",
@@ -1862,7 +1863,7 @@
    "fase_duena": "orquestacion"
   },
   "P14": {
-   "estado": "ok",
+   "estado": "aviso",
    "capa": "procesos",
    "texto": "El estado de la carga es verdadero: una parada por tiempo queda como «parcial» (código 75, aviso visible) y una ejecución a medias se ve en la validación",
    "comprobaciones": [
@@ -2941,7 +2942,7 @@
   "X126": {
    "estado": "ok",
    "capa": "web",
-   "texto": "A5 y A6: sin controles táctiles menores de 24 px, selectores de 36 px o más, filas de discografía y enlaces de la cabecera de 44 px o más, y cabecera móvil de 480 px como mucho sin «Primer disco conocido»",
+   "texto": "A5 y A6: sin controles táctiles menores de 24 px, selectores de 36 px o más, filas de discografía y enlaces de la cabecera de 44 px o más, y cabecera móvil de 520 px como mucho (480 antes de que los enlaces pasaran a 44 px de alto, N9.122) sin «Primer disco conocido»",
    "comprobaciones": [
     "web:X126"
    ],
@@ -3278,6 +3279,8 @@
     "frescura_fuente",
     "caida_de_items",
     "acierto_por_fuente",
+    "fuente_sin_aportacion",
+    "metricas_por_fuente_guardadas",
     "estado_sin_novedades_o_aviso",
     "url_del_anio_en_curso",
     "terminos_de_uso_revisados",
@@ -3485,7 +3488,7 @@
   "varios_subgeneros": {
    "estado": "ok",
    "valor": 7617,
-   "detalle": "discos con dos o más subgéneros",
+   "detalle": "discos con dos o más subgéneros: 44.3 % (mínimo 10.0 %)",
    "ejemplos": []
   },
   "mapeo_sin_pendientes": {
@@ -3632,11 +3635,12 @@
   },
   "tamano_ficheros": {
    "estado": "fallo",
-   "valor": 130.9,
-   "detalle": "el fichero más grande ocupa el 131 % de 50 MiB (aviso 70 %, fallo 95 %)",
+   "valor": 141.8,
+   "detalle": "el fichero más grande ocupa el 142 % de 50 MiB (aviso 70 %, fallo 95 %)",
    "ejemplos": [
+    "data/almacen_datos.db: 70.9 MiB (142 % del aviso de GitHub)",
     "data/discos.json: 65.4 MiB (131 % del aviso de GitHub)",
-    "data/novedades.db: 62.1 MiB (124 % del aviso de GitHub)"
+    "data/novedades.db: 63.9 MiB (128 % del aviso de GitHub)"
    ]
   },
   "disco_solo_de_fuente_prohibida": {
@@ -3655,9 +3659,9 @@
    "estado": "aviso",
    "valor": {
     "discos_viejos": 17188,
-    "cache_pct": 9.6
+    "cache_pct": 1.4
    },
-   "detalle": "17188 de 17188 discos con reglas de otra versión (la actual es 81279cb7)",
+   "detalle": "17188 de 17188 discos con reglas de otra versión (la actual es 81279cb7); solo el 1.4 % de las peticiones vino de la caché (mínimo 50 %)",
    "ejemplos": [
     "ｔｅｐｈ ｃｏ. 愛 – 深圳 HEIGHTS: eb2cb7c9",
     "Zéro Absolu – La Saignée: eb2cb7c9",
@@ -3673,10 +3677,12 @@
    "ejemplos": []
   },
   "ejecucion_sin_parar": {
-   "estado": "ok",
-   "valor": "terminada",
-   "detalle": "la última ejecución terminó",
-   "ejemplos": []
+   "estado": "aviso",
+   "valor": "parcial",
+   "detalle": "la ejecución del 2026-12-20T12:47 sigue a medias (tiempo); la diaria la continúa",
+   "ejemplos": [
+    "recoger: parcial"
+   ]
   },
   "portadas_respetan_bloqueo": {
    "estado": "ok",
@@ -3935,6 +3941,18 @@
    "detalle": "fuentes que dan menos de la mitad de su media de items",
    "ejemplos": []
   },
+  "fuente_sin_aportacion": {
+   "estado": "sin_datos",
+   "valor": null,
+   "detalle": "estado_fuentes.json todavía no trae `aporta` por fuente (la próxima carga lo guarda)",
+   "ejemplos": []
+  },
+  "metricas_por_fuente_guardadas": {
+   "estado": "ok",
+   "valor": 0,
+   "detalle": "72 fuentes medidas en la última ejecución",
+   "ejemplos": []
+  },
   "acierto_por_fuente": {
    "estado": "aviso",
    "valor": 2,
@@ -4120,22 +4138,22 @@
   "ranking_ponderado": {
    "estado": "ok",
    "valor": 2.0,
-   "detalle": "media bayesiana activada",
+   "detalle": "media bayesiana: 5 notas de 8,5 → 8.87 puntos; 1 nota de 10 → 8.8",
    "ejemplos": []
   },
   "rendimiento_movil": {
    "estado": "ok",
-   "valor": 98,
-   "detalle": "Lighthouse móvil 98 (mínimo 90) · 2026-12-20 · LCP 2.4 s · bloqueo 20 ms · 2183 elementos",
+   "valor": 99,
+   "detalle": "Lighthouse móvil 99 (mínimo 90) · 2026-12-20 · LCP 2.2 s · bloqueo 20 ms · 2183 elementos",
    "ejemplos": [
     "fecha: 2026-12-20",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 2.4 s",
+    "lcp: 2.2 s",
     "tbt: 20 ms",
-    "cls: 0.009",
+    "cls: 0.008",
     "fcp: 1.1 s",
     "elementos: 2183",
-    "peso: Total size was 635 KiB"
+    "peso: Total size was 641 KiB"
    ]
   },
   "web_publicada": {
@@ -4161,7 +4179,7 @@
   },
   "capturas_al_dia": {
    "estado": "ok",
-   "valor": 0.0,
+   "valor": 0.2,
    "detalle": "días desde las capturas más antiguas (máximo 8)",
    "ejemplos": []
   },
@@ -4501,8 +4519,8 @@
   },
   "peticiones_registradas": {
    "estado": "fallo",
-   "valor": 170,
-   "detalle": "170 peticiones de 364 mensajes; todas con requisito",
+   "valor": 171,
+   "detalle": "171 peticiones de 373 mensajes; todas con requisito",
    "ejemplos": [
     "mensaje 303 sin apuntar",
     "mensaje 353 sin apuntar",
@@ -4625,6 +4643,29 @@
     "Kid Ramos: «Strange Things Happening» ~ «Strange Things Happen» (93)",
     "The Plot In You: «The Volumes Series» ~ «The Volume Series» (96)"
    ]
+  },
+  "calidad_artistas": {
+   "estado": "fallo",
+   "valor": {
+    "discografia": {
+     "con_fecha": 10475,
+     "sin_fecha": 0,
+     "caducados_pct": 0.0,
+     "max_semana_pct": 12.2
+    },
+    "parecidos": {
+     "con_fecha": 9000,
+     "sin_fecha": 0,
+     "caducados_pct": 0.0,
+     "max_semana_pct": 100.0
+    },
+    "discos_sin_artista_pct": 12.7
+   },
+   "detalle": "calidad por campo de los datos de artista (ficha, discografía, biografía, parecidos)",
+   "ejemplos": [
+    "64 artistas con exactamente 100 filas de discografía sin marca truncada",
+    "parecidos: 100.0 % de las caducidades en una semana (máximo 15 %)"
+   ]
   }
  },
  "fases": {
@@ -4670,9 +4711,11 @@
   },
   "W7": {
    "total": 9,
-   "ok": 9,
-   "faltan": [],
-   "lista": true
+   "ok": 8,
+   "faltan": [
+    "J6"
+   ],
+   "lista": false
   },
   "W8": {
    "total": 18,
@@ -4796,20 +4839,20 @@
   }
  },
  "totales": {
-  "ok": 291,
-  "aviso": 12,
-  "fallo": 14,
+  "ok": 288,
+  "aviso": 14,
+  "fallo": 15,
   "sin_comprobar": 13
  },
  "por_severidad": {
   "bloquea": {
-   "ok": 140,
-   "fallo": 1,
+   "ok": 139,
+   "fallo": 2,
    "aviso": 2
   },
   "vigila": {
-   "ok": 151,
-   "aviso": 10,
+   "ok": 149,
+   "aviso": 12,
    "fallo": 13,
    "sin_comprobar": 1
   },
@@ -4818,9 +4861,9 @@
   }
  },
  "peticiones": {
-  "total": 170,
+  "total": 171,
   "cumplida": 122,
-  "pendiente": 47,
+  "pendiente": 48,
   "rechazada": 1,
   "lista": [
    {
@@ -5082,7 +5125,8 @@
     "pide": "Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48)",
     "estado": "pendiente",
     "faltan": [
-     "P9"
+     "P9",
+     "R37"
     ]
    },
    {
@@ -5133,8 +5177,10 @@
     "id": "Q041",
     "mensaje": 42,
     "pide": "Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker?",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "R37"
+    ]
    },
    {
     "id": "Q042",
@@ -5142,6 +5188,7 @@
     "pide": "Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad, IA, UX y estado del arte, todo automático sin gastar",
     "estado": "pendiente",
     "faltan": [
+     "R37",
      "R38"
     ]
    },
@@ -5170,7 +5217,8 @@
     "pide": "Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar lo posible",
     "estado": "pendiente",
     "faltan": [
-     "P9"
+     "P9",
+     "R37"
     ]
    },
    {
@@ -5235,7 +5283,8 @@
     "pide": "Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada",
     "estado": "pendiente",
     "faltan": [
-     "P4"
+     "P4",
+     "R37"
     ]
    },
    {
@@ -6117,6 +6166,13 @@
     "id": "Q170",
     "mensaje": 362,
     "pide": "En móvil la web sigue mal: el listado tarda con scroll rápido y las portadas tardan en cargar; los álbumes similares salen tarde, lentos y pequeños; la foto redonda del artista y la discografía salen muy pequeñas; hay parpadeo y la navegación no es fluida",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q171",
+    "mensaje": 368,
+    "pide": "Saber cómo seguir en bloques con las ~600 tareas: agruparlas, ordenarlas y hacerlas en paralelo de la mejor manera",
     "estado": "cumplida",
     "faltan": []
    }
@@ -7166,5 +7222,42 @@
    }
   }
  },
- "avisos_historial": []
+ "avisos_historial": [
+  "familia «synthdark»: 1533 → 3184",
+  "familia «metal»: 2643 → 3452",
+  "familia «indiepop»: 3011 → 4060",
+  "familia «punkgarage»: 1416 → 2320",
+  "fuente «popmatters»: 94 → 0",
+  "fuente «americanauk»: 38 → 995",
+  "fuente «klof»: 20 → 412",
+  "fuente «glide»: 87 → 42",
+  "fuente «americanahighways»: 21 → 1055",
+  "fuente «getreadytorock»: 24 → 538",
+  "fuente «louder»: 4000 → 10",
+  "fuente «pauseandplay»: 71 → 2309",
+  "fuente «tlobf»: 777 → 39",
+  "fuente «sideline»: 64 → 937",
+  "fuente «angrymetalguy»: 45 → 1186",
+  "fuente «distortedsound»: 28 → 745",
+  "fuente «radar_musicbrainz»: 356 → 8033",
+  "fuente «radar_listenbrainz»: 468 → 18606",
+  "fuente «radar_deezer»: 348 → 4681",
+  "fuente «ohboy»: 30 → 10",
+  "fuente «frontiers»: 49 → 4",
+  "fuente «yearendlists»: 32895 → 13313",
+  "fuente «beatsperminute»: 41 → 355",
+  "motivo «fuera de la ventana»: 36 → 98",
+  "motivo «idioma deu»: 80 → 129",
+  "motivo «idioma fra»: 98 → 148",
+  "motivo «idioma ita»: 28 → 51",
+  "motivo «idioma jpn»: 42 → 63",
+  "motivo «idioma spa»: 65 → 137",
+  "motivo «idioma swe»: 27 → 37",
+  "motivo «no es un disco»: 46 → 5",
+  "motivo «reedición o formato especial»: 877 → 566",
+  "motivo «tipo excluido»: 538 → 1298",
+  "fuente «holler» ha dejado de dar discos (12 → 0)",
+  "fuente «popmatters» ha dejado de dar discos (94 → 0)",
+  "fuente «regen» ha dejado de dar discos (10 → 0)"
+ ]
 }

@@ -10,23 +10,62 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 |---|---:|---:|---:|---:|---:|
 | alcance | 1 | 0 | 0 | 0 | 0 |
 | clasificacion | 7 | 2 | 1 | 0 | 0 |
-| datos | 10 | 1 | 1 | 0 | 1 |
+| datos | 9 | 1 | 2 | 0 | 1 |
 | descubrimiento | 4 | 0 | 1 | 0 | 0 |
 | estudio | 2 | 0 | 0 | 0 | 0 |
 | fuentes | 16 | 2 | 2 | 0 | 0 |
 | informe | 0 | 0 | 0 | 0 | 1 |
 | proceso | 0 | 0 | 0 | 0 | 3 |
-| procesos | 15 | 4 | 2 | 0 | 3 |
+| procesos | 13 | 6 | 2 | 0 | 3 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 2 | 1 | 1 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
 | web | 228 | 2 | 6 | 0 | 5 |
 
-**Total: 330 requisitos** · cumplen 291 · aviso 12 · no cumplen 14 · sin datos 0 · sin comprobación 13
+**Total: 330 requisitos** · cumplen 288 · aviso 14 · no cumplen 15 · sin datos 0 · sin comprobación 13
 
-**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 143 (🔴 1, 🟡 2) · vigila 175 (🔴 13, 🟡 10) · info 12 (🔴 0, 🟡 0)
+**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 143 (🔴 2, 🟡 2) · vigila 175 (🔴 13, 🟡 12) · info 12 (🔴 0, 🟡 0)
 
-Requisitos que bloquean y hoy no cumplen: C1 (fallo), L3 (aviso), L5 (aviso)
+Requisitos que bloquean y hoy no cumplen: C1 (fallo), J6 (fallo), L3 (aviso), L5 (aviso)
+
+## Cambios bruscos frente a la ejecución anterior
+
+- familia «synthdark»: 1533 → 3184
+- familia «metal»: 2643 → 3452
+- familia «indiepop»: 3011 → 4060
+- familia «punkgarage»: 1416 → 2320
+- fuente «popmatters»: 94 → 0
+- fuente «americanauk»: 38 → 995
+- fuente «klof»: 20 → 412
+- fuente «glide»: 87 → 42
+- fuente «americanahighways»: 21 → 1055
+- fuente «getreadytorock»: 24 → 538
+- fuente «louder»: 4000 → 10
+- fuente «pauseandplay»: 71 → 2309
+- fuente «tlobf»: 777 → 39
+- fuente «sideline»: 64 → 937
+- fuente «angrymetalguy»: 45 → 1186
+- fuente «distortedsound»: 28 → 745
+- fuente «radar_musicbrainz»: 356 → 8033
+- fuente «radar_listenbrainz»: 468 → 18606
+- fuente «radar_deezer»: 348 → 4681
+- fuente «ohboy»: 30 → 10
+- fuente «frontiers»: 49 → 4
+- fuente «yearendlists»: 32895 → 13313
+- fuente «beatsperminute»: 41 → 355
+- motivo «fuera de la ventana»: 36 → 98
+- motivo «idioma deu»: 80 → 129
+- motivo «idioma fra»: 98 → 148
+- motivo «idioma ita»: 28 → 51
+- motivo «idioma jpn»: 42 → 63
+- motivo «idioma spa»: 65 → 137
+- motivo «idioma swe»: 27 → 37
+- motivo «no es un disco»: 46 → 5
+- motivo «reedición o formato especial»: 877 → 566
+- motivo «tipo excluido»: 538 → 1298
+- fuente «holler» ha dejado de dar discos (12 → 0)
+- fuente «popmatters» ha dejado de dar discos (94 → 0)
+- fuente «regen» ha dejado de dar discos (10 → 0)
 
 ## Comprobaciones que fallan o avisan
 
@@ -38,9 +77,10 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), L3 (aviso), L5 (aviso)
     - Andy Hedges – The Westerner: le falta americana
     - Saint Agnes – Your God Fearing Days are About to Begin: le falta blues-rock; sobra traditional-country
     - 38 Special – Milestone: le falta southern-rock
-- 🔴 **tamano_ficheros**: el fichero más grande ocupa el 131 % de 50 MiB (aviso 70 %, fallo 95 %) — 130.9
+- 🔴 **tamano_ficheros**: el fichero más grande ocupa el 142 % de 50 MiB (aviso 70 %, fallo 95 %) — 141.8
+    - data/almacen_datos.db: 70.9 MiB (142 % del aviso de GitHub)
     - data/discos.json: 65.4 MiB (131 % del aviso de GitHub)
-    - data/novedades.db: 62.1 MiB (124 % del aviso de GitHub)
+    - data/novedades.db: 63.9 MiB (128 % del aviso de GitHub)
 - 🔴 **frescura_fuente**: fuentes activas que llevan mucho más de su cadencia sin aportar nada (fallo: obsoletas, más de 180 días) — 8
     - frontiers: último item 2025-01-31 (688 días; su cadencia es de 8 días y el umbral 30)
     - scm_resenas: último item 2026-11-02 (48 días; su cadencia es de 11 días y el umbral 33)
@@ -63,13 +103,16 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), L3 (aviso), L5 (aviso)
     - punkgarage 2025-12: 7.8 % (media de la familia 27 %)
     - rock 2025-12: 7.1 % (media de la familia 24 %)
     - synthdark 2025-12: 2.4 % (media de la familia 6 %)
-- 🔴 **peticiones_registradas**: 170 peticiones de 364 mensajes; todas con requisito — 170
+- 🔴 **peticiones_registradas**: 171 peticiones de 373 mensajes; todas con requisito — 171
     - mensaje 303 sin apuntar
     - mensaje 353 sin apuntar
     - mensaje 354 sin apuntar
 - 🔴 **perdidos_reportados**: 1 de 3 en la web; 1 con causa apuntada — 1
     - Wycked Angel – Intensifier
     - Zeitgeist – These Colours: comprobado 2026-12-06: no figura en MusicBrainz ni en Deezer (búsqueda por artista y por título); sin fuente que lo anuncie no se puede añadir
+- 🔴 **calidad_artistas**: calidad por campo de los datos de artista (ficha, discografía, biografía, parecidos) — discografia {'con_fecha': 10475, 'sin_fecha': 0, 'caducados_pct': 0.0, 'max_semana_pct': 12.2}, parecidos {'con_fecha': 9000, 'sin_fecha': 0, 'caducados_pct': 0.0, 'max_semana_pct': 100.0}, discos_sin_artista_pct 12.7
+    - 64 artistas con exactamente 100 filas de discografía sin marca truncada
+    - parecidos: 100.0 % de las caducidades en una semana (máximo 15 %)
 - 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 4 ya revisados — 5
     - Tuk Smith & The Restless Hearts – Troubled Paradise: EP (según la fuente)
     - Parker Barrow – Hold The Mash: EP según MusicBrainz
@@ -94,12 +137,14 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), L3 (aviso), L5 (aviso)
     - «experimental» → experimental-rock: 11.1 % de acierto en 9 discos revisados (mínimo 70.0 %)
     - «pop rock» → pop-rock: 60.0 % de acierto en 10 discos revisados (mínimo 70.0 %)
     - «soft rock» → aor: 30.0 % de acierto en 10 discos revisados (mínimo 70.0 %)
-- 🟡 **reglas_y_cache_al_dia**: 17188 de 17188 discos con reglas de otra versión (la actual es 81279cb7) — discos_viejos 17188, cache_pct 9.6
+- 🟡 **reglas_y_cache_al_dia**: 17188 de 17188 discos con reglas de otra versión (la actual es 81279cb7); solo el 1.4 % de las peticiones vino de la caché (mínimo 50 %) — discos_viejos 17188, cache_pct 1.4
     - ｔｅｐｈ ｃｏ. 愛 – 深圳 HEIGHTS: eb2cb7c9
     - Zéro Absolu – La Saignée: eb2cb7c9
     - Zangoma – Faka Mulilo: eb2cb7c9
     - XENNON – Neolopolis: eb2cb7c9
     - Void of Hope – Proof of Existence: eb2cb7c9
+- 🟡 **ejecucion_sin_parar**: la ejecución del 2026-12-20T12:47 sigue a medias (tiempo); la diaria la continúa — parcial
+    - recoger: parcial
 - 🟡 **fuente_con_aporte_unico**: fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-21) — scm_radar [143, 60], scm_resenas [3, 1], scm_noticias [3, 1], whiskeyriff [9, 1], americanauk [105, 35], twangville [9, 0], cst [14, 4], nodepression [11, 2]
     - twangville: 9 discos, 0 únicos
     - glide: 19 discos, 0 únicos
@@ -138,7 +183,7 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), L3 (aviso), L5 (aviso)
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**170 peticiones** sacadas del chat · cumplidas 122 · pendientes 47 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
+**171 peticiones** sacadas del chat · cumplidas 122 · pendientes 48 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
 
 | Petición | Mensaje | Qué pediste | Estado | Requisitos que faltan |
 |---|---:|---|---|---|
@@ -151,16 +196,17 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), L3 (aviso), L5 (aviso)
 | Q016 | 1 | Plan corto antes de programar y un commit por fase | 🔴 pendiente | R34 |
 | Q027 | 13 | Añadir los géneros y subgéneros de agenda-conciertos (rock, pop y afines; también el mensaje 14) | 🔴 pendiente | R46 |
 | Q031 | 16 | Revisar qué ofrecen AOTY, RYM, Metacritic y AllMusic, de forma automática (también 17, 26, 30 y 57) | 🔴 pendiente | P6 |
-| Q034 | 25 | Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48) | 🔴 pendiente | P9 |
+| Q034 | 25 | Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48) | 🔴 pendiente | P9, R37 |
 | Q038 | 32 | No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33) | 🔴 pendiente | P4 |
-| Q042 | 43 | Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad,  | 🔴 pendiente | R38 |
+| Q041 | 42 | Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker? | 🔴 pendiente | R37 |
+| Q042 | 43 | Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad,  | 🔴 pendiente | R37, R38 |
 | Q043 | 47 | Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? | 🔴 pendiente | P9, P4 |
 | Q044 | 48 | Revisar el chat de arriba a abajo y escribir lo pedido, lo hecho y lo validado | 🔴 pendiente | P9 |
-| Q045 | 49 | Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar | 🔴 pendiente | P9 |
+| Q045 | 49 | Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar | 🔴 pendiente | P9, R37 |
 | Q046 | 52 | Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53) | 🔴 pendiente | P4 |
 | Q051 | 57 | Saber cómo entran los discos nuevos cada semana y que no se pierden | 🔴 pendiente | R44 |
 | Q052 | 57 | Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) | 🔴 pendiente | P4, R13 |
-| Q053 | 59 | Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada | 🔴 pendiente | P4 |
+| Q053 | 59 | Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada | 🔴 pendiente | P4, R37 |
 | Q054 | 62 | Web en inglés y español con selector (y el 63: cambiar el título) | 🔴 pendiente | L3, L5 |
 | Q058 | 76 | Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) | 🔴 pendiente | R13 |
 | Q061 | 80 | ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensi | 🔴 pendiente | R44 |
@@ -218,7 +264,6 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), L3 (aviso), L5 (aviso)
 | Q037 | 31 | Lo mejor del año: cómo se hace y qué géneros incluye | 🟢 cumplida | — |
 | Q039 | 34 | Listas de fin de año de yearendlists.com (AllMusic y todas las de discos) | 🟢 cumplida | — |
 | Q040 | 36 | ¿Aportan Musicboard, MusicTaste y The Shfl? | 🟢 cumplida | — |
-| Q041 | 42 | Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker? | 🟢 cumplida | — |
 | Q047 | 54 | Aprobar las peticiones de cambio de forma automática | 🟢 cumplida | — |
 | Q048 | 55 | Web profesional: carátulas, reseñas integradas, puntuaciones claras y artistas claros | 🟢 cumplida | — |
 | Q049 | 56 | Revisar a fondo New Music Tracker | 🟢 cumplida | — |
@@ -312,6 +357,7 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), L3 (aviso), L5 (aviso)
 | Q168 | 340 | Dejar «R&B» dentro de soul-blues y vaporwave dentro de synthwave; esperar al resultado de las tareas de anális | 🟢 cumplida | — |
 | Q169 | 360 | Diseño no monolítico: dividir la web (site/app.js 2.521 líneas, scraper/web.py 1.155) en módulos para poder de | 🟢 cumplida | — |
 | Q170 | 362 | En móvil la web sigue mal: el listado tarda con scroll rápido y las portadas tardan en cargar; los álbumes sim | 🟢 cumplida | — |
+| Q171 | 368 | Saber cómo seguir en bloques con las ~600 tareas: agruparlas, ordenarlas y hacerlas en paralelo de la mejor ma | 🟢 cumplida | — |
 
 ## Fases de la web: ¿se pueden publicar?
 
@@ -325,7 +371,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W4 | 🟢 2 de 2 | — |
 | W5 | 🟢 5 de 5 | — |
 | W6 | 🟢 5 de 5 | — |
-| W7 | 🟢 9 de 9 | — |
+| W7 | 8 de 9 | J6 |
 | W8 | 🟢 18 de 18 | — |
 | W9 | 🟢 9 de 9 | — |
 | W10 | 🟢 7 de 7 | — |
@@ -387,7 +433,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R34 | Plan corto y OK antes de programar; un commit por fase | procesos | info | orquestacion | ⚫ sin comprobación automática |
 | R35 | Action semanal | procesos | vigila | orquestacion | 🟢 cumple |
 | R36 | Todo automático, sin sesión ni gasto | procesos | vigila | orquestacion | 🟢 cumple |
-| R37 | Persistencia, tolerancia a fallos, reanudar | procesos | vigila | orquestacion | 🟢 cumple |
+| R37 | Persistencia, tolerancia a fallos, reanudar | procesos | vigila | orquestacion | 🟡 aviso |
 | R38 | Escenarios nominales, de borde, esquina y error | procesos | vigila | orquestacion | 🟡 aviso |
 | R39 | Rendimiento | web | bloquea | web | 🟢 cumple |
 | R40 | Secretos fuera del chat y del código | procesos | bloquea | orquestacion | 🟢 cumple |
@@ -478,7 +524,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | J3 | Lista de canciones | datos | bloquea | consolidar | 🟢 cumple |
 | J4 | Origen del artista | datos | bloquea | consolidar | 🟢 cumple |
 | J5 | Popularidad | datos | bloquea | consolidar | 🟢 cumple |
-| J6 | Discografía del artista | datos | bloquea | consolidar | 🟢 cumple |
+| J6 | Discografía del artista | datos | bloquea | consolidar | 🔴 no cumple |
 | K1 | Capturas de cada pantalla en móvil y escritorio en cada ejecución; cada fase se publica so | validacion | vigila | validar | 🟢 cumple |
 | K2 | Pruebas automáticas de contenido: portada en la primera pantalla, título y artista visible | validacion | vigila | validar | 🟢 cumple |
 | K3 | Comparación lado a lado con NMT en las mismas pantallas | validacion | vigila | validar | 🟢 cumple |
@@ -529,7 +575,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R48 | Géneros pensados para discos nuevos, no copiados de la agenda de conciertos: cada subgéner | datos | vigila | consolidar | 🟢 cumple |
 | P12 | Los ficheros de datos no se acercan al límite de GitHub: aviso al 70 % de 50 MiB y fallo a | procesos | vigila | orquestacion | 🔴 no cumple |
 | P13 | Las cachés de páginas y lecturas no están en git (127.000 ficheros): viajan en la caché de | procesos | vigila | orquestacion | 🟢 cumple |
-| P14 | El estado de la carga es verdadero: una parada por tiempo queda como «parcial» (código 75, | procesos | vigila | orquestacion | 🟢 cumple |
+| P14 | El estado de la carga es verdadero: una parada por tiempo queda como «parcial» (código 75, | procesos | vigila | orquestacion | 🟡 aviso |
 | P8 | Los discos de cada semana entran solos y a tiempo (la última recogida tiene ≤ 8 días) | procesos | vigila | orquestacion | 🟢 cumple |
 | P9 | Todas las peticiones del chat apuntadas con sus requisitos; su estado se calcula solo (dat | procesos | vigila | orquestacion | 🔴 no cumple |
 | C21 | Cada canción de la ficha enlaza a su página (Deezer) | web | bloquea | web | 🟢 cumple |
