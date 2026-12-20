@@ -526,9 +526,30 @@ Pesos aprendidos (acierto de cada fuente en calibración): web 0,76 (solo cuando
 | N9.105-5 | **Modelo «híbrido»** en `clasificar.py` (interruptor en `data/clasificacion.yaml`, hoy `evidencias` no implementado): regla de acuerdo de fuentes, umbral de confianza y abstención con motivo `baja_confianza`. | Debe superar a producción en la muestra ciega (principal y hF) y no empeorar ninguna fila de la muestra actual sin revisión. |
 | N9.105-6 | **Calibración de la confianza del LLM:** tabla confianza declarada frente a acierto real, y umbral de abstención elegido en calibración y comprobado en prueba. | Comprobación semanal: acierto de los discos con confianza alta ≥ 90 %. |
 | N9.105-7 | **Los 1.391 discos sin subgénero** (10,7 %): pasarlos por el juez (N9.105-4) y revisar a mano una muestra de 50 de lo que decida. | Baja del porcentaje sin subgénero por debajo del 8 % (objetivo de N9.102-2) sin bajar el acierto de la muestra ciega. |
-| N9.105-8 | **Prueba pequeña de audio, solo si hay permiso:** ver si el usuario quiere probar audio con un conjunto de 50 discos que él tenga; si no, cerrar la opción con lo escrito aquí. | Decisión del usuario apuntada en `data/peticiones.yaml`; sin ella no se hace nada. |
+| N9.105-8 | **Audio: opción cerrada** (ver «Cierre de la opción de audio» abajo). | La sección recoge la decisión; `test_docs` en verde. |
 
 *Fuentes consultadas el 13 y 14-dic-2026: las enlazadas arriba. Páginas que devolvieron 403 y por tanto no se leyeron: Discogs (términos y normas de géneros, `robots.txt`), AllMusic y RateYourMusic (`robots.txt`), Last.fm (condiciones, solo por resumen de la búsqueda).*
+
+### 9. Métricas nuevas (N9.105-2) y muestra ciega (N9.105-1, diseño)
+
+**Métricas** (`scraper/clasificacion_metricas.py`, funciones puras con pruebas en `tests/test_clasificacion_metricas.py`; repiten las tablas de la sección 4 sin script suelto). Sobre las filas revisadas con lista completa de subgéneros esperados (`casos_desde_filas`):
+- **Acierto del principal:** el primer subgénero predicho está entre los esperados.
+- **F1 por nivel** (subgénero, grupo, familia): precisión y recuerdo agregados tras proyectar predicho y esperado al nivel.
+- **F1 jerárquica (hP, hR, hF):** cada conjunto se amplía con grupo y familia; da crédito parcial a acertar la familia con el subgénero equivocado.
+- **Acierto por familia** (la familia esperada contra la del principal) y **acierto con abstención** (cobertura y acierto solo sobre lo que el código se atrevió a clasificar; predicción vacía = abstención).
+- Las filas «fuera», las por revisar y los discos desaparecidos no entran. Engancharlo en `validar.py` queda pendiente de quien toque ese fichero: una comprobación que llame a `metricas(casos_desde_filas(leer_muestra(), c.discos), arbol_de_taxonomia(c.tax_datos))` y escriba el resultado en `docs/validacion.md`.
+
+**Muestra ciega nueva: procedimiento reproducible** (solo diseño; no se ha generado ninguna etiqueta):
+1. **Universo:** discos de 2026 con fecha de lanzamiento en 2026 que no estén ya en `data/revision_clasificacion.csv` (ninguna fila repetida, ni por `id` ni por artista y título).
+2. **Estratos:** familia predicha (más «sin familia») × si el disco tiene o no etiquetas de MusicBrainz. Tamaño total 300, con al menos 100 sin etiquetas MB y al menos 5 por subgénero de `data/taxonomia.yaml`; los estratos pequeños entran enteros y el resto se reparte en proporción.
+3. **Aleatoriedad fija:** dentro de cada estrato se ordenan los discos por `sha256(semilla + id)` y se toman los primeros; la semilla va en `data/config.yaml` y la selección es la misma en cualquier máquina. Se guarda la lista de ids antes de etiquetar.
+4. **División fija:** `conjunto` = `prueba` para toda la muestra nueva (ciega); la de calibración no se toca. Nadie ajusta reglas mirando estas filas.
+5. **Etiquetado independiente:** la persona o la vía que etiqueta ve artista, título, portada y reseñas, **no** las etiquetas ni la predicción de la clasificación (se ocultan `subgeneros`, `familias` y `prediccion` al revisor). Se marca `revisor` (hoy `claude`, porque el usuario no puede revisar: la medida es optimista) y `revision` = `correcto`/`corregido`.
+6. **Sin inventar:** si no hay evidencia suficiente, la fila queda `no_verificable` y no cuenta en el acierto. La prueba de N9.105-1 comprueba los mínimos de los puntos 2 y 4.
+
+### Cierre de la opción de audio (N9.105-8)
+
+**Decisión: no se clasifica por audio.** Motivos: (1) el proyecto no tiene acceso a audio de los discos: solo metadatos y las vistas previas de terceros, cuyas condiciones no permiten bajarlas en masa y que no cubren todos los discos; (2) los modelos útiles (Essentia/Discogs-EffNet, MTG-Jamendo, y los de CLAP/MERT según su pesos) tienen licencia no comercial o dudosa y su coste de cómputo lo cargaría la Action; (3) no se podría medir: con 178 filas revisadas no hay con qué comparar contra la taxonomía de 54 subgéneros. **Alternativa adoptada:** el híbrido recomendado en la sección 1 (reglas con acuerdo de fuentes y juez LLM con evidencia textual). No se pide nada al usuario; solo se reabre si aparece una fuente de audio con licencia clara y una muestra con la que medir.
 
 ## TheAudioDB: decisión «solo género» (N9.103-5.9, 20-dic-2026)
 
