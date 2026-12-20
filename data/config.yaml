@@ -489,6 +489,8 @@ web:
   # N4.11: un disco es «destacado» con la misma regla para todos los años: nota ponderada (la de «Lo mejor») ≥ nota_ponderada,
   # o estar en `listas` o más listas de fin de año (hoy ≈ 14-15 % de los discos de 2025 y de 2026)
   destacado: {nota_ponderada: 7.5, listas: 2}
+  # N9.103-5.6: los discos de una colaboración salen también en la página de cada integrante si la identificación (data/artistas_discos.json) tiene al menos esta confianza
+  artistas_colaboraciones: {confianza_min: 0.7}
   # N9.102-4.4: tarjetas de «Esta semana» ya escritas en index.html (título, artista, nota y portada propia): la primera pantalla se ve completa sin esperar a JavaScript ni a inicio.json
   previa_tarjetas: 24
   # N9.102-4.9: días hacia atrás (desde el lunes) que lleva `inicio.json`, lo que baja la primera pantalla (≤ 150 KB comprimidos); el resto de la ventana va en `inicio_resto.json`
