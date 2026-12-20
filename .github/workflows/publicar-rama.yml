@@ -63,11 +63,34 @@ jobs:
         with: {node-version: "22"}
       - name: Prueba en navegador y puerta de validación
         if: steps.previo.outputs.listo == 'si'
+        env:
+          SHA_PROBADO: ${{ github.event.workflow_run.head_sha }}
+          RUN_PRUEBAS: ${{ github.event.workflow_run.id }}
         run: |
           pip install -r requirements.txt
-          npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.10.2
-          npx playwright install --with-deps chromium
-          tests/e2e/web_paralelo.sh site || echo "La prueba en navegador tiene fallos: la puerta decide"
+          # N9.103-7.8: si tras unir main el código es el mismo que acaba de probar `Pruebas` (mismo SHA: main no traía nada nuevo),
+          # el resultado del navegador ya existe (artefactos validacion_web-A/B/C) y no se repite (≈ 5 min y una instalación de Chromium).
+          reutiliza=no
+          if [ -n "$SHA_PROBADO" ] && [ "$(git rev-parse HEAD)" = "$SHA_PROBADO" ]; then
+            mkdir -p /tmp/vw
+            if gh run download "$RUN_PRUEBAS" -p 'validacion_web-*' -D /tmp/vw && [ "$(ls /tmp/vw/*/*.json 2>/dev/null | wc -l)" = 3 ]; then
+              python3 - <<'P'
+          import glob, json
+          r = {}
+          for f in sorted(glob.glob("/tmp/vw/*/validacion_web.*.json")):
+              for k, v in json.load(open(f)).items():
+                  r[k] = r.get(k, True) and v
+          json.dump(r, open("data/validacion_web.json", "w"), indent=1)
+          P
+              reutiliza=si
+              echo "Reutilizo la prueba en navegador de Pruebas ($RUN_PRUEBAS, $SHA_PROBADO)"
+            fi
+          fi
+          if [ "$reutiliza" = no ]; then
+            npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.10.2
+            npx playwright install --with-deps chromium
+            tests/e2e/web_paralelo.sh site || echo "La prueba en navegador tiene fallos: la puerta decide"
+          fi
           python -m scraper.validar --puerta | tee puerta.txt
           { echo '### Puerta de publicación'; echo '```'; cat puerta.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Fusionar a main y publicar la web

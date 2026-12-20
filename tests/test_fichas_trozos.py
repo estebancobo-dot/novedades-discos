@@ -15,7 +15,8 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="sin node")
 def test_python_y_la_web_calculan_el_mismo_trozo():
-    js = open(os.path.join(RAIZ, "site/app.js"), encoding="utf-8").read()
+    from scraper.config import codigo_web
+    js = codigo_web()
     fn = re.search(r"function trozoFicha\(id\) \{.*?\n\}", js, re.S).group(0)
     ids = ["a-b-c", "beabadoobee-pylon", "sigur-rós-ágætis-byrjun", "日本-語", "x" * 80, "emoji-😀-id"]
     salida = subprocess.run(["node", "-e", fn + f"; console.log(JSON.stringify({json.dumps(ids)}.map(trozoFicha)))"], capture_output=True, text=True, check=True).stdout

@@ -76,7 +76,7 @@ def test_copiar_propias_respeta_el_tope_de_tiempo(tmp_path, monkeypatch):
 
 
 def test_la_web_usa_la_copia_propia_y_quita_el_respaldo(tmp_path, monkeypatch):
-    monkeypatch.setattr(web, "ruta", lambda r: str(tmp_path / r))
+    monkeypatch.setattr(web.comun, "ruta", lambda r: str(tmp_path / r))
     dz = "https://cdn-images.dzcdn.net/images/cover/" + "b" * 32 + "/250x250-000000-80-0-0.jpg"
     sin_copia = web._portadas(None, {"portada": dz})
     assert sin_copia[0] == dz
@@ -89,7 +89,7 @@ def test_la_web_usa_la_copia_propia_y_quita_el_respaldo(tmp_path, monkeypatch):
 
 
 def test_og_image_y_rss_con_direccion_completa(tmp_path, monkeypatch):
-    monkeypatch.setattr(web, "URL_WEB", "https://x.test/")
+    monkeypatch.setattr(web.comun, "URL_WEB", "https://x.test/")
     d = {"id": "a-b", "artista": "A", "titulo": "B", "fecha": "2026-12-01", "nota": None, "n_notas": 0, "sello": None, "portada": "img/p/0123456789abcdef.webp",
          "portada_grande": "img/caa/x.jpg", "familias": [], "subgeneros": [], "enlaces": {}}
     web._paginas_disco(str(tmp_path), [d], "es")
@@ -101,7 +101,7 @@ def test_og_image_y_rss_con_direccion_completa(tmp_path, monkeypatch):
     # N9.103-6.7: contenido propio (h1), sin meta refresh y con su entrada en el sitemap
     assert "<h1>B</h1>" in h and "http-equiv=\"refresh\"" not in h
     assert "<loc>https://x.test/d/a-b.html</loc>" in (tmp_path / "sitemap.xml").read_text(encoding="utf-8")
-    monkeypatch.setattr(web, "URL_WEB", "")
+    monkeypatch.setattr(web.comun, "URL_WEB", "")
     web._paginas_disco(str(tmp_path), [d], "es")
     assert "og:image" not in (tmp_path / "d/a-b.html").read_text(encoding="utf-8")            # sin dirección de la web no se escribe una relativa
 
@@ -122,5 +122,6 @@ def test_publicar_no_despliega_discos_json_y_el_tamano_esta_en_la_config():
     assert sin.index("python -m scraper.web") < sin.index("rm -f site/data/discos.json") < sin.index("upload-pages-artifact")
     cfg = yaml.safe_load(open(os.path.join(RAIZ, "data/config.yaml"), encoding="utf-8"))
     assert cfg["portadas"]["propia_max_bytes"] <= 24_000 and cfg["web"]["previa_tarjetas"] >= 24
-    app = open(os.path.join(RAIZ, "site/app.js"), encoding="utf-8").read()
+    from scraper.config import codigo_web
+    app = codigo_web()
     assert not re.search(r"fetch\([^)]*discos\.json", app)                  # la web no lo pide nunca

@@ -172,7 +172,7 @@ def test_nota_10_tabla_de_casos():
     from scraper.resenas import nota_10
     casos = {"7.5/10": 7.5, "4/5": 8.0, "3,5/5": 7.0, "85%": 8.5, "85 %": 8.5, "B+": 8.5, "A–": 9.0, "a": 9.5,
              "1.5/5 4.0/5": 5.5, "3/4": 7.5, "70/100": 7.0, "4 out of 5": 8.0,
-             "9": None, "Positive": None, "": None, None: None, "7/7": None, "11/10": None, "150%": None}
+             "9": None, "Positive": None, "": None, None: None, "7/8": None, "B+ ()": 8.5, "5/6": 8.3, "11/10": None, "150%": None}
     for texto, esperado in casos.items():
         assert nota_10(texto) == esperado, texto
 
@@ -209,3 +209,32 @@ def test_validar_resenas_cobertura_da_un_numero(monkeypatch):
     assert r["valor"] == 50.0 and r["estado"] == "ok" and "1 de 2" in r["detalle"]
     C.umb = {"resenas_min_pct": 60, "solo_radar_max_pct": 100}
     assert validar.COMPROBACIONES["resenas_cobertura"](C)["estado"] == "fallo"
+
+
+def test_fusion_por_disco_y_medio_deja_una_reseña_la_mas_completa():
+    """N9.103-3.4: repetidas del mismo medio (alias, sufijo «vía») se unen; manda la más completa y se rellenan los huecos."""
+    from scraper.resenas import normalizar_resenas
+    d = {"resenas": [
+        {"nombre": "The Guardian (vía AnyDecentMusic)", "url": "https://adm/x", "via": "anydecentmusic", "nota": None, "frase": "Fina."},
+        {"nombre": "Mojo", "url": "https://mojo/x", "nota": "4/5"},
+        {"nombre": "Guardian", "url": "https://guardian.com/x", "nota": "4/5", "frase": None, "fecha": "2026-03-01"}]}
+    normalizar_resenas(d)
+    assert [r["medio_id"] for r in d["resenas"]] == ["the-guardian", "mojo"]
+    g = d["resenas"][0]
+    assert g["url"] == "https://guardian.com/x" and g["frase"] == "Fina." and g["nota_10"] == 8.0
+    normalizar_resenas(d)                                       # idempotente
+    assert len(d["resenas"]) == 2
+
+
+def test_nota_agregada_solo_con_tres_medios_distintos():
+    """N9.103-3.13: con menos de 3 medios con nota no hay nota agregada; un medio repetido cuenta una vez; el peso pondera."""
+    from scraper.resenas import cargar_medios, nota_agregada
+    r = lambda n, nota: {"nombre": n, "nota": nota}
+    assert nota_agregada([r("Mojo", "4/5"), r("Uncut", "8/10")]) is None
+    assert nota_agregada([r("Mojo", "4/5"), r("Mojo", "2/5"), r("Uncut", "8/10")]) is None       # dos medios, no tres
+    assert nota_agregada([r("Mojo", "4/5"), r("Uncut", "6/10"), r("NME", "4/5"), r("Q", None)]) == 7.3
+    base = cargar_medios()
+    m = {**base, "medios": {**base["medios"], "mojo": {**base["medios"]["mojo"], "peso": 2.0}}}
+    assert nota_agregada([r("Mojo", "10/10"), r("Uncut", "6/10"), r("NME", "6/10")], m) == 8.0
+    m3 = {**base, "notas": {**base["notas"], "minimo_medios": 2}}
+    assert nota_agregada([r("Mojo", "4/5"), r("Uncut", "8/10")], m3) == 8.0

@@ -17,7 +17,29 @@ def cargar() -> list[dict]:
     return yaml.safe_load((RAIZ / "data/verificacion.yaml").read_text(encoding="utf-8"))["cambios"]
 
 
+def _descargar(archivo: str) -> str:
+    global _nav
+    if _nav is None:                       # N9.81-A8: por la capa común (ritmo, robots, reintentos); sin caché: se mira la web de ahora
+        _nav = Navegador(cargar_config(), str(RAIZ))
+    r = _nav.get(URL + archivo, usar_cache=False)
+    if r.estado != 200:
+        raise ConnectionError(f"HTTP {r.estado}")
+    return r.texto
+
+
 def texto(archivo: str, local: bool) -> str:
+    """«app.js» es el código de la web: desde N9.110 son los scripts site/js/*.js que carga index.html (antes un solo app.js)."""
+    if archivo == "app.js":
+        if local:
+            import glob
+            fs = sorted(glob.glob(str(RAIZ / "site/js/*.js")))
+            if fs:
+                return "\n".join(open(x, encoding="utf-8").read() for x in fs)
+        else:
+            import re
+            rutas = re.findall(r'<script src="(js/[\w.-]+\.js)', _descargar("index.html"))
+            if rutas:
+                return "\n".join(_descargar(x) for x in rutas)
     if local:
         return (RAIZ / "site" / archivo).read_text(encoding="utf-8")
     global _nav

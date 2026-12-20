@@ -23,7 +23,7 @@ from collections import Counter, defaultdict
 import yaml
 
 from .clasificar import Taxonomia, cargar_mapeo, etiquetas_de
-from .config import RAIZ, cargar_config, cargar_yaml, ruta
+from .config import RAIZ, cargar_config, cargar_yaml, codigo_web, ruta
 from .consolidar import canon
 from .http import guardar_json
 from .util import clave_nombre, normalizar
@@ -1480,7 +1480,7 @@ def idiomas_completos(c):
                     problemas.append(f"{l}: «{k}»{'/' + fo if fo else ''} vacío")
                 elif _marcas(str(a)) != _marcas(str(b)):
                     problemas.append(f"{l}: «{k}» con huecos distintos {_marcas(str(a))} / {_marcas(str(b))}")
-    app = _leer("site/app.js", "") or ""
+    app = codigo_web()
     html = _leer("site/index.html", "") or ""
     # claves pedidas: t("clave"…) en app.js, data-i18n y data-i18n-attr en index.html
     pedidas = set(re.findall(r'\bt\(\s*"([^"]+)"', app)) | set(re.findall(r'data-i18n="([^"]+)"', html))

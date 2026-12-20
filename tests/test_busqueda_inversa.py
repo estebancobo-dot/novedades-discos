@@ -174,3 +174,21 @@ def test_n9103_31_desactivada_deja_resumen(monkeypatch, tmp_path):
     assert bi.main() == 0
     d = json.load(open(tmp_path / "bi.json", encoding="utf-8"))
     assert d["ultima"]["consultas"] == 0 and "desactivada" in d["ultima"]["motivo"]
+
+
+def test_n9103_37_deficit_menos_de_tres_resenas_y_solo_resenas():
+    """N9.103-3.7: con min_resenas=3 entran los discos con 1-2 reseñas (los de menos primero); un medio que ya reseñó no se repite;
+    entrevistas y noticias no se aceptan como reseña."""
+    from scraper.busqueda_inversa import es_resena
+    d = [{"id": "a", "fecha": "2026-11-01", "familias": ["country"], "resenas": [{"url": "1"}, {"url": "2"}]},
+         {"id": "b", "fecha": "2026-11-01", "familias": ["country"], "resenas": [{"url": "1"}]},
+         {"id": "c", "fecha": "2026-11-01", "familias": ["country"], "resenas": [{"url": "1"}, {"url": "2"}, {"url": "3"}]},
+         {"id": "d", "fecha": "2026-11-01", "familias": ["country"]}]
+    assert [x["id"] for x in elegir_discos(d, HOY, 150, 0, 10, [COUNTRY], min_resenas=3)] == ["d", "b", "a"]
+    assert [x["id"] for x in elegir_discos(d, HOY, 150, 0, 10, [COUNTRY])] == ["d"]            # por defecto, el comportamiento antiguo
+    x = {"id": "a", "resenas": [{"nombre": "KLOF – reseñas", "url": "https://y/1"}]}
+    assert _poner(x, COUNTRY, "https://y/2", None) == 0                                          # mismo medio, otra URL: no se duplica
+    nor = ["\\binterview\\b", "/(news|interviews?)/"]
+    assert not es_resena("Neon Macaw interview about Letters to Nora", "https://y/a", nor)
+    assert not es_resena("Neon Macaw – Letters to Nora", "https://y/news/a", nor)
+    assert es_resena("Neon Macaw – Letters to Nora review", "https://y/reviews/a", nor) and es_resena("x", None, None)

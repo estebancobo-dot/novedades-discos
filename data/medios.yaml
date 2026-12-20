@@ -39,7 +39,8 @@ medios:
 
 # Normalización de la nota a 0-10 (`nota_10`), en un solo sitio. Lo que no se pueda convertir se queda en None (no se inventa).
 notas:
-  escalas: [4, 5, 10, 20, 100]        # «x/N» solo vale con estas escalas
+  escalas: [4, 5, 6, 7, 10, 15, 20, 100]   # «x/N» solo vale con estas escalas (6, 7 y 15: aparecen en las reseñas reales y son fracciones explícitas)
+  minimo_medios: 3                    # N9.103-3.13: nota agregada solo con notas de al menos tantos medios distintos
   porcentaje: true                    # «85 %» → 8,5
   dobles: media                       # «1.5/5 4.0/5» (dos notas en la misma reseña): media | primera | ninguna
   # letras (convención lineal habitual; la de Christgau/Entertainment Weekly). «–» y «−» valen como «-».
