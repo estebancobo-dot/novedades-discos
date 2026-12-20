@@ -24,6 +24,8 @@ def _rutas_rotas():
         for c in x.get("cambios") or []:
             existe = (raiz / c.split(":", 1)[1] if c.startswith(("nuevo:", "datos:")) else raiz / c).exists()
             if c.startswith("nuevo:"):
+                ruta = c.split(":", 1)[1].rstrip("/")
+                existe = any(f == ruta or f.startswith(ruta + "/") for f in _versionados())   # un fichero generado e ignorado por git no cuenta
                 if existe:
                     rotas.append((x["id"], c, "ya existe: quitar «nuevo:»"))
             elif c.startswith("datos:"):
@@ -31,6 +33,11 @@ def _rutas_rotas():
             elif not existe and f"ruta antigua {c}: pendiente de actualizar" not in nota:
                 rotas.append((x["id"], c, "no existe"))
     return rotas
+
+
+def _versionados():
+    import pathlib, subprocess
+    return subprocess.run(["git", "ls-files"], cwd=str(pathlib.Path(__file__).resolve().parents[1]), capture_output=True, text=True, check=True).stdout.splitlines()
 
 
 def test_tareas_no_hechas_citan_rutas_que_existen():
