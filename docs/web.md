@@ -1985,6 +1985,19 @@ Hoy (N9.103): ficha 1,7 KB, «Parecidos» con miniaturas, créditos (N9.100), re
 
 **Honesto con lo que no se puede.** Notificaciones de verdad requieren un servidor o un servicio de terceros; sin eso, calendario suscrito + «lo nuevo desde tu última visita» es lo máximo; los mensajes de las apps del mercado confirman que incluso con servidor el aviso falla a menudo.
 
+### C.6 bis Salida de la web: esquema, manifiesto, presupuesto y RSS (N9.103-6.1, 6.5–6.7, 6.10, 6.11)
+
+| Tarea | Estado | Dónde | Cómo se comprueba |
+|---|---|---|---|
+| 6.1 og:image y RSS absolutos | hecha | `_absoluta()` en `scraper/web/comun.py` (antepone `URL_WEB`; sin ella no se escribe imagen) | `tests/test_web_salida.py`, `tests/test_portadas_propias.py` |
+| 6.5 sin `portada_alt`/`portada_grande` en el índice | hecha | están en `CAMPOS_FICHA`; la web las pide a la ficha (`datosDisco`) y solo si la portada falla | `tests/test_web_salida.py` |
+| 6.6 no desplegar `data/discos.json` | hecha en `publicar.yml` (`rm -f` tras generar); lo leen `previa.py`, validación y e2e en local | `tests/test_portadas_propias.py` |
+| 6.7 páginas `d/` con h1, canonical y sitemap | hecha | `scraper/web/fichas.py`, `feeds.escribir_sitemap` | `tests/test_web_salida.py` |
+| 6.10 `esquema`, `manifiesto.json`, presupuesto | `esquema` (1) va en `discos.json`, `inicio.json`, `inicio_resto.json`, `base.json` y `anio/*.json`; no en `fichas/`, `mejores/` ni `listas/` (son listas o mapas por id: un campo extra se leería como dato). `data/manifiesto.json` lista por tipo ficheros, bytes y el mayor; `web.presupuesto_bytes` (config) fija el tope del fichero mayor de cada tipo y la generación falla si se pasa | `scraper/web/manifiesto.py` | `tests/test_web_salida.py` |
+| 6.11 RSS reducido | `todo` + familias + subgéneros con ≥ `web.rss.subgeneros_min_discos` discos, hasta `web.rss.max_ficheros` (40); los sobrantes se borran; `atom:link rel=self` con `URL_WEB` | `feeds._rss` | `tests/test_web_salida.py` |
+
+Pendiente de quien toque `site/js`: el panel de suscripción (`06-busqueda-datos.js`) enlaza `rss/<subgénero>.xml` para cualquier subgénero elegido; para uno sin RSS propio ese enlace daría 404 (debería enlazar al RSS de su familia). Los presupuestos de `config.yaml` son holgados (no hay datos reales a mano para medir): afinarlos con la primera generación completa.
+
 ### C.7 Tareas derivadas (para que las apunte quien tenga permiso sobre `data/tareas.yaml`)
 
 | Id | Qué cambia | Cómo se valida |
