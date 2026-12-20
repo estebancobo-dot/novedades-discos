@@ -1,5 +1,5 @@
 {
-"fecha": "2026-12-14",
+"fecha": "2026-12-20",
 "discos": [
 {
 "artista": "Edward Skeletrix",
@@ -4655,6 +4655,15 @@
 "ep": false
 },
 {
+"artista": "Unknown Mortal Orchestra",
+"titulo": "Curse",
+"articulo": "Curse (Unknown Mortal Orchestra EP)",
+"fecha": "2025-06-18",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
 "artista": "Aitch",
 "titulo": "4",
 "articulo": "4 (Aitch album)",
@@ -6374,6 +6383,15 @@
 "ep": false
 },
 {
+"artista": "Adéla",
+"titulo": "The Provocateur",
+"articulo": "The Provocateur",
+"fecha": "2025-08-22",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
 "artista": "Adrian Sherwood",
 "titulo": "The Collapse of Everything",
 "articulo": "The Collapse of Everything",
@@ -7121,6 +7139,15 @@
 "ep": false
 },
 {
+"artista": "Primal Fear",
+"titulo": "Domination",
+"articulo": "Domination (Primal Fear album)",
+"fecha": "2025-09-05",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
 "artista": "Rob Thomas",
 "titulo": "All Night Days",
 "articulo": "All Night Days",
@@ -7819,6 +7846,15 @@
 "articulo": "The Art of Loving (album)",
 "fecha": "2025-09-26",
 "genero": "Pop, neo-soul",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Paul St. Hilaire",
+"titulo": "W/ the Producers",
+"articulo": "W/ the Producers",
+"fecha": "2025-09-26",
+"genero": "Electronic",
 "nuestro": false,
 "ep": false
 },
@@ -11230,6 +11266,15 @@
 "articulo": "Colonial Drift",
 "fecha": "2026-03-20",
 "genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Xylitol",
+"titulo": "Blumenfantasie",
+"articulo": "Blumenfantasie",
+"fecha": "2026-03-20",
+"genero": "Electronic",
 "nuestro": false,
 "ep": false
 },
@@ -14906,18 +14951,18 @@
 "ep": false
 },
 {
-"artista": "Interpol",
-"titulo": "This Mirror Weighs a Ton",
-"articulo": "This Mirror Weighs a Ton",
+"artista": "In This Moment",
+"titulo": "Witch",
+"articulo": "Witch (In This Moment album)",
 "fecha": "2026-08-28",
 "genero": null,
 "nuestro": false,
 "ep": false
 },
 {
-"artista": "In This Moment",
-"titulo": "Witch",
-"articulo": "Witch (In This Moment album)",
+"artista": "Interpol",
+"titulo": "This Mirror Weighs a Ton",
+"articulo": "This Mirror Weighs a Ton",
 "fecha": "2026-08-28",
 "genero": null,
 "nuestro": false,
@@ -15011,6 +15056,15 @@
 "fecha": "2026-08-28",
 "genero": "Alternative rock",
 "nuestro": true,
+"ep": false
+},
+{
+"artista": "YSL Records and Young Thug",
+"titulo": "Slime Language 3",
+"articulo": "Slime Language 3",
+"fecha": "2026-08-28",
+"genero": null,
+"nuestro": false,
 "ep": false
 },
 {
@@ -16616,6 +16670,15 @@
 "ep": false
 },
 {
+"artista": "Joshua Redman",
+"titulo": "If Ever You Would Leave Us (We Play for Rollins)",
+"articulo": "If Ever You Would Leave Us (We Play for Rollins)",
+"fecha": "2026-11-20",
+"genero": "Jazz",
+"nuestro": false,
+"ep": false
+},
+{
 "artista": "Marvin Sapp",
 "titulo": "Restoration",
 "articulo": "Restoration (Marvin Sapp album)",
@@ -16782,7 +16845,7 @@
 "titulo": "Grand Theft Auto VI: Original Score",
 "articulo": "Grand Theft Auto VI: Original Score",
 "fecha": "2026-12-11",
-"genero": null,
+"genero": "Electronic",
 "nuestro": false,
 "ep": false
 },
@@ -16818,6 +16881,15 @@
 "titulo": "Werwulf",
 "articulo": "Werwulf (soundtrack)",
 "fecha": "2026-12-18",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Mike",
+"titulo": "Hang in There, It Gets Worse",
+"articulo": "Hang in There, It Gets Worse",
+"fecha": "2026-12-21",
 "genero": null,
 "nuestro": false,
 "ep": false
