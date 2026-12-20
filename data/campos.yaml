@@ -73,3 +73,15 @@ campos:
   fuente:    {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: si, nota: "id de la fuente que devolvió el Item (solo en lectores)"}
   fuentes:   {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: si}
   extra:     {fuentes: [revistas], licencia: por comprobar, caducidad: sin caducidad, publicar: por comprobar, nota: "campo libre del lector; contenido variable"}
+  canciones: {fuentes: [deezer], licencia: por comprobar, caducidad: sin caducidad, publicar: por comprobar, nota: "añadido al comprobar contra los discos reales; revisar"}
+  deezer: {fuentes: [deezer], licencia: por comprobar, caducidad: sin caducidad, publicar: por comprobar, nota: "añadido al comprobar contra los discos reales; revisar"}
+  etiquetas_extra: {fuentes: [musicbrainz_etiquetas], licencia: por comprobar, caducidad: sin caducidad, publicar: por comprobar, nota: "añadido al comprobar contra los discos reales; revisar"}
+  evidencia: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: "no", nota: "añadido al comprobar contra los discos reales; revisar"}
+  listas_anuales: {fuentes: [revistas], licencia: por comprobar, caducidad: sin caducidad, publicar: si, nota: "añadido al comprobar contra los discos reales; revisar"}
+  motivo_sin_subgenero: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: "no", nota: "añadido al comprobar contra los discos reales; revisar"}
+  notas_agregadas: {fuentes: [revistas], licencia: por comprobar, caducidad: sin caducidad, publicar: si, nota: "añadido al comprobar contra los discos reales; revisar"}
+  portada_origen: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: "no", nota: "añadido al comprobar contra los discos reales; revisar"}
+  sello_origen: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: "no", nota: "añadido al comprobar contra los discos reales; revisar"}
+  subgeneros_frontera: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: si, nota: "añadido al comprobar contra los discos reales; revisar"}
+  version_reglas: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: "no", nota: "añadido al comprobar contra los discos reales; revisar"}
+  wikipedia: {fuentes: [wikipedia], licencia: por comprobar, caducidad: sin caducidad, publicar: por comprobar, nota: "añadido al comprobar contra los discos reales; revisar"}
