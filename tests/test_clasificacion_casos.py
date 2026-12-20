@@ -130,9 +130,19 @@ def test_ruido_de_fuente_se_ignora(etiqueta):
     assert r["subgeneros"] == [] and not desconocidas
 
 
-def test_nombre_de_banda_queda_desconocido_y_no_clasifica():
+def test_nombre_de_banda_no_clasifica_y_la_regla_lo_decide_al_momento():
+    """N9.103-4.7: sin palabra de género es ruido por regla, calculado al momento (no se apunta como pendiente); con la regla apagada, queda desconocido."""
     r, desconocidas = clasificar(disco(etiquetas_originales=["Faceless Burial"]))
-    assert r["subgeneros"] == [] and "Faceless Burial" in " ".join(desconocidas) or "faceless burial" in desconocidas
+    assert r["subgeneros"] == [] and not desconocidas
+    tax, desc = Taxonomia(TAX), Counter()
+    tax.reglas["mapeo_regla_al_momento"] = False
+    r = clasificar_disco(disco(etiquetas_originales=["Faceless Burial"]), tax, {}, desc, {})
+    assert r["subgeneros"] == [] and "faceless burial" in desc
+
+
+def test_etiqueta_con_palabra_de_genero_desconocida_sigue_pendiente():
+    r, desconocidas = clasificar(disco(etiquetas_originales=["Faceless Burialcore"]))
+    assert r["subgeneros"] == [] and "faceless burialcore" in desconocidas
 
 
 # --- descripciones
