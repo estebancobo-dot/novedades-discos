@@ -69,3 +69,45 @@ def test_el_workflow_comenta_en_30_y_respeta_las_reglas_de_workflow():
         for p in job["steps"]:
             if str(p.get("uses", "")).startswith("actions/setup-python") and (p.get("with") or {}).get("cache"):
                 assert p["with"].get("cache-dependency-path")
+
+
+def test_con_carga_en_curso_no_avisa_de_rojos_que_dependen_de_datos():
+    """HOY: `paginas_de_disco` salió en rojo mientras la carga estaba en marcha (se mide contra la web vieja). Con carga viva calla; sin ella avisa."""
+    s = _sano()
+    s["validacion"] = {"comprobaciones": {"paginas_de_disco": {"estado": "fallo"}}}
+    assert ids(s) == ["rojo_nuevo"]
+    s["carga_en_curso"] = True                                   # dicho por el workflow (semanal.yml en marcha o en cola)
+    assert ids(s) == []
+    s["carga_en_curso"] = False
+    s["estado_pipeline"] = {"terminada": False, "inicio": "2026-12-13T02:00:00+00:00"}      # latido de hace 10 h: viva
+    assert ids(s) == []
+    s["estado_pipeline"] = {"terminada": False, "inicio": "2026-12-10T02:00:00+00:00"}      # de hace 3 días: muerta, no se esconde
+    assert ids(s) == ["ejecucion_a_medias", "rojo_nuevo"]
+
+
+def test_con_carga_en_curso_las_otras_vigilancias_siguen(tmp_path):
+    s = _sano()
+    s["carga_en_curso"] = True
+    s["estado_fuentes"]["fecha"] = "2026-12-01"
+    s["volcado_cache_dias"] = None
+    assert ids(s) == ["datos_viejos", "volcado_sin_construir"]
+
+
+def test_main_no_mueve_la_base_de_rojos_con_carga_en_curso(tmp_path):
+    d = tmp_path / "data"
+    d.mkdir()
+    ahora = dt.datetime.now(dt.timezone.utc).isoformat()
+    (d / "estado_fuentes.json").write_text(json.dumps({"fecha": ahora}))
+    (d / "validacion.json").write_text(json.dumps({"comprobaciones": {"paginas_de_disco": {"estado": "fallo"}}}))
+    ej, prev, sal = tmp_path / "ej.json", tmp_path / "prev.json", tmp_path / "s.json"
+    ej.write_text(json.dumps({"pasos_fallidos": [], "volcado_cache_dias": 1, "carga_en_curso": True}))
+    prev.write_text(json.dumps({"rojos": []}))
+    assert vigilante.main(["--datos", str(d), "--ejecucion", str(ej), "--previo", str(prev), "--salida", str(sal)]) == 0
+    assert json.load(open(sal))["rojos"] == []                   # sigue la base anterior: al acabar la carga se comparará bien
+    ej.write_text(json.dumps({"pasos_fallidos": [], "volcado_cache_dias": 1, "carga_en_curso": False}))
+    assert vigilante.main(["--datos", str(d), "--ejecucion", str(ej), "--previo", str(prev), "--salida", str(sal)]) == 1
+
+
+def test_el_workflow_pregunta_si_la_carga_esta_viva():
+    txt = open(os.path.join(RAIZ, ".github/workflows/vigilante.yml"), encoding="utf-8").read()
+    assert "carga_en_curso" in txt and "workflows/semanal.yml/runs" in txt and "in_progress" in txt and "queued" in txt

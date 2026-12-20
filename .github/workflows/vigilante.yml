@@ -1,7 +1,8 @@
 name: Vigilante diario
 
 # N9.103-7.1: vigilante independiente de la carga. Una vez al día mira la rama `datos` y las ejecuciones y, si algo va mal (datos de más de
-# 8 días, ejecución a medias, caché sin guardar, volcado de MusicBrainz sin construir o una comprobación nueva en rojo), deja un comentario
+# 8 días, ejecución a medias, caché sin guardar, volcado de MusicBrainz sin construir o una comprobación nueva en rojo; esto último no se avisa mientras
+# semanal.yml esté en marcha o en cola: compararía contra datos de antes de la carga), deja un comentario
 # en la petición #30 (la sesión está suscrita). Umbrales en data/config.yaml → vigilante. No toca datos ni ramas; cola propia.
 on:
   workflow_dispatch:
@@ -60,7 +61,10 @@ jobs:
           creada=$(gh api "repos/$REPO/actions/caches?key=volcado-mb-&sort=created_at&direction=desc&per_page=1" --jq '.actions_caches[0].created_at // empty' 2>/dev/null || true)
           dias=null
           if [ -n "$creada" ]; then dias=$(( ( $(date +%s) - $(date -d "$creada" +%s) ) / 86400 )); fi
-          echo "{\"pasos_fallidos\": $pasos, \"volcado_cache_dias\": $dias}" > ejecucion.json
+          # N9.103-7.1: ¿hay una carga viva? (en marcha o en cola): entonces no se avisa de rojos que dependen de datos (ver scraper/vigilante.py)
+          vivas=$(gh api "repos/$REPO/actions/workflows/semanal.yml/runs?per_page=20" --jq '[.workflow_runs[] | select(.status=="in_progress" or .status=="queued" or .status=="waiting" or .status=="pending")] | length' 2>/dev/null || echo 0)
+          en_curso=false; if [ "${vivas:-0}" -gt 0 ]; then en_curso=true; fi
+          echo "{\"pasos_fallidos\": $pasos, \"volcado_cache_dias\": $dias, \"carga_en_curso\": $en_curso}" > ejecucion.json
           cat ejecucion.json
       - name: Vigilar
         id: vigilar
