@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-20T09:04:38+00:00",
+ "fecha": "2026-12-20T10:08:31+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -51,8 +51,8 @@
    "ok": 5
   },
   "web": {
-   "ok": 229,
-   "fallo": 5,
+   "ok": 228,
+   "fallo": 6,
    "sin_comprobar": 5,
    "aviso": 2
   }
@@ -768,7 +768,7 @@
    "fase_duena": "web"
   },
   "C1": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "web",
    "texto": "Página propia que se puede compartir (hoy es una ventana con #id)",
    "comprobaciones": [
@@ -4125,17 +4125,17 @@
   },
   "rendimiento_movil": {
    "estado": "ok",
-   "valor": 97,
-   "detalle": "Lighthouse móvil 97 (mínimo 90) · 2026-12-20 · LCP 2.5 s · bloqueo 10 ms · 2176 elementos",
+   "valor": 98,
+   "detalle": "Lighthouse móvil 98 (mínimo 90) · 2026-12-20 · LCP 2.4 s · bloqueo 20 ms · 2183 elementos",
    "ejemplos": [
     "fecha: 2026-12-20",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 2.5 s",
-    "tbt: 10 ms",
-    "cls: 0.014",
-    "fcp: 1.2 s",
-    "elementos: 2176",
-    "peso: Total size was 629 KiB"
+    "lcp: 2.4 s",
+    "tbt: 20 ms",
+    "cls: 0.009",
+    "fcp: 1.1 s",
+    "elementos: 2183",
+    "peso: Total size was 634 KiB"
    ]
   },
   "web_publicada": {
@@ -4202,10 +4202,21 @@
    ]
   },
   "paginas_de_disco": {
-   "estado": "ok",
-   "valor": 17188,
-   "detalle": "páginas de disco de 17188 (faltan 0, sin vista previa 0, sobran 0)",
-   "ejemplos": []
+   "estado": "fallo",
+   "valor": 8731,
+   "detalle": "páginas de disco de 17188 (faltan 8457, sin vista previa 0, sobran 663)",
+   "ejemplos": [
+    "teph-co-heights",
+    "xennon-neolopolis",
+    "weeknd-hurry-up-tomorrow",
+    "weeknd",
+    "waeve-city-lights-sessions-live",
+    "laughing-chimes-whispers-in-the-speech-machine",
+    "laughing-chimes-behind-your-blue-fields",
+    "sound-of-the-sirens-other-me",
+    "revenge-violation-strife-abominate",
+    "red-telephone-delay-the-new-day"
+   ]
   },
   "resumen_corto": {
    "estado": "ok",
@@ -4491,7 +4502,7 @@
   "peticiones_registradas": {
    "estado": "fallo",
    "valor": 170,
-   "detalle": "170 peticiones de 362 mensajes; todas con requisito",
+   "detalle": "170 peticiones de 364 mensajes; todas con requisito",
    "ejemplos": [
     "mensaje 303 sin apuntar",
     "mensaje 353 sin apuntar",
@@ -4625,8 +4636,9 @@
   },
   "W2": {
    "total": 20,
-   "ok": 18,
+   "ok": 17,
    "faltan": [
+    "C1",
     "L3",
     "L5"
    ],
@@ -4784,14 +4796,15 @@
   }
  },
  "totales": {
-  "ok": 292,
+  "ok": 291,
   "aviso": 12,
-  "fallo": 13,
+  "fallo": 14,
   "sin_comprobar": 13
  },
  "por_severidad": {
   "bloquea": {
-   "ok": 141,
+   "ok": 140,
+   "fallo": 1,
    "aviso": 2
   },
   "vigila": {

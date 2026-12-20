@@ -20,13 +20,13 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 2 | 1 | 1 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
-| web | 229 | 2 | 5 | 0 | 5 |
+| web | 228 | 2 | 6 | 0 | 5 |
 
-**Total: 330 requisitos** · cumplen 292 · aviso 12 · no cumplen 13 · sin datos 0 · sin comprobación 13
+**Total: 330 requisitos** · cumplen 291 · aviso 12 · no cumplen 14 · sin datos 0 · sin comprobación 13
 
-**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 143 (🔴 0, 🟡 2) · vigila 175 (🔴 13, 🟡 10) · info 12 (🔴 0, 🟡 0)
+**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 143 (🔴 1, 🟡 2) · vigila 175 (🔴 13, 🟡 10) · info 12 (🔴 0, 🟡 0)
 
-Requisitos que bloquean y hoy no cumplen: L3 (aviso), L5 (aviso)
+Requisitos que bloquean y hoy no cumplen: C1 (fallo), L3 (aviso), L5 (aviso)
 
 ## Comprobaciones que fallan o avisan
 
@@ -52,12 +52,18 @@ Requisitos que bloquean y hoy no cumplen: L3 (aviso), L5 (aviso)
     - heavyharmonies: robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/newcds.cgi
     - hh_mejores: robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/2019best.cg
 - 🔴 **resenas_cobertura**: 5676 de 16936 discos publicados tienen reseña = 33.5 % (mínimo 50.0 %); tres o más: 5.6 %; por familia: blues 57.4 %; country 55.9 %; folk 46.7 %; hardrock 35.6 %; indiepop 23.7 %; metal 44.6 %; punkgarage 26.6 %; rock 23.6 %; synthdark 5.6 %; 7851 discos solo de radar = 46.4 % (máximo 40.0 %) — 33.5
+- 🔴 **paginas_de_disco**: páginas de disco de 17188 (faltan 8457, sin vista previa 0, sobran 663) — 8731
+    - teph-co-heights
+    - xennon-neolopolis
+    - weeknd-hurry-up-tomorrow
+    - weeknd
+    - waeve-city-lights-sessions-live
 - 🔴 **resenas_por_mes**: % de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media — blues {'2025-01': 66.1, '2025-02': 61.0, '2025-03': 56.9, '2025-04': 59.7, '2025-05': 49.3, '2025-06': 58.3, '2025-07': 47.9, '2025-08': 64.3, '2025-09': 52.2, '2025-10': 54.5, '2025-11': 56.7, '2025-12': 64.3, '2026-01': 72.5, '2026-02': 62.5, '2026-03': 65.6, '2026-04': 43.1, '2026-05': 57.4, '2026-06': 58.9, '2026-07': 52.8, '2026-08': 56.9, '2026-09': 56.1, '2026-10': 55.6}, country {'2025-01': 64.0, '2025-02': 69.0, '2025-03': 53.8, '2025-04': 63.1, '2025-05': 62.2, '2025-06': 67.0, '2025-07': 56.1, '2025-08': 61.9, '2025-09': 69.1, '2025-10': 63.2, '2025-11': 61.6, '2025-12': 37.5, '2026-01': 53.3, '2026-02': 45.4, '2026-03': 52.2, '2026-04': 47.2, '2026-05': 47.5, '2026-06': 46.8, '2026-07': 48.9, '2026-08': 45.2, '2026-09': 60.2, '2026-10': 59.8}, folk {'2025-01': 56.1, '2025-02': 60.2, '2025-03': 45.7, '2025-04': 52.7, '2025-05': 44.2, '2025-06': 53.4, '2025-07': 44.3, '2025-08': 56.8, '2025-09': 57.0, '2025-10': 47.7, '2025-11': 37.3, '2025-12': 39.2, '2026-01': 36.6, '2026-02': 37.9, '2026-03': 50.8, '2026-04': 35.0, '2026-05': 43.9, '2026-06': 44.2, '2026-07': 46.4, '2026-08': 46.2, '2026-09': 55.5, '2026-10': 45.7}, hardrock {'2025-01': 39.3, '2025-02': 29.8, '2025-03': 39.0, '2025-04': 30.0, '2025-05': 32.5, '2025-06': 34.3, '2025-07': 45.3, '2025-08': 32.0, '2025-09': 40.3, '2025-10': 30.8, '2025-11': 36.4, '2025-12': 26.8, '2026-01': 32.2, '2026-02': 30.9, '2026-03': 49.1, '2026-04': 31.4, '2026-05': 40.9, '2026-06': 62.8, '2026-07': 28.3, '2026-08': 37.3, '2026-09': 33.8, '2026-10': 31.6}, indiepop {'2025-01': 20.6, '2025-02': 25.3, '2025-03': 25.3, '2025-04': 35.9, '2025-05': 30.2, '2025-06': 23.9, '2025-07': 26.2, '2025-08': 25.5, '2025-09': 22.8, '2025-10': 18.6, '2025-11': 22.9, '2025-12': 10.3, '2026-01': 23.7, '2026-02': 20.8, '2026-03': 21.5, '2026-04': 19.5, '2026-05': 26.9, '2026-06': 27.3, '2026-07': 31.1, '2026-08': 26.6, '2026-09': 28.8, '2026-10': 17.6}, metal {'2025-01': 52.1, '2025-02': 43.4, '2025-03': 44.9, '2025-04': 44.7, '2025-05': 46.0, '2025-06': 46.3, '2025-07': 45.4, '2025-08': 48.3, '2025-09': 39.7, '2025-10': 43.2, '2025-11': 44.7, '2025-12': 20.8, '2026-01': 43.9, '2026-02': 42.5, '2026-03': 49.3, '2026-04': 44.4, '2026-05': 46.7, '2026-06': 45.1, '2026-07': 46.3, '2026-08': 50.8, '2026-09': 47.4, '2026-10': 42.1}, punkgarage {'2025-01': 31.4, '2025-02': 35.2, '2025-03': 30.3, '2025-04': 25.3, '2025-05': 31.9, '2025-06': 26.7, '2025-07': 18.8, '2025-08': 31.9, '2025-09': 20.8, '2025-10': 18.8, '2025-11': 24.6, '2025-12': 7.8, '2026-01': 27.4, '2026-02': 23.2, '2026-03': 28.6, '2026-04': 32.6, '2026-05': 30.4, '2026-06': 27.6, '2026-07': 40.5, '2026-08': 23.8, '2026-09': 27.8, '2026-10': 20.5}, rock {'2025-01': 16.5, '2025-02': 26.0, '2025-03': 24.8, '2025-04': 29.9, '2025-05': 21.9, '2025-06': 30.4, '2025-07': 19.1, '2025-08': 28.8, '2025-09': 26.1, '2025-10': 22.7, '2025-11': 16.0, '2025-12': 7.1, '2026-01': 19.0, '2026-02': 20.4, '2026-03': 19.8, '2026-04': 21.9, '2026-05': 22.8, '2026-06': 30.6, '2026-07': 27.9, '2026-08': 28.7, '2026-09': 35.1, '2026-10': 23.8}
     - metal 2025-12: 20.8 % (media de la familia 44 %)
     - punkgarage 2025-12: 7.8 % (media de la familia 27 %)
     - rock 2025-12: 7.1 % (media de la familia 24 %)
     - synthdark 2025-12: 2.4 % (media de la familia 6 %)
-- 🔴 **peticiones_registradas**: 170 peticiones de 362 mensajes; todas con requisito — 170
+- 🔴 **peticiones_registradas**: 170 peticiones de 364 mensajes; todas con requisito — 170
     - mensaje 303 sin apuntar
     - mensaje 353 sin apuntar
     - mensaje 354 sin apuntar
@@ -314,7 +320,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | Fase | Cumplen | Faltan |
 |---|---|---|
 | W1 | 🟢 20 de 20 | — |
-| W2 | 18 de 20 | L3, L5 |
+| W2 | 17 de 20 | C1, L3, L5 |
 | W3 | 🟢 3 de 3 | — |
 | W4 | 🟢 2 de 2 | — |
 | W5 | 🟢 5 de 5 | — |
@@ -414,7 +420,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | B5 | Indicador de interés (nº de reseñas/fuentes) en puntos, como la popularidad de NMT | web | bloquea | web | 🟢 cumple |
 | B6 | Marca de tipo cuando no es estudio (Directo, Recopilatorio) | web | bloquea | web | 🟢 cumple |
 | B7 | Guardar con un toque | web | vigila | web | 🟢 cumple |
-| C1 | Página propia que se puede compartir (hoy es una ventana con #id) | web | bloquea | web | 🟢 cumple |
+| C1 | Página propia que se puede compartir (hoy es una ventana con #id) | web | bloquea | web | 🔴 no cumple |
 | C2 | Migas: Artista / Disco | web | bloquea | web | 🟢 cumple |
 | C3 | Cabecera: portada + título grande + "de Artista" enlazado + tipo · fecha · sello | web | bloquea | web | 🟢 cumple |
 | C4 | Nota media grande + "según N reseñas" | web | bloquea | web | 🟢 cumple |
