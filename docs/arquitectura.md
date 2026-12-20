@@ -2012,6 +2012,8 @@ Prioridad media: D.1.1/D.6.2 (fases no críticas), D.1.2 (protección «cero dat
 Prioridad baja: ICS estables (D.3.3), `discos.json` (D.3.5), reducción de portadas (D.2.3), `aviso.yml` por `env:` (D.7.6-1), permisos mínimos (D.7.1-6), `validar.py` por capas (D.5.6), segunda referencia (D.4.2).
 Total propuestas: 49 puntos agrupados en las 6 fases y 6 workflows (detalle en cada subsección).
 
+**Validación sin subir (D.5.2 / D.7.1-4, 20-dic).** El paso «Validación automática» lleva `continue-on-error` (un fallo de validación no borra datos), por lo que su `exit 1` por no poder subir no ponía la ejecución en rojo. Ahora escribe `sin_subir=si` y el paso «Comprobar que la validación se subió» falla a la vista (prueba estática en `tests/test_workflow.py`). Pendiente: confirmarlo en una carga real.
+
 <!-- fin N9.81-D -->
 
 ## N9.81-E. Alternativas ampliadas por fase y para la arquitectura global
