@@ -192,6 +192,7 @@ jobs:
         if: always() && (steps.fases.outputs.resultado == 'ok' || steps.fases.outputs.resultado == 'parcial')
         with: {node-version: 22}
       - name: Validación automática (prueba en navegador + comprobaciones de cada capa)
+        id: validacion
         if: always() && (steps.fases.outputs.resultado == 'ok' || steps.fases.outputs.resultado == 'parcial')
         continue-on-error: true            # un fallo de validación se ve en rojo en el resumen; no borra los datos
         env:
@@ -218,7 +219,14 @@ jobs:
           # «You have unstaged changes»: no se subía nada y la ejecución salía en verde. Con --autostash sí sube, y si no puede, falla a la vista.
           subido=0
           for i in 1 2 3 4; do git pull --rebase --autostash -q && git push -q && { subido=1; break; }; sleep 5; done
-          if [ "$subido" != 1 ]; then echo "::error title=Validación sin subir::No se pudo subir la validación a la rama datos tras 4 intentos"; exit 1; fi
+          if [ "$subido" != 1 ]; then echo "sin_subir=si" >> "$GITHUB_OUTPUT"; echo "::error title=Validación sin subir::No se pudo subir la validación a la rama datos tras 4 intentos"; exit 1; fi
+      # `continue-on-error` del paso anterior deja la ejecución en verde aunque falle; este paso la pone en rojo si la validación no subió.
+      - name: Comprobar que la validación se subió
+        if: always() && steps.validacion.outputs.sin_subir == 'si'
+        run: |
+          echo "::error title=Validación sin subir::La validación no llegó a la rama datos"
+          echo "### 🔴 La validación NO se subió a la rama datos" >> "$GITHUB_STEP_SUMMARY"
+          exit 1
       - name: Empaquetar páginas y lecturas (un solo fichero)
         id: cache_empaquetar
         if: always()

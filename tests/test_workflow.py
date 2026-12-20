@@ -41,6 +41,12 @@ def test_la_validacion_tras_la_parada_sube_y_si_no_puede_falla_a_la_vista():
     val = next(p for p in _pasos() if str(p.get("name", "")).startswith("Validación automática"))
     assert "--autostash" in val["run"] and "exit 1" in val["run"] and "::error" in val["run"]
     assert "steps.fases.outputs.resultado" in val["if"] and "'parcial'" in val["if"], "se valida tras terminar o parar a propósito, no tras un fallo temprano"
+    # D.5.2/D.7.1-4: el paso lleva continue-on-error, así que otro paso posterior tiene que poner la ejecución en rojo si no subió
+    assert val.get("id") == "validacion" and "sin_subir=si" in val["run"]
+    pasos = _pasos()
+    chk = next(p for p in pasos if p.get("name") == "Comprobar que la validación se subió")
+    assert "steps.validacion.outputs.sin_subir == 'si'" in chk["if"] and "exit 1" in chk["run"] and chk["if"].startswith("always()")
+    assert pasos.index(chk) > pasos.index(val)
 
 
 def test_la_cache_de_actions_es_un_solo_fichero_y_se_comprueba_que_se_guardo():
