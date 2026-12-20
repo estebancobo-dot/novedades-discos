@@ -241,15 +241,28 @@ def lotes(titulos: list[str], n: int):
         yield titulos[i:i + n]
 
 
-def _toca_leer(e: dict | None, d: dict, art: str, hoy: dt.date, refrescar: int, dispersion: int, recientes: int) -> bool:
-    """¿Hay que (volver a) leer este artículo? Sin caché, siempre; con caché, al caducar (escalonado) y solo si el disco es reciente."""
+def motivo_lectura(e: dict | None, d: dict, art: str, hoy: dt.date, refrescar: int, dispersion: int, recientes: int,
+                   antiguos: int = 0, antiguos_sin_tabla: int = 0) -> str | None:
+    """Por qué hay que (volver a) leer un artículo, o None si no hace falta (N9.103-3.14):
+    - "nuevo": sin caché.  - "caducado": disco reciente (< `recientes` días) y caché más vieja que `refrescar` (+ dispersión por artículo).
+    - "antiguo": disco de `recientes` días o más: antes NO se volvía a leer nunca; ahora, cada `antiguos` días (0 = como antes, nunca), y si la
+      última lectura no tenía tabla de críticas, solo cada `antiguos_sin_tabla` días (0 = igual que `antiguos`): sin llamadas inútiles."""
     if not e:
-        return True
+        return "nuevo"
     try:
         edad = (hoy - dt.date.fromisoformat(d["fecha"])).days
     except (KeyError, TypeError, ValueError):
         edad = 0
-    return (hoy - dt.date.fromisoformat(e["fecha"])).days > dias_escalonados(refrescar, dispersion, art) and edad < recientes
+    try:
+        en_cache = (hoy - dt.date.fromisoformat(e["fecha"])).days
+    except (KeyError, TypeError, ValueError):
+        return "caducado"
+    if edad < recientes:
+        return "caducado" if en_cache > dias_escalonados(refrescar, dispersion, art) else None
+    limite = (antiguos_sin_tabla or antiguos) if not e.get("criticas") else antiguos
+    if limite and en_cache > dias_escalonados(limite, dispersion, art):
+        return "antiguo"
+    return None
 
 
 def leer_por_lotes(nav, api: dict, titulos: list[str], bloqueo: list[str]) -> dict[str, str]:
@@ -314,19 +327,26 @@ def main(argv: list[str] | None = None) -> int:
     dispersion = int(cfg.get("dispersion_dias", 0))      # C1: cada artículo caduca a refrescar_dias + 0..dispersion (fijo por artículo)
     recientes = int(cfg.get("refrescar_si_menos_de_dias", 240))
     maximo = int(cfg.get("max_articulos", 1500))
+    antiguos = int(cfg.get("refrescar_antiguos_dias", 0))        # N9.103-3.14: 0 = los discos de 240+ días no se vuelven a leer (como antes)
+    antiguos_sin_tabla = int(cfg.get("refrescar_antiguos_sin_tabla_dias", 0))
+    max_antiguos = int(cfg.get("max_antiguos", 0))
     leidos = con_tabla = nuevas = 0
     # Los artículos que toca leer se piden por lotes a la API de Wikipedia (N9.103-3.6: ya no hay camino «uno a uno»). Lo que el
     # lote no trae (error, maxlag, bloqueo) conserva su caché y se vuelve a intentar en la próxima ejecución.
-    toca, vistos = [], set()
+    toca, viejos, vistos = [], [], set()
     for d in discos:
         art = articulos.get(clave_disco(d.get("artista", ""), d.get("titulo", "")))
         if not art or art in vistos:
             continue
-        if _toca_leer(cache.get(art), d, art, hoy, refrescar, dispersion, recientes):
+        m = motivo_lectura(cache.get(art), d, art, hoy, refrescar, dispersion, recientes, antiguos, antiguos_sin_tabla)
+        if m:
             vistos.add(art)
-            toca.append(art)
-    por_lote = leer_lotes(toca[:maximo])
-    print(f"  API de Wikipedia: {len(por_lote)} de {len(toca[:maximo])} artículos por lotes", flush=True)
+            (viejos if m == "antiguo" else toca).append(art)
+    # N9.103-3.14: los antiguos (disco de 240+ días) van detrás y con tope propio: las más antiguas primero, sin pasar de `max_antiguos`
+    viejos.sort(key=lambda a: cache[a].get("fecha") or "")
+    pedir = (toca + viejos[:max_antiguos])[:maximo]
+    por_lote = leer_lotes(pedir)
+    print(f"  API de Wikipedia: {len(por_lote)} de {len(pedir)} artículos por lotes ({len(viejos[:max_antiguos])} antiguos de {len(viejos)} que tocan)", flush=True)
     for d in discos:
         art = articulos.get(clave_disco(d.get("artista", ""), d.get("titulo", "")))
         if not art:

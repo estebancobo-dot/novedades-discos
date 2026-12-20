@@ -222,18 +222,23 @@ consolidacion:
 
 # Críticas de los medios desde Wikipedia (scraper/criticas_wikipedia.py, fase "criticas", 4-dic-2026): la tabla
 # «Album ratings» del artículo de cada disco conocido (medio, nota y la cita: enlace, titular, autor, fecha) y la nota
-# de Metacritic. El artículo de cada disco sale de las listas «List of AAAA albums» (sin búsquedas a ciegas). Se lee
-# /wiki/Título?action=raw (lo que permite el robots.txt de Wikipedia; /w/ y la API no). Caché: se vuelve a leer a los
+# de Metacritic. El artículo de cada disco sale de las listas «List of AAAA albums» (sin búsquedas a ciegas). Listas y
+# artículos se leen SOLO por lotes con la API de MediaWiki (`api`; N9.103-3.6: ya no hay lectura «uno a uno»). Caché: se vuelve a leer a los
 # `refrescar_dias` solo si el disco tiene menos de `refrescar_si_menos_de_dias` (las críticas se añaden al principio).
 criticas_wikipedia:
   activo: true
   listas: ["List_of_{anio}_albums", "List_of_{anio}_albums_(January–June)", "List_of_{anio}_albums_(July–December)"]   # una o dos páginas por año; la que no existe da 404 y se salta
-  articulo: "https://en.wikipedia.org/wiki/{titulo}?action=raw"
   plantillas: ["Album ratings", "Music ratings"]
   refrescar_dias: 14
   dispersion_dias: 7                  # C1: cada artículo se refresca a los 14 + (0..7) días según su título (no todos el mismo día)
   refrescar_si_menos_de_dias: 240
   max_articulos: 1500
+  # N9.103-3.14: discos de más de `refrescar_si_menos_de_dias` días. Antes no se volvían a leer nunca (las críticas que Wikipedia añade
+  # tarde, p. ej. tras una reedición, se perdían). Ahora cada `refrescar_antiguos_dias` (0 = nunca, como antes); si la última lectura no tenía
+  # tabla de críticas, solo cada `refrescar_antiguos_sin_tabla_dias`; y como mucho `max_antiguos` por ejecución (los de lectura más vieja primero).
+  refrescar_antiguos_dias: 120
+  refrescar_antiguos_sin_tabla_dias: 365
+  max_antiguos: 60
   # C3: lectura por lotes con la API documentada de MediaWiki (hasta 50 títulos por petición; decisión del usuario 13-dic, mensaje 296).
   # `{titulos}` = títulos separados por «|». Si el lote falla, el artículo se lee uno a uno como antes.
   api: {activo: true, lote: 20, url: "https://en.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&redirects=1&format=json&formatversion=2&maxlag=5&titles={titulos}"}
