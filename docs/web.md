@@ -2058,3 +2058,17 @@ alarga la cabecera y empuja el contenido; se movieron los topes en lugar de volv
 | X126 cabecera móvil del artista (N9.88 A6) | ≤ 480 px | **≤ 520 px** | los enlaces de la cabecera pasan a 44 px de alto (siguen en una fila desplazable, sin «Primer disco conocido») |
 | X2 primer disco en la primera pantalla | ≤ 40 % de la pantalla | **≤ 45 %** | los controles de 44 px suben el contenido |
 | X68 «Guardar» a la vista en la ficha (N9.25) | borde inferior ≤ alto de pantalla | **≤ alto + 12 px** | los enlaces de 44 px alargan el bloque de datos |
+
+## Vectores compartidos Python ↔ JS (N9.103-6.8, 20-dic-2026)
+
+`tests/vectores_web.json` (generado con Python por `python tests/test_vectores_web.py --generar`) lo leen `tests/test_vectores_web.py` (que comprueba que está al día y lanza el
+test de node) y `tests/vectores_web.test.cjs` (carga `site/js/01,03,05,06,07` en un contexto `vm` con un DOM de mentira). Cubre 7 lógicas duplicadas entre `scraper/` y `site/js/`:
+clave de archivo del artista (`clave_archivo` ↔ `claveArtista`), clave de respaldo para alfabetos no latinos (`clave_respaldo` ↔ `claveRespaldo`), clave de etiqueta
+(`util.normalizar` ↔ `claveEtiqueta`), lunes de la semana (`semana_de` ↔ `lunes`), nota ponderada (`es_destacado`/`puntuacion` ↔ `ponderada` de 03-listado.js, extraída de la fuente),
+redondeo de la nota (`round(x,1)` ↔ `nota1`) y texto de nota → 0‑10 (`nota_10` ↔ `notaDe`). `node tests/vectores_web.test.cjs --mostrar` lista las diferencias.
+
+Diferencias reales halladas (no corregidas; están fijadas en el JSON como `js_difiere`, así que si alguien las arregla la prueba avisa para quitarlas):
+- `claveEtiqueta` no quita calificadores («(Deluxe Edition)», «[Remastered]») y `normalizar` sí, aunque el comentario dice «igual que».
+- Redondeo: Python redondea el empate al par (`round(7.25,1)=7.2`) y JS lo sube (`7.3`); sin efecto hoy porque la nota ya llega con un decimal.
+- `notaDe` solo entiende «N/M»: no «85%» ni letras («B+»), no comprueba la escala («9/9», «11/10» dan 10 y 11 en vez de nada) y en dobles («1.5/5 4.0/5») toma la primera (3) en vez de la media (5.5).
+- Nota ponderada: el JS pondera la nota ya redondeada a 1 decimal (`d.nota`), Python las notas sueltas: hueco ≤ 0,04 (la prueba admite 0,05).
