@@ -15726,28 +15726,6 @@
  },
  {
   "artista": "LSZ",
-  "titulo": "W.S.O. Pyramidal",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz",
-   "radar_listenbrainz"
-  ],
-  "fecha": "2026-04-07",
-  "etiquetas": [
-   "Electronic",
-   "Experimental",
-   "deep listening",
-   "drone",
-   "generative",
-   "lnw",
-   "lowercase",
-   "lowercase noise wall",
-   "minimal",
-   "minimalism"
-  ]
- },
- {
-  "artista": "LSZ",
   "titulo": "Easement V",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
   "fuentes": [
@@ -16797,27 +16775,6 @@
    "composer",
    "austrian",
    "european"
-  ]
- },
- {
-  "artista": "Mendelssohn, Goodyear, Schumann; Stewart Goodyear, BBC Scottish Symphony Orchestra, Andrew Constantine",
-  "titulo": "Mendelssohn / Goodyear / Schumann",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_listenbrainz"
-  ],
-  "fecha": "2025-02-14",
-  "etiquetas": [
-   "western classical",
-   "classical",
-   "romantic classical",
-   "instrumental",
-   "composer",
-   "german",
-   "european",
-   "german composer",
-   "romantic",
-   "naxos piano trios"
   ]
  },
  {
@@ -18482,27 +18439,6 @@
   ]
  },
  {
-  "artista": "Mendelssohn, Tchaikovsky; Guido Sant’Anna, São Paulo Symphony Orchestra, Thierry Fischer",
-  "titulo": "Violin Concertos",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_listenbrainz"
-  ],
-  "fecha": "2025-03-14",
-  "etiquetas": [
-   "classical",
-   "romantic classical",
-   "instrumental",
-   "composer",
-   "german",
-   "european",
-   "german composer",
-   "romantic",
-   "naxos piano trios",
-   "opera"
-  ]
- },
- {
   "artista": "Johann Sebastian Bach; Phantasm",
   "titulo": "The Art of Fugue",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -19821,23 +19757,6 @@
   ]
  },
  {
-  "artista": "Sheldon Agwu",
-  "titulo": "Kintsugi",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "yearendlists"
-  ],
-  "fecha": "2025-04-11",
-  "etiquetas": [
-   "Jazz",
-   "Jazz Experimental Hip-Hop",
-   "electronica",
-   "experimental",
-   "hip-hop",
-   "London"
-  ]
- },
- {
   "artista": "Neptunian Maximalism",
   "titulo": "Nāgabhūtaṃ",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -20963,28 +20882,6 @@
   "fecha": "2025-11-03",
   "etiquetas": [
    "drone, dronemusic, sikhism, soundsculpture"
-  ]
- },
- {
-  "artista": "Franklyn Monk",
-  "titulo": "Monotony",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_musicbrainz",
-   "radar_listenbrainz"
-  ],
-  "fecha": "2025-12-24",
-  "etiquetas": [
-   "ambient, experimental",
-   "Experimental",
-   "ambient",
-   "attention",
-   "drone",
-   "field-recording",
-   "longform",
-   "meditative",
-   "minimal",
-   "psychoacoustic"
   ]
  },
  {
@@ -23679,27 +23576,6 @@
   "etiquetas": [
    "Album Reviews",
    "Music"
-  ]
- },
- {
-  "artista": "Briana Marela",
-  "titulo": "My Inner Rest",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "quietus"
-  ],
-  "fecha": "2025-06-06",
-  "etiquetas": [
-   "Reviews",
-   "Electroacoustic",
-   "Electronic",
-   "Experimental",
-   "Vocal",
-   "ambient",
-   "experimental",
-   "live electronics",
-   "pop",
-   "vocal"
   ]
  },
  {
@@ -31839,27 +31715,6 @@
   ]
  },
  {
-  "artista": "Rachmaninoff, Tchaikovsky; Nobuyuki Tsujii, Royal Liverpool Philharmonic Orchestra, Domingo Hindoyan",
-  "titulo": "Rachmaninoff / Tchaikovsky",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_listenbrainz"
-  ],
-  "fecha": "2026-01-09",
-  "etiquetas": [
-   "classical",
-   "romantic classical",
-   "concerto",
-   "opera",
-   "orchestral",
-   "symphonic poem",
-   "symphony",
-   "composer",
-   "pianist",
-   "russian"
-  ]
- },
- {
   "artista": "Alex Yan",
   "titulo": "Hemorrhage",
   "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
@@ -36403,27 +36258,6 @@
   ],
   "fecha": "2026-05-01",
   "etiquetas": []
- },
- {
-  "artista": "Mendelssohn, Liszt, Sokolović, Mozart; Nikola Meeuwsen",
-  "titulo": "Live at the Queen Elisabeth Competition",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_listenbrainz"
-  ],
-  "fecha": "2026-05-01",
-  "etiquetas": [
-   "classical",
-   "romantic classical",
-   "instrumental",
-   "composer",
-   "german",
-   "european",
-   "german composer",
-   "romantic",
-   "naxos piano trios",
-   "orchestral"
-  ]
  },
  {
   "artista": "Lolina",
@@ -41034,27 +40868,6 @@
    "electroacoustic",
    "electronica",
    "experimental electronic"
-  ]
- },
- {
-  "artista": "Franz Liszt, Ludwig van Beethoven, Samuel Barber; Jiaxin Min",
-  "titulo": "Das Lebewohl",
-  "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía",
-  "fuentes": [
-   "radar_listenbrainz"
-  ],
-  "fecha": "2026-10-01",
-  "etiquetas": [
-   "classical",
-   "orchestral",
-   "romantic classical",
-   "instrumental",
-   "hungarian",
-   "composer",
-   "european",
-   "hungarian composer",
-   "hungary",
-   "magyar"
   ]
  },
  {

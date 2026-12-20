@@ -2129,13 +2129,13 @@
   "lastfm_sin_clave": true
  },
  "clasificacion": {
-  "version_reglas": "b126e19ba806",
-  "huella": "f1f445a9a5df",
+  "version_reglas": "6466cfbb0824",
+  "huella": "1d015b72026e",
   "candidatos": "fb7525950ed8",
   "fecha": "2026-12-20",
-  "discos": 18082,
-  "cambian_subgenero_segunda_pasada": null,
-  "etiquetas_pendientes": 1392,
+  "discos": 18091,
+  "cambian_subgenero_segunda_pasada": 58,
+  "etiquetas_pendientes": 392,
   "acierto": {
    "calibracion": 82.2,
    "prueba": 71.2
@@ -2339,7 +2339,7 @@
    "clasificación: no es un disco nuevo («1981-1984» en el título)": 1,
    "clasificación: no es un disco nuevo («1998–2003» en el título)": 1,
    "clasificación: sin datos aún (fuente mixta y ninguna etiqueta; se reintenta al llegar etiquetas)": 957,
-   "clasificación: fuente mixta y ningún subgénero de la taxonomía": 2879,
+   "clasificación: fuente mixta y ningún subgénero de la taxonomía": 2870,
    "clasificación: revisado a mano, recopilatorio": 1,
    "clasificación: SINGLE según Deezer": 80,
    "clasificación: EP según Deezer": 106,
@@ -2352,6 +2352,19 @@
    "clasificación: fuera de la ventana 2025-01-01 – 2027-06-20 (2024-12-06)": 2,
    "clasificación: fuera de la ventana 2025-01-01 – 2027-06-20 (2024-12-09)": 1
   },
-  "historial": []
+  "historial": [
+   {
+    "fecha": "2026-12-20",
+    "version_reglas": "b126e19ba806",
+    "huella": "f1f445a9a5df",
+    "discos": 18082,
+    "cambian_subgenero_segunda_pasada": null,
+    "etiquetas_pendientes": 1392,
+    "acierto": {
+     "calibracion": 82.2,
+     "prueba": 71.2
+    }
+   }
+  ]
  }
 }
