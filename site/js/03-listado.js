@@ -45,7 +45,7 @@ function tarjeta(d) {
       ${MI_LISTA[d.id] ? `<span class="lista-badge" role="img" title="${t("lista.en_mi_lista")}" aria-label="${t("lista.en_mi_lista")}"></span>` : ""}</div>
     <div class="t-texto"><div class="t-titulo">${esc(d.titulo)}</div>
     <div class="t-artista">${esc(d.artista)}</div>
-    <div class="t-meta">${puntosInteres(d)}${fechaCorta(d.fecha)}${resenas}</div>${estilo ? `<div class="t-estilo" title="${esc(estilo)}">${esc(estilo)}</div>` : ""}${VISTA === "lista" ? extraLista(d) : ""}</div>
+    <div class="t-meta">${puntosInteres(d)}${fechaCorta(d.fecha)}${resenas}</div>${estilo ? `<div class="t-estilo">${esc(estilo)}</div>` : ""}${VISTA === "lista" ? extraLista(d) : ""}</div>
   </button>`;
 }
 
