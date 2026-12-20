@@ -3,8 +3,8 @@
  "url": "https://estebancobo-dot.github.io/novedades-discos/",
  "puntuacion": 99,
  "lcp": "2.0 s",
- "tbt": "10 ms",
- "cls": "0",
+ "tbt": "20 ms",
+ "cls": "0.009",
  "fcp": "1.1 s",
  "elementos": 2183,
  "peso": "Total size was 638 KiB"
