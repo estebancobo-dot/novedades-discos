@@ -19,6 +19,7 @@ import os
 import re
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor
+from types import SimpleNamespace
 import sys
 import time
 from collections import defaultdict
@@ -140,6 +141,35 @@ def evaluar_caida(historial: list, modo: str, n_items: int, cfg: dict | None = N
     return (list(historial) + [[modo, n_items]])[-(n_hist * 2):], aviso
 
 
+def aportacion_por_fuente(salida: list[dict], men_fuente: dict | None = None) -> dict[str, dict]:
+    """N9.103-1.6: qué aporta cada fuente a lo que se publica: `discos` (discos en los que figura), `unicos` (discos en los que es la ÚNICA fuente),
+    `resenas` (reseñas suyas, incluidas las que cita un agregador: «id:medio») y `menciones` (titulares emparejados con un disco)."""
+    out: dict[str, dict] = defaultdict(lambda: {"discos": 0, "unicos": 0, "resenas": 0, "menciones": 0})
+    for d in salida:
+        ids = {x["id"] for x in d.get("fuentes") or []}
+        for i in ids:
+            out[i]["discos"] += 1
+        if len(ids) == 1:
+            out[next(iter(ids))]["unicos"] += 1
+        for r in d.get("resenas") or []:
+            out[str(r.get("fuente", "")).split(":")[0]]["resenas"] += 1
+    for fid, mf in (men_fuente or {}).items():
+        out[fid]["menciones"] += int(mf.get("emparejadas", 0))
+    return dict(out)
+
+
+def evaluar_aportacion(historial: list, aporte: dict | None, cargas: int = 3) -> tuple[list, str | None]:
+    """N9.103-1.6: historial de lo que aporta una fuente (total de discos + reseñas + menciones por carga) y aviso si las últimas `cargas`
+    cargas dieron 0. Una fuente que se lee bien pero no aporta nada es candidata a apagarse o a corregirse (popmatters, glide, dyingscene…)."""
+    total = sum(int((aporte or {}).get(k, 0)) for k in ("discos", "resenas", "menciones"))
+    hist = [int(x) for x in historial or []] + [total]
+    hist = hist[-max(cargas, 1) * 2:]
+    ultimas = hist[-cargas:]
+    aviso = (f"{cargas} cargas seguidas sin aportar ningún disco, reseña ni mención: ¿fuente inútil, mal configurada o cambiada?"
+             if cargas > 0 and len(ultimas) >= cargas and not any(ultimas) else None)
+    return hist, aviso
+
+
 def _mayusculas(s: str) -> bool:
     letras = [c for c in s if c.isalpha()]
     return len(letras) > 3 and sum(c.isupper() for c in letras) / len(letras) > 0.8
@@ -165,6 +195,17 @@ def robots_de(nav, web: str | None) -> dict | None:
 
 
 def main():
+    """Recogida en 6 fases sobre un contexto común (N9.103-1.3): preparar, leer, agrupar, enriquecer, reglas, menciones y escribir.
+    La lógica es la de siempre; tests/test_recoger_equivalencia.py fija qué sale."""
+    c = SimpleNamespace()
+    fase_preparar(c)
+    for fase in (fase_leer, fase_agrupar, fase_enriquecer, fase_reglas, fase_menciones):
+        fase(c)
+    return fase_escribir(c)
+
+
+def fase_preparar(c):
+    """Fase 0: argumentos, configuración, ventana de fechas y reglas ya compiladas."""
     args = sys.argv[1:]
     config = cargar_config()
     reglas = config["reglas"]
@@ -203,7 +244,11 @@ def main():
     rx_generico = re.compile(reglas["artista_generico"]) if reglas.get("artista_generico") else None
     rx_resto = re.compile(reglas["artista_resto_titular"]) if reglas.get("artista_resto_titular") else None
     rx_pistas = re.compile(reglas["pistas_en_texto"])
+    c.args, c.config, c.corta, c.desde, c.fuentes, c.fusionar, c.hasta, c.hoy, c.incremental, c.lectura_desde, c.margen, c.nav, c.por_id, c.rec, c.reglas, c.rx_ep, c.rx_ep_desc, c.rx_generico, c.rx_homo, c.rx_no_disco, c.rx_pistas, c.rx_reed, c.rx_reed_desc, c.rx_resto, c.solo = args, config, corta, desde, fuentes, fusionar, hasta, hoy, incremental, lectura_desde, margen, nav, por_id, rec, reglas, rx_ep, rx_ep_desc, rx_generico, rx_homo, rx_no_disco, rx_pistas, rx_reed, rx_reed_desc, rx_resto, solo
 
+def fase_leer(c):
+    """Fase 1: lee cada fuente (con su lectura guardada o de la red), reintenta las que vuelven vacías y apunta su estado."""
+    args, config, desde, fuentes, hasta, hoy, incremental, lectura_desde, nav, rec = c.args, c.config, c.desde, c.fuentes, c.hasta, c.hoy, c.incremental, c.lectura_desde, c.nav, c.rec
     # ------------------------------------------------------------ 1. leer
     estado = {"fecha": hoy.isoformat(), "ventana": [desde.isoformat(), hasta.isoformat()], "fuentes": {},
               "ejecucion": identidad_ejecucion("incremental" if incremental else "completa")}      # N9.102-1d: para comparar cargas
@@ -267,9 +312,14 @@ def main():
                 log(f"  !! {f['id']}: {aviso}")
             estado["fuentes"][f["id"]]["aviso_caida"] = aviso
         estado["fuentes"][f["id"]]["historial_items"] = hist
+        estado["fuentes"][f["id"]]["historial_aporta"] = (previo.get(f["id"]) or {}).get("historial_aporta") or []      # N9.103-1.6
         log(f"  {res.estado} · {len(res.items)} items · {res.detalle.strip()[:120]}")
         items.extend(res.items)
+    c.estado, c.items, c.lecturas, c.p_estado_prev = estado, items, lecturas, p_estado_prev
 
+def fase_agrupar(c):
+    """Fase 2: limpia los items, separa listas anuales y menciones, agrupa por disco y descarta lo que la fuente ya dice que no vale."""
+    corta, desde, hasta, items, margen, por_id, rec, rx_ep, rx_ep_desc, rx_generico, rx_homo, rx_no_disco, rx_pistas, rx_reed, rx_reed_desc, rx_resto = c.corta, c.desde, c.hasta, c.items, c.margen, c.por_id, c.rec, c.rx_ep, c.rx_ep_desc, c.rx_generico, c.rx_homo, c.rx_no_disco, c.rx_pistas, c.rx_reed, c.rx_reed_desc, c.rx_resto
     # ------------------------------------------------- 2. limpiar y agrupar
     descartados = []
     grupos: dict[str, list[Item]] = defaultdict(list)
@@ -346,14 +396,18 @@ def main():
             motivo = "reedición o formato especial (según la fuente)"
         elif d["fecha_fuente"] and max(fechas_lanz) < desde - margen:
             motivo = f"fuera de la ventana (salió el {max(fechas_lanz)})"
-        elif not fechas_lanz and d["fecha_pub"] and d["fecha_pub"] < desde - dt.timedelta(days=60):
+        elif not fechas_lanz and d["fecha_pub"] and d["fecha_pub"] < desde - dt.timedelta(days=int(rec.get("dias_mencion_antes_ventana", 60))):
             motivo = f"mencionado solo antes de la ventana ({d['fecha_pub']})"
         if motivo:
             descartados.append(_descartado(grupo, motivo, por_id))
         else:
             discos.append(d)
     log(f"Candidatos: {len(discos)} · descartados por la fuente: {len(descartados)} · menciones: {len(menciones)}")
+    c.descartados, c.discos, c.listas, c.menciones = descartados, discos, listas, menciones
 
+def fase_enriquecer(c):
+    """Fase 3: empareja cada candidato con MusicBrainz (y Bandcamp en paralelo) y descarta lo de otros géneros."""
+    args, config, discos, nav, por_id, rec, reglas = c.args, c.config, c.discos, c.nav, c.por_id, c.rec, c.reglas
     # ---------------------------------------------------- 3. enriquecer
     umbral = float(reglas.get("similitud_minima", 0.86))
     mb = MusicBrainz(nav, ruta(config["rutas"]["cache_musicbrainz"]), umbral,
@@ -406,7 +460,7 @@ def main():
             d["mb"], d["mb_artistas"] = None, []
             return
         d["mb"] = mb.buscar(it0.artista, it0.titulo, inter, completar=not solo_mixta) if mb else None
-        d["mb_artistas"] = [mb.artista(a) for a in (d["mb"] or {}).get("artistas_id", [])[:2]] if mb and d["mb"] else []
+        d["mb_artistas"] = [mb.artista(a) for a in (d["mb"] or {}).get("artistas_id", [])[:int(rec.get("artistas_mb_por_disco", 2))]] if mb and d["mb"] else []
         if solo_mixta and d["mb"]:
             etiquetas = [e for a in d["mb_artistas"] for e in (a.get("generos") or []) + (a.get("etiquetas") or [])
                          if normalizar(e) not in no_genero]
@@ -440,7 +494,7 @@ def main():
     t_mb = time.time()
     with ThreadPoolExecutor(max_workers=hilos) as ex:
         for n, _ in enumerate(ex.map(enriquecer_mb, discos), 1):
-            if n % 50 == 0:
+            if n % int(rec.get("log_cada_discos", 50)) == 0:
                 if mb:
                     lat = mb.seg_en_get / max(1, mb.llamadas_reales)
                     log(f"  MusicBrainz {n}/{len(discos)} · consultas {mb.consultas} (red {mb.llamadas_reales}, caché {mb.desde_cache}, "
@@ -448,7 +502,7 @@ def main():
                 else:
                     log(f"  MusicBrainz {n}/{len(discos)} · consultas 0")
                 # guardar 26 MB cada 50 discos (0,6 s entre guardados cuando todo viene de caché) era trabajo inútil: cada 2 min
-                if mb and time.time() - ultimo_guardado >= 120:
+                if mb and time.time() - ultimo_guardado >= float(rec.get("guardar_mb_cada_seg", 120)):
                     mb.guardar()
                     ultimo_guardado = time.time()
     if ex_bc:
@@ -456,7 +510,11 @@ def main():
     seg_mb = time.time() - t_mb
     if mb:
         mb.guardar()
+    c.bc, c.hilos, c.mb, c.seg_mb = bc, hilos, mb, seg_mb
 
+def fase_reglas(c):
+    """Fase 4: fecha definitiva y reglas (ventana, tipo, idioma, alfabeto) que dejan el disco o lo descartan."""
+    bc, config, descartados, desde, discos, hasta, hoy, margen, por_id, rec, reglas = c.bc, c.config, c.descartados, c.desde, c.discos, c.hasta, c.hoy, c.margen, c.por_id, c.rec, c.reglas
     # ------------------------------------------- 4. reglas y salida final
     tipos_excl = set(reglas.get("tipos_secundarios_excluidos", []))
     idiomas = set(reglas.get("idiomas_permitidos", ["eng"]))
@@ -512,12 +570,17 @@ def main():
         if motivo:
             descartados.append(_descartado(grupo, motivo, por_id))
             continue
-        salida.append(_disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc))
-        if bc and len(salida) % 25 == 0:
+        salida.append(_disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc,
+                             int(rec.get("descripciones_max", 5))))
+        if bc and len(salida) % int(rec.get("guardar_bandcamp_cada", 25)) == 0:
             bc.guardar()
     if bc:
         bc.guardar()
+    c.previos, c.salida = previos, salida
 
+def fase_menciones(c):
+    """Fase 5: empareja los titulares (menciones) con los discos ya aceptados."""
+    estado, menciones, por_id, salida = c.estado, c.menciones, c.por_id, c.salida
     # ------------------------------------------- 5. menciones (titulares)
     indice = indexar_discos(salida)                      # textos normalizados UNA vez (R1: 15 min → < 1 s)
     sin_pareja = 0
@@ -536,7 +599,11 @@ def main():
         if fid in estado["fuentes"]:
             estado["fuentes"][fid]["menciones"] = dict(mf)
     log(f"Menciones emparejadas: {len(menciones) - sin_pareja}/{len(menciones)}")
+    c.men_fuente, c.sin_pareja = men_fuente, sin_pareja
 
+def fase_escribir(c):
+    """Fase 6: fusiona con lo anterior, listas de fin de año, estado de la carga y escritura de candidatos y descartados."""
+    bc, config, descartados, desde, estado, fusionar, hilos, lecturas, listas, mb, men_fuente, menciones, nav, p_estado_prev, previos, salida, seg_mb, sin_pareja, solo = c.bc, c.config, c.descartados, c.desde, c.estado, c.fusionar, c.hilos, c.lecturas, c.listas, c.mb, c.men_fuente, c.menciones, c.nav, c.p_estado_prev, c.previos, c.salida, c.seg_mb, c.sin_pareja, c.solo
     if fusionar:
         salida = _fusionar(salida, previos, desde)
     # listas de fin de año: se guardan aparte y se marcan en los discos que las tienen
@@ -560,6 +627,18 @@ def main():
         if en:
             s_["listas_anuales"] = en["listas"]
     salida.sort(key=lambda s: (s["fecha"], s["artista"].lower()), reverse=True)
+    # N9.103-1.6: aportación por fuente (se actualiza solo la de las leídas de verdad en esta ejecución, no las de lectura guardada ni caídas)
+    aporte = aportacion_por_fuente(salida, men_fuente)
+    cargas_cero = int(((config.get("recogida") or {}).get("aportacion") or {}).get("cargas_con_cero", 3))
+    for f_, r_ in lecturas:
+        ef = estado["fuentes"].get(f_["id"])
+        if ef is None:
+            continue
+        ef["aporta"] = aporte.get(f_["id"], {"discos": 0, "unicos": 0, "resenas": 0, "menciones": 0})
+        if r_.estado != "caida" and "(lectura guardada)" not in r_.detalle:
+            ef["historial_aporta"], ef["aviso_aportacion"] = evaluar_aportacion(ef.get("historial_aporta"), ef["aporta"], cargas_cero)
+            if ef["aviso_aportacion"]:
+                log(f"  !! {f_['id']}: {ef['aviso_aportacion']}")
     estado["musicbrainz"] = {"consultas": mb.consultas if mb else 0, "llamadas_reales": mb.llamadas_reales if mb else 0,
                              "desde_cache": mb.desde_cache if mb else 0, "bloqueado": mb.bloqueado if mb else None,
                              # N9.81-H: dónde se va el tiempo (claves nuevas, opcionales para quien lea el estado)
@@ -660,10 +739,6 @@ def caidas_para_parcial(n: int, config: dict) -> bool:
     return tope > 0 and n >= tope
 
 
-def _codigo_parcial(config: dict) -> int:
-    return int((config.get("persistencia") or {}).get("codigo_parcial", 75))
-
-
 def _fusionar(nuevos: list[dict], previos: dict, limite: dt.date) -> list[dict]:
     """Modo incremental: conserva lo recogido antes (si sigue en la ventana) y
     suma sus fuentes y reseñas a las del disco recién leído."""
@@ -759,7 +834,7 @@ def _anadir_fuente(disco, it: Item, por_id):
         disco["primera_mencion"] = _iso(fp)
 
 
-def _disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc):
+def _disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc, max_descripciones: int = 5):
     grupo, m = d["items"], d.get("mb") or {}
     # nombre a mostrar: MusicBrainz, o la versión de la fuente que no esté en mayúsculas
     cand = sorted(grupo, key=lambda i: (_mayusculas(i.artista) or _mayusculas(i.titulo), por_id[i.fuente].get("rol") != "listado"))
@@ -808,7 +883,7 @@ def _disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc):
                             if por_id[i.fuente].get("familia") not in (None, "todas", "ninguna")}),
         "subgeneros": previo.get("subgeneros", []),
         "etiquetas_originales": [],
-        "descripciones": sorted({i.extra for i in grupo if i.extra and len(i.extra) > 3})[:5],
+        "descripciones": sorted({i.extra for i in grupo if i.extra and len(i.extra) > 3})[:max_descripciones],
         "etiquetas_musicbrainz_bandcamp": etiquetas,
         "portada": portada,
         "pistas": pistas,
@@ -829,6 +904,24 @@ def _disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc):
     for it in grupo:
         _anadir_fuente(disco, it, por_id)
     return disco
+
+
+def claves_item() -> list[str]:
+    """N9.103-1.9: las claves de un Item (lo que leen los lectores), en orden de declaración."""
+    return [f.name for f in dataclasses.fields(Item)]
+
+
+def claves_candidato() -> list[str]:
+    """N9.103-1.9: las claves con las que `_disco` crea un candidato (sin las opcionales que se añaden después, como `listas_anuales`)."""
+    it = Item("x", "A", "T", dt.date(2000, 1, 1))
+    d = _disco({"clave": "a|t", "items": [it]}, dt.date(2000, 1, 1), True, "fuente", None, set(),
+               {"x": {"id": "x", "nombre": "X", "familia": "f"}}, dt.date(2000, 1, 2), {}, None)
+    return list(d)
+
+
+def huella_contrato(item: list[str], candidato: list[str]) -> str:
+    """N9.103-1.9: huella corta de las claves de Item y candidato (la versión del contrato se fija a esta huella en data/contratos.yaml)."""
+    return hashlib.sha256(json.dumps([list(item), list(candidato)]).encode()).hexdigest()[:16]
 
 
 def indexar_discos(discos: list[dict]) -> dict[str, list[tuple]]:
