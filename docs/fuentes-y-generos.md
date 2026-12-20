@@ -145,7 +145,7 @@ sus condiciones: identificarse y 1 petición/s. Está declarada como excepción 
 | benderham/riff-radar | Agente que busca discos de metal nuevos, los verifica con MusicBrainz y los ordena según tus gustos | 💡 Idea para más adelante: ordenar según "Mi lista" |
 | danworkman1/album-tracker-cli | Próximos discos desde Wikipedia | ✅ Ya usamos Wikipedia |
 | PaulMcInnis/Better-Release-Radar, robbyrussell/spotify-new-albums-radar, jessmartin/spotify-new-releases, MusicReleases/musicreleases.github.io, emlopezr/trackwatch, elenaecheva/album-drop-calendar | Radares con la API de Spotify | ❌ Necesitan una app de Spotify, que exige cuenta Premium |
-| GurnB/Upcoming_Album_Release_Schedule, vir-malhotra/metacritic-scraper, joelzehring/new-music-scraper | Leen Metacritic o AllMusic | ❌ Esas webs bloquean a los robots (Cloudflare) |
+| GurnB/Upcoming_Album_Release_Schedule, vir-malhotra/metacritic-scraper, joelzehring/new-music-scraper | Leen Metacritic o AllMusic | ❌ Esas webs devuelven el desafío anti-bots de Cloudflare (no es un veto de `robots.txt`) |
 | hmlON/mun, ChrisSmith/AlbumTracker | Avisos de discos nuevos de tus artistas | 💡 Idea para "Mi lista": avisar cuando un artista guardado anuncie disco |
 
 ### Repositorios de la búsqueda del usuario (capturas, 22-nov)
