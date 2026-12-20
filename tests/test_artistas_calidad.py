@@ -105,5 +105,5 @@ def test_calidad_validar(tmp_path, monkeypatch):             # 5.14 / 5.2 / N9.9
     cache = {k: {**v, "fecha_ficha": hoy.isoformat(), "discografia": [{}]} for k, v in cache.items()}
     ficheros["cache"].write_text(json.dumps(cache))
     assert V.calidad_artistas(c)["estado"] == "aviso"          # solo queda el 50 % de discos sin artista
-    c.rutas = {}
+    c.rutas = {"cache_artistas": str(ficheros["cache"]) + ".no_existe"}      # sin la caché de artistas (aunque haya una real en data/cache)
     assert V.calidad_artistas(c)["estado"] == "sin_datos"
