@@ -298,8 +298,13 @@ function expandirPortada(u) {
 }
 // La misma portada al doble de tamaño (pantallas de alta densidad), según el servicio que la sirve.
 // Las versiones de la portada con su ancho (el navegador elige la que necesita). Debe coincidir con srcset_portada().
+// N9.119: copias propias (img/p/<hash>.webp, 400 px): la variante pequeña de 200 px (<hash>-200.webp) sirve a las miniaturas (56–112 px) y la de 400 a las tarjetas. Debe coincidir con LADO_PEQUENO/LADO_BASE de scraper/web/portadas.py.
+// Si la variante aún no existe (404) portadaFallida vuelve a la de 400 px y, desde entonces, ya no se piden más variantes en esta visita.
+const COPIA_PEQUENA = 200, COPIA_BASE = 400, RX_COPIA_PROPIA = /^img\/p\/([0-9a-f]{16})\.webp$/, RX_VARIANTE_PROPIA = /\/img\/p\/([0-9a-f]{16})-\d+\.webp$/;
+let SIN_VARIANTES = false;
 function srcsetPortada(url) {
   if (!url) return null;
+  if (RX_COPIA_PROPIA.test(url)) return SIN_VARIANTES ? null : `${url.replace(/\.webp$/, `-${COPIA_PEQUENA}.webp`)} ${COPIA_PEQUENA}w, ${url} ${COPIA_BASE}w`;
   if (url.includes("coverartarchive.org") && url.endsWith("front-250")) return `${url} 250w, ${url.slice(0, -3)}500 500w`;
   if (url.includes("dzcdn.net") && url.includes("/250x250-")) return [250, 350, 500].map(n => `${url.replace("/250x250-", `/${n}x${n}-`).replace(/\.jpg$/, ".webp")} ${n}w`).join(", ");   // N9.94 (F6): webp, −46 % de bytes
   if (url.includes("mzstatic.com") && url.includes("/250x250bb")) return [250, 350, 500].map(n => `${url.replace("/250x250bb", `/${n}x${n}bb`)} ${n}w`).join(", ");
@@ -336,6 +341,8 @@ function fusionar(viejo, nuevo) {
 // portada que no carga: primero la versión jpg (si falló la webp), luego la alternativa (Deezer) y, si tampoco, queda el fondo con el nombre
 function portadaFallida(img) {
   const actual = img.currentSrc || img.src || "";
+  const v = RX_VARIANTE_PROPIA.exec(actual);      // N9.119: la variante (200 o 1000) aún no existe: la copia de 400 px de siempre
+  if (v && !img.dataset.base) { SIN_VARIANTES = SIN_VARIANTES || actual.includes(`-${COPIA_PEQUENA}.webp`); img.dataset.base = "1"; img.removeAttribute("srcset"); img.src = `img/p/${v[1]}.webp`; return; }
   if (/\/\d+x\d+-000000-80-0-0\.webp$/.test(actual) && !img.dataset.jpg) {       // N9.94: la webp no está: la jpg de siempre (la grande de la ficha, a su tamaño)
     img.dataset.jpg = "1"; img.removeAttribute("srcset");
     img.src = img.classList.contains("grande") ? actual.replace(/\.webp$/, ".jpg") : actual.replace(/\/\d+x\d+-000000-80-0-0\.webp$/, "/250x250-000000-80-0-0.jpg"); return;
