@@ -259,6 +259,10 @@ busqueda_inversa:
   coincide_titulo_min_letras: 3        # I5: un título más corto («Up», «Go») no basta para fiarse del titular
   coincide_fecha_tolerancia_dias: 120  # I5: la reseña debe caer a ± estos días de la fecha del disco (si se conocen las dos)
   cache: data/cache/busqueda_inversa.json
+  # N0.30: ejecución dirigida (`python -m scraper.busqueda_inversa --famosos 500 --max-consultas 150`; `--seco` solo enseña el plan, sin red):
+  # los discos MÁS MENCIONADOS (más fuentes los citan) con menos de `min_resenas` reseñas, sin ventana de fechas. La fama se mide con lo que
+  # hay en local (nº de fuentes que citan el disco); `min_fuentes` deja fuera los que solo cita una. Ritmo y robots.txt: los de Navegador.
+  dirigida: {famosos: 500, min_fuentes: 2, min_resenas: 1}
 
 enriquecimiento:
   musicbrainz: true
