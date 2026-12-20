@@ -4974,8 +4974,24 @@
    "cache_nuevos": 0
   },
   "mapear": {
-   "estado": "en_curso",
-   "inicio": "2026-12-20T21:30:03+00:00"
+   "estado": "hecha",
+   "inicio": "2026-12-20T21:30:03+00:00",
+   "fin": "2026-12-20T21:45:31+00:00",
+   "segundos": 926,
+   "servicios": {
+    "wikidata.org": {
+     "red": 463,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 923155,
+     "bytes": 4615164,
+     "hallados": 463
+    }
+   },
+   "peticiones": 463,
+   "cache_nuevos": 1
   }
  },
  "ejecucion": {
@@ -9442,14 +9458,14 @@
    "hallados": 1
   },
   "wikidata.org": {
-   "red": 25,
+   "red": 488,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 10734,
-   "bytes": 8324732,
-   "hallados": 25
+   "ms": 933889,
+   "bytes": 12939896,
+   "hallados": 488
   },
   "api.deezer.com": {
    "red": 5765,
