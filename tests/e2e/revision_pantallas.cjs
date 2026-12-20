@@ -105,7 +105,7 @@ function USABILIDAD() {
   for (const [pn, pf] of Object.entries(PERFILES)) {
     if (PERFIL !== 'ambos' && PERFIL !== pn) continue;
     let ctx, p, cdp;
-    const abrir = async () => { ctx = await navegador.newContext({ ...pf.ctx, locale: 'es-ES', serviceWorkers: 'block' }); await ctx.addInitScript(INSTRUMENTO); p = await ctx.newPage(); cdp = await ctx.newCDPSession(p);
+    const abrir = async () => { ctx = await navegador.newContext({ ...pf.ctx, ignoreHTTPSErrors: true, locale: 'es-ES', serviceWorkers: 'block' }); await ctx.addInitScript(INSTRUMENTO); p = await ctx.newPage(); cdp = await ctx.newCDPSession(p);
       await cdp.send('Network.enable'); await cdp.send('Network.emulateNetworkConditions', RED); await cdp.send('Emulation.setCPUThrottlingRate', { rate: pf.cpu });
       p.on('pageerror', e => errores.push(String(e).slice(0, 120))); p.on('console', m => { if (m.type() === 'error') errores.push(('consola: ' + m.text()).slice(0, 120)); });
       p.on('requestfinished', async r => { try { const t = r.timing(); if (t && t.responseEnd > 0) peticiones.push({ u: r.url().replace(BASE, '/').slice(-70), ms: Math.round(t.responseEnd), tipo: r.resourceType() }); } catch (e) {} });

@@ -150,8 +150,9 @@ function guardarVista(main) {
   if (!a || !a.ok || !a.k || a.k === VISTAS.pendiente || a.f === VISTAS.familia || !main.childNodes.length) return false;
   const nodos = [...main.childNodes];
   VISTAS.guardadas.delete(a.k);
-  VISTAS.guardadas.set(a.k, { ...a, nodos, clases: main.className, scroll: Math.round(scrollY), aviso: ULTIMO_AVISO });
+  VISTAS.guardadas.set(a.k, { ...a, nodos, clases: main.className, scroll: Math.round(VISTAS.yPrevio ?? scrollY), aviso: ULTIMO_AVISO });
   while (VISTAS.guardadas.size > VISTAS.MAX) VISTAS.guardadas.delete(VISTAS.guardadas.keys().next().value);
+  VISTAS.yPrevio = null;
   main.replaceChildren();      // los nodos siguen vivos en la lista (no se destruyen)
   return true;
 }
@@ -167,7 +168,7 @@ function restaurarVista(k) {
   estado.tandas = v.tandas;
   VISTAS.actual = { k, f: v.f, ver: v.ver, ok: true, tandas: v.tandas, dep: v.dep, seq: v.seq };
   anunciar(v.aviso); pintarMeses(); conectarMas();
-  scrollTo(0, v.scroll);
+  VISTAS.volverY = v.scroll; scrollTo(0, v.scroll);      // (volverY: el «ir arriba» de irSeccion/irArtista, que va justo después, no lo deshace)
   return true;
 }
 function ponerHTML(main, html) { if (!guardarVista(main)) { ventanaRestaurarTodo(main); guardarImagenes(main); } main.replaceChildren(plantilla(html)); }
