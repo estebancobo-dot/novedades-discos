@@ -4972,6 +4972,10 @@
    "fin": "2026-12-20T21:29:53+00:00",
    "segundos": 17,
    "cache_nuevos": 0
+  },
+  "mapear": {
+   "estado": "en_curso",
+   "inicio": "2026-12-20T21:30:03+00:00"
   }
  },
  "ejecucion": {
