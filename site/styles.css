@@ -11,6 +11,7 @@
   --sombra: 0 1px 2px rgb(40 25 10 / .08), 0 4px 14px rgb(40 25 10 / .06);
   --radio: 10px;
   --gutter: 16px;
+  --fondo-cab: rgb(246 241 234 / .92);   /* N9.123: el mismo 92 % de antes, escrito como rgb() para que las herramientas de contraste lo lean */
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -25,12 +26,13 @@
     --country: #a9bf62;
     --hardrock: #e0675a;
     --sombra: 0 1px 2px rgb(0 0 0 / .4);
+    --fondo-cab: rgb(20 17 15 / .92);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --fondo: #14110f; --superficie: #1f1a17; --tinta: #f1ebe4; --tinta-suave: #a99d91; --linea: #352d27;
-  --acento: #e08a45; --acento-tinta: #14110f; --country: #a9bf62; --hardrock: #e0675a; color-scheme: dark;
+  --acento: #e08a45; --acento-tinta: #14110f; --country: #a9bf62; --hardrock: #e0675a; --fondo-cab: rgb(20 17 15 / .92); color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -45,7 +47,7 @@ button, input { font: inherit; color: inherit; }
 
 /* ---------- cabecera ---------- */
 .cab {
-  position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--fondo) 92%, transparent);
+  position: sticky; top: 0; z-index: 10; background: var(--fondo-cab);
   backdrop-filter: blur(8px); border-bottom: 1px solid var(--linea);
   padding: 10px var(--gutter) 0; padding-top: max(10px, env(safe-area-inset-top));
 }
@@ -81,8 +83,9 @@ button, input { font: inherit; color: inherit; }
 .a-gente small { color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
 .a-alias { margin: 0; color: var(--tinta-suave); font-size: 14px; }
 .discografia { list-style: none; margin: 0; padding: 0; }
-.discografia li { display: grid; grid-template-columns: 40px 64px minmax(0, 1fr) auto 38px; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--linea); }
-.discografia .d-anio { color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+.discografia li { display: grid; grid-template-columns: 44px 64px minmax(0, 1fr) auto 38px; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--linea); }
+.discografia .d-anio { color: var(--tinta-suave); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.discografia li.sin-portada { grid-template-columns: 44px minmax(0, 1fr) auto 38px; padding: 4px 0; }      /* N9.117: sin portada no hay disco gris */
 .discografia .d-tipo { color: var(--tinta-suave); font-size: 13px; }
 .discografia li.nuestro .enlace-filtro { font-weight: 600; text-align: left; color: var(--acento); text-decoration-color: var(--acento); }
 /* X24: los discos que tenemos reseñados llevan una marca (punto de color) y el enlace en el color de acento */
@@ -1080,3 +1083,83 @@ button.f-ins { cursor: pointer; }
 
 /* N9.88 (A6): en móvil los enlaces de la cabecera del artista van en una sola fila deslizable: la cabecera ha de caber en 480 px */
 @media (max-width: 600px) { .a-enlaces { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .a-enlaces a { white-space: nowrap; flex: none; } .a-parecidos { margin: 0 0 14px; } }
+
+/* N9.76/N9.77 (19-dic-2026, queja en el móvil: miniaturas pequeñas, cortes bruscos al abrir y cerrar la ficha).
+   Vista de lista: la miniatura pasa de 56 a 88 px en móvil (72 en pantallas medias); a 2,6 de DPR son 230 px reales y la portada propia es de 250. */
+.lista .tarjeta { grid-template-columns: 88px 1fr; gap: 14px; }
+.lista .portada { width: 88px; border-radius: 8px; }
+@media (min-width: 560px) { .lista .tarjeta { grid-template-columns: 72px 1fr; } .lista .portada { width: 72px; } }
+/* La ficha entra con un deslizamiento corto y un fundido (antes aparecía de golpe); al cerrar se encarga la transición de vistas (conTransicion).
+   Con «menos movimiento» no hay animación. */
+@media (prefers-reduced-motion: no-preference) {
+  dialog#ficha[open] { animation: ficha-entra .18s cubic-bezier(.2, .8, .2, 1); }
+  dialog#ficha[open]::backdrop { animation: ficha-fondo .18s ease-out; }
+}
+@keyframes ficha-entra { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes ficha-fondo { from { opacity: 0; } to { opacity: 1; } }
+/* Ventana de tarjetas (N9.102-4.7): una tarjeta lejana se vacía y conserva su altura medida (style="height") */
+.tarjeta[data-lejos] { contain: strict; }
+
+/* N9.121: tabla en móvil = fila de dos líneas (disco arriba, artista debajo; fecha a la izquierda, nota a la derecha); la nota vacía no ocupa sitio */
+@media (max-width: 700px) {
+  .tabla-discos, .tabla-discos tbody { display: block; }
+  .tabla-discos thead { display: block; }
+  .tabla-discos thead tr { display: flex; flex-wrap: wrap; gap: 0 4px; border-bottom: 2px solid var(--linea); }
+  .tabla-discos th { border: 0; }
+  .tabla-discos th:nth-child(n+4), .tabla-discos td:nth-child(n+4) { display: none; }
+  .tabla-discos th:nth-child(6) { display: block; }
+  .tabla-discos tbody tr { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; grid-template-areas: "f d n" "f a n"; column-gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--linea); }
+  .tabla-discos td { max-width: none; border: 0; padding: 0; white-space: normal; overflow: visible; text-overflow: clip; }
+  .tabla-discos td.t-fecha { grid-area: f; font-size: 13px; }
+  .tabla-discos td.c-disco { grid-area: d; display: block; }
+  .tabla-discos td.c-artista { grid-area: a; display: block; font-size: 13px; color: var(--tinta-suave); overflow-wrap: anywhere; }
+  .tabla-discos td.c-nota { grid-area: n; display: block; }
+  .tabla-discos td.c-nota:empty { display: none; }
+  .tabla-discos td .enlace-filtro { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+/* N9.122: en táctil / pantallas estrechas toda diana mide ≥ 44 px y las vecinas se separan ≥ 8 px (WCAG 2.5.5; lo mide tests/e2e/revision_pantallas.cjs) */
+@media (max-width: 899px), (pointer: coarse) {
+  .familias { gap: 8px; }
+  .familias button { min-height: 44px; padding-top: 10px; padding-bottom: 8px; }
+  .familias:empty { min-height: 44px; }
+  .rapidos, .chips { gap: 8px; }
+  .chip, .chip-sm, .rapidos .chip { min-height: 44px; padding-top: 6px; padding-bottom: 6px; }
+  .buscar input, #q { min-height: 44px; }
+  .btn-pill, .cal-nav { min-height: 44px; }
+  .cal-nav { width: 44px; height: 44px; }
+  .orden select, .orden-vista select, .fila-ordenar select, .d-orden select, .anio-mejor select, .panel-caja select, #idioma, #fPais { min-height: 44px; }
+  .b-seguir, .de-artista .b-seguir { min-height: 44px; }
+  .a-origen a.a-lugar, .a-resumen .enlace-filtro, .artista-cab .enlace-filtro, .a-enlaces a { min-height: 44px; }
+  .pestanas-listas button, .etiquetas .etiqueta-enlace, .info, .vacio-disco .chip { min-height: 44px; }
+  .pestanas-listas { gap: 8px; }
+  .panel input[type="date"], .panel input[type="text"], .panel input[type="search"], .panel input[type="number"], .panel select { min-height: 44px; }
+  .sugerencias li { min-height: 44px; }
+  .rapidos:empty { min-height: 54px; }
+}
+@media (max-width: 899px), (pointer: coarse) { .activos { gap: 8px; } }
+@media (max-width: 899px), (pointer: coarse) {
+  .chip { min-width: 44px; justify-content: center; }
+  .cerrar, #cerrarFiltros { min-width: 44px; min-height: 44px; }
+  .vistas { gap: 8px; border: 0; overflow: visible; }
+  .vistas button { min-width: 44px; min-height: 44px; border: 1px solid var(--linea); border-radius: 8px; }
+  .panel summary { min-height: 44px; }
+  .d-buscar { min-height: 44px; }
+  .tabla-discos th button { min-height: 44px; padding-inline: 10px; }
+  .tabla-discos thead tr { gap: 8px; }
+  .tabla-discos .abre-ficha { min-width: 44px; }
+}
+@media (max-width: 700px) { .tabla-discos td.c-artista { margin-top: -14px; padding-bottom: 4px; } .tabla-discos tbody tr { padding: 0; } }
+.d-buscar { width: 100%; border: 1px solid var(--borde-campo, var(--linea)); border-radius: 10px; background: var(--superficie); color: var(--tinta); padding: 6px 12px; margin: 4px 0 8px; }
+/* N9.123: los enlaces del artista pasan a una segunda línea en vez de cortarse («Avisar de un error en este a…») */
+/* N9.123: cabecera de la lista («RESULTADOS · Ordenar [..] · 17.188 discos»): sin romper palabras ni cifras; si no cabe, el bloque derecho baja entero a la línea siguiente */
+.semana[data-seccion="resultados"] > h2 { flex-wrap: wrap; align-items: center; }
+.semana[data-seccion="resultados"] > h2 > span:last-child { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 10px; margin-left: auto; white-space: nowrap; }
+.semana[data-seccion="resultados"] .orden-vista { margin-right: 0; white-space: nowrap; }
+@media (max-width: 480px) { #q { padding-inline: 10px; } #q::placeholder { font-size: 14px; text-overflow: ellipsis; } }
+/* N9.123: «Lo mejor» en escritorio: la fila no se estira a 1250 px (la nota quedaba a un palmo del título) */
+@media (min-width: 900px) { .ranking-lista { max-width: 860px; } }
+@media (max-width: 899px), (pointer: coarse) {
+  .panel .meses-plegados summary, .panel summary { min-height: 44px; }
+  .panel input[type="checkbox"] { width: 44px; height: 44px; margin: 0; flex: none; accent-color: var(--acento); }
+}

@@ -18,7 +18,10 @@ RUTA_MEDIOS = "data/medios.yaml"
 @lru_cache(maxsize=4)
 def cargar_medios(p: str = RUTA_MEDIOS) -> dict:
     """data/medios.yaml con un índice alias → medio_id ya construido (clave «_indice»)."""
-    m = dict(cargar_yaml(ruta(p)) or {})
+    try:
+        m = dict(cargar_yaml(ruta(p)) or {})
+    except FileNotFoundError:      # una carpeta de trabajo sin data/medios.yaml (pruebas, humo): valores por defecto
+        m = {}
     indice = {}
     for mid, v in (m.get("medios") or {}).items():
         for a in [mid.replace("-", " "), v.get("nombre", "")] + list(v.get("alias") or []):

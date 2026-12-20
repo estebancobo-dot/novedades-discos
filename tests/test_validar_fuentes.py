@@ -121,3 +121,26 @@ def test_terminos_faltan_y_se_ven():
     f = {"a": {"activa": True, "lector": "rss"}, "b": {"activa": True, "lector": "texto"}, "c": {"activa": False, "lector": "rss"},
          "radar_deezer": {"activa": True, "lector": "radar_deezer"}}
     assert validar.terminos_que_faltan(f, [{"fuentes": "a x"}]) == ["b"]
+
+
+# ---------------------------------------------------------------- N9.103-1.1 / 1.6: aportación y métricas por fuente
+def test_fuente_sin_aportacion_marca_las_que_recoger_avisa_y_ignora_las_apagadas():
+    est = {"popmatters": {"aporta": {"discos": 0}, "aviso_aportacion": "3 cargas seguidas sin aportar nada"},
+           "glide": {"aporta": {"discos": 0}, "aviso_aportacion": "3 cargas seguidas sin aportar nada"},
+           "bueno": {"aporta": {"discos": 5}, "aviso_aportacion": None}}
+    mal = validar.fuentes_sin_aportacion(est, {"popmatters": {"activa": True}, "glide": {"activa": False}, "bueno": {}})
+    assert len(mal) == 1 and mal[0].startswith("popmatters:")
+    c = _c([], {"popmatters": {}}); c.estado_fuentes = {"fuentes": est}
+    assert validar.COMPROBACIONES["fuente_sin_aportacion"](c)["estado"] == "aviso"
+    c.estado_fuentes = {"fuentes": {"x": {"items": 3}}}                       # carga anterior a N9.103-1.6: no hay dato, no hay «ok»
+    assert validar.COMPROBACIONES["fuente_sin_aportacion"](c)["estado"] == "sin_datos"
+
+
+def test_metricas_de_carga_fallan_si_falta_por_fuente():
+    fuentes = {"a": {}, "b": {}, "c": {"activa": False}}
+    assert validar.metricas_sin_por_fuente(None, fuentes)[0] == "sin_datos"
+    assert validar.metricas_sin_por_fuente({"ejecuciones": [{"inicio": "x"}]}, fuentes)[0] == "fallo"
+    assert validar.metricas_sin_por_fuente({"ejecuciones": [{"inicio": "x", "por_fuente": {}}]}, fuentes)[0] == "fallo"
+    est, _, ej = validar.metricas_sin_por_fuente({"ejecuciones": [{"por_fuente": {"a": {}}}]}, fuentes)
+    assert est == "aviso" and ej == ["b"]
+    assert validar.metricas_sin_por_fuente({"ejecuciones": [{"por_fuente": {"a": {}, "b": {}}}]}, fuentes)[0] == "ok"

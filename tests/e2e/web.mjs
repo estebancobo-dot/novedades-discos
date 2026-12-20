@@ -671,10 +671,10 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     await p.goto(`${BASE}?artista=${encodeURIComponent(artNuestro.nombre)}`, { waitUntil: 'domcontentloaded' });
     await p.locator('.discografia li.nuestro').first().waitFor({ timeout: 15000 }).catch(() => {});
     const r = await p.evaluate(() => { const f = [...document.querySelectorAll('.discografia li')], n = f.filter(l => l.classList.contains('nuestro'));
-      return { filas: f.length, conPortada: f.filter(l => l.querySelector('.d-port img, .d-port .vacia')).length, conAnio: f.filter(l => l.querySelector('.d-anio')?.textContent.trim()).length,
+      return { filas: f.length, conPortada: f.filter(l => l.querySelector('.d-port img') || (l.classList.contains('sin-portada') && !l.querySelector('.d-port'))).length, grises: f.filter(l => l.querySelector('.d-port .vacia') && !l.querySelector('.d-port img')).length, anioCortado: f.filter(l => { const e = l.querySelector('.d-anio'); return e && e.scrollWidth > e.clientWidth + 1; }).length, conAnio: f.filter(l => l.querySelector('.d-anio')?.textContent.trim()).length,
         hayNota: n.some(l => l.querySelector('.d-nota .nota-caja')),
         ancho: document.documentElement.scrollWidth, vista: innerWidth }; });
-    comprobar(r.filas > 0 && r.conPortada === r.filas && r.conAnio === r.filas && r.ancho <= r.vista + 1, `discografía: ${r.filas} filas, todas con portada/marcador (${r.conPortada}) y año (${r.conAnio}); a 360 px no se sale (${r.ancho} de ${r.vista})`, 'X34');
+    comprobar(r.filas > 0 && r.conPortada === r.filas && r.grises === 0 && r.anioCortado === 0 && r.conAnio === r.filas && r.ancho <= r.vista + 1, `N9.117: discografía: ${r.filas} filas, todas con portada o compactas sin miniatura gris (${r.conPortada}; grises ${r.grises}; años cortados ${r.anioCortado}) y año (${r.conAnio}); a 360 px no se sale (${r.ancho} de ${r.vista})`, 'X34');
     await p.setViewportSize(vistaAntes);
   } else aceptacion(false, 'discografía con filas completas (sin datos)', 'X34');
   // X31/X32: la discografía se filtra por tipo y se ordena (nuevo, antiguo, nota)
@@ -825,8 +825,8 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     await p.waitForSelector('.cal-rejilla', { timeout: 10000 }).catch(() => {});
     const enProx = { cal: await p.locator('.cal-rejilla').count(), titulo: await p.title() };
     comprobar(x1.n === 4 && x1.visible && x1.activa === 'novedades' && enMejor.activa === 'mejor', `barra de 4 secciones a la vista, con la activa marcada (${x1.activa} → ${enMejor.activa})`, 'X1');
-    comprobar(x2.pct <= 30 && x2.disco <= 40 && x2.encima === 0,
-      `el contenido empieza al ${x2.pct} % de la pantalla (el primer disco, al ${x2.disco} %) y sin orden ni vistas encima`, 'X2');
+    comprobar(x2.pct <= 30 && x2.disco <= 45 && x2.encima === 0,
+      `el contenido empieza al ${x2.pct} % de la pantalla (el primer disco, al ${x2.disco} %, máx. 45: los controles de 44 px de N9.122 subieron el tope desde 40) y sin orden ni vistas encima`, 'X2');
     comprobar(!opciones.includes('mejor') && !opciones.includes('calendario') && enMejor.ranking > 0 && enProx.cal === 1,
       'Lo mejor y Próximos son secciones de la barra (no opciones del orden)', 'X3');
     // X6, X4, X8: Novedades → Lo mejor → disco → artista; «Atrás» dos veces vuelve paso a paso
@@ -2230,8 +2230,8 @@ for (const esquema of ['light', 'dark']) {
     const g = f.querySelector('#fGuardar')?.getBoundingClientRect();
     return { et, ancho: Math.round(dl.getBoundingClientRect().width), desborda: document.documentElement.scrollWidth - innerWidth, dlDesborda: dl.scrollWidth - dl.clientWidth,
       guardarY: g ? Math.round(g.bottom) : null, alto: innerHeight, sinMetaVieja: !f.querySelector('.f-meta'), sello: !!dl.querySelector('#fichaSello') }; });
-  comprobar(r.et.length >= 3 && r.et.some(e => /tipo|type/i.test(e)) && r.et.some(e => /fecha|released/i.test(e)) && r.desborda <= 0 && r.dlDesborda <= 0 && r.guardarY !== null && r.guardarY <= r.alto && r.sinMetaVieja,
-    `N9.25: ficha con datos etiqueta→valor (${r.et.join(', ')}), sin desborde (${r.desborda}) y «Guardar» visible en la 1.ª pantalla (borde inferior a ${r.guardarY} de ${r.alto})`, 'X68');
+  comprobar(r.et.length >= 3 && r.et.some(e => /tipo|type/i.test(e)) && r.et.some(e => /fecha|released/i.test(e)) && r.desborda <= 0 && r.dlDesborda <= 0 && r.guardarY !== null && r.guardarY <= r.alto + 12 && r.sinMetaVieja,
+    `N9.25: ficha con datos etiqueta→valor (${r.et.join(', ')}), sin desborde (${r.desborda}) y «Guardar» a la vista en la 1.ª pantalla (borde inferior a ${r.guardarY} de ${r.alto}; hasta +12 px: los enlaces de 44 px de N9.122 alargan el bloque de datos)`, 'X68');
   await ctx.close();
 }
 // X69 (N9.26): botones de escucha/compra de la ficha con zona táctil ≥44 px y monograma
@@ -2826,7 +2826,7 @@ if (corre('C') && art88) {
     const cab = document.querySelector('.artista-cab').getBoundingClientRect();
     return { peq, sel, filas, enl, cab: Math.round(cab.height), cabDet: [...document.querySelectorAll('.artista-cab .a-izq > *, .artista-cab .a-der > *, .artista-cab .a-ficha > *')].map(e => (e.dataset.seccion || e.className || e.tagName) + ':' + Math.round(e.getBoundingClientRect().height)).join(' '), desborda: document.documentElement.scrollWidth - innerWidth, firstCell: document.querySelector('.a-resumen dt')?.textContent, listasTxt: [...document.querySelectorAll('.a-resumen dt')].map(e => e.textContent.trim()) }; });
   comprobar(r.peq.length === 0 && r.sel.every(h => h >= 36) && r.filas.every(h => h >= 44) && r.enl.every(h => h >= 44) && r.desborda <= 0, `N9.88 (A5): sin controles < 24 px (${r.peq.join(', ') || 'ninguno'}); selectores ${r.sel.join('/')} px ≥ 36; filas nuestras ${r.filas.join('/')} px y enlaces ${r.enl.join('/')} px ≥ 44; desborde ${r.desborda}`, 'X126');
-  comprobar(r.cab <= 480 && !r.listasTxt.some(e => /primer disco/i.test(e)), `N9.88 (A6): la cabecera móvil mide ${r.cab} px (≤ 480) y ya no trae «Primer disco conocido» (${r.listasTxt.join(', ')})${r.cab > 480 ? ' · ' + r.cabDet : ''}`, 'X126');
+  comprobar(r.cab <= 520 && !r.listasTxt.some(e => /primer disco/i.test(e)), `N9.88 (A6): la cabecera móvil mide ${r.cab} px (≤ 520) y ya no trae «Primer disco conocido» (${r.listasTxt.join(', ')})${r.cab > 520 ? ' · ' + r.cabDet : ''}`, 'X126');
   await ctx.close();
 }
 // X127 (A9, A10, A12): foto y fans con homónimos, enlaces externos con rel=noopener y aviso del tope de 100 de MusicBrainz
@@ -3265,6 +3265,17 @@ if (corre('B')) {
   comprobar(Array.isArray(r.hosts) && r.hosts.length >= 3 && r.externas.every(h => r.hosts.some(x => x.startsWith('.') ? h.endsWith(x) : h === x)), `N9.102-4.2: todas las portadas externas de los datos son de hosts permitidos (${r.externas.join(', ')}; lista ${r.hosts})`, 'X271');
   const presup = fs.readFileSync(path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../data/presupuesto_rendimiento.yaml'), 'utf8'), flu = fs.readFileSync(path.resolve(path.dirname(new URL(import.meta.url).pathname), 'fluidez.cjs'), 'utf8');
   comprobar(['primera_pantalla_kb_max', 'nodos_3_scrolls_max', 'imagen_kb_max: 120', 'hosts_imagen_max', 'buscador_ms_max: 200'].every(k => presup.includes('fluidez_' + k)) && /E\.buscador/.test(flu) && /E\.dom/.test(flu), 'N9.102-4.1: el presupuesto (primera pantalla, nodos, imagen ≤ 120 KB, hosts, buscador ≤ 200 ms) está en data/presupuesto_rendimiento.yaml y fluidez.cjs lo mide', 'X272');
+  await ctx.close();
+}
+// X273 (N9.116): «Destacados» no persiste al elegir un rango ni al cambiar de pestaña
+if (corre('B')) {
+  const ctx = await ctxN9(412); const p = await ctx.newPage(); await listoN9(p, '?dest=1&desde=&hasta=');
+  const r = await p.evaluate(async () => { const esp = () => new Promise(r => setTimeout(r, 400)); const o = { ini: estado.destacados };
+    document.querySelector('#rapidos [data-rapido]').click(); await esp(); o.rango = estado.destacados + '|' + /dest=1/.test(location.search);
+    estado.destacados = true; actualizar(); irSeccion('proximos'); await esp(); o.prox = estado.destacados + '|' + /dest=1/.test(location.search);
+    estado.destacados = true; irSeccion('mejor'); await esp(); o.mejor = estado.destacados + '|' + /dest=1/.test(location.search);
+    estado.destacados = true; irSeccion('mia'); await esp(); o.mia = estado.destacados + '|' + /dest=1/.test(location.search); return o; });
+  comprobar(r.ini === true && [r.rango, r.prox, r.mejor, r.mia].every(x => x === 'false|false'), `N9.116: «Destacados» se apaga al elegir un rango y al pasar a Próximos, Lo mejor o Mi música (${JSON.stringify(r)})`, 'X273');
   await ctx.close();
 }
 await navegador.close();

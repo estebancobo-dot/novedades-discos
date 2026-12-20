@@ -6,8 +6,13 @@ import os
 import re
 from ..config import cargar_yaml
 from ..portadas import fuente_pequena
-from ..portadas import ruta_propia
+from ..portadas import ruta_propia, ruta_variante
 from . import comun
+
+
+# N9.119: lados de las variantes de las copias propias (data/config.yaml → portadas.propias_variantes: [pequeña, grande]). Deben coincidir con COPIA_PEQUENA/COPIA_GRANDE de site/js/01-base.js.
+LADO_PEQUENO, LADO_GRANDE, LADO_BASE = 200, 1000, 400
+_RX_PROPIA = re.compile(r"^img/p/([0-9a-f]{16})\.webp$")
 
 
 def hosts_imagen() -> list[str]:
@@ -35,7 +40,8 @@ def _portadas(url: str | None, deezer: dict | None) -> tuple[str | None, str | N
     peq, gra = _portadas_remotas(url, deezer)
     propia = ruta_propia(fuente_pequena(url, deezer))
     if propia and os.path.exists(comun.ruta("site/" + propia)):
-        return propia, gra or peq
+        grande = ruta_variante(propia, LADO_GRANDE)             # N9.119: la variante grande propia (nítida en la ficha y de nuestro dominio) si ya está hecha
+        return propia, grande if grande and os.path.exists(comun.ruta("site/" + grande)) else (gra or peq)
     return peq, gra
 
 
@@ -114,6 +120,10 @@ def srcset_portada(url: str | None) -> str | None:
     una más ligera que la doble). Debe coincidir con srcsetPortada() de site/app.js."""
     if not url:
         return None
+    m = _RX_PROPIA.match(url)
+    if m:     # N9.119: copia propia: la pequeña (solo si ya existe en disco) y la de siempre (400 px)
+        peq = ruta_variante(url, LADO_PEQUENO)
+        return f"{peq} {LADO_PEQUENO}w, {url} {LADO_BASE}w" if os.path.exists(comun.ruta("site/" + peq)) else None
     if "coverartarchive.org" in url and url.endswith("front-250"):
         return f"{url} 250w, {url[:-3]}500 500w"
     if "dzcdn.net" in url and "/250x250-" in url:

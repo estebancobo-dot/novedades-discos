@@ -333,3 +333,27 @@ def test_la_revision_de_alias_del_repositorio_tiene_los_9_alias_y_cada_veredicto
     assert {r["alias"] for r in filas} == {a["alias"] for a in c.umb["alias_dudosos"]} and len(c.umb["alias_dudosos"]) == 9
     assert all(r["veredicto"] in ("", "acierta", "falla") for r in filas)
     assert all(r.get("revisor") == "claude" for r in filas if r["veredicto"])
+
+
+# ---------------------------------------------------------------- N9.103-7.3: las falsas seguridades que quedaban ahora ejecutan lo que dicen
+def test_el_ranking_bayesiano_se_ejecuta_y_con_peso_cero_falla():
+    assert validar.ranking_orden_bayesiano(2.0)[0] is True
+    assert validar.ranking_orden_bayesiano(0.0)[0] is False        # sin media bayesiana, una nota de 10 gana a cinco de 8,5
+
+
+def test_varios_subgeneros_exige_una_parte_real_de_los_discos():
+    from types import SimpleNamespace
+    mk = lambda n, de: SimpleNamespace(umb={}, discos=[{"subgeneros": ["a", "b"]}] * n + [{"subgeneros": ["a"]}] * (de - n))
+    f = validar.COMPROBACIONES["varios_subgeneros"]
+    assert f(mk(1, 100))["estado"] == "fallo" and f(mk(30, 100))["estado"] == "ok" and f(mk(0, 0))["estado"] == "sin_datos"
+
+
+def test_una_ejecucion_terminada_con_fases_fallidas_no_es_ok(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+    e = {"terminada": True, "inicio": "2026-12-01T00:00", "fases": {"web": {"estado": "fallida"}, "recoger": {"estado": "ok"}}}
+    monkeypatch.setattr(validar, "_leer", lambda rel, defecto=None: e)
+    c = SimpleNamespace(rutas={})
+    r = validar.COMPROBACIONES["ejecucion_sin_parar"](c)
+    assert r["estado"] == "aviso" and r["ejemplos"] == ["web: fallida"]
+    e["fases"]["web"]["estado"] = "ok"
+    assert validar.COMPROBACIONES["ejecucion_sin_parar"](c)["estado"] == "ok"

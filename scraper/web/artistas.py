@@ -12,12 +12,14 @@ from .portadas import expandir_portada
 
 
 def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas: dict, parecidos: dict | None = None, fama_art: dict | None = None,
-                     indice: list[dict] | None = None) -> None:
+                     indice: list[dict] | None = None, artistas_discos: dict | None = None, confianza_min: float = 0.7) -> None:
     """D1–D3 (W7): site/data/artistas/<clave>.json con el origen y la discografía de cada artista. Varios artistas
     con el mismo nombre (homónimos) van por separado, cada uno con sus discos (por su identificador de MusicBrainz).
     N9.95 (B2): con `indice` (los registros ligeros que lleva `data/anio/AAAA.json`), cada fichero lleva además `d`: los discos de Cara A de ese
     nombre, en el mismo formato. Así `?artista=` se abre con este solo fichero (sin `inicio.json` ni los años enteros de discos). También se
     escribe para los artistas sin ficha de MusicBrainz (`artistas: []`): para la web tienen discos aunque no tengan origen ni discografía.
+    N9.103-5.6: con `artistas_discos` (data/artistas_discos.json: mbid → discos con `colab`, método y confianza; solo si existe), los discos de una
+    colaboración («A & B») también salen en la página de cada integrante con ficha, si la identificación tiene confianza ≥ `confianza_min`.
     N9.95 (B1): además, una página estática `a/<clave>.html` por artista (título, `og:*` y `canonical`; ver `_paginas_artista_html`)."""
     parecidos = parecidos or {}
     fama_art = fama_art or {}
@@ -50,6 +52,16 @@ def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas
         k = clave_archivo(x["artista"])
         if k:
             por_clave.setdefault(k, []).append(x)
+    if artistas_discos:
+        por_id = {x["id"]: x for x in indice or []}
+        for m, filas in artistas_discos.items():
+            k = clave_de.get(m)
+            if not k:
+                continue
+            for f in filas:
+                x = por_id.get(f.get("d"))
+                if x and f.get("colab") and float(f.get("confianza") or 0) >= confianza_min and all(y["id"] != x["id"] for y in por_clave.setdefault(k, [])):
+                    por_clave[k].append(x)
     for k, xs in por_clave.items():                 # artistas sin ficha de MusicBrainz: solo con sus discos
         grupos.setdefault(k, {"nombre": xs[0]["artista"], "artistas": {}})
     for k, g in grupos.items():

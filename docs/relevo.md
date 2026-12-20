@@ -1,19 +1,25 @@
-# Relevo (13-dic-2026)
+# Relevo (20-dic-2026)
 
-**Dónde estamos.** El usuario pidió (mensajes 278–291) rehacer desde cero el análisis de los procesos de datos y de la web. Nada de código de datos se toca hasta que apruebe el diseño.
+**Dónde estamos.** Tras el rediseño del 13-dic, el 19–20-dic se ejecutaron en paralelo los bloques de N9.103 y la revisión pantalla a pantalla de la web. Lo que sigue es el
+estado real; el detalle técnico está en `docs/arquitectura.md` («0 bis. Estado del código a 20-dic-2026») y `docs/web.md` («N9.114-N9.124»).
 
-**Tres frentes** (orden del usuario, mensaje 287):
-1. Pendientes de listado, ficha de álbum, rendimiento, navegación y usabilidad → tareas N9.* de `data/tareas.yaml`; cierre real en N9.83 (columna «visto en vivo»).
-2. Detalle de artista, comparado con los tres estados del arte → N9.82 (sin análisis hecho todavía).
-3. Recogida y actualización de datos → N9.81, análisis en `arquitectura.md` (secciones «Procesos de datos», §6–§8 de lo medido el 13-dic).
+**En la rama de trabajo (`claude/discografia-country-rock-web-a98s2b`), pasando por `publicar-rama.yml`; `main` sigue en el PR n.º 149**
+- Datos/recogida: `recoger.main()` en 7 fases con contrato de claves versionado (`data/contratos.yaml`), aportación por fuente, referencia de Wikipedia a su módulo,
+  búsqueda inversa dirigida a famosos (`--famosos N --seco`), artistas con ficha única, `artistas_discos`, métricas, estado de popularidad y Wikidata con medida de acuerdo.
+- Web: `scraper/web/` (paquete) y `site/js/01..08` (en `main` desde `aa38185fb`); N9.116, 117, 121, 122, 123 hechos; N9.114, 115 y 120 parciales.
+- Decisiones medidas: TheAudioDB = «solo género» (37 % encontrados, 96,5 % acuerdo de país, 0 biografías, +4 % país nuevo); lectores a escribir: Pitchfork, Consequence, Clash;
+  Mojo por comprobar; AllMusic descartado (`docs/fuentes-y-generos.md`).
 
-**Hechos clave comprobados**
-- La carga completa #96 se paró a los 320 min dentro de `recoger` y **no guardó nada** (los datos solo se suben al acabar cada fase). La #97 se canceló a propósito. No hay ninguna carga en marcha.
-- Los 21.839 candidatos son reales (ventana 2025–2027, 72 fuentes); lo que tarda es MusicBrainz: 32 % de «no encontrado» que caducan a la vez cada 10 días.
-- Código de `main` con N9.80 (puesto del año en el detalle) publicado; los datos publicados aún no lo traen.
+**Ramas SIN unir (pendientes de probar en humo; no cuentan como hechas)**: `worktree-agent-a802942c64631a144` (almacén, migraciones 3 y 4) y
+`worktree-agent-a82d62c92fe758baa` (`pipeline.py`: huella de entradas por fase, intentos con espera, `ejecutar_fase`).
 
-**No hacer**: lanzar cargas largas sin avisar; crear documentos nuevos (regla 12); dar una tarea por hecha sin Pruebas en verde y comprobación en la web publicada.
+**Pendiente de la web** (`data/tareas.yaml`): N9.118 («Hoy» desactualizado y aviso de datos antiguos + carga incremental), N9.119 (tamaños de miniatura con `srcset`), N9.120
+(espejar portadas externas), N9.124 («Todas» ~5,7 s por la red de los datos) y el resto de N9.114/115. Ninguna tarea pasa a `hecha` sin Pruebas en verde y comprobación en la web
+publicada (`python -m scraper.verificacion`; para esta revisión, volver a pasar `node tests/e2e/revision_pantallas.cjs`).
 
-**Siguiente**: `python -m scraper.tareas --siguiente`. Seis agentes dejaron (13-dic) el análisis de datos (arquitectura.md §N9.81-A..D) y del artista (web.md); sus tareas están agrupadas en N9.84–N9.90. Nada de código de datos se toca sin aprobación del usuario (N9.90 recoge las decisiones).
+**Pendiente de datos**: lectores de Pitchfork, Consequence y Clash (N9.103-3.9); términos de la clave 123 de TheAudioDB (N9.81-B-E4); carga incremental (no lanzada desde esta sesión).
 
-**N9.94 (fluidez de la web)**: F1–F8 hechas en código (`docs/web.md` §N9.91 (e)); medida `tests/e2e/fluidez.cjs`, presupuesto `fluidez_*`, requisitos X131–X137 (fase W20). Falta: Pruebas en verde, medir la web publicada con `node tests/e2e/fluidez.cjs site --url <web> --real` y `python -m scraper.verificacion`; solo entonces pasa a `hecha`.
+**No hacer**: lanzar cargas largas sin avisar; crear documentos nuevos (regla 12); dar una tarea por hecha sin Pruebas en verde y comprobación en la web publicada; unir las dos ramas
+de arriba sin la prueba de humo.
+
+**Siguiente**: `python -m scraper.tareas --siguiente`; sesión nueva si el contexto pasa de la mitad (todo está en `docs/progreso.md` y `docs/estado.md`).

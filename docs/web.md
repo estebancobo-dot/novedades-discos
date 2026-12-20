@@ -2007,3 +2007,39 @@ Hoy (N9.103): ficha 1,7 KB, «Parecidos» con miniaturas, créditos (N9.100), re
 ### C.8 Fuentes consultadas (13-dic-2026)
 
 web.dev, «How the Core Web Vitals metrics thresholds were defined» (actualizado 7-may-2025) y «Best practices for measuring Web Vitals in the field»; web.dev y MDN sobre `content-visibility` (Baseline 2024) y `contain-intrinsic-size`; docs.github.com «GitHub Pages limits»; `treosh/lighthouse-ci-action` (README) y web.dev «Performance monitoring with Lighthouse CI»; caniuse «Speculation rules» y aviso de Mozilla de mayo de 2026; caniuse y web.dev «View Transitions» (Baseline oct-2025); artículos 2026 en dev.to y modpagespeed sobre AVIF/WebP; evanw/thumbhash y mux.com sobre marcadores; Cloudflare y Fastly sobre Early Hints; WebKit «Web Push for Web Apps on iOS and iPadOS» y documentación de Apple; mediawiki.org (política de acceso y reutilización de contenido); musicbrainz.org (límites de peticiones —texto de 2012—, esquema, licencias); listenbrainz.readthedocs.io (popularidad); coverartarchive (API); developers.deezer.com/guidelines; last.fm/api/tos; RFC 7986 (`REFRESH-INTERVAL`); fichas de la App Store de MusicHarbor, MusicDrops y Calendia. **No se pudo leer:** Last.fm (402), Every Noise (403), Pitchfork, AOTY, RYM, Bandcamp, Metacritic.
+
+## N9.114-N9.124 Revisión pantalla a pantalla de la web publicada (20-dic-2026)
+
+**Qué es.** `tests/e2e/revision_pantallas.cjs` (Playwright; no arregla nada, solo mide y captura) recorre todas las pantallas y estados de la web publicada en dos
+perfiles: móvil 412×860, DPR 2,6, CPU ×4 y 4G (9 Mbit/s, 100 ms); escritorio 1280×800, DPR 1 y el mismo 4G. Mide: tiempo de la imagen principal, imágenes visibles sin
+pintar a los 0,3 / 1 / 3 s, borrosidad (ancho natural frente a mostrado × DPR), saltos de diseño, destellos, peticiones > 1 s, fotogramas largos y defectos de
+usabilidad (texto pequeño, dianas < 44 px, texto cortado, desborde). Uso: `node tests/e2e/revision_pantallas.cjs [--url ..] [--perfil movil|escritorio|ambos] [--solo ..]`.
+Es una herramienta de revisión, no una prueba de CI.
+
+**Estado real de cada defecto** (cifras = las medidas del 20-dic que recogen las tareas; «sin verificar» = no se ha vuelto a pasar el script tras el arreglo):
+
+| Tarea | Defecto medido | Estado |
+|---|---|---|
+| N9.114 | Hasta 12 imágenes (móvil) y 18 (escritorio) sin pintar de 0,3 a 3 s tras un scroll rápido | **Parcial, ya en `main` y publicado (20-dic, 11:39); falta medir en el móvil** (`ebeed72a7`): precarga según la dirección del scroll, poda al parar y marcador mientras llegan. Sin verificar contra el objetivo (≤ 2 a 0,3 s, 0 a 1 s) |
+| N9.115 | Móvil CPU ×4: «Todas» 1,4 s, Lo mejor 1,1 s, ficha 2,0 s, artista 2,65 s, idioma 1,3–1,5 s | **Parcial, ya en `main` y publicado (20-dic, 11:39); falta medir en el móvil**: esqueleto de lista mientras llegan los datos y de ficha inmediato con cuerpo diferido un fotograma (solo fuera de automatización; `ebfa15b90`). Artista e idioma: sin hacer. Objetivo ≤ 600 ms sin verificar |
+| N9.116 | «Destacados» (`?dest=1`) persiste al elegir rango o cambiar de pestaña y deja Próximos casi vacío | **Hecho en código, ya en `main` y publicado (20-dic, 11:39); pendiente comprobar con `verificacion`** (`62e361852`) |
+| N9.117 | Discografía del artista: año cortado («026») y disco gris vacío en lanzamientos antiguos | **Hecho en código, ya en `main` y publicado (20-dic, 11:39); pendiente comprobar con `verificacion`** (`62e361852`) |
+| N9.118 | Calendario «Hoy» en el 14-dic con datos «actualizados el 14 dic» (hoy 20) | **Pendiente**: falta decidir si es la fecha de los datos o una caché; la carga incremental no está lanzada |
+| N9.119 | Miniaturas pequeñas, borrosas o sobredimensionadas (Lo mejor 64 px, lista 56 px con 400 descargados, ficha 400 px estirada a 1071 físicos…) | **Pendiente** (3 tamaños con `srcset` en `scraper/portadas.py`). Nota: otro commit subió la miniatura de la lista de 56 a 88 px (N9.76), anterior a esta revisión |
+| N9.120 | Portadas externas (Deezer, 250 px) tardan > 1 s en Mi música, parecidos y artista | **Parcial**: solo el marcador mientras llegan (`ebeed72a7`); espejarlas en `img/p` está sin hacer |
+| N9.121 | Tabla móvil con artista y disco cortados y columna Nota vacía | **Hecho en código, ya en `main` y publicado (20-dic, 11:39); pendiente comprobar con `verificacion`** (`62e361852`: fila de dos líneas) |
+| N9.122 | Dianas < 44 px (pestañas de familia 41, chips de rango 34, buscador 42, 59 de 73 en Filtros) | **Hecho en código, ya en `main` y publicado (20-dic, 11:39); pendiente comprobar con `verificacion`** (`62e361852`) |
+| N9.123 | Cabecera de lista partida, enlaces/placeholder cortados, contraste de pestañas inactivas 3,46 (< 4,5), selector de fecha en inglés | **Hecho en código, ya en `main` y publicado (20-dic, 11:39); pendiente comprobar con `verificacion`** (`62e361852`; el selector de fecha en inglés no se comprobó aparte: sin verificar) |
+| N9.124 | «Todas» tarda ~5,7 s (4G): espera de red de los datos por años (`cargarAnios`), no CPU | **Apuntada, sin hacer** (el esqueleto de `6509d6bab` solo lo disimula) |
+
+«Publicado» = en `main`; a 20-dic `main` está en el PR n.º 149 (`1fdfe71b2`) y **ninguno de los commits de esta tabla está en `main`**: pasan por `publicar-rama.yml` si
+las pruebas y `validar --puerta` cumplen. Las tareas siguen `pendiente` en `data/tareas.yaml`: solo pasan a `hecha` con Pruebas en verde y comprobadas en la web publicada.
+
+**Cambios de umbrales en las pruebas** (commit `2f5dd393b`, `tests/e2e/web.mjs` y `data/requisitos.yaml`). Motivo único: los controles táctiles pasaron a 44 px (N9.122), lo que
+alarga la cabecera y empuja el contenido; se movieron los topes en lugar de volver a controles pequeños.
+
+| Prueba | Antes | Ahora | Por qué |
+|---|---|---|---|
+| X126 cabecera móvil del artista (N9.88 A6) | ≤ 480 px | **≤ 520 px** | los enlaces de la cabecera pasan a 44 px de alto (siguen en una fila desplazable, sin «Primer disco conocido») |
+| X2 primer disco en la primera pantalla | ≤ 40 % de la pantalla | **≤ 45 %** | los controles de 44 px suben el contenido |
+| X68 «Guardar» a la vista en la ficha (N9.25) | borde inferior ≤ alto de pantalla | **≤ alto + 12 px** | los enlaces de 44 px alargan el bloque de datos |
