@@ -3874,6 +3874,8 @@ Sustituye y corrige las secciones **N9.81-H2** (prueba de humo; solo contaba lo 
 | `trabajo_largo_en_github` | 1612 | Mira texto de dos workflows | P10 pide que lo largo no dependa de la sesión; esto no lo comprueba (hoy el 8 % de las cargas falla y las relanza una sesión) |
 | `peticiones_registradas` | 1391 | Cada mensaje del chat tiene petición | Es proceso humano; sirve, pero **hoy falla** (164/332) y bloquea P9 |
 
+**Hecho en N9.103-7.3 (20-dic-2026):** las de arriba que quedaban ya no existen (`test_las_falsas_seguridades_ya_no_existen`); la última clase, la *verdad vacía* (0 fallos de 0 discos = «ok»: `solo_ingles`, `sin_ep`, `sin_reediciones`, `taxonomia_valida`, `fuente_por_disco`, `duplicados`, `web_publicada`, `duplicados_parecidos`), pasa a «sin datos» con el decorador `sobre_discos`. Con los datos locales (0 discos) el total 🟢 baja de 40 a 31 y la lista de bloqueos de `validar --puerta` no cambia. N9.105-2 añade `acierto_jerarquico` (R57, `vigila`): acierto del principal y F1 jerárquica en `docs/validacion.md`.
+
 Efecto: de los 215 requisitos 🟢, **unos 30 están en verde por una de estas** (los requisitos de proceso P/K/M/N). El «67,6 % cumple» sobrestima ~10 puntos. Los requisitos **duplicados**: 3 comprobaciones sirven a 4 requisitos cada una (`taxonomia_valida`, `fuentes_estado`, `estudio_repetible`) y un requisito agrupa 9; 288 de 318 requisitos tienen exactamente una comprobación (la relación es casi 1:1, así que **el YAML repite el código**: hay 95 funciones y 318 filas).
 
 **Defectos del motor (`ejecutar`, `estado_peticiones`, `historial`, `puerta`):**

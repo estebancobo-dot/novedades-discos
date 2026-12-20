@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import csv
 import datetime as dt
+import functools
 import glob
 import json
 import os
@@ -38,6 +39,17 @@ COMPROBACIONES = {}
 def comprobacion(f):
     COMPROBACIONES[f.__name__] = f
     return f
+
+
+def sobre_discos(f):
+    """N9.103-7.3: una comprobación que recorre los discos NO puede dar «ok» sin discos (0 fallos de 0 casos no mide nada):
+    sin discos devuelve «sin datos». Va por debajo de `@comprobacion`."""
+    @functools.wraps(f)
+    def envuelta(c):
+        if not c.discos:
+            return R("sin_datos", 0, "no hay discos que comprobar (sin datos no hay «ok»)")
+        return f(c)
+    return envuelta
 
 
 def R(estado: str, valor=None, detalle: str = "", ejemplos: list | None = None) -> dict:
@@ -82,6 +94,7 @@ def familias_presentes(c):
 
 
 @comprobacion
+@sobre_discos
 def solo_ingles(c):
     permitidos = set(c.config["reglas"].get("idiomas_permitidos", ["eng"])) | {"zxx", "mul"}
     malos = [d for d in c.discos if d.get("idioma") and d["idioma"] not in permitidos]
@@ -91,6 +104,7 @@ def solo_ingles(c):
 
 
 @comprobacion
+@sobre_discos
 def sin_ep(c):
     tope = int(c.config["reglas"].get("pistas_max_ep", 6))
     # la misma regla que la recogida: el tipo de MusicBrainz/Deezer manda; sin tipo, el nº de pistas
@@ -150,6 +164,7 @@ def titulos_de_noticia(c):
 
 
 @comprobacion
+@sobre_discos
 def sin_reediciones(c):
     rx = [re.compile(x) for x in (c.config["reglas"].get("reedicion"), (c.config.get("consolidacion") or {}).get("titulo_no_nuevo")) if x]
     malos = [d for d in c.discos if any(r.search(d["titulo"]) for r in rx)]
@@ -176,6 +191,7 @@ def ventana_y_meses(c):
 
 # ---------------------------------------------------------------- clasificación
 @comprobacion
+@sobre_discos
 def taxonomia_valida(c):
     malos = [d for d in c.discos if any(s not in c.tax.sub for s in d.get("subgeneros", []))
              or any(f not in c.tax_datos["familias"] for f in d.get("familias", []))]
@@ -463,6 +479,20 @@ def metricas_clasificacion(c):
               for s, t in m["subgeneros"].items() if t["tp"] + t["fp"] >= 5 and t["precision_ic95"][1] < techo]
     return R("aviso" if flojos else "ok", m["revisadas"],
              f"{m['revisadas']} filas ciegas revisadas, {len(m['subgeneros'])} subgéneros medidos, {len(m['desaparecidos'])} desaparecidos aparte", flojos)
+
+
+@comprobacion
+def acierto_jerarquico(c):
+    """N9.105-2: acierto del subgénero principal y F1 jerárquica (subgénero, grupo, familia) frente a la muestra ciega revisada
+    (`clasificacion_metricas.metricas`). Solo informa (severidad `vigila`): el detalle va a `docs/validacion.md`. Sin muestra revisada → sin datos."""
+    from .clasificacion_metricas import arbol_de_taxonomia, casos_desde_filas, metricas
+    casos = casos_desde_filas(leer_muestra(), c.discos)
+    if not casos:
+        return R("sin_datos", 0, "ninguna fila de la muestra ciega revisada con subgéneros esperados y disco clasificado")
+    m = metricas(casos, arbol_de_taxonomia(c.tax_datos))
+    c.metricas_acierto = m
+    return R("ok", m["casos"], f"{m['casos']} casos: acierto del principal {m['principal']['acierto']}, F1 jerárquica {m['f1_jerarquica']['hF']}, "
+             f"cobertura {m['abstencion']['cobertura']}")
 
 
 def _id_de_descartado(x: dict) -> str:
@@ -1256,6 +1286,7 @@ def enlace_directo(c):
 
 
 @comprobacion
+@sobre_discos
 def fuente_por_disco(c):
     malos = [d for d in c.discos if not d.get("fuentes") or not any(x.get("id") for x in d["fuentes"])]
     return R("fallo" if malos else "ok", len(malos), "discos sin fuente", [f"{d['artista']} – {d['titulo']}" for d in malos])
@@ -1283,6 +1314,7 @@ def pruebas_por_fuente(c):
 
 
 @comprobacion
+@sobre_discos
 def duplicados(c):
     vistos, dup = {}, []
     for d in c.discos:
@@ -1410,6 +1442,7 @@ def resumir_lighthouse(origen: str) -> dict:
 
 
 @comprobacion
+@sobre_discos
 def web_publicada(c):
     n_web = len(c.web.get("discos", []))
     ok = os.path.exists(ruta("site/index.html")) and n_web == len(c.discos)
@@ -2194,6 +2227,16 @@ def escribir_md(salida: dict, avisos: list[str]) -> str:
         for x in sorted(pe["lista"], key=lambda x: ({"pendiente": 0, "rechazada": 1, "cumplida": 2}[x["estado"]], x["id"])):
             L.append(f"| {x['id']} | {x['mensaje'] or '—'} | {x['pide'][:110]} | {icono[x['estado']]} {x['estado']} | "
                      f"{', '.join(x['faltan']) if x['estado'] == 'pendiente' else (x.get('rechazada', '')[:80] or '—')} |")
+    ma = salida.get("metricas_acierto")
+    if ma:
+        pr, fj, ab = ma["principal"], ma["f1_jerarquica"], ma["abstencion"]
+        L += ["", "## Acierto de la clasificación (muestra ciega revisada)", "",
+              f"{ma['casos']} casos. Acierto del subgénero principal **{pr['acierto']}** ({pr['bien']} de {pr['n']}) · F1 jerárquica **{fj['hF']}** "
+              f"(hP {fj['hP']}, hR {fj['hR']}) · cobertura {ab['cobertura']} (acierto sobre los respondidos {ab['acierto_sobre_respondidos']}).", "",
+              "| Nivel | Precisión | Recuerdo | F1 |", "|---|---:|---:|---:|"]
+        L += [f"| {n} | {v['precision']} | {v['recuerdo']} | {v['f1']} |" for n, v in ma["f1_nivel"].items()]
+        L += ["", "| Familia | Casos | Bien | Acierto |", "|---|---:|---:|---:|"]
+        L += [f"| {f} | {v['n']} | {v['bien']} | {v['acierto']} |" for f, v in ma["por_familia"].items()]
     if salida.get("fases"):
         L += ["", "## Fases de la web: ¿se pueden publicar?", "",
               "Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper.validar --fase W2`).", "",
@@ -2259,6 +2302,7 @@ def main(args: list[str] | None = None) -> int:
         return 0
     salida, c = ejecutar()
     salida["metricas_clasificacion"] = getattr(c, "metricas_clasificacion", None)
+    salida["metricas_acierto"] = getattr(c, "metricas_acierto", None)
     avisos = historial(salida, c)
     salida["avisos_historial"] = avisos
     guardar_json(ruta("data/validacion.json"), salida, ensure_ascii=False, indent=1)
@@ -2354,6 +2398,7 @@ def titulos_casi_iguales(discos: list[dict], minimo: int = 88) -> list[tuple[dic
 
 
 @comprobacion
+@sobre_discos
 def duplicados_parecidos(c):
     """N0.21: discos del mismo artista con títulos casi iguales (errata, «(Live)», «No. 3»/«3»): posibles duplicados sin unir."""
     pares = titulos_casi_iguales(c.discos, int(c.umb.get("duplicados_parecidos_min", 88)))
