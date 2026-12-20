@@ -1,90 +1,79 @@
 {
  "modo": "incremental",
- "inicio": "2026-12-20T08:53:05+00:00",
- "terminada": true,
+ "inicio": "2026-12-20T10:04:06+00:00",
+ "terminada": false,
  "fases": {
   "recoger": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-20T08:53:05+00:00"
+   "fin": "2026-12-20T10:04:06+00:00"
   },
   "enriquecer": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-20T08:53:05+00:00"
+   "fin": "2026-12-20T10:04:06+00:00"
   },
   "criticas": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-20T08:53:05+00:00"
+   "fin": "2026-12-20T10:04:06+00:00"
   },
   "busqueda_inversa": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-20T08:53:05+00:00"
+   "fin": "2026-12-20T10:04:06+00:00"
   },
   "clasificar": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-20T08:53:05+00:00"
+   "fin": "2026-12-20T10:04:06+00:00"
   },
   "mapear": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-20T08:53:05+00:00"
+   "fin": "2026-12-20T10:04:06+00:00"
   },
   "clasificar_2": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-20T08:53:05+00:00"
+   "fin": "2026-12-20T10:04:06+00:00"
   },
   "artistas": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-20T08:53:05+00:00"
+   "fin": "2026-12-20T10:04:06+00:00"
   },
   "informe": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-20T08:53:05+00:00"
+   "fin": "2026-12-20T10:04:06+00:00"
   },
   "referencias": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-20T08:53:05+00:00"
+   "fin": "2026-12-20T10:04:06+00:00"
   },
   "validar": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-20T08:53:05+00:00"
+   "fin": "2026-12-20T10:04:06+00:00"
   },
   "auditoria": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-20T08:53:05+00:00"
+   "fin": "2026-12-20T10:04:06+00:00"
   },
   "portadas": {
-   "estado": "hecha",
-   "inicio": "2026-12-20T08:53:05+00:00",
-   "fin": "2026-12-20T08:55:20+00:00",
-   "segundos": 134,
-   "cache_nuevos": 0
-  },
-  "web": {
-   "estado": "hecha",
-   "inicio": "2026-12-20T08:55:26+00:00",
-   "fin": "2026-12-20T08:55:55+00:00",
-   "segundos": 27,
-   "cache_nuevos": 0
+   "estado": "en_curso",
+   "inicio": "2026-12-20T10:04:06+00:00"
   }
  },
  "ejecucion": {
-  "id": "50604091828-1",
+  "id": "50610913827-1",
   "rama": "main",
-  "sha": "b14dc14122",
-  "fecha": "2026-12-20T08:53:05+00:00",
+  "sha": "1fdfe71b2d",
+  "fecha": "2026-12-20T10:04:06+00:00",
   "modo": "incremental"
  },
- "manual": true,
- "fin": "2026-12-20T08:56:01+00:00"
+ "manual": true
 }
