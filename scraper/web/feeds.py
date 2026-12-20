@@ -63,25 +63,63 @@ def _rss(base, discos, familias, nombres_sub, actualizado, max_ficheros=40, subg
 
 
 # --------------------------------------------------------------- ICS
+REFRESCO_ICS = "PT6H"                  # N9.106-C10: cada cuánto deben releer el calendario los clientes (RFC 7986 / Microsoft)
+
+
+def _plegar(linea: str, maximo: int = 75) -> str:
+    """RFC 5545 §3.1: líneas de ≤ 75 octetos, continuadas con CRLF + espacio (sin partir un carácter UTF-8)."""
+    if len(linea.encode("utf-8")) <= maximo:
+        return linea
+    partes, actual, n = [], "", 0
+    for c in linea:
+        t = len(c.encode("utf-8"))
+        if n + t > maximo:
+            partes.append(actual)
+            actual, n = " " + c, 1 + t
+        else:
+            actual += c
+            n += t
+    partes.append(actual)
+    return "\r\n".join(partes)
+
+
+def _calendario(nombre: str, discos: list[dict], actualizado: str, sello: str) -> str:
+    sec = dt.date.fromisoformat(actualizado[:10]).toordinal()      # SEQUENCE creciente con cada generación: los clientes reemplazan el evento
+    lineas = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//novedades-discos//ES", "CALSCALE:GREGORIAN",
+              "X-WR-CALNAME:" + _ics_txt(nombre),
+              f"REFRESH-INTERVAL;VALUE=DURATION:{REFRESCO_ICS}", f"X-PUBLISHED-TTL:{REFRESCO_ICS}"]
+    for d in discos:
+        if d["fecha"] < actualizado:
+            continue
+        dia = d["fecha"].replace("-", "")
+        fin = (dt.date.fromisoformat(d["fecha"]) + dt.timedelta(days=1)).strftime("%Y%m%d")
+        lineas += ["BEGIN:VEVENT", f"UID:{d['id']}@novedades-discos", f"DTSTAMP:{sello}", f"LAST-MODIFIED:{sello}",
+                   f"SEQUENCE:{sec}", f"DTSTART;VALUE=DATE:{dia}", f"DTEND;VALUE=DATE:{fin}",
+                   "SUMMARY:" + _ics_txt(f"{d['artista']} – {d['titulo']}"),
+                   "DESCRIPTION:" + _ics_txt(d.get("sello") or ""), "END:VEVENT"]
+    lineas.append("END:VCALENDAR")
+    return "\r\n".join(_plegar(x) for x in lineas) + "\r\n"
+
+
 def _ics(base, discos, familias, actualizado):
     os.makedirs(os.path.join(base, "cal"), exist_ok=True)
     sello = actualizado.replace("-", "")[:8] + "T000000Z"        # D.3.3: estable (dos ejecuciones dan el mismo fichero)
     grupos = {"todo": discos, **{fk: [d for d in discos if fk in d["familias"]] for fk in familias}}
     for clave, lista in grupos.items():
-        lineas = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//novedades-discos//ES", "CALSCALE:GREGORIAN",
-                  f"X-WR-CALNAME:Próximos discos · {familias.get(clave, {}).get('nombre', 'todo')}"]
-        for d in lista:
-            if d["fecha"] < actualizado:
-                continue
-            dia = d["fecha"].replace("-", "")
-            fin = (dt.date.fromisoformat(d["fecha"]) + dt.timedelta(days=1)).strftime("%Y%m%d")
-            lineas += ["BEGIN:VEVENT", f"UID:{d['id']}@novedades-discos", f"DTSTAMP:{sello}",
-                       f"DTSTART;VALUE=DATE:{dia}", f"DTEND;VALUE=DATE:{fin}",
-                       "SUMMARY:" + _ics_txt(f"{d['artista']} – {d['titulo']}"),
-                       "DESCRIPTION:" + _ics_txt(d.get("sello") or ""), "END:VEVENT"]
-        lineas.append("END:VCALENDAR")
+        txt = _calendario(f"Próximos discos · {familias.get(clave, {}).get('nombre', 'todo')}", lista, actualizado, sello)
         with open(os.path.join(base, "cal", f"{clave}.ics"), "w", encoding="utf-8", newline="") as f:
-            f.write("\r\n".join(lineas) + "\r\n")
+            f.write(txt)
+    # N9.106-C10: un calendario por artista, solo si tiene algún disco por salir (`cal/a/<clave>.ics`)
+    por_artista: dict[str, list[dict]] = {}
+    for d in discos:
+        if d["fecha"] >= actualizado and d.get("artista"):
+            por_artista.setdefault(comun.clave_archivo(d["artista"]), []).append(d)
+    if por_artista:
+        os.makedirs(os.path.join(base, "cal", "a"), exist_ok=True)
+    for clave, lista in sorted(por_artista.items()):
+        txt = _calendario(f"Próximos discos · {lista[0]['artista']}", sorted(lista, key=lambda x: x["fecha"]), actualizado, sello)
+        with open(os.path.join(base, "cal", "a", f"{clave}.ics"), "w", encoding="utf-8", newline="") as f:
+            f.write(txt)
 
 
 def _ics_txt(s: str) -> str:
