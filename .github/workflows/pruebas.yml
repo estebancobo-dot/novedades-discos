@@ -48,9 +48,17 @@ jobs:
         run: |
           python -m pytest -n auto --durations=15 --cov=scraper --cov-config=.coveragerc --cov-report=term --cov-report=markdown-append:"$GITHUB_STEP_SUMMARY" --cov-fail-under=70
 
+  # N9.109-CI (20-dic): antes un solo job ejecutaba los tres trozos A/B/C de web.mjs como 3 procesos en 2 núcleos (≈ 281 s) y luego
+  # la fluidez (≈ 109 s) en serie. Ahora cada trozo y la fluidez son jobs paralelos con su propia máquina: el camino crítico pasa
+  # de preparar + A+B+C + fluidez a preparar + el trozo más largo. Se mantienen todas las comprobaciones.
   web:
+    name: web (${{ matrix.parte }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [A, B, C, fluidez]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -74,12 +82,21 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.10.2
           npx playwright install --with-deps chromium
-      - name: La web en móvil y escritorio
-        run: tests/e2e/web_paralelo.sh site
+      - name: La web en móvil y escritorio (trozo ${{ matrix.parte }})
+        if: matrix.parte != 'fluidez'
+        run: WEB_PARTE=${{ matrix.parte }} node tests/e2e/web.mjs site
+      - name: Resultado del trozo (lo reutiliza publicar-rama si el código no cambia)
+        if: matrix.parte != 'fluidez' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validacion_web-${{ matrix.parte }}
+          path: data/validacion_web.${{ matrix.parte }}.json
+          if-no-files-found: ignore
       - name: Fluidez de la web (N9.94, F2; presupuesto en data/presupuesto_rendimiento.yaml)
+        if: matrix.parte == 'fluidez'
         run: node tests/e2e/fluidez.cjs site --veces 3 --json /tmp/fluidez.json
       - name: Fluidez (medidas)
-        if: always()
+        if: matrix.parte == 'fluidez' && always()
         uses: actions/upload-artifact@v4
         with:
           name: fluidez
