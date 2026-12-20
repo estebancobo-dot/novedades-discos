@@ -129,6 +129,7 @@ function analizar(frames) {
     });
     else ctx.on('request', rq => { if (rq.resourceType() === 'image' && !rq.url().startsWith(BASE)) { cov.n++; } });
     ctx.on('response', async r => { try { if (r.request().resourceType() !== 'image' || !r.url().startsWith(BASE)) return; const n = +(r.headers()['content-length'] || 0) / 1024 || (await r.body()).length / 1024; pesada(Math.round(n), r.url()); } catch (e) {} });       // imágenes propias (img/…): su tamaño real
+    await ctx.addInitScript(() => { window.__VENTANA = true; });      // N9.102-4.7: la ventana de tarjetas está activa también bajo automatización
     await ctx.addInitScript(INSTRUMENTO);
     const p = await ctx.newPage(), c = await ctx.newCDPSession(p);
     await c.send('Emulation.setCPUThrottlingRate', { rate: 4 });

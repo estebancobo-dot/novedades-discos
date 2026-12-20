@@ -316,6 +316,9 @@ rutas:
   referencia_wikipedia: data/referencia_wikipedia.json   # discos conocidos (con artículo) de las listas de Wikipedia (R43)
   artistas: data/artistas.json               # lo que usa la web (por identificador de MusicBrainz)
   popularidad: data/popularidad.json         # oyentes de cada disco (ListenBrainz)
+  popularidad_estado: data/popularidad_estado.json   # N9.103-5.11: fecha y «dato / sin dato» de cada disco preguntado
+  cache_artistas_busqueda: data/cache/artistas_busqueda.json   # N9.103-5.10: nombres sin MBID resueltos por búsqueda
+  artistas_discos: data/artistas_discos.json   # N9.103-5.6: discos de cada artista (todas las posiciones), método y confianza
   parecidos_artistas: data/parecidos_artistas.json   # artistas parecidos (ListenBrainz)
   cache_bio_artistas: data/cache/bio_artistas.json   # biografía corta de cada artista (Wikidata → Wikipedia)
   indice_artistas: data/artistas_indice.json         # A–Z ligero de artistas (la web lo copia a site/data/artistas/indice.json)
@@ -338,7 +341,12 @@ artistas:
   refrescar_discografia_dias: 60
   max_consultas: 4000                 # por ejecución; la siguiente sigue por donde se quedó
   wd_max_por_ejecucion: 1000          # T-A1: fichas recargadas solo por faltar wd_visto (las de más discos primero)
-  reparto_caducidad_dias: 14          # T-A4: desplazamiento estable por artista para no caducar todo a la vez
+  reparto_caducidad_dias: 60          # T-A4 / N9.103-5.5: desplazamiento estable por artista (cubre toda la caducidad: ninguna semana > 15 %)
+  refrescar_ficha_dias: 180           # N9.103-5.5: la ficha (origen, miembros, géneros) caduca; las guardadas sin fecha se reparten
+  reparto_ficha_dias: 90
+  max_artistas_disco: 4               # N9.103-5.6: artistas de cada disco con ficha propia (no solo el primero)
+  # N9.103-5.10: nombres sin MBID → búsqueda en MusicBrainz (≤ 1/s) con umbral de nombre y puntuación; homónimos no se mezclan
+  resolver_nombres: {activo: true, maximo: 300, umbral_nombre: 0.92, score_min: 95, margen: 10, reintento_dias: 90, refrescar_dias: 365}
   reintento_fallo_dias: 30            # T-A3: una ficha que falló no se repite antes
   max_paginas_discografia: 5          # T-A8: páginas de 100 release-groups por artista
   genero_max: 3                       # N9.100: géneros del artista (taxonomía cerrada) que se guardan
@@ -349,7 +357,8 @@ artistas:
   biografia: {activo: true, maximo: 2000, caracteres: 600, refrescar_dias: 180, reintento_dias: 30, reparto_caducidad_dias: 30,
               lote_wikidata: 50, lote_wikipedia: 20,
               api_wikidata: "https://www.wikidata.org/w/api.php", api_wikipedia: "https://en.wikipedia.org/w/api.php"}
-  popularidad: {activo: true, lote: 100, pausa: 1.5, url: "https://api.listenbrainz.org/1/popularity/release-group"}
+  popularidad: {activo: true, lote: 100, pausa: 1.5, refrescar_dias: 30, sin_dato_dias: 90, reparto_caducidad_dias: 30,   # N9.103-5.11
+                url: "https://api.listenbrainz.org/1/popularity/release-group"}
   # Fama del artista (4-dic): oyentes en ListenBrainz y seguidores en Deezer (gratis, sin clave). La web ordena
   # cada semana por fama (web.fama) para que los discos conocidos salgan primero.
   # N9.31: artistas parecidos (ListenBrainz «similar-artists», sin clave; medido 13-dic: 20 de 30 artistas con resultado)
@@ -480,6 +489,8 @@ web:
   # N4.11: un disco es «destacado» con la misma regla para todos los años: nota ponderada (la de «Lo mejor») ≥ nota_ponderada,
   # o estar en `listas` o más listas de fin de año (hoy ≈ 14-15 % de los discos de 2025 y de 2026)
   destacado: {nota_ponderada: 7.5, listas: 2}
+  # N9.103-5.6: los discos de una colaboración salen también en la página de cada integrante si la identificación (data/artistas_discos.json) tiene al menos esta confianza
+  artistas_colaboraciones: {confianza_min: 0.7}
   # N9.102-4.4: tarjetas de «Esta semana» ya escritas en index.html (título, artista, nota y portada propia): la primera pantalla se ve completa sin esperar a JavaScript ni a inicio.json
   previa_tarjetas: 24
   # N9.102-4.9: días hacia atrás (desde el lunes) que lleva `inicio.json`, lo que baja la primera pantalla (≤ 150 KB comprimidos); el resto de la ventana va en `inicio_resto.json`

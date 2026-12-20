@@ -2,7 +2,16 @@
 // N9.94 (F8): el «cascarón» (página, código, estilos, textos, iconos) se sirve al instante de lo guardado y se actualiza detrás (stale-while-revalidate):
 // pasados los 10 min de caché de GitHub Pages la recarga ya no espera una ida y vuelta por archivo. index.html lleva js/<tema>.js?v=<hash> y styles.css?v=<hash>
 // (scraper/web.py), así que una página guardada pide siempre los archivos con los que se publicó: nunca se mezclan versiones.
-const VERSION = "v15";
+const VERSION = "v16";
+// N9.106-C6: portadas propias (img/…) «caché primero» en su propia caché, con tope de 400 (se descartan las más antiguas); sobreviven a las versiones del cascarón.
+const PORTADAS = "portadas-v1", TOPE_PORTADAS = 400;
+async function portadaPropia(e) {
+  const c = await caches.open(PORTADAS), guardada = await c.match(e.request);
+  if (guardada) return guardada;
+  const r = await fetch(e.request);
+  if (r.status === 200) e.waitUntil(c.put(e.request, r.clone()).then(async () => { const ks = await c.keys(); for (let i = 0; i < ks.length - TOPE_PORTADAS; i++) await c.delete(ks[i]); }));
+  return r;
+}
 const CARCASA = ["manifest.webmanifest", "icono-192.png", "icono-512.png", "i18n/es.json", "i18n/en.json"];
 // index.html pide «js/<tema>.js?v=<hash>» (N9.110: el código son varios scripts clásicos, antes un solo app.js) y «styles.css?v=<hash>»: se precachean con el hash REAL (el de la página que se acaba de bajar). Sin eso, la primera visita sin red
 // no encontraba «app.js?v=…» y la web quedaba rota. Al guardar una versión nueva se borra la anterior del mismo archivo (la caché no crece con cada despliegue).
@@ -22,12 +31,13 @@ self.addEventListener("install", e => {
   e.waitUntil(instalar().then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k))))
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k !== PORTADAS).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
+  if (/\/img\/.+\.(webp|jpe?g|png)$/.test(url.pathname) && e.request.destination === "image") { e.respondWith(portadaPropia(e)); return; }
   // N9.74/N9.94: el cascarón se sirve de lo guardado y se actualiza detrás. La página («./» o index.html) se busca sin la cadena de consulta (?lang=…, ?artista=…).
   const cascaron = /\/(i18n\/[a-z]+\.json|icono-\d+\.png|manifest\.webmanifest|js\/[\w-]+\.js|styles\.css)$/.test(url.pathname) || /\/(index\.html)?$/.test(url.pathname) && !/\/d\/|\/artista\//.test(url.pathname);
   if (cascaron) {
@@ -39,8 +49,9 @@ self.addEventListener("fetch", e => {
     })));
     return;
   }
+  // datos: red primero (siempre lo nuevo); lo guardado solo se usa si no hay red. Solo se guarda una respuesta completa (200), nunca una parcial.
   e.respondWith(fetch(e.request).then(r => {
-    if (r.ok) { const copia = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copia)); }
+    if (r.status === 200) { const copia = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copia)); }
     return r;
   }).catch(() => caches.match(e.request)));
 });
