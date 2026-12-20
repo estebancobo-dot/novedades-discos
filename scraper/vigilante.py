@@ -7,10 +7,12 @@ data/config.yaml → vigilante:
   3. caché sin guardar       (un paso «caché» fallido en la última ejecución de la carga);
   4. volcado sin construir   (la caché del índice de MusicBrainz no existe o tiene más de `volcado_max_dias`);
   5. rojo nuevo              (comprobaciones de validacion.json en `fallo` que no lo estaban en la pasada anterior).
+  6. caché de Actions llena (N9.106-A11: `actions/cache/usage` por encima de `cache_actions_aviso_pct` % de `cache_actions_max_gb` GB;
+     si la API no respondió, no hay dato y no se avisa ni se falla).
 Con una carga en curso (la Action `semanal.yml` en marcha o en cola, o un estado_pipeline sin terminar y reciente) NO se avisa de
 comprobaciones que dependen de los datos (hoy: 5): validacion.json se midió contra la web y los datos de antes de la carga y
 saldría en rojo lo que la carga está arreglando (p. ej. `paginas_de_disco`). Esa pasada deja intactos los rojos de la anterior para
-que, al terminar la carga, se compare contra una base limpia. Las otras cuatro vigilan cosas independientes y siguen avisando.
+que, al terminar la carga, se compare contra una base limpia. Las otras vigilan cosas independientes y siguen avisando.
 `evaluar` es pura (recibe ya leído lo que hay); el workflow reúne los datos con `gh` y deja el aviso con `--comentario`.
 Salida: 0 sin alertas, 1 con alertas (el workflow las comenta en la petición #30 y falla a la vista)."""
 from __future__ import annotations
@@ -47,10 +49,21 @@ def en_curso(snap: dict, cfg: dict, ahora: dt.datetime) -> bool:
     return False
 
 
+def uso_cache(resp) -> int | None:
+    """Bytes de caché activa de Actions a partir de la respuesta de `gh api repos/R/actions/cache/usage` (dict, o texto JSON); None si no sirve."""
+    if isinstance(resp, (str, bytes)):
+        try:
+            resp = json.loads(resp)
+        except ValueError:
+            return None
+    n = resp.get("active_caches_size_in_bytes") if isinstance(resp, dict) else None
+    return int(n) if isinstance(n, (int, float)) and not isinstance(n, bool) and n >= 0 else None
+
+
 def evaluar(snap: dict, cfg: dict, ahora: dt.datetime) -> list[dict]:
     """`snap`: estado_fuentes, estado_pipeline, validacion (dicts o None), rojos_previos (lista o None si no hay pasada anterior),
     pasos_fallidos (nombres de pasos fallidos de la última carga), volcado_cache_dias (edad en días de la caché del índice, o None),
-    carga_en_curso (bool, opcional: la Action de carga está en marcha o en cola)."""
+    carga_en_curso (bool, opcional: la Action de carga está en marcha o en cola), cache_actions_bytes (opcional: uso de la caché de Actions, None si la API no respondió)."""
     out: list[dict] = []
     ef = snap.get("estado_fuentes") or {}
     f = _fecha(ef.get("fecha"))
@@ -76,6 +89,11 @@ def evaluar(snap: dict, cfg: dict, ahora: dt.datetime) -> list[dict]:
         out.append({"id": "volcado_sin_construir", "texto": "no hay caché del índice de MusicBrainz (volcados.yml no ha construido ninguno)"})
     elif dv > vmax:
         out.append({"id": "volcado_sin_construir", "texto": f"el índice de MusicBrainz tiene {dv:g} días (máximo {vmax:g}): volcados.yml no ha vuelto a construirlo"})
+    ub = snap.get("cache_actions_bytes")
+    gmax = float(cfg.get("cache_actions_max_gb", 10))
+    pmax = float(cfg.get("cache_actions_aviso_pct", 70))
+    if ub is not None and gmax > 0 and ub / (gmax * 1024 ** 3) * 100 > pmax:
+        out.append({"id": "cache_actions_llena", "texto": f"la caché de Actions ocupa {ub / 1024 ** 3:.1f} GB de {gmax:g} GB ({ub / (gmax * 1024 ** 3) * 100:.0f} %; aviso desde {pmax:g} %): GitHub borra las más viejas al llegar al tope"})
     previos = snap.get("rojos_previos")
     if en_curso(snap, cfg, ahora):
         return out
@@ -113,7 +131,7 @@ def main(argv: list[str] | None = None) -> int:
     snap = {"estado_fuentes": _json(os.path.join(a.datos, "estado_fuentes.json")), "estado_pipeline": _json(os.path.join(a.datos, "estado_pipeline.json")),
             "validacion": _json(os.path.join(a.datos, "validacion.json")), "rojos_previos": (previo or {}).get("rojos") if previo else None,
             "pasos_fallidos": ej.get("pasos_fallidos") or [], "volcado_cache_dias": ej.get("volcado_cache_dias"),
-            "carga_en_curso": bool(ej.get("carga_en_curso"))}
+            "carga_en_curso": bool(ej.get("carga_en_curso")), "cache_actions_bytes": uso_cache({"active_caches_size_in_bytes": ej.get("cache_actions_bytes")})}
     ahora = dt.datetime.now(dt.timezone.utc)
     alertas = evaluar(snap, cfg, ahora)
     if a.salida:

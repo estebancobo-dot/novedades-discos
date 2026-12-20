@@ -208,8 +208,17 @@ function htmlCanciones(cs, d) {
 }
 
 // «Parecidos» y «Más de este artista»: necesitan el índice completo del año; la ficha sale sin esperarlo y esto se rellena al llegar (N3.2)
+// N9.106-C12: por qué se parece, solo con lo que el propio registro del disco ya trae (subgéneros, sello, país); sin dato no hay motivo
+function motivoParecido(d, x) {
+  const subs = (x.subgeneros || []).filter(s => (d.subgeneros || []).includes(s)).map(nombreSub);
+  const m = [];
+  if (subs.length) m.push(t(subs.length > 1 ? "ficha.motivo_subs" : "ficha.motivo_sub", { s: subs.slice(0, 2).join(", ") }));
+  if (d.sello && x.sello && norm(d.sello) === norm(x.sello)) m.push(t("ficha.motivo_sello"));
+  if (d.pais && x.pais && d.pais === x.pais) m.push(t("ficha.motivo_pais"));
+  return m.join(" · ");
+}
 function htmlRelacionados(d) {
-  if (d._rel) return htmlRelacionadosDe(d._rel.p, d._rel.m);          // N9.102-4.5: ya vienen elegidas en el fichero del disco
+  if (d._rel) return htmlRelacionadosDe(d._rel.p, d._rel.m, d);          // N9.102-4.5: ya vienen elegidas en el fichero del disco
   const mismos = DATOS.discos.filter(x => x.id !== d.id && norm(x.artista) === norm(d.artista)).sort((a, b) => b.fecha.localeCompare(a.fecha));
   // parecidos: comparten algún subgénero, de otro artista, ordenados por subgéneros en común y cercanía de fecha
   const subsD = new Set(d.subgeneros), tD = Date.parse(d.fecha);
@@ -217,9 +226,9 @@ function htmlRelacionados(d) {
     .filter(x => x.id !== d.id && norm(x.artista) !== norm(d.artista) && x.subgeneros.some(s => subsD.has(s)))
     .map(x => [x, x.subgeneros.filter(s => subsD.has(s)).length, Math.abs(Date.parse(x.fecha) - tD)])
     .sort((a, b) => b[1] - a[1] || a[2] - b[2]).slice(0, 6).map(([x]) => x) : [];
-  return htmlRelacionadosDe(parecidos, mismos);
+  return htmlRelacionadosDe(parecidos, mismos, d);
 }
-function htmlRelacionadosDe(parecidos, mismos) {
+function htmlRelacionadosDe(parecidos, mismos, d) {
   // N9.112: las primeras filas de «Parecidos» y «Más de este artista» van con «src» (no esperan al cargador: dentro del diálogo llegaban tarde); el resto, perezosas
   const previas = PRIORITARIAS; let n = 0; const prio = () => { PRIORITARIAS = n++ < 4 ? 1 : 0; };
   const pa = parecidos.map(x => { prio(); return portadaHTML(x, false, "112px"); });
@@ -227,7 +236,7 @@ function htmlRelacionadosDe(parecidos, mismos) {
   PRIORITARIAS = previas;
   return `
       ${parecidos.length ? `<h3>${t("ficha.parecidos")}</h3><ul class="f-lista">${parecidos.map((x, i) => `<li class="con-miniatura"><div class="portada">${pa[i]}</div><button class="enlace-filtro" data-abrir="${esc(x.id)}">${esc(x.artista)} – ${esc(x.titulo)}</button>
-        <span class="aviso">${fechaLarga(x.fecha, x.fecha_exacta)}</span></li>`).join("")}</ul>` : ""}
+        <span class="aviso">${fechaLarga(x.fecha, x.fecha_exacta)}</span>${d && motivoParecido(d, x) ? `<span class="aviso motivo">${esc(motivoParecido(d, x))}</span>` : ""}</li>`).join("")}</ul>` : ""}
       ${mismos.length ? `<h3>${t("ficha.mismo_artista")}</h3><ul class="mini-tarjetas">${mismos.map((x, i) => `<li><button class="mini" data-abrir="${esc(x.id)}">
         <div class="portada">${mi[i]}</div><span class="m-titulo">${esc(x.titulo)}</span><span class="m-fecha">${fechaLarga(x.fecha, x.fecha_exacta)}</span></button></li>`).join("")}</ul>` : ""}
 `;
@@ -459,6 +468,9 @@ function ampliarPortada(dlg, d) {
   const v = document.createElement("div");
   v.className = "ampliada"; v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-label", t("ficha.ampliar"));
   v.innerHTML = `<button class="amp-x" aria-label="${t("ficha.cerrar_portada")}">×</button><img src="${esc(url)}" alt="${esc(d.artista + " – " + d.titulo)}">`;
+  // Si la versión grande (externa) no llega, se enseña la portada que ya está en la ficha en vez de un hueco con el texto alternativo
+  const ya = $(".f-portada img", dlg), respaldo = ya?.currentSrc || ya?.src || d.portada || "";
+  const grande = $("img", v); if (grande && respaldo && respaldo !== url) grande.onerror = () => { grande.onerror = null; grande.src = respaldo; };
   const cerrar = () => { v.remove(); document.removeEventListener("keydown", tecla, true); $(".f-portada", dlg)?.focus({ preventScroll: true }); };
   const tecla = e => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); cerrar(); } };
   document.addEventListener("keydown", tecla, true);

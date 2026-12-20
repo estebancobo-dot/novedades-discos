@@ -2012,6 +2012,8 @@ Prioridad media: D.1.1/D.6.2 (fases no críticas), D.1.2 (protección «cero dat
 Prioridad baja: ICS estables (D.3.3), `discos.json` (D.3.5), reducción de portadas (D.2.3), `aviso.yml` por `env:` (D.7.6-1), permisos mínimos (D.7.1-6), `validar.py` por capas (D.5.6), segunda referencia (D.4.2).
 Total propuestas: 49 puntos agrupados en las 6 fases y 6 workflows (detalle en cada subsección).
 
+**Validación sin subir (D.5.2 / D.7.1-4, 20-dic).** El paso «Validación automática» lleva `continue-on-error` (un fallo de validación no borra datos), por lo que su `exit 1` por no poder subir no ponía la ejecución en rojo. Ahora escribe `sin_subir=si` y el paso «Comprobar que la validación se subió» falla a la vista (prueba estática en `tests/test_workflow.py`). Pendiente: confirmarlo en una carga real.
+
 <!-- fin N9.81-D -->
 
 ## N9.81-E. Alternativas ampliadas por fase y para la arquitectura global
@@ -3873,6 +3875,8 @@ Sustituye y corrige las secciones **N9.81-H2** (prueba de humo; solo contaba lo 
 | `plan_y_commits_de_fase` | 1519 | Cuenta commits cuyo mensaje contiene «fase» | Proxy histórico de R34; con 5 commits cumple para siempre |
 | `trabajo_largo_en_github` | 1612 | Mira texto de dos workflows | P10 pide que lo largo no dependa de la sesión; esto no lo comprueba (hoy el 8 % de las cargas falla y las relanza una sesión) |
 | `peticiones_registradas` | 1391 | Cada mensaje del chat tiene petición | Es proceso humano; sirve, pero **hoy falla** (164/332) y bloquea P9 |
+
+**Hecho en N9.103-7.3 (20-dic-2026):** las de arriba que quedaban ya no existen (`test_las_falsas_seguridades_ya_no_existen`); la última clase, la *verdad vacía* (0 fallos de 0 discos = «ok»: `solo_ingles`, `sin_ep`, `sin_reediciones`, `taxonomia_valida`, `fuente_por_disco`, `duplicados`, `web_publicada`, `duplicados_parecidos`), pasa a «sin datos» con el decorador `sobre_discos`. Con los datos locales (0 discos) el total 🟢 baja de 40 a 31 y la lista de bloqueos de `validar --puerta` no cambia. N9.105-2 añade `acierto_jerarquico` (R57, `vigila`): acierto del principal y F1 jerárquica en `docs/validacion.md`.
 
 Efecto: de los 215 requisitos 🟢, **unos 30 están en verde por una de estas** (los requisitos de proceso P/K/M/N). El «67,6 % cumple» sobrestima ~10 puntos. Los requisitos **duplicados**: 3 comprobaciones sirven a 4 requisitos cada una (`taxonomia_valida`, `fuentes_estado`, `estudio_repetible`) y un requisito agrupa 9; 288 de 318 requisitos tienen exactamente una comprobación (la relación es casi 1:1, así que **el YAML repite el código**: hay 95 funciones y 318 filas).
 

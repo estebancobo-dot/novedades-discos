@@ -2,7 +2,7 @@
 // N9.94 (F8): el «cascarón» (página, código, estilos, textos, iconos) se sirve al instante de lo guardado y se actualiza detrás (stale-while-revalidate):
 // pasados los 10 min de caché de GitHub Pages la recarga ya no espera una ida y vuelta por archivo. index.html lleva js/<tema>.js?v=<hash> y styles.css?v=<hash>
 // (scraper/web.py), así que una página guardada pide siempre los archivos con los que se publicó: nunca se mezclan versiones.
-const VERSION = "v17";
+const VERSION = "v18";
 // N9.106-C6: portadas propias (img/…) «caché primero» en su propia caché, con tope de 400 (se descartan las más antiguas); sobreviven a las versiones del cascarón.
 const PORTADAS = "portadas-v1", TOPE_PORTADAS = 400;
 async function portadaPropia(e) {
@@ -19,7 +19,7 @@ async function instalar() {
   const c = await caches.open(VERSION), pagina = await fetch("./", { cache: "reload" }), html = pagina.ok ? await pagina.clone().text() : "";
   const lista = [...CARCASA];
   const scripts = [...html.matchAll(/js\/[\w-]+\.js\?v=[0-9a-f]+/g)].map(m => m[0]);
-  lista.push(...(scripts.length ? scripts : ["js/01-base.js", "js/02-portadas.js", "js/03-listado.js", "js/04-vistas.js", "js/05-artista.js", "js/06-busqueda-datos.js", "js/07-ficha.js", "js/08-arranque.js"]));
+  lista.push(...(scripts.length ? scripts : ["js/01-base.js", "js/02-portadas.js", "js/03-listado.js", "js/04-vistas.js", "js/05-artista.js", "js/06-busqueda-datos.js", "js/07-ficha.js", "js/08-arranque.js", "js/09-novedades-artistas.js"]));
   const css = html.match(/styles\.css\?v=[0-9a-f]+/); lista.push(css ? css[0] : "styles.css");
   if (pagina.ok && !pagina.redirected) await c.put(new Request(new URL("./", self.registration.scope).href), pagina);
   await c.addAll(lista.map(u => new Request(u, { cache: "reload" })));

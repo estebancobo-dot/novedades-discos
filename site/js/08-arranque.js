@@ -234,6 +234,7 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
     if (estado.orden === "mejor" && !DATOS.mejores?.[estado.anio]) estado.anio = anioPorDefecto();   // enlace sin año (o con uno sin datos)
 
     eventos(); actualizar();
+    if (typeof iniciarNovedadesArtistas === "function") iniciarNovedadesArtistas();      // N9.118 / N9.106-C11 (09-novedades-artistas.js)
     // el completo se pide en cuanto se usa la página (bajar, tocar, teclado); quien solo mira la portada no lo descarga
     // N9.75: solo bajar (scroll) lo adelanta; tocar un disco (abrir su ficha) o escribir no bajan el año entero: la ficha lleva lo suyo en data/d/<id>.json
     const USO = ["scroll"];

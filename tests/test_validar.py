@@ -380,3 +380,35 @@ def test_pruebas_web_que_faltan_cuenta_las_que_no_estan_en_e2e(tmp_path, monkeyp
 def test_pruebas_web_que_faltan_en_el_repositorio_real():
     r = validar.pruebas_web_que_faltan(None)
     assert r["estado"] in ("ok", "aviso") and isinstance(r["valor"], int)
+
+
+# ---------------------------------------------------------------- N9.103-7.3 / N9.105-2
+def test_sin_discos_ninguna_comprobacion_de_discos_da_ok():
+    from types import SimpleNamespace
+    c = SimpleNamespace(discos=[])
+    for n in ("solo_ingles", "sin_ep", "sin_reediciones", "taxonomia_valida", "fuente_por_disco", "duplicados",
+              "web_publicada", "duplicados_parecidos"):
+        assert validar.COMPROBACIONES[n](c)["estado"] == "sin_datos", n
+
+
+def test_acierto_jerarquico_sin_muestra_es_sin_datos_y_con_muestra_mide(monkeypatch):
+    from types import SimpleNamespace
+    tax = {"familias": {"country": {"grupos": {"clasico": ["honky_tonk", "outlaw"]}}, "rock": {"grupos": {"duro": ["aor"]}}}}
+    c = SimpleNamespace(discos=[], tax_datos=tax)
+    monkeypatch.setattr(validar, "leer_muestra", lambda: [])
+    assert validar.COMPROBACIONES["acierto_jerarquico"](c)["estado"] == "sin_datos"
+    import scraper.clasificacion_metricas as cm
+    casos = [{"id": "a", "esperado": {"outlaw"}, "prediccion": ["outlaw"]}, {"id": "b", "esperado": {"aor"}, "prediccion": ["honky_tonk"]}]
+    monkeypatch.setattr(cm, "casos_desde_filas", lambda filas, discos: casos)
+    monkeypatch.setattr(validar, "leer_muestra", lambda: [{"id": "a"}])
+    r = validar.COMPROBACIONES["acierto_jerarquico"](c)
+    assert r["estado"] == "ok" and r["valor"] == 2 and c.metricas_acierto["principal"]["acierto"] == 0.5
+    md = validar.escribir_md({"fecha": "2026-12-20T00:00:00", "capas": {}, "totales": {}, "comprobaciones": {}, "requisitos": {},
+                              "metricas_acierto": c.metricas_acierto}, [])
+    assert "Acierto de la clasificación" in md and "0.5" in md
+
+
+def test_el_acierto_jerarquico_solo_vigila():
+    d = validar.cargar_requisitos()
+    sev = validar.severidades(d, {"fases": ["W1"]})
+    assert sev["R57"]["severidad"] == "vigila"

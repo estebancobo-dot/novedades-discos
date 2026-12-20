@@ -766,7 +766,10 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     comprobar(minis > 0, `ficha: "Más de este artista" con portadas (${minis})`, 'C11');
   }
   // C1: la página propia del disco abre su ficha y lleva la vista previa para compartir
-  const html1 = fs.readFileSync(path.join(RAIZ, 'd', id + '.html'), 'utf8');
+  const ruta1 = path.join(RAIZ, 'd', id + '.html');
+  const hay1 = fs.existsSync(ruta1);
+  if (!hay1) comprobar(false, `C1: falta la página propia del disco (${id}); la web no se generó completa`, 'C1');
+  const html1 = hay1 ? fs.readFileSync(ruta1, 'utf8') : '';
   await p.goto(BASE + 'd/' + encodeURIComponent(id) + '.html', { waitUntil: 'networkidle' });
   await p.locator('dialog#ficha[open]').waitFor({ timeout: 10000 }).catch(() => {});
   comprobar(await p.locator('dialog#ficha[open]').count() === 1 && p.url().includes('#disco=' + encodeURIComponent(id)) && /og:title/.test(html1),
@@ -1425,10 +1428,13 @@ async function estable(p, medir) {
   await p.waitForSelector('[data-seccion="resultados"]', { timeout: 30000 });
   const n1 = await p.evaluate(() => +document.querySelector('[data-seccion="resultados"] h2 span:last-child').textContent.replace(/\D/g, ''));
   await p.reload({ waitUntil: 'domcontentloaded' }); await p.waitForSelector('[data-seccion="resultados"]', { timeout: 30000 });
+  // N9.124: tras recargar la lista puede pintarse ya con lo reciente y el total lleva «+» hasta que llegan los años viejos: se espera al total final
+  await p.waitForFunction(() => { const s = document.querySelector('[data-seccion="resultados"] h2 span:last-child'); return s && !s.textContent.includes('+'); }, null, { timeout: 30000 }).catch(() => {});
   const n2 = await p.evaluate(() => +document.querySelector('[data-seccion="resultados"] h2 span:last-child').textContent.replace(/\D/g, ''));
   await p.goBack(); await p.waitForSelector('.genero', { timeout: 30000 });
   const atras = await p.evaluate(() => !!document.querySelector('.genero'));
   await p.goto(BASE + sep + 'genero=doom-metal&desde=', { waitUntil: 'domcontentloaded' }); await p.waitForSelector('[data-seccion="resultados"]', { timeout: 30000 });
+  await p.waitForFunction(() => { const s = document.querySelector('[data-seccion="resultados"] h2 span:last-child'); return s && !s.textContent.includes('+'); }, null, { timeout: 30000 }).catch(() => {});
   const n3 = await p.evaluate(() => +document.querySelector('[data-seccion="resultados"] h2 span:last-child').textContent.replace(/\D/g, ''));
   await p.click('.miga-generos'); await p.waitForSelector('.genero', { timeout: 30000 });
   const miga = await p.evaluate(() => !!document.querySelector('.genero'));

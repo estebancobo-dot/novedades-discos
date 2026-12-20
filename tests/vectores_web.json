@@ -1,0 +1,480 @@
+{
+ "_": "Generado por tests/test_vectores_web.py (--generar) con la implementación de Python. No editar a mano.",
+ "clave_archivo": [
+  {
+   "entrada": "Sigur Rós",
+   "esperado": "sigur-ros"
+  },
+  {
+   "entrada": "Beyoncé",
+   "esperado": "beyonce"
+  },
+  {
+   "entrada": "The Black Keys",
+   "esperado": "the-black-keys"
+  },
+  {
+   "entrada": "AC/DC",
+   "esperado": "ac-dc"
+  },
+  {
+   "entrada": "Mötley Crüe",
+   "esperado": "motley-crue"
+  },
+  {
+   "entrada": "  Hello   World ",
+   "esperado": "hello-world"
+  },
+  {
+   "entrada": "Ñandú",
+   "esperado": "nandu"
+  },
+  {
+   "entrada": "@",
+   "esperado": "u-c50bf85f0002b5e5"
+  },
+  {
+   "entrada": "!!!",
+   "esperado": "u-2d53a7220b8743a8"
+  },
+  {
+   "entrada": "Sunn O)))",
+   "esperado": "sunn-o"
+  },
+  {
+   "entrada": "Weyes Blood",
+   "esperado": "weyes-blood"
+  },
+  {
+   "entrada": "Bon Iver",
+   "esperado": "bon-iver"
+  },
+  {
+   "entrada": "名前",
+   "esperado": "u-ae08bf8f0064923f"
+  },
+  {
+   "entrada": "Кино",
+   "esperado": "u-3e9883d87ec0e3d2"
+  },
+  {
+   "entrada": "Björk & Sigur Rós",
+   "esperado": "bjork-sigur-ros"
+  },
+  {
+   "entrada": "Guns N' Roses",
+   "esperado": "guns-n-roses"
+  },
+  {
+   "entrada": "𝄞 clave",
+   "esperado": "clave"
+  },
+  {
+   "entrada": "ÅNGSTRÖM",
+   "esperado": "angstrom"
+  },
+  {
+   "entrada": "A$AP Rocky",
+   "esperado": "a-ap-rocky"
+  },
+  {
+   "entrada": "Mr. Bungle",
+   "esperado": "mr-bungle"
+  }
+ ],
+ "clave_respaldo": [
+  {
+   "entrada": "Sigur Rós",
+   "esperado": "u-402f13ed3ec01be7"
+  },
+  {
+   "entrada": "Beyoncé",
+   "esperado": "u-dea8d9726ff03b6e"
+  },
+  {
+   "entrada": "The Black Keys",
+   "esperado": "u-bfd0332d16104b1f"
+  },
+  {
+   "entrada": "AC/DC",
+   "esperado": "u-1b81df6f0f1167bf"
+  },
+  {
+   "entrada": "Mötley Crüe",
+   "esperado": "u-9257343285a8f95c"
+  },
+  {
+   "entrada": "  Hello   World ",
+   "esperado": "u-64d427ffeff13741"
+  },
+  {
+   "entrada": "Ñandú",
+   "esperado": "u-4e00d685193f2423"
+  },
+  {
+   "entrada": "@",
+   "esperado": "u-c50bf85f0002b5e5"
+  },
+  {
+   "entrada": "!!!",
+   "esperado": "u-2d53a7220b8743a8"
+  },
+  {
+   "entrada": "Sunn O)))",
+   "esperado": "u-e2d6295556b7cb13"
+  },
+  {
+   "entrada": "Weyes Blood",
+   "esperado": "u-e44a14c4acb09162"
+  },
+  {
+   "entrada": "Bon Iver",
+   "esperado": "u-fc69740c507d3c5a"
+  },
+  {
+   "entrada": "名前",
+   "esperado": "u-ae08bf8f0064923f"
+  },
+  {
+   "entrada": "Кино",
+   "esperado": "u-3e9883d87ec0e3d2"
+  },
+  {
+   "entrada": "Björk & Sigur Rós",
+   "esperado": "u-1e81ea1aeabff66c"
+  },
+  {
+   "entrada": "Guns N' Roses",
+   "esperado": "u-824d0e85faf095a3"
+  },
+  {
+   "entrada": "𝄞 clave",
+   "esperado": "u-a6dd431062578e82"
+  },
+  {
+   "entrada": "ÅNGSTRÖM",
+   "esperado": "u-993b311fdec2cdfb"
+  },
+  {
+   "entrada": "A$AP Rocky",
+   "esperado": "u-b8546489a48d8da3"
+  },
+  {
+   "entrada": "Mr. Bungle",
+   "esperado": "u-85431c51cdd0ac0f"
+  },
+  {
+   "entrada": "x",
+   "esperado": "u-fd0c50870002b61d"
+  },
+  {
+   "entrada": "日本語 ",
+   "esperado": "u-5406374e0d45fd54"
+  },
+  {
+   "entrada": "😀",
+   "esperado": "u-cb31c4b800762822"
+  }
+ ],
+ "clave_etiqueta": [
+  {
+   "entrada": "Country Rock",
+   "esperado": "country rock"
+  },
+  {
+   "entrada": "Alt-Country",
+   "esperado": "alt country"
+  },
+  {
+   "entrada": "R&B",
+   "esperado": "r and b"
+  },
+  {
+   "entrada": "Rock & Roll",
+   "esperado": "rock and roll"
+  },
+  {
+   "entrada": "The Band",
+   "esperado": "band"
+  },
+  {
+   "entrada": "A Perfect Circle",
+   "esperado": "perfect circle"
+  },
+  {
+   "entrada": "Folk + Americana",
+   "esperado": "folk and americana"
+  },
+  {
+   "entrada": "Rock’n’Roll",
+   "esperado": "rocknroll"
+  },
+  {
+   "entrada": "Black Metal",
+   "esperado": "black metal"
+  },
+  {
+   "entrada": "Neo-Soul",
+   "esperado": "neo soul"
+  },
+  {
+   "entrada": "  Indie   Folk ",
+   "esperado": "indie folk"
+  },
+  {
+   "entrada": "Pop/Rock",
+   "esperado": "pop rock"
+  },
+  {
+   "entrada": "Post-Rock",
+   "esperado": "post rock"
+  },
+  {
+   "entrada": "Ñu",
+   "esperado": "nu"
+  },
+  {
+   "entrada": "Abbey Road (Deluxe Edition)",
+   "esperado": "abbey road",
+   "js_difiere": "abbey road deluxe edition"
+  },
+  {
+   "entrada": "Rumours [Remastered]",
+   "esperado": "rumours",
+   "js_difiere": "rumours remastered"
+  }
+ ],
+ "semana_lunes": [
+  {
+   "entrada": "2026-01-01",
+   "esperado": "2025-12-29"
+  },
+  {
+   "entrada": "2026-12-20",
+   "esperado": "2026-12-14"
+  },
+  {
+   "entrada": "2026-12-21",
+   "esperado": "2026-12-21"
+  },
+  {
+   "entrada": "2026-12-27",
+   "esperado": "2026-12-21"
+  },
+  {
+   "entrada": "2025-12-29",
+   "esperado": "2025-12-29"
+  },
+  {
+   "entrada": "2024-02-29",
+   "esperado": "2024-02-26"
+  },
+  {
+   "entrada": "2026-03-01",
+   "esperado": "2026-02-23"
+  },
+  {
+   "entrada": "2027-01-03",
+   "esperado": "2026-12-28"
+  },
+  {
+   "entrada": "2026-06-15",
+   "esperado": "2026-06-15"
+  }
+ ],
+ "ponderada": [
+  {
+   "notas": [
+    8.0
+   ],
+   "media": 7.0,
+   "peso": 2,
+   "n": 1,
+   "nota_redondeada": 8.0,
+   "esperado": 7.333333333333333
+  },
+  {
+   "notas": [
+    10.0
+   ],
+   "media": 7.0,
+   "peso": 2,
+   "n": 1,
+   "nota_redondeada": 10.0,
+   "esperado": 8.0
+  },
+  {
+   "notas": [
+    7.0,
+    8.0,
+    8.0
+   ],
+   "media": 7.0,
+   "peso": 2,
+   "n": 3,
+   "nota_redondeada": 7.7,
+   "esperado": 7.4
+  },
+  {
+   "notas": [
+    6.5,
+    7.5,
+    9.0,
+    8.0
+   ],
+   "media": 7.3,
+   "peso": 2,
+   "n": 4,
+   "nota_redondeada": 7.8,
+   "esperado": 7.6000000000000005
+  },
+  {
+   "notas": [
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0
+   ],
+   "media": 7.0,
+   "peso": 2,
+   "n": 12,
+   "nota_redondeada": 9.0,
+   "esperado": 8.714285714285714
+  },
+  {
+   "notas": [
+    5.0,
+    5.0
+   ],
+   "media": 7.2,
+   "peso": 3,
+   "n": 2,
+   "nota_redondeada": 5.0,
+   "esperado": 6.32
+  }
+ ],
+ "redondeo_nota": [
+  {
+   "entrada": 7.0,
+   "esperado": 7.0
+  },
+  {
+   "entrada": 7.04,
+   "esperado": 7.0
+  },
+  {
+   "entrada": 7.05,
+   "esperado": 7.0,
+   "js_difiere": 7.1
+  },
+  {
+   "entrada": 7.15,
+   "esperado": 7.2
+  },
+  {
+   "entrada": 7.25,
+   "esperado": 7.2,
+   "js_difiere": 7.3
+  },
+  {
+   "entrada": 7.35,
+   "esperado": 7.3,
+   "js_difiere": 7.4
+  },
+  {
+   "entrada": 7.45,
+   "esperado": 7.5
+  },
+  {
+   "entrada": 7.5,
+   "esperado": 7.5
+  },
+  {
+   "entrada": 6.95,
+   "esperado": 7.0
+  },
+  {
+   "entrada": 8.65,
+   "esperado": 8.7
+  },
+  {
+   "entrada": 9.99,
+   "esperado": 10.0
+  },
+  {
+   "entrada": 0.05,
+   "esperado": 0.1
+  }
+ ],
+ "nota_texto": [
+  {
+   "entrada": "7.5/10",
+   "esperado": 7.5
+  },
+  {
+   "entrada": "8,5/10",
+   "esperado": 8.5
+  },
+  {
+   "entrada": "4/5",
+   "esperado": 8.0
+  },
+  {
+   "entrada": "3.5 / 5",
+   "esperado": 7.0
+  },
+  {
+   "entrada": "85/100",
+   "esperado": 8.5
+  },
+  {
+   "entrada": "9/10",
+   "esperado": 9.0
+  },
+  {
+   "entrada": "1.5/5 4.0/5",
+   "esperado": 5.5,
+   "js_difiere": 3.0
+  },
+  {
+   "entrada": "85%",
+   "esperado": 8.5,
+   "js_difiere": null
+  },
+  {
+   "entrada": "B+",
+   "esperado": 8.5,
+   "js_difiere": null
+  },
+  {
+   "entrada": "9/9",
+   "esperado": null,
+   "js_difiere": 10.0
+  },
+  {
+   "entrada": "11/10",
+   "esperado": null,
+   "js_difiere": 11.0
+  },
+  {
+   "entrada": "Positive",
+   "esperado": null
+  },
+  {
+   "entrada": "",
+   "esperado": null
+  },
+  {
+   "entrada": "8",
+   "esperado": null
+  }
+ ]
+}

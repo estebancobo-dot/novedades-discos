@@ -43,6 +43,7 @@ fases:
 # adelante o de ninguna = vigila; sin comprobaciones = info. Aquí solo van las promesas al usuario que cierran la puerta
 # aunque no sean de ninguna fase (los 4 primeros) y las que se rebajan con su motivo.
 severidad:
+  R57: vigila        # métricas de acierto: informan, no cierran la puerta
   R2: bloquea        # solo discos en inglés
   R12: bloquea       # sin API de pago
   R40: bloquea       # sin secretos en el repositorio
@@ -2046,6 +2047,11 @@ requisitos:
   origen: docs/arquitectura.md (N9.103-4.3)
   capa: clasificacion
   comprobaciones: [metricas_clasificacion]
+- id: R57
+  texto: Acierto del subgénero principal y F1 jerárquica (subgénero, grupo, familia) frente a la muestra ciega revisada, con cobertura y acierto por familia (se vigila, no cierra la puerta)
+  origen: data/tareas.yaml (N9.105-2), docs/arquitectura.md (N9.103-7)
+  capa: clasificacion
+  comprobaciones: [acierto_jerarquico]
 - id: R56
   texto: Cada uno de los 9 alias dudosos tiene su revisión (10 discos) y acierta al menos el 70 % de los revisados
   origen: docs/arquitectura.md (N9.103-4.5)

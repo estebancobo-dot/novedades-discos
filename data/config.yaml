@@ -531,6 +531,8 @@ web:
   artistas_colaboraciones: {confianza_min: 0.7}
   # N9.102-4.4: tarjetas de «Esta semana» ya escritas en index.html (título, artista, nota y portada propia): la primera pantalla se ve completa sin esperar a JavaScript ni a inicio.json
   previa_tarjetas: 24
+  # N9.118: si los datos publicados (`actualizado`) tienen más de N días, la web avisa discretamente «Datos del <fecha>» (llega en datos.aviso_datos_dias)
+  aviso_datos_dias: 4
   # N9.102-4.9: días hacia atrás (desde el lunes) que lleva `inicio.json`, lo que baja la primera pantalla (≤ 150 KB comprimidos); el resto de la ventana va en `inicio_resto.json`
   inicio_primera_dias: 45
   # Idiomas de la web: el primero es el de la taxonomía (nombre, descripcion); los demás leen nombre_en,
@@ -644,4 +646,6 @@ vigilante:
   ejecucion_a_medias_horas: 36   # una ejecución sin terminar (ni parcial reciente) más vieja que esto = a medias
   volcado_max_dias: 14           # la caché del índice de MusicBrainz más vieja que esto, o ninguna = volcado sin construir
   pasos_cache: ["caché"]         # un paso fallido de la última carga cuyo nombre contiene esto = caché sin guardar
+  cache_actions_max_gb: 10       # tope de la caché de Actions por repositorio (GitHub)
+  cache_actions_aviso_pct: 70    # aviso si el uso supera este % del tope (N9.106-A11)
   pr_aviso: 30
