@@ -1,0 +1,354 @@
+"use strict";
+// Arranque y base: estado, almacenamiento local y copia de Mi música, secciones, idiomas y utilidades.
+// Script clásico (no módulo): comparte el ámbito global con los demás de site/js/ (se cargan en este orden desde index.html); N9.110.
+
+// Web estática: lee data/discos.json (generado por scraper/web.py) y lo pinta.
+// Todo lo que depende de géneros sale de los datos (taxonomía incluida).
+
+const $ = (s, el = document) => el.querySelector(s);
+// Lo que se pinta de una vez (Lighthouse: menos elementos = el móvil responde antes). El resto, con "ver más".
+// U6: en la portada, una semana anterior de entrada; las siguientes se pintan solas al acercarse al final
+const SEMANAS_POR_TANDA = 1, DISCOS_POR_TANDA = 30, PROXIMOS_VISIBLES = 12;
+let observadorMas = null;
+let PRIORITARIAS = 0;     // las primeras portadas de la pantalla se piden ya, sin esperar (mejor LCP)
+const SERVICIOS = { deezer: "Deezer", spotify: "Spotify", apple: "Apple Music", bandcamp: "Bandcamp", tidal: "Tidal",
+  qobuz: "Qobuz", youtube: "YouTube", musicbrainz: "MusicBrainz", discogs: "Discogs", allmusic: "AllMusic" };
+const SIN_SUB = "_sin";
+
+let DATOS = null, ALIAS_SUB = {}, SUB = {}, HOY = "", POR_ID = {}, FAMA_CORTES = [];
+const estado = { familia: "todas", subs: new Set(), desde: "", hasta: "", sello: "", q: "",
+  orden: "fecha", destacados: false, milista: false, tandas: 1, anio: "", notaMin: 0, conResenas: false, misArtistas: false, artista: "", unoPorArtista: false, pais: "", medio: "" };
+
+// ------------------------------------------------------------ almacenamiento local (sin cuentas)
+// N9.102-4.3 (W3): vistas que se conservan al cambiar de sección o de artista (ver «ponerHTML»); «ver» sube cada vez que cambia algo que ellas pintan (lo guardado, los datos)
+const VISTAS = { ver: 0, nuevos: [], actual: null, pendiente: null, espera: false, parcial: false, guardadas: new Map(), MAX: 4 };
+const local = {
+  get(k, d) { try { const v = localStorage.getItem("nd:" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { VISTAS.ver++; try { localStorage.setItem("nd:" + k, JSON.stringify(v)); } catch (e) { /* modo privado */ } },
+};
+let MI_LISTA = local.get("milista", {});      // id → copia mínima (por si el disco sale de la ventana)
+// E5: los artistas de los discos de Mi lista (se rehace al cambiar la lista)
+let MIS_ARTISTAS = null;
+// (también los que sigues, G4)
+const misArtistas = () => MIS_ARTISTAS ??= new Set([...Object.values(MI_LISTA).map(x => norm(x.a)), ...Object.keys(local.get("siguiendo", {}))]);
+// N4.26: copia de seguridad de Mi música (lo que vive solo en este navegador): se guarda en un archivo y se recupera desde él
+const CLAVES_COPIA = ["milista", "siguiendo", "servicio", "idioma", "vista"];
+function copiaGuardar() {
+  const datos = {};
+  for (const k of CLAVES_COPIA) { const v = local.get(k, null); if (v !== null) datos[k] = v; }
+  const blob = new Blob([JSON.stringify({ app: "novedades-discos", version: 1, fecha: new Date().toISOString(), datos }, null, 1)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = `mi-musica-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  $("#copiaEstado").textContent = t("copia.guardada", { discos: Object.keys(datos.milista || {}).length, artistas: Object.keys(datos.siguiendo || {}).length });
+}
+function copiaAplicar(texto) {
+  let o; try { o = JSON.parse(texto); } catch (e) { o = null; }
+  if (!o || o.app !== "novedades-discos" || !o.datos || typeof o.datos !== "object") { $("#copiaEstado").textContent = t("copia.invalida"); return false; }
+  for (const k of CLAVES_COPIA) if (k in o.datos) local.set(k, o.datos[k]);
+  $("#copiaEstado").textContent = t("copia.recuperada", { discos: Object.keys(o.datos.milista || {}).length, artistas: Object.keys(o.datos.siguiendo || {}).length });
+  return true;
+}
+function iniciarCopia() {
+  $("#copiaGuardar").onclick = copiaGuardar;
+  $("#copiaRecuperar").onclick = () => $("#copiaArchivo").click();
+  $("#copiaArchivo").onchange = async e => {
+    const f = e.target.files[0]; e.target.value = "";
+    if (f && copiaAplicar(await f.text())) setTimeout(() => location.reload(), 900);
+  };
+}
+
+// G4: artistas que se siguen (en este navegador): nombre normalizado → nombre
+let SIGUIENDO = local.get("siguiendo", {});
+const sigue = a => !!SIGUIENDO[norm(a)];
+function alternarSeguir(a) {
+  if (sigue(a)) delete SIGUIENDO[norm(a)]; else SIGUIENDO[norm(a)] = a;
+  local.set("siguiendo", SIGUIENDO); MIS_ARTISTAS = null;
+}
+const botonSeguir = (a, id = "") => `<button class="b-seguir"${id ? ` id="${id}"` : ""} data-seguir="${esc(a)}" aria-pressed="${sigue(a)}">${t(sigue(a) ? "artista.siguiendo" : "artista.seguir")}</button>`;
+// D1: la página del artista (todos sus discos, sin límite de fechas)
+let FOCO_NOMBRE = false;
+// N9.94 (F7): el cambio de pantalla (sección, artista, «atrás») es un fundido de 140 ms en lugar de un corte; sin navegador compatible, con «menos movimiento» o
+// bajo automatización (donde el repintado asíncrono estorba a las pruebas; una prueba concreta lo activa con window.__VT) se hace al instante, como siempre.
+function conTransicion(fn) {
+  const ok = document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches && (!navigator.webdriver || window.__VT);
+  if (!ok) { fn(); return; }
+  try { document.startViewTransition(fn); } catch (e) { fn(); }
+}
+function irArtista(nombre) {
+  nuevoPaso();
+  Object.assign(estado, { familia: "todas", subs: new Set(), desde: "", hasta: "", q: "", sello: "", milista: false, destacados: false,
+    orden: "fecha", tandas: 1, artista: nombre, notaMin: 0, conResenas: false, misArtistas: false,
+    discoTipo: "todos", discoOrden: "nuevo", discoQ: "", discografiaEntera: "" });
+  FOCO_NOMBRE = true;           // N9.88 (A1): al entrar, el foco va al nombre del artista
+  conTransicion(() => { actualizar(); window.scrollTo({ top: 0 }); });
+}
+// ------------------------------------------------------------ W9: secciones y páginas (docs/ux-navegacion.md)
+// Novedades · Lo mejor · Próximos · Mi música, en una barra siempre a la vista (X1); cada cambio de sección o de
+// página deja un paso en el historial, para que «Atrás» vuelva a donde se estaba (X6).
+const seccionActual = () => estado.milista ? "mia" : estado.orden === "mejor" ? "mejor" : estado.orden === "calendario" ? "proximos" : "novedades";
+let PASOS = 0;                  // pasos propios en el historial (para saber si «←» puede volver atrás)
+function nuevoPaso() { history.pushState({ app: ++PASOS }, "", location.pathname + location.search); }
+function irSeccion(s) {
+  if ($("#ficha").open) { FICHA_EN_HISTORIAL = false; $("#ficha").close(); }
+  nuevoPaso();
+  Object.assign(estado, { artista: "", q: "", milista: s === "mia", tandas: 1 });
+  $("#q").value = "";
+  if (s === "mejor") { estado.orden = "mejor"; if (!estado.anio) estado.anio = anioPorDefecto(); }
+  else if (s === "proximos") estado.orden = "calendario";
+  else if (estado.orden === "mejor" || estado.orden === "calendario") estado.orden = "fecha";
+  if (s === "novedades" && !estado.desde) estado.desde = restarMeses(HOY, 5);
+  conTransicion(() => { actualizar(); window.scrollTo({ top: 0 }); });
+}
+function pintarSecciones() {
+  const s = seccionActual();
+  document.querySelectorAll("#secciones [data-destino]").forEach(b => {
+    if (b.dataset.destino === s && !estado.artista && !estado.generos) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+  // el artista es una página: barra con «←» y su nombre en lugar de familias, fechas y filtros aplicados (X4)
+  const pagina = !!estado.artista;
+  $("#paginaBarra").hidden = !pagina;
+  $("#abrirFiltros").hidden = pagina;          // en la página del artista los filtros no hacen nada
+  $("#familias").hidden = pagina;
+  if (pagina) $("#tituloPagina").textContent = estado.artista;
+  // N9.88 (A4): en la página del artista el nombre grande es el único h1; la marca deja de serlo
+  const marca = $(".marca"); if (marca) { if (pagina) marca.setAttribute("role", "presentation"); else marca.removeAttribute("role"); }
+  // título de la pestaña: la sección o la página (X8)
+  const nombre = pagina ? estado.artista : { novedades: t("nav.novedades"), mejor: t("nav.mejor"), proximos: t("nav.proximos"), mia: t("nav.mia") }[s];
+  document.title = `${nombre} · ${t("marca")}`;
+}
+
+// E4 / D2: nombre del país en el idioma de la web (código ISO de MusicBrainz)
+const idxMedio = id => (DATOS.medios || []).findIndex(m => m.id === id);
+function nombrePais(c) {
+  const k = "pais." + c; if (TEXTOS[k]) return TEXTOS[k];            // códigos que no son un país (XW = mundial, XE = Europa)
+  try { return new Intl.DisplayNames([LANG], { type: "region" }).of(c) || c; } catch (e) { return c; }
+}
+// E4: filtro por país del artista (con su número de discos, de lo que se ve sin ese filtro)
+function pintarPaises() {
+  const cuenta = {};
+  for (const d of DATOS.discos) if (d.pais && pasa(d, "pais")) cuenta[d.pais] = (cuenta[d.pais] || 0) + 1;
+  const paises = Object.keys(cuenta).map(c => [c, nombrePais(c)]).sort((a, b) => a[1].localeCompare(b[1], LANG));
+  $("#fPais").closest("section").hidden = !paises.length && !estado.pais;        // sin datos de país, sin filtro
+  $("#fPais").innerHTML = `<option value="">${t("panel.pais_todos")}</option>` + paises.map(([c, n]) =>
+    `<option value="${c}"${c === estado.pais ? " selected" : ""}>${esc(n)} (${FMT.num.format(cuenta[c])})</option>`).join("");
+}
+// N9.62: filtro «Reseñado por» (los medios con más reseñas; la lista viene en DATOS.medios y cada disco lleva los números de los suyos)
+function pintarMedios() {
+  const cuenta = {};
+  for (const d of DATOS.discos) if (d.medios && pasa(d, "medio")) for (const i of d.medios) cuenta[i] = (cuenta[i] || 0) + 1;
+  const ms = (DATOS.medios || []).map((m, i) => [m, i]);
+  $("#fMedio").closest("section").hidden = !ms.length;
+  $("#fMedio").innerHTML = `<option value="">${t("panel.medio_todos")}</option>` + ms.map(([m, i]) =>
+    `<option value="${m.id}"${m.id === estado.medio ? " selected" : ""}>${esc(m.n)} (${FMT.num.format(cuenta[i] || 0)})</option>`).join("");
+}
+// C6: cada disco guardado tiene sus estados: escuchar luego, escuchado, favorito (como New Music Tracker)
+const ESTADOS = ["luego", "fav", "escuchado"];
+for (const x of Object.values(MI_LISTA)) if (!x.e) x.e = { luego: 1 };      // los guardados antes: "escuchar luego"
+let VISTA = local.get("vista", "rejilla");
+
+// ------------------------------------------------------------ idiomas (textos en site/i18n/<idioma>.json)
+// Los idiomas los pone web.py en <html data-idiomas> (data/config.yaml → web.idiomas). Añadir un idioma =
+// un archivo más en site/i18n/ y nombre_xx / descripcion_xx en la taxonomía (si faltan, se usa el principal).
+const IDIOMAS = (document.documentElement.dataset.idiomas || "es").split(/\s+/).filter(Boolean);
+let LANG = IDIOMAS[0], TEXTOS = {}, FMT = {};
+const CACHE_TEXTOS = {};
+function idiomaInicial() {
+  const p = new URLSearchParams(location.search).get("lang");
+  if (IDIOMAS.includes(p)) return p;                                    // enlace con ?lang=en
+  const g = local.get("idioma", null);
+  if (IDIOMAS.includes(g)) return g;                                    // la elección guardada
+  for (const l of navigator.languages || [navigator.language || ""]) {  // el idioma del móvil
+    const c = String(l).slice(0, 2).toLowerCase();
+    if (IDIOMAS.includes(c)) return c;
+  }
+  const def = document.documentElement.dataset.defecto;
+  return IDIOMAS.includes(def) ? def : IDIOMAS[0];
+}
+async function cargarIdioma(l) {
+  if (!CACHE_TEXTOS[l]) CACHE_TEXTOS[l] = await fetch(`i18n/${l}.json`).then(r => r.ok ? r.json() : null).catch(() => null);
+  if (!CACHE_TEXTOS[l]) { delete CACHE_TEXTOS[l]; if (l !== IDIOMAS[0]) return cargarIdioma(IDIOMAS[0]); }
+  LANG = l; TEXTOS = CACHE_TEXTOS[l] || {};
+  const z = { timeZone: "UTC" };
+  FMT = {
+    larga: new Intl.DateTimeFormat(LANG, { ...z, day: "numeric", month: "short", year: "numeric" }),
+    corta: new Intl.DateTimeFormat(LANG, { ...z, day: "numeric", month: "short" }),
+    mes: new Intl.DateTimeFormat(LANG, { ...z, month: "short", year: "numeric" }),
+    mesLargo: new Intl.DateTimeFormat(LANG, { ...z, month: "long" }),
+    mesAnio: new Intl.DateTimeFormat(LANG, { ...z, month: "long", year: "numeric" }),
+    diaSemana: new Intl.DateTimeFormat(LANG, { ...z, weekday: "narrow" }),
+    diaLargo: new Intl.DateTimeFormat(LANG, { ...z, weekday: "long", day: "numeric", month: "long" }),
+    diaCorto: new Intl.DateTimeFormat(LANG, { ...z, weekday: "short", day: "numeric" }),
+    nota: new Intl.NumberFormat(LANG, { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+    num: new Intl.NumberFormat(LANG),
+    plural: new Intl.PluralRules(LANG),
+  };
+}
+// Texto de la interfaz: t("resenas.n", { n: 3 }) → "3 reseñas" / "3 reviews" (con plural y números del idioma).
+function t(clave, v = {}) {
+  let s = TEXTOS[clave];
+  if (s == null) return clave;
+  if (typeof s === "object") s = s[FMT.plural.select(v.n ?? 0)] ?? s.other;
+  return s.replace(/\{(\w+)\}/g, (m, k) => k in v ? (typeof v[k] === "number" ? FMT.num.format(v[k]) : String(v[k])) : m);
+}
+// Nombre de la taxonomía (familia, grupo, subgénero) en el idioma elegido; si no está traducido, el principal.
+const tx = (o, campo) => o?.i18n?.[LANG]?.[campo] || o?.[campo] || "";
+const nombreSub = id => tx(SUB[id], "nombre") || id;
+const nota1 = n => FMT.nota.format(Math.round(n * 10) / 10);
+function aplicarTextos() {
+  document.documentElement.lang = LANG;
+  document.documentElement.classList.remove("espera-idioma");      // X15: ya hay textos en el idioma de quien entra
+  document.title = t("meta.titulo");
+  document.querySelector('meta[name="description"]')?.setAttribute("content", t("meta.descripcion"));
+  document.querySelectorAll("[data-i18n]").forEach(e => { e.textContent = t(e.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-attr]").forEach(e => e.dataset.i18nAttr.split(";").forEach(par => {
+    const [a, k] = par.split("="); e.setAttribute(a, t(k));
+  }));
+  const sel = $("#idioma");
+  if (sel) { sel.innerHTML = IDIOMAS.map(l => `<option value="${l}" lang="${l}">${l.toUpperCase()}</option>`).join(""); sel.value = LANG; }
+  if (DATOS) {
+    $("#actualizado").textContent = t("pie.actualizado", { n: DATOS.total ?? DATOS.discos.length, fecha: fechaLarga(DATOS.actualizado) });
+    // N4.21: las cifras de la base (fuentes y listas anuales), solo si el índice las trae
+    if (DATOS.cifras) $("#actualizado").textContent += " · " + t("pie.cifras", { fuentes: FMT.num.format(DATOS.cifras.fuentes), listas: FMT.num.format(DATOS.cifras.listas) });
+  }
+}
+
+// ------------------------------------------------------------ utilidades
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+// igual que scraper.util.normalizar (la clave con la que el servidor guarda los alias de cada subgénero)
+const claveEtiqueta = s => norm(s).replace(/[&+]/g, " and ").replace(/['’`]/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/^(the|a|an) /, "").replace(/\s+/g, " ").trim();
+const enc = encodeURIComponent;
+const comoFecha = iso => new Date(iso.slice(0, 10) + "T12:00:00Z");
+function fechaLarga(iso, exacta = true) {
+  return exacta ? FMT.larga.format(comoFecha(iso)) : t("fecha.aprox", { mes: FMT.mes.format(comoFecha(iso)) });
+}
+// N9.28: antigüedad relativa respecto a la fecha de los datos («hace 4 d»); la fecha completa se sigue mostrando
+function haceCuanto(iso) {
+  const dias = Math.round((comoFecha(HOY) - comoFecha(iso)) / 864e5);
+  if (!(dias >= 0)) return "";
+  return dias < 1 ? t("hace.hoy") : dias < 31 ? t("hace.dias", { n: dias }) : dias < 365 ? t(dias < 60 ? "hace.mes" : "hace.meses", { n: Math.floor(dias / 30) }) : t(dias < 730 ? "hace.anio" : "hace.anios", { n: Math.floor(dias / 365) });
+}
+function lunes(iso) {
+  const d = new Date(iso + "T12:00:00Z");
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  return d.toISOString().slice(0, 10);
+}
+function restarMeses(iso, n) {
+  const d = new Date(iso + "T12:00:00Z");
+  d.setUTCMonth(d.getUTCMonth() - n);
+  return d.toISOString().slice(0, 10);
+}
+function color(texto) {
+  let h = 0;
+  for (const c of texto) h = (h * 31 + c.charCodeAt(0)) % 360;
+  return `linear-gradient(135deg, hsl(${h} 45% 38%), hsl(${(h + 40) % 360} 50% 26%))`;
+}
+// Anchos en pantalla de la portada de una tarjeta (rejilla de styles.css). Debe coincidir con scraper/web.py.
+const TAMANOS = "(min-width: 900px) 240px, (min-width: 820px) 23vw, (min-width: 560px) 31vw, 46vw";
+// N9.95: la portada grande de la ficha (600 px) en webp cuando el servicio la sirve (Deezer: 47 KB frente a 86 KB en jpg, medido); si falla, vuelve a la jpg (portadaFallida)
+// 19-dic: en pantallas de alta densidad (móviles: 412 px × 2,6 = 1.070 px) 600 px se ve borroso; allí se pide la de 1.000 px (también webp)
+const urlGrande = u => { const lado = (window.devicePixelRatio || 1) >= 2 ? "1000" : "600";
+  return (u || "").replace("/1000x1000-", `/${lado}x${lado}-`).replace(new RegExp(`(dzcdn\\.net/.*/${lado}x${lado}-[^/]*)\\.jpg$`), "$1.webp"); };
+function portadaHTML(d, grande = false, tamanos = TAMANOS) {
+  const vacia = `<div class="vacia" aria-hidden="true"></div>`;     // sin portada: marcador neutro, sin texto
+  const url = grande ? (imagenPermitida(d.portada_grande) || d.portada) : d.portada;
+  const alt = d.portada_alt ? ` data-alt="${esc(d.portada_alt)}"` : "";
+  const juego = grande ? null : srcsetPortada(url);
+  const srcset = juego ? ` srcset="${esc(juego)}" sizes="${tamanos}"` : "";
+  const prioritaria = grande || PRIORITARIAS > 0;
+  if (!grande && PRIORITARIAS > 0) PRIORITARIAS--;
+  const carga = prioritaria ? ' loading="eager" fetchpriority="high"' : "";   // la de la ficha nunca es perezosa: es lo primero que se mira
+  if (grande && url && d.portada && url !== d.portada) {
+    // ficha (N9.94, F5): la portada «base» es EXACTAMENTE la que ya se ve en el listado (misma dirección, ya en la caché: sale pintada en el primer
+    // fotograma); la grande (600 px) se pide detrás y entra con un fundido cuando está descodificada, no por franjas
+    const g = urlGrande(url);
+    const lista = document.querySelector(`#contenido [data-id="${CSS.escape(d.id)}"] .portada img`);
+    const base = lista && lista.complete && lista.naturalWidth > 0 && lista.currentSrc ? lista.currentSrc : portadaMediana(d.portada);
+    return `${vacia}<img class="base" src="${esc(base)}" alt="" decoding="${base === lista?.currentSrc ? "sync" : "async"}"><img class="grande" src="${esc(g)}"${alt} alt="" decoding="async" fetchpriority="high" onload="portadaLista(this)" onerror="portadaFallida(this)">`;
+  }
+  if (!url) return vacia;
+  // N9.94 (F6): las portadas que no están en la primera pantalla no llevan «src»: las pide el cargador (más abajo) solo si se quedan a la vista
+  if (!prioritaria) return `${vacia}<img data-src="${esc(url)}"${juego ? ` data-srcset="${esc(juego)}" sizes="${tamanos}"` : ""}${alt} alt="" decoding="async" onerror="portadaFallida(this)">`;
+  return `${vacia}<img src="${esc(url)}"${srcset}${alt} alt=""${carga} decoding="async" onerror="portadaFallida(this)">`;
+}
+// la versión mediana (≥ 350 px) del juego de imágenes de una portada: la que se usa cuando no hay otra ya descargada
+function portadaMediana(url) {
+  const juego = srcsetPortada(url); if (!juego) return url;
+  const c = juego.split(", ").map(x => { const [u, w] = x.split(" "); return [u, parseInt(w)]; }).sort((a, b) => a[1] - b[1]);
+  return (c.find(x => x[1] >= 350) || c[c.length - 1])[0];
+}
+// la portada grande de la ficha entra cuando está descodificada (sin pintarse por franjas)
+function portadaLista(img) { img.decode().then(() => img.classList.add("lista"), () => img.classList.add("lista")); }
+window.portadaLista = portadaLista;
+// N9.102-4.2 (W2): solo se piden portadas de una lista cerrada de hosts (data/presupuesto_rendimiento.yaml → imagen_hosts; scraper/web.py la escribe en el índice como
+// `hosts_imagen`) o copias propias (img/…). Una portada de revista sin copia (americana-uk.com llegó a pesar 836 KB) no se pide: el disco sale con el marcador neutro.
+// El respaldo es solo para un índice antiguo sin la lista; tests/test_hosts_imagen.py comprueba que coincide con el yaml.
+const HOSTS_IMAGEN_RESPALDO = ["cdn-images.dzcdn.net", "coverartarchive.org", ".bcbits.com", ".mzstatic.com"];
+function imagenPermitida(u) {
+  if (!u || !/^https?:\/\//i.test(u)) return u || null;
+  let h = ""; try { h = new URL(u).hostname.toLowerCase(); } catch (e) { return null; }
+  return (DATOS?.hosts_imagen || HOSTS_IMAGEN_RESPALDO).some(x => x.startsWith(".") ? h.endsWith(x) : h === x) ? u : null;
+}
+// Portada abreviada en el índice ("caa:<id>", "dz:<id>"): debe coincidir con compactar_portada() de scraper/web.py.
+function expandirPortada(u) {
+  if (!u) return u;
+  if (u.startsWith("caa:")) return `https://coverartarchive.org/release-group/${u.slice(4)}/front-250`;
+  if (u.startsWith("dz:")) return `https://cdn-images.dzcdn.net/images/cover/${u.slice(3)}/250x250-000000-80-0-0.jpg`;
+  return u;
+}
+// La misma portada al doble de tamaño (pantallas de alta densidad), según el servicio que la sirve.
+// Las versiones de la portada con su ancho (el navegador elige la que necesita). Debe coincidir con srcset_portada().
+function srcsetPortada(url) {
+  if (!url) return null;
+  if (url.includes("coverartarchive.org") && url.endsWith("front-250")) return `${url} 250w, ${url.slice(0, -3)}500 500w`;
+  if (url.includes("dzcdn.net") && url.includes("/250x250-")) return [250, 350, 500].map(n => `${url.replace("/250x250-", `/${n}x${n}-`).replace(/\.jpg$/, ".webp")} ${n}w`).join(", ");   // N9.94 (F6): webp, −46 % de bytes
+  if (url.includes("mzstatic.com") && url.includes("/250x250bb")) return [250, 350, 500].map(n => `${url.replace("/250x250bb", `/${n}x${n}bb`)} ${n}w`).join(", ");
+  if (/bcbits\.com\/img\/.*_2\.(jpg|png)$/.test(url)) return `${url} 350w, ${url.replace(/_2\.(jpg|png)$/, "_16.$1")} 700w`;
+  return null;
+}
+// Transforma "viejo" en "nuevo" conservando los nodos que coinciden (U10): la portada que ya venía escrita en la
+// página sigue siendo la misma imagen y no se vuelve a pintar ni a descargar.
+function fusionar(viejo, nuevo) {
+  // N9.94 (F6): una imagen de la previa que ya lleva su «src» y que la pantalla final deja para el cargador (data-src igual) se queda tal cual: no vuelve a gris
+  if (viejo.tagName === "IMG" && nuevo.dataset?.src && viejo.getAttribute("src") === nuevo.dataset.src) {
+    for (const a of ["onerror", "data-alt", "sizes"]) if (nuevo.hasAttribute(a) && !viejo.hasAttribute(a)) viejo.setAttribute(a, nuevo.getAttribute(a));
+    viejo.removeAttribute("loading"); return;
+  }
+  // (data-previa se queda: marca las que venían en la página)
+  for (const a of [...viejo.attributes]) if (!nuevo.hasAttribute(a.name) && a.name !== "data-previa") viejo.removeAttribute(a.name);
+  for (const a of nuevo.attributes) if (viejo.getAttribute(a.name) !== a.value) viejo.setAttribute(a.name, a.value);
+  const utiles = x => [...x.childNodes].filter(c => c.nodeType === 1 || c.textContent.trim());
+  const v = utiles(viejo), n = utiles(nuevo);
+  for (const c of [...viejo.childNodes]) if (!v.includes(c)) c.remove();
+  n.forEach((c, i) => {
+    const w = v[i];
+    if (!w) viejo.appendChild(c);
+    else if (c.nodeType === 1 && w.nodeType === 1 && c.tagName === w.tagName) {
+      // una tarjeta de OTRO disco no se aprovecha: la portada vieja se vería con el título nuevo hasta cargar la nueva
+      if (c.dataset?.id && w.dataset?.id && c.dataset.id !== w.dataset.id) w.replaceWith(c); else fusionar(w, c);
+    }
+    else if (c.nodeType === 3 && w.nodeType === 3) { if (w.data !== c.data) w.data = c.data; }
+    else w.replaceWith(c);
+  });
+  for (const c of v.slice(n.length)) c.remove();
+}
+
+// portada que no carga: primero la versión jpg (si falló la webp), luego la alternativa (Deezer) y, si tampoco, queda el fondo con el nombre
+function portadaFallida(img) {
+  const actual = img.currentSrc || img.src || "";
+  if (/\/\d+x\d+-000000-80-0-0\.webp$/.test(actual) && !img.dataset.jpg) {       // N9.94: la webp no está: la jpg de siempre (la grande de la ficha, a su tamaño)
+    img.dataset.jpg = "1"; img.removeAttribute("srcset");
+    img.src = img.classList.contains("grande") ? actual.replace(/\.webp$/, ".jpg") : actual.replace(/\/\d+x\d+-000000-80-0-0\.webp$/, "/250x250-000000-80-0-0.jpg"); return;
+  }
+  const alt = img.dataset.alt;
+  if (alt && img.src !== alt) { img.removeAttribute("data-alt"); img.removeAttribute("srcset"); img.src = alt; return; }
+  // N9.103-6.5: el índice ya no lleva la portada de respaldo; está en el fichero del disco (data/d/<id>.json) y se pide solo cuando la principal falla
+  const id = img.closest("[data-id]")?.dataset.id;
+  if (id && !img.dataset.respaldo && typeof datosDisco === "function") {
+    img.dataset.respaldo = "1";
+    datosDisco(id).then(x => { const r = imagenPermitida(expandirPortada(x?.f?.portada_alt)); if (r && r !== img.src && img.isConnected) { img.removeAttribute("srcset"); img.src = r; } else img.remove(); }, () => img.remove());
+    return;
+  }
+  img.remove();
+}
+window.portadaFallida = portadaFallida;

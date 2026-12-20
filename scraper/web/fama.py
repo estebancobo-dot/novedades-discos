@@ -1,0 +1,73 @@
+"""Fama de 0 a 100 de cada disco y puntos de la tarjeta (1 a 5)."""
+from __future__ import annotations
+
+
+
+
+def senales_fama(d: dict, fama_art: dict, popularidad: dict) -> dict:
+    """Lo que dice lo conocido que es un disco (4-dic): seguidores del artista en Deezer, oyentes del artista y del
+    disco en ListenBrainz, reseñas de prensa, listas de fin de año y si tiene artículo en Wikipedia."""
+    mb = (d.get("mbid_artistas") or [None])[0]
+    dz = (fama_art.get("dz_disco") or {}).get(str((d.get("deezer") or {}).get("id")))
+    return {"fans": ((fama_art.get("dz") or {}).get(str(dz)) or {}).get("fans") or 0,
+            "oyentes_artista": (fama_art.get("lb") or {}).get(mb) or 0,
+            "oyentes_disco": (popularidad.get(d.get("mbid")) or {}).get("oyentes") or 0,
+            "resenas": len(d.get("resenas", [])),
+            "listas": len(d.get("listas_anuales") or []),
+            "wikipedia": 1 if d.get("wikipedia") else 0}
+
+
+def compartir_fama_artista(senales: dict, artistas: dict) -> None:
+    """Lo conocido que es un artista vale para todos sus discos: si uno no se encontró en Deezer ni en MusicBrainz
+    (p. ej. Miranda Lambert – Songline, aún sin ficha), toma los seguidores y oyentes de otro disco del mismo artista."""
+    from ..util import clave_nombre
+    mejor = {}
+    for i, v in senales.items():
+        k = clave_nombre(artistas.get(i) or "")
+        m = mejor.setdefault(k, {"fans": 0, "oyentes_artista": 0})
+        m["fans"], m["oyentes_artista"] = max(m["fans"], v["fans"]), max(m["oyentes_artista"], v["oyentes_artista"])
+    for i, v in senales.items():
+        m = mejor.get(clave_nombre(artistas.get(i) or ""))
+        if m:
+            v["fans"], v["oyentes_artista"] = max(v["fans"], m["fans"]), max(v["oyentes_artista"], m["oyentes_artista"])
+
+
+PESOS_FAMA = {"artista": 3, "disco": 1, "resenas": 2, "listas": 1, "wikipedia": 1}
+
+
+def fama(senales: dict, pesos: dict | None = None) -> dict:
+    """Fama de 0 a 100 de cada disco: cada señal se pasa a su posición entre todos los discos (0 = el que menos,
+    1 = el que más; sin dato = 0) y se suman con los pesos de data/config.yaml (web.fama.pesos). Del artista cuenta
+    la mejor de sus dos medidas (Deezer o ListenBrainz): cada una tiene un público distinto (el country comercial
+    está en Deezer y casi nada en ListenBrainz)."""
+    import bisect
+    pesos = {**PESOS_FAMA, **(pesos or {})}
+    claves = ["fans", "oyentes_artista", "oyentes_disco", "resenas", "listas", "wikipedia"]
+    ordenados = {k: sorted(v[k] for v in senales.values()) for k in claves}
+    n = len(senales) or 1
+
+    def pos(k, v):
+        return bisect.bisect_left(ordenados[k], v) / n if v else 0.0
+
+    total = sum(pesos.values()) or 1
+    res = {}
+    for i, v in senales.items():
+        p = {"artista": max(pos("fans", v["fans"]), pos("oyentes_artista", v["oyentes_artista"])),
+             "disco": pos("oyentes_disco", v["oyentes_disco"]), "resenas": pos("resenas", v["resenas"]),
+             "listas": pos("listas", v["listas"]), "wikipedia": float(v["wikipedia"])}
+        res[i] = round(100 * sum(pesos[k] * p[k] for k in pesos if k in p) / total)
+    return res
+
+
+def cortes_fama(famas: dict, niveles: dict) -> list[int]:
+    """La fama mínima de cada nivel de puntos, del 2 al 5 (la web calcula los puntos con ellos: así el índice no
+    lleva los dos números)."""
+    return [min((famas[k] for k, n in niveles.items() if n >= nivel), default=101) for nivel in (2, 3, 4, 5)]
+
+
+def interes(famas: dict) -> dict:
+    """Los puntos de la tarjeta (1 a 5): la fama del disco por quintiles (el 20 % más conocido tiene 5)."""
+    import bisect
+    orden = sorted(famas.values())
+    n = len(orden) or 1
+    return {k: min(5, 1 + int(5 * bisect.bisect_left(orden, v) / n)) for k, v in famas.items()}

@@ -14,6 +14,12 @@ def ruta(rel: str) -> str:
     return os.path.join(RAIZ, rel)
 
 
+def codigo_web() -> str:
+    """N9.110: el código de la web (site/js/*.js, en el orden en que lo carga index.html) como un solo texto; lo leen la validación y las pruebas."""
+    import glob
+    return "\n".join(open(f, encoding="utf-8").read() for f in sorted(glob.glob(ruta("site/js/*.js"))))
+
+
 def cargar_yaml(rel: str):
     with open(ruta(rel), encoding="utf-8") as f:
         return yaml.safe_load(f)

@@ -51,9 +51,15 @@ function INSTRUMENTO() {
   const nuevas = ns => { for (const n of ns) { if (n.nodeType !== 1) continue; for (const im of (n.tagName === 'IMG' ? [n] : n.querySelectorAll('img'))) {
     if (im.__v) continue; im.__v = 1; const k = clave(im); if (!k) continue; const ant = VISTAS.get(k); if (ant && !ant.isConnected) { F.rec++; (F.recK ||= []).push(k.slice(0, 70)); } VISTAS.set(k, im); } } };
   new MutationObserver(ms => { for (const m of ms) nuevas(m.addedNodes); }).observe(document, { childList: true, subtree: true });
+  // diagnóstico del CLS: qué elementos cambian de alto después de pintarse (se imprime solo si hay saltos)
+  F.altos = []; const ALT = new Map(); let nobs = 0;
+  const RO = new ResizeObserver(es => { for (const e of es) { const h = Math.round(e.contentRect.height), ant = ALT.get(e.target); ALT.set(e.target, h); if (ant != null && Math.abs(h - ant) >= 2 && F.altos.length < 40) F.altos.push({ t: Math.round(performance.now()), el: (e.target.nodeName + '.' + String(e.target.className).slice(0, 40) + '#' + e.target.id).slice(0, 70), de: ant, a: h }); } });
+  const VISTOS = new WeakSet(); const tarjetasObs = () => { for (const e of document.querySelectorAll('.rejilla > .tarjeta:nth-child(-n+4), .rejilla > .tarjeta:nth-child(-n+4) .t-img, .rejilla > .tarjeta:nth-child(-n+4) .t-texto, .rejilla > .tarjeta:nth-child(-n+4) .t-texto > *')) if (!VISTOS.has(e)) { VISTOS.add(e); RO.observe(e); } };
+  new MutationObserver(() => tarjetasObs()).observe(document, { childList: true, subtree: true });
+  new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) { if (n.nodeType !== 1 || nobs > 600) continue; nobs++; RO.observe(n); for (const c of n.children || []) { if (nobs > 600) break; nobs++; RO.observe(c); } } }).observe(document, { childList: true, subtree: true });
   try { new PerformanceObserver(l => { for (const e of l.getEntries()) if (e.name === 'first-contentful-paint') F.fcp = e.startTime; }).observe({ type: 'paint', buffered: true }); } catch (e) {}
   try { new PerformanceObserver(l => { for (const e of l.getEntries()) F.lcp = e.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true }); } catch (e) {}
-  try { new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) F.cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); } catch (e) {}
+  try { new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) { F.cls += e.value; (F.shifts ||= []).push({ v: +e.value.toFixed(4), t: Math.round(e.startTime), n: (e.sources || []).slice(0, 3).map(x => (x.node ? (x.node.nodeName + '.' + (x.node.className || '') + '#' + (x.node.id || '')).slice(0, 60) : '?') + ' ' + JSON.stringify([x.previousRect && Math.round(x.previousRect.y), x.currentRect && Math.round(x.currentRect.y), x.currentRect && Math.round(x.currentRect.height)])) }); } }).observe({ type: 'layout-shift', buffered: true }); } catch (e) {}
   try { new PerformanceObserver(l => { for (const e of l.getEntries()) { F.loaf.push(Math.round(e.duration)); F.loafMax = Math.max(F.loafMax, e.duration); } }).observe({ type: 'long-animation-frame', buffered: true }); } catch (e) {}
   try { new PerformanceObserver(l => { for (const e of l.getEntries()) if (e.interactionId) F.evMax = Math.max(F.evMax, e.duration); }).observe({ type: 'event', durationThreshold: 16, buffered: true }); } catch (e) {}
   // cobertura de portadas: de las tarjetas con portada que se ven, cuántas están pintadas; rotas = imagen que falló (el icono de «imagen rota»)
@@ -130,7 +136,7 @@ function analizar(frames) {
     return { ctx, p, c, cov };
   }
   const listo = (p, n = 20) => p.waitForFunction(m => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelectorAll('#contenido .tarjeta').length >= m, n, { timeout: 90000 });
-  const recoger = async p => { const f = await p.evaluate(() => ({ frames: __f.frames.slice(), rec: __f.rec, recK: __f.recK, loafMax: __f.loafMax, cls: __f.cls, lcp: __f.lcp, fcp: __f.fcp, ev: __f.evMax, ficha: __f.ficha })); return { ...f, ...analizar(f.frames) }; };
+  const recoger = async p => { const f = await p.evaluate(() => ({ frames: __f.frames.slice(), rec: __f.rec, recK: __f.recK, loafMax: __f.loafMax, cls: __f.cls, shifts: __f.shifts || [], altos: __f.altos || [], lcp: __f.lcp, fcp: __f.fcp, ev: __f.evMax, ficha: __f.ficha })); return { ...f, ...analizar(f.frames) }; };
 
   const corridas = { carga_fria: [], recarga: [], navegacion: [], scroll_rapido: [], scroll_normal: [], nodos: [], buscador: [] };
   for (let k = 0; k < VECES; k++) {
@@ -214,6 +220,7 @@ function analizar(frames) {
   const E = R.escenarios;
   for (const [nombre, xs] of [['carga_fria', cf], ['recarga', rc]]) E[nombre] = { lcp_ms: Math.round(M(xs, 'lcp')), listo_ms: M(xs, 'listo_ms'), cls_milli: Math.round(1000 * M(xs, 'cls')), loaf_max_ms: Math.round(M(xs, 'loafMax')),
     rotas_visibles: X(xs, 'rotas'), destellos: X(xs, 'destellos'), salto_primera_tarjeta_px: X(xs, 'saltoMax'), pasos_de_pintado: X(xs, 'pasos'), imagenes_recreadas: X(xs, 'rec'), portadas_pedidas: M(xs, 'portadas'), portadas_kb: M(xs, 'portadas_kb') };
+  for (const [nombre, xs] of [['carga_fria', cf], ['recarga', rc]]) if (xs[0] && xs[0].shifts && xs[0].shifts.length) console.error('CLS ' + nombre + ': ' + JSON.stringify(xs[0].shifts) + ' ALTOS ' + JSON.stringify(xs[0].altos));
   E.navegacion = { ficha_portada_pintada_ms: M(nv, 'ficha_portada_pintada_ms'), ficha_fotogramas_vacios: X(nv, 'ficha_fotogramas_vacios'), ficha_recreadas: X(nv, 'ficha_recreadas'),
     cerrar_recreadas: X(nv, 'cerrar_recreadas'), cerrar_destellos: X(nv, 'cerrar_destellos'), cerrar_salto_y_px: X(nv, 'cerrar_salto_y_px'), cerrar_repintados: X(nv, 'cerrar_repintados'), cerrar_loaf_ms: M(nv, 'cerrar_loaf_ms'), artista_loaf_ms: M(nv, 'artista_loaf_ms'),
     volver_recreadas: X(nv, 'volver_recreadas'), volver_destellos: X(nv, 'volver_destellos'), volver_loaf_ms: M(nv, 'volver_loaf_ms'), volver_rotas: X(nv, 'volver_rotas'), evento_max_ms: M(nv, 'evento_max_ms') };

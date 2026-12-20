@@ -1,0 +1,125 @@
+"""Portadas: hosts permitidos, copias propias, abreviaturas (caa:/dz:), srcset y registro compacto del índice."""
+from __future__ import annotations
+
+import hashlib
+import os
+import re
+from ..config import cargar_yaml
+from ..portadas import fuente_pequena
+from ..portadas import ruta_propia
+from . import comun
+
+
+def hosts_imagen() -> list[str]:
+    """N9.102-4.2 (W2): hosts de los que se aceptan portadas (data/presupuesto_rendimiento.yaml → imagen_hosts). Una entrada con «.» delante vale para todo el dominio.
+    Sin fichero o sin la clave no se cierra nada (carpetas de prueba)."""
+    try:
+        return [str(h).lower() for h in (cargar_yaml("data/presupuesto_rendimiento.yaml") or {}).get("imagen_hosts") or []]
+    except OSError:
+        return []
+
+
+def portada_permitida(url: str | None, hosts: list[str] | None = None) -> str | None:
+    """La dirección si se puede enseñar tal cual: una copia propia (img/…), una abreviada (dz:, caa:) o de un host de la lista cerrada; si no, None."""
+    if not url:
+        return None
+    hosts = hosts_imagen() if hosts is None else hosts
+    if not hosts or not re.match(r"https?://", url):
+        return url
+    h = (re.match(r"https?://([^/:?#]+)", url) or [None, ""])[1].lower()
+    return url if any(h.endswith(x) if x.startswith(".") else h == x for x in hosts) else None
+
+
+def _portadas(url: str | None, deezer: dict | None) -> tuple[str | None, str | None]:
+    """(pequeña, grande). N9.104: si hay copia propia en webp (site/img/p/<hash>.webp, scraper/portadas.py) la pequeña es esa: sale de nuestro dominio."""
+    peq, gra = _portadas_remotas(url, deezer)
+    propia = ruta_propia(fuente_pequena(url, deezer))
+    if propia and os.path.exists(comun.ruta("site/" + propia)):
+        return propia, gra or peq
+    return peq, gra
+
+
+def _portadas_remotas(url: str | None, deezer: dict | None) -> tuple[str | None, str | None]:
+    # Deezer primero si la tiene: su CDN la sirve en un paso; Cover Art Archive encadena redirecciones
+    # (coverartarchive → archive.org → servidor), lo que retrasa la primera imagen (medido con Lighthouse).
+    if deezer and deezer.get("portada"):
+        return deezer["portada"], deezer.get("portada_grande") or deezer["portada"]
+    if not url:
+        return None, None
+    if "coverartarchive.org" in url:
+        m = re.search(r"release-group/([0-9a-f-]{36})/front-250$", url)
+        if m and os.path.exists(comun.ruta(f"site/img/caa/{m.group(1)}.jpg")):       # copia propia (scraper/portadas.py)
+            return f"img/caa/{m.group(1)}.jpg", url.replace("front-250", "front-500")
+        return url, url.replace("front-250", "front-500")
+    m = re.match(r"(https://f\d\.bcbits\.com/img/[a-z]?\d+)_\d+\.(jpg|png)", url)
+    if m:  # Bandcamp: _2 = 350 px, _16 = 700 px
+        return f"{m.group(1)}_2.{m.group(2)}", f"{m.group(1)}_16.{m.group(2)}"
+    if url.startswith("http") and not re.match(r"https://(is\d-ssl\.mzstatic\.com|cdn-images\.dzcdn\.net)/", url):
+        n = hashlib.sha1(url.encode()).hexdigest()[:16]                       # portada de revista copiada (scraper/portadas.py)
+        if os.path.exists(comun.ruta(f"site/img/ext/{n}.jpg")):
+            return f"img/ext/{n}.jpg", f"img/ext/{n}.jpg"
+    return url, url
+
+
+def expandir_portada(u: str | None) -> str | None:
+    """Lo contrario de compactar_portada(): "dz:<id>" / "caa:<id>" → dirección completa. Debe coincidir con expandirPortada() de site/app.js.
+    N9.94 (F1): discos.json lleva las portadas abreviadas y la previa de index.html las escribía tal cual (src="dz:…", que ningún navegador entiende)."""
+    if not u:
+        return u
+    if u.startswith("caa:"):
+        return f"https://coverartarchive.org/release-group/{u[4:]}/front-250"
+    if u.startswith("dz:"):
+        return f"https://cdn-images.dzcdn.net/images/cover/{u[3:]}/250x250-000000-80-0-0.jpg"
+    return u
+
+
+# ------------------------------------------------------------------ índice ligero (U6)
+_RX_CAA = re.compile(r"^https://coverartarchive\.org/release-group/([0-9a-f-]{36})/front-250$")
+
+
+_RX_DZ = re.compile(r"^https://cdn-images\.dzcdn\.net/images/cover/([0-9a-f]{32})/250x250-000000-80-0-0\.jpg$")
+
+
+DEFECTOS_INDICE = {"fecha_exacta": True, "destacado": False, "tipo": "álbum", "listas": [], "nota": None,
+                   "portada_alt": None, "cita": None, "sello": None, "pais": None}
+
+
+def compactar_portada(url: str | None) -> str | None:
+    """Portada abreviada en el índice: "caa:<id>" (Cover Art Archive) o "dz:<id>" (Deezer); la web la reconstruye.
+    Debe coincidir con expandirPortada() de site/app.js."""
+    if not url:
+        return url
+    m = _RX_CAA.match(url) or _RX_DZ.match(url)
+    if not m:
+        return url
+    return ("caa:" if url.startswith("https://coverartarchive") else "dz:") + m.group(1)
+
+
+def compactar(d: dict) -> dict:
+    """El disco en el índice de la web: portadas abreviadas y sin los valores por defecto (los pone la web)."""
+    x = {k: v for k, v in d.items() if not (k in DEFECTOS_INDICE and v == DEFECTOS_INDICE[k])}
+    for k in ("portada", "portada_alt"):
+        if x.get(k):
+            x[k] = compactar_portada(x[k])
+    return x
+
+
+# Anchos en pantalla de la portada de una tarjeta (la rejilla de styles.css: 2, 3 o 4 columnas y, desde 900 px, de
+# unos 190 px). Debe coincidir con TAMANOS de site/app.js.
+TAMANOS_TARJETA = "(min-width: 900px) 240px, (min-width: 820px) 23vw, (min-width: 560px) 31vw, 46vw"
+
+
+def srcset_portada(url: str | None) -> str | None:
+    """Las versiones de la portada con su ancho, para que el navegador elija la que necesita la pantalla (en móvil,
+    una más ligera que la doble). Debe coincidir con srcsetPortada() de site/app.js."""
+    if not url:
+        return None
+    if "coverartarchive.org" in url and url.endswith("front-250"):
+        return f"{url} 250w, {url[:-3]}500 500w"
+    if "dzcdn.net" in url and "/250x250-" in url:
+        # N9.94 (F6): en webp (el mismo servidor la sirve cambiando la extensión): −41 a −46 % de bytes con la misma imagen
+        return ", ".join(f"{url.replace('/250x250-', f'/{n}x{n}-').removesuffix('.jpg')}.webp {n}w" for n in (250, 350, 500))
+    if "mzstatic.com" in url and "/250x250bb" in url:
+        return ", ".join(f"{url.replace('/250x250bb', f'/{n}x{n}bb')} {n}w" for n in (250, 350, 500))
+    m = re.search(r"(bcbits\.com/img/.*)_2\.(jpg|png)$", url)
+    return f"{url} 350w, {url[: m.start()] + m.group(1)}_16.{m.group(2)} 700w" if m else None

@@ -1,0 +1,296 @@
+"use strict";
+// Eventos y arranque (debe ir el último): enlaza la interfaz y pide los datos.
+// Script clásico (no módulo): comparte el ámbito global con los demás de site/js/ (se cargan en este orden desde index.html); N9.110.
+
+// ------------------------------------------------------------ eventos
+function eventos() {
+  // N3.6: al apoyar el dedo (o pasar el ratón) sobre un disco ya se piden su detalle y su portada grande, antes de abrirlo
+  const precargarFicha = e => { const b = e.target.closest?.("[data-id]"); const d = b && POR_ID[b.dataset.id]; if (!d || d._precargado) return; d._precargado = true;
+    if (!d._detalle) cargarDetalle(d).catch(() => {}); const u = urlGrande(d.portada_grande); if (u) new Image().src = u; };
+  $("#contenido").addEventListener("pointerdown", precargarFicha, { passive: true });
+  $("#contenido").addEventListener("mouseover", precargarFicha, { passive: true });
+  $("#contenido").addEventListener("touchstart", precargarFicha, { passive: true });
+  // N9.77: lo mismo con el artista: al acercarse a su nombre (ficha, chips de «parecidos», sugerencias) ya se pide su fichero data/artistas/<clave>.json
+  const precargarArtista = e => { const b = e.target.closest?.("[data-ir-artista],#fichaArtista,[data-migas-artista],[data-artista]"); if (!b) return;
+    const n = b.dataset.irArtista || b.dataset.artista || (b.id === "fichaArtista" || b.hasAttribute("data-migas-artista") ? POR_ID[FICHA_ABIERTA]?.artista : ""); if (n) datosArtista(n); };
+  for (const ev of ["pointerdown", "mouseover", "touchstart"]) { $("#contenido").addEventListener(ev, precargarArtista, { passive: true }); $("#ficha")?.addEventListener(ev, precargarArtista, { passive: true }); }
+  $("#contenido").addEventListener("click", e => {
+    const mc = e.target.closest(".menos-conocidos");
+    if (mc) { const r = mc.nextElementSibling; const tp = r.querySelector(":scope > template"); if (tp) { r.innerHTML = tp.innerHTML; } r.hidden = !r.hidden; mc.setAttribute("aria-expanded", String(!r.hidden)); return; }
+    const v = e.target.closest(".ver-todo");
+    if (v) { e.preventDefault(); Object.assign(estado, JSON.parse(v.dataset.ver), { tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); return; }
+    const ir = e.target.closest("[data-ir-artista]"); if (ir) { irArtista(ir.dataset.irArtista); return; }
+    const x = e.target.closest(".tarjeta, .abre-ficha"); if (x) abrirFicha(x.dataset.id);
+  });
+  $("#q").value = estado.q;
+  $("#q").addEventListener("input", e => {
+    const v = e.target.value;
+    cargarCompleto().then(() => { if ($("#q").value === v) sugerir(v); });
+    clearTimeout(TEMP_Q);
+    TEMP_Q = setTimeout(() => {           // escribir una búsqueda sale de la página del artista (antes la ignoraba)
+      if (estado.artista) { estado.artista = ""; estado.desde = ""; }
+      estado.q = e.target.value.trim(); estado.tandas = 1; actualizar(); }, COMPLETO ? ESPERA_BUSQUEDA_MS : 200);      // N9.102-4.1: con el índice entero ya cargado la búsqueda tarda ~40 ms: se espera menos (medido: 216 → ~140 ms hasta el resultado)
+  });
+  $("#q").addEventListener("keydown", e => {
+    const ul = $("#sugerencias"), ops = [...ul.querySelectorAll("[role=option]")];
+    if (e.key === "Tab") { cerrarSugerencias(); return; }   // N9.24 (WCAG 2.4.11): la lista no tapa lo que recibe el foco al tabular
+    if (ul.hidden || !ops.length) return;
+    const i = ops.findIndex(o => o.getAttribute("aria-selected") === "true");
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      const j = e.key === "ArrowDown" ? (i + 1) % ops.length : (i <= 0 ? ops.length - 1 : i - 1);
+      ops.forEach((o, k) => o.setAttribute("aria-selected", k === j)); $("#q").setAttribute("aria-activedescendant", ops[j].id);
+      ops[j].scrollIntoView({ block: "nearest" });
+    } else if (e.key === "Enter" && i >= 0) { e.preventDefault(); elegirSugerencia(ops[i]); }
+    else if (e.key === "Escape") { e.preventDefault(); cerrarSugerencias(); }
+  });
+  // pulsar una sugerencia sin que el buscador pierda antes el foco (se cerraría la lista)
+  $("#sugerencias").addEventListener("mousedown", e => e.preventDefault());
+  $("#sugerencias").addEventListener("click", e => { const li = e.target.closest("[role=option]"); if (li) elegirSugerencia(li); });
+  $("#q").addEventListener("blur", () => setTimeout(cerrarSugerencias, 150));
+  $("#buscaSub").addEventListener("input", filtrarSubs);
+  const panel = $("#panel");
+  // con el panel abierto la página de detrás no se desplaza (en el móvil, deslizar dentro del panel
+  // movía la lista de fondo y el panel se descolocaba respecto al dedo)
+  // N9.24 (WCAG 2.4.11 y APG): con el panel abierto lo de detrás no recibe el foco (inert) y al cerrar el foco vuelve al botón que lo abrió
+  const detras = () => [...document.body.children].filter(n => n !== panel && !/^(SCRIPT|DIALOG)$/.test(n.tagName) && !n.contains(panel));
+  const abrir = () => { panel.hidden = false; document.documentElement.classList.add("con-panel");
+    detras().forEach(n => n.inert = true);
+    $("#abrirFiltros").setAttribute("aria-expanded", "true"); pintarPanel();
+    if (INICIO_PENDIENTE) cargarInicio().then(() => { if (!$("#panel").hidden) pintarPanel(); });      // N9.95: las cuentas del panel necesitan el inicio
+    $("#cerrarFiltros").focus({ preventScroll: true });
+  };
+  const cerrar = () => { const abierto = !panel.hidden; panel.hidden = true; document.documentElement.classList.remove("con-panel");
+    detras().forEach(n => n.inert = false);
+    $("#abrirFiltros").setAttribute("aria-expanded", "false"); if (abierto && !$("#abrirFiltros").hidden) $("#abrirFiltros").focus({ preventScroll: true }); };
+  $("#abrirFiltros").onclick = abrir;
+  $("#cerrarFiltros").onclick = cerrar;
+  $("#aplicar").onclick = cerrar;
+  panel.addEventListener("click", e => { if (e.target === panel) cerrar(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) cerrar(); });
+  // G4: seguir / dejar de seguir a un artista (en la ficha y en su página); se actualizan todos sus botones
+  document.addEventListener("click", e => {
+    const b = e.target.closest("button[data-seguir]"); if (!b) return;
+    const a = b.dataset.seguir; alternarSeguir(a);
+    document.querySelectorAll("button[data-seguir]").forEach(x => { if (norm(x.dataset.seguir) !== norm(a)) return;
+      x.setAttribute("aria-pressed", sigue(a)); x.textContent = t(sigue(a) ? "artista.siguiendo" : "artista.seguir"); });
+    toast(t(sigue(a) ? "artista.aviso_seguir" : "artista.aviso_dejar", { nombre: a }));
+    if (!$("#ficha").open) pintar();
+  });
+  // U8: con la ficha abierta, las flechas del teclado pasan al disco anterior o siguiente
+  document.addEventListener("keydown", e => {
+    const dlg = $("#ficha");
+    if (!dlg.open || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest?.("input, textarea, select")) return;
+    const b = e.key === "ArrowLeft" ? $("#fAnterior", dlg) : e.key === "ArrowRight" ? $("#fSiguiente", dlg) : null;
+    if (b && !b.disabled) { e.preventDefault(); b.click(); }
+  });
+  $("#subgeneros").addEventListener("click", e => {
+    const i = e.target.closest(".info");
+    if (i) { const s = SUB[i.dataset.info]; const p = $("#subInfo"); p.hidden = false;
+      p.innerHTML = `<b>${esc(tx(s, "nombre"))}:</b> ${esc(tx(s, "descripcion"))}`; return; }
+    const c = e.target.closest(".chip"); if (!c) return;
+    const s = c.dataset.s;
+    estado.subs.has(s) ? estado.subs.delete(s) : estado.subs.add(s);
+    estado.tandas = 1; actualizar();
+  });
+  $("#fDesde").onchange = e => { estado.desde = e.target.value; actualizar(); };
+  $("#fHasta").onchange = e => { estado.hasta = e.target.value; actualizar(); };
+  $("#fSello").onchange = e => { estado.sello = e.target.value.trim(); actualizar(); };
+  $("#limpiar").onclick = () => { estado.subs.clear(); estado.sello = ""; estado.hasta = ""; estado.desde = restarMeses(HOY, 5);
+    estado.notaMin = 0; estado.conResenas = false; estado.misArtistas = false; estado.pais = ""; estado.medio = "";
+    estado.orden = "fecha"; estado.destacados = false; estado.tandas = 1;
+    // «Limpiar» deja la página como al entrar: también la búsqueda, el género de arriba y el artista (antes seguían puestos)
+    estado.q = ""; $("#q").value = ""; estado.familia = "todas"; estado.artista = ""; actualizar(); };
+  // U3: nota mínima y solo con reseñas
+  $("#notaMin").onclick = e => { const b = e.target.closest("button[data-nmin]"); if (!b) return;
+    estado.notaMin = +b.dataset.nmin || 0; estado.tandas = 1; actualizar(); };
+  $("#conResenas").onchange = e => { estado.conResenas = e.target.checked; estado.tandas = 1; actualizar(); };
+  $("#misArtistas").onchange = e => { estado.misArtistas = e.target.checked; estado.tandas = 1; actualizar(); };
+  $("#fPais").onchange = e => { estado.pais = e.target.value; estado.tandas = 1; actualizar(); };
+  $("#fMedio").onchange = e => { estado.medio = e.target.value; estado.tandas = 1; actualizar(); };
+  // U2: quitar un filtro activo desde su etiqueta
+  $("#activos").onclick = e => {
+    const m = e.target.closest("button[data-miga]");
+    if (m) { nuevoPaso(); Object.assign(estado, { generos: true, subs: new Set(), tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); return; }
+    const b = e.target.closest("button[data-quitar]"); if (!b) return;
+    const [tipo, valor] = b.dataset.quitar.split(":");
+    if (tipo === "sub") estado.subs.delete(valor);
+    else if (tipo === "fechas") { estado.desde = restarMeses(HOY, 5); estado.hasta = ""; }
+    else if (tipo === "todo") Object.assign(estado, { familia: "todas", subs: new Set(), sello: "", q: "", destacados: false,
+      notaMin: 0, conResenas: false, misArtistas: false, pais: "", medio: "", desde: restarMeses(HOY, 5), hasta: "" });
+    else if (tipo === "q") { estado.q = ""; $("#q").value = ""; }
+    else if (tipo === "artista") { estado.artista = ""; estado.desde = restarMeses(HOY, 5); }
+    else if (tipo === "familia") estado.familia = "todas";
+    else estado[tipo] = tipo === "notaMin" ? 0 : tipo === "sello" || tipo === "pais" || tipo === "medio" ? "" : false;
+    estado.tandas = 1; actualizar();
+  };
+  $("#contenido").addEventListener("change", e => { const o = e.target.closest?.("[data-orden-vista]"); if (!o) return; estado.orden = o.value; estado.tandas = 1; actualizar(); });
+  $("#orden").onchange = e => { estado.orden = e.target.value; estado.tandas = 1; actualizar(); };
+  // el año de «Lo mejor» está en su propia cabecera (W9)
+  $("#contenido").addEventListener("click", e => {          // X28: desplegar las listas de fin de año
+    const b = e.target.closest("#verListas"); if (b) mostrarListasAnuales(b.dataset.anio);
+    const tp = e.target.closest("[data-anio-listas]"); if (tp) mostrarListasAnuales(tp.dataset.anioListas);
+    const q = e.target.closest("[data-buscar]"); if (q) { estado.q = q.dataset.buscar; $("#q").value = estado.q; estado.orden = "fecha"; estado.desde = ""; estado.hasta = ""; estado.tandas = 1; actualizar(); }
+  });
+  $("#contenido").addEventListener("change", e => { if (e.target.id === "anio") { estado.anio = e.target.value; actualizar(); } });
+  $("#contenido").addEventListener("click", e => {       // N9.4: salida del estado vacío
+    const b = e.target.closest("[data-vacio-salida]"); if (!b) return;
+    if (b.dataset.vacioSalida === "novedades") irSeccion("novedades"); else $("#limpiar").click();
+  });
+  // N9.12: en escritorio (≥ 900 px) los 4 destinos van en la misma fila que la marca y el buscador (una sola barra); en móvil siguen abajo
+  const mq900 = matchMedia("(min-width: 900px)"), navSec = $("#secciones");
+  const colocarSecciones = () => { if (mq900.matches) { if (navSec.parentNode !== $(".cab-fila")) $(".marca").after(navSec); }
+    else if (navSec.parentNode !== document.body) document.body.prepend(navSec); };
+  colocarSecciones(); mq900.addEventListener("change", colocarSecciones);
+  // N9.22 (APG): las pestañas responden a las flechas (y Inicio/Fin); el foco se queda en la pestaña activada aunque se repinte
+  document.addEventListener("keydown", e => {
+    const tab = e.target.closest?.('[role="tab"]'); if (!tab || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const lista = tab.closest('[role="tablist"]'); if (!lista) return;
+    const tabs = [...lista.querySelectorAll('[role="tab"]')].filter(x => x.offsetParent); const i = tabs.indexOf(tab);
+    const j = e.key === "ArrowRight" ? (i + 1) % tabs.length : e.key === "ArrowLeft" ? (i - 1 + tabs.length) % tabs.length : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : -1;
+    if (j < 0) return; e.preventDefault(); const sel = lista.id ? "#" + lista.id : null, destino = tabs[j]; destino.focus(); destino.click();
+    setTimeout(() => { const l2 = (sel && document.querySelector(sel)) || document.querySelector('[role="tablist"]:has([aria-selected="true"]:focus)') || lista;
+      const t2 = [...l2.querySelectorAll('[role="tab"]')].filter(x => x.offsetParent)[j]; if (t2 && document.activeElement !== t2) t2.focus(); }, 0);
+  });
+  $("#secciones").onclick = e => { const b = e.target.closest("[data-destino]"); if (b) irSeccion(b.dataset.destino); };
+  $("#volver").onclick = () => { if (PASOS > 0) history.back(); else irSeccion("novedades"); };
+  $("#btnDest").onclick = () => { estado.destacados = !estado.destacados; estado.tandas = 1; actualizar(); };
+
+  iniciarCopia();
+  $("#vRejilla").onclick = () => { VISTA = "rejilla"; local.set("vista", VISTA); actualizar(); };
+  $("#vLista").onclick = () => { VISTA = "lista"; local.set("vista", VISTA); actualizar(); };
+  $("#vTabla").onclick = () => { VISTA = "tabla"; local.set("vista", VISTA); estado.tandas = 1; actualizar(); };
+  $("#rapidos").onclick = $("#rapidosPanel").onclick = e => {
+    const f = e.target.closest("button[data-semana]");
+    if (f && !f.disabled) { nuevoPaso(); Object.assign(estado, { desde: f.dataset.semana, hasta: finSemana(f.dataset.semana), tandas: 1 }); actualizar(); return; }
+    if (e.target.closest("button[data-dest-barra]")) { estado.destacados = !estado.destacados; estado.tandas = 1; actualizar(); return; }
+    const b = e.target.closest("button[data-rapido]"); if (!b) return;
+    const [, desde, hasta] = rangosRapidos().find(r => r[0] === b.dataset.rapido);
+    Object.assign(estado, { desde, hasta, tandas: 1 });
+    if (estado.orden === "mejor") estado.orden = "fecha";
+    actualizar();
+  };
+  // X10: el logo vuelve al inicio (Novedades, sin filtros)
+  $("#irInicio").onclick = e => {
+    e.preventDefault();
+    Object.assign(estado, { familia: "todas", subs: new Set(), sello: "", destacados: false, notaMin: 0, conResenas: false,
+      misArtistas: false, pais: "", desde: restarMeses(HOY, 5), hasta: "", orden: "fecha" });
+    irSeccion("novedades");
+  };
+  // X12: leyenda de las marcas
+  $("#contenido").addEventListener("click", e => { if (e.target.closest(".abre-leyenda")) $("#leyenda").showModal(); });
+  $("#cerrarLeyenda").onclick = () => $("#leyenda").close();
+  $("#leyenda").addEventListener("click", e => { if (e.target === $("#leyenda")) $("#leyenda").close(); });
+  // idioma: se guarda la elección; con el panel o una ficha abiertos, se repintan en el idioma nuevo
+  $("#idioma").onchange = async e => {
+    const l = e.target.value; local.set("idioma", l);
+    if (estado.lang) estado.lang = l;
+    await cargarIdioma(l); aplicarTextos(); actualizar();
+    if ($("#ficha").open && FICHA_ABIERTA) abrirFicha(FICHA_ABIERTA);
+  };
+}
+
+// ------------------------------------------------------------ inicio
+// U10: primero el índice de inicio (lo que enseña la portada); el completo, después y solo cuando hace falta.
+// N9.94 (F3): se pide ya (index.html lo precarga en <head>): antes esperaba hasta 600 ms a las primeras portadas y la cadena HTML → app.js → datos iba en serie.
+const IDIOMA_LISTO = cargarIdioma(idiomaInicial()).then(() => aplicarTextos());   // los textos fijos ya en su idioma, sin esperar a los datos
+// N9.95 (B2): con `?artista=` (y sin ficha en la dirección) se piden solo base.json (el inicio sin discos, 7 KB) y el fichero del artista (que lleva sus discos);
+// si alguno falta (publicación antigua, artista sin fichero) se vuelve al camino de siempre: inicio.json.
+const pedirJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+const ARTISTA_DIRECTO = new URLSearchParams(location.search).get("artista") && !/disco=/.test(location.hash) ? new URLSearchParams(location.search).get("artista") : "";
+const ARRANQUE = (ARTISTA_DIRECTO ? Promise.all([pedirJSON("data/base.json"), datosArtista(ARTISTA_DIRECTO)]).then(([base, art]) => {
+  // N9.96: sin fichero de ese artista (y con base.json en la publicación) el artista no existe: se enseña vacío con solo base.json, sin bajar el inicio ni los años (1,8 MB)
+  if (!art || !art.d) throw new Error("sin discos en el fichero del artista");      // N9.99: sin red (null) o publicación antigua → camino de siempre; un 404 ya es {d: []} (no existe)
+  INICIO_PENDIENTE = true; const k = claveArtista(ARTISTA_DIRECTO); ARTISTA_PROBADO.add(k); ARTISTA_LISTO.add(k);
+  return { ...base, discos: art ? art.d : [] };
+}).catch(() => { INICIO_PENDIENTE = false; ARTISTA_PROBADO.clear(); ARTISTA_LISTO.clear(); return pedirJSON("data/inicio.json"); }) : pedirJSON("data/inicio.json"));
+Promise.all([ARRANQUE, IDIOMA_LISTO])
+  .then(([datos]) => {
+    DATOS = datos;
+    HOY = datos.actualizado;
+    FAMA_CORTES = datos.fama_cortes || [];
+    COMPLETO = !datos.desde_inicio || !datos.anios;            // sin índice de inicio por años: ya está todo
+    RESTO_PENDIENTE = !COMPLETO && !!datos.desde_primera;      // N9.102-4.9
+    normalizar(datos.discos);
+    if (RESTO_PENDIENTE && datos.radar_discos) { normalizar(datos.radar_discos); for (const d of datos.radar_discos) if (!POR_ID[d.id]) { POR_ID[d.id] = d; RADAR_EXTRA.push(d); RADAR_PEND.add(d); } }
+    for (const [fk, f] of Object.entries(datos.familias))
+      for (const g of f.grupos) for (const s of g.subs) {
+        const prev = SUB[s.id];
+        SUB[s.id] = { ...(prev || s), familias: [...new Set([...(prev?.familias || []), fk])] };
+      }
+    for (const f of Object.values(datos.familias)) for (const g of f.grupos) for (const sb of g.subs)      // N4.18: etiqueta → subgénero (por alias de la taxonomía)
+      for (const al of [...(sb.alias || []), claveEtiqueta(sb.nombre || "")]) if (al && !(al in ALIAS_SUB)) ALIAS_SUB[al] = sb.id;
+    for (const d of datos.discos) POR_ID[d.id] = d;
+    // las sugerencias de sello (~1.400) se crean al tocar el campo, no al abrir la web (eran el 40 % de la página; U10)
+    $("#fSello").addEventListener("focus", async () => {
+      if ($("#sellos").childElementCount) return;
+      await cargarCompleto();
+      const sellos = [...new Set(DATOS.discos.map(d => d.sello).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+      $("#sellos").innerHTML = sellos.map(s => `<option value="${esc(s)}">`).join("");
+    });
+    aplicarTextos();
+
+    leerURL();
+    if (estado.orden === "mejor" && !DATOS.mejores?.[estado.anio]) estado.anio = anioPorDefecto();   // enlace sin año (o con uno sin datos)
+
+    eventos(); actualizar();
+    // el completo se pide en cuanto se usa la página (bajar, tocar, teclado); quien solo mira la portada no lo descarga
+    // N9.75: solo bajar (scroll) lo adelanta; tocar un disco (abrir su ficha) o escribir no bajan el año entero: la ficha lleva lo suyo en data/d/<id>.json
+    const USO = ["scroll"];
+    // N9.75: con conexión lenta o ahorro de datos no se baja el año (722 KB) por tocar la pantalla: se pide cuando lo necesita lo que se hace
+    const rapida = conexionRapida();
+    const alUsar = () => { for (const ev of USO) removeEventListener(ev, alUsar, true); if (rapida && !estado.artista) setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 0)))(() => { if (!FICHA_ABIERTA) cargarRecientes(); }, { timeout: 8000 }), 1500); };      // N9.95: en un hueco, no en pleno gesto
+    for (const ev of USO) addEventListener(ev, alUsar, { capture: true, passive: true });
+    if (RESTO_PENDIENTE && !INICIO_PENDIENTE && conexionRapida()) setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 0)))(cargarResto, { timeout: 3000 }), 800);      // N9.102-4.9: la portada ya está pintada; el resto de la ventana, a mano sin que nadie espere
+    if (INICIO_PENDIENTE && conexionRapida()) setTimeout(() => { if (INICIO_PENDIENTE) cargarInicio(); }, 10000);      // N9.95: el inicio, ya a mano por si se sale del artista
+    const m = location.hash.match(/disco=([^&]+)/);
+    if (m) {            // enlace a un disco: debajo queda la portada, para que "atrás" cierre la ficha y no la web
+      history.replaceState(null, "", location.pathname + location.search);
+      abrirFicha(decodeURIComponent(m[1]));
+    }
+    addEventListener("popstate", e => {
+      if ($("#ficha").open && !location.hash.includes("disco=")) { FICHA_EN_HISTORIAL = false; $("#ficha").close(); return; }
+      // X6: «Atrás» vuelve a la sección o página anterior (y reabre la ficha si se venía de ella)
+      PASOS = Math.max(0, (e.state && e.state.app) || 0);
+      // N9.113: «atrás» que solo cierra la ficha (la dirección de la lista no cambió) NO repinta: antes se tiraba la lista entera y se rehacía con la primera tanda
+      // (99 → 30 tarjetas, scroll a 0 y otra vez abajo: un destello de ~400 ms al cerrar con el botón o el gesto de atrás)
+      const antes = urlEstado(); leerURL();
+      const igual = urlEstado() === antes && $("#contenido").childElementCount && !$("#contenido[aria-busy]") && VISTAS.actual?.ok;
+      $("#q").value = estado.q; if (!igual) conTransicion(actualizar);
+      const h = location.hash.match(/disco=([^&]+)/);
+      if (h && !$("#ficha").open) { FICHA_EN_HISTORIAL = true; abrirFicha(decodeURIComponent(h[1])); }
+    });
+    // un enlace a otro disco abierto con la web ya cargada (misma pestaña) también abre su ficha
+    addEventListener("hashchange", () => {
+      const h = location.hash.match(/disco=([^&]+)/);
+      // otro disco aunque haya una ficha abierta (antes se quedaba la anterior)
+      if (h && !($("#ficha").open && decodeURIComponent(h[1]) === FICHA_ABIERTA)) abrirFicha(decodeURIComponent(h[1]));
+    });
+  })
+  .catch(err => { const es = $("#estado"); es.hidden = false;
+    es.removeAttribute("data-i18n");      // si no, aplicarTextos() lo vuelve a poner en «Cargando discos…» cuando llega el idioma
+    document.querySelectorAll(".previa").forEach(e => e.remove());      // N9.61: con la previa estática delante el aviso quedaba oculto (#contenido:has(.previa) #estado)
+    es.innerHTML = `${esc(TEXTOS["estado.error"] ? t("estado.error", { error: err.message }) : "No se pudieron cargar los datos.")} <button class="chip reintentar" id="reintentar">${esc(TEXTOS["estado.reintentar"] ? t("estado.reintentar") : "Reintentar")}</button>`;
+    $("#reintentar").onclick = () => location.reload(); });
+
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+
+// cabecera que se esconde al bajar y reaparece al subir (solo pantallas estrechas)
+(() => {
+  const cab = document.querySelector(".cab");
+  if (!cab) return;
+  let ultima = window.scrollY, pendiente = false;
+  window.addEventListener("scroll", () => {
+    if (pendiente) return;
+    pendiente = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY, estrecha = window.innerWidth < 760;
+      const abierto = document.querySelector("dialog[open]") || !document.querySelector("#panel")?.hidden;
+      if (!estrecha || y < 160 || abierto) cab.classList.remove("oculta");
+      else if (y > ultima + 6) cab.classList.add("oculta");
+      else if (y < ultima - 6) cab.classList.remove("oculta");
+      ultima = y; pendiente = false;
+    });
+  }, { passive: true });
+  cab.addEventListener("focusin", () => cab.classList.remove("oculta"));
+})();

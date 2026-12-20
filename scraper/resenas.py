@@ -65,7 +65,7 @@ def nota_10(texto: str | None, medios: dict | None = None) -> float | None:
         if m and float(m.group(1)) <= 100:
             valores.append(float(m.group(1)) / 10)
     if not valores:
-        letra = re.sub(r"[–−—]", "-", t.strip()).upper()
+        letra = re.sub(r"\s*\(\s*\)\s*$", "", re.sub(r"[–−—]", "-", t.strip())).strip().upper()   # «B+ ()» → «B+»
         v = (cfg.get("letras") or {}).get(letra)
         if v is not None:
             valores.append(float(v))
@@ -80,11 +80,58 @@ def nota_10(texto: str | None, medios: dict | None = None) -> float | None:
     return round(sum(valores) / len(valores), 1)
 
 
+def _completitud(r: dict) -> tuple:
+    """N9.103-3.4: cuál de dos reseñas del mismo medio se queda como base: la que tiene nota, luego enlace propio (no el del agregador),
+    frase y fecha; a igualdad, la que no llegó por un agregador."""
+    return (bool(r.get("nota")), bool(r.get("url")) and not r.get("via"), bool(r.get("frase")), bool(r.get("fecha")), not r.get("via"))
+
+
+def deduplicar_medios(d: dict, medios: dict | None = None) -> int:
+    """N9.103-3.4: una sola reseña por (disco, medio). La más completa manda; los campos que le faltan se toman de las repetidas.
+    Conserva el orden de primera aparición. → nº de reseñas repetidas eliminadas."""
+    rs = d.get("resenas") or []
+    grupos: dict[str, list[dict]] = {}
+    for r in rs:
+        grupos.setdefault(medio_id(r.get("nombre"), medios), []).append(r)
+    if len(grupos) == len(rs):
+        return 0
+    salida = []
+    for mid, g in grupos.items():
+        base = max(g, key=_completitud)
+        for x in g:
+            if x is not base:
+                for k in ("nota", "frase", "fecha", "url", "autor"):
+                    if x.get(k) and not base.get(k):
+                        base[k] = x[k]
+        salida.append(base)
+    d["resenas"] = salida
+    return len(rs) - len(salida)
+
+
 def normalizar_resenas(d: dict, medios: dict | None = None) -> None:
-    """Pone en cada reseña del disco `medio_id` y `nota_10` (idempotente; el resto de campos no se toca)."""
+    """Pone en cada reseña del disco `medio_id` y `nota_10` (idempotente; el resto de campos no se toca) y deja una por medio."""
+    deduplicar_medios(d, medios)
     for r in d.get("resenas") or []:
         r["medio_id"] = medio_id(r.get("nombre"), medios)
         r["nota_10"] = nota_10(r.get("nota"), medios)
+
+
+def nota_agregada(resenas: list[dict], medios: dict | None = None) -> float | None:
+    """N9.103-3.13: nota media (0-10) ponderada por el peso de cada medio (data/medios.yaml), SOLO si hay notas de al menos
+    `notas.minimo_medios` medios distintos (3 por defecto); con menos, None: dos notas no son un consenso. Un medio cuenta una vez."""
+    medios = medios or cargar_medios()
+    minimo = int((medios.get("notas") or {}).get("minimo_medios", 3))
+    pesos = {mid: float(v.get("peso", 1.0)) for mid, v in (medios.get("medios") or {}).items()}
+    por_medio: dict[str, float] = {}
+    for r in resenas or []:
+        n = r.get("nota_10") if "nota_10" in r else nota_10(r.get("nota"), medios)
+        if n is not None:
+            por_medio.setdefault(r.get("medio_id") or medio_id(r.get("nombre"), medios), n)
+    if len(por_medio) < minimo:
+        return None
+    w = {m: pesos.get(m, 1.0) for m in por_medio}
+    tot = sum(w.values())
+    return round(sum(n * w[m] for m, n in por_medio.items()) / tot, 1) if tot else None
 
 
 def leer_agregador(nav: Navegador, url: str, cfg: dict) -> list[dict] | None:
