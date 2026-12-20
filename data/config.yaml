@@ -644,4 +644,6 @@ vigilante:
   ejecucion_a_medias_horas: 36   # una ejecución sin terminar (ni parcial reciente) más vieja que esto = a medias
   volcado_max_dias: 14           # la caché del índice de MusicBrainz más vieja que esto, o ninguna = volcado sin construir
   pasos_cache: ["caché"]         # un paso fallido de la última carga cuyo nombre contiene esto = caché sin guardar
+  cache_actions_max_gb: 10       # tope de la caché de Actions por repositorio (GitHub)
+  cache_actions_aviso_pct: 70    # aviso si el uso supera este % del tope (N9.106-A11)
   pr_aviso: 30

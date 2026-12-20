@@ -1123,10 +1123,10 @@ completarlo, lo mejor son capturas hechas desde un móvil por una persona (ver e
 
 | Web | Lo mejor | Lo peor (para este uso) |
 |---|---|---|
-| **Album of the Year** (verificado solo por su registro de cambios) | Nota de crítica y de usuarios con número de reseñas; listas "para escuchar"; filtros de artistas seguidos, escuchado/no escuchado; navegación por década, año, mes y semana | Todos los géneros mezclados; nicho (AOR, red dirt) muy poco cubierto; requiere cuenta para lo personal; bloquea a robots |
+| **Album of the Year** (verificado solo por su registro de cambios) | Nota de crítica y de usuarios con número de reseñas; listas "para escuchar"; filtros de artistas seguidos, escuchado/no escuchado; navegación por década, año, mes y semana | Todos los géneros mezclados; nicho (AOR, red dirt) muy poco cubierto; requiere cuenta para lo personal; su web responde con el desafío anti-bots de Cloudflare (403; consta por escrito, no por `robots.txt`) |
 | **Rate Your Music** (verificado solo por búsquedas) | Árbol de géneros enorme y "descriptores"; listas filtrables por género, año, país e idioma | Página de novedades históricamente limitada; muy densa, pensada para usuarios registrados |
 | **Metacritic** (verificado solo por búsquedas) | Metascore claro; orden por fecha, nota de crítica o de usuarios | Solo discos con muchas reseñas: el nicho casi no aparece; sin subgéneros |
-| **AllMusic New Releases** | Selección semanal editada con resumen de cada disco | 10-30 discos por semana; bloquea a robots |
+| **AllMusic New Releases** | Selección semanal editada con resumen de cada disco | 10-30 discos por semana; su web responde con el desafío anti-bots de Cloudflare (403); no consta que su `robots.txt` lo prohíba |
 | **Bandcamp Discover** | Combinar varias etiquetas, filtrar por formato y lugar, modo oscuro, reproductor integrado | Solo lo que está en Bandcamp; sin fechas de salida ni reseñas externas |
 | **MusicButler / Muspy** | Avisos (correo o RSS) cuando sacan disco los artistas que sigues | Solo artistas que ya conoces; no descubre nada nuevo |
 
@@ -1333,7 +1333,7 @@ propias, no con personas.
 
 # Detalle de artista: análisis completo (N9.82, 13-dic-2026)
 
-**Cómo se midió (13-dic).** «Medido» = Playwright/Chromium contra `site/` servido en local con los datos reales de la rama `datos` y `python -m scraper.web` (8.240 ficheros `site/data/artistas/*.json`), en móvil 412 px (táctil, escala 2,6) y escritorio 1280 px, 8 casos: típico (Deerhoof, 48 discos), 100 discos y 2 homónimos (Merzbow), 2 homónimos (Worm), un solo disco (Spooky Eyes), sin MBID (ZZ Top), con acentos (Låpsley), nombre que no existe y muchos discos nuestros (undersaken, 99). Capturas en el scratchpad de la sesión y `docs/capturas/` (no se suben). «Código» = leído en `site/app.js` (`pintarArtista`, `htmlDiscografia`, `resumenArtista`, `lineaOrigen`). «Capturas de referencia» = `docs/referencias/allmusic|aoty|rym` y `docs/estado-del-arte/nmt|pitchfork|…`, ya descritas en este documento (secciones F, G y «Revisión captura a captura»); aquí solo se citan. Webs en vivo: **no se abrió ninguna** (AllMusic, AOTY, RYM, Metacritic y Musicboard bloquean; no se salta). Pitchfork, AnyDecentMusic, Metacritic y Bandcamp no tienen ficha de artista comparable con discografía y nota (Pitchfork y Metacritic solo listan reseñas del artista; Bandcamp es la tienda del artista, con foto, texto y discos): se comparan por lo ya descrito, **sin medir en vivo**. Lo ya decidido sobre artista está en N9.11, N9.20–N9.23, N9.33–N9.46 (secciones 2.6, F y G); no se repite: solo se corrige o se añade lo medido hoy.
+**Cómo se midió (13-dic).** «Medido» = Playwright/Chromium contra `site/` servido en local con los datos reales de la rama `datos` y `python -m scraper.web` (8.240 ficheros `site/data/artistas/*.json`), en móvil 412 px (táctil, escala 2,6) y escritorio 1280 px, 8 casos: típico (Deerhoof, 48 discos), 100 discos y 2 homónimos (Merzbow), 2 homónimos (Worm), un solo disco (Spooky Eyes), sin MBID (ZZ Top), con acentos (Låpsley), nombre que no existe y muchos discos nuestros (undersaken, 99). Capturas en el scratchpad de la sesión y `docs/capturas/` (no se suben). «Código» = leído en `site/app.js` (`pintarArtista`, `htmlDiscografia`, `resumenArtista`, `lineaOrigen`). «Capturas de referencia» = `docs/referencias/allmusic|aoty|rym` y `docs/estado-del-arte/nmt|pitchfork|…`, ya descritas en este documento (secciones F, G y «Revisión captura a captura»); aquí solo se citan. Webs en vivo: **no se abrió ninguna** (AllMusic, AOTY, RYM, Metacritic y Musicboard dan un desafío anti-bots o pantalla de seguridad; no se salta). Pitchfork, AnyDecentMusic, Metacritic y Bandcamp no tienen ficha de artista comparable con discografía y nota (Pitchfork y Metacritic solo listan reseñas del artista; Bandcamp es la tienda del artista, con foto, texto y discos): se comparan por lo ya descrito, **sin medir en vivo**. Lo ya decidido sobre artista está en N9.11, N9.20–N9.23, N9.33–N9.46 (secciones 2.6, F y G); no se repite: solo se corrige o se añade lo medido hoy.
 
 ## 1. Lo que hay hoy (medido)
 
@@ -1446,7 +1446,7 @@ Dependen de datos o del generador (no solo de la web):
 
 ## 5. Página del artista frente a AllMusic, RYM, AOTY, Bandcamp, MusicBrainz y Last.fm: matriz y lo hecho (N9.99, 13-dic-2026)
 
-Medido con los datos reales (`site/data/artistas/*.json`, 10.642 ficheros) en móvil 412 y escritorio 1280; capturas antes/después en `docs/capturas/artista/` (no se suben). Webs en vivo: no abiertas (bloquean; no se salta); la columna de referencias sale de las capturas y de lo ya descrito arriba. Corrige y completa las secciones 2 y 3.
+Medido con los datos reales (`site/data/artistas/*.json`, 10.642 ficheros) en móvil 412 y escritorio 1280; capturas antes/después en `docs/capturas/artista/` (no se suben). Webs en vivo: no abiertas (desafío anti-bots de Cloudflare, 403; no se salta); la columna de referencias sale de las capturas y de lo ya descrito arriba. Corrige y completa las secciones 2 y 3.
 
 | Elemento | AllMusic | RYM | AOTY | Bandcamp | MusicBrainz | Last.fm | Cara A ahora (dato) |
 |---|---|---|---|---|---|---|---|
