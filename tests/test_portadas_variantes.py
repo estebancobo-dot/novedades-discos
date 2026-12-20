@@ -1,4 +1,4 @@
-"""N9.119 (variantes 160/1000 de las portadas propias) y N9.120 (portadas antiguas con reseñas también se copian). Sin red; muestras en tests/fixtures."""
+"""N9.119 (variantes 200/1000 de las portadas propias) y N9.120 (portadas antiguas con reseñas también se copian). Sin red; muestras en tests/fixtures."""
 import datetime as dt
 import os
 import shutil
@@ -31,9 +31,9 @@ def _entorno(tmp_path, monkeypatch, discos):
 
 def test_nombres_de_variantes_derivan_del_actual_sin_cambiarlo():
     r = portadas.ruta_propia(DZ.format("a" * 32))
-    assert portadas.ruta_variante(r, 160) == r[:-5] + "-160.webp"
-    assert portadas.ruta_variante(None, 160) is None
-    assert portadas.es_base(portadas.nombre_propia("x")) and not portadas.es_base("0123456789abcdef-160")
+    assert portadas.ruta_variante(r, 200) == r[:-5] + "-200.webp"
+    assert portadas.ruta_variante(None, 200) is None
+    assert portadas.es_base(portadas.nombre_propia("x")) and not portadas.es_base("0123456789abcdef-200")
 
 
 def test_url_grande_de_cada_host():
@@ -46,13 +46,13 @@ def test_variante_pequena_sale_de_la_copia_sin_red_y_respeta_el_tope(tmp_path, m
     ds = [_disco(i, "2026-12-10") for i in range(1, 4)]
     carpeta = _entorno(tmp_path, monkeypatch, ds)
     monkeypatch.setattr(portadas.urllib.request, "urlopen", lambda *a, **k: (_ for _ in ()).throw(AssertionError("sin red")))
-    cfg = {"portadas": {"propias_variantes": [160], "variantes_max_por_ejecucion": 2}}
+    cfg = {"portadas": {"propias_variantes": [200], "variantes_max_por_ejecucion": 2}}
     assert portadas.copiar_variantes(ds, cfg, HOY) == 2
-    peq = [f for f in os.listdir(carpeta) if f.endswith("-160.webp")]
-    assert len(peq) == 2 and all(os.path.getsize(carpeta / f) <= 8000 for f in peq)
-    assert max(Image.open(carpeta / peq[0]).size) == 160
+    peq = [f for f in os.listdir(carpeta) if f.endswith("-200.webp")]
+    assert len(peq) == 2 and all(os.path.getsize(carpeta / f) <= 10000 for f in peq)
+    assert max(Image.open(carpeta / peq[0]).size) == 200
     assert portadas.copiar_variantes(ds, cfg, HOY) == 1          # la siguiente ejecución acaba lo que falta
-    assert len([f for f in os.listdir(carpeta) if f.endswith("-160.webp")]) == 3
+    assert len([f for f in os.listdir(carpeta) if f.endswith("-200.webp")]) == 3
     assert len([f for f in os.listdir(carpeta) if portadas.es_base(f[:-5])]) == 3        # las copias de 400 px siguen donde estaban
 
 
@@ -124,8 +124,8 @@ def test_srcset_y_portada_grande_de_la_web_solo_si_las_variantes_existen(tmp_pat
     assert web._portadas(None, d["deezer"])[0] == base
     assert web.srcset_portada(base) is None                                   # aún sin variante pequeña: nada que pueda dar 404
     assert web._portadas(None, d["deezer"])[1].startswith("https://cdn-images.dzcdn.net/")      # y la grande sigue siendo la remota
-    (tmp_path / "site" / portadas.ruta_variante(base, 160)).write_bytes(b"x")
-    assert web.srcset_portada(base) == f"{portadas.ruta_variante(base, 160)} 160w, {base} 400w"
+    (tmp_path / "site" / portadas.ruta_variante(base, 200)).write_bytes(b"x")
+    assert web.srcset_portada(base) == f"{portadas.ruta_variante(base, 200)} 200w, {base} 400w"
     (tmp_path / "site" / portadas.ruta_variante(base, 1000)).write_bytes(b"x")
     assert web._portadas(None, d["deezer"]) == (base, portadas.ruta_variante(base, 1000))
 

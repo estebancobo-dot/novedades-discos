@@ -298,9 +298,9 @@ function expandirPortada(u) {
 }
 // La misma portada al doble de tamaño (pantallas de alta densidad), según el servicio que la sirve.
 // Las versiones de la portada con su ancho (el navegador elige la que necesita). Debe coincidir con srcset_portada().
-// N9.119: copias propias (img/p/<hash>.webp, 400 px): la variante pequeña de 160 px (<hash>-160.webp) sirve a las miniaturas (56–112 px) y la de 400 a las tarjetas. Debe coincidir con LADO_PEQUENO/LADO_BASE de scraper/web/portadas.py.
+// N9.119: copias propias (img/p/<hash>.webp, 400 px): la variante pequeña de 200 px (<hash>-200.webp) sirve a las miniaturas (56–112 px) y la de 400 a las tarjetas. Debe coincidir con LADO_PEQUENO/LADO_BASE de scraper/web/portadas.py.
 // Si la variante aún no existe (404) portadaFallida vuelve a la de 400 px y, desde entonces, ya no se piden más variantes en esta visita.
-const COPIA_PEQUENA = 160, COPIA_BASE = 400, RX_COPIA_PROPIA = /^img\/p\/([0-9a-f]{16})\.webp$/, RX_VARIANTE_PROPIA = /\/img\/p\/([0-9a-f]{16})-\d+\.webp$/;
+const COPIA_PEQUENA = 200, COPIA_BASE = 400, RX_COPIA_PROPIA = /^img\/p\/([0-9a-f]{16})\.webp$/, RX_VARIANTE_PROPIA = /\/img\/p\/([0-9a-f]{16})-\d+\.webp$/;
 let SIN_VARIANTES = false;
 function srcsetPortada(url) {
   if (!url) return null;
@@ -341,7 +341,7 @@ function fusionar(viejo, nuevo) {
 // portada que no carga: primero la versión jpg (si falló la webp), luego la alternativa (Deezer) y, si tampoco, queda el fondo con el nombre
 function portadaFallida(img) {
   const actual = img.currentSrc || img.src || "";
-  const v = RX_VARIANTE_PROPIA.exec(actual);      // N9.119: la variante (160 o 1000) aún no existe: la copia de 400 px de siempre
+  const v = RX_VARIANTE_PROPIA.exec(actual);      // N9.119: la variante (200 o 1000) aún no existe: la copia de 400 px de siempre
   if (v && !img.dataset.base) { SIN_VARIANTES = SIN_VARIANTES || actual.includes(`-${COPIA_PEQUENA}.webp`); img.dataset.base = "1"; img.removeAttribute("srcset"); img.src = `img/p/${v[1]}.webp`; return; }
   if (/\/\d+x\d+-000000-80-0-0\.webp$/.test(actual) && !img.dataset.jpg) {       // N9.94: la webp no está: la jpg de siempre (la grande de la ficha, a su tamaño)
     img.dataset.jpg = "1"; img.removeAttribute("srcset");

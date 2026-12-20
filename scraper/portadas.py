@@ -412,7 +412,7 @@ def variantes_pendientes_locales(bases: set[str], ficheros: set[str], lado: int)
 
 def copiar_variantes(discos, cfg, hoy, reloj=time.monotonic) -> int:
     """N9.119: variantes de cada copia propia, para no servir 400 px a una miniatura de 56 px ni estirar 400 px en la ficha.
-    `portadas.propias_variantes` (p. ej. [160, 1000]) da los lados: los menores que `propia_lado` salen de la propia copia de 400 px (sin red);
+    `portadas.propias_variantes` (p. ej. [200, 1000]) da los lados: los menores que `propia_lado` salen de la propia copia de 400 px (sin red);
     los mayores se bajan de la fuente en su tamaño mayor (Deezer 1000…) y no se hacen si la fuente no llega al 60 % del lado (no se amplía).
     Topes por ejecución: `variantes_max_por_ejecucion` y `variantes_max_seg`. Las copias de siempre y su nombre no se tocan; si una variante falta, la web usa la de 400 px."""
     pc = cfg.get("portadas") or {}

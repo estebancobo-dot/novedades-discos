@@ -11,7 +11,7 @@ from . import comun
 
 
 # N9.119: lados de las variantes de las copias propias (data/config.yaml → portadas.propias_variantes: [pequeña, grande]). Deben coincidir con COPIA_PEQUENA/COPIA_GRANDE de site/js/01-base.js.
-LADO_PEQUENO, LADO_GRANDE, LADO_BASE = 160, 1000, 400
+LADO_PEQUENO, LADO_GRANDE, LADO_BASE = 200, 1000, 400
 _RX_PROPIA = re.compile(r"^img/p/([0-9a-f]{16})\.webp$")
 
 
