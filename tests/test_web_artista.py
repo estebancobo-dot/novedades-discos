@@ -88,3 +88,24 @@ def test_previa_marca_el_modo_y_completa_lo_cambia(tmp_path):
     from scraper import web
     web.marcar_modo(str(tmp_path), "previa")
     assert json.load(open(tmp_path / "data/generado.json"))["modo"] == "previa"
+
+
+def test_colaboracion_en_pagina_del_integrante_solo_con_artistas_discos(tmp_path):
+    """N9.103-5.6: con artistas_discos los discos «A & B» salen también en la página de B; sin el fichero, igual que antes."""
+    from scraper import web
+    discos = [{"id": "x-a", "artista": "Ana", "titulo": "Uno", "fecha": "2025-01-01", "mbid_artistas": ["m1", "m2"]},
+              {"id": "x-b", "artista": "Beto", "titulo": "Dos", "fecha": "2025-02-01", "mbid_artistas": ["m2"]}]
+    indice = [{"id": d["id"], "artista": d["artista"], "titulo": d["titulo"], "fecha": d["fecha"]} for d in discos]
+    arts = {"m1": {"origen": {}, "discografia": []}, "m2": {"origen": {}, "discografia": []}}
+    ad = {"m2": [{"d": "x-a", "p": 1, "colab": True, "metodo": "disco_mb", "confianza": 0.95},
+                 {"d": "x-b", "p": 0, "metodo": "disco_mb", "confianza": 0.95}]}
+    sin, con, baja = tmp_path / "sin", tmp_path / "con", tmp_path / "baja"
+    for c in (sin, con, baja):
+        c.mkdir()
+    web._paginas_artista(str(sin), discos, indice, arts, indice=indice)
+    web._paginas_artista(str(con), discos, indice, arts, indice=indice, artistas_discos=ad)
+    ad_baja = {"m2": [{**ad["m2"][0], "confianza": 0.5}]}
+    web._paginas_artista(str(baja), discos, indice, arts, indice=indice, artistas_discos=ad_baja)
+    import json
+    d = lambda c: [x["id"] for x in json.load(open(c / "data/artistas/beto.json"))["d"]]
+    assert d(sin) == ["x-b"] and d(baja) == ["x-b"] and sorted(d(con)) == ["x-a", "x-b"]

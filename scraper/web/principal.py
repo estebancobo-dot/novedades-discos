@@ -21,7 +21,7 @@ from .fichas import _fichas_por_disco, _paginas_disco
 from .idiomas import _en_idiomas, _idiomas_en_html, _sub, _traducciones
 from .portadas import _portadas, compactar, compactar_portada, hosts_imagen, portada_permitida
 from .previa import _precargar_portadas, _previa_portada, _versionar_shell, regenerar_previa
-from .resenas import cita, es_destacado, etiquetas_visibles, listas_por_medio, medios_filtro, nombre_publico, nota_10, puestos_del_anio, puntuacion, resumen
+from .resenas import cita, es_destacado, etiquetas_visibles, listas_por_medio, medios_filtro, nombre_publico, nota_10, nota_agregada_disco, puestos_del_anio, puntuacion, resumen
 
 
 def main():
@@ -95,6 +95,7 @@ def main():
         if not peq and alt:                       # la principal no es de un host permitido: la alternativa (p. ej. Deezer) pasa a principal
             peq, gra, alt = alt[0], gra or alt[0], alt[1:]
         notas = [n for n in (nota_10(r.get("nota")) for r in d.get("resenas", [])) if n is not None]
+        # N9.103-3.13 (pendiente de decidir): nota_agregada_disco() existe pero NO se publica aún: con ≥ 3 medios solo quedarían ~700 de ~5.700 discos con nota
         media = round(sum(notas) / len(notas), 1) if notas else None
         en_listas = d.get("listas_anuales", [])
         # N4.11 (7-dic, mensajes 191-195): «destacado» con la misma regla para todos los años (data/config.yaml → web.destacado):
@@ -168,7 +169,10 @@ def main():
         fichas.setdefault(f'{d["fecha"][:7]}-{trozo_ficha(d["id"]):02d}', {})[d["id"]] = det
         # los puntos (interes) no van en el índice: la web los calcula con la fama y los cortes de cada nivel
         indice.append(compactar({**{k: v for k, v in d.items() if k not in CAMPOS_FICHA and k != "interes"}, "n_resenas": len(d["resenas"])}))
-    _paginas_artista(base, discos, salida, artistas, parecidos, fama_art, indice)
+    p_ad = comun.ruta(config["rutas"].get("artistas_discos", "data/artistas_discos.json"))
+    artistas_discos = json.load(open(p_ad, encoding="utf-8")) if os.path.exists(p_ad) else None      # N9.103-5.6: sin el fichero, páginas como hasta ahora
+    _paginas_artista(base, discos, salida, artistas, parecidos, fama_art, indice, artistas_discos,
+                     float(((cfg_web.get("artistas_colaboraciones") or {}).get("confianza_min", 0.7))))
     _fichas_por_disco(base, salida, indice, fichas, int((cfg_web.get("ficha_relacionados") or {}).get("parecidos", 6)),
                       int((cfg_web.get("ficha_relacionados") or {}).get("mismo_artista", 20)))
     dir_fichas = _carpeta_nueva(base, "data/fichas")
