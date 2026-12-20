@@ -1152,7 +1152,6 @@ button.f-ins { cursor: pointer; }
 @media (max-width: 700px) { .tabla-discos td.c-artista { margin-top: -14px; padding-bottom: 4px; } .tabla-discos tbody tr { padding: 0; } }
 .d-buscar { width: 100%; border: 1px solid var(--borde-campo, var(--linea)); border-radius: 10px; background: var(--superficie); color: var(--tinta); padding: 6px 12px; margin: 4px 0 8px; }
 /* N9.123: los enlaces del artista pasan a una segunda línea en vez de cortarse («Avisar de un error en este a…») */
-@media (max-width: 600px) { .a-enlaces { flex-wrap: wrap; overflow: visible; } .a-enlaces a { white-space: normal; } }
 /* N9.123: cabecera de la lista («RESULTADOS · Ordenar [..] · 17.188 discos»): sin romper palabras ni cifras; si no cabe, el bloque derecho baja entero a la línea siguiente */
 .semana[data-seccion="resultados"] > h2 { flex-wrap: wrap; align-items: center; }
 .semana[data-seccion="resultados"] > h2 > span:last-child { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 10px; margin-left: auto; white-space: nowrap; }
