@@ -4825,6 +4825,10 @@
    },
    "peticiones": 7880,
    "cache_nuevos": 1
+  },
+  "criticas": {
+   "estado": "en_curso",
+   "inicio": "2026-12-20T21:24:34+00:00"
   }
  },
  "ejecucion": {
