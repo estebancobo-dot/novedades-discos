@@ -1,8 +1,8 @@
-// Funciona sin conexión. Los datos se piden primero a la red (así se ven siempre las novedades) y, si no hay red, se usa lo último guardado.
+// Funciona sin conexión. Código, textos y datos (data/*.json): se sirve lo guardado y se actualiza detrás (stale-while-revalidate, N9.74); el resto, red primero.
 // N9.94 (F8): el «cascarón» (página, código, estilos, textos, iconos) se sirve al instante de lo guardado y se actualiza detrás (stale-while-revalidate):
 // pasados los 10 min de caché de GitHub Pages la recarga ya no espera una ida y vuelta por archivo. index.html lleva js/<tema>.js?v=<hash> y styles.css?v=<hash>
 // (scraper/web.py), así que una página guardada pide siempre los archivos con los que se publicó: nunca se mezclan versiones.
-const VERSION = "v16";
+const VERSION = "v17";
 // N9.106-C6: portadas propias (img/…) «caché primero» en su propia caché, con tope de 400 (se descartan las más antiguas); sobreviven a las versiones del cascarón.
 const PORTADAS = "portadas-v1", TOPE_PORTADAS = 400;
 async function portadaPropia(e) {
@@ -49,7 +49,17 @@ self.addEventListener("fetch", e => {
     })));
     return;
   }
-  // datos: red primero (siempre lo nuevo); lo guardado solo se usa si no hay red. Solo se guarda una respuesta completa (200), nunca una parcial.
+  // N9.74: los datos (data/*.json) también «stale-while-revalidate»: se pintan al instante de lo guardado y se actualizan detrás con una petición condicional
+  // (ETag → 304, casi sin bytes); la lectura siguiente ya ve lo nuevo. Sin nada guardado (primera visita) se espera a la red como siempre. Solo se guarda un 200 completo (nunca 206 ni 404).
+  if (/\/data\/.+\.json$/.test(url.pathname)) {
+    e.respondWith(caches.open(VERSION).then(c => c.match(e.request).then(guardado => {
+      const red = fetch(e.request, { cache: "no-cache" }).then(r => { if (r.status === 200) c.put(e.request, r.clone()).then(() => olvidarViejas(c, url)); return r; });
+      if (guardado) { e.waitUntil(red.catch(() => {})); return guardado; }
+      return red;
+    })));
+    return;
+  }
+  // resto: red primero; lo guardado solo se usa si no hay red. Solo se guarda una respuesta completa (200), nunca una parcial.
   e.respondWith(fetch(e.request).then(r => {
     if (r.status === 200) { const copia = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copia)); }
     return r;

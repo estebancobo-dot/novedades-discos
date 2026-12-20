@@ -95,3 +95,80 @@ def resumen(reg: dict) -> list[str]:
     """Una línea por trabajo, más lentos primero: «fichas: 12,3 s · 40 peticiones · 7 en caché · 0 errores»."""
     t = sorted((reg.get("trabajos") or {}).items(), key=lambda kv: -kv[1].get("segundos", 0))
     return [f"{n}: {str(v['segundos']).replace('.', ',')} s · {v['peticiones']} peticiones · {v['cache']} en caché · {v['errores']} errores" for n, v in t]
+
+
+# ---------------------------------------------------------------- aportación y acierto de cada fuente de artistas
+FUENTES = (("musicbrainz", "MusicBrainz", ("musicbrainz.org",), "fichas con país de origen"),
+           ("listenbrainz", "ListenBrainz", ("api.listenbrainz.org", "labs.api.listenbrainz.org"), "artistas con oyentes"),
+           ("deezer", "Deezer", ("api.deezer.com",), "artistas con seguidores"),
+           ("wikidata", "Wikidata", ("wikidata.org", "en.wikipedia.org"), "biografías con texto"),
+           ("theaudiodb", "TheAudioDB", ("www.theaudiodb.com",), "artistas con género o estilo"))
+TASA_MIN_PCT = 5.0       # por debajo, la fuente consulta pero casi nunca acierta
+ERRORES_MAX_PCT = 50.0   # más de la mitad de las peticiones de la última carga dieron error
+
+
+def aportacion_fuentes(cache_artistas: dict | None, fama: dict | None, bios: dict | None, etiquetas_extra: dict | None,
+                       ejecucion: dict | None = None, tasa_min: float = TASA_MIN_PCT) -> dict[str, dict]:
+    """Por cada fuente de artistas: `consultas` (artistas preguntados y guardados), `aciertos` (los que trajeron dato), `tasa_pct`,
+    `aporta` (qué trae), `peticiones`/`errores` de la última carga medida y `aviso_aportacion` (None si va bien) cuando:
+    no se ha preguntado nada, no ha acertado nunca, acierta menos de `tasa_min` % o la última carga dio más de la mitad de errores.
+    Todo sale de ficheros ya guardados: sin red."""
+    cache_artistas, fama, bios = cache_artistas or {}, fama or {}, bios or {}
+    tadb = [e for k, e in (etiquetas_extra or {}).items() if str(k).startswith("tadb:")]
+    cuentas = {
+        "musicbrainz": (sum(1 for e in cache_artistas.values() if e.get("origen") is not None),
+                        sum(1 for e in cache_artistas.values() if (e.get("origen") or {}).get("pais"))),
+        "listenbrainz": (len(fama.get("lb") or {}), sum(1 for v in (fama.get("lb") or {}).values() if v)),
+        "deezer": (len(fama.get("dz_disco") or {}), sum(1 for v in (fama.get("dz") or {}).values() if (v or {}).get("fans"))),
+        "wikidata": (len(bios), sum(1 for e in bios.values() if e.get("t"))),
+        "theaudiodb": (len(tadb), sum(1 for e in tadb if isinstance(e, dict) and e.get("v") or isinstance(e, list) and e)),
+    }
+    out = {}
+    for clave, nombre, webs, aporta in FUENTES:
+        consultas, aciertos = cuentas[clave]
+        pet = err = 0
+        for t in ((ejecucion or {}).get("trabajos") or {}).values():
+            for w, d in (t.get("por_web") or {}).items():
+                if w in webs:
+                    pet, err = pet + d.get("red", 0), err + d.get("errores", 0)
+        tasa = round(100 * aciertos / consultas, 1) if consultas else None
+        aviso = None
+        if not consultas:
+            aviso = "sin consultas guardadas: la fuente no ha aportado nada"
+        elif not aciertos:
+            aviso = f"{consultas} consultas y ningún acierto"
+        elif tasa < tasa_min:
+            aviso = f"acierta solo el {tasa:g} % (mínimo {tasa_min:g} %)"
+        elif pet and 100 * err / pet > ERRORES_MAX_PCT:
+            aviso = f"{err} errores en {pet} peticiones de la última carga"
+        out[clave] = {"nombre": nombre, "consultas": consultas, "aciertos": aciertos, "tasa_pct": tasa, "aporta": aporta,
+                      "peticiones": pet, "errores": err, "aviso_aportacion": aviso}
+    return out
+
+
+def cargar_aportacion(leer, rutas: dict, tasa_min: float = TASA_MIN_PCT) -> dict | None:
+    """`leer(ruta_relativa, defecto)` lee un JSON; None si aún no hay caché de artistas (fase sin ejecutar)."""
+    cache = leer(rutas.get("cache_artistas", "data/cache/artistas.json"), None)
+    if cache is None:
+        return None
+    hist = (leer(rutas.get("metricas_artistas", "data/metricas_artistas.json"), {}) or {}).get("ejecuciones") or []
+    return aportacion_fuentes(cache, leer(rutas.get("fama_artistas", "data/fama_artistas.json"), {}),
+                              leer(rutas.get("cache_bio_artistas", "data/cache/bio_artistas.json"), {}),
+                              leer(rutas.get("cache_etiquetas_extra", "data/cache/etiquetas_extra.json"), {}),
+                              hist[-1] if hist else None, tasa_min)
+
+
+def lineas_fuentes(fuentes: dict | None) -> list[str]:
+    """Líneas de `docs/estado.md`: «MusicBrainz: 120 de 150 fichas con país de origen (80 %)» y 🟡 si hay `aviso_aportacion`."""
+    if not fuentes:
+        return ["- Aún no se ha ejecutado la fase artistas."]
+    out = []
+    for f in fuentes.values():
+        tasa = "—" if f["tasa_pct"] is None else f"{str(f['tasa_pct']).replace('.', ',')} %"
+        linea = f"- {'🟡' if f['aviso_aportacion'] else '🟢'} **{f['nombre']}**: {f['aciertos']} de {f['consultas']} {f['aporta']} ({tasa})"
+        if f["peticiones"]:
+            linea += f" · última carga: {f['peticiones']} peticiones, {f['errores']} errores"
+        if f["aviso_aportacion"]:
+            linea += f" — ⚠ {f['aviso_aportacion']}"
+        out.append(linea)
+    return out

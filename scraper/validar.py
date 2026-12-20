@@ -2396,5 +2396,19 @@ def calidad_artistas(c):
     return R(estado, valor, "calidad por campo de los datos de artista (ficha, discografía, biografía, parecidos)", fallos + avisos)
 
 
+@comprobacion
+def aportacion_fuentes_artistas(c):
+    """N9.103-5.12/J6: cada fuente de artistas (MusicBrainz, ListenBrainz, Deezer, Wikidata, TheAudioDB) enseña su aportación y su tasa de
+    aciertos (`scraper/artistas_metricas.py`, también en `docs/estado.md`). Avisa (`aviso_aportacion`) si una no ha consultado nada, no
+    acierta nunca o acierta menos de `artistas_fuente_tasa_min_pct` % (5), o dio más de la mitad de errores en la última carga."""
+    from .artistas_metricas import cargar_aportacion
+    f = cargar_aportacion(_leer, c.rutas, float(c.umb.get("artistas_fuente_tasa_min_pct", 5)))
+    if f is None:
+        return R("sin_datos", detalle="aún no hay data/cache/artistas.json (fase artistas)")
+    avisos = [f"{x['nombre']}: {x['aviso_aportacion']}" for x in f.values() if x["aviso_aportacion"]]
+    valor = {k: {"consultas": x["consultas"], "aciertos": x["aciertos"], "tasa_pct": x["tasa_pct"]} for k, x in f.items()}
+    return R("aviso" if avisos else "ok", valor, "aportación y acierto de cada fuente de artistas", avisos)
+
+
 if __name__ == "__main__":
     raise SystemExit(main())

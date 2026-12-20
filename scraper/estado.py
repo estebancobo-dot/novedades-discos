@@ -28,7 +28,7 @@ def _json(p, defecto=None):
         return json.load(f)
 
 
-def texto_estado(val: dict, pipeline: dict | None, plan: dict, fases_orden: list[str], ahora: str) -> str:
+def texto_estado(val: dict, pipeline: dict | None, plan: dict, fases_orden: list[str], ahora: str, fuentes_artistas: dict | None = None) -> str:
     t = val.get("totales") or {}
     total = sum(t.values()) or 1
     req = val.get("requisitos") or {}
@@ -78,6 +78,9 @@ def texto_estado(val: dict, pipeline: dict | None, plan: dict, fases_orden: list
         L.append(f"| {p['id']} | {p['que']}{tipo} | {'🟢 hecho' if not faltan else '🔴 falta'} | "
                  f"{', '.join(faltan) or '—'} | {dias:g} |")
     L += ["", f"**Quedan unos {quedan:g} días de trabajo** para lo necesario, más {quedan_opc:g} de lo opcional o continuo.", ""]
+    from .artistas_metricas import lineas_fuentes
+    L += ["## Fuentes de artistas", "", "Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o casi nunca acierta).", ""]
+    L += lineas_fuentes(fuentes_artistas) + [""]
     pend = [x for x in pet.get("lista") or [] if x.get("estado") == "pendiente"]
     L += ["## Tus peticiones pendientes", ""]
     L += [f"- {x['id']} (mensaje {x.get('mensaje') or '—'}): {x['pide']} — falta {', '.join(x.get('faltan') or [])}" for x in pend] or ["- Ninguna."]
@@ -92,7 +95,15 @@ def escribir() -> str:
     with open(ruta("data/plan_cierre.yaml"), encoding="utf-8") as f:
         plan = yaml.safe_load(f) or {}
     ahora = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    texto = texto_estado(val, pipeline, plan, [f[0] for f in FASES], ahora)
+    from .artistas_metricas import cargar_aportacion
+    leer = lambda p, d=None: _json(p, d)
+    try:
+        with open(ruta("data/config.yaml"), encoding="utf-8") as f:
+            rutas = (yaml.safe_load(f) or {}).get("rutas") or {}
+        fuentes = cargar_aportacion(leer, rutas)
+    except (OSError, ValueError, yaml.YAMLError):
+        fuentes = None
+    texto = texto_estado(val, pipeline, plan, [f[0] for f in FASES], ahora, fuentes)
     with open(ruta("docs/estado.md"), "w", encoding="utf-8") as f:
         f.write(texto)
     return texto
