@@ -410,5 +410,14 @@
   "artista.colaboraciones": "Collaborations",
   "artista.genero": "Artist genre",
   "artista.rel_fuente": "Relations according to MusicBrainz",
-  "artista.bio_fuente": "Text from"
+  "artista.bio_fuente": "Text from",
+  "aviso.datos": "Data from {fecha}",
+  "aviso.cerrar": "Dismiss notice",
+  "aviso.ver": "Show them",
+  "aviso.nuevos_artistas": {"one": "{n} new album from your artists since your last visit ({fecha}).", "other": "{n} new albums from your artists since your last visit ({fecha})."},
+  "importar.titulo": "Import artists from text",
+  "importar.ayuda": "Paste a list with one artist per line (or comma-separated). They are added to the artists you follow, in this browser only.",
+  "importar.boton": "Add to my artists",
+  "importar.hecho": "{n} new artists added; you now follow {total}.",
+  "importar.vacio": "No names found in the text."
 }
