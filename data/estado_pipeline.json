@@ -5001,52 +5001,8 @@
    "cache_nuevos": 0
   },
   "artistas": {
-   "estado": "parcial",
-   "inicio": "2026-12-20T21:46:05+00:00",
-   "fin": "2026-12-20T23:32:07+00:00",
-   "segundos": 6359,
-   "servicios": {
-    "musicbrainz.org": {
-     "red": 880,
-     "cache": 0,
-     "304": 0,
-     "404_cache": 0,
-     "errores": 4,
-     "ms": 6107568,
-     "bytes": 192784,
-     "hallados": 211,
-     "5xx": 67
-    },
-    "api.deezer.com": {
-     "red": 245,
-     "cache": 0,
-     "304": 0,
-     "404_cache": 0,
-     "errores": 0,
-     "ms": 61146,
-     "bytes": 263431,
-     "hallados": 245
-    },
-    "api.listenbrainz.org": {
-     "red": 57,
-     "cache": 0,
-     "304": 0,
-     "404_cache": 0,
-     "errores": 0
-    },
-    "labs.api.listenbrainz.org": {
-     "red": 2893,
-     "cache": 0,
-     "304": 0,
-     "404_cache": 0,
-     "errores": 0,
-     "ms": 2893431,
-     "bytes": 14094738,
-     "hallados": 2893
-    }
-   },
-   "peticiones": 4075,
-   "cache_nuevos": 3
+   "estado": "en_curso",
+   "inicio": "2026-12-20T23:36:24+00:00"
   }
  },
  "ejecucion": {
@@ -9951,7 +9907,5 @@
    "hallados": 2893
   }
  },
- "parada": "2026-12-20T23:32:07+00:00",
- "parcial": true,
- "motivo_parcial": "tiempo"
+ "parada": "2026-12-20T23:32:07+00:00"
 }
