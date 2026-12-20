@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**672 tareas** · pendientes 386 · en curso 147 · hechas 139
+**673 tareas** · pendientes 387 · en curso 147 · hechas 139
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -542,6 +542,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 531 | N9.121 | Tabla en móvil: artista y disco cortados con «…» y la columna Nota casi siempre vacía. Fila de dos líneas (título + artista) y ocultar Nota si no hay. | pendiente | — | **sí** |  | después |
 | 532 | N9.122 | Zonas de toque menores de 44 px: pestañas de familia 41 px, chips de rango 34 px, buscador 42 px, 59 de 73 en el panel de Filtros; separación ≥ 8 px. | pendiente | — | **sí** |  | después |
 | 533 | N9.123 | Cabecera de lista que se parte («RESULTADOS Ordenar … 17.188 / DISCOS»), enlaces del artista y placeholder del buscador cortados, contraste de pestañas inactivas 3,46 (<4,5), Lo mejor en escritorio con la nota muy lejos del título, selector de fecha en inglés. | pendiente | — | **sí** |  | después |
+| 534 | N9.124 | «Todas» tarda unos 5,7 s en mostrar la lista (medido 20-dic con red 4G): es espera de red de los datos por años (cargarAnios en 06-busqueda-datos.js), no CPU. Pedir menos datos al primer toque, precargar los años en un hueco o paginar por trozos; que el esqueleto no sea la única señal. | pendiente | — | **sí** |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -2439,3 +2440,4 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.121 | Tabla en móvil: artista y disco cortados con «…» y la columna Nota casi siempre vacía. Fila de dos líneas (título + artista) y ocultar Nota si no hay. | site/js/04-vistas.js, site/styles.css | captura de la tabla móvil sin textos cortados | pendiente |
 | N9.122 | Zonas de toque menores de 44 px: pestañas de familia 41 px, chips de rango 34 px, buscador 42 px, 59 de 73 en el panel de Filtros; separación ≥ 8 px. | site/styles.css | revision_pantallas.cjs: dianas < 44 px = 0 en las pantallas medidas | pendiente |
 | N9.123 | Cabecera de lista que se parte («RESULTADOS Ordenar … 17.188 / DISCOS»), enlaces del artista y placeholder del buscador cortados, contraste de pestañas inactivas 3,46 (<4,5), Lo mejor en escritorio con la nota muy lejos del título, selector de fecha en inglés. | site/styles.css, site/js/04-vistas.js | capturas sin cortes; contraste ≥ 4,5 | pendiente |
+| N9.124 | «Todas» tarda unos 5,7 s en mostrar la lista (medido 20-dic con red 4G): es espera de red de los datos por años (cargarAnios en 06-busqueda-datos.js), no CPU. Pedir menos datos al primer toque, precargar los años en un hueco o paginar por trozos; que el esqueleto no sea la única señal. | site/js/06-busqueda-datos.js, scraper/web/principal.py | revision_pantallas.cjs: toque→lista pintada de «Todas» ≤ 1,5 s en móvil con 4G simulado, sin subir el peso de la primera carga | pendiente |
