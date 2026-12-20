@@ -1075,8 +1075,9 @@ button.f-ins { cursor: pointer; }
 .f-cita figcaption::before { content: "—"; }
 .f-cita .nota-caja { min-width: 28px; height: 22px; font-size: 13px; }
 .f-lista .con-miniatura { display: grid; grid-template-columns: 112px 1fr; column-gap: 14px; align-items: center; }
-.f-lista .con-miniatura .portada { width: 112px; grid-row: 1 / span 2; border-radius: 4px; }
+.f-lista .con-miniatura .portada { width: 112px; grid-row: 1 / span 3; border-radius: 4px; }
 .f-lista .con-miniatura .aviso { grid-column: 2; }
+.f-lista .con-miniatura .motivo { white-space: normal; font-size: 13px; }
 .lista .tarjeta { align-items: start; }
 .lista .t-img .nota-caja { margin-top: 4px; }
 .lista .tarjeta .t-titulo { min-height: 0; }
