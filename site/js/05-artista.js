@@ -279,15 +279,3 @@ function pintarArtista(lista, main) {
   main.querySelectorAll("[data-discografia]").forEach(b => { b.onclick = () => { estado.discografiaEntera = b.dataset.discografia; repintar(); }; });
   main.querySelectorAll("[data-disco-limpiar]").forEach(b => { b.onclick = () => { estado.discoQ = ""; estado.discoTipo = "todos"; escribirURL(); pintar(); const c = $("[data-disco-tipo=todos]", main); if (c) c.focus({ preventScroll: true }); }; });
 }
-
-// N9.127 (CLS de la página del artista): al entrar desde otra vista, el fichero del artista tarda en llegar y mientras tanto quedaba el contenido
-// anterior (el inicio) con la cabecera ya encogida: se movía y luego se cambiaba entero. Al marcarse la espera se sustituye YA por el esqueleto de la
-// cabecera (nombre real, mismo ancho de página, una línea de «cargando»): al llegar la ficha el nombre no se mueve. Sin datos inventados ni huecos:
-// el esqueleto desaparece al pintarse la página real (o el aviso de «no encontrado»).
-new MutationObserver(() => {
-  const main = $("#contenido");
-  if (!main || !estado.artista || main.getAttribute("aria-busy") !== "true" || main.querySelector(".artista-cab")) return;
-  main.classList.add("pagina-artista");
-  main.innerHTML = `<section class="artista-cab a-esqueleto" data-seccion="artista-espera"><div class="a-izq"><h1 class="a-nombre" tabindex="-1">${esc(estado.artista)}</h1>
-    <p class="a-origen a-cargando" aria-busy="true"><span class="sr">${t("artista.cargando_ficha")}</span></p></div></section>`;
-}).observe(document.getElementById("contenido") || document.documentElement, { attributes: true, attributeFilter: ["aria-busy"], subtree: !document.getElementById("contenido") });
