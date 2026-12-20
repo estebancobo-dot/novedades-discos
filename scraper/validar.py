@@ -1457,6 +1457,30 @@ def llm_sin_pago(c):
 
 
 @comprobacion
+def pruebas_web_que_faltan(c):
+    """N9.103-7.11: requisitos con `web:NOMBRE` en data/requisitos.yaml cuyo NOMBRE no aparece como texto en ninguna prueba de tests/e2e
+    (sin esa prueba el requisito se queda en «sin comprobar» para siempre). Excluye los requisitos `descartado`. Es estático: no ejecuta
+    el navegador ni mira data/validacion_web.json. Aviso (nunca fallo) con el recuento; el motivo para retirar un requisito va en
+    `descartado:`, no se quita en silencio. No inventa pruebas: solo dice cuántas faltan."""
+    datos = yaml.safe_load(open(ruta("data/requisitos.yaml"), encoding="utf-8"))
+    pedidas = {}
+    for r in datos.get("requisitos") or []:
+        if r.get("descartado"):
+            continue
+        for n in r.get("comprobaciones") or []:
+            if n.startswith("web:"):
+                pedidas.setdefault(n[4:], []).append(r["id"])
+    fuentes = glob.glob(ruta("tests/e2e/*.mjs")) + glob.glob(ruta("tests/e2e/*.cjs"))
+    if not fuentes:
+        return R("sin_datos", None, "no hay tests/e2e en este checkout")
+    texto = "\n".join(open(f, encoding="utf-8").read() for f in fuentes)
+    faltan = sorted(n for n in pedidas if not re.search(r"""['"`]""" + re.escape(n) + r"""['"`]""", texto))
+    return R("ok" if not faltan else "aviso", len(faltan),
+             f"{len(faltan)} de {len(pedidas)} nombres web: sin prueba en tests/e2e (escribir la prueba o retirar el requisito con `descartado:` y motivo)",
+             [f"{n} ({', '.join(pedidas[n])})" for n in faltan])
+
+
+@comprobacion
 def modulos_con_prueba(c):
     """R38: cada módulo de `scraper/` aparece en alguna prueba de `tests/` (se importa o se nombra). Mide cobertura de módulos,
     no cuántas pruebas hay; los módulos sin ninguna son el aviso."""
@@ -2394,6 +2418,20 @@ def calidad_artistas(c):
             avisos.append(f"{pct_sin} % de los discos sin artista identificado (máximo {tope:g} %)")
     estado = "fallo" if fallos else ("aviso" if avisos else "ok")
     return R(estado, valor, "calidad por campo de los datos de artista (ficha, discografía, biografía, parecidos)", fallos + avisos)
+
+
+@comprobacion
+def aportacion_fuentes_artistas(c):
+    """N9.103-5.12/J6: cada fuente de artistas (MusicBrainz, ListenBrainz, Deezer, Wikidata, TheAudioDB) enseña su aportación y su tasa de
+    aciertos (`scraper/artistas_metricas.py`, también en `docs/estado.md`). Avisa (`aviso_aportacion`) si una no ha consultado nada, no
+    acierta nunca o acierta menos de `artistas_fuente_tasa_min_pct` % (5), o dio más de la mitad de errores en la última carga."""
+    from .artistas_metricas import cargar_aportacion
+    f = cargar_aportacion(_leer, c.rutas, float(c.umb.get("artistas_fuente_tasa_min_pct", 5)))
+    if f is None:
+        return R("sin_datos", detalle="aún no hay data/cache/artistas.json (fase artistas)")
+    avisos = [f"{x['nombre']}: {x['aviso_aportacion']}" for x in f.values() if x["aviso_aportacion"]]
+    valor = {k: {"consultas": x["consultas"], "aciertos": x["aciertos"], "tasa_pct": x["tasa_pct"]} for k, x in f.items()}
+    return R("aviso" if avisos else "ok", valor, "aportación y acierto de cada fuente de artistas", avisos)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,87 @@
+# N9.106-A6: procedencia de cada campo de un disco: orden de fuentes, licencia, caducidad y si se puede publicar.
+# Derivado de lo que YA consta en el repo (data/contratos.yaml `claves`, data/config.yaml `caducidad`/`mapear`/`artistas`,
+# scraper/consolidar.py `fusionar`, docs/fuentes-y-generos.md tabla de licencias). NO se ha hecho ninguna petición nueva.
+# Regla: si la licencia o el permiso de publicar no consta por escrito en el repo, el valor es `por comprobar` (no se inventa).
+# Lo comprueba tests/test_campos.py: cada campo de `claves.item` y `claves.candidato` (data/contratos.yaml) tiene fuente y licencia;
+# la prueba también lee data/discos.json si existe (está en la rama `datos`) y falla si trae un campo sin entrada aquí.
+# `publicar`: si | no | por comprobar (lo que consta; no es una decisión nueva: hoy el sitio publica lo que publica).
+# `caducidad`: cuándo se vuelve a leer, con su clave en config.yaml; «sin caducidad» = lo fija la propia fuente al recoger; `por definir` = no hay regla.
+
+# Licencias que constan por escrito (fuente: docs/fuentes-y-generos.md, tabla «Licencia y uso permitido»).
+licencias:
+  musicbrainz_nombres:  {licencia: CC0,           nota: "nombres de género y datos principales de MusicBrainz"}
+  musicbrainz_etiquetas: {licencia: CC BY-NC-SA 3.0, nota: "asociaciones género-disco/artista («datos suplementarios»): no comercial con atribución"}
+  discogs_volcado:      {licencia: CC0,           nota: "volcados mensuales"}
+  discogs_api:          {licencia: por comprobar, nota: "condiciones propias y datos restringidos; la página de términos devolvió 403"}
+  wikidata:             {licencia: CC0}
+  deezer:               {licencia: por comprobar, nota: "solo consta «API pública»"}
+  itunes:               {licencia: por comprobar, nota: "solo consta el límite de ~20 peticiones/min"}
+  bandcamp:             {licencia: por comprobar}
+  wikipedia:            {licencia: por comprobar, nota: "no consta por escrito en el repo (se leen reseñas y notas con cita y enlace)"}
+  revistas:             {licencia: por comprobar, nota: "cada web tiene sus términos; solo se guardan nombre, nota, frase corta y enlace"}
+  cover_art_archive:    {licencia: por comprobar}
+  propia:               {licencia: propia, nota: "calculado por el proyecto a partir de lo anterior"}
+
+campos:
+  # ---- identidad
+  id:        {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: si, nota: "derivado de artista+título (scraper/util.py)"}
+  artista:   {fuentes: [revistas, bandcamp, musicbrainz_nombres], licencia: por comprobar, caducidad: sin caducidad, publicar: si, nota: "un nombre propio no es creación; la licencia de la web de origen no consta"}
+  titulo:    {fuentes: [revistas, bandcamp, musicbrainz_nombres], licencia: por comprobar, caducidad: sin caducidad, publicar: si}
+  mbid:      {fuentes: [musicbrainz_nombres], licencia: CC0, caducidad: "caducidad.musicbrainz.no_encontrado_dias", publicar: si}
+  mbid_artistas: {fuentes: [musicbrainz_nombres], licencia: CC0, caducidad: "caducidad.musicbrainz.no_encontrado_dias", publicar: si}
+  unidos:    {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: si}
+  # ---- fechas (consolidar.fusionar: la fecha exacta de la base gana; si no, la del otro)
+  fecha:     {fuentes: [musicbrainz_nombres, bandcamp, revistas], licencia: por comprobar, caducidad: sin caducidad, publicar: si, nota: "orden real: la fecha exacta gana (consolidar.fusionar)"}
+  fecha_exacta: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: si}
+  fecha_origen: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: si}
+  fecha_tipo: {fuentes: [revistas], licencia: por comprobar, caducidad: sin caducidad, publicar: si}
+  fecha_publicacion: {fuentes: [revistas], licencia: por comprobar, caducidad: sin caducidad, publicar: si}
+  primera_mencion: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: si}
+  detectado: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: si}
+  anio:      {fuentes: [revistas], licencia: por comprobar, caducidad: sin caducidad, publicar: si}
+  # ---- estado y tipo
+  estado:    {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: si}
+  tipo:      {fuentes: [musicbrainz_nombres, revistas, bandcamp], licencia: por comprobar, caducidad: sin caducidad, publicar: si}
+  tipo_verificado: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: si}
+  idioma:    {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: si, nota: "solo discos en inglés (regla del usuario)"}
+  requiere_subgenero: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: si}
+  # ---- sello, créditos, pistas
+  sello:     {fuentes: [revistas, bandcamp, musicbrainz_nombres], licencia: por comprobar, caducidad: sin caducidad, publicar: si}
+  creditos:  {fuentes: [musicbrainz_nombres], licencia: CC0, caducidad: "recogida.creditos_por_ejecucion (una vez por disco)", publicar: si}
+  pistas:    {fuentes: [bandcamp, musicbrainz_nombres, deezer], licencia: por comprobar, caducidad: "caducidad.deezer: reintentar_dias (7)", publicar: si}
+  # ---- géneros y etiquetas (la clasificación decide con data/clasificacion.yaml; aquí solo la licencia de la etiqueta de origen)
+  genero:    {fuentes: [revistas], licencia: por comprobar, caducidad: sin caducidad, publicar: si}
+  familias:  {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: si, nota: "salida de clasificar; evidencia = etiquetas de abajo"}
+  subgeneros: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: si, nota: "taxonomía cerrada (data/taxonomia.yaml)"}
+  etiquetas: {fuentes: [revistas, bandcamp, musicbrainz_etiquetas], licencia: CC BY-NC-SA 3.0, caducidad: "caducidad.musicbrainz", publicar: por comprobar, nota: "si se publican etiquetas de MusicBrainz, uso no comercial con atribución; no consta que el sitio las muestre con ella"}
+  etiquetas_originales: {fuentes: [revistas, bandcamp], licencia: por comprobar, caducidad: sin caducidad, publicar: si}
+  etiquetas_musicbrainz_bandcamp: {fuentes: [musicbrainz_etiquetas, bandcamp], licencia: CC BY-NC-SA 3.0, caducidad: "caducidad.musicbrainz", publicar: por comprobar, nota: "mezcla de MusicBrainz (NC-SA) y Bandcamp (por comprobar)"}
+  descripciones: {fuentes: [revistas, bandcamp], licencia: por comprobar, caducidad: sin caducidad, publicar: por comprobar, nota: "texto de terceros: máx. 5 por disco (recoger._disco); lo publicable no consta"}
+  frase:     {fuentes: [revistas, wikipedia], licencia: por comprobar, caducidad: sin caducidad, publicar: por comprobar, nota: "cita corta de una reseña; términos de cada medio sin comprobar"}
+  # ---- reseñas y notas
+  nota:      {fuentes: [wikipedia, revistas], licencia: por comprobar, caducidad: "criticas_wikipedia.refrescar_dias (14 + dispersión 7)", publicar: si}
+  resenas:   {fuentes: [wikipedia, revistas], licencia: por comprobar, caducidad: "criticas_wikipedia.refrescar_dias (14 + dispersión 7)", publicar: si, nota: "solo medio, nota, frase corta, fecha y enlace"}
+  resenas_extra: {fuentes: [revistas], licencia: por comprobar, caducidad: sin caducidad, publicar: si}
+  puesto:    {fuentes: [revistas], licencia: por comprobar, caducidad: sin caducidad, publicar: si, nota: "puesto en listas anuales"}
+  mencion:   {fuentes: [revistas], licencia: por comprobar, caducidad: sin caducidad, publicar: si}
+  # ---- enlaces, portada, fuentes
+  url:       {fuentes: [revistas], licencia: por comprobar, caducidad: "enlaces.cada_dias (90)", publicar: si}
+  enlaces:   {fuentes: [revistas, bandcamp, musicbrainz_nombres], licencia: por comprobar, caducidad: "enlaces.cada_dias (90)", publicar: si}
+  enlace_artista_bandcamp: {fuentes: [bandcamp], licencia: por comprobar, caducidad: sin caducidad, publicar: si}
+  en_bandcamp: {fuentes: [bandcamp], licencia: por comprobar, caducidad: sin caducidad, publicar: si}
+  portada:   {fuentes: [cover_art_archive, bandcamp, revistas], licencia: por comprobar, caducidad: sin caducidad, publicar: por comprobar, nota: "una portada es de su autor; la copia propia depende de portadas.py y no consta licencia"}
+  fuente:    {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: si, nota: "id de la fuente que devolvió el Item (solo en lectores)"}
+  fuentes:   {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: si}
+  extra:     {fuentes: [revistas], licencia: por comprobar, caducidad: sin caducidad, publicar: por comprobar, nota: "campo libre del lector; contenido variable"}
+  canciones: {fuentes: [deezer], licencia: por comprobar, caducidad: sin caducidad, publicar: por comprobar, nota: "añadido al comprobar contra los discos reales; revisar"}
+  deezer: {fuentes: [deezer], licencia: por comprobar, caducidad: sin caducidad, publicar: por comprobar, nota: "añadido al comprobar contra los discos reales; revisar"}
+  etiquetas_extra: {fuentes: [musicbrainz_etiquetas], licencia: por comprobar, caducidad: sin caducidad, publicar: por comprobar, nota: "añadido al comprobar contra los discos reales; revisar"}
+  evidencia: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: "no", nota: "añadido al comprobar contra los discos reales; revisar"}
+  listas_anuales: {fuentes: [revistas], licencia: por comprobar, caducidad: sin caducidad, publicar: si, nota: "añadido al comprobar contra los discos reales; revisar"}
+  motivo_sin_subgenero: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: "no", nota: "añadido al comprobar contra los discos reales; revisar"}
+  notas_agregadas: {fuentes: [revistas], licencia: por comprobar, caducidad: sin caducidad, publicar: si, nota: "añadido al comprobar contra los discos reales; revisar"}
+  portada_origen: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: "no", nota: "añadido al comprobar contra los discos reales; revisar"}
+  sello_origen: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: "no", nota: "añadido al comprobar contra los discos reales; revisar"}
+  subgeneros_frontera: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: si, nota: "añadido al comprobar contra los discos reales; revisar"}
+  version_reglas: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: "no", nota: "añadido al comprobar contra los discos reales; revisar"}
+  wikipedia: {fuentes: [wikipedia], licencia: por comprobar, caducidad: sin caducidad, publicar: por comprobar, nota: "añadido al comprobar contra los discos reales; revisar"}

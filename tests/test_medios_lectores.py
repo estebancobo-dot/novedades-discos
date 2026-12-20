@@ -35,7 +35,8 @@ def test_se_lee_antes_lo_que_se_puede_leer():
 def test_el_ritmo_respeta_el_crawl_delay_documentado_y_el_maximo_de_http():
     from scraper.config import cargar_config
     maximo = float(cargar_config().get("peticiones", {}).get("crawl_delay_maximo", 30))
-    assert L["clash"]["espera_segundos"] == 20 and L["clash"]["espera_segundos"] <= maximo
+    assert L["clash"]["decision"] == "descartar" and L["clash"]["espera_segundos"] is None     # 403 de Cloudflare el 20-dic: no se insiste
+    assert maximo >= 20
     assert all((v["espera_segundos"] or 2) >= 2 for v in L.values())          # nunca por debajo del ritmo por defecto (2 s)
 
 

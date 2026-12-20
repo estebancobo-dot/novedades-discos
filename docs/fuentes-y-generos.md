@@ -145,7 +145,7 @@ sus condiciones: identificarse y 1 petición/s. Está declarada como excepción 
 | benderham/riff-radar | Agente que busca discos de metal nuevos, los verifica con MusicBrainz y los ordena según tus gustos | 💡 Idea para más adelante: ordenar según "Mi lista" |
 | danworkman1/album-tracker-cli | Próximos discos desde Wikipedia | ✅ Ya usamos Wikipedia |
 | PaulMcInnis/Better-Release-Radar, robbyrussell/spotify-new-albums-radar, jessmartin/spotify-new-releases, MusicReleases/musicreleases.github.io, emlopezr/trackwatch, elenaecheva/album-drop-calendar | Radares con la API de Spotify | ❌ Necesitan una app de Spotify, que exige cuenta Premium |
-| GurnB/Upcoming_Album_Release_Schedule, vir-malhotra/metacritic-scraper, joelzehring/new-music-scraper | Leen Metacritic o AllMusic | ❌ Esas webs bloquean a los robots (Cloudflare) |
+| GurnB/Upcoming_Album_Release_Schedule, vir-malhotra/metacritic-scraper, joelzehring/new-music-scraper | Leen Metacritic o AllMusic | ❌ Esas webs devuelven el desafío anti-bots de Cloudflare (no es un veto de `robots.txt`) |
 | hmlON/mun, ChrisSmith/AlbumTracker | Avisos de discos nuevos de tus artistas | 💡 Idea para "Mi lista": avisar cuando un artista guardado anuncie disco |
 
 ### Repositorios de la búsqueda del usuario (capturas, 22-nov)
@@ -389,6 +389,17 @@ Cada disco junta etiquetas de varios sitios y cada sitio pesa distinto (`reglas.
 - Etiquetas sin ninguna palabra de género se descartan sin preguntar al LLM.
 - La familia sale de los subgéneros. Las genéricas («country», «metal», «rock») suman su familia aunque no haya
   subgénero.
+- **Tres capas, misma salida** (N9.103-4.13, 20-dic-2026): `scraper/clasificar.py` separa `interpretar` (lee etiquetas y descripciones → puntos
+  y rastro), `decidir` (política de `data/clasificacion.yaml` → subgéneros y motivo) y `aplicar` (según la fuente y el tipo del disco →
+  familias o descarte). `clasificar_disco` solo las encadena. Prueba de equivalencia congelada: `tests/test_clasificar_equivalencia.py`
+  (302 discos reales con su salida de antes; medido además en los 17.188 de la rama `datos`: 0 discos con salida distinta).
+- **La regla «sin palabra de género» ya no se guarda** (N9.103-4.7): `clasificar` la calcula al momento (`reglas.mapeo_regla_al_momento: true`)
+  y `python -m scraper.mapear` quita del mapeo las filas `regla`/«ninguno» que la regla recalcula (en los datos reales, 9.230 filas de 15.171;
+  quedan 18 que llevan palabra de género o las resuelve la regla de palabras y se revisan con `--auditar`). Clasificación idéntica en 17.188 discos.
+- **Historial por pasada** (N9.103-4.9): el bloque `clasificacion` de `estado_fuentes.json` guarda por pasada `version_reglas`, `discos`,
+  `cambian_subgenero_segunda_pasada`, `etiquetas_pendientes` y `acierto` (% contra la muestra revisada, por conjunto), y conserva las 30 últimas.
+- **Alias dudosos** (N9.103-4.5/4.6): `data/revision_alias.csv` (10 discos por alias) ya está revisado; los alias «amplios» de
+  `taxonomia.yaml` (`alias_amplios`) solo cuentan con condiciones. R&B y vaporwave se quedan como decidió el usuario; ningún subgénero nuevo.
 
 ### 5. Cómo se comprueba solo cada semana (`scraper/validar.py`)
 
@@ -515,9 +526,30 @@ Pesos aprendidos (acierto de cada fuente en calibración): web 0,76 (solo cuando
 | N9.105-5 | **Modelo «híbrido»** en `clasificar.py` (interruptor en `data/clasificacion.yaml`, hoy `evidencias` no implementado): regla de acuerdo de fuentes, umbral de confianza y abstención con motivo `baja_confianza`. | Debe superar a producción en la muestra ciega (principal y hF) y no empeorar ninguna fila de la muestra actual sin revisión. |
 | N9.105-6 | **Calibración de la confianza del LLM:** tabla confianza declarada frente a acierto real, y umbral de abstención elegido en calibración y comprobado en prueba. | Comprobación semanal: acierto de los discos con confianza alta ≥ 90 %. |
 | N9.105-7 | **Los 1.391 discos sin subgénero** (10,7 %): pasarlos por el juez (N9.105-4) y revisar a mano una muestra de 50 de lo que decida. | Baja del porcentaje sin subgénero por debajo del 8 % (objetivo de N9.102-2) sin bajar el acierto de la muestra ciega. |
-| N9.105-8 | **Prueba pequeña de audio, solo si hay permiso:** ver si el usuario quiere probar audio con un conjunto de 50 discos que él tenga; si no, cerrar la opción con lo escrito aquí. | Decisión del usuario apuntada en `data/peticiones.yaml`; sin ella no se hace nada. |
+| N9.105-8 | **Audio: opción cerrada** (ver «Cierre de la opción de audio» abajo). | La sección recoge la decisión; `test_docs` en verde. |
 
 *Fuentes consultadas el 13 y 14-dic-2026: las enlazadas arriba. Páginas que devolvieron 403 y por tanto no se leyeron: Discogs (términos y normas de géneros, `robots.txt`), AllMusic y RateYourMusic (`robots.txt`), Last.fm (condiciones, solo por resumen de la búsqueda).*
+
+### 9. Métricas nuevas (N9.105-2) y muestra ciega (N9.105-1, diseño)
+
+**Métricas** (`scraper/clasificacion_metricas.py`, funciones puras con pruebas en `tests/test_clasificacion_metricas.py`; repiten las tablas de la sección 4 sin script suelto). Sobre las filas revisadas con lista completa de subgéneros esperados (`casos_desde_filas`):
+- **Acierto del principal:** el primer subgénero predicho está entre los esperados.
+- **F1 por nivel** (subgénero, grupo, familia): precisión y recuerdo agregados tras proyectar predicho y esperado al nivel.
+- **F1 jerárquica (hP, hR, hF):** cada conjunto se amplía con grupo y familia; da crédito parcial a acertar la familia con el subgénero equivocado.
+- **Acierto por familia** (la familia esperada contra la del principal) y **acierto con abstención** (cobertura y acierto solo sobre lo que el código se atrevió a clasificar; predicción vacía = abstención).
+- Las filas «fuera», las por revisar y los discos desaparecidos no entran. Engancharlo en `validar.py` queda pendiente de quien toque ese fichero: una comprobación que llame a `metricas(casos_desde_filas(leer_muestra(), c.discos), arbol_de_taxonomia(c.tax_datos))` y escriba el resultado en `docs/validacion.md`.
+
+**Muestra ciega nueva: procedimiento reproducible** (solo diseño; no se ha generado ninguna etiqueta):
+1. **Universo:** discos de 2026 con fecha de lanzamiento en 2026 que no estén ya en `data/revision_clasificacion.csv` (ninguna fila repetida, ni por `id` ni por artista y título).
+2. **Estratos:** familia predicha (más «sin familia») × si el disco tiene o no etiquetas de MusicBrainz. Tamaño total 300, con al menos 100 sin etiquetas MB y al menos 5 por subgénero de `data/taxonomia.yaml`; los estratos pequeños entran enteros y el resto se reparte en proporción.
+3. **Aleatoriedad fija:** dentro de cada estrato se ordenan los discos por `sha256(semilla + id)` y se toman los primeros; la semilla va en `data/config.yaml` y la selección es la misma en cualquier máquina. Se guarda la lista de ids antes de etiquetar.
+4. **División fija:** `conjunto` = `prueba` para toda la muestra nueva (ciega); la de calibración no se toca. Nadie ajusta reglas mirando estas filas.
+5. **Etiquetado independiente:** la persona o la vía que etiqueta ve artista, título, portada y reseñas, **no** las etiquetas ni la predicción de la clasificación (se ocultan `subgeneros`, `familias` y `prediccion` al revisor). Se marca `revisor` (hoy `claude`, porque el usuario no puede revisar: la medida es optimista) y `revision` = `correcto`/`corregido`.
+6. **Sin inventar:** si no hay evidencia suficiente, la fila queda `no_verificable` y no cuenta en el acierto. La prueba de N9.105-1 comprueba los mínimos de los puntos 2 y 4.
+
+### Cierre de la opción de audio (N9.105-8)
+
+**Decisión: no se clasifica por audio.** Motivos: (1) el proyecto no tiene acceso a audio de los discos: solo metadatos y las vistas previas de terceros, cuyas condiciones no permiten bajarlas en masa y que no cubren todos los discos; (2) los modelos útiles (Essentia/Discogs-EffNet, MTG-Jamendo, y los de CLAP/MERT según su pesos) tienen licencia no comercial o dudosa y su coste de cómputo lo cargaría la Action; (3) no se podría medir: con 178 filas revisadas no hay con qué comparar contra la taxonomía de 54 subgéneros. **Alternativa adoptada:** el híbrido recomendado en la sección 1 (reglas con acuerdo de fuentes y juez LLM con evidencia textual). No se pide nada al usuario; solo se reabre si aparece una fuente de audio con licencia clara y una muestra con la que medir.
 
 ## TheAudioDB: decisión «solo género» (N9.103-5.9, 20-dic-2026)
 
@@ -548,11 +580,13 @@ añade lo reciente y lo que Wikipedia no recoge. Orden por retorno y por riesgo.
 
 | Orden | Medio | Decisión | Vía | Nota | Espera | Cobertura Wikipedia | Dónde gana |
 |---|---|---|---|---|---|---|---|
-| 1 | Pitchfork | **leer** | feed de reseñas para lo reciente + sitemap; nunca el buscador (lleva «?», vetado) | 0–10 en la ficha (falta un lector de ficha) | 2 s | 340 | indie, rock, synth |
-| 2 | Consequence | **leer** | feed (ETag/Last-Modified) y sitemap; sin búsqueda inversa (`?s=` vetado) | letra A+…F (la convierte `nota_10`) | 2 s | no medida | indie, rock, pop |
-| 3 | Clash | **leer** | sitemap, una petición cada 20 s (Crawl-delay 20), con tope por carga | 0–10 | 20 s | 252 | indie, rock, synth |
-| 4 | Mojo | **comprobar robots** | robots.txt no está documentado: una sola petición a robots.txt y a la portada de reseñas; si hay desafío o veto, descartar sin insistir | estrellas 0–5 | 2 s | 165 | rock |
+| 1 | Pitchfork | **leer** (hecho) | feed de reseñas para lo reciente + sitemap; nunca el buscador (lleva «?», vetado) | 0–10 en la ficha (`musicRating.score`) | 2 s | 340 | indie, rock, synth |
+| 2 | Consequence | **leer** (sin verificar en vivo) | solo sitemap + fichas; el **feed ya está vetado** por robots.txt (`Disallow: /feed/`, releído el 20-dic) y `?s=` también | letra A+…F en el JSON-LD de la ficha (la convierte `nota_10`) | 2 s | no medida | indie, rock, pop |
+| 3 | Mojo | **comprobar robots** | robots.txt no está documentado: una sola petición a robots.txt y a la portada de reseñas; si hay desafío o veto, descartar sin insistir | estrellas 0–5 | 2 s | 165 | rock |
+| 4 | Clash | **descartado** | el 20-dic-2026 `sitemap_index.xml` contestó 403 de Cloudflare: bloqueo, parar y no insistir (regla del usuario); solo entra por Wikipedia (252 reseñas) | 0–10 | — | 252 | — |
 | 5 | AllMusic | **descartado** | 403 con Cloudflare («Just a moment»): bloqueo, parar y no insistir (regla del usuario); solo entra por Wikipedia (444 reseñas) | estrellas | — | 444 | — |
 
-Aviso de método: `python -m scraper.medios_rendimiento` (sin red) solo ordena; sobrevalora porque los discos sin reseña son los más oscuros. Ninguno de los tres lectores «leer»
-está escrito todavía.
+Aviso de método: `python -m scraper.medios_rendimiento` (sin red) solo ordena; sobrevalora porque los discos sin reseña son los más oscuros. Estado (20-dic-2026): `scraper/medios_lectores.py` tiene
+el lector de Pitchfork (feed + ficha, probado con una ficha y un feed reales recortados en `tests/fixtures/medios/`) y el de Consequence (sitemap + ficha JSON-LD,
+probado **solo con fixture sintética**: el sitio no contestó y su estructura real está sin verificar). Todo pasa por `Navegador` (robots, ritmo) y se salta las
+URL con «?» o de las rutas vetadas (`urls_vetadas`). Aún no se llama desde el pipeline (no se tocó `scraper/pipeline.py`); falta engancharlo y decidir el tope por carga.

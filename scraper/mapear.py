@@ -18,7 +18,7 @@ import json
 import sys
 import urllib.parse
 
-from .clasificar import Taxonomia, cargar_mapeo, guardar_mapeo
+from .clasificar import Taxonomia, cargar_mapeo, guardar_mapeo, tiene_palabra_de_genero      # noqa: F401 (reexportada: la regla vive en clasificar)
 from .config import RAIZ, cargar_config, cargar_yaml, ruta
 from .http import Bloqueado, Navegador
 from .util import normalizar
@@ -135,26 +135,23 @@ def resolver(etiqueta: str, wd: Wikidata, tax: Taxonomia) -> tuple[str, str] | N
     return "ninguno", f"automático: género fuera de la taxonomía (Wikidata {g.get('id')}: {cadena})"
 
 
-def tiene_palabra_de_genero(etiqueta: str, tax: Taxonomia, extra: list[str]) -> bool:
-    """¿Contiene alguna palabra que nombre un género? (las de los alias y genéricas de la
-    taxonomía + 'palabras_de_genero' de taxonomia.yaml, también como trozo: "deathcore", "noisegaze").
-    Sin ninguna, la etiqueta es casi siempre un nombre de músico, grupo, disco, sello o lugar."""
-    n = normalizar(etiqueta).replace("#", " ")
-    palabras = set(re.findall(r"[a-z0-9&'\-]+", n))
-    voc = {w for a in list(tax.alias) + list(tax.genericas) for w in a.split() if len(w) >= 3} | set(extra)
-    voc -= {"the", "and", "new", "music", "band", "style", "sound", "old", "school", "modern", "contemporary", "time", "way"}
-    if palabras & voc:
-        return True
-    pegado = n.replace(" ", "")
-    return any(r in pegado for r in ("core", "wave", "gaze", "grass", "metal", "rock", "punk", "folk", "blues",
-                                     "pop", "jazz", "soul", "funk", "tronic", "psych", "goth", "doom", "thrash", "grind"))
-
-
 def auditar_regla_ninguno(mapeo: dict, tax: Taxonomia, extra: list[str]) -> list[str]:
     """T-M1: etiquetas que la regla «sin palabra de género» dejó en «ninguno» (origen `regla`) y que hoy SÍ llevan una palabra de género
     (porque el vocabulario creció) o que la regla de palabras resuelve: son los falsos «ninguno» que se pierden en silencio."""
     return sorted(k for k, v in mapeo.items() if v.get("origen") == "regla" and v.get("subgenero") == "ninguno"
                   and (tiene_palabra_de_genero(v["etiqueta"], tax, extra) or por_palabras(v["etiqueta"], tax)))
+
+
+def quitar_decisiones_de_regla(mapeo: dict, tax: Taxonomia, extra: list[str]) -> int:
+    """N9.103-4.7: quita del mapeo las filas «ninguno» de origen `regla` (nombres, títulos, lugares, sellos) cuya decisión
+    `clasificar` recalcula sola al momento (Taxonomia.ruido_por_regla). Solo quita las que hoy siguen siendo «ninguno» por la regla: las
+    que ya llevan una palabra de género (los falsos «ninguno») se quedan para que `--auditar` las devuelva a pendiente. Las manuales no se tocan.
+    Idempotente. → filas quitadas."""
+    fuera = [k for k, v in mapeo.items() if v.get("origen") == "regla" and v.get("subgenero") == "ninguno" and v.get("tipo") != "manual"
+             and not tiene_palabra_de_genero(v["etiqueta"], tax, extra) and not por_palabras(v["etiqueta"], tax)]
+    for k in fuera:
+        del mapeo[k]
+    return len(fuera)
 
 
 def por_palabras(etiqueta: str, tax: Taxonomia) -> str | None:
@@ -330,13 +327,23 @@ def main(args: list[str] | None = None) -> int:
         return 0
     if reglas.get("ninguno_sin_palabra_de_genero", True):
         por_regla = [k for k in pend if not tiene_palabra_de_genero(mapeo[k]["etiqueta"], tax, extra)]
-        for k in por_regla:
-            mapeo[k].update({"subgenero": "ninguno", "origen": "regla", "fecha": hoy,
-                             "nota": "sin palabra de género: nombre, título, lugar o sello (regla automática)"})
-        if por_regla:
-            guardar_mapeo(p, mapeo)
-        print(f"Regla sin palabra de género: {len(por_regla)} etiquetas → ninguno")
-        pend = [k for k in pend if mapeo[k]["subgenero"] == "pendiente"]
+        if tax.reglas.get("mapeo_regla_al_momento"):
+            # N9.103-4.7: la decisión no se guarda: clasificar la calcula al momento; aquí solo se limpia lo ya guardado
+            tax.palabras_extra = list((config.get("reglas") or {}).get("palabras_de_genero_extra") or [])
+            for k in por_regla:
+                del mapeo[k]
+            quitadas = quitar_decisiones_de_regla(mapeo, tax, extra)
+            if por_regla or quitadas:
+                guardar_mapeo(p, mapeo)
+            print(f"Regla sin palabra de género (al momento, sin guardar): {len(por_regla)} pendientes y {quitadas} filas viejas quitadas del mapeo")
+        else:
+            for k in por_regla:
+                mapeo[k].update({"subgenero": "ninguno", "origen": "regla", "fecha": hoy,
+                                 "nota": "sin palabra de género: nombre, título, lugar o sello (regla automática)"})
+            if por_regla:
+                guardar_mapeo(p, mapeo)
+            print(f"Regla sin palabra de género: {len(por_regla)} etiquetas → ninguno")
+        pend = [k for k in pend if k in mapeo and mapeo[k]["subgenero"] == "pendiente"]
     # 0b) Alias de la taxonomía como palabras enteras dentro de la etiqueta (sin coste, sin red)
     por_pal = {k: por_palabras(mapeo[k]["etiqueta"], tax) for k in pend}
     por_pal = {k: v for k, v in por_pal.items() if v}

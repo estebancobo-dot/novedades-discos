@@ -270,7 +270,7 @@ de la pantalla del móvil (la × quedaba fuera) y una escritura fallida dejaba u
 | Datos de todo 2026 | ⏳ recogida completa en curso |
 | Action de datos en GitHub | ⏳ se activa al pasar a `main` |
 | Web publicada | ⏳ falta pasar a `main` y activar GitHub Pages (Settings → Pages → Source: GitHub Actions) |
-| Comparación de funciones con AOTY, RYM, Metacritic y AllMusic | ⏳ sus webs bloquean a los robots; pendiente de revisarlas con tu navegador |
+| Comparación de funciones con AOTY, RYM, Metacritic y AllMusic | ⏳ sus webs devuelven la verificación anti-bots de Cloudflare (no es `robots.txt`; ver «N9.106-A7»); pendiente de revisarlas con tu navegador |
 
 ## 9. Cómo se ejecuta
 
@@ -458,7 +458,7 @@ Escrita leyendo el código (`scraper/`), `data/config.yaml`, `data/fuentes.yaml`
 | Bandcamp | Etiquetas de páginas conocidas | 1 por 4 s | Búsqueda prohibida por su `robots.txt`; se usa solo con enlaces ya conocidos |
 | iTunes | Portadas y enlaces de Apple | 20/min | **Apagado** (403 dos veces el 28-nov) |
 | Metacritic | Referencia de novedades | — | Solo la lista |
-| AOTY, AllMusic, RYM | — | — | Bloquean a robots (403, Cloudflare): no se usan ni se intenta saltarlo |
+| AOTY, AllMusic, RYM | — | — | Desafío anti-bots de Cloudflare (403, «Just a moment»), no `robots.txt` (N9.106-A7): no se usan ni se intenta saltarlo |
 | Claude (plan Pro) | Clasificar etiquetas raras | una vez por etiqueta | **Sin token en la Action** |
 
 Software: Python 3.12 (requests, BeautifulSoup, lxml, PyYAML, python-dateutil), pytest, Node + Playwright + axe + Lighthouse, GitHub Actions y Pages. La web es JavaScript sin framework (PWA).
@@ -467,7 +467,7 @@ Software: Python 3.12 (requests, BeautifulSoup, lxml, PyYAML, python-dateutil), 
 
 - `docs/arquitectura.md` (27-nov): comparación de funciones con Metacritic, AOTY, RYM y AllMusic y decisiones por capa (almacenamiento, ejecución, lectura, identificación, clasificación, web, búsqueda, imágenes, accesibilidad, rendimiento, pruebas, IA).
 - `docs/estado-del-arte/` (28-nov): capturas de Metacritic, New Music Tracker, AnyDecentMusic, ListenBrainz, Pitchfork, Bandcamp Daily y Musicboard.
-- **Sin hacer**: AOTY, RYM y AllMusic solo se conocen por documentación (bloquean); no hay estudio de usabilidad y UX (N9, semana que viene); no hay búsqueda sistemática de fuentes de reseñas por género, agregadores y APIs.
+- **Sin hacer**: AOTY, RYM y AllMusic solo se conocen por documentación (desafío de Cloudflare, no `robots.txt`); no hay estudio de usabilidad y UX (N9, semana que viene); no hay búsqueda sistemática de fuentes de reseñas por género, agregadores y APIs.
 
 ### 4. Huecos que esta auditoría encuentra (cada uno es una tarea)
 
@@ -1177,7 +1177,7 @@ Radiografía de `data/cache/musicbrainz.json` (medido, 12-dic): 22.268 búsqueda
 | ListenBrainz | radar `fresh-releases` por semana | **verificado hoy:** «nunca más de una llamada por segundo» por aplicación, cabeceras `X-RateLimit-*`, 429 al pasarse, User-Agent con contacto | 1,0 s | exacto en el límite; sin margen |
 | Bandcamp | páginas de disco ya conocidas (JSON-LD) | **robots.txt verificado hoy:** prohíbe `/search`, `/api/`, `/stream`, `/tools`…; sin `crawl-delay` para `*` | 4,0 s, tope 600 páginas/ejecución | se cumple: nunca se busca |
 | Wikipedia (`en.wikipedia.org`) | fuente `wikipedia` (listas de álbumes del año) | robots.txt **verificado hoy:** `Disallow: /w/` y `/wiki/Special:`; no hay regla para `/wiki/Título?action=raw`; sin `crawl-delay`; política de User-Agent con contacto | 2,0 s | G6 |
-| ~72 fuentes de reseñas, calendarios, listas | RSS o HTML | cada una su `robots.txt`; el código lo consulta por dominio y respeta `Disallow` (G7: falla abierto) | 2,0 s por defecto, 4 s Bandcamp | `heavyharmonies` lo prohíbe: no se lee; AOTY, AllMusic, RYM, Paste, Under the Radar: bloquean, no se intenta saltar |
+| ~72 fuentes de reseñas, calendarios, listas | RSS o HTML | cada una su `robots.txt`; el código lo consulta por dominio y respeta `Disallow` (G7: falla abierto) | 2,0 s por defecto, 4 s Bandcamp | `heavyharmonies` lo prohíbe: no se lee; AOTY, AllMusic, RYM, Paste, Under the Radar: desafío anti-bots de Cloudflare (no consta lectura de su `robots.txt`), no se intenta saltar |
 
 **Algoritmo paso a paso** (`recoger.main`):
 1. **Ventana** (O(1)): `desde = min(hoy − meses_atras, 1-ene del menor de anios_completos)` = 2025-01-01; `hasta = hoy + 6 meses`; en incremental `lectura_desde = hoy − 21 días`; si no, `desde − margen_dias`.
@@ -1822,7 +1822,7 @@ Complejidad O(N + C) con C ≤ 600 + 400 peticiones secuenciales; tiempo dominad
 
 **Configuración / código.** `rx_extra` (`box set|super deluxe|…`) y los umbrales 0,9 de similitud, `[:4]` géneros, `[:8]` etiquetas están en el código y deberían ir a `config.yaml` (el resto de reglas ya está).
 
-**Librerías y alternativas.** `requests` vía `Navegador`. Alternativas gratuitas para una segunda referencia independiente: listas de novedades de **ListenBrainz** (`/1/explore/fresh-releases`) y **MusicBrainz** (ya cubierta por `radar_musicbrainz`), Bandcamp Daily/Pitchfork (HTML), AOTY/RYM/AllMusic **bloquean** (no usar). Verificar términos de uso de cada una antes de adoptarlas.
+**Librerías y alternativas.** `requests` vía `Navegador`. Alternativas gratuitas para una segunda referencia independiente: listas de novedades de **ListenBrainz** (`/1/explore/fresh-releases`) y **MusicBrainz** (ya cubierta por `radar_musicbrainz`), Bandcamp Daily/Pitchfork (HTML), AOTY/RYM/AllMusic devuelven el **desafío de Cloudflare** (no usar; no es un veto de `robots.txt`). Verificar términos de uso de cada una antes de adoptarlas.
 
 **Estado del arte.** Medir «recall» frente a una fuente de verdad externa es la práctica estándar en agregadores; una sola referencia con 151 discos da un intervalo de confianza amplio (±8 puntos con 3 perdidos de ~130 relevantes; cálculo propio, sin medir con más datos).
 
@@ -2245,7 +2245,7 @@ La columna «Decisión» usa: **adoptar** (hay medida o decisión previa), **pro
 | ListenBrainz `fresh-releases` como segunda referencia | Medido en A.4.1 (200 con `release_group_mbid`) | **adoptar** si D.4 lo pide |
 | Feeds de revistas (Pitchfork/Consequence) como señal | Medido hoy: Pitchfork 200 (21,9 KB), Consequence con ETag | **probar** |
 | Scrapy/Crawlee | Sin ganancia (M3) | descartar |
-| Servicios que bloquean (AOTY, RYM, AllMusic) | D.4: bloquean | **no usar** |
+| Servicios con desafío de Cloudflare (AOTY, RYM, AllMusic) | D.4: desafío anti-bots (no `robots.txt`) | **no usar** |
 
 #### E.3.12 `validar`
 
@@ -4052,6 +4052,12 @@ fuentes.yaml, config.yaml, cachés HTTP (Actions)
 | N9.103-7.12 | Prueba de recorrido de la orquestación con base de muestra: reanudar, parcial, no crítica, `--desde`, fase fallida repetida | `tests/test_pipeline_recorrido.py` | Las 5 rutas con SIGTERM y SIGKILL (solapa con P8; se hace antes con un `FASES` falso de 3 fases) |
 | N9.103-7.13 | Dividir `semanal.yml`: `carga.yml` y `humo.yml`; margen de la completa (326 de 340 min) con corte por fases y vuelta a lanzar | `.github/workflows/` | La completa termina con ≥ 30 min de margen o se parte en dos ejecuciones encadenadas sin pérdida |
 
+**Estado de 7.1, 7.4, 7.10 y 7.11 (20-dic-2026).**
+- **7.1 · vigilante y carga en curso.** `vigilante.yml` pregunta a la API si `semanal.yml` tiene ejecuciones `in_progress`/`queued`/`waiting`/`pending` y lo deja en `ejecucion.json` (`carga_en_curso`); `vigilante.en_curso` también lo da por cierto si `estado_pipeline` está sin terminar con latido de menos de `ejecucion_a_medias_horas` (una carga muerta no se esconde: la avisa `ejecucion_a_medias`). Con carga viva no se avisa de `rojo_nuevo` (las comprobaciones de `validacion.json` dependen de datos y web de antes de la carga: así saltó `paginas_de_disco`) y esa pasada deja intacta la base de rojos de la anterior, de modo que al acabar la carga se compara contra una base limpia. Datos viejos, a medias, caché y volcado siguen avisando. Probado con estados simulados (`tests/test_vigilante.py`); sin ejecución real todavía.
+- **7.4 · regla única.** Ya estaba hecho en `validar.py` (`problemas_de_forma`, `reglas_sin_requisito`, `severidades`, `puerta` solo por `bloquea`; `tests/test_validar.py`). No se ha cambiado nada.
+- **7.10 · `mejoras`: NO se borra todavía.** `data/mejoras.yaml` lo sigue usando la tarea viva N0.32 («las que siguen pendiente») y guarda los límites y las descartadas con su medida, que no están en `tareas.yaml`. Antes de borrar hay que pasar las pendientes a tareas y las descartadas a `docs/fuentes-y-generos.md`. Tampoco se ha tocado `verificacion` ni `auditoria` (fuera de la zona de este paso).
+- **7.11 · pruebas web que faltan.** La comprobación `pruebas_web_que_faltan` (requisito P16, severidad `vigila`, nunca cierra la puerta) cuenta los nombres `web:` de `data/requisitos.yaml` que no aparecen como texto en `tests/e2e/*` y no son de un requisito `descartado`. Medido hoy: **0 de 227** (la cifra «82 faltan» de la auditoría ya no es cierta: se escribieron las pruebas). Es una comprobación estática de que la prueba existe, no de que pase ni de que mida lo pedido.
+
 ### 8. Riesgos honestos
 
 - La medida de ejecuciones es una muestra (100 de `semanal` desde el 29-nov y ~100 del resto de hoy); no hay histórico más largo y la API de cachés no está permitida desde esta sesión (HTTP 403), así que no he podido medir el tamaño real de la caché de Actions.
@@ -4395,7 +4401,7 @@ Los 8 trabajos (`ficha_mb`, `discografia_mb`, `wikidata`, `bio_wikipedia`, `deez
 | N9.103-5.9 | Decidir TheAudioDB: medir su acierto y guardar biografía, país y año como segunda opinión, o quitarlo | `enriquecer.py`, `artistas.py` | tabla acierto/cobertura sobre 300 artistas; decisión escrita |
 | N9.103-5.10 | Resolver los 2.920 nombres sin MBID: búsqueda por nombre en MusicBrainz con umbral y revisión de muestra | `artistas.py`, `revision_*.csv` | precisión ≥ 95 % en 100 casos; sube el 73,7 % de discos con artista identificado |
 | N9.103-5.11 | Popularidad con fecha y distinción «sin dato» / «no preguntado»; fama de Deezer por artista, no por disco | `artistas.py`, almacén | segunda pasada = 0 llamadas a ListenBrainz de disco; `fama_cobertura` sin los 38 sobrantes |
-| N9.103-5.12 | Medidas por trabajo (peticiones, segundos, caché, errores) en `metrica` y en `docs/estado.md` | `artistas.py`, `estado.py` | cada trabajo aparece con segundos y llamadas tras una carga |
+| N9.103-5.12 | Medidas por trabajo (peticiones, segundos, caché, errores) en `metrica` y en `docs/estado.md` | `artistas.py`, `estado.py` | cada trabajo aparece con segundos y llamadas tras una carga; además, cada fuente (MusicBrainz, ListenBrainz, Deezer, Wikidata, TheAudioDB) enseña aportación y tasa de aciertos en `docs/estado.md` («Fuentes de artistas») y en `validar` (`aportacion_fuentes_artistas`, aviso `aviso_aportacion`) |
 | N9.103-5.13 | Exportación de artistas desde el almacén y borrado de los 7 JSON y del código muerto | `exportar/artistas.py`, `web.py` | `site/data/artistas/*` idéntico; `test_separacion_codigo_datos` en verde |
 | N9.103-5.14 | Comprobación de calidad por campo en `validar` (cobertura, caducado, discrepancia) y procedencia visible | `validar.py`, `requisitos.yaml`, app | falla si un campo supera su caducidad en > 10 % |
 
@@ -5345,3 +5351,30 @@ Estudio desde cero con consultas reales el 13-dic-2026 (las URLs van en cada fil
 ### Límites de este estudio
 
 No pude abrir `discogs.com/developers` ni los términos de Discogs (403), ni la página de términos de Metacritic; AOTY dio 403 a mi cliente (no es el del proyecto: no concluye). El límite de Deezer, el estado actual del feed de Apple y el límite de 2 GiB de Releases **no** están verificados. Todas las cifras de Wikidata son de una consulta en vivo (pueden cambiar). No medí el retraso de alta de MusicBrainz, ni el rendimiento de Splink, ni cuántas fuentes traen JSON-LD: son las tareas A1, A10 y A9. Las comparaciones con servicios comerciales (Spotify, Apple, Metacritic) se basan en documentación pública y fuentes secundarias; sus procesos internos no se ven.
+
+## N9.106-A7 Motivo del rechazo de Metacritic, AOTY, AllMusic y RYM (20-dic-2026)
+
+Corrección de redacción hecha **sin ninguna petición nueva**, solo con lo que ya consta por escrito en el repo:
+
+| Web | Qué consta | Dónde | Qué NO consta |
+|---|---|---|---|
+| Album of the Year | Toda la web (géneros y RSS) devuelve «Just a moment…», la verificación anti-bots de Cloudflare | `docs/fuentes-y-generos.md` (tabla de fuentes) | Su `robots.txt` y sus términos de uso: no están leídos en el repo |
+| Metacritic (música) | La lista «All New Music by Release Date» se lee (referencia `referencias`); la ficha de un disco da 403; `docs/fuentes-y-generos.md` anota verificación de Cloudflare | `docs/arquitectura.md` (tabla de comparación), `fuentes-y-generos.md` | `docs/arquitectura.md` dice que `robots.txt` de Metacritic **no se ha verificado** («sin medir»); no hay entrada suya en `data/medios.yaml` |
+| AllMusic | 403 con Cloudflare («Just a moment») | `data/medios.yaml` (`lectores_pendientes.allmusic.robots`) | `robots.txt` |
+| RYM | Solo «bloquea» por documentación | `docs/arquitectura.md` | Medición propia |
+
+Conclusión: el motivo escrito es **desafío anti-bots de Cloudflare**, no `robots.txt`. «Términos de uso» no tiene evidencia escrita para ninguna de las cuatro: se deja como «por comprobar». La decisión **«no usar»** se mantiene (regla del usuario: ante un captcha o un bloqueo, parar y no saltarlo). No existe `docs/resenas.md`: las fichas de reseñas están en esta sección y en N9.103-3. `tests/test_docs_robots.py` falla si una línea de los documentos dice que AOTY, Metacritic, AllMusic o RYM «bloquean a los robots» sin nombrar Cloudflare o `robots.txt`. `validar.robots_por_fuente` lee el `robots` real registrado en la carga (`estado_fuentes`), no el texto de estos documentos.
+
+## N9.106-A11 Regla de tope de gasto de Actions (20-dic-2026)
+
+**Regla (regla del usuario «no gastar dinero»):** el CI no puede activar nada que cueste. Concretamente: (1) no se sube el límite de caché por encima de los 10 GB gratuitos por repositorio (ni se llama a los puntos de la API de política de caché: `storage-limit`, `retention-limit`, `usage-policy`); (2) no se usan runners de pago (`larger`, `N-core`, `gpu`): solo `ubuntu-*`; (3) no se toca facturación, presupuestos ni «spending limit». La caché que ya se usa (`actions/cache/restore|save`) queda dentro del tope porque `semanal.yml` solo empaqueta `data/cache/http` y `data/cache/lecturas`.
+
+**Comprobación automática (solo lectura de `.github/workflows/`):** `tests/test_tope_gasto.py` falla si un workflow (sin contar comentarios) contiene alguno de esos ajustes. **Pendiente, no hecho aquí:** la mitad «`gh api` de uso de caché ≤ 10 GB en `vigilante`» exige tocar `vigilante.yml`/`scraper/vigilante.py` (fuera de esta zona) y red; queda como paso de la tarea N9.106-A11 hasta que se haga con Pruebas en verde.
+
+## N9.106-A6 Procedencia por campo: `data/campos.yaml` (20-dic-2026)
+
+`data/campos.yaml` lista, para cada campo de un `Item` y de un candidato (las claves de `data/contratos.yaml`), sus **fuentes en orden**, la **licencia**, la **caducidad** (con la clave de `config.yaml` que la fija) y si se **puede publicar**. Se derivó solo de lo que ya consta (contratos, `config.yaml`, `consolidar.fusionar`, la tabla de licencias de `docs/fuentes-y-generos.md`); lo que no consta por escrito está como `por comprobar` (la mayoría de revistas, Bandcamp, Deezer, Wikipedia y Cover Art Archive) y no se ha inventado ninguna licencia. Solo constan CC0 (Wikidata, nombres y datos principales de MusicBrainz, volcado de Discogs) y CC BY-NC-SA 3.0 (etiquetas de MusicBrainz: no comercial, con atribución; por eso `publicar: por comprobar` en ellas). `tests/test_campos.py` falla si falta un campo, una fuente sin licencia declarada o una licencia inventada, y también lee `data/discos.json` cuando existe (rama `datos`). **Pendiente:** la tabla `campo` del almacén que guarda la procedencia por valor exige tocar `scraper/almacen.py`; no se hizo aquí.
+
+## N9.106-B11 Contrato ODCS (comprobado el 20-dic-2026)
+
+El bloque `odcs:` de `data/contratos.yaml` (esquema de `disco`, `candidato` y `descartado`; `quality`: filas > 0 y sin duplicados; `slaProperties`: carga semanal y 36 h de latencia máxima) y su lectura (`almacen.validar_contrato_odcs`, `almacen.verificar_esquema`) ya existían desde el commit del almacén N9.106. Sin dependencia nueva. Se añadió `tests/test_contratos_odcs.py`: comprueba las tres partes ODCS y que lo anterior (`fases`, `claves`, `metricas`, `limites`) se sigue leyendo igual.
