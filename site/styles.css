@@ -1011,7 +1011,7 @@ section.semana:nth-of-type(n+3), .bloque:nth-of-type(n+3) { content-visibility: 
   background: var(--linea); color: var(--tinta-suave); font-size: 40px; font-weight: 700; line-height: 1; user-select: none; }
 .homonimo .a-mono { width: 72px; height: 72px; font-size: 30px; }
 .a-cargando { min-height: 1.4em; width: 55%; border-radius: 6px; background: var(--linea); opacity: .55; }
-.a-origen a.a-lugar { display: inline-flex; align-items: center; min-height: 24px; color: inherit; text-decoration-line: underline; text-decoration-style: dotted; text-underline-offset: 3px; }
+.a-origen a.a-lugar { display: inline; padding-block: 6px; /* en línea para que el texto parta con normalidad (N9.123); el relleno da la zona de toque */ color: inherit; text-decoration-line: underline; text-decoration-style: dotted; text-underline-offset: 3px; }
 .a-origen a.a-lugar:hover { color: var(--acento); }
 .a-sin-dato { color: var(--tinta-suave); font-size: 14.5px; }
 .a-activo { margin: 0 0 8px; color: var(--tinta-suave); font-size: 14.5px; }
@@ -1131,7 +1131,8 @@ button.f-ins { cursor: pointer; }
   .cal-nav { width: 44px; height: 44px; }
   .orden select, .orden-vista select, .fila-ordenar select, .d-orden select, .anio-mejor select, .panel-caja select, #idioma, #fPais { min-height: 44px; }
   .b-seguir, .de-artista .b-seguir { min-height: 44px; }
-  .a-origen a.a-lugar, .a-resumen .enlace-filtro, .artista-cab .enlace-filtro, .a-enlaces a { min-height: 44px; }
+  .a-resumen .enlace-filtro, .artista-cab .enlace-filtro, .a-enlaces a { min-height: 44px; }
+  .a-origen a.a-lugar { padding-block: 12px; }
   .pestanas-listas button, .etiquetas .etiqueta-enlace, .info, .vacio-disco .chip { min-height: 44px; }
   .pestanas-listas { gap: 8px; }
   .panel input[type="date"], .panel input[type="text"], .panel input[type="search"], .panel input[type="number"], .panel select { min-height: 44px; }
