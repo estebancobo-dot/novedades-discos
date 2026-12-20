@@ -2278,5 +2278,63 @@ def duplicados_parecidos(c):
     return R("ok" if len(pares) <= maximo else "aviso", len(pares), f"{len(pares)} pares sospechosos (aviso a partir de {maximo})", ejemplos)
 
 
+@comprobacion
+def calidad_artistas(c):
+    """N9.103-5.2 / 5.5 / 5.7 / 5.14 / N9.92: calidad de los datos de artista, por campo. Falla si (a) faltan parecidos_artistas, el índice
+    de artistas o las biografías tras la carga; (b) un campo (ficha, discografía, biografía) supera su caducidad en más del
+    `artistas_caducado_max_pct` % (10); (c) hay artistas con exactamente 100 filas de discografía sin marca `truncada`. Avisa si una sola
+    semana concentra más del `artistas_semana_max_pct` % (15) de las próximas caducidades, o si los discos sin artista pasan de
+    `artistas_sin_mbid_max_pct` % (18, N9.92)."""
+    from . import artistas as A
+    r = c.rutas
+    cache = _leer(r.get("cache_artistas", "data/cache/artistas.json"), None)
+    if cache is None:
+        return R("sin_datos", detalle="aún no hay data/cache/artistas.json (fase artistas)")
+    cfg = (c.config.get("artistas") or {})
+    fallos, avisos, valor = [], [], {}
+    for clave, defecto in (("parecidos_artistas", "data/parecidos_artistas.json"), ("indice_artistas", "data/artistas_indice.json"),
+                           ("cache_bio_artistas", "data/cache/bio_artistas.json")):
+        if not os.path.exists(ruta(r.get(clave, defecto))):
+            fallos.append(f"falta {r.get(clave, defecto)} (la carga de artistas debe producirlo)")
+    maxc, maxs = float(c.umb.get("artistas_caducado_max_pct", 10)), float(c.umb.get("artistas_semana_max_pct", 15))
+    bios = _leer(r.get("cache_bio_artistas", "data/cache/bio_artistas.json"), {}) or {}
+    parec = _leer(r.get("parecidos_artistas", "data/parecidos_artistas.json"), {}) or {}
+    campos = {   # campo: ({clave: fecha}, días de vida, reparto)
+        "ficha": ({m: e.get("fecha_ficha") for m, e in cache.items() if e.get("origen") is not None},
+                  int(cfg.get("refrescar_ficha_dias", 180)), int(cfg.get("reparto_ficha_dias", 90))),
+        "discografia": ({m: e.get("fecha_discografia") for m, e in cache.items() if e.get("discografia") is not None},
+                        int(cfg.get("refrescar_discografia_dias", 60)), int(cfg.get("reparto_caducidad_dias", 60))),
+        "biografia": ({q: e.get("f") for q, e in bios.items() if e.get("t")},
+                      int((cfg.get("biografia") or {}).get("refrescar_dias", 180)), int((cfg.get("biografia") or {}).get("reparto_caducidad_dias", 30))),
+        "parecidos": ({m: e.get("f") for m, e in parec.items()}, int((cfg.get("parecidos") or {}).get("refrescar_dias", 90)), 0),
+    }
+    for nombre, (fechas, dias, reparto) in campos.items():
+        con_fecha = {k: f for k, f in fechas.items() if f}
+        if not con_fecha:
+            continue
+        _, vencidas, _ = A.caducidades_por_semana(con_fecha, dias, reparto, c.hoy)
+        pct = round(100 * vencidas / len(con_fecha), 1)
+        valor[nombre] = {"con_fecha": len(con_fecha), "sin_fecha": len(fechas) - len(con_fecha), "caducados_pct": pct}
+        if pct > maxc:
+            fallos.append(f"{nombre}: {pct} % caducado (máximo {maxc:g} %)")
+        semana = A.max_pct_semana(con_fecha, dias, reparto, c.hoy)
+        valor[nombre]["max_semana_pct"] = semana
+        if len(con_fecha) >= 100 and semana > maxs:
+            avisos.append(f"{nombre}: {semana} % de las caducidades en una semana (máximo {maxs:g} %)")
+    cortadas = [m for m, e in cache.items() if len(e.get("discografia") or []) == 100 and not e.get("truncada")]
+    if cortadas:
+        fallos.append(f"{len(cortadas)} artistas con exactamente 100 filas de discografía sin marca truncada")
+    discos = c.discos["discos"] if isinstance(c.discos, dict) else c.discos
+    if discos:
+        sin = sum(1 for d in discos if not (d.get("mbid_artistas") or []))
+        pct_sin = round(100 * sin / len(discos), 1)
+        valor["discos_sin_artista_pct"] = pct_sin
+        tope = float(c.umb.get("artistas_sin_mbid_max_pct", 18))
+        if pct_sin > tope:
+            avisos.append(f"{pct_sin} % de los discos sin artista identificado (máximo {tope:g} %)")
+    estado = "fallo" if fallos else ("aviso" if avisos else "ok")
+    return R(estado, valor, "calidad por campo de los datos de artista (ficha, discografía, biografía, parecidos)", fallos + avisos)
+
+
 if __name__ == "__main__":
     raise SystemExit(main())

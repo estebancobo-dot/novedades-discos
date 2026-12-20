@@ -834,6 +834,7 @@ requisitos:
   origen: docs/requisitos.md
   capa: datos
   comprobaciones:
+  - calidad_artistas
   - discografia_artistas
 - id: K1
   texto: 'Capturas de cada pantalla en móvil y escritorio en cada ejecución; cada fase se publica solo si cumple todos sus requisitos (lo valora la validación, no el usuario)'

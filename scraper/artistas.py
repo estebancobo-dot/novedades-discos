@@ -30,6 +30,7 @@ from concurrent.futures import ThreadPoolExecutor
 from .cache_almacen import registro_guardado
 from .config import RAIZ, cargar_config, ruta
 from .http import Bloqueado, Navegador, Prohibido, guardar_json
+from .musicbrainz import url_ficha
 
 API_MB = "https://musicbrainz.org/ws/2/"
 
@@ -144,6 +145,19 @@ def discografia(grupos: list[dict], tipos: list[str]) -> list[dict]:
     return sorted(res, key=lambda x: (x.get("a") or "9999", x.get("t") or ""), reverse=True)
 
 
+def necesita_repaginar(e: dict, pagina: int = 100, max_paginas: int = 5) -> bool:
+    """N9.103-5.7: ¿la discografía guardada quedó cortada? Sí si (a) se guardó antes de contar los release-groups (`rg_total`) y tiene
+    justo `pagina` filas o más (el límite de una sola página: probablemente había más), o (b) está marcada `truncada` y ahora se
+    permiten más páginas de las que se leyeron."""
+    if not e.get("fecha_discografia"):
+        return False                                  # sin discografía guardada: ya se pide por falta de fecha
+    if "rg_total" not in e:
+        return len(e.get("discografia") or []) >= pagina
+    if e.get("truncada"):
+        return (e.get("rg_leidos") or 0) < min(int(e["rg_total"]), pagina * max_paginas)
+    return False
+
+
 def desplazamiento(clave: str, dias: int) -> int:
     """T-A4: desplazamiento estable (0..dias-1) por clave, para que las caducidades no caigan todas la misma semana."""
     return int(hashlib.md5(clave.encode()).hexdigest(), 16) % max(1, dias)
@@ -159,6 +173,85 @@ def caducado(fecha: str | None, dias: int, clave: str, hoy: dt.date, reparto: in
 def principal(d: dict) -> str | None:
     ids = d.get("mbid_artistas") or []
     return ids[0] if ids else None
+
+
+def todos(d: dict, maximo: int = 4) -> list[str]:
+    """N9.103-5.6: TODOS los artistas del disco (no solo el primero), sin repetir y con un tope (`max_artistas_disco`)."""
+    vistos: list[str] = []
+    for m in d.get("mbid_artistas") or []:
+        if m and m not in vistos:
+            vistos.append(m)
+    return vistos[:max(1, maximo)]
+
+
+def metodo_identidad(d: dict, resueltos: dict | None = None) -> tuple[str, float]:
+    """N9.103-5.6: cómo se identificó el artista del disco y con qué confianza (0–1).
+    `disco_mb`: el disco se encontró en MusicBrainz (0,95); `busqueda`: resuelto por nombre con umbral (su puntuación);
+    `nombre_unico`: el disco no se encontró y el nombre apunta a un único artista ya conocido (0,7). Sin identificar: ('ninguno', 0)."""
+    if not (d.get("mbid_artistas") or []):
+        return "ninguno", 0.0
+    if d.get("mbid"):
+        return "disco_mb", 0.95
+    r = (resueltos or {}).get(_clave_nombre(d.get("artista")))
+    if r and r.get("m") in (d.get("mbid_artistas") or []):
+        return "busqueda", float(r.get("confianza") or 0.0)
+    return "nombre_unico", 0.7
+
+
+def _clave_nombre(nombre: str | None) -> str:
+    from .util import normalizar
+    return normalizar(nombre or "")
+
+
+def discos_por_artista(discos: list[dict], resueltos: dict | None = None, maximo: int = 4) -> dict[str, list[dict]]:
+    """N9.103-5.6: mbid → los discos donde participa (en cualquier posición), con posición, método y confianza. Una colaboración
+    («A & B», «A feat. B») une el disco con CADA integrante; dos artistas distintos nunca se mezclan (la clave es el MBID,
+    no el nombre, así que dos homónimos con MBID distinto quedan separados)."""
+    res: dict[str, list[dict]] = {}
+    for d in discos:
+        ids = todos(d, maximo)
+        metodo, conf = metodo_identidad(d, resueltos)
+        for pos, m in enumerate(ids):
+            fila = {"d": d.get("id"), "p": pos, "metodo": metodo, "confianza": conf}
+            if len(ids) > 1:
+                fila["colab"] = True
+            res.setdefault(m, []).append(fila)
+    return res
+
+
+def fecha_repartida(clave: str, dias: int, hoy: dt.date) -> str:
+    """N9.103-5.5: fecha de partida para un dato guardado SIN fecha: `hoy` menos un desplazamiento estable (0..dias-1), de modo que
+    sus caducidades caigan repartidas a lo largo de `dias` y no todas el mismo día."""
+    return (hoy - dt.timedelta(days=desplazamiento(clave, dias))).isoformat()
+
+
+def semana_de(f: dt.date) -> str:
+    """Lunes de la semana de `f` (ISO), como clave."""
+    return (f - dt.timedelta(days=f.weekday())).isoformat()
+
+
+def caducidades_por_semana(fechas: dict[str, str | None], dias: int, reparto: int, hoy: dt.date) -> tuple[dict[str, int], int, int]:
+    """N9.103-5.5: ¿cuántas peticiones caducan cada semana? → ({lunes: n}, vencidas ya, sin_fecha). Se calcula con la misma regla que
+    `caducado` (fecha + dias + desplazamiento estable por clave)."""
+    sem: Counter = Counter()
+    vencidas = sin = 0
+    for clave, f in fechas.items():
+        if not f:
+            sin += 1
+            continue
+        cad = dt.date.fromisoformat(f) + dt.timedelta(days=dias + (desplazamiento(clave, reparto) if reparto else 0))
+        if cad < hoy:
+            vencidas += 1
+        else:
+            sem[semana_de(cad)] += 1
+    return dict(sorted(sem.items())), vencidas, sin
+
+
+def max_pct_semana(fechas: dict[str, str | None], dias: int, reparto: int, hoy: dt.date) -> float:
+    """El mayor % de las fechas con caducidad futura que cae en una sola semana (la meta: ≤ 15 %)."""
+    sem, _, _ = caducidades_por_semana(fechas, dias, reparto, hoy)
+    total = sum(sem.values())
+    return round(100 * max(sem.values()) / total, 1) if total else 0.0
 
 
 def artista_deezer(canciones: list[dict], artista: str) -> int | None:
@@ -325,7 +418,8 @@ def _discografias(cfg: dict, R: dict, discos: list[dict], nav: Navegador) -> str
     refrescar = int(cfg.get("refrescar_discografia_dias", 60))
     maximo = int(cfg.get("max_consultas", 4000))
 
-    mbids = Counter(m for d in discos if (m := principal(d)))
+    maxart = int(cfg.get("max_artistas_disco", 4))                 # N9.103-5.6: todos los artistas del disco, no solo el primero
+    mbids = Counter(m for d in discos for m in todos(d, maxart))
     print(f"artistas: {len(mbids)} con identificador de MusicBrainz (de {len(discos)} discos)")
     consultas, bloqueo = 0, None
 
@@ -341,7 +435,8 @@ def _discografias(cfg: dict, R: dict, discos: list[dict], nav: Navegador) -> str
             return None
         except ConnectionError:
             return None
-        consultas += 1
+        if not getattr(r, "desde_cache", False):
+            consultas += 1                  # solo cuentan las peticiones de verdad, no las respuestas de la caché
         if r.estado != 200:
             return None
         try:
@@ -349,30 +444,35 @@ def _discografias(cfg: dict, R: dict, discos: list[dict], nav: Navegador) -> str
         except ValueError:
             return None
 
-    reparto = int(cfg.get("reparto_caducidad_dias", 14))            # T-A4
-    wd_tope = int(cfg.get("wd_max_por_ejecucion", 1000))            # T-A1: recarga escalonada por wd_visto
+    reparto = int(cfg.get("reparto_caducidad_dias", 60))            # T-A4 / N9.103-5.5: el reparto cubre la caducidad entera
+    dias_ficha = int(cfg.get("refrescar_ficha_dias", 180))          # N9.103-5.5: la ficha (origen, miembros…) también caduca
+    reparto_ficha = int(cfg.get("reparto_ficha_dias", 90))
+    wd_tope = int(cfg.get("wd_max_por_ejecucion", 1000))            # T-A1: recarga escalonada (por versión o por caducidad)
     reintento_fallo = int(cfg.get("reintento_fallo_dias", 30))      # T-A3
     pagina = 100
     max_paginas = int(cfg.get("max_paginas_discografia", 5))        # T-A8
     wd_recargas = 0
     for i, m in enumerate(sorted(mbids, key=lambda x: -mbids[x])):
         e = cache.get(m) or {}
+        if e.get("origen") is not None and not e.get("fecha_ficha"):
+            e["fecha_ficha"] = fecha_repartida(m, dias_ficha, hoy)   # N9.103-5.5: ficha sin fecha → se reparte, no caduca toda junta
         falta_origen = "origen" not in e
-        falta_wd = not falta_origen and e.get("wd_visto") != VERSION_FICHA
+        falta_wd = not falta_origen and (e.get("wd_visto") != VERSION_FICHA or caducado(e.get("fecha_ficha"), dias_ficha, m, hoy, reparto_ficha))
         if falta_wd and wd_recargas >= wd_tope:
             falta_wd = False
         fallo_reciente = e.get("fallo") and not caducado(e["fallo"], reintento_fallo, m, hoy)
         if (falta_origen or falta_wd) and not fallo_reciente:
-            url = f"{API_MB}artist/{m}?inc={RELACIONES}&fmt=json"
+            url = url_ficha(m)          # N9.103-5.3: la misma URL que usa recoger → su respuesta ya está en la caché
             if falta_wd:
                 wd_recargas += 1
             info = _cache_http(nav, url) or pedir(url)
             if info:
                 e["nombre"], e["origen"], e["wd_visto"] = info.get("name"), origen(info, tax, cfg), VERSION_FICHA
+                e["fecha_ficha"] = hoy.isoformat()
                 e.pop("fallo", None)
             elif not bloqueo and consultas < maximo:
                 e["fallo"] = hoy.isoformat()                         # T-A3: no repetir cada día un 404
-        if caducado(e.get("fecha_discografia"), refrescar, m, hoy, reparto):
+        if caducado(e.get("fecha_discografia"), refrescar, m, hoy, reparto) or necesita_repaginar(e, pagina, max_paginas):
             grupos, total, off, completo = [], None, 0, True
             for _ in range(max_paginas):
                 sufijo = f"&offset={off}" if off else ""          # la primera página conserva su URL (caché ya hecha)
@@ -388,8 +488,11 @@ def _discografias(cfg: dict, R: dict, discos: list[dict], nav: Navegador) -> str
             if completo and total is not None:
                 e["discografia"] = discografia(grupos, tipos)
                 e["fecha_discografia"] = hoy.isoformat()
+                e["rg_total"], e["rg_leidos"] = total, len(grupos)   # N9.103-5.7: cuántos release-groups hay y cuántos se leyeron
                 if total > len(grupos):
                     e["truncada"] = True
+                else:
+                    e.pop("truncada", None)                           # N9.103-5.7: ya completa → sin marca vieja
         if e:
             cache[m] = e
         if i % 100 == 0:
@@ -445,6 +548,9 @@ def biografias(config: dict, cache_artistas: dict, nav: Navegador) -> str | None
         return not e or caducado(e.get("f"), refrescar if e.get("t") else reintento, q, hoy, reparto)
     pendientes = [q for q in qs if toca(q)][:int(cfg.get("maximo", 2000))]
     if not pendientes:
+        if not os.path.exists(p):                       # N9.103-5.2: el fichero existe tras la carga aunque no haya nada que pedir
+            os.makedirs(os.path.dirname(p) or ".", exist_ok=True)
+            guardar_json(p, cache, ensure_ascii=False, indent=0, sort_keys=True)
         return None
     api_wd, api_wp = cfg.get("api_wikidata", "https://www.wikidata.org/w/api.php"), cfg.get("api_wikipedia", "https://en.wikipedia.org/w/api.php")
     lote_wd, lote_wp = min(50, int(cfg.get("lote_wikidata", 50))), min(20, int(cfg.get("lote_wikipedia", 20)))
@@ -490,6 +596,95 @@ def biografias(config: dict, cache_artistas: dict, nav: Navegador) -> str | None
     guardar_json(p, cache, ensure_ascii=False, indent=0, sort_keys=True)
     print(f"biografías: {sum(1 for e in cache.values() if e.get('t'))} con texto · {len(pendientes)} pedidas ahora")
     return bloqueo
+
+
+# ---------------------------------------------------------------- N9.103-5.10: artistas sin MBID, por búsqueda con umbral
+def elegir_por_busqueda(resultados: list[dict], nombre: str, umbral_nombre: float = 0.92, score_min: int = 95, margen: int = 10) -> dict | None:
+    """Elige el artista de una búsqueda de MusicBrainz o ninguno (nunca se adivina). Vale un resultado si su nombre se parece al
+    buscado (≥ `umbral_nombre`) y MusicBrainz le da ≥ `score_min`. Con dos candidatos válidos distintos (homónimos) solo si el mejor
+    saca `margen` puntos al segundo; si no, es ambiguo y no se elige. → {m, nombre, score, confianza} o None."""
+    from .util import similitud
+    validos = []
+    for a in resultados or []:
+        sim = similitud(a.get("name"), nombre)
+        try:
+            score = int(a.get("score") or 0)
+        except (TypeError, ValueError):
+            score = 0
+        if a.get("id") and sim >= umbral_nombre and score >= score_min:
+            validos.append((score, sim, a))
+    if not validos:
+        return None
+    validos.sort(key=lambda x: (-x[0], -x[1]))
+    mejor = validos[0]
+    if len(validos) > 1 and mejor[0] - validos[1][0] < margen:
+        return None                                      # homónimos: no se mezcla
+    return {"m": mejor[2]["id"], "nombre": mejor[2].get("name"), "score": mejor[0], "confianza": round(mejor[0] / 100 * mejor[1], 3)}
+
+
+def nombres_sin_mbid(discos: list[dict]) -> Counter:
+    """Nombre (tal como sale en el disco) → nº de discos, solo de discos SIN ningún artista identificado."""
+    return Counter(d["artista"] for d in discos if d.get("artista") and not (d.get("mbid_artistas") or []))
+
+
+def aplicar_resueltos(discos: list[dict], busqueda: dict) -> int:
+    """Pone `mbid_artistas` en los discos sin él cuyo nombre se resolvió por búsqueda (en memoria; no toca discos.json). → nº de discos."""
+    n = 0
+    for d in discos:
+        if d.get("mbid_artistas") or not d.get("artista"):
+            continue
+        r = busqueda.get(_clave_nombre(d["artista"]))
+        if r and r.get("m"):
+            d["mbid_artistas"] = [r["m"]]
+            n += 1
+    return n
+
+
+def resolver_nombres(config: dict, discos: list[dict], nav: Navegador) -> tuple[dict, str | None]:
+    """Resuelve por búsqueda (artist/?query=, ≤ 1/s, la capa común) los nombres sin MBID → data/cache/artistas_busqueda.json
+    {clave: {n, m|None, score, confianza, f}}. Solo `maximo` por ejecución (los de más discos primero); un «ninguno» se repite a
+    los `reintento_dias`. Devuelve (los resueltos {clave: {m, confianza}}, motivo si la web bloquea)."""
+    cfg = (config.get("artistas") or {}).get("resolver_nombres") or {}
+    p = ruta(config["rutas"].get("cache_artistas_busqueda", "data/cache/artistas_busqueda.json"))
+    cache = _leer_json(p, {})
+    bloqueo = None
+    if cfg.get("activo", True):
+        hoy = dt.date.today()
+        reint, refresco = int(cfg.get("reintento_dias", 90)), int(cfg.get("refrescar_dias", 365))
+        por_clave: dict[str, tuple[str, int]] = {}
+        for nombre, n in nombres_sin_mbid(discos).items():
+            k = _clave_nombre(nombre)
+            if k and (k not in por_clave or n > por_clave[k][1]):
+                por_clave[k] = (nombre, n)
+        hechos = 0
+        for k, (nombre, _) in sorted(por_clave.items(), key=lambda x: (-x[1][1], x[0])):
+            e = cache.get(k)
+            if e and not caducado(e.get("f"), refresco if e.get("m") else reint, k, hoy, 30):
+                continue
+            if hechos >= int(cfg.get("maximo", 300)):
+                break
+            try:
+                r = nav.get(f"{API_MB}artist/?fmt=json&limit=5&query=" + urllib.parse.quote(f'artist:"{nombre}"'), usar_cache=True, acepta="application/json")
+            except (Bloqueado, Prohibido) as ex:          # regla del usuario: parar y avisar
+                bloqueo = str(ex)
+                print(f"  ⚠ MusicBrainz bloquea: {ex}. Se para y se avisa.")
+                break
+            except ConnectionError:
+                continue
+            hechos += 1
+            if r.estado != 200:
+                continue
+            try:
+                lista = json.loads(r.texto).get("artists") or []
+            except ValueError:
+                continue
+            el = elegir_por_busqueda(lista, nombre, float(cfg.get("umbral_nombre", 0.92)), int(cfg.get("score_min", 95)), int(cfg.get("margen", 10)))
+            cache[k] = {"n": nombre, "f": hoy.isoformat(), **({"m": el["m"], "score": el["score"], "confianza": el["confianza"]} if el else {"m": None})}
+        if hechos:
+            os.makedirs(os.path.dirname(p) or ".", exist_ok=True)
+            guardar_json(p, cache, ensure_ascii=False, indent=0, sort_keys=True)
+        print(f"resolver nombres: {hechos} búsquedas · {sum(1 for v in cache.values() if v.get('m'))} nombres resueltos de {len(cache)} buscados")
+    return {k: {"m": v["m"], "confianza": v.get("confianza") or 0.0} for k, v in cache.items() if v.get("m")}, bloqueo
 
 
 # ---------------------------------------------------------------- nombres, índice y salida
@@ -539,7 +734,8 @@ def componer_salida(config: dict, discos: list[dict], fama: dict | None = None) 
     cache = _leer_json(ruta(R.get("cache_artistas", "data/cache/artistas.json")), {})
     fama = fama if fama is not None else _leer_json(ruta(R.get("fama_artistas", "data/fama_artistas.json")), {})
     bios = _leer_json(ruta(R.get("cache_bio_artistas", "data/cache/bio_artistas.json")), {})
-    mbids = {m for d in discos if (m := principal(d))}
+    maxart_s = int((config.get("artistas") or {}).get("max_artistas_disco", 4))
+    mbids = {m for d in discos for m in todos(d, maxart_s)}
     alias, bandcamp = conciliar_nombres(discos, cache), bandcamp_de(discos)
     salida = {}
     for m in sorted(mbids):
@@ -556,6 +752,12 @@ def componer_salida(config: dict, discos: list[dict], fama: dict | None = None) 
         os.makedirs(os.path.dirname(ruta(R.get(clave, defecto))) or ".", exist_ok=True)
     guardar_json(ruta(R.get("artistas", "data/artistas.json")), salida, ensure_ascii=False, indent=0, sort_keys=True)
     guardar_json(ruta(R.get("indice_artistas", "data/artistas_indice.json")), indice_artistas(salida, discos), ensure_ascii=False, separators=(",", ":"))
+    # N9.103-5.6: discos de cada artista (todas las posiciones; una colaboración une el disco con cada integrante), método y confianza
+    busq = _leer_json(ruta(R.get("cache_artistas_busqueda", "data/cache/artistas_busqueda.json")), {})
+    maxart = int((config.get("artistas") or {}).get("max_artistas_disco", 4))
+    p_ad = ruta(R.get("artistas_discos", "data/artistas_discos.json"))
+    os.makedirs(os.path.dirname(p_ad) or ".", exist_ok=True)
+    guardar_json(p_ad, discos_por_artista(discos, {k: v for k, v in busq.items() if v.get("m")}, maxart), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     return salida
 
 
@@ -564,15 +766,23 @@ def _popularidad(cfg: dict, R: dict, discos: list[dict], nav: Navegador) -> str 
     pop_cfg = cfg.get("popularidad") or {}
     if not pop_cfg.get("activo", True):
         return None
+    from . import popularidad as P
     p_pop = ruta(R.get("popularidad", "data/popularidad.json"))
-    pop = _leer_json(p_pop, {})
+    p_est = ruta(R.get("popularidad_estado", "data/popularidad_estado.json"))
+    pop, est = _leer_json(p_pop, {}), _leer_json(p_est, {})
+    hoy = dt.date.today()
     rgs = [d["mbid"] for d in discos if d.get("mbid")]
+    # N9.103-5.11: los que ya traían oyentes antes de existir el estado se anotan hoy repartidos (no se vuelven a pedir todos a la vez)
+    for m in pop:
+        est.setdefault(m, {"f": fecha_repartida(m, int(pop_cfg.get("refrescar_dias", 30)), hoy), "r": P.DATO})
+    pend = [m for m in dict.fromkeys(rgs) if P.toca_preguntar(est, m, hoy, int(pop_cfg.get("refrescar_dias", 30)),
+                                                              int(pop_cfg.get("sin_dato_dias", 90)), int(pop_cfg.get("reparto_caducidad_dias", 30)))]
     lote = int(pop_cfg.get("lote", 100))
     url = pop_cfg.get("url", "https://api.listenbrainz.org/1/popularity/release-group")
     ok, bloq = 0, None
-    for j in range(0, len(rgs), lote):
+    for j in range(0, len(pend), lote):
         try:
-            datos = _json_lb(nav, url, {"release_group_mbids": rgs[j:j + lote]})
+            datos = _json_lb(nav, url, {"release_group_mbids": pend[j:j + lote]})
         except (Bloqueado, Prohibido) as e:      # parar y avisar
             print(f"  ⚠ ListenBrainz bloquea: {e}. Se para y se avisa.")
             bloq = str(e)
@@ -580,14 +790,10 @@ def _popularidad(cfg: dict, R: dict, discos: list[dict], nav: Navegador) -> str 
         except ConnectionError as e:             # no es imprescindible: se avisa y se sigue con el resto
             print(f"  popularidad: lote {j // lote + 1} sin respuesta ({e})")
             continue
-        for x in datos:
-            if x.get("total_user_count"):
-                pop[x["release_group_mbid"]] = {"oyentes": x["total_user_count"], "escuchas": x.get("total_listen_count") or 0}
-                ok += 1
-            else:
-                pop.pop(x["release_group_mbid"], None)
+        ok += P.registrar_lote(pop, est, pend[j:j + lote], datos, hoy)[0]
+    guardar_json(p_est, est, ensure_ascii=False, indent=0, sort_keys=True)
     guardar_json(p_pop, pop, ensure_ascii=False, indent=0, sort_keys=True)
-    print(f"popularidad: {ok} discos con oyentes en ListenBrainz (de {len(rgs)} con identificador)")
+    print(f"popularidad: {len(pop)} discos con oyentes en ListenBrainz (de {len(rgs)} con identificador; {len(pend)} preguntados ahora, {ok} con dato)")
     return bloq
 
 
@@ -602,6 +808,8 @@ def main(argv: list[str] | None = None) -> int:
     discos = _leer_json(ruta(R["discos"]), [])
     discos = discos["discos"] if isinstance(discos, dict) else discos
     nav = Navegador(config, RAIZ)
+    resueltos = {k: v for k, v in _leer_json(ruta(R.get("cache_artistas_busqueda", "data/cache/artistas_busqueda.json")), {}).items() if v.get("m")}
+    aplicar_resueltos(discos, resueltos)             # N9.103-5.10: lo ya resuelto en cargas anteriores (sin peticiones)
     if "--solo-fama" in argv:
         fama_artistas(config, discos, nav)
         parecidos_artistas(config, discos, nav)          # T-A2: N9.31, antes nunca se llamaba desde la fase
@@ -626,7 +834,9 @@ def main(argv: list[str] | None = None) -> int:
         return _fama_dz(fama_cfg, discos, nav, fama, candado, fama_p) if fama_cfg.get("activo", True) else None
 
     def mb():
-        b = _discografias(cfg, R, discos, nav)
+        r_nombres, b_res = resolver_nombres(config, discos, nav)
+        aplicar_resueltos(discos, r_nombres)
+        b = _discografias(cfg, R, discos, nav) or b_res
         # N9.40: biografías (Wikidata y Wikipedia, otros servidores): después de las fichas, con los Q ya conocidos
         b_wiki = biografias(config, _leer_json(ruta(R.get("cache_artistas", "data/cache/artistas.json")), {}), nav)
         return b, b_wiki

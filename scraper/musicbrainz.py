@@ -22,6 +22,14 @@ from .http import Bloqueado, Navegador, guardar_json
 from .util import dias_escalonados, normalizar, similitud
 
 API = "https://musicbrainz.org/ws/2/"
+# N9.103-5.3: UNA sola URL de ficha de artista para `recoger` (MusicBrainz.artista) y para la fase `artistas`: misma URL = misma
+# entrada de la caché HTTP, así que la segunda no vuelve a pedir lo que la primera ya trajo (con las relaciones de artista).
+INC_FICHA = "genres+tags+url-rels+artist-rels"
+
+
+def url_ficha(mbid: str) -> str:
+    """URL completa de la ficha de un artista (la misma para recoger y artistas)."""
+    return f"{API}artist/{mbid}?inc={INC_FICHA}&fmt=json"
 
 
 def _esc(s: str) -> str:
@@ -286,7 +294,7 @@ class MusicBrainz:
         k = f"art:{mbid}"
         if k in self.cache:
             return self.cache[k]
-        d = self._json(f"artist/{mbid}?inc=genres+tags+url-rels&fmt=json")
+        d = self._json(url_ficha(mbid)[len(API):])
         if d is None:
             return {}
         res = {
