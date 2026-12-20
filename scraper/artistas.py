@@ -821,24 +821,37 @@ def main(argv: list[str] | None = None) -> int:
     fama = _leer_json(fama_p, {})
     fama.setdefault("lb", {}), fama.setdefault("dz", {}), fama.setdefault("dz_disco", {})
     candado = threading.Lock()
+    from .artistas_metricas import Medidor            # N9.103-5.12: segundos, peticiones, caché y errores de cada trabajo
+    medidor = Medidor(nav)
+    W_LB, W_DZ, W_MB = ["api.listenbrainz.org", "labs.api.listenbrainz.org"], ["api.deezer.com"], ["musicbrainz.org"]
+    W_WIKI = ["wikidata.org", "en.wikipedia.org"]
 
     def lb():
-        bloq = _popularidad(cfg, R, discos, nav)
+        with medidor.trabajo("popularidad", W_LB):
+            bloq = _popularidad(cfg, R, discos, nav)
         if not bloq and fama_cfg.get("activo", True):
-            bloq = _fama_lb(fama_cfg, discos, nav, fama, candado)
+            with medidor.trabajo("fama_listenbrainz", W_LB):
+                bloq = _fama_lb(fama_cfg, discos, nav, fama, candado)
         if not bloq:
-            parecidos_artistas(config, discos, nav)        # T-A2
+            with medidor.trabajo("parecidos", W_LB):
+                parecidos_artistas(config, discos, nav)        # T-A2
         return bloq
 
     def dz():
-        return _fama_dz(fama_cfg, discos, nav, fama, candado, fama_p) if fama_cfg.get("activo", True) else None
+        if not fama_cfg.get("activo", True):
+            return None
+        with medidor.trabajo("fama_deezer", W_DZ):
+            return _fama_dz(fama_cfg, discos, nav, fama, candado, fama_p)
 
     def mb():
-        r_nombres, b_res = resolver_nombres(config, discos, nav)
+        with medidor.trabajo("resolver_nombres", W_MB):
+            r_nombres, b_res = resolver_nombres(config, discos, nav)
         aplicar_resueltos(discos, r_nombres)
-        b = _discografias(cfg, R, discos, nav) or b_res
+        with medidor.trabajo("fichas_y_discografias", W_MB):
+            b = _discografias(cfg, R, discos, nav) or b_res
         # N9.40: biografías (Wikidata y Wikipedia, otros servidores): después de las fichas, con los Q ya conocidos
-        b_wiki = biografias(config, _leer_json(ruta(R.get("cache_artistas", "data/cache/artistas.json")), {}), nav)
+        with medidor.trabajo("biografias", W_WIKI):
+            b_wiki = biografias(config, _leer_json(ruta(R.get("cache_artistas", "data/cache/artistas.json")), {}), nav)
         return b, b_wiki
 
     try:
@@ -849,6 +862,7 @@ def main(argv: list[str] | None = None) -> int:
         if fama_cfg.get("activo", True):
             _guardar_fama(fama_p, fama, candado)
         componer_salida(config, discos, fama)        # lo guardado hasta aquí, aunque la fase termine con aviso
+        medidor.guardar(ruta(R.get("metricas_artistas", "data/metricas_artistas.json")))
     avisos = [f"{n}: {b}" for n, b in (("MusicBrainz", bloqueo), ("Wikidata/Wikipedia", bloq_wiki), ("ListenBrainz", bloq_lb), ("Deezer", bloq_dz)) if b]
     if avisos:
         print("artistas: FASE CON AVISO por bloqueo (T-A7) en " + " · ".join(avisos))

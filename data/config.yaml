@@ -330,6 +330,7 @@ rutas:
   artistas_discos: data/artistas_discos.json   # N9.103-5.6: discos de cada artista (todas las posiciones), método y confianza
   parecidos_artistas: data/parecidos_artistas.json   # artistas parecidos (ListenBrainz)
   cache_bio_artistas: data/cache/bio_artistas.json   # biografía corta de cada artista (Wikidata → Wikipedia)
+  metricas_artistas: data/metricas_artistas.json   # N9.103-5.12: segundos, peticiones, caché y errores de cada trabajo de la fase artistas
   indice_artistas: data/artistas_indice.json         # A–Z ligero de artistas (la web lo copia a site/data/artistas/indice.json)
   fama_artistas: data/fama_artistas.json     # oyentes (ListenBrainz) y seguidores (Deezer) de cada artista
   cache_radar_deezer: data/cache/radar_deezer.json  # número de Deezer de cada artista y sus relacionados (radar)
