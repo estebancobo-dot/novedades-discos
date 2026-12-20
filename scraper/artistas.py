@@ -726,16 +726,33 @@ def indice_artistas(salida: dict, discos: list[dict]) -> dict:
     return {"v": 1, "a": [[n, c] for n, c in sorted(cuenta.items(), key=lambda x: (normalizar(x[0]), x[0]))]}
 
 
-def componer_salida(config: dict, discos: list[dict], fama: dict | None = None) -> dict:
-    """data/artistas.json (lo que lee la web): la ficha de cada artista con MBID + `lb` (oyentes de ListenBrainz), `bandcamp`,
-    `alias`, `bio` y `bio_url` dentro de `origen` (así `web.py` los copia a site/data/artistas sin cambiar), y
-    data/artistas_indice.json. Lee cachés ya guardadas: no hace peticiones."""
+# N9.103-5.13: los ficheros que escribe la fase para la web, en un solo sitio (clave de `rutas` → ruta por defecto).
+# Al llegar el almacén (5.4) cambiará solo `exportar_artistas`; los 7 JSON se borrarán cuando el coordinador lo confirme.
+FICHEROS_EXPORTADOS = {"artistas": "data/artistas.json", "indice_artistas": "data/artistas_indice.json",
+                       "artistas_discos": "data/artistas_discos.json"}
+FICHEROS_FASE = {**FICHEROS_EXPORTADOS, "fama_artistas": "data/fama_artistas.json", "parecidos_artistas": "data/parecidos_artistas.json",
+                 "popularidad": "data/popularidad.json", "popularidad_estado": "data/popularidad_estado.json",
+                 "cache_bio_artistas": "data/cache/bio_artistas.json", "cache_artistas_busqueda": "data/cache/artistas_busqueda.json",
+                 "cache_artistas": "data/cache/artistas.json"}
+# N9.103-5.13: código que ya no usa ningún camino de producción (solo pruebas). NO se borra todavía: lo comprueba
+# tests/test_artistas_exportar.py (si alguien lo vuelve a usar o lo borra, la prueba avisa y se actualiza esta lista).
+CODIGO_MUERTO = {"scraper.popularidad.estado_de": "solo lo llaman pruebas; `toca_preguntar` y `registrar_lote` ya cubren el estado"}
+
+
+def exportar_artistas(config: dict, discos: list[dict], fama: dict | None = None, escribir: bool = True) -> dict:
+    """UNA función para sacar los artistas: {artistas, indice, artistas_discos} a partir de lo ya guardado (sin peticiones).
+    - artistas: la ficha de cada artista con MBID + `lb` (oyentes), `bandcamp`, `alias`, `bio` y `bio_url` dentro de `origen`
+      (así `web.py` los copia a site/data/artistas sin cambiar).
+    - indice: A–Z ligero (nombre, nº de discos nuestros).
+    - artistas_discos (N9.103-5.6): discos de cada artista (todas las posiciones; una colaboración une el disco con cada integrante),
+      con método y confianza.
+    Con `escribir=False` solo calcula (así el almacén, 5.4, podrá guardar lo mismo sin pasar por ficheros)."""
     R = config["rutas"]
     cache = _leer_json(ruta(R.get("cache_artistas", "data/cache/artistas.json")), {})
     fama = fama if fama is not None else _leer_json(ruta(R.get("fama_artistas", "data/fama_artistas.json")), {})
     bios = _leer_json(ruta(R.get("cache_bio_artistas", "data/cache/bio_artistas.json")), {})
-    maxart_s = int((config.get("artistas") or {}).get("max_artistas_disco", 4))
-    mbids = {m for d in discos for m in todos(d, maxart_s)}
+    maxart = int((config.get("artistas") or {}).get("max_artistas_disco", 4))
+    mbids = {m for d in discos for m in todos(d, maxart)}
     alias, bandcamp = conciliar_nombres(discos, cache), bandcamp_de(discos)
     salida = {}
     for m in sorted(mbids):
@@ -748,17 +765,22 @@ def componer_salida(config: dict, discos: list[dict], fama: dict | None = None) 
                  "bio": bio.get("t"), "bio_url": bio.get("u") if bio.get("t") else None}
         e["origen"] = {**o, **{k: v for k, v in extra.items() if v}}
         salida[m] = e
-    for clave, defecto, datos in (("artistas", "data/artistas.json", salida), ("indice_artistas", "data/artistas_indice.json", None)):
-        os.makedirs(os.path.dirname(ruta(R.get(clave, defecto))) or ".", exist_ok=True)
-    guardar_json(ruta(R.get("artistas", "data/artistas.json")), salida, ensure_ascii=False, indent=0, sort_keys=True)
-    guardar_json(ruta(R.get("indice_artistas", "data/artistas_indice.json")), indice_artistas(salida, discos), ensure_ascii=False, separators=(",", ":"))
-    # N9.103-5.6: discos de cada artista (todas las posiciones; una colaboración une el disco con cada integrante), método y confianza
     busq = _leer_json(ruta(R.get("cache_artistas_busqueda", "data/cache/artistas_busqueda.json")), {})
-    maxart = int((config.get("artistas") or {}).get("max_artistas_disco", 4))
-    p_ad = ruta(R.get("artistas_discos", "data/artistas_discos.json"))
-    os.makedirs(os.path.dirname(p_ad) or ".", exist_ok=True)
-    guardar_json(p_ad, discos_por_artista(discos, {k: v for k, v in busq.items() if v.get("m")}, maxart), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
-    return salida
+    res = {"artistas": salida, "indice": indice_artistas(salida, discos),
+           "artistas_discos": discos_por_artista(discos, {k: v for k, v in busq.items() if v.get("m")}, maxart)}
+    if escribir:
+        for clave, dato, kw in (("artistas", res["artistas"], dict(ensure_ascii=False, indent=0, sort_keys=True)),
+                                ("indice_artistas", res["indice"], dict(ensure_ascii=False, separators=(",", ":"))),
+                                ("artistas_discos", res["artistas_discos"], dict(ensure_ascii=False, separators=(",", ":"), sort_keys=True))):
+            p = ruta(R.get(clave, FICHEROS_EXPORTADOS[clave]))
+            os.makedirs(os.path.dirname(p) or ".", exist_ok=True)
+            guardar_json(p, dato, **kw)
+    return res
+
+
+def componer_salida(config: dict, discos: list[dict], fama: dict | None = None) -> dict:
+    """data/artistas.json (lo que lee la web) y compañía: envoltorio de `exportar_artistas` que devuelve solo las fichas."""
+    return exportar_artistas(config, discos, fama)["artistas"]
 
 
 def _popularidad(cfg: dict, R: dict, discos: list[dict], nav: Navegador) -> str | None:
@@ -821,24 +843,37 @@ def main(argv: list[str] | None = None) -> int:
     fama = _leer_json(fama_p, {})
     fama.setdefault("lb", {}), fama.setdefault("dz", {}), fama.setdefault("dz_disco", {})
     candado = threading.Lock()
+    from .artistas_metricas import Medidor            # N9.103-5.12: segundos, peticiones, caché y errores de cada trabajo
+    medidor = Medidor(nav)
+    W_LB, W_DZ, W_MB = ["api.listenbrainz.org", "labs.api.listenbrainz.org"], ["api.deezer.com"], ["musicbrainz.org"]
+    W_WIKI = ["wikidata.org", "en.wikipedia.org"]
 
     def lb():
-        bloq = _popularidad(cfg, R, discos, nav)
+        with medidor.trabajo("popularidad", W_LB):
+            bloq = _popularidad(cfg, R, discos, nav)
         if not bloq and fama_cfg.get("activo", True):
-            bloq = _fama_lb(fama_cfg, discos, nav, fama, candado)
+            with medidor.trabajo("fama_listenbrainz", W_LB):
+                bloq = _fama_lb(fama_cfg, discos, nav, fama, candado)
         if not bloq:
-            parecidos_artistas(config, discos, nav)        # T-A2
+            with medidor.trabajo("parecidos", W_LB):
+                parecidos_artistas(config, discos, nav)        # T-A2
         return bloq
 
     def dz():
-        return _fama_dz(fama_cfg, discos, nav, fama, candado, fama_p) if fama_cfg.get("activo", True) else None
+        if not fama_cfg.get("activo", True):
+            return None
+        with medidor.trabajo("fama_deezer", W_DZ):
+            return _fama_dz(fama_cfg, discos, nav, fama, candado, fama_p)
 
     def mb():
-        r_nombres, b_res = resolver_nombres(config, discos, nav)
+        with medidor.trabajo("resolver_nombres", W_MB):
+            r_nombres, b_res = resolver_nombres(config, discos, nav)
         aplicar_resueltos(discos, r_nombres)
-        b = _discografias(cfg, R, discos, nav) or b_res
+        with medidor.trabajo("fichas_y_discografias", W_MB):
+            b = _discografias(cfg, R, discos, nav) or b_res
         # N9.40: biografías (Wikidata y Wikipedia, otros servidores): después de las fichas, con los Q ya conocidos
-        b_wiki = biografias(config, _leer_json(ruta(R.get("cache_artistas", "data/cache/artistas.json")), {}), nav)
+        with medidor.trabajo("biografias", W_WIKI):
+            b_wiki = biografias(config, _leer_json(ruta(R.get("cache_artistas", "data/cache/artistas.json")), {}), nav)
         return b, b_wiki
 
     try:
@@ -849,6 +884,7 @@ def main(argv: list[str] | None = None) -> int:
         if fama_cfg.get("activo", True):
             _guardar_fama(fama_p, fama, candado)
         componer_salida(config, discos, fama)        # lo guardado hasta aquí, aunque la fase termine con aviso
+        medidor.guardar(ruta(R.get("metricas_artistas", "data/metricas_artistas.json")))
     avisos = [f"{n}: {b}" for n, b in (("MusicBrainz", bloqueo), ("Wikidata/Wikipedia", bloq_wiki), ("ListenBrainz", bloq_lb), ("Deezer", bloq_dz)) if b]
     if avisos:
         print("artistas: FASE CON AVISO por bloqueo (T-A7) en " + " · ".join(avisos))
