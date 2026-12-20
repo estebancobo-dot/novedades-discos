@@ -239,6 +239,8 @@ busqueda_inversa:
   dias_atras: 150          # discos de los últimos N días (y los próximos `dias_adelante`)
   dias_adelante: 0
   max_discos: 250
+  min_resenas: 3           # N9.103-3.7: se busca para los discos con menos de N reseñas (antes solo los de 0)
+  no_es_resena: ['\binterview\b', '\bpremiere[sd]?\b', '\bnews\b', '\btour dates?\b', '\bannounces?\b', '\bplaylist\b', '\bbest of\b', '\bpodcast\b', '/(news|interviews?|features?|lists?)/']   # solo reseñas: titular o URL con esto no se acepta
   max_consultas: 300       # por ejecución (N9.103-3.1: tope bajo; sube cuando data/busqueda_inversa.json demuestre aciertos)
   max_segundos: 900        # N9.103-3.1: pasado este tiempo la fase deja de preguntar y escribe su resumen
   reintento_dias: 30       # lo que no se encontró no se vuelve a preguntar hasta pasado este tiempo

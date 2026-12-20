@@ -77,22 +77,30 @@ def pendiente(cache: dict, d: dict, f: dict, hoy: dt.date, reintento: int, reint
     return dias >= (reintento_error if visto.get("error") else reintento)
 
 
+def es_resena(titular: str, url: str | None, excluir: list[str] | None) -> bool:
+    """N9.103-3.7: solo reseñas: el titular o la dirección no encajan con ninguna expresión de `busqueda_inversa.no_es_resena`
+    (entrevistas, noticias de gira, estrenos de sencillos, listas…). Sin expresiones configuradas, todo vale."""
+    return not any(re.search(rx, f"{titular} {url or ''}", re.I) for rx in excluir or [])
+
+
 def elegir_discos(discos: list[dict], hoy: dt.date, dias_atras: int, dias_adelante: int, maximo: int, fuentes,
-                  cache: dict | None = None, reintento: int = 30, reintento_error: int = 1, sin_buscador: int = 90) -> list[dict]:
-    """Discos sin reseña con alguna revista que les valga, en la ventana de fechas; antes los que más fuentes mencionan.
+                  cache: dict | None = None, reintento: int = 30, reintento_error: int = 1, sin_buscador: int = 90,
+                  min_resenas: int = 1) -> list[dict]:
+    """Discos con déficit de reseñas (menos de `min_resenas`; 1 = solo los que no tienen ninguna; N9.103-3.7: 3) con alguna revista que
+    les valga, en la ventana de fechas; antes los de más déficit y luego los que más fuentes mencionan.
     Con `cache`, los `maximo` discos son los que aún tienen preguntas pendientes (I2): lo ya preguntado no ocupa plaza.
     `fuentes` es la lista de revistas (dicts); por compatibilidad se acepta un conjunto de familias."""
     if not isinstance(fuentes, list):
         fuentes = [{"id": f"_{x}", "familia": x} for x in fuentes]
     out = []
     for d in discos:
-        if d.get("resenas") or not any(vale(f, d) for f in fuentes):
+        if len(d.get("resenas") or []) >= min_resenas or not any(vale(f, d) for f in fuentes):
             continue
         dias = _dias(d.get("fecha"), hoy)
         if dias is None or not (-dias_atras <= -dias <= dias_adelante):
             continue
         out.append(d)
-    out.sort(key=lambda d: (-len(d.get("fuentes") or []), d.get("fecha") or ""))
+    out.sort(key=lambda d: (len(d.get("resenas") or []), -len(d.get("fuentes") or []), d.get("fecha") or ""))
     if cache is not None:
         out = [d for d in out if any(vale(f, d) and pendiente(cache, d, f, hoy, reintento, reintento_error, sin_buscador) for f in fuentes)]
     return out[:maximo]
@@ -110,8 +118,9 @@ def buscar(nav, host: str, artista: str, titulo: str) -> list[dict]:
 
 
 def _poner(d: dict, f: dict, url: str, fecha: str | None) -> int:
-    if any(r.get("url") == url for r in d.get("resenas") or []):
-        return 0
+    from .resenas import medio_id
+    if any(r.get("url") == url or medio_id(r.get("nombre")) == medio_id(f["nombre"]) for r in d.get("resenas") or []):
+        return 0                                        # N9.103-3.4: un medio, una reseña por disco
     d.setdefault("resenas", []).append({"fuente": f["id"], "nombre": f["nombre"], "url": url, "nota": None,
                                         "fecha": fecha, "via": "busqueda_inversa"})
     return 1
@@ -162,10 +171,12 @@ def main() -> int:
     sin_busc = int(cfg.get("sin_buscador_dias", 90))
     ventana = (int(cfg.get("dias_atras", 150)), int(cfg.get("dias_adelante", 0)))
     # los discos con preguntas pendientes se eligen ANTES de reponer (después ya tendrían reseña); lo ya preguntado no ocupa plaza
-    elegidos = elegir_discos(discos, hoy, *ventana, int(cfg.get("max_discos", 250)), fuentes, cache, reintento, r_error, sin_busc)
+    deficit = int(cfg.get("min_resenas", 3))          # N9.103-3.7: se busca para todo disco con menos de N reseñas, no solo para los de 0
+    no_resena = cfg.get("no_es_resena") or []
+    elegidos = elegir_discos(discos, hoy, *ventana, int(cfg.get("max_discos", 250)), fuentes, cache, reintento, r_error, sin_busc, deficit)
     # se reponen TODAS las reseñas ya halladas (recoger las reconstruye cada vez; no cuentan como consulta ni tope)
     nuevas = 0
-    for d in elegir_discos(discos, hoy, *ventana, len(discos), fuentes):
+    for d in discos:
         for f in fuentes:
             visto = cache.get(f"{d['id']}|{f['id']}")
             if vale(f, d) and visto and visto.get("url"):
@@ -211,7 +222,7 @@ def main() -> int:
                     est["errores"] += 1
                     pr["errores"] += 1
                 continue
-            hallada = next((x for x in res if coincide(x["titular"], d["artista"], d["titulo"], titulo_min, d.get("fecha"), x.get("fecha"), tolerancia)), None)
+            hallada = next((x for x in res if es_resena(x["titular"], x["url"], no_resena) and coincide(x["titular"], d["artista"], d["titulo"], titulo_min, d.get("fecha"), x.get("fecha"), tolerancia)), None)
             cache[clave] = {"fecha": hoy.isoformat(), "url": hallada["url"] if hallada else None,
                             "fecha_resena": hallada["fecha"] if hallada else None}
             if hallada:
