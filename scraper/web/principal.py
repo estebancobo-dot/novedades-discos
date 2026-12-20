@@ -237,7 +237,7 @@ def main():
     ur = completo.get("under_radar") or {}
     radar = sorted((x for x in completo["discos"] if desde_inicio <= x["fecha"] <= actualizado and x.get("n_resenas", 0) >= ur.get("resenas", 2)
                     and (x.get("fama") or 0) < ur.get("fama_max", 31)), key=lambda x: -x.get("puntos", 0))[:int(ur.get("max", 8))]
-    inicio = {**completo, "desde_inicio": desde_inicio, "desde_primera": desde_primera, "total": len(completo["discos"]),
+    inicio = {**completo, "desde_inicio": desde_inicio, "aviso_datos_dias": int(cfg_web.get("aviso_datos_dias", 0)), "desde_primera": desde_primera, "total": len(completo["discos"]),
               "anios": {a: len(xs) for a, xs in sorted(por_anio.items())}, "meses": dict(sorted(meses.items())),
               "discos": [x for x in completo["discos"] if x["fecha"] >= desde_primera], "radar_discos": [x for x in radar if x["fecha"] < desde_primera]}
     with open(os.path.join(base, "data/inicio.json"), "w", encoding="utf-8") as f:

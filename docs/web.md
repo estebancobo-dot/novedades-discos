@@ -1123,10 +1123,10 @@ completarlo, lo mejor son capturas hechas desde un móvil por una persona (ver e
 
 | Web | Lo mejor | Lo peor (para este uso) |
 |---|---|---|
-| **Album of the Year** (verificado solo por su registro de cambios) | Nota de crítica y de usuarios con número de reseñas; listas "para escuchar"; filtros de artistas seguidos, escuchado/no escuchado; navegación por década, año, mes y semana | Todos los géneros mezclados; nicho (AOR, red dirt) muy poco cubierto; requiere cuenta para lo personal; bloquea a robots |
+| **Album of the Year** (verificado solo por su registro de cambios) | Nota de crítica y de usuarios con número de reseñas; listas "para escuchar"; filtros de artistas seguidos, escuchado/no escuchado; navegación por década, año, mes y semana | Todos los géneros mezclados; nicho (AOR, red dirt) muy poco cubierto; requiere cuenta para lo personal; su web responde con el desafío anti-bots de Cloudflare (403; consta por escrito, no por `robots.txt`) |
 | **Rate Your Music** (verificado solo por búsquedas) | Árbol de géneros enorme y "descriptores"; listas filtrables por género, año, país e idioma | Página de novedades históricamente limitada; muy densa, pensada para usuarios registrados |
 | **Metacritic** (verificado solo por búsquedas) | Metascore claro; orden por fecha, nota de crítica o de usuarios | Solo discos con muchas reseñas: el nicho casi no aparece; sin subgéneros |
-| **AllMusic New Releases** | Selección semanal editada con resumen de cada disco | 10-30 discos por semana; bloquea a robots |
+| **AllMusic New Releases** | Selección semanal editada con resumen de cada disco | 10-30 discos por semana; su web responde con el desafío anti-bots de Cloudflare (403); no consta que su `robots.txt` lo prohíba |
 | **Bandcamp Discover** | Combinar varias etiquetas, filtrar por formato y lugar, modo oscuro, reproductor integrado | Solo lo que está en Bandcamp; sin fechas de salida ni reseñas externas |
 | **MusicButler / Muspy** | Avisos (correo o RSS) cuando sacan disco los artistas que sigues | Solo artistas que ya conoces; no descubre nada nuevo |
 
@@ -1333,7 +1333,7 @@ propias, no con personas.
 
 # Detalle de artista: análisis completo (N9.82, 13-dic-2026)
 
-**Cómo se midió (13-dic).** «Medido» = Playwright/Chromium contra `site/` servido en local con los datos reales de la rama `datos` y `python -m scraper.web` (8.240 ficheros `site/data/artistas/*.json`), en móvil 412 px (táctil, escala 2,6) y escritorio 1280 px, 8 casos: típico (Deerhoof, 48 discos), 100 discos y 2 homónimos (Merzbow), 2 homónimos (Worm), un solo disco (Spooky Eyes), sin MBID (ZZ Top), con acentos (Låpsley), nombre que no existe y muchos discos nuestros (undersaken, 99). Capturas en el scratchpad de la sesión y `docs/capturas/` (no se suben). «Código» = leído en `site/app.js` (`pintarArtista`, `htmlDiscografia`, `resumenArtista`, `lineaOrigen`). «Capturas de referencia» = `docs/referencias/allmusic|aoty|rym` y `docs/estado-del-arte/nmt|pitchfork|…`, ya descritas en este documento (secciones F, G y «Revisión captura a captura»); aquí solo se citan. Webs en vivo: **no se abrió ninguna** (AllMusic, AOTY, RYM, Metacritic y Musicboard bloquean; no se salta). Pitchfork, AnyDecentMusic, Metacritic y Bandcamp no tienen ficha de artista comparable con discografía y nota (Pitchfork y Metacritic solo listan reseñas del artista; Bandcamp es la tienda del artista, con foto, texto y discos): se comparan por lo ya descrito, **sin medir en vivo**. Lo ya decidido sobre artista está en N9.11, N9.20–N9.23, N9.33–N9.46 (secciones 2.6, F y G); no se repite: solo se corrige o se añade lo medido hoy.
+**Cómo se midió (13-dic).** «Medido» = Playwright/Chromium contra `site/` servido en local con los datos reales de la rama `datos` y `python -m scraper.web` (8.240 ficheros `site/data/artistas/*.json`), en móvil 412 px (táctil, escala 2,6) y escritorio 1280 px, 8 casos: típico (Deerhoof, 48 discos), 100 discos y 2 homónimos (Merzbow), 2 homónimos (Worm), un solo disco (Spooky Eyes), sin MBID (ZZ Top), con acentos (Låpsley), nombre que no existe y muchos discos nuestros (undersaken, 99). Capturas en el scratchpad de la sesión y `docs/capturas/` (no se suben). «Código» = leído en `site/app.js` (`pintarArtista`, `htmlDiscografia`, `resumenArtista`, `lineaOrigen`). «Capturas de referencia» = `docs/referencias/allmusic|aoty|rym` y `docs/estado-del-arte/nmt|pitchfork|…`, ya descritas en este documento (secciones F, G y «Revisión captura a captura»); aquí solo se citan. Webs en vivo: **no se abrió ninguna** (AllMusic, AOTY, RYM, Metacritic y Musicboard dan un desafío anti-bots o pantalla de seguridad; no se salta). Pitchfork, AnyDecentMusic, Metacritic y Bandcamp no tienen ficha de artista comparable con discografía y nota (Pitchfork y Metacritic solo listan reseñas del artista; Bandcamp es la tienda del artista, con foto, texto y discos): se comparan por lo ya descrito, **sin medir en vivo**. Lo ya decidido sobre artista está en N9.11, N9.20–N9.23, N9.33–N9.46 (secciones 2.6, F y G); no se repite: solo se corrige o se añade lo medido hoy.
 
 ## 1. Lo que hay hoy (medido)
 
@@ -1446,7 +1446,7 @@ Dependen de datos o del generador (no solo de la web):
 
 ## 5. Página del artista frente a AllMusic, RYM, AOTY, Bandcamp, MusicBrainz y Last.fm: matriz y lo hecho (N9.99, 13-dic-2026)
 
-Medido con los datos reales (`site/data/artistas/*.json`, 10.642 ficheros) en móvil 412 y escritorio 1280; capturas antes/después en `docs/capturas/artista/` (no se suben). Webs en vivo: no abiertas (bloquean; no se salta); la columna de referencias sale de las capturas y de lo ya descrito arriba. Corrige y completa las secciones 2 y 3.
+Medido con los datos reales (`site/data/artistas/*.json`, 10.642 ficheros) en móvil 412 y escritorio 1280; capturas antes/después en `docs/capturas/artista/` (no se suben). Webs en vivo: no abiertas (desafío anti-bots de Cloudflare, 403; no se salta); la columna de referencias sale de las capturas y de lo ya descrito arriba. Corrige y completa las secciones 2 y 3.
 
 | Elemento | AllMusic | RYM | AOTY | Bandcamp | MusicBrainz | Last.fm | Cara A ahora (dato) |
 |---|---|---|---|---|---|---|---|
@@ -2058,3 +2058,17 @@ alarga la cabecera y empuja el contenido; se movieron los topes en lugar de volv
 | X126 cabecera móvil del artista (N9.88 A6) | ≤ 480 px | **≤ 520 px** | los enlaces de la cabecera pasan a 44 px de alto (siguen en una fila desplazable, sin «Primer disco conocido») |
 | X2 primer disco en la primera pantalla | ≤ 40 % de la pantalla | **≤ 45 %** | los controles de 44 px suben el contenido |
 | X68 «Guardar» a la vista en la ficha (N9.25) | borde inferior ≤ alto de pantalla | **≤ alto + 12 px** | los enlaces de 44 px alargan el bloque de datos |
+
+## Vectores compartidos Python ↔ JS (N9.103-6.8, 20-dic-2026)
+
+`tests/vectores_web.json` (generado con Python por `python tests/test_vectores_web.py --generar`) lo leen `tests/test_vectores_web.py` (que comprueba que está al día y lanza el
+test de node) y `tests/vectores_web.test.cjs` (carga `site/js/01,03,05,06,07` en un contexto `vm` con un DOM de mentira). Cubre 7 lógicas duplicadas entre `scraper/` y `site/js/`:
+clave de archivo del artista (`clave_archivo` ↔ `claveArtista`), clave de respaldo para alfabetos no latinos (`clave_respaldo` ↔ `claveRespaldo`), clave de etiqueta
+(`util.normalizar` ↔ `claveEtiqueta`), lunes de la semana (`semana_de` ↔ `lunes`), nota ponderada (`es_destacado`/`puntuacion` ↔ `ponderada` de 03-listado.js, extraída de la fuente),
+redondeo de la nota (`round(x,1)` ↔ `nota1`) y texto de nota → 0‑10 (`nota_10` ↔ `notaDe`). `node tests/vectores_web.test.cjs --mostrar` lista las diferencias.
+
+Diferencias reales halladas (no corregidas; están fijadas en el JSON como `js_difiere`, así que si alguien las arregla la prueba avisa para quitarlas):
+- `claveEtiqueta` no quita calificadores («(Deluxe Edition)», «[Remastered]») y `normalizar` sí, aunque el comentario dice «igual que».
+- Redondeo: Python redondea el empate al par (`round(7.25,1)=7.2`) y JS lo sube (`7.3`); sin efecto hoy porque la nota ya llega con un decimal.
+- `notaDe` solo entiende «N/M»: no «85%» ni letras («B+»), no comprueba la escala («9/9», «11/10» dan 10 y 11 en vez de nada) y en dobles («1.5/5 4.0/5») toma la primera (3) en vez de la media (5.5).
+- Nota ponderada: el JS pondera la nota ya redondeada a 1 decimal (`d.nota`), Python las notas sueltas: hueco ≤ 0,04 (la prueba admite 0,05).

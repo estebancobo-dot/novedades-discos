@@ -61,7 +61,7 @@ Actualizado el 27-nov-2026.
 | 30 | Pensada para móvil | CSS móvil primero | Prueba en móvil emulado: sin desbordes, botones con nombre | ✅ |
 | 31 | Estática en GitHub Pages | `site/`, Action `publicar` | — | ⬜ falta pasar a `main` y activar Pages (usuario) |
 | 32 | Mejoras de UX del estudio (Mi lista, nota, orden, lista, compartir, calendario .ics, RSS, app instalable, meses, destacados, Deezer, Qobuz, calendario de salidas…) | `docs/web.md` | Prueba de navegador | ✅ |
-| 33 | Estudio de las funciones de AOTY, RYM, Metacritic, AllMusic | `docs/web.md` §5 | Bloquean a los robots | ⬜ necesita el navegador del usuario |
+| 33 | Estudio de las funciones de AOTY, RYM, Metacritic, AllMusic | `docs/web.md` §5 | Su web da el desafío anti-bots de Cloudflare (403); de `robots.txt` no consta | ⬜ necesita el navegador del usuario |
 
 ## 6. Proceso, robustez y automatización
 
@@ -88,7 +88,7 @@ Lo que faltaba en las tablas anteriores o no estaba documentado:
 | 1 | Fuentes concretas de prensa, listados y sellos | `docs/fuentes-y-generos.md`: cada una con su estado. Descartadas con motivo: Country Universe (0 discos), Rounder y Thirty Tigers (sin página de novedades), Yep Roc (parada), Free Dirt (error de conexión), HNE (no responde) | ✅ |
 | 2 | Preguntas y explicaciones no técnicas | Forma de comunicar | ✅ (a mejorar siempre) |
 | 3, 45 | Sin clave de API; solo plan Pro; no gastar dinero | API de pago desactivada; LLM con Claude Code y el plan Pro | ✅ |
-| 6 | Fuentes de r/Music: Pause & Play, Hello Weimar Republic, Bandcamp Daily, Metacritic, AllMusic, AOTY | Pause & Play y Bandcamp Daily ✅ en uso; Hello Weimar Republic: recomienda canciones, no discos; Metacritic, AllMusic y AOTY bloquean al robot (sus listas de fin de año entran por Year End Lists) | ✅ evaluadas |
+| 6 | Fuentes de r/Music: Pause & Play, Hello Weimar Republic, Bandcamp Daily, Metacritic, AllMusic, AOTY | Pause & Play y Bandcamp Daily ✅ en uso; Hello Weimar Republic: recomienda canciones, no discos; Metacritic, AllMusic y AOTY dan el desafío anti-bots de Cloudflare (403; de `robots.txt` no consta) (sus listas de fin de año entran por Year End Lists) | ✅ evaluadas |
 | 8 | Repos: albumoftheyearapi, album-of-the-year-analysis, topic "allmusic", radares de Spotify (robbyrussell, PaulMcInnis, dttncl, MusicReleases) | Revisados en `docs/fuentes-y-generos.md` (los de Spotify necesitan Premium o cuenta) | ✅ · dttncl y el topic "allmusic" no estaban anotados: añadidos aquí (dttncl usa la API de Spotify; el topic agrupa scrapers de AllMusic, que hoy bloquea) |
 | 8 | Fuentes de agenda-conciertos: Wikipedia, Wikidata, Discogs, MusicBrainz, Last.fm, ReccoBeats, Wikimedia Commons | Todas salvo ReccoBeats (desactualizado) y Wikimedia Commons (fotos de artistas; la web usa portadas, no fotos) | ✅ |
 | 10 | Pruebas de concepto saltándose Cloudflare | No se hace: contradice la regla del mensaje 1 ("no intentes saltártelo") | ⛔ por regla del propio usuario |
@@ -305,7 +305,7 @@ nota se ve sin abrir nada y no hay ruido**.
 | P4 | **Validación automática del procesamiento** | (a) Pruebas de código en cada cambio ✅ (≈175 pruebas y 67 en navegador). (b) Comprobaciones de los datos en cada ejecución (formato, duplicados, fechas en la ventana, cada disco con fuente) 🟡. (c) La muestra revisada a mano como **conjunto de referencia**: en cada ejecución se recalcula el acierto y si baja, aviso ❌. (d) Comparar con la semana anterior: si una fuente o una familia cae de golpe, aviso 🟡 | 🟡 | P1 |
 | P5 | **Estudio del estado del arte repetible** | `estudio/referencias.yaml` + `node estudio/capturar.mjs`: capturas y estructura de cada web de referencia (en directo o copia de archivo) | ✅ nuevo | — |
 | P7 | Cada disco con sus **pruebas por fuente** (quién lo anunció, cuándo, con qué fecha) y una confianza | ArtistTrackarr | 🟡 hay fuentes y fechas, falta la confianza | P2 |
-| P6 | Webs que bloquean (AOTY, RYM, AllMusic) | Bloquean a navegadores automáticos; la copia de archivo tampoco llega desde este entorno. No se salta el bloqueo (regla del usuario). Se estudian por su documentación, artículos y el código público que las lee | 🟡 | — |
+| P6 | Webs que bloquean (AOTY, RYM, AllMusic) | Desafío anti-bots de Cloudflare (403) a navegadores automáticos (de `robots.txt` no consta); la copia de archivo tampoco llega desde este entorno. No se salta el bloqueo (regla del usuario). Se estudian por su documentación, artículos y el código público que las lee | 🟡 | — |
 
 ### 12. Usabilidad y velocidad (revisión del 29-nov-2026)
 

@@ -111,3 +111,46 @@ def test_main_no_mueve_la_base_de_rojos_con_carga_en_curso(tmp_path):
 def test_el_workflow_pregunta_si_la_carga_esta_viva():
     txt = open(os.path.join(RAIZ, ".github/workflows/vigilante.yml"), encoding="utf-8").read()
     assert "carga_en_curso" in txt and "workflows/semanal.yml/runs" in txt and "in_progress" in txt and "queued" in txt
+
+
+# N9.106-A11: caché de Actions (respuestas simuladas de `gh api repos/R/actions/cache/usage`)
+GB = 1024 ** 3
+
+
+def test_uso_cache_lee_la_respuesta_y_tolera_basura():
+    assert vigilante.uso_cache({"active_caches_size_in_bytes": 5 * GB, "active_caches_count": 9}) == 5 * GB
+    assert vigilante.uso_cache('{"active_caches_size_in_bytes": 123}') == 123
+    for malo in (None, "", "no es json", {}, {"active_caches_size_in_bytes": None}, {"active_caches_size_in_bytes": "x"}, {"message": "Not Found"}, [1]):
+        assert vigilante.uso_cache(malo) is None
+
+
+def test_cache_de_actions_avisa_por_encima_del_70_por_ciento():
+    cfg = dict(CFG, cache_actions_max_gb=10, cache_actions_aviso_pct=70)
+    for usado, avisa in ((6 * GB, False), (7 * GB, False), (7.1 * GB, True), (9.9 * GB, True)):
+        s = _sano()
+        s["cache_actions_bytes"] = int(usado)
+        assert ("cache_actions_llena" in [a["id"] for a in vigilante.evaluar(s, cfg, AHORA)]) is avisa, usado
+
+
+def test_sin_dato_de_cache_no_avisa_ni_falla(tmp_path):
+    assert ids(_sano()) == []                           # la clave no existe
+    s = _sano()
+    s["cache_actions_bytes"] = None
+    assert ids(s) == []
+    d = tmp_path / "data"
+    d.mkdir()
+    (d / "estado_fuentes.json").write_text(json.dumps({"fecha": dt.datetime.now(dt.timezone.utc).isoformat()}), encoding="utf-8")
+    (d / "estado_pipeline.json").write_text(json.dumps({"terminada": True}), encoding="utf-8")
+    ej = tmp_path / "ej.json"
+    ej.write_text(json.dumps({"pasos_fallidos": [], "volcado_cache_dias": 1, "cache_actions_bytes": None}), encoding="utf-8")
+    assert vigilante.main(["--datos", str(d), "--ejecucion", str(ej)]) == 0
+    ej.write_text(json.dumps({"pasos_fallidos": [], "volcado_cache_dias": 1, "cache_actions_bytes": 9 * GB}), encoding="utf-8")
+    assert vigilante.main(["--datos", str(d), "--ejecucion", str(ej)]) == 1
+
+
+def test_el_workflow_consulta_el_uso_de_cache_sin_fallar():
+    w = open(os.path.join(RAIZ, ".github/workflows/vigilante.yml"), encoding="utf-8").read()
+    assert "actions/cache/usage" in w and "cache_actions_bytes" in w
+    assert "|| true" in w.split("actions/cache/usage")[1].split("\n")[0]
+    cfg = yaml.safe_load(open(os.path.join(RAIZ, "data/config.yaml"), encoding="utf-8"))["vigilante"]
+    assert cfg["cache_actions_max_gb"] == 10 and cfg["cache_actions_aviso_pct"] == 70

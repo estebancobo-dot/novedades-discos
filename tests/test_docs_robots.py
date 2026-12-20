@@ -4,11 +4,11 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
 WEBS = re.compile(r"\b(aoty|album of the year|metacritic|allmusic|rym)\b", re.I)
-VAGO = re.compile(r"bloque\w+ a (?:los )?robots", re.I)
+VAGO = re.compile(r"bloque\w+ (?:a(?:l| los)? )?(?:robots?|navegadores? automáticos?)", re.I)
 
 
-# web.md y requisitos.md aún dicen «bloquean a los robots» (fuera de la zona de N9.106-A7; pendiente: añadir aquí cuando se corrijan).
-DOCS_CORREGIDOS = ["arquitectura.md", "fuentes-y-generos.md"]
+# web.md y requisitos.md corregidos el 20-dic: dicen «desafío anti-bots de Cloudflare (403)», no `robots.txt`.
+DOCS_CORREGIDOS = ["arquitectura.md", "fuentes-y-generos.md", "web.md", "requisitos.md"]
 
 
 def test_no_se_atribuye_el_bloqueo_a_robots_sin_evidencia():

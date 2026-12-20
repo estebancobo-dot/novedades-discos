@@ -1,7 +1,7 @@
 name: Vigilante diario
 
 # N9.103-7.1: vigilante independiente de la carga. Una vez al día mira la rama `datos` y las ejecuciones y, si algo va mal (datos de más de
-# 8 días, ejecución a medias, caché sin guardar, volcado de MusicBrainz sin construir o una comprobación nueva en rojo; esto último no se avisa mientras
+# 8 días, ejecución a medias, caché sin guardar, volcado de MusicBrainz sin construir, caché de Actions por encima del 70 % de 10 GB o una comprobación nueva en rojo; esto último no se avisa mientras
 # semanal.yml esté en marcha o en cola: compararía contra datos de antes de la carga), deja un comentario
 # en la petición #30 (la sesión está suscrita). Umbrales en data/config.yaml → vigilante. No toca datos ni ramas; cola propia.
 on:
@@ -64,7 +64,10 @@ jobs:
           # N9.103-7.1: ¿hay una carga viva? (en marcha o en cola): entonces no se avisa de rojos que dependen de datos (ver scraper/vigilante.py)
           vivas=$(gh api "repos/$REPO/actions/workflows/semanal.yml/runs?per_page=20" --jq '[.workflow_runs[] | select(.status=="in_progress" or .status=="queued" or .status=="waiting" or .status=="pending")] | length' 2>/dev/null || echo 0)
           en_curso=false; if [ "${vivas:-0}" -gt 0 ]; then en_curso=true; fi
-          echo "{\"pasos_fallidos\": $pasos, \"volcado_cache_dias\": $dias, \"carga_en_curso\": $en_curso}" > ejecucion.json
+          # N9.106-A11: uso de la caché de Actions (solo lectura; si la API no responde queda null y no se avisa)
+          usada=$(gh api "repos/$REPO/actions/cache/usage" --jq '.active_caches_size_in_bytes // empty' 2>/dev/null || true)
+          case "$usada" in ''|*[!0-9]*) usada=null ;; esac
+          echo "{\"pasos_fallidos\": $pasos, \"volcado_cache_dias\": $dias, \"carga_en_curso\": $en_curso, \"cache_actions_bytes\": $usada}" > ejecucion.json
           cat ejecucion.json
       - name: Vigilar
         id: vigilar
