@@ -412,3 +412,35 @@ def test_el_acierto_jerarquico_solo_vigila():
     d = validar.cargar_requisitos()
     sev = validar.severidades(d, {"fases": ["W1"]})
     assert sev["R57"]["severidad"] == "vigila"
+
+
+# ---------------------------------------------------------------- N9.103-7.4 (pruebas con fixtures mínimas)
+def test_id_sin_regla_y_regla_sin_id_fallan_con_fixtures_minimas():
+    """Id sin regla: un requisito nombra una comprobación que no está registrada. Regla sin id: una registrada que nadie nombra."""
+    reg = {"existe": lambda c: None}
+    ok = {"requisitos": [{"id": "A", "texto": "t", "capa": "datos", "comprobaciones": ["existe"]}]}
+    assert validar.problemas_de_forma(ok, reg) == [] and validar.reglas_sin_requisito(ok, reg) == []
+    sin_regla = {"requisitos": [{"id": "A", "texto": "t", "capa": "datos", "comprobaciones": ["fantasma"]}]}
+    assert any("«fantasma» no existe" in p for p in validar.problemas_de_forma(sin_regla, reg))
+    sin_id = {"requisitos": [{"id": "A", "texto": "t", "capa": "datos", "comprobaciones": ["web:X1"]}]}
+    assert validar.reglas_sin_requisito(sin_id, reg) == ["existe"]
+    repetido = {"requisitos": [{"id": "A", "texto": "t", "capa": "datos", "comprobaciones": ["web:X1"]}] * 2}
+    assert any("repetido" in p for p in validar.problemas_de_forma(repetido, reg))
+    sev_huerfana = {**ok, "severidad": {"NOEXISTE": "bloquea"}}
+    assert any("NOEXISTE" in p for p in validar.problemas_de_forma(sev_huerfana, reg))
+
+
+def test_la_puerta_ignora_vigila_e_info_aunque_fallen_y_cierra_con_bloquea():
+    cfg = {"fases": ["W1"]}
+    base = {"fases": {"W1": {"faltan": ["V", "I"]}},
+            "requisitos": {"V": {"severidad": "vigila", "estado": "fallo"}, "I": {"severidad": "info", "estado": "fallo"},
+                           "S": {"severidad": "vigila", "estado": "fallo"}}}
+    ok, _ = validar.puerta(base, cfg)
+    assert ok                                                           # ni vigila ni info (en fase o suelto) cierran
+    base["requisitos"]["B"] = {"severidad": "bloquea", "estado": "ok"}
+    assert validar.puerta(base, cfg)[0]                                 # bloquea que cumple no cierra
+    base["requisitos"]["B"]["estado"] = "fallo"
+    assert not validar.puerta(base, cfg)[0]                             # bloquea suelto en fallo sí cierra
+    base["fases"]["W1"]["faltan"].append("B")
+    ok, lineas = validar.puerta(base, cfg)
+    assert not ok and "faltan B" in lineas[0]
