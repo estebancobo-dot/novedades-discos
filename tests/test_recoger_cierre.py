@@ -27,14 +27,14 @@ def test_a18_con_tres_fuentes_caidas_se_avisa_pero_no_es_parada_por_tiempo():
     from inspect import getsource
     c = cargar_config()
     assert not recoger.caidas_para_parcial(2, c) and recoger.caidas_para_parcial(3, c)
-    f = getsource(recoger.main)
+    f = getsource(recoger.fase_escribir)      # N9.103-1.3: main() se partió en fases
     cola = f[f.index("if caidas_para_parcial"):]
     assert "return _codigo_parcial" not in cola and cola.rstrip().endswith("return 0")
 
 
 def test_r4_recoger_registra_los_vaciadores_de_sus_caches():
     from inspect import getsource
-    f = getsource(recoger.main)
+    f = getsource(recoger.fase_enriquecer)
     assert "registrar(mb.guardar)" in f and "registrar(bc.guardar)" in f
     assert callable(punto_control.registrar)
 

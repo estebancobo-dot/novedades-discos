@@ -19,6 +19,7 @@ import os
 import re
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor
+from types import SimpleNamespace
 import sys
 import time
 from collections import defaultdict
@@ -165,6 +166,17 @@ def robots_de(nav, web: str | None) -> dict | None:
 
 
 def main():
+    """Recogida en 6 fases sobre un contexto común (N9.103-1.3): preparar, leer, agrupar, enriquecer, reglas, menciones y escribir.
+    La lógica es la de siempre; tests/test_recoger_equivalencia.py fija qué sale."""
+    c = SimpleNamespace()
+    fase_preparar(c)
+    for fase in (fase_leer, fase_agrupar, fase_enriquecer, fase_reglas, fase_menciones):
+        fase(c)
+    return fase_escribir(c)
+
+
+def fase_preparar(c):
+    """Fase 0: argumentos, configuración, ventana de fechas y reglas ya compiladas."""
     args = sys.argv[1:]
     config = cargar_config()
     reglas = config["reglas"]
@@ -203,7 +215,11 @@ def main():
     rx_generico = re.compile(reglas["artista_generico"]) if reglas.get("artista_generico") else None
     rx_resto = re.compile(reglas["artista_resto_titular"]) if reglas.get("artista_resto_titular") else None
     rx_pistas = re.compile(reglas["pistas_en_texto"])
+    c.args, c.config, c.corta, c.desde, c.fuentes, c.fusionar, c.hasta, c.hoy, c.incremental, c.lectura_desde, c.margen, c.nav, c.por_id, c.rec, c.reglas, c.rx_ep, c.rx_ep_desc, c.rx_generico, c.rx_homo, c.rx_no_disco, c.rx_pistas, c.rx_reed, c.rx_reed_desc, c.rx_resto, c.solo = args, config, corta, desde, fuentes, fusionar, hasta, hoy, incremental, lectura_desde, margen, nav, por_id, rec, reglas, rx_ep, rx_ep_desc, rx_generico, rx_homo, rx_no_disco, rx_pistas, rx_reed, rx_reed_desc, rx_resto, solo
 
+def fase_leer(c):
+    """Fase 1: lee cada fuente (con su lectura guardada o de la red), reintenta las que vuelven vacías y apunta su estado."""
+    args, config, desde, fuentes, hasta, hoy, incremental, lectura_desde, nav, rec = c.args, c.config, c.desde, c.fuentes, c.hasta, c.hoy, c.incremental, c.lectura_desde, c.nav, c.rec
     # ------------------------------------------------------------ 1. leer
     estado = {"fecha": hoy.isoformat(), "ventana": [desde.isoformat(), hasta.isoformat()], "fuentes": {},
               "ejecucion": identidad_ejecucion("incremental" if incremental else "completa")}      # N9.102-1d: para comparar cargas
@@ -269,7 +285,11 @@ def main():
         estado["fuentes"][f["id"]]["historial_items"] = hist
         log(f"  {res.estado} · {len(res.items)} items · {res.detalle.strip()[:120]}")
         items.extend(res.items)
+    c.estado, c.items, c.lecturas, c.p_estado_prev = estado, items, lecturas, p_estado_prev
 
+def fase_agrupar(c):
+    """Fase 2: limpia los items, separa listas anuales y menciones, agrupa por disco y descarta lo que la fuente ya dice que no vale."""
+    corta, desde, hasta, items, margen, por_id, rec, rx_ep, rx_ep_desc, rx_generico, rx_homo, rx_no_disco, rx_pistas, rx_reed, rx_reed_desc, rx_resto = c.corta, c.desde, c.hasta, c.items, c.margen, c.por_id, c.rec, c.rx_ep, c.rx_ep_desc, c.rx_generico, c.rx_homo, c.rx_no_disco, c.rx_pistas, c.rx_reed, c.rx_reed_desc, c.rx_resto
     # ------------------------------------------------- 2. limpiar y agrupar
     descartados = []
     grupos: dict[str, list[Item]] = defaultdict(list)
@@ -353,7 +373,11 @@ def main():
         else:
             discos.append(d)
     log(f"Candidatos: {len(discos)} · descartados por la fuente: {len(descartados)} · menciones: {len(menciones)}")
+    c.descartados, c.discos, c.listas, c.menciones = descartados, discos, listas, menciones
 
+def fase_enriquecer(c):
+    """Fase 3: empareja cada candidato con MusicBrainz (y Bandcamp en paralelo) y descarta lo de otros géneros."""
+    args, config, discos, nav, por_id, rec, reglas = c.args, c.config, c.discos, c.nav, c.por_id, c.rec, c.reglas
     # ---------------------------------------------------- 3. enriquecer
     umbral = float(reglas.get("similitud_minima", 0.86))
     mb = MusicBrainz(nav, ruta(config["rutas"]["cache_musicbrainz"]), umbral,
@@ -456,7 +480,11 @@ def main():
     seg_mb = time.time() - t_mb
     if mb:
         mb.guardar()
+    c.bc, c.hilos, c.mb, c.seg_mb = bc, hilos, mb, seg_mb
 
+def fase_reglas(c):
+    """Fase 4: fecha definitiva y reglas (ventana, tipo, idioma, alfabeto) que dejan el disco o lo descartan."""
+    bc, config, descartados, desde, discos, hasta, hoy, margen, por_id, reglas = c.bc, c.config, c.descartados, c.desde, c.discos, c.hasta, c.hoy, c.margen, c.por_id, c.reglas
     # ------------------------------------------- 4. reglas y salida final
     tipos_excl = set(reglas.get("tipos_secundarios_excluidos", []))
     idiomas = set(reglas.get("idiomas_permitidos", ["eng"]))
@@ -517,7 +545,11 @@ def main():
             bc.guardar()
     if bc:
         bc.guardar()
+    c.previos, c.salida = previos, salida
 
+def fase_menciones(c):
+    """Fase 5: empareja los titulares (menciones) con los discos ya aceptados."""
+    estado, menciones, por_id, salida = c.estado, c.menciones, c.por_id, c.salida
     # ------------------------------------------- 5. menciones (titulares)
     indice = indexar_discos(salida)                      # textos normalizados UNA vez (R1: 15 min → < 1 s)
     sin_pareja = 0
@@ -536,7 +568,11 @@ def main():
         if fid in estado["fuentes"]:
             estado["fuentes"][fid]["menciones"] = dict(mf)
     log(f"Menciones emparejadas: {len(menciones) - sin_pareja}/{len(menciones)}")
+    c.men_fuente, c.sin_pareja = men_fuente, sin_pareja
 
+def fase_escribir(c):
+    """Fase 6: fusiona con lo anterior, listas de fin de año, estado de la carga y escritura de candidatos y descartados."""
+    bc, config, descartados, desde, estado, fusionar, hilos, lecturas, listas, mb, men_fuente, menciones, nav, p_estado_prev, previos, salida, seg_mb, sin_pareja, solo = c.bc, c.config, c.descartados, c.desde, c.estado, c.fusionar, c.hilos, c.lecturas, c.listas, c.mb, c.men_fuente, c.menciones, c.nav, c.p_estado_prev, c.previos, c.salida, c.seg_mb, c.sin_pareja, c.solo
     if fusionar:
         salida = _fusionar(salida, previos, desde)
     # listas de fin de año: se guardan aparte y se marcan en los discos que las tienen
@@ -658,10 +694,6 @@ def caidas_para_parcial(n: int, config: dict) -> bool:
     """A18: ¿hay tantas fuentes sin respuesta (red caída) que la recogida debe acabar parcial?"""
     tope = int((config.get("recogida") or {}).get("fuentes_caidas_para_parcial", 3))
     return tope > 0 and n >= tope
-
-
-def _codigo_parcial(config: dict) -> int:
-    return int((config.get("persistencia") or {}).get("codigo_parcial", 75))
 
 
 def _fusionar(nuevos: list[dict], previos: dict, limite: dt.date) -> list[dict]:
