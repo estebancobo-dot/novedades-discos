@@ -357,6 +357,48 @@ function necesitaCompleto() {
   return !COMPLETO && !FALLO_COMPLETO && aniosNecesarios().some(a => !anioCargado(a));
 }
 
+// N9.124: lista por meses (de lo más reciente a lo más antiguo) que se puede pintar ya sin esperar a los años viejos. Lo cargado es completo desde `cobertura`
+// (el índice de inicio llega hasta `desde_inicio`; cada año entero cargado, seguido, la adelanta); si ahí hay más discos de los que enseñan `tandas` tandas,
+// lo que se ve no cambiará cuando lleguen los demás años (van al final). Se deja fuera el mes de la cobertura (puede estar a medias: su total y sus discos).
+function coberturaDesde() {
+  if (COMPLETO) return "0000-00-00";
+  let cov = INICIO_PENDIENTE ? "" : RESTO_PENDIENTE ? (DATOS.desde_primera || "") : (DATOS.desde_inicio || "");
+  if (!cov) return "9999-12-31";
+  for (const y of todosLosAnios().reverse()) { const ini = y + "-01-01"; if (ini >= cov) continue; if (anioCargado(y)) cov = ini; else break; }
+  return cov;
+}
+function listaParcialValida(tandas = estado.tandas) {
+  if (COMPLETO || estado.q || estado.sello || estado.milista || estado.artista || estado.generos || estado.orden !== "fecha" || !hayBusqueda() || porDias()) return false;
+  let cov = coberturaDesde();
+  if (cov >= HOY) return false;
+  if (cov.slice(8) !== "01") { const m = comoFecha(cov); m.setUTCMonth(m.getUTCMonth() + 1, 1); cov = m.toISOString().slice(0, 10); }
+  const necesarios = tandas * DISCOS_POR_TANDA; let n = 0;
+  for (const d of DATOS.discos) if (d.fecha >= cov && d.fecha <= HOY && pasa(d) && ++n > necesarios) return true;
+  return false;
+}
+// El total de la cabecera («1.234 discos») cuenta solo lo cargado: lleva «+» hasta que llegan todos los años y entonces se corrige en su sitio (sin repintar la lista)
+function totalCabecera(antes, despues) {
+  const span = $('#contenido [data-seccion="resultados"] > h2 > span:last-child'); if (!span) return;
+  const tn = [...span.childNodes].reverse().find(n => n.nodeType === 3 && n.nodeValue.includes(antes)); if (tn) tn.nodeValue = tn.nodeValue.replace(antes, despues);
+}
+function completarParcial(carga) {
+  const turno = TURNO_PINTADO, n0 = FMT.num.format(DATOS.discos.filter(d => pasa(d)).length);
+  totalCabecera(n0, n0 + "+");
+  if (VISTAS.actual) VISTAS.actual.ok = false;           // la pantalla está a medias: no se guarda para volver a ella
+  let espera = null, listo = false;
+  const mas = $("#mas");
+  if (mas && mas.onclick) {       // «Ver más» antes de que lleguen los años: se pinta la tanda siguiente cuando estén (no una lista corta sin más botón)
+    const orig = mas.onclick;
+    mas.onclick = ev => { if (listo || listaParcialValida(estado.tandas + 1)) return orig.call(mas, ev); espera = () => orig.call(mas, ev); };
+  }
+  carga.then(() => {
+    listo = true;
+    if (turno !== TURNO_PINTADO) return;                 // ya se ha pintado otra cosa
+    if (espera) { espera(); return; }
+    totalCabecera(n0 + "+", FMT.num.format(DATOS.discos.filter(d => pasa(d)).length));
+  });
+}
+
 let RANGO_PREVIO = null;
 function actualizar() {
   // N9.116: elegir otro rango de fechas (chips, semana, panel) apaga «Destacados» (que es un interruptor aparte y deja Próximos casi vacío)
@@ -370,9 +412,16 @@ function actualizar() {
     return;
   }
   if (necesitaCompleto()) {          // lo pedido está fuera del índice de inicio: se pinta cuando llega el completo (U10)
+    const carga = Promise.all([cargarInicio(), cargarAnios(aniosNecesarios())]);
+    if (listaParcialValida()) {      // N9.124: «Todas», un año…: lo primero que se ve ya está cargado (lo reciente); los años viejos llegan detrás y no mueven nada
+      escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); pintar(); contarFiltros();
+      if (!$("#panel").hidden) pintarPanel();
+      completarParcial(carga);
+      return;
+    }
     escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); contarFiltros();
     const main = $("#contenido"); main.setAttribute("aria-busy", "true");
-    Promise.all([cargarInicio(), cargarAnios(aniosNecesarios())]).then(() => { main.removeAttribute("aria-busy"); actualizar(); });
+    carga.then(() => { main.removeAttribute("aria-busy"); actualizar(); });
     return;
   }
   escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); pintar(); contarFiltros();
