@@ -47,6 +47,8 @@ recogida:
   caida_fuente: {lecturas_historial: 4, fraccion_minima: 0.5, minimo_media: 10}
   # A18: si tantas fuentes quedan «caídas» (red sin respuesta) la recogida termina PARCIAL (código 75) tras escribir lo leído.
   fuentes_caidas_para_parcial: 3
+  # N9.103-1.6: aviso si una fuente leída con éxito no aporta ni discos, ni reseñas, ni menciones en tantas cargas seguidas.
+  aportacion: {cargas_con_cero: 3}
   # Lo leído de cada fuente se guarda al momento; si la recogida se corta y se relanza
   # antes de N horas, esas fuentes no se vuelven a leer (0 = no reutilizar nunca).
   horas_validez_lecturas: 30

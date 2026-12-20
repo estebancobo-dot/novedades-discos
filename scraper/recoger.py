@@ -141,6 +141,35 @@ def evaluar_caida(historial: list, modo: str, n_items: int, cfg: dict | None = N
     return (list(historial) + [[modo, n_items]])[-(n_hist * 2):], aviso
 
 
+def aportacion_por_fuente(salida: list[dict], men_fuente: dict | None = None) -> dict[str, dict]:
+    """N9.103-1.6: qué aporta cada fuente a lo que se publica: `discos` (discos en los que figura), `unicos` (discos en los que es la ÚNICA fuente),
+    `resenas` (reseñas suyas, incluidas las que cita un agregador: «id:medio») y `menciones` (titulares emparejados con un disco)."""
+    out: dict[str, dict] = defaultdict(lambda: {"discos": 0, "unicos": 0, "resenas": 0, "menciones": 0})
+    for d in salida:
+        ids = {x["id"] for x in d.get("fuentes") or []}
+        for i in ids:
+            out[i]["discos"] += 1
+        if len(ids) == 1:
+            out[next(iter(ids))]["unicos"] += 1
+        for r in d.get("resenas") or []:
+            out[str(r.get("fuente", "")).split(":")[0]]["resenas"] += 1
+    for fid, mf in (men_fuente or {}).items():
+        out[fid]["menciones"] += int(mf.get("emparejadas", 0))
+    return dict(out)
+
+
+def evaluar_aportacion(historial: list, aporte: dict | None, cargas: int = 3) -> tuple[list, str | None]:
+    """N9.103-1.6: historial de lo que aporta una fuente (total de discos + reseñas + menciones por carga) y aviso si las últimas `cargas`
+    cargas dieron 0. Una fuente que se lee bien pero no aporta nada es candidata a apagarse o a corregirse (popmatters, glide, dyingscene…)."""
+    total = sum(int((aporte or {}).get(k, 0)) for k in ("discos", "resenas", "menciones"))
+    hist = [int(x) for x in historial or []] + [total]
+    hist = hist[-max(cargas, 1) * 2:]
+    ultimas = hist[-cargas:]
+    aviso = (f"{cargas} cargas seguidas sin aportar ningún disco, reseña ni mención: ¿fuente inútil, mal configurada o cambiada?"
+             if cargas > 0 and len(ultimas) >= cargas and not any(ultimas) else None)
+    return hist, aviso
+
+
 def _mayusculas(s: str) -> bool:
     letras = [c for c in s if c.isalpha()]
     return len(letras) > 3 and sum(c.isupper() for c in letras) / len(letras) > 0.8
@@ -283,6 +312,7 @@ def fase_leer(c):
                 log(f"  !! {f['id']}: {aviso}")
             estado["fuentes"][f["id"]]["aviso_caida"] = aviso
         estado["fuentes"][f["id"]]["historial_items"] = hist
+        estado["fuentes"][f["id"]]["historial_aporta"] = (previo.get(f["id"]) or {}).get("historial_aporta") or []      # N9.103-1.6
         log(f"  {res.estado} · {len(res.items)} items · {res.detalle.strip()[:120]}")
         items.extend(res.items)
     c.estado, c.items, c.lecturas, c.p_estado_prev = estado, items, lecturas, p_estado_prev
@@ -596,6 +626,18 @@ def fase_escribir(c):
         if en:
             s_["listas_anuales"] = en["listas"]
     salida.sort(key=lambda s: (s["fecha"], s["artista"].lower()), reverse=True)
+    # N9.103-1.6: aportación por fuente (se actualiza solo la de las leídas de verdad en esta ejecución, no las de lectura guardada ni caídas)
+    aporte = aportacion_por_fuente(salida, men_fuente)
+    cargas_cero = int(((config.get("recogida") or {}).get("aportacion") or {}).get("cargas_con_cero", 3))
+    for f_, r_ in lecturas:
+        ef = estado["fuentes"].get(f_["id"])
+        if ef is None:
+            continue
+        ef["aporta"] = aporte.get(f_["id"], {"discos": 0, "unicos": 0, "resenas": 0, "menciones": 0})
+        if r_.estado != "caida" and "(lectura guardada)" not in r_.detalle:
+            ef["historial_aporta"], ef["aviso_aportacion"] = evaluar_aportacion(ef.get("historial_aporta"), ef["aporta"], cargas_cero)
+            if ef["aviso_aportacion"]:
+                log(f"  !! {f_['id']}: {ef['aviso_aportacion']}")
     estado["musicbrainz"] = {"consultas": mb.consultas if mb else 0, "llamadas_reales": mb.llamadas_reales if mb else 0,
                              "desde_cache": mb.desde_cache if mb else 0, "bloqueado": mb.bloqueado if mb else None,
                              # N9.81-H: dónde se va el tiempo (claves nuevas, opcionales para quien lea el estado)
