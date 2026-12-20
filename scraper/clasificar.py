@@ -52,6 +52,8 @@ class Taxonomia:
             raise ValueError(f"clasificacion.yaml: modelo «{self.modelo}» desconocido (válidos: {', '.join(MODELOS)})")
         if self.modelo == "evidencias":
             raise NotImplementedError("modelo «evidencias»: pendiente (N9.102-2.6); el de producción es «puntos»")
+        self.palabras_extra: list[str] = []      # config.reglas.palabras_de_genero_extra (la pone quien carga la configuración)
+        self._ruido: dict | None = None
         self.largo_max = int(self.regla("etiqueta_largo_max"))
         self.rx_troceo = re.compile(self.regla("separadores_etiqueta"))
         self.desempate = self.regla("desempate")                          # alfabetico | orden_taxonomia
@@ -82,11 +84,40 @@ class Taxonomia:
         largos.sort(key=len, reverse=True)
         self.rx_texto = re.compile(r"\b(" + "|".join(re.escape(a) for a in largos) + r")\b") if largos else None
 
+    def ruido_por_regla(self, n: str) -> bool:
+        """N9.103-4.7: la regla «sin palabra de género → ninguno» se CALCULA al momento (no se guarda una fila por etiqueta en el mapeo).
+        Activa con reglas.mapeo_regla_al_momento (data/clasificacion.yaml) y reglas.ninguno_sin_palabra_de_genero (taxonomia.yaml).
+        Las palabras extra de la configuración (`palabras_de_genero_extra`) las pone quien carga la configuración en `palabras_extra`."""
+        if not (self.reglas.get("mapeo_regla_al_momento") and self.reglas.get("ninguno_sin_palabra_de_genero", True)):
+            return False
+        if self._ruido is None:
+            self._ruido = {}
+        r = self._ruido.get(n)
+        if r is None:
+            extra = [str(x) for x in self.reglas.get("palabras_de_genero", [])] + [str(x) for x in self.palabras_extra]
+            r = self._ruido[n] = not tiene_palabra_de_genero(n, self, extra)
+        return r
+
     def regla(self, clave: str):
         """Una regla de la política; si no está en ningún sitio, error claro (no hay valores escondidos en el código)."""
         if clave not in self.reglas:
             raise KeyError(f"falta la regla «{clave}» en {RUTA_POLITICA} (reglas)")
         return self.reglas[clave]
+
+
+def tiene_palabra_de_genero(etiqueta: str, tax: "Taxonomia", extra: list[str]) -> bool:
+    """¿Contiene alguna palabra que nombre un género? (las de los alias y genéricas de la taxonomía + 'palabras_de_genero' de
+    taxonomia.yaml, también como trozo: "deathcore", "noisegaze"). Sin ninguna, la etiqueta es casi siempre un nombre de músico, grupo,
+    disco, sello o lugar. (Vive aquí desde N9.103-4.7 para que clasificar la calcule al momento; scraper.mapear la reexporta.)"""
+    n = normalizar(etiqueta).replace("#", " ")
+    palabras = set(re.findall(r"[a-z0-9&'\-]+", n))
+    voc = {w for a in list(tax.alias) + list(tax.genericas) for w in a.split() if len(w) >= 3} | set(extra)
+    voc -= {"the", "and", "new", "music", "band", "style", "sound", "old", "school", "modern", "contemporary", "time", "way"}
+    if palabras & voc:
+        return True
+    pegado = n.replace(" ", "")
+    return any(r in pegado for r in ("core", "wave", "gaze", "grass", "metal", "rock", "punk", "folk", "blues",
+                                     "pop", "jazz", "soul", "funk", "tronic", "psych", "goth", "doom", "thrash", "grind"))
 
 
 def _resolver_amplios(amp: list, puntos: Counter, tax: Taxonomia) -> list[dict]:
@@ -197,7 +228,7 @@ def historial_pasadas(previo: dict | None, actual: dict, maximo: int = 30) -> li
     pasada anterior y se añade la anterior misma; una pasada repetida (misma fecha y versión) sustituye a la suya en lugar de duplicarse."""
     hist = list((previo or {}).get("historial") or [])
     if previo:
-        hist.append({k: previo.get(k) for k in ("fecha", "version_reglas", "huella", "discos", "cambian_subgenero_segunda_pasada", "etiquetas_pendientes")})
+        hist.append({k: previo.get(k) for k in ("fecha", "version_reglas", "huella", "discos", "cambian_subgenero_segunda_pasada", "etiquetas_pendientes", "acierto")})
     vistos, res = set(), []
     for h in reversed(hist):
         clave = (h.get("fecha"), h.get("version_reglas"), h.get("huella"))
@@ -205,6 +236,19 @@ def historial_pasadas(previo: dict | None, actual: dict, maximo: int = 30) -> li
             vistos.add(clave)
             res.append(h)
     return list(reversed(res))[-maximo:]
+
+
+def acierto_muestra(discos: list[dict]) -> dict | None:
+    """N9.103-4.9: % de acierto de esta pasada contra la muestra revisada (data/revision_clasificacion.csv), por conjunto
+    (calibracion | prueba). Solo cuentan las filas revisadas; sin muestra o sin revisadas → None. Usa la medición de scraper.validar (import
+    tardío: validar importa este módulo). Nunca hace fallar la clasificación."""
+    try:
+        from .validar import leer_muestra, medir_muestra
+        m = medir_muestra(leer_muestra(), discos)
+    except Exception:
+        return None
+    res = {c: round(100 * v["bien"] / v["revisadas"], 1) for c, v in m.items() if v["revisadas"]}
+    return res or None
 
 
 MOTIVO_SIN_DATOS = "clasificación: sin datos aún (fuente mixta y ninguna etiqueta; se reintenta al llegar etiquetas)"
@@ -217,9 +261,9 @@ def motivo_fuente_mixta_sin_subgenero(r: dict) -> str:
     return MOTIVO_SIN_DATOS if r.get("motivo_sin_subgenero") == "sin_etiquetas" else MOTIVO_NO_NUESTRO
 
 
-def clasificar_disco(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter, ejemplo: dict) -> dict:
-    """Decide los subgéneros de un disco (modelo «puntos»). Además de la decisión devuelve su rastro (N9.102-2.3):
-    `evidencia` (qué etiqueta, de qué fuente, con qué peso y a qué subgénero apunta) y `motivo_sin_subgenero`."""
+def interpretar(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter, ejemplo: dict) -> dict:
+    """Capa 1 de 3 (N9.103-4.13): LEE las etiquetas y descripciones del disco y las traduce a puntos por subgénero, familias genéricas y
+    rastro de evidencias. No decide nada: no hay umbrales de salida aquí. Apunta las etiquetas desconocidas en `desconocidas`/`ejemplo`."""
     puntos: Counter = Counter()
     evid: list[dict] = []
     amp: list[tuple] = []                      # alias amplios pendientes de resolver (N9.103-4.6)
@@ -258,6 +302,8 @@ def clasificar_disco(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter
                         puntos[s] += peso
                         evid.append({"fuente": origen, "etiqueta": trozo, "peso": peso, "subgenero": s, "via": "mapeo"})
                 reconocida = True
+            elif n not in mapeo and tax.ruido_por_regla(n):
+                reconocida = True                  # N9.103-4.7: nombre, título, lugar o sello; decidido al momento, sin fila en el mapeo
         if not reconocida:
             n = normalizar(etiqueta)
             if tax.rx_ignorar and tax.rx_ignorar.search(etiqueta):
@@ -276,6 +322,14 @@ def clasificar_disco(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter
                     evid.append({"fuente": "descripcion", "etiqueta": m, "peso": tax.pesos["descripcion"], "subgenero": s, "via": "descripcion"})
     if amp:
         evid += _resolver_amplios(amp, puntos, tax)
+    return {"puntos": puntos, "evid": evid, "familias_gen": familias_gen, "familias_gen_fuertes": familias_gen_fuertes}
+
+
+def decidir(d: dict, tax: Taxonomia, lectura: dict) -> dict:
+    """Capa 2 de 3 (N9.103-4.13): con lo interpretado decide los subgéneros del disco (géneros ajenos, apoyo mínimo, máximo, frontera) y
+    el motivo si se queda sin ninguno. Solo aplica la política (data/clasificacion.yaml); no toca el disco ni el mapeo."""
+    puntos, evid = lectura["puntos"], lectura["evid"]
+    familias_gen, familias_gen_fuertes = lectura["familias_gen"], lectura["familias_gen_fuertes"]
     # N0.26: un disco cuyas etiquetas son sobre todo de géneros ajenos (Stray Kids: k-pop, trap, pop rap… y un «electropop» que cae en
     # synth-pop) no es nuestro por esa sola etiqueta. Se compara el peso de lo ajeno con el del mejor subgénero propio.
     ajenos_et = [(e, o) for e, o in etiquetas_de(d, tax) if normalizar(e) in tax.ajenos]
@@ -312,6 +366,12 @@ def clasificar_disco(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter
             "evidencia": _evidencia_final(evid, set(subs), tax), "motivo_sin_subgenero": motivo}
 
 
+def clasificar_disco(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter, ejemplo: dict) -> dict:
+    """Decide los subgéneros de un disco (modelo «puntos»): interpretar → decidir (N9.103-4.13). Además de la decisión devuelve su rastro
+    (N9.102-2.3): `evidencia` (qué etiqueta, de qué fuente, con qué peso y a qué subgénero apunta) y `motivo_sin_subgenero`."""
+    return decidir(d, tax, interpretar(d, tax, mapeo, desconocidas, ejemplo))
+
+
 def _evidencia_final(evid: list[dict], subs: set[str], tax: Taxonomia) -> list[dict]:
     """Rastro guardado por disco: cada evidencia con `usada` (¿apoya un subgénero que quedó? las genéricas y las de
     géneros ajenos cuentan como usadas si determinaron la familia o la salida). Recortado a evidencia.max_por_disco."""
@@ -333,6 +393,36 @@ def familias_de(subs: list[str], fam_fuentes: set[str], tax, regla: str = "si_no
     if claros and regla != "siempre":
         return set(fam_subs)
     return fam_subs | set(fam_fuentes)
+
+
+def aplicar(d: dict, r: dict, fuentes: dict, tax: Taxonomia, familia_fuente: str, min_resenas_album: int) -> tuple[set[str], str | None]:
+    """Capa 3 de 3 (N9.103-4.13): aplica la decisión de `decidir` al disco según su fuente y su tipo: devuelve (familias, motivo de descarte o None).
+    No escribe en el disco; quien llama lo hace (así la misma regla vale en la pasada y en las pruebas de equivalencia)."""
+    subs = r["subgeneros"]
+    fam_fuentes = {fuentes[x["id"]].get("familia") for x in d["fuentes"]
+                   if x["id"] in fuentes and not fuentes[x["id"]].get("mixta")} - {None, "todas", "ninguna"}
+    familias = familias_de(subs, fam_fuentes, tax, familia_fuente)
+    if familias:
+        familias |= set(r["familias_suman"])
+    if not familias and not d.get("requiere_subgenero"):
+        familias = set(r["familias_genericas"])
+    motivo = None
+    tipo_dz = (d.get("deezer") or {}).get("tipo")
+    if descarta_tipo_deezer(d, min_resenas_album):
+        motivo = f"clasificación: {tipo_dz.upper()} según Deezer"
+    elif d.get("requiere_subgenero"):
+        por_defecto = {fuentes[x["id"]].get("familia_sin_subgenero") for x in d["fuentes"] if x["id"] in fuentes} - {None}
+        if not subs and r["familias_suman"]:
+            familias = set(r["familias_suman"])       # "country" o "blues" explícito y con peso: basta
+        elif not subs and por_defecto and _sin_genero_ajeno(d, tax, r):
+            familias = por_defecto                    # sin ninguna etiqueta de género: la de la fuente
+        elif not subs:
+            motivo = motivo_fuente_mixta_sin_subgenero(r)
+        elif all(tax.sub[s]["frontera"] for s in subs):
+            motivo = "clasificación: solo subgéneros frontera y fuente mixta"
+    if not familias and not motivo:
+        motivo = "clasificación: sin familia reconocible"
+    return familias, motivo
 
 
 def descarta_tipo_deezer(d: dict, min_resenas_album: int = 2) -> bool:
@@ -437,6 +527,7 @@ def main():
     datos_io.preparar(config, "clasificar")       # N9.102-P4: contrato (lee candidatos del almacén)
     tax_datos = cargar_yaml(rutas["taxonomia"])
     tax = Taxonomia(tax_datos)
+    tax.palabras_extra = list((config.get("reglas") or {}).get("palabras_de_genero_extra") or [])
     fuentes = {f["id"]: f for f in cargar_yaml(rutas["fuentes"])["fuentes"]}
     p_mapeo = ruta(rutas["mapeo_etiquetas"])
     mapeo = cargar_mapeo(p_mapeo)
@@ -523,29 +614,7 @@ def main():
             return
         r = clasificar_disco(d, tax, mapeo, desconocidas, ejemplo)
         subs = r["subgeneros"]
-        fam_fuentes = {fuentes[x["id"]].get("familia") for x in d["fuentes"]
-                       if x["id"] in fuentes and not fuentes[x["id"]].get("mixta")} - {None, "todas", "ninguna"}
-        familias = familias_de(subs, fam_fuentes, tax, familia_fuente)
-        if familias:
-            familias |= set(r["familias_suman"])
-        if not familias and not d.get("requiere_subgenero"):
-            familias = set(r["familias_genericas"])
-        motivo = None
-        tipo_dz = (d.get("deezer") or {}).get("tipo")
-        if descarta_tipo_deezer(d, min_resenas_album):
-            motivo = f"clasificación: {tipo_dz.upper()} según Deezer"
-        elif d.get("requiere_subgenero"):
-            por_defecto = {fuentes[x["id"]].get("familia_sin_subgenero") for x in d["fuentes"] if x["id"] in fuentes} - {None}
-            if not subs and r["familias_suman"]:
-                familias = set(r["familias_suman"])       # "country" o "blues" explícito y con peso: basta
-            elif not subs and por_defecto and _sin_genero_ajeno(d, tax, r):
-                familias = por_defecto                    # sin ninguna etiqueta de género: la de la fuente
-            elif not subs:
-                motivo = motivo_fuente_mixta_sin_subgenero(r)
-            elif all(tax.sub[s]["frontera"] for s in subs):
-                motivo = "clasificación: solo subgéneros frontera y fuente mixta"
-        if not familias and not motivo:
-            motivo = "clasificación: sin familia reconocible"
+        familias, motivo = aplicar(d, r, fuentes, tax, familia_fuente, min_resenas_album)
         if motivo:
             descartados.append({"artista": d["artista"], "titulo": d["titulo"], "motivo": motivo,
                                 "fuentes": [x["id"] for x in d["fuentes"]], "fecha": d["fecha"],
@@ -587,6 +656,7 @@ def main():
     estado_nuevo["clasificacion"] = {"version_reglas": version, "huella": huella, "candidatos": _sha(datos_io.huella(config, "candidato")),
                                      "fecha": hoy, "discos": len(quedan), "cambian_subgenero_segunda_pasada": cambian,
                                      "etiquetas_pendientes": sum(1 for v in mapeo.values() if v["subgenero"] == "pendiente"),
+                                     "acierto": acierto_muestra(quedan),
                                      "descartes_por_motivo": dict(Counter(x["motivo"] for x in descartados if x["motivo"].startswith("clasificación:")))}
     estado_nuevo["clasificacion"]["historial"] = historial_pasadas(previo, estado_nuevo["clasificacion"])
     guardar_json(estado_p, estado_nuevo, ensure_ascii=False, indent=1)

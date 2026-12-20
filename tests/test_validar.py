@@ -357,3 +357,26 @@ def test_una_ejecucion_terminada_con_fases_fallidas_no_es_ok(monkeypatch, tmp_pa
     assert r["estado"] == "aviso" and r["ejemplos"] == ["web: fallida"]
     e["fases"]["web"]["estado"] = "ok"
     assert validar.COMPROBACIONES["ejecucion_sin_parar"](c)["estado"] == "ok"
+
+
+def test_pruebas_web_que_faltan_cuenta_las_que_no_estan_en_e2e(tmp_path, monkeypatch):
+    """N9.103-7.11: solo cuenta y nombra; un requisito `descartado` no cuenta; sin tests/e2e no inventa nada."""
+    (tmp_path / "data").mkdir()
+    (tmp_path / "tests/e2e").mkdir(parents=True)
+    (tmp_path / "tests/e2e/web.mjs").write_text("comprobar(ok, 'x', 'esta_si')")
+    reqs = [{"id": "A", "texto": "t", "capa": "web", "comprobaciones": ["web:esta_si"]},
+            {"id": "B", "texto": "t", "capa": "web", "comprobaciones": ["web:esta_no"]},
+            {"id": "C", "texto": "t", "capa": "web", "comprobaciones": ["web:otra_no"], "descartado": "motivo"}]
+    (tmp_path / "data/requisitos.yaml").write_text(__import__("yaml").safe_dump({"requisitos": reqs}))
+    monkeypatch.setattr(validar, "ruta", lambda rel: str(tmp_path / rel))
+    r = validar.pruebas_web_que_faltan(None)
+    assert r["estado"] == "aviso" and r["valor"] == 1 and r["ejemplos"] == ["esta_no (B)"]
+    (tmp_path / "tests/e2e/web.mjs").write_text("'esta_si' 'esta_no'")
+    assert validar.pruebas_web_que_faltan(None)["estado"] == "ok"
+    (tmp_path / "tests/e2e/web.mjs").unlink()
+    assert validar.pruebas_web_que_faltan(None)["estado"] == "sin_datos"
+
+
+def test_pruebas_web_que_faltan_en_el_repositorio_real():
+    r = validar.pruebas_web_que_faltan(None)
+    assert r["estado"] in ("ok", "aviso") and isinstance(r["valor"], int)

@@ -197,8 +197,7 @@ function pintarPanel() {
   const base_url = new URL(".", location.href).href;
   let sus = `<a href="rss/${fam}.xml">RSS · ${esc(nombreFam)}</a>
     <a href="${esc(base_url.replace(/^https?:/, "webcal:"))}cal/${fam}.ics">${esc(t("panel.proximos", { nombre: nombreFam }))}</a>`;
-  const subsReales = [...estado.subs].filter(s => s !== SIN_SUB);
-  if (subsReales.length === 1) sus += `<a href="rss/${subsReales[0]}.xml">RSS · ${esc(nombreSub(subsReales[0]))}</a>`;
+  // El RSS por subgénero solo existe para los grandes (web.rss.subgeneros_min_discos): enlazar a uno pequeño daría 404.
   $("#suscribir").innerHTML = sus;
 }
 

@@ -11,6 +11,9 @@ modelo: puntos
 
 reglas:
   max_subgeneros: 4
+  # N9.103-4.7: la regla «sin palabra de género → ninguno» (nombres, títulos, lugares, sellos) se calcula al momento en clasificar y NO se
+  # guarda una fila por etiqueta en data/mapeo_etiquetas.csv (eran ~9.200 de 15.200). false = como antes (se guarda). Misma clasificación: tests/test_clasificar_equivalencia.py.
+  mapeo_regla_al_momento: true
   # Un subgénero secundario necesita al menos esta parte de los puntos del principal (0,5 = la mitad): una etiqueta suelta
   # de MusicBrainz ("classic rock" en un disco de black metal) no basta. Medido con la muestra de referencia: de 37 a 41 de 45 bien.
   apoyo_minimo_relativo: 0.5

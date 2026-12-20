@@ -233,7 +233,7 @@ def test_segunda_pasada_sin_cambios_se_salta_y_cuenta_los_que_cambian(tmp_path, 
     tax = tmp_path / "tax.yaml"
     tax.write_text("familias:\n  rock:\n    genericas: [rock]\n    grupos:\n      g:\n        a-sub: {alias: [alpha]}\n        b-sub: {alias: [beta]}\n", encoding="utf-8")
     R["taxonomia"] = str(tax)
-    cand = [{"artista": "Ana", "titulo": "Uno", "fecha": "2026-01-02", "fuentes": [{"id": "f"}], "etiquetas_originales": ["alpha", "mystery"]}]
+    cand = [{"artista": "Ana", "titulo": "Uno", "fecha": "2026-01-02", "fuentes": [{"id": "f"}], "etiquetas_originales": ["alpha", "mysterycore"]}]
     (tmp_path / "candidatos.json").write_text(json.dumps(cand), encoding="utf-8")
     R["candidatos"] = str(tmp_path / "candidatos.json")
     (tmp_path / "descartados.json").write_text("[]", encoding="utf-8")
@@ -252,7 +252,7 @@ def test_segunda_pasada_sin_cambios_se_salta_y_cuenta_los_que_cambian(tmp_path, 
     (tmp_path / "discos.json").write_text("[]", encoding="utf-8")         # si se repitiera, volvería a escribirlo
     C.main()
     assert (tmp_path / "discos.json").read_text(encoding="utf-8") == "[]"           # se saltó
-    # mapear resuelve «mystery» → beta: reglas nuevas, misma lista de candidatos → se repite y cuenta cuántos cambian
+    # mapear resuelve «mysterycore» → beta: reglas nuevas, misma lista de candidatos → se repite y cuenta cuántos cambian
     (tmp_path / "discos.json").write_text(json.dumps(d1), encoding="utf-8")
     m = tmp_path / "mapeo_etiquetas.csv"
     m.write_text(m.read_text(encoding="utf-8").replace("pendiente", "b-sub"), encoding="utf-8")
@@ -317,3 +317,19 @@ def test_historial_de_pasadas_se_acumula_sin_duplicar_y_con_tope():
     assert [x["version_reglas"] for x in h] == ["v1", "v2"]
     largo = [{"fecha": f"2026-01-{i:02d}", "version_reglas": "v", "huella": str(i)} for i in range(1, 29)]
     assert len(historial_pasadas({**p2, "historial": largo}, {"fecha": "x"}, maximo=5)) == 5
+
+
+def test_acierto_de_la_pasada_contra_la_muestra_y_en_el_historial(monkeypatch):
+    """N9.103-4.9: la pasada guarda su acierto por conjunto y el historial lo conserva."""
+    from scraper import clasificar as C, validar
+    filas = [{"id": "a", "artista": "A", "titulo": "T", "revision": "correcto", "subgeneros": "death-metal", "familias": "metal", "conjunto": "prueba"},
+             {"id": "b", "artista": "B", "titulo": "U", "revision": "correcto", "subgeneros": "punk", "familias": "punk", "conjunto": "prueba"},
+             {"id": "c", "artista": "C", "titulo": "V", "revision": "", "conjunto": "prueba"}]
+    monkeypatch.setattr(validar, "leer_muestra", lambda: filas)
+    discos = [{"id": "a", "artista": "A", "titulo": "T", "subgeneros": ["death-metal"], "familias": ["metal"]},
+              {"id": "b", "artista": "B", "titulo": "U", "subgeneros": [], "familias": ["punk"]}]
+    assert C.acierto_muestra(discos) == {"prueba": 50.0}                    # la fila sin revisar no cuenta
+    monkeypatch.setattr(validar, "leer_muestra", lambda: [])
+    assert C.acierto_muestra(discos) is None
+    h = C.historial_pasadas({"fecha": "1", "version_reglas": "v", "huella": "h", "acierto": {"prueba": 50.0}}, {"fecha": "2"})
+    assert h[0]["acierto"] == {"prueba": 50.0}

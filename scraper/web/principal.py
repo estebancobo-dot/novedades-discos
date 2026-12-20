@@ -18,6 +18,7 @@ from .confianza import _da_lanzamiento, confianza_fecha, exactitud_fuentes
 from .fama import compartir_fama_artista, cortes_fama, fama, interes, senales_fama
 from .feeds import _ics, _rss
 from .fichas import _fichas_por_disco, _paginas_disco
+from .manifiesto import ESQUEMA, con_esquema, escribir_manifiesto
 from .idiomas import _en_idiomas, _idiomas_en_html, _sub, _traducciones
 from .portadas import _portadas, compactar, compactar_portada, hosts_imagen, portada_permitida
 from .previa import _precargar_portadas, _previa_portada, _versionar_shell, regenerar_previa
@@ -197,7 +198,7 @@ def main():
             mejores.setdefault(anio, {"tipo": "discos"})["n_listas"] = len(por_lista)
     mejores_ligero = {a: {k: v for k, v in i.items() if k != "lista"} for a, i in mejores.items()}
     with open(os.path.join(base, "data/discos.json"), "w", encoding="utf-8") as f:
-        json.dump({"actualizado": actualizado, "familias": familias, "mejores": mejores_ligero,
+        json.dump({"esquema": ESQUEMA, "actualizado": actualizado, "familias": familias, "mejores": mejores_ligero,
                    "cifras": {"fuentes": len(ids_fuentes), "listas": sum(i.get("n_listas", 0) for i in mejores_ligero.values())},
                    "ponderacion": {"media": round(media_global, 2), "peso": peso_prior},
                    "imprescindible": cfg_web.get("imprescindible") or {"nota": 8.0, "resenas": 3},
@@ -222,7 +223,7 @@ def main():
     dir_anios = _carpeta_nueva(base, "data/anio")
     for anio, xs in por_anio.items():
         with open(os.path.join(dir_anios, f"{anio}.json"), "w", encoding="utf-8") as f:
-            json.dump({"discos": xs}, f, ensure_ascii=False, separators=(",", ":"))
+            json.dump(con_esquema({"discos": xs}), f, ensure_ascii=False, separators=(",", ":"))
     # N9.102-4.9: la primera pantalla baja solo lo de las últimas semanas y lo próximo (`inicio.json`, ≤ 150 KB comprimidos); el resto de la
     # ventana de inicio va en `inicio_resto.json`, que la web pide ya con la portada pintada (o antes, si lo que se abre lo necesita)
     hoy_i = dt.date.fromisoformat(actualizado)
@@ -230,7 +231,7 @@ def main():
              (hoy_i.replace(day=1) - dt.timedelta(days=1)).replace(day=1))          # y, como poco, desde el principio del mes anterior («Imprescindibles» cae a él)
     desde_primera = max(desde_inicio, (h0 - dt.timedelta(days=h0.weekday())).isoformat())          # lunes: las semanas salen enteras
     with open(os.path.join(base, "data/inicio_resto.json"), "w", encoding="utf-8") as f:
-        json.dump({"discos": [x for x in completo["discos"] if desde_inicio <= x["fecha"] < desde_primera]}, f, ensure_ascii=False, separators=(",", ":"))
+        json.dump(con_esquema({"discos": [x for x in completo["discos"] if desde_inicio <= x["fecha"] < desde_primera]}), f, ensure_ascii=False, separators=(",", ":"))
     # «Under the radar» se calcula sobre toda la ventana de inicio, no solo sobre `inicio.json`: sus discos (el criterio de `under_radar`) van aparte en
     # `radar_discos`, así la portada los pinta ya y no cambia cuando llega `inicio_resto.json` (que se pide en silencio)
     ur = completo.get("under_radar") or {}
@@ -240,17 +241,18 @@ def main():
               "anios": {a: len(xs) for a, xs in sorted(por_anio.items())}, "meses": dict(sorted(meses.items())),
               "discos": [x for x in completo["discos"] if x["fecha"] >= desde_primera], "radar_discos": [x for x in radar if x["fecha"] < desde_primera]}
     with open(os.path.join(base, "data/inicio.json"), "w", encoding="utf-8") as f:
-        json.dump(inicio, f, ensure_ascii=False, separators=(",", ":"))
+        json.dump(con_esquema(inicio), f, ensure_ascii=False, separators=(",", ":"))
     # N9.95 (B2): lo mismo sin discos (7 KB comprimidos): con él y el fichero del artista se abre `?artista=` sin bajar `inicio.json` (400 KB)
     with open(os.path.join(base, "data/base.json"), "w", encoding="utf-8") as f:
-        json.dump({k: v for k, v in inicio.items() if k not in ("discos", "radar_discos")}, f, ensure_ascii=False, separators=(",", ":"))
+        json.dump(con_esquema({k: v for k, v in inicio.items() if k not in ("discos", "radar_discos")}), f, ensure_ascii=False, separators=(",", ":"))
     _precargar_portadas(base, salida, actualizado)
     _idiomas_en_html(base, idiomas, (config.get("web") or {}).get("idioma_por_defecto") or idiomas[0])
     _previa_portada(base, salida, actualizado, int(cfg_web.get("previa_tarjetas", 6)))
     _versionar_shell(base)
-    _rss(base, salida, familias, nombres_sub, actualizado)
+    _rss(base, salida, familias, nombres_sub, actualizado, (cfg_web.get("rss") or {}).get("max_ficheros", 40), (cfg_web.get("rss") or {}).get("subgeneros_min_discos", 0))
     _ics(base, salida, familias, actualizado)
     n_pag = _paginas_disco(base, salida, idiomas[0])
     _intercambiar_carpetas(base)
+    escribir_manifiesto(base, actualizado, cfg_web.get("presupuesto_bytes"))          # N9.103-6.10: falla si un tipo de fichero se pasa de su presupuesto
     marcar_modo(base, "completa", paginas_disco=n_pag)
     print(f"site/data/discos.json: {len(salida)} discos · {n_pag} páginas de disco · RSS y calendarios generados")
