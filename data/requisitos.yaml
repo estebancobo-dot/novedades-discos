@@ -2050,3 +2050,9 @@ requisitos:
   origen: docs/arquitectura.md (N9.103-4.5)
   capa: clasificacion
   comprobaciones: [alias_dudosos]
+- id: P16
+  texto: 'Cada requisito que se mide con una prueba en navegador (web:NOMBRE) tiene esa prueba escrita en tests/e2e; si no, se dice cuántas faltan y cuáles (o se retira con su motivo)'
+  origen: data/tareas.yaml (N9.103-7.11), docs/arquitectura.md (N9.103-7)
+  capa: procesos
+  comprobaciones:
+  - pruebas_web_que_faltan
