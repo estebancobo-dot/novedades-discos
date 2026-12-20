@@ -389,6 +389,17 @@ Cada disco junta etiquetas de varios sitios y cada sitio pesa distinto (`reglas.
 - Etiquetas sin ninguna palabra de género se descartan sin preguntar al LLM.
 - La familia sale de los subgéneros. Las genéricas («country», «metal», «rock») suman su familia aunque no haya
   subgénero.
+- **Tres capas, misma salida** (N9.103-4.13, 20-dic-2026): `scraper/clasificar.py` separa `interpretar` (lee etiquetas y descripciones → puntos
+  y rastro), `decidir` (política de `data/clasificacion.yaml` → subgéneros y motivo) y `aplicar` (según la fuente y el tipo del disco →
+  familias o descarte). `clasificar_disco` solo las encadena. Prueba de equivalencia congelada: `tests/test_clasificar_equivalencia.py`
+  (302 discos reales con su salida de antes; medido además en los 17.188 de la rama `datos`: 0 discos con salida distinta).
+- **La regla «sin palabra de género» ya no se guarda** (N9.103-4.7): `clasificar` la calcula al momento (`reglas.mapeo_regla_al_momento: true`)
+  y `python -m scraper.mapear` quita del mapeo las filas `regla`/«ninguno» que la regla recalcula (en los datos reales, 9.230 filas de 15.171;
+  quedan 18 que llevan palabra de género o las resuelve la regla de palabras y se revisan con `--auditar`). Clasificación idéntica en 17.188 discos.
+- **Historial por pasada** (N9.103-4.9): el bloque `clasificacion` de `estado_fuentes.json` guarda por pasada `version_reglas`, `discos`,
+  `cambian_subgenero_segunda_pasada`, `etiquetas_pendientes` y `acierto` (% contra la muestra revisada, por conjunto), y conserva las 30 últimas.
+- **Alias dudosos** (N9.103-4.5/4.6): `data/revision_alias.csv` (10 discos por alias) ya está revisado; los alias «amplios» de
+  `taxonomia.yaml` (`alias_amplios`) solo cuentan con condiciones. R&B y vaporwave se quedan como decidió el usuario; ningún subgénero nuevo.
 
 ### 5. Cómo se comprueba solo cada semana (`scraper/validar.py`)
 
