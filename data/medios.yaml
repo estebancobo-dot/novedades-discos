@@ -59,30 +59,32 @@ lectores_pendientes:
     decision: leer
     robots: "200; User-agent * con Disallow /*? (consultas con «?» prohibidas), permite *rss?; 8 sitemaps; sin Crawl-delay"
     via: "feed de reseñas (/feed/feed-album-reviews/rss, 200 el 13-dic) para lo reciente y sitemap de reseñas para el resto; nunca el buscador (lleva «?»)"
-    nota: "0-10 en la ficha (JSON incrustado): falta un lector de la ficha"
+    urls_vetadas: ['/search', '/auth', '/account', '/user', '/preview']
+    nota: "0-10 en la ficha (musicRating.score del estado incrustado + JSON-LD Review): lector en scraper/medios_lectores.py (20-dic-2026)"
     espera_segundos: 2
     cobertura_wikipedia: 340
     donde_gana: [indie, rock, synth]
   consequence:
     orden: 2
     decision: leer
-    robots: "200; veta el buscador ?s= y /search/*"
-    via: "feed (/feed/, con ETag y Last-Modified) y sitemap; NO búsqueda inversa (?s= vetado)"
-    nota: "letra (A+…F): ya la convierte nota_10"
+    robots: "200 (releído el 20-dic); veta /feed/ y */feed/ (el feed ya NO se puede leer), ?s=, /search/*; veta ClaudeBot/GPTBot/CCBot por nombre (no es nuestro user-agent); sin Crawl-delay"
+    via: "solo sitemap_index.xml (permitido) y las fichas de reseña; NO feed (vetado), NO búsqueda inversa (?s= vetado). Sin verificar en vivo: el sitemap no contestó (timeout) el 20-dic"
+    urls_vetadas: ['/feed', '/search', '/wp-admin']
+    nota: "letra (A+…F) en el JSON-LD Review de la ficha: ya la convierte nota_10. Lector probado solo con fixture sintética"
     espera_segundos: 2
     cobertura_wikipedia: null        # no medida en el repo
     donde_gana: [indie, rock, pop]
   clash:
-    orden: 3
-    decision: leer
-    robots: "200; Crawl-delay 20; veta ?s="
-    via: "sitemap; una petición cada 20 s (http.py lee el Crawl-delay hasta crawl_delay_maximo=30), con tope de peticiones por carga"
-    nota: "0-10"
-    espera_segundos: 20
-    cobertura_wikipedia: 252
-    donde_gana: [indie, rock, synth]
-  mojo:
     orden: 4
+    decision: descartar
+    robots: "robots.txt 200 (Crawl-delay 20, veta ?s=), PERO el 20-dic-2026 el sitemap_index.xml contestó 403 de Cloudflare: bloqueo; parar y no insistir (regla del usuario)"
+    via: "ninguna; solo entra por Wikipedia (252 reseñas). Se reconsidera solo si el usuario lo pide o el bloqueo desaparece sin insistir"
+    nota: "0-10"
+    espera_segundos: null
+    cobertura_wikipedia: 252
+    donde_gana: []
+  mojo:
+    orden: 3
     decision: comprobar_robots
     robots: "NO documentado en el repo (solo aparece como medio de Wikipedia y en las listas de yearendlists.com)"
     via: "primero una sola petición a robots.txt y a la portada de reseñas desde la tarea del lector; si hay desafío o veto, descartar sin insistir"

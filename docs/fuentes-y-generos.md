@@ -548,11 +548,13 @@ añade lo reciente y lo que Wikipedia no recoge. Orden por retorno y por riesgo.
 
 | Orden | Medio | Decisión | Vía | Nota | Espera | Cobertura Wikipedia | Dónde gana |
 |---|---|---|---|---|---|---|---|
-| 1 | Pitchfork | **leer** | feed de reseñas para lo reciente + sitemap; nunca el buscador (lleva «?», vetado) | 0–10 en la ficha (falta un lector de ficha) | 2 s | 340 | indie, rock, synth |
-| 2 | Consequence | **leer** | feed (ETag/Last-Modified) y sitemap; sin búsqueda inversa (`?s=` vetado) | letra A+…F (la convierte `nota_10`) | 2 s | no medida | indie, rock, pop |
-| 3 | Clash | **leer** | sitemap, una petición cada 20 s (Crawl-delay 20), con tope por carga | 0–10 | 20 s | 252 | indie, rock, synth |
-| 4 | Mojo | **comprobar robots** | robots.txt no está documentado: una sola petición a robots.txt y a la portada de reseñas; si hay desafío o veto, descartar sin insistir | estrellas 0–5 | 2 s | 165 | rock |
+| 1 | Pitchfork | **leer** (hecho) | feed de reseñas para lo reciente + sitemap; nunca el buscador (lleva «?», vetado) | 0–10 en la ficha (`musicRating.score`) | 2 s | 340 | indie, rock, synth |
+| 2 | Consequence | **leer** (sin verificar en vivo) | solo sitemap + fichas; el **feed ya está vetado** por robots.txt (`Disallow: /feed/`, releído el 20-dic) y `?s=` también | letra A+…F en el JSON-LD de la ficha (la convierte `nota_10`) | 2 s | no medida | indie, rock, pop |
+| 3 | Mojo | **comprobar robots** | robots.txt no está documentado: una sola petición a robots.txt y a la portada de reseñas; si hay desafío o veto, descartar sin insistir | estrellas 0–5 | 2 s | 165 | rock |
+| 4 | Clash | **descartado** | el 20-dic-2026 `sitemap_index.xml` contestó 403 de Cloudflare: bloqueo, parar y no insistir (regla del usuario); solo entra por Wikipedia (252 reseñas) | 0–10 | — | 252 | — |
 | 5 | AllMusic | **descartado** | 403 con Cloudflare («Just a moment»): bloqueo, parar y no insistir (regla del usuario); solo entra por Wikipedia (444 reseñas) | estrellas | — | 444 | — |
 
-Aviso de método: `python -m scraper.medios_rendimiento` (sin red) solo ordena; sobrevalora porque los discos sin reseña son los más oscuros. Ninguno de los tres lectores «leer»
-está escrito todavía.
+Aviso de método: `python -m scraper.medios_rendimiento` (sin red) solo ordena; sobrevalora porque los discos sin reseña son los más oscuros. Estado (20-dic-2026): `scraper/medios_lectores.py` tiene
+el lector de Pitchfork (feed + ficha, probado con una ficha y un feed reales recortados en `tests/fixtures/medios/`) y el de Consequence (sitemap + ficha JSON-LD,
+probado **solo con fixture sintética**: el sitio no contestó y su estructura real está sin verificar). Todo pasa por `Navegador` (robots, ritmo) y se salta las
+URL con «?» o de las rutas vetadas (`urls_vetadas`). Aún no se llama desde el pipeline (no se tocó `scraper/pipeline.py`); falta engancharlo y decidir el tope por carga.
