@@ -23,13 +23,22 @@ def escribir_sitemap(base: str, claves: list[str], ids_disco: list[str] | None =
     return len(urls)
 
 
-def _rss(base, discos, familias, nombres_sub, actualizado):
-    os.makedirs(os.path.join(base, "rss"), exist_ok=True)
+def _rss(base, discos, familias, nombres_sub, actualizado, max_ficheros=40, subgeneros_min_discos=0):
+    """N9.103-6.11: un RSS de «todo», uno por familia y los de los subgéneros más grandes (con al menos `subgeneros_min_discos` discos y, en total, no más de
+    `max_ficheros` ficheros; web.rss en data/config.yaml). Los subgéneros pequeños no tienen RSS (sus discos están en el de su familia). Los RSS que sobran de
+    una generación anterior se borran. Cada uno lleva `atom:link rel=self` cuando hay URL_WEB."""
+    carpeta = os.path.join(base, "rss")
+    os.makedirs(carpeta, exist_ok=True)
     grupos = {"todo": ("Todas las novedades", discos)}
     for fk, fd in familias.items():
         grupos[fk] = (fd["nombre"], [d for d in discos if fk in d["familias"]])
-    for sid, nombre in nombres_sub.items():
-        grupos[sid] = (nombre, [d for d in discos if sid in d["subgeneros"]])
+    subs = {sid: (nombre, [d for d in discos if sid in d["subgeneros"]]) for sid, nombre in nombres_sub.items()}
+    grandes = sorted((s for s in subs if len(subs[s][1]) >= subgeneros_min_discos and subs[s][1] and s not in grupos), key=lambda s: (-len(subs[s][1]), s))
+    for sid in grandes[:max(0, int(max_ficheros) - len(grupos))]:
+        grupos[sid] = subs[sid]
+    for f in os.listdir(carpeta):
+        if f.endswith(".xml") and f[:-4] not in grupos:
+            os.remove(os.path.join(carpeta, f))
     for clave, (titulo, lista) in grupos.items():
         items = []
         for d in sorted(lista, key=lambda x: x["fecha"], reverse=True)[:100]:
@@ -43,7 +52,8 @@ def _rss(base, discos, familias, nombres_sub, actualizado):
                          f"<link>{escape(enlace)}</link><guid isPermaLink=\"false\">{escape(d['id'])}</guid>"
                          f"<pubDate>{format_datetime(fecha)}</pubDate>"
                          f"<description><![CDATA[{img}{escape(desc)}]]></description></item>")
-        xml = ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>'
+        propio = f'<atom:link href="{escape(comun.URL_WEB)}rss/{clave}.xml" rel="self" type="application/rss+xml"/>' if comun.URL_WEB else ""
+        xml = ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>' + propio +
                f"<title>Cara A · {escape(titulo)}</title><link>{escape(comun.URL_WEB)}</link>"
                f"<description>Álbumes nuevos: {escape(titulo)}</description><language>es</language>"
                f"<lastBuildDate>{format_datetime(dt.datetime.fromisoformat(actualizado + 'T06:00:00+00:00'))}</lastBuildDate>"
