@@ -16,7 +16,7 @@ from scraper.web import _portadas, nota_10, srcset_portada
 
 # ------------------------------------------------------------------ notas y portadas
 @pytest.mark.parametrize("texto,esperado", [
-    ("8/10", 8.0), ("7.5 / 10", 7.5), ("4/5", 8.0), ("3.5/5", 7.0), ("85%", 8.5), ("17/20", None),
+    ("8/10", 8.0), ("7.5 / 10", 7.5), ("4/5", 8.0), ("3.5/5", 7.0), ("85%", 8.5), ("17/20", 8.5),   # escala 20 válida en data/medios.yaml (notas.escalas)
     ("9", None), ("11/10", None), (None, None), ("", None), ("8,5/10", 8.5),
 ])
 def test_nota_10(texto, esperado):
@@ -370,3 +370,17 @@ def test_versionar_shell_pone_el_hash_de_los_scripts_y_estilos(tmp_path):
     (tmp_path / "js/01-base.js").write_text("otro", encoding="utf-8")
     web._versionar_shell(str(tmp_path))
     assert (tmp_path / "index.html").read_text(encoding="utf-8") != h and h.count("?v=") == 3
+
+
+def test_nota_10_web_delega_en_scraper_resenas():
+    """N9.103-3.2: una sola normalización; la de la web da lo mismo que scraper.resenas.nota_10 (incluye letras y dobles)."""
+    from scraper.resenas import cargar_medios, nota_10 as central
+    for t in ["7.5/10", "4/5", "85%", "9", None, "B+", "1.5/5 4.0/5", "Positive", "3,5/5"]:
+        assert nota_10(t) == central(t, cargar_medios()), t
+
+
+def test_nota_publicada_es_la_agregada_con_minimo_de_medios():
+    from scraper.web import nota_agregada_disco
+    rs = lambda *n: [{"nombre": f"Medio{i}", "nota": x} for i, x in enumerate(n)]
+    assert nota_agregada_disco(rs("8/10", "6/10")) is None          # menos de notas.minimo_medios
+    assert nota_agregada_disco(rs("8/10", "6/10", "7/10")) == 7.0

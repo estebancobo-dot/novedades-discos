@@ -60,7 +60,7 @@ def entorno(tmp_path, monkeypatch):
     cfg = cargar_config()
     d = tmp_path
     cfg["rutas"] = dict(cfg["rutas"], cache_http=str(d / "http"), discos=str(d / "discos.json"), artistas=str(d / "artistas.json"),
-                        cache_artistas=str(d / "cache_artistas.json"), popularidad=str(d / "pop.json"), fama_artistas=str(d / "fama.json"))
+                        cache_artistas=str(d / "cache_artistas.json"), popularidad=str(d / "pop.json"), popularidad_estado=str(d / "pop_estado.json"), cache_artistas_busqueda=str(d / "busq.json"), fama_artistas=str(d / "fama.json"))
     cfg["peticiones"] = dict(cfg["peticiones"], intervalo_por_defecto=0.0, intervalos={})
     cfg["artistas"] = dict(cfg["artistas"], max_consultas=100)
     (d / "discos.json").write_text(json.dumps([{"mbid": "rg1", "mbid_artistas": [MBID], "artista": "Banda"}]), encoding="utf-8")
@@ -144,3 +144,23 @@ def test_n9100_llamadas_por_artista_no_crecen_y_la_ficha_vieja_se_recarga(entorn
     assert e["wd_visto"] == A.VERSION_FICHA and e["origen"]["lb"] == 99 and e["origen"]["inicio"] == "1999"
     A.main([])
     assert len([1 for m, u in entorno.sesiones[1].llamadas if "musicbrainz.org/ws" in u]) == 0
+
+
+def test_n9103_salidas_fechas_y_segunda_pasada_sin_peticiones(entorno):
+    """5.2 (parecidos, índice y biografías existen tras la carga), 5.5 (fechas por campo), 5.6 (discos por artista), 5.11 (estado de popularidad)."""
+    cfg = A.cargar_config()
+    cfg["rutas"].update(parecidos_artistas=str(entorno.dir / "par.json"), indice_artistas=str(entorno.dir / "idx.json"),
+                        cache_bio_artistas=str(entorno.dir / "bio.json"), artistas_discos=str(entorno.dir / "ad.json"))
+    cfg["artistas"]["parecidos"] = dict(cfg["artistas"]["parecidos"], activo=True)
+    base = entorno.f
+    entorno.f = lambda m, u, c: R(200, []) if "similar-artists" in u else base(m, u, c)
+    assert A.main([]) == 0
+    for n in ("par.json", "idx.json", "bio.json", "ad.json", "pop_estado.json"):
+        assert (entorno.dir / n).exists(), n
+    e = leer(entorno, "cache_artistas.json")[MBID]
+    assert e["fecha_ficha"] and e["fecha_discografia"] and e["rg_total"] >= 1 and "truncada" not in e
+    assert leer(entorno, "pop_estado.json")["rg1"]["r"] == "dato"
+    assert leer(entorno, "ad.json")[MBID][0]["metodo"] == "disco_mb"
+    A.main([])
+    seg = [u for m, u in entorno.sesiones[1].llamadas if "robots" not in u]
+    assert [u for u in seg if "musicbrainz.org/ws" in u] == [] and not [u for u in seg if "popularity/release-group" in u]

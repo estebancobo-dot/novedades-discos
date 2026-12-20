@@ -80,3 +80,14 @@ def test_recoger_con_15_fuentes_da_la_salida_congelada(tmp_path):
         json.dump(actual, open(CONGELADA, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
     esperado = json.load(open(CONGELADA, encoding="utf-8"))
     assert json.loads(json.dumps(actual, sort_keys=True)) == esperado
+
+
+def test_n9103_13_main_es_corto_y_esta_partido_en_fases():
+    """N9.103-1.3: main() < 60 líneas y las 7 fases son funciones sueltas; _codigo_parcial ya no existe."""
+    import ast
+    from scraper import recoger
+    arbol = ast.parse(open(os.path.join(RAIZ, "scraper/recoger.py"), encoding="utf-8").read())
+    fs = {n.name: n.end_lineno - n.lineno + 1 for n in arbol.body if isinstance(n, ast.FunctionDef)}
+    assert fs["main"] < 60
+    assert all(f"fase_{x}" in fs for x in ("preparar", "leer", "agrupar", "enriquecer", "reglas", "menciones", "escribir"))
+    assert not hasattr(recoger, "_codigo_parcial")
