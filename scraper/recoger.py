@@ -396,7 +396,7 @@ def fase_agrupar(c):
             motivo = "reedición o formato especial (según la fuente)"
         elif d["fecha_fuente"] and max(fechas_lanz) < desde - margen:
             motivo = f"fuera de la ventana (salió el {max(fechas_lanz)})"
-        elif not fechas_lanz and d["fecha_pub"] and d["fecha_pub"] < desde - dt.timedelta(days=60):
+        elif not fechas_lanz and d["fecha_pub"] and d["fecha_pub"] < desde - dt.timedelta(days=int(rec.get("dias_mencion_antes_ventana", 60))):
             motivo = f"mencionado solo antes de la ventana ({d['fecha_pub']})"
         if motivo:
             descartados.append(_descartado(grupo, motivo, por_id))
@@ -460,7 +460,7 @@ def fase_enriquecer(c):
             d["mb"], d["mb_artistas"] = None, []
             return
         d["mb"] = mb.buscar(it0.artista, it0.titulo, inter, completar=not solo_mixta) if mb else None
-        d["mb_artistas"] = [mb.artista(a) for a in (d["mb"] or {}).get("artistas_id", [])[:2]] if mb and d["mb"] else []
+        d["mb_artistas"] = [mb.artista(a) for a in (d["mb"] or {}).get("artistas_id", [])[:int(rec.get("artistas_mb_por_disco", 2))]] if mb and d["mb"] else []
         if solo_mixta and d["mb"]:
             etiquetas = [e for a in d["mb_artistas"] for e in (a.get("generos") or []) + (a.get("etiquetas") or [])
                          if normalizar(e) not in no_genero]
@@ -494,7 +494,7 @@ def fase_enriquecer(c):
     t_mb = time.time()
     with ThreadPoolExecutor(max_workers=hilos) as ex:
         for n, _ in enumerate(ex.map(enriquecer_mb, discos), 1):
-            if n % 50 == 0:
+            if n % int(rec.get("log_cada_discos", 50)) == 0:
                 if mb:
                     lat = mb.seg_en_get / max(1, mb.llamadas_reales)
                     log(f"  MusicBrainz {n}/{len(discos)} · consultas {mb.consultas} (red {mb.llamadas_reales}, caché {mb.desde_cache}, "
@@ -502,7 +502,7 @@ def fase_enriquecer(c):
                 else:
                     log(f"  MusicBrainz {n}/{len(discos)} · consultas 0")
                 # guardar 26 MB cada 50 discos (0,6 s entre guardados cuando todo viene de caché) era trabajo inútil: cada 2 min
-                if mb and time.time() - ultimo_guardado >= 120:
+                if mb and time.time() - ultimo_guardado >= float(rec.get("guardar_mb_cada_seg", 120)):
                     mb.guardar()
                     ultimo_guardado = time.time()
     if ex_bc:
@@ -514,7 +514,7 @@ def fase_enriquecer(c):
 
 def fase_reglas(c):
     """Fase 4: fecha definitiva y reglas (ventana, tipo, idioma, alfabeto) que dejan el disco o lo descartan."""
-    bc, config, descartados, desde, discos, hasta, hoy, margen, por_id, reglas = c.bc, c.config, c.descartados, c.desde, c.discos, c.hasta, c.hoy, c.margen, c.por_id, c.reglas
+    bc, config, descartados, desde, discos, hasta, hoy, margen, por_id, rec, reglas = c.bc, c.config, c.descartados, c.desde, c.discos, c.hasta, c.hoy, c.margen, c.por_id, c.rec, c.reglas
     # ------------------------------------------- 4. reglas y salida final
     tipos_excl = set(reglas.get("tipos_secundarios_excluidos", []))
     idiomas = set(reglas.get("idiomas_permitidos", ["eng"]))
@@ -570,8 +570,9 @@ def fase_reglas(c):
         if motivo:
             descartados.append(_descartado(grupo, motivo, por_id))
             continue
-        salida.append(_disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc))
-        if bc and len(salida) % 25 == 0:
+        salida.append(_disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc,
+                             int(rec.get("descripciones_max", 5))))
+        if bc and len(salida) % int(rec.get("guardar_bandcamp_cada", 25)) == 0:
             bc.guardar()
     if bc:
         bc.guardar()
@@ -833,7 +834,7 @@ def _anadir_fuente(disco, it: Item, por_id):
         disco["primera_mencion"] = _iso(fp)
 
 
-def _disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc):
+def _disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc, max_descripciones: int = 5):
     grupo, m = d["items"], d.get("mb") or {}
     # nombre a mostrar: MusicBrainz, o la versión de la fuente que no esté en mayúsculas
     cand = sorted(grupo, key=lambda i: (_mayusculas(i.artista) or _mayusculas(i.titulo), por_id[i.fuente].get("rol") != "listado"))
@@ -882,7 +883,7 @@ def _disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc):
                             if por_id[i.fuente].get("familia") not in (None, "todas", "ninguna")}),
         "subgeneros": previo.get("subgeneros", []),
         "etiquetas_originales": [],
-        "descripciones": sorted({i.extra for i in grupo if i.extra and len(i.extra) > 3})[:5],
+        "descripciones": sorted({i.extra for i in grupo if i.extra and len(i.extra) > 3})[:max_descripciones],
         "etiquetas_musicbrainz_bandcamp": etiquetas,
         "portada": portada,
         "pistas": pistas,

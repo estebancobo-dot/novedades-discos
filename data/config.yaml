@@ -49,6 +49,13 @@ recogida:
   fuentes_caidas_para_parcial: 3
   # N9.103-1.6: aviso si una fuente leída con éxito no aporta ni discos, ni reseñas, ni menciones en tantas cargas seguidas.
   aportacion: {cargas_con_cero: 3}
+  # N9.103-1.10: números que estaban fijos en scraper/recoger.py (los valores son los de siempre: cambiarlos cambia el resultado).
+  dias_mencion_antes_ventana: 60    # una reseña sin fecha de salida anterior a la ventana en más de estos días no cuenta como novedad
+  artistas_mb_por_disco: 2          # artistas de MusicBrainz que se consultan por disco (los primeros del crédito)
+  descripciones_max: 5              # descripciones de la fuente que se guardan por disco
+  log_cada_discos: 50               # cada cuántos discos emparejados se escribe una línea de avance
+  guardar_mb_cada_seg: 120          # cada cuántos segundos se vacía a disco la caché de MusicBrainz durante el emparejado
+  guardar_bandcamp_cada: 25         # cada cuántos discos aceptados se vacía a disco la caché de Bandcamp
   # Lo leído de cada fuente se guarda al momento; si la recogida se corta y se relanza
   # antes de N horas, esas fuentes no se vuelven a leer (0 = no reutilizar nunca).
   horas_validez_lecturas: 30
