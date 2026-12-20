@@ -9,6 +9,7 @@ Todo configurable en data/config.yaml → busqueda_inversa. Sin datos inventados
 tal cual; la nota no se rellena."""
 from __future__ import annotations
 
+import argparse
 import datetime as dt
 import html
 import json
@@ -106,6 +107,38 @@ def elegir_discos(discos: list[dict], hoy: dt.date, dias_atras: int, dias_adelan
     return out[:maximo]
 
 
+def elegir_famosos(discos: list[dict], hoy: dt.date, cuantos: int, fuentes, cache: dict | None = None, min_fuentes: int = 2,
+                   min_resenas: int = 1, reintento: int = 30, reintento_error: int = 1, sin_buscador: int = 90) -> list[dict]:
+    """N0.30 (ejecución dirigida): los `cuantos` discos MÁS MENCIONADOS (más fuentes los citan; es la medida de fama que hay en local,
+    sin pedir nada) con menos de `min_resenas` reseñas, SIN límite de fecha, y que aún tengan alguna pregunta pendiente. Un disco con
+    menos de `min_fuentes` menciones no cuenta como famoso. Mismo desempate que `elegir_discos`: más fuentes, luego fecha más reciente."""
+    if not isinstance(fuentes, list):
+        fuentes = [{"id": f"_{x}", "familia": x} for x in fuentes]
+    out = [d for d in discos
+           if len(d.get("resenas") or []) < min_resenas and len(d.get("fuentes") or []) >= min_fuentes and any(vale(f, d) for f in fuentes)]
+    out.sort(key=lambda d: (-len(d.get("fuentes") or []), _neg_fecha(d.get("fecha")), d.get("id") or ""))
+    if cache is not None:
+        out = [d for d in out if any(vale(f, d) and pendiente(cache, d, f, hoy, reintento, reintento_error, sin_buscador) for f in fuentes)]
+    return out[:cuantos]
+
+
+def _neg_fecha(fecha: str | None) -> int:
+    try:
+        return -dt.date.fromisoformat(fecha).toordinal()
+    except (TypeError, ValueError):
+        return 0
+
+
+def plan(elegidos: list[dict], fuentes: list[dict], cache: dict, hoy: dt.date, reintento: int, reintento_error: int, sin_buscador: int,
+         max_consultas: int) -> dict:
+    """Qué se preguntaría, SIN red: {por_revista: {id: nº de preguntas}, total, con_tope}. Sirve para `--seco` y para comprobar el tope
+    antes de lanzar nada. El reparto real lo hace `main` (un hilo por revista); aquí cada revista se limita sola al tope total."""
+    por = {f["id"]: sum(1 for d in elegidos if vale(f, d) and pendiente(cache, d, f, hoy, reintento, reintento_error, sin_buscador))
+           for f in fuentes}
+    total = sum(por.values())
+    return {"por_revista": por, "total": total, "con_tope": min(total, max_consultas) if max_consultas else total}
+
+
 def buscar(nav, host: str, artista: str, titulo: str) -> list[dict]:
     q = urllib.parse.quote(f"{artista} {titulo}")
     r = nav.get(f"{host}/wp-json/wp/v2/posts?search={q}&per_page=5&_fields=link,title,date")
@@ -148,12 +181,28 @@ def _resumen(config: dict, datos: dict) -> None:
     guardar_json(p, estado, ensure_ascii=False, indent=1)
 
 
-def main() -> int:
+def _argumentos(argv: list[str] | None) -> argparse.Namespace:
+    ap = argparse.ArgumentParser(prog="scraper.busqueda_inversa", description="Búsqueda inversa de reseñas (N0.30 / N9.103-3.1)")
+    ap.add_argument("--seco", action="store_true", help="solo calcula el plan (qué se preguntaría y a quién): sin red y sin escribir nada")
+    ap.add_argument("--famosos", type=int, metavar="N", help="ejecución dirigida: los N discos más mencionados sin reseña, sin límite de fecha "
+                    "(por defecto busqueda_inversa.dirigida.famosos)")
+    ap.add_argument("--fuentes", help="solo estas revistas (ids separados por coma; deben estar en busqueda_inversa.fuentes)")
+    ap.add_argument("--max-consultas", type=int, help="tope de consultas de esta ejecución (pisa busqueda_inversa.max_consultas)")
+    return ap.parse_args(argv or [])
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = _argumentos(argv)
     config = cargar_config()
-    cfg = config.get("busqueda_inversa") or {}
+    cfg = dict(config.get("busqueda_inversa") or {})
+    dirigida = cfg.get("dirigida") or {}
+    if args.max_consultas is not None:
+        cfg["max_consultas"] = args.max_consultas
+    if args.fuentes:
+        cfg["fuentes"] = [x for x in args.fuentes.split(",") if x in (cfg.get("fuentes") or [])]
     R = config["rutas"]
     hoy = dt.date.today()
-    if not cfg.get("activo", True):
+    if not cfg.get("activo", True) and not args.seco:
         # N9.103-3.1: aunque no busque, deja rastro (antes no había ni fichero y no se podía saber si la fase había corrido)
         _resumen(config, {"fecha": hoy.isoformat(), "segundos": 0, "discos": 0, "consultas": 0, "errores": 0, "resenas_nuevas": 0,
                           "por_revista": {}, "motivo": "desactivada en config.busqueda_inversa.activo"})
@@ -173,7 +222,19 @@ def main() -> int:
     # los discos con preguntas pendientes se eligen ANTES de reponer (después ya tendrían reseña); lo ya preguntado no ocupa plaza
     deficit = int(cfg.get("min_resenas", 3))          # N9.103-3.7: se busca para todo disco con menos de N reseñas, no solo para los de 0
     no_resena = cfg.get("no_es_resena") or []
-    elegidos = elegir_discos(discos, hoy, *ventana, int(cfg.get("max_discos", 250)), fuentes, cache, reintento, r_error, sin_busc, deficit)
+    famosos = args.famosos if args.famosos is not None else (int(dirigida["famosos"]) if args.seco and dirigida.get("famosos") else None)
+    if famosos:        # N0.30: ejecución dirigida a los discos más mencionados sin reseña (sin ventana de fechas)
+        elegidos = elegir_famosos(discos, hoy, famosos, fuentes, cache, int(dirigida.get("min_fuentes", 2)), int(dirigida.get("min_resenas", 1)),
+                                  reintento, r_error, sin_busc)
+    else:
+        elegidos = elegir_discos(discos, hoy, *ventana, int(cfg.get("max_discos", 250)), fuentes, cache, reintento, r_error, sin_busc, deficit)
+    if args.seco:
+        pl = plan(elegidos, fuentes, cache, hoy, reintento, r_error, sin_busc, int(cfg.get("max_consultas", 300)))
+        print(f"búsqueda inversa (plan, sin red): {len(elegidos)} discos, {pl['total']} preguntas posibles, "
+              f"{pl['con_tope']} con el tope de {cfg.get('max_consultas', 300)}")
+        for k, v in sorted(pl["por_revista"].items(), key=lambda kv: -kv[1]):
+            print(f"  {k}: {v}")
+        return 0
     # se reponen TODAS las reseñas ya halladas (recoger las reconstruye cada vez; no cuentan como consulta ni tope)
     nuevas = 0
     for d in discos:
@@ -249,4 +310,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import sys
+    raise SystemExit(main(sys.argv[1:]))

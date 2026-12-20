@@ -222,21 +222,39 @@ consolidacion:
 
 # Críticas de los medios desde Wikipedia (scraper/criticas_wikipedia.py, fase "criticas", 4-dic-2026): la tabla
 # «Album ratings» del artículo de cada disco conocido (medio, nota y la cita: enlace, titular, autor, fecha) y la nota
-# de Metacritic. El artículo de cada disco sale de las listas «List of AAAA albums» (sin búsquedas a ciegas). Se lee
-# /wiki/Título?action=raw (lo que permite el robots.txt de Wikipedia; /w/ y la API no). Caché: se vuelve a leer a los
+# de Metacritic. El artículo de cada disco sale de las listas «List of AAAA albums» (sin búsquedas a ciegas). Listas y
+# artículos se leen SOLO por lotes con la API de MediaWiki (`api`; N9.103-3.6: ya no hay lectura «uno a uno»). Caché: se vuelve a leer a los
 # `refrescar_dias` solo si el disco tiene menos de `refrescar_si_menos_de_dias` (las críticas se añaden al principio).
 criticas_wikipedia:
   activo: true
   listas: ["List_of_{anio}_albums", "List_of_{anio}_albums_(January–June)", "List_of_{anio}_albums_(July–December)"]   # una o dos páginas por año; la que no existe da 404 y se salta
-  articulo: "https://en.wikipedia.org/wiki/{titulo}?action=raw"
   plantillas: ["Album ratings", "Music ratings"]
   refrescar_dias: 14
   dispersion_dias: 7                  # C1: cada artículo se refresca a los 14 + (0..7) días según su título (no todos el mismo día)
   refrescar_si_menos_de_dias: 240
   max_articulos: 1500
+  # N9.103-3.14: discos de más de `refrescar_si_menos_de_dias` días. Antes no se volvían a leer nunca (las críticas que Wikipedia añade
+  # tarde, p. ej. tras una reedición, se perdían). Ahora cada `refrescar_antiguos_dias` (0 = nunca, como antes); si la última lectura no tenía
+  # tabla de críticas, solo cada `refrescar_antiguos_sin_tabla_dias`; y como mucho `max_antiguos` por ejecución (los de lectura más vieja primero).
+  refrescar_antiguos_dias: 120
+  refrescar_antiguos_sin_tabla_dias: 365
+  max_antiguos: 60
   # C3: lectura por lotes con la API documentada de MediaWiki (hasta 50 títulos por petición; decisión del usuario 13-dic, mensaje 296).
   # `{titulos}` = títulos separados por «|». Si el lote falla, el artículo se lee uno a uno como antes.
   api: {activo: true, lote: 20, url: "https://en.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&redirects=1&format=json&formatversion=2&maxlag=5&titles={titulos}"}
+
+# N9.103-3.14: recomprobación de los enlaces de las reseñas (scraper/medios_enlaces.py: solo la lógica; ninguna fase la lanza todavía).
+# Topes para no gastar peticiones: cada enlace se mira cada `cada_dias`; los que fallaron, cada `cada_dias_fallo`; con `fallos_para_muerto`
+# fallos seguidos (404/410) se da por muerto y deja de mirarse (`cada_dias_muerto`: 0 = nunca). Una web que frena (401/403/429) se aparta.
+enlaces_resenas:
+  activo: false
+  cada_dias: 90
+  cada_dias_fallo: 7
+  cada_dias_muerto: 0
+  fallos_para_muerto: 2
+  max_enlaces: 200
+  max_por_web: 15
+  ignorar: ['^https?://([a-z]+\.)?wikipedia\.org/', '^https?://(www\.)?anydecentmusic\.com/', '^https?://(www\.)?metacritic\.com/']
 
 # Búsqueda inversa de reseñas (scraper/busqueda_inversa.py, N0.30, 11-dic-2026): para discos sin reseña, se pregunta al
 # buscador público de WordPress (/wp-json/wp/v2/posts?search=) de las revistas de su género. Fuentes comprobadas el 11-dic
@@ -259,6 +277,10 @@ busqueda_inversa:
   coincide_titulo_min_letras: 3        # I5: un título más corto («Up», «Go») no basta para fiarse del titular
   coincide_fecha_tolerancia_dias: 120  # I5: la reseña debe caer a ± estos días de la fecha del disco (si se conocen las dos)
   cache: data/cache/busqueda_inversa.json
+  # N0.30: ejecución dirigida (`python -m scraper.busqueda_inversa --famosos 500 --max-consultas 150`; `--seco` solo enseña el plan, sin red):
+  # los discos MÁS MENCIONADOS (más fuentes los citan) con menos de `min_resenas` reseñas, sin ventana de fechas. La fama se mide con lo que
+  # hay en local (nº de fuentes que citan el disco); `min_fuentes` deja fuera los que solo cita una. Ritmo y robots.txt: los de Navegador.
+  dirigida: {famosos: 500, min_fuentes: 2, min_resenas: 1}
 
 enriquecimiento:
   musicbrainz: true

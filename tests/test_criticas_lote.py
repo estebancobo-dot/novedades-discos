@@ -44,9 +44,9 @@ def test_main_usa_la_api_por_lotes(tmp_path, monkeypatch):
         def get(self, url):
             pedidas.append(url)
             if "api.php" in url:
+                if "List_of_2026_albums" in url:
+                    return R(_api([("List of 2026 albums", lista)]))
                 return R(_api([("Alfa (album)", tabla), ("Beta", tabla)]))
-            if "List_of_2026_albums" in url and "(" not in url:
-                return R(lista)
             return R("", 404)
 
     monkeypatch.setattr(cw, "Navegador", Falso)
@@ -59,6 +59,6 @@ def test_main_usa_la_api_por_lotes(tmp_path, monkeypatch):
                      "cache_criticas_wikipedia": str(tmp_path / "cache.json"), "cache_lecturas": str(tmp_path / "lec")}}
     monkeypatch.setattr(cw, "cargar_config", lambda: cfg)
     assert cw.main([]) == 0
-    api = [u for u in pedidas if "api.php" in u]
+    api = [u for u in pedidas if "api.php" in u and "List_of" not in u]
     assert len(api) == 1 and "Alfa_(album)%7CBeta" in api[0]
     assert not [u for u in pedidas if "action=raw" in u and "Alfa" in u], "los artículos del lote no se leen de uno en uno"
