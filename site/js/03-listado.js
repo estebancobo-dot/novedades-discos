@@ -37,11 +37,13 @@ function cajaNota(d, extra = "") {
 }
 function fechaCorta(iso) { return FMT.corta.format(comoFecha(iso)); }
 
+// N9.119: en la vista de lista la portada mide 88 px (72 desde 560 px de ancho; styles.css), no lo que mide una tarjeta de la rejilla: así el navegador elige la copia pequeña
+const TAMANOS_LISTA = "(min-width: 560px) 72px, 88px";
 function tarjeta(d) {
   const estilo = d.subgeneros.slice(0, 2).map(nombreSub).join(" · ");
   const resenas = d.n_resenas ? ` · ${t("resenas.n", { n: d.n_resenas })}` : "";
   return `<button class="tarjeta" data-id="${esc(d.id)}"${d.nota != null ? ` data-nota="${d.nota}"` : ""}${d.portada ? " data-portada" : ""}>
-    <div class="t-img"><div class="portada">${portadaHTML(d)}</div>${cajaNota(d)}${marcaTipo(d)}${d.destacado ? `<span class="t-dest" role="img" aria-label="${esc(t("tarjeta.destacado"))}" title="${esc(t("tarjeta.destacado"))}">★<span class="txt"> ${t("tarjeta.destacado")}</span></span>` : ""}
+    <div class="t-img"><div class="portada">${portadaHTML(d, false, VISTA === "lista" ? TAMANOS_LISTA : TAMANOS)}</div>${cajaNota(d)}${marcaTipo(d)}${d.destacado ? `<span class="t-dest" role="img" aria-label="${esc(t("tarjeta.destacado"))}" title="${esc(t("tarjeta.destacado"))}">★<span class="txt"> ${t("tarjeta.destacado")}</span></span>` : ""}
       ${MI_LISTA[d.id] ? `<span class="lista-badge" role="img" title="${t("lista.en_mi_lista")}" aria-label="${t("lista.en_mi_lista")}"></span>` : ""}</div>
     <div class="t-texto"><div class="t-titulo">${esc(d.titulo)}</div>
     <div class="t-artista">${esc(d.artista)}</div>

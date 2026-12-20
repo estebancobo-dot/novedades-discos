@@ -222,6 +222,31 @@ def ruta_propia(fuente: str | None) -> str | None:
     return f"img/p/{nombre_propia(fuente)}.webp" if fuente else None
 
 
+def ruta_variante(ruta_base: str | None, lado: int) -> str | None:
+    """N9.119: ruta de la variante de `lado` px de una copia propia: img/p/<hash>.webp → img/p/<hash>-<lado>.webp. La copia de siempre (400 px) no cambia de nombre."""
+    return f"{ruta_base[:-5]}-{int(lado)}.webp" if ruta_base and ruta_base.endswith(".webp") else None
+
+
+def es_base(nombre: str) -> bool:
+    """El nombre (sin extensión) de una copia base: el hash a secas, sin sufijo «-<lado>» de variante."""
+    return "-" not in nombre
+
+
+def url_de_descarga_grande(fuente: str, lado: int) -> str:
+    """De dónde bajar la imagen para la variante grande (la ficha): el tamaño mayor que sirve cada host (Deezer 1000, Cover Art Archive 1200, Bandcamp _16 = 700, Apple 1000)."""
+    if RX_DZ_PEQ.match(fuente):
+        n = 1000 if lado > 500 else 500
+        return re.sub(r"/\d+x\d+-000000-80-0-0\.(jpg|webp)$", f"/{n}x{n}-000000-80-0-0.jpg", fuente)
+    if fuente.startswith("https://coverartarchive.org/") and fuente.endswith("front-250"):
+        return fuente[:-3] + ("1200" if lado > 500 else "500")
+    m = re.match(r"(https://f\d\.bcbits\.com/img/[a-z]?\d+)_\d+\.(jpg|png)$", fuente)
+    if m and lado > 350:
+        return f"{m.group(1)}_16.{m.group(2)}"
+    if "mzstatic.com" in fuente and "/250x250bb" in fuente:
+        return fuente.replace("/250x250bb", f"/{1000 if lado > 500 else 500}x{1000 if lado > 500 else 500}bb")
+    return fuente
+
+
 def url_de_descarga(fuente: str) -> str:
     """De dónde bajar la imagen para reducirla: una versión mayor que la que se guarda (reducir desde 500 px sale más nítido que ampliar o recomprimir 250)."""
     if RX_DZ_PEQ.match(fuente):
@@ -252,25 +277,41 @@ def a_webp(datos: bytes, lado: int = 250, max_bytes: int = 12_000, calidades=(78
             raise Corrupta(f"no cabe en {max_bytes} bytes")
 
 
-def pendientes_propias(discos: list[dict], existentes: set[str], sin: dict, hoy: dt.date, reintento_dias: int, desde: str, limite: int | None = None) -> list[tuple[str, str]]:
-    """(dirección de la fuente, nombre) de las portadas de la ventana de inicio que aún no tienen copia propia; primero las más cercanas a hoy."""
+def _relevancia(d: dict) -> int:
+    """Cuánto es probable que un disco antiguo se enseñe (Lo mejor, Mi música, parecidos, discografía de artista): reseñas, listas de fin de año y nota."""
+    return len(d.get("resenas") or []) * 2 + len(d.get("listas_anuales") or []) * 3 + (2 if d.get("destacado") else 0)
+
+
+def pendientes_propias(discos: list[dict], existentes: set[str], sin: dict, hoy: dt.date, reintento_dias: int, desde: str, limite: int | None = None,
+                       fuera: bool = False) -> list[tuple[str, str]]:
+    """(dirección de la fuente, nombre) de las portadas que aún no tienen copia propia; primero las de la ventana de inicio, de las más cercanas a hoy.
+    N9.120: con `fuera`, si queda hueco en el tope, siguen los discos anteriores a la ventana que más se enseñan en Lo mejor, Mi música, parecidos y artista (con reseñas o en listas)."""
     cola, vistos = [], set()
+
+    def probar(d) -> bool:
+        f = fuente_pequena(d.get("portada"), d.get("deezer"))
+        if not f:
+            return False
+        n = nombre_propia(f)
+        if n in existentes or n in vistos:
+            return False
+        ultimo = sin.get(n)
+        if ultimo and (hoy - dt.date.fromisoformat(ultimo)).days < reintento_dias:
+            return False
+        vistos.add(n)
+        cola.append((f, n))
+        return bool(limite) and len(cola) >= limite
+
     for d in sorted(discos, key=lambda x: abs((dt.date.fromisoformat(x["fecha"]) - hoy).days) if x.get("fecha") else 10**6):
         if not d.get("fecha") or d["fecha"] < desde:
             continue
-        f = fuente_pequena(d.get("portada"), d.get("deezer"))
-        if not f:
-            continue
-        n = nombre_propia(f)
-        if n in existentes or n in vistos:
-            continue
-        ultimo = sin.get(n)
-        if ultimo and (hoy - dt.date.fromisoformat(ultimo)).days < reintento_dias:
-            continue
-        vistos.add(n)
-        cola.append((f, n))
-        if limite and len(cola) >= limite:
-            break
+        if probar(d):
+            return cola
+    if fuera:
+        antiguos = [d for d in discos if d.get("fecha") and d["fecha"] < desde and _relevancia(d) > 0]
+        for d in sorted(antiguos, key=lambda x: (-_relevancia(x), x["fecha"])):
+            if probar(d):
+                break
     return cola
 
 
@@ -290,11 +331,12 @@ def copiar_propias(discos, cfg, hoy, reloj=time.monotonic) -> int:
     web = cfg.get("web") or {}
     carpeta = ruta(CARPETA_PROPIA)
     os.makedirs(carpeta, exist_ok=True)
-    existentes = {f[:-5] for f in os.listdir(carpeta) if f.endswith(".webp")}
+    existentes = {f[:-5] for f in os.listdir(carpeta) if f.endswith(".webp") and es_base(f[:-5])}
     p_sin = ruta("data/portadas_propias_sin.json")
     sin = json.load(open(p_sin, encoding="utf-8")) if os.path.exists(p_sin) else {}
     desde = ventana_desde(hoy, int(web.get("inicio_meses", 5)))
-    cola = pendientes_propias(discos, existentes, sin, hoy, int(pc.get("reintento_dias", 60)), desde, int(pc.get("propias_max_por_ejecucion", 500)))
+    cola = pendientes_propias(discos, existentes, sin, hoy, int(pc.get("reintento_dias", 60)), desde, int(pc.get("propias_max_por_ejecucion", 500)),
+                             fuera=bool(pc.get("propias_fuera_ventana", False)))
     print(f"Portadas propias (webp ≤ {int(pc.get('propia_max_bytes', 12000))} bytes): {len(existentes)} hechas, {len(cola)} por hacer en esta ejecución")
     ua = (cfg.get("peticiones") or {}).get("user_agent") or "music-release-tracker/0.1 ( generic research client )"
     tope_seg = float(pc.get("propias_max_seg", 1500))
@@ -359,6 +401,93 @@ def copiar_propias(discos, cfg, hoy, reloj=time.monotonic) -> int:
     if reloj() - inicio > tope_seg:
         print(f"Tope de {tope_seg:.0f} s: el resto, en la siguiente ejecución")
     guardar_sin(p_sin, sin)
+    copiar_variantes(discos, cfg, hoy, reloj)
+    return hechas
+
+
+def variantes_pendientes_locales(bases: set[str], ficheros: set[str], lado: int) -> list[str]:
+    """Copias base (400 px) a las que aún les falta la variante pequeña de `lado` px (se saca de la propia copia, sin red)."""
+    return sorted(n for n in bases if f"{n}-{lado}.webp" not in ficheros)
+
+
+def copiar_variantes(discos, cfg, hoy, reloj=time.monotonic) -> int:
+    """N9.119: variantes de cada copia propia, para no servir 400 px a una miniatura de 56 px ni estirar 400 px en la ficha.
+    `portadas.propias_variantes` (p. ej. [160, 1000]) da los lados: los menores que `propia_lado` salen de la propia copia de 400 px (sin red);
+    los mayores se bajan de la fuente en su tamaño mayor (Deezer 1000…) y no se hacen si la fuente no llega al 60 % del lado (no se amplía).
+    Topes por ejecución: `variantes_max_por_ejecucion` y `variantes_max_seg`. Las copias de siempre y su nombre no se tocan; si una variante falta, la web usa la de 400 px."""
+    pc = cfg.get("portadas") or {}
+    lados = sorted({int(x) for x in (pc.get("propias_variantes") or [])})
+    carpeta = ruta(CARPETA_PROPIA)
+    if not lados or not os.path.isdir(carpeta):
+        return 0
+    base_lado = int(pc.get("propia_lado", 250))
+    topes = {int(k): int(v) for k, v in (pc.get("propias_variante_max_bytes") or {}).items()}
+    tope_n = int(pc.get("variantes_max_por_ejecucion", 400))
+    tope_seg = float(pc.get("variantes_max_seg", 600))
+    ficheros = set(os.listdir(carpeta))
+    bases = {f[:-5] for f in ficheros if f.endswith(".webp") and es_base(f[:-5])}
+    p_sin = ruta("data/portadas_propias_sin.json")
+    sin = json.load(open(p_sin, encoding="utf-8")) if os.path.exists(p_sin) else {}
+    reintento = int(pc.get("reintento_dias", 60))
+    inicio, hechas = reloj(), 0
+    ua = (cfg.get("peticiones") or {}).get("user_agent") or "music-release-tracker/0.1 ( generic research client )"
+
+    def tope_ok() -> bool:
+        return hechas < tope_n and reloj() - inicio <= tope_seg
+
+    for lado in [x for x in lados if x <= base_lado]:                        # pequeñas: de la copia propia, sin red
+        for n in variantes_pendientes_locales(bases, ficheros, lado):
+            if not tope_ok():
+                break
+            try:
+                datos = open(os.path.join(carpeta, f"{n}.webp"), "rb").read()
+                guardar_atomico(os.path.join(carpeta, f"{n}-{lado}.webp"), a_webp(datos, lado, topes.get(lado, 8_000)))
+                hechas += 1
+            except Exception:
+                pass                                                         # la base no se abre: ya la repondrá copiar_propias
+    grandes = [x for x in lados if x > base_lado]
+    if grandes:
+        desde = ventana_desde(hoy, int((cfg.get("web") or {}).get("inicio_meses", 5)))
+        cola = pendientes_propias(discos, set(), {}, hoy, reintento, desde, None, fuera=bool(pc.get("propias_fuera_ventana", False)))
+        cola = [(f, n) for f, n in cola if n in bases]                       # solo las que ya tienen copia base
+        parados: set[str] = set()
+        for lado in grandes:
+            for f, n in cola:
+                if not tope_ok():
+                    break
+                clave = f"{n}-{lado}"
+                if f"{clave}.webp" in ficheros:
+                    continue
+                ultimo = sin.get(clave)
+                if ultimo and (hoy - dt.date.fromisoformat(ultimo)).days < reintento:
+                    continue
+                host = urllib.parse.urlparse(f).netloc
+                if host in parados:
+                    continue
+                try:
+                    r = urllib.request.urlopen(urllib.request.Request(url_de_descarga_grande(f, lado), headers={"User-Agent": ua}), timeout=30)
+                    datos = r.read(10_000_000)
+                    from io import BytesIO
+                    from PIL import Image
+                    if max(Image.open(BytesIO(datos)).size) < lado * 0.6:
+                        sin[clave] = hoy.isoformat()                         # la fuente no da ese tamaño: no se amplía
+                    else:
+                        guardar_atomico(os.path.join(carpeta, f"{clave}.webp"), a_webp(datos, lado, topes.get(lado, 100_000)))
+                        hechas += 1
+                except urllib.error.HTTPError as e:
+                    if e.code in (404, 410, 400):
+                        sin[clave] = hoy.isoformat()
+                    elif e.code in (403, 429, 503):
+                        print(f"{host} responde {e.code}: se para con ese sitio (variantes; se sigue en la próxima ejecución)")
+                        parados.add(host)
+                except (urllib.error.URLError, TimeoutError, OSError):
+                    pass
+                except Exception as e:
+                    if es_imagen_corrupta(e):
+                        sin[clave] = hoy.isoformat()
+                time.sleep(float(pc.get("intervalo", 1.2)) if "coverartarchive" in host else float(pc.get("propias_intervalo", 0.3)))
+        guardar_sin(p_sin, sin)
+    print(f"Variantes de portadas propias {lados}: {hechas} hechas ahora")
     return hechas
 
 

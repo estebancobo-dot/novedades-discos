@@ -104,7 +104,7 @@ function pintarCalendario(lista, main) {
     const portada = ds.find(d => d.portada)?.portada;
     celdas += ds.length
       ? `<button class="cal-dia${f === HOY ? " hoy" : ""}${f === estado.diaCal ? " activo" : ""}" data-dia="${f}" aria-label="${esc(t("cal.dia", { dia, n: ds.length }))}">
-          ${portada ? `<img src="${esc(portada)}" alt="" loading="lazy" onerror="this.remove()">` : ""}<span class="n">${dia}</span><b>${ds.length}</b></button>`
+          ${portada ? `<img src="${esc(portada)}"${srcsetPortada(portada) ? ` srcset="${esc(srcsetPortada(portada))}" sizes="64px"` : ""} alt="" loading="lazy" onerror="portadaFallida(this)">` : ""}<span class="n">${dia}</span><b>${ds.length}</b></button>`
       : `<div class="cal-dia${f === HOY ? " hoy" : ""}"><span class="n">${dia}</span></div>`;
   }
   const delDia = estado.diaCal?.startsWith(mes) ? (porDia.get(estado.diaCal) || []) : [];
