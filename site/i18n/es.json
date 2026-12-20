@@ -410,5 +410,14 @@
   "artista.colaboraciones": "Colaboraciones",
   "artista.genero": "Género del artista",
   "artista.rel_fuente": "Relaciones según MusicBrainz",
-  "artista.bio_fuente": "Texto de"
+  "artista.bio_fuente": "Texto de",
+  "aviso.datos": "Datos del {fecha}",
+  "aviso.cerrar": "Cerrar aviso",
+  "aviso.ver": "Verlos",
+  "aviso.nuevos_artistas": {"one": "{n} disco nuevo de tus artistas desde tu última visita ({fecha}).", "other": "{n} discos nuevos de tus artistas desde tu última visita ({fecha})."},
+  "importar.titulo": "Importar artistas desde un texto",
+  "importar.ayuda": "Pega una lista con un artista por línea (o separados por comas). Se añaden a los que sigues, solo en este navegador.",
+  "importar.boton": "Añadir a mis artistas",
+  "importar.hecho": "{n} artistas nuevos añadidos; ya sigues {total}.",
+  "importar.vacio": "No he encontrado ningún nombre en el texto."
 }
