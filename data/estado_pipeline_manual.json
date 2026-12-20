@@ -69,6 +69,10 @@
    "fin": "2026-12-20T08:41:17+00:00",
    "segundos": 170,
    "cache_nuevos": 0
+  },
+  "web": {
+   "estado": "en_curso",
+   "inicio": "2026-12-20T08:41:22+00:00"
   }
  },
  "ejecucion": {
