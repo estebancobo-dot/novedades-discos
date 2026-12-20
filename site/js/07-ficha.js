@@ -468,6 +468,9 @@ function ampliarPortada(dlg, d) {
   const v = document.createElement("div");
   v.className = "ampliada"; v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-label", t("ficha.ampliar"));
   v.innerHTML = `<button class="amp-x" aria-label="${t("ficha.cerrar_portada")}">×</button><img src="${esc(url)}" alt="${esc(d.artista + " – " + d.titulo)}">`;
+  // Si la versión grande (externa) no llega, se enseña la portada que ya está en la ficha en vez de un hueco con el texto alternativo
+  const ya = $(".f-portada img", dlg), respaldo = ya?.currentSrc || ya?.src || d.portada || "";
+  const grande = $("img", v); if (grande && respaldo && respaldo !== url) grande.onerror = () => { grande.onerror = null; grande.src = respaldo; };
   const cerrar = () => { v.remove(); document.removeEventListener("keydown", tecla, true); $(".f-portada", dlg)?.focus({ preventScroll: true }); };
   const tecla = e => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); cerrar(); } };
   document.addEventListener("keydown", tecla, true);

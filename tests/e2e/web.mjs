@@ -1428,10 +1428,13 @@ async function estable(p, medir) {
   await p.waitForSelector('[data-seccion="resultados"]', { timeout: 30000 });
   const n1 = await p.evaluate(() => +document.querySelector('[data-seccion="resultados"] h2 span:last-child').textContent.replace(/\D/g, ''));
   await p.reload({ waitUntil: 'domcontentloaded' }); await p.waitForSelector('[data-seccion="resultados"]', { timeout: 30000 });
+  // N9.124: tras recargar la lista puede pintarse ya con lo reciente y el total lleva «+» hasta que llegan los años viejos: se espera al total final
+  await p.waitForFunction(() => { const s = document.querySelector('[data-seccion="resultados"] h2 span:last-child'); return s && !s.textContent.includes('+'); }, null, { timeout: 30000 }).catch(() => {});
   const n2 = await p.evaluate(() => +document.querySelector('[data-seccion="resultados"] h2 span:last-child').textContent.replace(/\D/g, ''));
   await p.goBack(); await p.waitForSelector('.genero', { timeout: 30000 });
   const atras = await p.evaluate(() => !!document.querySelector('.genero'));
   await p.goto(BASE + sep + 'genero=doom-metal&desde=', { waitUntil: 'domcontentloaded' }); await p.waitForSelector('[data-seccion="resultados"]', { timeout: 30000 });
+  await p.waitForFunction(() => { const s = document.querySelector('[data-seccion="resultados"] h2 span:last-child'); return s && !s.textContent.includes('+'); }, null, { timeout: 30000 }).catch(() => {});
   const n3 = await p.evaluate(() => +document.querySelector('[data-seccion="resultados"] h2 span:last-child').textContent.replace(/\D/g, ''));
   await p.click('.miga-generos'); await p.waitForSelector('.genero', { timeout: 30000 });
   const miga = await p.evaluate(() => !!document.querySelector('.genero'));
