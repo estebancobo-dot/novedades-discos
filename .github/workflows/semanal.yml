@@ -192,6 +192,7 @@ jobs:
         if: always() && (steps.fases.outputs.resultado == 'ok' || steps.fases.outputs.resultado == 'parcial')
         with: {node-version: 22}
       - name: Validación automática (prueba en navegador + comprobaciones de cada capa)
+        id: validacion
         if: always() && (steps.fases.outputs.resultado == 'ok' || steps.fases.outputs.resultado == 'parcial')
         continue-on-error: true            # un fallo de validación se ve en rojo en el resumen; no borra los datos
         env:
@@ -200,7 +201,12 @@ jobs:
           npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.10.2 lighthouse@12.6.1
           npx playwright install --with-deps chromium
           python -m scraper.web --previa || echo "No se pudo regenerar la previa"      # 11-dic: sin esto la previa de index.html queda obsoleta en las reanudaciones
-          CAPTURAS=1 node tests/e2e/web.mjs site || echo "La prueba en navegador tiene fallos (ver docs/validacion.md)"
+          # 20-dic: en una carga PARCIAL la fase `web` aún no ha corrido (no hay site/d/*.html) y la prueba se caía en C1 sin probar nada más
+          if [ "${{ steps.fases.outputs.resultado }}" = "ok" ]; then
+            CAPTURAS=1 node tests/e2e/web.mjs site || echo "La prueba en navegador tiene fallos (ver docs/validacion.md)"
+          else
+            echo "Carga parcial: la web aún no se ha construido, no se prueba en navegador"
+          fi
           # rendimiento en móvil de la web publicada (R39, U10): Lighthouse con el Chromium de Playwright
           CHROME_PATH=$(node -e "console.log(require('playwright').chromium.executablePath())") \
             npx lighthouse "$URL_WEB" --only-categories=performance --form-factor=mobile --quiet \
@@ -213,7 +219,14 @@ jobs:
           # «You have unstaged changes»: no se subía nada y la ejecución salía en verde. Con --autostash sí sube, y si no puede, falla a la vista.
           subido=0
           for i in 1 2 3 4; do git pull --rebase --autostash -q && git push -q && { subido=1; break; }; sleep 5; done
-          if [ "$subido" != 1 ]; then echo "::error title=Validación sin subir::No se pudo subir la validación a la rama datos tras 4 intentos"; exit 1; fi
+          if [ "$subido" != 1 ]; then echo "sin_subir=si" >> "$GITHUB_OUTPUT"; echo "::error title=Validación sin subir::No se pudo subir la validación a la rama datos tras 4 intentos"; exit 1; fi
+      # `continue-on-error` del paso anterior deja la ejecución en verde aunque falle; este paso la pone en rojo si la validación no subió.
+      - name: Comprobar que la validación se subió
+        if: always() && steps.validacion.outputs.sin_subir == 'si'
+        run: |
+          echo "::error title=Validación sin subir::La validación no llegó a la rama datos"
+          echo "### 🔴 La validación NO se subió a la rama datos" >> "$GITHUB_STEP_SUMMARY"
+          exit 1
       - name: Empaquetar páginas y lecturas (un solo fichero)
         id: cache_empaquetar
         if: always()
