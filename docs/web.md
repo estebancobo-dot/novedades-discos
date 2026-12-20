@@ -2020,16 +2020,16 @@ Es una herramienta de revisión, no una prueba de CI.
 
 | Tarea | Defecto medido | Estado |
 |---|---|---|
-| N9.114 | Hasta 12 imágenes (móvil) y 18 (escritorio) sin pintar de 0,3 a 3 s tras un scroll rápido | **Parcial, en la rama sin publicar** (`ebeed72a7`): precarga según la dirección del scroll, poda al parar y marcador mientras llegan. Sin verificar contra el objetivo (≤ 2 a 0,3 s, 0 a 1 s) |
-| N9.115 | Móvil CPU ×4: «Todas» 1,4 s, Lo mejor 1,1 s, ficha 2,0 s, artista 2,65 s, idioma 1,3–1,5 s | **Parcial, en la rama sin publicar**: esqueleto de lista mientras llegan los datos y de ficha inmediato con cuerpo diferido un fotograma (solo fuera de automatización; `ebfa15b90`). Artista e idioma: sin hacer. Objetivo ≤ 600 ms sin verificar |
-| N9.116 | «Destacados» (`?dest=1`) persiste al elegir rango o cambiar de pestaña y deja Próximos casi vacío | **Hecho en la rama, sin publicar** (`62e361852`) |
-| N9.117 | Discografía del artista: año cortado («026») y disco gris vacío en lanzamientos antiguos | **Hecho en la rama, sin publicar** (`62e361852`) |
+| N9.114 | Hasta 12 imágenes (móvil) y 18 (escritorio) sin pintar de 0,3 a 3 s tras un scroll rápido | **Parcial, ya en `main` y publicado (20-dic, 11:39); falta medir en el móvil** (`ebeed72a7`): precarga según la dirección del scroll, poda al parar y marcador mientras llegan. Sin verificar contra el objetivo (≤ 2 a 0,3 s, 0 a 1 s) |
+| N9.115 | Móvil CPU ×4: «Todas» 1,4 s, Lo mejor 1,1 s, ficha 2,0 s, artista 2,65 s, idioma 1,3–1,5 s | **Parcial, ya en `main` y publicado (20-dic, 11:39); falta medir en el móvil**: esqueleto de lista mientras llegan los datos y de ficha inmediato con cuerpo diferido un fotograma (solo fuera de automatización; `ebfa15b90`). Artista e idioma: sin hacer. Objetivo ≤ 600 ms sin verificar |
+| N9.116 | «Destacados» (`?dest=1`) persiste al elegir rango o cambiar de pestaña y deja Próximos casi vacío | **Hecho en código, ya en `main` y publicado (20-dic, 11:39); pendiente comprobar con `verificacion`** (`62e361852`) |
+| N9.117 | Discografía del artista: año cortado («026») y disco gris vacío en lanzamientos antiguos | **Hecho en código, ya en `main` y publicado (20-dic, 11:39); pendiente comprobar con `verificacion`** (`62e361852`) |
 | N9.118 | Calendario «Hoy» en el 14-dic con datos «actualizados el 14 dic» (hoy 20) | **Pendiente**: falta decidir si es la fecha de los datos o una caché; la carga incremental no está lanzada |
 | N9.119 | Miniaturas pequeñas, borrosas o sobredimensionadas (Lo mejor 64 px, lista 56 px con 400 descargados, ficha 400 px estirada a 1071 físicos…) | **Pendiente** (3 tamaños con `srcset` en `scraper/portadas.py`). Nota: otro commit subió la miniatura de la lista de 56 a 88 px (N9.76), anterior a esta revisión |
 | N9.120 | Portadas externas (Deezer, 250 px) tardan > 1 s en Mi música, parecidos y artista | **Parcial**: solo el marcador mientras llegan (`ebeed72a7`); espejarlas en `img/p` está sin hacer |
-| N9.121 | Tabla móvil con artista y disco cortados y columna Nota vacía | **Hecho en la rama, sin publicar** (`62e361852`: fila de dos líneas) |
-| N9.122 | Dianas < 44 px (pestañas de familia 41, chips de rango 34, buscador 42, 59 de 73 en Filtros) | **Hecho en la rama, sin publicar** (`62e361852`) |
-| N9.123 | Cabecera de lista partida, enlaces/placeholder cortados, contraste de pestañas inactivas 3,46 (< 4,5), selector de fecha en inglés | **Hecho en la rama, sin publicar** (`62e361852`; el selector de fecha en inglés no se comprobó aparte: sin verificar) |
+| N9.121 | Tabla móvil con artista y disco cortados y columna Nota vacía | **Hecho en código, ya en `main` y publicado (20-dic, 11:39); pendiente comprobar con `verificacion`** (`62e361852`: fila de dos líneas) |
+| N9.122 | Dianas < 44 px (pestañas de familia 41, chips de rango 34, buscador 42, 59 de 73 en Filtros) | **Hecho en código, ya en `main` y publicado (20-dic, 11:39); pendiente comprobar con `verificacion`** (`62e361852`) |
+| N9.123 | Cabecera de lista partida, enlaces/placeholder cortados, contraste de pestañas inactivas 3,46 (< 4,5), selector de fecha en inglés | **Hecho en código, ya en `main` y publicado (20-dic, 11:39); pendiente comprobar con `verificacion`** (`62e361852`; el selector de fecha en inglés no se comprobó aparte: sin verificar) |
 | N9.124 | «Todas» tarda ~5,7 s (4G): espera de red de los datos por años (`cargarAnios`), no CPU | **Apuntada, sin hacer** (el esqueleto de `6509d6bab` solo lo disimula) |
 
 «Publicado» = en `main`; a 20-dic `main` está en el PR n.º 149 (`1fdfe71b2`) y **ninguno de los commits de esta tabla está en `main`**: pasan por `publicar-rama.yml` si
