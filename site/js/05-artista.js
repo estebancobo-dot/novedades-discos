@@ -52,7 +52,7 @@ function lineaActividad(a) {
   return `<p class="a-activo" data-seccion="a-activo">${esc(t("artista.activo", { n: (a.discografia || []).length, rango: d === h ? String(d) : `${d}–${h}` }))}</p>`;
 }
 // N9.103-5.1: lo que el código ya recoge de cada artista y la página no enseñaba. Cada bloque sale solo si hay dato (nunca un título vacío ni «sin datos»).
-const anosRel = x => x.d && x.h ? `${x.d}–${x.h}` : x.d ? `${x.d}–` : x.h ? `–${x.h}` : "";
+const anosRel = x => x.d && x.h ? (x.d === x.h ? x.d : `${x.d}–${x.h}`) : x.d ? `${x.d}–` : x.h ? `–${x.h}` : "";
 function listaRel(clave, lista) {
   if (!Array.isArray(lista) || !lista.length) return "";
   return `<div class="a-rel" data-seccion="a-${clave}"><h3>${esc(t("artista." + clave))}</h3><ul class="a-gente">${lista.filter(x => x && x.n).map(x =>
