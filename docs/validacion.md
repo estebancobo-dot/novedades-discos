@@ -1,4 +1,4 @@
-# Validación automática · 2026-12-19
+# Validación automática · 2026-12-20
 
 Generado por `python -m scraper.validar` (cada semana en la Action). Cada requisito de `data/requisitos.yaml` se comprueba solo, con los datos; nada se revisa a mano.
 
@@ -42,11 +42,11 @@ Requisitos que bloquean y hoy no cumplen: L3 (aviso), L5 (aviso)
     - data/discos.json: 65.4 MiB (131 % del aviso de GitHub)
     - data/novedades.db: 62.1 MiB (124 % del aviso de GitHub)
 - 🔴 **frescura_fuente**: fuentes activas que llevan mucho más de su cadencia sin aportar nada (fallo: obsoletas, más de 180 días) — 8
-    - frontiers: último item 2025-01-31 (687 días; su cadencia es de 8 días y el umbral 30)
-    - scm_resenas: último item 2026-11-02 (47 días; su cadencia es de 11 días y el umbral 33)
-    - whiskeyriff: último item 2026-11-16 (33 días; su cadencia es de 5 días y el umbral 30)
-    - melodicrock: último item 2026-06-23 (179 días; su cadencia es de 14 días y el umbral 42)
-    - bandcampdaily: último item 2026-11-13 (36 días; su cadencia es de 7 días y el umbral 30)
+    - frontiers: último item 2025-01-31 (688 días; su cadencia es de 8 días y el umbral 30)
+    - scm_resenas: último item 2026-11-02 (48 días; su cadencia es de 11 días y el umbral 33)
+    - whiskeyriff: último item 2026-11-16 (34 días; su cadencia es de 5 días y el umbral 30)
+    - melodicrock: último item 2026-06-23 (180 días; su cadencia es de 14 días y el umbral 42)
+    - bandcampdaily: último item 2026-11-13 (37 días; su cadencia es de 7 días y el umbral 30)
 - 🔴 **terminos_de_uso_revisados**: falta data/revision_terminos.csv — None
 - 🔴 **robots_por_fuente**: fuentes activas cuya URL el robots.txt no permite (apagarlas con nota) — 2
     - heavyharmonies: robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/newcds.cgi
@@ -94,7 +94,7 @@ Requisitos que bloquean y hoy no cumplen: L3 (aviso), L5 (aviso)
     - Zangoma – Faka Mulilo: eb2cb7c9
     - XENNON – Neolopolis: eb2cb7c9
     - Void of Hope – Proof of Existence: eb2cb7c9
-- 🟡 **fuente_con_aporte_unico**: fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-20) — scm_radar [143, 60], scm_resenas [3, 1], scm_noticias [3, 1], whiskeyriff [9, 1], americanauk [105, 35], twangville [9, 0], cst [14, 4], nodepression [11, 2]
+- 🟡 **fuente_con_aporte_unico**: fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-21) — scm_radar [143, 60], scm_resenas [3, 1], scm_noticias [3, 1], whiskeyriff [9, 1], americanauk [105, 35], twangville [9, 0], cst [14, 4], nodepression [11, 2]
     - twangville: 9 discos, 0 únicos
     - glide: 19 discos, 0 únicos
     - fireworks: 2 discos, 0 únicos

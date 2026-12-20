@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-19T13:47:03+00:00",
+ "fecha": "2026-12-20T08:50:33+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -3831,8 +3831,8 @@
      6
     ],
     "radar_listenbrainz": [
-     1648,
-     463
+     1643,
+     458
     ],
     "radar_deezer": [
      423,
@@ -3875,7 +3875,7 @@
      9
     ]
    },
-   "detalle": "fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-20)",
+   "detalle": "fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-21)",
    "ejemplos": [
     "twangville: 9 discos, 0 únicos",
     "glide: 19 discos, 0 únicos",
@@ -3919,14 +3919,14 @@
    "valor": 8,
    "detalle": "fuentes activas que llevan mucho más de su cadencia sin aportar nada (fallo: obsoletas, más de 180 días)",
    "ejemplos": [
-    "frontiers: último item 2025-01-31 (687 días; su cadencia es de 8 días y el umbral 30)",
-    "scm_resenas: último item 2026-11-02 (47 días; su cadencia es de 11 días y el umbral 33)",
-    "whiskeyriff: último item 2026-11-16 (33 días; su cadencia es de 5 días y el umbral 30)",
-    "melodicrock: último item 2026-06-23 (179 días; su cadencia es de 14 días y el umbral 42)",
-    "bandcampdaily: último item 2026-11-13 (36 días; su cadencia es de 7 días y el umbral 30)",
-    "dyingscene: último item 2026-09-07 (103 días; su cadencia es de 16 días y el umbral 46)",
-    "psychedelicbaby: último item 2026-10-30 (50 días; su cadencia es de 8 días y el umbral 30)",
-    "newwest: último item 2026-09-15 (95 días; su cadencia es de 8 días y el umbral 30)"
+    "frontiers: último item 2025-01-31 (688 días; su cadencia es de 8 días y el umbral 30)",
+    "scm_resenas: último item 2026-11-02 (48 días; su cadencia es de 11 días y el umbral 33)",
+    "whiskeyriff: último item 2026-11-16 (34 días; su cadencia es de 5 días y el umbral 30)",
+    "melodicrock: último item 2026-06-23 (180 días; su cadencia es de 14 días y el umbral 42)",
+    "bandcampdaily: último item 2026-11-13 (37 días; su cadencia es de 7 días y el umbral 30)",
+    "dyingscene: último item 2026-09-07 (104 días; su cadencia es de 16 días y el umbral 46)",
+    "psychedelicbaby: último item 2026-10-30 (51 días; su cadencia es de 8 días y el umbral 30)",
+    "newwest: último item 2026-09-15 (96 días; su cadencia es de 8 días y el umbral 30)"
    ]
   },
   "caida_de_items": {
@@ -4126,16 +4126,16 @@
   "rendimiento_movil": {
    "estado": "ok",
    "valor": 97,
-   "detalle": "Lighthouse móvil 97 (mínimo 90) · 2026-12-19 · LCP 2.5 s · bloqueo 20 ms · 2176 elementos",
+   "detalle": "Lighthouse móvil 97 (mínimo 90) · 2026-12-20 · LCP 2.5 s · bloqueo 10 ms · 2176 elementos",
    "ejemplos": [
-    "fecha: 2026-12-19",
+    "fecha: 2026-12-20",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
     "lcp: 2.5 s",
-    "tbt: 20 ms",
+    "tbt: 10 ms",
     "cls: 0.014",
     "fcp: 1.1 s",
     "elementos: 2176",
-    "peso: Total size was 630 KiB"
+    "peso: Total size was 629 KiB"
    ]
   },
   "web_publicada": {
@@ -4188,7 +4188,7 @@
   },
   "estudio_repetible": {
    "estado": "ok",
-   "valor": 21,
+   "valor": 22,
    "detalle": "días desde el último estudio (máximo 120)",
    "ejemplos": []
   },
@@ -4500,8 +4500,8 @@
   },
   "datos_al_dia": {
    "estado": "ok",
-   "valor": 5,
-   "detalle": "última recogida de todas las fuentes el 2026-12-14 (hace 5 días; máximo 8)",
+   "valor": 6,
+   "detalle": "última recogida de todas las fuentes el 2026-12-14 (hace 6 días; máximo 8)",
    "ejemplos": []
   },
   "famosos_presentes": {
