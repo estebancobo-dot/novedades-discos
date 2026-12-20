@@ -92,7 +92,7 @@ function nuevoPaso() { history.pushState({ app: ++PASOS }, "", location.pathname
 function irSeccion(s) {
   if ($("#ficha").open) { FICHA_EN_HISTORIAL = false; $("#ficha").close(); }
   nuevoPaso();
-  Object.assign(estado, { artista: "", q: "", milista: s === "mia", tandas: 1 });
+  Object.assign(estado, { artista: "", q: "", milista: s === "mia", tandas: 1, destacados: false });      // N9.116: «Destacados» no viaja de una pestaña a otra
   $("#q").value = "";
   if (s === "mejor") { estado.orden = "mejor"; if (!estado.anio) estado.anio = anioPorDefecto(); }
   else if (s === "proximos") estado.orden = "calendario";

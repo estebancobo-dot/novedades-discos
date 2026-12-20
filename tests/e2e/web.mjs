@@ -671,10 +671,10 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     await p.goto(`${BASE}?artista=${encodeURIComponent(artNuestro.nombre)}`, { waitUntil: 'domcontentloaded' });
     await p.locator('.discografia li.nuestro').first().waitFor({ timeout: 15000 }).catch(() => {});
     const r = await p.evaluate(() => { const f = [...document.querySelectorAll('.discografia li')], n = f.filter(l => l.classList.contains('nuestro'));
-      return { filas: f.length, conPortada: f.filter(l => l.querySelector('.d-port img, .d-port .vacia')).length, conAnio: f.filter(l => l.querySelector('.d-anio')?.textContent.trim()).length,
+      return { filas: f.length, conPortada: f.filter(l => l.querySelector('.d-port img') || (l.classList.contains('sin-portada') && !l.querySelector('.d-port'))).length, grises: f.filter(l => l.querySelector('.d-port .vacia')).length, anioCortado: f.filter(l => { const e = l.querySelector('.d-anio'); return e && e.scrollWidth > e.clientWidth + 1; }).length, conAnio: f.filter(l => l.querySelector('.d-anio')?.textContent.trim()).length,
         hayNota: n.some(l => l.querySelector('.d-nota .nota-caja')),
         ancho: document.documentElement.scrollWidth, vista: innerWidth }; });
-    comprobar(r.filas > 0 && r.conPortada === r.filas && r.conAnio === r.filas && r.ancho <= r.vista + 1, `discografía: ${r.filas} filas, todas con portada/marcador (${r.conPortada}) y año (${r.conAnio}); a 360 px no se sale (${r.ancho} de ${r.vista})`, 'X34');
+    comprobar(r.filas > 0 && r.conPortada === r.filas && r.grises === 0 && r.anioCortado === 0 && r.conAnio === r.filas && r.ancho <= r.vista + 1, `N9.117: discografía: ${r.filas} filas, todas con portada o compactas sin miniatura gris (${r.conPortada}; grises ${r.grises}; años cortados ${r.anioCortado}) y año (${r.conAnio}); a 360 px no se sale (${r.ancho} de ${r.vista})`, 'X34');
     await p.setViewportSize(vistaAntes);
   } else aceptacion(false, 'discografía con filas completas (sin datos)', 'X34');
   // X31/X32: la discografía se filtra por tipo y se ordena (nuevo, antiguo, nota)
@@ -3265,6 +3265,17 @@ if (corre('B')) {
   comprobar(Array.isArray(r.hosts) && r.hosts.length >= 3 && r.externas.every(h => r.hosts.some(x => x.startsWith('.') ? h.endsWith(x) : h === x)), `N9.102-4.2: todas las portadas externas de los datos son de hosts permitidos (${r.externas.join(', ')}; lista ${r.hosts})`, 'X271');
   const presup = fs.readFileSync(path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../data/presupuesto_rendimiento.yaml'), 'utf8'), flu = fs.readFileSync(path.resolve(path.dirname(new URL(import.meta.url).pathname), 'fluidez.cjs'), 'utf8');
   comprobar(['primera_pantalla_kb_max', 'nodos_3_scrolls_max', 'imagen_kb_max: 120', 'hosts_imagen_max', 'buscador_ms_max: 200'].every(k => presup.includes('fluidez_' + k)) && /E\.buscador/.test(flu) && /E\.dom/.test(flu), 'N9.102-4.1: el presupuesto (primera pantalla, nodos, imagen ≤ 120 KB, hosts, buscador ≤ 200 ms) está en data/presupuesto_rendimiento.yaml y fluidez.cjs lo mide', 'X272');
+  await ctx.close();
+}
+// X273 (N9.116): «Destacados» no persiste al elegir un rango ni al cambiar de pestaña
+if (corre('B')) {
+  const ctx = await ctxN9(412); const p = await ctx.newPage(); await listoN9(p, '?dest=1&desde=&hasta=');
+  const r = await p.evaluate(async () => { const esp = () => new Promise(r => setTimeout(r, 400)); const o = { ini: estado.destacados };
+    document.querySelector('#rapidos [data-rapido]').click(); await esp(); o.rango = estado.destacados + '|' + /dest=1/.test(location.search);
+    estado.destacados = true; actualizar(); irSeccion('proximos'); await esp(); o.prox = estado.destacados + '|' + /dest=1/.test(location.search);
+    estado.destacados = true; irSeccion('mejor'); await esp(); o.mejor = estado.destacados + '|' + /dest=1/.test(location.search);
+    estado.destacados = true; irSeccion('mia'); await esp(); o.mia = estado.destacados + '|' + /dest=1/.test(location.search); return o; });
+  comprobar(r.ini === true && [r.rango, r.prox, r.mejor, r.mia].every(x => x === 'false|false'), `N9.116: «Destacados» se apaga al elegir un rango y al pasar a Próximos, Lo mejor o Mi música (${JSON.stringify(r)})`, 'X273');
   await ctx.close();
 }
 await navegador.close();
