@@ -357,7 +357,12 @@ function necesitaCompleto() {
   return !COMPLETO && !FALLO_COMPLETO && aniosNecesarios().some(a => !anioCargado(a));
 }
 
+let RANGO_PREVIO = null;
 function actualizar() {
+  // N9.116: elegir otro rango de fechas (chips, semana, panel) apaga «Destacados» (que es un interruptor aparte y deja Próximos casi vacío)
+  const rango = estado.desde + "|" + estado.hasta;
+  if (RANGO_PREVIO !== null && rango !== RANGO_PREVIO && estado.destacados) estado.destacados = false;
+  RANGO_PREVIO = rango;
   if (estado.artista && !COMPLETO && !ARTISTA_PROBADO.has(claveArtista(estado.artista))) {          // N9.95 (B2): solo el fichero del artista
     escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); contarFiltros();
     const main = $("#contenido"); main.setAttribute("aria-busy", "true");

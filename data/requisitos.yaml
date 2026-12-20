@@ -1797,7 +1797,7 @@ requisitos:
   comprobaciones:
   - web:X125
 - id: X126
-  texto: 'A5 y A6: sin controles táctiles menores de 24 px, selectores de 36 px o más, filas de discografía y enlaces de la cabecera de 44 px o más, y cabecera móvil de 480 px como mucho sin «Primer disco conocido»'
+  texto: 'A5 y A6: sin controles táctiles menores de 24 px, selectores de 36 px o más, filas de discografía y enlaces de la cabecera de 44 px o más, y cabecera móvil de 520 px como mucho (480 antes de que los enlaces pasaran a 44 px de alto, N9.122) sin «Primer disco conocido»'
   origen: data/tareas.yaml (N9.88), docs/web.md
   capa: web
   comprobaciones:
@@ -2004,6 +2004,8 @@ requisitos:
   - frescura_fuente
   - caida_de_items
   - acierto_por_fuente
+  - fuente_sin_aportacion
+  - metricas_por_fuente_guardadas
   - estado_sin_novedades_o_aviso
   - url_del_anio_en_curso
   - terminos_de_uso_revisados

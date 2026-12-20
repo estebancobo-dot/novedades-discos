@@ -185,8 +185,13 @@ def taxonomia_valida(c):
 
 @comprobacion
 def varios_subgeneros(c):
+    """M3: un disco puede tener varios subgéneros. No basta con que haya uno: debe ser una parte real (`validacion.varios_subgeneros_min_pct`, 10 %)."""
     n = sum(1 for d in c.discos if len(d.get("subgeneros", [])) >= 2)
-    return R("ok" if n else "fallo", n, "discos con dos o más subgéneros")
+    if not c.discos:
+        return R("sin_datos")
+    pct = round(100 * n / len(c.discos), 1)
+    minimo = float(c.umb.get("varios_subgeneros_min_pct", 10))
+    return R("ok" if pct >= minimo else "fallo", n, f"discos con dos o más subgéneros: {pct} % (mínimo {minimo} %)")
 
 
 @comprobacion
@@ -806,6 +811,8 @@ def ejecucion_sin_parar(c):
     if not e:
         return R("sin_datos", None, "todavía no hay ninguna ejecución registrada")
     malas = [f"{k}: {v.get('estado')}" for k, v in (e.get("fases") or {}).items() if v.get("estado") in ("fallida", "parcial", "en_curso")]
+    if e.get("terminada") and malas:           # terminar no es salir bien: una fase fallida o parcial en una carga «terminada» se ve
+        return R("aviso", "terminada con fases sin cerrar", "la última ejecución terminó pero con fases fallidas, parciales o abiertas", malas)
     if e.get("terminada"):
         return R("ok", "terminada", "la última ejecución terminó")
     return R("aviso", "parcial" if e.get("parcial") else "a medias",
@@ -975,6 +982,47 @@ def caida_de_items(c):
     u = c.umb.get("caida_de_items") or {}
     mal = caidas_de_items(est, c.fuentes, float(u.get("fraccion", 0.5)), float(u.get("minimo_media", 10)))
     return R("aviso" if mal else "ok", len(mal), "fuentes que dan menos de la mitad de su media de items", mal)
+
+
+def fuentes_sin_aportacion(estado_fuentes: dict, fuentes: dict) -> list[str]:
+    """N9.103-1.6: fuentes activas que `recoger` marcó con `aviso_aportacion` (varias cargas seguidas sin aportar disco, reseña ni
+    mención). Solo se propone apagarlas o corregirlas (`activa: false` lo decide una persona); aquí no se apaga nada."""
+    return [f"{i}: {e['aviso_aportacion']}" for i, e in estado_fuentes.items()
+            if e.get("aviso_aportacion") and (fuentes.get(i) or {}).get("activa", True) is not False]
+
+
+@comprobacion
+def fuente_sin_aportacion(c):
+    """N9.103-1.6: aviso si una fuente lleva `recogida.aportacion.cargas_con_cero` cargas sin aportar nada (lo calcula `recoger` en
+    `estado_fuentes.json`: `aporta`, `historial_aporta`, `aviso_aportacion`). Sin dato (⚪) mientras ninguna fuente traiga `aporta`."""
+    est = c.estado_fuentes.get("fuentes") or {}
+    if not any("aporta" in e for e in est.values()):
+        return R("sin_datos", None, "estado_fuentes.json todavía no trae `aporta` por fuente (la próxima carga lo guarda)")
+    mal = fuentes_sin_aportacion(est, c.fuentes)
+    return R("aviso" if mal else "ok", len(mal), "fuentes activas sin aportar nada en varias cargas seguidas", mal)
+
+
+def metricas_sin_por_fuente(metricas: dict | None, fuentes: dict) -> tuple[str, str, list[str]]:
+    """N9.103-1.1: (estado, detalle, ejemplos) de la última ejecución de data/metricas_carga.json: debe traer `por_fuente` con una
+    entrada por cada fuente activa leída. Una carga que no lo guarda es un fallo (se perdería qué fuente gasta qué)."""
+    ejec = (metricas or {}).get("ejecuciones") or []
+    if not ejec:
+        return "sin_datos", "todavía no hay ninguna ejecución en metricas_carga.json", []
+    ult = ejec[-1]
+    por = ult.get("por_fuente")
+    if not por:
+        return "fallo", f"la ejecución {ult.get('inicio')} no trae `por_fuente` (peticiones y aportación por fuente)", []
+    faltan = sorted(i for i, f in fuentes.items() if f.get("activa", True) is not False and i not in por)
+    if faltan:
+        return "aviso", f"{len(faltan)} fuentes activas sin entrada en `por_fuente` de la última ejecución", faltan
+    return "ok", f"{len(por)} fuentes medidas en la última ejecución", []
+
+
+@comprobacion
+def metricas_por_fuente_guardadas(c):
+    """N9.103-1.1: `metricas_carga.json` guarda por fuente sus peticiones y su aportación en cada carga."""
+    estado, detalle, ej = metricas_sin_por_fuente(_leer("data/metricas_carga.json", None), c.fuentes)
+    return R(estado, len(ej), detalle, ej)
 
 
 def aciertos_bajos(estado_fuentes: dict, fuentes: dict, minimo: float = 0.10, entradas_minimas: int = 10) -> list[str]:
@@ -1318,10 +1366,22 @@ def mejores_del_anio(c):
     return R("ok" if m else "fallo", m.get("tipo") if m else None, f"'lo mejor de {c.hoy.year}' en la web")
 
 
+def ranking_orden_bayesiano(peso: float, media_global: float = 7.0) -> tuple[bool, float, float]:
+    """N9.103-7.3: ejecuta `puntuacion` (la de «Lo mejor») con el peso de la taxonomía: cinco notas de 8,5 deben ir por delante de una
+    sola de 10 (la razón de ser de la media bayesiana). Devuelve (cumple, puntos de 5×8,5, puntos de 1×10)."""
+    from .web.resenas import puntuacion
+    cinco = puntuacion([8.5] * 5, 0, 2, 1, False, media_global, peso)      # mismas reseñas y fuentes: solo cuenta la nota
+    una = puntuacion([10.0], 0, 2, 1, False, media_global, peso)
+    return cinco > una, cinco, una
+
+
 @comprobacion
 def ranking_ponderado(c):
+    """F5: la media bayesiana de «Lo mejor» se EJECUTA (no basta con que el peso sea > 0): con el peso de la taxonomía, cinco notas
+    de 8,5 ganan a una de 10."""
     peso = float((c.tax_datos.get("reglas") or {}).get("peso_media_global", 0))
-    return R("ok" if peso > 0 else "fallo", peso, "media bayesiana activada")
+    cumple, cinco, una = ranking_orden_bayesiano(peso)
+    return R("ok" if cumple else "fallo", peso, f"media bayesiana: 5 notas de 8,5 → {cinco} puntos; 1 nota de 10 → {una}")
 
 
 @comprobacion
