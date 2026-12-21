@@ -47,6 +47,9 @@ from .feeds import (  # noqa: F401
 from .previa import (  # noqa: F401
     regenerar_previa, _versionar_shell, _RX_LIGERA, _orden_semana, MIN_VISIBLES, _previa_portada, _precargar_portadas,
 )
+from .entidades import (  # noqa: F401
+    escribir_entidades,
+)
 from .principal import (  # noqa: F401
     main,
 )

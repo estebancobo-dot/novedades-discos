@@ -1,0 +1,25 @@
+# N9.325: entidades que la web y el almacén guardan SIN tocar el núcleo (discos, candidatos, descartados). Una entidad nueva = un bloque aquí
+# + (si hace falta) un lector que llene el almacén con `Almacen.escribir_entidad(tipo, filas)`. Todas viven en la tabla genérica `entidad`
+# (migración 5 de scraper/almacen.py); la web las pinta con scraper/web/entidades.py solo si hay registros. Nada se inventa: sin datos, no sale nada.
+# Campos de cada entidad:
+#   nombre / nombre_uno   cómo se llama en la web (plural / singular)
+#   clave                 campo de cada registro que lo identifica (único dentro del tipo)
+#   titulo                campo que se muestra como nombre
+#   campos_ficha          campos que se enseñan en la ficha, en este orden
+#   carpeta               carpeta de la web (site/<carpeta>/index.html y site/<carpeta>/<clave>.html)
+#   max_kb_pagina         presupuesto: ninguna página de la entidad puede pesar más (KB sin comprimir)
+#   max_kb_indice         ídem para el índice (si se pasa, el índice se parte en el aviso, no se corta en silencio)
+#   fuentes               de dónde se llenará (informativo; los lectores aún no están: estado `sin_leer`)
+entidades:
+  sello:
+    nombre: Sellos discográficos
+    nombre_uno: Sello discográfico
+    clave: id
+    titulo: nombre
+    campos_ficha: [pais, fundado, web]
+    carpeta: sellos
+    max_kb_pagina: 20
+    max_kb_indice: 400
+    fuentes:
+      - {id: musicbrainz_label, archivo: label.tar.xz, tam_mb: 177, estado: sin_leer, nota: volcado de MusicBrainz (CC0 salvo anotaciones); solo se lee con el límite de 1 petición/s si se pide por API}
+      - {id: discogs_labels, archivo: labels.xml.gz, tam_mb: 88, estado: sin_leer, nota: volcado mensual de Discogs; comprobar sus condiciones de uso antes de publicar nada}

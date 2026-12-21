@@ -5510,3 +5510,9 @@ Orquestadores externos (Dagster, Prefect, Airflow, Kestra, Luigi, Hamilton, Snak
 - `caducidad_ejecucion_dias: 7` y cada reanudación apunta `renovada` en el estado: el plazo cuenta desde la última pasada.
 
 **Pendiente para otras fases** (no tocado aquí): `enriquecer` (y `mapear`, `busqueda_inversa`, `criticas`, `portadas`) deben llamar a `registrar_guardado(ruta, cache)` tras cargar cada caché y añadir `fichero:<clave>` a su `escribe` en `contratos.yaml`. Ojo con el tamaño: `cache_artistas` ronda 16 MB por commit de punto de control; si crece, pasarla a `.zst` o al almacén antes de los 85 MB.
+
+## N9.325 Entidades nuevas sin tocar el núcleo: plantilla «añadir una entidad» (21-dic-2026)
+- Qué hay: `data/entidades.yaml` declara las entidades (hoy `sello`, sin datos); `scraper/almacen.py` migración 5 crea la tabla genérica `entidad(tipo, clave, mes, json)` (STRICT, solo añade; `TABLAS` no cambia) con `escribir_entidad / leer_entidad / contar_entidad`; `scraper/web/entidades.py` escribe índice, ficha, `data/entidades/<tipo>.json` y sitemap, y avisa si una página pasa de `max_kb_*`. Sin registros no sale nada.
+- Pasos para una entidad nueva: (1) un bloque en `data/entidades.yaml` (`clave`, `titulo`, `campos_ficha`, `carpeta`, presupuestos, `fuentes`); (2) un lector que llame a `Almacen.escribir_entidad(tipo, filas)`; (3) nada más en la web. Si necesita columnas propias: migración numerada nueva (las publicadas no se editan). Prueba de la plantilla: `tests/test_entidades.py` (entidad de juguete solo con YAML).
+- Pendiente: lectores de `label.tar.xz` (MusicBrainz, 177 MB) y `labels.xml.gz` (Discogs, 88 MB; revisar sus condiciones antes de publicar), entrada en `data/contratos.yaml` y enlace desde la web (menú/buscador).
+
