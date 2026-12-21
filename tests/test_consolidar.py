@@ -135,3 +135,19 @@ def test_mismo_artista_escrito_con_and_the_o_ampersand():
     r, n = unir_duplicados([disco("a", "Neil Young & The Chrome Hearts", "Second Song", "2026-09-18"),
                             disco("b", "Neil Young & Chrome Hearts", "Second Song", "2026-09-18")])
     assert n == 1 and len(r) == 1
+
+
+def test_listas_y_avisos_no_son_discos_sin_esperar_a_una_carga():
+    """N9.478: lo que la regla o una revisión a mano dan por «no es un disco» sale al generar la web; los títulos parecidos de verdad se quedan."""
+    from scraper.config import cargar_config
+    from scraper.consolidar import publicables
+    fuera = [("Mayer’s Picks", "Best of 2025, the Albums"), ("Jeff's Picks", "Best Album of 2025"), ("Kate Rusby", "new album and tour dates"),
+             ("The Gentle Good", "new album"), ("Dolly Parton", "In Memoriam"), ("White Noise Radiance & Rocket FX", "852 Hz - Achieve Serenity"),
+             ("Chestnut Vibes on a Saturday Night", "A Boston Playlist")]
+    dentro = [("Boris", "New Album"), ("Dead on a Sunday", "In Memoriam"), ("The Shops at Silver Moon", "CORPORATE PLAYLIST"),
+              ("Sandy Atkinson", "The Best Of Sandy Atkinson"), ("PowerSolo", "Rip It!"), ("Smith/Kotzen", "Black Light / White Noise")]
+    d = lambda xs: [{"artista": a, "titulo": t} for a, t in xs]
+    si, no = publicables(d(fuera + dentro), cargar_config())
+    assert no == d(fuera) and si == d(dentro)
+    a, b = {"id": "x", "artista": "A", "titulo": "T", "resenas": []}, {"id": "x", "artista": "A", "titulo": "T", "resenas": [1]}
+    assert publicables([a, b], cargar_config()) == ([b], [a])

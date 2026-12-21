@@ -87,3 +87,7 @@ jobs:
           npx playwright install --with-deps chromium
           sleep 30                         # GitHub Pages tarda unos segundos en servir la versión nueva
           node tests/e2e/vivo.mjs "${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}"
+      - name: Medir la web publicada en un móvil (N9.480)
+        env:
+          PAGINA: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
+        run: node tests/e2e/publicada.cjs "$PAGINA"
