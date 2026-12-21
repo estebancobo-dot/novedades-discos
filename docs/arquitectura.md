@@ -5564,6 +5564,10 @@ Si el piloto cumple, después van fichas, artistas y páginas para buscadores. E
 
 **Estado:** prototipo sin conectar a la web en `servidor/` (consulta y tablas) y `scraper/servidor.py` (carga entera o solo cambios); comparación con la web en `tests/e2e/servidor.mjs`.
 
+**Dónde se nota** (medido en la web publicada el 21-dic-2026, datos que baja cada acción tras abrir la portada): pantalla Géneros, filtrar un género en todas las fechas y Mi música, **1.537 KB cada una** (los años enteros);
+buscar 7 KB; «Lo mejor» 15 KB; un disco 2 KB (6 con los que prepara); un artista 3 KB; género en lo reciente y Próximos 0 KB (ya cargado). Orden: primero Géneros, filtros, búsqueda y Mi música (pedir por identificadores: falta en el prototipo);
+fichas y artistas ya van ligeros y pasarlos solo quita ficheros.
+
 **Riesgos que mide el piloto**
 - Filas escritas: los índices también cuentan. La primera subida pasará de 100.000 (estimación: más de 190.000) y tardará 2 o 3 días; después solo se suben los discos que cambian.
 - Filas leídas (medido en local, 121 consultas): mediana 37, pero el catálogo entero sin filtros lee 54.168; de esas solo caben unas 92 al día. Por eso la portada sigue con sus ficheros, lo repetido sale de la caché y hay que abaratar el recuento de las listas grandes.
