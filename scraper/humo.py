@@ -350,6 +350,10 @@ def ejecutar(args: list[str]) -> int:
               f"salidas anteriores quitadas: {len(quitadas)} · rama de datos: {rama}", flush=True)
         topes = h.get("max_segundos_fase") or {}
         intervalos = (config.get("peticiones") or {}).get("intervalos") or {}
+        # N9.307: con DISCOGS_TOKEN el lector baja el intervalo de Discogs; el aviso de ritmo compara con el que de verdad se usa
+        _d = (((config.get("enriquecimiento") or {}).get("etiquetas_extra")) or {}).get("discogs") or {}
+        if _d.get("intervalo_con_token") and os.environ.get(_d.get("variable_token", "DISCOGS_TOKEN"), ""):
+            intervalos = {**intervalos, "api.discogs.com": float(_d["intervalo_con_token"])}
         iv_def = float((config.get("peticiones") or {}).get("intervalo_por_defecto", 2.0))
         p_estado = ruta(config["rutas"].get("estado_pipeline_humo", "data/estado_pipeline_humo.json"))
         estado = P.nueva_ejecucion("humo")
