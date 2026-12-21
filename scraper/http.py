@@ -2,6 +2,7 @@
 detección de verificaciones anti-bots (que nunca se intentan saltar)."""
 from __future__ import annotations
 
+import collections
 import datetime as dt
 import hashlib
 import json
@@ -144,6 +145,7 @@ class Navegador:
         self.cortacircuitos_host = {k: int(v) for k, v in (p.get("cortacircuitos_por_host") or {}).items()}
         self._fallos_seguidos: dict[str, int] = {}
         self.hosts_caidos: dict[str, str] = {}
+        self.latencias_ms: dict[str, collections.deque] = {}      # N9.313: ms de las últimas 2000 peticiones reales de cada web
         self.contadores: dict[str, dict[str, int]] = {}      # por web: red, cache, 304, 404_cache, errores
         b = config["bloqueo"]
         self.bloq_estados = set(b.get("estados", []))
@@ -204,6 +206,8 @@ class Navegador:
         """N9.103-1.1/2.1: por web, lo que costó una petición real: milisegundos, bytes y qué contestó
         (hallados = 200, no_hallados = 404, 4xx = otros fallos del cliente, 5xx = fallos del servidor)."""
         self._contar(host, "ms", int(ms))
+        with self._candado_global:           # N9.313: las últimas latencias de cada web (para el percentil 90, no solo la media)
+            self.latencias_ms.setdefault(host, collections.deque(maxlen=2000)).append(int(ms))
         self._contar(host, "bytes", int(nbytes))
         if estado is None:
             return
@@ -450,7 +454,8 @@ class Navegador:
             self._contar(host, "red")
             try:
                 if metodo == "POST":
-                    r = self.sesion.post(url, data=json.dumps(cuerpo).encode(), headers=cab, timeout=self.timeout)
+                    datos = cuerpo if isinstance(cuerpo, bytes) else json.dumps(cuerpo).encode()      # N9.314: bytes = cuerpo ya hecho (SPARQL)
+                    r = self.sesion.post(url, data=datos, headers=cab, timeout=self.timeout)
                 elif flujo:
                     r = self.sesion.get(url, headers=cab, timeout=self.timeout, stream=True)
                 else:
@@ -483,14 +488,15 @@ class Navegador:
             self._limite_servidor(r.headers)
             return r
 
-    def post_json(self, url: str, cuerpo, acepta: str | None = "application/json") -> Respuesta:
-        """POST con cuerpo JSON (ListenBrainz): mismo ritmo, robots y detección de bloqueo que `get`; sin caché."""
+    def post_json(self, url: str, cuerpo, acepta: str | None = "application/json", tipo: str = "application/json") -> Respuesta:
+        """POST con cuerpo JSON (ListenBrainz): mismo ritmo, robots y detección de bloqueo que `get`; sin caché.
+        N9.314: con `cuerpo` en bytes se manda tal cual y con el `tipo` indicado (consulta SPARQL de Wikidata)."""
         host = self._host(url)
         if host in self.hosts_bloqueados:
             raise Bloqueado(self.hosts_bloqueados[host])
         if not self._permitido(url):
             raise Prohibido(f"robots.txt de {host} no permite {url}")
-        cab = {"User-Agent": self._ua(url), "Accept-Language": "en-US,en;q=0.8", "Content-Type": "application/json"}
+        cab = {"User-Agent": self._ua(url), "Accept-Language": "en-US,en;q=0.8", "Content-Type": tipo}
         if acepta:
             cab["Accept"] = acepta
         r = self._pedir("POST", url, host, cab, cuerpo=cuerpo)
