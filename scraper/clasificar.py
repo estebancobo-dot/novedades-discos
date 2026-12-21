@@ -21,7 +21,7 @@ from collections import Counter, defaultdict
 from . import datos_io
 from .config import cargar_config, cargar_yaml, ruta
 from .http import guardar_json
-from .consolidar import ampliaciones, motivo_no_nuevo, unir_duplicados
+from .consolidar import ampliaciones, ids_unicos, motivo_no_nuevo, unir_duplicados
 from .util import fraccion_no_latina, normalizar
 
 # N9.102-2.5: pesos, umbrales y demás política viven en data/clasificacion.yaml (nada de cifras en el código).
@@ -596,7 +596,7 @@ def main():
                                 "fuentes": [x.get("id") for x in d.get("fuentes") or [] if isinstance(x, dict)], "fecha": d.get("fecha")})
         else:
             nuevos.append(d)
-    discos = nuevos
+    discos = ids_unicos(nuevos)          # N9.309: dos discos distintos no pueden compartir id (18.091 discos daban 18.088 páginas)
     print(f"Consolidación: {uniones} duplicados unidos · {sum(1 for x in descartados if 'disco nuevo' in x['motivo'] or 'recopilatorio' in x['motivo'] or 'ampliada' in x['motivo'])} no son discos nuevos")
 
     # Corte exacto de la ventana (por si la recogida se hizo con otra configuración).

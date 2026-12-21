@@ -12,7 +12,9 @@ import hashlib
 import json
 import os
 import re
+import sys
 import threading
+import urllib.robotparser
 import concurrent.futures
 import time
 import urllib.error
@@ -324,6 +326,63 @@ def _copia_local_grande(fuente: str) -> str | None:
     return ruta_local if os.path.exists(ruta_local) else None
 
 
+def host_en(host: str, lista) -> bool:
+    """¿El sitio es uno de la lista (o un subdominio suyo)? p. ej. cdn-images.dzcdn.net en [dzcdn.net]."""
+    return any(host == h or host.endswith("." + h) for h in (lista or []))
+
+
+class Robots:
+    """N9.308: lee el robots.txt de cada sitio (una vez por ejecución) y dice si se puede pedir una dirección.
+    Reglas como RFC 9309: 4xx = sin restricciones, 5xx = no se pide (el sitio está mal), y si no se puede ni leer por la red se deja pasar
+    (la petición de la imagen fallará igual). Seguro entre hilos."""
+
+    def __init__(self, ua: str, activo: bool = True):
+        self.ua, self.activo = ua, activo
+        self._por_sitio: dict[str, urllib.robotparser.RobotFileParser | bool] = {}
+        self._cerrojo = threading.Lock()
+
+    def _leer(self, base: str):
+        rp = urllib.robotparser.RobotFileParser()
+        try:
+            r = urllib.request.urlopen(urllib.request.Request(base + "/robots.txt", headers={"User-Agent": self.ua}), timeout=15)
+            rp.parse(r.read(500_000).decode("utf-8", "replace").splitlines())
+            return rp
+        except urllib.error.HTTPError as e:
+            return e.code < 500
+        except (urllib.error.URLError, TimeoutError, OSError):
+            return True
+
+    def permitido(self, url: str) -> bool:
+        if not self.activo:
+            return True
+        u = urllib.parse.urlparse(url)
+        base = f"{u.scheme}://{u.netloc}"
+        with self._cerrojo:                      # un solo hilo lee el robots.txt de un sitio; los demás esperan su resultado
+            if base not in self._por_sitio:
+                self._por_sitio[base] = self._leer(base)
+            rp = self._por_sitio[base]
+        return rp if isinstance(rp, bool) else rp.can_fetch(self.ua, url)
+
+
+class PausaHost:
+    """N9.308: separa en el tiempo las peticiones a un mismo sitio aunque haya varios hilos (el sitio ve una cada `intervalo` segundos)."""
+
+    def __init__(self, intervalo: float, reloj=time.monotonic):
+        self.intervalo, self.reloj = intervalo, reloj
+        self._ultimo: dict[str, float] = {}
+        self._cerrojos: dict[str, threading.Lock] = {}
+        self._general = threading.Lock()
+
+    def esperar(self, host: str) -> None:
+        with self._general:
+            cerrojo = self._cerrojos.setdefault(host, threading.Lock())
+        with cerrojo:
+            falta = self._ultimo.get(host, float("-inf")) + self.intervalo - self.reloj()
+            if falta > 0:
+                time.sleep(falta)
+            self._ultimo[host] = self.reloj()
+
+
 def copiar_propias(discos, cfg, hoy, reloj=time.monotonic) -> int:
     """N9.104: baja y reduce a webp las portadas de la ventana de inicio. Tope de portadas y de segundos por ejecución (`portadas.propias_*`);
     lo que falte se hace en la siguiente. Si un sitio responde 403/429/503 se para con él (no se insiste)."""
@@ -341,6 +400,9 @@ def copiar_propias(discos, cfg, hoy, reloj=time.monotonic) -> int:
     ua = (cfg.get("peticiones") or {}).get("user_agent") or "music-release-tracker/0.1 ( generic research client )"
     tope_seg = float(pc.get("propias_max_seg", 1500))
     hilos = max(1, int(pc.get("propias_hilos", 8)))
+    robots = Robots(ua, bool(pc.get("propias_respetar_robots", True)))           # N9.308
+    pausa = PausaHost(float(pc.get("propias_intervalo_host", 1.5)))
+    cdn = pc.get("propias_hosts_cdn") or []
     inicio = reloj()
     hechas = 0
     parados: set[str] = set()
@@ -353,11 +415,17 @@ def copiar_propias(discos, cfg, hoy, reloj=time.monotonic) -> int:
         if reloj() - inicio > tope_seg or host in parados:
             return False
         local = _copia_local_grande(fuente)
+        if not local and not robots.permitido(url_de_descarga(fuente)):
+            with cerrojo:
+                sin[n] = hoy.isoformat()                 # robots.txt lo veta: no se pide ni se repite hasta pasado el plazo
+            return False
         try:
             if local:
                 with open(local, "rb") as fh:          # la de 500 px que ya se copió de Cover Art Archive: sin red y sin espera
                     datos = fh.read()
             else:
+                if not host_en(host, cdn):
+                    pausa.esperar(host)                  # N9.308: una revista no es una CDN: una petición cada `propias_intervalo_host` s
                 r = urllib.request.urlopen(urllib.request.Request(url_de_descarga(fuente), headers={"User-Agent": ua}), timeout=30)
                 datos = r.read(8_000_000)
             try:
@@ -446,10 +514,12 @@ def copiar_variantes(discos, cfg, hoy, reloj=time.monotonic) -> int:
             except Exception:
                 pass                                                         # la base no se abre: ya la repondrá copiar_propias
     grandes = [x for x in lados if x > base_lado]
+    sin_hosts = pc.get("variantes_grandes_sin_hosts") or []
     if grandes:
         desde = ventana_desde(hoy, int((cfg.get("web") or {}).get("inicio_meses", 5)))
         cola = pendientes_propias(discos, set(), {}, hoy, reintento, desde, None, fuera=bool(pc.get("propias_fuera_ventana", False)))
-        cola = [(f, n) for f, n in cola if n in bases]                       # solo las que ya tienen copia base
+        cola = [(f, n) for f, n in cola if n in bases                        # solo las que ya tienen copia base
+                and not host_en(urllib.parse.urlparse(f).netloc, sin_hosts)]   # N9.308: nada de grandes de Deezer (la ficha ya se las pide)
         parados: set[str] = set()
         for lado in grandes:
             for f, n in cola:
@@ -491,8 +561,74 @@ def copiar_variantes(discos, cfg, hoy, reloj=time.monotonic) -> int:
     return hechas
 
 
+def calcular_seco(discos: list[dict], cfg: dict, hoy: dt.date) -> dict:
+    """N9.308: cuántas portadas y bytes se copiarían, sin red y sin escribir nada (mira lo que ya hay en site/img y las colas de cada tipo).
+    Devuelve {tipo: {pendientes, por_ejecucion, ejecuciones, bytes}, bytes_total, sitio_bytes}."""
+    pc = cfg.get("portadas") or {}
+    est = {"caa": 70_000, "ext": 45_000, "propia": 16_000, "variante_200": 6_100, "variante_1000": 60_000, **(pc.get("estimacion_bytes") or {})}
+    reintento = int(pc.get("reintento_dias", 60))
+
+    def listar(rel, filtro=lambda f: True):
+        d = ruta(rel)
+        return {f for f in os.listdir(d) if filtro(f)} if os.path.isdir(d) else set()
+
+    def leer(rel):
+        p = ruta(rel)
+        return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+
+    caa = pendientes(discos, {f[:-4] for f in listar(CARPETA, lambda f: f.endswith(".jpg") and "@" not in f)}, leer("data/portadas_sin.json"), hoy, reintento)
+    ext = pendientes_ext(discos, {f[:-4] for f in listar(CARPETA_EXT, lambda f: f.endswith(".jpg"))}, leer("data/portadas_ext_sin.json"), hoy, reintento)
+    ficheros_p = listar(CARPETA_PROPIA)
+    bases = {f[:-5] for f in ficheros_p if f.endswith(".webp") and es_base(f[:-5])}
+    desde = ventana_desde(hoy, int((cfg.get("web") or {}).get("inicio_meses", 5)))
+    fuera = bool(pc.get("propias_fuera_ventana", False))
+    propias = pendientes_propias(discos, bases, leer("data/portadas_propias_sin.json"), hoy, reintento, desde, None, fuera=fuera)
+    lados = sorted({int(x) for x in (pc.get("propias_variantes") or [])})
+    base_lado = int(pc.get("propia_lado", 250))
+    sin_hosts = pc.get("variantes_grandes_sin_hosts") or []
+    todas = bases | {n for _, n in propias}                                  # las bases que existirán al terminar
+    variantes = {}
+    for lado in lados:
+        if lado <= base_lado:
+            falta = sum(1 for n in todas if f"{n}-{lado}.webp" not in ficheros_p)
+        else:
+            cola = pendientes_propias(discos, set(), {}, hoy, reintento, desde, None, fuera=fuera)
+            falta = sum(1 for f, n in cola if n in todas and f"{n}-{lado}.webp" not in ficheros_p and not host_en(urllib.parse.urlparse(f).netloc, sin_hosts))
+        variantes[lado] = falta
+
+    def fila(n, tam, clave_tope):
+        por = min(n, int(pc.get(clave_tope, 10 ** 9)))
+        return {"pendientes": n, "por_ejecucion": por, "ejecuciones": -(-n // por) if por else 0, "bytes": n * tam}
+
+    r = {"caa": fila(len(caa), est["caa"], "max_por_ejecucion"), "ext": fila(len(ext), est["ext"], "max_ext_por_ejecucion"),
+         "propias": fila(len(propias), est["propia"], "propias_max_por_ejecucion")}
+    n_var = sum(variantes.values())
+    r["variantes"] = {**fila(n_var, 0, "variantes_max_por_ejecucion"), "por_lado": variantes,
+                      "bytes": sum(n * est.get(f"variante_{lado}", est["variante_200"]) for lado, n in variantes.items())}
+    r["bytes_total"] = sum(r[k]["bytes"] for k in ("caa", "ext", "propias", "variantes"))
+    sitio = 0
+    for dirpath, _, fs in os.walk(ruta("site")):
+        sitio += sum(os.path.getsize(os.path.join(dirpath, f)) for f in fs if os.path.exists(os.path.join(dirpath, f)))
+    r["sitio_bytes"] = sitio
+    return r
+
+
+def imprimir_seco(r: dict, cfg: dict) -> None:
+    mb = lambda b: f"{b / 1e6:,.1f} MB"
+    print("Portadas por copiar (sin red, no se escribe nada):")
+    for k, nombre in (("caa", "Cover Art Archive"), ("ext", "revistas"), ("propias", "copias propias (base)"), ("variantes", "variantes pequeñas")):
+        x = r[k]
+        print(f"  {nombre:<24} {x['pendientes']:>6} pendientes · {x['por_ejecucion']:>6} por ejecución · {x['ejecuciones']:>3} ejecución(es) · ≈ {mb(x['bytes'])}")
+    lim = float(((cfg.get("validacion") or {}).get("tamano_sitio") or {}).get("limite_mib", 1024)) * 1024 * 1024
+    total = r["sitio_bytes"] + r["bytes_total"]
+    print(f"  Se añadirían ≈ {mb(r['bytes_total'])}; site/ hoy {mb(r['sitio_bytes'])} → ≈ {mb(total)} ({total / lim * 100:.0f} % del límite de {lim / 1024 / 1024:.0f} MiB de Pages)")
+
+
 def main() -> int:
     cfg = cargar_config()
+    if "--seco" in sys.argv[1:]:                      # N9.308: solo contar, sin red ni escritura
+        imprimir_seco(calcular_seco(json.load(open(ruta(cfg["rutas"]["discos"]), encoding="utf-8")), cfg, dt.date.today()), cfg)
+        return 0
     pc = cfg.get("portadas") or {}
     hoy = dt.date.today()
     discos = json.load(open(ruta(cfg["rutas"]["discos"]), encoding="utf-8"))

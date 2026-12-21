@@ -417,7 +417,7 @@ persistencia:
   git_rutas: [data, docs, site/data, site/rss, site/cal, site/img, site/index.html]   # index.html: la previa de la portada depende de los datos
   git_reintentos: 4              # subidas a `datos`; esperas 2, 4, 8, 16 s…
   caducidad_ejecucion_dias: 7    # una ejecución a medias más antigua no se reanuda; cada reanudación renueva el plazo (N9.302)
-  fases_no_criticas: [informe, referencias, auditoria]   # D.1.1/D.6.2: si fallan se apunta el aviso y la ejecución sigue
+  fases_no_criticas: [informe, portadas, referencias, auditoria]   # D.1.1/D.6.2/N9.308: si fallan se apunta el aviso y la ejecución sigue (una portada rota no para web ni validar)
   codigo_parcial: 75             # código de salida del pipeline cuando se para por tiempo (EX_TEMPFAIL): no es éxito ni fallo
   punto_control:
     cada_minutos: 30             # subida periódica de las cachés pequeñas mientras una fase sigue en marcha
@@ -453,7 +453,9 @@ validacion:
     - {alias: nashville, subgenero: country-pop}
     - {alias: gothic metal, subgenero: symphonic-metal}
   # N9.84/A12: un fichero de git pesa como mucho `limite_mib` (aviso de GitHub a 50 MiB, bloqueo a 100 MiB)
-  tamano_ficheros: {limite_mib: 50, aviso_pct: 70, fallo_pct: 95}
+  tamano_ficheros: {limite_mib: 100, aviso_pct: 85, fallo_pct: 95}   # N9.309: el límite duro de GitHub es 100 MB (el aviso de 50 MiB es solo de empuje); alarma a 85 MiB
+  # N9.308: el sitio publicado (site/) no pasa de 1 GB en GitHub Pages; aviso al 85 %, fallo al 95 %
+  tamano_sitio: {limite_mib: 1024, aviso_pct: 85, fallo_pct: 95}
   # Con la taxonomía de 9 familias (5-dic), una fuente de una familia también reseña estas otras (R13, coherencia con las fuentes)
   # N0.12: Get Ready to Rock y Louder (rock) reseñan también blues y folk; KLOF y Americana UK (americana) reseñan indie y rock experimental. Revisado a mano sobre una muestra: la clasificación es correcta.
   familias_afines: {country: [folk, blues, rock, indiepop], hardrock: [metal, rock, blues, folk], metal: [hardrock]}
@@ -586,17 +588,26 @@ portadas:                  # copia de las portadas lentas de Cover Art Archive a
   # N9.104: copia propia en webp (site/img/p/<hash>.webp) de la portada de cada disco de la ventana de inicio: desde nuestro dominio llega en ~250 ms (la de Deezer, 688 ms)
   propia_lado: 400          # 14-dic: 250 px se veía borroso en móviles (tarjeta de 184 px × densidad 2,6 = 478 px)
   propia_max_bytes: 24000  # ninguna copia propia pesa más (baja la calidad y, si hace falta, el lado)
-  propias_max_por_ejecucion: 500
-  propias_max_seg: 1500    # tope de tiempo real por ejecución; el resto, en la siguiente
+  # N9.308: topes altos (informe 05-salidas §7): las copias propias y sus variantes caben en una sola ejecución; es reanudable, lo hecho queda si algo la corta
+  propias_max_por_ejecucion: 6000
+  propias_max_seg: 3000    # tope de tiempo real por ejecución; el resto, en la siguiente
   # N9.119: variantes de cada copia propia (img/p/<hash>-<lado>.webp; la de siempre, <hash>.webp de 400 px, no cambia). Los lados menores que propia_lado salen de la copia
   # (sin red) y sirven a las miniaturas (lista 56 px, Lo mejor 64 px, calendario 49 px); los mayores se bajan de la fuente (Deezer 1000…) y sirven a la ficha. Sin variante, la web usa la de 400 px.
-  propias_variantes: [200, 1000]
+  # N9.308: sin -1000: llevaba el sitio a 1,1-1,6 GB (> 1 GB de Pages) y la ficha ya pide la grande a Deezer (site/js/01-base.js urlGrande). Sin variante grande propia la web usa la remota o la de 400 px.
+  propias_variantes: [200]
   propias_variante_max_bytes: {200: 10000, 1000: 100000}
-  variantes_max_por_ejecucion: 400
-  variantes_max_seg: 600
+  variantes_max_por_ejecucion: 12000
+  variantes_max_seg: 1800
+  variantes_grandes_sin_hosts: [dzcdn.net]   # si algún día se añade una variante grande, estos sitios nunca se copian (la ficha ya la pide a su CDN)
   # N9.120: tras los discos de la ventana de inicio, se copian (con el mismo tope por ejecución) los anteriores con reseñas o en listas: salen en Lo mejor, Mi música, parecidos y artista
   propias_fuera_ventana: true
   propias_intervalo: 0.3   # segundos entre peticiones a una CDN (Cover Art Archive sigue con `intervalo`)
+  # N9.308: robots.txt y pausa por sitio en las copias propias (las revistas no son una CDN: antes 8 hilos a la vez y sin leer robots.txt)
+  propias_respetar_robots: true
+  propias_intervalo_host: 1.5      # segundos mínimos entre dos peticiones al mismo sitio que no sea una CDN
+  propias_hosts_cdn: [dzcdn.net, bcbits.com, mzstatic.com]   # CDN de imágenes: solo `propias_intervalo` por hilo (siguen en paralelo)
+  # N9.308: tamaño medio estimado (bytes) de cada tipo de copia, para `python -m scraper.portadas --seco` (medido el 21-dic en informe 05-salidas §2)
+  estimacion_bytes: {caa: 70000, ext: 45000, propia: 16000, variante_200: 6100, variante_1000: 60000}
 
 # N0.20/N0.23: universo de discos del mundo (volcado de MusicBrainz, workflow universo.yml)
 universo:
