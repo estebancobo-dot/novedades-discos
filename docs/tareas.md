@@ -1852,8 +1852,9 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 
 **N9.317** — Estimador de tiempo medido: guardar unidades hechas y totales por fase, calcular el restante con el ritmo reciente y comparar con lo real al acabar; prueba de humo con el mismo SHA de código antes de cada carga larga; métricas por fase en GITHUB_STEP_SUMMARY.
 
-1. 21-dic: estimador (estado.py: registrar_unidades, ritmo_reciente, estimar_restante, desviacion_pct), tabla por fase en GITHUB_STEP_SUMMARY, humo_vigente; tests/test_n9317_estimador.py. Falta: que artistas/enriquecer vuelquen `unidades`; que semanal.yml exija humo_vigente antes de una carga larga.
-2. 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: 07 N9.139 estimador de horas restantes; ea-07 N9.206 estimador medido; ea-01 N9.205 (parte) métricas por fase en el step summary.
+1. 21-dic: estimador (estado.py: registrar_unidades, ritmo_reciente, estimar_restante, desviacion_pct), tabla por fase en GITHUB_STEP_SUMMARY, humo_vigente; tests/test_n9317_estimador.py. Falta: que semanal.yml exija humo_vigente antes de una carga larga.
+2. 21-dic (seguimiento): punto_control.volcar_unidades(hechas, total, clave) escribe `unidades` en NOVEDADES_METRICAS_FASE (suma claves, máx. cada 5 s, conserva lo que vuelca instalar_metricas); lo llaman enriquecer (candidatos), recoger (fuentes leídas y discos MB), mapear (etiquetas Wikidata) y artistas (cada subpaso, y progreso de fichas); pipeline.py ya lo copiaba a la fase; tests/test_n9317_unidades_fases.py. Falta: ver en GitHub que la tabla del resumen sale con las unidades de una carga real.
+3. 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: 07 N9.139 estimador de horas restantes; ea-07 N9.206 estimador medido; ea-01 N9.205 (parte) métricas por fase en el step summary.
 
 **N9.318** — Campo `prueba:` ejecutable en cada tarea y `python -m scraper.tareas --auditar`: una tarea hecha exige una prueba que pase (102 de 139 hechas no tienen evidencia); cerrar con evidencia las «hecha en código» desfasadas (≈60 identificadas en los informes).
 
