@@ -19,6 +19,7 @@ from .fama import compartir_fama_artista, cortes_fama, fama, interes, senales_fa
 from .entidades import escribir_entidades
 from .feeds import _ics, _rss
 from .fichas import _fichas_por_disco, _paginas_disco
+from .niveles import ids_con, normalizar
 from .manifiesto import ESQUEMA, con_esquema, escribir_manifiesto
 from .idiomas import _en_idiomas, _idiomas_en_html, _sub, _traducciones
 from .portadas import _portadas, compactar, compactar_portada, hosts_imagen, portada_permitida
@@ -175,8 +176,10 @@ def main():
     artistas_discos = json.load(open(p_ad, encoding="utf-8")) if os.path.exists(p_ad) else None      # N9.103-5.6: sin el fichero, páginas como hasta ahora
     _paginas_artista(base, discos, salida, artistas, parecidos, fama_art, indice, artistas_discos,
                      float(((cfg_web.get("artistas_colaboraciones") or {}).get("confianza_min", 0.7))))
+    niv = normalizar(cfg_web.get("niveles"))          # N9.327: qué se publica de cada disco según su antigüedad (por defecto, todo)
+    hoy_n = dt.date.fromisoformat(actualizado)
     _fichas_por_disco(base, salida, indice, fichas, int((cfg_web.get("ficha_relacionados") or {}).get("parecidos", 6)),
-                      int((cfg_web.get("ficha_relacionados") or {}).get("mismo_artista", 20)))
+                      int((cfg_web.get("ficha_relacionados") or {}).get("mismo_artista", 20)), ids_con(salida, hoy_n, niv, "ficha_json"))
     dir_fichas = _carpeta_nueva(base, "data/fichas")
     for mes, dets in fichas.items():
         with open(os.path.join(dir_fichas, f"{mes}.json"), "w", encoding="utf-8") as f:
@@ -252,7 +255,8 @@ def main():
     _versionar_shell(base)
     _rss(base, salida, familias, nombres_sub, actualizado, (cfg_web.get("rss") or {}).get("max_ficheros", 40), (cfg_web.get("rss") or {}).get("subgeneros_min_discos", 0))
     _ics(base, salida, familias, actualizado)
-    n_pag = _paginas_disco(base, salida, idiomas[0])
+    con_d = ids_con(salida, hoy_n, niv, "pagina_d")
+    n_pag = _paginas_disco(base, [d for d in salida if d["id"] in con_d], idiomas[0])
     for tipo, r in escribir_entidades(base).items():          # N9.325: entidades de data/entidades.yaml con registros en el almacén (hoy ninguna)
         print(f"{tipo}: {r['paginas']} páginas" + (f" · FUERA DE PRESUPUESTO: {', '.join(r['excedidas'])}" if r['excedidas'] else ""))
     _intercambiar_carpetas(base)
