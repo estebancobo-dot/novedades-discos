@@ -84,3 +84,20 @@ def test_superponer_toma_de_datos_solo_la_previa_de_index(tmp_path):
     res = ramas.superponer(r, ["data/*.json"], origen="datos")
     assert res["index"] is True
     assert (tmp_path / "site/index.html").read_text() == plantilla.format(v="NUEVO", p="NUEVA", c="NUEVA2")
+
+
+# ---- N9.300: sincronizar no borra los candidatos (.jsonl.gz) de la rama datos ----
+def test_candidatos_jsonl_gz_son_dato_de_la_rama():
+    pat = ramas.patrones_generados()
+    assert ramas.es_generado("data/candidatos/2025-01.jsonl.gz", pat)
+
+
+def test_sincronizar_no_quita_los_candidatos(tmp_path):
+    r = str(tmp_path)
+    _g(r, "init", "-q", "-b", "main"); _g(r, "config", "user.email", "t@t"); _g(r, "config", "user.name", "t")
+    (tmp_path / "scraper").mkdir(); (tmp_path / "scraper/a.py").write_text("v1")
+    _g(r, "add", "-A"); _g(r, "commit", "-qm", "base"); _g(r, "checkout", "-q", "-b", "datos")
+    (tmp_path / "data/candidatos").mkdir(parents=True); (tmp_path / "data/candidatos/2025-01.jsonl.gz").write_bytes(b"x")
+    _g(r, "add", "-f", "-A"); _g(r, "commit", "-qm", "candidatos")
+    ramas.sincronizar(r, ramas.patrones_generados(), base="main")
+    assert "data/candidatos/2025-01.jsonl.gz" in _g(r, "ls-files")
