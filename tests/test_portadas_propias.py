@@ -69,7 +69,7 @@ def test_copiar_propias_respeta_el_tope_de_tiempo(tmp_path, monkeypatch):
     discos = [{"id": f"d{i}", "fecha": "2026-12-10", "portada": f"https://x.test/{i}.jpg"} for i in range(5)]
     tiempos = iter([0, 0, 999, 999, 999, 999, 999])                 # el reloj salta pasado el tope tras la primera
     visitas = []
-    monkeypatch.setattr(portadas.urllib.request, "urlopen", lambda *a, **k: visitas.append(1) or (_ for _ in ()).throw(OSError("sin red")))
+    monkeypatch.setattr(portadas.urllib.request, "urlopen", lambda req, **k: (visitas.append(1) if not req.full_url.endswith("/robots.txt") else None) or (_ for _ in ()).throw(OSError("sin red")))   # N9.308: el robots.txt no cuenta como imagen
     monkeypatch.setattr(portadas.time, "sleep", lambda s: None)
     portadas.copiar_propias(discos, {"portadas": {"propias_max_seg": 10}}, hoy, reloj=lambda: next(tiempos))
     assert len(visitas) == 1

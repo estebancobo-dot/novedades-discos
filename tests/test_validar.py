@@ -444,3 +444,33 @@ def test_la_puerta_ignora_vigila_e_info_aunque_fallen_y_cierra_con_bloquea():
     base["fases"]["W1"]["faltan"].append("B")
     ok, lineas = validar.puerta(base, cfg)
     assert not ok and "faltan B" in lineas[0]
+
+
+# ---------------------------------------------------------------- N9.319 (intervalo de Wilson, doble pasada con kappa, año)
+def test_muestra_informa_intervalo_y_kappa_y_reparte_por_anio(monkeypatch):
+    from types import SimpleNamespace
+    import scraper.clasificacion_metricas as cm
+    # kappa: acuerdo total = 1; desacuerdo total = negativo; sin filas comunes = None
+    uni = ["a", "b"]
+    assert cm.kappa_cohen({"x": {"a"}, "y": {"b"}}, {"x": {"a"}, "y": {"b"}}, uni)["kappa"] == 1.0
+    assert cm.kappa_cohen({"x": {"a"}, "y": {"b"}}, {"x": {"b"}, "y": {"a"}}, uni)["kappa"] < 0
+    assert cm.kappa_cohen({"x": {"a"}}, {"z": {"a"}}, uni)["kappa"] is None
+    # la medida de la muestra lleva su intervalo y el kappa; la vara (c.umb) no cambia
+    tax = {"familias": {"country": {"grupos": {"g": ["outlaw", "honky_tonk"]}}}}
+    c = SimpleNamespace(discos=[], tax_datos=tax)
+    casos = [{"id": "a", "esperado": {"outlaw"}, "prediccion": ["outlaw"]}, {"id": "b", "esperado": {"outlaw"}, "prediccion": ["honky_tonk"]}]
+    filas = [{"id": "a", "conjunto": "prueba", "revision": "corregido", "esperado": "outlaw", "esperado_2": "outlaw"},
+             {"id": "b", "conjunto": "prueba", "revision": "corregido", "esperado": "outlaw", "esperado_2": "honky_tonk"}]
+    monkeypatch.setattr(cm, "casos_desde_filas", lambda f, d: casos)
+    monkeypatch.setattr(validar, "leer_muestra", lambda: filas)
+    r = validar.COMPROBACIONES["acierto_jerarquico"](c)
+    assert "intervalo 95 %" in r["detalle"] and "kappa" in r["detalle"]
+    assert c.metricas_acierto["doble_pasada"]["filas"] == 2 and c.metricas_acierto["principal_ic95"][0] < 0.5 < c.metricas_acierto["principal_ic95"][1]
+    # muestra nueva: el relleno al azar sale de todos los años, no de uno solo
+    discos = [{"id": f"d{a}{i}", "artista": f"A{a}{i}", "titulo": f"T{a}{i}", "fecha": f"{a}-01-01", "subgeneros": []} for a in (2024, 2025, 2026) for i in range(10)]
+    c2 = SimpleNamespace(discos=discos, descartados=[], umb={"muestra_total": 6, "muestra_min_filas_subgenero": 0, "muestra_min_fuera": 0},
+                         tax_datos=tax)
+    monkeypatch.setattr(validar, "leer_muestra", lambda: [])
+    monkeypatch.setattr(validar, "subgeneros_de_taxonomia", lambda c: [])
+    nuevas = validar.construir_muestra_ciega(c2)
+    assert {d["id"][1:5] for d in nuevas} == {"2024", "2025", "2026"}

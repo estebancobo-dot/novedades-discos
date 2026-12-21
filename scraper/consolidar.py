@@ -9,6 +9,7 @@ Las reglas (expresiones y umbrales) están en data/config.yaml → consolidacion
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import re
 from collections import defaultdict
 
@@ -161,6 +162,23 @@ def unir_duplicados(discos: list[dict], umbral: float = 0.95, dias: int = 45,
                 quedan.append(d)
         salida.extend(quedan)
     return salida, uniones
+
+
+def ids_unicos(discos: list[dict]) -> list[dict]:
+    """N9.309: dos discos distintos no comparten identificador (el id da el nombre de su página `d/<id>`). Causas vistas: el id se corta a 90 letras
+    (tres «White Noise Sleep Machine … Vol. 1/2/3» daban el mismo) y el mismo disco con el artista escrito distinto («Afton Wolfe» + «& the Snake Hunters…»).
+    En cada grupo repetido se queda con el id el primero por (fecha, título, mbid) y los demás lo reciben con una huella corta de sus datos; no se pierde ningún disco
+    y el resultado no depende del orden de entrada."""
+    grupos = defaultdict(list)
+    for d in discos:
+        grupos[d.get("id")].append(d)
+    for ident, rep in grupos.items():
+        if len(rep) < 2 or not ident:
+            continue
+        for d in sorted(rep, key=lambda x: (x.get("fecha") or "", x.get("titulo") or "", x.get("mbid") or "", x.get("artista") or ""))[1:]:
+            huella = hashlib.sha1("|".join(str(d.get(k) or "") for k in ("artista", "titulo", "fecha", "mbid")).encode("utf-8")).hexdigest()[:6]
+            d["id"] = f"{ident}-{huella}"
+    return discos
 
 
 def ampliaciones(discos: list[dict], dias_minimos: int = 30, equivalentes: dict | None = None) -> dict[int, str]:

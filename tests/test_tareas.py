@@ -42,3 +42,20 @@ def _versionados():
 
 def test_tareas_no_hechas_citan_rutas_que_existen():
     assert not _rutas_rotas()
+
+
+# N9.318: una tarea hecha exige una prueba (`prueba:`); las anteriores al campo están en una lista explícita
+def test_tarea_hecha_sin_prueba_falla_salvo_las_toleradas(monkeypatch):
+    t, pasos = tareas.cargar()
+    assert not tareas.problemas(t, pasos)                               # hoy: todas las hechas sin prueba están en la lista
+    nueva = {"id": "ZZ.1", "orden": 0, "paso": t[0]["paso"], "que": "x", "cambios": ["scraper/tareas.py"], "valida": "v", "estado": "hecha"}
+    assert any("ZZ.1" in m and "prueba" in m for m in tareas.problemas(t + [nueva], pasos))
+    nueva["prueba"] = "tests/test_tareas.py::test_tarea_hecha_sin_prueba_falla_salvo_las_toleradas"
+    assert not any("ZZ.1" in m for m in tareas.problemas(t + [nueva], pasos))
+    nueva["prueba"] = "tests/no_existe.py"
+    assert any("no_existe" in m for m in tareas.problemas(t + [nueva], pasos))
+
+
+def test_auditar_lista_las_hechas_sin_prueba(capsys):
+    assert tareas.mostrar_auditoria() == 0
+    assert "sin prueba:" in capsys.readouterr().out

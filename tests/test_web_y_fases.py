@@ -107,7 +107,7 @@ def test_pipeline_reanuda_tras_un_fallo(tmp_path, monkeypatch):
 
 def test_pipeline_no_reanuda_otro_modo_ni_lo_caducado():
     ahora = dt.datetime.now(dt.timezone.utc)
-    viejo = {"modo": "completa", "inicio": (ahora - dt.timedelta(days=5)).isoformat(), "fases": {}}
+    viejo = {"modo": "completa", "inicio": (ahora - dt.timedelta(days=8)).isoformat(), "fases": {}}
     assert not pipeline.ejecucion_vigente(viejo, "completa", ahora)
     reciente = dict(viejo, inicio=ahora.isoformat())
     assert pipeline.ejecucion_vigente(reciente, "completa", ahora)

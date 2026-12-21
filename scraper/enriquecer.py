@@ -26,6 +26,7 @@ from .config import RAIZ, cargar_config, cargar_yaml, ruta
 from .resenas import fusionar_resenas, leer_agregador
 from .http import Bloqueado, Navegador, Prohibido, guardar_json
 from .musicbrainz import artistas_conocidos
+from .punto_control import registrar, volcar_unidades
 from .util import normalizar, similitud
 
 
@@ -391,14 +392,17 @@ class Extras:
         e = self.cache.get(k)
         if e is not None:
             f = self.tadb_fecha(artista)
-            vigente = f not in ("", "0") and (dt.date.today() - dt.date.fromisoformat(f)).days < int(cfg.get("refrescar_dias", 180))
-            if vigente or f == "0":        # lo antiguo sin fecha se acepta tal cual; se fecha cuando se vuelva a pedir por sí solo
+            try:
+                vigente = f not in ("", "0") and (dt.date.today() - dt.date.fromisoformat(f)).days < int(cfg.get("refrescar_dias", 180))
+            except ValueError:             # fecha rota: se trata como antigua, no tumba la fase
+                vigente = False
+            if vigente:                    # N9.307: lo antiguo sin fecha («0») YA NO se acepta para siempre: se vuelve a pedir y se fecha (con el tope por carga)
                 return e.get("v", []) if isinstance(e, dict) else e
         if self.consultas["theaudiodb"] >= int(cfg.get("max_por_carga", 1200)):
             return (e.get("v", []) if isinstance(e, dict) else e) if e is not None else []      # 1200 × 2,2 s ≈ 45 min por carga
         d = self._json("theaudiodb", f"https://www.theaudiodb.com/api/v1/json/123/search.php?s={urllib.parse.quote(artista)}")
         if d is None:
-            return []
+            return (e.get("v", []) if isinstance(e, dict) else e) if e is not None else []     # falló la petición: se conserva lo que había
         a = next(iter((d or {}).get("artists") or []), None)
         res = []
         if a and similitud(a.get("strArtist"), artista) >= 0.86:
@@ -482,6 +486,28 @@ def completar_con_deezer(d: dict, ex: "Extras", cfg: dict) -> bool:
     return cambio
 
 
+def aplicar_intervalo_con_clave(nav, cfg: dict) -> float | None:
+    """N9.307: con DISCOGS_TOKEN el límite publicado de Discogs es de 60 peticiones/min (25 sin él; docs/arquitectura.md, tabla de fuentes),
+    así que el intervalo baja al de `discogs.intervalo_con_token` (1,1 s ≈ 54/min). Sin token o sin ese ajuste no cambia nada."""
+    d = cfg.get("discogs") or {}
+    iv = d.get("intervalo_con_token")
+    if iv and os.environ.get(d.get("variable_token", "DISCOGS_TOKEN"), ""):
+        nav.intervalos["api.discogs.com"] = float(iv)
+        return float(iv)
+    return None
+
+
+def procesar_seguro(procesar, errores: list):
+    """N9.307: envuelve `procesar(disco)`: si falla (fecha rota, campo ausente…) el disco se aparta con su motivo y la fase sigue."""
+    def f(d):
+        try:
+            return procesar(d)
+        except Exception as e:      # noqa: BLE001 — cualquier fallo de UN disco no debe tirar la fase entera
+            errores.append({"disco": f"{d.get('artista')} – {d.get('titulo')}", "motivo": f"{type(e).__name__}: {e}"[:200]})
+            return 0, 0
+    return f
+
+
 def main():
     config = cargar_config()
     R = config["rutas"]
@@ -490,6 +516,8 @@ def main():
     mapeo = cargar_mapeo(ruta(R["mapeo_etiquetas"]))
     nav = Navegador(config, RAIZ)
     ex = Extras(nav, cfg, ruta(R["cache_etiquetas_extra"]))
+    registrar(ex.guardar)                         # N9.307: si la paran a mitad (SIGTERM) se vacía la caché (como hace recoger)
+    aplicar_intervalo_con_clave(nav, cfg)
     mb = cache_almacen.musicbrainz(config)        # N9.102-P3: del almacén (o del JSON si está apagado)
     datos_io.preparar(config, "enriquecer")       # N9.102-P4: contrato (lee candidatos del almacén)
     candidatos = datos_io.leer(config, "candidato")
@@ -583,13 +611,24 @@ def main():
     if cfg.get("wikidata", {}).get("activo"):
         ex.precargar_wikidata([((mb.get(f"art:{(d.get('mbid_artistas') or [None])[0]}") or {}).get("enlaces") or {}).get("wikidata")
                                for d in candidatos if not d.get("subgeneros") and d.get("mbid_artistas")])
+    errores_disco: list[dict] = []
+    seguro = procesar_seguro(procesar, errores_disco)
+    lista = [candidatos[i] for i in orden]
+    bloque = max(1, int(cfg.get("guardar_candidatos_cada", 2000)))     # N9.307: punto de control de candidatos
+    n = 0
     with ThreadPoolExecutor(max_workers=hilos) as pool:
-        for n, (p_, r_) in enumerate(pool.map(procesar, [candidatos[i] for i in orden]), 1):
-            pendientes += p_
-            resueltos += r_
-            if n % 100 == 0:
+        for ini in range(0, len(lista), bloque):
+            for p_, r_ in pool.map(seguro, lista[ini:ini + bloque]):    # por bloques: al escribir no hay hilos tocando los discos
+                n += 1
+                volcar_unidades(n, len(candidatos), forzar=n == len(candidatos))      # N9.317: ritmo para estimar el restante
+                pendientes += p_
+                resueltos += r_
+                if n % 100 == 0:
+                    ex.guardar()
+                    print(f"  {n}/{len(candidatos)} · consultas {dict(ex.consultas)}", flush=True)
+            if ini + bloque < len(lista):
                 ex.guardar()
-                print(f"  {n}/{len(candidatos)} · consultas {dict(ex.consultas)}", flush=True)
+                datos_io.escribir(config, "candidato", candidatos)     # atómico; el almacén solo reescribe los meses que cambian
     ex.guardar()
     datos_io.escribir(config, "candidato", candidatos)   # atómico (R2/E5); almacén: solo los meses que cambian
     datos_io.terminar(config, "enriquecer")
@@ -599,10 +638,13 @@ def main():
                                  "consultas": dict(ex.consultas), "omitidas": dict(ex.consultas_omitidas), "llamadas_reales": dict(getattr(ex, "reales", {})),
                                  "desde_cache": dict(getattr(ex, "de_cache", {})), "bloqueos": ex.bloqueos,
                                  "avisos": ex.avisos(),
+                                 "discos_con_error": len(errores_disco), "errores_disco": errores_disco[:50],
                                  "lastfm_sin_clave": not os.environ.get(cfg.get("lastfm", {}).get("variable_clave", "LASTFM_KEY"))}
     guardar_json(estado_p, estado, ensure_ascii=False, indent=1)
     for a in ex.avisos():
         print(f"  ⚠ aviso (formato cambiado o servicio caído): {a}")
+    if errores_disco:
+        print(f"  ⚠ {len(errores_disco)} discos apartados por error (primeros: {errores_disco[:3]})")
     print(f"Sin subgénero: {pendientes} · resueltos con etiquetas extra: {resueltos} · consultas {dict(ex.consultas)}")
 
 

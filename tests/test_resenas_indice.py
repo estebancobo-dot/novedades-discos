@@ -1,0 +1,69 @@
+"""N9.321: reseñas por índice local de la revista (americanahighways: 954 reseñas conocidas con ≈30 peticiones), lista blanca de
+`es_resena` y webs vetadas recordadas. Sin red: navegador falso."""
+import datetime as dt
+import json
+from types import SimpleNamespace
+
+from scraper.busqueda_inversa import actualizar_indice, casar_indice, es_resena, pendiente
+
+HOY = dt.date(2026, 12, 21)
+NO = [r"\binterview\b", r"\bnews\b"]
+BLANCA = ["review"]
+
+
+class WP:
+    """Una revista WordPress falsa: N posts ordenados por fecha, `per_page`/`page`/`after` como la API real."""
+
+    def __init__(self, n):
+        base = dt.datetime(2025, 12, 1)
+        self.posts = [{"link": f"https://rev/review/artista{i}-disco{i}/", "date": (base + dt.timedelta(minutes=30 * i)).isoformat(),
+                       "title": {"rendered": f"Artista{i} &#8211; Disco{i} review"}} for i in range(n)]
+        self.llamadas = 0
+
+    def get(self, url):
+        self.llamadas += 1
+        q = dict(x.split("=") for x in url.split("?")[1].split("&"))
+        despues = q["after"].replace("%3A", ":")
+        lote = [p for p in self.posts if p["date"] > despues]
+        pp, pg = int(q["per_page"]), int(q["page"])
+        if (pg - 1) * pp >= len(lote) and pg > 1:
+            return SimpleNamespace(estado=400, texto="{}")
+        return SimpleNamespace(estado=200, texto=json.dumps(lote[(pg - 1) * pp:pg * pp]))
+
+
+def test_indice_recupera_954_reseñas_con_pocas_peticiones():
+    wp = WP(954)
+    indice = {}
+    n = actualizar_indice(wp, "https://rev", indice, HOY, 400)
+    assert len(indice["posts"]) == 954 and n == wp.llamadas <= 30
+    discos = [{"id": str(i), "artista": f"Artista{i}", "titulo": f"Disco{i}", "fecha": wp.posts[i]["date"][:10]} for i in range(954)]
+    assert len(casar_indice(indice["posts"], discos, NO, BLANCA, 3, 120)) == 954
+    # segunda pasada: solo lo nuevo (1 petición, no 10)
+    wp.llamadas = 0
+    assert actualizar_indice(wp, "https://rev", indice, HOY, 400) == 1 and len(indice["posts"]) == 954
+
+
+def test_indice_retomable_tras_el_tope_de_paginas():
+    wp = WP(350)
+    indice = {}
+    actualizar_indice(wp, "https://rev", indice, HOY, 400, max_paginas=2)
+    assert len(indice["posts"]) == 200
+    actualizar_indice(wp, "https://rev", indice, HOY, 400)
+    assert len(indice["posts"]) == 350
+
+
+def test_lista_blanca_rechaza_noticias_que_nombran_artista_y_disco():
+    noticia = {"url": "https://rev/2026/12/artista-anuncia-disco/", "titular": "Artista announces Disco", "fecha": "2026-12-01"}
+    resena = {"url": "https://rev/review/artista-disco/", "titular": "Artista – Disco", "fecha": "2026-12-01"}
+    d = [{"id": "1", "artista": "Artista", "titulo": "Disco", "fecha": "2026-12-01"}]
+    assert not es_resena(noticia["titular"], noticia["url"], NO, BLANCA) and es_resena(resena["titular"], resena["url"], NO, BLANCA)
+    assert casar_indice([noticia], d, NO, BLANCA, 3, 120) == {} and "1" in casar_indice([resena], d, NO, BLANCA, 3, 120)
+    assert es_resena(noticia["titular"], noticia["url"], NO, [])          # sin lista blanca, todo lo que no es lista negra vale
+
+
+def test_web_vetada_se_recuerda():
+    d, f = {"id": "1"}, {"id": "rev"}
+    assert pendiente({}, d, f, HOY, 30)
+    cache = {"_vetada|rev": {"fecha": HOY.isoformat()}}
+    assert not pendiente(cache, d, f, HOY, 30, vetada=30)
+    assert pendiente(cache, d, f, HOY + dt.timedelta(days=31), 30, vetada=30)

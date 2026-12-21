@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import re
+import urllib.parse
 from collections import Counter
 
 URL_ENTIDAD = "https://www.wikidata.org/wiki/Special:EntityData/{q}.json"
@@ -154,6 +155,73 @@ def traer(nav, q: str) -> dict | None:
         return ((json.loads(r.texto) or {}).get("entities") or {}).get(q)
     except ValueError:
         return None
+
+
+# ---------------------------------------------------------------- N9.314: Wikidata por SPARQL, en lotes (1 consulta por cientos de artistas)
+URL_SPARQL = "https://query.wikidata.org/sparql"
+# Una fila por Q. `wdt:` ya es la declaración preferida (o las normales si no hay) y nunca una «deprecated»: la misma regla que `_declaraciones`.
+# Lo que NO trae (frente a la entidad completa): miembros (P527 con fechas) y la precisión de las fechas (se toma el año tal cual).
+# El campo que cambia entre artistas con varios valores (p. ej. dos países) es el MENOR por orden alfabético: es determinista, no «el primero».
+_CONSULTA = """SELECT ?q (MAX(?es) AS ?persona) (MIN(YEAR(?d569)) AS ?p569) (MIN(YEAR(?d570)) AS ?p570) (MIN(YEAR(?d571)) AS ?p571)
+ (MIN(YEAR(?d576)) AS ?p576) (MIN(YEAR(?d2031)) AS ?p2031) (MIN(YEAR(?d2032)) AS ?p2032)
+ (MIN(?i495) AS ?pais495) (MIN(?i17) AS ?pais17) (MIN(?i27) AS ?pais27) (MIN(STR(?img)) AS ?imagen) (MIN(?titulo) AS ?enwiki)
+WHERE {
+  VALUES ?q { %s }
+  OPTIONAL { ?q wdt:P31 wd:Q5 . BIND(1 AS ?es) }
+  OPTIONAL { ?q wdt:P569 ?d569 } OPTIONAL { ?q wdt:P570 ?d570 } OPTIONAL { ?q wdt:P571 ?d571 }
+  OPTIONAL { ?q wdt:P576 ?d576 } OPTIONAL { ?q wdt:P2031 ?d2031 } OPTIONAL { ?q wdt:P2032 ?d2032 }
+  OPTIONAL { ?q wdt:P495/wdt:P297 ?i495 } OPTIONAL { ?q wdt:P17/wdt:P297 ?i17 } OPTIONAL { ?q wdt:P27/wdt:P297 ?i27 }
+  OPTIONAL { ?q wdt:P18 ?img }
+  OPTIONAL { ?art schema:about ?q ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?titulo }
+} GROUP BY ?q"""
+
+
+def consulta_lote(qs: list[str]) -> str:
+    return _CONSULTA % " ".join("wd:" + q for q in qs if _Q.match(q or ""))
+
+
+def traer_lote(nav, qs: list[str], url: str = URL_SPARQL) -> dict[str, dict] | None:
+    """Una consulta SPARQL (POST) para todos los `qs` → {Q: fila} con los valores en texto. Por la capa común: ritmo de
+    `peticiones.intervalos.query.wikidata.org`, robots y parada ante un bloqueo (`Bloqueado`/`Prohibido` suben: hay que parar y avisar).
+    None si la consulta falla (tiempo agotado, 5xx, respuesta rara): quien llama puede bajar el tamaño del lote o usar la API por entidad."""
+    qs = [q for q in dict.fromkeys(qs) if _Q.match(q or "")]
+    if not qs:
+        return {}
+    cuerpo = ("query=" + urllib.parse.quote(consulta_lote(qs), safe="")).encode()
+    r = nav.post_json(url, cuerpo, acepta="application/sparql-results+json", tipo="application/x-www-form-urlencoded")
+    if r.estado != 200:
+        return None
+    try:
+        filas = ((json.loads(r.texto) or {}).get("results") or {}).get("bindings") or []
+    except ValueError:
+        return None
+    out: dict[str, dict] = {}
+    for f in filas:
+        q = ((f.get("q") or {}).get("value") or "").rsplit("/", 1)[-1]
+        if _Q.match(q):
+            out[q] = {k: v.get("value") for k, v in f.items() if k != "q" and isinstance(v, dict) and v.get("value") not in (None, "")}
+    return out
+
+
+def _anio_sparql(v) -> str | None:
+    try:
+        n = int(float(v))
+    except (TypeError, ValueError):
+        return None
+    return str(n).zfill(4) if n > 0 else None
+
+
+def campos_sparql(fila: dict) -> dict:
+    """Lo mismo que `campos()` pero de una fila de `traer_lote` (sin `miembros`): {inicio, fin, pais, imagen} + `enwiki` (título del artículo)."""
+    persona = str(fila.get("persona") or "") in ("1", "true")
+    ini = ("p569",) if persona else ("p571", "p2031")
+    fin = ("p570",) if persona else ("p576", "p2032")
+    pais = next((v.upper() for v in (fila.get(k) for k in ("pais495", "pais17", "pais27")) if v and len(v) == 2 and v.isalpha()), None)
+    img = urllib.parse.unquote(fila["imagen"].rsplit("/", 1)[-1]) if fila.get("imagen") else None
+    out = {"inicio": next((a for a in (_anio_sparql(fila.get(k)) for k in ini) if a), None),
+           "fin": next((a for a in (_anio_sparql(fila.get(k)) for k in fin) if a), None),
+           "pais": pais, "imagen": img, "enwiki": fila.get("enwiki")}
+    return {k: v for k, v in out.items() if v}
 
 
 def campos_de(nav, q: str, paises: dict[str, dict]) -> dict:

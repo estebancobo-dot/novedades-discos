@@ -49,6 +49,7 @@ class Item:
     fecha_publicacion: dt.date | None = None
     etiquetas: list[str] = field(default_factory=list)
     frase: str | None = None       # reseñas: primeras frases de la entrada del medio (su extracto en el RSS)
+    mbid: str | None = None        # N9.311: id del release-group de MusicBrainz cuando la fuente (los radares) ya lo trae: se consulta por id, no por nombre
 
 
 @dataclass
@@ -652,7 +653,7 @@ _RX_METADATO = re.compile(r"(?i)^(rating|score|label|release[ds]?(?: date)?|out 
 
 # Cambia este número cuando cambie lo que los lectores sacan de cada entrada: las lecturas guardadas
 # (data/cache/lecturas/) dejan de valer y se vuelven a leer (2: frase de las reseñas).
-VERSION_LECTURA = 4          # 3: portada del RSS (portada_rss); 4: regla "titulo"
+VERSION_LECTURA = 5          # 3: portada del RSS (portada_rss); 4: regla "titulo"; 5: mbid de los radares (N9.311)
 
 _RX_IMG = re.compile(r"""<img[^>]+src=["']([^"']+)["']""", re.I)
 _RX_CUADRADA = re.compile(r"-(\d{3,4})x\1\.(?:jpe?g|png|webp)(?:\?|$)", re.I)

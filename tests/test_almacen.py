@@ -159,7 +159,7 @@ def test_cada_fase_del_pipeline_tiene_contrato_bien_formado():
         assert set(c) == {"lee", "escribe"}, nombre
         for e in c["lee"] + c["escribe"]:
             tipo, _, n = e.partition(":")
-            assert tipo in ("tabla", "cache") and n, (nombre, e)
+            assert tipo in ("tabla", "cache", "fichero") and n, (nombre, e)
             assert tipo != "tabla" or n in almacen.TABLAS, (nombre, e)
 
 

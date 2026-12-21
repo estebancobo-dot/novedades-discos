@@ -889,7 +889,7 @@ requisitos:
   texto: Validación automática del procesamiento
   origen: docs/requisitos.md
   capa: procesos
-  comprobaciones: [descartes_con_resenas, descartes_revisados_sin_publicar]
+  comprobaciones: [descartes_con_resenas, descartes_revisados_sin_publicar, registros_danados]
 - id: P5
   texto: Estudio del estado del arte repetible
   origen: docs/requisitos.md
@@ -1132,11 +1132,23 @@ requisitos:
   comprobaciones:
   - taxonomia_util
 - id: P12
-  texto: 'Los ficheros de datos no se acercan al límite de GitHub: aviso al 70 % de 50 MiB y fallo al 95 % (candidatos.json estaba al 99,85 %)'
+  texto: 'Los ficheros de datos no se acercan al límite de GitHub: aviso al 85 % de 100 MiB y fallo al 95 % (candidatos.json estaba al 99,85 % de 50 MiB; el bloqueo duro es 100 MB)'
   origen: data/tareas.yaml (N9.84, A12), docs/arquitectura.md (N9.81-A hallazgo 7)
   capa: procesos
   comprobaciones:
   - tamano_ficheros
+- id: P40
+  texto: 'El sitio publicado (site/) no se acerca al límite de 1 GB de GitHub Pages: aviso al 85 %, fallo al 95 %'
+  origen: data/tareas.yaml (N9.308), docs/pipeline/carga-2026-12-21/05-salidas.md §3.1
+  capa: procesos
+  comprobaciones:
+  - tamano_sitio
+- id: P41
+  texto: 'Cada disco tiene un identificador propio: los discos y las páginas de disco coinciden (18.091 discos = 18.091 páginas)'
+  origen: data/tareas.yaml (N9.309), docs/pipeline/carga-2026-12-21/05-salidas.md §3.3
+  capa: datos
+  comprobaciones:
+  - ids_unicos
 - id: P13
   texto: 'Las cachés de páginas y lecturas no están en git (127.000 ficheros): viajan en la caché de Actions como un solo fichero comprimido'
   origen: data/tareas.yaml (N9.84, A1), docs/arquitectura.md (N9.81-A hallazgos 1 y 2)
@@ -2063,3 +2075,9 @@ requisitos:
   capa: procesos
   comprobaciones:
   - pruebas_web_que_faltan
+- id: P17
+  texto: 'Cada fuente activa tiene sus términos de uso revisados con fecha (data/terminos.yaml) y lo que un servicio prohíbe publicar (radar_deezer.json) no llega a la web'
+  origen: data/tareas.yaml (N9.322), docs/pipeline/carga-2026-12-21/ea-03-recogida.md
+  capa: fuentes
+  comprobaciones:
+  - terminos_fuentes

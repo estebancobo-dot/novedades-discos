@@ -135,6 +135,15 @@ def descartes_con_resenas(c):
 
 
 @comprobacion
+def registros_danados(c):
+    """N9.81-C-T-C1: cuenta los candidatos que `clasificar` apartó con el motivo «clasificación: registro dañado» (sin artista,
+    título o fecha, o que fallaron al clasificarse). Un disco así no para la carga, pero tampoco debe pasar sin que se vea."""
+    malos = [x for x in c.descartados if x.get("motivo") == "clasificación: registro dañado"]
+    return R("aviso" if malos else "ok", len(malos), f"{len(malos)} registros dañados apartados por clasificar (candidatos con datos rotos)",
+             [f"{x.get('artista')} – {x.get('titulo')}: {str(x.get('error'))[:80]}" for x in malos[:20]])
+
+
+@comprobacion
 def descartes_revisados_sin_publicar(c):
     """Un disco cuyo descarte se revisó a mano y era correcto (data/revision_descartes.csv) no puede estar en la web
     (nació del caso The Darkness – Crock of Hits, un recopilatorio publicado a pesar de la revisión)."""
@@ -256,7 +265,7 @@ def coherencia_fuentes(c):
 
 RUTA_MUESTRA = "data/revision_clasificacion.csv"
 COLUMNAS_MUESTRA = ["id", "artista", "titulo", "subgeneros", "familias", "resultado", "nota", "esperado", "no_esperado",
-                    "familia_esperada", "familia_no_esperada", "fuera", "conjunto", "prediccion", "revision", "revisor"]
+                    "familia_esperada", "familia_no_esperada", "fuera", "conjunto", "prediccion", "revision", "revisor", "esperado_2"]
 _ESPERA = ("esperado", "no_esperado", "familia_esperada", "familia_no_esperada", "fuera")
 _sp = lambda x: set(filter(None, (x or "").split("|")))
 
@@ -375,8 +384,11 @@ def muestra_de_referencia(c):
         nota = (f"; muestra ciega: {prueba['revisadas']} revisadas y {prueba['por_revisar']} por revisar" +
                 ("" if ciega else f" (mide la de calibración hasta llegar a {minimas} revisadas)"))
     des = base["desaparecidos"]
+    ic = wilson(base["bien"], base["revisadas"])        # N9.319: la medida con su intervalo de confianza (solo informa; la puerta sigue con `pct`)
+    c.muestra_ic95 = ic
     return R("ok" if pct >= minimo else "fallo", pct,
-             f"{base['bien']} de {base['revisadas']} discos de {'prueba ciega' if ciega else 'calibración'} exactamente bien; mínimo {minimo} %"
+             f"{base['bien']} de {base['revisadas']} discos de {'prueba ciega' if ciega else 'calibración'} exactamente bien"
+             + (f" (intervalo 95 %: {round(100 * ic[0], 1)}–{round(100 * ic[1], 1)} %)" if ic else "") + f"; mínimo {minimo} %"
              + nota + (f"; {len(des)} desaparecidos aparte (no cuentan como fallo)" if des else ""), base["errores"])
 
 
@@ -485,14 +497,20 @@ def metricas_clasificacion(c):
 def acierto_jerarquico(c):
     """N9.105-2: acierto del subgénero principal y F1 jerárquica (subgénero, grupo, familia) frente a la muestra ciega revisada
     (`clasificacion_metricas.metricas`). Solo informa (severidad `vigila`): el detalle va a `docs/validacion.md`. Sin muestra revisada → sin datos."""
-    from .clasificacion_metricas import arbol_de_taxonomia, casos_desde_filas, metricas
+    from .clasificacion_metricas import arbol_de_taxonomia, casos_desde_filas, doble_pasada, metricas
     casos = casos_desde_filas(leer_muestra(), c.discos)
     if not casos:
         return R("sin_datos", 0, "ninguna fila de la muestra ciega revisada con subgéneros esperados y disco clasificado")
     m = metricas(casos, arbol_de_taxonomia(c.tax_datos))
+    ac = m["principal"]
+    ic = wilson(round(ac["acierto"] * m["casos"]), m["casos"]) if isinstance(ac.get("acierto"), (int, float)) else None
+    m["principal_ic95"] = ic
+    dp = doble_pasada(leer_muestra(), subgeneros_de_taxonomia(c))     # N9.319: kappa entre dos pasadas de revisión (si hay segunda)
+    m["doble_pasada"] = dp
     c.metricas_acierto = m
-    return R("ok", m["casos"], f"{m['casos']} casos: acierto del principal {m['principal']['acierto']}, F1 jerárquica {m['f1_jerarquica']['hF']}, "
-             f"cobertura {m['abstencion']['cobertura']}")
+    return R("ok", m["casos"], f"{m['casos']} casos: acierto del principal {m['principal']['acierto']}"
+             + (f" (intervalo 95 %: {ic[0]}–{ic[1]})" if ic else "") + f", F1 jerárquica {m['f1_jerarquica']['hF']}, "
+             f"cobertura {m['abstencion']['cobertura']}" + (f"; kappa de la doble pasada {dp['kappa']} sobre {dp['filas']} filas" if dp["filas"] else "; sin segunda pasada"))
 
 
 def _id_de_descartado(x: dict) -> str:
@@ -563,9 +581,16 @@ def construir_muestra_ciega(c, total: int | None = None) -> list[dict]:
         nuevas.append(fila(d, False, "descartado: " + m[:120]))
         n_fuera += 1
     resto = [d for d in publicados if d["id"] not in elegidos]
-    rnd.shuffle(resto)
-    while len(ya_prueba) + len(nuevas) < total and resto:
-        nuevas.append(fila(resto.pop()))
+    por_anio = defaultdict(list)                    # N9.319: el resto se reparte por año de salida (a turnos), no solo al azar
+    for d in resto:
+        por_anio[str(d.get("fecha", ""))[:4]].append(d)
+    for lista in por_anio.values():
+        rnd.shuffle(lista)
+    anios = sorted(por_anio)
+    while len(ya_prueba) + len(nuevas) < total and any(por_anio.values()):
+        for a in anios:
+            if por_anio[a] and len(ya_prueba) + len(nuevas) < total:
+                nuevas.append(fila(por_anio[a].pop()))
     return filas + nuevas
 
 
@@ -746,8 +771,8 @@ def ritmo_peticiones(c):
 
 @comprobacion
 def tamano_ficheros(c):
-    """N9.84/A12: ningún fichero de datos se acerca al aviso de GitHub (50 MiB; bloqueo a 100 MiB): aviso al 70 %, fallo al 95 %."""
-    u = {"limite_mib": 50, "aviso_pct": 70, "fallo_pct": 95, **(c.umb.get("tamano_ficheros") or {})}
+    """N9.84/A12, N9.309: ningún fichero de datos se acerca al bloqueo de GitHub (100 MiB): aviso al 85 % (85 MiB), fallo al 95 %. Umbrales en `validacion.tamano_ficheros`."""
+    u = {"limite_mib": 100, "aviso_pct": 85, "fallo_pct": 95, **(c.umb.get("tamano_ficheros") or {})}
     limite = float(u["limite_mib"]) * 1024 * 1024
     grandes = []
     for base in ("data", "site/data", "docs"):
@@ -767,6 +792,35 @@ def tamano_ficheros(c):
           if t / limite * 100 >= float(u["aviso_pct"])]
     estado = "fallo" if peor >= float(u["fallo_pct"]) else "aviso" if peor >= float(u["aviso_pct"]) else "ok"
     return R(estado, round(peor, 1), f"el fichero más grande ocupa el {peor:.0f} % de {u['limite_mib']} MiB (aviso {u['aviso_pct']} %, fallo {u['fallo_pct']} %)", ej)
+
+
+# ---- N9.308 / N9.309 (bloque propio): tamaño del sitio publicado e identificadores únicos
+@comprobacion
+def tamano_sitio(c):
+    """N9.308: GitHub Pages admite un sitio publicado de hasta 1 GB. Mide `site/` y avisa al 85 %, falla al 95 % (umbrales en `validacion.tamano_sitio`)."""
+    u = {"limite_mib": 1024, "aviso_pct": 85, "fallo_pct": 95, **(c.umb.get("tamano_sitio") or {})}
+    total = 0
+    for dirpath, dirs, ficheros in os.walk(ruta("site")):
+        dirs[:] = [d for d in dirs if d not in ("node_modules", ".git")]
+        for f in ficheros:
+            try:
+                total += os.path.getsize(os.path.join(dirpath, f))
+            except OSError:
+                pass
+    if not total:
+        return R("sin_datos", None, "no hay site/ que medir")
+    pct = total / (float(u["limite_mib"]) * 1024 * 1024) * 100
+    estado = "fallo" if pct >= float(u["fallo_pct"]) else "aviso" if pct >= float(u["aviso_pct"]) else "ok"
+    return R(estado, round(pct, 1), f"site/ ocupa {total / 1e6:,.0f} MB, el {pct:.0f} % de {u['limite_mib']} MiB de GitHub Pages (aviso {u['aviso_pct']} %, fallo {u['fallo_pct']} %)")
+
+
+@comprobacion
+@sobre_discos
+def ids_unicos(c):
+    """N9.309: ningún identificador de disco se repite (cada uno es una página `d/<id>`); 18.091 discos tienen que dar 18.091 páginas."""
+    cuenta = Counter(d.get("id") for d in c.discos)
+    repetidos = sorted(k for k, v in cuenta.items() if v > 1)
+    return R("fallo" if repetidos else "ok", len(repetidos), "identificadores de disco repetidos", [f"{k} ×{cuenta[k]}" for k in repetidos])
 
 
 @comprobacion
@@ -858,6 +912,60 @@ def portadas_respetan_bloqueo(c):
     ok = iv >= 1.0 and para
     return R("ok" if ok else "fallo", {"intervalo": iv, "para_ante_bloqueo": para},
              "portadas.intervalo ≥ 1 s y las dos copias paran ante 403/429/503")
+
+
+def terminos_de(fuente: dict, terminos: dict) -> tuple[str, dict | None]:
+    """N9.322: (dominio, términos) de una fuente: la entrada de `dominios` cuyo nombre es el final del dominio de su `web`; si no hay,
+    `por_defecto`. Sin `web` → (\"\", None)."""
+    from urllib.parse import urlparse
+    host = (urlparse(fuente.get("web") or "").hostname or "").lower()
+    if not host:
+        return "", None
+    for dom, t in (terminos.get("dominios") or {}).items():
+        if host == dom or host.endswith("." + dom):
+            return dom, t
+    return "por_defecto", terminos.get("por_defecto")
+
+
+def terminos_pendientes(fuentes: dict, terminos: dict, hoy: dt.date, raiz_site: str | None = None) -> list[str]:
+    """N9.322: problemas del registro de términos (data/terminos.yaml): fuente activa sin términos, sin fecha `revisado` o con la
+    revisión más vieja que `revision_max_dias`; y ficheros `no_publicar` que están en `site/` (la web generada)."""
+    max_dias = int(terminos.get("revision_max_dias", 400))
+    out, vistos = [], set()
+    for i, f in fuentes.items():
+        if f.get("activa", f.get("activo")) is False:
+            continue
+        dom, t = terminos_de(f, terminos)
+        if not t:
+            out.append(f"{i}: sin términos en data/terminos.yaml")
+            continue
+        if dom in vistos:
+            continue
+        vistos.add(dom)
+        try:
+            dias = (hoy - dt.date.fromisoformat(str(t.get("revisado")))).days
+        except ValueError:
+            out.append(f"{dom}: falta la fecha `revisado` (AAAA-MM-DD)")
+            continue
+        if dias > max_dias:
+            out.append(f"{dom}: términos revisados hace {dias} días (máximo {max_dias})")
+    if raiz_site and os.path.isdir(raiz_site):
+        prohibidos = {n for t in (terminos.get("dominios") or {}).values() for n in t.get("no_publicar") or []}
+        for dp, _, ficheros in os.walk(raiz_site):
+            out += [f"{os.path.join(dp, n)}: no debe publicarse (términos del servicio)" for n in ficheros if n in prohibidos]
+    return out
+
+
+@comprobacion
+def terminos_fuentes(c):
+    """N9.322: cada fuente activa tiene sus términos de uso revisados (data/terminos.yaml) y nada de lo que el servicio prohíbe
+    publicar (p. ej. radar_deezer.json) está en la web generada."""
+    p = ruta(c.rutas.get("terminos", "data/terminos.yaml"))
+    if not os.path.exists(p):
+        return R("fallo", None, "falta data/terminos.yaml")
+    mal = terminos_pendientes(c.fuentes, cargar_yaml(p), c.hoy, ruta("site"))
+    n = sum(1 for f in c.fuentes.values() if f.get("activa", f.get("activo")) is not False)
+    return R("fallo" if mal else "ok", n - len(mal), f"{n} fuentes activas; {len(mal)} con problemas de términos", mal)
 
 
 @comprobacion

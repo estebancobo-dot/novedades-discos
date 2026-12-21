@@ -61,12 +61,16 @@ def _dias(fecha: str | None, hoy: dt.date) -> int | None:
         return None
 
 
-def pendiente(cache: dict, d: dict, f: dict, hoy: dt.date, reintento: int, reintento_error: int = 1, sin_buscador: int = 90) -> bool:
+def pendiente(cache: dict, d: dict, f: dict, hoy: dt.date, reintento: int, reintento_error: int = 1, sin_buscador: int = 90,
+              vetada: int = 30) -> bool:
     """¿Hay que preguntar a esta revista por este disco? No si ya está hallada (se repone sin preguntar), ni si se
     preguntó hace menos de `reintento` días (un error de red pasajero, solo `reintento_error`; web sin buscador, `sin_buscador`)."""
     visto = cache.get(f"{d['id']}|{f['id']}")
     sb = _dias((cache.get(f"_sin_buscador|{f['id']}") or {}).get("fecha"), hoy)
     if sb is not None and sb < sin_buscador:
+        return False
+    ve = _dias((cache.get(f"_vetada|{f['id']}") or {}).get("fecha"), hoy)       # N9.321: robots/bloqueo recordado (`vetada_dias`)
+    if ve is not None and ve < vetada:
         return False
     if not visto:
         return True
@@ -78,10 +82,15 @@ def pendiente(cache: dict, d: dict, f: dict, hoy: dt.date, reintento: int, reint
     return dias >= (reintento_error if visto.get("error") else reintento)
 
 
-def es_resena(titular: str, url: str | None, excluir: list[str] | None) -> bool:
+def es_resena(titular: str, url: str | None, excluir: list[str] | None, blanca: list[str] | None = None) -> bool:
     """N9.103-3.7: solo reseñas: el titular o la dirección no encajan con ninguna expresión de `busqueda_inversa.no_es_resena`
-    (entrevistas, noticias de gira, estrenos de sencillos, listas…). Sin expresiones configuradas, todo vale."""
-    return not any(re.search(rx, f"{titular} {url or ''}", re.I) for rx in excluir or [])
+    (entrevistas, noticias de gira, estrenos de sencillos, listas…). Sin expresiones configuradas, todo vale.
+    N9.321: además, si hay lista blanca (`busqueda_inversa.es_resena_blanca`), el titular o la dirección deben encajar con alguna
+    («review» en la dirección…): la lista negra sola dejaba pasar noticias que nombran artista y disco."""
+    texto = f"{titular} {url or ''}"
+    if any(re.search(rx, texto, re.I) for rx in excluir or []):
+        return False
+    return not blanca or any(re.search(rx, texto, re.I) for rx in blanca)
 
 
 def elegir_discos(discos: list[dict], hoy: dt.date, dias_atras: int, dias_adelante: int, maximo: int, fuentes,
@@ -148,6 +157,64 @@ def buscar(nav, host: str, artista: str, titulo: str) -> list[dict]:
         raise SinBuscador(f"http {r.estado}")
     return [{"url": p["link"], "titular": html.unescape(re.sub(r"<[^>]+>", "", (p.get("title") or {}).get("rendered", ""))),
              "fecha": (p.get("date") or "")[:10] or None} for p in json.loads(r.texto)]
+
+
+# ---- N9.321: índice local por revista. Se bajan los posts de la revista (100 por petición, de más antiguo a más nuevo, retomable) y se
+# casan en memoria con TODOS los discos: coste ∝ posts de la revista, no discos × revistas. Mismo ritmo y robots.txt que `Navegador`.
+def _limpio(p: dict) -> dict:
+    return {"url": p["link"], "titular": html.unescape(re.sub(r"<[^>]+>", "", (p.get("title") or {}).get("rendered", ""))),
+            "fecha": (p.get("date") or "")[:10] or None}
+
+
+def actualizar_indice(nav, host: str, indice: dict, hoy: dt.date, desde_dias: int, por_pagina: int = 100, max_paginas: int = 40) -> int:
+    """Añade a `indice` ({«cursor»: fecha-hora del último post, «posts»: [...]}) los posts nuevos de la revista y devuelve las peticiones
+    hechas. Retomable: el cursor avanza con cada página (orden ascendente), así que un corte no pierde nada. Tras `max_paginas` para."""
+    cursor = indice.get("cursor") or f"{(hoy - dt.timedelta(days=desde_dias)).isoformat()}T00:00:00"
+    vistos = {p["url"] for p in indice.setdefault("posts", [])}
+    peticiones = 0
+    for pagina in range(1, max_paginas + 1):
+        r = nav.get(f"{host}/wp-json/wp/v2/posts?per_page={por_pagina}&page={pagina}&orderby=date&order=asc"
+                    f"&after={urllib.parse.quote(cursor)}&_fields=link,title,date")
+        peticiones += 1
+        if r.estado == 400:                                  # WordPress: «página fuera de rango» = no quedan más
+            break
+        if r.estado >= 500 or r.estado == 408:
+            raise ConnectionError(f"http {r.estado}")
+        if r.estado != 200 or not r.texto.lstrip().startswith("["):
+            raise SinBuscador(f"http {r.estado}")
+        lote = json.loads(r.texto)
+        for p in lote:
+            q = _limpio(p)
+            if q["url"] not in vistos:
+                vistos.add(q["url"])
+                indice["posts"].append(q)
+        if lote:
+            indice["cursor"] = (lote[-1].get("date") or cursor)[:19]
+        if len(lote) < por_pagina:
+            break
+    return peticiones
+
+
+def casar_indice(posts: list[dict], discos: list[dict], excluir: list[str] | None, blanca: list[str] | None, titulo_min: int,
+                 tolerancia: int | None) -> dict[str, dict]:
+    """{id del disco: post} con el primer post que es reseña de ese disco. Sin red: un índice de palabras (la menos frecuente del
+    artista) deja pocos candidatos por disco, así que 17.000 discos × 30.000 posts son segundos."""
+    por_palabra: dict[str, list[int]] = {}
+    for i, p in enumerate(posts):
+        for w in set(normalizar(p["titular"]).split()):
+            por_palabra.setdefault(w, []).append(i)
+    out = {}
+    for d in discos:
+        a = normalizar(d.get("artista"))
+        if not a or not d.get("titulo"):
+            continue
+        for i in min((por_palabra.get(w, []) for w in a.split()), key=len):
+            x = posts[i]
+            if es_resena(x["titular"], x["url"], excluir, blanca) and coincide(x["titular"], d["artista"], d["titulo"], titulo_min,
+                                                                              d.get("fecha"), x.get("fecha"), tolerancia):
+                out[d["id"]] = x
+                break
+    return out
 
 
 def _poner(d: dict, f: dict, url: str, fecha: str | None) -> int:
@@ -222,6 +289,11 @@ def main(argv: list[str] | None = None) -> int:
     # los discos con preguntas pendientes se eligen ANTES de reponer (después ya tendrían reseña); lo ya preguntado no ocupa plaza
     deficit = int(cfg.get("min_resenas", 3))          # N9.103-3.7: se busca para todo disco con menos de N reseñas, no solo para los de 0
     no_resena = cfg.get("no_es_resena") or []
+    blanca = cfg.get("es_resena_blanca") or []        # N9.321
+    blanca_de = {f["id"]: (f.get("busqueda_inversa") or {}).get("es_resena_blanca", blanca) for f in fuentes}   # cada revista puede pisarla (`[]` = sin lista blanca)
+    vetada_dias = int(cfg.get("vetada_dias", 30))     # N9.321: una web que prohíbe o bloquea se deja este tiempo sin preguntar
+    cfg_ind = cfg.get("indice") or {}                 # N9.321: modo «indice» o «buscador»; cada revista puede pisarlo
+    dir_ind = ruta(cfg_ind.get("carpeta", "data/cache/indice_revistas"))
     famosos = args.famosos if args.famosos is not None else (int(dirigida["famosos"]) if args.seco and dirigida.get("famosos") else None)
     if famosos:        # N0.30: ejecución dirigida a los discos más mencionados sin reseña (sin ventana de fechas)
         elegidos = elegir_famosos(discos, hoy, famosos, fuentes, cache, int(dirigida.get("min_fuentes", 2)), int(dirigida.get("min_resenas", 1)),
@@ -254,12 +326,57 @@ def main(argv: list[str] | None = None) -> int:
     por_revista = {f["id"]: {"consultas": 0, "aciertos": 0, "errores": 0} for f in fuentes}
     t0 = time.time()
 
+    def por_indice(f: dict, host: str, pr: dict) -> None:
+        """N9.321: baja lo nuevo de la revista a su índice y casa TODOS los discos con déficit (no solo los `elegidos`: casar no gasta red)."""
+        ve = _dias((cache.get(f"_vetada|{f['id']}") or {}).get("fecha"), hoy)
+        sb = _dias((cache.get(f"_sin_buscador|{f['id']}") or {}).get("fecha"), hoy)
+        if (ve is not None and ve < vetada_dias) or (sb is not None and sb < sin_busc):
+            return
+        con_deficit = [d for d in discos if len(d.get("resenas") or []) < deficit and vale(f, d)]
+        if not con_deficit:
+            return
+        p_ind = os.path.join(dir_ind, f"{f['id']}.json")
+        try:
+            indice = json.load(open(p_ind, encoding="utf-8"))
+        except (OSError, ValueError):
+            indice = {}
+        try:
+            n = actualizar_indice(nav, host, indice, hoy, int(cfg_ind.get("desde_dias", 400)), int(cfg_ind.get("por_pagina", 100)),
+                                  int(cfg_ind.get("max_paginas", 40)))
+        except (Prohibido, Bloqueado):
+            cache[f"_vetada|{f['id']}"] = {"fecha": hoy.isoformat()}
+            print(f"  {f['id']}: robots o bloqueo, se deja {vetada_dias} días")
+            return
+        except SinBuscador:
+            cache[f"_sin_buscador|{f['id']}"] = {"fecha": hoy.isoformat()}
+            print(f"  {f['id']}: sin API de WordPress, se deja {sin_busc} días")
+            return
+        except Exception:
+            with candado:
+                est["errores"] += 1
+                pr["errores"] += 1
+            return
+        os.makedirs(dir_ind, exist_ok=True)
+        guardar_json(p_ind, indice, ensure_ascii=False, indent=0)
+        halladas = casar_indice(indice["posts"], con_deficit, no_resena, blanca_de[f["id"]], titulo_min, tolerancia)
+        with candado:
+            est["consultas"] += n
+            pr["consultas"] += n
+            for d in con_deficit:
+                x = halladas.get(d["id"])
+                if x:
+                    cache[f"{d['id']}|{f['id']}"] = {"fecha": hoy.isoformat(), "url": x["url"], "fecha_resena": x["fecha"]}
+                    est["nuevas"] += _poner(d, f, x["url"], x["fecha"])
+                    pr["aciertos"] += 1
+
     def revista(f: dict) -> None:
         """I4: una revista = un hilo (cada web lleva su propio ritmo en `Navegador`); la caché se guarda cada N consultas."""
         host = re.match(r"https?://[^/]+", f["web"]).group(0)
         pr = por_revista[f["id"]]
+        if (f.get("busqueda_inversa") or {}).get("modo", cfg_ind.get("modo", "buscador")) == "indice":
+            return por_indice(f, host, pr)
         for d in elegidos:
-            if not vale(f, d) or not pendiente(cache, d, f, hoy, reintento, r_error, sin_busc):
+            if not vale(f, d) or not pendiente(cache, d, f, hoy, reintento, r_error, sin_busc, vetada_dias):
                 continue
             with candado:
                 if est["consultas"] >= maximo or (max_seg and time.time() - t0 > max_seg):
@@ -271,7 +388,8 @@ def main(argv: list[str] | None = None) -> int:
             try:
                 res = buscar(nav, host, d["artista"], d["titulo"])
             except (Prohibido, Bloqueado):
-                print(f"  {f['id']}: no se pregunta más (robots o bloqueo)")
+                cache[f"_vetada|{f['id']}"] = {"fecha": hoy.isoformat()}      # N9.321: se recuerda, no se vuelve a pedir en `vetada_dias`
+                print(f"  {f['id']}: no se pregunta más (robots o bloqueo), se deja {vetada_dias} días")
                 return
             except SinBuscador:                              # la web no tiene buscador: se anota la web, no cada disco
                 cache[f"_sin_buscador|{f['id']}"] = {"fecha": hoy.isoformat()}
@@ -283,7 +401,7 @@ def main(argv: list[str] | None = None) -> int:
                     est["errores"] += 1
                     pr["errores"] += 1
                 continue
-            hallada = next((x for x in res if es_resena(x["titular"], x["url"], no_resena) and coincide(x["titular"], d["artista"], d["titulo"], titulo_min, d.get("fecha"), x.get("fecha"), tolerancia)), None)
+            hallada = next((x for x in res if es_resena(x["titular"], x["url"], no_resena, blanca_de[f["id"]]) and coincide(x["titular"], d["artista"], d["titulo"], titulo_min, d.get("fecha"), x.get("fecha"), tolerancia)), None)
             cache[clave] = {"fecha": hoy.isoformat(), "url": hallada["url"] if hallada else None,
                             "fecha_resena": hallada["fecha"] if hallada else None}
             if hallada:

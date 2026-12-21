@@ -122,8 +122,30 @@ def _m4(c: sqlite3.Connection) -> None:
               "PRIMARY KEY (ejecucion, tipo, clave)) WITHOUT ROWID, STRICT")
 
 
-MIGRACIONES: list[Callable[[sqlite3.Connection], None]] = [_m1, _m2, _m3, _m4]
+def _m5(c: sqlite3.Connection) -> None:
+    """N9.325: tabla genérica `entidad` (tipo, clave, mes, json) para entidades nuevas declaradas en data/entidades.yaml (p. ej. sellos). Solo AÑADE:
+    no toca las tablas de discos. Una entidad que necesite columnas propias llegará con una migración numerada nueva."""
+    c.execute("CREATE TABLE entidad (tipo TEXT NOT NULL, clave TEXT NOT NULL, mes TEXT NOT NULL, json TEXT NOT NULL, "
+              "PRIMARY KEY (tipo, clave)) WITHOUT ROWID, STRICT")
+    c.execute("CREATE INDEX entidad_mes ON entidad(tipo, mes)")
+
+
+MIGRACIONES: list[Callable[[sqlite3.Connection], None]] = [_m1, _m2, _m3, _m4, _m5]
 VERSION = len(MIGRACIONES)
+
+
+def entidades_declaradas(rel: str = "data/entidades.yaml") -> dict:
+    """N9.325: entidades declaradas (nombre → definición). Sin fichero, ninguna. Se exige que cada una tenga `clave` y `carpeta` y que no choque con las tablas fijas."""
+    try:
+        d = (cargar_yaml(rel) or {}).get("entidades") or {}
+    except FileNotFoundError:
+        return {}
+    for n, e in d.items():
+        if not isinstance(e, dict) or not e.get("clave") or not e.get("carpeta"):
+            raise ValueError(f"entidad {n}: falta `clave` o `carpeta` en {rel}")
+        if n in TABLAS:
+            raise ValueError(f"entidad {n}: el nombre ya es una tabla del núcleo")
+    return d
 
 
 def ruta_por_defecto() -> str:
@@ -205,6 +227,38 @@ class Almacen:
 
     def _tx(self):
         return _Tx(self.c, self.cerrojo)
+
+    # ---- entidades genéricas (N9.325)
+    def _tipo_entidad(self, tipo: str, declaradas: dict | None = None) -> dict:
+        d = entidades_declaradas() if declaradas is None else declaradas
+        if tipo not in d:
+            raise ValueError(f"entidad no declarada en data/entidades.yaml: {tipo} (valen {sorted(d)})")
+        return d[tipo]
+
+    def escribir_entidad(self, tipo: str, filas: Iterable, declaradas: dict | None = None) -> int:
+        """Sustituye TODOS los registros del tipo por `filas` (una transacción: o todo o nada). La clave de cada registro es el campo
+        que declara la entidad (`clave`); un registro sin clave o repetido es un error, no se guarda a medias. Devuelve cuántos guardó."""
+        campo = self._tipo_entidad(tipo, declaradas).get("clave") or "id"
+        vistos, nuevas = set(), []
+        for f in filas:
+            k = _texto(f.get(campo) if isinstance(f, dict) else None)
+            if not k or k in vistos:
+                raise ValueError(f"entidad {tipo}: registro sin «{campo}» o repetido ({k!r})")
+            vistos.add(k)
+            nuevas.append((tipo, k, mes_de(f), _dumps(f)))
+        with self._tx():
+            self.c.execute("DELETE FROM entidad WHERE tipo=?", (tipo,))
+            self.c.executemany("INSERT INTO entidad(tipo, clave, mes, json) VALUES (?,?,?,?)", nuevas)
+        return len(nuevas)
+
+    def leer_entidad(self, tipo: str, declaradas: dict | None = None) -> list:
+        self._tipo_entidad(tipo, declaradas)
+        with self.cerrojo:
+            filas = self.c.execute("SELECT json FROM entidad WHERE tipo=? ORDER BY clave", (tipo,)).fetchall()
+        return [json.loads(j) for (j,) in filas]
+
+    def contar_entidad(self, tipo: str) -> int:
+        return self.c.execute("SELECT COUNT(*) FROM entidad WHERE tipo=?", (tipo,)).fetchone()[0]
 
     # ---- tablas de registros
     def _tabla(self, t: str) -> str:
@@ -399,6 +453,8 @@ class Almacen:
             return self.contar(nombre) > 0
         if tipo == "cache":
             return self.cache_contar(nombre) > 0
+        if tipo == "fichero":                       # N9.301: un fichero de data/ (lo sube el punto de control); no vive en el almacén
+            return True
         raise ValueError(f"elemento de contrato desconocido: {elemento!r} (usa tabla:<nombre> o cache:<espacio>)")
 
     def _contrato(self, fase: str) -> dict:

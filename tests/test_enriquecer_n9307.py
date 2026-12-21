@@ -1,0 +1,123 @@
+"""N9.307: enriquecer y Bandcamp no pierden trabajo ni se atascan.
+Vaciado en SIGTERM, un disco que falla no tira la fase, candidatos cada N discos, TheAudioDB «0» se refresca,
+Discogs a 1,1 s solo con token, Bandcamp sin gastar tope con la caché y con caducidad en errores pasajeros."""
+import datetime as dt
+import json
+
+from scraper import enriquecer as E
+from scraper.bandcamp import Bandcamp
+from scraper.http import Respuesta
+
+
+class Resp:
+    def __init__(self, estado=200, texto="", desde_cache=False):
+        self.estado, self.texto, self.desde_cache, self.url = estado, texto, desde_cache, "u"
+
+
+class Nav:
+    def __init__(self, f):
+        self.f, self.urls, self.intervalos = f, [], {"api.discogs.com": 2.5}
+
+    def get(self, url, usar_cache=True, acepta=None):
+        self.urls.append(url)
+        v = self.f(url)
+        if isinstance(v, Exception):
+            raise v
+        return v
+
+
+# ------------------------------------------------------------------ enriquecer.main de punta a punta (sin red)
+class Rota(dict):
+    def get(self, k, *a):
+        if k == "mbid_artistas":
+            raise ValueError("fecha rota")
+        return super().get(k, *a)
+
+
+def _main(tmp_path, monkeypatch, n_discos=5, cada=2):
+    cfg = E.cargar_config()
+    cfg["rutas"] = dict(cfg["rutas"], cache_etiquetas_extra=str(tmp_path / "extra.json"), estado_fuentes=str(tmp_path / "estado.json"))
+    ee = cfg["enriquecimiento"]["etiquetas_extra"]
+    for s in ("deezer", "wikidata", "discogs", "lastfm", "theaudiodb", "itunes"):
+        ee[s] = {"activo": False}
+    ee["tidal"] = {"comprobar": False}
+    ee["guardar_candidatos_cada"] = cada
+    cfg["enriquecimiento"]["resenas_agregadores"] = []
+    monkeypatch.setattr(E, "cargar_config", lambda: cfg)
+    monkeypatch.setattr(E, "ruta", lambda r: r if r.startswith("/") else E.os.path.join(E.RAIZ, r))
+    monkeypatch.setattr(E, "Navegador", lambda c, r: Nav(lambda u: Resp(404)))
+    monkeypatch.setattr(E.cache_almacen, "musicbrainz", lambda c: {})
+    candidatos = [{"artista": f"A{i}", "titulo": f"T{i}", "subgeneros": []} for i in range(n_discos)]
+    candidatos[1] = Rota(candidatos[1])
+    escrituras, vaciadores = [], []
+    monkeypatch.setattr(E.datos_io, "preparar", lambda c, f: None)
+    monkeypatch.setattr(E.datos_io, "leer", lambda c, t: candidatos)
+    monkeypatch.setattr(E.datos_io, "escribir", lambda c, t, filas: escrituras.append(len(list(filas))))
+    monkeypatch.setattr(E.datos_io, "terminar", lambda c, f: None)
+    monkeypatch.setattr(E, "registrar", lambda f: vaciadores.append(f))
+    E.main()
+    return escrituras, vaciadores, json.loads((tmp_path / "estado.json").read_text())
+
+
+def test_main_vacia_en_sigterm_aparta_el_disco_roto_y_escribe_candidatos_por_bloques(tmp_path, monkeypatch):
+    escrituras, vaciadores, estado = _main(tmp_path, monkeypatch)
+    assert len(vaciadores) == 1 and vaciadores[0].__name__ == "guardar"          # SIGTERM vacía la caché de etiquetas extra
+    assert len(escrituras) == 3                                                   # 5 discos, bloques de 2: 2 puntos de control + la escritura final
+    ee = estado["etiquetas_extra"]
+    assert ee["discos_con_error"] == 1 and "ValueError" in ee["errores_disco"][0]["motivo"] and "A1" in ee["errores_disco"][0]["disco"]
+
+
+# ------------------------------------------------------------------ TheAudioDB «0» y Discogs con token
+def test_theaudiodb_entrada_antigua_sin_fecha_se_vuelve_a_pedir_y_se_fecha(tmp_path):
+    p = tmp_path / "c.json"
+    p.write_text(json.dumps({"tadb:banda x": ["Blues"]}))
+    ex = E.Extras(Nav(lambda u: Resp(200, json.dumps({"artists": [{"strArtist": "Banda X", "strGenre": "Rock"}]}))), {"theaudiodb": {}}, str(p))
+    assert ex.theaudiodb("Banda X") == ["Rock"] and len(ex.nav.urls) == 1
+    assert ex.tadb_fecha("Banda X") == dt.date.today().isoformat()
+
+
+def test_theaudiodb_fecha_rota_no_tumba_y_peticion_fallida_conserva_lo_anterior(tmp_path):
+    p = tmp_path / "c.json"
+    p.write_text(json.dumps({"tadb:banda x": {"v": ["Blues"], "f": "ayer"}}))
+    ex = E.Extras(Nav(lambda u: Resp(500)), {"theaudiodb": {}}, str(p))
+    assert ex.theaudiodb("Banda X") == ["Blues"]
+
+
+def test_discogs_a_1_1_s_solo_con_token(monkeypatch):
+    cfg = {"discogs": {"variable_token": "DISCOGS_TOKEN", "intervalo_con_token": 1.1}}
+    nav = Nav(lambda u: None)
+    monkeypatch.delenv("DISCOGS_TOKEN", raising=False)
+    assert E.aplicar_intervalo_con_clave(nav, cfg) is None and nav.intervalos["api.discogs.com"] == 2.5
+    monkeypatch.setenv("DISCOGS_TOKEN", "x")
+    assert E.aplicar_intervalo_con_clave(nav, cfg) == 1.1 and nav.intervalos["api.discogs.com"] == 1.1
+    assert E.aplicar_intervalo_con_clave(Nav(None), {"discogs": {"variable_token": "DISCOGS_TOKEN"}}) is None     # sin ajuste en config: nada
+
+
+# ------------------------------------------------------------------ Bandcamp
+LD = '<script type="application/ld+json">{"name": "T", "numTracks": 3, "keywords": "folk"}</script>'
+URL = "https://a.bandcamp.com/album/t"
+
+
+def test_bandcamp_las_lecturas_de_cache_no_gastan_el_tope(tmp_path):
+    bc = Bandcamp(Nav(lambda u: Resp(200, LD, desde_cache=True)), str(tmp_path / "b.json"), maximo=1)
+    for i in range(4):
+        assert bc.disco("T", f"https://a.bandcamp.com/album/t{i}", None)["pistas"] == 3
+    assert bc.abiertas == 0
+    bc2 = Bandcamp(Nav(lambda u: Resp(200, LD)), str(tmp_path / "b2.json"), maximo=1)
+    bc2.disco("T", URL, None)
+    assert bc2.abiertas == 1 and bc2.disco("U", URL + "2", None) is None          # las de red sí cuentan
+
+
+def test_bandcamp_error_pasajero_caduca_y_el_404_es_definitivo(tmp_path):
+    respuestas = [Resp(500)]
+    bc = Bandcamp(Nav(lambda u: respuestas[0]), str(tmp_path / "b.json"), reintento_error_dias=30)
+    assert bc.disco("T", URL, None) is None and "_no" in bc.cache[URL]            # apuntado con fecha, no como «no existe»
+    respuestas[0] = Resp(200, LD)
+    assert bc.disco("T", URL, None) is None and len(bc.nav.urls) == 1             # aún no toca reintentar
+    bc.cache[URL]["_no"] = (dt.date.today() - dt.timedelta(days=31)).isoformat()   # caducó
+    assert bc.disco("T", URL, None)["pistas"] == 3 and len(bc.nav.urls) == 2
+    bc404 = Bandcamp(Nav(lambda u: Resp(404)), str(tmp_path / "c.json"))
+    assert bc404.disco("T", URL, None) is None and bc404.cache[URL] == {}          # 404: definitivo, como antes
+    bcc = Bandcamp(Nav(lambda u: ConnectionError("timeout")), str(tmp_path / "d.json"))
+    bcc.disco("T", URL, None)
+    assert "_no" in bcc.cache[URL]

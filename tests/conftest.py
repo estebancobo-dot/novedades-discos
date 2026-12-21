@@ -50,3 +50,33 @@ def excepciones():
     return {"bloqueado": Bloqueado("web.example: verificación anti-bots"),
             "prohibido": Prohibido("robots.txt no permite"),
             "conexion": ConnectionError("web.example: Timeout")}
+
+
+# --- N9.305: ninguna prueba escribe en data/, site/ ni docs/ reales -------------------------------------------------
+_FOTO: dict = {}
+
+
+def pytest_sessionstart(session):
+    if hasattr(session.config, "workerinput"):          # con xdist solo vigila el proceso principal
+        return
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import guardia_datos
+    _FOTO.update(guardia_datos.foto(RAIZ))
+
+
+def pytest_sessionfinish(session, exitstatus):
+    if hasattr(session.config, "workerinput") or not _FOTO:
+        return
+    import guardia_datos
+    cambiados = guardia_datos.diferencias(_FOTO, guardia_datos.foto(RAIZ))
+    if cambiados:
+        print("\nN9.305: las pruebas han modificado ficheros versionados (usa tmp_path y rutas temporales):\n  " + "\n  ".join(cambiados[:30]))
+        session.exitstatus = 1
+
+
+@pytest.fixture
+def raiz_temporal(tmp_path, monkeypatch):
+    """Opcional: carpeta raíz vacía para pruebas que escriben (scraper.config.ruta apunta a ella)."""
+    from scraper import config
+    monkeypatch.setattr(config, "RAIZ", str(tmp_path))
+    return tmp_path
