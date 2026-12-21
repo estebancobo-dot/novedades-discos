@@ -516,6 +516,29 @@ def depurar_guardados(config) -> int:
     return len(fuera)
 
 
+MOTIVO_DAÑADO = "clasificación: registro dañado"
+
+
+def _registro_dañado(d, error: str) -> dict:
+    """Entrada de `descartados` para un candidato roto (con d.get: puede faltar cualquier clave)."""
+    d = d if isinstance(d, dict) else {}
+    return {"artista": str(d.get("artista")), "titulo": str(d.get("titulo")), "motivo": MOTIVO_DAÑADO,
+            "fuentes": [x.get("id") for x in d.get("fuentes") or [] if isinstance(x, dict)] if isinstance(d.get("fuentes"), list) else [],
+            "fecha": str(d.get("fecha") or ""), "error": error}
+
+
+def _apartar_dañados(discos: list) -> tuple[list, list]:
+    """(discos íntegros, descartados «registro dañado»): sin artista, título o fecha de texto, o con `fuentes` que no es una lista."""
+    buenos, malos = [], []
+    for d in discos:
+        falta = [k for k in ("artista", "titulo", "fecha") if not isinstance(d, dict) or not isinstance(d.get(k), str) or not d.get(k)] \
+            if isinstance(d, dict) else ["registro"]
+        if isinstance(d, dict) and not isinstance(d.get("fuentes", []), list):
+            falta.append("fuentes")
+        (malos if falta else buenos).append(_registro_dañado(d, "falta o no es válido: " + ", ".join(falta)) if falta else d)
+    return buenos, malos
+
+
 def main():
     config = cargar_config()
     rutas = config["rutas"]
@@ -548,6 +571,10 @@ def main():
     discos_prev = datos_io.leer(config, "disco", []) if prev_c.get("candidatos") == _sha(datos_io.huella(config, "candidato")) else None
     discos = datos_io.leer(config, "candidato")
     descartados = [x for x in datos_io.leer(config, "descartado") if not x["motivo"].startswith("clasificación:")]
+    # N9.81-C-T-C1: un candidato sin artista, título o fecha (o con fuentes rotas) no puede parar la fase en la consolidación:
+    # se aparta ya con su motivo y el resto sigue.
+    discos, danados = _apartar_dañados(discos)
+    descartados += danados
 
     # Consolidación: unir duplicados que la recogida dejó separados y apartar lo que no es un
     # disco nuevo de un artista (recopilatorios, bandas sonoras, deluxe...). Ver scraper/consolidar.py
@@ -562,11 +589,11 @@ def main():
     max_no_latino = float(max_no_latino) if max_no_latino is not None else None
     for i, d in enumerate(discos):
         motivo = ampliadas.get(i) or motivo_no_nuevo(d, cons)
-        if not motivo and max_no_latino is not None and fraccion_no_latina(f"{d['artista']} {d['titulo']}") > max_no_latino:
+        if not motivo and max_no_latino is not None and fraccion_no_latina(f"{d.get('artista')} {d.get('titulo')}") > max_no_latino:
             motivo = "alfabeto no latino (no es un disco en inglés)"       # N9.107: también aquí, para limpiar lo que ya estaba guardado
         if motivo:
-            descartados.append({"artista": d["artista"], "titulo": d["titulo"], "motivo": "clasificación: " + motivo,
-                                "fuentes": [x["id"] for x in d["fuentes"]], "fecha": d["fecha"]})
+            descartados.append({"artista": d.get("artista"), "titulo": d.get("titulo"), "motivo": "clasificación: " + motivo,
+                                "fuentes": [x.get("id") for x in d.get("fuentes") or [] if isinstance(x, dict)], "fecha": d.get("fecha")})
         else:
             nuevos.append(d)
     discos = nuevos
@@ -631,9 +658,7 @@ def main():
         try:
             procesar(d)
         except Exception as e:          # T-C1: un disco dañado no para la fase; se aparta con su motivo
-            descartados.append({"artista": str(d.get("artista")), "titulo": str(d.get("titulo")), "motivo": "clasificación: registro dañado",
-                                "fuentes": [x.get("id") for x in d.get("fuentes") or [] if isinstance(x, dict)], "fecha": str(d.get("fecha") or ""),
-                                "error": f"{type(e).__name__}: {e}"})
+            descartados.append(_registro_dañado(d, f"{type(e).__name__}: {e}"))
 
     hoy = dt.date.today().isoformat()
     for n, veces in desconocidas.items():
@@ -664,7 +689,8 @@ def main():
         print(f"Segunda pasada: {cambian} discos cambian de subgénero")
     pend = sum(1 for v in mapeo.values() if v["subgenero"] == "pendiente")
     con = sum(1 for d in quedan if d["subgeneros"])
-    print(f"Discos: {len(quedan)} · con subgénero: {con} · etiquetas pendientes de mapear: {pend}")
+    n_dan = sum(1 for x in descartados if x["motivo"] == MOTIVO_DAÑADO)
+    print(f"Discos: {len(quedan)} · con subgénero: {con} · etiquetas pendientes de mapear: {pend} · registros dañados apartados: {n_dan}")
     if quedan:
         datos_io.terminar(config, "clasificar")   # N9.102-P4: contrato (debe haber discos en el almacén)
     else:                                         # 0 discos no es un fallo del almacén (pruebas con un solo registro dañado); lo vigilan humo y validar

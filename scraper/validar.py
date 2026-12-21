@@ -135,6 +135,15 @@ def descartes_con_resenas(c):
 
 
 @comprobacion
+def registros_danados(c):
+    """N9.81-C-T-C1: cuenta los candidatos que `clasificar` apartó con el motivo «clasificación: registro dañado» (sin artista,
+    título o fecha, o que fallaron al clasificarse). Un disco así no para la carga, pero tampoco debe pasar sin que se vea."""
+    malos = [x for x in c.descartados if x.get("motivo") == "clasificación: registro dañado"]
+    return R("aviso" if malos else "ok", len(malos), f"{len(malos)} registros dañados apartados por clasificar (candidatos con datos rotos)",
+             [f"{x.get('artista')} – {x.get('titulo')}: {str(x.get('error'))[:80]}" for x in malos[:20]])
+
+
+@comprobacion
 def descartes_revisados_sin_publicar(c):
     """Un disco cuyo descarte se revisó a mano y era correcto (data/revision_descartes.csv) no puede estar en la web
     (nació del caso The Darkness – Crock of Hits, un recopilatorio publicado a pesar de la revisión)."""
