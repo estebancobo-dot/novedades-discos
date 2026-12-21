@@ -2619,6 +2619,19 @@ for (const [ancho, tope] of [[412, 0.06], [1280, 0.03]]) {
   comprobar(iD >= 0 && (iA === -1 || iD < iA), `N9.75: al abrir una ficha el detalle se pide antes que el año (orden: ${orden.join(' → ') || 'sin peticiones'})`, 'X101');
   await ctx.close();
 }
+// X286 y X287 (N9.482): bajar por la lista no baja el año entero por detrás; «Lo mejor» sale de su fichero de 100 y da lo mismo que con el año entero
+{
+  const ctx = await ctxN9(412); const p = await ctx.newPage(); const pet = [];
+  p.on('request', r => { const m = r.url().match(/\/data\/((?:anio|top)\/[^?]*)$/); if (m) pet.push(m[1]); });
+  await listoN9(p); await p.mouse.wheel(0, 1500); await p.waitForTimeout(4500);
+  comprobar(!pet.length, `N9.482: bajar por la lista no pide años enteros (${pet.join(', ') || 'ninguno'})`, 'X286');
+  await listoN9(p, '?orden=mejor'); await p.waitForSelector('.ranking-lista li', { timeout: 20000 });
+  const orden = () => p.evaluate(() => [...document.querySelectorAll('.ranking-lista [data-id], .ranking-lista [data-abrir]')].map(x => x.dataset.id || x.dataset.abrir).join());
+  const sinAnio = !pet.some(x => x.startsWith('anio/')), corto = await orden();
+  await p.evaluate(async () => { await cargarAnios([String(estado.anio)]); pintar(); }); const largo = await orden();
+  comprobar(sinAnio && pet.some(x => x.startsWith('top/')) && corto.length > 0 && corto === largo, `N9.482: «Lo mejor» pide ${pet.filter(x => /^top/.test(x)).join(', ')} y no el año; su orden es el mismo que con el año entero (${corto.split(',').length} discos)`, 'X287');
+  await ctx.close();
+}
 // X161 (N9.102-4.5): abrir una ficha = 1 petición a data/d/<id>.json (≤ 6 KB comprimidos) que ya trae «Parecidos» y «Más de este artista» con portada; sin trozos de mes ni años
 {
   const ctx = await ctxN9(412); const p = await ctx.newPage(); const pet = [];

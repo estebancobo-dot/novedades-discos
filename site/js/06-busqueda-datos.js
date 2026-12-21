@@ -292,6 +292,17 @@ function cargarAnios(anios) {
     }).catch(() => { ANIOS.delete(a); FALLO_COMPLETO = true; }));         // sin él, se sigue con lo que hay
   return Promise.all(faltan.map(a => ANIOS.get(a)));
 }
+// N9.482: «Lo mejor» de un año sin más filtros que la familia son 100 discos ya elegidos (data/top/<año>-<familia>.json, ~10 KB): no hace falta el año entero.
+// Por mes, por semana, uno por artista, con otros filtros o con el panel abierto (cuenta todo el año) se pide el año, como siempre.
+const TOP_LISTO = new Set(); let TOP_FALLA = false;
+const claveTop = () => estado.anio + "-" + estado.familia;
+const bastaTop = () => estado.orden === "mejor" && !!DATOS.top_por_anio && !TOP_FALLA && DATOS.mejores?.[estado.anio]?.tipo === "discos" && estado.periodo === "anio" && !estado.unoPorArtista
+  && !estado.artista && !estado.q && !estado.sello && !estado.milista && !estado.notaMin && !estado.conResenas && !estado.misArtistas && !estado.pais && !estado.medio && !estado.subs.size
+  && !estado.destacados && $("#panel").hidden;
+function cargarTop(k) {
+  return fetch(`data/top/${k}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(ds => { mezclarDiscos(ds, true); TOP_LISTO.add(k); }).catch(() => { TOP_FALLA = true; });      // sin él, el camino de siempre
+}
 const cargarCompleto = () => COMPLETO ? Promise.resolve() : Promise.all([cargarInicio(), cargarAnios(todosLosAnios())]);
 // lo reciente: este año y los siguientes (próximos); lo que suele hacer falta al empezar a usar la página
 // N9.75: con conexión lenta (3G o menos) o ahorro de datos no se bajan años enteros (722 KB) «por si acaso»: se pide solo lo que lo visible necesita
@@ -354,6 +365,7 @@ function cargarDiscosArtista(nombre) {
 function necesitaCompleto() {
   if (artistaLocal()) return false;
   if (INICIO_PENDIENTE) return true;
+  if (bastaTop()) return !anioCargado(String(estado.anio)) && !TOP_LISTO.has(claveTop());
   if (RESTO_PENDIENTE && pideResto()) return true;
   return !COMPLETO && !FALLO_COMPLETO && aniosNecesarios().some(a => !anioCargado(a));
 }
@@ -413,7 +425,7 @@ function actualizar() {
     return;
   }
   if (necesitaCompleto()) {          // lo pedido está fuera del índice de inicio: se pinta cuando llega el completo (U10)
-    const carga = Promise.all([cargarInicio(), cargarAnios(aniosNecesarios())]);
+    const carga = Promise.all([cargarInicio(), bastaTop() ? cargarTop(claveTop()) : cargarAnios(aniosNecesarios())]);
     if (listaParcialValida()) {      // N9.124: «Todas», un año…: lo primero que se ve ya está cargado (lo reciente); los años viejos llegan detrás y no mueven nada
       escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); pintar(); contarFiltros();
       if (!$("#panel").hidden) pintarPanel();

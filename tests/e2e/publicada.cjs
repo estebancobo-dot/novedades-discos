@@ -40,13 +40,14 @@ const PARTES = {
     di('N9.103-6.6', !p.datos.some(r => r.u.endsWith('/data/discos.json')), 'no se pide el índice entero (discos.json)');
     p.datos.length = 0;
     for (let k = 0; k < 3; k++) { await p.evaluate(() => scrollBy(0, innerHeight * 2)); await p.waitForTimeout(400); }
-    di('N9.75', kb(p) <= MAX.primerScrollKB, `el primer scroll pide ${kb(p)} KB de datos`);
+    await p.waitForTimeout(4500);       // N9.482: lo que se pedía de más llegaba 1,5 s o más después del scroll; una medida corta no lo veía
+    di('N9.75', kb(p) <= MAX.primerScrollKB, `bajar por la lista pide ${kb(p)} KB de datos ${p.datos.map(r => r.u.split('/').pop()).join(', ')}`);
     await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(500);
     const cdp = await p.context().newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });      // un móvil modesto
     p.datos.length = 0; await p.evaluate(() => { window.__lt.length = 0; document.querySelector('.tarjeta').click(); });
     await p.waitForFunction(() => document.querySelector('#ficha')?.open, null, { timeout: 10000 }); await p.waitForTimeout(3000);
     const larga = await p.evaluate(() => Math.max(0, ...window.__lt)); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
-    di('N9.80', p.datos.length > 0 && kb(p) <= MAX.fichaKB && !p.datos.some(r => /\/data\/anio\//.test(r.u)), `abrir una ficha pide ${kb(p)} KB (${p.datos.length} ficheros) y no el año entero`);
+    di('N9.80', p.datos.length > 0 && kb(p) <= MAX.fichaKB && !p.datos.some(r => /\/data\/anio\//.test(r.u)), `abrir una ficha pide ${kb(p)} KB (${p.datos.length} ficheros) y no el año entero ${p.datos.map(r => r.u.split("/data/")[1] + " " + Math.round(r.b / 1024) + " KB").join(", ")}`);
     di('N9.76', larga <= MAX.tareaLarga, `abrir una ficha con el procesador ×4 más lento: tarea más larga ${larga} ms`);
     const letra = await letraPequena(p, '#ficha', MAX.letra);
     // N9.29: de las primeras fichas con reseñas, la primera con datos de escuchas marca una sola canción como la más escuchada
