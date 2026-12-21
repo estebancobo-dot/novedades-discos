@@ -31,6 +31,7 @@ from .cache_almacen import registro_guardado
 from .config import RAIZ, cargar_config, ruta
 from .http import Bloqueado, Navegador, Prohibido, guardar_json
 from .musicbrainz import url_ficha
+from .punto_control import registrar, registrar_guardado     # N9.301: si paran la fase a mitad (SIGTERM), se guarda lo que hay en memoria
 
 API_MB = "https://musicbrainz.org/ws/2/"
 
@@ -383,6 +384,7 @@ def parecidos_artistas(config: dict, discos: list[dict], nav: Navegador) -> dict
     cfg = (config.get("artistas") or {}).get("parecidos") or {}
     p = ruta(config["rutas"].get("parecidos_artistas", "data/parecidos_artistas.json"))
     datos = _leer_json(p, {})
+    registrar_guardado(p, datos)
     if not cfg.get("activo", True):
         return datos
     hoy = dt.date.today()
@@ -391,6 +393,7 @@ def parecidos_artistas(config: dict, discos: list[dict], nav: Navegador) -> dict
     pendientes = sorted((m for m in mbids if m not in datos or datos[m].get("f", "") < limite), key=lambda m: datos.get(m, {}).get("f", ""))
     url = cfg.get("url", "https://labs.api.listenbrainz.org/similar-artists/json")
     hechos = 0
+    cada = int(cfg.get("guardar_cada", 200))
     for m in pendientes[:int(cfg.get("maximo", 600))]:
         try:
             r = _json_lb(nav, f"{url}?artist_mbids={m}&algorithm={cfg['algoritmo']}")
@@ -403,6 +406,8 @@ def parecidos_artistas(config: dict, discos: list[dict], nav: Navegador) -> dict
         datos[m] = {"f": hoy.isoformat(), "p": [{"m": x["artist_mbid"], "n": x["name"]} for x in (r or [])[:int(cfg.get("guardar", 12))]
                                                  if x.get("artist_mbid") and x.get("name")]}
         hechos += 1
+        if cada and hechos % cada == 0:                  # N9.301: el bucle dura ~50 min; el punto de control periódico sube lo que haya en disco
+            guardar_json(p, datos, ensure_ascii=False, indent=0, sort_keys=True)
     guardar_json(p, datos, ensure_ascii=False, indent=0, sort_keys=True)
     print(f"parecidos: {hechos} artistas consultados ahora · {sum(1 for v in datos.values() if v.get('p'))} con parecidos de {len(mbids)}")
     return datos
@@ -414,6 +419,7 @@ def _discografias(cfg: dict, R: dict, discos: list[dict], nav: Navegador) -> str
     tax = _taxonomia(R)
     p_cache = ruta(R.get("cache_artistas", "data/cache/artistas.json"))
     cache = _leer_json(p_cache, {})
+    registrar_guardado(p_cache, cache)
     tipos = cfg.get("tipos_discografia") or ["Album", "EP"]
     refrescar = int(cfg.get("refrescar_discografia_dias", 60))
     maximo = int(cfg.get("max_consultas", 4000))
@@ -538,6 +544,7 @@ def biografias(config: dict, cache_artistas: dict, nav: Navegador) -> str | None
         return None
     p = ruta(config["rutas"].get("cache_bio_artistas", "data/cache/bio_artistas.json"))
     cache = _leer_json(p, {})
+    registrar_guardado(p, cache)
     hoy = dt.date.today()
     refrescar, reintento = int(cfg.get("refrescar_dias", 180)), int(cfg.get("reintento_dias", 30))
     reparto = int(cfg.get("reparto_caducidad_dias", 30))
@@ -647,6 +654,7 @@ def resolver_nombres(config: dict, discos: list[dict], nav: Navegador) -> tuple[
     cfg = (config.get("artistas") or {}).get("resolver_nombres") or {}
     p = ruta(config["rutas"].get("cache_artistas_busqueda", "data/cache/artistas_busqueda.json"))
     cache = _leer_json(p, {})
+    registrar_guardado(p, cache)
     bloqueo = None
     if cfg.get("activo", True):
         hoy = dt.date.today()
@@ -792,6 +800,8 @@ def _popularidad(cfg: dict, R: dict, discos: list[dict], nav: Navegador) -> str 
     p_pop = ruta(R.get("popularidad", "data/popularidad.json"))
     p_est = ruta(R.get("popularidad_estado", "data/popularidad_estado.json"))
     pop, est = _leer_json(p_pop, {}), _leer_json(p_est, {})
+    registrar_guardado(p_est, est)
+    registrar_guardado(p_pop, pop)
     hoy = dt.date.today()
     rgs = [d["mbid"] for d in discos if d.get("mbid")]
     # N9.103-5.11: los que ya traían oyentes antes de existir el estado se anotan hoy repartidos (no se vuelven a pedir todos a la vez)
@@ -813,6 +823,10 @@ def _popularidad(cfg: dict, R: dict, discos: list[dict], nav: Navegador) -> str 
             print(f"  popularidad: lote {j // lote + 1} sin respuesta ({e})")
             continue
         ok += P.registrar_lote(pop, est, pend[j:j + lote], datos, hoy)[0]
+        cada = int(pop_cfg.get("guardar_cada_lotes", 10))
+        if cada and (j // lote + 1) % cada == 0:        # N9.301: el punto de control periódico sube lo que haya en disco
+            guardar_json(p_est, est, ensure_ascii=False, indent=0, sort_keys=True)
+            guardar_json(p_pop, pop, ensure_ascii=False, indent=0, sort_keys=True)
     guardar_json(p_est, est, ensure_ascii=False, indent=0, sort_keys=True)
     guardar_json(p_pop, pop, ensure_ascii=False, indent=0, sort_keys=True)
     print(f"popularidad: {len(pop)} discos con oyentes en ListenBrainz (de {len(rgs)} con identificador; {len(pend)} preguntados ahora, {ok} con dato)")
@@ -843,8 +857,12 @@ def main(argv: list[str] | None = None) -> int:
     fama = _leer_json(fama_p, {})
     fama.setdefault("lb", {}), fama.setdefault("dz", {}), fama.setdefault("dz_disco", {})
     candado = threading.Lock()
+    registrar_guardado(fama_p, fama, candado)          # N9.301: el `finally` de abajo NO corre con SIGTERM (os._exit): se vacía antes
     from .artistas_metricas import Medidor            # N9.103-5.12: segundos, peticiones, caché y errores de cada trabajo
     medidor = Medidor(nav)
+    p_metricas = ruta(R.get("metricas_artistas", "data/metricas_artistas.json"))
+    registrar(lambda: componer_salida(config, discos, fama))      # se ejecuta DESPUÉS de los guardados de arriba (artistas.json, índice…)
+    registrar(lambda: medidor.guardar(p_metricas))
     W_LB, W_DZ, W_MB = ["api.listenbrainz.org", "labs.api.listenbrainz.org"], ["api.deezer.com"], ["musicbrainz.org"]
     W_WIKI = ["wikidata.org", "en.wikipedia.org"]
 
@@ -884,7 +902,7 @@ def main(argv: list[str] | None = None) -> int:
         if fama_cfg.get("activo", True):
             _guardar_fama(fama_p, fama, candado)
         componer_salida(config, discos, fama)        # lo guardado hasta aquí, aunque la fase termine con aviso
-        medidor.guardar(ruta(R.get("metricas_artistas", "data/metricas_artistas.json")))
+        medidor.guardar(p_metricas)
     avisos = [f"{n}: {b}" for n, b in (("MusicBrainz", bloqueo), ("Wikidata/Wikipedia", bloq_wiki), ("ListenBrainz", bloq_lb), ("Deezer", bloq_dz)) if b]
     if avisos:
         print("artistas: FASE CON AVISO por bloqueo (T-A7) en " + " · ".join(avisos))
