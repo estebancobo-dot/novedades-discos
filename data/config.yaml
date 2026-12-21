@@ -7,6 +7,12 @@ ventana:
   meses_adelante: 6       # ...y anunciados hasta dentro de N meses ("próximamente")
   anios_completos: [2025, 2026] # años enteros que se recogen además de los últimos N meses
 
+# N9.324: partición de los datos y del trabajo en el tiempo (scraper/particiones.py): por = mes | trimestre | anio.
+# `anios` = años que cubre la carga; vacío = los de `ventana.anios_completos`. Añadir un año ejecuta solo ese año.
+particiones:
+  por: mes
+  anios: []
+
 # N9.102-P3: UNA regla de caducidad por servicio (antes cinco relojes sueltos: peticiones.cache_horas, cache_404_horas,
 # recogida.dias/dispersion/factor_reintento_musicbrainz). Es la única fuente: lo demás (recogida.*) apunta aquí con anclas YAML.
 # Pendientes de pasar aquí (siguen en su sitio): Deezer 7 días, discografía de artistas 60, biografías 180 (ver arquitectura N9.102-3).
