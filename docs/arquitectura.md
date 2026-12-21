@@ -5536,9 +5536,13 @@ y cada pregunta nueva pide otro juego. De ahí salen fallos como bajar el año e
 |---|---|---|
 | MusicBrainz | PostgreSQL + buscador Solr + caché Redis/Valkey; la web pregunta al servidor | sir.readthedocs.io, blog.metabrainz.org, musicbrainz-docker |
 | ListenBrainz | PostgreSQL/TimescaleDB + Typesense (búsqueda con erratas) + Redis; páginas de servidor con React | listenbrainz.readthedocs.io/en/latest/developers/architecture.html |
-| Rate Your Music, Album of the Year, Discogs | no encontrado nada publicado sobre su interior: no se supone | — |
+| Open Library (catálogo de libros) | PostgreSQL + buscador Solr + caché memcached | docs.openlibrary.org/developers/backend, docs.openlibrary.org/advanced/solr.html |
+| Muspy (avisos de discos nuevos) | servidor en Python (Django); mira MusicBrainz una vez al día | muspy.com/about, muspy.com/faq |
+| TrackWatch (novedades, proyecto pequeño) | servidor en Python (Django), base PostgreSQL y un proceso programado aparte | github.com/emlopezr/trackwatch |
+| Rate Your Music, Album of the Year, Discogs, Letterboxd | no encontrado nada fiable sobre su interior: no se supone | — |
 
-El patrón es base de datos + buscador + caché. Un Solr o un Typesense aparte sobra con 18.000 discos: el buscador de texto de SQLite (FTS5) basta.
+El patrón es base de datos + servidor + proceso programado y, en los grandes, buscador y caché aparte. Las guías de Next.js y Astro van en la misma línea: páginas que cambian poco, preparadas de antemano;
+listas filtradas y búsquedas, contestadas al pedirlas (nextjs.org/docs/app/guides/rendering-philosophy, astro.build/blog/hybrid-rendering). Un Solr o un Typesense aparte sobra con 18.000 discos: el buscador de texto de SQLite (FTS5) basta.
 
 **Medido** con los 18.056 discos y 14.157 artistas de la web, en SQLite en local (sin red; el tiempo real suma la ida y vuelta y está por medir):
 la base ocupa 75,4 MB; buscar «wilco» 0,01 ms y 0,5 KB; «live» (990 coincidencias) 1,3 ms y 3,8 KB; un género entero 0,02 ms y 2,6 KB; lo mejor de metal de 2026 2,3 ms y 10,4 KB; una ficha 0,8 KB.
@@ -5555,9 +5559,12 @@ la base ocupa 75,4 MB; buscar «wilco» 0,01 ms y 0,5 KB; «live» (990 coincide
 **Decisión:** pasar las consultas a Workers + D1, empezando por un piloto de búsqueda y géneros. El proceso de datos sigue en GitHub Actions y los ficheros actuales quedan de respaldo si el servidor falla o se agota el límite.
 Si el piloto cumple, después van fichas, artistas y páginas para buscadores. Entonces sobran unos 69.000 ficheros y lo que queda (unos 9.900 de imágenes y 330 de la web) cabe en el límite de 20.000 de Cloudflare.
 
+**Estado:** prototipo sin conectar a la web en `servidor/` (consulta y tablas) y `scraper/servidor.py` (carga entera o solo cambios); comparación con la web en `tests/e2e/servidor.mjs`.
+
 **Riesgos que mide el piloto**
 - Filas escritas: los índices también cuentan. La primera subida pasará de 100.000 (estimación: más de 190.000) y tardará 2 o 3 días; después solo se suben los discos que cambian.
-- Filas leídas: una consulta grande lee unas 3.500 (estimación), así que caben unas 1.400 al día sin caché. Las respuestas se guardan en caché.
+- Filas leídas (medido en local, 121 consultas): mediana 37, pero el catálogo entero sin filtros lee 54.168; de esas solo caben unas 92 al día. Por eso la portada sigue con sus ficheros, lo repetido sale de la caché y hay que abaratar el recuento de las listas grandes.
+- Mismo resultado: 120 de 121 consultas dan lo mismo que la web. La distinta es buscar solo `"`: la web enseña títulos con comillas y el servidor, nada.
 - Tiempo real desde el móvil: objetivo menos de 300 ms en el percentil 75. Si no lo cumple, no se cambia.
 - Hace falta una cuenta gratuita de Cloudflare del usuario y su clave como secreto del repositorio. No se activa ningún plan de pago. Falta confirmar al crearla que no pide tarjeta.
 
