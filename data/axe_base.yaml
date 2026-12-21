@@ -1,0 +1,3 @@
+# N9.470 (D2): violaciones axe-core serious/critical (WCAG 2.x A/AA) TOLERADAS en tests/e2e/vitales.cjs; formato «pantalla:regla».
+# Medido 21-dic con datos reales: portada, ficha y artista sin ninguna. Una violación nueva falla la prueba; para tolerarla, añadirla aquí con motivo.
+toleradas: []

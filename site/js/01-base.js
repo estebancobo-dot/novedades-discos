@@ -10,6 +10,7 @@ const $ = (s, el = document) => el.querySelector(s);
 // U6: en la portada, una semana anterior de entrada; las siguientes se pintan solas al acercarse al final
 const SEMANAS_POR_TANDA = 1, DISCOS_POR_TANDA = 30, PROXIMOS_VISIBLES = 12;
 let observadorMas = null;
+let ALTAS = 0;            // N9.470 (D1): de las portadas eager de la pantalla solo las 2 primeras llevan fetchpriority="high" (la del LCP y su vecina); el resto, eager sin prioridad
 let PRIORITARIAS = 0;     // las primeras portadas de la pantalla se piden ya, sin esperar (mejor LCP)
 const SERVICIOS = { deezer: "Deezer", spotify: "Spotify", apple: "Apple Music", bandcamp: "Bandcamp", tidal: "Tidal",
   qobuz: "Qobuz", youtube: "YouTube", musicbrainz: "MusicBrainz", discogs: "Discogs", allmusic: "AllMusic" };
@@ -267,7 +268,8 @@ function portadaHTML(d, grande = false, tamanos = TAMANOS) {
   const srcset = juego ? ` srcset="${esc(juego)}" sizes="${tamanos}"` : "";
   const prioritaria = grande || PRIORITARIAS > 0;
   if (!grande && PRIORITARIAS > 0) PRIORITARIAS--;
-  const carga = prioritaria ? ' loading="eager" fetchpriority="high"' : "";   // la de la ficha nunca es perezosa: es lo primero que se mira
+  const alta = grande || (prioritaria && ALTAS++ < 2);
+  const carga = alta ? ' loading="eager" fetchpriority="high"' : prioritaria ? ' loading="eager"' : "";   // la de la ficha nunca es perezosa: es lo primero que se mira
   if (grande && url && d.portada && url !== d.portada) {
     // ficha (N9.94, F5): la portada «base» es EXACTAMENTE la que ya se ve en el listado (misma dirección, ya en la caché: sale pintada en el primer
     // fotograma); la grande (600 px) se pide detrás y entra con un fundido cuando está descodificada, no por franjas

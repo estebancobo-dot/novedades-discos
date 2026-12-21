@@ -230,7 +230,7 @@ function htmlRelacionados(d) {
 }
 function htmlRelacionadosDe(parecidos, mismos, d) {
   // N9.112: las primeras filas de «Parecidos» y «Más de este artista» van con «src» (no esperan al cargador: dentro del diálogo llegaban tarde); el resto, perezosas
-  const previas = PRIORITARIAS; let n = 0; const prio = () => { PRIORITARIAS = n++ < 4 ? 1 : 0; };
+  const previas = PRIORITARIAS; ALTAS = 0; let n = 0; const prio = () => { PRIORITARIAS = n++ < 4 ? 1 : 0; };
   const pa = parecidos.map(x => { prio(); return portadaHTML(x, false, "112px"); });
   n = 0; const mi = mismos.map(x => { prio(); return portadaHTML(x, false, "160px"); });
   PRIORITARIAS = previas;

@@ -195,7 +195,7 @@ function pintar() {
 }
 function pintarVista() {
   TURNO_PINTADO++;
-  PRIORITARIAS = 4;
+  PRIORITARIAS = 4; ALTAS = 0;
   if (estado.generos) return pintarGeneros();
   const lista = DATOS.discos.filter(d => pasa(d)); VISTAS.seq = VISTAS.nuevos.length;
   const main = $("#contenido");
