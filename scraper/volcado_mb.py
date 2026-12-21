@@ -63,20 +63,45 @@ def nombre_credito(rg: dict) -> str:
     return "".join((a.get("name") or "") + (a.get("joinphrase") or "") for a in rg.get("artist-credit", []))
 
 
+FORMATO_INDICE = 2      # N9.310: 2 = con etiquetas (`tags`), géneros (`genres`) y país/géneros del artista en el crédito
+
+
+def _nombres(lista) -> list[str]:
+    """['rock', {'name': 'rock', 'count': 3}] → ['rock']: solo los nombres (las cuentas no se usan y el índice pesaría el doble)."""
+    return [x["name"] if isinstance(x, dict) else x for x in (lista or []) if (x.get("name") if isinstance(x, dict) else x)]
+
+
 def _credito_corto(rg: dict) -> list[dict]:
-    """El crédito sin lo que no se usa (alias, fechas del artista…): lo único que lee `_elegir` y `buscar_local` es nombre, unión e id."""
-    return [{"name": a.get("name"), "joinphrase": a.get("joinphrase"), "artist": {"id": (a.get("artist") or {}).get("id")}}
-            for a in rg.get("artist-credit", [])]
+    """El crédito sin lo que no se usa (alias, fechas del artista…): nombre, unión e id (lo que leen `_elegir` y `buscar_local`) y,
+    si el volcado los trae (N9.310), el país y los géneros del artista."""
+    res = []
+    for a in rg.get("artist-credit", []):
+        art = a.get("artist") or {}
+        corto = {"id": art.get("id")}
+        if art.get("country"):
+            corto["country"] = art["country"]
+        if _nombres(art.get("genres")):
+            corto["genres"] = _nombres(art.get("genres"))
+        res.append({"name": a.get("name"), "joinphrase": a.get("joinphrase"), "artist": corto})
+    return res
+
+
+def _fila(rg: dict) -> dict:
+    """La fila reducida de un release-group (la misma en `indexar`, `escribir_reducido` y `Indice.cargar`)."""
+    fila = {"id": rg["id"], "title": rg.get("title"), "artist-credit": _credito_corto(rg), "primary-type": rg.get("primary-type"),
+            "secondary-types": rg.get("secondary-types", []), "first-release-date": rg.get("first-release-date")}
+    if _nombres(rg.get("tags")):
+        fila["tags"] = _nombres(rg.get("tags"))          # N9.310: lo que usa el radar (`etiquetas_disco`) sin llamar a la API
+    if _nombres(rg.get("genres")):
+        fila["genres"] = _nombres(rg.get("genres"))
+    return fila
 
 
 def indexar(rgs) -> dict[tuple[str, str], list[dict]]:
     """{(título normalizado, artista normalizado): [release-group…]} con solo lo que usa `MusicBrainz`."""
     idx: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for r in rgs:
-        idx[(normalizar(r.get("title")), normalizar(nombre_credito(r)))].append({
-            "id": r["id"], "title": r.get("title"), "artist-credit": _credito_corto(r),
-            "primary-type": r.get("primary-type"), "secondary-types": r.get("secondary-types", []),
-            "first-release-date": r.get("first-release-date")})
+        idx[(normalizar(r.get("title")), normalizar(nombre_credito(r)))].append(_fila(r))
     return idx
 
 
@@ -142,9 +167,7 @@ def escribir_reducido(rgs, ruta_salida: str, desde_anio: int = 0, tipos: set[str
             leidos += 1
             if not r.get("id") or not pasa_filtro(r, desde_anio, tipos or set()):
                 continue
-            fila = {"id": r["id"], "title": r.get("title"), "artist-credit": _credito_corto(r), "primary-type": r.get("primary-type"),
-                    "secondary-types": r.get("secondary-types", []), "first-release-date": r.get("first-release-date")}
-            f.write(json.dumps(fila, ensure_ascii=False, separators=(",", ":")) + "\n")
+            f.write(json.dumps(_fila(r), ensure_ascii=False, separators=(",", ":")) + "\n")
             guardados += 1
     os.replace(tmp, ruta_salida)
     return leidos, guardados
@@ -187,7 +210,7 @@ def descargar(forzar: bool = False) -> int:
         print(f"!! Solo {guardados} release-groups guardados (mínimo {minimo}): no se sustituye el índice.", flush=True)
         return 1
     os.replace(destino + ".nuevo", destino)
-    guardar_json(meta_p, {"volcado": ultimo, "fecha": dt.date.today().isoformat(), "leidos": leidos, "guardados": guardados,
+    guardar_json(meta_p, {"volcado": ultimo, "formato": FORMATO_INDICE, "fecha": dt.date.today().isoformat(), "leidos": leidos, "guardados": guardados,
                           "desde_anio": desde_anio, "tipos": sorted(tipos), "bytes": os.path.getsize(destino)}, ensure_ascii=False, indent=1)
     print(f"Índice listo: {guardados} de {leidos} release-groups ({os.path.getsize(destino) / 1e6:.0f} MB) · volcado {ultimo}", flush=True)
     return 0
@@ -235,6 +258,7 @@ class Indice:
 
     def __init__(self, idx: dict[tuple[str, str], list[dict]] | None = None):
         self.idx = idx or {}
+        self.formato = FORMATO_INDICE        # N9.310: 1 = índice antiguo (sin etiquetas); se fija al cargar
         self.version: str | None = None      # N9.102-P3: identifica el volcado (tamaño-fecha del fichero); «no encontrado» vale hasta que cambie
 
     def __len__(self) -> int:
@@ -261,9 +285,9 @@ class Indice:
             primero = f.read(1)
             f.seek(0)
             filas = json.load(f) if primero == "[" else (json.loads(linea) for linea in f if linea.strip())
-            ind = cls(indexar({"id": r["id"], "title": r.get("title"), "artist-credit": r.get("artist-credit", []),
-                               "primary-type": r.get("primary-type"), "secondary-types": r.get("secondary-types", []),
-                               "first-release-date": r.get("first-release-date")} for r in filas))
+            ind = cls(indexar(filas))
+        # N9.310: el índice dice solo si es del formato con etiquetas (el antiguo no traía `tags` ni `genres` en ninguna fila)
+        ind.formato = FORMATO_INDICE if any("tags" in r or "genres" in r for v in ind.idx.values() for r in v) else 1
         st = os.stat(ruta)
         ind.version = f"{st.st_size}-{int(st.st_mtime)}"
         return ind
