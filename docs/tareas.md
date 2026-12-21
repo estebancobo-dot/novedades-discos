@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**787 tareas** · pendientes 459 · en curso 189 · hechas 139
+**790 tareas** · pendientes 461 · en curso 190 · hechas 139
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -657,6 +657,9 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 646 | N9.472 | SEO y compartir: sitemap.xml, robots.txt, canonical y og:image en a/ y d/, JSON-LD MusicAlbum solo con datos visibles. Origen: N9.468 (docs/web.md, estado del arte de UX). | pendiente | N9.468 | no |  | después |
 | 647 | N9.473 | Tema Auto/Claro/Oscuro con interruptor, color-scheme y dos theme-color; letras secundarias a 13 px y controles menores de 24 px. Origen: N9.468 (docs/web.md, estado del arte de UX). | pendiente | N9.468 | no |  | después |
 | 648 | N9.474 | Filtros y navegación: chips combinables que se recuerdan, vista y orden como chips visibles, contador «Mostrando N de M», Géneros visible, cabecera más baja, esqueleto inicial y pantalla de error con Reintentar. Origen: N9.468 (docs/web.md, estado del arte de UX). | pendiente | N9.468 | no |  | después |
+| 649 | N9.475 | `recoger` volvía a pedir a MusicBrainz discos ya guardados: N9.311 los busca por id (`gid:`) y no miraba los guardados por nombre (`rg:`). Medido en el primer tramo de la carga 50832804126 (21-dic): 6.285 discos pedidos, 6.181 (98 %) ya completos. Ahora se reutiliza la entrada guardada con cualquier clave. | en_curso | — | **sí** |  | después |
+| 650 | N9.476 | Que una carga larga se vigile a sí misma: (a) contar en `recoger` cuántas peticiones son de cosas ya guardadas y avisar en los primeros minutos si pasan de un tope; (b) comparar el ritmo real con el estimado y avisar si se desvía mucho (el 21-dic se estimaron 2.955 s y pasaron más de 5 h sin aviso); (c) una prueba de «segunda pasada»: con la caché real de la rama `datos`, repetir la fase no debe pedir casi nada. La prueba humo no lo vio porque solo mira que las fases acaben, no cuánto piden. | pendiente | N9.475 | no |  | después |
+| 651 | N9.477 | Trabajar sin cargas completas: un cambio de código recalcula solo las fases afectadas y las que dependen de ellas, sobre lo ya guardado; la carga normal es la incremental (21 días); la completa, solo la primera vez o al ampliar los años. (a) comprobar que esta carga deja los candidatos en `datos` (el 21-dic no había: «candidatos previos: no», por eso hubo que hacerla completa); (b) ejecutar de verdad una incremental y medirla; (c) que el workflow no acepte `completa` si ya hay candidatos, salvo que se pida expresamente con motivo; (d) al cambiar código, calcular qué fases tocan y lanzar solo esas (`fases=` ya existe, hoy se elige a mano). | pendiente | N9.475 | no |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -2232,6 +2235,13 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 7. NO VERIFICADO: la prueba completa A/B/C (corre en GitHub); el foco al encabezado puede perderse si una carga parcial repinta después; lectores de pantalla reales; la frase de privacidad no tiene revisión legal; aviso de «Sin conexión» no tocado; sw.js y hashes ?v= de index.html no regenerados (scraper/web.py)
 8. FALTA: Pruebas en verde en GitHub y comprobar en la web publicada (python -m scraper.verificacion)
 
+**N9.475** — `recoger` volvía a pedir a MusicBrainz discos ya guardados: N9.311 los busca por id (`gid:`) y no miraba los guardados por nombre (`rg:`). Medido en el primer tramo de la carga 50832804126 (21-dic): 6.285 discos pedidos, 6.181 (98 %) ya completos. Ahora se reutiliza la entrada guardada con cualquier clave.
+
+1. Descartado con datos: la idea inicial (fichas de artista desde el índice del volcado) solo ahorraba 66 de ~7.000 consultas.
+2. Simulado con la caché real de antes de la carga: los 6.395 discos por id pasan de 6.395 a 168 peticiones.
+3. Pendiente, para discos nuevos: pedir detalles por lotes (`release/?query=rgid:(…)`). Probado con 25 discos en una petición: 25 de 25 con idioma, país, sellos y pistas iguales; no trae enlaces, créditos ni portada.
+4. Vigilar: data/novedades.db pasó de 69,6 a 81,3 MB en un tramo (GitHub rechaza más de 100 MiB); al no duplicar entradas debería dejar de crecer así.
+
 
 # Todas las tareas, por grupo
 
@@ -3127,3 +3137,6 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.472 | SEO y compartir: sitemap.xml, robots.txt, canonical y og:image en a/ y d/, JSON-LD MusicAlbum solo con datos visibles. Origen: N9.468 (docs/web.md, estado del arte de UX). | scraper/web/principal.py | Prueba que comprueba los ficheros y su contenido | pendiente |
 | N9.473 | Tema Auto/Claro/Oscuro con interruptor, color-scheme y dos theme-color; letras secundarias a 13 px y controles menores de 24 px. Origen: N9.468 (docs/web.md, estado del arte de UX). | site/styles.css | Prueba de contraste y tamaño táctil | pendiente |
 | N9.474 | Filtros y navegación: chips combinables que se recuerdan, vista y orden como chips visibles, contador «Mostrando N de M», Géneros visible, cabecera más baja, esqueleto inicial y pantalla de error con Reintentar. Origen: N9.468 (docs/web.md, estado del arte de UX). | site/js/03-listado.js | Prueba e2e por cada requisito de la fase W correspondiente | pendiente |
+| N9.475 | `recoger` volvía a pedir a MusicBrainz discos ya guardados: N9.311 los busca por id (`gid:`) y no miraba los guardados por nombre (`rg:`). Medido en el primer tramo de la carga 50832804126 (21-dic): 6.285 discos pedidos, 6.181 (98 %) ya completos. Ahora se reutiliza la entrada guardada con cualquier clave. | scraper/musicbrainz.py, scraper/recoger.py, tests/test_n9311_mbid_radares.py | tests/test_n9311_mbid_radares.py en verde y, en la carga siguiente, el registro con «ya guardados» alto y pocas consultas de red | en_curso |
+| N9.476 | Que una carga larga se vigile a sí misma: (a) contar en `recoger` cuántas peticiones son de cosas ya guardadas y avisar en los primeros minutos si pasan de un tope; (b) comparar el ritmo real con el estimado y avisar si se desvía mucho (el 21-dic se estimaron 2.955 s y pasaron más de 5 h sin aviso); (c) una prueba de «segunda pasada»: con la caché real de la rama `datos`, repetir la fase no debe pedir casi nada. La prueba humo no lo vio porque solo mira que las fases acaben, no cuánto piden. | scraper/recoger.py, scraper/humo.py, data/config.yaml | Prueba que quita el arreglo N9.475 y comprueba que la alarma salta; y con el arreglo no salta | pendiente |
+| N9.477 | Trabajar sin cargas completas: un cambio de código recalcula solo las fases afectadas y las que dependen de ellas, sobre lo ya guardado; la carga normal es la incremental (21 días); la completa, solo la primera vez o al ampliar los años. (a) comprobar que esta carga deja los candidatos en `datos` (el 21-dic no había: «candidatos previos: no», por eso hubo que hacerla completa); (b) ejecutar de verdad una incremental y medirla; (c) que el workflow no acepte `completa` si ya hay candidatos, salvo que se pida expresamente con motivo; (d) al cambiar código, calcular qué fases tocan y lanzar solo esas (`fases=` ya existe, hoy se elige a mano). | scraper/pipeline.py, .github/workflows/semanal.yml | Una incremental real terminada y medida, y una prueba que cambia una regla de clasificación y no hace ninguna petición de red a las fuentes | pendiente |
