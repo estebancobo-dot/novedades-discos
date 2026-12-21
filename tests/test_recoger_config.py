@@ -57,3 +57,22 @@ def test_rango_de_fechas_por_modo(monkeypatch, modo):
         c = _preparar(monkeypatch, "--fechas=2025-12-01:2025-12-31")
         assert c.desde == dt.date(2025, 12, 1) and c.hasta == max(dt.date(2025, 12, 31), hasta_cfg)
         assert c.lectura_desde == c.desde - margen
+
+
+# ---- N9.300: --incremental sin candidatos falla con aviso; la primera carga sigue funcionando ----
+def test_incremental_sin_candidatos_falla_con_aviso(monkeypatch):
+    monkeypatch.setattr(sys, "argv", ["recoger", "--incremental"])
+    monkeypatch.setattr(datos_io, "preparar", lambda *a, **k: None)
+    monkeypatch.setattr(datos_io, "existe", lambda *a, **k: False)
+    with pytest.raises(SystemExit) as e:
+        recoger.fase_preparar(SimpleNamespace())
+    assert "no hay candidatos" in str(e.value)
+
+
+def test_primera_carga_sin_candidatos_y_sin_incremental_funciona(monkeypatch):
+    monkeypatch.setattr(sys, "argv", ["recoger"])
+    monkeypatch.setattr(datos_io, "preparar", lambda *a, **k: None)
+    monkeypatch.setattr(datos_io, "existe", lambda *a, **k: False)
+    c = SimpleNamespace()
+    recoger.fase_preparar(c)
+    assert c.incremental is False and c.fusionar is False
