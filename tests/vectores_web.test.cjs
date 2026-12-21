@@ -16,10 +16,8 @@ for (const f of ['01-base.js', '03-listado.js', '05-artista.js', '06-busqueda-da
   vm.runInContext(fs.readFileSync(path.join(RAIZ, 'site/js', f), 'utf8'), ctx, { filename: f });
 vm.runInContext('FMT = { nota: new Intl.NumberFormat("en", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) }', ctx);
 const js = (expr, ...args) => { ctx.__a = args; return vm.runInContext(`(${expr})(...__a)`, ctx); };
-// la fórmula de «Mejores notas recientes» está dentro de una función de 03-listado.js: se extrae de la fuente tal cual
-const src = fs.readFileSync(path.join(RAIZ, 'site/js/03-listado.js'), 'utf8');
-const lineaPond = src.match(/const ponderada = (d => [^;]+);/)[1];
-const ponderadaJS = (d, media, peso) => vm.runInContext(`((media, peso) => (${lineaPond}))(${media}, ${peso})`, ctx)(d);
+// N9.484: `ponderada` ya es una función de 03-listado.js (portada y «Mejor valorados»): se llama a la de verdad con la ponderación de cada vector
+const ponderadaJS = (d, media, peso) => vm.runInContext(`DATOS = { ponderacion: { media: ${media}, peso: ${peso} } }; ponderada`, ctx)(d);
 
 const mostrar = process.argv.includes('--mostrar');
 let n = 0, fallos = [];
