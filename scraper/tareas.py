@@ -1,4 +1,5 @@
 """Tareas detalladas (data/tareas.yaml) → docs/tareas.md. Falla si una tarea no dice cómo se comprueba o apunta a un paso que no existe."""
+import subprocess
 import sys
 from pathlib import Path
 import yaml
@@ -12,8 +13,42 @@ def cargar():
     return t, pasos
 
 
+def sin_prueba_tolerada():
+    """Ids de tareas ya hechas que no tienen `prueba:` (lista explícita en data/tareas_sin_prueba.yaml; no debe crecer)."""
+    f = RAIZ / "data/tareas_sin_prueba.yaml"
+    return set(yaml.safe_load(f.read_text(encoding="utf-8")).get("ids") or []) if f.exists() else set()
+
+
+def prueba_de(x):
+    """`prueba:` de una tarea: nodo de pytest (`tests/test_x.py` o `tests/test_x.py::test_y`) o lista de ellos."""
+    pr = x.get("prueba")
+    return [pr] if isinstance(pr, str) else list(pr or [])
+
+
+def sin_evidencia(tareas):
+    """Tareas hechas sin `prueba:` (N9.318). La auditoría las lista; la comprobación solo falla con las que no están en la lista tolerada."""
+    return [x["id"] for x in tareas if x.get("estado") == "hecha" and not prueba_de(x)]
+
+
+def auditar(tareas, ejecutar=False):
+    """Devuelve (sin_prueba, rotas, fallan): hechas sin prueba, pruebas cuyo fichero no existe y (solo con `ejecutar`) pruebas que no pasan."""
+    sin, rotas, fallan = sin_evidencia(tareas), [], []
+    for x in tareas:
+        for n in prueba_de(x):
+            if not (RAIZ / n.split("::", 1)[0]).exists():
+                rotas.append(f"{x['id']}: {n}")
+            elif ejecutar and x.get("estado") == "hecha":
+                if subprocess.run([sys.executable, "-m", "pytest", "-q", n], cwd=str(RAIZ), capture_output=True).returncode:
+                    fallan.append(f"{x['id']}: {n}")
+    return sin, rotas, fallan
+
+
 def problemas(tareas, pasos):
     p, ids = [], set()
+    tolerada = sin_prueba_tolerada()
+    for i in sin_evidencia(tareas):
+        if i not in tolerada: p.append(f"{i}: hecha sin `prueba:` (una tarea hecha exige una prueba que pase)")
+    p += [f"prueba que no existe: {r}" for r in auditar(tareas)[1]]
     for x in tareas:
         if x["id"] in ids: p.append(f"{x['id']}: repetida")
         ids.add(x["id"])
@@ -72,7 +107,20 @@ def escribir():
     return len(t)
 
 
+def mostrar_auditoria(ejecutar=False):
+    t, _ = cargar()
+    sin, rotas, fallan = auditar(t, ejecutar)
+    tol = sin_prueba_tolerada()
+    print(f"Hechas: {sum(x['estado'] == 'hecha' for x in t)} · sin prueba: {len(sin)} (toleradas {len(tol & set(sin))}, nuevas {len(set(sin) - tol)})")
+    for i in sin: print("  sin prueba:", i, "" if i in tol else "← NUEVA")
+    for r in rotas: print("  prueba inexistente:", r)
+    for r in fallan: print("  prueba que falla:", r)
+    return 1 if (set(sin) - tol) or rotas or fallan else 0
+
+
 if __name__ == "__main__":
+    if "--auditar" in sys.argv:
+        sys.exit(mostrar_auditoria("--ejecutar" in sys.argv))
     if "--siguiente" in sys.argv:
         siguiente(); sys.exit(0)
     t, pasos = cargar()
