@@ -2,7 +2,7 @@ name: Volcado de MusicBrainz (índice local de discos)
 
 # N9.81-A6: baja el volcado JSON de `release-group` de MusicBrainz (~1 GB, en streaming con la capa HTTP del proyecto: ritmo, robots
 # y bloqueo) y construye un índice local reducido (álbumes y EP recientes, JSONL.gz) con scraper/volcado_mb.py. El índice se guarda en la
-# CACHÉ DE ACTIONS (no en git) con la clave `volcado-mb-<fecha del volcado>`; las cargas de datos lo restauran y `MusicBrainz.buscar` lo
+# CACHÉ DE ACTIONS (no en git) con la clave `volcado-mb-f2-<fecha del volcado>` (f2 = formato con etiquetas, N9.310: así no se reutiliza el índice antiguo); las cargas de datos lo restauran y `MusicBrainz.buscar` lo
 # consulta antes de llamar a la API (≤ 1 petición/s). Solo emparejar con él: nunca concluye «no encontrado» (eso lo decide la API).
 # Una vez a la semana (el volcado se publica los miércoles y sábados) o a demanda. Cola propia: no bloquea ni espera a las cargas.
 on:
@@ -44,7 +44,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: data/cache/volcado_mb.jsonl.gz
-          key: volcado-mb-${{ steps.ultimo.outputs.nombre }}
+          key: volcado-mb-f2-${{ steps.ultimo.outputs.nombre }}
           lookup-only: true
       - name: Descargar el volcado y construir el índice (streaming, sin guardar el volcado)
         id: indice
@@ -59,7 +59,38 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: data/cache/volcado_mb.jsonl.gz
-          key: volcado-mb-${{ steps.ultimo.outputs.nombre }}${{ inputs.forzar && format('-{0}', github.run_id) || '' }}
+          key: volcado-mb-f2-${{ steps.ultimo.outputs.nombre }}${{ inputs.forzar && format('-{0}', github.run_id) || '' }}
+      # N9.312: segundo índice, de los artistas nuestros (fichas y discografías) sacado de artist.tar.xz (~1,78 GB) y release-group.tar.xz
+      # (~1 GB), con el extractor genérico de data/volcados.yaml. Necesita la lista de artistas, que vive en la rama `datos`.
+      # Los MB/s de cada descarga salen en el registro (es la medida que falta del runner). Si falla, no sustituye el índice anterior.
+      - name: Traer la lista de artistas (rama datos)
+        id: lista
+        run: |
+          git fetch --depth=1 origin datos
+          mkdir -p data/cache
+          for f in data/discos.json data/cache/artistas_busqueda.json data/cache/artistas.json; do
+            git show "origin/datos:$f" > "$f" 2>/dev/null || { rm -f "$f"; echo "sin $f en datos"; }
+          done
+      - name: ¿Ya tenemos el índice de artistas de este volcado?
+        id: ya_art
+        uses: actions/cache/restore@v4
+        with:
+          path: data/cache/volcado_artistas.jsonl.gz
+          key: volcado-artistas-${{ steps.ultimo.outputs.nombre }}
+          lookup-only: true
+      - name: Descargar los volcados de artistas y construir su índice (streaming)
+        id: indice_art
+        if: steps.ya_art.outputs.cache-hit != 'true' || inputs.forzar
+        run: |
+          python -m scraper.volcado_mb artistas --forzar
+          ls -lh data/cache/volcado_artistas.jsonl.gz
+          echo "construido=si" >> "$GITHUB_OUTPUT"
+      - name: Guardar el índice de artistas en la caché de Actions
+        if: steps.indice_art.outputs.construido == 'si'
+        uses: actions/cache/save@v4
+        with:
+          path: data/cache/volcado_artistas.jsonl.gz
+          key: volcado-artistas-${{ steps.ultimo.outputs.nombre }}${{ inputs.forzar && format('-{0}', github.run_id) || '' }}
       - name: Resumen
         if: always()
         run: |
