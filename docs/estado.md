@@ -1,18 +1,18 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-21 20:43 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-21T04:57:21+00:00.
+Escrito solo el 2026-12-21 20:46 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-21T20:44:22+00:00.
 
 > Hay un proceso en marcha: los números de abajo son de la última validación y pueden estar desfasados hasta que termine.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 286 de 332 en verde (**86 %**) · 🟡 aviso 15 · 🔴 fallo 18 · ⚫ sin comprobar 13
-- **Tus peticiones del chat**: 120 de 171 cumplidas (**70 %**); 1 rechazada por una regla tuya
+- **Requisitos**: 291 de 335 en verde (**87 %**) · 🟡 aviso 14 · 🔴 fallo 17 · ⚫ sin comprobar 13
+- **Tus peticiones del chat**: 121 de 171 cumplidas (**71 %**); 1 rechazada por una regla tuya
 - **Fases de la web**: W1 20/20 · W2 17/20 · W3 3/3 · W4 2/2 · W5 5/5 · W6 5/5 · W7 7/9 · W8 18/18 · W9 9/9 · W10 6/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 4/5 · W18 3/3 · W19 8/8 · W20 4/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3
 
 ## En marcha
 
-- Proceso de datos (completa), empezado el 2026-12-21 15:23 UTC: fase **—** (0 de 14). Faltan: recoger, enriquecer, criticas, busqueda_inversa, clasificar, mapear, clasificar_2, artistas, informe, portadas, web, referencias, validar, auditoria.
+- Proceso de datos (completa), empezado el 2026-12-21 15:23 UTC: fase **recoger** (1 de 14). Faltan: enriquecer, criticas, busqueda_inversa, clasificar, mapear, clasificar_2, artistas, informe, portadas, web, referencias, validar, auditoria.
 
 ## Qué falta para terminar
 
@@ -68,10 +68,9 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q045 (mensaje 49): Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar lo posible — falta P9, R37
 - Q046 (mensaje 52): Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53) — falta P4
 - Q051 (mensaje 57): Saber cómo entran los discos nuevos cada semana y que no se pierden — falta R44
-- Q052 (mensaje 57): Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) — falta P4, R13
+- Q052 (mensaje 57): Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) — falta P4
 - Q053 (mensaje 59): Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada — falta P4, R37
 - Q054 (mensaje 62): Web en inglés y español con selector (y el 63: cambiar el título) — falta L3, L5
-- Q058 (mensaje 76): Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) — falta R13
 - Q061 (mensaje 80): ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensifier (80–82) — falta R44
 - Q066 (mensaje 85): Demasiados discos al azar y nada famosos; faltan los importantes de artistas de éxito, en todos los estilos — falta R42
 - Q068 (mensaje 85): Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados — falta R47
