@@ -826,7 +826,9 @@ fuentes:
   fecha_es: lanzamiento
   dias_atras: 28          # en la completa se amplía con `fechas=` (un mes, un año)
   dias_adelante: 90
-  dias_por_peticion: 7
+  dias_por_peticion: 90   # N9.315: una petición de 90 días en vez de 13 de 7 (máximo de la API)
+  dias_maximo_peticion: 90
+  guardar_en_cache: false   # la respuesta pesa decenas de MB: no va a la caché HTTP
 
 - id: radar_deezer
   nombre: Radar de artistas (Deezer)

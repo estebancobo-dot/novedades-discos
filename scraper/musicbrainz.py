@@ -48,7 +48,9 @@ def _serializar(v) -> str:
 
 class MusicBrainz:
     def __init__(self, nav: Navegador, ruta_cache: str, umbral: float = 0.86, dias_reintento: int = 10,
-                 dispersion_dias: int = 0, factor_reintento_max: int = 1, local=None, max_llamadas: int = 0):
+                 dispersion_dias: int = 0, factor_reintento_max: int = 1, local=None, max_llamadas: int = 0,
+                 escalonar_volcado: bool = True):
+        self.escalonar_volcado = escalonar_volcado      # N9.316: False = un volcado nuevo invalida todos los «no encontrado» a la vez (como antes)
         self.dias_reintento = dias_reintento
         # N9.81-H: cada «no encontrado» seguido de otro duplica la espera (10-20 días, 20-40, 40-80…) hasta ×factor_reintento_max;
         # 1 = como antes. `intentos` es una clave nueva y opcional: las entradas guardadas sin ella cuentan como 1.
@@ -191,8 +193,12 @@ class MusicBrainz:
         """¿Sigue valiendo un «no encontrado»? Si se buscó con el índice de un volcado, vale hasta que cambie el volcado (no caduca por
         días); si no, la regla de siempre: días + dispersión fija por clave, × el nº de intentos hasta `factor_reintento_max`."""
         v = res.get("volcado")
-        if v is not None:
-            return self.volcado_id is None or v == self.volcado_id
+        if v is not None and (self.volcado_id is None or v == self.volcado_id):
+            return True
+        # Volcado NUEVO (N9.316): antes todos los «no encontrado» del volcado anterior caducaban a la vez (≈8.000 búsquedas en una carga).
+        # Ahora cada uno caduca por la regla de días (escalonada por clave), contando desde el día en que se buscó.
+        if v is not None and not self.escalonar_volcado:
+            return False
         dias = (dt.date.today() - dt.date.fromisoformat(res["no_encontrado"])).days
         factor = min(2 ** (int(res.get("intentos") or 1) - 1), self.factor_reintento_max)
         return dias < dias_escalonados(self.dias_reintento, self.dispersion_dias, k) * factor
