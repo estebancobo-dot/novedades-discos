@@ -425,3 +425,72 @@ def test_corte_a_mitad_deja_el_sitio_anterior_intacto(tmp_path):
         web.comun._PENDIENTES.clear()
     for c in carpetas:
         assert (tmp_path / c / "viejo.html").read_text() == "v" and not (tmp_path / c / "n.html").exists()
+
+
+# ---- N9.81-D-D.3.7: casos esquina de scraper.web (sin datos reales ni red)
+def test_cita_esquinas():
+    from scraper.web.resenas import cita
+    assert cita({"resenas": []}) is None and cita({"resenas": [{"nombre": "M", "nota": "8/10"}]}) is None      # sin frase
+    sin_nota = cita({"resenas": [{"nombre": "M", "frase": "Muy bueno"}]})
+    assert sin_nota == {"f": "Muy bueno", "m": "M"}                                                              # sin nota: no hay «n»
+    larga = cita({"resenas": [{"nombre": "M", "frase": "palabra " * 80, "nota": "8/10"}]}, maximo=20)
+    assert larga["f"].endswith("…") and len(larga["f"]) <= 21 and larga["n"] == 8.0
+
+
+def test_etiquetas_visibles_esquinas():
+    from types import SimpleNamespace
+    from scraper.web.resenas import etiquetas_visibles
+    tax = SimpleNamespace(alias={"outlaw country"}, genericas={"rock"})
+    d = {"etiquetas_originales": ["Outlaw Country", "outlaw country", "ROCK", "Texas", "", "x" * 40, "Folk"],
+         "etiquetas_musicbrainz_bandcamp": []}
+    mapeo = {"folk": {"subgenero": "folk"}, "texas": {"subgenero": "ninguno"}}
+    assert etiquetas_visibles(d, tax, mapeo) == ["Outlaw Country", "rock", "Folk"]       # sin repetidas, sin ruido, MAYÚSCULAS en minúsculas
+    assert etiquetas_visibles(d, tax, mapeo, maximo=1) == ["Outlaw Country"]
+
+
+def test_confianza_fecha_y_exactitud_con_fuentes_sin_lanzamiento(monkeypatch):
+    from scraper.web import confianza
+    monkeypatch.setattr(confianza, "_SIN_LANZAMIENTO", {"alta_f"})
+    rol = sorted(confianza.ROLES_CON_FECHA_DE_LANZAMIENTO)[0]
+    d = {"fecha": "2026-01-01", "fuentes": [{"id": "a", "rol": rol, "fecha": "2026-01-01"},
+                                           {"id": "b", "rol": rol, "fecha": "2026-01-01"},
+                                           {"id": "alta_f", "rol": rol, "fecha": "2026-01-01"},      # fecha de alta, no de salida: no cuenta
+                                           {"id": "c", "rol": rol, "fecha": "2025-12-01"}]}
+    assert confianza.confianza_fecha(d) == ("alta", 2)
+    assert confianza.confianza_fecha({"fecha": "2026-01-01"}) == ("baja", 0)
+    assert confianza.confianza_fecha({"fecha": "2026-01-01", "fecha_origen": "musicbrainz"}) == ("media", 1)
+    assert confianza.confianza_fecha({"fecha": "2026-01-01", "fecha_origen": "musicbrainz", "fecha_exacta": False}) == ("baja", 0)
+    assert confianza.exactitud_fuentes([d, {"fecha": "x", "fuentes": []}]) == {
+        "a": {"con_fecha": 1, "coinciden": 1, "exactitud": 100.0}, "b": {"con_fecha": 1, "coinciden": 1, "exactitud": 100.0},
+        "c": {"con_fecha": 1, "coinciden": 0, "exactitud": 0.0}}
+
+
+def test_ids_sin_lanzamiento_lee_el_yaml_y_tolera_que_falte(monkeypatch):
+    from scraper.web import confianza
+    monkeypatch.setattr(confianza, "_SIN_LANZAMIENTO", None)
+    monkeypatch.setattr(confianza, "cargar_yaml", lambda p: {"fuentes": [{"id": "x", "fecha_es": "alta"}, {"id": "y", "fecha_es": "lanzamiento"}]})
+    assert confianza._ids_sin_lanzamiento() == {"x"}
+    monkeypatch.setattr(confianza, "_SIN_LANZAMIENTO", None)
+    monkeypatch.setattr(confianza, "cargar_yaml", lambda p: (_ for _ in ()).throw(OSError("no hay")))
+    assert confianza._ids_sin_lanzamiento() == set()
+
+
+def test_idiomas_en_html_esquinas(tmp_path):
+    from scraper.web.idiomas import _idiomas_en_html
+    _idiomas_en_html(str(tmp_path), ["es", "en"], "es")                      # sin index.html: no hace nada ni falla
+    assert not (tmp_path / "index.html").exists()
+    (tmp_path / "index.html").write_text('<html lang="x"><body></body></html>', encoding="utf-8")
+    _idiomas_en_html(str(tmp_path), ["es", "en"], "es")
+    t = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert 'lang="es" data-idiomas="es en" data-defecto="es"' in t
+    _idiomas_en_html(str(tmp_path), ["es", "en"], "es")                      # repetir no cambia nada
+    assert (tmp_path / "index.html").read_text(encoding="utf-8") == t
+
+
+def test_portada_permitida_esquinas():
+    from scraper.web.portadas import portada_permitida
+    assert portada_permitida(None, [".bcbits.com"]) is None and portada_permitida("", ["x"]) is None
+    assert portada_permitida("img/p/abc.webp", [".bcbits.com"]) == "img/p/abc.webp"           # copia propia
+    assert portada_permitida("https://f4.bcbits.com/img/a1_10.jpg", [".bcbits.com"])
+    assert portada_permitida("https://malo.example.org/a.jpg", [".bcbits.com"]) is None
+    assert portada_permitida("https://malo.example.org/a.jpg", []) == "https://malo.example.org/a.jpg"   # lista vacía: no se cierra nada
