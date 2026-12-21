@@ -27,6 +27,15 @@ from .previa import _precargar_portadas, _previa_portada, _versionar_shell, rege
 from .resenas import cita, es_destacado, etiquetas_visibles, listas_por_medio, medios_filtro, nombre_publico, nota_10, nota_agregada_disco, puestos_del_anio, puntuacion, resumen
 
 
+def _hay_variantes(indice) -> bool:
+    """True si casi todas las copias propias de portada tienen ya su variante pequeña en disco (si no, la web pediría 404)."""
+    from .portadas import LADO_PEQUENO, ruta_variante, comun
+    propias = [d.get("portada") for d in indice if isinstance(d, dict) and str(d.get("portada") or "").startswith("img/p/")]
+    if not propias:
+        return False
+    hay = sum(os.path.exists(comun.ruta("site/" + ruta_variante(u, LADO_PEQUENO))) for u in propias)
+    return hay >= 0.95 * len(propias)
+
 def main():
     if "--previa" in sys.argv:
         return regenerar_previa()
@@ -210,6 +219,7 @@ def main():
                    **({"medios": medios} if medios else {}),
                    "ranking_max": cfg_web.get("ranking_max") or {"anio": 100, "mes": 50, "semana": 20}, "puesto_en_detalle": True,
                    "resenas_visibles": int(cfg_web.get("resenas_visibles", 6)),
+                   "variantes_propias": _hay_variantes(indice),     # N9.466b: la web pide las miniaturas de 200 px solo si ya existen
                    **({"hosts_imagen": hosts_img} if hosts_img else {}),          # N9.102-4.2: la web también cierra los hosts de portada
                    "fama_cortes": cortes_fama(famas, niveles),
                    "discos": indice}, f,
