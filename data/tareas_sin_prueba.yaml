@@ -1,5 +1,6 @@
 # N9.318: tareas ya hechas antes de existir el campo `prueba:`. Tolerado solo para estas; no se añaden más.
 # Al ponerles `prueba:` en data/tareas.yaml, se quitan de aquí.
+# 21-dic (N9.318): cubiertas 21. Las que quedan se prueban solo en el navegador (X…, web.mjs), con datos de la rama `datos` (test que falla en local sin superponer: N0.9, N2.1, N2.4, N3.2, N5.3) o con medidas en GitHub; no hay pytest existente que las demuestre.
 ids:
 - N9.78
 - N9.71
@@ -9,28 +10,17 @@ ids:
 - N0.2
 - N0.3
 - N0.4
-- N0.5
 - N0.6
 - N0.8
 - N0.9
 - N1.1
-- N1.2
-- N1.3
-- N1.4
-- N1.5
-- N1.6
-- N1.7
-- N1.8
-- N1.9
 - N1.10
 - N1.11
 - N2.1
 - N2.2
 - N2.3
 - N2.4
-- N2.5
 - N2.6
-- N2.7
 - N3.1
 - N3.2
 - N0.28
@@ -54,17 +44,13 @@ ids:
 - N6.2
 - N6.3
 - N7.1
-- N7.2
 - N7.3
-- N7.4
 - N2.8
 - N2.9
 - N2.10
 - N2.11
 - N3.8
-- N4.9
 - N4.10
-- N4.11
 - N4.12
 - N4.13
 - N4.15
@@ -78,12 +64,9 @@ ids:
 - N4.26
 - N4.20
 - N4.21
-- N4.22
-- N0.11
 - N0.12
 - N0.13
 - N8.1
-- N8.2
 - N8.3
 - N8.4
 - N8.5
@@ -132,11 +115,8 @@ ids:
 - N9.26
 - N9.27
 - N9.28
-- N0.15
 - N0.16
 - N0.17
-- N0.18
 - N0.21
-- N0.22
 - N0.23
 - N9.94
