@@ -21,5 +21,5 @@ def test_odcs_tiene_esquema_calidad_y_sla():
 def test_lo_anterior_sigue_igual():
     assert set(C) >= {"fases", "claves", "odcs", "metricas", "limites"}
     assert C["fases"]["clasificar"] == {"lee": ["tabla:candidato"], "escribe": ["tabla:disco"]}
-    assert C["claves"]["version"] == 1 and "titulo" in C["claves"]["item"]
+    assert C["claves"]["version"] == 2 and "titulo" in C["claves"]["item"]
     assert C["metricas"]["caida_maxima_pct"] == 10
