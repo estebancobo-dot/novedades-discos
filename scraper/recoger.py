@@ -225,10 +225,18 @@ def fase_preparar(c):
         desde, hasta_pedida = (dt.date.fromisoformat(x) for x in fechas.split(":"))
         hasta = max(hasta_pedida, hasta)     # 8-dic: con «…:2026-12-08» se perdieron los 198 discos próximos; el tramo es lo que se LEE, no lo que se descarta
     margen = dt.timedelta(days=int(reglas.get("margen_dias", 14)))
-    incremental = "--incremental" in args and datos_io.existe(config, "candidato")
+    hay_candidatos = datos_io.existe(config, "candidato")
+    pide_incremental = "--incremental" in args
+    # N9.300: una incremental sin candidatos previos NO se degrada en silencio a completa (relee toda la ventana y no fusiona):
+    # falla con un aviso claro. La primera carga (sin candidatos y sin --incremental) sigue funcionando.
+    if pide_incremental and not hay_candidatos and (config.get("recogida") or {}).get("incremental_exige_candidatos", True):
+        raise SystemExit("recoger --incremental: no hay candidatos previos (data/candidatos/*.jsonl.gz ni almacén). No se sigue en modo "
+                         "completa a escondidas: lanza la carga completa (sin --incremental) o restaura la rama `datos`.")
+    incremental = pide_incremental and hay_candidatos
+    log(f"Modo de lectura: {'incremental' if incremental else 'completa'} (pedido: {'incremental' if pide_incremental else 'completa'}; candidatos previos: {'sí' if hay_candidatos else 'no'})")
     # --fusionar: lee toda la ventana (no solo las últimas semanas) pero conserva lo recogido antes;
     # útil con --solo para añadir fuentes nuevas sin rehacer la recogida completa.
-    fusionar = incremental or ("--fusionar" in args and datos_io.existe(config, "candidato"))
+    fusionar = incremental or ("--fusionar" in args and hay_candidatos)
     rec = config.get("recogida") or {}
     lectura_desde = hoy - dt.timedelta(days=int(rec.get("dias_relectura_incremental", 21))) if incremental else desde - margen
     nav = Navegador(config, RAIZ)
@@ -422,7 +430,7 @@ def fase_enriquecer(c):
     if mb:
         mb.creditos_pendientes = int(rec.get("creditos_por_ejecucion", 300))      # N9.100: créditos de discos ya completados (tope por carga)
     bc_cfg = config["enriquecimiento"].get("bandcamp") or {}
-    bc = Bandcamp(nav, ruta(config["rutas"]["cache_bandcamp"]), int(bc_cfg.get("max_paginas_por_ejecucion", 500)), umbral) \
+    bc = Bandcamp(nav, ruta(config["rutas"]["cache_bandcamp"]), int(bc_cfg.get("max_paginas_por_ejecucion", 500)), umbral, int(bc_cfg.get("reintento_error_dias", 30))) \
         if bc_cfg.get("activo") and "--sin-bandcamp" not in args else None
     tax = Taxonomia(cargar_yaml(config["rutas"]["taxonomia"]))
     # etiquetas ya mapeadas a un subgénero (data/mapeo_etiquetas.csv): "screamo", "bedroom pop"...

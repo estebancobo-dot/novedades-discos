@@ -135,6 +135,15 @@ def descartes_con_resenas(c):
 
 
 @comprobacion
+def registros_danados(c):
+    """N9.81-C-T-C1: cuenta los candidatos que `clasificar` apartó con el motivo «clasificación: registro dañado» (sin artista,
+    título o fecha, o que fallaron al clasificarse). Un disco así no para la carga, pero tampoco debe pasar sin que se vea."""
+    malos = [x for x in c.descartados if x.get("motivo") == "clasificación: registro dañado"]
+    return R("aviso" if malos else "ok", len(malos), f"{len(malos)} registros dañados apartados por clasificar (candidatos con datos rotos)",
+             [f"{x.get('artista')} – {x.get('titulo')}: {str(x.get('error'))[:80]}" for x in malos[:20]])
+
+
+@comprobacion
 def descartes_revisados_sin_publicar(c):
     """Un disco cuyo descarte se revisó a mano y era correcto (data/revision_descartes.csv) no puede estar en la web
     (nació del caso The Darkness – Crock of Hits, un recopilatorio publicado a pesar de la revisión)."""
@@ -746,8 +755,8 @@ def ritmo_peticiones(c):
 
 @comprobacion
 def tamano_ficheros(c):
-    """N9.84/A12: ningún fichero de datos se acerca al aviso de GitHub (50 MiB; bloqueo a 100 MiB): aviso al 70 %, fallo al 95 %."""
-    u = {"limite_mib": 50, "aviso_pct": 70, "fallo_pct": 95, **(c.umb.get("tamano_ficheros") or {})}
+    """N9.84/A12, N9.309: ningún fichero de datos se acerca al bloqueo de GitHub (100 MiB): aviso al 85 % (85 MiB), fallo al 95 %. Umbrales en `validacion.tamano_ficheros`."""
+    u = {"limite_mib": 100, "aviso_pct": 85, "fallo_pct": 95, **(c.umb.get("tamano_ficheros") or {})}
     limite = float(u["limite_mib"]) * 1024 * 1024
     grandes = []
     for base in ("data", "site/data", "docs"):
@@ -767,6 +776,35 @@ def tamano_ficheros(c):
           if t / limite * 100 >= float(u["aviso_pct"])]
     estado = "fallo" if peor >= float(u["fallo_pct"]) else "aviso" if peor >= float(u["aviso_pct"]) else "ok"
     return R(estado, round(peor, 1), f"el fichero más grande ocupa el {peor:.0f} % de {u['limite_mib']} MiB (aviso {u['aviso_pct']} %, fallo {u['fallo_pct']} %)", ej)
+
+
+# ---- N9.308 / N9.309 (bloque propio): tamaño del sitio publicado e identificadores únicos
+@comprobacion
+def tamano_sitio(c):
+    """N9.308: GitHub Pages admite un sitio publicado de hasta 1 GB. Mide `site/` y avisa al 85 %, falla al 95 % (umbrales en `validacion.tamano_sitio`)."""
+    u = {"limite_mib": 1024, "aviso_pct": 85, "fallo_pct": 95, **(c.umb.get("tamano_sitio") or {})}
+    total = 0
+    for dirpath, dirs, ficheros in os.walk(ruta("site")):
+        dirs[:] = [d for d in dirs if d not in ("node_modules", ".git")]
+        for f in ficheros:
+            try:
+                total += os.path.getsize(os.path.join(dirpath, f))
+            except OSError:
+                pass
+    if not total:
+        return R("sin_datos", None, "no hay site/ que medir")
+    pct = total / (float(u["limite_mib"]) * 1024 * 1024) * 100
+    estado = "fallo" if pct >= float(u["fallo_pct"]) else "aviso" if pct >= float(u["aviso_pct"]) else "ok"
+    return R(estado, round(pct, 1), f"site/ ocupa {total / 1e6:,.0f} MB, el {pct:.0f} % de {u['limite_mib']} MiB de GitHub Pages (aviso {u['aviso_pct']} %, fallo {u['fallo_pct']} %)")
+
+
+@comprobacion
+@sobre_discos
+def ids_unicos(c):
+    """N9.309: ningún identificador de disco se repite (cada uno es una página `d/<id>`); 18.091 discos tienen que dar 18.091 páginas."""
+    cuenta = Counter(d.get("id") for d in c.discos)
+    repetidos = sorted(k for k, v in cuenta.items() if v > 1)
+    return R("fallo" if repetidos else "ok", len(repetidos), "identificadores de disco repetidos", [f"{k} ×{cuenta[k]}" for k in repetidos])
 
 
 @comprobacion

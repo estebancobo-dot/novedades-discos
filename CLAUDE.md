@@ -46,8 +46,12 @@ corta (límite de tokens, de sesión o semanal).
    aunque haya trabajo en marcha; después se sigue. Nunca se queda un mensaje horas sin respuesta.
 8. **Lo largo, en GitHub y no en la sesión** (5-dic-2026, P10): recogidas completas, reclasificaciones y relecturas se
    lanzan con la Action (`gh api repos/estebancobo-dot/novedades-discos/actions/workflows/semanal.yml/dispatches -f
-   ref=<rama> -f 'inputs[modo]=completa'`); en la rama guarda los datos y no publica. La sesión solo mira el resultado.
+   ref=main -f 'inputs[modo]=completa'`); guarda los datos en `datos` y no publica. La sesión solo mira el resultado.
    Así no se gastan los tokens del plan esperando.
+   **Siempre `ref=main`** (21-dic-2026, N9.303): la caché de Actions (páginas y lecturas) no se ve entre ramas (una rama lee la suya y la de
+   la rama por defecto, no al revés), y el autorrelanzado y el cron corren en `main`; una carga lanzada desde otra rama empezaba «en frío» y las
+   siguientes no encontraban lo guardado. La carga ya trae el código de `origin/main` (`ramas sincronizar`) y sus workflows, así que no necesita
+   la rama. Para probar un cambio de workflow antes de fusionar, usar `modo=humo` con `ref=<rama>` (no guarda caché ni toca `datos`).
    La rama se fusiona sola a `main` (`publicar-rama.yml`) si pruebas y `validar --puerta` cumplen; la sesión no tiene que hacerlo.
 9. **Ahorrar cuota** (5-dic-2026: 18 % de la cuota semanal en una noche). Lo que más gasta es el contexto largo: cada
    paso vuelve a enviar toda la conversación. Por eso: sesión nueva en cuanto el contexto pase de la mitad (todo está en

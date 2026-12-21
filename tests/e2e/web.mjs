@@ -1654,7 +1654,8 @@ async function estable(p, medir) {
   const cdp = await ctx.newCDPSession(p); await cdp.send('Network.enable');
   await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 1.6 * 1024 * 1024 / 8, uploadThroughput: 750 * 1024 / 8 });
   const t0 = Date.now();
-  await p.locator('.tarjeta:has(img[src])').first().click();
+  // 21-dic: se mide NUESTRA entrega: la primera tarjeta cuya portada es una copia propia (img/p/…); las remotas (aún sin copiar) dependen de la red de fuera
+  await p.locator('.tarjeta:has(img[src^="img/"]), .tarjeta:has(img[src^="/"]), .tarjeta:has(img[src^="http://localhost"])').first().click();
   await p.waitForSelector('#ficha .f-titulo', { timeout: 15000 });
   await p.waitForFunction(() => { const i = document.querySelector('#ficha .f-portada img.base, #ficha .f-portada img'); return !i || (i.complete && i.naturalWidth > 0); }, null, { timeout: 15000 });
   const ms = Date.now() - t0;
@@ -1782,7 +1783,8 @@ async function estable(p, medir) {
   const p = await ctx.newPage();
   await p.goto(BASE, { waitUntil: 'networkidle' });
   await p.waitForSelector('.tarjeta[data-portada]');
-  await p.locator('.tarjeta[data-portada]').first().click();
+  // 21-dic: la ficha se prueba con una portada propia (img/p/…): una remota (Deezer, Cover Art Archive) aún sin copiar depende de la red de fuera
+  await p.locator('.tarjeta[data-portada]:has(img[src^="img/"]), .tarjeta[data-portada]:has(img[src^="http://localhost"])').first().click();
   await p.waitForSelector('#ficha .f-portada img');
   await p.waitForTimeout(1500);
   const f = await p.evaluate(() => { const im = [...document.querySelectorAll('#ficha .f-portada img')];

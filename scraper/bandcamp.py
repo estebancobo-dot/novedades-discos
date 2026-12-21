@@ -8,6 +8,7 @@ De la página se leen los datos estructurados (JSON-LD): pistas, etiquetas,
 portada y fecha."""
 from __future__ import annotations
 
+import datetime as dt
 import json
 import os
 import re
@@ -18,9 +19,11 @@ from .util import similitud
 
 
 class Bandcamp:
-    def __init__(self, nav: Navegador, ruta_cache: str, maximo: int = 500, umbral: float = 0.86):
+    def __init__(self, nav: Navegador, ruta_cache: str, maximo: int = 500, umbral: float = 0.86, reintento_error_dias: int = 30):
         self.nav, self.ruta, self.maximo, self.umbral = nav, ruta_cache, maximo, umbral
-        self.abiertas = 0
+        self.reintento_error_dias = reintento_error_dias     # un error pasajero (timeout, 5xx) se vuelve a probar pasado este tiempo
+        self.abiertas = 0          # solo las páginas que salieron a la red: las que contesta la caché HTTP no gastan el tope
+        self.transitorio = False   # la última lectura falló por algo pasajero (no es «la página no existe»)
         self.bloqueado = None
         self.cache = {}
         if os.path.exists(ruta_cache):
@@ -33,29 +36,52 @@ class Bandcamp:
     def _get(self, url):
         if self.bloqueado or self.abiertas >= self.maximo:
             return None
+        self.transitorio = False
         try:
-            self.abiertas += 1
             r = self.nav.get(url)
-            return r if r.estado == 200 else None
+            if not getattr(r, "desde_cache", False):
+                self.abiertas += 1
+            if r.estado != 200:
+                self.transitorio = r.estado not in (404, 410)      # 404/410: la página no existe (definitivo); otro estado: pasajero
+                return None
+            return r
         except Bloqueado as e:
             self.bloqueado = str(e)
-        except (Prohibido, ConnectionError):
+            self.abiertas += 1
+        except ConnectionError:
+            self.abiertas += 1
+            self.transitorio = True
+        except Prohibido:
             pass
         return None
 
+    def _caducado(self, entrada) -> bool:
+        """Una marca de error pasajero ({"_no": fecha}) vale solo `reintento_error_dias`; lo demás no caduca."""
+        if not (isinstance(entrada, dict) and "_no" in entrada):
+            return False
+        try:
+            return (dt.date.today() - dt.date.fromisoformat(entrada["_no"])).days >= self.reintento_error_dias
+        except (ValueError, TypeError):
+            return True
+
     def disco(self, titulo: str, url_disco: str | None, url_artista: str | None) -> dict | None:
         k = url_disco or f"{url_artista}|{titulo}"
-        if k in self.cache:
-            return self.cache[k] or None
+        if k in self.cache and not self._caducado(self.cache[k]):
+            e = self.cache[k]
+            return None if (not e or "_no" in e) else e
+        self.transitorio = False
         if not url_disco and url_artista:
             url_disco = self._buscar_en_artista(url_artista, titulo)
             if url_disco is None and (self.bloqueado or self.abiertas >= self.maximo):
                 return None
-        res = self._leer_disco(url_disco) if url_disco else {}
+        if url_disco is None and self.transitorio:      # la página /music del artista falló por algo pasajero
+            res = {"_no": dt.date.today().isoformat()}
+        else:
+            res = self._leer_disco(url_disco) if url_disco else {}
         if res is None:
             return None
         self.cache[k] = res
-        return res or None
+        return res if res and "_no" not in res else None
 
     def _buscar_en_artista(self, url_artista: str, titulo: str) -> str | None:
         u = urlparse(url_artista)
@@ -80,6 +106,8 @@ class Bandcamp:
     def _leer_disco(self, url: str) -> dict | None:
         r = self._get(url)
         if not r:
+            if self.transitorio:      # error pasajero: se apunta con fecha para reintentarlo más adelante, no «para siempre»
+                return {"_no": dt.date.today().isoformat()}
             return None if (self.bloqueado or self.abiertas >= self.maximo) else {}
         m = re.search(r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>', r.texto, re.S)
         if not m:

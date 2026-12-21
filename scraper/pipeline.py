@@ -54,7 +54,7 @@ FASES = [
     ("auditoria", "scraper.auditoria", []),  # N2.7: cruza cada petición con su prueba (docs/auditoria-mensajes.md)
 ]
 # Valores por defecto; los reales salen de data/config.yaml → persistencia (N9.84/A21)
-CADUCIDAD_DIAS = 3          # una ejecución a medias más antigua no se reanuda: se empieza otra
+CADUCIDAD_DIAS = 7          # una ejecución a medias más antigua no se reanuda: se empieza otra (cada reanudación renueva el plazo: «renovada»)
 GIT_RUTAS = ["data", "docs", "site/data", "site/rss", "site/cal", "site/img", "site/index.html"]   # index.html: la previa de la portada depende de los datos
 CODIGO_PARCIAL = 75
 FUERA_DE_GIT = {"cache_http": "data/cache/http", "cache_lecturas": "data/cache/lecturas", "indice_volcado_mb": "data/cache/volcado_mb.jsonl.gz",
@@ -100,12 +100,30 @@ def rutas_de_git(config: dict | None = None) -> list[str]:
     return list(_pers(config).get("git_rutas") or GIT_RUTAS)
 
 
-def rutas_punto_control(config: dict | None = None) -> list[str]:
-    """Cachés pequeñas que se suben en cada punto de control (MusicBrainz 24 MB, etiquetas extra 16 MB…)."""
+def ficheros_de_contratos(contratos: dict | None = None) -> list[str]:
+    """N9.301: claves de `rutas` que cada fase declara en data/contratos.yaml → `escribe: [fichero:<clave>]` (sin repetir, en orden de fase)."""
+    if contratos is None:
+        from .almacen import _leer_contratos
+        contratos = _leer_contratos()
+    claves: list[str] = []
+    for c in ((contratos or {}).get("fases") or {}).values():
+        for e in (c or {}).get("escribe") or []:
+            tipo, _, k = str(e).partition(":")
+            if tipo == "fichero" and k and k not in claves:
+                claves.append(k)
+    return claves
+
+
+def rutas_punto_control(config: dict | None = None, contratos: dict | None = None) -> list[str]:
+    """Ficheros que se suben en cada punto de control: los que cada fase declara en data/contratos.yaml (`escribe: fichero:<clave>`, N9.301)
+    más las cachés pequeñas de `persistencia.punto_control.caches` (MusicBrainz 24 MB, etiquetas extra 16 MB…). Nunca lo de `fuera_de_git`."""
     config = config if config is not None else cargar_config()
-    claves = (_pers(config).get("punto_control") or {}).get("caches") or []
+    claves = list((_pers(config).get("punto_control") or {}).get("caches") or [])
+    claves += [k for k in ficheros_de_contratos(contratos) if k not in claves]
+    fuera = set(rutas_fuera_de_git(config))
     rutas = config.get("rutas") or {}
-    return [r for r in (_rel(rutas[k]) for k in claves if rutas.get(k)) if r]
+    r = [_rel(rutas[k]) for k in claves if rutas.get(k)]
+    return list(dict.fromkeys(x for x in r if x and x not in fuera))
 
 
 def ahora() -> str:
@@ -156,6 +174,8 @@ def ejecucion_vigente(estado: dict | None, modo: str, hoy: dt.datetime, dias: in
         return False
     try:
         inicio = dt.datetime.fromisoformat(estado["inicio"])
+        if estado.get("renovada"):                  # N9.302: el plazo cuenta desde la última reanudación, no desde el primer arranque
+            inicio = max(inicio, dt.datetime.fromisoformat(estado["renovada"]))
     except (KeyError, ValueError):
         return False
     return hoy - inicio < dt.timedelta(days=CADUCIDAD_DIAS if dias is None else dias)
@@ -428,6 +448,7 @@ def _main(args: list[str]) -> int:
         print(f"Se reanuda la ejecución del {estado['inicio']} (hechas: {', '.join(hechas) or 'ninguna'})", flush=True)
         estado.pop("parcial", None)
         estado.pop("motivo_parcial", None)
+        estado["renovada"] = ahora()                # N9.302: una carga de varias pasadas no caduca mientras se siga reanudando
     if manual:
         estado["manual"] = True
         print(f"Ejecución a la carta: su estado va a {os.path.basename(p_estado)} (el de {os.path.basename(p_principal)} no se toca).", flush=True)
