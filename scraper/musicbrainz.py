@@ -168,6 +168,25 @@ class MusicBrainz:
             self.completar(res)
         return res or None
 
+    def por_gid(self, gid: str, completar: bool = True) -> dict | None:
+        """N9.311: el disco por su id de release-group (un radar ya lo trae): primero el índice local, si no UNA consulta
+        `release-group/<id>` (sin búsqueda por nombre). Devuelve lo mismo que `buscar`; None si no se pudo (entonces se busca por nombre)."""
+        k = f"gid:{gid}"
+        res = self.cache.get(k)
+        if res is None:
+            fila = self.local.por_id(gid) if self.local and hasattr(self.local, "por_id") else None
+            if fila:
+                self.desde_local += 1
+            else:
+                fila = self._json(f"release-group/{gid}?fmt=json&inc=artist-credits")
+            if not fila or not fila.get("id"):
+                return None                   # 404 o error de red: no se guarda nada
+            res = self._resultado(fila, 1.0)
+            self.cache[k] = res
+        if res and completar:
+            self.completar(res)
+        return res or None
+
     def _no_encontrado_vigente(self, res: dict, k: str) -> bool:
         """¿Sigue valiendo un «no encontrado»? Si se buscó con el índice de un volcado, vale hasta que cambie el volcado (no caduca por
         días); si no, la regla de siempre: días + dispersión fija por clave, × el nº de intentos hasta `factor_reintento_max`."""

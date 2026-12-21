@@ -360,6 +360,7 @@ rutas:
   fama_artistas: data/fama_artistas.json     # oyentes (ListenBrainz) y seguidores (Deezer) de cada artista
   cache_radar_deezer: data/cache/radar_deezer.json  # número de Deezer de cada artista y sus relacionados (radar)
   indice_volcado_mb: data/cache/volcado_mb.jsonl.gz  # A6: índice local de release-groups (volcados.yml); viaja en la caché de Actions, no en git
+  indice_volcado_artistas: data/cache/volcado_artistas.jsonl.gz  # N9.312: fichas y discografías de nuestros artistas del volcado (volcados.yml); caché de Actions
   estado_pipeline_humo: data/estado_pipeline_humo.json   # modo humo (N9.81-H): su estado no pisa el de la carga real
   resumen_humo: data/resumen_humo.json                    # modo humo: resultado por fase (tiempo, peticiones, % caché, errores)
   peticiones: data/peticiones.yaml           # D.6.1: lo que lee la auditoría (scraper/auditoria.py)
@@ -379,6 +380,7 @@ artistas:
   reparto_caducidad_dias: 60          # T-A4 / N9.103-5.5: desplazamiento estable por artista (cubre toda la caducidad: ninguna semana > 15 %)
   refrescar_ficha_dias: 180           # N9.103-5.5: la ficha (origen, miembros, géneros) caduca; las guardadas sin fecha se reparten
   reparto_ficha_dias: 90
+  volcado: {activo: true}             # N9.312: ficha y discografía del índice del volcado (data/volcados.yaml) antes de preguntar a la API; si falta o es viejo, API
   max_artistas_disco: 4               # N9.103-5.6: artistas de cada disco con ficha propia (no solo el primero)
   # N9.103-5.10: nombres sin MBID → búsqueda en MusicBrainz (≤ 1/s) con umbral de nombre y puntuación; homónimos no se mezclan
   resolver_nombres: {activo: true, maximo: 300, umbral_nombre: 0.92, score_min: 95, margen: 10, reintento_dias: 90, refrescar_dias: 365}
@@ -413,7 +415,7 @@ mapear: {reintento_ninguno_wikidata_dias: 180, reintento_ninguno_maximo: 200}
 persistencia:
   # Claves de `rutas` que NO se guardan en git (son cachés y viajan en la caché de Actions como un solo fichero comprimido).
   # git_guardar las excluye al añadir y, si ya estaban versionadas, las saca con `git rm --cached` en el siguiente guardado.
-  fuera_de_git: [cache_http, cache_lecturas, indice_volcado_mb, almacen_datos]
+  fuera_de_git: [cache_http, cache_lecturas, indice_volcado_mb, indice_volcado_artistas, almacen_datos]
   git_rutas: [data, docs, site/data, site/rss, site/cal, site/img, site/index.html]   # index.html: la previa de la portada depende de los datos
   git_reintentos: 4              # subidas a `datos`; esperas 2, 4, 8, 16 s…
   caducidad_ejecucion_dias: 7    # una ejecución a medias más antigua no se reanuda; cada reanudación renueva el plazo (N9.302)

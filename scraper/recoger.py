@@ -467,7 +467,11 @@ def fase_enriquecer(c):
         if con_mb is not None and d["clave"] not in con_mb:
             d["mb"], d["mb_artistas"] = None, []
             return
-        d["mb"] = mb.buscar(it0.artista, it0.titulo, inter, completar=not solo_mixta) if mb else None
+        # N9.311: un disco de radar ya trae su mbid: se consulta por id (una ficha), no con la búsqueda por nombre; si falla, la de siempre
+        gid = mbid_rg_de(d)
+        d["mb"] = (mb.por_gid(gid, completar=not solo_mixta) if gid else None) if mb else None
+        if mb and not d["mb"]:
+            d["mb"] = mb.buscar(it0.artista, it0.titulo, inter, completar=not solo_mixta)
         d["mb_artistas"] = [mb.artista(a) for a in (d["mb"] or {}).get("artistas_id", [])[:int(rec.get("artistas_mb_por_disco", 2))]] if mb and d["mb"] else []
         if solo_mixta and d["mb"]:
             etiquetas = [e for a in d["mb_artistas"] for e in (a.get("generos") or []) + (a.get("etiquetas") or [])
@@ -912,6 +916,11 @@ def _disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc, max_
     for it in grupo:
         _anadir_fuente(disco, it, por_id)
     return disco
+
+
+def mbid_rg_de(d: dict) -> str | None:
+    """N9.311: el mbid del release-group que traen los items del grupo (los radares de MusicBrainz y ListenBrainz), o None."""
+    return next((i.mbid for i in d["items"] if getattr(i, "mbid", None)), None)
 
 
 def claves_item() -> list[str]:

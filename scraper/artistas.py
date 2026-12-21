@@ -413,9 +413,33 @@ def parecidos_artistas(config: dict, discos: list[dict], nav: Navegador) -> dict
     return datos
 
 
+def _indice_volcado(cfg: dict, R: dict, hoy: dt.date):
+    """N9.312: el índice del volcado de artistas (`volcado_mb.IndiceArtistas`) si está activo, existe, entero y con menos de `max_dias`
+    (data/volcados.yaml); si no, None y todo va por la API como siempre."""
+    if not (cfg.get("volcado") or {}).get("activo", True) or not R.get("indice_volcado_artistas"):
+        return None
+    from .config import cargar_yaml
+    from .volcado_mb import IndiceArtistas
+    p = ruta(R["indice_volcado_artistas"])
+    if not os.path.exists(p):
+        return None
+    ind = IndiceArtistas.cargar(p)
+    try:
+        maximo = int((cargar_yaml("data/volcados.yaml") or {}).get("max_dias", 14))
+    except (OSError, ValueError):
+        maximo = 14
+    edad = ind.edad_dias(hoy) if ind else None
+    if ind is None or edad is None or edad > maximo:
+        print(f"artistas: índice del volcado {'viejo (' + str(edad) + ' días)' if ind else 'dañado o cortado'}: se usa la API")
+        return None
+    print(f"artistas: índice del volcado {ind.volcado}: {len(ind.fichas)} fichas (de {edad} días)")
+    return ind
+
+
 def _discografias(cfg: dict, R: dict, discos: list[dict], nav: Navegador) -> str | None:
     """Origen y discografía de cada artista (MusicBrainz, ≤ 1/s). Devuelve el motivo si la web bloquea."""
     hoy = dt.date.today()
+    vol = _indice_volcado(cfg, R, hoy)          # N9.312: ficha y discografía del volcado; la API solo para los que no están
     tax = _taxonomia(R)
     p_cache = ruta(R.get("cache_artistas", "data/cache/artistas.json"))
     cache = _leer_json(p_cache, {})
@@ -471,7 +495,12 @@ def _discografias(cfg: dict, R: dict, discos: list[dict], nav: Navegador) -> str
             url = url_ficha(m)          # N9.103-5.3: la misma URL que usa recoger → su respuesta ya está en la caché
             if falta_wd:
                 wd_recargas += 1
-            info = _cache_http(nav, url) or pedir(url)
+            info = vol.ficha(m) if vol else None
+            if info:
+                e["fuente_ficha"] = "volcado"
+            else:
+                info = _cache_http(nav, url) or pedir(url)
+                e.pop("fuente_ficha", None)
             if info:
                 e["nombre"], e["origen"], e["wd_visto"] = info.get("name"), origen(info, tax, cfg), VERSION_FICHA
                 e["fecha_ficha"] = hoy.isoformat()
@@ -480,7 +509,13 @@ def _discografias(cfg: dict, R: dict, discos: list[dict], nav: Navegador) -> str
                 e["fallo"] = hoy.isoformat()                         # T-A3: no repetir cada día un 404
         if caducado(e.get("fecha_discografia"), refrescar, m, hoy, reparto) or necesita_repaginar(e, pagina, max_paginas):
             grupos, total, off, completo = [], None, 0, True
-            for _ in range(max_paginas):
+            if vol and m in vol.fichas:                    # N9.312: el volcado trae TODOS sus release-groups (sin páginas ni tope)
+                grupos = vol.grupos(m)
+                total = len(grupos)
+                e["fuente_discografia"] = "volcado"
+            else:
+                e.pop("fuente_discografia", None)
+            for _ in range(0 if e.get("fuente_discografia") == "volcado" else max_paginas):
                 sufijo = f"&offset={off}" if off else ""          # la primera página conserva su URL (caché ya hecha)
                 d = pedir(f"{API_MB}release-group?artist={m}&limit={pagina}{sufijo}&fmt=json")
                 if d is None:

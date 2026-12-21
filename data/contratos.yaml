@@ -34,13 +34,13 @@ fases:
 # (2) subir `version` y (3) apuntar en `versiones` la huella nueva (la prueba de tests/test_almacen.py la imprime al fallar).
 # Las versiones anteriores se conservan: así el historial de cambios del formato queda a la vista.
 claves:
-  version: 1
+  version: 2          # 2 = N9.311: Item.mbid
   item: [fuente, artista, titulo, fecha, fecha_tipo, sello, genero, tipo, nota, url, portada, extra, anio, pistas, puesto, mencion,
-         resenas_extra, fecha_publicacion, etiquetas, frase]
+         resenas_extra, fecha_publicacion, etiquetas, frase, mbid]
   candidato: [id, artista, titulo, fecha, fecha_exacta, fecha_origen, estado, sello, familias, subgeneros, etiquetas_originales,
               descripciones, etiquetas_musicbrainz_bandcamp, portada, pistas, tipo, tipo_verificado, idioma, creditos, fuentes, resenas,
               enlaces, enlace_artista_bandcamp, en_bandcamp, mbid, mbid_artistas, requiere_subgenero, primera_mencion, detectado]
-  versiones: {1: 8d80a2333ae3d021}
+  versiones: {1: 8d80a2333ae3d021, 2: 4f50272d7f3486d1}
 
 # N9.106-B11: contrato de datos con el vocabulario de ODCS (Open Data Contract Standard: apiVersion, kind, schema/properties, quality,
 # slaProperties) SIN dependencia nueva: scraper/almacen.py `validar_contrato_odcs()` comprueba la forma y `verificar_esquema()` que las
