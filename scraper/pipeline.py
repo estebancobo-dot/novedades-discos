@@ -179,6 +179,18 @@ def pendientes(estado: dict) -> list[tuple[str, str, list[str]]]:
     return [f for f in FASES if estado["fases"].get(f[0], {}).get("estado") != "hecha"]
 
 
+def apartar_enormes(max_mb: float) -> list[str]:
+    """N9.487: GitHub rechaza la subida ENTERA si un solo fichero pasa de 100 MB, y la carga dejaría de guardarse. El que se acerca se deja
+    fuera de este guardado (se queda la versión anterior) con un error a la vista, y lo demás se sube."""
+    r = subprocess.run(["git", "diff", "--cached", "--name-only", "--diff-filter=d", "-z"], cwd=RAIZ, capture_output=True, text=True)
+    enormes = [f for f in r.stdout.split("\0") if f and os.path.isfile(os.path.join(RAIZ, f)) and os.path.getsize(os.path.join(RAIZ, f)) > max_mb * 1048576]
+    for f in enormes:
+        print(f"::error title=Fichero demasiado grande para GitHub::{f} pesa {os.path.getsize(os.path.join(RAIZ, f)) / 1048576:.0f} MB (tope {max_mb:.0f}): "
+              "no se sube y se queda la versión anterior; lo demás sí", flush=True)
+        subprocess.run(["git", "reset", "-q", "--", f], cwd=RAIZ, check=False)
+    return enormes
+
+
 def git_guardar(mensaje: str, rutas: list[str] | None = None, config: dict | None = None) -> None:
     """Guarda y sube los datos. Si el remoto tiene commits nuevos, los integra y reintenta.
 
@@ -203,6 +215,7 @@ def git_guardar(mensaje: str, rutas: list[str] | None = None, config: dict | Non
             subprocess.run(["git", "add", "-A", "-f", "--", *base, *[f":(exclude){r}" for r in fuera], *ignorar], cwd=RAIZ, check=False)
         if fuera and rutas is None:
             subprocess.run(["git", "rm", "-r", "--cached", "-q", "--ignore-unmatch", "--", *fuera], cwd=RAIZ, check=False)
+        apartar_enormes(float(_pers(config).get("git_max_mb", 95)))
         if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=RAIZ).returncode == 0:
             return
         subprocess.run(["git", "commit", "-q", "-m", mensaje], cwd=RAIZ, check=True)

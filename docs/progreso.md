@@ -11,6 +11,9 @@ Si la sesión se corta, la siguiente empieza por aquí. Cada línea de "Hecho" e
 **21-dic-2026 (N9.484–N9.486):** leído entero el JavaScript de la web: 13 fallos confirmados en la web publicada y corregidos en la rama (X290–X293). Decidido probar servidor con base de datos (`docs/arquitectura.md`, N9.485);
 falta la cuenta gratuita de Cloudflare del usuario. Siguiente: comprobar N9.484 en la web publicada y seguir la lectura por `scraper/web/`.
 
+**Orden vigente (21-dic-2026, noche):** cinco bloques en `data/tareas.yaml` (`bloque:`), arriba en `docs/tareas.md`: 1 que la carga termine y se guarde · 2 que la web no falle · 3 datos completos · 4 terminar la revisión del código · 5 aguantar más años.
+No se empieza otra cosa sin cerrar lo de antes, salvo que esté esperando a una carga o a las pruebas.
+
 ## Pasos
 
 | # | Paso | Estado |
