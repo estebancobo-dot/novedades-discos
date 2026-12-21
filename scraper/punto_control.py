@@ -25,6 +25,7 @@ import runpy
 import signal
 import sys
 import threading
+import time
 
 CODIGO_PARCIAL_DEFECTO = 75          # EX_TEMPFAIL; el valor real sale de data/config.yaml → persistencia.codigo_parcial
 _vaciadores: list = []
@@ -124,6 +125,47 @@ def instalar_manejador() -> None:
     signal.signal(signal.SIGTERM, al_recibir_term)
 
 
+# N9.317: unidades (discos, artistas, fuentes…) hechas y totales de la fase en marcha, para que el orquestador estime el tiempo restante.
+_UNIDADES: dict[str, list[int]] = {}               # clave → [hechas, total] (una fase con varios hilos o subpasos suma las claves)
+_MUESTRAS: list[list[float]] = []
+_UNID_ULTIMA = [0.0]
+_INICIO = time.time()
+_UNID_CANDADO = threading.Lock()
+
+
+def _escribir_metricas(destino: str, campos: dict) -> None:
+    """Escribe `campos` en el fichero de métricas de la fase sin perder lo que ya hubiera (atómico)."""
+    try:
+        actual = {}
+        if os.path.exists(destino):
+            with open(destino, encoding="utf-8") as f:
+                actual = json.load(f)
+        actual.update(campos)
+        tmp = destino + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(actual, f)
+        os.replace(tmp, destino)
+    except (OSError, ValueError):
+        pass
+
+
+def volcar_unidades(hechas: int, total: int, clave: str = "fase", forzar: bool = False, cada_seg: float = 5.0) -> None:
+    """La fase dice cuántas unidades lleva hechas y cuántas son en total. No hace nada si no hay fichero de métricas
+    (`NOVEDADES_METRICAS_FASE`). Con varias `clave` se suman. Escribe como mucho cada `cada_seg` segundos (salvo `forzar`)."""
+    destino = os.environ.get("NOVEDADES_METRICAS_FASE")
+    if not destino:
+        return
+    with _UNID_CANDADO:
+        _UNIDADES[clave] = [int(hechas), int(total)]
+        ahora = time.time()
+        if not forzar and ahora - _UNID_ULTIMA[0] < cada_seg:
+            return
+        _UNID_ULTIMA[0] = ahora
+        h, t = sum(v[0] for v in _UNIDADES.values()), sum(v[1] for v in _UNIDADES.values())
+        _MUESTRAS[:] = (_MUESTRAS + [[round(ahora - _INICIO, 1), h]])[-60:]
+        _escribir_metricas(destino, {"unidades": {"hechas": h, "total": t, "muestras": list(_MUESTRAS)}})
+
+
 def instalar_metricas(destino: str) -> None:
     """Modo humo: al acabar la fase (o al pararla) deja en `destino` las peticiones de cada web que hicieron sus `Navegador`
     (red / caché / 304 / errores). No cambia nada del comportamiento: solo recuerda las instancias y suma sus contadores."""
@@ -144,13 +186,7 @@ def instalar_metricas(destino: str) -> None:
                 h = hosts.setdefault(host, {})
                 for k, v in c.items():
                     h[k] = h.get(k, 0) + v
-        try:
-            tmp = destino + ".tmp"
-            with open(tmp, "w", encoding="utf-8") as f:
-                json.dump({"hosts": hosts, "peticiones": sum(getattr(n, "peticiones", 0) for n in instancias)}, f)
-            os.replace(tmp, destino)
-        except OSError:
-            pass
+        _escribir_metricas(destino, {"hosts": hosts, "peticiones": sum(getattr(n, "peticiones", 0) for n in instancias)})   # conserva las unidades
 
     atexit.register(volcar)
     registrar(volcar)

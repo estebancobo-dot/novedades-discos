@@ -33,7 +33,7 @@ from .artistas_estado import Estado, Plazo, agotado, huella
 from .http import Bloqueado, Caida, Navegador, Prohibido, guardar_json
 from . import wikidata_artistas as W
 from .musicbrainz import url_ficha
-from .punto_control import registrar, registrar_guardado     # N9.301: si paran la fase a mitad (SIGTERM), se guarda lo que hay en memoria
+from .punto_control import registrar, registrar_guardado, volcar_unidades     # N9.301: si paran la fase a mitad (SIGTERM), se guarda lo que hay en memoria
 
 API_MB = "https://musicbrainz.org/ws/2/"
 
@@ -568,6 +568,7 @@ def _discografias(cfg: dict, R: dict, discos: list[dict], nav: Navegador, plazo:
     wd_recargas = 0
     orden = sorted(mbids, key=lambda x: (-mbids[x], x))          # N9.313: con el mismo nº de discos, por MBID: el orden no cambia entre ejecuciones
     for i, m in enumerate(orden):
+        volcar_unidades(i, len(orden), "fichas_y_discografias")        # N9.317: progreso (se escribe como mucho cada 5 s)
         if bloqueo or caida or consultas >= maximo or agotado(plazo) or seguidos >= max_seguidos:
             sin_hacer = len(orden) - i
             if seguidos >= max_seguidos:
@@ -1047,16 +1048,20 @@ def main(argv: list[str] | None = None) -> int:
 
     def subpaso(nombre: str, ids, webs: list[str], fn):
         sc = sub_cfg.get(nombre) or {}
-        h = huella(sorted(ids() if callable(ids) else ids), {k: cfg.get(k) for k in sc.get("claves") or []})
+        lista_ids = sorted(ids() if callable(ids) else ids)
+        h = huella(lista_ids, {k: cfg.get(k) for k in sc.get("claves") or []})
         if estado.hecho_hoy(nombre, h):
             print(f"artistas: {nombre} ya está hecho hoy con los mismos datos: se salta")
+            volcar_unidades(len(lista_ids), len(lista_ids), nombre, forzar=True)      # N9.317: lo saltado cuenta como hecho
             return None
+        volcar_unidades(0, len(lista_ids), nombre, forzar=True)
         plazo = Plazo(sc.get("minutos"))
         with medidor.trabajo(nombre, webs):
             r = fn(plazo)
         if r:                                        # bloqueo: el subpaso no terminó
             plazo.pendientes = max(plazo.pendientes or 0, 1)
         estado.anotar(nombre, h, plazo, (medidor.trabajos.get(nombre) or {}).get("peticiones", 0))
+        volcar_unidades(max(0, len(lista_ids) - int(plazo.pendientes or 0)), len(lista_ids), nombre, forzar=True)   # N9.317
         return r if isinstance(r, str) else None
 
     ids_rg = lambda: [d["mbid"] for d in discos if d.get("mbid")]

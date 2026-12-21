@@ -26,7 +26,7 @@ from .config import RAIZ, cargar_config, cargar_yaml, ruta
 from .resenas import fusionar_resenas, leer_agregador
 from .http import Bloqueado, Navegador, Prohibido, guardar_json
 from .musicbrainz import artistas_conocidos
-from .punto_control import registrar
+from .punto_control import registrar, volcar_unidades
 from .util import normalizar, similitud
 
 
@@ -620,6 +620,7 @@ def main():
         for ini in range(0, len(lista), bloque):
             for p_, r_ in pool.map(seguro, lista[ini:ini + bloque]):    # por bloques: al escribir no hay hilos tocando los discos
                 n += 1
+                volcar_unidades(n, len(candidatos), forzar=n == len(candidatos))      # N9.317: ritmo para estimar el restante
                 pendientes += p_
                 resueltos += r_
                 if n % 100 == 0:
