@@ -34,7 +34,7 @@ fases:
   W25: [X250, X251, X252, X253]      # página del artista frente a AllMusic/RYM/AOTY con datos existentes y estados claros (N9.99, docs/web.md «Detalle de artista» §5)
   W26: [X270, X271, X272]      # auditoría N9.102-4 (W1 presupuesto y buscador, W2 hosts de imagen cerrados, W3 vistas que no se destruyen; docs/web.md «N9.102-4»)
   W24: [X150, X151, X152, X153]      # listado y ficha frente a AllMusic, AOTY y RYM (N9.101–N9.103, docs/web.md «Listado y ficha, matriz frente a las referencias»)
-  W27: [X280, X281, X282, X283, X284, X285, X286, X287, X288, X289]      # accesibilidad rápida (N9.471, D1, D4, D5, D7, D11, D13, D15 de docs/estado-del-arte/ux/accesibilidad.md)
+  W27: [X280, X281, X282, X283, X284, X285, X286, X287, X288, X289, X290, X291, X292, X293]      # accesibilidad rápida (N9.471, D1, D4, D5, D7, D11, D13, D15 de docs/estado-del-arte/ux/accesibilidad.md)
   W18: [X120, X121, X122]      # cabecera en una fila, teclado y filtro «Reseñado por» (N9.12, N9.22, N9.62, docs/web.md)
 # N9.103-7.4: severidad de cada requisito (la regla ejecutable es la función de scraper/validar.py que nombra en `comprobaciones`).
 #   bloquea → si no cumple, cierra la puerta que fusiona a main (python -m scraper.validar --puerta)
@@ -2142,3 +2142,27 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X289
+- id: X290
+  texto: Cambiar de pantalla o buscar no arrastra filtros de la anterior ni deja texto en el buscador; Atrás vuelve
+  origen: data/tareas.yaml (N9.484)
+  capa: web
+  comprobaciones:
+  - web:X290
+- id: X291
+  texto: Mi música enseña todo lo guardado, también lo que ya no está en el catálogo
+  origen: data/tareas.yaml (N9.484)
+  capa: web
+  comprobaciones:
+  - web:X291
+- id: X292
+  texto: Los fallos de red y los discos que no existen se dicen, con «Reintentar»
+  origen: data/tareas.yaml (N9.484)
+  capa: web
+  comprobaciones:
+  - web:X292
+- id: X293
+  texto: «Mejor valorados» pondera por número de reseñas; los meses se restan bien a fin de mes; no se enseña un día que no se sabe
+  origen: data/tareas.yaml (N9.484)
+  capa: web
+  comprobaciones:
+  - web:X293

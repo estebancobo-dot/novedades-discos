@@ -8,6 +8,9 @@ Si la sesión se corta, la siguiente empieza por aquí. Cada línea de "Hecho" e
 (bloque V de `docs/progreso.md`), y después la web nueva (W1–W7). Pedido por el usuario el 28-nov-2026:
 "revisar todo automático y al 100 % en profundidad, de todas las capas y procesos; todo reanudable".
 
+**21-dic-2026 (N9.484–N9.486):** leído entero el JavaScript de la web: 13 fallos confirmados en la web publicada y corregidos en la rama (X290–X293). Decidido probar servidor con base de datos (`docs/arquitectura.md`, N9.485);
+falta la cuenta gratuita de Cloudflare del usuario. Siguiente: comprobar N9.484 en la web publicada y seguir la lectura por `scraper/web/`.
+
 ## Pasos
 
 | # | Paso | Estado |

@@ -115,10 +115,9 @@ servidor) + **GitHub Actions** como ejecutor. Se eligió porque:
 - la web la sirve GitHub Pages desde su CDN: rápida y sin caídas propias;
 - todo el proceso corre en GitHub, **sin depender de ninguna sesión de Claude ni gastar tokens**.
 
-Para este volumen (unos miles de discos al año) una base de datos no aporta nada que no den
-los archivos JSON. Si algún día hicieran falta búsquedas complejas en el servidor o cuentas de
-usuario, el siguiente paso natural sería SQLite (archivo único, también versionable) o una
-base gestionada, sin cambiar el resto.
+**Corregido el 21-dic-2026:** aquí ponía que «una base de datos no aporta nada que no den los archivos JSON».
+No es cierto para la web: buscar llegó a bajar 1,5 MB por consulta. La comparación con un servidor y la decisión
+están en «N9.485», al final de este documento.
 
 **Tecnologías:** Python 3.12 (requests, BeautifulSoup/lxml, PyYAML, python-dateutil) en el
 proceso de datos; JavaScript sin framework en la web (carga instantánea, sin paso de
@@ -5522,3 +5521,44 @@ Los 15 informes proponían tareas con ids que se repiten entre ellos (N9.201 es 
 - Pasos para una entidad nueva: (1) un bloque en `data/entidades.yaml` (`clave`, `titulo`, `campos_ficha`, `carpeta`, presupuestos, `fuentes`); (2) un lector que llame a `Almacen.escribir_entidad(tipo, filas)`; (3) nada más en la web. Si necesita columnas propias: migración numerada nueva (las publicadas no se editan). Prueba de la plantilla: `tests/test_entidades.py` (entidad de juguete solo con YAML).
 - Pendiente: lectores de `label.tar.xz` (MusicBrainz, 177 MB) y `labels.xml.gz` (Discogs, 88 MB; revisar sus condiciones antes de publicar), entrada en `data/contratos.yaml` y enlace desde la web (menú/buscador).
 
+
+## N9.485 ¿Web estática o con servidor y base de datos? (21-dic-2026)
+
+**Por qué era estática.** El primer encargo (Q014) pedía «estática en GitHub Pages» y después se mantuvo por el coste cero. Los estudios posteriores (A.4, E.2, N9.106-B, `ea-06-web.md`)
+compararon formatos de fichero, alojamiento y el proceso de datos, pero **no una web que pregunte a un servidor con base de datos**. Era un hueco del análisis.
+
+**Lo que ha costado.** El navegador hace el trabajo de la base de datos: hay que preparar un fichero para cada pregunta posible. Hoy son 79.830 ficheros (37.379 de datos y 32.212 páginas de disco y artista)
+y cada pregunta nueva pide otro juego. De ahí salen fallos como bajar el año entero (N9.482) o buscar solo en lo ya bajado (N9.483).
+
+**Cómo lo hacen webs parecidas** (solo lo publicado por ellas):
+
+| Web | Cómo está hecha | Fuente |
+|---|---|---|
+| MusicBrainz | PostgreSQL + buscador Solr + caché Redis/Valkey; la web pregunta al servidor | sir.readthedocs.io, blog.metabrainz.org, musicbrainz-docker |
+| ListenBrainz | PostgreSQL/TimescaleDB + Typesense (búsqueda con erratas) + Redis; páginas de servidor con React | listenbrainz.readthedocs.io/en/latest/developers/architecture.html |
+| Rate Your Music, Album of the Year, Discogs | no encontrado nada publicado sobre su interior: no se supone | — |
+
+El patrón es base de datos + buscador + caché. Un Solr o un Typesense aparte sobra con 18.000 discos: el buscador de texto de SQLite (FTS5) basta.
+
+**Medido** con los 18.056 discos y 14.157 artistas de la web, en SQLite en local (sin red; el tiempo real suma la ida y vuelta y está por medir):
+la base ocupa 75,4 MB; buscar «wilco» 0,01 ms y 0,5 KB; «live» (990 coincidencias) 1,3 ms y 3,8 KB; un género entero 0,02 ms y 2,6 KB; lo mejor de metal de 2026 2,3 ms y 10,4 KB; una ficha 0,8 KB.
+
+**Opciones gratuitas**
+
+| Opción | Límite gratis | Para nosotros |
+|---|---|---|
+| Seguir estática | GitHub Pages: 1 GB | funciona, pero cada pregunta nueva es otro juego de ficheros |
+| **Cloudflare Workers + D1** (SQLite con FTS5) | 500 MB por base, 5 millones de filas leídas y 100.000 escritas al día, 100.000 peticiones al día; al pasarse da error, no cobra | **elegida**: es SQLite, como el almacén de `scraper/almacen.py`, y no se duerme |
+| Supabase (PostgreSQL) | 500 MB; **se pausa tras una semana con poca actividad** | descartada: la web se quedaría sin datos |
+| Turso, Neon, Vercel, Netlify | no comprobado | no hace falta mientras D1 cumpla |
+
+**Decisión:** pasar las consultas a Workers + D1, empezando por un piloto de búsqueda y géneros. El proceso de datos sigue en GitHub Actions y los ficheros actuales quedan de respaldo si el servidor falla o se agota el límite.
+Si el piloto cumple, después van fichas, artistas y páginas para buscadores. Entonces sobran unos 69.000 ficheros y lo que queda (unos 9.900 de imágenes y 330 de la web) cabe en el límite de 20.000 de Cloudflare.
+
+**Riesgos que mide el piloto**
+- Filas escritas: los índices también cuentan. La primera subida pasará de 100.000 (estimación: más de 190.000) y tardará 2 o 3 días; después solo se suben los discos que cambian.
+- Filas leídas: una consulta grande lee unas 3.500 (estimación), así que caben unas 1.400 al día sin caché. Las respuestas se guardan en caché.
+- Tiempo real desde el móvil: objetivo menos de 300 ms en el percentil 75. Si no lo cumple, no se cambia.
+- Hace falta una cuenta gratuita de Cloudflare del usuario y su clave como secreto del repositorio. No se activa ningún plan de pago. Falta confirmar al crearla que no pide tarjeta.
+
+Límites consultados el 21-dic-2026: developers.cloudflare.com/d1/platform/limits, /d1/platform/pricing, /workers/platform/limits, /d1/sql-api/sql-statements; supabase.com/pricing y supabase.com/kb/faqs/platform/free-project-pausing.

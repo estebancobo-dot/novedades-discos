@@ -425,5 +425,10 @@
   "importar.ayuda": "Pega una lista con un artista por línea (o separados por comas). Se añaden a los que sigues, solo en este navegador.",
   "importar.boton": "Añadir a mis artistas",
   "importar.hecho": "{n} artistas nuevos añadidos; ya sigues {total}.",
-  "importar.vacio": "No he encontrado ningún nombre en el texto."
+  "importar.vacio": "No he encontrado ningún nombre en el texto.",
+  "ficha.sin_detalle": "No se han podido cargar las reseñas y los enlaces de este disco. Puede ser la conexión.",
+  "ficha.no_abre": "Ese disco no se puede abrir: ya no está en la web o ha fallado la conexión.",
+  "lista.perdidos": "Ya no están en el catálogo",
+  "lista.perdidos_aviso": "Los guardaste, pero la web ya no los tiene. Siguen en tu lista hasta que los quites.",
+  "lista.quitar": "Quitar"
 }

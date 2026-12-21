@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**796 tareas** · pendientes 461 · en curso 168 · hechas 167
+**799 tareas** · pendientes 461 · en curso 171 · hechas 167
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -638,6 +638,9 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 627 | N9.481 | Portadas nuevas en nuestra web cada día, sin esperar a una carga grande ni pedir permiso: portadas.yml mira cada noche si quedan portadas de webs ajenas y lanza solo las fases portadas y web. El 21-dic: 132 de 1.372 de inicio y ninguna miniatura de 200 px. | en_curso | — | **sí** |  | después |
 | 628 | N9.102-4.9 | Índice anual en columnas y Lo mejor paginado; buscar.json mínimo bajo demanda. | en_curso | — | **sí** |  | después |
 | 629 | N9.483 | Buscar decía «Nada para wilco. Se busca en todos los años» teniendo 3 discos de Wilco: el rango «Reciente» (5 meses) no se enseña al buscar pero recortaba los resultados (y los de un sello). Ahora solo limitan las fechas elegidas, que se ven con su etiqueta. | en_curso | — | **sí** |  | después |
+| 630 | N9.484 | Trece fallos encontrados al leer entero el JavaScript de la web y confirmados en la web publicada: filtros que se arrastran entre pantallas (Géneros, Lo mejor, Próximos, Mi música), texto que se queda en el buscador, Atrás que no vuelve, «sin reseñas» cuando falla la red, enlaces rotos sin aviso, guardados que desaparecen, notas de una sola reseña arriba y días inventados. La causa común: cada botón borraba su propia lista de filtros a mano; ahora hay una sola (sinFiltros). | en_curso | — | **sí** |  | después |
+| 631 | N9.485 | Web con servidor y base de datos (docs/arquitectura.md, N9.485): piloto de búsqueda y géneros con Cloudflare Workers + D1 en plan gratuito, con los ficheros actuales como respaldo. | en_curso | — | **sí** |  | después |
+| 632 | N9.486 | Terminar la revisión del código leído entero, fichero a fichero: falta styles.css, index.html y todo scraper/ (unas 19.500 líneas). Cada fallo se confirma antes de apuntarlo. | en_curso | — | **sí** |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -2201,6 +2204,21 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 
 1. Falta: Pruebas en verde y comprobarlo en la web publicada
 
+**N9.484** — Trece fallos encontrados al leer entero el JavaScript de la web y confirmados en la web publicada: filtros que se arrastran entre pantallas (Géneros, Lo mejor, Próximos, Mi música), texto que se queda en el buscador, Atrás que no vuelve, «sin reseñas» cuando falla la red, enlaces rotos sin aviso, guardados que desaparecen, notas de una sola reseña arriba y días inventados. La causa común: cada botón borraba su propia lista de filtros a mano; ahora hay una sola (sinFiltros).
+
+1. Hecho en la rama; falta Pruebas en verde y repetirlo en la web publicada
+
+**N9.485** — Web con servidor y base de datos (docs/arquitectura.md, N9.485): piloto de búsqueda y géneros con Cloudflare Workers + D1 en plan gratuito, con los ficheros actuales como respaldo.
+
+1. Hecho: comparación, límites y medida con los 18.056 discos
+2. Falta: cuenta gratuita de Cloudflare del usuario y su clave como secreto del repositorio
+3. Piloto de búsqueda y géneros; medir; decidir si se pasan también fichas y artistas
+
+**N9.486** — Terminar la revisión del código leído entero, fichero a fichero: falta styles.css, index.html y todo scraper/ (unas 19.500 líneas). Cada fallo se confirma antes de apuntarlo.
+
+1. Leídos: los 9 ficheros de site/js y sw.js
+2. Falta: scraper/web, resto de scraper, styles.css, index.html
+
 
 # Todas las tareas, por grupo
 
@@ -3105,3 +3123,6 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.481 | Portadas nuevas en nuestra web cada día, sin esperar a una carga grande ni pedir permiso: portadas.yml mira cada noche si quedan portadas de webs ajenas y lanza solo las fases portadas y web. El 21-dic: 132 de 1.372 de inicio y ninguna miniatura de 200 px. | .github/workflows/portadas.yml, scraper/portadas_diarias.py, data/config.yaml, tests/test_portadas_diarias.py | La primera ejecución nocturna en verde y, en la web publicada, menos de 5 portadas de inicio de webs ajenas (salvo las que no existen) | en_curso |
 | N9.482 | El año entero (722 KB) se bajaba por detrás al hacer scroll (en iPhone siempre) y al abrir «Lo mejor»: competía con las portadas. Ahora solo se pide al ir a buscar o al filtrar por fuera de lo cargado, y «Lo mejor» usa un fichero de 100 discos por año y familia (~15 KB). N9.75 y N9.102-4.9 lo daban por resuelto con una medida demasiado corta. | site/js/08-arranque.js, site/js/06-busqueda-datos.js, scraper/web/principal.py, scraper/web/manifiesto.py, tests/e2e/web.mjs, tests/e2e/publicada.cjs, tests/test_web_top.py, data/requisitos.yaml | X286 y X287 en verde y, en la web publicada, node tests/e2e/publicada.cjs con N9.75 y N9.102-4.9 en ✓ | hecha |
 | N9.483 | Buscar decía «Nada para wilco. Se busca en todos los años» teniendo 3 discos de Wilco: el rango «Reciente» (5 meses) no se enseña al buscar pero recortaba los resultados (y los de un sello). Ahora solo limitan las fechas elegidas, que se ven con su etiqueta. | site/js/06-busqueda-datos.js, tests/e2e/web.mjs, tests/e2e/publicada.cjs, data/requisitos.yaml | X288 en verde y «buscar wilco» con discos en tests/e2e/publicada.cjs sobre la web publicada | en_curso |
+| N9.484 | Trece fallos encontrados al leer entero el JavaScript de la web y confirmados en la web publicada: filtros que se arrastran entre pantallas (Géneros, Lo mejor, Próximos, Mi música), texto que se queda en el buscador, Atrás que no vuelve, «sin reseñas» cuando falla la red, enlaces rotos sin aviso, guardados que desaparecen, notas de una sola reseña arriba y días inventados. La causa común: cada botón borraba su propia lista de filtros a mano; ahora hay una sola (sinFiltros). | site/js/, site/i18n/, tests/e2e/web.mjs, data/requisitos.yaml | X290 a X293 en verde y las mismas comprobaciones repetidas en la web publicada | en_curso |
+| N9.485 | Web con servidor y base de datos (docs/arquitectura.md, N9.485): piloto de búsqueda y géneros con Cloudflare Workers + D1 en plan gratuito, con los ficheros actuales como respaldo. | docs/arquitectura.md, site/js/06-busqueda-datos.js | Piloto medido desde la web: buscar y abrir un género en menos de 300 ms y 15 KB en el percentil 75, 0 € y, con el servidor apagado, la web sigue funcionando | en_curso |
+| N9.486 | Terminar la revisión del código leído entero, fichero a fichero: falta styles.css, index.html y todo scraper/ (unas 19.500 líneas). Cada fallo se confirma antes de apuntarlo. | scraper/, site/styles.css, site/index.html | Lista de ficheros leídos completa en los pasos y cada fallo confirmado con su prueba | en_curso |

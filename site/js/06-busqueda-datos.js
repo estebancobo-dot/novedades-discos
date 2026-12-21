@@ -451,8 +451,9 @@ function completarParcial(carga) {
   });
 }
 
-let RANGO_PREVIO = null;
+let RANGO_PREVIO = null, ESCRIBIENDO = false;
 function actualizar() {
+  if (!ESCRIBIENDO && $("#q").value.trim() !== estado.q) $("#q").value = estado.q;      // N9.484: el buscador siempre dice lo que se está buscando («Quitar filtros» y Géneros dejaban el texto)
   // N9.116: elegir otro rango de fechas (chips, semana, panel) apaga «Destacados» (que es un interruptor aparte y deja Próximos casi vacío)
   const rango = estado.desde + "|" + estado.hasta;
   if (RANGO_PREVIO !== null && rango !== RANGO_PREVIO && estado.destacados) estado.destacados = false;

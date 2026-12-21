@@ -425,5 +425,10 @@
   "importar.ayuda": "Paste a list with one artist per line (or comma-separated). They are added to the artists you follow, in this browser only.",
   "importar.boton": "Add to my artists",
   "importar.hecho": "{n} new artists added; you now follow {total}.",
-  "importar.vacio": "No names found in the text."
+  "importar.vacio": "No names found in the text.",
+  "ficha.sin_detalle": "The reviews and links for this album could not be loaded. It may be your connection.",
+  "ficha.no_abre": "That album can't be opened: it is no longer on the site or the connection failed.",
+  "lista.perdidos": "No longer in the catalogue",
+  "lista.perdidos_aviso": "You saved these, but the site no longer has them. They stay in your list until you remove them.",
+  "lista.quitar": "Remove"
 }
