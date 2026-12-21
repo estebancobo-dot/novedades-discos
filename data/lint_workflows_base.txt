@@ -1,0 +1,5 @@
+# Línea base de avisos de actionlint y zizmor sobre .github/workflows (N9.303). Un aviso nuevo (o más veces el mismo) hace fallar el job
+# «workflows» de Pruebas; los de aquí ya existían. Formato: N<TAB>herramienta|fichero|aviso.
+# SIN_LINEA_BASE
+# ^ Esta marca se quita cuando la primera ejecución de Pruebas imprima la línea base (resumen del job «workflows») y se copie aquí debajo.
+# Las herramientas no se instalan en local (solo en el workflow), por eso no se pudo generar al escribir esto.
