@@ -695,10 +695,17 @@ _LOGICOS = {"string", "integer", "number", "boolean", "date", "timestamp", "arra
 
 def _leer_contratos() -> dict:
     try:
-        return cargar_yaml("data/contratos.yaml") or {}
+        c = cargar_yaml("data/contratos.yaml") or {}
     except FileNotFoundError:
         with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data/contratos.yaml"), encoding="utf-8") as f:
-            return __import__("yaml").safe_load(f) or {}
+            c = __import__("yaml").safe_load(f) or {}
+    # N9.323: una fase nueva puede declarar `lee`/`escribe` en data/fases.yaml; el contrato de contratos.yaml manda si está en los dos
+    from .fases import contratos_extra
+    fases = c.setdefault("fases", {})
+    for n, d in contratos_extra().items():
+        if n not in fases:
+            fases[n] = {"lee": d.get("lee", []), "escribe": d.get("escribe", [])}
+    return c
 
 
 def validar_contrato_odcs(contrato: dict | None = None) -> list[str]:
