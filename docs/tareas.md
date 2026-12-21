@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**778 tareas** · pendientes 465 · en curso 174 · hechas 139
+**779 tareas** · pendientes 466 · en curso 174 · hechas 139
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -648,6 +648,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 637 | N9.463 | `datacontract lint` del bloque ODCS de `contratos.yaml` y decisión sobre subir de ODCS 3.1 a 3.2.0 (nota con las diferencias). | pendiente | — | **sí** |  | después |
 | 638 | N9.464 | `pytest-randomly` en una ejecución de prueba para listar los tests de orden dependiente; arreglar o dejar fuera con motivo. | pendiente | N9.305 | no |  | después |
 | 639 | N9.465 | Limpieza de tareas.yaml según los informes (sin borrar historia): anular N9.102-2.10 (918 agregadores: son 15), borrar el código y la config de iTunes y Last.fm sin clave (N9.102-2.11 ≡ N9.103-2.2), cerrar con la tabla actual N9.102-2.9 ≡ N9.103-3.8 (11.342, no 7.277), reformular N9.128 («finales buenos por segundo», no ≥0,8 consultas/s), corregir la contradicción de N9.103-5.7 (solo Álbum+EP, decidido en el mensaje 246), y fusionar duplicadas indicando «cubierta por». | pendiente | N9.318 | no |  | después |
+| 640 | N9.466 | Caché de Actions al 99 % (9,9 de 10 GB, aviso del vigilante del 21-dic durante la primera carga completa): GitHub expulsa las más viejas al llegar al tope y puede llevarse las cachés de páginas y lecturas o los índices de volcado. Limpieza propia en un workflow (gh cache delete con GITHUB_TOKEN; la sesión no puede listar cachés: el proxy lo prohíbe): borrar las de ramas cerradas, dependabot y humo, y conservar solo la última de cada familia de claves (cache-datos-*, volcado-mb-f2-*, volcado-artistas-*). Medir el tamaño por familia antes de decidir. | pendiente | — | **sí** |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -2174,6 +2175,10 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 
 1. Origen: informe 01-recoger §9; 02-enriquecer-criticas §7; 04-artistas §4; 05-salidas §4; 06-infra §4; 07-tareas-docs §1-2 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
 
+**N9.466** — Caché de Actions al 99 % (9,9 de 10 GB, aviso del vigilante del 21-dic durante la primera carga completa): GitHub expulsa las más viejas al llegar al tope y puede llevarse las cachés de páginas y lecturas o los índices de volcado. Limpieza propia en un workflow (gh cache delete con GITHUB_TOKEN; la sesión no puede listar cachés: el proxy lo prohíbe): borrar las de ramas cerradas, dependabot y humo, y conservar solo la última de cada familia de claves (cache-datos-*, volcado-mb-f2-*, volcado-artistas-*). Medir el tamaño por familia antes de decidir.
+
+1. 21-dic: apuntada al saltar el aviso del vigilante durante la carga. Es destructiva: se hace después de la carga y con la lista de lo que se borra a la vista. No se ha tocado nada.
+
 
 # Todas las tareas, por grupo
 
@@ -3060,3 +3065,4 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.463 | `datacontract lint` del bloque ODCS de `contratos.yaml` y decisión sobre subir de ODCS 3.1 a 3.2.0 (nota con las diferencias). | data/contratos.yaml, tests/test_contratos_odcs.py | Prueba: lint pasa en un directorio temporal | pendiente |
 | N9.464 | `pytest-randomly` en una ejecución de prueba para listar los tests de orden dependiente; arreglar o dejar fuera con motivo. | requirements-dev.txt | Informe de fallos con la semilla | pendiente |
 | N9.465 | Limpieza de tareas.yaml según los informes (sin borrar historia): anular N9.102-2.10 (918 agregadores: son 15), borrar el código y la config de iTunes y Last.fm sin clave (N9.102-2.11 ≡ N9.103-2.2), cerrar con la tabla actual N9.102-2.9 ≡ N9.103-3.8 (11.342, no 7.277), reformular N9.128 («finales buenos por segundo», no ≥0,8 consultas/s), corregir la contradicción de N9.103-5.7 (solo Álbum+EP, decidido en el mensaje 246), y fusionar duplicadas indicando «cubierta por». | data/tareas.yaml | Prueba: test_tareas pasa; las tareas anuladas llevan «cubierta por» o «anulada» | pendiente |
+| N9.466 | Caché de Actions al 99 % (9,9 de 10 GB, aviso del vigilante del 21-dic durante la primera carga completa): GitHub expulsa las más viejas al llegar al tope y puede llevarse las cachés de páginas y lecturas o los índices de volcado. Limpieza propia en un workflow (gh cache delete con GITHUB_TOKEN; la sesión no puede listar cachés: el proxy lo prohíbe): borrar las de ramas cerradas, dependabot y humo, y conservar solo la última de cada familia de claves (cache-datos-*, volcado-mb-f2-*, volcado-artistas-*). Medir el tamaño por familia antes de decidir. | .github/workflows/vigilante.yml, scraper/vigilante.py | Prueba: la limpieza elige para borrar solo cachés fuera de las familias protegidas y conserva la última de cada una (lista simulada); el vigilante deja de avisar bajo el 70 % | pendiente |
