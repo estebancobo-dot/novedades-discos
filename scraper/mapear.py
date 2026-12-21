@@ -21,6 +21,7 @@ import urllib.parse
 from .clasificar import Taxonomia, cargar_mapeo, guardar_mapeo, tiene_palabra_de_genero      # noqa: F401 (reexportada: la regla vive en clasificar)
 from .config import RAIZ, cargar_config, cargar_yaml, ruta
 from .http import Bloqueado, Navegador
+from .punto_control import volcar_unidades
 from .util import normalizar
 
 API = "https://www.wikidata.org/w/api.php?format=json&"
@@ -357,7 +358,9 @@ def main(args: list[str] | None = None) -> int:
     # 1) Wikidata para lo que quede
     wd = Wikidata(Navegador(config, RAIZ))
     hechas = sin_respuesta = con_sub = seguidas = 0
-    for k in pend[:maximo]:
+    a_resolver = pend[:maximo]
+    for i_, k in enumerate(a_resolver, 1):
+        volcar_unidades(i_ - 1, len(a_resolver))        # N9.317: ritmo para estimar el restante
         try:
             r = resolver(mapeo[k]["etiqueta"], wd, tax)
         except Exception as e:       # N9.306: un fallo imprevisto con una etiqueta (también robots) no para la carga: se queda pendiente
@@ -377,6 +380,7 @@ def main(args: list[str] | None = None) -> int:
         if hechas % 50 == 0:
             guardar_mapeo(p, mapeo)
             print(f"  {hechas}/{min(len(pend), maximo)} etiquetas", flush=True)
+    volcar_unidades(len(a_resolver), len(a_resolver), forzar=True)
     completar_mapeo(mapeo, tax)          # tipo / familia / confianza de lo recién resuelto
     guardar_mapeo(p, mapeo)
     quedan = sum(1 for v in mapeo.values() if v["subgenero"] == "pendiente")

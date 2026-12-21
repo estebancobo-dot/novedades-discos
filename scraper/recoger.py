@@ -275,6 +275,7 @@ def fase_leer(c):
     items: list[Item] = []
     carpeta_lecturas = ruta(config["rutas"].get("cache_lecturas", "data/cache/lecturas"))
     horas_lectura = 0 if "--refrescar" in args else float(rec.get("horas_validez_lecturas", 30))
+    leidas_f: list[int] = []                # N9.317: fuentes ya leídas (append es atómico entre hilos)
     def leer_una(f):
         huella = _huella(f, c.huella_ventana)
         res = cargar_lectura(carpeta_lecturas, f["id"], huella, horas_lectura)
@@ -289,6 +290,8 @@ def fase_leer(c):
                 res = ResultadoFuente(f["id"], "error", f"{type(e).__name__}: {str(e)[:200]}")
             guardar_lectura(carpeta_lecturas, res, huella)
         log(f"  leída {f['id']}: {res.estado} · {len(res.items)} items")
+        leidas_f.append(1)
+        volcar_unidades(len(leidas_f), len(fuentes), "fuentes", forzar=len(leidas_f) >= len(fuentes))
         return f, res
 
     # Varias fuentes a la vez: son webs distintas y cada web conserva su propio ritmo (candado por web).
@@ -498,7 +501,7 @@ def fase_enriquecer(c):
 
     # MusicBrainz tarda segundos en responder: con varios hilos se aprovecha la espera, pero el
     # ritmo sigue limitado por el intervalo de config (una petición cada 1,1 s como máximo).
-    from .punto_control import registrar          # R4: si la paran a mitad (SIGTERM), se vacían las cachés de MusicBrainz y Bandcamp
+    from .punto_control import registrar, volcar_unidades          # R4: si la paran a mitad (SIGTERM), se vacían las cachés de MusicBrainz y Bandcamp
     if mb:
         registrar(mb.guardar)
     if bc:
@@ -519,6 +522,7 @@ def fase_enriquecer(c):
     t_mb = time.time()
     with ThreadPoolExecutor(max_workers=hilos) as ex:
         for n, _ in enumerate(ex.map(enriquecer_mb, discos), 1):
+            volcar_unidades(n, len(discos), "discos_mb", forzar=n == len(discos))      # N9.317: ritmo para estimar el restante
             if n % int(rec.get("log_cada_discos", 50)) == 0:
                 if mb:
                     lat = mb.seg_en_get / max(1, mb.llamadas_reales)
