@@ -12,12 +12,12 @@ from .comun import _absoluta, _carpeta_nueva, _norm_artista, clave_archivo
 from .feeds import escribir_sitemap
 
 
-def _fichas_por_disco(base: str, salida: list[dict], indice: list[dict], fichas: dict, n_parecidos: int = 6, n_mismo: int = 20) -> int:
+def _fichas_por_disco(base: str, salida: list[dict], indice: list[dict], fichas: dict, n_parecidos: int = 6, n_mismo: int = 20, solo_ids: set | None = None) -> int:
     """N9.102-4.5: `site/data/d/<id>.json`, lo único que pide la web al abrir una ficha (antes: un trozo de mes de ~7 KB, y para «Parecidos» y «Más de este
     artista» los años enteros de discos, 2,3 MB cada uno). Lleva `r` (el registro ligero del disco, por si se abre desde un enlace sin el índice cargado),
     `f` (su detalle: reseñas, canciones, enlaces…), `p` (los parecidos: otro artista con algún subgénero en común, por nº de subgéneros en común y cercanía
     de fecha) y `m` (más discos del mismo artista, el más reciente primero), los dos en el formato del índice, con sus portadas. Debe dar lo mismo que
-    htmlRelacionados() de site/app.js."""
+    htmlRelacionados() de site/app.js. N9.327: con `solo_ids` solo se escriben esos discos (los demás se calculan igual, por si son parecidos de otros); None = todos."""
     carpeta = _carpeta_nueva(base, "data/d")
     reg = {x["id"]: x for x in indice}
     det = {i: v for mes in fichas.values() for i, v in mes.items()}
@@ -30,6 +30,8 @@ def _fichas_por_disco(base: str, salida: list[dict], indice: list[dict], fichas:
             por_sub.setdefault(sg, []).append(i)
         por_artista.setdefault(claves[i], []).append(i)
     for i, d in enumerate(salida):
+        if solo_ids is not None and d["id"] not in solo_ids:
+            continue
         cuenta: dict[int, int] = {}
         for sg in set(d.get("subgeneros") or []):
             for j in por_sub[sg]:
@@ -44,7 +46,7 @@ def _fichas_por_disco(base: str, salida: list[dict], indice: list[dict], fichas:
             x["m"] = [reg[salida[j]["id"]] for j in mismos]
         with open(os.path.join(carpeta, f'{d["id"]}.json'), "w", encoding="utf-8") as f:
             json.dump(x, f, ensure_ascii=False, separators=(",", ":"))
-    return len(salida)
+    return len(salida) if solo_ids is None else sum(1 for d in salida if d["id"] in solo_ids)
 
 
 def _paginas_disco(base: str, discos: list[dict], idioma: str) -> int:
