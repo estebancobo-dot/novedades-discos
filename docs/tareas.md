@@ -2,11 +2,11 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**802 tareas** · pendientes 463 · en curso 170 · hechas 169
+**805 tareas** · pendientes 465 · en curso 171 · hechas 169
 
 ## Ahora: 13 tareas en 5 bloques
 
-Se hacen en este orden. Las otras 620 abiertas esperan detrás.
+Se hacen en este orden. Las otras 623 abiertas esperan detrás.
 
 **1. Que la carga termine y se guarde**
 
@@ -20,7 +20,7 @@ Se hacen en este orden. Las otras 620 abiertas esperan detrás.
 
 - N9.484 (en_curso): Trece fallos encontrados al leer entero el JavaScript de la web y confirmados en la web publicada: filtros que se arrastran entre pantallas (Géneros, Lo mejor, Próximos, Mi música), texto que se queda en el buscador, Atrás que no vuelve, «sin reseñas» cuando falla la red, enlaces rotos sin aviso, guardados que desaparecen, notas de una sola reseña arriba y días inventados. La causa común: cada botón borraba su propia lista de filtros a mano; ahora hay una sola (sinFiltros).
 - N9.481 (en_curso): Portadas nuevas en nuestra web cada día, sin esperar a una carga grande ni pedir permiso: portadas.yml mira cada noche si quedan portadas de webs ajenas y lanza solo las fases portadas y web. El 21-dic: 132 de 1.372 de inicio y ninguna miniatura de 200 px.
-- N9.488 (pendiente): Géneros, filtrar un género en todas las fechas y Mi música bajan 1.537 KB cada una (medido el 21-dic en la web publicada). Sin servidor ni cuentas: recuento de géneros en un fichero pequeño, un fichero por género con sus discos por tandas y Mi música con la ficha de cada guardado.
+- N9.488 (en_curso): Géneros, filtrar un género en todas las fechas y Mi música bajan 1.537 KB cada una (medido el 21-dic en la web publicada). Sin servidor ni cuentas: recuento de géneros en un fichero pequeño, un fichero por género con sus discos por tandas y Mi música con la ficha de cada guardado.
 
 **3. Que los datos estén completos**
 
@@ -48,7 +48,7 @@ Se hacen en este orden. Las otras 620 abiertas esperan detrás.
 | 5 | N9.326 | Respaldo del almacén: snapshot comprimido .db.zst con VACUUM INTO (almacen_datos.db pesa 129 MB y no puede ir a git), Release de GitHub con rotación de 3 (subir antes de borrar; nunca --clobber sobre un único asset), .db fuera de git; plan B novedades.db.zst en git y squash periódico de la rama datos. | en_curso | — | **sí** |  | después |
 | 6 | N9.484 | Trece fallos encontrados al leer entero el JavaScript de la web y confirmados en la web publicada: filtros que se arrastran entre pantallas (Géneros, Lo mejor, Próximos, Mi música), texto que se queda en el buscador, Atrás que no vuelve, «sin reseñas» cuando falla la red, enlaces rotos sin aviso, guardados que desaparecen, notas de una sola reseña arriba y días inventados. La causa común: cada botón borraba su propia lista de filtros a mano; ahora hay una sola (sinFiltros). | en_curso | — | **sí** |  | después |
 | 7 | N9.481 | Portadas nuevas en nuestra web cada día, sin esperar a una carga grande ni pedir permiso: portadas.yml mira cada noche si quedan portadas de webs ajenas y lanza solo las fases portadas y web. El 21-dic: 132 de 1.372 de inicio y ninguna miniatura de 200 px. | en_curso | — | **sí** |  | después |
-| 8 | N9.488 | Géneros, filtrar un género en todas las fechas y Mi música bajan 1.537 KB cada una (medido el 21-dic en la web publicada). Sin servidor ni cuentas: recuento de géneros en un fichero pequeño, un fichero por género con sus discos por tandas y Mi música con la ficha de cada guardado. | pendiente | — | **sí** |  | después |
+| 8 | N9.488 | Géneros, filtrar un género en todas las fechas y Mi música bajan 1.537 KB cada una (medido el 21-dic en la web publicada). Sin servidor ni cuentas: recuento de géneros en un fichero pequeño, un fichero por género con sus discos por tandas y Mi música con la ficha de cada guardado. | en_curso | — | **sí** |  | después |
 | 9 | N9.489 | Los requisitos en rojo de la última validación (R5, R19, R26, R30, R31, C1, J4, J6, R42, R44, P41, P9, X102, X132, X133, X135, P15): por cada uno, la causa y si es fallo real, dato que falta por la carga o medida mal hecha. | pendiente | N9.487 | no |  | después |
 | 10 | N9.486 | Terminar la revisión del código leído entero, fichero a fichero: falta styles.css, index.html y todo scraper/ (unas 19.500 líneas). Cada fallo se confirma antes de apuntarlo. | en_curso | — | **sí** |  | después |
 | 11 | N9.324 | Escala a 5-10 años: particiones por año (estado y huella por partición; añadir 2024 ejecuta solo 2024), discos/descartados/candidatos por mes, ningún fichero versionado crece con los años (discos.json pasaría de 69 MB a unos 345 MB a 10 años), ventana de años y partición (mes, trimestre, año) en configuración. | en_curso | N9.326 | no |  | después |
@@ -674,6 +674,9 @@ Se hacen en este orden. Las otras 620 abiertas esperan detrás.
 | 631 | N9.473 | Tema Auto/Claro/Oscuro con interruptor, color-scheme y dos theme-color; letras secundarias a 13 px y controles menores de 24 px. Origen: N9.468 (docs/web.md, estado del arte de UX). | pendiente | N9.468 | no |  | después |
 | 632 | N9.474 | Filtros y navegación: chips combinables que se recuerdan, vista y orden como chips visibles, contador «Mostrando N de M», Géneros visible, cabecera más baja, esqueleto inicial y pantalla de error con Reintentar. Origen: N9.468 (docs/web.md, estado del arte de UX). | pendiente | N9.468 | no |  | después |
 | 633 | N9.485 | Web con servidor y base de datos (docs/arquitectura.md, N9.485): piloto de búsqueda y géneros con Cloudflare Workers + D1 en plan gratuito, con los ficheros actuales como respaldo. | en_curso | — | no | En pausa: el usuario no quiere crear una cuenta sin garantías (21-dic); se resuelve antes sin servidor con N9.488 | después |
+| 634 | N9.490 | Listado de sellos: índice de los 6.857 sellos que ya tienen los discos, con su número de discos, buscador y orden, y la página de cada uno pidiendo solo sus discos (hoy filtrar por sello baja los años enteros y no hay listado). 2.090 discos no traen sello. | pendiente | — | **sí** |  | después |
+| 635 | N9.491 | Búsqueda como la de Spotify o Tidal: resultados agrupados (artistas, discos, sellos), lo más conocido primero, y erratas sin bajar todos los discos (hoy 1,5 MB). Canciones: hoy no se pueden buscar. | pendiente | N9.490 | no |  | después |
+| 636 | N9.492 | 20 años de discos (hoy solo 2025, 2026 y lo anunciado de 2027): decidir servidor con base de datos o base de datos en la propia web antes de cargar años viejos. | pendiente | N9.326 | no |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -701,6 +704,10 @@ Se hacen en este orden. Las otras 620 abiertas esperan detrás.
 **N9.481** — Portadas nuevas en nuestra web cada día, sin esperar a una carga grande ni pedir permiso: portadas.yml mira cada noche si quedan portadas de webs ajenas y lanza solo las fases portadas y web. El 21-dic: 132 de 1.372 de inicio y ninguna miniatura de 200 px.
 
 1. Falta: ver la primera noche y medir la web
+
+**N9.488** — Géneros, filtrar un género en todas las fechas y Mi música bajan 1.537 KB cada una (medido el 21-dic en la web publicada). Sin servidor ni cuentas: recuento de géneros en un fichero pequeño, un fichero por género con sus discos por tandas y Mi música con la ficha de cada guardado.
+
+1. 21-dic: hecho y medido en local: Géneros 0 KB, un género en todas las fechas 0 KB al entrar (indie rock entero, 185), «Todas» 0, Mi música con 12 guardados 5. Falta Pruebas y la web publicada.
 
 **N9.486** — Terminar la revisión del código leído entero, fichero a fichero: falta styles.css, index.html y todo scraper/ (unas 19.500 líneas). Cada fallo se confirma antes de apuntarlo.
 
@@ -2249,6 +2256,10 @@ Se hacen en este orden. Las otras 620 abiertas esperan detrás.
 3. Falta: visto bueno del usuario, su cuenta gratuita de Cloudflare y su clave como secreto del repositorio
 4. Piloto de búsqueda y géneros; medir; decidir si se pasan también fichas y artistas
 
+**N9.492** — 20 años de discos (hoy solo 2025, 2026 y lo anunciado de 2027): decidir servidor con base de datos o base de datos en la propia web antes de cargar años viejos.
+
+1. 21-dic, medido con 180.000 discos simulados y SQLite leída a trozos (GitHub Pages admite pedir trozos: 206): base de 129 MB; género de 2014 por nota 280 KB en 70 lecturas; género en 20 años por nota 472 KB en 118; un sello 196 KB; lista de sellos 16 KB; buscar «radio» 1.824 KB; género, país y nota a la vez 980 KB. Conclusión: sirve para listas con el orden preparado; para buscar y combinar filtros, no: eso pide un servidor.
+
 
 # Todas las tareas, por grupo
 
@@ -3157,5 +3168,8 @@ Se hacen en este orden. Las otras 620 abiertas esperan detrás.
 | N9.485 | Web con servidor y base de datos (docs/arquitectura.md, N9.485): piloto de búsqueda y géneros con Cloudflare Workers + D1 en plan gratuito, con los ficheros actuales como respaldo. | docs/arquitectura.md, site/js/06-busqueda-datos.js | Piloto medido desde la web: buscar y abrir un género en menos de 300 ms y 15 KB en el percentil 75, 0 € y, con el servidor apagado, la web sigue funcionando | en_curso |
 | N9.486 | Terminar la revisión del código leído entero, fichero a fichero: falta styles.css, index.html y todo scraper/ (unas 19.500 líneas). Cada fallo se confirma antes de apuntarlo. | scraper/, site/styles.css, site/index.html | Lista de ficheros leídos completa en los pasos y cada fallo confirmado con su prueba | en_curso |
 | N9.487 | Ningún fichero de `datos` llega a los 100 MB que rechaza GitHub: novedades.db (81,5 MB el 21-dic a las 23:36, 15 MB más que por la mañana) baja a 32,6 MB comprimiendo la caché; discos.json, un disco por línea (68 → 54 MB); y si alguno se pasa, se deja fuera y lo demás se guarda. N9.309 solo avisaba al final de la carga, cuando ya no servía. | scraper/almacen.py, scraper/cache_almacen.py, scraper/pipeline.py, scraper/http.py, scraper/datos_io.py, data/config.yaml | tests/test_tamano_git.py en verde y, en la rama datos tras la siguiente reanudación, novedades.db por debajo de 45 MB | en_curso |
-| N9.488 | Géneros, filtrar un género en todas las fechas y Mi música bajan 1.537 KB cada una (medido el 21-dic en la web publicada). Sin servidor ni cuentas: recuento de géneros en un fichero pequeño, un fichero por género con sus discos por tandas y Mi música con la ficha de cada guardado. | scraper/web/, site/js/, tests/e2e/web.mjs, tests/e2e/publicada.cjs | Las tres por debajo de 100 KB en la web publicada, con el mismo resultado que hoy | pendiente |
+| N9.488 | Géneros, filtrar un género en todas las fechas y Mi música bajan 1.537 KB cada una (medido el 21-dic en la web publicada). Sin servidor ni cuentas: recuento de géneros en un fichero pequeño, un fichero por género con sus discos por tandas y Mi música con la ficha de cada guardado. | scraper/web/, site/js/, tests/e2e/web.mjs, tests/e2e/publicada.cjs | Las tres por debajo de 100 KB en la web publicada, con el mismo resultado que hoy | en_curso |
 | N9.489 | Los requisitos en rojo de la última validación (R5, R19, R26, R30, R31, C1, J4, J6, R42, R44, P41, P9, X102, X132, X133, X135, P15): por cada uno, la causa y si es fallo real, dato que falta por la carga o medida mal hecha. | scraper/validar.py, data/requisitos.yaml | Cada requisito en verde o con su causa y su tarea escritas | pendiente |
+| N9.490 | Listado de sellos: índice de los 6.857 sellos que ya tienen los discos, con su número de discos, buscador y orden, y la página de cada uno pidiendo solo sus discos (hoy filtrar por sello baja los años enteros y no hay listado). 2.090 discos no traen sello. | scraper/web/, site/js/, tests/e2e/web.mjs | Prueba en navegador: el listado cuenta como los datos y abrir un sello pide menos de 100 KB | pendiente |
+| N9.491 | Búsqueda como la de Spotify o Tidal: resultados agrupados (artistas, discos, sellos), lo más conocido primero, y erratas sin bajar todos los discos (hoy 1,5 MB). Canciones: hoy no se pueden buscar. | scraper/web/buscar.py, site/js/06-busqueda-datos.js | Lista fija de búsquedas reales (con erratas) con el resultado esperado entre los tres primeros | pendiente |
+| N9.492 | 20 años de discos (hoy solo 2025, 2026 y lo anunciado de 2027): decidir servidor con base de datos o base de datos en la propia web antes de cargar años viejos. | docs/arquitectura.md, servidor/ | Medida con 180.000 discos simulados: género y año, género en 20 años por nota, sello y búsqueda con erratas | pendiente |

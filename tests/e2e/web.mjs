@@ -2687,6 +2687,36 @@ for (const [ancho, tope] of [[412, 0.06], [1280, 0.03]]) {
   comprobar(o.nota && o.mes === '2027-02-282026-11-30' && !o.dia, `N9.484: «Mejor valorados» pondera por reseñas (${o.nota}); fin de mes ${o.mes}; sin día inventado (${!o.dia})`, 'X293');
   await ctx.close();
 }
+// X294–X296 (N9.488): géneros, un género en todas las fechas y Mi música piden solo lo suyo (antes, los años enteros: 1,5 MB) y enseñan lo mismo
+{
+  const ctx = await ctxN9(412); const p = await ctx.newPage(); const pet = [];
+  p.on('request', r => { const m = r.url().match(/\/data\/((?:genero|anio|artistas)\/[^?]*)$/); if (m) pet.push(m[1]); });
+  const leer = f => JSON.parse(fs.readFileSync(path.join(RAIZ, 'data', f), 'utf8')), base = leer('base.json');
+  const todos = Object.keys(base.anios).flatMap(a => leer(`anio/${a}.json`).discos), anios = () => pet.filter(u => /^anio/.test(u)).length;
+  const sub = Object.entries(base.cuentas).filter(([k]) => /^s-[^_]/.test(k)).map(([k, x]) => [k.slice(2), Object.values(x).reduce((s, n) => s + n, 0)]).sort((a, b) => Math.abs(a[1] - 300) - Math.abs(b[1] - 300))[0][0];
+  const real = todos.filter(d => d.subgeneros.includes(sub)), cab = () => p.evaluate(() => +document.querySelector('[data-seccion="resultados"] h2 span:last-child').textContent.replace(/\D/g, ''));
+  await listoN9(p, '?generos=1'); await p.waitForSelector('.genero');
+  const g = await p.evaluate(s => ({ n: +document.querySelector(`.genero[data-sub="${s}"]`).dataset.n, total: +document.querySelector('[data-seccion="generos"] h2 span:last-child').textContent.replace(/\D/g, '') }), sub);
+  comprobar(g.n === real.length && g.total === todos.length && !pet.length, `N9.488: Géneros cuenta bien (${sub} ${g.n} de ${real.length}; total ${g.total} de ${todos.length}) sin bajar discos (${pet.join()})`, 'X294');
+  await p.click(`.genero[data-sub="${sub}"]`); await p.waitForSelector('[data-seccion="resultados"]'); const n1 = await cab();
+  for (let i = 0; i < 60 && await p.$('#mas'); i++) { await p.evaluate(() => document.querySelector('#mas')?.click()); await p.waitForTimeout(80); }
+  const v = await p.evaluate(() => [...document.querySelectorAll('#contenido .tarjeta')].map(x => x.dataset.id)), n2 = await cab();
+  comprobar(n1 === real.length && n2 === real.length && v.length === real.length && new Set(v).size === v.length && real.every(d => v.includes(d.id)) && !anios(),
+    `N9.488: ${sub} en todas las fechas dice ${n1} y al final enseña ${v.length} de ${real.length}, sin repetir y sin los años enteros (${anios()})`, 'X295');
+  // un año, ordenado por nota: lo mismo que con todos los discos
+  const a = Object.keys(base.anios)[0]; await listoN9(p, `?sub=${sub}&desde=${a}-01-01&hasta=${a}-12-31&orden=nota`); await p.waitForSelector('#contenido .tarjeta');
+  const o = await p.evaluate(() => [...document.querySelectorAll('#contenido .tarjeta')].map(x => { const d = POR_ID[x.dataset.id]; return d.nota == null ? -1 : ponderada(d); }));
+  const { media, peso } = base.ponderacion, mejor = Math.max(...real.filter(d => d.fecha.startsWith(a) && d.nota != null).map(d => (d.nota * d.n_notas + media * peso) / (d.n_notas + peso)));
+  comprobar(Math.abs(o[0] - mejor) < 1e-9 && o.every((x, i) => !i || x <= o[i - 1] + 1e-9) && !anios(), `N9.488: ${sub} de ${a} por nota empieza por el mejor (${o[0]?.toFixed(2)} de ${mejor.toFixed(2)}) sin los años enteros (${anios()})`, 'X295');
+  await ctx.close();
+  const viejos = todos.filter(d => d.fecha < base.desde_inicio).slice(0, 8), ml = Object.fromEntries(viejos.map(d => [d.id, { a: d.artista, t: d.titulo, f: d.fecha, e: { luego: 1 } }]));
+  const c2 = await ctxN9(412); await c2.addInitScript(x => localStorage.setItem('nd:milista', x), JSON.stringify(ml)); const q = await c2.newPage(); const pet2 = [];
+  q.on('request', r => { const m = r.url().match(/\/data\/((?:genero|anio)\/[^?]*)$/); if (m) pet2.push(m[1]); });
+  await listoN9(q, '?milista=1'); await q.waitForSelector('[data-seccion="lista-luego"] .tarjeta', { timeout: 30000 }).catch(() => {});
+  const m = await q.evaluate(() => document.querySelectorAll('[data-seccion="lista-luego"] .tarjeta').length);
+  comprobar(m === viejos.length && !pet2.length, `N9.488: Mi música enseña ${m} de ${viejos.length} guardados antiguos sin bajar los años (${pet2.join()})`, 'X296');
+  await c2.close();
+}
 // X161 (N9.102-4.5): abrir una ficha = 1 petición a data/d/<id>.json (≤ 6 KB comprimidos) que ya trae «Parecidos» y «Más de este artista» con portada; sin trozos de mes ni años
 {
   const ctx = await ctxN9(412); const p = await ctx.newPage(); const pet = [];

@@ -167,7 +167,7 @@ function restaurarVista(k) {
   main.className = v.clases; main.replaceChildren(...v.nodos);
   estado.tandas = v.tandas;
   VISTAS.actual = { k, f: v.f, ver: v.ver, ok: true, tandas: v.tandas, dep: v.dep, seq: v.seq };
-  anunciar(v.aviso); pintarMeses(); conectarMas();
+  anunciar(v.aviso); pintarMeses(); conectarMas(); seguirPerezosa();
   VISTAS.volverY = v.scroll; scrollTo(0, v.scroll);      // (volverY: el «ir arriba» de irSeccion/irArtista, que va justo después, no lo deshace)
   return true;
 }

@@ -182,8 +182,9 @@ function elegirSugerencia(li) {
 }
 
 function pintarPanel() {
-  const base = DATOS.discos.filter(d => pasa(d, "subs"));
-  const cuenta = {};
+  const sinDiscos = !COMPLETO && soloSubs() && cuentasGenero();      // N9.488: con solo subgéneros elegidos, las cuentas ya vienen hechas
+  const base = sinDiscos ? [] : DATOS.discos.filter(d => pasa(d, "subs"));
+  const cuenta = sinDiscos || {};
   for (const d of base) { for (const s of d.subgeneros) cuenta[s] = (cuenta[s] || 0) + 1; if (!d.subgeneros.length) cuenta[SIN_SUB] = (cuenta[SIN_SUB] || 0) + 1; }
   const chip = (id, nombre, desc) => `<span class="chip-grupo"><button class="chip" data-s="${id}" data-vacio="${cuenta[id] ? 0 : 1}" aria-pressed="${estado.subs.has(id)}">
       ${esc(nombre)}<small>${cuenta[id] || 0}</small></button>${desc ? `<button class="info" data-info="${id}" aria-label="${esc(t("panel.que_es", { nombre }))}">ⓘ</button>` : ""}</span>`;
@@ -341,6 +342,34 @@ const hayCoincidencia = q => { const ps = norm(q).split(/\s+/).filter(Boolean); 
 // ¿basta el trozo? No, si ya está y nada casa: para proponer lo más parecido (erratas) hacen falta todos los discos
 const bastaBuscar = () => !!estado.q && !COMPLETO && !estado.artista && !estado.generos && !estado.sello && !estado.milista && !!claveBuscar(estado.q)
   && (BUSCAR.get(claveBuscar(estado.q)) !== true || largoBuscado(estado.q) < (DATOS.buscar.letras) || hayCoincidencia(estado.q));
+// N9.488: un género (subgéneros elegidos o familia) pide sus propios ficheros por año (data/genero/<clave>-<año>.json; scraper/web/generos.py), no los años enteros
+const GENERO = new Map(); let GENERO_FALLA = false;                    // «clave-año» → promesa de su fichero (o true si ya está)
+const cuentasGenero = () => DATOS.cuentas ? Object.fromEntries(Object.entries(DATOS.cuentas).filter(([k]) => k.startsWith("s-")).map(([k, x]) => [k.slice(2), Object.values(x).reduce((s, n) => s + n, 0)])) : null;
+const sinMasFiltros = () => !estado.q && !estado.artista && !estado.generos && !estado.sello && !estado.milista && !estado.notaMin && !estado.conResenas && !estado.misArtistas && !estado.pais && !estado.medio && !estado.destacados;
+const soloSubs = () => !!DATOS.cuentas && estado.subs.size > 0 && estado.familia === "todas" && !estado.desde && !estado.hasta && estado.orden !== "mejor" && sinMasFiltros();
+function clavesGenero() {          // de qué ficheros salen los discos de lo que se ve; [] si no es un género
+  if (!DATOS.cuentas || GENERO_FALLA || estado.q || estado.artista || estado.generos || estado.sello || estado.milista || estado.orden === "mejor") return [];
+  if (estado.subs.size && ($("#panel").hidden || soloSubs())) return [...estado.subs].map(s => "s-" + s);      // (el panel cuenta los demás subgéneros: necesita toda la familia)
+  return estado.familia !== "todas" ? ["f-" + estado.familia] : [];
+}
+const generoListo = (k, a) => !DATOS.cuentas[k]?.[a] || GENERO.get(`${k}-${a}`) === true;
+function anioListo(a) { if (anioCargado(a)) return true; const ks = clavesGenero(); return ks.length > 0 && ks.every(k => generoListo(k, a)); }
+function cargarGenero(anios) {
+  return Promise.all(clavesGenero().flatMap(k => anios.filter(a => !generoListo(k, a)).map(a => {
+    const c = `${k}-${a}`;
+    if (!GENERO.has(c)) GENERO.set(c, fetch(`data/genero/${c}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(ds => { mezclarDiscos(ds, true); GENERO.set(c, true); }).catch(() => { GENERO.delete(c); GENERO_FALLA = true; }));
+    return GENERO.get(c);
+  }))).then(() => GENERO_FALLA ? cargarAnios(anios) : undefined);      // sin ellos, el camino de siempre
+}
+// N9.488: Mi música pide el fichero de cada artista guardado (data/artistas/<clave>.json lleva todos sus discos); si algo guardado no aparece ahí, los años enteros
+let MIAS_FALLA = false;
+const artistasMios = () => [...new Set(Object.values(MI_LISTA).map(x => x.a).filter(Boolean))];
+const bastaMias = () => estado.milista && !COMPLETO && !MIAS_FALLA && !!DATOS.mi_musica_artistas && artistasMios().length <= DATOS.mi_musica_artistas;
+const miasListas = () => artistasMios().every(a => ARTISTA_LISTO.has(claveArtista(a)));
+const cargarMias = () => Promise.all(artistasMios().filter(a => !ARTISTA_LISTO.has(claveArtista(a))).map(cargarDiscosArtista))
+  .then(() => { if (!miasListas() || Object.keys(MI_LISTA).some(id => !POR_ID[id])) MIAS_FALLA = true; });
+const cargarNecesario = (anios = aniosNecesarios()) => bastaMias() ? cargarMias() : bastaBuscar() ? cargarBuscar(estado.q) : bastaTop() ? cargarTop(claveTop()) : clavesGenero().length ? cargarGenero(anios) : cargarAnios(anios);
 const cargarCompleto = () => COMPLETO ? Promise.resolve() : Promise.all([cargarInicio(), cargarAnios(todosLosAnios())]);
 // lo reciente: este año y los siguientes (próximos); lo que suele hacer falta al empezar a usar la página
 // N9.75: con conexión lenta (3G o menos) o ahorro de datos no se bajan años enteros (722 KB) «por si acaso»: se pide solo lo que lo visible necesita
@@ -401,12 +430,13 @@ function cargarDiscosArtista(nombre) {
   return datosArtista(nombre).then(info => { ARTISTA_PROBADO.add(k); if (info && info.d) { mezclarDiscos(info.d); ARTISTA_LISTO.add(k); } });
 }
 function necesitaCompleto() {
-  if (artistaLocal()) return false;
+  if (artistaLocal() || (estado.generos && DATOS.cuentas)) return false;      // N9.488: la pantalla de géneros solo necesita el recuento
   if (INICIO_PENDIENTE) return true;
   if (bastaBuscar()) return BUSCAR.get(claveBuscar(estado.q)) !== true;
   if (bastaTop()) return !anioCargado(String(estado.anio)) && !TOP_LISTO.has(claveTop());
+  if (bastaMias()) return !miasListas() || Object.keys(MI_LISTA).some(id => !POR_ID[id]);
   if (RESTO_PENDIENTE && pideResto()) return true;
-  return !COMPLETO && !FALLO_COMPLETO && aniosNecesarios().some(a => !anioCargado(a));
+  return !COMPLETO && !FALLO_COMPLETO && aniosNecesarios().some(a => !anioListo(a));
 }
 
 // N9.124: lista por meses (de lo más reciente a lo más antiguo) que se puede pintar ya sin esperar a los años viejos. Lo cargado es completo desde `cobertura`
@@ -416,11 +446,12 @@ function coberturaDesde() {
   if (COMPLETO) return "0000-00-00";
   let cov = INICIO_PENDIENTE ? "" : RESTO_PENDIENTE ? (DATOS.desde_primera || "") : (DATOS.desde_inicio || "");
   if (!cov) return "9999-12-31";
-  for (const y of todosLosAnios().reverse()) { const ini = y + "-01-01"; if (ini >= cov) continue; if (anioCargado(y)) cov = ini; else break; }
+  for (const y of todosLosAnios().reverse()) { const ini = y + "-01-01"; if (ini >= cov) continue; if (anioListo(y)) cov = ini; else break; }
   return cov;
 }
 function listaParcialValida(tandas = estado.tandas) {
   if (COMPLETO || estado.q || estado.sello || estado.milista || estado.artista || estado.generos || estado.orden !== "fecha" || !hayBusqueda() || porDias()) return false;
+  if (VISTA === "tabla" && estado.tabla && !(estado.tabla.campo === "fecha" && estado.tabla.dir === "desc")) return false;      // por artista, sello…: hacen falta todos
   let cov = coberturaDesde();
   if (cov >= HOY) return false;
   if (cov.slice(8) !== "01") { const m = comoFecha(cov); m.setUTCMonth(m.getUTCMonth() + 1, 1); cov = m.toISOString().slice(0, 10); }
@@ -451,6 +482,33 @@ function completarParcial(carga) {
   });
 }
 
+// N9.488: con un género (o «Todas») y años enteros el total ya se sabe (`cuentas`, `anios`): la lista se pinta con lo reciente y lo antiguo se baja, año a año, solo al llegar a ello
+function totalPerezoso() {      // el total de la lista si aún está a medias y se puede seguir así; null si no
+  if (COMPLETO || !DATOS.cuentas || !$("#panel").hidden || !sinMasFiltros() || estado.orden !== "fecha" || !/^$|-01-01$/.test(estado.desde) || !/^$|-12-31$/.test(estado.hasta)) return null;
+  if (estado.subs.size > 1 || (estado.subs.size && estado.familia !== "todas") || GENERO_FALLA || !necesitaCompleto() || !listaParcialValida()) return null;
+  const n = (clavesGenero().length ? DATOS.cuentas[clavesGenero()[0]] : DATOS.anios) || {};
+  return aniosNecesarios().reduce((s, a) => s + (n[a] || 0), 0);
+}
+async function avanzarPerezosa() {          // lo justo para una tanda más: primero el resto del inicio y luego un año cada vez, del más reciente al más antiguo
+  while (necesitaCompleto() && !listaParcialValida(estado.tandas + 1)) {
+    if (INICIO_PENDIENTE || RESTO_PENDIENTE) { await cargarInicio(); continue; }
+    const faltan = aniosNecesarios().filter(a => !anioListo(a)).reverse(), hoy = HOY.slice(0, 4);
+    await cargarNecesario([faltan.find(a => a <= hoy) || faltan[0]]);
+  }
+}
+function seguirPerezosa() {
+  const mas = $("#mas"); if (!mas || totalPerezoso() == null) return false;
+  const orig = mas.onclick; let espera = false;
+  mas.onclick = ev => {
+    const seguir = () => { orig.call(mas, ev); seguirPerezosa(); };
+    if (listaParcialValida(estado.tandas + 1)) return seguir();
+    if (espera) return; espera = true;
+    const turno = TURNO_PINTADO;
+    avanzarPerezosa().then(() => { if (turno === TURNO_PINTADO) seguir(); });
+  };
+  return true;
+}
+
 let RANGO_PREVIO = null, ESCRIBIENDO = false;
 function actualizar() {
   if (!ESCRIBIENDO && $("#q").value.trim() !== estado.q) $("#q").value = estado.q;      // N9.484: el buscador siempre dice lo que se está buscando («Quitar filtros» y Géneros dejaban el texto)
@@ -465,7 +523,11 @@ function actualizar() {
     return;
   }
   if (necesitaCompleto()) {          // lo pedido está fuera del índice de inicio: se pinta cuando llega el completo (U10)
-    const carga = Promise.all([cargarInicio(), bastaBuscar() ? cargarBuscar(estado.q) : bastaTop() ? cargarTop(claveTop()) : cargarAnios(aniosNecesarios())]);
+    if (totalPerezoso() != null) {
+      escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); pintar(); seguirPerezosa(); contarFiltros();
+      return;
+    }
+    const carga = Promise.all([cargarInicio(), cargarNecesario()]);
     if (listaParcialValida()) {      // N9.124: «Todas», un año…: lo primero que se ve ya está cargado (lo reciente); los años viejos llegan detrás y no mueven nada
       escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); pintar(); contarFiltros();
       if (!$("#panel").hidden) pintarPanel();
