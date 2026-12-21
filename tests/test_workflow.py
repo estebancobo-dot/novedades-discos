@@ -254,3 +254,102 @@ def test_pruebas_web_corre_en_jobs_paralelos_y_publicar_rama_reutiliza_su_result
     pub = open(os.path.join(RAIZ, ".github/workflows/publicar-rama.yml"), encoding="utf-8").read()
     assert "validacion_web-*" in pub and "github.event.workflow_run.head_sha" in pub
     assert "tests/e2e/web_paralelo.sh site" in pub, "sin SHA coincidente se sigue probando en el navegador"
+
+
+# ---- N9.302 / N9.303 (21-dic-2026): infraestructura de la carga (informes 06-infra y ea-01) ----
+def _pasos_datos():
+    return _wf("semanal.yml")["jobs"]["datos"]["steps"]
+
+
+def _indice(pasos, f):
+    return next(i for i, p in enumerate(pasos) if f(p))
+
+
+def test_la_cache_de_actions_se_guarda_antes_de_validar():
+    """06-infra H8: la validación (6-10 min) iba antes que el guardado y, si GitHub cortaba el trabajo, se perdían las páginas leídas."""
+    pasos = _pasos_datos()
+    val = _indice(pasos, lambda p: p.get("id") == "validacion")
+    emp = _indice(pasos, lambda p: p.get("id") == "cache_empaquetar")
+    gua = _indice(pasos, lambda p: str(p.get("uses", "")).startswith("actions/cache/save"))
+    assert emp < gua < val
+    assert str(pasos[emp].get("if")).startswith("always()") and str(pasos[gua].get("if")).startswith("always()")
+    assert pasos[-1]["name"].startswith("Comprobar que la caché se guardó")
+
+
+def test_la_validacion_tiene_su_propio_tope_de_tiempo():
+    val = next(p for p in _pasos_datos() if p.get("id") == "validacion")
+    assert 5 <= val["timeout-minutes"] <= 20
+
+
+def test_los_workflows_de_main_se_ponen_en_datos_sin_commit_ni_indice():
+    """`ramas sincronizar` no toca .github/: validar.py y web.mjs leían workflows viejos. Se traen de main solo a la carpeta de trabajo."""
+    pasos = _pasos_datos()
+    paso = next(p for p in pasos if "ramas sincronizar" in str(p.get("run", "")))
+    r = paso["run"]
+    assert "git restore --source=origin/main --worktree -- .github" in r
+    assert "update-index --skip-worktree" in r and r.index("ramas sincronizar") < r.index("git restore")
+    codigo = "\n".join(l for l in r.splitlines() if not l.strip().startswith("#"))
+    assert "git commit" not in codigo and "git add" not in codigo
+    assert pasos.index(paso) < _indice(pasos, lambda p: p.get("id") == "fases")
+
+
+def test_la_auditoria_corre_tras_la_validacion_final_y_se_sube_con_ella():
+    run = next(p for p in _pasos_datos() if p.get("id") == "validacion")["run"]
+    assert run.index("scraper.validar") < run.index("scraper.auditoria") < run.index("git add -f")
+    add = next(l for l in run.splitlines() if l.strip().startswith("git add -f"))
+    assert "docs/auditoria-mensajes.md" in add and "data/auditoria_mensajes.json" in add
+
+
+def test_el_grupo_de_datos_admite_cola_de_relanzados():
+    """ea-01 §2.2 (verificado en el changelog de GitHub del 7-may-2026): `queue: max` solo con cancel-in-progress false."""
+    c = _wf("semanal.yml")["concurrency"]
+    assert c["queue"] == "max" and c["cancel-in-progress"] is False
+
+
+def test_el_relanzado_conserva_fases_solo_y_fechas():
+    """Antes: siempre `modo=reanudar`, que ignora fases/solo/fechas (pipeline.py: --solo-reanudar usa el estado principal)."""
+    paso = next(p for p in _pasos_datos() if str(p.get("name", "")).startswith("Relanzar"))
+    env, run = paso["env"], paso["run"]
+    assert {"MODO", "FASES", "SOLO", "FECHAS"} <= set(env)
+    assert '-f modo="$MODO" -f fases="$FASES" -f solo="$SOLO" -f fechas="$FECHAS"' in run
+    assert "-f modo=reanudar" in run, "sin parámetros se sigue reanudando como antes"
+    assert "${{" not in run and "*[!A-Za-z0-9_,:-]*" in run
+
+
+def test_pruebas_analiza_los_workflows_con_actionlint_y_zizmor_con_linea_base():
+    wf = _wf("pruebas.yml")["jobs"]["workflows"]
+    texto = "\n".join(str(p.get("run", "")) for p in wf["steps"])
+    assert "actionlint" in texto and "zizmor" in texto and "scripts/lint_workflows.py" in texto
+    assert os.path.exists(os.path.join(RAIZ, "data/lint_workflows_base.txt"))
+    # solo se instalan en el workflow, nunca en los requisitos locales
+    for f in ("requirements.txt", "requirements-dev.txt"):
+        assert "zizmor" not in open(os.path.join(RAIZ, f), encoding="utf-8").read().lower()
+
+
+def test_la_linea_base_de_avisos_falla_solo_con_avisos_nuevos(tmp_path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("lint_workflows", os.path.join(RAIZ, "scripts/lint_workflows.py"))
+    lw = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lw)
+    act = tmp_path / "a.jsonl"
+    act.write_text('{"message":"mal  uso","filepath":".github/workflows/x.yml","line":3}\n', encoding="utf-8")
+    zz = tmp_path / "z.json"
+    zz.write_text('[{"ident":"unpinned-uses","locations":[{"symbolic":{"key":{"Local":{"verbatim_path":".github/workflows/x.yml"}}}}]}]', encoding="utf-8")
+    base = tmp_path / "b.txt"
+    base.write_text("# SIN_LINEA_BASE\n", encoding="utf-8")
+    assert lw.main([str(act), str(zz), "--base", str(base)]) == 0          # sin línea base: no falla y la imprime
+    claves = lw.claves_actionlint(act.read_text()) + lw.claves_zizmor(zz.read_text())
+    assert claves == ["actionlint|.github/workflows/x.yml|mal uso", "zizmor|.github/workflows/x.yml|unpinned-uses"]
+    base.write_text(lw.escribir_base(claves), encoding="utf-8")
+    assert lw.main([str(act), str(zz), "--base", str(base)]) == 0          # los mismos avisos: bien
+    act.write_text(act.read_text() * 2, encoding="utf-8")                  # el mismo aviso dos veces: uno nuevo
+    assert lw.main([str(act), str(zz), "--base", str(base)]) == 1
+    # la línea base real del repositorio se puede leer
+    lw.leer_base(open(os.path.join(RAIZ, "data/lint_workflows_base.txt"), encoding="utf-8").read())
+
+
+def test_las_cargas_se_lanzan_desde_main_en_la_guia():
+    claude = open(os.path.join(RAIZ, "CLAUDE.md"), encoding="utf-8").read()
+    i = claude.index("**Lo largo, en GitHub")
+    parrafo = claude[i:claude.index("9. **Ahorrar cuota**")]
+    assert "ref=main" in parrafo and "ref=<rama> -f 'inputs[modo]=completa'" not in parrafo

@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**681 tareas** · pendientes 394 · en curso 148 · hechas 139
+**683 tareas** · pendientes 394 · en curso 150 · hechas 139
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -551,6 +551,8 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 540 | N9.130 | [20-dic: el esqueleto del artista del agente (MutationObserver sobre aria-busy en 05-artista.js) dejó rojas las pruebas de web A, B, C y fluidez con TimeoutError y falló test_vectores_web; se revirtió. Rehacerlo sin sustituir #contenido durante la carga inicial, y con su prueba cls_artista.cjs.] Al entrar en la página de un artista desde otra vista la cabecera se encoge de ~167 a ~117 px en móvil (de 149 a 117 en escritorio) a los 10 ms de pulsar, porque pintarSecciones, pintarFamilias y pintarRapidos quitan los filtros: CLS 0,06 en móvil y 0,083 en escritorio, con el esqueleto del artista ya puesto. Reservar o suavizar esa altura (misma altura de cabecera en las dos vistas o transición) sin romper los límites de cabecera de web.mjs. | pendiente | — | **sí** |  | después |
 | 541 | N9.131 | Lectura incremental en las fuentes con crawl-delay largo (louderthanwar, psychedelicbaby) y ventana delta en radar_musicbrainz: hoy releen todo en cada carga (≈23 min solo quitando el radar, ≈50 min con las otras dos), sin saltarse ningún límite. Medido en los registros del 20-dic (sección N9.128-M de arquitectura.md). | pendiente | — | **sí** |  | después |
 | 542 | N9.132 | La clave `www.theaudiodb.com` de peticiones.intervalos nunca se aplica porque `_host` quita el «www.»: cae en el intervalo por defecto (2,0 s, que coincide con el límite publicado, por eso no es grave hoy). Normalizar las claves de intervalos con la misma función y probar que cada clave de data/config.yaml se aplica a algún host. | pendiente | — | **sí** |  | después |
+| 543 | N9.302 | Infraestructura de la carga, parte de workflow y documentación (informes 06-infra y ea-01): el relanzado automático conserva fases/solo/fechas y renueva la ejecución; `ramas sincronizar` no tocaba .github y validar/web.mjs leían workflows viejos; la auditoría corría con la validación vieja. La parte de código (CADUCIDAD_DIAS en pipeline.py, punto de control) es de otra tarea. | en_curso | — | **sí** |  | después |
+| 544 | N9.303 | CI e infraestructura de workflows (ea-01 y 06-infra H6/H8): caché de Actions guardada antes de validar, tope propio de la validación, `queue: max` en el grupo de datos (verificado en el changelog de GitHub del 7-may-2026), actionlint y zizmor en Pruebas con línea base, y CLAUDE.md §8 con ref=main. | en_curso | — | **sí** |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -1668,6 +1670,14 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 2. Saltar si terminada y sin cambios.
 3. Probar.
 
+**N9.302** — Infraestructura de la carga, parte de workflow y documentación (informes 06-infra y ea-01): el relanzado automático conserva fases/solo/fechas y renueva la ejecución; `ramas sincronizar` no tocaba .github y validar/web.mjs leían workflows viejos; la auditoría corría con la validación vieja. La parte de código (CADUCIDAD_DIAS en pipeline.py, punto de control) es de otra tarea.
+
+1. 21-dic: hecho en semanal.yml (relanzado con los mismos parámetros; `git restore --source=origin/main` de .github con skip-worktree; auditoría tras scraper.validar y subida). Falta: Pruebas en verde en GitHub y una carga real con parada parcial para ver el relanzado con parámetros.
+
+**N9.303** — CI e infraestructura de workflows (ea-01 y 06-infra H6/H8): caché de Actions guardada antes de validar, tope propio de la validación, `queue: max` en el grupo de datos (verificado en el changelog de GitHub del 7-may-2026), actionlint y zizmor en Pruebas con línea base, y CLAUDE.md §8 con ref=main.
+
+1. 21-dic: hecho en los ficheros. Falta: la primera ejecución del job «workflows» imprime la línea base (data/lint_workflows_base.txt lleva la marca SIN_LINEA_BASE): copiarla y quitar la marca; actionlint 1.7.12 puede avisar de `queue`. Falta Pruebas en verde en GitHub.
+
 
 # Todas las tareas, por grupo
 
@@ -2457,3 +2467,5 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.130 | [20-dic: el esqueleto del artista del agente (MutationObserver sobre aria-busy en 05-artista.js) dejó rojas las pruebas de web A, B, C y fluidez con TimeoutError y falló test_vectores_web; se revirtió. Rehacerlo sin sustituir #contenido durante la carga inicial, y con su prueba cls_artista.cjs.] Al entrar en la página de un artista desde otra vista la cabecera se encoge de ~167 a ~117 px en móvil (de 149 a 117 en escritorio) a los 10 ms de pulsar, porque pintarSecciones, pintarFamilias y pintarRapidos quitan los filtros: CLS 0,06 en móvil y 0,083 en escritorio, con el esqueleto del artista ya puesto. Reservar o suavizar esa altura (misma altura de cabecera en las dos vistas o transición) sin romper los límites de cabecera de web.mjs. | site/js/01-base.js, site/js/03-listado.js, site/js/04-vistas.js, site/js/06-busqueda-datos.js, site/styles.css | tests/e2e/cls_artista.cjs: CLS total al entrar en un artista ≤ 0,010 en móvil y escritorio | pendiente |
 | N9.131 | Lectura incremental en las fuentes con crawl-delay largo (louderthanwar, psychedelicbaby) y ventana delta en radar_musicbrainz: hoy releen todo en cada carga (≈23 min solo quitando el radar, ≈50 min con las otras dos), sin saltarse ningún límite. Medido en los registros del 20-dic (sección N9.128-M de arquitectura.md). | scraper/recoger.py, scraper/lectores.py, data/fuentes.yaml | metricas_carga.json: recoger lee solo lecturas caducadas en una incremental sin perder discos (prueba de equivalencia de recoger) | pendiente |
 | N9.132 | La clave `www.theaudiodb.com` de peticiones.intervalos nunca se aplica porque `_host` quita el «www.»: cae en el intervalo por defecto (2,0 s, que coincide con el límite publicado, por eso no es grave hoy). Normalizar las claves de intervalos con la misma función y probar que cada clave de data/config.yaml se aplica a algún host. | scraper/http.py, data/config.yaml | Prueba: todas las claves de peticiones.intervalos coinciden con el host normalizado de al menos una fuente o servicio | pendiente |
+| N9.302 | Infraestructura de la carga, parte de workflow y documentación (informes 06-infra y ea-01): el relanzado automático conserva fases/solo/fechas y renueva la ejecución; `ramas sincronizar` no tocaba .github y validar/web.mjs leían workflows viejos; la auditoría corría con la validación vieja. La parte de código (CADUCIDAD_DIAS en pipeline.py, punto de control) es de otra tarea. | .github/workflows/semanal.yml, tests/test_workflow.py | tests/test_workflow.py: relanzado con fases/solo/fechas, workflows de main puestos sin commit, auditoría tras la validación y subida con ella | en_curso |
+| N9.303 | CI e infraestructura de workflows (ea-01 y 06-infra H6/H8): caché de Actions guardada antes de validar, tope propio de la validación, `queue: max` en el grupo de datos (verificado en el changelog de GitHub del 7-may-2026), actionlint y zizmor en Pruebas con línea base, y CLAUDE.md §8 con ref=main. | .github/workflows/semanal.yml, .github/workflows/pruebas.yml, CLAUDE.md, tests/test_workflow.py, scripts/lint_workflows.py, data/lint_workflows_base.txt | tests/test_workflow.py (orden de los pasos, timeout, queue, lint con línea base) y job «workflows» de Pruebas en GitHub | en_curso |

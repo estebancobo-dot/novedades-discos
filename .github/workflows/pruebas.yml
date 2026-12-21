@@ -48,6 +48,29 @@ jobs:
         run: |
           python -m pytest -n auto --durations=15 --cov=scraper --cov-config=.coveragerc --cov-report=term --cov-report=markdown-append:"$GITHUB_STEP_SUMMARY" --cov-fail-under=70
 
+  # N9.303 (21-dic): análisis estático de los workflows. actionlint (sintaxis, expresiones, shellcheck de los `run`) y zizmor (seguridad: inyección de
+  # plantillas, permisos, cachés envenenadas…). Se instalan SOLO aquí (pip y go), nunca en local. Los avisos que ya había están en
+  # data/lint_workflows_base.txt; falla solo si aparece alguno nuevo (scripts/lint_workflows.py). Las acciones sin fijar por SHA (A14) van a la línea base.
+  workflows:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar actionlint y zizmor
+        run: |
+          pip install zizmor==1.33.1
+          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - name: Analizar los workflows y comparar con la línea base
+        run: |
+          # actionlint sale con 1 si hay avisos: aquí solo importa la comparación con la línea base
+          actionlint -format '{{range $e := .}}{{json $e}}{{"\n"}}{{end}}' > "$RUNNER_TEMP/actionlint.jsonl" || [ $? -eq 1 ]
+          zizmor --offline --no-exit-codes --format=json .github/workflows > "$RUNNER_TEMP/zizmor.json"
+          python scripts/lint_workflows.py "$RUNNER_TEMP/actionlint.jsonl" "$RUNNER_TEMP/zizmor.json" | tee -a "$GITHUB_STEP_SUMMARY"
+
   # N9.109-CI (20-dic): antes un solo job ejecutaba los tres trozos A/B/C de web.mjs como 3 procesos en 2 núcleos (≈ 281 s) y luego
   # la fluidez (≈ 109 s) en serie. Ahora cada trozo y la fluidez son jobs paralelos con su propia máquina: el camino crítico pasa
   # de preparar + A+B+C + fluidez a preparar + el trozo más largo. Se mantienen todas las comprobaciones.

@@ -42,6 +42,12 @@ permissions:
 concurrency:
   group: ${{ inputs.modo == 'humo' && 'humo' || (inputs.fases == 'portadas,web' && 'portadas' || 'datos') }}     # humo y «portadas,web» tienen su propia cola: no esperan a una carga larga (14-dic: las portadas esperaban 5 h detrás de una carga que no necesitan) ni la bloquean; los pushes a `datos` se reintentan con pull --rebase
   cancel-in-progress: false
+  # 21-dic (N9.303): por defecto GitHub guarda UNA sola ejecución pendiente por grupo y la nueva sustituye a la anterior: un cron que llegaba
+  # con un «reanudar» pendiente lo pisaba. Con `queue: max` esperan hasta 100, en orden. Verificado el 21-dic-2026 en el changelog de GitHub del
+  # 7-may-2026 («concurrency groups now allow larger queues») y en la documentación de concurrencia: vale con `cancel-in-progress: false`
+  # (no se admite junto a `true`). OJO: actionlint v1.7.12 (30-mar-2026) es anterior y puede avisar de la clave; ese aviso va a la línea base
+  # de `data/lint_workflows_base.txt`.
+  queue: max
 
 jobs:
   datos:
@@ -68,6 +74,12 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch -q origin main
           python -m scraper.ramas sincronizar
+          # 21-dic (N9.303): `ramas sincronizar` NO toca `.github/` (a propósito: subir workflows con `github.token` está prohibido), así que en
+          # `datos` quedaba una copia vieja de los workflows y `validar.py` (líneas 1486, 2009, 2018) y `web.mjs` (X132) comprobaban esa copia
+          # y daban fallos falsos. Se ponen los de main SOLO en la carpeta de trabajo, sin índice ni commit: `skip-worktree` hace que ni el
+          # `git add`, ni el `pull --rebase --autostash` de la validación los vean ni los suban.
+          git restore --source=origin/main --worktree -- .github || echo "::warning title=Workflows de main::No se pudieron traer los workflows de main; la validación puede leer una copia vieja."
+          git ls-files -z .github | xargs -0 -r git update-index --skip-worktree
       # N9.84/A1: la caché de Actions es UN SOLO fichero comprimido (antes, 127.000 ficheros: la acción revienta la pila con
       # «Maximum call stack size exceeded», avisa y sale en verde; no se guardaba desde el 11-dic). Las páginas y lecturas ya
       # no van a git (scraper.pipeline.git_guardar las excluye), así que esta caché es lo único que las conserva.
@@ -186,47 +198,8 @@ jobs:
         run: |
           python -m scraper.etiquetas_llm aplicar
           python -m scraper.pipeline --desde=clasificar_2 --git
-      # ---- Validación automática de todas las capas (scraper/validar.py + prueba en navegador) ----
-      # N9.84/A17: la validación (6-8 min) solo corre si la carga terminó o paró a propósito; tras un fallo temprano no tiene nada que validar
-      - uses: actions/setup-node@v4
-        if: always() && (steps.fases.outputs.resultado == 'ok' || steps.fases.outputs.resultado == 'parcial')
-        with: {node-version: 22}
-      - name: Validación automática (prueba en navegador + comprobaciones de cada capa)
-        id: validacion
-        if: always() && (steps.fases.outputs.resultado == 'ok' || steps.fases.outputs.resultado == 'parcial')
-        continue-on-error: true            # un fallo de validación se ve en rojo en el resumen; no borra los datos
-        env:
-          URL_WEB: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
-        run: |
-          npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.10.2 lighthouse@12.6.1
-          npx playwright install --with-deps chromium
-          python -m scraper.web --previa || echo "No se pudo regenerar la previa"      # 11-dic: sin esto la previa de index.html queda obsoleta en las reanudaciones
-          # 20-dic: en una carga PARCIAL la fase `web` aún no ha corrido (no hay site/d/*.html) y la prueba se caía en C1 sin probar nada más
-          if [ "${{ steps.fases.outputs.resultado }}" = "ok" ]; then
-            CAPTURAS=1 node tests/e2e/web.mjs site || echo "La prueba en navegador tiene fallos (ver docs/validacion.md)"
-          else
-            echo "Carga parcial: la web aún no se ha construido, no se prueba en navegador"
-          fi
-          # rendimiento en móvil de la web publicada (R39, U10): Lighthouse con el Chromium de Playwright
-          CHROME_PATH=$(node -e "console.log(require('playwright').chromium.executablePath())") \
-            npx lighthouse "$URL_WEB" --only-categories=performance --form-factor=mobile --quiet \
-              --chrome-flags="--headless --no-sandbox" --output=json --output-path=/tmp/lighthouse.json \
-            && LH="--lighthouse /tmp/lighthouse.json" || echo "Lighthouse no pudo medir la web"
-          python -m scraper.validar ${LH:-}
-          git add -f data/validacion.json data/validacion_web.json data/historial_validacion.json docs/validacion.md docs/capturas data/lighthouse.json   # 11-dic: sin -f, docs/capturas (ignorada) hacía fallar el paso con código 1 y no se guardaba nada
-          git commit -q -m "Validación automática $(date -u +%F)" || exit 0
-          # D.0.3: tras una parada a los 320 min quedan ficheros a medias sin guardar y `git pull --rebase` fallaba tres veces con
-          # «You have unstaged changes»: no se subía nada y la ejecución salía en verde. Con --autostash sí sube, y si no puede, falla a la vista.
-          subido=0
-          for i in 1 2 3 4; do git pull --rebase --autostash -q && git push -q && { subido=1; break; }; sleep 5; done
-          if [ "$subido" != 1 ]; then echo "sin_subir=si" >> "$GITHUB_OUTPUT"; echo "::error title=Validación sin subir::No se pudo subir la validación a la rama datos tras 4 intentos"; exit 1; fi
-      # `continue-on-error` del paso anterior deja la ejecución en verde aunque falle; este paso la pone en rojo si la validación no subió.
-      - name: Comprobar que la validación se subió
-        if: always() && steps.validacion.outputs.sin_subir == 'si'
-        run: |
-          echo "::error title=Validación sin subir::La validación no llegó a la rama datos"
-          echo "### 🔴 La validación NO se subió a la rama datos" >> "$GITHUB_STEP_SUMMARY"
-          exit 1
+      # 21-dic (N9.303): la caché de páginas y lecturas se guarda ANTES de validar. Antes iba la última y la validación (6-10 min con npm, Chromium y
+      # Lighthouse, sin tope propio) se comía el margen que quedaba bajo el límite de 340 min: si GitHub cortaba el trabajo, se perdían horas de páginas leídas.
       - name: Empaquetar páginas y lecturas (un solo fichero)
         id: cache_empaquetar
         if: always()
@@ -245,14 +218,67 @@ jobs:
         with:
           path: ${{ runner.temp }}/cache-datos/cache.tar.zst
           key: cache-datos-${{ github.run_id }}
+      # ---- Validación automática de todas las capas (scraper/validar.py + prueba en navegador) ----
+      # N9.84/A17: la validación (6-8 min) solo corre si la carga terminó o paró a propósito; tras un fallo temprano no tiene nada que validar
+      - uses: actions/setup-node@v4
+        if: always() && (steps.fases.outputs.resultado == 'ok' || steps.fases.outputs.resultado == 'parcial')
+        with: {node-version: 22}
+      - name: Validación automática (prueba en navegador + comprobaciones de cada capa)
+        id: validacion
+        if: always() && (steps.fases.outputs.resultado == 'ok' || steps.fases.outputs.resultado == 'parcial')
+        continue-on-error: true            # un fallo de validación se ve en rojo en el resumen; no borra los datos
+        timeout-minutes: 12                # 21-dic (N9.303): tope propio (suele tardar 6-10 min). Si se cuelga (npm, Chromium, Lighthouse), el paso se corta y no se come el margen del trabajo; la caché ya está guardada
+        env:
+          URL_WEB: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.10.2 lighthouse@12.6.1
+          npx playwright install --with-deps chromium
+          python -m scraper.web --previa || echo "No se pudo regenerar la previa"      # 11-dic: sin esto la previa de index.html queda obsoleta en las reanudaciones
+          # 20-dic: en una carga PARCIAL la fase `web` aún no ha corrido (no hay site/d/*.html) y la prueba se caía en C1 sin probar nada más
+          if [ "${{ steps.fases.outputs.resultado }}" = "ok" ]; then
+            CAPTURAS=1 node tests/e2e/web.mjs site || echo "La prueba en navegador tiene fallos (ver docs/validacion.md)"
+          else
+            echo "Carga parcial: la web aún no se ha construido, no se prueba en navegador"
+          fi
+          # rendimiento en móvil de la web publicada (R39, U10): Lighthouse con el Chromium de Playwright
+          CHROME_PATH=$(node -e "console.log(require('playwright').chromium.executablePath())") \
+            npx lighthouse "$URL_WEB" --only-categories=performance --form-factor=mobile --quiet \
+              --chrome-flags="--headless --no-sandbox" --output=json --output-path=/tmp/lighthouse.json \
+            && LH="--lighthouse /tmp/lighthouse.json" || echo "Lighthouse no pudo medir la web"
+          python -m scraper.validar ${LH:-}
+          # 21-dic (N9.303): la auditoría de mensajes cruza las peticiones con `data/validacion.json` y `data/validacion_web.json`. Dentro del pipeline
+          # corría con la validación VIEJA (la de esta se genera aquí, después); ahora va tras la validación final y sus dos ficheros se suben con ella.
+          python -m scraper.auditoria || echo "No se pudo regenerar la auditoría"
+          git add -f data/validacion.json data/validacion_web.json data/historial_validacion.json docs/validacion.md docs/capturas data/lighthouse.json docs/auditoria-mensajes.md data/auditoria_mensajes.json   # 11-dic: sin -f, docs/capturas (ignorada) hacía fallar el paso con código 1 y no se guardaba nada
+          git commit -q -m "Validación automática $(date -u +%F)" || exit 0
+          # D.0.3: tras una parada a los 320 min quedan ficheros a medias sin guardar y `git pull --rebase` fallaba tres veces con
+          # «You have unstaged changes»: no se subía nada y la ejecución salía en verde. Con --autostash sí sube, y si no puede, falla a la vista.
+          subido=0
+          for i in 1 2 3 4; do git pull --rebase --autostash -q && git push -q && { subido=1; break; }; sleep 5; done
+          if [ "$subido" != 1 ]; then echo "sin_subir=si" >> "$GITHUB_OUTPUT"; echo "::error title=Validación sin subir::No se pudo subir la validación a la rama datos tras 4 intentos"; exit 1; fi
+      # `continue-on-error` del paso anterior deja la ejecución en verde aunque falle; este paso la pone en rojo si la validación no subió.
+      - name: Comprobar que la validación se subió
+        if: always() && steps.validacion.outputs.sin_subir == 'si'
+        run: |
+          echo "::error title=Validación sin subir::La validación no llegó a la rama datos"
+          echo "### 🔴 La validación NO se subió a la rama datos" >> "$GITHUB_STEP_SUMMARY"
+          exit 1
       # A5: tras una parada parcial no se espera al cron diario (retrasos de 11-17 h): se pide otra ejecución que reanude.
       # Tope de 4 seguidas para que una fase que no avanza no encadene ejecuciones sin fin.
+      # 21-dic (N9.302): antes el relanzado era siempre `modo=reanudar` y perdía `fases`, `solo` y `fechas`: una carga de un año (fechas=2025-01-01:2025-12-31) o
+      # de unas fases se reanudaba como carga entera, o como «nada que reanudar». Ahora, si la ejecución llevaba alguno, se relanza con el MISMO modo y los
+      # MISMOS parámetros. Una ejecución «a la carta» crea su estado nuevo en cada pasada (scraper/pipeline.py: `nueva_ejecucion`), con `inicio` de hoy: así
+      # no caduca por `caducidad_ejecucion_dias` entre relanzados; lo ya leído sale de la caché de Actions (guardada antes de validar), no de la red.
       - name: Relanzar para reanudar (parada parcial)
         if: always() && steps.fases.outputs.resultado == 'parcial'
         env:
           GH_TOKEN: ${{ github.token }}
           INTENTO: ${{ inputs.intento }}
           REPO: ${{ github.repository }}
+          MODO: ${{ inputs.modo }}
+          FASES: ${{ inputs.fases }}
+          SOLO: ${{ inputs.solo }}
+          FECHAS: ${{ inputs.fechas }}
         run: |
           n=${INTENTO:-0}
           case "$n" in ''|*[!0-9]*) n=0;; esac
@@ -260,8 +286,17 @@ jobs:
             echo "::warning title=Sin más relanzados::Ya van 4 reanudaciones seguidas: lo sigue la ejecución diaria."
             exit 0
           fi
-          gh workflow run semanal.yml --repo "$REPO" --ref main -f modo=reanudar -f intento=$((n + 1)) \
-            || echo "::warning title=No se pudo relanzar::La ejecución diaria reanudará."
+          for v in "$FASES" "$SOLO" "$FECHAS"; do
+            case "$v" in *[!A-Za-z0-9_,:-]*) echo "::error::Parámetro no válido: $v"; exit 2;; esac
+          done
+          if [ -n "$FASES$SOLO$FECHAS" ] && [ "$MODO" != "reanudar" ]; then
+            # carga «a la carta»: mismo modo y mismos parámetros (el modo `reanudar` ignora fases/solo/fechas)
+            gh workflow run semanal.yml --repo "$REPO" --ref main -f modo="$MODO" -f fases="$FASES" -f solo="$SOLO" -f fechas="$FECHAS" -f intento=$((n + 1)) \
+              || echo "::warning title=No se pudo relanzar::La ejecución diaria reanudará."
+          else
+            gh workflow run semanal.yml --repo "$REPO" --ref main -f modo=reanudar -f intento=$((n + 1)) \
+              || echo "::warning title=No se pudo relanzar::La ejecución diaria reanudará."
+          fi
       - name: Resumen (fases y estado de cada fuente)
         if: always()
         run: |
