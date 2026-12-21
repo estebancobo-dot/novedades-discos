@@ -2082,7 +2082,7 @@ Diferencias reales halladas (no corregidas; están fijadas en el JSON como `js_d
 
 ## Estado del arte de UX completo (N9.468, 21-dic-2026): cruce de cinco análisis
 
-Cinco análisis independientes (informes completos, con fuente y marca de fiabilidad en cada dato, en `docs/estado-del-arte/ux/`): `apps.md` (apps de música gratis y de pago), `webs.md` (webs de reseñas y descubrimiento), `patrones-por-pantalla.md` (12 pantallas frente a NN/g, W3C, web.dev), `tecnico.md` (frameworks, librerías, imágenes, pruebas) y `accesibilidad.md` (WCAG 2.2, navegación, SEO, idioma).
+Cinco análisis independientes (informes completos, con fuente y marca de fiabilidad en cada dato, en `docs/referencias/ux/`): `apps.md` (apps de música gratis y de pago), `webs.md` (webs de reseñas y descubrimiento), `patrones-por-pantalla.md` (12 pantallas frente a NN/g, W3C, web.dev), `tecnico.md` (frameworks, librerías, imágenes, pruebas) y `accesibilidad.md` (WCAG 2.2, navegación, SEO, idioma).
 
 **Fiabilidad (dicho claro):** es un estudio de segunda mano; nadie abrió las apps ni midió tipografías o colores de otras webs (la herramienta no ejecuta navegador). No se saltó ningún bloqueo: no leídos por 403/402/captcha — Discogs, NME, Everynoise, Metal Archives, Sputnikmusic, Bandsintown, Last.fm, MusicBrainz (pantalla «Verifying your browser»), Pitchfork y Genius (herramienta); Material 3 y Apple HIG cargan con JavaScript y no se leyeron. «Cómo está hoy» sale de leer el código, no de ejecutar la web. Las estimaciones de esfuerzo son nuestras, sin medir.
 

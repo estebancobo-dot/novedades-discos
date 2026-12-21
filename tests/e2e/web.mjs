@@ -3301,7 +3301,7 @@ if (corre('B')) {
   comprobar(r.ini === true && [r.rango, r.prox, r.mejor, r.mia].every(x => x === 'false|false'), `N9.116: «Destacados» se apaga al elegir un rango y al pasar a Próximos, Lo mejor o Mi música (${JSON.stringify(r)})`, 'X273');
   await ctx.close();
 }
-// N9.471 (X280–X285, docs/estado-del-arte/ux/accesibilidad.md D1, D4, D5, D7, D11, D13, D15): accesibilidad rápida
+// N9.471 (X280–X285, docs/referencias/ux/accesibilidad.md D1, D4, D5, D7, D11, D13, D15): accesibilidad rápida
 if (corre('B')) {
   const ctx = await ctxN9(412); const p = await ctx.newPage(); await listoN9(p);
   // X280 (D1): «Saltar al contenido» es lo primero que se enfoca, se ve al enfocarlo y lleva al contenido
