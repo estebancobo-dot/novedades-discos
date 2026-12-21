@@ -422,7 +422,7 @@ def fase_enriquecer(c):
     if mb:
         mb.creditos_pendientes = int(rec.get("creditos_por_ejecucion", 300))      # N9.100: créditos de discos ya completados (tope por carga)
     bc_cfg = config["enriquecimiento"].get("bandcamp") or {}
-    bc = Bandcamp(nav, ruta(config["rutas"]["cache_bandcamp"]), int(bc_cfg.get("max_paginas_por_ejecucion", 500)), umbral) \
+    bc = Bandcamp(nav, ruta(config["rutas"]["cache_bandcamp"]), int(bc_cfg.get("max_paginas_por_ejecucion", 500)), umbral, int(bc_cfg.get("reintento_error_dias", 30))) \
         if bc_cfg.get("activo") and "--sin-bandcamp" not in args else None
     tax = Taxonomia(cargar_yaml(config["rutas"]["taxonomia"]))
     # etiquetas ya mapeadas a un subgénero (data/mapeo_etiquetas.csv): "screamo", "bedroom pop"...

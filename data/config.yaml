@@ -288,6 +288,7 @@ enriquecimiento:
   bandcamp:
     activo: true
     max_paginas_por_ejecucion: 600
+    reintento_error_dias: 30   # N9.307: un error pasajero (timeout, 5xx) se vuelve a probar a los 30 días; las lecturas de la caché HTTP no gastan el tope de páginas
     en_paralelo: true        # N9.81-H: se leen mientras MusicBrainz sigue emparejando (otro servidor, su propio ritmo de 4 s)
   # Etiquetas extra solo para los discos que se quedan sin subgénero (scraper.enriquecer).
   # Reseñas completas de los agregadores de crítica (scraper/resenas.py): para cada disco que aparece en
@@ -303,7 +304,8 @@ enriquecimiento:
       frase_max: 300
   etiquetas_extra:
     wikidata: {activo: true, lote: 50}   # E3: wbgetentities con hasta 50 ids por llamada
-    discogs: {activo: true, variable_token: DISCOGS_TOKEN}   # el token es opcional
+    discogs: {activo: true, variable_token: DISCOGS_TOKEN, intervalo_con_token: 1.1}   # el token es opcional; con él el límite es 60/min (1,1 s), sin él 25/min (2,5 s en peticiones.intervalos)
+    guardar_candidatos_cada: 2000   # N9.307: cada tantos discos se escribe `candidatos` (punto de control; un corte no pierde la fase)
     lastfm: {activo: true, variable_clave: LASTFM_KEY}       # sin clave, se omite
     deezer: {activo: true, canciones: true, reintentar_dias: 7, dias_fecha_cercana: 60, ventana_reintento: {antes_dias: 7, despues_dias: 14}}   # N9.103-2.11: un «no está» con fecha solo se reintenta entre fecha−7 y fecha+14 días
     acumular_etiquetas: true     # N9.103-2.3: etiquetas_extra se acumulan (no se rehacen de cero) y no se repiten

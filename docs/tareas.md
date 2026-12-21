@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**681 tareas** · pendientes 394 · en curso 148 · hechas 139
+**682 tareas** · pendientes 394 · en curso 149 · hechas 139
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -551,6 +551,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 540 | N9.130 | [20-dic: el esqueleto del artista del agente (MutationObserver sobre aria-busy en 05-artista.js) dejó rojas las pruebas de web A, B, C y fluidez con TimeoutError y falló test_vectores_web; se revirtió. Rehacerlo sin sustituir #contenido durante la carga inicial, y con su prueba cls_artista.cjs.] Al entrar en la página de un artista desde otra vista la cabecera se encoge de ~167 a ~117 px en móvil (de 149 a 117 en escritorio) a los 10 ms de pulsar, porque pintarSecciones, pintarFamilias y pintarRapidos quitan los filtros: CLS 0,06 en móvil y 0,083 en escritorio, con el esqueleto del artista ya puesto. Reservar o suavizar esa altura (misma altura de cabecera en las dos vistas o transición) sin romper los límites de cabecera de web.mjs. | pendiente | — | **sí** |  | después |
 | 541 | N9.131 | Lectura incremental en las fuentes con crawl-delay largo (louderthanwar, psychedelicbaby) y ventana delta en radar_musicbrainz: hoy releen todo en cada carga (≈23 min solo quitando el radar, ≈50 min con las otras dos), sin saltarse ningún límite. Medido en los registros del 20-dic (sección N9.128-M de arquitectura.md). | pendiente | — | **sí** |  | después |
 | 542 | N9.132 | La clave `www.theaudiodb.com` de peticiones.intervalos nunca se aplica porque `_host` quita el «www.»: cae en el intervalo por defecto (2,0 s, que coincide con el límite publicado, por eso no es grave hoy). Normalizar las claves de intervalos con la misma función y probar que cada clave de data/config.yaml se aplica a algún host. | pendiente | — | **sí** |  | después |
+| 543 | N9.307 | enriquecer y Bandcamp no pierden trabajo: vaciado de la caché en SIGTERM, un disco que falla se aparta con motivo y la fase sigue, candidatos escritos cada 2.000 discos, TheAudioDB con fecha «0» se vuelve a pedir, Discogs a 1,1 s con DISCOGS_TOKEN (límite publicado 60/min), Bandcamp sin gastar tope con lecturas de caché y con caducidad (30 días) en errores pasajeros (informe 02-enriquecer-criticas.md §9 y hallazgos 1, 2, 6). | en_curso | — | **sí** |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -1668,6 +1669,10 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 2. Saltar si terminada y sin cambios.
 3. Probar.
 
+**N9.307** — enriquecer y Bandcamp no pierden trabajo: vaciado de la caché en SIGTERM, un disco que falla se aparta con motivo y la fase sigue, candidatos escritos cada 2.000 discos, TheAudioDB con fecha «0» se vuelve a pedir, Discogs a 1,1 s con DISCOGS_TOKEN (límite publicado 60/min), Bandcamp sin gastar tope con lecturas de caché y con caducidad (30 días) en errores pasajeros (informe 02-enriquecer-criticas.md §9 y hallazgos 1, 2, 6).
+
+1. 21-dic: hecho en código y con 6 pruebas nuevas (fallan sin el cambio, pasan con él). Falta: Pruebas en verde en GitHub y medir en la próxima carga real (tiempo de enriquecer, `discos_con_error` en estado_fuentes.json, que Discogs no dé 429 a 1,1 s)
+
 
 # Todas las tareas, por grupo
 
@@ -2457,3 +2462,4 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.130 | [20-dic: el esqueleto del artista del agente (MutationObserver sobre aria-busy en 05-artista.js) dejó rojas las pruebas de web A, B, C y fluidez con TimeoutError y falló test_vectores_web; se revirtió. Rehacerlo sin sustituir #contenido durante la carga inicial, y con su prueba cls_artista.cjs.] Al entrar en la página de un artista desde otra vista la cabecera se encoge de ~167 a ~117 px en móvil (de 149 a 117 en escritorio) a los 10 ms de pulsar, porque pintarSecciones, pintarFamilias y pintarRapidos quitan los filtros: CLS 0,06 en móvil y 0,083 en escritorio, con el esqueleto del artista ya puesto. Reservar o suavizar esa altura (misma altura de cabecera en las dos vistas o transición) sin romper los límites de cabecera de web.mjs. | site/js/01-base.js, site/js/03-listado.js, site/js/04-vistas.js, site/js/06-busqueda-datos.js, site/styles.css | tests/e2e/cls_artista.cjs: CLS total al entrar en un artista ≤ 0,010 en móvil y escritorio | pendiente |
 | N9.131 | Lectura incremental en las fuentes con crawl-delay largo (louderthanwar, psychedelicbaby) y ventana delta en radar_musicbrainz: hoy releen todo en cada carga (≈23 min solo quitando el radar, ≈50 min con las otras dos), sin saltarse ningún límite. Medido en los registros del 20-dic (sección N9.128-M de arquitectura.md). | scraper/recoger.py, scraper/lectores.py, data/fuentes.yaml | metricas_carga.json: recoger lee solo lecturas caducadas en una incremental sin perder discos (prueba de equivalencia de recoger) | pendiente |
 | N9.132 | La clave `www.theaudiodb.com` de peticiones.intervalos nunca se aplica porque `_host` quita el «www.»: cae en el intervalo por defecto (2,0 s, que coincide con el límite publicado, por eso no es grave hoy). Normalizar las claves de intervalos con la misma función y probar que cada clave de data/config.yaml se aplica a algún host. | scraper/http.py, data/config.yaml | Prueba: todas las claves de peticiones.intervalos coinciden con el host normalizado de al menos una fuente o servicio | pendiente |
+| N9.307 | enriquecer y Bandcamp no pierden trabajo: vaciado de la caché en SIGTERM, un disco que falla se aparta con motivo y la fase sigue, candidatos escritos cada 2.000 discos, TheAudioDB con fecha «0» se vuelve a pedir, Discogs a 1,1 s con DISCOGS_TOKEN (límite publicado 60/min), Bandcamp sin gastar tope con lecturas de caché y con caducidad (30 días) en errores pasajeros (informe 02-enriquecer-criticas.md §9 y hallazgos 1, 2, 6). | scraper/enriquecer.py, scraper/bandcamp.py, scraper/recoger.py, data/config.yaml, tests/test_enriquecer_n9307.py | tests/test_enriquecer_n9307.py (main de punta a punta sin red; TheAudioDB; Discogs con token; Bandcamp) | en_curso |
