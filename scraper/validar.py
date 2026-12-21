@@ -898,6 +898,60 @@ def portadas_respetan_bloqueo(c):
              "portadas.intervalo ≥ 1 s y las dos copias paran ante 403/429/503")
 
 
+def terminos_de(fuente: dict, terminos: dict) -> tuple[str, dict | None]:
+    """N9.322: (dominio, términos) de una fuente: la entrada de `dominios` cuyo nombre es el final del dominio de su `web`; si no hay,
+    `por_defecto`. Sin `web` → (\"\", None)."""
+    from urllib.parse import urlparse
+    host = (urlparse(fuente.get("web") or "").hostname or "").lower()
+    if not host:
+        return "", None
+    for dom, t in (terminos.get("dominios") or {}).items():
+        if host == dom or host.endswith("." + dom):
+            return dom, t
+    return "por_defecto", terminos.get("por_defecto")
+
+
+def terminos_pendientes(fuentes: dict, terminos: dict, hoy: dt.date, raiz_site: str | None = None) -> list[str]:
+    """N9.322: problemas del registro de términos (data/terminos.yaml): fuente activa sin términos, sin fecha `revisado` o con la
+    revisión más vieja que `revision_max_dias`; y ficheros `no_publicar` que están en `site/` (la web generada)."""
+    max_dias = int(terminos.get("revision_max_dias", 400))
+    out, vistos = [], set()
+    for i, f in fuentes.items():
+        if f.get("activa", f.get("activo")) is False:
+            continue
+        dom, t = terminos_de(f, terminos)
+        if not t:
+            out.append(f"{i}: sin términos en data/terminos.yaml")
+            continue
+        if dom in vistos:
+            continue
+        vistos.add(dom)
+        try:
+            dias = (hoy - dt.date.fromisoformat(str(t.get("revisado")))).days
+        except ValueError:
+            out.append(f"{dom}: falta la fecha `revisado` (AAAA-MM-DD)")
+            continue
+        if dias > max_dias:
+            out.append(f"{dom}: términos revisados hace {dias} días (máximo {max_dias})")
+    if raiz_site and os.path.isdir(raiz_site):
+        prohibidos = {n for t in (terminos.get("dominios") or {}).values() for n in t.get("no_publicar") or []}
+        for dp, _, ficheros in os.walk(raiz_site):
+            out += [f"{os.path.join(dp, n)}: no debe publicarse (términos del servicio)" for n in ficheros if n in prohibidos]
+    return out
+
+
+@comprobacion
+def terminos_fuentes(c):
+    """N9.322: cada fuente activa tiene sus términos de uso revisados (data/terminos.yaml) y nada de lo que el servicio prohíbe
+    publicar (p. ej. radar_deezer.json) está en la web generada."""
+    p = ruta(c.rutas.get("terminos", "data/terminos.yaml"))
+    if not os.path.exists(p):
+        return R("fallo", None, "falta data/terminos.yaml")
+    mal = terminos_pendientes(c.fuentes, cargar_yaml(p), c.hoy, ruta("site"))
+    n = sum(1 for f in c.fuentes.values() if f.get("activa", f.get("activo")) is not False)
+    return R("fallo" if mal else "ok", n - len(mal), f"{n} fuentes activas; {len(mal)} con problemas de términos", mal)
+
+
 @comprobacion
 def fuente_con_aporte_unico(c):
     """Una fuente activa que en los últimos N días no aporta ningún disco que no tenga otra fuente es candidata a apagarse (D.5)."""
