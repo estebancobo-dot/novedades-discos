@@ -275,6 +275,14 @@ busqueda_inversa:
   max_discos: 250
   min_resenas: 3           # N9.103-3.7: se busca para los discos con menos de N reseñas (antes solo los de 0)
   no_es_resena: ['\binterview\b', '\bpremiere[sd]?\b', '\bnews\b', '\btour dates?\b', '\bannounces?\b', '\bplaylist\b', '\bbest of\b', '\bpodcast\b', '/(news|interviews?|features?|lists?)/']   # solo reseñas: titular o URL con esto no se acepta
+  # N9.321: lista blanca: además de no encajar con `no_es_resena`, el titular o la dirección deben encajar con alguna de estas (vacía = todo vale)
+  es_resena_blanca: ['review', 'reseña', 'rezension', 'critique', 'album', '\blp\b', '\bep\b']
+  vetada_dias: 30          # N9.321: una web que prohíbe (robots) o bloquea se recuerda y no se vuelve a pedir en este tiempo
+  # N9.321: índice local por revista (modo «indice»: se bajan sus posts, 100 por petición y retomable, y se casan en memoria con todos los
+  # discos; coste ∝ posts de la revista, no discos × revistas). `buscador` = el modo antiguo (una pregunta por disco y revista).
+  # Una revista concreta puede pisarlo en data/fuentes.yaml con `busqueda_inversa: {modo: buscador}`. Revista nueva = una entrada en
+  # fuentes.yaml y su id en `fuentes:` de arriba; nada más.
+  indice: {modo: buscador, carpeta: data/cache/indice_revistas, desde_dias: 400, por_pagina: 100, max_paginas: 40}   # 21-dic: por defecto el modo antiguo hasta MEDIR el índice en una Action (cambiar a `indice` = una línea)
   max_consultas: 300       # por ejecución (N9.103-3.1: tope bajo; sube cuando data/busqueda_inversa.json demuestre aciertos)
   max_segundos: 900        # N9.103-3.1: pasado este tiempo la fase deja de preguntar y escribe su resumen
   reintento_dias: 30       # lo que no se encontró no se vuelve a preguntar hasta pasado este tiempo
