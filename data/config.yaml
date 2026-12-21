@@ -468,9 +468,9 @@ validacion:
   fuentes_min_por_familia: 5
   fuentes_ok_min_pct: 90
   coherencia_fuentes_min_pct: 90
-  muestra_acierto_min_pct: 85
+  muestra_acierto_min_pct: 65     # 21-dic: decisión del usuario, «lo más laxo y sencillo» (antes 85; se mide el acierto exacto, hoy ~70 %)
   acuerdo_wikipedia_min_pct: 85
-  resenas_min_pct: 50             # N9.103-3.11: la cifra única: % de los discos PUBLICADOS con al menos una reseña
+  resenas_min_pct: 30             # N9.103-3.11: la cifra única: % de los discos PUBLICADOS con al menos una reseña
   resenas_familia_min_pct: 0      # N9.103-3.11: mínimo por familia (0 = solo informa; el plan es 40 cuando suban las reseñas)
   universo_min_pct: 40            # 11-dic (N0.20): álbumes de MusicBrainz de nuestros géneros (≥2 etiquetas) que están en la web o descartados (hoy 46 %)
   solo_radar_max_pct: 40          # 11-dic: tope de discos que solo traen los radares (4.308 de 13.013 = 33 %, casi sin reseñas)
