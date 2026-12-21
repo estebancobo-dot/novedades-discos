@@ -267,13 +267,14 @@ def leer_radar_listenbrainz(nav, cfg, hoy, desde=None, config=None) -> Resultado
     tax = Taxonomia(cargar_yaml(config["rutas"]["taxonomia"]))
     lo = desde or hoy - dt.timedelta(days=int(cfg.get("dias_atras", 28)))
     hi = hoy + dt.timedelta(days=int(cfg.get("dias_adelante", 90)))
-    dias = int(cfg.get("dias_por_peticion", 7))
+    dias = min(int(cfg.get("dias_por_peticion", 7)), int(cfg.get("dias_maximo_peticion", 90)))     # la API admite hasta 90 días por petición
     vistos = set()
     fin = lo + dt.timedelta(days=dias - 1)
     while True:
         fin = min(fin, hi)
         url = f"{LB_FRESCOS}?release_date={fin.isoformat()}&days={dias}&past=true&future={'true' if fin >= hoy else 'false'}&sort=release_date"
-        r = nav.get(url, acepta="application/json")
+        # las respuestas de 90 días pesan decenas de MB: con `guardar_en_cache: false` no se meten en la caché HTTP (N9.315)
+        r = nav.get(url, acepta="application/json", **({} if cfg.get("guardar_en_cache", True) else {"guardar": False, "usar_cache": False}))
         res.paginas += 1
         if r.estado == 200:
             try:

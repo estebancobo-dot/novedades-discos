@@ -520,7 +520,7 @@ class Navegador:
             raise ConnectionError(f"{host}: HTTP {r.status_code}")
         return r
 
-    def get(self, url: str, usar_cache: bool = True, acepta: str | None = None, cache_horas: float | None = None) -> Respuesta:
+    def get(self, url: str, usar_cache: bool = True, acepta: str | None = None, cache_horas: float | None = None, guardar: bool = True) -> Respuesta:
         host = self._host(url)
         if host in self.hosts_bloqueados:
             raise Bloqueado(self.hosts_bloqueados[host])
@@ -575,7 +575,7 @@ class Navegador:
             self.hosts_bloqueados[host] = f"{host}: {motivo}"
             raise Bloqueado(self.hosts_bloqueados[host])
         resp = Respuesta(r.url, r.status_code, texto)
-        if r.status_code == 200:
+        if r.status_code == 200 and guardar:       # N9.315: respuestas enormes (ListenBrainz, 33,7 MB) no van a la caché HTTP
             reg = {"url": r.url, "estado": r.status_code, "fecha": self._ahora().isoformat(timespec="seconds"), "texto": texto}
             cab_r = {str(k).lower(): v for k, v in (r.headers or {}).items()}
             if cab_r.get("etag"):
@@ -583,6 +583,6 @@ class Navegador:
             if cab_r.get("last-modified"):
                 reg["last_modified"] = cab_r["last-modified"]
             self._guardar_registro(url, reg)
-        elif r.status_code == 404 and self.cache_404_seg > 0:
+        elif r.status_code == 404 and self.cache_404_seg > 0 and guardar:
             self._guardar_registro(url, {"url": r.url, "estado": 404, "fecha": self._ahora().isoformat(timespec="seconds"), "texto": texto[:2000]})
         return resp

@@ -85,10 +85,21 @@ def _fin_periodo(s: str | None) -> dt.date | None:
 _CAMPOS_FECHA = ("fecha", "fecha_publicacion")
 
 
-def _huella(cfg: dict, lectura_desde: dt.date) -> str:
-    """Cambia si cambia la definición de la fuente o el tramo de fechas a leer."""
+def ventana_huella(config: dict, args: list, incremental: bool) -> list:
+    """Qué tramo se lee, SIN la fecha de hoy (N9.315): modo y tamaño de la ventana. Con la fecha, una reanudación tras
+    medianoche UTC invalidaba todas las lecturas aunque tuvieran pocas horas."""
+    rec = config.get("recogida") or {}
+    if incremental:
+        return ["incremental", int(rec.get("dias_relectura_incremental", 21))]
+    v = config.get("ventana") or {}
+    fechas = next((a.split("=", 1)[1] for a in args if a.startswith("--fechas=")), None)
+    return ["completa", v.get("meses_atras"), v.get("anios_completos"), (config.get("reglas") or {}).get("margen_dias"), fechas]
+
+
+def _huella(cfg: dict, ventana) -> str:
+    """Cambia si cambia la definición de la fuente o el tramo a leer (`ventana`: ver `ventana_huella`; una fecha también vale)."""
     from .lectores import VERSION_LECTURA     # y si cambia lo que sacan los lectores (VERSION_LECTURA)
-    return hashlib.sha1(json.dumps([cfg, lectura_desde.isoformat(), VERSION_LECTURA], sort_keys=True, default=str).encode()).hexdigest()
+    return hashlib.sha1(json.dumps([cfg, ventana.isoformat() if hasattr(ventana, 'isoformat') else ventana, VERSION_LECTURA], sort_keys=True, default=str).encode()).hexdigest()
 
 
 def guardar_lectura(carpeta: str, res: ResultadoFuente, huella: str) -> None:
@@ -231,6 +242,7 @@ def fase_preparar(c):
     fusionar = incremental or ("--fusionar" in args and datos_io.existe(config, "candidato"))
     rec = config.get("recogida") or {}
     lectura_desde = hoy - dt.timedelta(days=int(rec.get("dias_relectura_incremental", 21))) if incremental else desde - margen
+    c.huella_ventana = ventana_huella(config, args, incremental)
     nav = Navegador(config, RAIZ)
     por_id = {f["id"]: f for f in fuentes}
 
@@ -256,7 +268,7 @@ def fase_leer(c):
     carpeta_lecturas = ruta(config["rutas"].get("cache_lecturas", "data/cache/lecturas"))
     horas_lectura = 0 if "--refrescar" in args else float(rec.get("horas_validez_lecturas", 30))
     def leer_una(f):
-        huella = _huella(f, lectura_desde)
+        huella = _huella(f, c.huella_ventana)
         res = cargar_lectura(carpeta_lecturas, f["id"], huella, horas_lectura)
         if res is not None:
             res.detalle = (res.detalle + " (lectura guardada)").strip()
@@ -288,7 +300,7 @@ def fase_leer(c):
                 nuevo = ResultadoFuente(f["id"], "error", f"{type(e).__name__}: {str(e)[:200]}")
             if nuevo.items:
                 nuevo.detalle = (nuevo.detalle + " (al reintentar)").strip()
-                guardar_lectura(carpeta_lecturas, nuevo, _huella(f, lectura_desde))
+                guardar_lectura(carpeta_lecturas, nuevo, _huella(f, c.huella_ventana))
                 lecturas[i] = (f, nuevo)
     modo_lectura = "incremental" if incremental else "completa"
     cfg_caida = rec.get("caida_fuente") or {}
