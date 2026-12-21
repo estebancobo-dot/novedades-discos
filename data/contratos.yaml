@@ -20,7 +20,7 @@ fases:
   artistas:         {lee: [tabla:disco],                       escribe: [cache:artistas,
                                                                         fichero:cache_artistas, fichero:fama_artistas, fichero:parecidos_artistas,
                                                                         fichero:popularidad, fichero:popularidad_estado, fichero:cache_artistas_busqueda,
-                                                                        fichero:cache_bio_artistas, fichero:metricas_artistas,
+                                                                        fichero:cache_bio_artistas, fichero:metricas_artistas, fichero:estado_artistas,
                                                                         fichero:artistas, fichero:indice_artistas, fichero:artistas_discos]}
   informe:          {lee: [tabla:disco],                       escribe: []}
   portadas:         {lee: [tabla:disco],                       escribe: []}

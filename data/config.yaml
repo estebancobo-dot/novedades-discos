@@ -79,6 +79,7 @@ peticiones:
     musicbrainz.org: 1.1
     bandcamp.com: 4.0
     api.discogs.com: 2.5          # sin clave: máximo 25 peticiones/minuto
+    query.wikidata.org: 6.0       # N9.314: SPARQL por lotes (límite publicado: 60 s de proceso por minuto y 30 errores por minuto)
     wikidata.org: 2.0             # 27-nov: 429 a 1/s (la conexión de salida se comparte)
     ws.audioscrobbler.com: 1.0
     api.listenbrainz.org: 1.0
@@ -97,6 +98,7 @@ peticiones:
     - https://musicbrainz.org/ws/2/     # https://musicbrainz.org/doc/MusicBrainz_API (1 petición/s)
     - https://www.wikidata.org/wiki/Special:EntityData/   # https://www.wikidata.org/wiki/Wikidata:Data_access
     - https://www.wikidata.org/w/api.php
+    - https://query.wikidata.org/sparql   # https://www.mediawiki.org/wiki/Wikidata_Query_Service/User_Manual (UA obligatorio; POST para consultas largas)
     - https://api.discogs.com/          # https://www.discogs.com/developers
     - https://ws.audioscrobbler.com/2.0/  # https://www.last.fm/api
     - https://tidal.com/album/                 # comprobación de existencia del enlace (página pública)
@@ -361,6 +363,7 @@ rutas:
   cache_bio_artistas: data/cache/bio_artistas.json   # biografía corta de cada artista (Wikidata → Wikipedia)
   metricas_artistas: data/metricas_artistas.json   # N9.103-5.12: segundos, peticiones, caché y errores de cada trabajo de la fase artistas
   indice_artistas: data/artistas_indice.json         # A–Z ligero de artistas (la web lo copia a site/data/artistas/indice.json)
+  estado_artistas: data/estado_artistas.json   # N9.313: qué subpasos de la fase artistas terminaron hoy (huella, peticiones, pendientes)
   fama_artistas: data/fama_artistas.json     # oyentes (ListenBrainz) y seguidores (Deezer) de cada artista
   cache_radar_deezer: data/cache/radar_deezer.json  # número de Deezer de cada artista y sus relacionados (radar)
   indice_volcado_mb: data/cache/volcado_mb.jsonl.gz  # A6: índice local de release-groups (volcados.yml); viaja en la caché de Actions, no en git
@@ -389,13 +392,27 @@ artistas:
   # N9.103-5.10: nombres sin MBID → búsqueda en MusicBrainz (≤ 1/s) con umbral de nombre y puntuación; homónimos no se mezclan
   resolver_nombres: {activo: true, maximo: 300, umbral_nombre: 0.92, score_min: 95, margen: 10, reintento_dias: 90, refrescar_dias: 365}
   reintento_fallo_dias: 30            # T-A3: una ficha que falló no se repite antes
+  # N9.313: subpasos de la fase (scraper/artistas_estado.py). `minutos` = presupuesto de cada uno (0 = sin tope): al agotarse guarda lo hecho,
+  # apunta cuántos quedan y la fase sigue sin bloquear a las siguientes; la ejecución diaria continúa. `claves` = qué parte de esta sección
+  # cambia la huella (si cambian, el subpaso se repite aunque ya esté hecho hoy). Los minutos son una primera estimación: se ajustan con
+  # `data/metricas_artistas.json` (segundos y ms por petición de cada trabajo).
+  subpasos:
+    popularidad:      {minutos: 20, claves: [popularidad]}
+    fama_listenbrainz: {minutos: 20, claves: [fama]}
+    fama_deezer:      {minutos: 60, claves: [fama]}
+    resolver_nombres: {minutos: 30, claves: [resolver_nombres]}
+    fichas_y_discografias: {minutos: 90, claves: [tipos_discografia, refrescar_discografia_dias, refrescar_ficha_dias, max_paginas_discografia, max_artistas_disco, volcado]}
+    parecidos:        {minutos: 60, claves: [parecidos]}
+    biografias:       {minutos: 30, claves: [biografia]}
+  fallos_seguidos_mb: 30              # N9.313: fichas que fallan por 5xx/red seguidas → se deja el bucle (no se apunta `fallo`; eso es solo para un 404)
   max_paginas_discografia: 5          # T-A8: páginas de 100 release-groups por artista
   genero_max: 3                       # N9.100: géneros del artista (taxonomía cerrada) que se guardan
   max_miembros: 30                    # N9.100: miembros / grupos de pertenencia por artista (relaciones de MusicBrainz)
   max_colaboraciones: 20
   # N9.40: biografía corta (Wikidata `wbgetentities` 50 ids → Wikipedia `extracts` 20 títulos; API oficial, sin HTML).
   # El texto de Wikipedia es CC BY-SA: la web enseña «Wikipedia» con el enlace (bio_url).
-  biografia: {activo: true, maximo: 2000, caracteres: 600, refrescar_dias: 180, reintento_dias: 30, reparto_caducidad_dias: 30,
+  biografia: {activo: true, maximo: 2000, caracteres: 600, sparql: {activo: true, lote: 300},   # N9.314: `lote` SIN VERIFICAR contra el servicio real (se estima 300-500; el límite es 60 s por consulta); bájalo si hay 500/504
+              refrescar_dias: 180, reintento_dias: 30, reparto_caducidad_dias: 30,
               lote_wikidata: 50, lote_wikipedia: 20,
               api_wikidata: "https://www.wikidata.org/w/api.php", api_wikipedia: "https://en.wikipedia.org/w/api.php"}
   # N9.103-5.9: umbrales de la decisión sobre TheAudioDB (scraper/theaudiodb_artistas.py); ganancia = % de los sin país que ganarían país
@@ -406,6 +423,9 @@ artistas:
   # cada semana por fama (web.fama) para que los discos conocidos salgan primero.
   # N9.301: parecidos.guardar_cada = consultas entre guardados a disco; popularidad.guardar_cada_lotes = lotes entre guardados (0 = solo al final)
   # N9.31: artistas parecidos (ListenBrainz «similar-artists», sin clave; medido 13-dic: 20 de 30 artistas con resultado)
+  # N9.314: plan B local (sin red) para los artistas a los que ListenBrainz no devuelve parecidos: comparten géneros de la taxonomía o grupo
+  # (miembros / miembro_de) en la caché de artistas; `minimo_generos` = géneros en común exigidos si no hay miembros compartidos.
+  parecidos_local: {activo: true, maximo: 12, minimo_generos: 1}
   parecidos: {activo: true, maximo: 9000, pausa: 0.6, refrescar_dias: 90, guardar: 12, guardar_cada: 200,
               url: "https://labs.api.listenbrainz.org/similar-artists/json",
               algoritmo: "session_based_days_9000_session_300_contribution_5_threshold_15_limit_50_skip_30"}
